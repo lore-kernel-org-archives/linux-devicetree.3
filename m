@@ -1,71 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381739;
-	b=mioB6ubsjDCkPbbJyfdrTV1w1z/uQhUbkNkI0b6ITCYvoIZ9iHkPUOlFTc0nlRCTdqP5
-	 IThobGtV+d8oOMhnjY2VcF6GtSIMi6XaaA52Aak1nH6bWAE+N0IK9kMhmm51NMhNfbqp9
-	 Yg3dxMBTfAFgWjAkaraSsiSewIxdCNf2DqYUPkrfIEdayWPu+6S43QQqe1kU/BGxednyL
-	 t0wklWf84eNx5Rr31QQhLM4Tv6JGw3+sACc5DBSIvzOIt7nWyUb3JjdTlrPlEaGiuD/Hl
-	 z9KLL/cpGbqS3gAeoQfIJW2aGjJtG9xYpVRDNp8YbVnCUUD1Tx+ObRG5/ri2stZ1ToQ==
+	t=1796381823;
+	b=R56gih0M6bCCKS/0r2ic2NSoIYXDkXZA2JdUJRHXd3+0mX2upiZmai/Q3Wixwkw0wYVk
+	 8NEyK0st0KORTANKM3+LIbia2YBMEt/HRy8Nq8BjnFypC4MSW6et/jVmMrZR0KP4xtX0X
+	 lv1NuvaXAJj3qgFbzW1FrblUB4fIYr4QHPEWNmLGVOhiGp1y4Iy33GajqcasJ5RG2eHwV
+	 FoEwyG+cUjhE+dcwVmkHtFJiOspGy6el9PnCwecGxjSBsP+UWsbjJ7EhDwiwDDvBLgoxm
+	 Zy2/OAZwuXzGveYhpGTknCaCITWK0b8YEVhsDX8h3aXF6aO8ay6iVwSrdBdQ9NkbAFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381739;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=yGRIAS7ma8St/qDSgbywY08pMb06Mt90KIOVtrUI0SY=;
-	b=okDdiAHxFTzlEJUudgPk6FfMhTDJWo2Y2+qqQzrofB0rWmsSQMnQojagSpzOO78ZmhZA
-	 uNbFQncyK0sq9VAGl4SjMjAbLj6bdfYDUve4OuVQ2JEESN92g4nOQanXn7ZExY03+Dz7v
-	 uoAN2UsgakIS0upkszPLa0NEn3IxdJhBl7oSk44TmHhgz1v1N1+fwQr2I0odkGu0878MY
-	 DqfwpY9kfNk0bFwvSEQRWg5QvGWMnCDAt9l/RuRHIl5b3u3vs0AiHDy77wW1o5duSL3tZ
-	 16rB7US8b4EVTbHWFKTkMhrJn2meyucEwprNDqAkTMPCYCzKHw9+1cv0ZA//3K31dmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381823;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=vS/HKvmvxu0BbNI75y1au92eUmH+xAWPSEoq0y0D03M=;
+	b=ugykxAfXlhyw1KP1ji2aX03Kan/Iz0YlcNLMyJrZkHkO62uc4DPAui44NTYyJqIgktay
+	 BtEPUALwy/CAFs0LHYDBCitutVWqaCekV3sbWqFWA4HsFAeFZP3klqDcmGgck+JlWQaZx
+	 p9/hWNuekWZEiN7E22n6t4x54OGrsLkiXQ8qLmO2SENNeEY4YbAHgxJ+HrrhF0SR6/CMw
+	 /nHf5pEugDJIGi2DI2NAYMoCQdMgaDFZJP1qWBgg0JwJuLdb1UffiJdBhVP7DD/e7shg+
+	 KVmFjd+6GO23/8RGRp9nYn9UVp1KP8iKtSDAf2nagtbulm986JLDx3IaiqIolVfZMvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLGcL6oz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tt5QYaYI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B419C606A33A;
-	Fri,  4 Dec 2026 10:55:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC70606A322;
+	Fri,  4 Dec 2026 10:57:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLGcL6oz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037791F00897;
-	Fri,  4 Dec 2026 10:55:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tt5QYaYI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D10461F000C2;
+	Fri,  4 Dec 2026 10:57:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381739;
-	bh=yGRIAS7ma8St/qDSgbywY08pMb06Mt90KIOVtrUI0SY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iLGcL6ozXvjEn0ZOHxXAHKBe0O51aSOmu9z2XVQr4tSWQOMkcLPI8hp2uDDbmqrCi
-	 2pD8RA6oDmwvz7Utxyz9boeJRALJ/acB8BDLjWSaKvQ5jAu8LWrTpDoN9/YkpoIeNu
-	 G79RWPp4N8+7ZwpnjIA5kSBzWFuEBBpWsqXCbWY3O2O//R+Fz4hWunrZCGpL3dipjY
-	 7noRafgZILiWr+dBSn+TBWp7F7ZHqqQ+8PO6OQtS18uJWls0T9/0zAdRQRyRWmRl6R
-	 kuz5U0DtED3tNd7jHhxx8j0qiUJPIwHoQpT4RtVAB3p1iXYuHXcj93IhZKjUs8Mmmx
-	 W7/nc4WWlRpdQ==
-Message-ID: <sashiko-outbox-249644@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/9] greybus: operation: keep request active across
- message_send
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ayush Singh" <ayush@beagleboard.org>, "Jason Kridner" <jkridner@beagleboard.org>, robertcnelson@gmail.com, "Johan
- Hovold" <johan@kernel.org>, "Alex Elder" <elder@kernel.org>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
- Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>, =?utf-8?b?Qmo=?=
- =?utf-8?b?w7ZybiBSb3kgQmFyb24=?= <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
- Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>, "Daniel
- Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>, "Alexandre
- Courbot" <acourbot@nvidia.com>, =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Eric
- Biggers" <ebiggers@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>, "Ayush
- Singh" <ayush@beagleboard.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
- Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Markus
- Probst" <markus.probst@posteo.de>
-Cc: linux-crypto@vger.kernel.org, devicetree@vger.kernel.org
-In-Reply-To: <20261204-gb-uart-transport-v6-1-668b333ae71d@beagleboard.org>
-References: <20261204-gb-uart-transport-v6-0-668b333ae71d@beagleboard.org>
- <20261204-gb-uart-transport-v6-1-668b333ae71d@beagleboard.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:55:37 +0000
+	s=k20260515; t=1796381823;
+	bh=vS/HKvmvxu0BbNI75y1au92eUmH+xAWPSEoq0y0D03M=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Tt5QYaYIaymftnva1Kxl30z/kfatJv0m7g6lE0+DnPFAhGCaQJC45gyvv3oYDIP6+
+	 6XtYFhh+hlx9IGRNS2MLJCzcI4pDF/6nEH6xH0trfHFPAa/Em+IP613m0i8v6h7hgf
+	 DQkeiAgj1Mm6Z2bf7IB+13PH52ElenaCW4ZHzth8B0xYwtcyyqm1QRrKV+4a/+CmrQ
+	 pewiHCZC5jWnoVoUV9gGUaS+wpitw48lur0W7jkNu7EI0xnvmae4+xC3nxklBC8hWG
+	 bLDrecnu0tXUtPstKr/BwM/6yXXLxmJfSxLWjPDaqOq6WqxLBGlS4sqQP0j2UgGKlW
+	 mHOuB4VK/XnAw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Charles Perry <charles.perry@microchip.com>
+Cc: Charles Perry <charles.perry@microchip.com>, Radu Rendec
+ <radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Romain Caritey
+ <romain.caritey@microchip.com>, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/2] irqchip: Add Microchip PIC64-HPSC/HX NVM interrupt
+ controller
+In-Reply-To: <axGxlRgFGqDfiwuq@MON-LT-C78453.mchp-main.com>
+References: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-0-e87ed786dc1b@microchip.com>
+ <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-2-e87ed786dc1b@microchip.com>
+ <874icwpzlk.ffs@fw13> <axCZtXnNOrJlH01G@MON-LT-C78453.mchp-main.com>
+ <87ecbyodnb.ffs@fw13> <axGxlRgFGqDfiwuq@MON-LT-C78453.mchp-main.com>
+Date: Fri, 04 Dec 2026 11:57:00 +0100
+Message-ID: <87wlppmhz7.ffs@fw13>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,252 +63,101 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] greybus: double put on gb_message_send() error races with
-  cancellation
-- [Medium] greybus: gb_operation_cancel() skips gb_message_cancel() on
-  set result
-- [Medium] greybus: commit message and greybus_message_sent() comment
-  are stale
-- [Low] greybus: commit message is missing Fixes trailer for teardown
-  bug fix
-- [Low] greybus: open-coded connection->lock in
-  gb_operation_request_send()
-- [Low] greybus: missing Fixes trailer for teardown active-count race
-  fix
---
+On Thu, Dec 03 2026 at 13:14, Charles Perry wrote:
 
-commit 2a2ce0ef899bb0644246f2ca7d0a08a37a9ea029
-Author: Ayush Singh <ayush@beagleboard.org>
-
-> greybus: operation: keep request active across message_send
+> On Thu, Dec 03, 2026 at 11:35:20AM +0100, Thomas Gleixner wrote:
+>> On Wed, Dec 02 2026 at 17:20, Charles Perry wrote:
+>> > On Tue, Dec 01, 2026 at 08:31:19PM +0100, Thomas Gleixner wrote:
+>> >> > +	 * Clear it, then dispatch only the sources whose line is still high.
+>> >> > +	 */
+>> >> > +	writel(pending, intc->base + P64H_NVM_INTC_STATUS);
+>> >> 
+>> >> What happens in the case that there is only BIT(N) pending in STATUS and
+>> >> that bit is not set in ENABLED?
+>> >
+>> > That happens only with PREEMPT_RT.
+>> 
+>> I don't think that's a PREEMPT_RT issue. That's an issue related to
+>> threaded interrupts. Just add 'threadirqs' on the kernel command line
+>> with a !RT kernel and you should observe the same.
 >
-> gb_operation_request_send() takes a single active count, and completion
-> drops it. This would be fine normally, but in case of cancellation (in
-> gb_softsvc context, this would happen in module_removed), completion
-> (gb_operation_work), can drop the active count, while message_send is
-> running.
-> The core does call message_cancel before dropping the active count,
-> but in most normal circumstances, cancelling an operation that is
-> already writing over a protocol (UART) is not really possible. So we
-> are only left with making the core wait for the said write to complete
-> instead of making active count 0 while message_send is in progress.
-> The patch takes a second reference and active count before the send
-> and drop them once it returns. If the connection starts tearing down
-> between the two calls, return 0 and let the cancel complete the
-> operation.
-> Since it took at least me a while to truely understand what the initial
-> sashiko-bot report meant, here is an example:
->        Thread A                     Thread B + worker                  ac=
-tive
->        ------------------------     ------------------------------     --=
-----
->   1    get_active()                                                      1
->   2    gb_message_send()
->   3      GbNode::write() ...
->   4      ... blocked                state =3D DISCONNECTING
->   5      ... blocked                gb_operation_cancel()
->   6      ... blocked                  result_set(-ESHUTDOWN)
->   7      ... blocked                  queue_work(completion)
->   8      ... blocked                  wait_event(!active)  [sleeps]
->   9      ... blocked                [worker] gb_operation_work()
->  10      ... blocked                [worker]   put_active()   [:292]     0
->  11      ... blocked                  wait_event wakes, returns       <- =
-too early
->  12      ... blocked                gb_module_del() returns
->  13      ... blocked                [softsvc] Module::drop finishes
->  14      ... blocked                serdev port closed, unbind done   <- =
-bad
->  15      write() returns
->  16    return to caller
->
-> This patch simply takes an extra active count when calling
-> gb_message_send. in core. It also treats both requests and response
-> the same, i.e. clear an active count when gb_message_sent() is
-> called. Earlier, this was only being done for responses.
->
-> Signed-off-by: Ayush Singh <ayush@beagleboard.org>
+> I've tested 'threadirqs' with !RT and I observe the same thing as with RT.
 
-[Severity: Medium]
-Does the third paragraph of the commit message match the actual code?
+Not a surprise.
 
-It says the patch drops the second reference and active count once
-gb_message_send() returns and returns 0 if the connection starts tearing do=
-wn
-between the two calls.  The implementation instead acquires both active cou=
-nts
-atomically under one connection->lock via __gb_operation_get_active() and
-drops the second count in greybus_message_sent(), which runs asynchronously
-for drivers such as es2.
+Let's look how level interrupt controllers work in general:
 
-The final paragraph also misspells greybus_message_sent() as gb_message_sen=
-t()
-and has a stray period in "gb_message_send. in core.".  In addition, the
-comment in greybus_message_sent() keeps the obsolete response-only paragraph
-directly above the new unified description.
+Hardware			CPU
 
-[Severity: Low]
-This fixes a connection teardown active-count race introduced when
-per-connection active-operation tracking was added.  Should this include:
+Line is raised
+                                interrupt is raised
+                                  interrupt()
+                                    handle_level_irq()
+                                      mask_ack()
+                                      device_handler()
+Line is cleared                                       ...
+                                      unmask()
 
-  Fixes: 008974cb528d ("greybus: operation: fix connection tear down")
+The mask_ack() does two things:
 
-> diff --git a/drivers/greybus/operation.c b/drivers/greybus/operation.c
-> index 7e12ffb2dd60d..a9eada39ec793 100644
-> --- a/drivers/greybus/operation.c
-> +++ b/drivers/greybus/operation.c
+    1) It masks the interrupt so the it can't be raised again until the
+       device handler completed. That's required because with level type
+       the interrupt line stays raised until the device handler cleared
+       it in the device.
 
-[ ... ]
+    2) It acks the interrupt, which resets the logic in the interrupt
+       chip to raise the interrupt in the CPU again.
+       
+So if ACK happens without masking the interrupt stays asserted or the
+ACK might cause a 1-0-1 transition in some chips.
 
-> @@ -758,11 +772,17 @@ int gb_operation_request_send(struct gb_operation *=
-operation,
->  	gb_operation_result_set(operation, -EINPROGRESS);
-> =20
->  	/*
-> -	 * Get an extra reference on the operation. It'll be dropped when the
-> -	 * operation completes.
-> +	 * Take two references and active counts. One is dropped when the
-> +	 * operation completes, the other when the host driver is done with the
-> +	 * request, so that cancelling the operation waits for both. Take both
-> +	 * counts under one lock, so the operation can't be cancelled in betwee=
-n.
->  	 */
->  	gb_operation_get(operation);
-> -	ret =3D gb_operation_get_active(operation);
-> +	gb_operation_get(operation);
-> +
-> +	spin_lock_irqsave(&connection->lock, flags);
-> +	ret =3D __gb_operation_get_active(operation, 2);
-> +	spin_unlock_irqrestore(&connection->lock, flags);
->  	if (ret)
->  		goto err_put;
+Threaded mode does not really change this:
 
-[Severity: Low]
-This isn't a bug, but __gb_operation_get_active() is only called from
-gb_operation_get_active() and here, and no other work is done under
-connection->lock.  Having a locked helper take the count argument would avo=
-id
-open-coding spin_lock_irqsave()/spin_unlock_irqrestore() in
-gb_operation_request_send().
+     interrupt is raised
+       interrupt()
+         handle_level_irq()
+           mask_ack()
+           wake_thread()
+           return	// interrupt stays masked
 
-[ ... ]
+     thread()
+       device_handler()
+       unmask()
 
-> @@ -779,8 +799,10 @@ int gb_operation_request_send(struct gb_operation *o=
-peration,
-> =20
->  err_put_active:
->  	gb_operation_put_active(operation);
-> +	gb_operation_put_active(operation);
->  err_put:
->  	gb_operation_put(operation);
-> +	gb_operation_put(operation);
-> =20
->  	return ret;
->  }
+All what changes is the timing.
 
-[Severity: High]
-Can err_put_active underflow operation->active and double-put operation if
-gb_operation_cancel() runs while a failing gb_message_send() is in progress?
+So this sequence:
 
-While gb_message_send() is sleeping (for example in hdlc_tx_frames() in
-drivers/greybus/gb-beagleplay.c before returning an error), connection
-teardown can cancel the operation and queue gb_operation_work():
+   pending = read(STATUS) & read(ENABLE);
 
-CPU0                      CPU1                        kworker
-gb_operation_request_send()
-  __gb_operation_get_active(..., 2)
-  gb_message_send()
-                            gb_operation_cancel()
-                              result_set(-ESHUTDOWN)
-                              queue_work(&op->work)
-                              wait_event(!is_active)
-                                                      gb_operation_work()
-                                                        op->callback(op)
-                                                        put_active() [2->1]
-                                                        put()
-  /* returns error */
-  err_put_active:
-    put_active() [1->0]
-    put_active() [0->-1]  <-- active underflow
-    put()
-    put()                 <-- extra put / use-after-free
+   write(pending, STATUS);
 
-Because gb_operation_is_active() converts signed int operation->active to
-bool, -1 stays true permanently and gb_operation_cancel() hangs in
-wait_event() while holding connection->mutex.  The extra gb_operation_put()
-causes a use-after-free on operation, and returning non-zero after
-operation->callback() has already run causes async callers such as
-gb_loopback_async_operation() to double free op_async and underflow
-outstanding_operations.
+   pending &= read(STATUS);
 
-Even if cancellation does not race during gb_message_send(), calling
-gb_operation_put_active() twice in separate lock sections leaves operation =
-on
-connection->operations with active =3D=3D 1 in between.  If gb_operation_wo=
-rk()
-runs after err_put_active instead of before, operation can also be freed wh=
-ile
-operation->work is still queued.
+does not make sense for a sanely designed level type controller which
+usually does:
 
-On gb_message_send() failure, calling gb_operation_result_set(operation, re=
-t)
-can arbitrate completion ownership: if it returns true, drop both active
-counts under one connection->lock and both krefs and return ret; otherwise
-drop only the host driver's active count and kref and return 0.
+   STATUS = LINESTATE & ENABLED
 
-[ ... ]
+and if it has multiple input lines then the output is simply:
 
-> @@ -892,15 +917,15 @@ void greybus_message_sent(struct gb_host_device *hd,
->  				"%s: error sending response 0x%02x: %d\n",
->  				connection->name, operation->type, status);
->  		}
-> -
-> -		gb_operation_put_active(operation);
-> -		gb_operation_put(operation);
->  	} else if (status || gb_operation_is_unidirectional(operation)) {
->  		if (gb_operation_result_set(operation, status)) {
->  			queue_work(gb_operation_completion_wq,
->  				   &operation->work);
->  		}
->  	}
-> +
-> +	gb_operation_put_active(operation);
-> +	gb_operation_put(operation);
->  }
+    OUTLINE = STATUS(0) | STATUS(1) .... | STATUS(N)
 
-[Severity: Medium]
-Now that greybus_message_sent() drops the second active count for outgoing
-requests, can gb_operation_cancel() hang if operation->errno was already set
-before teardown?
+From your code and comments it seems STATUS is latched which does not
+make sense.
 
-With an async host driver such as es2, if gb_connection_recv_response() set=
-s a
-non-ETIMEDOUT result before the bulk-OUT URB completes, gb_operation_work()
-does not cancel the request message and drops operation->active from 2 to 1.
-A subsequent gb_operation_cancel() then skips gb_message_cancel():
+But even then it does not explain how the status bit stays raised with
+the mask_ack() sequence of the level handler.
 
-drivers/greybus/operation.c:gb_operation_cancel() {
-	...
-	if (gb_operation_result_set(operation, errno)) {
-		gb_message_cancel(operation->request);
-		queue_work(gb_operation_completion_wq, &operation->work);
-	}
-	trace_gb_message_cancel_outgoing(operation->request);
+That makes me very confident that these SoCs are redefining the future
+for space and mission critical applications :)
 
-	atomic_inc(&operation->waiters);
-	wait_event(gb_operation_cancellation_queue,
-		   !gb_operation_is_active(operation));
-	...
-}
+Thanks,
 
-If the bulk-OUT URB is stalled, greybus_message_sent() never runs and
-teardown blocks indefinitely in wait_event() while holding connection->mute=
-x,
-unlike gb_operation_cancel_incoming() which cancels the message even when
-gb_operation_result_set() returns false.
+        tglx
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-gb-uart-tr=
-ansport-v6-0-668b333ae71d@beagleboard.org?part=3D1
+
+
