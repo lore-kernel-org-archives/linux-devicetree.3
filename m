@@ -1,64 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410719;
-	b=jDcZZXMvwxbU3BZQXv/fcDZK5YuFbrU+FbTQYDEKXR9oHvM3xUI4+rtTSmf5QTZQ5Keo
-	 6nNTJ0uHXC7xp2djQb8CmIi3YMC/suGQ/grYy+8PjjbnUi2oa/Y5//KQwNK/cnYsxMVwP
-	 0P4BGqUd1W3ZadklRA+99ZP5StqIy4HR6enXQmp4x9GXvP7ofMU90C0XNScD1f4wWqcas
-	 /y0hKVPbNyQmNnaWZEYkrfdnwqsy71zAfTgtXuQtGK7XOarC2EKNmVyBU4hmnKdFBrEyD
-	 qKRUKz+eAkDdKC9/Y6QKFeZM2phj8FizT2E8MGMK3z5Wc7K+SNIo2PemRkeEVy2A1UA==
+	t=1796410745;
+	b=toyDhSIRYF2WDwQ2QXdznDZHAp42BsgSylUkidrby7hT6lVUDeDJ746ftfVRNgjuMUd4
+	 VxysX97NTOW+9mJwwGW0CVncn1k11qGafmHrMF/MKTaNAwXpol1ljN56T/YHNy3LMxTSS
+	 53rDTfEKnfHLhNa5+j2uTZe1nBcf8BEgs9BeXLK2jj3vLExPdMMPgNgsz6cT6trO4Hg55
+	 fpjnEHVsoydDyJd4F5jWExMoe8cAdCUYoQ41i8D4E6kOJX4CE2RlmLh/c3SB6xeO1LYkW
+	 DDLvVABNNf2USVi73xxZ5aO+PuWIoR76wOPU4Oek2rGQWIb5PSbEOUUZfCajn6/7nDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410719;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EPgbVTohpl9/1edCrAWU/Zt36pXgabrG3aZJCVdqhkc=;
-	b=Tj/QG/Tt5Uof4SJuOZ6RNXzStUYI5UsvOpDX/KrSJPM0zYR0tAJnolgyZg9TfK8fZaxw
-	 D78LHJk9WHLpmWiT8lhyok6wgG33BHjv12usDldEeRxEWUcMPGDuPBVhtVvO1E22j3vg9
-	 5tB8S+p+PS3VJt4a+St8ortpbArgd0DVT11lCyKuvDWehSFAxPTyf47ftNV2JDt1ollDW
-	 ytyduZMmTOYyimHqyBSJsilNWhJrUAKwHC/OyAwGcnR7GQn95WFHUvPPQIEEQnfbA3SXo
-	 FStWq4kurQq7fwAKoXevLI61x3Px9udLtDhyZN/D211xwzdJN5fCFXfqisO+YS1d5Tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410745;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=M2zrR9e3BAyFMdOOmfCPdyRJjkYC6EuTohhmZFeYyiw=;
+	b=k7UMecGiFzIvsel+WqF9EJhKz8s8aC8E1fnVzwp/Fm9HJCwo/LBKUa4yqDN954wtJgdb
+	 MSu2lttq3e8oezwf9108ZLdBzsLJ+nTqj0G8vIDbbh+uxd0BMJN9lLpthi4421kT3vGXU
+	 xKkVeEIgCzw8KWlyLspaCMQC8fJDAGqEwCiT6lfMllvL5OrV8Nv4lzmHn0QrhCGCFcP1c
+	 SF5KNS1jWOcguuSQAQ0jWh1mxwdoq7g9VxQlw2fjRPUnwlYPTwPXw8OHR9r5D9LrR+Mo3
+	 mYu9esURoFl+lM+P+/4smYygGBm68dV0dnCxZi5HJjYBTURJ9Ni1/hjMvI8QFdCSwSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phrozen.org;
-	spf=pass smtp.mailfrom=phrozen.org;
-	arc=none smtp.remote-ip=46.4.11.11
-Received: from nbd.name (nbd.name [46.4.11.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+B2OurA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC26606A32D;
-	Fri,  4 Dec 2026 18:58:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DC26606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
-Received: from [2a04:4540:1400:b6fc:7b90:6b35:724f:c910] (helo=bertha10..)
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xZYUI-00Cits-27;
-	Fri, 04 Dec 2026 19:58:30 +0100
-From: John Crispin <john@phrozen.org>
-To: Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ray Liu <ray.liu@airoha.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	devicetree@vger.kernel.org,
-	lei.dong@airoha.com,
-	Linqi.zhang@airoha.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	Rajeev.kumar@airoha.com,
-	upstream@airoha.com,
-	Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: [PATCH v2 2/2] spi: airoha: add support for AN7589
-Date: Fri,  4 Dec 2026 19:58:23 +0100
-Message-Id: <20261204185823.3797250-3-john@phrozen.org>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204185823.3797250-1-john@phrozen.org>
-References: <20261204185823.3797250-1-john@phrozen.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A84606A32C;
+	Fri,  4 Dec 2026 18:59:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+B2OurA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4D231F00936;
+	Fri,  4 Dec 2026 18:59:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796410745;
+	bh=M2zrR9e3BAyFMdOOmfCPdyRJjkYC6EuTohhmZFeYyiw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=F+B2OurAxET+r6gwQsQGJHOr+cer3u4vV4RcAzApp0ZscW215BH8BlaC90AKjGRwr
+	 bQ2G2yf6W1Mw1ZoN5yM4ior4clUroaHHGsxI0hatEj25jxEoZZz4WHS8rQ/CgJAcsU
+	 iIMmjLgcBgGld4R0jMUq4Go7Txw0xVqFncvZ04aivVpDKvNitpBvXDt7Ct1P1fEG6Y
+	 HThDV1A/i5Nm5r+UdMXgEPEdj5x8wiGACvXQ3jcjSXY/apQG8SzU+TFZUgM7TLIDOk
+	 9HlvIMtVbVzdbzrayyUUrLReLpZ/vqQlB1jSsx1qZiYXRI0GsfB5o0co2k1IpfUq7u
+	 yNu4iDOm/WBoA==
+Date: Fri, 4 Dec 2026 12:59:01 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Karthik S <karthik.s@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] arm64: dts: qcom: qcs6490-rb3gen2: Add WCD headset
+ playback and record for qcs6490-rb3gen2 industrial mezzanine
+Message-ID: <axMNHL2nK7x3aWlt@zenbook>
+References: <20261022125503.1231758-1-karthik.s@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,136 +58,213 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261022125503.1231758-1-karthik.s@oss.qualcomm.com>
 
-The AN7589 NFI takes a 36 bit DMA address: the upper 4 bits go into a
-second register at 0x88. Add match data with the width of the DMA
-address, use it for the DMA mask and write the upper register only on
-the AN7589, so the EN7581 and EN7523 never touch an offset they do not
-document.
+On Thu, Oct 22, 2026 at 06:25:03PM +0530, Karthik S wrote:
+> Add WCD playback and capture DAI link to sound node. Add WCD
+> codec node and corresponding soundwire nodes to perform
+> headset playback and record.
+> 
 
-Signed-off-by: John Crispin <john@phrozen.org>
----
-Changes in v2:
-- Fail the probe when there is no match data (Mark).
+Doesn't pass dt-validate, please try again.
 
- drivers/spi/spi-airoha-snfi.c | 53+++++++++++++++++++++++++++++------
- 1 file changed, 45 insertions(+), 8 deletions(-)
+> ---
+> Changes since v2:
+>     - Updated sound card model name to "QCS6490-RB3Gen2-Industrial-Mezz".
+>     - Fixed changelog placement (moved to below ---).
+> 
+> Changes since v1:
+>     - "audio-codec" node moved before "regulator".
+>     - renaming node from "audio-codec-0" to "audio-codec".
+>     - dt-nodes sorted alphabetically.
+>     - patchwise run on the patch and indentation errors fixed.
+> 
+> Link: https://lore.kernel.org/all/eab2d0b8-a949-47d8-b953-fe34bd2fd869@kernel.org/ [v2]
+> Signed-off-by: Karthik S <karthik.s@oss.qualcomm.com>
 
-diff --git a/drivers/spi/spi-airoha-snfi.c b/drivers/spi/spi-airoha-snfi.c
-index 95bfde7c8e7f..aa4b56d1d5cb 100644
---- a/drivers/spi/spi-airoha-snfi.c
-+++ b/drivers/spi/spi-airoha-snfi.c
-@@ -132,6 +132,8 @@
- #define REG_SPI_NFI_STA				0x0060
- #define REG_SPI_NFI_FIFOSTA			0x0064
- #define REG_SPI_NFI_STRADDR			0x0080
-+#define REG_SPI_NFI_STRADDR_2			0x0088
-+#define SPI_NFI_STRADDR_2_ADDR_HI		GENMASK(3, 0)
- #define REG_SPI_NFI_FDM0L			0x00a0
- #define REG_SPI_NFI_FDM0M			0x00a4
- #define REG_SPI_NFI_FDM7L			0x00d8
-@@ -218,13 +220,33 @@ enum airoha_snand_cs {
- 	SPI_CHIP_SEL_LOW,
- };
- 
-+struct airoha_snand_data {
-+	u8 dma_addr_bits;
-+};
-+
- struct airoha_snand_ctrl {
- 	struct device *dev;
- 	struct regmap *regmap_ctrl;
- 	struct regmap *regmap_nfi;
- 	struct clk *spi_clk;
-+	const struct airoha_snand_data *data;
- };
- 
-+static int airoha_snand_set_dma_addr(struct airoha_snand_ctrl *as_ctrl,
-+				     dma_addr_t dma_addr)
-+{
-+	int err;
-+
-+	err = regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
-+			   lower_32_bits(dma_addr));
-+	if (err || as_ctrl->data->dma_addr_bits <= 32)
-+		return err;
-+
-+	return regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR_2,
-+			    FIELD_PREP(SPI_NFI_STRADDR_2_ADDR_HI,
-+				       upper_32_bits(dma_addr)));
-+}
-+
- static int airoha_snand_set_fifo_op(struct airoha_snand_ctrl *as_ctrl,
- 				    u8 op_cmd, int op_len)
- {
-@@ -647,9 +669,7 @@ static ssize_t airoha_snand_dirmap_read(struct spi_mem_dirmap_desc *desc,
- 	if (err)
- 		goto error_dma_mode_off;
- 
--	/* set dma addr */
--	err = regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
--			   dma_addr);
-+	err = airoha_snand_set_dma_addr(as_ctrl, dma_addr);
- 	if (err)
- 		goto error_dma_unmap;
- 
-@@ -836,9 +856,7 @@ static ssize_t airoha_snand_dirmap_write(struct spi_mem_dirmap_desc *desc,
- 	if (err)
- 		goto error_dma_mode_off;
- 
--	/* set dma addr */
--	err = regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
--			   dma_addr);
-+	err = airoha_snand_set_dma_addr(as_ctrl, dma_addr);
- 	if (err)
- 		goto error_dma_unmap;
- 
-@@ -1051,8 +1069,23 @@ static const struct regmap_config spi_nfi_regmap_config = {
- 	.max_register	= REG_SPI_NFI_SNF_NFI_CNFG,
- };
- 
-+static const struct airoha_snand_data airoha_en7581_snand_data = {
-+	.dma_addr_bits = 32,
-+};
-+
-+static const struct airoha_snand_data airoha_an7589_snand_data = {
-+	.dma_addr_bits = 36,
-+};
-+
- static const struct of_device_id airoha_snand_ids[] = {
--	{ .compatible	= "airoha,en7581-snand" },
-+	{
-+		.compatible	= "airoha,an7589-snand",
-+		.data		= &airoha_an7589_snand_data,
-+	},
-+	{
-+		.compatible	= "airoha,en7581-snand",
-+		.data		= &airoha_en7581_snand_data,
-+	},
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(of, airoha_snand_ids);
-@@ -1073,6 +1106,9 @@ static int airoha_snand_probe(struct platform_device *pdev)
- 
- 	as_ctrl = spi_controller_get_devdata(ctrl);
- 	as_ctrl->dev = dev;
-+	as_ctrl->data = device_get_match_data(dev);
-+	if (!as_ctrl->data)
-+		return -ENODEV;
- 
- 	base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(base))
-@@ -1114,7 +1150,8 @@ static int airoha_snand_probe(struct platform_device *pdev)
- 		}
- 	}
- 
--	err = dma_set_mask(as_ctrl->dev, DMA_BIT_MASK(32));
-+	err = dma_set_mask(as_ctrl->dev,
-+			   DMA_BIT_MASK(as_ctrl->data->dma_addr_bits));
- 	if (err)
- 		return err;
- 
--- 
-2.34.1
+Look at other patches on the list, none of them has this here. In fact,
+use b4 to prepare and send you patches instead of making these kind of
+manual mistakes.
 
+Thanks,
+Bjorn
+
+> ---
+>  .../qcs6490-rb3gen2-industrial-mezzanine.dtso | 133 ++++++++++++++++++
+>  1 file changed, 133 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-industrial-mezzanine.dtso b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-industrial-mezzanine.dtso
+> index 46bb52c667a4..e9713ec71dbf 100644
+> --- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-industrial-mezzanine.dtso
+> +++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-industrial-mezzanine.dtso
+> @@ -6,11 +6,35 @@
+>  /dts-v1/;
+>  /plugin/;
+>  #include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/sound/qcom,q6afe.h>
+>  #include <dt-bindings/clock/qcom,gcc-sc7280.h>
+>  #include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
+>  
+>  &{/} {
+>  
+> +	wcd9370: audio-codec {
+> +		compatible = "qcom,wcd9370-codec";
+> +
+> +		pinctrl-0 = <&wcd_default>;
+> +		pinctrl-names = "default";
+> +
+> +		reset-gpios = <&tlmm 83 GPIO_ACTIVE_LOW>;
+> +		vdd-buck-supply = <&vph_pwr>;
+> +		vdd-rxtx-supply = <&vph_pwr>;
+> +		vdd-px-supply = <&vph_pwr>;
+> +		vdd-mic-bias-supply = <&vph_pwr>;
+> +		qcom,micbias1-microvolt = <1800000>;
+> +		qcom,micbias2-microvolt = <1800000>;
+> +		qcom,micbias3-microvolt = <1800000>;
+> +		qcom,micbias4-microvolt = <1800000>;
+> +		qcom,hphl-jack-type-normally-closed = <1>;
+> +		qcom,ground-jack-type-normally-closed = <1>;
+> +		qcom,rx-device = <&wcd937x_rx>;
+> +		qcom,tx-device = <&wcd937x_tx>;
+> +
+> +		#sound-dai-cells = <1>;
+> +	};
+> +
+>  	vreg_0p9: regulator-0v9 {
+>  		compatible = "regulator-fixed";
+>  		regulator-name = "VREG_0P9";
+> @@ -48,6 +72,14 @@ st33htpm0: tpm@0 {
+>  	};
+>  };
+>  
+> +&lpass_rx_macro {
+> +	status = "okay";
+> +};
+> +
+> +&lpass_tx_macro {
+> +	status = "okay";
+> +};
+> +
+>  &pcie0 {
+>  	perst-gpios = <&tlmm 87 GPIO_ACTIVE_LOW>;
+>  
+> @@ -244,6 +276,101 @@ pcie@0,1 {
+>  	};
+>  };
+>  
+> +&sound {
+> +	model = "QCS6490-RB3Gen2-Industrial-Mezz";
+> +	audio-routing = "SpkrLeft IN", "WSA_SPK1 OUT",
+> +		"SpkrRight IN", "WSA_SPK2 OUT",
+> +		"IN1_HPHL", "HPHL_OUT",
+> +		"IN2_HPHR", "HPHR_OUT",
+> +		"AMIC2", "MIC BIAS2",
+> +		"TX SWR_ADC1", "ADC2_OUTPUT",
+> +		"VA DMIC0", "vdd-micb",
+> +		"VA DMIC1", "vdd-micb",
+> +		"VA DMIC2", "vdd-micb",
+> +		"VA DMIC3", "vdd-micb";
+> +
+> +	wcd-capture-dai-link {
+> +		link-name = "WCD Capture";
+> +
+> +		codec {
+> +			sound-dai = <&wcd9370 1>, <&swr1 0>, <&lpass_tx_macro 0>;
+> +		};
+> +
+> +		cpu {
+> +			sound-dai = <&q6apmbedai TX_CODEC_DMA_TX_3>;
+> +		};
+> +
+> +		platform {
+> +			sound-dai = <&q6apm>;
+> +		};
+> +	};
+> +
+> +	wcd-playback-dai-link {
+> +		link-name = "WCD Playback";
+> +
+> +		codec {
+> +			sound-dai = <&wcd9370 0>, <&swr0 0>, <&lpass_rx_macro 0>;
+> +		};
+> +
+> +		cpu {
+> +			sound-dai = <&q6apmbedai RX_CODEC_DMA_RX_0>;
+> +		};
+> +
+> +		platform {
+> +			sound-dai = <&q6apm>;
+> +		};
+> +	};
+> +};
+> +
+> +&swr0 {
+> +	status = "okay";
+> +
+> +	wcd937x_rx: codec@0,4 {
+> +		compatible = "sdw20217010a00";
+> +		reg = <0 4>;
+> +
+> +		/*
+> +		 * WCD9370 RX Port 1 (HPH_L/R)       <==>    SWR1 Port 1 (HPH_L/R)
+> +		 * WCD9370 RX Port 2 (CLSH)          <==>    SWR1 Port 2 (CLSH)
+> +		 * WCD9370 RX Port 3 (COMP_L/R)      <==>    SWR1 Port 3 (COMP_L/R)
+> +		 * WCD9370 RX Port 4 (LO)            <==>    SWR1 Port 4 (LO)
+> +		 * WCD9370 RX Port 5 (DSD_L/R)       <==>    SWR1 Port 5 (DSD)
+> +		 */
+> +		qcom,rx-port-mapping = <1 2 3 4 5>;
+> +
+> +		/*
+> +		 * Static channels mapping between slave and master rx port channels.
+> +		 * In the order of slave port channels, which is
+> +		 * hph_l, hph_r, clsh, comp_l, comp_r, lo, dsd_r, dsd_l.
+> +		 */
+> +		qcom,rx-channel-mapping = /bits/ 8 <1 2 1 1 2 1 1 2>;
+> +	};
+> +};
+> +
+> +&swr1 {
+> +	status = "okay";
+> +
+> +	wcd937x_tx: codec@0,3 {
+> +		compatible = "sdw20217010a00";
+> +		reg = <0 3>;
+> +
+> +		/*
+> +		 * WCD9370 TX Port 1 (ADC1)               <=> SWR2 Port 2
+> +		 * WCD9370 TX Port 2 (ADC2, 3)            <=> SWR2 Port 2
+> +		 * WCD9370 TX Port 3 (DMIC0,1,2,3 & MBHC) <=> SWR2 Port 3
+> +		 * WCD9370 TX Port 4 (DMIC4,5,6,7)        <=> SWR2 Port 4
+> +		 */
+> +		qcom,tx-port-mapping = <1 1 2 3>;
+> +
+> +		/*
+> +		 * Static channel mapping between slave and master tx port channels.
+> +		 * In the order of slave port channels which is adc1, adc2, adc3,
+> +		 * mic0, dmic1, mbhc, dmic2, dmic3, dmci4, dmic5, dmic6, dmic7.
+> +		 */
+> +		qcom,tx-channel-mapping = /bits/ 8 <1 2 1 1 2 3 3 4 1 2 3 4>;
+> +	};
+> +};
+> +
+>  &tlmm {
+>  	pcie0_tc9563_resx_n: pcie0-tc9563-resx-state {
+>  		pins = "gpio78";
+> @@ -283,6 +410,12 @@ pcie1_tc9563_resx_n: pcie1-tc9563-resx-state {
+>  		output-enable;
+>  	};
+>  
+> +	wcd_default: wcd-reset-n-active-state {
+> +		pins = "gpio83";
+> +		function = "gpio";
+> +		drive-strength = <16>;
+> +		bias-disable;
+> +	};
+>  };
+>  
+>  &wifi {
+> -- 
+> 2.34.1
+> 
