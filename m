@@ -1,41 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370195;
-	b=wB8zjJiQbzWYYKsVScrWZwySCu9MC1hDtgXs8RnPfBgGI7SI0KZdP9D8dv2baBQbbXgM
-	 yYDnNf70LZcxtR7j4ylXzDLL8Ie28EIYkXXaB/Haw1pBge0uTVxovFxcZtdxYuoM3s7tL
-	 b5eOBXm5p1sfUQyGmOLzMQkGmd8Lnmw/zlUX65C+rm1FivYchxspc3bapiFLtjhx9LQAs
-	 iwY4GxUIjQ6kH3CmuhzjB0WJwfwpRTGZ6wR+VBFWcJx0EVhOoclb5p9SHmGc2RxlaUPPU
-	 V/a1TQXkZmQOjIqLdGlj4dqaE79YbzYgmn7cWQOPsIbJ72WGDcta79dFYw6GC5t7Wyg==
+	t=1796370213;
+	b=xJMkb4oIWbYHJAbfaheZv8lInBltmylEH9oxVHsk4jfCVrd7RvBQY1IkIQ1UhHQqoV+X
+	 28ucNzq96kNgVFgmvC7ChUyi6FI7/tyR4C86cwsqQzcsbTUpwYgQZ0Ci/kZhfwOZJz3wU
+	 ePkbOF5DnP8p3JdNu7GRXqjlDwY4sV8gRto+kjwVKMxd2FFx+p5CCdRpy9I7nxbL0RDSz
+	 pk97KkNqC+hvNrqHrwNQxvx/yvyatJC/wj273tpG+16FM3m69F83SMkWJVmp6+DTLbGFv
+	 OTBRBMo3xoRFL9OdrYz/B5/HspO7qUTfY/CzeJc3X5TIMV6DK6esYMT52lH6Ahyhttg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370195;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=YoZHY73iinl8YKoGwwsi3VD5QDdYJ5oD2lt+V2t2xzI=;
-	b=ihLfV1/tRh2ZYeOLC8AIRM7+RP9lUonbTr0fA3noL0wjgFZ/8rJHbqAWGBHF/wtZ/2/Y
-	 t3A1f0qjB0gjJdboRqDIHDhCVafUDtC04R1wXbBKPSjK+79CKanTpJe25jpc4UmH4KYuo
-	 RaxqCGmojfGV3r2O+j55WEf2G5nuIv44xU+CjbrA5YHxaJMFUJsA5OKhbBn7EFkjP8fJ6
-	 cqJPTX8qrXSGEbOPyDyl+KmJRPKdVVg5wi6sw4SYHEJGsGBiR701OecLMuZi6wE/4rKCt
-	 rZXtgStGLV/Uc3QgrYw/3Aw8KB1+/Td4DtFuKZ3+x/pxuf+P768YMVC1pFZm2G1/UKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370213;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2LyOnJtTRyZrW1XA+WsGzz98ClmnRlzQRPMbLLkNDmM=;
+	b=4WW4HTxK70IqeGE8FgKdCFdhRLh1vEyD76sILA6/zlFabzCZ0PG2O2TB/Wr19SK78xpo
+	 UzWGqW52rSAbQO6IENXNvkpj7loJ3kij6QZsmgJqFsC5el0o8mzfGuKHMhMzqbt8M1kod
+	 k3MzWZM0GlJI86yEIwOgLCMZFZ0f+SOhdBheQyj9zbT58u6DERZDNvZcdK1hqFBStEJeN
+	 /NwchVtoFKvsx2OPU/BrwjrtkEfdZr8aDPm1QkHKjZQiHPBEZVF5xTRE2M5QfITKhI0/j
+	 Nbtglf8jEVOCIm0jISBqzq045UWIceS0l/zyoJ7+1r/SxjgyM6KA0QOITkkDr5RY/Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.53
-Received: from out28-53.mail.aliyun.com (out28-53.mail.aliyun.com [115.124.28.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZWnj2UGb;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F105F60A2620
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 07:43:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F105F60A2620
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07631796|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0273366-0.000126147-0.972537;FP=16392875976997641874|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kGQzmNm_1796370190;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kGQzmNm_1796370190 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 04 Dec 2026 15:43:11 +0800
-Message-ID: <f08a7c0b-4b9f-4492-a790-1e99f65d98c4@motor-comm.com>
-Date: Fri, 4 Dec 2026 15:43:09 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C00BB606A683
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 07:43:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C00BB606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZWnj2UGb
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so3396695e9.0
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 23:43:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796370211; x=1796975011; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2LyOnJtTRyZrW1XA+WsGzz98ClmnRlzQRPMbLLkNDmM=;
+        b=ZWnj2UGbTNNv+ygvWSZiUX6LDWfUA/T5PTnIogL55Kt1e1+2yAJWC//nQAUiYKh/6W
+         rbgtjgKotiBDlqd+ckW10ORLmT3UVc+tUxLEps2FpuSAoZFOAiNUXoCnlU0VQZRJMQbU
+         IUiOrxQTte1xtH0vQLg16FNsa5jio1Ye9pK3GYBUWxmFgZmenQhPtYnrZj1kWpw+4S94
+         p3ZLKIkYkthfgzhvZkpoC57DK2/WGxhSDQ3NX6DLWaqF92DT0dG65xZSQVfmlzpiY2GN
+         uTkuQXpepTSuuezTnU7Ag/eZEAz5r05TRPVaIzdGyWQGb5mEgpaISJtvJ00Mo+TI7eua
+         vEJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796370211; x=1796975011;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2LyOnJtTRyZrW1XA+WsGzz98ClmnRlzQRPMbLLkNDmM=;
+        b=ISMnVkShrf+Cog/XkhfbSThEPtmDQgi8lkS79z7crwtxkINYeeOsKSD0rWQZcGxZmX
+         8M2EBxu99x8ZRaaDA1h8lG0Q4+10JqaGcg++CzYJFPWx5dre+brTtkuykZi6Q0iCh3Tz
+         H1fEXgG+E6jsg8P6e/To+SS2Xt89brRN4TcDbKnBp66bASWUknyYEJsUoxMxCsUAh+HZ
+         MCXI0ycgKM4aJ1mjwkWFF0HLZW/e+jGo8xXt7gbzUP0A8nL2Q/NFn/ZY1S2Bs/0g2b5O
+         /YmMK3SgBmDm/Z0uaa225Zn6ffK6jdCyoVYRVgeUR976o/jIp4G4ffN0inyGGwRNLfz9
+         AKFA==
+X-Forwarded-Encrypted: i=1; AL+hErFJ6tbG5ozlTcYJNpV87ts6W1Tg9cl1KN2X/RaZKqav/AaxGV5QuYzjPtaZAZTbcAsafjJZuWM2kB3F@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vAr3eMwSMae5B1X2RezktB/3P7e1haqQqkfNObywKZXn1LA3n
+	1Xmodx46AszCPrqQ37PLKBSxjxaisAlgYe8hE/69Pr86XGKZsdHjNXWb
+X-Gm-Gg: AZFdTZeQBUrTtytVqece+m0LetkoeOwxf/nGHz8A+sFJUHoFh5phADtkQKkXxjrSfe+
+	IDtn/Bn+tsC+cz3xklvd7K+SLxEuLmFNu24/f4uA9jwoRQU97f4pc6U7pzYd610ul7RdLNbCNpN
+	hKAiWOHftuFJccFqvX1tCAuwn0NgWcbOLxXVYVtdGDcULkcutAUG3GUfWg25BqwePVP9sptS+VA
+	+rRdhmyiKZpfRVqpDef/pVvcxebmu092RXhpscAmWeXPar1h8VYDDChvsy6QKt/tWNF3q33fK4C
+	1X63liy6VEleMufKO5LYsNT0ftQB/+/TEE7kwMOwoIv9gWZqBeP7OCuPEdstVRIqi2vV6YTnYzH
+	Y1Ej05lJLpYkI2cQcBXJIQPnf1nr9YOC2NmdWq7bndXDe1hPG2m25Mqa6SPDOJb2jlnBbAiGnUt
+	QMxOE4E4sTaAahqfOSBvY4WLgwoAE/UmTWRCZeC9qmut53Fbo7L5qxblwQL9uhiWD1iMewS5Xqa
+	fZv3p3sqZ/YEhZJRAAOACZKQm6d79VAc7nsP1De3hzjA+uHkmXxfvInEiO3H9mVKP33+R04xKOb
+	oLtFhvn1jgJ7GjQpcd5T/FGWGcR+wm+ERFZnVEsKfaAsrJ0WP7fhhq3rnt6G1LG3c/0d6CiSvur
+	kifrTbzMJicRnmvE92I4L4K4SUD3SdMFtKZaS7w8uiiGL
+X-Received: by 2002:a05:600c:8b33:b0:49f:e8bf:8f9b with SMTP id 5b1f17b1804b1-4bbeb6ec9c5mr17768435e9.4.1796370211022;
+        Thu, 03 Dec 2026 23:43:31 -0800 (PST)
+Received: from thinkpad16.ts.appmire.be ([94.110.48.221])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe003108asm129692405e9.1.2026.12.03.23.43.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 23:43:30 -0800 (PST)
+From: Jeroen Trappers <jeroen.trappers@gmail.com>
+To: rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	sven@kernel.org,
+	j@jannau.net,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	neal@gompa.dev,
+	towinchenmi@gmail.com,
+	konradybcio@kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jeroen Trappers <jeroen.trappers@gmail.com>
+Subject: [PATCH v2 0/3] Apple T7000 (A8) die temperature sensors and thermal zones
+Date: Fri,  4 Dec 2026 08:43:25 +0100
+Message-ID: <20261204074328.3741080-1-jeroen.trappers@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -45,108 +111,103 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v18 6/6] net: dsa: motorcomm: Add support for
- Motorcomm YT922x
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261202084022.3716891-1-kyle.switch@motor-comm.com>
- <20261202084022.3716891-7-kyle.switch@motor-comm.com>
- <sashiko-outbox-247374@kernel.org>
-Content-Language: en-US
-From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <sashiko-outbox-247374@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The Apple A8 has no thermal zones in Linux today. Unlike Apple Silicon
+Macs, it has no SMC doing thermal management in firmware; on iOS the
+kernel reads the die sensors itself. With nothing reading them, the
+only protection is the hardware failsafe (SoCHOT) at 120 C.
+
+This series adds a binding and a driver for the A8's five die
+temperature sensors, in two blocks: two sensors in the power manager
+(PMGR) and three in the CPU complex (TCC). It also adds thermal zones
+in t7000.dtsi on three of the sensors. The zones throttle the CPUs
+from 70 C, with 90 C hot and 100 C critical.
+
+The register interface is the one iOS drives (AppleT700XTempSensor):
+ - only 32-bit accesses;
+ - a freeze / read / restart of each sensor's accumulator;
+ - no writes to calibration, alarm or SoCHOT registers;
+ - the per-sensor offsets from the tempsensor0..4 nodes of the iPhone 6
+   device tree.
+The driver is adapted from Berkay Kösebay's out-of-tree A9 (S8003)
+driver for the same block.
+
+Changes in v2 (all from the Sashiko review of v1):
+ - Binding: each block is its own node, with its own compatible
+   (apple,t7000-pmgr-thermal and apple,t7000-tcc-thermal) and the
+   sensor index within the block as the cell. This replaces one node
+   with two reg pages, where the TCC page was optional.
+ - Driver: an accumulation interval is never cut shorter than 100 ms,
+   so fast polling cannot starve the accumulator. In v1, a read that
+   found no sample still restarted the interval.
+ - Driver: a sensor without a valid sample for 5 s reads -EIO, and one
+   disabled since probe reads -ENODEV without being restarted. v1 kept
+   returning the last sample forever.
+ - Driver: a sensor is only started once a zone using it is
+   registered. Sensors no zone uses are not written at all; v1 started
+   and then stopped them.
+ - DTS: both CPUs are in the cooling maps.
+ - DTS: the commit message explains why TCC sensors 0 and 1 get no zone
+   yet.
+
+Testing on v2, on an iPhone 6 (N61): the driver is byte-identical on a
+7.3-rc1 based kernel, the iPhone 6 port this work comes from. That
+kernel's n61 device tree has the same two sensor nodes and zones, plus
+a GPU cooling map for a GPU driver that is not upstream. The v7.4-rc5
+tree itself was not booted.
+ - Both nodes bind after a cold boot. The zones read 31.5 / 29.0 /
+   29.8 C idle (CPU complex / SOC0 / SOC1).
+ - 2000 back-to-back reads of the CPU zone return no errors.
+ - The unused TCC sensors 0 and 1 keep the CTL0 value the boot chain
+   left. The three used sensors accumulate while bound, stop on unbind,
+   and start again on rebind.
+ - Two busy cores take the CPU complex sensor from 33 to 62 C in 5 s.
+   It is back at 34 C seconds after the load stops.
+The 70 C throttling step was tested on v1, with the same zones and
+trips: the CPUs stepped to 1128 MHz and held 67-74 C. It was not
+repeated on v2.
+
+On v7.4-rc5, all of these are clean:
+ - a W=1 arm64 build;
+ - checkpatch --strict;
+ - dt_binding_check;
+ - CHECK_DTBS for every t7000 board.
+
+v1: https://lore.kernel.org/r/20261203155600.3911447-1-jeroen.trappers@gmail.com
+
+Tool use (Documentation/process/generated-content.rst): the series was
+written with an LLM coding assistant over a longer working session. The
+assistant drafted:
+ - the driver, adapting the A9 driver to the A8 offsets and the iOS
+   register sequence;
+ - the binding;
+ - the device tree nodes;
+ - the changelogs.
+Under my direction, it also ran the on-device tests and the build and
+schema checks, and made the v2 changes. A separate LLM review pass, with
+the review prompts Sashiko uses, found an issue that was fixed before
+posting. I have reviewed the series and can answer for it.
+
+Jeroen Trappers (3):
+  dt-bindings: thermal: Add Apple T7000 die temperature sensors
+  thermal/drivers/apple: Add T7000 (A8) on-die temperature sensor driver
+  arm64: dts: apple: t7000: Add die temperature sensors and thermal
+    zones
+
+ .../bindings/thermal/apple,t7000-thermal.yaml |  57 ++++
+ MAINTAINERS                                   |   8 +
+ arch/arm64/boot/dts/apple/t7000.dtsi          | 130 ++++++++
+ drivers/thermal/Kconfig                       |  13 +
+ drivers/thermal/Makefile                      |   1 +
+ drivers/thermal/apple_t7000_thermal.c         | 295 ++++++++++++++++++
+ 6 files changed, 504 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+ create mode 100644 drivers/thermal/apple_t7000_thermal.c
 
 
-On 12/3/26 16:40, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] net: dsa: motorcomm: missing teardown op in
->    yt922x_dsa_switch_ops
-> - [Medium] net: dsa: motorcomm: missing mbus_int cleanup in
->    yt922x_dsa_setup()
-> --
->
-> commit f80302457342f670aeeea79ebb7ed0ba554f1c97
-> Author: Kyle Switch <kyle.switch@motor-comm.com>
->
-> net: dsa: motorcomm: Add support for Motorcomm YT922x
->
-> This commit adds basic DSA switch, phylink MAC, and SerDes PCS support
-> for the Motorcomm YT9224 Ethernet switch.
->
->> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
->> index 197dadb1046a4..2a684beac408e 100644
->> --- a/drivers/net/dsa/motorcomm/chip.c
->> +++ b/drivers/net/dsa/motorcomm/chip.c
-> [ ... ]
->> @@ -2699,6 +2718,480 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
-> [ ... ]
->> +static int yt922x_dsa_setup(struct dsa_switch *ds)
->> +{
->> +	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
->> +	struct device *dev = yt921x_priv_to_device(priv);
->> +	struct device_node *np = dev->of_node;
->> +	struct device_node *child;
->> +	int res;
->> +
->> +	mutex_lock(&priv->reg_lock);
->> +	res = yt921x_chip_reset(priv);
->> +	mutex_unlock(&priv->reg_lock);
->> +	if (res)
->> +		return res;
->> +
->> +	/* Register the internal mdio bus. */
->> +	child = of_get_child_by_name(np, "mdio");
->> +	if (child) {
->> +		res = yt921x_mbus_int_init(priv, child);
->> +		of_node_put(child);
->> +		if (res)
->> +			return res;
->> +	}
->> +
->> +	mutex_lock(&priv->reg_lock);
->> +	res = yt922x_chip_setup(priv);
->> +	mutex_unlock(&priv->reg_lock);
->> +	if (res)
->> +		return res;
-> [Severity: Medium]
-> Does this leak priv->mbus_int if yt922x_chip_setup() fails?
->
-> yt921x_mbus_int_init() allocates and registers priv->mbus_int with
-> non-devm mdiobus_alloc() and of_mdiobus_register().  Because
-> dsa_switch_setup() does not call ds->ops->teardown when ds->ops->setup
-> fails, returning directly here leaves the MDIO bus registered with
-> mbus->priv pointing to priv after yt921x_mdio_probe() fails and devres
-> frees priv.  Unlike yt921x_dsa_setup(), this error path does not call
-> yt921x_mbus_int_cleanup.
->
-the mbus_clean code will be added for 922x driver in next patch.
->> +
->> +	/* switch sds pcs setup */
->> +	yt922x_pcs_setup(ds);
->> +
->> +	return 0;
->> +}
->> +
->> +static const struct dsa_switch_ops yt922x_dsa_switch_ops = {
->> +	/* port */
->> +	.get_tag_protocol = yt922x_dsa_get_tag_protocol,
->> +	.phylink_get_caps = yt922x_dsa_phylink_get_caps,
->> +	.port_setup  = yt922x_dsa_port_setup,
->> +	/* chip */
->> +	.setup   = yt922x_dsa_setup,
->> +};
-> [Severity: High]
-> Should yt922x_dsa_switch_ops set .teardown to clean up priv->mbus_int?
->
-> Without .teardown, dsa_switch_teardown() never unregisters or frees
-> priv->mbus_int when the switch is removed in yt921x_mdio_remove() or
-> when dsa_register_switch() fails after setup.  On driver unbind,
-> yt921x_mdio_remove() destroys priv->reg_lock and devres frees priv while
-> priv->mbus_int remains live in the MDIO subsystem, causing a
-> use-after-free in yt921x_mbus_int_read() and yt921x_mbus_int_write().
->
-will be added in next patch.
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+--
+2.47.3
+
