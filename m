@@ -1,57 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394252;
-	b=x/kXuSNvxyPsLkNPN0txTPOGJTd3U1KqgYuFyWgdp7KRygAgTF3GwyV9mtxKGPHelV01
-	 kOEInj8o5stzbYGpDmqjryppWefPXskB1aVjEqtfQ8PQS1ZzF3h7nxV+k/RIq4UdpDWJe
-	 Wr9KoqrS/bDC+o9s6xSMtpSKgyzYLcyu8pn5aDxQTGHGcMEVgONbZlRln7YBvURM9uX/x
-	 6IMnMZOHuymzBzaLuwQT/YFvYFv1rp7RM61vHle4K29fh7JjxwP+AYIXCXxAwQs+OZoKh
-	 0smmLNoOhFBzr3YzAdh1aBYBaI9wiCIvQe+9Oikugn8jxgZOPpxc0W2XwbdHbmsOwdg==
+	t=1796394479;
+	b=H5ABqigCHLnbcmvCrQh8UuSEBOIrTpBWUjTXGReT9/Mo+oQbHGuVZeWtwjM6ChVBTnsj
+	 nBYmoYs4hdo/kDWERIG7kfVPYrlUofe/KeIBvUQk6YuW7agfgNGhKDesiB7BHz1OtU9rM
+	 d9nHZSPStWljrujv+AaVtXXzXBSi1jN6rmH30LtZQhoIsHRnyww5fYLPCJwWb7M300HZ0
+	 gsA6CxCalAxlO1joF5x22ldnXISQ6eeK4vFZjgPA25263ENhpaSL0pnWfC9mT7bTQCGC0
+	 eyA94hEbtKxh//L8AibcinsDz+1Ad6SPPtXbGigW6Q9AElfzQ5ADYdi5tnbU3NyrhKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394252;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zvxsWHxionV85U3E8eaUuDUvGhtGVzRee09fI/8xgJs=;
-	b=v7eQgw4l6ls43AUMaO5WN3/uk6VwsMrl4KspJd24pDxlBjWaR7GPoHuA5yJsfm801b3W
-	 iQlgiwRwe+k2a8Jc7ijDSUYiWqknsAMVBaB5C0zkLIM9gKtxAT27Ni1WU3Z8kgYZKJgEv
-	 fP0eHrcALKzFOurFQNlTnTukrKBkCym6dKHCfzisT4STlvbXeDYiWygEtg+DTrDfM12qV
-	 A8D6AwqY2t/7ZiC1L85h1dckWwx9axFGmzwsJnGSGK8g1TO9J4LTKg9H/RDJCcu1sQ/Cl
-	 scK2BCWXIJGJe6OARQbwzWKi+c+krE1XHVsgmUkxzibo1ITiAucABITrILfKw1x9BVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394479;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=KVQ9fcpsCs0g1SzKP2wr2iIbb89AlsiWgFf/O30kXr8=;
+	b=bW8M6v/DvEPA5l1104rsUzyYIdBXuNn4iGnSM5OBEcFAJjw5TmqbJFoNnQT+C5l969k/
+	 8KBBuCSv81VQQIZ8lfDCN6OJFknQCpeg55UwVselKPfQaiirJn4XOKQ2rcf7cX02eSImD
+	 cwZkQc8QGowMjb8X6GSY/kP6Zd2I/EoDhx36PnJkiKEr5WOHEjdl88292S/gsQwK11cFz
+	 9LUBEB6AZ6PdrEhRbsKReQ5/RJPmC8yvL3gVcLu4GjFCTLxqJ5t682549fwfB4RVlxLnn
+	 xC/tplE8iINkV7UjWgpIHpAWhhJQ/zf0Yr89jsYZ/sg1dcLNH3JFQXZPdLJrlJR3mDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIaow1fZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eq6VPD3o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33EA9606A322;
-	Fri,  4 Dec 2026 14:24:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD7D606A322;
+	Fri,  4 Dec 2026 14:27:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIaow1fZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A14271F000CE;
-	Fri,  4 Dec 2026 14:24:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eq6VPD3o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FEA61F00897;
+	Fri,  4 Dec 2026 14:27:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394251;
-	bh=zvxsWHxionV85U3E8eaUuDUvGhtGVzRee09fI/8xgJs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BIaow1fZ3G4wbS/ljfWuMuvP3cK+3Sn+12IrHgNGn0jrWs/f9kp/RvRUi109u7eXJ
-	 Psv7H2Z/fq5aNeP3Enn5syWNnnA5QmGP9buEBkm9O7IiJyIlcszYt8do3KeVsIY0ra
-	 p6tweAhtRDHrw5DaN8LvxAbQWfFREXwRHhcO+21np2p7RwQA9gzu/OmlxXO2W3sgXR
-	 NxIDQgmIcUIBgPz6XfSBzGN0JwdOzGHhiWTN8sY1IY81hsIFub0bnwVA+CODU4rP1u
-	 d/7DmRaRMucy1bIMXcNcHCUOpTKu0Hnz0YArX3Z94hfR4baWojYyE/fDjYfQx2KSO3
-	 g+1CldmvLEhPg==
-Message-ID: <sashiko-outbox-249965@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 24/24] arm64: dts: qcom: x1e78100-t14s: add WSA
- speaker protection VI feedback
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204113101.1141644-25-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261204113101.1141644-25-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:24:11 +0000
+	s=k20260515; t=1796394479;
+	bh=KVQ9fcpsCs0g1SzKP2wr2iIbb89AlsiWgFf/O30kXr8=;
+	h=From:To:Cc:Subject:Date;
+	b=Eq6VPD3oVjllxT1GrQE9ftaWngGny7Nh0LbSoARvrg8MPj+ROW0c+gS5gewhysjv9
+	 XmOmDueBFMoaLZtFbWi847H9JQjP3yeo6Bhgq7gvWsMzL6OVeDvzhLmxc568nqYKMj
+	 AZvJyztHiOEQ6oN0q37UA4ZSxcZhTgJtsRCpxyseuZ3kv3s2ZvOlsfYt8ay65/6DmV
+	 b5/s3jMsxC31EXMP8+fR9Q5XfzzYh90WR17NMssLQis9zi5K9e7QLkrHjrkDb9/d1F
+	 qtfNuyr24/4EsbJNW0HtzGuuN7IlvJ5/DoWDvXbVUAJ0+AC0zp3NWkDKPBlfU2Pfnx
+	 3UOsBFBVy0RbQ==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Lee Jones <lee@kernel.org>
+Cc: devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Richard GENOUD <richard.genoud@posteo.net>
+Subject: [PATCH v4 00/13] arm64: add Synaptics SL2610 SoCs and RDK boards
+Date: Fri,  4 Dec 2026 22:07:13 +0800
+Message-ID: <20261204140732.31223-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,135 +72,148 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: x1e78100-t14s: duplicate swr0 capture DAIs
-  leak m_rt_count
-- [Medium] ASoC: qcom: sdw: VI stream left in SDW_STREAM_RELEASED breaks
-  prepare after hw_free
-- [Low] arm64: dts: qcom: x1e78100-t14s: wsa-dai-link codec sound-dai
-  exceeds maxItems
-- [Low] arm64: dts: qcom: x1e78100-t14s: off-by-one swr0 VI DAI indices
---
+Add initial support for the Synaptics SL261X SoCs and corresponding
+RDK boards.
 
-commit fbe15e25019853415d9375e16b2bb7773629c92a
-Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+The SL261X SoCs include five pin-to-pin compatible SoCs: SL2611, SL2613,
+SL2615, SL2617, and SL2619.
 
-arm64: dts: qcom: x1e78100-t14s: add WSA speaker protection VI feedback
+Only reset, pinctrl, clk/pll, uart, gpio, i2c, spi, i3c are included in
+this series. The support for Ethernet, USB, SDHCI, CAN, DMAC, XSPI will
+be submitted after this series is merged.
 
-This commit wires up the WSA8845 speaker V/I sense DAIs, SoundWire VI
-capture ports, and WSA macro VI capture DAI on the WSA Playback link in
-the ThinkPad T14s Gen 6 devicetree, and sets #sound-dai-cells to 1 on
-both speaker nodes.
+Since this series may be split once got acks from maintainers. So a
+consolidated MAINTAINERS update will follow once the subsystem series
+have merged, avoiding overlapping changes to the Synaptics entry.
 
-> diff --git a/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi =
-b/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-> index 93c7e3a02041c..2242bbe59d94e 100644
-> --- a/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-> @@ -478,7 +478,11 @@ cpu {
->  			};
-> =20
->  			codec {
-> -				sound-dai =3D <&left_spkr>, <&right_spkr>, <&swr0 0>, <&lpass_wsamac=
-ro 0>;
-> +				sound-dai =3D <&left_spkr 0>, <&right_spkr 0>,
-> +					    <&swr0 0>, <&lpass_wsamacro 0>,
-> +					    <&left_spkr 1>, <&right_spkr 1>,
-> +					    <&swr0 10>, <&swr0 11>,
-> +					    <&lpass_wsamacro 2>;
->  			};
-> =20
->  			platform {
+Another note: the reset driver use "ENOTSUPP" instead of "EOPNOTSUPP"
+to keep unified style with reset core driver.
 
-[Severity: Medium]
-Can listing two swr0 capture DAIs on wsa-dai-link leak stream->m_rt_count?
+Hi Linus Walleij, Conor,
 
-qcom_swrm_stream_alloc_ports() already iterates all slaves on ctrl->bus
-and allocates every mapped master port in one sdw_stream_add_master()
-call, which is why playback only lists <&swr0 0>.
+I didn't split the series in this version, because the same syscon node
+exports reset, pinctl and clk, so I want to collect some acks before
+split.
 
-With both <&swr0 10> and <&swr0 11>, qcom_swrm_hw_params() calls
-sdw_stream_add_master() twice per hw_params on the same capture stream.
-When VISENSE Switch is off (the boot default), both calls pass
-num_ports =3D 0 and leave m_rt->port_list empty:
+And query one question: the reset IDs, clk IDs header files are
+needed by both pinctrl/reset drivers and soc dtsi/dts, so I'm not sure
+how to split the series, any suggestion is appreciated.
 
-drivers/soundwire/stream.c:sdw_stream_add_master() {
-	...
-	if (!sdw_master_port_allocated(m_rt)) {
-		ret =3D sdw_master_port_alloc(m_rt, num_ports);
-		if (ret)
-			goto alloc_error;
+since v3:
+ - use MODULE_LICENSE("GPL")
+ - drop "depend on MFD_SL2610_SYSCON" from RESET_SL2610
+ - drop "depend on MFD_SL2610_SYSCON" from SL2610_CLK too
+ - send out again. I dunno what happened why only 10 patches are
+   out
 
-		stream->m_rt_count++;
-	}
-	...
-}
+since v2:
+ - fix a typo in "GPIO54" offset, 0x887c instead of 0x87c
+ - adopt Philipp suggestions into reset-sl2610.c
+ - put sl2610-syscon.c into mfd/ instead of soc/synapitcs/
+ - dt coding style fixes
+ - Drop bootargs
+ - Split the binding file
+ - move i2c timing properties to board dts
 
-Both calls increment stream->m_rt_count for the same m_rt, while
-qcom_swrm_hw_free() decrements it once, leaking +1 per hw_params/hw_free
-cycle on an open PCM.
+since v1:
+ - rebase on latest rcN
+ - drop some patches which have been merged
+ - let the "gbl" node export pinctrl/reset/clk devices with
+   MFD_CELL_NAME()
+ - use <linux/platform_device.h> instead of <linux/mod_devicetable.h>
+ - adopt some coding suggestions from Uwe
+ - Use 0 and 1 to select normal and strong pull-up on 10-bit pads 
+ - collect Acked-by tag
 
-Once m_rt_count reaches hw_sync_min_links (3 on qcom,soundwire-v2.0.0),
-preparing the stream after enabling VI sense enters the multi_link path in
-sdw_bank_switch() -> sdw_transfer_defer() and fails with -ENOTSUPP because
-qcom_swrm_ops lacks xfer_msg_defer, breaking WSA playback.  Using a single
-swr0 capture DAI avoids the duplicate master registration.
+Jisheng Zhang (13):
+  arm64: kconfig: let ARCH_BERLIN cover Synaptics arm64 SoCs
+  pinctrl: berlin: use u16 instead of u8 for the offset
+  pinctrl: berlin: enable module build support
+  pinctrl: berlin: add optional pinconf support
+  dt-bindings: soc: synaptics: add SL2610 system controllers
+  mfd: synaptics: add SL2610 system controller support
+  reset: add Synaptics SL2610 reset controller support
+  pinctrl: berlin: add Synaptics SL2610 pin controller support
+  clk: berlin: add Synaptics clock controller helpers
+  clk: berlin: add Synaptics SL2610 clocks and PLLs
+  dt-bindings: arm: berlin: add Synaptics SL2610 SoCs and RDK boards
+  arm64: dts: synaptics: add SL2610 family SoCs
+  arm64: dts: synaptics: add SL2610 family RDK boards
 
-[Severity: Low]
-Are the swr0 VI DAI indices off by one here?
+ .../bindings/arm/marvell,berlin.yaml          |  20 +
+ .../synaptics/syna,sl2610-avio-syscon.yaml    |  44 +
+ .../soc/synaptics/syna,sl2610-cpu-syscon.yaml |  58 ++
+ .../soc/synaptics/syna,sl2610-mcu-syscon.yaml |  97 +++
+ .../soc/synaptics/syna,sl2610-soc-syscon.yaml | 104 +++
+ arch/arm64/Kconfig.platforms                  |   4 +-
+ arch/arm64/boot/dts/synaptics/Makefile        |   5 +
+ arch/arm64/boot/dts/synaptics/sl2611-rdk.dts  |  16 +
+ arch/arm64/boot/dts/synaptics/sl2611.dtsi     | 466 +++++++++++
+ arch/arm64/boot/dts/synaptics/sl2613-rdk.dts  |  16 +
+ arch/arm64/boot/dts/synaptics/sl2613.dtsi     |  12 +
+ arch/arm64/boot/dts/synaptics/sl2615-rdk.dts  |  16 +
+ arch/arm64/boot/dts/synaptics/sl2615.dtsi     |  46 ++
+ arch/arm64/boot/dts/synaptics/sl2617-rdk.dts  |  16 +
+ arch/arm64/boot/dts/synaptics/sl2617.dtsi     |  46 ++
+ arch/arm64/boot/dts/synaptics/sl2619-rdk.dts  |  16 +
+ arch/arm64/boot/dts/synaptics/sl2619.dtsi     |  44 +
+ .../boot/dts/synaptics/sl261x-rdk-common.dtsi | 150 ++++
+ drivers/clk/Kconfig                           |   1 +
+ drivers/clk/berlin/Kconfig                    |  33 +
+ drivers/clk/berlin/Makefile                   |   4 +
+ drivers/clk/berlin/clk-sl2610.c               | 360 +++++++++
+ drivers/clk/berlin/sl-clk.c                   | 279 +++++++
+ drivers/clk/berlin/sl-clk.h                   |  31 +
+ drivers/clk/berlin/sl-sysmgr-clk.c            | 241 ++++++
+ drivers/clk/berlin/sl-sysmgr-clk.h            |  44 +
+ drivers/clk/berlin/sl2610-pll.c               | 145 ++++
+ drivers/clk/berlin/sl2610-pll.h               |  14 +
+ drivers/mfd/Kconfig                           |  16 +
+ drivers/mfd/Makefile                          |   1 +
+ drivers/mfd/sl2610-syscon.c                   |  84 ++
+ drivers/pinctrl/berlin/Kconfig                |  16 +
+ drivers/pinctrl/berlin/Makefile               |   1 +
+ drivers/pinctrl/berlin/berlin.c               | 255 +++++-
+ drivers/pinctrl/berlin/berlin.h               |  17 +-
+ drivers/pinctrl/berlin/pinctrl-sl2610.c       | 759 ++++++++++++++++++
+ drivers/reset/Kconfig                         |  12 +
+ drivers/reset/Makefile                        |   1 +
+ drivers/reset/reset-sl2610.c                  | 224 ++++++
+ include/dt-bindings/clock/syna,sl2610.h       | 131 +++
+ include/dt-bindings/reset/syna,sl2610-reset.h |  80 ++
+ 41 files changed, 3905 insertions(+), 20 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-avio-syscon.yaml
+ create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-cpu-syscon.yaml
+ create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-mcu-syscon.yaml
+ create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-soc-syscon.yaml
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2611-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2611.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2613-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2613.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2615-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2615.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2617-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2617.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2619-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2619.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
+ create mode 100644 drivers/clk/berlin/Kconfig
+ create mode 100644 drivers/clk/berlin/clk-sl2610.c
+ create mode 100644 drivers/clk/berlin/sl-clk.c
+ create mode 100644 drivers/clk/berlin/sl-clk.h
+ create mode 100644 drivers/clk/berlin/sl-sysmgr-clk.c
+ create mode 100644 drivers/clk/berlin/sl-sysmgr-clk.h
+ create mode 100644 drivers/clk/berlin/sl2610-pll.c
+ create mode 100644 drivers/clk/berlin/sl2610-pll.h
+ create mode 100644 drivers/mfd/sl2610-syscon.c
+ create mode 100644 drivers/pinctrl/berlin/pinctrl-sl2610.c
+ create mode 100644 drivers/reset/reset-sl2610.c
+ create mode 100644 include/dt-bindings/clock/syna,sl2610.h
+ create mode 100644 include/dt-bindings/reset/syna,sl2610-reset.h
 
-In hamoa.dtsi, swr0 has 9 DOUT ports and 4 DIN ports, and
-qcom_swrm_get_port_config() maps 0-based index i to 1-based master port
-i + 1.  Without .of_xlate_dai_name on qcom_swrm_dai_component,
-snd_soc_get_dlc() resolves the sound-dai cell as a 0-based DAI index.
+-- 
+2.55.0
 
-Passing the 1-based port numbers from qcom,port-mapping as <&swr0 10> and
-<&swr0 11> binds SDW Pin10 (port 11) and SDW Pin11 (unconfigured port 12)
-while omitting SDW Pin9 (port 10), instead of 0-based indices 9 and 10.
-
-While qcom.c currently reads the hardware port numbers from
-slave->m_port_map[], this mixes 0-based and 1-based indexing in the
-devicetree ABI and binds an unconfigured port's DAI.
-
-[Severity: Low]
-Does expanding sound-dai to nine entries break dtbs_check?
-
-The sound node uses compatible =3D "qcom,x1e80100-sndcard", whose binding in
-Documentation/devicetree/bindings/sound/qcom,sm8250.yaml constrains codec
-sound-dai to maxItems: 8.
-
-Either dropping the duplicate swr0 capture DAI or updating maxItems in the
-binding is needed for dtbs_check to pass on
-x1e78100-lenovo-thinkpad-t14s.dtb and
-x1e78100-lenovo-thinkpad-t14s-oled.dtb.
-
-[Severity: Medium]
-Will enabling multi_direction_codecs on wsa-dai-link break prepare after
-hw_free when VISENSE is off?
-
-With <&left_spkr 1> and <&right_spkr 1> added, x1e80100_add_be_ops() sets
-multi_direction_codecs on WSA_CODEC_DMA_RX_0.  When hw_free runs on an
-open playback substream with VISENSE off, qcom_swrm_hw_free() ->
-sdw_stream_remove_master() moves the capture stream to SDW_STREAM_RELEASED.
-
-On a subsequent hw_params with VISENSE still disabled,
-wsa884x_vi_hw_params() returns early without adding a slave and
-sdw_stream_add_master() leaves stream->state at SDW_STREAM_RELEASED:
-
-sound/soc/qcom/sdw.c:qcom_snd_sdw_prepare() {
-	...
-	if (sr_opp && sr_opp->state !=3D SDW_STREAM_ALLOCATED) {
-		ret =3D qcom_snd_sdw_prepare_dir(rtd,
-					       substream->stream ^ 1);
-	...
-}
-
-Because qcom_snd_sdw_prepare() only skips SDW_STREAM_ALLOCATED, it calls
-sdw_prepare_stream() on the released capture stream, which fails with
--EINVAL and tears down playback until the PCM is closed and reopened.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113101.1141=
-644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D24
