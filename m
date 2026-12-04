@@ -1,67 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420410;
-	b=XAVuD5SfPo8nadS+XlnYAfn99EdTxP6ZToEyRrKwabDlx2Df9V6mw9/T3eQUGZz6ZtC7
-	 BkyKUxSP0xrBvxY0CqdLNyg5Ah+OgLtNWXm0EZ2rXXnuLEs57OQdTbGwdm37AvG1ZCzgJ
-	 yRjnmMmLQVzGK/Zn34/a3CO9LhASBEKwu1DOUypecQ3VeDwjXxbxbt+63YP5krPZ+DBK+
-	 i7rmxtOvrZYoIgeterRKkqeK4I502rOYYaORBIWc4EzG/JhrQCeugoK0S6sgoFZzS4XA/
-	 MkiKA1q1s6PXWMIXMessYsrlDkEv3R/EL5UrC15ifmti5Us6PjyEhA6R3cbsc5yZoUQ==
+	t=1796420412;
+	b=YDd8fWFVqQYFwok6zk1FW9x+APJmHXq72K5vaoE64JbLp7CZ3aiKpmWW03gEMDQjHSvC
+	 BFkheMBhjQ4CXYDreJmIekf49Q0BxrGq9do51mpZLPK3TzphQZW/v/uJ+L7Wd4e4umLi2
+	 5xC6JeDxNL0iJ4p9PED50tU4PrY9MaAHH1b29iP+MjKhBbtUieXTKaxi8AFTMA+sF5i+O
+	 aYUBMTo3VMfyhfeYJ20c3KzeHNQFFCzcG7Yk3rgWB/GbZqXSB+B6TA/2jFnDqHr8b9C/B
+	 zrQQ0KpF9jlS6lTEQu5MiDldWZfiWrlVMdpbsWiXdXTMDZxsw0u2JvbUMF2trNWwKVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420412;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=i7vZvb99+FRkr9aN4nergsB5nqwUkzRUE8qvBMZ+14U=;
-	b=wNn5GU0fefsTmr3ZdZ/7j1fZoiIpH6t7z6AGr2ysVMGnjAzgqPRsVygOSSwJJdCLIE83
-	 ekWmpkAvilhAPJb26Sb9jkwNkuOQGcasj++fNNKgyW/QqueQq4Fo31WuDrD4/EB6Opoc9
-	 ionMUOTn/zvvSKqYL4YIszECAK45YAmq+llfilHbrJ44JZPLbQLyTj6bE9VIW9s6ec20k
-	 RoEkq9GL878KrcnVrn2Ppa0sUR3lHr64YmU/y36v+CNTeL/WE9xY185n6TWgQpdXmPxkr
-	 OSIVC0/sb895tKDP6t7/5m+BuCd9Zj8x98cIpQRDSw6bmgmDvLWvvH7j3xFhR2f5SQg==
+	bh=3zeytf81RI3hSKhYlAS0xddbESaaV3eb2OMmSi3aWB8=;
+	b=nkY4Pi4thUFtJ3SIyXGZuPV7BUkgCwAnSI/bAyErtzdN6VBTa80yk1qDfRSYHjoBCHIL
+	 yHyU9sJX8vOeE4e1z18xcoMbA7X8OcWX6E4P6jzxPcIjXwL7PWmFTRXQJL2M+12bn0B2O
+	 JaJdtylUrLZfww0TjRYtZmIZq58Fi/QFg6qI2A4F6uSZ8uElb9onmCl7KysJXjewF/tHK
+	 KI6/cbDYYIr5zKUgFn6ktd4eurAncmBM+aKULFiXd4xTZSQKv49eR0VGpUi6eGB87Ri6Z
+	 KRRTZr/Wyom1QM6JDi6tM4ou5y89iEzwMa3h84UfPtudA348CRKegelbD0Btr9MtosA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YZPMqJ/Y";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWc6e01z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9140606A680;
-	Fri,  4 Dec 2026 21:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1387606A6A2;
+	Fri,  4 Dec 2026 21:40:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZPMqJ/Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1C9A1F00936;
-	Fri,  4 Dec 2026 21:40:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWc6e01z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A49E01F00A06;
+	Fri,  4 Dec 2026 21:40:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420409;
-	bh=i7vZvb99+FRkr9aN4nergsB5nqwUkzRUE8qvBMZ+14U=;
+	s=k20260515; t=1796420412;
+	bh=3zeytf81RI3hSKhYlAS0xddbESaaV3eb2OMmSi3aWB8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YZPMqJ/Y76Mzq0sb0eVS1Vwz7qyrM0ONqUGup9XWH6IWmBSQC6geC5/fqmOXw8bwv
-	 kmqyuB+QabxOQNDmggZv9Ma5NpxZHxtjnf+nJUO8uLBZMzCBgAO6msoSDwT10f2hcp
-	 iKRgLw3JbzOEJNSXHvNW0pALbRv6o6uSX0bvWwUnKX3uv53quvVQcFnRbXwl+JwqLO
-	 MNvyJMYusi011n52EXk3cpCEbOIFyDyPOuDPhZKFAy91YHA9TiUrIz28UhjxierhG5
-	 VhCbogqgAMEPaXCK2PrcT9DyMxT1FFrfwlVu1c4nPnpo3tc3et57y7JsEj/+tlsmou
-	 9kZWw6ag8WHag==
+	b=VWc6e01zivjmfJgPph1r79hiHeoAcfGlCyQUnaMUmJl4gCHiq5FmiDsIInBrVqtUQ
+	 fu1MrCAoLL8weR1G4c6lOO839oF7fPzm1JxJfIhn6rzNw3cQwzvWa7JlJfAv9Rs4Mt
+	 tcTNT76AhIJXShDYvqAxsXrOHEG3MvLmhB419WzNWEcwcVtzPXeOIz7YWMmgzRIaQO
+	 syIbM6bJcT2jBnOmLsO10pe9LxmI0+accJDzgcCN9v9vi0hs17pE9k17oyzp/kQ+VR
+	 fAEYZisTG8i26AOerMzLLL0AJfaBKKTvL+baWHVDjG1fQpfre2Y6RKlaaXTAqnQ4Hi
+	 +B+tE5HeV8Hjg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Linus Walleij <linusw@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Christoph Rudorff <chris@rudorff.com>
-Cc: linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	"Ingo A. Kubbilun" <ingo.kubbilun@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v5 0/3] MSM8916: improve gp2ap002 proximity sensor
-Date: Fri,  4 Dec 2026 15:39:36 -0600
-Message-ID: <179642032015.1328189.16713670076198738038.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: (subset) [PATCH v2 1/2] dt-bindings: arm: qcom: add ASUS Vivobook S16 S3607QA
+Date: Fri,  4 Dec 2026 15:39:39 -0600
+Message-ID: <179642032048.1328189.18066374699874153037.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261106-iio-light-gp2ap002-v5-0-070631a7252c@rudorff.com>
-References: <20261106-iio-light-gp2ap002-v5-0-070631a7252c@rudorff.com>
+In-Reply-To: <20261120201127.90969-2-ingo.kubbilun@gmail.com>
+References: <20261120201127.90969-2-ingo.kubbilun@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,21 +69,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 06 Nov 2026 10:33:25 +0100, Christoph Rudorff wrote:
-> Samsung J5 is equipped with GP2AP002 proximity sensor.
-> Unfortunally the driver wasn't working, no irq received.
+On Fri, 20 Nov 2026 21:10:52 +0100, Ingo A. Kubbilun wrote:
+> Document the ASUS Vivobook S 16 S3607QA, a laptop based on the
+> Snapdragon X X1-26-100 (X1P42100, Purwa).
 > 
-> According to datasheet page 8 "Recommended external circuit",
-> it got tree pins to supply: vio, vdd and vled->leda.
-> 
-> It missed to power up the LED.
+> Developed with the help of an AI coding assistant (Anthropic Claude),
+> which drafted the changes from the Windows ACPI tables, existing device
+> trees and test logs; reviewed, built and tested on the device by the
+> submitter.
 > 
 > [...]
 
 Applied, thanks!
 
-[3/3] arm64: dts: qcom: msm8916-samsung-j5: Add proximity sensor
-      commit: 21003f56f6e6bda6bf7e172563876bc36eb2e41e
+[1/2] dt-bindings: arm: qcom: add ASUS Vivobook S16 S3607QA
+      commit: 2d5554af81e0b60ce2419f1f976c1c0cea3895ae
 
 Best regards,
 -- 
