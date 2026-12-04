@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422091;
-	b=EP1Cmu5nNbvjfIc++Sw6WKPPzE3f0Lk6GAIIZ4zKvwp4uoO6/wDNT7YI1GgnybTgNENR
-	 xzQH9Ve23xAYQ5YbaAnwwQ7cg4O8JQZ+olsvhCZkjTYz/KrAC7NqRrlK5CBhS1t3xwwed
-	 /TtpApjsIeDmKg1qtIh/mesm1lQ2gszhR/AocmzsTfKxIA4eEHwign3CM/LYUK1mV2Ttu
-	 55e1WCRvhCmNafTnq4J5iw9Dig2fjonflWJu0peVWrnk1/J7kyXrj9ZsHDy7mCp9MKcL8
-	 Gn1O64ZzxXk36KTrJtcr4ykO5f00/psGUxJmBo+CLu1UBqWjJCOII/GTnRsGRfezGgA==
+	t=1796422187;
+	b=XRFbbm8E/tX4XiXn+Os7BmA1EyuYaSloWz0kIlOcp5Yph3I0xyEKrDMZG22zWkHDgX0q
+	 cOBahl7e5LluP6q9jofYzbqnFbfXYXBcTsO+pVSO6J0iWUteZkampX2lv/IhVoR2kOEDj
+	 pItTWJPQA9BMVw7kAL+BjpvsNa/lenae+N3x6TO+yx+acJvwnGPS7K16i8WZY1T++DHOz
+	 ZJ/RxPG9s5xTRl0A2dc+77CRGGRZ03LW1cGLHKpd77V8HfCDXKsuUqRKvyaGrgB6Tki38
+	 BHLhPqEY7upeoaG0k91w8RzOeNGIHqsi1Sl5yrj5mhlr6emcaGFEITrpmnUYtxNqWjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422091;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NfHUkI6adGMUVQh3AF6W+Q1xrz8DuUdGLFN0k+ntM3g=;
-	b=FgeasugIH+FJ8/yqa/aVHgTJNSs2/Lpm8Lhn8hMTcWtFkJ1rrpBS9o5hYhxHoDJI5uyo
-	 eEYB/l76bNxHo03JvZs4Pnug7h5/ByFABiLnGPXNxy2YBFdxtfs2B6H0w+xZBR9ogG+7s
-	 uAr+8MrGZkiPtDz0d97QxZI4YrwJdk5FZOHWDBQBqJsbpJE1pD90z2tuhe2QWJ/WrUXGV
-	 6Rug3+gBPz4BqlYAJqbpNH/XTx2A5opJ4zCEOgwAqnnVCnzIQS6Pzz6r6Z0qeG+hVfiJJ
-	 qf2qRZDiIiF6fSKln4W5c2A3pPR7rFZzujwn6yA2iZq7yoqeEwMNZXfc1QCHZX6ViwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422187;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=37m5Ks88RuN2PZh8q+tB/5s/6dbB2Eoaj+eGmG/JncI=;
+	b=D80wb705y25vtyHIf/xHKzO/j7rzSwrhdDeB8iNNgdrqOICxnt9QGVUYqK0/v2cWv58v
+	 Ls0TGT+Zmu+XGxSw6AxiT3wMIBNvtxZwV/tVOamh2xcVFV6cib/vzFiX0qjTPUIAO10Wn
+	 8hD/sVMRgZal0XgSrODoQLaGiUJejD//PPr7h9BM0OaPdUjXwClwdP+6zzw/j4LIABw6E
+	 uVTyU3c7qqPBJAN054KOnhfRdrTvcyHUiFN3+ScBnlO3FEttQM9f72/SDuyp2I5KDMRCN
+	 WyneupQqf3ct4X9+9bmONuo5UIfgm57XySSc1KxJii3+rOy5ulv2f2pM0N314f9jjxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yh+UlgVm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7E+1rkg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C61606A339
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 22:08:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 266E8606A32D;
+	Fri,  4 Dec 2026 22:09:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yh+UlgVm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CF151F00A12
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 22:08:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7E+1rkg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 280561F0093B;
+	Fri,  4 Dec 2026 22:09:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422091;
-	bh=NfHUkI6adGMUVQh3AF6W+Q1xrz8DuUdGLFN0k+ntM3g=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Yh+UlgVmc+0nobZJPLTpqJ1cuN5TBhbU12Cyrt2oExDg68ZjCzGei7wAJ5f3eVylU
-	 /IgTrmx70EA2e1njK7MY8oTPlXBRH0T8o2mXjWU8YuQlpIyJ1aaMsgrplDMaZ/jKta
-	 gUznm0XIQpMAeL3dYL/AKLgKU06Y/8TEvBgIjNVB3aoOYhAt2BZXjmo7dEGS0UXn4j
-	 VF05GMjRMo3/gVQgoyBsFPtRu+bj9AkDkXh4uQbCk8FWFMGFtFoEHcBb2o7QpcQtCo
-	 Ybx2VgjD+YgIBKBJSArOybR0YiQPDKACyFPBYCZRpTamnRb82G4txx/JM/lFEmEJgw
-	 hdTMhAKkMZI5Q==
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3ae22dcfdc3so11845421fa.1
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 14:08:11 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFmU8gKj8DTpJ4YR3rNGSQOJ2U0QUbvQw47oNyOg6dW9QAbbsNsfomob8r0w1rDOznBqk6A96tPNYQa@vger.kernel.org
-X-Gm-Message-State: APuU4Z8mUcEPonu1Fww9AFw41iakpQ30Aov+iyDccUBBUvJJOqDi1Nhy
-	fOPeLbxKWVbvFq0AAHx9qhQIju/I6GFP+vYYHADuY1Soc4qbExaM5vV6AsDrIYnPzklTu7ooGAd
-	bsA32FxXjGRC58r3yvh9JAXcMrKpOO0o=
-X-Received: by 2002:a05:6512:1292:b0:5be:5199:1c11 with SMTP id
- 2adb3069b0e04-5c3861a2623mr896956e87.60.1796422089884; Fri, 04 Dec 2026
- 14:08:09 -0800 (PST)
+	s=k20260515; t=1796422187;
+	bh=37m5Ks88RuN2PZh8q+tB/5s/6dbB2Eoaj+eGmG/JncI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=E7E+1rkg83joiU1x8ejMPjHDMx1NmQk4cWIeNc7gR614sOMgRpLZC9EHAZM7k8Fws
+	 BUKsRt6OOP2nMkvKdubfSDbffF+yHO6M8LfJCk1qk7V2U9aVF40N4r+GstGNwPPJgT
+	 nzs2ULVowOXeXFYSU2y93UaMLBUqMmjYb5F1X7R7To6vLDCvY8EX31mSkphFj3EWfL
+	 bU0KD3DZ/jxhXSuglTDflYq13f0iBMtwcLatZWvoqExB/63BJxOyykcxu0mk51FeIA
+	 dbU+Yb8hWygoU5Mes6yy/gJjV3XS363FImMUNoKcsTpJSQC+tkyQxMaIok/rOSTwX7
+	 ML8GDAZXSyPlQ==
+Date: Fri, 4 Dec 2026 16:09:41 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Rob Clark <robin.clark@oss.qualcomm.com>, 
+	Sean Paul <sean@poorly.run>, Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Marijn Suijten <marijn.suijten@somainline.org>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/6] firmware: qcom: scm: Add
+ qcom_scm_gpu_init_regs_is_available()
+Message-ID: <axM6Eol0ublYe5IN@zenbook>
+References: <20261118-adreno-scm-fallback-v1-0-e99cdbf3121d@oss.qualcomm.com>
+ <20261118-adreno-scm-fallback-v1-1-e99cdbf3121d@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,110 +67,66 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202004636.1969718-1-cl634@andestech.com> <20261202004636.1969718-3-cl634@andestech.com>
-In-Reply-To: <20261202004636.1969718-3-cl634@andestech.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 4 Dec 2026 23:07:51 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=Q9PyGsyHJ+dWghBgEFaqjVWon-+h6j1MiqwNhUJHXKQ@mail.gmail.com>
-X-Gm-Features: Aa3M54r_IRKkFg9y-xXuiGnFhRQ_9kstPRqMC6VPsmoKioHV69qzpGOxI6AUY5U
-Message-ID: <CAD++jL=Q9PyGsyHJ+dWghBgEFaqjVWon-+h6j1MiqwNhUJHXKQ@mail.gmail.com>
-Subject: Re: [PATCH v2 2/3] gpio: atcgpio100: Add ATCGPIO100 GPIO driver
-To: CL Wang <cl634@andestech.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, tim609@andestech.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261118-adreno-scm-fallback-v1-1-e99cdbf3121d@oss.qualcomm.com>
 
-Hi CL,
+On Wed, Nov 18, 2026 at 06:38:25PM +0530, Puranam V G Tejaswi wrote:
+> The Adreno driver asks the secure world to initialize some GPU registers
+> through qcom_scm_gpu_init_regs(), and fails to power up the GPU if this
+> call fails.
+> 
+> Not every secure world implements this call. When it is missing, the
+> call fails in the same way as a real error, so the driver cannot tell
+> the two cases apart.
+> 
+> Add qcom_scm_gpu_init_regs_is_available(), similar to
+> qcom_scm_set_gpu_smmu_aperture_is_available(), so that the driver can
+> check whether the secure world supports the call before making it.
+> 
+> Signed-off-by: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>
 
-thanks for your patch!
+Acked-by: Bjorn Andersson <andersson@kernel.org>
 
-On Wed, Dec 2, 2026 at 1:47=E2=80=AFAM CL Wang <cl634@andestech.com> wrote:
+Regards,
+Bjorn
 
-
-> Add driver for the Andes ATCGPIO100 GPIO controller.
->
-> This controller supports:
->  - Up to 32 GPIOs
->  - Input/Output modes
->  - Debounce configuration
->  - Interrupt generation
->  - System suspend and resume
->
-> Signed-off-by: CL Wang <cl634@andestech.com>
-
-OK terse but to the point.
-
-> +static u32 atcgpio_read(struct atcgpio_priv *priv, unsigned int reg)
+> ---
+>  drivers/firmware/qcom/qcom_scm.c       | 7 +++++++
+>  include/linux/firmware/qcom/qcom_scm.h | 1 +
+>  2 files changed, 8 insertions(+)
+> 
+> diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
+> index 030e4ba90812..f4f34b7dd0b2 100644
+> --- a/drivers/firmware/qcom/qcom_scm.c
+> +++ b/drivers/firmware/qcom/qcom_scm.c
+> @@ -1941,6 +1941,13 @@ int qcom_scm_lmh_dcvsh(u32 payload_fn, u32 payload_reg, u32 payload_val,
+>  }
+>  EXPORT_SYMBOL_GPL(qcom_scm_lmh_dcvsh);
+>  
+> +bool qcom_scm_gpu_init_regs_is_available(void)
 > +{
-> +       return readl(priv->base + reg);
+> +	return __qcom_scm_is_call_available(__scm->dev, QCOM_SCM_SVC_GPU,
+> +					    QCOM_SCM_SVC_GPU_INIT_REGS);
 > +}
+> +EXPORT_SYMBOL_GPL(qcom_scm_gpu_init_regs_is_available);
 > +
-> +static void atcgpio_write(struct atcgpio_priv *priv, unsigned int reg, u=
-32 val)
-> +{
-> +       writel(val, priv->base + reg);
-> +}
-
-Why this indirection?
-
-Just inline readl() writel() everywhere, this indirection has no purpose.
-
-> +static void atcgpio_update_bits(struct atcgpio_priv *priv, unsigned int =
-reg,
-> +                               u32 mask, u32 val)
-> +{
-> +       u32 tmp;
-> +
-> +       tmp =3D atcgpio_read(priv, reg);
-> +       tmp =3D (tmp & ~mask) | (val & mask);
-> +       atcgpio_write(priv, reg, tmp);
-> +}
-
-If you want this kind of helper use regmap-mmio and use
-the standard helper regmap_update_bits(). Otherwise I'd just
-inline this kind of stuff.
-
-> +static u64 atcgpio_calc_cycles(u32 clk_rate, u32 debounce_us)
-> +{
-> +       if (!clk_rate)
-> +               return 0;
-
-Isn't this an error?
-
-> +       return DIV_ROUND_UP_ULL((u64)debounce_us * clk_rate, 1000000);
-
-In that case just inline this into set_debounce() after a bailout
-for !clk_rate.
-
-> +static int atcgpio_set_debounce(struct atcgpio_priv *priv,
-> +                               unsigned int gpio,
-> +                               unsigned int debounce_us)
-> +{
-> +       unsigned long flags;
-> +       u64 ext_cycles, pclk_cycles, cycles;
-> +       u32 ctrl_val;
-> +       u32 active_users, current_ctrl;
-> +
-> +       if (!debounce_us) {
-> +               gpio_generic_chip_lock_irqsave(&priv->chip, flags);
-> +               atcgpio_update_bits(priv, REG_DEBOUNCE_EN, BIT(gpio), 0);
-> +               gpio_generic_chip_unlock_irqrestore(&priv->chip, flags);
-> +               return 0;
-
-If you instead use regmap_update_bits() I think regmap can manage the
-locking as well with its own lock or a custom lock or callback, look into i=
-t.
-
-Otherwise nice that you implemented .set_config()!
-
-I don't know how well regmap-mmio will blend with GPIO_GENERIC
-but I'd say give it a try. There is also GPIO_REGMAP for regmap-oriented
-GPIO drivers, but these typically have one register p=C3=A5 GPIO line
-though it can deal with individual bits as well.
-
-Yours,
-Linus Walleij
+>  int qcom_scm_gpu_init_regs(u32 gpu_req)
+>  {
+>  	struct qcom_scm_desc desc = {
+> diff --git a/include/linux/firmware/qcom/qcom_scm.h b/include/linux/firmware/qcom/qcom_scm.h
+> index a0a6bc0229c4..c9e88b2904e3 100644
+> --- a/include/linux/firmware/qcom/qcom_scm.h
+> +++ b/include/linux/firmware/qcom/qcom_scm.h
+> @@ -131,6 +131,7 @@ bool qcom_scm_lmh_dcvsh_available(void);
+>   */
+>  #define QCOM_SCM_GPU_TSENSE_EN_REQ BIT(3)
+>  
+> +bool qcom_scm_gpu_init_regs_is_available(void);
+>  int qcom_scm_gpu_init_regs(u32 gpu_req);
+>  
+>  int qcom_scm_shm_bridge_create(u64 pfn_and_ns_perm_flags,
+> 
+> -- 
+> 2.34.1
+> 
