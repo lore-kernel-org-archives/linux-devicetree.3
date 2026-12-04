@@ -1,63 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420424;
-	b=LLdtmMDWGLiFr5OFRO8fXK2etPF0QFh3T1t3vMd2uQ8SokvSg3TrE6uJ3NTSLYp0b66+
-	 2y9avnt2G/mNXI/RODNxC69V9GVfUzmFiy6lDCMsmgBfXVl2mSXCj9z2gaQnRW6oMa+SP
-	 6izqNOoZS2MtL87qatCcbDbWjznR80zhjuUNAbujyhS7jMKqWhX6BIfnI70Uh7RXDOfb8
-	 /ucqao/lOwKYfWQBtJdFHZSv9YtQP7MvkVrPJwtfv7SnmyuzFIYLewtAZrOxIjRts1bLu
-	 X3laCsQ+voF0YMwxdPG/76WEEh4X5I+8jLfx6JDLF5xpD4u1zddmwr/Ksj2ZDvI63uw==
+	t=1796420421;
+	b=su+WF0H4DvZNEAxawNnlj4RNst7eRKPPnUI5HNzkzmpEp4jp1FcZe56if6xtrClr5Pe9
+	 T7SC/tXh9gyS5reKfgHEb73aEpWieZkapNEcRHKX3PB2Ie9BvOmyT9Jn66ZKPp5VCaz0y
+	 YU6LaUZ5zUHaZ0YkchFWh2GkOblhyOfpHuYgaQq13P3Z4Ka80+G5EE66kpg7pg0Gn6o2q
+	 UKK47Ta3NdINldcgQXNjG0d+igm1qY+pPS0LCcscZdlO6b+Z55ehE9y19k8RMopG28Yfs
+	 LBup7QByuETIbd0/eV+ryzcu424KZnx+Xw3QNJOUdWMA3GveD0sqmg+ebpEhyZVyrGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420421;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=jFPzuVow1FGtMQ9sa8r6vtUGBDLFtF10Rd09kM20C7w=;
-	b=qpJ/xTc+dYbT0F5MVvLYK1wb8DloLwM/WtNzWxGUgADoekmuiaC6qE6VdWhtnCbMJLPH
-	 XgRtCTTGOoTjaaJFIg0fvW9SQiyugVOoX1n3IIERFG20idOcdu4vgtMJq53LtJGZlv7NU
-	 hHGOOfXuROPJ2XD/ZoQhtaqbKr2L8yCbLHP62ArlesfCueHuU7FK8XTlSFs5qv2scIuSy
-	 KFDtibGBi1rpfFL3OQHDX6fXU9WWLXskOgR5qWnvdkYwypKiRR9Z1hfgECwTbUPhXJuao
-	 VAIGaH7788WSrsCsYZei0zXJrDvq5p4bC3o/BrFgXS7HWgKVgy3UIpxvEGBe9I+IAfw==
+	bh=WFjPyMCp2/Kvn3/wvEkvaDrclOoZWdN9rv8UqI1OXgs=;
+	b=ztAvH9modkUJWGUHMd7Ju4mkFPn03RP/l8v/3akEsExGKo+46xPfm4NHhIBUDe4fcsiE
+	 5/jpdEr306l5ztgAlO35U7CDAO12EE620D8aT+qH0Oaa88+vDbPKx96DhOaBykPMPINBZ
+	 TwvKPkNeRWn5nV4ERC3FDWBEdvhhV9UauMVIaaM0saFSZBup3dE/iYdFKEyY4iZSDDuKz
+	 m5ckS/mMIOPG8k9iYQTnTav66pmeMniwdiVY943AZmXLCtxo3XGxvQ9J3NHMjcm6H0TgK
+	 e2Rt9qxdNBnALqPXmw48Q8SkUBpJqnHm+qN3D9xsxPLPirL9ZGGB7sQAsAkOAgasbcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNPrbywN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGGQWyUs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277AC60A2609;
-	Fri,  4 Dec 2026 21:40:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1EB606A68E;
+	Fri,  4 Dec 2026 21:40:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNPrbywN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBB3F1F00A06;
-	Fri,  4 Dec 2026 21:40:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGGQWyUs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEE311F0182E;
+	Fri,  4 Dec 2026 21:40:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420423;
-	bh=jFPzuVow1FGtMQ9sa8r6vtUGBDLFtF10Rd09kM20C7w=;
+	s=k20260515; t=1796420421;
+	bh=WFjPyMCp2/Kvn3/wvEkvaDrclOoZWdN9rv8UqI1OXgs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cNPrbywN5w7ammiM9kY5Tb7S2PQG9AK0dns0WuEMZ5pnkYhaSY8nVhEEBG/H5hYpr
-	 h/gZ7CnxXavh1d55JDV72KJTYbSZOXt3J9fxf/NXC7kmXryNXbTpOx0jxwVQJxSPb/
-	 r3XM61coUyuy3yByyEjG5e9p/b8bXaZAcq1VFpO7FI6g1Nc4HOFSfPymJYDqfFwA2O
-	 LD20qTw4gMhHYqXlW5eULPiXG+6uIx2vayFLfqLiGcemKllrM7cL5yloao9m5Um01Z
-	 gUKPMMyHYjsEAGe9n8f95tcxMUnYdtardTV7QbSk8D5FcNmifypNGVVvAs2LAz+G6H
-	 RZW2kz9elUqtg==
+	b=FGGQWyUsGHyz2DojoaRBvbwm0T+oTj/3PgwoCMHTlrltEG2B+aDmuAa9kr3VQ30o+
+	 GAPofDHHd3Fbj+Ri4Q6LYKqIJsHfcjzamAxBW7348KHrMzKuOw7VoJtkybsmE7EYrv
+	 yH93cSxdCF+iAxl33aD9nLy9zwECWcaIiv/mJTRYMTWUCd2Fkfu1boYxNP5iXlC0QD
+	 I9sPxovkW0EYbCxACgDrhKoeaIUbwkBmp3BQTLGPp+YXHxKDzKuutNCtKWc8mXhzEG
+	 ZPIiapqakbjVwz+B7oX1aVrhabB/QrnouuV5ElP5R4l4J2L7E/f5eUABHcnEfwFk9t
+	 cQzjLXyXov3vA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Wei Deng <wei.deng@oss.qualcomm.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Krishna Manikandan <quic_mkrishn@quicinc.com>,
+	Luca Weiss <luca.weiss@fairphone.com>,
+	Del Regno <angelogioacchino.delregno@somainline.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	Mahadevan <quic_mahap@quicinc.com>,
+	Richard Acayan <mailingradian@gmail.com>,
+	Danila Tikhonov <danila@mainlining.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	mani@kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: hamoa: Move the PCIe and UART graph nodes to the board DTs
-Date: Fri,  4 Dec 2026 15:39:47 -0600
-Message-ID: <179642032033.1328189.10046220307542532849.b4-ty@b4>
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v4 0/4] arm: qcom: display/msm: Require DSI graph endpoint
+Date: Fri,  4 Dec 2026 15:39:45 -0600
+Message-ID: <179642032060.1328189.11929368975575331367.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261112-hamoa-dt-fix-v1-1-55efbac840f4@oss.qualcomm.com>
-References: <20261112-hamoa-dt-fix-v1-1-55efbac840f4@oss.qualcomm.com>
+In-Reply-To: <20261114-display-msm-of-graph-v4-0-b8de044c6c1b@oss.qualcomm.com>
+References: <20261114-display-msm-of-graph-v4-0-b8de044c6c1b@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,20 +94,28 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 12 Nov 2026 16:00:25 +0530, Manivannan Sadhasivam wrote:
-> hamoa.dtsi describes an empty port/endpoint pair under the pcie4 Root Port
-> and another one under uart14 node. Both belong to the M.2 Key E connector
-> and only the Hamoa and Purwa IoT EVKs ever wire them up. Every other board
-> including hamoa.dtsi inherits two dead nodes they never connect.
+On Sat, 14 Nov 2026 18:54:35 +0100, Krzysztof Kozlowski wrote:
+> The DTS can be applied as is. After that, the bindings can go independently.
 > 
-> Apart from the dead nodes, the change also confuses the pwrctrl driver.
+> Changes in v4:
+> - Add new patch #3 for msm8996pro-scorpio.
+> - Link to v3: https://patch.msgid.link/20261112-display-msm-of-graph-v3-0-7fd0c06ec6df@oss.qualcomm.com
+> 
+> Changes in v3:
+> - Add missing mdss_dsi0 to apq8016 (patch #1)
+> - Adjust commit msg (no probe failure) of patch #2
+> - Link to v2: https://patch.msgid.link/20261111-display-msm-of-graph-v2-0-fdf8fd97f49d@oss.qualcomm.com
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: hamoa: Move the PCIe and UART graph nodes to the board DTs
-      commit: 027723ea42053453b82bbcea8a2dc835e0f30d4c
+[1/4] arm64: dts: qcom: msm8916: Disable disconnected DSI
+      commit: 05104f99c3ecb41913102933e2a55713584a8d16
+[2/4] arm64: dts: qcom: msm8996-oneplus: Disable disconnected DSI
+      commit: 9288b06c250d5448e75bedc7f95adba6a4f5a02c
+[3/4] arm64: dts: qcom: msm8996pro-scorpio: Disable disconnected DSI
+      commit: c4664db4b7129f2652f7ca03e49f42439a6a8dbe
 
 Best regards,
 -- 
