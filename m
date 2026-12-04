@@ -1,64 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=88.99.38.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427438;
-	b=hoLYjMxR8p7pjU6ckzv+S8q2Q+E547YKfwuRqqAm+WD57iuc0oDYt4kt6hxAZOomCuii
-	 ZmucbE3eBGuqTKo1AN1YUxEHCjYMF0kRmwNSbDuZdgRfJebS0/0wLo6xcJGjyNrIdgCLk
-	 b/IuvF/oOLobfXFHfHyTy9u2uH69yVNshPZeIsufyN53GoEqb+2tHZ+ygxnWQeF3Fh6dI
-	 njDyhcVVVFiQyp5ARRfHcQII6x7qnCnb3ITWFc9QxIzevvEOHKNbvVo1Yfs0rjnxjzgV/
-	 pENY3LNJj4+/NEm4f9MhZ0qSXewpx7Mxg8FNZgH8YRMkf6DzvRzKrT0cSVjCJ46aQUQ==
+	t=1796427619;
+	b=gxAWoivvU0tl/AyFy68m+NqpMS5ZDr8SOwhE1f3X6HzIvg8i6CjwVliKxwBk9aox2hri
+	 yFMO3+Yv1nqYbXld7xR7fiRLIEjkA/DjB1DPLlMMSLrsPuJMqNm4o4dCq5aUdI4X1V4gp
+	 y76DIyPGxybUimhRTSaZsa2PQVddavHQIa0MNYTE66eytEXzEuedNvkg0E3a63lOY07+1
+	 hp/v4I7YFJLXN3A0g0OIyNRIME15qGnjnkJw+pU8tcCpj7BmL2F/0An/5n9JXMapAh6ir
+	 /ypCKy8M510nyaSrgQwfLDdSYC1Sr7hknUjmzuu3RXUgWyL67fkDReADZj0YciG+uyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427438;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hu/Wl4EGXQ1DbXrnot0TSCkR6wCY7vN56RFc88DcaJw=;
-	b=nKXdAxwm80XMwLQnMfsPpzBEYHwo4/VHveOFuWEMK9ORCHAkof/ExGOAQ2JoU1EyWz6s
-	 AJ6vS/CoDwrlfCw3TI8ZjZpBEiiD29FK86C2Ul2UmXhpFe8TFfesx/+E9j1DwZs7iJkai
-	 wR0h0gw8xIO0KlwsGSHfmb8rMkIoAWbeAx/tyM0/oUEiGPuuNafPMM50tf1Da5Jhoarvg
-	 ibUZeN+XushWul2VJayQQWqqSJrHmoJi8ali5i3bG0lNa9TUTgx3Q5ws2UoDYPkj2F4nt
-	 WJmd2wmETC8hW9N2ZTXJJCiZMqu76uyeUnLgixupumMFIz/0DZHxuo/2FESkPjpTtag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427619;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Received-SPF:
+	 Received:X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:X-PPP-Message-ID:X-PPP-Vhost:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=7Rpst0npO5EOT1iAowl4RsubD9DwcAAqZY6t8XoDma0=;
+	b=M81hjGNC7JLjAd0UX1O4xvZGFY5P8D+M7oayUN5wuPcQgbjJ9Y0B2R7bjCSqh5IldYE8
+	 X+HI1uDNF6PWLVdDJ9hXcBA+AeLB8tKSF/H3JwKN+kxCOUBYWLHsM+EEHNh8qEqNdNTQG
+	 FusvSEsLUctenDbaPVkjSgpW5P6p6z1oHPacd6TN0SizxxjUWAh8960QfjaPZJPoMxKYN
+	 3FzBosBNVHhKJOE9uXneIssJuwa7Wul2ad2iX+AMMYPkdwbCs1xKzywn85lS39r2lT3AI
+	 F9HRpNAKGBR6d3czf9kgu1Z8aht4kpG0oRBTl8DnlLX/SQRQhKIa7bvmic3LiG6RnOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9BMZ4Dc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=antheas.dev;
+	spf=pass smtp.mailfrom=antheas.dev;
+	dkim=pass header.d=antheas.dev header.i=@antheas.dev header.a=rsa-sha256 header.s=default header.b=YE5IR7AJ;
+	arc=none smtp.remote-ip=88.99.38.195
+Received: from relay12.grserver.gr (relay12.grserver.gr [88.99.38.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07AE6606BA18;
-	Fri,  4 Dec 2026 23:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B90C1606A32C
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 23:40:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B90C1606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=antheas.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=antheas.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9BMZ4Dc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E82221F00A22;
-	Fri,  4 Dec 2026 23:37:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427437;
-	bh=hu/Wl4EGXQ1DbXrnot0TSCkR6wCY7vN56RFc88DcaJw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X9BMZ4DcNybChkeUs4tAsIfRhf6l4lPJwkPyf7Gf/f32lFmf56z4IQAFCbLiUUS9u
-	 KHbR/VebKodKjQbcRlycEt8C2iOmTL5Mwops+Ku2D3u/r/lXLL/YdDjbzSbRyRepJB
-	 VHG4OoP15mOBtLkrMyneJ8jlZR1EUzXWzLCntX4RdFV8j4WipL6jUHPT2rNPVN7RQm
-	 m0cMunOLQDOPU1840WjIcDKFUEuFzn5JsN4gDAPwVrH0taPetanxsmYHM2RCU4/SJ+
-	 eOGzTU59tzEuhwtmefiRbWEiIcEVOda848EWsPu50Cw0tGXZ5jEfgb997d4M1IcZVm
-	 GeBDz5iGPJAVg==
-From: Bjorn Andersson <andersson@kernel.org>
-To: shengchao.guo@oss.qualcomm.com,
-	konradybcio@kernel.org,
-	Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
-Cc: bartosz.golaszewski@oss.qualcomm.com,
-	abelvesa@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Jie Zhang <jie.zhang@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v2] arm64: dts: qcom: nord: widen SoC bus to 40 bits
-Date: Fri,  4 Dec 2026 17:36:35 -0600
-Message-ID: <179642739326.1649732.8866131038462771305.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261128032358.3754156-1-zhangfei.gao@oss.qualcomm.com>
-References: <20261128032358.3754156-1-zhangfei.gao@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=antheas.dev header.i=@antheas.dev header.a=rsa-sha256 header.s=default header.b=YE5IR7AJ
+Received: from relay12 (localhost [127.0.0.1])
+	by relay12.grserver.gr (Proxmox) with ESMTP id 40C1ABC0A7
+	for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 01:40:11 +0200 (EET)
+Received: from linux3247.grserver.gr (linux3247.grserver.gr [213.158.90.240])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by relay12.grserver.gr (Proxmox) with ESMTPS id 8CF56BBEBC
+	for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 01:40:10 +0200 (EET)
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	by linux3247.grserver.gr (Postfix) with ESMTPSA id C3C8C1FE2C7
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 01:40:09 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=antheas.dev;
+	s=default; t=1796427610;
+	bh=7Rpst0npO5EOT1iAowl4RsubD9DwcAAqZY6t8XoDma0=;
+	h=Received:From:Subject:To;
+	b=YE5IR7AJxGKT7BA/vuvwFbL8dR5pbiE1mIGlLlGxF3nuk060QTuTCgGmDVsYvUBHc
+	 f+cY8B6C/qfrD7dE9KZzPQN5dM0V7ode22++lhVS2B/Tq1alewrTrRo80zW/8M2aVk
+	 N5nURuTwrGZy3pwK6DE6SxuyRXzYcFNCM5leKuGgqoHdqqL/E3jUQr4/SuEt+IMXnT
+	 rklJYwYvOrLnKy20xdGJnhFc1xR2sLymdIBDGtbc74kSzcGBYdPaHfUNrTjLSpL0ZX
+	 xRkWyF9K2P/8NILVeZf16dvIN22JkTsZQXGHTHOHrcdPknMKAQO3Gop3552T4bIcY4
+	 MFYieS6+slOGw==
+Authentication-Results: linux3247.grserver.gr;
+        spf=pass (sender IP is 209.85.214.169) smtp.mailfrom=lkml@antheas.dev smtp.helo=mail-pl1-f169.google.com
+Received-SPF: pass (linux3247.grserver.gr: connection is authenticated)
+Received: by mail-pl1-f169.google.com with SMTP id
+ d9443c01a7336-2f07a960666so14910915ad.1
+        for <devicetree@vger.kernel.org>;
+ Fri, 04 Dec 2026 15:40:09 -0800 (PST)
+X-Forwarded-Encrypted: i=1;
+ AL+hErGB4GkHWMAWnBUR5nIL0nivyym0uBWzAV56/ZgtX0ZWpC0xbB8EkIvJRrercTG5X5r9eg+Jn82Us5Kb@vger.kernel.org
+X-Gm-Message-State: AB4q+uEaUtP2wawWs6gkGiHT6/mW++t68xH5ik/YXC183x8qRtqcOdVk
+	ESkwqU1um6SrMbhmMmL+XMdJ/V0u+bw6p7zKctb2Jw2wNv2BOvYKmbYUfiwBYkXz0lyJI2wSygV
+	jYHQWUpLY9IARXpFJv1eTKXD8Z5KtuaU=
+X-Received: by 2002:a17:903:41c3:b0:2ed:379:159f with SMTP id
+ d9443c01a7336-2f1ba139d91mr30999485ad.20.1796427608403; Fri, 04 Dec 2026
+ 15:40:08 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,27 +82,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+References: <20261122184337.6551-1-mstoretv@cern.ch>
+ <179642739300.1649732.12686872861267546062.b4-ty@b4>
+In-Reply-To: <179642739300.1649732.12686872861267546062.b4-ty@b4>
+From: Antheas Kapenekakis <lkml@antheas.dev>
+Date: Sat, 5 Dec 2026 00:39:57 +0100
+X-Gmail-Original-Message-ID: 
+ <CAGwozwGG78C6kzss_BmPLkrm-0hGJu20nABFoocNh7iKnT9Y3w@mail.gmail.com>
+X-Gm-Features: Aa3M54q_jUrblvrUoTtX7ao-bmooPt5DYKo48FU9GM467mvpQWAoR7S5m5XFo2w
+Message-ID: 
+ <CAGwozwGG78C6kzss_BmPLkrm-0hGJu20nABFoocNh7iKnT9Y3w@mail.gmail.com>
+Subject: Re: (subset) [PATCH v9 0/3] Add initial DTS for Samsung Galaxy Book4
+ Edge
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	Maxim Storetvedt <mstoretv@cern.ch>, marcus@nazgul.ch,
+ marijn.suijten@somainline.org,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, abel.vesa@oss.qualcomm.com, johan@kernel.org,
+	konradybcio@kernel.org, kirill@korins.ky
+Content-Type: text/plain; charset="UTF-8"
+X-PPP-Message-ID: 
+ <179642761002.3485043.702130464593645610@linux3247.grserver.gr>
+X-PPP-Vhost: antheas.dev
+X-Virus-Scanned: clamav-milter 1.4.7 at linux3247.grserver.gr
+X-Virus-Status: Clean
 
+Hi Bjorn,
+if it is not too late since I spent time reviewing the series
 
-On Sat, 28 Nov 2026 11:23:58 +0800, Zhangfei Gao wrote:
-> Nord exposes System RAM in the upper DDR window starting at
-> 0x8800000000, beyond the current 36-bit bus range. DMA mappings for
-> pages in this window are therefore treated as unreachable and may fall
-> back to SWIOTLB.
-> 
-> Widen ranges and dma-ranges to 40 bits so capable devices can address
-> the complete DDR map. Devices with narrower address limits must
-> constrain their DMA masks individually.
-> 
-> [...]
+Reviewed-by: Antheas Kapenekakis <lkml@antheas.dev>
 
-Applied, thanks!
+Sorry, I have been busy lately
 
-[1/1] arm64: dts: qcom: nord: widen SoC bus to 40 bits
-      commit: af534dd07eb74b1dca7d8df7dfe9397a7165364f
+Best,
+Antheas
 
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+On Sat, 5 Dec 2026 at 00:37, Bjorn Andersson <andersson@kernel.org> wrote:
+>
+>
+> On Sun, 22 Nov 2026 19:43:17 +0100, Maxim Storetvedt wrote:
+> > This patch introduces devicetrees to support the hamoa Samsung Galaxy Book4
+> > Edge, and includes the X1E80100 14-inch SKU and X1E84100 16-inch SKU.
+> >
+> > It continues the earlier patch series started by Marcus Glocker, and the
+> > previously submitted v8 [1].
+> >
+> > Supported:
+> > - Keyboard
+> > - Touchpad
+> > - USB C (as init by firmware only)
+> > - USB A (on 16 inch)
+> > - Display
+> > - HDMI
+> > - WiFi
+> > - Bluetooth
+> > - ADSP / CDSP
+> > - GPU
+> > - UFS
+> > - Suspend
+> > - Touchscreen
+> >
+> > [...]
+>
+> Applied, thanks!
+>
+> [2/3] firmware: qcom: scm: Allow QSEECOM on the Samsung Galaxy Book4 Edge
+>       commit: b1e89add14cb737362e6ad117544495d73d71af1
+>
+> Best regards,
+> --
+> Bjorn Andersson <andersson@kernel.org>
+>
+
