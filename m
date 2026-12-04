@@ -1,94 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796393558;
-	b=Gje/EkxeD5MrX1YvxYEJ26ZwCd04IR+i2057R98XZyvrRhBtfLyETpZJIL6KDTIq5482
-	 hJl96HkEcsWLeuN6iZeII87zy0QNlhd+ops53dh3Hanl4GcD0RIvGJyqwvnF+IPjH86Ix
-	 Gnd6c4hPCB259UopYCzxyQRVUCasBpvBPVbwHkifuj17YlK1hV23y7Q6UPxX0dBIx3XhD
-	 odbOFNGYukbYtoUnZHQHo+L4GYImFCCRJW6p+ZuP2/S2LMjwiLSYaeTCx0X0foosyuqf4
-	 pq3B1+w6rDd/Nr+Tkxt4fJg85nOdsbeVQBO6Z7ZHavm+OwNpAwYyNQykbp6kf2Xbhzg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393558;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=OqflMvG4F8Y64XdICJi+z6Gr1iNnwzocuizAfh6qYMA=;
-	b=3X+PFpcpXYB7sTXs2iGFLUDsJmii1vLvQ21lvIird5rYCYwOlhZTTffOXPkXSH6tcHkq
-	 4plzhgY/z7NNA+Sk8WjmGGt48PiqtP0YzgtbbwBSgTj46k+pthrK72x1G5yh+F9ie55Vq
-	 hVboorGD4SanFqxbHvkrGBFqjQ6yucuCiy7p463jWDebMLBm4wATn+qi7lIpqaEYxP6Sv
-	 mrIaE3Umj6GJnro8LJh4fk1/3ljlMHFXJjB8NRhfHsj0sHIA6ZKqFt5qSc9oFqkzWzPlj
-	 4bSrQYZ82tpF6sMV2ou6wE6GMoKfpLVwHMj4EkwHba/nQmzUAmRjRPrj1Hrz69mNRkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=HPooSMto;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796393643;
+	b=nWhl7PmIT+OWYYPTHH59Gtjiku85/pDOrvJpJOYXowUbI61qr8eOVRYce9gsXhHJP7Ky
+	 dp8eY2dGfW8qiPbFN4n/bmTQEV/v2IqNVzKJsxC7PbBcgUPGwFbicvxtq6+Hw/WxE/tu7
+	 AeSK8VVWDSsVJO50e3rghrSzcYf6qqaPyrNJEQBIPSoSqhSzKuUvJ4JHQKlZ9S+qvpg+Q
+	 FqvlnCXwtt+fTEdfcmJ7p92w+kAuPqmWzt467QxPTELSJBLeooh+ryKBY8WQm1hH4nnXe
+	 WrxIUuDMn40QxCKyOqj+2tXeEShX+RMNNmrpByKjBbUAXHnGBCgjN5pjCZyLrdX3u7A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393643;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JzRcq2psAI9IXGSiEn+YV8ggnHBRFufHTi+Kx9DCtwY=;
+	b=gU9heWj043Ws7JeUDE75R3xki6H/VWgsa5ARrgmdJtv/AMkrPVpXCTHUJqc8rx0bAMsF
+	 45saGZ8jbVoldS+djq1J9vNrGjN78C/YwTZ4s1Tq5BRqWc0EHV71Q8U6vDfulfmpO+giK
+	 buyM/auvWEG1uVQOuogrX27/cqLb1hJTqFy/5Rd+gcQS2mPd25esW74QURegJH8t8brBo
+	 5B+860ZClIByCk+SbdqBeWjLPus9IXfogXFtXxhSMhp49sl2P8M+g3+YKNvEa2+VkuvHi
+	 QpL8NhyUSDT3lBwqHnynHZTXYQSwCDrzUQA5QbGT+w95bCvnl0TJe8sgFVhRlOBpjoA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGQdqoMn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09471606A322;
-	Fri,  4 Dec 2026 14:12:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09471606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31CE606A322;
+	Fri,  4 Dec 2026 14:14:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=HPooSMto
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 085362020B9;
-	Fri, 04 Dec 2026 15:12:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796393545;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OqflMvG4F8Y64XdICJi+z6Gr1iNnwzocuizAfh6qYMA=;
-	b=HPooSMto6cddkG4sEmuhA4S4+oW9JQLXW9hRLW9gCfIQ0iT+xmHBDtXXGPoAg/selqSIeh
-	rB2LKnVpOZEgEHlxZ20CnAgNN8rug1fy5SpStzJtK0AUm7gQW1EAizkEt9MX7knM0yCWrk
-	wvJfUplS0gre/pmrz5KCeSoDdpG5Pv8e20IBjigIayPkb8xbTqeLjiAOxAe0A8Kb7phAkH
-	vqt+MyaQXhfekiXCftm82POjkNnDORH8DObDpc1+mSL87Fe2qWHaJR0sDnXz1R4+tOhJHm
-	H1XsL0xbtkoZwwppVG5rihqQDfkliZxQOS+H/3iMxJAvsCyx7PTNrJ0mQ0eIhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796393545;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OqflMvG4F8Y64XdICJi+z6Gr1iNnwzocuizAfh6qYMA=;
-	b=Bb+UhLLm5abhhLdhRofwi/zDTFLa2e8wFLrRu72NR7Qo3GidBF6s1P6hRN7KFNd5t4fSsO
-	rhsJMaiFkauo1DvWeeJJ43/OHa7ta/vxUhYk56ZjiqEjVgbyL9R/mdtc194kv+CJ++s1ne
-	y5swsm3L95r9/gHJdlcCSmSdoulPHGTYBp2xy+MHjvNa8Q+Og3FIzYJXEbJenTWQ9dNBEw
-	atiXeAn6bdDQRgnpYr4DynN9ehTXp77wbx+uh/PV8QkjmXrgRbEb/pwPn1onY9GmkxLpA0
-	MV/NeNVl/kKRJ8xBOGnZ47uQGkkHMy/5nZSGKnxaZ1nEKC0WODmgf0C2VZZFdA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796393545; a=rsa-sha256;
-	cv=none;
-	b=Qslw/fwleU/UnTai/G+dfVaBoA1L2cZ0RJ55xw9zd7LBmUfyv8NRaMw2w0KLMuTgTtv1VO
-	k4/ELS1HN/4C885MtRzcoylY1fjTwr8znqj+PzFiQ8JSQEAf6eZF6WVCKBx0zgff2yuF6q
-	IGjtoSQotKL1UBhb+2634oYNoOwY0D/bRmjcNvL+80VbzRRsIQcOMvbM1ezMRSdxPq45P3
-	6Hs3nYinfnjtAdrtY9JOGTpGMypkx4LppVN1w4veqZn3/QJkgy19cFzzk/j+hUFPacWubC
-	HAGtP5g4OmSDUNbHvgTY4q9+WkdccJg37x6YS2fBabirTX/gyhaSmb+TUU0GFQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-Message-ID: <c73aa4f627bc7c8b6e959c8dc03a592aba4cfa71.camel@pengutronix.de>
-Subject: Re: [PATCH v8 2/4] dt-bindings: mtd: Add Cortina CS7542 NAND
- controller
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: filipp.dunsky@gmail.com, Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger
-	 <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, Rob Herring
-	 <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	 <conor+dt@kernel.org>
-Cc: linux-mtd@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 15:12:24 +0100
-In-Reply-To: <20261204-b4-cs7542-nand-v8-2-bb068644f71f@gmail.com>
-References: <20261204-b4-cs7542-nand-v8-0-bb068644f71f@gmail.com>
-	 <20261204-b4-cs7542-nand-v8-2-bb068644f71f@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGQdqoMn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05AC31F000CE;
+	Fri,  4 Dec 2026 14:13:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796393643;
+	bh=JzRcq2psAI9IXGSiEn+YV8ggnHBRFufHTi+Kx9DCtwY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aGQdqoMnneN3OHBpUL8G14UryZdv8DQjniS+sqgfd5X0OYv0c6LyVlBLqujoE1AiD
+	 36AOufr+RT0EyHuMNeGajD80DZXEnuan8zmIqaHWopCthIQHvv88X3tz6CGz3HTO3Z
+	 4yfZSNB2B1ECHvsBU21Iyu+u5M5l82/zRSDLK8Ue65RsRWYoWMNERMOxEjlTeUJIAu
+	 miRs6iPsFDxE9gyirakpU45qup0X0Jr9ryBmKeiXmKBveTgp6hwhbLJJLeC+PquGTN
+	 K8v6blFGtNehAkb4/EodXhfzdjsr3gxLkbq6sL6hKxMY+lN0z6wZc/py/YokyZXR02
+	 pSBf7brdONMjQ==
+Date: Fri, 4 Dec 2026 14:13:53 +0000
+From: Will Deacon <will@kernel.org>
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Jean-Philippe Brucker <jpb@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Joerg Roedel <jroedel@suse.de>,
+	Srinath Mannam <srinath.mannam@broadcom.com>,
+	Oza Pawandeep <quic_poza@quicinc.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Alex Williamson <alex@shazbot.org>, iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org, virtualization@lists.linux.dev,
+	devicetree@vger.kernel.org, kvm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Subject: Re: [PATCH v8 1/4] iommu/dma: Keep reserved regions below the IOVA
+ rbtree anchor
+Message-ID: <axLKody1BAlHudmx@willie-the-truck>
+References: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
+ <20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -98,39 +81,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com>
 
-On Fr, 2026-12-04 at 17:03 +0300, Fil Dunsky via B4 Relay wrote:
-> From: Fil Dunsky <filipp.dunsky@gmail.com>
->=20
-> Describe the flash controller registers, optional banked data aperture,
-> AXI bus clock, flash interrupt and shared flash reset. The controller
-> supports two chip selects, 8/16-bit devices, Hamming with 256-byte or
-> 512-byte steps, and BCH.
->=20
-> Inherit the standard NAND chip ECC properties. The example selects the
-> 256-byte Hamming layout used on Almond+.
->=20
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+On Fri, Nov 20, 2026 at 04:05:13PM +0530, Vikash Garodia wrote:
+> The IOVA allocator tracks address ranges by page frame number (PFN).
+> The highest node in its rbtree is a fixed anchor at PFN ~0UL, which is
+> embedded in the DMA cookie. dma-iommu converts reserved regions to PFNs
+> with iova_pfn(), which returns unsigned long. On x86-32 with PAE,
+> addresses are 64-bit but unsigned long is 32-bit, so the upper bits of
+> the PFN are lost.
+> A reserved region that ends at the top of the address space then gets
+> the anchor's PFN. reserve_iova() merges it into the anchor and lowers
+> the anchor's pfn_lo. At teardown, free_iova_mem() no longer recognises
+> the anchor and frees it to iova_cache, which corrupts the slab. PCI host
+> bridge windows above 16TiB and the reservation after the last PCI DMA
+> window hit the same problem.
+> Compute the PFNs in u64. Skip ranges that start above the PFN space and
+> clamp the end one PFN below the anchor. The allocator never hands out
+> those IOVAs, so nothing is lost. On 64-bit, PFNs never reach ~0UL, so
+> nothing changes there.
+
+Do you have a crash log you could include here?
+
+There is some driver code doing similar things, does that need fixing
+too? (see e.g. ipu7_get_fw_code_region()).
+
+> Fixes: fade1ec055dc ("iommu/dma: Avoid PCI host bridge windows")
+> Fixes: 7c1b058c8b5a ("iommu/dma: Handle IOMMU API reserved regions")
+> Fixes: aadad097cd46 ("iommu/dma: Reserve IOVA for PCIe inaccessible DMA address")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-195658@kernel.org/
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
+> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Co-developed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> Signed-off-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
 > ---
->  .../bindings/mtd/cortina,cs7542-nand.yaml          | 89 ++++++++++++++++=
-++++++
->  1 file changed, 89 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.ya=
-ml b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
-> new file mode 100644
-> index 000000000..3bc5b1411
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
-> @@ -0,0 +1,89 @@
-[...]
+>  drivers/iommu/dma-iommu.c | 32 ++++++++++++++++++++------------
+>  1 file changed, 20 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index b66e83cfbc5f195a46d286d376068fcc13148611..2ee30df470730fd03b5dc46b46e3eaba2df130d6 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -505,21 +505,34 @@ static int iommu_dma_ranges_sort(void *priv, const struct list_head *a,
+>  	return res_a->res->start > res_b->res->start;
+>  }
+>  
+> +/*
+> + * IOVA PFNs are unsigned long, and ~0UL is the rbtree anchor. On 32-bit
+> + * with a 64-bit dma_addr_t, iova_pfn() would truncate the range. Compute
+> + * the PFNs in u64 instead, skip a range that starts beyond the PFN space
+> + * and clamp its end below the anchor. Such IOVAs cannot be allocated.
+> + */
+> +static void iova_reserve_range(struct iova_domain *iovad, u64 start, u64 end)
+> +{
+> +	u64 lo = start >> iova_shift(iovad);
+> +	u64 hi = end >> iova_shift(iovad);
 > +
-> +  resets:
-> +    maxItems: 1
-> +    description: Shared flash controller reset
+> +	if (lo < ULONG_MAX)
+> +		reserve_iova(iovad, lo, min(hi, ULONG_MAX - 1));
+> +}
 
-How is the reset shared?
+I appreciate that you're trying to fix an existing issue here, but the
+terminology used in the IOVA code is really confusing to me. iova_pfn()
+shifts a virtual address (the "va" in "iova" to get a pfn, which is
+completely different to how we think about this on the CPU side where
+the pfn is the shifted _physical_ address (e.g. compare with virt_to_pfn()).
+It would be good to remove iova_pfn() altogether, if we can.
 
-regards
-Philipp
+Is there a good reason why IOVAs aren't dma_addr_t instead of unsigned
+long? I suppose it doesn't help that iommu_map() takes an unsigned long,
+so poor old dma-iommu.c gets caught in the middle a bit here.
+
+Anyway, I think what you have here is fine, I just think that we could
+probably do more.
+
+Will
