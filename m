@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427432;
-	b=w6wrqxPHZLp5imm2RwVc5F4pBuq2CYN+UuvObBANoyeJlgT7lKA4fUIk2oNQI9uYmbJ0
-	 lbbdVusM9YRX7wMxM9w84O+g8rNsCRYq1QB5Dt11Rq0kEU4vJrpjOz5Jt+vJtXU24DZtq
-	 DoINOlOPgEiQi+gHTwRi+E9WZ7EYpDNAXBaDX9Jkp7ZRAg6ToxnoDBq04UNRfKF2f3Utx
-	 RAhzBD3VxJKsBuWvoHo+HwGTdTL+2WyLwIJNrSYKpd6MgxzMbyymGneSfMiAXXNo64EA9
-	 Pyqr8tvIjL37aehMlaard6haG2UskarDQG21I/S4wNHL08QOh8JBi9nGeNEhtdIRgAw==
+	t=1796427433;
+	b=lGycunzat1UQycQBYpkVerb/LJHlsb8nEmzebf2bJtJ1bYnO9jvVgGF+oTeUDEBqK3Tg
+	 PYWXPf3OcAACXBOOAEi3dMVFEj8SnEiGVOV9DB54TtWCWdhkBQHYwTW/nOEoV2hWaXHkE
+	 rSl1Z7cGoE1ldGumkF3DtC8yFWzSxXveMaQImhu7hNolvhIVfll1Ga4Y1xOVXDyfy3ERe
+	 Gh3EN9JirO/zku4+lmmlMHcChh0VBguV0kYsQ/iaTqTBj5quOiwHbyMrixoyPLdByHh10
+	 0yuyX+yNZdyWKBzQBQWc1rl45mYAR+oi/ZwsSLSj+7PUBdzHW7dPfHitaVx/blYnskg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427433;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=oCIMW/od3vxoG/a7Ocs+Dgxnd9zmALOX0H2VfMwQ34w=;
-	b=PDuJypqPw4EXZVRdEGfzzdBLuJUHYbL09RkF+unrh8b2HyGKUkzh6klIMTi2ZdXOdBsR
-	 RvXIOkkF9YO5vFnhegptxUujXZYDNBki9lUM39fqv1qepb4nmBCdXogMy0AzcLb8d5nLH
-	 nszEIkdyYPkenwQ2YeP5pvZgbVvhMRdjDou9SBfB3eko6p9iCGH7HDxLpjI2xnqVw14Lk
-	 v9y3nL369Hfnx/4ak4MbaWYeqKa6hGWmyV5o8h1Hhy/Hi86kHcactvk2ko1W50tpbK6Ts
-	 a8h1tmIgA6ZeqdWYR44UaNEIk0Y7UHw2uuC3yovxmilGC9KTMjcDHbllijIx9FB23+w==
+	bh=rum82d3PLjRWEINXLEU78icPixEEThFAXY9V6JibS+g=;
+	b=l01Bw0p4w2teuGiCvS5NPOOTo+HfGSfT0b3N6Ud4jke8ANHOM2CN/XwZUk3VkGfZ5nrd
+	 spQhy7Fd44NCO7Yy3sngqrDyDr2SNsnm5cmZx5E0BEOHTH22kaBV3/V3P7pY84/qgK16a
+	 9gHryrxXElWIQn2aXTg8tQdkkR+KtYos+fb4A4x2RBvwQjmfN+Cl8s5jjkVWxHJFYQeoi
+	 xJS6lUBhySIlsEabkrslmcJErbpXlhWgX3MPblvVqoaeQm19PMc71oZ7IvOGXiLDJzLcB
+	 FM5giG3w9rNnJPzHu9XZHNXQPUi3yYqrVorJ9gXdF7AfJhgyvWDLR+z7zHeCrPjeyWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=debC8GIB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/bPhMVw";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7EB5606B149;
-	Fri,  4 Dec 2026 23:37:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD470606B158;
+	Fri,  4 Dec 2026 23:37:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=debC8GIB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4DC51F00A11;
-	Fri,  4 Dec 2026 23:37:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/bPhMVw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE5D01F00A06;
+	Fri,  4 Dec 2026 23:37:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427432;
-	bh=oCIMW/od3vxoG/a7Ocs+Dgxnd9zmALOX0H2VfMwQ34w=;
+	s=k20260515; t=1796427433;
+	bh=rum82d3PLjRWEINXLEU78icPixEEThFAXY9V6JibS+g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=debC8GIBgQLBkoQN2Pz2dOs4zxXPUQdXZfx05R+nF0J1YYCWWWXSbZ3JRXXt22rwZ
-	 SAPnxVAYrjBx6ckGtBIYq7w6IsykHUk9DNV/qhn2AhjkEByL1xMxkjnBiudfOTzLh+
-	 NEJl5eEGaJEAr8ROsM/ipJccimGFfB7hUyN6H2IWgoSkagZtHM026Xjqr4OM/4sY+s
-	 XUSy0n6cdr9dJ8YuMC7riFWiuT7VAEe8LlLRNBLCY3KWqE+ZNn4VmLGGJxIzI4N1MX
-	 TwIyVvWR8BanhUSXSr4p14KIzAaYy5MUdWrHPuZevjGaq5DPVm+YvEj9NmivWdUPWb
-	 U8xSmnT9Vb4tQ==
+	b=L/bPhMVwVUtptH1RKdDNtgigz4Hg8PUT0IH5gU3p2tXmG//rjHLf9yxQeKKgW6iJ9
+	 vSn1Oa5elBv6yoNPmCNO2TFg8HVqqjdMUmLkJMvAPmV6msZmWXEVQElxLFsrOo5//v
+	 yh9hETYMA/K6neNAJhCMTKxLa+Wjt0FCUMG+mv3JsmB4/LYtYbLkOfDaTlquB1lLUY
+	 c8v5jBrn2A1emwJZUbqU2kItzmiBkGdGBstiDvMBrzRG2XpDdIaxm/9A5ezL392d1N
+	 ALXXN9yHhnPS0aBrJsULYvzGnxyu7SpMNc0kIn0o6UOF5vu/yTWybirzv5PrLOLVSb
+	 yrNxSYZVF8UdA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Aaron Kling <webgeek1234@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 0/4] arm64: dts: qcom: qcs8550-retroidpocket: Enable displays
-Date: Fri,  4 Dec 2026 17:36:30 -0600
-Message-ID: <179642739302.1649732.11184487377565705229.b4-ty@b4>
+To: konradybcio@kernel.org,
+	Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: abelvesa@kernel.org,
+	mitltlatltl@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: (subset) [PATCH v10 1/2] dt-bindings: arm: qcom: document the Lenovo Legion Y700 Gen4
+Date: Fri,  4 Dec 2026 17:36:31 -0600
+Message-ID: <179642739277.1649732.7928667594540963648.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261122-rp-qcs8550-display-v1-0-d513d9819a34@gmail.com>
-References: <20261122-rp-qcs8550-display-v1-0-d513d9819a34@gmail.com>
+In-Reply-To: <20261126052057.1544590-2-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261126052057.1544590-2-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,20 +70,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sun, 22 Nov 2026 15:46:15 -0600, Aaron Kling wrote:
-> This first cleans up unused / invalid backlight nodes, then enables the
-> panel for each device.
+On Thu, 26 Nov 2026 13:20:56 +0800, Qianhui Xu wrote:
+> The Lenovo Legion Y700 Gen4 is an SM8750 tablet that ships with the
+> lenovo,elden board compatible. Add it to the SM8750 section of the
+> Qualcomm board binding.
 
 Applied, thanks!
 
-[1/4] arm64: dts: qcom: qcs8550-retroidpocket-nova: Remove pwm backlight
-      commit: d9f5592aa3feaf2aac574364706faa40721019be
-[2/4] arm64: dts: qcom: qcs8550-retroidpocket-nova: Enable panel
-      commit: 14a809d223bd81af8f689f56485079b9070a5a40
-[3/4] arm64: dts: qcom: qcs8550-retroidpocket-rp6: Remove pwm backlight
-      commit: c8d1b5aedffa0a7faba00b3a339d277420633aaa
-[4/4] arm64: dts: qcom: qcs8550-retroidpocket-rp6: Enable panel
-      commit: d000ff4b39c08466c3f3e35df9b3d12062aec6ff
+[1/2] dt-bindings: arm: qcom: document the Lenovo Legion Y700 Gen4
+      commit: 65f5541efa94ef8b505a85d402576e8d0b1338a2
 
 Best regards,
 -- 
