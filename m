@@ -1,62 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796412369;
-	b=2cZuIAROHxHb03AT12OqIUHD8MlKlPPpzmIFCxDCeGB7Wp4GHX4x+7U1Plq7CwTImxZC
-	 u1sw+Jmj/qlJGt7hC7YfMBy/xVhVh3dB6Mfmrwl3vA2NAfl4aFKYv9Ni0xGP5hq13NX2J
-	 WAZJsgt81WpEyRoeeZQnzeQLXCbMjDBG71ZiwjIOWhDvrlhV2ULT7AxkEw1yHoXV7HbYf
-	 +OP6y6BNIzALEiD0ojn4xfbFvljMDLYb9AeKrdiCVEJc8lPbpzEcpMaURYCLknSdQz/Ev
-	 +6oQVI/aposDZYjYY0VKBiZyXnJAN+zXExtGr4JPfJ5QEtlpQ0OfZ52Kj8+f0YOR2SQ==
+	t=1796413150;
+	b=ODAhJSM+RaMd2g26xhwhK2SbjHRXAQRVaDbc6M42MAtGVGHlr56x1FoUgQaSz3Afj5dJ
+	 nBA50k4bI4Yjygmvy9vm+egyWmyGF2gqXs9aa0TpY1cm71B7UjWL+vA/3Bv2BQVcG3bcO
+	 ZlJmfXNCzwdj3JAhYicsUb02dFMD8ZmIxrXsNnVPzeIM/lQ3WLRr3bqHZNvUTnE/AjT0q
+	 7g54CCMFHiirGBTmjGhrPXx1uRyqhtL6dDD4hDruxiie2ckQpNsK96sYXhPA48VkTeAdu
+	 DoXLTOwvFxrVdTTYaCDIepWtOTwoIfDt4UVNu97Vz4EFRE984P7+CJ7pwzGybL9t/bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796412369;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=5GuHRkDqtxt3yACbgnY9tBwc14DoRptF3WKq6tNt3cE=;
-	b=aCMdSa1IXPR3bzO8OSoEIUQi/7YgyIxAOBbNjg9JxoIl8eO/9lVUOccht9eD4vye2Pxr
-	 KNRbaI9vqSGfqLtKmqwEY7+SU9MXRzSzPzmq5UifooezDUQmrM6/ootyBFeh9/nLRNWto
-	 hl6bycP29cVb89aMwK5U+DriHUH18ZpUBa16fDX86D3jJsRS2Q7PlnMelFTA6UuMUOvC+
-	 pgl2rb7xvcdixTmB24Pyrj2aZgtTRsKwUi/IzfLlg156yr32PiVU09GRAWFilPhFFFmGZ
-	 Og06O1pVo/W0p9jsOS0lvc5VqJH1lictkhL2zfh9CFA1VInN8zlomBb2hUxwOxhzRRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413150;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=5PsxgDPBDnJcsE5g0Rae6RoCPjSOQuIcJ+v1LzngbIg=;
+	b=uYO7rrjDH+4WaV+YIqjgKE4F8xCetk2Il1rHKLwaMCiDTyA8zwlBV6OkIdMjuBB04nqD
+	 5yQbl1qGlxSIk8eFy/NGyjd3XFTgYbTackXPZqFs1JjEqlzSTAl70JCm2TQvjQrDQxACX
+	 zBvxCujUNoPhkjNd6Wh8LE1/hCJjNXkjFPPFXboQUN2Cv1KxAisnMv5WH5rG/pUVJXUzD
+	 8ee28Jap6WC7uhlMQdd825FBRQDqDn3UCzZnCj6hFfW0OYAxCajo6tqWNcntKShgtCMc0
+	 sDNu6x4LVGsa4DHQe1qaFTwqbHdU5Fyc3eW0iKAS2jriwt0k91Zp/rQDl11hkS5QlYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/0u+SEu";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=phrozen.org;
+	spf=pass smtp.mailfrom=phrozen.org;
+	arc=none smtp.remote-ip=46.4.11.11
+Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA89606A322;
-	Fri,  4 Dec 2026 19:26:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/0u+SEu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888AB1F0093B;
-	Fri,  4 Dec 2026 19:26:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796412369;
-	bh=5GuHRkDqtxt3yACbgnY9tBwc14DoRptF3WKq6tNt3cE=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Z/0u+SEuys7fzcHB42k7Se7vpjDcxi6gHByOUbSgXAgIUWA3Ka/UcOB1FRCl1zPX7
-	 RznlK3sJIStkVkA4IhRfd3QlyBhznOlbyxDH0CqhF/Yk5VVCb8Bj7kROwke/MTZZwc
-	 z/TJB1YWrcJ7ExgWJtemxpFt3T0/i9tE2DWRlnwWitbcKqfqAcuwuQf3Fy70W4fdXK
-	 E+OUtdPVcheSfdbMzxsfatez9sq8FgMEOCV5qZrpJco/27+lWJSG+GbiUP9lRtN3J3
-	 Ilnck9IAkGDsmBruf7/i2m19Vrf1XvIJGiaWecuCRCXjFtjAIogRuyjCXBaE+3nk7D
-	 hy7z5evMJre9w==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Ghennadi Procopciuc via B4 Relay
- <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring
- <robh@kernel.org>, Frank Li <Frank.Li@nxp.com>, Conor Dooley
- <conor+dt@kernel.org>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>, imx@lists.linux.dev,
- devicetree@vger.kernel.org, NXP S32 Linux Team <s32@nxp.com>,
- linux-kernel@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, Radu
- Rendec <radu@rendec.net>, linux-arm-kernel@lists.infradead.org,
- echanude@redhat.com, clizzi@redhat.com, aruizrui@redhat.com,
- ghennadi.procopciuc@oss.nxp.com, eballetb@redhat.com
-Subject: Re: [PATCH 2/6] irqchip: Add NXP S32N79 MRU MSI controller driver
-In-Reply-To: <20261204-b4-s32n79-mru-msi-v1-2-e66f9b0dfa79@oss.nxp.com>
-References: <20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com>
- <20261204-b4-s32n79-mru-msi-v1-2-e66f9b0dfa79@oss.nxp.com>
-Date: Fri, 04 Dec 2026 20:26:05 +0100
-Message-ID: <87fqwcn8z6.ffs@fw13>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99596606A322;
+	Fri,  4 Dec 2026 19:39:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99596606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
+Received: from [2a04:4540:1400:b6fc:7b90:6b35:724f:c910] (helo=bertha10..)
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <john@phrozen.org>)
+	id 1xZZ7Y-00Cjpq-2i;
+	Fri, 04 Dec 2026 20:39:04 +0100
+From: John Crispin <john@phrozen.org>
+To: Lorenzo Bianconi <lorenzo@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Christian Marangi <ansuelsmth@gmail.com>,
+	devicetree@vger.kernel.org,
+	lei.dong@airoha.com,
+	Linqi.zhang@airoha.com,
+	linux-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Rajeev.kumar@airoha.com,
+	upstream@airoha.com,
+	Weifeng.xu@airoha.com,
+	zhengping.zhang@airoha.com
+Subject: [PATCH v2 2/3] mfd: add Airoha GPIO system controller driver
+Date: Fri,  4 Dec 2026 20:38:56 +0100
+Message-Id: <20261204193857.3801624-3-john@phrozen.org>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204193857.3801624-1-john@phrozen.org>
+References: <20261204193857.3801624-1-john@phrozen.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,110 +69,118 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04 2026 at 14:56, Ghennadi Procopciuc via wrote:
-> +
-> +struct mru_msi;
-> +
-> +struct mru {
-> +	struct mru_msi *priv;
-> +	void __iomem *base;
-> +	phys_addr_t addr;
-> +	unsigned int index;
-> +	int irq;
-> +};
-> +
-> +struct mru_msi {
-> +	struct irq_domain *domain;
-> +	unsigned long *chans_bitmap;
-> +	struct device *dev;
-> +	struct mru *mrus;
-> +	unsigned int nmrus;
-> +	unsigned int nchans;
-> +};
+The GPIO system controller of the AN7589 holds the pin controller and
+the PWM controller. The pin controller is a child node. The PWM
+controller has no node, so register it as an MFD cell.
 
-Please read and follow:
+Signed-off-by: John Crispin <john@phrozen.org>
+---
+Changes in v2:
+- Drop <linux/mod_devicetable.h> (Uwe).
 
-  https://docs.kernel.org/process/maintainer-tip.html
+ MAINTAINERS                      |  1 +
+ drivers/mfd/Kconfig              | 11 +++++++++
+ drivers/mfd/Makefile             |  1 +
+ drivers/mfd/airoha-gpio-sysctl.c | 42 ++++++++++++++++++++++++++++++++
+ 4 files changed, 55 insertions(+)
+ create mode 100644 drivers/mfd/airoha-gpio-sysctl.c
 
-Especially struct definitions and bracket rules. Also you have 100
-characters so please get rid of pointless line breaks.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 857ad039c997..196b0be1ab8b 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -22334,6 +22334,7 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
+ F:	Documentation/devicetree/bindings/pinctrl/airoha,an7589-pinctrl.yaml
+ F:	Documentation/devicetree/bindings/pinctrl/airoha,en7581-pinctrl.yaml
++F:	drivers/mfd/airoha-gpio-sysctl.c
+ F:	drivers/pinctrl/airoha/pinctrl-airoha.c
+ F:	drivers/pinctrl/airoha/pinctrl-an7589.c
+ 
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 81b5cb566996..65afbb32ad16 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -32,6 +32,17 @@ config MFD_ADP5585
+ 	  the core APIs _only_, you have to select individual components like
+ 	  the GPIO and PWM functions under the corresponding menus.
+ 
++config MFD_AIROHA_GPIO_SYSCTL
++	tristate "Airoha GPIO system controller"
++	select MFD_CORE
++	depends on ARCH_AIROHA || COMPILE_TEST
++	depends on OF
++	help
++	  Say yes here to add support for the GPIO system controller of the
++	  Airoha AN7589 SoC. The block holds the pin controller and the PWM
++	  controller. This driver registers the PWM controller, you have to
++	  select the PWM driver under the corresponding menu.
++
+ config MFD_ALTERA_A10SR
+ 	bool "Altera Arria10 DevKit System Resource chip"
+ 	depends on ARCH_INTEL_SOCFPGA && SPI_MASTER=y && OF
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index 0697f8bbb65f..02e01adbc261 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -200,6 +200,7 @@ obj-$(CONFIG_AB8500_CORE)	+= ab8500-core.o ab8500-sysctrl.o
+ obj-$(CONFIG_MFD_TIMBERDALE)    += timberdale.o
+ obj-$(CONFIG_PMIC_ADP5520)	+= adp5520.o
+ obj-$(CONFIG_MFD_ADP5585)	+= adp5585.o
++obj-$(CONFIG_MFD_AIROHA_GPIO_SYSCTL)	+= airoha-gpio-sysctl.o
+ obj-$(CONFIG_MFD_KEMPLD)	+= kempld-core.o
+ obj-$(CONFIG_MFD_INTEL_QUARK_I2C_GPIO)	+= intel_quark_i2c_gpio.o
+ obj-$(CONFIG_LPC_SCH)		+= lpc_sch.o
+diff --git a/drivers/mfd/airoha-gpio-sysctl.c b/drivers/mfd/airoha-gpio-sysctl.c
+new file mode 100644
+index 000000000000..40b3251200f3
+--- /dev/null
++++ b/drivers/mfd/airoha-gpio-sysctl.c
+@@ -0,0 +1,42 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Airoha GPIO system controller
++ *
++ * Copyright (C) 2026 John Crispin <john@phrozen.org>
++ */
++
++#include <linux/array_size.h>
++#include <linux/mfd/core.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++
++static const struct mfd_cell an7589_gpio_sysctl_cells[] = {
++	MFD_CELL_NAME("airoha-an7589-pwm"),
++};
++
++static int airoha_gpio_sysctl_probe(struct platform_device *pdev)
++{
++	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_NONE,
++				    an7589_gpio_sysctl_cells,
++				    ARRAY_SIZE(an7589_gpio_sysctl_cells),
++				    NULL, 0, NULL);
++}
++
++static const struct of_device_id airoha_gpio_sysctl_of_match[] = {
++	{ .compatible = "airoha,an7589-gpio-sysctl" },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, airoha_gpio_sysctl_of_match);
++
++static struct platform_driver airoha_gpio_sysctl_driver = {
++	.probe = airoha_gpio_sysctl_probe,
++	.driver = {
++		.name = "airoha-gpio-sysctl",
++		.of_match_table = airoha_gpio_sysctl_of_match,
++	},
++};
++module_platform_driver(airoha_gpio_sysctl_driver);
++
++MODULE_AUTHOR("John Crispin <john@phrozen.org>");
++MODULE_DESCRIPTION("Airoha GPIO system controller driver");
++MODULE_LICENSE("GPL");
+-- 
+2.34.1
 
-> +/*
-> + * The chained handler clears the status of the channel before it dispatches
-> + * the vector. The vector can run later on another CPU, and by then the next
-> + * message must be able to raise the SPI again. The flow handler of the device
-> + * domain still needs an irq_ack() to call.
-> + */
-> +static void mru_msi_irq_ack(struct irq_data *d)
-> +{
-> +}
-
-It's amazing how much comment an empty callback needs. The two lines of
-code doing the ACK in the callback wouldn't need any and would actually
-do it in the right context :)
-
-> +static void mru_msi_compose_msg(struct irq_data *d, struct msi_msg *msg)
-> +{
-> +	struct mru_msi *priv = irq_data_get_irq_chip_data(d);
-> +
-> +	msi_msg_set_addr(irq_data_get_msi_desc(d), msg,
-> +			 mru_mailbox_phys(priv, d->hwirq));
-> +	msg->data = 0;
-> +}
-> +
-> +static const struct irq_chip mru_msi_parent_chip = {
-> +	.name			= "MRU",
-> +	.irq_ack		= mru_msi_irq_ack,
-> +	.irq_compose_msi_msg	= mru_msi_compose_msg,
-> +#ifdef CONFIG_SMP
-> +	.irq_set_affinity	= irq_chip_redirect_set_affinity,
-> +#endif
-> +};
-
-As there are no mask/unmask callbacks, this relies fully on the device
-MSI implementation to provide them. MSI-X must provide masking, but MSI
-does not, which can be a real pain as you have no way to prevent an
-interrupt storm from a malfunctioning device.
-
-Aside of that usually the on-SOC registers are faster to access than the
-PCI registers for masking. MSI_FLAG_PCI_MSI_MASK_PARENT makes this work
-so that only on startup/shutdown the masking happens at the PCI device
-level, but run-time mask/unmask goes to the parent domain chip.
-
-Just a hint. I personally don't care about debugging an interrupt storm
-on your SoC :)
-
-> +static void mru_msi_irq_handler(struct irq_desc *desc)
-> +{
-> +	struct mru *mru = irq_desc_get_handler_data(desc);
-> +	struct irq_chip *chip = irq_desc_get_chip(desc);
-> +	struct mru_msi *priv = mru->priv;
-> +	unsigned int chan, pos;
-> +
-> +	chained_irq_enter(chip, desc);
-
-guard_chained_irq()
-
-> +	for (chan = 0; chan < MRU_CHANS_PER_MRU; chan++) {
-> +		void __iomem *mbstat = mru->base + chan * MRU_CH_STRIDE +
-> +				       MRU_CH_MBSTAT;
-> +
-> +		if (!(readl(mbstat) & MRU_MBSTAT_MBS0))
-> +			continue;
-> +
-> +		writel(MRU_MBSTAT_MBS0, mbstat);
-> +
-> +		pos = mru_mru2pos(priv, mru->index, chan);
-> +		if (!generic_handle_demux_domain_irq(priv->domain, pos))
-> +			dev_err_ratelimited(priv->dev,
-> +					    "unexpected message on MRU%u channel %u\n",
-> +					    mru->index, chan);
-
-That message is nice, but that happens when an interrupt is not
-mapped. But what masks the interrupt channel?
-
-Thanks,
-
-        tglx
