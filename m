@@ -1,61 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393156;
-	b=HRI9TsgQy+rtIz0NN6hv6xJhXATvdSrgu84uwYoYuLcraOhDIHpk5NjGrm1HoGRnrkOc
-	 ipOR+bwCQ5u3cSK7XhR2yurPiZ+54EG/POniR5TpSynSsHv6qflyuEq7b9n4VF/PHuOoa
-	 KmPFty0zFy9rr81HIIvS0NZ2OLPHdEJpere+FqcOfvEvgBhSylH+o2BXrmynM2Bthjd3r
-	 3vDKQ2x6vnxq2l7rUnRX9vVXmueYb75UJLeVvAGNohxEJZCqelGwwuWRPUsd6Ha/0oNZu
-	 P+sFC7ym2spiBpO/WOA6K8CL21Pflt3dUPwJ8OtRPDyZarKEvr1jkqDM6wEZgAZ3LAQ==
+	t=1796393266;
+	b=VzgSRcvDqfrPUnfdwxpVXQ5dn/8pr1mSsBcpcBd6IbQsmjktTD2gbUvjzw87IaxA+LKY
+	 ygoQ/bnFarcMmpU/ShgE2TrRJbayUNmVecg9CSBiSBOBZcCGCZKk6ew8+4SXzWG7HEbax
+	 nAyMm028/ki2frArdYbDjsf6g32ezx01WeMolwmopn92XMLTOLqXSmeC/Su3Jx/3BGknh
+	 lhglQrKHCOGtQoRMPGW+KvkQHXeQsDfo4EHsdqIQ0WK+Q6qE+/tQvcHuySuoDBVeHcHUx
+	 IWmlw3oJBD0r+89zjU+x01jmFG43Vv/A+NVMR9mEeXtYcsA40G83kfQ+Dl9p47AOhRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393156;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gyQ01an3MhMjYXICpdmD1PTiIoILGjgdOqRXCbTjYA0=;
-	b=Iw2605diQHC0fSvtfdt8aDcU83U/9w4r2A6afdZSg0Wslv8cqlT/9VrtmGKGsq/BoGhf
-	 h+U3xEKMHyBoCUazWpTNvoaUZmKM3Jb2IXCfQkMfFFqtG1EaK9BS0gHepTSLXEcw8wCTb
-	 x+MbsouzuaBlFsg/8v+HIyMkqtMYAUDwP5zgqcGU/3/crhdJreRPB1J3BBtXE85gc4vIp
-	 NCt27RYYq2P3+ylOXGgWEH3F6+V/GsoBMdrlcBwhtJJ7VM9cfSrLje1cZ5QPrvHY3/3SF
-	 JmU/F25sOLEd7/yVsuHhol6WRUw25ILPnqe8YpHUWujUyu3UmcBhe3+XwOzw8cXdRnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393266;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=lYrrFgVgKX2s4qWQkkKO4nvbT7FKSBztWMd8N8bPvJE=;
+	b=c4779qGgiCkko0tzHDsiaBAhErlCuOUeFKpTGqrFjCKhxkkSvC/KS1S0iEqBMI1N6USb
+	 i3XGHSoWt/wvvFWfr+WZuHrlVE7WdRVjR2WJNVGuA2QLRfACCfUl4ghcUqoj+dMP3KW+c
+	 OVeDT1HyUvyEFaYlbPMVAQrSkhIAu3dtvIdUmKkOivv+QUakrm9R2RKTuXKiPlEw6+Ckh
+	 Dm9NlRedLg5xc7G6+ZLCDipf4yZpvvi1tx93+glV79YATRXz0HXL0OrrZKDkX6/FsWCUj
+	 aneMq1D5qKrokz3i5bhKEvC/A09PlzBTdnCLrR8Oz1jXDCJPL27/JB5+yIjgOxxmoCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrPmgfmd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mio1yMq0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA883606A333;
-	Fri,  4 Dec 2026 14:05:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15254606A32C;
+	Fri,  4 Dec 2026 14:07:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrPmgfmd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7932E1F00931;
-	Fri,  4 Dec 2026 14:05:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mio1yMq0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CFD61F00931;
+	Fri,  4 Dec 2026 14:07:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796393156;
-	bh=gyQ01an3MhMjYXICpdmD1PTiIoILGjgdOqRXCbTjYA0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JrPmgfmdLTNE+PvFcuAqVWhP7HWyXNAmfAu+W5PFOv4TnwY5grlSgjrzbtJAVtut0
-	 vfsS7C4z33qSyZniK57d3MorelgX0ERa9tUKi7DNa0voIeWFaqdgsQkidj7nGCtOyS
-	 R08Q0Uy5EwiSgHXUZntBRoH/aNmnh4IIUX18uWpgZMejSKwgGFW+dM7jKb3MAW2oFV
-	 d24WHJgPkf6jKcmqha84OsOp8rTHw7/n2fxbZIawmB7f+EOUFXkI4a5kvpE8Jbxyd3
-	 zsmigPDHGRHeJpJNoUwT5mAsR3MWm9S4vEM4BI/kvjPt04a56baW2dlY05Wq/V7se6
-	 w4s0+giF8wiKw==
-Date: Fri, 4 Dec 2026 08:05:55 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: David Virag <virag.david003@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: Re: [PATCH v3 2/5] dt-bindings: usb: samsung,exynos-dwc3: Add
- Exynos7885 support
-Message-ID: <179639315477.2795845.674689062692338961.robh@kernel.org>
-References: <20261125145458.2594179-1-virag.david003@gmail.com>
- <20261125145458.2594179-3-virag.david003@gmail.com>
+	s=k20260515; t=1796393265;
+	bh=lYrrFgVgKX2s4qWQkkKO4nvbT7FKSBztWMd8N8bPvJE=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Mio1yMq0zl9dgcOzrEoOU7PokYX4zakS33CLZSZlKKglD4pqCigIhndH/NpZP4vrW
+	 sjY/DesjpjTRWVo1i2cLxNaamS2+25RtlXVUcW+f2kyCV2Y+J5vDKHgKv/JrsVypwi
+	 4yMOU32+QwayrWpA5HRXCgkGRjUtype7cW4j5VqY3xev477ub6O6GUMMrxzAtC1WS0
+	 OeVUWudY7gpye1TAosGHH4QNVxQ+McXvPaesp5SnTKCGcEKIchBFn2ri8gLhEsEteR
+	 zI/VmmWEwJLSNctwEYSo+T7rftdiVJeH8NX7aW9TpJc8W3yfe5LM/q7XSYEXAKukWP
+	 DmNBZhP8+venA==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,28 +49,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125145458.2594179-3-virag.david003@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 00/19] arm64: qcom: enable SM8650 audio without ADSP
+ firmware
+From: Mark Brown <broonie@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Srinivasa Rao Mandadapu <quic_srivasam@quicinc.com>, 
+ Venkata Prasad Potturu <quic_potturu@quicinc.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Rohit kumar <quic_rohkumar@quicinc.com>, 
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>
+In-Reply-To: <20261124-topic-sm8650-el2-v2-0-174e159f0f69@linaro.org>
+References: <20261124-topic-sm8650-el2-v2-0-174e159f0f69@linaro.org>
+Date: Fri, 04 Dec 2026 14:07:39 +0000
+Message-Id: <179639325962.164407.8875875032589211197.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=429; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=0Bri17rkYa9A5vvU01UqeaAZSZp2mW9TxxbDwRwKTVY=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKFTup4aiTFzT92522FgiD32oQ1btueHpy1hCHh8huGp
+ 7xB4e/FOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjAR8UJGhomTJXc1O0i+intS
+ 4PMse3NyTg2LT3uTvW30sv3ntme22DH8L87WXMSWo/v66wwB3w25ZveMMzSWLxbN9ug73bmkSHE
+ RKwA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
+> This patchset is part of a serie adding the necessary plumbing to
+> drive the SM8650 audio interfaces directly from Linux.
+> This is required for boards like the Valve Deckard that boot Linux at EL2
+> without the ADSP audio firmware, meaning the audio interfaces must be driven
+> directly by the application processor through lpass-cpu.
 
-On Wed, 25 Nov 2026 15:54:53 +0100, David Virag wrote:
-> Exynos7885 SoC has a DWC3 compatible USB controller, so it can reuse the
-> existing Exynos glue layer. It is also compatible with the Exynos850
-> variant. Document Exynos7885 compatible.
-> 
-> Signed-off-by: David Virag <virag.david003@gmail.com>
-> ---
-> Changes in v2:
->  - Use samsung,exynos850-dwusb3 fallback compatible
-> 
-> Changes in v3:
->  - Use an enum with the exynos990 entry to keep the exynos850-compatible
->    entries together and keep code clean.
-> 
->  .../devicetree/bindings/usb/samsung,exynos-dwc3.yaml          | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
+This needs a rebase against current code.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-
+-- 
+Mark Brown <broonie@kernel.org>
