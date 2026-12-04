@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398735;
-	b=oW/Mz8BFU8a0DEOPYLFW0URLJIYx13YaMC39lenFIVZkal+0wuOaEM7NwAGWbmf539uK
-	 rL46FLxXaYsWaSl4WdmtJgg+b0zlpPftbUSlzNmMK0tX8orYfrMfuu9p+U3yWAQN+6EhV
-	 CJa49MDOIFL4uFjLDIxPAoMpV0zUJsEvT4oss55KLs3/uq94yWKA7Cy3Qmjr65hKQuoYb
-	 CaBUL+Ccc7Qs5Grxd9sIZcxYfh0/u561keGEaRntXadj+y5Bv4iSj52YSq3JcVw2nxhVD
-	 aURD68afArCNlHXsLTHNsGvSrxbLK1X7EL+dhZc1yqWXB6AJOF0xDzd33+Ns5drufAQ==
+	t=1796398883;
+	b=qAuehaU/ijrrHZUcvkYr2ZjcDWIQrb5Bl1hyPwVjEdJSalTvvJXzlpA6KvhIo2QvEPE/
+	 6/MZB57tmALAM/bPaL6CTlyXgaYuPP940du8vjbesSspmEq2i9kX5HRGe79mTXXLIL5gm
+	 TfAmx2dfec7/5habZzFNJHvov5B0iwZzawzvoeq17SZ6i5qbuGAEK0qKKYu3VmyinVCJr
+	 /7CMv4ZslkWmaKPMvXOoiNqexVlSIzvrHp2gsZ8eFft2kd7pOkapewnVUAAVNgUChZ056
+	 JyCNT5RJuIMhRU8ND46MbHsHZT98uONZZYezNUSEChNs4k53SMdwsm/aFdEgG1mcopw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398735;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Message-ID:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NUzdzSRY6vfIZEoRZrDn5OnZEfz4gijA28hRuWqLblU=;
-	b=d3ICTEvJ2mxCvAj7sSObNfQmUjWwZDzPA47DKzU9+Suwtc/gDVbwAdl3f8F4sxCCcx2U
-	 fihPt+BO2ID4arBmb1YtswudJr3YV6ZMD/dnIAL8p93WoGmWa6Iij9rTgyMNyQXb8SC6c
-	 Fq/gTH7Lw1WSRKiwGBFkGDrVWCxBGTpa2xBcIfKB4npHn5e1ZKjHlj7p6R4mO4WTeO2TZ
-	 CvqMJnAsCRwlu4sHOPTtCko1f0QrnZgJ7AJ9SR/IdAz2MrllOsYthw22y2sFE8jh5YJpe
-	 MHJ1CQOe9LYl62b7/zk7vJL2vIQ+rXix7CCjJ4hVwhzJA//o/YGKOr7Wio15W/f2QAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398883;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=d3awRhXH3/NJwC+odg12Bxn1B3rq11ayPVB8XraZ0tw=;
+	b=44bFTLtgjceqylr6iKZ3kywdm8BCB8OwmNbCYBCnv9hGkPNOvSnWWYH6+gx8qr1r2Oto
+	 vcNuHiWTGhLHIqGAmGXOe46ibgBtzOlXU8281Q0Yw1NGikUs8cRt7XmcbEtuSC9YFnRfq
+	 rg40qlXdqgADE2TaEfzQ/UDadyd9x7W42K9GDFdOOzx/fcDQtm8NLkHXDqGrcVEJBPZD2
+	 CxpuhxbOUoPGZzuDD4hYO8HpBX9fgkBIesvP5humXzqWNXdOy+PQHF0+iY5UGX+/U3rnC
+	 FK4BM186nkmsFF6Nw0OWK4++D3PdaDMf417prOzNS02lN1Xs6hm8gLwl6c9t092/vaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Di5FDneT;
-	arc=none smtp.remote-ip=209.85.167.51
-Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dcw1569K;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2206D606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 15:38:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2206D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F7C606A333;
+	Fri,  4 Dec 2026 15:41:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Di5FDneT
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c08539c827so924696e87.2
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 07:38:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796398733; x=1797003533; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NUzdzSRY6vfIZEoRZrDn5OnZEfz4gijA28hRuWqLblU=;
-        b=Di5FDneTYEW+TKiMOjgOwzg2uPkjKhR4DD6oHqGQmiHSjfbonH3SwhqubE7FcbQ0e0
-         GpK3lRTvf2TOY7qOpIFK+0Hpq92bJpTIEfV3WU1BU4B++G3wDKKINyQL7ti6bkKWUmFB
-         4+2CX6VppTZSFltY57EEXD4EgmJr7cKSDDn5CHI8+Z/4PuZ64beatGS0Eb2b5L7SygGx
-         OS/RgFJRQ5gxGocltYeUyWd7SXdPr/rlyopMEwesildLzBWxJ0IpVLupGXPsyKrQwrLQ
-         m9QeLfO6Y00e/d8dDb5Ky4tdTTXS8HBum73xycfr2gQbAWhE5vEzwX/EKaYmr26QZPi/
-         1Dsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796398733; x=1797003533;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NUzdzSRY6vfIZEoRZrDn5OnZEfz4gijA28hRuWqLblU=;
-        b=lRgioUgODAY7i2GMEISqz006IW77CpHmVfTwgtGWSFsh5+uHMs/wwnoI8zk2dX4ze9
-         tSRehsLr0wvrXEoOHSZupk3nYvtWsllOaO200rVgKlgl+L4lDfTIA8/PeW+FgBJhplJw
-         shOfMDdl9BAiX247wFmpLyzLmSUp2WOv072+86q4J925E5nOA+V0y/tE8UdWrB80hlAn
-         OcYNjWJjcr4SC/ozpvmLsr/xUi9mpruvMm/EwPS67Ci1yUrz4TL7YLKTeILjZYhvvRLe
-         aYgFPcnMBJsjvFGkVjzmgX9TOVWuU5J5E7CYhXJYBeKIbxJSsBJt6vgYzfqwJgCr3W49
-         F6vQ==
-X-Forwarded-Encrypted: i=1; AL+hErFJl2aHYMXqJMW5Xnuvy1tf1qBMkTw9J0rFtfKW823X7H6NUV16Z7mKq1aYjRnUoblI/o+BNsl/8yX4@vger.kernel.org
-X-Gm-Message-State: APuU4Z87Epy7CNV1KGOGLKe7Rs5YgPKvPxWXGEOJ3qRPDhltA+xyDEef
-	r2+JubaPVkSxFS9h+9BjTOXBjWFOwWrzXO/pEsy4NQWsk1ncR2I1DtXH
-X-Gm-Gg: AZFdTZexTNuQxyaAInpf0Z44TwIhpHc53C5XiAORX3P+ng94RbQfenx+NYrZA8Av3U8
-	ctqMJglD+hI+qSnO0fY94/2ZIMgfWr1LPwkgo3eXlomhSnepUiq+6xYnEJfIfmetAj8vxtNFXIl
-	ereIFpMjxp5G2E4rhlwZ3XEAq9vaqo9K6PqDLuZ414HN/JJXiFF4J91ux6NvrUkLcVE5eDyIcQZ
-	XLf6cakVN8gekfxdMqK4VfxCYeSmOWFCHutm7iNY9bfv0MUA/p24PVEXw2UQfOmt8oH1HPcnk0M
-	Fo/8HLEv+VTnKLzCcVfxqDoe/plxZjj78KgJxgccdAdYZOB4lEQv92M9H8zGJxzBzqssBsyWCEo
-	Ke5iP6aTzxt4UDb+DcCdL9nk5N6P4gLqy/X2JGto/+K2Kv3HiOP0SJStVvJusP1kGJaD1xUbTWR
-	suIQxJERAyXdb64T7oRpPSzoTq3Svxlj1nBucs5m/QEzkc06L0u0GcLnQxLPR1UHyFEjygqdfdH
-	qcbAB3eDDcA8GnYrPHAsX16B7DleS2+YbsHi0yVyoYlQFGgbx02JjJlBx4gGbdIqMu/6YfbsvTq
-	9nKaNmMsd2k31qqB18GetHr90uYWbal+Rbf3wAMs18CGUxe99Qqczmo=
-X-Received: by 2002:a05:6512:32d6:b0:5c0:53e:6662 with SMTP id 2adb3069b0e04-5c38615b640mr662971e87.12.1796398733176;
-        Fri, 04 Dec 2026 07:38:53 -0800 (PST)
-Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384a71117sm737037e87.33.2026.12.04.07.38.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:38:52 -0800 (PST)
-From: Fil Dunsky <filipp.dunsky@gmail.com>
-To: Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-mtd@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH v8 3/4] mtd: rawnand: Add Cortina CS7542 controller support
-In-Reply-To: <379149174f8118ff0a85960727e26ed627338cc3.camel@pengutronix.de>
-References: <20261204-b4-cs7542-nand-v8-0-bb068644f71f@gmail.com>
- <20261204-b4-cs7542-nand-v8-3-bb068644f71f@gmail.com>
- <379149174f8118ff0a85960727e26ed627338cc3.camel@pengutronix.de>
-Message-ID: <179639866369.3.18003464810162787848@gmail.com>
-Date: Fri, 04 Dec 2026 18:37:43 +0300
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dcw1569K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA5BB1F00935;
+	Fri,  4 Dec 2026 15:41:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796398883;
+	bh=d3awRhXH3/NJwC+odg12Bxn1B3rq11ayPVB8XraZ0tw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Dcw1569Kwml3Sro3/KDXmcaY3hjqnMm5PttJTnMrfrloEbu9stldM0ZivAdB3Cmim
+	 TldjkY1N/Rjd+WUwS4jDRtQtmlUvqDIbvoAocj0xunE/XygEtlDJvb+nlW+3ZJFISX
+	 isqG3ut1jM8F+kKJ9Pczhcsg+ZtBDpwG74KKwGh0FYHKfeaJmAR7632Zbs+rYrTPWX
+	 YOMpvlsy43hvRqjPjXP3gYzLFinMr/rSO/Mc8oGOt4mNjv9cMTI/6tZn1jtlLQHtTx
+	 Q6mlJGz8DN8sYmyNG+PUkgdWK+OdIeqEX2wG8GTpAuXZ2ijHCuKKElexPdo5e+JCMh
+	 Xdp/cdgKGGhCA==
+Message-ID: <sashiko-outbox-250125@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 05/13] dt-bindings: soc: synaptics: add SL2610 system
+ controllers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jisheng Zhang" <jszhang@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204140732.31223-6-jszhang@kernel.org>
+References: <20261204140732.31223-1-jszhang@kernel.org>
+ <20261204140732.31223-6-jszhang@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 15:41:22 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,27 +60,193 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
 
-Hi Philipp,
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] dt-bindings: soc: synaptics: omit #clock-cells in
+  syna,sl2610-avio-syscon
+- [Medium] dt-bindings: soc: synaptics: overly permissive pinconf
+  subnode schemas
+- [Medium] dt-bindings: synaptics: redefine bias-pull-up/down Ohm arg as
+  0/1 toggle
+- [Low] dt-bindings: clock: sl2610: driver-internal MAX count macros in
+  ABI header
+- [Low] dt-bindings: soc: synaptics: place CPU and AVIO clock bindings
+  under clock/
+--
 
-> The dt-binding calls this reset "shared", but here we request exclusive
-> access, which is correct?
+commit ee4f371b16e854cca706c6c17171162fafc77e8d
+Author: Jisheng Zhang <jszhang@kernel.org>
 
-The binding is right. Global reset bit 14 covers the common flash
-interface for NAND, parallel NOR and serial flash. The Almond+ DT only
-has a NAND consumer today, but that does not make the reset exclusive.
+dt-bindings: soc: synaptics: add SL2610 system controllers
 
-The next revision takes a shared, deasserted reset reference and keeps it
-for the life of the driver. At probe it resets only the local NAND state
-machine through the NAND ECC reset register. It validates the NAND child
-before obtaining the shared reset and describes the affected interfaces
-in the binding.
+This commit adds Device Tree binding schemas for the Synaptics SL2610 AVIO,
+CPU, MCU, and SoC system control blocks, along with their clock and reset ID
+headers.
 
-The candidate booted on Almond+ and read 128 pages across four banks,
-including the same raw OOB bytes as the installed driver.
+> diff --git a/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-=
+avio-syscon.yaml b/Documentation/devicetree/bindings/soc/synaptics/syna,sl2=
+610-avio-syscon.yaml
+> new file mode 100644
+> index 0000000000000..92e64f53524cc
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-avio-sy=
+scon.yaml
+> @@ -0,0 +1,44 @@
 
-Thanks,
-Fil
+[ ... ]
+
+> +description: |
+> +  The SL2610 AVIO system control block contains the audio PLLs. The
+> +  external reference clock supplies the PLL input. This binding does not
+> +  expose clock specifiers for this block.
+
+[ ... ]
+
+> +additionalProperties: false
+
+[Severity: Medium]
+Should this binding expose #clock-cells for the audio PLL outputs?
+
+This block takes an external reference clock and provides audio PLLs, yet
+#clock-cells is omitted and forbidden by additionalProperties: false.
+Without it, DT consumers cannot reference the PLLs via clocks phandles,
+which forces hardcoded clock names and creates DT ABI churn later.
+
+> diff --git a/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-=
+cpu-syscon.yaml b/Documentation/devicetree/bindings/soc/synaptics/syna,sl26=
+10-cpu-syscon.yaml
+> new file mode 100644
+> index 0000000000000..25af41f158e0e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-cpu-sys=
+con.yaml
+> @@ -0,0 +1,58 @@
+
+[ ... ]
+
+> +$id: http://devicetree.org/schemas/soc/synaptics/syna,sl2610-cpu-syscon.=
+yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Synaptics SL2610 CPU clock controller
+
+[Severity: Low]
+As reported by Krzysztof Kozlowski on v2 [1], should
+syna,sl2610-cpu-syscon.yaml and syna,sl2610-avio-syscon.yaml be placed
+under Documentation/devicetree/bindings/clock/ instead of bindings/soc/?
+
+Unlike the multi-function SoC and MCU syscon bindings, both schemas describe
+dedicated clock/PLL controllers.  Moving them to bindings/clock/ (or
+documenting any non-clock syscon roles in their titles and descriptions)
+avoids path and $id churn later.
+
+> diff --git a/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-=
+mcu-syscon.yaml b/Documentation/devicetree/bindings/soc/synaptics/syna,sl26=
+10-mcu-syscon.yaml
+> new file mode 100644
+> index 0000000000000..9902908a57988
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-mcu-sys=
+con.yaml
+> @@ -0,0 +1,97 @@
+
+[ ... ]
+
+> +patternProperties:
+> +  '-(pmux|pins)$':
+> +    type: object
+> +    description: Pin group mux and electrical configuration.
+> +    allOf:
+> +      - $ref: /schemas/pinctrl/pinmux-node.yaml#
+> +      - $ref: /schemas/pinctrl/pincfg-node.yaml#
+> +    properties:
+> +      groups:
+> +        $ref: /schemas/types.yaml#/definitions/string-array
+> +      function:
+> +        $ref: /schemas/types.yaml#/definitions/string
+> +      bias-pull-up:
+> +        description: |
+> +          Enable the default pull-up with a boolean or 1, or disable it =
+with 0.
+> +          Pull resistance is not selectable.
+> +        oneOf:
+> +          - type: boolean
+> +          - $ref: /schemas/types.yaml#/definitions/uint32
+> +            enum: [0, 1]
+> +      bias-pull-down:
+> +        description: |
+> +          Enable the default pull-down with a boolean or 1, or disable i=
+t with 0.
+> +          Pull resistance is not selectable.
+> +        oneOf:
+> +          - type: boolean
+> +          - $ref: /schemas/types.yaml#/definitions/uint32
+> +            enum: [0, 1]
+
+[Severity: Medium]
+Should bias-pull-up and bias-pull-down be restricted to type: boolean here
+and in syna,sl2610-soc-syscon.yaml (including dropping bias-pull-up =3D <1>
+from its example)?
+
+In pincfg-node.yaml, the optional uint32 argument specifies pull resistance
+in Ohms on hardware that supports selectable resistance, while disabling
+bias uses bias-disable.
+
+Both pincfg-node.yaml and parse_fw_cfg() also treat all bias properties as
+mutually exclusive regardless of value, so redefining 0/1 as a toggle
+conflicts with generic DT semantics and fails if combined with another bias
+property.
+
+> +    required:
+> +      - groups
+> +      - function
+> +    unevaluatedProperties: false
+
+[Severity: Medium]
+Can this pin configuration subnode (and the identical one in
+syna,sl2610-soc-syscon.yaml) list only the supported properties with
+additionalProperties: false instead of unevaluatedProperties: false?
+
+Using unevaluatedProperties: false against pinmux-node.yaml and
+pincfg-node.yaml lets dtbs_check silently accept unsupported properties that
+berlin_pinconf_group_set() rejects with -EOPNOTSUPP, while leaving supported
+pad properties like drive-strength and slew-rate unconstrained.
+
+Also, groups and function redundantly restate $ref types already inherited
+from pinmux-node.yaml.
+
+[ ... ]
+
+> diff --git a/include/dt-bindings/clock/syna,sl2610.h b/include/dt-binding=
+s/clock/syna,sl2610.h
+> new file mode 100644
+> index 0000000000000..c563a2b5ed064
+> --- /dev/null
+> +++ b/include/dt-bindings/clock/syna,sl2610.h
+> @@ -0,0 +1,131 @@
+
+[ ... ]
+
+> +#define CLK_APBDMA		62
+> +#define SL2610_CLK_MAX		63
+> +
+> +/* cpuss */
+> +#define CLK_CPU0		0
+> +#define CLK_CPU1		1
+> +#define CLK_DSU			2
+> +#define SL2610_CPU_CLK_MAX	3
+
+[Severity: Low]
+Should SL2610_CLK_MAX and SL2610_CPU_CLK_MAX be dropped from this DT binding
+header and kept internal to the clock driver?
+
+Neither macro is a hardware clock specifier ID, and exposing driver array
+sizes in the binding header means adding any clock ID later breaks the
+stable DT ABI.
+
+[1] https://lore.kernel.org/r/20261123-bold-neat-albatross-e92a2b@quoll
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
+3-1-jszhang@kernel.org?part=3D5
