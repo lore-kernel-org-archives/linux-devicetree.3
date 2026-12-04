@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392624;
-	b=VOcql1GLx0DsqgJE4zLuthzsR/IqU2DQpzJPnSHIXKRgsw+Cq8j49lAz2o+5FBHIIkGd
-	 Am7fklp4W7PfSF4HFlAdwb1ZY04axo6qPtfdAbE6ISQv956js58dVMtUWFgg6JcvRDpdL
-	 ZhtWKsWNUW15JbpC4gtazZIm9r1n9+UUrgNe8v3D1arGlEKs76TJXXMBTrjUBHbTK8l+g
-	 h4q31u+w7zC5BHFVsDM8NhoKmUo/GuIu0Xf1L9yHoER8OEEjMl1SNhIVYsGyadENMahvN
-	 wthVOGUA+t6aH0m2hAKhZAZtVdGwJuNYH8SX7gHVSYtkMk0zeI8v/vUIOH1rbjD2m5w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392624;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=TqiKqVXcAcfvzs90NLyNWsk9SfY+UQPvAWU3y8NOV9I=;
-	b=IhIInXwJ2EHHNwCirlVrTGRpobSGGdToRjONxickN+upu2p77z5HlR4p9zHJ0+weBvbF
-	 vAYXeJkH7MxLSSsIE0NPByoGUtHXv4/Yg764PamsYxjVXT3MnJPXRxeNE51I+8AnxsI2I
-	 D3+B/JfX24TrGQoRQm2pdGVqET7L3ypFv4Xds9eqR+eW1pLebqcEX4bpGYnZc/66UQi1M
-	 ZWqcup99xnPsW1DtDV/D+44i0InAJZwfI1pDYlXD7sKA+m0KPYT+DmA5Tt4s+H9kTDhNq
-	 2owR+F2DpA1MoI6+3WHORhufEl88FgNYEh1xMPPtsBioRpaIJqdOmLCt/3xE2LgKBWA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaO5NR9Z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796392736;
+	b=3ZtEcgeY1jmZSro5L6xqFm4HLjmXub/gcYs7yOZB+iottkkh3LpOdi21iooekQe3mErz
+	 YH358SEoDvO1zrqx+PBWhpbVzPq9g2jntqK/9tZuzJpAxQ5YLUsdeBhJYFfdl8O8cHaJj
+	 pqBtcUFGxYSNhJob1etaDSB3naag7yPvJicFCqRPEza1GKF7tadLnHnn0s38y+BKVEpuv
+	 Y/46f7NDHprHPeCcnm+/V4zFWA5HDHXpT+z+BzRbcW+eMBaclWjn8HUcDHfKo5nIh8jpE
+	 SWT8iy4M8G9zB3HBwH4nYBA9mU9Y3j3YA1zhiGH+ds2x/MJ88vHMVevtRIXatYM/cZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392736;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=rUarRVXy2suWKO7m2Ivu4eoDpkyui9Wty4YIyRu5bS4=;
+	b=ENiGzuz6ZwEXIhEUU2CMP0k1cbzU5+zgHm0j3TU3CAtkVnD81QMGH+XLOk1s2dZQT4z0
+	 YkKV3f8AN68sMeT8gy6kpDpR7jZdqlOLOmGUtLTP+SRDb8gV5esW9f6TIl3OWFVDjPJqh
+	 E2Dl+wS4hA4O0NeMtfDAPJUy0cSyhJV5s/zrWm+XTiCeCGwA54FlUJHnpqBfSLA1wjQ6o
+	 S1P8mD9NKaNSn/5YqDrQKWPHoCrl9UaO/xisarXnn8mUs6LZzLFtguhTxwcrvaGljuKvp
+	 y3VBbiEFpZVxuANcsgENIBtJSX0Wi3fB5uIdfKX9FrDt+pHl+cCVbezVNYNPjgcVqtw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b="t0C/5NVB";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7453606A332
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 13:57:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01E9D606A68D
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 13:58:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01E9D606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaO5NR9Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B7D71F000CE;
-	Fri,  4 Dec 2026 13:57:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796392624;
-	bh=TqiKqVXcAcfvzs90NLyNWsk9SfY+UQPvAWU3y8NOV9I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LaO5NR9ZjZcJV0NW4zoVCxxIP1XgKDaCmd1D5FjDksrKfR9Ka/AWAwryXjVi1DbHg
-	 b+TKqQdK5/+weS3TWCdkpGDIa4CujONFVWGz/gldQaap+1YiBCGiNsKrpF5b1Ywi7t
-	 6OLw1VMUqA1+fyv9Jslin0yxOAnZaMW2cY8GpQkpC9hDgRARlDdto4y0YeMi0JVxH5
-	 DFRfHUmGy/ZDUaadsLy39YzMUM6qvIZfjlC7tKQxItM8rUAIWp0ZgJLdGXEf/D40EI
-	 bFwshNG1BZgYUvv8AR/BBZm9Vzu3sZ5zIqTYXCc2/GKj4uSaa6Ig00aPvyNR9Ggjkg
-	 UAYisgZppC+6A==
-Message-ID: <sashiko-outbox-249911@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] media: i2c: add os05e10 image sensor driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bhavin Sharma" <bhavin.sharma@siliconsignals.io>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261204132832.130979-3-bhavin.sharma@siliconsignals.io>
-References: <20261204132832.130979-1-bhavin.sharma@siliconsignals.io>
- <20261204132832.130979-3-bhavin.sharma@siliconsignals.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 13:57:03 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=t0C/5NVB
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5118deebcfso167256366b.1
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 05:58:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796392734; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TMzzYAYvIJLQYYDlJQn3XZCRBV8YCSy3U0FrHYtf6CWAIU8l/A9ZiiYRGty4qENdlk
+         CEP++/Wt8ij4ZemWkOlaG2XY//SddvMu4DFB9eV9LlcntHU+qI2cEIp3bklZfq6tTucu
+         yKKgmlaArfelN9uI0icGDpRd6y7HIQxYw53Dh492HWYkUUbXvRm43ewJ3NWcqisfHfKl
+         kDhBQb6pSKp/KNqitD+lNRjZjzQ3SWu2RJ2I+/9hqzvkIK+CfLUWKLnF/b8EI1QbArDR
+         tXZMkP8TjAGNHrIqckFRnajqpkX7pnkbTL8+fi54wvIinr0pUE8uxhhlvRNv+74y9Y/P
+         GC5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=rUarRVXy2suWKO7m2Ivu4eoDpkyui9Wty4YIyRu5bS4=;
+        fh=uD3HBjtygUPt6fSEhGeGkgyAWoB+dr381LDgMDDIcHU=;
+        b=MPfI/7Yn2Ea5dCUK7hX+1+vxmyWWHD0LOFroYqV3hh+G6yd7ZBdBTidBBg4hBWdaaa
+         vhsWhN2ZMOQHv6sL0Wrd10x41GwxZ7KRN7mdHegntxjU7dSG15/NYLDK793pICM2ftHb
+         Vh9K/q4xZyokN6f+77cU7ZikUjGZXr6TTBOB20xi3hICFhA5SablZrw2RO/RdJkn16tq
+         PJ8dk8pQAK22mL42amEtOcwuPueMlM3tsz/zs0YOjOTmJ4Kstxw9CB3Irdn2djw5UG2J
+         d+q+Srv5t8OiDXeIZ7wRxZSjxaHkV8iMJ61BCQRSo7RxGg0LnyaVSSzqKiKPwzp61r30
+         +YzQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1796392734; x=1796997534; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rUarRVXy2suWKO7m2Ivu4eoDpkyui9Wty4YIyRu5bS4=;
+        b=t0C/5NVBNZ1B9BR3Uf6g1Wz/1ChZb/R16I6sQ8joNWSfpLpK+eQkGCp45riMyDthEr
+         hsQvGS6Ws7fI66mnqQ2YDKH7jdjUMiXechMzOHkb4LLxkgU+vE5X06z6vM3slsvuI0sW
+         qIEZPU17cf2vZJUQwCWwoByLtN5aOlSrHLZiaOk8kxfQuyoH6FKB/E1UMgFOPKPBYGFg
+         9ZSnoCLswB1Wyy9oXrPdw6YTBEWYTZYtvSqhTu8YCvS05nfGk8WoZD/Q1rrCcYvgA8sQ
+         TZ+gxubjH9eHrhQWPoLyrOl/TOKBwfJ/2T6SWm9yc2JtnO27QIje3/fmem/E7sFD25V+
+         wN3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796392734; x=1796997534;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rUarRVXy2suWKO7m2Ivu4eoDpkyui9Wty4YIyRu5bS4=;
+        b=mY1UGVEvur7XnXdoY6eBAFs/uBjyo3dxPXbmDQ05ZzT+b1d9p5d0pNwaXw7MTwnEBV
+         zOBFO5DfFm1JPuyaa87uWx2wr02Q8rT48EwBLeh5PIOcwOHueftMcmv34aB1Nm5L7VhV
+         qkifKkbdZFu39IuwIwBclUYBYf2lYIpUmxprbhgQUsI4lGq12JaxatyN9U7vMUMUpxZJ
+         ElGFIvR2EbQf//rBXszPseYQ+0MJ7a4tEekCEGxcUtbF0SX8T18qhzAWM8tyAvl6wXiy
+         1Gr63lpo2dwA4xguze3Ee9cknq8KwhlHhPPaVEQKhkdM/cxmH/pV0QZetMEN+/xAZQPi
+         MClw==
+X-Forwarded-Encrypted: i=1; AL+hErGzUJsda84Qz7hAC5VKiuyIjL2K6D78W9Jt9qKdtxDmLdGT0QmFuyRfuzDGKDMDGdFAf9zANPShaNDx@vger.kernel.org
+X-Gm-Message-State: APuU4Z/FGQ7ZRAprv+LSHNR0cKnG2OEUHkr2c3PfUgumiiGIISGjnEd5
+	j2V0cu6R+83XQ7urHVLz7jFA9LMj51jgXZTec8VcsFNf6z5gC9XjV1HU7tfUksP964/6M6Mw42s
+	GVR+4FO0II/FdiYSmaQ9nz+qDNNuP/YeoNxWXS4aHAA==
+X-Gm-Gg: AZFdTZcNWkRbb1qIGT1pZnEqUx1PP3xVt10Kvz1BTvHbcfzRQAuhTcRD6AcJ09FioR2
+	Zr5ZQB7L0i8+HR6kg7I6UHJmzppRGFvZUdHKjdyEna3HidRn5coZfGzbww3DApPAp8aKmkm3Ax7
+	sgdVwpAhcrS3FBua2RRrnf7f/gvdpoK61GK5as4fEVMDN1BREOgwz28EbQJlcIcTrMWP5F1ZOgJ
+	gYbeiGjVgqU21rgMfnhjSuqsRQSKidM3/8Wa2+gp2iPH/H5ndE3jg0EAvLhrQ0UJWdsRbDbbljX
+	xOxvLu0lI2cJqQtkr4Cm801vo+w+UzPCrZs18OX/Mrg0Qu6LWPhaoNVCvFRt6CGuB8bUZ8Yk03G
+	HKCkClcXbloqaK159uyiUzk9zSgm4/N1h9tLuJf9lu50wMpLTnv9r+FBL+gAlq9sccOQ0
+X-Received: by 2002:a17:907:3f9a:b0:c52:5646:aea2 with SMTP id
+ a640c23a62f3a-c5261a3b3d3mr129569966b.7.1796392734391; Fri, 04 Dec 2026
+ 05:58:54 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,212 +103,110 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261120-rk3576-phys-v1-0-6382cd14e3dc@flipper.net>
+ <Cu3H0uEZRa63R-pg_rJRCw@sntech.de> <CAKTNdwG470DfHBHOxsDs=dtoYT6_DHCEnYLuq9s1PmHn5mOKiw@mail.gmail.com>
+ <AXdsrwhBTt6858K1mivVWA@sntech.de>
+In-Reply-To: <AXdsrwhBTt6858K1mivVWA@sntech.de>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Fri, 4 Dec 2026 17:58:43 +0400
+X-Gm-Features: Aa3M54qX7g9W1O7WvTjClNIvWv8G7Lw6CaT-_pZpx28hfQIMlFmKAV-4pXIpTJU
+Message-ID: <CAKTNdwE6qYhyXkpMUV9U04X28Cbb3j6PR1nx3a-vZYq6Vo+jog@mail.gmail.com>
+Subject: Re: [PATCH 0/7] arm64: dts: rockchip: Updates to RGMII PHYs on Sige5
+ and NanoPi M5
+To: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, John Clark <inindev@gmail.com>, 
+	Detlev Casanova <detlev.casanova@collabora.com>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] media: i2c: os05e10: 32-bit integer overflow in
-  os05e10_pixel_rate()
-- [Medium] media: i2c: os05e10: missing V4L2_CID_HBLANK control in
-  os05e10_init_controls()
-- [Medium] media: i2c: os05e10: os05e10_disable_streams() desyncs stream
-  state on error
-- [Medium] media: i2c: os05e10: Bayer format mismatch between commit
-  message and code
-- [Medium] media: os05e10: unconditional os05e10_power_off() on probe
-  error
-- [Low] media: i2c: os05e10: os05e10_set_pad_format() leaves
-  ycbcr_enc/flags unset
-- [Low] media: i2c: os05e10: stray semicolon, unused code, and Kconfig
-  indentation
---
+On Fri, Dec 4, 2026 at 5:48=E2=80=AFPM Heiko St=C3=BCbner <heiko@sntech.de>=
+ wrote:
+>
+> Hey Alexey,
+>
+> Am Donnerstag, 3. Dezember 2026, 15:54:17 Mitteleurop=C3=A4ische Normalze=
+it schrieb Alexey Charkov:
+> > On Thu, Nov 26, 2026 at 2:08=E2=80=AFAM Heiko St=C3=BCbner <heiko@sntec=
+h.de> wrote:
+> > > Am Mittwoch, 25. November 2026, 22:58:09 Mitteleurop=C3=A4ische Norma=
+lzeit schrieb Alexey Charkov:
+> > > > On Thu, Nov 26, 2026 at 12:21=E2=80=AFAM Heiko Stuebner <heiko@snte=
+ch.de> wrote:
+> > > > >
+> > > > >
+> > > > > On Fri, 20 Nov 2026 14:48:08 +0400, Alexey Charkov wrote:
+> > > > > > Both ArmSoM Sige5 and NanoPi M5 boards use the same Realtek RGM=
+II PHYs
+> > > > > > which currently share an issue preventing them from enumeration=
+ unless an
+> > > > > > earlier boot stage left them out of reset: at power-on, their r=
+eset lines
+> > > > > > are asserted, so they cannot answer an MDIO probe. Until they a=
+nswer, the
+> > > > > > OS cannot look up the ID to match a driver. And until the OS ha=
+s a driver,
+> > > > > > nothing releases their reset line.
+> > > > > >
+> > > > > > [...]
+> > > > >
+> > > > > Applied, thanks!
+> > > > >
+> > > > > [1/7] arm64: dts: rockchip: Describe NanoPi M5 Ethernet PHYs by t=
+heir ID
+> > > > >       commit: 693e0c4f00389a097d710577ed5c24c4ac3f75a7
+> > > > > [2/7] arm64: dts: rockchip: Describe Sige5 Ethernet PHYs by their=
+ ID
+> > > > >       commit: 5d839ad9553f90c727157c45471a911f64cd067a
+> > > > > [3/7] arm64: dts: rockchip: Drop NanoPi M5 PHY reference clocks
+> > > > >       commit: 9c83b53e6c858a9a8f00ca82ecd1f46d2d723b70
+> > > > > [4/7] arm64: dts: rockchip: Enable ALDPS on NanoPi M5 Ethernet PH=
+Ys
+> > > > >       commit: 620ad5b09bec5abd83d35bf23c1af1fb68eed80b
+> > > > > [5/7] arm64: dts: rockchip: Enable ALDPS on Sige5 Ethernet PHYs
+> > > > >       commit: e48f1d304f7b69b47c6f98b701aa6f8c84ffbb9a
+> > > > > [6/7] arm64: dts: rockchip: Shorten NanoPi M5 Ethernet PHY reset =
+to datasheet timing
+> > > > >       commit: 5efab9e7c28448f6035e7216255f7b76b28ff97b
+> > > > > [7/7] arm64: dts: rockchip: Shorten Sige5 Ethernet PHY reset to d=
+atasheet timing
+> > > > >       commit: a2a390e7fa9e73ff07d2a9fc002114e299483202
+> > > >
+> > > > Would you mind dropping the last two patches here? Sashiko pointed =
+out
+> > > > that a later revision of the datasheet prescribes longer reset timi=
+ngs
+> > > > vs. those in the revision I had, and with those in mind it's not wo=
+rth
+> > > > the churn.
+> > > >
+> > > > The rest should be fine.
+> > >
+> > > I've now dropped
+> > > a2a390e7fa9e arm64: dts: rockchip: Shorten Sige5 Ethernet PHY reset t=
+o datasheet timing
+> > > 5efab9e7c284 arm64: dts: rockchip: Shorten NanoPi M5 Ethernet PHY res=
+et to datasheet timing
+> > >
+> > > force-pushed the branch and re-created my for-next branch, so they
+> > > should be gone now :-)
+> >
+> > Sorry for the back and forth here. I've just run into a Sige5 board
+> > which carries Motorcomm PHYs instead of Realtek, so patch 2 breaks its
+> > Ethernet connection. It's revision 1.3 and the schematic still names
+> > RTL8211F-CG (like the one I have on my "main" Sige5), but apparently
+> > ArmSoM swaps them randomly.
+> >
+> > Could you please drop "[2/7] arm64: dts: rockchip: Describe Sige5
+> > Ethernet PHYs by their ID" and "[5/7] arm64: dts: rockchip: Enable
+> > ALDPS on Sige5 Ethernet PHYs", too?
+>
+> dropped now. Hopefully that'll be the last changes :-)
 
-commit 71a3e0effda749e1cf7f74b7c3298d02c8541eec
-Author: Bhavin Sharma <bhavin.sharma@siliconsignals.io>
+Fingers crossed, touching wood and doing all sorts of pagan rituals to
+make it so! Thanks a lot Heiko!
 
-media: i2c: add os05e10 image sensor driver
-
-This commit adds a V4L2 subdevice driver for the OmniVision OS05E10 CMOS
-image sensor supporting 2592x1944 output with exposure, gain, and vertical
-blanking controls.
-
-> diff --git a/drivers/media/i2c/os05e10.c b/drivers/media/i2c/os05e10.c
-> new file mode 100644
-> index 0000000000000..daf5297a6fad5
-> --- /dev/null
-> +++ b/drivers/media/i2c/os05e10.c
-
-[ ... ]
-
-> +static const u32 os05e10_mbus_codes[] =3D {
-> +	MEDIA_BUS_FMT_SRGGB10_1X10,
-> +};
-
-[Severity: Medium]
-Does the sensor output SRGGB10 or SBGGR10?  The commit message says
-SBGGR10, while os05e10_mbus_codes[] advertises
-MEDIA_BUS_FMT_SRGGB10_1X10.  If the hardware outputs SBGGR10, reporting
-SRGGB10 swaps red and blue channels in downstream debayering.
-
-[ ... ]
-
-> +static u64 os05e10_pixel_rate(const struct os05e10_mode *mode)
-> +{
-> +	/* pixel_rate =3D link_freq * 2 * nr_of_lanes / bits_per_sample */
-> +	return div_u64(OS05E10_LINK_FREQ_720MHZ * 2 * OS05E10_DATA_LANES,
-> +		       mode->bpp);
-> +}
-
-[Severity: Medium]
-Can OS05E10_LINK_FREQ_720MHZ * 2 * OS05E10_DATA_LANES overflow on 32-bit
-architectures?  HZ_PER_MHZ is 1000000UL, so the product 5,760,000,000 is
-evaluated in 32-bit unsigned long before widening to u64 for div_u64().
-
-That triggers a compile-time overflow warning and wraps V4L2_CID_PIXEL_RATE
-from 576,000,000 Hz to 146,503,270 Hz.  Using 64-bit arithmetic (such as
-720ULL * HZ_PER_MHZ or link_freq_menu_items[0]) avoids the wrap.
-
-[ ... ]
-
-> +	vblank_def =3D mode->vts - mode->height;
-> +	os05e10->vblank =3D v4l2_ctrl_new_std(ctrl_hdlr, &os05e10_ctrl_ops,
-> +					    V4L2_CID_VBLANK,
-> +					    OS05E10_VTS_BASE - mode->height,
-> +					    OS05E10_VTS_BASE - mode->height +
-> +					    OS05E10_VBLANK_MAX,
-> +					    1, vblank_def);
-
-[Severity: Medium]
-Should os05e10_init_controls() also register V4L2_CID_HBLANK?  Raw camera
-sensor drivers are expected to expose V4L2_CID_HBLANK alongside
-V4L2_CID_VBLANK and V4L2_CID_PIXEL_RATE so userspace stacks such as
-libcamera can compute line length, exposure duration, and frame interval.
-
-OS05E10_REG_VTS and OS05E10_REG_HTS are defined earlier in the file but
-never used.
-
-[ ... ]
-
-> +static int os05e10_disable_streams(struct v4l2_subdev *sd,
-> +				   struct v4l2_subdev_state *state, u32 pad,
-> +				   u64 streams_mask)
-> +{
-> +	struct os05e10 *os05e10 =3D to_os05e10(sd);
-> +	int ret;
-> +
-> +	ret =3D cci_write(os05e10->cci, OS05E10_REG_STREAM_CTRL,
-> +			OS05E10_STREAM_CTRL_OFF, NULL);
-> +	if (ret)
-> +		dev_err(os05e10->dev, "Failed to stop stream\n");
-> +
-> +	pm_runtime_put(os05e10->dev);
-> +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Does returning a non-zero ret after pm_runtime_put() leave V4L2 stream
-state out of sync with runtime PM?  When cci_write() fails, the sensor is
-still powered down, but v4l2_subdev_disable_streams() skips
-v4l2_subdev_set_streams_enabled(..., false) on error.
-
-Subsequent enable calls then fail with -EALREADY, and a retry of disable
-runs pm_runtime_put() a second time and underflows usage_count.  Returning
-0 after logging the error and calling pm_runtime_put() keeps both in sync.
-
-[ ... ]
-
-> +	fmt->format.code =3D os05e10_mbus_codes[0];
-> +	fmt->format.width =3D mode->width;
-> +	fmt->format.height =3D mode->height;
-> +	fmt->format.field =3D V4L2_FIELD_NONE;
-> +	fmt->format.colorspace =3D V4L2_COLORSPACE_RAW;
-> +	fmt->format.quantization =3D V4L2_QUANTIZATION_FULL_RANGE;
-> +	fmt->format.xfer_func =3D V4L2_XFER_FUNC_NONE;
-> +
-> +	*format =3D fmt->format;
-
-[Severity: Low]
-Should os05e10_set_pad_format() also initialize fmt->format.ycbcr_enc and
-clear fmt->format.flags?  VIDIOC_SUBDEV_S_FMT only zeroes the reserved
-fields, so arbitrary values passed by userspace in ycbcr_enc or flags are
-stored in the subdev state and returned on VIDIOC_SUBDEV_G_FMT.
-
-[ ... ]
-
-> +error_out:
-> +	v4l2_fwnode_endpoint_free(&bus_cfg);
-> +
-> +	return ret;
-> +};
-
-[Severity: Low]
-There is a stray semicolon after the closing brace of
-os05e10_parse_endpoint().  A few other small cleanups: struct os05e10 has
-an unused vblank pointer, linux/bitops.h and linux/cleanup.h are included
-without being used, and the VIDEO_OS05E10 entry in
-drivers/media/i2c/Kconfig uses spaces instead of tabs for indentation.
-
-[ ... ]
-
-> +	pm_runtime_set_active(os05e10->dev);
-> +	pm_runtime_enable(os05e10->dev);
-> +
-> +	ret =3D v4l2_async_register_subdev_sensor(&os05e10->sd);
-> +	if (ret) {
-> +		dev_err_probe(os05e10->dev, ret,
-> +			      "failed to register os05e10 sub-device\n");
-> +		goto error_subdev_cleanup;
-> +	}
-> +
-> +	pm_runtime_idle(os05e10->dev);
-> +
-> +	return 0;
-> +
-> +error_subdev_cleanup:
-> +	v4l2_subdev_cleanup(&os05e10->sd);
-> +	pm_runtime_disable(os05e10->dev);
-> +	pm_runtime_set_suspended(os05e10->dev);
-> +
-> +error_media_entity:
-> +	media_entity_cleanup(&os05e10->sd.entity);
-> +
-> +error_handler_free:
-> +	v4l2_ctrl_handler_free(os05e10->sd.ctrl_handler);
-> +
-> +error_power_off:
-> +	os05e10_power_off(os05e10->dev);
-
-[Severity: Medium]
-Can error_power_off call os05e10_power_off() a second time if the device
-runtime-suspends while v4l2_async_register_subdev_sensor() is running?
-
-Runtime PM is enabled with usage_count at 0 before registration.  If an
-async notifier exposes /dev/v4l-subdevX and then fails a later step such as
-media_device_register(), a concurrent VIDIOC_S_CTRL can suspend the sensor
-before the probe error path runs:
-
-CPU0 (os05e10_probe)              CPU1 (VIDIOC_S_CTRL / kworker)
-pm_runtime_set_active()
-pm_runtime_enable()
-v4l2_async_register_subdev_sensor()
-  ...
-  v4l2_device_register_subdev_nodes()
-                                  os05e10_set_ctrl()
-                                    pm_runtime_get_if_active() (0 -> 1)
-                                    pm_runtime_put() (1 -> 0)
-                                  pm_runtime_work -> os05e10_power_off()
-  media_device_register() fails
-error_subdev_cleanup:
-  pm_runtime_disable()
-  pm_runtime_set_suspended()
-error_power_off:
-  os05e10_power_off()             <-- second clk/regulator disable
-
-That causes unbalanced clk_disable_unprepare() and regulator_bulk_disable()
-calls and WARN splats.  Calling pm_runtime_get_noresume() before
-pm_runtime_enable() (paired with pm_runtime_put() on success and
-pm_runtime_put_noidle() on error) prevents runtime suspend during probe.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204132832.1309=
-79-1-bhavin.sharma@siliconsignals.io?part=3D2
+Best regards,
+Alexey
