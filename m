@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381937;
-	b=QR3c9j+Sewh15VzLUeawJZ6Kj9D/IxOu++9cfqdkGt/R14+d7hrkowLvqGNUx3LcOSSm
-	 qUIa1dXOaPf7FdRtXfTF6sq9DRewweB6f6iT2Jpqyqzu5b0wMLNr7RS32ZopAOD8Ky8d5
-	 q9kOLGWIJ8lWdZ+RFIjD0FIqmP3UqCUfDMA8gUCbztDJ9LtGGhfJE8fG/moCIl8nBpxXx
-	 7+QFNLaywQ1oHUIejKVftjz6i3WaBi+iUEHSIhB1ly/da/MSWf/rEy/lL9FO46PeXHXMY
-	 LyNwzOPsAAMmlZLJ2/9Ct6pjL/cvhIC3H4G6N0KW67S/rzzPaCnqQJeaSalS2A3iwDw==
+	t=1796381993;
+	b=YR+blu+QJLsFEurGaGqxf3jbkNPAuS+mo0+cN68xmvGW3cnTpRpbiXfnOcWdyrT4Jq8l
+	 EcA5cdVCO+3kAwCsejbs43quXrT5UvDrDLK3eAB4cvNsqZA7CfJJEDp9pBEL1oRRpeWv5
+	 s3Xy5jKGkHbwQcznO4H/jMlKz4dQWJWz9BBptxdWy/PvPu/hkGxWiHhTYrTq7tQCkJQem
+	 4CQOAhySHCMwECck1Ke68BCTB8Op/hePZxvp0aDbhHSGThfSV5z3mVhDR1LHRoZW964aM
+	 AB7PyGTkZaTJjQN+8znQPC6e8vNtcuhUF1AztmCKulC2rJBCnvRdfAmt6oDCw8i8fVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381937;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=yBQx8odNckpQrm9foY6y5EmwFFb2sU0z5iiwFh9FvFA=;
-	b=E2HzXhSc6S9WbzqW78H0ev0hlPYGE7QNwdL15KcQSeD7QRK1oHPeDebAyKrKVPCOZcNl
-	 YtBEgQ3TtgLNGNuWLXVEf+kxcXl3Q6gJsebwQOyvRr4UZUCPzSF9s31MPF+pwEguu96Vo
-	 HoSQxKNLnB8C1Vh3aCKnpSxY28ICf8b0WLZvdVbi5L3/BPJ5XWvg8RTU+1A4yyyddw4Xs
-	 zqp+eIKOfnuoWPKxUqjiWV3TCSObbgWIT3r8xcjG7aGtBp/bsrTmGcRcLNVLNZ+mZxgM8
-	 BZTs7kKZXyjQSWDoFRDWtBN/6nVPwG+RianpBKekvvxrrEbCPcVnen7T6NWY0zSFdog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381993;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=KLV/rYdNBjxyIB5AVqyWOo7lUDCMMa9Q/bRyud3W7No=;
+	b=rv1OhdVVp+ETWKjA2N8eHJj4NbJcPhSmOzaQ3OeCmp/RTrkTKT81ZJVampc3HCrzEawJ
+	 aN9hkot6MKiIiiuPL2yFKu7NW2ihyRY2qdLNo8EQ+96MxARb4cZEjyCc+M++ddu0pU/xW
+	 2G7qMUElDvS+XCVIpYLn/joBYK33eRGlmFHcO8k1SxXMJKYF9RY8gWcQdATHRqAD5BBtZ
+	 yIzBxxunMaFpa42Pjo8yLbJzjdm84tcpDJ+V2NgtCzs9hn0enDUcPhmBtFngLymdmZVF6
+	 6I3SY4slClCgRUVhajkAizgOnuNC6v0aRmuRMrnqKEeuvZ5Lf0+8EH69UjwzqSHPalA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMGbP4Mk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=yosoro.hk;
+	spf=none smtp.mailfrom=yosoro.hk;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=UHxO1c8W;
+	arc=none smtp.remote-ip=162.62.57.252
+Received: from out162-62-57-252.mail.qq.com (out162-62-57-252.mail.qq.com [162.62.57.252])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3AAF606A322;
-	Fri,  4 Dec 2026 10:58:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5C5606A32C;
+	Fri,  4 Dec 2026 10:59:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C5C5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMGbP4Mk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 622931F000C2;
-	Fri,  4 Dec 2026 10:58:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381937;
-	bh=yBQx8odNckpQrm9foY6y5EmwFFb2sU0z5iiwFh9FvFA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZMGbP4MkISYTml+ZYn/qnL5jzmuRD4ayeKkj9HLUrYUpnr3OLXSsQwF7VSz+1tBd1
-	 vxB3INODJea+vBiGcQNbFye8hyn9N28m7xW6J+60SKkjyPaXk+s+BYpsZWLramlaJn
-	 nJb2HDLoYgl76qebb58oXfO//arCyZ4yuMmukIzYfB7vNNHxjdVlfBvESNwiir096/
-	 uyJ2XepyR+B7NLRP4AUS23FiKU62gmQkl6DtrOf81J+LcjAQXmHjgI0uVQxMVF0ET/
-	 o72Un5lpjkY9YB/D8OX/02VzUI4Y24y3bSy+963xT3QkKAnIHDnSd5zo2gSqSUn2X1
-	 wsO4tAt4Bnlrg==
-Message-ID: <sashiko-outbox-249647@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 3/5] thermal/drivers/sun8i: get calibration data from
- two nvmem cells
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mikhail Kalashnikov" <iuncuim@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <883618c8962e1457a9dbefe500ac9ceefc4cc67b.1796378254.git.iuncuim@gmail.com>
-References: <cover.1796378254.git.iuncuim@gmail.com>
- <883618c8962e1457a9dbefe500ac9ceefc4cc67b.1796378254.git.iuncuim@gmail.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=UHxO1c8W
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796381986; bh=KLV/rYdNBjxyIB5AVqyWOo7lUDCMMa9Q/bRyud3W7No=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=UHxO1c8WJDn716Wo+vtoEuYLdq2C+Mlvv+M/3+FHE0zJ3sryVir2N8gwJimWjoTWU
+	 SCrnMNHquXpKj/Q6tnizaZyZIQIKTSDvO0xDYsTy6ah5ygXcRKcZ3ZP5tSDiBlTkSw
+	 Ki9ayu+MNSHpMetjWTDFsj8NCkLo2j8WlaGh+Zpg=
+Received: from [192.168.123.32] ([2408:824e:2703:9a11:534e:5a92:e3f7:7e0b])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id EEC0ACE3; Fri, 04 Dec 2026 18:59:44 +0800
+X-QQ-mid: xmsmtpt1796381984txrdvi3vc
+Message-ID: <tencent_9E503F1509C0A130896877C0632545742305@qq.com>
+X-QQ-XMAILINFO: OR5rDBBXAGpMOzj1R1fQf8BW667M08REjfJdMbhyS/QIg+jbV9TgURvGBLtOIp
+	 fOVdxplHQe7iT4eUwrJ1S3MC9tDBatceSSsQqERkmQ8vFHQTNsR9We4l9WVIoBi9bsaCYWW/K1tz
+	 +DjBpa9nvkHAriG7Ux/IfjGt7cv35V2ZGir2q7xZU2iAsefwHwdwVm5W8DFOkoFQakrUPnudFcVQ
+	 CvCoLhOgGnZ6FvywJCQRXlyvGQmU9vR+l1WLYA6Z8yxpnyiheFoLcn5YLv/DEZof6kYfdWveeRpy
+	 JCd8v+QNnJVM1f7X0pPPIurNCyUq6SfQRnzyk8Cs51V7Mb39w4FS0Log792PLcAA2iAGn+layyrL
+	 Z3gjbxQF105mKiv0qx6ZU0B81lCfTvUSFz9v8+fowlq87286eNbwAktCf5+7B5CKSl/czxfD+Ck5
+	 KzsDiWx+KeJgPhiFdLiwzLyxcih1ZFssOxJ0zh4Z936Df39S2W5qoLYZKKpSFm93BMS2IrNvgROb
+	 JRmSgLmp2CP82EEnI+deuPnhsFF1xtNSUCNSY4sDQSZCjXOcJFtbjbK7NmHFl12Dzju7/gRQmVRC
+	 2Vfz3bSh4THvzMx1oc+nHOYre4i24zVKVARTNIdMdhi6ngVyyNiilmrdBw+MG/sHX0Ragd7woe4R
+	 Xvob69sszM3zPfwWx8meH7Ik3Z23WlIMRotISSBcpdaoOqfmpci/RiDcdGiAdlIfJkAGGBeuS0dM
+	 EBpyXFbjryJVvYm3VscazW1yNftvEKg/z/yIyVuCfQ0hoMPCvqBxdB6+BPDGNimIQ7GYcNn91xDy
+	 0cwujmCTnVYoU7k0r13CnIRF1jz6JzcCvhRbG1UhTjXvrZYgpLk+/ujXd37Hxh3Xm24wzPshpxEp
+	 7X43oQCShBbNJfP8CY6JG5vT0KikNPZwQYoxZhJcyWC5ZunGefAiXRNo+OcybtgsZ5klrK0eEcfv
+	 4Drx4faJpUeHoZH5yGlwM52ioXWf6UfTFVWCzD0nYN8Z/0l0qWf+4C+91ABcmwLRua6yIvIExjla
+	 wgmz200j/+V420S6OXDMZ5zsuWJt7NKx6mf9daf1GsL1heuPEotsaXxFMjN3pUjd8fPOFx9ZI1u7
+	 Ad9re/3cFPJY9MDAWPhYZWJEv7QL214YipkY1p
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: NanamiKite <nanami@yosoro.hk>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ David Lechner <dlechner@baylibre.com>,
+ Nuno =?utf-8?q?S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v1 0/2] iio: imu: Add support for QST QMI8658C
+Date: Fri, 04 Dec 2026 18:59:09 +0800
+X-OQ-MSGID: <179638194945.238221.9770820558514952176@yosoro.hk>
+In-Reply-To: <axKMTowm7Jz04XbA@ashevche-desk.local>
+References: <tencent_B56B88B0062C57D844D703DB526F00460A09@qq.com>
+ <axKMTowm7Jz04XbA@ashevche-desk.local>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:58:56 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,60 +85,38 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] thermal/sun8i: dead nvmem_cell_put() at out label in
-  sun8i_ths_calibrate()
---
+Hi Andy,
 
-commit 868b0257ac69107a99481c39419164e961cf6b23
-Author: Mikhail Kalashnikov <iuncuim@gmail.com>
+On Fri, 04 Dec 2026 11:47:58 +0200, Andy Shevchenko wrote:
+> First of all, please setup the email and patch sending on your side.
+> The three patches were sent as three different emails! No, we want
+> a single email thread (for example, --thread to `git format-patch` makes
+> this happen).
 
-thermal/drivers/sun8i: get calibration data from two nvmem cells
+Sorry about the broken threading. I did pass --thread, but smtp.qq.com
+silently rewrites outgoing Message-ID headers, breaking the In-Reply-To
+links between patches. I'll switch to b4's web relay before sending v2.
 
-This commit updates sun8i_ths_calibrate() to iterate over all entries in
-the nvmem-cell-names property and concatenate their calibration data into
-a single buffer.
+> Why a brand new driver? You should research existing ones and if there are =
+some
+> close enough explain, why they are not suitable to host this HW.
 
-> diff --git a/drivers/thermal/sun8i_thermal.c b/drivers/thermal/sun8i_ther=
-mal.c
-> index 1412bce630c0c..3606548801f02 100644
-> --- a/drivers/thermal/sun8i_thermal.c
-> +++ b/drivers/thermal/sun8i_thermal.c
-> @@ -300,43 +300,68 @@ static int sun50i_h6_ths_calibrate(struct ths_devic=
-e *tmdev,
-> =20
->  static int sun8i_ths_calibrate(struct ths_device *tmdev)
->  {
-> -	struct nvmem_cell *calcell;
-> +	struct nvmem_cell *calcell =3D NULL;
+I checked the existing drivers under drivers/iio/imu/ (Bosch bmi*/smi*/bno055,
+InvenSense inv_icm*/inv_mpu6050, ST st_lsm*, ADI adis*, NXP fxos8700,
+Kionix kmx61) as well as the existing QST magnetometer drivers (qmc5883l,
+qmc6308). The QMI8658C uses the QST/FIS2108 register layout (WHO_AM_I at
+0x00 =3D 0x05, CTRL1..CTRL9 at 0x02..0x0a, contiguous output data at
+0x33..0x40, soft reset 0xb0 to 0x60, and coupled 6DOF/accel-only ODR
+tables), which doesn't match any existing driver in the tree.
 
-[ ... ]
+As for the use case, the QMI8658C is common on low-cost embedded and
+wearable hardware, and I'm also using it externally for orientation
+sensing on my 2-in-1 tablet keyboard cover.
 
-> +		caldatapart =3D nvmem_cell_read(calcell, &len);
-> +		nvmem_cell_put(calcell);
-> +		calcell =3D NULL;
-> +		if (IS_ERR(caldatapart)) {
-> +			ret =3D PTR_ERR(caldatapart);
-> +			goto out;
-> +		}
+I'll include this rationale in the cover letter and commit message for v2.
 
-[ ... ]
+Thanks,
+NanamiKite
 
->  out:
-> -	if (!IS_ERR(calcell))
-> +	if (!IS_ERR_OR_NULL(calcell))
->  		nvmem_cell_put(calcell);
->  	return ret;
->  }
-
-[Severity: Low]
-Can this nvmem_cell_put() at the out label ever run?  Every successful
-of_nvmem_cell_get() is immediately followed by nvmem_cell_put() and
-calcell =3D NULL, so calcell is always NULL or an ERR_PTR on reaching out,
-making this cleanup branch dead code.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796378254.gi=
-t.iuncuim@gmail.com?part=3D3
