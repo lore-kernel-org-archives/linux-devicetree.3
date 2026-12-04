@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
 	t=1796349674;
-	b=5hF1hZlHq7hKcXW2t+DlAH6SQ4vmla4SYyw6aZ9QmgfIs9+KcGYaKo69TTb3qS3tQdjF
-	 NHG4w96NCpshKarI/bZeGFvtDngbb16Pq4igVRhKOs+RmPRl2pXFWfHcKCthRyfxSxzoM
-	 /JBs6r/n4hx+MIqBUVyo7trm1Yy1q2WPqLgd/fet7klqkzeMptkr9Z55On6keRjP8PeG5
-	 cnRCjZUBVyiPhT0dog2WfERqajj1ocDIxF5JhcrwFGa0BJrXjajl4SftDZ2dJx8KuJI1h
-	 BMgDcTpXvhQTZqMhU24wKnV5Yft+/WMKCqQPvbWREwAKDYbV2pkQ2WgDUfngiS4vfIw==
+	b=1yvjIJEuFq9qQc00WRoDeAhmCeWNI/9OXp5bLhctCyGs8Fh5HXzdc0sYeOOAW/zp6MNs
+	 frjCNhh7QybuykvAxqDQH2tY7RVt1g+sHfyZFE4WleI7RO81YkFAUnQGqtl0WWTUKP6cX
+	 8dsac6X0QC7gJeaT5KwfXK2KLvw1glxmxXyePwYrMLGytXhLB121nQqOIo67iL85PiIrt
+	 OWtbDqAMhuiP2Jil4/ou0hokk8BpMym2F1wiZZi7mMpqHVhK4ejqOaUN2PXqRm2WpBf3P
+	 C42E795fvZ6gbBU+an9Vo8YHFCae2M85nPMSdm4sK+kb++j5vfLqGCANVUBBp0euVZA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796349674;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RqXn8/fJRhXKEUiP8Tin70BIpsHEhh//1WVP+Xl7s5s=;
-	b=GAgqYTr++73n+TLFyNtpKGhVK/JHzNJNp6AY7q6SpdYueSGwh5dXCsKtfEl8gCOrfIU4
-	 5YpYH/i65uW+qA0WDeyhT4jBTUymm757kFFFnp+AefKi2q2xX5KJcC7686An/EDAeHRcn
-	 3qKCLCdIrGcuenektVZe4d8uXnGuO1053zZCmPcbN1nBubzgx/9JAtaikDMHM7SiX3qZA
-	 rRFkYNtmj4UfNhEMi1YgjYQklnLhxmR6z7wzIWVSDaFPm1hrBz9rD5S059Js0faLl0Ydw
-	 c/iN0ZJ8Oi12iexUmSuUqtQOidbq1H9YeESOXli7iVEewiCmWsbWody7Gl9PyjImOIQ==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=kgHXwckiihAa7VhyXn0RF/Vs87IrxDsac3D4fvjcNZE=;
+	b=stZtwV7CDLP993G4/dzIzPF0ngIUys6Rq9c1N1E4ohlCDDCODzbE03G2hnWZ0N+1XNuo
+	 JPFSvVrq1LmStooGMh0T4c5sV2NGGMhOC9RAYr6BsP4IVkzAv2M781GFoohxk5PG+wqWh
+	 bAZKxIuxFZdeCjMQLQCH/0aJmHgsDsmUtZ8wm4laBTtg3TiltMcXpAPYReCaJ1GRYhXzL
+	 aqmrfTvw+ne4EQYDsA5fDH1mIuxQPZnL3pa6IQoArdC6clnYU1anTEQbnpH/TQzDz16Ie
+	 JkVqd/vyiUdc/9c8lxVcUQivXzsv23d/xzUrgyBkPRqg3ky+OnEkz7nVS8E1DUtz7Eg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hg1jIeWV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXrnrf52;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6902B606A332;
-	Fri,  4 Dec 2026 02:01:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 371E8606A330;
+	Fri,  4 Dec 2026 02:01:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hg1jIeWV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXrnrf52
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796349674;
-	b=YCG6tADIHgMeuONggN127GxN80n50Dka+DoVNx2yYNqnf4iQ85pbwd6tWckhbYV+OWLa
-	 NI8ycbBSkGlo7M2Z+1tCZ49+gk6Xe2kQtPA2wrx6RDuxtIfM7utrQjeF4l4jS0vsSNm5I
-	 PCtxoz3JExWTsTk6dVbrAUqQEBIwABz4tTPoljNuWPqE1rEo/e+S69lUkX4PzURmU9yJf
-	 FZS93P8TWMCTtkPw2BeJP3M9IkCtAHc9kOdIszI0J5SAVo0p5XQgbqdPs+x4IFJJ1ALO4
-	 SciyKF+fekS3IvrcupfGvbhyP/+VBLv69jAQPLHRK/7ZKJeimX9z6SJTqZ0moFrRitw==
+	t=1796349673;
+	b=upKp5OYR/KvtFD+mBIEu74AuYyPOwPT9t+ULXCVQ3XO4BVuk5Wiz5KmpYXI8GhKpETmy
+	 GC39y34MO+5w42msJtghzhLgvPvEaa4kljxr0t/R7OI4AS2BiajJYaQ9uuQ/xU9qJVDf/
+	 UfihK2DcIsySgv3KyF+FX6j3WJq4TrQ9a6kJ1q+cf/+TUql0iRs0+N5IfagtQuwiie6aw
+	 U8Yo0INzMuCUk+FBuJbqJOqAcsK6tgy79OXLH/tOBoM5j7aoOxvUVFII55tOR/KZFwJ7U
+	 P4vGRRRlmX8zXEbVENA580RgavnrD7eg0qBNDJ2TcYW8MB91c+St3zM1g7zeeE+7U+w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796349674;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RqXn8/fJRhXKEUiP8Tin70BIpsHEhh//1WVP+Xl7s5s=;
-	b=Q1ic8u6FDB8VVR/ujq/uF1ccd15+j8BV3mlrZGDw91LkcbshQEnxOPDb5AqZ9PJPLbLt
-	 8rABn7ObTUHJK6nD3tZaGfi384XQ+Uc/nzrEy/d4H5c9daKIQmVwUcamPRiMAdR/41Bvr
-	 vWaDy6mBeq+ImYo3FQVv+6I/MCvz5QA6sH1z2HviyvXH31odCeQFPHCfCMt0ouXuC+J7l
-	 H5Qormm+QJ4MSR7ip6iXsfpMbKixaCgTLBi9Hm+kGRUW2HamRImghgtQDZPwyDLgDXP/3
-	 5dJeOs7zy59sz/3ex+xO5bAbDzPDvZjhwpt1opnBzhcMSD3IZPO7EWhkh+qXjw/sxsw==
+	c=relaxed/relaxed; t=1796349673;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=kgHXwckiihAa7VhyXn0RF/Vs87IrxDsac3D4fvjcNZE=;
+	b=lbAJa1Gjor29YgPlR1TnG2/FSfBMtfYF2iI3MBp9hOcJgYVlaTmIlmwqqCI6b37KCTBN
+	 tlNqK9HgDJRaRmFvZ+Id5n0FM6fdhR7jQ9/lApi3bMFlIO8upX34gG/2L7CaM3aWTj+0C
+	 Cic/k06cVf8RiiSpmKVYnQDqxUnj4lBksXSTyXWfk5zCLQrctZuvxx1pHuWGikuhrA2Jn
+	 8bnQPYaSpB1X27F2FuNWKHgQTiDTirDJTt67JyjYTcMEKh+oHehw5onrqjE1uNhNY+fSJ
+	 Vi1821ZXAOoPPhWJencnjLaa6pOK6lTRsWJvjoPlLW9hpmupN2s4LR97EIGNQDL/2hA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 83E2E1F00897;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3CD001F000C2;
 	Fri,  4 Dec 2026 02:01:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796349674;
-	bh=RqXn8/fJRhXKEUiP8Tin70BIpsHEhh//1WVP+Xl7s5s=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Hg1jIeWVbhi7jJB2ZyjiuIZPxSef/g5pv9+Og9mkTT41rWWwBWk3ExLbov0uh8bZt
-	 OMEeqb0kf5y8lE82JWNG3kXDWyepaB3sm0BG+iXZmutkguDee89C2AMQ76cj1b3X8F
-	 Q9yoqhmhdhwK7fhkhIMO+JJ85Y4ncP6scK6F8jHsbmKVsASqVNMcOPEhqxu+ohQ8Iq
-	 G4V44lzNXgDajLAy+Uw5b5j1lTXhhAGKBd789+zHOAHuTaXCo0ET51kldvc9YZqeeh
-	 iT/LUW/fJ0iBa+45mX92pS8Px+iU+7m/uN1x31mGG/v2wGhiTn85Pjje/hVTXLiC0n
-	 exBho3sYZNzWQ==
+	s=k20260515; t=1796349673;
+	bh=kgHXwckiihAa7VhyXn0RF/Vs87IrxDsac3D4fvjcNZE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=eXrnrf52mkA2DZnpq4wY+Zn6YpZ51imWIfOqXyyBuZnAbhGlVVIwP323u3YP/46z6
+	 iaAIYpjE1ATuzwJhWAahmYTiHRiGuX4f3C1zDQifP4zujkgPbENGsxkzG7sjli3dlP
+	 o7pghySBgHmVqc7fLzclayNXKcVWlHYOTTpRcf8ZViPvjLlvP+9nAhTaIiVWMKo7H3
+	 MQ9BnWmsah/d4+aLJPof71GQjFpz6Sff9W2xlqVrgMVH0ugRCUTdftNZIgKeHpM8bS
+	 7Se0pgzH3+z2woEtMKCNVoD//ZqZ+n5c10CiSl/VPnjO9oaTr8Sy27CaUymEVUQgmq
+	 ngWHznbHfft6g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 11F9D42204;
-	Fri,  4 Dec 2026 02:01:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id AECBE421F7;
+	Fri,  4 Dec 2026 02:01:12 +0000 (UTC)
 From: Fabricio Akio via B4 Relay <devnull+fabricioakio.gmail.com@kernel.org>
-Date: Thu, 03 Dec 2026 23:01:12 -0300
-Subject: [PATCH 2/2] arm64: dts: qcom: sdm630: Add the SLIMbus controller
+Subject: [PATCH 0/2] SDM630: Add the SLIMbus controller
+Date: Thu, 03 Dec 2026 23:01:10 -0300
+Message-Id: <20261203-sdm630-slimbus-v1-0-deea19192b3e@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,9 +84,11 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-sdm630-slimbus-v1-2-deea19192b3e@gmail.com>
-References: <20261203-sdm630-slimbus-v1-0-deea19192b3e@gmail.com>
-In-Reply-To: <20261203-sdm630-slimbus-v1-0-deea19192b3e@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrA1MIgTrVcSFSabtFH9KxogQv
+ LupXX6L9zIIRSaBrsoQaWfhdSnQdQX+PS4vUhyKwaCx2mCjJMy2QSUTzy6Jcq1/2BY1Ijko0Tf
+ Sk4972A9/S3If8tvvAud5AZd0EFZyAAAA
+X-Change-ID: 20261203-sdm630-slimbus-b8c9680100eb
 To: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
@@ -97,68 +100,57 @@ Cc: Dmitry Baryshkov <lumag@kernel.org>,
  linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
  Fabricio Akio <fabricioakio@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796349672; l=1389;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796349672; l=2150;
  i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
- bh=F1aVs3BvxqGstVAfkv2xGb+qHynkQ3sf7V1SdutJCjQ=;
- b=am8UBdhYI+YNRq2fwVAuWRneKWEfRSzqoK2Jen40+udT/YPdI9ZfqnMfwpiiRp2wfOVTVkbD7
- rFMgtjmsAxSADU8rIAGPgN6bTaxkPI17ZHc651aCVxznJcV0vDH05iR
+ bh=bsm9nUc6gVMFLbk/VTeaDZydFYLnj1XtIAdwkULhltQ=;
+ b=Y+2zPx4Gxo+Vxn+XVVLxiz+cVk1ATo0nk6saoLcTrhqjHGItnyeTWZUJrKNRry4N1TEs3Bc9r
+ 4LDY+OujAJEC5/7v5oT2nQ0UNxO2Ebs1fH6YwOUEX4urG23M5a2TCPs
 X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
  pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
 X-Endpoint-Received: by B4 Relay for fabricioakio@gmail.com/20260928 with
  auth_id=1076
 X-Original-From: Fabricio Akio <fabricioakio@gmail.com>
 Reply-To: fabricioakio@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Fabricio Akio <fabricioakio@gmail.com>
+The SDM630's SLIMbus NGD reports version 2.0.0. The driver handles it as
+it does the versions it knows, so the binding gains the version as a
+compatible with v2.1.0, the nearest of them, as its fallback, and
+sdm630.dtsi gains the controller and its BAM, both disabled.
 
-Describe the SLIMbus controller of the audio subsystem, managed by the
-ADSP, and the BAM that carries its messages, both disabled.
+Tested on a Motorola Moto X4 (SDM630), whose board file is not in
+mainline yet, on sdm660-mainline's kernel: the controller registers, the
+board's codec gets its logical address and a stream plays. It needs
+"slimbus: qcom-ngd-ctrl: Restore the interrupt and RX queue setup on
+resume" to work past the controller's first runtime suspend:
+https://lore.kernel.org/r/20261203-slim-ngd-resume-irq-v1-1-05a85b6da1fd@gmail.com
+
+From the vendor's kernel, the addresses and interrupts, and the
+execution environment:
+https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/arch/arm/boot/dts/qcom/sdm630.dtsi#L921-L932
+https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/drivers/slimbus/slim-msm-ngd.c#L1794
+The two pipes are the ones its driver derives from the NGD's status
+register, read on the phone:
+https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/drivers/slimbus/slim-msm.c#L886-L887
+and
+https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/drivers/slimbus/slim-msm.c#L946-L948
+The BAM's channel and execution-environment counts were read on the
+phone.
 
 Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/sdm630.dtsi | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+Fabricio Akio (2):
+      dt-bindings: slimbus: qcom,slim-ngd: Add the SDM630's controller
+      arm64: dts: qcom: sdm630: Add the SLIMbus controller
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm630.dtsi b/arch/arm64/boot/dts/qcom/sdm630.dtsi
-index 20225732e4a8..14b1e63ec667 100644
---- a/arch/arm64/boot/dts/qcom/sdm630.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm630.dtsi
-@@ -2397,6 +2397,32 @@ dmic2-data-pins {
- 			};
- 		};
- 
-+		slimbam: dma-controller@15184000 {
-+			compatible = "qcom,bam-v1.7.0";
-+			reg = <0x15184000 0x2a000>;
-+			interrupts = <GIC_SPI 164 IRQ_TYPE_LEVEL_HIGH>;
-+			#dma-cells = <1>;
-+			num-channels = <23>;
-+			qcom,controlled-remotely;
-+			qcom,ee = <1>;
-+			qcom,num-ees = <4>;
-+
-+			status = "disabled";
-+		};
-+
-+		slim_ngd: slim-ngd@151c0000 {
-+			compatible = "qcom,slim-ngd-v2.0.0",
-+				     "qcom,slim-ngd-v2.1.0";
-+			reg = <0x151c0000 0x2c000>;
-+			interrupts = <GIC_SPI 163 IRQ_TYPE_LEVEL_HIGH>;
-+			dmas = <&slimbam 3>, <&slimbam 4>;
-+			dma-names = "rx", "tx";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			status = "disabled";
-+		};
-+
- 		adsp_pil: remoteproc@15700000 {
- 			compatible = "qcom,sdm660-adsp-pas";
- 			reg = <0x15700000 0x4040>;
+ .../devicetree/bindings/slimbus/qcom,slim-ngd.yaml | 10 ++++++---
+ arch/arm64/boot/dts/qcom/sdm630.dtsi               | 26 ++++++++++++++++++++++
+ 2 files changed, 33 insertions(+), 3 deletions(-)
+---
+base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+change-id: 20261203-sdm630-slimbus-b8c9680100eb
 
--- 
-2.56.1
+Best regards,
+--  
+Fabricio Akio <fabricioakio@gmail.com>
 
 
