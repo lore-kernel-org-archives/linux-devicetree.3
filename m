@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422820;
-	b=A9AYXbaVoA3FaoYvdtuD/vlwSWUPwmUDTHeIh3FtSbED/dzrjOhALn9Smq+9JZVehKef
-	 /ycCbAM1Aj/d58pJyHJkUEqtRH+B6N8Q+TeKdAKKmhpZgMg8waPtjAWOpWXVtZYqP//k2
-	 2kDhhWEgPZSYbYqrkYINptYT+CDAKXH2VSxPtmxSrbGkvuO5W3gt2HKQxU8OPfnuXJk+r
-	 VJknNSVL1jcZNl6LN+xj8Zz6F5YyQN8X+0KUWxc4wsq3EnWjaarzvlXIA3owo27lY2qf2
-	 kRlboyWhm2F9+hILcS2jrU53XIMekE9KeKo7gDREyuOgZafX2YUjspe6D1SwMkuIF1Q==
+	t=1796422887;
+	b=2CqBu9fdcXiXZC+O75t+bNceOEREeqz6u/bSLDEl+XJvB/HSNNpbIDr8U18wHy3UaSd+
+	 0hGvUVIsxwBdxk9m2mDnn0JKlq4XwtXGQw1i0t4YWC+U+1cf+Zw8vqKtBZWe4JVO9zkfE
+	 7uB77P2yzBbDWY5wGkZHf/3z6MtwWORRj45bcoTlheYCwarwqi+thCrymb4DuRyP9NB+z
+	 4ET4pGezyxquMg99QARsqBH2o6OzK6vG8e3AwP4DxD54y9U4Jp6BVnZghdqrtLY61QC9z
+	 2aqlPaxiV9+JXVqxpSrXWro/98xaFKSSLZs82A2XFC8aaRTCcZCwWzbmDsF9v49CDqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422820;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E3allDKomp/6Kg9gbYUUut6yiTr7vYCS79sD1XTgJwM=;
-	b=T5bN2Y8tsfsqB5QQpxPUuPRw0XpcX5Cmet8OKCs9adpzQgGFBh6HkcW44erFCavF21rq
-	 kwQttG9q+RjJWZerV0uLhwGGsnnYqL6qO/B3YBjn8eE+bOza8pV/AhokDsZvTEWJr86Bv
-	 R3juXJEfI6Y/mgeQDHqk09X4QSIn0IFpz0GO9UPfLYOOO7EDV2nQ52Vpib6iO7bA+r3Or
-	 rKtpHvdhXxDmTpHGg9I/2ni3dOzeQjamgghHlu19ZwNaOIfe5W9BaTtCJCcdk14TOPpPn
-	 V1Vu3KB3kEwBwp4KSFBHLtp7km5xgqG43tYnR6Rogyzcr6GRfUJXRA7OkD4bXKyA38Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422887;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=OuM6vWjoUBZkByqxDB/seDoqvSWXPtLPOJbkTu5AsC4=;
+	b=J85k4fclRhO3kDVqNidgUsDlzpUM3FnQxSOjipSRqJ0w4JCXtAioxx/DNN4x6f39P7rx
+	 Av/w6891BRjXbddnYWjk3Otm+nE76wCaUns1IZku5bl5Z5/5VecEe8u2voH+cbQLnWfZP
+	 bNLYe7j9UgjR4xkbDsBQE7+XwGB76g3glVNuUXUfFsfyzlW+HGAm3CTqYLmARZ72Qgvm+
+	 NZIrVco463nQr7QIV3HqcEPDKilMONIztESFP9cS/oNYFezxhA62MtleSXXrauu1a8Ve5
+	 VhUlJDUY5IQzMjN5fNiaagcBg0m3hMLMgk2vdQ+TrsnGZD4MwmwqMIILqsCS0wAaYpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7y1EHiG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ctbjdycl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B2D606A322;
-	Fri,  4 Dec 2026 22:20:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32250606A688;
+	Fri,  4 Dec 2026 22:21:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7y1EHiG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 722091F0093B;
-	Fri,  4 Dec 2026 22:20:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ctbjdycl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A5051F0093B;
+	Fri,  4 Dec 2026 22:21:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422820;
-	bh=E3allDKomp/6Kg9gbYUUut6yiTr7vYCS79sD1XTgJwM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N7y1EHiGHhvcwG48+veAam2cziWurMR0b+VLmOGvF5NaSOVzogEGPEe6ryfFVn57R
-	 QQpHVG+i15Qpqco2JrYGHOpuNBp3YVhF5nRBSL53iOzTeqCIhCVaFcMacI5FRkISdy
-	 VE/isADAXzkCF+vLdW+qSRj22L2nlxz+mmUVCmF9uCNmkFftXm//7cq0yOpwpgvXTk
-	 9D5SxgeVtuk0878/mdBV6d5g6doCp2t2soNDxiOxX5hCJ5kNauxBuYAJHBxCbgJZ/c
-	 Ul+7huHt6gfsib2QZy7dAdjNK8BByMY7/oN+cRBswgfp4oGi5J50hE1beR0EUxzpeM
-	 fhsCV/pkx+KHg==
-Date: Fri, 4 Dec 2026 16:20:16 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
-Subject: Re: [PATCH 0/4] arm64: dts: qcom: ipq9650: add and enable various
- devices
-Message-ID: <axM8i9ZuPp2m0Bef@zenbook>
-References: <20261120-ipq9650_various_devices-v1-0-14f53b84c42c@oss.qualcomm.com>
+	s=k20260515; t=1796422886;
+	bh=OuM6vWjoUBZkByqxDB/seDoqvSWXPtLPOJbkTu5AsC4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ctbjdycl5VFbjSzUK+tTf8SCeD7lj3rewgZDq+XZEiFlmXkN4u4H6Qeb6Dkx9dCf6
+	 MCkFtX9N//hytZnFvvv3rGHZunLCDSNYiJQV+kfWfUzY3LWnOq6gZ4qpc4m/vKy4fg
+	 5tU6hNxvDd4zVKJYPS8P97fPmn6LiVb17NZkw/NJHPFJdFRQKMC/2bVV+HTgF91VF2
+	 rBKhQN5/ybrAkc6p07noIqYvnb8ZU1zIp5Q5YbrfOw16yUIFb4N8dbErwcbOliG/zs
+	 tz9XZErCNiP9aLKMpv+y4dlXYygL/gLTDsN8Q4MMRADkfPEcDtSZJQ55vH+iNiEjp1
+	 ROYQQbgkXhEJA==
+Message-ID: <sashiko-outbox-250747@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/5] arm64: dts: qcom: sdm845-google: Group touchscreen
+ pins, add mode-switch pin
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Marco Mattiolo" <marco.mattiolo@runbox.com>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261204-crosshatch_touchscreen-v1-4-9f76ff10eab1@runbox.com>
+References: <20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com>
+ <20261204-crosshatch_touchscreen-v1-4-9f76ff10eab1@runbox.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 22:21:26 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,49 +60,42 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261120-ipq9650_various_devices-v1-0-14f53b84c42c@oss.qualcomm.com>
 
-On Fri, Nov 20, 2026 at 02:29:05PM +0530, Kathiravan Thirumoorthy wrote:
-> This series adds device tree support for various IPQ9650 peripherals
-> and extends the RDP488 board support.
-> 
-> It adds QUPv3, download mode, QSPI NAND, BAM, CPU idle states, USB,
-> DSU PMU, LLCC, SMMU, and eMMC ICE support. It also introduces a common
-> RDP488 DT file shared by the eMMC and NAND variants and adds the RDP488
-> NAND variant.
-> 
-> Additionally, fix the incorrect TCSR mutex address range.
-> 
-> Signed-off-by: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: commit message omits adding st,stmfts5
+  touchscreen on blueline
+--
 
-This would add a bunch of dt-validation warnings, please check.
+commit d14c0ae894c19e8982350b2d1047223567d0ff49
+Author: Marco Mattiolo <marco.mattiolo@runbox.com>
 
-Thanks,
-Bjorn
+> arm64: dts: qcom: sdm845-google: Group touchscreen pins, add mode-switch =
+pin
+>
+> Pixel 3 and Pixel 3 XL use different touchscreen controllers on the same
+> pins: reset on gpio99, interrupt on gpio125, and the AP/SLPI I2C bus
+> switch on gpio136. Move the reset and interrupt pin configuration into a
+> single touchscreen-default-state, add the switch pin to it, and use the
+> grouped state on blueline.
+>
+> Suggested-by: David Heidelberg <david@ixit.cz>
+> Signed-off-by: Marco Mattiolo <marco.mattiolo@runbox.com>
 
-> ---
-> Kathiravan Thirumoorthy (4):
->       arm64: dts: qcom: ipq9650: fix the TCSR mutex address range
->       arm64: dts: qcom: ipq9650: add RDP488 common DT file
->       arm64: dts: qcom: ipq9650: add and enable various device nodes
->       arm64: dts: qcom: ipq9650: Add RDP488 NAND variant
-> 
->  arch/arm64/boot/dts/qcom/Makefile                  |   2 +-
->  .../arm64/boot/dts/qcom/ipq9650-rdp488-common.dtsi | 376 +++++++++++++++++++
->  arch/arm64/boot/dts/qcom/ipq9650-rdp488-nand.dts   |  17 +
->  arch/arm64/boot/dts/qcom/ipq9650-rdp488.dts        | 183 +--------
->  arch/arm64/boot/dts/qcom/ipq9650.dtsi              | 411 ++++++++++++++++++++-
->  5 files changed, 806 insertions(+), 183 deletions(-)
-> ---
-> base-commit: adcad7f4e6332cff3d6d7165f41584899f598534
-> change-id: 20261012-ipq9650_various_devices-fcd1e358cd1e
-> prerequisite-change-id: 20260820-ctrl-6015e1503b24:v2
-> prerequisite-patch-id: 648145477ef49e49ea4eac0423acb592882281ce
-> 
-> Best regards,
-> --  
-> Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
-> 
+[Severity: Medium]
+Should the commit message mention that this patch adds and enables the
+st,stmfts5 touchscreen@49 node on blueline, or should that enablement be
+split into a separate commit?
+
+Before this change, &i2c2 in sdm845-google-blueline.dts only had a
+placeholder comment and no touchscreen node.  Saying "use the grouped
+state on blueline" reads as updating an existing node's pinctrl state,
+whereas the diff adds the full touchscreen device.
+
+Bundling hardware enablement into a pinctrl reorganization commit can
+mislead reviewers and complicate bisection if touchscreen probing or
+&i2c2 regresses on blueline.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-crosshatch=
+_touchscreen-v1-0-9f76ff10eab1@runbox.com?part=3D4
