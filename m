@@ -1,80 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796392881;
-	b=litehcxKjTfyZXPxK5TmPYTzrCqYvL7sDTwj59+Yx/OoDa2gFbwJpxCH35mZ98Y/wbyF
-	 Tmi3xZPVW7OmyzDEkKQ44lDWmjjjQ/Hby2RdcdYQ4JOGkTrryCwJF0xFc2ds7sAFW3YXS
-	 GfbdqHiAGCoMU+QiRZPpZlX9KPzoEo/qGlsNjZ4kP61LUjM2VeuHNAxtYtuB09r1EQ6zV
-	 DgFgpuuP6dH8Wp9fz7vKNpSIMOGey8cQk2ca2mIlWSHT2hLaXOftSIKrUBWb6s10Pd82X
-	 b4zJKRDJXEPSP5bIH48BwA1n0QE0bE/V7dg+VZvM8bL7fZCg8rAIxi/Y4jVEqDxVm/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392881;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=IPg+9QZwclHU5aZgp9J5kYBBoPLLrS3wBk03tC57IJI=;
-	b=KuiDvfnyCWTvsPmHhUeIZY739Wdb2wvOmBYbq6DUJ2sLCgIYdwwjlU/Q5OUSI/Nn+Jgl
-	 9UgXNDFtUjf99eIGK7m3dqXfouq0ua6tKnlbF8bfepY1/RCf6erzzQiK/3tjUTEor5vM/
-	 FicxZUt9bxa3/AKkt/A/pAaGc9Mzb8imi13kOxfWek2Ta3VY/vp6nj5Y6mfKpEL5TdLFS
-	 bG0WUM2hP5AYF5RBqeYeXTQgoGBERts7+Ua7sYTC5igompqPRXhTiOdbDQAs+kNfp1xY2
-	 leIsDiJRZN24cpuQz+AylZWUT/WaDijvBXXBlZ3vzSz/u1Q7DNk1X2SiEiF6iwqD1WA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Si0mViLu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796392893;
+	b=alVA7eeYEtcl5L5xY/kVKKirfkYvfJOKmWNTf+XUv5yKxWuA3TtIBi+pgJVT1s2MgNe4
+	 xT0GhaprCfph6e4MbBad1MoxgbIXLe0zl+3gX2jXyU6tG1lk/tNCANyAetVmhKDiRk++y
+	 UEqDE508A7r9dmR0OzpuIeXAUQVB8IV+9ThyY84Du2hmz5G3AVQ41P/lrU7H3FPTbP/hJ
+	 L41E1zdonFcKF109wjPr0Kw7b2bbBvzwc2j4XNkfHFfd2w3nj17+XkqeUtD0FulwekkpS
+	 +mex+N3+tFJiHHaYpfYVZimMwBUtIQZj049b1pbqhrHiDFbfnX/xKH+jQ+rNPuwKzoQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392893;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=j/fdwY370pkhvgM7+be7nICLBA48+uY61SOZdOIrwzo=;
+	b=Etkd29T9R8uxdZcelwPkB7jbzLKpDkSXVuv9vXRLbEeRcQVol31QJGlMsveLZRa2Kc1W
+	 LJrF8x2bD39g7mAtOvM9ZwV6n+bP4bsocAE0cyd7XlG+Ku/FTV0/tXZ/TOSu1WovNewGG
+	 HbsHakZwqWj8r9zWAD2amy5FFrQ4typotN/9GbGIdEXLX2VSgIQTQ1X5nPQyOEsO5ZKi8
+	 xjqYwPtZfJCX20rM0cekApHkU/YLtlV4XSVO32tj4Tel0378az66REsOGCMYrWRzYkUtL
+	 7MI+rjq0ptyzRX5pu2en5kjE5CdnjZD94yBJW6MY+hwM3p1qURujGZksIpJuULimHmg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6GHIZCb;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4526A606A32C;
-	Fri,  4 Dec 2026 14:01:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C065606A322;
+	Fri,  4 Dec 2026 14:01:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Si0mViLu
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796392880;
-	b=qFbRScoXTgfgRG7S7oRYDhkLyLw5Df/MRGk/CpXiBavsUBvrUqzkXUrdI5tk3iBIzL06
-	 CMudZYG7t/xs0KdD6+HqUG9rhY6n+nfixbRp4XFwtzpvR9hJi17/TarY5GXyNHEgUqEGa
-	 Rrlww7aluQ+dHUOCoq6Nyl2dkCSxs9zQE7zeHbaZwnSi7t4Ri2uvnkA+m8KFReECurU0C
-	 eLbVXn3e83EDgDtYFR86ri1RJBojJ5pcoRgoyfN9dRNeukAJZMrZL+1BMGmpWkrphhnk8
-	 JFBqWRArBiaqsLR5svyrW02TLhWdHm875rWHCiuVd3fVglczAspo0z+0AWNW+NffUVg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796392880;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=IPg+9QZwclHU5aZgp9J5kYBBoPLLrS3wBk03tC57IJI=;
-	b=QfsAEk5ecjxM/Os36A9Km6TDnyBYQ7v9rOPOjq7rvv6i83/DhKB5EmSWzln7xZAk2IZl
-	 QXM4eYXmlB5anUEHAtNHYPyTk57UxNBCiuxv/lGwcK4hv6nIDshtGUzKmaVQMweCTBHEI
-	 aOTLoDGp9YuAePtTnLzNV1aEY4xA6pEtJtGQ+jrqqg1bK+chQzu2xUra6LKRaLUzvWxiK
-	 JU/xybfzdxsZaYpj82BxRL0zrFm9Z9yCksMYSgtUWrqLGJIJJHLvPkuUClk3ACsUue5xx
-	 EEb6ACpmTB1GlU75akHL+Ah2SptKt6xX4wEQ7RCGTbJDTC27H41lp3pR4ZkGDiBCiwg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D0C961F000CE;
-	Fri,  4 Dec 2026 14:01:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6GHIZCb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85B401F0092C;
+	Fri,  4 Dec 2026 14:01:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796392880;
-	bh=IPg+9QZwclHU5aZgp9J5kYBBoPLLrS3wBk03tC57IJI=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Si0mViLuCA4BNe4RCUgifarhqXjCK68U46/vzB8ZR5lwlqa/7yFFMcfI4EpOVEgxY
-	 KAtQtEZzr4YXG2/GsU8a1Z/zveFCbCIpsorL8bTDOhifXXcWDU1TRZ/j74/hc94bso
-	 HgKZOVtXdEkTpDRJ3MB633L0WzEVx31oUTIhF2XI5ybslwpVebJ5U0KMaMVplu2E9E
-	 XdcD4kbAnVyqTXd8oKfkHAjEN5p1v6X2ns0TzYQN0vbqxLaqI5jGMlknaN4tn2CKk9
-	 ZTQi9uQL4VNCOOU3stHXDFkj0bCIr7obNaL9kfXWg/ePhDjIZMsblmMzm9ZTHY+rUj
-	 sX2/HCG8fXI5g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 35B224DB1B;
-	Fri,  4 Dec 2026 14:01:19 +0000 (UTC)
-From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
-Subject: [PATCH 0/2] PCI: endpoint: Add a generic PCI Endpoint Controller
- driver
-Date: Fri, 04 Dec 2026 19:30:46 +0530
-Message-Id: <20261204-pci-ep-generic-v1-0-30c0e44e170f@oss.qualcomm.com>
+	s=k20260515; t=1796392892;
+	bh=j/fdwY370pkhvgM7+be7nICLBA48+uY61SOZdOIrwzo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=V6GHIZCbEOklc3+lIjZ6KzEakyP5YDK75UKVwS32UZk+Ea/wbi85tsHTCUcKwhouJ
+	 ciwJf+Z2szjs6psTcrhfllBhvHWNARy7I+aGYx+SXaA9j5cNpN+HG3culdOI6hW4PB
+	 wAotMEaqinPeV/S+iYoM5+VxB2URZNR8/+/3SdK8DB09c2ht4MmiWKwbH6+N2JB39G
+	 1otgYmniek9WYrkScwYPyiWy5FDu6/iLZouFk6t4nQHgD8Evg9k/Nsrx5FyCce33R5
+	 Wn3a4Fh3Uz+yQj/cGYBx/mEcAboAUDK4PN+7w0mD5iY08EVb35h4ZBiUaE3/w8Sr31
+	 6Cn344keBvlfA==
+Message-ID: <sashiko-outbox-249920@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 16/24] ASoC: qcom: audioreach: add speaker protection
+ mixer controls
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204113101.1141644-17-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261204113101.1141644-17-srinivas.kandagatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 14:01:32 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,77 +60,221 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrE1Cib+riAVjylhU0yIScXfF8
- lu8d4FnJ+yhiS5wfIiX1QSkcQQ092ZilDEYVKKKVCUZWhJkixObEBJmlOu8Lmtd9RWEyDrWcn7
- Dtvvt92Fh2t4L3PcD45vsYXIAAAA=
-X-Change-ID: 20261203-pci-ep-generic-3c4f4979f8a8
-To: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1512;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=zTfK1JH7yifuCLGrPEFRoqMCJfv7X/Zh3hiV0ZjNgxc=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrEsesjAM/dLnyd9RXYuqdK2tKOYlcR3ibTF7xf
- ubrdOGJRVSJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxLHrAAKCRBVnxHm/pHO
- 9f/2CACLpZw+3tHhdQT45S76OFChMyXsDmnQDlSbtE0xvgizB03YQGekA+Ft7u0y+DXsp+tzLIx
- vAQd4mP3yaFP9Ziu6icLUTp8AhHbaU/A9AJzKan1wbqRw8w7IO4B0aa51/VbziN1kugWAkXn570
- NMSr4HNcBfH3MRM7acnrdeObSQB/2E4sDZaU7W+S7bJOOEjk8M5WHD9nu9JGh6RgqUmWghatcLo
- aN39TRxZuWPNaR2ZCQKpF/UjbVsikkhVwQCExIVCX4ySPfilWeLLckeyq/zPt6DcI8UYeGe268/
- PyezNipod0QcJqiRYWSRoMxsTp8vqaHCkV7lMbak5KAR5SL9
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
-X-Endpoint-Received: by B4 Relay for
- manivannan.sadhasivam@oss.qualcomm.com/default with auth_id=461
-X-Original-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Reply-To: manivannan.sadhasivam@oss.qualcomm.com
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] ASoC: qcom: audioreach: missing sp_cal_watchdog cancel in
+  apm_remove()
+- [Medium] ASoC: qcom: audioreach: watchdog race in
+  audioreach_sp_finish_calibration()
+- [Medium] ASoC: qcom: missing RO/volatile flags in
+  audioreach_control_load()
+- [Medium] ASoC: qcom: unchecked hdr->type cast in
+  audioreach_control_load()
+- [Medium] ASoC: qcom: unratelimited log flood via
+  audioreach_put_sp_r0t0()
+- [Medium] ASoC: qcom: sp_op_mode enum count mismatch in
+  audioreach_get_sp_op_mode()
+--
 
-This series adds a generic PCI Endpoint Controller driver for the
-firmware-initialised and emulated PCI Endpoint controllers. For a firmware
-initialised controller, all the resources such as Clocks, Regulators, PHY are
-configured by the firmware. So the controller driver just need to program the
-MMIO interface to configure the controller.
+commit a161a89d518c1d4827e5dbf7333beb85038a9af6
+Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 
-So this driver fetches 'ctrl' and 'outbound' MMIO regions from DT and configures
-them based on the Function driver.
+ASoC: qcom: audioreach: add speaker protection mixer controls
 
-Testing
-=======
+This commit adds topology kcontrol IDs and handlers for the speaker
+protection operation mode and per-speaker R0/T0 calibration values in
+audioreach.
 
-This generic EP controller driver was tested with the below QEMU patchset:
-https://lore.kernel.org/qemu-devel/20261204-pcie-ep-emulation-v2-0-ce3b3a393e7f@kernel.org/
+> diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topol=
+ogy.c
+> index 5dd7f2c51d5cf..f9a3e9cf4119e 100644
+> --- a/sound/soc/qcom/qdsp6/topology.c
+> +++ b/sound/soc/qcom/qdsp6/topology.c
+> @@ -1465,6 +1465,68 @@ static int audioreach_put_vol_ctrl_audio_mixer(str=
+uct snd_kcontrol *kcontrol,
+>  	return 1;
+>  }
+> =20
+> +static int audioreach_get_sp_op_mode(struct snd_kcontrol *kcontrol,
+> +				     struct snd_ctl_elem_value *ucontrol)
+> +{
+> +	ucontrol->value.enumerated.item[0] =3D audioreach_get_sp_operation_mode=
+();
+> +
+> +	return 0;
+> +}
 
-Instructions to test this driver with QEMU is provided in the cover letter of
-the above mentioned QEMU patchset.
+[Severity: Medium]
+Can snd_soc_info_enum_double() advertise a 2-channel enum while
+audioreach_get_sp_op_mode() only populates item[0]?
 
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
----
-Manivannan Sadhasivam (2):
-      dt-bindings: PCI: Add generic PCI Endpoint Controller
-      PCI: endpoint: Add generic PCI Endpoint Controller driver
+In soc_tplg_control_denum_create(), se->shift_l and se->shift_r come from
+tplg_chan_get_shift() for SNDRV_CHMAP_FL and SNDRV_CHMAP_FR.  When a topolo=
+gy
+defines only SNDRV_CHMAP_FL, se->shift_r is assigned (unsigned char)-EINVAL,
+so se->shift_l !=3D se->shift_r and snd_soc_info_enum_double() reports
+uinfo->count =3D 2.  Because item[1] is left untouched from the caller buff=
+er,
+reads echo stale caller data or fail with -EINVAL under CONFIG_SND_CTL_DEBUG
+in sanity_check_elem_value().
 
- .../devicetree/bindings/pci/pci-ep-generic.yaml    |  48 +++
- drivers/pci/controller/Kconfig                     |  12 +
- drivers/pci/controller/Makefile                    |   1 +
- drivers/pci/controller/pci-ep-generic.c            | 387 +++++++++++++++++++++
- 4 files changed, 448 insertions(+)
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261203-pci-ep-generic-3c4f4979f8a8
+Normalizing se->shift_r =3D se->shift_l in audioreach_control_load() (or us=
+ing
+a single-channel enum info callback) avoids the mismatch.
 
-Best regards,
---  
-மணிவண்ணன் சதாசிவம்
+[Severity: High]
+Does unloading snd-q6apm while sp_cal_watchdog is pending cause a
+use-after-free?
 
+audioreach_trigger_sp_calibration() schedules the module-static
+sp_cal_watchdog delayed work for 60 seconds, but commit "ASoC: qcom:
+audioreach: send cached R0/T0 to the VI module in normal mode" removed
+audioreach_sp_shutdown() and its call from apm_remove() in
+sound/soc/qcom/qdsp6/q6apm.c.  If snd-q6apm is unloaded within 60 seconds of
+triggering calibration, sp_cal_watchdog fires against freed module text and
+data.
 
+Calling cancel_delayed_work_sync(&sp_cal_watchdog) from apm_remove() avoids
+leaving the timer active across unbind and module unload.
+
+[Severity: Medium]
+Can audioreach_sp_finish_calibration() cancel a newly started calibration's
+watchdog or race with a running watchdog callback?
+
+In sound/soc/qcom/qdsp6/audioreach.c, audioreach_sp_finish_calibration()
+resets sp_operation_mode to Normal before calling non-synchronous
+cancel_delayed_work(&sp_cal_watchdog):
+
+CPU0                                CPU1
+audioreach_sp_finish_calibration()
+  WRITE_ONCE(sp_operation_mode,
+             NORMAL)
+                                    audioreach_trigger_sp_calibration()
+                                      cmpxchg(NORMAL -> CALIBRATION)
+                                      schedule_delayed_work(
+                                        &sp_cal_watchdog, ...)
+  cancel_delayed_work(
+    &sp_cal_watchdog)  <-- cancels CPU1's watchdog
+
+That leaves CPU1's calibration running with no timeout guard.  In addition,
+because cancel_delayed_work() does not wait for an in-flight
+audioreach_sp_cal_watchdog_fn(), an older watchdog callback can run its
+cmpxchg(CALIBRATION -> NORMAL) and prematurely abort a newly triggered
+calibration.
+
+> +/*
+> + * "Speaker Protection Operation Mode" is read-only status. Enter
+> + * Calibration via the "Speaker Protection Calibrate" trigger instead,
+> + * so a stale alsactl state file cannot flip the DSP into Calibration
+> + * and nothing can leave the system stuck there.
+> + */
+> +static int audioreach_put_sp_op_mode(struct snd_kcontrol *kcontrol,
+> +				     struct snd_ctl_elem_value *ucontrol)
+> +{
+> +	return -EACCES;
+> +}
+
+[Severity: Medium]
+Should audioreach_control_load() enforce read-only access on
+SND_SOC_AR_TPLG_SP_OP_MODE_CTL instead of returning -EACCES from put?
+
+When a topology omits hdr.access (0), snd_ctl_new1() defaults it to
+SNDRV_CTL_ELEM_ACCESS_READWRITE, so alsactl saves and tries to restore the
+control and fails with -EACCES (and ALSA read-only controls are expected to
+reject writes with -EPERM in snd_ctl_elem_write()).  Stripping
+SNDRV_CTL_ELEM_ACCESS_WRITE, setting SNDRV_CTL_ELEM_ACCESS_READ |
+SNDRV_CTL_ELEM_ACCESS_VOLATILE, and clearing kc->put =3D NULL in
+audioreach_control_load() gives standard read-only semantics.
+
+Because both sp_operation_mode and sp_vi_r0t0_cfg change asynchronously from
+DSP events and timers without snd_ctl_notify(), SND_SOC_AR_TPLG_SP_R0T0_CTL
+should also set SNDRV_CTL_ELEM_ACCESS_VOLATILE.
+
+[ ... ]
+
+> +static int audioreach_put_sp_r0t0(struct snd_kcontrol *kcontrol,
+> +				  struct snd_ctl_elem_value *ucontrol)
+> +{
+> +	struct snd_soc_component *scomp =3D snd_kcontrol_chip(kcontrol);
+> +	long cur[AR_SP_R0T0_CTL_COUNT];
+> +	int ret;
+> +
+> +	audioreach_get_sp_vi_r0t0(cur, AR_SP_R0T0_CTL_COUNT);
+> +	if (!memcmp(cur, ucontrol->value.integer.value, sizeof(cur)))
+> +		return 0;
+> +
+> +	ret =3D audioreach_set_sp_vi_r0t0(scomp->dev, ucontrol->value.integer.v=
+alue,
+> +					AR_SP_R0T0_CTL_COUNT);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	return 1;
+> +}
+
+[Severity: Medium]
+Can userspace flood the kernel log through audioreach_put_sp_r0t0()?
+
+audioreach_set_sp_vi_r0t0() emits unratelimited dev_err() messages on inval=
+id
+values and up to MAX_SP_VI_SPEAKERS unratelimited dev_info() lines on each
+valid change, so any user with access to /dev/snd/controlC* can flood dmesg
+at ioctl speed by repeating out-of-range writes or alternating two valid
+R0/T0 sets.  Using dev_err_ratelimited() and dev_dbg() in
+audioreach_set_sp_vi_r0t0() avoids unbounded kernel logging.
+
+[ ... ]
+
+> @@ -1524,6 +1587,14 @@ static int audioreach_control_load(struct snd_soc_=
+component *scomp, int index,
+>  		sm =3D (struct soc_mixer_control *)kc->private_value;
+>  		dobj =3D &sm->dobj;
+>  		break;
+> +	case SND_SOC_AR_TPLG_SP_R0T0_CTL:
+> +		sm =3D (struct soc_mixer_control *)kc->private_value;
+> +		dobj =3D &sm->dobj;
+> +		break;
+> +	case SND_SOC_AR_TPLG_SP_OP_MODE_CTL:
+> +		se =3D (struct soc_enum *)kc->private_value;
+> +		dobj =3D &se->dobj;
+> +		break;
+>  	default:
+>  		dev_warn(scomp->dev, "control type not supported %d:%d:%d\n",
+>  			 hdr->ops.get, hdr->ops.put, hdr->ops.info);
+> @@ -1550,6 +1621,10 @@ static const struct snd_soc_tplg_kcontrol_ops audi=
+oreach_io_ops[] =3D {
+>  		audioreach_put_audio_mixer, snd_soc_info_volsw},
+>  	{SND_SOC_AR_TPLG_VOL_CTL, audioreach_get_vol_ctrl_audio_mixer,
+>  		audioreach_put_vol_ctrl_audio_mixer, snd_soc_info_volsw},
+> +	{SND_SOC_AR_TPLG_SP_OP_MODE_CTL, audioreach_get_sp_op_mode,
+> +		audioreach_put_sp_op_mode, snd_soc_info_enum_double},
+> +	{SND_SOC_AR_TPLG_SP_R0T0_CTL, audioreach_get_sp_r0t0,
+> +		audioreach_put_sp_r0t0, audioreach_info_sp_r0t0},
+>  };
+
+[Severity: Medium]
+Can a mismatched hdr->type cause type confusion and an out-of-bounds write =
+in
+audioreach_control_load()?
+
+soc_tplg_kcontrol_elems_load() allocates kc->private_value according to
+control_hdr->type, whereas audioreach_control_load() casts kc->private_value
+to struct soc_mixer_control or struct soc_enum based only on hdr->ops.get.
+If a topology pairs SND_SOC_AR_TPLG_SP_R0T0_CTL or
+SND_SOC_AR_TPLG_SP_OP_MODE_CTL with SND_SOC_TPLG_TYPE_BYTES, writing
+dobj->private =3D scontrol writes 8 bytes past the end of the smaller struct
+soc_bytes_ext allocation and leaks scontrol on unload.
+
+In addition, pairing SND_SOC_AR_TPLG_SP_OP_MODE_CTL with
+SND_SOC_TPLG_TYPE_MIXER lets soc_tplg_kcontrol_bind_io() bind
+snd_soc_info_enum_double() onto a struct soc_mixer_control (dereferencing
+mixer fields as e->texts), while legitimate SND_SOC_TPLG_TYPE_ENUM controls
+cannot use vendor ops.info ID 258 because soc_tplg_control_denum_create()
+rejects non-standard enum info IDs first.  Checking le32_to_cpu(hdr->type)
+against SND_SOC_TPLG_TYPE_MIXER or SND_SOC_TPLG_TYPE_ENUM before casting
+prevents this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113101.1141=
+644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D16
