@@ -1,49 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415388;
-	b=kBSjV4vZLoLLu2AP7KsBlsYzCeUtpUCcqEikVBSyK0B6TE0HbI4CH8/ZkDkGdXWeC+cl
-	 CfmP2f2wswFf9z9qrc0nibI1bj3l+9R+gy7sqmf9/AwZVqrVpKC+o7PPhyNZ4BKTsziIk
-	 +exZYdurmbfWggWjF5HFm7hvvzzmcs0VR8d3GZoVL45dauBzm4WKZgH7VbCzkgU+4XCXV
-	 4ZVUiccw8BLN/b1o31sYp8VMjOZVrkHF2VzdwR/zlFmducqN+m6M6Rrj+Ct34mL6+fJbE
-	 mwQ3YP85eWJB7HEw4rYW/90MyI/4jN/eFraC5MD8Hq6LghUCUk9R7Dg237tTL6aVwMg==
+	t=1796415827;
+	b=W/RRRfWRa8/Xi/10DLgJnshZo2ZxJFKW5X7H7IXwNkAKbFa27bQqKLv8C9CCvk5OfOEl
+	 vV3uxKK3UnaeV04QTsPZC91SxNVRjI4UjsJSV9klcgsqwK1LrmZ/EiDMcPDnAt5QTPCEg
+	 TZ6a+ucsuz/66zwV5hV+X6hQ8y3Tv+2qlGmECgHsCiyLsWvkA1RjotTcp2+KRhbsBM6R0
+	 4wj26V48DFNUKiDlpZ/Vno3AcbaNckUMJU2hY1wSMrqZmN7RmMPMT5dlaBZRHMDqzgwq9
+	 UH9d1t17Zuxz3RltrV7qKa8qGDxxo5QIFc+kcHwghHXJhkyW/O2gRe15E29L1YtKd9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415388;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=nrz7wWBbcmrOoutoKqseubTDGDalmVn1Hz0VvhVXGEc=;
-	b=e5Jp1FMNP/S0dBAwYHTlYC3tbU9D/y8sumiRt5s4aD088EjdQKRnlCLQ3ayBgLFMAg1H
-	 eN0zXtoSZIO/VU/fgIIGk6enGhkcK6/x3mcvqTAtFLVwKHtbC8DCSIg3mRegYPux5RaEG
-	 LNNfbTqRvqkDJW9lMbatCQPjsmmJb56GdZWQ8qLyJPE/52+SLF624+rU7LSe55jhLpClT
-	 n0Ao50p+GhhZcnMsAemiH8eQYeAhn9UxBa+MhbpmttC3YysXGrWjXwau3gxaN5J+s8um2
-	 KFa+z/ijJIjEDDmkgnOwRcdnA4Q2v8TLfu18+/AvWrs6sE/M3aYMb006eS+iJ8BhQIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415827;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=o+7frq3YTeco5ndla6TBwTy5OyrgPno+u5rojh8eNwk=;
+	b=F+jyg1fKCANo+uN0MeB2h8XWq/Ka36aKouFoT8V78Z6lyIMQ0Bum71YmVoEKuvjYCwh8
+	 OLSNyja5ovI6/WWEVj/Kz4sTTieBI4/rZdynqfdf2JpKFaVcS2eIf8ghD4r0m0wTjx7/C
+	 WsHYD/KzihX/tBC50DFVG6b9s3k/L8lO+oSaFTE3r0py/bDDAQOGeBJt1/k/GzW09bx5H
+	 NO7+hILdL/OC1/TRVJki5AM46kojOslvHzW8YspitbHNJV67iLDfktjd6O8/RXEzi1Ea3
+	 B2NbBW7FkZWbP0FkpooAI4+Yn4eQSOrOsksJNEn4YRIVXq9xweg//EL9KaA/oy0TX/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=CBvvA48C;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dzbot7l3;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30C05606A322;
-	Fri,  4 Dec 2026 20:16:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30C05606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA78F606A32D
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 20:23:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA78F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=CBvvA48C
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3806BA012B;
-	Fri, 04 Dec 2026 21:16:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1796415378; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=nrz7wWBbcmrOoutoKqseubTDGDalmVn1Hz0VvhVXGEc=;
-	b=CBvvA48CKKSzX4Tk0rOmQL+dGmvrpgUcltGRTJiEXkw9aYDxpJD2ozO9G0fye19du/Wrvh
-	Y2uz0XqN1d+uVyA+2YKJv2Eth+qq4ywgwbYUqFIxwyEJAsMt2/JWfwmoV4fL4j6pjDnhcG
-	2DVhN82Fw9qtBCY6vBEwSfdjlrXq3P8xcueGiqtKYGYMSjl0zxrCvV1GJwDt/Y8JJoGXNk
-	Owr8rIr2xNn4EKINJwKkfeX6SuVXAHTDAwwisQMNkpccE2CLSw1zuokF8X8JY1yLdwUfrE
-	YUmfMI5jP31jY8twd+2oCk5BMqqUF/t9Lmo0qqCo2NMdCez4jyiqDoI8TJHkDA==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dzbot7l3
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3874cf36e63so1831631eec.0
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 12:23:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796415826; x=1797020626; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o+7frq3YTeco5ndla6TBwTy5OyrgPno+u5rojh8eNwk=;
+        b=dzbot7l39lrMRkxFGPzOsT3YtaS06Mhb2a/xdy4MDPGBuBft/2/JgiPEU0jNSsDjnJ
+         iJ/zbTnVMx7lxQsqDDxxD6M+EU6g1AcAThmnqTII+uLXOlJTnlvw8bkvwe6ifWOo9xnJ
+         Q9qr4oLlN7khauKhzE+kpsgj/Eatvg1r84NUbHiBHRD6M8WK4sVeEzWb47ciou5Ck3qU
+         VcGrzA0HqL3n9zGIeUmnpFvDI3yn+pmRsYzhmNzgNveRqY0P1re0WlAUmOsAHd5vN4NB
+         BGeYYVOhfqs6i+GlCXPHzkCo2ggWSRjfGiERIF0KXLgcTkz9YQ9BNugaaqnAqM1RfjJR
+         Q/dw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796415826; x=1797020626;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=o+7frq3YTeco5ndla6TBwTy5OyrgPno+u5rojh8eNwk=;
+        b=Id6M3+j9lwjkEgXonV1OQcltmStGh9P8+NyIhEhePi6ajz8Y+gWWKNs+/Ph1yqs6FD
+         C+HvB3vyLZkXaMxMWMd0GgFUw4UfudNDQKbk74ROaqss4QSEdwHT7R9HJbNwj8vq/AUy
+         kLVfpe0W1csbkehbfvDuYekJ2AJ8ZU/w099K0JhLum8R8MchlXLUXzcWCFL171rqZVQi
+         PUyjhHZC21Ie8pL97Gcli+lXoXvMYLQ7wGvZF8Jk+yX+FLj7rZd2Hun+Ct25IuyQZr4q
+         C7f6B40aB0Cr5e9NnKoZLh+EXd7SUWRvqdRXqX305B50sVHg+/geICNxGAf4j3YZ5mVV
+         RaAg==
+X-Forwarded-Encrypted: i=1; AL+hErEb7TErFEl+eUl9sZ+lgJrMAyWJZQ3F9S/0F3qmW2bpqvWno4npouqtvO9xx8/AHhstJJ33AVacI4lK@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVl7WMTYrOnBjdc0V2CAfVRmxS98IJkH85NAqZ5COr/f5drTEI
+	TkUs166Y8NJUPaa3375pJFP80VaCNa/r9An5uwJhfzt9xSjRRUgZroKu1z9ojtkU
+X-Gm-Gg: AZFdTZcxacw6YZ45C/erAKlOqMFj6uV0O8jyxpPbkXyTLTSOO8UcTOLXPADtik0HziS
+	w0khV9pHq2vRsxjeDjOyGnYG9xH3lbOcUAN5ubL/sE7dXnsRrNf6qmSC7FRTfb0JuoOr7/MQmbH
+	exWDk2yaJrH92Y+Q7xLJoAFQ+P+QW8tVGY1AYOiVjhCcKeGCMba47q2VucVd+92UvOdbU9HFZKY
+	0PGH8dJyifYY2EGp1HtxqhPZWrM1NIK4czJP6FWBxJfJy0LtSbp5wkov+1bVmiFJ0+FkrFnISOY
+	SOpdyNSKM0JeL1FFPHJjYO08AJdaott9DLNsE+vVNcG42yka301mt5A+cJYtGPL5AYJ2UbvpjdJ
+	qbidPRMr1mgfDjsTeKSi+7bZkHdr5tQM8smqTRzqm9Q15Ss+AWx89UtN13bGZ0STc2pQrUoexxn
+	eY55yfLEeyMzx0tRcQUC0TjJorYgPng0INYxpvefUTUwvwJsFEwh3ToFjdOLj9rDdpkcTcq/AHs
+	Prw8RXqiEk0muCJGsnN1KiBumFh/UKief23ip2PzBXWyI5ZtOYpoiwwwTbNDQt7Eht+40J0scri
+	VI1Q1q08VPU7dteIK3KJPnyvRt71V3N7g/tx
+X-Received: by 2002:a05:7300:fb8a:b0:36c:b7b4:407e with SMTP id 5a478bee46e88-387521455e9mr3754582eec.22.1796415825543;
+        Fri, 04 Dec 2026 12:23:45 -0800 (PST)
+Received: from DESKTOP-NM9EKIA ([2001:e60:8509:32cb:87b:3644:198f:9c15])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm11037749eec.25.2026.12.04.12.23.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:23:44 -0800 (PST)
+From: Joonhoe Kim <26rote@gmail.com>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: suzuki.poulose@arm.com,
+	mike.leach@arm.com,
+	james.clark@linaro.org,
+	leo.yan@arm.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	jinlong.mao@oss.qualcomm.com,
+	tao.zhang@oss.qualcomm.com,
+	jie.gan@oss.qualcomm.com,
+	jingyi.wang@oss.qualcomm.com,
+	abelvesa@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] arm64: dts: qcom: kaanapali: Mark the DCC TPDM as failed
+Date: Sat,  5 Dec 2026 05:23:41 +0900
+Message-ID: <20261204202341.1456-1-26rote@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.5
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,233 +110,48 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 04 Dec 2026 21:16:17 +0100
-From: Nicolai Buchwitz <nb@tipi-net.de>
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Florian
- Fainelli <florian.fainelli@broadcom.com>, Broadcom internal kernel review
- list <bcm-kernel-feedback-list@broadcom.com>, Stanimir Varbanov
- <svarbanov@suse.de>, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, Jonathan Bell
- <jonathan@raspberrypi.com>, Stefan Wahren <wahrenst@gmx.net>
-Subject: Re: [PATCH 2/3] irqchip/bcm2712-mip: Support multiple MSI ranges
-In-Reply-To: <87cxrgn83r.ffs@fw13>
-References: <20261202-nb-bcm2712-mip-msi-ranges-v1-0-eb3db393f2e2@tipi-net.de>
- <20261202-nb-bcm2712-mip-msi-ranges-v1-2-eb3db393f2e2@tipi-net.de>
- <87cxrgn83r.ffs@fw13>
-Message-ID: <237a3034c656b213b93c0b66f519d2a1@tipi-net.de>
-X-Sender: nb@tipi-net.de
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-On 4.12.2026 20:44, Thomas Gleixner wrote:
-> On Wed, Dec 02 2026 at 11:12, Nicolai Buchwitz wrote:
->>  /**
->>   * struct mip_priv - MSI-X interrupt controller data
->>   * @lock:	Used to protect bitmap alloc/free
->>   * @base:	Base address of MMIO area
->>   * @msg_addr:	PCIe MSI-X address
->> - * @msi_base:	MSI base
->> + * @parent_irqs:	GIC SPI numbers indexed by MIP message data
-> 
-> Please realign these entries so they are all tabular.
-> 
->>   * @num_msis:	Count of MSIs
->>   * @msi_offset:	MSI offset
->>   * @bitmap:	A bitmap for hwirqs
-> 
->> @@ -96,7 +97,7 @@ static int mip_middle_domain_alloc(struct irq_domain 
->> *domain, unsigned int virq,
->>  {
->>  	struct mip_priv *mip = domain->host_data;
->>  	struct irq_fwspec fwspec = {0};
->> -	unsigned int hwirq, i;
->> +	unsigned int hwirq, i, allocated = 0;
-> 
-> Reverse fir tree order. See
-> 
->   https://docs.kernel.org/process/maintainer-tip.html
-> 
->>  	struct irq_data *irqd;
->>  	int irq, ret;
->> 
->> @@ -104,21 +105,24 @@ static int mip_middle_domain_alloc(struct 
->> irq_domain *domain, unsigned int virq,
->>  	if (irq < 0)
->>  		return irq;
->> 
->> -	hwirq = irq + mip->msi_offset;
->> +	hwirq = irq;
->> 
->>  	fwspec.fwnode = domain->parent->fwnode;
->>  	fwspec.param_count = 3;
->>  	fwspec.param[0] = 0;
->> -	fwspec.param[1] = hwirq + mip->msi_base;
->>  	fwspec.param[2] = IRQ_TYPE_EDGE_RISING;
->> 
->> -	ret = irq_domain_alloc_irqs_parent(domain, virq, nr_irqs, &fwspec);
->> -	if (ret)
->> -		goto err_free_hwirq;
->> -
->>  	for (i = 0; i < nr_irqs; i++) {
->> +		fwspec.param[1] = mip->parent_irqs[hwirq + i];
->> +		ret = irq_domain_alloc_irqs_parent(domain, virq + i, 1, &fwspec);
->> +		if (ret)
->> +			goto err_free;
->> +		allocated++;
->> +
->>  		irqd = irq_domain_get_irq_data(domain->parent, virq + i);
->> -		irqd->chip->irq_set_type(irqd, IRQ_TYPE_EDGE_RISING);
->> +		ret = irqd->chip->irq_set_type(irqd, IRQ_TYPE_EDGE_RISING);
->> +		if (ret)
->> +			goto err_free;
->> 
->>  		ret = irq_domain_set_hwirq_and_chip(domain, virq + i, hwirq + i,
->>  						    &mip_middle_irq_chip, mip);
->> @@ -133,8 +137,8 @@ static int mip_middle_domain_alloc(struct 
->> irq_domain *domain, unsigned int virq,
->>  	return 0;
->> 
->>  err_free:
->> -	irq_domain_free_irqs_parent(domain, virq, nr_irqs);
->> -err_free_hwirq:
->> +	if (allocated)
->> +		irq_domain_free_irqs_parent(domain, virq, allocated);
->>  	mip_free_hwirq(mip, irq, nr_irqs);
->>  	return ret;
->>  }
->> @@ -152,7 +156,7 @@ static void mip_middle_domain_free(struct 
->> irq_domain *domain, unsigned int virq,
->>  	mip = irq_data_get_irq_chip_data(irqd);
->>  	hwirq = irqd_to_hwirq(irqd);
->>  	irq_domain_free_irqs_parent(domain, virq, nr_irqs);
->> -	mip_free_hwirq(mip, hwirq - mip->msi_offset, nr_irqs);
->> +	mip_free_hwirq(mip, hwirq, nr_irqs);
->>  }
->> 
->>  static const struct irq_domain_ops mip_middle_domain_ops = {
->> @@ -185,7 +189,7 @@ static int mip_init_domains(struct mip_priv *mip, 
->> struct device_node *np)
->>  		.fwnode		= of_fwnode_handle(np),
->>  		.ops		= &mip_middle_domain_ops,
->>  		.host_data	= mip,
->> -		.size		= mip->num_msis,
->> +		.size		= MIP_NUM_IRQS,
->>  		.parent		= mip->parent,
->>  		.dev		= mip->dev,
->>  	};
->> @@ -209,32 +213,59 @@ static int mip_init_domains(struct mip_priv 
->> *mip, struct device_node *np)
->>  static int mip_parse_dt(struct mip_priv *mip, struct device_node *np)
->>  {
->>  	struct of_phandle_args args;
->> +	struct irq_domain *parent;
->> +	u32 first, span, i, cells;
->>  	u64 size;
->> -	int ret;
->> +	int ret, count, range;
-> 
-> Please declare the variables which are only used in the for() loop in
-> that scope and not here.
-> 
->>  	ret = of_property_read_u32(np, "brcm,msi-offset", &mip->msi_offset);
->>  	if (ret)
->>  		mip->msi_offset = 0;
->> -
->> -	ret = of_parse_phandle_with_args(np, "msi-ranges", 
->> "#interrupt-cells",
->> -					 0, &args);
->> -	if (ret)
->> -		return ret;
->> -
->> -	ret = of_property_read_u32_index(np, "msi-ranges", args.args_count + 
->> 1,
->> -					 &mip->num_msis);
->> -	if (ret)
->> -		goto err_put;
->> +	if (mip->msi_offset >= MIP_NUM_IRQS)
->> +		return -EINVAL;
->> 
->>  	ret = of_property_read_reg(np, 1, &mip->msg_addr, &size);
->>  	if (ret)
->> -		goto err_put;
->> +		return ret;
->> 
->> -	mip->msi_base = args.args[1];
->> +	/* <&gic type spi flags span> per range */
->> +	count = of_property_count_u32_elems(np, "msi-ranges");
->> +	if (count <= 0 || count % 5)
->> +		return -EINVAL;
->> +	if (count > 5 && of_property_present(np, "brcm,msi-offset"))
->> +		return -EINVAL;
->> +
->> +	first = mip->msi_offset;
->> +	for (range = 0; range < count / 5; range++) {
-> 
->   for (int range = 0; ....
-> 
->> +		ret = of_parse_phandle_with_fixed_args(np, "msi-ranges", 4,
->> +						       range, &args);
->> +		if (ret)
->> +			return ret;
->> 
->> -	mip->parent = irq_find_host(args.np);
->> -	if (!mip->parent)
->> +		ret = of_property_read_u32(args.np, "#interrupt-cells", &cells);
->> +		if (ret)
->> +			goto err_put;
->>  		ret = -EINVAL;
->> +		span = args.args[3];
->> +		if (cells != 3 || args.args[0] != 0 ||
->> +		    args.args[2] != IRQ_TYPE_EDGE_RISING ||
->> +		    !span || span > MIP_NUM_IRQS - first)
->> +			goto err_put;
->> +
-> 
-> You have 100 characters. Please make it use of them
-> 
-> 
->> +		parent = irq_find_host(args.np);
->> +		if (!parent || (mip->parent && parent != mip->parent))
->> +			goto err_put;
->> +		mip->parent = parent;
->> +
->> +		/* The legacy offset shifts the SPI as well as the message data */
->> +		for (i = 0; i < span; i++)
->> +			mip->parent_irqs[first + i] = args.args[1] +
->> +						    mip->msi_offset + i;
-> 
-> See bracket rules in documentation.
-> 
->> +		first += span;
->> +		of_node_put(args.np);
->> +	}
->> +	mip->num_msis = first - mip->msi_offset;
->> +	return 0;
->> 
->>  err_put:
->>  	of_node_put(args.np);
->> @@ -264,18 +295,20 @@ static int mip_msi_probe(struct platform_device 
->> *pdev, struct device_node *paren
->>  		goto err_priv;
->>  	}
->> 
->> -	mip->bitmap = bitmap_zalloc(mip->num_msis, GFP_KERNEL);
->> +	mip->bitmap = bitmap_alloc(MIP_NUM_IRQS, GFP_KERNEL);
->>  	if (!mip->bitmap) {
->>  		ret = -ENOMEM;
->>  		goto err_base;
->>  	}
->> +	bitmap_fill(mip->bitmap, MIP_NUM_IRQS);
->> +	bitmap_clear(mip->bitmap, mip->msi_offset, mip->num_msis);
-> 
-> That want's a comment.
+On the Lenovo Y700 Gen 5 (TB323FU) with recent firmware, reading the
+CoreSight ID registers of the DCC TPDM at 0x10003000 hangs the bus. The
+AMBA bus reads them to match a driver, so the boot stops there and the
+watchdog resets the board. Older firmware on the same device allows the
+read and returns 0x001f0e04.
 
-Thanks, I will send a v2 with the style fixups + comment.
+Set status = "fail", as shikra.dtsi does for its DCC TPDM, so no AMBA
+device is created for it. Boards whose firmware allows the access can
+set it to "okay".
 
-Regards
-Nicolai
+Fixes: f73959d86c15 ("arm64: dts: qcom: kaanapali: add coresight nodes")
+Suggested-by: OnickerMeow <277483795+OnickerMeow@users.noreply.github.com>
+Link: https://github.com/joonhoekim/tb323fu-linux/issues/9
+Signed-off-by: Joonhoe Kim <26rote@gmail.com>
+---
+Changes in v2:
+- Mark the node as failed instead of setting arm,primecell-periphid to
+  0x000f0e00, the ID that commit c8ea5f41b421 keeps out of the TPDM
+  match (Sashiko)
+- Drop the dt-bindings patch, no longer needed
+- Link to v1: https://lore.kernel.org/all/20261203145953.1889-1-26rote@gmail.com/
+
+ arch/arm64/boot/dts/qcom/kaanapali.dtsi | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/kaanapali.dtsi b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
+index 132577d540bfb..aa42f236a6926 100644
+--- a/arch/arm64/boot/dts/qcom/kaanapali.dtsi
++++ b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
+@@ -4768,6 +4768,8 @@ tpdm@10003000 {
+ 
+ 			qcom,cmb-element-bits = <32>;
+ 
++			status = "fail";
++
+ 			out-ports {
+ 				port {
+ 					tpdm_dcc_out: endpoint {
+
+base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+-- 
+2.53.0
+
