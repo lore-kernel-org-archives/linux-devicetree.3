@@ -1,69 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380979;
-	b=ph4+AhP+sh7J0whQ+G1y7tTA6JWz4QxPjngXF+MQNkK+f12aytIVQr7y7RRhC7W6BVJ1
-	 a6OjYPx73ffOXwqQetx+WtVo7FDMvUrNKwkgRnvaprW+qYo5prYSJsI4W8BMZRfNl4+P/
-	 GHRtOKmLKX78pO8yH3ba6wu8LkeLOe7PYvDQJQyRe7dsN+lUns38mq5MtNGHRs0D5gJ0b
-	 iI3eEHdZ1TWukUySioH16+5fb1kOPgHH95DZqPB54k1EvwJyXLC3ZTa0+dp45vzM6Cd9E
-	 k7MzodvCPiGaubQ2Csc2OFwWePbnsNq83P4FpwcyYO7ZLSmpfekIKWr8O84MkVrhDDg==
+	t=1796380983;
+	b=XcwzJWmf0O4omwRK0Q23UZshIve4cM7A7+f/OWnMQokqEXlwWV/Ly2polhOn+HT1SVp5
+	 bav5FdaJgnia0fbxg8l77jg6x8BerJW3EkabQjVoNu9MlDsHb8AJAWuFdjSRZ59o4TtcC
+	 jLHG+HavdcoM9wwLR8FycTnj00/C3qt29rHlxR3ANTM6O6XjVHeLBx5Gp/zegN0VmWaPj
+	 RTiek+v/NgkduUAEKgzcleYkuCKVoDPiSgwJC+Zq0sEleP1wOaR9wsApEAG2m3kusayRn
+	 700V+0KN/FH5Wa5nrNZOkUKrrVrC6ONN9Jd1bvjYQt3fJOkCs14sbUw3mr/5Xf1rxgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380979;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=7r8ATRLIZZ6bSt96Xj+Fzj+7/1dVZil/X3WpdxG8mXA=;
-	b=lNjQv8c57Yyaw3qYS9TvQiM1Ok6GnkWmrjNVsV9c3IZoYCBOqMj29NU994qqESVTl2cb
-	 TTIueV32hFd85Ze1lPmCEGc9DQkFHFfS08gKwizaJHGLggapJFZN7W0Ee1ZUvwwurfk+R
-	 DTNnS9Nk1ZbZMCMlASwQLY1BvoOr5ofPXUluhCvnDATPvb9IJcnOACixjCH+/PQa53Xp5
-	 GdVRrhHGxzbwFWsEERI1gdyRG4XJEUnEkOvkCO7iupZitP7mbZuFsq1b7ZukxLarK54JT
-	 5HMQ/XjeOdLn8Lsy3yk5uo5ZIZI1PWgfiyZN2hwkNrVvrqqWfRgR2tR0pY0Roh6iUfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380983;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=crLy9kklvVjM2NM2scwjLvFX2VapGj1QqYa3GFY9QL0=;
+	b=uRaTnAZxI2v8uiOOYOQSqd5EeRieKqTGCg7GoCLXnrqBaDEuTbhiUZc9z9UxnvGD44KQ
+	 Ei9a03Sn+JPIEhzTEuTZ3AGEgr7wlyl94qIunWFiL1+ogFMwioxvagzaSbbUYJ+zEqV6o
+	 Fx8w29xLftgQkwIVLpUkW4Qcf5gqNwcBOxD9WzWZ1K6KTutv/RitiQ2EPcEKx3MUedlzW
+	 L/Y6nB23bUI3AnXw5qWc+kwGLqjRST4tmzEdAQS3dl/hUF5RWcuX/5ESeu9n5fawuuPY2
+	 5aX4kMLLz58KvXId/XvH0rfQJYGk/mVSfsuJ/8SbPt+Xh6aq5M363faPrlnSvMMzDaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=n4BPIhob;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mp80yEva;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5756E606A335
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 10:42:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5756E606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211FC606A322;
+	Fri,  4 Dec 2026 10:43:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=n4BPIhob
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 1A80FC026D7;
-	Fri,  4 Dec 2026 10:43:09 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 49022603C4;
-	Fri,  4 Dec 2026 10:42:57 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4929411EA0951;
-	Fri, 04 Dec 2026 11:42:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796380971; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=7r8ATRLIZZ6bSt96Xj+Fzj+7/1dVZil/X3WpdxG8mXA=;
-	b=n4BPIhobC1NJ1sDf6ix+jpTQwTzpZaMOKLLj4JtwHiwuzv9eP5iJJXM3A048xOY8eUgq1h
-	GkXl95kRWeM2Iwv854I67q3hOgV7Qf6GCDzigjLGrdaPha85domhXnIGPXIuW/WooU1KGK
-	DxH+3Nxh3p/Zh3wD8GyPU6IQF2AENp9lMXrfe2VSzo5ZHBWfbd4xSXmsg9nnfbHVcq9lqV
-	Er7ujZxB4xhVbDe0QL6ZaGBdl1NA6tXR4+eS8GnePkCYK6TyDbk0JQ4Mqgh3BbInMQRE3G
-	tbP/qnoWlPioqKmleuiEy7eaAk21gw7GEI0GKMESFDTNwsPE4wfj5Z67RVweog==
-From: "Richard Genoud (Synaptics)" <richard.genoud@bootlin.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jisheng Zhang <jszhang@kernel.org>
-Cc: Terry Zhou <terryzhou05@gmail.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	linux-mmc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	"Richard Genoud (Synaptics)" <richard.genoud@bootlin.com>
-Subject: [PATCH] dt-bindings: mmc: snps,dwcmshc-sdhci: add snps,no-phy property
-Date: Fri,  4 Dec 2026 11:42:45 +0100
-Message-ID: <20261204104245.1188981-1-richard.genoud@bootlin.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mp80yEva
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91E421F000CE;
+	Fri,  4 Dec 2026 10:43:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796380982;
+	bh=crLy9kklvVjM2NM2scwjLvFX2VapGj1QqYa3GFY9QL0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mp80yEva3aLlpH+1HF7i3LK85bQD7NyQN/ajkT8MSihBD9+0yxlTSBBh7zFM1W56D
+	 +kinmlWHz9NB6VGKQL5TEgdcua9ay8aFyf1iaQ7EnUEdu5LqaG1zR1g6rl1eUy0vzF
+	 woJn0W/m1VN+CipQoE8qw4FLYEg9vYiYoo53aCP5F5hHeCr6gaAzpoyNFVcvBnTl5f
+	 1RUT8YOqE2hR0cihfRBrL7+zGTmfxVOR91K00SwIJrKbH8d5n9VCVooCQXd0aQWp1L
+	 NemaXy4GKpeJLHg7KYwT26xDaRFd4y0DcPaBljgNei8Go5iMhcXXK/8w1qh+G0m7m0
+	 NFlvYDKTTFO7g==
+Message-ID: <sashiko-outbox-249618@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 3/9] greybus: svc: add gb_svc_flush()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ayush Singh" <ayush@beagleboard.org>, "Jason Kridner" <jkridner@beagleboard.org>, robertcnelson@gmail.com, "Johan
+ Hovold" <johan@kernel.org>, "Alex Elder" <elder@kernel.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
+ Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>, =?utf-8?b?Qmo=?=
+ =?utf-8?b?w7ZybiBSb3kgQmFyb24=?= <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
+ Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>, "Daniel
+ Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>, "Alexandre
+ Courbot" <acourbot@nvidia.com>, =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Eric
+ Biggers" <ebiggers@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>, "Ayush
+ Singh" <ayush@beagleboard.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
+ Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Markus
+ Probst" <markus.probst@posteo.de>
+Cc: linux-crypto@vger.kernel.org, devicetree@vger.kernel.org
+In-Reply-To: <20261204-gb-uart-transport-v6-3-668b333ae71d@beagleboard.org>
+References: <20261204-gb-uart-transport-v6-0-668b333ae71d@beagleboard.org>
+ <20261204-gb-uart-transport-v6-3-668b333ae71d@beagleboard.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 10:43:01 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,36 +73,55 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Some SoC integrations do not connect the Synopsys DesignWare PHY to the
-SDHCI controller. Document the snps,no-phy property to describe such
-configurations.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] greybus: svc: missing context and locking docs for
+  gb_svc_flush()
+--
 
-Signed-off-by: Richard Genoud (Synaptics) <richard.genoud@bootlin.com>
----
- .../devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml         | 6 ++++++
- 1 file changed, 6 insertions(+)
+commit f0997d0029f23e89e417667e5e53ee1cec1f50e6
+Author: Ayush Singh <ayush@beagleboard.org>
 
-diff --git a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
-index 9e663e24defd..9cbe4da6f757 100644
---- a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
-+++ b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
-@@ -87,6 +87,12 @@ properties:
-     description: Specifies the drive impedance in Ohm.
-     enum: [33, 40, 50, 66, 100]
- 
-+  snps,no-phy:
-+    type: boolean
-+    description:
-+      Indicates that the Synopsys DesignWare PHY is not connected to this
-+      controller instance.
-+
-   hpe,gxp-sysreg:
-     $ref: /schemas/types.yaml#/definitions/phandle-array
-     items:
--- 
-2.56.1
+greybus: svc: add gb_svc_flush()
 
+This commit adds and exports gb_svc_flush() so host drivers acting as
+their own SVC can wait for all received SVC requests to finish processing
+by flushing svc->connection->wq and then svc->wq.
+
+> diff --git a/drivers/greybus/svc.c b/drivers/greybus/svc.c
+> index 490577731a190..788d95b4b87b8 100644
+> --- a/drivers/greybus/svc.c
+> +++ b/drivers/greybus/svc.c
+> @@ -1381,6 +1381,20 @@ static void gb_svc_remove_modules(struct gb_svc *s=
+vc)
+>  	}
+>  }
+> =20
+> +/**
+> + * gb_svc_flush - wait for received SVC requests to be processed
+> + * @svc: the SVC
+> + *
+> + * Requests pass through the connection workqueue on their way to svc->w=
+q, so
+> + * both have to be flushed, in this order.
+> + */
+> +void gb_svc_flush(struct gb_svc *svc)
+> +{
+> +	flush_workqueue(svc->connection->wq);
+> +	flush_workqueue(svc->wq);
+> +}
+> +EXPORT_SYMBOL_GPL(gb_svc_flush);
+
+[Severity: Low]
+Should this kernel-doc document the calling context and locking constraints
+for gb_svc_flush()?
+
+Because it calls flush_workqueue(), it may sleep and requires process
+context.  Draining svc->connection->wq and svc->wq also runs handlers that
+invoke message_send and wait for SVC responses, so calling gb_svc_flush()
+from those paths or while holding a lock taken by message_send deadlocks.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-gb-uart-tr=
+ansport-v6-0-668b333ae71d@beagleboard.org?part=3D3
