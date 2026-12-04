@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391122;
-	b=n/MS09vWpFd1q+EEaEvrUbSsRkBN+AIXggWc1AVJGh04qNMS3e5n61Iet9xDjOO1r4tj
-	 FSSa/TndbainJnMsutJxm3E4l12GU0CLhylHLP2Vpkgl2szZk3cOcIz8ZGJEivyShS2gd
-	 etRwTZspz6Qu1zzDBRVK8/ibPFGGo1xS3VCBdY3NA5ucLXTIlpWKukw+lIe0LYWxZwZVi
-	 PsHTPzGkf/X/HrvP6Mat4nbMqebqXFc4gdxnH93Ek/xg3HXfmqKFaQ1GiOtHLs63/Mzgf
-	 Ve/t+Lz+rvfdHz8rsSRAglzQzH9VFtGGNcr2PYLbT/XXtJcV3UxwV8mIwExKbAPrk1w==
+	t=1796391164;
+	b=ZH16uklZFyEWnZLAozDBbZMT5e9zA4KClPD6aDuD38q9vfWwotLITirw8gqoKIujxiFq
+	 yEm8K9tED7o073wAAf4VfZ04pkMalN/AXcB2tPB9PUjJYutMFfp/RFrjypk6088JVpaYY
+	 /U3R5u1f/XK9wAXZZ9KbegN6CoABoJpBf35XGVzRk9+44TgQY3QN5ub/ZXfcKzux2TXaQ
+	 felC/m+nv9SZ+cEd/8QPURxGktFFjcmOmRKD0VJNfzGZov8BbbDs9Ir2LN57xnylzdBjx
+	 hEiEwEbyK6GhimGxpaccgNQP7F4deOvdie9njigzwpLqckWOGWsoi6aYQlBLTB225BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391164;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=EfLRt1xx57n51sHubxqEYzU4keueGJ4EPiXydkMSYyA=;
-	b=W+8NVMn4flEvLzXNxV3VOuqCoIv5qezX01CPtsnzoN56K7hWxpvZP7Xnzs+R9l+zJO/i
-	 /uH9HtO+Q6WZXNDFDb6CEpVb9IxnYDfkCa3+TWqi8bzOtWKewiOePeHvoK1RdQ2l3TEE/
-	 Nc5/0SwUypYEQYOHdQ7FDTQTBzOVkd/6rM+4ud+FHWK6ODkZPFB8jpPCuF2vdVmYsdhTX
-	 DaIf+xg/LZJ3AOfWVUFiqOKIV/VbaxOJaMl4PMckbvKN26KBuRNGFn9W7KlsV41uRXQ7z
-	 lW+R2j/bkJCIyXUBbmkv0Umwuh0FFrYyrrnt5Xh5uMnZSgvb2aruTq6Uo89Zcr2UNJw==
+	bh=mJSj0v5SgnM9pQ7+7eI6hsZyW9i97aPFBYUhBm/4LPY=;
+	b=Mh+VZAMjkOHsfS/rJ3O6zKCI+rw4szZ1p4e7tst1G3KFQxUHkuIhyqrQXS2ZDV/+KiKw
+	 aTaJyo7o2L8dwPbh5p/NeQD9r6d5gkGlCTUWnIL58wGYldmRzlA7HS942tWy7Nqa9OqYp
+	 hhuj5hQA6LgvWIzPdrMU7z/MvZo7Sa4wm2vY7hNz2WwyRIFJTDqofyp0Gg4d0daSPLMh1
+	 +a2M0XhwXNSfH7tPTitegFzOroXQm5x25+BOfQJhmQl7CnVUNJWkC7wk56CBzml9G3Rbj
+	 tvp5ZXXr2JLVJvBVJKVUBFLjq6Dw5wAV66zHa+vDtVWO6+OIv+Md+xtpWM59nB6Zy0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHdUK8Oh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZkp9F+A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96A93606A681;
-	Fri,  4 Dec 2026 13:32:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50560606A322;
+	Fri,  4 Dec 2026 13:32:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHdUK8Oh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0C581F00A0D;
-	Fri,  4 Dec 2026 13:32:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZkp9F+A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57BA41F000CE;
+	Fri,  4 Dec 2026 13:32:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796391122;
-	bh=EfLRt1xx57n51sHubxqEYzU4keueGJ4EPiXydkMSYyA=;
+	s=k20260515; t=1796391164;
+	bh=mJSj0v5SgnM9pQ7+7eI6hsZyW9i97aPFBYUhBm/4LPY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BHdUK8OhS+JO/tlBBF2MVEKWqoV3znHPU+B+LA0Cs5DjXrfegkb+QsnfqwHJuvV8c
-	 etesDI1xvfYIE1/ysA7WFhAHDRsZyeRxCCP0Ym6J+mderUX9W52/Ex9gRCYIh3EHT5
-	 mXggkUkf5kDMl4xOgRuTPI4m2RPes7zBjptYBf+rpL2S8oiggjWlxj4V+Yk2kWt7vn
-	 a2VCU3ejxl8GsBBzK7HN9pclSNceSzzs7Nt6P07fZNGEty6z6AAUgJtn8ZOZS5ACYO
-	 QURnpKYmWTqpTKJkHHFcx5//qkTy8bmv0nmMnGsQFgL1+6Je7I2zq27GRjjsSCvJxL
-	 Avd1WjsS5l8nQ==
-Message-ID: <sashiko-outbox-249874@kernel.org>
+	b=eZkp9F+AEHxtyVhAP7EPr/muG2O8wsV5SOCqIVHl8nQ8NX/C+sF3WJFedMuROkiBP
+	 R+MfvL4VFbyukmw43/uAXgTnP+7SkKfWfkRW2/94Mfu5fdYSO/Vk7Cpy6GZyHRKMHm
+	 gde7IIyCPrc2AiAZbt5jDkjzsC0lYZCqJi1qM/QFYuzWIkjTz/+WocdweGiyStdSUI
+	 JCm+qeQHvldE2z5K66GCmjfvtkDyVs4zVQ98JidoksP9uaGXRr03kojhuRgT8acC0s
+	 T5sjmwWx5uatiuySoeqOF4R/If3Fl3rT0jQcZhiYqzaEfpJZLI6OLTHTO3Uu7CJZrQ
+	 6DvgaOSqVPNvw==
+Message-ID: <sashiko-outbox-249876@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 10/24] ASoC: qcom: audioreach: run VI module in
- calibration mode with per-speaker events
+Subject: Re: [PATCH v2 4/4] leds: Add driver for disk leds in synology
+ devices
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204113101.1141644-11-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261204113101.1141644-11-srinivas.kandagatla@oss.qualcomm.com>
+To: "Markus Probst" <markus.probst@posteo.de>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
+References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
+ <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 13:32:01 +0000
+Date: Fri, 04 Dec 2026 13:32:42 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,114 +61,239 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] ASoC: qcom: audioreach: unrelated wsa884x.c edits mixed into
-  commit
-- [Medium] ASoC: wsa884x: duplicate hwmon registration in
-  wsa884x_probe()
-- [Medium] ASoC: wsa884x: removing hw_init check in wsa884x_get_temp()
-  breaks hwmon
+- [High] leds: synology_disk: AB-BA deadlock and lockdep violation in
+  update_modes()
+- [Medium] leds: synology_disk: unused DIM1 register constants fail
+  CONFIG_WERROR builds
+- [Medium] leds: synology_disk: stale brightness after blink_set()
+  breaks multi_intensity
+- [Medium] leds: synology_disk: premature delay and blink state mutation
+  on SMBus error
+- [Low] leds: synology_disk: broken rustdoc link to nonexistent
+  LedAddress symbol
 --
 
-commit 3c5748e4794ffffa00c6acd6959787f2703883c6
-Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+commit 060d1125420b5346ac2845d99faa8ee654c4996c
+Author: Markus Probst <markus.probst@posteo.de>
 
-ASoC: qcom: audioreach: run VI module in calibration mode with per-speaker =
-events
+leds: Add driver for disk leds in synology devices
 
-This commit configures the AudioReach speaker protection and VI modules in
-calibration mode for up to four speakers and registers for per-speaker VI
-calibration events in q6apm.
+This commit adds a Rust I2C multicolor LED driver for the ATmega1608 disk
+LED controller used in Synology NAS devices, along with Kconfig, Makefile,
+and MAINTAINERS entries.
 
-> diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
-> index e5813ed139b34..d0a00aced2208 100644
-> --- a/sound/soc/codecs/wsa884x.c
-> +++ b/sound/soc/codecs/wsa884x.c
+> diff --git a/drivers/leds/leds_synology_disk.rs b/drivers/leds/leds_synol=
+ogy_disk.rs
+> new file mode 100644
+> index 0000000000000..6ae60bc89cac8
+> --- /dev/null
+> +++ b/drivers/leds/leds_synology_disk.rs
+
+[ ... ]
+
+> +//! The controller has 6 8-bit i2c registers for led modes. See [`LedAdd=
+ress`].
+
+[Severity: Low]
+This rustdoc link points to LedAddress, which does not exist in this
+module and triggers a broken_intra_doc_links warning.  Should this
+reference Modes or LedAddressData instead?
+
+[ ... ]
+
+> +    DIM0_DELAY: u8 @ 0x02;
+> +    DIM0_BRIGHTNESS: u8 @ 0x03;
+> +    DIM1_DELAY: u8 @ 0x04;
+> +    DIM1_BRIGHTNESS: u8 @ 0x05;
 
 [Severity: Medium]
-Were the changes to sound/soc/codecs/wsa884x.c squashed into this commit
-by mistake?
+Will DIM1_DELAY and DIM1_BRIGHTNESS break builds with CONFIG_WERROR=3Dy or
+W=3De?
 
-The commit message only describes AudioReach speaker protection and VI
-calibration events, and these hunks silently undo parts of earlier commit
-"ASoC: codecs: wsa884x: register the die temperature as a thermal zone".
+The register! macro expands these into private const items without
+#[allow(dead_code)], and neither constant is referenced in the driver.
+Adding #[expect(dead_code)] (as done on LedMode::Dim1) or removing them
+would avoid dead_code warnings becoming build errors.
 
-> @@ -1933,10 +1933,6 @@ static int wsa884x_get_temp(struct wsa884x_priv *w=
-sa884x, long *temp)
-> =20
->  	guard(mutex)(&wsa884x->sp_lock);
-> =20
-> -	/* OTP trims read back as zero until the codec is initialised. */
-> -	if (!wsa884x->hw_init)
-> -		return -EAGAIN;
-> -
->  	if (wsa884x->pa_on) {
->  		/*
->  		 * Reading temperature is possible only when Power Amplifier is
-> @@ -2071,7 +2067,15 @@ static int wsa884x_tz_get_temp(struct thermal_zone=
-_device *tz, int *temp_mdeg)
->  	long mdeg;
->  	int ret;
-> =20
-> -	/* -EAGAIN means no reading yet; don't make the core poll the zone. */
-> +	/*
-> +	 * OTP trims read back as zero until the codec is initialised. Report
-> +	 * no reading rather than -EAGAIN, which makes the core poll the zone.
-> +	 */
-> +	if (!wsa884x->hw_init) {
-> +		*temp_mdeg =3D THERMAL_TEMP_INVALID;
-> +		return 0;
-> +	}
+[ ... ]
+
+> +    fn brightness_set<'bound>(
+> +        self: &led::MultiColorDevice<'bound, Self>,
+> +        brightness: u32,
+> +    ) -> Result<()> {
+> +        let mut blink =3D self.blink.lock();
 > +
->  	ret =3D wsa884x_get_temp(wsa884x, &mdeg);
->  	if (ret =3D=3D -EAGAIN) {
->  		*temp_mdeg =3D THERMAL_TEMP_INVALID;
+> +        if brightness =3D=3D 0 {
+> +            *blink =3D false;
+> +        }
+> +
+> +        self.update_modes(|subled_info| {
+> +            if subled_info.brightness() =3D=3D 0 {
+> +                LedMode::Off
+> +            } else if *blink {
+> +                LedMode::Dim0
+> +            } else {
+> +                LedMode::On
+> +            }
+> +        })?;
+> +
+> +        Ok(())
+> +    }
+> +
+> +    fn blink_set<'bound>(
+> +        self: &led::MultiColorDevice<'bound, Self>,
+> +        delay_on: &mut usize,
+> +        delay_off: &mut usize,
+> +    ) -> Result<()> {
+> +        let mut blink =3D self.blink.lock();
+> +        if *delay_on =3D=3D 0 && *delay_off !=3D 0 {
+> +            *blink =3D false;
+> +            self.update_modes(|_subled_info| LedMode::Off)?;
+> +            return Ok(());
+> +        }
+> +        if *delay_off =3D=3D 0 && *delay_on !=3D 0 {
+> +            *blink =3D false;
+> +            self.update_modes(|subled_info| {
+> +                if subled_info.intensity() =3D=3D 0 {
+> +                    LedMode::Off
+> +                } else {
+> +                    LedMode::On
+> +                }
+> +            })?;
+> +            return Ok(());
+> +        }
+> +
+> +        *delay_on =3D 90;
+> +        *delay_off =3D 90;
+> +
+> +        self.update_modes(|subled_info| {
+> +            if subled_info.intensity() =3D=3D 0 {
+> +                LedMode::Off
+> +            } else {
+> +                LedMode::Dim0
+> +            }
+> +        })?;
+> +        *blink =3D true;
+> +
+> +        Ok(())
+> +    }
 
 [Severity: Medium]
-Does removing the !wsa884x->hw_init check from wsa884x_get_temp() break
-wsa884x_hwmon_read() while the codec is uninitialized or unattached?
+Can writing multi_intensity cancel hardware blinking and turn the LED off
+when blinking starts from brightness 0?
 
-wsa884x_hwmon_read() calls wsa884x_get_temp() directly, bypassing the
-guard moved into wsa884x_tz_get_temp().
+After probe (or after switching triggers in __led_trigger_set()),
+led_cdev->brightness is 0.  When blink_set() enables hardware blinking and
+returns Ok(()), led_blink_setup() leaves LED_BLINK_SW clear and does not
+update led_cdev->brightness.  A later sysfs write to multi_intensity then
+re-applies that stale brightness:
 
-Reading hwmon temp1_input while unattached now calls
-pm_runtime_resume_and_get(), which can clear regcache_cache_only() in
-wsa884x_runtime_resume(), dirty WSA884X_PA_FSM_BYP0 and
-WSA884X_TADC_VALUE_CTL, and return -EINVAL instead of -EAGAIN.
+drivers/leds/led-class-multicolor.c:multi_intensity_store() {
+    ...
+	if (!test_bit(LED_BLINK_SW, &led_cdev->work_flags))
+		led_set_brightness(led_cdev, led_cdev->brightness);
+    ...
+}
 
-Checking !wsa884x->hw_init outside sp_lock in wsa884x_tz_get_temp() also
-widens the race with wsa884x_update_status() clearing hw_init on
-SDW_SLAVE_UNATTACHED.
-
-> @@ -2084,10 +2088,6 @@ static int wsa884x_tz_get_temp(struct thermal_zone=
-_device *tz, int *temp_mdeg)
->  	return 0;
->  }
-> =20
-> -static const struct thermal_zone_params wsa884x_tzp =3D {
-> -	.no_hwmon =3D true,
-> -};
-> -
->  static struct thermal_zone_device_ops wsa884x_tz_ops =3D {
->  	.get_temp =3D wsa884x_tz_get_temp,
->  };
-> @@ -2246,7 +2246,7 @@ static int wsa884x_probe(struct sdw_slave *pdev,
->  		tz =3D thermal_tripless_zone_device_register(tz_name,
->  							   wsa884x,
->  							   &wsa884x_tz_ops,
-> -							   &wsa884x_tzp);
-> +							   NULL);
+That calls brightness_set(0), which clears *blink and turns all subleds
+off.  The same desynchronization happens in the delay_on =3D=3D 0 and
+delay_off =3D=3D 0 branches above, since returning Ok(()) without updating
+led_cdev->brightness leaves subsequent multi_intensity writes replaying
+the old on/off state.
 
 [Severity: Medium]
-Does passing NULL instead of &wsa884x_tzp register a duplicate hwmon
-device for each codec?
+Should *delay_on and *delay_off in blink_set() only be overwritten after
+update_modes() succeeds?
 
-wsa884x_probe() already registers a hwmon sensor via
-devm_hwmon_device_register_with_info().  With tzp NULL,
-thermal_zone_device_register_with_trips() calls thermal_add_hwmon_sysfs(),
-exposing a second hwmon device and doubling polling wakeups and regmap I/O.
+When blink_set() returns an error, led_blink_setup() falls back to
+led_set_software_blink(led_cdev, *delay_on, *delay_off).  Setting both to
+90 before the fallible SMBus write discards the caller's requested delays
+(and the 500 ms default when both were 0), driving a 90 ms software blink
+timer onto an already failing I2C bus.
+
+Similarly, clearing *blink =3D false before update_modes()? in
+brightness_set() and the two zero-delay branches of blink_set() leaves the
+cached blink flag out of sync with the hardware registers if the SMBus
+write fails.
+
+[ ... ]
+
+> +    fn update_modes<F: FnMut(&led::MultiColorSubLed) -> LedMode>(
+> +        self: &led::MultiColorDevice<'_, Self>,
+> +        mut func: F,
+> +    ) -> Result<()> {
+> +        let mut guards =3D core::array::from_fn::<_, LED_ADDRESSES, _>(|=
+_| None);
+> +
+> +        for (subled, subled_info) in self.subleds.iter().zip(self.subled=
+s()) {
+> +            let (_, goal, _) =3D guards[subled.addr.addr.index()].get_or=
+_insert_with(|| {
+> +                let guard =3D subled.addr.data.lock();
+> +                (subled.addr.addr, *guard, guard)
+> +            });
+> +            let mode =3D (func)(subled_info);
+> +
+> +            *goal =3D match *subled.id {
+> +                0 =3D> goal.with_led1(mode),
+> +                1 =3D> goal.with_led2(mode),
+> +                2 =3D> goal.with_led3(mode),
+> +                3 =3D> goal.with_led4(mode),
+> +                _ =3D> unreachable!(),
+> +            };
+> +        }
+> +
+> +        let io =3D self.client.smbus_io();
+> +        for (addr, goal, mut current) in guards.into_iter().flatten() {
+> +            if goal !=3D *current {
+> +                io.try_write(addr, goal).inspect_err(|err| {
+> +                    dev_err!(
+> +                        self.client.as_ref(),
+> +                        "failed to write {:#2x}: {err:?}\n",
+> +                        addr.offset()
+> +                    );
+> +                })?;
+> +                *current =3D goal;
+> +            }
+> +        }
+> +        Ok(())
+> +    }
+
+[Severity: High]
+Can update_modes() cause an ABBA deadlock and trigger a lockdep recursive
+locking splat when a multicolor LED spans two mode registers?
+
+probe() stores subleds in raw DT child order without sorting by register
+index, and update_modes() holds every acquired LedAddressData::data mutex
+simultaneously across the blocking SMBus writes.  Because LED callbacks can
+run concurrently (for example led_delay_on_store() calling led_blink_set()
+synchronously in sysfs context while leds_wq runs set_brightness_delayed()),
+two LEDs referencing the same two registers in opposite DT order deadlock:
+
+CPU0                              CPU1
+----                              ----
+lock(&addrs[0].data)
+                                  lock(&addrs[1].data)
+lock(&addrs[1].data)
+                                  lock(&addrs[0].data)
+
+ *** DEADLOCK ***
+
+CPU0: led_delay_on_store() -> led_blink_set() -> update_modes()
+CPU1: set_brightness_delayed() -> brightness_set() -> update_modes()
+
+In addition, init() creates all six mutexes with a single new_mutex!()
+call in a loop, so they share one static lockdep class; even a single
+multicolor LED spanning two registers will trigger a lockdep recursive
+locking warning on the second lock().
+
+Since each register is written in an independent SMBus transfer, using a
+single shared Mutex<[Modes; LED_ADDRESSES]> (or locking and writing one
+register at a time) avoids the deadlock, the lockdep warning, and holding
+multiple register locks across blocking I/O.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113101.1141=
-644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D10
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-synology_d=
+isk_leds-v2-0-12815785ff8b@posteo.de?part=3D4
