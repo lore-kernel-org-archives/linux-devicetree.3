@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420435;
-	b=O0zlTX1PEIjiwhbY/x/2J6e1MaHyF/AFOZSZ4Dgi9VojcM0SLkPiwuuSorrHjg3o7HYS
-	 ECPs8WdL5TTnwqNIOaanLEK5BVNzU8E9fE8Al5BKyC7xpar/V3M0GFvuqsaDlPRAlC8So
-	 1b4xX0ULl/BaUhGldjO8to21xZCZkd8/tWr0K5ce98w7ga3ZSlMiYvG4yaJIT4kbhBy0V
-	 hOPA1kNYV/HlUMCl4B2GuFHcS59K+f86/72QcEm8DUDYlwaNeYaxkjWHHmg5OGyuGdiup
-	 FrSMNJL5UfL5zaxWyMFSmJg68JbcEo5h9VF2COpjgDL2SWYObfryZX0XlpYOp+VIouA==
+	t=1796420436;
+	b=jMrXjbjxps0dR1Ai39gjk4L77svgf6np3eh4DXq/5gYK8dkVt7S9ImhWveqd8C6z1lc2
+	 gXzsrxxMyR3UEL+Mkfll9jM8D0aD6DM2I4ucvJ3Kdemv1aIycilNx6tu8VFhI00aj3r4W
+	 eZJu7Y2Sx8RH0sxGWu91dW558jnwLR/CgMAQBu1yFgkUm8hGvHFfAsw/RZXZtIgQYhOnG
+	 ErvfPFDiVoUiyQQNgFz1+l9wxdSRp1x3uydD84IC5miusPcO9VagyFTcSsbrPLVBxcSrY
+	 mtVT0aul578Q2KxUc0HFDPGpPSnc7LOIn8HLiurerjg1l7c1X+KWdGzMUPF3pGRRj9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420436;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=180INdbBSPasa1oUMtn8t+6wA8R6FSTmt7ajTBpcSSI=;
-	b=HftY2ePpm0ic4CUCMfMFDa2yx9J40hzFPoh/ugA64XvkPeG4XW8jmM44zAsGY0s2Htf0
-	 g27Li2MdRBsunGtkhcgqosjNS0eQMy7dcpPaUqW6Cxkm10EXAjlErCmpqWl8HHAJN+Yto
-	 t17SdgaQRl/Hxn4RuAFTQvgKGCTz99uienEqAvma/cYBYwx604daybcV4tSFK0c+b+Car
-	 vICLY5Lvv6eDTBs4vnhEHL+cYsJuV4c2EP0hvHs/D0OldeFpVrJ+HJ6O4HsscaWGgbCFO
-	 uD+0Kh+kqu6YjZQLie66FnUkFXp1tLN8dmSZZWKfZlVJamoaznIa3i9luDJ8hmTeHZA==
+	bh=216L3vTEmJMQSnuEUPrLHPZL2XDuQzJjG8zG4c+QgG0=;
+	b=OGZBzaYpw7KD+aRD6MhPxoodYp8t6sykyU6r5FK0blWshEBMbKWC0nuK9GHD1GMwmL75
+	 jIcIxwAwR7UBd+LIRFYkaTMXnTinZXIht45czEX3ocioDlJbbffy7+xOguGKM1lvq7NyX
+	 Hxj7f2QppjveiMWYSqL1RobGjKQq/EUBe9dD0ZsJ0rBbVaXeQhBPtSS0GWVqYsBs4gNEI
+	 9t2drRxySHdVjvXSxfFgRIvPw4EPTTNr5kYiR90d8T9DuZw+1vZJdexBwn8CKe+FSbeWV
+	 vyikWYnzEIs5zKbHfjD124oFFdou4dezvSkZvea/9NlcTyYjNcqCfmGUneKmz9TW6qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+ZxZUa7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DUho/Rmb";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA99606A6BE;
-	Fri,  4 Dec 2026 21:40:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 598D260A260C;
+	Fri,  4 Dec 2026 21:40:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+ZxZUa7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 473B01F0093B;
-	Fri,  4 Dec 2026 21:40:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUho/Rmb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 809431F00A11;
+	Fri,  4 Dec 2026 21:40:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420435;
-	bh=180INdbBSPasa1oUMtn8t+6wA8R6FSTmt7ajTBpcSSI=;
+	s=k20260515; t=1796420436;
+	bh=216L3vTEmJMQSnuEUPrLHPZL2XDuQzJjG8zG4c+QgG0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P+ZxZUa7sxIduS5O3pOM7Rl4P/Mj9IpRo2/CAezNzci6dRCjnd+du4AEGT0xWTG+V
-	 HVxaSgB3xsB3fdZlULiy+VYPLXgYPIAzYmptfZHL3GICPYM8V1vBHDWBjEBUQo5LfJ
-	 owBFQ6G0tE4M/7yiR4b8eqOa6uphAAqz9U+ZqgmVWlQK1tPMpYXO41dD/pd0EkubI8
-	 ZAAXBtpoQAgZ/4p5FtCAmpN8Cieis0aCn7A5vGZxMzjH1xU621r/KyVt0UAR1qwh9y
-	 iGvpkAUPKxDfVv1OwdNWVLRGxoJRb1newOiASft1KjBmHo4/5doEnwn1FtbMQix1My
-	 vgZsX9c/c3hbA==
+	b=DUho/RmbSo8/wVSEHrMfevJsYBjwANm/eTkstVoCDOf6icnjGTeY0SOsC7oZCfn9c
+	 uWGdanAjRMMrqtLzXnxkpnahMjmQtFxSl+jTGLNQslLOga1HbHInL/p9DoK0kEhk9H
+	 cGnyhmoUCR0CvKp+cTgaeVMSTuH5N2m+joIMQwJt6+aGqW0+J6xH2X9hKQnWfZImOC
+	 S8YupVGXwpmzxYsPA9wb4Ny1BG1ZVAGNVEIUixlkNyiX2G6jpUhxkrK4o0qMxDi1XL
+	 qAXkIgqjkYmMKnk4C8e3UEpiOwONJvZt9x4e9SokttPTmDJWe1dTiHhfRgz6EA7Jn1
+	 IdHJCGR8FujAA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
+	Vladimir Zapolskiy <vz@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Vishnu Saini <vishnu.saini@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	venkata.valluru@oss.qualcomm.com,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Shashank Maurya <shashank.maurya@oss.qualcomm.com>
-Subject: Re: [PATCH v2] arm64: dts: qcom: monaco-arduino-monza: Add Waveshare 8" DSI touch overlay
-Date: Fri,  4 Dec 2026 15:39:56 -0600
-Message-ID: <179642032051.1328189.7660072628596005577.b4-ty@b4>
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: sm8350-hdk: Add display card overlay
+Date: Fri,  4 Dec 2026 15:39:57 -0600
+Message-ID: <179642031997.1328189.5398052713635744157.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261114-monza_waveshare_dtso-v2-1-d35703f59832@oss.qualcomm.com>
-References: <20261114-monza_waveshare_dtso-v2-1-d35703f59832@oss.qualcomm.com>
+In-Reply-To: <20261101213616.2433513-1-vz@kernel.org>
+References: <20261101213616.2433513-1-vz@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,22 +68,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sat, 14 Nov 2026 14:43:13 +0530, Vishnu Saini wrote:
-> The JMEDIA carrier card can be mounted on the Qualcomm Monaco Arduino
-> Monza platform and provides a 22-pin DSI0 connector. Add an overlay to
-> enable the Waveshare 8" DSI TOUCH-A kit on DSI0: the Waveshare GPIO
-> expander for panel supplies, resets and backlight, the Goodix GT9271
-> touch controller, supply regulators and the JD9365DA-based panel.
+On Sun, 01 Nov 2026 23:36:16 +0200, Vladimir Zapolskiy wrote:
+> Add an overlay for the SM8350-HDK display card kit with the 1080x2340
+> Visionox R66451 AMOLED DSI panel and the FocalTech FT3518 touchscreen.
 > 
-> The expander and touch controller are on the CCI0 I2C bus, so enable
-> cci0 for them.
+> The panel is connected to DSI0, which is alternatively routed to the
+> LT9611UXC HDMI bridge, so disable the bridge and its supplies to enable
+> the panel.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: monaco-arduino-monza: Add Waveshare 8" DSI touch overlay
-      commit: 4f722b7633a94d0aec39a6258de7c2751157bb65
+[1/1] arm64: dts: qcom: sm8350-hdk: Add display card overlay
+      commit: b807daa0268793c7ed089d78b136d489b3ce836f
 
 Best regards,
 -- 
