@@ -1,67 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406629;
-	b=IIRZBfmXqcGjTWciQeBZmEWRmbVaYBsqsDYBwHak+b/kXsgLX8wg+wMLUaA5VWgGxvR5
-	 VgTo6nZ6pTKgh1qHH17xfV16lY9QE1jSNMTzXzpnj62vLG6v4rIDICWqNvvYLRaTapIWY
-	 ZLeEPVdT2hyzmk8XburY4buK9dR0Tqfmh3JLOf815oXllFRccj4fIWJSBID7Szmnxz7yH
-	 8h89fx63SVfTJVe1KniWaDeNLcdAP/5Hs6qAHHMJSzW1wNRpsbCJ3ExF83rMGDEmVVIwW
-	 ipNTAw4DF1Avo3VxNQVjgsItqqnbp6nPmKRCzSAa0jbQ3edvYcfDfJ44MDTwc2hIYpg==
+	t=1796406677;
+	b=HDuCM7v5HU5wHy8GUg0bh2INuE5qJ4Ym97qYVLMqylAuuyF0ojX32XAtMSxY3fwoK7dY
+	 2m4YneHkGMlVdkU/JQGHe6jYfOsrqEfuQ9gmgzh5ilQXIV2qx9hn2Bw2PpaqLhqCsd2lZ
+	 YD7OtHOL09y1VtLlIKYWrBszaDClyW+pZuYrC5aR0BMmG+HgLJUJ1BT5Md+qAnWldrArT
+	 tbveYnOo/8HEVRpMEN2hpcu43G1JqOFjhcSjjrfz1PLZS2+h1liFIdS3rFuhYByurLp3q
+	 MSyPOytomOVeU4DWSs1ONOKQO8cM4WFbp5J52lCKr4YoZd/k1Fz3zo6pcLZfya4TstA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406629;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 DKIM-Signature;
-	bh=jHLJ94+wdOJuf4CyuB1QsdVOon0R8YvT4vSV/buQxdk=;
-	b=PG+ltXEj+Edr7Em2MWRcMGpWTNWN/EQmqvRzunChQU73Y9Hxkg6fItNQO3ihwGQ6R/2x
-	 8piXtVnNoEWJA4ZWns9opsS0SLzcfV6TwBP7Rh7ZU4BMLB9VypuUo81iHQ8l8VHgRqc1L
-	 nHRuzwsoHsiRr9f1ugACARQM7XcA8CuSDrXFkRHWEgOXW3zpXvP0JFIuTouFE6HK4zyNl
-	 YKDRZ8u9A5ISdV1XNQvwOE0LpVF12x2t/phzI+LmmD1R1U1DlPoPfEg+iEr1Vcq7FahbQ
-	 U338KUZKSK588AWFuuWCd3p+VYjFhZjyBdY1+TUIzIbKA5PBqSj+z6llTyxw3SWXDOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406677;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=UpSWpDF7NuWguhBdsp/6IKEtR4jeTr5hN1jg0vSexk4=;
+	b=Rr0thkPy9HLV2yOSLavFFClkdxm9AysjdLFS03qujqT1886dZsmb0VTrFb3ICRkPwReL
+	 AV+Spl2ZmEv/eYzguMQsAQlajoqNEY+1dT3nzE7ldf+io6LlOVZwdnKgfiKkyTioTIgDf
+	 GFDwjy3x32me+bflUJK7CeTJDnDF1INC2Odmxe8FG02G30FyRZGGtSEx9p5iHu6IENmR6
+	 QIucWoFPNlwepRm2hSAHyrbjVkAZSO6Ab6BJDZKkaBa+tbnPVEw6IVcuj1qqQR79tO+M7
+	 ++hJS19Pc+2TTZ1j5krVV2lFMmwnIHa6hbHnITQhCSHXdXzLroM9HJSfDErCRhjLNtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=OMORHVCc;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmv2qGO7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14990606A322;
-	Fri,  4 Dec 2026 17:50:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14990606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2DC5606A32D
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 17:51:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=OMORHVCc
-Received: from abreu (ip-095-090-245-113.vkd79.pools.vodafone-ip.de [95.90.245.113])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 733864C0011D99;
-	Fri, 04 Dec 2026 18:48:30 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	David Virag <virag.david003@gmail.com>,
-	Umer Uddin <umer.uddin@mentallysanemainliners.org>,
-	linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org
-Subject: [PATCH 1/3] dt-bindings: watchdog: samsung-wdt: Add Exynos7885 compatible
-Date: Fri,  4 Dec 2026 18:48:10 +0100
-Message-ID: <20261204174814.453359-2-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
-References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmv2qGO7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEB811F0093B;
+	Fri,  4 Dec 2026 17:51:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796406676;
+	bh=UpSWpDF7NuWguhBdsp/6IKEtR4jeTr5hN1jg0vSexk4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bmv2qGO7bjGv9ohdJWT93VMgr3DXY0UabY62Rc0P4IclyxLZ0m9pA87ntqZNfqBIf
+	 hNvM5sm9iYLdab50hRBXMiXk5CrKLAqihZVAcYPnF56mshCyUjheNcxXDNwLtCYRaa
+	 qlrflLTEwSJ9xAUcVDgN4f4YRjMqzUYTU/TQJaXmNMuv/yxU2nxRP73w3T0Y8bY5zA
+	 sB5MAif9VhtFX541WAgK2sqEGULhgGL8B8ozKNwbM/+YQoC5zXoK/q5aiCAxGobdaC
+	 YMMM/MvXL8AsQH3y4qVE3FKnQkQlZyq/Oew+Fu583fryp/5OhGRXVFPJc1c0T0UMx9
+	 RErc6EuqAtB7A==
+Message-ID: <sashiko-outbox-250348@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 4/5] arm64: dts: st: add bootph properties for
+ STM32MP23 boards
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Patrice Chotard" <patrice.chotard@foss.st.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-upstream_uboot_properties-v8-4-d6d1e68661cc@foss.st.com>
+References: <20261204-upstream_uboot_properties-v8-0-d6d1e68661cc@foss.st.com>
+ <20261204-upstream_uboot_properties-v8-4-d6d1e68661cc@foss.st.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 17:51:16 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,64 +60,59 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1796406512; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=jHLJ94+wdOJuf4CyuB1QsdVOon0R8YvT4vSV/buQxdk=; 
-	b=OMORHVCcvA+pe6D2K3fQulohv9swTkUsgGby+GB5sNmxEtPVv3xO4hbCuzKANadN0FdTdrKLM5cv
-	1TdS7ZKvO1fY1LPY6wSUbMyc/1k9ju/Ag9T/650LfT/C+MyfqwW8mrP+u4CDXpxuVV99+4vp9gO1mS
-	Q1V6cSBqazG9CxBtAiOWdP0ahuG4nS23tUnqFM+Ly3NlZns8EUkPnDwLhhX9LOHXyGu3GFvXcbQDDV
-	HhwiBEgoKMIOMWrju3IuoeyEJvULnjnebvBqm5bCaJkdOfanireik4vorlgE13chH77/cCFSw9LvLc
-	/VWplB6XFbrOPah0+ZV+ZTawbG18YlxA==
 
-Document the watchdog of the Exynos7885 SoC. It has a bus clock and a
-separate source clock (OSCCLK) for the counter, and there is a single
-instance, whose reset is masked through the PMU. So, like the
-Exynos5515, it needs samsung,syscon-phandle but no samsung,cluster-index.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: st: missing bootph-all on pinctrl_z parent of
+  gpioz
+- [Low] arm64: dts: st: bootph-all splits imx335-en-hog comment in gpiob
+--
 
-It is not compatible with samsung,exynos7-wdt: the PMU bits differ (24
-instead of 23), and it has the second clock.
+commit 53e453cf9b482d50c95a6b9a7f9939a7fe0e9f21
+Author: Patrice Chotard <patrice.chotard@foss.st.com>
 
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
+arm64: dts: st: add bootph properties for STM32MP23 boards
 
-Notes:
-    Prepared with Claude Code (claude-opus-5-5): vendor source lookup, the change, the commit message, the schema checks and the test runs on the SM-T510.
+This commit adds bootph-all properties to nodes in stm32mp235f-dk.dts
+that are needed during early boot stages, mirroring the U-Boot overlays.
 
- Documentation/devicetree/bindings/watchdog/samsung-wdt.yaml | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/arch/arm64/boot/dts/st/stm32mp235f-dk.dts b/arch/arm64/boot/=
+dts/st/stm32mp235f-dk.dts
+> index 1f9dfa390f19c..cc575246b88b7 100644
+> --- a/arch/arm64/boot/dts/st/stm32mp235f-dk.dts
+> +++ b/arch/arm64/boot/dts/st/stm32mp235f-dk.dts
 
-diff --git a/Documentation/devicetree/bindings/watchdog/samsung-wdt.yaml b/Documentation/devicetree/bindings/watchdog/samsung-wdt.yaml
-index 37d9fc9b68f47..15314824c0703 100644
---- a/Documentation/devicetree/bindings/watchdog/samsung-wdt.yaml
-+++ b/Documentation/devicetree/bindings/watchdog/samsung-wdt.yaml
-@@ -24,6 +24,7 @@ properties:
-           - samsung,exynos5420-wdt                # for Exynos5420
-           - samsung,exynos5515-wdt
-           - samsung,exynos7-wdt                   # for Exynos7
-+          - samsung,exynos7885-wdt
-           - samsung,exynos850-wdt                 # for Exynos850
-           - samsung,exynos8855-wdt
-           - samsung,exynos990-wdt                 # for Exynos990
-@@ -59,7 +60,7 @@ properties:
-     $ref: /schemas/types.yaml#/definitions/phandle
-     description:
-       Phandle to the PMU system controller node (in case of Exynos5250,
--      Exynos5420, Exynos5515, Exynos7, Exynos850, Exynos8855, Exynos990 and gs101).
-+      Exynos5420, Exynos5515, Exynos7, Exynos7885, Exynos850, Exynos8855, Exynos990 and gs101).
- 
- required:
-   - compatible
-@@ -102,6 +103,7 @@ allOf:
-           contains:
-             enum:
-               - samsung,exynos5515-wdt
-+              - samsung,exynos7885-wdt
-     then:
-       properties:
-         clocks:
--- 
-2.54.0
+[ ... ]
 
+>  &gpiob {
+>  	/* Enable the IMX335 power line */
+> +	bootph-all;
+>  	imx335-en-hog {
+>  		gpio-hog;
+>  		gpios =3D <11 GPIO_ACTIVE_HIGH>;
+
+[Severity: Low]
+This isn't a bug, but placing bootph-all; here splits the comment from
+the imx335-en-hog node it describes.  Moving bootph-all; above the
+comment keeps the comment attached to imx335-en-hog.
+
+[ ... ]
+
+> +&gpioz {
+> +	bootph-all;
+> +};
+
+[Severity: Medium]
+Does gpioz also need bootph-all on its parent controller pinctrl_z?
+
+In stm32mp231.dtsi, gpioz is a child of pinctrl_z rather than pinctrl
+and has no compatible property of its own.  In stm32mp25xxak-pinctrl.dtsi,
+gpioz also references pinctrl_z via gpio-ranges.
+
+This patch marks pinctrl with bootph-all but omits pinctrl_z, so
+pre-relocation boot stages will not bind pinctrl_z, leaving gpioz
+unbound and making bootph-all on gpioz ineffective.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-upstream_u=
+boot_properties-v8-0-d6d1e68661cc@foss.st.com?part=3D4
