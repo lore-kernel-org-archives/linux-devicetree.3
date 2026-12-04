@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372672;
-	b=HrNouipCmsXaEQQkCb0iFtt5I7GwjcFqTycJs4KDRVOSA/f//1V8+cUxPIMb8MaBMZmA
-	 kuLn4iCHxiGj+kyA1S3Qc1PfyRDDgB4h350VPac3WK17vsp2MTcx1IEPWTsjh1643jLET
-	 d2N2ISsd0HTBACSySyFa+X77TCpI+4doR1zALOBaVNlAya4A+HEwS5ILUgI53CCEcpHEg
-	 fLGSJg8iLJHPbnuHZ39XZvg6xjtev2yZ4PIQSa6hwnI41ULxiElFTSPQj5UVjvn8s7pKH
-	 QmZd+DbgGTPg7aEB4u6hIXrt+08wN5uydzPZsiU7AHIOHmFQ9o05jI3RGpEfOiZzqpw==
+	t=1796372704;
+	b=2ZM9CCyeKPaH5IsdJXD4LpXxFXtVgqiWIN4gzrk2YGLSsKvSgQY5VUKeDXT83jP/xOg6
+	 XgDe85HyuEumk5+Z8096Aoa282rXMSyC96ShBDjXLWhDwTLn4roE9u0E1WQ1cEnJJPHya
+	 jXEIxxoPPlK1smAnBXTQUC3VqKFJBzpCVIfZTipD/AJ2GK1Gdke7RVUp7fDiE4LP7Mrtv
+	 ktj2o1gYiGGOeA4pbu2q4tOJhCLflpF7QzbmFuo1Z8bemYb9gpfnfwHxsduM7F5W+bhy8
+	 A1dd8QJfA0lWIMvlSvNuIqRu0KJ/8Nb1NkQ6BDbHrJsLQef9/U0QjNExp7FowFuN+5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372672;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=AKx4R/8HzFCaPHV4KpDzpM7R1kSerX3sGP+OmYHXNbM=;
-	b=Id+3RWdwUvEnq1BSRy2naNZg75qoJ/Bx6ii9pYzLD2krc5HFjLcvQhka8jsP9/Zo4oZz
-	 wp2hshGyNqKHCmw4Cc2uUg8rvTkkris8FI5zo7W4W9UOuZlHRDOcG6Y+mH/LdEzpTyxth
-	 JDffacEGYKZAvY1BSvgWlZ66E5M+fogcN3D78X1perckXB2tKaH835mXPxNNzHXUfh7sZ
-	 mt+tpoZdrXw9DwbKb7jC+udd4O+TKU7yYCfjZj0Rq/xiRApF+wo8h0f70m3uJnY4Ye2pn
-	 p5TQj0NoXfSfrIezic7So15AzNH7q0D4kJiMGLDh37fxOcL7FITcu4rueeba12aimiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372704;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=2eJpCYMLF8UaOVRxmBfnaQ+bcYO6Ikd6sKRLFjc01oo=;
+	b=jYokDy2vEE8TQEqahfxkMJ6S/SdEF5gOseR9D6v3ZB41grBRfiM9nfAaBRIgSHVdIWkP
+	 /j3IymJXtCxJLZMazxeR1LUuYcOI3CLGILpfYXlmRACsSpeauCxeYhKYzHgIVE/iYUHa+
+	 47I1DcSMD7fLoucN3gwWCZ3KbxmqRw7A7P3c2UhoXlguY2EteAzkanj4KxFoMH6TrfzxB
+	 7VLM0/psVu4YDM7s17hWQcV8+EoQTBVaEK8ZJWkPLcZNALiVhlPGKY4DQ28mHVd/IKxcM
+	 O4uJZXZp3jgJCqVwBoCLjiiUQL9Zgvlfwh9mjDcoJGETAFythDot+Z/fjQu1zcCIeTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=KtoIQ+Yy;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwqbfZGP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F3F606A32F
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 08:24:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7F3F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FAA606A330
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 08:25:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=KtoIQ+Yy
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-491846221ffso543549f8f.3
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 00:24:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796372670; x=1796977470; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AKx4R/8HzFCaPHV4KpDzpM7R1kSerX3sGP+OmYHXNbM=;
-        b=KtoIQ+YytFBwTGNY5XUFPqyGNTwBJ1HG+9RtDkcwnhkDPcWBGtBjqBqpnCF7JXtTCO
-         JJLDuoadHcPpHS6yNe9FZjVehQHxLKequC3dTfTzhv9e4/DQGVrzU1gB3bW4KpusJGM5
-         4oBb8Bv3w1UEUf446aQNgP/BWADGebyc1zES+aFLR//u5xaU3JrJ7chvwcCvMUewJBOT
-         A44opoCIKxG+xsE9gcY/nc9kNRblpsxzcoPIVqar5d0G4n/rqgg/U9zwSml/qqHiRhJw
-         Wt29qAnpLo4l+xV1XGgvnvjNhcfxhxzp1eP4rkJEKD/euX0aOgV4Gp9JjSvenAyXHTZ8
-         B19w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796372670; x=1796977470;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AKx4R/8HzFCaPHV4KpDzpM7R1kSerX3sGP+OmYHXNbM=;
-        b=jPZOjiwaVbOKlpEQ9LXR2NsDF0/VfkO+bwdgfBurIeTAUtmEfz4d3BQqKsLB+Pk8Ts
-         d1ngRM25YYVUXpCxA09nTTMorVMzqha64HG2ztVBpKDOwRGt6XXMgY5IufdlvdRPEHT0
-         0UJ3yxwDR7bgSFkGSHcpyHPWX9q1bR9ftR8U/vr8GmH/mgYyyz+Hfq8CuIgftfy7a9EL
-         9pmdc1wSgTztzMA0NA/7ZTy/LioY72N6A/NSdplOUxPEtC46MHMGQGmvDenCJILSoCW4
-         11cW5oiLRIpoISLih2088bYhXGljow3WdU2JwxOjdMdeywBNHIwsETdwPR309MORcY3b
-         BICA==
-X-Forwarded-Encrypted: i=1; AL+hErESdg5r1gHM0OJ7Cnqgg3wINTgjErFj6P+MZFxFZUT1TcspZgDT/xSxOaK6UcA6JYEd0oVQNKlb3VMz@vger.kernel.org
-X-Gm-Message-State: APuU4Z8uFCJYn8DFDlcynUSCXjlaRY+6cL1CvcGsjQNFg0IQpTciNXjS
-	qTiOzEIxE0MYQhClkiUs8VkYbJm0jzZrq/KCS9VI+TkSAEQ/iTEar+TBCeTNhOUNjwI=
-X-Gm-Gg: AZFdTZdpe9Szi8OvLRcfnP85+eS9gajuc1/ZzLBx+AOYEAI3QZW2gO0wR4e1FXhVv8B
-	GkbG1JfwGJ8eAkKKcklkwToxJpTSE4pllB0MJFISJOgyO1p9+FnpV/TtH2uurEC4zLC5jsaTY5R
-	KfmtQ50BGgiVS5gw9DxlgBKbDEVLkuEEdsWGKcSL41qFN5trVO0C/HBBftlmP171cJ8IDkInw9N
-	IZcSr6F7H7UqBo/DD8YcXWmzNqWVZMOn2eYhTH19JwAG5uuwLP/48KlAymlvN0dNfiDsPM2Tl2j
-	C66MeygZ5v9/D4sRQVcTsppBP4tLXkH/PQNkqVvRO18nN311A/el3wD9fhLMbyEOs2Mfge1g1ES
-	SxfWu/bwPbrODiEiRm0z17rYqBbKnren1ka3CdJF4aNNpy7T+i3xnHvZb2tpyZKGs2yHHBvrWWG
-	SXn4yl6fXHOTmVIfG2V+Jd2NirQdmeGShq7MUi2s1M8sNlG/DG2F49mWjrc6DE5z5UlT/a8Dmeo
-	O//jNLvoLBGClAh5k14T/FxpZ44is+QZEZ1GMNvQ+MClgz2uKe/AQl5ftDgcZ6GDQPqPKhDxTtn
-	IJi4pxgr3uatrceK5jF/nZbF2iBXbHPwnA7dqgQBxUgJdjpZNyfkGaV1+R+jVA5Qg3yIksJy/Rs
-	LV1CJyokcTQOUZ5EP
-X-Received: by 2002:a05:6000:2085:b0:4ce:a6cc:18d2 with SMTP id ffacd0b85a97d-4d1e89e596amr2367381f8f.10.1796372670309;
-        Fri, 04 Dec 2026 00:24:30 -0800 (PST)
-Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d174c08b17sm3774617f8f.54.2026.12.04.00.24.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:24:29 -0800 (PST)
-Date: Fri, 4 Dec 2026 09:24:28 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Jeroen Trappers <jeroen.trappers@gmail.com>
-Cc: rafael@kernel.org, daniel.lezcano@kernel.org, sven@kernel.org, 
-	j@jannau.net, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	rui.zhang@intel.com, lukasz.luba@arm.com, neal@gompa.dev, towinchenmi@gmail.com, 
-	konradybcio@kernel.org, asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/3] thermal/drivers/apple: Add T7000 (A8) on-die
- temperature sensor driver
-Message-ID: <axJ0k6zQhVmXox2r@monoceros>
-References: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
- <20261203155600.3911447-3-jeroen.trappers@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwqbfZGP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30A1E1F000C2;
+	Fri,  4 Dec 2026 08:25:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796372704;
+	bh=2eJpCYMLF8UaOVRxmBfnaQ+bcYO6Ikd6sKRLFjc01oo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LwqbfZGP3zjj69pKMVCK948rdJAypUlbWDQuynERbJXEcrV3F+x6i1hpsKLw8S5SW
+	 VCO/XT7LpVMnQoWka5qZvbhZxXxJIGMcsfwICBiT5hkIsJeklSqm0mqd4CO1cB0Ygo
+	 aWM3UNSHMiXINqJp6hUkexrOW2P2wV7k2yiaLHg+7YuCu03qmV7OgCybTOJXkqXn/p
+	 suEYvcoqqBATf5lLNv66Uqlt0lOgptW+J8J9kA6ANucm381ujesfGs6R9TH43ykfJo
+	 n9hCZLZ1NKKJjcpZPttq7d26s+QtQIi+AL2pIQNDp6LlEewrgf/mtjwWrhvNDes00T
+	 wZJPtRFzUWsDQ==
+Message-ID: <sashiko-outbox-249389@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 08/10] arm64: dts: qcom: sm8250: add the Titan camera
+ NoC node
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Atanas Filipov" <atanas.filipov@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261204075339.4077387-9-atanas.filipov@oss.qualcomm.com>
+References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
+ <20261204075339.4077387-9-atanas.filipov@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 08:25:03 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,48 +60,61 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="xyg5tsfxxgccy5le"
-Content-Disposition: inline
-In-Reply-To: <20261203155600.3911447-3-jeroen.trappers@gmail.com>
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] arm64: dts: qcom: sm8250: enabled cam_icc blocks global
+  icc_sync_state()
+--
 
---xyg5tsfxxgccy5le
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH 2/3] thermal/drivers/apple: Add T7000 (A8) on-die
- temperature sensor driver
-MIME-Version: 1.0
+commit cfeb43ff2651d8f982a4c0a3dda6ae47023c65b8
+Author: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
 
-On Thu, Dec 03, 2026 at 04:55:59PM +0100, Jeroen Trappers wrote:
-> +#include <linux/mod_devicetable.h>
-> [...]
-> +#include <linux/platform_device.h>
+arm64: dts: qcom: sm8250: add the Titan camera NoC node
 
-Please don't include <linux/mod_devicetable.h>. That pulls in many
-definitions your driver doesn't need and thus introduces many unneeded
-dependencies.
+This commit adds the cam_icc interconnect provider node to the SM8250
+devicetree for the Titan camera NoC.
 
-Please drop <linux/mod_devicetable.h>, <linux/platform_device.h> already
-gives you of_device_id, so there is no need for a replacement.
+> diff --git a/arch/arm64/boot/dts/qcom/sm8250.dtsi b/arch/arm64/boot/dts/q=
+com/sm8250.dtsi
+> index 992284e64d38c..a8ed6d9847b18 100644
+> --- a/arch/arm64/boot/dts/qcom/sm8250.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sm8250.dtsi
+> @@ -4407,6 +4407,56 @@ videocc: clock-controller@abf0000 {
+>  			#power-domain-cells =3D <1>;
+>  		};
+> =20
+> +		cam_icc: interconnect@ac42000 {
+> +			compatible =3D "qcom,sm8250-cam-icc";
+> +			reg =3D <0 0x0ac42000 0 0x8000>;
 
-Best regards
-Uwe
+[ ... ]
 
---xyg5tsfxxgccy5le
-Content-Type: application/pgp-signature; name="signature.asc"
+> +			#interconnect-cells =3D <2>;
 
------BEGIN PGP SIGNATURE-----
+[Severity: High]
+Can enabling cam_icc by default permanently block icc_sync_state() on
+SM8250?
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsSeLgACgkQj4D7WH0S
-/k5hUQgAqA5lHv9o26mLcA1lUsH5u30KQmIox7Nj+/j6Nt+0XkI+WkoqyOGU8AUa
-eI/VeUIh0mOkxu63YOn18mFK7bFNVur99CZIVSlxRtEIMkK2JOU6ZdTnhdNmOPJi
-xu+G1ApPs8swAKfQiaewl1B/ESlpv4DNnkQoe5R4WimZbVTvEAVng5/c3peifNIG
-pcfu24C6Nkozo2rKNyhjHwXv5xhrJYZIYt+b18jWjoItGgKUVSUx4QsskmUeU73x
-A/TdjN+GmrOdY25++tERVf0ccVaMu9J+ar2TJTTuLPt26FQTFktW0uMANUDTrkWp
-1dfeURSISTP3Lc0Wnw3c3LvnErAR5w==
-=JyQh
------END PGP SIGNATURE-----
+At boot, of_count_icc_providers() in drivers/interconnect/core.c counts
+every available DT node with #interconnect-cells into providers_count.
+Adding cam_icc without status =3D "disabled" raises providers_count from 12
+to 13 across all SM8250 boards.
 
---xyg5tsfxxgccy5le--
+CONFIG_QCOM_CAM_ICC lives under MEDIA_SUPPORT (=3Dm in arm64 defconfig) and
+depends on camcc (CONFIG_SM_CAMCC_8250, default m).  When either driver
+is disabled or not loaded, cam_icc never binds and dev_sync_state() never
+calls icc_sync_state() for it.
+
+With count stuck below providers_count, synced_state never becomes true
+and boot-time init_avg/init_peak floors are never cleared on any SM8250
+interconnect.  This pins L3 cache (epss_l3), DDR, and system NoCs at
+boot/maximum bandwidth and breaks low-power sleep states and suspend.
+
+At minimum, should cam_icc be marked status =3D "disabled" in sm8250.dtsi
+(matching camss, cci0, and cci1) while addressing how optional media
+interconnect providers interact with global icc_sync_state()?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204075339.4077=
+387-1-atanas.filipov@oss.qualcomm.com?part=3D8
