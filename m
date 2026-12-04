@@ -1,49 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404454;
-	b=RHbKYfDsOEjqgMNkacBENM9suDMp06BsXTFt/eI1Ue0mVyfy9ZL2w1K4lP8UJ2tguLpJ
-	 vxHuwEbFbQ9AeFt9B70k8EktQxrUKpwTm/UDHKLElpm7CpL4q7FcZ3zbq1Z/y1qtYIsjx
-	 6SN4dT/P3Vs5N/hws2dAGdZ6eSPwNV9mfwUcJtl35RJLiHldHHnRrdH7NZqHoNBRq/Fft
-	 LjxdbbXJcXvRbvDPGtuKxHgl7qzzE9OLClXSgYZhPnXfcq74zupdxK5c5zFJJIiPko/uD
-	 3IZBTmyihdWsu7FmgHYXtjq7Vgw6uEoPUkqbO0aDECec0N4/uDZagCgi7rxhXR50Fng==
+	t=1796404519;
+	b=nDCj6dvk0Xy0CnVQ1DsdI01o8JWY8sE/UkKzS0KPYnPoQDmeFCdx7SuREtqD06QcwJUY
+	 M3XdewStoiUpNw5yJdtg4Sfs1HbVh8De6Rsgl4fG1Fs87yNVBdU1H1vfYRHdnVKOBqbUh
+	 49EZ4nPSCPQVjVAo8UQYXEqJ20gpmAjOTvSNIOSUb15NK7OEjb8PsyvcR5WxGNEc/+QvZ
+	 A6L+h6mRvQ1kqMaMJkLhEBDHaQ/vDex4541CCMvyu6tN4tjpn9hAFjjwnvsTqCVl5QWoL
+	 5Bds+3LZJEoahXqtx1inZmJGGB9EF8FMSuWbgZw/58p6uUCMlxF/iPNb2Mff+CF+n5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404454;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=RvNItEq+gNOv2vRXv3/JpkTSHedkG0rCAMW+DerYRag=;
-	b=3QoK3sAqYNmIDrzfTGsL7epCKKjTIm42p3LPHrE6xA+e0ti2W2J4a+9p5UommG+NI4W/
-	 Pe4Jp+J6thM18fUGN0Em1gmeEmAlD6GNmb8L0Ue0ktICSbWrQyGsBYhThTKLgjPOApPA5
-	 EbyXVvDbG2mVJm45YVwJ0Wx5KLbbXVNbiC1eMZf3yvVWEYP849dISD4jcyBi/1yujLLvq
-	 JZf0nu9UgGCDRol0p7TwPmXCumzOsuiZ2qvADVA0X4yKh5RWpLfe9QYKj6yLFgYKosJog
-	 /OIh2m7w5y3cKXmxAW4E2iS2merWYpE8gp2GmFyRNCUn0kpYv0QnwsuYS1OH+dJltoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404519;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=7DPv7zPC+e++hx0TAfYCG1411e63Jl4upuUjODXaQJo=;
+	b=3jm7V6fDcfnu19lrG6WnWSR2l/Di2VFqtuPFyW3YhzDJZuD5Qfc314SMGSYp4Acaz6Z5
+	 iDgnbT1xYhRyxTs06H+k6+6Gdvb+km8kkaMmLWZAGxxgsHU9jB24reMIZhascDJmjky6z
+	 fbCbTT4bltHabr4Cml/NO/TGQLYxrAgYrAVbgXJjkBgGi5Er3VE6somY9dMTo/WChUC57
+	 aoxkWkMaKoMUmHeyNzQ22YrbJ4BUURAlutub0SiD25SbA3uVx99t/fvCA5V24SQFuSJUu
+	 UHcHSQSgURkN99nZmVVbTAM1+7/GHxmFehwpdiEx/AgOd1i4WzrGXI6RzuSCZMO8BYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qOJ6wVqK;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1B2A606A68C
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 17:14:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1B2A606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="R5pjaGp/";
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA5F606A332
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 17:15:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCA5F606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qOJ6wVqK
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 13F151576;
-	Fri,  4 Dec 2026 09:14:10 -0800 (PST)
-Received: from [10.0.128.22] (unknown [10.0.128.22])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B61813F86F;
-	Fri,  4 Dec 2026 09:14:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796404452; bh=9F2I2uudZf09IBY3rKLqL9P+fgppPQW/f/AyL/FnAKo=;
-	h=Date:From:Subject:To:Cc:References:In-Reply-To:From;
-	b=qOJ6wVqK3zjbGoHZ94jMflw4rssf/SmMasFlwkXxZYHumZvtnPRxSGG0XMLClbqmO
-	 V4Yg753o6bd1YzbH7rgWXqgsQA4QOFNtsWlcxTDAGq8/QdbMNSkHRhnGUYsjJ2elTV
-	 8cIGrZZaG9vqjdo3zy1k8+7n9KZhsFwm59gFBoHg=
-Message-ID: <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
-Date: Fri, 4 Dec 2026 17:14:06 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=R5pjaGp/
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id C9A83C026D9;
+	Fri,  4 Dec 2026 17:15:28 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DB7B1603C4;
+	Fri,  4 Dec 2026 17:15:16 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6B2B711EA1860;
+	Fri, 04 Dec 2026 18:15:12 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796404515; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=7DPv7zPC+e++hx0TAfYCG1411e63Jl4upuUjODXaQJo=;
+	b=R5pjaGp/48/Jh/yxoTUzI836L80JEM/PKkaMUyepfRvkTpwfttUzOi1vOx2voU/zc6soSG
+	XvZ6w350lPVA9X/kQioW8x/VU2jZzzCnuPI5OeK9KL5r9A2z9IWaEWl7xs/WWL1NRBQzYK
+	K0AfQCfemoWaVHTB0HYU8vCpH/HFTMf+eHpxqIGjqDzcyZQWKzgqjNxaoqiXQr+1G3ZCGw
+	k0n7sg6BT8M4yA9erO/HjdwsmOijQa6wSoMl/8FIgmVDaPJ8A/APxp/iD6yRZ/gOl7R2At
+	GMIjcWyhsPLwGIBdXsrenD7zFfTlMH7zB0b0FpL4WfN6o38I3lz4KSzuao+Rxg==
+From: Kory Maincent <kory.maincent@bootlin.com>
+Date: Fri, 04 Dec 2026 18:14:54 +0100
+Subject: [PATCH v3 1/3] dt-bindings: ili9881c: Add Saef SFTO340XC support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,66 +63,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Robin Murphy <robin.murphy@arm.com>
-Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
- the DRM IOMMU domain
-To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
- <20261204153227.7794-1-pavone.lawyer@gmail.com>
-Content-Language: en-GB
-In-Reply-To: <20261204153227.7794-1-pavone.lawyer@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-feature_sfto340xc-v3-1-2417aeda6126@bootlin.com>
+References: <20261204-feature_sfto340xc-v3-0-2417aeda6126@bootlin.com>
+In-Reply-To: <20261204-feature_sfto340xc-v3-0-2417aeda6126@bootlin.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Kory Maincent <kory.maincent@bootlin.com>, luca.ceresoli@bootlin.com, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.16.1-dev-17221
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 04/12/2026 3:32 pm, Francesco Saverio Pavone wrote:
-> Hi Robin,
-> 
-> On 2026-12-04 12:00, Robin Murphy wrote:
->> If you reach the point of creating private abstractions of entire
->> IOMMU API concepts inside a DRM driver, you should probably stop and
->> think "Why aren't other drivers doing this?"
-> 
-> Thank you. That was blunt, and it was right. I went and looked: no
-> driver outside drivers/iommu walks the reserved regions the way my
-> patch does.
+Document the compatible value for Saef SFTO340XC panels.
 
-Heh, sometimes it's hard to see the wood for the trees when you're 
-working backwards from one very specific symptom of a larger issue.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
+---
+ Documentation/devicetree/bindings/display/panel/ilitek,ili9881c.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-> I am withdrawing the series.
-> 
-> The driver already does the standard takeover. I think the real gap
-> is smaller: the VOP2 is not stopped before it is attached to the
-> IOMMU domain, while the older VOP driver resets itself first. I will
-> look at that instead, and only send something if it removes the
-> faults on my board.
+diff --git a/Documentation/devicetree/bindings/display/panel/ilitek,ili9881c.yaml b/Documentation/devicetree/bindings/display/panel/ilitek,ili9881c.yaml
+index 616cf988efa1d..b28a990a4cb88 100644
+--- a/Documentation/devicetree/bindings/display/panel/ilitek,ili9881c.yaml
++++ b/Documentation/devicetree/bindings/display/panel/ilitek,ili9881c.yaml
+@@ -24,6 +24,7 @@ properties:
+           - mingjun,mj070bi30ia2
+           - raspberrypi,dsi-5inch
+           - raspberrypi,dsi-7inch
++          - saef,sfto340xc
+           - startek,kd050hdfia020
+           - tdo,tl050hdv35
+           - waveshare,7.0-dsi-touch-a
 
-I don't doubt that both the IOMMU driver and the VOP drivers might need 
-a bit of smoothing out to make this properly work, it's just one of 
-those scenarios where I'm almost certain that taking a step back to do 
-things the "right" way will end up being easier.
+-- 
+2.43.0
 
-And that's not to say that this "minimal glitch" approach of pre-mapping 
-the initial framebuffer prior to attaching the domain (and ideally 
-unmapping it again as soon as we're sure it's out of use) isn't still 
-potentially worth exploring, just that I'd hope we could pull the 
-relevant config straight out of the VOP registers, or at worst add a 
-DRM-appropriate way to query any existing sysfb aperture. But yeah, if 
-just stopping the thing for the duration of driver registration is good 
-enough for now, even simpler!
-
-Cheers,
-Robin.
