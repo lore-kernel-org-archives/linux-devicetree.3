@@ -1,57 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372020;
-	b=5XGYTKxVfxyA40UG1d9NuygryKrewHp/jQPGIjLUezcPOqDJZaGl37WvMslWRj8Caugw
-	 YztKgiq8D9vsBDqSEk5rKElaqVWVeV4/vrPmUQvgR16tDLUWzXSnlbbLof/D/Rg0pIBcB
-	 cVdE7U0/Jwmp5dQV+Xgnjw9ivx5p6xCZwbupjjTMZs3t5rKXMqcKTolXji+bcGiozcScA
-	 sgLOZbv69GpkcCUOowxm2TzahUZn7/yf2/1U/VaZNI/omPirs6LaOpSUqdeq5abz/m4Ot
-	 xybRFwxWUPUOjkahBlgmS6MyJZd9xmt07tE77PdPIK1aV1fMppgaJFP4X5VdwYXdbhg==
+	t=1796372094;
+	b=hbcstuqK9sTNeTldKVXAahrcK5c2e+4HdTgxJCzB1/nj1/DvFQt9eeKs/MtTNWdTCius
+	 DHuDWqcBt2hJLGTlZhswF7Ku5Z6M+6I8LQY2qWwFyr+RUIhq6tGy48oK1O/68S0ubm7uy
+	 PMwN9ladDf3M7RnkGBS7LKKQZRrFEF0p9UP5rF73DZTKJLVcc/AISlNr6gpWzeDw/ZHYL
+	 qcpi0gJiI1degasnJ7wwxhdazKacI72oTnNYBF8EzBq7f3YjEFraDvCz9cvQWWWegsgBU
+	 II4TyVV4jZJA+r+8zGRcZEhEu3GUJ+ch98inSjXFz5hd5JHJRVHlevtdKV3T9jsFwPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372020;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0+JP3Xcff27kgYyiI2ip+asS6OlWoPlMbmD9NYoTJvc=;
-	b=IIjAKnfgX6b2DNfnQwTmaVflBctzsbh1nOJ/LbhvpNolrXIRpFjNMW8GNJSNlpS3zMF/
-	 r8mJdvuqg0hVfg4q/LnE2lsZSjCs/bFak0qJYDGBpQu7rANzg75piCgMSbE5JXMuyytuD
-	 TdSGIqN3wVMnQ6qVAYWFM/jlkflNKa7UeNyZsuoIs2iciyd/YyThfi4q3TnGmQThKWOXU
-	 t3j6h6nOnc4qjTRRAoodV674BQmc711pSPJ6BLvJT70Xcz9xc+MVBLaN3AyrYGINZXWw0
-	 39DjW981u8QwGeypZFOkFw4h8OZihJCUqzmSuYDVJh3svGIaUQDYut3Vp1BfOF4dgPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372094;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=03QCVBBawApWsLp4hH5oRKQgDnrHYZZHWAIay4QFDaY=;
+	b=UTb7vQ/kMyphQEyiBn66ozsZz53y3rjlBDZLQXPYWhSSo5bBvhVRK0SsFUwNwMs4Lua4
+	 94zR91z6h4ynsMA5tybvSqj+HHOD9b+Q3i5G7X1EhjoNW0trGVGstmYpmXM8SX5C+y8HE
+	 EGHFQDbp0CnI67oD0Y+bsrDK7fO8nVxLknIVWavQ+e/+UbO7J98mE8jlh64qlts2VE/hO
+	 tX2F+4YBmWG/BjQx1kflI3oGp2OO9e2gcyQn0SMa2O3oFjEK6FEpbPTLivt60XiOkcPqy
+	 AU8uJnBQwoTZwEfrXSAoQO8sUtRDLb270VY4Ul+06LczZoppF7MeEkTpyLPUDZOuFRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8D9C6G6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivQB034k;
+	arc=none smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9405D606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 08:13:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E839606A32C
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 08:14:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E839606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8D9C6G6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B3B31F000CE;
-	Fri,  4 Dec 2026 08:13:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796372020;
-	bh=0+JP3Xcff27kgYyiI2ip+asS6OlWoPlMbmD9NYoTJvc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=l8D9C6G6cha4zd7emTaf5vW9LNo9U+c+Efmj8QlVpIipKeF4gK4bh+Ax1qH44nZyT
-	 W5WVUb9K+5HcLBE0WIIAyud+xZN1oeiESv19MamivjYAjAnPPLTRnMZ4FizYZIsIEF
-	 NLrbtlygRcaj++qk/55xuNmj5jPIGO1+jlMSx1MEiW1LpVbpeuTCNTgKAXRWsbnol9
-	 CqE2GhN6XNyLgVj/s0f29yMrbEBPLyR9s/gzZrICXzn6OsIehjbsfGLKP/Xoe7PPRU
-	 uMXgOKUuVVlLhXlCHFMufE6Rj0GgAFkI4Kf8lshM7Q7xhjJJsXwXbiBsIW3im5Z3lu
-	 LLs3qUsjogIHQ==
-Message-ID: <sashiko-outbox-249377@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 2/5] drm/bridge: trilinear: add the DPTX hardware
- layer
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Luo Liu" <Luo.Liu@cixtech.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204074239.133559-3-Luo.Liu@cixtech.com>
-References: <20261204074239.133559-1-Luo.Liu@cixtech.com>
- <20261204074239.133559-3-Luo.Liu@cixtech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 08:13:39 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivQB034k
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c1465bbbdaso473315e87.3
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 00:14:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796372093; x=1796976893; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=03QCVBBawApWsLp4hH5oRKQgDnrHYZZHWAIay4QFDaY=;
+        b=ivQB034kEn1siD7kdOpGtlal6GvycxPtxk7XWKRZPI6ONly3v0NIGpY3Pf9LgrIwyT
+         2U4jXu0cALnJFVA2ysVwa0haWUxjzMOPZ2fpN8r6mcT62mtjzwMHZCpq8HURrm4k5G77
+         fhr0yn7wSb0XIgzwMzBNC84fJ8PUQ4x0XHrX3+9QvfoI+GnvjTj6zu56qUq49fkm5N/j
+         RtMXbGCyHCdodI8X/c7o9vGoGvgzktpqAwuaE8HUq2lBq6od0AgHRMsB2MD/xlp1N8nL
+         qir85tPbU/C8rzxH35Sfq2h239M/mJzb8Q0jPxrLcnMuTOHSbHIbJaDYsjBPAy1DR2N2
+         HhaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796372093; x=1796976893;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=03QCVBBawApWsLp4hH5oRKQgDnrHYZZHWAIay4QFDaY=;
+        b=VlPfLydz92KNzZIyTvnd5i+v2yJOR9phmL/+k8gxTl7aNRsHQVdJzybt2Gv5nnZhTM
+         BDV2VH0CgKZPWhsx/7RhyIu9dYPfzZP8/0L6lK3k2fy4SU61BrV7JpgbIwAtu5VSo4lY
+         tefnck8eqSHEm/XQfL7DwztjD8FZqCd/jTz6oqVVsKIZTxQ9RMvcShelfbRLQYDq+Y70
+         QNjZmZZPvnYz+jffRBccZ1ZI0HX0ECCgGxtPLRh2FJgjMMlCW73HmJi4jWMyrAL1t3Y5
+         ql3feJy7Ep7/yjmaB1Ego8R0cvqzmHuwBqN/xouW09+DXmrOX/NhCaiUb8mDtqSfCj7Y
+         +KeQ==
+X-Forwarded-Encrypted: i=1; AL+hErEWSX9bgo02qk9yNdUY/xFjlD1qpGlG3aGj3suJ7z5GjJ0E2e9McggL+aq/p+r4AIZ9Ag3kRq+e9joC@vger.kernel.org
+X-Gm-Message-State: APuU4Z/itYQ1oNDOvGMj/u2uB5caegjcoDMTKIavbi6F3WuNFv0RlZpo
+	hW30939+4Xd5ndHxoiqyIGru1omFTazpxTQ6b0ErYT4CpEBR+GgtSfYR
+X-Gm-Gg: AZFdTZevJ5wOJySq/jG269AXHMw9SKyITB2YVq9Zmbympq55QMnAHVm75bwWc8X8TgU
+	jYRtjYAn7n7cWDls1DLAyQ+1FY+KZVlpkt6Y9RskeNDYG4OrueHaSgU04Wi+VZwfQZQDdIAm6pt
+	YmSlM2ZOfhwQZJg3Y04nJnUudxTsviBRwwP+k/7GTZonAPC4iCzfwJjqYchIMl6OYY+70RpW0A0
+	1vGmeaft4fQTaUpxsJuBIC5uHnvfl+SydrAl/vR21GaQ6lvRdNaw8vivw+VDt9QWN0xSbPkAL2w
+	mqdjrSl4teyNdwCWY3T1KJ1krdUC1gN+SqjBp9EH+kzviLyLkdvy9UUL9vWKP8DyNLmLhRwCV23
+	+sReDogV0Ujlow1YW8dUOrm7H092ptaKdh5vuwk4SxB7ohbkwAa8G3OAloE5vkowS8t9PD2MFEp
+	5Lin5oA7GuJuQRa/39ENF5ESpJ64BF26Dn0/78QbGrqejADrNErmKBML2PhMBdcFcUynxRkLkBO
+	Eqv6DdhKLSpr6v72nG4nl20222STWN/9Tk+tb5LmRBsOn7VOK7dGf/Qx2gyyhzK17fY0I33LDfV
+	w/EzHWesxXtDEQhGSiXSjlaAKp2/GQ==
+X-Received: by 2002:a05:6512:124a:b0:5c3:7f98:6db8 with SMTP id 2adb3069b0e04-5c3861e7c86mr266421e87.66.1796372092424;
+        Fri, 04 Dec 2026 00:14:52 -0800 (PST)
+Received: from NB-6746.. ([188.243.183.76])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3849a5f1csm434572e87.7.2026.12.04.00.14.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:14:51 -0800 (PST)
+From: Artem Shimko <a.shimko.dev@gmail.com>
+To: andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	linux@armlinux.org.uk,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	maxime.chevallier@bootlin.com,
+	pavel@ucw.cz
+Cc: Artem Shimko <a.shimko.dev@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH net-next v9 0/2] net: phy: dap8211r: add LED control support
+Date: Fri,  4 Dec 2026 11:14:44 +0300
+Message-ID: <20261204081448.3199171-1-a.shimko.dev@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,305 +107,122 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [Medium] drm/bridge: trilinear: leave opts.dp.lanes unset in
-  dptx_hw_link_rate()
-- [Medium] drm/bridge: trilinear: missing pre-emphasis and swing sum
-  clamping
-- [Medium] drm/bridge: trilinear: hardcode CTA limited range for RGB VSC
-  SDP
-- [Medium] drm/bridge: trilinear: omit DCI-P3 and xvYCC/BT.709 in VSC
-  SDP check
-- [Medium] drm/bridge: trilinear: leave unhandled interrupt bit 5
-  unmasked
-- [Medium] drm/bridge: trilinear: ignore DPCD write error in
-  dptx_hw_link_train_end()
-- [Low] drm/bridge: trilinear: write DP_TRAINING_LANE0_SET before PHY
-  update
-- [Low] drm/bridge: trilinear: commit message claims unimplemented
-  downshifting
-- [Low] drm/bridge: trilinear: unnecessary single-implementation
-  dptx_hw_ops vtable
-- [Low] drm/bridge: trilinear: dptx_hw_stream_format_set() lacks YUV420
-  VSC check
-- [Low] drm/bridge: trilinear: 32-bit overflow in
-  dptx_hw_stream_timing_set()
+Hello,
+
+This series adds support for LEDs on the DAP8211R
+Gigabit Ethernet PHY.
+
+The first patch fixes mistakes in function comments about locking mdio.
+The second one introduces a small helper to write extended
+registers, since the LED registers are accessed indirectly via
+EXT_ADD/EXT_DATA and implements the three LED callbacks
+required by the PHY library.
+
+Required:
+CONFIG_NEW_LEDS=y
+    CONFIG_LEDS_CLASS=y
+    CONFIG_LEDS_TRIGGERS=y
+        CONFIG_LEDS_TRIGGER_NETDEV=y
+
+Testing:
+$ ip link set eth1 up
+$ ls /sys/class/leds/
+stmmac-1:01:amber:lan  stmmac-1:01:green:lan
+$ echo netdev > /sys/class/leds/stmmac-1:01:green:lan/trigger
+$ echo eth1 > /sys/class/leds/stmmac-1:01:green:lan/device_name
+$ echo 1 > /sys/class/leds/stmmac-1:01:green:lan/link_1000
+$ cat /sys/class/leds/stmmac-1:01:green:lan/offloaded
+$ ip addr add 192.168.5.100/24 dev eth1
+$ ping -I eth1 192.168.5.1
+
+$ echo netdev > /sys/class/leds/stmmac-1:01:amber:lan/trigger
+$ echo eth1 > /sys/class/leds/stmmac-1:01:amber:lan/device_name
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/tx
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/rx
+$ cat /sys/class/leds/stmmac-1:01:amber:lan/offloaded
+
+$ echo none > /sys/class/leds/stmmac-1:01:amber:lan/trigger
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/brightness
+
+$ echo netdev > /sys/class/leds/stmmac-1:01:amber:lan/trigger
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/tx
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/rx
+$ ip addr add 192.168.5.100/24 dev eth1
+$ ping -I eth1 192.168.5.1
+
 --
+Best regards,
+artem
 
-commit e7608fe3dedcf10692a9cd8f3d2a2dbebc772270
-Author: Luo Liu <Luo.Liu@cixtech.com>
+ChangeLog:
+  v9:
+    - Drop the dt-bindings patch, as ethernet-phy.yaml already covers it.
+  v8:
+    - Reference /schemas/leds/common.yaml#
+    - Add unevaluatedProperties: false
+    - Drop items under reg in the led@[0-2] subnode of dptel,dap8211r.yaml
+    - Link: https://lore.kernel.org/all/CAOPX744wYc7JLrjcePWWpAyU_Uzbd37hsxBfjwAmUYRwu1nWow@mail.gmail.com/T/#u
+  v7:
+    - Add clear LED_x_CON in the dap8211r_led_brightness_set() function so
+    that stale settings do not interfere with clearing the FORCE_EN bit in
+    hw_control_set() when switching back to the `netdev` trigger.
+    - Link: https://lore.kernel.org/all/20261127063708.3074433-1-a.shimko.dev@gmail.com/T/#t
+  v6:
+    - Return -EOPNOTSUPP in dap8211r_led_hw_control_get() if DAP8211R_LED_ACT_BLINK
+    does not match the presence of DAP8211R_LED_RX or DAP8211R_LED_TX,
+    preventing incomplete rule reporting and register clobbering.
+    - Link: https://lore.kernel.org/all/CAOPX747OUSNbg2vqba3LL8r0chrTdpz6hOg1yf-n_wMX+fpQag@mail.gmail.com/T/#u
+  v5:
+    - Drop redundant $ref to common.yaml and inner unevaluatedProperties: false
+    from the led@[0-2] subnode, as they are already inherited from
+    ethernet-phy.yaml.
+    - Move write of LED_x_CON first and clear FORCE_EN afterwards in
+    dap8211r_led_hw_control_set().
+    - Report TRIGGER_NETDEV_LINK instead of individual speed flags in
+    dap8211r_led_hw_control_get() when all three link speed bits are set, as
+    netdev trigger rejects reporting them together. Based on [1].
+    - Add checking of DAP8211R_LED_ACT_BLINK alongside TX/RX bits in
+    dap8211r_led_hw_control_get().
+    - Add -EOPNOTSUPP in dap8211r_led_hw_control_get() if unsupported
+    hardware bits are set in LED_x_CON.
+    - Link: [1] https://lists.infradead.org/pipermail/linux-arm-kernel/2026-September/1172246.html
+    - Link: https://lore.kernel.org/all/179560033613.3135.13122318439070700886@kernel.org/T/#u
+  v4:
+    - squash extended register write helper into the LED control patch to
+    fix netdev/build_32bit, netdev/build_allmodconfig_warn, netdev/build_clang
+    fails (patchwork.kernel.org)
+    - add andrew+netdev@lunn.ch to Cc of dt-bindings patch to fix
+    netdev/cc_maintainers warning (patchwork.kernel.org)
+  v3:
+    - fix kernel-doc comment for DAP8211R_LED_FORCE_MODE_ON and
+    DAP8211R_LED_FORCE_MODE_MASK
+    - use FIELD_PREP() for DAP8211R_LED_FORCE_MODE_ON 
+    - Link: https://lore.kernel.org/all/20261120081106.2919010-1-a.shimko.dev@gmail.com/T/#t
+  v2:
+    - add a commit fixing kernel-doc comments for dap8211r_read_ext() and dap8211r_modify_ext()
+    - move LED child node down below tx-internal-delay-ps in dptel,dap8211r.yaml
+    - add blank lines in dptel,dap8211r.yaml
+    - restrict LED reg index to 0..2 and fix schema properties in dptel,dap8211r.yaml
+    - fix kernel-doc comment for dap8211r_write_ext()
+    - add LED brightness (force mode) support to driver
+    - remove rules == 0 statement
+    - add TRIGGER_NETDEV_LINK to DAP8211R_LED_SUPPORTED_TRG for dap8211r_led_hw_is_supported()
+    - clean up switch (index) statements
+    - Link: https://lore.kernel.org/all/CAOPX74709XiLXLoioDJStTSzzhstC2sHpM4GieAO=3-37E18pw@mail.gmail.com/T/#u
+  v1:
+    - Link: https://lore.kernel.org/all/20261113110546.173624-1-a.shimko.dev@gmail.com/T/#t
 
-drm/bridge: trilinear: add the DPTX hardware layer
+Artem Shimko (2):
+  net: phy: dap8211r: fix kernel-doc comments for extended register
+    helpers
+  net: phy: dap8211r: add PHY LED control support
 
-This commit adds the register and PHY programming layer for the Trilinear
-DisplayPort transmitter, including AUX transfers, DPCD capability parsing,
-link training, and per-stream timing and format setup.
+ drivers/net/phy/dap8211r.c | 272 ++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 270 insertions(+), 2 deletions(-)
 
-> Add the register and PHY programming for the Trilinear DisplayPort
-> transmitter: controller reset, host and core enable, AUX transfers
-> through the controller's AUX channel, sink capability parsing from the
-> DPCD, and link training with rate downshifting when the sink cannot
-> lock.
+-- 
+2.43.0
 
-[Severity: Low]
-Is the commit message accurate about rate downshifting?  In this patch,
-dptx_hw_link_train() only runs a single link training attempt at the
-caller-supplied bw_code and lane_cnt and does not implement rate
-downshifting.
-
-> diff --git a/drivers/gpu/drm/bridge/trilinear/dptx_hw.c b/drivers/gpu/drm=
-/bridge/trilinear/dptx_hw.c
-> new file mode 100644
-> index 0000000000000..8f5ff929aa07d
-> --- /dev/null
-> +++ b/drivers/gpu/drm/bridge/trilinear/dptx_hw.c
-
-[ ... ]
-
-> +#define DPTX_INTERRUPT_GP_TIMER_IRQ BIT(4)
-> +#define DPTX_INTERRUPT_REPLY_TIMEOUT BIT(3)
-> +#define DPTX_INTERRUPT_REPLY_RECEIVED BIT(2)
-> +#define DPTX_INTERRUPT_HPD_IRQ BIT(1)
-> +#define DPTX_INTERRUPT_HPD_EVENT BIT(0)
-> +
-> +#define DPTX_INTERRUPT_MASK_ALL 0x3f
-> +#define DPTX_INTERRUPT_CFG 0x1c
-
-[Severity: Medium]
-Does DPTX_INTERRUPT_CFG leave interrupt bit 5 unmasked?
-
-DPTX_INTERRUPT_MASK_ALL covers bits 0..5 (0x3f), where 1 masks an interrupt
-and 0 enables it.  Writing DPTX_INTERRUPT_CFG (0x1c) to DPTX_INTERRUPT_MASK
-in dptx_hw_host_enable() unmasks bit 5 alongside HPD_EVENT and HPD_IRQ,
-even though dptx_hw_irq() only handles bits 0..4 and swallows any other
-unmasked cause bit as IRQ_HANDLED.  Defining DPTX_INTERRUPT_CFG as
-DPTX_INTERRUPT_MASK_ALL & ~(DPTX_INTERRUPT_HPD_EVENT |
-DPTX_INTERRUPT_HPD_IRQ) (0x3c) keeps bit 5 masked.
-
-[ ... ]
-
-> +static int dptx_hw_link_rate(struct dp_hw *hw, struct phy *phy,
-> +			     u8 bw_code, u8 lanes, bool downspread)
-> +{
-> +	union phy_configure_opts opts =3D { 0 };
-> +	u32 ready =3D (1 << lanes) - 1;
-> +	u32 value;
-> +	int ret;
-> +
-> +	dptx_hw_write(hw, DPTX_LINK_BW_SET, bw_code);
-> +
-> +	opts.dp.link_rate =3D drm_dp_bw_code_to_link_rate(bw_code) / 100;
-> +	opts.dp.ssc =3D downspread;
-> +	opts.dp.set_rate =3D 1;
-> +	ret =3D phy_configure(phy, &opts);
-
-[Severity: Medium]
-Should dptx_hw_link_rate() set opts.dp.lanes and opts.dp.set_lanes before
-calling phy_configure()?
-
-Because opts is zero-initialized, opts.dp.lanes is passed as 0 instead of
-1, 2, or 4, which causes generic DP PHY drivers such as phy-cadence-torrent
-to reject phy_configure() with -EINVAL.  In addition, opts.dp.set_lanes is
-never set anywhere in the driver and dptx_hw_link_configure() passes
-num_lanes rather than the active lane_cnt, so PHY drivers that implement
-set_lanes never reconfigure their active lanes.
-
-[ ... ]
-
-> +static int dptx_hw_link_vs_emph(struct dp_hw *hw, struct phy *phy,
-> +				u8 lane_cnt)
-> +{
-> +	int ret;
-> +
-> +	ret =3D drm_dp_dpcd_write(&hw->aux, DP_TRAINING_LANE0_SET, hw->train_se=
-tting,
-> +				lane_cnt);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	return dptx_hw_phy_vs_emph_set(hw, phy, lane_cnt, hw->train_setting);
-> +}
-
-[Severity: Low]
-Should dptx_hw_phy_vs_emph_set() run before writing DP_TRAINING_LANE0_SET
-to the sink?
-
-Updating the sink DPCD first exposes it to stale drive levels if it starts
-evaluating immediately, and leaves the sink notified even if
-phy_configure() fails.
-
-> +static void dptx_hw_link_adjust_train(struct dp_hw *hw, u8 lane_cnt,
-> +				      const u8 *link_status)
-> +{
-> +	u8 voltage;
-> +	u8 preemphasis;
-> +	int i;
-> +
-> +	for (i =3D 0; i < lane_cnt; i++) {
-> +		voltage =3D drm_dp_get_adjust_request_voltage(link_status, i);
-> +		preemphasis =3D
-> +			drm_dp_get_adjust_request_pre_emphasis(link_status, i);
-> +
-> +		if (voltage >=3D DP_TRAIN_VOLTAGE_SWING_LEVEL_3)
-> +			voltage |=3D DP_TRAIN_MAX_SWING_REACHED;
-> +
-> +		if (preemphasis >=3D DP_TRAIN_PRE_EMPH_LEVEL_2)
-> +			preemphasis |=3D DP_TRAIN_MAX_PRE_EMPHASIS_REACHED;
-> +
-> +		hw->train_setting[i] =3D voltage | preemphasis;
-> +	}
-> +}
-
-[Severity: Medium]
-Can dptx_hw_link_adjust_train() pass out-of-spec swing and pre-emphasis
-levels to phy_configure()?
-
-When a sink requests pre-emphasis level 3, this sets
-DP_TRAIN_MAX_PRE_EMPHASIS_REACHED at level 2 without clamping preemphasis
-to level 2, passing opts.dp.pre[i] =3D 3 in dptx_hw_phy_vs_emph_set().  It
-also does not enforce voltage + pre-emphasis <=3D 3, so combinations like
-swing level 2 with pre-emphasis level 2 are rejected with -EINVAL by
-generic DP PHY drivers such as phy-cadence-torrent and abort link training.
-
-[ ... ]
-
-> +static void dptx_hw_link_train_end(struct dp_hw *hw)
-> +{
-> +	drm_dp_dpcd_writeb(&hw->aux, DP_TRAINING_PATTERN_SET, 0);
-> +	dptx_hw_write(hw, DPTX_TRAINING_PATTERN_SET, 0);
-> +	dptx_hw_write(hw, DPTX_DISABLE_SCRAMBLING, 0);
-> +}
-> +
-> +static int dptx_hw_link_train(struct dp_hw *hw, struct phy *phy, u8 bw_c=
-ode,
-> +			      u8 lane_cnt, u8 num_lanes)
-> +{
-
-[ ... ]
-
-> +	dptx_hw_link_train_end(hw);
-> +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Should dptx_hw_link_train_end() propagate a DPCD write error when link
-training otherwise succeeded?
-
-If clearing DP_TRAINING_PATTERN_SET on the sink fails after clock recovery
-and channel equalization pass, dptx_hw_link_train() still returns 0 while
-the sink remains in training pattern mode, preventing callers from retrying
-or downshifting.  Propagating the error when ret =3D=3D 0 (while keeping any
-earlier training error) avoids reporting a false success.
-
-[ ... ]
-
-> +	dptx_hw_write(hw, DPTX_SECONDARY_DATA_WINDOW(stream_id),
-> +		      (mode->htotal - mode->hdisplay) * (link_rate / 40) *
-> +		      9 / mode->clock);
-
-[Severity: Low]
-Can this DPTX_SECONDARY_DATA_WINDOW calculation overflow 32-bit unsigned
-arithmetic?
-
-Because link_rate is u32, the numerator wraps when horizontal blanking is
-at least 35350 pixels at HBR2 or 23567 pixels at HBR3 for a custom
-userspace mode, writing a truncated value to the register.  Using 64-bit
-arithmetic with div_u64() avoids the wrap.
-
-[ ... ]
-
-> +static bool dptx_hw_needs_vsc_sdp(enum dp_pixelformat format,
-> +				  u32 colorspace)
-> +{
-> +	if (format =3D=3D DP_PIXELFORMAT_YUV420)
-> +		return true;
-> +
-> +	switch (colorspace) {
-> +	case DRM_MODE_COLORIMETRY_SYCC_601:
-> +	case DRM_MODE_COLORIMETRY_OPYCC_601:
-> +	case DRM_MODE_COLORIMETRY_BT2020_YCC:
-> +	case DRM_MODE_COLORIMETRY_BT2020_RGB:
-> +	case DRM_MODE_COLORIMETRY_BT2020_CYCC:
-> +		return true;
-> +	default:
-> +		break;
-> +	}
-> +
-> +	return false;
-> +}
-
-[Severity: Medium]
-Should dptx_hw_needs_vsc_sdp() also return true for DCI-P3 RGB (D65 and
-Theater), xvYCC 601/709, and BT.709 YCbCr?
-
-dptx_hw_vsc_colorimetry() maps all five colorspaces, but when
-dptx_hw_needs_vsc_sdp() returns false, dptx_hw_stream_misc() ignores
-colorspace and programs MISC0 as sRGB or BT.601.  This leaves the DCI-P3
-RGB cases unreachable for RGB streams and silently drops these colorspaces
-unless paired with YUV420.
-
-[ ... ]
-
-> +static int dptx_hw_stream_format_set(struct dp_hw *hw, unsigned int stre=
-am_id,
-> +				     enum dp_pixelformat format, u32 colorspace,
-> +				     u8 bpc, u8 content_type)
-> +{
-> +	struct drm_dp_vsc_sdp vsc =3D {};
-> +	struct dp_sdp sdp;
-> +	bool enable;
-> +	ssize_t len;
-> +
-> +	enable =3D hw->caps.vsc_supported &&
-> +		 dptx_hw_needs_vsc_sdp(format, colorspace);
-
-[Severity: Low]
-Should dptx_hw_stream_format_set() return an error when format is
-DP_PIXELFORMAT_YUV420 and hw->caps.vsc_supported is false?
-
-If hw->caps.vsc_supported becomes false (for example, if a DPCD re-read
-hits an AUX error on DP_DPRX_FEATURE_ENUMERATION_LIST, which
-drm_dp_vsc_sdp_supported() converts to false), enable is false and
-dptx_hw_stream_misc() falls into its default case, programming RGB in MISC0
-with DPTX_MAIN_STREAM_OVERRIDE left at 0 and returning 0 instead of failing
-cleanly.
-
-[ ... ]
-
-> +		vsc.dynamic_range =3D DP_DYNAMIC_RANGE_CTA;
-> +		vsc.content_type =3D content_type;
-
-[Severity: Medium]
-Should vsc.dynamic_range be DP_DYNAMIC_RANGE_VESA when format is
-DP_PIXELFORMAT_RGB?
-
-Hardcoding DP_DYNAMIC_RANGE_CTA signals limited dynamic range (16-235) for
-wide-gamut RGB modes such as BT.2020 RGB, mismatching the full-range RGB
-signaled in MISC0 when VSC SDP is disabled and crushing blacks and whites
-on the sink.
-
-> diff --git a/drivers/gpu/drm/bridge/trilinear/dptx_hw.h b/drivers/gpu/drm=
-/bridge/trilinear/dptx_hw.h
-> new file mode 100644
-> index 0000000000000..b56ec3161f764
-> --- /dev/null
-> +++ b/drivers/gpu/drm/bridge/trilinear/dptx_hw.h
-
-[ ... ]
-
-> +struct dptx_hw_ops {
-> +	bool (*hpd_state)(struct dp_hw *hw);
-> +	bool (*sink_present)(struct dp_hw *hw);
-
-[Severity: Low]
-This isn't a bug, but is the 20-entry struct dptx_hw_ops vtable needed when
-dptx_hw_ops in dptx_hw.c is its only implementation?  Declaring direct
-dptx_hw_*() functions in dptx_hw.h would avoid the indirect call
-boilerplate.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204074239.1335=
-59-1-Luo.Liu@cixtech.com?part=3D2
