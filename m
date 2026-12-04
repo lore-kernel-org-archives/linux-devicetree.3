@@ -1,61 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427434;
-	b=zHdSi2fsb7MC2nwA36KkwfKyqHxOzoAOIRxx5LEPzBngDOxOtLVTkPqBBT9lnGUtoEBC
-	 2xx5mX1qUvcgnsyy8RrFyvUhAD1tiUj73FHpu7Kslr1ugX15y+3Xm1n50nTm/gF0cwC5B
-	 m5ORSOEtAtudKQedrfT47eMiBxVjqHUC4yUElKSTQcGxfCuCjXdbcgJkyHVaoMjkwrMx3
-	 s5cGSDNJLVsEaYn3IYiv9fZGkjmLtAiLGI5F1VAbyWPzuSvQ4PBBqBLFfBY05AkowOOXV
-	 aO2hwVyb98iNWdMTk0Z0OSj5qzU6AkBQM6Pxi0T5kx87Fs/cNag/sqYJ0595gya+VMQ==
+	t=1796427436;
+	b=jodHW207AKmG7foYCZ/A7lpMe2GZELKgjmY01SG+1Fqnd5W5GMSI5dbcOGNLy27CM98p
+	 8JkixLJiQbVYbwv183sawR5/Yfuw+172qWA+I4uQ91EgvdoYNjVZbg4ZQgQHc9L61a5UG
+	 cHC2r6r8UB9os3FeBHwAkJx3gGTIZUDcZM9Rqe5Br7Eu0DT0DAJUD7AQvkWXrupErXHPo
+	 SpgPIrURTPg/P7a8Kdvc6LeHDJFF89FwQ3WVPgQMT3CxXSVFpdkmXDigK8bY+a+/Z2DzT
+	 C3En1D+8qtdbUfiwKAj2CjTKdkgs2/xejeBpiIeTUbs9gGR35jvQRGqd13NHWn8iG4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427436;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=jwJtflRK/0zkPaN34mwgsE01BgMHJJDKzs6GQG8oEUU=;
-	b=PE6cYauwSUgDwws3v/tDO9HoJ0DBloeXauEzu+/FhUhQu/TaD+IPc39RjSMQvmrH6KdS
-	 GcOE3v6Ht9N7Ca6YNmCvOaDhLi+gimGZyyKQ5bbv61qatVhIvVInqQU9ZSbK+uSfkNnzK
-	 c2JPNqNiheBnfsIcxbDSCV7bmQ8okETnAguK6VEgkyQ5kDNsu8qjgzYMwiMpwgzVZtMlR
-	 IXnHgTovlbfeDUiPi1JqQtkvg5ZNZxhH63Ije3DGUaN5afCCUVh/EAqgmkjWMvq0j/J4s
-	 kYBxFGIYzyNmn82lIupLmefkVN6EaXmQPhC2g8ntXU7QvmVQOz6hfEbP46jW47/88qA==
+	bh=w0aqHKsrgEZEhTVS/TumJgFzpt2efxopMZdB5BY2oOg=;
+	b=KMjW/WzqvVL878WKMvNndD5ZttgHXUtF8erVLrQXD327VV8LtK7NfnE4wBK2uOk+469Y
+	 aptAqXRz2lhueoNyzZ8D2VeY/G4H0cPVxlc+q0bi7z3FnFrvxx8gS5BpRIKfCFajRuR1Q
+	 7yN52HCKiVkXi0pJTSn5a5WExAGQhlilKlqNkWcE2IFw4SQoKyaAdpF3gEPHIqTHkQo1I
+	 PNbtp8Fe/Uo8H1mU1tf5IM4UTRVxhgquypg3lias8K1OOhqI8ITvqPkCAKqHuGkQjl1u4
+	 GD4HZxRy5lWKTeot4DIa4X0FHXRXv+culXW2PqnlAgpn7t+n6yEtsMw9inxXf8PU1TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gBP1t8ig;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwwF9wtl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FFE2606B165;
-	Fri,  4 Dec 2026 23:37:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E980606B17D;
+	Fri,  4 Dec 2026 23:37:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gBP1t8ig
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9DAC1F00A12;
-	Fri,  4 Dec 2026 23:37:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwwF9wtl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A57991F00A06;
+	Fri,  4 Dec 2026 23:37:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427434;
-	bh=jwJtflRK/0zkPaN34mwgsE01BgMHJJDKzs6GQG8oEUU=;
+	s=k20260515; t=1796427436;
+	bh=w0aqHKsrgEZEhTVS/TumJgFzpt2efxopMZdB5BY2oOg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gBP1t8igFN3SdtbJVWz6EDoAJL+hcP7G3je04JkSCpsGUsfXzJPM8ISN+dFkarNNA
-	 aH+gD/FUxIiLj6SZeOCQtw2zi60LYx2N2/1XSGOOnddMfNSZXZB6aniodoj2tW5wYs
-	 F8846Ke9tm3pKbgclJiUaTUCC8sgGvz6UkFElBcns/zP/m3kmgsRk9iLVayG2GY49S
-	 /vbeAS0FeyMaGWKlFHcsQJI5AcDJLoC9qH9MnNBfAXkDjTRg6K8p9eqBHmQvvjjPLr
-	 4sKwJqwE8gd8wuAMeyylstZ6qTj4KG2K81/h5x66KKcCRJ3dq85DWdh2E2MWn48NAl
-	 h16//SFyTzRrA==
+	b=YwwF9wtlFEAdewyr40XBfQOcF8UspgHn41eKH9i3tfFcg1tOQzOdcgh8oDQJW8p52
+	 ipxWlp12V1dIZzAzkYMgzzSRiX1kAQpTg5kUln50phKi894EXttJLUn0RhDQVp92WC
+	 3zGt0snGIoxJ/KHyEVVSLj75o9a413Fk4InX0dPuLQAb6JjlMSwL7XJftnCJfr4ynU
+	 fyCZpoyjVnJR0kz4A6b1iJlB1ilvYL6NCy10YJPcbt6OewIYOF5KonsL4FZWN88b+3
+	 3wwZQ0usP0/TkHjrpVTLxG6o4Se4dOIV9tph2p/vPLjVeDNEP2ocwzFItxUAocVx51
+	 3MJVDyNDScL5A==
 From: Bjorn Andersson <andersson@kernel.org>
-To: linux-arm-msm@vger.kernel.org,
+To: krzk@kernel.org,
+	broonie@kernel.org,
+	srinivas.kandagatla@oss.qualcomm.com,
+	konradybcio@kernel.org,
+	Daniel Carter <yass27106@gmail.com>
+Cc: robh@kernel.org,
+	conor+dt@kernel.org,
+	vkoul@kernel.org,
+	tiwai@suse.com,
+	perex@perex.cz,
+	lgirdwood@gmail.com,
+	pierre-louis.bossart@linux.dev,
+	yung-chuan.liao@linux.intel.com,
+	abelvesa@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Cc: linux-kernel@vger.kernel.org,
-	Abel Vesa <abelvesa@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>
-Subject: Re: [PATCH v7] arm64: dts: qcom: sm8750-lenovo-elden: add Lenovo Legion Y700 Gen4, a Qualcomm SM8750-based tablet
-Date: Fri,  4 Dec 2026 17:36:32 -0600
-Message-ID: <179642739274.1649732.2996923208286450967.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: (subset) [PATCH v5 0/3] arm64: dts: qcom: add device tree for Asus Vivobook 16 X1607QA
+Date: Fri,  4 Dec 2026 17:36:33 -0600
+Message-ID: <179642739270.1649732.7780681479267427571.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261117052029.31900-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261117052029.31900-1-xiaqinghuan@mail.ustc.edu.cn>
+In-Reply-To: <45f11591823b4395aa19dd3a3ee6dc90@gmail.com>
+References: <45f11591823b4395aa19dd3a3ee6dc90@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,25 +78,28 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 17 Nov 2026 13:20:28 +0800, Qianhui Xu wrote:
-> The Lenovo Legion Y700 Gen4 (TB322FC) is an SM8750 tablet.  Add its
-> devicetree with the board compatible, the chassis type, the GPIOs the boot
-> firmware reserves and the board clocks, which the SM8750 dtsi consumes: the
-> XO and sleep clocks and the two divided CXO derivatives, as on the other
-> SM8750 boards.
+On Mon, 16 Nov 2026 12:55:27 -0800, Daniel Carter wrote:
+> v5 of the series, collecting the tags received on v4 and adding the
+> Cc: stable that Srini requested:
 > 
-> The camera devices are powered by a WL2868C camera PMIC on i2c10: LDO1
-> feeds the rear sensor DVDD, LDO2 the front sensor DVDD, LDO3 the front
-> sensor AVDD, LDO4 the rear sensor AVDD, LDO5 the VCM VDD, LDO7 the DOVDD of
-> both sensors and the VCM VDDIO, all at fixed voltages including the offsets
-> programmed by the stock firmware.  LDO6 is not wired out on this board.
+> Changes since v4:
+> 
+> - dt-bindings patch 1/3: collected Krzysztof's Acked-by.
+> - soundwire patch 3/3: added Cc: stable@vger.kernel.org (as requested
+>   for stable backporting given the Fixes: tags) and collected Srini's
+>   Reviewed-by. No code changes in this patch.
+> - patch 2/3 is unchanged.
+> - The series is rebased onto v7.4-rc2. Patch 3/3 is functionally
+>   identical to v4 (verified hunk-for-hunk); only its diff context
+>   shifted, from the treewide devm_kmalloc_obj conversion that landed
+>   in v7.4-rc2 for drivers/soundwire/qcom.c.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: sm8750-lenovo-elden: add Lenovo Legion Y700 Gen4, a Qualcomm SM8750-based tablet
-      commit: ca0eb21c27772d08352fa34281a7991ab1aaa898
+[2/3] arm64: dts: qcom: add device tree for Asus Vivobook 16 X1607QA
+      commit: 3a1ea73d8527fc074d73582b7b7eadc1b0db9709
 
 Best regards,
 -- 
