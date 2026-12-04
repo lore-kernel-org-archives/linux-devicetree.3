@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413511;
-	b=ziXJsmYgSdpTS5KlWw3VYZ9t6YuVAhEkXDIHYrvOiybgoIBkWC2Q/jAu1i+iXdfQMRlJ
-	 Ane+utz/UVm7dq/2VSJ4/q4cJtnZpi8Jhyi9xBVB70trJDp6kEVbDJh2PbztmsE8vfmQo
-	 lnyJr/FQsfQbQlm/GgHxefvzErtR76mMuyYWtUqXySnAjpeHDCUWNKICETmim/mbRRPku
-	 OvxgPBjyuEQXiMVYfQHZmiNN8NQetJOoBZDDZnhLoz86JGxLuMTDtYNhQNSFi5BTD840o
-	 jE1Zl3WO/th6hjSiI2ZfMdJ2W3CIfzOaooiarrN9ABVGw/qbTe0lc/kqicnyNLyq3gA==
+	t=1796413571;
+	b=PEG9bLhhm0mZWV2Oi9x+/ItyAxC/61keZtuRWtBjtF25ElOdF9R1ASAg0g9JnXt3Z7w3
+	 v8PgN+qC0nj3eMj+l0E6uk8HOI/zX5VSVlEd0KA2uTOT9pGlnbyN8yAwxfV+ZTrOI2s8Z
+	 eagwv4A2P2GYmlYPQ2IPJysN9kIfDO5ZozWCL0VxxnsTnMIUYvrz5ky7QuYTKGbEUe1uS
+	 5rWHMP4rm7EDv0oPfJBy6Cmw08J9peZnfRwvg1QhcUQL4pvzpb3dAo4aqMbFVknzzOLDP
+	 +iCOPVXmpYSTvD/jvVCMCgdWXhrS0nuRFquiSvfl+u7UTVitOkMziBIFgT/R4ZU2c9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413511;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=e2n+xnhKtHL6czHcluWQTXS/+Kko+dsj/HrBMI1MI/0=;
-	b=BVdDu1DpfYkmwzsrF8mjPh55K5THRwxsqve0dqMd0irWIq/Bh6rs++7avAHrMZkdlYlO
-	 vhb7FlxpWJS7HAkf7zZq0AccGALdIQuVvEviRisK9oGr7+Il4nfI/vb/5PmxFWX/+KSAk
-	 5/74lg5AoB4aGEJNGyUV6TofnrIABkrRH3fbGBwTUi05BXvG88vDR91cLQeihGVy0V8IP
-	 Bkjh11uYf1lSRvRJVnXasHsuJ1miLkuqpwAVapb/aiVQ9CaHzg1Z5vod0EzgPwNloVFXd
-	 Z2gIdHuPb3D1XHvT4Bs9RCltD/Mgm4JHYKLbdjUP6EdzmYExLu/iHKTmbzFHtNJ+LMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413571;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yKn3oGQLuzoUT9pBeXHrYJ8fUDw3WxscQ8OmofuavGA=;
+	b=Q3QRJDlboVatH4B86YyGvckky8Ekhe5u4dlxd6rzfic+gaShymOyVIvW4O8QvgHv+gcM
+	 rOLw3YzPjR29EuwQgQQinu/FhKJyzyOyiuLOEJELaiwSEyLrjgBPFs0eJbL1WCG33LF2N
+	 tXfWmvxiZbzvwk7WMguNlH6xKd2nOS7MqDgqjYisHZ4F+bN+Gec1wXU3At6Yh9rMaxTGt
+	 z6IFUXnid9dU4sGY000uNbb1yVTOqsKFygl4TmC0XGqdfiNYP3YqHqQqglhq1UzDce6jT
+	 E2E/M17bqqA0gMrJyRynb8AJK1npRryfWElFt8eP+ykp23XLYCRAbICyVy61mvFsA1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJtdFOsd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhgwVx20;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E78F606A332;
-	Fri,  4 Dec 2026 19:45:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D716E606A322;
+	Fri,  4 Dec 2026 19:46:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJtdFOsd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E77141F00A18;
-	Fri,  4 Dec 2026 19:45:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhgwVx20
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 240271F00936;
+	Fri,  4 Dec 2026 19:46:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413511;
-	bh=e2n+xnhKtHL6czHcluWQTXS/+Kko+dsj/HrBMI1MI/0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lJtdFOsd2Wz9aJKq3wv3jAizZ4C9BrSNOxCQgSWOsaAyxN4R/1t9mq+AFT4ufg9la
-	 q2gTr1PbghlEnTCZSVqT0Q3teT1i8SZ+v+KUhDxOMf5EOpAl4A3LRfjWwFBs4DoVlR
-	 aZMAkdY4rBVllIZlFshD61QbG26Ricmv3XfNoCPBeIOvxA5PBZVaYHXpwJJsLn3Gfj
-	 uAsPFpdjOuUVfMt1Fn19PcDcBCARvHRPBHWMrecX+oMNDSkTl7DDnDulbdJXuZE1dE
-	 MJq+e6IRjSRmuoo8WQ1MwftYPh/nzQ3ZuN8pieLFzKePMlifF2GQq2CQOkR3/Hal6b
-	 naNNmuec/3dXA==
-Message-ID: <sashiko-outbox-250562@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] dt-bindings: mfd: airoha: add #pwm-cells to
- AN7589 gpio-sysctl
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "John Crispin" <john@phrozen.org>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204193857.3801624-2-john@phrozen.org>
-References: <20261204193857.3801624-1-john@phrozen.org>
- <20261204193857.3801624-2-john@phrozen.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 19:45:10 +0000
+	s=k20260515; t=1796413571;
+	bh=yKn3oGQLuzoUT9pBeXHrYJ8fUDw3WxscQ8OmofuavGA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jhgwVx20DX9yGZwzK0DI/uCyVqf2zof/fVZZUGmEoXejyvTfHqrR2Bs3d2llGpL5f
+	 BzB0fU6OHgrEOLuquXTddq1Ncm8Fmm/W6CDcNRmxgthrVAv6+1wzqZfQ5+hqWeDnFT
+	 DHcrmyPKe0yabPGl7NcGqPH+IcXRbUzHGborxW7dE3ePU/m0ieZwff/4BrS/xDY2rG
+	 Mb1cqTpyQo+LQ4ZWNfVEcxQIpx77F0v6nPUhyyeLCb3TkVBX30pGX0p+hlaRYb5Wox
+	 R0Lk8Dxanp/dGp/Bfw6PETDO3FG53RV1R91+N5pOxfeLCmbOBpqEW8I6KVZHjgOAXA
+	 Gwsj9ebsoGNFA==
+Date: Fri, 4 Dec 2026 19:46:06 +0000
+From: Simon Horman <horms@kernel.org>
+To: Robert Ijtsma <robertijtsma@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Alex Elder <elder@kernel.org>,
+	linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v2 2/3] net: ipa: add IPA v4.1 register
+ definitions
+Message-ID: <20261204194606.GD192805@horms.kernel.org>
+References: <20261126-qcom-ipa-sc8180x-v2-0-89eba621da95@gmail.com>
+ <20261126-qcom-ipa-sc8180x-v2-2-89eba621da95@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,50 +64,17 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-qcom-ipa-sc8180x-v2-2-89eba621da95@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: mfd: airoha: #pwm-cells placed after pinctrl child
-  node
---
+On Thu, Nov 26, 2026 at 09:14:06AM +0100, Robert Ijtsma wrote:
+> Add the IPA v4.1 register table (ipa_regs_v4_1) and map IPA_VERSION_4_1
+> to gsi_regs_v4_0 so SC8180X IPA v4.1 hardware can be driven by the
+> Qualcomm IPA driver.
+> 
+> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 
-commit f1b243d911de5965e31542d858a6b32f5d703bda
-Author: John Crispin <john@phrozen.org>
+Reviewed-by: Simon Horman <horms@kernel.org>
 
-dt-bindings: mfd: airoha: add #pwm-cells to AN7589 gpio-sysctl
-
-This commit adds the #pwm-cells property to the Airoha AN7589 GPIO system
-controller binding and updates its description and example to reflect that
-it acts as the PWM provider.
-
-> diff --git a/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sys=
-ctl.yaml b/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.=
-yaml
-> index 0785b61bdda3e..476f7241bb1b7 100644
-> --- a/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
-> +++ b/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
-
-[ ... ]
-
-> @@ -29,6 +29,9 @@ properties:
->      description:
->        Child node definition for AN7589 Pin controller
->
-> +  "#pwm-cells":
-> +    const: 3
-> +
->  required:
->    - compatible
->    - reg
-
-[Severity: Low]
-Should "#pwm-cells" be placed before the pinctrl child node definition in
-properties, immediately after reg?
-
-Documentation/devicetree/bindings/writing-schema.rst and
-dts-coding-style.rst place standard properties before child nodes, which
-also matches the order used in the example below.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204193857.3801=
-624-1-john@phrozen.org?part=3D1
