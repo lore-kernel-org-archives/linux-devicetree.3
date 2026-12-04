@@ -1,56 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398457;
-	b=hna5E0u635rKFOtPsQJuD5rZg6VsdGGFgo00sakPVATihVXi9CLmTpc5D+iW3IWDwzK6
-	 Egi13tdJdjiUv4kpa4fwtA4gS6CuvhRCpp9A8D5to5043naRBqBp4J7N80L9Taozf5aja
-	 4SgqkgcfjvwHMsFTQRI0vhwGM+FW2lgiaYZAuK2a7uiwoNbFVplcJ0NSZh8p15nLzksW/
-	 FWV8OTO9CUQ5OsrbLz/rH9h/wM8R3cqcZg29iNbia6r52ZR+qBkeDVEaf9h0N/SF/slfc
-	 cPH94IuwwGb8yhG6xeUNpfkFpSK7rHBOuk7EAgBOlf8I30PXrbZotbLI18yPRLXmb8g==
+	t=1796398677;
+	b=EbHHGOqqOZeTpeNPsmf4ApvTyJsW2y9r5Lo3wcCPdZoEMdrKZocU7cOTcpY0WZ5zT86i
+	 0S72CjdcnsvXeipxNGA33Dk+JprHibYN2POjIKrymi9prm9x8bvItdlSStDeIXgVl9+oe
+	 pe4FFjmQRjuxpGi2etiN2Txlx8f5QigzMyex8WDCQ/J8V8TPQgjmHRk7UqFhPWfTKpxSB
+	 wdXNBrZA1GXHTWdrZ9w3XqTN3TAYEQ9OvORq8F9jVVpmkF5I1MMR9B5K2VaTu1rmXX3Jh
+	 2NRpXTexNrnrjeP1VqYNsiiNuaC00vtGqLnhMjwDkP8zZzWrzcIcj0dgWjH/25NdfNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398457;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=fKm2I/no9mrUGPbUk9YWq6WFoIBwFdhaE11hwqUaLSY=;
-	b=J0Tn3+HEHnnQ7U8hJT9+dqYLr+BYOQ3U/X+ucHqW+EdG8cne1qGaVcxysWOWejgtxcGA
-	 6xz2K3lMpITJwAYMWGwm1/GUdGuV3HI25J+njOlvdOIthUUjlzzSy2sJYIwqH/zGWqwUW
-	 UGMntl+DDHiysyXzg3WvMHR4yGlnQOp26sqmyjOR5GHU09tyhNloO08CzhB2z4PfapIxD
-	 loElYBnCWd3BFVzBV4KhAUOt8BUlPH24OW3aCTQHaxcMv2NWZmZo7IpQq+TPdPJumuk5v
-	 enjr/aSz70vtlB/ayHKS4acYfJsuOzlqfYahVAJWQFzoZ1Y7czHBCmsGHc6JihQKEQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398677;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=FJDKf8GFX3sKh3ESOtKhrt4Xt/NvDfvFHNZtyElh1to=;
+	b=Px6QsOovyKxU2PIm83naI/nnMnHsAoKzxQqcR02ckbVfOlOF8yB87F0T8E+sStDe3A7d
+	 nJHDNM+PuMDQLTnLAFuVDv+6vVOi/AAxbWNvmZ+NVXOyW9aIxiJaAlK8JnO8lR7n3povm
+	 WnQrDmjWTZSPUnmjjf+fOND1qKqAxOVuv8r3JSTpisnxGkyWbBRxNa0dpjsqISk5P2gi3
+	 CtJLMr1Tdm+2IWMQtSRJCySevDYnPH2Os105HZss+DQX6xViDWeBJ/PontTYaMCp8HUNR
+	 aq472Mbr9L7MaM+NVb10t14jLtyRbKGbzhNZa3zyHR+sobR23RgvPGbDGVNEYk7iwlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFVr6rJj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZvmgvlhD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lk1TammJ;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 044ED606A322;
-	Fri,  4 Dec 2026 15:34:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE85606A333
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 15:37:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FE85606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFVr6rJj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F5581F000CE;
-	Fri,  4 Dec 2026 15:34:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796398456;
-	bh=fKm2I/no9mrUGPbUk9YWq6WFoIBwFdhaE11hwqUaLSY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JFVr6rJjnJ8K58NwaedagusVk/Ict8lrRXN9r38mnzP8QGWiq5I86rh97WkLZEy4j
-	 dBpAtIkMc/YJsxcaBXa0CZZjHda6GZq245kWHoBIK5tmwh6pfrRqTNzOrYkCf2HD8f
-	 QOHx8bitYdUbVFzt7/i/soCwBK6wN6m3KCT+4huC6uohg/iqpSwxINKx/7NpfEFg1e
-	 XiC+PCcxHc8wqGdLxpWmv71R3ZEBxNkUz2ffFpgs7tuG6/eNEbiv8k+x2+scr2c/b/
-	 6x3ex2JxZKeJGTvMhVLjI5RilJKOUX8GcIrxzAzAK0cf39Hx+tKvQRGujygsmw75Qf
-	 ULsA6uCbrIQVA==
-Message-ID: <sashiko-outbox-250117@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 2/6] ARM: bcm: Add brcm,bca-smp enable-method
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wadim Mueller" <wafgo01@gmail.com>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204151052.393800-3-wafgo01@gmail.com>
-References: <20261204151052.393800-1-wafgo01@gmail.com>
- <20261204151052.393800-3-wafgo01@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:34:14 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZvmgvlhD;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lk1TammJ
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EQcoE3534196
+	for <devicetree@vger.kernel.org>; Fri, 4 Dec 2026 15:37:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	FJDKf8GFX3sKh3ESOtKhrt4Xt/NvDfvFHNZtyElh1to=; b=ZvmgvlhDjfLwrtGt
+	0QRHhoZ2hJGWiHAWnpN1jKfJ/EeN1i9f28nWIcLSDpaDkjdAyMhZJmsI7iGC2iPd
+	yaY4XGCwjWIcTOk8n8sk6F2XGj3OMkDWPoWHCnhX7tOxmT/NDLKA79cjurHZqar7
+	e1TNEeQ4yeeADcRuAqPOg2mRBOnHYCre2kxpZFG7ecBm5+nctF14YLrT3qxikVTt
+	vMfA7HygRmNLMkyEIY/RkyJ02WnbLQ0QGxU/em9LN1B/LQ39EmRhzTbFsMrkicBo
+	z/iTUgcYUIsKmvnqpr6B0nk2k560+EwA/YAInZVUvfGWXVjMjyyPMcHJX4J1Xyna
+	fcm/LQ==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7uhur6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 15:37:56 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cd652c0385bso676164a12.2
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 07:37:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796398676; x=1797003476; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FJDKf8GFX3sKh3ESOtKhrt4Xt/NvDfvFHNZtyElh1to=;
+        b=Lk1TammJ3P/SvVxsXLwZ6VmLm3QKAm0T4CUeYrYnDV9SpE2Uf6JBdZNDb1WTWKM+iQ
+         APpaEzQGES+X6tJK/t0a8kFonkeOXHH7icWJ/0T6hQ01NVW6DpTCRVtjsuyTiDzavFj+
+         lhC/aUaXlp1cpIk4YkChzkW+RCKyPXI9zSYTJ7Vl5KuDUsVhyPv8f9uCDVDRwIqTdhcO
+         OvoRp4vvSst3dRtmjU85KjusgF/kjIkMGyWKf2lYgELAzrVLGqb+0RNIf83If3UakBL+
+         43l4hFOiOJYwf3mAuLKDYyli6yEU/IMSoBHtdW8A4dOxDWT8ayE/515CgVgMZCbkgJP9
+         ktbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796398676; x=1797003476;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FJDKf8GFX3sKh3ESOtKhrt4Xt/NvDfvFHNZtyElh1to=;
+        b=YTXgc+dgfz/QaosnEjdJ41M0y4Dxbv9d5QFurDJGzWj20eKHm4ScQvYczHud8Oxra3
+         9WLT7LRQs5JRtf1TngtNDs7763hlm+KiqdeqJseyy5SewyLOm5b+ZZLhwcZtPcsO9Mvf
+         GLGJ7ilW3Cu2L9Ry7qLcBuJMLFEV/aqfONbTzIBfJb4+piIgE8Cz5IKsfn8pKb1WskOm
+         Ryj7jOMRfXVDgFDIIjxykgqDp42B9S4aT+TeOYiA5FNx4+VEZCfyvzpOKIbdgO+CDFu5
+         gRrxAKMrZDnHt6yiWLMrj4gWso7PJDKHmM/ZsjjaEt8lsqN7Ed/7JXpv54XOnp/JYxp2
+         iZaQ==
+X-Forwarded-Encrypted: i=1; AL+hErFhqK5/Fzd0Dt1JJ1EVBgISCRAFFOozxJCxGLuF1BcLPGL5Z+YWW4qlpIfXdl1d4PeoE0schJhYMT5l@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLAjxCirTxf/foivc4NkJR7/Ns1tDdoEn/F6ULPs6ABSa66SIH
+	J0nKUBBNOPiRy6A0BYDzWlqA0aNq2J8m1Q3i/BkseUguXKPnjDHBtPOLuWE9f8cypdzwwrrlcV2
+	J4l0A9oPFKbDxJvqVEkBIMhPtUou40kBGGjFdJhroNHqtQVP/aYWVhWsb3NF6Z2TZspdWaOjE
+X-Gm-Gg: AZFdTZcHFmSzfePVQSdJJdEEv+pzchgMwspviYT7yVkFs0h+ipIk3qizJtRnvphq4dA
+	wsEGB8YGyFjvp73G/KwVJwScCoZQy6p5Np2mnBI+J/RePvkaRWUKv6WNCPGqb3hl3R5LGswce7+
+	33FG3AuDzQ+zsL9knLh0gMf96s2oz7vN0fQKglezUal5eNu+R37qkweMcRSV8EJ1cozWdFiys79
+	reJ4eTylV2Am4sCXRcdSHuZuSvhHFnSj2OSKCYFEOT5TTABLGZBd5OnAKrsXTtfseB9dI+RxueA
+	1IWk3d2hYdCqaepKD4hxKPfDOCZjs7ztSe7cuywtGSOtxD30dueLlqS11+xHhG9GrKD3Ri7ZYcY
+	0faIwpeq/zXw5lVX3M7NeidCSlWyBLCYljyFR6zc9UzSDWKgDV9zYLvJmvB7+gIFtnIkUWNoWXe
+	tH3g==
+X-Received: by 2002:a17:903:2305:b0:2ef:d79b:680f with SMTP id d9443c01a7336-2f1ba139e0amr23034835ad.15.1796398675655;
+        Fri, 04 Dec 2026 07:37:55 -0800 (PST)
+X-Received: by 2002:a17:903:2305:b0:2ef:d79b:680f with SMTP id d9443c01a7336-2f1ba139e0amr23034625ad.15.1796398675142;
+        Fri, 04 Dec 2026 07:37:55 -0800 (PST)
+Received: from [192.168.1.7] ([106.222.235.116])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79405d5sm14549005ad.47.2026.12.04.07.37.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 07:37:54 -0800 (PST)
+Message-ID: <717ef00c-e572-4d35-8139-d3688c69d323@oss.qualcomm.com>
+Date: Fri, 4 Dec 2026 21:07:50 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,214 +115,147 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] arm64: dts: qcom: shikra: Raise CPU critical trips
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261025-shikra_crit_trip-v2-1-79e429cb9350@oss.qualcomm.com>
+Content-Language: en-US
+From: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
+In-Reply-To: <20261025-shikra_crit_trip-v2-1-79e429cb9350@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: uTDpHlVFn_vE8p-dpGvyrW1ZMn5Oj1LA
+X-Authority-Analysis: v=2.4 cv=fo9J914f c=1 sm=1 tr=0 ts=6b12de54 cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=SYo2sVvyZeVuW0nyWEYhkA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=kiRkFaquz2CRADrz978A:9 a=QEXdDO2ut3YA:10
+ a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2MiBTYWx0ZWRfX4zwJ1H4+O9mS
+ KpL4YCYHmPfEAnxpazjXIsP/F481yguEkw4F3L+koADjWQ9BT9zdvs8trGnPPj4UkMGmRUv3eGK
+ XHKt5XC5EQYiQQE0aqaUC2pJikHwPLE8K2AajpyokXw+Q6riH85yLxxDtHbfIRbdAei2m3y6le4
+ q4Va/25kXN4Ywg6Ld9TLFA7J1Chb+8wmb6pu/RyL6fa56VgBJ9tpRCk6rAh5iZWK/6+5xosCfku
+ 0m6mMTcujthrt7jES5dseTp8EHzNpswGpoOB187iEzR6CPAU7qCZF9u252IrH/Cxg1BrEuWJVfo
+ 2JbCgnfmC6Lwku5nkQ8trzNJmxiRJwLrr6k9N2XQ3XytjR0HBpWD8j5HKN45y1eRl/7QoKwwsN/
+ mUFCbBZ4gFsori39ZY3Y9bIJ/he9WEqM+03Yz1ipb03PVzaVIVMd+A+XsmT3muJCe0RA6cl36Bn
+ 7jpgtksVPqcdkAJH9Kw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2MiBTYWx0ZWRfX9gABQqDc4drs
+ +LK6KDvCYKVJ111hsSiT63qfUf22IaQzKw4DikfsFg5iajlx8QBENyygTaTbktM1AN8/KbbJIdX
+ DPYB55/3lVbSI9ZVxfBkv5RqW23KuG8=
+X-Proofpoint-GUID: uTDpHlVFn_vE8p-dpGvyrW1ZMn5Oj1LA
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 phishscore=0 malwarescore=0 bulkscore=0 clxscore=1015
+ suspectscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040062
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] ARM: bcm: build failure when CONFIG_ARCH_BCMBCA_CORTEXA7=3Dy
-  and CONFIG_SMP=3Dn
-- [Medium] ARM: bcm: bca_boot_secondary() leaves bca_cpu_release armed
-  on timeout
-- [Medium] ARM: bcm: bca_boot_secondary() misses completion after final
-  udelay()
-- [Medium] ARM: bcm: bca_smp_prepare_cpus() leaves CPUs present on
-  ioremap fail
-- [Medium] ARM: bcm: bca_secondary_startup() holding pen spins uncached
-  without wfe/sev
-- [Medium] ARM: bcm: hardcoded MMIO boot address in
-  bca_smp_prepare_cpus()
-- [Low] ARM: bcm: bca_secondary_startup() holding pen spins without wfe
---
 
-commit 6b1b8619c251291715fdb7b77a729a116d971e38
-Author: Wadim Mueller <wafgo01@gmail.com>
+On 10/25/2026 1:33 PM, Gaurav Kohli wrote:
+> Shikra firmware starts CPU thermal mitigation at 115 C and also
+> handles the 117 C threshold, while hardware shutdown is at 120 C. A
+> Linux critical trip at 115 C overlaps the beginning of firmware
+> mitigation and can shut the system down before firmware has had a
+> chance to complete its thermal sequence.
+> 
+> Raise the CPU and CPUSS critical trips to 118 C instead. This keeps a
+> Linux graceful shutdown path before the hardware cutoff while allowing
+> the firmware mitigation range to run first. Leave the hot trips,
+> non-CPU critical trips and GPUSS passive cooling map unchanged.
+> 
+> Signed-off-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
+> ---
+> Changes in v2:
+> - Move critical support at 118. (Abel)
+> - Link to v1: https://lore.kernel.org/r/20260924-shikra_crit_trip-v1-1-730c48fa998e@oss.qualcomm.com
+> ---
+>   arch/arm64/boot/dts/qcom/shikra.dtsi | 14 +++++++-------
+>   1 file changed, 7 insertions(+), 7 deletions(-)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/shikra.dtsi b/arch/arm64/boot/dts/qcom/shikra.dtsi
+> index c1f06f692f66..c4e1b78e2673 100644
+> --- a/arch/arm64/boot/dts/qcom/shikra.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/shikra.dtsi
+> @@ -3756,7 +3756,7 @@ trip-point0 {
+>   				};
+>   
+>   				cpu00-critical {
+> -					temperature = <115000>;
+> +					temperature = <118000>;
+>   					hysteresis = <0>;
+>   					type = "critical";
+>   				};
+> @@ -3774,7 +3774,7 @@ trip-point0 {
+>   				};
+>   
+>   				cpu01-critical {
+> -					temperature = <115000>;
+> +					temperature = <118000>;
+>   					hysteresis = <0>;
+>   					type = "critical";
+>   				};
+> @@ -3792,7 +3792,7 @@ trip-point0 {
+>   				};
+>   
+>   				cpu10-critical {
+> -					temperature = <115000>;
+> +					temperature = <118000>;
+>   					hysteresis = <0>;
+>   					type = "critical";
+>   				};
+> @@ -3810,7 +3810,7 @@ trip-point0 {
+>   				};
+>   
+>   				cpu11-critical {
+> -					temperature = <115000>;
+> +					temperature = <118000>;
+>   					hysteresis = <0>;
+>   					type = "critical";
+>   				};
+> @@ -3828,7 +3828,7 @@ trip-point0 {
+>   				};
+>   
+>   				cpuss0-critical {
+> -					temperature = <115000>;
+> +					temperature = <118000>;
+>   					hysteresis = <0>;
+>   					type = "critical";
+>   				};
+> @@ -3968,7 +3968,7 @@ trip-point0 {
+>   				};
+>   
+>   				cpu02-critical {
+> -					temperature = <115000>;
+> +					temperature = <118000>;
+>   					hysteresis = <0>;
+>   					type = "critical";
+>   				};
+> @@ -3986,7 +3986,7 @@ trip-point0 {
+>   				};
+>   
+>   				cpuss1-critical {
+> -					temperature = <115000>;
+> +					temperature = <118000>;
+>   					hysteresis = <0>;
+>   					type = "critical";
+>   				};
+> 
+> ---
+> base-commit: 3d7783543c2646af69ad65825e810060494bea21
+> change-id: 20260924-shikra_crit_trip-7a11bbb66b71
+> 
 
-ARM: bcm: Add brcm,bca-smp enable-method
+Gentle reminder for this change.
 
-This commit adds SMP bring-up support for BCMBCA Cortex-A7 SoCs booted
-by CFE without PSCI, using a holding pen in assembly and a hardcoded
-GPIO GeneralPurpose register for the secondary entry address.
+> Best regards,
 
-> diff --git a/arch/arm/mach-bcm/Makefile b/arch/arm/mach-bcm/Makefile
-> index 6baedf4c63041..d13011a8d5f19 100644
-> --- a/arch/arm/mach-bcm/Makefile
-> +++ b/arch/arm/mach-bcm/Makefile
-> @@ -60,4 +60,5 @@ endif
->  ifeq ($(CONFIG_ARCH_BCMBCA),y)
->  obj-$(CONFIG_DEBUG_BCMBCA)	+=3D board_bcmbca.o
->  obj-$(CONFIG_SMP)		+=3D bcm63xx_smp.o bcm63xx_pmb.o
-> +obj-$(CONFIG_ARCH_BCMBCA_CORTEXA7)	+=3D platsmp-bcmbca.o headsmp-bcmbca.o
->  endif
-
-[Severity: Medium]
-Does this break uniprocessor builds when CONFIG_ARCH_BCMBCA_CORTEXA7 is
-enabled and CONFIG_SMP is disabled?
-
-Neither ARCH_BCMBCA nor ARCH_BCMBCA_CORTEXA7 selects or depends on SMP.
-With CONFIG_SMP=3Dn, include/linux/smp.h does not include asm/smp.h, so
-platsmp-bcmbca.c fails to compile, and secondary_startup in
-arch/arm/kernel/head.S is not built, leaving an undefined reference from
-headsmp-bcmbca.S.  These objects should also be gated on CONFIG_SMP.
-
-> diff --git a/arch/arm/mach-bcm/headsmp-bcmbca.S b/arch/arm/mach-bcm/heads=
-mp-bcmbca.S
-> new file mode 100644
-> index 0000000000000..9e7d462e857b1
-> --- /dev/null
-> +++ b/arch/arm/mach-bcm/headsmp-bcmbca.S
-
-[ ... ]
-
-> +pen:	ldr	r7, [r6]
-> +	cmp	r7, r0
-> +	bne	pen
-
-[Severity: Medium]
-Can unbooted secondary cores spin forever in this uncached loop and
-saturate the memory bus?
-
-When booting a 4-core BCM6755 with maxcpus=3D2 or nr_cpus=3D2, bringing up
-CPU 1 wakes all secondary cores into bca_secondary_startup() with MMU and
-caches off.  CPUs 2 and 3 are never released and issue continuous uncached
-DRAM loads for the entire uptime, wasting power and bus bandwidth.
-
-Adding .arch armv7-a and wfe here, paired with sev() after sync_cache_w()
-in bca_write_cpu_release(), would avoid the busy spin.
-
-> diff --git a/arch/arm/mach-bcm/platsmp-bcmbca.c b/arch/arm/mach-bcm/plats=
-mp-bcmbca.c
-> new file mode 100644
-> index 0000000000000..e888a2a370678
-> --- /dev/null
-> +++ b/arch/arm/mach-bcm/platsmp-bcmbca.c
-
-[ ... ]
-
-> +#define BCA_SMP_BOOT_ADDR	0xff800568	/* GPIO->GeneralPurpose */
-
-[Severity: Medium]
-Should the secondary boot address come from Device Tree instead of being
-hardcoded to 0xff800568 under the generic brcm,bca-smp enable-method?
-
-Other BCMBCA SoCs such as bcm63138 place their peripheral and GPIO block
-at different physical addresses, so hardcoding 0xff800568 would write the
-startup vector to the wrong address on non-matching SoCs.  Merging DTS
-files without a DT-provided address also locks in an incomplete ABI.
-
-The standard cpu-release-addr property in bindings/arm/cpus.yaml (or a DT
-register node, as used by the other arch/arm/mach-bcm/ SMP drivers) could
-supply this address instead.
-
-[ ... ]
-
-> +/* pen runs with caches off */
-> +static void bca_write_cpu_release(int val)
-> +{
-> +	WRITE_ONCE(bca_cpu_release, val);
-> +	smp_wmb();	/* before cache clean */
-> +	sync_cache_w(&bca_cpu_release);
-> +}
-
-[Severity: Low]
-Should bca_write_cpu_release() emit dsb_sev() to pair with a wfe-based
-holding pen?
-
-Unlike arch/arm/mach-versatile/headsmp.S, which had to support ARMv6
-without wfe/sev, CONFIG_ARCH_BCMBCA_CORTEXA7 targets ARMv7 Cortex-A7 where
-wfe and dsb_sev() are always available.  Using them avoids active power
-draw and bus traffic from waiting secondary cores.
-
-[ ... ]
-
-> +static int bca_boot_secondary(unsigned int cpu, struct task_struct *idle)
-> +{
-> +	unsigned long timeout;
-> +	int released;
-> +
-> +	raw_spin_lock(&bca_lock);
-> +
-> +	bca_write_cpu_release(cpu_logical_map(cpu));
-> +	arch_send_wakeup_ipi_mask(cpumask_of(cpu));
-> +
-> +	timeout =3D jiffies + HZ;
-> +	do {
-> +		smp_rmb();	/* pairs with bca_write_cpu_release() */
-> +		released =3D READ_ONCE(bca_cpu_release) =3D=3D -1;
-> +		if (released)
-> +			break;
-> +		udelay(10);
-> +	} while (time_before(jiffies, timeout));
-
-[Severity: Medium]
-Can bca_boot_secondary() return -ETIMEDOUT after the secondary CPU has
-already cleared bca_cpu_release during the final udelay(10)?
-
-CPU0                                  CPU1
-bca_boot_secondary()
-  raw_spin_lock(&bca_lock)
-  ...
-  released =3D (bca_cpu_release =3D=3D -1)  /* false */
-  udelay(10)
-                                      bca_secondary_init()
-                                        bca_write_cpu_release(-1)
-                                        raw_spin_lock(&bca_lock)  /* waits =
-*/
-  /* timeout expires, exits loop */
-  raw_spin_unlock(&bca_lock)
-  return -ETIMEDOUT
-                                        raw_spin_unlock(&bca_lock)
-                                      secondary_start_kernel()
-                                        complete(&cpu_running)  <-- no wait=
-er
-
-Because __cpu_up() skips wait_for_completion_timeout(&cpu_running, ...) on
-error, the static cpu_running completion stays signaled and causes the
-next CPU bring-up to return prematurely and zero secondary_data while that
-CPU is still booting.
-
-Re-checking bca_cpu_release with smp_rmb() after the loop while bca_lock
-is still held avoids this race.
-
-> +
-> +	raw_spin_unlock(&bca_lock);
-> +
-> +	return released ? 0 : -ETIMEDOUT;
-> +}
-
-[Severity: Medium]
-Does the timeout path leave bca_cpu_release armed with the timed-out CPU's
-MPIDR?
-
-On error, __cpu_up() immediately zeroes secondary_data.  If the timed-out
-core reaches bca_secondary_startup() later, it matches the stale value in
-bca_cpu_release and branches to secondary_startup with NULL stack and
-page-table pointers.
-
-Calling bca_write_cpu_release(-1) before unlocking bca_lock when !released
-disarms the holding pen.
-
-> +
-> +static void __init bca_smp_prepare_cpus(unsigned int max_cpus)
-> +{
-> +	void __iomem *reg =3D ioremap(BCA_SMP_BOOT_ADDR, 4);
-> +
-> +	if (WARN_ON(!reg))
-> +		return;
-> +	writel(__pa_symbol(bca_secondary_startup), reg);
-> +	iounmap(reg);
-> +}
-
-[Severity: Medium]
-If ioremap() fails here, won't bca_boot_secondary() still send wakeup IPIs
-to secondary CPUs even though BCA_SMP_BOOT_ADDR was never programmed?
-
-smp_prepare_cpus() marks all possible CPUs present before calling
-smp_ops.smp_prepare_cpus().  Returning early leaves secondary CPUs in
-cpu_present_mask, so they get woken to jump to whatever stale value is in
-0xff800568 while boot stalls for HZ per core.
-
-Calling init_cpu_present(cpumask_of(0)) on failure (like
-bcm_smp_prepare_cpus() in arch/arm/mach-bcm/platsmp.c) avoids waking them.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204151052.3938=
-00-1-wafgo01@gmail.com?part=3D2
