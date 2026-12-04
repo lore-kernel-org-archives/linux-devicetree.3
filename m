@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401131;
-	b=Ox4V5dv/vpk2WxjwkQOD0hXO7GUSBtjMV04gtS0sisFlCHd0s90/OoqXbrhtYXyOP87V
-	 InYyezDDVlC3CUr1qA43rsshbo94gXV1NIAAz75BtUHBJUCiHvP2+AEvrOybsQ0xphZdh
-	 ClqJuyU0uF81QN7rVbb/xwNhCfolj7++M+rwRLIVT3lpYitu9Df1xxtsP3FQ2Fl6Uh7dz
-	 x6MlBRD/3HuX2NcjsOkYClf6Z7PB1c7aw63baHQhMIuA1f8vBEdqm/C6ln99xZr6hYW7A
-	 2+PDXj4hX2f0kJFATBKftsQUWirRfUT1qYTvZFUxx3KoTmkspTVysfiy6LZ/3qKTImg==
+	t=1796401211;
+	b=ZL5t8vU30R+DLHPbgkMoFxbdP2e1Qm4rrRNWsRrm8ri4G9jIoNYHFKelKXe0Yajt03ck
+	 rFWzxCReyJCLJdPZSVtlZxKREA8ZSB9ppQ5n7aeH7A8ELPpXBraC6fyQlnC3/kgn/fOcZ
+	 ZPz6ZEOYw1w09w3cFb2fzaQawasAOspOMJ2V8wIIBDIEvDwDk3DwD3rBPAiAPnG90P/ZT
+	 ojeNN6GWpbQAZlCakooWFVtB/ykUaSzN+IKP+ojjj4TEZ1XSh8CDcFY9fRyxbLGdhIbMU
+	 mnLQSJeBS4uGIcWDzhJGL34W3rEqG8P8PBOUvtzJ377xeFo0EDM2VDApySCE8OIe/PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401211;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=7rpDTKSvVQJ88ihQkXyHO1N4XsHrP7Hi5fsETjkPgrQ=;
-	b=4FuBKRfbp0Jf17DWsvJFef8FJ3QYKpIjiSU8+qs0p/tQ7E6njhAOEUfIPZblW16CxDV+
-	 Am02/BnFD0PgEM5RVBE4o0qz62BfKNibJVALInbP1Eiy94y9WGOn/8I9pzbGgxJgDT3eo
-	 NI4i7HPbe/UMOoG3Z3K6/FVc3uUxityhf+vd0MtfVBtIHjmu+Sxet7rUHWFbtRE9y5GvA
-	 ZTJ7LVe+lDsh8ICtzkQI2xx8EgKZYtidmr7szZoLObcjf4EG11t7kyadFcK2RP/EP8MaV
-	 gUmYy92Nw9GTO4okxly/RMyeg38zbj5958t0c2267qNko6aP3wlzbrh6q7H0lcl2wlw==
+	bh=xQwxhEbNdvMS4W/9esKnI6OsknIij4tueM+3zAhUo8M=;
+	b=SdNGuTV5X7u2w3kAcs5OmqqlPKHjRnBUrzI0f1tIFGsIEHGmwzpqsCMiqIfDCtB2bApv
+	 uB4Fs8E4aaGqqwQgODPacIooGUiAPKQ+yENdjCH0w9+Gi/j7OxJNjXjGiI8nq24AAl9JC
+	 FOOXDKYGF2q+DmiSi1s2y99QBvSjFLinM2fyNXM9dzrkQh4O2VVFvL/NAlFLJJiolohuC
+	 8lpqij8GTGQazS36xZbWN8weCfmFfPUrod+M8+fNZvOrRz+rmXwNc6WBXdfNiFGXK3SyF
+	 j1R3X6ut62708FVBBf/udrRrAGPAMqYeSzR0Hx2uxjrKf65QSikhSPs4mMT3BWTKLKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PEOBOnqa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xxkp8t10;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F06F606A338
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 16:18:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED78606A322;
+	Fri,  4 Dec 2026 16:20:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PEOBOnqa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937F71F00933;
-	Fri,  4 Dec 2026 16:18:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xxkp8t10
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0C561F000C2;
+	Fri,  4 Dec 2026 16:20:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796401130;
-	bh=7rpDTKSvVQJ88ihQkXyHO1N4XsHrP7Hi5fsETjkPgrQ=;
+	s=k20260515; t=1796401210;
+	bh=xQwxhEbNdvMS4W/9esKnI6OsknIij4tueM+3zAhUo8M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PEOBOnqaIDXg5ycS1PdpMCqgAdmSvk5AmL7NwcRrAeM73W6VOfQkwPuv53Fwjpz4X
-	 9AHxnYP9NbLgweaXEjegpZ3zULl/aSJpF6XZObJSv58JZZf9al6yZyFBlIB7JUvOx7
-	 b/yEFkKyk1ky8qbwjmXaMOvCWN5NET+k+GBfWWw4neAC5jyFv21Q6heSW7j5JW58g+
-	 dyoYlAk2u8yS9BE2J5psbi05mb/rHZZDZmtpvvI/sspKV6lINDaPXc1Io62m2vU2+C
-	 iN9dVWpl97yFSe6qtn18xHv7Oh8tuE3cm9a0p3mQUE2CSwR1j+IOByjJNCsXvsXOip
-	 8MxaNZnWajfsw==
-Message-ID: <sashiko-outbox-250175@kernel.org>
+	b=Xxkp8t107CM0PBq8AwXSdft1344+Hm9eYnvt9Sp1zcD0kSATSa+wZ3XIQvDcoX7P2
+	 9AsYtcZZdbbGhO7QZ56OPF8D/oB4wonj61YMLVaMmBs2Kq0kDGjuwKFVs3vy1vqMnu
+	 bRD8kEs6lufxZeLFelK6ngvQqrdfML79EFxL7z8yXgnzzt3HgfgTcYkS/25Lm3DKqA
+	 x90oeHcCYlGB4C2f4DPmsTJ3NSD86g1ixU87o/klAL7cYqce0BktcSdIH1JIDliAJN
+	 rwm3lAlxY04fMDcga2/KltqYcnRrmI+yx1ok4SN/u9GZIuA5T6vG7SXyLEk+zHc3jB
+	 ueIIEtqumnnUA==
+Message-ID: <sashiko-outbox-250176@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 18/20] ARM: dts: ux500: Move the pin controller out
- of the simple bus
+Subject: Re: [PATCH v3 05/19] ASoC: dt-bindings: qcom,lpass-*-macro:
+ document less clock when ADSP is not used
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Linus Walleij" <linusw@kernel.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-ux500-dts-after-powerdomains-v2-18-989e676de581@kernel.org>
-References: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
- <20261204-ux500-dts-after-powerdomains-v2-18-989e676de581@kernel.org>
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-topic-sm8650-el2-v3-5-8384ef0ac751@linaro.org>
+References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
+ <20261204-topic-sm8650-el2-v3-5-8384ef0ac751@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 16:18:50 +0000
+Date: Fri, 04 Dec 2026 16:20:10 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,44 +63,52 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ARM: dts: ux500: Fixes trailer points to wrong commit
-  ee04139d916a
+- [Low] dt-bindings: sound: qcom,lpass-tx-macro relaxes clocks minItems
+  for sc7280
 --
 
-commit d02d321e2f04b6dff0d5dcb21c8f4a1a6415a6d4
-Author: Linus Walleij <linusw@kernel.org>
+commit 2e72798caf68b7d7f2a4800094a973b24d43f1bb
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-> ARM: dts: ux500: Move the pin controller out of the simple bus
->
-> The pin controller has no MMIO resource of its own: it references the
-> GPIO banks and PRCMU. Move it to the root and move the board extensions
-> with it, since simple-bus children must have an address. Label-based
-> references continue to refer to the same pin configurations.
->
-> Place the root pin controller after the SoC bus so the GPIO bank
-> platform devices exist when its driver probes. Found with CHECK_DTBS=3D1.
->
-> Fixes: ee04139d916a ("pinctrl/ARM: move GPIO and pinctrl deps to device t=
-ree")
-> Signed-off-by: Linus Walleij <linusw@kernel.org>
+ASoC: dt-bindings: qcom,lpass-*-macro: document less clock when ADSP is not=
+ used
+
+This commit updates the Qualcomm LPASS RX, TX, VA, and WSA macro DT
+bindings to allow fewer clocks when ADSP is bypassed, and adds optional
+power-domains to the WSA macro binding.
+
+> diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.=
+yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
+> index 6f5648a973cd7..093343f96f67d 100644
+> --- a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
+> +++ b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
+> @@ -42,11 +42,11 @@ properties:
+>      const: 0
+> =20
+>    clocks:
+> -    minItems: 3
+> +    minItems: 2
+>      maxItems: 5
+> =20
+>    clock-names:
+> -    minItems: 3
+> +    minItems: 2
+>      maxItems: 5
+> =20
+>    clock-output-names:
 
 [Severity: Low]
-Does the Fixes: tag point to the right commit?
+Does lowering the top-level clocks minItems to 2 unintentionally relax the
+clocks constraint for qcom,sc7280-lpass-tx-macro?
 
-Commit ee04139d916a ("pinctrl/ARM: move GPIO and pinctrl deps to device
-tree") only added the pinctrl label and nomadik-gpio-chips property to an
-already existing pinctrl node under soc.
+Unlike the other compatible branches in allOf, qcom,sc7280-lpass-tx-macro
+omits its own clocks sub-schema and inherits the top-level minItems.
+Because SC7280 requires mclk, npl, and fsgen in tx_macro_probe(), a
+2-clock node would now pass the clocks check and fail at probe.
 
-The addressless node was originally placed under soc in 5910de9e2de4
-("ARM: ux500: Enable probing of pinctrl through Device Tree"), and
-02234ee9e4d7 ("ARM: dts: ux500: Add "simple-bus" compatible to soc node")
-added the simple-bus compatible that requires children to have an address.
-
-Should this instead cite:
-
-  Fixes: 02234ee9e4d7 ("ARM: dts: ux500: Add "simple-bus" compatible to soc=
- node")
+Adding clocks with minItems: 3 and maxItems: 5 to the
+qcom,sc7280-lpass-tx-macro branch would preserve the existing constraint.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-ux500-dts-=
-after-powerdomains-v2-0-989e676de581@kernel.org?part=3D18
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-topic-sm86=
+50-el2-v3-0-8384ef0ac751@linaro.org?part=3D5
