@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.38
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796384934;
-	b=CVXj2917qx0auU90JZ/oi0pNkKysDLVGnpJNpB0mY28GWQe2Gzup55rKl4wi/7tU03nY
-	 3h1LZahgqLrUj58NGQq+pzjldd1tKB1EsokzacGM6gVKFamL/XL6HzoDr0PHb5/CRdmY1
-	 cZB2LUmHsE/zVlbjQVM5FJ6AOvho0cS7uv41beSKQnlLBVwLyU+33JIfb6aP8RHxv/sLk
-	 XTF/Lcl1pe0W4kRZRxJt9xjy+uCX3Zq2apmWsexUwS87LzkH7vKOPO4fxoy/0a8DUtaEu
-	 n/1BlrecMUS1zkBuNXOBjIj24X7o5C5SrB0mRdfGpF0VyLdIddX+WstYx9uTztoCOPA==
+	t=1796384971;
+	b=ZxT+CDenHzskl284dK7Klz+IVOUEDsalqjkcsBz/1dR2cNZ1Q6PcrfCyEKXUa+ayi75O
+	 zxvdU/k9kE3SLRrhkypFxSCOZWSLDkpF+HxMeLvHlWfMsfw60SCZtb/ygZ9yI4914lBDZ
+	 LdGigV0rZgAIbxnz8wOgiVNDyk8BOJNWr79mAseVf9HBHckAS4DMPhOvWUutMK+PgoKZn
+	 WABbbf3deo723PiUQoaUmU6ISA1sOUk6ys4L8Vhc6jTJ57j+l0pjRB03gbkALqjW0LoBU
+	 7EAvtjjhnL9ctLpuCuPVx8RemPxTmLDK1Iboy5QfjQFQOOBoAz6jIsKGzSdiNIZ47GA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384934;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:CC:In-Reply-To:References:
-	 Date:Message-ID:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/uXFojO+u5UbMhs3WIsN08PtVOig9jbKfzmPRMQqk0E=;
-	b=hQc1V/PShrxEo/NWOf803Nk1o//f76MiKoLgJA6xdVINeyTqNjqyScMWxQMtDDctNtk2
-	 QzK58Hu9Btryy0M3NlYoFvHwTp1rpCuHpY94gxAozaC0IbcQqMWiBn+NbNhKcXjAn0t7O
-	 bIfOeSlqRBoGhXGfiYReC1njAkW6YxdkaAiI0Z/rjTkL98OJv0KfHk+m2XgBc44a9JCDL
-	 egptKoaoAcQ4QO+s2tCVreDUvL5E5OqqYXNNkSrDZ9rguRr/hqttB+pts984AP+LtTQ11
-	 t7+bIrRN66tQivnGamjfQcsxABu3fjfKAiO5YbIK04jExsT0y0egjlo3YD/xVU6Dvcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384971;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=lEiPyz7/nzPDc72FoHe+qzMMwISbw8P+Qxk7bdQGMGo=;
+	b=jzBIE6c3MMU+3DhXUueAlALZi28isqSFAWA0oRrz6O16nWvvTeMj6LdClMf9+361nJOl
+	 ravNy9O0zsu3tZWHvV7EBz+IvJ7zCoVHLaHwz015DpeJVEcLCjNKN6wG+KCp6rKao22cv
+	 U8PU2gp7iTT73v8HGVSxmW79vA0hyOoXqzpk2461HH6JfykiKiRUJokJBTmVvWWfRmCua
+	 95sDRCIKM7JK6P9W5cfjfl/NB8ndVK2hBUWaE/ReQxuQdgDMHt1Q1Nqf/F0E2nNpe/cNf
+	 GHmWPSoWeuon3G0D2ENn0X9wwacWTH3X5lT3gccDWnVJQpuICwFrb1miNkn/8j37W2Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axis.com;
-	spf=pass smtp.mailfrom=axis.com;
-	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=W5WRcp+R;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.38
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013038.outbound.protection.outlook.com [52.101.72.38])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ud++Kq4A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0171E606A32C;
-	Fri,  4 Dec 2026 11:48:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0171E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6635606A330;
+	Fri,  4 Dec 2026 11:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=W5WRcp+R
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=srOLKD7OWi2tdCWmh+ZXBOpwtcQLrNyhsUJfxjF+n1r9TOqG7myyNffPc+PMbxGM1lfpGlWVJejy8dbbiChwxc3OcK77V41HwcQpwA4Tt+hdBkWqdBYndw5EhQs2LwOS4tuHxoVfvsLgJa6Jc7f4qWTTQ40nHHpNVKBgEVPkwkGJGwbbcrw8vlQAma5IaczlWW2N3sh4op/mB0QLgbWNekNIXTk6txtsUcSK1w1o/SiNKfFHaL5LTJv24fCgxxZVK5IawDp09SwTF+pv0ngu6ORKGwmtWs/pCOZUrgpDYrZA58GgSxwLHR3+kVXwKhsB1wvbi3S1BqF49D9O4nzqOg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/uXFojO+u5UbMhs3WIsN08PtVOig9jbKfzmPRMQqk0E=;
- b=rfMRyUWnJN8T47I+WCRA4Wb4sMQrrwkFe6yg5ga/8Ge4Ttyc33t73jZVcLvcIZcosMkL6jn+ZCGH2lmb4yKwm01hwKG1bZg8MbU1qtayBCwuCFQSbBoaNvkNwfXde65fce4OtSb5FULYCCPWX/SKmfBgJA7c4ZiSErNhEQcEo7QfopvY1Zb3jek0iTVDW9+93TbH4SLiWi4a6L1NmIsdk3bnE2VmdrNyK0YOSdo71TQjD6W9kzryIbdYtLprUgaNcMGXvOuTobfsMPgshbDqW15VH7ZOk4SUnreepx+L7U5ipv91PDYzoozu7Nap4D4498DglJy4Pc8yvI/QkTDkLw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=dabbelt.com smtp.mailfrom=axis.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=axis.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/uXFojO+u5UbMhs3WIsN08PtVOig9jbKfzmPRMQqk0E=;
- b=W5WRcp+RwhdIPHQ+iOZvIYyH4UPlfn/7w8swc4fEri7G5HLfsteDSAgeEF+M2PErw5Au6XKBnlH8T7MW8QVNTzJRqmRavuRcVX6QYtmTyP2gocV2qQQoIB9uqShm6etR9fK/0UEDQfoa4RrR8JheUpdUjtjisp5Ubd7NWQe/lWo=
-Received: from MI2PEPF0000169F.ITAP293.PROD.OUTLOOK.COM (2603:10a6:298:1::4f3)
- by PA4PR02MB10355.eurprd02.prod.outlook.com (2603:10a6:102:270::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
- 2026 11:48:36 +0000
-Received: from MI3PEPF0000847D.eurprd02.prod.outlook.com (2603:10a6:298:1::64)
- by MI2PEPF0000169F.outlook.office365.com (2603:10a6:298:1::4f3) with
- Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id
- 15.21.688.13 via Frontend Transport; Fri, 4 Dec 2026 11:48:35 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- MI3PEPF0000847D.mail.protection.outlook.com (10.167.240.164) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 11:48:35 +0000
-Received: from se-mail11w.axis.com (10.20.40.11) by se-mail11w.axis.com
- (10.20.40.11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Fri, 4 Dec
- 2026 12:48:35 +0100
-Received: from se-intmail02x.se.axis.com (10.4.0.28) by se-mail11w.axis.com
- (10.20.40.11) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Fri, 4 Dec 2026 12:48:35 +0100
-Received: from pc66231-2602.sto.se.axis.com (pc66231-2602.sto.se.axis.com [10.133.4.42])
-	by se-intmail02x.se.axis.com (Postfix) with ESMTP id 31198CB5;
-	Fri,  4 Dec 2026 12:48:35 +0100 (CET)
-Received: by pc66231-2602.sto.se.axis.com (Postfix, from userid 21940)
-	id 20309305D587; Fri,  4 Dec 2026 12:48:35 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ud++Kq4A
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796384971;
+	b=dTnRB/vjrQWhNjpd1VjG38vfVmarOQm/S3D9cCqQF8Yu2Pmvy1c9hc/tmU4/wD36tlfQ
+	 LXDaLlmCF+WxomBeicdAZq/SyDgG7B8+78T71MVds+plD2Me9Xy19Z+Bqi7Fqr5yTYY3r
+	 dyaFMsGBw0LQlkYptDf1xn4Z/sKT6U0rDVMZG8yKk7MdrsBoAJcswFroQ7NxFq/QJ1qEV
+	 KuAvz93emBa9jedo47K2PJJ5WejuJk9Yf4GdkTPWiEMH9rckIfRoeZkQvyrZcNWrpHa/z
+	 fXWoku25Yb/geQmup6nzXzBC4sCB0ZT8tv5a574Dpqf9f5qxPFWOQXLxiiNm9cD120w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796384971;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=lEiPyz7/nzPDc72FoHe+qzMMwISbw8P+Qxk7bdQGMGo=;
+	b=UeKe0hhAAIBZVQM/XFcZuzi+BmhxG6+0RGQ/fSWEL+/c0WzjKyg/SquKsApXe3y1Ocph
+	 /PlBPRrz8gLanZj605H10pfkgyRSBITucQmaxiYxATnuiEhnA48jJYF7jXV29/6mAA0uZ
+	 HeP5zCqvtETJ1EdGSp9vzKHULSIDjzsEKfA7K/kD/L/DB+uQNS03AP7Ni5gwE7P85DLNO
+	 ur/a3Nhs07pBNoHl6sdpT5FaKtRZRBkz3YCQis1VXLZV1/wJFrP8NeYiajDUNHh9mixpZ
+	 +aYkGpj175Q37LrJfu+aBvCYnR8GUeaU3UV+sSPOrlw38eEGNw8//bcdmrqRBdh9k3Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8976F1F00A0B;
+	Fri,  4 Dec 2026 11:49:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796384971;
+	bh=lEiPyz7/nzPDc72FoHe+qzMMwISbw8P+Qxk7bdQGMGo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Ud++Kq4Ab6scNMEp3JhZgRnzXPHy4xsxzhCG0eyucfyY9kj2F2znsHbX9xaw37Su0
+	 Ho9UNR/rrk5gshsm4tsZc35TYsAhja6tnY9cSz/PJmBq8hPGGRyFSI1BeO/W9JZi6M
+	 +RtgtCXmldMt4+Pva1tLOrWdtiUqtIPQSdWBfYa8OQoQ/bmvHbOu6n/HCkiIRBapDh
+	 h6jpasL+bRBBIII5zP/ArdpxkAOGsVCtRkEQXjxxoAmT8dXPNfYJP02nC4NrtL0E9+
+	 trsobiUUx/caVVXLDmS6dJZHfbodmeGGvRcEf0Hb9J10jdT8gkJmVPU8HQRt+JXe6D
+	 +P/5HBIYywJpA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DD1804DA9B;
+	Fri,  4 Dec 2026 11:49:10 +0000 (UTC)
+From: Ricardo Pardini via B4 Relay <devnull+ricardo.pardini.net@kernel.org>
+Subject: [PATCH v2 0/2] arm64: dts: rockchip: Add Seeed Studio reComputer
+ RK3576 Dev Kit
+Date: Fri, 04 Dec 2026 12:49:08 +0100
+Message-Id: <20261204-rk3576-recomputer-devkit-v2-0-d44d449c100e@pardini.net>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,71 +86,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 0/2] Enable bluetooth on BeagleV-Ahead
-From: Kanak Shilledar <kanak.shilledar@axis.com>
-To: Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz
-	<luiz.dentz@gmail.com>, Drew Fustini <fustini@kernel.org>, Guo Ren
-	<guoren@kernel.org>, Fu Wei <wefu@redhat.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-CC: Thomas Gerner <thomas.gerner@muenchen-mail.de>, Conor Dooley
-	<conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt
-	<palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti
-	<alex@ghiti.fr>, Kanak Shilledar <kanak@shilledar.org>,
-	<linux-bluetooth@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-riscv@lists.infradead.org>, <devicetree@vger.kernel.org>
-In-Reply-To: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
-References: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
-Date: Fri, 4 Dec 2026 12:48:31 +0100
-Message-ID: <179638491107.2002479.10656875846310974361.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=594;
- i=kanak.shilledar@axis.com; h=from:subject:message-id;
- bh=Vb9UMvqCr9KjbGpYRPTOVF5Ldoo+etF2xT9KZOp8Ggw=;
- b=owGbwMvMwCV2JPnG7+2HZqUznlZLYsgWWjFp9v47DD3TWjsnPO6777fwQOeNg73OK74fa3uUw
- +rExKDT11HKwiDGxSArpshyzmh79P7kf7pzpJ0uwcxhZQIZwsDFKQAT8VrKyLDtnmFaf+a33U9s
- /x9TOm3wac/nRR4LZLJOqwnG3LwwtcOX4X+NV/Jfp6s6Fy/ozrpvIsDc+NniReGFi3pie9v7LXf
- 6rmIAAA==
-X-Developer-Key: i=kanak.shilledar@axis.com; a=openpgp;
- fpr=CDB0F1C8EAD5B522C7B3A77928221FF065DB55F9
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PEPF0000847D:EE_|PA4PR02MB10355:EE_
-X-MS-Office365-Filtering-Correlation-Id: a08b5455-15bf-4e63-f947-08df51fc877f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|36860700016|23010399003|376014|1800799024|82310400026|261028144727099003|56012099006|261022105027099003|10067099003|261026140227099003|261022075727099003|22082099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	9Cq1Xpp/fDUtSVmEih8HJtQVJd54K5bSM58YoqL9OR3AAasoQfF0tbXBKPOHS2oTk4NcWzgT04u+FfN/mZgYubEb+8LCpbl1IRkKw1XKc0j369GTD+8Jk/Gn6yC1HXqZkbHzsZzKtUmDw+E224zXBzs7tztCs0yZ1ORtj0vgWPvq1UDnWzjZHKc0e7PSU3YeKbbD4TWpUSRk6XBF6LeYEgXZ7gIxm2RlFIT+q2ukDNrk4qK1bC5xM1cdWmkEN4IloDmc0/Bg8UAjhakj1R14bmpyK5BsYz90G6nTyAtggcCYiVb/bEwRMhmF4+VfxbJUEYF2HP/85Nm7BWNdrgYWrlIGHiz7hjlqnzAyiXZO5NfYZBk7kIQetL5cH4GJ06cziGvUDCLM7/C2KtzyOYnxCiGhNLeGeoOJPKmpe5PRk1L0gpp/hPa2+UEhcKNVqhyyOdGPPljXcOtcA6Ca1jasFnkpfHjjjYn0LM3w33gQWMEMK8sk9SgLBJDM4DTpo3Fwn4SQKo+eFWlK38Z+nhfcwvyTgT+AsRpTUlprIlr+gInOqlEboCgX6u3hR1YlJ0okN6PLY+d26cTp9rbDkz5FaVVDhGnEMc2flOlije4GpRm/VIY+LKySFYe9pq7Blw0vx0cfl2rHHhmD8tL6HV7ljxSERKVceOHTFJHp8q8eV6XP9hwvV4CZyLraAPRrvl/zLfunAzaJwa+1XLAx88x3vA==
-X-Forefront-Antispam-Report:
-	CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(36860700016)(23010399003)(376014)(1800799024)(82310400026)(261028144727099003)(56012099006)(261022105027099003)(10067099003)(261026140227099003)(261022075727099003)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	ijkkFDrbf7TWZVMnGSq71/R48jY1soNoFzNlSJHvVVUge4np7YDLZdYpCmJrc8VT0G94Xq0zrMVtdmLhfxqepfAZhYwf59kORiGmXPasYMfcj19c87DqPQprIOLBLItlK13KMM60xMk4PWAV+0DK/SI3MV9kuwawmX4eTjfYF3xyYDSwJYOK62L/C8i6ExG9nv4HOP0HVPyWFHB/4JysoHqLF38lQS2qHdwsQ6OL9e3SXheCRTOhLEws7KlzKccmEmj8GMMoR3VcWdHrJXDTr5uzeqjJztkh/07WWiLlkjwVYCkBlWQAB/1b2nD9lr0O472eJwZJtP/8oGyTQ4PMcIhcqz4q3KTLskdRjzVEYX/8hQ0JMDQgkooG2Rdf7rnX+fgq5/sM4l2/kdpqFk/s3ezJkwfMe6JeHAdYyf09WnvBU2cFTjF7Qc4WJjyRucw7
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 11:48:35.6182
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a08b5455-15bf-4e63-f947-08df51fc877f
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF0000847D.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR02MB10355
+X-B4-Tracking: v=1; b=H4sIALSoEmsC/3WNyw6CMBBFf4V0bU1bpCgr/8OwgHYqI7GQaWk0h
+ H+Xx9rlSe49Z2YBCCGwKpsZQcKAg19BnTJmusY/gaNdmSmhtJQq59TnRak5gRne4xSBuIXUY+S
+ 60M4400pRSLbeRwKHn139qA8OU/sCEzfftugwxIG+ezvJbXdklJD/M0lywRtnr6692dJe7H1sy
+ KLHs4fI6mVZfsUXLWbUAAAA
+X-Change-ID: 20261123-rk3576-recomputer-devkit-656fcfcb1051
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Zhangqun Ming <north_sea@qq.com>, Ricardo Pardini <ricardo@pardini.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2611;
+ i=ricardo@pardini.net; h=from:subject:message-id;
+ bh=kq/ICAlmXSgOOyMAR8D2CWEExDtm1sSezAUmxv/Jup8=;
+ b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrEqi1ND7fhMCu06iLC1rdOsW9A1Nxt2FdArn/4
+ vQ4YU2wkPGJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCaxKotQAKCRA7Xj/jnsft
+ 6eS3B/9Bgh5W3SL/b07YojUuow8UrluXE7tLT6XGbYBzIxyCdInC4WLwgfu/4LiPhOFURcjU2ZV
+ QMEfh5jyOChN4lKf3Fpo5jCyg1Bxjcn5ichdlOYz0AnnxiJD+tLb7wb708+fkRzv8toDSTK+XhM
+ +RBi1Iop1FHCdrZ7q8e1VVTeQKUZa4InUj25X42foFrwT6WtV6ornIwHf6DE058PMlNMJXZHQc2
+ 6zUqR0itL7DyCznl0+uIg9+rVFDcuL3Z9pxyqToKsnxPNqUjzYQPpv11F8Xy6znYdSuSgEVTuri
+ 8r+TZmJU1njJLPU8ixUP6HN/W0LtNgh4W7MKWMR7a7wA4ag/
+X-Developer-Key: i=ricardo@pardini.net; a=openpgp;
+ fpr=AC18230CF6AFEACADC4888933B5E3FE39EC7EDE9
+X-Endpoint-Received: by B4 Relay for ricardo@pardini.net/default with
+ auth_id=588
+X-Original-From: Ricardo Pardini <ricardo@pardini.net>
+Reply-To: ricardo@pardini.net
 
-On Mon, 30 Nov 2026 16:20:49 +0100, Thomas Gerner <thomas.gerner@muenchen-mail.de> wrote:
-> Enable bluetooth on BeagleV-Ahead
-> 
-> The single board system BeagleV-Ahead uses a Ampak AP6203BM chip for wifi
-> and bluetooth. Wifi is already enabled for this board. The bluetooth
-> module of the chip connects by UART and PCM to the TH1520 SOC. The PCM
-> interface is currently not used because of missing I2S drivers for the
-> SOC and may be added with a later patch.
-> 
-> [...]
+The Seeed Studio reComputer RK3576 Dev Kit is a single board computer
+built around the Rockchip RK3576.
 
-Tested-by: Kanak Shilledar <kanak.shilledar@axis.com>
+The DT follows Seeed's public schematic [1].
 
--- 
-Kanak Shilledar <kanak.shilledar@axis.com>
+The USB-C CC controller is an Awinic AW35615, a FUSB302-compatible part,
+described as fcs,fusb302 (as in the vendor DT). The port is source only.
+The USB-C port uses the same graph as the RK3576 EVB1: usbdp_phy with
+mode-switch/orientation-switch, DP0 on VP1. DP alt mode was tested with
+an Apple USB-C to HDMI adapter in both orientations, including hot
+flips, with USB 3.0 on the adapter at the same time, and together with
+HDMI. That needs Sebastian's pending dwc3 glue [2], usbdp part3 [3] and
+dw-dp [4] series.
+
+scripts/dtc/dt-check-style --mode=strict reports only the usual Rockchip
+exceptions.
+
+Tested on the board: boot from NVMe through U-Boot in SPI NOR, both
+Gigabit Ethernet ports, HDMI with audio, USB 3.0 and USB 2.0 Type-A,
+USB 3.0 on the Type-C port in both orientations, DP alt mode as above,
+microSD, headphone audio with jack detection, RTC, EEPROM, keys, LEDs,
+GPU (Panfrost) and the 40-pin header I2C.
+
+The series is based on linux-next (next-20261130) for pd_gpu.
+
+Cleanups, ordering and naming were done with Claude's help, based on
+review feedback on recent series.
+
+[1] https://files.seeedstudio.com/wiki/reComputer_RK/Documents/recomputer_rk3576/RECOMPUTER%20RK3576_V1.0_SCH_2026.pdf
+[2] https://lore.kernel.org/all/20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com/
+[3] https://lore.kernel.org/all/20261119-b4-rockchip-usbdp-cleanup-part3-v18-0-fb325e336494@collabora.com/
+[4] https://lore.kernel.org/all/20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com/
+
+Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
+---
+Changes in v2:
+- sdmmc: add cd-gpios for card detect, so hot-plug works while the
+  controller is runtime suspended (Shawn Lin)
+- Link to v1: https://patch.msgid.link/20261201-rk3576-recomputer-devkit-v1-0-afd8fb9d7d4d@pardini.net
+
+---
+Ricardo Pardini (2):
+      dt-bindings: arm: rockchip: Add Seeed Studio reComputer RK3576 Dev Kit
+      arm64: dts: rockchip: Add Seeed Studio reComputer RK3576 Dev Kit
+
+ .../devicetree/bindings/arm/rockchip.yaml          |    5 +
+ arch/arm64/boot/dts/rockchip/Makefile              |    1 +
+ .../boot/dts/rockchip/rk3576-recomputer-devkit.dts | 1181 ++++++++++++++++++++
+ 3 files changed, 1187 insertions(+)
+---
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+change-id: 20261123-rk3576-recomputer-devkit-656fcfcb1051
+
+Best regards,
+--  
+Ricardo Pardini <ricardo@pardini.net>
+
+
