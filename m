@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373189;
-	b=Xfcss2GQxS/PgF+rwAhC6FRxnWcHAb3DNdY88XacpXhT5BnbLEAUxONF8py2TXIYjFU0
-	 gN5POrRJjU0WjPzwfx1UfJxuQayQ+UWcTQo/3iZGarkbdBNTpsoOHTYFDUVYfMDBw9soH
-	 v5qLdZqXYe+2Uxu/nLGl4WZDVo4l4Xq6N/fev53No+2kLPQpb4z1SUhlT8F3Cob1KprfQ
-	 lbmqkDKgPgsPbgZFDOH5EUT7M2q9mbkmtvJGCsqyAjAapS/cq5tU8xl1vMFGrB7E4cbV1
-	 sQrt1i90U4Um8FLrvLzw6BzlVskgoD7w785o/sOzmRZahPrNO2YfkfRcKDbuTDerfhA==
+	t=1796373319;
+	b=aOaRd8fLK8fGBZqR+0N9IjmNoBOar8vRA62VUZIrpK1zGvz0UlRjgyRk8CWZTH8zoWU+
+	 /aKmEfNNI3xcRrcisAniaRzkFzD2OpOUvWAjto5rBmUGp61yqnJ3KSEQbc152Awc9PzSZ
+	 8npf21EUnUyq0/UYy8C74Q8YEuUZ4A6s3/Z+raMKUcl1L2YTtqHsSf8h8S4zr/MYUiubx
+	 N7oB+dM2XGS8yum9+eRG5KnAiKQFSyj7KaST/U8WZmFHjZ6X2FjtwumS0q0vUnEy9W64n
+	 IU33qm0C1MoyhJl2x0AMqRcIw4+Dj19LLZ+/JSGEpva02n/t485T7IbcI4mZu8Bxzxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373319;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sqgAiHBfdxWyy6yligO0JfDeL3OEoRrO8qzw1ulbIt4=;
-	b=NNOLwiR/HZ2MVxXKhb677w/nwdnJKNMgTcyvOngA4aeWzDcUsYwzOXkOuJLk63P8fNNd
-	 a1DZZCHWnGDkIsxZ7gP8HEYLXQai/DyyglvHGjdjz55FfJ3OIC+xuOcQgmp2RohNMt9oH
-	 pM5rHGSt5zNJfAeYcPLUUGwJIFrNJpVNWhSnemDbpRTVcmzCpM9xzZQnMXs+m3K5vGJAT
-	 MHAwfU6MTpVzvuGJYBWf4Iuyffpvfq3neB5ZcsbY60tILU7HdTOQkPeU2V9gU4HUBkgdD
-	 9xVYLl7q6MCH37uLEk4C2lXUgjUyZc9cB4EEkvmgGboG+kX+YrjYxt22sYTY0UMJjgg==
+	bh=QmknwwZfmAQT3iUobeFuNc+GEGys1e/EGALQCRsEAOk=;
+	b=bYmoisPuV96RSxhwqTLDkFoP+uVutG9QI5za4Qcluz3QLestyoUyCAekGwA9e64NBVdK
+	 28ZWDJ/VTPrpp9jcvGVYguEqgSjBtecOA70vWFEHvQCekRnVrRHP64yEY+vSd+56mw4XC
+	 MENo3U/fguaNDffqeWMGStzXZnh8/eBlN9Z/GwMoz63S7uDWCivKXqCD/ld8SBKk0Lf3q
+	 yDBPMyq9yS08iIuSK9NVbfoxmEFFdsJR0BHN7/rhZou/gjJgzI7y9hG6rB+n4+uONMvFZ
+	 Rk93PJMmFGA8kfTjRrds5TDisgNF0uaftUVinmv90vl/dAMzTdnsKOVVmQ1/PeyxQpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtVn+0aI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYuQ75H9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F79606A32D
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 08:33:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5302D606A32D
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 08:35:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtVn+0aI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786051F000CE;
-	Fri,  4 Dec 2026 08:33:08 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYuQ75H9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26741F000C2;
+	Fri,  4 Dec 2026 08:35:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796373188;
-	bh=sqgAiHBfdxWyy6yligO0JfDeL3OEoRrO8qzw1ulbIt4=;
+	s=k20260515; t=1796373319;
+	bh=QmknwwZfmAQT3iUobeFuNc+GEGys1e/EGALQCRsEAOk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mtVn+0aIv9tmntrYYknjCVdRGTsDJgA4ambOj1K6SNpYOdv8Ui9T3DVl6xZ3jH2qr
-	 i/mljncufl1pKoqyu55GwMg01g3Ibgjmys3QJ91hXn6yUwjxZu1P/+NwU+dCT62Hqr
-	 Um4rv/HPcAMYS4vya3pjpn5nyBNurGwBN0Mtrf9/DniIweCX+R2lhHtisr8VNkkbUI
-	 UwGPM+0Z6ox6YCBOubkw2LQC3ODN4RoqWkxLv+JHaTORj31+JhMkOm41Sl2qNNgX3a
-	 cAB6XOxFU8sOEzJcHIHKUZ3WcYn8t3Q018t5ALe0w4KCoSpE0EOeznDXYTk3U50VO5
-	 PXZbq0c2BT+Rg==
-Message-ID: <sashiko-outbox-249399@kernel.org>
+	b=jYuQ75H94qxd1tLm9a0BpMujEr2vQCGOa2e3JzjKBdZl0hqx6G1kTDhhDLoyo/F0T
+	 wXC6Iord2CQ1x4JFbT4QRQmyurWD09PAD+lbLgjNhCrGzztzihmvP11deZTrBS49Nm
+	 09gIqakEy1rIS6CW4s3Ns/l9WBMrclPmzFBD4jhqUndngWXNabCxVYxYiOz8I0oZbf
+	 O3+QIh6Eaa6SMKUg4AV/BG7soVWMcrWxQNAbiiVk130Dcm7Zb8DkitUXHuidZrsZAV
+	 Qap8DDBwdSwDAneQWuT3VQhxd0+qUbk0JdSJa4cA9Jn0OAdKTFDrc01nACwEDnAEtW
+	 2dcCF4NNxsDJQ==
+Message-ID: <sashiko-outbox-249400@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] arm64: dts: qcom: sm7125-samsung: add fuel gauge
+Subject: Re: [PATCH v2 10/10] arm64: dts: qcom: sa8775p: add the Titan
+ camera NoC node
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Erikas Bitovtas" <erikas99876@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-sm7125-samsung-fuelgauge-v3-1-af0083219ffd@gmail.com>
-References: <20261204-sm7125-samsung-fuelgauge-v3-1-af0083219ffd@gmail.com>
+To: "Atanas Filipov" <atanas.filipov@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261204075339.4077387-11-atanas.filipov@oss.qualcomm.com>
+References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
+ <20261204075339.4077387-11-atanas.filipov@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 08:33:08 +0000
+Date: Fri, 04 Dec 2026 08:35:18 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,78 +63,56 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] arm64: dts: qcom: sm7125-samsung: unused gpi_dma1 and qupv3_id_1
-  enabled
+- [High] arm64: dts: qcom: sa8775p: enabled cam_icc can deadlock
+  icc_sync_state()
 --
 
-commit ebee6ca2992e8f82a8e0bf30c5df3d165e9a0154
-Author: Erikas Bitovtas <erikas99876@gmail.com>
+commit 1a04be8f715c4df91cf4f30e9e3b22dfaac1bc8a
+Author: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
 
-arm64: dts: qcom: sm7125-samsung: add fuel gauge
+arm64: dts: qcom: sa8775p: add the Titan camera NoC node
 
-This commit adds simple-battery nodes and enables the Silicon Mitus SM5714
-fuel gauge along with GPI DMA and QUPv3 I2C controllers for Samsung Galaxy
-A52 and A72.
+This commit adds the cam_icc interconnect node to lemans-embedded.dtsi so
+camera clients on SA8775P can vote for bandwidth on the Titan camera NoC
+and AHB paths.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi b/arch/a=
-rm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-> index 59ef4921f31e9..d1abb5eff1b3a 100644
-> --- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-
-[ ... ]
-
-> @@ -379,6 +385,25 @@ &dispcc {
->  	status =3D "disabled";
->  };
+> diff --git a/arch/arm64/boot/dts/qcom/lemans-embedded.dtsi b/arch/arm64/b=
+oot/dts/qcom/lemans-embedded.dtsi
+> index 0be39bb9de1e1..308c05cd6d1a3 100644
+> --- a/arch/arm64/boot/dts/qcom/lemans-embedded.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/lemans-embedded.dtsi
+> @@ -2001,6 +2001,53 @@ videocc: clock-controller@abf0000 {
+>  		#power-domain-cells =3D <1>;
+>  	};
 > =20
-> +&gpi_dma0 {
-> +	status =3D "okay";
-> +};
-> +
-> +&gpi_dma1 {
-> +	status =3D "okay";
-> +};
-> +
-> +&i2c4 {
-> +	status =3D "okay";
-
+> +	cam_icc: interconnect@ac1a000 {
+> +		compatible =3D "qcom,sa8775p-cam-icc";
+> +		reg =3D <0x0 0x0ac1a000 0x0 0x9400>;
 [ ... ]
+> +		#interconnect-cells =3D <2>;
 
-> @@ -421,6 +446,20 @@ &qfprom {
->  	vcc-supply =3D <&vreg_l11a_1p8>;
->  };
-> =20
-> +/* External pull-up */
-> +&qup_i2c4_default {
-> +	drive-strength =3D <2>;
-> +	bias-disable;
-> +};
-> +
-> +&qupv3_id_0 {
-> +	status =3D "okay";
-> +};
-> +
-> +&qupv3_id_1 {
-> +	status =3D "okay";
-> +};
+[Severity: High]
+Can leaving cam_icc enabled by default block icc_sync_state() across the
+whole SoC?
 
-[Severity: Low]
-Should gpi_dma1 and qupv3_id_1 stay disabled until a peripheral under them
-is enabled?
+At boot, of_count_icc_providers() counts every available DT node with
+#interconnect-cells into providers_count.  With cam_icc enabled, that
+raises SA8775P's expected count from 16 to 17.
 
-In sc7180.dtsi, i2c4 is a child of qupv3_id_0 and references only gpi_dma0,
-while every child serial engine under qupv3_id_1 remains disabled.  Enabling
-both unused controllers probes them and registers unused DMA channels with
-the default dma-channel-mask.
+Unlike the other SA8775P interconnect drivers, CONFIG_QCOM_CAM_ICC is under
+CONFIG_MEDIA_SUPPORT (m in arm64 defconfig) and depends on camcc (default
+m).  When either driver is not built or loaded, cam_icc never binds, so
+fw_devlink timeout recovery skips it because dev_has_sync_state() is false.
 
-In addition, tlmm reserves GPIOs 59-62 (spi6 under qupv3_id_1) for a
-TrustZone-owned fingerprint sensor, so enabling gpi_dma1 without an active
-consumer or verified dma-channel-mask is premature.
+Because icc_sync_state() is never called for cam_icc, count stays below
+providers_count and synced_state is never reached.  All 12 physical RPMh
+NoCs then keep their INT_MAX boot-floor bandwidth votes active, preventing
+DDR/NoC frequency scaling and low-power states.
 
-The commit message also refers to enabling I2C controllers in the plural
-when only i2c4 is enabled.
+Marking cam_icc as status =3D "disabled" here and enabling it alongside cam=
+ss
+in camera board or overlay files would avoid counting an unused provider.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-sm7125-sam=
-sung-fuelgauge-v3-1-af0083219ffd@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204075339.4077=
+387-1-atanas.filipov@oss.qualcomm.com?part=3D10
