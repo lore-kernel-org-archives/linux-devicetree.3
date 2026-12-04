@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354310;
-	b=tknSaFD5x9yOUydr30r79gBS3f5tkJI32RsAfjGjj9WuPQr0zQgKxe8AjZUgUQKPvita
-	 7mLEFDPS3llRXfBZl9ksknZJwlYtlf/eh47N+pMZ5/N0iWT1aHKcgiD/Ri23VxLlf/0Uc
-	 JXWvxoQh3bsfTof9Fb2NcS8m950LbL2uwe9TMfZw3MmhBv0HF/SqmcADdlk5QTwbr/SIz
-	 yhO1BJ63SCFJlngZOjEOSwsfA8obkFcDaCJsIK0hjO+191xAR0V/JNUbjxLj2DThibvml
-	 Fu9VfDUPAXsBD8B5mr8zh3Kz73wMfYWXUcYZiPEd2X6kKDzHgAkd+0abtvBVR86LU3w==
+	t=1796354318;
+	b=ymDP7VhD/Vt11gnSiQVP3tP8NR6VJF8mUPuuhVuCab0OBSlWxwBESG4A+iK0NmqkrBsJ
+	 SHV/Be4ZGcS7Svpw3WyfOAdrKkMTvSQdUW7TmaMONez317bSUOjry8nHTqfj7D47OM2de
+	 coHZjAXGjAyaMZrfH3uIxRvOe2NblYCoOAbm6vgoG3V/1HtkglROyOlxk/4L9RP+a4wlS
+	 Co6GKhrw+qCzJqUae23pYncYmGmKDXiNQE7foZHIZOPdn2Q3cZrIfHUs9lAxHKZqWEq9M
+	 /B1zaW0Vq0yDs6a/nLUgtv1BU5mJxmin5AVeMZESnQiBWWhLuJS3MLidfPcFtWunGbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354310;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=yY2XZKucJrB0SW+gEUle/VmSh8BpCwecr7Qnj7FhN8A=;
-	b=Rjeqr+Zl3n7RmbDXIx4rUUehKQP3fUPdHhNYrxkaqOChP5LeV9cW0Px8RMooHN6/9bS4
-	 Jf47Ynjsg3EHXfXjjvoi7rn6KQsEMDOG0/Qbyysslu/ZT2o7+JrcIRdR0bDTh+ygS6LWs
-	 onkm5df/PocRKYND0uLET4gPOGeOjKe3nf4vewBRevtLP0bzv2ydxvYxpt7K+GpY1Fl/4
-	 1HRTjfl0VHiueqYGKOBqoW15WPrRz/6kQO7iw0AEXAgu88znVrEVYc1NdbacPzSd15vJd
-	 vcqfLg7xcB8V4G5g6x8g0mTGhQv6AnNSktdwZ8kSpOs8Wgws24RLv/A5BqlahvAIrZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354318;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=jY86/WebrkeqQf4d4XjL7++pScmr5cWEvKta8oSfdHw=;
+	b=i9bOTkbMiF7d4Qad6MEDfAvv9vabcVcSsNqRKg/ny7pUv0yxkIo5rq0X4odmR79KtxqR
+	 jA0kcR+1oorSTzzBkWE5VvpBOz+W/0v1vJZEkyAihVGHthqWNqz580FzmZlz/JlEYlQMp
+	 kIFXLz34PFFQKS6Gfnhd3rGDe7QaY4KlEXdBefRDb2R7kgz59VzIu1PnjHvDScz1Uu8SA
+	 UaZF420ShkcQ6FFPgct1850TyrFrJB9mxNNPrBrnR17wRgKgltL/YHjrHTNZRSB8r1JA0
+	 MjfaJ6qEgCZPODuVRgVd8bwvxEAKIbwdcJUuEkuPsW7rJvtKBGm2Ek80lKIFHIA3LAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASSBg48K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QoPv0qZA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4488B606A322;
-	Fri,  4 Dec 2026 03:18:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01035606A337
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 03:18:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASSBg48K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6FBC1F00897;
-	Fri,  4 Dec 2026 03:18:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QoPv0qZA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1CA81F0092C
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 03:18:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796354309;
-	bh=yY2XZKucJrB0SW+gEUle/VmSh8BpCwecr7Qnj7FhN8A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ASSBg48KcZ0YFa42vbasFpAtqACmQzL0tlwT0jZKECbkgpmFl/tSZIbRoM09vARPU
-	 8cPSHZJcQC+cl37UfLZOVk+xis7xAz5+1P9fXNoIIBWYHom1B0vul0aZ4JLs9jlcZO
-	 ieJXB5dvj+vLSMHjEF9sm4W/vZzYbSE8aFPrGAdIUNK0C4GFjXwzP6UdXx48l2VtaW
-	 JJL0QEqIgsYEx0+KqcByZfoL9Pak8fFm17/nZqM8xLNhEV4IhwKNofi/quTF1z9ji1
-	 7e3pfiwA9OHkxN1crlx0MlrPdyaoMjONXhan/eItT8dOavHn7ouAqQYFO9TyN7C6Tf
-	 jsn6rAFsBnbfQ==
-Message-ID: <sashiko-outbox-249031@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/5] arm64: tegra: Enable and mark the Tegra264 GPU
- PCIe controller as ATS supported
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mikko Perttunen" <mperttunen@nvidia.com>
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-b4-t264-igpu-pci-v2-5-e36cd85f4778@nvidia.com>
-References: <20261204-b4-t264-igpu-pci-v2-0-e36cd85f4778@nvidia.com>
- <20261204-b4-t264-igpu-pci-v2-5-e36cd85f4778@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 03:18:29 +0000
+	s=k20260515; t=1796354317;
+	bh=jY86/WebrkeqQf4d4XjL7++pScmr5cWEvKta8oSfdHw=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=QoPv0qZAskyTZZCGvnsXeRUeBeGz1NmMlQjcmdplOEVu5LBpFgSVH0078i8Dg0RpA
+	 da9EShcHU0gUNsv7xBkIQfoBMJa1fu4ayUYJ4o9bH3MW++sehlaSxWu2jkHR/6Y5Nh
+	 j3PdewaUgYVYRTJS/rszvVCBPA+6hzLSMl6BA27zK+a/1Ef31KmCeZYZiJHfYv4RJ1
+	 KywSaGS5d//Le72ZAELjudFdcJk/C16W+9InjmUZxY2SjqpZegSjZA7Ae6hhzcgrRQ
+	 ibIoeiH3rQwa817EaCUDaZYbuPMwPh3p0IeDrkxFCb+5WgG/xJ4gccyI92KVgqDMH6
+	 EuKsOotoNWYHQ==
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3ae0d0b9db2so3997171fa.1
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 19:18:37 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFFlijhBQ1AhB673tZZm+jMQuewlVqxVfYk+imVV0d6dyx61NcqQRkJV6Wy7jwkx5qhaBPkkEs4D+wD@vger.kernel.org
+X-Gm-Message-State: APuU4Z+aUVhLfZm0eAuKn9XAadTn1RV5MFUk3RpojrAMdHcIbcqjGNiy
+	Y4fqKow36XH3BJ6Josm0moGiDdRYBXHvjkwgVXf5ghftTY6AQ9OEu8FBHXC1HpjwSYyrdlFFL3O
+	6UHxnYiQQCLcSgjLivAyMQkjHENdrP9c=
+X-Received: by 2002:a2e:a54d:0:b0:3ab:2d74:720 with SMTP id
+ 38308e7fff4ca-3b00445d280mr1482151fa.19.1796354316206; Thu, 03 Dec 2026
+ 19:18:36 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,45 +58,125 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com> <20261203-a733-cubie-a7s-dt-v7-5@gmail.com>
+In-Reply-To: <20261203-a733-cubie-a7s-dt-v7-5@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Fri, 4 Dec 2026 12:18:22 +0900
+X-Gmail-Original-Message-ID: <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rMaoM7PDLrTXjveMgUvcyoCQZQdkhSCc_X0rIkYmxO4YQkEZ2DSd1crYo
+Message-ID: <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
+Subject: Re: [PATCH v7 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
+To: Enzo Adriano <enzo.adriano.code@gmail.com>
+Cc: andre.przywara@arm.com, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
+	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, 
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, 
+	Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, 
+	Cristian Filipescu <filipescu.cristian@gmail.com>, Norman Herms <dockseed@proton.me>, 
+	Daniel Golle <daniel@makrotopia.org>, "Alastair D'Silva" <alastair@d-silva.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: tegra: ats-supported violates nvidia,tegra264-pcie DT
-  schema
---
+On Fri, Dec 4, 2026 at 1:31=E2=80=AFAM Enzo Adriano <enzo.adriano.code@gmai=
+l.com> wrote:
+>
+> From: Andre Przywara <andre.przywara@arm.com>
+>
+> The Radxa Cubie A7A is a single board computer using the Allwinner A733
+> SoC. It features:
+>   - Allwinner A733 SoC (6*Arm Cortex-A55 + 2*Arm Cortex-A76)
+>   - Imagination BXM-4-64 MC1 GPU and 3 TOPS NPU
+>   - 2-16 GiB LPDDR5 DRAM
+>   - AXP318W PMIC
+>   - eMMC and UFS socket
+>   - single lane PCIe 3.0 via FPC connector
+>   - microSD card slot
+>   - bootable SPI NOR flash
+>   - HDMI 2.0 and MIPI-DSI connector
+>   - MIPI-CSI camera connector
+>   - GBit Ethernet socket, with optional POE support
+>   - unknown Bluetooth and WiFi
+>   - USB-C 2.0 OTG port (also primary power supply)
+>   - USB-A 3.1 host port
+>   - 3* USB-A 2.0 host ports (via hub)
+>   - 40 pin GPIO connector
+>
+> Add initial support for the peripherals we have DT bindings for so far,
+> including UART, PMIC, SD card, some EEPROM and an external RTC chip.
+> The PMIC rails assignment has been determined by the schematic.
+>
+> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+> [enzo: use BLDO1 for vcc-pk as Jerome found, constrain ELDO1 to
+>  0.87-1.12 V as agreed for LPDDR5 VDD2L, rename the 32 kHz clock node,
+>  drop cap-sdio-irq and always-on from SWOUT2 and the fixed regulators,
+>  use interrupts-extended and a level-low RTC interrupt, sort nodes and
+>  drop unused labels]
+> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
+> ---
 
-commit f019de47724a62a26cf927081ed9043a478dfabc
-Author: Mikko Perttunen <mperttunen@nvidia.com>
+[...]
 
-arm64: tegra: Enable and mark the Tegra264 GPU PCIe controller as ATS suppo=
-rted
+> +                       dcdc7 {
+> +                               /* Voltage set by DRAM init routine */
+> +                               regulator-name =3D "vcc-dram";
+> +                               regulator-min-microvolt =3D <1050000>;
+> +                               regulator-max-microvolt =3D <1100000>;
 
-This commit enables the internal GPU PCIe controller (pci@c000000) in
-tegra264.dtsi and adds the ats-supported property to it.
+This is vcc-dram on the SoC side and VDD2H on the LPDDR5 DRAM side.
+There's no given range for the SoC side, but for VDD2H it is 1.01 ~ 1.12V,
+and nominally at 1.05V.
 
-> diff --git a/arch/arm64/boot/dts/nvidia/tegra264.dtsi b/arch/arm64/boot/d=
-ts/nvidia/tegra264.dtsi
-> index 4c8b320ecc403..9f39b5c52a018 100644
-> --- a/arch/arm64/boot/dts/nvidia/tegra264.dtsi
-> +++ b/arch/arm64/boot/dts/nvidia/tegra264.dtsi
-> @@ -3580,6 +3580,7 @@ pci@c000000 {
->  			iommu-map =3D <0x0 &smmu2 0x10000 0x10000>;
->  			msi-map =3D <0x0 &its 0x210000 0x10000>;
->  			dma-coherent;
-> +			ats-supported;
+At least we should align the max with the other boards at 1.12V? Not sure
+why the bootloader is pushing it so hard though. If nothing else comes up
+I can fix it while applying.
 
-[Severity: Low]
-Will adding ats-supported here fail make dtbs_check against the
-nvidia,tegra264-pcie binding?
+> +                               regulator-always-on;
+> +                       };
+> +
+> +                       dcdc8 {
+> +                               regulator-name =3D "vcc-ufs-io";
+> +                               regulator-min-microvolt =3D <1200000>;
+> +                               regulator-max-microvolt =3D <1200000>;
+> +                       };
+> +
+> +                       reg_dcdc9: dcdc9 {
+> +                               regulator-name =3D "eldo-input";
+> +                               /*
+> +                                * The schematic says 1.25V, but the
+> +                                * granularity of DCDC9 is 20mV in this r=
+ange.
+> +                                */
+> +                               regulator-min-microvolt =3D <1240000>;
+> +                               regulator-max-microvolt =3D <1260000>;
+> +                       };
+> +
+> +                       dldo1 {
+> +                               regulator-name =3D "vcc-efuse";
+> +                               regulator-min-microvolt =3D <1800000>;
+> +                               regulator-max-microvolt =3D <1800000>;
+> +                               regulator-always-on;
+> +                       };
+> +
+> +                       dldo6 {
+> +                               regulator-name =3D "vcc-ufs";
+> +                               regulator-min-microvolt =3D <2500000>;
+> +                               regulator-max-microvolt =3D <2500000>;
+> +                       };
+> +
+> +                       eldo1 {
+> +                               regulator-name =3D "vcc09-lpddr5";
+> +                               regulator-min-microvolt =3D <870000>;
+> +                               regulator-max-microvolt =3D <1120000>;
+> +                               regulator-always-on;
 
-Documentation/devicetree/bindings/pci/nvidia,tegra264-pcie.yaml sets
-unevaluatedProperties: false without declaring ats-supported, and
-ats-supported is only defined locally in host-generic-pci.yaml rather than
-/schemas/pci/pci-host-bridge.yaml# (with DT_SCHEMA_MIN_VERSION at 2024.4).
+And just FTR, this is VDD2L, which is either 0.87-0.97V, nominally 0.9V,
+for dual power rail operation, or the same as VDD2H for single rail operati=
+on.
 
-Updating nvidia,tegra264-pcie.yaml to allow ats-supported would keep
-Tegra264 DTBs passing schema validation.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-b4-t264-ig=
-pu-pci-v2-0-e36cd85f4778@nvidia.com?part=3D5
+ChenYu
