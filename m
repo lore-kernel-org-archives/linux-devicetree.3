@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350206;
-	b=IyqxtHg4cEIGALwmLHfPbERNrB+y6YS8bpzNMYTdGBU+9X561INEXDwPkQfM04+439B+
-	 2DZjyDYo9K9s1NThvhqVU3kPowCsuyboNAnamBR611Sa6Fem0EBB2TWCI/MGOVAKuV1VV
-	 5rHqHUEpCxWBpyji6NvFXKzETINUREzjCsQI1efTDnF53xqGnQlqooFdmTxe1YstA4Jle
-	 nKMtnCYOXHA6ZCF7FBsrlGMPRjytULzgZ70in8P6dpnG7ahKtGi2800LHO179n9vpC58l
-	 rtCLuIayv3V+6iz+vSqsYp3jEaaE0hVhNwatspEZlGI9Vmohxbga/Ukv+psWC+7UVTQ==
+	t=1796350291;
+	b=tqv/OhQzcHPrYXL41H3FVGZHSvaXDPjcWvTyrZKefqcjArUAQvWhE4MV4UJr9/NrexoV
+	 5AYGyTb45/yKa0diUw1CeYW9arLR5G4YrkwcigQM41XqgR7ga4CiHQQTaBCKaS4rQsT7H
+	 pnm0kvWH4TXDiR3i8qTLfiG1jvATpv1tQ9F2lHAozuJxej6i+EahXMpQsbYH7KiDQMhSe
+	 3tz2NxyhtN1eB6QPR9oSpSRDKTSjS830Mf70p3R+comnPcZXPIH+Z7gWVkkHvQjjA7ViE
+	 On0Zv1WG43lOObNVo32Yey78Y6Ll7D9p04XPzSSKfXvr09L84h+2Fwe6ikBl6LieI4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350206;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350291;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=AbFyBxTK07NxmeJ1cUgzNGyIiRYO9t+ueKVvoFfdxis=;
-	b=vwD4lYzluXj7N/jSqh1eyOtdHKQ4HEiysZC2nX5MHeo5ygSlXRMsFMBgSqqy63hKIKEq
-	 6oi9ID6wmpyJTUWx1BbEfOMZxL/+2WXOuLTzLzWAVcAnSbOqd2Cj5ZFoAXD3niij/Or/j
-	 IljKeMZKYXZ3mwOVMBtnb2sOi5ZPlKVg0DU7nNQwawtBUJ1xzgcORkd5YQzqOoxoiYUqz
-	 jB/hNxtluhXMJNZLy5tcqZ2wdnF6joEv9ZLRkZtbYYrO1XADelVKuKGkS/31MY9IZNW+b
-	 5b1PV9j6jLQP9uxJgDVPtfrOUEAdhAxS5FXZ5utVWxK/1WrbJcpKnmscxvyOjW/flpQ==
+	bh=PDesXiY8+9421FEcA0oM1Z2LC6LcrONIzObUlOyQO/E=;
+	b=w057N9zGbBQdfhNPORTRqWD6MuNV3kBENzBnIniNzm3uTssEfWuFYwz28BgEfpM/bFQ4
+	 tyeeVGIGJuRbwfH2Ay+qU54HjS762XM2r5FMtZHN5UfGdZpXc0DD1F6G8vYfsgRlNRJjE
+	 XmUVb6jVgzlTxwddXgIFpqjDEOgzWVzRKtgPPy+10hw8Ax5owuJDyBVJ8cPr3UCZ6J62A
+	 Ixd+mePeuUbe5+FJu3cIJvmTDh4bi7bTTKU3mF4BHRTcex2ibXO8l+DlBZhgKh+EvADQN
+	 9koQfOELy749qQzHWJn34DCVhAtJoof3i5P8em/Hzr+6sBAWrkw7Hvkiuho4tOws7Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AeyNn79F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL17JR2U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C0D606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 02:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF3D7606A322;
+	Fri,  4 Dec 2026 02:11:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AeyNn79F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B51E1F000C2;
-	Fri,  4 Dec 2026 02:10:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL17JR2U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E1FB1F000CE;
+	Fri,  4 Dec 2026 02:11:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796350206;
-	bh=AbFyBxTK07NxmeJ1cUgzNGyIiRYO9t+ueKVvoFfdxis=;
+	s=k20260515; t=1796350290;
+	bh=PDesXiY8+9421FEcA0oM1Z2LC6LcrONIzObUlOyQO/E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AeyNn79FILn1RufXz0UBbngW54+2kkesfxyqL3qG/pHF+6GjLaHjQCAWuUiiGC1l/
-	 QOcFU3KLfmu+u9l5CGDKpABmRP0TKTR05VUYRCSEoWiU4TapV+GHwUxVoSB5YbDNIp
-	 Hro2Qb5DX1yrMrmZ1biVqt0Q6qd1TXLQdXbBtFIcFBQLkgoQCrCSnBqVuJJrSm/wod
-	 8AMAB0m/ydO9xst+h7NpONedOdhV7u3Ppl4easdbQYZWQsCZPYgOnrBWtRFNlMwZFS
-	 sdmcSrFJN4zhMF1AEU4Q7b35p9USzbvjZN3TWrqFGEKLvXRjQ1eB9Ze0pGGl2uBUnk
-	 FuMEzlpWYUIQQ==
-Message-ID: <sashiko-outbox-248950@kernel.org>
+	b=AL17JR2U3nfDtahEcVeao9/LopoCyPPLUk1Hmkgm41lpnPLEAF7Gq/sSmS7blYao6
+	 sN7CCV5FcKbRzy0xnRp+vSCZP7ZNe2y5G9eTqDlPiRIiGOih4vNxAxaBGwYSLL4EoW
+	 3PuIpDJY4e+rsrKd9jUrxGp+B7t/pk6GOVN7IcEVrsOxx8lEgV1ly6xnocVqVbMai9
+	 FbtYosKqSQMRKZ92JTB4b5G0cI6xjCJof4RT3EaoBXcn/cb5MgRd5thvgjshKSixeb
+	 aWIpbBSjfhe5qpUzJQfOiUia6cQjo5u7ll/gz0eUn9/a9ZCVCLwW+h6i0QPZb/cw0m
+	 +stIKaJ/72sXQ==
+Message-ID: <sashiko-outbox-248955@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/3] mmc: sdhci-cadence: abort failed tuning command
- on SD6HC
+Subject: Re: [PATCH 1/2] dt-bindings: slimbus: qcom,slim-ngd: Add the
+ SDM630's controller
 Reply-To: sashiko-reviews@lists.linux.dev
-To: tze.yee.ng@altera.com, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-sd_cadence_ddr50_v3-v5-1-103e98bb8b29@altera.com>
-References: <20261203-sd_cadence_ddr50_v3-v5-0-103e98bb8b29@altera.com>
- <20261203-sd_cadence_ddr50_v3-v5-1-103e98bb8b29@altera.com>
+To: "Fabricio Akio" <fabricioakio@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-sdm630-slimbus-v1-1-deea19192b3e@gmail.com>
+References: <20261203-sdm630-slimbus-v1-0-deea19192b3e@gmail.com>
+ <20261203-sdm630-slimbus-v1-1-deea19192b3e@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 02:10:05 +0000
+Date: Fri, 04 Dec 2026 02:11:30 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,42 +63,57 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mmc: sdhci-cadence: missing Fixes trailer for SD6HC tuning abort
-  fix
+- [Medium] dt-bindings: slimbus: qcom,slim-ngd: older v2.0.0 falls back
+  to newer v2.1.0
 --
 
-commit 2a357893e0881a329bbcb7ce6ce7a8847e2a31c2
-Author: Tze Yee Ng <tze.yee.ng@altera.com>
+commit 54813d5a6ccad4714dd739dbf0575002f101e98e
+Author: Fabricio Akio <fabricioakio@gmail.com>
 
-> mmc: sdhci-cadence: abort failed tuning command on SD6HC
->
-> SD6HC uses a software tuning loop that calls mmc_send_tuning() for every
-> tap but never aborts a command that fails. When a CMD21 fails with a
-> command error the eMMC can remain in the Data state and reject the next
-> command, so the CMD6 that mmc_select_hs400() issues right after tuning
-> times out.
->
-> Request the command error from mmc_send_tuning() and, on a command
-> error, abort the tuning command with mmc_send_abort_tuning(). This
-> matches the generic sdhci tuning path. SD is unaffected because
-> mmc_send_abort_tuning() only acts on the CMD21 tuning command and is a
-> no-op for the SD CMD19 one.
->
-> sdhci_cdns_execute_tuning() is shared with SD4HC, so limit the abort to
-> SD6HC (SDHCI_SPEC_420 and later); only SD6HC has been tested and SD4HC
-> can opt in once validated.
->
-> Suggested-by: Tanmay Kathpalia <tanmay.kathpalia@altera.com>
-> Signed-off-by: Tze Yee Ng <tze.yee.ng@altera.com>
-> Reviewed-by: Tanmay Kathpalia <tanmay.kathpalia@altera.com>
-> Acked-by: Adrian Hunter <adrian.hunter@intel.com>
+dt-bindings: slimbus: qcom,slim-ngd: Add the SDM630's controller
 
-[Severity: Low]
-This fixes a functional bug in SD6HC eMMC tuning where failed CMD21
-commands are not aborted.  Should this include:
+This commit adds the qcom,slim-ngd-v2.0.0 compatible for the SDM630
+SLIMbus controller to qcom,slim-ngd.yaml, with qcom,slim-ngd-v2.1.0 as
+its fallback.
 
-  Fixes: 882fb340a956 ("mmc: sdhci-cadence: add Cadence SD6HC support")
+> diff --git a/Documentation/devicetree/bindings/slimbus/qcom,slim-ngd.yaml=
+ b/Documentation/devicetree/bindings/slimbus/qcom,slim-ngd.yaml
+> index 27a92b79c7241..4dd479bd762d6 100644
+> --- a/Documentation/devicetree/bindings/slimbus/qcom,slim-ngd.yaml
+> +++ b/Documentation/devicetree/bindings/slimbus/qcom,slim-ngd.yaml
+> @@ -18,9 +18,13 @@ description:
+> =20
+>  properties:
+>    compatible:
+> -    enum:
+> -      - qcom,slim-ngd-v1.5.0        # for MSM8996
+> -      - qcom,slim-ngd-v2.1.0        # for SDM845
+> +    oneOf:
+> +      - enum:
+> +          - qcom,slim-ngd-v1.5.0        # for MSM8996
+> +          - qcom,slim-ngd-v2.1.0        # for SDM845
+> +      - items:
+> +          - const: qcom,slim-ngd-v2.0.0 # for SDM630
+> +          - const: qcom,slim-ngd-v2.1.0
+
+[Severity: Medium]
+Should the older qcom,slim-ngd-v2.0.0 revision declare the newer
+qcom,slim-ngd-v2.1.0 revision as its fallback compatible?
+
+Per Documentation/devicetree/bindings/writing-bindings.rst, fallback
+compatibles represent backwards compatibility with a prior implementation,
+so newer IP revisions fall back to older ones rather than the reverse (as
+in Documentation/devicetree/bindings/soundwire/qcom,soundwire.yaml).
+
+qcom_slim_ngd_dt_match[] in drivers/slimbus/qcom-ngd-ctrl.c currently maps
+both v1.5.0 and v2.1.0 to ngd_v1_5_offset_info, but any future driver
+change keying a v2.1.0-only register or quirk off qcom,slim-ngd-v2.1.0
+would misprogram the v2.0.0 hardware on SDM630.
+
+If v2.0.0 is backwards-compatible with v1.5.0, qcom,slim-ngd-v1.5.0 would
+be the proper fallback; otherwise qcom,slim-ngd-v2.0.0 should be added as a
+standalone entry in the enum with a driver match entry.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-sd_cadence=
-_ddr50_v3-v5-0-103e98bb8b29@altera.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-sdm630-sli=
+mbus-v1-0-deea19192b3e@gmail.com?part=3D1
