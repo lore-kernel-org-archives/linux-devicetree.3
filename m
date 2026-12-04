@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397148;
-	b=okVKxakKn4O9bGkfXghkc997mx5nhwOyyBHcAZjiyEk0Pem8WM5ghhZmaGR6Rfk74GGe
-	 C6V+I3lANMbu5bopJJZqwvn0G/dudkGXD7jXtdlZf7WMv/KtA+nQdRuBsXPYQD/VxzvxL
-	 RjRqHexGO+J5KXMYZ60gagq3LjThFcZ020wz6fNXcK9BLZ/BmvPI9Api9NMyEr+Cta7qo
-	 3JVesocIN9mRQHhDZqT74xJ5KfmhdFe7IQ0QHGD6p8Ip+l17/soq4fjuLS2oS1pfNV8Iu
-	 2YzLRR7P1sOE635g3AxcD/rg//g1A/hZqpPyziZv/wGQMzF7/dAtpf9S3odqciH6XNQ==
+	t=1796397152;
+	b=GA/36ZaRPbtdYXXtK0zuJepcsxDd35Ci65UbzCs9ztatsqm6jRSIHkKLEIS4Z6kAuXo9
+	 LwgTbzEYndh1xnkk8ELI9A8AVrgCgsEId/rFTv6yzZKX0jG4ysaGFWvEYAwShCS4eJUig
+	 WNqR3ACMsy2xenZCpxigDcmghUON8rDPoKVRHcnw9/ObzvgExPY0WzBxeMkm9uPNEX/UN
+	 JvKzWKr/PgNxb/08rOBcatMqqhVvCS+pIBuxhjbQpLknMDEbG7J8d+FPiN+SmyzJ3J+b/
+	 54RrWpwKVHz8toPJi7y+hHi0Gi8ylYZSld6+YQqVWYdt6PptndK3GAT5UdUXGwfnxbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397148;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397152;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
-	bh=7ICmPL/J/asr+StpcUtugCLBUCLsEeGUNduGb4EAPYo=;
-	b=Mzi/VBR19XFmytZIsMpenyyW1m3IR3hrMnXbVlWlYl3pTs8igSYQ78UqJjjN7/DzuB4T
-	 tF5C0/UVLMpnT5s6WOMwY8qnYEGV+ZQG0miZl+y+mv3Sv6X8vhWwTQQOaaiz27aBq4G2i
-	 PDa2jL2f8XHD3qW0Z1/rUfUaibmZ4SAcgKQwjuCKZ6kCYTvnBvggGAZ704V6cy6oImhSO
-	 Yz7WfwNuB9w22kalRM7oklKD47OyyUPbqDwX/tAXxiKkpACTMe1PLPWnHjkJniNeNR4Ld
-	 9NqJJY8iAb5d3aGFH6Exo5AGofDQQ7MnlZHJibepwQJlERzoyXcHykPn9nvEjRUS5ng==
+	bh=7/jBEWZo9B2aVBokfLjeZMUa8UYfqBrz/AsUSvG2JDI=;
+	b=E356wcO/6ml3UnE9yqrBtF6CFie8H8UsL8xPfUrfzZTe8dmzhfzt/MVj4lJNKY8Pr6fb
+	 OVdylVqvuQWCY3AyyTACN64yJSPQM7JQj0qPvbbHi0AzULcxF3Bq+1P0cgHFRxm7LlQW1
+	 lugYCTryn6GQh85avfDs5i/yizhiGYCQa8F+WNGShn+jdcVimBBT1RB759uz0JIDlroi7
+	 rX1fWh6lzRoIuzLmgdEbnx9Nw9OmCsI2Sj+LzetPtv+xSD4D/zImX7THh3on1ZVy8tkgP
+	 OqaPG36niRYesqcLZ9Pr6sWMdOpUMWYJ9VKDWgCVzR6iOVEVQWF54+rDrFzI40jMNbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm1 header.b="i4w4/jSN";
-	arc=none smtp.remote-ip=185.136.64.225
-Received: from mta-64-225.siemens.flowmailer.net (mta-64-225.siemens.flowmailer.net [185.136.64.225])
+	dkim=pass header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=qXoaMzgS;
+	arc=none smtp.remote-ip=185.136.65.227
+Received: from mta-65-227.siemens.flowmailer.net (mta-65-227.siemens.flowmailer.net [185.136.65.227])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6403A606A32D
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 15:12:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6403A606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE4F606A32D
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 15:12:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FE4F606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=i4w4/jSN
-Received: by mta-64-225.siemens.flowmailer.net with ESMTPSA id 2026120415122055af5b0c1e0002076b
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=qXoaMzgS
+Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id 202612041512236bf177a713000207e3
         for <devicetree@vger.kernel.org>;
-        Fri, 04 Dec 2026 16:12:20 +0100
+        Fri, 04 Dec 2026 16:12:23 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
  d=siemens.com; i=alessandro.zini@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=7ICmPL/J/asr+StpcUtugCLBUCLsEeGUNduGb4EAPYo=;
- b=i4w4/jSNNwM6aKOG3Ls/3n2q4ZnOGuXYV87aAgTw0ttSecUfqPsWRuGAF0Eoey3qWceq0Q
- eLO6Cpqw/2oaJC9oPxyq9nY297TFevE70wFisaRZVD0VG8XPtRI/gG9J+MwvOd7X2zKh+y2A
- rUL3qKrpHEYaBwBTiyXSEA/NSF6TrrNAcOYkkGuAORZXIKzjofmFrt50vy4u1jFPowQo72p8
- BLqTB0sAa1nmq4d25uB4EZqANPRlRCCVoyt/WBtIlUkkqv6QBu1Vh0ScK0vnzbzRLSdcr6FH
- wvnGQq+/76rkjXeMNeqh0gMu6LihTFyMSSVx96wJY509WV33UTCT2M3Q==;
+ bh=7/jBEWZo9B2aVBokfLjeZMUa8UYfqBrz/AsUSvG2JDI=;
+ b=qXoaMzgSYT2sssG4N7+6AbfVlN4/Qmk1To4t7JM1PNyBjgRKIY3pEyDnOhZhTxY0J16hTD
+ RdKvG38GU32sXdzNPWVJ1vqB6z74EBIFNDPKtGK/5X74jIFX5xe6V47SEd7diPEPZtp08K7J
+ pnBUgp8yXw5EYR3jbHceWP0fOj3MeW8SetdH8y8/4qAx12KQmipawB6WWFvxiu0gmPxlJimx
+ +dsBpFHJbK3KJPk+94luziwNcZZpMxgkHmGIGDba3cIGMRl7b6ICJ/1IxZMaTPmGfqPkebcp
+ 7rHwwFhjGZZrfqWOa2i5Z9KCEDSO0FZ5bQEUPTzxhpN5pIiTnnE/axXQ==;
 From: Alessandro Zini <alessandro.zini@siemens.com>
 To: neil.armstrong@linaro.org,
 	jesszhan0024@gmail.com,
@@ -61,9 +61,9 @@ Cc: maarten.lankhorst@linux.intel.com,
 	devicetree@vger.kernel.org,
 	Andrej Valek <andrej.v@skyrain.eu>,
 	Alessandro Zini <alessandro.zini@siemens.com>
-Subject: [PATCH v2 1/3] dt-bindings: vendor-prefixes: Add Techshine
-Date: Fri,  4 Dec 2026 16:11:59 +0100
-Message-ID: <20261204151201.515408-2-alessandro.zini@siemens.com>
+Subject: [PATCH v2 3/3] drm/panel: simple: Add support for Techshine TS-P0700031A panel
+Date: Fri,  4 Dec 2026 16:12:01 +0100
+Message-ID: <20261204151201.515408-4-alessandro.zini@siemens.com>
 In-Reply-To: <20261204151201.515408-1-alessandro.zini@siemens.com>
 References: <20261204151201.515408-1-alessandro.zini@siemens.com>
 X-Mailing-List: devicetree@vger.kernel.org
@@ -79,27 +79,76 @@ Content-Transfer-Encoding: 8bit
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-1327013:519-21489:flowmailer
 
-Add the vendor prefix for Guangxi Techshine Electronics Co., Ltd., the
-manufacturer of the TS-P0700031A LVDS panel.
+From: Andrej Valek <andrej.v@skyrain.eu>
 
+Add display timing and panel descriptor for the Techshine TS-P0700031A
+LCD panel.
+Register the panel in the of_device_id table with the compatible string
+"techshine,ts-p0700031a".
+
+The panel datasheet has no interface timing table: it refers to its
+HX8282-A01 driver IC. The timing here is the HV-mode timing of other
+1024x600 modules built on the same controller, with the back porches
+not counting the sync pulse: default mode 1344 x 635 instead of
+1345 x 636.
+
+Signed-off-by: Andrej Valek <andrej.v@skyrain.eu>
 Signed-off-by: Alessandro Zini <alessandro.zini@siemens.com>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/panel/panel-simple.c | 33 ++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index cb469b8459436..e7197223698d7 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1732,6 +1732,8 @@ patternProperties:
-     description: TechNexion
-   "^technologic,.*":
-     description: Technologic Systems
-+  "^techshine,.*":
-+    description: Guangxi Techshine Electronics Co., Ltd.
-   "^techstar,.*":
-     description: Shenzhen Techstar Electronics Co., Ltd.
-   "^techvision,.*":
+diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
+index fe93f59c1d8ee..26f02b3f4d63e 100644
+--- a/drivers/gpu/drm/panel/panel-simple.c
++++ b/drivers/gpu/drm/panel/panel-simple.c
+@@ -4809,6 +4809,36 @@ static const struct panel_desc tsd_tst043015cmhx = {
+ 	.bus_flags = DRM_BUS_FLAG_DE_HIGH | DRM_BUS_FLAG_PIXDATA_SAMPLE_NEGEDGE,
+ };
+ 
++static const struct display_timing techshine_ts_p0700031a_timing = {
++	.pixelclock = { 44900000, 51200000, 63000000 },
++	.hactive = { 1024, 1024, 1024 },
++	.hfront_porch = { 16, 160, 216 },
++	.hback_porch = { 20, 159, 159 },
++	.hsync_len = { 1, 1, 140 },
++	.vactive = { 600, 600, 600 },
++	.vfront_porch = { 1, 12, 127 },
++	.vback_porch = { 3, 20, 22 },
++	.vsync_len = { 1, 3, 20 },
++	.flags = DISPLAY_FLAGS_DE_HIGH,
++};
++
++static const struct panel_desc techshine_ts_p0700031a = {
++	.timings = &techshine_ts_p0700031a_timing,
++	.num_timings = 1,
++	.bpc = 8,
++	.size = {
++		.width = 154,
++		.height = 90,
++	},
++	.delay = {
++		.enable = 25,
++		.disable = 25,
++	},
++	.bus_format = MEDIA_BUS_FMT_RGB888_1X7X4_SPWG,
++	.bus_flags = DRM_BUS_FLAG_DE_HIGH,
++	.connector_type = DRM_MODE_CONNECTOR_LVDS,
++};
++
+ static const struct drm_display_mode tfc_s9700rtwv43tr_01b_mode = {
+ 	.clock = 30000,
+ 	.hdisplay = 800,
+@@ -6161,6 +6191,9 @@ static const struct of_device_id platform_of_match[] = {
+ 	}, {
+ 		.compatible = "team-source-display,tst043015cmhx",
+ 		.data = &tsd_tst043015cmhx,
++	}, {
++		.compatible = "techshine,ts-p0700031a",
++		.data = &techshine_ts_p0700031a,
+ 	}, {
+ 		.compatible = "tfc,s9700rtwv43tr-01b",
+ 		.data = &tfc_s9700rtwv43tr_01b,
 -- 
 2.56.1
 
