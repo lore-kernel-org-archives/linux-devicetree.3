@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796423529;
-	b=19YID6Ytbd1lL6R5WHcvwpNQpUUDQevbQrhQixJd0/24Ouj9xjMBOsaqLJu3aN/VjsRh
-	 0Dm58H38PZwgJuoukZ9NDMMKWovX7qkybOp9elMuMeR3a7DxsLgS6IX6aPJYJHHzCwyRA
-	 TbdYhPeAXQ/vMjf5wg4+Idyp809UzI4NGnU6oc6dCFVbq+qYok9CBXcWAhiw3b7SmHOG7
-	 9ZoAGS1xnX7+ywpHlKdjakutWbkt45/oFbAnYzrckkFzO5mDKllag2G9OBkgZPNkGr9om
-	 jja9c6ifCW6F9DFGJ4ESvHei4jJue341q50AXr6DZKEMZG6gDXW1rIAuwXYF1BjQv8g==
+	t=1796423581;
+	b=xd7vBYWCAhHpUFdWluR9IqqIlWsq/ib3/t0WhLqNNm4ILWCLTRLjkoZJaeFTGpfih/EG
+	 pivPEtsBxFvUlUsZ53gzO7hj3Gv4/pm3qhKJB3HyexKkoj/o2UOp2lbpUPeW2SuHzWCZW
+	 nm/59VQe70WLTALj2yvyHJbxGOBeQnDm0G4FYG7lvD9BGlcIGTBhwQGQc2tXMDByjJjia
+	 we3I7cf3dcWnwj9CwCsZvp9oz5R4j9RIp4a0gBtVHVF6Us90Tv2WfKNX40wou675nF9pq
+	 Gh26/XEx2SrB3IMN+OsoSpWUlQmDkEz74dpZ//YwQC1DsiosTO9ioAyQMt8Ui28QkkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423529;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=nDMnNPWCjimrizBpLcTRPU1O9LJGFS9WKH17eQ/rYAA=;
-	b=fYAShwDQt1YBqPg+xi32f7sfT1fVtrQRTCkrBAZJ7OBzcOCjfK6BlUXimfn9kfJ/Evsb
-	 UGQnwTtm05OwHgl7Cf7GdZT32z4QEh+mnqoD911kn+j+eDqN18SODLBXwJpO48CCnjxYU
-	 Pv+54Gndg0T6EIQ5bsVapQSBd8p23F1JXTByLhZcVDWPOf7UAPzWRLRrUoiNHnZHsel0n
-	 ftV7p5L4RY2uFp2nn/gyJz6Dp2KznZEIB/MwZLb17t+33gs7l7JGAyUjfTyYX9Ad4i3O3
-	 diYHBCueSCFb77pEPHyx05Ilx668wEz9V0kXjI8AZpVkxP7toTjajy0VDg4zW3S2Ofg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423581;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=iY6zmL462r1MdVQ04qWsiw606X5Dg/T/MnW5n3nph7c=;
+	b=U61QEWQuTQdTKIBEG9L3W66uWDj3eQ0iENxnDB7JrjjIzgn5N/UTUYatyHtFd2jHXiPY
+	 My3LwxwYr3eSyid17frY49VHcazdzhnlvdkuI5IBZKU4IHcgVlgNqczgEWdAiX5opK7u9
+	 M4ptOFBMi4IBc4yOQ9UEYpWYNql8E6OUOEQIjURo367gjdJHcpGfc1VnOM7hQNFdetpHL
+	 sylWTb8s3FZAn6RTFtyUNhGnuLY+9OQ2+W4Egncd+3RbRmQmFOFem1mvdXKzWounbZ8Qt
+	 WEkS/hgoTz3sz7J3kK7ezVBcm6ZU5nHJm5CdE2862i6jN6QfwZNCz5KLrqAXe6F9kVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=y68XSToj;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Si5CWu1q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 163E0606A32C;
-	Fri,  4 Dec 2026 22:32:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 163E0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E58606A322;
+	Fri,  4 Dec 2026 22:33:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=y68XSToj
-Received: from [IPV6:2a03:a780:1ab:100::816] (unknown [IPv6:2a03:a780:1ab:100::816])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 0C1775340479;
-	Fri, 04 Dec 2026 23:32:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796423527;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=nDMnNPWCjimrizBpLcTRPU1O9LJGFS9WKH17eQ/rYAA=;
-	b=y68XSTojuZ4QG4Jl+YIxQaOtIP+g1I6lvFxbajDCYc4tv0oe8NbYfDam8xOLo8I4RvHA71
-	uNGXnIoBA+IJObDm4AK+wa6P348YQaWHalwgoFXGdSaZHP64DEzGY20m6LRBxCyLPD1DKv
-	5MAhM86gySXrb7DMOT+Qbqworm9HXII=
-Message-ID: <53739474-1dee-4b9c-8dc7-c8970036e1a6@ixit.cz>
-Date: Fri, 4 Dec 2026 23:32:06 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Si5CWu1q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21DE41F0093B;
+	Fri,  4 Dec 2026 22:33:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796423581;
+	bh=iY6zmL462r1MdVQ04qWsiw606X5Dg/T/MnW5n3nph7c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Si5CWu1q7ua0lsdp5BqsiX+dncfwx7P2hKmnC2vT+LLRrLAyATdb/KfWyFInxuJm1
+	 NlNnTa7v9i1ohbr51XTOlwlm2ScCR8bTGvJHrmRdglTfff6LAd3gyDwfj8BkjQZnSh
+	 Dk1jVnMzBeJO8qJYqp1F7utC8uq1ekyuIxnc2cVjCdioUZYdrUn6FiOewad/h2udC2
+	 ckjHnvyvijgN1NHCDrGswXWydfUaWJdwjvtQsLxwvTkN2h+0gvxk3rnPCZjakmXKep
+	 HBfdJ9Hz2LgwdL75hFl2UUgNI86lrndnBZRLzWDOZJ4lr+O7ZL09eZfGi0T1eyyPmm
+	 O5M6oB7rhlXNQ==
+Message-ID: <sashiko-outbox-250760@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 4/6] dt-bindings: PCI: Describe the CS7542 host
+ controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fil Dunsky" <filipp.dunsky@gmail.com>
+Cc: linux-pci@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261205-b4-cs7542-pcie-v4-4-6d0101b281b4@gmail.com>
+References: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
+ <20261205-b4-cs7542-pcie-v4-4-6d0101b281b4@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 22:33:00 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,116 +60,77 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/5] arm64: dts: qcom: sdm845-google: Group touchscreen
- pins, add mode-switch pin
-To: marco.mattiolo@runbox.com, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-msm@vger.kernel.org
-References: <20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com>
- <20261204-crosshatch_touchscreen-v1-4-9f76ff10eab1@runbox.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
- 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
- lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
- 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
- dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
- F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
- NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
- 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
- AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
- k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
- ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
- AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
- AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
- afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
- loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
- jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
- ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
- VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
- W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
- zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
- QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
- UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
- zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
- 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
- IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
- jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
- FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
- aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
- NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
- AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
- hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
- rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
- qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
- 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
- 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
- 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
- NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
- GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
- yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
- zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
- fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
- ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-In-Reply-To: <20261204-crosshatch_touchscreen-v1-4-9f76ff10eab1@runbox.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 04/12/2026 23:13, Marco Mattiolo via B4 Relay wrote:
-> From: Marco Mattiolo <marco.mattiolo@runbox.com>
-> 
-> Pixel 3 and Pixel 3 XL use different touchscreen controllers on the same
-> pins: reset on gpio99, interrupt on gpio125, and the AP/SLPI I2C bus
-> switch on gpio136. Move the reset and interrupt pin configuration into a
-> single touchscreen-default-state, add the switch pin to it, and use the
-> grouped state on blueline.
-> 
-> Suggested-by: David Heidelberg <david@ixit.cz>
-> Signed-off-by: Marco Mattiolo <marco.mattiolo@runbox.com>
-> ---
->   .../arm64/boot/dts/qcom/sdm845-google-blueline.dts | 19 ++++++++++++-
->   arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi | 31 ++++++++++++++--------
->   2 files changed, 38 insertions(+), 12 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
-> index a000c75494f1..a412d2e93850 100644
-> --- a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
-> +++ b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
-> @@ -26,7 +26,24 @@ &i2c2 {
->   
->   	status = "okay";
->   
-> -	/* ST,FTS @ 49 */
-> +	touchscreen@49 {
-> +		compatible = "st,stmfts5";
-> +		reg = <0x49>;
-> +
-> +		pinctrl-0 = <&touchscreen_default>;
-> +		pinctrl-names = "default";
-> +
-> +		interrupts-extended = <&tlmm 125 IRQ_TYPE_LEVEL_LOW>;
-> +
-> +		mode-switch-gpios = <&tlmm 136 GPIO_ACTIVE_HIGH>;
-> +		reset-gpios = <&tlmm 99 GPIO_ACTIVE_LOW>;
-> +
-> +		avdd-supply = <&vreg_l19a_3p3>;
-> +		vdd-supply = <&vreg_l14a_1p8>;
-> +
-> +		touchscreen-size-x = <1080>;
-> +		touchscreen-size-y = <2160>;
-> +	};
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] dt-bindings: pci: Root Port uses additionalProperties: true
+- [Low] dt-bindings: pci: Root Port regex allows extra non-existent
+  ports
+- [Low] dt-bindings: pci: redundant legacy phy-names for single PHY
+--
 
-It seems that during the rebases you accidentally included the stmfts5 changes, 
-which I sent as a separate change. Sadly these are not yet merged (but should be 
-unblocked now).
+commit 79b55635355834a2edd3875ad0c012643b49ab39
+Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-[PATCH v8 5/5] arm64: dts: qcom: sdm845-google: Add STM FTS touchscreen support
+dt-bindings: PCI: Describe the CS7542 host controller
 
-David
+This commit adds the Device Tree binding schema for the Cortina Systems
+CS7542 DesignWare-based PCIe host controller, documenting its register
+windows, clock, reset, PHY, combined interrupt, INTx domain, and single
+Root Port node.
+
+> diff --git a/Documentation/devicetree/bindings/pci/cortina,cs7542-pcie.ya=
+ml b/Documentation/devicetree/bindings/pci/cortina,cs7542-pcie.yaml
+> new file mode 100644
+> index 0000000000000..64cd7c7448513
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/pci/cortina,cs7542-pcie.yaml
+> @@ -0,0 +1,157 @@
+
+[ ... ]
+
+> +  phys:
+> +    maxItems: 1
+> +
+> +  phy-names:
+> +    const: pcie
+
+[Severity: Low]
+Is phy-names needed here for a single PHY?
+
+The single clock and reset properties in this binding omit -names, and
+devm_phy_get(dev, NULL) resolves index 0 without it.  In addition,
+snps,dw-pcie-common.yaml categorizes "pcie" as a vendor-specific name to
+avoid in new bindings in favor of generic names like "pcie0".
+
+Consider dropping phy-names, or using "pcie0" if it is kept.
+
+[ ... ]
+
+> +patternProperties:
+> +  "^pcie@[0-9a-f]+,[0-7]$":
+
+[Severity: Low]
+Does this pattern allow extra non-existent Root Port nodes and invalid
+PCI device numbers above 0x1f to pass dtbs_check?
+
+The description states there is a single Root Port and required already
+fixes it to pcie@0,0.  Defining pcie@0,0 directly under properties (or
+narrowing the pattern to ^pcie@0,0$) would match the hardware topology.
+
+> +    type: object
+> +    $ref: /schemas/pci/pci-pci-bridge.yaml#
+> +    additionalProperties: true
+
+[Severity: Low]
+Should this use unevaluatedProperties: false instead of
+additionalProperties: true?
+
+Setting additionalProperties: true disables schema validation of unknown
+or misspelled properties (such as a typoed reset-gpio) inside the Root
+Port node.  With unevaluatedProperties: false, all properties from
+pci-pci-bridge.yaml remain allowed while unexpected ones are caught.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-b4-cs7542-=
+pcie-v4-0-6d0101b281b4@gmail.com?part=3D4
