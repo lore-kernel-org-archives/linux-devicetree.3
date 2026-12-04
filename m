@@ -1,56 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396809;
-	b=H7sM8dFI5JRuk5n/4rI8HnfNSd/Z10CMpmD/s0IUoO6S+aCw3+Lp+/EsQR/mOBeUC2nl
-	 AeCObZEB29Eq2ohXe7joPeQdeS7qszfYXypp0AnodL1wsc7X2fOI6VB3/8pFTCQEA0/KL
-	 OABjNcYJcFtAWCeu4noh7YmtHmyDbc6jVvrNy0md/KNd9TpBQt+mkvajyCZuJBgTpo7Nd
-	 VpHx4la6VLxGEv6C4DR5ZKTi/vzuZAt/1WJPWuWEk2DdNCDvaDrA5gisKe4ibO3oR0uSt
-	 m/J+EJDv8cvwWq0jI3LjsnpD9zlbDdHJ77lXAad67SvpS5WRqeBl+qF5UqTFfWGq5iQ==
+	t=1796397061;
+	b=QYgCvQZpllx9onw7GL0C6Jf8znGMmw6Q+Vl88TO2pOmZpfP8VvS03HHDEqBynULITR2u
+	 VXA7F/mLftT2eMEDFbyybxmBmxEog/+AWI6469fiOPEzC2mt8Jaq3jzE0fKhXa8FgdQyU
+	 NAPCZw67YrCVwFcmyfo3XhnOXXks2oyT7Y4EYzKvv40EMVHW+WaWebibBUrioFVKWjwnp
+	 yiMzlqHvqX8IPe/5aOdzaN2pHlJlx4XdMYoNFLtYQhqai+/GoRukxGjLczS+0x0scEY4M
+	 Yvpk4LMLqMlglwW0nObe1HlohnNCO4WAuCHVtZGQM/zwuESc6TnRNpatjd868XIRcgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396809;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ln284EjEM8iz5/4AkqmUwsfVkQ5ugmyizsDOUcgWG4o=;
-	b=AY4O5Y/728lNFVIzyIlUES7gpGs2v1ZBvZAnLmKUryooYCX+jRw9+GBw3LSi/X79UCUb
-	 xAIkLdpZh/LTv2IlE8bYRIDdWUkwmB2NbduI/+0tuuDOctdxjp/MLFNqZZQASv0xOZzb9
-	 dcbl9AIp3RW7Bjtcu/KngqUqkO/kWN0gj745VXy6n/9MILW7HNZw1/ON3jluHIxpQB0bx
-	 nCWyG1kZ56aBR7S21rPsi1hDPD5+M4ItttKnRHDxag4BNRb6v60upXIqhLlw/08JmBvAT
-	 gQalRBsDUoArP+/q0ltjb/XeuT5USSzAqN8Se3O/eXj/naHno8lZVJxYc5iAyASCkCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397061;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1EqeWCnItlA/xze6rHFQ/3MYXDekk4izOK0Dn7yts5w=;
+	b=W9zh1dzbioi9KrFZ8vxBYA4rDrxeorcnHUWpqDFRYj4AztQTDc5wIxy35WxWqRlZlCnI
+	 JIqNwrGSHeZbQ2L7NRhFoCYpwQDW+3qOgDarXUptqZXWN7gW+x6ziTMLfycv97ryZxYyu
+	 8Lcl9Ly7cr/YlQNVJbTqdJq5v43fKUGSyxoejMOBp5FfOwWT4mkK9/sggQKkn0k7YrTD9
+	 oGkoxGl4O7nKho6MbPo6Km2H7iG7Aq8e0dPAh2aBhTqhXbp8i18dFSF66o/MhowEXk+hB
+	 fdytTRnOprBy646yE40cDPSL9n0uokXnjSPBYeEBvCgyM2eD5Je2oXRQ+aIfN8QHAag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsIKlrvy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DkkMr2W6;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D76A606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 15:06:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFFCC606A330
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 15:11:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFFCC606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsIKlrvy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAB491F000C2;
-	Fri,  4 Dec 2026 15:06:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796396808;
-	bh=ln284EjEM8iz5/4AkqmUwsfVkQ5ugmyizsDOUcgWG4o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lsIKlrvyZ16jCJX4y5Ie57S7yACTsUlPGehH0LRe83V8I8KPeEEZBWVWTMs6gwEJn
-	 ZoWweNqqTAcgLHbCIpWcRm/4CV0WT02pCi7TELGU0jw1FIK47c95rlOpm0tJW45i1k
-	 5hDLrbq3+bQm2UBgrieYpRCL0aChnDZ7owjGyPJxebA1jeMj/u43QObpDaKAjlfC2X
-	 gyXzctHKXXEWndjINAYwche34CIPUT//sAP+9YJaCeUgfsEvNj1unEeMHAg0VMFB3u
-	 jZTm9bwNbV5y5F3ds+ObmFTytAQhWu1GU86TUCdFQ+zWhoxoj9jc1pgdO3aWD3D/bo
-	 58rfXQ8BweF0g==
-Message-ID: <sashiko-outbox-250060@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 5/5] drm/cix: add the Sky1 DisplayPort platform glue
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Luo Liu" <Luo.Liu@cixtech.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204131053.351956-6-Luo.Liu@cixtech.com>
-References: <20261204131053.351956-1-Luo.Liu@cixtech.com>
- <20261204131053.351956-6-Luo.Liu@cixtech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:06:48 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DkkMr2W6
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5198302d38so176629766b.0
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 07:11:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796397059; x=1797001859; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1EqeWCnItlA/xze6rHFQ/3MYXDekk4izOK0Dn7yts5w=;
+        b=DkkMr2W6uXRQ4exzYIkFCvRIeXfo+ikoY3/WFZC7tJOCbcLRSIfeYa3Qx3jAYmwuEq
+         DKyfdDtdkfZsqzbACBSYeOO/ZfafWhSmW8t1maCv87EOniBq5/K9JoxI7bZthYUMk1qc
+         Zwg3GDQB5q2+Yk2doh15np/ECifElzuZdIqvESGfFOMUDLNjyiiFWDtUussBhcJED2Rk
+         lYYHMgYG4pO92ppW7hNVLY1asc8cTI0QVnpOdKylOoKpQBsempJSMRBZU0JtQkb0jDBm
+         7nApwdMIp36732qW8BnKIqsAJKkC4zJQt+fQ5Gl3NHZ18BBVAi4HKFVphl5UanmHq05C
+         2cWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796397059; x=1797001859;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1EqeWCnItlA/xze6rHFQ/3MYXDekk4izOK0Dn7yts5w=;
+        b=D7lSZ1Z/GvI9jBVtET1ytRsYMIGwjo3CBPjxvA8r+VdTCSnOQ3h2hSfQ7d/p8I3ywx
+         wIvR8ZG3JG4PXzj3N9k02XUbKoc6vwKtVTtvLPghGxx4Aid/rApaBtMs6GvNhJ3yVEPG
+         f0MTk8nejOFt2vHRe2Qnm4oVLAXnovHsK6jw5/WbFfHjkhFMVBuuGXJWCP/O1xPi0y93
+         D+BBPqy9mKWsqQWfEWhruTovd7KtZxWNVissw8cWcCT7aqN3oivsuf4nBkF0X/iDVHOZ
+         3ID6uTVVsChUUbHnu1iNFt1IkCQf/FT9GHC+m9ZLVAsLR7RJm6ktozP3BdVtp7PYtXtV
+         SfNg==
+X-Forwarded-Encrypted: i=1; AL+hErHNOLAkxYgf5B1TiGROiE7U5PtpBvRZ5sPggnbQ1HmAfYSO6EwBe8YsMjJcE/x+e9KC78cu2Qeg7UXI@vger.kernel.org
+X-Gm-Message-State: APuU4Z++KG9KuI6QLri0GUZaqPLpnZNZjqNRoP0LmlFAxTbKEXVSQlsk
+	CvKgrX0Ydwcy7+Mm3OILcuGDWDAzSCdgNQoUTdSAzPoUA/crKCSnYlSs
+X-Gm-Gg: AZFdTZdhwLAQgdVqHon3G/xf29WrVT3z3q72j/FPotS8KPNkOd6Dg+rnJXvSvWP2tpD
+	FnbPPNUXupgtSCZfNqlvyAliako3ZPEjulg+MAdbwgVwCJptb1/EcyQuHIvqU4k1DIru2aVfMny
+	KtxprZ1nPX34dVIAHv/wlYdOOrAnpU+vuPaRQMRht9X7C7BLYATNNEGzbQK3NWvVspIR9aAx1Fa
+	njpyfiIhHu3ZK+XyG5qzzcxyCAbSPtBhrAPiVo4VTiWoyDz1BqoWA5iVgV+874EC3EXDIELWCYr
+	3C6bK1yJE4FfJNtjlkhGLLn9Qbfab9rDZ5H9okDCoPahKsqZk7RYpi76IyXrvB47luVdxJKNlQt
+	dYdsD3eOYijfYXCcPjdT5xdh0W0q543pHHKYOw2RzxGF6JJEKwAGz/uHwVsQeJuF2rY3e+LEG+3
+	ihD/WvqMs3sL6wjEUiNmRLGVeJXylU8qOgZV67E3o+Ot0HfW5gr2A84HMNq3Z0AByf2wRs0RN4P
+	zYmT2tvqKbOglX+CIT47J90kv2Mt0ytg0JToI96uuCYU6DGHIQxuqu6i5LaGJuFKZ2MtbUkUOBK
+	XiTZ5T/+i/MhESI6UA2eAEK4pdE=
+X-Received: by 2002:a17:906:ecad:b0:c52:76ab:1f26 with SMTP id a640c23a62f3a-c5276ab35a1mr20686266b.21.1796397058895;
+        Fri, 04 Dec 2026 07:10:58 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:a7a0:f785:7f17:f988:40ad])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b7050sm130371366b.38.2026.12.04.07.10.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 07:10:58 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: linux-arm-kernel@lists.infradead.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Ray Jui <ray.jui@broadcom.com>,
+	Scott Branden <scott.branden@broadcom.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	bcm-kernel-feedback-list@broadcom.com,
+	devicetree@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Wadim Mueller <wafgo01@gmail.com>
+Subject: [RFC PATCH 0/6] ARM: bcmbca: Add BCM47622 SMP and ASUS RT-AX56U
+Date: Fri,  4 Dec 2026 16:10:46 +0100
+Message-ID: <20261204151052.393800-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,63 +109,52 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/cix: bridge glue placed in top-level drm/cix/ instead of
-  drm/bridge/
---
+This adds support for the ASUS RT-AX56U router (BCM6755, BCM47622
+family).
 
-commit b98a65a444b1910d30b25da63d91eb6747c906fe
-Author: Luo Liu <Luo.Liu@cixtech.com>
+The stock CFE has no PSCI. It parks the secondary cores and releases
+them through the GPIO GeneralPurpose register, so there is a new
+enable-method "brcm,bca-smp" (same name as in the Broadcom DTS).
 
-drm/cix: add the Sky1 DisplayPort platform glue
+Working: serial, 4 CPUs, watchdog, reboot, NAND (read-only) and the WAN
+port. LAN (BCM53134 switch) and WiFi are not done yet.
 
-This commit adds the Sky1 DisplayPort platform glue driver under
-drivers/gpu/drm/cix/dptx/ to map the RCSU video adapter registers,
-configure pixel format and pixels-per-clock settings, and bind the
-shared Trilinear DPTX bridge driver.
+Patch 4 uses brcm,bcm47622-systemport from the series
+"Add Broadcom BCMBCA SYSTEMPORT driver" sent to netdev.
+20261204143652.386911-1-wafgo01@gmail.com
 
-> diff --git a/drivers/gpu/drm/Kconfig b/drivers/gpu/drm/Kconfig
-> index 61111d50b1c65..a1808db8b9c8a 100644
-> --- a/drivers/gpu/drm/Kconfig
-> +++ b/drivers/gpu/drm/Kconfig
-> @@ -311,6 +311,7 @@ source "drivers/gpu/drm/aspeed/Kconfig"
->  source "drivers/gpu/drm/ast/Kconfig"
->  source "drivers/gpu/drm/atmel-hlcdc/Kconfig"
->  source "drivers/gpu/drm/bridge/Kconfig"
-> +source "drivers/gpu/drm/cix/Kconfig"
->  source "drivers/gpu/drm/etnaviv/Kconfig"
->  source "drivers/gpu/drm/exynos/Kconfig"
->  source "drivers/gpu/drm/fsl-dcu/Kconfig"
-> diff --git a/drivers/gpu/drm/Makefile b/drivers/gpu/drm/Makefile
-> index 2c6bc093a923a..6ed7456bb993a 100644
-> --- a/drivers/gpu/drm/Makefile
-> +++ b/drivers/gpu/drm/Makefile
-> @@ -169,6 +169,7 @@ obj-y			+=3D tests/
->  obj-$(CONFIG_DRM_MIPI_DBI) +=3D drm_mipi_dbi.o
->  obj-$(CONFIG_DRM_MIPI_DSI) +=3D drm_mipi_dsi.o
->  obj-y			+=3D arm/
-> +obj-y			+=3D cix/
->  obj-y			+=3D clients/
->  obj-y			+=3D display/
->  obj-$(CONFIG_DRM_TTM)	+=3D ttm/
+Questions:
+- Is "brcm,bca-smp" fine, or should it be SoC specific?
 
-[Severity: Low]
-Should this platform glue live under drivers/gpu/drm/bridge/trilinear/
-(or drivers/gpu/drm/bridge/) instead of adding a new top-level
-drivers/gpu/drm/cix/ directory?
+Wadim Mueller (6):
+  dt-bindings: arm: cpus: Add brcm,bca-smp enable-method
+  ARM: bcm: Add brcm,bca-smp enable-method
+  dt-bindings: mfd: brcm,twd: Add BCM47622
+  ARM: dts: broadcom: bcm47622: Add TWD, reboot, MDIO and SYSTEMPORT0
+  dt-bindings: arm: bcmbca: Add ASUS RT-AX56U
+  ARM: dts: broadcom: Add ASUS RT-AX56U
 
-cix_dptx.c only maps Sky1 RCSU registers and calls trilinear_dptx_probe()
-with no drm_driver of its own.  Other standalone SoC bridge glue drivers
-(such as th1520-dw-hdmi.c and cdns-mhdp8546-j721e.c) live under
-drivers/gpu/drm/bridge/ and appear in the Display Interface Bridges menu.
+ .../bindings/arm/bcm/brcm,bcmbca.yaml         |   1 +
+ .../devicetree/bindings/arm/cpus.yaml         |   1 +
+ .../devicetree/bindings/mfd/brcm,twd.yaml     |   1 +
+ arch/arm/boot/dts/broadcom/Makefile           |   1 +
+ arch/arm/boot/dts/broadcom/bcm47622.dtsi      |  37 ++++++
+ .../dts/broadcom/bcm6755-asus-rt-ax56u.dts    | 124 ++++++++++++++++++
+ arch/arm/mach-bcm/Makefile                    |   1 +
+ arch/arm/mach-bcm/headsmp-bcmbca.S            |  36 +++++
+ arch/arm/mach-bcm/platsmp-bcmbca.c            |  79 +++++++++++
+ 9 files changed, 281 insertions(+)
+ create mode 100644 arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+ create mode 100644 arch/arm/mach-bcm/headsmp-bcmbca.S
+ create mode 100644 arch/arm/mach-bcm/platsmp-bcmbca.c
 
-Placing it there would avoid the four extra Kconfig/Makefile files under
-drivers/gpu/drm/cix/ and the unconditional obj-y +=3D cix/ entry.  Earlier
-v10 discussion mentioned sourcing the Kconfig from the bridge menu, but
-this revision still sources drivers/gpu/drm/cix/Kconfig at the top level.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131053.3519=
-56-1-Luo.Liu@cixtech.com?part=3D5
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+prerequisite-patch-id: 515c03e1389da18d7b6c7fd771358b06c88f58af
+prerequisite-patch-id: eda30458b90e0f926a5e6b535feffd678d7136e0
+-- 
+2.56.1
+
