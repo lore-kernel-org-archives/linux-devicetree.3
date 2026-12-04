@@ -1,100 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.70
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796370571;
-	b=gp3ke4az0Fy7vQ8u6c2Qilmf0Ijm8Osc2g5PBs8dcPhPPN1k/3AK+LFtwft5Vu0GnWV2
-	 c62PXpjmLL0mynbOVmSkNQPVeXtfBe3+vqbiuWvKgiPuHjSYhZI687Wd+asXzeyQDrPGE
-	 NfK5tE0y9FgwVJk5ui5MIQA3T603PSn4c2NOBz+mD6cGUVqTCDV0ioRH9/MnV7HBSrq58
-	 iCP3x/coOlL5/hubuoeXivmAubH2FWqhe9VGF8bXXO+ajX+JdMq1P1PyWNUCzaJ+0NCua
-	 vZ541EVhoFSsQIwZANbmpJKPSj8LvEbwjVgl90Zf3bqOx21ThnK5MjIKYkJniWZElPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370571;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=UDFYJtzBo7cagbJk4GaludVzUboPSMCnsMWwZjdAAHc=;
-	b=Y+PBGa1rgHX2MIG3wUhxlmEZ5O2GAOxjy7fTR+iX8F0aVfER8OyUi33HDQnMANpX3Js6
-	 gaIE4o0ETXOBVU5QPcog73XhSkjurENiJB4OXO5c0QlQ4twjHVKnDg7SZNaDw+DLJS/oK
-	 CRwNDCgjlgrX8bNzYL+rTTJalHATpRzO4Uu+k8r7d8sYFewLjt1o7P8SDJi+v4btIywgv
-	 cOyKZRrBtxYnkXo4wbvmCJ0XjcsLqgMlQ7fvQoPEbZREq6CEIyRMBQQTg5g7zgty6waA8
-	 XgSBWVR84tMyIcCra0WgFrsh9YObE7iZ1/XeW80kP9oGnb2M9gXYhoYzZO2ghsGc2sg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b="Bo/CvRmN";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.70
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011070.outbound.protection.outlook.com [52.101.70.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796370673;
+	b=ydXhAkcleEmVNq/kLL7KisgNjA1qqJQfBgH7HjwKVlohXIh3CKfSIrw/4t9VTJNfrtYq
+	 TYVQHNQ96IrkJ2U2kQC/mtf37GlHZKnsFwz9JBi6dCy19/thWRj0WkcRf5LriLSsmaAXq
+	 tAacfEoyUjocQwD+V+mPS139A44u1DJyADwFG4ekTykTnCeNlyr+tkDYgftadtNebc+KZ
+	 u4xAo3PzABg27Sr9yDhllqZnh5c1EIIWzon2X8wkB3Rx+Xx7PDSIuObOkqe/n76tVDphb
+	 8Og1Gv7nZ2L6yvWyLrYkT4+azT07UbeXsKQtLcqXtXuI2mErj3q4gYOC2Ii+FqNMcOg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370673;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=N2Qab4UaBQWpVlql9LCyeeGMf0/rT7NopfTt/8zwVNA=;
+	b=3GwRrt9uQFGQuSJG3jVlzKMNjDqfOSmYlp6a+k9NtnaVFZZnz7sWwPGgi0RC0rNXiBsr
+	 +MyKoVs8c6zeMlUrp3s5MZM+ZuP+o4bBtvz3IjjVxG2LyTQdEhLQNj47fLcvto8RmSroe
+	 9n5AJMkpIAUIbMweZQJ2mHrWxmh+hf/RgHJp+AU2sepaF0lkaoRMZe/6qoi2vDOO/y/Rl
+	 SJBFP1EXQEiEfNCGDPBbuaywfnEZEIeKfHb+ZT5WktBGmFWm9rKgJC3YnKlUCkLMuyk2L
+	 b0UpD78IeBF9M8Q1HPeblmxxzUjmOGtH7kyrOe5w1PBqn9ixXsHzTVVMK2p35VzBW+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytesatwork.ch;
+	spf=pass smtp.mailfrom=bytesatwork.ch;
+	dkim=pass header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=G38lnx3d;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31540606A32D;
-	Fri,  4 Dec 2026 07:49:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31540606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A435E606A690
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 07:51:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A435E606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bytesatwork.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytesatwork.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Bo/CvRmN
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=b2bGZfTyCTbp54oMS/L4l1dCzeClWfUq6lK8DYBn49Sf53ou0WlOC1sAJhoAw9C7cYNQ/8KJhG46qPldAk8gryDgdwCOMtFDWXJFp7yC+sa27FNQ0IemiDwjrOGMhQPR5HoGLewUPHyOyrO1TK3MThx3OPuTrsRnu0IiRs1IEdXqJKwR2Sk7UC8UrxpbpRnPUB9/go4t+cROpSSCktrugOggSfRG+nroiQmMwbU/5FmcoMvkEs/AB7prU42O6li22LzbFBi0j4wNmJmp4VU4R7Zi3gsdjfuPoeu7lA3qtvffKp80EUJ9/JPmISidgI43FzZyTE+f4hdfh78pmT92OA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UDFYJtzBo7cagbJk4GaludVzUboPSMCnsMWwZjdAAHc=;
- b=D4SeFROrhRQ19oIdn1jOFUxMwf8EtJP0aOramEmRiH2z3FqIThpAjty62KvBmFM5QZinAvRGb249koxBFq4FDFHwyvpK8LQ4U6IDd4DMLZooEQnAquLjfW2d+YZimiYR+QMBRwR1LtbeP0LDAgwvc+TtSdtZ7rtWMGmMEH+Lj90U3usCbsLplH8DGMto1t5YqR3ygWYngsZuW3QMQ6XKcrtMeFj7H67dlVFJ9jJG2BejoSAvc2735FOS/mH2rMyb45n7ERZiW/9GjHIKnYHovLsS87Ec3jljKQRJyQTO2S0wQzKl5M+ddPEttDaX89HGA7uUx+3fG4JRDG8L65G83Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UDFYJtzBo7cagbJk4GaludVzUboPSMCnsMWwZjdAAHc=;
- b=Bo/CvRmN9vxX20L7FAL0TwZ0HZkty6AAporjPCeVYG3etUKXIzK7hPj26alTomruR09yC28NlnmAD2tOdaOZtoaKbTD9xnEi/r9TTbxwubVW/QtwdmlXItHZdTZaMwVmu63o9hPL96TmHz9Y5doIkPtOPvMfiiwiziyS8wcuzudYa1rO0XyOimXYs9CIyjn7zy/fJ6eINS/gA5f4TDtuF1DZjiqpQ1SwlSsu305nX7gUwX/e8c96ObjQnUGED3wShz4IiserFzyj6WMn76EkEmwjpjpoHnRXclS03n2Tvc2QoahFEQNYxu7kczmvhct7v+goJs1W8LuEzCICmpp1AA==
-Received: from AS9PR05CA0063.eurprd05.prod.outlook.com (2603:10a6:20b:499::18)
- by AS8PR10MB7970.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:568::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.7; Fri, 4 Dec 2026
- 07:49:26 +0000
-Received: from AMS1EPF0000009E.eurprd02.prod.outlook.com
- (2603:10a6:20b:499:cafe::83) by AS9PR05CA0063.outlook.office365.com
- (2603:10a6:20b:499::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 07:49:26 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- AMS1EPF0000009E.mail.protection.outlook.com (10.167.242.75) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 07:49:26 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 08:50:46 +0100
-Received: from [10.48.86.79] (10.48.86.79) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 08:49:24 +0100
-Message-ID: <152c2b9d-6c43-40f4-8216-d666249d216e@foss.st.com>
-Date: Fri, 4 Dec 2026 08:49:24 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=G38lnx3d
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-491846221ffso518540f8f.3
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 23:51:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytesatwork-ch.20260707.gappssmtp.com; s=20260707; t=1796370671; x=1796975471; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=N2Qab4UaBQWpVlql9LCyeeGMf0/rT7NopfTt/8zwVNA=;
+        b=G38lnx3duJ29H+PCmuOVnLqq+QKmA3K3YRa76WM4e0K2OZRd3farzhU/nLDuQEiImM
+         p33GZop9ZgQTdTpgmLJueGN1RehQTnWtkpSkKyyfzfNwvrUpJCGwTJwzOu9uHC6LA1Gs
+         vG8HfzIssiNkQDvPeSOvrQtxfMlTMIe0IgZkUODlc5YUTGFSgkeWmpGuUtbmKqGaHJ2c
+         dbYYxBEuobOZuN/a4VeU8YkrdjQ6S5yZp6tgrU9M8YkvXFqBEvI3svQ2k04B9jt+NsxL
+         Qq17nhtZM4AdpxTfQVl2mVnb5cuafSMCpNgFhcPs8KiUpg/0YX9NsNNu1sU3u5AjYn+i
+         vZ0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796370671; x=1796975471;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N2Qab4UaBQWpVlql9LCyeeGMf0/rT7NopfTt/8zwVNA=;
+        b=ONZAYb8uScTAHOSPfKuI/nGqVVjgRy/uzsbZtrDFOZ/HO95QVB2IGFXIavJFwB1Yyb
+         mBRNAjzNLXO0hb5rVCdNukgS6F5yVSrJ9lHPMCthQmbVo6VWMSnjRTnj9uwfhsjl1YBe
+         lsOJxasswz4PThJkDptgaJU+KAPznJ/Yt/4vOABQC7S0lkz45/5D8Q0+OLJq+iCWktMD
+         9UsXZVEgMbvguY59iWAbmuJORGtOX6XXC5lBMAxJGCQ/51IYGQNfGop7xmVw+qQfedbo
+         nihru8pBV49yfLou1r8xe2rRfHCmXX6gIdldId0jVfdI2sLF39kss8vQBxJOhS4F5Np3
+         Dnvw==
+X-Forwarded-Encrypted: i=1; AL+hErGJkybQ0FIkP2b39EIQ3Jsvg10mjJXz8WkMEBneg/yJHlOxJcsXklkplGFKl6M03aesQ5rTGjjsSFSM@vger.kernel.org
+X-Gm-Message-State: APuU4Z+LXBoo68C5L0yLY1OoaTnmFHHFLKifCaxwCNGwMOdCf/jn6VOc
+	C9XgStu3zaMQLE6Jw/fus9bwNQfbvBJeWUGdTYys9jUgX9Mj3BlAKbjLT++Paq/grFytrTt11ey
+	qqmhk
+X-Gm-Gg: AZFdTZdqeqj/IBBDAw9ZhH988LlVBrJ1/Y2tut2S27qvS6hUsZhPSQfl2Enf8YfisWm
+	c7e8B3yNO9GGU9H39zbElAW2qzspTmzeNoqYAKIyRh4xHUTqi6xIpXQENWSctfUDTEa8AI3B/9E
+	a/epZIFMZxAjxPEEqNvkhSp1bIaKRp03VnhXhYQsPY862vEWgOg/29QLAxd5U3dZx8GsbbEq8MZ
+	dyUwRuvCqDJlamLcFtYtkM0ZnmgVCzdUJRuBnYub4+8rRWeTMSi6xeJr6mAVMmOmwt5AEolLet6
+	3rZqhbLc+TDfvNvH5sSdoRaWHM0ipogzWoJZjI3tm3N6cOu0+C5QleZyvq4e3iLNQSVO0fBpQBk
+	2rsuUvs+WZ4njxDzzi2a7At6c8nrhdELWkfjbOzSKph1sBZc9Y4fnwLEHdpLfyz91BcS67+yDDG
+	yu6tk5b2PcnYrkq3sqFdz0u4iirOsL5YZvrY14FowY8AxLOjtXxVzrvdjguE2Vy6vU3rJ9YHJ3W
+	M1vCsznAN57qXPOMVF/VbWOiIjedc01LGrdFcGN8xCKtAFgcRqkKbibDToFE4X9PaXJbnj0poEh
+	tq+Qib41pavFcDdONYT9v7NgCjgbVDVcxRqOaIw38qvl+SpbCC2DqJNWRaQfoZq93TuE3BDISD8
+	bMg==
+X-Received: by 2002:a5d:4441:0:b0:490:50c1:f359 with SMTP id ffacd0b85a97d-4d1eb7d7137mr1504980f8f.39.1796370670874;
+        Thu, 03 Dec 2026 23:51:10 -0800 (PST)
+Received: from frobdeb.bytesatwork.ch ([213.55.198.19])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8aadsm3933884f8f.18.2026.12.03.23.51.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 23:51:10 -0800 (PST)
+From: Frank Obergfell <frank.obergfell@bytesatwork.ch>
+To: Nishanth Menon <nm@ti.com>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	Alexander Forsch <alexander.forsch@bytesatwork.ch>,
+	Frank Obergfell <frank.obergfell@bytesatwork.ch>
+Subject: [PATCH] arm64: dts: ti: k3-am62l-main: Fix sdhci0 clock parent and DDR52/HS200 properties
+Date: Fri,  4 Dec 2026 08:51:04 +0100
+Message-ID: <20261204075104.335817-1-frank.obergfell@bytesatwork.ch>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,146 +102,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/15] Update watchdogs support on STM32MP platforms
-To: Antonio Borneo <antonio.borneo@foss.st.com>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, "Russell
- King" <linux@armlinux.org.uk>, Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Yannick Fertre
-	<yannick.fertre@foss.st.com>, Christophe Roullier
-	<christophe.roullier@foss.st.com>, <devicetree@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-CC: <linux-watchdog@vger.kernel.org>, =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?=
-	<clement.legoffic@foss.st.com>, Amelie Delaunay
-	<amelie.delaunay@foss.st.com>, Sashiko <sashiko-bot@kernel.org>
-References: <20261116132416.1184447-1-antonio.borneo@foss.st.com>
-Content-Language: en-US
-From: Alexandre TORGUE <alexandre.torgue@foss.st.com>
-In-Reply-To: <20261116132416.1184447-1-antonio.borneo@foss.st.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMS1EPF0000009E:EE_|AS8PR10MB7970:EE_
-X-MS-Office365-Filtering-Correlation-Id: def72e40-f2d6-4240-a6ff-08df51db1e8a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|23010399003|7416014|376014|82310400026|921020|10067099003|56012099006|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261009223027099003|18002099003|22082099003|11063799006|6133799003|13003099007;
-X-Microsoft-Antispam-Message-Info:
-	/lB75Z81DSYNJwEZjUhD47xd66fcAlGcLs06pftNrTgHZnOYqvFZ+PVtmPMwYqlrgEqQ/ZiRQidRk8G/hXyZznZj6FVmNCQ2Y4Dc84ySD6FkzCM9EWrakofqZmLw+4KJ7fiZjx/Gw+QqBdA095bwbqiVQeFzBTLk8vAsOjeSaxS1yD6xVl6FsyT+6AMmuPTbx2cVuFaE7WpXeUT35q5ESwnpPdv3XCVaONxc7D1ObJboW6FHstib8U4126058enLy8SB9xb+ERO833HKhekJcdA5GlCG2CZHHdVcboZSl9i0gNV4hvL4kQBUneb4QZ7vuV9XRvD1TTzDm25cGipOf42TtxHT8TTxe3Bwcae2EQ4+gn1d+7P8FnPPhrLRfe0Huji+48HqVash8yA03ine2L5AHs7hWGCQv/2dv9k1rowEJdf+8OlrY3nM4jBd8FFAPBHYoS1Ydf0OLL9HnmNJKuLvfHtnbAtUP8/6EzQxPvlYqiFO+95Nfu9B6tUsTnUKSYL+3fz14aEilJ4IZS0vycfRYRZt9fL+fPPmYuuOMbtUEJXIgQzi7lNZE2AIvtKJwwzVHyL7ZiIhVujrLjV7cgCyx1uXsSULc3eoPlisK2ib7mbK28ws3WB1l/aIkB8Ac/vQUYEWlTvYDj3tEzAnmaG13MisIpaoWUCxIkss4XBIdscKEUETS0+YuVqteCQvQNyGaqpAVBzaE+QVzBplNg==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(23010399003)(7416014)(376014)(82310400026)(921020)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(6133799003)(13003099007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	TJYKBz3+W7jWACGT3HsIkGhlWkPuTUKMDYyqGjNJ11qOgwv2yoh5rgcAT4ncrg2qT20DVTzx6Zf9okHFUOvER87eVyBa0c69Shew1zt3vhVYmNrgSyXWOZF/dPtih9Fue/NSSGEvwg+1AbSGdxHLotpqbJp/dMsFyxKW924SLrAyT5XkXkQdQR18lvM1QzyWJY1LMhEIiPYD/yK9zxCk+eNG4dcSeMmyppKOy6L/BXrCFlEc2ASBMxORkZ36+ghyJQFWiAAo2OcojQmZs2P6HxfjM9BqATzRPQOBJvYcUPIuWxw7DgSdjRsoXzhSWwf0qfNDMz4BPzPs/SFd3xFcN5JHV5Yj0bT88POueCUW6YoE1qOr/3wsdzGx1QLxKn6sSVEOHhpLXaq6HAtrh3cKwyBiUGSBzVK30ww8MBWOoTpT+cMu3WWfntRzmcC7vRqH
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 07:49:26.1157
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: def72e40-f2d6-4240-a6ff-08df51db1e8a
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	AMS1EPF0000009E.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR10MB7970
 
-Hi Antonio
+Without assigning the parent clock (<&scmi_clk 124>) to clk_xin
+(<&scmi_clk 125>), the eMMC controller on sdhci0 fails to initialize
+the card with timeout error -110.
 
-On 11/16/26 14:24, Antonio Borneo wrote:
-> This series allows the stm32_iwdg watchdog driver to determine
-> whether the watchdog is already running and adds support for
-> STM32MP2xx devices.
-> 
-> It also completes and rationalizes the configuration of secure and
-> non-secure watchdogs across STM32MP devices and ST boards.
-> 
-> For STM32MP1xx devices, it enables the ARM SMC watchdog driver in
-> the machine Kconfig.
-> 
-> Regards,
-> Antonio
-> 
-> 
-> Changes in v4:
-> - Add two fixes, one detected by Sashiko
-> - Add access-contollers property to bindingds
-> - Drop update on stm32mp21x DT since clock framework is still missing
-> - Add two fixes, one detected by Sashiko
-> - Integrate Sashiko comments
-> - Patch v4 06/15 (former v3 04/13) reposted unchanged, waiting for reply from Guenter Roeck
-> - Link to v3: https://lore.kernel.org/all/20261106163429.618392-1-antonio.borneo@foss.st.com/
-> 
-> Changes in v3:
-> - Add support for detecting watchdog running status
-> - Add pretimeout irq support on STM32MP2xx
-> - Build ARM SMC watchdog driver on STM32MP1xx
-> - Use ARM SMC watchdog on platforms that have secure IWDG1 and use the
->    native stm32_iwdg driver when the IWDG1 is non-secure
-> - Add iwdg1 and iwdg2 nodes on STM32MP2xx platforms
-> - Add the alias in device trees to have the system watchdog allocated
->    as watchdog0, independently from the probe order
-> - Link to v2: https://lore.kernel.org/lkml/20261015154826.1947492-1-antonio.borneo@foss.st.com/
-> 
-> Changes in v2:
-> - Drop addition of iwdg1 DT node, not needed as OP-TEE keep the watchdog
->    secure on all boards;
-> - Link to v1: https://lore.kernel.org/lkml/20261007151358.1166329-1-antonio.borneo@foss.st.com/
-> 
-> Amelie Delaunay (3):
->    ARM: dts: stm32: add iwdg1 node on stm32mp151 SoC
->    ARM: dts: stm32: enable iwdg1 on stm32mp15x ST boards
->    ARM: dts: stm32: enable arm smc watchdog on stm32mp15x scmi boards
-> 
-> Antonio Borneo (9):
->    watchdog: stm32_iwdg: set driver data before requesting interrupt
->    watchdog: stm32_iwdg: serialize accesses to EWCR register
->    watchdog: stm32_iwdg: add pretimeout support for iwdg v4.0
->    ARM: stm32: enable arm smc watchdog on stm32mp1xx
->    dt-bindings: watchdog: st,stm32-iwdg: add access-controllers property
->    ARM: dts: stm32: move arm smc watchdog to stm32mp151 SoC
->    ARM: dts: stm32: add watchdog0 alias on ST stm32mp1xx boards
->    arm64: dts: st: add iwdg1 and iwdg2 support to stm32mp231
->    arm64: dts: st: enable iwdg2 on stm32mp2xx ST boards
-> 
-> Clément Le Goffic (3):
->    watchdog: stm32_iwdg: get hardware version during probe
->    watchdog: stm32_iwdg: detect whether the watchdog is running
->    arm64: dts: st: add iwdg1 and iwdg2 support to stm32mp251
-> 
->   .../bindings/watchdog/st,stm32-iwdg.yaml      |  3 +
->   arch/arm/boot/dts/st/stm32mp135f-dk.dts       |  1 +
->   arch/arm/boot/dts/st/stm32mp15-scmi.dtsi      |  4 +
->   arch/arm/boot/dts/st/stm32mp151.dtsi          | 16 ++++
->   arch/arm/boot/dts/st/stm32mp157a-dk1-scmi.dts |  9 ++
->   arch/arm/boot/dts/st/stm32mp157c-dk2-scmi.dts |  9 ++
->   arch/arm/boot/dts/st/stm32mp157c-ed1-scmi.dts |  9 ++
->   arch/arm/boot/dts/st/stm32mp157c-ed1.dts      |  6 ++
->   arch/arm/boot/dts/st/stm32mp157c-ev1-scmi.dts |  9 ++
->   .../arm/boot/dts/st/stm32mp157f-dk2-scmi.dtsi |  7 --
->   arch/arm/boot/dts/st/stm32mp157f-dk2.dts      |  1 +
->   arch/arm/boot/dts/st/stm32mp15xx-dkx.dtsi     |  6 ++
->   arch/arm/mach-stm32/Kconfig                   |  2 +
->   arch/arm64/boot/dts/st/stm32mp231.dtsi        | 20 +++++
->   arch/arm64/boot/dts/st/stm32mp235f-dk.dts     |  6 ++
->   arch/arm64/boot/dts/st/stm32mp251.dtsi        | 20 +++++
->   arch/arm64/boot/dts/st/stm32mp257f-dk.dts     |  8 +-
->   arch/arm64/boot/dts/st/stm32mp257f-ev1.dts    |  6 ++
->   drivers/watchdog/stm32_iwdg.c                 | 86 +++++++++++++++----
->   19 files changed, 201 insertions(+), 27 deletions(-)
-> 
-> 
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+Set assigned-clock-parents for sdhci0 and add the missing DDR52/HS200
+capabilities and TAP delay properties required for reliable eMMC
+operation on AM62L.
 
-DT patches applied on stm32-next. Config patch has been dropped.
+Fixes: 5f016758b0ab ("arm64: dts: ti: k3-am62l: add initial infrastructure")
+Signed-off-by: Frank Obergfell <frank.obergfell@bytesatwork.ch>
+---
+ arch/arm64/boot/dts/ti/k3-am62l-main.dtsi | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-
-regards
-Alex
-
+diff --git a/arch/arm64/boot/dts/ti/k3-am62l-main.dtsi b/arch/arm64/boot/dts/ti/k3-am62l-main.dtsi
+index 5ee30565b3e3..3a5a9968ebdf 100644
+--- a/arch/arm64/boot/dts/ti/k3-am62l-main.dtsi
++++ b/arch/arm64/boot/dts/ti/k3-am62l-main.dtsi
+@@ -286,11 +286,16 @@ sdhci0: mmc@fa10000 {
+ 		clocks = <&scmi_clk 122>, <&scmi_clk 125>;
+ 		clock-names = "clk_ahb", "clk_xin";
+ 		assigned-clocks = <&scmi_clk 125>;
++		assigned-clock-parents = <&scmi_clk 124>;
+ 		bus-width = <8>;
++		mmc-ddr-1_8v;
++		mmc-hs200-1_8v;
+ 		ti,clkbuf-sel = <0x7>;
+ 		ti,otap-del-sel-legacy = <0x0>;
+ 		ti,otap-del-sel-mmc-hs = <0x0>;
++		ti,otap-del-sel-ddr52 = <0x5>;
+ 		ti,otap-del-sel-hs200 = <0x6>;
++		ti,itap-del-sel-ddr52 = <0x2>;
+ 		status = "disabled";
+ 	};
+ 
+-- 
+2.47.3
 
