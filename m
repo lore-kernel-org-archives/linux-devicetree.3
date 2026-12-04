@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796384972;
-	b=YjJqjOlz6FxFuMs93mfFCZHoRupW5X7HDTw631hz4eiR7mNxGBmRGSiPqtIX61ekuu6r
-	 emaOAFPyFrh6N+lqp3lU808ArJa6kNu4mlnFuq/zQ19rE85Sm3AHxW8YWJ5bVQ0Bpo+pT
-	 PJhA5ztyIVWGX5SVoQt1QHjhxIUq/scOyWlGCaPUrTZw1Vg1taJ05uhRP60xP2/AGtoU3
-	 ORJR7lXNxrblCyMTt2318pMmxTlNoj/VDlopIE/ioJRac22h14hPwj/DSl1ugGr5HU23N
-	 Il/kFrXCKbKAzEhZZxbWoRlMrt24oxjtttphFFQEXR/39r1/3OXTGpW+cpN4F8Lu76A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384972;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5hF9sL4TfezINr/4ryU3/crnrVlHg5NRa8ERB8ziUjw=;
-	b=E2hYiHGEvztaQwdbZWXSKnBiiwoyfrhKLgcORjQAOd/M9E2/ZdN34mtruf72W4m56j0b
-	 jF+yLGISPLEmFVWwRMBqvR1cOEesNO2qbZ91cfN+ryJCu1w0s2bWrf60Wu1eAuHSCLmv2
-	 cbY8AzLuZyxLEGgo7dX2K5oY1yQwllpFAfyihTfrsP/gx5o3C3zbcol8CRcbglODoX9SU
-	 Tjm8m6EUQEjCfx+C8ci9LMltO4EfHE1UhCiRMgIRgWCttK2f+5iuYBSsKTbodgEa7ny7S
-	 yQkTZ0lFcGXgXXMDCYp4eX9G//R3TxV0F2yAFUBlK+Wd79ZLHH0wd8Ls9c/IL7MNo1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsECmizs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88ADE606A339;
-	Fri,  4 Dec 2026 11:49:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsECmizs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796384972;
-	b=3PKmc82yj5RWG3dlzB9wsxe7kcEnTVjAluX4PRvADcOwFwVYuBHY6c0boGpmG4AS5StI
-	 +KOl9hOXGn5VSpVdiAa4gURwqmVyBsPiyQiZFzkz3DQvaTIhInGFHSbhSKyjnCQ0RBuGX
-	 T6ZQ8XpVMNlrt961vrFizqNTOWnTd9LufcBihJjgpvDUcKeb2Hfp3h+D1OHrnjT8MRWgq
-	 5kN4UcFYmTrqHo6GmRWkYVZnaVIViLLVFAkPveupTb4GmJJ2txXF3LD5C3rKVlFzgX5iH
-	 hgj/M+Y4i/CzbygJVe3lmrd/OkJKcnidXqvvtIxz5I6243MXiH4CS6TiTvcR0Q/tEwA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796384972;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5hF9sL4TfezINr/4ryU3/crnrVlHg5NRa8ERB8ziUjw=;
-	b=iq4LcOQ5tCr6pdKToFJ9ZDZe755/QLxIEmyyu6/hcpB0s353Us75nzh/JQbpiniJGO//
-	 W7daAvRyuSCvSFjxztOXW+5IjYZxFcZ/3TorGQPQrTyLJZO/SdrD+1WOPovZYQgCgeGIj
-	 xZ3HauYYkxPOjBQYonLE6iSTIpWohREcCQucYbXnnrRHyyGmn9lpqQX98CAK7o8HsDssi
-	 sZuF0ZMQAuuen/FMEs43UaxsxRD2LqKvc1sMriT+JlS3gJ2dyRjKMiCH/lq5NBz1frSjr
-	 19PmamkAmeM3kOXBPrIssGyOTNI6StNoVqJE8trr6H31jpxYeYVrnvJILLGFGzsFtbw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.16
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796385028;
+	b=J5++eaxSTX4tyh5HpO+mTYTpo5HGUg9d2WfuykZgJ8tNOKvkMQ23O4AzK2kIE2ahayyC
+	 yPG/R1u4byEPXwq/r8h1k2d5XFzngjqGsj0z0KP/W7KYz4GGEe1gsCRQfr6M24j+uROjZ
+	 QRs9Q3ZFX9AnGcyfeny/4i0jbdU1GUfBtR5afYCvEMS/Md82YUnTPpYsvMis1TT2gerz1
+	 oQYqxdDLPBFFonI+SP6R96BcdBQ2qbZSeqUmDUMH43h63JGRZQNagg3Epnr3bbvYOkgxT
+	 SKw4ubSW+LRqPH5MqejMWe4nWoPPX5Y4xkxPcACY98iUCDXDfj68zIdvadTEDcFN2Kg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385028;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4uU2Xc4JwXq7XbXwS75KqSBCnRkpHRpM2NEtBTGDc/o=;
+	b=RdMR2hGgVsOjIX/5GuHArtW+vJ3++A8ZM5yf4Tx0WW7IkSREQU9utmSij4D2K6jgq+tL
+	 9jBD0TYexBS2xBe9/09K5k4SRj6DyfJ6DMVBM/+cJ4F6HzoX2JR9sn1zZadpTqGxToODM
+	 h1ZvkSDpO1UVUT929lAj5zUDhqnwgsbOSFG0C6x/HiQrq6AB9sSZSCIBHVzjhbEJqpz6X
+	 zcW9Za6PazRAMXAosEmAbyiHiR4lilGdb/sLp0l9shP1G+kmDiZSD7ivX9qeYAV/tqY1U
+	 H2mcIStTd+yN+tLsaOqHIO7DJXnEM54aP9P7YZPf9bZzvjSnzHoFZJd0esqVEygl7Hg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=W7TvpYn0;
+	arc=none smtp.remote-ip=185.70.43.16
+Received: from mail-4316.protonmail.ch (mail-4316.protonmail.ch [185.70.43.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8AD391F00A0C;
-	Fri,  4 Dec 2026 11:49:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796384972;
-	bh=5hF9sL4TfezINr/4ryU3/crnrVlHg5NRa8ERB8ziUjw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SsECmizsIa/9Xhbq2DdrJ63Nc/r/VYFUijrf34OTTB0XoRmevRxOg7beNytVT7nDR
-	 kNXlDc2JrO3qfDi0WpjLJJKkKOzPoG8Wd+ngL0zCJgSeDVgghQ2/YNJ3QVb/nNMyup
-	 ryLrH2+IV9cbmibaf2PTf+9k0coi7s8yevC796d5uJnvINrGisAXNJXBI5utJmwi+3
-	 PplFefKtQ105tT+V+L6ubF/WxnQmAlewl9C+zQz1GMVPm1b34nBY2sAag210oo0tYI
-	 nm9viM8/nKMqo0XIQy+g2TNS8koqYotB+NwHMpXWh6P4ud348f3dAejp7JHyqp4sJ3
-	 9C0tq4M6u1/gQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 174DE4DA9F;
-	Fri,  4 Dec 2026 11:49:11 +0000 (UTC)
-From: Ricardo Pardini via B4 Relay <devnull+ricardo.pardini.net@kernel.org>
-Date: Fri, 04 Dec 2026 12:49:09 +0100
-Subject: [PATCH v2 1/2] dt-bindings: arm: rockchip: Add Seeed Studio
- reComputer RK3576 Dev Kit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92AB5606A32C;
+	Fri,  4 Dec 2026 11:50:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92AB5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=W7TvpYn0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796385024; x=1796644224;
+	bh=4uU2Xc4JwXq7XbXwS75KqSBCnRkpHRpM2NEtBTGDc/o=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=W7TvpYn0KmOEXPbeyswN2Iskeauxt+Xi8hDQeXpFMzD6xqOkmcIg06ttqMZYz582Q
+	 VDDhxns0eHaB+WxlS3nf3MPieE0qgW0rebSzLAzizTDiiBIXQm9tp0ezyLH+DYmfQe
+	 RlzAFH1lslAktUHg7jiD882eaEgWxvPuhGOOoL6EFyaIXHa2xgy/Iw+szE2Wo4Bq/3
+	 8Ofp7S6s8GrvTkZNkyDcouysk4kIfV5luzUEuRq+lGxOeIwyg676Rw4jPJGH5al6PY
+	 dD36+85ySDG8dVVVRhrjN5uZvzre2r844B52vZyTHuXCkb+JaHY2iz12gD8MudKHn/
+	 MpB2i6oDyFU/Q==
+Date: Fri, 04 Dec 2026 11:50:18 +0000
+To: bengris32@protonmail.ch
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/4] thermal/drivers/mediatek: Add support for setting sampling mode per SoC
+Message-ID: <4wTi9K04fnCrhDgrfFSk4ukt2BrKBvZqptwSbD0tb_-fwwBdCOU6AW5ZZtTTHleOM6dmRM1OQurmQqgWNtVjcHuwe4mIEB-Tp8V9DsAVaWA=@protonmail.com>
+In-Reply-To: <20261203-mt6797-thermal-support-v1-2-19595fe11814@protonmail.ch>
+References: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch> <20261203-mt6797-thermal-support-v1-2-19595fe11814@protonmail.ch>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 250bbaa41cc61e6827d7d79efa8ad2234fbb3715
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,62 +64,31 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-rk3576-recomputer-devkit-v2-1-d44d449c100e@pardini.net>
-References: <20261204-rk3576-recomputer-devkit-v2-0-d44d449c100e@pardini.net>
-In-Reply-To: <20261204-rk3576-recomputer-devkit-v2-0-d44d449c100e@pardini.net>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Zhangqun Ming <north_sea@qq.com>, Ricardo Pardini <ricardo@pardini.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1003;
- i=ricardo@pardini.net; h=from:subject:message-id;
- bh=cFgv5d2r8WC1J0/sB1273VvTgO3lOmzQAs1/bhhbRdw=;
- b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrEqi1WLUpLqy3pGc6m4ilP4EuxAX9J/lvLAgBL
- fmuY8/KH2CJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCaxKotQAKCRA7Xj/jnsft
- 6Rv3B/9E3GgJKjIK8WFHZHlozXHM2ub4QnIBhG8K7KyIp0sCS+XZTi8Nqges7PN6gSO0wcmuPpv
- 9EreAnMG4WOw3hMMPtIRgYoCEeIaaSwkzc8NdYQAPlU7Eco1lp4OFzbnsC4KwLN7YmnWf6Jzdsz
- Ob+Cn4x1bEEZ+nEMK1WMnISeiNnunQI31rhzgd7G20oZrCkQTm2zErdn+wXRwEaONu2zDu8KGPC
- jl4Szf7hE2aYILlWQeo0KqLa5MBWSwpqDkJBieCGjh6kxmaUevxGOtO8EZU0BD0DrpNdrwHgPoI
- yHdrinZIi8SJKGlM30Kpn9WL9VjxcKyabWMirRlkQorfweAl
-X-Developer-Key: i=ricardo@pardini.net; a=openpgp;
- fpr=AC18230CF6AFEACADC4888933B5E3FE39EC7EDE9
-X-Endpoint-Received: by B4 Relay for ricardo@pardini.net/default with
- auth_id=588
-X-Original-From: Ricardo Pardini <ricardo@pardini.net>
-Reply-To: ricardo@pardini.net
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Ricardo Pardini <ricardo@pardini.net>
+On Thursday, December 3rd, 2026 at 2:03 PM, Ben Grisdale via B4 Relay <devn=
+ull+bengris32.protonmail.ch@kernel.org> wrote:
 
-Add the board compatible for the Seeed Studio reComputer RK3576 Dev Kit,
-a development kit based on the Rockchip RK3576 SoC.
+> From: Ben Grisdale <bengris32@protonmail.ch>
+>=20
+> The auxadc thermal controllers on MediaTek SoCs support hardware
+> sampling, controlled via the TEMP_MSRCTL0 register.
+>=20
+> The sensors on some SoCs may suffer from a certain amount of
+> jitter between readings. To mitigate this, especially on mobile
+> SoCs, MediaTek usually enables this sampling functionality [1].
+>=20
+> Add a new member msr_sample to the compatible data for configuring
+> this on a per-SoC basis. No functional change intended for existing
+> SoCs as the default remains 0.
+>=20
+> Link: https://github.com/helio-x20/linux/blob/helio-x20/drivers/misc/medi=
+atek/thermal/mt6797/src/mtk_tc.c#L898 [1]
+> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+> ---
 
-Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
----
- Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+This makes thermal reporting more stable on the mt6797.
 
-diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
-index 887b0ca640af..124819b94263 100644
---- a/Documentation/devicetree/bindings/arm/rockchip.yaml
-+++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
-@@ -1332,6 +1332,11 @@ properties:
-           - const: sakurapi,rk3308-sakurapi-rk3308b
-           - const: rockchip,rk3308
- 
-+      - description: Seeed Studio reComputer RK3576 Dev Kit
-+        items:
-+          - const: seeed,recomputer-rk3576-devkit
-+          - const: rockchip,rk3576
-+
-       - description: Sinovoip RK3308 Banana Pi P2 Pro
-         items:
-           - const: sinovoip,rk3308-bpi-p2pro
-
--- 
-2.47.3
-
-
+Tested-by: Roman Vivchar <rva333@protonmail.com> # Xiaomi Redmi Note 4 (MTK=
+)
