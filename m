@@ -1,57 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387926;
-	b=tZwaLSfN12XJud8x64vFMCSmB5/wmRxx7G21lPmIaJyiehaAnWiRWz5zf0ytc3fvc/XR
-	 BxVN+/0KBeKSjKCsZY/hP/yGlMTTk/4DMu3BYzfmigG4yHAbLuu89AD3hpabfTTeJqXyH
-	 3e+17LrPL8RBw9igWnKTUU40m0ooYaxFVnHEF48bvA/r28EZgyvE0Dfz46t9fPQ5ZDGKT
-	 bxhC5PiXrNyG6gupRUWuVgzW/PFF2yw5L1WTct7RYAf3lO9ACmLXBaF1Mq5ObOt3J8W9+
-	 1kBbjRbnK4xVs5X+m4YROG+6//z+8X/uCY4b47HSCkxl8NmCmIh9HRWNfXFgO5acDAw==
+	t=1796387928;
+	b=G3ASy4QUmFNTkXIQIU1c5uNtk7ntybnxrKZ9OxpKL5SZSkcsOivnRW+JuMiQz2ixPjXw
+	 InBeZmZSsM3f1qUkS1Fwj9HdoQU2XP4SERhPfOa3cGknn93Fk6Xl413XSsbXy1MMCga3R
+	 16prO+AapD9q/uvk9oj1MocGHaOJ9FhjHIAyitoIvqxbF105otxpSbH8vnduR45h8ZZFz
+	 8Zah5g/KTt9BTOd03bL7qvZN3qeqNl2EYQYSxM8Lez+AHC5TmSzF533U8ooIoiYAyadIs
+	 sXn7N6eLxwiWM+6gojA4xVf9+g67aQ3eBAhypt4U0Noq0YKI98ZYjCLqTWCMZQpb4qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387926;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=+36PKm09LF7tCElj6G+rbp92rgAKmkZXgTd3E3L4zTg=;
-	b=yvaBWNPFSlcXVcA0UdBbJH8204XAWz61g1MnUY6tyRaSBPwFxOge41aRcdwIW0Fa1FTy
-	 V6my1aNQDqUpjVDE2smanstXHTuSxY9kn1Cwswr/KEDDTVszLJQmOQoVyWRpM+iy9nt5F
-	 u+M7n6zz98a5ua7UcTv9M7wY+FmbSRrf7BzQsdGNag33Oxm2wovts4f22rCF/q+d28Sm2
-	 J5aeeTVwQe3HK73vPxLaE1BRBzjA0mPegxhtlxfKYwTCHdhmUGFcKAbaW77uIJzrKIzTF
-	 RGcSH3ady0QGvHN+gBfFB+mrwfSByPjocgB+3b/wHBgAFMN+lFHvmHmhaphIaoXiIhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387928;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=hOfR4Faexaox9MiWrSOqyJGW59YZXYAkx+eYzrnL+og=;
+	b=G0aOQ6jMg564XKDSpPbotvHoT0msdXNCwfDfFTJ6zZr0dIP147fIYRjjlPhPrigyJ111
+	 gLr10wj174wD3m3ZES1JllaTZRl+m9gHa/XgiEaDNA7Pk7cAToRlzYkUC/4nRDEo+8JcY
+	 RX7vEg4SdfqD/RDTPzsAuM1b+t81C08QsrlT408zq/gyyZNyqiVsYqp880IjmUgRzN/ng
+	 V8mrZLhRxAsv4bH/g3QW87DzVSH/g2PTr32ph2sbKMD+ld1y7BzrsHQgcSsfoH12Kl46S
+	 HUrqweK6RKBLQE0AHeomLTEH5NmWAHpveEL7BGk0yHXtFMemfxFnEdMOVtat+n/Ge0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/UIm7SN";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R4GEkjTz;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D66606A322;
-	Fri,  4 Dec 2026 12:38:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C4AC606A322;
+	Fri,  4 Dec 2026 12:38:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C4AC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/UIm7SN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8AFC1F000CE;
-	Fri,  4 Dec 2026 12:38:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387925;
-	bh=+36PKm09LF7tCElj6G+rbp92rgAKmkZXgTd3E3L4zTg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A/UIm7SNbYtb6TUYCBrcbGmd3Jj+jLTqgnOtY99jZCOX8WZXH81HJ18Zihq/X/cUq
-	 yFzq9pZpbrTSm0IdrDBHRzjK5gvQMRmKHQ3JAo/MdEPj/+8FDQzn95U0cl8WFTuXJT
-	 coRXs/wA7ZyxzdUnVMLa2ekxxN+PJuqZU9t2mrMGKL0OT2OKRDVv0Nd8q7yVTur+BN
-	 tx+JN+g5/tmlGgkzYhOjgQ8vOB7fj4NEbIIMN3ejI5zZA0gbbcN57Ja5TBJqoo5cIz
-	 +NPKgThfDE+qDQwHjieqW43lp+bLVAkR8wHkSDeiX6UJ2WrAEIO4iTAG9+ICyj8Qa6
-	 6DLOliuosGomg==
-Message-ID: <sashiko-outbox-249817@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 06/24] ASoC: codecs: wsa884x: add VI sense capture
- DAI
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204113101.1141644-7-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261204113101.1141644-7-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:38:45 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R4GEkjTz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796387927; x=1827923927;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=hOfR4Faexaox9MiWrSOqyJGW59YZXYAkx+eYzrnL+og=;
+  b=R4GEkjTzAZsjLgtko1YY05K7kcdzUcOWXtpe2eL7F3qpcyvP8YBee6Y2
+   oxPsV15+xNO+eppUjTAQpeakSXpf18M4CbUpumiow61KxoUh38r6uc45v
+   4goxDbOuLQe8HOSkFO/TIe/lZyeATxvaIbKdLCwOoJOErmOZHTDWddqRO
+   1t8mZh9euMgyKL+kMTDI8HN94LFjr77pmIvuAuaxphziKpeXwfSh+MLTj
+   wkMvj/gbTSJQKBin4uhGIqNkZhTdtCOohvKOq/Z2ksdJFC+HhHrc4V7kE
+   MylblNedB76+aTHNcQy3cRD3RHRa4Wb5itXuyF7pd2xZzxolEPRuf+yCm
+   w==;
+X-CSE-ConnectionGUID: RX9h06xmTk6DLLTpOCHfMQ==
+X-CSE-MsgGUID: BEWuKr3RS16LWd7KubUOnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5271010"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5271010"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:21:42 -0800
+X-CSE-ConnectionGUID: bcKEbnMzQiqQp+NM43imTQ==
+X-CSE-MsgGUID: Jtu6f8LsQvabRbJpqgeeBQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="15717106"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:21:39 -0800
+Date: Fri, 4 Dec 2026 14:21:37 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Jakkapong Saksrisuwan <me@jakkapong.dev>
+Cc: linux-iio@vger.kernel.org, jic23@kernel.org, andy@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/2] iio: adc: mcp320x: Add support for MCP3302 and
+ MCP3304
+Message-ID: <axKwUeYAWOxVldNc@ashevche-desk.local>
+References: <20261204110214.40106-1-me@jakkapong.dev>
+ <20261204110214.40106-2-me@jakkapong.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,129 +80,43 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204110214.40106-2-me@jakkapong.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ASoC: wsa884x: wsa884x_vi_hw_params() early return restored in
-  later patch
-- [Medium] ASoC: wsa884x: 0-based SoundWire port bitmasks in
-  wsa884x_probe()
-- [Medium] ASoC: wsa884x: wsa884x_vi_hw_params() retains stale VI slave
-  on ON->OFF
---
+On Fri, Dec 04, 2026 at 06:02:14PM +0700, Jakkapong Saksrisuwan wrote:
+> The MCP3302 and MCP3304 are 13-bit output ADCs with pseudo-differential
+> inputs. They share the command frame and channel layout of the MCP3204
+> and MCP3208. The sign bit is not counted toward resolution, which is
+> set to 12.
 
-commit 6c4b9dc62cf97c2e651c0b64607fa0cb3c6ee792
-Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+Did I miss the cover letter?
+Always when there are 2+ patches in a series, provide a cover letter.
 
-ASoC: codecs: wsa884x: add VI sense capture DAI
+...
 
-This commit moves the WSA884x VI sense port from the sink port list to
-the source port list and adds a separate VI capture DAI with its own
-SoundWire stream runtime and DAI ops.
+> --- a/drivers/iio/adc/Kconfig
+> +++ b/drivers/iio/adc/Kconfig
+> @@ -1210,8 +1210,8 @@ config MCP320X
+>  	help
+>  	  Say yes here to build support for Microchip Technology's
+>  	  MCP3001, MCP3002, MCP3004, MCP3008, MCP3201, MCP3202, MCP3204,
+> -	  MCP3208, MCP3301, MCP3550, MCP3551 and MCP3553 analog to digital
+> -	  converters.
+> +	  MCP3208, MCP3301, MCP3302, MCP3304, MCP3550, MCP3551 and MCP3553
+> +	  analog to digital converters.
 
-> diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
-> index f58ce92c46d40..abf9d88ec7a8a 100644
-> --- a/sound/soc/codecs/wsa884x.c
-> +++ b/sound/soc/codecs/wsa884x.c
+No. Study the mailing list archive for linux-iio@ to see how we recommend to
+make this kind of list flexible and scalable.
 
-[ ... ]
+>  	  This driver can also be built as a module. If so, the module will be
+>  	  called mcp320x.
 
-> @@ -1767,6 +1774,29 @@ static const struct snd_soc_component_driver wsa88=
-4x_component_drv =3D {
->  	.num_dapm_routes =3D ARRAY_SIZE(wsa884x_audio_map),
->  };
-> =20
-> +static int wsa884x_vi_hw_params(struct snd_pcm_substream *substream,
-> +				struct snd_pcm_hw_params *params,
-> +				struct snd_soc_dai *dai)
-> +{
-> +	struct wsa884x_priv *wsa884x =3D dev_get_drvdata(dai->dev);
-> +	unsigned int num_ports =3D 0;
-> +
-> +	wsa884x->vi_sconfig.frame_rate =3D params_rate(params);
-> +	wsa884x->vi_sconfig.ch_count =3D 2;
-> +	wsa884x->vi_sconfig.bps =3D 1;
-> +	wsa884x->vi_sconfig.type =3D SDW_STREAM_PDM;
-> +	wsa884x->vi_sconfig.direction =3D SDW_DATA_DIR_TX;
-> +
-> +	if (wsa884x->port_enable[WSA884X_PORT_VISENSE]) {
-> +		wsa884x->vi_port_config =3D wsa884x_pconfig[WSA884X_PORT_VISENSE];
-> +		num_ports =3D 1;
-> +	}
-> +
-> +	return sdw_stream_add_slave(wsa884x->slave, &wsa884x->vi_sconfig,
-> +				    &wsa884x->vi_port_config, num_ports,
-> +				    wsa884x->vi_sruntime);
-> +}
+-- 
+With Best Regards,
+Andy Shevchenko
 
-[Severity: High]
-Does commit "ASoC: codecs: wsa884x: register the die temperature as a
-thermal zone" later in this series accidentally revert this block back to
-returning 0 early when port_enable[WSA884X_PORT_VISENSE] is false?
 
-With that early return restored, vi_sruntime is never configured when
-VISENSE Switch is off (its default state after probe).  After hw_free()
-on an open substream, qcom_swrm_hw_free() calls sdw_stream_remove_master()
-and transitions vi_sruntime->state to SDW_STREAM_RELEASED.
-
-On the next hw_params() and prepare(), qcom_snd_sdw_prepare() only skips
-SDW_STREAM_ALLOCATED and calls sdw_prepare_stream(vi_sruntime), which
-rejects SDW_STREAM_RELEASED with -EINVAL and breaks speaker playback.
-
-If empty VI streams should be skipped instead of adding a zero-port slave,
-qcom_snd_sdw_prepare() and qcom_snd_sdw_hw_free() in commit "ASoC: qcom:
-sdw: add per-direction stream runtimes for multi_direction links" should
-skip both SDW_STREAM_ALLOCATED and SDW_STREAM_RELEASED.
-
-[Severity: Medium]
-Can repeated hw_params() calls without an intervening hw_free() leave the
-WSA884x slave runtime and DP5 port attached to vi_sruntime after VISENSE
-Switch is turned off?
-
-ALSA core (hw_params_state_check()) and ASoC DPCM (dpcm_be_dai_hw_params())
-allow consecutive hw_params() calls without hw_free().  If VISENSE Switch
-is enabled on the first call and disabled before the second,
-wsa884x_vi_hw_params() never calls sdw_stream_remove_slave().
-
-In this patch, sdw_stream_add_slave() sees sdw_slave_port_allocated(s_rt)
-is already true, keeps and reconfigures DP5 from the stale vi_port_config,
-and double-counts ch_count in sdw_config_stream().  Even with the early
-return later in the series, DP5 stays attached and enabled on prepare().
-
-Calling sdw_stream_remove_slave(wsa884x->slave, wsa884x->vi_sruntime) when
-port_enable[WSA884X_PORT_VISENSE] is false detaches any stale port cleanly.
-
-[ ... ]
-
-> @@ -2091,9 +2156,11 @@ static int wsa884x_probe(struct sdw_slave *pdev,
->  					WSA884X_MAX_SWR_PORTS))
->  		dev_dbg(dev, "Static Port mapping not specified\n");
-> =20
-> -	pdev->prop.sink_ports =3D GENMASK(WSA884X_MAX_SWR_PORTS - 1, 0);
-> +	pdev->prop.sink_ports =3D GENMASK(WSA884X_MAX_SWR_PORTS - 1, 0) & ~BIT(=
-WSA884X_PORT_VISENSE);
-> +	pdev->prop.source_ports =3D BIT(WSA884X_PORT_VISENSE);
->  	pdev->prop.simple_clk_stop_capable =3D true;
->  	pdev->prop.sink_dpn_prop =3D wsa884x_sink_dpn_prop;
-> +	pdev->prop.src_dpn_prop =3D wsa884x_src_dpn_prop;
->  	pdev->prop.scp_int1_mask =3D SDW_SCP_INT1_BUS_CLASH | SDW_SCP_INT1_PARI=
-TY;
-
-[Severity: Medium]
-Should sink_ports and source_ports use 1-based SoundWire Data Port bit
-positions instead of 0-based enum wsa884x_port_ids values?
-
-SoundWire core defines source_ports and sink_ports as 1-based bitmasks
-covering Data Ports 1..14, matching dpn_prop[].num (where VISENSE is
-WSA884X_PORT_VISENSE + 1, or DP5).  sdw_slave_sysfs_dpn_init() creates
-dpN_src and dpN_sink sysfs groups directly from each set bit.
-
-As written, source_ports sets bit 4 (dp4_src) instead of bit 5 (dp5_src),
-and sink_ports exposes an invalid dp0_sink and a misnumbered dp5_sink.
-
-Using GENMASK(WSA884X_MAX_SWR_PORTS, 1) & ~BIT(WSA884X_PORT_VISENSE + 1)
-and BIT(WSA884X_PORT_VISENSE + 1) matches the 1-based dpn_prop numbers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113101.1141=
-644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D6
