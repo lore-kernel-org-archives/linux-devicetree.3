@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366069;
-	b=BcrFNowYEFz4COgwRNuIGagvKb2B8rtdqwbETsv6pUAWbO9g7Rne6wWkGLSfhSGUR5lo
-	 F45tjaMz6PVnEoLlZsH7pNJLlLt++3ehcrlWwEySLG6mz9o3WZRexgsadO5eHa3xv7lSk
-	 iiiakMpU/oSJNu+TwVF0MstxNh6EV14iWhe6ZmlF4ml/AIdH2Ld6GihnYob2EL0i/U7Py
-	 Xm4gqK5PHuG8uEcmZU1grflOEdfpu/2hl/5lAkrVmqd0jx05uWDi2JJjYh9T4vW4+HomC
-	 VOcoSzsWqvRS0gfq9c3A3ZXayZZjHdgSvxWeTaBtrRY+PllzCHQSzl/WwA7JoF6anNA==
+	t=1796366075;
+	b=maj1weuzrsLY7wK4zPENHwWbyKodl5jTEqi22b8YKs6LClQ2tc7/DYuDvXZR2CjJ+xLd
+	 c3P4Ooa/LWzgS+SPhhZgFiuKFuYU1R7iRZlHRGMxeSJohbqKx58mMOBKvT8bOLELzSvhm
+	 hsvDInEKlxdeX82Y1+yfd80V1Ed8Z7hJAbz7l9s8gkivFYIGc4j1RoKM3LE07KmKaRVCY
+	 2cKThP+/CDISLxoEzfoO8/1+/v0bUVVrcqffoy7T3KHpFaH1bzrfPBzXX6nDkcB+E+bQt
+	 Ws/SdD9PefPi4Fkxt9kEXBbvWwA0drcJs7/er86S5iJXNioWQN4FHLUH5/9yoCuAxbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366069;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366075;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zoynkAemJXmXw1Fh4zYuidiF+x9o2deDI+/Wi22B9nE=;
-	b=djss+B+vUXNxU+T0xDu98NwHuzriBw4VDWbwSVaRBmPlf4AtMN6itPAYZjWAYua3e46+
-	 TPMtKD4qI+su/p2sAjM0A3vbpphG6AAVLfPAbGrx/2wtQHQigscvfRvFc3L2bPSVjOY88
-	 R7vcWjYpuwkSKFnGAngKAdkMyQ5eFinHeSzBhwWrY5KA3M5rh841cwWgiP//Gi8gT0TJw
-	 QSF3GTW8k4uzsadusGUWU8+ajrx6WYJHyL6HaOcFIsBEbOi3rJQNKLLAt43g1ka5bzzsZ
-	 DLUN32+PauArqIbSWH0/k9FHjdn/ADetkQwyUhNLhMP+vVZDFd1t0U4VCN71dRIYbKg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Zwlr6vjs72nzXpnTCYnXhWeb5X2RxLPNK9SiewKgURY=;
+	b=xxe9PnalnHkpneYT5LE/bs7AbJ4pwGL/T9FBhLXkZZxL8n82gs7jhefO4/ZWQPe/G6yO
+	 BQTQIIx5BD8lp+Ccww/eLm0Lmxu1yrPM1z05N/NhyaTsAlOQT9jJEGme6mdoXn9yWNZPy
+	 aTK/2T031DoKK6CdcgDuzbuWqe614T3VMqtD97lW59dn9pAMoJfwyt7Aily+/v62seiEO
+	 WW51v3Rf4smRnNhJN+8Vz4yxk/FSNYqgxlgMttnry7VLg9sYOFkPfoYlal6KWBkJoGIoR
+	 URcantiZAji9Li0vSsS2SGucMmv/OjHeU9SD9H6MSpmd1+qlXcwAjKyc/McxYYETPOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PjlEKoKR;
-	arc=none smtp.remote-ip=209.85.167.43
-Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z8dhEKRC;
+	arc=none smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7692E606A333
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:34:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7692E606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B177F606A68F
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:34:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B177F606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PjlEKoKR
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c1c0c8d61aso402604e87.1
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 22:34:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z8dhEKRC
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3afebb70b8dso4962711fa.0
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 22:34:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796366068; x=1796970868; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zoynkAemJXmXw1Fh4zYuidiF+x9o2deDI+/Wi22B9nE=;
-        b=PjlEKoKRj26KIvnnbc/z8tvUHSs50z9wkqIm8b2qvmOLPsyJaDcwne6n4zjnGNacCO
-         DT7lVumS/T7L3y+b2irXmOWhh63UCAIxkw/ofzZaYbnV2iM0fUPPgW2H3PUUmI8Wzuux
-         t+MiJsXndeinhEuF1Y96CL5HcOBcVyNj32Njb+gvpsExMvXYpXEzGW2eodXN86quqi/Q
-         iWROOYMkK5bVlwTU/AruzsIumIpB/XRbKhNcUoxEWkx4nSO6IT0DrguIqM1ojakVmrpG
-         wdQm9aWccnE+OAaBwvSsfhB1qFkjs7Iphzet7bRS7sFzeRcyLYYHUskFMh0grrErYHsp
-         vsrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796366068; x=1796970868;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796366073; x=1796970873; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=zoynkAemJXmXw1Fh4zYuidiF+x9o2deDI+/Wi22B9nE=;
-        b=ubPxwYTWYxl+LTIMAQMgfeToOmR84c64OAlJBHxb7LQhYubiBFZdCX+qOuWMdcb5Id
-         DyIMNzgQl5DwVO0N5KqDzFoQ3Ok2gKX1/vHEuZD68mTVq686d4TcRvPa2TmxwRxbVmOi
-         snR8x/m+TpDxc3hvKdM6ApB5009W3ZUwypBnzBo+KYqt3qV10gmEXdAgnPzrbgT5AZIy
-         9dx4NgZe9QPbVNAAh+P2LnlwzlbmTQbtZonSKpTPUm3eH1JxZ4DWW8LxWooBo1cjPhj5
-         1aLAUME9BfnyShcRaiYBpii/5gPpI8arxDmGHRF6BOmbAg+qpzdTlwMleDFsgGgQ0tzN
-         OsfQ==
-X-Forwarded-Encrypted: i=1; AL+hErGp0uLyo9jDlm939+FbxLZr193oqP19IqWHQncUA9mSQIbWCSJbwHsTRIf6qCcIz/fJq3/qo0M7+/pI@vger.kernel.org
-X-Gm-Message-State: APuU4Z8pRSOar12gt7CDDuzTLKptCxJPd3/XIDyFzU8KBNA097fDRwCZ
-	AS/hgODBLicqLbN/SJLmCKO0o0nqCT45qZRgJ/EkII78ZJqfTMElf0sm
-X-Gm-Gg: AZFdTZdAwSLZqPJ8Nsql/ngOZ2mVyoicnjLNqvbEjQIRC6r5FlIac00hHakhTDxohBR
-	YWsL1T2ZwBQC3hpOMfOFxI/YjdZ8LvONMlxB0zg4rajCFuz+o3fdghHwKqE/KUBKU/s+XBk+wS2
-	dYDOw2J9Rg2E9klIFhsuPQIk0WykEJuihPZbzqMOrV8P7zvdCwe95IYxDFXetKw45SkZjWlY3SH
-	JnrlbzXsDAfmd+SdLE0svQHaU1Iy8GJ8Oa8Y4krWdW+LRDWbmrkLRX3Cyw69mQhGaPU/D1vSxSs
-	cn2Bc7uA5RRVcAex7M+WTs/2/mPeUCU//6OjVC9JddJWlEFanQeKMAiuVEob3UAKt6itWqgLnoY
-	EJCRAbpOx+yM4h2USzKUz1IN34NC/tUkq3wIlWfaoT4D7TKmRO5NxmgWrhfLttCE69Pfq5cmXPo
-	fb0yGDunxWPaewfgigbkbbvkr4xbHOUvlq3Kmgx87sYVYmsedTBBvWBxFHn3wNUwTaN/YePq8Bb
-	d7NuSEmwwIxbXB1JJ366LG2vtWnp0xOmJ9hmX9yq+yCHDL1iF5rsS2VOsI2rYQSLwKs9EMaCA8u
-	4/4xpZLCfjxV7WD6610QYOjqEQdVgn9zAHlzZbcX0hWvqatuCpVygvX13IX3f7zKQGbYfwaLTPb
-	qiVxrZKHEog==
-X-Received: by 2002:a05:6512:108d:b0:5c1:597d:aa93 with SMTP id 2adb3069b0e04-5c386170899mr221866e87.24.1796366067554;
-        Thu, 03 Dec 2026 22:34:27 -0800 (PST)
+        bh=Zwlr6vjs72nzXpnTCYnXhWeb5X2RxLPNK9SiewKgURY=;
+        b=Z8dhEKRC/WZzNc82Bt8VLA+ITir852PBw5jFi74sboz8YYRyuyP29Kl08Wxx6m7G28
+         k/Uw7DivIMS+XhdmIhJDoIu7d5rFFpYiUiaYIKygY8zYTa6lO/fq8O7e4rnxo45KRnzg
+         wl/2Oqv1eI0/VsWZU9S1nrlZ6aRpVkFpek5X5u/qh7Jf6MIxCD0V5vjMpuaHIoPJ4NLW
+         fFpIbaDDSVevS9oJJR9nTN/4VRdiFc+2NgDtDpODWU5Q2BbLBHNIEyKnF55T1OgHXyEa
+         z6x7JqGK3IABLc6atXFuT64velEwT7GSImcKs+HXQaksXxDjmY8g13E00k+vZUREMZ8l
+         O2mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796366073; x=1796970873;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Zwlr6vjs72nzXpnTCYnXhWeb5X2RxLPNK9SiewKgURY=;
+        b=HlBwgMR2fmRW0D6asTYvp+BqmFkcREr0A5CPS05SKMA0K0SJhfU9AFgHo/FKwAk6tv
+         RROwZJ/FgmHmgokGyE9+EDH5IUcTM4DuV/96ZDgxl3B65oo8Aceto8Ot5duGWo9TGEoJ
+         b3mn8SAtcvBUznB6GywLCOtyrY/eEpUWW5/7nKS0oXzbNKgd3TPinANIWacr0jI8GdnE
+         WsNhHc4GQ34daj7UKpHTglwyofvR6FTdsO582hSU5Vqp2px2MVAzd68wwLgSL6ugFvFs
+         RnVTvHXi0LYTCWgCh+d3K7fGbm66IDle/leJBfbCENNXN7xShku18tZh6HYmXtGCUFFv
+         67Tg==
+X-Forwarded-Encrypted: i=1; AL+hErEw1yy+cASjHKtmDgZdiK+wluA3wWUVXHjgyT8iI4B5lwDK3K1n1e8GGOSWYuOmox5xQ2OpoEdjPd5Q@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Jso86FsQontPAht6KwtscIZ3rqYlxQBUH+ErddTb+HJom1D+5
+	UcWpPRxWXX/iBk/OvjqU1bjjPPvuT3lm9eH0KGnwl+ws+1+hc3zSrUl6
+X-Gm-Gg: AZFdTZedQVBo/dUa7queOaJdpgh62iXV+cwz4IJHGTadaEgutdQEaF3yAP1R65HdrXC
+	vCEjR0tp8INOLZl/Uzj04I7xfajhlOQRWWN4j4gc0TirLrK25s2rXvfe1GNzQcywATNNstz5iTr
+	TJgRF/RnsSkFbTcAQb/8rLqX7vwKgtEhz0gu7wfN8UgXk5Nw6JrT3EitqD8Qa6aoTIgKkmkn+DM
+	vHNfZZLSLOEyvD2Wz6hYyC4TucEdy+WmHQngF2DTUEFn9/jHyeG6VmWd6mSvx6p3ps4fZ/yOFSa
+	VqWSFT3Uo+Fai+8pTST/8jgB1zb2iKCrfNcQGtfMrOpXUiiRUW8zddmLtp1mMgqiQveqSC+agR3
+	7JPz5WAdrhNANtVrHbweNR2pKt8D5B0V0EVNr5NXs+Di8Erj/F1YwOFeoDBdB4T520KUCCkx8aT
+	kytwXXb3FSxau4fZSBO1gLvU0ccKdHC4zBPJld2L0HvwqMaEEwemo7ocEEva/H6Qr0FmkPNSUfu
+	WBKmfYTgd6hvvwTaEsSJSxUoU7bqOIIxZaz2VJVD60vDS6jnkrHVogFfQW0IHP265RUW4ePGiHr
+	8921vo2o1kXvUXEkrUkwUwWh0FEl7K6Y7QozCW5jaL6osHBSsGNEc8yrCIeVeYvI4sQtWbj78vo
+	qgZp+vj0VkQ==
+X-Received: by 2002:a05:651c:111b:b0:3af:fe52:1b87 with SMTP id 38308e7fff4ca-3b0045177dbmr2393771fa.28.1796366072846;
+        Thu, 03 Dec 2026 22:34:32 -0800 (PST)
 Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037ad2adsm4446611fa.26.2026.12.03.22.34.25
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037ad2adsm4446611fa.26.2026.12.03.22.34.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:34:25 -0800 (PST)
+        Thu, 03 Dec 2026 22:34:32 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Hans de Goede <hansg@kernel.org>,
 	Andi Shyti <andi.shyti@kernel.org>,
@@ -91,10 +92,12 @@ To: Hans de Goede <hansg@kernel.org>,
 Cc: linux-i2c@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] platform/asus: Add driver for ASUS Transformer's Dock
-Date: Fri,  4 Dec 2026 08:34:12 +0200
-Message-ID: <20261204063414.63617-1-clamor95@gmail.com>
+Subject: [PATCH v2 2/2] platform/asus: Add driver for ASUS Transformer's Dock of Tegra based devices
+Date: Fri,  4 Dec 2026 08:34:14 +0200
+Message-ID: <20261204063414.63617-3-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261204063414.63617-1-clamor95@gmail.com>
+References: <20261204063414.63617-1-clamor95@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,49 +110,344 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+From: Michał Mirosław <mirq-linux@rere.qmqm.pl>
+
 The ASUS Transformer dock used by Tegra-based devices has an extended I2C
 bus where certain devices are hot-pluggable and their presence
 is indicated by a GPIO line. The set of hot-pluggable devices must be
 predetermined and static.
 
-Tegra20 and Tegra30 Transformers have EC and dockram clients on this line,
-while TF600T and Tegra114 Transformers have hid-over-i2c keyboard,
-touchpad and EC here.
-
-I have tried to submit this patch in more generic way, but I was rejected.
-More details: https://lore.kernel.org/lkml/20251013060018.43851-1-clamor95@gmail.com/
-
+Signed-off-by: Michał Mirosław <mirq-linux@rere.qmqm.pl>
+Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
-Changes in v2:
-- schema moved to connector
-- added i2c child node into schema to describe i2c-controller part
-- added port node to link to tegra USB controller
-- added usb node to describe usb-controller part (hub, card-reader)
-- added connector nodes
-- added I2C and ARCH_TEGRA depencency in Kconfig
-- switched parent->algo->* with __i2c_transfer() and __i2c_smbus_xfer()
-- added gpiod_get_value_cansleep() check in interrupt handler
-- fixed parent_np and parent checks in the probe
-- switched of_find_i2c_adapter_by_node() > of_get_i2c_adapter_by_node()
-- added gpiod_to_irq() chech in the probe
-- added i2c-device parsing from dedicated i2c node
----
-
-Michał Mirosław (1):
-  platform/asus: Add driver for ASUS Transformer's Dock of Tegra based
-    devices
-
-Svyatoslav Ryhel (1):
-  dt-bindings: connector: Document ASUS Transformer's Dock
-
- .../connector/asus,transformer-dock.yaml      | 171 +++++++++++
  drivers/platform/asus/Kconfig                 |  12 +
  drivers/platform/asus/Makefile                |   1 +
  drivers/platform/asus/asus-transformer-dock.c | 282 ++++++++++++++++++
- 4 files changed, 466 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/connector/asus,transformer-dock.yaml
+ 3 files changed, 295 insertions(+)
  create mode 100644 drivers/platform/asus/asus-transformer-dock.c
 
+diff --git a/drivers/platform/asus/Kconfig b/drivers/platform/asus/Kconfig
+index 0219418ce3523..04ca3105cf5ed 100644
+--- a/drivers/platform/asus/Kconfig
++++ b/drivers/platform/asus/Kconfig
+@@ -113,6 +113,18 @@ config ASUS_ARMOURY
+ 	  To compile this driver as a module, choose M here: the module will
+ 	  be called asus-armoury.
+ 
++config ASUS_TRANSFORMER_DOCK
++	tristate "ASUS Transformer Dock for Tegra based devices"
++	depends on GPIOLIB
++	depends on I2C && OF
++	depends on ARCH_TEGRA
++	help
++	  Say Y here if you want support for ASUS Transformer Dock for
++	  Tegra devices.
++
++	  This driver can also be built as a module. If so, the module
++	  will be called asus-transformer-dock.
++
+ config ASUS_WMI
+ 	tristate "ASUS WMI Driver"
+ 	depends on ACPI_WMI
+diff --git a/drivers/platform/asus/Makefile b/drivers/platform/asus/Makefile
+index 7bb25cba4853d..f130141dda534 100644
+--- a/drivers/platform/asus/Makefile
++++ b/drivers/platform/asus/Makefile
+@@ -10,5 +10,6 @@ obj-$(CONFIG_ASUS_ARMOURY)	+= asus-armoury.o
+ obj-$(CONFIG_ASUS_WMI)		+= asus-wmi.o
+ obj-$(CONFIG_ASUS_NB_WMI)	+= asus-nb-wmi.o
+ obj-$(CONFIG_ASUS_TF103C_DOCK)	+= asus-tf103c-dock.o
++obj-$(CONFIG_ASUS_TRANSFORMER_DOCK)	+= asus-transformer-dock.o
+ obj-$(CONFIG_EEEPC_LAPTOP)	+= eeepc-laptop.o
+ obj-$(CONFIG_EEEPC_WMI)		+= eeepc-wmi.o
+diff --git a/drivers/platform/asus/asus-transformer-dock.c b/drivers/platform/asus/asus-transformer-dock.c
+new file mode 100644
+index 0000000000000..a3f5e5ddcb0c7
+--- /dev/null
++++ b/drivers/platform/asus/asus-transformer-dock.c
+@@ -0,0 +1,282 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++
++#include <linux/delay.h>
++#include <linux/device.h>
++#include <linux/gpio/consumer.h>
++#include <linux/i2c.h>
++#include <linux/interrupt.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/property.h>
++#include <linux/slab.h>
++
++#define ASUS_TF_DOCK_ATTACHED		0
++
++struct asus_tf_dock_priv {
++	struct i2c_adapter adap;
++	struct i2c_adapter *parent;
++	struct device *dev;
++	struct fwnode_handle *i2c_fwnode;
++	struct gpio_desc *gpio;
++	unsigned long state_flags;
++};
++
++static inline struct i2c_adapter *asus_tf_dock_parent(struct i2c_adapter *adap)
++{
++	struct asus_tf_dock_priv *priv =
++		container_of(adap, struct asus_tf_dock_priv, adap);
++
++	return priv->parent;
++}
++
++static int asus_tf_dock_master_xfer(struct i2c_adapter *adap,
++				    struct i2c_msg msgs[], int num)
++{
++	struct i2c_adapter *parent = asus_tf_dock_parent(adap);
++
++	return __i2c_transfer(parent, msgs, num);
++}
++
++static int asus_tf_dock_smbus_xfer(struct i2c_adapter *adap, u16 addr,
++				   unsigned short flags, char read_write,
++				   u8 command, int protocol,
++				   union i2c_smbus_data *data)
++{
++	struct i2c_adapter *parent = asus_tf_dock_parent(adap);
++
++	return __i2c_smbus_xfer(parent, addr, flags, read_write, command,
++				protocol, data);
++}
++
++static u32 asus_tf_dock_functionality(struct i2c_adapter *adap)
++{
++	u32 parent_func = i2c_get_functionality(asus_tf_dock_parent(adap));
++
++	return parent_func & ~I2C_FUNC_SLAVE;
++}
++
++static const struct i2c_algorithm asus_tf_dock_algo_i2c = {
++	.master_xfer = asus_tf_dock_master_xfer,
++	.functionality = asus_tf_dock_functionality,
++};
++
++static const struct i2c_algorithm asus_tf_dock_algo_smbus = {
++	.smbus_xfer = asus_tf_dock_smbus_xfer,
++	.functionality = asus_tf_dock_functionality,
++};
++
++static const struct i2c_algorithm asus_tf_dock_algo_both = {
++	.master_xfer = asus_tf_dock_master_xfer,
++	.smbus_xfer = asus_tf_dock_smbus_xfer,
++	.functionality = asus_tf_dock_functionality,
++};
++
++static const struct i2c_algorithm *const asus_tf_dock_algo[2][2] = {
++	/* non-I2C */
++	{ NULL, &asus_tf_dock_algo_smbus },
++	/* I2C */
++	{ &asus_tf_dock_algo_i2c, &asus_tf_dock_algo_both }
++};
++
++static void asus_tf_dock_lock_bus(struct i2c_adapter *adap, unsigned int flags)
++{
++	i2c_lock_bus(asus_tf_dock_parent(adap), flags);
++}
++
++static int asus_tf_dock_trylock_bus(struct i2c_adapter *adap,
++				    unsigned int flags)
++{
++	return i2c_trylock_bus(asus_tf_dock_parent(adap), flags);
++}
++
++static void asus_tf_dock_unlock_bus(struct i2c_adapter *adap,
++				    unsigned int flags)
++{
++	i2c_unlock_bus(asus_tf_dock_parent(adap), flags);
++}
++
++static const struct i2c_lock_operations asus_tf_dock_lock_ops = {
++	.lock_bus = asus_tf_dock_lock_bus,
++	.trylock_bus = asus_tf_dock_trylock_bus,
++	.unlock_bus = asus_tf_dock_unlock_bus,
++};
++
++static int asus_tf_dock_recover_bus(struct i2c_adapter *adap)
++{
++	return i2c_recover_bus(asus_tf_dock_parent(adap));
++}
++
++static struct i2c_bus_recovery_info asus_tf_dock_recovery_info = {
++	.recover_bus = asus_tf_dock_recover_bus,
++};
++
++static int asus_tf_dock_activate(struct asus_tf_dock_priv *priv)
++{
++	int ret;
++
++	if (test_bit(ASUS_TF_DOCK_ATTACHED, &priv->state_flags))
++		return 0;
++
++	/*
++	 * Store the dev data in adapter dev, since
++	 * previous i2c_del_adapter might have wiped it.
++	 */
++	priv->adap.dev.parent = priv->dev;
++	device_set_node(&priv->adap.dev, priv->i2c_fwnode);
++
++	dev_dbg(priv->adap.dev.parent, "connection detected");
++
++	ret = i2c_add_adapter(&priv->adap);
++	if (!ret)
++		set_bit(ASUS_TF_DOCK_ATTACHED, &priv->state_flags);
++
++	return ret;
++}
++
++static void asus_tf_dock_deactivate(struct asus_tf_dock_priv *priv)
++{
++	if (!test_bit(ASUS_TF_DOCK_ATTACHED, &priv->state_flags))
++		return;
++
++	dev_dbg(priv->adap.dev.parent, "disconnection detected");
++
++	i2c_del_adapter(&priv->adap);
++	clear_bit(ASUS_TF_DOCK_ATTACHED, &priv->state_flags);
++}
++
++static irqreturn_t asus_tf_dock_interrupt(int irq, void *dev_id)
++{
++	struct asus_tf_dock_priv *priv = dev_id;
++	int state;
++
++	/* debounce */
++	msleep(20);
++
++	state = gpiod_get_value_cansleep(priv->gpio);
++	if (state < 0)
++		return IRQ_NONE;
++
++	if (state)
++		asus_tf_dock_activate(priv);
++	else
++		asus_tf_dock_deactivate(priv);
++
++	return IRQ_HANDLED;
++}
++
++static void wrap_fwnode_handle_put(void *fwnode)
++{
++	fwnode_handle_put(fwnode);
++}
++
++static void wrap_i2c_put_adapter(void *adapter)
++{
++	i2c_put_adapter(adapter);
++}
++
++static void wrap_asus_tf_dock_deactivate(void *priv)
++{
++	asus_tf_dock_deactivate(priv);
++}
++
++static int asus_tf_dock_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct device_node *parent_np;
++	struct i2c_adapter *parent;
++	struct asus_tf_dock_priv *priv;
++	bool is_i2c, is_smbus;
++	int irq, err;
++
++	priv = devm_kzalloc_obj(dev, struct asus_tf_dock_priv);
++	if (!priv)
++		return -ENOMEM;
++
++	platform_set_drvdata(pdev, priv);
++	priv->dev = dev;
++
++	priv->i2c_fwnode = device_get_named_child_node(dev, "i2c");
++	if (!priv->i2c_fwnode)
++		return dev_err_probe(dev, -ENODEV, "Failed to parse i2c node\n");
++
++	err = devm_add_action_or_reset(dev, wrap_fwnode_handle_put, priv->i2c_fwnode);
++	if (err)
++		return err;
++
++	parent_np = of_parse_phandle(dev_of_node(dev), "i2c-parent", 0);
++	if (!parent_np)
++		return dev_err_probe(dev, -ENODEV, "Failed to parse i2c-parent\n");
++
++	parent = of_get_i2c_adapter_by_node(parent_np);
++	of_node_put(parent_np);
++	if (!parent)
++		return dev_err_probe(dev, -ENODEV,
++				     "Failed to get parent I2C adapter\n");
++
++	priv->parent = parent;
++
++	err = devm_add_action_or_reset(dev, wrap_i2c_put_adapter, parent);
++	if (err)
++		return err;
++
++	priv->gpio = devm_gpiod_get(dev, "detect", GPIOD_IN);
++	if (IS_ERR(priv->gpio))
++		return dev_err_probe(dev, PTR_ERR(priv->gpio),
++				     "Failed to get detect GPIO\n");
++
++	is_i2c = parent->algo->master_xfer;
++	is_smbus = parent->algo->smbus_xfer;
++
++	priv->adap.algo = asus_tf_dock_algo[is_i2c][is_smbus];
++	if (!priv->adap.algo)
++		return -EINVAL;
++
++	snprintf(priv->adap.name, sizeof(priv->adap.name),
++		 "asus-transformer-dock (master i2c-%d)", i2c_adapter_id(parent));
++	priv->adap.owner = THIS_MODULE;
++	priv->adap.lock_ops = &asus_tf_dock_lock_ops;
++	priv->adap.class = parent->class;
++	priv->adap.retries = parent->retries;
++	priv->adap.timeout = parent->timeout;
++	priv->adap.quirks = parent->quirks;
++	if (parent->bus_recovery_info)
++		priv->adap.bus_recovery_info = &asus_tf_dock_recovery_info;
++
++	err = devm_add_action_or_reset(dev, wrap_asus_tf_dock_deactivate, priv);
++	if (err)
++		return err;
++
++	irq = gpiod_to_irq(priv->gpio);
++	if (irq < 0)
++		return dev_err_probe(dev, irq, "Failed to request IRQ\n");
++
++	err = devm_request_threaded_irq(dev, irq, NULL, asus_tf_dock_interrupt,
++					IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING |
++					IRQF_ONESHOT | IRQF_SHARED,
++					"asus-transformer-dock", priv);
++	if (err)
++		return dev_err_probe(dev, err, "Failed to register IRQ %d\n", irq);
++
++	irq_wake_thread(irq, priv);
++
++	return 0;
++}
++
++static const struct of_device_id asus_tf_dock_of_match[] = {
++	{ .compatible = "asus,transformer-dock" },
++	{ },
++};
++MODULE_DEVICE_TABLE(of, asus_tf_dock_of_match);
++
++static struct platform_driver asus_tf_dock_driver = {
++	.driver	= {
++		.name = "asus-transformer-dock",
++		.of_match_table = asus_tf_dock_of_match,
++	},
++	.probe = asus_tf_dock_probe,
++};
++module_platform_driver(asus_tf_dock_driver);
++
++MODULE_DESCRIPTION("ASUS Transformer's Dock for Tegra based devices");
++MODULE_AUTHOR("Michał Mirosław <mirq-linux@rere.qmqm.pl>");
++MODULE_LICENSE("GPL");
 -- 
 2.53.0
 
