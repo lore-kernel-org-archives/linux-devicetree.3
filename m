@@ -1,67 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796343351;
-	b=AooKHkUpVFaNiBsSRgW3UfPzWAXBxxlbyM2TUPPZteR1QA8m6EzlGN0tafaKPu9oIttw
-	 dFwlk3hmvmsB8Fv4EwsDAFl46z3CpCY/PC48Dvd1divkWLlvgvx9Nj/SlMZpQEtEW8sZ0
-	 bsTH+8KUELTEsuV4sk8PXxufz1RtMCnSvP4uuxxksiJoviLbHozUCQBkHqv28eivkxA5L
-	 okiecL522oiwwoAOOPJdX+4p//zB/LerxA/GGeqgHWfkGmJ9dK/mw73TVt7n0MM9JORs9
-	 3ZCUzhMEwKB1QViEE9FFyGtMHcgA3aCOxAJJydAOK7G8+UhqDrD/shnwQ4rPzSw5EqA==
+	t=1796343549;
+	b=lE3psIxXnsLHVTcjPDmflSefiieqOCxj13a9/Eo23JrJE+wxNluxwyjZBEeTe7ONWmM9
+	 L9qnaxV/owcGHpdXHOWT5c+f/4rmXD5s82+O/qwizPkT8suUAFTP94yEJy+/cSIfZUmxQ
+	 9YT+GGjvFneIceqQ1UFKno6EDT+zkLYQ4jlHawB+LO7PhVuG0tZmHi7/43tVaoKhrkwsj
+	 gnI3M3pz2/6DvgMB8NwYFCaQGUInPLsy2DssE7zVNuh2Sfv37aa24zzVZ/S/5K5nSjvmX
+	 aHUwzsYgr+9WP5l/LROL5SfetH3a8jsGtNwzK0E4KxSrrCdURUBLZI01H2pM87nHa6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796343351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796343549;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5z6KznWpyhqmPsgVyvMAStGSvo7JHpZ3UYLUKPgCygA=;
-	b=vvuasnbeegUY1/BHYwIB3W07AvX7ON7DX/SuH72ETchgh2RR/VE8E/7qiWess9aR3pnL
-	 VgKh632vwv4TkJveyC0dEpO4f88z2YGDHMzb8ihKqqIwkb89JiqPAapo4nu3q68TgFxkS
-	 6C4Tpr4oSo/t4vUPAmZqR0vsZ76J/zMzbGb0oi7UujLB4+U8YmT4A8+7b0PxLp6lkPzL6
-	 NK3+iv8mx5KziQZHRa809eDna32i8A3sZI34fCvUitBpn1Z9DvD6WI69q05b6shoPXXJV
-	 R8wkEtOfvu6LuJKG5GoThkk1UUlDRmJsIJ94myWjWK5+IUfdUygWFrpxaL51WKxjiIw==
+	bh=6zTcgF6wCSiSWQ+mNENdjQ+rU75SN7uC8kYs1fbXa2U=;
+	b=vpJVT5xGAF2K6Q783DpPsILFhPkNRqjSW9m9y7uZtAwpATbSrDcT2IhUgupKjDXhmW8V
+	 3StXMcMQXwQVPPswCONUQwGdqo48BxJwxqtXenryYASHHnuf1X2pckcqGxDz1212W7g/r
+	 q26RO7Tmxus527mnWam35wClnd1zI7B0GKLftjHImuS/Cginjk2uO8Zi1hLluUo/jn/ne
+	 E4ghLDSBtdd7TKZ8S/6PqpKzQNZ8JSSkkm4Y1bHzC/kx4tk+0n8Vak8RPx+HCXOu89rFX
+	 Wc6bIZQ+n0OcUPlecsxvcYSvxsGlYALmSlu42o5ADX8qNy232CIm8UHqeE0vfAxjt4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIK4NmTF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=in0UfI5p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38DFD606A322;
-	Fri,  4 Dec 2026 00:15:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47211606A32D;
+	Fri,  4 Dec 2026 00:19:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIK4NmTF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BDC71F000C2;
-	Fri,  4 Dec 2026 00:15:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=in0UfI5p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E6EC1F000C2;
+	Fri,  4 Dec 2026 00:19:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796343350;
-	bh=5z6KznWpyhqmPsgVyvMAStGSvo7JHpZ3UYLUKPgCygA=;
+	s=k20260515; t=1796343548;
+	bh=6zTcgF6wCSiSWQ+mNENdjQ+rU75SN7uC8kYs1fbXa2U=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZIK4NmTFmdq+vXKJd//pUQWXONJjkak5UW1RXWMtBwa6nj09s2sCxTCD6mLfnhChq
-	 9aTG+L5oubM2G10xQ3fV0CV6HrvmI1UKn/mVx6BW3+Zlwb9e3Rlp064vbWOb4EF+dk
-	 lnS2pky4QtdC7155/Z7jY52Id40iPlKlAGhbH9I+arMn7WS8bf9w0xssdjuMGBc2Kb
-	 aOuyfFOsFvuJiB6txMjao08EqC7I+NdYwlxP3X8X/+D63UG/efDRp7+tRvSTMU5KGC
-	 klhIcZ9EsQo2UzIdLASej7PljaVTd/jQQ16ojT9kqxgb0yuLKMZrhSh62HsUoYR0xO
-	 GCWgp3W2HbHdw==
-Date: Thu, 3 Dec 2026 18:15:49 -0600
+	b=in0UfI5pCQSgSIG4UyObsf7OpMggmIVyOLZ4XfuVDWg0fgYloW8XA6Fu2Kv9zR276
+	 PHoKPASFehvzhsHJKCnU1sBkEuTaSP5l070B0+I5wJ0cV4MlS6t1ibwyzThgm3yCMJ
+	 mzLGVpZSorze1c8HNXg5CnnJI29oyIHDRwdMEBCrcLhmHsB56AI2TFQYS/oIEpBRpK
+	 TFkvYTsM7Tm4v9oDevF+mjxsZJl5WwicO1MkwLCFHjQvs2RQV6dr2DUpM6ONVK7BTC
+	 IRs1CpjKA22XhqlwP93A1CnfsqG+7ppoBGepeJX6Aurqr2YYa95c9QWm1LoyIcITfm
+	 dDhcaVXOfvg+w==
+Date: Thu, 3 Dec 2026 18:19:02 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Andrea della Porta <andrea.porta@suse.com>
-Cc: Dom Cobley <popcornmix@gmail.com>, Stefan Wahren <wahrenst@gmx.net>,
-	Frank Li <Frank.Li@kernel.org>,
-	Scott Branden <sbranden@broadcom.com>, dmaengine@vger.kernel.org,
-	Phil Elwell <phil@raspberrypi.com>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	linux-rpi-kernel@lists.infradead.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Vinod Koul <vkoul@kernel.org>,
-	Maxime Ripard <mripard@kernel.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 24/28] dt-bindings: dma: brcm,bcm2835-dma: Add BCM2712
- 40-bit DMA
-Message-ID: <179634334831.1907582.16132825881081395111.robh@kernel.org>
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-25-andrea.porta@suse.com>
+To: Jiayu Du <duge1256@gmail.com>
+Cc: krzk+dt@kernel.org, spacemit@lists.linux.dev, dlan@kernel.org,
+	linux-riscv@lists.infradead.org, pjw@kernel.org,
+	devicetree@vger.kernel.org, aurelien@aurel32.net, srini@kernel.org,
+	palmer@dabbelt.com, troy.mitchell@linux.spacemit.com, alex@ghiti.fr,
+	p.zabel@pengutronix.de, linux-kernel@vger.kernel.org,
+	conor+dt@kernel.org, aou@eecs.berkeley.edu, me@ziyao.cc
+Subject: Re: [PATCH v4 1/3] dt-bindings: nvmem: Add SpacemiT K3 eFuse
+ controller
+Message-ID: <179634354242.1912410.2978491904051732087.robh@kernel.org>
+References: <20261129144250.3212056-1-duge1256@gmail.com>
+ <20261129144250.3212056-2-duge1256@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,18 +64,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127122236.4976-25-andrea.porta@suse.com>
+In-Reply-To: <20261129144250.3212056-2-duge1256@gmail.com>
 
 
-On Fri, 27 Nov 2026 13:22:14 +0100, Andrea della Porta wrote:
-> BCM2712 has six DMA channels (6 to 11) with the same 40-bit programming
-> model as the BCM2711 ones, each with a dedicated interrupt. Add a
-> compatible for them.
+On Sun, 29 Nov 2026 22:42:48 +0800, Jiayu Du wrote:
+> Describe the SpacemiT K3 eFuse controller, its clock and reset, and the
+> bank-based NVMEM layout. Banks 0 and 7 provide configuration and
+> temperature calibration data.
 > 
-> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> Signed-off-by: Jiayu Du <duge1256@gmail.com>
 > ---
->  .../bindings/dma/brcm,bcm2835-dma.yaml          | 17 ++++++++++++++++-
->  1 file changed, 16 insertions(+), 1 deletion(-)
+> Conor's Acked-by from v1 is not carried over because this version changes
+> the NVMEM address layout described by the binding.
+> 
+>  .../bindings/nvmem/spacemit,k3-efuse.yaml     | 63 +++++++++++++++++++
+>  MAINTAINERS                                   |  5 ++
+>  2 files changed, 68 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/nvmem/spacemit,k3-efuse.yaml
 > 
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
