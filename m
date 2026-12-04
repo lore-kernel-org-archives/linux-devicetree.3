@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.26
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796373124;
-	b=jYxQOB1Tsh7Hvb/r6lr3MwBcWyMLW2GDhIBNjrm3wGmw/EYeZySLLTZV81Yn5zxI6vGS
-	 9bTGZpfDU5HPS0GgKKJcdusCU08695794kvBpmhjnEbta99d+2WrL+B2K1Dgaw2Xx4spg
-	 jzKHodP8NqPS+KcZ5vutUqos/ZMnOcwyRg3j6Kj/a2Q9LfPnHA2KhykEyB1Sl+/wAeQix
-	 mzweO0Nv0s2ISFH0gpFU8BTZKCqsIM9KXOoe8EvC54nMWE8G6xnFH3G5TuefcxVzPquiD
-	 ngMOn022SnA2o5gwaczGqdigtxKU18RK3lJjGqqS362CA81R+7yTfZuSRK0UCAwMDtw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373124;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=esNrt1OPrP+fC2HIyeXl8Ftapu5h3um5JIcDIAOl0j8=;
-	b=DjUZlwqAWg8J/5Edvw9KwkxX0bvxI+ZyS8L+EWaShKz6gsdGlDEmEXvnAaeQaFpAeB8M
-	 3xabE/8HiQt1+GNYaxOhu6SYG/SmfbKxIuPwok8k6G48U6TCllVLyTDZKeocdufRDlH0Q
-	 fN2YDqjP67pBLj0e3b+VIYoyzGMUThxt1+1L/X89H56rOSNL9I0m+bgvDf6bIuqg8+gy/
-	 sc4nzBhAQEFNSWarBbxwl3WGBuVdCZNv38UxgcCekO2BxFrzPiRI0ZBGqPJ9FrFNcO6ZP
-	 aCtPkdYPYPgy1LcXRJf2PGsuNd8731HK6CEfAIPAukOe8QH1baUrVU4htQeSRhwpVZw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=gLKCDcu9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.26
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013026.outbound.protection.outlook.com [40.107.159.26])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796373189;
+	b=Xfcss2GQxS/PgF+rwAhC6FRxnWcHAb3DNdY88XacpXhT5BnbLEAUxONF8py2TXIYjFU0
+	 gN5POrRJjU0WjPzwfx1UfJxuQayQ+UWcTQo/3iZGarkbdBNTpsoOHTYFDUVYfMDBw9soH
+	 v5qLdZqXYe+2Uxu/nLGl4WZDVo4l4Xq6N/fev53No+2kLPQpb4z1SUhlT8F3Cob1KprfQ
+	 lbmqkDKgPgsPbgZFDOH5EUT7M2q9mbkmtvJGCsqyAjAapS/cq5tU8xl1vMFGrB7E4cbV1
+	 sQrt1i90U4Um8FLrvLzw6BzlVskgoD7w785o/sOzmRZahPrNO2YfkfRcKDbuTDerfhA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373189;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=sqgAiHBfdxWyy6yligO0JfDeL3OEoRrO8qzw1ulbIt4=;
+	b=NNOLwiR/HZ2MVxXKhb677w/nwdnJKNMgTcyvOngA4aeWzDcUsYwzOXkOuJLk63P8fNNd
+	 a1DZZCHWnGDkIsxZ7gP8HEYLXQai/DyyglvHGjdjz55FfJ3OIC+xuOcQgmp2RohNMt9oH
+	 pM5rHGSt5zNJfAeYcPLUUGwJIFrNJpVNWhSnemDbpRTVcmzCpM9xzZQnMXs+m3K5vGJAT
+	 MHAwfU6MTpVzvuGJYBWf4Iuyffpvfq3neB5ZcsbY60tILU7HdTOQkPeU2V9gU4HUBkgdD
+	 9xVYLl7q6MCH37uLEk4C2lXUgjUyZc9cB4EEkvmgGboG+kX+YrjYxt22sYTY0UMJjgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtVn+0aI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 882E6606A322;
-	Fri,  4 Dec 2026 08:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 882E6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F79606A32D
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 08:33:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=gLKCDcu9
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ePwpiswSDlNYTJ8YwsbSHHt5gT8qn/BjHstXyaw667H4k5Lm5jymC1zNFzUKlkpYq+dDH9BJV4Hprj9awGmjnlNmZ2GXDcNQWcYb96aG0XJT2FP52XYVOoRNgCHlDMhWkW83qR2ny0MHhMCbTD7K0/0TFKnM0Ii3gizG/JfykJ75nMMfJkzgCn3pCM05Ox6RakSJcBH83r/xFXkpTjwuB5yc33oZv7h5pJ4tgq2xUwTan5Qu9Tu01t7KfOsK8Ixev+gm7gvEBtssCc+TChLairQA8QkH7ykRIpijqmgU8Fn/2fPqQqMjgJZ0Y/rZUgg6SPYLZ3q3MnARnx9WMY6tqA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=esNrt1OPrP+fC2HIyeXl8Ftapu5h3um5JIcDIAOl0j8=;
- b=ggrTn7p0QLBDHX/Ij7jpHyn3JPADEjcIcNBQ8Q5Rn7owNhNUjgVvo9n33wpgd84/3Jac2HXjsdGbus3dnmiUdEynp973Y/U3j+F4NvhxyUKVsXL5zbH4JtNpk+pi44utACSMXalYg5T8ohHohoggyHLrSj5OdmPcRSxQ4QGLhLX1Erycu+MQf0P7zh72WtZ1RlUP457OJVT9rD500LeiU6iWZvzQ5n8Ko36VhZwLL0fGLd9iK7FRXAT1I4lHgU5yL+X90qFtuW+paF6vYcSJBN5OD9EOffdayy6/ht+WTMbOUDpz1OdzhgG27h3dQazfmF1AgLjTaLXjdEhYiA1Ykg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=esNrt1OPrP+fC2HIyeXl8Ftapu5h3um5JIcDIAOl0j8=;
- b=gLKCDcu9l3c1O0UCJelVBMDBrSftOMSkblSHQhZsklN43oR7rfwDbqZWP9/bB56cVYLH/1mLjEIkaYkOhl9O4G1+QTB3NUg4jHPDcpCQ7cX3/YQ4JRMKjoDwrCoWGY3vMb+RXRBRV1Y5cgg0bIVFsv0vRAEdXBjF6Uh3GwdrUCSyC0xaU3cUXN5AYYgB9hHIDs5CniQMge30q+kQ7hTe/oqhYYBpLU/rLZMZRO+b2pR0dFaABUPg89/cGaslJQnBVL6FhVrWpkY2I3JP4wVgM1St7DhLmaXZgoirA39GFgIN3t66ek5H0yGsE/JuVRU0ZeDcVBXOpJ1XxuMs+citmg==
-Received: from DUZP191CA0042.EURP191.PROD.OUTLOOK.COM (2603:10a6:10:4f8::6) by
- AS4PR10MB5318.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:4b8::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Fri, 4 Dec 2026
- 08:31:54 +0000
-Received: from DB1PEPF000509E7.eurprd03.prod.outlook.com
- (2603:10a6:10:4f8:cafe::97) by DUZP191CA0042.outlook.office365.com
- (2603:10a6:10:4f8::6) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 08:31:54 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- DB1PEPF000509E7.mail.protection.outlook.com (10.167.242.57) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 08:31:53 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 09:33:14 +0100
-Received: from [10.48.86.79] (10.48.86.79) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 09:31:52 +0100
-Message-ID: <3538e97e-ec11-4dbe-96e4-3fce6b7c58fa@foss.st.com>
-Date: Fri, 4 Dec 2026 09:31:52 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtVn+0aI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786051F000CE;
+	Fri,  4 Dec 2026 08:33:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796373188;
+	bh=sqgAiHBfdxWyy6yligO0JfDeL3OEoRrO8qzw1ulbIt4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mtVn+0aIv9tmntrYYknjCVdRGTsDJgA4ambOj1K6SNpYOdv8Ui9T3DVl6xZ3jH2qr
+	 i/mljncufl1pKoqyu55GwMg01g3Ibgjmys3QJ91hXn6yUwjxZu1P/+NwU+dCT62Hqr
+	 Um4rv/HPcAMYS4vya3pjpn5nyBNurGwBN0Mtrf9/DniIweCX+R2lhHtisr8VNkkbUI
+	 UwGPM+0Z6ox6YCBOubkw2LQC3ODN4RoqWkxLv+JHaTORj31+JhMkOm41Sl2qNNgX3a
+	 cAB6XOxFU8sOEzJcHIHKUZ3WcYn8t3Q018t5ALe0w4KCoSpE0EOeznDXYTk3U50VO5
+	 PXZbq0c2BT+Rg==
+Message-ID: <sashiko-outbox-249399@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] arm64: dts: qcom: sm7125-samsung: add fuel gauge
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Erikas Bitovtas" <erikas99876@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-sm7125-samsung-fuelgauge-v3-1-af0083219ffd@gmail.com>
+References: <20261204-sm7125-samsung-fuelgauge-v3-1-af0083219ffd@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 08:33:08 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,80 +58,81 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: st: add optee interrupt on stm32mp211
-To: <gabriel.fernandez@foss.st.com>, Rob Herring <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Maxime
- Coquelin" <mcoquelin.stm32@gmail.com>
-CC: <devicetree@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-References: <20261008080738.21355-1-gabriel.fernandez@foss.st.com>
-Content-Language: en-US
-From: Alexandre TORGUE <alexandre.torgue@foss.st.com>
-In-Reply-To: <20261008080738.21355-1-gabriel.fernandez@foss.st.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB1PEPF000509E7:EE_|AS4PR10MB5318:EE_
-X-MS-Office365-Filtering-Correlation-Id: d7638005-e2ba-4706-53ea-08df51e10d37
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|18002099003|56012099006|261102123227099003|10067099003|261021121427099003|22082099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	cQJ8joabiVa4UarJ2AWZd+59IxNPo9bKaPXxmYSLNrN2Dzn5qAxpYVlg4pHm5dsGAHDy/lQjtUJVJlTgVktUjTOvf6mxKEzmiFN/fE2lSydxmqYoCxN2yWO2UegcE98cv5nbz5lVH3L9MYCYAlyNwDZY3PUGhlrs1k6jh8Gw4Or7KT+jR1w0/iAQtVb4VPTmt4rOxFoU96y/JQ7Vi0AYvsPaVJfJiSmfZrz56W6EuhbSenD+rJICSlInVUOmFhZCMrM7gaLNQ2cXKm5OyEsZ1QKO3I+7HcDMxAxCRFr61uUllTnubhM5hVb01Z0JNLK5eEk/AFkkc187ExU0RmiLXHijdtHmx+co3v3NxBPzG/OZu6m6e7P1MrINAYQGffHlUQa/ex2UjJ0K/dBfJuD1dnjUX9m80LvV0FPxyq9/FYzOOetjG6ESuJdNbwZy1eEsx8zDKn80/EtD2tx6e5iCZfx848nGGE26i5kLQGTxElGbSSZpHPZjM9pgP1G2ouk1sqweRYiyGpAiqJCcxLLpkQ77JBOHxHtY6omb5ULBduYKGLmFy9iAy3nypxxY0tXKAgk1k3mvvO6si+eS7Uy2re/zLfQ3+b3QV03sAwqqXuQB9jwTnhHXEvYMNOdq+FlAiUNOwKH0VLD9Z6gDDQKLZqyh3C16ESFEQcUG9+eOG+1kqh/DKK4NcrtMpbcOFk7T3jYgkOUeJCtMJegoBqA8Ww==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(18002099003)(56012099006)(261102123227099003)(10067099003)(261021121427099003)(22082099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	xJPXg1vGUniF37mVQ4VNti26qFmApE5x0p4PPtY1BqmjTww8y6X0ysb4XKWP6SY60sd3jWm6qWTxSO1N1N5T6HNdnQItSJqZRd5DugT/Mje5P40pDtn5mpNSjHjqKz67SU05o4W7+JUrM/QoOxhb1K+8jxJZCYCk190xHkfoBH3qRGB54p83IMIifGErJeYVe/2w7tyP8UgqR7eaElHj/uuBnOzdNZXrk+Krca7XUOOr1s0h/7QF7o2hWRl8yjW5NiqfrEhXSdy8A9cdMnEo95itdnrNE2u7sT920hqwNdjGlomyPv4e0AFKqVPR0+CQOb7PD2cZmW4H41phnqjIAvcidOQgaaG2KaVkzFUTRhmXBza081dIy/qzBqZ4gnogHaTlz3RcdueA1W+U7Wtp3p5P9gtP1+ZJyVCoqundh6NrhJO0+rYAmEqFRB5K/EuL
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 08:31:53.9991
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d7638005-e2ba-4706-53ea-08df51e10d37
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DB1PEPF000509E7.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR10MB5318
 
-Hi Gabi
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: qcom: sm7125-samsung: unused gpi_dma1 and qupv3_id_1
+  enabled
+--
 
-On 10/8/26 10:07, gabriel.fernandez@foss.st.com wrote:
-> From: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
-> 
-> Describe the secure-world notification interrupt of the OP-TEE node
-> by adding interrupt-parent and interrupts properties.
-> OP-TEE uses the GIC PPI 15 (level low) as asynchronous notification
-> to the non-secure OS.
-> 
-> Signed-off-by: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
-> ---
->   arch/arm64/boot/dts/st/stm32mp211.dtsi | 2 ++
->   1 file changed, 2 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/st/stm32mp211.dtsi b/arch/arm64/boot/dts/st/stm32mp211.dtsi
-> index 4bfd58b26b51..11929bf00ecd 100644
-> --- a/arch/arm64/boot/dts/st/stm32mp211.dtsi
-> +++ b/arch/arm64/boot/dts/st/stm32mp211.dtsi
-> @@ -50,6 +50,8 @@ firmware {
->   		optee {
->   			compatible = "linaro,optee-tz";
->   			method = "smc";
-> +			interrupt-parent = <&intc>;
-> +			interrupts = <GIC_PPI 15 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_LOW)>;
->   		};
->   
->   		scmi: scmi {
-> 
-> base-commit: f831584128ac2a36fb4fa62fe106793d08c2dbf1
+commit ebee6ca2992e8f82a8e0bf30c5df3d165e9a0154
+Author: Erikas Bitovtas <erikas99876@gmail.com>
 
-Applied on stm32-next.
+arm64: dts: qcom: sm7125-samsung: add fuel gauge
 
-Alex
+This commit adds simple-battery nodes and enables the Silicon Mitus SM5714
+fuel gauge along with GPI DMA and QUPv3 I2C controllers for Samsung Galaxy
+A52 and A72.
+
+> diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi b/arch/a=
+rm64/boot/dts/qcom/sm7125-samsung-common.dtsi
+> index 59ef4921f31e9..d1abb5eff1b3a 100644
+> --- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
+
+[ ... ]
+
+> @@ -379,6 +385,25 @@ &dispcc {
+>  	status =3D "disabled";
+>  };
+> =20
+> +&gpi_dma0 {
+> +	status =3D "okay";
+> +};
+> +
+> +&gpi_dma1 {
+> +	status =3D "okay";
+> +};
+> +
+> +&i2c4 {
+> +	status =3D "okay";
+
+[ ... ]
+
+> @@ -421,6 +446,20 @@ &qfprom {
+>  	vcc-supply =3D <&vreg_l11a_1p8>;
+>  };
+> =20
+> +/* External pull-up */
+> +&qup_i2c4_default {
+> +	drive-strength =3D <2>;
+> +	bias-disable;
+> +};
+> +
+> +&qupv3_id_0 {
+> +	status =3D "okay";
+> +};
+> +
+> +&qupv3_id_1 {
+> +	status =3D "okay";
+> +};
+
+[Severity: Low]
+Should gpi_dma1 and qupv3_id_1 stay disabled until a peripheral under them
+is enabled?
+
+In sc7180.dtsi, i2c4 is a child of qupv3_id_0 and references only gpi_dma0,
+while every child serial engine under qupv3_id_1 remains disabled.  Enabling
+both unused controllers probes them and registers unused DMA channels with
+the default dma-channel-mask.
+
+In addition, tlmm reserves GPIOs 59-62 (spi6 under qupv3_id_1) for a
+TrustZone-owned fingerprint sensor, so enabling gpi_dma1 without an active
+consumer or verified dma-channel-mask is premature.
+
+The commit message also refers to enabling I2C controllers in the plural
+when only i2c4 is enabled.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-sm7125-sam=
+sung-fuelgauge-v3-1-af0083219ffd@gmail.com?part=3D1
