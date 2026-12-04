@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405195;
-	b=r9ub+mh9eXCl1ttlskCtKMj7xzZ1bTY10UVlXjMf/V7HDUPNh3buTDXTP3SfTV+y5DqQ
-	 MkIF3k1KciJT2larMl7iUQE3k+j5KZgGb30fMDdYQWmoZle/Q6May4Ba2Qm38ZNw1WT33
-	 G//FNVaFUYwyeJEpvqujsnJ6FYEsas6YCn4YHLKgyvm1VS3t3lGlvEM36VQd6vQDE6RN3
-	 cknLUfL8ZdXW4ibDPHyGnfH8mtML5DNt+eGJBNwq4B/mWy6lXy4v/SJDXQKTT8T+IWnb6
-	 o4xCs+OMj5b81fVDcjayLPdUOhLJFdEMJ+cgDBlUAYLneT1hT+oU6vSp+YLDD5z+FCQ==
+	t=1796405307;
+	b=adBm6QKiEBHiioSOjA6uC/vtIDH0m1mpevXX9E2bbrbN4BzmsbyKt8mIEYr8WaCKOzsh
+	 cxvM8u6LG0vKtH4mbCNNmy0ci/b2ut9eha9n1a2SNeCdzvXABxSPQSp9Cwx7cI9Sa2kTK
+	 M4GJA+rWa8ngydBqpxk5WlzZW16qYj5W4KkY8I+0uwietAUw7ikFzCM/Yhy1pud3bLEvF
+	 YQmPAGZZHclgnNAjok3VGsvp1yh7G8RMFj19KECV3w9bZDJZQ7I65iqghLQGwx8NRT/Jq
+	 boaJz9FX2o3VKrBvDeekm0wpnNQPLDJyqLoPtiDpXBoXQXlRFslMmAWsevzmP2kYHCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405307;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=HzdRxiiWhhwuZqac9vRSWzdFiAfXZFGW7DVa5ZDCMBc=;
-	b=Uh0lC+qB5i8pwRHKd8DKHYTcv/6hoS53xS+/Q28LTsJ4zMcxcNwxyJSOh+cQuQBQHYWz
-	 QtJZMvocqNYVY7bLOvlzhVql82syVPv73pohnpBs2kwiJxM/vLR4bs2Hfr15ix4EKt1iG
-	 T8XBbxceymc4rizwOQu+BdN2f/rnmHVSyZ7wo2tLVGj7dYTMqWByciPzfnjVvKoagIcep
-	 3HkqpXYhngCxDeu8LmJCsa6pwxndzhJ6NzbB3nXiuPeZemy2VQqsUGTIgfrWROJlm+yE7
-	 Qku1IIU9Z5fdPXAwSQF54YWoyVELZReOBzncoWe9hWkaqh9dVyQ0s4ILf0S62kL0aiw==
+	bh=M7mF8u/ogPj2FgbiM1/gAnmtY5wUjmWhwHaalSk47Nk=;
+	b=wIuHp93mOJe4e8hXaMJchJofFauN5Yos8CpmeadIt/bWg75peYNH2qdSzZ7DMOoCZ4p4
+	 FTILat8grIm6sGwDQFW31AcnsIhabZKfUmle/y2T0wGE+0QzrbK1wUDE95bnvZhkzLOxx
+	 CDT13LpS11BSVetAQnyWJA8+tT0F96+tJCEWD3/clxMTTDdnFfJoZidPOkq6+E1EgmAiM
+	 xsSWWe7T7Qn032NTcY2ThqPCbu8ZdfpiRjZGcoeC+s4Vni4BhJjhu9PCJVd6pK8M6i0Hi
+	 kkrSf0muWqucCAiCmDzGkUV6+m5/TfgCar13z0PSDjrmp4y4I96VYVG0gdOroIKgkcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzEyO7BP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTGNM0PO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62F73606A68B;
-	Fri,  4 Dec 2026 17:26:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8955606A322
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 17:28:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzEyO7BP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6A791F0093B;
-	Fri,  4 Dec 2026 17:26:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTGNM0PO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D8791F00936;
+	Fri,  4 Dec 2026 17:28:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796405195;
-	bh=HzdRxiiWhhwuZqac9vRSWzdFiAfXZFGW7DVa5ZDCMBc=;
+	s=k20260515; t=1796405306;
+	bh=M7mF8u/ogPj2FgbiM1/gAnmtY5wUjmWhwHaalSk47Nk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jzEyO7BPIrJGYnd0DB89DF+DrGa5sbd1PMbC8Ue3I9IJzybOFqaXe+wGCpyK8aIGc
-	 arQpBbtHAt4na1hnk4P5+ISmsD+8CqTqfLXHXZg6nxHpbEkNiTRJrmuPRNHR+AhOx6
-	 zF5EGyerLZlpqIfpNXYnqwIJVTkijiLioeJanguWGz4yYPtKt+Gg81RvS0fEVTGKyP
-	 DjHNbMlx09JakplcIS/QHx8dNFtOHqIzOocdz5cpNVPYuYhungva3I61tfcH624Qpb
-	 4HCPZ8H3+Pc7uXsTD6rdqwzr/AsXzU5RdW1ZI/euvH3SyZQEXe+xISdZTfGMm+MkM1
-	 YXhTLaZtrHHZA==
-Message-ID: <sashiko-outbox-250311@kernel.org>
+	b=dTGNM0PO5pA0SSM4hZ3ppAmEQ1o0/exQ+j3xNv8zD56crmckbSSUG4n2RWqp2geun
+	 9sYdCYeGz/qTHjPXMW/34u8eJRQpjWKTcDxLel9A5OYpkav17qEhE2UJqhVXYE0S95
+	 x81fS8Y7XE5Ut/jpMe0ZDQ6tiKqOo3drYSfOVwivVuLQFU7jVmXVEGZnMvrjjQ3KLQ
+	 HlctDZaaHEd2V0SZoaEPNgWDBvrGBSZsyFgehGDDMErwUjuODaTMgBC7smW3+KeXE4
+	 azsK97LGCVC/nBWBkwHmDcVM1jEXJCrSnDG42RmETL3Ef6jzbE5OZ+wAaYZp3zSEuM
+	 ysLa/sT5Th33w==
+Message-ID: <sashiko-outbox-250316@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/9] arm64: dts: allwinner: h6: orangepi: Move LED
- pinctrl to common dtsi
+Subject: Re: [PATCH v3 2/3] drm/panel: ilitek-ili9881c: Add support for
+ two-lane configuration
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chen-Yu Tsai" <wens@kernel.org>
-Cc: linux-sunxi@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204171319.745792-6-wens@kernel.org>
-References: <20261204171319.745792-1-wens@kernel.org>
- <20261204171319.745792-6-wens@kernel.org>
+To: "Kory Maincent" <kory.maincent@bootlin.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-feature_sfto340xc-v3-2-2417aeda6126@bootlin.com>
+References: <20261204-feature_sfto340xc-v3-0-2417aeda6126@bootlin.com>
+ <20261204-feature_sfto340xc-v3-2-2417aeda6126@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 17:26:34 +0000
+Date: Fri, 04 Dec 2026 17:28:25 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,91 +61,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: allwinner: LED pinctrl conflicts with strict
-  r_pio pinmux mode
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/panel: ilitek-ili9881c: ili9881c_dsi_probe() attaches with
+  0 lanes
+- [Low] drm/panel: ilitek-ili9881c: missing newlines in
+  ili9881c_dsi_probe() logs
 --
 
-commit e782921751eec9fe8545aae8ed5aadf0e48f0137
-Author: Chen-Yu Tsai <wens@kernel.org>
+commit e899140e568f50f7b97bce08c9f86acfc451c3c2
+Author: Kory Maincent <kory.maincent@bootlin.com>
 
-arm64: dts: allwinner: h6: orangepi: Move LED pinctrl to common dtsi
+drm/panel: ilitek-ili9881c: Add support for two-lane configuration
 
-This commit moves the per-LED pinctrl states and r_pio pin nodes for the
-power and status LEDs from sun50i-h6-orangepi-3-lts.dts into the shared
-sun50i-h6-orangepi.dtsi.
+This commit adds support for two-lane configuration in the ILI9881c panel
+driver and reads the lane count from the remote DSI endpoint when the panel
+descriptor omits it.
 
-> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch=
-/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> index f1ce38fb3e044..fbf881ccaadc0 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> @@ -46,12 +46,16 @@ leds {
+> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/=
+drm/panel/panel-ilitek-ili9881c.c
+> index 0854c4cf7ebd7..a858830c9f520 100644
+> --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+
+[ ... ]
+
+> @@ -3012,13 +3024,22 @@ static int ili9881c_dsi_probe(struct mipi_dsi_dev=
+ice *dsi)
+>  	if (ret)
+>  		return ret;
 > =20
->  		led-0 {
->  			label =3D "orangepi:red:power";
-> +			pinctrl-names =3D "default";
-> +			pinctrl-0 =3D <&led_red_pin>;
->  			gpios =3D <&r_pio 0 4 GPIO_ACTIVE_HIGH>; /* PL4 */
->  			default-state =3D "on";
->  		};
-> =20
->  		led-1 {
->  			label =3D "orangepi:green:status";
-> +			pinctrl-names =3D "default";
-> +			pinctrl-0 =3D <&led_green_pin>;
->  			gpios =3D <&r_pio 0 7 GPIO_ACTIVE_HIGH>; /* PL7 */
->  		};
->  	};
-> @@ -244,6 +248,18 @@ &r_ir {
-> =20
->  &r_pio {
->  	vcc-pm-supply =3D <&reg_bldo3>;
+> -	ret =3D devm_drm_panel_add(&dsi->dev, &ctx->panel);
+> -	if (ret)
+> -		return ret;
+> -
+>  	dsi->mode_flags =3D ctx->desc->mode_flags;
+>  	dsi->format =3D MIPI_DSI_FMT_RGB888;
+>  	dsi->lanes =3D ctx->desc->lanes;
+> +	if (!dsi->lanes) {
+> +		ret =3D drm_of_get_data_lanes_count_remote(dsi->dev.of_node, 0, -1, 2,=
+ 4);
+> +		if (ret < 0)
+> +			dev_info(&dsi->dev, "No lanes number described");
+> +		else if (ret !=3D 2 && ret !=3D 4)
+> +			dev_warn(&dsi->dev, "Wrong lanes number");
+
+[Severity: Low]
+Both dev_info() and dev_warn() strings are missing a trailing '\n', unlike
+the other log messages in this driver.
+
+> +		else
+> +			dsi->lanes =3D ret;
+> +	}
 > +
-> +	led_green_pin: led-green-pin {
-> +		pins =3D "PL7";
-> +		function =3D "gpio_out";
-> +		drive-strength =3D <10>;
-> +	};
-> +
-> +	led_red_pin: led-red-pin {
-> +		pins =3D "PL4";
-> +		function =3D "gpio_out";
-> +		drive-strength =3D <10>;
-> +	};
->  };
+> +	ret =3D devm_drm_panel_add(&dsi->dev, &ctx->panel);
+> +	if (ret)
+> +		return ret;
 > =20
->  &rtc {
+>  	return devm_mipi_dsi_attach(&dsi->dev, dsi);
+>  }
 
-[Severity: Medium]
-Does combining gpios with per-LED pinctrl-0 (function =3D "gpio_out") on
-PL4 and PL7 conflict with r_pio's strict pinmux mode?
+[Severity: High]
+Can this call devm_mipi_dsi_attach() with dsi->lanes set to 0?
 
-Allwinner H6 r_pio leaves disable_strict_mode unset, so sunxi_pmx_ops
-runs with strict =3D true and no function_is_gpio callback, while
-sunxi_pctrl_dt_node_to_map() always emits a mux setting for each
-pinctrl node.
+When ctx->desc->lanes is 0 and the remote endpoint omits data-lanes or
+specifies an unsupported count such as 3, ili9881c_dsi_probe() logs a
+message and falls through without setting dsi->lanes or returning an error.
 
-During gpio_led_probe(), gpio_leds_create() requests PL4 and PL7 as
-GPIOs via devm_fwnode_gpiod_get(), setting desc->gpio_owner.
-create_gpio_led() then calls devm_pinctrl_get_select_default() ->
-pinmux_enable_setting() -> pin_request() on the same pins.
+DSI host drivers assume device->lanes >=3D 1: vc4_dsi_host_attach() divides
+by dsi->lanes directly, causing a divide-by-zero oops during attach, and
+dw_mipi_dsi_get_minimum_lbcc() indexes minimum_lbccs[dsi->lanes - 1],
+causing an out-of-bounds read.
 
-On Linux 6.5 through 6.17 (including 6.6 and 6.12 LTS), before commit
-11aa02d6a9c2 ("pinctrl: allow to mark pin functions as requestable
-GPIOs"), pin_request() rejects this with -EINVAL and aborts
-gpio_led_probe(), leaving both LEDs broken on One Plus, Lite 2, and 3.
-
-On current mainline, probe only succeeds because that commit sets
-gpio_ok =3D true when desc->mux_setting is NULL, accidentally bypassing
-strict-mode rejection during pinmux_enable_setting().
-
-If that bypass is fixed or pinctrl is applied before GPIO acquisition,
-gpio_led_probe() will fail with -EINVAL on all four boards unless
-pinctrl-sunxi.c implements pinmux_ops.function_is_gpio for gpio_in and
-gpio_out.
+Also, drm_of_get_data_lanes_count_remote() returns -EINVAL for out-of-range
+counts as well as missing properties, so the ret < 0 branch misreports
+invalid lane counts as missing.  Returning an error on both failure
+branches, as jadard_dsi_probe() does, avoids attaching with zero lanes.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204171319.7457=
-92-1-wens@kernel.org?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-feature_sf=
+to340xc-v3-0-2417aeda6126@bootlin.com?part=3D2
