@@ -1,61 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413357;
-	b=hYf087Mlyl1cGqZWsq24JHrWA5TgM1rFXXLPYUtP3GVpKOWcmhBi3/fG8cqW3OSBBJ+k
-	 1FFgCy/mqiipqJEEdmu1MEyWEhmaEeS+RCs1s73KrhReQApe1O8OzZvMj9Qb8xNTJjkoj
-	 iDLSioM9V4dzCMm0v5siNeTi9x0oL0PmilQm+ZniEnYiQH101bWWQQbCI9lb8a40Ih1GH
-	 W401zpSTmGTZ6r5J38CTbD/fJFILXHs4SRJu1Av2nJWSYo5sfoUqipafJuLPn4j8N7JWQ
-	 iuDLlA3nrUNgfg3o8MQz/EFyaqspIeqxJD2O9rXhyeU5QrZieaMFOeTCnLS37mhZ2dA==
+	t=1796413353;
+	b=ILNhhx3j4tAdrktoUyUOZQPSkW+8JCD3ftAhztY1DrgPFG/9EXC3OJuXuenSsupzKPwy
+	 9cDF09M32gLiXRC3GnQBwIywkhMmPL77Kzz37w6bfdM5DJ9QuSaPqhPQLZcp215rLNS5S
+	 dTD0uYljtAOspZ6+/ZauFV8o1qu4gost3r4hi82vJ9WZWkP7C7y5L96WjS1cBRB4tGkeX
+	 nYKhv0Liir1l5jcDyQ6rCtef0D+VVnLL9e29Cx0/m0imoNeIZEtUVVu3izyJIIQXNbfAG
+	 CauNl2og7aRu7gT+7jDnjjJpgkOVxgG2Bb+UVq5tqbiZaNiA/pRGGQAuUqQhyBqgfvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413353;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=G4nIPE3re/tnYLG8VM/NcrdpMIVwTrLAh/mDuh0SzaM=;
-	b=SdveOSVifMS1Y86aMd0OymLyoZsN0Lrxv0SY3yLLjcFVssP9SJGxsYyZqzchXNP9CiJi
-	 6NBtcKyXj6q3l2u/uXvLzchZ2RA1LiTMn9mAMHBUhPDAg4wo8CYQDhTapibo3Tm3xpFQV
-	 8jCT6W5rtvKiygw4IZOB5+t5ty74mCe/PhLb0lMvgk1nfGjGTr1T0F6987Kb2P9d/xuS8
-	 pkiCOCXmJ+OGYTbllHn+IcRFQT9jSi/Wo6GNoJy3s+da25FnNGdZhTqr2x7du8JIK8TXu
-	 HXXvCt77Fksd145VGvL8NBvatOiH0ucP4oMTqDtBGvjC6qVCHg8u96HkKcRV2ka/19w==
+	bh=j7xxAgadY6gixn+K2N8nlZxdkBVZUuU5xTGsXDEPy5o=;
+	b=VIVAajRuarSFnHpm4qThi9cQNk9rtmjWioobWs0DP5I9Uu2iIOy2pBOHTHj/EMo/utn/
+	 c51QDJ0BOWeAKid2XWFTb5a/XOtQ/sl23OYT0ui0PRwvjhsDkfHxiOlUM9hkMRIp5RMke
+	 bAP12L9rzsq+lJuuhnkEm2qoBctLLcXQDc+XWhvelXbTzLp7XYCC3L6etdC+7uah6GW0w
+	 GnPRrGiL1M+J2vm+Ya3QOWlwN83CrMnFFv0gp38WypH2zOKokQPhD2DSChMTc4dF6uuzP
+	 uAOn37lZOeNiqBBo7bXoTGRzXTBuypwHlTYDbWkAh2kOMfLadVtblZlDKc+96PGvQfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKGmLHi5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8gP3jtA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB7D606A322;
-	Fri,  4 Dec 2026 19:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31C5606A6B6;
+	Fri,  4 Dec 2026 19:42:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKGmLHi5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 829051F00A1C;
-	Fri,  4 Dec 2026 19:42:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8gP3jtA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61C711F00A17;
+	Fri,  4 Dec 2026 19:42:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413357;
-	bh=G4nIPE3re/tnYLG8VM/NcrdpMIVwTrLAh/mDuh0SzaM=;
+	s=k20260515; t=1796413353;
+	bh=j7xxAgadY6gixn+K2N8nlZxdkBVZUuU5xTGsXDEPy5o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fKGmLHi5nqhYrjt1RgAhbWpYo/zb6lsFxPljVeK7OeLauHostrdZv1aYi2GOFRNtA
-	 ldi8M00FHdL3qgtmc/h0jHkqbHhYGwwUAREBmzCezMg0AXIigXYn1hTbiDINObgnxJ
-	 2kQsKRnIFe8lTYp2QZVwSVjncJGF7qXdxWpR//MW4mxKAehISxpB6Hw8j5iT2f6s+F
-	 AcWQTscTg0W2aPyGOC7pkrtehtOhAYKm1g2gZDQNj4T8xSw5a2R0TrGu4xE/HlUo/g
-	 wJVDy7lbSRj6Not9jrCQUEkvQdSw3pRJiFcgri9goDD9ZLS3qEM1qj3soo9IdEnevk
-	 sWte+ZBBzJgfw==
+	b=N8gP3jtAHTR5pYE3krJVh/CNMjrOfpvYpP9dzqqK3VZ4Tk3NTzdK2DT+wL+/FW2fN
+	 Zvcg0bgWZHn+3E3PpDkqIisNk6roI5yBDCS6PA2DKvKlXnxgQzdT2Wpq6NjiztpQPz
+	 OOwYln6DUiCF3nocJs9R9gZnSEZnYPdFmXshwoAogGg7s2+MUkUBnGDK1xqx3YrjND
+	 bWXkh+vec1uRlKncOBH4/rIkUiQjm1kEDKSTTo++qEhihw0q4EZH7LYXYH9y9zJJYM
+	 ycBZewmiA4cwfRtHJW9ZY4RfeCeN1UvEmwQoj0rdNW0S2bN8bjOhwP+NUyPnB4fLFf
+	 +w063NO2pxsCA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
+To: Casey Connolly <casey.connolly@linaro.org>,
+	Sebastian Reichel <sre@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Karthik S <karthik.s@oss.qualcomm.com>
-Cc: Abel Vesa <abelvesa@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Fabricio Akio <fabricioakio@gmail.com>
+Cc: Robin Snyders <robin@snyders.xyz>,
+	David Heidelberg <david@ixit.cz>,
+	phone-devel@vger.kernel.org,
+	Richard Acayan <mailingradian@gmail.com>,
 	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] arm64: dts: qcom: qcs6490-rb3gen2: Add HDMI and DP audio support
-Date: Fri,  4 Dec 2026 13:42:12 -0600
-Message-ID: <179641334370.1124094.5221106521111930616.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	Sebastian Reichel <sebastian.reichel@collabora.com>
+Subject: Re: (subset) [PATCH 0/4] power: supply: qcom_smbx: report charger state changes
+Date: Fri,  4 Dec 2026 13:42:08 -0600
+Message-ID: <179641334329.1124094.1272201683424242276.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261026132517.1133138-1-karthik.s@oss.qualcomm.com>
-References: <20261026132517.1133138-1-karthik.s@oss.qualcomm.com>
+In-Reply-To: <20261003-qcom-smbx-chg-state-change-v1-0-fffaef446932@gmail.com>
+References: <20261003-qcom-smbx-chg-state-change-v1-0-fffaef446932@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,31 +77,24 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 26 Oct 2026 18:55:14 +0530, Karthik S wrote:
-> This series adds audio support for the QCS6490 RB3Gen2 (kodiak) board.
+On Sat, 03 Oct 2026 16:45:20 -0300, Fabricio Akio wrote:
+> qcom_smbx does not handle the charger's chg-state-change interrupt, so
+> a charge completing is not notified and consumers can keep a stale
+> status. Allow the interrupt in the binding, handle it in the driver,
+> and describe it for PM660 and PMI8998.
 > 
-> The board features an LT9611UXC HDMI bridge connected over secondary
-> MI2S and a USB-C DisplayPort output. This series enables audio output
-> over both paths:
-> 
-> Changes included in this series:
-> - Patch 1/3: Enable secondary MI2S pinctrl and add the MI2S dai-link
->   for HDMI audio output via the LT9611UXC bridge, and sort wsa-dai-link
->   to maintain alphabetical order
-> - Patch 2/3: Add #sound-dai-cells to the LT9611UXC node to allow it
->   to be referenced as a sound DAI provider
-> - Patch 3/3: Add a DisplayPort dai-link to enable audio over USB-C DP
+> Tested on a Motorola Moto X4 (PM660) with the sdm660-mainline 7.2.3
+> tree: each charging-state change is notified and the battery status
+> follows. The PMI8998 patch is untested on hardware.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/3] arm64: dts: qcom: qcs6490-rb3gen2: kodiak: Enable secondary mi2s
-      commit: de9392271abd86d1d1870054e1c8435a7258a376
-[2/3] arm64: dts: qcom: qcs6490-rb3gen2: Add sound-dai-cells to lt9611
-      commit: 3a81bb6534c09b68545d59d4e435bac66fcb38be
-[3/3] arm64: dts: qcom: qcs6490-rb3gen2: kodiak: Enable DP audio
-      commit: 0b3376ae656721ab1bdefb3f946b92a306822bf3
+[3/4] arm64: dts: qcom: pm660: Add the charger state change interrupt
+      commit: a44322df1f9a40d42f9f9bd8a5c27e11b76838c8
+[4/4] arm64: dts: qcom: pmi8998: Add the charger state change interrupt
+      commit: 3e4becd5b74f3078803179a0f14a9296a07a70e6
 
 Best regards,
 -- 
