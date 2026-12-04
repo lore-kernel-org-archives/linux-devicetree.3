@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796357422;
-	b=ugimVuC6F6rTMuxu8t/OUOimLkB+4qSTheGihOQOmH/eDDWm9YOZnSkPoV/Eq9uM5Stk
-	 l2HEgITl35qPW/rPwC6JUH8iW6pImzD3wxWmzf0rrFjk6sMHicP/AfGqhsdtBnEtfu7KK
-	 ynu5TDHFOTYJ31QWLkXLvgPB4VRTnuyKQQ515utLk9vh3rTyX8y5guaWMjgdXANgRnetn
-	 KIAOZc5I4zu1C9sICRjjDAHjlXR1r7WoPxrAQBLc7+QnukokmebCRL7trlT7R0p2B0k6w
-	 3tNOYfAT8gpDMvjddd4KmtdRR4jZymbji5mM2KQbzIUk99J89d32iLn0g5xCpcfCYXQ==
+	t=1796358092;
+	b=C4XZxn/161OaTDijxCy3AsbLwrkrUpSurSijXOSwhpAUplLSncPgLbz2zF+rJUS6G8Jc
+	 Ktl3rBQUGkYcvorO2ptXkiopI1AQRRdyfPmPxpYKuPv+EM0JkeDHVtMwQk8a5X5ch+tLK
+	 UAHaMXCwLG+6NAL4i/VopncdNDxNRfKhXsupA0UwRPaLUGNvPSVsO2iuHBdtUc9SET7Kc
+	 y2TPfTWJf8fLl01Aoi6bdITipjY85pVSYqqDZjEifslyiZRMAHJIHxNDlMbEidLMA3OiT
+	 GnAi6fiy6q0ByVqfmuw2dcIXV0Td+1D4+17xqkkeD7lCsLMf2G2mlAKIqW1HcjulOFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357422;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-ADIRuleOP-NewSCL:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=MH9Y7z6DS8T6fSQ0BjGP8iI2PRNcuae3F0yyGwU2lNI=;
-	b=hF1bW8wxlgM6qzHhP3rThnJYijUYM5+KRIo+NS9MDCQhwDByd4rv7tSUAc2keU25vUuV
-	 vm9WYZixwef22xq5ygvEdIE5VcQUzYHH1MQeGhSWhuMFgkMvHb97JAAb0QLMqHjVEFukp
-	 WLwKDNaUzASaMojVe1FPFD2gpGPLFRII+pQTsyzDbcax3KYPcnjNBbBDmyAxQn0D92tAN
-	 DMbX+lpNG4AJWkBxIdYGg9ZfoTi8Lfip+4VTnugVyOrNSsBD9eiotDd/Vo46nrvINT1nP
-	 jC3wjpeDjA1J16ImqrVlSt5dVLNWjP0LgfFX9HEoXC3nrmJV/5lvyWBYlZyltCpO0qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358092;
+	h=DMARC-Filter:DKIM-Signature:Subject:Date:Received:X-Lms-Return-Path:
+	 Content-Type:To:From:Mime-Version:Cc:Message-Id:X-Original-From:
+	 X-Mailer:Content-Transfer-Encoding;
+	bh=QO8jrBMumX6pMCJzXkzva/9OO/fbPwoiRK/fHSrMccA=;
+	b=tN4FsxtRYf7Ww1lHstlIo+E36OSFv7TF8RMFImfKI3s9V8yD0PMG8lcFGtqJmFWCIMZx
+	 5JSKB/eaUS2zEMoW1L2UnrJ5ivK4wro9/gUOt76tSN9K0GoBc6Mu+a1cuEkpLZpFcAXSD
+	 XBxWVRHQVL6daF+oy17tWuFJvn5jJen4BrVplr89JYaXx4M6Edn9oArGILE+ZTteXC1j8
+	 awfqledkekuSgq+KItFZCH6ueRDypYQ3R9GQ4VOWuN6Xd0OQdhwPcDdBeNAgmHgqa5XxT
+	 TrbHT9rrEX/qMc0/kUYwjXBMWQpwVlB03OtGTlrhKgW100toiImy2+VOQHwept1V48g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=ti1pqNDK;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=t3pMw5Wt;
-	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=deepcomputing.io;
+	spf=pass smtp.mailfrom=deepcomputing.io;
+	dkim=pass header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=JiE8YNBH;
+	arc=none smtp.remote-ip=209.127.231.38
+Received: from va-2-38.ptr.blmpb.com (va-2-38.ptr.blmpb.com [209.127.231.38])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0823606A32F;
-	Fri,  4 Dec 2026 04:10:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0823606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E43DB606A33F
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 04:21:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E43DB606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=deepcomputing.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=deepcomputing.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=ti1pqNDK;
-	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=t3pMw5Wt
-Received: from pps.filterd (m0167088.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B40itNq1192257;
-	Thu, 3 Dec 2026 23:10:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=MH9Y7z6DS8T6fSQ0BjGP8iI2PRNcuae3F0yyGwU2lNI=; b=ti1pqND
-	KFZsO2scz5cTIH7z1Wq1JQIL07gzDS7oDopEuAg32VlUxGlVqmoUNmYlCjwPjF10
-	rNQ49Jai5ZeMCp5cXv7i/uZENHPMH6LeQW8qAcjdXdRAxZrswDBrdfxY+CFym7YZ
-	jw88rzuxgQ6VBQJr7b/Oy5DtR+9ZAIki5HoKo6bap+WAxyxq/3ONXG0EA3eaVYEg
-	XkpRbYojamUDKgzeDyG8Ao0/I90Y9RKELLlfrlCUSKV1tabCxATsIoJrt25atArg
-	DvtYJUffF7CkQe/yYwnxLGlYkqSARYUaSnFsVDoyhlttHp/tpIOGVOTdyticRT/T
-	QuUMfm+qrthtv1Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=MH9Y7
-	z6DS8T6fSQ0BjGP8iI2PRNcuae3F0yyGwU2lNI=; b=t3pMw5WtNkBAIRvzNDtjQ
-	3k26814ImReIFbTf8SH1ilirpr5LRpZ6ZIZ+CJcAVXYpFK12eCqV+AL7TpW48IrI
-	XjKacmgeb5RFgeyhsOJGuV1C2Hp2SREFtODq9zWsaZnxdPOBoD98oISEF4IZ4+Uj
-	2KVOe/ZD+gZD2EQuIwvxU/IUICWqnqyg27Wo7TUuZMEYRzR8vesZKp0WL93+JXpT
-	XYBIOcgPIFe4HZom2IYCFH7cEpJDoIn0CeqgsIRjELOgxL+VD75A776IsUImOgyc
-	F7mU1bUgjbXLdNKBsAqGkRZjx35bnsh7yY5mFDe+2B6aJ9HW98IrbokgvnFEiaO4
-	w==
-Received: from nwd2mta3.analog.com ([137.71.173.56])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jbg3kskvg-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 23:10:15 -0500 (EST)
-Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
-	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6B44AEM0044933
-	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 3 Dec 2026 23:10:14 -0500
-Received: from ASHBCASHYB5.ad.analog.com (10.64.17.133) by
- ASHBMBX8.ad.analog.com (10.64.17.5) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 23:08:18 -0500
-Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by
- ASHBCASHYB5.ad.analog.com (10.64.17.133) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 23:08:18 -0500
-Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
- (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Thu, 3 Dec 2026 23:08:18 -0500
-Received: from JGERONI2-L01.ad.analog.com ([10.66.6.191])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B4485C4023394;
-	Thu, 3 Dec 2026 23:08:08 -0500
-From: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
-To: <jic23@kernel.org>
-CC: <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
-        <krzk+dt@kernel.org>, <dlechner@baylibre.com>, <nuno.sa@analog.com>,
-        <Michael.Hennerich@analog.com>, <andy@kernel.org>, <robh@kernel.org>,
-        <conor+dt@kernel.org>, <joshua.crofts1@gmail.com>
-Subject: Re: [PATCH v7 2/2] iio: temperature: add support for Analog Devices MAX30210
-Date: Fri, 4 Dec 2026 12:07:57 +0800
-Message-ID: <20261204040757.1505-1-johnerasmusmari.geronimo@analog.com>
-X-Mailer: git-send-email 2.44.0.windows.1
-In-Reply-To: <20261129011657.7f1a7f9b@jic23-hlaptop>
-References: <20261129011657.7f1a7f9b@jic23-hlaptop>
+	dkim=pass (2048-bit key) header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=JiE8YNBH
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=deepcomputing-io.20200927.dkim.feishu.cn; t=1796358082;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=QO8jrBMumX6pMCJzXkzva/9OO/fbPwoiRK/fHSrMccA=;
+ b=JiE8YNBHA1F1TSTJNJH7ex40vyZfgqYHlRygM6Xw6rZJwJUQM8nI/bNFvF9XJnM1Qv8TcV
+ Vzr6/20HkN8TfSkfwUYpu4Q9okBP2ewxBM0MSDDiP7LMvf+dipKcr4vC1heHrgaJKMUmRU
+ FxFx8QTaNFmvOybvzD0/QGSdS64ARQmhC0+58OcFPXeEviv2LLigBv678q8Y0r7SC4OGzU
+ hJKg9bWhSGIAQtSpGV5qOC7ZyUHcMXd/S/o6PfRinimO28UxRs3rO9RPqSXkOSN8ZkMjoY
+ vwtsPhtUVjdzS17TxpGPc5Y5eYtrBZ/vufRXfRsmIsXdhbIvOKfsBazNAPksuw==
+Subject: [PATCH v2 00/13] Add SpacemiT K3 FML13V05 EC keyboard support
+Date: Fri,  4 Dec 2026 12:20:58 +0800
+Received: from ubuntu.. ([183.23.101.24]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 12:21:20 +0800
+X-Lms-Return-Path: <lba+26b123fc0+5bd334+vger.kernel.org+yang.wang@deepcomputing.io>
+Content-Type: text/plain; charset=UTF-8
+To: <linux-kernel@vger.kernel.org>
+From: "Wang Yang" <yang.wang@deepcomputing.io>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,74 +58,106 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-GUID: Sbhe_PVWuDPUZFg1gaWVZqdC-rjyyGct
-X-Authority-Analysis: v=2.4 cv=bpzZl0ai c=1 sm=1 tr=0 ts=6b123d27 cx=c_pps
- a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22
- a=uXIjobp8t2wMuQ0fPvqm:22 a=c92rfblmAAAA:8 a=gAnH3GRIAAAA:8 a=VwQbUJbxAAAA:8
- a=4QwvyLuxlwPsNoNGc_gA:9 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-ORIG-GUID: Sbhe_PVWuDPUZFg1gaWVZqdC-rjyyGct
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAxNiBTYWx0ZWRfX9GkRiQJc5ne2
- IYho2Tx/hVYYgm2OMgtv41dGrrKLU2Rd6Dl4coN6sETR3QGF0JrPXpQn3Qo8efx/+0CrY3kDLQ3
- 5CaFiPAQpNxWeqB0wesoFcbcB6DG057d2eM9frZ2IaH+cRLfu6QVGnTbyZftaSud0wSQRPeA01J
- lF9EOWdecaMMOOpIf8jeJhPJjhhOfjyvpASsQv5jClD/983lxGzBX/hfm7b6hzLio5lPDLhkErV
- mEeiUpJ+xRPnUVOzSw86n99xavF22Fu3pzwmm1Mqo4L0oM0xtbv6DOt6aKPvDDkq42jyO5UerlV
- GPTtVktw4WKr3NT/i2X3jp0dnz9JsKDaxDbCaWRs9kQ8pOw/+DAtZ/iRaqDW5KYqMcbk/PZ7y5F
- ptfwQCULmKpfS50tsWs+uHGN5a8QPPVmbElaL/ORkRnaiR4TStbXy/5nE/7GGJ8y8Jtk0G6QZJS
- YHS0klFboRvRCpO/Y5g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAxNiBTYWx0ZWRfXwLNlILsxTCz/
- XwPgHa2AvkuNqR/jf0/1K2mcCDbAwQYuwCtoqZyzF/Mfk+JstZMfYlvCVE3zcELclG/uKuyxSB3
- +7BNoQoRImSoRxjEBQsuPDLuiXzrE/4Nv0S5V0u7y7fe5yj/72Ck
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 lowpriorityscore=0 clxscore=1015 bulkscore=0
- impostorscore=0 priorityscore=1501 suspectscore=0 adultscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612040016
+Mime-Version: 1.0
+Cc: "Benson Leung" <bleung@chromium.org>, 
+	"Tzung-Bi Shih" <tzungbi@kernel.org>, 
+	"Guenter Roeck" <groeck@chromium.org>, <chrome-platform@lists.linux.dev>, 
+	"Rob Herring" <robh@kernel.org>, 
+	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
+	"Conor Dooley" <conor+dt@kernel.org>, "Yixun Lan" <dlan@kernel.org>, 
+	"Troy Mitchell" <troy.mitchell@linux.spacemit.com>, 
+	<devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>, 
+	<spacemit@lists.linux.dev>, "Philipp Zabel" <p.zabel@pengutronix.de>, 
+	"Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, 
+	"Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, 
+	"Aurelien Jarno" <aurelien@aurel32.net>, 
+	"Conor Dooley" <conor@kernel.org>, 
+	"Krishnamoorthi M" <krishnamoorthi.m@amd.com>, <yh_chung@aspeedtech.com>
+Message-Id: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
+X-Original-From: Wang Yang <yang.wang@deepcomputing.io>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 7bit
 
-On Sun, 29 Nov 2026 01:16:57 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
+This series enables the built-in keyboard on the DeepComputing FML13V05.
+The SpacemiT K3 host exposes the EC command window through the eSPI
+Peripheral Channel. The EC implements the Chrome EC host protocol, and
+the existing Chrome EC keyboard driver reports input events.
 
-> Sashiko has a bit of feedback. If it is wrong then just reply here
-> to say why.  I didn't try to figure out if it is or not.
-> https://sashiko.dev/#/patchset/20261125025425.1176-1-johnerasmusmari.geronimo%40analog.com
+Changes since v1:
+- Share LPC-style polling, protocol v2/v3 transfers and readmem between
+  the LPC and K3 transports. Keep the K3 window mapping and recovery in
+  the K3 transport. A command that times out is not replayed.
+- Let the EC core request the IRQ. Existing transports keep their
+  low-level default and K3 uses the rising edge specified by the board.
+- Add the EC binding before the controller binding that references it.
+  Derive the CPU window from ranges and specify the link frequency in Hz.
+  The second peripheral base retains the vendor board value, 0xcac8c000.
+- Correct the pin pull settings, command status clearing and negotiated
+  clock selection. Check packet bounds and EC readiness. On resume,
+  check a pending recovery before enabling the EC event IRQ.
+- Order the five RISC-V configuration entries using savedefconfig.
 
-Hi Jonathan,
+The AMD host RFC models chip-select targets and controller operations.
+K3 needs a CPU-mapped Peripheral Channel window and a way to recover the
+host link following a timeout. The Aspeed series covers the BMC side.
 
-Thanks for the review. Sashiko is right, I could reproduce it on the
-hardware: STATUS latches a flag whether or not its source is enabled in
-INT_EN, and a stale A_FULL even survives the FIFO flush.
+On next-20261202, an earlier revision booted on FML13V05 from NVMe with
+test-only PCIe and DT additions. After a mainboard reset with the EC
+still powered, the EC reported FML13V05-V01.06. The built-in keyboard
+reported a left Shift press and release, and the EC IRQ count rose from
+zero to two. The change since that test is confined to the K3 EC
+transport's link check at probe and resume.
 
-It is a bit milder than the report says. Unmasking a source does not
-raise an interrupt by itself, the stale flag is serviced together with
-the next real interrupt. So the worst cases are one spurious threshold
-event right after arming an event, or one FIFO read of a full
-watermark from a nearly empty FIFO, which logs "Invalid data" and skips
-the invalid samples. Nothing is corrupted or lost.
+OpenAI Codex assisted with refactoring, review of v1 feedback, commit
+messages and test preparation.
 
-The fix is ready and tested on the board: read STATUS under the lock
-before a source is enabled, so stale flags are dropped and a pending
-flag of an enabled source is still pushed. It is a small functional
-change, so I would not respin the series only for it. If you are happy
-to apply v7 I will send it as a follow-up patch, and if anything else
-needs a respin it goes into v8.
+v1: https://lore.kernel.org/all/20261118085742.1817536-1-yang.wang@deepcomputing.io/
+AMD RFC: https://lore.kernel.org/all/20260804115259.4065638-1-krishnamoorthi.m@amd.com/
+Aspeed: https://lore.kernel.org/all/20260313-upstream_espi-v1-0-9504428e1f43@aspeedtech.com/
 
-> The only thing I noted isn't a reason for a new spin, so just
-> look at that if the sashiko comments mean we need v8 (or some
-> other feedback comes in).
->
-> > +	scoped_guard(mutex, &st->lock)
-> > +		err = max30210_autoconv_put(st);
->
-> If you are rolling again for any reason, perhaps just use a guard() here.
+Wang Yang (13):
+  platform/chrome: Correct LPC EC readmem bounds
+  platform/chrome: Extract LPC-style EC protocol helpers
+  platform/chrome: Allow transport-specific LPC response timeouts
+  platform/chrome: Allow transports to select EC IRQ flags
+  dt-bindings: embedded-controller: Add SpacemiT K3 EC window
+  dt-bindings: bus: Add SpacemiT K3 Intel eSPI controller
+  bus: Add SpacemiT K3 eSPI controller support
+  platform/chrome: Allow ChromeOS platform support on RISC-V
+  platform/chrome: Add SpacemiT K3 eSPI EC transport
+  riscv: dts: spacemit: Add K3 eSPI pin group
+  riscv: dts: spacemit: Describe the K3 eSPI controller
+  riscv: dts: spacemit: Enable the FML13V05 EC keyboard
+  riscv: defconfig: Enable the FML13V05 EC keyboard modules
 
-Will do, together with the above.
+ .../bindings/bus/spacemit,k3-espi.yaml        | 149 ++++
+ .../spacemit,k3-cros-ec.yaml                  |  77 ++
+ .../spacemit/k3-deepcomputing-fml13v05.dts    | 137 +++
+ arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi  |  24 +
+ arch/riscv/boot/dts/spacemit/k3.dtsi          |  30 +
+ arch/riscv/configs/defconfig                  |   5 +
+ drivers/bus/Kconfig                           |  10 +
+ drivers/bus/Makefile                          |   1 +
+ drivers/bus/spacemit-k3-espi.c                | 799 ++++++++++++++++++
+ drivers/platform/chrome/Kconfig               |  20 +-
+ drivers/platform/chrome/Makefile              |   4 +-
+ drivers/platform/chrome/cros_ec.c             |   3 +-
+ .../platform/chrome/cros_ec_espi_spacemit.c   | 568 +++++++++++++
+ drivers/platform/chrome/cros_ec_lpc.c         | 239 +-----
+ drivers/platform/chrome/cros_ec_lpc_proto.c   | 246 ++++++
+ drivers/platform/chrome/cros_ec_lpc_proto.h   |  36 +
+ include/linux/platform_data/cros_ec_proto.h   |   2 +
+ include/linux/spacemit-k3-espi.h              |  20 +
+ 18 files changed, 2152 insertions(+), 218 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/bus/spacemit,k3-espi.yaml
+ create mode 100644 Documentation/devicetree/bindings/embedded-controller/spacemit,k3-cros-ec.yaml
+ create mode 100644 drivers/bus/spacemit-k3-espi.c
+ create mode 100644 drivers/platform/chrome/cros_ec_espi_spacemit.c
+ create mode 100644 drivers/platform/chrome/cros_ec_lpc_proto.c
+ create mode 100644 drivers/platform/chrome/cros_ec_lpc_proto.h
+ create mode 100644 include/linux/spacemit-k3-espi.h
 
-Thanks,
-John Erasmus
+
+base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+-- 
+2.43.0
