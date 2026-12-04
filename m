@@ -1,59 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420784;
-	b=ZTuTgRyj7PYS+4K2NuLajgfFzD5Cl7MDTN/TuUbRSSbcVZ/Pp/gtTtaiYaGVN4Sq4Dej
-	 G+S+yq+uTOXfaExU6dBaiq5taeaxgf5lIiZRcpnQM5PWTkPxw0q8YJnaRMT0MQQalqBze
-	 NoXKkXEB1WaCHyeQ0QC+XGn66bIqUHUl1OYTDQEw4uWiSB60sFcIQWf07QMvb+aLgkwe0
-	 bmyVSkSj/PxWiLMEFFvRyh7R1DoudhV1vUqWs8z3MO+Wkf/pmy6W0Up281345ZSLDjc98
-	 19JT4eJBU2QihDCMFXblXYFX9581FKjm0T3SXZMsUvM/qgZwslT8sqL/YxWOsixJKRA==
+	t=1796420857;
+	b=bYxfqH/Zl6calymCjZDII7BFrsKhV5SVSVGibJwKK5wA0vWK2qVUd1Q28g1rcSVCsCNo
+	 zwo2waBwJJmTHc13UQYtBCAu0a5sSoc1dz6kIUo0E7sEGgZNZiQ9VfxHPVjyJF0WyNq71
+	 MrCK6xZ1f29OySswfw6TixFeIa/UecMlDfFhN86/GYV7x5P0lu8E9rYIThv7k/8gdxK7W
+	 8zBtBWZzawJkJVhujlHA27u4EvWpmMDwSIiICI3FJRoC6DPiXvgSqWkDoAUw4p5jd/aio
+	 IijkFPjVba4nSUWhF1CBOa2Vhwg8Wb9ykfy6YQoT5T4EOyIZPFNt1JlfXZPqg9XJItg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420784;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WfjB6L12iPOrJchxvv2ever0au2aO1YsXUic+5RtXxo=;
-	b=tzeKKKiK62PPqCfl3xclFqa7xIDbj5iEBBt7M4DLSX2h8rBAJnTdRadY9Qlv/YnnI7BK
-	 MO0Jv+XmHgBJ1ju4be213g4DjKS80YwfFmj5C55zJbh0APMF9E5Q06fWgTwO0Bn5CzP5+
-	 thUIIxDd76tx8xpH2kUC3gPh35fXErgVmUReG5cZIH+6+YToKNcLR1lSoyb+b/iLpglPl
-	 rKDsgxVrWxgnj58zvcIDqh0NrmHQEsFR8/IZWwh0twPAtGj6QUeQAv7FlYdAd9du4sITL
-	 2mAUvc3WTgmtfMgPcEyAsL/2m81xIOXQ6b5Rf42LTOkcj+Nr8fRpF8q4rAHQy88pwkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420857;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Zz/a9Sjg46t4bwC71T5AUscWepW5rrNL+E8PeLUekUk=;
+	b=GxJZT7OCaRipXQGM+l7AEE5VWVCQO+mOBlovOXUBYbj9SmAE41T7/NPm2ICvcNXmfHRe
+	 W6rie1aw76mek6GYB3Y4ZZD5KHb4kuHzjSFgbYXHxFTb5S/y/TNrNufld6OnzHWU/6Jsl
+	 3DMKp3QVaM95aAc7ctXWQVQ23JjGRocpA30Vf7s8gQAQmSl7tdplh29zGFUbDHwD/2Foy
+	 bKqFA1AZ9oID5opBTmpQNVHcJojt2X+tt3utwXWoFxF+/UuwEWmDbOsgEQJJxzDTpxf/U
+	 TFUsjVRVnWIfvT29AJ7tlLt+hgMBT4IzCb2lEWdx/cXbBpAjes7WkI0DuROF7GWT0pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evTS1Ut9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=JMHtsOUB;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB13606A332;
-	Fri,  4 Dec 2026 21:46:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C871606A322;
+	Fri,  4 Dec 2026 21:47:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C871606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evTS1Ut9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F84D1F00A12;
-	Fri,  4 Dec 2026 21:46:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420784;
-	bh=WfjB6L12iPOrJchxvv2ever0au2aO1YsXUic+5RtXxo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=evTS1Ut9XGdMxWP87NlOuj5hB8khwmmKhfX1lGKeI3UQG07HKInC3+T7aOguLiqHI
-	 KFbC36W5HDFzxReqCcyQZC/IA17PpPzOfuC4RxmMyLwVyugy0lxmkFcYvLwpCCcNEF
-	 4Nr+CK3to58D5rLH/H2W1+0LGafJaHhhGH2txKm0NyNHdzwu5iuPNXjjteYeiCjY/9
-	 AWCFfbAv0CuxYE/WhP23ogPz0g76D44CH000jdRgcchN8bZZD6Hfc07XwbxK7yrD5Q
-	 mTqeSVaOP1HS1sftlRnnGRD6793khXB7ahu1B9nfz7o4IKgoelc48Sv+BrU9AhpqTQ
-	 bBeILwbRMqz0Q==
-Date: Fri, 4 Dec 2026 15:46:20 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: erebion <erebion@erebion.eu>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	phone-devel@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>
-Subject: Re: [PATCH v5 01/12] arm64: dts: qcom: sm6350-lena: Add flash LED
-Message-ID: <axM0l9pKpBmsjAGD@zenbook>
-References: <20261116-pdx213-upstream-3-v5-0-7318a19806eb@erebion.eu>
- <20261116-pdx213-upstream-3-v5-1-7318a19806eb@erebion.eu>
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=JMHtsOUB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=Zz/a9Sjg46t4bwC71T5AUscWepW5rrNL+E8PeLUekUk=; t=1796420857; x=1797630457; 
+	b=JMHtsOUBkLwo0b1eSMkh5g0h9lup6GTLPOiFa2VdRcwGhjE2w9uVQmMVOhxUHGx9PFu85RTnJrU
+	Dvmn2r6LawOVvg+oG8/Erftluly8PTixDyhtWf7g8raptkIjiN8YRNiPk4KCAYCR/TjMn2Dskl6zS
+	8hql21Jt6ANh8wh6fpc7Q/w07cuaJLYseWxiXdzAYZb5RkTMyJbnM/flC/M0KoCE7E2DDOG0tNBU1
+	QfukN5QOQKK4UjVI4IXVFHWKgyv0s0zyX9bWsmwPkWJD1azQWPx6EfGtfejNjUBvsmLHNxcSA+Lja
+	NXiefXf3aqPF1298pgGH8ytJHejld6vAT7hg==;
+From: Andreas Kemnade <andreas@kemnade.info>
+Date: Fri, 04 Dec 2026 22:44:06 +0100
+Subject: [PATCH v3 1/4] dt-bindings: leds: backlight: Add Awinic AW99703
+ backlight
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,62 +55,150 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261116-pdx213-upstream-3-v5-1-7318a19806eb@erebion.eu>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-bl-aw99703-upstr-v3-1-b98b78720ac2@kemnade.info>
+References: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
+In-Reply-To: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
+To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
+ Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>
+Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-fbdev@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, 
+ Andreas Kemnade <andreas@kemnade.info>
+X-Mailer: b4 0.17-dev-1b309
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2872; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=QveGzfjvIOxl2gg3Kb+HilqU1Q7iDkHJ+vwRR4PDvog=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrEzSNfF6p92M/Zx6Mq9xTr+9vE/xm93RpLCEee
+ WvhiOtl2yaJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxM0jQAKCRCEYUX6QCjc
+ 8UWVD/9FGQw/JpnarPI9kJzhWwJTu+6tZ8/+UIyUHSXiK6wInn4uY1x438tsdw9n3628FffpHsy
+ P7Y7rTAH8ZB+UpcmMuFRXo4Fy9Pb00dvqJfWsIZLVRX3XKbfAcFAB4BHGkMOGUE+JtO6MfJ+FMB
+ 2DDzxu/WbbvgC/K6ufITuvjrcBmyIMrASTgvGy6Yf+asLBtXN+h67s+EdGctD1hAUdemwSJ4q8J
+ Eb82P/9CNF1O3u+d7FcrZBxbEVsHmmEJFMrFNGC9nJmJOvmc+vl7g5PMXR8CHNuKI7J+5vNhD6/
+ 2f+OKGY8asZz5BUJ31uofsXLxhih5eSj/teUDaTgMluyK3ZNMNZwZVjG4OQsay97cXEh2JDf8Kx
+ sWMRNdFTkbPSvF74ELXifwI73zkdodgIcPEJ8CMY9YCDVZbAl+1nyWquaIqroPvzwRE7gsCpLHi
+ 667q/O932pkG/6oIaQ4NOoyp4g2YBxRDMMxeQFO+wxy6VTTIURciYF5RSNdmh9YJKWSuD6Cw+0u
+ 0cVLHzVueQ4xCbd4phRrFhM+8bwVaZAXvrrHpskAV7sXu3avXpTWlbLn2kJhuQglBkQLQllEQyY
+ rOpwE10OAGa4LtjLsHHWPdCgH+TNxgDbxY/0aYWzXwP8yKYq2EPcTWKZfMFJgpoQUPZNBdBjHKU
+ KWfnq1EOvA6OuUg==
+X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
+ fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-On Mon, Nov 16, 2026 at 11:50:31PM +0100, erebion wrote:
-> Add a node for the camera flash LED found on the Xperia 10 III
-> 
-> Reviewed-by: Luca Weiss <luca.weiss@fairphone.com>
-> Signed-off-by: erebion <erebion@erebion.eu>
+Add Awinic AW99703 backlight binding documentation.
 
-Please use your real/full name.
+Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+---
+ .../bindings/leds/backlight/awinic,aw99703.yaml    | 94 ++++++++++++++++++++++
+ 1 file changed, 94 insertions(+)
 
-Regards,
-Bjorn
+diff --git a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+new file mode 100644
+index 0000000000000..ae2820f7c6040
+--- /dev/null
++++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+@@ -0,0 +1,94 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/leds/backlight/awinic,aw99703.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Awinic AW99703 3-channel WLED Backlight Driver
++
++maintainers:
++  - Andreas Kemnade <andreas@kemnade.info>
++
++properties:
++  compatible:
++    const: awinic,aw99703
++
++  reg:
++    maxItems: 1
++
++  label:
++    maxItems: 1
++
++  enable-gpios:
++    description: GPIO to use to enable/disable the backlight (HWEN pin).
++    maxItems: 1
++
++  vin-supply: true
++
++  awinic,ovp-microvolt:
++    description: Overvoltage protection
++    enum: [ 17500000, 24000000, 31000000, 38000000, 41500000 ]
++    default: 38000000
++
++  awinic,ocp-microamp:
++    description: Overcurrent protection
++    enum: [ 900000, 1800000, 2700000, 3400000 ]
++    default: 2700000
++
++  awinic,inductor-nanohenry:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: Inductor used in nH
++    enum: [ 4700, 10000 ]
++    default: 4700
++
++  awinic,iled-max-microamp:
++    description: Maximum LED current setting in uA.
++    minimum: 4800
++    maximum: 29600
++    multipleOf: 800
++    default: 20000
++
++  awinic,channel-mask:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: Mask of channels to use
++    minimum: 0
++    maximum: 7
++    default: 7
++
++  awinic,map-type:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: Map type 0 = exponential, 1 = linear
++    enum: [ 0, 1 ]
++    default: 0
++
++required:
++  - compatible
++  - reg
++  - vin-supply
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        backlight@36 {
++            compatible = "awinic,aw99703";
++            reg = <0x36>;
++            enable-gpios = <&gpio1 15 GPIO_ACTIVE_HIGH>;
++            vin-supply = <&vin>;
++            label = "backlight_cold";
++            awinic,map-type = <1>;
++            awinic,ocp-microamp = <1800000>;
++            awinic,ovp-microvolt = <31000000>;
++
++            awinic,iled-max-microamp = <20000>;
++            awinic,channel-mask = <5>;
++        };
++    };
++
++...
 
-> ---
->  .../boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts      | 15 +++++++++++++++
->  1 file changed, 15 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts b/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts
-> index 6e2bbf4f060ac..4d78c500d00d3 100644
-> --- a/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts
-> +++ b/arch/arm64/boot/dts/qcom/sm6350-sony-xperia-lena-pdx213.dts
-> @@ -4,9 +4,11 @@
->   */
->  /dts-v1/;
->  
-> +#include <dt-bindings/leds/common.h>
->  #include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
->  #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
->  #include "sm6350.dtsi"
-> +#include "pm6150l.dtsi"
->  #include "pm6350.dtsi"
->  
->  / {
-> @@ -302,6 +304,19 @@ touchscreen@48 {
->  	};
->  };
->  
-> +&pm6150l_flash {
-> +	status = "okay";
-> +
-> +	led-0 {
-> +		function = LED_FUNCTION_FLASH;
-> +		color = <LED_COLOR_ID_WHITE>;
-> +		led-sources = <1>;
-> +		led-max-microamp = <150000>;
-> +		flash-max-microamp = <1000000>;
-> +		flash-max-timeout-us = <1280000>;
-> +	};
-> +};
-> +
->  &pm6350_gpios {
->  	vol_down_n: vol-down-n-state {
->  		pins = "gpio2";
-> 
-> -- 
-> 2.53.0
-> 
+-- 
+2.47.3
+
