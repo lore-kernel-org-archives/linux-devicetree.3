@@ -1,53 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355188;
-	b=Pfe0PyPzWgNHxWLGPCwT+hWejmYOriVDmqhiCfjlWnUOFJdvp7Ikm3Jpvr0rOcAoAur7
-	 i5P83cpfGggx0a1ncnYRY4AvpNXuoVQacoBKsSwNNLWRf7lBrrUyDgJ3a4lN0MeBrf4wy
-	 uqZf8icVpMqI93560QfQZM7f9d2DVAzdOqBMSamyq8M2i4jH+EZqulanUNTbxRaJEiXtd
-	 w3Rsdkhu1ChEoQo//f3BMUCyCwhlSYC/Hkqy3rM5u16F0WrMx37AlUcJaobVoS+uyap1C
-	 PegffUG0Yimb1w4WPJF68hPG+b4Xu7UT4S7u029FeDI0tGIjP7qdTgmcBgZRIjhbrRw==
+	t=1796355322;
+	b=OUiP/xz3cKNYt/xJXgB6KsgDjGRxN/dhbX6PCec27MhUfxzjs/qBSPeTAJ4eG9Jwmrai
+	 aZHGP57fNKlrUtkPGkF7+5IEWR7fskjvlcvcSvHHmdZoeKgvXyhHgGuzUo/04j+EPWQdW
+	 3+tdLO4IyXJURHheF1vRwNtY2VPP7nFhaDyd9ynaPQzhw8/LDyWMfP9XaxPGUek/z90HO
+	 KZ57VFx3zGOa6xzezf8fWwlPFAOYQHLYuRd8s9dxnH7DD9cg4PcR3/aS+5CskhQIXabdh
+	 1SVLVkIsn3V+XT7uPmalIaJf84Baiq1FnbcN6z3hegDYZ6HIQM3Vsv8AoiRt7G5TW6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355188;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pUIax+wNp3WfTgq31KEhOS8vZHj6kZf7vwSxqtVJrnE=;
-	b=o0sG9Bq/MhmTenZB8T1ZRX/3a05Q3ggmbOX6angYDfU87K7WT3mmx7RK0XA9EtNisZ61
-	 EgcE+TFlbFxjXH1sIcCvKikHU4t/WBQGZlKhXNo7JLqRVAQNNCN4uuUasXWJR3IO5UQEX
-	 kPNtgcjGWxfZUCVntuxvrnHyIu7F8uHYRA2HvFRPuUDtKwUMJDtdiMYPqX5SvsyPSY7b4
-	 xWFJX19PmXg2QgEEOL9Xs11oVwjxedp2L9Hsthimi+EOtY3fCcweSBKlTpXyrHvhjN7xY
-	 exfOjCF6WNcGLdQavkBQuiAVXxhi+G9rXO4rS/QCovv5d8TGIp8Z+VQtMx/8227nczA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355322;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=MYpwXIOqpVV7BiHInREConhNJVDFZu5hOJN302jccXg=;
+	b=ML1p2wMRdcK6e5qWqJym5pumz+H3IUE538qk2tJnQHpz41JEUhRJsDJexehaW/lHKa6s
+	 CgMZCwp/AIeIWSpQV/ZRI9yUhefQM9tZ5bzdvV65fqe4oy6f0TZUfLd9vg4GvpXFHkzR0
+	 2dvzeN8TBOBFGouy+gdoWc6g83QB/ExV2XKFj37r0T5cV3l8yZ0/9QqFfdVpU3d+8ipcC
+	 Ogupzyt+7voYoFAFD1NFOuDhwDPOmslQEUrjZ4Vjnrb9Y3Ybd0OvVGZ6Rx7CUE5CaEEPY
+	 xQHoqVABIHL09lVvy3gF+XWa1LrNfwFFAdD0J/Qc8qrwaASPeQKNcVRQn0yZS5Gv7pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ejnSKZW2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmkqDBMs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15FC8606A32C;
-	Fri,  4 Dec 2026 03:33:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D58606A322
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 03:35:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ejnSKZW2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E821C1F000C2;
-	Fri,  4 Dec 2026 03:33:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796355187;
-	bh=pUIax+wNp3WfTgq31KEhOS8vZHj6kZf7vwSxqtVJrnE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ejnSKZW2LQa7tlHVOz2ChpmxON3iHW7n5LxrKr2lVCYNuh1f3YXin8L2DeMPqXyu8
-	 xJhI4ajHlErTHEa6Rm1ze3B0IYGYNyDrhCd2HGmv/hm6eefMLy++bvktr8IL6a1vj/
-	 mpAyXLe8LeCn8sbB+2XrNiyec3yosa1nfiuNw9rA=
-Date: Thu, 3 Dec 2026 22:16:50 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-Cc: Thinh.Nguyen@synopsys.com, linux-usb@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, krishna.kurapati@oss.qualcomm.com,
-	peter.chen@oss.qualcomm.com, krzysztof.kozlowski@oss.qualcomm.com
-Subject: Re: [PATCH v5 03/11] usb: dwc3: qcom: Keep wakeup IRQ enable/disable
- balanced on failed resume
-Message-ID: <2026120322-refreeze-shortness-edf5@gregkh>
-References: <20261123104727.1539149-1-faisal.hassan@oss.qualcomm.com>
- <20261123104727.1539149-4-faisal.hassan@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmkqDBMs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0901F000CE;
+	Fri,  4 Dec 2026 03:35:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796355322;
+	bh=MYpwXIOqpVV7BiHInREConhNJVDFZu5hOJN302jccXg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LmkqDBMsm0hvlW7xp1bLXIGH4xm/D5Scw19vP8ulCauM0UIE1jfiXVfu2gPNOkuhz
+	 rLovMD/EsE9xSp/4UXTnSTlH9TjmsvCfgK4qC0ESycOF0xZiEDh1OnOy4zRj0N9yyy
+	 OLw7Q2s085SsiMmMMbx1RysrCGphzG+ncEEVvk8ISDsG5ifM+zLILaeXoMqh6RO9ew
+	 XylWdbdcTyvmuYhEjD+azMFw5SEHJUUIg/HOzw0VOwlQX65BbFA3K3XI6rREB2fer4
+	 OMthrlrhb2Ttl5vcy60jFSVC/8gfsqtcrg1wC7tBs93UEQnKJvMEAcdIo5RUFe0vMZ
+	 476CSMAmfshJw==
+Message-ID: <sashiko-outbox-249061@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 09/10] phy: rockchip-samsung-dcphy: Add MIPI D-PHY
+ receiver support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jason Yang" <jason98166@gmail.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261204-dcphy-rx-v1-v9-9-fad1cfe7f536@gmail.com>
+References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
+ <20261204-dcphy-rx-v1-v9-9-fad1cfe7f536@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 03:35:21 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -56,38 +60,60 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123104727.1539149-4-faisal.hassan@oss.qualcomm.com>
 
-On Mon, Nov 23, 2026 at 04:17:18PM +0530, Faisal Hassan wrote:
-> dwc3_qcom_resume() disables the wakeup interrupts before enabling the
-> clocks. If clk_bulk_prepare_enable() fails, it returns with them
-> disabled. The next suspend returns early on is_suspended without
-> re-enabling them, and the next resume disables them again, so every
-> failed resume leaves the disable depth one level deeper and host-mode
-> wakeup is lost for good.
-> 
-> Re-enabling them on the error path is not safe either: the
-> level-triggered ss_phy interrupt can stay asserted, and the handler
-> can't make progress while the controller is not resumed, so it would
-> fire continuously.
-> 
-> Track whether the wakeup interrupts are armed and make enabling and
-> disabling them idempotent. A failed resume now leaves them disarmed and
-> balanced, and the next suspend arms them again.
-> 
-> Signed-off-by: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-> Reviewed-by: Peter Chen <peter.chen@oss.qualcomm.com>
-> Reviewed-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
-> ---
->  drivers/usb/dwc3/dwc3-qcom.c | 16 ++++++++++++++++
->  1 file changed, 16 insertions(+)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] phy: rockchip-samsung-dcphy: RX init/exit ops pin runtime PM
+  while CSI-2 bound
+--
 
-This series fails to apply here on my usb-testing branch.  Can you
-rebase and resend after collecting the reviewed-by comments as well?
+commit d94bd49bb07c64779e793ed448177cf659e5b863
+Author: Jason Yang <jason98166@gmail.com>
 
-thanks,
+phy: rockchip-samsung-dcphy: Add MIPI D-PHY receiver support
 
-greg k-h
+This commit adds MIPI D-PHY receiver support to the Rockchip Samsung
+DC-PHY driver, registering an RX PHY alongside the existing TX PHY so
+a MIPI CSI-2 camera can share the block on RK3588.
+
+> diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c b/drivers/=
+phy/rockchip/phy-rockchip-samsung-dcphy.c
+> index ee1c8f5219ae1..472a8fc62c4e7 100644
+> --- a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
+> +++ b/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
+
+[ ... ]
+
+> @@ -1543,6 +1919,15 @@ static const struct phy_ops samsung_mipi_dcphy_tx_=
+ops =3D {
+>  	.owner	   =3D THIS_MODULE,
+>  };
+> =20
+> +static const struct phy_ops samsung_mipi_dcphy_rx_ops =3D {
+> +	.configure =3D samsung_mipi_dcphy_rx_configure,
+> +	.power_on =3D samsung_mipi_dcphy_rx_power_on,
+> +	.power_off =3D samsung_mipi_dcphy_rx_power_off,
+> +	.init =3D samsung_mipi_dcphy_init,
+> +	.exit =3D samsung_mipi_dcphy_exit,
+> +	.owner =3D THIS_MODULE,
+> +};
+> +
+
+[Severity: Medium]
+Does wiring samsung_mipi_dcphy_init() and samsung_mipi_dcphy_exit() into
+samsung_mipi_dcphy_rx_ops pin runtime PM on samsung->dev while a CSI-2
+receiver is bound?
+
+dw_mipi_csi2rx_probe() calls phy_init() at probe and only calls phy_exit()
+on remove.  Because samsung_mipi_dcphy_init() holds a runtime PM reference
+on samsung->dev until exit, samsung->dev can never runtime-suspend, keeping
+pclk, ref_clk, and the BIAS block powered when both camera and DSI are idle.
+
+samsung_mipi_dcphy_probe() enables runtime PM before devm_phy_create(), so
+the PHY core already manages samsung->dev across phy_power_on() and
+phy_power_off().  Since samsung_mipi_dcphy_rx_configure() does no register
+I/O, omitting .init and .exit from samsung_mipi_dcphy_rx_ops avoids this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-dcphy-rx-v=
+1-v9-0-fad1cfe7f536@gmail.com?part=3D9
