@@ -1,71 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397152;
-	b=GA/36ZaRPbtdYXXtK0zuJepcsxDd35Ci65UbzCs9ztatsqm6jRSIHkKLEIS4Z6kAuXo9
-	 LwgTbzEYndh1xnkk8ELI9A8AVrgCgsEId/rFTv6yzZKX0jG4ysaGFWvEYAwShCS4eJUig
-	 WNqR3ACMsy2xenZCpxigDcmghUON8rDPoKVRHcnw9/ObzvgExPY0WzBxeMkm9uPNEX/UN
-	 JvKzWKr/PgNxb/08rOBcatMqqhVvCS+pIBuxhjbQpLknMDEbG7J8d+FPiN+SmyzJ3J+b/
-	 54RrWpwKVHz8toPJi7y+hHi0Gi8ylYZSld6+YQqVWYdt6PptndK3GAT5UdUXGwfnxbg==
+	t=1796397243;
+	b=c2Er/lt8BGzhJ/Nm3veZ79Kl1CzuqV7Rc5eue3DhHsXndR7dhpQdIlrGeqRBmaBSm05p
+	 gjN4qPvACc5ft6+PD6AgI00sm/HjXWQWd+fTBi4VwQU8KphJW5juNWUmwg2Fg6X/Y4Q4+
+	 j8BIZ9DpBfdCf+evJDL9xE8TTNad9WRJ/USFKblyFAL/bl1/1+GIClHGRUHBY5jUgypu4
+	 9GBZ6sHkj8T1GVGR/aZUifq0yGaS6sPQD46KZrLE9b3wyZqfblyWAeViEWQWdxgyAeaPM
+	 3d7HYixWMllF3fjPI3xGkBFKcYQnu0uc+/u8SOAE3Om3K5gQv3gvNtZAXcEDVrgwE6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397152;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
-	bh=7/jBEWZo9B2aVBokfLjeZMUa8UYfqBrz/AsUSvG2JDI=;
-	b=E356wcO/6ml3UnE9yqrBtF6CFie8H8UsL8xPfUrfzZTe8dmzhfzt/MVj4lJNKY8Pr6fb
-	 OVdylVqvuQWCY3AyyTACN64yJSPQM7JQj0qPvbbHi0AzULcxF3Bq+1P0cgHFRxm7LlQW1
-	 lugYCTryn6GQh85avfDs5i/yizhiGYCQa8F+WNGShn+jdcVimBBT1RB759uz0JIDlroi7
-	 rX1fWh6lzRoIuzLmgdEbnx9Nw9OmCsI2Sj+LzetPtv+xSD4D/zImX7THh3on1ZVy8tkgP
-	 OqaPG36niRYesqcLZ9Pr6sWMdOpUMWYJ9VKDWgCVzR6iOVEVQWF54+rDrFzI40jMNbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397243;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ro3Tm6yNJRTcZsNRWEOdD9y3lKJERLZ1nD/kvOhpKd0=;
+	b=yzAn2wwgtCLgih1yP77o9VIA/0/JF9zzZfkexE643FNmm25ygfFmTD+9eV9h0Lx3c9Ac
+	 R29hcXIb8uBziiAd/rtM/xBF/IRjgJz7ZuB2JndX1m3nMeR8TmBp+CtQ5oVVZS96Fsnlp
+	 hLkZcm93GU2GCX08FCUd2VN0kJtFPSlRL2o5wpv0L2GOhSolQGDY09dGzN0j6718bUptW
+	 Qd8rKdUPrN4iWm3joQPkWYD7lVntLuFClwUcoU/XAiBvEa9teZfYDzc0C/n514bUOTG4Y
+	 oVcj5KyzZovwWcZaK3sDqlObNsFi+36FDuIirMBhVAM6b6J81anYrCD71IJGKuUj41w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=qXoaMzgS;
-	arc=none smtp.remote-ip=185.136.65.227
-Received: from mta-65-227.siemens.flowmailer.net (mta-65-227.siemens.flowmailer.net [185.136.65.227])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEwCvrhD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE4F606A32D
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 15:12:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FE4F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07058606A322;
+	Fri,  4 Dec 2026 15:14:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=qXoaMzgS
-Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id 202612041512236bf177a713000207e3
-        for <devicetree@vger.kernel.org>;
-        Fri, 04 Dec 2026 16:12:23 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=alessandro.zini@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=7/jBEWZo9B2aVBokfLjeZMUa8UYfqBrz/AsUSvG2JDI=;
- b=qXoaMzgSYT2sssG4N7+6AbfVlN4/Qmk1To4t7JM1PNyBjgRKIY3pEyDnOhZhTxY0J16hTD
- RdKvG38GU32sXdzNPWVJ1vqB6z74EBIFNDPKtGK/5X74jIFX5xe6V47SEd7diPEPZtp08K7J
- pnBUgp8yXw5EYR3jbHceWP0fOj3MeW8SetdH8y8/4qAx12KQmipawB6WWFvxiu0gmPxlJimx
- +dsBpFHJbK3KJPk+94luziwNcZZpMxgkHmGIGDba3cIGMRl7b6ICJ/1IxZMaTPmGfqPkebcp
- 7rHwwFhjGZZrfqWOa2i5Z9KCEDSO0FZ5bQEUPTzxhpN5pIiTnnE/axXQ==;
-From: Alessandro Zini <alessandro.zini@siemens.com>
-To: neil.armstrong@linaro.org,
-	jesszhan0024@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	thierry.reding@gmail.com,
-	sam@ravnborg.org,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	Andrej Valek <andrej.v@skyrain.eu>,
-	Alessandro Zini <alessandro.zini@siemens.com>
-Subject: [PATCH v2 3/3] drm/panel: simple: Add support for Techshine TS-P0700031A panel
-Date: Fri,  4 Dec 2026 16:12:01 +0100
-Message-ID: <20261204151201.515408-4-alessandro.zini@siemens.com>
-In-Reply-To: <20261204151201.515408-1-alessandro.zini@siemens.com>
-References: <20261204151201.515408-1-alessandro.zini@siemens.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEwCvrhD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AB9E1F00931;
+	Fri,  4 Dec 2026 15:14:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796397242;
+	bh=ro3Tm6yNJRTcZsNRWEOdD9y3lKJERLZ1nD/kvOhpKd0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lEwCvrhD0TYq/ew+oMCWeKaPWrjK8M848d0ySfZnLP6hprWT1D39BhoO//JtXGufi
+	 CWMsN7YFvckm8vvd6AVDwb+ol1MxuarX8AuCLEycQWOFTx91VqSsXEiG21PKAWwaft
+	 Kh0CGWMb80SObXETr0O0DjzW+xuKNlf30kXnLI1JFlveXY2btEUppmFzSOb74fd+zg
+	 ggGi5dR/tcM2q+H9o5e53DBZ10e+LaE060/aleMb+6pbKJn0mkam1PKlljv5m9GfHL
+	 pBUs2i9RxADF1X33QigP6TsC8ZmfZnCs3kBDiOA8gGP0Y1QsCwgf1wGpYmA+i9VB1s
+	 e5j/AqW+XPSpQ==
+Date: Fri, 4 Dec 2026 09:14:00 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Gary Yang <gary.yang@cixtech.com>
+Cc: neil.armstrong@linaro.org, linux-phy@lists.infradead.org,
+	mani@kernel.org, linux-arm-kernel@lists.infradead.org,
+	fugang.duan@cixtech.com, krzk+dt@kernel.org, Luo.Liu@cixtech.com,
+	devicetree@vger.kernel.org, conor+dt@kernel.org,
+	linux-kernel@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+	vkoul@kernel.org
+Subject: Re: [PATCH v9 1/2] dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
+Message-ID: <179639723952.3252837.11488581653328622290.robh@kernel.org>
+References: <20261204113906.563606-1-gary.yang@cixtech.com>
+ <20261204113906.563606-2-gary.yang@cixtech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,80 +61,42 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-1327013:519-21489:flowmailer
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204113906.563606-2-gary.yang@cixtech.com>
 
-From: Andrej Valek <andrej.v@skyrain.eu>
 
-Add display timing and panel descriptor for the Techshine TS-P0700031A
-LCD panel.
-Register the panel in the of_device_id table with the compatible string
-"techshine,ts-p0700031a".
+On Fri, 04 Dec 2026 19:39:05 +0800, Gary Yang wrote:
+> Document the USB/DP combo PHY of the CIX Sky1 SoC. One PHY instance
+> provides one SuperSpeedPlus USB lane and up to four DisplayPort lanes of
+> a USB Type-C port; consumers select the part they need with a PHY type
+> cell, using PHY_TYPE_USB3 or PHY_TYPE_DP.
+> 
+> The PHY performs Type-C plug orientation switching and USB/DP lane
+> muxing in hardware and is therefore described with the properties of
+> the common USB switch binding. The plug orientation is switched through
+> the S5 system controller, identified by the "cix,s5-syscon" phandle
+> followed by the PHY instance index.
+> 
+> Reviewed-by: Fugang Duan <fugang.duan@cixtech.com>
+> Signed-off-by: Gary Yang <gary.yang@cixtech.com>
+> 
+> ---
+> Changes in v9:
+> - Separate the port descriptions with blank lines, as requested in the
+>   v8 review.
+> 
+> Changes in v8:
+> - Rename the system controller property to cix,s5-syscon, after the S5
+>   system controller it points to. The previous name read as if the PHY
+>   node referenced a syscon of its own.
+> - Drop the redundant type of the orientation-switch and mode-switch
+>   properties, which the common USB switch binding already defines.
+> ---
+>  .../bindings/phy/cix,sky1-usbdp-phy.yaml      | 150 ++++++++++++++++++
+>  1 file changed, 150 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+> 
 
-The panel datasheet has no interface timing table: it refers to its
-HX8282-A01 driver IC. The timing here is the HV-mode timing of other
-1024x600 modules built on the same controller, with the back porches
-not counting the sync pulse: default mode 1344 x 635 instead of
-1345 x 636.
-
-Signed-off-by: Andrej Valek <andrej.v@skyrain.eu>
-Signed-off-by: Alessandro Zini <alessandro.zini@siemens.com>
----
- drivers/gpu/drm/panel/panel-simple.c | 33 ++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
-
-diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
-index fe93f59c1d8ee..26f02b3f4d63e 100644
---- a/drivers/gpu/drm/panel/panel-simple.c
-+++ b/drivers/gpu/drm/panel/panel-simple.c
-@@ -4809,6 +4809,36 @@ static const struct panel_desc tsd_tst043015cmhx = {
- 	.bus_flags = DRM_BUS_FLAG_DE_HIGH | DRM_BUS_FLAG_PIXDATA_SAMPLE_NEGEDGE,
- };
- 
-+static const struct display_timing techshine_ts_p0700031a_timing = {
-+	.pixelclock = { 44900000, 51200000, 63000000 },
-+	.hactive = { 1024, 1024, 1024 },
-+	.hfront_porch = { 16, 160, 216 },
-+	.hback_porch = { 20, 159, 159 },
-+	.hsync_len = { 1, 1, 140 },
-+	.vactive = { 600, 600, 600 },
-+	.vfront_porch = { 1, 12, 127 },
-+	.vback_porch = { 3, 20, 22 },
-+	.vsync_len = { 1, 3, 20 },
-+	.flags = DISPLAY_FLAGS_DE_HIGH,
-+};
-+
-+static const struct panel_desc techshine_ts_p0700031a = {
-+	.timings = &techshine_ts_p0700031a_timing,
-+	.num_timings = 1,
-+	.bpc = 8,
-+	.size = {
-+		.width = 154,
-+		.height = 90,
-+	},
-+	.delay = {
-+		.enable = 25,
-+		.disable = 25,
-+	},
-+	.bus_format = MEDIA_BUS_FMT_RGB888_1X7X4_SPWG,
-+	.bus_flags = DRM_BUS_FLAG_DE_HIGH,
-+	.connector_type = DRM_MODE_CONNECTOR_LVDS,
-+};
-+
- static const struct drm_display_mode tfc_s9700rtwv43tr_01b_mode = {
- 	.clock = 30000,
- 	.hdisplay = 800,
-@@ -6161,6 +6191,9 @@ static const struct of_device_id platform_of_match[] = {
- 	}, {
- 		.compatible = "team-source-display,tst043015cmhx",
- 		.data = &tsd_tst043015cmhx,
-+	}, {
-+		.compatible = "techshine,ts-p0700031a",
-+		.data = &techshine_ts_p0700031a,
- 	}, {
- 		.compatible = "tfc,s9700rtwv43tr-01b",
- 		.data = &tfc_s9700rtwv43tr_01b,
--- 
-2.56.1
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
