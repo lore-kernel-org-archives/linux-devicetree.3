@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796349182;
-	b=p/9I7w0zttB5xJtHFVzRF7zHZV5lFr9NLAYt1Bo53ebhSu3I1FMEaUmJKban+QM80bsn
-	 Y/SF57eZURjxNoJDN5z7zdWMenBC2ZcdHMRqAT9E8jm1mDgzjHfzvA+/6T0GT+MFyetgZ
-	 uISHwfxuNnW9MU1NRKkxhDs6WAe4x0qfbyRLcdH/hte5/y6aERP/3S696cobERWk1OPdJ
-	 lBjwpRrLV9UFX6MeaDIQb04OwC3YXjWtkmy/GnV2ktUmJQ4J1eAUuAprSxx8WYWIucRgm
-	 QHn079nRz5Hqread8O4kBSRwUio2yhEBQEmpU7J2cyWv9LwkFDV8fMxr1cGETQPtg4A==
+	t=1796349233;
+	b=JYT+9OKjG/hMY0d7mqSaBBMjLO+01U2H3nSR70hi+EJCHFHg4aiGQWxvbhbVMEgNzoJN
+	 G5Sk7HOFp4lmXVfuav9xS2SSQS3tQeF0fpca3TIzX9z/2nMTUgaKprOYfcJ+2rnEozy//
+	 1vfDWTaUKzFulFSPj4nMdLbXWmBVFOA2ajBSYZgyHmEcYJU2041dgxPC45okFwB8xevM9
+	 tFVH9381tboqjMVghIgAkQpSAWjRJcrI8qQu/xlprxf0NKGlKqJo6PLbAgApXxsstKp6C
+	 v10CDVRloGtk+/f7PIINZkHzm8vOVxhtI9bsGtf+t1CiMVa9+/9sb4kP90pXjR5IXMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796349182;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349233;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=dMRiO+DH6T/Zv1JPNhLpYYofJwaaHxuYjgqCPPINg9I=;
-	b=smLKVl5YSGie1SCfVwfjXMaPof6FY22iu7nO/XkQKstUzsJXpr4Wzlk17uJaWZjKY9nc
-	 LCRztw7P9DoLc3yqEcJyzG87nj+uJ8pRqcjAGc4Q83OuPkMXQYjKgSDWTu3wFh//uxdlL
-	 FA5UXlUHHDSVmb9u2td8+ny0D44k5KHwP1VcskFrCrU8G4Q+8o62dnSDLF/yE6XrBZ2U/
-	 d028abhIJ4sY95JkDtb2v/ib8IpOVL97cl6Gd3fX06l1nyURJgHQL0AY9hiZzEZarHeYj
-	 kYPothkKy5KnyQRnbzMRlGuXlMq14dnH9Uu+VwgCg/+GoLnpPJfwKXPojN5sRA2cZEA==
+	bh=uqoykFHTpxUK/3MrkHuXWKn1Vg3vkjW/OxsAP9nUhhE=;
+	b=fH/mOEt4cBDuyJTnyfsg+Z9olSonNkufZQdRHSPqLFnnLzdrfKdAoZlO7FymAhtWyNZz
+	 IabmlfMqvvIsTlkpyn2bDWLllSkROTpYsnAPeXu+01eE6YDItN9bmBdjjkz4AB5Jpn/GW
+	 Tszn3XsIuu5i9C+HfTTT9Ch+bzUh/Ziqd4XGQNPon/ZUijyuGxR0PqMUaDguOG9T8r3LA
+	 Gf2mb7CidkYf2GmGhy9V0DmiKtwgEOoK8Rbtb7DjiGjqlwqZpz8rYPl7JmNyV+4+uvBAT
+	 LmcLGFFaCOmE+5oekc7vq6juXLvf+b8AlY7btBmaSWK/mkVVSQ6HbxpQPhzYYmxzJlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VyLoD3Mf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPNUlhN3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D3D606A322;
-	Fri,  4 Dec 2026 01:53:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C6BA606A322;
+	Fri,  4 Dec 2026 01:53:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VyLoD3Mf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B0721F000C2;
-	Fri,  4 Dec 2026 01:53:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPNUlhN3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCFFA1F000CE;
+	Fri,  4 Dec 2026 01:53:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796349181;
-	bh=dMRiO+DH6T/Zv1JPNhLpYYofJwaaHxuYjgqCPPINg9I=;
+	s=k20260515; t=1796349233;
+	bh=uqoykFHTpxUK/3MrkHuXWKn1Vg3vkjW/OxsAP9nUhhE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VyLoD3MfWRQG4pAj4hTzeRlxZHZrK/dC2pvhRpHlp3rSLHqdXmMAiFLpoJj3xnv3q
-	 xkV/Cy7bAvnLJ1H5mhpclrPEA27EK1P3Sqg7BwXyTKESy1u6tCK/GqrYBDyuwS9DMp
-	 DMuPom370m3f8GeoZ+xeoWxOaFOQxR+KamskG4GPwCzjLKXW08QuOB1h/3QemptSmc
-	 O4ZmhsHEJDvYoJepdzwH9pwOXUqZdCDtLghuqe59zYwWjslhpdobLfVWHFJp2ajRl+
-	 7qHV24glV7jilCb2YBbDLKOt6f3GbYehCzJBBYssuHozoxOOu/KS1OMBCC7Co67tH9
-	 B4s4YtE5ynMkw==
-Message-ID: <sashiko-outbox-248917@kernel.org>
+	b=FPNUlhN37ngVeW7qsfGUPTqgbPtp17tjix8aFHrwf10nfsbo37yqN0avTJcazD09o
+	 /4yOGxb0eaNj2D+mO4Cdh05vP6dfjQ5G8Z0bOYk/cQ+GzT1RHA4MqSEkQpnChBdS35
+	 csz97k4GShAYLWNEbNVAdjEcEMX7743Ho6Jj0hoaUjviWl5dhQC7c7dl89mFqYWU60
+	 II/Etc6yGH6rD2MEi84+tvzjK9K7sVSALIlxo2XibGKwGJQc74uTvG9wheAEYK8zJD
+	 ++oPspVIVsxQgUnOTpkn61sqvZs/zl4sYu/jTt4W7OA+i0PC3SxdEvkJkHhDdiWTGZ
+	 1cuY4e0mf2Y7g==
+Message-ID: <sashiko-outbox-248919@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 2/6] usb: gadget: udc: crg: Add hardware definitions
- and structs
+Subject: Re: [PATCH v8 3/6] usb: gadget: udc: crg: Add ring and transfer
+ management
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Petar Stepanovic" <pstepanovic@axiado.com>
 Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-axiado-ax3000-usb-device-controller-v8-2-d5ff04febd4d@axiado.com>
+In-Reply-To: <20261203-axiado-ax3000-usb-device-controller-v8-3-d5ff04febd4d@axiado.com>
 References: <20261203-axiado-ax3000-usb-device-controller-v8-0-d5ff04febd4d@axiado.com>
- <20261203-axiado-ax3000-usb-device-controller-v8-2-d5ff04febd4d@axiado.com>
+ <20261203-axiado-ax3000-usb-device-controller-v8-3-d5ff04febd4d@axiado.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 01:53:01 +0000
+Date: Fri, 04 Dec 2026 01:53:52 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,129 +61,186 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] usb: gadget: crg: TRB tracepoints leak stale tail bytes and
-  format eagerly
-- [Medium] usb: gadget: crg: crg_udc_ep_clear_enabled() directly mutates
-  usb_ep.enabled
-- [Low] usb: gadget: crg: commit message omits tracepoints, debug
-  helpers, MAINTAINERS
+- [High] usb: crg-udc: inconsistent 64-bit ERDP register write ordering
+- [Medium] usb: crg-udc: crg_udc_process_event_ring() clears EHB during
+  mid-loop updates
+- [Medium] usb: gadget: crg: hardcoded 1 ms IMOD in
+  crg_udc_init_event_ring()
+- [Medium] usb: gadget: crg: O(N) queue rescan in
+  crg_udc_queue_pending_trbs()
+- [Low] usb: crg-udc: is_event_ring_x_empty() returns false for NULL
+  evt_dq_pt
+- [Low] usb: crg-udc: crg_udc_init_event_ring() leaves dangling p_erst
+  on error
 --
 
-commit d339b40b5ba3f303546cd716f68ba74376410e20
+commit 4a3fd79c321389033ba5d6fa8e483d94d81ca93b
 Author: Petar Stepanovic <pstepanovic@axiado.com>
 
-> usb: gadget: udc: crg: Add hardware definitions and structs
->
-> This patch introduces the hardware definitions, register offsets, and
-> fundamental data structures for the Axiado AX3000/AX3005 USB Device
-> Controller driver.
->
-> Co-developed-by: Krutik Shah <krutikshah@axiado.com>
-> Signed-off-by: Krutik Shah <krutikshah@axiado.com>
-> Co-developed-by: Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>
-> Signed-off-by: Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>
-> Co-developed-by: Tzu-Hao Wei <twei@axiado.com>
-> Signed-off-by: Tzu-Hao Wei <twei@axiado.com>
-> Signed-off-by: Petar Stepanovic <pstepanovic@axiado.com>
+usb: gadget: udc: crg: Add ring and transfer management
 
-[Severity: Low]
-This patch also adds the ftrace tracepoints in crg-udc-trace.h, the debug
-decode helpers in crg-udc-debug.h, and the MAINTAINERS entry, none of which
-are mentioned in the commit message.  Could the changelog mention those
-additions as well?
+This commit adds drivers/usb/gadget/udc/crg/crg-udc-ring.c implementing
+event ring initialization and processing, TRB setup helpers, and transfer
+ring management for the Axiado AX3000/AX3005 UDC.
 
-[ ... ]
-
-> diff --git a/drivers/usb/gadget/udc/crg/crg-udc-trace.h b/drivers/usb/gad=
-get/udc/crg/crg-udc-trace.h
+> diff --git a/drivers/usb/gadget/udc/crg/crg-udc-ring.c b/drivers/usb/gadg=
+et/udc/crg/crg-udc-ring.c
 > new file mode 100644
-> index 0000000000000..672a719a041bb
+> index 0000000000000..6b2f0d2e781ed
 > --- /dev/null
-> +++ b/drivers/usb/gadget/udc/crg/crg-udc-trace.h
+> +++ b/drivers/usb/gadget/udc/crg/crg-udc-ring.c
+> @@ -0,0 +1,725 @@
 
 [ ... ]
 
-> +DECLARE_EVENT_CLASS(
-> +	crg_udc_log_trb,
-> +	TP_PROTO(struct crg_udc_ep *udc_ep, struct crg_transfer_trb *trb),
-> +	TP_ARGS(udc_ep, trb),
-> +	TP_STRUCT__entry(__string(name, udc_ep->usb_ep.name)
-> +				 __field(struct crg_transfer_trb *, trb)
-> +					 __dynamic_array(char, decoded,
-> +							 CRG_MSG_MAX)),
-> +	TP_fast_assign(__assign_str(name); __entry->trb =3D trb;
-> +		       crg_udc_decode_trb(__get_dynamic_array(decoded),
-> +					  CRG_MSG_MAX, trb);),
-> +	TP_printk("%s: trb %p, %s", __get_str(name), __entry->trb,
-> +		  __get_str(decoded)));
+> +	writel(CRG_ERST_SIZE, &uicr->erstsz);
+> +	writel(lower_32_bits(udc_event->erst.dma_addr), &uicr->erstbalo);
+> +	writel(upper_32_bits(udc_event->erst.dma_addr), &uicr->erstbahi);
+> +	writel(lower_32_bits(udc_event->event_ring.dma_addr) |
+> +		       CRG_U3DC_ERDPLO_EHB,
+> +	       &uicr->erdplo);
+> +	writel(upper_32_bits(udc_event->event_ring.dma_addr), &uicr->erdphi);
+
+[Severity: High]
+Which write order commits the 64-bit Event Ring Dequeue Pointer on this
+controller?  crg_udc_init_event_ring() writes erdplo (with
+CRG_U3DC_ERDPLO_EHB set) before erdphi, whereas crg_udc_process_event_ring()
+writes erdphi before erdplo in both its batch and final updates.
+
+Because the probe path sets a 64-bit DMA mask, whichever path disagrees with
+the hardware latch order can commit a torn 64-bit ERDP or clear EHB
+prematurely, risking a corrupted dequeue pointer, stalled event processing,
+or missed interrupts.  Also, crg_udc_init_event_ring() enables uicr->iman
+before programming uicr->imod.
+
 > +
-> +DEFINE_EVENT(crg_udc_log_trb, crg_udc_queue_trb,
-> +	     TP_PROTO(struct crg_udc_ep *udc_ep, struct crg_transfer_trb *trb),
-> +	     TP_ARGS(udc_ep, trb));
-> +
-> +TRACE_EVENT(
-> +	crg_udc_event_trb, TP_PROTO(struct crg_event_trb *trb), TP_ARGS(trb),
-> +	TP_STRUCT__entry(__field(struct crg_event_trb *, trb)
-> +				 __dynamic_array(char, decoded, CRG_MSG_MAX)),
-> +	TP_fast_assign(__entry->trb =3D trb;
-> +		       crg_udc_decode_event_trb(__get_dynamic_array(decoded),
-> +						CRG_MSG_MAX, trb);),
-> +	TP_printk("trb %p, %s", __entry->trb, __get_str(decoded)));
+> +	writel((CRG_U3DC_IMAN_INT_EN | CRG_U3DC_IMAN_INT_PEND), &uicr->iman);
+> +	/* Interrupt moderation: 4000 * 250ns =3D 1ms */
+> +	writel(4000, &uicr->imod);
 
 [Severity: Medium]
-Do crg_udc_log_trb and crg_udc_event_trb leak stale tail bytes into raw
-trace records?
+Is hardcoding a 1 ms interrupt moderation interval (4000 * 250 ns) on the
+sole event ring interrupter intended?  All 32 endpoints share a single
+256-entry event ring (CRG_EVENT_RING_SIZE), so capping completions at 1,000
+IRQs/sec adds up to 1 ms latency per transaction phase, introduces jitter on
+125 us isochronous transfers, and risks event ring overflow under SuperSpeed
+traffic.  Other xHCI-style USB3 UDC drivers (such as cdnsp and tegra-xudc)
+default IMOD to 0.
 
-Both events reserve a 200-byte dynamic array and fill only a short
-NUL-terminated prefix via scnprintf() in TP_fast_assign().  Neither
-perf_trace_buf_alloc() nor ftrace zeroes the event body, so the trailing
-bytes expose stale prior tracepoint data to raw readers like trace_pipe_raw.
-
-Calling scnprintf() in TP_fast_assign() also adds formatting overhead on
-the hot enqueue and IRQ paths, bloats each record to 200 bytes instead of
-8, and prevents numeric filtering.
-
-Since crg_udc_decode_trb() and crg_udc_decode_event_trb() only read dw2
-and dw3, recording those two u32 fields and decoding in TP_printk() with
-__get_buf(CRG_MSG_MAX), as crg_udc_portsc does, would avoid both issues.
-
-[ ... ]
-
-> diff --git a/drivers/usb/gadget/udc/crg/crg-udc.h b/drivers/usb/gadget/ud=
-c/crg/crg-udc.h
-> new file mode 100644
-> index 0000000000000..d6cc8641be28d
-> --- /dev/null
-> +++ b/drivers/usb/gadget/udc/crg/crg-udc.h
-
-[ ... ]
-
-> +/* Keep usb_ep_disable() in the driver until the last giveback returns. =
-*/
-> +static inline void crg_udc_ep_clear_enabled(struct crg_udc_ep *ep)
-> +{
-> +	if (ep->nuking)
-> +		ep->clear_enabled_on_nuke =3D true;
-> +	else
-> +		ep->usb_ep.enabled =3D false;
+> +	return 0;
+> +
+> +err_free_erst:
+> +	/* Only free what this call allocated; a pre-existing erst is owned
+> +	 * by an earlier successful init and released by crg_udc_free_resources=
+().
+> +	 */
+> +	if (erst_allocated) {
+> +		dma_free_coherent(crg_udc->dev, udc_event->erst.len,
+> +				  udc_event->erst.cpu_addr,
+> +				  udc_event->erst.dma_addr);
+> +		udc_event->erst.cpu_addr =3D NULL;
+> +	}
+> +	return ret;
 > +}
 
+[Severity: Low]
+When the event_ring allocation fails after erst was allocated, should this
+error path also clear udc_event->p_erst, udc_event->erst.dma_addr, and
+udc_event->erst.len?  Clearing only udc_event->erst.cpu_addr leaves p_erst
+dangling and the remaining erst fields stale.
+
+> +
+> +static bool is_event_ring_x_empty(struct crg_gadget_dev *crg_udc, int in=
+dex)
+> +{
+> +	struct crg_event_trb *event;
+> +	struct crg_udc_event *udc_event;
+> +
+> +	udc_event =3D &crg_udc->udc_event[index];
+> +	if (udc_event->evt_dq_pt) {
+> +		event =3D (struct crg_event_trb *)udc_event->evt_dq_pt;
+> +
+> +		if (FIELD_GET(EVE_TRB_CYCLE_BIT_MASK,
+> +			      le32_to_cpu(event->dw3)) !=3D udc_event->ccs)
+> +			return true;
+> +	}
+> +
+> +	return false;
+> +}
+
+[Severity: Low]
+Should is_event_ring_x_empty() return true when udc_event->evt_dq_pt is NUL=
+L?
+Right now it falls through to return false, reporting an uninitialized or
+freed ring as non-empty, which contradicts crg_udc_pending_event_count()
+returning 0 for a NULL evt_dq_pt.  Unlike crg_udc_pending_event_count(), it
+also reads DMA-written event->dw3 without READ_ONCE().
+
+[ ... ]
+
+> +int crg_udc_process_event_ring(struct crg_gadget_dev *crg_udc, int index,
+> +			       unsigned long *flags)
+> +{
+
+[ ... ]
+
+> +	val =3D readl(&uicr->iman);
+> +	val |=3D CRG_U3DC_IMAN_INT_PEND;
+> +	writel(val, &uicr->iman);
+
+[ ... ]
+
+> +		if (++processed % CRG_EVENT_RING_BATCH =3D=3D 0) {
+> +			erdp =3D event_trb_virt_to_dma(udc_event,
+> +						     udc_event->evt_dq_pt);
+> +			if (!dma_mapping_error(crg_udc->dev, erdp)) {
+> +				writel(upper_32_bits(erdp), &uicr->erdphi);
+> +				writel(lower_32_bits(erdp) |
+> +					       CRG_U3DC_ERDPLO_EHB,
+> +				       &uicr->erdplo);
+> +			}
+
 [Severity: Medium]
-Should crg_udc_ep_clear_enabled() be clearing ep->usb_ep.enabled directly?
+Can setting CRG_U3DC_ERDPLO_EHB on these mid-loop batch updates cause a
+spurious trailing interrupt?  Clearing EHB while unprocessed events remain =
+on
+the ring lets hardware immediately re-assert IMAN_INT_PEND and STATUS_EINT,
+and neither bit is cleared again before returning from the threaded IRQ
+handler.  Omitting CRG_U3DC_ERDPLO_EHB here and clearing it only on the fin=
+al
+ERDP write after the loop finishes would avoid this.
 
-struct usb_ep.enabled is owned by the gadget core in udc/core.c.  Clearing
-it inside the UDC driver makes later usb_ep_disable() calls return early
-without invoking ep->ops->disable(), and causes functions like f_ecm to
-skip teardown such as gether_disconnect() in ecm_disable() and leak request=
-s.
+[ ... ]
 
-Writing ep->usb_ep.enabled under udc_lock also races with usb_ep_enable()
-and usb_ep_disable(), which access ep->enabled without udc_lock.  Tracking
-driver endpoint state in a private field of struct crg_udc_ep instead
-would leave ep->usb_ep.enabled owned by the gadget core.
+> +int crg_udc_queue_pending_trbs(struct crg_udc_ep *udc_ep_ptr)
+> +{
+
+[ ... ]
+
+> +	list_for_each_entry(req, &udc_ep_ptr->queue, queue) {
+> +		if (req->all_trbs_queued)
+> +			continue;
+> +
+> +		/* A large request must finish its current TD before the next
+> +		 * TD (or the next USB request) can be submitted: the event
+> +		 * handler uses all_trbs_queued to complete the USB request.
+> +		 */
+> +		if (req->td_pending)
+> +			return 0;
+> +
+> +		ret =3D crg_udc_build_td(udc_ep_ptr, req);
+
+[Severity: Medium]
+Does restarting this walk from the head of udc_ep_ptr->queue on every
+completion cause O(N) lock hold times under udc_lock?  With
+CRG_UDC_BULK_EP_TD_RING_SIZE at 1024, up to 1,022 in-flight requests can sit
+ahead of waiting requests, leading to O(N^2) list traversal while draining a
+saturated bulk queue with IRQs disabled.  Keeping a separate pending list or
+tracking the first unqueued request would avoid rescanning requests that
+already have all_trbs_queued set.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-axiado-ax3=
-000-usb-device-controller-v8-0-d5ff04febd4d@axiado.com?part=3D2
+000-usb-device-controller-v8-0-d5ff04febd4d@axiado.com?part=3D3
