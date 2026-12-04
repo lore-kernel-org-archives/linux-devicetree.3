@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391296;
-	b=uMLzcKi619rMg8HSFcGsNfBtnWMBwhgbztLTeBDFsbuclJfDpAGDPkgnnmouEBHfXPj6
-	 BKSs4syQfAaLCuHcqhPjFbxLiZbECgqvpj4qE6SuYdxy934NWqn52C3ZtH8Fh/H77nfSV
-	 o98GU+WjPpGCAxmH33X+XviHHCehmfYoo8r1LrB3ys9Kefy6igoyI2hT7Sy82HcTop3of
-	 hC4IvftcWA4dqwaP4QQVL1JOhy1lQab4FMmQOVst9HhWA22+dMPaVe2svnAe3vUyvRYrT
-	 xN4VYDexY8JsBvBbwnhKuRHblNfYWFofAGz4nZX9zMftnzURJjIwWl0KGR/M+cL4xRw==
+	t=1796391328;
+	b=ctp02+7uB3gjPmsNnLGwgL+HpoRtPO1ojsju1QZv+f9isknmuHSXnC+6NZepGP6mJxGM
+	 kEaHVdk3awCYdjwk3wyh+d5spB6xKKqgHXRmwMLBeB5W531KXs6fMQY3FXxDyE7/fCqG0
+	 pHGS794g8GnMc/DSvE19kw2SPGj4YpeZhgSSndlvnHan3C2Wv/UNGsaNha7Dl1e9Cmu3z
+	 K/Vd1tx3kn0I19SD/FTMB1xCwdkeySR5MJlOaHOBbmAcHotJYA2fysdFRaZpqraiSXZcR
+	 Dij1blfvJAqHY7tq8BZQWD3g3/iug9rNLUgulsG1HHHS9qCgyDVmgCc1GHb/5cleh4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391328;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3eywzUbkedQCkPpoMWon2adCecjsAI6euTjQ4EbhUn4=;
-	b=ABUGVLIiVf+McwH+4hOkkpxFw9g0g9tdrRmEiTDB+UYpzG4CmaYEXN1t/eXV3Ut+6V6r
-	 Htdlp/WVBcoB8g6E5fboTkCAn/f479m6c6ofoPh47B02wBYyU6LuZ1iykQXpzv85FTKrs
-	 qi4EVtbUPynI8jbiZpDN+KG/SecapSo0TFHEdFSylBqkPUopePVHsOVrJ+Lqxt3Xzie0B
-	 SxzpBeOzQSPqt9hxfC5xUtXiErBiHaJddVxYWP/Gbtodd0YYoNEmuwe+vo0MvfAV9r2s9
-	 wN1XtPz5Fag8gyWANF6abLX3Fp+I2KOhSYEUMkkT8Y/XM+mci4/jSF/jBLnviN1oFeQ==
+	bh=1OkZYsVz4KkXJvaQVeKbJpj4dC8csGjnsB263cG84Dw=;
+	b=qi/YA2y+Dnsgle5OvfRab8dCm/98O+x64NFnF7iXIHIxSE0KU1NgPyei/mytigPHUe5f
+	 IKQqdyJrUtacms2T0DwMrNI01lbOc2inRaDSHTjhRSarWcyGQ9cZHKJwyI0BOI3MnRuR1
+	 Rwtilph/9irFKjPVaNMuMG+D0mnKQTjCmYWuW+/Wi4HkaaYH3P3yIRG+ozrfWrFT2HBzG
+	 rRb39o4dQLeiQwyf+/l51pGUar2G/LxGjnZzRS1FTfvL83CQNSsQ4qtHDV27rom05EtBn
+	 FmstyVvwXSG5pUhOM1t4i8WVjAgNkWPVzEtcarY2WpjFDIqurysiyf4ZEud8sBgeoxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/OpMH1u";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TpmByo/3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE08D606A681;
-	Fri,  4 Dec 2026 13:34:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8996B606A322;
+	Fri,  4 Dec 2026 13:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/OpMH1u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2717A1F00A08;
-	Fri,  4 Dec 2026 13:34:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpmByo/3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17E061F000C2;
+	Fri,  4 Dec 2026 13:35:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796391296;
-	bh=3eywzUbkedQCkPpoMWon2adCecjsAI6euTjQ4EbhUn4=;
+	s=k20260515; t=1796391328;
+	bh=1OkZYsVz4KkXJvaQVeKbJpj4dC8csGjnsB263cG84Dw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K/OpMH1uB90rQdLQQutSzGQIYlRFTd7aq5UCxgrSGsQHYP/nJn3Sahr4ueybxxMI+
-	 aC8DdnxkZbSidK8uksNhF5f7O7nXgt6jYnff7tz2qYtS1saPWbvc6YQKQBQIJsfBip
-	 TiT0m0wzjoQTROpqCWXMGRWXSL1nH7aZqULJeZeWFwLXDNvE4o/yfKoH9Gx0F7n8Wp
-	 ILiU4OueYs7K2FxMFgMmjRiP6k3+kkex96qjupn7sKbukYd+b/kJnWYd9ylIUgBRP7
-	 VFxNOSgeSH393u1hOS2qI0PwtOihZ4E4X6KaqIng9RniUE3wi9D93faaWMRwf/EcsX
-	 MmZaFBIMJM/jw==
-Message-ID: <sashiko-outbox-249879@kernel.org>
+	b=TpmByo/3i5YhK3qt/aAvvfUrXN2PrZUyri1JhsySdSx0bLFNRRaSLrp8+LZhEaaB3
+	 hI8UkMsz6aypMaPno0MaehCpQH+I1nHmpNzayWEnQfy+rIUM1OHqA5BMgOsZV+AsUL
+	 +DOIEXNlXfL7DCp1JU3/n3Id6MJHYqaeJUv7O0PHQ7jWEDzHloQpVOmJjjyUMK9Ryn
+	 Nu8VP+9PeZe9A1Cmfgj5IeBVJPfTC5eFe3/f87611R8ujz09QRRlMZn47P01VBqub9
+	 i9NwuvZMwiYQJHD59qRaUIaXs9j7rY3AIYDe+QlzZsGRva2pgQb9BWFDZBR9j5v4Bh
+	 zpcmpAuN+P6zw==
+Message-ID: <sashiko-outbox-249880@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 2/2] platform: Add initial synology microp driver
+Subject: Re: [PATCH v5 09/24] ASoC: qcom: audioreach: add control link
+ support to graphs
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Markus Probst" <markus.probst@posteo.de>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261204-synology_microp_initial-v19-2-33fd992bf049@posteo.de>
-References: <20261204-synology_microp_initial-v19-0-33fd992bf049@posteo.de>
- <20261204-synology_microp_initial-v19-2-33fd992bf049@posteo.de>
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204113101.1141644-10-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261204113101.1141644-10-srinivas.kandagatla@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 13:34:55 +0000
+Date: Fri, 04 Dec 2026 13:35:27 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,291 +61,286 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [High] platform: synology_microp: unbounded serdev wait in
-  Command::write()
-- [Medium] platform/synology_microp: Kconfig allows modular LEDS_CLASS
-  breaking Rust build
-- [Medium] platform/synology_microp: Command::write() ignores short
-  writes from write_all()
-- [Medium] platform/synology_microp: blink state and delays mutated
-  before write succeeds
-- [Medium] platform/synology_microp: multi_intensity turns off blinking
-  status LED
-- [Medium] rust: led: aliasing &mut usize in blink_set_callback() from
-  ledtrig-timer
-- [Low] platform/synology_microp: deprecated vendor prefix and
-  non-standard LED name
-- [Low] platform/synology_microp: commit message omits supported eSATA
-  LED
+- [High] ASoC: qcom: audioreach: fixed link_obj stride mismatches
+  variable prop_size
+- [Medium] ASoC: qcom: audioreach: control link dedup in
+  audioreach_populate_graph() drops links
+- [Medium] ASoC: qcom: audioreach: global control_links_idr drops shared
+  control links
+- [Medium] ASoC: qcom: audioreach: OOB read and hang in
+  audioreach_parse_cl_tokens()
+- [Medium] ASoC: qcom: audioreach: link->id overwrite corrupts
+  control_links_idr
+- [Medium] ASoC: qcom: audioreach: ignored errors in
+  audioreach_parse_cl_tokens()
+- [Medium] ASoC: qcom: audioreach: control link leak on widget load
+  failure
 --
 
-commit 5e1e8cacbaf185da4acf3731fa20dd161b67fc7a
-Author: Markus Probst <markus.probst@posteo.de>
+commit 47c372c9486ab9218c7d3bbd81b6ac2224d34f0e
+Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-platform: Add initial synology microp driver
+ASoC: qcom: audioreach: add control link support to graphs
 
-This commit adds an initial Rust serdev driver for the Synology NAS
-microcontroller, exposing its power, status, alert, USB, and eSATA LEDs
-through the kernel LED class abstractions.
+This commit parses control link tokens from topology files into a
+per-subgraph list and appends deduplicated control link objects to the
+APM_CMD_GRAPH_OPEN packet sent to the DSP.
 
-> It currently only supports controlling of the power led, status led, alert
-> led and usb led.
-
-[Severity: Low]
-This isn't a bug, but the commit message omits the eSATA LED, which this
-patch also implements for synology,ds710p-microp.
+> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
+ioreach.c
+> index 5b5289bf6d139..f66d3ff68a441 100644
+> --- a/sound/soc/qcom/qdsp6/audioreach.c
+> +++ b/sound/soc/qcom/qdsp6/audioreach.c
 
 [ ... ]
 
-> diff --git a/drivers/platform/synology_microp/Kconfig b/drivers/platform/=
-synology_microp/Kconfig
-> new file mode 100644
-> index 0000000000000..8878cfb7bcddb
-> --- /dev/null
-> +++ b/drivers/platform/synology_microp/Kconfig
-> @@ -0,0 +1,13 @@
-> +# SPDX-License-Identifier: GPL-2.0
+> @@ -426,6 +449,47 @@ static void audioreach_populate_graph(struct q6apm *=
+apm,
+> =20
+>  		apm_populate_sub_graph_config(sg_cfg, sg);
+> =20
+> +		list_for_each_entry(clink, &sg->control_link_list, node) {
+> +			bool dup =3D false;
+> +			int k;
 > +
-> +config SYNOLOGY_MICROP
-> +	tristate "Synology Microp driver"
-> +	depends on LEDS_CLASS && LEDS_CLASS_MULTICOLOR
+> +			/* Both subgraphs usually declare the link, send it once */
+> +			for (k =3D 0; k < nlink; k++) {
+> +				struct apm_control_link_obj *o =3D &cl_data->link_obj[k];
+> +
+> +				if ((o->peer1_mod_inst_id =3D=3D clink->peer1_mod_inst_id &&
+> +				     o->peer2_mod_inst_id =3D=3D clink->peer2_mod_inst_id) ||
+> +				    (o->peer1_mod_inst_id =3D=3D clink->peer2_mod_inst_id &&
+> +				     o->peer2_mod_inst_id =3D=3D clink->peer1_mod_inst_id)) {
+> +					dup =3D true;
+> +					break;
+> +				}
+> +			}
+> +			if (dup)
+> +				continue;
 
 [Severity: Medium]
-Can this break the build when CONFIG_LEDS_CLASS=3Dm or
-CONFIG_LEDS_CLASS_MULTICOLOR=3Dm with CONFIG_SYNOLOGY_MICROP=3Dm?
+Does this deduplication drop distinct control links between the same two
+module instances on different control ports?
 
-Both LEDS_CLASS and LEDS_CLASS_MULTICOLOR are tristate, but
-rust/kernel/lib.rs gates pub mod led on CONFIG_LEDS_CLASS=3D"y" and
-rust/kernel/led.rs gates mod multicolor on
-CONFIG_LEDS_CLASS_MULTICOLOR=3D"y".  In modular configs such as
-allmodconfig, the driver fails to compile with unresolved kernel::led
-imports.
+The comparison only checks peer1_mod_inst_id and peer2_mod_inst_id, ignoring
+peer1_mod_port_id and peer2_mod_port_id.  If two modules share more than one
+control link on separate ports, subsequent links are silently omitted from
+APM_CMD_GRAPH_OPEN.  Comparing both module instance IDs and their matching
+port IDs in both peer orders would avoid dropping them.
 
-Changing the dependency to LEDS_CLASS=3Dy && LEDS_CLASS_MULTICOLOR=3Dy
-prevents the broken configuration.
-
-[ ... ]
-
-> diff --git a/drivers/platform/synology_microp/command.rs b/drivers/platfo=
-rm/synology_microp/command.rs
-> new file mode 100644
-> index 0000000000000..490719490391c
-> --- /dev/null
-> +++ b/drivers/platform/synology_microp/command.rs
-> @@ -0,0 +1,54 @@
-
-[ ... ]
-
-> +impl Command {
-> +    pub(crate) fn write(self, dev: &serdev::Device<Bound>) -> Result {
-> +        dev.write_all(
-> +            match self {
-
-[ ... ]
-
-> +                Self::AlertLed(led::State::On) =3D> &[0x4C, 0x41, 0x31],
-> +                Self::AlertLed(led::State::Blink) =3D> &[0x4C, 0x41, 0x3=
-2],
-> +                Self::AlertLed(led::State::Off) =3D> &[0x4C, 0x41, 0x33],
+> +			clink_obj =3D &cl_data->link_obj[nlink++];
+> +			clink_obj->peer1_mod_inst_id =3D clink->peer1_mod_inst_id;
+> +			clink_obj->peer1_mod_port_id =3D clink->peer1_mod_port_id;
+> +			clink_obj->peer2_mod_inst_id =3D clink->peer2_mod_inst_id;
+> +			clink_obj->peer2_mod_port_id =3D clink->peer2_mod_port_id;
+> +			clink_obj->intent_data.prop_id =3D APM_MODULE_PROP_ID_CTRL_LINK_INTEN=
+T_LIST;
+> +			clink_obj->num_props =3D 1;
+> +			clink_obj->num_intents =3D 0;
 > +
-> +                Self::UsbLed(led::State::On) =3D> &[0x40],
-> +                Self::UsbLed(led::State::Blink) =3D> &[0x41],
-> +                Self::UsbLed(led::State::Off) =3D> &[0x42],
+> +			/* Pack the intents that are set into a dense list */
+> +			for (j =3D 0; j < MAX_INTENTS; j++) {
+> +				if (clink->intent[j])
+> +					clink_obj->intent_id_list[clink_obj->num_intents++] =3D
+> +						clink->intent[j];
+> +			}
 > +
-> +                Self::EsataLed(led::State::On) =3D> &[0x4C, 0x45, 0x31],
-> +                Self::EsataLed(led::State::Blink) =3D> &[0x4C, 0x45, 0x3=
-2],
-> +                Self::EsataLed(led::State::Off) =3D> &[0x4C, 0x45, 0x33],
-> +            },
-> +            0,
-> +        )?;
-
-[Severity: Medium]
-Can Command::write() silently treat a short write of a 3-byte AlertLed
-or EsataLed command as success?
-
-serdev::Device::write_all() wraps serdev_device_write(), which returns
-the positive partial byte count as Ok(written) if a signal interrupts
-the wait after at least one byte is accepted.  Discarding that count
-leaves a truncated prefix on the serial line and releases
-serdev->write_lock, allowing subsequent LED commands to interleave and
-desynchronize the microcontroller parser.
-
-Checking that the returned count equals the slice length (and retrying
-or returning an error otherwise) avoids silent truncation.
-
-> +        dev.wait_until_sent(0);
+> +			/* The list length itself is part of the property payload */
+> +			clink_obj->intent_data.prop_size =3D
+> +				sizeof(clink_obj->num_intents) +
+> +				clink_obj->num_intents * sizeof(clink_obj->intent_id_list[0]);
+> +		}
 
 [Severity: High]
-Can passing timeout 0 to dev.write_all() and dev.wait_until_sent()
-deadlock the global leds_wq workqueue when the parent UART is unbound or
-removed?
+Can the fixed 48-byte stride of cl_data->link_obj[] misalign the wire layout
+when a control link has fewer than MAX_INTENTS intents?
 
-Timeout 0 is translated to MAX_SCHEDULE_TIMEOUT in both
-serdev_device_write() and tty_wait_until_sent().  During UART removal,
-serial_core_unregister_port() marks the port UPF_DEAD before
-unregistering the serdev child, and PrivateData::drop() drops
-SynologyMicropDriver before calling serdev_device_close():
+struct apm_control_link_obj embeds a fixed u32 intent_id_list[MAX_INTENTS],
+so link_obj[nlink++] always advances by 48 bytes, while intent_data.prop_si=
+ze
+only accounts for num_intents entries.  When a graph has two or more unique
+control links and an earlier link has fewer than four intents, the DSP
+advances past intent_data by prop_size and reads the trailing zero slots as
+the next link's peer IDs, corrupting subsequent links or failing
+APM_CMD_GRAPH_OPEN.
 
-UART removal thread                   leds_wq kworker
--------------------                   ---------------
-serial_core_unregister_port()
-  port->flags |=3D UPF_DEAD
-  serial_core_remove_one_port()
-    ... -> led_classdev_unregister()
-      led_set_brightness(LED_OFF)
-      flush_work(set_brightness_work)
-                                      set_brightness_delayed()
-                                        Command::write()
-                                          uart_write() -> kfifo_in()
-                                          __uart_start() (skips, UPF_DEAD)
-                                          tty_wait_until_sent(tty, 0)
-                                            <-- sleeps forever
-
-Because __uart_start() returns early on UPF_DEAD, the queued byte never
-drains and tty_wait_until_sent() sleeps indefinitely while the removal
-thread waits in flush_work(), wedging leds_wq and holding serial_core's
-port_mutex.  The same unbounded wait applies to dev.write_all(..., 0) if
-the FIFO fills, or if an LED trigger fires while the parent UART is
-suspended.
-
-Passing finite timeouts to both dev.write_all() and
-dev.wait_until_sent() prevents the permanent hang.
-
-> diff --git a/drivers/platform/synology_microp/led.rs b/drivers/platform/s=
-ynology_microp/led.rs
-> new file mode 100644
-> index 0000000000000..170e385548fc3
-> --- /dev/null
-> +++ b/drivers/platform/synology_microp/led.rs
-> @@ -0,0 +1,300 @@
+Using a flexible intent_id_list[] array and advancing a byte pointer per li=
+nk
+(as struct apm_mod_list_obj does in this file) would match the variable
+prop_size.
 
 [ ... ]
 
-> +                status <- led::DeviceBuilder::new()
-> +                    .color(led::Color::Multi)
-> +                    .name(c"synology:multicolor:status")
+> diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topol=
+ogy.c
+> index aa2ab2b058d0f..5dd7f2c51d5cf 100644
+> --- a/sound/soc/qcom/qdsp6/topology.c
+> +++ b/sound/soc/qcom/qdsp6/topology.c
 
 [ ... ]
 
-> +                                .name(c"synology:green:esata")
-
-[Severity: Low]
-Should these LED names drop the synology: vendor prefix and use a
-standard LED_FUNCTION_* name instead of esata?
-
-Documentation/leds/leds-class.rst deprecates vendor prefixes in LED
-device names and expects the function part to come from
-include/dt-bindings/leds/common.h, which does not define esata.  All
-five LEDs registered in Data::register() currently use the synology:
-prefix.
-
-[ ... ]
-
-> +    fn blink_set<'bound>(
-> +        self: &led::Device<'bound, Self>,
-> +        delay_on: &mut usize,
-> +        delay_off: &mut usize,
-> +    ) -> Result<()> {
+> @@ -113,6 +114,51 @@ static struct audioreach_sub_graph *audioreach_tplg_=
+alloc_sub_graph(struct q6apm
+>  	return sg;
+>  }
+> =20
+> +static struct audioreach_control_link *audioreach_tplg_alloc_control_lin=
+k(struct q6apm *apm,
+> +							    struct audioreach_sub_graph *sg,
+> +							    uint32_t control_link_id,
+> +							    bool *found)
+> +{
+> +	struct audioreach_control_link *link;
+> +	int ret;
+> +
+> +	if (!control_link_id)
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	mutex_lock(&apm->lock);
+> +	link =3D idr_find(&apm->control_links_idr, control_link_id);
+> +	mutex_unlock(&apm->lock);
+> +
+> +	if (link) {
+> +		*found =3D true;
+> +		return link;
+> +	}
 
 [Severity: Medium]
-Does implementing LedOps::blink_set() here expose aliasing &mut usize
-undefined behavior in rust/kernel/led/?
+Will the card-global apm->control_links_idr omit control links when two
+subgraphs use the same AR_TKN_U32_CONTROL_LINK_IID?
 
-This driver adds the first in-tree implementations of
-LedOps::blink_set() (in LedHandler and StatusLedHandler), instantiating
-Adapter::blink_set_callback() in rust/kernel/led/normal.rs and
-rust/kernel/led/multicolor.rs.  Both callbacks form
-unsafe { &mut *delay_on } and unsafe { &mut *delay_off } assuming
-exclusive access, but led_delay_on_store() and led_delay_off_store() in
-drivers/leds/trigger/ledtrig-timer.c pass &led_cdev->blink_delay_off and
-&led_cdev->blink_delay_on to led_blink_set() without locking.
+When idr_find() matches an entry registered under a different subgraph, this
+returns *found =3D true without adding the link to sg->control_link_list.  =
+Any
+graph containing only that second subgraph then sends APM_CMD_GRAPH_OPEN
+without the control link.
 
-Two concurrent writes to delay_on (or a write racing with a sysfs read)
-create aliasing &mut usize references and data races on those fields
-before self.blink.lock() is acquired.
-
-> +        let mut blink =3D self.blink.lock();
-> +
-> +        (self.command)(if *delay_on =3D=3D 0 && *delay_off !=3D 0 {
-> +            *blink =3D false;
-> +
-> +            State::Off
-> +        } else if *delay_on !=3D 0 && *delay_off =3D=3D 0 {
-> +            *blink =3D false;
-> +
-> +            State::On
-> +        } else {
-> +            *blink =3D true;
-> +            *delay_on =3D BLINK_DELAY.as_millis() as usize;
-> +            *delay_off =3D BLINK_DELAY.as_millis() as usize;
-> +
-> +            State::Blink
-> +        })
-> +        .write(self.dev)
-> +    }
-
-[Severity: Medium]
-Does mutating *blink, *delay_on, and *delay_off before .write(self.dev)
-succeeds corrupt software-blink fallback on write errors?
-
-If Command::write() fails (for example with -ERESTARTSYS),
-led_blink_setup() in drivers/leds/led-core.c falls back to
-led_set_software_blink() using the already-overwritten 167 ms delays
-instead of the requested or default delays.  Because *blink was already
-set to true, each software-blink ON tick then calls brightness_set(1)
-and sends State::Blink instead of State::On.
-
-StatusLedHandler::blink_set() has the same issue, and both
-LedHandler::brightness_set() and StatusLedHandler::brightness_set()
-clear *blink before .write(self.dev) succeeds.  Updating *blink and the
-delay out-parameters only after .write(self.dev)? returns Ok(()) keeps
-driver state in sync with the hardware.
+Since AR_TKN_U32_CONTROL_LINK_IID is never sent to the DSP and
+apm->control_links_idr is unused elsewhere, searching sg->control_link_list
+directly would scope deduplication per subgraph and avoid the global IDR.
 
 [ ... ]
 
-> +    fn brightness_set<'bound>(
-> +        self: &led::MultiColorDevice<'bound, Self>,
-> +        brightness: u32,
-> +    ) -> Result<()> {
-> +        let mut blink =3D self.blink.lock();
-> +        if brightness =3D=3D 0 {
-> +            *blink =3D false;
-> +        }
+> @@ -348,6 +394,85 @@ audioreach_get_module_priv_data(const struct snd_soc=
+_tplg_private *private)
+>  	return NULL;
+>  }
+> =20
+> +static void audioreach_parse_control_link_tokens(struct q6apm *apm,
+> +						 struct audioreach_control_link *link,
+> +						 const struct snd_soc_tplg_vendor_array *cl_array)
+> +{
+> +	const struct snd_soc_tplg_vendor_value_elem *cl_elem =3D cl_array->valu=
+e;
+> +	int tkn_count =3D 0;
 > +
-> +        let amber_brightness =3D self.subleds()[1].brightness();
+> +	while (tkn_count <=3D (le32_to_cpu(cl_array->num_elems) - 1)) {
+> +		switch (le32_to_cpu(cl_elem->token)) {
+> +		case AR_TKN_U32_CONTROL_LINK_IID:
+> +			link->id =3D le32_to_cpu(cl_elem->value);
+> +			break;
+
+[Severity: Medium]
+Can overwriting link->id here corrupt apm->control_links_idr?
+
+audioreach_tplg_alloc_control_link() has already inserted link into
+apm->control_links_idr under the original control_link_id.  If a vendor arr=
+ay
+contains a second AR_TKN_U32_CONTROL_LINK_IID token with a different value
+(audioreach_parse_cl_tokens() also keeps looping after the first match),
+link->id is overwritten, so audioreach_widget_unload() removes the wrong IDR
+key and frees link, leaving a dangling pointer in apm->control_links_idr and
+causing a use-after-free on later topology reloads.
 
 [ ... ]
 
-> +    fn blink_set<'bound>(
-> +        self: &led::MultiColorDevice<'bound, Self>,
-> +        delay_on: &mut usize,
-> +        delay_off: &mut usize,
-> +    ) -> Result<()> {
-> +        let mut blink =3D self.blink.lock();
+> +static void audioreach_parse_cl_tokens(struct q6apm *apm, struct audiore=
+ach_sub_graph *sg,
+> +				       const struct snd_soc_tplg_private *private)
+> +{
+> +	const struct snd_soc_tplg_vendor_value_elem *cl_elem;
+> +	const struct snd_soc_tplg_vendor_array *cl_array;
+> +	struct audioreach_control_link *link;
+> +	int link_id, tkn_count, sz;
+> +	bool found =3D false;
 > +
-> +        let amber_intensity =3D self.subleds()[1].intensity();
+> +	for (sz =3D 0; sz < le32_to_cpu(private->size);) {
+> +		cl_array =3D (struct snd_soc_tplg_vendor_array *)((u8 *)private->array=
+ + sz);
+> +		cl_elem =3D cl_array->value;
+> +		sz =3D sz + le32_to_cpu(cl_array->size);
+> +		tkn_count =3D 0;
 > +
-> +        let (color, subled_intensity) =3D if amber_intensity =3D=3D 0 {
-> +            (StatusLedColor::Green, self.subleds()[0].intensity())
-> +        } else {
-> +            (StatusLedColor::Amber, amber_intensity)
-> +        };
+> +		/* Module config blobs are not token tuples, stop here */
+> +		if (le32_to_cpu(cl_array->type) =3D=3D SND_SOC_AR_TPLG_MODULE_CFG_TYPE)
+> +			break;
+> +
+> +		while (tkn_count <=3D (le32_to_cpu(cl_array->num_elems) - 1)) {
 
 [Severity: Medium]
-Does writing multi_intensity turn off the status LED when hardware
-blinking was started from brightness 0?
+Can a malformed topology vendor array hang or read out of bounds in
+audioreach_parse_cl_tokens() and audioreach_parse_control_link_tokens()?
 
-Data::register() leaves the status LED's initial brightness at 0 with
-Green intensity 1.  When the timer trigger starts hardware blinking,
-StatusLedHandler::blink_set() uses the subled intensities to start
-blinking while led_cdev->brightness stays 0.  If userspace then writes
-multi_intensity to switch the blinking color to amber,
-multi_intensity_store() calls led_set_brightness(led_cdev, 0), which
-runs brightness_set(0), clears *blink, and sends State::Off.
+soc_tplg_dapm_widget_elems_load() only checks widget->priv.size against
+tplg->fw->size.  A vendor array with cl_array->size =3D=3D 0 loops forever =
+here
+(unlike audioreach_get_module_priv_data() above it), and num_elems =3D=3D 0
+underflows le32_to_cpu(cl_array->num_elems) - 1 to U32_MAX in both function=
+s,
+driving out-of-bounds reads past the firmware buffer.
+
+The walk also does not check that cl_array->size and num_elems fit within t=
+he
+remaining private->size, uses signed int sz which can overflow on a large
+cl_array->size, and never verifies that cl_array->type is a value-tuple type
+before indexing cl_array->value.
+
+> +			if (le32_to_cpu(cl_elem->token) =3D=3D AR_TKN_U32_CONTROL_LINK_IID) {
+> +				link_id =3D le32_to_cpu(cl_elem->value);
+> +				link =3D audioreach_tplg_alloc_control_link(apm, sg, link_id, &found=
+);
+> +				/* Skip on error or already parsed control link data */
+> +				if (!IS_ERR(link) && !found)
+> +					audioreach_parse_control_link_tokens(apm, link, cl_array);
+> +			}
+
+[Severity: Medium]
+Should audioreach_parse_cl_tokens() propagate errors from
+audioreach_tplg_alloc_control_link() instead of returning void?
+
+Ignoring ERR_PTR returns such as -ENOMEM or -EINVAL (for link_id =3D=3D 0) =
+lets
+widget and topology loading succeed with missing control links, unlike
+audioreach_parse_sg_tokens() and audioreach_parse_cont_tokens().
+
+[ ... ]
+
+> @@ -617,6 +742,8 @@ static int audioreach_widget_load_module_common(struc=
+t snd_soc_component *compon
+>  	if (IS_ERR(sg))
+>  		return PTR_ERR(sg);
+> =20
+> +	audioreach_parse_cl_tokens(apm, sg, &tplg_w->priv);
+> +
+>  	cont =3D audioreach_parse_cont_tokens(apm, sg, &tplg_w->priv);
+>  	if (IS_ERR(cont))
+>  		return PTR_ERR(cont);
+
+[Severity: Medium]
+Does an error after audioreach_parse_cl_tokens() leak the newly allocated
+control links and their apm->control_links_idr entries?
+
+If audioreach_parse_cont_tokens(), audioreach_parse_common_tokens(), or
+audioreach_get_module_priv_data() fails, this function returns before setti=
+ng
+dobj->private =3D mod.  When topology loading unwinds, audioreach_widget_un=
+load()
+exits immediately on if (!mod) return 0 and never runs the
+sg->control_link_list cleanup, leaking both the control link memory and the
+IDR entries on the persistent q6apm instance across retries or reloads.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-synology_m=
-icrop_initial-v19-0-33fd992bf049@posteo.de?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113101.1141=
+644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D9
