@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352178;
-	b=pqCauzIsG+aT+bhVdHd82J15ZfdGWzwkbptVAZ6bJnauvk84L5Nt3KVVie8nK8FtHCW2
-	 NMAM67UwTZair2jNmGJmG6SG9ARTtYUnRfhIg1SwqElC9soQfdYb2uz32M8UK7OH+QzCI
-	 lMO2HBin4fi1lmp5fEu09Wla33N4QSMwhT2LM6h/rlPXN4GZHFHAky3bTdS+FUfPaDom4
-	 u9c67z6FO1unTzCyC10wDDmTivrlJ2c/qbS69R0cOHhCRyymkUEnwdRZEwSp1cuLBM8gk
-	 oAOYXVleZvG3OS/Uc4NrykrXQ8zsiAFvqKKGywp3EGs/NoDcLglZ5bYHplFRI/6OOiw==
+	t=1796352179;
+	b=sONplo78WOjHPKjUmqG3ijD4K4LqFnslCXok9Nq19Pvtg1tKf/fuks0POFKXkgeRq6Do
+	 RpEfWKB6tgORD4srOGbhAYqZ+NBynlWCLD5IMHgzghIildkJTOExkttIBgG3wCKntMdq5
+	 pg3de1Z+n8DJk2AMFZiNsW4+dEbaGsZddFz6ALduo/3WHHxAJfdxdnFro8pLvdT+yiW1W
+	 V0ZwcqY87r1ewcU59uPMUUJcmICBt3khHeDGyO8fgGtftHCYSYOPKfmeBTVsJ51pTgWzV
+	 xqsB7iY+7JpkHwy++LKvZPk/hX8w3i0p6i4bz/mHK+qf7G25UlEbQ3EkSGqs7JrwpRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352179;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=MnPuS4v45rtiXNsonuP97G/1UlnPTFvNgGvgsyUSlHc=;
-	b=UyA3Rjxw+lV56Bq+AeqDVxyVlwFnuON2Thib1UZbIOeqJ88FR3Ezsm9ufwke85W4e5nq
-	 ymEYVfoIky0cDWf2NSXBEoqHfw9gSnQMMrbK8zgtBdHtb1Sj4nps7wUSZdJH8o/yRRwND
-	 Zx3X3+kBiUxrQTgfpjZwaE1xxd+7aBItZG/BvnCLMVzzPuK27fgCwYxlvc/ZBnNLrO2xg
-	 MUZh1o5Ogcfg8/HzaUidCNJN0jmSPdEfknXi3sT8+neoomrc45JIt8HIMDkf/WXYMi52E
-	 K5JuEUV9YmzPI4iWvMChnUS+3TmDz+fH97T0y+dZ40R36d1gityxkSHMY1JGwxSv1xA==
+	bh=nqU2iyzMDFBKchc8fsvqUE95yH8gVo7WsqEXNzCEru4=;
+	b=J/ulLsFNaE9y5sC3hT/afyHNVB7ya0Rgpcdz644JbcF4QQSWcR7WYjN8uoBDDORfuz1m
+	 zoeuEAyge7+FvFaImtVKOfreqNVeW4R+ojSznnCdOcQ3rS+LShu3aGcpV1IUdAWy8PNtA
+	 vWmRENdJzbUIIxp4xxObwq99J+PdzHCi3hf+a17ee2TLiCmruDBHxrLWYZiYIsjdjZfxx
+	 tODy1Tzh8ZdTIZ1JPjwDrXHMu4IrB5ANDAuhYRXXzvoltHrEbQvJXbAyJm+geCrtVe/AM
+	 OXv0soAVz246Baorq4k9aV4ix4C3krOvXGZ3l4q2P/Mu+gdbNDXyjLBwnAXLBEoCSnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riscstar.com;
 	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=InxJpo5f;
-	arc=none smtp.remote-ip=209.85.167.176
-Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=Lkkxrt0E;
+	arc=none smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B5A9606A32D
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 02:42:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B5A9606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F92606A336
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 02:42:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F92606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=InxJpo5f
-Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-4d7034a99a9so348431b6e.3
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 18:42:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=Lkkxrt0E
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-53c4858eb76so174207b6e.1
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 18:42:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796352176; x=1796956976; darn=vger.kernel.org;
+        d=riscstar.com; s=google; t=1796352178; x=1796956978; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MnPuS4v45rtiXNsonuP97G/1UlnPTFvNgGvgsyUSlHc=;
-        b=InxJpo5fwVxii7o3CMw2WlXU72spCyo4mnm1DG0kB+/uCLTjZuXyLSp46ABFg6HTJM
-         8iTP3TF8L4pZQYhCxZMQNSvKc+AHR+fxHjFLtcS4z67RPYCKFbf79Amthi1x8koVCBkv
-         3tTfX6JiTNkkKyZ5q/z9cHy/D6mtMWfUGdojJL4uTmpS6PWCHVgyB/BrK86wse8BgzyQ
-         rcviCc7oiRSTjbws0GYnSQNNhPYEBCdHZ5DD9JxbJLUDPNRVFSV2QkhEn7NpemWf6Y3r
-         dd4sOg9Wg3w5ipNJp/RZ0bo5zM0c06C5473KUdmFmnHE3cAIG5+raT0aRNpxHhumvCcd
-         necA==
+        bh=nqU2iyzMDFBKchc8fsvqUE95yH8gVo7WsqEXNzCEru4=;
+        b=Lkkxrt0Ewx8tgDyN1dsCuGaAnhll8CBpButKMi7XqyrPHmKerLiejuAb3+IF3GTnbZ
+         zvnsPuczV3ZBydiHyBJZd8s4BX30av9ml02s6AHWmQ/2wp49hnMpi7w7RVabCSabCDbj
+         Oh1PmPLIhN6AtZlC2S9ZaZiSpXgvknXdbSYGepERQT9WcCMINat0Lep3NoLwHPaQt3qZ
+         UgMKHxB2tSVRGSJmV5NANfnSXdPavHip1fzIgHxZECYJhGvywLdeU1CEkpsP/v/YeCLS
+         3+8z+30hMDUw6vSkjR8f+W+a6FO96Do9WCIx1PDGvUu9P4PKRda51oYlbjT2oA8qn1xe
+         iRlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796352176; x=1796956976;
+        d=1e100.net; s=20260707; t=1796352178; x=1796956978;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MnPuS4v45rtiXNsonuP97G/1UlnPTFvNgGvgsyUSlHc=;
-        b=xrFQ3hZHBrP17pZnkIzalBBi86zWdA7QCKEfln31FCUI1l9uRxPWgZnwHg5wBxeCU6
-         fZOuJgMPPVyQQUBk5XscXxBmnYr75QgevX9i7A0iMPYCFNgMmP1X0uR2AIdTnaLHXUDh
-         VZB1z9v56XKZytsGxKLKfrWh26loqSSEvSbV80eB0UFRbsGqCPVocIIg1aY9ZunK6g0u
-         ZkeEFzyoagQexmYIbIC8TXxV4P6uRO9VfsJURDA4nxvt5b5rWa0mpPSGjf+7QTZlcJ8y
-         5YOnHaQ9ErTgxABa+m7gYLSVZToPREYayKHFfudZuB262u2naNRZtt9WrQhZi7T6T5UO
-         NDUw==
-X-Forwarded-Encrypted: i=1; AL+hErGeSOs5uqR+UhWKF/1mkN30wEKvcsQmzVNJ4hygJ2s99p/bj0fZw4SGatX98Ewu+4YwWkuQcHHD19S7@vger.kernel.org
-X-Gm-Message-State: APuU4Z+VP59Al4O54YbCbvaWKAzyrswsxLMDyNmOv8CxUvUBP/FL5AT/
-	k8yD5Cz9W8ALbGSm8PnFGWDzzvbsTWvrjrLkANrRpdg/iHJL42wcmkMV4cbPaPgnyfI=
-X-Gm-Gg: AZFdTZeQw6nbe+NFEZGqsrnTRAD9YQjU0gdtvo1xXhiwWO7IKPL94MY5AvVUkrXXSKc
-	ojnr9e6K1tVIaqQ/LYQOZQKY4dJ4fKzNEsG+1i1MdWVhy+VKralGtr6R7cEY+7UqJQ4682VD//x
-	ZWuP+ooMtozURK6tDM8bCAaP0qn1GDBHWXKNAbcr4oC32uKoXZNUhEuQPMdHYKlTJs28TnEe+AT
-	JlTOx9cB26phU3cdkdMnrC2pX+psLjbL6P/tb7+pDq6/Lp+XEKApcE3FZSZMr/72NTGaTct4tN+
-	LETuf1StrRYAWoC+BS2jMayDNYcPGO9uLNmwY/p/UJz6XcdKjrL4f2z5nKWKqMbtbAqAhXjsO/2
-	c70/bI1sPDgrxoXfsHZeiy+fDHHYtnvd89RLS49vvPQLZzw2lX4d4ProBBIAlTL96lWe43Vm2Z6
-	EK11Cstz/h93zLGRmn2ymyY/DWYjf9ehhpHfRPeePDegqJEVNCvt6u0sGE/BhfkJt35z8i2UVBr
-	HTbKDjED3CF+/fX16fvdeV1Ddv4ohEPnL8nqcdGWGf1vpLcCdBHeo6PzmB1meum4XiOs76tKPDK
-	tU57eElzn8A8kOAQjNLSt3jwux6CLO0=
-X-Received: by 2002:a05:6808:3199:b0:53b:87e5:8c9a with SMTP id 5614622812f47-57f2075368amr700823b6e.17.1796352176595;
-        Thu, 03 Dec 2026 18:42:56 -0800 (PST)
+        bh=nqU2iyzMDFBKchc8fsvqUE95yH8gVo7WsqEXNzCEru4=;
+        b=cRj3J9qBC6lcsL71UzY3qrYE5Kq7RkgeIIrWCWaJvNBcKQEsB/hajEvgY55sWqlZ7e
+         T/PIIVN0wQcUIDL6i5nTdyJgdA07Dep3DAdT+KlRaQAZfooeA+PA1rUh7s561iHQ/j/o
+         IddbXGBtXbkLG6l4cdIhxdW2sNxEY3G5PnHNrK1QW5k3NPSNM/Hs4YxmlD0HwoeWgd1F
+         v5ww24h5LuLVdMDiD+FQOpngMPLcmmOjE/YtQJLURWdQnP6pBxJlT6S1lMCdSN9V84xf
+         t26bii5Z4Q5EZdpF0H36e/XlU21u5zfE8BC+WE8cX6ks7MSBWNYExHFxW/iWFA31ccSf
+         Cp2Q==
+X-Forwarded-Encrypted: i=1; AL+hErE9nJH1pXWU7GLUEzpWo/4fpOCFNgon3FWIifiPR+EhefgSfZXZZMcf73wgyjukbQhahjySB2NyMWIj@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9E7DSzuLEyrdag9rugbamLhfYHslaE1iFj2y7Qdt5u1W17Npb
+	vwThlYACi+pJQ9Zo7mSO7Indg8PJPlgdFgz+uQ//KXIkOEl9IYf8kqhpPeyiQXq2/0Y=
+X-Gm-Gg: AZFdTZdUW+UorMFrTpcJXejEpvd3ONRAE6s7p+RtEqb7SG5nG+C7aQNKEAVMTWoBn/X
+	JOnpv6Rl1sMoEIk5NZUsRdxwu4ASogJwyr+qS33pS6vZd+LQbAgNPzVHql11f+7tf6QqKUasoNg
+	cpw8xPClL5/M5czu/dhCY7LsJXRW1BZWwvy9poPyBKFsLzxk/KTcjCbGnRlf/h5hS3WiGKaT+oG
+	yQsJHFRJ/36iVvAeFPm45ElEV2MIBE/FzEuBUi0fawW88MicRcHm1XgOJ8uWgrzU9PKV2SDhtEO
+	jiPSDCkcw7ktx56CAr5bVVP6UfWWL5mcBoK5R036fxn8pccoYYi5GPQkoGuMBR2rRdmgCZXtofy
+	0jk39jrEOVVek3WMQaMuBMOGk9ENmF71v3Sy8CD1mQnkR/1w9uYgbodVfeaWRUWpcjMUVv5qbSa
+	5E8YyApWVat2gZR7ChGeua/E+0A2tBmWlJAAx76OVCM12oFr3YQqL490uzOczvtk2eod25T9nDg
+	94ULVY6wMzqdOwd772/qWEQXMZG2MrN9uEcs2NOsoYW/cMMzirEPOKlgw1aBd+9c9slE/+ebdvi
+	83OHWtdSl35842YGEq1Byn0qKKkFlE4=
+X-Received: by 2002:a05:6808:5198:b0:571:58db:418f with SMTP id 5614622812f47-57f209242d5mr619962b6e.67.1796352178229;
+        Thu, 03 Dec 2026 18:42:58 -0800 (PST)
 Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6a74e8sm572711b6e.7.2026.12.03.18.42.55
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6a74e8sm572711b6e.7.2026.12.03.18.42.57
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 18:42:56 -0800 (PST)
-Message-ID: <00279b9d-8e3b-41c2-a1b7-7a73bd7b3092@riscstar.com>
-Date: Thu, 3 Dec 2026 20:42:55 -0600
+        Thu, 03 Dec 2026 18:42:57 -0800 (PST)
+Message-ID: <89b3dc0b-42a5-46dc-9176-5a5cff685455@riscstar.com>
+Date: Thu, 3 Dec 2026 20:42:57 -0600
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,62 +93,102 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/4] dt-bindings: toshiba: introduce
- toshiba,tc9564-clock.yaml
+Subject: Re: [PATCH v5 2/4] reset: toshiba: introduce a TC9564 reset driver
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org
 References: <20261203200948.1595470-1-elder@riscstar.com>
- <20261203200948.1595470-2-elder@riscstar.com>
- <sashiko-outbox-248615@kernel.org>
+ <20261203200948.1595470-3-elder@riscstar.com>
+ <sashiko-outbox-248627@kernel.org>
 Content-Language: en-US
 From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <sashiko-outbox-248615@kernel.org>
+In-Reply-To: <sashiko-outbox-248627@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/3/26 2:18 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] dt-bindings: clock: stale critical clock claim in
->    toshiba,tc9564-clock.yaml
+On 12/3/26 2:24 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] reset: tc9564: missing readback to flush posted PCIe write in
+>    reset_update()
+> - [Low] reset: tc9564: .name = KBUILD_MODNAME duplicates auxiliary
+>    driver name
 > --
 > 
-> commit 4d0e4fae8599dbb4b32f9fb34cb179cf3508509a
+> commit 6f848968fe16a18419ce4578c31fdc5a7780f95e
 > Author: Alex Elder <elder@kernel.org>
 > 
-> dt-bindings: toshiba: introduce toshiba,tc9564-clock.yaml
+> reset: toshiba: introduce a TC9564 reset driver
 > 
-> This commit adds the Device Tree binding schema, clock and reset ID
-> headers, and MAINTAINERS entries for the Toshiba TC9564 clock and reset
-> controller.
+> This commit adds an auxiliary reset controller driver for the Toshiba TC9564
+> SoC, using MMIO registers mapped and passed as platform data by the TC9564
+> clock driver.
 > 
->> diff --git a/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+>> diff --git a/drivers/reset/reset-tc9564.c b/drivers/reset/reset-tc9564.c
 >> new file mode 100644
->> index 0000000000000..2217eaea05e21
+>> index 0000000000000..218be6dbbb2a3
 >> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+>> +++ b/drivers/reset/reset-tc9564.c
 > 
 > [ ... ]
 > 
->> +  The clock controller exposes a set of simple gated clocks, which are
->> +  controlled by two registers.  Each is derived from one of the internal
->> +  fixed-rate clocks.  A total of 21 gated clocks are implemented within
->> +  the chip, but support for enabling and disabling only a subset of them
->> +  is provided at this time.  Two clocks (I2C and PCIE) are marked critical
->> +  to make it clear that they should never be disabled.
+>> +static int reset_update(struct reset_controller_dev *rcdev,
+>> +			unsigned long id, bool assert)
+>> +{
+>> +	struct tc9564_reset *reset = dev_get_drvdata(rcdev->dev);
+>> +	const struct reset_init *init = &reset_init[id];
+>> +	void __iomem *reg = reset->regs + init->offset;
+>> +	u32 mask = BIT(init->bit);
+>> +	u32 val;
+>> +
+>> +	guard(spinlock_irqsave)(&reset->lock);
+>> +
+>> +	val = readl(reg);
+>> +	if (assert)
+>> +		val |= mask;
+>> +	else
+>> +		val &= ~mask;
+>> +	writel(val, reg);
+>> +
+>> +	return 0;
+>> +}
+> 
+> [Severity: Medium]
+> Should reset_update() read back reg with readl() after writel() to flush the
+> posted PCIe write?
+> 
+> The reset registers are on PCIe Function 0 BAR 4, where writel() is posted.
+> Returning before the write reaches the hardware can shorten consumer reset
+> delays or let subsequent accesses to XGMAC 1 on Function 1 BAR 4 race with
+> the reset update.
+
+I think this is a correct observation.  The spinlock does
+nothing to guarantee that the written value has reached its
+target by the time we're done.
+
+I'll add a readl() call following the writel() above.
+
+> 
+> [ ... ]
+> 
+>> +static struct auxiliary_driver tc9564_reset_driver = {
+>> +	.name = KBUILD_MODNAME,
+>> +	.probe = tc9564_reset_probe,
+>> +	.id_table = tc9564_reset_ids,
+>> +};
+>> +module_auxiliary_driver(tc9564_reset_driver);
 > 
 > [Severity: Low]
-> Should this last sentence about the I2C and PCIE clocks be removed or
-> reworded?  After the v5 update, neither this schema nor
-> include/dt-bindings/clock/toshiba,tc9564.h marks TC9564_CLK_I2C or
-> TC9564_CLK_PCIE that way anymore, leaving the description stale.
+> Does setting .name = KBUILD_MODNAME duplicate the auxiliary driver name?
+> 
+> module_auxiliary_driver() already passes KBUILD_MODNAME as the module name to
+> __auxiliary_driver_register(), which formats driver.name as "%s.%s" when
+> auxdrv->name is set.  This registers the driver as reset_tc9564.reset_tc9564
+> in sysfs and logs; omitting .name registers it as reset_tc9564.
+This is a good observation as well.  If we don't set .name
+here, we don't get the duplication indicated.
 
-Yes, this sentence should have been removed when the comments
-in the header file about these clocks being "critical" was
-removed.  Easy fix.
+I'll remove the assignment of .name.
 
 					-Alex
-
-
 
