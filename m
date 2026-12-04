@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796378731;
-	b=XCRI0eLJaJuugXvFzZK3VvLJ4S9c7qchjDPq+HgglNbEah37jI9AgRbjg/1cFKKdkR6I
-	 EmyLjy+FhhUS8mLh624HGlEP8MTI+sS7G7GYtvVgWbkXwlAgrZNz8uWB71LH6EthCnwpI
-	 s0VLzJNlWHrQYWBzj9vhYxpubevnx8ptHu63CD5o2Ifn6sn+uCXyW7kjPHggXsGOJZ4KM
-	 VJ7N0j/c1rr1nSb6sB/hksoP7EAlgwiuz1N+q+8cfytTLTwGPB1J/dj2xaOW+9vAihpz4
-	 1uIGzCe1jjiOLtDsjyl81NBPjFuhcgVPlNfh2usZ+9/cTWJBybvjmPYupfns4KRYKQg==
+	b=CFVkU5SSYIPD2Zacv4k3y6JkajAmEnWfDKora33VaaAB3LPbyWmQkwc6pbbqmpmyN+aA
+	 mDwdzHPjXsB17Yiv4HSqYrTtvzGmbrtdRiAQ61ZbkqH2f0BDJxxGQwZjcHbp4OC9xasfp
+	 OUk4RCTA6rb3JUwpcy2nkxCx3qE7WluFN4oDlLoijBa1db17bSg4xIid6v+iw2G1oWL1t
+	 DyedUWAP9zt4LNsABqp8W7XgmJFB2ihqSFSbSyY/5iAL4u74PddPahC3ANCJw0Nmxh5fw
+	 Pmt6PFmiJbpUSPwgQgq960/c4MXPWchSHcw9PrwYd1iSJU1fheolEcDKZ9wnqfud0TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796378731;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=tDG4/LbMG5asNl6WGoPW8NNhkYcq6oMC8w/J4yFYenY=;
-	b=U5tZoSwtQPSti2jqYG+qjyia0i3SD1IK2mX29qRRVxjNXF/kfeuHXPJGxFrvfxAIxwNf
-	 OKqapDu45Zx5WAUQIyANJLQasYDjKEMsPHc0BTdwlU9rzZhiFrZhUFtSNWZt0ByHrTjjn
-	 am1rsiB6mLXfQ1wcMAFPS2CYU4AKPw0kzkppHQpFbN0+U3OTk7ZAAXb4nZp+o8a09HBwz
-	 ycxTKKzMyjvZh+fXQI9DR5tSd8sEbowICTxNLU2iBXcqBrrOz/1NOGuoRmMBaLFmCrg9y
-	 knf/Kn5myewNW6qg6rA3Ed7ZhXcr9+FtNaNyW7MWmXWh4DA+kp6oSlwhiPTBaf59fyw==
+	bh=mMwC2R6Bas5j69prSVd13BJLcJR6cC5deLg5mJWvbPw=;
+	b=UcjlUWX3cuge+s0KkLv1nWXr4U+YzuJZDYtPpwD0+PYt/Fy/gERiiNQzi3GfOQxhGUX8
+	 vljWnye6l2+LiEjMMqFpj4FMcHjeKjr0zTdeT68x0iZ0Cf+v4G9/LslW4rm2tOO1AQ8F7
+	 SUwrurWYPUbxpADVe11b2Fh/pNtglgkQ8MMUNS6ejFyGC36xEUlA4mAgv2Nt7w1glrVsJ
+	 CDLkuCTnRo+TCB33ksfmbfA1BoQC1Lk+J0BLhHxoh4R3hXROtCKTGUbpj9Yt8j4OXk2ym
+	 Lq44qgoNnLex0ZgxAIo9DBOJbgqSi7SxoMk1aP8O1xo52ZuXcxJDYo13TR3DFwi5OXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dWnfwLDm;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GjWKwNxu;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1715C606A6BC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C09E60A260E
 	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 10:05:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1715C606A6BC
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C09E60A260E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dWnfwLDm
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so73991866b.1
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 02:05:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GjWKwNxu
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c513a854320so85318266b.0
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 02:05:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=linaro.org; s=google; t=1796378729; x=1796983529; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tDG4/LbMG5asNl6WGoPW8NNhkYcq6oMC8w/J4yFYenY=;
-        b=dWnfwLDmjmZfappnusjRS3101Fv0UPTeTGTKdbkm9G7EAE65LvKxy4SqLVvo4Yv4vj
-         n43QuNdbylINHxULdHvf2cO3UeIItnEO6CudieztXDfDGot/4SUJ77wvMIbKlxk1z+Ro
-         dYSgaGPLAteT5Tha0o1SnIEvWyHnUVyz7XKAw2KEcX72UWcvtbWJZgtT1j/+yQsGaOUp
-         9ltNCRXUJkBz7i+uBf9pTO6Zy4xypTwCfyq+LEp8Bq2t5lNE9HDcqzgecGKAfgmiyT2/
-         R6gF7NIXeJRD+oQfp/88cFz+SwmYcVkq1AfpcoMdO0OET6XjbhcyF1ZF//T5viPCOP8H
-         lObg==
+        bh=mMwC2R6Bas5j69prSVd13BJLcJR6cC5deLg5mJWvbPw=;
+        b=GjWKwNxuwRmmCuKjhLDi73m1qk1uSctopNuye6um4QiqBdmrUnRM9zaTB3rVdctNdw
+         1uQ2QM8xB3PdTRRwcBNToLGOP1LZTomxhmZ3yek4y8QT34eTzXtjqOTCYh0NkG0MhImM
+         JiWilhgmNFiyOJ/c2KTKBalRv/9Qwh8rO1Ua0d3s6BCsKZthmuK0pN35epe7r9lLmq4t
+         WNLq4j+rhb78tMOTOAyykn+rwNS7W9xIHdLK7OLKQIe8vDCRyiZEDtL5Fj9LkA5wtO0P
+         h0VBCG68bZSpu31iVpG0+0nwPE8V0JIfNRZd/d6KG7sPIsvjpEYBeK4jcUbKppdO1mQ7
+         bkiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796378729; x=1796983529;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tDG4/LbMG5asNl6WGoPW8NNhkYcq6oMC8w/J4yFYenY=;
-        b=m5m+FlAa+I/Vp7hZyq3Ln3cF+b/UTr25F0vzXholQKjNW3D7m1o/JieWwS6muvEZ6W
-         kWv9adqCQGIUKJxgCcEeXux5kTfZCO8Wzuq1nIvqiFaQ/ngbqKKvPzc8ibtx0Q0qzEz2
-         DM5gfrtu9wYgCCdBttRL3TB0jYvQ+FimHbhbvhjmel2RbG/P8GmPMIR5MzD0CAqV3PLr
-         yR7afT0TnllbZ0gAS9ghrxCQe5Xic2TUFNGnk12hUMUmB65His1mElJzyEuOUcSyazf0
-         uxoBOX3oiMLGgOHEjJlZ+ARqjWVPHk4xtzufv6yyHw8LIDlut06EOvqB1nCwMc4MCeQX
-         16bQ==
-X-Forwarded-Encrypted: i=1; AL+hErG0S1uf1zkezJ3y3gx0Rem3Is08si1l+FcB3V/E9seTl2kdB4rzMDRILF9TCSs4aJYLvrOGdc5mwbRS@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Yb4dqaN1DcffzuoczswhGnorNNAa2AYSUsf5b+nfVyEjFYXzv
-	+b+l6o3eWP/5XiDTs6unnQmHq++2Zlzu7pJEwPQqeXPQwmhnJ1F3YRvNKsDD92bh4jQ=
-X-Gm-Gg: AZFdTZcCpWTgC8pYHVxNdn4BUu6ySN18HWyI/yKwBaijMUvsC6sLVMP0j1FObdAPmJ4
-	moXhAqNMsxelU3FI3UxiTFvtD21p8hKBIK5WgajcwrtZ/N8EN3+mg6v4ulPNuRtXf61KdC8SW9h
-	nhWkb3Phy+gwhceDB+TCpQ1Xb2DTsBnKX+4uzYlg8cmFkvN0nmU81a+REjpj5keU12FK/9jrgga
-	dhgYkh+PbnOdRdZ0CayAVsclw5Rd4qwn9ahc8djYiLohQrxLGPRItAZ4oEdAmg12RTMilqwKq5h
-	dB7gaexF1BguCT2NQDPo02lVvVRHp0dw4nJNriNHwUkQxXpL4bVebA5ebpj1EejlF9vhAwkFBKj
-	8n6/Qasw7HA4Q3y2wNrn9DSccWX74KlEZ2pSQbzY7uLQSwIfKH3N5wdAUzQGvfmxc2/PQw8oRe6
-	9oCoaOSAWX4HEh4jJktA5d0MsK1k3VA5LVsY+hFJYbW1U39RTWDjCcOBpQYDUEs28YjyAugkuBW
-	v3fAhzhWP20p9Y3j3qPB4/CJZ5QkuwbrCjZZ9ALBP6fRXcvsBDlG5XCCqmqekB6j4htoBXQXF6R
-	4QWli4RSvXLxMPJ2C5iv0+N5bjLoY1aJPbM///r5oVWyWEA7YefMAuO+iUto/lqa9GTOz45e0s5
-	xo3vO4zvctwTxVMKlPQ==
-X-Received: by 2002:a17:907:948f:b0:c52:5569:365d with SMTP id a640c23a62f3a-c52621c019bmr95410166b.16.1796378728531;
-        Fri, 04 Dec 2026 02:05:28 -0800 (PST)
+        bh=mMwC2R6Bas5j69prSVd13BJLcJR6cC5deLg5mJWvbPw=;
+        b=zsc6VvZ48PgPCOjPBAJzxky6A8bAzNdTic13ytK6YayKZGQWRRUynoda9yZ2H2NjvS
+         79HiLFXztWytwtDeztt/EWtiSdgL0nCvA8YkWI+f1RkY5ELhy0j0qE6h0v9ramD0QbJZ
+         4F9PTejYxEPtrANIwKetCsUTs9yoykzCBBqod3jsUK4NP7smXNSq+LNFgapF0Bumnwwy
+         VK3ipc2oyvqZ9sUkcfHDETmxqp3QH+iTa3p/3SeN1b5y/wBBa5+Yaw2tl4l7V/hb/wBT
+         Jp7pDp72HiTE96NYi5wwkG3idoyYKiEjM7h4blP9B3s02SWJqOhxsKDHJH5/H3nnaM/V
+         m8pg==
+X-Forwarded-Encrypted: i=1; AL+hErFuwdxYBrlfhLrWC8vAzTZrA364i49nBxA1oT/5fiajiTrWn9el+TDRD9IrqFmLS9EHbrjsF7WJctDd@vger.kernel.org
+X-Gm-Message-State: APuU4Z/GPZAsGbP2fMsdrYC74qFkjZkgYfqdxbVSCAqTIWRldN1zpbKO
+	BxLIpOj2fj2qhYPFS/+Far+LmL0auvuOVZEN6E/W6o9eKzBcgUOJO3vR4NLynEFJ5l46QbiUIuF
+	DBHlAJ8A=
+X-Gm-Gg: AZFdTZcnhdpfcp+JUyn1PtaQ6X1OT++x/KzGvvLUpcmeOuQ/daTjIUhAHOUhaPAn6ef
+	VjByRNd9fAcjrE4cwK8P9Dx/SRykarYO9XHcRw2wCQkPCq4iz7AQi6ZihrS4lYZtQgGfz5das6W
+	Qrf5BepMPWXpUgJTPOuix+rcKvSCEmxyMtnmzlviwGR1iU/d3NC9gDw2wUnAM6egmOMxMn1FbiN
+	KctswiN8zE9ahPgMd1aCUJjHUlfuIuoO9Gx8Ky4SHHIQiseooHGBF6s+gmktT05GaCdHRjAEccm
+	eXMsN7yMr23BgWXO3UU2InJYq9MP/oRGAQN6bGU3V+oWMJHmclU1sJMOjIR6U21Xf2wOJc45wyc
+	F6ipeVyYehjXNFe8Dv9TPRl0Qf5fjtqgvrGR+arvt8PTly0AUZTWsOYfKFGo1OKETEZ4Zi7aEyo
+	XNTLnGsV5/W+OrjxGFmFURF1nno+w6qY08Vh3+1FRuBx+ElzaVjaF2oiVm1gT4ggFrvGoztRv0z
+	gPoUJMGlX7wepUpes+k9y4nciYTHQOsMyjgfkqm4Cd+DoYADaclN3FAJemBL6Q9l5S+91EGA6gW
+	37ZgmOtuIjYhexJY5QdoZiq1dk18wMAH5PQpa4xB8u7z+pYLPakTdcHmWaSRnmYI8powVW9waWy
+	rOUKz8yxdJ0Kf8EwR9g==
+X-Received: by 2002:a17:906:3718:b0:c52:6301:f577 with SMTP id a640c23a62f3a-c526301f6cfmr64155666b.30.1796378729053;
+        Fri, 04 Dec 2026 02:05:29 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
         by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b42be89sm96229666b.59.2026.12.04.02.05.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Fri, 04 Dec 2026 02:05:28 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Fri, 04 Dec 2026 10:05:27 +0000
-Subject: [PATCH v2 5/6] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
+Date: Fri, 04 Dec 2026 10:05:28 +0000
+Subject: [PATCH v2 6/6] thermal/drivers/samsung: acpm-tmu: add .get_trend()
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-b4-acpm-tmu-irq-storm-v2-5-614fe39140ce@linaro.org>
+Message-Id: <20261204-b4-acpm-tmu-irq-storm-v2-6-614fe39140ce@linaro.org>
 References: <20261204-b4-acpm-tmu-irq-storm-v2-0-614fe39140ce@linaro.org>
 In-Reply-To: <20261204-b4-acpm-tmu-irq-storm-v2-0-614fe39140ce@linaro.org>
 To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
@@ -114,63 +115,15 @@ Cc: Christian Loehle <christian.loehle@arm.com>,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.14.3
 
-The driver raises a continuous stream of interrupts whenever a thermal
-zone is inside its [low, high] trip window or at or above its hot trip.
-On Pixel 6, 8 s of load on the two Cortex-X1 cores under power_allocator
-cause up to 2650 TMU interrupts, each of which makes the thermal core
-evaluate the zone again.
+With only the upper bound of the trip window armed, the thermal core
+only polls a CPU zone at its passive polling period while the zone is
+inside its window. Because cluster temperatures swing by 15 K or more
+within 15 ms (heating under load or hardware-throttling at the hot
+trip), the core's two-sample trend lags the zone and step_wise lets the
+big cluster run into the hot trip, where the hardware throttles it.
 
-Three properties of the hardware and the firmware cause this:
-
-1. ACPM_TMU_INTEN enables both the rising (BIT(i)) and the falling
-   (BIT(i + 16)) comparator of each slot i in the mask, with
-   FALL[i] = threshold[i] - hysteresis[i] and a default hysteresis of
-   5 K. With low in slot 0 and high in slot 1, both RISE[0] (at low)
-   and FALL[1] (at high - 5 K) sit inside the window and fire
-   repeatedly while the zone operates there.
-2. All three GS101 CPU sensor groups consist of several probes (5, 2
-   and 2). In 3315 logged ACPM_TMU_READ_TEMP replies, the firmware
-   always returned the maximum across the group's probes, while each
-   probe has its own INTPEND register on the shared IRQ line and
-   ACPM_TMU_INTEN applies one mask to the whole group. A cooler probe
-   can therefore fire a falling interrupt at low while the reported
-   zone temperature remains above low: even in a single-slot test
-   (RISE[0] = high, FALL[0] = low), the zone read 2-10 K above low
-   (81-101 °C) right after 32 of 35 sampled FALL[0] interrupts.
-3. The firmware always sets BIT(8) in the interrupt enable register,
-   whatever mask is requested. BIT(8) was only seen pending around the
-   slot 7 threshold (zone readings of 98-105 °C with the threshold at
-   100 °C), where it fires repeatedly. thermal_zone_device_update()
-   runs for any pending bit.
-
-Use slot 0 alone for the window: program RISE[0] = high (rounded up with
-DIV_ROUND_UP() so fractional-degree thresholds do not fire immediately
-at the truncated degree) and set hysteresis[0] = high via
-set_hysteresis(). The firmware then parks FALL[0] at its lowest code
-(0x0a4, roughly 10 °C extrapolated from 30-100 °C; behaviour with
-probes colder than ~10 °C is untested). Give slot 7 the hot trip's
-hysteresis, and unused slots 0 K so their falling comparators do not
-wrap to the highest code. Notify the thermal core only if RISE[0]
-(BIT(0)) is pending, so that neither BIT(8) nor the parked FALL[0] wake
-it.
-
-Consequently, .set_trips() ignores low and relies on polling to detect
-cooling below low. Zones with polling-delay = <0> therefore need a
-passive lowest trip with non-zero polling-delay-passive (satisfied by
-gs101-tmu.dtsi). For the same reason, a user-space threshold below the
-current temperature is only reported while the zone is polled.
-
-This does not stop the BIT(8) interrupts themselves: while a zone sits
-at its hot trip, every probe still raises BIT(8) each time it rises
-above the slot 7 threshold. With the hot trip lowered to 85 °C and both
-Cortex-X1 cores loaded, that is about 100 interrupts per second. The
-handler clears BIT(8) and notifies the thermal core only if RISE[0] is
-pending as well.
-
-Stopping the interrupts also removes the sub-poll sampling that
-step_wise relies on: with this patch alone, step_wise lets the big
-cluster run into the hot trip, where the BIT(8) interrupts take over.
-"thermal/drivers/samsung: acpm-tmu: add .get_trend()" addresses that.
+Add .get_trend() to report rising at or above the trip and dropping
+below it, caching the last .get_temp() reading under tz->lock.
 
 Pixel 6, non-debug kernel, 250 ms polling, one boot, 2 to 3 runs per
 cell. Columns are TMU interrupts, peak temperature of the big cluster
@@ -180,217 +133,80 @@ million iterations per second.
 Both Cortex-X1 cores loaded for 8 s:
 
           step_wise                    power_allocator
-  before  22-37  99-100 °C  1.14-1.18  312-1471 83-84 °C 0.51-0.69
-  after   85-232 101-102 °C 0.87-1.10  28       82-83 °C 0.50-0.51
+  before  85-232 101-102 °C 0.87-1.10  28 82-83 °C 0.50-0.51
+  after   4-6    98-100 °C  1.03-1.06  28 83-85 °C 0.46-0.49
 
-All eight cores loaded for 60 s under step_wise, after: 3700-4450
-interrupts, 104-105 °C, 0.64-0.66 M iter/s.
+All eight cores loaded for 60 s under step_wise:
 
-Fixes: 50a2c5d4062a ("thermal/drivers/samsung: Add Exynos ACPM TMU driver GS101")
+  before  3700-4450 104-105 °C 0.64-0.66
+  after   9-95      100-101 °C 0.72-0.77
+
+"arm64: dts: exynos: gs101: tune CPU thermal zones" tunes DT polling and
+sustainable-power for power_allocator.
+
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/thermal/samsung/acpm-tmu.c | 91 +++++++++++++++++++++++++-------------
- 1 file changed, 61 insertions(+), 30 deletions(-)
+ drivers/thermal/samsung/acpm-tmu.c | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/thermal/samsung/acpm-tmu.c b/drivers/thermal/samsung/acpm-tmu.c
-index 56f0b6c70519..ff7a07dbd58a 100644
+index ff7a07dbd58a..5c3285f0bd20 100644
 --- a/drivers/thermal/samsung/acpm-tmu.c
 +++ b/drivers/thermal/samsung/acpm-tmu.c
-@@ -12,6 +12,8 @@
- #include <linux/err.h>
- #include <linux/firmware/samsung/exynos-acpm-protocol.h>
- #include <linux/interrupt.h>
-+#include <linux/limits.h>
-+#include <linux/math.h>
- #include <linux/minmax.h>
- #include <linux/mod_devicetable.h>
- #include <linux/module.h>
-@@ -42,6 +44,7 @@
- #define ACPM_TMU_NUM_THRESHOLDS		8
- /* Threshold 7 throttles the CPUs in hardware, regardless of the INTEN mask. */
- #define ACPM_TMU_HW_TRIP_THRESHOLD	7
-+#define ACPM_TMU_INTPEND_RISE0		BIT(0)
- 
- enum {
- 	P0_INTPEND,
-@@ -74,8 +77,7 @@ struct acpm_tmu_sensor {
+@@ -77,8 +77,9 @@ struct acpm_tmu_sensor {
  	struct acpm_tmu_priv *priv;
  	struct mutex lock; /* protects sensor state */
  	enum thermal_device_mode mode;
--	/* Last requested window, protected by the thermal zone lock */
--	int low;
-+	/* Last requested upper bound, protected by the thermal zone lock */
+-	/* Last requested upper bound, protected by the thermal zone lock */
++	/* Protected by the thermal zone lock */
  	int high;
++	int temp;
  	bool enabled;
  };
-@@ -236,6 +238,7 @@ static int acpm_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
  
- static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
- 				      u8 thresholds[ACPM_TMU_NUM_THRESHOLDS],
-+				      u8 hysteresis[ACPM_TMU_NUM_THRESHOLDS],
- 				      u8 inten)
- {
- 	struct acpm_tmu_priv *priv = sensor->priv;
-@@ -258,10 +261,12 @@ static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
+@@ -232,6 +233,26 @@ static int acpm_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
+ 		return ret;
  
- 	ret = ops->set_threshold(handle, mbox_chan_id, acpm_sensor_id,
- 				 thresholds, ACPM_TMU_NUM_THRESHOLDS);
--	if (!ret) {
-+	if (!ret)
-+		ret = ops->set_hysteresis(handle, mbox_chan_id, acpm_sensor_id,
-+					  hysteresis, ACPM_TMU_NUM_THRESHOLDS);
-+	if (!ret)
- 		ret = ops->set_interrupt_enable(handle, mbox_chan_id,
- 						acpm_sensor_id, inten);
--	}
- 
- 	if (was_enabled) {
- 		restore_ret = acpm_tmu_op_tz_control(sensor, true);
-@@ -278,15 +283,19 @@ static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
- struct acpm_tmu_hot_trip {
- 	const struct thermal_trip *updated;
- 	int temperature;
-+	int hysteresis;
- };
- 
--static int acpm_tmu_get_hot_temp(struct thermal_trip *trip, void *arg)
-+static int acpm_tmu_get_hot_trip(struct thermal_trip *trip, void *arg)
- {
- 	struct acpm_tmu_hot_trip *hot = arg;
- 
- 	if (trip->type == THERMAL_TRIP_HOT && trip != hot->updated &&
--	    trip->temperature != THERMAL_TEMP_INVALID)
--		hot->temperature = min(hot->temperature, trip->temperature);
-+	    trip->temperature != THERMAL_TEMP_INVALID &&
-+	    trip->temperature < hot->temperature) {
-+		hot->temperature = trip->temperature;
-+		hot->hysteresis = trip->hysteresis;
-+	}
+ 	*temp = acpm_temp * MILLIDEGREE_PER_DEGREE;
++	sensor->temp = *temp;
++
++	return 0;
++}
++
++static int acpm_tmu_get_trend(struct thermal_zone_device *tz,
++			      const struct thermal_trip *trip,
++			      enum thermal_trend *trend)
++{
++	struct acpm_tmu_sensor *sensor = thermal_zone_device_priv(tz);
++
++	if (sensor->temp == THERMAL_TEMP_INVALID)
++		return -EINVAL;
++
++	/*
++	 * Cluster temperatures swing faster than polling can track, so a
++	 * two-sample delta is unreliable.
++	 */
++	*trend = sensor->temp >= trip->temperature ? THERMAL_TREND_RAISING :
++						      THERMAL_TREND_DROPPING;
  
  	return 0;
  }
-@@ -296,36 +305,53 @@ static int acpm_tmu_program_thresholds(struct thermal_zone_device *tz,
- {
- 	struct acpm_tmu_sensor *sensor = thermal_zone_device_priv(tz);
- 	struct device *dev = sensor->priv->dev;
--	struct acpm_tmu_hot_trip hot = { trip, INT_MAX };
-+	struct acpm_tmu_hot_trip hot = { trip, INT_MAX, 0 };
- 	u8 thresholds[ACPM_TMU_NUM_THRESHOLDS] = {};
--	int low = sensor->low, high = sensor->high;
-+	u8 hysteresis[ACPM_TMU_NUM_THRESHOLDS] = {};
-+	int high = sensor->high;
- 	u8 inten = 0;
- 	int ret;
- 
- 	/* Exclude the trip being updated until the proposed value is considered. */
--	for_each_thermal_trip(tz, acpm_tmu_get_hot_temp, &hot);
--	if (temp != THERMAL_TEMP_INVALID)
--		hot.temperature = min(hot.temperature, temp);
--	thresholds[ACPM_TMU_HW_TRIP_THRESHOLD] =
--		clamp_val(hot.temperature / MILLIDEGREE_PER_DEGREE, 0, 255);
--
--	/* If a valid lower bound exists, set the threshold and enable its interrupt */
--	if (low > -INT_MAX) {
--		thresholds[0] = clamp_val(low / MILLIDEGREE_PER_DEGREE, 0, 255);
--		inten |= BIT(0);
-+	for_each_thermal_trip(tz, acpm_tmu_get_hot_trip, &hot);
-+	if (trip && temp != THERMAL_TEMP_INVALID && temp < hot.temperature) {
-+		hot.temperature = temp;
-+		hot.hysteresis = trip->hysteresis;
-+	}
-+
-+	if (hot.temperature < INT_MAX) {
-+		u8 hot_c = clamp_val(hot.temperature / MILLIDEGREE_PER_DEGREE,
-+				     0, U8_MAX);
-+
-+		thresholds[ACPM_TMU_HW_TRIP_THRESHOLD] = hot_c;
-+		hysteresis[ACPM_TMU_HW_TRIP_THRESHOLD] =
-+			clamp_val(hot.hysteresis / MILLIDEGREE_PER_DEGREE,
-+				  0, hot_c);
-+	} else {
-+		thresholds[ACPM_TMU_HW_TRIP_THRESHOLD] = U8_MAX;
- 	}
- 
--	/* If a valid upper bound exists, set the threshold and enable its interrupt */
-+	/*
-+	 * ACPM enables both RISE[i] and FALL[i] per bit in inten, and probes
-+	 * fire independently, so cooler probes would trigger FALL at low while
-+	 * the zone is above it. Park FALL[0] at its minimum code with
-+	 * hysteresis = high; cooling below low relies on polling.
-+	 */
- 	if (high < INT_MAX) {
--		thresholds[1] = clamp_val(high / MILLIDEGREE_PER_DEGREE, 0, 255);
--		inten |= BIT(1);
-+		u8 high_c = DIV_ROUND_UP(clamp(high, 0,
-+					       U8_MAX * MILLIDEGREE_PER_DEGREE),
-+					 MILLIDEGREE_PER_DEGREE);
-+
-+		thresholds[0] = high_c;
-+		hysteresis[0] = high_c;
-+		inten = BIT(0);
- 	}
- 
- 	ret = pm_runtime_resume_and_get(dev);
- 	if (ret)
- 		return ret;
- 
--	ret = acpm_tmu_update_thresholds(sensor, thresholds, inten);
-+	ret = acpm_tmu_update_thresholds(sensor, thresholds, hysteresis, inten);
- 
- 	pm_runtime_put_autosuspend(dev);
- 
-@@ -336,8 +362,7 @@ static int acpm_tmu_set_trips(struct thermal_zone_device *tz, int low, int high)
- {
- 	struct acpm_tmu_sensor *sensor = thermal_zone_device_priv(tz);
- 
--	/* The core remembers this window even if programming fails. */
--	sensor->low = low;
-+	/* The core remembers high even if programming fails; low relies on polling. */
- 	sensor->high = high;
- 
- 	return acpm_tmu_program_thresholds(tz, NULL, INT_MAX);
-@@ -350,7 +375,7 @@ static int acpm_tmu_set_trip_temp(struct thermal_zone_device *tz,
- 		return 0;
- 
- 	if (temp != THERMAL_TEMP_INVALID &&
--	    (temp < 0 || temp > 255 * MILLIDEGREE_PER_DEGREE))
-+	    (temp < 0 || temp > U8_MAX * MILLIDEGREE_PER_DEGREE))
- 		return -EINVAL;
- 
- 	/*
-@@ -442,14 +467,21 @@ static irqreturn_t acpm_tmu_thread_fn(int irq, void *id)
- 
- 	for (i = 0; i < priv->num_sensors; i++) {
- 		struct acpm_tmu_sensor *sensor = &priv->sensors[i];
-+		u32 pending;
-+
-+		if (!sensor->tzd)
-+			continue;
- 
--		if (!sensor->tzd || !acpm_tmu_clear_pending_irq(sensor))
-+		pending = acpm_tmu_clear_pending_irq(sensor);
-+		if (!pending)
- 			continue;
- 
- 		handled = true;
- 
--		thermal_zone_device_update(sensor->tzd,
--					   THERMAL_EVENT_UNSPECIFIED);
-+		/* Ignore BIT(8) (forced enabled by firmware for slot 7) and parked FALL[0]. */
-+		if (pending & ACPM_TMU_INTPEND_RISE0)
-+			thermal_zone_device_update(sensor->tzd,
-+						   THERMAL_EVENT_UNSPECIFIED);
- 	}
- 
- 	pm_runtime_put_autosuspend(dev);
-@@ -536,7 +568,6 @@ static int acpm_tmu_probe(struct platform_device *pdev)
- 		mutex_init(&sensor->lock);
+@@ -414,6 +435,7 @@ static int acpm_tmu_change_mode(struct thermal_zone_device *tz,
+ static const struct thermal_zone_device_ops acpm_tmu_sensor_ops = {
+ 	.change_mode = acpm_tmu_change_mode,
+ 	.get_temp = acpm_tmu_get_temp,
++	.get_trend = acpm_tmu_get_trend,
+ 	.set_trips = acpm_tmu_set_trips,
+ 	.set_trip_temp = acpm_tmu_set_trip_temp,
+ };
+@@ -569,6 +591,7 @@ static int acpm_tmu_probe(struct platform_device *pdev)
  		sensor->group = &data->sensor_groups[i];
  		sensor->priv = priv;
--		sensor->low = -INT_MAX;
  		sensor->high = INT_MAX;
++		sensor->temp = THERMAL_TEMP_INVALID;
  
  		tzd = devm_thermal_of_zone_register(dev, i, sensor,
+ 						    &acpm_tmu_sensor_ops);
 
 -- 
 2.56.1.915.g69d5ec7298-goog
