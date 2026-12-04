@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373583;
-	b=h7tO31FX4uWsJYuPV9jIaJHmWy7+ajQVvMK4R8XZIxGTbr1fP+sGQcqe1cj5h54QbQVt
-	 Lp/xLPLizq4FjPfCGYfQoQl32n2ukwqxkRsiT2RvRCBkTtd1wWFR5YzxRHzIIIFwoMw5v
-	 WPixMQfZ1z7JfcGjnmxIl8JfT8hIgFUP9Bta+ezFWLBcTgnHYmmK4fiJcaktJVw9iDHhz
-	 AvjJttokOM8dWC7CZhsAmxsp9Mx6tjNwHbpqNpO668th+I6WvVn3BInuNEikFrdo42qo5
-	 uCoZ1ASFpwHFZq3ohQ3+m3U9/96/90QFbmx9o9+Now42JRl8VZS3DqE8zeo+5Iv56Ng==
+	t=1796373907;
+	b=YV/DU1BAWPLrGng1JNrRq+ySFdnQ4hGgcUThJLQYEhb9aM4wAGoZD5KtgJs83ZH23ZX9
+	 +I39vmhDFFks6KGlNXVUQ1Lw6s8MfMv+9kcEdznJd32NjNUKLsKspN7VTqB0X2vH234Dg
+	 av8mxzs7WXogUxGHrA7zGYpdqBdX7heBWF4++XqxE8uKypbfR64U7C/s6eAxgdXkqEoxL
+	 galk8ZXxmuekBhkqME7LkAD9ToNT2WoNKOFs97lZBGdxbPL7Y8DdTM8UoNIuDVgrFUJbK
+	 cmsxVXxY2/ZOcn6+XEeiPImwUlSbztrPriE0HHNuNzWy/omONM2y87KqAgshi9X5Fkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373583;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ZsQhEsf0jWMRgcLAIhYbpGhHuj+2rYHyt0S75/ayN+o=;
-	b=bF1SYCkOby9Rw0Bkg+xYfs7scTJkaLNyGkFwzSnsHynQ8v+AmtYhYB7r1MLS+uN72zeR
-	 wt7WLPxoPjr4g9XZJFNZ6V5cYeNJ6hs+q2qUcUyjWUDb9y7OmZo8ik3w3JpKhdCqnH9//
-	 R1FnOtJrGA969MsuHcDx3ZAENzV/OIvJ1jeEXdu2vyPW38vA0r9ARX7YGmmGaU3Q2KI02
-	 Rku8bIVZMZMae3T9uU+2Z0eai+RuEjg5prT8lBom73VdI84CsfkBAsuIv5NxxB4POtAET
-	 abY0zjlbmxseE5UNm9qSqRKKnES324zaKU7MOlUXw2XdlmDLlzgjnvbTu3kSROJ3Vqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373907;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Reaxf2YwubFSt/DDSNjZr1B0blcnQ01gBKDnAFWYXgk=;
+	b=qyaYf6EVftnQLu0x2axc2JEc4RcifG74ap8eZy4uMBHec76rWnDsi8XoZB7uGldWWUGx
+	 kAy1Zq7reDP6b2KAl9v2tdJo9hj3M6/bNOfmCQ2gSL2t1yhKJiUasWJoOvXwwFDz1GTar
+	 +sZZ5Cnex0+4vZh9uvmQyc8NXRTxztExZk7ODSCpI9G7uenB49q3jfbESJzO5/P6ZFyTb
+	 R3rogq5NIkwWrSQi2VtMejvdQpccWf0T4bu9XSAI8r1GucGsi2IjW+CuJzvtOCzbQMnWb
+	 fXCd8K6yA75Aksdj7eltpiq2uIWNiQR0mEy0kBVoupZbDCjjuk3ZO55AWksMZhSGWnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=anWovB0T;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4BD03606A6A2;
-	Fri,  4 Dec 2026 08:39:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD03606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BqKeGCqH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFCF5606A684;
+	Fri,  4 Dec 2026 08:45:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=anWovB0T
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6600C14BF;
-	Fri,  4 Dec 2026 00:39:38 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 298833F86F;
-	Fri,  4 Dec 2026 00:39:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796373581; bh=k/04+FTH1C+YUaJnTp8taCAwJO5Y84D59N+A+Bxos4k=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=anWovB0Tl8ScWjvaErV3XJ3yBprRZllSSYeEK4Y5wOMjb+3ORlNgrxxcuKzYB4Xhe
-	 G/9Eo863oiGeN9BZZgiGhi2Al6ZS9f/HBjLuLKrBteWb6ApMXpsMGSvXp4vi3ZKLfm
-	 osPstFF4RMshtEQklv9Pd9rZsAO1VPYkuzyNL35w=
-Message-ID: <7d9eb9dd-7c37-45f3-aaec-70356e080cc8@arm.com>
-Date: Fri, 4 Dec 2026 09:39:35 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BqKeGCqH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B4211F000CE;
+	Fri,  4 Dec 2026 08:45:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796373907;
+	bh=Reaxf2YwubFSt/DDSNjZr1B0blcnQ01gBKDnAFWYXgk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BqKeGCqHcxT5pmU2Bcwj6sZt0e6SVUFVv/N8LsARWmKIrEa8jsjLlJEY5xFiQXpM2
+	 no/OJGv7Q5PLZq4wW3wd60iTSFfM9w3fSkHCXFQ1xqQ1iANnUsfJiMoLW7n2g/iuGO
+	 +0SYf351rHm0XY36lMc8cNbyFN2ooQXLqgyb5iLnD+XRlvD+B06RaFzBmVEZoFyIFH
+	 hKvHUrhIzftUAQ+QqTgvOHYKcC6Yx1D/a8BSGQUascEQLJzLWM75sam8OQG3oQCtzv
+	 SEjKXG2TCwsLlsGJLEhi51WCiT/3rkEmjeSxVtahYjf4J8QZXMXaJIxC8vZjXt3EWb
+	 86lnXMtxT36FA==
+Message-ID: <sashiko-outbox-249427@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 05/14] ufs: core: Add common Hibern8 TX FSM polling
+ helper
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Larisa Grigore" <larisa.grigore@oss.nxp.com>
+Cc: linux-scsi@vger.kernel.org, imx@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261204-b4-ufs-s32n7-v12-5-4cf32fc871a0@oss.nxp.com>
+References: <20261204-b4-ufs-s32n7-v12-0-4cf32fc871a0@oss.nxp.com>
+ <20261204-b4-ufs-s32n7-v12-5-4cf32fc871a0@oss.nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 08:45:06 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,138 +60,91 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
-To: wens@kernel.org, Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- jernej.skrabec@gmail.com, samuel@sholland.org,
- Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>,
- Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>,
- Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
- Alexander Sverdlin <alex@sverdlin.org>, Jun Yan <jerrysteve1101@gmail.com>,
- Lukas Schmid <lukas.schmid@netcube.li>,
- Cristian Filipescu <filipescu.cristian@gmail.com>,
- Norman Herms <dockseed@proton.me>, Daniel Golle <daniel@makrotopia.org>,
- Alastair D'Silva <alastair@d-silva.org>
-References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
- <20261203-a733-cubie-a7s-dt-v7-5@gmail.com>
- <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ufs: duplicated TX_FSM_STATE read loop in
+  ufshcd_dme_check_tx_hibern8()
+--
 
-On 12/4/26 04:18, Chen-Yu Tsai wrote:
-> On Fri, Dec 4, 2026 at 1:31 AM Enzo Adriano <enzo.adriano.code@gmail.com> wrote:
->>
->> From: Andre Przywara <andre.przywara@arm.com>
->>
->> The Radxa Cubie A7A is a single board computer using the Allwinner A733
->> SoC. It features:
->>    - Allwinner A733 SoC (6*Arm Cortex-A55 + 2*Arm Cortex-A76)
->>    - Imagination BXM-4-64 MC1 GPU and 3 TOPS NPU
->>    - 2-16 GiB LPDDR5 DRAM
->>    - AXP318W PMIC
->>    - eMMC and UFS socket
->>    - single lane PCIe 3.0 via FPC connector
->>    - microSD card slot
->>    - bootable SPI NOR flash
->>    - HDMI 2.0 and MIPI-DSI connector
->>    - MIPI-CSI camera connector
->>    - GBit Ethernet socket, with optional POE support
->>    - unknown Bluetooth and WiFi
->>    - USB-C 2.0 OTG port (also primary power supply)
->>    - USB-A 3.1 host port
->>    - 3* USB-A 2.0 host ports (via hub)
->>    - 40 pin GPIO connector
->>
->> Add initial support for the peripherals we have DT bindings for so far,
->> including UART, PMIC, SD card, some EEPROM and an external RTC chip.
->> The PMIC rails assignment has been determined by the schematic.
->>
->> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
->> [enzo: use BLDO1 for vcc-pk as Jerome found, constrain ELDO1 to
->>   0.87-1.12 V as agreed for LPDDR5 VDD2L, rename the 32 kHz clock node,
->>   drop cap-sdio-irq and always-on from SWOUT2 and the fixed regulators,
->>   use interrupts-extended and a level-low RTC interrupt, sort nodes and
->>   drop unused labels]
->> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
->> ---
-> 
-> [...]
-> 
->> +                       dcdc7 {
->> +                               /* Voltage set by DRAM init routine */
->> +                               regulator-name = "vcc-dram";
->> +                               regulator-min-microvolt = <1050000>;
->> +                               regulator-max-microvolt = <1100000>;
-> 
-> This is vcc-dram on the SoC side and VDD2H on the LPDDR5 DRAM side.
+commit 35f7d43025bd68ab336cf438a36fd36afca394df
+Author: Larisa Grigore <larisa.grigore@oss.nxp.com>
 
-Ah yes, can you put that in the comment, please, while applying?
+ufs: core: Add common Hibern8 TX FSM polling helper
 
-> There's no given range for the SoC side, but for VDD2H it is 1.01 ~ 1.12V,
-> and nominally at 1.05V.
+This commit factors out the Hibern8 TX_FSM_STATE polling logic into a common
+ufshcd_dme_check_tx_hibern8() helper and switches the HiSilicon and Qualcomm
+UFS drivers to use it.
 
-Yeah, good point, I don't think it's critical, but if you are it, please 
-feel free to adjust.
+> diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+> index a6817e4bd1f83..9b893e4ada191 100644
+> --- a/drivers/ufs/core/ufshcd.c
+> +++ b/drivers/ufs/core/ufshcd.c
+> @@ -4494,6 +4494,103 @@ int ufshcd_dme_get_attr(struct ufs_hba *hba, u32 =
+attr_sel,
 
-> At least we should align the max with the other boards at 1.12V? Not sure
-> why the bootloader is pushing it so hard though. If nothing else comes up
-> I can fix it while applying.
-> 
->> +                               regulator-always-on;
->> +                       };
->> +
->> +                       dcdc8 {
->> +                               regulator-name = "vcc-ufs-io";
->> +                               regulator-min-microvolt = <1200000>;
->> +                               regulator-max-microvolt = <1200000>;
->> +                       };
->> +
->> +                       reg_dcdc9: dcdc9 {
->> +                               regulator-name = "eldo-input";
->> +                               /*
->> +                                * The schematic says 1.25V, but the
->> +                                * granularity of DCDC9 is 20mV in this range.
->> +                                */
->> +                               regulator-min-microvolt = <1240000>;
->> +                               regulator-max-microvolt = <1260000>;
->> +                       };
->> +
->> +                       dldo1 {
->> +                               regulator-name = "vcc-efuse";
->> +                               regulator-min-microvolt = <1800000>;
->> +                               regulator-max-microvolt = <1800000>;
->> +                               regulator-always-on;
->> +                       };
->> +
->> +                       dldo6 {
->> +                               regulator-name = "vcc-ufs";
->> +                               regulator-min-microvolt = <2500000>;
->> +                               regulator-max-microvolt = <2500000>;
->> +                       };
->> +
->> +                       eldo1 {
->> +                               regulator-name = "vcc09-lpddr5";
->> +                               regulator-min-microvolt = <870000>;
->> +                               regulator-max-microvolt = <1120000>;
->> +                               regulator-always-on;
-> 
-> And just FTR, this is VDD2L, which is either 0.87-0.97V, nominally 0.9V,
-> for dual power rail operation, or the same as VDD2H for single rail operation.
+[ ... ]
 
-Yes, we figured the same in the discussion about the A7S. I used the 
-name given on the schematic.
-And the range is the union of the VDD2H and VDD2L range, to cater for 
-all cases. If you don't mind, feel free to add a comment to that effect.
+> +static int ufshcd_tx_lanes_in_hibern8(struct ufs_hba *hba,
+> +				      unsigned int num_lanes)
+> +{
+> +	u32 tx_fsm_val =3D 0;
+> +	unsigned int i;
+> +	int err;
+> +
+> +	for (i =3D 0; i < num_lanes; i++) {
+> +		err =3D ufshcd_dme_get(hba,
+> +				     UIC_ARG_MIB_SEL(TX_FSM_STATE,
+> +						     UIC_ARG_MPHY_TX_GEN_SEL_INDEX(i)),
+> +				     &tx_fsm_val);
+> +		if (err) {
+> +			dev_err(hba->dev,
+> +				"%s: unable to get TX_FSM_STATE for lane %u, err %d\n",
+> +				__func__, i, err);
+> +			/* A positive value is a UIC result code, not an errno. */
+> +			return err > 0 ? -EIO : err;
+> +		}
+> +
+> +		if (tx_fsm_val !=3D UFS_TX_STATE_HIBERN8)
+> +			return -EAGAIN;
+> +	}
+> +
+> +	return 0;
+> +}
 
-Cheers,
-Andre
+[ ... ]
 
+> +	ret =3D 0;
+> +	for (i =3D 0; i < num_lanes; i++) {
+> +		err =3D ufshcd_dme_get(hba,
+> +				     UIC_ARG_MIB_SEL(TX_FSM_STATE,
+> +						     UIC_ARG_MPHY_TX_GEN_SEL_INDEX(i)),
+> +				     &state);
+> +		if (err) {
+> +			dev_err(hba->dev,
+> +				"%s: unable to get TX_FSM_STATE for lane %u, err %d\n",
+> +				__func__, i, err);
+> +			/* A positive value is a UIC result code, not an errno. */
+> +			return err > 0 ? -EIO : err;
+> +		}
+> +		if (state !=3D UFS_TX_STATE_HIBERN8) {
+> +			dev_err(hba->dev,
+> +				"%s: TX lane %u stuck in TX_FSM_STATE %u\n",
+> +				__func__, i, state);
+> +			ret =3D -ETIMEDOUT;
+> +		}
+> +	}
+
+[Severity: Low]
+As reported by Bart Van Assche on v1 [1], the per-lane TX_FSM_STATE DME
+read, error logging, and positive UIC result to -EIO translation are
+duplicated between ufshcd_tx_lanes_in_hibern8() and the timeout path of
+ufshcd_dme_check_tx_hibern8().  Could this be shared via a small helper
+or a parameter to ufshcd_tx_lanes_in_hibern8() (for example, to log
+stuck lanes on timeout)?
+
+[1] https://lore.kernel.org/r/4af1df20-f6e4-4559-9cc0-e4db05597090@acm.org
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-b4-ufs-s32=
+n7-v12-0-4cf32fc871a0@oss.nxp.com?part=3D5
