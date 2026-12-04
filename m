@@ -1,56 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394952;
-	b=g8bAr4RwfpvVDN/1emeitlEXrAwDQCi4LzatQOYPtYNNn98fk3NalgpePHJ+xUiTlWQj
-	 YNfJSG5ivVdB6SdiD/1dByLoO3Cf1R3qYdA2BhNclWCqAX4tgCWaGgv33fKjzdnMJ0EpD
-	 l1mw7yzkLLroKl19e73p0O6ELMsMYlgtLnR/7Cvdg64RUyMbuSuDgm8cGWNZ5PJFMTdGd
-	 Dq57QoJPfkDjVS544X2tE+QC++GZf0Y1XxAA1aNJJEyOHs6UcpCUkdwWwfNnNfNB1Y9an
-	 /bzf1A4uc7ijVcLxzLoHL/Y5ZbaEIenZ8QfcrjE8jAtisfzsRMwtPDwML1QU6NXyXBQ==
+	t=1796394985;
+	b=yo3nnfLbrYz/pGQ2Zul3PjV0uHorjCDVZYLzS+esU9xxRCrmenevsSRrwWMLeTS1LFV7
+	 d94yZT36HWuZ7A/NCkJFMen6CdY/tYP822PH+5QM1YUA6JbPecurnVBgHRQ13WWt8DKDm
+	 NuoDSG96RI90Q9V2Rdn+xnA74wKyuQcnaSlIc5NRWdEF8p/jgjYJ3oU9H0DgJmBzkcFVu
+	 YLK3BLP0uG3qdaohwBRTX46qu5OJgqsCk116UMrUa/zpHrYkeeWo1phOPQJoQy25rl1bc
+	 inOYxLJUwK05XsMyVpggCTc1nGFP+lHX3hp7zgr8hH4c68LAj/e7IBjGxwIFx+eodvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394952;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xJNDMKx6H7xf7cy23fpWofumoh572euB8QZcLTRFlUw=;
-	b=Bd8FbTmJPxDV0mtmxXlMkqGVI4O6/eSg/8nfLJRwnsJUYV5crPWERAGiwO2aH1dWBX41
-	 bYmdCj0LU/dT4ApxnhjvxNUxX49DsFtLGcJk6W3dEP93YrI0gO801uI/vOrA50Jj/h9R/
-	 nsHskxTO+LfzhlLjmbDPhxTOw8SSttehQtZUsyyOkd6JED3ZcYHqMmAPbhypAZTA2Vrs0
-	 zKZ+nIoEsk5ZFh/k1a6NDvChuimYIY5IoTvmltyqpzL94cukxYN22CWkgFLNsHHD4E1Hm
-	 WGGT2zjO2Dk+8oOxAZi569Xp15YBXU0qTwBu0TCluC2+3/4vbNv7Sh81lZ1RdzCofoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394985;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=VXTopgTfhIEY9hNJBJ16wTyMxunoHmb4z98ux6/hX2E=;
+	b=PD9K9+ET/Uko/W8TmdcZF9Suj/dIYc5PUE0+rMrv5UZLmJGnAi6K4vIYbF5dQDNnOasv
+	 XpYdHyJ9cC8WlsNgNSxHbwdodBsB3gfaMDFJGUNd+Pdd/dE6LKbskLgXMO3BcE6Gt4QOo
+	 7Vprn2yWoVwwLZdXlKTaYuouSvaCutPFvzxL3scgUjDsDZgl0pm0eqy3H3u9VqsAzvHU0
+	 sDZPovugV3DXIAY3LDvX3rSmoi1rbIgXYbZaoPlr9ZfDpKH0d39Wb0UcK2M4T7R5NS1aB
+	 1YGWFW/T+vPNc0J0lJuKWfUF9lM+ooNrF3mUcM64kBNmGd5lx55vh5YsBHqlcbQE25Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ExgHwx/Z";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=furiosa.ai;
+	spf=none smtp.mailfrom=furiosa.ai;
+	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=lPpeFH+W;
+	arc=none smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C38606A685;
-	Fri,  4 Dec 2026 14:35:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BDB1606A322
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 14:36:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BDB1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=furiosa.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=furiosa.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExgHwx/Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7B4A1F000C2;
-	Fri,  4 Dec 2026 14:35:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394952;
-	bh=xJNDMKx6H7xf7cy23fpWofumoh572euB8QZcLTRFlUw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ExgHwx/ZlylzEym1xJYLUAEvXzsKdJ8y7YoKslyVRrJSShA7hZ5aji+wU367JEAvw
-	 Jhbd6WnrQ2fqMXXX1CJr/iOpe4ly41vj9QWHy9m8jrvXv6/94hbI0CYEgXzmE7hWhs
-	 WbcQrqOp7ufCRavA3JLPispP4iT7d2QFCS24oJK+ZUeUmmddThuPx3nQOYUmSnT4G/
-	 tyqH225SubdWJNR18vZRnfMyTJEaJJHw4xkCdWlf/RKhZvZMhf++Jcsr3NDULm9Vvo
-	 7+5wiKCZQp9crl7oay8kujarj6PjidIedB6+5RHDRLXT8vYmKyN7KcE+bn/yCajlBB
-	 o2j1URdYa7O7w==
-Message-ID: <sashiko-outbox-249987@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] watchdog: starfive: Add jhb100 support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Henry Qin" <henry.qin@starfivetech.com>
-Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204135336.632-4-henry.qin@starfivetech.com>
-References: <20261204135336.632-1-henry.qin@starfivetech.com>
- <20261204135336.632-4-henry.qin@starfivetech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:35:51 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=lPpeFH+W
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-6ddef424972so758044eaf.3
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 06:36:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=furiosa.ai; s=google; t=1796394984; x=1796999784; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VXTopgTfhIEY9hNJBJ16wTyMxunoHmb4z98ux6/hX2E=;
+        b=lPpeFH+WsMWtHM9vzMLCmnDLg+4pAWEv3DJYgEI8c4VWDWowyCQYiL2iQWyvKUOHZB
+         x1W/pCNQ7k1dS1/eTARbaUYMSBry9Av401QDQkXS8NsjrIHL2X6hgDgLaLyDY5VcKtfW
+         /ev2ZWf6kUYexVEo+Dox+wSVoT5p6D9khHAD0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796394984; x=1796999784;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VXTopgTfhIEY9hNJBJ16wTyMxunoHmb4z98ux6/hX2E=;
+        b=b15Ua1ncSDltyKBOH5+9dqNimC1X+URbVTFYLW66KMkqI11akaifoBXDERWeFhARjR
+         qSg/M4iqW8bv7MtGXriGiCfg7dCJPQHRtzmuAjq+9KG+3tpfQopZAgdwN5g2PYm+6JBW
+         mU7d1kS05hzQt3eWehXN7edQMfSM4CssoOwWyyRMqotYf4I9zJg2TljZafEimPABuCDG
+         z2M2nbVnE8qIfUhZMFvm+bG+QBeszuIwYLe0G7d1bMpdYUYs1EJJdKCKY1+vGgbOCa8N
+         sQvMVGRjfk1oeHDogq4DjKGjnsBOxZYRUIGzynCzTyQ19gRRZ4nqoOMUV4oWFUVi6awv
+         5fEA==
+X-Forwarded-Encrypted: i=1; AL+hErEFF/heic301pRnT2GvaogOwcauMwJokFraZ9+qkKcNC1x7fZC27USyWPa/GP/52IWgjJgaof8xGMDk@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xqzv/4pdG3NzmqWciY8fWneKbQmaq63qzEfK80Wr8uDfmmcUl
+	hUbyw75qPyt+8hci2pW/ppf+bGWEYCqhRCJLQgsCwlX75kuWSqgzT4i3vaIAT5sCpFc=
+X-Gm-Gg: AZFdTZdmDGKnfNhxl8EdW5/W7JblaFpFXWK6Pg1QoU8H7zbnAf7HDhA9S+jNUCiHJKr
+	sbi87KK8xeRjzbszqO6EJKQ0YPDN8RUOlz8nY2HZYtgwRXyPdOpL10J6sBtpPUUjKh3Wk6u19Se
+	HwRiad3Rhw1thiGqBjzakeMod6zUy2zANoVBZmp29331btVoCYhdt9hur987hA4js3yTCk1hkq+
+	9yvgcxDj8srBK1D+BikcdoHRcF3ouqyzx883GsB9S2q8p42Paju6UgEp0UCa7/maEp9gdShMKHG
+	rF6TCVVAvEG23ILo88a70fVfLUSyI8rJ3NuAmBRmDMwxy/QuMkyV/+D54XShpqZHkczlq/eSxpt
+	H5WL6KuLow5RhZRBJDntxqk48ufbreosgFGWMSOc6uuChTf29l/0+BY8Ist+UhhacxBvev1RxNY
+	uyFcX0SLNeYw4l+8vRk5lMHbqJ6IZHmkbmJuZ8ldlg3mrL8IxY0gVw6ToqEffiWoLKke4jzDbqf
+	zzjSpBnSjFsuC37ks01YDuHUPBYRDiquLrD5Xo8bVH5tyVz1GRZ555Zynlz4HNOE17v4CzVCx+U
+	ZFukEdlEBu2YnYHpxBhVPXCR0LSSz8qsIllS5Jh63a9Y1sE6aUdKWyeGDI76ikxXhA48wnZLA70
+	WYV73pV9AaTD8
+X-Received: by 2002:a05:6820:5711:10b0:71b:cfa4:c1c0 with SMTP id 006d021491bc7-71bf208a789mr1314021eaf.46.1796394982139;
+        Fri, 04 Dec 2026 06:36:22 -0800 (PST)
+Received: from rock-5b-plus ([61.83.209.48])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef14b2b4sm2708684eaf.13.2026.12.04.06.36.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 06:36:21 -0800 (PST)
+From: Sidong Yang <sidong.yang@furiosa.ai>
+To: Jiaxing Hu <gahing@gahingwoo.com>
+Cc: tomeu@tomeuvizoso.net,
+	heiko@sntech.de,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	p.zabel@pengutronix.de,
+	ogabbay@kernel.org,
+	zhangqing@rock-chips.com,
+	ddrake@baylibre.com,
+	royalnet026@gmail.com,
+	ulf.hansson@oss.qualcomm.com,
+	abel.vesa@oss.qualcomm.com,
+	sebastian.reichel@collabora.com,
+	chaoyi.chen@rock-chips.com,
+	shawn.lin@rock-chips.com,
+	finley.xiao@rock-chips.com,
+	diederik@cknow-tech.com,
+	alchark@flipper.net,
+	leonard@lausen.nl,
+	vlwwwwww@gmail.com,
+	jeff.hugo@oss.qualcomm.com,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	iommu@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v18 0/8] accel/rocket: RK3576 NPU (RKNN) enablement
+Date: Fri,  4 Dec 2026 23:35:36 +0900
+Message-ID: <20261204143550.252679-1-sidong.yang@furiosa.ai>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1795478392.git.gahing@gahingwoo.com>
+References: <cover.1795478392.git.gahing@gahingwoo.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,105 +122,22 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] watchdog: starfive: starfive_wdt_start() discards wdt->reload
-  on JHB100 resume
-- [Low] watchdog: starfive: starfive_wdt_int_clr() writes RESTART before
-  LOAD
---
+On Tue, Nov 24, 2026 at 01:01:35PM +1300, Jiaxing Hu wrote:
+> Sidong, could you test this again on the RK3588? The reset and recovery
+> path after a job timeout matters most, since the deassert order has
+> changed.
 
-commit ee0848390c3f02cfdb4636176c3d8234c91dfb17
-Author: Henry Qin <henry.qin@starfivetech.com>
+I tested the accel/rocket patches again on a ROCK 5B+ (RK3588). Recovery
+from 474 forced job timeouts, 381 of them with 6 concurrent clients,
+MobileNet inference, runtime PM cycling, core unbind/rebind and
+GET_PARAM (returns 1) all pass, with no warnings.
 
-watchdog: starfive: Add jhb100 support
+For patches 4-6:
 
-This commit adds watchdog support for the StarFive JHB100 SoC, introducing
-its register layout, unlock and restart keys, and first-timeout reset mode.
+Tested-by: Sidong Yang <sidong.yang@furiosa.ai> # RK3588, ROCK 5B+
 
-> diff --git a/drivers/watchdog/starfive-wdt.c b/drivers/watchdog/starfive-=
-wdt.c
-> index 24909afacd4ee..045b922c76ab8 100644
-> --- a/drivers/watchdog/starfive-wdt.c
-> +++ b/drivers/watchdog/starfive-wdt.c
-
-[ ... ]
-
-> @@ -144,6 +170,23 @@ static const struct starfive_wdt_variant starfive_wd=
-t_jh7110_variant =3D {
->  	.double_timeout =3D true,
->  };
-> =20
-> +/* Register layout and configuration for the JHB100 */
-> +static const struct starfive_wdt_variant starfive_wdt_jhb100_variant =3D=
- {
-> +	.control =3D STARFIVE_WDT_JHB100_CONTROL,
-> +	.load =3D STARFIVE_WDT_JHB100_LOAD,
-> +	.enable =3D STARFIVE_WDT_JHB100_CONTROL,
-> +	.value =3D STARFIVE_WDT_JHB100_VALUE,
-> +	.unlock =3D STARFIVE_WDT_JHB100_LOCK,
-> +	.unlock_key =3D STARFIVE_WDT_JHB100_UNLOCK_KEY,
-> +	.restart =3D STARFIVE_WDT_JHB100_RESTART,
-> +	.restart_key =3D STARFIVE_WDT_JHB100_RESTART_KEY,
-> +	.rst_mode =3D STARFIVE_WDT_JHB100_RST_MODE,
-> +	.enrst_shift =3D STARFIVE_WDT_JHB100_RST_EN_SHIFT,
-> +	.en_shift =3D STARFIVE_WDT_EN_SHIFT,
-> +	.intclr_check =3D false,
-> +	.double_timeout =3D false,
-> +};
-
-[Severity: Medium]
-Does leaving .reload unset here discard wdt->reload on JHB100 system resume?
-
-On resume, starfive_wdt_resume() calls starfive_wdt_start(wdt, wdt->reload):
-
-drivers/watchdog/starfive-wdt.c:starfive_wdt_start() {
-    ...
-	starfive_wdt_set_reload_count(wdt, count);
-	if (count !=3D wdt->count)
-		starfive_wdt_set_count(wdt, wdt->count);
-	starfive_wdt_enable(wdt);
-    ...
-}
-
-With variant->reload unset, starfive_wdt_set_reload_count() only writes
-wdt->reload to LOAD without latching the counter.  The next call then
-overwrites LOAD with wdt->count before starfive_wdt_enable() reloads the
-counter from LOAD, resetting the watchdog to the full timeout.
-
-[ ... ]
-
-> @@ -255,7 +299,12 @@ static int starfive_wdt_int_clr(struct starfive_wdt =
-*wdt)
->  			return dev_err_probe(wdt->wdd.parent, ret,
->  					     "watchdog is not ready to clear interrupt.\n");
->  	}
-> -	writel(STARFIVE_WDT_INTCLR, wdt->base + wdt->variant->int_clr);
-> +
-> +	/* JHB100 restarts the counter by writing the restart key */
-> +	if (wdt->variant->restart)
-> +		writel(wdt->variant->restart_key, wdt->base + wdt->variant->restart);
-> +	else
-> +		writel(STARFIVE_WDT_INTCLR, wdt->base + wdt->variant->int_clr);
-> =20
->  	return 0;
->  }
-
-[Severity: Low]
-Should writing the JHB100 RESTART key happen in
-starfive_wdt_set_reload_count() instead of starfive_wdt_int_clr()?
-
-In starfive_wdt_keepalive(), starfive_wdt_int_clr() runs before
-starfive_wdt_set_reload_count(), so RESTART is written before LOAD and the
-LOAD update does not take effect for that ping.  In starfive_wdt_start(),
-it also writes RESTART while disabled and before LOAD is programmed.
-
-Skipping the interrupt-clear write when variant->int_clr is unset and
-extending variant->reload in starfive_wdt_set_reload_count() with a reload
-key would keep LOAD written before RESTART and avoid duplicating the reload
-mechanism.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204135336.632-=
-1-henry.qin@starfivetech.com?part=3D3
+Thanks,
+Sidong
