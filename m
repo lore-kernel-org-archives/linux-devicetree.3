@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391290;
-	b=oyIGwoytuD38uKm3W079+hGC1E74cS2T2RxJ2wYiTKwJZvUSc9r9wF6l26SVlqJklX2x
-	 v9Qx72ggmLGwmQEq38EDnZgAHlblHfCr7Fjmc4rIPoyvicMVlYmdnpx45cBB9lCeGjXRS
-	 b5msLZUigi3cpmgl+HTozDyI5eo02APwybLAKLQHk3PeWWs6xcTu/1RW54/zzqN43DOCf
-	 zQ/LJPgSlTdR2RP5iL/23ZzW2rudZPK6XsOk0qsTgEqTnqUO1bAXkrSRHs/5Qx6CX/nYQ
-	 zJ5fJhL44UT3raHpiA/y6V7tdfL0Z8GAh36bDPXuchiPpg5HH3nQb+FE4UubgMoEWJQ==
+	t=1796391296;
+	b=uMLzcKi619rMg8HSFcGsNfBtnWMBwhgbztLTeBDFsbuclJfDpAGDPkgnnmouEBHfXPj6
+	 BKSs4syQfAaLCuHcqhPjFbxLiZbECgqvpj4qE6SuYdxy934NWqn52C3ZtH8Fh/H77nfSV
+	 o98GU+WjPpGCAxmH33X+XviHHCehmfYoo8r1LrB3ys9Kefy6igoyI2hT7Sy82HcTop3of
+	 hC4IvftcWA4dqwaP4QQVL1JOhy1lQab4FMmQOVst9HhWA22+dMPaVe2svnAe3vUyvRYrT
+	 xN4VYDexY8JsBvBbwnhKuRHblNfYWFofAGz4nZX9zMftnzURJjIwWl0KGR/M+cL4xRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391296;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=HvmPv6vJuAGVNtyxqe5kY7CQVEfKBkqFOqsdSpH3me4=;
-	b=lKtHOZld/TR9vr477ex4XYInAYO/Mqf7O5NTxcSypScnTE+gaVryc4Z87fjvRcenFsEv
-	 5jGO7KuswzmfYMwaLi7sfawPmhzUEW8WuMFRpxOfcFfJWKwLos9Sqbmiddhb4ip3rNiWq
-	 IV+epqp+A4Z99TuOwe/RRA+eQHqckLWWLY2lRjxbi6mJRu4g6hEPtxuFMu+Va+8liJ0gz
-	 fSiWeWXpj8o1b5xJtL1XFIiHctjgSefKoHRc05WA9qVey9GMbclQVD9iRZ2GWov09mH3o
-	 QSBjVjClYL2l+cpQExYru0TpOiH+cOxtM70nVlF25I4NF6FBIaykC5aRTKjHuyJzueA==
+	bh=3eywzUbkedQCkPpoMWon2adCecjsAI6euTjQ4EbhUn4=;
+	b=ABUGVLIiVf+McwH+4hOkkpxFw9g0g9tdrRmEiTDB+UYpzG4CmaYEXN1t/eXV3Ut+6V6r
+	 Htdlp/WVBcoB8g6E5fboTkCAn/f479m6c6ofoPh47B02wBYyU6LuZ1iykQXpzv85FTKrs
+	 qi4EVtbUPynI8jbiZpDN+KG/SecapSo0TFHEdFSylBqkPUopePVHsOVrJ+Lqxt3Xzie0B
+	 SxzpBeOzQSPqt9hxfC5xUtXiErBiHaJddVxYWP/Gbtodd0YYoNEmuwe+vo0MvfAV9r2s9
+	 wN1XtPz5Fag8gyWANF6abLX3Fp+I2KOhSYEUMkkT8Y/XM+mci4/jSF/jBLnviN1oFeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V5C/GDFC";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/OpMH1u";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D909B606A686;
-	Fri,  4 Dec 2026 13:34:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE08D606A681;
+	Fri,  4 Dec 2026 13:34:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V5C/GDFC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5B9D1F000C2;
-	Fri,  4 Dec 2026 13:34:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/OpMH1u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2717A1F00A08;
+	Fri,  4 Dec 2026 13:34:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796391290;
-	bh=HvmPv6vJuAGVNtyxqe5kY7CQVEfKBkqFOqsdSpH3me4=;
+	s=k20260515; t=1796391296;
+	bh=3eywzUbkedQCkPpoMWon2adCecjsAI6euTjQ4EbhUn4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V5C/GDFCruioP6Aay9ZkJsOCaUaF4GueDNctJiaPXI2I12UmHidMM9C+rmenrcGsy
-	 1grYhUiZsaJa1XvYgHj+78DbhYwlP8GQIKuiiraG3y2irpXUj+mTRd4Yqe0X101sZu
-	 UP0unJiw7Vcg+1gGPWx0CxdVpw53qYMpylje7gEo2XSpMt++sZFtDteITUGsM2dsXy
-	 /jR3+ahhhQFAc+McNezvNf6+0ITKjm22sF+v2DFBice872PiNyOghj93EVM29Px4JK
-	 7Axu2983/4qfU5Tx7OOJPztOmi8YtGRADOR8+Z8FmDzfUmDVvWeh1OrqxOGKfdpKXI
-	 HBdGafC/bEMsQ==
-Message-ID: <sashiko-outbox-249878@kernel.org>
+	b=K/OpMH1uB90rQdLQQutSzGQIYlRFTd7aq5UCxgrSGsQHYP/nJn3Sahr4ueybxxMI+
+	 aC8DdnxkZbSidK8uksNhF5f7O7nXgt6jYnff7tz2qYtS1saPWbvc6YQKQBQIJsfBip
+	 TiT0m0wzjoQTROpqCWXMGRWXSL1nH7aZqULJeZeWFwLXDNvE4o/yfKoH9Gx0F7n8Wp
+	 ILiU4OueYs7K2FxMFgMmjRiP6k3+kkex96qjupn7sKbukYd+b/kJnWYd9ylIUgBRP7
+	 VFxNOSgeSH393u1hOS2qI0PwtOihZ4E4X6KaqIng9RniUE3wi9D93faaWMRwf/EcsX
+	 MmZaFBIMJM/jw==
+Message-ID: <sashiko-outbox-249879@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 08/24] ASoC: codecs: wsa884x: register the die
- temperature as a thermal zone
+Subject: Re: [PATCH v19 2/2] platform: Add initial synology microp driver
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204113101.1141644-9-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261204113101.1141644-9-srinivas.kandagatla@oss.qualcomm.com>
+To: "Markus Probst" <markus.probst@posteo.de>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261204-synology_microp_initial-v19-2-33fd992bf049@posteo.de>
+References: <20261204-synology_microp_initial-v19-0-33fd992bf049@posteo.de>
+ <20261204-synology_microp_initial-v19-2-33fd992bf049@posteo.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 13:34:49 +0000
+Date: Fri, 04 Dec 2026 13:34:55 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,189 +60,291 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Medium] ASoC: codecs: wsa884x: data race and TOCTOU on hw_init in
-  wsa884x_get_temp()
-- [Medium] ASoC: wsa884x: enabling tripless thermal zone wakes idle
-  codecs on resume
-- [Low] ASoC: codecs: wsa884x: unrelated wsa884x_vi_hw_params() change
-  in commit
-- [Low] ASoC: codecs: wsa884x: 0 degC cache sentinel collision in
-  wsa884x_get_temp()
+- [High] platform: synology_microp: unbounded serdev wait in
+  Command::write()
+- [Medium] platform/synology_microp: Kconfig allows modular LEDS_CLASS
+  breaking Rust build
+- [Medium] platform/synology_microp: Command::write() ignores short
+  writes from write_all()
+- [Medium] platform/synology_microp: blink state and delays mutated
+  before write succeeds
+- [Medium] platform/synology_microp: multi_intensity turns off blinking
+  status LED
+- [Medium] rust: led: aliasing &mut usize in blink_set_callback() from
+  ledtrig-timer
+- [Low] platform/synology_microp: deprecated vendor prefix and
+  non-standard LED name
+- [Low] platform/synology_microp: commit message omits supported eSATA
+  LED
 --
 
-commit 513c87fe3e3a0f98ef09430a4d09e5f54d857839
-Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+commit 5e1e8cacbaf185da4acf3731fa20dd161b67fc7a
+Author: Markus Probst <markus.probst@posteo.de>
 
-ASoC: codecs: wsa884x: register the die temperature as a thermal zone
+platform: Add initial synology microp driver
 
-This commit registers a tripless thermal zone for the WSA884x amplifier
-die temperature so in-kernel speaker protection can look it up by name,
-and updates wsa884x_get_temp() to return -EAGAIN before initialization or
-when the PA is on without a cached reading.
+This commit adds an initial Rust serdev driver for the Synology NAS
+microcontroller, exposing its power, status, alert, USB, and eSATA LEDs
+through the kernel LED class abstractions.
 
-> diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
-> index abf9d88ec7a8a..e5813ed139b34 100644
-> --- a/sound/soc/codecs/wsa884x.c
-> +++ b/sound/soc/codecs/wsa884x.c
-
-[ ... ]
-
-> @@ -1779,21 +1780,19 @@ static int wsa884x_vi_hw_params(struct snd_pcm_su=
-bstream *substream,
->  				struct snd_soc_dai *dai)
->  {
->  	struct wsa884x_priv *wsa884x =3D dev_get_drvdata(dai->dev);
-> -	unsigned int num_ports =3D 0;
-> =20
-> +	if (!wsa884x->port_enable[WSA884X_PORT_VISENSE])
-> +		return 0;
-> +
-> +	wsa884x->vi_port_config =3D wsa884x_pconfig[WSA884X_PORT_VISENSE];
->  	wsa884x->vi_sconfig.frame_rate =3D params_rate(params);
->  	wsa884x->vi_sconfig.ch_count =3D 2;
->  	wsa884x->vi_sconfig.bps =3D 1;
->  	wsa884x->vi_sconfig.type =3D SDW_STREAM_PDM;
->  	wsa884x->vi_sconfig.direction =3D SDW_DATA_DIR_TX;
-> =20
-> -	if (wsa884x->port_enable[WSA884X_PORT_VISENSE]) {
-> -		wsa884x->vi_port_config =3D wsa884x_pconfig[WSA884X_PORT_VISENSE];
-> -		num_ports =3D 1;
-> -	}
-> -
->  	return sdw_stream_add_slave(wsa884x->slave, &wsa884x->vi_sconfig,
-> -				    &wsa884x->vi_port_config, num_ports,
-> +				    &wsa884x->vi_port_config, 1,
->  				    wsa884x->vi_sruntime);
->  }
+> It currently only supports controlling of the power led, status led, alert
+> led and usb led.
 
 [Severity: Low]
-This change to wsa884x_vi_hw_params() is unrelated to thermal zone
-registration and is not mentioned in the commit message.  Should it be
-folded into commit "ASoC: codecs: wsa884x: add VI sense capture DAI" or
-split into its own patch?
+This isn't a bug, but the commit message omits the eSATA LED, which this
+patch also implements for synology,ds710p-microp.
 
 [ ... ]
 
-> @@ -1934,11 +1933,17 @@ static int wsa884x_get_temp(struct wsa884x_priv *=
-wsa884x, long *temp)
-> =20
->  	guard(mutex)(&wsa884x->sp_lock);
-> =20
-> +	/* OTP trims read back as zero until the codec is initialised. */
-> +	if (!wsa884x->hw_init)
-> +		return -EAGAIN;
+> diff --git a/drivers/platform/synology_microp/Kconfig b/drivers/platform/=
+synology_microp/Kconfig
+> new file mode 100644
+> index 0000000000000..8878cfb7bcddb
+> --- /dev/null
+> +++ b/drivers/platform/synology_microp/Kconfig
+> @@ -0,0 +1,13 @@
+> +# SPDX-License-Identifier: GPL-2.0
+> +
+> +config SYNOLOGY_MICROP
+> +	tristate "Synology Microp driver"
+> +	depends on LEDS_CLASS && LEDS_CLASS_MULTICOLOR
 
 [Severity: Medium]
-Can wsa884x->hw_init race with SoundWire status updates here?
+Can this break the build when CONFIG_LEDS_CLASS=3Dm or
+CONFIG_LEDS_CLASS_MULTICOLOR=3Dm with CONFIG_SYNOLOGY_MICROP=3Dm?
 
-wsa884x_get_temp() reads hw_init under wsa884x->sp_lock, while
-wsa884x_init() sets it and wsa884x_update_status() clears it under
-slave->sdw_dev_lock:
+Both LEDS_CLASS and LEDS_CLASS_MULTICOLOR are tristate, but
+rust/kernel/lib.rs gates pub mod led on CONFIG_LEDS_CLASS=3D"y" and
+rust/kernel/led.rs gates mod multicolor on
+CONFIG_LEDS_CLASS_MULTICOLOR=3D"y".  In modular configs such as
+allmodconfig, the driver fails to compile with unresolved kernel::led
+imports.
 
-CPU0 (temp read)                  CPU1 (SoundWire status)
-wsa884x_get_temp()
-  mutex_lock(&wsa884x->sp_lock)
-  if (!wsa884x->hw_init)
-                                  sdw_update_slave_status()
-                                    mutex_lock(&slave->sdw_dev_lock)
-                                    wsa884x_update_status(...)
-                                      wsa884x->hw_init =3D false
-                                      regcache_cache_only(..., true)
-                                    mutex_unlock(&slave->sdw_dev_lock)
-  pm_runtime_resume_and_get()
-    regcache_sync()  <-- runs on unattached slave
-  regmap_read(WSA884X_OTP_REG_*)  <-- d1 =3D=3D d2 =3D=3D 0, returns -EINVAL
+Changing the dependency to LEDS_CLASS=3Dy && LEDS_CLASS_MULTICOLOR=3Dy
+prevents the broken configuration.
 
-Returning -EINVAL from a thermal zone read also feeds into
-thermal_zone_recheck(), which polls the zone with backoff until disabling
-it.  On an attach transition, the plain read also lacks acquire/release
-ordering against wsa884x_init().  Note that taking sp_lock inside
-wsa884x_update_status() would risk an ABBA deadlock with
-pm_runtime_resume_and_get() -> swrm_runtime_resume() ->
-sdw_handle_slave_status() -> sdw_update_slave_status().
+[ ... ]
 
->  	if (wsa884x->pa_on) {
->  		/*
->  		 * Reading temperature is possible only when Power Amplifier is
-> -		 * off. Report last cached data.
-> +		 * off. Report last cached data if we have one, -EAGAIN otherwise.
->  		 */
-> +		if (!wsa884x->temperature)
-> +			return -EAGAIN;
->  		*temp =3D wsa884x->temperature * 1000;
->  		return 0;
->  	}
+> diff --git a/drivers/platform/synology_microp/command.rs b/drivers/platfo=
+rm/synology_microp/command.rs
+> new file mode 100644
+> index 0000000000000..490719490391c
+> --- /dev/null
+> +++ b/drivers/platform/synology_microp/command.rs
+> @@ -0,0 +1,54 @@
+
+[ ... ]
+
+> +impl Command {
+> +    pub(crate) fn write(self, dev: &serdev::Device<Bound>) -> Result {
+> +        dev.write_all(
+> +            match self {
+
+[ ... ]
+
+> +                Self::AlertLed(led::State::On) =3D> &[0x4C, 0x41, 0x31],
+> +                Self::AlertLed(led::State::Blink) =3D> &[0x4C, 0x41, 0x3=
+2],
+> +                Self::AlertLed(led::State::Off) =3D> &[0x4C, 0x41, 0x33],
+> +
+> +                Self::UsbLed(led::State::On) =3D> &[0x40],
+> +                Self::UsbLed(led::State::Blink) =3D> &[0x41],
+> +                Self::UsbLed(led::State::Off) =3D> &[0x42],
+> +
+> +                Self::EsataLed(led::State::On) =3D> &[0x4C, 0x45, 0x31],
+> +                Self::EsataLed(led::State::Blink) =3D> &[0x4C, 0x45, 0x3=
+2],
+> +                Self::EsataLed(led::State::Off) =3D> &[0x4C, 0x45, 0x33],
+> +            },
+> +            0,
+> +        )?;
+
+[Severity: Medium]
+Can Command::write() silently treat a short write of a 3-byte AlertLed
+or EsataLed command as success?
+
+serdev::Device::write_all() wraps serdev_device_write(), which returns
+the positive partial byte count as Ok(written) if a signal interrupts
+the wait after at least one byte is accepted.  Discarding that count
+leaves a truncated prefix on the serial line and releases
+serdev->write_lock, allowing subsequent LED commands to interleave and
+desynchronize the microcontroller parser.
+
+Checking that the returned count equals the slice length (and retrying
+or returning an error otherwise) avoids silent truncation.
+
+> +        dev.wait_until_sent(0);
+
+[Severity: High]
+Can passing timeout 0 to dev.write_all() and dev.wait_until_sent()
+deadlock the global leds_wq workqueue when the parent UART is unbound or
+removed?
+
+Timeout 0 is translated to MAX_SCHEDULE_TIMEOUT in both
+serdev_device_write() and tty_wait_until_sent().  During UART removal,
+serial_core_unregister_port() marks the port UPF_DEAD before
+unregistering the serdev child, and PrivateData::drop() drops
+SynologyMicropDriver before calling serdev_device_close():
+
+UART removal thread                   leds_wq kworker
+-------------------                   ---------------
+serial_core_unregister_port()
+  port->flags |=3D UPF_DEAD
+  serial_core_remove_one_port()
+    ... -> led_classdev_unregister()
+      led_set_brightness(LED_OFF)
+      flush_work(set_brightness_work)
+                                      set_brightness_delayed()
+                                        Command::write()
+                                          uart_write() -> kfifo_in()
+                                          __uart_start() (skips, UPF_DEAD)
+                                          tty_wait_until_sent(tty, 0)
+                                            <-- sleeps forever
+
+Because __uart_start() returns early on UPF_DEAD, the queued byte never
+drains and tty_wait_until_sent() sleeps indefinitely while the removal
+thread waits in flush_work(), wedging leds_wq and holding serial_core's
+port_mutex.  The same unbounded wait applies to dev.write_all(..., 0) if
+the FIFO fills, or if an LED trigger fires while the parent UART is
+suspended.
+
+Passing finite timeouts to both dev.write_all() and
+dev.wait_until_sent() prevents the permanent hang.
+
+> diff --git a/drivers/platform/synology_microp/led.rs b/drivers/platform/s=
+ynology_microp/led.rs
+> new file mode 100644
+> index 0000000000000..170e385548fc3
+> --- /dev/null
+> +++ b/drivers/platform/synology_microp/led.rs
+> @@ -0,0 +1,300 @@
+
+[ ... ]
+
+> +                status <- led::DeviceBuilder::new()
+> +                    .color(led::Color::Multi)
+> +                    .name(c"synology:multicolor:status")
+
+[ ... ]
+
+> +                                .name(c"synology:green:esata")
 
 [Severity: Low]
-Does using zero as the uncached sentinel reject a valid cached reading of
-0 degC?
+Should these LED names drop the synology: vendor prefix and use a
+standard LED_FUNCTION_* name instead of esata?
 
-wsa884x_get_temp() caches values across WSA884X_LOW_TEMP_THRESHOLD (-10)
-to WSA884X_HIGH_TEMP_THRESHOLD (150), so a cached 0 degC reading fails
-with -EAGAIN in hwmon and -ENODATA via thermal_zone_get_temp() while pa_on
-is true.  Because wsa884x->temperature is an unsigned int, cached negative
-temperatures in [-10, -1] also wrap when multiplied by 1000 before
-widening to long on 64-bit hwmon reads.  Making temperature a signed int
-with a separate bool validity flag (or initializing it to an out-of-range
-sentinel such as THERMAL_TEMP_INVALID) avoids both issues.
+Documentation/leds/leds-class.rst deprecates vendor prefixes in LED
+device names and expects the function part to come from
+include/dt-bindings/leds/common.h, which does not define esata.  All
+five LEDs registered in Data::register() currently use the synology:
+prefix.
 
 [ ... ]
 
-> @@ -2196,6 +2233,35 @@ static int wsa884x_probe(struct sdw_slave *pdev,
->  	if (ret)
->  		return ret;
-> =20
-> +	if (IS_REACHABLE(CONFIG_THERMAL)) {
-> +		char tz_name[THERMAL_NAME_LENGTH];
-> +		struct thermal_zone_device *tz;
-> +
-> +		/*
-> +		 * Register after runtime PM is enabled, as the zone is read
-> +		 * right away. dev_name() is too long for a zone name.
-> +		 */
-> +		scnprintf(tz_name, sizeof(tz_name), "wsa-%d-%u",
-> +			  pdev->bus->id, pdev->id.unique_id);
-> +		tz =3D thermal_tripless_zone_device_register(tz_name,
-> +							   wsa884x,
-> +							   &wsa884x_tz_ops,
-> +							   &wsa884x_tzp);
-> +		if (IS_ERR(tz)) {
-> +			dev_warn(dev,
-> +				 "thermal zone '%s' registration failed (%ld); SP T0 kcontrol will r=
-ead 0 for this codec\n",
-> +				 tz_name, PTR_ERR(tz));
-> +		} else {
-> +			ret =3D devm_add_action_or_reset(dev,
-> +						       wsa884x_tz_unregister,
-> +						       tz);
-> +			if (ret)
-> +				return ret;
-> +
-> +			thermal_zone_device_enable(tz);
+> +    fn blink_set<'bound>(
+> +        self: &led::Device<'bound, Self>,
+> +        delay_on: &mut usize,
+> +        delay_off: &mut usize,
+> +    ) -> Result<()> {
 
 [Severity: Medium]
-Does calling thermal_zone_device_enable(tz) wake every idle WSA884x
-amplifier and its parent Qualcomm SoundWire controller on every system
-resume?
+Does implementing LedOps::blink_set() here expose aliasing &mut usize
+undefined behavior in rust/kernel/led/?
 
-Because wsa884x and qcom_swrm only implement runtime PM, an idle amplifier
-stays runtime-suspended across system suspend/resume with hw_init true and
-pa_on false.  On every system resume, dpm_complete() ->
-thermal_pm_complete() -> thermal_zone_device_resume() ->
-__thermal_zone_device_update() invokes wsa884x_tz_get_temp() whenever
-tz->mode is THERMAL_DEVICE_ENABLED, calling pm_runtime_resume_and_get()
-only to discard the reading for a tripless zone.
+This driver adds the first in-tree implementations of
+LedOps::blink_set() (in LedHandler and StatusLedHandler), instantiating
+Adapter::blink_set_callback() in rust/kernel/led/normal.rs and
+rust/kernel/led/multicolor.rs.  Both callbacks form
+unsafe { &mut *delay_on } and unsafe { &mut *delay_off } assuming
+exclusive access, but led_delay_on_store() and led_delay_off_store() in
+drivers/leds/trigger/ledtrig-timer.c pass &led_cdev->blink_delay_off and
+&led_cdev->blink_delay_on to led_blink_set() without locking.
 
-If that resume read returns any error other than -EAGAIN (such as -EINVAL
-or a runtime resume failure), __thermal_zone_device_update() also calls
-thermal_zone_recheck(), repeatedly waking and polling the codec with
-exponential backoff up to 120 seconds before disabling the zone.  Leaving
-the zone in its default THERMAL_DEVICE_DISABLED state avoids resume
-updates while keeping thermal_zone_get_zone_by_name(),
-thermal_zone_get_temp(), and sysfs temp reads working.
+Two concurrent writes to delay_on (or a write racing with a sysfs read)
+create aliasing &mut usize references and data races on those fields
+before self.blink.lock() is acquired.
+
+> +        let mut blink =3D self.blink.lock();
+> +
+> +        (self.command)(if *delay_on =3D=3D 0 && *delay_off !=3D 0 {
+> +            *blink =3D false;
+> +
+> +            State::Off
+> +        } else if *delay_on !=3D 0 && *delay_off =3D=3D 0 {
+> +            *blink =3D false;
+> +
+> +            State::On
+> +        } else {
+> +            *blink =3D true;
+> +            *delay_on =3D BLINK_DELAY.as_millis() as usize;
+> +            *delay_off =3D BLINK_DELAY.as_millis() as usize;
+> +
+> +            State::Blink
+> +        })
+> +        .write(self.dev)
+> +    }
+
+[Severity: Medium]
+Does mutating *blink, *delay_on, and *delay_off before .write(self.dev)
+succeeds corrupt software-blink fallback on write errors?
+
+If Command::write() fails (for example with -ERESTARTSYS),
+led_blink_setup() in drivers/leds/led-core.c falls back to
+led_set_software_blink() using the already-overwritten 167 ms delays
+instead of the requested or default delays.  Because *blink was already
+set to true, each software-blink ON tick then calls brightness_set(1)
+and sends State::Blink instead of State::On.
+
+StatusLedHandler::blink_set() has the same issue, and both
+LedHandler::brightness_set() and StatusLedHandler::brightness_set()
+clear *blink before .write(self.dev) succeeds.  Updating *blink and the
+delay out-parameters only after .write(self.dev)? returns Ok(()) keeps
+driver state in sync with the hardware.
+
+[ ... ]
+
+> +    fn brightness_set<'bound>(
+> +        self: &led::MultiColorDevice<'bound, Self>,
+> +        brightness: u32,
+> +    ) -> Result<()> {
+> +        let mut blink =3D self.blink.lock();
+> +        if brightness =3D=3D 0 {
+> +            *blink =3D false;
+> +        }
+> +
+> +        let amber_brightness =3D self.subleds()[1].brightness();
+
+[ ... ]
+
+> +    fn blink_set<'bound>(
+> +        self: &led::MultiColorDevice<'bound, Self>,
+> +        delay_on: &mut usize,
+> +        delay_off: &mut usize,
+> +    ) -> Result<()> {
+> +        let mut blink =3D self.blink.lock();
+> +
+> +        let amber_intensity =3D self.subleds()[1].intensity();
+> +
+> +        let (color, subled_intensity) =3D if amber_intensity =3D=3D 0 {
+> +            (StatusLedColor::Green, self.subleds()[0].intensity())
+> +        } else {
+> +            (StatusLedColor::Amber, amber_intensity)
+> +        };
+
+[Severity: Medium]
+Does writing multi_intensity turn off the status LED when hardware
+blinking was started from brightness 0?
+
+Data::register() leaves the status LED's initial brightness at 0 with
+Green intensity 1.  When the timer trigger starts hardware blinking,
+StatusLedHandler::blink_set() uses the subled intensities to start
+blinking while led_cdev->brightness stays 0.  If userspace then writes
+multi_intensity to switch the blinking color to amber,
+multi_intensity_store() calls led_set_brightness(led_cdev, 0), which
+runs brightness_set(0), clears *blink, and sends State::Off.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113101.1141=
-644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D8
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-synology_m=
+icrop_initial-v19-0-33fd992bf049@posteo.de?part=3D2
