@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392235;
-	b=dV1PZneherlrtTVcr62CnUkt8jGd7WjcAvnAOHsk7sZbA2TRvwBmNoptHpL1MXsejvo8
-	 z1AiK4+VZb1BSBQN+wX5MIRvPJz1q9aktedOx5tPMHWq794j614dFhhoBvqa6F49YHwYm
-	 g5Y1Teu3rKoF8fK6F03MREzrdRT/VcBdDHVdiDqXHWir383Kw4axNP/eKmyEuFTsEmGJv
-	 NykeRzCvV1uknWSRwS4hOQw3Rwq/xzq81eaFb8xnOa1GfkK1wlOLdPP+v2Zpct7Qcozj5
-	 V9Mpw3+IUOhvXa8zo7ynW6XVU5cFQsnmetj9zA17bGefa8SJAI/L+uPXhR2uWdvN1qw==
+	t=1796392246;
+	b=D0Mkxc8IaGPfmL7kndFnPJmxhqfiz1OQEtO84U3MFwJKUo1KvUouBeGXzHxUOHSerKKU
+	 41hRWlf3HT2+D0yA27atqKfzqnjKlAlVELbEr3B1nkDV6ZLa0UHwefx5AK5oj1S5bayqv
+	 LMpMHo4aLifIE+QCJx/49TO/hlNJlwGfPpqwimd78IsxHlzzVc+DHp7a3H4uX9RjbcPpX
+	 gbl/fgyJnTCIBdm58zQJHd/8mCphjvDaG7ZIN/Nto+zIgflS2GrVwdFoH6ULc/SmUNoDV
+	 Ld0YfOpG1RPiuLzmQ6EKoV4UySJ0Aci49tLYAuznLuQzid9jAsG+g2aLwaQGqGIMm/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392235;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=qQX1CuPML0PZics9D7TodY3BqsSwkNAB2XzLUd9Es/w=;
-	b=S9Yn+ep7Xnx2KRIdUAm9oVFEg5gfv9MUiPjqwobgSME6Cie3a2hihYLFGnNPH4fWwK5u
-	 hq8vcFMmeK2TH2VPa6g2dADj8euuegk17rihNcTnf76vrdoxoLI6PXrkZKJ/8WemAg0PB
-	 VY+4C+FuQq8xdn3B7QmAlzv4AaLLrLr47+5qRwx9Yj0pf97gRQ8bdpQLvlCwHUb81AUH5
-	 Ut2Kxls/YFqBtbccL0fis1IrCvuDrrHO0GrNe+0sTB/a3Fp/6zBmECaeBqSDBwxNijjDt
-	 iKvqkqWKR6+wFPefVpJaPy0jFACX/TMrZq6QfMHGB7I5JRKG7fdLK0UUVdykDxNG28Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392246;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=eetss0JreCRXGqf/SbZZdBUmZGxMb/JUJ7E1CY5tuoo=;
+	b=Z4Apvzux3X24IZWSmKWhQ9I4IHoovzj2ecid8HwDbHHHew5qu4iO1lXgZ7eFlilXXpB9
+	 +a11gaz22zokvs1aJAMoi4aNHpmxqdMAeyLNcq/5vn15UbrDI+mJ6jkZvvreSqg9JIdWf
+	 G6f18QfmcPzs3fXM3x4T1LaKWZW+hVMWu/Q4VPvRV2MpnWBQN/+sLMpbDTui/0yRNdocs
+	 e7zf73Ik7ejOs+68qo4Nw4Y5iL5PykJguXqnE/39x/legfb1MU4vTSWDahahYwK8YEB5W
+	 HfZVYipjw2ilTgA2rejnKPPZMcAlFPuVYFccMNS08K6zqtipeCTLS3OLpfPnT/RDWdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEfuiwUu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Dya/nD65";
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2533606A688;
-	Fri,  4 Dec 2026 13:50:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4872606A684
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 13:50:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4872606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEfuiwUu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AAE61F00939;
-	Fri,  4 Dec 2026 13:50:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796392234;
-	bh=qQX1CuPML0PZics9D7TodY3BqsSwkNAB2XzLUd9Es/w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hEfuiwUu1crwXL1HU12PyQ+LNS4exkErUlfo/EBZ7xI2m8JfXkhXCV7iDQ171ILk6
-	 1CXNlb+H001UOPvj/j0i0xad6B7LO6CZJZA2ydeH0DrxPj5FrfJw0CySJi/3WUBJO8
-	 An4+4kuMXRJ6x8pJX6HXHQFDGLINH63ZuxOW+94d7tFo6sNl/t6Rqsw10jrjPYCKUO
-	 6l3IhOZ0Pqttnd6ZoZpjbPmnF190w9F/nau8BI/G3RHAFiUwEQNvDBj2xkbZBU+hdU
-	 QIWF1xsAI2Xt13/hsYdcvCa/FS9/8jlA0JKXYVZRq9XnJ+EZ26GK6UzkPAcRJ/9/6m
-	 Ul3sUH7XMv3XA==
-Message-ID: <sashiko-outbox-249902@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 15/24] ASoC: qcom: audioreach: send static cfg blobs
- to speaker protection modules
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204113101.1141644-16-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261204113101.1141644-16-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 13:50:34 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dya/nD65
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b600fae14dso458085b3a.2
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 05:50:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796392241; x=1796997041; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eetss0JreCRXGqf/SbZZdBUmZGxMb/JUJ7E1CY5tuoo=;
+        b=Dya/nD65DJGK3NOwWYgaAba4cGuscs3WFCdyjE2knZRt5i3u2kr6GNNxuVyxEqWmXV
+         g4OQKrEZsCCwBuMJHo72ibliyATynWJeiJdP44lWt47VfRd65GJWK76UrOXI9sZzNs3c
+         Q8iIerl/vDGmj/VubmSKoY1O/UDAkXSZW1HmNdaN+EyguvS5q0aMukc0wuXvuVM6rlFj
+         72XTdiTWABqczLl33EBGa9UjaJMONUVPoH7KiaJTBLSEjxzIQq8wint38pp//kAU5tLk
+         vsYux6EnSZdhKLMaV4hgjtUOrRoXVTwjEKQj5xxaKU3Xn6kabfPbQXeGm1NsBWNwGlAg
+         bvfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796392241; x=1796997041;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eetss0JreCRXGqf/SbZZdBUmZGxMb/JUJ7E1CY5tuoo=;
+        b=Nf/thJooXZTt1qT4j7DrpcR2mQ3kzasSXjDIVhfopENOSnHDcCBxlPXNsmbWjWCg1m
+         2O9BImqu7+TqmG+V058pHWRwkNwPl4OSM6hFQJwZRLtw7KvTwwEt5B7WYoJ1G2wDae55
+         RO5yWxzm9gvigaeyPRsnGRhc88sp7WV4+KsJRbS5tPmHTyzRD81Rb/2gErJMwLjXko8+
+         uug4LzIxhitc7JBXjjxr5Ksxd2XatjSueYy/p+Mx/hF96xMvhDxuPb1tuTWXlA4kPF0e
+         fuD3zUaAZaWNL9W/FuWznKhlOUfT9m9e7dXx1ycPo3mzUyWNIT4X4EBBM7PC/ljmr565
+         Kb3A==
+X-Forwarded-Encrypted: i=1; AL+hErGT9x6S++FjHLCGpVj1gpKYesABE/UIIoUcoXYMGxBfaFIHZWWGX1LbW007q69JH07vX1Bif0EanmY6@vger.kernel.org
+X-Gm-Message-State: APuU4Z9RV+0lMRsKqDi2oHwkx7UONd0g0VDCg2U488luiHbU92EymujH
+	JHE7CQC9Oj0pWm1I5kFyAa3JjHX7unJYNk/Onu5dXy9TxK8tBR+uSvWa
+X-Gm-Gg: AZFdTZe66mSDv6J8RP6PCAoFMIof9lwQdqcSq4U4+sKJyeiZKPqgy342kq4PVIsIB3N
+	Ovi3tJGn2JTkUCLb3Tx1k0hTKBK6n2YVnPYiSXDVtCG+i9apdquQ6IlTQ/y6cm3zmHYDs0y5ds6
+	gMs206FX4ItJgEi8Is76J4mjrrayn+1gI4BR1AvIpYXp9GsYH4/QUCHPs+Oniv8doPAcplboNZK
+	2a3jaAN3JGu6fWa3IyzRVw2kpQrUrxCVR0UWYAdRoIpLSMRpChvMyZ8oE3m/4Tpcx4nQBm07RVP
+	TW7UZ+SjBZVLe8LImUK1VBN4zx3kxX25/WwdkoMTJ80q9CaXB4eMqKHibwx0ondsVlNQrdd552A
+	bnadCJQVGohWay9aSyK1icIG0uQg9I2kL1EMDLMBvRvmCiBahc6WC8VeTx5nMaG5HUHeo31y7N0
+	IuI1ATkqM42edBy8ifxHmcanCFFpCQ9xk82YOWhch7M9+hnDRy6iRnXc5+bTBz6RQWgzPDK8PYQ
+	odScH4aF8rqjAF76QyWYdIk9jyND0M0e2P5GJ0D1ZcZfB7HxrGCSOJu9PqH1gJS2/VKIeUdKcOf
+	IyVTJ2KMfYD2mtoj/NGD7oETJ6mRYW1tRXw=
+X-Received: by 2002:a05:6a00:b4c:b0:892:fae5:f979 with SMTP id d2e1a72fcca58-8de2e7c3d4cmr1938663b3a.55.1796392240815;
+        Fri, 04 Dec 2026 05:50:40 -0800 (PST)
+Received: from [127.0.1.1] ([2404:c0:aa07:ccec:f361:9a05:2119:fd16])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de134963easm1588796b3a.48.2026.12.04.05.50.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:50:40 -0800 (PST)
+From: Hikmah Gumelar <hikmahgumelar@gmail.com>
+Date: Fri, 04 Dec 2026 20:49:55 +0700
+Subject: [PATCH v6 3/3] arm64: dts: qcom: msm8953-xiaomi-tissot: enable
+ front camera
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,205 +91,119 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-xiaomi-tissot-lkml-v6-v6-3-385bf76f42d5@gmail.com>
+References: <20261204-xiaomi-tissot-lkml-v6-v6-0-385bf76f42d5@gmail.com>
+In-Reply-To: <20261204-xiaomi-tissot-lkml-v6-v6-0-385bf76f42d5@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>, 
+ Tuan Kiet Huynh <huynhtuankiet33@gmail.com>, linux-arm-msm@vger.kernel.org, 
+ linux-clk@vger.kernel.org, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ Hikmah Gumelar <hikmahgumelar@gmail.com>
+X-Mailer: b4 0.14.2
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] ASoC: qcom: audioreach: sp_cal_watchdog never canceled on
-  module unload
-- [Medium] ASoC: qcom: audioreach: OOB read in
-  audioreach_speaker_protection_send_chunk()
-- [Medium] ASoC: qcom: audioreach: audioreach_sp_cfg_walk() rejects last
-  sub-word param
-- [Medium] ASoC: qcom: audioreach: race in
-  audioreach_sp_finish_calibration()
-- [Medium] ASoC: qcom: audioreach: audioreach_set_media_format() leaks
-  VI cal state
-- [Low] ASoC: qcom: audioreach: raw cast drops __le32 in static cfg blob
-  parser
---
+Enable CAMSS, CCI, CSIPHY2 port, and the Samsung S5K5E8 front image
+sensor on the Xiaomi Mi A1.
 
-commit 8b5c2a066041593c52f189b47c51b9e22ea4e028
-Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+Signed-off-by: Hikmah Gumelar <hikmahgumelar@gmail.com>
+---
+ arch/arm64/boot/dts/qcom/msm8953-xiaomi-tissot.dts | 59 ++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
 
-ASoC: qcom: audioreach: send static cfg blobs to speaker protection modules
+diff --git a/arch/arm64/boot/dts/qcom/msm8953-xiaomi-tissot.dts b/arch/arm64/boot/dts/qcom/msm8953-xiaomi-tissot.dts
+index fccb9c4360cae545b52fbff06bc5ba024a62da75..3fe1a2486bd132bccbaf18d71dbde93a51cfa2be 100644
+--- a/arch/arm64/boot/dts/qcom/msm8953-xiaomi-tissot.dts
++++ b/arch/arm64/boot/dts/qcom/msm8953-xiaomi-tissot.dts
+@@ -76,6 +76,57 @@ vph_pwr: vph-pwr-regulator {
+ 	};
+ };
+ 
++&camss {
++	vdda-supply = <&pm8953_s3>;
++	status = "okay";
++
++	ports {
++		port@2 {
++			reg = <2>;
++
++			csiphy2_ep: endpoint {
++				clock-lanes = <7>;
++				data-lanes = <0 1>;
++				remote-endpoint = <&front_cam_ep>;
++			};
++		};
++	};
++};
++
++&cci {
++	status = "okay";
++};
++
++&cci_i2c1 {
++	camera@2d {
++		compatible = "samsung,s5k5e8";
++		reg = <0x2d>;
++
++		clocks = <&gcc GCC_CAMSS_MCLK1_CLK>;
++		assigned-clocks = <&gcc GCC_CAMSS_MCLK1_CLK>;
++		assigned-clock-rates = <24000000>;
++		pinctrl-0 = <&cam_sensor_front_default &camss_mclk1_default>;
++		pinctrl-names = "default";
++
++		reset-gpios = <&tlmm 129 GPIO_ACTIVE_LOW>;
++
++		vdda-supply = <&pm8953_l22>;
++		vddd-supply = <&pm8953_l23>;
++		vddio-supply = <&pm8953_l6>;
++
++		rotation = <90>;
++		orientation = <0>;
++
++		port {
++			front_cam_ep: endpoint {
++				data-lanes = <1 2>;
++				link-frequencies = /bits/ 64 <420000000>;
++				remote-endpoint = <&csiphy2_ep>;
++			};
++		};
++	};
++};
++
+ &hsusb_phy {
+ 	vdd-supply = <&pm8953_l3>;
+ 	vdda-pll-supply = <&pm8953_l7>;
+@@ -169,6 +220,7 @@ regulators {
+ 		vdd_l4_l5_l6_l7_l16_l19-supply = <&pm8953_s4>;
+ 		vdd_l8_l11_l12_l13_l14_l15-supply = <&vph_pwr>;
+ 		vdd_l9_l10_l17_l18_l22-supply = <&vph_pwr>;
++		vdd_l23-supply = <&pm8953_s3>;
+ 
+ 		pm8953_s1: s1 {
+ 			regulator-min-microvolt = <870000>;
+@@ -302,6 +354,13 @@ gpio_hall_sensor_default: gpio-hall-sensor-state {
+ 		bias-pull-up;
+ 	};
+ 
++	cam_sensor_front_default: cam-sensor-front-default-state {
++		pins = "gpio129";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
+ 	ts_int_default: ts-int-default-state {
+ 		pins = "gpio65";
+ 		function = "gpio";
 
-This commit parses and sends topology static configuration blobs to the
-speaker protection and VI sense modules in chunked APM_CMD_SET_CFG commands
-padded to 8-byte boundaries, falling back to sending non-record blobs whole.
+-- 
+2.47.3
 
-> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
-ioreach.c
-> index 3555c97c2000d..fd803d6ceccd0 100644
-> --- a/sound/soc/qcom/qdsp6/audioreach.c
-> +++ b/sound/soc/qcom/qdsp6/audioreach.c
-
-[ ... ]
-
-> +static int audioreach_sp_cfg_walk(const u32 *word, u32 num_words, u32 ii=
-d,
-> +				  u32 first, u32 *next, u8 *dst, u32 max_bytes)
-> +{
-> +	u32 pos =3D first, bytes =3D 0;
-> +
-> +	while (pos < num_words) {
-> +		u32 param_size, payload_words, avail, rec_bytes;
-> +
-> +		if (word[pos] !=3D iid || num_words - pos < 4)
-> +			return -EINVAL;
-> +
-> +		param_size =3D word[pos + 2];
-> +		avail =3D (num_words - pos - 4) * sizeof(u32);
-> +		if (param_size < sizeof(u32) && avail && word[pos + 4] =3D=3D iid) {
-> +			payload_words =3D 0;
-> +		} else {
-> +			if (param_size > avail)
-> +				return -EINVAL;
-> +			payload_words =3D DIV_ROUND_UP(param_size, sizeof(u32));
-> +		}
-
-[Severity: Medium]
-Can a valid blob end with a sub-word parameter that omits its payload word?
-
-When such a record is last in the blob (num_words - pos =3D=3D 4), avail is=
- 0,
-so the if condition evaluates to false and the else branch returns -EINVAL
-instead of setting payload_words to 0.  Checking (!avail || word[pos + 4] =
-=3D=3D
-iid) handles the final record while still guarding word[pos + 4].
-
-[ ... ]
-
-> +static int audioreach_speaker_protection_send_static_cfg(struct q6apm_gr=
-aph *graph,
-> +							 const struct audioreach_module *module,
-> +							 const char *tag)
-> +{
-> +	u32 size, num_words, pos =3D 0;
-> +	const u32 *word;
-> +	int total, rc =3D 0, chunk =3D 0;
-> +
-> +	if (!module->data || !module->data->size)
-> +		return 0;
-> +
-> +	size =3D le32_to_cpu(module->data->size);
-> +	word =3D (const u32 *)module->data->data;
-> +	num_words =3D size / sizeof(u32);
-
-[Severity: Low]
-Does this cast drop the __le32 annotation on module->data->data?
-
-struct audioreach_module_priv_data declares data[] as __le32, so casting it
-to const u32 * triggers sparse warnings and reads header words (word[0],
-word[pos], word[pos + 2], and word[pos + 4]) in host byte order without
-le32_to_cpu().  On big-endian builds, valid parameter-record blobs either
-fall back to unchunked sends or fail with -EINVAL.  Keeping word as
-const __le32 * and using le32_to_cpu() when inspecting header fields avoids
-both.
-
-> +	/* Not laid out as parameter records, so send it as the topology built =
-it */
-> +	if (size % sizeof(u32) || !num_words || word[0] !=3D module->instance_i=
-d)
-> +		return audioreach_speaker_protection_send_chunk(graph, tag, word, size=
-, 0);
-
-[Severity: Medium]
-Can this read past the end of module->data when size is not a multiple of 4?
-
-audioreach_get_module_priv_data() truncates array_size down to whole __le32
-words when allocating and copying pdata->data[], while leaving the unrounded
-byte count in pdata->size:
-
-sound/soc/qcom/qdsp6/topology.c:audioreach_get_module_priv_data() {
-    ...
-	nwords =3D array_size / sizeof(__le32);
-    ...
-	pdata =3D kzalloc_flex(*pdata, data, nwords);
-	if (!pdata)
-		return ERR_PTR(-ENOMEM);
-
-	memcpy(pdata, ((u8 *)private->data + sz),
-	       struct_size(pdata, data, nwords));
-    ...
-}
-
-Passing the unrounded size to audioreach_speaker_protection_send_chunk()
-causes memcpy() to read 1 to 3 bytes past the end of the slab object,
-triggering a KASAN slab-out-of-bounds report and sending adjacent heap bytes
-to the DSP.
-
-[ ... ]
-
-> @@ -1989,6 +2126,8 @@ int audioreach_set_media_format(struct q6apm_graph =
-*graph,
->  	case MODULE_ID_SPEAKER_PROTECTION_VI:
->  		rc =3D audioreach_speaker_protection_vi(graph, module, cfg,
->  						      READ_ONCE(sp_operation_mode));
-> +		if (!rc)
-> +			rc =3D audioreach_speaker_protection_vi_static_cfg(graph, module);
->  		if (!rc)
->  			rc =3D audioreach_module_enable(graph, module, true);
-
-[Severity: Medium]
-If audioreach_speaker_protection_vi_static_cfg() fails during calibration
-mode, does this leak the armed calibration state?
-
-audioreach_speaker_protection_vi() has already called
-audioreach_arm_vi_calibration() and registered DSP events before returning =
-0.
-Returning on a static cfg error leaves sp_operation_mode stuck in
-PARAM_ID_SP_VI_OP_MODE_CALIBRATION for up to 60 seconds (causing calibration
-retries to fail with -EBUSY and configuring subsequent normal streams into
-calibration mode) and leaves sp_vi_r0.armed set.
-
-Even with the later graph-close abort path in the series,
-audioreach_vi_calibration_abort() returns early when sp_vi_r0.seen_states is
-all zeros, which is always true when prepare fails before the module is
-enabled.  Unwinding calibration state on failure here (or sending the static
-cfg blob before arming calibration) would avoid the leak.
-
-As a minor side effect in normal mode, audioreach_speaker_protection_vi()
-also logs "SP active in Normal mode" before the static cfg blob is validated
-or the module is enabled.
-
-[Severity: High]
-In the surrounding speaker protection calibration state from commit "ASoC:
-qcom: audioreach: send cached R0/T0 to the VI module in normal mode", is
-sp_cal_watchdog ever canceled on module unload?
-
-audioreach_trigger_sp_calibration() schedules the 60-second delayed work
-sp_cal_watchdog without pinning snd-q6apm, while audioreach_sp_shutdown()
-and its call from apm_remove() were dropped (leaving only the declaration in
-audioreach.h).  Unloading snd-q6apm while the watchdog is pending or running
-causes a use-after-free when the timer fires into freed module text and
-data.  Restoring cancel_delayed_work_sync(&sp_cal_watchdog) on removal after
-unregistering controls prevents this.
-
-[Severity: Medium]
-Also in commit "ASoC: qcom: audioreach: send cached R0/T0 to the VI module
-in normal mode", can audioreach_sp_finish_calibration() race with a new
-calibration trigger or an in-flight watchdog callback?
-
-audioreach_sp_finish_calibration() clears sp_operation_mode before calling
-non-synchronous cancel_delayed_work(&sp_cal_watchdog):
-
-CPU0                              CPU1
-audioreach_sp_finish_calibration()
-  WRITE_ONCE(sp_operation_mode,
-             NORMAL)
-                                  audioreach_trigger_sp_calibration()
-                                    cmpxchg(..., NORMAL, CALIBRATION)
-                                    schedule_delayed_work(...)
-  cancel_delayed_work(...)        <-- cancels CPU1's watchdog
-
-This leaves the new run stuck in PARAM_ID_SP_VI_OP_MODE_CALIBRATION
-indefinitely if no playback completes.  Because cancel_delayed_work() does
-not wait for an executing callback, a stale audioreach_sp_cal_watchdog_fn()
-can also run its cmpxchg after a new calibration starts and abort it back to
-Normal mode.  Canceling the work synchronously before clearing
-sp_operation_mode closes both races, provided sp_vi_r0_lock is not held
-across cancel_delayed_work_sync() if the callback ever acquires it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113101.1141=
-644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D15
