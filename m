@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396587;
-	b=ekA7WdmgcCtbO/M/5ahu7hjazDwK7wM+NPnh4fczTYooTaG4AVv78ZHHJPNzkNY7jpMh
-	 RgFGk4dGYog4zXMt3/h6IJL8MnM+Wy84ofyMyRnwsWTYtdUlvWTX9vELC4DpAvs85ueBP
-	 NjtAIJ1D+Egg/AHv7PAYs+H9veQp8ME5dhfbtCvt43n+gFvllGpY0bMSQfENPrgyKYrFG
-	 IPewPWl9ZSB7fC4UFNK2xmeK/nq299xfia2SU2g0SoSlrNC7INZF8Ya2sfBZVnyuqQJqw
-	 KiXZIlyLt/TbaaR/pJbZ87aRzfFePTS6EMdbqX8MuqxPfMXLYCxze7WXTkOwcmEXs7g==
+	t=1796396627;
+	b=J/WO+iuWx57xlbjW/sDOLy0ITICteej2xXA8J9CnGlD7LHq2VYhlmS/6WXDTDSFF1/vO
+	 1okEXOvYLt4X7WKbPtUPrTAZ9icXDntWDBRX+CEzXLUSj36puOcNbSgl+9ej6Q38zRUOc
+	 Hb3KSclkAvw8VOBdu5k6eHt+zGNfB9qy0XBYiwH+A8xeP6Um1sR4w+GkZksEzayTgJeG3
+	 tHDRhW7WBatHfqxnLlN91cgMq0BB6GBmgd6xSijbZRGz0z2dK6HxK2C0uHZyGLSoOXTVD
+	 /R1+8xeoyEeJU7QREi1g+fxI+BINeJCXJ6w3mMGf40+6okD+We6JOm7rVo6OVCKSUCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396627;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=PUbtBKx8dKkVfXz9dkGsBPJZUzv8I6Jdgq+zJaJbRbg=;
-	b=ZnnkeLiPs5KpO7hAwJVJ2gFuacuR1KneFBB3sPTZKOTUWS+0iJN4piw6EUVtOQPmVX0B
-	 O7cVEH5vRv4mnFh3Awa72yNjd0NUkx/O0uJMynu7glbRinwct8wX4ftOCPHeclJ6JJKPn
-	 pQdySh/VQoOtQ3LrcYiOUI+4GsGOn33mC5n/32FQeKGcsybMWdiK4ronZozQpjzDmVDav
-	 VPlp0Yw0q/O3T4k4Y+SErTKDb2XiPJ5PbU2RfEIzUXxyGFVUCDcO00zqTexeGvoAoxWH/
-	 4Bcrw3MhdSbEpZrFnBhoCYmcIQwVTbA3iF/b9BEVTIdklcdJA/NjFpkQ6RjfA3ImlHw==
+	bh=CutPAQypwDBKkzBMZZ3H7ZIZJOe/t4m1vDYLnEm0ACY=;
+	b=B9F/Yfa7tv3T/445KJlO/WCRp10Eal6PcASjrbddD9tm+iGsfg95pRciYctaHGMuBXUC
+	 mPZTAiTT3UyYIkjyDeNZk3uEz6VwVlq/IQPqEbU7sYCR8AfEJfdsYOH29rJam64/5Kd+B
+	 uGSHXQaNxloXvpYs/IbQg+LtK/6ibj8BI6K1wpZgyANCBrADt0cwLCCI0Y2N2cV46GPC4
+	 taiDy9RET0ygi42zW2SQd37L/KWyHrpcHRxh4F+4RtQgvv/as5BKIaDtKDdWOFtjC2t5i
+	 NDAEGcFZB4ltnUA7O5vkm2oIWG9MmDM68mNX1zalDdbtWn3aTrYNxAWn8Go4MR1FjrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coqGR7cX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTyXVKxN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0624E606A322;
-	Fri,  4 Dec 2026 15:03:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB88606A322;
+	Fri,  4 Dec 2026 15:03:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coqGR7cX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48F711F000C2;
-	Fri,  4 Dec 2026 15:03:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTyXVKxN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 493DE1F000C2;
+	Fri,  4 Dec 2026 15:03:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796396586;
-	bh=PUbtBKx8dKkVfXz9dkGsBPJZUzv8I6Jdgq+zJaJbRbg=;
+	s=k20260515; t=1796396626;
+	bh=CutPAQypwDBKkzBMZZ3H7ZIZJOe/t4m1vDYLnEm0ACY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=coqGR7cXK4tY/pPHIbArXCY130dr4y/iEgoVf3ePBwi+yRbJ9WkL57/Vy7YxqJoyK
-	 RJmx/cJFfcT6pJCcwBrDlsOZvQtKUyeJFzGCxk76ICbilIQN9LpNXzrcb9t1WKnC0J
-	 UA0AJpEH4y1OfY2vAKfMfgLrLqesJDL1kcX7HzlYp8upnJZ1LKEGQ7X2iRWxyn86hP
-	 o+CcrZCvbqO+mJ4jdyzcbJBTcmxxAhOooy4ufvDKb8aYMR1OIXq4L7EKQ9XD/Zm3uP
-	 6Mll6garnvvPcA5XF/nn+keFFZ+ocjCLlSivMej8a7F0fphFWQS5vi4dkzdTJzzj9j
-	 ra+47Od45XUfg==
-Message-ID: <sashiko-outbox-250051@kernel.org>
+	b=UTyXVKxNgiIcj83YIpupwCl/2mmZdLU5B+qA0rlkon0x4R8Rb9VB+0FKhBid4TKLP
+	 XA+NnZG7ys4+KYgOt5LU6/pA2Qr9wcowsFaIrYsLvbvNQMD/cTS4qkM1eZ4Bja45KS
+	 5KSD40dYqxuVHvZrMFHesSYfEPdov4jqgi52DUri1Q32aP/1WfyINrph5hX+CWtnzc
+	 5NPEWbh/CYSr9fr+b2jE4+eNnTys2BnWkctNRE6tKPx/1Z/vHBrBulxdgg1ig6fAHG
+	 vO9zei0WnYNnbdYyi/ZbhTg2iSF3NKSL/RXYzb4pfqRtZQJu/G49cIbsb6PqvPOajh
+	 UlKu90rXT4OeQ==
+Message-ID: <sashiko-outbox-250053@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 03/13] pinctrl: berlin: enable module build support
+Subject: Re: [PATCH v5 2/4] dt-bindings: leds: ti,lp5860: Document I2C
+ interface
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jisheng Zhang" <jszhang@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204140732.31223-4-jszhang@kernel.org>
-References: <20261204140732.31223-1-jszhang@kernel.org>
- <20261204140732.31223-4-jszhang@kernel.org>
+To: "Peter LaDow" <pladow@gmail.com>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204-add-i2c-support-for-lp5860-v5-2-4cba58fe3c5b@gmail.com>
+References: <20261204-add-i2c-support-for-lp5860-v5-0-4cba58fe3c5b@gmail.com>
+ <20261204-add-i2c-support-for-lp5860-v5-2-4cba58fe3c5b@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:03:05 +0000
+Date: Fri, 04 Dec 2026 15:03:45 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,116 +61,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] pinctrl: berlin: PINCTRL_BERLIN remains bool and built via
-  obj-y
-- [Low] pinctrl: berlin: unrelated pinconf changes mixed into module
-  build commit
-- [Low] pinctrl: berlin: pinctrl patches not split out as requested by
-  maintainer
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: leds: ti,lp5860: undocumented SPI example update
 --
 
-commit 3e5d5d3d1e00faf42d4508d236eb2eb377780414
-Author: Jisheng Zhang <jszhang@kernel.org>
+commit 07e1e2060c281c00a9bc455d1a5564c470539da9
+Author: Peter LaDow <pladow@gmail.com>
 
-pinctrl: berlin: enable module build support
+dt-bindings: leds: ti,lp5860: Document I2C interface
 
-This commit converts berlin_pinctrl_build_state() allocations to devm_*
-helpers, exports berlin_pinctrl_probe() and berlin_pinctrl_probe_regmap(),
-and adds module metadata to drivers/pinctrl/berlin/berlin.c.
+This commit documents the I2C 7-bit base address convention for the TI
+LP5860 binding and adds an I2C example node.
 
-> diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/ber=
-lin.c
-> index 8a612ce2d1d36..9337de1973af9 100644
-> --- a/drivers/pinctrl/berlin/berlin.c
-> +++ b/drivers/pinctrl/berlin/berlin.c
+> diff --git a/Documentation/devicetree/bindings/leds/leds-lp5860.yaml b/Do=
+cumentation/devicetree/bindings/leds/leds-lp5860.yaml
+> index 710fec3738edb..8a204c4717af5 100644
+> --- a/Documentation/devicetree/bindings/leds/leds-lp5860.yaml
+> +++ b/Documentation/devicetree/bindings/leds/leds-lp5860.yaml
 
 [ ... ]
 
-> @@ -326,6 +322,7 @@ int berlin_pinctrl_probe_regmap(struct platform_devic=
-e *pdev,
-> =20
->  	return 0;
->  }
-> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe_regmap);
+> @@ -89,6 +94,46 @@ examples:
+>          led-controller@0 {
+>              compatible =3D "ti,lp5860";
+>              reg =3D <0x0>;
+> +            spi-max-frequency =3D <12000000>;
 
 [Severity: Low]
-As reported by Linus Walleij on v2 [1], should the pinctrl patches be split
-out and sent separately for the pinctrl tree?
-
-The core Berlin pinctrl patches have no build-time dependencies on the rest
-of the series, and commit "pinctrl: berlin: add Synaptics SL2610 pin
-controller support" only references MFD_SL2610_SYSCON in Kconfig.
-
->  int berlin_pinctrl_probe(struct platform_device *pdev,
->  			 const struct berlin_pinctrl_desc *desc)
-> @@ -340,3 +337,7 @@ int berlin_pinctrl_probe(struct platform_device *pdev,
-> =20
->  	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
->  }
-> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe);
-> +
-> +MODULE_LICENSE("GPL");
-> +MODULE_DESCRIPTION("pinctrl library for Synaptics SoCs");
-
-[Severity: Medium]
-Can berlin.c actually be built as a loadable module with these changes?
-
-PINCTRL_BERLIN in drivers/pinctrl/berlin/Kconfig is still bool, so selecting
-it from a modular SoC driver such as PINCTRL_SL2610 forces berlin.o into
-vmlinux instead of building berlin.ko.
-
-In addition, drivers/pinctrl/berlin/Makefile still uses obj-y +=3D berlin.o
-instead of obj-$(CONFIG_PINCTRL_BERLIN) +=3D berlin.o.  When PINCTRL_BERLIN=
- is
-tristate, drivers/pinctrl/Makefile descends via obj-m and drops obj-y, so
-berlin.ko is never built and modular SoC drivers fail to link.
-
-> diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/ber=
-lin.h
-> index 7e7096842eda0..8ff70d682593a 100644
-> --- a/drivers/pinctrl/berlin/berlin.h
-> +++ b/drivers/pinctrl/berlin/berlin.h
-> @@ -20,6 +20,8 @@ struct berlin_desc_group {
->  	u16				offset;
->  	u8				bit_width;
->  	u8				lsb;
-> +	u16				conf_offset;
-> +	u8				conf_bits;
->  	struct berlin_desc_function	*functions;
->  };
-> =20
-> @@ -28,6 +30,19 @@ struct berlin_pinctrl_desc {
->  	unsigned			ngroups;
->  };
-> =20
-> +#define BERLIN_PINCTRLCONF_GROUP(_name, _offset, _width, _lsb,		\
-> +		_conf_offset, _conf_bits, ...)				\
-> +	{								\
-> +		.name =3D _name,						\
-> +		.offset =3D _offset,					\
-> +		.bit_width =3D _width,					\
-> +		.lsb =3D _lsb,						\
-> +		.conf_offset =3D _conf_offset,				\
-> +		.conf_bits =3D _conf_bits,				\
-> +		.functions =3D (struct berlin_desc_function[]){		\
-> +			__VA_ARGS__, { } },				\
-> +	}
-> +
->  #define BERLIN_PINCTRL_GROUP(_name, _offset, _width, _lsb, ...)		\
->  	{								\
->  		.name =3D _name,						\
-
-[Severity: Low]
-Do these pinconf additions belong in commit "pinctrl: berlin: add optional
-pinconf support" instead?  conf_offset, conf_bits, and
-BERLIN_PINCTRLCONF_GROUP are unrelated to module build support and are not
-mentioned in the commit message.
-
-[1] https://lore.kernel.org/r/CAD++jL=3DTE0pF60vR-Y=3D=3Dz2LDfs4n2rvfZ5FMOu=
-EoFsD2PwMXhw@mail.gmail.com
+This adds spi-max-frequency to the existing SPI example node, which is
+not mentioned in the commit message describing only I2C documentation
+changes.  Should this addition be noted in the commit message or dropped
+from this patch?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
-3-1-jszhang@kernel.org?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-add-i2c-su=
+pport-for-lp5860-v5-0-4cba58fe3c5b@gmail.com?part=3D2
