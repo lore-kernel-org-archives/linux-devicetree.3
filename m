@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394547;
-	b=GVN2JZ0A7FTAyX/rmUzQDD/nzGg7BIAc5bWql2dDCMSak3ozhdh6JQo49mCHskTyVA4Q
-	 HmANB/HnU7bGSaSNrGpproHW4f7qzViLvh2vFCHYYYHrjAST7U8LFvSHo4OLOP0ag3qIS
-	 fF76l/GUPir6MQrv+mVKcyqs6kqm2d2QFXdRXiimEvDkSQSMpifTg9gSa+i7U/om8lumz
-	 2ZZU0qSUovXqzKtxQBeD/4P6QIUeNqEv8qJUvMm7eU7EddY5uQVzbE15U1SCEoxkEGwYO
-	 +xkWPYJD0P2OFuefwePFUM5620qGUJ62rvp+Os1VqZJu7sGjider2bWssxjOaj37PnA==
+	t=1796394549;
+	b=qKpHK3DoUcwJmDyRMfVZ0esL9Qg5q9o/QgCV6nXDPHR2wVNhrugmiKYVhkp/OsGxPWD3
+	 OleuP/ge3xq4ipMtwKuX4ILlQxxDwP5nRTr8Tcqy5Cpfax4hEmVpkEWaKLrVWstPbiwTQ
+	 x0t3sxYe7XDm89mq+dW84dNUPpNlaY9tcUag3J86IeudVzwe5h664Oqbr6znzdEDH2aB+
+	 Emr55pNAQeRK8Z7HizGe9J7o35uoGQU6pnNprdjO+uoCusmLguoHAQox7pH7gCk9/6Alh
+	 7cmZDsvtWObE/CNgjmhlLIf0+VFNV2yFvc6LOEcU/4Jl13qOB8ms8lFr1X55cEzvJgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394549;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=n3uVzP8dQyNkzHk2u0PewweHFtTDJWu36twC1wg6sd0=;
-	b=N/+JvVfh+mEIe9mcZXz6ywetdlv+tlg6LwSl4W2s7zVMDnYgzaiJ37+cykLz+iZKQ/xo
-	 tV5j9aEZ3QkSgXZ6Q6bVBG1qG4yK5lt3tbddruNIoIrMAo36HjBeuvlFOChwDi9C/5M7j
-	 3SXePv/Q3aKk8uIu6QyyOcz/cdu+v0Q+sW9ES7ZI3B3c32SfSE08xJNA+KAJZqTNie0QD
-	 YyExi5yLrRRqWb9iKvykXc3PZnoZa82T6gW/LAEr+rTvvU507pXr7p8KpbAK+tZJVOacC
-	 8Oi2IBb15WaemtuXIbmRzJClWygvqa/DLU5xnd+kS2Ms/N0/FWnU0mcL6uMYVk42OEw==
+	bh=GI+e67Xn0d/7BZll3GbKELcAH4dvylCRPYb3xtdY6Wg=;
+	b=KdvHpZPVMdDMZmIbB9oKNP3NPFpkkYhzeVIMpph/o6WZa7G6VL1mCnBf104KLW03WahF
+	 aNdVzr7K+H+o9TeiEjEqf+s/GNJzULyliLHMNh/YA72baFx4855YresCIjhI+fVMVyT4r
+	 fwvo7rlaiZkIa4Wz7PFu/NrJPahesRaOPEYZsHBzKkJBNgnIeXTH+zbetJHXbuBj8iZAA
+	 oCJqXdi0W3dRqqF+/runTkQmHdtfrdXYX6lq2zMe24A/c3vZDfozSxdIz4UGI8+n8sWuz
+	 b82quvOoZORCW0P9vAVtyoSsMSsgrUj8Af2t2lAQDGtAjYnMBnQZ6CHui47HMgx+rEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmvxosQ4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npO7zTuf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6AFF606A32C
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 14:29:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F366606A337
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 14:29:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmvxosQ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AE191F000C2;
-	Fri,  4 Dec 2026 14:29:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npO7zTuf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD7561F000CE;
+	Fri,  4 Dec 2026 14:29:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394547;
-	bh=n3uVzP8dQyNkzHk2u0PewweHFtTDJWu36twC1wg6sd0=;
+	s=k20260515; t=1796394549;
+	bh=GI+e67Xn0d/7BZll3GbKELcAH4dvylCRPYb3xtdY6Wg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=EmvxosQ4eOGfty/6fMaRHw3iW6kPyOkJ+pwOextv5AdYul1yizA3O+4PMXE2nsonR
-	 LNohqQlwML6TgH4bl8bH8koLP8Mso9iC8QOa0VcVCjFF0EsVfCBwYN53rUu12iHwx1
-	 QYe1glD7IkM2Bq+zhAnR0GPEQJx93tPO0FiAAngklhmXMa1rWHGOPa1rekHxCxabGO
-	 Z/ZUkAFhB+oj2t0CVDj9TfXTDXL4yozBnC+m732BlaPCSA5BXcgEnJgHObjpVTQUmv
-	 3CjDP/4kYQ1xoGk24/7gQdDVdU+oE6sdgxDlpi0258Q7YeYpdQWSNGNvIxZVmj1vAK
-	 QANqw7iBquR7w==
+	b=npO7zTuf34dqYDXrBjPZypHeIyx7u+PVMVfTYJm0ZB8Tsr8ZTCxMvpgaZG9rsY3Xe
+	 R9Q3+0j13C1mEqD1OhFYmTvyAHUV2vJ9mrdsTIz2/czK2QihHC5NDScxZZo0+y4rZu
+	 mPR1r/eN0AKM8AlQVswkgu+6nn2pkjeD0d5q3EUWKjO1uDYKXjlSluwkVVTQLYh15l
+	 W++VBUE6ykfaITevJiYXt0QqTYrjefo4Ax8kNLNbPt+KEZWadHb0WFUF91dEmkT3B5
+	 2LbYbBYBR+JdK2jD+u0dIZfBIDmieQpgsXtw1O57T/KHVYJwjuHdENej0jAyj7i2wt
+	 g1aYcL3qwQHug==
 From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 04 Dec 2026 15:28:54 +0100
-Subject: [PATCH v2 10/20] ARM: dts: ux500: Fix SD regulator node validation
+Date: Fri, 04 Dec 2026 15:28:55 +0100
+Subject: [PATCH v2 11/20] ARM: dts: ux500: Correct GPIO key descriptions
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-ux500-dts-after-powerdomains-v2-10-989e676de581@kernel.org>
+Message-Id: <20261204-ux500-dts-after-powerdomains-v2-11-989e676de581@kernel.org>
 References: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
 In-Reply-To: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
 To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -63,257 +63,229 @@ To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
 Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
 
-Rename the SD regulator nodes so the GPIO consumer property pattern
-does not mistake them for GPIO specifiers. Drop regulator-type from
-fixed supplies now that their nodes are validated, and move the
-Snowball regulator out of the simple bus because it has no address.
+Use names without unit addresses for GPIO keys and drop unused
+address cells and vdd-supply.
 
-Fixes: 5282da459a97 ("ARM: dts: ux500: Push VMMCI down to each tree")
+Apply the pre-v60 HREF proximity GPIO override after the UIB includes
+so the switch uses TC35892 GPIO 7. Keep the Hall sensor pin state in
+gpio-keys and leave GPIO217 to the TC35892 interrupt.
+
+Fixes: 1a780d45b10e ("ARM: ux500: move GPIO key configuration to device tree")
 Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
- arch/arm/boot/dts/st/ste-href520-tvk.dts           |  2 +-
- arch/arm/boot/dts/st/ste-hrefprev60-stuib.dts      |  2 +-
- arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts        |  2 +-
- arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dts     |  2 +-
- arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dts       |  2 +-
- arch/arm/boot/dts/st/ste-snowball.dts              | 42 +++++++++++-----------
- .../boot/dts/st/ste-ux500-samsung-codina-tmo.dts   |  3 +-
- arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts  |  3 +-
- arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts  |  3 +-
- arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts    |  3 +-
- arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts  |  3 +-
- 11 files changed, 31 insertions(+), 36 deletions(-)
+ arch/arm/boot/dts/st/ste-href-stuib.dtsi          |  7 ++-----
+ arch/arm/boot/dts/st/ste-href-tvk1281618-r2.dtsi  |  7 ++-----
+ arch/arm/boot/dts/st/ste-href-tvk1281618-r3.dtsi  |  5 +----
+ arch/arm/boot/dts/st/ste-hrefprev60-stuib.dts     |  8 ++++++++
+ arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts       |  8 ++++++++
+ arch/arm/boot/dts/st/ste-hrefprev60.dtsi          |  6 ------
+ arch/arm/boot/dts/st/ste-snowball.dts             | 12 +++++-------
+ arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts |  6 +++---
+ 8 files changed, 29 insertions(+), 30 deletions(-)
 
-diff --git a/arch/arm/boot/dts/st/ste-href520-tvk.dts b/arch/arm/boot/dts/st/ste-href520-tvk.dts
-index 5677df43c3ac..9033832fd572 100644
---- a/arch/arm/boot/dts/st/ste-href520-tvk.dts
-+++ b/arch/arm/boot/dts/st/ste-href520-tvk.dts
-@@ -15,7 +15,7 @@ / {
+diff --git a/arch/arm/boot/dts/st/ste-href-stuib.dtsi b/arch/arm/boot/dts/st/ste-href-stuib.dtsi
+index 09c8be0ad7ea..1f0f4ed74fd2 100644
+--- a/arch/arm/boot/dts/st/ste-href-stuib.dtsi
++++ b/arch/arm/boot/dts/st/ste-href-stuib.dtsi
+@@ -8,19 +8,16 @@
+ / {
+ 	gpio_keys {
+ 		compatible = "gpio-keys";
+-		#address-cells = <1>;
+-		#size-cells = <0>;
+-		vdd-supply = <&ab8500_ldo_aux1_reg>;
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&prox_stuib_mode>, <&hall_stuib_mode>;
  
+-		button@139 {
++		button-139 {
+ 			/* Proximity sensor */
+ 			gpios = <&gpio6 25 GPIO_ACTIVE_HIGH>;
+ 			linux,code = <11>; /* SW_FRONT_PROXIMITY */
+ 			label = "SFH7741 Proximity Sensor";
+ 		};
+-		button@145 {
++		button-145 {
+ 			/* Hall sensor */
+ 			gpios = <&gpio4 17 GPIO_ACTIVE_HIGH>;
+ 			linux,code = <0>; /* SW_LID */
+diff --git a/arch/arm/boot/dts/st/ste-href-tvk1281618-r2.dtsi b/arch/arm/boot/dts/st/ste-href-tvk1281618-r2.dtsi
+index fb9d796c77cc..4a2bfa4c702b 100644
+--- a/arch/arm/boot/dts/st/ste-href-tvk1281618-r2.dtsi
++++ b/arch/arm/boot/dts/st/ste-href-tvk1281618-r2.dtsi
+@@ -9,19 +9,16 @@
+ / {
+ 	gpio_keys {
+ 		compatible = "gpio-keys";
+-		#address-cells = <1>;
+-		#size-cells = <0>;
+-		vdd-supply = <&ab8500_ldo_aux1_reg>;
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&prox_tvk_mode>, <&hall_tvk_mode>;
  
- 	/* ST6G3244ME level translator for 1.8/2.9 V */
--	vmmci: regulator-gpio {
-+	vmmci: regulator-sd {
- 		compatible = "regulator-gpio";
+-		button@139 {
++		button-139 {
+ 			/* Proximity sensor */
+ 			gpios = <&gpio6 25 GPIO_ACTIVE_HIGH>;
+ 			linux,code = <11>; /* SW_FRONT_PROXIMITY */
+ 			label = "SFH7741 Proximity Sensor";
+ 		};
+-		button@145 {
++		button-145 {
+ 			/* Hall sensor */
+ 			gpios = <&gpio4 17 GPIO_ACTIVE_HIGH>;
+ 			linux,code = <0>; /* SW_LID */
+diff --git a/arch/arm/boot/dts/st/ste-href-tvk1281618-r3.dtsi b/arch/arm/boot/dts/st/ste-href-tvk1281618-r3.dtsi
+index 1764ddcdf08b..adb8d0be6f73 100644
+--- a/arch/arm/boot/dts/st/ste-href-tvk1281618-r3.dtsi
++++ b/arch/arm/boot/dts/st/ste-href-tvk1281618-r3.dtsi
+@@ -10,13 +10,10 @@
+ / {
+ 	gpio_keys {
+ 		compatible = "gpio-keys";
+-		#address-cells = <1>;
+-		#size-cells = <0>;
+-		vdd-supply = <&ab8500_ldo_aux1_reg>;
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&hall_tvk_mode>;
  
- 		regulator-min-microvolt = <1800000>;
+-		button@145 {
++		button-145 {
+ 			/* Hall sensor */
+ 			gpios = <&gpio4 17 GPIO_ACTIVE_HIGH>;
+ 			linux,code = <0>; /* SW_LID */
 diff --git a/arch/arm/boot/dts/st/ste-hrefprev60-stuib.dts b/arch/arm/boot/dts/st/ste-hrefprev60-stuib.dts
-index b142bb2d38d8..5dbf6395daa3 100644
+index 5dbf6395daa3..f6f145922169 100644
 --- a/arch/arm/boot/dts/st/ste-hrefprev60-stuib.dts
 +++ b/arch/arm/boot/dts/st/ste-hrefprev60-stuib.dts
-@@ -14,7 +14,7 @@ / {
+@@ -13,6 +13,14 @@ / {
+ 	model = "ST-Ericsson HREF (pre-v60) and ST UIB";
  	compatible = "st-ericsson,mop500", "st-ericsson,u8500";
  
- 	/* ST6G3244ME level translator for 1.8/2.9 V */
--	vmmci: regulator-gpio {
-+	vmmci: regulator-sd {
- 		compatible = "regulator-gpio";
- 
- 		regulator-min-microvolt = <1800000>;
-diff --git a/arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts b/arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts
-index 5da1ff41b00e..a43d4153ef4c 100644
---- a/arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts
-+++ b/arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts
-@@ -14,7 +14,7 @@ / {
- 	compatible = "st-ericsson,mop500", "st-ericsson,u8500";
- 
- 	/* ST6G3244ME level translator for 1.8/2.9 V */
--	vmmci: regulator-gpio {
-+	vmmci: regulator-sd {
- 		compatible = "regulator-gpio";
- 
- 		regulator-min-microvolt = <1800000>;
-diff --git a/arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dts b/arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dts
-index c4abe24a7cd0..b0bc4df649f0 100644
---- a/arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dts
-+++ b/arch/arm/boot/dts/st/ste-hrefv60plus-stuib.dts
-@@ -16,7 +16,7 @@ / {
- 	compatible = "st-ericsson,hrefv60+", "st-ericsson,u8500";
- 
- 	/* ST6G3244ME level translator for 1.8/2.9 V */
--	vmmci: regulator-gpio {
-+	vmmci: regulator-sd {
- 		compatible = "regulator-gpio";
- 
- 		regulator-min-microvolt = <1800000>;
-diff --git a/arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dts b/arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dts
-index f55e8de2b516..363e2ef14f78 100644
---- a/arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dts
-+++ b/arch/arm/boot/dts/st/ste-hrefv60plus-tvk.dts
-@@ -16,7 +16,7 @@ / {
- 	compatible = "st-ericsson,hrefv60+", "st-ericsson,u8500";
- 
- 	/* ST6G3244ME level translator for 1.8/2.9 V */
--	vmmci: regulator-gpio {
-+	vmmci: regulator-sd {
- 		compatible = "regulator-gpio";
- 
- 		regulator-min-microvolt = <1800000>;
-diff --git a/arch/arm/boot/dts/st/ste-snowball.dts b/arch/arm/boot/dts/st/ste-snowball.dts
-index 2e2f787871ed..5b27393a7ac6 100644
---- a/arch/arm/boot/dts/st/ste-snowball.dts
-+++ b/arch/arm/boot/dts/st/ste-snowball.dts
-@@ -113,6 +113,27 @@ used-led {
- 		};
- 	};
- 
-+	/* ST6G3244ME level translator for 1.8/2.9 V */
-+	vmmci: regulator-sd {
-+		compatible = "regulator-gpio";
++	gpio_keys {
++		pinctrl-0 = <&hall_stuib_mode>;
 +
-+		/* GPIO228 SD_SEL */
-+		gpios = <&gpio7 4 GPIO_ACTIVE_HIGH>;
-+		/* GPIO217 MMC_EN */
-+		enable-gpios = <&gpio6 25 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <2900000>;
-+		regulator-name = "mmci-reg";
-+		regulator-type = "voltage";
-+
-+		startup-delay-us = <100>;
-+
-+		states = <1800000 0x1
-+			  2900000 0x0>;
++		button-139 {
++			gpios = <&tc3589x_gpio 7 GPIO_ACTIVE_HIGH>;
++		};
 +	};
 +
+ 	/* ST6G3244ME level translator for 1.8/2.9 V */
+ 	vmmci: regulator-sd {
+ 		compatible = "regulator-gpio";
+diff --git a/arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts b/arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts
+index a43d4153ef4c..d9f6a33d5421 100644
+--- a/arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts
++++ b/arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts
+@@ -13,6 +13,14 @@ / {
+ 	model = "ST-Ericsson HREF (pre-v60) and TVK1281618 R2 UIB";
+ 	compatible = "st-ericsson,mop500", "st-ericsson,u8500";
+ 
++	gpio_keys {
++		pinctrl-0 = <&hall_tvk_mode>;
++
++		button-139 {
++			gpios = <&tc3589x_gpio 7 GPIO_ACTIVE_HIGH>;
++		};
++	};
++
+ 	/* ST6G3244ME level translator for 1.8/2.9 V */
+ 	vmmci: regulator-sd {
+ 		compatible = "regulator-gpio";
+diff --git a/arch/arm/boot/dts/st/ste-hrefprev60.dtsi b/arch/arm/boot/dts/st/ste-hrefprev60.dtsi
+index c87fd27b4434..ab3b2242ac1b 100644
+--- a/arch/arm/boot/dts/st/ste-hrefprev60.dtsi
++++ b/arch/arm/boot/dts/st/ste-hrefprev60.dtsi
+@@ -9,12 +9,6 @@
+ #include "ste-href.dtsi"
+ 
+ / {
+-	gpio_keys {
+-		button@1 {
+-			gpios = <&tc3589x_gpio 7 GPIO_ACTIVE_HIGH>;
+-		};
+-	};
+-
  	soc {
- 		/* Name the GPIO muxed rails on the Snowball board */
- 		gpio@8012e000 {
-@@ -222,27 +243,6 @@ ethernet@0 {
- 			};
+ 		/* Enable UART1 on this board */
+ 		serial@80121000 {
+diff --git a/arch/arm/boot/dts/st/ste-snowball.dts b/arch/arm/boot/dts/st/ste-snowball.dts
+index 5b27393a7ac6..29e680264e5b 100644
+--- a/arch/arm/boot/dts/st/ste-snowball.dts
++++ b/arch/arm/boot/dts/st/ste-snowball.dts
+@@ -61,38 +61,36 @@ en_3v3_reg: en_3v3 {
+ 
+ 	gpio_keys {
+ 		compatible = "gpio-keys";
+-		#address-cells = <1>;
+-		#size-cells = <0>;
+ 
+-		button@1 {
++		button-1 {
+ 			debounce-interval = <50>;
+ 			wakeup-source;
+ 			linux,code = <2>;
+ 			label = "userpb";
+ 			gpios = <&gpio1 0 GPIO_ACTIVE_HIGH>;
+ 		};
+-		button@2 {
++		button-2 {
+ 			debounce-interval = <50>;
+ 			wakeup-source;
+ 			linux,code = <3>;
+ 			label = "extkb1";
+ 			gpios = <&gpio4 23 GPIO_ACTIVE_HIGH>;
+ 		};
+-		button@3 {
++		button-3 {
+ 			debounce-interval = <50>;
+ 			wakeup-source;
+ 			linux,code = <4>;
+ 			label = "extkb2";
+ 			gpios = <&gpio4 24 GPIO_ACTIVE_HIGH>;
+ 		};
+-		button@4 {
++		button-4 {
+ 			debounce-interval = <50>;
+ 			wakeup-source;
+ 			linux,code = <5>;
+ 			label = "extkb3";
+ 			gpios = <&gpio5 1 GPIO_ACTIVE_HIGH>;
+ 		};
+-		button@5 {
++		button-5 {
+ 			debounce-interval = <50>;
+ 			wakeup-source;
+ 			linux,code = <6>;
+diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts
+index 369572347222..52a54732719e 100644
+--- a/arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts
++++ b/arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts
+@@ -391,21 +391,21 @@ gpio-keys {
+ 
+ 		label = "GPIO Buttons";
+ 
+-		volume-up {
++		key-volume-up {
+ 			label = "VOL+";
+ 			/* GPIO67 (VOL_UP) */
+ 			gpios = <&gpio2 3 GPIO_ACTIVE_LOW>;
+ 			linux,code = <KEY_VOLUMEUP>;
  		};
  
--		/* ST6G3244ME level translator for 1.8/2.9 V */
--		vmmci: regulator-gpio {
--			compatible = "regulator-gpio";
--
--			/* GPIO228 SD_SEL */
--			gpios = <&gpio7 4 GPIO_ACTIVE_HIGH>;
--			/* GPIO217 MMC_EN */
--			enable-gpios = <&gpio6 25 GPIO_ACTIVE_HIGH>;
--			enable-active-high;
--
--			regulator-min-microvolt = <1800000>;
--			regulator-max-microvolt = <2900000>;
--			regulator-name = "mmci-reg";
--			regulator-type = "voltage";
--
--			startup-delay-us = <100>;
--
--			states = <1800000 0x1
--				  2900000 0x0>;
--		};
--
- 		// External Micro SD slot
- 		mmc@80126000 {
- 			arm,primecell-periphid = <0x10480180>;
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dts
-index 6afc9b0113ff..2d71366c479b 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dts
-@@ -66,7 +66,7 @@ bat_therm: thermistor {
- 	};
+-		volume-down {
++		key-volume-down {
+ 			label = "VOL-";
+ 			/* GPIO92 (VOL_DOWN) */
+ 			gpios = <&gpio2 28 GPIO_ACTIVE_LOW>;
+ 			linux,code = <KEY_VOLUMEDOWN>;
+ 		};
  
- 	/* TI TXS0206 level translator for 2.9 V */
--	sd_level_translator: regulator-gpio {
-+	sd_level_translator: regulator-sd {
- 		compatible = "regulator-fixed";
- 
- 		/* GPIO87 EN */
-@@ -76,7 +76,6 @@ sd_level_translator: regulator-gpio {
- 		regulator-name = "sd-level-translator";
- 		regulator-min-microvolt = <2900000>;
- 		regulator-max-microvolt = <2900000>;
--		regulator-type = "voltage";
- 
- 		startup-delay-us = <200>;
- 
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts
-index d3325276dfa0..c81531adcd63 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts
-@@ -79,7 +79,7 @@ bat_therm: thermistor {
- 	};
- 
- 	/* TI TXS0206 level translator for 2.9 V */
--	sd_level_translator: regulator-gpio {
-+	sd_level_translator: regulator-sd {
- 		compatible = "regulator-fixed";
- 
- 		/* GPIO87 EN */
-@@ -89,7 +89,6 @@ sd_level_translator: regulator-gpio {
- 		regulator-name = "sd-level-translator";
- 		regulator-min-microvolt = <2900000>;
- 		regulator-max-microvolt = <2900000>;
--		regulator-type = "voltage";
- 
- 		startup-delay-us = <200>;
- 
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts
-index 1cbccaa1c3cd..323887f8a858 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts
-@@ -52,7 +52,7 @@ bat_therm: thermistor {
- 	};
- 
- 	/* TI TXS0206 level translator for 2.9 V */
--	sd_level_translator: regulator-gpio {
-+	sd_level_translator: regulator-sd {
- 		compatible = "regulator-fixed";
- 
- 		/* GPIO193 EN */
-@@ -62,7 +62,6 @@ sd_level_translator: regulator-gpio {
- 		regulator-name = "sd-level-translator";
- 		regulator-min-microvolt = <2900000>;
- 		regulator-max-microvolt = <2900000>;
--		regulator-type = "voltage";
- 
- 		startup-delay-us = <200>;
- 
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts
-index 61023711f113..0d2d5bcc32d2 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts
-@@ -56,7 +56,7 @@ bat_therm: thermistor {
- 	};
- 
- 	/* TI TXS0206 level translator for 2.9 V */
--	sd_level_translator: regulator-gpio {
-+	sd_level_translator: regulator-sd {
- 		compatible = "regulator-fixed";
- 
- 		/* GPIO87 EN */
-@@ -66,7 +66,6 @@ sd_level_translator: regulator-gpio {
- 		regulator-name = "sd-level-translator";
- 		regulator-min-microvolt = <2900000>;
- 		regulator-max-microvolt = <2900000>;
--		regulator-type = "voltage";
- 
- 		startup-delay-us = <200>;
- 
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts
-index a10710beff32..335539be55fd 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts
-@@ -52,7 +52,7 @@ bat_therm: thermistor {
- 	};
- 
- 	/* TI TXS0206 level translator for 2.9 V */
--	sd_level_translator: regulator-gpio {
-+	sd_level_translator: regulator-sd {
- 		compatible = "regulator-fixed";
- 
- 		/* GPIO87 EN */
-@@ -62,7 +62,6 @@ sd_level_translator: regulator-gpio {
- 		regulator-name = "sd-level-translator";
- 		regulator-min-microvolt = <2900000>;
- 		regulator-max-microvolt = <2900000>;
--		regulator-type = "voltage";
- 
- 		startup-delay-us = <200>;
- 
+-		home {
++		key-home {
+ 			label = "HOME";
+ 			/* GPIO91 (HOME_KEY) */
+ 			gpios = <&gpio2 27 GPIO_ACTIVE_LOW>;
 
 -- 
 2.56.1
