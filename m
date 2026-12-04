@@ -1,120 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382474;
-	b=m2rozDRVIN2kquvlsbL6rtwPbAZisYNIWQ8WynAV2nNwAmD18kx5ZuV6zyKnJNZje2UM
-	 09Zj/v+c3kugMthmUNL902zrhnnn4Cz20YiA//N6Ng/TYoC7og2WeLoZ4aE8uV6x036pt
-	 pil2FR1wNG6jPxKrpRX1Ls3iuZyAuu6ggkFAFiXEEG7OEtaL1VS/kxYxyHCls+OPWpQfn
-	 gyJ5YkgjFrFUjj7fIarjlhNfL4GIG7EA6jbsrU3eZK5SCvsPBcn5e11UWfuD7Ys5yY5yw
-	 UvU5pxCIWohgwDG+aWFBdIX+tnvuEpxHqbwic1dujE1Psv59ZLTQozTthopcr1qikQQ==
+	t=1796382482;
+	b=XdKg4v8DP5mZexM44gOk8c5x83crBSHQhuz5mbswAVBlUVHy29ISZV1fDg0OjU5dDWkz
+	 68mZ2f3l26CG4RhU9hMIXdMd+u5fuG9mulx2RX0vLcOz7POti+7un3sYIWCHfTrEcLdEg
+	 KNVcsQVILjT97A1TejgqCxhE86QrSl8iGXIrmSu52MP8jRcxuE1DmjCt+w/pn45S/OSwp
+	 ePlRmbbJJWRszoJ/+o+ibdzLR4ofSLCOAPphZUkthBKjWgXJ6hyf5MItFzLqtFTc81qW2
+	 7J6tQF8s0v8Z3RBDXGW6Kgc38ZSNII7trOvr6hq/adYBXlN/e1y9bJ4HlS39TOtZT3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382474;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=yBskNufu2Vtp1SUlsDnPkVupC/gtfDKi7IthfwuKgk4=;
-	b=cbth7KM4q5GTeespA3nNpyz0MNmsxYlqSb42BGWA38wRjGZPwbk81in0CMdMEvakqvCv
-	 94kCN2F2fdy0fGrP7k6atQp6fZHxwHE+loUViv5u6R+RNQi979mRvZSKt8qW3TGoipyJ1
-	 rc/KNUKmTs95W606pwQSHZLn5c0xPl8DrhssMSzM74ovL17xhhSFjFgMhxgEq33rOXBNJ
-	 7yHSimIsL8oPjT/8plR74plPZbWHM34REitNp2pyyceZ0kXd1dZr0ielAyzv7B3A4vurc
-	 gJI26BN0o1ZmDnXXcmB3Vttfoi95/gnCCmXapTRvkKg279sSTBuSsdvbwN2z/4HC7cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382482;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=j9fhQ6ybPDBiebKPbEmWU+imhPTG5xq363PN6x/O0nI=;
+	b=murFmSw3EIo+sLENMkk8wiQ2odoSH/KJMVyfXALvTTypX2mVN7rlYVeLbj3KBXJcsn6N
+	 rO6aXcweOiKlIk4lXQW18OPmSmup27VZuxd02G/TWC2Jr9C/7X6hd+ihUvRx0H+wEOEMq
+	 4VSgBzjHUKlHBr7ebr9tZcf4HbnlRmL3Vi/Z+MopEtna05wW5g98Am96UJoxMqTIZXtnT
+	 FYqrRr2BB5poW2ksjYUEiJYMmYx/8INaFmKITTYE9Cjk/dpjdRi9hlafO3fSlEdXTuT9I
+	 n8ahAHe3VMwaVq+gSGcYeO5f/b1beW2r5tVDyS40YxjzD2JMJx6erF0rFtuopxlI6FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cITPQY37;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MJpC8c2i;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=h+GXZp5y;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25D7606A334
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 11:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F25D7606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7888606A32C;
+	Fri,  4 Dec 2026 11:08:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7888606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cITPQY37;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MJpC8c2i
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45GYqT2348249
-	for <devicetree@vger.kernel.org>; Fri, 4 Dec 2026 11:07:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=yBskNufu2Vtp1SUlsDnPkVup
-	C/gtfDKi7IthfwuKgk4=; b=cITPQY376lKOFSeMkIFQWYj0Id0Q6Cx7mas1CGV9
-	UToXk/nfgXt8SsBHnE+4lsdf9LlkrmBYK3u9nG6zScMHVEt6kOclOPWiI3hhAS+E
-	1hbD0C/eAC2gpLFIkxFJuQjewL/vZE8GOnpe2iiXHGoIC5TQ/MoaK6ckd7MHGRJV
-	s/1IKh7P7zURSJqzeOgP2e0dlRxxUol+kRq7w1Rs1i1k1/rBNZBzKYYrGD2/slAl
-	lo7u7lW76+c4m7x0WupUGLRQPqB7fQABD/+Zv4lSnwp34b9KG6WBdKfuG553Iqx7
-	mrUMKlGtV8RGjxci9Vc3FqmUplKctakTHd5CXZBA+gxvWg==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7uh0f6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 11:07:53 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7dae63958ebso196317137.2
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 03:07:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796382472; x=1796987272; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yBskNufu2Vtp1SUlsDnPkVupC/gtfDKi7IthfwuKgk4=;
-        b=MJpC8c2iXGImjOag2Orq2DiZFFiarvw/3ZuXOecFFqnlPRpGSqpagDAsArojOk0zX8
-         HXwn8pJf24MPPWn6wcjqAjix2ARwj31b6vg+6yHFaa2aXK6yKHOrYedc5n6l7dVbdLcC
-         eH6z44FNLDspAvv7yeysrZ8r2Qi6FswcSQGqFN/Yhw5Oxh3r7XdKI9Fz6Nzdph0AmU4Y
-         JuCtyhrp0sfINBY2t8GLRu/wTpFtyDCx+lDUH/sbyJTwfXkmjaccsI5ZHEvObvrGJi5z
-         y5wvi85P+3VqtMrz07NJlH/SDij4Gvr4dXgcxn7zeW3hwAaWG560GOvpHuVdWUS9s07C
-         y5MA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796382472; x=1796987272;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yBskNufu2Vtp1SUlsDnPkVupC/gtfDKi7IthfwuKgk4=;
-        b=NtGtSQ25EOGp8+a6+8UDbkNSc94c+LGX8YUR8qE5rf1of5XNsJEdFyNbpHvazCj3/B
-         tendK/+hmiJ/wp/n+0ZXI3JFiyG7tIz28giROR6ihVYIbTDu3FbCkPzL2lpzICjk8FHj
-         PutTde4TfuwWh8JAqWDbjOyc56M5gvVVvzgrBGdmRNj3w4LuIYKZk0dU5/xwvymaDSRn
-         wl7+Zf2+7HVturI70wS4GoLPrDTfL4OzHYunPmacCycaQShj4JbsrMsfMIVq8CMZkFqb
-         7oGLUiuixuc+2Rzt5dL3N/Rn6qNGWOpXh/1JI/dp0GTievR/4pyIWyJZZ0aj/Hh3QP7S
-         srIQ==
-X-Forwarded-Encrypted: i=1; AL+hErFLpwMGDwH8YviQ8j53kwvTxrosCGdKhYGfp1npSrhHgkdHTIPyy/9NaKIynWrMy724EEJSwb1vkFbY@vger.kernel.org
-X-Gm-Message-State: APuU4Z+tJGQ5S8DxkBUmcp2UJ6qBJ80br9zeCthaQzxWxqeiszVme8m5
-	cjIJcL+Ln9KqgecvLaChVs1yx89wbB+guPK0+KKO2jNXyZONw2K83FbHtHfAqOLpIrswNbJcwRg
-	1bJnuUppp8/zTC1m6sOH9u9Pey5seCTA6EagpHM2ubrNOtnmeFf221suSnUfoNCk7
-X-Gm-Gg: AZFdTZfzH1S6w4K8U653EZHLsOZSPEjWXUIFMk3C07AfM7etL2eA1S4dDLMvETegPrV
-	gOFFXcugRr3gxFNGjhdMSyy4j38iDCzdrEEa8y72Ul4vbRlFWD5DVZ5A35zc6j+Ka8/U4akCEhC
-	fkU1udRlgALmPzwqFpkTD5EClU/sH3HVyuLT0mN4XtoEKp4gvrQSbaAR+nBKIrnGNMC6L7uZFeL
-	Q/QlgQx8QOe/ZpC7AOJOTwk6iiS3BG/N63wsJ1785AmFazWCv2s0yARBxM+ApiE5uG5JKq7UtSl
-	bc0PzMiwou8TAu4jEqteWht7oI4iOVaV6r8XdfJSDSE7ySwtwXI8WDl0XsCtWCGVlzV69jNVQyX
-	7T2vLji2VbKPXRKRJfPa9XyebwE5sAo2R9FrEe7LW+u9mkI2EykFUiFbpLNxtvw==
-X-Received: by 2002:a05:6102:548b:b0:7cc:2cef:b341 with SMTP id ada2fe7eead31-7daec5712a2mr1056601137.4.1796382472034;
-        Fri, 04 Dec 2026 03:07:52 -0800 (PST)
-X-Received: by 2002:a05:6102:548b:b0:7cc:2cef:b341 with SMTP id ada2fe7eead31-7daec5712a2mr1056577137.4.1796382471428;
-        Fri, 04 Dec 2026 03:07:51 -0800 (PST)
-Received: from localhost ([130.25.105.85])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm5911431f8f.9.2026.12.04.03.07.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:07:50 -0800 (PST)
-Date: Fri, 4 Dec 2026 12:07:49 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>, linux-arm-msm@vger.kernel.org,
-        linux-phy@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 3/5] phy: qcom: sgmii-eth: select init functions
- through match data
-Message-ID: <axKfBUNeA1T75DLT@lore-desk>
-References: <20261202-nord_ethernet_serdes-v2-0-95bb41a719c7@oss.qualcomm.com>
- <20261202-nord_ethernet_serdes-v2-3-95bb41a719c7@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=h+GXZp5y
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 408ACC026D7;
+	Fri,  4 Dec 2026 11:08:12 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 68E25603C4;
+	Fri,  4 Dec 2026 11:08:00 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B8C4411EA1940;
+	Fri, 04 Dec 2026 12:07:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796382473; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=j9fhQ6ybPDBiebKPbEmWU+imhPTG5xq363PN6x/O0nI=;
+	b=h+GXZp5yTOS+oR6d64INCa225Y21SoyEXTpTf8mw0RZY0UC5N2LzFc5VJT7NDnvjjLAX5D
+	qZsIDJiEbxz52vgiNw3VEf221jYV+2xyoteom223SrStpYlLQKw/7aXkOwMGi5f9soCRan
+	TRsxpRs3rDjxH0WjXIGAjvyM7akFa1VWRkGHbjzQaPJwlxBU3RSg/7SoH/QploTXelLkGQ
+	PmydxdIPWwMFVgjJABKdah+FZR4o/KVFbEo/TJVwD7Y7r5W5Q6EUWfWiU96cKVP8xtXfPD
+	+hc7pzc+dbmT4nTEDuynbxsyPlgVsNcXmH9ikqCYGNC3DP2d6aWmnY1gaN67Cw==
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: davem@davemloft.net,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	thomas.petazzoni@bootlin.com,
+	devicetree@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Christophe Leroy <christophe.leroy@csgroup.eu>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	=?UTF-8?q?K=C3=B6ry=20Maincent?= <kory.maincent@bootlin.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	=?UTF-8?q?Nicol=C3=B2=20Veronese?= <nicveronese@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	marcin.s.wojtas@gmail.com,
+	Daniel Golle <daniel@makrotopia.org>,
+	Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
+	Frank Wunderlich <frank.wunderlich@linux.dev>,
+	Pietro Ameruoso <p.ameruoso@live.it>,
+	Aleksei Sviridkin <f@lex.la>
+Subject: [PATCH net-next 09/12] net: phylink: Support PHYs reached through a phy_mux
+Date: Fri,  4 Dec 2026 12:06:18 +0100
+Message-ID: <20261204110622.1106492-10-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -124,230 +100,291 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="1UIXvlTUN8/Swf+M"
-Content-Disposition: inline
-In-Reply-To: <20261202-nord_ethernet_serdes-v2-3-95bb41a719c7@oss.qualcomm.com>
-X-Proofpoint-ORIG-GUID: ht3d8cvxAJom8lNroPx3uC8jMGiVMPlB
-X-Authority-Analysis: v=2.4 cv=fo9J914f c=1 sm=1 tr=0 ts=6b129f09 cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
- a=sviDw_sGuii692ThSIkA:9 a=CjuIK1q_8ugA:10 a=RqMH_413aJ5yQyJeOcAA:9
- a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX4NmjN5oYPwxn
- T+qvR/uJjImgJeNaomzDKqWSEzO0keq9nTrezGMHy3hQEBf0NZF8Gnic06z6fFZL2/TRqCt9oqs
- +qFg5+BtXfIOyMB1guV91HysxKvHJ2IR00+fwNETTY2Vdf3qjPBvjzhJltb7CjYpOccD6sAVtHv
- DRxKaduw8WCbluIyEXMFM7xC37WETUv9VqaCdtGDDfRLxiP1ybPTfmYlO3Q7TrZR9zg1iIYxrSN
- 1QaksNGhvIfDihFaJq9twOpWumkUsYn8OR34aJXi3dX7MAvjNTtLqCt3UUP4Dp/n44nVI57HH03
- 4zd9OAbQstS1R87Kcbx6oGSJw/rCuCjaig1rbjt1bMjeQcRF6ayPJhGzmrimALm1N4msz4R5lOd
- k5OtsYOvmBTbayJ/VQwzz4ZJqsSGVJ0YdxOTMaW5GLOZcBQYLyJWj+cJtgDVNCZPmVUQ8EXYpvJ
- 95k+rx1wPAx9/OiXkyw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX6LGtfeIOIq4R
- X6AagLyxOt6Zl5cYkj9ZxZ+iRg3JNECBT1EAMk3ECJdJhxzxvtJfYf/KLHbIogfktHL28GFss2P
- tSS19DI8OWnboz3Q2jHmyNgcoFh0Roc=
-X-Proofpoint-GUID: ht3d8cvxAJom8lNroPx3uC8jMGiVMPlB
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- suspectscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040044
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
---1UIXvlTUN8/Swf+M
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Now that we have phy_mux, we need something to act as its parent, i.e.
+something that reconfigures the MAC side each time the mux switches.
+phylink is the right place for that, it already knows how to bring a
+PHY up and how to configure the MAC and PCS for it.
 
-> The current initialization sequences use QMP v5 registers. Adding
-> support for a new SerDes generation requires selecting its sequences by
-> the compatible.
->=20
-> Store the initial interface and per-rate initializer callbacks in match
-> data. Use a selector for validation and calibration, rejecting modes
-> without an initializer before accessing registers. This also protects
-> calibration invoked directly or through power-on.
->=20
-> Populate the existing SGMII/1000BASE-X and 2500BASE-X initializers for
-> SA8775P and retain SGMII as its initial interface. Register programming
-> and readiness checks are unchanged.
->=20
-> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+When the MAC's node has a mii-mux-handle property,
+phylink_fwnode_phy_connect() now attaches to the mux instead of
+connecting to a PHY. phylink starts and stops the mux along with the
+interface, and implements the parent_ops:
 
-Hi Mohd,
+ - select: bring up the port's PHY, configure the MAC and start the PHY
 
-I think the patch is fine, just few comments inline.
+ - deselect: stop the PHY
 
-Regards,
-Lorenzo
+The PHYs are attached to the netdev by the mux, so phylink doesn't
+attach nor detach them.
 
-> ---
->  drivers/phy/qualcomm/phy-qcom-sgmii-eth.c | 76 ++++++++++++++++++++++---=
-------
->  1 file changed, 55 insertions(+), 21 deletions(-)
->=20
-> diff --git a/drivers/phy/qualcomm/phy-qcom-sgmii-eth.c b/drivers/phy/qual=
-comm/phy-qcom-sgmii-eth.c
-> index 196e9f057387..25e49f2b6824 100644
-> --- a/drivers/phy/qualcomm/phy-qcom-sgmii-eth.c
-> +++ b/drivers/phy/qualcomm/phy-qcom-sgmii-eth.c
-> @@ -34,13 +34,42 @@ static const struct regulator_bulk_data qcom_dwmac_sg=
-mii_phy_vregs[] =3D {
-> =20
->  #define QCOM_SGMII_NUM_SUPPLIES		ARRAY_SIZE(qcom_dwmac_sgmii_phy_vregs)
-> =20
-> +struct qcom_dwmac_sgmii_phy_match_data {
-> +	/* Initial interface used before the consumer selects a mode. */
-> +	phy_interface_t interface;
-> +	void (*init_1g)(struct regmap *regmap);
-> +	void (*init_2p5g)(struct regmap *regmap);
-> +};
-> +
->  struct qcom_dwmac_sgmii_phy_data {
-> +	const struct qcom_dwmac_sgmii_phy_match_data *match_data;
->  	struct regulator_bulk_data *vregs;
->  	struct regmap *regmap;
->  	struct clk *refclk;
->  	phy_interface_t interface;
->  };
-> =20
-> +static int
-> +qcom_dwmac_sgmii_phy_select_init(const struct qcom_dwmac_sgmii_phy_match=
-_data *match_data,
-> +				 int submode, void (**init)(struct regmap *regmap))
-> +{
-> +	switch (submode) {
-> +	case PHY_INTERFACE_MODE_SGMII:
-> +	case PHY_INTERFACE_MODE_1000BASEX:
-> +		/* 1.25 Gbaud */
-> +		*init =3D match_data->init_1g;
-> +		break;
-> +	case PHY_INTERFACE_MODE_2500BASEX:
-> +		/* 3.125 Gbaud */
-> +		*init =3D match_data->init_2p5g;
-> +		break;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +
-> +	return *init ? 0 : -EINVAL;
+One side-effect is that phylink has no PHY between the time it attaches
+to the mux and the first selection, which only happens after
+phylink_start(). When a mux is used, MAC drivers can't assume there's a
+PHY right after phylink_fwnode_phy_connect() anymore.
 
-I guess you can run the function here instead of returning it, right?
+Only PHY ports are handled for now, SFP ports come next.
 
-> +}
-> +
->  static void qcom_dwmac_sgmii_phy_init_v5_1g(struct regmap *regmap)
->  {
->  	regmap_write(regmap, QSERDES_PCS + QPHY_PCS_SW_RESET, 0x01);
-> @@ -231,20 +260,14 @@ static int qcom_dwmac_sgmii_phy_calibrate(struct ph=
-y *phy)
->  {
->  	struct qcom_dwmac_sgmii_phy_data *data =3D phy_get_drvdata(phy);
->  	struct device *dev =3D phy->dev.parent;
-> +	void (*init)(struct regmap *regmap);
-> +	int ret;
-> =20
-> -	switch (data->interface) {
-> -	case PHY_INTERFACE_MODE_SGMII:
-> -	case PHY_INTERFACE_MODE_1000BASEX:
-> -		/* 1.25Gbps mode */
-> -		qcom_dwmac_sgmii_phy_init_v5_1g(data->regmap);
-> -		break;
-> -	case PHY_INTERFACE_MODE_2500BASEX:
-> -		/* 3.125Gbps mode */
-> -		qcom_dwmac_sgmii_phy_init_v5_2p5g(data->regmap);
-> -		break;
-> -	default:
-> -		return -EINVAL;
-> -	}
-> +	ret =3D qcom_dwmac_sgmii_phy_select_init(data->match_data, data->interf=
-ace, &init);
-> +	if (ret)
-> +		return ret;
-> +
-> +	init(data->regmap);
-> =20
->  	if (qcom_dwmac_sgmii_phy_poll_status(data->regmap,
->  					     QSERDES_QMP_PLL + QSERDES_V5_COM_C_READY_STATUS,
-> @@ -325,15 +348,13 @@ static int qcom_dwmac_sgmii_phy_validate(struct phy=
- *phy, enum phy_mode mode,
->  					 int submode,
->  					 union phy_configure_opts *opts)
->  {
-> +	struct qcom_dwmac_sgmii_phy_data *data =3D phy_get_drvdata(phy);
-> +	void (*init)(struct regmap *regmap);
-> +
->  	if (mode !=3D PHY_MODE_ETHERNET)
->  		return -EINVAL;
-> =20
-> -	if (submode =3D=3D PHY_INTERFACE_MODE_SGMII ||
-> -	    submode =3D=3D PHY_INTERFACE_MODE_1000BASEX ||
-> -	    submode =3D=3D PHY_INTERFACE_MODE_2500BASEX)
-> -		return 0;
-> -
-> -	return -EINVAL;
-> +	return qcom_dwmac_sgmii_phy_select_init(data->match_data, submode, &ini=
-t);
+Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+---
+ drivers/net/phy/phylink.c | 154 +++++++++++++++++++++++++++++++++++---
+ 1 file changed, 144 insertions(+), 10 deletions(-)
 
-Why is it needed here? It seems you are not using the init function pointer,
-right?
+diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+index 03e255f5ceb1..702614adcb94 100644
+--- a/drivers/net/phy/phylink.c
++++ b/drivers/net/phy/phylink.c
+@@ -15,6 +15,7 @@
+ #include <linux/phy.h>
+ #include <linux/phy_fixed.h>
+ #include <linux/phy_link_topology.h>
++#include <linux/phy_mux.h>
+ #include <linux/phy_port.h>
+ #include <linux/phylink.h>
+ #include <linux/rtnetlink.h>
+@@ -97,6 +98,7 @@ struct phylink {
+ 	u8 sfp_port;
+ 	struct phy_port *sfp_cage_port;
+ 	struct phy_port *mod_port;
++	struct phy_mux *mux;
+ 
+ 	struct eee_config eee_cfg;
+ 
+@@ -2141,6 +2143,15 @@ struct phylink *phylink_create(struct phylink_config *config,
+ }
+ EXPORT_SYMBOL_GPL(phylink_create);
+ 
++static void phylink_detach_mux(struct phylink *pl)
++{
++	if (!pl->mux)
++		return;
++
++	phy_mux_detach(pl->mux);
++	pl->mux = NULL;
++}
++
+ /**
+  * phylink_destroy() - cleanup and destroy the phylink instance
+  * @pl: a pointer to a &struct phylink returned from phylink_create()
+@@ -2153,6 +2164,7 @@ EXPORT_SYMBOL_GPL(phylink_create);
+ void phylink_destroy(struct phylink *pl)
+ {
+ 	sfp_bus_del_upstream(pl->sfp_bus);
++	phylink_detach_mux(pl);
+ 	phylink_destroy_sfp_cage_port(pl);
+ 	if (pl->link_gpio)
+ 		gpiod_put(pl->link_gpio);
+@@ -2326,9 +2338,13 @@ static int phylink_bringup_phy(struct phylink *pl, struct phy_device *phy,
+ 	phy->phy_link_change = phylink_phy_change;
+ 
+ 	irq_str = phy_attached_info_irq(phy);
+-	phylink_info(pl,
+-		     "PHY [%s] driver [%s] (irq=%s)\n",
+-		     dev_name(&phy->mdio.dev), phy->drv->name, irq_str);
++	if (phy->mux_port)
++		phylink_dbg(pl, "PHY [%s] driver [%s] (irq=%s)\n",
++			    dev_name(&phy->mdio.dev), phy->drv->name, irq_str);
++	else
++		phylink_info(pl,
++			     "PHY [%s] driver [%s] (irq=%s)\n",
++			     dev_name(&phy->mdio.dev), phy->drv->name, irq_str);
+ 	kfree(irq_str);
+ 
+ 	mutex_lock(&pl->phydev_mutex);
+@@ -2494,6 +2510,34 @@ int phylink_of_phy_connect(struct phylink *pl, struct device_node *dn,
+ }
+ EXPORT_SYMBOL_GPL(phylink_of_phy_connect);
+ 
++static const struct phy_mux_parent_ops phylink_mux_ops;
++
++static int phylink_attach_mux(struct phylink *pl,
++			      const struct fwnode_handle *fwnode, u32 flags)
++{
++	struct fwnode_handle *mux_fwnode;
++	int ret;
++
++	if (pl->mux || !IS_ENABLED(CONFIG_PHY_MUX))
++		return 0;
++
++	if (pl->config->type != PHYLINK_NETDEV)
++		return 0;
++
++	mux_fwnode = fwnode_find_reference(fwnode, "mii-mux-handle", 0);
++	if (IS_ERR(mux_fwnode))
++		return 0;
++
++	if (pl->config->mac_requires_rxc)
++		flags |= PHY_F_RXC_ALWAYS_ON;
++
++	ret = fwnode_phy_mux_attach(mux_fwnode, pl->netdev, flags,
++				    &phylink_mux_ops, pl);
++	fwnode_handle_put(mux_fwnode);
++
++	return ret == -EPROBE_DEFER ? -ENODEV : ret;
++}
++
+ /**
+  * phylink_fwnode_phy_connect() - connect the PHY specified in the fwnode.
+  * @pl: a pointer to a &struct phylink returned from phylink_create()
+@@ -2501,7 +2545,7 @@ EXPORT_SYMBOL_GPL(phylink_of_phy_connect);
+  * @flags: PHY-specific flags to communicate to the PHY device driver
+  *
+  * Connect the phy specified @fwnode to the phylink instance specified
+- * by @pl.
++ * by @pl, or attach to the PHY multiplexer it refers to.
+  *
+  * Returns 0 on success or a negative errno.
+  */
+@@ -2516,6 +2560,13 @@ int phylink_fwnode_phy_connect(struct phylink *pl,
+ 	if (!phylink_expects_phy(pl))
+ 		return 0;
+ 
++	ret = phylink_attach_mux(pl, fwnode, flags);
++	if (ret)
++		return ret;
++
++	if (pl->mux)
++		return 0;
++
+ 	phy_fwnode = fwnode_get_phy_node(fwnode);
+ 	if (IS_ERR(phy_fwnode)) {
+ 		/* PHY mode requires a PHY to be specified. */
+@@ -2578,19 +2629,26 @@ static struct phy_device *phylink_clear_phydev(struct phylink *pl)
+ 	return phy;
+ }
+ 
++static void phylink_disconnect_current_phy(struct phylink *pl)
++{
++	struct phy_device *phy = phylink_clear_phydev(pl);
++
++	if (phy)
++		phy_disconnect(phy);
++}
++
+ /**
+  * phylink_disconnect_phy() - disconnect any PHY attached to the phylink
+  *   instance.
+  * @pl: a pointer to a &struct phylink returned from phylink_create()
+  *
+- * Disconnect any current PHY from the phylink instance described by @pl.
++ * Disconnect any current PHY from the phylink instance described by @pl,
++ * and detach from its PHY multiplexer if it has one.
+  */
+ void phylink_disconnect_phy(struct phylink *pl)
+ {
+-	struct phy_device *phy = phylink_clear_phydev(pl);
+-
+-	if (phy)
+-		phy_disconnect(phy);
++	phylink_detach_mux(pl);
++	phylink_disconnect_current_phy(pl);
+ }
+ EXPORT_SYMBOL_GPL(phylink_disconnect_phy);
+ 
+@@ -2708,6 +2766,8 @@ void phylink_start(struct phylink *pl)
+ 		phy_start(pl->phydev);
+ 	if (pl->sfp_bus)
+ 		sfp_upstream_start(pl->sfp_bus);
++	if (pl->mux)
++		phy_mux_start(pl->mux);
+ }
+ EXPORT_SYMBOL_GPL(phylink_start);
+ 
+@@ -2727,6 +2787,8 @@ void phylink_stop(struct phylink *pl)
+ {
+ 	ASSERT_RTNL();
+ 
++	if (pl->mux)
++		phy_mux_stop(pl->mux);
+ 	if (pl->sfp_bus)
+ 		sfp_upstream_stop(pl->sfp_bus);
+ 	if (pl->phydev)
+@@ -4194,10 +4256,82 @@ static int phylink_sfp_connect_phy(void *upstream, struct phy_device *phy)
+ static void phylink_sfp_disconnect_phy(void *upstream,
+ 				       struct phy_device *phydev)
+ {
+-	phylink_disconnect_phy(upstream);
++	phylink_disconnect_current_phy(upstream);
+ 	phy_set_upstream_port(phydev, NULL);
+ }
+ 
++static void phylink_mux_attach(struct phy_mux *mux, void *priv)
++{
++	struct phylink *pl = priv;
++
++	if (pl->config->mac_managed_pm)
++		phy_mux_set_mac_managed_pm(mux);
++
++	pl->mux = mux;
++}
++
++static int phylink_mux_select(struct phy_mux *mux, struct phy_mux_port *port,
++			      void *priv)
++{
++	struct phylink *pl = priv;
++	struct phy_device *phy;
++	int ret;
++
++	if (port->type != PHY_MUX_PORT_PHY)
++		return -EOPNOTSUPP;
++
++	if (pl->phydev)
++		return -EBUSY;
++
++	phy = port->phydev;
++
++	ret = phylink_bringup_phy(pl, phy, port->interface);
++	if (ret) {
++		phy->phylink = NULL;
++		return ret;
++	}
++
++	pl->link_config.interface = port->interface;
++	phylink_mac_initial_config(pl, false);
++	phy_start(phy);
++
++	return 0;
++}
++
++static void phylink_mux_deselect(struct phy_mux *mux,
++				 struct phy_mux_port *port, void *priv)
++{
++	struct phylink *pl = priv;
++	struct phy_device *phy;
++
++	if (pl->phydev != port->phydev)
++		return;
++
++	phy = port->phydev;
++
++	if (phy_is_started(phy) || phy->state == PHY_ERROR)
++		phy_stop(phy);
++
++	phylink_clear_phydev(pl);
++
++	if (phy_interrupt_is_valid(phy))
++		phy_free_interrupt(phy);
++
++	phy->phylink = NULL;
++}
++
++static void phylink_mux_detach(struct phy_mux *mux, void *priv)
++{
++	phylink_detach_mux(priv);
++}
++
++static const struct phy_mux_parent_ops phylink_mux_ops = {
++	.attach = phylink_mux_attach,
++	.select = phylink_mux_select,
++	.deselect = phylink_mux_deselect,
++	.detach = phylink_mux_detach,
++};
++
+ static const struct sfp_upstream_ops sfp_phylink_ops = {
+ 	.attach = phylink_sfp_attach,
+ 	.detach = phylink_sfp_detach,
+-- 
+2.56.1
 
->  }
-> =20
->  static int qcom_dwmac_sgmii_phy_set_mode(struct phy *phy, enum phy_mode =
-mode,
-> @@ -385,7 +406,11 @@ static int qcom_dwmac_sgmii_phy_probe(struct platfor=
-m_device *pdev)
->  	if (!data)
->  		return -ENOMEM;
-> =20
-> -	data->interface =3D PHY_INTERFACE_MODE_SGMII;
-> +	data->match_data =3D device_get_match_data(dev);
-> +	if (!data->match_data)
-> +		return -EINVAL;
-> +
-> +	data->interface =3D data->match_data->interface;
-> =20
->  	base =3D devm_platform_ioremap_resource(pdev, 0);
->  	if (IS_ERR(base))
-> @@ -419,8 +444,17 @@ static int qcom_dwmac_sgmii_phy_probe(struct platfor=
-m_device *pdev)
->  	return 0;
->  }
-> =20
-> +static const struct qcom_dwmac_sgmii_phy_match_data sa8775p_match_data =
-=3D {
-> +	.interface =3D PHY_INTERFACE_MODE_SGMII,
-> +	.init_1g =3D qcom_dwmac_sgmii_phy_init_v5_1g,
-> +	.init_2p5g =3D qcom_dwmac_sgmii_phy_init_v5_2p5g,
-> +};
-> +
->  static const struct of_device_id qcom_dwmac_sgmii_phy_of_match[] =3D {
-> -	{ .compatible =3D "qcom,sa8775p-dwmac-sgmii-phy" },
-> +	{
-> +		.compatible =3D "qcom,sa8775p-dwmac-sgmii-phy",
-> +		.data =3D &sa8775p_match_data,
-> +	},
->  	{ },
->  };
->  MODULE_DEVICE_TABLE(of, qcom_dwmac_sgmii_phy_of_match);
->=20
-> --=20
-> 2.34.1
->=20
-
---1UIXvlTUN8/Swf+M
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxKfBQAKCRA6cBh0uS2t
-rPfqAQDX/Mw5T8+iYyv3zt3RtsYCxaSk+Z6OoGsOnXcv0SHn8QD/dDhP2JzQC4X5
-Jc42VIHveCZ2YyTFrG8n7iSpwjyjlgQ=
-=21q0
------END PGP SIGNATURE-----
-
---1UIXvlTUN8/Swf+M--
