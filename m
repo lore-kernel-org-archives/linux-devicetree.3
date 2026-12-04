@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375458;
-	b=2UUoIBcY5W+JuEKkd3zdPTNK4W7apDU6hJ9uuNxdyi93m9K2R1n3TBH/O+mYIcbZRnIA
-	 5k9pWsE0rsMeqX7qwcq52DQsqwRfn3C46skgCqgk6dEzRuw8toklsY3zAoVaOP2sGLX0r
-	 J+y1Hic5smKSVUiZWaNc7bDOMYJMWrCOvf9ZDQZ9NtAkDdBRoftmNn5+pbGy3242IwkZl
-	 Rm7POJjfbCAdlaCJl1GPcU+d+Cft7+s5OCY+WuCZz3UVIHGsSxCyCr6IQLrYwS54IYMbP
-	 qxyrEjIhvhJVrqcxy7GlDrglijgQF2/qS1tlAwE1+yH/CR+GOldcFfCh8znT77gz81A==
+	t=1796375577;
+	b=o/0miPWDPAzAIYZhAHrIPl0ku0vfWOXkl7Ce2eUqh/ILEWCg7GRFTjbMSVhawF00qhQ+
+	 Up/UDZBX5y310sH+TcqtCUx54XIryJ8GMwsEZhvdPcaDYrN5GL4uMMdKJM2HzeBlNUGRo
+	 QobNh8UR6e5XTABDdt48ugctrQXxaBzLQ3rxd7mAFTwlbc8Cpr5Q9FqSqha85svQZZ5AL
+	 3l1xOUknVNUDWswkqBoXCjML4SJxsa2/CWTGuA4pg7JCwByTYH6TtVPsDu8KhD5kb1UA1
+	 6Cm37f2WguqpWUJJ7CBDfdGSJJDpGsQj3EhSodMgq9QAYo4jjSzTuPrd1DkTviWDMeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375458;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=FVfKujGRaQIucF+lTHJg7g8YMDle9C3P/4c3H1u18Gs=;
-	b=fDqt4ugrFZjY7HFVHmmsY+Gp5zvr3pHhUeYIMUq7bg2o3OLIgUKeMF08rO84Ibal5z9j
-	 D2BDMJkYC1Wtabtx6B7g3hX1Slagx5H5wPDpe3vVqGbCoOd5dK3OwAbjbrvy3mBqqFhn8
-	 y8v9r53VHohnb8Ol9Y+Vrmd58XqBeHii7UkczrKRj7CwSgnjzthnyuPu2l3tj2gZJxOoi
-	 LcEDfXfLhHPRUtQ7xJnlyvEdZQWauGzCjgpzDWtBASselutcl60uybCGuCXI3bTsikGoX
-	 ijLtwhEI7bz55p4272/y/STmTM3etr3az/LyiXFKLi257g1QvDpcyoNUNxDcYNyyaWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375577;
+	h=Received:DKIM-Signature:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition;
+	bh=IFv8p/Lh1sJGAmEd42FA4KP8hdl2aM3lSZlMqDO9ozo=;
+	b=1rYMmuo7RcYjLDA3SMIZk07gMTy8yWnzFixftmsw8MRKqqXOY5zlg3OMztK/G0w5Glte
+	 7CDb24LDgZnlgMqLlgxkVJOyDNA6vWi1zvRjHWC4Y6PjX/Nue3tP5LXXVlBU0jxMUXkLZ
+	 GgV3daXFbJmAq1CQrMseM/ai4U8zmuI0RXfPQX6XdtmxbxhmpiNNUFNIB/uevbJCsl7J4
+	 qQI55RkHn/S+XElbD/OSverwvqD8IQgIwL1QJs/nwHlygAX7dtiBhWYBjRZUUMVvLZxM5
+	 9D7H4kvHfQe7MEbciX73rPh8Bk3S9+MpJKWyAFL2mnbDx2DT5y9yge5+LGt8vKQTvjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5WncLPD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaJHab83;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F594606A32C
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 09:10:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B49606A322;
+	Fri,  4 Dec 2026 09:12:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5WncLPD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 586CB1F000C2;
-	Fri,  4 Dec 2026 09:10:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaJHab83
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CDA21F00897;
+	Fri,  4 Dec 2026 09:12:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796375457;
-	bh=FVfKujGRaQIucF+lTHJg7g8YMDle9C3P/4c3H1u18Gs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y5WncLPDMMwJkOpPh2d5+2Oa+2pqW4gdXfjsdRD9Xltt+ORCe6nzbwj3FtxscTajN
-	 BRamz2bBOqtmVUSH3obMruoUEcppasPelJSCYLYgAe1Po5rJFPiMEJunMZDkGj+6r/
-	 vrUBNS1UumhuSPiswTHBDBSG0Bq4AInpmK64n8M2Ds6FzWpYQyKVj02KfuvUDG8u1g
-	 zYVNXiSGS8j0bJquXl0kdUZ4a4uZPqUczNABBnMnPxZMvnCGl6Y0K1teMmFOBYtwKl
-	 zTmlymT5u9iV4o3IC8U52oX++ks5Dm9mPQ3pxvWJ20D+TIkUVdYScXNptr0Ng9ywST
-	 jTqOE55Z8YKLw==
-Message-ID: <sashiko-outbox-249468@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v1 2/2] iio: imu: Add driver for QST QMI8658C
-Reply-To: sashiko-reviews@lists.linux.dev
-To: NanamiKite <nanami@yosoro.hk>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <tencent_9200994207A2F601959504D19340EC540707@qq.com>
-References: <20261204085504.184447-1-nanami@yosoro.hk>
- <tencent_9200994207A2F601959504D19340EC540707@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 09:10:56 +0000
+	s=k20260515; t=1796375576;
+	bh=IFv8p/Lh1sJGAmEd42FA4KP8hdl2aM3lSZlMqDO9ozo=;
+	h=Date:From:To:Subject;
+	b=ZaJHab835BtXPprBcJ49Ferk6Xjx0/MolGT6kFlSfkhqwT0tCQG34PosMt6ufEhGu
+	 Viap2oatg3+Yw7Ke3rx4zPC05IzGK6p/QMFDUchGrxLOxA3aA/H6FJRmhKVnLFs57F
+	 quHxM8imsWPaH0f4OHrzd1W+gUg2VH/YkxGqSojBhnBYa71u2f376OEs2spST9yyRh
+	 i1pqMIdo6PG4RmuqKG9IDlxSTZrMnF8PKULC7ugrbZ0kMabBOc3YFivgNZHUxZHMht
+	 U4GAUPvL6lyQGreKdZ096bodErytCkDzyUaVH5J5tni4zkGXpU/2YgIXlsAD5O/xND
+	 /D2MVkDnrHiFA==
+Date: Fri, 4 Dec 2026 01:12:54 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: soc@kernel.org, Arnd Bergmann <arnd@arndb.de>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Icenowy Zheng <zhengxingda@iscas.ac.cn>,
+	Kanak Shilledar <kanak.shilledar@axis.com>,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org
+Subject: [GIT PULL] RISC-V T-HEAD devicetree changes for v7.5
+Message-ID: <axKEFpB4qD-ReMkS@thelio>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,61 +60,54 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] iio: qmi8658: missing POR delay after regulator enable in
-  qmi8658_probe()
-- [Low] iio: imu: use named initializer in qmi8658_id table
---
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-commit a4708c7236bed9810ccaa2f7196cc6b1724f4a55
-Author: NanamiKite <nanami@yosoro.hk>
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-iio: imu: Add driver for QST QMI8658C
+are available in the Git repository at:
 
-This commit adds an I2C IIO driver for the QST QMI8658C 6-axis IMU,
-supporting 3-axis accelerometer, 3-axis gyroscope, and die temperature
-reads along with scale, 6DOF ODR configuration, and mount-matrix support.
+  https://git.kernel.org/pub/scm/linux/kernel/git/fustini/linux.git tags/thead-dt-for-v7.5
 
-> diff --git a/drivers/iio/imu/qmi8658.c b/drivers/iio/imu/qmi8658.c
-> new file mode 100644
-> index 0000000000000..6ccb67dcf7859
-> --- /dev/null
-> +++ b/drivers/iio/imu/qmi8658.c
+for you to fetch changes up to 7d750d5e30d6d260a74e00b0d681c9658e2c8655:
 
-[ ... ]
+  MAINTAINERS: matches th1520 in filenames for RISC-V THEAD SoC (2026-11-28 04:02:18 -0800)
 
-> +	ret =3D devm_regulator_bulk_get_enable(dev,
-> +					     ARRAY_SIZE(qmi8658_regulators),
-> +					     qmi8658_regulators);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret,
-> +				     "Failed to enable regulators\n");
-> +
-> +	ret =3D qmi8658_chip_init(data);
+----------------------------------------------------------------
+T-HEAD device tree changes for v7.5
 
-[Severity: Medium]
-Does qmi8658_probe() need a power-on reset settling delay after enabling
-the regulators before calling qmi8658_chip_init()?
+Updates for the TH1520 SoC and its boards:
+- Add the MISC subsystem clock controller node
+- Clean up th1520.dtsi and the BeagleV Ahead and Lichee Pi 4A device
+  trees with dt-check-style
 
-devm_regulator_bulk_get_enable() only waits for each regulator's own
-voltage ramp time, not the sensor's internal power-on reset latency.
-qmi8658_chip_init() immediately reads QMI8658_REG_WHO_AM_I with no delay
-or retry, so on boards with switched vdd or vddio supplies the first I2C
-transfer can NACK or return an invalid ID and fail probe.
+The binding for the MISC clock controller is shared with the clk tree.
 
-[ ... ]
+Also update MAINTAINERS: match th1520 in filenames with an N: entry
 
-> +static const struct i2c_device_id qmi8658_id[] =3D {
-> +	{ "qmi8658c" },
-> +	{ }
-> +};
+----------------------------------------------------------------
+Drew Fustini (1):
+      Merge branch 'thead-dt-bindings-for-v7.5' into thead-dt-for-next
 
-[Severity: Low]
-New struct i2c_device_id entries should use named initializers per I2C
-subsystem conventions, i.e. { .name =3D "qmi8658c" }.
+Icenowy Zheng (3):
+      dt-bindings: clock: thead: add TH1520 MISC subsys clock controller
+      riscv: dts: thead: add device tree node for MISC clock controller
+      MAINTAINERS: matches th1520 in filenames for RISC-V THEAD SoC
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_022CC05CE10=
-211C280F48ABCE864A0552A06@qq.com?part=3D2
+Kanak Shilledar (4):
+      riscv: dts: thead: beaglev-ahead: Cleanup with dt-check-style
+      riscv: dts: thead: th1520: Cleanup with dt-check-style
+      riscv: dts: thead: th1520-lichee-module-4a: Cleanup with dt-check-style
+      riscv: dts: thead: th1520-lichee-pi-4a: Cleanup with dt-check-style
+
+ .../bindings/clock/thead,th1520-clk-ap.yaml        |   5 +-
+ MAINTAINERS                                        |  21 +---
+ arch/riscv/boot/dts/thead/th1520-beaglev-ahead.dts | 119 ++++++++++---------
+ .../boot/dts/thead/th1520-lichee-module-4a.dtsi    |  56 ++++-----
+ arch/riscv/boot/dts/thead/th1520-lichee-pi-4a.dts  |  90 ++++++++-------
+ arch/riscv/boot/dts/thead/th1520.dtsi              | 127 +++++++++++++--------
+ include/dt-bindings/clock/thead,th1520-clk-ap.h    |  10 ++
+ 7 files changed, 236 insertions(+), 192 deletions(-)
