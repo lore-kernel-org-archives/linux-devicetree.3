@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366072;
-	b=CN5XWv7VeyDhBuLYTfGzsxsTBOBzeG00S3/DKZM9weD9woalD+RFrPcqIYJDQNbXbBzn
-	 h9J1vh6IGxvWkiblDs5JbsoAbp4TDxMNBwr5Zqrfk/TENySmPVb7kJvjisjfzQsaYHm0R
-	 pt6v8B/M5mXVgFSsy5640WpVYEB8vN6T1e8SnEXBoRG/XW2uBU4pHSLe2D7vuFgQl39BT
-	 abGXJrNKu9wdMlE6xjM2YTqCB8+q+4XJEZlLIDLMwUXe2UzYZ5XJiBDUPhtujEUBxiJir
-	 oXOpysUb9/2UJ9P/rldz64IcikhikE/gDo8iX0f78q6Of5irk83Ntw/U7+FDfSvTdfA==
+	t=1796366069;
+	b=BcrFNowYEFz4COgwRNuIGagvKb2B8rtdqwbETsv6pUAWbO9g7Rne6wWkGLSfhSGUR5lo
+	 F45tjaMz6PVnEoLlZsH7pNJLlLt++3ehcrlWwEySLG6mz9o3WZRexgsadO5eHa3xv7lSk
+	 iiiakMpU/oSJNu+TwVF0MstxNh6EV14iWhe6ZmlF4ml/AIdH2Ld6GihnYob2EL0i/U7Py
+	 Xm4gqK5PHuG8uEcmZU1grflOEdfpu/2hl/5lAkrVmqd0jx05uWDi2JJjYh9T4vW4+HomC
+	 VOcoSzsWqvRS0gfq9c3A3ZXayZZjHdgSvxWeTaBtrRY+PllzCHQSzl/WwA7JoF6anNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366069;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lunOqou37MXc/o4ezsdCJLAOBUkrRMIpkMcMJopCyTs=;
-	b=KsDj9dYkkcpNUFYFNV84eOT7CwIj+W17aRq1V2GbOxQLwggSOE2vUdx8BEVpLfR/3jcl
-	 UpGQoLh8JjFGc8S1NVFPufp08qiOrue+sZ8b7aajJ7DEvCCZxRuGjww45CZSu7p/2GYlo
-	 zz6q6Ice1JUh/tAkWoVrBsNIomPfjKbJbHm8UtCsvfYClR1SkzyymRyi6Std/yaR6tzml
-	 pzKoE7NcoY9dYb4bqOPpgmOPwVDr7DX0QncP5fkly8XZLPRGxFN8uRmAUaBXSq219Z2eE
-	 D1WwGYPSDHGKXB5XYM4KK20xGNc/im6ZFZFnxh9XIM2be11dgI4fQ5VzDGevTkzPuqg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zoynkAemJXmXw1Fh4zYuidiF+x9o2deDI+/Wi22B9nE=;
+	b=djss+B+vUXNxU+T0xDu98NwHuzriBw4VDWbwSVaRBmPlf4AtMN6itPAYZjWAYua3e46+
+	 TPMtKD4qI+su/p2sAjM0A3vbpphG6AAVLfPAbGrx/2wtQHQigscvfRvFc3L2bPSVjOY88
+	 R7vcWjYpuwkSKFnGAngKAdkMyQ5eFinHeSzBhwWrY5KA3M5rh841cwWgiP//Gi8gT0TJw
+	 QSF3GTW8k4uzsadusGUWU8+ajrx6WYJHyL6HaOcFIsBEbOi3rJQNKLLAt43g1ka5bzzsZ
+	 DLUN32+PauArqIbSWH0/k9FHjdn/ADetkQwyUhNLhMP+vVZDFd1t0U4VCN71dRIYbKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OiukdeGz;
-	arc=none smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PjlEKoKR;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F130606A684
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:34:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F130606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7692E606A333
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:34:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7692E606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OiukdeGz
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3ad0102edd4so5168461fa.1
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 22:34:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PjlEKoKR
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c1c0c8d61aso402604e87.1
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 22:34:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796366070; x=1796970870; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lunOqou37MXc/o4ezsdCJLAOBUkrRMIpkMcMJopCyTs=;
-        b=OiukdeGzC7RsB12J9f7yhRkhtcbqOScjzB0j26lAM5hB4tnuosU6+MEEuKGHxoksX3
-         eEkwXFGRyI0vahwVjor5n2cX7AhzQ/k5+j/yzrmh0fNmyc3yjsa4ygnMbGUza4uNcV+O
-         nP2V/QtDN7zjR6gvxiaQ6qXDo0OI/PZcHZl27WUophun7B80hqYpIfsSAugzSJ24zsxC
-         ef6iSnRlP4jTvtEkSrdDwAydcLveDURtX2DY45RJRov4Dky5M2QTaO5BfiX+dDKIdrJa
-         ul0ZnNfJ0Wdn8WX++QjwOi2k1I9PNeAbPM2T6UMdxByyUOYsQ0dClF80fNtAaR69KRQT
-         XQVw==
+        d=gmail.com; s=20260707; t=1796366068; x=1796970868; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zoynkAemJXmXw1Fh4zYuidiF+x9o2deDI+/Wi22B9nE=;
+        b=PjlEKoKRj26KIvnnbc/z8tvUHSs50z9wkqIm8b2qvmOLPsyJaDcwne6n4zjnGNacCO
+         DT7lVumS/T7L3y+b2irXmOWhh63UCAIxkw/ofzZaYbnV2iM0fUPPgW2H3PUUmI8Wzuux
+         t+MiJsXndeinhEuF1Y96CL5HcOBcVyNj32Njb+gvpsExMvXYpXEzGW2eodXN86quqi/Q
+         iWROOYMkK5bVlwTU/AruzsIumIpB/XRbKhNcUoxEWkx4nSO6IT0DrguIqM1ojakVmrpG
+         wdQm9aWccnE+OAaBwvSsfhB1qFkjs7Iphzet7bRS7sFzeRcyLYYHUskFMh0grrErYHsp
+         vsrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796366070; x=1796970870;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lunOqou37MXc/o4ezsdCJLAOBUkrRMIpkMcMJopCyTs=;
-        b=oST714Nnp8ht7oEEomSdIBKp/CftjAGz+enZOkdls1tZUnUH1jQtxvMhcx6DBfpHtF
-         Q47vsAdIsnI6x/G+bATu7wg6o3zkEUW8IaVYrm6ReJHc3fN7vJ1rByvAj8XN406z3C5T
-         bdYC2RwH/TOy4hEtkEt6zsNN017Y7uijA2cUmZY2t5M0sxV1ATHNuvjIqWj3lGpyMWkB
-         QiJ6vLqxMjUdN2NS6ZGppssJgO+cQzFQSlT1r5D5apyZi4XMhYOkyGi7wLsb5ca6tcCi
-         A0Y9coDUH9tItxc7ScCuCzDDjpBXG75YrhqExM2XwjdSAkpndT2MaeTYjG+YbnK8Zm8P
-         mIZw==
-X-Forwarded-Encrypted: i=1; AL+hErHQjRMTymLlIaIK/ujv6Salp/LbZtEejTTY0UiCWjWrpm37bXVvct6VChEjdyrmNnYvKlO/DfLXYDzg@vger.kernel.org
-X-Gm-Message-State: APuU4Z/MyR32EcJi0z7BdqvKjc0BvetJtAuXLziB1PlT6c/JU/sh04gN
-	Y2J48CqHidjzhqiNi9ror1RwwuwIrcWoUvcxMvOQA0Qz7gP/hpIVMXXQ
-X-Gm-Gg: AZFdTZdFCsEYDlVz6AZuUHj7NzITKOt5PkcFgj2qmt32Hfp9xGf+mh0goXHnM8VjK41
-	8bCjP/OgghHzoUIPNQ+PatBMeufHVgRwqIOXcM8QoRpcPJfe1J9z5YBMiWFf3nvZC6J3bI+s3Bg
-	nsRoCs+MxdMfGgQWG7kL90qyyU2KHJDf2Z/1pAHJW88G3AwZxFMYONNnatlryRrSgmQ2aHje97B
-	FNwQoz8r51uda545r8j2ZfL5H20at9GOiGbAQNRjiujlJivNlQtFGumYedg2bc3OcXmV76wDC3o
-	qhyEJktRxnPnnFI7jXm9eLGevhgS2E8cOmm0ttt2Fp9Z3HbxW4d1Z+l73xcLzaOTnDMerkCUbv1
-	wR9HIgDaUHcH312GKwAVZkiUSMBPkfdZRjn9isPimjPSyoqIuzKpg/YfWF4coJMgCoYQAIH7bNI
-	Ld14vd1pkeu56rTaMvKXggK6+/J5eXZjUkMnOOnVxbgpYlqI7edqQTWlqes+CSiZ4G4PDRY2vj/
-	W+5qfrArInn/8HXH5GXcDtWktI3e6quykDZuStU/Uj4Rt95XYR561+NY/jFmWa8s/w00D9TOVXR
-	tbyczQtu2ClYZkVXRD2MROD3zF1/2R/srPxGKKCuufoVLYrNQsIZ4eGK/yubMSXMugp04hCZXjF
-	DRottdCYKGQ==
-X-Received: by 2002:ac2:51d6:0:b0:5be:4386:806d with SMTP id 2adb3069b0e04-5c3861cc6d2mr221440e87.53.1796366070086;
-        Thu, 03 Dec 2026 22:34:30 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796366068; x=1796970868;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zoynkAemJXmXw1Fh4zYuidiF+x9o2deDI+/Wi22B9nE=;
+        b=ubPxwYTWYxl+LTIMAQMgfeToOmR84c64OAlJBHxb7LQhYubiBFZdCX+qOuWMdcb5Id
+         DyIMNzgQl5DwVO0N5KqDzFoQ3Ok2gKX1/vHEuZD68mTVq686d4TcRvPa2TmxwRxbVmOi
+         snR8x/m+TpDxc3hvKdM6ApB5009W3ZUwypBnzBo+KYqt3qV10gmEXdAgnPzrbgT5AZIy
+         9dx4NgZe9QPbVNAAh+P2LnlwzlbmTQbtZonSKpTPUm3eH1JxZ4DWW8LxWooBo1cjPhj5
+         1aLAUME9BfnyShcRaiYBpii/5gPpI8arxDmGHRF6BOmbAg+qpzdTlwMleDFsgGgQ0tzN
+         OsfQ==
+X-Forwarded-Encrypted: i=1; AL+hErGp0uLyo9jDlm939+FbxLZr193oqP19IqWHQncUA9mSQIbWCSJbwHsTRIf6qCcIz/fJq3/qo0M7+/pI@vger.kernel.org
+X-Gm-Message-State: APuU4Z8pRSOar12gt7CDDuzTLKptCxJPd3/XIDyFzU8KBNA097fDRwCZ
+	AS/hgODBLicqLbN/SJLmCKO0o0nqCT45qZRgJ/EkII78ZJqfTMElf0sm
+X-Gm-Gg: AZFdTZdAwSLZqPJ8Nsql/ngOZ2mVyoicnjLNqvbEjQIRC6r5FlIac00hHakhTDxohBR
+	YWsL1T2ZwBQC3hpOMfOFxI/YjdZ8LvONMlxB0zg4rajCFuz+o3fdghHwKqE/KUBKU/s+XBk+wS2
+	dYDOw2J9Rg2E9klIFhsuPQIk0WykEJuihPZbzqMOrV8P7zvdCwe95IYxDFXetKw45SkZjWlY3SH
+	JnrlbzXsDAfmd+SdLE0svQHaU1Iy8GJ8Oa8Y4krWdW+LRDWbmrkLRX3Cyw69mQhGaPU/D1vSxSs
+	cn2Bc7uA5RRVcAex7M+WTs/2/mPeUCU//6OjVC9JddJWlEFanQeKMAiuVEob3UAKt6itWqgLnoY
+	EJCRAbpOx+yM4h2USzKUz1IN34NC/tUkq3wIlWfaoT4D7TKmRO5NxmgWrhfLttCE69Pfq5cmXPo
+	fb0yGDunxWPaewfgigbkbbvkr4xbHOUvlq3Kmgx87sYVYmsedTBBvWBxFHn3wNUwTaN/YePq8Bb
+	d7NuSEmwwIxbXB1JJ366LG2vtWnp0xOmJ9hmX9yq+yCHDL1iF5rsS2VOsI2rYQSLwKs9EMaCA8u
+	4/4xpZLCfjxV7WD6610QYOjqEQdVgn9zAHlzZbcX0hWvqatuCpVygvX13IX3f7zKQGbYfwaLTPb
+	qiVxrZKHEog==
+X-Received: by 2002:a05:6512:108d:b0:5c1:597d:aa93 with SMTP id 2adb3069b0e04-5c386170899mr221866e87.24.1796366067554;
+        Thu, 03 Dec 2026 22:34:27 -0800 (PST)
 Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037ad2adsm4446611fa.26.2026.12.03.22.34.27
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037ad2adsm4446611fa.26.2026.12.03.22.34.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:34:29 -0800 (PST)
+        Thu, 03 Dec 2026 22:34:25 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Hans de Goede <hansg@kernel.org>,
 	Andi Shyti <andi.shyti@kernel.org>,
@@ -91,12 +91,10 @@ To: Hans de Goede <hansg@kernel.org>,
 Cc: linux-i2c@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] dt-bindings: connector: Document ASUS Transformer's Dock
-Date: Fri,  4 Dec 2026 08:34:13 +0200
-Message-ID: <20261204063414.63617-2-clamor95@gmail.com>
+Subject: [PATCH v2 0/2] platform/asus: Add driver for ASUS Transformer's Dock
+Date: Fri,  4 Dec 2026 08:34:12 +0200
+Message-ID: <20261204063414.63617-1-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204063414.63617-1-clamor95@gmail.com>
-References: <20261204063414.63617-1-clamor95@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,196 +104,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Document a hardware configuration that uses a GPIO signal to determine the
-presence and state of devices on the bus, allowing the system to
-dynamically configure a predetermined set of I2C devices as they are
-plugged in or removed used in Tegra based ASUS Transformers.
+The ASUS Transformer dock used by Tegra-based devices has an extended I2C
+bus where certain devices are hot-pluggable and their presence
+is indicated by a GPIO line. The set of hot-pluggable devices must be
+predetermined and static.
 
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+Tegra20 and Tegra30 Transformers have EC and dockram clients on this line,
+while TF600T and Tegra114 Transformers have hid-over-i2c keyboard,
+touchpad and EC here.
+
+I have tried to submit this patch in more generic way, but I was rejected.
+More details: https://lore.kernel.org/lkml/20251013060018.43851-1-clamor95@gmail.com/
+
 ---
- .../connector/asus,transformer-dock.yaml      | 171 ++++++++++++++++++
- 1 file changed, 171 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/connector/asus,transformer-dock.yaml
+Changes in v2:
+- schema moved to connector
+- added i2c child node into schema to describe i2c-controller part
+- added port node to link to tegra USB controller
+- added usb node to describe usb-controller part (hub, card-reader)
+- added connector nodes
+- added I2C and ARCH_TEGRA depencency in Kconfig
+- switched parent->algo->* with __i2c_transfer() and __i2c_smbus_xfer()
+- added gpiod_get_value_cansleep() check in interrupt handler
+- fixed parent_np and parent checks in the probe
+- switched of_find_i2c_adapter_by_node() > of_get_i2c_adapter_by_node()
+- added gpiod_to_irq() chech in the probe
+- added i2c-device parsing from dedicated i2c node
+---
 
-diff --git a/Documentation/devicetree/bindings/connector/asus,transformer-dock.yaml b/Documentation/devicetree/bindings/connector/asus,transformer-dock.yaml
-new file mode 100644
-index 0000000000000..ce9730b558e5b
---- /dev/null
-+++ b/Documentation/devicetree/bindings/connector/asus,transformer-dock.yaml
-@@ -0,0 +1,171 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/connector/asus,transformer-dock.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: ASUS Transformer's Dock for Tegra based devices
-+
-+maintainers:
-+  - Svyatoslav Ryhel <clamor95@gmail.com>
-+
-+description:
-+  A composite detachable dock found on Tegra-based ASUS Transformers. The
-+  dock contains an I2C bus extension for devices providing input and power
-+  management functions, a USB hub linked to a host controller with an
-+  integrated card reader, and one or two USB ports. Dock presence is
-+  indicated by a GPIO line. The set of potential hot-pluggable I2C devices
-+  must be predefined and fixed.
-+
-+properties:
-+  compatible:
-+    const: asus,transformer-dock
-+
-+  detect-gpios:
-+    description:
-+      A pin whose active state indicates that detachable devices are plugged in.
-+    maxItems: 1
-+
-+  i2c-parent:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description:
-+      The phandle of the I2C bus that this multiplexer's master-side port is
-+      connected to.
-+
-+  i2c:
-+    $ref: /schemas/i2c/i2c-controller.yaml#
-+    description:
-+      Container for i2c devices found in the dock.
-+    unevaluatedProperties: false
-+
-+  port:
-+    $ref: /schemas/graph.yaml#/properties/port
-+    description:
-+      OF graph link modeling a connection from HOST USB node to Dock.
-+
-+  usb:
-+    $ref: /schemas/usb/usb-hcd.yaml#
-+    description:
-+      Container for USB devices found in the dock.
-+    unevaluatedProperties: false
-+
-+patternProperties:
-+  "^usb-connector(-[01])?$":
-+    $ref: /schemas/connector/usb-connector.yaml#
-+    description:
-+      USB connectors exposed on the dock.
-+    unevaluatedProperties: false
-+
-+required:
-+  - compatible
-+  - detect-gpios
-+  - i2c-parent
-+  - i2c
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    dock {
-+        compatible = "asus,transformer-dock";
-+
-+        detect-gpios = <&gpio 164 GPIO_ACTIVE_LOW>;
-+        i2c-parent = <&gen2_i2c>;
-+
-+        i2c {
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+
-+            embedded-controller@19 {
-+                compatible = "asus,tf101-ec-dock";
-+                reg = <0x19>, <0x1b>;
-+                reg-names = "ec", "dockram";
-+
-+                interrupt-parent = <&gpio>;
-+                interrupts = <151 IRQ_TYPE_LEVEL_LOW>;
-+
-+                request-gpios = <&gpio 134 GPIO_ACTIVE_LOW>;
-+                monitored-battery = <&dock_battery>;
-+            };
-+        };
-+
-+        port {
-+            dock_usb_out: endpoint {
-+                remote-endpoint = <&host_usb_in>;
-+            };
-+        };
-+
-+        usb {
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+
-+            /* Genesys Logic 4-port USB2.0 Hub */
-+            hub@1 {
-+                compatible = "usb5e3,610";
-+                reg = <1>;
-+
-+                vdd-supply = <&vdd_5v0_bat>;
-+
-+                #address-cells = <1>;
-+                #size-cells = <0>;
-+
-+                /* Alcor Micro Corp. Multi Flash Reader */
-+                device@3 {
-+                    compatible = "usb58f,6366";
-+                    reg = <3>;
-+                };
-+
-+                /* Two USB ports are externally accessible on the docking station */
-+                ports {
-+                    #address-cells = <1>;
-+                    #size-cells = <0>;
-+
-+                    port@1 {
-+                        reg = <1>;
-+
-+                        usb_hub_p1_in: endpoint {
-+                            remote-endpoint = <&dock_usb_left_connector_out>;
-+                        };
-+                    };
-+
-+                    port@2 {
-+                        reg = <2>;
-+
-+                        usb_hub_p2_in: endpoint {
-+                            remote-endpoint = <&dock_usb_right_connector_out>;
-+                        };
-+                    };
-+                };
-+            };
-+        };
-+
-+        usb-connector-0 {
-+            compatible = "usb-a-connector";
-+            label = "USB Left";
-+
-+            vbus-supply = <&vdd_5v0_sys>;
-+
-+            port {
-+                dock_usb_left_connector_out: endpoint {
-+                    remote-endpoint = <&usb_hub_p1_in>;
-+                };
-+            };
-+        };
-+
-+        usb-connector-1 {
-+            compatible = "usb-a-connector";
-+            label = "USB Right";
-+
-+            vbus-supply = <&vdd_5v0_sys>;
-+
-+            port {
-+                dock_usb_right_connector_out: endpoint {
-+                    remote-endpoint = <&usb_hub_p2_in>;
-+                };
-+            };
-+        };
-+    };
-+...
+Michał Mirosław (1):
+  platform/asus: Add driver for ASUS Transformer's Dock of Tegra based
+    devices
+
+Svyatoslav Ryhel (1):
+  dt-bindings: connector: Document ASUS Transformer's Dock
+
+ .../connector/asus,transformer-dock.yaml      | 171 +++++++++++
+ drivers/platform/asus/Kconfig                 |  12 +
+ drivers/platform/asus/Makefile                |   1 +
+ drivers/platform/asus/asus-transformer-dock.c | 282 ++++++++++++++++++
+ 4 files changed, 466 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/connector/asus,transformer-dock.yaml
+ create mode 100644 drivers/platform/asus/asus-transformer-dock.c
+
 -- 
 2.53.0
 
