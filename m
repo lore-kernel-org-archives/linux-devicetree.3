@@ -1,55 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388298;
-	b=lS1XcJg+kM2maop1WAcwQF9a8KhUyaYrAJ8Q4yjVNV6MSBgLlY9/z5bUScYNz5ndgpI3
-	 46gJrH4CB99axWkix5WL88886+fp5nqCibtFiIaMEJDQ8CmC09Zoc01EXTrMGswa/Z/rj
-	 0ZiuEXb2QZ40IBnza7n+9fe4yGNPIVQ5PuimWSUaQiLxNvM1dm6RNg917DC3APapg1+WP
-	 YETbjkEjJCjejgvNdkm2HVOo4REAm4B4KPjr2obPLVeWeWGdr2w+xBYnUIGrnKyotGB9g
-	 F3CLc/9UiDhPyRXiZOcABdJxnujQOTNRE8wSjCXIAP6PjGLJ/h3AnX7zx1clogsqaFg==
+	t=1796388342;
+	b=qxgdepfZWym4kGvtpr8Mng5WU5y93r+CcPJxRtSooPInzLVi6UdfD8Kttn/69fvyPvB6
+	 s1jFoA2TRbSpYSKxYhdwl0pCzrMAgv2xZRSovFZlx5Ft97Bl7RgpBjSkc/XYPJn3pEX9z
+	 aPtk6EIArVmuZFjn3zked770XM6Z//P76H8m36z8kAvXi7ZmF1R9xJjRyKoR/siDZ6OAV
+	 M2rhqzAAc49BL5JPEZn2mt0xHPM1jD98AKcwDTmkZCCWXndPFKBRsxxd+1Chvcl/uXh0S
+	 XYMquWE8S0Px8e9w468b3EFqqE8AVg3U3wqWy9DjhaYVyEtW07TuKL/AhDJqnh392UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388298;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=yujL9iUl4S1C+nwXlDLSSb3+EC07ZCORLdubyEn37rM=;
-	b=a+3rKNzTizfAB7bBZizwrjDH6Ma901Ld/01xIkvzAxjrYSY9wL5/CUddj8qorpdONWZg
-	 K69MWhrJKmHH96gy1XInmRPLihwhdxJ95vyQ0I7sL6hOUwTKZ6dsA7D42PwJp9EoRLHV0
-	 3m0nMzOXfrqO94t05LrRa9x9qQ8W5JVA1awxTM/tqP/8F+2CQlQuZROcffmxX2pET1IyF
-	 LK/mF9/YN/L+Xo8PbNDqKbSIPPbqAs4SxRr1DO0Z2xUxHaTRhumuh1MnD7lrfv70j6RKw
-	 hyCsF/qLGZ5QV51DQ42vbyfPXWRhlrjaWSS6/Lp26XPVUfefHd31In3qsAyD52HyPBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388342;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MYrUzbcqTc1wx+dfzLJXC5+E4mIuoce11d0SXG+FsLM=;
+	b=mt2IiUVdHUNeRs5gcer7yG+SMBSYVw6MJpElTTdcGu9h8bEIDf04G4U+oXoUQ1pLS2HM
+	 zjkImGFLL6K1mHnvspgwftEYc4D/gfmstm37ozUMwxda8zny1nlMXsuCE3+njOL65EzrI
+	 //K1E5kENaUY9bxg02cFxmjxyzvYOoyUQwt813uo36iDeamb/HrxH2019Hglqhy0F04E3
+	 hidVqguwhhIjoAx//PZHnTMUFiGSoB27tpv9qvZ4znMHoWi7nNQzt7qeZGBUlhHbTOfJw
+	 ROQ6VOFq4a6X29Sx8WjLEVpXDlRHCXeqKFAmlNRLes4p01zdxzBBF2dwqzg7ZuiPOxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDtkeQIt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WsFqwFLg;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79626606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 12:44:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C53AA606A330
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 12:45:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C53AA606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDtkeQIt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4EE21F00897;
-	Fri,  4 Dec 2026 12:44:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388298;
-	bh=yujL9iUl4S1C+nwXlDLSSb3+EC07ZCORLdubyEn37rM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NDtkeQItab2AqwocuAIYLt/hFCjtDkNU055hf4afg0cwdN1RD+ZPq8GdJXO025j7u
-	 2bVBjELkLPklz+hK5zhdlTm/+F15V6U+DA0OjpTZKfEJr7S3mdU8bkaG5kczWX5CW3
-	 ZhD9Bzc+L7w+g9LdgRsMP+DmN/TJXvCSU/U+bkPB8xP+oFLKLs7cZQydKwNejMQg3B
-	 8TGhAr570I02/3BEv2M40CeEk0PIxW9ZylWCHcEyBN/dQd0wVTEhaG7UT8O6KAO6g3
-	 DwZBb76Jz8FXmnAksfbUwgw8s5HUgmUEd/9IAgE4/dKfm//ZpDeT6SotME3R/yfMTJ
-	 bgLwjc0h9BsfA==
-Message-ID: <sashiko-outbox-249832@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: sm7125-samsung: add thermistors
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Erikas Bitovtas" <erikas99876@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-sm7125-samsung-thermistors-v1-1-df7032c1aed2@gmail.com>
-References: <20261204-sm7125-samsung-thermistors-v1-1-df7032c1aed2@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:44:57 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WsFqwFLg
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so451651a91.0
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 04:45:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796388341; x=1796993141; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MYrUzbcqTc1wx+dfzLJXC5+E4mIuoce11d0SXG+FsLM=;
+        b=WsFqwFLgHIVZshJKsiZUGFAfixRvUWoRN9ZVt0nKsZUJlTxTvQojWdpNlPidE8YjQS
+         v0HSPjL+dTWQU7kkLTauejrzDp6vjvte+uNeOC4CRNWZz3Ep8k6xcx/keMHeCSvytfTT
+         r4PWU0/q4coUcCnvdeovBYd0aoW0SEtuVUMe5dQlgV4R5qfXjKV+AnczQLQD4wEqKwpK
+         khc8IjVJlA6QVStPceqMA3/GTxMZfECXC8MgbE/bozPLuIyQyZOOOC8TYbO9orth/uAK
+         +GxpF5Iu82niSN9/89mT6i7M/1jt0d6F5t3BbkFMBTg/J+19w1hJnUHSZIvRZTgswnb6
+         tJmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796388341; x=1796993141;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MYrUzbcqTc1wx+dfzLJXC5+E4mIuoce11d0SXG+FsLM=;
+        b=UNOXUu3H/N20z8DLrVm6f31NzwuVdUUTjdNsKFw/z//MgKLdZGBBAlbDsobgvrP/lx
+         1wkApkFmOClMTuG5wwt7cwqsXHY7UY2j5ESpSTAXlY+WkBKC0kuufj9myMVcU4VRlAcl
+         2pxSXzdR3zHin3QvAMi5XWKNWCxVJE5XDMZXP6bZexR0tLc5A1d2X3DAAkeo5r6kWRw1
+         riyqmokMVRZGktwskooflvXoDss1ar2OMrmt1x7X6Al89yNIFJxoTUx1wqVqa8mEzSzu
+         Su+296a+HKI7Dbns3hGuyQ/qP/oYhpass+wnKoZ8NThPtpmOO0m8fcr7q/+FwAO71EYc
+         s6sQ==
+X-Forwarded-Encrypted: i=1; AL+hErFJss08OhLKHYzRDsK6KbF6VYmduSuOMvX27Aj4tcs42vRv0clU2kPzWq9dWvgF56IqC3nM5hzzC1Ci@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZIJ/21nmUHM2pkUzulCMwGbFM8F3EH98XC5EDg4ZTuAKlf1RO
+	RxZcl6NK9SxS8Gyw26L1Db/NQVcuQ43aS6h4UikJK2LTE8CiBrQ8qhw2
+X-Gm-Gg: AZFdTZdAnG04xkYUMfQnLbpAek/GFU/Agtal7LYzUyafCqGwcMKHEGPZ149LL4++EIA
+	Zizj9VJ6C3/eUcL++ge2bMKwJXqEbBTPeNwWVhbCiPBfRBChBQSnOF20hKKv7g5iJcUpM0SpNRl
+	No0+f63neD9ujdFLSZjSPdRYBp86uUGulSxdbRizk3gsN6ScJujvDd0wCz+lMSgFOEs3pq3u+tE
+	5y4yZUDcqzXSiiZt4Be6TF7FklIqHg1PDoK9Be6+YeSbJuE8tEE7BW+S11+KUJaZG8yrzTe4mtM
+	+rMojBkYH9VeluCtW7+mUBJNoitntx0LSeCdzv4Z8TFDtns5YlXH9WDskI1kzfRlRCOR5PI1AkP
+	uRidJnXOB7CzuWqgJWxCHPK8/j0OOQtT10FGuXO6nEiYUFTycgQHkSJmBL1IT+eASnbh/lRLwZm
+	a6kwtBd5rp7MNZTOVQury9Vyxqc8jeLSKb5SoicUmNlV7pCqXUkm/x8IbYC0JQuc5UUSk/8qtm6
+	2yQQqAPMDIGPwGFrAN3iP8DDL+lfigGyhFFXVjLrHZqJGovc5ZyXf9dsQPd4m20MLPhHOTFCz6e
+	qUco9FVGPgDg/LI6Od5tvR5V7IULw1FlveXO9d649PQ8c2TMrlyM/fyz2I9C+BP7nHBATn2ovZW
+	+zA==
+X-Received: by 2002:a17:90b:4a06:b0:3a4:77b8:1770 with SMTP id 98e67ed59e1d1-3b5e063ee0emr1757844a91.15.1796388340599;
+        Fri, 04 Dec 2026 04:45:40 -0800 (PST)
+Received: from LDYT9Q2G2M ([2a09:bac5:cad4:154b::21f:db])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5dfd04e53sm1684971a91.2.2026.12.04.04.45.37
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 04:45:40 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Emil Renner Berthing <kernel@esmil.dk>,
+	Hal Feng <hal.feng@starfivetech.com>,
+	Drew Fustini <drew@beagleboard.org>,
+	linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zhiqi Zhang <zhiqizhangg@gmail.com>
+Subject: [PATCH v2 0/2] pinctrl: starfive: jh7100: validate pins/pinmux groups
+Date: Fri,  4 Dec 2026 20:45:29 +0800
+Message-ID: <20261204124531.80365-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,61 +102,32 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: qcom: missing high-impedance pinctrl for
-  ADC5_GPIO2_100K_PU
---
+The JH7100 binding documents each pin group as using exactly one of
+"pins" or "pinmux". This series encodes that rule in the schema and
+keeps a small driver-side validation helper so unvalidated DTs do not get
+silently accepted.
 
-commit 81475f753ef96794d320afe13c002f6726fe87e1
-Author: Erikas Bitovtas <erikas99876@gmail.com>
+OpenAI Codex helped draft this revision, and I reviewed the result.
 
-arm64: dts: qcom: sm7125-samsung: add thermistors
+Tested with:
+- scripts/checkpatch.pl --strict --ignore UNKNOWN_COMMIT_ID --git HEAD~2..HEAD
+- gmake DT_SCHEMA_FILES=starfive,jh7100-pinctrl.yaml dt_binding_check
 
-This commit adds PM6150 ADC thermistor channels, ADC thermal monitor nodes,
-and thermal zones to the SM7125 Samsung common device tree for the Galaxy
-A52 and A72.
+Changes in v2:
+- Add schema validation requiring exactly one of "pins" or "pinmux".
+- Factor the driver property presence/count checks into a static helper.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi b/arch/a=
-rm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-> index 59ef4921f31e9..be8ab2fd8602e 100644
-> --- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
+Zhiqi Zhang (2):
+  dt-bindings: pinctrl: starfive,jh7100: Require pins or pinmux
+  pinctrl: starfive: jh7100: Reject malformed pin properties
 
-[ ... ]
+ .../pinctrl/starfive,jh7100-pinctrl.yaml      |  6 ++
+ .../starfive/pinctrl-starfive-jh7100.c        | 61 +++++++++++++------
+ 2 files changed, 49 insertions(+), 18 deletions(-)
 
-> @@ -379,6 +437,72 @@ &dispcc {
->  	status =3D "disabled";
->  };
->
-> +&pm6150_adc {
+-- 
+2.54.0 (Apple Git-157)
 
-[ ... ]
-
-> +	channel@53 {
-> +		reg =3D <ADC5_GPIO2_100K_PU>;
-> +		qcom,ratiometric;
-> +		qcom,hw-settle-time =3D <200>;
-> +		qcom,pre-scaling =3D <1 1>;
-> +		label =3D "sdm_skin_therm";
-> +	};
-> +};
-
-[Severity: Medium]
-Does pm6150_adc need a bias-high-impedance pinctrl state for
-ADC5_GPIO2_100K_PU?
-
-Unlike the dedicated AMUX thermistor inputs, ADC5_GPIO2_100K_PU routes a
-PM6150 GPIO pin into the ADC analog mux.  In pinctrl-spmi-gpio.c,
-pmic_gpio_populate() never clears PMIC_GPIO_REG_EN_CTL; the digital pad is
-only disabled when pmic_gpio_config_set() applies bias-high-impedance.
-
-Without a bias-high-impedance state in pm6150_gpios bound via pinctrl-0
-and pinctrl-names =3D "default" on pm6150_adc, Linux neither disables the
-digital pad nor claims the pin in pinctrl.  If the pin is enabled in
-hardware or claimed elsewhere, it can corrupt sdm-skin-thermal readings.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-sm7125-sam=
-sung-thermistors-v1-1-df7032c1aed2@gmail.com?part=3D1
