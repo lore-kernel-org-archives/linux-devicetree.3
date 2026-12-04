@@ -1,113 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380098;
-	b=mwod2UvlztKh1cuB/DrXqRpI87pi9naK05VTiVs1roIG1LleQoluZswhMrHIgCLi7C+G
-	 0I+iW6ZlT2zkujFrt/h88nTko+5n+mE95W/j4NJ/HERI6x+HVLvzvA9eGv/u3qPXeYSby
-	 dTruD4ktUOY5weYH+jkRZIog/DNMjOURIwUBdqYRv2in97FIK83OP9MkFiso+7AJApTYa
-	 eX0QvQ3kwgnpQLz+cF2urZ+3Pp5PcxnNTWnesT03wqplHLDY93uhWADkEfzSLIV6v0pId
-	 eT2SlzD8ZwR30KUzWB8sJv/RzRJszU++LbUx8bAU8JQR5pviHxCPWdionYEDUJRDdGQ==
+	t=1796380148;
+	b=JmZ3iyne0kVU9KcmoVvo1ON/gnAWzDuS7v9/mb9HQXtHhK3L95o42ILg3PMJYPXiy5TX
+	 TCfbb/v8qrG0w9DsvJXFg3iBSHnmvyPKMd89Q92bE1qBo/ymW2U8hijnuHPcaP6QXC6eS
+	 s00gK+lEBtij9NfhgdPtyhwxCZGIqW1XQUv9S2yPXQq/OSeyEOqgzt1VTcsS0lmPaDuj8
+	 1TsRrxA4AiULr1LbWQ9brcS/rCIpuBwgmvnkw/VVWNB919VSCReqoAKqgfJYWugixWkYv
+	 41ZHee8vJG7+ACxP4ZGe8iOEZeqIa7nkzw3M6E+PHTNDLm5e4RmWPLu6gW2WcfYlkiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380148;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=s3DDp37ACVyZrqZArjBDJO1FV/TkF6+w+0R1EYBFMdE=;
-	b=l6rChJSLPaT8jJEyZt89JNb5CHHheBIQiITQWgMWfh124oOs9KfidUqUtmaO706BexF0
-	 bObBbCvk1pS23YAbAej3V1ZeYT+sNF71gbR64L2J502btOYmrkDl+MxhGOxFsmw0g3TGm
-	 foqz55OjuZlOqxEg7bCmbEIO297BkyEkaJ4D6B0FYPtzp4tlisFStNMacyUG89baq6/hC
-	 LVkl0znmD8vGSOFL8q/o5jXr4YNmSwkMuqyxVxv9FPXIM3wyRqLn+1B3LB1HwAGlCY7nf
-	 QSNAGFx1XFauAHQaYo3KsOdI3vL2VR5MHaBmtqgOjZA73ywWer5N6CjNbz/5Au0Ui5Q==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=1NjAQS6EovJ97cf/W+wN+b3pY9qQxoiYZ1PXeX45G9o=;
+	b=4UOKJzcQ27Z3ylxMRU3m/CcLykKpA0ZB8Nai8CIkU8yKkT0lQr+0ciEjPw8QUwDeQOz2
+	 fGa3sUNBAXokITf2EbgxqjIgnosy2PonJe2JFZjkG4NbJOTpxeBzUZr/i9+QEyDQ9B/VX
+	 9tOrOuorMHQdVDO/6xWWOs2aAGlrGzoHB89EXv1jznO3zFB6tKBNG8UIXZ6B6olXanZwA
+	 QyGm8E5BpQ3UvTYDk6r+7+YyJbnLf/JjVFIjC1HOTKH0XkPC28x/bEXZDmjqsGWOQB59V
+	 n1qCq+i3j/Q8zr029FkfQApfRhPqwVS7c782nr8sj4/lA5EmS/kHhnFTrRYp4TSCVmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JyxDuwtl;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LiNZpNOD;
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 143D1606A32C
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 10:28:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 143D1606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7695A606A332
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 10:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7695A606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JyxDuwtl
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-498f5fa5103so483640f8f.2
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 02:28:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LiNZpNOD
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-86210f31496so525698a34.2
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 02:29:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796380096; x=1796984896; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=s3DDp37ACVyZrqZArjBDJO1FV/TkF6+w+0R1EYBFMdE=;
-        b=JyxDuwtlaWyyW0OoQTFndVusN/BDMt1yy2gRYxpzAMejRA2dNM5w+rjkYyebqOC1vB
-         XqqRl1loMZ9TirFP9rOCxekoSZzOjqEFgBcbRIgsCeCsYqgvlNpEC8/MR4s33dh5fqc4
-         b2GlB9D/0RxO706UFumH+nczED8F9OtA0h/xaz1gTvzSsk74EcW7tE5Doc8zusbW5Qpo
-         okOeOEvmhwXIuSG6WH8xpqyXNJrEeDvitDHHBHt9GKctAX90OY0gzhbMRDIU9UBKT4p8
-         LeK292Kq6PwQU6X5xUgj/FY2OWtVunbFnpxk8UZnMBX79vRDfr20NGmOr7otYOAeGhUL
-         7C0A==
+        d=gmail.com; s=20260707; t=1796380145; x=1796984945; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1NjAQS6EovJ97cf/W+wN+b3pY9qQxoiYZ1PXeX45G9o=;
+        b=LiNZpNODX3ssztDfcyYx/i94gA70MNYJyqnxdoppkKwYqdDlkwhK/BLjCczGBjYMIS
+         RgCWsdPqBwgZ3AwBdZQv6IaqixCqsLKoyIBKLS2Eyp/iCbmKhcbRRQTYaN8hLB9TYPwf
+         tDyszYxDr74DSkHsKy4Q3HVCEw/9v2Mx7ED3IGmJTuHaG2O4LIO/SyMzBxWILvlGDEP8
+         enMEpyWPqMR1DeWk07QpzCZ30AkuAHQAcfw5zgru/2thMD/ECOvTC92vZusqF9wJuCLp
+         vL6Xrhfe1F1A1hb3auc2hcYEBYk5JVUfz88NelXBJe3g2UtudP9psBG5QsAx1s+lroji
+         sQYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380096; x=1796984896;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s3DDp37ACVyZrqZArjBDJO1FV/TkF6+w+0R1EYBFMdE=;
-        b=CfysdRFXgN4T1InWEZlTDqTWs4tfw9I2kcW8q2C88zPPC33Y7aRLoYT0xrL7V4FQ+Z
-         cvD4Wb3QR611BT91b7wjxU2xd4npX5EGP2EUuYg11PQyBFsX7eZH4K4P8c6zPJa+yCjS
-         W7lkSTq3GNKoK/nFvKPST4WFjzP78Rut8340tCfn0l629kBHS8WjSgrMnozPfHGFhYIQ
-         /pxzD7y108oQSGoLKoGXP4/zwT9NCO5RZ+lqd5b2RXAsB6OZKPJFtKx76+jR/9CXjSqf
-         0U+eSVVpV0Jjl6I5h6haOR4oUe9t7+8ZKzxqzGiwC3chzMHvdkzyMATNegd7kbl811uv
-         whIg==
-X-Forwarded-Encrypted: i=1; AL+hErHVh761HGUJDmegGKmCBtLRfOQegbZo78Ba56c2bSkOj7E6Cbpb1w0uC3m9QKaoBnfl2MCEaDuk/vC0@vger.kernel.org
-X-Gm-Message-State: APuU4Z/MRDorcfcSL0Jw/+YkFZm3C/VEFxooW4sgC4ZXHd0FD8+Ysb3O
-	7A4oDOrnhPpnaPPsI9JwI3cXTG1Z2kHiqHZJk9/MjUVph67diPYx75k=
-X-Gm-Gg: AZFdTZeF3p/AAdDn15MHHkl5WwSWokvB/BE3lmTHaJvnvDa2Cw9053GJjKvzR/bMljN
-	G2J4ccz34VLtfpNtL3nvFV+M/zBOO6Ioa7hywczD3t7V4ZbBBGqJTwfzO4f8so6+AlQsAM99gI5
-	LsfJPwYHq3T2Lb10DU6K31hiTJXXPmcK0xiFloChfNJhLL2oiLDU+stGQVP98IuV1xtOGSCtrrH
-	aspJUuMwA+LQIpLhhSzIwDKCKFijFobj6xQmImSPgYGCOEW4PrhC6zzTLkC1aNu2foOE0r1gBfI
-	GvasTMPDhNIRz70OLzw4R/VGSvBEkWaqnrDSBUcEfjc5/XQewK3USMC69tgjJp1mskU5rPiFaAK
-	4uTGHUyjoZKaHMcGO+pVF+p3FCm2ONlNof3fucaJblwKSabLlGon7u7U+pg7x/Fx+0hC2tmc3tB
-	vLAgeQLNLcs66DCD2nv0s40rfPeuSsJPepo96LiE3pFA8euWJ/GGF8aJY9YnPbpoV+MxQf0x40f
-	gZ/WNddeYCl+EmQELJGFGddtbLMkyiyEDPLXOVDGQJYRjHpQjEHOpCfn/q1+KGhzq/BHMlF0J53
-	2ssdwAbY3UXvSD6ZrqN3RNatCNw9+0vb2ThCusp4fyTafGEHAjNJMHgJzg7S1pBolotyZbEWzbE
-	SKvx9lQPyq1z8Z2Nm
-X-Received: by 2002:a05:600c:8b70:b0:4bb:680f:9a3 with SMTP id 5b1f17b1804b1-4bbeb6fcb33mr27137665e9.2.1796380096339;
-        Fri, 04 Dec 2026 02:28:16 -0800 (PST)
-Received: from localhost.localdomain ([151.57.87.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00df154sm157625515e9.14.2026.12.04.02.28.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 02:28:15 -0800 (PST)
-From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-To: Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Sandy Huang <hjc@rock-chips.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>
-Cc: Damon Ding <damon.ding@rock-chips.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jiaxing Hu <gahing@gahingwoo.com>,
-	iommu@lists.linux.dev,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in the DRM IOMMU domain
-Date: Fri,  4 Dec 2026 11:27:53 +0100
-Message-ID: <20261204102757.47697-4-pavone.lawyer@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204102757.47697-1-pavone.lawyer@gmail.com>
-References: <20261204102757.47697-1-pavone.lawyer@gmail.com>
+        d=1e100.net; s=20260707; t=1796380145; x=1796984945;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1NjAQS6EovJ97cf/W+wN+b3pY9qQxoiYZ1PXeX45G9o=;
+        b=zmQjbc/XVyjI27pSGkq3VFwSbTXpOTfU0N5dLbBljrQ7yy1o4OXme/+N5rdyfEO3BE
+         8zOkToCQ7n82Ctv3rFkt5vkNFSAvLVGj2+bzmXcMUAhLstOhkJ3Lqx/2GK9soigaIJ39
+         ww9ukDORXoGq7KyT+C5eVBIzSB1QwkwObypXKYqGl0c4tjuFAe0Qka14bBSBbqp0pSdB
+         zTfaYcepdVBhp9F7GO62Tdr+JnefGeEP1ddO7q+0UsYTgIReMKYcIYsT1UQzWN+QGRF9
+         ZxTFXdpmg9zOZnbIZZlEpLGpZXcbTuXagfp/nQb9vzsLLz5se92uMUIEAgc6tbq7AnnF
+         qW3Q==
+X-Forwarded-Encrypted: i=1; AL+hErH94QjPRRP8gViMf6k22bxWCHzSMd7aAnKa7nn4QoXukK9EaVXLgs9bmwlMyfjMt+JNEuJ/V7nu54IG@vger.kernel.org
+X-Gm-Message-State: APuU4Z9mmwY1mEBEm6EvzTHelwLJBHuwQk5WVQzy940TLOycKr82s5Du
+	uT89ipxL3KnT02VkLUyYawIK6l3tdKZGEdqM6m/zt4po065G6NkaAS4W
+X-Gm-Gg: AZFdTZdi14cbwcZvVktiffw0ABS2ZdILf8PdVJHZzcQmEp8bZjicR9YRlPBs4gBxAjt
+	rZdWLySLunJqhHtX52oPtLpkaReB1mzijvpc0oq+AaGtgmzJGWtOMMhrefoQsCB/7e+oMpMSeIp
+	fQtL2n9UT5aH+EvmyoXifEKcNlOpb5cTaREsQoDUuhHuAvEZyis8+kd4/IfArj2UizxKVeG4PwL
+	x2ZXX54siyS6mG6dNZWble6CuEdXNl+NzqintyjQIVEcb486M69EsMaUv4DGpgNeoDfQIFC56XA
+	j4PDaNrA6Ji9wQCUQV5ALUjczykwcbxJhnlObBH/3uVBGxieleaHiIfNpK4qb2zOb/ZLQE9x1DQ
+	7rLY5uqYV+DGibAdrbrdQjwN230wp2KXC9MHzDsaA4d5FSmwMZGazK3IoAzxH8tOqutsiNGDqyu
+	158JhS5SpgK9zPKhS6ezxFbWPJ1ZJblab+ombonA/xRzlpR7X3xlaMnrWdJ/9Jpe3XUdku7DQ1w
+	AXUTqW5UWOdsAjSQJqT9QGecAjgH5w5XYHKobI02FYVs1R9cah8oPVmhJO0+kZNgMa767ScrFfn
+	maBfhtq+j+yM5P0eiMFIojbyAVQIzx/gwLvYYRS5nUp/IkrjCEg9+L8YQs0WYf0WEfaL9YohxGH
+	blcxtaUpVPDdhTBqJMXwTyAAl2EY+LlVugS0sMgrIqN6++XbQlJtn0yNiFoAygGzgATAsXgAeLA
+	/cZB3uhi06x0YYmfK3V2qGGrUfro7vYQXsituN1lf/bdLBgiGnQXppyQ==
+X-Received: by 2002:a05:6830:2e13:b0:806:9a8d:4b9b with SMTP id 46e09a7af769-863f89ae9eemr1930179a34.15.1796380145289;
+        Fri, 04 Dec 2026 02:29:05 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81fad14sm1747533a34.9.2026.12.04.02.29.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:29:04 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v10 00/11] serial: 8250_dw: share RX trigger setup and
+ describe Allwinner UARTs
+Date: Fri, 04 Dec 2026 03:28:45 -0700
+Message-Id: <20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -117,324 +94,247 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43T2a7TMBAA0F+p/IzB23jpE/+BeBhvt0a3zSVJC
+ +iq/844FSJKRYSUFyfOGXuWdzaVsZWJHQ/vbCy3NrXhQgspPhxYOuHlpfCW6QVTQlkplOLTNZ7
+ bzE9WWn7Fcea11YHfJE+ANeVaIEXB6Pe3sdT2c7G/fH2s6d9vJc3d6ztObZqH8dcS/Cb7vj9h9
+ L/D0CN4MagjFlUi+s8vZ2yvH9NwZj3MTf0vpAjCKiBoEMZq2EJ6DZkdSBOkvK1JRp90klvIrCG
+ 3AxmCsnZFSF+zQLuFYA2FHQgIAh2N1lhirE85sn8hknYg26/WCxu1sVGkLeTW0F6yHUEpFGV8t
+ h6ec+TXEOxAniBpqCBZRelN3EJhDe3lKBCkq9DByozF4xq6P/p1LN+vNBLzo4lZxKlw+k7g8VC
+ LrdVnyNZBEtIFHQM1k8zSCoCcDaIDZQxbT9LxsO3LPn/4yr0CKv0PnhvN4DD2A0KV1oeSBaA/U
+ un7kXBOp4UJGHSA5CQkFauLMWGBmCk4ah2yqwqrVTYsOVnOHUe8pFMfvcfFPj2lRLD7/TcQuD0
+ VEQQAAA==
+X-Change-ID: 20261022-submit-h616-uart-fifo-v1-c5afcdfe5cb0
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.17-dev
 
-The driver attaches the VOPs to its own IOMMU domain. A framebuffer
-left scanning out by the bootloader has no mapping there, and the VOP
-faults on it until the first new frame is latched.
+DesignWare UART receive thresholds are one byte, one quarter full, one
+half full and two bytes below full. Describe this mapping in dwlib so
+CPR-described DW and LPSS ports use their actual FIFO depth when reporting
+or setting rx_trig_bytes. Widen the 8250 threshold tables, setter byte
+counts and sysfs parser to 16 bits to support larger DW FIFOs, including
+the 2 KiB configuration.
 
-Collect the reserved regions of each VOP at bind. Before any VOP is
-attached, merge overlapping regions, keep the result out of the drm_mm,
-rounded out to whole IOMMU pages, so that no GEM object gets those
-addresses, and map the direct ones 1:1 in the DRM domain, with the same
-rounding as the iommu core.
+Enable the same interface for Octeon using its fixed 64-byte FIFO depth.
+Expose rx_trig_bytes for ports supplying both trigger callbacks, including
+port types without a static trigger table. Retain Octeon's special register
+accessors, optional-register probe bypass and existing DMA selection.
 
-A direct region outside the aperture, or overlapping one with a
-different prot, is not mapped, with a warning. The mappings stay until
-the domain is freed, because the driver does not know when the old
-buffer is read for the last time.
-Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Reuse the same trigger setup for the Allwinner integrations. H616 has
+fixed 256-byte FIFOs without a readable FIFO-depth register. A523, A527
+and T527 have different depths across their UARTs and report each port's
+depth in the FIFO Clock Control register. Select the fixed platform-data
+depth when provided, otherwise read FCC, and validate the depth before
+building the threshold table.
+
+Dedicated compatibles select the Allwinner configuration without probing
+overlapping optional DesignWare registers. Keep PORT_16550A, configure
+automatic flow control, preserve BUSY-safe integer divisor programming
+and keep the UART clock gate enabled during termios changes. The sunxi
+setup uses PIO.
+
+The series first prepares setup error propagation and platform callbacks,
+then widens and shares the 8250 trigger conversion, enables callback-based
+sysfs controls, and adds common DW setup and Allwinner bindings and driver
+support. The SoC DTS changes are deferred for a separate submission through
+the platform tree.
+
+Based on tty-next with the RX trigger callback-lifetime and DesignWare
+BUSY-safe divisor fixes. Platform setup runs before installing the
+BUSY-safe divisor setter.
+
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/gpu/drm/rockchip/rockchip_drm_drv.c | 227 ++++++++++++++++++++
- drivers/gpu/drm/rockchip/rockchip_drm_drv.h |   6 +
- 2 files changed, 233 insertions(+)
+Changes in v10:
+- Rebase on current tty-next and the rebased BUSY-safe divisor fix.
+- Kryštof Černý tested the CPR-derived thresholds on RK3328 with v8 [0].
+  Arun Iyengar tested v6 patches 1–7 on H616 [1].
+- Link to v9: https://patch.msgid.link/20261109-submit-h616-uart-fifo-v1-v9-0-3f03961dae8a@gmail.com
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-index ba417f7e9e474..95eebd2d3e060 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-@@ -13,6 +13,7 @@
- #include <linux/module.h>
- #include <linux/of_graph.h>
- #include <linux/of_platform.h>
-+#include <linux/overflow.h>
- #include <linux/component.h>
- #include <linux/console.h>
- #include <linux/iommu.h>
-@@ -88,6 +89,224 @@ void rockchip_drm_dma_detach_device(struct drm_device *drm_dev,
- 	iommu_detach_device(private->domain, dev);
- }
- 
-+struct rockchip_drm_resv {
-+	struct list_head list;
-+	u64 start;
-+	u64 length;
-+	int prot;
-+	bool direct;
-+};
-+
-+/* A merged range, kept out of the drm_mm or mapped 1:1 */
-+struct rockchip_drm_range {
-+	struct list_head list;
-+	struct drm_mm_node node;
-+	u64 start;
-+	u64 end;
-+	int prot;
-+	bool mapped;
-+};
-+
-+static void rockchip_drm_collect_resv_regions(struct drm_device *drm_dev,
-+					      struct device *dev)
-+{
-+	struct rockchip_drm_private *private = drm_dev->dev_private;
-+	struct iommu_resv_region *region;
-+	struct rockchip_drm_resv *resv;
-+	LIST_HEAD(regions);
-+
-+	iommu_get_resv_regions(dev, &regions);
-+
-+	list_for_each_entry(region, &regions, list) {
-+		if (region->type != IOMMU_RESV_DIRECT &&
-+		    region->type != IOMMU_RESV_DIRECT_RELAXABLE &&
-+		    region->type != IOMMU_RESV_RESERVED)
-+			continue;
-+
-+		resv = devm_kzalloc_obj(drm_dev->dev, *resv);
-+		if (!resv) {
-+			drm_warn(drm_dev, "cannot record the reserved regions of %s\n",
-+				 dev_name(dev));
-+			break;
-+		}
-+
-+		resv->start = region->start;
-+		resv->length = region->length;
-+		resv->prot = region->prot;
-+		resv->direct = region->type != IOMMU_RESV_RESERVED;
-+		list_add_tail(&resv->list, &private->resv_list);
-+	}
-+
-+	iommu_put_resv_regions(dev, &regions);
-+}
-+
-+/*
-+ * The range kept out of the drm_mm is rounded out, so that no partly
-+ * reserved page is handed out. The range mapped for a direct region is
-+ * rounded like iommu_create_device_direct_mappings() does, so that it gets
-+ * the same mapping as in the default domain; it may be empty.
-+ */
-+static int rockchip_drm_resv_range(const struct rockchip_drm_resv *resv,
-+				   u64 pgsz, u64 *start, u64 *end,
-+				   u64 *map_start)
-+{
-+	u64 end_excl;
-+
-+	if (check_add_overflow(resv->start, resv->length, &end_excl))
-+		return -EOVERFLOW;
-+
-+	*start = ALIGN_DOWN(resv->start, pgsz);
-+	*end = ALIGN(end_excl, pgsz);
-+	if (*end < end_excl)
-+		return -EOVERFLOW;
-+	if (*start >= *end)
-+		return -EINVAL;
-+
-+	*map_start = ALIGN(resv->start, pgsz);
-+
-+	return 0;
-+}
-+
-+/*
-+ * Add [start, end) to a sorted list of disjoint ranges, merging it with the
-+ * ranges of the same prot that it overlaps or touches. An overlap with a
-+ * range of another prot is refused.
-+ */
-+static int rockchip_drm_add_range(struct list_head *head, u64 start, u64 end,
-+				  int prot)
-+{
-+	struct rockchip_drm_range *range, *tmp, *new;
-+	struct list_head *pos = head;
-+
-+	list_for_each_entry(range, head, list)
-+		if (range->prot != prot && range->start < end &&
-+		    start < range->end)
-+			return -EBUSY;
-+
-+	new = kzalloc_obj(*new);
-+	if (!new)
-+		return -ENOMEM;
-+
-+	list_for_each_entry_safe(range, tmp, head, list) {
-+		if (range->end < start ||
-+		    (range->end == start && range->prot != prot)) {
-+			pos = &range->list;
-+			continue;
-+		}
-+		if (range->start > end ||
-+		    (range->start == end && range->prot != prot))
-+			break;
-+
-+		start = min(start, range->start);
-+		end = max(end, range->end);
-+		list_del(&range->list);
-+		kfree(range);
-+	}
-+
-+	new->start = start;
-+	new->end = end;
-+	new->prot = prot;
-+	list_add(&new->list, pos);
-+
-+	return 0;
-+}
-+
-+static void rockchip_drm_unmap_resv_regions(struct rockchip_drm_private *private)
-+{
-+	struct rockchip_drm_range *range, *tmp;
-+
-+	list_for_each_entry_safe(range, tmp, &private->resv_maps, list) {
-+		if (range->mapped)
-+			iommu_unmap(private->domain, range->start,
-+				    range->end - range->start);
-+		list_del(&range->list);
-+		kfree(range);
-+	}
-+
-+	list_for_each_entry_safe(range, tmp, &private->resv_holes, list) {
-+		if (drm_mm_node_allocated(&range->node))
-+			drm_mm_remove_node(&range->node);
-+		list_del(&range->list);
-+		kfree(range);
-+	}
-+}
-+
-+/*
-+ * Keep the reserved regions of the VOPs out of the drm_mm, and map the
-+ * direct ones 1:1, for as long as the domain exists.
-+ */
-+static void rockchip_drm_map_resv_regions(struct drm_device *drm_dev)
-+{
-+	struct rockchip_drm_private *private = drm_dev->dev_private;
-+	struct iommu_domain_geometry *geometry = &private->domain->geometry;
-+	u64 pgsz = 1ULL << __ffs(private->domain->pgsize_bitmap);
-+	struct rockchip_drm_range *range;
-+	struct rockchip_drm_resv *resv;
-+	u64 start, end, map_start;
-+	int ret;
-+
-+	list_for_each_entry(resv, &private->resv_list, list) {
-+		ret = rockchip_drm_resv_range(resv, pgsz, &start, &end,
-+					      &map_start);
-+		if (!ret)
-+			ret = rockchip_drm_add_range(&private->resv_holes,
-+						     start, end, 0);
-+		if (ret) {
-+			drm_warn(drm_dev, "ignoring reserved region %#llx+%#llx: %d\n",
-+				 resv->start, resv->length, ret);
-+			continue;
-+		}
-+
-+		if (!resv->direct || map_start >= end)
-+			continue;
-+
-+		ret = rockchip_drm_add_range(&private->resv_maps, map_start,
-+					     end, resv->prot);
-+		if (ret)
-+			drm_warn(drm_dev, "reserved region %#llx+%#llx not mapped: %d\n",
-+				 resv->start, resv->length, ret);
-+	}
-+
-+	list_for_each_entry(range, &private->resv_holes, list) {
-+		start = max(range->start, geometry->aperture_start);
-+		end = min(range->end - 1, geometry->aperture_end);
-+		if (start > end)
-+			continue;
-+
-+		range->node.start = start;
-+		range->node.size = end - start + 1;
-+		ret = drm_mm_reserve_node(&private->mm, &range->node);
-+		if (ret)
-+			drm_warn(drm_dev, "cannot reserve [%#llx-%#llx]: %d\n",
-+				 start, end, ret);
-+	}
-+
-+	list_for_each_entry(range, &private->resv_maps, list) {
-+		start = range->start;
-+		end = range->end;
-+		if (start < geometry->aperture_start ||
-+		    end - 1 > geometry->aperture_end) {
-+			drm_warn(drm_dev,
-+				 "reserved region [%#llx-%#llx] is outside the IOMMU aperture\n",
-+				 start, end - 1);
-+			continue;
-+		}
-+		if (end - start > SIZE_MAX) {
-+			drm_warn(drm_dev, "reserved region [%#llx-%#llx] is too large to map\n",
-+				 start, end - 1);
-+			continue;
-+		}
-+
-+		ret = iommu_map(private->domain, start, start, end - start,
-+				range->prot, GFP_KERNEL);
-+		if (ret)
-+			drm_warn(drm_dev, "cannot map [%#llx-%#llx]: %d\n",
-+				 start, end - 1, ret);
-+		else
-+			range->mapped = true;
-+	}
-+}
-+
- void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
- 				  struct device *dev)
- {
-@@ -100,6 +319,9 @@ void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
- 
- 	if (!IS_ERR(private->iommu_dev))
- 		drm_dev_set_dma_dev(drm_dev, private->iommu_dev);
-+
-+	if (device_iommu_mapped(dev))
-+		rockchip_drm_collect_resv_regions(drm_dev, dev);
- }
- 
- static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
-@@ -127,6 +349,7 @@ static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
- 		  start, end);
- 	drm_mm_init(&private->mm, start, end - start + 1);
- 	mutex_init(&private->mm_lock);
-+	rockchip_drm_map_resv_regions(drm_dev);
- 
- 	return 0;
- }
-@@ -138,6 +361,7 @@ static void rockchip_iommu_cleanup(struct drm_device *drm_dev)
- 	if (!private->domain)
- 		return;
- 
-+	rockchip_drm_unmap_resv_regions(private);
- 	drm_mm_takedown(&private->mm);
- 	iommu_domain_free(private->domain);
- }
-@@ -170,6 +394,9 @@ static int rockchip_drm_bind(struct device *dev)
- 	}
- 
- 	drm_dev->dev_private = private;
-+	INIT_LIST_HEAD(&private->resv_list);
-+	INIT_LIST_HEAD(&private->resv_holes);
-+	INIT_LIST_HEAD(&private->resv_maps);
- 
- 	ret = drmm_mode_config_init(drm_dev);
- 	if (ret)
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
-index 4705dc6b8bd7d..42e0c0de93006 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
-@@ -67,12 +67,18 @@ struct rockchip_crtc_state {
-  * @crtc: array of enabled CRTCs, used to map from "pipe" to drm_crtc.
-  * @num_pipe: number of pipes for this device.
-  * @mm_lock: protect drm_mm on multi-threads.
-+ * @resv_list: reserved regions of the VOPs, as reported by the IOMMU.
-+ * @resv_holes: merged reserved ranges, kept out of @mm.
-+ * @resv_maps: merged direct ranges, mapped 1:1 in @domain.
-  */
- struct rockchip_drm_private {
- 	struct iommu_domain *domain;
- 	struct device *iommu_dev;
- 	struct mutex mm_lock;
- 	struct drm_mm mm;
-+	struct list_head resv_list;
-+	struct list_head resv_holes;
-+	struct list_head resv_maps;
- };
- 
- struct rockchip_encoder {
--- 
-2.54.0
+[0] https://lore.kernel.org/r/873c22a2-fd3f-4927-a06f-16a73c30de86@gmail.com/
+[1] https://lore.kernel.org/r/179534023971.231108.3039673113639895699@gmail.com/
+
+Changes in v9:
+- Keep the conditional setup call and place its error check outside the
+  conditional in the preparatory patch, following Andy's review.
+- Use FIELD_MODIFY() to update the RX trigger field, converting the FCR
+  encoding back to its field value first.
+- Collect Andy's Reviewed-by for setup error propagation.
+- Link to v8: https://patch.msgid.link/20261105-submit-h616-uart-fifo-v1-v8-0-14024d2b184b@gmail.com
+
+Changes in v8:
+- Defer the H616 and A523 DTS changes for separate submission through the
+  platform tree, following Krzysztof's review.
+- Separate the dw8250_setup_port() return-type conversion and caller error
+  handling into a preparatory patch before the platform setup refactor,
+  following Andy's review.
+- Place the RX trigger table first in the hardware-configuration members
+  of dw8250_port_data, following Andy's review.
+- Group and comment the fixed-depth/FCC selection, and use the conditional
+  operator for Octeon's default FIFO depth, following Andy's review.
+- Carry Andy's Reviewed-by for the H616 driver configuration.
+- Link to v7: https://patch.msgid.link/20261103-submit-h616-uart-fifo-v1-v7-0-c9e248d685c1@gmail.com
+
+Changes in v7:
+- Rebase onto tty-next at 6628e7d4c6b2 (7.4-rc1), keeping the latest
+  posted DW divisor v4 and RX trigger lifetime prerequisites.
+- Keep the shared conversion internal to 8250_base now that both callers
+  are linked there.
+- Move callback-based sysfs exposure ahead of the common DW trigger setup.
+- Expose rx_trig_bytes when a port supplies both trigger callbacks, even
+  when its port type has no static threshold table.
+- Initialize Octeon's FIFO-relative thresholds from its fixed depth while
+  preserving register access and DMA selection.
+- Widen the 8250 RX trigger tables, setter callback and sysfs parser to
+  16-bit byte counts for the larger FIFO depths supported by DesignWare.
+- Move FIFO-relative threshold construction and the trigger callbacks
+  into dwlib, and use them for CPR-described DW and LPSS ports as well
+  as the Allwinner integrations, following Andy's review.
+- Share FIFO-depth validation and propagate setup failures through the
+  DW and LPSS probe paths before registering a port.
+- Keep the existing integer loop in the extracted conversion helper,
+  following Andy's review.
+- Use explicit fixed-depth and FCC-discovery branches in sunxi setup,
+  following Andy's review.
+- Clarify that FIFO-relative RX triggers are shared DesignWare behavior;
+  describe Allwinner FIFO discovery and register-layout details separately.
+- Link to v6: https://patch.msgid.link/20261102-submit-h616-uart-fifo-v1-v6-0-25afcb346b0c@gmail.com
+
+Changes in v6:
+- Export the shared RX trigger conversion in the SERIAL_8250 namespace
+  and explain how driver callbacks avoid new legacy port types.
+- Lead the H616 trigger description with the FIFO-relative mapping
+  and include array_size.h explicitly.
+- Name the trigger divisors and full-FIFO margin, reusing them for
+  FCC depth validation. Explain that the upper bound follows the
+  current byte-sized 8250 interface and can be widened with it.
+- Describe the fixed-depth platform-data field independently of sunxi.
+- Carry Ilpo's setup/helper review tags and Krzysztof's A523 binding ack.
+- Link to v5: https://patch.msgid.link/20261029-submit-h616-uart-fifo-v1-v5-0-53b433aebbf8@gmail.com
+
+Changes in v5:
+- Reject FIFO depths that cannot produce positive, byte-sized RX trigger
+  thresholds, report the invalid size and propagate setup errors to probe.
+- Add the A523 UART compatible and use it for the shared CPUX UART nodes,
+  including those inherited by the A527 and T527 boards.
+- Read the FIFO depth from FCC when sunxi platform data has no fixed
+  depth, preserving the fixed H616 configuration and FCC clock controls.
+- Explain why the per-port trigger table is derived from the FIFO depth;
+  use the same sunxi helper for the FCC-discovered A523-family ports.
+- Move the shared RX trigger conversion helper into 8250_port.c and
+  export it, following Ilpo's review; retain Andy's review tags.
+- Use FIELD_PREP() and an intermediate trigger value when building the
+  sunxi table, following Ilpo's review.
+- Select the DMA setup helper directly for the 64-bit-only Octeon
+  platform and match the single-line comment style, following Andy's review.
+- Carry Krzysztof's Acked-by for the unchanged H616 binding addition.
+- Link to v4: https://patch.msgid.link/20261027-submit-h616-uart-fifo-v1-v4-0-d37e018fd0a6@gmail.com
+
+Changes in v4:
+- Introduce common Allwinner setup helpers with the fixed FIFO depth
+  supplied by compatible-specific platform data.
+- Rebase onto tty-next at 6b4b543fa187 and the posted DW divisor v4 fix,
+  installing the BUSY-safe setter after platform setup.
+- Use an early return for FIFO-less DMA setup, following Andy's review.
+- Default to generic setup when platform data has no setup callback.
+- Select Octeon's optional-register discovery with IS_ENABLED() in its
+  setup helper, preserving the existing 32-bit and 64-bit behavior.
+- Extract the shared 8250 bytes-to-FCR conversion, including the
+  unsupported-table check, into a preparatory patch and use it for
+  H616, following Andy's review.
+- Set the fixed 256-byte FIFO depth in H616 platform data and omit
+  fifo-size from its binding and DTS, following Krzysztof's review.
+- Precompute the Allwinner RX thresholds during setup and retain the
+  sunxi FIFO-depth helper for filling the table. Use named FCR encodings
+  in the helper, following Jiri's review.
+- Share threshold-table initialization and callback assignment through
+  a sunxi RX trigger setup helper.
+- Group and comment the H616 trigger and RS485 setup.
+- Link to v3: https://patch.msgid.link/20261024-submit-h616-uart-fifo-v1-v3-0-286fc1b8c3c1@gmail.com
+
+Changes in v3:
+- Introduce a platform-data setup callback in a preparatory patch,
+  replacing skip_autocfg and preserving the existing Octeon setup.
+- Describe each H616 UART's FIFO capacity with the standard fifo-size DT
+  property and use the value already read by uart_read_port_properties().
+- Derive the Allwinner RX trigger thresholds from the FIFO depth.
+- Use an unsigned trigger index and conditional runtime PM guard,
+  preserving error propagation when the device cannot resume.
+- Rebase onto tty-next, replacing the earlier DMA prerequisites with the
+  posted RX trigger callback-lifetime fix.
+- Separate DMA enablement into follow-up work, retaining PIO operation
+  for the H616 FIFO configuration.
+- Link to v2: https://lore.kernel.org/r/20261023-submit-h616-uart-fifo-v1-v2-0-af0593504635@gmail.com
+
+Changes in v2:
+- Keep PORT_16550A and set the FIFO size, transmit load and capabilities
+  during setup, following Andy's review.
+- Select H616 setup through the matched platform-data pointer and remove
+  the type and DMA burst-size platform-data members.
+- Use get_rxtrig/set_rxtrig for the 1/64/128/254-byte receive thresholds,
+  with port locking and runtime PM around register updates. Keep the
+  standard half-full FCR default, selecting 128 bytes on H616.
+- Advertise UART_CAP_AFE so CRTSCTS enables hardware automatic flow control.
+- Rebase onto next-20261023 and declare the posted sun6i pause/lifetime
+  fixes and their prerequisites for DMA enablement.
+- Link to v1: https://lore.kernel.org/r/20261023-submit-h616-uart-fifo-v1-v1-0-e4a3bae2eba8@gmail.com
+
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Jiri Slaby <jirislaby@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-serial@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+
+---
+James Hilliard (11):
+      serial: 8250_dw: allow port setup to report errors
+      serial: 8250_dw: select port setup through platform data
+      serial: 8250: widen RX trigger byte counts to 16 bits
+      serial: 8250: share the RX trigger conversion helper
+      serial: 8250: expose RX trigger controls for custom callbacks
+      serial: 8250_dw: derive RX trigger thresholds from the FIFO depth
+      dt-bindings: serial: snps-dw-apb-uart: add Allwinner H616
+      serial: 8250_dw: configure the Allwinner H616 UART
+      dt-bindings: serial: snps-dw-apb-uart: add Allwinner A523
+      serial: 8250_dw: discover Allwinner A523 FIFO depths through FCC
+      serial: 8250_dw: configure RX trigger thresholds for Octeon
+
+ .../bindings/serial/snps-dw-apb-uart.yaml          |   2 +
+ drivers/tty/serial/8250/8250.h                     |   4 +-
+ drivers/tty/serial/8250/8250_dw.c                  | 116 +++++++++++++++++++--
+ drivers/tty/serial/8250/8250_dwlib.c               |  93 ++++++++++++++++-
+ drivers/tty/serial/8250/8250_dwlib.h               |   4 +-
+ drivers/tty/serial/8250/8250_lpss.c                |   4 +-
+ drivers/tty/serial/8250/8250_mxpcie.c              |   2 +-
+ drivers/tty/serial/8250/8250_port.c                |  27 +++--
+ include/linux/serial_core.h                        |   2 +-
+ 9 files changed, 226 insertions(+), 28 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
+change-id: 20261022-submit-h616-uart-fifo-v1-c5afcdfe5cb0
+prerequisite-change-id: 20261023-submit-serial-8250-dw-divisor-v1-5f1689ed05a8:v5
+prerequisite-patch-id: 17e55383e9d50a46fc5f93a8df2be4a8c7d0d067
+prerequisite-patch-id: 9a9395c715c2bf7bbcae5bdd16a339d7f2af6269
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
