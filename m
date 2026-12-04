@@ -1,107 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398726;
-	b=iEUbw7duCb1bqud3g5K1B1GhqDyGSfMplu43k3Ms3mClDaWNe8JDjrout+EWKLUMbLXU
-	 2Op38aWzCv2cLV7qHJ5maRV+x4Qne4jKzAkwkeGj3cLedVYeEwvSb2m2G1Y78pssK+usA
-	 6bEFbZc9pfIRJzrhv+C/aTGxcfdw1AmTb9TsuyjT5loXe3yJtX9ZGXVLtbmyxd5IFDilH
-	 nsI1hvkgyYjjutwN7js7SCl6mCidei9WYt/iuoltqNKecZsbw2XEiKSBcLgNLVZhaeiY7
-	 o2ZmmWK2wj4BvT1Kv/PjvFf6lbj0N6dhU/Sny8o2JOo07xhjIgekoEsJLvdePyuAEKg==
+	t=1796398735;
+	b=oW/Mz8BFU8a0DEOPYLFW0URLJIYx13YaMC39lenFIVZkal+0wuOaEM7NwAGWbmf539uK
+	 rL46FLxXaYsWaSl4WdmtJgg+b0zlpPftbUSlzNmMK0tX8orYfrMfuu9p+U3yWAQN+6EhV
+	 CJa49MDOIFL4uFjLDIxPAoMpV0zUJsEvT4oss55KLs3/uq94yWKA7Cy3Qmjr65hKQuoYb
+	 CaBUL+Ccc7Qs5Grxd9sIZcxYfh0/u561keGEaRntXadj+y5Bv4iSj52YSq3JcVw2nxhVD
+	 aURD68afArCNlHXsLTHNsGvSrxbLK1X7EL+dhZc1yqWXB6AJOF0xDzd33+Ns5drufAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398735;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 From:To:Cc:Subject:In-Reply-To:References:Message-ID:Date:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Gq9t4vqotgFBmwqw1z/pgeGo/y3xT5yQO/EAWq0gy+k=;
-	b=QULZENNmfyjutj6Ejs26mKxSn3Tmrw44LV0QsaSw4+grObWL15M4xLDA9rK72/JyFhL5
-	 bk1kOutXnQxs/O16Crf/zupm3X4UgjJsy/vFFE7/LWnGWL1Ub4bjJcdp3ulmufY6jWhf2
-	 jtw8+VqzTlK2/TA4MICArc2b2aucR80AvPUuqyqxXs/7cLEL/zzzXhRuxJhjEJ4+nVBT5
-	 5ehxIvTpxwQC19CdUDNB7X2ftIrrPMmADP382LUwBlqS9CjFTmmaQ079QCFY/eW8FsHP2
-	 xYFylKy4wiNrLtGAVGlB8ptTFO7kS4ZWpDeF80pmF694ZtFYWj+YIqJqNyDWAhiN7Dw==
+	bh=NUzdzSRY6vfIZEoRZrDn5OnZEfz4gijA28hRuWqLblU=;
+	b=d3ICTEvJ2mxCvAj7sSObNfQmUjWwZDzPA47DKzU9+Suwtc/gDVbwAdl3f8F4sxCCcx2U
+	 fihPt+BO2ID4arBmb1YtswudJr3YV6ZMD/dnIAL8p93WoGmWa6Iij9rTgyMNyQXb8SC6c
+	 Fq/gTH7Lw1WSRKiwGBFkGDrVWCxBGTpa2xBcIfKB4npHn5e1ZKjHlj7p6R4mO4WTeO2TZ
+	 CvqMJnAsCRwlu4sHOPTtCko1f0QrnZgJ7AJ9SR/IdAz2MrllOsYthw22y2sFE8jh5YJpe
+	 MHJ1CQOe9LYl62b7/zk7vJL2vIQ+rXix7CCjJ4hVwhzJA//o/YGKOr7Wio15W/f2QAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eewPHHXt;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Di5FDneT;
+	arc=none smtp.remote-ip=209.85.167.51
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E27CE606A33A
-	for <Devicetree@vger.kernel.org>; Fri,  4 Dec 2026 15:38:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E27CE606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2206D606A322
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 15:38:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2206D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eewPHHXt
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386c71feeeaso1341924eec.0
-        for <Devicetree@vger.kernel.org>; Fri, 04 Dec 2026 07:38:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Di5FDneT
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c08539c827so924696e87.2
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 07:38:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796398725; x=1797003525; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Gq9t4vqotgFBmwqw1z/pgeGo/y3xT5yQO/EAWq0gy+k=;
-        b=eewPHHXtmFpnKuGa+181YzIZvLYIUKcaDlaJakLL2z16BDKLDXSUvzy5iQ11E5LUfc
-         BvdoX1SKdx3JMVO7uSMwVn8t6wFm2Fksxg9FHBnQM7CEOYtxnncnBHJln81Vrl4FZcXO
-         RNCDXLoyC21lKXR++YAwPypEdGjwZGRhyQkBE=
+        d=gmail.com; s=20260707; t=1796398733; x=1797003533; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NUzdzSRY6vfIZEoRZrDn5OnZEfz4gijA28hRuWqLblU=;
+        b=Di5FDneTYEW+TKiMOjgOwzg2uPkjKhR4DD6oHqGQmiHSjfbonH3SwhqubE7FcbQ0e0
+         GpK3lRTvf2TOY7qOpIFK+0Hpq92bJpTIEfV3WU1BU4B++G3wDKKINyQL7ti6bkKWUmFB
+         4+2CX6VppTZSFltY57EEXD4EgmJr7cKSDDn5CHI8+Z/4PuZ64beatGS0Eb2b5L7SygGx
+         OS/RgFJRQ5gxGocltYeUyWd7SXdPr/rlyopMEwesildLzBWxJ0IpVLupGXPsyKrQwrLQ
+         m9QeLfO6Y00e/d8dDb5Ky4tdTTXS8HBum73xycfr2gQbAWhE5vEzwX/EKaYmr26QZPi/
+         1Dsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796398725; x=1797003525;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796398733; x=1797003533;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Gq9t4vqotgFBmwqw1z/pgeGo/y3xT5yQO/EAWq0gy+k=;
-        b=xsBnASEsm2SK9MuJwsfl019bwPZ6LvT5Q/jvFST0DieGCW/Yzvr/Uw69owFSt1yJPR
-         VCi2BKgbyzpDyNFUjvS095/aVJgYpp78dqAuHCiaiC/IfKq1HBI7lvQSQsnE3q7pOtjx
-         cGa8nR6u+6sE4UTu+QEaf0Lf/sOgknjDUmxhEItU4QS+aS1A199z0zm/9nIzsKXLwWVU
-         7nu8Ip7HfhS7SVrTgVTkHgBLTlMya829spW0i5AKVvn91NYmDXg5ZFi40ocu5a/ZpeAt
-         yZYDB6zhQv4qHUKQKG10VnxHT2LZscgrKySVgGg3PBXrISLaSYnXCMCaoP30gvN3VBMx
-         gbiQ==
-X-Forwarded-Encrypted: i=1; AL+hErEVYvdy2hmd29JvhheO51XDaifHi1RsP98+o0LqAhD9JO6USTWvVVLl9szvS7bjgKvxcVNInO8dqC5N@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDOrPVEaOSpvi2SoAXIXaGXaxxlCQHAkVTo0CDaT57GYML3CH3
-	fhj+tmJzfx389Mh6hwgwwJhgCf6l4+zSBaYSIinixtRFYtOVrXHSxnOdFK5zKWGpEw==
-X-Gm-Gg: AZFdTZdcXknRPNZzS2R/rOM1hrZj1NCuwkxGHH9n8tYmJC1Vbvdr3hqHwADQ+kh5Xup
-	Dsx8FKzar73i0xdLQ49c+O59CjtcsqyhrcCBaIN4R2vfkyb3qBfpWT6apUEUsT9tdf2RCP3E9Dq
-	uK5mDsX3Ws2Kb8VlWBahwb7VvqJyHA/QasccQgrpiKLENhdEt2PJbJtCMCZgqlYFLx82kJturFC
-	Tik0j/3cBWDnM2fUmm/n2/WFuTrR1H/NQVvyAy2KeEGWopwPhnI9nvOanX2V4l5jf0ne90AnHGX
-	XAgH87Qwg+68QItvnjUTj57yYDCaznobExKu8w0KN1qwidOEr+fyV7W5gfoPLKTrfR2SZ8nREne
-	TcMC4cIzcWFnvJzZ6iqr1nIoo4BvM43PDatB+Z9s8Xmr8VC62D/3gfonFatG8ZW0YUkC+k47Xjc
-	8q2aeUyeJ10Pbm5BnQiBtMMcA/4wZBdDEBV3k7IgInnxRB0Ur+A1gMkmLjGHL8gxCiXfTt9G7Ig
-	Vpr9p4l3VTmI+zfya5R93zrDuLhT+/Wy20TIjKXmmdxxUpCBAdxsB9GmGh8hVrzdEjrjJDNnsAW
-	WoZaU5x+dMH2Er0hvYzlY392vbEgQH8CGq+OL2AomRno15XG6bGo/wVifJ76ebqyxD4ciZ+Nxz2
-	T7bE7menRdKAP
-X-Received: by 2002:a05:7300:f797:b0:376:b957:c08 with SMTP id 5a478bee46e88-387521559d6mr2260146eec.9.1796398724895;
-        Fri, 04 Dec 2026 07:38:44 -0800 (PST)
-Received: from dianders.sjc.corp.google.com ([2a00:79e0:2e7c:8:fba:375a:d40:ff68])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm9518875eec.8.2026.12.04.07.38.43
+        bh=NUzdzSRY6vfIZEoRZrDn5OnZEfz4gijA28hRuWqLblU=;
+        b=lRgioUgODAY7i2GMEISqz006IW77CpHmVfTwgtGWSFsh5+uHMs/wwnoI8zk2dX4ze9
+         tSRehsLr0wvrXEoOHSZupk3nYvtWsllOaO200rVgKlgl+L4lDfTIA8/PeW+FgBJhplJw
+         shOfMDdl9BAiX247wFmpLyzLmSUp2WOv072+86q4J925E5nOA+V0y/tE8UdWrB80hlAn
+         OcYNjWJjcr4SC/ozpvmLsr/xUi9mpruvMm/EwPS67Ci1yUrz4TL7YLKTeILjZYhvvRLe
+         aYgFPcnMBJsjvFGkVjzmgX9TOVWuU5J5E7CYhXJYBeKIbxJSsBJt6vgYzfqwJgCr3W49
+         F6vQ==
+X-Forwarded-Encrypted: i=1; AL+hErFJl2aHYMXqJMW5Xnuvy1tf1qBMkTw9J0rFtfKW823X7H6NUV16Z7mKq1aYjRnUoblI/o+BNsl/8yX4@vger.kernel.org
+X-Gm-Message-State: APuU4Z87Epy7CNV1KGOGLKe7Rs5YgPKvPxWXGEOJ3qRPDhltA+xyDEef
+	r2+JubaPVkSxFS9h+9BjTOXBjWFOwWrzXO/pEsy4NQWsk1ncR2I1DtXH
+X-Gm-Gg: AZFdTZexTNuQxyaAInpf0Z44TwIhpHc53C5XiAORX3P+ng94RbQfenx+NYrZA8Av3U8
+	ctqMJglD+hI+qSnO0fY94/2ZIMgfWr1LPwkgo3eXlomhSnepUiq+6xYnEJfIfmetAj8vxtNFXIl
+	ereIFpMjxp5G2E4rhlwZ3XEAq9vaqo9K6PqDLuZ414HN/JJXiFF4J91ux6NvrUkLcVE5eDyIcQZ
+	XLf6cakVN8gekfxdMqK4VfxCYeSmOWFCHutm7iNY9bfv0MUA/p24PVEXw2UQfOmt8oH1HPcnk0M
+	Fo/8HLEv+VTnKLzCcVfxqDoe/plxZjj78KgJxgccdAdYZOB4lEQv92M9H8zGJxzBzqssBsyWCEo
+	Ke5iP6aTzxt4UDb+DcCdL9nk5N6P4gLqy/X2JGto/+K2Kv3HiOP0SJStVvJusP1kGJaD1xUbTWR
+	suIQxJERAyXdb64T7oRpPSzoTq3Svxlj1nBucs5m/QEzkc06L0u0GcLnQxLPR1UHyFEjygqdfdH
+	qcbAB3eDDcA8GnYrPHAsX16B7DleS2+YbsHi0yVyoYlQFGgbx02JjJlBx4gGbdIqMu/6YfbsvTq
+	9nKaNmMsd2k31qqB18GetHr90uYWbal+Rbf3wAMs18CGUxe99Qqczmo=
+X-Received: by 2002:a05:6512:32d6:b0:5c0:53e:6662 with SMTP id 2adb3069b0e04-5c38615b640mr662971e87.12.1796398733176;
+        Fri, 04 Dec 2026 07:38:53 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384a71117sm737037e87.33.2026.12.04.07.38.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:38:44 -0800 (PST)
-From: Douglas Anderson <dianders@chromium.org>
-To: Devicetree-compiler@vger.kernel.org,
-	David Gibson <david@gibson.dropbear.id.au>,
-	Simon Glass <sjg@chromium.org>
-Cc: Conor Dooley <conor+dt@kernel.org>,
-	Devicetree@vger.kernel.org,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Brian Norris <briannorris@chromium.org>,
-	David Laight <david.laight.linux@gmail.com>,
-	Julius Werner <jwerner@chromium.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
-	Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	linux-kernel@vger.kernel.org,
-	Douglas Anderson <dianders@chromium.org>
-Subject: [PATCH v5 8/8] fdtfactor: Parallelize blob compression and decompression
-Date: Fri,  4 Dec 2026 07:36:45 -0800
-Message-ID: <20261204153756.1926794-9-dianders@chromium.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261204153756.1926794-1-dianders@chromium.org>
-References: <20261204153756.1926794-1-dianders@chromium.org>
+        Fri, 04 Dec 2026 07:38:52 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-mtd@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH v8 3/4] mtd: rawnand: Add Cortina CS7542 controller support
+In-Reply-To: <379149174f8118ff0a85960727e26ed627338cc3.camel@pengutronix.de>
+References: <20261204-b4-cs7542-nand-v8-0-bb068644f71f@gmail.com>
+ <20261204-b4-cs7542-nand-v8-3-bb068644f71f@gmail.com>
+ <379149174f8118ff0a85960727e26ed627338cc3.camel@pengutronix.de>
+Message-ID: <179639866369.3.18003464810162787848@gmail.com>
+Date: Fri, 04 Dec 2026 18:37:43 +0300
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,303 +103,26 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
-When factoring dozens or hundreds of compressed DTBs (either standalone
-with `-C` or inside a compiled FIT with `-F`), running `gzip`, `lzma`,
-`xz`, or external `lz4` processes sequentially spends several seconds
-compressing and decompressing blobs one at a time.
+Hi Philipp,
 
-Because Python's `zlib` and `_lzma` C extensions and `subprocess.run()`
-for `lz4` all release the GIL, add a small `_map_blobs()` helper using
-`concurrent.futures.ThreadPoolExecutor` to decompress input blobs and
-compress output base/overlay blobs across worker threads in
-deterministic input order whenever multiple compressed blobs are
-processed. Now that `factor_dtb_files()` also reads and decompresses
-input blobs up front, drop the unused `fdt is None` path from
-`ParsedDtb.__init__()` and make `fdt` a required argument.
+> The dt-binding calls this reset "shared", but here we request exclusive
+> access, which is correct?
 
-Assisted-by: Gemini:gemini-pro-prerelease
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
----
-Found this speedup while benchmarking fdtfactor. It's not critical to
-functionality, but seems like a nice win.
+The binding is right. Global reset bit 14 covers the common flash
+interface for NAND, parallel NOR and serial flash. The Almond+ DT only
+has a NAND consumer today, but that does not make the reset exclusive.
 
-Changes in v5:
-- Always create the ThreadPoolExecutor inside _map_blobs() instead of
-  threading a shared pool argument through factor_fit() and its helpers
-  (Simon Glass)
-- Drop the dead 'if fdt is None' path in ParsedDtb.__init__(), make
-  'fdt' a required argument, and update its docstring (Simon Glass)
+The next revision takes a shared, deasserted reset reference and keeps it
+for the life of the driver. At probe it resets only the local NAND state
+machine through the NAND ECC reset register. It validates the NAND child
+before obtaining the shared reset and describes the affected interfaces
+in the binding.
 
-Changes in v4:
-- New patch parallelizing blob compression and decompression across
-  worker threads
+The candidate booted on Almond+ and read 128 pages across four banks,
+including the same raw OOB bytes as the installed driver.
 
- fdtfactor | 149 +++++++++++++++++++++++++++++++++++++++---------------
- 1 file changed, 107 insertions(+), 42 deletions(-)
-
-diff --git a/fdtfactor b/fdtfactor
-index ebf40cdeaf92..74b376b9731a 100755
---- a/fdtfactor
-+++ b/fdtfactor
-@@ -18,6 +18,7 @@ its embedded `/images/fdt-*` blobs into base DTBs (`fdt-base-1`, `fdt-base-2`,
- 
- import argparse
- from collections import Counter
-+import concurrent.futures
- import copy
- import gzip
- import hashlib
-@@ -140,6 +141,29 @@ def compress_blob(raw_bytes, comp, filename=''):
-     raise ValueError(f'{prefix}Unsupported compression type: {comp}')
- 
- 
-+def _map_blobs(func, tasks):
-+    """Apply `func(blob, comp, filename)` across `tasks`, parallelizing if compressed.
-+
-+    Python's `zlib` and `_lzma` C extensions and external `lz4` subprocesses
-+    release the GIL, so running multiple compressed tasks across a
-+    `ThreadPoolExecutor` overlaps compression and decompression across CPU
-+    cores while preserving deterministic input order.
-+
-+    Args:
-+        func: `decompress_blob` or `compress_blob`.
-+        tasks: Sequence of `(blob_bytes, comp, filename)` tuples.
-+
-+    Returns:
-+        List of processed `bytes` in the same order as `tasks`.
-+    """
-+    if len(tasks) < 2 or not any(
-+        comp not in ('none', '', None) for _, comp, _ in tasks
-+    ):
-+        return [func(*t) for t in tasks]
-+    with concurrent.futures.ThreadPoolExecutor() as pool:
-+        return list(pool.map(lambda t: func(*t), tasks))
-+
-+
- def _is_dtbo_overlay(root):
-     """Return True if `root` is a `.dtbo` overlay tree rather than a base DTB.
- 
-@@ -213,37 +237,29 @@ class ParsedDtb:
-       independent of numeric phandle numbering.
-     """
- 
--    def __init__(self, filename, comp='none', fdt=None, root=None,
-+    def __init__(self, filename, fdt, comp='none', root=None,
-                  uncompressed_size=None, compressed_size=None):
--        """Parse an input FDT file or opened `FdtRo` into a `FactoredTree`.
-+        """Parse an opened `FdtRo` into a normalized `FactoredTree`.
- 
-         Args:
--            filename: File path (or display name when `fdt` is provided).
-+            filename: File path or display name for error reporting and stats.
-+            fdt: Already-validated `libfdt.FdtRo` instance.
-             comp: Compression format string (default: `'none'`).
--            fdt: Optional already-validated `libfdt.FdtRo` instance; if None,
--                read and decompressed from `filename`.
-             root: Optional already-unflattened `FactoredTree` for `fdt`.
--            uncompressed_size: Uncompressed byte length when `fdt` is provided.
--            compressed_size: Raw/compressed byte length when `fdt` is provided.
-+            uncompressed_size: Uncompressed byte length (defaults to
-+                `fdt.totalsize()`).
-+            compressed_size: Raw/compressed byte length (defaults to
-+                `self.uncompressed_size`).
-         """
-         self.filename = filename
-         self.compression = comp
--        if fdt is None:
--            with open(filename, 'rb') as f:
--                file_bytes = f.read()
--            self.compressed_size = len(file_bytes)
--            raw_bytes = decompress_blob(file_bytes, comp, filename=filename)
--            self.uncompressed_size = len(raw_bytes)
--            fdt = _open_fdt(raw_bytes, filename)
--        else:
--            self.uncompressed_size = (
--                fdt.totalsize() if uncompressed_size is None
--                else uncompressed_size
--            )
--            self.compressed_size = (
--                self.uncompressed_size if compressed_size is None
--                else compressed_size
--            )
-+        self.uncompressed_size = (
-+            fdt.totalsize() if uncompressed_size is None else uncompressed_size
-+        )
-+        self.compressed_size = (
-+            self.uncompressed_size if compressed_size is None
-+            else compressed_size
-+        )
- 
-         self.boot_cpuid_phys = fdt.boot_cpuid_phys()
-         self.mem_rsv = tuple(fdt.get_mem_rsv_list())
-@@ -1081,7 +1097,7 @@ def _extract_fit_fdt_entries(fit_in_path, images_node, configs_node):
-                     f'is not supported; sign the FIT after factoring'
-                 )
- 
--    fdt_entries = []
-+    candidates = []
-     for img_name, img_node in images_node.children.items():
-         if ('data-offset' in img_node.props or
-                 'data-position' in img_node.props):
-@@ -1112,7 +1128,18 @@ def _extract_fit_fdt_entries(fit_in_path, images_node, configs_node):
-             )
-         if comp == 'lz4' and raw_data.startswith(LZ4_LEGACY_MAGIC):
-             comp = 'lz4_legacy'
--        raw_bytes = decompress_blob(raw_data, comp, filename=node_label)
-+        candidates.append((img_name, img_node, node_label, comp, raw_data))
-+
-+    raw_blobs = _map_blobs(
-+        decompress_blob,
-+        [(raw_data, comp, node_label)
-+         for _, _, node_label, comp, raw_data in candidates],
-+    )
-+
-+    fdt_entries = []
-+    for (img_name, img_node, node_label, comp, raw_data), raw_bytes in zip(
-+        candidates, raw_blobs
-+    ):
-         fdt = _open_fdt(raw_bytes, node_label)
-         root = FactoredTree.unflatten(fdt)
-         if _is_dtbo_overlay(root):
-@@ -1120,8 +1147,8 @@ def _extract_fit_fdt_entries(fit_in_path, images_node, configs_node):
- 
-         parsed_dtb = ParsedDtb(
-             node_label,
-+            fdt,
-             comp=comp,
--            fdt=fdt,
-             root=root,
-             uncompressed_size=len(raw_bytes),
-             compressed_size=len(raw_data),
-@@ -1201,6 +1228,7 @@ def _strip_fit_unfactored_local_fixups(unfactored_entries):
-         unfactored_entries: List of single-board FIT `flat_dt` entry dicts left
-             unfactored by `_partition_fit_fdt_entries()`.
-     """
-+    to_recompress = []
-     for entry in unfactored_entries:
-         fdt = entry.pop('fdt')
-         tree = libpydt.DeviceTree.unflatten(fdt)
-@@ -1210,12 +1238,19 @@ def _strip_fit_unfactored_local_fixups(unfactored_entries):
-             mem_rsv=entry['dtb'].mem_rsv,
-             boot_cpuid_phys=entry['dtb'].boot_cpuid_phys,
-         )
--        comp_bytes = compress_blob(
--            bytes(stripped_fdt.as_bytearray()),
-+        stripped_bytes = bytes(stripped_fdt.as_bytearray())
-+        to_recompress.append((
-+            entry['node'],
-+            stripped_bytes,
-             entry['dtb'].compression,
--            filename=f'/images/{entry["name"]}',
--        )
--        img_node = entry['node']
-+            f'/images/{entry["name"]}',
-+        ))
-+
-+    comp_blobs = _map_blobs(
-+        compress_blob,
-+        [(blob, comp, label) for _, blob, comp, label in to_recompress],
-+    )
-+    for (img_node, _, _, _), comp_bytes in zip(to_recompress, comp_blobs):
-         img_node.set_prop(libfdt.Property('data', comp_bytes))
-         _update_fit_hashes(img_node)
- 
-@@ -1241,9 +1276,19 @@ def _factor_fit_group(entries, base_dtb_node_name, strip_local_fixups):
-     )
-     base_comp = group_dtbs[0].compression
- 
--    base_dtb_comp_bytes = compress_blob(
--        base_dtb_blob, base_comp, filename=f'/images/{base_dtb_node_name}'
-+    comp_blobs = _map_blobs(
-+        compress_blob,
-+        [
-+            (base_dtb_blob, base_comp, f'/images/{base_dtb_node_name}'),
-+            *(
-+                (dtbo_blob, entry['dtb'].compression, f'/images/{entry["name"]}')
-+                for entry, dtbo_blob in zip(entries, dtbo_blobs)
-+            ),
-+        ],
-     )
-+    base_dtb_comp_bytes = comp_blobs[0]
-+    dtbo_comp_blobs = comp_blobs[1:]
-+
-     base_dtb_node = copy.deepcopy(entries[0]['node'])
-     for prop in ('phandle', 'compatible'):
-         base_dtb_node.props.pop(prop, None)
-@@ -1272,12 +1317,9 @@ def _factor_fit_group(entries, base_dtb_node_name, strip_local_fixups):
-     _update_fit_hashes(base_dtb_node)
- 
-     dtbo_comp_sizes = []
--    for entry, dtbo_blob in zip(entries, dtbo_blobs):
-+    for entry, dtbo_comp_bytes in zip(entries, dtbo_comp_blobs):
-         img_node = entry['node']
-         entry_comp = entry['dtb'].compression
--        dtbo_comp_bytes = compress_blob(
--            dtbo_blob, entry_comp, filename=f'/images/{entry["name"]}'
--        )
-         dtbo_comp_sizes.append(len(dtbo_comp_bytes))
- 
-         if 'description' in img_node.props:
-@@ -1668,7 +1710,24 @@ def factor_dtb_files(args):
-     """
-     comp = args.compression
-     input_dtb_paths = args.dtbs
--    dtbs = [ParsedDtb(p, comp=comp) for p in input_dtb_paths]
-+    file_blobs = []
-+    for p in input_dtb_paths:
-+        with open(p, 'rb') as f:
-+            file_blobs.append(f.read())
-+    raw_blobs = _map_blobs(
-+        decompress_blob,
-+        [(b, comp, p) for p, b in zip(input_dtb_paths, file_blobs)],
-+    )
-+    dtbs = [
-+        ParsedDtb(
-+            p,
-+            _open_fdt(raw, p),
-+            comp=comp,
-+            uncompressed_size=len(raw),
-+            compressed_size=len(fblob),
-+        )
-+        for p, fblob, raw in zip(input_dtb_paths, file_blobs, raw_blobs)
-+    ]
- 
-     base_dtb_path = (
-         os.path.join(args.output, args.output_base_dtb)
-@@ -1706,20 +1765,26 @@ def factor_dtb_files(args):
-         strip_local_fixups=args.strip_local_fixups,
-     )
- 
--    base_dtb_file_bytes = compress_blob(
--        base_dtb_blob, comp, filename=base_dtb_path
-+    comp_blobs = _map_blobs(
-+        compress_blob,
-+        [
-+            (base_dtb_blob, comp, base_dtb_path),
-+            *((b, comp, p) for p, b in zip(dtbo_paths, dtbo_blobs)),
-+        ],
-     )
-+    base_dtb_file_bytes = comp_blobs[0]
-+    dtbo_comp_blobs = comp_blobs[1:]
-+
-     if args.output:
-         os.makedirs(args.output, exist_ok=True)
-     with open(base_dtb_path, 'wb') as f:
-         f.write(base_dtb_file_bytes)
- 
-     dtbo_file_sizes = []
--    for out_path, dtbo_blob in zip(dtbo_paths, dtbo_blobs):
-+    for out_path, out_bytes in zip(dtbo_paths, dtbo_comp_blobs):
-         out_dir = os.path.dirname(out_path)
-         if out_dir:
-             os.makedirs(out_dir, exist_ok=True)
--        out_bytes = compress_blob(dtbo_blob, comp, filename=out_path)
-         dtbo_file_sizes.append(len(out_bytes))
-         with open(out_path, 'wb') as f:
-             f.write(out_bytes)
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Thanks,
+Fil
