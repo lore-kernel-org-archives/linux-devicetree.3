@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388342;
-	b=qxgdepfZWym4kGvtpr8Mng5WU5y93r+CcPJxRtSooPInzLVi6UdfD8Kttn/69fvyPvB6
-	 s1jFoA2TRbSpYSKxYhdwl0pCzrMAgv2xZRSovFZlx5Ft97Bl7RgpBjSkc/XYPJn3pEX9z
-	 aPtk6EIArVmuZFjn3zked770XM6Z//P76H8m36z8kAvXi7ZmF1R9xJjRyKoR/siDZ6OAV
-	 M2rhqzAAc49BL5JPEZn2mt0xHPM1jD98AKcwDTmkZCCWXndPFKBRsxxd+1Chvcl/uXh0S
-	 XYMquWE8S0Px8e9w468b3EFqqE8AVg3U3wqWy9DjhaYVyEtW07TuKL/AhDJqnh392UQ==
+	t=1796388345;
+	b=bvv7NQzcAgOfJZ7G6eDXTAc1sddouGBWDFZdBkhjjUHil8KIKqzJDKEdPCr6wD9/VYAT
+	 pijVNWkGWzlZzw+WJ2LE14Pth6Zd7jhFMnu2DuhqAfUiU0W+7fKifA3kNy6ngBWe3hv/7
+	 7etOUaQD83kE/nlmCC+xyXDZ5Taq+SK0FBWXbCyLTEEEtDxXnrwYL34TUmeFPuEVuw8nI
+	 5I/Bbhhp168H7tUkwOo3rkw4skkjwBq+dmu4l3Nxp2U1pcbLI7AT97mNMdxcnobpWeb0P
+	 3A/6UlypuP4jKJCqB3PwJJ8NcYXwX35pJjCvsBOBrm3fbie4Lf/WbPthrt098LZL/Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388345;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MYrUzbcqTc1wx+dfzLJXC5+E4mIuoce11d0SXG+FsLM=;
-	b=mt2IiUVdHUNeRs5gcer7yG+SMBSYVw6MJpElTTdcGu9h8bEIDf04G4U+oXoUQ1pLS2HM
-	 zjkImGFLL6K1mHnvspgwftEYc4D/gfmstm37ozUMwxda8zny1nlMXsuCE3+njOL65EzrI
-	 //K1E5kENaUY9bxg02cFxmjxyzvYOoyUQwt813uo36iDeamb/HrxH2019Hglqhy0F04E3
-	 hidVqguwhhIjoAx//PZHnTMUFiGSoB27tpv9qvZ4znMHoWi7nNQzt7qeZGBUlhHbTOfJw
-	 ROQ6VOFq4a6X29Sx8WjLEVpXDlRHCXeqKFAmlNRLes4p01zdxzBBF2dwqzg7ZuiPOxw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RvS+k6KCeaCdXvPIF2HMussHaR8nvI8YBNmUKTSLD1Q=;
+	b=bdx9wyezfuDVt5UMPRhF8fuKp17rQrJbp9JuA8u0McLMSSP4r1SjBBKt0MM+mEPpK6p+
+	 dYRzYL5F2rZUpt7giifKBY6WpFoHFypS/G9t1wZcF98zTnCyDbNpRbahPToWvA+r05USV
+	 YgWwJ+SBb0d2Pg0PxIQ1wVP6cxlh0lNc/FZ3UU23bgeY9oIc2j07R5pVkdx+WYrN9Jzz0
+	 Tp0Maz537CT0ixOzT1CQt0wf8YdM8kObSGSEATyrC+hHkffBorB2mRXGhl+VJhCJ3vK2y
+	 rTLRH8RROwxjCL+1jY1saYarMCHHQbRE9mtvniKnj7fcNskuuy5Zh+NXBAonY4aES9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WsFqwFLg;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M9VNFeof;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C53AA606A330
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 12:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C53AA606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED18F606A32C
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 12:45:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED18F606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WsFqwFLg
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so451651a91.0
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 04:45:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M9VNFeof
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so575856a91.2
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 04:45:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796388341; x=1796993141; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MYrUzbcqTc1wx+dfzLJXC5+E4mIuoce11d0SXG+FsLM=;
-        b=WsFqwFLgHIVZshJKsiZUGFAfixRvUWoRN9ZVt0nKsZUJlTxTvQojWdpNlPidE8YjQS
-         v0HSPjL+dTWQU7kkLTauejrzDp6vjvte+uNeOC4CRNWZz3Ep8k6xcx/keMHeCSvytfTT
-         r4PWU0/q4coUcCnvdeovBYd0aoW0SEtuVUMe5dQlgV4R5qfXjKV+AnczQLQD4wEqKwpK
-         khc8IjVJlA6QVStPceqMA3/GTxMZfECXC8MgbE/bozPLuIyQyZOOOC8TYbO9orth/uAK
-         +GxpF5Iu82niSN9/89mT6i7M/1jt0d6F5t3BbkFMBTg/J+19w1hJnUHSZIvRZTgswnb6
-         tJmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796388341; x=1796993141;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796388344; x=1796993144; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MYrUzbcqTc1wx+dfzLJXC5+E4mIuoce11d0SXG+FsLM=;
-        b=UNOXUu3H/N20z8DLrVm6f31NzwuVdUUTjdNsKFw/z//MgKLdZGBBAlbDsobgvrP/lx
-         1wkApkFmOClMTuG5wwt7cwqsXHY7UY2j5ESpSTAXlY+WkBKC0kuufj9myMVcU4VRlAcl
-         2pxSXzdR3zHin3QvAMi5XWKNWCxVJE5XDMZXP6bZexR0tLc5A1d2X3DAAkeo5r6kWRw1
-         riyqmokMVRZGktwskooflvXoDss1ar2OMrmt1x7X6Al89yNIFJxoTUx1wqVqa8mEzSzu
-         Su+296a+HKI7Dbns3hGuyQ/qP/oYhpass+wnKoZ8NThPtpmOO0m8fcr7q/+FwAO71EYc
-         s6sQ==
-X-Forwarded-Encrypted: i=1; AL+hErFJss08OhLKHYzRDsK6KbF6VYmduSuOMvX27Aj4tcs42vRv0clU2kPzWq9dWvgF56IqC3nM5hzzC1Ci@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZIJ/21nmUHM2pkUzulCMwGbFM8F3EH98XC5EDg4ZTuAKlf1RO
-	RxZcl6NK9SxS8Gyw26L1Db/NQVcuQ43aS6h4UikJK2LTE8CiBrQ8qhw2
-X-Gm-Gg: AZFdTZdAnG04xkYUMfQnLbpAek/GFU/Agtal7LYzUyafCqGwcMKHEGPZ149LL4++EIA
-	Zizj9VJ6C3/eUcL++ge2bMKwJXqEbBTPeNwWVhbCiPBfRBChBQSnOF20hKKv7g5iJcUpM0SpNRl
-	No0+f63neD9ujdFLSZjSPdRYBp86uUGulSxdbRizk3gsN6ScJujvDd0wCz+lMSgFOEs3pq3u+tE
-	5y4yZUDcqzXSiiZt4Be6TF7FklIqHg1PDoK9Be6+YeSbJuE8tEE7BW+S11+KUJaZG8yrzTe4mtM
-	+rMojBkYH9VeluCtW7+mUBJNoitntx0LSeCdzv4Z8TFDtns5YlXH9WDskI1kzfRlRCOR5PI1AkP
-	uRidJnXOB7CzuWqgJWxCHPK8/j0OOQtT10FGuXO6nEiYUFTycgQHkSJmBL1IT+eASnbh/lRLwZm
-	a6kwtBd5rp7MNZTOVQury9Vyxqc8jeLSKb5SoicUmNlV7pCqXUkm/x8IbYC0JQuc5UUSk/8qtm6
-	2yQQqAPMDIGPwGFrAN3iP8DDL+lfigGyhFFXVjLrHZqJGovc5ZyXf9dsQPd4m20MLPhHOTFCz6e
-	qUco9FVGPgDg/LI6Od5tvR5V7IULw1FlveXO9d649PQ8c2TMrlyM/fyz2I9C+BP7nHBATn2ovZW
-	+zA==
-X-Received: by 2002:a17:90b:4a06:b0:3a4:77b8:1770 with SMTP id 98e67ed59e1d1-3b5e063ee0emr1757844a91.15.1796388340599;
-        Fri, 04 Dec 2026 04:45:40 -0800 (PST)
+        bh=RvS+k6KCeaCdXvPIF2HMussHaR8nvI8YBNmUKTSLD1Q=;
+        b=M9VNFeof51ANd0g9t2iElZMqaAxJqiLzjOogikSdnGohheOui4+gSm5fouLilFwQPy
+         0s+3OI2Vl0D0J6PFA8a8NeyU/PrY5DOjs6eb0oNMrL6OtAx7KQTFmhzzzNN7H+WZXkp/
+         2+dfHljblCcuyKR/KjxMQPOTw0DHyKYGC1rPepqnjdVgHM0/YIPeKFjJ2747Sh9qyO/k
+         qs3O7t3eSlJYnu0/BNqA8rDZLTJpS0/IRE+auuVTiOhGdwatFWAfJHhMINKHaCHjta3L
+         1wOjw8mjnthYyR74pFF7s6kNFaaE/78QbXWM2AC08pRB8YVF4So2onbgiBQRRRIJBXx9
+         /4EQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796388344; x=1796993144;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RvS+k6KCeaCdXvPIF2HMussHaR8nvI8YBNmUKTSLD1Q=;
+        b=yZdronICwHd69U7kidV8x0iNAtkZmwSCT/UYaWhNCZqcth6xJmeUCKuj6eM6hXPDtO
+         BSNvrCUML1nwfzUFCwSS26HMTyV8IbdgGIYV/EbiSyh4aqjEPbF6TH693jcOILkeHcGr
+         c0l9mAIaaZNBYWDQiseS4IHWWHJEoezCDzsN4MuMYS6nuQZTmtj3G7M7fJTbDJnd15AM
+         n3cgFLyUhj5ctNvomhXsl0l7gL6DCL9zgr1ND3sD2+2FoomBegXHy7ZL2YKVZGH6WeoM
+         PWAR/yrEzkpJwQgP/pZ5us6Ydrea9tG7x8xJ70kL3V3hLOZkUEBVsCki+/wBVM5pbWvX
+         Obvg==
+X-Forwarded-Encrypted: i=1; AL+hErFhWoCaEfYiJp+Zvc5I9SunRNj40ShOkckRHTXPy5awZetCXtC5onm4/D80ktBVVRj7XJh5lJH6Sx9D@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvKA0JfyhlgFuVd90V1UZbcbYsN7frpSnJ7p2SR0Ucsnj+iZRy
+	bLUilpY6Tje10Y/cshszyn6uRmNX1RK4lkHztQeHl3RhvLXHhWOgNOfMWofXH1keXjA=
+X-Gm-Gg: AZFdTZc55OGm1edhDkfjt9NF0NWEhNOP2DlE2uFf9+koD/g/6i+hGP5Fg79adRR0kc1
+	kxQMlKIIq/8cY+WrWDAgFKrbM29I1vKTzAl7YFNSF69tnadI7rSP+YQJgEoLidNWju1qfPHnZJX
+	99UCPl4RiTgWNywD8T6AaVfzS0kdSgKMQz1ZIFrKjlVxbe4R1Sl07PBLmLK2p3a8Ork/ES0HDDN
+	0sKM3j+14RQDZX+LtXPMW8nIusppVAbw3CnIQDofhXc3ISS4zB8BwseaaeXIEtJ5rCQRhbY02y2
+	t9OYdGih6UU5hBqlol+jLGYq1T43VxQpULIjlw/E+Q48AaJmrf3zF+pJCpvfE0bS7xo9r1GykIG
+	2deVc2aavrN+8tLd1YfYvb2w5tQnT4KaHWTb+NZY4Ez1LEd+euVivVb9zdTkVob5zwjZjUcZPbL
+	EQo6n3ss5Y3+glDMzynkoKciJg4rJgd6L4zveWMk0NyA2PLFwm2ceAP/3HWOvRkn0kr1IMvp8Jn
+	iTve+TTS61F1COR9JVy08G62z7DsqV0lJDsN6fmvGrQzed01sv2nU/UcrJPYVjBOKzxUXXn/v85
+	Zk6LD/dUDB/UE/9kAkVNEpWDvMJiZDb246MKyCp5oyKwhJcFCh0Mwj7zhsWqBNwcdiz9JMN+/XZ
+	txg==
+X-Received: by 2002:a17:90b:3881:b0:3b3:fd13:683d with SMTP id 98e67ed59e1d1-3b5e064f71emr1351394a91.55.1796388344087;
+        Fri, 04 Dec 2026 04:45:44 -0800 (PST)
 Received: from LDYT9Q2G2M ([2a09:bac5:cad4:154b::21f:db])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5dfd04e53sm1684971a91.2.2026.12.04.04.45.37
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5dfd04e53sm1684971a91.2.2026.12.04.04.45.40
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 04:45:40 -0800 (PST)
+        Fri, 04 Dec 2026 04:45:43 -0800 (PST)
 From: Zhiqi Zhang <zhiqizhangg@gmail.com>
 To: Linus Walleij <linusw@kernel.org>,
 	Rob Herring <robh@kernel.org>,
@@ -90,10 +91,12 @@ Cc: Emil Renner Berthing <kernel@esmil.dk>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Zhiqi Zhang <zhiqizhangg@gmail.com>
-Subject: [PATCH v2 0/2] pinctrl: starfive: jh7100: validate pins/pinmux groups
-Date: Fri,  4 Dec 2026 20:45:29 +0800
-Message-ID: <20261204124531.80365-1-zhiqizhangg@gmail.com>
+Subject: [PATCH v2 1/2] dt-bindings: pinctrl: starfive,jh7100: Require pins or pinmux
+Date: Fri,  4 Dec 2026 20:45:30 +0800
+Message-ID: <20261204124531.80365-2-zhiqizhangg@gmail.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261204124531.80365-1-zhiqizhangg@gmail.com>
+References: <20261204124531.80365-1-zhiqizhangg@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,29 +108,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The JH7100 binding documents each pin group as using exactly one of
-"pins" or "pinmux". This series encodes that rule in the schema and
-keeps a small driver-side validation helper so unvalidated DTs do not get
-silently accepted.
+Each JH7100 pin group is documented as using either "pins" or
+"pinmux", but the schema only described that rule in prose.
 
-OpenAI Codex helped draft this revision, and I reviewed the result.
+Encode the rule with oneOf so binding validation rejects groups that
+provide both properties or neither property.
 
-Tested with:
-- scripts/checkpatch.pl --strict --ignore UNKNOWN_COMMIT_ID --git HEAD~2..HEAD
-- gmake DT_SCHEMA_FILES=starfive,jh7100-pinctrl.yaml dt_binding_check
+Fixes: ec648f6b7686 ("pinctrl: starfive: Add pinctrl driver for StarFive SoCs")
+Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+---
+ .../bindings/pinctrl/starfive,jh7100-pinctrl.yaml           | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Changes in v2:
-- Add schema validation requiring exactly one of "pins" or "pinmux".
-- Factor the driver property presence/count checks into a static helper.
-
-Zhiqi Zhang (2):
-  dt-bindings: pinctrl: starfive,jh7100: Require pins or pinmux
-  pinctrl: starfive: jh7100: Reject malformed pin properties
-
- .../pinctrl/starfive,jh7100-pinctrl.yaml      |  6 ++
- .../starfive/pinctrl-starfive-jh7100.c        | 61 +++++++++++++------
- 2 files changed, 49 insertions(+), 18 deletions(-)
-
+diff --git a/Documentation/devicetree/bindings/pinctrl/starfive,jh7100-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/starfive,jh7100-pinctrl.yaml
+index 3f14eab01c..f70e2e5fbd 100644
+--- a/Documentation/devicetree/bindings/pinctrl/starfive,jh7100-pinctrl.yaml
++++ b/Documentation/devicetree/bindings/pinctrl/starfive,jh7100-pinctrl.yaml
+@@ -154,6 +154,12 @@ patternProperties:
+             description: enable strong pull-up.
+             type: boolean
+ 
++        oneOf:
++          - required:
++              - pins
++          - required:
++              - pinmux
++
+         additionalProperties: false
+ 
+     additionalProperties: false
 -- 
 2.54.0 (Apple Git-157)
 
