@@ -1,70 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382399;
-	b=aFTMTKceq2s7CIe4+QM7XbShZgQWFvXsNkkJDLBqEKVO5BS1nMbEoUhdcvx5qgNAINkd
-	 tQsZY0bJ32lX2J5lXJofVf+6jan3Al0JC20o0Zjn+mZE75Ufj3lU6SEHn5JbY0SLB2b0h
-	 3xFEiSg6vsDIYFSMFm1v3SYAonx4X0eD3vICXOD+x4S44nWFY8qHEK376/0Rn3wZVHQlD
-	 dBvkUvWjG6pip6A++zM2bIvq7Pq8EFTRn53G0d1neoI2c2Kv9GP3pRHVs/67LWgOKN/up
-	 xVmvzjzGVARob8yWFlBxUMRfUkBnP14SeejjOJ35Ea1lz5VduHVcH6bT5P6w/cxxtCQ==
+	t=1796382411;
+	b=k/gWWz9iUAOBKnnScGi0AAhG5xkwFp0hjwT+cJBNlCFmx1btb/MNKGI5ut1kWFs3+sF8
+	 G0wYJPdMf3qKQ3vlY6WKskA/xk6PvoxLAX7ApLbVa0/Z2BRdmq/d/nl4Ut6eXurZ4oabE
+	 swjrXQmf06VvHR0jzL3fJlmku3J5WFsIMx62WrDmoPgjG++XmlUQWtuEZe3HQGYnMdHKh
+	 CwcnMMVWytYiIZgvZONOecxffWJIhZLKjl90RDtd+1dqqxI1QTbHEbCMvHt750XgnyF0Q
+	 daLIbt5EQKJtFmEFNsS+0WHJG5PpmUVvNxqGR0Ci16Cmt4tsERpqmuNg9vJ67IPm0JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382399;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=19m/dW7fb6cfgQSqHbITxkXUtcSKm7uTkN3KcbKVLKM=;
-	b=bNTC65B86ZCyB1GsY6RDIblM5BIi1BRGCSeEBp49525VZPBQm5EWH6epFWaYvCAgKEXm
-	 TeS7Xr90tj97MipINlHTUanfgdkF5ZZ8xXwka7cbS0Noe0VAD9F7B2lKw4T/4PiFhpmRv
-	 5aI5ZgoG8TAalyiiLjidgvWSAIvkNsZJM57tt4FmqBP+un42+SHF3sjtL84wEgswTCOyn
-	 tmyuE2faJWQ0Uesj7zqC6Jby9Fmm9OnL2Bd043mUjSfLAKXGKokamRGPEvRPyqxIS2sZj
-	 dP5GERDVj4GYh/5dbFwJjATFMXiN06uG3KWNSVX2pKpkzYBS6LMVbW/hiZ23KB8Ac9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382411;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=2E0s/HxsrMhLBwZAibFEQ2//Wyh8mHVot/nuWXTaOr4=;
+	b=tFxDvMUvbnhKHLXFWP4iKeKPXovPI/k43jfwfMqUP1WGFcPxOqNnAyNIbX8HRz89IsF7
+	 XNa5aSj7RIfe3W9WNEjYljadlQwwn/rNY8Zj1yNApw0Knqr8rCeFe5I0ihq4l/rWcOm5Q
+	 rNliRCiG6m5juXJDNjl7Ojs+CPq9umBPklzd+XkLdpcoDIecX4Yr7pqZHJQndaAF4d7kH
+	 Ff8Pq8PIs1VPmZBenkllrNmdeqtSUzbVdDsaYjIBUsDAYmerPGCbT47TLNaEyCuv8F9wh
+	 Ic7pxLW7t7WAGsMQ+IH62pWzOIxnGzqbO7jrcHXwGoGVhD0nyfttvI/dGIUTHxQs0Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nYxpq/K/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TLTZKgXX;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 774A7606A322;
-	Fri,  4 Dec 2026 11:06:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05D9606A333;
+	Fri,  4 Dec 2026 11:06:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B05D9606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYxpq/K/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 430251F0092C;
-	Fri,  4 Dec 2026 11:06:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796382399;
-	bh=19m/dW7fb6cfgQSqHbITxkXUtcSKm7uTkN3KcbKVLKM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nYxpq/K/W1qSiVsDvuJMvEF4sXyfSSU69fGB1QwSY5qk4vUzmU7DgJHNLT23Jf1zh
-	 H5EPPv6jVr1+l3uDJ36pNCXvBX0R0BeriZGAFWM8UzpHxxeFABs8YVbiDXTNoLL9bV
-	 /9g+hTuOOo3eXBAus+4ZqHRpjfYOfGPX4nPyZ/TceGCaHbDvF2rfoAyJS8YLLJPV8T
-	 AMXgkps8jXY2r3TrHSL4GTj8tNp5L39+ZJlUBjVD/3cxgxn793m2aSotNOyTXDLoOL
-	 X8aR9NFcVqTmiRIXAcTYKKFUZXY/399Nren5IOn1DcqEol8BobdvfqEj/+4JwTzqYi
-	 8Jyz3DLChM0iw==
-Message-ID: <sashiko-outbox-249655@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 6/9] rust: kernel: Add greybus abstractions
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ayush Singh" <ayush@beagleboard.org>, "Jason Kridner" <jkridner@beagleboard.org>, robertcnelson@gmail.com, "Johan
- Hovold" <johan@kernel.org>, "Alex Elder" <elder@kernel.org>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
- Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>, =?utf-8?b?Qmo=?=
- =?utf-8?b?w7ZybiBSb3kgQmFyb24=?= <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
- Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>, "Daniel
- Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>, "Alexandre
- Courbot" <acourbot@nvidia.com>, =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Eric
- Biggers" <ebiggers@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>, "Ayush
- Singh" <ayush@beagleboard.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
- Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Markus
- Probst" <markus.probst@posteo.de>
-Cc: linux-crypto@vger.kernel.org, devicetree@vger.kernel.org
-In-Reply-To: <20261204-gb-uart-transport-v6-6-668b333ae71d@beagleboard.org>
-References: <20261204-gb-uart-transport-v6-0-668b333ae71d@beagleboard.org>
- <20261204-gb-uart-transport-v6-6-668b333ae71d@beagleboard.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 11:06:35 +0000
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TLTZKgXX
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id B3A4A4E4185D;
+	Fri,  4 Dec 2026 11:06:47 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6C58F6088A;
+	Fri,  4 Dec 2026 11:06:47 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E2E6E11EA187F;
+	Fri, 04 Dec 2026 12:06:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796382402; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=2E0s/HxsrMhLBwZAibFEQ2//Wyh8mHVot/nuWXTaOr4=;
+	b=TLTZKgXXcoNSgz5RbGb/U6chjY3o3ksJx5heHbDtmQ8CtCx768MpYr0yYPnt1SB/9KDfSC
+	KXwOpd09JPSTCHlTmu788Qmxe1nUYnVZkRGGMtn4m5F5uOG1ugVMytxMg03HbIO8olXWbh
+	Ljp2AEif3KcMTp3Kb/uV/vr8I3nZFcQ01PDBOJTkfPuQcyJz9Vf0X2nBg3IuaGqiQ41yU7
+	XSn2HjZltvy54f4wiP3rSYN1x5NfB4FZgtfT6j6kTpN7bTSCy2U2hw9hI0h20hti1eUIaY
+	fNjkP9gAuAUOoI89An8gosJcU0jVUIxAmc1guUlTL97kEODHlx6HiFdTjhg2nA==
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: davem@davemloft.net,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	thomas.petazzoni@bootlin.com,
+	devicetree@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Christophe Leroy <christophe.leroy@csgroup.eu>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	=?UTF-8?q?K=C3=B6ry=20Maincent?= <kory.maincent@bootlin.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	=?UTF-8?q?Nicol=C3=B2=20Veronese?= <nicveronese@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	marcin.s.wojtas@gmail.com,
+	Daniel Golle <daniel@makrotopia.org>,
+	Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
+	Frank Wunderlich <frank.wunderlich@linux.dev>,
+	Pietro Ameruoso <p.ameruoso@live.it>,
+	Aleksei Sviridkin <f@lex.la>
+Subject: [PATCH net-next 00/12] net: phy: Introduce MII multiplexers
+Date: Fri,  4 Dec 2026 12:06:09 +0100
+Message-ID: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,382 +96,124 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [High] greybus: double-drop in gb_operation_request_send() on send
-  failure
-- [High] rust: greybus: data_rcvd() exposes gb_connection_recv() size
-  underflow
-- [Medium] rust: greybus: UAF of HdDriverVTable in gb_hd_release() after
-  module unload
-- [Medium] rust: greybus: Message::sent() holds references across
-  potential free
-- [Low] rust: alloc: missing inline attribute on Flags::new()
-- [Low] rust: greybus: missing calling-context docs on
-  HdDriver::message_send()
-- [Low] rust: greybus: hd::Device missing DeviceContext bound and SAFETY
-  comment
-- [Low] rust: greybus: doc mismatches in Message::payload() and
-  data_rcvd()
-- [Low] rust: greybus: HdDriver::message_cancel() lacks &Self and
-  default no-op impl
---
+Hi everyone,
 
-commit 0aa91303eac5e1c6fd892a4ecdeb192bf9f8230f
-Author: Ayush Singh <ayush@beagleboard.org>
+3 years after pitching the idea at Netdevconf Vancouver, this is V1 of a
+framework to deal with multiplexed MII interfaces.
 
-rust: kernel: Add greybus abstractions
+ - What we want to do:
 
-This commit adds Rust abstractions for the Greybus core, covering host
-device registration and driver callbacks, message/operation/connection
-wrappers, and SVC protocol wire-format definitions.
+The end-goal is to support multi-port ethernet interfaces. There are
+multiple use-cases for that, the most common one is combo-port:
 
-> diff --git a/rust/kernel/alloc.rs b/rust/kernel/alloc.rs
-> index 6cd29ca35244d..e38bfe6e85728 100644
-> --- a/rust/kernel/alloc.rs
-> +++ b/rust/kernel/alloc.rs
-> @@ -41,6 +41,12 @@
->  pub struct Flags(u32);
-> =20
->  impl Flags {
-> +    /// Creates [`Flags`] from a raw `gfp_t`.
-> +    #[cfg_attr(not(CONFIG_RUST_GREYBUS_ABSTRACTIONS), expect(dead_code))]
-> +    pub(crate) fn new(v: bindings::gfp_t) -> Self {
-> +        Self(v)
-> +    }
-> +
->      /// Get the raw representation of this flag.
->      pub(crate) fn as_raw(self) -> u32 {
->          self.0
+        /-- RJ45
+MAC ---X
+        \-- SFP
 
-[Severity: Low]
-Should Flags::new() be marked #[inline] to match the convention for small
-wrappers in the kernel crate?
+To achieve this, we can use several HW designs:
 
-> diff --git a/rust/kernel/greybus/hd.rs b/rust/kernel/greybus/hd.rs
-> new file mode 100644
-> index 0000000000000..24913c054f6a5
-> --- /dev/null
-> +++ b/rust/kernel/greybus/hd.rs
-> @@ -0,0 +1,391 @@
+1 : Use a physical switch on the MII path:
 
-[ ... ]
+           PHY
+    xMII  /
+MAC --- Mux
+          \
+	   SFP
 
-> +    /// Transmits `msg` to `dest_cport_id`.
-> +    ///
-> +    /// The message is only borrowed for the duration of this call: copy=
- what is needed out of it,
-> +    /// do not stash the reference. Returning `Ok(())` reports the messa=
-ge as sent to the core.
-> +    ///
-> +    /// `hd` is the host device the message is sent on. It is only guara=
-nteed to be alive for the
-> +    /// duration of this call.
-> +    fn message_send(
-> +        data: &Self,
-> +        hd: &Device,
-> +        dest_cport_id: u16,
-> +        msg: &Message,
-> +        gfp_mask: Flags,
-> +    ) -> Result;
+This is what we find on Turris Omnia for instance. Here, the switch is
+driven directly by the onboard electronics, it's connected to the SFP's
+mod_def0 signal, and we can't switch it at all from Linux.
 
-[Severity: Low]
-Should HdDriver::message_send() document its calling context and sleeping
-constraints?  gb_operation_request_send() is exported and forwards its
-caller-supplied gfp_t directly to message_send(), so callers can invoke it
-from atomic context with GFP_ATOMIC where sleeping or taking a mutex is
-forbidden.  Unlike message_cancel(), which documents process context,
-message_send() leaves this unspecified.
+2 : Use a multiplexer in the SoC:
 
-> +    /// Aborts the transmission of a message previously handed to [`HdDr=
-iver::message_send`].
-> +    ///
-> +    /// Always called in process context.
-> +    fn message_cancel(msg: &Message);
+         /-- xMII -- PHY
+MAC -- MUX
+         \-- xMII -- SFP
 
-[Severity: Low]
-Should HdDriver::message_cancel() take data: &Self and hd: &Device, and
-provide a default empty implementation?  Unlike C drivers, which can follow
-message->operation->connection->hd to reach driver private data, the Rust
-wrappers are opaque so drivers cannot access per-device state here.
+This is what we have on Banana Pi R4 I believe.
 
-gb_message_cancel() already dereferences message->operation->connection->hd
-before invoking the callback, so HdDriverVTable::message_cancel() can borrow
-hd and data without changing the C API.  Also, because
-HdDriverVTable::message_send() synchronously calls msg.sent(hd, 0) on
-Ok(()), synchronous transports have nothing to cancel and currently have to
-define empty stubs.
+3 : Use a PHY that contains a Mux:
 
-[ ... ]
+    xMII   /---SFP
+MAC ---- PHY
+           \-- RJ45
 
-> +        match T::message_send(&data, hd_normal, dest_cport_id, msg, Flag=
-s::new(gfp_mask)) {
-> +            Ok(()) =3D> {
-> +                // SAFETY: `msg` is still valid since `sent` is not call=
-ed anywhere else.
-> +                unsafe { msg.sent(hd, 0) };
-> +                0
-> +            }
-> +            Err(e) =3D> e.to_errno(),
-> +        }
+This is what we have on Machhiatobin for example.
 
-[Severity: High]
-Can returning Err(e) from HdDriver::message_send() trigger a use-after-free
-and refcount underflow in gb_operation_request_send()?
+- What we do here:
 
-gb_operation_request_send() acquires two active counts and two references,
-arms operation->timer, and then calls gb_message_send().  If the timer fires
-or another thread calls gb_operation_cancel() while T::message_send() is
-running, gb_operation_work() is queued and takes ownership of one active
-count and one reference.  When T::message_send() then returns an error, the
-err_put_active path calls timer_delete_sync() (which does not flush
-operation->work) and unconditionally drops both active counts and both
-references:
+To make this "digestable" (well, it's already 12 patches, here goes my
+netdev budget), this series adds the easiest case: The first one.
 
-CPU0                              CPU1
-gb_operation_request_send()
-  __gb_operation_get_active(..., 2)
-  add_timer(&operation->timer)
-  gb_message_send()
-    T::message_send()
-                                  gb_operation_timeout()
-                                    gb_operation_result_set(..., -ETIMEDOUT)
-                                    queue_work(..., &operation->work)
-    return Err(e)
-  err_put_active:
-  timer_delete_sync()
-  gb_operation_put_active() x2
-  gb_operation_put() x2
-                                  gb_operation_work()
-                                    operation->callback(...) <-- use-after-=
-free
-                                    gb_operation_put_active() <-- underflow
-                                    gb_operation_put()
+This allows adding the core mux infrastructure, the bindings, a small
+driver and demonstrating that on upstream supported HW. Because the HW
+does the switching, this series does NOT include the logic to drive a
+mux from userspace. This will come later.
 
-That drops three active counts and three references for the two acquired,
-freeing operation while gb_operation_work() is still queued or running and
-underflowing operation->active to -1.
+With this series, we can now use both WAN ports on omnia :)
 
-[ ... ]
+ - What we don't do here, but will do next:
 
-> +#[repr(transparent)]
-> +pub struct Device<Ctx =3D device::Normal>(Opaque<bindings::gb_host_devic=
-e>, PhantomData<Ctx>);
-> +
-> +// SAFETY: `gb_host_device` is reference counted through its embedded `s=
-truct device`, which may be
-> +// used from any thread.
-> +unsafe impl Send for Device {}
-> +
-> +// SAFETY: `gb_host_device` has its own internal locking, so it is safe =
-to share references to it
-> +// across threads.
-> +unsafe impl Sync for Device {}
-> +
-> +kernel::impl_device_context_deref!(unsafe { Device });
+Next step is to add some uAPI path to drive that, this will be done with
+the phy_port API. end users don't care about the HW design, they want to
+select the port to use, and phy_port represents them already.
 
-[Severity: Low]
-Should Device<Ctx =3D device::Normal> (and impl<Ctx> Device<Ctx>) carry a
-Ctx: device::DeviceContext bound like other bus device wrappers, and should
-impl_device_context_deref!(unsafe { Device }) have a // SAFETY: comment
-explaining that Device is #[repr(transparent)] with layout independent of
-Ctx?
+The example for that will be mcbin.
 
-Also, in HdDriverVTable::message_send(),
-Device::<device::Normal>::from_raw(hd.as_raw()) is an unnecessary unsafe
-cast because hd already deref-coerces to &Device<device::Normal> via
-impl_device_context_deref!.
+Finally, we'll add driveable MII muxes (for bpi r4 and others).
 
-[ ... ]
+This was tested on Omnia.
 
-> +    /// Hands a message received on `hd_cport_id` to the Greybus core.
-> +    #[inline]
-> +    pub fn data_rcvd(&self, cport_id: u16, msg: &[u8]) {
-> +        // SAFETY: By the type invariant of `Self`, `self.as_raw()` is a=
- pointer to a valid
-> +        // `struct gb_host_device`. `msg` is valid for reads of ``msg.le=
-n()` bytes for the duration
-> +        // of the call, and the core only reads through the pointer =E2=
-=80=94 it copies the payload into
-> +        // the operation before returning =E2=80=94 so handing it a `*mu=
-t` derived from a shared reference
-> +        // is sound.
-> +        //
-> +        // TODO: The C signature of this function should be changed to t=
-ake const pointer for msg.
-> +        unsafe {
-> +            bindings::greybus_data_rcvd(self.as_raw(), cport_id, msg.as_=
-ptr().cast_mut(), msg.len())
-> +        }
-> +    }
-> +
-> +    /// Hands `msg`, received from CPort `cport` of interface `intf_id`,=
- to the Greybus core.
-> +    ///
-> +    /// Fails with `EINVAL` if no connection is bound to that pair.
-> +    #[inline]
-> +    pub fn data_rcvd_by_intf(&self, intf_id: u8, cport: u16, msg: &[u8])=
- -> Result {
-> +        // SAFETY: By the type invariant of `Self`, `self.as_raw()` is a=
- pointer to a valid
-> +        // `struct gb_host_device`. `msg` is valid for reads of `msg.len=
-()` bytes for the duration
-> +        // of the call, and the core only reads through the pointer =E2=
-=80=94 it copies the payload into
-> +        // the operation before returning =E2=80=94 so handing it a `*mu=
-t` derived from a shared reference
-> +        // is sound.
-> +        //
-> +        // TODO: The C signature of this function should be changed to t=
-ake const pointer for msg.
-> +        to_result(unsafe {
-> +            bindings::greybus_data_rcvd_by_intf(
-> +                self.as_raw(),
-> +                intf_id,
-> +                cport,
-> +                msg.as_ptr().cast_mut(),
-> +                msg.len(),
-> +            )
-> +        })
-> +    }
+Note that patch 12 should likely go through the mvebu tree.
 
-[Severity: High]
-Can passing a message with header.size < sizeof(gb_operation_msg_hdr) to
-Device::data_rcvd() or Device::data_rcvd_by_intf() cause a slab
-out-of-bounds write or ZERO_SIZE_PTR dereference?
+Thanks,
 
-Both safe methods forward arbitrary &[u8] slices to gb_connection_recv(),
-which checks size >=3D sizeof(header) and size >=3D msg_size, but never che=
-cks
-msg_size >=3D sizeof(header).  For a slice of at least 8 bytes with
-header.size in 0..7, gb_operation_create_incoming() underflows
-request_size =3D size - sizeof(struct gb_operation_msg_hdr), and
-gb_operation_message_alloc() adds sizeof(*header) back so message_size wraps
-to 0..7 and bypasses hd->buffer_size_max.
+Maxime
 
-kzalloc() then returns ZERO_SIZE_PTR (for 0) or a 1..7-byte buffer, and
-gb_operation_message_init() writes the 8-byte header out of bounds or faults
-on ZERO_SIZE_PTR.  On the response path with GB_OPERATION_FLAG_SHORT_RESPON=
-SE,
-gb_connection_recv_response() similarly underflows message->payload_size.
-Rejecting msg_size < sizeof(header) in gb_connection_recv() (or validating
-msg in the Rust wrappers) would close both the C underflow and the Rust
-soundness hole.
 
-[ ... ]
 
-> +        // SAFETY: `parent` is a valid device, and the driver table is `=
-'static`. The core only
-> +        // ever reads through the driver pointer, so casting away `const=
-` is fine.
-> +        let hd =3D from_err_ptr(unsafe {
-> +            bindings::gb_hd_create(
-> +                core::ptr::from_ref(HdDriverVTable::<T>::build()).cast_m=
-ut(),
-> +                parent.as_raw(),
-> +                buffer_size_max,
-> +                num_cports,
-> +            )
-> +        })?;
+Maxime Chevallier (12):
+  dt-bindings: net: Add Ethernet MII multiplexers
+  net: phy: Introduce phy_mux, a MII multiplexer representation
+  net: phy: Don't create the sysfs links for PHYs behind a mux
+  net: phy: phy_mux: Allow attaching a mux to a net_device
+  net: phy: phy_mux: Add port selection logic
+  net: phy: phy_mux: Support SFP cage ports
+  net: phylink: Factor out phylink_clear_phydev()
+  net: phy: phy_mux: Add phy_mux_set_mac_managed_pm()
+  net: phylink: Support PHYs reached through a phy_mux
+  net: phylink: Support an SFP cage behind a phy_mux
+  net: phy: mux: Add the mii-mux-auto driver
+  ARM: dts: turris-omnia: Describe the WAN port multiplexer
 
-[ ... ]
+ .../bindings/net/ethernet-controller.yaml     |   6 +
+ .../devicetree/bindings/net/mii-mux-auto.yaml |  89 +++
+ .../devicetree/bindings/net/mii-mux.yaml      |  74 ++
+ MAINTAINERS                                   |   9 +
+ .../dts/marvell/armada-385-turris-omnia.dts   |  29 +-
+ drivers/net/phy/Kconfig                       |  10 +
+ drivers/net/phy/Makefile                      |   2 +
+ drivers/net/phy/mux/Kconfig                   |  18 +
+ drivers/net/phy/mux/Makefile                  |   3 +
+ drivers/net/phy/mux/mii_mux_auto.c            |  99 +++
+ drivers/net/phy/phy_device.c                  |   3 +-
+ drivers/net/phy/phy_mux.c                     | 698 ++++++++++++++++++
+ drivers/net/phy/phylink.c                     | 264 ++++++-
+ include/linux/phy.h                           |   3 +
+ include/linux/phy_mux.h                       | 147 ++++
+ 15 files changed, 1423 insertions(+), 31 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/mii-mux-auto.yaml
+ create mode 100644 Documentation/devicetree/bindings/net/mii-mux.yaml
+ create mode 100644 drivers/net/phy/mux/Kconfig
+ create mode 100644 drivers/net/phy/mux/Makefile
+ create mode 100644 drivers/net/phy/mux/mii_mux_auto.c
+ create mode 100644 drivers/net/phy/phy_mux.c
+ create mode 100644 include/linux/phy_mux.h
 
-> +    fn drop<'a>(&'a mut self) {
-> +        // SAFETY: By the type invariant of `Self`, `self.as_raw()` is a=
- pointer to a valid
-> +        // `struct gb_host_device`.
-> +        unsafe { bindings::gb_hd_del(self.as_raw()) }
-> +
-> +        {
-> +            // SAFETY: `hd` is a valid pointer to `gb_host_device`.
-> +            let hd_dev =3D unsafe { Device::<device::CoreInternal<'_>>::=
-from_raw(self.as_raw()) };
-> +            // SAFETY: The driver data was set to a `T` in `Registration=
-::new()` and has not been
-> +            // taken since, and this is the only place that takes it.
-> +            drop(unsafe { hd_dev.as_ref().drvdata_obtain::<T>() });
-> +        }
-> +
-> +        // SAFETY: By the type invariant of `Self`, `self.as_raw()` is a=
- pointer to a valid
-> +        // `struct gb_host_device`.
-> +        unsafe { bindings::gb_hd_put(self.as_raw()) };
-> +    }
+-- 
+2.56.1
 
-[Severity: Medium]
-Can gb_hd_release() dereference HdDriverVTable::<T>::DRIVER after a loadable
-host driver module is unloaded?
-
-Registration::new() passes &HdDriverVTable::<T>::DRIVER, which lives in the
-driver module's .rodata, to gb_hd_create() without pinning the module.
-Because hd::Device implements AlwaysRefCounted and gb_hd_add() exposes
-hd->dev in sysfs, an external reference can keep hd->dev alive past
-Registration::drop() and module unload.  When the final reference is later
-dropped, gb_hd_release() -> gb_svc_put() -> gb_svc_release() ->
-gb_connection_destroy(svc->connection) -> gb_hd_cport_release() reads
-hd->driver->cport_release from unmapped module memory.
-
-Pinning the module for the lifetime of gb_host_device or repointing
-hd->driver to a kernel-crate-resident table before gb_hd_put() would avoid
-the use-after-free.
-
-> diff --git a/rust/kernel/greybus/mod.rs b/rust/kernel/greybus/mod.rs
-> new file mode 100644
-> index 0000000000000..908356af08e67
-> --- /dev/null
-> +++ b/rust/kernel/greybus/mod.rs
-> @@ -0,0 +1,200 @@
-
-[ ... ]
-
-> +    /// # Safety
-> +    ///
-> +    /// `Message` is not valid after this call.
-> +    #[inline]
-> +    pub(crate) unsafe fn sent<Ctx>(&self, hd: &hd::Device<Ctx>, status: =
-i32) {
-> +        // SAFETY: By the type invariant the message is valid and still =
-owned by the transport,
-> +        // and its connection and host device are alive for as long as i=
-t is.
-> +        unsafe {
-> +            bindings::greybus_message_sent(hd.as_raw(), self.0.get(), st=
-atus);
-> +        }
-> +    }
-
-[Severity: Medium]
-Does Message::sent() hold &self and hd: &hd::Device<Ctx> across a call that
-can free both objects?
-
-greybus_message_sent() calls gb_operation_put_active(operation) followed by
-gb_operation_put(operation).  Dropping operation->active to zero can wake a
-concurrent Registration::drop() -> gb_hd_del() -> gb_hd_put() -> kfree(hd),
-and gb_operation_put() can synchronously destroy operation and free message
-before greybus_message_sent() returns.  Ending the borrows in
-HdDriverVTable::message_send() and passing raw *mut pointers to
-bindings::greybus_message_sent() avoids holding references across
-deallocation.
-
-[ ... ]
-
-> +    /// Interprets the message payload as a `T`.
-> +    ///
-> +    /// Returns `None` if the payload is too short or misaligned for `T`.
-> +    #[inline]
-> +    pub fn payload<T: FromBytes>(&self) -> Option<&T> {
-> +        T::from_bytes(self.payload_bytes())
-> +    }
-
-[Severity: Low]
-This isn't a bug, but the doc comment on Message::payload() says it returns
-None if the payload is too short or misaligned for T, whereas
-FromBytes::from_bytes() requires an exact length match and also returns None
-when the payload is longer than size_of::<T>().  Separately, in
-rust/kernel/greybus/hd.rs, the doc comment on Device::data_rcvd() refers to
-hd_cport_id instead of the parameter name cport_id.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-gb-uart-tr=
-ansport-v6-0-668b333ae71d@beagleboard.org?part=3D6
