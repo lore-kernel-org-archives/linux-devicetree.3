@@ -1,58 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406777;
-	b=WTyv1HrD6e5QHKbkw8ztYzvqlmJvIBtU6UhIsN4sLtSfDJPf1CVjeo+7lbygCv/F0aDh
-	 y43Oqax2S9DmMOd7+mgQYeMF/4I6crsUQM3c362+FywmOxJInCBktoNolzNi/Lc5EZBBV
-	 c7CjjiJ17FTFAURxwvUeCGZN1a9WQs3SigcGQMo6T/uq9QuTpH3BB4mGr/yWB3OviJ9p6
-	 39OoD8JlHyjdB0FwRFOWpm6PLV1nXpAUyLJL0EM7kMz1E61lxVD4qYt1yoALXAuTf0hOP
-	 d5bfWSm/95/dn10kMtdYESWMIjLV4EyCFuPgmKBjFpRc2PIKqMgnpQuHMCx6LYW1PHw==
+	t=1796406786;
+	b=QA6L5w+MKKDQoBQ683HW2tYnjBtHRJecn/pFoJ2/d8tGAQCbYKdN4T/gqWmJAA3BHPLZ
+	 eltOgmmnq5Ih1Gu5aXtzzG1VKvkv+dYZrtwRWihVHxi+zGNh9+JZM75ElqQvMy1uVjMQE
+	 FW7BjM0e48ScGyiD0Z3w7YQAEAxuhXZp12maGpv6YhXiDr2LuMCGtydEZNOlQ3zDeSNgm
+	 Key45SeTc6e8nV3L0iBzGUg4WU3z60Ao35g9eRu8z5tuReHIT8n2ES9+x6QBwCWZWnoDn
+	 ozy1Tt7ETSBV2qW29q1p4AXhMg+iEq3i0jJb63ZgvuK134N5sTTakNs1D98L2eXbfJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406777;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=ryz+XI2GQV6thPEYM/1dw1gzEzVxqel1+g4yUFQg8+4=;
-	b=gTUDKfW4fvpkB3mPQVfg5oTVb9cGkIM/zxgN7DUfq1fgAg4BpvJ08UPY+cfgvYRqdyWl
-	 N1eeB6J2LOnLwMGSEmkBIl7hC1WvpBK3b7muUbN430KKz2H7lLTMvp4Wu9DyWxcJkfiai
-	 CxUlrxHp045rV8cWCvFQ1JwSkra9v4pUSf2J6ulCA2dUI9ohMk5+zj7de+enRQJJEUG4q
-	 ajr/a8JumcbYAWrOwPEDWnG0+pp3XeqvWRJD2oBYPKJcy2KRFI9pxoQCRVmCPm1k5fkUL
-	 oPYWiTn9hDdXXdjOMjv7uNYc3pqEQvqvbPN2I0DjDG5DRBJS+zVQ71IEk0Nh7ECWygA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406786;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:DKIM-Signature;
+	bh=rK8tGr7AzJYaFxuW5YxrS1hkWRNSWX+wGTJdp0qs1Kk=;
+	b=tYMlp4eFz/kunaPZrIBuTSCUEALNevqEEGywBXGPnxWsGBBPHBKe3bwssbsIjbQbx1Vc
+	 WDA6xJ7RL41cKvmqZWpoHfLZDBJHmA3cVoyG7wxCVJ9TGya7Kf/XRDZymDcCMwWS+vbB/
+	 vcj5fMk4gq5A4Dn8kadMStcmCDKSbLz/sGafa+Ki9Ea8KwpN7L1lbjILm7fQlBvBVteYK
+	 abgInXAIo1EYTutZmNUZRQAsOzh6VgAGZ11TU1yKG9EBbqg/+mVzuhJ4Rk8J5sUbzhdtW
+	 k7CZRDa7xM9RWOKYcDgBkOvi0mEWxjT+Sbh+57UdIfIVuRsrnfvjSrGDYaMXsks5NKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qSFohbW7;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=eIa3SdRe;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BAE1606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 17:52:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BAE1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82708606A322;
+	Fri,  4 Dec 2026 17:53:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82708606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qSFohbW7
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id DC3014E417DF;
-	Fri,  4 Dec 2026 17:52:53 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9EC54603C4;
-	Fri,  4 Dec 2026 17:52:53 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 324E311EA1834;
-	Fri, 04 Dec 2026 18:52:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796406772; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=ryz+XI2GQV6thPEYM/1dw1gzEzVxqel1+g4yUFQg8+4=;
-	b=qSFohbW7G1P+5LtKAQcnNO5wlxWJEmpfS1IEpuD35D2tPMj/3oSsqYZoaH+pW634sXBAYN
-	v5xEjQhy2dS4RFF4APfcuJn4BJGOTjr5z8WpSsclJ7lJAP78TLJhkb97xsJOftSH2lJO7j
-	Vg5Mj8+w/SJPm2tzO62a1iQIKrFdU/KgAjI8etjFJ5sZo7z7BIQk3pLi/Qs/eGjh+4Bc2d
-	P6RIlLStILPTxG0eKHNBhSZi3Upb2rAZNikVW0Cj+siVvye6zptgvvJqB4cOGvvKIo3iUr
-	2PD4gowoSffdaXKi9+6on/aZwkLOve9Wex7doXKDy7d5owD8ZL1o8Fkatbkguw==
-Message-ID: <118893ac-bce7-4dd1-976c-f65c0e1d8048@bootlin.com>
-Date: Fri, 4 Dec 2026 18:52:35 +0100
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=eIa3SdRe
+Received: from abreu (ip-095-090-245-113.vkd79.pools.vodafone-ip.de [95.90.245.113])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 307B34C5B82709;
+	Fri, 04 Dec 2026 18:48:39 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>
+Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	David Virag <virag.david003@gmail.com>,
+	Umer Uddin <umer.uddin@mentallysanemainliners.org>,
+	linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org
+Subject: [PATCH 2/3] watchdog: s3c2410_wdt: Add Exynos7885 support
+Date: Fri,  4 Dec 2026 18:48:11 +0100
+Message-ID: <20261204174814.453359-3-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,119 +70,80 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH v3 3/3] drm/panel: ilitek-ili9881c: Add Saef SFTO340XC LCD
- panel
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-References: <20261204-feature_sfto340xc-v3-0-2417aeda6126@bootlin.com>
- <20261204-feature_sfto340xc-v3-3-2417aeda6126@bootlin.com>
- <sashiko-outbox-250310@kernel.org>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <sashiko-outbox-250310@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1796406520; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=rK8tGr7AzJYaFxuW5YxrS1hkWRNSWX+wGTJdp0qs1Kk=; 
+	b=eIa3SdReL5RomhBQ0RK/ANqYgzdTwvbTsamO+u+MxPG6NFirsUvqOaOd0Oui1QXVbh/HFC9p7Dr+
+	d3yqK0nrYU/sdAWw2CV0vk3b/HkyjQqR9f6MqbKfHCUek829e9dXFRfx250D8xX7x+JGeDDbbHfoQB
+	k41CcWp/iYh+fng0z/l42ZN+3VQVsb0zI32Jj92NxFO5y2wZN+BjugoFRlgS6KVhoQQt7GWJ03ZqK5
+	ISApaenMs3q3NOlV+2v2Khk+NaDEi9lRB0X3765if4XeMAFykExILz7K+gGNl5TXZ4McC0rGtc31y0
+	9nOKQWAw4smsZxyRmylYTdCFpGhcOLHQ==
 
+The watchdog at 0x10060000 on the Exynos7885 is controlled through the
+same PMU registers as on Exynos7 (DISABLE_WDT 0x408, MASK_WDT_RESET
+0x40c, RST_STAT 0x404), but with bit 24 instead of 23. The values come
+from Samsung’s vendor kernel for the Galaxy Tab A 10.1 (2019), which
+uses its "samsung,exynos8-wdt" variant for this SoC (mask and reset
+status bit 24), and from that kernel’s log on the SM-T510:
 
+    s3c2410-wdt 10060000.watchdog: DISABLE_WDT reg val:  ffffffff, MASK_WDT_RESET reg val: ffffffff
+    s3c2410-wdt 10060000.watchdog: DISABLE_WDT reg val:  feffffff, MASK_WDT_RESET reg val: feffffff
+    s3c2410-wdt 10060000.watchdog: Mask_wdt_reset set false done, mask = 0
 
-On 12/4/26 18:25, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] drm/panel: ilitek-ili9881c: sfto340xc_desc allows zero-lane DSI
->    attach
-> - [Low] drm/panel: ilitek-ili9881c: ambiguous msleep_delay name and
->    sparse commit log
-> --
-> 
-> commit 4b933e45a7a7d06f22ea905fd9c78d336f5a6ba9
-> Author: Kory Maincent <kory.maincent@bootlin.com>
-> 
-> drm/panel: ilitek-ili9881c: Add Saef SFTO340XC LCD panel
-> 
-> This commit adds support for the Saef Technology Limited SFTO340XC LCD
-> panel to the Ilitek ILI9881C driver, including a new optional post-display-on
-> delay field in struct ili9881c_desc.
-> 
->> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
->> index a858830c9f520..b090cb2a49725 100644
->> --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
->> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
->> @@ -45,6 +45,7 @@ struct ili9881c_desc {
->>   	const unsigned long mode_flags;
->>   	u8 default_address_mode;
->>   	unsigned int lanes;
->> +	const unsigned int msleep_delay;
->>   };
-> 
-> [Severity: Low]
-> This isn't a bug, but msleep_delay names the helper rather than the
-> transition or unit, while ili9881c_prepare() already has several other
-> delays; something like post_display_on_delay_ms would be clearer.
+Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510) with
+`s3c2410_wdt.tmr_atboot=1 s3c2410_wdt.tmr_margin=60`: the driver
+probes, both PMU registers then read 0xfeffffff (bit 24 clear), and the
+timer is petted through /dev/watchdog:
 
-Ok I will change its name.
+    s3c2410-wdt 10060000.watchdog: starting watchdog timer
+    s3c2410-wdt 10060000.watchdog: watchdog active, reset enabled, irq disabled
 
-> The commit message also omits this new delay field and does not explain why
-> the SFTO340XC panel needs a 100 ms delay after MIPI_DCS_SET_DISPLAY_ON.
-> 
-> [ ... ]
-> 
->> @@ -3060,6 +3282,15 @@ static const struct ili9881c_desc k101_im2byl02_desc = {
->>   	.lanes = 4,
->>   };
->>   
->> +static const struct ili9881c_desc sfto340xc_desc = {
->> +	.init = sfto340xc_init,
->> +	.init_length = ARRAY_SIZE(sfto340xc_init),
->> +	.mode = &sfto340xc_default_mode,
->> +	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
->> +		      MIPI_DSI_MODE_LPM | MIPI_DSI_CLOCK_NON_CONTINUOUS,
->> +	.msleep_delay = 100,
->> +};
-> 
-> [Severity: High]
-> Can leaving .lanes unset in sfto340xc_desc cause a zero-lane DSI attach?
+After closing /dev/watchdog without the magic character ("watchdog did
+not stop!"), the SoC resets 60 s later. In the next boot, RST_STAT reads
+0x01000000 (bit 24), against 0x20000000 after a software reset.
 
-No this would cause to have the default 4 lanes DSI.
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
 
-> When a DT node follows the ilitek,ili9881c.yaml binding and omits port or
-> remote data-lanes, drm_of_get_data_lanes_count_remote() returns an error,
-> but ili9881c_dsi_probe() only logs a message and still attaches the device
-> with dsi->lanes == 0:
-> 
-> drivers/gpu/drm/panel/panel-ilitek-ili9881c.c:ili9881c_dsi_probe() {
-> 	...
-> 	dsi->lanes = ctx->desc->lanes;
-> 	if (!dsi->lanes) {
-> 		ret = drm_of_get_data_lanes_count_remote(dsi->dev.of_node, 0, -1, 2, 4);
-> 		if (ret < 0)
-> 			dev_info(&dsi->dev, "No lanes number described");
-> 		else if (ret != 2 && ret != 4)
-> 			dev_warn(&dsi->dev, "Wrong lanes number");
-> 		else
-> 			dsi->lanes = ret;
-> 	}
-> 	...
-> 	return devm_mipi_dsi_attach(&dsi->dev, dsi);
-> }
-> 
-> mipi_dsi_attach() does not reject zero lanes, so DSI hosts such as
-> vc4_dsi_host_attach() immediately divide by zero (24 / dsi->lanes) during
-> attach.
-> 
-> Should sfto340xc_desc set .lanes explicitly, or should ili9881c_dsi_probe()
-> return an error (or fall back to a valid default) when a 2- or 4-lane count
-> cannot be obtained?
+Notes:
+    Prepared with Claude Code (claude-opus-5-5): vendor source lookup, the change, the commit message, the schema checks and the test runs on the SM-T510.
 
-A possibility would be to do the contrary, if no lanes described use the 
-number of lanes described in the driver descriptor.
-But well what I did is the same behavior as the jadard driver:
-https://elixir.bootlin.com/linux/v7.3.4/source/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c#L3200
+ drivers/watchdog/s3c2410_wdt.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
+diff --git a/drivers/watchdog/s3c2410_wdt.c b/drivers/watchdog/s3c2410_wdt.c
+index ab04ae9374d25..67d4e55093b9b 100644
+--- a/drivers/watchdog/s3c2410_wdt.c
++++ b/drivers/watchdog/s3c2410_wdt.c
+@@ -259,6 +259,16 @@ static const struct s3c2410_wdt_variant drv_data_exynos7 = {
+ 		  QUIRK_HAS_PMU_RST_STAT | QUIRK_HAS_PMU_AUTO_DISABLE,
+ };
+ 
++static const struct s3c2410_wdt_variant drv_data_exynos7885 = {
++	.disable_reg = EXYNOS5_WDT_DISABLE_REG_OFFSET,
++	.mask_reset_reg = EXYNOS5_WDT_MASK_RESET_REG_OFFSET,
++	.mask_bit = 24,
++	.rst_stat_reg = EXYNOS5_RST_STAT_REG_OFFSET,
++	.rst_stat_bit = 24,
++	.quirks = QUIRK_HAS_WTCLRINT_REG | QUIRK_HAS_PMU_MASK_RESET |
++		  QUIRK_HAS_PMU_RST_STAT | QUIRK_HAS_PMU_AUTO_DISABLE,
++};
++
+ static const struct s3c2410_wdt_variant drv_data_exynos850_cl0 = {
+ 	.mask_reset_reg = EXYNOS850_CLUSTER0_NONCPU_INT_EN,
+ 	.mask_bit = 2,
+@@ -420,6 +430,8 @@ static const struct of_device_id s3c2410_wdt_match[] = {
+ 	  .data = &drv_data_exynos5515 },
+ 	{ .compatible = "samsung,exynos7-wdt",
+ 	  .data = &drv_data_exynos7 },
++	{ .compatible = "samsung,exynos7885-wdt",
++	  .data = &drv_data_exynos7885 },
+ 	{ .compatible = "samsung,exynos850-wdt",
+ 	  .data = &drv_data_exynos850_cl0 },
+ 	{ .compatible = "samsung,exynos8855-wdt",
 -- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+2.54.0
 
