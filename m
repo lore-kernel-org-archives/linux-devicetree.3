@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393464;
-	b=f9w4RaWY6NbfUEwbpvLqnXGSFv9+KmU79SZfAZiEZrKkhcY57GBzCSxJ4tMPwFCMgNWz
-	 Z1Q9amJ4JaOF6On1Zsy+4KQj8phsU1Rv1jCcMmhEz9ZtkEYY93yIXNpzwfWqqP9SD/9/7
-	 MYfeCMPXkZW4ejo2Fhh5veeYg8Gjcl7k1vTjoySyQXVCBIFK2UfOx9dHPBJbI6M3Q1q7g
-	 b8oV+y8ZqsjRaQvzMwL6t4VMkv3Yb9BiCHg86JlYz6SYJU9BMsHf1hb9tm17SOWiNBKtX
-	 HAhM0fhfi476k8Uofj5Eegx+fxBwDW/TVx1OCTLn0u/TuyV5looO5IP/Sq+Rfa198aw==
+	t=1796393515;
+	b=X7TILCEVW1ooOKTYLOweE60bzIdIr3jCE0rc+93R+t5657spDAV6T/heaJunMSOxi7Wy
+	 vG1gl2b2CYDPsl2B5Fh0APLkF31+T+cKPTMfHhYyOJcVMEsmkD1+64dL9I11sSFEMrd8q
+	 dmohU1g/wOrGGyWhR22m2gUPFOvKk9VnN3ZmZJAy9LF99Ffcys+wJC40M+4PMmpsRxcMS
+	 fbMZCbGZYywLkXCQz+HvrNTG+BZ+3VBKdPKxUwi7pZtj8gDDrG98dFBYFbG0HqJhzHtCu
+	 9HU5BTY9MCSBkGmVTCmRJohTxMT+93XLvZSxwrdYYVwLPpe4ikueV4F2Ht7ayXnK7Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393515;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4qEDliMmdB+wf9FpKEjmHhH1noogUjEWdoBnBHO6LKs=;
-	b=jSKHOggku5K+Mqo1kOjkYbVbLtK5EOW3mMSYTUIZwZgEgNaE22H5QLmcJN+mFqKbzwj0
-	 teTwn/BjkodlpT1W6AuT/7IHFRMv5mXPWl6rxQpsMinKRuBvAKRCg5PObKLTnlj4rdFo6
-	 Xl1HZiXSgLd9zMF/aiYmmFXuFyGDGLV9Dm2wLHn2aZRsLNzk7TlkX+ewxLX/22AyHHaUE
-	 EnWvM1waSOlpXrN1wnYOoPR9EcLLZ3R4+x9gF6s7yopiFa3XpD5n7cf4rfl6O6Kaz5b41
-	 QjiJG9pNXSZULQwQ48C3y9tXuiD0kkAtTxU0H3sZiy8YYrkfuKfmc+9kKgKXagJlkag==
+	bh=HJMOLjQIvqSWF+1crYKIe6+9z0gQtWoLwO4tY0PciLo=;
+	b=n8sxN/syZ8pOxROyzeKiKnEe7HEGz6XPbs8A3u23ljjmt+Jex6+1K/TO35whMgH6l2bZ
+	 JyL6MKB2SCCT+K1ZEvUMT70TbecBXKwAbh/4iN/Aq9Q0mhBIteC9rsOzo+RkGF5TmMDjF
+	 Y69ayVAZLU9Y4yOg8E3+4dHoNk7ffqSSzQnSNsXLB55C/8PikxPbncma8JG8pG3Rz4WSy
+	 NRtqUjdZlE0kt1wfgTKhHhQ5fbF5RWC+nLnMrz3/VWqDG3xzU5au3ZYdydRKTOH4PKwYp
+	 uf6NWGU1PZcnofqxxm4stcc5TH4peWpzzD41H9rVX4w3jMfSboswwXBwgrI6T3Y9nLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xjtr2elv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYKpijS0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D0C4606A32C;
-	Fri,  4 Dec 2026 14:11:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4792A606A322;
+	Fri,  4 Dec 2026 14:11:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xjtr2elv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 861E11F000C2;
-	Fri,  4 Dec 2026 14:11:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYKpijS0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B85851F000CE;
+	Fri,  4 Dec 2026 14:11:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796393463;
-	bh=4qEDliMmdB+wf9FpKEjmHhH1noogUjEWdoBnBHO6LKs=;
+	s=k20260515; t=1796393515;
+	bh=HJMOLjQIvqSWF+1crYKIe6+9z0gQtWoLwO4tY0PciLo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Xjtr2elvOtoxbXBETufU2P3X/17mjhWCevMUsYSZWsnxJ3E7tRlkRsap/oU8EklTq
-	 c37K7N6vBYAQEgojRvErpTPIVFHHe8NTKMP7YWH5tmy2gkcNP+klwQkhakniIjlYSj
-	 wu97KCcEuARzMYlXBsx3XlWFAr7jFCQePtkXk/vYKHssqdkf/ZZlIc5ut17HfrfE9Y
-	 4x4yVIbLUpEJXpM4TbIvrYN3Lxaf3UVQLYqv4mFwt+9ZL6Fv5k0V37dkHQNtzoWi0M
-	 fptVaE0SqMNKuQsAk9yZ2SaexP5wzq3byE23+3SU1eA/3bLURQ1018FjktJ/ANpuEt
-	 kcYCMjVHH4BkQ==
-Message-ID: <sashiko-outbox-249933@kernel.org>
+	b=JYKpijS0OfaV5wTm2yd1IZcUU/cfXIZjs1ofPrspBhqzrmCiBtlrau8Hl/pO7NTWr
+	 pWGBGh6lW3pGjqcyml9R9lsP4x7TYXFNpRfjUPge5VRk+1nCqmTEXRTG2YvRMNwZR/
+	 01HZQzrX4GPE8JCjfZ+LIUdYWS2MwB6fy11Jv0zzrdzdOSmXsJyzfgB0cwSrKG1I6H
+	 1ZALEwuL8jAcuW8UnSMQSVFlUZGgknJtcI8gjqTsDR5KKsg3LBb8agVhDumRk4ReM/
+	 WRZ1xne5MANtmX5QzS+LsnlBwQaUKBF2d5jwU2IyAIHV4syY9U9s8Fxn/MiCkmUdYH
+	 ++/JzfilkB3yQ==
+Message-ID: <sashiko-outbox-249937@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 20/24] ASoC: qcom: x1e80100: carry WSA VI feedback on
- the WSA Playback BE link
+Subject: Re: [PATCH v6 2/3] arm64: dts: qcom: msm8953: add CAMSS node and
+ MCLK pinctrl states
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204113101.1141644-21-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261204113101.1141644-21-srinivas.kandagatla@oss.qualcomm.com>
+To: "Hikmah Gumelar" <hikmahgumelar@gmail.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261204-xiaomi-tissot-lkml-v6-v6-2-385bf76f42d5@gmail.com>
+References: <20261204-xiaomi-tissot-lkml-v6-v6-0-385bf76f42d5@gmail.com>
+ <20261204-xiaomi-tissot-lkml-v6-v6-2-385bf76f42d5@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:11:03 +0000
+Date: Fri, 04 Dec 2026 14:11:54 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,113 +63,67 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] ASoC: qcom: sdw: SDW_STREAM_RELEASED breaks multi-direction VI
-  prepare
-- [High] ASoC: qcom: sdw VI stream state and m_rt_count break on
-  hw_free/hw_params
+- [Medium] arm64: dts: qcom: msm8953: missing interconnects on camss
+  node
+- [Low] arm64: dts: qcom: msm8953: use generic isp node name for camss
 --
 
-commit fcb4d5953ce1c17d2a685b1658cf4d75828397a0
-Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+commit 5e164de3dc317513c4b821abff63a8502dcbfa20
+Author: Hikmah Gumelar <hikmahgumelar@gmail.com>
 
-ASoC: qcom: x1e80100: carry WSA VI feedback on the WSA Playback BE link
+arm64: dts: qcom: msm8953: add CAMSS node and MCLK pinctrl states
 
-This commit enables multi_direction_codecs and a capture params fixup on
-the WSA_CODEC_DMA_RX_0 BE link when VI codec DAIs are present so speaker
-V/I sense feedback runs alongside playback.
+This commit adds the camera subsystem (CAMSS) node and MCLK0/1/2 pinctrl
+states to the Qualcomm MSM8953 SoC Devicetree.
 
-> diff --git a/sound/soc/qcom/x1e80100.c b/sound/soc/qcom/x1e80100.c
-> index 4fe86ec062c40..745975574658c 100644
-> --- a/sound/soc/qcom/x1e80100.c
-> +++ b/sound/soc/qcom/x1e80100.c
+> diff --git a/arch/arm64/boot/dts/qcom/msm8953.dtsi b/arch/arm64/boot/dts/=
+qcom/msm8953.dtsi
+> index 753167c3f8619..396472ba8f280 100644
+> --- a/arch/arm64/boot/dts/qcom/msm8953.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/msm8953.dtsi
 
 [ ... ]
 
-> @@ -386,6 +423,19 @@ static void x1e80100_add_be_ops(struct snd_soc_card =
-*card)
->  			link->be_hw_params_fixup =3D x1e80100_be_hw_params_fixup;
->  			link->ops =3D &x1e80100_be_ops;
->  		}
+> @@ -1214,6 +1235,130 @@ mdss_dsi1_phy: phy@1a96400 {
+>  			};
+>  		};
+> =20
+> +		camss: camss@1b00020 {
+> +			compatible =3D "qcom,msm8953-camss";
+
+[Severity: Low]
+Should this node use the generic name isp@1b00020 while keeping the camss
+label?  Devicetree conventions prefer generic device class names over
+vendor-specific IP names, and sibling Qualcomm SoC DTSIs such as
+msm8939.dtsi use camss: isp@<addr>.
+
+[ ... ]
+
+> +			iommus =3D <&apps_iommu 0x14>;
 > +
-> +		/*
-> +		 * The WSA playback link also carries the VI codec DAIs when
-> +		 * the DT wires them in. Only advertise multi_direction_codecs
-> +		 * then, so stock setups without VI feedback do not pay the
-> +		 * extra TX startup/prepare path.
-> +		 */
-> +		if (link->id =3D=3D WSA_CODEC_DMA_RX_0 &&
-> +		    x1e80100_link_has_vi_codec(link)) {
-> +			link->multi_direction_codecs =3D 1;
-> +			link->multi_direction_params_fixup =3D
-> +				x1e80100_wsa_vi_params_fixup;
-> +		}
->  	}
->  }
+> +			power-domains =3D <&gcc VFE0_GDSC>,
+> +					<&gcc VFE1_GDSC>;
+> +			power-domain-names =3D "vfe0", "vfe1";
 
-[Severity: High]
-Can enabling multi_direction_codecs cause speaker playback prepare to fail
-with -EINVAL after an hw_free/hw_params cycle while the VISENSE Switch is
-off?
+[Severity: Medium]
+Should this node also specify interconnects and interconnect-names for
+cam_ahb, cam_vfe0_mem, and cam_vfe1_mem?
 
-On hw_free without closing the PCM, qcom_swrm_hw_free() calls
-sdw_stream_remove_master(), which sets the VI capture stream's state to
-SDW_STREAM_RELEASED.  On the next hw_params with VISENSE Switch off (the
-wsa884x default), wsa884x_vi_hw_params() skips sdw_stream_add_slave() and
-qcom_swrm_hw_params() leaves sr_opp->state at SDW_STREAM_RELEASED.
+In drivers/media/platform/qcom/camss/camss.c, icc_res_8x53 requests and
+votes on those three paths during runtime resume, and msm8953.dtsi already
+defines the bimc, pcnoc, snoc, and snoc_mm providers.  Without them,
+of_icc_get() returns NULL and icc_set_bw() becomes a silent no-op.
 
-sound/soc/qcom/sdw.c:qcom_snd_sdw_prepare() {
-    ...
-		/* Skip if no slave registered at hw_params (e.g. VI off) */
-		if (sr_opp && sr_opp->state !=3D SDW_STREAM_ALLOCATED) {
-			ret =3D qcom_snd_sdw_prepare_dir(rtd,
-						       substream->stream ^ 1);
-    ...
-}
+Because msm8953_snoc_mm scales bus_2_clk via RPM without keep_alive,
+bus_2_clk can drop to 0 kHz when other snoc_mm consumers such as mdss are
+idle, risking VFE DMA stalls, FIFO overflows, or frame drops during camera
+streaming.
 
-Because SDW_STREAM_RELEASED !=3D SDW_STREAM_ALLOCATED, qcom_snd_sdw_prepare=
-()
-calls sdw_prepare_stream(sr_opp), which rejects SDW_STREAM_RELEASED with
--EINVAL and aborts playback prepare.
-
-qcom_snd_sdw_hw_free() has the same state !=3D SDW_STREAM_ALLOCATED check a=
-nd
-will also call sdw_disable_stream() and sdw_deprepare_stream() on an
-unconfigured released stream.  Checking for the configured/active states
-instead of !=3D SDW_STREAM_ALLOCATED would avoid both.
-
-[Severity: High]
-Does enabling multi_direction_codecs also leak stream->m_rt_count on the
-VI capture stream across hw_params/hw_free cycles when multiple capture
-DAIs share a SoundWire controller?
-
-With VISENSE Switch off, wsa884x_vi_hw_params() returns early without
-adding a slave, but qcom_swrm_stream_alloc_ports() still calls
-sdw_stream_add_master() with nports =3D 0 for each capture DAI on the bus.
-
-drivers/soundwire/stream.c:sdw_stream_add_master() {
-    ...
-	if (!sdw_master_port_allocated(m_rt)) {
-		ret =3D sdw_master_port_alloc(m_rt, num_ports);
-		if (ret)
-			goto alloc_error;
-
-		stream->m_rt_count++;
-	}
-    ...
-}
-
-Because sdw_master_port_allocated() tests !list_empty(&m_rt->port_list),
-which remains false when num_ports is 0, each extra capture DAI on the
-same controller increments stream->m_rt_count again while reusing the
-single m_rt.  On hw_free, sdw_stream_remove_master() decrements m_rt_count
-only once per bus, leaking +1 per extra capture DAI per cycle.
-
-Once the leaked m_rt_count reaches bus->hw_sync_min_links (3 on SWRM
-v2.0.0+), a later prepare with VISENSE Switch turned on takes the
-multi-link path in sdw_bank_switch() -> sdw_transfer_defer(), which fails
-with -ENOTSUPP because qcom_swrm_ops does not implement .xfer_msg_defer,
-breaking playback until the PCM is closed and reopened.
+Documentation/devicetree/bindings/media/qcom,msm8953-camss.yaml currently
+sets additionalProperties: false without listing interconnects or
+interconnect-names, so the binding schema will also need an update
+alongside the DTS.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113101.1141=
-644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-xiaomi-tis=
+sot-lkml-v6-v6-0-385bf76f42d5@gmail.com?part=3D2
