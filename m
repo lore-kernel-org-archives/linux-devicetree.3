@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379715;
-	b=LLPPaiHiQ01Y7MF0sjwip+SkC5HmQmoX8tY+G/WVb+9MDz4PGlRc9OeJoBFo4eo8OczU
-	 WJs3rED+p2T/9HwKiA68SXpaEfiCi6m/31/dIFuE2uoq9t/gE43YM2WuAOYDIyU5Q8Q4a
-	 Cz9/i6HQMX4u4KfbKQBBbecpf2CE4plLBmPR+ZEogPNiOZrP9lMFv3MneGxJC0yo1TckX
-	 yhknZ8ELT7QTjgh5vRLuousSEKYgeU48cnxPc/Mp/ASiynNt3tnuRRuvRa+sEae3+Y1L4
-	 uVsbqZafLXim8L1jtx67WC0LFmOd/1wmW9enuX2v53AUElc4Qrl9zR+BSfvNHQr6Pqw==
+	t=1796379831;
+	b=Cpt0jMCay1e+oDDXy8pxsbSHiKzviG4yJR7QcCU/j+kZRDHcMpblk5e+6/lAbaQbyxYX
+	 9QnWs9J2N9rsAf7edX81zLyXMFldamZQIcNrRMmbcj2wxTHlLqBxDn5RXQFVsBaKwAg7G
+	 c0MOLs08M+El7B5gKTKkYEM6KHeaPwunYUHZCRtuIyxa2jlofMlRxHT91HYwxXk37/p21
+	 qcZ1yPkYIRlzWrC/C3oESWC+Nb2YBjigGynEL1CUuzIC0vPUr3FpoZH5VLP/bGETxVNtv
+	 teCp8YIMDRMRbuSGi1D18htEPTWznSAdtMthYisw4fo4JJPHmV4OF4fgUHJo0bY5x9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379831;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=n05b+pAaZJe2L61Gl3BFyWvNIoJDOAPSNHTWhU2259c=;
-	b=ne/vP5QUsarDPq5L0W68d+VUk4aPShGmaRKFcGB72H3ce2H3EYxVbwEFsbK5/AO6ldQS
-	 QpkCmWg/uckJae0YLKLYIARFt/W2YBXijRFz7jxB+6BI1bDbniM2jKmSZoesVjTRfuUQT
-	 +6syvh3sx+hdDKkFzyZYtpc8gCs7VURYvrMPIPmVnUuw3hxwxPnAa3LLkp7/GakcBdLAO
-	 BM2P2fZk+Q/dEMZY4RfObD5MrG+2wBDZO4xsA3tMS/xTVnc7dNyy7YzOKfzGvuzv7ueud
-	 NU139YWhe857ksaGaFTjfNdxQuiGcbhcTQ8ugWA0bKTlXOxj7pcGWRBrIa8d0lTW3Aw==
+	bh=NRjhEbSmOlzq2ILYSfpaoCBWriYCCLH7DM89Kwkj8yA=;
+	b=Bu52CymDM8Jd8zdtlAE2SC5zDuPmYJzwTjGTQ1zqddszd43OBqyRZUJfNIfCOjbYEu6W
+	 qmYmYabaGEOGD7zzVVzNiqNojtWUaMxi/0KhhdyLvZKpi6pB/nJChu2W8e4k2uN20Oqne
+	 4BeB+RVCXlKbIuzIgPZIeLOGRMRv3jMRrb13udi7cyeNUb6STADh5VkojQLWOsXBLi2S7
+	 frOsFTEptcGh1LAtxM9GIj/2Xbf+CL3M2wOWiGYODWtlkeNPYNGdr9Oe0Nzj2Jl2kt7uf
+	 gV9J5ilvpkYaK5ARgTW+fYoJF1Fl8SkQlPan1UsQJ5mRpmaJ+xyTZoA59efYnIyAamA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uutzrc0n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jv3Xxj4x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38218606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 10:21:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B84C606A32D
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 10:23:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uutzrc0n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2D541F000C2;
-	Fri,  4 Dec 2026 10:21:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jv3Xxj4x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED7081F00897;
+	Fri,  4 Dec 2026 10:23:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796379715;
-	bh=n05b+pAaZJe2L61Gl3BFyWvNIoJDOAPSNHTWhU2259c=;
+	s=k20260515; t=1796379831;
+	bh=NRjhEbSmOlzq2ILYSfpaoCBWriYCCLH7DM89Kwkj8yA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Uutzrc0ng5wxB/lCYiObQL4cfHL8G6kOfe+gM9mPYiRPfzaY38KKsdkmD4I1G3wLv
-	 Dq9kQVPIvQiSNuwtfGwsjAYA1s52qjcscCoxxTQ7d4wSKK5SCnLf17puyVi6qpbzu0
-	 v6MV2OLN1HSRoggx7OQYyR7XEJgta0PyPpGT/VUh8fv8xH4Ydtp8mvm+DSreIkWW5M
-	 B0aXhrFFsk0OCzGWI9FBMzQTBif5b5XZj6eZp3kGmLX2eKvF63jX57pgQKNfCwKtIW
-	 T3FjFyzlY0rdukchP7wFid1qa53p2un3dbodhKqwu/dG28c1dGlCpS3je9MYdLuuKO
-	 CLpVK52aPPQXQ==
-Message-ID: <sashiko-outbox-249591@kernel.org>
+	b=Jv3Xxj4xCJFTdpvYxYTpESsyYURGRKomsoPcku2zv4ROzFnjAYYtYFaWNwwl01x0O
+	 Q3NPmz7AyU/z+bZ9OYsIpY8kOYqnsBBCl4f1uiqPOU/Xn2cowOW23GfHB9kQvcv58b
+	 cghRiUdcP/LLuNaYFibnCG8hKvDG4k9qo2mjRhRFGOpIs3OPA8xCsut/6i2EbjoANA
+	 1+jzu1Plg65JV7TWMq1ZGMS2uyun58bPcEaEg1/SPfcs876W0Ye8KI31HXUKL66Nxt
+	 tDHeDk07oo8enBrQtH1X3YGQ8RKo5HmWu6VpzKi7NB59Npsb51hnp4a11SDuQ8TLAc
+	 UPsIM9SKiCG4g==
+Message-ID: <sashiko-outbox-249592@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 6/6] thermal/drivers/samsung: acpm-tmu: add
- .get_trend()
+Subject: Re: [PATCH v2 5/6] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-b4-acpm-tmu-irq-storm-v2-6-614fe39140ce@linaro.org>
+In-Reply-To: <20261204-b4-acpm-tmu-irq-storm-v2-5-614fe39140ce@linaro.org>
 References: <20261204-b4-acpm-tmu-irq-storm-v2-0-614fe39140ce@linaro.org>
- <20261204-b4-acpm-tmu-irq-storm-v2-6-614fe39140ce@linaro.org>
+ <20261204-b4-acpm-tmu-irq-storm-v2-5-614fe39140ce@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:21:54 +0000
+Date: Fri, 04 Dec 2026 10:23:50 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,46 +62,60 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] thermal: samsung: acpm-tmu: misleading lock comment for enabled
-  field
+- [Medium] thermal: acpm-tmu: ignoring low in acpm_tmu_set_trips()
+  breaks re-arming
 --
 
-commit 9274d2c76141cde5cf418c0a8513c6b4c3588d49
+commit abc25375b3a7d07fcb911c6b0a8a4096a41cd842
 Author: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
 
-thermal/drivers/samsung: acpm-tmu: add .get_trend()
+thermal/drivers/samsung: acpm-tmu: fix IRQ storm
 
-This commit adds a .get_trend() callback to the Samsung ACPM TMU driver
-that caches the last .get_temp() reading and reports a rising or dropping
-trend relative to the trip temperature.
+This commit stops the ACPM TMU IRQ storm by programming only the upper
+trip bound into slot 0, parking its falling comparator via
+set_hysteresis(), and only notifying the thermal core when
+ACPM_TMU_INTPEND_RISE0 is pending.
 
 > diff --git a/drivers/thermal/samsung/acpm-tmu.c b/drivers/thermal/samsung=
 /acpm-tmu.c
-> index ff7a07dbd58aa..5c3285f0bd200 100644
+> index 56f0b6c70519d..ff7a07dbd58aa 100644
 > --- a/drivers/thermal/samsung/acpm-tmu.c
 > +++ b/drivers/thermal/samsung/acpm-tmu.c
-> @@ -77,8 +77,9 @@ struct acpm_tmu_sensor {
->  	struct acpm_tmu_priv *priv;
->  	struct mutex lock; /* protects sensor state */
->  	enum thermal_device_mode mode;
-> -	/* Last requested upper bound, protected by the thermal zone lock */
-> +	/* Protected by the thermal zone lock */
->  	int high;
-> +	int temp;
->  	bool enabled;
->  };
 
-[Severity: Low]
-Does the broadened comment now make it look like enabled is also protected =
-by
-the thermal zone lock?
+[ ... ]
 
-enabled is actually protected by sensor->lock (with READ_ONCE()/WRITE_ONCE()
-for the fast path in acpm_tmu_get_temp()), and acpm_tmu_control() updates it
-during suspend and resume without holding tz->lock.  Moving enabled next to
-mode above this comment, or adding a separating comment, would keep the
-locking annotation accurate.
+> @@ -336,8 +362,7 @@ static int acpm_tmu_set_trips(struct thermal_zone_dev=
+ice *tz, int low, int high)
+>  {
+>  	struct acpm_tmu_sensor *sensor =3D thermal_zone_device_priv(tz);
+> =20
+> -	/* The core remembers this window even if programming fails. */
+> -	sensor->low =3D low;
+> +	/* The core remembers high even if programming fails; low relies on pol=
+ling. */
+>  	sensor->high =3D high;
+> =20
+>  	return acpm_tmu_program_thresholds(tz, NULL, INT_MAX);
+
+[Severity: Medium]
+Does discarding low in acpm_tmu_set_trips() break re-arming of rising
+user-space thresholds below the lowest passive trip on unpolled zones?
+
+On GS101, gs101-tmu.dtsi sets polling-delay =3D <0> with the lowest passive
+trip at 70 C.  If userspace registers a threshold at 50 C with both
+THERMAL_THRESHOLD_WAY_UP and THERMAL_THRESHOLD_WAY_DOWN, the first upward
+crossing fires RISE[0] and sets low =3D 50000 and high =3D 70000.
+
+Because the zone is below 70 C, tz->passive stays 0 and
+monitor_thermal_zone() schedules no polling.  Cooling below 50 C never
+runs __thermal_zone_device_update(), leaving tz->temperature stale above
+50 C and RISE[0] at 70 C so later upward crossings of 50 C stop firing.
+
+The same issue affects non-passive trips if userspace lowers a hot trip
+below 70 C or raises the passive trips via sysfs, since OF trips have
+THERMAL_TRIP_FLAG_RW_TEMP and crossing a non-passive trip leaves
+tz->passive at 0, keeping it stuck in tz->trips_reached after cooling.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-b4-acpm-tm=
-u-irq-storm-v2-0-614fe39140ce@linaro.org?part=3D6
+u-irq-storm-v2-0-614fe39140ce@linaro.org?part=3D5
