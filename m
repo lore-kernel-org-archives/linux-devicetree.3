@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796422403;
-	b=34M6HY+Hf2MXr+r5aKLZg2K6WQPnSFQ6931VgJ8Trr1OVVekAmBxalYVWG1PLUaOClFp
-	 YcpV9tLJ5kY0omYoDWy8RjdinYAE2/0MAfEjXN5HZdeaYNiP626YHFVhMp72vy4YKSx0m
-	 DoIgCth6muwUn8YSK/kmM2fB2ULVhARlhoPJgUxcMyQyAlv/n/KbTUTPzpbxVEWa8aY1t
-	 6tK1UWuqnMrVw/f38oK51ikMBYNQczak+5nuzyku6fZMBWNFcZKD4aBIp96LiNHbRJ61/
-	 xrXdBrKjmHnPkTaNqd56azHmdUR+VeLOHUsdpE/CXqILj1UCfXY+s3+Q79nGfX1J+Fw==
+	b=igsgYvqtRSWFEAb3aJTRz0gQfiwgc0by8+wTDHkFsmAJJ/+dUiUTbnzQDfdfHiqnXPlQ
+	 amx1EFyxZqnGbhtUKqZodbn3P4sL7He9P5v19P1X//vrQfYlWXzqSNYssja9/UTm+U4hx
+	 H0+qCvB2CNYI9W8V4pTF2O/KNhSsf69DJz7R0NjQdjtF3ap/l828j/X16/P5JEPrGh0Gg
+	 7iYejL6YhrKiAxYPzGBMLXeS6IeS4sPKN4MwGvkJ2W932/7dp/VHHzKieUm/6JxDXjIU7
+	 iPCRQXS2/3mB2MSdiynk9IClElvscoVpJTI8EH6GrVPgNytpojqO5Q8euSRXwNpzYSA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796422403;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=V+oZStK1dwuqdnizGNdvrEgmKTG5JsNldK4SLVkECNg=;
-	b=dF9uQ9nis/2iAVEi9bsmhFvbBW/r6sntMBd9PIpRnfv0JNsA5Zrn1NSCXA0whP9Tu22i
-	 HjAIxhcluQAmK/Gt4AjL9cIx/YdBgxnRm6aq5BxUZgxC6SRE6kFGTLTiwlLXWhypik+r2
-	 vCWFIRX6BdFGN0P7CUlXl4V9wlAPIp6BSVCBSZx+iwsDLBJVjCYQ4Q5q5t705c1KzMlIp
-	 mVwzhCkwaRLNl9F2elbVbAysqbYTD8rV+zWK27XPW4onV3MvagTZF4FNxRFbbCZPvD7d8
-	 3vwiHaQKC3dughfACPVf0V1NG4nJmckRqsM0MRoXhV64/WsuI8OocrbOy9KbxMEG04g==
+	bh=oGZ7/9kyZAVcT5Yp+R3JFwYbL5vYEVm3lT+kt7CsYV8=;
+	b=0FQFFrwIB4JTmnXiyy7rkX7i5YA2CmaYtrsmtVYQxmUhWzL3nvaVx4wX9DfiTYDvcHeO
+	 aXLS8ETiFi7/ucywCdqpLUTNVOrCWmpYVmJUWFolaI/ZB0HSc6u4VakhjbxsGko4GTd3k
+	 LQsi7X+tyTa3h1L543Pvug2fWy+0reSfMEnsS1qbWeOPuAy5EhBv2uILdM99DGZPmSqNQ
+	 K8iYCeGaxr/wNsPkELKoOpApoJp4Vy5xNrJ8MzFj4PUL99f/9Hxgd58ZF4wirFKErHnYu
+	 TRNuTPDyYK0q/DeYXEeyaE+7Q2kYrAt9VGquEVy01iekRcZDr+kt6soEmqxt3Jdt+Zg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5MrMV9U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="be5F6Lx/";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F1FD606A33A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64DC0606A33B;
 	Fri,  4 Dec 2026 22:13:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5MrMV9U
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=be5F6Lx/
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796422403;
-	b=yUA0AnSkcEYoCeAEc0WtwKebYAllfEXdpG3KPiT0mg4efXcyRtPw+N7caK9khpcjuW9d
-	 xaxboEwf71+fVMOCLssmGAfyXiSsyoQ0WiB+EWdIh2lNNyZc7cc4EqX/TQ9luFgKk0wjQ
-	 jKQs992hoj/pBm46wWVUvBtdCci0aGLcVsNduuziVJVnGOvNZITmqhR01Rxam8CjE1spB
-	 CFtwkGSJS2nfMjAufr6cQNAyd+PmjmnGtCFt6UBqXUtM+mYi8YdTGn1BZWEBQ47LmFvfh
-	 54Hr/OlQYNkKYh7i8SzASnCE5Y+JJLRmk5WvLlQVXH96GUs5yo56+aZF627vlADr6UQ==
+	b=iqyXYKX9Ph0ofTMVv16t1Mrj1KocvUji+QLTCz/a94/GEI2OW9hFbc0WkJ7lRn5wRO8z
+	 GI4XE2LtPwWScy422DrTic3RlHfPF5zov09qng5KGuXCWxjMTKxL2kbkbwIWnFzNw5LKM
+	 M0FhE9ZoUPqgkg+IioDzns+mbrbjHKK09yJHiBO6y4WhvyEa0OFh1mObAZ5558dhRfXAD
+	 jEIXyHcJpQe7llPJ6HLkV1VD58cRF8UQJRJhPyo+bXrtPxCSjyaNbhXSljnTTaaAUF3pn
+	 /2hZf/WP0QJcuLktyIAqZSYLMc/Mdj5Hv5K82rm3ginzUYLK/bxkRvj+winPYgijDog==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796422403;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=V+oZStK1dwuqdnizGNdvrEgmKTG5JsNldK4SLVkECNg=;
-	b=LvBtGRQPka0RmCt4uulJlKVgK9da2baRyRBKweCMA/b4CJbwAijx+r/04OvVwh2kM2PH
-	 S7By0kNXnCXLsQfS7XMu2IEqzsL94HCQiUVn6XY+/U8inMYGQ+mM4EV7wAoc/Jtojqmn0
-	 xSR6XGYq6LzxfryV5laZJRekMeunFdweY+BYBzcK1DSyVRSaG9dGG0aCyqjWXr2oKOKYY
-	 v2O2bmVMalXzmhklvl3f1CCFgypD61Ggh/Ivu+W72AWLPxL6iCIorkGKGf7OBEXoEWlpR
-	 MbujD4fJhgv830xXD9LJ4e0JZRh28LACzoc/Oh9J4zPyZJTn7sQvHypNmeM2U4b28+A==
+	bh=oGZ7/9kyZAVcT5Yp+R3JFwYbL5vYEVm3lT+kt7CsYV8=;
+	b=RZMgYDH4+S7des7TTsbjmWR90jG51IZjVowSGDNuW4tF+MtLsCQcrVtyuuZiHoplHhi3
+	 Y7hAkYDYOiTlDtcmizdWteDyAk516ShHTvon1DvF9tf0OnNaezp+gGqVmFRvV6MSM/ubZ
+	 oMvzbsRqWMwHAasMBFfEXUX1c48ZLSe8sUbbIeYk8WEbpx1xpFfZl2rvHEnfdvsF2NHr8
+	 mXwSR8hdFRB7cy+D3/XeK61G9kMeHpZF8VspXiktaKd7uAL9qUhC1e2vR4tvyG9XIjZss
+	 2T08Xvl9HjNgb1HSNjwGaAtsG+kl5+9nIKVFtdfkMLLatg50NE5BSAcIfpDp9dyxolA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0E5B81F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5F83E1F00A10;
 	Fri,  4 Dec 2026 22:13:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422402;
-	bh=V+oZStK1dwuqdnizGNdvrEgmKTG5JsNldK4SLVkECNg=;
+	s=k20260515; t=1796422403;
+	bh=oGZ7/9kyZAVcT5Yp+R3JFwYbL5vYEVm3lT+kt7CsYV8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=h5MrMV9UFENK01tAK8kvMkM1SixJSDyHnybseGlOFVKzMluotDttdkYy7omKMUoPM
-	 lBdMRgnJ8RE+Fl2vrxOf9c8T7xk4sFqocei3ulMg7qsMmjy3xQ/kIqRM51osQgS227
-	 pfUehK8wXLieA8giqCwCk3fFIV31OZQpvBC6zQg/cE0ZQ9607ZRwsVnLhmuA1QDgty
-	 M0LVNFLPvGHqIO6D1Tf1Vm0NHKGiR5B7Z0YQ+SuzS80IXxOEpiluikAFWlOQahdKaW
-	 KRmsxiTpX+OXxEZ6nciduNjkfbcWanisC91VvFYNyy3csAX4l4WBtpUaoQ6Fmi3XxP
-	 dEJ+DvxPP2yzg==
+	b=be5F6Lx/2GoWT+7Lcc4XqWA9XlNAu7WdlvTWYdI1DZz6Q/4fi3CZ4EOpCcwME8FKq
+	 f0i/tiFdHQXA8klnX6SABxmKxS0+oUI6bKAyFul1t3I8xh4w9FskQ3WnCpboXkShwQ
+	 +oY2dSbVph6iVIh/UCjRuXRFaW7tvfx6NDSZcbU4LyW9/GkV5RqGY24/GH+fQLqmEn
+	 dOQp0F/Z3LNZFqxmK1ApiP36xFRwU4Kr2ZaN/GiVNyXgRwDzRIU0Hr6T2y7XrdDc9D
+	 J81PrRXyZZa3KfXbaUTfZtaVAutjPIpflI4h9Va/HobnQYbIldmRhrFMF82IloxZex
+	 27cDbJri0ywYw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 928555007F;
+	by lkml.kernel.org (Postfix) with ESMTP id E052850087;
 	Fri,  4 Dec 2026 22:13:21 +0000 (UTC)
 From: Marco Mattiolo via B4 Relay <devnull+marco.mattiolo.runbox.com@kernel.org>
-Date: Fri, 04 Dec 2026 23:13:13 +0100
-Subject: [PATCH 2/5] Input: s6sy761 - Add optional reset GPIO support
+Date: Fri, 04 Dec 2026 23:13:15 +0100
+Subject: [PATCH 4/5] arm64: dts: qcom: sdm845-google: Group touchscreen
+ pins, add mode-switch pin
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-crosshatch_touchscreen-v1-2-9f76ff10eab1@runbox.com>
+Message-Id: <20261204-crosshatch_touchscreen-v1-4-9f76ff10eab1@runbox.com>
 References: <20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com>
 In-Reply-To: <20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com>
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
@@ -95,21 +96,21 @@ Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
  linux-arm-msm@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
  Marco Mattiolo <marco.mattiolo@runbox.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2183;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2500;
  i=marco.mattiolo@runbox.com; h=from:subject:message-id;
- bh=1obWLZe8WcrcKNE9SH/ReI/ZDu5gsyriK2fSBj/Vk5k=;
- b=owEBbQKS/ZANAwAKAXOPlyqe18XHAcsmYgBrEzr/2RWEBk5JtWdn12+BPQoGuRw3A9iT7hq44
- 6Jt74mPonWJAjMEAAEKAB0WIQQa0L7o5CIZYebcNTFzj5cqntfFxwUCaxM6/wAKCRBzj5cqntfF
- x007D/90kM/E6+m1wYRJQWjNOCt3DcgjZ4UFIvYfLrRMXrhi9IT92+FgwoDyKYjhCwEjH7wocVd
- DHmvIoVBM6PO2WKdPpeSTWPx95VrIm++oA7FV1nHxJJ7EuhDLbLke+x8I8alOJN6M3ks+MrRqaX
- kN6ihtI9MHCh2a9LjoprVgSvwZDP9XWlhTFHsc/dP0/YG4obCB26kWzj1kro2YOi5RBkFhyYLzW
- 7XUobpbV8sVDGFirDISXiwufnR2sYx3BZNYMJoQi3d8ZaAddnkLllb+NHOVwD1BUIIUyenp1ZqU
- yXet9Mxvb0dHbDkirkXmkajY2V4WUnwJrgWnqdVvl8F71b4NKUYMjyIIpRo73qM4dMGTpYP9jL2
- CK+Oahn/eQ5CqFM6UbV59bhI2odtNrIcDVboC+X0I6Znu9bHE/jeQKfAQoMMOl8ElNE0wgIVX3P
- VnMUhEn45D5fEmyg47o0vQGYXgyp7yy9B6aGXbFpNKcm7OdSFHtaNWRqjjD2iA7irY6turv9EWQ
- lwyzgRl1ZxVjbRYRy4n7qQ1g/KpE6u7iYGIHzHOG9asizASB2tzpum/i4aaTcWIXPos+FF8B4Oc
- w1bH1XUusX6Bjuts2pHvQYEcQ+pr/etpsAQyOmL20OwEKkNj/V+vcw15blEWk4rSSAGoZrscIu3
- I74e7xNvhFRryPA==
+ bh=7Zh16EX6IKG/RfC4tQBk0tOGibpoVrISsS/Bd2/vAkk=;
+ b=owEBbQKS/ZANAwAKAXOPlyqe18XHAcsmYgBrEzr/qn7G6LlAFDVBYUFfn0r+7s7WlLBWLfuXX
+ 7N0QZTRF4SJAjMEAAEKAB0WIQQa0L7o5CIZYebcNTFzj5cqntfFxwUCaxM6/wAKCRBzj5cqntfF
+ x4lDD/wJJY9FNQyt9dbhq8VC8iYTImRKyVgWynyLtUxZuZSiM75PMx7uq1wjM/sz0YCoP04e+Wo
+ cTTpHTWe5AridfB1jC85q3R9TCNr/gn67iw2cBtZ4488J5Pxb2TO7G7hivUbelmPnozgAM7v+1a
+ Br7wE2xC1DmWaIrBIr974ZMuXAtZ1UbyV2NROWzqwEm/jTWPJniiFu/ADCxNxNnUMzNKEna0iPT
+ fe7WqiwuNUy6GO8NaoHSqekyfGRm9fAfNakN1x4vqvUrwdVp21I+bVeG3B+4O13T0AwdgVFSgjm
+ xTK0Sfrzs3ebe2OwxljwuZJsv60rBPSfoAJyHZaayBkfw90K9nRpXT9nDanz9k5PgWxf5jgc5u1
+ O36spHBMYwY9xj58+4JHd0W7D/aHt4VUsVhTzhNcnz1qTugRDPVNXAeU9cKeTtPS+9/D01/ln1y
+ atGzoG0gDgKijD8MbTWrZvBtIc4wCJhLaQQ2MefAtoUQlnDFOrMfnf0BWqn/xHoLKoqp1aBEHxB
+ 5pwSxGwj9ynMGkAU6LQO7kaR4srdSRd0rJaYVhGVWq7m2fkIIA1EQQhF3jfmM2Kl12nGEi5isBD
+ 2AotWrbcRXL2H7QujY4xozDcxCGL8Y4843aceOVsfpITwXfkMv18VNkQc6EtjxkeO+EFv4TvcqN
+ aE0GaVAE9/AN9fQ==
 X-Developer-Key: i=marco.mattiolo@runbox.com; a=openpgp;
  fpr=1AD0BEE8E4221961E6DC3531738F972A9ED7C5C7
 X-Endpoint-Received: by B4 Relay for marco.mattiolo@runbox.com/default with
@@ -120,67 +121,92 @@ Content-Transfer-Encoding: 7bit
 
 From: Marco Mattiolo <marco.mattiolo@runbox.com>
 
-Add support for an optional "reset-gpios" property. If present, the
-controller is held in reset from probe until its supplies are enabled,
-released before the existing 140 ms boot wait, and put back into reset
-before the supplies are disabled.
+Pixel 3 and Pixel 3 XL use different touchscreen controllers on the same
+pins: reset on gpio99, interrupt on gpio125, and the AP/SLPI I2C bus
+switch on gpio136. Move the reset and interrupt pin configuration into a
+single touchscreen-default-state, add the switch pin to it, and use the
+grouped state on blueline.
 
 Suggested-by: David Heidelberg <david@ixit.cz>
 Signed-off-by: Marco Mattiolo <marco.mattiolo@runbox.com>
 ---
- drivers/input/touchscreen/s6sy761.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../arm64/boot/dts/qcom/sdm845-google-blueline.dts | 19 ++++++++++++-
+ arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi | 31 ++++++++++++++--------
+ 2 files changed, 38 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/input/touchscreen/s6sy761.c b/drivers/input/touchscreen/s6sy761.c
-index c6cc5cba577a..5972a3194a7d 100644
---- a/drivers/input/touchscreen/s6sy761.c
-+++ b/drivers/input/touchscreen/s6sy761.c
-@@ -6,6 +6,7 @@
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+index a000c75494f1..a412d2e93850 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
++++ b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+@@ -26,7 +26,24 @@ &i2c2 {
  
- #include <linux/unaligned.h>
- #include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
- #include <linux/i2c.h>
- #include <linux/input/mt.h>
- #include <linux/input/touchscreen.h>
-@@ -102,6 +103,7 @@ struct s6sy761_data {
- 	struct i2c_client *client;
- 	struct regulator_bulk_data regulators[2];
- 	struct input_dev *input;
-+	struct gpio_desc *reset_gpio;
- 	struct touchscreen_properties prop;
+ 	status = "okay";
  
- 	u8 data[S6SY761_EVENT_SIZE * S6SY761_EVENT_COUNT];
-@@ -301,6 +303,8 @@ static int s6sy761_power_on(struct s6sy761_data *sdata)
- 	if (ret)
- 		return ret;
- 
-+	/* release the optional reset line, then wait for the boot */
-+	gpiod_set_value_cansleep(sdata->reset_gpio, 0);
- 	msleep(140);
- 
- 	/* double check whether the touch is functional */
-@@ -395,6 +399,7 @@ static void s6sy761_power_off(void *data)
- 	if (!sdata->powered_up)
- 		return;
- 
-+	gpiod_set_value_cansleep(sdata->reset_gpio, 1);
- 	regulator_bulk_disable(ARRAY_SIZE(sdata->regulators), sdata->regulators);
- 	sdata->powered_up = false;
- }
-@@ -425,6 +430,12 @@ static int s6sy761_probe(struct i2c_client *client)
- 	if (err)
- 		return err;
- 
-+	sdata->reset_gpio = devm_gpiod_get_optional(&client->dev, "reset",
-+						    GPIOD_OUT_HIGH);
-+	if (IS_ERR(sdata->reset_gpio))
-+		return dev_err_probe(&client->dev, PTR_ERR(sdata->reset_gpio),
-+				     "Failed to get reset GPIO\n");
+-	/* ST,FTS @ 49 */
++	touchscreen@49 {
++		compatible = "st,stmfts5";
++		reg = <0x49>;
 +
- 	err = devm_add_action_or_reset(&client->dev, s6sy761_power_off, sdata);
- 	if (err)
- 		return err;
++		pinctrl-0 = <&touchscreen_default>;
++		pinctrl-names = "default";
++
++		interrupts-extended = <&tlmm 125 IRQ_TYPE_LEVEL_LOW>;
++
++		mode-switch-gpios = <&tlmm 136 GPIO_ACTIVE_HIGH>;
++		reset-gpios = <&tlmm 99 GPIO_ACTIVE_LOW>;
++
++		avdd-supply = <&vreg_l19a_3p3>;
++		vdd-supply = <&vreg_l14a_1p8>;
++
++		touchscreen-size-x = <1080>;
++		touchscreen-size-y = <2160>;
++	};
+ };
+ 
+ &mdss_dsi0 {
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi b/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+index 3c9656b88b69..a706efec1b10 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+@@ -523,18 +523,27 @@ firmware-pins {
+ 
+ 	};
+ 
+-	touchscreen_reset: ts-reset-state {
+-		pins = "gpio99";
+-		function = "gpio";
+-		drive-strength = <8>;
+-		bias-pull-up;
+-	};
++	touchscreen_default: touchscreen-default-state {
++		reset-pins {
++			pins = "gpio99";
++			function = "gpio";
++			drive-strength = <8>;
++			bias-pull-up;
++		};
++
++		irq-pins {
++			pins = "gpio125";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-disable;
++		};
+ 
+-	touchscreen_pins: ts-pins-gpio-state {
+-		pins = "gpio125";
+-		function = "gpio";
+-		drive-strength = <2>;
+-		bias-disable;
++		switch-pins {
++			pins = "gpio136";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-disable;
++		};
+ 	};
+ };
+ 
 
 -- 
 2.53.0
