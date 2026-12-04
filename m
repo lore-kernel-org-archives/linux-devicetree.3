@@ -1,56 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381505;
-	b=YhICOv01AaYwiF3gOHy+quXFm8E7uMxP9iQogx21qXQMt/3V2W0lFX++W/BjJbc2tkxu
-	 pDQhAGz0C2kITzQuyS845swUAs8bRklUCWwK6qpL//FNAL1GzJhGkwj6Dg8T2YStKDqqw
-	 tfz/YbXn/G+OxKvZ8CRuSrOnb0YRglEZ82rxiRvUnUIKwElVD57cgnGf9h9YNqsBSZMTx
-	 24OlE7FAbRNDG51bLuMh/jegPvIO0savjgxrmlOBcNfwVtx6erIHii+J3zDI9aHgNlPOs
-	 PPuzo4yTlqbpZmpeq3kMddhS3OR8w3Mma45kO2zIxBbQwbVKfSOxbgh+oePBYg8E4XA==
+	t=1796381561;
+	b=QBZGblhAA6VmBmOB3v5W1KAZ1F4QozoNaOdgqUnxnDGRugcC9UgC+g7HJ1w7lpv4v9mD
+	 hSkSUk8R0IiKTkOCLLD/tLdi0dNV8Bv2biphA2Ee75u3G/3n2sy2GUTrkw2N385UiWX2V
+	 7TDOIjqPkjvoS8D8wM+mtKKLqIcAThYIWhtQjXwdduwpfj22XiarVrci3j6To6/M46CeK
+	 oKM5PbP1D+5BBXTsdkNeDFpQ0fJQQSpKqIC7Kq+L/0EPzYw+hmlqaiKbP29CZHvUsUMtw
+	 m1eEVnAMR1DB1WlEAmtq32dyiMYePgWOM6FeTLNwQb7iXdZ+xEvvp6JFEKYDX98Ad5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381561;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=iqp41LXS/NeMD1/NzYUGCeEcmtKNqkiplYY+WFpUK90=;
-	b=aamx/6SbZDbr1RE/D/w6TJZEUrjrwdV+ShRg5iYTQgC+ft1vU1wH96kHQYg843mKsYYI
-	 sI5gYhSIrvM+CGfiYGV2SC+eQzz/T/fsIaqILysVfDsfgMB0/utZ4O1EAflhqG/mbo0jX
-	 yWe4cDMsFMbabNx7E9RevqyMwkO5GRgbiwrDW8W+Gjfop+ECMOx1bCqvSo7Vr7+X/2HPq
-	 VetCQIpvHmOGQkTgFAyTqKcQQuhaLfkiYt0D5sFt7tNETJceDmZHkjzNDRcod5DDycRgr
-	 RppvZ1OsWd8hWXgH6zNWbnjM2mzdmTThfq4X042g9ulbu6FD9EzYVTothdqd32z5z1g==
+	bh=eMEKKU2MZPusXUN8P6c4s9wWNt1TjwGo3t4QLdPxr2I=;
+	b=y0tNeXWLnMYvz3jQVV6in1oQ8C5oAN5Ipbeh7oiCOgq/sbXhUimAJwNxMlrXB8Id6en6
+	 CcY/y+4ivw/qmHP/zvWKzjYY7PX5vr1aM4wRO8TA0CygGOhQBSyjuDHgUrmAElzVDG5+c
+	 jAYpaHeNRCXayOEnF021mMZ0YyLNXijtOrPa8xMzaG+QV680yNHx0KAp4BC8YYAAP+P3f
+	 KNUiGFjQaANtmICboijp1OCoIJOAWWOWJSUAkMcuUKeflEgWDUw8UMfKFRsxYYhLmmURy
+	 bMyMgkK8yJIapbUJBJx/juvKPR+Tynx6lViGwJ5TQDWiTja+H1+rVXC9G/fuoCqgZxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgYd5SRt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNoyUfge;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07788606A68C
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 10:51:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE9F4606A322;
+	Fri,  4 Dec 2026 10:52:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgYd5SRt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A81841F00931;
-	Fri,  4 Dec 2026 10:51:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNoyUfge
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EF531F000CE;
+	Fri,  4 Dec 2026 10:52:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381504;
-	bh=iqp41LXS/NeMD1/NzYUGCeEcmtKNqkiplYY+WFpUK90=;
+	s=k20260515; t=1796381561;
+	bh=eMEKKU2MZPusXUN8P6c4s9wWNt1TjwGo3t4QLdPxr2I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lgYd5SRt0iFbw1jmlU0v0GzJ7Koe1Dt6pxToHjA6wbeKrgvOCuZ/H0Y+f1OH/VMnw
-	 +g9NDr1FBGR7XKzvKuqPPaev1xalzaH1wnWUkS3pKhAKNj8wDQm+C1F8iBwa7gg2fx
-	 RB2dYXoWSsRc9A1ERi3CUkYnZ3F0zsCOxStE7MqhX+1KGaOk7c4x1xBAYNX22nTiXM
-	 iUToudtjBNi7Wr7Ydd6/nHoJbf8QxLI4V4ram4VprzLfnvarz6ZbzDqfRgxKYm9n5U
-	 zVbxt6q/UoVGgug45NUFdAxBBmAlL4RooS9Ej2ExmGpPEgceoKNPMMoLVcud+i71ZW
-	 /mVGzlQ3PqxXQ==
-Message-ID: <sashiko-outbox-249633@kernel.org>
+	b=CNoyUfgefSxZ0lhzZ4yqgewNThZQ7gTLrbLZPYGylBWsmOsW/12gXV6teI0d4i91M
+	 b3EvrW6g7gfOs++mDyV+MYimzk1hhjdujISsgJCNTO7utHzNYPQ44/Ng5qh0Y/Vusk
+	 yuaoCsb05cIPtK8eOKAUI69HIkBJZz/N03klXnIqcyEerABYOjzWoF607vzQ/hMFBj
+	 hgI908aXpD7ITMRFF1xDU+8FwnK7n+TMeuIMtWVJJCuRLptDyn/tabU+XBiq4w/qeQ
+	 662gljvvrFdQ1H0jN02tDAmfOT17HogDdCi4RPWnqnqhiPkA5aRPpRw06d8zLvtvXY
+	 lowurEV9t3SeA==
+Message-ID: <sashiko-outbox-249635@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dt-bindings: mmc: snps,dwcmshc-sdhci: add snps,no-phy
- property
+Subject: Re: [PATCH v6 4/9] greybus: connection: Add
+ greybus_data_rcvd_by_intf()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?UmljaGFyZCBHZW5vdWQgKFN5bmFwdGljcyk=?= <richard.genoud@bootlin.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204104245.1188981-1-richard.genoud@bootlin.com>
-References: <20261204104245.1188981-1-richard.genoud@bootlin.com>
+To: "Ayush Singh" <ayush@beagleboard.org>, "Jason Kridner" <jkridner@beagleboard.org>, robertcnelson@gmail.com, "Johan
+ Hovold" <johan@kernel.org>, "Alex Elder" <elder@kernel.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
+ Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>, =?utf-8?b?Qmo=?=
+ =?utf-8?b?w7ZybiBSb3kgQmFyb24=?= <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
+ Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>, "Daniel
+ Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>, "Alexandre
+ Courbot" <acourbot@nvidia.com>, =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Eric
+ Biggers" <ebiggers@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>, "Ayush
+ Singh" <ayush@beagleboard.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
+ Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Markus
+ Probst" <markus.probst@posteo.de>
+Cc: linux-crypto@vger.kernel.org, devicetree@vger.kernel.org
+In-Reply-To: <20261204-gb-uart-transport-v6-4-668b333ae71d@beagleboard.org>
+References: <20261204-gb-uart-transport-v6-0-668b333ae71d@beagleboard.org>
+ <20261204-gb-uart-transport-v6-4-668b333ae71d@beagleboard.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:51:44 +0000
+Date: Fri, 04 Dec 2026 10:52:39 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,59 +75,107 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: mmc: snps,no-phy models SoC integration outside
-  compatibles
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] greybus: UAF of connection->intf in
+  gb_connection_hd_find_by_intf()
+- [Low] greybus: inaccurate SVC rationale for new
+  greybus_data_rcvd_by_intf() API
 --
 
-commit b93e1a793d2f28c739edaa9f349cf33f60717225
-Author: Richard Genoud (Synaptics) <richard.genoud@bootlin.com>
+commit 9a7e831befd1a2fc164cd72fa192fea985fd34bd
+Author: Ayush Singh <ayush@beagleboard.org>
 
-dt-bindings: mmc: snps,dwcmshc-sdhci: add snps,no-phy property
+greybus: connection: Add greybus_data_rcvd_by_intf()
 
-This commit adds a snps,no-phy boolean property to the Synopsys
-DesignWare MSHC SDHCI binding to indicate that the Synopsys DesignWare
-PHY is not connected to a controller instance.
+This commit adds gb_connection_hd_find_by_intf() and exports
+greybus_data_rcvd_by_intf() to deliver incoming Greybus data by interface
+id and interface CPort id instead of host CPort id.
 
-> diff --git a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yam=
-l b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
-> index cd823a3ef2130..6b75870ea47a4 100644
-> --- a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
-> +++ b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
-> @@ -87,6 +87,12 @@ properties:
->      description: Specifies the drive impedance in Ohm.
->      enum: [33, 40, 50, 66, 100]
->
-> +  snps,no-phy:
-> +    type: boolean
-> +    description:
-> +      Indicates that the Synopsys DesignWare PHY is not connected to this
-> +      controller instance.
+> diff --git a/drivers/greybus/connection.c b/drivers/greybus/connection.c
+> index bd04485decb3d..ce8646299ce8c 100644
+> --- a/drivers/greybus/connection.c
+> +++ b/drivers/greybus/connection.c
+> @@ -69,6 +69,32 @@ gb_connection_hd_find(struct gb_host_device *hd, u16 c=
+port_id)
+>  	return connection;
+>  }
+> =20
+> +/*
+> + * Returns a reference-counted pointer to the connection if found.
+> + */
+> +static struct gb_connection *
+> +gb_connection_hd_find_by_intf(struct gb_host_device *hd, u8 intf_id,
+> +			      u16 intf_cport)
+> +{
+> +	struct gb_connection *connection;
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&gb_connections_lock, flags);
+> +	list_for_each_entry(connection, &hd->connections, hd_links) {
+> +		if (connection->intf &&
+> +		    connection->intf->interface_id =3D=3D intf_id &&
+> +		    connection->intf_cport_id =3D=3D intf_cport) {
 
-[Severity: Medium]
-Should DesignWare PHY presence be deduced from the compatible string
-rather than modeled with a top-level snps,no-phy boolean property?
+[Severity: High]
+Can dereferencing connection->intf->interface_id trigger a use-after-free
+of struct gb_interface?
 
-Whether the DesignWare PHY is connected is a fixed SoC integration detail,
-which writing-bindings.rst says should be deduced from the compatible.
-sdhci-of-dwcmshc.c already derives PHY presence from compatibles, including
-per-instance differences on one SoC (canaan,k230-emmc vs canaan,k230-sdio).
+Neither _gb_connection_create() nor gb_control_create() takes a reference
+on intf->dev, and control->connection is only unlinked from hd->connections
+in gb_control_release().
 
-Defining snps,no-phy as a negative boolean also implies a DesignWare PHY is
-present by default when omitted.  That conflicts with existing compatibles
-that do not use it (such as snps,dwcmshc-sdhci and rockchip,rk3568-dwcmshc),
-whose in-tree DTS nodes do not set snps,no-phy.
+During module removal, gb_control_del() drops control->dev's parent
+reference to intf->dev via device_del().  If a bus or PM iterator still
+holds control->dev (or CONFIG_DEBUG_KOBJECT_RELEASE delays release),
+gb_interface_release() can free intf while control->connection stays listed:
 
-Because snps,no-phy has no allOf constraint restricting it to specific
-compatibles, the schema also permits contradictory nodes such as setting
-snps,no-phy on eswin,eic7700-dwcmshc, which requires a phy reset and
-eswin,drive-impedance-ohms.
+CPU0                                  CPU1
+gb_interface_disable()
+  gb_control_del()
+    device_del(&control->dev)
+      put_device(&intf->dev)
+  gb_control_put() [held by bus/PM]
+gb_interface_release()
+  kfree(intf)
+                                      greybus_data_rcvd_by_intf()
+                                        gb_connection_hd_find_by_intf()
+                                          connection->intf->interface_id
+                                            <-- use-after-free
 
-If a specific SoC or compatible requires this property, could the commit
-message identify it and explain why PHY absence cannot be inferred from the
-compatible string?
+Any incoming frame on the shared host device then reads freed memory under
+gb_connections_lock with IRQs disabled.  Caching interface_id in struct
+gb_connection at creation time (or holding a reference on intf->dev for
+the connection's lifetime) would avoid dereferencing a freed gb_interface.
+
+[ ... ]
+
+> @@ -91,6 +117,27 @@ void greybus_data_rcvd(struct gb_host_device *hd, u16=
+ cport_id,
+>  }
+>  EXPORT_SYMBOL_GPL(greybus_data_rcvd);
+> =20
+> +/*
+> + * Callback from a host driver that only knows the remote end of a conne=
+ction
+> + * (interface id and interface CPort id), such as a software SVC.
+> + */
+> +int greybus_data_rcvd_by_intf(struct gb_host_device *hd, u8 intf_id,
+> +			      u16 intf_cport, u8 *data, size_t length)
+
+[Severity: Low]
+Is this new exported RX entry point needed for a software SVC, and is the
+rationale in the comment and commit message accurate?
+
+For every non-static connection, gb_connection_svc_connection_create()
+sends both hd_cport_id and (interface_id, intf_cport_id) to the SVC via
+GB_SVC_TYPE_CONN_CREATE, and gb_connection_svc_connection_destroy() pairs
+it with GB_SVC_TYPE_CONN_DESTROY.
+
+On TX, gb_message_send() also passes hd_cport_id to message_send().  A
+software SVC that tracks its connection table can deliver data through the
+existing greybus_data_rcvd() instead of adding a duplicate exported helper.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204104245.1188=
-981-1-richard.genoud@bootlin.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-gb-uart-tr=
+ansport-v6-0-668b333ae71d@beagleboard.org?part=3D4
