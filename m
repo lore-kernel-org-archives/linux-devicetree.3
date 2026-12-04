@@ -1,70 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427411;
-	b=dDs8guETDvPzLJr76mIlea6ByPhpWyCsk4mt1ln7FuA2aKLahYSjlvhqa0Imu9HDEpOP
-	 oGSj0eusgUELr28XjAb3codfIxXD6w4u6ElqUHKdLKenM1liPOBb9GMa890AqCcv/4moZ
-	 GGjqa2JbKtgF5c3y8+yI0KuROaA+fqjKMYfRh13yoo0rJcA5TAOlXr0x2TC4Nac+P9uNS
-	 Mnig+y6J6To+9VnsdoPJ2mdyMsUMLAAFKvvNciEE5/czehSG4qT4aWsump9Dh4THqDks1
-	 +aE5yCxIbILq43GMgiqq/ZQD8r2Uydm94z8pVGVwnH/dS0ziSa2WF/Wo6OV1fHl4MZg==
+	t=1796427416;
+	b=NAdAFKZqX5OilAnG/qt3tpsGCnpLVvQ3KvrpA1q+45iKWu/ND6ioLMilapgYTzls5HyQ
+	 zNc5KKEvXB8FUVr69fmrx+OAjOmUB79xTA9fZVDMlths9OgtqhUQeFd9Xkn7AqQvHHAxO
+	 bn3PoUfjqqspg591v+unS3E8scTnQ1H0Gnwi8WkKhDyA8F+TphpkVJezcsSpUbt4DuJP4
+	 2C83SB+OKte0fHsRabh3lD8NfJ5KJtHTym/Ts89gA8jnbgiE4CS2QFH5cD279JtgIfBBg
+	 jQ+y1dfphZt+/b47xzUP6tYODZLZrUsifesUWcktUs8vk4yj9tkNbGD+iE0I2yyHKRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427416;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NlmLog++TXSRFoZ6x53R08jl7QGEgT7G8tE2E9rBGE8=;
-	b=VNkH74w1EoMi55NiYZTeZYyc9nnqLzDT6J8pTpulmv2hwuVlWsUwteUDkdCBlHG1GR4d
-	 v6IoERmXXYMTIQP6Os/QpOgdf/zvsduMgPhKe2GNDG9GcrK3/NB0Tx9bYxukz8OmsCyxt
-	 1AgmtgtH92v2fWHHvp4jVPJIAY8IcDxaHDb8wh9KgnAL8U/V/AVucaVXBusYiCy1AnxLo
-	 WPJQIhREWrtqXc2VfoFID8CrlWuTb2QGIQtspuTZTzaUvraytAzCQmGpbf9AVCPD+a14V
-	 Td1VdnI8QQKW3mg1sAOFhfQS+C0ID6PP9emezDfxHmp+I2bFH9KoYmij+s3VXC7xHyg==
+	bh=9V2K5SR2DV6oexXOc/U//9h/l3+g4D3EqRIm/kSEsVo=;
+	b=cDS5B4mVkYCN4NV5HMXWda0cZq1Dwbguv9pO6F9TTL17EtdxZmLnAs7xTac2UWrq2l2Z
+	 thWBij3O/8eJbtTjJmsJDxRDZseGzr8CW+0HrHroMkW+NTiZmXjbRflMWuL1VtyukYQks
+	 +eELAaA4dmTGq5bm4mncWxm2rJXgO9M46c+xZvzr7mba6Oyzio683kWvFeA+/kkWZ5FZ8
+	 aT6fNeRFq1AglSDjzUz3XtQha3auZu0Zn5hOHRE4Z9G0QFj/zwKgtEvD2N7GBniYlXDO0
+	 4mfsO6DpmYYAFQrFS7CVtcTHjjb+spa2j8LTOJTw4PAABHATg2RIBLx4dz7BJeS9UBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P3Q/fGwz";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JV+CXhxN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6737460A380F;
-	Fri,  4 Dec 2026 23:36:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 908E560A5BC8;
+	Fri,  4 Dec 2026 23:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3Q/fGwz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B23BE1F00A22;
-	Fri,  4 Dec 2026 23:36:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JV+CXhxN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79F7F1F00A12;
+	Fri,  4 Dec 2026 23:36:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427411;
-	bh=NlmLog++TXSRFoZ6x53R08jl7QGEgT7G8tE2E9rBGE8=;
+	s=k20260515; t=1796427416;
+	bh=9V2K5SR2DV6oexXOc/U//9h/l3+g4D3EqRIm/kSEsVo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P3Q/fGwzCzDe9yhWHsh+8wXXJbpxmjWSguYmoSR4zEpSdzjpLxf5k4QrJgzUFzGyU
-	 63ZBLvdihwq31xqEMdPNY80bpezVftXqVPaJKzI4gzirNDwIAf4SZP3WHOZBa3h0CN
-	 WfsgwLOzwpMZGGKKs0chVuPeDyXvpOjL7fzb6oEc4gGdtsCvGRiX+ryTTXpLOAR22h
-	 VlnY/qWUuXFNJSg2enjWLGisk8JIX7AgPv8HzVBQtRZbPjqwSDBwm5nmWpxxQG0kf4
-	 5rp5OKpHl+dFsy5SJARuMeeQRdTi9kmayzsLAf5FzIRuzAXs4RXd3gPjIXBGOoBlfc
-	 gAe+SkznHJoqQ==
+	b=JV+CXhxNfWyZo5zeVPcHmCS97Dn6BlxxKR0L9ANbOQdtXznaexCmrfXAqkPJeDge3
+	 PC5iqFDOZvSiWsX+rJOYdSXusVCVIlhdP+iWaPLpm5/hDGjat2kE5UfyxaJ86ZrSn4
+	 W1ZPOs16Mptu8U2tRKGHYfVPsg3WPObseAx5LiiUkjmNo1iyE9KSR2z2uH70IqnD3a
+	 BZZ/FUa6pj0cvd3PwCuUQERgASWYrU8U6u1hbW0S5EOiAh1cIxbsmgn/NQgLyXJu9H
+	 G8MsF3/mnh6vFgWAEcQ+zUQfUKs+7ZFxE4fIrg/LEHeOs5AmgXUHUQLRoYdx2W2fuH
+	 faWiQCTrb3YVA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Jingyi Wang <jingyi.wang@oss.qualcomm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	Leo Yan <leo.yan@arm.com>,
-	Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	James Clark <james.clark@linaro.org>,
-	Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>,
-	Jie Gan <jie.gan@oss.qualcomm.com>
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
 Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: (subset) [PATCH 0/4] Fix the TraceNoC probe issue on QCOM platform
-Date: Fri,  4 Dec 2026 17:36:10 -0600
-Message-ID: <179642739288.1649732.4961249508707856828.b4-ty@b4>
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: ipq9650: Set PCIe RCHNG clock to 100 MHz
+Date: Fri,  4 Dec 2026 17:36:14 -0600
+Message-ID: <179642739339.1649732.16170642956954947.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261118-fix-tracenoc-probe-v1-0-0298dc5f05ac@oss.qualcomm.com>
-References: <20261118-fix-tracenoc-probe-v1-0-0298dc5f05ac@oss.qualcomm.com>
+In-Reply-To: <20261203-ipq9650_pcie_rchng_rate-v1-1-c60642f2af98@oss.qualcomm.com>
+References: <20261203-ipq9650_pcie_rchng_rate-v1-1-c60642f2af98@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -78,23 +71,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 18 Nov 2026 15:01:42 +0800, Jie Gan wrote:
-> The traceNoC (Trace Network-On-Chip) node on kaanapali, sm8750 and glymur
-> is described with the "qcom,coresight-tnoc", "arm,primecell" compatible,
-> so the device is created on the AMBA bus. To bind an AMBA device, the bus
-> reads the peripheral and component ID registers (PID/CID) at the top of
-> the device's register block and matches them against the primecell ID.
-> On these platforms the Component ID returned by the hardware is
-> 0x00000000 instead of a valid AMBA Component ID, so the AMBA probe fails
-> and the traceNoC is left stuck in deferred probe indefinitely, leaving
-> its trace path unavailable.
-> 
-> [...]
+On Thu, 03 Dec 2026 10:23:39 +0530, Kathiravan Thirumoorthy wrote:
+> PCIe RCHNG clock runs at 24 MHz instead of the expected 100 MHz.
+> Sometimes the PCIe link becomes unstable due to this mismatch.
+> Fix it by setting the rate to 100 MHz to align with the frequency plan.
 
 Applied, thanks!
 
-[1/4] dt-bindings: arm: coresight-tnoc: Allow arm,primecell-periphid
-      commit: 2709244c36f37b8ef01c592afb2736b6060e93ae
+[1/1] arm64: dts: qcom: ipq9650: Set PCIe RCHNG clock to 100 MHz
+      commit: e593bf66473d29ebf3084041b22755aa2560b4c5
 
 Best regards,
 -- 
