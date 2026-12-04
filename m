@@ -1,66 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.135.140.105
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796423039;
-	b=G6sXGAOyz8anas9Dnu9h27YbVVU8cPt9nMf/5GV5MBWSAetZ/OxPwa0CywROfPsfS1+I
-	 0z+TpSoy9PJwtNruJUQM9FFSaVRVQiqz/xYx7uV6KH0TYI4Ro5q0nRMSEKGbuVhrsgCWO
-	 KlUgud3myG9GuErnYHwjA68YSU1eKK/+LqNDykQjWeYCJfsA1/0tH/361OH2GEz2dFJoX
-	 Gj6dqyqSvodXCgsnNuik9+beIdyPESMZ0PiZXtvAm+s1i2OzHY7IGxLMfVUWdLQvjlD7A
-	 VSiJZ7Slme0OZQTPs1NGi6OecRRioX0EN6XrxqqOPRmM5ZzzsoOhN5t+arYdpydpFuA==
+	t=1796423076;
+	b=EnKkGUozT17EUx2mDQpMUtZEzIzaIaVbeF3A+sgg1t/8Tk20o/IP2iT9Tur5BBLgZtym
+	 apiC7G+8FT/Azsd05hC34Ydyz4bwVQdonQB5NdhmTlsi9CM/hkszSi0VS0GQwg01I161q
+	 x4tSyJ82eWCqDKqpQb8BkG7idGYFFAiY85R/6DhPXj8IbJarnN5k0c5r0NNrKEtsz5WKG
+	 zGDPrwWJgX2NYtJMaAFE9UEkJEoso0Nc+RU7L9NEs07cZbCMi5MPTNFELpUrute943J5K
+	 upeCcPionsv9uOfqAffjBi+eOUFvKRsFGrd9n10IVepFnMs6dZuJQmtHykW2iPFvJsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423039;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-Id:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=DAxqwqdMRnlc/xOoIYWHFEcslEmyDOsu3cQpjlwNjY4=;
-	b=w5lags+GsuayyzWyjRNIuRyN6lgiRpil6z64kr02VWITOV3jN0prRE+qheTmlJFTAMrw
-	 +FA68ZMwenqMcQWep1xZCJ1ZgDYGl6Wgkyv91Nq6DHUSGVXxb2RVmj6FlGfthgkXNA0G2
-	 eGPIbBR8w1KtqUDXMbPZO7w1o6u4mr9v2fYPKiTBb0q1YG+f0868KjIGKEnt14fuQNGXN
-	 r8bXLJbV5iidOPggumxN4ifLkEEV2PXbz1BfeVMfm1+fystEgdAohiQ+KtmE3afJIhq6a
-	 GLqeb1vr6Z2DKRJx2BcW0czfumJuA9P6l1h8X23caeuMvpuw+foT4X3KppSjZgdu2Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423076;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=p8BXPlM7C2sseCbqIjrxHbCgeFCd+MbkeuMfSjkOK3A=;
+	b=oo5qbSb0BthX9OchvJYpiOUT1AS3RdolBuuGs+suOZbn4MoJXgy81PhIf8mcL8XuxBWk
+	 5CPtXlTJ6LqQQSsnNevkrF2NNe+4CeInDT68fnmy6l4zetZpYWnd3NLQanGTvAbFjnhVI
+	 h8WamSl58J6zbH6GJDO/M98/QbX40wLx2A1oM1pEzAMTnmJdFXCvyi6Uj/bgKIYnLgKVy
+	 BMFvMT49zcT9XsPKDcMPo6LK9Y2366NFuSYsEEYg3ad1RiI4fI+41UMM0KKhxBkgrIESC
+	 3oG7Nt/MTdZBoxf5EXEa0JUGZVEg29vo6U//OmEwhiVJBjUEcd7iM5m4BzzEYahj5tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cjdns.fr;
-	spf=pass smtp.mailfrom=cjdns.fr;
-	dkim=pass header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=enG0nrwT;
-	arc=none smtp.remote-ip=5.135.140.105
-Received: from mail.cjdns.fr (mail.cjdns.fr [5.135.140.105])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7vke6rO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD5A606A69F;
-	Fri,  4 Dec 2026 22:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BD5A606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cjdns.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cjdns.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26689606A322;
+	Fri,  4 Dec 2026 22:24:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=enG0nrwT
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 607296EE198;
-	Fri,  4 Dec 2026 23:23:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cjdns.fr; s=dkim;
-	t=1796423036; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=DAxqwqdMRnlc/xOoIYWHFEcslEmyDOsu3cQpjlwNjY4=;
-	b=enG0nrwTEUGspq6xfg36IL3mcKMAzu+CrcgmqX41MkLCvzlVo3fmUbCOYxV+v+yQIQoHpV
-	j1H0faZVEYXJQhwry01eSL4074+LxGy1DmfC7jaSNUUrLQ5kEgpBM/aR1yE0KQ1YUgXmiz
-	307lp4QTK8h8kFPEW28vNJCB5uYFBFn8RUOJakQtQkZDEjC/+/3bxtotxOYLUeMeOdXhpD
-	Jxmg2rq3k94Rt+BAm3g9uce9PYZ9u/niAYaFgzwEPSCOH+QcDulVTe4Q2u4xqk3DuKdECK
-	lO60B61jLe7LlIN18wg0Lcq7ARwYjAywIlycQ0TWDTETkmluwoUiDsDHY8ulvg==
-From: Caleb James DeLisle <cjd@cjdns.fr>
-To: linux-mips@vger.kernel.org
-Cc: conor+dt@kernel.org,
-	daniel.lezcano@kernel.org,
-	devicetree@vger.kernel.org,
-	krzk+dt@kernel.org,
-	linux-kernel@vger.kernel.org,
-	naseefkm@gmail.com,
-	robh@kernel.org,
-	tglx@kernel.org,
-	grandmaster@al2klimov.de,
-	Caleb James DeLisle <cjd@cjdns.fr>
-Subject: [PATCH RESEND v12 5/5] clocksource/timer-econet-en751221: Do not use NR_CPUS for resource array size
-Date: Fri,  4 Dec 2026 22:23:34 +0000
-Message-Id: <20261204222334.1085123-6-cjd@cjdns.fr>
-In-Reply-To: <20261204222334.1085123-1-cjd@cjdns.fr>
-References: <20261204222334.1085123-1-cjd@cjdns.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7vke6rO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DF9C1F00936;
+	Fri,  4 Dec 2026 22:24:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796423076;
+	bh=p8BXPlM7C2sseCbqIjrxHbCgeFCd+MbkeuMfSjkOK3A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=L7vke6rOjI73wqt9Bvi1J/tEkIGuZ4qLH8cNFJ58fBJKfb+JIqDRSg5gU4IHtogiJ
+	 BrOssdaeO2yJKUKTOqh3QTTTWWva+DKkFtH3/l5xoak8WV+XzvAanmsouWqRljFkL2
+	 IdgsR3ycIo+vH1X5hH8MgcIvJ8hpnp4p+HsvQspQqB6F8JaHMFfvbC6ZFPHJ6KAp49
+	 NFov6utsaBKD4TDxPqwenYXTVElwCpKfrYrIWmme9AKto2nNbRJntZdowtXrMbvZEZ
+	 LwBUMDjBOgWrtBqMciFZ00z0i5g0BXMSYl7EUCSwPhcUEpHfeKetHl1jCSQpNHhD9Q
+	 RRHDmJzNlNgrg==
+Date: Fri, 4 Dec 2026 16:24:32 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: emcp@enser.io
+Cc: Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ARM: dts: qcom: msm8974-hammerhead: Link the fuel gauge
+ to its charger
+Message-ID: <axM9kuOGxd_c6Uit@zenbook>
+References: <20261122-b4-hammerhead-gauge-supply-v1-1-7ea708ee19a7@enser.io>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,99 +59,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261122-b4-hammerhead-gauge-supply-v1-1-7ea708ee19a7@enser.io>
 
-Each pair of VPEs has one timer block, so the number of blocks is half
-the number of CPUs on the hardware. However, since NR_CPUS is a
-configuration, it is possible that it will be less than the number of
-actual CPUs on the hardware which will cause the array to be too small
-for the specified DT.
+On Sun, Nov 22, 2026 at 05:12:49AM +0000, EMCP333 via B4 Relay wrote:
+> From: EMCP333 <emcp@enser.io>
+> 
+> The max17048 fuel gauge takes its STATUS from the power supply that
+> feeds it, but its node does not say which one that is, so the gauge
+> reports Unknown however the battery is being charged. Point it at the
+> bq24192 charger with power-supplies, as the max17040 binding's own
+> example does.
+> 
+> The driver only reads the property since "power: supply: max17040: pass
+> the device fwnode to the power supply core", now in the power-supply
+> tree. Tested on an LG Nexus 5 with that same one-line driver change:
+> with a charger attached the battery's status reads Charging, as the
+> charger's does. Without the driver change this patch is harmless and
+> has no effect.
+> 
+> The code and this changelog were prepared with the help of an AI coding
+> assistant. The submitter has reviewed both and takes responsibility for
+> them.
+> 
+> Signed-off-by: EMCP333 <emcp@enser.io>
 
-Switch to an allocated buffer for storing the iomem resources, as is
-done for the IRQs.
+Please use your real/full name.
 
-Signed-off-by: Caleb James DeLisle <cjd@cjdns.fr>
----
- drivers/clocksource/timer-econet-en751221.c | 29 ++++++++++++++-------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+Thanks,
+Bjorn
 
-diff --git a/drivers/clocksource/timer-econet-en751221.c b/drivers/clocksource/timer-econet-en751221.c
-index edb3db3125ce3..9f28cc238372c 100644
---- a/drivers/clocksource/timer-econet-en751221.c
-+++ b/drivers/clocksource/timer-econet-en751221.c
-@@ -19,11 +19,10 @@
- #define ECONET_BITS			32
- #define ECONET_MIN_DELTA		0x00001000
- #define ECONET_MAX_DELTA		GENMASK(ECONET_BITS - 2, 0)
--/* 34Kc hardware has 1 block and 1004Kc has 2. */
--#define ECONET_NUM_BLOCKS		DIV_ROUND_UP(NR_CPUS, 2)
- 
- static struct {
--	void __iomem	*membase[ECONET_NUM_BLOCKS];
-+	void __iomem	**membase;
-+	int		num_membase;
- 	int		*irqs;
- 	int		num_irqs;
- 	bool		is_percpu;
-@@ -37,6 +36,10 @@ static DEFINE_PER_CPU(struct clock_event_device, econet_timer_pcpu);
-  */
- static inline void __iomem *reg_ctl(u32 timer_n)
- {
-+	/* reg_ctl() is used to check if a clock exists */
-+	if (timer_n >> 1 >= econet_timer.num_membase)
-+		return NULL;
-+
- 	return econet_timer.membase[timer_n >> 1];
- }
- 
-@@ -202,11 +205,6 @@ static int __init timer_init(struct device_node *np)
- 		       num_irqs);
- 		return -EINVAL;
- 	}
--	if (num_blocks > ARRAY_SIZE(econet_timer.membase)) {
--		pr_err("%pOFn: Too many regs: max %zd got %d\n", np,
--		       ARRAY_SIZE(econet_timer.membase), num_blocks);
--		return -EINVAL;
--	}
- 	if (num_blocks == 0) {
- 		pr_err("%pOFn: At least one reg block must be provided\n", np);
- 		return -EINVAL;
-@@ -227,6 +225,15 @@ static int __init timer_init(struct device_node *np)
- 	if (!econet_timer.irqs)
- 		return -ENOMEM;
- 
-+	econet_timer.num_membase = num_blocks;
-+	econet_timer.membase = kcalloc(num_blocks,
-+				       sizeof(*econet_timer.membase),
-+				       GFP_KERNEL);
-+	if (!econet_timer.membase) {
-+		ret = -ENOMEM;
-+		goto out_kfree_irqs;
-+	}
-+
- 	for (i = 0; i < num_blocks; i++) {
- 		econet_timer.membase[i] = of_iomap(np, i);
- 		if (!econet_timer.membase[i]) {
-@@ -305,13 +312,17 @@ static int __init timer_init(struct device_node *np)
- 			irq_dispose_mapping(econet_timer.irqs[i]);
- 	}
- out_membase:
--	for (int i = 0; i < ARRAY_SIZE(econet_timer.membase); i++) {
-+	for (int i = 0; i < num_blocks; i++) {
- 		if (econet_timer.membase[i]) {
- 			iounmap(econet_timer.membase[i]);
- 			econet_timer.membase[i] = NULL;
- 		}
- 	}
- 
-+	kfree(econet_timer.membase);
-+	econet_timer.membase = NULL;
-+
-+out_kfree_irqs:
- 	kfree(econet_timer.irqs);
- 	econet_timer.irqs = NULL;
- 
--- 
-2.39.5
-
+> ---
+>  arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts b/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
+> index e34d7b864e..48be1f9835 100644
+> --- a/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
+> +++ b/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
+> @@ -120,6 +120,7 @@ charger: bq24192@6b {
+>  	fuelgauge: max17048@36 {
+>  		compatible = "maxim,max17048";
+>  		reg = <0x36>;
+> +		power-supplies = <&charger>;
+>  
+>  		maxim,double-soc;
+>  		maxim,rcomp = /bits/ 8 <0x4d>;
+> 
+> ---
+> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+> change-id: 20261122-b4-hammerhead-gauge-supply-6c0cf213ae0f
+> 
+> Best regards,
+> --  
+> EMCP333 <emcp@enser.io>
+> 
+> 
