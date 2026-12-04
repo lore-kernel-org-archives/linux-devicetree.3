@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402990;
-	b=Vn5kY9O9nxRclXwmpfzRXujvu63gGl4bNPb4ZVR89S3c8P9A883Vtl8cT9XiufWAeJY3
-	 iDBANOud2k2L+YGOYJV7ArcyZNDZLtciaIbKj+k2zlgv3bb+odgWt6RqtWqgSunJcHLTA
-	 fA7UwBurqm89rjrV3SnujSIo3r3cN4u2Bmrd1913UDXF2CGI88mh6tav1stcwJDXNRb3o
-	 mNOeMyf4x7V9wyC+l7qHSXRTrACILU9l9kkFMA31kLxKtUvXCrkEKldfnvGmP/QJIo/tG
-	 6EmHdp38+m7AmqOl5juqMkurFALrB8m0KoQrB8ePuHOcPAARFPUmmPvFBSZZD6zvJBw==
+	t=1796403002;
+	b=JQAR+xw5IJyBXZAJ6c//U2GvwRNkYSRxZaKOl0/SeGw5mtwKNw+CGsZSe6tVOzXHowuM
+	 Mwzdj0TRhwb57FE9/TiPHgKXlS2+R0HY/q3q5srbD4g+caybacuTDYSWFk9DBaRCrGdtB
+	 K1/meeu/0ORXJAfajaOeyUy2iAMAn7zlP3qtCSjUsh8glOxioJPOLc9jN9X5Mzz37j1UE
+	 asAEKZc4JFxtf4uBZDBi3cPrF5Go81FAD2MBp4wqk+BfcJ1Q70HSg625KI9eX+7prDbiE
+	 cVJIKfQ1hrmml4R0wn4kBr4K3syM18s786zmDPVyfyN8zNo2lnesB6RiIsPCU5ho3Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402990;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=13xLLmLM+czS49rAjSC9TXj12IMvzqAxIKKGArikQZ4=;
-	b=M+3u2XEwt/OkrpwVAwh4aWYDnzvkLECTvluI73AS4QHAp/XFdrYmRftVLaPgL2pH017J
-	 IhVfUz0lX4xlpzS0unjSVxE/RhRiXt1O4eEyCHHL4StRYbsvPES+gd/26BRmwis6LVd4r
-	 ACrDDdRkz48P0akHlquf8qTbeM0Zx63HSIGLQMurqYXNEUgTt13NZfSJfJ1zcTHnetFm+
-	 BSTE1KB54V0ZCP8ybAlweXyS+dKlpwrEFJmUEQWroU8Ck+PNfm1p+9PxPuozBMiAHIfkt
-	 fL+bnIrcb05Op95bbfqF+RBDT/Xt0NcMLWpmO+SW67L/isI7EejTgaKmUIcX84UqPzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403002;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PGodqRLL3xY7W7vKuqsGFWk1F2JHCV0c5ncpT1MIY0w=;
+	b=JTpatHF7ECvBsHsAxj9sHCAIUgYP/MyU+sDHzhaO4E53ydfyTScURpp58glfaI+K0jCw
+	 Sa7AeJzb3WNll9zjJV/+oFbFFqdPrAdB/D9nOnT5jLVNWoy0qLyoix0bag4sRkm6t7rSX
+	 sCT9j/zUlJDRQ+sUZNUcl9L6bxvyexwT2d2/GrgM4w4mIdBTyygrv9LDoSuB3YrrGGNKL
+	 kuNPQozJmzDpQdnj0551WwpE71TP7RaH6+UF9MuUVdiVpCvSImSmcs0Vi5/EMgV8b1woS
+	 hYmdqXiwBYLeL/j8LlDPfWvwaMP2W3m18c58ob4buuShWHSJMPURl3tXgEIZtDNP02Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oiodAyjL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iI/WvLc6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71706606A322;
-	Fri,  4 Dec 2026 16:49:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F513606A322;
+	Fri,  4 Dec 2026 16:50:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oiodAyjL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7089B1F000CE;
-	Fri,  4 Dec 2026 16:49:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iI/WvLc6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEC711F000C2;
+	Fri,  4 Dec 2026 16:50:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796402989;
-	bh=13xLLmLM+czS49rAjSC9TXj12IMvzqAxIKKGArikQZ4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oiodAyjLxnM2G7F8pT5VjYkYhO2B90cVMAQBHYZkH3MwwgLMEu9HStEiDddpOKQIg
-	 fYwKBzUsgy09XzknYrqW/Aghyd6C8Ac0YHuPMfNCiT8at6GUjDWwUon3j3FnT64+64
-	 VMOIhyZccWPuv2JNiq/YRXr97Ggqs4IG5aPE1NbHYq7o1vyyFRwSrFtN/5eaF5vP8H
-	 BLqSchBQ4FeqPwoqdteWMmlxh2GOQFIoEevEGfIBVNSYQhtKN+4XdmkyZFAU0LBv2Z
-	 NQOrzD3wmyWMvlnb43EVmNAWeULu4V7EymVlxTdxjIvxpIsq8aTcLcUTY7HPGzbxiw
-	 CjR1jeyxKGp1Q==
-Message-ID: <sashiko-outbox-250234@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 09/19] ASoC: qcom: lpass: add support for optional
- WSA interface
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neil Armstrong" <neil.armstrong@linaro.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-topic-sm8650-el2-v3-9-8384ef0ac751@linaro.org>
-References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
- <20261204-topic-sm8650-el2-v3-9-8384ef0ac751@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 16:49:49 +0000
+	s=k20260515; t=1796403001;
+	bh=PGodqRLL3xY7W7vKuqsGFWk1F2JHCV0c5ncpT1MIY0w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iI/WvLc65+Cy7+ofbNn7A5suTrvrnGFMWAqDNgo764zAIVL8ad/+oCht/rlXJUdjn
+	 1rYZqlsXdPtEsnXWEAXfB6eq6ZCq5vjmCi7gJFm4OlzeV4/krGNxfWQtuHJNblcfDa
+	 FG+CEcnbzJ+HpnkkhSZ8bolngJXPZ7u/fnU4HEFV5MMuTq2NHROc3Wt3xhHFyueYJ3
+	 YGKd5uWgjXXLCp7IZR9tyGc3eBnIRk/G+2Y9ZT+MgAHjWALSriQUUtmaApb6GTeCh0
+	 6sbTKmnMVLdkzlHqK0F2dNp4HVBCz2SekljvtNbTbcNxZaNBuvTdUd6LQotj3fNVnn
+	 e/q8bLSaM0pwg==
+Date: Fri, 4 Dec 2026 10:49:58 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, Bharath Kumar <bkumar@qti.qualcomm.com>, 
+	Chenna Kesava Raju <chennak@qti.qualcomm.com>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: glymur: add CDSP FastRPC
+ extended context bank
+Message-ID: <axLuwlMiojVSph_q@zenbook>
+References: <20261007-extended-mapping-dts-v2-0-fa9e14900313@oss.qualcomm.com>
+ <20261007-extended-mapping-dts-v2-2-fa9e14900313@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,200 +61,169 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261007-extended-mapping-dts-v2-2-fa9e14900313@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] ASoC: qcom: lpass: race between lpass_platform_wsaif_irq() and
-  close()
-- [Medium] ASoC: qcom: lpass: missing wsa_lpaif_map regcache sync on
-  suspend/resume
-- [Low] ASoC: qcom: lpass: missing regmap name in
-  lpass_wsa_regmap_config
-- [Low] ASoC: qcom: lpass: lpass_platform_wsa_hardware duplicates rxtx
-  struct
---
+On Wed, Oct 07, 2026 at 10:43:20PM +0530, Vinayak Katoch wrote:
+> Wire up compute-cb@12 as the dedicated extended IOVA context bank by
+> adding iommu-ranges = <0x4 0x0 0xfc 0x0>, restricting allocations to
+> the [16 GiB, ~1 TiB) window. This allows large CDSP buffers to be
+> mapped beyond the standard 34-bit limit.
+> 
+> Bump #address-cells and #size-cells to <2> on the fastrpc and glink
+> ancestor nodes to accommodate 64-bit iommu-ranges values, and update
+> all compute-cb reg entries to the four-cell format accordingly.
+> 
 
-commit be7127fbdf093a9c69f87b524efb6d872b0f934c
-Author: Neil Armstrong <neil.armstrong@linaro.org>
+This no longer applies, can you please rebase and resubmit it?
 
-ASoC: qcom: lpass: add support for optional WSA interface
+Also while you're at it, can you please update the commit message to
+start with a clear problem statement. I would like it to make it clear
+that this allow you to map larger buffers, but also why cb@12 is
+special.
 
-This commit adds optional WSA LPAIF regmap, DMA control, IRQ, and PCM
-platform support for the Qualcomm LPASS codec DMA driver.
+Thanks,
+Bjorn
 
-> diff --git a/sound/soc/qcom/lpass-cpu.c b/sound/soc/qcom/lpass-cpu.c
-> index 3089107442231..db7a0752edb2f 100644
-> --- a/sound/soc/qcom/lpass-cpu.c
-> +++ b/sound/soc/qcom/lpass-cpu.c
-
-[ ... ]
-
-> @@ -984,6 +1076,16 @@ static struct regmap_config lpass_va_regmap_config =
-=3D {
->  	.cache_type =3D REGCACHE_FLAT,
->  };
-> =20
-> +static struct regmap_config lpass_wsa_regmap_config =3D {
-> +	.reg_bits =3D 32,
-> +	.reg_stride =3D 4,
-> +	.val_bits =3D 32,
-> +	.writeable_reg =3D lpass_wsa_regmap_writeable,
-> +	.readable_reg =3D lpass_wsa_regmap_readable,
-> +	.volatile_reg =3D lpass_wsa_regmap_volatile,
-> +	.cache_type =3D REGCACHE_FLAT,
-> +};
-
-[Severity: Low]
-Should lpass_wsa_regmap_config set .name (for example "lpass_wsa"), like
-lpass_cpu_regmap_config and lpass_hdmi_regmap_config do?
-
-Because drvdata->wsa_lpaif_map is registered on the same platform device as
-the earlier unnamed drvdata->rxtx_lpaif_map, regmap_debugfs_init() collides
-on the bare device name and fails with -EEXIST, leaving the WSA regmap
-unexposed in debugfs when CONFIG_DEBUG_FS is enabled.
-
-[ ... ]
-
-> @@ -1143,6 +1254,18 @@ int asoc_qcom_lpass_cpu_platform_probe(struct plat=
-form_device *pdev)
->  		if (IS_ERR(drvdata->va_lpaif_map))
->  			return PTR_ERR(drvdata->va_lpaif_map);
-> =20
-> +		if (drvdata->wsa_enable) {
-> +			lpass_wsa_regmap_config.max_register =3D LPAIF_CDC_WSA_WRDMAPER_REG(v=
-ariant,
-> +						variant->wsa_wrdma_channels +
-> +						variant->wsa_wrdma_channel_start,
-> +						LPASS_CDC_DMA_WSA_TX0);
-> +
-> +			drvdata->wsa_lpaif_map =3D devm_regmap_init_mmio(dev, drvdata->wsa_lp=
-aif,
-> +								       &lpass_wsa_regmap_config);
-> +			if (IS_ERR(drvdata->wsa_lpaif_map))
-> +				return PTR_ERR(drvdata->wsa_lpaif_map);
-> +		}
-
-[Severity: Medium]
-Does drvdata->wsa_lpaif_map need to be handled in
-lpass_platform_pcmops_suspend() and lpass_platform_pcmops_resume() alongside
-lpaif_map and hdmiif_map?
-
-lpass_wsa_regmap_config uses REGCACHE_FLAT and lpass_platform_wsa_hardware
-advertises SNDRV_PCM_INFO_RESUME, so resuming a suspended stream runs
-TRIGGER_RESUME without re-running prepare().  If the WSA LPAIF loses state
-across suspend, DMA base, buffer, and period registers are never restored.
-
-For a stream left in PREPARED state across suspend, the unsynced flat cache
-can also return a stale cached dmactl->enable value and cause
-regmap_fields_write() to skip writing to hardware.
-
-> diff --git a/sound/soc/qcom/lpass-platform.c b/sound/soc/qcom/lpass-platf=
-orm.c
-> index 7dfcae4e6fdaa..902c13c6f2e66 100644
-> --- a/sound/soc/qcom/lpass-platform.c
-> +++ b/sound/soc/qcom/lpass-platform.c
-> @@ -97,6 +97,30 @@ static const struct snd_pcm_hardware lpass_platform_va=
-_hardware =3D {
->  	.fifo_size		=3D	0,
->  };
-> =20
-> +static const struct snd_pcm_hardware lpass_platform_wsa_hardware =3D {
-> +	.info			=3D	SNDRV_PCM_INFO_MMAP |
-> +					SNDRV_PCM_INFO_MMAP_VALID |
-> +					SNDRV_PCM_INFO_INTERLEAVED |
-> +					SNDRV_PCM_INFO_PAUSE |
-> +					SNDRV_PCM_INFO_RESUME,
-> +	.formats		=3D	SNDRV_PCM_FMTBIT_S16 |
-> +					SNDRV_PCM_FMTBIT_S24 |
-> +					SNDRV_PCM_FMTBIT_S32,
-> +	.rates			=3D	SNDRV_PCM_RATE_8000_192000,
-> +	.rate_min		=3D	8000,
-> +	.rate_max		=3D	192000,
-> +	.channels_min		=3D	1,
-> +	.channels_max		=3D	8,
-> +	.buffer_bytes_max	=3D	LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE,
-> +	.period_bytes_max	=3D	LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE /
-> +						LPASS_PLATFORM_PERIODS,
-> +	.period_bytes_min	=3D	LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE /
-> +						LPASS_PLATFORM_PERIODS,
-> +	.periods_min		=3D	LPASS_PLATFORM_PERIODS,
-> +	.periods_max		=3D	LPASS_PLATFORM_PERIODS,
-> +	.fifo_size		=3D	0,
-> +};
-
-[Severity: Low]
-Can WSA reuse lpass_platform_rxtx_hardware directly instead of duplicating
-it?  Every field in lpass_platform_wsa_hardware is identical to
-lpass_platform_rxtx_hardware, including the LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE
-buffer and period sizes.
-
-[ ... ]
-
-> @@ -1117,6 +1235,35 @@ static irqreturn_t lpass_platform_vaif_irq(int irq=
-, void *data)
->  	return IRQ_HANDLED;
->  }
-> =20
-> +static irqreturn_t lpass_platform_wsaif_irq(int irq, void *data)
-> +{
-> +	struct lpass_data *drvdata =3D data;
-> +	const struct lpass_variant *v =3D drvdata->variant;
-> +	unsigned int irqs;
-> +	irqreturn_t rv;
-> +	int chan;
-> +
-> +	rv =3D regmap_read(drvdata->wsa_lpaif_map,
-> +			 LPAIF_WSA_IRQSTAT_REG(v, LPAIF_IRQ_PORT_HOST), &irqs);
-> +	if (rv) {
-> +		pr_err("error reading from wsa irqstat reg: %d\n", rv);
-> +		return IRQ_NONE;
-> +	}
-> +
-> +	/* Handle per channel interrupts */
-> +	for (chan =3D 0; chan < LPASS_MAX_CDC_DMA_CHANNELS; chan++) {
-> +		if (irqs & LPAIF_IRQ_ALL(chan) && drvdata->wsa_substream[chan]) {
-> +			rv =3D lpass_dma_interrupt_handler(
-> +						drvdata->wsa_substream[chan],
-> +						drvdata, chan, irqs);
-> +			if (rv !=3D IRQ_HANDLED)
-> +				return rv;
-> +		}
-> +	}
-> +
-> +	return IRQ_HANDLED;
-> +}
-
-[Severity: High]
-Can lpass_platform_wsaif_irq() race with lpass_platform_pcmops_close() and
-cause a use-after-free of substream->runtime?
-
-lpass_platform_pcmops_trigger(STOP) only masks the interrupt, and neither
-lpass_platform_pcmops_close() nor a .sync_stop callback calls
-synchronize_irq(drvdata->wsaif_irq) before snd_pcm_detach_substream() frees
-runtime:
-
-CPU0                                    CPU1
-lpass_platform_wsaif_irq()              snd_pcm_release_substream()
-  load drvdata->wsa_substream[chan]       lpass_platform_pcmops_trigger(STO=
-P)
-                                          lpass_platform_pcmops_close()
-                                            drvdata->wsa_substream[ch] =3D =
-NULL
-                                          snd_pcm_detach_substream()
-                                            kfree(runtime)
-  lpass_dma_interrupt_handler(...)
-    snd_pcm_period_elapsed(substream)
-      ... dereference runtime           <-- use-after-free
-
-In addition, drvdata->wsa_substream[chan] is read twice without locking or
-READ_ONCE(), so clearing it between the check and the call can pass NULL to
-lpass_dma_interrupt_handler() and trigger a NULL pointer dereference in
-hardirq context.
-
-Calling synchronize_irq(drvdata->wsaif_irq) after clearing the slot in
-lpass_platform_pcmops_close() (or implementing .sync_stop) and loading the
-substream pointer once with READ_ONCE() would close both windows.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-topic-sm86=
-50-el2-v3-0-8384ef0ac751@linaro.org?part=3D9
+> Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+> ---
+>  arch/arm64/boot/dts/qcom/glymur.dtsi | 31 ++++++++++++++++++-------------
+>  1 file changed, 18 insertions(+), 13 deletions(-)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
+> index 65a398c0a992..556867fbf197 100644
+> --- a/arch/arm64/boot/dts/qcom/glymur.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
+> @@ -8462,6 +8462,8 @@ remoteproc_cdsp: remoteproc@32300000 {
+>  			qcom,qmp = <&aoss_qmp>;
+>  			qcom,smem-states = <&smp2p_cdsp_out 0>;
+>  			qcom,smem-state-names = "stop";
+> +			#address-cells = <2>;
+> +			#size-cells = <2>;
+>  
+>  			status = "disabled";
+>  
+> @@ -8473,17 +8475,19 @@ IPCC_MPROC_SIGNAL_GLINK_QMP
+>  						IPCC_MPROC_SIGNAL_GLINK_QMP>;
+>  				qcom,remote-pid = <5>;
+>  				label = "cdsp";
+> +				#address-cells = <2>;
+> +				#size-cells = <2>;
+>  
+>  				fastrpc {
+>  					compatible = "qcom,glymur-fastrpc", "qcom,kaanapali-fastrpc";
+>  					qcom,glink-channels = "fastrpcglink-apps-dsp";
+>  					label = "cdsp";
+> -					#address-cells = <1>;
+> -					#size-cells = <0>;
+> +					#address-cells = <2>;
+> +					#size-cells = <2>;
+>  
+>  					compute-cb@1 {
+>  						compatible = "qcom,fastrpc-compute-cb";
+> -						reg = <1>;
+> +						reg = <0x0 0x1 0x0 0x0>;
+>  
+>  						iommus = <&apps_smmu 0x2401 0x440>,
+>  							 <&apps_smmu 0x1961 0x0>,
+> @@ -8493,7 +8497,7 @@ compute-cb@1 {
+>  
+>  					compute-cb@2 {
+>  						compatible = "qcom,fastrpc-compute-cb";
+> -						reg = <2>;
+> +						reg = <0x0 0x2 0x0 0x0>;
+>  
+>  						iommus = <&apps_smmu 0x2402 0x440>,
+>  							 <&apps_smmu 0x1962 0x0>,
+> @@ -8503,7 +8507,7 @@ compute-cb@2 {
+>  
+>  					compute-cb@3 {
+>  						compatible = "qcom,fastrpc-compute-cb";
+> -						reg = <3>;
+> +						reg = <0x0 0x3 0x0 0x0>;
+>  
+>  						iommus = <&apps_smmu 0x2403 0x440>,
+>  							 <&apps_smmu 0x1963 0x0>,
+> @@ -8513,7 +8517,7 @@ compute-cb@3 {
+>  
+>  					compute-cb@4 {
+>  						compatible = "qcom,fastrpc-compute-cb";
+> -						reg = <4>;
+> +						reg = <0x0 0x4 0x0 0x0>;
+>  
+>  						iommus = <&apps_smmu 0x2404 0x440>,
+>  							 <&apps_smmu 0x1964 0x0>,
+> @@ -8523,7 +8527,7 @@ compute-cb@4 {
+>  
+>  					compute-cb@5 {
+>  						compatible = "qcom,fastrpc-compute-cb";
+> -						reg = <5>;
+> +						reg = <0x0 0x5 0x0 0x0>;
+>  
+>  						iommus = <&apps_smmu 0x2405 0x440>,
+>  							 <&apps_smmu 0x1965 0x0>,
+> @@ -8533,7 +8537,7 @@ compute-cb@5 {
+>  
+>  					compute-cb@6 {
+>  						compatible = "qcom,fastrpc-compute-cb";
+> -						reg = <6>;
+> +						reg = <0x0 0x6 0x0 0x0>;
+>  
+>  						iommus = <&apps_smmu 0x2406 0x440>,
+>  							 <&apps_smmu 0x1966 0x0>,
+> @@ -8543,7 +8547,7 @@ compute-cb@6 {
+>  
+>  					compute-cb@7 {
+>  						compatible = "qcom,fastrpc-compute-cb";
+> -						reg = <7>;
+> +						reg = <0x0 0x7 0x0 0x0>;
+>  
+>  						iommus = <&apps_smmu 0x2407 0x440>,
+>  							 <&apps_smmu 0x1967 0x0>,
+> @@ -8553,7 +8557,7 @@ compute-cb@7 {
+>  
+>  					compute-cb@8 {
+>  						compatible = "qcom,fastrpc-compute-cb";
+> -						reg = <8>;
+> +						reg = <0x0 0x8 0x0 0x0>;
+>  
+>  						iommus = <&apps_smmu 0x2408 0x440>,
+>  							 <&apps_smmu 0x1968 0x0>,
+> @@ -8565,7 +8569,7 @@ compute-cb@8 {
+>  
+>  					compute-cb@10 {
+>  						compatible = "qcom,fastrpc-compute-cb";
+> -						reg = <10>;
+> +						reg = <0x0 0xa 0x0 0x0>;
+>  
+>  						iommus = <&apps_smmu 0x240c 0x440>,
+>  							 <&apps_smmu 0x196c 0x0>,
+> @@ -8575,7 +8579,7 @@ compute-cb@10 {
+>  
+>  					compute-cb@11 {
+>  						compatible = "qcom,fastrpc-compute-cb";
+> -						reg = <11>;
+> +						reg = <0x0 0xb 0x0 0x0>;
+>  
+>  						iommus = <&apps_smmu 0x240d 0x440>,
+>  							 <&apps_smmu 0x196d 0x0>,
+> @@ -8585,11 +8589,12 @@ compute-cb@11 {
+>  
+>  					compute-cb@12 {
+>  						compatible = "qcom,fastrpc-compute-cb";
+> -						reg = <12>;
+> +						reg = <0x0 0xc 0x0 0x0>;
+>  
+>  						iommus = <&apps_smmu 0x240e 0x440>,
+>  							 <&apps_smmu 0x196e 0x0>,
+>  							 <&apps_smmu 0x19ce 0x0>;
+> +						iommu-ranges = <0x4 0x0 0xfc 0x0>;
+>  						dma-coherent;
+>  					};
+>  				};
+> 
+> -- 
+> 2.34.1
+> 
