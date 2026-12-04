@@ -1,57 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796395310;
-	b=Hv7qQw6w9kpdCIYeQiJLCCyJbCDZY3OWKF2khKtW7S84ruqv8RDWEZOyMV4CqP5R47Pd
-	 2rNKPS7V5AGu/fx55obWWjrvaHi0XgMy6bXen5pBSQWjUWVTfhVrqM5FUd3WqsC+rJ0LN
-	 fTax6gF8fu3NtTWnv5vg/1hefZ5T5rsFI5fUi5wO2DylMcZWIUAB/3DYwkh/0Nd+Yy300
-	 4UHC298dnfZ2ibvljOzrFtLRV4c5CgnjpAHWd7CBngOqUUP9STVv8cf4EujxmTpoAC5Ye
-	 HpWnXHeNJluG/JfehCoukR6EClfyDH1GQZmstbk6xsF6V1zzpBoIgHBIaDKKFiFoQ3Q==
+	t=1796395321;
+	b=J5yDMEwLj8exH9hHmebPP4KGwDuje4slohG8PKuJBfI3akyEc25KATeGPqkFNS6qc0MT
+	 cBp/JGOMvXp2UH4sXlt/eU5JTG5a84VJ2j4yKih+fnQEOz47L8PynBsHvXSDXxxD1icsF
+	 /US1ALJW+4SOrmjpC/l127IWXTiIx9SwLkQgLhtFhrANdXyHq9CSDMJnAHdep71+zP8u5
+	 fdH75J3ZzdFUBRLzcaT4RpiIypxSSYlmNZcJw5qCRYSXESBtiJeURv9tcdA0410R4H3S0
+	 5OOc0nBjy0LNYpib3IVjOLGdc+qifUBIesP3Mb9UPSjxnStdodsySrh0UTcXmnnQpow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395310;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Mq25H0LPVeGHdMieOoyXMWycY8rnmYt+cpUV6KJE3FM=;
-	b=qUjHhkyeLWU1WDrg+4yVCZn6CP2f4FFdHHe3Bqe7sqw1GfiMwbbnxJqbG6NFP+b75QX9
-	 VLj/x3f1wp9fWHQdZNdDvL8fJZEdBtAt2SjcTY01K0h7hcgZriJeYIcf8lqjul3vPQrGr
-	 HrTF38gM3uLvJ5CWMovSC3mw5QMIwd04jUTon+w1LNnxySKYs9uRCWf7dQHxHkZUpejGa
-	 n84dM4tOzdHf3SGRk4SktpAV7K+UEgDTmnyW8B2sDdit4gmy6wvvvC9G8WiBMOxZ4zu+w
-	 QhPxe/PeKqvKBQfRgyiRP531LB/SsAdDzax/veKEbg8rV0veoO+jm2RrYm7cua8zEwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395321;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=j5b1YJ5M0wk88aIK/7j5CENsPv2J+HXtC9RXqMUjElE=;
+	b=P85qovy8oQuYzIKhZoLAZb6C90jrTg6preOfagRWe9Dc46Q5H/SLGnKF8NKmubeLqXwf
+	 kiVzlZk9iJa5qhdrHozV5xV9vo6tRlhvtGlKb/QAo6B6JCMlabvWV4tJPz3Pddq5T+MQ+
+	 5PDwTuC0iSh2kmqYCCJZBB1uuATN+YH40iTbGRSw5gLwgRk0/PxUdtLbd/vajT2kZ2EP/
+	 yugbSNnN3kS6oa7WLBNxsoG0OylMKyczsFv4THZXWcWxekcVYyod8wgy2gCIRWoVR4i55
+	 OLSagRUnthDTC7QTC82ueuMdeSbs7H0cic5C2+1UEbxBycF55+uETcWSFvlzrR1Aw3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iq6S6viO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ys3drU0p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7605606A322;
-	Fri,  4 Dec 2026 14:41:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41550606A322;
+	Fri,  4 Dec 2026 14:42:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iq6S6viO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB3731F000CE;
-	Fri,  4 Dec 2026 14:41:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ys3drU0p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A711F000C2;
+	Fri,  4 Dec 2026 14:42:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796395310;
-	bh=Mq25H0LPVeGHdMieOoyXMWycY8rnmYt+cpUV6KJE3FM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iq6S6viOlSlJqTM/mNStBPmwj79xJsB0N1Dv3x6Sc6IyGyWz1b4e1icp4VppzTQZq
-	 unc0n+8VbJ8SIQxjWsKPX0XoQSlBTZybDECONgvDFLUWmlikiOkYMhMKmx3+4VE7od
-	 z/4kDAba8SoU2IMRpW96XULoQN+wgYicuxUofHRbCMqAjDVlBw3n9zImfQq9oJipBL
-	 N9XvxEjG/Z4Wuc42XDtodG5SWolG5GWhH/dAzUM+K6CElESujCwhBsQDlhfQxTePMl
-	 lNvThA1YuCxjNGTIPMxHmUdZFX5DBTelInrMGhEJfN8kRqKWCt5/5vl/Nf0wYY9rVc
-	 cwTHBAqIdVOVw==
-Message-ID: <sashiko-outbox-250000@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 2/3] rtc: Add Cortina Systems CS7542 RTC driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>
-Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, "Alexandre
- Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261204-b4-cs7542-rtc-v7-2-21a0bd289ab8@gmail.com>
-References: <20261204-b4-cs7542-rtc-v7-0-21a0bd289ab8@gmail.com>
- <20261204-b4-cs7542-rtc-v7-2-21a0bd289ab8@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:41:49 +0000
+	s=k20260515; t=1796395320;
+	bh=j5b1YJ5M0wk88aIK/7j5CENsPv2J+HXtC9RXqMUjElE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ys3drU0pYr4+dihnjbcIRyx+jSkXWkOm6Dq0WuqNzDpvW4SgF/tQr0KY+OGCGUdBv
+	 g9KxXs0pcTctYKlsfuDv/hVGCy0cg33G+9Ia9jqwtVo5HWBVwbARB7RoIRBJt9gNZi
+	 7J+HHd9Sl8TjaOa23pR2hPFHAe0NwspZY5iws2NiwMh2w76NjFGQsOnQRbbW9SuDqI
+	 9UfyT4n+/Tjpi0Syc9OIJHiYlmC79qG2oK0hDemABWMwx1h4/qBPb3AjI9TrXda2Xo
+	 VG4K7SVuNuY8XSvDAgsuXLBe8sngqVcTUpMuSDGkciPMjp8pyepKFx6hbrOCsi1rZN
+	 +APHgXMVvJNZA==
+Date: Fri, 4 Dec 2026 08:41:58 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+	Stanley Jhu <chu.stanley@gmail.com>,
+	Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
+	linux-arm-kernel@lists.infradead.org,
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+	Stanley Jhu <stanleyjhu@google.com>,
+	Chaotian Jing <chaotian.jing@mediatek.com>,
+	Bean Huo <beanhuo@micron.com>, Chunyan Zhang <zhang.lyra@gmail.com>,
+	linux-renesas-soc@vger.kernel.org,
+	Peter Wang <peter.wang@mediatek.com>, Frank Li <Frank.Li@nxp.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Pedro Sousa <pedrom.sousa@synopsys.com>, devicetree@vger.kernel.org,
+	Bart Van Assche <bvanassche@acm.org>,
+	linux-rockchip@lists.infradead.org, eballetb@redhat.com,
+	clizzi@redhat.com, Orson Zhai <orsonzhai@gmail.com>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Ajay Neeli <ajay.neeli@amd.com>, NXP S32 Linux Team <s32@nxp.com>,
+	linux-arm-msm@vger.kernel.org, aruizrui@redhat.com,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	imx@lists.linux.dev, echanude@redhat.com,
+	Can Guo <quic_cang@quicinc.com>,
+	Asutosh Das <quic_asutoshd@quicinc.com>,
+	linux-mediatek@lists.infradead.org, linux-scsi@vger.kernel.org,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	linux-samsung-soc@vger.kernel.org,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>
+Subject: Re: [PATCH v12 12/14] dt-bindings: ufs: Add NXP S32N79 UFS host
+ controller
+Message-ID: <179639531781.3204317.13424141813347096987.robh@kernel.org>
+References: <20261204-b4-ufs-s32n7-v12-0-4cf32fc871a0@oss.nxp.com>
+ <20261204-b4-ufs-s32n7-v12-12-4cf32fc871a0@oss.nxp.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,65 +88,24 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-b4-ufs-s32n7-v12-12-4cf32fc871a0@oss.nxp.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] rtc: cs75xx: g2_rtc_probe() advertises unsupported update
-  interrupts
---
 
-commit b35c72acbccf77fe94e04ebc8f568ba5d6a3a15b
-Author: Fil Dunsky <filipp.dunsky@gmail.com>
+On Fri, 04 Dec 2026 09:35:21 +0100, Larisa Grigore wrote:
+> Document the UFS host controller on the NXP S32N79 SoC.
+> 
+> The controller has a single functional clock, "core", whose rate is set
+> by the clock provider and is not scaled.
+> 
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
+> ---
+>  .../devicetree/bindings/ufs/nxp,s32n79-ufshc.yaml  | 55 ++++++++++++++++++++++
+>  1 file changed, 55 insertions(+)
+> 
 
-rtc: Add Cortina Systems CS7542 RTC driver
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-This commit adds a platform RTC driver for the Cortina Systems CS7542
-SoC supporting calendar reads and writes over years 0000-9999 without
-alarm or interrupt support.
-
-> diff --git a/drivers/rtc/rtc-cs75xx.c b/drivers/rtc/rtc-cs75xx.c
-> new file mode 100644
-> index 0000000000000..c51dcbd1273b0
-> --- /dev/null
-> +++ b/drivers/rtc/rtc-cs75xx.c
-> @@ -0,0 +1,170 @@
-
-[ ... ]
-
-> +static int g2_rtc_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev =3D &pdev->dev;
-> +	struct g2_rtc *p;
-> +
-> +	p =3D devm_kzalloc(dev, sizeof(*p), GFP_KERNEL);
-> +	if (!p)
-> +		return -ENOMEM;
-> +
-> +	p->base =3D devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(p->base))
-> +		return PTR_ERR(p->base);
-> +
-> +	platform_set_drvdata(pdev, p);
-> +
-> +	p->rtc =3D devm_rtc_allocate_device(dev);
-> +	if (IS_ERR(p->rtc))
-> +		return PTR_ERR(p->rtc);
-> +	p->rtc->ops =3D &g2_rtcops;
-> +	p->rtc->range_min =3D RTC_TIMESTAMP_BEGIN_0000;
-> +	p->rtc->range_max =3D RTC_TIMESTAMP_END_9999;
-> +
-> +	return devm_rtc_register_device(p->rtc);
-> +}
-
-[Severity: Medium]
-Should g2_rtc_probe() clear RTC_FEATURE_UPDATE_INTERRUPT in
-p->rtc->features before calling devm_rtc_register_device()?
-
-rtc_allocate_device() sets RTC_FEATURE_UPDATE_INTERRUPT by default, and
-__devm_rtc_register_device() only clears RTC_FEATURE_ALARM when
-set_alarm is NULL.  Without clearing it here, RTC_PARAM_GET for
-RTC_PARAM_FEATURES advertises update interrupts as supported.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-b4-cs7542-=
-rtc-v7-0-21a0bd289ab8@gmail.com?part=3D2
