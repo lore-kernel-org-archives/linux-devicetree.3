@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401451;
-	b=nFzWZP+/UOmbpyNcgUNjr3rT5r40gk7+IHc/bAHCMuo19jGCr5fwWXB52fbzEs7dTwnZ
-	 WiHuS7lvrMo9q8ltzDZOMngpOGYI/sX0VxJ21bINLygIrvJaybUsZ8eUCcJr4ZyDnIo8J
-	 klRKQluskgPbANxX8x7Wwze+1CZK4D35K8iVfOvj+Av3qwDUNLNOIXG40F/+0gYGbcm/f
-	 8yNo0Se4Zn4UUEXqlQTVQ5Peza6HnhiOkSDW6KXOUdLVuaokRmrBN5iMwEMdVmSELXfr3
-	 r4N7NytK3BjjBVOp5Ao62y2w3rWAyy9ddJ0iMfoenMQB3+090e9JffcLgZAvGRJGyvQ==
+	t=1796401654;
+	b=QHWLegNovBt+A8AMUzInBen3SnkFs7KiSiKm6si7/ZSAheutwLMD46nsWqbzlg+U5Kzr
+	 ufdiCICmKJFpnAsMBZMIWIn7278XcegpJM1i/5Uc57u+jIoihoLQxicfB9BJCDiwqvOex
+	 gzh5tkbWDrG2dHqlbA6PkGVdoLH/NIF5TU55tM+X4BtRuObppGPXNZYnIxTsZQJQ80ThS
+	 3WhquhMS9NTJWrbYZfr5+5bbkaZsz0DKlqSj8dIh1WITkg6DYbAQxy0RLGtMatKJWU7Wf
+	 bryozt6y0ceadHq2o5IVwaUS/f5iKAzLoG6uQipk+CW0/oDikHsYd3gzyQxERrfOOkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401654;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MT5tI1/f0BE43q0dppLdQj64W+EBMoenoUkM6/09P70=;
-	b=KjL6b1Z4YHwFZuXPnXourdwd+JJZMpwZoeoyjQZEYqcK3vUuBmKUxkqVPaKEQT4y5mks
-	 thE775Kao196s5Wh/UUJPmxTItngscVYgsi/O1UP1+kJBXc7mKNcJgI2BtLpymow1JJZU
-	 TpRBukBpuvDUc6ksrIiMtt6EmlAiLaqsDm/1vco9YRIU+AgB+52Azms83qGlMBxq2Cxyy
-	 LDiMadrwnTzJP/97++7CpIv1qXkPNlhw3RHrgG6HWWUsn1XWw3U4Lmj8Inx15D2gb4XxA
-	 GdMzmzEm50+JcabgutwLNS2Y119EnQgzQymh6YLMBNqpRNLzxa5LvoEZKIQHTQoCFXw==
+	bh=IvJxXVbcrpv6NFZPU9II4OGJ+kfPgGSvicq8+DjUC78=;
+	b=UJdbjhvmkqMOZoaAROtxN4T2Omz/grDf60FkrDcJkuJrMiAqvDUTiqXbcxZ21JC5ZWGZ
+	 fNGH02DlcV5xzTBsEhn5k6i9PIlgagLBzsNLzCOo2DFENwacWLgHAVqSLVtgap6IMrHOL
+	 n5TDJsZ7fUx1L/90ya6yWdpZ+zKLqQj0gHbgpB0WnLt/b7qpt7R85GzHWsc5RB3f1ofLC
+	 l+KMvKIVrhBQYFMvbD+DcQ264WF5vYwgzTuGCMsqQP2Z+pe+Dw01n/XqceXYkUSCX9X+B
+	 eeXXLzpIqz3vMH0bWTrFXrAaHHWllK/EZEnrR1E/MpoGuhAMmyFBwvjzyqXdREj1WbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OslqIiTl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CXeUEXxq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401EC606A322;
-	Fri,  4 Dec 2026 16:24:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 523ED606A322;
+	Fri,  4 Dec 2026 16:27:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OslqIiTl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 894041F000C2;
-	Fri,  4 Dec 2026 16:24:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CXeUEXxq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3EF01F000C2;
+	Fri,  4 Dec 2026 16:27:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796401450;
-	bh=MT5tI1/f0BE43q0dppLdQj64W+EBMoenoUkM6/09P70=;
+	s=k20260515; t=1796401653;
+	bh=IvJxXVbcrpv6NFZPU9II4OGJ+kfPgGSvicq8+DjUC78=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OslqIiTlrUlsFPZElBtVRb+qrw6mjnp3GO/7/PpORSFBQinSx9JpOZVSFUT7FPDTa
-	 iQE2iY612lsqViDxrj76rGrTfd+5WlwUvGfy6LRpeD3qTzsTjrvMT/NYSFlRyjajzB
-	 nsHAme9rEr3YXJDJPJuaa6mcYkr3ChCZhyuG9Cp42Z6gNmYhp4aOA+EUqbnH37Nplm
-	 I/AiP4Pyi0crkTpcAGsvZZoNwHWxb2ZaiBgyRNB6ys0DvoRhsdjkBJSw53NncjJ0j7
-	 +nXpjKVOnzrNWeO/wgDdJyAqlHyGTKgvcby6fKIUctK0we97HNKyO7hE1ZTUEKKn8U
-	 5k+OqHi7X9RuQ==
-Message-ID: <sashiko-outbox-250182@kernel.org>
+	b=CXeUEXxqaaNwi/TepB75KsZyNk+KT61jEbMt0f7uuOWPa1zhGyhjpoJiifGtQ1aK1
+	 z+3MyitDoe2lzaytr0rAmWDsp7fBtWJrYkiOCXEtoTUms38aOF6mkRx9kEKEgXhRn9
+	 opFMDHsGRtPsusRAjyFThw8OV6phdvQ+XbcNex/rmD8TLc81RnADCAStjMh2qhg3+B
+	 8R0VdgwjS2xsNtf0QRgsogOGhywp8EtNBu8iFmAJC2DJQy9Vpv+YS7Oqjg2e4wehxK
+	 BqAZ+Y7+UT+BDNUwSY5BD2OWK2JjSGM/K0pVYSJsnDn37QQcOF5hVCiJKvw3ylkAos
+	 ajx+gW92NnciA==
+Message-ID: <sashiko-outbox-250186@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 07/13] reset: add Synaptics SL2610 reset controller
- support
+Subject: Re: [PATCH v3 2/2] arm64: dts: allwinner: add Teclast P85T tablet
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jisheng Zhang" <jszhang@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204140732.31223-8-jszhang@kernel.org>
-References: <20261204140732.31223-1-jszhang@kernel.org>
- <20261204140732.31223-8-jszhang@kernel.org>
+To: "Mikhail Kalashnikov" <iuncuim@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <a0d08ce585205ad9ad87951fce292920d437a285.1796399781.git.iuncuim@gmail.com>
+References: <cover.1796399781.git.iuncuim@gmail.com>
+ <a0d08ce585205ad9ad87951fce292920d437a285.1796399781.git.iuncuim@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 16:24:10 +0000
+Date: Fri, 04 Dec 2026 16:27:33 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,77 +60,145 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] reset: sl2610_reset_reset() uses regmap_set_bits() RMW on
-  pulse reset bits
-- [Medium] reset: sl2610_reset_probe() dereferences NULL
-  platform_get_device_id()
+- [Medium] arm64: dts: allwinner: axp717_battery_set_max_voltage()
+  rejects 4.4V battery
+- [Medium] iio: accel: da280: missing of_match_table breaks DT module
+  autoloading
+- [Low] arm64: dts: allwinner: deprecated non-generic regulator and
+  clock node names
+- [Low] arm64: dts: allwinner: missing PD/PE/PI/PJ/PK bank supplies in
+  pio node
 --
 
-commit ce7199e60b6a12fd2ab39a73fe98cf4ce93b1945
-Author: Jisheng Zhang <jszhang@kernel.org>
+commit ab575b5a07e93831c014909186adc637bb50ed97
+Author: Mikhail Kalashnikov <iuncuim@gmail.com>
 
-reset: add Synaptics SL2610 reset controller support
+arm64: dts: allwinner: add Teclast P85T tablet
 
-This commit adds a reset controller driver for the Synaptics SL2610 SoC and
-MCU system controllers, handling both pulse and sticky reset lines via the
-parent syscon regmap.
+This commit adds initial devicetree support for the Allwinner A523-based
+Teclast P85T tablet, enabling its PMICs, battery/charger, GPU, eMMC, SD
+card, SDIO WiFi, USB peripheral, UARTs, touchscreen, accelerometer, and
+RTC.
 
-> diff --git a/drivers/reset/reset-sl2610.c b/drivers/reset/reset-sl2610.c
+> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts b=
+/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
 > new file mode 100644
-> index 0000000000000..dc55a05d29d89
+> index 0000000000000..ff3cf7e0f2e44
 > --- /dev/null
-> +++ b/drivers/reset/reset-sl2610.c
-> @@ -0,0 +1,224 @@
+> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
+> @@ -0,0 +1,400 @@
 
 [ ... ]
 
-> +static int sl2610_reset_reset(struct reset_controller_dev *rcdev,
-> +			      unsigned long id)
-> +{
-> +	struct sl2610_reset_priv *priv =3D to_sl2610_reset_priv(rcdev);
-> +	const struct sl2610_reset_cfg *cfg =3D &priv->cfgs[id];
-> +
-> +	if (cfg->sticky)
-> +		return -ENOTSUPP;
-> +
-> +	return regmap_set_bits(priv->regmap, cfg->reg, cfg->bit);
-> +}
+> +	battery: battery {
+> +		compatible =3D "simple-battery";
+> +		constant-charge-current-max-microamp =3D <800000>;
+> +		voltage-max-design-microvolt =3D <4400000>;
+> +		charge-full-design-microamp-hours =3D <5000000>;
+> +		energy-full-design-microwatt-hours =3D <19250000>;
+> +	};
 
 [Severity: Medium]
-Can regmap_set_bits() skip the pulse reset or reset sibling peripherals her=
-e?
+Does axp717_battery_set_max_voltage() reject this 4.4V
+voltage-max-design-microvolt setting?
 
-regmap_set_bits() calls regmap_update_bits_base() with force =3D false, so
-_regmap_update_bits() skips the write when cfg->bit already reads as 1 and
-returns 0 without pulsing the reset.
-
-It also writes back orig | cfg->bit, which re-triggers any sibling peripher=
-al
-bit in SL2610_GBL_PERIFRESET or SL2610_GBL_APBPERIFRESET that currently rea=
-ds
-as 1.  Using regmap_write() with cfg->bit (as in berlin_reset_reset()), or
-regmap_write_bits() if other bits must be preserved, avoids both issues.
+In drivers/power/supply/axp20x_battery.c, axp717_battery_set_max_voltage()
+only accepts 4000000, 4100000, and 4200000 uV and returns -EINVAL for
+4400000 uV.  On every boot, axp717_set_battery_info() will log "couldn't
+set voltage_max_design" and skip programming AXP717_CV_CHG_SET, leaving
+the charger constant-voltage cutoff at its reset or bootloader default.
+Supporting 4.4V charging in mainline requires updating
+axp717_battery_set_max_voltage() as well.
 
 [ ... ]
 
-> +static int sl2610_reset_probe(struct platform_device *pdev)
-> +{
-> +	struct device_node *parent_np =3D pdev->dev.parent->of_node;
-> +	struct sl2610_reset_priv *priv;
-> +	const struct sl2610_reset_data *data =3D
-> +		(void *)platform_get_device_id(pdev)->driver_data;
+> +	ext_osc32k: ext-osc32k-clk {
+> +		#clock-cells =3D <0>;
+> +		compatible =3D "fixed-clock";
+> +		clock-frequency =3D <32768>;
+> +		clock-output-names =3D "ext_osc32k";
+> +	};
+
+[ ... ]
+
+> +	reg_vcc5v: vcc5v {
+> +		/* board wide 5V supply from the USB-C connector */
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "vcc-5v";
+> +		regulator-min-microvolt =3D <5000000>;
+> +		regulator-max-microvolt =3D <5000000>;
+> +		regulator-always-on;
+> +	};
+> +
+> +	reg_vmmc1: vmmc1 {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "vcc-wifi";
+> +		regulator-min-microvolt =3D <3300000>;
+> +		regulator-max-microvolt =3D <3300000>;
+> +		vin-supply =3D <&reg_aldo3>;
+> +		gpio =3D <&r_pio 0 7 GPIO_ACTIVE_HIGH>;	/* PL7 */
+> +		enable-active-high;
+> +	};
+
+[Severity: Low]
+Should ext-osc32k-clk, vcc5v, and vmmc1 use generic clock-* and
+regulator-* node names?
+
+Both Documentation/devicetree/bindings/clock/fixed-clock.yaml and
+Documentation/devicetree/bindings/regulator/fixed-regulator.yaml mark
+non-generic node names as deprecated, preferring names like clock-32k,
+regulator-vcc5v, and regulator-vmmc1.
+
+[ ... ]
+
+> +&i2c1 {
+> +	pinctrl-names =3D "default";
+> +	pinctrl-0 =3D <&i2c1_pins>;
+> +	status =3D "okay";
+> +
+> +	accelerometer@26 {
+> +		compatible =3D "miramems,da280";
+> +		reg =3D <0x26>;
+> +		interrupt-parent =3D <&pio>;
+> +		interrupts =3D <7 11 IRQ_TYPE_LEVEL_LOW>; /* PH11 */
+> +	};
+> +};
 
 [Severity: Medium]
-Could platform_get_device_id(pdev) return NULL here?
+Will the da280 driver autoload from this devicetree node when built as a
+module?
 
-When a platform device is bound via sysfs driver_override, platform_match()
-returns early via device_match_driver_override() without calling
-platform_match_id(), leaving pdev->id_entry NULL and causing a NULL pointer
-dereference.  Check platform_get_device_id(pdev) for NULL and return -ENODE=
-V.
+For devicetree-instantiated I2C devices, i2c_device_uevent() returns
+early with only the OF modalias (of:NaccelerometerT(null)Cmiramems,da280)
+and never emits i2c:da280.  In drivers/iio/accel/da280.c, da280_driver
+has no of_match_table and no MODULE_DEVICE_TABLE(of, ...), so udev/kmod
+will not load da280.ko on boot under CONFIG_DA280=3Dm.
+
+[ ... ]
+
+> +&pio {
+> +	vcc-pb-supply =3D <&reg_cldo3>;
+> +	vcc-pc-supply =3D <&reg_cldo1>;
+> +	vcc-pf-supply =3D <&reg_cldo3>;
+> +	vcc-pg-supply =3D <&reg_bldo1>;
+> +	vcc-ph-supply =3D <&reg_cldo3>;
+> +};
+
+[Severity: Low]
+As reported by Chen-Yu Tsai on v2 [1], should &pio also declare supplies
+for the remaining five A523 banks (vcc-pd-supply, vcc-pe-supply,
+vcc-pi-supply, vcc-pj-supply, and vcc-pk-supply)?
+
+If a pin in any omitted bank is requested later via GPIO or a devicetree
+overlay, sunxi_pmx_request() falls back to regulator-dummy, leaving the
+PMIC rail disabled and causing sunxi_pinctrl_set_io_bias_cfg() to fail
+with -EINVAL without programming the bank I/O voltage bias.
+
+[1] https://lore.kernel.org/r/CAGb2v64H9P9Q+ogGxPRQdzYdzJRwHcs-gK-ZjiqxFY6L=
+pOTBYw@mail.gmail.com
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
-3-1-jszhang@kernel.org?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796399781.gi=
+t.iuncuim@gmail.com?part=3D2
