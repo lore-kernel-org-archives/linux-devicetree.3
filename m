@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399607;
-	b=Hj7DNlQqHnRWeCt+il2kbqgZVbKuJYwidhFGOcfj9PkmC0Xq/PS7e18WIR66663tcDch
-	 ukQG1DL08lz/K0PjCPBxdGEeqA8okpGDaN4sIuf2DvQD/XlZeCvvgVokumHj9q657LKga
-	 NrBFfA01z68wnOmyjlizgcdfhvBjza1X+LvmMhgz7sKrN5NZrKy57XCBf6jaq1YpXMz6o
-	 5Hy2QtB2PA0iHcu+w+8X+Lfrf8jS354dJ7A8evCTBecToPsRAT5H7tH7lc9xeht8DkVFA
-	 Tjw2YsqTtCRnc5pvVVEwftKF9/PwCQjif5GVGrMIOS6qf1FBSIozG2f/cov8pCcD++w==
+	t=1796399608;
+	b=w9evz1rt0LJe1hocj7KzeSNm5p6jlkE5YIbxdjazhkY8tIWfHQo7K8gegoi+xuqQQYJp
+	 2TeoZOHdLobScegSc3/dkirkuJrgw1wjpSjE+fPyijs6/oTb8r5jik/Sl0pY3hYkdJqud
+	 nNAhI3su2kHvDeeihWkPWQHN65i1BvTOirFC8L7r/4ngp2C71hGz7sbcJUuMvihf6+AWI
+	 Kx0B2TWmNG/WclRmNyu1a9pYcI5NlM9zBxWnFDJef9hFDo6wfu3Sw2GpPkjxtGuY/9c1C
+	 aK3uxDHnJNLQW/SpbNGqvKfARlEXQTnkI10PpIZtZ2wSuaWrufk0cfchQnI+5F5qUKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399608;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=dT5O1aTP7y+UEk5Txhdx2U0R/E/+SkNIQi3fwJ0KY4U=;
-	b=HIZOcENEizNAtut20W9GN9Mk6IwbtFvKJuXtSF/r1kVG2wS997RG17vlxKco0vPQoo9b
-	 Xsn178Jnxf5ssQCrGfD0U3eFDc0ZaV98LAPPYbQ1ALcJpO+PZbYu+KKRkJ67ruT0k3Hje
-	 eVwvc39/ts8TIDrc+Y1KaW7pN3S12jWmUXUkXd+MV0LTq1diRULkSsTgqFXspad1S88ts
-	 T3++czylwcWFjpyqs3JPU3Cwoc9KEe8WW5zxZCr83IQ539jImPjDftcS7zQAH43IonP+5
-	 2rKrrQB1cdZiZ8y0Vswq+4D5J9fSAcBqqATx/eVhVpTDNuSC93MDa6Uof28jLJdMf9Q==
+	bh=jEshvRp6EQwuEBaeT5Oajyx9wNgztr7Z8KLz4C48gAA=;
+	b=QcLimUirmThhP0kaGat0n0xdyRytvAUKUBn9sObHYdOl98B9gEPh/McedradDm+rM2vC
+	 mYDA7rGKcWJIFYYdvpMHCKcM9K4/2BmAdn0xSxBqGGn+oD7LSClPy/AwzA2YHh4uiMY7W
+	 EHkbiVBXJrLamuJ3pmGyCiRVoI/xertimaijeWBmHjEKKAvhEDjdgiQoBgQhj/WEJgxme
+	 XmWj7WBwQ7kDNeJDWKjWMes/cVeipWlFfHTDz/+nMHmKxlpmxKbeKMwuEegbklp1AO4l5
+	 Ed/GeU5LU00Iv9/pSvC+0AXrXsPeNoOp45ztrN770oEmFHmmc1FJ9Vbd3qbJXbTgw7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qbSwhqMp;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ROm41zX8;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A04606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43B87606A6B6
 	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 15:53:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16A04606A339
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43B87606A6B6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qbSwhqMp
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a32576da88so667635f8f.3
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 07:53:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ROm41zX8
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4b467581b98so9028145e9.0
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 07:53:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796399605; x=1797004405; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796399606; x=1797004406; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dT5O1aTP7y+UEk5Txhdx2U0R/E/+SkNIQi3fwJ0KY4U=;
-        b=qbSwhqMpf0c2JbSmI2s2j2DblOF9FlPqsm3T6ZJC7/QIE7zFd6C4nhUpdvEOxD2OCM
-         zvd7ZR+DsDmh9zVpmiSYXq76nuOxVME2FoNt9zo5YA0Xd7ihWS/Ztwjooz2GjFp9KyNW
-         uuu36kaFbmgYzBxT158ChyBntZuCbcUx96Xo9RHn4ik1RzBDa8y1eVmUwflPzR4GJmGc
-         sGVx7dhNdqzDltwf5WY066ueaLDouvsQBRK2t3CguUktUt7PQfLdufuIhCGAy02E+JkB
-         2zh8MOuCf+G7ctUPsNR2e5fVqppTzRHjmlkR8KG/qPenUJx8nH6EUZgvUF+JjpqYTfUo
-         JM/Q==
+        bh=jEshvRp6EQwuEBaeT5Oajyx9wNgztr7Z8KLz4C48gAA=;
+        b=ROm41zX8TZYuxnrsBo0JSNtcD764+/tynEmSIyp56aeDmbQqvePE/N+/CmP4vEv6YX
+         OsG8x3Hy82ivTPC9Ov9FBEYczcoMHktEgoB7We6+pppTQx3V6YDUK8AFCicPbaHZB41t
+         94XMzi8tjuV+kQaL1XgfV47/7/rh3YYjDIfuH2tKM8ZZ9w/HO8des/nNXZXf6DA8TaJ2
+         Na29CkWAFcyPwCPVlnVeaAcohr/uKbG+VgznI2bzqBQcxdkKeKPWa2pwtu5Njg2I91ES
+         AOpW3kWmE5QNqoQW5izoudjK5tRuprdfeZY6j2D6o2RCDgEYuQJLe0HJWIlBV8dRVbCc
+         1chw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399605; x=1797004405;
+        d=1e100.net; s=20260707; t=1796399606; x=1797004406;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dT5O1aTP7y+UEk5Txhdx2U0R/E/+SkNIQi3fwJ0KY4U=;
-        b=LhU+xZieOFPkv10g9GShOq8/Eh1w4Fy7uUzfp1RyBmbdTGXMMSt5mUeW+dUS90qiia
-         Q3UhWpEfuXTCYG8Paud0cguJBtdBOHoAGHtt+fHn3Lr2SBKjZYnnULQ9RKHitz8ijvEs
-         rd3lehu50BptE+yvcoXvtklUUw8o+/bSWQTNkMM56oc7bSBPUyvu0IZT4HK8vIYWMKL9
-         cudBqWKFPZ69MrBRU5+WsVCRnITekmADuWCCF+/sQ8Daq6pYmAIAZdFQn3buxQjl3Jkb
-         TaTd3dGFaN6ZxGbe4L2LwYjUBS6oX4oalt/lxsV6ZETptoo7RvFMoQJbt2cfbJ/2dBrd
-         GwKg==
-X-Forwarded-Encrypted: i=1; AL+hErHmePdkJEEfxegEJdc9g0ECZE7Uqm2+IY0i/0JoVGpnEzCluOvV6PLIAhLs6Dpqa8mz3npXyP/+zEEk@vger.kernel.org
-X-Gm-Message-State: AB4q+uESmI8e/th4uFR3/5B1J/3Tg/tAjM5PM7FvasCAHcJvAzzY8qc6
-	rvlhp4+VBecEZuvIQ3AgBbUKAsGS3xRnZOxMJv3h41NbG0CTUpVGebiiNrdTOth9ylBcDV3Ol9h
-	r3oR3
-X-Gm-Gg: AZFdTZeuJrFo7/hushuZc8ujPDV8ONMnvVMnt0UDBn8ujV5iEOGFs5kjVdoY/KEI6y9
-	9kW3rJczOAFga8aYbrfhW2kOvftDsFeRK+NrniWov2huYPMZJSs2j+mlyqeuTT/hhhZF3FLumv/
-	PzgMUUzY0n036ZJ6GLngg3v1NcKQW6mJxt7vDjMRieQCNUnslAcItgs9KrrbAIwxfc8EaxdUYCH
-	kdUWUA/j0rnQhDP29eDxleGNbehEMp7HEzFk2d7syZns9yEkNwVuofDclxnG4t6wMg9j3/tHDFQ
-	KC9r3nFh0p+eafzmVM5skGxpikDZjf5xmrvn4dj++Ff1s/gE06ALYqLSMgFPkfTLGSRMO3eS7xh
-	GnjbCz5jzcZuXRZl6qlmVzygWmAvbU1YOHaaAneh3g9ylzhF+ZbXNzYrwePHMmhY7FtSG3PYnq8
-	IrwmkIfnk39gdNRx4snR1Z/U7CHyu5lK3j6xqFdI29u+Gofq1jy8KJExcc1joblSQPuhy7yn/lJ
-	/6+iiL2j1RRuvC0+Jb+qgYGutS47KcGWdfs/INjrfPpkvMdJZ8VVOh5Sqdvj6kOeYTApPGuaQjT
-	T8R5KCbIuHnQ6Wm2EjZzowM7Ao1bSjAWJkPrJgkKSkqNGyvSSQ==
-X-Received: by 2002:a05:6000:490e:b0:4a7:a52f:a2be with SMTP id ffacd0b85a97d-4d1e7b82966mr5129538f8f.13.1796399605472;
-        Fri, 04 Dec 2026 07:53:25 -0800 (PST)
+        bh=jEshvRp6EQwuEBaeT5Oajyx9wNgztr7Z8KLz4C48gAA=;
+        b=EYAdm6bp7gwoybWkr+6zDqCCiswAIwBtmVD/IiGoCmdpcp9m6e2bqwu/5HJoHY9LsQ
+         EJ+XnJ2ZqGUcMiZRKPT3dd0Rmzv5VhifRIPkvt8USnBWDhUW18IKkAVbKnXc1XTYVfAL
+         +3B/DqzOJR8N4tVL9SS0hmWdE9bIHOdO3YcJ4cjA5eKPQ1yGb//4m2mb24Fzmxb4k2Ic
+         LRl6pcGFMWu+4pbrEgl9pjqgqXyLrXiEMSGO8j5csS3UdOfzk115/w8N+h4glBU4aTSF
+         NVY6x0UStRKOmCea9K8eNzpu64rbPl7fne4QhRbSScAVltqO7IIZENrPDjMywt39g1Q2
+         PH8g==
+X-Forwarded-Encrypted: i=1; AL+hErH70qQ+Oe7iQkms25sJ3Dtwdkw6ycO3+/ifZmRXVrDQkcmiogZzhu7+EjGuS0J6s2ylMdElVLZ99MUo@vger.kernel.org
+X-Gm-Message-State: APuU4Z99pjifmZhSm9u+lk2HtmYjQC1yJiL8MHEh6bWo9zUuL1VFo+OR
+	BBBUbYMTxkcs0D6kbKoQKn1MSAQRdKzkrHu/dn3IZORvY4v6pp4euxmTpUtFg+PR4/Mi7z5T8qO
+	zMCSO
+X-Gm-Gg: AZFdTZehiRIbZuEpbWeNECXBy6Emn0gpY6nyqnTAqUIEpiFYDJxMKnCVCNl9e6bRD+d
+	ghLoA6S7WHGIwX24ePmhkK/7424N0RugaGDEir+2LW4T/EfQ8re8vTv+nrjGP4jLolBQ/OMIjsv
+	HmzheKuxfXJMst8d+ITuRmG1vAh1aE5WPYVjeLYgf6eIYBBYA6VqO/aHLUyOsRzwMUNzjswN+P2
+	wOFRIG1KpB5rC28388bF0eGG4dQQes6k5fbFV6OubYZZDHZ9DTh+gDgIsU7B/pIXB/wM81aN/OU
+	gp/dL9qp/eECULC+ZpRQp5oOKhl27ymSMgns+pQ6dp+V6hoq8tcZPcoQvMwB25cmFL0/6v713+/
+	AiIhyTaLakEd+1ulHgXV6UJpNAsdA2Wwy7lNw3FKl7V7w/rPOS0x5Pw4T8mN91ZfWJAzc7Xgtrb
+	JurrG22XcIlYx8dDsmczUVOq4dmsC9+Gfc72b90orwO7X6x6xp2i1LCiBdFCfg05/DJfpzxIfpc
+	9eUp3VW3IMi9jQIxzM2SI4YW0X6MNwyCuioYasjFYA9d/Fmmry9yYe9oVQdGbgSYs+i+9kCemKU
+	l0Ch4u96/Sp4N6/vqpA0SH4W0DJl1fwtQ/n2UM00ooQtIIiLmA==
+X-Received: by 2002:a05:600c:8b67:b0:4a1:992f:d0e7 with SMTP id 5b1f17b1804b1-4bbeb8dc36emr45735555e9.16.1796399606287;
+        Fri, 04 Dec 2026 07:53:26 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm6397857f8f.37.2026.12.04.07.53.24
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm6397857f8f.37.2026.12.04.07.53.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Fri, 04 Dec 2026 07:53:25 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Fri, 04 Dec 2026 16:53:11 +0100
-Subject: [PATCH v3 03/19] ASoC: dt-bindings: qcom,lpass: add Senary &
- Septenary MI2S ids
+Date: Fri, 04 Dec 2026 16:53:12 +0100
+Subject: [PATCH v3 04/19] ASoC: dt-bindings: qcom,lpass: add WSA RX and TX
+ channels ids
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-topic-sm8650-el2-v3-3-8384ef0ac751@linaro.org>
+Message-Id: <20261204-topic-sm8650-el2-v3-4-8384ef0ac751@linaro.org>
 References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
 In-Reply-To: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
 To: Srinivas Kandagatla <srini@kernel.org>, 
@@ -111,44 +111,59 @@ Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  Neil Armstrong <neil.armstrong@linaro.org>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=835;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1351;
  i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=S1jOKNPM6OuRwRE4KMhJTDw8tIGEj6mviJPAhQU3KOE=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrEuHqobK2kmOTuVO7QNp3idWw0ciJvDVpiLoysQ05
- KavmxcaJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxLh6gAKCRB33NvayMhJ0VB1EA
- CuYOF05YKSzjfTGPkrwd1bYoroYA7HYihGxmRaybftlsHsM4irGkFkY97jklbB0e2Yl418VpMOB0Se
- DFiWzUFAPqwrz0PhnfkpRmMk4uQATYoRIpiDCx2mGaxhuGatg+lH8EUCrNGe+/4H1EO/jCChzT+FYU
- JUgXC6xaOnM0hJPCdRegx4xnbBUnuy5pOTZiBZgZY8Zk0hpU8u6/yl/pAb/Sdk6kk4SvXX1rnF3SuT
- rXXHa1uLKXIcISWe11JrWYRSXTy2KzAM/d3zubjszvIWfGwR1+Diy6eVqv1qtnwx6nUN+krsepL3cw
- SGOp6xKdLrjAFtEqoygLmlyDFZ58kzu4IBlt+TRYVy53OKubUG6XwH7kdfdbnnSFQTyLzDEjmNmQR/
- T+DPxj34N5r62IIeZzHtpHE45VEhCiCJ39FfbUr24dBealRA8I9uvIC8zHBWCq0vTZjhC707U+tOng
- EV8fSi+RFNDEaYL9+VPiYQIW0WryNI4wgN5GTirRks4uNETA2WmU8oGzrGKYdYBKKUp/+Tac2gFcHW
- /VsDvZm9EYWJE0vNIYv2WmVcfhR7RzFypJ8FDq/Xj9xEui1H29X3sffRAdd9ENimPx4zlRT+HaqPkR
- RXt8Dn0SOdv6zq3ZeH2scwyWndxkVmd1LQFDV0yAhMKgxNa1VjvjT//zL/Ig==
+ bh=U0xnVaTD+NxJ/4onIkygCXvd04rvm56pAq7Ug8esB6I=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrEuHrvqyplBRB/paNq4eteCMOSFetBigSDWvDCjPs
+ 7Ufo32iJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxLh6wAKCRB33NvayMhJ0cyZD/
+ 4zBbmOvyPHXKAlNfDo6Cx2PYvNMSVQm/+A/yyOrAAzcjY9PRCXxKehe+byWRFv+VScTNZ824JnvCLn
+ qODtcaEXFomBI51Rq2TvBaTrgKQjG+CfpHv65yFOCQbCnayN4R+v6J0ddZPTUYzMNedpc3JijzkdXr
+ 0Rku1ArinlYWwf+USV96iFREG6AsnVeA84tkc0iicA8fMKDmArSf1SF75tQDrGIYVhjnNWMIdyTZKN
+ gTHX1ia+PGF8z7qREZExvD7TwD1+CPBhwCC9iJfJUu03Msf5uAKdKJmmWrTfx0CDBMK7KumSJ/CTaN
+ 0kyt7tlwa/+TmArJrzCw0jQjvcYxpCIOvNPzYabkNerLv9TVsnisF0IxyQY2AgSTTGoFsxCseu0GdI
+ OgbpORFFMzFlMG2R9liyGAa7hA20zrjNQQNfJjgZu9RulnwP+1JoBe/YisZj+3Gu76awywLHM0FSZG
+ ZBASkyrisZ6o9fIHgeDLh0sVmjQyEN+ajji4Yi3vwGB13QYZty+OIDjb2c2IwnNmpVs0I5eDID8eLK
+ IF2yBSNhromA4zGf8yfZ29LHF5x1CAgveE5OLM+HLkwTCAraRen88PuUIoXnqwrdj9yapfRbRgM7qA
+ 7kPBZqMVlZfHwHcdpsd1B7voFLgjAGEzLOb6024esK/Zb2xbGm0AKA3BcKQA==
 X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
  fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-Some SoCs like SM8650 have Senary & Septenary MI2S interfaces, which can't
-be referenced by the LPASS CPU DAI ids.
-
-Add the MI2S_SENARY & MI2S_SEPTENARY DAI ids.
+Add the bindings to connect to the Qualcomm WSA interfaces.
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
- include/dt-bindings/sound/qcom,lpass.h | 3 +++
- 1 file changed, 3 insertions(+)
+ include/dt-bindings/sound/qcom,lpass.h | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/include/dt-bindings/sound/qcom,lpass.h b/include/dt-bindings/sound/qcom,lpass.h
-index a9404c3b8884..22f5e1fcc8a6 100644
+index 22f5e1fcc8a6..5d8db5195dad 100644
 --- a/include/dt-bindings/sound/qcom,lpass.h
 +++ b/include/dt-bindings/sound/qcom,lpass.h
-@@ -41,6 +41,9 @@
- #define LPASS_CDC_DMA_VA_TX7 32
- #define LPASS_CDC_DMA_VA_TX8 33
+@@ -44,6 +44,27 @@
+ #define MI2S_SENARY	34
+ #define MI2S_SEPTENARY	35
  
-+#define MI2S_SENARY	34
-+#define MI2S_SEPTENARY	35
++#define LPASS_CDC_DMA_WSA_RX0 36
++#define LPASS_CDC_DMA_WSA_RX1 37
++#define LPASS_CDC_DMA_WSA_RX2 38
++#define LPASS_CDC_DMA_WSA_RX3 39
++#define LPASS_CDC_DMA_WSA_RX4 40
++#define LPASS_CDC_DMA_WSA_RX5 41
++#define LPASS_CDC_DMA_WSA_RX6 42
++#define LPASS_CDC_DMA_WSA_RX7 43
++#define LPASS_CDC_DMA_WSA_RX8 44
++#define LPASS_CDC_DMA_WSA_RX9 45
++
++#define LPASS_CDC_DMA_WSA_TX0 46
++#define LPASS_CDC_DMA_WSA_TX1 47
++#define LPASS_CDC_DMA_WSA_TX2 48
++#define LPASS_CDC_DMA_WSA_TX3 49
++#define LPASS_CDC_DMA_WSA_TX4 50
++#define LPASS_CDC_DMA_WSA_TX5 51
++#define LPASS_CDC_DMA_WSA_TX6 52
++#define LPASS_CDC_DMA_WSA_TX7 53
++#define LPASS_CDC_DMA_WSA_TX8 54
 +
  #define LPASS_MCLK0	0
  
