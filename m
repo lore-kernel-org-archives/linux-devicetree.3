@@ -1,107 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388525;
-	b=QyIu7h0coGf8pONl6hFqmU7OFekIEpqDDH/p5DMaQ6u4IUqDol6afv4e9RQg1iR++GPr
-	 c+yFejjDb6Ykr4sU4Vq29RluNZGyZIv/2anCXPijKEkuaXcBu9ixYwXIvbtiCPIYLVcCk
-	 suEqYmvg3NDfHnXTR/ZXo1i4bEmOA2Rxg0SUHcNV2yriiGfW3fMDVw/ZcI1uxRCQGkvyv
-	 mKG1zR2JLJgkAf8IqdEHEwPjTr5J+tT7erb8jKYVdGaJAEcP6BHUihJKyPvZicJwam2tt
-	 0xqxfFrpapLLGiHi9IvdIOgF4AcrGD7HsxL9qn8jZCBKVJtRlib2oTUQBNJe4Xl3QiA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388525;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Jsbh7EKOo4RTlC/gN/9vBserzRn0aCLLunPeEHlL7Wo=;
-	b=btnRIAMOgk9Iha8Q86udWNZWV5Kxg3GF09uGs9P17QZwHENQYgSO5lvGxcGdY6DEM4Zz
-	 xnQTMdlxet8Idjt9yxmB0vdTXcaJeAhXBOby0gMe54en56BTRczm/HglPsKnKvoZJ8lHq
-	 t1X8XZ4U+ZE/0Q/EGomE7saMeQaR0qaZE4qPaRAOS5lZQgNlR2SeBBNKy8PC23ow0t9t4
-	 m83Qn3dTl6cc3aBepTy0l0mBIwBP+eXi44Y+8HpKmJPl86lXeAB2TPMjqRfSQ7cqrw/01
-	 twlS6qhVpz42yd0BdjRLl4UtKytO2p0mIBHdM6qZPLMMvAo85DaijmX201eZUTz/2Cw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jclark.com;
-	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OkykxKPX;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796389060;
+	b=jxhmszsp3NGFUSYNPVkyOOk2nuHocnHuvEcQwopBHuvHNrW38T0572xQwZhHbKupwnl+
+	 S8JA6mqF31H21o+CF4uUodRwczIbwNQ3mvm/TJs11Qegz41RNEDswNzyNs9CdNGpxgAcJ
+	 R9CpJschSiyh7bjTMTMJLhRvk2rBvFKrfL/umbVXjC89nFJT3a+R43DGcZl+V8R7ppR56
+	 EH7z42AzO0uTFa3lJKf1hpi8moy1Km8aJAeo9MC6PXgiYcR7Mcz5DIsmnQlTm9aDEz7J0
+	 tcxVm2ZTSOV2BlSU5bwMidlzh2Voi2Ad45g/ujvenO9+tA6BoyvNHohdef2bvzflhWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389060;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/RgFbJqtCMzGcOSACcbHUw43npNHPV+DY5M+HEndPZA=;
+	b=CaJL1QNgg34m8J49KB19iiWAFTfTEfxToe+t0ZVn8BaemQmN6mjKrlSL6OSI/UVrmPjw
+	 IWqLJfl+n9xj6bIOWHnT/uO6hk7/iI9c2TcUv2lvRcbsvoGnlkKKIFm0OimiUhvs6Li0t
+	 J9JxMos0NWkIICwv3c3wMIINYtEcyfacbd/CYRP1reOAAS8r99PBUT8Hk9z3kRKwaYQsu
+	 319vv6ZpNzW7BwTS8DaE3kodpr+EtMTNCc4kg5381/o35RDNUkpMtaIOBfdAr/M/q9Z8o
+	 TdpwfHe5PmPT77KhW3PGEkoGEw2CLfD/LW6cYHsU+UgCAgRjyiQCakXKNhzP3Z+I8eg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdsnaMZd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B449A606A32F;
+	Fri,  4 Dec 2026 12:57:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdsnaMZd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796389060;
+	b=b0u4GSpZyeYFLBoe62fYnHlv99DinqlbdI/uegD73DRytKZBv6DgKPp4JAUd/8RUOpdX
+	 J3utZs4LWSo0iJnm3v76EzOX10ZfHERcSHcnKjQcBMy4xzQJvC6Uk0kOaULe7o4m3N8U2
+	 yXvPSTKxd4EL11E6KkdoIxDexwaGsFvqhi5tOeWEeDhUrsg0f6Y1IzXu/zlHTFcXKnZx6
+	 xuiUI1p3pbTnpa7MMYJS3RJmBqBDy5ARl0XYMzZyj+A2IHrhrbjDMlnVvBSxvYGgIjIP1
+	 EfTl6gjygoGkbPkdJIn5g7yzY6R0QKLJMG/GqgOEVWicsGtGy/taJvba08RTgOSGiAg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796389060;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/RgFbJqtCMzGcOSACcbHUw43npNHPV+DY5M+HEndPZA=;
+	b=D1PoGmlJ15vMTdAlZ2dEh4hdmIBSXxDT6tfCtZUZr1eIDJ8isXCnyQGdAN2ASPKEgBrj
+	 2q8ntkS1XhPa+GUD/olEwVWWuiNpqBbXnK1ld9/ATflPXK0hxBMZTSmYk5aCb7OJ5rMkJ
+	 kFwnHFUbNSmxIvORwp3Y5aOrOU374TQkCdiRnqGw8JXdpGQS91Chb7upmvXeEQ93fvD+q
+	 1uhSXwTOkL51YhsV0WRZJqmaLUDmm/A+A3+ynNjut3T+BRIdtsWmksj7CsdlGVLJc8Tx8
+	 fvnzGN5HjkEiewSYZR45ETNj4v+R22Xt87t+IWDzQ+AoxK+TY4ummSZVP+V+KHu3WlQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 380DE606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 12:48:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 380DE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OkykxKPX
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so471184a12.0
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 04:48:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796388524; x=1796993324; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Jsbh7EKOo4RTlC/gN/9vBserzRn0aCLLunPeEHlL7Wo=;
-        b=OkykxKPX/ngcAF+KW1++SM8jb0x3WWvAMxy9F//hLEk6qqT85+VRqi/tNeD3HTKfDr
-         8c15ivd3mPxUyP6SM3I4tyOOnqLIA8FKDtxZNHbiehOQcFeGr01pX6xC9f9xorsTs8qE
-         Ll2iLmRQ/F4N4pMQZ0o/XO8tRPYC/1EyB5nBFIhh9IBRu3PcBIz0RT8JG8nnN9kv2kRp
-         17NEtLk+WIlFJ6JTc32DXO4tanCoLLNyALxbNHfgmog8r9T4YhN9KQ2iX3c1nwmXRvma
-         Uo7lIUfdq+GJ7itncHbtHXtOXC2xFU5zFsG81V2asy2QsvGH+QsviBaQvFA0ScPYSjP0
-         Mj7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796388524; x=1796993324;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Jsbh7EKOo4RTlC/gN/9vBserzRn0aCLLunPeEHlL7Wo=;
-        b=0zDyWElPWrhlaRRIH/Cc4Ey0wpSVeZ0zZEuEvz+T4HlRzX0bvmCdLP0iVaE2/wc51E
-         RBIozzz6LEX/J6VwFwZON4rR96r2hPxMov3VfLKXddcnmb+UvxTtKbfBR3c8Qf5DE6K8
-         UNX5e0mKLPwSclnUwnM1il2/Xg9UvHukAPi9wtbYbSP79xzYsQCms04G1s9vs0eu556c
-         jMW3xFRDuOXvUyRzQgeBA6ku4JkV22MADSWxDbnGtqZqvlWPE1UItVNVaXBWntBrNw0j
-         WZZ6NtfoAcGxkjXq9MfpDS9oEPUj/AjmDjPsymcoCTudRJ45dVQ6O6RbQOfl0WwqLYXP
-         XXDg==
-X-Forwarded-Encrypted: i=1; AL+hErEJ4imgNlbOn71dziQHDp9OGgHV/1nHCs+1hY1r9MfHl/mpjqO4st2R5GO101nH7CncLXFW/jKMaFYl@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Z3nuUV021TnJph7DhI52KBFn4Yw3014wgXeImNJXvxf+7iOnu
-	o6asabaTCIRCi1KkLJjn9gxCh7j0wtsOjScCh6RXrzpMYFk6ghJZTIfSxnvA40CNgA==
-X-Gm-Gg: AZFdTZf7gZUjrUkg42vhe6irIpGLZIjWkpGJSv3mM3LeTHy/TAuamDvJPHVIrdweQXu
-	cx5H4ROkv4NDojLZq+vRxkPlzCsGI9rSXEP9uPqqDjeCitdK0Qfdlw2rl4WQFUFDUt5Rc4f3z0y
-	HtRHi3qiwqPMmF7yP/HVmtD9KAzyYXpt2d5ltLhaIf1pJ0JBlqlPyq2Xc5EyHastr9hvm/OM3OH
-	2gONkR/c0ZnmFdYfbf9QkxZ/Chxl0iT7CKL0lUkhSY4Ma19rKCV+2eaiCh6Q0D18fOAbw0ybjMI
-	AXG1tWLiOrBzYFubPxLKxoXUj+L/gs11dhqrhOxXJJKS98SO+BIxnQTB6aW/0OKqfEc2lpfnT4s
-	VkZz6gxEAwPOrmNYFi5dui38HvNfUjsw3BWxvKFBlcq52XWrUyTTZDkf8oGNDShl5HreUtfbFui
-	QKAs/zsMYcBuyaCZRWP5pZPqt2SvsbwlCbGYIiiKtXi2cNzJEm+HWWdjaIiXpwsZctDQZMLPvTb
-	ttOnG3kSF3UJBwr9OASvHbfzLHeaZkefhQU/fQayMk1DEqlKWFgp0bYRPLxgFfGpLHchgCtTFVv
-	an7VcGWlx7qRE2Zd1M/wK51XX+8LlOIlXgP0jho54agRQLe4CdBlwDZiodWJ3GGa7CjgYnIvclT
-	4WXHPjikZo903NrrbGXo=
-X-Received: by 2002:a05:6a21:178a:b0:3e2:7643:3098 with SMTP id adf61e73a8af0-41562b1536cmr2071526637.67.1796388524334;
-        Fri, 04 Dec 2026 04:48:44 -0800 (PST)
-Received: from cantal.lan ([58.136.231.126])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1234649eesm1345405a12.4.2026.12.04.04.48.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 04:48:43 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: maxime.chevallier@bootlin.com
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	richardcochran@gmail.com,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net-next 2/2] net: stmmac: dwmac-socfpga: route the auxiliary snapshot trigger from the FPGA
-Date: Fri,  4 Dec 2026 19:48:37 +0700
-Message-ID: <20261204124837.4080821-1-jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <e2b7cae4-92e9-466b-984e-b7331e420e13@bootlin.com>
-References: <cover.1796106489.git.jjc@jclark.com> <c0bc9280fa492b03753d6eea686fe387e4373df5.1796106489.git.jjc@jclark.com> <e2b7cae4-92e9-466b-984e-b7331e420e13@bootlin.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 921CD1F000CE;
+	Fri,  4 Dec 2026 12:57:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796389060;
+	bh=/RgFbJqtCMzGcOSACcbHUw43npNHPV+DY5M+HEndPZA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=kdsnaMZdrhwZe+0SH0Nfm2eMgLQefgiNT05dC3C/Un6UXxAOKjQmyTvAmiPuQYGdp
+	 oVnKYz3YbbBXiiV3wVanj5Bt91cwwq7GN9sa46C8BbnckZasVQawBh8s+8zKVGXh8X
+	 QYJILp9ViyolYu4yejfQrp3w6WxoRB7PeNuEbT3+su1JZ1raw8OwOOFr8mu/36g4KV
+	 qyP0xYG3+275WL0TpdEH4aCtllRCy5DiPgf1fP6/bTzAcRcpBXYDkmWw4yPLvpFFHd
+	 Kl0+XnrRAb7zXlZ4xHRmyAY2Y2cNrNW+tF6W3jC10St9tT35mn3HIhlKdl1STwint9
+	 Ay7u60ik8cDeA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 21D5C4DAD7;
+	Fri,  4 Dec 2026 12:57:31 +0000 (UTC)
+From: Ghennadi Procopciuc via B4 Relay <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>
+Date: Fri, 04 Dec 2026 14:56:48 +0200
+Subject: [PATCH 3/6] MAINTAINERS: Add entry for NXP S32N79 MRU MSI
+ controller driver
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,20 +83,66 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-b4-s32n79-mru-msi-v1-3-e66f9b0dfa79@oss.nxp.com>
+References: <20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com>
+In-Reply-To: <20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com>
+To: Thomas Gleixner <tglx@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>, 
+ Frank Li <Frank.Li@nxp.com>, Conor Dooley <conor+dt@kernel.org>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>, imx@lists.linux.dev, 
+ devicetree@vger.kernel.org, NXP S32 Linux Team <s32@nxp.com>, 
+ linux-kernel@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
+ Radu Rendec <radu@rendec.net>, linux-arm-kernel@lists.infradead.org, 
+ echanude@redhat.com, clizzi@redhat.com, aruizrui@redhat.com, 
+ ghennadi.procopciuc@oss.nxp.com, eballetb@redhat.com
+X-Mailer: b4 0.15.1
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796389049; l=988;
+ i=ghennadi.procopciuc@oss.nxp.com; s=20261113; h=from:subject:message-id;
+ bh=ysf/E5Rewp3q+zPJ5qlmvr+yMHQG5WnF2t70LhIMH4k=;
+ b=Cs3TCIBzs8eO+EwrDl+m5cixyFTDAT34jUwjTY+oJ3tDF2RWxJ9kPsPpn8Vmd6f9S03Wdzd+z
+ CuljHLVygGtA33g1olCZLYvdk4BlvnC3VqKro6KtkHZS70SkOib8AIA
+X-Developer-Key: i=ghennadi.procopciuc@oss.nxp.com; a=ed25519;
+ pk=hNLk4ZpONFOVJg3NdDWRU2LtaL+HBg4W2I1KU0+XBmo=
+X-Endpoint-Received: by B4 Relay for
+ ghennadi.procopciuc@oss.nxp.com/20261113 with auth_id=1509
+X-Original-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Reply-To: ghennadi.procopciuc@oss.nxp.com
+Content-Transfer-Encoding: 7bit
 
-Hi Maxime,
+From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 
-On 12/4/26 13:35, Maxime Chevallier wrote:
-> Do you know if this is "gen 10" specific, or just for the AgileX5 series?
->
-> Because if it's only agilex5, then you shoud create a .set_phy_mode()
-> specific to agileX5 that could call the gen_10 one, then do this pps
-> trigger config.
+Add a MAINTAINERS entry for the NXP S32N79 MRU MSI controller driver and
+its devicetree binding.
 
-I checked the HPS TRMs for Arria 10, Stratix 10 and Agilex 7, and your
-suspicion is correct: this is Agilex 5 only.
+Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+---
+ MAINTAINERS | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-I will do a v2 with a .set_phy_mode() specific to Agilex 5.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 05b2d9e36b6d..460891cd8e4e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -20397,6 +20397,15 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
+ F:	drivers/extcon/extcon-ptn5150.c
+ 
++NXP S32N79 MRU MSI CONTROLLER DRIVER
++M:	Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
++R:	NXP S32 Linux Team <s32@nxp.com>
++L:	imx@lists.linux.dev
++L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
++S:	Maintained
++F:	Documentation/devicetree/bindings/interrupt-controller/nxp,s32n79-mru-msi.yaml
++F:	drivers/irqchip/irq-mru-msi.c
++
+ NXP SGTL5000 DRIVER
+ M:	Fabio Estevam <festevam@gmail.com>
+ L:	linux-sound@vger.kernel.org
 
-James
+-- 
+2.43.0
+
+
