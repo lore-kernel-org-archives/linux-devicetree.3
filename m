@@ -1,56 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399312;
-	b=0hm3BMB/XVEBKSRi4KxmRKK8WY7QwQBLeaDELkmg+MeLEuuL04hdqkJKDzHNAfe0nfIz
-	 gnKxlrAsHSd54KIialTlHM0q3xoMeX+H6iM0aFPpykQnL4Zev0t75RhlWrdKf2txBgvx3
-	 d5cnsWO4rSG6J3NMwOXb6zy4PdFeJIptKI6RA3qWugP0bkvTGaIe9xPnzYmUp/1swAW1z
-	 KMoGX3RSSp3tbPORSC0TxsuCydNFG1jy2DdJGZ//bMI0qZ7YsArp13/qUdXgqeEHFUoZW
-	 m+sVmjWWmehQM/0PXnM/IaIWgRjjpHKnUXNwPtZ1kcRYZhWcoRbxulYs1WpYfo9/hxg==
+	t=1796399340;
+	b=UOK/cTb9gGD+VScbz3TK/wZ6yKs0Juk8yig1dwcfw8SwPGmjHqfES0PxkG0vSl0Lbkw7
+	 tjWS8HA6AuBT0FKd+aPcUJUe1PoXtTMhloV8p186nozP7PBF62g0BCHo8t/jFVb1KIFMn
+	 s0qQnFyyOIOYUETr6J6K4KPGa4hb8kWKfiBx9Dwla2hVl5Du3ZNYEHIDwmZyrUWEElRYE
+	 V/koqtFHaZss8JN3iM7Ds+BtazdjkbtmrLvlFLNuFlhQm8hS8UYh1lHwTNmMSjJ3iHvCL
+	 hmWaknaxCkMWXHr/RaoqhoX2zuHjaS6RdrgyFEYJPoDtPnbfH1c0vEs4rco/lT40goQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399312;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ZU7ybsCQI5y8GJUYgbELOMkXTr14BTV1intff2Y+PBE=;
-	b=MZOC4vUioS3025WESCU4PK5g3huxxoo2NnoveRGcMwhwpJJwBBma2HKxosvVdGWdszhF
-	 oPOO1BFgCO487SOlQ2JXaiK3HWmDRprnqHAvCmRno5gm2q7Z1B1cY+NstTed1rh693RLB
-	 1dcbvJASBVVH1A68INJ50ymdB+vax+lNK7rSBW7/8B4WUAjlp3k/gTVUkPtR6CQfiEyy/
-	 B/1QzDAizvsjQSvouMRJhY4JsuGCvNmIVErQ7KlsZYWUKtR1nJdIuubuzhdr31ae9MoTs
-	 XmdgKUZ6OWWKHHRxV5wr9kKtkuJDvk/GE9Kvr4y1lL8z2fRhgCUp8tVlKF+V2qgAxMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399340;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SoJZeZyBXBX+hlNACxFkjWZZSsEMnodZIYo/VvPeZD0=;
+	b=E/dIibvWQNeq7Mck34XabmwOdsa302tGSc3l1gOVNneuidr8bIKqiblPcElnp5GiUUBK
+	 Rwh/5OTdWtCon/1Rz41SiPUCebvQdvCJ38zndE/POdDcX2NwRUDDb/fc40oKYEZzjVkF3
+	 WL3xG650TYHKVOjQxN6PUA2EwwetL0GQTjHH3fzXGUxx3ESmfiV8PTOUj8RZ8ku4stknR
+	 JuTqJDTqfWYwoMJq1JElkDiuBKifoyI23E0fDiHl6YeveYna2Em+1Tj1mdk0hN9y5hSi3
+	 flxbhwdOhDsIRsXSBKuQBtGYG//FMcHmOiBsITyylRG8nKPH/K2GlWvlqYElyZrUOEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GfjT3Okf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1DTAp5j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F06606A32D
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 15:48:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEECC606A322;
+	Fri,  4 Dec 2026 15:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GfjT3Okf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC04F1F0092C;
-	Fri,  4 Dec 2026 15:48:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1DTAp5j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89EF31F0092C;
+	Fri,  4 Dec 2026 15:48:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796399311;
-	bh=ZU7ybsCQI5y8GJUYgbELOMkXTr14BTV1intff2Y+PBE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GfjT3OkfDkDTx01InMkctvy8gvbZrinLaETVwIE0c4doIrOgJwGRjMQMmbh7eAd+J
-	 Vju9Ms8u0ZlpJQnT+b9PMx6zgLcBliWyK/Iogjnozp20q6xGrFz5/F62sKoYDjDXCR
-	 S5Rth2lCVuz+suSWncP2fCVOAHImeuh+iq7s5hqeUAEOF62aMlNZLwLu44Qm7sRtM1
-	 e7qNNQy1X1gtXNRkHRdphOHP8TfgcZ2d7MSMeL2cv/2bDBAE4yIx3hgRtq/sZZLcZi
-	 mKK52bx2ab4Wjcb2dKboRcm6A0Uu8Bk2009/c14SXHD5ieNXAaEAQm1fJRP3JpdIt+
-	 kjserQJunLGiQ==
-Message-ID: <sashiko-outbox-250131@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 15/20] ARM: dts: ste: Use valid I2C bus node names
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Linus Walleij" <linusw@kernel.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-ux500-dts-after-powerdomains-v2-15-989e676de581@kernel.org>
-References: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
- <20261204-ux500-dts-after-powerdomains-v2-15-989e676de581@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:48:31 +0000
+	s=k20260515; t=1796399340;
+	bh=SoJZeZyBXBX+hlNACxFkjWZZSsEMnodZIYo/VvPeZD0=;
+	h=From:To:Cc:Subject:Date;
+	b=g1DTAp5jVCf5SD1coDodPZargWRp7lBsHM3XmfhQYStxezqAVdjnrt74MytAVedfA
+	 rQ/GvSB4bUMAxAe65TycKjXxUp+JYV9oW/ME8pOhAaJJmocjSJ6oeChobqnGeoMuRK
+	 801EEDgLJhz/ay6qNhLW4iDUHZBaWDSZKicuzPpSuwJAzZx/jm9V4otztIFSaqkQwd
+	 rttSlhsPSAIfywaeO8CVjOcU4TZRp5T+22fbYLm9CVT0fS/mmxhboKBt6bMBkUWnGC
+	 JA+EvnkfMtWpCt89iFcZyGDln5c3QfW07yzMPhXCJWOz3zQnzrXtLwNehIKSPH5fe5
+	 eUuUz9l2vw4PA==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	richard.genoud@bootlin.com
+Subject: [PATCH net-next v5 0/2] net: stmmac: add SL2610 ethernet support
+Date: Fri,  4 Dec 2026 23:28:34 +0800
+Message-ID: <20261204152836.31432-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,44 +71,52 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ARM: dts: ste: Fixes trailer cites wrong commit for
-  Nomadik/Ux500 DT renames
---
+This series add Synaptics SL2610 ethernet support.
 
-commit 5c9a19cc383942b369f566d3aca6350ad2819e06
-Author: Linus Walleij <linusw@kernel.org>
+A consolidated MAINTAINERS update will follow once the subsystem series
+have merged, avoiding overlapping changes to the Synaptics entry.
 
-> ARM: dts: ste: Use valid I2C bus node names
->
-> Give the Ux500 GPIO I2C buses a single suffix after i2c- and name the
-> S8815 GPIO I2C bus i2c-bitbang. Use the MMIO addresses for the Nomadik
-> I2C controller nodes and update both board overrides to match. Use bus
-> for the Nomadik AMBA simple bus. Found with CHECK_DTBS=3D1.
->
-> Fixes: 451f2334f09c ("ARM: nomadik: device tree for NHK15 board")
-> Signed-off-by: Linus Walleij <linusw@kernel.org>
+since v4:
+  - fix sashiko issues
+  - address Rob's review comments
 
-[Severity: Low]
-Is the Fixes: tag accurate for this change?
+since v3:
+  - use test_and_set_bit() etc. instead of link list + mutex for mdio owner
 
-Commit 451f2334f09c ("ARM: nomadik: device tree for NHK15 board") only added
-ste-nomadik-nhk15.dts, where i2c0 and amba had to match the pre-existing
-nodes in ste-nomadik-stn8815.dtsi.
+since v2:
+  - remove sl2610 clk IDs, reset IDs dependency from dt-binding's example
+  - add mdio owner validation per Andrew suggestion
 
-Those nodes originated in 09e02f4d1d3b ("ARM: nomadik: add I2C devices to t=
-he
-device tree") and f8635abd3877 ("ARM: nomadik: initial devicetree support"),
-and the seven ste-ux500-samsung-*.dts files were added in separate commits
-years later.
+since v1:
+  - switch to one MDIO bus solution instead of MDIO demultiplexer
+  - remove patches to add eth nodes to dtsi and enable eth for rdk. They
+    will be sent separately
+  - add constraints for interrupts, clocks, resets and so on
+  - update dt-bindings example
+  - use .set_phy_intf_sel()
+  - use PHY_INTF_SEL_RGMII and PHY_INTF_SEL_RMII
 
-Citing only that commit points stable backport tooling and history lookups =
-to
-an unrelated board addition.  Consider dropping the Fixes: tag or splitting
-the patch to cite the actual introducing commits.
+A consolidated MAINTAINERS update will follow once the subsystem series
+have merged, avoiding overlapping changes to the Synaptics entry.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-ux500-dts-=
-after-powerdomains-v2-0-989e676de581@kernel.org?part=3D15
+
+
+Jisheng Zhang (2):
+  dt-bindings: net: Add Synaptics SL2610 DWMAC
+  net: stmmac: Add glue layer for Synaptics SL2610 SoC
+
+ .../devicetree/bindings/net/snps,dwmac.yaml   |   1 +
+ .../bindings/net/syna,sl2610-dwmac.yaml       | 122 +++++++++++++
+ drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 ++
+ drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 165 ++++++++++++++++++
+ 5 files changed, 300 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+ create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+
+-- 
+2.55.0
+
