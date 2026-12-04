@@ -1,64 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382204;
-	b=HYVR1Ltim6md+uojy9D9w5p0xcUsjzGEoeDB8yiR2q3MuI5hFqGDZ/Awpn+GhPhbGjLG
-	 lCeIad6DWVvuKjoGNYEc05aJ0zEe5Q+eRlXf3OjfuOBpoNT/WirIKZsrtMTcfitdBIywV
-	 25FB/cWvUm9RkfbnwTc6a7NAnwbZPLzSK3WAzoSRGIqrF5XOixljYQ8tIt72NFaynR6bB
-	 cZRlGeuoQz/uS21kszDhleSW7wEzakdSRzpUIMRvgF3bkiRX1XfSs+Iroa1VkXFo6Z+U5
-	 2l5fb83BIEFFYscbAncib9bj35gwd9dK6vCxudoQlcuqIxAF0FhW3dqWTOMcTTnmp1Q==
+	t=1796382205;
+	b=FXbnqO4LttmjH1OwOBs3CgrmGSRXFN5CsOF3qBXzoSjGB0qMsMDPSiAthubJJI7fd23N
+	 dIkWm2MrRKD3fiQJ/aU/DhG+sxR1gHkQv/mB506XbqdBVlzgMx0DbM67tfjzYl9MgQhyG
+	 plE56YD1rqk6pCCBiK/2D8s006jlku3lzStbGG9H5FicTeTdpxjSn8GsZ4V2/qpIq0q/v
+	 GWIAtRjeG7IRq5TPhqDpoXkxtEBEp7BbFDMX19sGOafjqewCTWahXaVoI/eXtHIo5rlTf
+	 tYD+UkNb0XjBDlu4Ayjgd+PP8Drric1m+OlobxcTVxt4rn89/umhYzgAAsj/jTj1jJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382204;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-MIME-Autoconverted:
-	 Content-Type;
-	bh=ifS0wpVT9p09vgModL3PqNix+COBWOdkdaO9snh8h/E=;
-	b=PkfqNXW7stfWL6r1fyTSfq23K9LM6wOTMgjCV7PvLhCu209qGZGrTR0dgkSlMump8sCk
-	 OugfgaeYuv3Zabhoq0wPxk4H4Vu+HE+cNEGlAxM4s3CGuudtij0581hSVIWUXUNr8g2Tl
-	 fl933F1Iu/YekurjZ1/LN0eB31pgrFtNf94kHSuNhG/MEn/TKwLRcE1ZE8dAgTq0bN6/b
-	 aizAj9vFQm8bbGCw17AbVp+/DSosS5txhO1n0du4YxWmD9uvEJLkV4/0uyYGpZ/tYbmjE
-	 XhYXfoAI+2WAsT20AoEJYxYjJU5gi7/oM4kLGcCmrZLolaIb9xHb0Ul0il4d2eaHmfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382205;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=LuJx/2NpMGB9uKTlw7l/fZSqS+cc6skppK65VElra9k=;
+	b=R6YNVDHQ8AQ9NFP82sS1yUDsnJXDY7OTCGTIUYXYVkSVCVwA/rWDaZnlCgeKebAKCfq+
+	 Md/AKNDGVGn9dvT2kkZ/HwN/alo1BJ+/Q5kIQmnJE3/AVmAFz3UWngMV0c8J15b4BtIgY
+	 MQ5eMcyBDymAjeswVFp0q8uuv8N8xGx7dl5NOB4w1eGnMAy1fe80UoJEVJt78rjF69j4x
+	 cBElmX3tV4aqUF1ReAZ5oZBYWi0uNWTpdvzT1Lr7lzxh1FS31uxf8qa3ffXLAG5G7e8sA
+	 YkGWs0YTQhQsaJiedRhzkYeIT74imw6jP+ISXxSoBE4S7kwIKM3zVxZC3+O2vYB2WLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jakkapong.dev;
-	spf=fail smtp.mailfrom=jakkapong.dev;
-	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=UadW74dk;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=fjNBT0Dc;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uz9oXpe9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA39606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 11:03:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FA39606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B24DB606A322;
+	Fri,  4 Dec 2026 11:03:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=UadW74dk;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=fjNBT0Dc
-DKIM-Signature: a=rsa-sha256; b=UadW74dkRqNAmF5I8Gmp6ZByp0Y/llyY3tP7o0J8jHDgPazzclGaa+paA9CPt0mA/2o0KTHjsM3VUHWfpgQB2tgmlrEfyh9geAFnesQMd0UeUk7udbj8Lz862mthH9RC7HLkxGCIEhWs+VN2m+JEuLoiLTdU3CBfjXB9zHShWMN7fpw/dWEqKteOToPMZJrWrAsI5KZe5vxxrbpC60Gd8MQ5yiTsK1qg+acJ5nrTigKXKMvSJMgRnF82c6lQA7stQPorDJO6UfnrtodVh38pKI0/HzJVleC0fNkA8Ahsc+P5kzpBgKjEydpdLHPA+aTbZ8zSt/ZOQFyBxnlJJ4W8SQ==; s=purelymail1; d=jakkapong.dev; v=1; bh=5nXDBuBFfHLc/9d03aY25Pfl9JxaUNaaPt4Zdxn/VY8=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=fjNBT0Dc5PLzyoCyUnubLhNfgfpkpYCLOsC6fSWLj4uCRCBGH30LIYoKWSix0R1WjWhYW4RVvEodbGhrRNXX3NuGo/479XzP1tBEV4iQbWx5vZy0OHsjahoZqmr9iw30jTdWXq6JKo4NA438N6tFPbuXNfU2UB7WSChFvV4bspi/fjNcbfmG5lXkHs6vd3Bc/HPeFF8d5m4r2V4vfn6ewphG9OHDr1/FA9XF21Uj6rIRM3v1+H9lKnQYefk6gQZVnrqlKfeGaQSanUBBdVyLG7gV4tc9bnxHINCCEqF0KDxXHOJ9pSlCCXZrwVrAgK+CsorpdqxolG/zENZ8xeBcsA==; s=purelymail1; d=purelymail.com; v=1; bh=5nXDBuBFfHLc/9d03aY25Pfl9JxaUNaaPt4Zdxn/VY8=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1845159:69071:null:purelymail
-X-Pm-Original-To: devicetree@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 383624876;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Fri, 04 Dec 2026 11:03:07 +0000 (UTC)
-From: Jakkapong Saksrisuwan <me@jakkapong.dev>
-To: linux-iio@vger.kernel.org
-Cc: jic23@kernel.org,
-	andy@kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	Jakkapong Saksrisuwan <me@jakkapong.dev>
-Subject: [PATCH 1/2] dt-bindings: iio: adc: microchip,mcp3201: add MCP3302 and MCP3304
-Date: Fri,  4 Dec 2026 18:02:13 +0700
-Message-ID: <20261204110214.40106-1-me@jakkapong.dev>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uz9oXpe9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55EB21F00897;
+	Fri,  4 Dec 2026 11:03:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796382205;
+	bh=LuJx/2NpMGB9uKTlw7l/fZSqS+cc6skppK65VElra9k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Uz9oXpe9m4Rpk9tFO2hZsGYDECqprXwzX0cI+9cyreQUK+FzCDc8aMjOPDkl7rBnf
+	 vzNfp2wrBWwbF6JodQE6dcSzuwtBMROaCA8NS1ImKBE7SOX1T9TkunXMD9TfrpmZXk
+	 VBa7fbEpFGrUmBtNz+sL0r+i6LwBt2hVUnDpSp0/OethqTA/LYrU431E9i2jijtYQt
+	 sN4hJ92DvNeLCRaEAdbNmYh2lpgTOam/7A0vC6p41Kj8j/vhtKWiy2eB3jjs5lVg8s
+	 CrYzqzOLh0L96Y/QUx+B2/6Q+W2yzngoIt22eu/m7P+ziLbik0hFEJ4mmdqyY/GVw+
+	 2MK367sPAbrag==
+Message-ID: <sashiko-outbox-249653@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 8/9] dt-bindings: beagle: Add BeagleConnect Freedom
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ayush Singh" <ayush@beagleboard.org>, "Jason Kridner" <jkridner@beagleboard.org>, robertcnelson@gmail.com, "Johan
+ Hovold" <johan@kernel.org>, "Alex Elder" <elder@kernel.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
+ Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>, =?utf-8?b?Qmo=?=
+ =?utf-8?b?w7ZybiBSb3kgQmFyb24=?= <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
+ Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>, "Daniel
+ Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>, "Alexandre
+ Courbot" <acourbot@nvidia.com>, =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Eric
+ Biggers" <ebiggers@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>, "Ayush
+ Singh" <ayush@beagleboard.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
+ Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Markus
+ Probst" <markus.probst@posteo.de>
+Cc: linux-crypto@vger.kernel.org, devicetree@vger.kernel.org, "Conor Dooley" <conor.dooley@microchip.com>
+In-Reply-To: <20261204-gb-uart-transport-v6-8-668b333ae71d@beagleboard.org>
+References: <20261204-gb-uart-transport-v6-0-668b333ae71d@beagleboard.org>
+ <20261204-gb-uart-transport-v6-8-668b333ae71d@beagleboard.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 11:03:24 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,49 +73,131 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
 
-The MCP3302 and MCP3304 are 13-bit output (12 data bits plus sign)
-pseudo-differential ADCs sharing the channel configuration of the
-MCP3204 and MCP3208. Add their compatibles to the family binding.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: beagle: compatible const conflicts with
+  usb-device.yaml
+- [Low] dt-bindings: beagle: DTS examples use 2-space indent failing
+  dt-check-style
+- [Low] MAINTAINERS: GREYBUS UART NODE DRIVERS inserted out of
+  alphabetical order
+--
 
-Datasheet: https://ww1.microchip.com/downloads/en/DeviceDoc/21697F.pdf
-Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
----
+commit 76ce4df61efd4b21a03c06632bb8b1061c956084
+Author: Ayush Singh <ayush@beagleboard.org>
 
-Notes:
-    The MCP3302 and MCP3304 share the binding file's existing channel
-    configuration (DS21697F Tables 6-1/6-2), so only the compatible list
-    changes.
-   =20
-    AI assistance: I used an AI assistant (Qwen) to extract text from
-    the datasheet, cross-check the channel tables against the MCP3204/08
-    datasheet (DS21298E), and draft this note and the commit message. I
-    checked the two compatible strings against the datasheet part numbers
-    and the driver's mcp320x_dt_ids[] table myself.
+dt-bindings: beagle: Add BeagleConnect Freedom
 
- .../devicetree/bindings/iio/adc/microchip,mcp3201.yaml          | 2 ++
- 1 file changed, 2 insertions(+)
+This commit adds a devicetree binding schema for the BeagleBoard.org
+BeagleConnect Freedom board and creates a MAINTAINERS entry for it.
 
-diff --git a/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.ya=
-ml b/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.yaml
-index 18108f0f3731..7bc53ab0481d 100644
---- a/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.yaml
-+++ b/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.yaml
-@@ -24,6 +24,8 @@ properties:
-       - microchip,mcp3204
-       - microchip,mcp3208
-       - microchip,mcp3301
-+      - microchip,mcp3302
-+      - microchip,mcp3304
-       - microchip,mcp3550-50
-       - microchip,mcp3550-60
-       - microchip,mcp3551
+> diff --git a/Documentation/devicetree/bindings/beagle/beagle,beagleconnec=
+t-freedom.yaml b/Documentation/devicetree/bindings/beagle/beagle,beagleconn=
+ect-freedom.yaml
+> new file mode 100644
+> index 0000000000000..81dfdace33e25
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/beagle/beagle,beagleconnect-freed=
+om.yaml
+> @@ -0,0 +1,62 @@
 
-base-commit: fba506008a5b548ad2708bc2765a039cb00a47ab
+[ ... ]
+
+> +description:
+> +  The BeagleBoard.org BeagleConnect Freedom board connected over USB, UA=
+RT, SPI or I2C.
+
+[ ... ]
+
+> +properties:
+> +  compatible:
+> +    const: beagle,beagleconnect-freedom
+
+[ ... ]
+
+> +allOf:
+> +  - if:
+> +      required:
+> +        - reg
+> +    then:
+> +      $ref: /schemas/spi/spi-peripheral-props.yaml#
+> +    else:
+> +      $ref: /schemas/serial/serial-peripheral-props.yaml#
+> +
+> +      properties:
+> +        current-speed:
+> +          default: 115200
+> +
+> +unevaluatedProperties: false
+
+[Severity: Medium]
+Can a USB-attached BeagleConnect Freedom node pass dtbs_check with this
+schema?
+
+Hardwired USB child nodes carry a port reg property, so usb-hcd.yaml and
+usb-hub.yaml validate them against usb-device.yaml, which requires a
+usbVID,PID compatible.  That conflicts with the single const compatible
+here, so no USB child node can satisfy both schemas.
+
+The allOf block also omits /schemas/usb/usb-device.yaml#, so
+unevaluatedProperties: false rejects USB properties such as #address-cells,
+#size-cells, and interface subnodes.  Either allow a usbVID,PID compatible
+and reference usb-device.yaml, or remove USB from the docs and commit text.
+
+> +
+> +examples:
+> +  - |
+> +    serial {
+> +      mcu {
+> +        compatible =3D "beagle,beagleconnect-freedom";
+> +        vbat-supply =3D <&vbat>;
+> +      };
+> +    };
+> +
+> +  - |
+> +    spi {
+> +      #address-cells =3D <1>;
+> +      #size-cells =3D <0>;
+> +
+> +      mcu@0 {
+> +        compatible =3D "beagle,beagleconnect-freedom";
+> +        reg =3D <0>;
+> +        spi-max-frequency =3D <1000000>;
+> +        vbat-supply =3D <&vbat>;
+> +      };
+> +    };
+
+[Severity: Low]
+Both DTS examples use 2-space indentation per nesting level instead of
+4 spaces, which fails scripts/dtc/dt-check-style in strict mode
+(indent-unit-strict).
+
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index a5399350a59e4..9e6ae43ee311e 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -11696,6 +11696,12 @@ L:	greybus-dev@lists.linaro.org (moderated for n=
+on-subscribers)
+>  S:	Maintained
+>  F:	drivers/greybus/gb_softsvc.rs
+> =20
+> +GREYBUS UART NODE DRIVERS
+> +M:	Ayush Singh <ayush@beagleboard.org>
+> +L:	greybus-dev@lists.linaro.org (moderated for non-subscribers)
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/beagle/beagle,beagleconnect-freedom=
+.yaml
+> +
+>  GREYBUS SUBSYSTEM
+>  M:	Johan Hovold <johan@kernel.org>
+>  M:	Alex Elder <elder@kernel.org>
+
+[Severity: Low]
+This new entry is out of alphabetical order: it is placed before
+GREYBUS SUBSYSTEM instead of between GREYBUS SUBSYSTEM and
+GREYBUS UART PROTOCOLS DRIVERS.
+
 --=20
-2.47.3
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-gb-uart-tr=
+ansport-v6-0-668b333ae71d@beagleboard.org?part=3D8
