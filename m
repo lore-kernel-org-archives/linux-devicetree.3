@@ -1,56 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796371505;
-	b=Ad23bKl9cSLrU5H+76U2Ptfdv3WOaq3KcXdJQyiPX1GvllkMQFWTqYxqM/HkMU0lYjiO
-	 q+oUpBFKG2jvRWJ4jsA3dA5CRNrJJ6zExtsiY4AxCvYqFgMnORujnkBnS1WRZvY0lzV4N
-	 ckbdB3ATDAw3fol4IftIen3E70PRT5Fte/c2NpQAK/UY4M3h/O+z2xCpcknW1i+OOPMOt
-	 U59WX6Toun4K18locS2HmV+yRvYsPon22y9Jxs/+NLGWw2DoujRGhBhXVypIWPVkqS/ru
-	 q7gQZS4vV5GlsncTKONEely4WfXtTzt+zahzSwqoKDDZosx/py6jWAV/Nk/MCWQ14rg==
+	t=1796371502;
+	b=PPow1o7SCzKQr4FY3HB/KuwCydBQKEVR3ORqMspPGpY6gIgjSmV1E4WAPoK8Ruulx/jt
+	 G/BT6E94uyDQLi8XsQzTAE6a182WbkuMU2TAXkZ3HmgWxpSKguqqwhQJAKReI4Dnh+S6X
+	 bcIGNXckuiZFQ9QzwrjTnZFf02nTkL+296YmAa+LTj7r9yPyWzH6xEGtrVZ7LL81H2e3Y
+	 98FyLcBQ6vD/8v7ox+jZQGqoi6xtlXLX+3N6DhOLsdLUixpOtxRplFT3r+VRGuyBIWqDr
+	 KGcexV7MwMNcikBmlbx6KY3CvLO+3didxIl1U8a0kjJmw+04Dq7SLqg6G7fJmmjga6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796371505;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=T2W6DF4lzeon0/dA3D8y+3G+DDkIfgRkDTcuxs+C/4M=;
-	b=eqFfA2KjBHWPnTPq3Tu3JWQbf2t+kiERrOCPpOIWQUCY3hvzT7LsjYAKHZRBAw7MwzFn
-	 29g9wgl+/wwPODAr1eMqwU/356vhKFiVDWWGOL6Z6d0b+dGHFATMF2i7BLjvyX+tYjRo8
-	 XaoxjE1hFPLRGFHtDJgpgx7j776255ALBV9oKvT/8rxJmil2DgN9JRc+QcuvjL90FxxoU
-	 R9HshSQtcYhQ8c2+p0AVWE7n4DscgLUPTkqpmjgjuNmNFzwvr0Pf/hM5uWyX5YmBDTIH/
-	 tRBZK3tIK04YZGM5MhtvzV1eYzH2cPQp8SfR1G98HT1bOv06Pb6bhdI/GqpC/IEQpQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796371502;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xVSxmY7mEkvo+qtreok+B9kWnJbdJNInClipFyQaIVg=;
+	b=zho4MC4y8jyRd1rWpq0deEAKZNDxTpghSCocC286EaquNiqHZJg/qBnJ6+6mgygPXjJI
+	 FsaAHYy386455RF116Rw1cLUikZ6cJrS3duox+dDduRTLBsfJm8hFw/XhTk6yQqfSNoV/
+	 Vz2bnn0DYfz9FWyG5adTgE5YljPTN+AiuDwf1LvE0XsxDOUlbmSG8maRv7ryI1veFRfa8
+	 Sp64GIHqUtq/z/+YaGNsZzuTXZRiIjYSjQ74r+imIb6lVAAkrI9bF0an81YR+IBDsuW+C
+	 DN7JBgOhQzxb+q7pTSXk+IXtF7pTsI16zvynwt0TzRrCWRe9Hhe/AUaFbe5N9kKURWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6lOpRQN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=sJTdoVQT;
+	arc=none smtp.remote-ip=162.62.57.252
+Received: from out162-62-57-252.mail.qq.com (out162-62-57-252.mail.qq.com [162.62.57.252])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 800E9606A335
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 08:05:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E961F606A322;
+	Fri,  4 Dec 2026 08:05:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E961F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6lOpRQN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B46171F000C2;
-	Fri,  4 Dec 2026 08:05:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796371505;
-	bh=T2W6DF4lzeon0/dA3D8y+3G+DDkIfgRkDTcuxs+C/4M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A6lOpRQNHZu5OgMYbFtsh9U/feA1ArasLAHKonWkSGGGbuWNYJtG3odjmgUzop0d4
-	 ZXEoOiU2aFsx/Iveo5UP+OZSMCM3RaF9uqjkFpr8BjFTXWBq9XocTj2adqghpGOoDO
-	 8oSaEcuxJ4fUtI0MXcCrN/bwqjoL9zaIVq8BHCe28SqaVOpDwgMAihHp5L4MMPEPUh
-	 xqTlIsDLprBhOvPCf/wQ6XIQBp4euvx4HGPPjWijQweAhKtPJECl0QQkaQ2iwLheo2
-	 UJuQgZd5SatzfHLXC6zmZY8UIwXY5gt0YGd5y+Xh5zbcp894/t8WPcDG5UkoFH9PJS
-	 USWRRMOetdIvQ==
-Message-ID: <sashiko-outbox-249363@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 5/5] drm/cix: add the Sky1 DisplayPort platform glue
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Luo Liu" <Luo.Liu@cixtech.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204074239.133559-6-Luo.Liu@cixtech.com>
-References: <20261204074239.133559-1-Luo.Liu@cixtech.com>
- <20261204074239.133559-6-Luo.Liu@cixtech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 08:05:04 +0000
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=sJTdoVQT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796371490; bh=xVSxmY7mEkvo+qtreok+B9kWnJbdJNInClipFyQaIVg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=sJTdoVQTVu6GAv3aIwwSvE8Y/G3YXphT22080BVQAvRJKzQLuzSQ3V5Ut4ruU+IOf
+	 vNzIIvTV51nPCe8XSmlXV5vLmulDztUCHavveRGNn+IDqXiSCdk6by8FWSpbMxfaNP
+	 FH6Mqfi1pXfXE26w362AywbVu0wsRH0niPixRUYw=
+Received: from 1.0.0.127.in-addr.arpa ([113.70.96.231])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 13033E25; Fri, 04 Dec 2026 16:04:48 +0800
+X-QQ-mid: xmsmtpt1796371488tjo5paplo
+Message-ID: <tencent_C4D439A5C4E7FDE71500018B1ABE2089F706@qq.com>
+X-QQ-XMAILINFO: M8aA1WARaoj141FiOUq5/dsnL5PGzBgnavIjQQqc5EJKK2BYzsD3NK2csnKOpT
+	 3sgSmfYCKLsKUqP2WOdX6EP77X6HwJFBIRrTRJmzzYYsFGid27zU9jBcc1GdxCkYzZSEPopu2Q0P
+	 bD2f7CAtTageQerfWm5gskEXGFFSOxzR+R+NaTVyk9J1OO6lU84dq9OHpfe+3F00uezVFKxdLGul
+	 Exp8xqHhVnetaid37jW8YlS1R/zBiv41Bob/KtUZkGu5gx2Kdeh1TvivAkuuXfz5eohkMGhu+9WX
+	 6/SNb0na8EWH06zaFYIbNUU/6h5tI5No7FCbzogqWpcxGeD5RiULGNI+3cY4OuVehRrYqnI2+FJl
+	 YO541IDZ1fWt4oJuUuzCh5iNx2DIYgiq3VO/KmtGbAtMeyzOPpxV/biwaQfqxbNolBCnzq6ApWb3
+	 tSkfsv6yZDRgS66QtRd+crthAA853adjAF/07yuxKTEvx0Wz/EWgaflxxw3J+JrhDWmKLOXUuMzY
+	 7YpU34g/2jjyLZSSnceHBgi0LcpCSDKqJsIc2rOOexUS53JQvmmyKg5i3q6jWYkKnAVmPyFmRh+D
+	 rYG1xNVL0a3ypPzP3O7L+Sxws/5k+BoYq7lLN7jL8Dd6qG1rJmEVp+VLyV9rw7wUEHcPlhkWP0mC
+	 mcAoqwMEI8zNkvJhMJj6KiW0Ba5ht6Kv1xfaS3o/A7xwSBkjwlV3lCOt8gsmsjhRBooj7ulOhh+g
+	 3TMpiygFrCnudGCCA4Trv6BmetsxCl/zSQ3Zty0WOr2CF8hkgRX+Tw8foUN/VNAL142tqRS7xdqg
+	 s4ji7JTvIX1Atss1iFzb9vOOF9SuLS+0G3acliDyPvH0IPKBdqqFSuroaksZ8KIA2+FB2pJ7uNE5
+	 6AKE/ay+4MGSo/O9X6RKs+IlerWTEvpR4SZUCu3UW84Ug/a0Vn68IFmKjCR2pP6Prlw/9BumyhW2
+	 BxEGwULLiM+AokNWUVgK49Y0p92l/lIOVED8mcDoxd1Mzy6NMS6NTje62tFGSgqYsmr7x9xscQmM
+	 +8Z1rgEeMubBTZOnGEpKmVrLFHUeqdT2UdUr3s8w==
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: sthho law <17236081@qq.com>
+To: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Richard Acayan <mailingradian@gmail.com>, Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: Re: [PATCH 0/2] Input: add STMicroelectronics FTM5 touchscreen support
+Date: Fri, 04 Dec 2026 16:03:18 +0800
+X-OQ-MSGID: <179637139834.34113.10398482825947992126@17236081.qq.com>
+In-Reply-To: <tencent_8009C27B7F9DD74B6CDDE35EB5126CAB410A@qq.com>
+References: <tencent_FF59822FDEB6E7DB1248F73F57D304626A08@qq.com> <tencent_8009C27B7F9DD74B6CDDE35EB5126CAB410A@qq.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,189 +76,33 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] drm/bridge: trilinear: dptx_deinit() races with
-  dptx_bridge_attach()
-- [Medium] drm/bridge: trilinear: unlocked device_link_del() races with
-  purge
-- [Low] drm/cix: MAINTAINERS omits drivers/gpu/drm/cix/ Kconfig and
-  Makefile
-- [Low] drm/bridge: trilinear: 32-bit overflow in
-  dptx_hw_stream_timing_set()
-- [Low] drm/cix: rely on undocumented dev_set_drvdata() in
-  trilinear_dptx_probe()
---
+Hi,
 
-commit dc89c829eff9a7f0dba586da4c0b1ecdf3d742f9
-Author: Luo Liu <Luo.Liu@cixtech.com>
+I posted this series twice by accident a few minutes apart (15:35 and
+15:47 CST) while testing my SMTP setup: both copies are accidental, and
+identical in content.  Please ignore them.  The series is withdrawn and
+nothing further will be sent under this subject.
 
-drm/cix: add the Sky1 DisplayPort platform glue
+It is withdrawn because of what the review of the first copy pointed out:
+"st,fts" is a device family name and does not belong in a binding, and the
+FTM5 support that is already in flight describes this hardware properly,
+as "st,stmfts5" inside stmfts.c.  Patch 1 would only have added a second,
+incompatible way to describe the same controller.
 
-This commit adds the Cix Sky1 DisplayPort platform glue driver, which maps
-the SoC RCSU video adapter registers, configures pixel format and
-pixel-per-clock settings, and binds the shared Trilinear DPTX bridge
-driver.
+One transport detail, in case it matters for the archive: the copies as
+delivered arrived without the mbox "From <sha> Mon Sep 17 00:00:00 2001"
+line and without the in-body From/Date/Subject block.  git am still
+applies them, but they are not what git format-patch produced.
 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 9315302ab7628..2314af4da0b7a 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -6535,6 +6535,7 @@ L:	dri-devel@lists.freedesktop.org
->  S:	Maintained
->  F:	Documentation/devicetree/bindings/display/cix,sky1-dp.yaml
->  F:	drivers/gpu/drm/bridge/trilinear/
-> +F:	drivers/gpu/drm/cix/dptx/
->  F:	include/drm/bridge/trilinear_dp.h
+The measurements behind the withdrawn series (FTM5 protocol on a Meizu
+16X, chip ID 0x3936) I have passed to the STM FTS5 thread, which is where
+they are useful.
 
-[Severity: Low]
-Should this entry also cover drivers/gpu/drm/cix/Kconfig and
-drivers/gpu/drm/cix/Makefile (for example via F: drivers/gpu/drm/cix/)?
-Those two newly added files are not matched by any MAINTAINERS entry.
+Sorry for the noise.
 
-[ ... ]
+sthho law
 
-> diff --git a/drivers/gpu/drm/cix/dptx/cix_dptx.c b/drivers/gpu/drm/cix/dp=
-tx/cix_dptx.c
-> new file mode 100644
-> index 0000000000000..a4e028181383a
-> --- /dev/null
-> +++ b/drivers/gpu/drm/cix/dptx/cix_dptx.c
-
-[ ... ]
-
-> +	dp =3D trilinear_dptx_probe(dev, soc_data, priv);
-> +	if (IS_ERR(dp))
-> +		return PTR_ERR(dp);
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should cix_dptx_probe() call platform_set_drvdata(pdev, dp) instead of
-discarding dp?
-
-cix_dptx_remove(), cix_dptx_pm_suspend(), cix_dptx_pm_resume(), and
-cix_dptx_shutdown() all retrieve the struct dptx_dev pointer from drvdata.
-This currently works only because trilinear_dptx_probe() calls
-dev_set_drvdata(dev, dp) internally, even though the trilinear driver never
-reads drvdata and include/drm/bridge/trilinear_dp.h does not document that
-side effect.
-
-Setting drvdata here and dropping dev_set_drvdata() from
-trilinear_dptx_probe() would match other shared DRM bridge libraries and
-avoid clobbering drvdata for future glue drivers.
-
-> +
-> +static void cix_dptx_remove(struct platform_device *pdev)
-> +{
-> +	trilinear_dptx_remove(platform_get_drvdata(pdev));
-> +}
-
-[Severity: Medium]
-Can dptx_deinit() race with dptx_bridge_attach() and leave dp->hpd_event_wo=
-rk
-polling dp->phy after devres releases it?
-
-In drivers/gpu/drm/bridge/trilinear/dptx_core.c, dptx_deinit() sets
-dp->hpd_stopped =3D true and drops dp->lock to call dptx_cancel_hpd_works(),
-setting dp->released =3D true only in a second dp->lock critical section:
-
-CPU0                              CPU1
-cix_dptx_remove()
-  dptx_deinit()
-    lock(&dp->lock)
-    dp->hpd_stopped =3D true
-    unlock(&dp->lock)
-    dptx_cancel_hpd_works()
-                                  dptx_bridge_attach()
-                                    lock(&dp->lock)
-                                    /* dp->released is still false */
-                                    dp->hpd_stopped =3D false
-                                    unlock(&dp->lock)
-                                    dptx_replay_deferred_hotplug()
-                                      queue_delayed_work(hpd_event_work)
-                                  dptx_hpd_event_work_func()
-                                    /* passes abort check, unlocks */
-                                    dptx_wait_phy_dp_mode()
-    lock(&dp->lock)
-    dp->released =3D true
-    unlock(&dp->lock)
-devres_release_all()
-  devm_phy_release(dp->phy)
-                                    phy_get_mode(dp->phy) <-- use-after-free
-
-Because dp->hpd_stopped was cleared back to false and dptx_hpd_notify() only
-checks dp->hpd_stopped (not dp->released), out-of-band HPD notifications on
-cix,sky1-usbdp can also keep queueing HPD work after device removal.
-Setting dp->released =3D true alongside dp->hpd_stopped =3D true in the fir=
-st
-dp->lock critical section of dptx_deinit() closes this window.
-
-[Severity: Medium]
-Can dropping dp->lock before device_link_del() in dptx_deinit() and
-dptx_bridge_detach() race with device_links_purge()?
-
-Both dptx_deinit() and dptx_bridge_detach() clear dp->link under dp->lock,
-then drop dp->lock before calling device_link_del(link):
-
-CPU0                              CPU1
-dptx_bridge_detach()
-  lock(&dp->lock)
-  link =3D dp->link
-  dp->link =3D NULL
-  unlock(&dp->lock)
-                                  device_del(dp->dev)
-                                    bus_remove_device()
-                                      cix_dptx_remove() -> dptx_deinit()
-                                        /* sees dp->link =3D=3D NULL */
-                                    device_links_purge(dp->dev)
-                                      __device_link_del(&link->kref)
-  device_link_del(link)
-    <-- double delete / use-after-free
-
-The symmetric race happens when dptx_deinit() steals dp->link and drops
-dp->lock while the consumer device is being deleted.  Calling
-device_link_del(link) while still holding dp->lock (matching
-device_link_add() in dptx_bridge_attach()) serializes deletion before
-device_links_purge() can run.
-
-[ ... ]
-
-> +static const struct dptx_plat_data sky1_usbdp_data =3D {
-> +	.adapter_config =3D cix_dp_usbc_adapter_config,
-> +	.oob_hpd =3D true,
-> +	.max_bw_code =3D DP_LINK_BW_5_4,
-> +};
-> +
-> +static const struct dptx_plat_data sky1_dp_data =3D {
-> +	.adapter_config =3D cix_dp_native_adapter_config,
-> +	.max_bw_code =3D DP_LINK_BW_5_4,
-> +};
-
-[Severity: Low]
-Can setting max_bw_code to DP_LINK_BW_5_4 trigger a 32-bit overflow in
-dptx_hw_stream_timing_set()?
-
-drivers/gpu/drm/bridge/trilinear/dptx_hw.c:dptx_hw_stream_timing_set() {
-	...
-	dptx_hw_write(hw, DPTX_SECONDARY_DATA_WINDOW(stream_id),
-		      (mode->htotal - mode->hdisplay) * (link_rate / 40) *
-		      9 / mode->clock);
-	...
-}
-
-Because link_rate is u32, this multiplication is evaluated in 32-bit
-unsigned arithmetic.  At 540000 kHz, (link_rate / 40) * 9 is 121500, so
-any custom mode with horizontal blanking (mode->htotal - mode->hdisplay)
-of at least 35350 overflows U32_MAX before dividing by mode->clock.
-
-Neither dptx_adjust_mode() nor dptx_bridge_atomic_check() bounds
-horizontal blanking, so this writes a miscalculated secondary data window
-to hardware.  Computing the numerator in 64-bit arithmetic with div_u64()
-avoids the wraparound.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204074239.1335=
-59-1-Luo.Liu@cixtech.com?part=3D5
