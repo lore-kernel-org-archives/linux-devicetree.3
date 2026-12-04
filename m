@@ -1,57 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796367501;
-	b=YZ4x2DRg5DjXDweA3I9/r5CyZ/lpSC82vN0s7HyzIdVFV3SrFE7+DCnzb3CtL2wEI4nW
-	 tQi61PFIqHwrS2IaulhHA+diq6bnEi7ZrGFDnNl7h9/eN0ZfVbHqsYXTVXl/3y4EVzwoz
-	 3d6iV8Blch0fNCwQT47iwbWpMeqm2B3ugsJiOqGdHmvPzpeOShrOfGQZs1k/HVgKnCBT/
-	 Z9vOLQUBOH1PZALV3PMC4sNyV0fAw82+/hDfpoEtidPN/f0I2OjO5r2snbdfWVvdNm7UZ
-	 CkxRKVkE0887ByWB8aSX6z+boaC1bBF4r9rSEcthkJB+/OAkbLa/r1lPnHc/aiS0Pzw==
+	t=1796367510;
+	b=fQdc4tUkPg7kguY2nI7w7HuTA0tsBz0xhX+0BJlPvDdUVGR2UBmfLe3lgZLW3T1S/vXR
+	 nn7ZRHnYBmBMKpCJ3tk79PRAonW89d8VYktntLFJ2f/kkMJH+2NOew1W4b5QbqgW0pv2W
+	 k7gY28NX4jczhe574fNENHwHaXQ+qVoYq05zxg/5gIT+Oqqg2VIzmMJzE/3g6Zh30ca9p
+	 LfVGuyiDmMe9EtDnTuYFy9MdLUEpY0TC1jB39RJ0bzE02A7wVRP1LPPqrI1W/mU9lX2qW
+	 ElObYi8av13uq2HdM3gfDyuD4G4ByXkr86HIW9PCAJWtzv5DhjQM6I5PzOFxjWpbH3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796367501;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=dHhHimZi0Go1gacZr09miYoHNl8lmE4yRIV0LR22MJY=;
-	b=Al3sHgutPNIhdb+IzqKdfLy/0YoqWYmG73+9610GBBMjnWj26JuD80KeVr2fWdHvtSyK
-	 p2utOJtzegMBN7ORwo2HpvY9pcWN02QRBOL0tuy08AHCka7gFOOJpaeOo8sW1QuPgdwZI
-	 0jSmQTJgaVWHRPWuG0VA2b8ZhRfSJ58rc/yTkdtJxFOTuZQqqyNqtBJJtiIZDcWsezRgI
-	 Izdt/Z6lz0Mt6elI9fq6fsGLL7bzp3C2kWLNZS/9YmBmNaSDpynN+l449Wc/SKv4a1rrp
-	 cwjr/+zkwU49ukUuYzhDgg6/43G30LRUTOxhBdZFsCWtCwSmdH2nooScPqrunFZEhCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796367510;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=CXprd4M7mBHQZle1AR5C69YkV08bCUk4oO8oC8MY5AY=;
+	b=HFNmiT0cQi8GBuxJVuAfRpl0qSRc3TvvEntBFfUEWXTgdKkkhRfKcCgeIYWMokNQzvvb
+	 V2IePPqlQUQwjjyQU7wuqJ6YZcplM87BSoRZgMaUfIJ2hdcz6aFPs3EiMZuhfd1Njlw4p
+	 kAS8EaKocvONg4jmttoSUrpu0aQWzPSdbp/+3JkCT0e0ZBaNyLOsa9ycWTJEd84QMvMRi
+	 tgpxHrL2VXnoMzYGugWyyQI9zWAfq9xnz7aRaAvlT19bleMRHmK481sYejYt+IgRn7s7V
+	 sXC+jgRgEnhWglsyYixbHYd7cL5CeXLo3lLHjw4Lxmp+6q8fDHzwjeQKi/i6SuxWBMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHj1eRXC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.147
+Received: from out28-147.mail.aliyun.com (out28-147.mail.aliyun.com [115.124.28.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F95E606A322;
-	Fri,  4 Dec 2026 06:58:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHj1eRXC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D1A1F000CE;
-	Fri,  4 Dec 2026 06:58:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796367501;
-	bh=dHhHimZi0Go1gacZr09miYoHNl8lmE4yRIV0LR22MJY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nHj1eRXCBgl+7C4fzccFUAi5R/MKbs0Mi5tPveeiokuJAB8WEU3ZxCGvuP6aaOuBC
-	 oeVLRJssg07nIpphq++40wr4SiOCbfltSpDFCtA75EpUiwMY0vGeTp1aqK/uWoSXD4
-	 vpeOjhdsUN4RQeWXXubNHDPsaXuasF6VYh7m+hxcO9i/nBI+9MvhDqT3YmlI3lZrxp
-	 kW3UjZ7fZcM3NZHRpmBLSjRSQNkcUfqpbnuvgayZyS6YyV2hC7jaKUZ6BKyjh+mWNp
-	 zEic0Rkk1fyV36dVx0QqqgJCy/KzEN3AFeGZc17FIPUk33L/iSs5oSl8+mbzevmnrw
-	 621Ac+v8lxoYg==
-Message-ID: <sashiko-outbox-249268@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/4] dt-bindings: usb: ite,it8851: Add Amber Kao as
- maintainer
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Amber Kao" <ite_pd@ite.com.tw>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-ucsi-itepd-it527x-v4-3-0aa4ee23c790@ite.com.tw>
-References: <20261204-ucsi-itepd-it527x-v4-0-0aa4ee23c790@ite.com.tw>
- <20261204-ucsi-itepd-it527x-v4-3-0aa4ee23c790@ite.com.tw>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:58:20 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28FC606A322
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:58:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B28FC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07559776|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00374891-0.000600122-0.995651;FP=16492525596354348273|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037026024;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kGU5jWK_1796367496;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kGU5jWK_1796367496 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 04 Dec 2026 14:58:18 +0800
+Message-ID: <e34780c8-a461-45a3-bc28-ed6c756653ab@motor-comm.com>
+Date: Fri, 4 Dec 2026 14:58:15 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,44 +44,127 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v29 RESEND 1/3] dt-bindings: net: Document
+ Motorcomm YT8824 PHY package
+To: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+References: <20261202105259.3767612-1-kyle.switch@motor-comm.com>
+ <20261202105259.3767612-2-kyle.switch@motor-comm.com>
+ <sashiko-outbox-247617@kernel.org>
+Content-Language: en-US
+From: Kyle Switch <kyle.switch@motor-comm.com>
+In-Reply-To: <sashiko-outbox-247617@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: usb: ite,it8851: maintainer email conflicts with
-  MAINTAINERS
---
 
-commit 9e4e3808cdf51cbf15632269902efbd2754cdd9f
-Author: Amber Kao <ite_pd@ite.com.tw>
-
-dt-bindings: usb: ite,it8851: Add Amber Kao as maintainer
-
-This commit adds Amber Kao to the maintainers list in the ITE USB Type-C
-Power Delivery controller binding.
-
-> diff --git a/Documentation/devicetree/bindings/usb/ite,it8851.yaml b/Docu=
-mentation/devicetree/bindings/usb/ite,it8851.yaml
-> index 91e9e1824b078..370d6f7dced3b 100644
-> --- a/Documentation/devicetree/bindings/usb/ite,it8851.yaml
-> +++ b/Documentation/devicetree/bindings/usb/ite,it8851.yaml
-> @@ -8,6 +8,7 @@ title: ITE USB Type-C Power Delivery Controllers
+On 12/3/26 18:53, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] dt-bindings: net: motorcomm,yt8824 hardcodes reg to 4 in
+>    10g-qxgmii mode
+> - [Low] dt-bindings: net: non-canonical property ordering in
+>    motorcomm,yt8824.yaml
+> --
 >
->  maintainers:
->    - Jeson Yang <jeson.yang@ite.com.tw>
-> +  - Amber Kao <ite_pd@ite.com.tw>
-
-[Severity: Low]
-Should this email address match the existing MAINTAINERS entry for this
-binding, which lists Amber Kao <amber.kao@ite.com.tw>?
-
-With no .mailmap entry linking the two addresses, scripts/get_maintainer.pl
-processes MAINTAINERS first and deduplicates by name in email_inuse(), so
-ite_pd@ite.com.tw is silently dropped when querying this file.
-
-Either this binding should use amber.kao@ite.com.tw, or MAINTAINERS (and
-.mailmap if the old address is retired) should be updated to
-ite_pd@ite.com.tw.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-ucsi-itepd=
--it527x-v4-0-0aa4ee23c790@ite.com.tw?part=3D3
+> commit a6fe4858104e023d2f9d8f0b8962a9e062f5996e
+> Author: Kyle Switch <kyle.switch@motor-comm.com>
+>
+> dt-bindings: net: Document Motorcomm YT8824 PHY package
+>
+> This commit adds the Device Tree binding schema for the Motorcomm YT8824
+> quad Ethernet PHY package and updates MAINTAINERS.
+>
+>> diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+>> new file mode 100644
+>> index 0000000000000..1065e5382670f
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+>> @@ -0,0 +1,100 @@
+> [ ... ]
+>
+>> +properties:
+>> +  compatible:
+>> +    enum:
+>> +      - motorcomm,yt8824-package
+>> +
+>> +  motorcomm,package-mode:
+>> +    description: |
+>> +      PHY package can be configured in 2 modes:
+>> +      - internal: YT8824 is embedded in the switch, using
+>> +        an internal interface to the MAC. The member PHYs are
+>> +        fixed at MDIO addresses 4..7 and the shared top
+>> +        extended register block is at address 9.
+>> +      - 10g-qxgmii: YT8824 is a standalone external PHY,
+>> +        connected via 10G QXGMII. The member PHYs start at
+>> +        the base MDIO address and the shared top extended
+>> +        register block is at base + 4.
+>> +    $ref: /schemas/types.yaml#/definitions/string
+>> +    enum: [ internal, 10g-qxgmii ]
+>> +
+>> +  reg:
+>> +    description:
+>> +      The absolute MDIO address of the YT8824 shared top extended
+>> +      register block.
+>> +      For internal mode, this is fixed at 9;
+>> +      For external mode, it is the base MDIO address of the four
+>> +      member PHYs plus 4, where base is typically 0x0.
+>> +      Note that this is NOT the reg of the first member PHY.
+>> +
+>> +required:
+>> +  - compatible
+>> +  - motorcomm,package-mode
+>> +  - reg
+>> +
+>> +allOf:
+>> +  - if:
+>> +      properties:
+>> +        motorcomm,package-mode:
+>> +          const: internal
+>> +    then:
+>> +      properties:
+>> +        reg:
+>> +          const: 9
+>> +  - if:
+>> +      properties:
+>> +        motorcomm,package-mode:
+>> +          const: 10g-qxgmii
+>> +    then:
+>> +      properties:
+>> +        reg:
+>> +          const: 4
+> [Severity: Medium]
+> Does constraining reg to const: 4 when motorcomm,package-mode is 10g-qxgmii
+> reject valid non-zero base MDIO addresses during dtbs_check?
+>
+> The descriptions of motorcomm,package-mode and reg state that in external
+> 10g-qxgmii mode, reg is the base MDIO address plus 4 and that a base of 0x0
+> is only typical rather than fixed.
+thanks for review, will be fixed in next patch.
+>> +
+>> +unevaluatedProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    mdio {
+>> +        #address-cells = <1>;
+>> +        #size-cells = <0>;
+>> +
+>> +        ethernet-phy-package@9 {
+>> +            #address-cells = <1>;
+>> +            #size-cells = <0>;
+>> +            compatible = "motorcomm,yt8824-package";
+>> +            reg = <9>;
+>> +
+>> +            motorcomm,package-mode = "internal";
+> [Severity: Low]
+> As reported by Conor Dooley on v21 [1], the property ordering here does not
+> follow canonical DT schema conventions: reg should precede the
+> vendor-specific motorcomm,package-mode property in both properties and
+> required, and compatible and reg should come before #address-cells and
+> #size-cells in the ethernet-phy-package@9 example node.
+>
+> [1] https://lore.kernel.org/r/20260924-vowed-roulette-abda42cec444@spud
+will be fixed in next patch.
