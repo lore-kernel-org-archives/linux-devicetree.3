@@ -1,45 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796432027;
-	b=R//puzhkccMwD4/f7+1+9cl+uV6ynOjh6NpT1XXY9ljRY4timEJLfF24/iXbH5gLPxXy
-	 E2nmYkGfChu8P/SysX18/1iGJClauQ4XProj2z3wcU5gz+RMJruDRIQQ3k53KA5sVmH0Y
-	 rWL3hcsFfpTfES1AQniO4BUZOj6Xx1ySdvIjL1ki6Y2m09a9R4fQ6ROR26Yc4URfOIRXx
-	 xwZ1ATGcXo1Hzljsw+UMnh5ojS2rZBFSuj2nv4iP08t0bt/Iy7LGGfPcPiMSWJdCJh3K1
-	 UsA60MGdaTXadwMp+rvGeGG3Mhphw5xQtAquVRAJmAwy7pYBEHKVF/y/mliyW2pintQ==
+	t=1796432355;
+	b=lV+E9Dhy0TVCWKO0rrjhbLtSq7gOZLJbQmNbOGm8KXDQQpSfQprfnfrptMsE31yUmCAe
+	 ijkfgrcOpipEmqHGaNZrQ1Q09Oo/50qR63symI8p71u2zRYfDoDldOfux3UfzObuFUFok
+	 2V2RQEvrc2VcO4V3B8wk3Sf+N5+WjqLYoxEsMEiTLHvSMrplSJkdhnk6+GxwnhAQhPqV+
+	 mA8wpBmVYEr6KZU5SJcuXszMyvXxHY8COWqJTa3uacvUoREbOhbEJkcgfJCA5bzQtjAsY
+	 UFEuZXDOnpBaA6HL2OFztiHvHL7CbThrI5C9EVQSO/FUuV5lq6C4R3OnKYp9XNWtaxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796432027;
-	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
-	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=4oCQWbX4/oI3de1qXDE3spl/otcg7eAjuxGXq50JaVU=;
-	b=jWAv6Y885X0INazNtFb+NeB71aWk7/Vm/9rW+woGNs8l+WRH4fqPm4BRwy1wXEET0xMh
-	 RTbCpDg4waQFBOCBpU/o7Q5wX5oZYJygibGFWmdkkkwKHCXuipbcQihqvjAXYCMPqKX+l
-	 MxC3U5JWsD3Gc8XBSGzkabtDoqy0EU3robcuGXLnVj/Z1S8CihZsP+wPP4qxL8Qo+Z/Ni
-	 4CH9oTKhr29qZUVkrOadXYJAzATLdd9OJtTWWeGBofnOkKECY3KBgkQhKH4hLeBxgRMJ4
-	 PmeTdcBPRWBbFKLUkgh4ZAokt6SxTVUIQUrBhNFj6d8HXm3e55jZMzjhKiad4btc7ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796432355;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=WwwH8qk8FEzPyTaQ5zod72Az+t8ruBNtTR/Alv4BYyc=;
+	b=wcHO/2WE2hzgGnvu64j4ebXilFabUIEd11cgrrVYiNJ0G64wZQ9SzL0tQw0gg88zjRoH
+	 ZFeplVKAV8xkR8qEbq9AC/Pc8RonCLShFCFT66Lhkr48qA47PHj5ssiyhp7wXK1I0z6m2
+	 DzTiwiHqvl9lAjWAyMycq5GxHguPnaa1uSayKBmRXnRB5u0/XfiM+RdFEfygxEamJUD4X
+	 XL0UE5oFUtqHQex8nQWRWEXbbJRwdCIE+AOFSLg1+qDCih82sp7oJN+i+v5i6w8IFDec6
+	 nqG/54NzSWf9repSWcKrCI/Lyf/jUczQcc2nIFu/q1DczVEvBV4JnR1ZkncCSA8iWJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aspeedtech.com;
-	spf=pass smtp.mailfrom=aspeedtech.com;
-	arc=none smtp.remote-ip=211.20.114.72
-Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aU5kCKBo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 027A8606A686;
-	Sat,  5 Dec 2026 00:53:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 027A8606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Sat, 5 Dec
- 2026 08:53:35 +0800
-Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Sat, 5 Dec 2026 08:53:35 +0800
-From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Sat, 5 Dec 2026 08:53:38 +0800
-Subject: [PATCH v8 06/10] EDAC/aspeed: Allow reporting an error without an
- address
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 426CF606A322;
+	Sat,  5 Dec 2026 00:59:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aU5kCKBo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6483A1F0092B;
+	Sat,  5 Dec 2026 00:59:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796432354;
+	bh=WwwH8qk8FEzPyTaQ5zod72Az+t8ruBNtTR/Alv4BYyc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aU5kCKBo0E3hZEMKuLM9AHM6/GbO1i4MQU9GA7Hd89eZqCOfEiwCLP91pnL20udFd
+	 K3CQVxL9/zMRVRdRyfSk7dkyZN56Y4yhaqRj1FbTQlp1tmrbCOw4LPIoOIkw9wd/Sd
+	 stmFfq5Sz4vn9Usr0/IBc+0wo4o6hjaCS+gFxPeFfnNX/ogk+CDAJluf/wvOH3DQq5
+	 kz+FXXl5ZAvzx1+3Vba1t+bjzu+2Hk9nO+BCIwdoaP0MUUtDyvBwRbaTqpWN0JdvO8
+	 ZPP3IzXOhff8fFoyE8yr8L7agHuLXHdchPsPdol2pNC2sYxchyh1rvW7QNLjXq4gMH
+	 wrPeBvLYoqlbA==
+Message-ID: <sashiko-outbox-250864@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 5/6] backlight: aw99706: Support the led-max-microamp
+ property
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Luka Panio" <lukapanio@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261205005118.884885-6-lukapanio@gmail.com>
+References: <20261205005118.884885-1-lukapanio@gmail.com>
+ <20261205005118.884885-6-lukapanio@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 00:59:13 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -48,131 +60,57 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261205-edac-v8-6-8a27981a6053@aspeedtech.com>
-References: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
-In-Reply-To: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
-To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
-	<billy_tsai@aspeedtech.com>
-CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
-	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796432014; l=3813;
- i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=cmpNaA8PV+YGvcShBA80H26SWT7mJzfcP6gMP9tGpqM=;
- b=Gl2K34OuIQvTiMpTpTHD6fhq+Tn9Fuzn+bbyk/fRm5tv9SMg5imJRRcINc9Ji8/MWwtOFGICC
- BcxA7R6A/RICmn4ntn0PNa4Jw4nHtULk55rvkexCZjybUG5JiPUZf2c
-X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
- pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 
-Prepare for the AST2700, which has only one failure address register
-for both corrected and uncorrected errors. When both happen at once,
-one of them has to be reported without an address.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] backlight: aw99706: empty commit message body omits rationale
+  and fallback
+- [Low] backlight: aw99706: aw99706_dt_parse() warns with wrong name for
+  legacy prop
+--
 
-Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
----
- drivers/edac/aspeed_edac.c | 38 +++++++++++++++++++++++---------------
- 1 file changed, 23 insertions(+), 15 deletions(-)
+commit 145a6dabcb5680c7062435715038e4c7b53fef01
+Author: Luka Panio <lukapanio@gmail.com>
 
-diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
-index faec30dffbcb..1324a001395e 100644
---- a/drivers/edac/aspeed_edac.c
-+++ b/drivers/edac/aspeed_edac.c
-@@ -75,7 +75,8 @@ static void mcr_update_bits(struct driver_priv *priv, u32 reg, u32 mask,
- 	spin_unlock_irqrestore(&priv->lock, flags);
- }
- 
--static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr)
-+static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr,
-+		      bool have_addr)
- {
- 	struct csrow_info *csrow = mci->csrows[0];
- 	u32 page, offset, syndrome;
-@@ -85,16 +86,20 @@ static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr)
- 
- 	/* report first few errors (if there are) */
- 	/* note: no addresses are recorded */
--	if (rec_cnt > 1) {
-+	if (rec_cnt > 1 || !have_addr) {
- 		/* page, offset and syndrome are not available */
- 		page = 0;
- 		offset = 0;
- 		syndrome = 0;
--		edac_mc_handle_error(HW_EVENT_ERR_CORRECTED, mci, rec_cnt-1,
-+		edac_mc_handle_error(HW_EVENT_ERR_CORRECTED, mci,
-+				     have_addr ? rec_cnt - 1 : rec_cnt,
- 				     page, offset, syndrome, 0, 0, -1,
- 				     "address(es) not available", "");
- 	}
- 
-+	if (!have_addr)
-+		return;
-+
- 	/* report last error */
- 	/* note: rec_addr is the last recoverable error addr */
- 	page = rec_addr >> PAGE_SHIFT;
-@@ -107,7 +112,7 @@ static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr)
- }
- 
- static void count_un_rec(struct mem_ctl_info *mci, u8 un_rec_cnt,
--			 u32 un_rec_addr)
-+			 u32 un_rec_addr, bool have_addr)
- {
- 	struct csrow_info *csrow = mci->csrows[0];
- 	u32 page, offset, syndrome;
-@@ -117,22 +122,25 @@ static void count_un_rec(struct mem_ctl_info *mci, u8 un_rec_cnt,
- 
- 	/* report 1. error */
- 	/* note: un_rec_addr is the first unrecoverable error addr */
--	page = un_rec_addr >> PAGE_SHIFT;
--	offset = un_rec_addr & ~PAGE_MASK;
--	/* syndrome is not available */
--	syndrome = 0;
--	edac_mc_handle_error(HW_EVENT_ERR_UNCORRECTED, mci, 1,
--			     csrow->first_page + page, offset, syndrome,
--			     0, 0, -1, "", "");
-+	if (have_addr) {
-+		page = un_rec_addr >> PAGE_SHIFT;
-+		offset = un_rec_addr & ~PAGE_MASK;
-+		/* syndrome is not available */
-+		syndrome = 0;
-+		edac_mc_handle_error(HW_EVENT_ERR_UNCORRECTED, mci, 1,
-+				     csrow->first_page + page, offset, syndrome,
-+				     0, 0, -1, "", "");
-+	}
- 
- 	/* report further errors (if there are) */
- 	/* note: no addresses are recorded */
--	if (un_rec_cnt > 1) {
-+	if (un_rec_cnt > 1 || !have_addr) {
- 		/* page, offset and syndrome are not available */
- 		page = 0;
- 		offset = 0;
- 		syndrome = 0;
--		edac_mc_handle_error(HW_EVENT_ERR_UNCORRECTED, mci, un_rec_cnt-1,
-+		edac_mc_handle_error(HW_EVENT_ERR_UNCORRECTED, mci,
-+				     have_addr ? un_rec_cnt - 1 : un_rec_cnt,
- 				     page, offset, syndrome, 0, 0, -1,
- 				     "address(es) not available", "");
- 	}
-@@ -171,8 +179,8 @@ static irqreturn_t ast2400_irq_handler(int irq, void *arg)
- 			ASPEED_MCR_INTR_CTRL_CLEAR, 0);
- 
- 	/* process recoverable and unrecoverable errors */
--	count_rec(mci, rec_cnt, rec_addr);
--	count_un_rec(mci, un_rec_cnt, un_rec_addr);
-+	count_rec(mci, rec_cnt, rec_addr, true);
-+	count_un_rec(mci, un_rec_cnt, un_rec_addr, true);
- 
- 	if (!rec_cnt && !un_rec_cnt)
- 		dev_dbg(mci->pdev, "received edac interrupt, but did not find any ECC counters\n");
+> backlight: aw99706: Support the led-max-microamp property
+>
+> Signed-off-by: Luka Panio <lukapanio@gmail.com>
 
--- 
-2.34.1
+[Severity: Low]
+The commit message has no body explaining why the driver switches to
+led-max-microamp or noting that awinic,iled-max-microamp is retained as a
+fallback when led-max-microamp is absent.  A short description of the
+rationale and fallback precedence would help future readers of git history.
 
+> diff --git a/drivers/video/backlight/aw99706.c b/drivers/video/backlight/=
+aw99706.c
+> index db12ee1c979da..5e0f8ccd3c88e 100644
+> --- a/drivers/video/backlight/aw99706.c
+> +++ b/drivers/video/backlight/aw99706.c
+
+[ ... ]
+
+> @@ -291,6 +293,10 @@ static void aw99706_dt_parse(struct aw99706_device *=
+aw,
+>  	for (i =3D 0; i < chip->num_dt_props; i++) {
+>  		prop =3D &chip->dt_props[i];
+>  		ret =3D device_property_read_u32(aw->dev, prop->name, &dt_val);
+> +		if (ret < 0 && prop->legacy_name)
+> +			ret =3D device_property_read_u32(aw->dev,
+> +						       prop->legacy_name,
+> +						       &dt_val);
+>  		if (ret < 0)
+>  			dt_val =3D prop->def_val;
+
+[Severity: Low]
+When a legacy device tree omits led-max-microamp and provides an invalid
+awinic,iled-max-microamp value, does the dev_warn() right below log
+prop->name (led-max-microamp) instead of the legacy property that supplied
+dt_val?
+
+Tracking the matched property name in a local variable and passing it to
+dev_warn() would ensure the warning identifies the offending property.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205005118.8848=
+85-1-lukapanio@gmail.com?part=3D5
