@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796431897;
-	b=W4jfWjPH/q0ygUDF8q65IGDP/yjg8zQvIVBIuq50h8VCifOhf4i2zOrvlJppus01lwl7
-	 /lbETwWQmhrScY7gLVikid2SqWTr3AVd/4wggPk78w7vC6R6DS30IY5HtILDv7jJKmzUR
-	 NTXLdQ1MBsHc+808m5sX0mxMxm+MineZAPd1W3kBHU8DaqYO7rDiMtFnZ41zpu3TWmogW
-	 hyueSn0CoiH8yfrofkDPr98/kxib2loSmDcR8M21ELPjuMngzrR9curl99+V24y3G2JJy
-	 Hek/5R/uMYJuvbWZqIhQ6O2xqp6baKJWo5Lr9NXFSo5uJjxEugvYEPK+5HGjfxKYCYQ==
+	t=1796431901;
+	b=eiYIQkX5vLkEsCfN0FjM1iooYjpfTYRlLn2N4eCFFc0Itb5kyL67Pfxd3rYtI7+K2FWc
+	 CnlBiJV2MG2zYQCT3rcsxhaTrhzmlojLceQdPMNREYTc9pstk1k1yljYia2tCkg+dryWZ
+	 w9MyLJaWuWpdrsZh0qx4eHcA1toOoHsFaYgd7U5WyibnjEQKyHm5yoqzUsoODHEVyRmTy
+	 eN0tmS+WwkRDx63q2Ecn0FGyE1t+5VhQouPF+4vGm6iCNDzpQ73GpY44ahO4aTAg5WLhV
+	 8X+OV2PdunordZFL+kXH1+qs1R7ifUT5FY8JIg0ljFpFwNxXz/SENdEm1iGpjLBp7vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796431901;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9NxOPNTQIxvE2eMRd+LDzm7B5Kw7jG3bmhQ0dLcXWV8=;
-	b=g9JEhOjZqI3fy4OT4s+3eWRR5KOITQd5K10E+PTx1X40CNmNo5LiH94BH4nypfMZEccb
-	 vH0KLR0LMWjw2cs28QYioPQBgamOxuyDnePfoyCO5oo1lliuEvgj8VXRHLREt9XpYNxeU
-	 JAa50h7jHYHmIjBIIu2Zf+ncnWS+AlP3IdKpCUOQZX/yaM5CA8+2azVpXsZdTUOwv1lBO
-	 BKU6Z8OcAv+sZoRRFb4NqyHc7yaC5LjB61ClUvzOSDyGxQ/oBGXHxJ32okwIAR3blpl6F
-	 7oqzvvGHZwMO1qn9Jg5DEdPjQegFS7UN/TXuaM79dXYUlnsP9Pru1/Sqkqfdvl7OaVQ==
+	bh=MGwwbOT7YTrh6MJNaWOzVU8UCnkZNq6P3AHqrzXOneY=;
+	b=f6yPUDpo23RhAShHc27BucD6fYwdJDmAgjHEuKLeVtDqw1wtdNqjtcbpjqDTUFmiN9VX
+	 l1Aji02mZ4SZv9bNPrHZcciRetNXBKRjODm1au7g6M9aG2KJX7Ds0c4Gku5x0iMTmEb4D
+	 s1Q9oz1OHO5stQJhAyBWzackK97OInj5HSZcPpWUsKImqhtjAF9waxeFPXB7e1BapOYiZ
+	 b5mge79/e43aUajvPCuLPS4UdsQOso3po4Qf08+0gUW9M9dw331FfBC4hlQNMP9AyyU6p
+	 21uIicRHUvJ3YlkBL/x+nMrB0kO8D7iA+UpKZWVR+g9YMugpkPoORT4rlnF4s8l6NtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OCfU/EPd";
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="G/mAHPEK";
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF5C606A335
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 00:51:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DF5C606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63970606A330
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 00:51:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63970606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OCfU/EPd
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso14002105e9.3
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 16:51:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G/mAHPEK
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so1487605f8f.0
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 16:51:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796431896; x=1797036696; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796431898; x=1797036698; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9NxOPNTQIxvE2eMRd+LDzm7B5Kw7jG3bmhQ0dLcXWV8=;
-        b=OCfU/EPdxM2y6uxIApihO4dwIvWIkf14KciS+X3Dru57D385KLe3nxaj/zri+AxrgV
-         TCfkpPhIt/iPqOpOO4UkCi54fEA0hXXz+xgoeK96+efXlmURXJysQ4OBObwfHZMcoMze
-         WyHuF2OV52fiYhyclP/AwAwF9g+ihwkoP6OOhwOt84ed7duiOanIBl7mrz+ZnaT1kjw5
-         ZBWl1ECKiuh8fOv9xeggiq6Sjn2FZtG5zVumPjWGQifBha+qKuXuUwCL7maIhM3JTiOn
-         NFQ2qAiRy36t4sKRKxvyKWta1UnGhQQcko/a/w7IBCimy+tIiX92nitcUK8gPoUTd0na
-         fxkg==
+        bh=MGwwbOT7YTrh6MJNaWOzVU8UCnkZNq6P3AHqrzXOneY=;
+        b=G/mAHPEKQGdG/vueNeNlzqDgbJr5K6RuPLWl4akMXkWcfXK7lqJkl6wYQgQLJjzahS
+         72Va6yDC3dQ7bot5lwiIqjL4t43L+hYhX049pTLN5GX6VcSupriuDa7Q2BOUOjGka40l
+         xNhquIbAPmW6k1YvHLrd1vkij3CDXOH38oGtimIXVUZGg0aB4XvIQebeYrdojmBplVE7
+         HaTRjEdcqswySsPRIcrMQAktETBcmepqYC1hqnoV0bSlzQir+eIlAI/eY8fOwWHqanzp
+         8lEJMX39hqmrSlpbSgzLcZnA5zId/VMLI0zPGTrycbw8zcau0xyW+PFD7Ca2OaA4wo+e
+         uJjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796431896; x=1797036696;
+        d=1e100.net; s=20260707; t=1796431898; x=1797036698;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9NxOPNTQIxvE2eMRd+LDzm7B5Kw7jG3bmhQ0dLcXWV8=;
-        b=T1IercEgRHbjrWJF3Kq5vs6F2QHIAI2yJe/6ETIBvDoZfgyJVmpHhFC4Mt7L2wb80G
-         Arhsu0qLNbi6aVWVTyZvJLcfET8nXc3T7a+9Bck6M76f2h3JZDgIwYgwgEXVWN8/xwmV
-         RYO4ZH4u39kedBlsMxpI96lPEkaiQdHlWi3Ka34qkdLHPbrYqTK3O33wKU+v9PhzKITt
-         Dfdd2BvdOikW/FjuCuH7iVmNAfo1yubBYr9ftV9aoDW3BzdQ2RK1SRweP42/IsBJVJPY
-         Rd6b26g4VXwqD+zyZhdHpryBbi/dlrZo1hxhflgLrn3thGiK1cfOyL8CMdwehP5symDS
-         2sxQ==
-X-Forwarded-Encrypted: i=1; AL+hErGsu6snulL6ILnnha7/HtWH6IGyGBqXjPg8kTlEVWEKZ1IqJtxjm1OpgwdugP+NTurwDUQPu5eflPQc@vger.kernel.org
-X-Gm-Message-State: APuU4Z+N+D+DDsFicphiHVr7pBM/RLW/Rat7VTG+VHXI0EtygbXkx1Y4
-	YLd1o+cqE8nwMbKzgH5KoFsXuBmXO4o1pjoc0AAwyYE6ddr6cHfG/j/4
-X-Gm-Gg: AZFdTZfJf747LTUY+AcKpku+vWEdQJf+K548pHCu9BC/hEVbMPeaApv7cII3ZJ1HGn2
-	kkZgs2MHh9emlpbyzW/MNi1B3XMn/p+T5cS7c8oE4G75+HSCYooEGmkNBBlJYsRyZy3P5fx2YHt
-	hKZAiqvn8JNf4jOtMaG5eTTpKjEe+RBeNb8A3aQvTXRYkAs2ZzSs6Zt8mHBfsh2tVDWNw6NzSre
-	v/x7S6KJhaeOAx1mcnFCr1kmH+OwwDPOWj8kFxFgmxv1dVj2QdLLx/ISfJcHdQb37Ra10zBoBXk
-	Co4TI5FIVJgxsM4PKSZhDrZYrRhQUWU0Ia6ufxd9AZIk+TZXrb2iL7vH7/Mmo4NVTQ8ROPMl7xk
-	Wr/4v6X/EkQrADCa1opAfAIJyE/NCZZj0uY1yKoISyRC0tgmnLMD7KlaPUnceq2bhEIwwMzyiK2
-	P3ov/yxEnjD0gEZn+1YgSR+N6Jb4eReWypKDsw8DcCRQez6b5q5NNao9bSV0OZ7OY+IOXCnFqtX
-	8w7sh/jD4LuE1xySIL3Z4IUJNZuETcptHNxEfODwKXkj/5eggNhmwkk9EEThi2ujJKI4fkEEbQL
-	iKxyzH4omFXSCp5rMZ45HM5znooFk8BXQlvhB3fCH7mJYloSusnQ4ioUmsiPQ6MFIi3wzlCpgdL
-	oemxleOEUaaw/jI7OG9i6cZYsCyuJDY2KRoZyB7HvpeW9g/oKNozhfUVE2g7yhO4aNJgyvK24z3
-	8kGK8=
-X-Received: by 2002:a05:600c:1da2:b0:4bb:8701:a2df with SMTP id 5b1f17b1804b1-4bbeb895a79mr69866565e9.17.1796431895485;
-        Fri, 04 Dec 2026 16:51:35 -0800 (PST)
+        bh=MGwwbOT7YTrh6MJNaWOzVU8UCnkZNq6P3AHqrzXOneY=;
+        b=EB9P/8+55BfdfWleORgetslaenT62l7GNDuxMI3mA9cuLAMoU0X8ZYq6jrOCxpI8fN
+         TC76/Xs50ucTcdHkCFcw7yehopP16EL6U4gyV1EzSU83LqcFYqmsydkaeurUaHyl8Lt+
+         C2MYjULau0I1PlxlzKgSHkr+wHg2whoKuJDqE6zu1RAG54EN/ImvNMp6JBtQqqX11Rer
+         AUdDHMmhiEoGcZEA31dk2Lv3mInbUBK7nUZemUJKeshsdqd1gGzhdKI7jP18QpCwzaNS
+         DDruco7PwNvuxZnCowujxUB7dwtEHJBmgh8r3qg6N0gphNRnYaAQvvzGSGLFu3erK7mS
+         31cw==
+X-Forwarded-Encrypted: i=1; AL+hErES/ijxTN8busfeSzyG7isawww7obA+sKiMLuakIXbvRv+PBbJjHsAQB+9fNiWUZLIwXkqxhz4CjVD7@vger.kernel.org
+X-Gm-Message-State: AB4q+uEIK9rg5ck7dOtmUjJGhJGXj5jGC5HX0JM/gFL8qRLXcVRNnUDH
+	NNR9IpyjGX25flPABjqCGPWxR6vkgjUPlWeLBpYKggS9oZ+ws3Cf0v7wuPR7ZbYK/HA=
+X-Gm-Gg: AZFdTZdLO9ZzqzRA8leDmAlGcJWqfqwU5qwqggYBkrnVGG09jbBMuXnosoLBqBS7Yy+
+	iTBKUwAk/voHtXVBnL101hxQLP05VAsNXQln/u9SIWNJgRRMqdALCWoEp4Vkf3Vot/BeFZHfzas
+	i5ljVTeFO3/K43FmMeIuYckoHLaolDsm/4TMSoEernFHAa8QuigOGlUNHHlUl4jJPjcwJmOx6iI
+	yqqC47CC+lDFRNKDRWmz6HFMJBWuLLgTULJ3p+ILe9JGnqAVCcIfeYiW8gaeraHTZv6ChpGItzV
+	J6qLETdED7vHqM+o+j6DrXcqTYsRBdkApVm92oxZAn2Vf1if+jHa6oQnRrEVtA+WHUzXqWVAhpW
+	/l0Vd22NeP0cdYzTjXrA2UqXhHuwIdk7z9pOLYVNUXsPq06jmN/NXcwrFxMGR8FaoZzdSrsP9bx
+	FlALRLM6SWF4tPRM6mvpQ/o+Z3/xxbmhrhcd9Q339nXhuccQfA9xmJCIjZ9tnfVmmypORaIRXgg
+	sqrchoFgBcjASnvpnEiOKqjOfokPuPOaN3T3gwTh2MTRo3H9oYABdIYCY2YHnnfQHvTeAg3cwB0
+	8e1768ohqwqyqJPYYyIce5me2hsIEFvF9LNbVbcqtbx9DZ7pqiYc4AKL5aHMQA/7JEiTb1/lLAS
+	NfckEsN5zoHPW0a9Rkd4cypaDX6jXnvDuX3aOEXFFX2Nfog29IeGqYO7gAwEfBy8Eqv2vu4dumR
+	QfJMA=
+X-Received: by 2002:a05:6000:144f:b0:492:aff5:da4d with SMTP id ffacd0b85a97d-4cf48b3d190mr15042937f8f.7.1796431897698;
+        Fri, 04 Dec 2026 16:51:37 -0800 (PST)
 Received: from machine.tailc46b99.ts.net ([2a0d:3344:57f6::100a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm8901839f8f.41.2026.12.04.16.51.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm8901839f8f.41.2026.12.04.16.51.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 16:51:34 -0800 (PST)
+        Fri, 04 Dec 2026 16:51:37 -0800 (PST)
 From: Luka Panio <lukapanio@gmail.com>
 To: lee@kernel.org,
 	danielt@kernel.org,
@@ -99,9 +99,9 @@ Cc: pavel@kernel.org,
 	linux-fbdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Luka Panio <lukapanio@gmail.com>
-Subject: [PATCH v2 3/6] backlight: aw99706: Enable the chip before reading its ID
-Date: Sat,  5 Dec 2026 01:51:15 +0100
-Message-ID: <20261205005118.884885-4-lukapanio@gmail.com>
+Subject: [PATCH v2 4/6] backlight: aw99706: Introduce per-chip data
+Date: Sat,  5 Dec 2026 01:51:16 +0100
+Message-ID: <20261205005118.884885-5-lukapanio@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261205005118.884885-1-lukapanio@gmail.com>
 References: <20261205005118.884885-1-lukapanio@gmail.com>
@@ -116,79 +116,387 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The chip ID is read before the HWEN GPIO is requested, so the check only
-passes if the chip was already enabled, e.g. by the bootloader. Request
-and assert HWEN first, and de-assert it again if probe fails afterwards
-so the chip is not left powered.
+Move the chip specific details (register map, DT properties, chip ID,
+brightness and enable register layout, maximum brightness) into a chip
+data structure selected by the match tables. This prepares the driver
+to support other Awinic backlight controllers with a different register
+layout.
 
-Fixes: 147b38a5ad06 ("backlight: aw99706: Add support for Awinic AW99706 backlight")
 Signed-off-by: Luka Panio <lukapanio@gmail.com>
 ---
- drivers/video/backlight/aw99706.c | 33 ++++++++++++++++++++-----------
- 1 file changed, 22 insertions(+), 11 deletions(-)
+ drivers/video/backlight/aw99706.c | 205 ++++++++++++++++++++----------
+ 1 file changed, 140 insertions(+), 65 deletions(-)
 
 diff --git a/drivers/video/backlight/aw99706.c b/drivers/video/backlight/aw99706.c
-index 43f82c83f91a..c6b0d0122ad6 100644
+index c6b0d0122ad6..db12ee1c979d 100644
 --- a/drivers/video/backlight/aw99706.c
 +++ b/drivers/video/backlight/aw99706.c
-@@ -389,11 +389,6 @@ static int aw99706_probe(struct i2c_client *client)
+@@ -10,7 +10,6 @@
+  */
+ 
+ #include <linux/backlight.h>
+-#include <linux/bitfield.h>
+ #include <linux/delay.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
+@@ -36,10 +35,8 @@
+ 
+ #define AW99706_CFG3_REG			0x03
+ #define AW99706_CFG4_REG			0x04
+-#define AW99706_BRT_MSB_MASK			GENMASK(3, 0)
+ 
+ #define AW99706_CFG5_REG			0x05
+-#define AW99706_BRT_LSB_MASK			GENMASK(7, 0)
+ 
+ #define AW99706_CFG6_REG			0x06
+ #define AW99706_RAMP_CTL_MASK			GENMASK(7, 6)
+@@ -83,6 +80,9 @@ struct aw99706_dt_prop {
+ 	int (*lookup)(const struct aw99706_dt_prop *prop, u32 dt_val, u8 *val);
+ 	const u32 * const lookup_tbl;
+ 	u8 tbl_size;
++	u32 min;
++	u32 max;
++	u32 step;
+ 	u8 reg;
+ 	u8 mask;
+ 	u32 def_val;
+@@ -109,56 +109,63 @@ static int aw99706_dt_property_lookup(const struct aw99706_dt_prop *prop,
+ 	return i == prop->tbl_size ? -EINVAL : 0;
+ }
+ 
+-#define MIN_ILED_MAX	5000
+-#define MAX_ILED_MAX	50000
+-#define STEP_ILED_MAX	500
+-
+-static int
+-aw99706_dt_property_iled_max_convert(const struct aw99706_dt_prop *prop,
++static int aw99706_dt_property_range(const struct aw99706_dt_prop *prop,
+ 				     u32 dt_val, u8 *val)
+ {
+-	if (dt_val > MAX_ILED_MAX || dt_val < MIN_ILED_MAX)
++	if (dt_val > prop->max || dt_val < prop->min)
+ 		return -EINVAL;
+ 
+-	if ((dt_val - MIN_ILED_MAX) % STEP_ILED_MAX)
++	if ((dt_val - prop->min) % prop->step)
+ 		return -EINVAL;
+ 
+-	*val = (dt_val - MIN_ILED_MAX) / STEP_ILED_MAX;
++	*val = (dt_val - prop->min) / prop->step;
+ 
+ 	return 0;
+ }
+ 
+ static const struct aw99706_dt_prop aw99706_dt_props[] = {
+ 	{
+-		"awinic,dim-mode", aw99706_dt_property_lookup,
+-		NULL, 0,
+-		AW99706_CFG0_REG, AW99706_DIM_MODE_MASK, 1,
++		.name = "awinic,dim-mode",
++		.lookup = aw99706_dt_property_lookup,
++		.reg = AW99706_CFG0_REG, .mask = AW99706_DIM_MODE_MASK,
++		.def_val = 1,
+ 	},
+ 	{
+-		"awinic,sw-freq-hz", aw99706_dt_property_lookup,
+-		aw99706_sw_freq_tbl, ARRAY_SIZE(aw99706_sw_freq_tbl),
+-		AW99706_CFG1_REG, AW99706_SW_FREQ_MASK, 750000,
++		.name = "awinic,sw-freq-hz",
++		.lookup = aw99706_dt_property_lookup,
++		.lookup_tbl = aw99706_sw_freq_tbl,
++		.tbl_size = ARRAY_SIZE(aw99706_sw_freq_tbl),
++		.reg = AW99706_CFG1_REG, .mask = AW99706_SW_FREQ_MASK,
++		.def_val = 750000,
+ 	},
+ 	{
+-		"awinic,sw-ilmt-microamp", aw99706_dt_property_lookup,
+-		aw99706_sw_ilmt_tbl, ARRAY_SIZE(aw99706_sw_ilmt_tbl),
+-		AW99706_CFG1_REG, AW99706_SW_ILMT_MASK, 3000000,
++		.name = "awinic,sw-ilmt-microamp",
++		.lookup = aw99706_dt_property_lookup,
++		.lookup_tbl = aw99706_sw_ilmt_tbl,
++		.tbl_size = ARRAY_SIZE(aw99706_sw_ilmt_tbl),
++		.reg = AW99706_CFG1_REG, .mask = AW99706_SW_ILMT_MASK,
++		.def_val = 3000000,
+ 	},
+ 	{
+-		"awinic,iled-max-microamp", aw99706_dt_property_iled_max_convert,
+-		NULL, 0,
+-		AW99706_CFG2_REG, AW99706_ILED_MAX_MASK, 20000,
+-
++		.name = "awinic,iled-max-microamp",
++		.lookup = aw99706_dt_property_range,
++		.min = 5000, .max = 50000, .step = 500,
++		.reg = AW99706_CFG2_REG, .mask = AW99706_ILED_MAX_MASK,
++		.def_val = 20000,
+ 	},
+ 	{
+-		"awinic,uvlo-thres-microvolt", aw99706_dt_property_lookup,
+-		aw99706_ulvo_thres_tbl, ARRAY_SIZE(aw99706_ulvo_thres_tbl),
+-		AW99706_CFG2_REG, AW99706_UVLOSEL_MASK, 2200000,
++		.name = "awinic,uvlo-thres-microvolt",
++		.lookup = aw99706_dt_property_lookup,
++		.lookup_tbl = aw99706_ulvo_thres_tbl,
++		.tbl_size = ARRAY_SIZE(aw99706_ulvo_thres_tbl),
++		.reg = AW99706_CFG2_REG, .mask = AW99706_UVLOSEL_MASK,
++		.def_val = 2200000,
+ 	},
+ 	{
+-		"awinic,ramp-ctl", aw99706_dt_property_lookup,
+-		NULL, 0,
+-		AW99706_CFG6_REG, AW99706_RAMP_CTL_MASK, 2,
++		.name = "awinic,ramp-ctl",
++		.lookup = aw99706_dt_property_lookup,
++		.reg = AW99706_CFG6_REG, .mask = AW99706_RAMP_CTL_MASK,
++		.def_val = 2,
+ 	}
+ };
+ 
+@@ -168,13 +175,34 @@ struct reg_init_data {
+ 	u8 val;
+ };
+ 
++#define AW99706_MAX_INIT_REGS	8
++
++struct aw99706_chip_data {
++	const char *bl_name;
++	const struct regmap_config *regmap_config;
++	const struct aw99706_dt_prop *dt_props;
++	u8 num_dt_props;
++	u8 id_reg;
++	u8 id;
++	u32 max_brightness;
++	u8 brt_msb_reg;
++	u8 brt_lsb_reg;
++	u8 brt_lsb_bits;
++	bool brt_lsb_first;
++	u8 en_reg;
++	u8 en_mask;
++	u8 en_val;
++};
++
+ struct aw99706_device {
+ 	struct i2c_client *client;
+ 	struct device *dev;
++	const struct aw99706_chip_data *chip;
+ 	struct regmap *regmap;
+ 	struct backlight_device *bl_dev;
+ 	struct gpio_desc *hwen_gpio;
+-	struct reg_init_data init_tbl[ARRAY_SIZE(aw99706_dt_props)];
++	struct reg_init_data init_tbl[AW99706_MAX_INIT_REGS];
++	unsigned int num_init;
+ 	bool bl_enable;
+ };
+ 
+@@ -239,16 +267,29 @@ static inline int aw99706_i2c_update_bits(struct aw99706_device *aw, u8 reg,
+ 	return regmap_update_bits(aw->regmap, reg, mask, val);
+ }
+ 
++static void aw99706_add_init(struct aw99706_device *aw, u8 reg, u8 mask,
++			     u8 val)
++{
++	if (WARN_ON(aw->num_init >= ARRAY_SIZE(aw->init_tbl)))
++		return;
++
++	aw->init_tbl[aw->num_init].reg = reg;
++	aw->init_tbl[aw->num_init].mask = mask;
++	aw->init_tbl[aw->num_init].val = val;
++	aw->num_init++;
++}
++
+ static void aw99706_dt_parse(struct aw99706_device *aw,
+ 			     struct backlight_properties *bl_props)
+ {
++	const struct aw99706_chip_data *chip = aw->chip;
+ 	const struct aw99706_dt_prop *prop;
+-	u32 dt_val;
++	u32 dt_val, max_brt, brt;
+ 	int ret, i;
+ 	u8 val;
+ 
+-	for (i = 0; i < ARRAY_SIZE(aw99706_dt_props); i++) {
+-		prop = &aw99706_dt_props[i];
++	for (i = 0; i < chip->num_dt_props; i++) {
++		prop = &chip->dt_props[i];
+ 		ret = device_property_read_u32(aw->dev, prop->name, &dt_val);
+ 		if (ret < 0)
+ 			dt_val = prop->def_val;
+@@ -260,23 +301,23 @@ static void aw99706_dt_parse(struct aw99706_device *aw,
+ 			prop->lookup(prop, prop->def_val, &val);
+ 		}
+ 
+-		aw->init_tbl[i].reg = prop->reg;
+-		aw->init_tbl[i].mask = prop->mask;
+-		aw->init_tbl[i].val = val << __ffs(prop->mask);
++		aw99706_add_init(aw, prop->reg, prop->mask,
++				 val << __ffs(prop->mask));
+ 	}
+ 
+-	bl_props->brightness = AW99706_MAX_BRT_LVL >> 1;
+-	bl_props->max_brightness = AW99706_MAX_BRT_LVL;
+-	device_property_read_u32(aw->dev, "default-brightness",
+-				 &bl_props->brightness);
+-	device_property_read_u32(aw->dev, "max-brightness",
+-				 &bl_props->max_brightness);
++	brt = chip->max_brightness >> 1;
++	max_brt = chip->max_brightness;
++	device_property_read_u32(aw->dev, "default-brightness", &brt);
++	device_property_read_u32(aw->dev, "max-brightness", &max_brt);
++
++	if (max_brt > chip->max_brightness)
++		max_brt = chip->max_brightness;
+ 
+-	if (bl_props->max_brightness > AW99706_MAX_BRT_LVL)
+-		bl_props->max_brightness = AW99706_MAX_BRT_LVL;
++	if (brt > max_brt)
++		brt = max_brt;
+ 
+-	if (bl_props->brightness > bl_props->max_brightness)
+-		bl_props->brightness = bl_props->max_brightness;
++	bl_props->brightness = brt;
++	bl_props->max_brightness = max_brt;
+ }
+ 
+ static int aw99706_hw_init(struct aw99706_device *aw)
+@@ -285,7 +326,7 @@ static int aw99706_hw_init(struct aw99706_device *aw)
+ 
+ 	gpiod_set_value_cansleep(aw->hwen_gpio, 1);
+ 
+-	for (i = 0; i < ARRAY_SIZE(aw->init_tbl); i++) {
++	for (i = 0; i < aw->num_init; i++) {
+ 		ret = aw99706_i2c_update_bits(aw, aw->init_tbl[i].reg,
+ 					      aw->init_tbl[i].mask,
+ 					      aw->init_tbl[i].val);
+@@ -300,30 +341,45 @@ static int aw99706_hw_init(struct aw99706_device *aw)
+ 
+ static int aw99706_bl_enable(struct aw99706_device *aw, bool en)
+ {
++	const struct aw99706_chip_data *chip = aw->chip;
+ 	int ret;
+-	u8 val;
+ 
+-	val = FIELD_PREP(AW99706_BACKLIGHT_EN_MASK, en);
+-	ret = aw99706_i2c_update_bits(aw, AW99706_CFGD_REG,
+-				      AW99706_BACKLIGHT_EN_MASK, val);
++	ret = aw99706_i2c_update_bits(aw, chip->en_reg, chip->en_mask,
++				      en ? chip->en_val : 0);
+ 	if (ret)
+ 		dev_err(aw->dev, "Failed to enable backlight!\n");
+ 
+ 	return ret;
+ }
+ 
+-static int aw99706_update_brightness(struct aw99706_device *aw, u32 brt_lvl)
++static int aw99706_write_brightness(struct aw99706_device *aw, u32 brt_lvl)
+ {
+-	bool bl_enable_now = !!brt_lvl;
++	const struct aw99706_chip_data *chip = aw->chip;
++	u8 lsb = brt_lvl & GENMASK(chip->brt_lsb_bits - 1, 0);
++	u8 msb = brt_lvl >> chip->brt_lsb_bits;
+ 	int ret;
+ 
+-	ret = aw99706_i2c_write(aw, AW99706_CFG4_REG,
+-				(brt_lvl >> 8) & AW99706_BRT_MSB_MASK);
++	if (chip->brt_lsb_first) {
++		ret = aw99706_i2c_write(aw, chip->brt_lsb_reg, lsb);
++		if (ret < 0)
++			return ret;
++
++		return aw99706_i2c_write(aw, chip->brt_msb_reg, msb);
++	}
++
++	ret = aw99706_i2c_write(aw, chip->brt_msb_reg, msb);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	ret = aw99706_i2c_write(aw, AW99706_CFG5_REG,
+-				brt_lvl & AW99706_BRT_LSB_MASK);
++	return aw99706_i2c_write(aw, chip->brt_lsb_reg, lsb);
++}
++
++static int aw99706_update_brightness(struct aw99706_device *aw, u32 brt_lvl)
++{
++	bool bl_enable_now = !!brt_lvl;
++	int ret;
++
++	ret = aw99706_write_brightness(aw, brt_lvl);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -361,7 +417,7 @@ static int aw99706_chip_id_read(struct aw99706_device *aw)
+ 	int ret;
+ 	unsigned int val;
+ 
+-	ret = aw99706_i2c_read(aw, AW99706_CHIPID_REG, &val);
++	ret = aw99706_i2c_read(aw, aw->chip->id_reg, &val);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -382,9 +438,12 @@ static int aw99706_probe(struct i2c_client *client)
+ 
+ 	aw->client = client;
+ 	aw->dev = dev;
++	aw->chip = i2c_get_match_data(client);
++	if (!aw->chip)
++		return -ENODEV;
+ 	i2c_set_clientdata(client, aw);
+ 
+-	aw->regmap = devm_regmap_init_i2c(client, &aw99706_regmap_config);
++	aw->regmap = devm_regmap_init_i2c(client, aw->chip->regmap_config);
+ 	if (IS_ERR(aw->regmap))
  		return dev_err_probe(dev, PTR_ERR(aw->regmap),
  				     "Failed to init regmap\n");
+@@ -399,7 +458,7 @@ static int aw99706_probe(struct i2c_client *client)
+ 	gpiod_set_value_cansleep(aw->hwen_gpio, 1);
  
--	ret = aw99706_chip_id_read(aw);
--	if (ret != AW99706_ID)
--		return dev_err_probe(dev, -ENODEV,
--				     "Unknown chip id 0x%02x\n", ret);
--
- 	aw99706_dt_parse(aw, &props);
- 
- 	aw->hwen_gpio = devm_gpiod_get(aw->dev, "enable", GPIOD_OUT_LOW);
-@@ -401,23 +396,39 @@ static int aw99706_probe(struct i2c_client *client)
- 		return dev_err_probe(dev, PTR_ERR(aw->hwen_gpio),
- 				     "Failed to get enable gpio\n");
- 
-+	gpiod_set_value_cansleep(aw->hwen_gpio, 1);
-+
-+	ret = aw99706_chip_id_read(aw);
-+	if (ret != AW99706_ID) {
-+		ret = dev_err_probe(dev, -ENODEV, "Unknown chip id 0x%02x\n",
-+				    ret);
-+		goto err_power_off;
-+	}
-+
- 	ret = aw99706_hw_init(aw);
--	if (ret < 0)
--		return dev_err_probe(dev, ret,
--				     "Failed to initialize the chip\n");
-+	if (ret < 0) {
-+		dev_err_probe(dev, ret, "Failed to initialize the chip\n");
-+		goto err_power_off;
-+	}
- 
+ 	ret = aw99706_chip_id_read(aw);
+-	if (ret != AW99706_ID) {
++	if (ret != aw->chip->id) {
+ 		ret = dev_err_probe(dev, -ENODEV, "Unknown chip id 0x%02x\n",
+ 				    ret);
+ 		goto err_power_off;
+@@ -414,7 +473,7 @@ static int aw99706_probe(struct i2c_client *client)
  	props.type = BACKLIGHT_RAW;
  	props.scale = BACKLIGHT_SCALE_LINEAR;
  
- 	bl_dev = devm_backlight_device_register(dev, "aw99706-backlight", dev,
+-	bl_dev = devm_backlight_device_register(dev, "aw99706-backlight", dev,
++	bl_dev = devm_backlight_device_register(dev, aw->chip->bl_name, dev,
  						aw, &aw99706_bl_ops, &props);
--	if (IS_ERR(bl_dev))
--		return dev_err_probe(dev, PTR_ERR(bl_dev),
--				     "Failed to register backlight!\n");
-+	if (IS_ERR(bl_dev)) {
-+		ret = dev_err_probe(dev, PTR_ERR(bl_dev),
-+				    "Failed to register backlight!\n");
-+		goto err_power_off;
-+	}
+ 	if (IS_ERR(bl_dev)) {
+ 		ret = dev_err_probe(dev, PTR_ERR(bl_dev),
+@@ -458,14 +517,30 @@ static int aw99706_resume(struct device *dev)
  
- 	aw->bl_dev = bl_dev;
+ static DEFINE_SIMPLE_DEV_PM_OPS(aw99706_pm_ops, aw99706_suspend, aw99706_resume);
  
- 	return 0;
++static const struct aw99706_chip_data aw99706_chip = {
++	.bl_name = "aw99706-backlight",
++	.regmap_config = &aw99706_regmap_config,
++	.dt_props = aw99706_dt_props,
++	.num_dt_props = ARRAY_SIZE(aw99706_dt_props),
++	.id_reg = AW99706_CHIPID_REG,
++	.id = AW99706_ID,
++	.max_brightness = AW99706_MAX_BRT_LVL,
++	.brt_msb_reg = AW99706_CFG4_REG,
++	.brt_lsb_reg = AW99706_CFG5_REG,
++	.brt_lsb_bits = 8,
++	.en_reg = AW99706_CFGD_REG,
++	.en_mask = AW99706_BACKLIGHT_EN_MASK,
++	.en_val = AW99706_BACKLIGHT_EN_MASK,
++};
 +
-+err_power_off:
-+	gpiod_set_value_cansleep(aw->hwen_gpio, 0);
-+	return ret;
- }
+ static const struct i2c_device_id aw99706_ids[] = {
+-	{ .name = "aw99706" },
++	{ .name = "aw99706", .driver_data = (kernel_ulong_t)&aw99706_chip },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(i2c, aw99706_ids);
  
- static void aw99706_remove(struct i2c_client *client)
+ static const struct of_device_id aw99706_match_table[] = {
+-	{ .compatible = "awinic,aw99706", },
++	{ .compatible = "awinic,aw99706", .data = &aw99706_chip },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, aw99706_match_table);
 -- 
 2.55.0
 
