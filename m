@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491396;
-	b=PRywm4pty1lfGcYICav3cVc38vNo5pMjhWzNJCOoYmcoI5AmCgCnlJXd6QcV68SrP8xc
-	 CMbgwyNmxPs4q1r8oYHr5NW6W5KRZsWeXJbRa0yaHcjAe6ReL4zfcFPwJtcbRt+SOLbGF
-	 mXA7ACxRUzNALnGW71jRre24eoDpxILLGYyIfgMCi35JlObe+n8fFzuwqBxjvlXAPcblg
-	 WpUqeJhJnk0h/e7Y1OSN/i20q02WYcrHFDPptwDUyAB69bPBa27CIW968cqw4pG8d1mRq
-	 EXf4OswQ5h19RugttTPgsJNXnmJsTXgUBTihMkDhO+NJDAG+CxAF0UFuBI4+94hh2vA==
+	t=1796491406;
+	b=WwhqmIj46314JnIaZ5dwUD9HS8OGOjQ7Sfw1/Dw0FV+L0SFd1bBdUqMxEYUg07mAOtHY
+	 DksS31iibI/gfGMCFysOrKJfX/EjLN+C3VbdZ7z3RJ7zATa1TdJn9zf/QLig7Lhdc87CZ
+	 u6te9nMfQF36QtdWvuMtga33L4LOoP/TK/7YMDEqea0wZ5Yj/AuxdAIvr2aWvR+pILdzy
+	 T3QGHMU65S+sEHEVwUUqpevZ3fBs9+BygL9U/3GxH2uYAMC+rxuytkZSvB56CStSY7Tt5
+	 37ON203GnUlg/+/YlbATGmPXN94ugWpvA9SKRhkOiX7OW4ExWnDICaNrQSgL7Evudig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491406;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QmERKC9f0+i9wU5JwZYUP0dx/2oTWp6klwZW+uhjZIk=;
-	b=kSgdCNneh7rHqp8UyMbByFTt2YuArRkRQ6PTXN3IuabYn7de4r0wuZVDoTESVxw4YNHl
-	 t1yRRKeyTOckqcoVdfkL2xLc7FGp4XlpKFz7Yo3gax620APPQrQfJOcfiGS0zu8SbCEaO
-	 YuXa1Se8N2FPp6r8TCe3M2yRAmXq0xoIielvUq1EBVEX/rR7ILUkCyRrtrbTG2kB+W0nU
-	 fP2qOZWk+yZHvMf6eMBOXr+JsGceViquzuc/gE5NvQQyRUsPU4YUfG2lJQX8k0M2YmCdN
-	 fIk1H+zIfYeceyt9O6iRYxq5u6rmTm81eq9EU0yz8mkTvEm1nIxDT6RJRJrLIxMnuvg==
+	bh=DTaWU23mT/0HFVdQY+E8j8+E8OVJoHi/rOjDtCwAyyU=;
+	b=es1va/PFr/hOKTVGHb7CCpddBbpVOsbS20IHhr+RngQSDYTyhHjhqpZwL+esur2S1QVS
+	 Eb+XZM0Jn+btq5Q94je8RF6jaGYWQQln6vtjXytgscQ/qd0FR4cC1AQSlsv3RRXQRHqHd
+	 L4gYdG/7bHsvCWMhi5eQGgSCLU4wIo7gDIRcJbXqHUyFKT04XedEXYUhBystoXzdho+f/
+	 WES7wSzZZZN+tlC+GVCp6QMnr3GCEOvB9XOtlfoE7vosC9q+fOx08w8KxGUaK0bVd/M/G
+	 R4rcnqzcl8+DLDjJWzcQcy3D/etBmb2BFBdfJLGbOiaM1zVs1zFOD+JRjakoqGhferg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GFkpkehD;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hi72ws1y;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B59AC606A322
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 17:23:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B59AC606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1875C606A330
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 17:23:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1875C606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GFkpkehD
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b487f44ee0so1317099a91.0
-        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 09:23:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hi72ws1y
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f0621eec70so15611545ad.2
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 09:23:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796491395; x=1797096195; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796491405; x=1797096205; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QmERKC9f0+i9wU5JwZYUP0dx/2oTWp6klwZW+uhjZIk=;
-        b=GFkpkehDPBOqLCPUnbL/dl/FKukQANNmml04vTuVTEjIXm1VuWA86/gANVhwK6REjD
-         DRhW18qc+XpBIpvVUQad7Rvf2nWsZVMQe/o2FBKT7PwVD7RsQXQz/SRCae1FoEjkyUnK
-         Uw6GivFFTh17sJURwFDCOZC9LDPb0M/96a45P2ZhoyzzATAff54FDBEZkQ4HCC9x4ZJW
-         /SeCP0wMIWB7GrNKv9cwIForbHWme5bXeOB/N/sAzL/bXon0mTDDK/7BWnthPa1s4uzo
-         bUMIoCJb2yA71sjWNtQVfSea1OsjKgO3FyiL+zK39unrkV1qE8GuJCI8Y66nhchdv0Vc
-         bk+w==
+        bh=DTaWU23mT/0HFVdQY+E8j8+E8OVJoHi/rOjDtCwAyyU=;
+        b=hi72ws1yG05zTQRdAT2wmhHQ+U72WsIV6gMYBE+cCoqdHFCQUFe617Y5uEyj/gFuRe
+         W3UWKtmPVxW90l+bb6N+1O+IkFOFkx/lMN+WlAJh2qZ4Vekc/S7QojxgKDeSXhhuMeMp
+         eNZm1HcJruEazLveWsPXR8wIHSUNgwhkevzu+3RGrjGPSwty3mzmkYCcHZVQZusGxxLS
+         UbsEpE/8wlYrSraPdr1YpJhw8NXLm7CGsBX2TuutDKd9CGDEHQDKJAzAtPBPi/6x61+Q
+         JPuU0cUXp9odUx40iU+z/7Up2OoBnY+3eDIIhzpCXEy1L77H4Bih18CrcUmnBjpWF39/
+         5igQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796491395; x=1797096195;
+        d=1e100.net; s=20260707; t=1796491405; x=1797096205;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QmERKC9f0+i9wU5JwZYUP0dx/2oTWp6klwZW+uhjZIk=;
-        b=UmKp7qOSEfALV5rfPi0xJMyFcB+MZ7lGhTwz26sTXb68XcdFYU5Vkx2zvyHEXzJSyJ
-         DoEiKMbiOeIv6JkgQPjzeAzveWoLnIeTCaN9dA3PGMAsBCz2t8cgIUEmUwhufOhy9jzp
-         E9Jhm9GlckbaP25xcJu1arQ3Leg61+npzq4HciST35ewk3WPW0IY/TMzdLnYaeNDFhPB
-         3BAMK49L7ue6WtzDjQk4Y9Zc9qjq/VeEZMHimUN90stHVK2MwgV2jD7laoW2UY+6lG/B
-         f4yYnvMPMbQIlqErOrVXpCpTGckdGXOmNFWaOA7Dya7ujh+qwpO5AkKUtC79+dTSnNRL
-         oo8w==
-X-Forwarded-Encrypted: i=1; AL+hErH56YZc0sAi8uCivnQLG8VSxCnHxi7E1aWVGfJ9bxkuXCT+u5psT6utZaPoVWX8AidsrYaIlwqCldcg@vger.kernel.org
-X-Gm-Message-State: AB4q+uFEMbsqgtu7BnDQIFCRTtiO14NbIB0L6srQI4q0jEigsvIXfIgv
-	zGlrz/5SukOR4kkEsr9T6mOz3Z2Fmh0+ETpAKki/bfUSNIakm0+der9E
-X-Gm-Gg: AZFdTZcxDbgxA0ATrO4AjZSvbrat4U2sP5xxZuoD6ueNym6tn/MG6HOmYfgzX16Gyps
-	x1axWlYWHAP/PEZzFDH44168EjgarbsVEW9sTUn13VU0LR7vOwHVl1HTJ54HcDhzV3jrd9d7kmC
-	HUhwr1ndKuBamH75tiYNJyqAPzbZP7eq6SC5iRjf4hhUCfYxwxk7QOaaG2R2yTHINHrCLmuEpGv
-	mjWv0Y8DqIl0z2xAe+pFMEvUj7XG7/XIsCTCdc8jiJ47HN/2Rypm3ESq36n7KCUGRZfxOJzjqNz
-	FbrRXAgwTX/hEmHYPvvFptZDPm6wlc9nLXec7ZGbXcVD3p5k7AxzhFR/EYnXaEzO5E7T6uq/kvu
-	tu56Ii2L4gTVVB4V4whAAjtF8Zzwx5VoHESyIUYTq095rrDVa4dqpLVqeiJcKhiUMVONbA0qSxt
-	vQfzMjKEKRxijYdu4bCrwUQsTILSsJeO/aCQ426mGr4X8FuytKnhJjBn0hLURHoOdz7iDHetoGa
-	/dsjcmk8eRywc61ymfSWA1aULVWyW3aw98tKSVqS4eG12Pq2TowLKh+kWtHwqT69nO0KKc65DvJ
-	FcQgGuC4u2X8j2lSiIX4JgMBTCehUXy/DvO1N49pqOgNlKWkG384QwupK8tmASkiXHoAzGoQqwI
-	OpAYcszBrSYKGHUuhr9KJl3JaknTY7auUPoXOoZ3kIZWI
-X-Received: by 2002:a17:90b:54c3:b0:3b0:ae41:2706 with SMTP id 98e67ed59e1d1-3b5e0553c02mr5062086a91.4.1796491395070;
-        Sat, 05 Dec 2026 09:23:15 -0800 (PST)
+        bh=DTaWU23mT/0HFVdQY+E8j8+E8OVJoHi/rOjDtCwAyyU=;
+        b=dNqmmfwa6RZ+/SHxpzb/RcBNvs3J2GCPT0T2eJXWlZDou0VthvFxnJFvEUuwLtwmVx
+         8kFA6Qp8I8BLOBWBs3opbw5do3RZxXeBGvyco9F5xhieYoyLE94xRdGXAFBE6RAcDvW/
+         pOQ4ixHXgfEAPsEuyoqTKl0i3ABEv2mEUyBUyL7Lsdg9gU2LzF+QFmvJAZpQRvERbB8A
+         7dYRZaOdsRw5ZWuQbrsxsvT6/ZgtqhLyL2FqcprNP0fEd3WX1KrxBTO1KL9rjC4xajTp
+         HXR6y1man9psLyV4C393dVnFUZ1S6zyG3GTvpNG79Sa7KddIaVFnK3cb1HZuUhs4PXza
+         Q42A==
+X-Forwarded-Encrypted: i=1; AL+hErHHH3EjyXw+pBXLMg+fmQaU+b4RzrVZFxhehiCWrRsvlq0aCrEJl8t++1kKAu6HkIQ+68sfqR10MEaX@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUNMZDQpI1CGrMXB3cIJxH7ccT+EQhFntlOTEM63FIecuHFOGL
+	ve4mClx/go9VSwHXv411eGJHEhs0c8BHaGIhlhjJ6rGqD+9mRpOMUHt3
+X-Gm-Gg: AZFdTZcHodK+dkGQ1ehEJIx6bU52JJQl9pbX3SlYFjZeQVlqvw4jhzygU1CnHXa8Dw6
+	7glNo0S8YBj+mBonkiPnKrV9MHy/Bkx7HbcJKnnfGnwTBtHfebFKYf6JmqA8jf7gu89FJWf/wyg
+	zssL9SBFmfLSJyPf+YeYGEynRl3rYotFeqcZH+1pAzJH0G+Wo/g1AXVzH1SzqZNI1J9c7spvKLN
+	s568qvDO+iS0WfFKqTE5zq6CcIOZedwrY8eKzyTnzP7k2uli6agbH4sByrNDDbW+AbnpGO3k0i7
+	mcswwxvV7ue4yfBeUyRnlrKI3OXGPVZJJWg6FwjeBQBfRpfz2V2eaqdi25WAaBWJ0vthBtAIk9q
+	li/dnNr/w4bWU7oBjQj5jvon4pqv7Mh3C2R/FT+gCXhWCYrua4bYWF42QvDDZHlEoY+VilKcG66
+	xGjCiQDP5a2ELgzPp4AnRRPTU7ddhxBvN2U6vBQp8FU7aFlhH8GRAvYhNcrwTgs3B8gVa/+wVgy
+	pAcaKG+xxXn6tTKskzJV00jBJVYBQx0tm+uYQ6upsrnL4LnZR6qDeeV7u4mb0FIs2BTotqPbCum
+	Ua+W+/rwWk3Fmfudh9SKraO9EL2f4U2POjCFMku3i2oFlxw31MgfgzJ0AlXx3h39LcpfnVwOfMW
+	gCxxt2AMv4Ui6NLtrkf23TPUBLUzTWYPFTtDXkU6oIprz
+X-Received: by 2002:a17:90b:4fc1:b0:3b5:32db:124 with SMTP id 98e67ed59e1d1-3b5e0549415mr5599828a91.9.1796491405488;
+        Sat, 05 Dec 2026 09:23:25 -0800 (PST)
 Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:f48e:f199:3436:a1e6])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm14863602a91.0.2026.12.05.09.23.10
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm14863602a91.0.2026.12.05.09.23.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:23:14 -0800 (PST)
+        Sat, 05 Dec 2026 09:23:25 -0800 (PST)
 From: Ho Jie Feng <hjf3108@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -100,9 +100,9 @@ Cc: netdev@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
 	Gleb Pesin <dormancygrace@gmail.com>,
 	Ho Jie Feng <hjf3108@gmail.com>
-Subject: [PATCH net-next 11/13] net: ethernet: mtk_eth_soc: add RT2880 support
-Date: Sun,  6 Dec 2026 01:21:50 +0800
-Message-ID: <20261205172152.3142989-12-hjf3108@gmail.com>
+Subject: [PATCH net-next 13/13] net: ethernet: mtk_eth_soc: add RT305x support
+Date: Sun,  6 Dec 2026 01:21:52 +0800
+Message-ID: <20261205172152.3142989-14-hjf3108@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205172152.3142989-1-hjf3108@gmail.com>
 References: <20261205172152.3142989-1-hjf3108@gmail.com>
@@ -117,75 +117,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The RT2880 frame engine is the one RT3883 has, with a single RGMII
-GMAC. Its checksum offload should work according to the datasheet, but
-the OpenWrt driver found that it doesn't, so leave it off.
+RT3050, RT3052, RT3350 and RT3352 have the RT3883 frame engine with a
+single GMAC, which is wired to port 6 of the embedded switch. It has no
+MDIO_CFG to force the link with, so use the MAC operations of MT7628.
 
-Add support for RT2880.
+Add support for the RT305x SoCs.
 
-Build tested only, as no RT2880 hardware was available.
+Build tested only, as no RT305x hardware was available.
 
 Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 ---
- drivers/net/ethernet/mediatek/Kconfig       |  2 +-
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 38 ++++++++++++++++++---
- drivers/net/ethernet/mediatek/mtk_eth_soc.h |  3 ++
- 3 files changed, 38 insertions(+), 5 deletions(-)
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 45 +++++++++++++++++----
+ drivers/net/ethernet/mediatek/mtk_eth_soc.h |  8 +++-
+ 2 files changed, 45 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/ethernet/mediatek/Kconfig b/drivers/net/ethernet/mediatek/Kconfig
-index 15a6468c57..48e9f72dc3 100644
---- a/drivers/net/ethernet/mediatek/Kconfig
-+++ b/drivers/net/ethernet/mediatek/Kconfig
-@@ -2,7 +2,7 @@
- config NET_VENDOR_MEDIATEK
- 	bool "MediaTek devices"
- 	depends on ARCH_MEDIATEK || ARCH_AIROHA || SOC_MT7621 || SOC_MT7620 || \
--		   SOC_RT3883 || SOC_RT305X || COMPILE_TEST
-+		   SOC_RT3883 || SOC_RT305X || SOC_RT288X || COMPILE_TEST
- 	help
- 	  If you have a Mediatek SoC with ethernet, say Y.
- 
 diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 33750f6b54..d442c33ee8 100644
+index d442c33ee8..e71607feed 100644
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -3678,8 +3678,11 @@ static void mtk_gdm_config(struct mtk_eth *eth, u32 id, u32 config)
+@@ -997,7 +997,7 @@ static void rt5350_mac_link_up(struct phylink_config *config,
+ {
+ }
+ 
+-/* MT76x8 (rt5350-eth) does not expose any MAC control registers */
++/* RT305x and MT76x8 (rt5350-eth) do not expose any MAC control registers */
+ static const struct phylink_mac_ops rt5350_phylink_ops = {
+ 	.mac_config = rt5350_mac_config,
+ 	.mac_link_down = rt5350_mac_link_down,
+@@ -1050,7 +1050,7 @@ static void rt2880_mac_link_up(struct phylink_config *config,
+ 		RT_MDIO_RX_SKEW | RT_MDIO_TX_SKEW, val, RT_MDIO_CFG(mac->id));
+ }
+ 
+-/* RT2880 family GMACs force the link through MDIO_CFG */
++/* RT2880 family RGMII GMACs force the link through MDIO_CFG */
+ static const struct phylink_mac_ops rt2880_phylink_ops = {
+ 	.mac_config = rt5350_mac_config,
+ 	.mac_link_down = rt2880_mac_link_down,
+@@ -3673,7 +3673,7 @@ static void mtk_gdm_config(struct mtk_eth *eth, u32 id, u32 config)
+ 	val &= ~0xffff;
+ 
+ 	/* take frames up to 2 KB, the RX buffer size */
+-	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_RT2880)) {
++	if (eth->soc->rt_jumbo) {
+ 		val &= ~RT_GDMA_JMB_LEN;
  		val |= RT_GDMA_JMB_EN | FIELD_PREP(RT_GDMA_JMB_LEN, 2);
  	}
+@@ -4293,7 +4293,8 @@ static void rt2880_hw_init(struct mtk_eth *eth)
+ 		FIELD_PREP(RT_US_CYC_CNT, clk_get_rate(clk) / HZ_PER_MHZ),
+ 		RT_FE_GLO_CFG);
  
--	/* Enable RX checksum */
--	val |= MTK_GDMA_ICS_EN | MTK_GDMA_TCS_EN | MTK_GDMA_UCS_EN;
-+	/* Enable RX checksum, else clear the checks that are on by default */
-+	if (eth->soc->hw_features & NETIF_F_RXCSUM)
-+		val |= MTK_GDMA_ICS_EN | MTK_GDMA_TCS_EN | MTK_GDMA_UCS_EN;
-+	else
-+		val &= ~(MTK_GDMA_ICS_EN | MTK_GDMA_TCS_EN | MTK_GDMA_UCS_EN);
+-	mtk_w32(eth, eth->soc->pse_fq_cfg, RT_PSE_FQ_CFG);
++	if (eth->soc->pse_fq_cfg)
++		mtk_w32(eth, eth->soc->pse_fq_cfg, RT_PSE_FQ_CFG);
  
- 	val |= config;
+ 	if (eth->soc->hw_features & NETIF_F_IP_CSUM)
+ 		mtk_m32(eth, 0, RT_CSG_ICS_GEN_EN | RT_CSG_UCS_GEN_EN |
+@@ -5140,10 +5141,10 @@ static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
+ 			  mac->phylink_config.supported_interfaces);
+ 	}
  
-@@ -4292,8 +4295,9 @@ static void rt2880_hw_init(struct mtk_eth *eth)
+-	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628))
+-		mac_ops = &rt5350_phylink_ops;
+-	else if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_RT2880))
++	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_RT2880 | MTK_RGMII))
+ 		mac_ops = &rt2880_phylink_ops;
++	else if (mtk_is_ralink(eth))
++		mac_ops = &rt5350_phylink_ops;
  
- 	mtk_w32(eth, eth->soc->pse_fq_cfg, RT_PSE_FQ_CFG);
+ 	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_2P5GPHY) &&
+ 	    id == MTK_GMAC2_ID)
+@@ -5191,6 +5192,9 @@ static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
  
--	mtk_m32(eth, 0, RT_CSG_ICS_GEN_EN | RT_CSG_UCS_GEN_EN |
--		RT_CSG_TCS_GEN_EN, RT_CDMA_CSG_CFG);
-+	if (eth->soc->hw_features & NETIF_F_IP_CSUM)
-+		mtk_m32(eth, 0, RT_CSG_ICS_GEN_EN | RT_CSG_UCS_GEN_EN |
-+			RT_CSG_TCS_GEN_EN, RT_CDMA_CSG_CFG);
+ 	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628))
+ 		eth->netdev[id]->max_mtu = MTK_MAX_RX_LENGTH - MTK_RX_ETH_HLEN;
++	else if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_RT2880) &&
++		 !eth->soc->rt_jumbo)
++		eth->netdev[id]->max_mtu = ETH_DATA_LEN;
+ 	else
+ 		eth->netdev[id]->max_mtu = MTK_MAX_RX_LENGTH_2K - MTK_RX_ETH_HLEN;
  
- 	mtk_w32(eth, RT_PSE_RESET, RT_FE_RST_GL);
- 	mtk_w32(eth, 0, RT_FE_RST_GL);
-@@ -5840,6 +5844,31 @@ static const struct mtk_soc_data mt7988_data = {
+@@ -5851,6 +5855,7 @@ static const struct mtk_soc_data rt2880_data = {
+ 	.required_clks = RT3883_CLKS_BITMAP,
+ 	.required_pctl = false,
+ 	.pse_fq_cfg = RT2880_PSE_FQ_128Q,
++	.rt_jumbo = true,
+ 	.version = 1,
+ 	.tx = {
+ 		.desc_size = sizeof(struct mtk_tx_dma),
+@@ -5869,6 +5874,30 @@ static const struct mtk_soc_data rt2880_data = {
  	},
  };
  
-+static const struct mtk_soc_data rt2880_data = {
++static const struct mtk_soc_data rt3050_data = {
 +	.reg_map = &rt2880_reg_map,
-+	.caps = RT3883_CAPS,
-+	.hw_features = MTK_HW_FEATURES_RT2880,
++	.caps = RT305X_CAPS,
++	.hw_features = MTK_HW_FEATURES_RT3883,
 +	.required_clks = RT3883_CLKS_BITMAP,
 +	.required_pctl = false,
-+	.pse_fq_cfg = RT2880_PSE_FQ_128Q,
 +	.version = 1,
 +	.tx = {
 +		.desc_size = sizeof(struct mtk_tx_dma),
@@ -197,7 +225,7 @@ index 33750f6b54..d442c33ee8 100644
 +	.rx = {
 +		.desc_size = sizeof(struct mtk_rx_dma),
 +		.irq_done_mask = RT_INT_RX_DLY,
-+		/* no .dma_l4_valid, the GDMA doesn't check the checksums */
++		.dma_l4_valid = RX_DMA_L4_VALID_PDMA,
 +		.dma_max_len = MTK_TX_DMA_BUF_LEN,
 +		.dma_len_offset = 16,
 +		.dma_size = MTK_DMA_SIZE(2K),
@@ -207,35 +235,55 @@ index 33750f6b54..d442c33ee8 100644
  static const struct mtk_soc_data rt3883_data = {
  	.reg_map = &rt2880_reg_map,
  	.caps = RT3883_CAPS,
-@@ -5898,6 +5927,7 @@ const struct of_device_id of_mtk_match[] = {
- 	{ .compatible = "mediatek,mt7981-eth", .data = &mt7981_data },
+@@ -5876,6 +5905,7 @@ static const struct mtk_soc_data rt3883_data = {
+ 	.required_clks = RT3883_CLKS_BITMAP,
+ 	.required_pctl = false,
+ 	.pse_fq_cfg = RT3883_PSE_FQ_256Q,
++	.rt_jumbo = true,
+ 	.version = 1,
+ 	.tx = {
+ 		.desc_size = sizeof(struct mtk_tx_dma),
+@@ -5928,6 +5958,7 @@ const struct of_device_id of_mtk_match[] = {
  	{ .compatible = "mediatek,mt7986-eth", .data = &mt7986_data },
  	{ .compatible = "mediatek,mt7988-eth", .data = &mt7988_data },
-+	{ .compatible = "ralink,rt2880-eth", .data = &rt2880_data },
+ 	{ .compatible = "ralink,rt2880-eth", .data = &rt2880_data },
++	{ .compatible = "ralink,rt3050-eth", .data = &rt3050_data },
  	{ .compatible = "ralink,rt3883-eth", .data = &rt3883_data },
  	{ .compatible = "ralink,rt5350-eth", .data = &rt5350_data },
  	{},
 diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-index 72d0a9566e..fbcdcbd849 100644
+index fbcdcbd849..716dac1536 100644
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-@@ -55,6 +55,8 @@
- 				 NETIF_F_HW_TC)
- #define MTK_HW_FEATURES_MT7628	(NETIF_F_SG | NETIF_F_RXCSUM)
- #define MTK_HW_FEATURES_RT3883	(NETIF_F_SG | NETIF_F_IP_CSUM | NETIF_F_RXCSUM)
-+/* checksum offload doesn't work on RT2880 */
-+#define MTK_HW_FEATURES_RT2880	(NETIF_F_SG)
- #define NEXT_DESP_IDX(X, Y)	(((X) + 1) & ((Y) - 1))
+@@ -1180,6 +1180,8 @@ enum mkt_eth_capabilities {
  
- #define MTK_PP_HEADROOM		XDP_PACKET_HEADROOM
-@@ -665,6 +667,7 @@
+ #define RT3883_CAPS  (MTK_RGMII | MTK_SHARED_INT | MTK_SOC_RT2880)
  
- #define RT_PSE_FQ_CFG		0x40
- #define RT3883_PSE_FQ_256Q	0xff908000
-+#define RT2880_PSE_FQ_128Q	0x80504000
- 
- #define RT_CDMA_CSG_CFG		0x80
- #define RT_CSG_ICS_GEN_EN	BIT(2)
++#define RT305X_CAPS  (MTK_SHARED_INT | MTK_SOC_RT2880)
++
+ struct mtk_tx_dma_desc_info {
+ 	dma_addr_t	addr;
+ 	u32		size;
+@@ -1257,7 +1259,10 @@ struct mtk_reg_map {
+  * @foe_entry_size		Foe table entry size.
+  * @has_accounting		Bool indicating support for accounting of
+  *				offloaded flows.
+- * @pse_fq_cfg			PSE free queue config of the RT2880 family.
++ * @pse_fq_cfg			PSE free queue config of the RT2880 family,
++ *				0 keeps the reset value.
++ * @rt_jumbo			Bool indicating that the RT2880 family GDMA
++ *				has a jumbo frame limit.
+  * @desc_size			Tx/Rx DMA descriptor size.
+  * @irq_done_mask		Tx/Rx irq done register mask.
+  * @dma_l4_valid		Rx DMA valid register mask.
+@@ -1279,6 +1284,7 @@ struct mtk_soc_data {
+ 	bool		has_accounting;
+ 	bool		disable_pll_modes;
+ 	u32		pse_fq_cfg;
++	bool		rt_jumbo;
+ 	struct {
+ 		u32	desc_size;
+ 		u32	irq_done_mask;
 -- 
 2.53.0
 
