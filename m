@@ -1,100 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796493023;
-	b=pyAT2ha3e0ioAamIl/1qcFdq3QJV1Z9PbSZIHUEsxO+7JjEGiTiTD7XES/+13mkueCaH
-	 8nJecD2E+7ZcsWZslhJ/h3QVxaXxXwVrCwgX5/ajLCYkcosdzoOBuKsoKJXF9bvXyrc4B
-	 TTInOeh5LL9FketQm+tZBS1dphULAlhcHNRVDAdo+iyxHRelIpajX76X8jpIlgpe9VxZp
-	 gxvrOQMr8MfAW4d05L/mhcYPBVeNOs9t31hV964zbEc3hGKnWX3G6JsSZ1ffsnzZTqRBf
-	 FFmb7TqD1DNE7NQtLItb3cGedfviSHw51dofnDGXHLjRtPmzHMyfo29v+G6+98Ci36Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493023;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=;
-	b=OgfSULiZqac2zw6jOct7hvD3HV+DKvLYz+fUAe/jjNE28q9LrADrOtI3TwfhP2TExp9O
-	 bqnce1A3lTgkDptRnlSFxfgfFykvqYeoYyeen8JviHnSIQBMPl/3fvMtYtWxXVEL5aWaO
-	 GVFNbaYz0XTNV5THAggQbDFIWnYHuJXbpbLbr+T+uaoTwUmDkkjgaNjUqT6psrVtGvCfD
-	 vGf3FFLD8Y8CUvW8ef4QiCRDB7VfScS/iz81fOJpxy/hFtb7xsfWHkB06hXhJyl5FZVpI
-	 sLTc8eZDo2OxlLNe1ulPVGEEE0q1bw3DFjVpQXn3XQvThSGDED4py3YXkkFLbXrh8kw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VIFmDG21;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.50
-Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796494093;
+	b=vVSk4kU7ubGiBPJsPGZAfmjy/UgLiF4Dqjc8zLlgOwhYHwID8+4VnuXYL+Zry0tckKlF
+	 vNtXiuZ8aZYhyX2rwz13e6010BHnEdFL9bQVYLbZ7Vx9pz9UfGFVOXzRIc/tfqiTF5e8p
+	 mgsGkMQERUrjoFHd3SE2kr1zMIxrltHav1iE5FYEnVGUARpRgRCPINLrkbdrKxLvi28As
+	 0ogyuCDweD/QaQXC8P6xJWfFI6yYrb2HFPWMPhOR/GKnmJT98eDV5s0gIPRuJYqEwgadb
+	 w8G7mdkDMip/H1S0LfTCgHgeJKOhbBsspxI5qCMnXZc+hlfTeWY/26lwgxIFbgzd7hw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796494093;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=R/XUX7q5TJR1NsJo7RAE0PAPOtqvUM5C8YE/e8uEoNI=;
+	b=qkKkqPReoWScMsQ77TcQURZXo8W7GSR0nB5TZn4ykHKxvlJI2SAw7A7YuLMne/Em1eWQ
+	 BZWFtuQemgsimgreVcKeFBIEW6cQwk51jAuQMFW9V/BX02h8CjVZh4Tr7Xi0BXIVrpIwD
+	 dUPPruyZ1W8cnSH7milImJwOUvgV3ngofcYA3eb/p+DadrDgjzj/PMKvaQE7LKd1kDq7e
+	 TQ3miEmrdUB6zl8QHfopGiXkp43lRq7NB+f+L3bYon1FsSM/GeSEkP22kVOScsjzHbe1V
+	 GcotP3p2nWytg1DFzyIJFPZe6+dRoDnIXEyQNfzGaGIx0nxrTbUM7fjZ4HCgpzHqFRA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZBP8yWst;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 669C5606A330
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 17:50:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 669C5606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C9C0606A322
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 18:08:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C9C0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VIFmDG21
-Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-4adea5b7a2fso729425fac.2
-        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 09:50:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796493022; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Tdc2FFOPIeJWZK8+hQ5MZtBGHQPw8MvUIpg15mjNhVXWMwVicCakHelc/SA2gNc1W+
-         mIUzEWo0yG68goZ+/I8kst6/WTHiFNPNizvPDLOVOie7Q2MnAZ7sOOgvYgNym8svd04T
-         hTze4EFIePquz5p3Qu0OQpgwYyZlKjzaxGE1Tn6lfCtbXiLmmrJUGpWeW78rTAdDmre2
-         kRJ7/sZ+mF0ErM6yJlN7FOJwpAb3UBJv+nqfYxp5D1CzEe4+cy8oDs8QBqisd+fCysQb
-         1wuB/nblU6zRve0tG2jwnQ9BEiIk56TJqp1KInnQh1pmb7WeNK6emRtTNOxx2LMVlhJZ
-         GjaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=;
-        fh=tHOobxC95awa67TJTVSoIrKnvVTmeetMY34oE4dDLqU=;
-        b=DC4KZOPMzlpSXWNdgdRDzjQcdBRv8tyKC1ylRerWYlRg6GM92GvSlA2wmtKtJjq2Jn
-         Ee06Y69wGDTLMLXyVA1iqbbJirq+7IJ+lU6kLtlN0QOCTBg/xgdOyiPhHTB7cMU1HU3W
-         5gBG5+Am3Nq6IYC0Usm2DneSckQMrUPGk5uNsO3CkYi1ttp19GGWgoqt6N0dA8Ngvsgq
-         WyWicKoq1IfU3YoTs5DnvVxTsUFR6z2Cmx1LCMxi5q5Bpv+rEi3kfw1aiW7FobscELYH
-         Zm64vZuLw0D3axIXgeD0bzoyLIcPkC8SPFR9ZllD7c1JS6F3C53b3BQ9/nunvBEKMtQU
-         lfXA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796493022; x=1797097822; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=;
-        b=VIFmDG21PNiXurKJEMn+A9tMec7w90idm9LMnYan5V0lfsUS/7LwemIlq6/qSx6oiL
-         TFCkWBT3rG/Jd9sS66B2uJFGphkBjJz1i9G6ei3JnCmRXkGzdIHRf3ITL8WmZgTNEzfa
-         RiBO6TFgXkaDtr0NEFZkOgQXUBIarJh5PkYYsFkVaTZJMBoJf800NnK7h/xjyrGQJj8+
-         wSu0d8WkAPol/YVgMb3io57Kl/uabHIF2iwCsj+OAARKtN98SRNTSUNE0cu0Uu41lAzl
-         n1zAf22YuE841iAbwiIjOHYGc9kmtBdOr+uhm59LfWKbhgZrIagTkiq/KSN3okk56YpS
-         YVDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796493022; x=1797097822;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=;
-        b=eeHHmAMQPVao/EtiIMjXn7TJiJjVgmcpphNVs/zeFlw+738zagU0iSTjLruIb2/96t
-         Hdmf2SJ4nClOhpXytX+e6H8Yqgbg6fKej0fOdgSYAMAsDY6svKr5BdM7cXgaH4Cto251
-         rrwGzY0++tlykQN0EHxU6sxz5mJJrCyoCjKjKTEIbSRppaenNHOQHOS68LI6s8ntkojH
-         szJD6hZusYLhdPaK9MX6eKgJL67Ylaj2P34PE2On5WJj7RIyjm+Qunv4eKoAs0t/Hhd0
-         GX7jh8KO3tUy8dd32jBg9Lt5JvTaPlWUMXdnmtEO6wo91T8lRnjfwhBB0xB+XW3NFtRr
-         o8Xg==
-X-Forwarded-Encrypted: i=1; AL+hErGiZ+NB2OIwXbEDWwnzYrtQWXHAoRyrvOWRDLC+NAs/eu6YlWBcozqrCn3wscwZBX1XTAMG4N5/GNOr@vger.kernel.org
-X-Gm-Message-State: AB4q+uE34nHyLWhJAXfMnUEV5visvTdg9urJ+aF2w7rMlEoH/lrAvccz
-	B+Zd9V9/oDqVCgOSjikBym8eQf7LeY1zsZoeBV0dJMQkB75IMbImu2ewplb4gg/QEfpSHz2mwpO
-	E0wmjTQ2srDrcEvUwgbZ5BLwWLWNFOo1JgOHD0IzzYQ==
-X-Gm-Gg: AZFdTZdQvnERZC1Tx1YvYt1O/0vBetvxri3BaftWQReGEguIx4NIsOEJ4I7REVxK6Oz
-	oOm6zZiJ9Jwk5OhP1MK3u9Z8dfTjyAnFCvLqboA/U3XwpxHllWuct5qz+5gmkzWBU0z3jUqqWmO
-	miAgy6uVnGkkAumAVqXb/62UJk/7oMlY1YTveNpSJBAInhXji2BFpJP9YfDMakYG+gIi+Rrv/j4
-	F48V5jR93LVXNXfBp6ifkaoJw0S55iafhL8MKBgVhE0n0K4a3ORXaOwVNAX00sOpKP+y+LOCO6P
-	6NJWtodWFYY1/iq7kwmgi1v/25ESl+ROEkDOwQayxPqnVdjOX5dSWMfH02hT70o6F07PxeBzvfQ
-	WFNjr36LiqSV8JXbvVr1Rn0v2Ri83ZCM7Zxbljme1lOHHoH6OhA9jEdCJYNUZj0VrN8MlKDnpyO
-	Ww+8C35Q+t0iSrnxp5NSPwwBw3EGDkhJg=
-X-Received: by 2002:a05:6870:2f0b:b0:475:e2e9:4f55 with SMTP id
- 586e51a60fabf-4e3d6608462mr5076824fac.35.1796493022393; Sat, 05 Dec 2026
- 09:50:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZBP8yWst
+Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
+	by cmsmtp with ESMTPS
+	id ZXPhxEdGkyb4YZuBAxZxqD; Sat, 05 Dec 2026 18:08:13 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ZuBAxNAbLZHbuZuBAxl6pe; Sat, 05 Dec 2026 18:08:12 +0000
+X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b14530c
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=NEAV23lmAAAA:8
+ a=hzGXtpNrAAAA:20 a=UtKbHMNHlESTDrwYSLIA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22 a=bA3UWDv6hWIuX7UZL3qL:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=R/XUX7q5TJR1NsJo7RAE0PAPOtqvUM5C8YE/e8uEoNI=; b=ZBP8yWstGPcG
+	UPBpSIDbRgXXSFL3v4lBu1ttM5sUZHh7fhbAOfO2CWflnoBAbfT8poEs9RLIqFKt8B5YyxmXXHLUx
+	VsEZcPhIisv1BK+yysGaWlnQhr1KeJoDt3CeeEW+IiQ0w+v+suFfh0bzEUqkX3/C4OkfHWmxG62Xz
+	AzEbeMZXNVLC5W4j4lPV+9jaZ52XCx/Q7UkBXJx5uuV/8HOz96cgxZ1pwXWYekUjI99F9n5shp5Xp
+	qg/nPc65ZgHRff8jNBXs6C4tlpvKVKgrGxUBdItjgwfxygrO6oblGclQe/gzHePUK+vTSvFDk31Fe
+	mKFYJ91uIySBTwsMByfNwQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:46850)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xZuB9-00000000jBa-34YV;
+	Sat, 05 Dec 2026 23:38:11 +0530
+Message-ID: <9255c16e-0f61-49d6-97c2-a2cc5a3bb59d@roeck-us.net>
+Date: Sat, 5 Dec 2026 10:08:10 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,49 +76,168 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205172152.3142989-1-hjf3108@gmail.com> <179649173545.3305.17875935913926139200@kernel.org>
-In-Reply-To: <179649173545.3305.17875935913926139200@kernel.org>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Sun, 6 Dec 2026 01:49:44 +0800
-X-Gm-Features: Aa3M54pB2BYr7vmtbB8baJoJkTWsds9DQJDCrWgye1vOdvfW94gBEOoReYcISyA
-Message-ID: <CABOQOSWBFS-gZSFbm0v4CD3k8+sSh=-mYjat+_N_ORWakfvKqg@mail.gmail.com>
-Subject: Re: [PATCH net-next 00/13] net: ethernet: mtk_eth_soc: add support
- for RT3883 and related SoCs
-To: netdev-bot+sinfo@kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] Add the Exynos7885 watchdog
+To: David Virag <virag.david003@gmail.com>,
+ Paul Menzel <pmenzel@molgen.mpg.de>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Peter Griffin
+ <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
+ Umer Uddin <umer.uddin@mentallysanemainliners.org>,
+ linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
+References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+ <c8862d7bcf900f7fe10a2b7ce41db083e22d251f.camel@gmail.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <c8862d7bcf900f7fe10a2b7ce41db083e22d251f.camel@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xZuB9-00000000jBa-34YV
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:46850
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 3
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfPHk3EILO8QcvSgB3+wNRY+SqGRSMIWZ4OB5V8JfjvFp2TEEpZcQvIKtMFf7Jvb0HvEhDatRTJjc7/9c/JTCYs6HaRtBGCv+IpSDYtRhTDxoMjpSOMaU
+ ylEPqlzJXkKMCeyZwONrggRRMnaelzFChNITTZbOujGuC/2uAVqPf9gN9MhrOnqAZGUGh/RtCCH5Zhuk8uYwbWPT2B843w5pJeLulAkqiaiAo1gKM2EyDRSr
 
-On Sun, 6 Dec 2026 at 01:28, <netdev-bot+sinfo@kernel.org> wrote:
->
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
-Only the first commit is a fix, and is obtained from the github link.
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
-Other patches do not seem to affect existing chip support, only the
-new RT3883 added here.
+Hi,
+
+On 12/5/26 08:44, David Virag wrote:
+> On Fri, 2026-12-04 at 18:48 +0100, Paul Menzel wrote:
+>> The Exynos7885 has the usual Samsung watchdog at 0x10060000,
+>> controlled
+>> through the PMU like on Exynos7, but with bit 24 in DISABLE_WDT,
+>> MASK_WDT_RESET and RST_STAT. Add the compatible, the driver variant
+>> and
+>> the SoC node (disabled).
+>>
+>> The values come from Samsung’s kernel source for the SM-T510 (Linux
+>> 4.4) [1]: the samsung,exynos8-wdt variant of s3c2410_wdt.c, which the
+>> SoC uses, with mask and reset status bit 24 [2], and the watchdog
+>> node
+>> of the SoC device tree [3].
+>>
+>> Patches 1 and 2 are for the watchdog tree, patch 3 for the Samsung
+>> SoC
+>> tree.
+>>
+>> Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510) with a
+>> board device tree that enables the node (not upstream yet – it is
+>> meant
+>> to share a dtsi with the SM-T515, exynos7885-gta3xllte): the timer
+>> runs
+>> and is petted through /dev/watchdog, an unexpected close resets the
+>> SoC
+>> after the 60 s margin, and RST_STAT bit 24 shows the watchdog reset
+>> in
+>> the next boot. dt_binding_check, and dtbs_check of the Exynos7885
+>> boards with the node enabled, report nothing.
+>>
+>> I found no other work on this watchdog on the lists.
+>>
+>> Claude Code (claude-opus-5-5) helped with this series: it looked up
+>> the
+>> values in Samsung’s kernel source and device tree for the SM-T510,
+>> wrote the changes and commit messages, ran the checks, and ran the
+>> tests
+>> on the tablet. Each patch carries a note saying so.
+>>
+>> [1]:
+>> https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/tree/00e4b9481434f9b0b644925a9bb2feaf3940219d
+>> [2]:
+>> https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b9481434f9b0b644925a9bb2feaf3940219d/drivers/watchdog/s3c2410_wdt.c#L181-L200
+>> [3]:
+>> https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b9481434f9b0b644925a9bb2feaf3940219d/arch/arm64/boot/dts/exynos/dtbo/exynos7885.dts#L1976-L1984
+>>
+>> Paul Menzel (3):
+>>    dt-bindings: watchdog: samsung-wdt: Add Exynos7885 compatible
+>>    watchdog: s3c2410_wdt: Add Exynos7885 support
+>>    arm64: dts: exynos: exynos7885: Add the watchdog
+>>
+>>   .../devicetree/bindings/watchdog/samsung-wdt.yaml    |  4 +++-
+>>   arch/arm64/boot/dts/exynos/exynos7885.dtsi           | 11
+>> +++++++++++
+>>   drivers/watchdog/s3c2410_wdt.c                       | 12
+>> ++++++++++++
+>>   3 files changed, 26 insertions(+), 1 deletion(-)
+>>
+>>
+>> base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+> 
+> For the whole set:
+> 
+> Exynos7885 has two watchdogs. The other one is present at 0x10050000
+> like on the Exynos850. The IRQ I haven't tested but I suspect it to be
+> 232. As for the PMU registers, I currently have no information.
+> 
+> This is the reason I haven't submitted WDT patches so far, as the other
+> WDT is kind of undocumented currently.
+> 
+> If information on this gets discovered, then at least the DT bindings
+> will probably be wrong, as samsung,cluster-index will be needed.
+> 
+Sorry, I don't immediately see the point you are trying to make.
+Does the existence of another watchdog in the hardware in any way
+prevent, impact, or even influence adding support for _this_ watchdog ?
+
+Thanks,
+Guenter
+
