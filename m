@@ -1,64 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796430025;
-	b=V3nu7S8iLwzGLUEjsxz+RVYYBDRxG/CsFspr/GMrEvBIpf8p1ZXaW4o+xcidaTbgy5Em
-	 eqSTIbvaa943SHN42y/j9cScp3Ixyt3nqB+A6secOuFyM2DPkXJhNn+Xn3VxK/uJ4CwRU
-	 Ua8Na1ndn5W1IUGaHE9MPDGYXt6QrEKqRjJheCD/DXMNyPzmPL+jPZc7+Ad5cKNiBOjTc
-	 5ABfZJiAZiWtTbt6nv7QYZ1EPldsrEF6InmH66z7i0/OXeuPUn6xzH3gJZ7sDvjyAzJZ1
-	 FdNrJZ6l4rr4hVakZawTy97Pi4p8GDeh0gB9Vi7AimMfebBytnc+HgX8qy8M/IxicEw==
+	t=1796430102;
+	b=LLrXxEBr4gRrBH6oufwHRctxA3zwRdZNnaVXLdisNpMYTv0jdv5V9wBHzuYuRb2EDiN2
+	 FvVZNL7EeVhnLYDoK0l+ENMKYVhkpmVVZ26T4Ly9Iu6Aosu27hgLjF+2KLgm7ZGGhSDX6
+	 +Mual0JbrctBL5K1fAlfxt4Q/d3vC5B8irRvLvYBNd6wKt6rQEEsvzotX2wJi9jpwQqfa
+	 f4rIZtV7rkJ3JGHCRkcONhOXeE/ynfk2LgDOaG24n/rNniruDkfjZ89OsBtLhSBtx+jmR
+	 x1qGJqqiPLB8Kap+6B8vgPwxzqfdcN1bemoVay5IvVQ7bDmRnHUdqLWthsul0YXRdGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796430025;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BD8MbL6HUv9RHzIuT4ngueO1DGd97qjEjsy/dYys3Lw=;
-	b=tE0uvDKxtcEzwHh0o1erbyXL+RACSAXIeGL0XsvmTltekktJkQLhAQpvHJrpR0MVc4cT
-	 QyKsmI5huIioR2iEskyq04TANFva+jMLxnF6VjZnLlt9gBQVPDoVtjqfkK6A46nk5YUXj
-	 RivrqEAdQUvfVullBLoNzvsS3O1u0ZRXN5Xa1CkZ9LRcBeK6KaUly0j+kosPgHXzRSlFZ
-	 BedNLxUMKK/CH4iuED07dOzDrfiEUX069qbz5Yv/hfEaxAzXFAdMBqOzUo2hSVzDbRgQ+
-	 H4drzdggiwf8+hqU0x3NKVj1lr2hCTyjniv13biB/UVXFdWCqPKOzV+HnJat/pv5t7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796430102;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=iXeUnY85DAcqMMd4NvyFHGYpasy0YVe2QuEgimOoOhg=;
+	b=0S/dClzEkqj4OsNEC4uZ+p3xZVsgPzoO/hvcbIC8LBdjBViyAt+knapXKSJWp1LgTFv6
+	 jSEk46Ysr10XLLQ++WHpFY5k2CV4qOtSSoqBk6szagKSYfDaQnveTrRscgN/rdLAbD4zo
+	 VIHkSqXhfFLtvrlEJ3PBIS30aKuTmy3NSxL+wGiCZ5Awt06Yzw/jmGd1Geq2Fjh1X+f5e
+	 zz/DuiiRNFpmisFidVyJv/TNVW4rU8c2ReQDAQUi17P45jgvd1qVowgO+yT6TUuYI5p/S
+	 jaHuKIeWnMyrpo040Fm3+fLLyN8MehpDCNPVIuEdCWM9faQBCvzyBqvlKZQkbGRjqBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YaYLdfgT;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 90CDA606A322
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 00:20:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90CDA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFcbL9nq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D711A606A322;
+	Sat,  5 Dec 2026 00:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YaYLdfgT
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A782814BF;
-	Fri,  4 Dec 2026 16:20:20 -0800 (PST)
-Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id AF0BF3F7D8;
-	Fri,  4 Dec 2026 16:20:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796430023; bh=T+wXMWNRgbLo+uSg3Q5LfCdCIk46gGLZUrSdgMlr4xg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=YaYLdfgTdlWFRvpvDf9+MjCy4TLiN1LaMK7bacHCx6KjBZxxbxS/7KGGH8sp2Fw0G
-	 Irou1rHmeT9FF7M5DAhtWQP/1oeCJaElyxSJmt2/uUTbSxB87MLPmoQkMu8x5B1E0o
-	 ME1g9QXTgFWGtJVLHYWIfA8lYSmrvIw2ajNwBja8=
-Date: Sat, 5 Dec 2026 01:20:05 +0100
-From: Andre Przywara <andre.przywara@arm.com>
-To: Chen-Yu Tsai <wens@kernel.org>
-Cc: Jernej Skrabec <jernej@kernel.org>, Samuel Holland
- <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Cristian
- Filipescu <filipescu.cristian@gmail.com>, =?UTF-8?B?T25kxZllag==?= Jirman
- <megi@xff.cz>, =?UTF-8?B?Q2zDqW1lbnQgUMOpcm9u?= <peron.clem@gmail.com>,
- Jagan Teki <jagan@edgeble.ai>
-Subject: Re: [PATCH 8/9] arm64: dts: allwinner: h6: orangepi: Drop board
- model and compatible from dtsi
-Message-ID: <20261205012005.7cde7879@ryzen.lan>
-In-Reply-To: <20261204171319.745792-9-wens@kernel.org>
-References: <20261204171319.745792-1-wens@kernel.org>
-	<20261204171319.745792-9-wens@kernel.org>
-Organization: Arm Ltd.
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFcbL9nq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA5741F0092B;
+	Sat,  5 Dec 2026 00:21:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796430102;
+	bh=iXeUnY85DAcqMMd4NvyFHGYpasy0YVe2QuEgimOoOhg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JFcbL9nqcKqfnNaP9DFITCzNMi5DjjcgI6+PeWOIkhY4ApmBgZjcZ/qb2GFqq1mNO
+	 kjZcCvB/nD3ueJ6IGQqo65SNBY12Ebp/LEAY8lAwVO5MbPk0sMlGFQ6NaGrwRRhQp+
+	 +CnwXfyTg6rDWrscL9xyIXIe8VbxuvPdX5eozl++hDPhPS8SK5BfR/1dufVtgi56qU
+	 nodTfivy/gkHhonJ+EIpEZQO+TOFO0aFJf+eujtVO7l+9uOPWakycTZyVOTMIiTOHU
+	 9scDsnGoNPZq6agOQapFrmGbTE13aS71QE6JiUJmo5VgHMD4al5mVCua/96elRpVq1
+	 BUdsw5GabtqyA==
+Date: Sat, 5 Dec 2026 00:21:36 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
+Cc: robertijtsma@gmail.com, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Matti Vaittinen
+ <mazziesaccount@gmail.com>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, Krzysztof
+ Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Andy Shevchenko
+ <andriy.shevchenko@intel.com>
+Subject: Re: [PATCH v4 0/2] iio: light: add support for ams OSRAM TCS3430
+Message-ID: <20261205002136.065af4f5@jic23-hlaptop>
+In-Reply-To: <20261128-iio-tcs3430-v4-0-14d03e411f8e@gmail.com>
+References: <20261128-iio-tcs3430-v4-0-14d03e411f8e@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,47 +68,118 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat,  5 Dec 2026 01:12:58 +0800
-Chen-Yu Tsai <wens@kernel.org> wrote:
+On Sat, 28 Nov 2026 21:40:46 +0100
+Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org> wrote:
 
-Hi,
-
-> Every board DTS including sun50i-h6-orangepi.dtsi sets its own model
-> and compatible properties. Remove the leftover OrangePi One Plus
-> model and compatible from the common .dtsi file.
+> Add Devicetree binding documentation and an IIO driver for the ams OSRAM
+> TCS3430 ambient light and CIE 1931 XYZ tristimulus color sensor.
 > 
-> Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
-> all four DTBs are identical.
-
-Yes, all boards define the model and top level compatible string, so
-this patch is fine:
-
-> This patch and commit message were drafted by Antigravity (AI coding
-> assistant) based on the board schematics and user direction.
+> Tested on Microsoft Surface Pro X SQ2 (SC8180X), where the sensor is
+> connected on I2C at 0x39 and used for ambient light sensing.
 > 
-> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
-
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-
-Cheers,
-Andre
-
+> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 > ---
->  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi | 3 ---
->  1 file changed, 3 deletions(-)
+> Changes in v4:
+> - Expose IIO_CHAN_INFO_SCALE via info_mask_shared_by_all across both the
+>   illuminance and intensity (X, Y, Z, IR1) channels since hardware gain
+>   and integration time scale all channels together (Jonathan Cameron).
+
+This wasn't quite this simple - I probably didn't add enough info so sorry
+about that. The key bit is in
+
+Documentation/ABI/testing/sysfs-bus-iio
+
+What:		/sys/bus/iio/devices/iio:deviceX/in_intensity_x_raw
+What:		/sys/bus/iio/devices/iio:deviceX/in_intensity_y_raw
+What:		/sys/bus/iio/devices/iio:deviceX/in_intensity_z_raw
+KernelVersion:	5.10
+Contact:	linux-iio@vger.kernel.org
+Description:
+		Unscaled light intensity according to CIE 1931/DIN 5033 color space.
+		Units after application of scale are nano nanowatts per square meter.
+
+IR1 is fine because it is loosely defined and so follows normal 'whatever'
+scaling for intensity channels. XYZ and are much better behaved though.
+
+We do have some relative scaling in the datasheet figure 8 for a 2700K source.
+With that in mind it seems that there should be some multipliers vs illuminance.
+The ratios aren't quite what and LLM suggests we should have for a 2700K with
+the Z channel apparently reading a bit low - so we may even need separate
+X Y and Z scale values.  Maybe it is near enough though that we can have
+same scaling for XYZ.
+
+So I'd expect per channel handling to at least split illuminance from XYZ
+That should be a fairly simple multiplier though and so be fairly easy
+to support.  We need to sort this out before we end up stuck with an ABI
+problem that would cause regressions later.
+
+Other than this, the driver looks to be in a good shape to me.
+
+Thanks,
+
+Jonathan
+
+
+
+
+
+> - Replace <linux/device.h> with <linux/dev_printk.h> and
+>   <linux/device/devres.h>, and add blank lines before final return
+>   statements (Jonathan Cameron).
+> - Move devm_regulator_get_enable(dev, "vdd") after devm_iio_device_alloc()
+>   in tcs3430_probe() so hardware power is not touched on allocation failure
+>   (Andy Shevchenko).
+> - Pick up Andy Shevchenko's Reviewed-by on patch 2/2.
+> - Link to v3: https://patch.msgid.link/20261127-iio-tcs3430-v3-0-e191a40a4ae9@gmail.com
 > 
-> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> index 7e97d72a7bfa..de8f570249d7 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> @@ -11,9 +11,6 @@
->  #include <dt-bindings/gpio/gpio.h>
->  
->  / {
-> -	model = "OrangePi One Plus";
-> -	compatible = "xunlong,orangepi-one-plus", "allwinner,sun50i-h6";
-> -
->  	aliases {
->  		serial0 = &uart0;
->  	};
+> Changes in v3:
+> - Import the IIO_GTS_HELPER module namespace via MODULE_IMPORT_NS("IIO_GTS_HELPER")
+>   so modular builds (CONFIG_TCS3430=m) pass modpost.
+> - Enable REGCACHE_MAPLE with a volatile register table (0x92..0x9b) and
+>   regcache_cache_only()/regcache_mark_dirty()/regcache_sync() across
+>   suspend/resume (Andy Shevchenko).
+> - Align Kconfig tristate prompt, top driver comment, and MODULE_DESCRIPTION(),
+>   and keep driver-separation rationale in the commit message rather than
+>   Kconfig help (Andy Shevchenko).
+> - Simplify tcs3430_set_scale() to drop the keep_time boolean, rename
+>   in_range to gain_in_range in tcs3430_set_itime(), use local regmap
+>   variables for readability, add blank lines after guard(mutex)(), and
+>   keep dev_dbg()/DEFINE_SIMPLE_DEV_PM_OPS() on single lines (Andy Shevchenko).
+> - Link to v2: https://lore.kernel.org/r/20261126-iio-tcs3430-v2-0-6c5329d20919@gmail.com
+> 
+> Changes in v2:
+> - Replace hardwaregain control with standard IIO _scale and configurable
+>   integration time using the IIO GTS helper (Jonathan Cameron).
+> - Hold data->lock across the entire IIO_CHAN_INFO_SCALE path in
+>   tcs3430_read_raw() (Jonathan Cameron).
+> - Convert register I/O to regmap_i2c (Joshua Crofts).
+> - Wrap guard(mutex) declarations in tcs3430_read_raw() switch cases in
+>   enclosing blocks to fix Clang -Wjump-misses-init / cleanup scoping
+>   (kernel test robot, Joshua Crofts).
+> - Use switch(mask) in tcs3430_read_avail() and tcs3430_write_raw(), and
+>   drop unused linux/mod_devicetable.h include (Joshua Crofts).
+> - Drop redundant L: mailing-list line from MAINTAINERS (Joshua Crofts).
+> - Pick up Krzysztof Kozlowski's Reviewed-by on dt-bindings.
+> - Link to v1: https://patch.msgid.link/20261124-iio-tcs3430-v1-0-0f2a38a6a4c1@gmail.com
+> 
+> ---
+> Robert Ijtsma (2):
+>       dt-bindings: iio: light: add ams OSRAM TCS3430
+>       iio: light: add ams OSRAM TCS3430 XYZ and ambient light sensor driver
+> 
+>  .../devicetree/bindings/iio/light/ams,tcs3430.yaml |  52 ++
+>  MAINTAINERS                                        |   6 +
+>  drivers/iio/light/Kconfig                          |  12 +
+>  drivers/iio/light/Makefile                         |   1 +
+>  drivers/iio/light/tcs3430.c                        | 529 +++++++++++++++++++++
+>  5 files changed, 600 insertions(+)
+> ---
+> base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
+> change-id: 20261124-iio-tcs3430-2f53879527ed
+> 
+> Best regards,
+> --  
+> Robert Ijtsma <robertijtsma@gmail.com>
+> 
+> 
 
