@@ -1,61 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796472974;
-	b=YdJCgAnvasyg9Xiqk2rB+/Tv1rvypka9X+/DuDuE0U3SiQ1LgxwAvyd/d2bgz971aL8/
-	 4/BC/ZfA9K2i4Cj/3X2NE5RYJyGSpBVQhfETBLs85CrBfjlGwxBvbrqyEDL98L8jthKCS
-	 zsDNlvlgiEwCa0dkHgqrgtQALJLXX3SCuXZz1xhk67BpMpS+JfPhCH/ODs4KH2tQTQJ8t
-	 O3P1H4uUDWs1vE26TgeKW1Lig8bSJbe94syTKmMdc9Gs3DxPq+hVpQNESlnS14OcBHBmw
-	 BNnVkIoCTjKsudQYcDw86gV5hZOX0AVZ9LtbTtsqdtWes375lbmlxQjCm9ztcpjxQGw==
+	t=1796473105;
+	b=vWkwjcJxugPfk6jNhienN/LeGrQofxXfCjtfOuXcJ4yeoeZror1Bg8Hon/aD7bpUrTcs
+	 xrlV9NYvkuFArbOOTMPD9h36tgYR8xTDPawgDC31Gps1ntkdi/m2iKqhpO+KrqeBbi2aq
+	 gS0YgOBg1AObzT0dnxHHWQfeVLpuZ0oTUI2VZmmKAejx670RsziQCSvfyqmkUE1IMDQDU
+	 ePg0Q/WXFAn4ZYZ20O+dXTcJl9YQCgW65SIJBn3qCbzKK6ak2O6hbNN83KNmIUZl9U4w3
+	 RxQh3i77mnRLLZOgfSRfqrlMkMxWh6js/euhGL+wVj9upRDJm3v9Y+0hCloq+vBNo4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796472974;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9w99WITR3V9JyVLOMOFVtLBrp6hMVfhfkhVzOZjF4YI=;
-	b=oUOawdMz74Gfz/DUpC5MtkwCmKmVSmwO2QVqNpnjuGgLPNIzuh+/v8iaVVYa2N5lTKiP
-	 LMPAQDMjf9DiwEvIh5UIakpt5oz/LIrPbhmZsGLBrtj8/FsOeUZamUAQ8i/mRZgb7Pwq9
-	 xOD+Ppj/1hO05PR8c/UhnjVq/yu2kcforpeaRStuUtwPmblkbhc7jAUDlk5NDFZ4ZRDj2
-	 e8VnYZYwuzefgKrwK3uerTucEDyv5VVXQQdPPIxCvgaSQ3mTz5bMrQVhlP7z0EB4m/cj3
-	 BUGClkC+szoWok5TAbpQVY3cVrhnNM0+4KCFC5/oLB3TEw4/5Ozfg7InQY/Y/sqx8SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473105;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=w4U7Z6HmU7Gqk7EoMIifSNCTL0m/hU4bbahMltq+qLc=;
+	b=KfnzG7kngiFuu7dnv1wTPjLz9R0jDeSFlOV7I91XldNPGwfKVrUV1RRf99pL8nzjKIwd
+	 ydpUWiyhTUgI+7EHh/QQfPu9rXItqPTlVTazjhXX9aJLF+OwaolkcUaog10OLBDtwXcqO
+	 JqErOOojN/u5dKglv4enVtGSkDlahqKuirhDhqsNm22izIsw56Db1glD3bDJyn0+nxwq+
+	 oUiddHcyOqIgeZk0DQUZh5sT79kzqmSia+X5uNkyymardid0bknlib2Y2fD6hwOJOkGVJ
+	 xAsu5zmtBRytYQCbTu90pqEMIKLPuW7LbRBhxpnc+y+QPQZci/m2+Vrbw07iXi3vAvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=uQ8djdX0;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XxRp5pKd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6413A606A322;
-	Sat,  5 Dec 2026 12:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6413A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EED0606A322;
+	Sat,  5 Dec 2026 12:18:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=uQ8djdX0
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=9w99WITR3V9JyVLOMOFVtLBrp6hMVfhfkhVzOZjF4YI=; t=1796472974; x=1797682574; 
-	b=uQ8djdX05szNJsOIDEc5gSLKdwME0sXDIe9G9AK3XwCLvnk5grDhMVImWh07er7XVTH4LtS+Lvl
-	AJxnwl/0D4okCXBejSUSlqowZ09IWQIMYvlbOO7gsANwfqf5+4bhUjenvNYSn7ONBqKFoF+w+nCPM
-	4MEzOgDz44FzU9OLD+hKKXmtbcnLONG/9RqO9J+VUbB1JwNT4GqdaAuTAEUFEXjxtiNdsN4T/xQ8R
-	4jJ0ETRJoeq5a6Pc9m7MCdKxhVWkMJdNqi4638cg3UqyuALgXQbflH66aEbeS3u7tOmx1K82Kx37L
-	flvhqXHAyGMVCtS30M3ehy5n8H1jB/sOL9OQ==;
-Date: Sat, 5 Dec 2026 13:16:01 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Luka Panio <lukapanio@gmail.com>
-Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
- pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
- mitltlatltl@gmail.com, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/6] backlight: aw99706: Add Awinic AW99703 support
-Message-ID: <20261205131601.37d78f97@kemnade.info>
-In-Reply-To: <20261205005118.884885-1-lukapanio@gmail.com>
-References: <20261205005118.884885-1-lukapanio@gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XxRp5pKd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2332E1F00936;
+	Sat,  5 Dec 2026 12:18:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796473104;
+	bh=w4U7Z6HmU7Gqk7EoMIifSNCTL0m/hU4bbahMltq+qLc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XxRp5pKdgpwBFNsBVJ623RePuKHYLXyWBMgHql2qJDsbyWt8j//HfiZp5q89QSpI4
+	 s7Bn8qtuCgMR/Dt8IS74Ou+jnLc1eJhbS6iKPmqTyW1v4XhCK5Z/I10JXH2nmG5BBP
+	 bnxm3zEakRrLrWPV+I1ks8oSf+zjHesfBUv4cRE8JMFUpvdFjrEaCLEWbApFxjGA2u
+	 gH/gKHx0wV29UIxcVYjxmL/pb07heBIOAEoHW4/DF1H0xToExg75qbtbJqGrski1BL
+	 UPr8ZgtvOUAFyMkcneG0Fm5tgAdNNlaZ4NorUUbdjpIGnQEP5Ievcog9EcZceU6z/0
+	 zthuRehEr80Wg==
+Subject:
+ Re: [PATCH net-next 01/12] dt-bindings: net: Add Ethernet MII multiplexers
+From: netdev-bot+sashiko@kernel.org
+To: maxime.chevallier@bootlin.com
+Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
+ edumazet@kernel.org, willemb@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, kabel@kernel.org, sebastian.hesselbarth@gmail.com,
+ gregory.clement@bootlin.com, hkallweit1@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org, conor+dt@kernel.org,
+ krzk+dt@kernel.org, robh@kernel.org, christophe.leroy@csgroup.eu,
+ herve.codina@bootlin.com, f.fainelli@gmail.com, vladimir.oltean@nxp.com,
+ kory.maincent@bootlin.com, o.rempel@pengutronix.de, nicveronese@gmail.com,
+ horms@kernel.org, marcin.s.wojtas@gmail.com, daniel@makrotopia.org,
+ dimitri.fedrau@liebherr.com, frank.wunderlich@linux.dev, p.ameruoso@live.it,
+ f@lex.la
+Date: Sat, 05 Dec 2026 12:18:22 +0000
+Message-ID: <179647310262.3146.1000393445396503445@kernel.org>
+In-Reply-To: <20261204110622.1106492-2-maxime.chevallier@bootlin.com>
+References: <20261204110622.1106492-2-maxime.chevallier@bootlin.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,65 +72,177 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Sat,  5 Dec 2026 01:51:12 +0100
-Luka Panio <lukapanio@gmail.com> wrote:
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-> The Awinic AW99703 is a 3-channel WLED driver with an integrated boost
-> converter and 11-bit brightness control over I2C, used for the panel
-> backlight of the Nexphone (QCM6490).
-> 
-A general word to the process here:
-My devicetree has something like this:
+Low priority / nit picks for your consideration:
 
-&i2c1 {
-        pinctrl-names = "default","sleep";
-        pinctrl-0 = <&pinctrl_i2c1>;
-        pinctrl-1 = <&pinctrl_i2c1_sleep>;
-        clock-frequency = <100000>;
-        status = "okay";
+- [Low] In mii-mux-auto.yaml, the description says the mux has two ports
+  and that exactly one of them takes precedence, but the schema enforces…
+- [Low] ethernet-controller.yaml adds `mii-mux-handle` (lines 103-107) as
+  a bare phandle.
+- [Low] mii-mux-auto.yaml defines `takes-precedence` (lines 29-33) as
+  "The multiplexer switches to this port by itself as soon as the port…
 
-        /* backlight aw99703 at 0x36 */
-};
+--
 
-The idea is to describe the hardware as good as possible, as well as indicating
-a source of possible testes and helpers. I buy the device after having the
-impression that I could do what I want to do with it. Then I put together things
-and am happy if they compile and basically work. Then I replace drivers with
-cleaner ones.
+dt-bindings: net: Add Ethernet MII multiplexers
 
-I am wondering if the process can be more automated to that comments like that
-would lead to being automatically added in driver submissions.
+This adds mii-mux.yaml, a generic binding for an Ethernet MII
+multiplexer and its ports. It also adds mii-mux-auto.yaml for two-port
+muxes that the hardware switches by itself. A new mii-mux-handle
+property in ethernet-controller.yaml lets a MAC point to the mux node.
 
-> As suggested on v1, this version adds the AW99703 to the existing aw99706
-> driver instead of adding a new one. The two chips share the programming
-> model but have different register maps, so the driver is first converted
-> to per-chip data. Following the binding review, the AW99703 binding uses
-> the standard led-sources and led-max-microamp properties, and the
-> AW99706 binding gains led-max-microamp as well, with the vendor
-> awinic,iled-max-microamp property deprecated but still read.
-> 
-> Patch 3 is a fix for the existing driver: the chip ID was read before
-> HWEN was asserted.
-> 
-> Andreas, your Kobo Clara 2e series [1] adds a separate aw99703 driver
-> and binding for the same chip. Hopefully we can settle  on 1 driver,
-> please test this driver and let me know if it works for you, or you
-> have any other ideas.
-> 
-I added the led-sources property and tested:
+> diff --git a/Documentation/devicetree/bindings/net/ethernet-controller.yaml b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+> index 30b2a335116e9..e2836351cd7ad 100644
+> --- a/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+> +++ b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+> @@ -100,6 +100,12 @@ properties:
+>      description:
+>        Specifies a reference to a node representing a PHY device.
+>  
+> +  mii-mux-handle:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Specifies a reference to a node representing an Ethernet MII
+> +      multiplexer.
+> +
 
-Issues found:
-- After booting I found that backlight in sysfs is set to 1023, but
-  backlight is off. After a suspend resume
-  cycle, backlight is on. Test was done from a minimal initramfs system without
-  any userspace controlling the backlight
-  Expected behaviour: brightness value in sysfs matches the hardware
-  state and is the same before and after suspend.
-- hwen/regulator stays on even when backlight is off 
-  (can be solved after this series is in with a bit more thought)
+[Severity: Low]
+How should mii-mux-handle interact with the MAC-level phy-handle, sfp,
+fixed-link, managed and phy-mode properties?
 
-Regards,
-Andreas
+Nothing here stops those properties from appearing next to
+mii-mux-handle. The description also doesn't say which one wins. The mux
+ports in mii-mux.yaml then define phy-handle, phy-mode and sfp again for
+the same MAC-to-PHY link.
+
+The mii-mux-auto.yaml example sets phy-mode = "sgmii" on both the MAC
+and port@1. What does the MAC-level mode mean when the SFP port@0 is
+selected? The port oneOf in mii-mux.yaml forbids phy-mode on that port.
+
+Later in the series, phylink uses a precedence that this binding doesn't
+describe. phylink_fwnode_phy_connect() returns early once a mux is
+attached:
+
+	if (pl->mux)
+		return 0;
+
+	phy_fwnode = fwnode_get_phy_node(fwnode);
+
+But phylink_attach_mux() returns without attaching a mux when the option
+is disabled:
+
+	if (pl->mux || !IS_ENABLED(CONFIG_PHY_MUX))
+		return 0;
+
+In that case the MAC-level phy-handle is used. The Turris Omnia DTS in
+this series depends on this and keeps both on &eth2:
+
+	phy-mode = "sgmii";
+	phy-handle = <&phy1>;
+	mii-mux-handle = <&wan_mux>;
+
+Could the binding either forbid the conflicting MAC-level link
+properties when mii-mux-handle is present, or say which level takes
+precedence?
+
+Separately, the RGMII rx/tx-internal-delay-ps conditional in the allOf
+of ethernet-controller.yaml only checks the MAC-level phy-mode. Is there
+a way to express delays for a port-level rgmii-* mode?
+
+None of the later patches in the series change the binding files.
+
+> diff --git a/Documentation/devicetree/bindings/net/mii-mux-auto.yaml b/Documentation/devicetree/bindings/net/mii-mux-auto.yaml
+> new file mode 100644
+> index 0000000000000..7a965f6e8dcce
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/mii-mux-auto.yaml
+
+[ ... ]
+
+> +patternProperties:
+> +  "^port@[0-9a-f]+$":
+> +    $ref: mii-mux.yaml#/$defs/port
+> +    unevaluatedProperties: false
+> +
+> +    properties:
+> +      takes-precedence:
+> +        type: boolean
+> +        description:
+> +          The multiplexer switches to this port by itself as soon as the
+> +          port gets active, whatever the state of the other port.
+
+[Severity: Low]
+What does "gets active" mean here?
+
+On the Turris Omnia, which the commit message uses as the example, the
+select line is the SFP cage's mod_def0 signal. The hardware therefore
+switches on module presence, not on link or LOS state.
+
+For a PHY port, the binding gives "active" no defined meaning. Even so,
+the schema accepts takes-precedence on either port, whether that port
+has sfp or phy-handle.
+
+The only driver is mii_mux_auto_check_ports() in
+drivers/net/phy/mux/mii_mux_auto.c, added later in the series. It only
+accepts the flag on the SFP port:
+
+	if (n_sfp != 1 || n_phy != 1 || n_prec != 1 || n_sfp_prec != 1)
+		return -EOPNOTSUPP;
+
+So a DT with takes-precedence on the PHY port passes dt_binding_check
+but then fails to probe.
+
+Could the binding describe the trigger as module presence on the SFP
+port, and only allow takes-precedence on the port that has sfp?
+
+> +
+> +required:
+> +  - compatible
+> +  - port@0
+> +  - port@1
+> +
+> +oneOf:
+> +  - properties:
+> +      port@0:
+> +        required:
+> +          - takes-precedence
+> +  - properties:
+> +      port@1:
+> +        required:
+> +          - takes-precedence
+
+[Severity: Low]
+The description calls this a two-port mux where exactly one port takes
+precedence. Does the schema enforce either of those?
+
+The "^port@[0-9a-f]+$" pattern accepts any number of ports. The required
+list only asks for port@0 and port@1, and this oneOf only checks
+takes-precedence on those two ports.
+
+For example, this node passes dt_binding_check:
+
+    port@0 { reg = <0>; sfp = <&sfp0>; takes-precedence; };
+    port@1 { reg = <1>; phy-handle = <&phy0>; phy-mode = "sgmii"; };
+    port@2 { reg = <2>; sfp = <&sfp1>; takes-precedence; };
+
+The port@0 branch matches and the port@1 branch fails, so oneOf is
+satisfied. port@2 matches patternProperties, so unevaluatedProperties
+never triggers.
+
+Later in the series, mii_mux_auto_check_ports() rejects this layout at
+probe time with -EOPNOTSUPP. The schema and the driver therefore
+disagree.
+
+Would restricting the pattern to "^port@[01]$" for this compatible make
+the required list and the oneOf complete?
+
+None of the later patches in the series change the binding files.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204110622.1106492-1-maxime.chevallier%40bootlin.com
