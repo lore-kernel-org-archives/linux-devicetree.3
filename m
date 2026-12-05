@@ -1,83 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483658;
-	b=uJEjbxzV+W7rV1shc9SsqHjt325LGAuluXnVdcn5XS0sKcJ4LyvDAAo+iq/a+0juUQTQ
-	 rNtNrnYajQZQiivJHLatLyMmfoSMR8Ox/LpX9+H9vozNcxYQL+LUIzuovbM47WUufXBmd
-	 iYMZqxtMSD84sPkwjqL99rz/MMTSgg8Cpjw0DSe3FpADaKdp2kbCHuxBWw7Hw/tB2kCs3
-	 etbjUjVC40bRegmqK6huiB9EftjHzzSX/isQ3mqLSoiy5onFm56HhN6ZJJ0vN2M0vuN5r
-	 PKzVRgvweI8WOGezlks6ItjnWqzr/fU9fKYjCBFTaIEfSrhqAy0193zkme6UU0x/ufw==
+	t=1796483726;
+	b=PBOQ8pQh1awrU7NSC7Nsj+YsCybhjfyN+wWCNrVXwYHWUHBOD//Jy9CuTT6AZLS16RNo
+	 LvVErdSyq5XXL7R0ZNsrUyKEWCS3gkETPTGtbojQ7B7ohUuTOnpzS3DdYWxwqzKGxCwtc
+	 WRJLbe+qeXazbdDdaTt1I1hrSLGah4VZYWzarTY/YjQRv9HNW/fIaqp28z56aJcrtPqIK
+	 VGUk/oWQMqExdPvl8vIv9FO/qh4ATX0RAXoyT12PXr4/9NC1JZKUKUragzdmGJXDN2Vsi
+	 F87d+coasRMSBZe56zOhceAoLjfrsvKfPjz6s5CdUWFLnlkuBGGnY2XvMjNfA1o/IJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483658;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=aVSNQdrxtS2jW2YhhjJvzRWn0V/xxMe0oPkZY/MK7jY=;
-	b=tEhUaQbpoNuJqRwRff/0U0mNY17r9vsRgFd5ERB+ezvMiYCh93O3Q83nZhAMvdtri/bt
-	 /uUTEbzWBB7XAmuXXNWas1lNcMAYAvd65CucN99KELoJQ6yAObg/YEbFAZKWm8nEN3St/
-	 OCezsWVTXdNRLbTtucnGjlavTWvxbLVgy/w4/GcpEeMaQHTQGAQYbXaI855gCthUQ8fFr
-	 FhsVGYEPDaO0y3JZeOIPlWzWZ8jCd/On0v3ARCW4W5hZs8JxC+VqSQK4ZSNkMYVV9GQbw
-	 Z19EqL+DzAlcOdXT4Swdr76Q4+kfL5Hy5aPuFGqFHa9fPehSNnjjM+C+CcH7CPJZ3Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483726;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
+	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:
+	 References:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=pSThMsBNnN3wOY95twUODF/TB7mAAOSSyBD4wlNbv4A=;
+	b=TQS9PlC/RtCQLgmsi+OipsKvGl8XJEgZY5dpDymAgRkGZm6/3+8qHczokGxnhX6Vj7Be
+	 SxPZ50qIkvY41K7hYvXJAEhyLQ6feCPqKLckQqTOUrSyqVGLwE5sTjaLZz+bdC9iGxMqL
+	 k2wtqyzk4T+dR2fAUhD9GH4YQtlTh7r0wnieu41lo6FKBjOBAbfjaF+gWkWLvW6qDMFOB
+	 b8bBVk+sFA5UHxyWQzvAXP/nvI1fYtEo0UsNq8JgqtpMZPl8MmS+xaERFgdfVukXC69Ck
+	 9Y4A/IbNQILDWXK3XfwifGWijPKFxYWrcvQXqz3rnuxDF+3JI9a9RT2i2MgE7OI9lfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mieulab.com;
-	spf=pass smtp.mailfrom=mieulab.com;
-	dkim=pass header.d=mieulab.com header.i=@mieulab.com header.a=rsa-sha256 header.s=key1 header.b=5qcIckXR;
-	arc=none smtp.remote-ip=95.215.58.155
-Received: from mta1.migadu.com (out-155.mta1.migadu.com [95.215.58.155])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB09A606A330
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 15:14:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB09A606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mieulab.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mieulab.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=fail reason="signature verification failed" header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WQ6T4qVM;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DEF61606A322;
+	Sat,  5 Dec 2026 15:15:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEF61606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mieulab.com header.i=@mieulab.com header.a=rsa-sha256 header.s=key1 header.b=5qcIckXR
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=N0DGySnYNDnEOmBEo76/eV5OdgTSo3ycUz4bLXVSMz0=;
- c=simple/simple; d=mieulab.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796483655; v=1; x=1797088455;
- b=5qcIckXRLbdyIct2R3N5Bucm8MomZhE3v2sF0GRfvtEhqLaM42NSGuFcAW6IB9ZDMnxh6V7j
- pu5UGRk9YvXh0sj90BQEpZ+CoALdIX8Qw2eEuv1GO2SWE68EkuRCFyIdsQn7YiYc5FwbJ6lsKNa
- T/nXKv2XZPGU5vCT/Jl8+Y7rZMaN8CaEjabWDKdYMR21+JnH7SG+zGZJMz8oQajWcvMW2cNV4wZ
- ycvcDxWT7O4BSfz9Hp/x5rCx69e2tCaZtlJWJn2WBHc6hNjgp63qnueABY10ITUZUGXcV306Vdg
- 3JUKvK290gYouBjG13htqMVbnEfpKgEdfXBECR6glPGHg==
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d8a004c7f01438f5;
-	Sat, 05 Dec 2026 15:14:15 +0000
-X-Mizu-Trace-ID: d8a004c7f01438f5
-X-Migadu-Flow: FLOW_OUT
-From: Zinan Zhou <zinan@mieulab.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Zinan Zhou <zinan@mieulab.com>,
-	Ronald Claveau <linux-kernel-dev@aliel.fr>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	dri-devel@lists.freedesktop.org,
-	linux-amlogic@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-phy@lists.infradead.org
-Subject: [RFC PATCH v2 3/3] drm/meson: support direct HDMI register access on GXLX2
-Date: Sun,  6 Dec 2026 00:13:17 +0900
-Message-ID: <20261205151317.4017910-4-zinan@mieulab.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261205151317.4017910-1-zinan@mieulab.com>
-References: <20261205151317.4017910-1-zinan@mieulab.com>
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WQ6T4qVM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
+	In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID; bh=8zVfKN3U1RrPw1ODFQbF/LH8Tq7shPqC0hSm
+	6hSAkjQ=; b=WQ6T4qVMWIMiTkMapyZ2hMSpI7+7rwGWNGYgUSdp16e2Nb91KgXD
+	u4MenVeTUBi63s2IljaiCGc1s/Gc+tnpYefSTMQ68jywrCahnYbxdkpWrUDGdxUf
+	q0G1LXwy8QqVw2nwYm0J9hYdgIKjMTOZHdNBL7vcm6o1Q1PPejDdr98=
+Received: from xiaqinghuan$mail.ustc.edu.cn ( [114.214.178.189] ) by
+ ajax-webmail-mailweb2024 (Coremail) ; Sat, 5 Dec 2026 23:15:21 +0800
+ (GMT+08:00)
+Date: Sat, 5 Dec 2026 23:15:21 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: xiaqinghuan@mail.ustc.edu.cn
+To: "Krzysztof Kozlowski" <krzk@kernel.org>
+Cc: "Marcel Holtmann" <marcel@holtmann.org>,
+	"Luiz Augusto von Dentz" <luiz.dentz@gmail.com>,
+	linux-bluetooth@vger.kernel.org,
+	"Bartosz Golaszewski" <brgl@kernel.org>,
+	"Rob Herring" <robh@kernel.org>,
+	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+	"Conor Dooley" <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: Re: [PATCH v2 2/2] Bluetooth: hci_qca: add WCN7861
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2024.3-cmXT6 build
+ 20250609(354f7833) Copyright (c) 2002-2026 www.mailtech.cn ustccn
+In-Reply-To: <aaf06f08-845e-4db1-b73d-cfa853d456c8@kernel.org>
+References: <20261205050048.2994538-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261205050048.2994538-3-xiaqinghuan@mail.ustc.edu.cn>
+ <aaf06f08-845e-4db1-b73d-cfa853d456c8@kernel.org>
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,95 +73,32 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-ID: <678ca3bd.84fb7.1a246c62a6e.Coremail.xiaqinghuan@mail.ustc.edu.cn>
+X-Coremail-Locale: zh_TW
+X-CM-TRANSID:3ZYKCgD3tJmJKhRrDtAUAA--.33381W
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREMB2sTTSIzpQ
+	ABsb
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-The indirect GX accessors return an invalid DesignWare controller ID on
-GXLX2 and prevent HDMI component binding. Select the direct G12A TOP and
-controller accessors for GXLX2 and skip the indirect APB3 control writes
-on controllers with that register layout. Select the GXLX2 legacy PHY
-data for device trees that omit the PHY phandle.
-
-Assisted-by: Codex:gpt-5.6-sol
-Assisted-by: Codex:gpt-6
-Signed-off-by: Zinan Zhou <zinan@mieulab.com>
----
- drivers/gpu/drm/meson/meson_drv.c     |    1 +
- drivers/gpu/drm/meson/meson_dw_hdmi.c |   19 ++++++++++++++++---
- 2 files changed, 17 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
-index 5343323f404a19e063f96b25f01980483b235482..06693856d45401b2ed234564db6e9833865805d4 100644
---- a/drivers/gpu/drm/meson/meson_drv.c
-+++ b/drivers/gpu/drm/meson/meson_drv.c
-@@ -477,6 +477,7 @@ static void meson_drv_shutdown(struct platform_device *pdev)
- static const struct of_device_id components_dev_match[] = {
- 	{ .compatible = "amlogic,meson-gxbb-dw-hdmi" },
- 	{ .compatible = "amlogic,meson-gxl-dw-hdmi" },
-+	{ .compatible = "amlogic,meson-gxlx2-dw-hdmi" },
- 	{ .compatible = "amlogic,meson-gxm-dw-hdmi" },
- 	{ .compatible = "amlogic,meson-g12a-dw-hdmi" },
- 	{}
-diff --git a/drivers/gpu/drm/meson/meson_dw_hdmi.c b/drivers/gpu/drm/meson/meson_dw_hdmi.c
-index b54c85c21882e22698033b24a40c47f2718e17b5..0f43c1e2813d77dae5bc3c0a4d3c3328fc98bb95 100644
---- a/drivers/gpu/drm/meson/meson_dw_hdmi.c
-+++ b/drivers/gpu/drm/meson/meson_dw_hdmi.c
-@@ -126,6 +126,7 @@ struct meson_dw_hdmi_data {
- 				    unsigned int addr);
- 	void		(*dwc_write)(struct meson_dw_hdmi *dw_hdmi,
- 				     unsigned int addr, unsigned int data);
-+	bool uses_direct_regs;
- 	enum meson_hdmi_phy_soc phy_soc;	/* legacy PHY only */
- };
- 
-@@ -507,12 +508,21 @@ static const struct meson_dw_hdmi_data meson_dw_hdmi_g12a_data = {
- 	.top_write = dw_hdmi_g12a_top_write,
- 	.dwc_read = dw_hdmi_g12a_dwc_read,
- 	.dwc_write = dw_hdmi_g12a_dwc_write,
-+	.uses_direct_regs = true,
- 	.phy_soc = MESON_HDMI_PHY_G12A,
- };
- 
-+static const struct meson_dw_hdmi_data meson_dw_hdmi_gxlx2_data = {
-+	.top_read = dw_hdmi_g12a_top_read,
-+	.top_write = dw_hdmi_g12a_top_write,
-+	.dwc_read = dw_hdmi_g12a_dwc_read,
-+	.dwc_write = dw_hdmi_g12a_dwc_write,
-+	.uses_direct_regs = true,
-+	.phy_soc = MESON_HDMI_PHY_GXLX2,
-+};
-+
- static int meson_dw_hdmi_init(struct meson_dw_hdmi *meson_dw_hdmi)
- {
--	struct meson_drm *priv = meson_dw_hdmi->priv;
- 	int ret;
- 
- 	/* Reset HDMITX APB & TX & PHY */
-@@ -520,8 +530,8 @@ static int meson_dw_hdmi_init(struct meson_dw_hdmi *meson_dw_hdmi)
- 	reset_control_reset(meson_dw_hdmi->hdmitx_ctrl);
- 	reset_control_reset(meson_dw_hdmi->hdmitx_phy);
- 
--	/* Enable APB3 fail on error */
--	if (!meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
-+	/* The APB3 control registers exist only on the indirect interface. */
-+	if (!meson_dw_hdmi->data->uses_direct_regs) {
- 		writel_bits_relaxed(BIT(15), BIT(15),
- 				    meson_dw_hdmi->hdmitx + HDMITX_TOP_CTRL_REG);
- 		writel_bits_relaxed(BIT(15), BIT(15),
-@@ -699,6 +709,7 @@ static int meson_dw_hdmi_bind(struct device *dev, struct device *master,
- 	dw_plat_data->output_port = 1;
- 
- 	if (dw_hdmi_is_compatible(meson_dw_hdmi, "amlogic,meson-gxl-dw-hdmi") ||
-+	    dw_hdmi_is_compatible(meson_dw_hdmi, "amlogic,meson-gxlx2-dw-hdmi") ||
- 	    dw_hdmi_is_compatible(meson_dw_hdmi, "amlogic,meson-gxm-dw-hdmi") ||
- 	    dw_hdmi_is_compatible(meson_dw_hdmi, "amlogic,meson-g12a-dw-hdmi"))
- 		dw_plat_data->use_drm_infoframe = true;
-@@ -823,6 +834,8 @@ static const struct of_device_id meson_dw_hdmi_of_table[] = {
- 	  .data = &meson_dw_hdmi_gxbb_data },
- 	{ .compatible = "amlogic,meson-gxl-dw-hdmi",
- 	  .data = &meson_dw_hdmi_gxl_data },
-+	{ .compatible = "amlogic,meson-gxlx2-dw-hdmi",
-+	  .data = &meson_dw_hdmi_gxlx2_data },
- 	{ .compatible = "amlogic,meson-gxm-dw-hdmi",
- 	  .data = &meson_dw_hdmi_gxl_data },
- 	{ .compatible = "amlogic,meson-g12a-dw-hdmi",
-
+YXBvbG9neSBhZ2FpbiBmb3IgdGhlIHRyb3VibGUuSSd2ZSBwdXQgYSBoYXJkIGdhdGUgb24gb3Vy
+IHNlbmQgcGF0aDogb25lIHNlbmQgcGVyIGxpc3QgYW5kIHBlciBzZXJpZXMKcGVyIFVUQyBkYXks
+IGFuZCBhIHNhbWUtZGF5IHJlc3BpbiBvZiBhbiBhbHJlYWR5LXNlbnQgc2VyaWVzIGlzIGJsb2Nr
+ZWQKYmVmb3JlIGl0IGxlYXZlcy5JJ2xsIG9ubHkgcmVzZW5kIHdoZW4gdGhlcmUncyBzb21ldGhp
+bmcgc3Vic3RhbnRpdmUsCmFuZCBhZnRlciBhIHByb3BlciBpbnRlcnZhbC4KCjIwMjYtMTItMDUg
+MjI6NTA6NTggIktyenlzenRvZiBLb3psb3dza2kiIDxrcnprQGtlcm5lbC5vcmc+IOWvq+mBk++8
+mgo+IE9uIDA1LzEyLzIwMjYgMDY6MDAsIFFpYW5odWkgWHUgd3JvdGU6DQo+ID4gV0NONzg2MSBp
+cyBhIFVBUlQtYXR0YWNoZWQgY29udHJvbGxlciB0aGF0IHVzZXMgdGhlIHNhbWUgc2V0dXAgYW5k
+DQo+ID4gZmlybXdhcmUgZG93bmxvYWQgc2VxdWVuY2UgYXMgdGhlIFdDTjc4NTAuICBJdCBzaGlw
+cyBpdHMgb3duIGZpcm13YXJlDQo+ID4gaW1hZ2VzIGFuZCBQTVUgcmFpbHMsIHNvIGJvYXJkcyBk
+ZXNjcmliZSBpdCB3aXRoIGEgZGVkaWNhdGVkIGNvbXBhdGlibGU7DQo+ID4gd2l0aG91dCBhIG1h
+dGNoIGVudHJ5IHRoZSBzZXJkZXYgZHJpdmVyIG5ldmVyIHByb2JlcyBhbmQgdGhlIGNvbnRyb2xs
+ZXINCj4gPiBzdGF5cyB1bmNvbmZpZ3VyZWQuDQo+ID4gDQo+ID4gUmV1c2UgcWNhX3NvY19kYXRh
+X3djbjc4NTAgZm9yIGl0LiAgVGhlIGZpcm13YXJlIGZpbGVzIGFyZSB0YWtlbiBmcm9tIHRoZQ0K
+PiA+IGZpcm13YXJlLW5hbWUgcHJvcGVydHkgaW4gdGhlIGRldmljZSB0cmVlLCB3aGljaCBib2Fy
+ZHMgYWxyZWFkeSBwcm92aWRlLA0KPiA+IHNvIG5vIG5ldyBzb2NfdHlwZSBpcyByZXF1aXJlZCBo
+ZXJlLg0KPiANCj4gdjEgd2FzIHNlbnQgdGhyZWUgaG91cnMgYmVmb3JlLiBJIHRoaW5rIHlvdSBq
+dXN0IGtlZXAgaWdub3Jpbmcgb3VyDQo+IGZlZWRiYWNrIC0geW91IHdlcmUgdG9sZCBtdWx0aXBs
+ZSB0aW1lcyB5b3Ugc2VuZCB0b28gbWFueSB2ZXJzaW9ucyB0aGUNCj4gc2FtZSBkYXkuDQo+IA0K
+PiBCZXN0IHJlZ2FyZHMsDQo+IEtyenlzenRvZg0K
