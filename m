@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796497567;
-	b=DjDqEbPRuhtGQ1VQLf0JYIYxwVMWK2Cpti4DRJA5ZMI6BNCmHQ7YxZO3UdRPoTUW9T/i
-	 UdNwUY3GPQYfYv7yxzkfz8L+ewQAm3hID3DQPsw5PH/g9s/JgH6UbNj4kV3dtGWIp1P1O
-	 ntDfOpB4/idiSmqNniOG6XtV6JQtX/6fWGu/l3gADPEXFTLYij3y6anTVd18cNfs2FBqX
-	 bSZkQBvNyl3UYfzdrbRx01rzMwBsw+iGrCaVy5W2DV1HlmRrEsl6tfi7Hn+1Nn/8b4IpR
-	 p95J9HXhhKk05ngvhaRt9ap0TXD38chVUtsvEuJOVeUbfYNiiQoAwxMv+ge9dHiB1TQ==
+	t=1796497646;
+	b=Dh0rpLxosIn+U3ped8YyeNe/KHYbNNP6uownpydGos4hEUtm/YaVgI01LdluDOYBI1wp
+	 NNddEXAqh1vi/8fesuE0yGZwAZsQOvHqosBZkJnFYXSrP7pJolOvaqN7L5BTtSHUdk2al
+	 AGqHdMtfvdKj5pHbutHp4FHW3Im0o7lraKw1DBSE8zB5mUhNQnlfFDv5a4ZQzjBhKXdQh
+	 E6tR4fiNb2PSFwstyeDJpDOt5FcwdLEKauVLaYe97rmUQ4HIobO6vQoHvlLrO49v6bwMf
+	 AZpptO4hE7cO6ypB0te+c1U8AkWGr7GadfxTZ3CI/r4+i63uVWWGKrUEvJxgUNuHSyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796497567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796497646;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xfrGkmPKUtfY2/l1ufmtwf8ah12HLSGPpSskwA2vqwc=;
-	b=Kfz6ipV7IHixMcXO6hZ9kNnUxYQaE7mDrIBFlv6oWnVfTG5E2U7g44w9Ec3KxU3J9tsW
-	 Q9L1Kv/okTE4S6ZdDjyLM3YxQ8CO5TBxvy84dxQ3/6/07FH9D9HK5XMmva+Y3Ydo7cELh
-	 yLVSzKBCzeT+II1BPcqBREAEu95WsFnF4WycZQQAPUSA6x+8ExcLamv7FbXfJCxlmeVhW
-	 Jm/HMKgcGL50AVQ90MEJQvmwlGqbmK/6ENSIjn9Z+xWqLjIL1RxAnkCybagt++tiPo7Cb
-	 HNLAlF6L7iZA7DPHGOHEYjZS0fAQcbjD565Ad7YNXtmCjTn1AK2AqCWHKTd+z7OPyxw==
+	bh=mn6FGHIWpc+X3q8WUVXZ0RzOoLh31Dpsyev97gOgr3Q=;
+	b=0zlqCyi04x64V1ErRy68FiFnCxfwH83qSTykPD247VjGZ3/CnVBbqOKj5emSfYG5Tdoc
+	 BpY9tf7cxSyIv37TVhLUcg2QJeHUEp871gJybWZRW5Lo3Hb4I/k72r75tLfOPXvHdZNVs
+	 aFoikJK4K3bTX59HehsweFieku8X9vkMasqdsQ4PaRUjmi+0oC6aRgNJ2QcGjB7wVI9Qp
+	 UqvzrWhnmsyzdtMjRtLKfTCfqUhFtFKvgcP+B7Ed4xgAO9qYQ5mKYMUaLi+pwbXpwpgE/
+	 svE1hKl3ilVmZAIy1wWBj9ibhqPDa5u7+xJ9E75gAv/oi9bYL8/NkSo7R7K7iwVCOMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5LKj6LU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqyUoiWi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2900E606A31F
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 19:06:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 975CF606A322
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 19:07:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5LKj6LU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85BDB1F0092B;
-	Sat,  5 Dec 2026 19:06:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqyUoiWi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 447E51F0092B;
+	Sat,  5 Dec 2026 19:07:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796497566;
-	bh=xfrGkmPKUtfY2/l1ufmtwf8ah12HLSGPpSskwA2vqwc=;
+	s=k20260515; t=1796497646;
+	bh=mn6FGHIWpc+X3q8WUVXZ0RzOoLh31Dpsyev97gOgr3Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g5LKj6LUmZshXtC8/86Ycleo5UeO8LivbA+cigN9G9b9wsUosNWNL4ZPdUxkmdoIX
-	 FHbkkB8CpziP1C0UneyHOkYG6hOEMutgSZLIYbrQuizL5QYdw6PZrNVIsyyteHt9iz
-	 +ayIf94rTn6f1bD17SuP/xiXjeN72CRQZd2ZSy0O/rwTcd9u6RE4BnGbsNZHFuIQTP
-	 sxU74CmI+reh7DA8LMqtJ0odxdQctB5tXwptVSsYZyA6jfv4i+a0pstMLHlLSwCjKM
-	 OD6tD5gg4AiSrQ1UVFG3ag+FqryfhyZYWQIcDjZyVmj67DBr7/sgioHNv5lEmUwEXx
-	 MrBxUIh24Mnzw==
-Message-ID: <sashiko-outbox-251847@kernel.org>
+	b=RqyUoiWiueocseGwLlA//8VjFXyDG6nftnpvMCzmxG25W3iBX/jtR4NaWYe2Okgol
+	 Zi7F3D+ZS2m8RNdmY3m340y7k2jo0V8my/uuLpVKWHs1zu81W8KZxFkBuV4g4CJubI
+	 jntENQyUN4Iog/jcb54LmIcV98sMVotLr11kP2VisJRqXCibPsHuWGUqUcgP9tIkM3
+	 0OpnoKd22nxeKYbqNTOwECXMzxqUTmUKdExzLh8xsusgLuNWZPRw+JB1tswZezPgsX
+	 Wedefoq2MwOiLvCzOZNv4HmE5NV2MrU9FuubrzinY5U3puTOoKVZwThyLCrrm2n8a7
+	 vTynB7KYqr8Mw==
+Message-ID: <sashiko-outbox-251848@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: glymur-hp-omnibook-ultra-kg0xxx: Use
- glymur-cob.dtsi
+Subject: Re: [PATCH v3 3/3] arm64: dts: rockchip: Add Mekotronics R58X-Pro
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jason Pettit" <jason.pettit@oss.qualcomm.com>
+To: "Ricardo Pardini" <ricardo@pardini.net>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261205-hp-omnibook-cob-v1-1-c0322be03d0c@oss.qualcomm.com>
-References: <20261205-hp-omnibook-cob-v1-1-c0322be03d0c@oss.qualcomm.com>
+In-Reply-To: <20261205-rk3588-mekotronics-r58x-pro-v3-3-1cef1cdf1e13@pardini.net>
+References: <20261205-rk3588-mekotronics-r58x-pro-v3-0-1cef1cdf1e13@pardini.net>
+ <20261205-rk3588-mekotronics-r58x-pro-v3-3-1cef1cdf1e13@pardini.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 19:06:06 +0000
+Date: Sat, 05 Dec 2026 19:07:25 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,48 +62,61 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] arm64: dts: qcom: unused qcom,rpmh-regulator.h include in
-  OmniBook Ultra DTS
+- [Medium] arm64: dts: rockchip: volume dial GPIO_ACTIVE_HIGH conflicts
+  with pull-up
 --
 
-commit 44a78adf50f5964d04d12267d6297e93380cd3ca
-Author: Jason Pettit <jason.pettit@oss.qualcomm.com>
+commit 49d629b9695c09b31ae24febed5d6a65da5cdfb7
+Author: Ricardo Pardini <ricardo@pardini.net>
 
-arm64: dts: qcom: glymur-hp-omnibook-ultra-kg0xxx: Use glymur-cob.dtsi
+arm64: dts: rockchip: Add Mekotronics R58X-Pro
 
-This commit switches the HP OmniBook Ultra 14-kg0xxx DTS to include
-glymur-cob.dtsi instead of glymur.dtsi and the individual PMIC dtsi files,
-dropping the board-local &apps_rsc regulators and shared PHY, repeater, and
-TCSR supply definitions.
+This commit adds the devicetree for the Mekotronics R58X-Pro mini PC based =
+on
+the Rockchip RK3588 SoC and registers it in the Rockchip Makefile.
 
-> diff --git a/arch/arm64/boot/dts/qcom/glymur-hp-omnibook-ultra-kg0xxx.dts=
- b/arch/arm64/boot/dts/qcom/glymur-hp-omnibook-ultra-kg0xxx.dts
-> index 1c5b6859079ab..c4a60e3804536 100644
-> --- a/arch/arm64/boot/dts/qcom/glymur-hp-omnibook-ultra-kg0xxx.dts
-> +++ b/arch/arm64/boot/dts/qcom/glymur-hp-omnibook-ultra-kg0xxx.dts
-> @@ -4,14 +4,7 @@
->   */
->  /dts-v1/;
-> =20
-> -#include "glymur.dtsi"
-> -
-> -#include "pmcx0102.dtsi"
-> -#include "pmh0101.dtsi"
-> -#include "pmh0110-glymur.dtsi"
-> -#include "pmh0104-glymur.dtsi"
-> -#include "pmk8850.dtsi"
-> -#include "smb2370.dtsi"
-> +#include "glymur-cob.dtsi"
-> =20
->  #include <dt-bindings/gpio/gpio.h>
->  #include <dt-bindings/input/gpio-keys.h>
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-mekotronics-r58x-pro.dts=
+ b/arch/arm64/boot/dts/rockchip/rk3588-mekotronics-r58x-pro.dts
+> new file mode 100644
+> index 0000000000000..fa7366ba18dd5
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/rockchip/rk3588-mekotronics-r58x-pro.dts
+> @@ -0,0 +1,1286 @@
 
-[Severity: Low]
-Can the #include <dt-bindings/regulator/qcom,rpmh-regulator.h> just below
-this hunk be removed as well?  After dropping &apps_rsc,
-RPMH_REGULATOR_MODE_HPM and the other macros from that header are no
-longer used in this file.
+[ ... ]
+
+> +	gpio-keys {
+> +		compatible =3D "gpio-keys";
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&dial_pins>;
+> +
+> +		key-volume-down {
+> +			gpios =3D <&gpio3 RK_PC6 GPIO_ACTIVE_HIGH>;
+> +			label =3D "Volume Down";
+> +			linux,code =3D <KEY_VOLUMEDOWN>;
+> +		};
+> +
+> +		key-volume-up {
+> +			gpios =3D <&gpio3 RK_PD0 GPIO_ACTIVE_HIGH>;
+> +			label =3D "Volume Up";
+> +			linux,code =3D <KEY_VOLUMEUP>;
+> +		};
+> +	};
+
+[Severity: Medium]
+Do key-volume-down and key-volume-up have inverted polarity relative to
+dial_pins?
+
+dial_pins configures both gpio3 RK_PC6 and gpio3 RK_PD0 with &pcfg_pull_up,
+holding the lines high at rest. With GPIO_ACTIVE_HIGH, gpio-keys will report
+KEY_VOLUMEDOWN and KEY_VOLUMEUP as continuously pressed on idle open switch=
+es
+and emit inverted events on actuation.
+
+If these are normally-open switches to ground, both GPIOs should use
+GPIO_ACTIVE_LOW; if they are driven active-high, dial_pins should use
+&pcfg_pull_down or &pcfg_pull_none instead.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-hp-omniboo=
-k-cob-v1-1-c0322be03d0c@oss.qualcomm.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-rk3588-mek=
+otronics-r58x-pro-v3-0-1cef1cdf1e13@pardini.net?part=3D3
