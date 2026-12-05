@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796508352;
-	b=qDBNa/Hs9QyC6JUDuP7zbMsWNzkCVgQ4OiZuueRQKx+H8Jpn/LiJAMk/8bwZN58LNgFE
-	 zaUeoCHPnREeiYUuYUI4N3KlDHCfb+TF0txE9jLGPRBTJuDpVwtvwOixkfaMcsvykHiAX
-	 7NJV5DHvSY9OYZ04hvycS5Ik9/K96vDncODtGThMe825+XgX0/sq4Durhq85qBwhOrMgA
-	 e98N67NtVUj5kXrJSAThK/5hFFi8akMz6PdcskicoMqgTtSLfk6Rpm+ALiTN4rGVSh0oj
-	 2M979P/C5Jho0O93wNRvWBn1cG7LChMLd6dgP2J1DkjUG6tTM9M1bhU9/4roI8uXnbQ==
+	t=1796508383;
+	b=yq57scW3QLHMFmCqF2g7OijgP0hBNI8XWWz5CsiL/mEfO7iacmvN6FvgYKVEZeJCZkqi
+	 tmJdbkxpqMMw8+8NG5PpVDc6imDfeXJNuhfg/zZ0Tc1lNm0TiF2PPkzg92QWsmC+m1kT5
+	 cpF6AYmea2k4w6LAJI5Fe7HQZ7RMGY/LDlSlPSnEiNAsiosSaBF5+K1NsgjVHLnfJQk/P
+	 p9JTxBK7jA14h8TiQo2IcpEXbbOZoJoibfy0WDGVvMm8QXC6ZBny/OFbKz3QeycjnlHl5
+	 x6/B7j8dRzdi9CerHhIbd6GsNNWwfs+1q/LLoj2yiF9RBmiGnx2GdB9L1H+zdvH8xXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796508352;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=uqij1xM4zL0qx7d/oUDdESlfwNWvc1trlWBws5Ud7DA=;
-	b=FPDtW1mjIXuz/y9cEmtikstJiVjkGSDb5Um7ZOsK9rdnqusuxgMOYUH7nrr65POBSrwQ
-	 8f4lewgsZfHuYTT3gpWO9NtLhVCavFGRxSIu2rAiZ8LC1MSIfNHxpEt3kVq+Pp128aiZt
-	 ygsMF2f2yPK1TB+/WBYfhKOFgMQHW7QI8cBn3aPpHlL75oHH8mx/ptRU1Q6zn01Sfbe0W
-	 rZU0/IN9ocJg76c71ppAl7SaQnyl20Qk8nY/BAf9f6o6raCW0y4ihqgXuP8F9/nEfcc1R
-	 LMHct7wdpfXz6JLVk0WCiKNE1EJGsFvANFCWGnPuAls0BFq5V5EBx2+xMhwiibP3xXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796508383;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MPsFk7nAK4fX6rwVXbUrQTd2tQ5+5TvbNoHFrD7iumI=;
+	b=gEqjHnBRxhUF9qEgvSFezqgfCB7WrO4nspxN9I0tJfYjE/ja0uGbeGLzkC1aJCiZdfMM
+	 GiNRDye1UW9yOsbwDMg6qLj3ZYXoHRuk7lwT5TDY5p99YFu2uUPQPcFq4nefogGd8jxO/
+	 5vj53wzSWPlUofBXodYeTFwJQInkTIUaJna+BGab9FP3NckCMHYNMUiIjvyeYcqcCv4hk
+	 LuMWvLad+puR9aEy1d/UyYiduSd5DP9mYdVWGzvLWfjXnYZsMBy9KwpFRcWC/ide553GI
+	 y/mqgGxSadHCxXZTyo7rI+499v0GrMdZdN1OeENacxAWaf5d/VdkeGNHnutEPOYaHEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=meBJEBGo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHw0ghzP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE926606A31F
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 22:05:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02AA3606A31F
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 22:06:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=meBJEBGo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 965C41F0092B;
-	Sat,  5 Dec 2026 22:05:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHw0ghzP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D443E1F00A14
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 22:06:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796508352;
-	bh=uqij1xM4zL0qx7d/oUDdESlfwNWvc1trlWBws5Ud7DA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=meBJEBGo7z6MXj944Jggy67yswyCOP1AXTAs43r52oGK/nkuDxnsRhnFu4b44/j3K
-	 X0mKPEj+X6P3SLbzoFq2UNFe8WDwn0ztQ4sWOxMHQc8WGu/VGpMKirsZPC5a7wOLc1
-	 fJcGwFF9Nb9ievvDlcuBYahcwZvuwWQuYPTXNgFBfEO2W71Mk6rNYSthvtepyfN8QL
-	 lSxr/DrFQzpNX5lJa3MvK6ksDgStAal3CWqBhTTidgIOKhi77XSvtu1mw8aaeGT/Vj
-	 cNPD2GpYn2HtyVrzS/YwzGyCzmGVINRJ+0XUtAar6WlFou7L3ryyIFS9afHVFn+6x3
-	 MELHrucYZbSGQ==
-Message-ID: <sashiko-outbox-251940@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: rockchip: Fix the microSD's default
- sample phase on NanoPi Zero2
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sylvain LE FLOCH" <vantom@protonmail.ch>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261205-zero2-dts-v1-2-eb08c4eb5ab3@protonmail.ch>
-References: <20261205-zero2-dts-v1-0-eb08c4eb5ab3@protonmail.ch>
- <20261205-zero2-dts-v1-2-eb08c4eb5ab3@protonmail.ch>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 22:05:52 +0000
+	s=k20260515; t=1796508382;
+	bh=MPsFk7nAK4fX6rwVXbUrQTd2tQ5+5TvbNoHFrD7iumI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ZHw0ghzP/4w0wmBZ2r3Qx+P+QNVGfppv6w+n+EZAqZsqKJrhwrmD43NEryHK4l9Za
+	 kIU+vaExKMFfdQh3AFxi0gBuVROmoVqUM0X6K+2XS1N4SyjxmZCWh0Xn57VbgyrXX0
+	 zGxaIFkjN420SwjKPqHT5xflfHD+lnpmWuSb85VNmczaBD38p9/nyJJXHv/IT4Cmex
+	 nlS2tBtV3vDdTbeT7yHLJd04eZsvj+2DssRItEggWfe0btamd+uXytc9PgeDw/7E4u
+	 ysc8KZYFc/SNmTUQIgPNr/NBkEtXydQFUMCYwqG3xORYzqfmJYPnOSWEyoFj2T/6V6
+	 pJkr9Nssvb8xg==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so2438672e87.1
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 14:06:22 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHfbP6//ml6cXko82rFWb71r5UWhWIEsttYhKdB/ZhdEQQoFseI8tHxBf9/6rUS0B+qVj9hN0e7tNhA@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfeq5MwP3ZugBd+UJWTmC3KCzLl0pJGdB188sA4FvOA0XNOxcZ
+	C783PVChaCNNJ+y/sG3G7zG47zvEhfh9Ju+kPxG8X19wyVknLdh+oNkBXis/Ydc+A7ldInD8NLJ
+	lIfTQ5wQKRxETvvXs6430bYL5N/nPj6c=
+X-Received: by 2002:a05:6512:3e1c:b0:5c1:5976:1d30 with SMTP id
+ 2adb3069b0e04-5c38619f285mr1492914e87.57.1796508381673; Sat, 05 Dec 2026
+ 14:06:21 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,54 +58,32 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261126-v861-pinctrl-v2-0-b1875a6a9bb8@iscas.ac.cn>
+In-Reply-To: <20261126-v861-pinctrl-v2-0-b1875a6a9bb8@iscas.ac.cn>
+From: Linus Walleij <linusw@kernel.org>
+Date: Sat, 5 Dec 2026 23:06:09 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkDDbt1KkZp6VWGWZzdp9PxzF2hmdcxtzLtBwpFm4Jvhw@mail.gmail.com>
+X-Gm-Features: Aa3M54oJ6_LEC7C9-qat3qlR65p2dOthUnF3a73Nw_zzFl2ZX3vaGSR74ZUGKrk
+Message-ID: <CAD++jLkDDbt1KkZp6VWGWZzdp9PxzF2hmdcxtzLtBwpFm4Jvhw@mail.gmail.com>
+Subject: Re: [PATCH v2 0/4] pinctrl: sunxi: add support for the Allwinner V861
+To: gaohan@iscas.ac.cn
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Andre Przywara <andre.przywara@arm.com>, linux-gpio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Han Gao <rabenda.cn@gmail.com>, Conor Dooley <conor.dooley@microchip.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: rockchip: 270-deg default-sample-phase alters
-  untuned SD modes
---
+On Thu, Nov 26, 2026 at 2:41=E2=80=AFPM Han Gao via B4 Relay
+<devnull+gaohan.iscas.ac.cn@kernel.org> wrote:
 
-commit 1f9d87cc05591da7243391787e9fd6f0de113011
-Author: Sylvain LE FLOCH <vantom@protonmail.ch>
+> Add the pin controller bindings and drivers for the Allwinner V861.
 
-arm64: dts: rockchip: Fix the microSD's default sample phase on NanoPi Zero2
+Patches applied!
 
-This commit overrides rockchip,default-sample-phase on the sdmmc node of
-the FriendlyElec NanoPi Zero2 from the 90 degrees inherited from
-rk3528.dtsi to 270 degrees.
-
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts b/arch/=
-arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts
-> index 2e43f1f4c2f36..eea46b07368ed 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts
-> +++ b/arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts
-> @@ -71,6 +71,10 @@ usb20_host1_pwren: usb20-host1-pwren {
->  	};
->  };
-> =20
-> +&sdmmc {
-> +	rockchip,default-sample-phase =3D <270>;
-> +};
-
-[Severity: Medium]
-Can changing rockchip,default-sample-phase to 270 degrees break untuned
-non-UHS SD cards?
-
-Without clk-phase-* properties in rk3528-nanopi.dtsi,
-dw_mci_rk3288_set_ios() applies default_sample_phase to untuned DS/HS
-modes and leaves it set for SDR12/SDR25.  UHS-I cards stay at 400 kHz
-until SDR50/SDR104 tuning, so 25 MHz DS and 50 MHz HS were not tested.
-
-Because the phase is a fraction of the clock period rather than a fixed
-delay, 270 degrees samples 10 ns after the falling edge at 25 MHz DS
-and 15 ns after the rising edge at 50 MHz HS.  With SD card output
-delays up to 14 ns, that can cause CRC errors or failed reads.
-
-Adding clk-phase-legacy, clk-phase-mmc-hs, clk-phase-sd-hs,
-clk-phase-uhs-sdr12 and clk-phase-uhs-sdr25 properties to keep the
-90-degree sample phase would isolate the 270-degree fallback to
-dw_mci_rk3288_execute_tuning().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-zero2-dts-=
-v1-0-eb08c4eb5ab3@protonmail.ch?part=3D2
+Yours,
+Linus Walleij
