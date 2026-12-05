@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796500782;
-	b=JKHBUmDa3Lw30ej7hZh9j3BcgSDj7J+ROcC7H0wN8RXwSAjsDlJvmUxpWNEA1ZlRQWxW
-	 UfY4DTpdE5E+iWIy5IyFR8XlqN2JPATstCl9vUaJJzQ5NxX1oscf5RY+FLA4WtnPjnEZD
-	 EqolooLv5dlC7J7jblRbGXWGTueB2jPwE0wRH88EH3qVN3G/qmoBwPAg3ERrhFJg1IlbR
-	 V1wB4velg2dmXPfWSYFa7ejxrrzuZOjMb3VpeXhw5pQ+FdJVML8PHfP3NJUXkuNCfl2on
-	 znkWMmf7UojwCAUF8PAJII7ZxjXUbSsXNnb/QW//1eZzHTPxhBUtuoibNtj+CZyMYng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796500782;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=q591Wp/NLrEED85h8WX1tOKyf9/7Vp4Qb+2HOcEWqA0=;
-	b=ckyRZSo7kJv24yrSrjN9YCBBlIqwgjbS409Q7k0p12pIxAFEbPd3tTbYQ1nK1g33K4B/
-	 hKJK9+CgwPQxs0/X2w6xMY2K1mFWVWUOs8gHnnUfuTN63rjuVUQfZIQ8q0S9ch4wAQQ0b
-	 tdesT6focGlONrKWZHxliUc0CM23A1Yx92GI6DvKiN7crVuPgcHCRPCYVQWv13rCGpgBp
-	 YhrEtg4JXuTEF72bUMeddDN3yo7uWQtKyQZjq4pKQDvkXyCfS9/KcY1ZJtnkelDiIvpER
-	 jv/V7sDRNpjvwi/Tu5fVekroFtYyy5WxDo/W3NFHwei1XM2ZfkXG0D6qFr3XsGx46EA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEeR3leR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796501008;
+	b=p5HzHifu7dV+I1QJwmG/VBNS7/69IIhXIpsxWA/aQrcEQhFtnEHFwyRez4668iD63z01
+	 hfLgXBqHvPCLMYt6xZHqSCl0giD2WF8ht/WKUc9sNgaHluGhDP6zG0rKjreunczpfDNy5
+	 t79TgDCMQy6Kv/seymAGQ+jtRlxL5eBJPtiai9HGcupGjPYi5C5R88APbUWN85bTeaCfU
+	 Zc5eLLu7DVmSC031thVtv8dv4bT/xbDYfQpKMaUTq8d3k5Z574TVUCvsM7QOdyIzm05Wc
+	 FdtY+HYJrqWpjJRS6QEN+pf7kxq+0dwKdiFCVBA+h3ladRQkHCPQ7P2tlBHFBm96kwQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796501008;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=cya2eH28mukh63bjodsqW4FnOn8ai0tQviRoXgdYQ/k=;
+	b=5FLtDm2p/XLSY0zgOKh3Aq/vXtyzUWpG9lEAEc2G0Hj630LuAmCPdWz/vSMxifjyRUT9
+	 Euf11QebQEYkmzOikFi6C0Fmwz/pFxgObxYIrV1mMP3khHcQ0cAMIADS/KxBSo3ID3O8D
+	 UqDzVTUMoTMZ0qoy9FWyiR5Szt1kg/BF/S4BZWAwLV6Yhwljv0iuabmQqKJfn2afVHZwy
+	 PeRXmJ275ElGeFNLRtWSk6/kVPbLx2PW0/JZWtShodpnAoLI8w3Byy8DReY7l9G9v08mr
+	 L/mzefO2S3vwUUG8OHRPnNws105FD9MhN+MRKj6ObdXcDsP/4eWxLqa6Vpff/h4qz/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JfjjjPuP;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C7F606A33B;
-	Sat,  5 Dec 2026 19:59:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E9A606A31F
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 20:03:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEeR3leR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796500782;
-	b=k1+jAwNqb7yMBT4KXMhsiuT6Kcumd5kiv7h3prjeAuQ3IDo9btZzBqZjZ8JK30yJasK1
-	 xZ4mxyndsbIpDhiV+DoCvE5U1E43hJ5OH03YBstwm70N1V3NSc8QWC6P+2hJtVlZt3Z+j
-	 DPMndwBKAlohdWHenz1O2zsRBCvWfaNOmCALJ278GFk9BBcd1jtSYF/ZHyGAHWDvF+2VV
-	 /5l7i2VSXDNoJYj2t1om4P96EV8wGgrpSK0xCbohYehGw7K/GOevPTex0VbIoE5V3yrse
-	 ROk/nBMZ0KOZXuF57841OOfgReMOKbq6Hbx2eL6oy7JCz+0DDN2Z5XBGFfNWjt7MJLg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796500782;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=q591Wp/NLrEED85h8WX1tOKyf9/7Vp4Qb+2HOcEWqA0=;
-	b=fWG7OO3r/3dlmnJFB4n/mZ+aUe1AulvJXyrmjCecbGq8U3KtpkYMTri+JBrDe9bYzAQK
-	 s4FDNwxtmAuleXH+beyt4t+eL1YZSJA4EXIhqMr0CgEOcP79BE2aV8mvATvRWm1ZZBEcP
-	 ifKKVyJWviTz63IEWaSm+iftYSChsGBZhRU9Ay2YFNSHIsrZU2twlmvAb0noBKy0QBRkM
-	 Cb4nC43lEX6IYrfXfZWygy+cfrr5XgHtwnHlpYN1SDztd7soAByIFWTx5AYNDWJ/14DLo
-	 pYDHtPf/dL8nlkaflrVaYclc6bfkftWyntqgn0uMrjWZaybf3eFF87EINBtoXpjGEtg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7FD281F00A10;
-	Sat,  5 Dec 2026 19:59:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JfjjjPuP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B05691F00936;
+	Sat,  5 Dec 2026 20:03:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796500782;
-	bh=q591Wp/NLrEED85h8WX1tOKyf9/7Vp4Qb+2HOcEWqA0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CEeR3leR6ro6EVgbtB5QsP/FBanFQ45psyeRISdgVL8U/PLTDbaFwGodM79WDLFUF
-	 zhRBgpbzhuWV6S66yWIAu7W/Ks7+wmhoi/Cn5YL0hlieEizC1KcpXG69K9s88lUmX0
-	 zSrBP278owfaDrFRXtxetVHXRzE/rcDH52ARbrOT2sS6fdT5MJtcOdfbBBGjwBdX0F
-	 ur5M4krA628J59CF8svJ68PJRBfBlVrVjx+MNuYi9wUWbIue7bmVK1qLu38r4E31NP
-	 4XmT/g6/KukMyPotJWX6oIh8PxejtXzbDJFFJgG6nWEMMepsDEmdP2SsnYzDMn8Kww
-	 XBIuALMltv+HQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0AEAA50482;
-	Sat,  5 Dec 2026 19:59:41 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 22:59:42 +0300
-Subject: [PATCH v8 3/3] irqchip: Add Cortina Systems CS75xx peripheral
- interrupt controller
+	s=k20260515; t=1796501007;
+	bh=cya2eH28mukh63bjodsqW4FnOn8ai0tQviRoXgdYQ/k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JfjjjPuPTLZTk2i4F5Ev4a6WYM9H4eR6UBw4cCQw/zj7Z9aFlJ6C1eW4+uuaG/6dw
+	 3A50vZ7J+hpTFhIWop2iuvfh+u0/OQGYeG8CahK/aDRcwYmCTmxGG851wX5vRhT3KT
+	 CEMnNw5t2jjCixEhY6JeVPd86ErfiPlLun1RwgZW3NLEAbPUtcUv0FPS0m10iMV02A
+	 /o8Fp/Kzdh/o+uHKIx6a6ln+VUP6IhOUNwYCSUsdFA01f3bsb1s1hsTRY6rK4eaoVq
+	 twIjVY4bf8AmlzH9j1TZNJnn2InGvzWHWsG5xEOqdY1KsLMF0+uDMVSCfgiRy4piq0
+	 2MFSPQgK8x1sA==
+Message-ID: <sashiko-outbox-251872@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 3/3] ARM: multi_v7_defconfig: Enable CS7542 board
+ peripherals
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fil Dunsky" <filipp.dunsky@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261205-b4-cs7542-peripherals-dts-v4-3-f4e93d42533a@gmail.com>
+References: <20261205-b4-cs7542-peripherals-dts-v4-0-f4e93d42533a@gmail.com>
+ <20261205-b4-cs7542-peripherals-dts-v4-3-f4e93d42533a@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 20:03:27 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,234 +60,96 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-cs75xx-intc-v8-3-a8159d212d38@gmail.com>
-References: <20261205-cs75xx-intc-v8-0-a8159d212d38@gmail.com>
-In-Reply-To: <20261205-cs75xx-intc-v8-0-a8159d212d38@gmail.com>
-To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, Fil Dunsky <filipp.dunsky@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796500779; l=6623;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=nEt0A9rlOX4bkNV3zqhtzEKBkW4TxO8gRdED/mHqo0Q=;
- b=QBqzK/UzOl3roa0fK16knAeJO06mPJf3OBJTp5hFrHREFB1+1en+TFwQvSSVIMDaZhC9vnCxq
- 0KndJcpfhaWCg2iVOHJgwlUWH6Fkk8X6HNaFMWWyadftkskxKdxoyO5
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] ARM: multi_v7_defconfig: ATH9K/ATH10K missing despite commit
+  message claim
+- [Medium] ARM: multi_v7_defconfig: missing QCA83XX_PHY for QCA8337
+  switch PHYs
+- [Low] ARM: multi_v7_defconfig: enables legacy NVMEM_U_BOOT_ENV over
+  layout option
+- [Low] ARM: multi_v7_defconfig: new CS7542 options out of savedefconfig
+  order
+--
 
-The low-speed peripherals of the Cortina Systems CS75xx SoCs share one
-GIC interrupt. A status register reports the level of 15 sources, and
-an enable register masks them. Each source is cleared in its peripheral.
+commit a2858a63169a0e98fe4c32e2a75001994ff06cae
+Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Add a chained driver using a generic chip on a linear domain. The driver
-depends on OF and HAS_IOMEM and can be enabled independently of CS75xx
-platform support.
+ARM: multi_v7_defconfig: Enable CS7542 board peripherals
 
-Use irq_domain_instantiate() to initialize the generic chip and install
-the parent handler before the domain is published. Pass the transient
-register base and parent IRQ through init_data.
+This commit enables the platform, storage, network, watchdog, and NVMEM
+options for the CS7542-based Almond+ board in multi_v7_defconfig.
 
-Take the generic chip lock while reading the interrupt status and mask
-cache so a concurrent mask change cannot mix stale status with a new
-mask. Release the lock before dispatching child IRQs, which can update
-the mask themselves.
+> Existing generic ath9k/ath10k and xHCI support supplies the PCIe endpoint
+> drivers.
 
-Link: https://lore.kernel.org/all/87mrqpov7z.ffs@fw13/
-Link: https://lore.kernel.org/r/87zeuoogwp.ffs@fw13
-Link: https://lore.kernel.org/all/sashiko-outbox-250607@kernel.org/
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
----
- drivers/irqchip/Kconfig      |  12 ++++
- drivers/irqchip/Makefile     |   1 +
- drivers/irqchip/irq-cs75xx.c | 135 +++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 148 insertions(+)
+[Severity: Medium]
+Are CONFIG_ATH9K, CONFIG_ATH10K, and CONFIG_ATH10K_PCI missing here?
 
-diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
-index aafd2e625f..afe426e628 100644
---- a/drivers/irqchip/Kconfig
-+++ b/drivers/irqchip/Kconfig
-@@ -187,6 +187,18 @@ config BRCMSTB_L2_IRQ
- 	select GENERIC_IRQ_CHIP
- 	select IRQ_DOMAIN
- 
-+config CS75XX_INTC
-+	bool "Cortina Systems CS75xx peripheral interrupt controller"
-+	depends on OF
-+	depends on HAS_IOMEM
-+	select GENERIC_IRQ_CHIP
-+	select IRQ_DOMAIN
-+	help
-+	  Support for the interrupt controller of the Cortina Systems
-+	  CS75xx SoCs that combines the interrupts of the low speed
-+	  peripherals (timers, GPIO banks, I2C, MDIO, SPI) into a single
-+	  GIC interrupt. Say Y if you have a board with such an SoC.
-+
- config DAVINCI_CP_INTC
- 	bool
- 	select GENERIC_IRQ_CHIP
-diff --git a/drivers/irqchip/Makefile b/drivers/irqchip/Makefile
-index eb539d4125..b37a55d7f7 100644
---- a/drivers/irqchip/Makefile
-+++ b/drivers/irqchip/Makefile
-@@ -136,3 +136,4 @@ obj-$(CONFIG_MCHP_EIC)			+= irq-mchp-eic.o
- obj-$(CONFIG_SOPHGO_SG2042_MSI)		+= irq-sg2042-msi.o
- obj-$(CONFIG_SUNPLUS_SP7021_INTC)	+= irq-sp7021-intc.o
- obj-$(CONFIG_IRQCHIP_XILINX_SMMU_CSR)	+= irq-xilinx-smmu-csr.o
-+obj-$(CONFIG_CS75XX_INTC)		+= irq-cs75xx.o
-diff --git a/drivers/irqchip/irq-cs75xx.c b/drivers/irqchip/irq-cs75xx.c
-new file mode 100644
-index 0000000000..f6bc46f450
---- /dev/null
-+++ b/drivers/irqchip/irq-cs75xx.c
-@@ -0,0 +1,135 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Cortina Systems CS75xx peripheral interrupt controller
-+ *
-+ * The low speed peripherals on the register bus (timers, GPIO banks, I2C,
-+ * MDIO, SPI, ...) share a single GIC interrupt. A status register shows
-+ * the level of the 15 sources and an enable register masks them; there is
-+ * nothing to acknowledge, the sources are cleared in the peripherals.
-+ */
-+
-+#include <linux/bitops.h>
-+#include <linux/cleanup.h>
-+#include <linux/io.h>
-+#include <linux/ioport.h>
-+#include <linux/irq.h>
-+#include <linux/irqchip.h>
-+#include <linux/irqchip/chained_irq.h>
-+#include <linux/irqdomain.h>
-+#include <linux/of.h>
-+#include <linux/of_address.h>
-+#include <linux/of_irq.h>
-+
-+#define CS75XX_INTC_STATUS	0x00
-+#define CS75XX_INTC_ENABLE	0x04
-+
-+#define CS75XX_INTC_NR_IRQS	15
-+
-+static void cs75xx_intc_handler(struct irq_desc *desc)
-+{
-+	struct irq_domain *domain = irq_desc_get_handler_data(desc);
-+	struct irq_chip *chip = irq_desc_get_chip(desc);
-+	struct irq_chip_generic *gc;
-+	unsigned long pending;
-+	unsigned int hwirq;
-+
-+	gc = irq_get_domain_generic_chip(domain, 0);
-+	guard_chained_irq(chip, desc);
-+
-+	scoped_guard(raw_spinlock, &gc->lock)
-+		pending = readl(gc->reg_base + CS75XX_INTC_STATUS) & gc->mask_cache;
-+	for_each_set_bit(hwirq, &pending, CS75XX_INTC_NR_IRQS)
-+		generic_handle_domain_irq(domain, hwirq);
-+}
-+
-+struct cs75xx_intc_setup {
-+	void __iomem *base;
-+	unsigned int parent_irq;
-+};
-+
-+static int __init cs75xx_intc_chip_init(struct irq_chip_generic *gc)
-+{
-+	const struct cs75xx_intc_setup *setup = gc->domain->init_data;
-+
-+	gc->reg_base = setup->base;
-+	gc->chip_types[0].regs.mask = CS75XX_INTC_ENABLE;
-+	gc->chip_types[0].chip.irq_mask = irq_gc_mask_clr_bit;
-+	gc->chip_types[0].chip.irq_unmask = irq_gc_mask_set_bit;
-+
-+	return 0;
-+}
-+
-+static int __init cs75xx_intc_domain_init(struct irq_domain *domain)
-+{
-+	const struct cs75xx_intc_setup *setup = domain->init_data;
-+
-+	irq_set_chained_handler_and_data(setup->parent_irq, cs75xx_intc_handler, domain);
-+	return 0;
-+}
-+
-+static int __init cs75xx_intc_init(struct device_node *np, struct device_node *parent)
-+{
-+	struct cs75xx_intc_setup setup;
-+	struct irq_domain_chip_generic_info gc_info = {
-+		.name			= "cs75xx-intc",
-+		.handler		= handle_level_irq,
-+		.irqs_per_chip		= CS75XX_INTC_NR_IRQS,
-+		.num_ct			= 1,
-+		.irq_flags_to_clear	= IRQ_NOREQUEST,
-+		.irq_flags_to_set	= IRQ_LEVEL | IRQ_NOPROBE,
-+		.gc_flags		= IRQ_GC_INIT_MASK_CACHE,
-+		.init		= cs75xx_intc_chip_init,
-+	};
-+	struct irq_domain_info info = {
-+		.fwnode		= of_fwnode_handle(np),
-+		.size		= CS75XX_INTC_NR_IRQS,
-+		.hwirq_max	= CS75XX_INTC_NR_IRQS,
-+		.ops		= &irq_generic_chip_ops,
-+		.dgc_info	= &gc_info,
-+		.init		= cs75xx_intc_domain_init,
-+		.init_data	= &setup,
-+	};
-+	struct irq_domain *domain;
-+	struct resource res;
-+	void __iomem *base;
-+	int ret, parent_irq;
-+
-+	ret = of_address_to_resource(np, 0, &res);
-+	if (ret)
-+		return ret;
-+
-+	base = of_io_request_and_map(np, 0, of_node_full_name(np));
-+	if (IS_ERR(base)) {
-+		pr_err("%pOF: unable to map registers\n", np);
-+		return PTR_ERR(base);
-+	}
-+
-+	/* Mask everything before the chained handler is installed */
-+	writel(0, base + CS75XX_INTC_ENABLE);
-+
-+	parent_irq = irq_of_parse_and_map(np, 0);
-+	if (!parent_irq) {
-+		pr_err("%pOF: unable to map parent interrupt\n", np);
-+		ret = -EINVAL;
-+		goto err_unmap;
-+	}
-+
-+	setup.base = base;
-+	setup.parent_irq = parent_irq;
-+	domain = irq_domain_instantiate(&info);
-+	if (IS_ERR(domain)) {
-+		ret = PTR_ERR(domain);
-+		goto err_dispose;
-+	}
-+
-+	return 0;
-+
-+err_dispose:
-+	irq_dispose_mapping(parent_irq);
-+err_unmap:
-+	iounmap(base);
-+	release_mem_region(res.start, resource_size(&res));
-+	return ret;
-+}
-+
-+IRQCHIP_DECLARE(cs7542_intc, "cortina,cs7542-intc", cs75xx_intc_init);
+None of those options are enabled in multi_v7_defconfig or selected
+elsewhere, so a multi_v7_defconfig kernel will not build drivers for
+Almond+'s two PCIe Wi-Fi radios (ath10k_pci and ath9k).  Either enable them
+as modules or update the commit message.
 
--- 
-2.53.0
+> diff --git a/arch/arm/configs/multi_v7_defconfig b/arch/arm/configs/multi=
+_v7_defconfig
+> index 23f14435998c4..dde9393bad77a 100644
+> --- a/arch/arm/configs/multi_v7_defconfig
+> +++ b/arch/arm/configs/multi_v7_defconfig
+> @@ -177,6 +177,7 @@ CONFIG_NFC_S3FWRN5_I2C=3Dm
+>  CONFIG_PCIEPORTBUS=3Dy
+>  CONFIG_PCI_MVEBU=3Dy
+>  CONFIG_PCI_TEGRA=3Dy
+> +CONFIG_PCIE_CS7542=3Dy
+>  CONFIG_PCIE_RCAR_HOST=3Dy
+>  CONFIG_PCI_RCAR_GEN2=3Dy
+>  CONFIG_PCI_LAYERSCAPE=3Dy
 
+[Severity: Low]
+Can the new options be placed in savedefconfig order?
 
+CONFIG_PCIE_CS7542, CONFIG_CS7542_ETHERNET, CONFIG_HW_RANDOM_CS75XX,
+CONFIG_RTC_DRV_CS75XX, CONFIG_RESET_CS7542, and CONFIG_PHY_CS7542_PCIE are
+out of Kconfig order, which causes churn on future savedefconfig refreshes.
+
+Running make ARCH=3Darm multi_v7_defconfig && make ARCH=3Darm savedefconfig
+will put them in canonical order.
+
+[ ... ]
+
+> @@ -252,12 +254,14 @@ CONFIG_B53_SPI_DRIVER=3Dm
+>  CONFIG_B53_MDIO_DRIVER=3Dm
+>  CONFIG_B53_MMAP_DRIVER=3Dm
+>  CONFIG_NET_DSA_BCM_SF2=3Dm
+> +CONFIG_NET_DSA_QCA8K=3Dm
+>  CONFIG_NET_DSA_RZN1_A5PSW=3Dm
+
+[Severity: Medium]
+Should CONFIG_QCA83XX_PHY also be enabled alongside CONFIG_NET_DSA_QCA8K?
+
+NET_DSA_QCA8K does not select QCA83XX_PHY, and CONFIG_AT803X_PHY no longer
+binds to QCA8337 internal PHYs.  Without CONFIG_QCA83XX_PHY, the five
+internal PHYs on Almond+'s QCA8337 switch fall back to genphy, skipping the
+errata workarounds in qca83xx_config_init() and suspend/resume callbacks.
+
+[ ... ]
+
+> @@ -1264,6 +1279,7 @@ CONFIG_NVMEM_RMEM=3Dm
+>  CONFIG_NVMEM_ROCKCHIP_EFUSE=3Dm
+>  CONFIG_NVMEM_STM32_ROMEM=3Dm
+>  CONFIG_NVMEM_SUNXI_SID=3Dy
+> +CONFIG_NVMEM_U_BOOT_ENV=3Dy
+>  CONFIG_NVMEM_VF610_OCOTP=3Dy
+
+[Severity: Low]
+Should this be CONFIG_NVMEM_LAYOUT_U_BOOT_ENV=3Dy instead?
+
+Almond+'s device tree uses the nvmem-layout binding handled by
+drivers/nvmem/layouts/u-boot-env.c.  Enabling CONFIG_NVMEM_U_BOOT_ENV=3Dy
+selects that layout indirectly, but also builds the unused legacy MTD
+platform driver (drivers/nvmem/u-boot-env.c) into every multi_v7 kernel.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-b4-cs7542-=
+peripherals-dts-v4-0-f4e93d42533a@gmail.com?part=3D3
