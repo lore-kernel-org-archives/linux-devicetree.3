@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796468934;
-	b=kKaIUfDFasJjaY3JmXnY5EP/+1uVry1KQnFxWRa4XlCDAMcRTPkh/CLqmmmpKA7gjjJf
-	 BjbiSVjui6ys4r6GiZsSRrh+fFfAdcg+ppkriTkhjURRT2WQa+1DglzVjmmOGEYEVkSws
-	 eFlkKPQAttdXhdMAn146uCunnX8+fO7X2nmZ9Piu2jEc34jKwJU+BgxIVap6U+KqgiRKr
-	 xbbL4fmJS7y3Sj5taQZWAvvD1fslphYScFUMHvDfvBcUb6YkQ1N20yKZygV8jNPZ4RRYG
-	 7SBmwJQWFxcnawNYzCfi1FAKqZx/B3LN34um3JNrawzYtfy+JpdfMyw7RN3SwgxvRjA==
+	t=1796469007;
+	b=INYpajy866WTJbA+wELk1BASi98fMAhIdwNRq/Cw+m3ECLM0ml+rFzFPMCLP+FXK3HCR
+	 0vtbga+eW50sqJ7am4aSRgjlX8k5dkuaXaeUJptADveyI6A84L5e1F8So2omOueMtwqOx
+	 WfvnxyIfSEUYOUf2YUZ4HbjMH7OBDtonm1eHKSmjdtDXbPT7zNvAhVIOXrOF32wZYdLOz
+	 dBsLUwQ3pvxC2UwiPwrRPZJl+nU4XfiV5I9sqFjjmCOtvZOAxkA6+Uckyzp6+QnuoOaY7
+	 dWAkEbvMG6o8aRb1Mj49uL+4ZDtEzx24RDDlD/VKJTQnHZFUJJwkFr5GWDS8gFHj96g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796468934;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=CgappEECybzNvNWMW/40q5Uzg66qPNK6MqCWoV8EPME=;
-	b=EmChD1l4/N2aywN36u2FVw71Z40L541wx4J7peb1fVMHSJ3n8Kc5KVkl/86cPiFAneL0
-	 4e7DOLq4C4oK/mXhp1+GPBHxOr/TwiuH8LGHEUYrM0nR1p6n/2ZhTfVM8kkPvaHIHeSm9
-	 jxl5/6/prXrejH7VrXz4Z+zQauGiehA9YhNV9VQbg47+5Z8Jy/0r4n9o9LrcK6n9xbdid
-	 +8HHww/NBmSR53SpDznggaLWVjoqP6bux5cvAJ8fmLimzWV/iI5WYwhqAiYv2ahnKetLi
-	 15r05QvR3tTGRwjKoAzIOGcKUCscHrsHxkMbMQ7AznHr0Z0cWtXXhwmNJZMfK/rxvGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796469007;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=hImKucjJ11++Td/0hanDdu6Gnlyxn1zb5VeOT2EZoI0=;
+	b=133fDoysouSO0JzBuh0c0s4zxJV4yCMhvN0d5bIii6Hgug23xoFC6G7NA5zfyMz27pTI
+	 XJy16yQICmQ734oVf92HM0hae3Sdkk45leOvurYmDkT6quuXlRqkYBqcpKv5YgwZpG/RA
+	 f96M5gareH8Hh1oeKvr4Zj00zDQjOD9mhfFYhimGut49UsYwV9Su3jikbkIwGUbetM96d
+	 PeHDUX8FaUwQMTolrPpUSTtMXeZ7Aho084APgsuo5Eo8GhoONyBtqyYaLO6AHADoG0JoG
+	 vqSCywfrShLPcvv4jrEYRhA0v5B6LtT+11K77lwIjFichvRmDPgKqpwx3Ew2SHc+Fbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="E7nlgx/T";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346F7606A322
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 11:08:54 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pMU10Xfb;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B0CA2606A322
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 11:10:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0CA2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7nlgx/T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C35841F0092B;
-	Sat,  5 Dec 2026 11:08:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796468934;
-	bh=CgappEECybzNvNWMW/40q5Uzg66qPNK6MqCWoV8EPME=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E7nlgx/TKKLkcCawDbiDobJapxiTQPoWw8i2z6dJZ48uHmG+RH0OZIhkhsw8TFaES
-	 ckYmTu3lvPU4LJM3Ls0voKCX4b326H53+eIq4TPLzymORKTq7FEsmjTyHvygCCgRNZ
-	 tKQS0ntzU/KtfxhSYZKfTMReeyYhJ56JEB0uJNXczASmMsEUk3M963R0uoeFV1Mud0
-	 Lkzzhx4Z9q10vB4cYCkHKWkPiHzCwFcVT82qf8Y4RckPMcQf6403VlLFJ9f6SEyHYn
-	 MmZaKkZPrj3m8Th5FUNVUNz5fkXj2iryUqGCBOu5aCZGb0DQ5bFlKkWwvksnGLbpLm
-	 cVlunnylUWu0A==
-Message-ID: <sashiko-outbox-251453@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 12/12] ARM: dts: turris-omnia: Describe the WAN
- port multiplexer
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Maxime Chevallier" <maxime.chevallier@bootlin.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
-References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
- <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 11:08:52 +0000
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pMU10Xfb
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2DDCE14BF;
+	Sat,  5 Dec 2026 03:10:03 -0800 (PST)
+Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 44A6C3F86F;
+	Sat,  5 Dec 2026 03:10:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796469006; bh=7C+njpwFfFH8nTSkDwbp2L8peaKc+1FdwH0z/GqpElY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=pMU10XfbTj1tagrtEHnmxMvtb4IKw1xUa3bZ/G3qlAgJ8QZnwoSQIJGvypLarGmdG
+	 5y9YCToTVd8sqRW7MAW6ojgIhzYlEjQ+FWHH78rz3URpZfLmJzFBZX/nJvEiPf3ws3
+	 /WeTK6rRPZogQwklCMhjOzNhTQbCPzU4a20iTUe4=
+Date: Sat, 5 Dec 2026 12:09:46 +0100
+From: Andre Przywara <andre.przywara@arm.com>
+To: Chen-Yu Tsai <wens@kernel.org>
+Cc: Jernej Skrabec <jernej@kernel.org>, Samuel Holland
+ <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Cristian
+ Filipescu <filipescu.cristian@gmail.com>, =?UTF-8?B?T25kxZllag==?= Jirman
+ <megi@xff.cz>, =?UTF-8?B?Q2zDqW1lbnQgUMOpcm9u?= <peron.clem@gmail.com>,
+ Jagan Teki <jagan@edgeble.ai>
+Subject: Re: [PATCH 7/9] arm64: dts: allwinner: h6: orangepi: Drop unused
+ usb0_id_det-gpios
+Message-ID: <20261205120946.6c6c953e@ryzen.lan>
+In-Reply-To: <20261204171319.745792-8-wens@kernel.org>
+References: <20261204171319.745792-1-wens@kernel.org>
+	<20261204171319.745792-8-wens@kernel.org>
+Organization: Arm Ltd.
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,97 +67,101 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ARM: dts: turris-omnia: removing eth2 sfp breaks WAN SFP when
-  PHY_MUX=3Dn
-- [Medium] ARM: dts: turris-omnia: mii-mux-handle fails mvneta_open() if
-  mux absent
-- [Medium] ARM: dts: turris-omnia: wan_mux breaks mvneta_mdio_probe()
-  WoL and speed_up
---
+On Sat,  5 Dec 2026 01:12:57 +0800
+Chen-Yu Tsai <wens@kernel.org> wrote:
 
-commit 6cfa2117998086601c4b50faf6694fb1b3114fac
-Author: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> All Orange Pi H6 boards force usb2otg to host-only mode because USB0
+> VBUS is hardwired to 5 V. In host mode, phy-sun4i-usb never reads
+> usb0_id_det-gpios, and because H6 Port C has no interrupt support,
+> specifying PC6 or PC15 only forces unnecessary periodic polling (in
+> addition to conflicting with eMMC on PC6 for boards with eMMC).
+> 
+> Drop usb0_id_det-gpios from sun50i-h6-orangepi.dtsi and remove the
+> board-specific override and deletion from Orange Pi 3 and 3 LTS.
 
-ARM: dts: turris-omnia: Describe the WAN port multiplexer
+Shame that the 5V supply line is hardwired to the micro-B(!) port,
+but that's from the era of micro-USB power supplies. And we indeed
+declare the port as host-only already, so ID-det GPIO is pointless.
 
-This commit describes the Turris Omnia WAN port MII multiplexer in
-devicetree, enabling the SFP node unconditionally and wiring eth2 to
-the mux instead of referencing the SFP node directly.
+> Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
+> 3 LTS DTB is identical, and One Plus, Lite 2, and Orange Pi 3 only drop
+> usb0_id_det-gpios from usb2phy.
+> 
+> This patch and commit message were drafted by Antigravity (AI coding
+> assistant) based on the board schematics and user direction.
+> 
+> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 
-> diff --git a/arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts b/arch=
-/arm/boot/dts/marvell/armada-385-turris-omnia.dts
-> index 83fe00abd6523..0501686e26427 100644
-> --- a/arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts
-> +++ b/arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts
-> @@ -103,13 +103,24 @@ sfp: sfp {
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
 
-[ ... ]
+Thanks,
+Andre
 
-> +	wan_mux: mii-mux {
-> +		compatible =3D "mii-mux-auto";
+> ---
+>  .../boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts      | 4 ----
+>  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts   | 4 ----
+>  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi    | 9 ++++++---
+>  3 files changed, 6 insertions(+), 11 deletions(-)
+> 
+> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+> index 0d1a899a7446..a571fb1adf89 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+> +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+> @@ -109,10 +109,6 @@ &mmc2 {
+>  	status = "okay";
+>  };
+>  
+> -&usb2phy {
+> -	/delete-property/ usb0_id_det-gpios;
+> -};
+> -
+>  &usb3phy {
+>  	status = "okay";
+>  };
+> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
+> index 1b2181ce603d..27bba0455093 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
+> +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
+> @@ -106,10 +106,6 @@ bluetooth {
+>  	};
+>  };
+>  
+> -&usb2phy {
+> -	usb0_id_det-gpios = <&pio 2 15 GPIO_ACTIVE_HIGH>; /* PC15 */
+> -};
+> -
+>  &usb3phy {
+>  	status = "okay";
+>  };
+> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+> index f77a6c496a75..7e97d72a7bfa 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+> +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+> @@ -286,8 +286,7 @@ &uart0 {
+>  
+>  &usb2otg {
+>  	/*
+> -	 * OrangePi Lite 2 and One Plus, where this DT is used, don't
+> -	 * have a controllable VBUS even though they do have an ID pin.
+> +	 * OrangePi H6 boards don't have a controllable VBUS on USB0.
+>  	 * Using it as anything but a USB host is unsafe.
+>  	 */
+>  	dr_mode = "host";
+> @@ -295,7 +294,11 @@ &usb2otg {
+>  };
+>  
+>  &usb2phy {
+> -	usb0_id_det-gpios = <&pio 2 6 GPIO_ACTIVE_HIGH>; /* PC6 */
+> +	/*
+> +	 * USB0 ID detect (PC6 on One Plus and Lite 2, PC15 on Orange Pi 3;
+> +	 * absent on 3 LTS) is not assigned because usb2otg is forced to
+> +	 * host-only mode and Port C has no IRQ support (causing polling).
+> +	 */
+>  	usb0_vbus-supply = <&reg_vcc5v>;
+>  	usb3_vbus-supply = <&reg_vcc5v>;
+>  	status = "okay";
 
-[Severity: Medium]
-Can adding this mii-mux-auto node break eth2 bring-up when
-CONFIG_MII_MUX_AUTO is disabled or built as a module?
-
-With CONFIG_PHY_MUX=3Dy, mvneta_open() -> phylink_of_phy_connect() ->
-phylink_attach_mux() calls fwnode_phy_mux_attach().  If mii_mux_auto is
-not built or not yet probed (such as during IP_PNP DHCP with
-CONFIG_MII_MUX_AUTO=3Dm), fwnode_phy_mux_attach() returns -EPROBE_DEFER.
-
-phylink_attach_mux() turns -EPROBE_DEFER into -ENODEV without falling
-back to phy-handle, and drivers/of/property.c has no
-of_supplier_bindings[] entry for mii-mux-handle to order probing via
-fw_devlink.  As a result, mvneta_open() fails even on copper RJ45.
-
-[ ... ]
-
-> @@ -199,16 +210,12 @@ &eth2 {
-
-[ ... ]
-
->  	status =3D "okay";
->  	phy-mode =3D "sgmii";
->  	phy-handle =3D <&phy1>;
-> +	mii-mux-handle =3D <&wan_mux>;
-
-[Severity: Medium]
-Does attaching eth2 through wan_mux break Wake-on-LAN and
-phylink_speed_up() in mvneta?
-
-With mii-mux-handle, pl->phydev stays NULL after phylink_of_phy_connect()
-until phy_mux_state_machine() asynchronously selects port@1 after
-phylink_start().  mvneta_mdio_probe() calls phylink_ethtool_get_wol()
-before phylink_start(), so wol.supported is 0 and can_wakeup is cleared.
-
-Because mvneta never re-enables can_wakeup after port selection,
-mvneta_ethtool_set_wol() -> device_set_wakeup_enable() silently fails
-with -EINVAL.  This leaves device_may_wakeup() permanently false and
-prevents mvneta_stop_dev() from calling phylink_speed_down().
-
-In addition, mvneta_start_dev() calls phylink_speed_up() right after
-phylink_start(), before mux->state_work populates pl->phydev, turning
-phylink_speed_up() into a no-op.
-
->  	phys =3D <&comphy5 2>;
-> -	sfp =3D <&sfp>;
-
-[Severity: High]
-Does removing sfp =3D <&sfp> from eth2 regress Turris Omnia WAN SFP
-networking when CONFIG_PHY_MUX=3Dn or when an older kernel boots this DTB?
-
-Neither CONFIG_PHY_MUX nor CONFIG_MII_MUX_AUTO defaults to y or is
-enabled in mvebu_v7_defconfig or multi_v7_defconfig.  When
-CONFIG_PHY_MUX=3Dn, phylink_register_mux_sfp() gets NULL from the stub
-fwnode_phy_mux_find_sfp_port() and falls back to phylink_register_sfp().
-
-With sfp =3D <&sfp> deleted from eth2, pl->sfp_bus stays NULL while the
-enabled sfp node probes unattached with TX_DISABLE asserted, breaking
-WAN SFP networking even with U-Boot's boot-time FDT fixup.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204110622.1106=
-492-1-maxime.chevallier@bootlin.com?part=3D12
