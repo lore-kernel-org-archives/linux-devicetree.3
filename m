@@ -1,61 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478303;
-	b=LO0YP/eh1uSF1vYmACFu390x71i8r/8IgAygW1jrIZl6OOc1sIB9sBWU9IV2SI3Zi9TS
-	 /Gxm1t/vkKg7iiBLzompUerc1Dh4FyM4xM7xCXbPHMZHlnr1cUvVKfl0u6TCc6uGHcSAS
-	 Btwuu6KeZgSriZxohvbyDXMjlxRNfDqZkq9LB1VsF+KgQ8p6+jkIIqEj0Msr46jM4t2lj
-	 /PPQWRW734PBnl8y3wYvgIxsbGXOKc8Uz2YDLhtFwDxaoOT3oWOYpsuNI74nUFuUWU+8c
-	 ySRMfuht9BvkehZ8jXCAQx0TJyDnd7Je3uJBm7Kn9D/TI1mHMPhcqqJMwNB9if6Y9Kw==
+	t=1796478637;
+	b=bsAobmBL+/MUh2GAYsfr8mc6dUDz3TeEnLuc5FLAXKIgKlZOI7+azbVWVUgrFt1D70+X
+	 RUVSR1ESf6DI868z1VdGo3eAFajgQ27LAKRNgPW6QYoSlRbh5dgOQ5Cl+71YGiBfEi0hE
+	 8sWLNERmL2o4csI0YR4DzkIqMo5CISVqWdEUJszGTqV9Igce4pKBwXab/xGeWfApGu9Vu
+	 i1tx/qD7kRhRU/gbKmwmwKP1NQDeMpemvqzHRYP0ujSZ11akBnN76rD0Of/E7z2Zgs0VF
+	 yXYLhsjRUBQzLkhlR4nxKOg+4lEU1tlnlFwohbxFeJK/IBr2M+u8YbsNSzgqUF+vvfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478303;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gXLiMowl62QLVVEvFfTQ6OsPiakI/lvGP9C+AtokR2M=;
-	b=z2yGqwBWTFXLwZUKBIpD6kq1IhZH2gwZbv841amLYjdYlClltvrnk/fMidGvykXS8Paj
-	 kjtPMel9O6bAtDN4P1HXjeiGxXgqcOcwnR+fHopO40IV9rkATh3Bpslo7/T0IqoeRm4z7
-	 UttvlnfCfHKuqMVa/JSWiPhJix2IdORgiG9TM4rXjG6ByyQy/qh6ycrfwTnsTe35KNlj/
-	 N3veke8MlD2D3eobUBRbiDsz40wvCgr8hyyos9wXdqIzEY848P0GBPaqyzkmbh0k/hhkc
-	 57xMos9UiSn1GzfKkftkx23un6At7LQIvesUMJAfp2gz/cELJE4GJbfWik+TyakzjVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796478637;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=V0cnas9PlDJllFZxsa+TqebJQSGnrKcQnVBlJWhvW/0=;
+	b=tI0wBR9gYGZ//CU1ighvrMZj4m2smxQV2LkwetPV4ib8y/QGJETt4gYu9gxzqTU/zv7I
+	 Y6TYEoppZ7QmceqjUIyL4pp/L6c4f19ZcEhQyhLL22EwV3aGLM60FHOtmGOd8qzvSk4MQ
+	 87HBH/KjxIIRpTN6THV6nQAa9+6a55y+JXEYt4FXKPs1qPI3b96u0kYAS73BqBLR9zT7z
+	 StuNVJumKlTmUPmgK8Ddx36DRVxuDktXxcrNes7IsLhb6nbnP00P4NqLhTmNPa555BMhV
+	 vM9sJmX2XVHHdmabrZHlXBsAo9ntZM1HyrnN08EcaifdA58iN7oT9jaMeq2GHNah2SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GV4SBhF2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cwrjit8k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA99E606A322;
-	Sat,  5 Dec 2026 13:45:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F157606A32F;
+	Sat,  5 Dec 2026 13:50:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GV4SBhF2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E490A1F00936;
-	Sat,  5 Dec 2026 13:45:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cwrjit8k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6D731F0092B;
+	Sat,  5 Dec 2026 13:50:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478303;
-	bh=gXLiMowl62QLVVEvFfTQ6OsPiakI/lvGP9C+AtokR2M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GV4SBhF2UiquuqTU02wzXmTjcIYUXJ3i84LH7B5LmBQLsFx+mWnZYhyBPpAdDiLmn
-	 r4/A+z1hmjItBCB4nvOawEnvuxK4lZE/k9z7cNaZa4e0HoOwdiRjVULsPaY/yvJevK
-	 XwpXQCJe/xs/NUPiDFw2FohfMlTyx68aoUQ9W3eYOf2/6Zr+5AcECCepCjRcUif1oB
-	 w4e+cslCQNjOdmHs6rOGnttJQtgHmDLVCaXNmDzPpaKST3QLMY8KIkKt1To8aoF/ZP
-	 qNPqXmAC7Y9yG/LytbXbGh8UQpKhlzJjpT+22yDHxNn/NdW0CFky86ywmV9gt7DXIF
-	 uZaGZr/xXOTug==
-Date: Sat, 5 Dec 2026 14:45:01 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Ray Liu <ray.liu@airoha.com>, Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	devicetree@vger.kernel.org, lei.dong@airoha.com,
-	Linqi.zhang@airoha.com, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
-	Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: Re: [PATCH v2 2/2] spi: airoha: add support for AN7589
-Message-ID: <axQVXfr1cDKrTYtx@lore-desk>
-References: <20261204185823.3797250-1-john@phrozen.org>
- <20261204185823.3797250-3-john@phrozen.org>
+	s=k20260515; t=1796478636;
+	bh=V0cnas9PlDJllFZxsa+TqebJQSGnrKcQnVBlJWhvW/0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Cwrjit8kfxcMCP9raXYxdqXzKft1o46KY5+x5HF3TCzHOaz6TnIHTS2c22qEHfgZW
+	 4lDJaLJ0GoVaHnhnhTaxDSaekW6EH63rWw7t8x5D1ak5dFnYiukV0nO5Ue2s1oXwLQ
+	 wC9PnG722vZOpJsTgOOVKp2EATUtal3LL5DcvLOEH/p2nusT5UEd9547wjSS/ddSev
+	 YGRrb07Y0K1JQbDmtxNV3WlVLLKGPQRu1+5eyqJdPk1m/Xqge4G6JIGqqGuIvIocdX
+	 L1yfwhZUoqjXXLkBMwLDlcnRAM/gu6VMlTACfs6WActfKGH8oXvURnHW6yF46gvkdF
+	 /8DDUnVunGDeg==
+Message-ID: <052844e8-00d0-4d30-94e1-1ac3109e3e9f@kernel.org>
+Date: Sat, 5 Dec 2026 14:50:12 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,185 +51,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="XUkczMemohhoLdLL"
-Content-Disposition: inline
-In-Reply-To: <20261204185823.3797250-3-john@phrozen.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH V6 3/3] arm64: dts: qcom: monaco-evk: Add SDHCI support
+ for eMMC via overlay
+To: Monish Chunara <monish.chunara@oss.qualcomm.com>, andersson@kernel.org,
+ dmitry.baryshkov@oss.qualcomm.com, konradybcio@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, mani@kernel.org
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, sarthak.garg@oss.qualcomm.com,
+ pradeep.pragallapati@oss.qualcomm.com, nitin.rawat@oss.qualcomm.com,
+ shiraz.hashim@oss.qualcomm.com,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+References: <20261105101955.3732723-1-monish.chunara@oss.qualcomm.com>
+ <20261105101955.3732723-4-monish.chunara@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261105101955.3732723-4-monish.chunara@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
---XUkczMemohhoLdLL
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 05/11/2026 11:19, Monish Chunara wrote:
+> Enable the SDHCI controller for eMMC functionality on the Monaco EVK
+> using a device tree overlay.
 
-> The AN7589 NFI takes a 36 bit DMA address: the upper 4 bits go into a
-> second register at 0x88. Add match data with the width of the DMA
-> address, use it for the DMA mask and write the upper register only on
-> the AN7589, so the EN7581 and EN7523 never touch an offset they do not
-> document.
->=20
-> Signed-off-by: John Crispin <john@phrozen.org>
+But why? Why would eMMC be an overlay? Memory is soldered, attached to
+the board, not pluggable.
 
-Hi John,
+This looks like pushing downstream overlay approach to upstream.
 
-just a couple of nits inline. Fixing them:
-
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
-
-Regards,
-Lorenzo
-
-> ---
-> Changes in v2:
-> - Fail the probe when there is no match data (Mark).
->=20
->  drivers/spi/spi-airoha-snfi.c | 53+++++++++++++++++++++++++++++------
->  1 file changed, 45 insertions(+), 8 deletions(-)
->=20
-> diff --git a/drivers/spi/spi-airoha-snfi.c b/drivers/spi/spi-airoha-snfi.c
-> index 95bfde7c8e7f..aa4b56d1d5cb 100644
-> --- a/drivers/spi/spi-airoha-snfi.c
-> +++ b/drivers/spi/spi-airoha-snfi.c
-> @@ -132,6 +132,8 @@
->  #define REG_SPI_NFI_STA				0x0060
->  #define REG_SPI_NFI_FIFOSTA			0x0064
->  #define REG_SPI_NFI_STRADDR			0x0080
-> +#define REG_SPI_NFI_STRADDR_2			0x0088
-> +#define SPI_NFI_STRADDR_2_ADDR_HI		GENMASK(3, 0)
-
-nit: REG_SPI_NFI_STRADDR_HIGH		0x0088
-     SPI_NFI_STRADDR_HIGH		GENMASK(3, 0)
-
->  #define REG_SPI_NFI_FDM0L			0x00a0
->  #define REG_SPI_NFI_FDM0M			0x00a4
->  #define REG_SPI_NFI_FDM7L			0x00d8
-> @@ -218,13 +220,33 @@ enum airoha_snand_cs {
->  	SPI_CHIP_SEL_LOW,
->  };
-> =20
-> +struct airoha_snand_data {
-> +	u8 dma_addr_bits;
-> +};
-> +
->  struct airoha_snand_ctrl {
->  	struct device *dev;
->  	struct regmap *regmap_ctrl;
->  	struct regmap *regmap_nfi;
->  	struct clk *spi_clk;
-> +	const struct airoha_snand_data *data;
->  };
-> =20
-> +static int airoha_snand_set_dma_addr(struct airoha_snand_ctrl *as_ctrl,
-> +				     dma_addr_t dma_addr)
-> +{
-> +	int err;
-> +
-> +	err =3D regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
-> +			   lower_32_bits(dma_addr));
-> +	if (err || as_ctrl->data->dma_addr_bits <=3D 32)
-> +		return err;
-
-nit: I guess it is more clear doing:
-
-	if (err)
-		return err;
-
-	if (as_ctrl->data->dma_addr_bits <=3D 32)
-		return 0;
-
-> +
-> +	return regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR_2,
-> +			    FIELD_PREP(SPI_NFI_STRADDR_2_ADDR_HI,
-> +				       upper_32_bits(dma_addr)));
-> +}
-> +
->  static int airoha_snand_set_fifo_op(struct airoha_snand_ctrl *as_ctrl,
->  				    u8 op_cmd, int op_len)
->  {
-> @@ -647,9 +669,7 @@ static ssize_t airoha_snand_dirmap_read(struct spi_me=
-m_dirmap_desc *desc,
->  	if (err)
->  		goto error_dma_mode_off;
-> =20
-> -	/* set dma addr */
-> -	err =3D regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
-> -			   dma_addr);
-> +	err =3D airoha_snand_set_dma_addr(as_ctrl, dma_addr);
->  	if (err)
->  		goto error_dma_unmap;
-> =20
-> @@ -836,9 +856,7 @@ static ssize_t airoha_snand_dirmap_write(struct spi_m=
-em_dirmap_desc *desc,
->  	if (err)
->  		goto error_dma_mode_off;
-> =20
-> -	/* set dma addr */
-> -	err =3D regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
-> -			   dma_addr);
-> +	err =3D airoha_snand_set_dma_addr(as_ctrl, dma_addr);
->  	if (err)
->  		goto error_dma_unmap;
-> =20
-> @@ -1051,8 +1069,23 @@ static const struct regmap_config spi_nfi_regmap_c=
-onfig =3D {
->  	.max_register	=3D REG_SPI_NFI_SNF_NFI_CNFG,
->  };
-> =20
-> +static const struct airoha_snand_data airoha_en7581_snand_data =3D {
-> +	.dma_addr_bits =3D 32,
-> +};
-> +
-> +static const struct airoha_snand_data airoha_an7589_snand_data =3D {
-> +	.dma_addr_bits =3D 36,
-> +};
-> +
->  static const struct of_device_id airoha_snand_ids[] =3D {
-> -	{ .compatible	=3D "airoha,en7581-snand" },
-> +	{
-> +		.compatible	=3D "airoha,an7589-snand",
-> +		.data		=3D &airoha_an7589_snand_data,
-> +	},
-> +	{
-> +		.compatible	=3D "airoha,en7581-snand",
-> +		.data		=3D &airoha_en7581_snand_data,
-> +	},
->  	{ /* sentinel */ }
->  };
->  MODULE_DEVICE_TABLE(of, airoha_snand_ids);
-> @@ -1073,6 +1106,9 @@ static int airoha_snand_probe(struct platform_devic=
-e *pdev)
-> =20
->  	as_ctrl =3D spi_controller_get_devdata(ctrl);
->  	as_ctrl->dev =3D dev;
-> +	as_ctrl->data =3D device_get_match_data(dev);
-> +	if (!as_ctrl->data)
-> +		return -ENODEV;
-> =20
->  	base =3D devm_platform_ioremap_resource(pdev, 0);
->  	if (IS_ERR(base))
-> @@ -1114,7 +1150,8 @@ static int airoha_snand_probe(struct platform_devic=
-e *pdev)
->  		}
->  	}
-> =20
-> -	err =3D dma_set_mask(as_ctrl->dev, DMA_BIT_MASK(32));
-> +	err =3D dma_set_mask(as_ctrl->dev,
-> +			   DMA_BIT_MASK(as_ctrl->data->dma_addr_bits));
->  	if (err)
->  		return err;
-> =20
-> --=20
-> 2.34.1
->=20
-
---XUkczMemohhoLdLL
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxQVXQAKCRA6cBh0uS2t
-rOP9AQC5TlV4zt6v8PJnTIfLh0NUi5kBbPS8yFU9QzmAr7Kz0wD+Jer3KeutLWGk
-aqtSslR/APkLsuaRe+doNV67+gh80Qo=
-=+BPL
------END PGP SIGNATURE-----
-
---XUkczMemohhoLdLL--
+Best regards,
+Krzysztof
