@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796510794;
-	b=5TxQEeLk2VZFRB6qWxUHu/3ipzujP20ZY3gekG98douViAOXlhUfWu/X4erDTF2dx65n
-	 zDYpu11GBWtMFh2nuDXRc9LVtrczt+FifCdqqeZi1b/xjWCpOQIDVgvscO9c6Szc7548M
-	 W8zxdObvLvqbK6JhV8IiIRLz9n2litBEDU8QhVUeJAn1lNjKwRqtovZ0+3zHDbw+JQElq
-	 hIj0PVSPVU7sAT4BJJgrOykxKZa3TmdNAFPtdc2oe9M+x6a/etXqRfirtJSUMw0wD5zVs
-	 +LYdPRfm4B9OoQDDY5dJn7aWG6QeuD5Di+7rgx45/KQhnCUeys/J677whDRIKc4FDCg==
+	t=1796510806;
+	b=Li6urFsPNjmDwfwkj0kxFk6i1Dj1M3lWT0O5TXiQTH4VvID0NqoqfkdhWAkgqyy5Lqx7
+	 A8DjtdOaoKI5wpWj7lm3GLwrKauU0CA0ILd9pVkwn5NsKSMgBHyLCrlpLFQI39lEYLNNn
+	 HO3YsbJ4lmg+jI2ALxTEeMImmKp4byBm2SDkVLSANrBIyHLztnpB9INUdSZvykrRL1V/9
+	 gopaDRAPOTJZwMjrgAUBCxp2zesy0DCKEq7EllcfwwTODuMD4bzu7ClM/a/HZwK7JeATh
+	 YGBWk3NLIUbt3u0i7EjTSwvhRnCOMdKkUBBWFgDA+Hh/RP142023T9T81aTkZO2qC8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796510794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796510806;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1LJ5Mi+thd5YG2/LvsH47cqXiJI3udMEPkcE+D7vRYQ=;
-	b=CzjjxzK0qTutzO7aDmqyNOa6sFvvcQ6LFuEBECp2BdcaX0COJjNL8OiAYieVn7mfCqEA
-	 Rc4aKeRF0hYxZJcTnXNNhJEUeI/DqU4Gc0AsKazndoKjtIgnFpSL6aaeui/ldYlhNR7N+
-	 cNd7aPsdGcZnh73Uny61g2vyNOKmn/JjUUJ5nD5H1iJ39lmjZQnAOsgV7RaTF2STimGdM
-	 BUgh6Chifk2QrfHtp/GwEfp+iV0o6i1cWUGi7gMjpRmh/6l2874I579MLmM6DRPLGlJFe
-	 yz60loWdfAHlBVZQIDpBlC2qDHu04HShhG5iskpWbehmkVkedZ4h/zVTZVolCmQKmzA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=i1gCOs5lMJhXPl114HVWDA0Fd2dFhs7R+W28evcNVQQ=;
+	b=iqTSRpJueXywW36luGLrFEkySVsaGbFEeQFW4BJd125NUGkrsZm7optykM6th4QplxzO
+	 uWXp/oSa2dY9K5lykhZI3LCqk1J5kK950/cwkcCNXt5gA3MfQzk8erCJTOqJ1vGnUhlY0
+	 0kJXBdHBOiTqiwJWkyG0kzUWD/22wivAjBd2MrDjwwYn+DNyJ1NQ4i9/y9tDTfa7xr9hK
+	 JZA+lyYwwequaVe0OHyjam7DWYaSZtMB8LOBsTNFrK0KNiuzfhkIwHH0oh/LhqjAwMhAm
+	 H0OP1MfSA+VOAT1Xop4sVZecjqRMh2NSS6Qe0BN7IqOjgBaB2o+vUiHHKuEBhqfxFhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ki3w87kR;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x7LxmJLm;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A6BE606A333
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 22:46:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A6BE606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9DD8606A322
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 22:46:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9DD8606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ki3w87kR
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so21518095e9.1
-        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 14:46:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x7LxmJLm
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a358881793so1137238f8f.0
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 14:46:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796510792; x=1797115592; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1LJ5Mi+thd5YG2/LvsH47cqXiJI3udMEPkcE+D7vRYQ=;
-        b=Ki3w87kRaHiQQrDmU6vsVwq29xZ8czYSuJLF1zzSorMoEDgZaYpyzNUXaDBMzYS62h
-         pn3h/BKDSK0v1anErSANWputBGz9w0m94/mvVlwwUB+7EHMrmDJt2YuJX1xj/FVTJeWg
-         JuuqOXmxJZgDQrksFysnc5HYIxN84dvJT1qJ9t2VgLMk/FLNnb4X4VPDKbXEhIqIfNMd
-         r7rdNw55dTHN56MLhHqFjC3NFnxdVQy52/eqsb50dcQ1EycVjVOA/YVufs2NuVbkysj0
-         w1LQxYcncrwwS97/EU67wndgHnXPjV6S73HYDqHE88XD8/MQEuZCbZpAM1DpIW2VAa7/
-         dSTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796510792; x=1797115592;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796510804; x=1797115604; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1LJ5Mi+thd5YG2/LvsH47cqXiJI3udMEPkcE+D7vRYQ=;
-        b=gnpH3wSlP4CVWia7nPtQWdh/XQj/BEf8nqamM0ab2KJw8Rm52rlvyZaMF7bYxzXNBC
-         u3gHogdp6T5zARPduLP9lbr2itWViz+0VOFlehpRSiVBZ8ZUqU6pQOYGb/3/WgzPodc4
-         9rDGwTEjJiFQGSzz4hzRw4Jon5DEvKI/0BT2sKY+36DPGPO2LiUWlu5uBMagQoCjblkY
-         L/W7YUR5It/4e0w/QIoTUgOfLPvevJDOZ8kMrVtlCe7yPaAZEao4MJCy+uLIIEAXipNP
-         y/d5WtwMiw7eueRupxP04d6idXhtX45G60Pn7OBE7SPPp2CNyk1dCuT+dYQCiC8u5GpX
-         1wXg==
-X-Forwarded-Encrypted: i=1; AL+hErFnj+OXqfUL18Jj2n5hWQ8p19mt/vPiKIxPulWuyQh13KPoC05Ao+Lml58oK015POPpveRYlzLo81ht@vger.kernel.org
-X-Gm-Message-State: APuU4Z+6sojZ73/xqZjtKJSUW+taVmIJ7YnYu9EOZwePW9HiOVJovJbb
-	q7C9mGjvEflyZIuFol31OnX1LRaQVsqEuwwmiYgdtdchSW6GnygqVh1g
-X-Gm-Gg: AZFdTZeKB2CC3kipWE9y1KxwmiAioMYDRTEXKSjNeStiv5d5nVRrRaMsy8FtJF2DzXd
-	deV7n+lh0fmBQuDAXfkHrIu5WKrGpXyZ1prnTFDL0UeU5gIuW2+vztIUd7ty5AJhHiU4etz8Eyf
-	th+HgPpkgqiVH3YAOWbu5H3qEDmrQcNDX4SVXwrOBdDESF1OCNEzYoaddrDsy/roL6WOHdAbH4L
-	tnzKsds41Xh3BgVtq0SEGhHXlEyVm/LwvuIqUXbMOWYp5LXgFSf/mcc9YJkg5k5hpIDmpuMVua8
-	/alrGHwe5JjlBbMAdKncu/m/KeSR9jlXFD9XsyPSUIJC+GsYb2jKOMZVEHLSQwldwtFVkBVkvfI
-	fsJcSUnbVMfuJL+jiMYLyTsvkPjmLI+q1ItKoeEwF8i93lxyL+82TgvFxa0MizeDhwr3PZ3xeOE
-	VQe9O6x3uWqmrtkD1pcdAiGH/Gu8LB00BRE6DkYL9MJkG+IScnlibgxG8FJCuOtaP1v2jw0y+uU
-	MZd3zagjxcOKdc+S75y+l8ldIBIEVQuQACmhj0tqn+YuC8I/rLl3KPlFBA0GPsyAhn4szCrJbl0
-	kpqZ9U8yY/KGIh5Ke5EV1mSzEF3tqJN6h8xPQyl9rl1YTlsVmMNx
-X-Received: by 2002:a05:600c:4e0d:b0:4bb:e402:33b9 with SMTP id 5b1f17b1804b1-4bbeb898934mr107521985e9.12.1796510792287;
-        Sat, 05 Dec 2026 14:46:32 -0800 (PST)
+        bh=i1gCOs5lMJhXPl114HVWDA0Fd2dFhs7R+W28evcNVQQ=;
+        b=x7LxmJLmHjDv4e3mgvYEa/oCfkfUt5BzxRTVayo42wOWBjjp1r8N1Z4kskFQz5t0lD
+         rVI1F1wek6Jc2ylhkl6l+oM87yyk36Yss+Pwa7LI8Z2KLytD/1arSMtL7cI7/oAbYYEr
+         GXLYEtUjcYClJQ23vKKht0jDVj7FKU0eCyLnrKYKWOSV9h/nOyrKNhxqRAIk3z4uVMHx
+         uURH+QUPALGFuAy6LDyP1Ueblme5Rk7gIx1YWj9YvujbQqRtgfj2PL9UBnp67NIAIlFh
+         mXBZfp730NJaz5guJk+auQ+/bgnsyAHnVbruDzHrYHLGDlx9F4rNjTojyZr4t8ZIt8i1
+         ub2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796510804; x=1797115604;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i1gCOs5lMJhXPl114HVWDA0Fd2dFhs7R+W28evcNVQQ=;
+        b=2CtkjkGrE6ui9um8uiWju86PlMGABzEoDhp9yiOu5IlQtLVsRA0ThuhkpoXru9bUui
+         Ov6OCIRJAkAnGDnBjb7xXJVCy/bKIq7MeI+SmsmocpK9kC2m1JQ4PG7fBZrqb5ZLq3lG
+         /x2Kq++FunS1wY9bBTt0Qh2Fnos+W5izRIgzVWIKjH7D7KzFL7Uh97E1ucB3aS8nxuI8
+         hws1h0NK1JnuohOgF/agnTyYQFgC+Zxo7iczURQCL4vUL4qFpk25Ajy5BRWFOIB08kPz
+         p7mQ5dQ5Ilo9ZOawIiqKoHUgtBRcqpfDBS9cfnLgJV72lTkRiDd1SVtKlPSo+ghzVlPp
+         R45w==
+X-Forwarded-Encrypted: i=1; AL+hErF0+ABJttd+wkMbghSUlno+SvIYwCeYspSstGAb/IrcziJG6EU4KyjSM29qCV5tSRXxDdnRv7DUbRho@vger.kernel.org
+X-Gm-Message-State: AB4q+uHN//CnEumTf124OY+xd8WH2058w7uHwekXI/YePMoU5dvmTHd8
+	1wnA+AtAdZRL+SuRK2wWbahjCgott/OqxzYmxh8CzOM/6acHY8UCcBv8
+X-Gm-Gg: AZFdTZc3QbkGvGK2atPj3+1apeZPYDEZPjxW27Wl/ULYREqk+C8RcDSCif9XpNwchZW
+	oq8mv4J/FFI5q1fmt+oH2iZUAgJYXrtU9hOcKI5xjeXIVquhis8Cy0Pu0UvIzM/IoQq+LqrUY2k
+	xVF5CIKPDMYkC1NEIAVCVItBGJFk7ccpR0w9Oaxe6CjdTGOanHtEQ4Ze9KuiKMrY0JI2hw7Es/P
+	5jcXFh7RyZd2HH2p8yLaiw0dQoBJwCCCmK/Gqlmh8JzYcB7OLLZ1MMA9sGOH7HtTzIty2W/1bC5
+	CyNtWz46Vlo166K+oKOenNisEYAJrxiiooSgn1/V2Fy1wRoFvCJ5SJMo7Nc9rZ7NOu3okADu2U0
+	tlxBgDgnc1U5WZPnjMnkBjqsxK1o3ZIYAFXYtrfQcE2rbCKMOEuIXm7guGqdcnNSXRBkScuFNfr
+	RTko7Ifk4ZG4rsS2juO8KNiOn5MRLmPYZy/8zaD9UARScqirmXyDlJYezua4YNAoRMUFpJkVW0g
+	xamv05o1aaaCOuvCDVwcIvCP3D3ZhVuYHNuzoLTXBzC/2Lx8vYPK5SUqznkt7T6s2RCCCGn5HH8
+	Z5sPTLdVjec6sVVgt+M40dImCyjk155wzPjCBuHmp4Yuz38fBMw1
+X-Received: by 2002:a5d:64c6:0:b0:4d5:a2ed:6764 with SMTP id ffacd0b85a97d-4d5a2ed6850mr4393121f8f.46.1796510804307;
+        Sat, 05 Dec 2026 14:46:44 -0800 (PST)
 Received: from vivobook-s16.fritz.box ([2a02:908:e843:d680:368a:524:e2d9:f797])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8ab8sm13345587f8f.20.2026.12.05.14.46.31
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8ab8sm13345587f8f.20.2026.12.05.14.46.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 14:46:31 -0800 (PST)
+        Sat, 05 Dec 2026 14:46:43 -0800 (PST)
 From: "Ingo A. Kubbilun" <ingo.kubbilun@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
@@ -88,10 +89,12 @@ Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	"Ingo A. Kubbilun" <ingo.kubbilun@gmail.com>
-Subject: [PATCH v3 0/2] arm64: dts: qcom: Add ASUS Vivobook S16 S3607QA
-Date: Sat,  5 Dec 2026 23:45:52 +0100
-Message-ID: <20261205224621.950012-1-ingo.kubbilun@gmail.com>
+Subject: [PATCH v3 1/2] arm64: dts: qcom: hamoa: add labels to the CPU thermal zones
+Date: Sat,  5 Dec 2026 23:45:53 +0100
+Message-ID: <20261205224621.950012-2-ingo.kubbilun@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205224621.950012-1-ingo.kubbilun@gmail.com>
+References: <20261205224621.950012-1-ingo.kubbilun@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,65 +106,202 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds support for the ASUS Vivobook S 16 S3607QA (LCD
-variant), a 16" laptop based on the Snapdragon X X1-26-100 (X1P42100,
-Purwa) with 16 GB RAM.
+Board device trees that add trip points or cooling maps to the CPU
+thermal zones currently have to reference them by path. Add labels so
+they can be referenced directly.
 
-Working: eDP panel and backlight, GPU (Adreno X1-45), HDMI, USB-A,
-USB-C incl. DisplayPort alt mode, NVMe, Wi-Fi/BT (WCN6855 NFA765),
-keyboard, touchpad, lid switch, battery, speakers (2x WSA8845),
-headphone jack (WCD9385), efivars/RTC via QSEECOM, CPU frequency
-scaling.
+An AI coding assistant (Anthropic Claude) drafted this change; I
+reviewed it and checked that all qcom DTBs still build.
 
-Not enabled yet: video codec (iris) and the camera.
+Signed-off-by: Ingo A. Kubbilun <ingo.kubbilun@gmail.com>
+---
+ arch/arm64/boot/dts/qcom/hamoa.dtsi | 40 ++++++++++++++---------------
+ 1 file changed, 20 insertions(+), 20 deletions(-)
 
-Dependency: Wi-Fi needs the NFA765 firmware, which is selected by ath11k
-instead of the deprecated firmware-name property: "wifi: ath11k: use the
-NFA765 firmware on the ASUS Vivobook S16 S3607QA", sent separately to
-linux-wireless.
-
-Tooling: an AI coding assistant (Anthropic Claude) helped prepare the
-device tree; I reviewed, built (dtbs_check clean) and tested everything
-on the device. v3 was tested on next-20261204.
-
-EL2: the EL2 variant boots via slbounce (VHE, KVM available). At EL2
-the ADSP/CDSP and QSEECOM don't come up (the SCM calls fail with -22),
-so there is no audio, battery data or efivars there. With the default
-EL1 boot, everything listed above works.
-
-Changes in v3:
-- New patch 1/2: add labels to the CPU thermal zones in hamoa.dtsi;
-  the board DTS now references the zones by label (Konrad)
-- Remove all ACPI reference comments (Konrad)
-- Remove the topology comment; the topology is requested in
-  audioreach-topology: <https://github.com/linux-msm/audioreach-topology/pull/98> (Konrad)
-- Remove the EC comment; supporting this EC (same 0x5b/0x76 layout as
-  asus-glymur-ec) is left for a separate series (Konrad)
-- Remove the copied CRD comment about the WCN regulators. The Wi-Fi/BT
-  module is an M.2 2230 key E card (Foxconn, subsystem 105b:e130); a
-  first attempt with pcie-m2-e-connector made the NVMe disappear on this
-  machine, so the conversion is left for later (Konrad)
-- Sort the TLMM pin states by pin index, drop output-low/high (Konrad)
-- Drop the dt-bindings patch (v2 1/2), applied by Bjorn as
-  2d5554af81e0 ("dt-bindings: arm: qcom: add ASUS Vivobook S16 S3607QA")
-- Link to v2: https://lore.kernel.org/r/20261120201127.90969-1-ingo.kubbilun@gmail.com
-- Link to v1: https://lore.kernel.org/r/20261113214424.220241-1-ingo.kubbilun@gmail.com
-
-Ingo A. Kubbilun (2):
-  arm64: dts: qcom: hamoa: add labels to the CPU thermal zones
-  arm64: dts: qcom: add ASUS Vivobook S16 S3607QA (X1P42100)
-
- arch/arm64/boot/dts/qcom/Makefile             |    2 +
- arch/arm64/boot/dts/qcom/hamoa.dtsi           |   40 +-
- .../dts/qcom/x1p42100-asus-vivobook-s16.dts   | 2079 +++++++++++++++++
- 3 files changed, 2101 insertions(+), 20 deletions(-)
- create mode 100644 arch/arm64/boot/dts/qcom/x1p42100-asus-vivobook-s16.dts
-
-
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-prerequisite-patch-id: 85373c0c0ff98ec4cda496c612feffd19f715d52
-prerequisite-patch-id: aa1fc72125aaa0538f5aa28e027b614ab3006b7b
-prerequisite-patch-id: 56220a324770319f2420a2b114db8fd8c0c6b7e9
+diff --git a/arch/arm64/boot/dts/qcom/hamoa.dtsi b/arch/arm64/boot/dts/qcom/hamoa.dtsi
+index 443c1a5c212d..cc7a89a5afaf 100644
+--- a/arch/arm64/boot/dts/qcom/hamoa.dtsi
++++ b/arch/arm64/boot/dts/qcom/hamoa.dtsi
+@@ -9155,7 +9155,7 @@ aoss0-critical {
+ 			};
+ 		};
+ 
+-		cpu0-0-top-thermal {
++		cpu0_0_top_thermal: cpu0-0-top-thermal {
+ 			thermal-sensors = <&tsens0 1>;
+ 
+ 			trips {
+@@ -9167,7 +9167,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpu0-0-btm-thermal {
++		cpu0_0_btm_thermal: cpu0-0-btm-thermal {
+ 			thermal-sensors = <&tsens0 2>;
+ 
+ 			trips {
+@@ -9179,7 +9179,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpu0-1-top-thermal {
++		cpu0_1_top_thermal: cpu0-1-top-thermal {
+ 			thermal-sensors = <&tsens0 3>;
+ 
+ 			trips {
+@@ -9191,7 +9191,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpu0-1-btm-thermal {
++		cpu0_1_btm_thermal: cpu0-1-btm-thermal {
+ 			thermal-sensors = <&tsens0 4>;
+ 
+ 			trips {
+@@ -9203,7 +9203,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpu0-2-top-thermal {
++		cpu0_2_top_thermal: cpu0-2-top-thermal {
+ 			thermal-sensors = <&tsens0 5>;
+ 
+ 			trips {
+@@ -9215,7 +9215,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpu0-2-btm-thermal {
++		cpu0_2_btm_thermal: cpu0-2-btm-thermal {
+ 			thermal-sensors = <&tsens0 6>;
+ 
+ 			trips {
+@@ -9227,7 +9227,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpu0-3-top-thermal {
++		cpu0_3_top_thermal: cpu0-3-top-thermal {
+ 			thermal-sensors = <&tsens0 7>;
+ 
+ 			trips {
+@@ -9239,7 +9239,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpu0-3-btm-thermal {
++		cpu0_3_btm_thermal: cpu0-3-btm-thermal {
+ 			thermal-sensors = <&tsens0 8>;
+ 
+ 			trips {
+@@ -9251,7 +9251,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpuss0-top-thermal {
++		cpuss0_top_thermal: cpuss0-top-thermal {
+ 			thermal-sensors = <&tsens0 9>;
+ 
+ 			trips {
+@@ -9263,7 +9263,7 @@ cpuss2-critical {
+ 			};
+ 		};
+ 
+-		cpuss0-btm-thermal {
++		cpuss0_btm_thermal: cpuss0-btm-thermal {
+ 			thermal-sensors = <&tsens0 10>;
+ 
+ 			trips {
+@@ -9329,7 +9329,7 @@ aoss0-critical {
+ 			};
+ 		};
+ 
+-		cpu1-0-top-thermal {
++		cpu1_0_top_thermal: cpu1-0-top-thermal {
+ 			thermal-sensors = <&tsens1 1>;
+ 
+ 			trips {
+@@ -9341,7 +9341,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpu1-0-btm-thermal {
++		cpu1_0_btm_thermal: cpu1-0-btm-thermal {
+ 			thermal-sensors = <&tsens1 2>;
+ 
+ 			trips {
+@@ -9353,7 +9353,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpu1-1-top-thermal {
++		cpu1_1_top_thermal: cpu1-1-top-thermal {
+ 			thermal-sensors = <&tsens1 3>;
+ 
+ 			trips {
+@@ -9365,7 +9365,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpu1-1-btm-thermal {
++		cpu1_1_btm_thermal: cpu1-1-btm-thermal {
+ 			thermal-sensors = <&tsens1 4>;
+ 
+ 			trips {
+@@ -9377,7 +9377,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpu1-2-top-thermal {
++		cpu1_2_top_thermal: cpu1-2-top-thermal {
+ 			thermal-sensors = <&tsens1 5>;
+ 
+ 			trips {
+@@ -9389,7 +9389,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpu1-2-btm-thermal {
++		cpu1_2_btm_thermal: cpu1-2-btm-thermal {
+ 			thermal-sensors = <&tsens1 6>;
+ 
+ 			trips {
+@@ -9401,7 +9401,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpu1-3-top-thermal {
++		cpu1_3_top_thermal: cpu1-3-top-thermal {
+ 			thermal-sensors = <&tsens1 7>;
+ 
+ 			trips {
+@@ -9413,7 +9413,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpu1-3-btm-thermal {
++		cpu1_3_btm_thermal: cpu1-3-btm-thermal {
+ 			thermal-sensors = <&tsens1 8>;
+ 
+ 			trips {
+@@ -9425,7 +9425,7 @@ cpu-critical {
+ 			};
+ 		};
+ 
+-		cpuss1-top-thermal {
++		cpuss1_top_thermal: cpuss1-top-thermal {
+ 			thermal-sensors = <&tsens1 9>;
+ 
+ 			trips {
+@@ -9437,7 +9437,7 @@ cpuss2-critical {
+ 			};
+ 		};
+ 
+-		cpuss1-btm-thermal {
++		cpuss1_btm_thermal: cpuss1-btm-thermal {
+ 			thermal-sensors = <&tsens1 10>;
+ 
+ 			trips {
 -- 
 2.47.3
 
