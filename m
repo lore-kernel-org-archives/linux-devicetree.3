@@ -1,56 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796490730;
-	b=CWWkNChGQbAX0rs9MW6JbqAAOmZx00PQASUdeaqwQs9u1oJdxTo9F3YsjBESbjKiLvLr
-	 vfh6iHRFQcwtI+C7p7fPhfIaQEPp0SoMXefvw1F07+omQwhRFI6gwRQDW+OG/J3j6dKVb
-	 oCOBjFswKDsWVGWz9XS4J4ybnkz3GJyQTsxVpGgmigktGypDE+GB7fzbq9RUUr4I+MtqE
-	 PN5vJUj5ojuDv4tSHs3m//k3rn4KTmQWAdjDKdtMQmFRIo3HuuVAghwBEA8ztyus+uwYW
-	 XDh1E5ph08qBfdEyz1gi8LCC75vyKLlQgCguGD7anKOcanLYfvY3DX5x+TJ9czb5R0A==
+	t=1796491336;
+	b=IXQkEfCUuxYmZj96NzCAB4MTZCMPK1gbQ3iIls5gOtVzn/RLiwgyHFcanf8uLjrLCJOa
+	 c5uZm6YPzzz8neTpM791KqPrELRDTP2WIaraDXmG4AZaVgN46R79vRajRJ5qYhRTPllk4
+	 dZMGfyJ4CWWTyNX6cptJO6RxJAOMWlk3f0dDAyJhUHWJiHixHKzWv05QNkxWlrz5SnORV
+	 SSiyMzUjpC9NC5Lq/76HaGZk/XiCkVpppH3M1dhO0p3gWqOafKJZ1amSLSxlAyfa63Hdg
+	 wrmnFaYU+yApyLekdba8WJMiTlnMHwzhc425GRA0OE2qoFWY0k39M8KlTuvDE+3GDhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796490730;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=JFOZGGR6R1AsGVoicq63MAcur75tQtaatKVQZROATfw=;
-	b=GCOi/HXwiBKSCaIuvqtPd28yW2isELO7oza0XxLk3pxkrnVmLk4LAm+pA5SsIUE+AQZZ
-	 ycSNHXBhP3adAKtJL85n6BX9v7stJRKNoYRMammMebym30pM5iyAELvJvlFpZCxqEPIXG
-	 P236eyNcLjuTnOdF/S+lKm9RUEgQ6FoKhDyQ/P9L8OzLnm9NM8A4zOcjXdJnOsuKTRNvk
-	 Kj6Xh1uVNRGXeGYwDPxV5p5jBws67SXY5etcVAV8y4f71QbPZjP7/XH6rnIBDAixWtFCO
-	 oA8CcGRdAojuRGBOGteugH/drhUxPDpnzCkFA0X30hQkcwo0rLtox+TtlgZX/Qc/qsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491336;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NUiwcorMfX5vjwskrChYeX5wsBnJmC3k5TVWcIGxjNQ=;
+	b=0hvsMqkZzM/xQ45fDKLva6p3sTKEg3Pob05hr/IY8R97T6gX8TyYNOYKM2FUrKPr0uiD
+	 7kjUz8SPkZ7SSvPnz1s5rKCndUH2orcyXAaPVUQ8lyn7NkBWHRgMHSyXAyCIYfPzEJXIr
+	 IuaQUEtInEWl1PEcps3XZVZNYIbKBe4nbjXucRo/L/jJQq1SimzFIT8Xu6rWHehVfghU2
+	 mhyygJoCVOUZ645br04+kt8kQ7N3FPvDG08Uw4IADsZUL1402lxE+vhr0XljdauHPmjZ4
+	 UYeZa69joI8uruKcbzCDtdYwYsv14LgCK4vysTCNbGAr4GIbT+nrnzUW6ZKUu+TFM5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LljcMBFx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0rhnWD0L;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D60606A31F;
-	Sat,  5 Dec 2026 17:12:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B0D606A322
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 17:22:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33B0D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LljcMBFx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D7F61F0092B;
-	Sat,  5 Dec 2026 17:12:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796490729;
-	bh=JFOZGGR6R1AsGVoicq63MAcur75tQtaatKVQZROATfw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LljcMBFx/HvPHKkwSnu66O/IeXTnlO4NQJ40AqXFsNm6OUBG01/v3eT0e8LDzf67C
-	 PO9rmLYYwk3Yc3Fb/wyAP+QATjWPJfwl4BO1zcD73w+vd31+3191SFF3FMtLNXjyHf
-	 yWu9mCMBCR0Gg6vak54RhFS8o8hFzSULTb1PFqXSq32Z06fqUz2mI4DXTNAhGMYK6W
-	 jlkZ6nfCe6h28wpdoGThrDatdQub6KS32l1iYQJAy8bnhaLZjWSLpxGYgVv7uXTTLh
-	 lTd7LLdwCV2RIl88t9oaU5gHkUiWW6opc1ORfSbJZC62SZ/ELacaKfV6JRmomleHE3
-	 lu330/gbSW8FA==
-Message-ID: <sashiko-outbox-251755@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] serial: sh-sci: Add support for RZ/T2N RSCI
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Biju Das" <biju.das.au@gmail.com>
-Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261205-t2n_serial_bindings-v1-2-7d98125dce02@bp.renesas.com>
-References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
- <20261205-t2n_serial_bindings-v1-2-7d98125dce02@bp.renesas.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 17:12:08 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0rhnWD0L
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso1022902a91.1
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 09:22:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796491335; x=1797096135; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NUiwcorMfX5vjwskrChYeX5wsBnJmC3k5TVWcIGxjNQ=;
+        b=0rhnWD0L4clKal5LpsOLhK7//WVv6wEY5+A4GnTMQ4L9XquUdhjrgC7G7OvH1AqFce
+         FTDNJdoExYbnbf7xaUBDiXwzfC0XCXWaojAhZA0fe/vepw64i2sfIx1B/rivP1/tGau3
+         M428vyz+/om31XdgfT+yUVP/DgzZ8VIQPpgrnwZ2IQz7+/piqwMng+GLYo+/CTxozPz+
+         iC414x+xz9j9XMnCtS2a6XxfaLHcnt/rJu3jzivmMGSFkox1ZkRhGyoY8GyFI0yOn8Tc
+         yJnK8ce76KJUZrgc58w+ZBeK7MJtWIcYAzzsaFfYIwZ7pyi+BroVFl+QKMTO2M9LIoK6
+         4Irg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796491335; x=1797096135;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NUiwcorMfX5vjwskrChYeX5wsBnJmC3k5TVWcIGxjNQ=;
+        b=Rrv5Dy+ugeYI4QrPvoOvpLBL4SDbmB2Xg+f9PFXsllT7/J/r/Re4L5g5ESjy5tK6lH
+         ABBNZ/c90DXwid9L844BbDyk3r6gyN44HQcNzMllHskPV7AD/UXyNVTcRXRBi140nyOa
+         p366A9MR8i95+C4bK5JlBRyT40edBuVLPtCJYtDeD7ovsLqUge7RSs4F/XM3rCgbZkY1
+         yf+E4gu7qqGpbSP+9VfUkT2wxJDEhHqdG5SMtymlJ4L3nI/DeXpacMHjpOn1Z8zKtHb7
+         g7MaoDvEHZPq/smslmEsymCwDYxak7UeGgKI0RbIi9ybk4BKIYFaG4iGpBsTK8rCQhSX
+         A4uw==
+X-Forwarded-Encrypted: i=1; AL+hErFr9gKm617fVL7x2Mzj81ulvKxs9yovf0jxfSGCWN5fBGfAZufclZ5sV4WcHovnafKFJdIzX0DNFsR0@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIIEgHwrAaQRn+XP8UPq+rqNG39cJ56ggU32R0t4XQQbvn5P4L
+	3WJA2uwxF4Gb/rrHmh0ok097deHSgyWBv7sryvJf0rkg1Wkbus6cGTka
+X-Gm-Gg: AZFdTZejMqoCZN4BRSIFe7SX9Pey86m4OqhDf1NB4BnuOhdriFE7ntxqhvmGdvwZN3f
+	ESUcm2VrbXk31PcOlFyZxeT//AZeaVQxfa7jxzc9JbKqn1mnsfq7J6n7zOtoFERvrhQNVQFANY4
+	S/vagjqF24zbYwhhc3oaTlUc4u5qMpcLQjsjw9kNkeWxgoseoY66k0kzK3utt5hsMYVMAAngKcH
+	yI6rtmtKIuNF0UK1GdWXyNM/iSYAd+HOdaPGCuqqCVySxqJG0ipZ8wB+sYmOvQzPdrBR2lqMXdF
+	aIa9G1h0Z+tt8n8zavS0Gp/JQz3nNb7E/Y+gVLQ2iyH24ZzQ5s8z4pOi+wbkS5byQoWc0GiXFSM
+	aD24E/VF6M+vP72rmvPwGiL3pFxZizy/jJSNzGxFXNiNgsqRSwpmBwoSYCcnDAi2kDWAYovr5te
+	u6BjiC351rdskjz1ihIFjmX865yj4Wy18x4jUl7ui1JVgJFBnD6ILNZhSf790+j3YDlq+bcwnbI
+	/JEMtj07fT+CYsgvut1YtBh4WeOf6te0eQqgQ+eeVqaTwy24OZkV7YZhqoylMED9GnP2qYZCsdW
+	RXKRTFuqWdfuP7rgh9572J9rdpLspF4z3q6iDgvTEdnvl16qC37Jb2jxDXnXkNJZNbl5MEuZadN
+	6jg7pX9ajfRFhhDjK4l3b+AsLCuXiIaTdrK+Xk5WABRd6Qg==
+X-Received: by 2002:a17:90b:3912:b0:3b0:a3eb:75a0 with SMTP id 98e67ed59e1d1-3b5e05d670amr5066961a91.23.1796491335549;
+        Sat, 05 Dec 2026 09:22:15 -0800 (PST)
+Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:f48e:f199:3436:a1e6])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm14863602a91.0.2026.12.05.09.22.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 09:22:15 -0800 (PST)
+From: Ho Jie Feng <hjf3108@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Russell King <linux@armlinux.org.uk>
+Cc: netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	Gleb Pesin <dormancygrace@gmail.com>,
+	Ho Jie Feng <hjf3108@gmail.com>
+Subject: [PATCH net-next 00/13] net: ethernet: mtk_eth_soc: add support for RT3883 and related SoCs
+Date: Sun,  6 Dec 2026 01:21:39 +0800
+Message-ID: <20261205172152.3142989-1-hjf3108@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,78 +111,52 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] serial: sh-sci: RZ/T2N clock claim unsupported by
-  rsci_set_termios()
---
+Adds support for RT3883 and related families to mtk_eth_soc. It is
+similar enough to MT7628 that it can be added alongside the branches for
+MT7628.
 
-commit 05c1400238002902941cd903784bfd2cd2a1ac11
-Author: Biju Das <biju.das.jz@bp.renesas.com>
+Tested on ASUS RT-N56U, RT3662F, an RT3883 family chip.
 
-serial: sh-sci: Add support for RZ/T2N RSCI
+Not tested on the other chips added in the patch series, those patches
+are RFT. If there are no testers for this,
+I will remove it in later revisions.
 
-This commit adds the OF match entry and earlycon declaration for the
-RZ/T2N (R9A07G076) RSCI, reusing the RZ/T2H RSCI configuration data.
+Related OpenWrt PR: https://github.com/openwrt/openwrt/pull/26849
 
-> diff --git a/drivers/tty/serial/rsci.c b/drivers/tty/serial/rsci.c
-> index 40db9daa4272d..fe947826f52cc 100644
-> --- a/drivers/tty/serial/rsci.c
-> +++ b/drivers/tty/serial/rsci.c
-> @@ -725,6 +725,7 @@ static int __init rsci_rzt2h_early_console_setup(stru=
-ct earlycon_device *device,
->  	return scix_early_console_setup(device, &of_rsci_rzt2h_data);
->  }
-> =20
-> +OF_EARLYCON_DECLARE(rsci, "renesas,r9a07g076-rsci", rsci_rzt2h_early_con=
-sole_setup);
->  OF_EARLYCON_DECLARE(rsci, "renesas,r9a08g046-rsci", rsci_rzg3l_early_con=
-sole_setup);
->  OF_EARLYCON_DECLARE(rsci, "renesas,r9a09g047-rsci", rsci_rzg3e_early_con=
-sole_setup);
->  OF_EARLYCON_DECLARE(rsci, "renesas,r9a09g077-rsci", rsci_rzt2h_early_con=
-sole_setup);
-> diff --git a/drivers/tty/serial/sh-sci.c b/drivers/tty/serial/sh-sci.c
-> index bd58bbfa65aa7..5ae02b88699eb 100644
-> --- a/drivers/tty/serial/sh-sci.c
-> +++ b/drivers/tty/serial/sh-sci.c
-> @@ -3667,6 +3667,10 @@ static const struct of_device_id of_sci_match[] __=
-maybe_unused =3D {
->  		.data =3D &of_sci_scif_rzv2h,
->  	},
->  #ifdef CONFIG_SERIAL_RSCI
-> +	{
-> +		.compatible =3D "renesas,r9a07g076-rsci",
-> +		.data =3D &of_rsci_rzt2h_data,
-> +	},
->  	{
->  		.compatible =3D "renesas,r9a08g046-rsci",
->  		.data =3D &of_rsci_rzg3l_data,
+MDIO, the PPE and reset recovery are not supported yet. RT305x also
+needs a driver for its embedded switch, which is not upstream.
 
-[Severity: Medium]
-Is RZ/T2N external-clock handling missing here, or is the commit message
-inaccurate?
+The rt3883.dtsi ethernet node will be submitted separately to the
+MIPS tree.
 
-The commit message states that a separate compatible is needed because
-the RZ/T2N serial clock is fed by a CPG mux selecting between PLL1/PLL4
-and an external clock, and that the driver can determine from the clock
-frequency whether the external clock is in use.
+Ho Jie Feng (13):
+  net: ethernet: mtk_eth_soc: reset PDMA TX completion index on ring
+    setup
+  net: ethernet: mtk_eth_soc: move PDMA TX ring registers to the
+    register map
+  net: ethernet: mtk_eth_soc: add a per-SoC TX done interrupt mask
+  net: ethernet: mtk_eth_soc: complete PDMA TX on the right MAC
+  dt-bindings: net: mediatek,net: fix the ralink,rt5350-eth constraints
+  dt-bindings: net: mediatek,net: add ralink,rt3883-eth
+  net: ethernet: mtk_eth_soc: use BIT_ULL() for the required clocks
+  net: ethernet: mtk_eth_soc: add RT3883 support
+  net: ethernet: mtk_eth_soc: allow building for RT5350
+  dt-bindings: net: mediatek,net: add ralink,rt2880-eth
+  net: ethernet: mtk_eth_soc: add RT2880 support
+  dt-bindings: net: mediatek,net: add ralink,rt3050-eth
+  net: ethernet: mtk_eth_soc: add RT305x support
 
-However, both entries reuse the RZ/T2H data verbatim.  sci_port_enable()
-only reads clk_get_rate() into clk_rates[SCI_FCK], and rsci_set_termios()
-always runs sci_scbrr_calc() on SCI_FCK and writes CCR3_INIT | CCR3_FM
-without inspecting the frequency or setting CCR3_CKE1/CCR3_CKE0.
+ .../devicetree/bindings/net/mediatek,net.yaml |  67 ++-
+ drivers/net/ethernet/mediatek/Kconfig         |   3 +-
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c   | 383 +++++++++++++++---
+ drivers/net/ethernet/mediatek/mtk_eth_soc.h   |  75 +++-
+ 4 files changed, 466 insertions(+), 62 deletions(-)
 
-If RZ/T2N requires distinct clock or register setup when the external
-clock is selected, reusing of_rsci_rzt2h_data will break baud-rate
-configuration in that mode.
 
-If CCF hides the CPG mux completely so the programming model matches
-RZ/T2H, the commit message should be corrected and RZ/T2N could fall
-back to renesas,r9a09g077-rsci instead of adding standalone match and
-earlycon entries.
+base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
+-- 
+2.53.0
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-t2n_serial=
-_bindings-v1-0-7d98125dce02@bp.renesas.com?part=3D2
