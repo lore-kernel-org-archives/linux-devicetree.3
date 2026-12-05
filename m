@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796495381;
-	b=3c/N//bVGWaSjp+nKd05I+cN+dOw5gXIx+qyzb7CBRCXalEg8t0hPpczucN+yZw1dKAS
-	 RU3krHPNvnTO6iYtGBXKubn26U/Tt60kFGhvo4TO14pIZOkvQBvFVNnmWRlRdoFSPd7Dj
-	 kzVVy75lmxmfIOTMvUxihwQWpT/bmOZIry0tAHzG6KbuCbcWHEdfVjRC5qnTQn0veX26E
-	 kKpSeyH9HZfSv2oOcA3neaEraoRKFsZ/K1Jl8gM+LhcnwZDlip6YL2IdPek5fCR596iOA
-	 PStQTlSwbGGDtlnKayFDJReEqOuvhcQSguIqcbUHfyNo3NDQRz2OLKYOkhx/k79joqQ==
+	t=1796495382;
+	b=XPIaSfLuI7QqfeTDpcDYxQv9v3ZNrGD5mccogCrfd5ayZ3Y3G8u9/idJng9K98ADvrqm
+	 A2MWxSDSQFQwXW5raNNYO3iJbUeIq5h4EVQSjqpWLpFWumx2iNTTIr7FwvgThF5a5IMbh
+	 plJdH4ib7BNr+IOX1bh1KfH+piyB6c5gTrZzA28HwS+RUrOM2mfIRrAt3ozNfhcQo4U10
+	 oRn0dcPU9JI6Zmg0+rlB3KEJyHbBjm8zUotteHD8FO5/aBSsmcYi4EXxqkfUnzD91SUU4
+	 iancEEyKrwbVAL1Yzs86aRtbtTVqSmCtOz2uOEZOoXtfSPxzmcXpRRw0DAnn+Niq+aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796495381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796495382;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=fiw/YnoxLlROvSD7+jQ2woOyO56QP9sIWETSjxHbIpo=;
-	b=eiJiPrhz1XVv+cg1d32/goZh2MCEqOIhLzWKNgCkzyzCD974zOFwjIs47K3oqpTBB14a
-	 APJlzx6nWEm66QA4Avm8lja7kZByV+khsUyQrhXoRBFEFu9JAboCRVY86VvhO8Smzjq5a
-	 L2jHImXwCmdbi3dD+Gk1eip36VXFymTyb67Ssuy2tAWrYo7H+URPQyTMeTwWFGghRgrbP
-	 vqAxy4KEFaud/9G+mLhzs6H1zqXSqBhXoWcVWfp8Vhvs2V66KxACkRT2U3LQs/UbBtWQ7
-	 GJWNm5KUEK1wqUq3V3gJ20ZK1mRySzWRK+eEXTkiyrJkMxyp9pRnwzoL+VurS593CZA==
+	bh=0I/M1o3snPL2DnfnhUt3+eyDlRziMoGNoqu5KhIIMQU=;
+	b=5YzkOB/YTawB19GQxbm8B+wwputqcDGZYvX8qVnQJ+6l/wrZ0we3G+qmhOHOvnw+j/6C
+	 HryxfM/A1hBgSAEbki0gY/TwK0a2ltJRM4dYtgUBWReVg4BeFOcZqOaDgBRS14DAjQQBS
+	 JcZH1Dq/b0+05vC8lO7jjzMiEoyruTczpgfGRMGRGGMZrJDCwIDfb5tSDyEHQqkySzG2A
+	 rQSq2Hl0LglLN21WSvAJy4A+T9yjxEpwM/dKphyH+6HntgvM3NkpslemUl5ovMch0xcpU
+	 1Hb0ZsSQu3SBcSNz8mySmR+wwRRnDTZA4Ct/q1eUfUHMze8menOVKUHavJeHwgUyRuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Gq/SEWxT";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7edMdpc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA2F606A31F
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 18:29:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B639606A31F
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 18:29:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gq/SEWxT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 742251F0092B;
-	Sat,  5 Dec 2026 18:29:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7edMdpc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D4D41F0092B;
+	Sat,  5 Dec 2026 18:29:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796495381;
-	bh=fiw/YnoxLlROvSD7+jQ2woOyO56QP9sIWETSjxHbIpo=;
+	s=k20260515; t=1796495382;
+	bh=0I/M1o3snPL2DnfnhUt3+eyDlRziMoGNoqu5KhIIMQU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Gq/SEWxTC9xdUtCD/9wq/rZXkW3WXWqL2XGFQkBOJumiWiD0/TOdwt7w6Fckgq9Rw
-	 qNf5UW0ZnwXMQ86EE0VKnEwGiubzp/ISI7bWBOJsZTMkO7tByWSFjWSNQNKclnhxK4
-	 OPbBzFBeHjU4YLBM0bkJJGj63zPs6APhS9pOLjQEtkrqiwL4SPBfpMzogTY/7Il6rd
-	 XyE2+IC3RHUJF/JxkE7j105SK95CZaXm08Kw35TqhzL6FUOKrOiQ3BJ4XeyehL/qss
-	 JP+UHqwOftfnhba2G+JejOu3XrPqlFjNS27VEx3CW8vtLMkjmjqMD+BUmRGehqEG6r
-	 6pwh0xW8dHgDQ==
-Message-ID: <sashiko-outbox-251792@kernel.org>
+	b=I7edMdpchkdHW0xBANJCPWWSUwWtLiWMF9qGBhksjBBTfJC52pXQ5nt8rcpiDwPQz
+	 D1bZm/Sh8S/k/gRE9xoOb9ews5RMuGZnv/Aj5U6KT9TNCMdrob9/Bk2oa0xtZsKV5E
+	 7Jb/JVU/tLGezQ6dpmZ8Wl4ojo0OxxC8oWtKhjh/2bOzoPTZ9k1NAnJb+ze3LrWYq3
+	 ABLp64P2uhgC8CHyLStlFzX7jHXifs2msjJ2FLUwybBuDlKwJMPwd1afh0ZzMuzsxa
+	 mTjxiYfvufITPTeAtbl7E7ERBL+38BWS79Elvk/rK8NvNKKiKIXgKpHtIcr/4OPvNN
+	 vsVrl4FLwqcEQ==
+Message-ID: <sashiko-outbox-251793@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH net-next 1/6] net: dsa: tag_rtl8_4: add support for
- RTL9607C tag variant
+Subject: Re: [RFC PATCH net-next 2/6] net: dsa: realtek: add new mmio
+ interface for drivers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Rustam Adilov" <adilov@disroot.org>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204182553.33952-2-adilov@disroot.org>
+In-Reply-To: <20261204182553.33952-3-adilov@disroot.org>
 References: <20261204182553.33952-1-adilov@disroot.org>
- <20261204182553.33952-2-adilov@disroot.org>
+ <20261204182553.33952-3-adilov@disroot.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 Date: Sat, 05 Dec 2026 18:29:41 +0000
@@ -63,75 +63,75 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] net: dsa: tag_rtl8_4: undeclared RTL8_4_PROTOCOL_RTL9607C
-  breaks build
-- [High] net: dsa: tag_rtl8_4: missing rtl8_4ap_tag_rcv() breaks build
+- [High] net: dsa: realtek: typo ev_err in rtl83xx_probe() breaks
+  compilation
+- [Medium] net: dsa: realtek: syscon_node_to_regmap() conflicts with
+  reset_ctl
 --
 
-commit a17239447633aa6ec098c0f294ff74fbeb5aef44
+commit a99121781fa35662391557be96c8afc97592c136
 Author: Rustam Adilov <adilov@disroot.org>
 
-net: dsa: tag_rtl8_4: add support for RTL9607C tag variant
+net: dsa: realtek: add new mmio interface for drivers
 
-This commit adds the rtl8_4ap DSA tagging protocol variant for the Realtek
-RTL9607C SoC family to the tag_rtl8_4 driver, along with its TX and RX tag
-helpers.
+This commit adds a platform driver interface for MMIO-connected Realtek
+switches using syscon to obtain the regmap, and updates rtl83xx_probe()
+to support syscon-backed regmaps.
 
-> diff --git a/net/dsa/tag_rtl8_4.c b/net/dsa/tag_rtl8_4.c
-> index 4da3beebef75e..902821524ed36 100644
-> --- a/net/dsa/tag_rtl8_4.c
-> +++ b/net/dsa/tag_rtl8_4.c
-
-[ ... ]
-
-> @@ -153,6 +212,44 @@ static struct sk_buff *rtl8_4t_tag_xmit(struct sk_bu=
-ff *skb,
->  	return skb;
->  }
-> =20
-> +static void rtl8_4ap_write_tag(struct sk_buff *skb, struct net_device *d=
-ev,
-> +			       void *tag)
-> +{
-> +	u16 pmask =3D dsa_xmit_port_mask(skb, dev);
-> +	__be16 tag16[RTL8_4_TAG_LEN / 2];
-> +	u16 pmask_low, pmask_high;
-> +
-> +	/* Set Realtek EtherType */
-> +	tag16[0] =3D htons(ETH_P_REALTEK);
-> +
-> +	pmask_low =3D FIELD_GET(RTL8_4AP_RX_PORTMASK_LOW, pmask);
-> +	/* Set Protocol; set  low forwarding port mask */
-> +	tag16[1] =3D htons(FIELD_PREP(RTL8_4_PROTOCOL, RTL8_4_PROTOCOL_RTL9607C=
-) |
-> +			 FIELD_PREP(RTL8_4AP_RX_PORTMASK_LOW, pmask_low));
-
-[Severity: High]
-Where is RTL8_4_PROTOCOL_RTL9607C defined?  Only RTL8_4_PROTOCOL_RTL8365MB
-is defined in this file, so both rtl8_4ap_write_tag() and
-rtl8_4ap_read_tag() fail to compile when CONFIG_NET_DSA_TAG_RTL8_4 is
-enabled.
+> diff --git a/drivers/net/dsa/realtek/rtl83xx.c b/drivers/net/dsa/realtek/=
+rtl83xx.c
+> index ad42c05d0a88d..f8b8d16003a93 100644
+> --- a/drivers/net/dsa/realtek/rtl83xx.c
+> +++ b/drivers/net/dsa/realtek/rtl83xx.c
 
 [ ... ]
 
-> @@ -268,9 +419,23 @@ DSA_TAG_DRIVER(rtl8_4t_netdev_ops);
+> @@ -189,20 +188,29 @@ rtl83xx_probe(struct device *dev,
+>  	if (ret)
+>  		return ERR_PTR(ret);
 > =20
->  MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_RTL8_4T, RTL8_4T_NAME);
-> =20
-> +/* Ethertype RTL9607C version */
-> +static const struct dsa_device_ops rtl8_4ap_netdev_ops =3D {
-> +	.name =3D RTL8_4AP_NAME,
-> +	.proto =3D DSA_TAG_PROTO_RTL8_4AP,
-> +	.xmit =3D rtl8_4ap_tag_xmit,
-> +	.rcv =3D rtl8_4ap_tag_rcv,
-> +	.needed_headroom =3D RTL8_4_TAG_LEN,
-> +};
+> -	rc.lock_arg =3D priv;
+> -	priv->map =3D devm_regmap_init(dev, NULL, priv, &rc);
+> -	if (IS_ERR(priv->map)) {
+> -		ret =3D PTR_ERR(priv->map);
+> -		dev_err(dev, "regmap init failed: %d\n", ret);
+> -		return ERR_PTR(ret);
+> -	}
+> +	if (interface_info->syscon) {
+> +		priv->map =3D syscon_node_to_regmap(dev->of_node);
+> +		if (IS_ERR(priv->map))
+> +			return dev_err_cast_probe(dev, priv->map,
+> +						  "regmap init failed\n");
+
+[Severity: Medium]
+Can this syscon_node_to_regmap() call conflict with priv->reset_ctl later
+in rtl83xx_probe()?
+
+When a syscon-compatible MMIO switch DT node defines a resets property,
+syscon_node_to_regmap() -> of_syscon_register() acquires the reset line
+via of_reset_control_get_optional_exclusive() and keeps it held.  Later in
+rtl83xx_probe(), devm_reset_control_get_optional() requests the same
+exclusive reset control again, which triggers WARN_ON(!rstc->shared ||
+!shared) in __reset_control_get_internal() and fails probe with -EBUSY.
+
+of_syscon_register() also deasserts the reset immediately, which happens
+before rtl83xx_probe() enables var->supplies.
+
+> +	} else {
+> +		rc.reg_read =3D interface_info->reg_read;
+> +		rc.reg_write =3D interface_info->reg_write;
+> +		rc.lock_arg =3D priv;
+> +		priv->map =3D devm_regmap_init(dev, NULL, priv, &rc);
+> +		if (IS_ERR(priv->map)) {
+> +			ret =3D PTR_ERR(priv->map);
+> +			ev_err(dev, "regmap init failed: %d\n", ret);
+> +			return ERR_PTR(ret);
+> +		}
 
 [Severity: High]
-Where is rtl8_4ap_tag_rcv() defined?  The patch adds rtl8_4ap_read_tag()
-with no callers, but omits the rtl8_4ap_tag_rcv() wrapper, breaking the
-build and leaving rtl8_4ap_read_tag() unused.
+Typo: ev_err() should be dev_err().  This breaks compilation whenever
+CONFIG_NET_DSA_REALTEK is enabled.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204182553.3395=
-2-1-adilov@disroot.org?part=3D1
+2-1-adilov@disroot.org?part=3D2
