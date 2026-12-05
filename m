@@ -1,64 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796469007;
-	b=INYpajy866WTJbA+wELk1BASi98fMAhIdwNRq/Cw+m3ECLM0ml+rFzFPMCLP+FXK3HCR
-	 0vtbga+eW50sqJ7am4aSRgjlX8k5dkuaXaeUJptADveyI6A84L5e1F8So2omOueMtwqOx
-	 WfvnxyIfSEUYOUf2YUZ4HbjMH7OBDtonm1eHKSmjdtDXbPT7zNvAhVIOXrOF32wZYdLOz
-	 dBsLUwQ3pvxC2UwiPwrRPZJl+nU4XfiV5I9sqFjjmCOtvZOAxkA6+Uckyzp6+QnuoOaY7
-	 dWAkEbvMG6o8aRb1Mj49uL+4ZDtEzx24RDDlD/VKJTQnHZFUJJwkFr5GWDS8gFHj96g==
+	t=1796469116;
+	b=QVGOMMtTOh4ufIGxEce0vZJ497MiCDR7/FHAUlgGG/wO33ZDTPXojTHlxfplnt0B5pMX
+	 QIVcbND7mdhQuXqFFBpN1vfMe3Qfu+ShuNrEr81iXm221RGv8N0AEMMhL4+RjyaodZt4A
+	 d88EWGvGx9NQ13zjP22nh7fH9sYNr+G1tkLTm321Otn4EZIfdPv+YAagLD2PYBC/BWo5R
+	 kfq4e7v2mu0PEg4DvDzUf1R6qMP17I1km2RWt8i9nw1OnxtvOhwyHpGINs7iOOtIpJCQ9
+	 bHbNg95HaCUKox5idnJ2V3K3MUtAQZvMU6A3vdO+ePR8IcFwLrZyh8sJj+zH6uZSWOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796469007;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hImKucjJ11++Td/0hanDdu6Gnlyxn1zb5VeOT2EZoI0=;
-	b=133fDoysouSO0JzBuh0c0s4zxJV4yCMhvN0d5bIii6Hgug23xoFC6G7NA5zfyMz27pTI
-	 XJy16yQICmQ734oVf92HM0hae3Sdkk45leOvurYmDkT6quuXlRqkYBqcpKv5YgwZpG/RA
-	 f96M5gareH8Hh1oeKvr4Zj00zDQjOD9mhfFYhimGut49UsYwV9Su3jikbkIwGUbetM96d
-	 PeHDUX8FaUwQMTolrPpUSTtMXeZ7Aho084APgsuo5Eo8GhoONyBtqyYaLO6AHADoG0JoG
-	 vqSCywfrShLPcvv4jrEYRhA0v5B6LtT+11K77lwIjFichvRmDPgKqpwx3Ew2SHc+Fbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796469116;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=TVTwRciOS1D9LeDf9AHjRc9XBLNIn88yQbLT62yQVxA=;
+	b=ALii7kKDI73bxKFKTzw1boJTtsOkTDx87UpM0L7SxVGX4E3bxWiM4OyPl3Rkiy73FQ98
+	 MRzcdse3mQVUFO6FS7oW0QaBhxxv77HRiDMEdKruqIy5RMKK4ZaiC9AhbwElAZfn9do8w
+	 xwdjiCGqKyIq0VH9kfAMeje9r7FbwhPWDn+sbpRuI81KuMXYnuQ3K5tE+Lt13dOcvLmFr
+	 wjwlE+o7bPuosKdiJZIpdYFA1e2qxq4ecfnsh6mKvIO69SqvbOgrXwdZbssocHhL/njdj
+	 cnAO65dwbBf6GKbw55MaPNv88XK3VOsgIoXIuDEhjoERkCX1fvdgkS7/2t8jQ5elMpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pMU10Xfb;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B0CA2606A322
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 11:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0CA2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NKn9ZMUg;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9444F606A322;
+	Sat,  5 Dec 2026 11:11:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9444F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pMU10Xfb
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2DDCE14BF;
-	Sat,  5 Dec 2026 03:10:03 -0800 (PST)
-Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 44A6C3F86F;
-	Sat,  5 Dec 2026 03:10:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796469006; bh=7C+njpwFfFH8nTSkDwbp2L8peaKc+1FdwH0z/GqpElY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=pMU10XfbTj1tagrtEHnmxMvtb4IKw1xUa3bZ/G3qlAgJ8QZnwoSQIJGvypLarGmdG
-	 5y9YCToTVd8sqRW7MAW6ojgIhzYlEjQ+FWHH78rz3URpZfLmJzFBZX/nJvEiPf3ws3
-	 /WeTK6rRPZogQwklCMhjOzNhTQbCPzU4a20iTUe4=
-Date: Sat, 5 Dec 2026 12:09:46 +0100
-From: Andre Przywara <andre.przywara@arm.com>
-To: Chen-Yu Tsai <wens@kernel.org>
-Cc: Jernej Skrabec <jernej@kernel.org>, Samuel Holland
- <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Cristian
- Filipescu <filipescu.cristian@gmail.com>, =?UTF-8?B?T25kxZllag==?= Jirman
- <megi@xff.cz>, =?UTF-8?B?Q2zDqW1lbnQgUMOpcm9u?= <peron.clem@gmail.com>,
- Jagan Teki <jagan@edgeble.ai>
-Subject: Re: [PATCH 7/9] arm64: dts: allwinner: h6: orangepi: Drop unused
- usb0_id_det-gpios
-Message-ID: <20261205120946.6c6c953e@ryzen.lan>
-In-Reply-To: <20261204171319.745792-8-wens@kernel.org>
-References: <20261204171319.745792-1-wens@kernel.org>
-	<20261204171319.745792-8-wens@kernel.org>
-Organization: Arm Ltd.
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NKn9ZMUg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796469116; x=1828005116;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=TVTwRciOS1D9LeDf9AHjRc9XBLNIn88yQbLT62yQVxA=;
+  b=NKn9ZMUgfLSZNCvctF/+wESN5FBjeiWAKz/Wv4EKfK4U5FPKOOeaszjA
+   nhlj+uDfqbrgqhtcO6oTJreNrkO/hH8o+563JNIAsBlL9QiAcrbTpoeIU
+   3Qp27Rqt47KebZ/4vAPTtjqQnVQT0ejKHeHQnBtVxVSAVDpOYwmvdIcfo
+   NoyFYDpAYur6IQZG4FTNwBkY4rTzcrio9e6iqtcgJSlvx95nVTR9PG5sY
+   PHFQrcz014tmnbNoyp3oHcjEZLtq6E1rXmX/4B/1k3xSzmZlY4sPn4g+U
+   sltfkXZhGVkl8rCYZQmJf6LWBDHHyAXJMumiwM48ezt+B84vDfnv9aysF
+   A==;
+X-CSE-ConnectionGUID: 6t50/svTSuGRv/VLRFldoQ==
+X-CSE-MsgGUID: HLvRVLpTQSKnBtq54X+fhQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5363045"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5363045"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:11:56 -0800
+X-CSE-ConnectionGUID: UxSGeMceTfy2+Xv+1FMxJw==
+X-CSE-MsgGUID: 4sdPI6ULSzas05BE2GyXsQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="14766942"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.126])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:11:52 -0800
+Date: Sat, 5 Dec 2026 13:11:49 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: robertijtsma@gmail.com
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jacopo Mondi <jacopo@jmondi.org>, Todor Tomov <todor.too@gmail.com>,
+	Daniel Scally <djrscally@gmail.com>,
+	Antoine Pichot <antoine.pichot@gmail.com>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Subject: Re: [PATCH v3 1/4] media: i2c: ov7251: wait for software reset
+ before global init
+Message-ID: <axPxdWhgsGDd8PH3@ashevche-desk.local>
+References: <20261130-ov7251-strobe-ncont-v3-0-cc706dd0e716@gmail.com>
+ <20261130-ov7251-strobe-ncont-v3-1-cc706dd0e716@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,100 +90,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-ov7251-strobe-ncont-v3-1-cc706dd0e716@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sat,  5 Dec 2026 01:12:57 +0800
-Chen-Yu Tsai <wens@kernel.org> wrote:
-
-> All Orange Pi H6 boards force usb2otg to host-only mode because USB0
-> VBUS is hardwired to 5 V. In host mode, phy-sun4i-usb never reads
-> usb0_id_det-gpios, and because H6 Port C has no interrupt support,
-> specifying PC6 or PC15 only forces unnecessary periodic polling (in
-> addition to conflicting with eMMC on PC6 for boards with eMMC).
+On Mon, Nov 30, 2026 at 09:10:33PM +0100, Robert Ijtsma via B4 Relay wrote:
 > 
-> Drop usb0_id_det-gpios from sun50i-h6-orangepi.dtsi and remove the
-> board-specific override and deletion from Orange Pi 3 and 3 LTS.
-
-Shame that the 5V supply line is hardwired to the micro-B(!) port,
-but that's from the era of micro-USB power supplies. And we indeed
-declare the port as host-only already, so ID-det GPIO is pointless.
-
-> Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
-> 3 LTS DTB is identical, and One Plus, Lite 2, and Orange Pi 3 only drop
-> usb0_id_det-gpios from usb2phy.
+> ov7251_set_power_on() writes software reset (0x0103 = 0x01) as the first
+> entry of ov7251_global_init_setting[] and immediately follows it with
+> the remaining common initialization registers.
 > 
-> This patch and commit message were drafted by Antigravity (AI coding
-> assistant) based on the board schematics and user direction.
-> 
-> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+> Issue OV7251_SC_SOFTWARE_RESET explicitly and wait 5-10 ms for the
+> sensor to finish resetting before writing ov7251_global_init_setting[]
+> so subsequent I2C writes are not NACKed or lost during reset.
 
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+...
 
-Thanks,
-Andre
+>  	usleep_range(wait_us, wait_us + 1000);
 
-> ---
->  .../boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts      | 4 ----
->  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts   | 4 ----
->  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi    | 9 ++++++---
->  3 files changed, 6 insertions(+), 11 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-> index 0d1a899a7446..a571fb1adf89 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-> +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-> @@ -109,10 +109,6 @@ &mmc2 {
->  	status = "okay";
->  };
+(*yes, I see the original code uses that, which might be worth to revisit)
+
 >  
-> -&usb2phy {
-> -	/delete-property/ usb0_id_det-gpios;
-> -};
-> -
->  &usb3phy {
->  	status = "okay";
->  };
-> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
-> index 1b2181ce603d..27bba0455093 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
-> +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
-> @@ -106,10 +106,6 @@ bluetooth {
->  	};
->  };
->  
-> -&usb2phy {
-> -	usb0_id_det-gpios = <&pio 2 15 GPIO_ACTIVE_HIGH>; /* PC15 */
-> -};
-> -
->  &usb3phy {
->  	status = "okay";
->  };
-> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> index f77a6c496a75..7e97d72a7bfa 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> @@ -286,8 +286,7 @@ &uart0 {
->  
->  &usb2otg {
->  	/*
-> -	 * OrangePi Lite 2 and One Plus, where this DT is used, don't
-> -	 * have a controllable VBUS even though they do have an ID pin.
-> +	 * OrangePi H6 boards don't have a controllable VBUS on USB0.
->  	 * Using it as anything but a USB host is unsafe.
->  	 */
->  	dr_mode = "host";
-> @@ -295,7 +294,11 @@ &usb2otg {
->  };
->  
->  &usb2phy {
-> -	usb0_id_det-gpios = <&pio 2 6 GPIO_ACTIVE_HIGH>; /* PC6 */
-> +	/*
-> +	 * USB0 ID detect (PC6 on One Plus and Lite 2, PC15 on Orange Pi 3;
-> +	 * absent on 3 LTS) is not assigned because usb2otg is forced to
-> +	 * host-only mode and Port C has no IRQ support (causing polling).
-> +	 */
->  	usb0_vbus-supply = <&reg_vcc5v>;
->  	usb3_vbus-supply = <&reg_vcc5v>;
->  	status = "okay";
+> +	ret = ov7251_write_reg(ov7251, OV7251_SC_SOFTWARE_RESET,
+> +			       OV7251_SC_SOFTWARE_RESET_ASSERT);
+> +	if (ret < 0)
+> +		goto err_power_off;
+
+> +	usleep_range(5000, 10000);
+
+fsleep(5 * USEC_PER_MSEC) ?
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
