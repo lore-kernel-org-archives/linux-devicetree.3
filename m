@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796456266;
-	b=s9xLFZjdSGkPf8fiFX43Q7JErgQ2JXcGjZivs8fPJAoWW9dTC1VgPOb9SIkOqmxaBisd
-	 6fMkQA0H85OUBkrCwf6x8a2Zjl2vTdjqHxaSPVWsh62e2NPxw87LWo/S8i3WrpQ2Q12d9
-	 bPQbD4PicK1ZmWhB6E7+fRypQtXcfbII08i/xOXPQem/9vqRgVlVCinSs9iiEZgqJfc/p
-	 MHoRU4DSpUeSlYNOhU8CrjLhX2VORd49w2kXHGIdlMmTnN/uvnluiFsSYk6MUAlXlQAVB
-	 8fGlMiI2Gd+LUtJqek5LJ7JPCHADv9LKjY6bUR2NZZ1DqBInN126IjW6GXgMQa4kcCA==
+	t=1796458069;
+	b=FPaUBNfvMjNTEkD/P0PUyWcBUqZIT0QcyHkB5OJTVhVb1kJs57WOvbV/FZjZR69pGwY6
+	 v8z9aKj4hf0ZETXPd8Hpwi9tDWedDehVyQ3GjIzNN8eO64MUoZFcP2W2U2bW/J2BI6Qh4
+	 3k6uyBd+7325xneiM20YC3YZfNw1Dk0DuGBil5g1aWhu6i748pP0z2DJUlbeILp1Of0lL
+	 aKmBnnCmhR9d8Yw7++oH8nqwWM5MVh4sx566AET7EVNoIZsF/BsP1kQnu7wZz9ZQvTcA2
+	 nh06jtH2I80APrbFmoHjQhu2EL4iaArkkdS1CiN0RbYdt1ECv5689M8L6z/k/J0r11g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796456266;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=JY0zMFnOrbtttbKwiViuRSbezlqlC8wPSEcGa77RDuk=;
-	b=4/J2oVqXjQJUqimQ2rJCcotf2LJv93ZLRE/OO/LyY1ZGoU80bDRsr3GwPwGqGzFywtke
-	 kKEgekEO4zDkq+jSKLGgMtt/EUc5NsERgz0YkgW/DnPKR60jACwzPVhFpIOA0udQtMtfR
-	 UHEGPJxW/R90JahSFHqD69S56XQhI3rFIZ5njDRF/TKV/y6KnpM22vDcI3Yu/9vwL6ElW
-	 kOB5gRk3AH16YphLqMXWSVb4CDPhTyUmG/7LYHgOoJ1VgVweMSPZ6hfCGKghQSYwlueNi
-	 F4dM05qy1vg97Ew05RbiBcohQgxPr9jnByWuCJLm2pouLY8FoxgvAMMWi60lV65zcoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458069;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=X3Ghr5huM8WNsQYiZutoZNHDzwopayYzcgKuQo62g8g=;
+	b=OZi81FL3MsYYfULV+dJYsM2nCXwCXkYyRsOZMRNRFzmZc2i3ULVm04tZ58V7tX43TQfB
+	 8W70YWpSWHLVREgQluTwp2YEL9sFFFN0/XWycjRTOw7AgOhcYEKQ0hBT4Zh6UGi1edU30
+	 Fmk+Iw7REvKQi2l4nHoTmUhH0yEexn2xYgzFURks2CzFeVmIOa2MrQDuR0AljqBkmk+k3
+	 jqiSS8+WWvb8OPJn3dEEAwA5CTyO6s/UuIjgyU3CDD/Zhmf0UEMS4sUXPXJ87acEHXq6C
+	 +29BrSlHpC7jnpED+6wGZf1+3NcshKBjIId059yq4zPJ/SJ2cmUPzJ0kb9/YlNnxHqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoZob+M1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e0dJatKF;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4869B606A322
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 07:37:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A598606A322
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 08:07:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A598606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoZob+M1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FFEB1F00936;
-	Sat,  5 Dec 2026 07:37:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796456265;
-	bh=JY0zMFnOrbtttbKwiViuRSbezlqlC8wPSEcGa77RDuk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WoZob+M10jem5OOAoOkVNVWQxJ1iaS71I9tcuz5W1i1ZbE7qAvo9V15wXeVy/fDST
-	 bogYnn5eRyvqaTluUFaEnVjDIAGzRbXuPqBRKTULC/9sE/JGtcTVTpvl5Dv25B1A2H
-	 HVVTcWbAnQYySIghOoJZ7eOsM2n3GcatJhc/UvKvdcVrc9Ddr665RPGhi73hAk8nFL
-	 9SK9EGZknHCFGnNxTEJis7pf90W28rv4vjchDdVJ2D4CflyJZ61VwvRwfl/CQ8DB87
-	 RaA/M67JALQQlf7CpPPKhiL7k2glHzKmnbmYIvS0zBiwLgRopo4S4kXS4douDAa+NC
-	 VdXPNUbHM1DTg==
-Message-ID: <sashiko-outbox-251234@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] iio: magnetometer: add Infineon TLE493D-W2B6
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Viral Patel" <viral8854@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261205-tle493d-v3-2-19fc44f81339@gmail.com>
-References: <20261205-tle493d-v3-0-19fc44f81339@gmail.com>
- <20261205-tle493d-v3-2-19fc44f81339@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 07:37:45 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e0dJatKF
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso12319215ad.0
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 00:07:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796458068; x=1797062868; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X3Ghr5huM8WNsQYiZutoZNHDzwopayYzcgKuQo62g8g=;
+        b=e0dJatKFZpDNONnctGhRJcVi6FUlNvPcZuCklPlONN41V/cgQEecd4/Nc7zBRIksVw
+         8TAgG03PZMeVHLEIlsO8/mb1gWxC0aGQA8kOG1hXsCWOvRBZxx+7LGinKlH5+7muCLFl
+         10g0ND607h0dKuHQ2+dsn3nyEM+CuBnP0IB1bgI7/csdJKCAsdJAHCwccN+VAca63+SF
+         SKYdPhSVB+TgsJX/UJ/HOVrm/2mI4OY0tHdpHUi1hbqFoXMpB1SY7mNq1j0NV4husGa7
+         M1l3K3Nq1dAoW4e5AzhVRFBRgNASH0WWPvfPfgmAs0w3sQwbGqyXsvhHAIYFNaZOYEws
+         fGBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796458068; x=1797062868;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X3Ghr5huM8WNsQYiZutoZNHDzwopayYzcgKuQo62g8g=;
+        b=ydLNEn6McVu2w+M4G2x4OC9tBImj2yyuUrT0v1SVs+SwH2Lnxrn7TLT2YQCNlLcOwn
+         D1PObAH2oKwmrregw7JL0u3XTD5VS0fb3/w0AbMDfR1pIufBkSXBlTcylNuPtzI6hDyt
+         KvzOL0qlTN9ydOjYruQlS6TAHA9jRiorkrHa5Invh6N/654qlW2UOeR+1ljlJ18bJ/7W
+         Pdpr/54yeHQMwwTs0ZpMSYeWH9+P6lBfVaIX+UgGEOlJb0/U7Dx2msBuGp6Rnw9fUoOw
+         s5SX9D0Rk414E/GR/n+1/X4ir/kCqTjqFHBqUWaStaM0yO2NRuulGbF6kCe1T6P8xzVU
+         cvIg==
+X-Forwarded-Encrypted: i=1; AL+hErErHFuaTa+BggAodtTRjhVRUqT114yRu+/2MRAvLxvCpu4pRFhLLPpIOYBmySFp6HCWBxKL6qxdL/XZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOMrve11nOF63t78cvmrMT9xfyiq5cHoJ3PslD0gT4Ur6Llpkl
+	E1wO9Ly2a9f7vYr7duGSsnry3/bk5WBFJSMD0p3lWExcgMCPumeIavnF
+X-Gm-Gg: AZFdTZdml1uan1g+LIhcXJm3MDH5ApIf1UsPkxJSVI06Lqyx9L7tj+z1WRKJhEUl+RA
+	SNCGVQGni3GXBgxDgc+VwalusrLly7LlEm9ymwQbfNCAMwEWsUYzu8zX9HizzmjXEIabVv8xjiW
+	H+HAy5rHE+edWsLsEEXFz546SAPAzK65wlvoaLY9AJn17lw5QMMbLufF21CwanZQccVbvd87NsO
+	OIuaz0QwCCU8+SEO3jbdei3Zm7BPYNK4anQPeNHTmWc5ugbV21847kc2vmsJFrxKR2WZA08KzFM
+	p0+ZhqIJSyr6E3U6VQv5t5VePWVkgPoLo599y7g7SfodqZ+eSUCDOfJRqb2xpwJx8T/6p8U+h2e
+	6fUjYadWnzoNZvCyMpJZwWWpJkjRHrKNmIb4Tly+77kK91HAtq/dYwBsBlUVwV1VOrYHvT1ejPD
+	XHWShiP/FGPN13sbsw1kFTIp4Em4HT9aR2P5JtCskI1tSo/NX5/t7yRdvQYJZW9vW0BAxjiq6Ds
+	9RCiJTkd1zTvyv3sAyZdOOgwXHyxkPs99UG0sXFccagQaZ6IrTsbuKxmeLjEJkDz7ewjKqLOVFi
+	gUa7t1Ju0bF/7qGMMhpYEP41n6ITeIkSqBOmka8VqC0hNWKWAZii8hBtDz14rbavWLo8R2CdD7A
+	GnJMyuNeOtEcd6yxOWo2zSzUwO3haKuVxq153jqzQ1+c=
+X-Received: by 2002:a17:903:2b0f:b0:2f1:6b63:150a with SMTP id d9443c01a7336-2f1ba28158bmr29943765ad.20.1796458067946;
+        Sat, 05 Dec 2026 00:07:47 -0800 (PST)
+Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:4635:cacc:386:30e9])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78fa36fsm24455855ad.25.2026.12.05.00.07.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 00:07:47 -0800 (PST)
+From: Ho Jie Feng <hjf3108@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
+	bcm-kernel-feedback-list@broadcom.com,
+	linux-arm-kernel@lists.infradead.org,
+	Ho Jie Feng <hjf3108@gmail.com>,
+	devicetree@vger.kernel.org
+Subject: [PATCH v2] dt-bindings: arm: cpus: Require cpu-release-addr on bca-smp secondaries
+Date: Sat,  5 Dec 2026 16:07:36 +0800
+Message-ID: <20261205080738.1477219-1-hjf3108@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,165 +105,51 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] iio: magnetometer: tle493d_probe() broadcast reset breaks
-  sibling sensors
-- [Medium] iio: magnetometer: tle493d_reset() lacks I2C bus lock across
-  reset frames
-- [Medium] iio: magnetometer: tle493d_measure() can read torn data with
-  CA disabled
-- [Medium] iio: tle493d: missing power-on delay after vdd enable in
-  tle493d_probe()
---
+On BCMBCA SoCs with more than two cores, CFE parks all secondary CPUs
+on the same mailbox. Extend the brcm,bca-smp schema requirement so
+cpu-release-addr is required on all secondary CPUs, not just CPU1.
 
-commit eb9704b11b9a3ed71756d6e4d39fe59ef234e32f
-Author: Viral Patel <viral8854@gmail.com>
+CFE leaves the secondary CPUs in WFI, not in a holding pen. Correct the
+property description to match.
 
-iio: magnetometer: add Infineon TLE493D-W2B6 driver
+Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+---
+Changes in v2:
+- Change the comment to "CFE leaves in WFI"
 
-This commit adds an IIO driver for the Infineon TLE493D-W2B6 3-axis Hall
-effect magnetometer and temperature sensor over I2C, supporting sysfs reads
-and triggered buffer capture in master-controlled mode.
+This is a companion patch to: https://lore.kernel.org/linux-arm-kernel/20261202-bcmbca-smp-gicv2-v2-1-da89fbb5dbb8@kernel.org/
 
-> diff --git a/drivers/iio/magnetometer/tle493d.c b/drivers/iio/magnetomete=
-r/tle493d.c
-> new file mode 100644
-> index 0000000000000..9982362b57cd2
-> --- /dev/null
-> +++ b/drivers/iio/magnetometer/tle493d.c
-> @@ -0,0 +1,580 @@
+ Documentation/devicetree/bindings/arm/cpus.yaml | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-[ ... ]
+diff --git a/Documentation/devicetree/bindings/arm/cpus.yaml b/Documentation/devicetree/bindings/arm/cpus.yaml
+index b83c7785f6..edcf1d49b2 100644
+--- a/Documentation/devicetree/bindings/arm/cpus.yaml
++++ b/Documentation/devicetree/bindings/arm/cpus.yaml
+@@ -492,15 +492,15 @@ allOf:
+           $ref: /schemas/types.yaml#/definitions/uint32
+           description:
+             Physical address of the 32-bit MMIO mailbox read by CFE after
+-            a wakeup interrupt. Required on CPU1, which CFE leaves in
+-            a holding pen. The kernel writes the ARM-state entry address
++            a wakeup interrupt. Required on secondary CPUs, which CFE leaves
++            in WFI. The kernel writes the ARM-state entry address
+             before sending the interrupt. CPU0 is already running.
+       if:
+         properties:
+           reg:
+             items:
+               - items:
+-                  - const: 1
++                  - minimum: 1
+       then:
+         required:
+           - cpu-release-addr
 
-> +static int tle493d_measure(struct tle493d_data *data, u8 *buf)
-> +{
-> +	u8 last_frm =3D tle493d_diag_frm(data->regs[TLE493D_REG_DIAG]);
-> +	u8 diag;
-> +	int ret, err;
-> +
-> +	/* Rewriting Config with the write trigger starts a single conversion */
-> +	ret =3D tle493d_write(data, TLE493D_REG_CONFIG,
-> +			    data->regs[TLE493D_REG_CONFIG], TLE493D_ADDR_TRIG_WRITE);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* The result cannot be ready before the conversion time has passed */
-> +	fsleep(TLE493D_CONV_US);
-> +
-> +	ret =3D read_poll_timeout(tle493d_read, err,
-> +				err || tle493d_conversion_done(buf, last_frm),
-> +				TLE493D_POLL_US, TLE493D_TIMEOUT_US, false,
-> +				data, buf, TLE493D_DATA_LEN);
+base-commit: 21f8531821461fa0c05e4605c01d8d56d28b514e
+-- 
+2.53.0
 
-[Severity: Medium]
-Can tle493d_measure() return a torn measurement when a conversion finishes
-mid-read?
-
-tle493d_init() sets TLE493D_MOD1_CA, disabling clock stretching, and
-tle493d_measure() sleeps only the typical conversion time (175 us) before
-reading registers 0x00 through 0x06 in one transfer.
-
-If the conversion completes after byte 0x00 starts clocking out and before
-Diag (0x06) is read, buf[0..5] can mix old and new bytes while buf[6]
-already reports completion.
-
-Because tle493d_data_parity_ok() only checks a single XOR parity bit, half
-of torn frames fail with -EIO and the other half silently pass with
-corrupted readings.  A clean read once Diag confirms completion (or
-sleeping past the worst-case conversion time) would avoid this.
-
-[ ... ]
-
-> +static void tle493d_reset(struct tle493d_data *data)
-> +{
-> +	struct i2c_adapter *adap =3D data->client->adapter;
-> +	static const struct {
-> +		u16 addr;
-> +		char read_write;
-> +	} frames[] =3D {
-> +		{ 0x7f, I2C_SMBUS_READ },
-> +		{ 0x7f, I2C_SMBUS_READ },
-> +		{ 0x00, I2C_SMBUS_WRITE },
-> +		{ 0x00, I2C_SMBUS_WRITE },
-> +	};
-> +
-> +	if (!i2c_check_functionality(adap, I2C_FUNC_SMBUS_QUICK)) {
-> +		dev_dbg(&data->client->dev, "adapter cannot send the reset sequence\n"=
-);
-> +		return;
-> +	}
-> +
-> +	/* The reset frames are not acknowledged, so ignore the return values */
-> +	for (unsigned int i =3D 0; i < ARRAY_SIZE(frames); i++)
-> +		i2c_smbus_xfer(adap, frames[i].addr, 0, frames[i].read_write, 0,
-> +			       I2C_SMBUS_QUICK, NULL);
-> +
-> +	fsleep(TLE493D_RESET_DELAY_US);
-> +}
-
-[Severity: Medium]
-Should tle493d_reset() hold the I2C segment lock across all four reset
-frames?
-
-i2c_smbus_xfer() acquires and releases I2C_LOCK_SEGMENT on each call, so
-another driver on the adapter can interleave a transfer between frames and
-silently break the reset sequence.
-
-If the sensor fails to reset and retains a non-zero MOD2.PRD,
-tle493d_init() computes FP assuming MOD2.PRD is 0 and can write a bad
-parity bit that drops the sensor off the bus.
-
-Locking with i2c_lock_bus(adap, I2C_LOCK_SEGMENT) around four
-__i2c_smbus_xfer() calls and unlocking with i2c_unlock_bus() would keep the
-sequence contiguous on the bus.
-
-[ ... ]
-
-> +static int tle493d_probe(struct i2c_client *client)
-> +{
-
-[ ... ]
-
-> +	ret =3D devm_regulator_get_enable(dev, "vdd");
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to enable vdd regulator\n");
-
-[Severity: Medium]
-Does tle493d_probe() need a power-on startup delay after enabling the vdd
-regulator?
-
-devm_regulator_get_enable() only waits for the regulator's own ramp time,
-not the sensor's internal power-on reset and fuse-loading startup (~250 us).
-
-When vdd is cold-enabled, especially on adapters without
-I2C_FUNC_SMBUS_QUICK where tle493d_reset() returns with no delay, the
-single non-retried MOD1 write in tle493d_init() can get a NACK and fail
-probe.
-
-> +
-> +	tle493d_reset(data);
-> +
-> +	ret =3D tle493d_init(data, iicadr);
-
-[Severity: High]
-Will calling tle493d_reset() on every probe break already-probed TLE493D
-sensors sharing the same I2C bus?
-
-The driver supports all four factory address variants in
-tle493d_i2c_addrs[], but tle493d_reset() sends unaddressed broadcast frames
-(0x7f and general-call 0x00) that hardware-reset every TLE493D on the bus.
-
-When a second sensor probes, it resets any already-initialized sibling back
-to power-on defaults (PR=3D0, CA=3D0, INT=3D0, non-master mode), disrupting=
- any
-in-flight measurement and re-enabling /INT pulses on the shared SCL pin.
-
-Because tle493d_measure() only rewrites Config and never restores MOD1,
-previously probed sibling sensors stay permanently broken while only the
-last-probed instance remains configured.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-tle493d-v3=
--0-19fc44f81339@gmail.com?part=3D2
