@@ -1,66 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796495836;
-	b=IcCdHYTUO7itUoyhR/eu8ZbY3B679x0MOADfZT/njrP/QS5OUEmIrJH1bZU+EFJh4LM5
-	 2uskznSkcyPxFDkP3/NmgRunR5wRckh5Sx+7+0ctGil9eoe62bFUG5NxzTDhN7F+71+dJ
-	 FCNlyGY5YokUJCVoVPYCfmGrhReTX50OFOpaAnMq4VTKm55QrXOR1EzEkxBo4DNOKAKr2
-	 K8egQroL/odfb1WY9f/8N6eXKHEAf/X4FAV6hnJpaK7kKRGak1e6WgWmYLAiHhmQ1IJ2x
-	 m4LNz7/CbP7p3KW04aQLYu3nZn6TRK4SqP7g5QU6p8KTHEIzr29Oo3906wO/cau4cxg==
+	t=1796495893;
+	b=4S3EeEg1Fg2RGgWqEywQUlP8VSIcTx2HW5WWzNlRFmAPEe+6ufuWxsIx5fkg40SXBNIn
+	 AeayF1+CHRWAggNlP0wDOweZH/xO1VwXt2q/rCTiwNezH59W6reL07dNv5rO6X64xIrj6
+	 cBtPPU50lB7Lp8BOqz0NqAj+qUhzpNQivsb63kkaMkxUzvgjY8vmtnAeTrIsuYRFhbsW/
+	 j6XOHLM1P8gJNBhbcKlNppH+7lOFLCfnPVA+vckUcgJuYIvBVN39Ib4uHyUUQm58qll0N
+	 dQN++A27oXrcq1if/o5k6eeZC1vpGB0g3bTKwCtviXra45RHHH4s93p+4BvJ/rIV6kQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796495836;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=46nYKwaEHR+cCCGXXhSeA2Pka8CBY0y40WalnKL9M7s=;
-	b=xPIDlypQ1N8D+729xZkxEJtYCashAJmvmq2YQOyKkhQFr1num8hJjZ3QNastrAxtIJqX
-	 tPZk9aaMmMSOt09ogYJdCcgpdHzQhKbv9+pJKyhPodr/oiemC1aETZPeTwuGN1ALwQKzh
-	 7ZnddwdtfJCI3I0r3ELMNxfaSGiPqN+Q61mM0OOJHvz7+FJzCNvVG6U3uj0qX9z8gl/MD
-	 YsI+2bilS8wXYf2HwTjJaI65UJQTqbwfZVGl4ObfOi5+Nx5LVwZ7X+vw5z+HE71Ep96m8
-	 MU0zzvVwYmciwrLHZIRduCWtUzNMNDtpAZdqtDIZjo0YorE9uD9xa+vTLgHLcTKouSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796495893;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8CtKPbrOhqEnjg3pJsasIS6mFtvE/H+7sic0nCz22Tc=;
+	b=ilWj640lcY7Rn31rSC3eoZS3zXaXBdFuSiXyNNaroYd+MVAZuGsgjR6SsrLdBy7ljOVh
+	 NU3+zkMffdYoS7ZizRDo+wTTa8pj756F+KogFJMI3nOHHCllSOq892WsdppARbf2iHkiB
+	 p6oHqfT0XhUQyoE0sHfKoqBFfpHI+T2KLvlhKewzRuSbr+sYWWyIm1iYmHBgR4hBJE7m2
+	 y5jxmltkChp6F3DK281HxuP62s/Jmsa5pnF2F2IXg9E5zLoThUm4aiISzdxBvaFzJvuaM
+	 tkoSr0MRg7ZgGLe7aPXAAIB65VoDisAJg6zqjZGRVQrUiQuKVfrgqh83YPOCrQfe/Mg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=H63LRHv+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s7CH3Lwz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2134A606A31F;
-	Sat,  5 Dec 2026 18:37:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2134A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A55F606A31F
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 18:38:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A55F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=H63LRHv+
-ARC-Seal: i=1; a=rsa-sha256; t=1796495832; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=lPjmMI5THe2kokkx+FXmQ+EDyFgANfr2Ms4CU6MY0GElI7OF+D1r14I8wUkFwphAzxXe2QZqPBzBdoQB3p4Tmrp/HFWSOcQmw6k4paywaCyY0mETdhFk6ZFmprYcSKaP1R3g8Eeo0NWvtsrYRvPVW9oa7wBSwE9nm9Oki9hswok=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796495832; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=46nYKwaEHR+cCCGXXhSeA2Pka8CBY0y40WalnKL9M7s=; 
-	b=ax1WwE0bhhyk/CzSrz3kigOVnQq32gY/3yM29HbcpT02Ro6Vgab5BCFKSO9E02fUVIb48a8EgpUG3yKLMXdeQ7Sr+x+9onHZWWOK9J4FacV0Efdq0uG986GJnju5JDq3VQld2rZVzRfZuBk/KuSVG7uouib6I2t5gCTmxPfhUFU=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=H63LRHv+eOoFY+R9dAx4POKIRkkRuLzzV7Olf6jODa73FWH+l6jhwyJvJOxZDzkgR09H901vAPLFKaj6Vkw+Sei4XTmfCdIfwjoCvIohOuSAXDZhTLSIiAyt7nDEJ+R3iHe0ysNTMLag3/DhOMbQ7lgh+oNwryRYWQZEDExN9yI=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=46nYKwaEHR+cCCGXXhSeA2Pka8CBY0y40WalnKL9M7s=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796495830214609.9670194744411;
-	Sat, 5 Dec 2026 10:37:10 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id B19C218205E; Sat, 05 Dec 2026 19:37:05 +0100 (CET)
-Date: Sat, 5 Dec 2026 19:37:05 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Prachoday Sutar <prachodaysutar7@gmail.com>
-Cc: Andrew Davis <afd@ti.com>, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, pali@kernel.org, linux-pm@vger.kernel.org, 
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] Add TI BQ27Z558 fuel gauge support
-Message-ID: <axRYaLqodDak3LTE@venus>
-References: <20261126201959.28743-1-prachodaysutar7@gmail.com>
- <314807f4-dedf-496a-b4e0-d034ac97ade3@ti.com>
- <CAPE1b8XVOmBtyocoyXAnLQZY62xunSJEFvVtj=2SJsauG+jhEw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s7CH3Lwz
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5361e313e63so23365541cf.3
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 10:38:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796495892; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RI8QNJNIdg9GD7zH/9vPwiPd0Sjx7qW/6IcY29w5m3EikaAz5s0sbJmuR3XbSFSxrG
+         KXl8dejfSnEb7hV4UKxFWpJ6JvVqwnAnQGqORYCzvjG8aS7PY56dRPtxxu7HXpErATR6
+         ucaxwNDG2OTbbZsnp4KHlR7mbhODnh1z3z45Qr+RxnOkgPhFmBvRdQjrTM+k/0///Qx3
+         Gf25j3psj/cXeAkIuN8cW6UbRib+Sgtq3DqTBLpJ760NMH4ZmpT2QO3scc7KU3y89ac5
+         rbaLx1Z+psh0StGbX90m9vpaFyAV1g82NlJaGqhlZDH5+NEpl6rg+HGKZlr460yv6t/T
+         /nSg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=8CtKPbrOhqEnjg3pJsasIS6mFtvE/H+7sic0nCz22Tc=;
+        fh=05uQN8adsRZWkPNcupDTUQ2BYacYUacXMQFC6twQSqI=;
+        b=YkR/953plIlMuN9XxzGPzjXk8mwIXN0vaTTscHHh5t08InQuN/56GK8s7Kzh4j2/No
+         DpvbwDUd1mbgpUpch4CmJ+5JkClK6EKw0G/Sic0nJDg+Qk8rDJrtnKC8R9Q3HygZ9E8f
+         yEVnuUzYRFtQSQv7D6bht32K5+wuT0GC2AumbDRkSNfWpTN7sCOD5gecR/CoCR2IWFUc
+         T9htmoEGh8YGSuBi6aFCqRouVw7twSgqAQridQ2ST0XJ2blqLbjh49qoJh2fD1vCCzqj
+         Vgk2hhK25ye/PxKneV8B2fn0FRzMLVtszzMylU6z9hszGqDl+UChKICDKcORV/UJT+gK
+         hEpQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796495892; x=1797100692; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8CtKPbrOhqEnjg3pJsasIS6mFtvE/H+7sic0nCz22Tc=;
+        b=s7CH3LwzUMroWuvjnOcV99c0HxujCvxjWorXjkH+MjSSRXHjjr27lfpVaa9ghm6uo7
+         xdrJJQjEaEeQHUQzJ6pknsXQNwxP5g9UtwPEFepSJcPERkQNQSKOwP9F38w/EVT7bGTf
+         c+9Ltc2N6zy5WkbtVbWIHCeTHk1dj6ZjdefbmLeBQYV2xulhFupv0j6G1F9srD35yIuE
+         +M7a/k9fCIktk3oKqgWv2+5YmiPiK0MsvCF6niR42GYZkD4eIavQeMHCarhWzNBSRKoy
+         08855I5VPJoESxRqtKqZYbHMEik5S8fSYmNvwf3QXQkh8a8cLq3qj2fQsxtY6A5rCiDH
+         2QYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796495892; x=1797100692;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8CtKPbrOhqEnjg3pJsasIS6mFtvE/H+7sic0nCz22Tc=;
+        b=MhFf3RPcvWg2dNgG9wKT4TxNsachn4O3lubci/U8qW3Q5ibrmPR1RF4xJ6e8SlHJCv
+         /SYR5X0OTgqrbNjMndsrTWkKSO638LR4tzDyomnp20g2vxVogw7ZrHj4XZiDoFVzB+o4
+         5JZ9Wnxpi6Fm1BJMgehoxatlCyGN/GiPcYDauB1gFGp5g/GTPVuhAJqKu9UvcjALgIld
+         J2qDktWFIc/SnvZHnW+KqsvlCRsElsu69a1miSFnTZDlesP5rDkrPLmBTh7W13iyt3dS
+         6VLxZ76ata0BD07FRAHzUF/YuEKGP5pjKYMTWtHAazgbDyGt5dzltlLCxpaERWeKSaJh
+         e8Jw==
+X-Forwarded-Encrypted: i=1; AL+hErH6XvIuCBWNFcUVthFAN/iQIhrYU91BQ0uNQiW6Gue7acock23PPtXGfEM7yVWmfqAZFWxdlk97dF0H@vger.kernel.org
+X-Gm-Message-State: APuU4Z8so/20Ybs0g9Nb+SHXwT17qdGhIywqTAEmInf3GNqqkXnPfFuo
+	GJrIC09q+eZsqXpCzLxX/xaQ7F7VQ8kDV4i1EEsbC9nJj2jFPClxAkiGGDkPRiKT8XhmIXCUnPr
+	57+UqWrsn2HdFZVxHVS3/axPGYe+DNx1e+A==
+X-Gm-Gg: AZFdTZd6bfLWla4tp5ur5u+PKAJ6yEP0ziskEYNVr0E7FSEVibkD8Xb5uZnKi7kpNj/
+	aZAD7hS47w6E65mzTrFUqZOAkmv39dei37mR6Su8HWpQ9YxNWg5w3yBWVa5zN7euVlS5IW2niAa
+	oiq5TbIur92w0V8bqrUfu01+ukDA/YfUOjZncRtlytbyVskoakIrsy5l/s68ihGwuGNip31AGO7
+	EUwz5ZkWvHjH82Da1yvZm0ZQfxrvzkNGkwBLp0W10GEWK2j4nCoe+OEOyuGx0Oqrg8qqc+/WXc9
+	ikgpbEDXRPWPqBdGhZBwUQT1DOJhv1JHTICVEoG7WUynq0iFzeezKtsDWr8+b8zCb4q3ZGZpeGc
+	2CbG2JVvk1ulyRM1Nt9Wffzo7WgKEbLou/u/5nTgqgwoOfeCct908ERf72nOQcUyMqq6d8UyFoS
+	j31Lm5Odwzj/dTMVEGxUCsfR4489M=
+X-Received: by 2002:a05:622a:4d47:b0:55d:6cfa:3e66 with SMTP id
+ d75a77b69052e-55e38c64c7fmr89769201cf.28.1796495892502; Sat, 05 Dec 2026
+ 10:38:12 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,105 +105,84 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4legyupaenerhhfn"
-Content-Disposition: inline
-In-Reply-To: <CAPE1b8XVOmBtyocoyXAnLQZY62xunSJEFvVtj=2SJsauG+jhEw@mail.gmail.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.487.71
-X-ZohoMailClient: External
-
-
---4legyupaenerhhfn
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
+References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
+ <20261205-t2n_serial_bindings-v1-2-7d98125dce02@bp.renesas.com> <sashiko-outbox-251755@kernel.org>
+In-Reply-To: <sashiko-outbox-251755@kernel.org>
+From: Biju Das <biju.das.au@gmail.com>
+Date: Sat, 5 Dec 2026 18:38:01 +0000
+X-Gm-Features: Aa3M54qj03DFtycANcSufe6XcRXyNQ9UfG7RYtL0_GBy8MePd9RuhmZMEq4iMMQ
+Message-ID: <CADT+UeC+0feNaf3ULja9wKRfd7rvtdCns1ZDDYB=Emmsn+9BDQ@mail.gmail.com>
+Subject: Re: [PATCH 2/2] serial: sh-sci: Add support for RZ/T2N RSCI
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, 
+	conor+dt@kernel.org, wsa+renesas@sang-engineering.com, 
+	linux-renesas-soc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2 0/2] Add TI BQ27Z558 fuel gauge support
-MIME-Version: 1.0
 
-Hi,
-
-On Sun, Nov 29, 2026 at 07:55:18PM +0530, Prachoday Sutar wrote:
-> On Fri, Nov 27, 2026, Andrew Davis wrote:
-> > I thought you said you tested this with the fallback? And Sashiko
-> > says fallback will cause a NULL dereference, one of these must not
-> > be true then..
->=20
-> You're right, the test note was wrong, sorry about that. The testing
-> was done on a vendor 4.9 kernel with a local backport of BQ27Z561
-> support, and the board DT used only "ti,bq27z558", not the fallback.
-> In that tree "bq27z558" was in both the I2C ID table and the OF match
-> table, so the I2C ID lookup succeeded and the fallback-only path that
-> Sashiko flagged was never exercised. So that test only shows that the
-> BQ27Z558 works with the BQ27Z561 register map and status bits; it did
-> not run the mainline driver. I'll describe the testing accurately in
-> v3.
+On Sat, Dec 5, 2026 at 5:12=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
-> > First, the `bq27xxx_battery_i2c_of_match_table` and the
-> > `bq27xxx_i2c_id_table` are out of sync, so we match with OF
-> > compatible, but use the I2C ID table to get the mach data.
-> > The OF match data is currently empty, that needs updated.
->=20
-> Agreed. In v3 I'll add the chip type as .data to every entry in the
-> OF match table, so the two tables no longer need to be kept in sync
-> by hand.
->=20
-> > Second, `i2c_client_get_device_id()` is only used as we need to
-> > fetch the name, but we only use the name in `request_threaded_irq()`,
-> > and we could use `client->name` instead. Then for getting the match
-> > data use `i2c_get_match_data()`.
->=20
-> Will do. For all existing compatibles client->name is the same as the
-> matched I2C ID name, so the battery names seen by userspace don't
-> change.
->=20
-> > Third, I'd just skip the fallback stuff. If you have to modify the
-> > driver anyway, just add a normal compatible and use it in your DT.
->=20
-> OK, I'll drop the fallback and add "ti,bq27z558" as a plain
-> compatible, which also matches how it was set up in the tree I tested.
-
-The fallback is the correct thing to do. The binding is not just
-for the Linux driver and the only reason the Linux driver needs
-the specific entry is the exact chip name.
-
-> One question first: once the OF match data is in place, the
-> fallback would work without any BQ27Z558-specific driver change.
-> If the DT binding maintainers would prefer to keep the fallback
-> for that reason, I'm happy to do that instead. Otherwise I'll go
-> with the plain compatible.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] serial: sh-sci: RZ/T2N clock claim unsupported by
+>   rsci_set_termios()
+> --
 >
->=20
-> Planned v3:
->   1/3 dt-bindings: power: supply: bq27xxx: Add BQ27Z558
->   2/3 power: supply: bq27xxx: Use i2c_get_match_data()
->   3/3 power: supply: bq27xxx: Add BQ27Z558 support
->=20
-> Thanks,
-> Prachoday
+> commit 05c1400238002902941cd903784bfd2cd2a1ac11
+> Author: Biju Das <biju.das.jz@bp.renesas.com>
+>
+> serial: sh-sci: Add support for RZ/T2N RSCI
+>
+> This commit adds the OF match entry and earlycon declaration for the
+> RZ/T2N (R9A07G076) RSCI, reusing the RZ/T2H RSCI configuration data.
+>
+> > diff --git a/drivers/tty/serial/rsci.c b/drivers/tty/serial/rsci.c
+> > index 40db9daa4272d..fe947826f52cc 100644
+> > --- a/drivers/tty/serial/rsci.c
+> > +++ b/drivers/tty/serial/rsci.c
+> > @@ -725,6 +725,7 @@ static int __init rsci_rzt2h_early_console_setup(st=
+ruct earlycon_device *device,
+> >       return scix_early_console_setup(device, &of_rsci_rzt2h_data);
+> >  }
+> >
+> > +OF_EARLYCON_DECLARE(rsci, "renesas,r9a07g076-rsci", rsci_rzt2h_early_c=
+onsole_setup);
+> >  OF_EARLYCON_DECLARE(rsci, "renesas,r9a08g046-rsci", rsci_rzg3l_early_c=
+onsole_setup);
+> >  OF_EARLYCON_DECLARE(rsci, "renesas,r9a09g047-rsci", rsci_rzg3e_early_c=
+onsole_setup);
+> >  OF_EARLYCON_DECLARE(rsci, "renesas,r9a09g077-rsci", rsci_rzt2h_early_c=
+onsole_setup);
+> > diff --git a/drivers/tty/serial/sh-sci.c b/drivers/tty/serial/sh-sci.c
+> > index bd58bbfa65aa7..5ae02b88699eb 100644
+> > --- a/drivers/tty/serial/sh-sci.c
+> > +++ b/drivers/tty/serial/sh-sci.c
+> > @@ -3667,6 +3667,10 @@ static const struct of_device_id of_sci_match[] =
+__maybe_unused =3D {
+> >               .data =3D &of_sci_scif_rzv2h,
+> >       },
+> >  #ifdef CONFIG_SERIAL_RSCI
+> > +     {
+> > +             .compatible =3D "renesas,r9a07g076-rsci",
+> > +             .data =3D &of_rsci_rzt2h_data,
+> > +     },
+> >       {
+> >               .compatible =3D "renesas,r9a08g046-rsci",
+> >               .data =3D &of_rsci_rzg3l_data,
+>
+> [Severity: Medium]
+> Is RZ/T2N external-clock handling missing here, or is the commit message
+> inaccurate?
+>
+> The commit message states that a separate compatible is needed because
+> the RZ/T2N serial clock is fed by a CPG mux selecting between PLL1/PLL4
+> and an external clock, and that the driver can determine from the clock
+> frequency whether the external clock is in use.
 
-Greetings,
+Currently the driver does not support external clock. Plan is to add this
+later when we have a board with external serial clk to test the feature.
+So driver is using t2h device data for now, later will change to t2n
+specific data once we have external clk support.
 
--- Sebastian
-
---4legyupaenerhhfn
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsUWc4ACgkQ2O7X88g7
-+poHrQ/8CKWck4BQQboUB1LU/Xk5PacLdYy9zMumJQM9ZsSVx3ZwjmPBccSo6tPh
-aVYM3dorkg9J5/srOxzdGeuMXKldrTmU4zhbrDq/AC22EA9flotSIPTRrJN3C6ad
-a0ZEayTIR46qYWNKGdvEDmNLw3VrU4P6AnXo4Hq7sGr8i2CkpqJRg/ZJjxl6cfHf
-K0/6AJFvQkuKmeEHRQ37igEZtuzO0ZeixC7uNymfZ5O0cCMdLcRSRVSCzYrgPqHG
-JBOhb/vPFZwxh5G7+7BAndkGlwDnxDSG+mdwMnaiXgd/vc2BimVDq6FTcHMRi3FX
-0HPRABtNJFqXkXQUxUbsrGRjooerTEvWg3wDOIkAFuzi4fcNw0sGtepAJGKFm2hs
-yWGhbTyrjJF6jaUrJNkoIr7qVhmyOLgM0X9id44LKLaXvE3hSUAcPR4Fws55LRpa
-E8YjZtgNgszZm+WzH7rPJYJZGspB9wOwC4vit17dRMJyvcMqc8eEmpBEQXtFFTwS
-vLfd/mUSwAaETBxTCIBtyJ1oFCpqS/MJ5kIvx4jqX/lkLVyBmxWs6hwP4q9k3S5O
-PLhgymlt6JwGkgM3IEFQTgPh/R80zbJGOWKk6galZtFwxbt15RFxtmA/fYjVMZbw
-O8csnHStAkaP9YgJLSA679zvC1792GsXZy2zq+L96DwmXsi/Gos=
-=HL9B
------END PGP SIGNATURE-----
-
---4legyupaenerhhfn--
+Cheers,
+Biju
