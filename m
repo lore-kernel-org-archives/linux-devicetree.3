@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796431902;
-	b=wmJ6qIeCZk0/1ZT0lJKjQbUQ2eV/WbqO46MTOLF30t3DwlOQwKipBBkhTjS73oDyMSCS
-	 rd4rOMOScM4+hVl4l+69qssBXqC+fP2Em1o/1/+YCw6/6GoywdZm6o9VvaJK9iGlHEteH
-	 /XLavQ4VjktXBqXV0rtnMQs5XvQbMuDXEVY5Wjulzva5qtzxJbfkLjWLUH/3EGcZx/1eC
-	 RCMD3tx4sZpJoA7yKpZfBrVF6UNGFzYCG909L5idQ7jpXntyXBYywMKDlgr5L0fgaWDiS
-	 9rHzepI90N8mCqkKc7JhRt33oiuDm/zMZnThPPIDL5Miwm0I60PQd4hlkMdZ7kpW08A==
+	t=1796431905;
+	b=QO95SuDKLzXiLWGnyD+Pu5NzUuxbZ4DkXVBGqCaf8yHQZuhfuCkyKTIGnN75T8HafMVT
+	 Gycg/mPqOnZh+VcuSeVylNiG9V+SDVCagEHq7/NzXTVw/+MuOkEcDXulZHWE60ZFVhghr
+	 tgwib34ronTrdv/ULFTJAKN7D4G8cZB53AuAoLHT11DT1lxtEiAw6HFgxEIizq2Q9gSez
+	 1yyrrXC02kg7rgTELch2mWn8gh2F/XrJeLAfsd/OMPYfByQwd1GNv0M9ybUZgRuQWmrQN
+	 SAZQGWXOPu2uUUcJ5OeqkzXSgyx5UstShSCrgay4YnSXOh0U8PBhQZcjKcTJJASWdXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431902;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796431905;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KJ/asylHft8qeI8dYGDEeBJx4HVC2uh5t5gXtYr3C5k=;
-	b=oqWQLEoTS5hBcw8kwA59+JkKeSYTAEAc2fETwrVnpRNchM4ngZPZnzZIZgmNBlExEW88
-	 zG3Mrqr7WttozdN62bvvIBAEchLAzIvvV+CNHbiurEv2MRGyn6wm2vAMt0kqAP/nN/yIJ
-	 Z4aWg4yZVyOe7X1gFXaUqS/NLx5xT/0WGOXVRv10YwvbT5ElaRCkEgc0fSE3CUxFW+fzW
-	 6FlhOM3Czd0oUKA2Hr2d+ifbKForO7Ao12E7G0V1wk7wF8vbhqMUWcxUs2CqBS4fv11tN
-	 O8bIjrDCk/QNnu9POwHq6ocm4tpxueoSgPhG9BDN5YU6kng1AjlSH76PLEdLaXC5QzQ==
+	bh=l4hGThRZiFKBu5Zc0nXuj4Aw5coHMVl2BzReJled6uY=;
+	b=uWRSk0B+dwO9JYmlbfWofjkXQgm562729remmh7zPMwirNHPdTQkwrcRWL5oLFnDEPoH
+	 lMnvoPXwbUWMB/vU3pIFtQ2GIfhYJV1A9VvCDCjrtqFnjIPjBOnDJM81fqibqCTNJRok+
+	 NDhkiAqRJDW6d8KKSsB45/KrupdThv+vlY7S+iP8CeG99bIyYxuWbK5VBGG0+IPSeeyh7
+	 0Kcw3Su0rb3BiuwZxC7RzEW4uQI3EYck2Oo8gW9xTwUCUnGWrBskBL69rHkMMDBucQH9y
+	 H5JMSLge4ar9OL1bkoe2vP7Urq/SRh8T5sAw6uTRjRpPlxo9hIN8ughWXem9PvQhylw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OiQxr/18";
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s6XtLwKi;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E9A606A32C
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 00:51:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68E9A606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE066606A684
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 00:51:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE066606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OiQxr/18
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so1298651f8f.0
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 16:51:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s6XtLwKi
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so7563445e9.3
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 16:51:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796431901; x=1797036701; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796431903; x=1797036703; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KJ/asylHft8qeI8dYGDEeBJx4HVC2uh5t5gXtYr3C5k=;
-        b=OiQxr/18mMrxOFnJb7cmdC+dsDuXcvZiMt4/zXsA5tmh+S6makJAxvXdQ5AC7NQwbB
-         RwhH/YK85d1W4QYS+jSDyUMeIuZYoYxHrIMWDTaLFCk5kXYKCl+3jiiAyGVZjW+ynnxS
-         9pHxJR3QvWWBHCmWgx5Kf4mdiDUsboN8AisQp4HSLCn5aaeVPPmVE6wdG1Myda1R26G/
-         pcb9RwqcA0DAHQFsvqrofYpLx+yU5P7ocLumQ8gJBjndk7OG5hy0mVyjZcjlVXsWsaDu
-         ZXr+3C8HjqPodGX7/XpSBqIIjFaaGXmcCTzP+q+PGGXrbAx49eYUaE6+PKlJB9m8HrB0
-         cu/g==
+        bh=l4hGThRZiFKBu5Zc0nXuj4Aw5coHMVl2BzReJled6uY=;
+        b=s6XtLwKipnipaKZe5xU80fk2EHcijm+jqWAwwh9q9/iIMa+GNDoqpHjzNSNU8v6Ix3
+         Re57zJGVeqeF4vIn4RNmvQ5Zv1JTJA7X+poOfRTuQn/3ARgveTrwl/WnN76ttU1LbTnk
+         TWvjDaAOf3bczaPtaX6evk7jpmnuTm2FsEJ92o1kn7Tao+CVjeCADgQ0S3YkYpuoYR7d
+         KVVKtjWEAhnboaVP94Tl+vdPEoJrkmVPL3XjF+FBeCV3ei2d/FE/rcjpboKGqPXrUz/A
+         lHfe/rHjVr9mV2JxOda+WHSSjfbjx9HEZyWy5F9VnLdh9hGzjScRhYAx1KHGQtYfOFhF
+         wzQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796431901; x=1797036701;
+        d=1e100.net; s=20260707; t=1796431903; x=1797036703;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KJ/asylHft8qeI8dYGDEeBJx4HVC2uh5t5gXtYr3C5k=;
-        b=YZsZTaSy2tupMVMGeaifT4VY2RxQ2mHp10o3ivRdhP8ocKKNgFIahPaCRKH1y+WWfZ
-         IVXhUPFwy6jD4HNYFUFmKC6j5g9GeHrPsqncc3zH2oc+D9PMugW8ANaOvX+bOTVndzaN
-         /QBcgxP8Rwefr2AKgoL5peU6x+ALwBZmgKBGtbtmQ/cTApanJ7g7YDPe+vMMETLBtiRF
-         EAWcCijRSO8c4iRv+hBF1whQBmFE1uMSrLlbLSciMY3xy+L8AF2FAUlUO282YhGSqH8B
-         tjKjsPkQlNaCnCoW5HvrZPP5sxUwwWl9ltM1fcK6JPPVTXGS67rMzplxAFPd1v56DwmU
-         T02A==
-X-Forwarded-Encrypted: i=1; AL+hErE5Dso2M9MCone+XdQ+GWdrcJtcdU9Sf6r/OpmW9BNe9PUFS1XuCl6oBr4IetxDfQptZ7b4e/PKG99K@vger.kernel.org
-X-Gm-Message-State: AB4q+uGeXr00ZC/Rz+ivwmIHmskVm9UAOPN0ZgbatccoxWaP2hALFwhZ
-	zC+lSx1L1ns9njexkcw7L5NS9u2k3a9T91WN81ZJgCYc2pYmQkRYFV4+
-X-Gm-Gg: AZFdTZd2IIrN8y/F916g1RX+8RisNanA+N7Sur0qj6i1ej+dFZxrgfZfvhdFztTI/3m
-	cBI8E3OIET07V4Heog6z3QsnzMz8MpJqEfgBj1/NVI+DzQXm2Cgt6sAIiJUIj1xPWc+FTbCmD00
-	svYJqUJnMCMAFvgJMbAOVVqbwXZ/zT+2qFpZeCsPnK+jN/dmhrUIPP699B9mGuUXl1xJMhtYDs9
-	QxhfQgjtaTQ7vbPJBFtscUtP31wKujp0qydfuqpKjUCmJ+8Is3fSJzWppW/J1BfvaaMMEkblWFn
-	ZFjfkHmCYmY07oSZ9ClbwF+6fGflFefnpSPehdp8oa+/LTZUPMYqCgbai65PD83kP/wcx+/pLQe
-	Keoa9LaftPDTXUkubN7iyKw37pwhuGPbm5GIcjII9Expm5NZ00HC0L9btQm4lVfBeL6LpY5wK0T
-	PJA8xPGzjLG8Qx6/bXK777uswWI4jo9A2pwT1wdS2KECuQzEjA7+kO/bxizS3WEM9EyLc68gdec
-	RqUJIebBUvufXvxgapfhb4aWdCGvay+t5YmJxSnU6HIQfVyuD31bq+01VxKCj3pBTHpQRzjhosW
-	vY/FGDSobZJzJWYRRCdcpxXvRxWevtZD1+VjLqu1Yl4JLO0jxX1I1nJ7K+ZpesyBKY54nVb6pEu
-	Cg3GplZXnE/daHQe0cwv6Ydw4BRnXwaBC1B/Wbh7G54BnXDeX4rbJikrC1a5Uf4VAgIjJhx8nSD
-	74V10=
-X-Received: by 2002:adf:ffd0:0:b0:4b3:f000:1bdc with SMTP id ffacd0b85a97d-4d1eb8cc6eemr5795933f8f.45.1796431900718;
-        Fri, 04 Dec 2026 16:51:40 -0800 (PST)
+        bh=l4hGThRZiFKBu5Zc0nXuj4Aw5coHMVl2BzReJled6uY=;
+        b=XWYd0SkFsuTBxSFPI0+pWnc2xVochP1FpruydCSuJtL31Fet5OSX55yGt+UkLK7EDZ
+         Yt42cLP9CImaalpe9n2FGZfuH7A/eAW/3LnckD4Ha3cf4A2qEsLvOC/eM0YouYTCnqBe
+         nEblbGax4RibbXxVvss2pEpYdArfbMGXyFG6qZPbuwvloUlWSf4f8McXRCQh1RB50ZH/
+         KUW5sn2Z6eXIroLJ41AeSF7JaZeyH6YoJR9Hnm/rN3GzR3shoAjkNEWrV/hVXrJcwntF
+         EJjEasnPOHfr1uvPt3FwNSn1ffVWSbF0ds7NjoIc/ADr0L5Ag24j6Q64WbcDCsr2Oh1u
+         1NdQ==
+X-Forwarded-Encrypted: i=1; AL+hErFCGN0xhYAvtqlPGw9w+CabkowhDIDMF54k6wuuZJlWqr4lbC25Zh/i4u3js8Iqrdc0s2wKhvY9DOPw@vger.kernel.org
+X-Gm-Message-State: APuU4Z+zxS8xF3G6trGKMfBA6LBQ4ao6qWM0L0L7moh7O1z3UclRa1Tb
+	rcOS7wBL9+xOs/rNm+r4Rrk4r4aU3XIe4dcgp3bQqFhVeTvafBWCkmUT
+X-Gm-Gg: AZFdTZfwz5G2NCCmnTxXh1Cq62tu6IoJJK/KMjOR2Tb2QD/ZB1qHus+0uUdS3LHU4qe
+	gCtYTBU7wpyoGR3KFNfBwnsN0IDD6yp+WkRbWRtcrkUdomkSvDiRnXQk56iAb+6EbTeB+HTZndq
+	qtimznJBgmEDXZmj0H3UOhJJuE3RNGFJkwQ5KAHRTcjDsONHBg4HHlskO9x2c5NhbnS8s/R1n9a
+	pUk01Vw4NOqH8gzTNpvtgPxYtK3UXsLmSSoPbDx4gHq53NVfTTeX6my+TGItEg+MCRYt9czixlB
+	8UmeTDlisTmkr4rDgVmpMOobtobvQXWuCUH9fbi7AUHOjo84dOaFf592Ri1zZLPtIPbMAXeB8X5
+	7VAvrLNT0KQ8J/TQnaEih4Kf09Zi0l5mDax5vxAiMjXzLKzwTUVi72gT0qEzDtoPLnt+Kbzl+KB
+	Tv+WoWS1phg/fzulS94mvEatKs8k53dhTjXSMwNqVCfO6hRrw5snFtWtOOtLlqbvcuBqTf5zQHt
+	CmEvGrv27702bNuDHz008SHrqutj/WJ9QLshlh0VRStypXB+5bEiOL3gPLRpuEr06wmj+zbxc6X
+	IikvJhZecuCcGoaqMMCVkH92OhrdSO6ukgp949OrGQtSilORXmBJMa51J0WZV7E1smtVzSoLmmd
+	HOHWxxH7OGdcbNmAF4EbOCFlWAA2t2id7B9Wv2a1Ax7hX6dId+pXwXeJm3v4PyW848GsaHFGcuJ
+	IQhGw=
+X-Received: by 2002:a05:600d:82e5:b0:4bb:5c92:ce12 with SMTP id 5b1f17b1804b1-4bbeb8afe06mr71173675e9.17.1796431903072;
+        Fri, 04 Dec 2026 16:51:43 -0800 (PST)
 Received: from machine.tailc46b99.ts.net ([2a0d:3344:57f6::100a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm8901839f8f.41.2026.12.04.16.51.37
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm8901839f8f.41.2026.12.04.16.51.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 16:51:39 -0800 (PST)
+        Fri, 04 Dec 2026 16:51:42 -0800 (PST)
 From: Luka Panio <lukapanio@gmail.com>
 To: lee@kernel.org,
 	danielt@kernel.org,
@@ -99,9 +99,9 @@ Cc: pavel@kernel.org,
 	linux-fbdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Luka Panio <lukapanio@gmail.com>
-Subject: [PATCH v2 5/6] backlight: aw99706: Support the led-max-microamp property
-Date: Sat,  5 Dec 2026 01:51:17 +0100
-Message-ID: <20261205005118.884885-6-lukapanio@gmail.com>
+Subject: [PATCH v2 6/6] backlight: aw99706: Add AW99703 support
+Date: Sat,  5 Dec 2026 01:51:18 +0100
+Message-ID: <20261205005118.884885-7-lukapanio@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261205005118.884885-1-lukapanio@gmail.com>
 References: <20261205005118.884885-1-lukapanio@gmail.com>
@@ -116,44 +116,354 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
+The Awinic AW99703 is a 3-channel WLED driver with an integrated boost
+converter and 11-bit brightness control over I2C. It follows the same
+programming model as the AW99706 but with a different register layout,
+so add it as another chip variant.
+
+Register values follow the AW99703 datasheet (V1.6).
+
 Signed-off-by: Luka Panio <lukapanio@gmail.com>
 ---
- drivers/video/backlight/aw99706.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/video/backlight/Kconfig   |   6 +-
+ drivers/video/backlight/aw99706.c | 194 +++++++++++++++++++++++++++++-
+ 2 files changed, 193 insertions(+), 7 deletions(-)
 
+diff --git a/drivers/video/backlight/Kconfig b/drivers/video/backlight/Kconfig
+index dbf4ca23a9b6..894e593cef6c 100644
+--- a/drivers/video/backlight/Kconfig
++++ b/drivers/video/backlight/Kconfig
+@@ -157,12 +157,12 @@ config BACKLIGHT_ATMEL_LCDC
+ 	  in unless the board's description says it's wired that way.
+ 
+ config BACKLIGHT_AW99706
+-	tristate "Backlight Driver for Awinic AW99706"
++	tristate "Backlight Driver for Awinic AW99706 and AW99703"
+ 	depends on I2C
+ 	select REGMAP_I2C
+ 	help
+-	  If you have a LCD backlight connected to the WLED output of AW99706
+-	  WLED output, say Y here to enable this driver.
++	  If you have a LCD backlight connected to the WLED output of an
++	  Awinic AW99706 or AW99703, say Y here to enable this driver.
+ 
+ config BACKLIGHT_EP93XX
+ 	tristate "Cirrus EP93xx Backlight Driver"
 diff --git a/drivers/video/backlight/aw99706.c b/drivers/video/backlight/aw99706.c
-index db12ee1c979d..5e0f8ccd3c88 100644
+index 5e0f8ccd3c88..f898df0d4ed1 100644
 --- a/drivers/video/backlight/aw99706.c
 +++ b/drivers/video/backlight/aw99706.c
-@@ -77,6 +77,7 @@ static const u32 aw99706_ulvo_thres_tbl[] = {
+@@ -1,9 +1,10 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+- * aw99706 - Backlight driver for the AWINIC AW99706
++ * aw99706 - Backlight driver for the AWINIC AW99706 and AW99703
+  *
+  * Copyright (C) 2025 Junjie Cao <caojunjie650@gmail.com>
+  * Copyright (C) 2025 Pengyu Luo <mitltlatltl@gmail.com>
++ * Copyright (C) 2026 Luka Panio <lukapanio@gmail.com>
+  *
+  * Based on vendor driver:
+  * Copyright (c) 2023 AWINIC Technology CO., LTD
+@@ -16,6 +17,7 @@
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/regmap.h>
++#include <linux/regulator/consumer.h>
  
+ #define AW99706_MAX_BRT_LVL		4095
+ #define AW99706_REG_MAX			0x1F
+@@ -57,6 +59,33 @@
+ #define AW99706_MTPLDOSEL_REG			0x1E
+ #define AW99706_MTPRUN_REG			0x1F
+ 
++#define AW99703_MAX_BRT_LVL		2047
++#define AW99703_ID			0x03
++#define AW99703_HWEN_DELAY_US		3500
++
++#define AW99703_ID_REG			0x00
++#define AW99703_SFTRST_REG		0x01
++#define AW99703_MODE_REG		0x02
++#define AW99703_PDIS_MASK		BIT(4)
++#define AW99703_MAP_LINEAR_MASK		BIT(2)
++#define AW99703_WORKMODE_MASK		GENMASK(1, 0)
++#define AW99703_WORKMODE_BACKLIGHT	1
++#define AW99703_LEDCUR_REG		0x03
++#define AW99703_BLFS_MASK		GENMASK(7, 3)
++#define AW99703_CHANNEL_MASK		GENMASK(2, 0)
++#define AW99703_BSTCTR1_REG		0x04
++#define AW99703_SW_FREQ_MASK		BIT(5)
++#define AW99703_OVPSEL_MASK		GENMASK(4, 2)
++#define AW99703_OCPSEL_MASK		GENMASK(1, 0)
++#define AW99703_BSTCTR2_REG		0x05
++#define AW99703_IDCTSEL_MASK		BIT(6)
++#define AW99703_LEDLSB_REG		0x06
++#define AW99703_LEDMSB_REG		0x07
++#define AW99703_AFLOW_REG		0x0D
++#define AW99703_FLAGS2_REG		0x0F
++#define AW99703_FLAGS3_REG		0x11
++#define AW99703_REG_MAX			0x69
++
+ #define RESV	U32_MAX
+ 
+ /* Boost switching frequency table, in Hz */
+@@ -75,6 +104,20 @@ static const u32 aw99706_ulvo_thres_tbl[] = {
+ 	2200000, 5000000
+ };
+ 
++/* AW99703 boost switching frequency table, in Hz */
++static const u32 aw99703_sw_freq_tbl[] = { 500000, 1000000 };
++
++/* AW99703 boost over-voltage protection table, in uV (1xx = 41.5 V) */
++static const u32 aw99703_ovp_tbl[] = {
++	17500000, 24000000, 31000000, 38000000, 41500000, RESV, RESV, RESV
++};
++
++/* AW99703 boost over-current protection table, in uA */
++static const u32 aw99703_ocp_tbl[] = { 900000, 1800000, 2700000, 3400000 };
++
++/* AW99703 boost inductor table, in nH */
++static const u32 aw99703_inductor_tbl[] = { 4700, 10000 };
++
  struct aw99706_dt_prop {
  	const char * const name;
-+	const char * const legacy_name;
- 	int (*lookup)(const struct aw99706_dt_prop *prop, u32 dt_val, u8 *val);
- 	const u32 * const lookup_tbl;
- 	u8 tbl_size;
-@@ -147,7 +148,8 @@ static const struct aw99706_dt_prop aw99706_dt_props[] = {
- 		.def_val = 3000000,
- 	},
- 	{
--		.name = "awinic,iled-max-microamp",
-+		.name = "led-max-microamp",
-+		.legacy_name = "awinic,iled-max-microamp",
- 		.lookup = aw99706_dt_property_range,
- 		.min = 5000, .max = 50000, .step = 500,
- 		.reg = AW99706_CFG2_REG, .mask = AW99706_ILED_MAX_MASK,
-@@ -291,6 +293,10 @@ static void aw99706_dt_parse(struct aw99706_device *aw,
- 	for (i = 0; i < chip->num_dt_props; i++) {
- 		prop = &chip->dt_props[i];
- 		ret = device_property_read_u32(aw->dev, prop->name, &dt_val);
-+		if (ret < 0 && prop->legacy_name)
-+			ret = device_property_read_u32(aw->dev,
-+						       prop->legacy_name,
-+						       &dt_val);
- 		if (ret < 0)
- 			dt_val = prop->def_val;
+ 	const char * const legacy_name;
+@@ -171,6 +214,48 @@ static const struct aw99706_dt_prop aw99706_dt_props[] = {
+ 	}
+ };
  
++static const struct aw99706_dt_prop aw99703_dt_props[] = {
++	{
++		.name = "awinic,sw-freq-hz",
++		.lookup = aw99706_dt_property_lookup,
++		.lookup_tbl = aw99703_sw_freq_tbl,
++		.tbl_size = ARRAY_SIZE(aw99703_sw_freq_tbl),
++		.reg = AW99703_BSTCTR1_REG, .mask = AW99703_SW_FREQ_MASK,
++		.def_val = 1000000,
++	},
++	{
++		.name = "awinic,ovp-microvolt",
++		.lookup = aw99706_dt_property_lookup,
++		.lookup_tbl = aw99703_ovp_tbl,
++		.tbl_size = ARRAY_SIZE(aw99703_ovp_tbl),
++		.reg = AW99703_BSTCTR1_REG, .mask = AW99703_OVPSEL_MASK,
++		.def_val = 38000000,
++	},
++	{
++		.name = "awinic,ocp-microamp",
++		.lookup = aw99706_dt_property_lookup,
++		.lookup_tbl = aw99703_ocp_tbl,
++		.tbl_size = ARRAY_SIZE(aw99703_ocp_tbl),
++		.reg = AW99703_BSTCTR1_REG, .mask = AW99703_OCPSEL_MASK,
++		.def_val = 2700000,
++	},
++	{
++		.name = "awinic,inductor-nanohenry",
++		.lookup = aw99706_dt_property_lookup,
++		.lookup_tbl = aw99703_inductor_tbl,
++		.tbl_size = ARRAY_SIZE(aw99703_inductor_tbl),
++		.reg = AW99703_BSTCTR2_REG, .mask = AW99703_IDCTSEL_MASK,
++		.def_val = 4700,
++	},
++	{
++		.name = "led-max-microamp",
++		.lookup = aw99706_dt_property_range,
++		.min = 4800, .max = 29600, .step = 800,
++		.reg = AW99703_LEDCUR_REG, .mask = AW99703_BLFS_MASK,
++		.def_val = 20000,
++	},
++};
++
+ struct reg_init_data {
+ 	u8 reg;
+ 	u8 mask;
+@@ -179,14 +264,18 @@ struct reg_init_data {
+ 
+ #define AW99706_MAX_INIT_REGS	8
+ 
++struct aw99706_device;
++
+ struct aw99706_chip_data {
+ 	const char *bl_name;
++	void (*dt_parse_extra)(struct aw99706_device *aw);
+ 	const struct regmap_config *regmap_config;
+ 	const struct aw99706_dt_prop *dt_props;
+ 	u8 num_dt_props;
+ 	u8 id_reg;
+ 	u8 id;
+ 	u32 max_brightness;
++	unsigned int hwen_delay_us;
+ 	u8 brt_msb_reg;
+ 	u8 brt_lsb_reg;
+ 	u8 brt_lsb_bits;
+@@ -311,6 +400,9 @@ static void aw99706_dt_parse(struct aw99706_device *aw,
+ 				 val << __ffs(prop->mask));
+ 	}
+ 
++	if (chip->dt_parse_extra)
++		chip->dt_parse_extra(aw);
++
+ 	brt = chip->max_brightness >> 1;
+ 	max_brt = chip->max_brightness;
+ 	device_property_read_u32(aw->dev, "default-brightness", &brt);
+@@ -326,6 +418,38 @@ static void aw99706_dt_parse(struct aw99706_device *aw,
+ 	bl_props->max_brightness = max_brt;
+ }
+ 
++static void aw99703_dt_parse_extra(struct aw99706_device *aw)
++{
++	u32 sources[3];
++	u8 channels = 0;
++	int count, i;
++
++	count = device_property_count_u32(aw->dev, "led-sources");
++	if (count > 0 && count <= ARRAY_SIZE(sources) &&
++	    !device_property_read_u32_array(aw->dev, "led-sources", sources,
++					    count)) {
++		for (i = 0; i < count; i++) {
++			if (sources[i] > 2) {
++				dev_warn(aw->dev, "invalid led-sources, enabling all strings\n");
++				channels = 0;
++				break;
++			}
++			channels |= BIT(sources[i]);
++		}
++	}
++	if (!channels)
++		channels = AW99703_CHANNEL_MASK;
++
++	aw99706_add_init(aw, AW99703_LEDCUR_REG, AW99703_CHANNEL_MASK, channels);
++
++	aw99706_add_init(aw, AW99703_MODE_REG, AW99703_PDIS_MASK,
++			 device_property_read_bool(aw->dev, "awinic,pwm-input") ?
++			 0 : AW99703_PDIS_MASK);
++
++	aw99706_add_init(aw, AW99703_MODE_REG, AW99703_MAP_LINEAR_MASK,
++			 AW99703_MAP_LINEAR_MASK);
++}
++
+ static int aw99706_hw_init(struct aw99706_device *aw)
+ {
+ 	int ret, i;
+@@ -410,6 +534,36 @@ static const struct backlight_ops aw99706_bl_ops = {
+ 	.update_status = aw99706_bl_update_status,
+ };
+ 
++static bool aw99703_readable_reg(struct device *dev, unsigned int reg)
++{
++	switch (reg) {
++	case AW99703_ID_REG:
++	case AW99703_MODE_REG ... AW99703_FLAGS2_REG:
++	case AW99703_FLAGS3_REG:
++		return true;
++	default:
++		return false;
++	}
++}
++
++static bool aw99703_writeable_reg(struct device *dev, unsigned int reg)
++{
++	switch (reg) {
++	case AW99703_SFTRST_REG ... AW99703_AFLOW_REG:
++		return true;
++	default:
++		return false;
++	}
++}
++
++static const struct regmap_config aw99703_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++	.max_register = AW99703_REG_MAX,
++	.writeable_reg = aw99703_writeable_reg,
++	.readable_reg = aw99703_readable_reg,
++};
++
+ static const struct regmap_config aw99706_regmap_config = {
+ 	.reg_bits = 8,
+ 	.val_bits = 8,
+@@ -436,6 +590,7 @@ static int aw99706_probe(struct i2c_client *client)
+ 	struct aw99706_device *aw;
+ 	struct backlight_device *bl_dev;
+ 	struct backlight_properties props = {};
++	const char *name;
+ 	int ret = 0;
+ 
+ 	aw = devm_kzalloc_obj(dev, *aw);
+@@ -456,12 +611,19 @@ static int aw99706_probe(struct i2c_client *client)
+ 
+ 	aw99706_dt_parse(aw, &props);
+ 
+-	aw->hwen_gpio = devm_gpiod_get(aw->dev, "enable", GPIOD_OUT_LOW);
++	ret = devm_regulator_get_enable_optional(dev, "vin");
++	if (ret < 0 && ret != -ENODEV)
++		return dev_err_probe(dev, ret, "Failed to enable vin supply\n");
++
++	aw->hwen_gpio = devm_gpiod_get_optional(aw->dev, "enable",
++						GPIOD_OUT_LOW);
+ 	if (IS_ERR(aw->hwen_gpio))
+ 		return dev_err_probe(dev, PTR_ERR(aw->hwen_gpio),
+ 				     "Failed to get enable gpio\n");
+ 
+ 	gpiod_set_value_cansleep(aw->hwen_gpio, 1);
++	if (aw->hwen_gpio && aw->chip->hwen_delay_us)
++		fsleep(aw->chip->hwen_delay_us);
+ 
+ 	ret = aw99706_chip_id_read(aw);
+ 	if (ret != aw->chip->id) {
+@@ -479,7 +641,10 @@ static int aw99706_probe(struct i2c_client *client)
+ 	props.type = BACKLIGHT_RAW;
+ 	props.scale = BACKLIGHT_SCALE_LINEAR;
+ 
+-	bl_dev = devm_backlight_device_register(dev, aw->chip->bl_name, dev,
++	if (device_property_read_string(dev, "label", &name))
++		name = aw->chip->bl_name;
++
++	bl_dev = devm_backlight_device_register(dev, name, dev,
+ 						aw, &aw99706_bl_ops, &props);
+ 	if (IS_ERR(bl_dev)) {
+ 		ret = dev_err_probe(dev, PTR_ERR(bl_dev),
+@@ -539,13 +704,34 @@ static const struct aw99706_chip_data aw99706_chip = {
+ 	.en_val = AW99706_BACKLIGHT_EN_MASK,
+ };
+ 
++static const struct aw99706_chip_data aw99703_chip = {
++	.bl_name = "aw99703-backlight",
++	.dt_parse_extra = aw99703_dt_parse_extra,
++	.regmap_config = &aw99703_regmap_config,
++	.dt_props = aw99703_dt_props,
++	.num_dt_props = ARRAY_SIZE(aw99703_dt_props),
++	.id_reg = AW99703_ID_REG,
++	.id = AW99703_ID,
++	.max_brightness = AW99703_MAX_BRT_LVL,
++	.hwen_delay_us = AW99703_HWEN_DELAY_US,
++	.brt_msb_reg = AW99703_LEDMSB_REG,
++	.brt_lsb_reg = AW99703_LEDLSB_REG,
++	.brt_lsb_bits = 3,
++	.brt_lsb_first = true,
++	.en_reg = AW99703_MODE_REG,
++	.en_mask = AW99703_WORKMODE_MASK,
++	.en_val = AW99703_WORKMODE_BACKLIGHT,
++};
++
+ static const struct i2c_device_id aw99706_ids[] = {
++	{ .name = "aw99703", .driver_data = (kernel_ulong_t)&aw99703_chip },
+ 	{ .name = "aw99706", .driver_data = (kernel_ulong_t)&aw99706_chip },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(i2c, aw99706_ids);
+ 
+ static const struct of_device_id aw99706_match_table[] = {
++	{ .compatible = "awinic,aw99703", .data = &aw99703_chip },
+ 	{ .compatible = "awinic,aw99706", .data = &aw99706_chip },
+ 	{ }
+ };
+@@ -565,4 +751,4 @@ static struct i2c_driver aw99706_i2c_driver = {
+ module_i2c_driver(aw99706_i2c_driver);
+ 
+ MODULE_LICENSE("GPL v2");
+-MODULE_DESCRIPTION("BackLight driver for aw99706");
++MODULE_DESCRIPTION("BackLight driver for aw99706 and aw99703");
 -- 
 2.55.0
 
