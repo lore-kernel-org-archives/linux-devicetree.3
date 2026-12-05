@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796485757;
-	b=IbpE7sRpvS+TBwDdrbwJ5CUh4xFUD1cD8Qk7kVZaL11IWxPRSMfUkqPP611o52Inz1XO
-	 5+Oqg8yRI9qXpsLUIDtFEl5g5PDhdYMBwNDPXyjAvKhnH6N2RIbnNSfs8WV5/j9VpWbYB
-	 vVMFVTJ8zxYwMS0gOjjRVPnxOx+yNUTIGNkM4/eNB5N5ao/N/We3cg+9MuC55YpOGCjOC
-	 W2GK9dAzBVwF96Jtffds7OjpOc5Y6eEE35582rcpy5eZszm9scv2EQ/VHm/B+7wXJOW6N
-	 TOPaNr68CDY1RWTICMevQHl47v5urWc/MgZQn2JSlgEhZLI35ToTDI0dkeE2iP4MgDQ==
+	t=1796485838;
+	b=LgwTtbkhz9PYrY9xgYa+6hkswcJh+b2nlr1JPXkoOP1/OGHuv6ypH2MjCuHdD81qNdPe
+	 sQzqQ22X89OrtwEYzARGvVohakV6RtnY7OjdNTbG93oPxM0DArwbHWV/5vPNFovuN5dIw
+	 LOYHZQMEKMDveJo976tTLPt/RyQPfLICQCATvFQVcTb3t3bHemj+Dw1RDbQXDPOIZ/oDu
+	 FIpv87wfLhwY6e1SaDq2j7ocJofeDjIkm+JlAPVtHMhvxu8EoMH5IFNEJzUw/dhktBAj/
+	 NS7Tn0adqwmU+fpLAb4qPmMXqyZNCkrq0J6GTfDq+HkDGc5X1nysx22NdB70p2O4DVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796485757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796485838;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ehVWo3xefLfRMs6Cw/r3SNdfnfB4OHQQublnNpM/sMU=;
-	b=g+koTYF/9NTIloFDg6OTBwjbRee1aho9+Ji9CEiVBgEhWt7f5rO3XgnPfPgnfgJUX/wM
-	 tQTcaF79agOGqbVFOqGe7WpK+s4U2j5bY/fcrTfL3Z5f5NtL1MsJ4jQbtrEc2AEZdTmFs
-	 8Jc4EkV+23mO2gmM9i9ewf9WTkU9JVHBCOVY2FzxQRWg7Z+jo/d2Xwxx8c8OKsuDXWb4N
-	 qrV1Lm0fm/avTqEv3uZwgpSWY5QL3w1sAgHEixXtgVTMKyHou9gaLCnMvEY9WB3PWcB7C
-	 +H8QQWY58tTyOp5N68jd3R7SzoIVKqQM+LCHWpzAAeRz8xvfhAiKSBf6EJ0sY5hoo3w==
+	bh=nqHJ+vBtnbvydE//D2yV8bvB5SDTD5UVQVR6A37HkcQ=;
+	b=y9Egy7JjLQYDk4Zo0eV6rWFQvDDzI4tsNOuy590jLSdq/BtF5rt92wPWEvGOGpZ7poPj
+	 rOIWhRUxhUi0TuDaTdwxvf4FadO9qgnoTSNuHVTqrxrYQF6W9OzDNvYurbmaEwJbySTzk
+	 ++JOISyT7ursABFtexj7SPjbU/ix2HU+JGhuKluqqa0JCTdaJGwNHiLnoWQvB+WkoPr0A
+	 bLkzRsFUboVnb35oOKvG0taB1EHnYyXWBz/ZlpLB1cSr8WevZ43+P1MMwwJE18SryIwDw
+	 ejBmjwXrGmFcbX5Sv+jKbC2kbmC9efo+wF9Sbaj9YRIfWSN2xm5ujryzK9svPdkxowA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QusMkdxB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+yyAJjV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE063606A322
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 15:49:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D16606A322;
+	Sat,  5 Dec 2026 15:50:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QusMkdxB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 296BF1F0092B;
-	Sat,  5 Dec 2026 15:49:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+yyAJjV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3361F1F0092B;
+	Sat,  5 Dec 2026 15:50:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796485757;
-	bh=ehVWo3xefLfRMs6Cw/r3SNdfnfB4OHQQublnNpM/sMU=;
+	s=k20260515; t=1796485838;
+	bh=nqHJ+vBtnbvydE//D2yV8bvB5SDTD5UVQVR6A37HkcQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QusMkdxBnfQ1/eSzVc2z0DQS3DjyD+ODJWEkppmv17qztuQouFNmSEz/HgxZM5vPA
-	 Yu1UvosLuCXTX0+ZzhZegmgFefn/EFqt5P9gKkdcMhLVMMiw/5Ks14BNldR+ixF3uf
-	 SSouFh8ib6gnl5UQgaGATZ8V5yP62js7685LH0N2wBqrbqKmK3qRNLWWRWduKd2xab
-	 YfH/qOMV3SjNgdAKLDrMn/LxJbErx2VvVObMzHVXvMBWrwCbHMWow56Kpgn4fAXFXv
-	 mopDQnB7YF8rSPt5XHQNWvt/c801pCI+fVXf0Ljhjulcg2Z8u3p2i3QOmiEXxI18fu
-	 VbtbnEqXkh0kQ==
-Message-ID: <sashiko-outbox-251712@kernel.org>
+	b=B+yyAJjVSCihxv9Bs6ySx2Po+MlAr8S2I+Dbm+Mf39XjboHMVwyvcyQW36un4Fwuk
+	 mPjTIcs51RAivkCQI0asDGJHhMp4prlsNrEQIoYz2d4vgWdv2t2kkTQG3TqufDuSGA
+	 8m2EsgkaCf1mlXKQ/jtYKJb0z9lDRnAb0M5Cw8noFf5rZfc6tK73BnpPSm7fVhwGIZ
+	 u+yX79bp3BIt+vtOPhgXBz5OCH+3i2IhGFYB71g6AzxureB3QrbZeyugr8ddCeqN9W
+	 rEZlpnrjnAtmAMDAYttl7LZVNh00u29MvXHXusss5QaaG5LNppOl3zw6xL9j2S+IsK
+	 oJNY1kKRK89ZA==
+Message-ID: <sashiko-outbox-251714@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 2/2] net: stmmac: Add glue layer for
- Synaptics SL2610 SoC
+Subject: Re: [PATCH v2 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3
+ board
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jisheng Zhang" <jszhang@kernel.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204152836.31432-3-jszhang@kernel.org>
-References: <20261204152836.31432-1-jszhang@kernel.org>
- <20261204152836.31432-3-jszhang@kernel.org>
+To: "Zunyi Hu" <roberhu001@163.com>
+Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261205154002.13537-2-roberhu001@163.com>
+References: <20261205154002.13537-1-roberhu001@163.com>
+ <20261205154002.13537-2-roberhu001@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 15:49:16 +0000
+Date: Sat, 05 Dec 2026 15:50:37 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,62 +61,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] net: stmmac: dwmac-syna: legacy MDIO fallback bypasses shared
-  MDIO guard
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: vendor-prefixes change combined into arm: sunxi
+  commit
+- [Low] dt-bindings: vendor-prefixes: ailian entry lacks vendor
+  identification
 --
 
-commit 0674470f740697cd1b761fe5d4f86ac719e8f2f7
-Author: Jisheng Zhang <jszhang@kernel.org>
+commit c26959d72a4d0227d9b52d443d2e99fe581a9d3c
+Author: Zunyi Hu <roberhu001@163.com>
 
-net: stmmac: Add glue layer for Synaptics SL2610 SoC
+dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
 
-This commit adds the dwmac-syna platform glue driver for the Synaptics
-SL2610 SoC, configuring PHY interface selection and shared external MDIO
-master routing via syscon.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/n=
-et/ethernet/stmicro/stmmac/dwmac-syna.c
-> new file mode 100644
-> index 0000000000000..b2cb47c0d39e4
-> --- /dev/null
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+This commit adds the ailian vendor prefix to vendor-prefixes.yaml and
+documents the ailian,mr-dhv3 board compatible in the Allwinner sunxi
+binding.
 
 [ ... ]
 
-> +static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
-> +{
-> +	if (!dwmac->plat->mdio_node ||
-> +	    !of_device_is_available(dwmac->plat->mdio_node))
-> +		return 0;
-> +
-> +	if (test_and_set_bit(0, &syna_mdio_claimed))
-> +		return dev_err_probe(dwmac->dev, -EINVAL,
-> +				     "Shared MDIO bus already claimed\n");
-> +
-> +	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio, NU=
-LL);
-> +}
+> diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Doc=
+umentation/devicetree/bindings/vendor-prefixes.yaml
+> index 5471a06f93f10..80315fd860b9a 100644
+> --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> @@ -76,6 +76,8 @@ patternProperties:
+>      description: Aeroflex Gaisler AB
+>    "^aesop,.*":
+>      description: AESOP Embedded Forum
+> +  "^ailian,.*":
+> +    description: AiLian
 
-[Severity: Medium]
-Can stmmac's legacy MDIO fallback bypass syna_mdio_claimed and the
-SYNA_MDIO_MASTER_SEL programming in syna_dwmac_init()?
+[Severity: Low]
+Should the vendor-prefixes.yaml addition be split into a separate
+"dt-bindings: vendor-prefixes:" patch preceding the sunxi board binding?
 
-When a DT node omits mdio, phy-handle, and fixed-link,
-stmmac_mdio_setup() allocates plat->mdio_bus_data while leaving
-plat->mdio_node as NULL.  Both syna_dwmac_claim_mdio() and
-syna_dwmac_init() return early on a NULL plat->mdio_node.
+vendor-prefixes.yaml is a global registry maintained separately from the
+Allwinner platform bindings, so combining both under a "dt-bindings: arm:
+sunxi:" subject hides the vendor-prefix change and complicates independent
+review and routing.
 
-stmmac_mdio_register() still registers and scans an MDIO bus whenever
-plat->mdio_bus_data is non-NULL, since of_mdiobus_register() falls back to
-__mdiobus_register() for a NULL node.  If MAC0 takes this path, MAC1 can
-later probe with an mdio node and switch SYNA_MDIO_MASTER_SEL away.
+[Severity: Low]
+Could this entry and the commit message identify the vendor behind AiLian
+more completely?
 
-Checking plat->mdio_bus_data in both helpers, or clearing it when no
-available plat->mdio_node exists, would keep the guard aligned with
-stmmac_mdio_register().
+The description gives only "AiLian" without a full company name, and the
+commit message has no reference link or explanation tying AiLian to the
+MR-DHV3 board.  Without verifiable vendor details, maintainers cannot
+confirm that ailian is a legitimate manufacturer prefix.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204152836.3143=
-2-1-jszhang@kernel.org?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205154002.1353=
+7-1-roberhu001@163.com?part=3D1
