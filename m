@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796489794;
-	b=vqxfYRIi6NLGVyAyfsow7nWOFt/LDyVG2+Hv/YatSqjhcUU9jLI8svG9o3aU6uKaO8EK
-	 VhzRI/92wDDI8SNmNfFys9JCdR0nJwCMzPuaV/3FqFMYfhqMuLt8f8gq+WgqQVb3cRVWC
-	 kg1HWZO3y2otBLcwt0TgsDxbb+5D8j8qTi0WiEsJy+g6Yo4X5R+wfLiW8GXH3/y47TknI
-	 3lnvcnUMQHUNJ1RYirtGZekvvfs/LISjCXHFi75SiVzBFAtqwOtvx6b/6568m2jWMGTIg
-	 1pTZRyXZmOvNCzTciXzgzi5bSYzdrqn/Hc3dJaotIN5DKLvIzbqVWlUJbDBwbyqeEoQ==
+	t=1796490412;
+	b=3kPYfxjcO6zuHfaeCT8Bkk0gnNsPtXrza0BMvDi9pfhirGe9TBSVIg+t80ha/vwudLoi
+	 YiIb/xIaNLjMMTPZqjetIHr5/8UYg7yoL7ZXAp1aJpy6Ad6xXozx+1pbiVRyLmwRP7OPA
+	 XoPZoV3m7WNwo9lpzYIEwNZdbMpPr2pVR39mId2dF7YbwBbR8/opl6KXFRE+5W8AQW7QX
+	 IyMGyVRngfJ2P8u17MZOtTCSCOCAqv0pVUsAiaCaACqzGIBTLQH7AAn8M7FT+nRVVAeMb
+	 2TRvYKeSq24lYYvwBB1dKwAUe+4Pk2WASol223FmoPNBPgrukjVkEyNZ6Lrjn0eCb6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796489794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796490412;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=xGK8XJRXY1XS89w0H6M9WGmr9B9vnt/2xFDBizdB3t4=;
-	b=DZU6rNrYro2YLLzSdXo6gjye7yk4mn2g+AhfT2E5TCOz2SZKjLIS/9NENxvXVBrDl8wP
-	 Qf1cmObUU4P/SM20ZOwrU//jM2NGMGR5Up1Cj9v+BaD3/HJV0B/9zRX45r3ogXA3BD2NX
-	 Yo1DODGvP5Mu06sN14LV/6027uN+nHDbwA+J74UjO1sQFEE4iCUWwRNDkeVXdZ8yA2FaJ
-	 QLkwVERpLMIzN8TIsPGnnNmMg6bsfUELjjncrYlTOcHjplAgIGnMcjmK6cwnSFG08FN4D
-	 PLvQPr2ekEdhPY3sZgmQy1AemHDwrYBL7fo4fC50YZQcgODnZjG7xExOJWkSiRPuh9Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=JsT835/sQSQjxStupcKJgiQPNaGcBw/xTVu1hVPMlPg=;
+	b=nOHr0E8Snb/afgomxsg0zUdPlaRtabiJIVEktVx1eWihEKfkawRP1qFbCKUblAHUNZl8
+	 HEr3SDcUys00r2Ote4ZVlZ4wG85uLodkwZcTyi+3eBdNpnhmjwz9JS2don9MdewXF9D5K
+	 1gZW/8NIKCmM13oWJtAZ+smm59bYHko2x2I65m6p4QAcfiMRh2G5MqfD+lJwVydrNVtpV
+	 HtbYrdbwvqGP9u01fA9qn0GjHyVVuHOOVh35MBEpwP3e3+6G2iZdpNrVsvr8QVaUa1L80
+	 o6DXlqRPAJWajIT450t4u6b5wjFASMIEfDMUZugpGJVgO57xxplXtTvdJZVba0Cuciw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xbFY/Ngj";
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iNaEqhPX;
+	arc=none smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D65606A332
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 16:56:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8D65606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D362F606A31F
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 17:06:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D362F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xbFY/Ngj
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so13766595e9.0
-        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 08:56:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iNaEqhPX
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c15ccd7fb5so1187048e87.2
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 09:06:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796489792; x=1797094592; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796490410; x=1797095210; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xGK8XJRXY1XS89w0H6M9WGmr9B9vnt/2xFDBizdB3t4=;
-        b=xbFY/NgjwbwzXqKYoLK/iOKun/oZx/HvR44Dx8uLK+eKb0aMz+2+4kIlBsChJy5KyY
-         F7BCQxcCHcphBEt2Q576IlZRt7SFwQ2laCpYWyZSrM1C5TMlGwZ41FxIbWm0eKNZuhcR
-         N++b1PYyNoVso1KzWDYAc8qD2r3MLa6zn/St+FAkyxRL9SrXij/0iN2I4KgVsT/m6hk1
-         xszhb6VpKhbb0obPnDCG0YR331Nsa6JNpvMrIDdw+XvYaiQclRKZcbSH2dpf3q1p3RLa
-         Xbq5k1cSYrprVTBu1fjD64ZT7TlS/Y6wNM/bXTYw4MPESzMKJikXMVLjhSZFgqA/mpVw
-         3+ZQ==
+        bh=JsT835/sQSQjxStupcKJgiQPNaGcBw/xTVu1hVPMlPg=;
+        b=iNaEqhPX1B8L9QfUD850U2kCrM/iblai9q7RyHw4IxzUKopvyIiqc540ClSR8UVhxj
+         AI2inFv2SGrK8aEqXQQru119JS6WD0Rb3WhNYj0/VonjEymWJaNIz71dRt1kUTqCxBXg
+         OONE+1THBcghK37xkWmHx8H/iaYoR3SQtTzh7hW4VXsZ6tl68JzvZpFqkEIT2mUaEkuJ
+         fudGluzXQfErC4aw6rf1bJIKLNxv5LspAteq44AQI3X1qtZ3toVh++RezaU7lL4+RrfI
+         a9Nno221uI4+3v2utw7NBmoPviu/OBA2iMsqJvU+C0BLMGGIEnoEYKK+4yq1PjHlTVLH
+         rKbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796489792; x=1797094592;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xGK8XJRXY1XS89w0H6M9WGmr9B9vnt/2xFDBizdB3t4=;
-        b=JfSm1CP7Z+GI1NghQ7aZDAVIo+K3Bx0MjpowIci3HS9S83kUoWBd39WfeEKnkcMoKG
-         HK0NGIQ+rgi+bgm7jZZIWSmBveBb4G0IQOf/Ziu3twH179U728ylshLcmgZnWedt32A6
-         XjGeReZ7qvYY8OHyDeILAqhyalRWVrDXugnuy/wIHOJiOS2QljEEkw07z1lwxXl5087E
-         GaHPQKX2Bo9YTEecThIgfy/SWp55UMuNdsuQKSwxW/jYMVKL99VjqHXyI9qZok2MCmVR
-         Ygl0pU0Fr9TTwjISBBBTCxeEcJk3ot307C4CxJYab2rxxZg5B5mf8peW+KgX9SsyJXPK
-         Tu6A==
-X-Forwarded-Encrypted: i=1; AL+hErGmybbelOz3/4Fs01KFBuIT4QH0pkXAtWBpRFtRhTDYtpyS31/o8cCnM7GuIZa+byYbJVz6MTLkZZlJ@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Ofwr+6mgQbEj4LF6zQpzZExNRiCIHTFW6pfRxR0Mz0ssHs1gE
-	e55nf5TJ1rgl7k2dcMzar8/cJvPgtIdfgALg5SxNJWaVlyDcxjKAcl0WjkGSeQ==
-X-Gm-Gg: AZFdTZdghGWWq9YUW0XPiljYlhowZyUyPoW7LDpSYTahD6PyIqvD9G4Y/L3lsmReMGW
-	Ld73/rc7ltNdbaLw1GOr3+rztRZEOVBvD61inW+5PdV/cmzZLVORger2XZry5TCQPXaX7ICkSvw
-	FdLgFFCyttxvRz7z5rK2JrqLaKtSE4zczpu04wksGwtxGPKbIV2jFS1/iZ5ZJ0CE60ExzGhoUSy
-	lyUNgpu4nExXDRkuyxO4l2zsQ4vBpVrOPVF/bqpxR9CjRDksMmviSW54iSOi3FdjjbhxmRIPJyF
-	qUXBaNR1pz/7lJn1GzLIPRvVQmHH/2Mlgm3PLCBdXVN+NacUylVVfxhgyt7yXk/IIpzm6MZ1vz4
-	WarOM20+5MmFauJ27Yd3iXjuEBAuCLaeLOjroMCkIFKvmO3B+4OAUypgwXcXoJrf/O7P9wE7X8L
-	UebDos+6xxkxX89zx45xNC1tANmAB4ilsGgBrosnZTR5irM/e35rNGKH0Ehq596u7o/l/2T1Vys
-	EwgyOJbYtceOcjG82LxhSM8SBjYjpZSED2mjWBhaz/taW7xIjskh4hXN/X4RCqB3E5RiKiT/khJ
-	RcoXgQqCL16n/3xw5i+7boMmb7BnL7uU/iHStHack1YtUWVH0iJXz7hsQiK3JBNHyw==
-X-Received: by 2002:a05:600c:1384:b0:4bb:ddc1:b729 with SMTP id 5b1f17b1804b1-4bbeb8cfb40mr118601485e9.16.1796489792365;
-        Sat, 05 Dec 2026 08:56:32 -0800 (PST)
-Received: from [127.0.1.1] ([2a00:23c4:a702:d301:dd5e:bea4:e35a:320f])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17eefe6sm59769875e9.5.2026.12.05.08.56.31
+        d=1e100.net; s=20260707; t=1796490410; x=1797095210;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JsT835/sQSQjxStupcKJgiQPNaGcBw/xTVu1hVPMlPg=;
+        b=n1waBdOteHmdJsykIKygV1fJ5KqIrNTBwa93VVv2e0PRLgg8bTPQYteN+9Kj6fl0En
+         KueO/jnkgY7zv304nuQ5vEalsT+4SPlIda7Am6bSyc/Jppu8jKw8eNdUftX0+CYtP3Y/
+         39kUiYFivhsgEanjkAZjVqMxML6Xj3l3+4QEZ60DBRKU0HeR5USSl6A3FpXXG1p+D8zj
+         X4xpFK28ChT0PdLWQvfypF3H5wIyOePUzVpSmP/GnGe+dqsLUu+GexP3ykYxDV1bJKbB
+         l+uAzynb3Emjd05SSM6hS6fExAVydO/PF2HQlxtHKFG1UVOnGA8s5Yy/0BlHoYJQg+RX
+         RZqg==
+X-Forwarded-Encrypted: i=1; AL+hErEmH1LQjt7Ff1B7dwM4gOhHryMZqkKRemVqkFD8BhG8Nk70UURjwOPnX5U2Kcz6VNpqGL8t9GN8FiD4@vger.kernel.org
+X-Gm-Message-State: AB4q+uFodQt4/xA1xpcYrQeNG8DUqBIM0v5p/qXUyIL0YSQcmPMRinHB
+	mScJJsYIyT6WBbE1xuZFfn7ykS9DpaPNdHXlPkfHRtrdkdXP6wWMeSvf
+X-Gm-Gg: AZFdTZcSWwj/x1gr5lqE9WWdiubuH14EfdtXhXpJVeEYCM0AYRL3vKjq3x8HGW/8HjE
+	xOUAw59uLAqXVJbXX12I8vtFCmXoTkNWpu/xCXJLTcJRBxtN2/zMPmelCHj/sqS1MjwLu0LC8wW
+	BFchpdxsqJesxt954wm0loA/hk8b4hnZ3hS9oxVC8iR2MloIQIIQCY4vycSAhpNwxq3j7bBA5zp
+	edBgDim8ml6tIRq+Qk6Q347GWj4Mwn1EFlFNx1YpL6W6TstgLbGG1e8Djoy3PZGws9beaKqU8Es
+	+LRJc24cv1R+RoNoLSrb9WcE0iPQF6UHc942kkNYjIf0EtStUFBfN03PA5vhIjRMB0PL41BsKV0
+	AcJk7jwDXD6+POSclPDhvHC8gxgUWmfz6nvuylW0gcao/SUcF7JM92oJkK99G4/J5xiLt2IQxeT
+	PPsM8wwFKTctNWWECnq9LRSmeqoL951Y1thdhgNvxvbUCRA1rEnY442vALTN8d/kOiWeJsvuIaU
+	sVwEVfmCOz0aN3Zph9uo1BMgFx7kNP/OzBvb33IDKqMXmm+3eRwzyl0tmOyzUwGb7enrDOvbK+C
+	kyGHlcOUUjYKRYLxQb45qhGYGR3OcVgTFRblqH5HNTE53Bm3VzaG85rWjPdER+iFXuqTMgHEtLK
+	UjNMEfabGbjFAsjyf3XYxbIPMIkWiYZrFgwmQnLvEekNlJqOcjdb6hJl1peOH3NKKx8NRGSwkor
+	LWYESIK8XvSXTVQoDSnaL0hl4w3Pv7DyI=
+X-Received: by 2002:a05:6512:118d:b0:5c1:5970:ae1f with SMTP id 2adb3069b0e04-5c38623f73emr1393066e87.63.1796490409753;
+        Sat, 05 Dec 2026 09:06:49 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384a768e4sm1652385e87.43.2026.12.05.09.06.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 08:56:32 -0800 (PST)
-From: Biju Das <biju.das.au@gmail.com>
-Date: Sat, 05 Dec 2026 16:56:30 +0000
-Subject: [PATCH 2/2] serial: sh-sci: Add support for RZ/T2N RSCI
+        Sat, 05 Dec 2026 09:06:49 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: Richard Acayan <mailingradian@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: sdm670: Mark the ADSP FastRPC node as non-secure
+Date: Sat,  5 Dec 2026 19:06:34 +0200
+Message-ID: <20261205170634.1355983-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axQ9n4L2KX6UYaKh@rdacayan>
+References: <20261205123947.1063981-1-gabin278@gmail.com> <axQ9n4L2KX6UYaKh@rdacayan>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,77 +105,16 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-t2n_serial_bindings-v1-2-7d98125dce02@bp.renesas.com>
-References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
-In-Reply-To: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, 
- Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796489789; l=1922;
- i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=aOHUoD/43MUuOOKarnTzXUytTSjFO5M8PXhBpJwP49I=;
- b=RZmZNKs2Az7MsrS4jExGMg60V5ad4ADa1csCwK9MCVneJtaPJkyRyLPWck7w1UputYOey83/9
- ljyI4c6UXX2DguPsZDMPe3ni3kbt89sgytzc5FxGnpEVBbH/6ul2cBh
-X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
- pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
+Content-Transfer-Encoding: 8bit
 
-From: Biju Das <biju.das.jz@bp.renesas.com>
+On Sat, Dec 05, 2026 at 11:36:47AM -0500, Richard Acayan wrote:
+> ADSP is only intended for accessing the hardware, so it doesn't need to
+> support unsigned PDs. With that in mind...
+>
+> > Mark the domain as non-secure, as SDM845 and most other Qualcomm SoCs do
+> > for the ADSP, so that /dev/fastrpc-adsp is created.
+>
+> Is this the best solution?
 
-The RSCI IP on the RZ/T2N (R9A07G076) SoC is similar to that on the
-RZ/T2H (R9A09G077) SoC, but its serial clock is connected to a CPG mux
-that selects between the PLL1/PLL4 dividers and an external clock input.
-The driver can determine from the clock frequency it obtains whether the
-external clock is in use, so no extra DT property is needed to describe
-that.
-
-Because of this difference, a separate compatible is required. Add the
-OF match entry and earlycon declaration for RZ/T2N, reusing the RZ/T2H
-RSCI data.
-
-Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
----
- drivers/tty/serial/rsci.c   | 1 +
- drivers/tty/serial/sh-sci.c | 4 ++++
- 2 files changed, 5 insertions(+)
-
-diff --git a/drivers/tty/serial/rsci.c b/drivers/tty/serial/rsci.c
-index 0391111db8ae..07921da8df17 100644
---- a/drivers/tty/serial/rsci.c
-+++ b/drivers/tty/serial/rsci.c
-@@ -727,6 +727,7 @@ static int __init rsci_rzt2h_early_console_setup(struct earlycon_device *device,
- 	return scix_early_console_setup(device, &of_rsci_rzt2h_data);
- }
- 
-+OF_EARLYCON_DECLARE(rsci, "renesas,r9a07g076-rsci", rsci_rzt2h_early_console_setup);
- OF_EARLYCON_DECLARE(rsci, "renesas,r9a08g046-rsci", rsci_rzg3l_early_console_setup);
- OF_EARLYCON_DECLARE(rsci, "renesas,r9a09g047-rsci", rsci_rzg3e_early_console_setup);
- OF_EARLYCON_DECLARE(rsci, "renesas,r9a09g077-rsci", rsci_rzt2h_early_console_setup);
-diff --git a/drivers/tty/serial/sh-sci.c b/drivers/tty/serial/sh-sci.c
-index 73639b974c27..3056955ade59 100644
---- a/drivers/tty/serial/sh-sci.c
-+++ b/drivers/tty/serial/sh-sci.c
-@@ -3692,6 +3692,10 @@ static const struct of_device_id of_sci_match[] __maybe_unused = {
- 		.data = &of_sci_scif_rzv2h,
- 	},
- #ifdef CONFIG_SERIAL_RSCI
-+	{
-+		.compatible = "renesas,r9a07g076-rsci",
-+		.data = &of_rsci_rzt2h_data,
-+	},
- 	{
- 		.compatible = "renesas,r9a08g046-rsci",
- 		.data = &of_rsci_rzg3l_data,
-
--- 
-2.43.0
-
+Makes sense, thanks for the explanation. I'll drop this patch and look
+into fixing the hexagonrpcd service scripts in Alpine instead.
