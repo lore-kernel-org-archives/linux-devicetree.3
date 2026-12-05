@@ -1,69 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483726;
-	b=PBOQ8pQh1awrU7NSC7Nsj+YsCybhjfyN+wWCNrVXwYHWUHBOD//Jy9CuTT6AZLS16RNo
-	 LvVErdSyq5XXL7R0ZNsrUyKEWCS3gkETPTGtbojQ7B7ohUuTOnpzS3DdYWxwqzKGxCwtc
-	 WRJLbe+qeXazbdDdaTt1I1hrSLGah4VZYWzarTY/YjQRv9HNW/fIaqp28z56aJcrtPqIK
-	 VGUk/oWQMqExdPvl8vIv9FO/qh4ATX0RAXoyT12PXr4/9NC1JZKUKUragzdmGJXDN2Vsi
-	 F87d+coasRMSBZe56zOhceAoLjfrsvKfPjz6s5CdUWFLnlkuBGGnY2XvMjNfA1o/IJQ==
+	t=1796483827;
+	b=cxPbsTpWZp5fISSFTHA1j4e0CkdwTCbtzfh0xsljDywnQEPTPVt+u/FC/aIUDAFQrp1p
+	 BXVaPGxE1U0BNssethMWvsi/5QTrqnw51csyWJLyt2mXBFiPZR4yXfk2eFCbTjYWfekgS
+	 P9novGh6HdHsT8Sms+++P0aiwkDlGLQDJKluaL6cTEkXlO56iXH0F7OysXCaSXavf21bA
+	 nXCvENVGgkgUZzLSbRqtP49S4a0NJDzOBEJyvAgFE15qcaSurohkneWuaR+ORSLwrpoae
+	 hzzIodkhEO9icKWwqLouf/Fv3wJxQUKlW0vwpGdU2QWRJjRAN2T6wdwv7SbYLXYxbOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483726;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
-	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:
-	 References:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=pSThMsBNnN3wOY95twUODF/TB7mAAOSSyBD4wlNbv4A=;
-	b=TQS9PlC/RtCQLgmsi+OipsKvGl8XJEgZY5dpDymAgRkGZm6/3+8qHczokGxnhX6Vj7Be
-	 SxPZ50qIkvY41K7hYvXJAEhyLQ6feCPqKLckQqTOUrSyqVGLwE5sTjaLZz+bdC9iGxMqL
-	 k2wtqyzk4T+dR2fAUhD9GH4YQtlTh7r0wnieu41lo6FKBjOBAbfjaF+gWkWLvW6qDMFOB
-	 b8bBVk+sFA5UHxyWQzvAXP/nvI1fYtEo0UsNq8JgqtpMZPl8MmS+xaERFgdfVukXC69Ck
-	 9Y4A/IbNQILDWXK3XfwifGWijPKFxYWrcvQXqz3rnuxDF+3JI9a9RT2i2MgE7OI9lfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483827;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=04f7jHhGFAPBw5ZO59NvYPlMVl2hucZ/x6UEvnbyY/s=;
+	b=FDqlHDzqLoEKDw6xgSNqrr7fZ7ZvfMb68er3ay5hkteu26qpHNQlOqDh8d+0QMzN8A9O
+	 EHAh3e5dmDUcu2FejYFyHUQiFy3UgRwqAq/Z8TnCeF0vPw+o5Qd24Ht1ASuIqEqq6YOnW
+	 36RcBQXQTO/XmjhkMl2r5JDFGTi/0uPdnjA+eYWBIpBBNGN1T0m9LFkJCJjStdL8gHpDa
+	 hqUYw6nDu6dw9oe4m3V8DEcp1KZVHV7djZ17DsVLDkO1OTDbhN0KsVWz67fSM6XTGGi4l
+	 bsvKZPxegESasiFclDhyaC6qvfgMjk+c5/bfm35rlgClY+nTt+KAvL5KzLWiJw+ZWjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=fail reason="signature verification failed" header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WQ6T4qVM;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DEF61606A322;
-	Sat,  5 Dec 2026 15:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEF61606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2f0Cnv3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B7B606A32F;
+	Sat,  5 Dec 2026 15:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WQ6T4qVM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
-	In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Message-ID; bh=8zVfKN3U1RrPw1ODFQbF/LH8Tq7shPqC0hSm
-	6hSAkjQ=; b=WQ6T4qVMWIMiTkMapyZ2hMSpI7+7rwGWNGYgUSdp16e2Nb91KgXD
-	u4MenVeTUBi63s2IljaiCGc1s/Gc+tnpYefSTMQ68jywrCahnYbxdkpWrUDGdxUf
-	q0G1LXwy8QqVw2nwYm0J9hYdgIKjMTOZHdNBL7vcm6o1Q1PPejDdr98=
-Received: from xiaqinghuan$mail.ustc.edu.cn ( [114.214.178.189] ) by
- ajax-webmail-mailweb2024 (Coremail) ; Sat, 5 Dec 2026 23:15:21 +0800
- (GMT+08:00)
-Date: Sat, 5 Dec 2026 23:15:21 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: xiaqinghuan@mail.ustc.edu.cn
-To: "Krzysztof Kozlowski" <krzk@kernel.org>
-Cc: "Marcel Holtmann" <marcel@holtmann.org>,
-	"Luiz Augusto von Dentz" <luiz.dentz@gmail.com>,
-	linux-bluetooth@vger.kernel.org,
-	"Bartosz Golaszewski" <brgl@kernel.org>,
-	"Rob Herring" <robh@kernel.org>,
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
-	"Conor Dooley" <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: Re: [PATCH v2 2/2] Bluetooth: hci_qca: add WCN7861
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2024.3-cmXT6 build
- 20250609(354f7833) Copyright (c) 2002-2026 www.mailtech.cn ustccn
-In-Reply-To: <aaf06f08-845e-4db1-b73d-cfa853d456c8@kernel.org>
-References: <20261205050048.2994538-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261205050048.2994538-3-xiaqinghuan@mail.ustc.edu.cn>
- <aaf06f08-845e-4db1-b73d-cfa853d456c8@kernel.org>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2f0Cnv3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C03081F00A10;
+	Sat,  5 Dec 2026 15:17:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796483827;
+	bh=04f7jHhGFAPBw5ZO59NvYPlMVl2hucZ/x6UEvnbyY/s=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=J2f0Cnv34FavDLTH7T6aa38EN6UnB7Arf3EmN4YO6MZfdGGkofwK7pV6Zw7JEUCbm
+	 p+yod8DFBoqhPPiBP/V0v/KVZk3CHddJoScvnCqQVpaPuwqT7zcnNBRXAJTdKxCkjM
+	 dXcp6vPs+CGKR8GVAvIf07IOtgjNOooyLtmiK+4wWzYsbrULoazDh3voFdDIvf9WYA
+	 qsH/zqnugHtQQCnpmscyRUt66XJ5X6WdbbADVev2hvRZJ2jZIxgJqUC+D1CF7fL7cc
+	 +iN/j9WiqZH/QE2MijhnZ2L9nUlEFFjv6cWYrjkRbs5oN4WyFb0XTsaEAEFg7/on4y
+	 pjtC0QEhRZaOw==
+Message-ID: <aa5d1ce8-9078-4a71-9cc5-e73a2d81d15b@kernel.org>
+Date: Sat, 5 Dec 2026 16:16:56 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,32 +51,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <678ca3bd.84fb7.1a246c62a6e.Coremail.xiaqinghuan@mail.ustc.edu.cn>
-X-Coremail-Locale: zh_TW
-X-CM-TRANSID:3ZYKCgD3tJmJKhRrDtAUAA--.33381W
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREMB2sTTSIzpQ
-	ABsb
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/7] arm64: dts: qcom: eliza-evk: Add display support
+To: Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org,
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ venkata.valluru@oss.qualcomm.com, Jessica Zhang <jesszhan0024@gmail.com>
+References: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-YXBvbG9neSBhZ2FpbiBmb3IgdGhlIHRyb3VibGUuSSd2ZSBwdXQgYSBoYXJkIGdhdGUgb24gb3Vy
-IHNlbmQgcGF0aDogb25lIHNlbmQgcGVyIGxpc3QgYW5kIHBlciBzZXJpZXMKcGVyIFVUQyBkYXks
-IGFuZCBhIHNhbWUtZGF5IHJlc3BpbiBvZiBhbiBhbHJlYWR5LXNlbnQgc2VyaWVzIGlzIGJsb2Nr
-ZWQKYmVmb3JlIGl0IGxlYXZlcy5JJ2xsIG9ubHkgcmVzZW5kIHdoZW4gdGhlcmUncyBzb21ldGhp
-bmcgc3Vic3RhbnRpdmUsCmFuZCBhZnRlciBhIHByb3BlciBpbnRlcnZhbC4KCjIwMjYtMTItMDUg
-MjI6NTA6NTggIktyenlzenRvZiBLb3psb3dza2kiIDxrcnprQGtlcm5lbC5vcmc+IOWvq+mBk++8
-mgo+IE9uIDA1LzEyLzIwMjYgMDY6MDAsIFFpYW5odWkgWHUgd3JvdGU6DQo+ID4gV0NONzg2MSBp
-cyBhIFVBUlQtYXR0YWNoZWQgY29udHJvbGxlciB0aGF0IHVzZXMgdGhlIHNhbWUgc2V0dXAgYW5k
-DQo+ID4gZmlybXdhcmUgZG93bmxvYWQgc2VxdWVuY2UgYXMgdGhlIFdDTjc4NTAuICBJdCBzaGlw
-cyBpdHMgb3duIGZpcm13YXJlDQo+ID4gaW1hZ2VzIGFuZCBQTVUgcmFpbHMsIHNvIGJvYXJkcyBk
-ZXNjcmliZSBpdCB3aXRoIGEgZGVkaWNhdGVkIGNvbXBhdGlibGU7DQo+ID4gd2l0aG91dCBhIG1h
-dGNoIGVudHJ5IHRoZSBzZXJkZXYgZHJpdmVyIG5ldmVyIHByb2JlcyBhbmQgdGhlIGNvbnRyb2xs
-ZXINCj4gPiBzdGF5cyB1bmNvbmZpZ3VyZWQuDQo+ID4gDQo+ID4gUmV1c2UgcWNhX3NvY19kYXRh
-X3djbjc4NTAgZm9yIGl0LiAgVGhlIGZpcm13YXJlIGZpbGVzIGFyZSB0YWtlbiBmcm9tIHRoZQ0K
-PiA+IGZpcm13YXJlLW5hbWUgcHJvcGVydHkgaW4gdGhlIGRldmljZSB0cmVlLCB3aGljaCBib2Fy
-ZHMgYWxyZWFkeSBwcm92aWRlLA0KPiA+IHNvIG5vIG5ldyBzb2NfdHlwZSBpcyByZXF1aXJlZCBo
-ZXJlLg0KPiANCj4gdjEgd2FzIHNlbnQgdGhyZWUgaG91cnMgYmVmb3JlLiBJIHRoaW5rIHlvdSBq
-dXN0IGtlZXAgaWdub3Jpbmcgb3VyDQo+IGZlZWRiYWNrIC0geW91IHdlcmUgdG9sZCBtdWx0aXBs
-ZSB0aW1lcyB5b3Ugc2VuZCB0b28gbWFueSB2ZXJzaW9ucyB0aGUNCj4gc2FtZSBkYXkuDQo+IA0K
-PiBCZXN0IHJlZ2FyZHMsDQo+IEtyenlzenRvZg0K
+On 27/11/2026 09:49, Vishnu Saini wrote:
+> Qualcomm Eliza EVK is using Lyra carrier card which supports multiple
+> display configurations through the DSI0 interface. The DSI0 signals can
+> be routed either to the DSI0 B2B connector or to the DSI0 22-pin
+> connector, selected by the SW3.5 hardware switch.
+> 
+> This series enables HDMI output on the base Eliza EVK DT using the
+> LT9611UXD DSI-to-HDMI bridge on the DSI0 B2B connector. It also adds
+> overlays for the DLC0697 DSI panel and AUO G133HAN01 LVDS daughter cards
+> on the DSI0 B2B connector, and for Raspberry Pi 7-inch and Waveshare
+> 8-inch DSI touch panels on the DSI0 22-pin connector.
+> 
+> The HDMI, DLC0697 and LVDS DSI0 B2B connector paths expect SW3.5 to be
+> off. The Raspberry Pi and Waveshare DSI0 22-pin connector paths expect
+> SW3.5 to be on.
+
+For more ~three  months this is in HWE branch, yet you just took pieces
+of it without any coordination.
+
+https://github.com/qualcomm-linux/kernel-topics/tree/early/hwe/eliza
+
+Best regards,
+Krzysztof
