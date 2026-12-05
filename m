@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491349;
-	b=Z7Wk3uyDXZKuQcRt7XeQYy4lmHdnZ2ZQZdYDYGsS2ukvwS5+vC6L4adp0HYqRI2FxRrc
-	 IwaC3KTr8604Ohliq7GjhSv1Z4C7y34QJIfEZ6VlA4dv8W9FAD2ZWhyxdOf3Z83ObvNlz
-	 EDM0apex5sYQhN6fYJJBpMHpY6wTqyrdkHJ6YJ4jGTcmtrkeCMZhR2u1dqaDreZjIe2wa
-	 AnRFW+m0PjirTzzs50Ry6a69PgBFO5s8a2xrGsPbavbVxsGUdvfuap4l4V9SBWNDxg3qD
-	 +bB/sLWdbIi3w9u6SzvDV9Nl0l+WWDE7huQ6jZtkBDTZ57A/nZ6xnDYsOx99sKK4W5A==
+	t=1796491354;
+	b=1bwz4sKuatb3QlI6oqvzjrO3ZjxDyKMRZhq3P2NMWYmPAhxJfn0pGOtU9+RG5SkqCH1N
+	 jyXh6efZ597GE8YFYk7j0KFC5MYmOQQffKzU4WgkJMq8LcMKMCy6u9EypFXpToppg3s/O
+	 rVDeLDbCYyLbuQdE6ajGgj//IKk1OoFw8a78KpYLuf+P9yD6V0ro3S8k3QJKCzjl6oZd+
+	 twelfOgCkuzu20Am2kZOi5B1yEvR0rC8DZPYqY5HUpwPGumd8RDGP0IwUVFHIoV2xszox
+	 fWhrelK6YkHd5JFvkj4TVigghFsY+XGA4tPWLzqf00AhVzEAkjOovoSvzrG8993Dfxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491354;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tFIRuF+JkTiaKJcYHG6Xbp4EAFmuKBv3e0D6icsjXpU=;
-	b=wwiATU64OPkDV9FYkt9UK9c+yK53TWKjgLfVu1Luc8c/WfKKgy2OP7NK1Ydx/f1CWWWv
-	 DpPUDTTD6wWdfvfeW0Ju2JrNCxyDVYQ/JqZO/0b9/TpkS3Jq4oi0Tmx3uXREx0rj6GN8B
-	 kErtV5G6fM5mKQo9Z1ezt0rztpd4lWze6T7btNfNiq3sLzwiyE1k/EaDLmmGYIbhsgFoT
-	 bfPUEJj7oBFhHFNhZdtvMi6dkzyte4S288HezPF3T8seApjec00uSTE9QT+NqD9SR/YRN
-	 j9vES6vPbhNYPltoaWC4mcUUxP8kTTXwQzXdYymQpF1MpyHGX7jCTaRp81ue0fsN41A==
+	bh=snq0kWf5ms61tfTxNScy8+WfqdVNsX8cagFzzwWGkpQ=;
+	b=UpmSD8uhd5wRNRtkrUrDor4/ovMXmwlPCZeQvd8bTdFKGxd55yafWioMEeGerJrQxOav
+	 4l2ruFvgckGF11q7uB8CcUpVPM2l5usaoQZedulEd+ZEJ8uqOmhJwzUsCZBifVelWOYl2
+	 5cdPM9lTEQyjA9GEAOFMz1yMK6EkeY8No+Uzo2bXeLq14cRdPqvPmi5Eg/BvB0IpyZcbo
+	 5QSzvMrIlnIkM4mDJrDbXZOPNX5lSrgPz5BNFo/qYkcDvqApFDx1+Bm1E/+2QN8qWN3dE
+	 njzIheHMnqUrcGeC+k1kRAL0gRIgWYoSgPg6+xss166wo0b1LW8P4eg0Qw5u7gjNZlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XRBSRRze;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SAba6r7H;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E9F6606A332
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 17:22:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E9F6606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D7B5606A337
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 17:22:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D7B5606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XRBSRRze
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8dfbecb6b2eso203394b3a.3
-        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 09:22:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SAba6r7H
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso1784910b3a.0
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 09:22:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796491347; x=1797096147; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796491353; x=1797096153; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tFIRuF+JkTiaKJcYHG6Xbp4EAFmuKBv3e0D6icsjXpU=;
-        b=XRBSRRzeXRbk/BXPzCeemKo+7SidE2MJnM/ofoy5XQs4HgyFCNEZxix5oAEEwBB1b5
-         oSNv5yNQ6M5uqEtvJ3cjsCnxMmRGZBP5p5wJzmwh8nyzEBnjhRdCht6Wr8RPqDno3kc1
-         taGmisoNmE45r2AgU3HIajbvWkdXzDEKQvWn8rX+C/3+DrNHax1dh+tLyjqGNWDcxvv/
-         nXSyvKSe6H87nCjfn/1yoW1JEUmU6LegLSeB9FmCSQb4WM+ELKDe9jmIDgyWSMa+dsfO
-         FV4xt1fBvzSclLVdFAprpg0L68fOEMSL3tHiNh9YFfyNfOTou+HniWMeOuSQPIVMFzym
-         VOVA==
+        bh=snq0kWf5ms61tfTxNScy8+WfqdVNsX8cagFzzwWGkpQ=;
+        b=SAba6r7HansUrZSSLfgBoCW9x3n8oyzkc4ipLS30UG/QOYYmVL0A3KeuhXQlSq46Jc
+         MgJdcpoTnAqHBs+gouZYsJjzNhDTIzqo5Bx+QYSAfErZAp8y4SxRJxaOlc6OhkTPtzw5
+         lyPFY35kuwT9Rlv9LaT+KfeDLu02HO07mpPiB9ZVU7ChkBqIoAcmoMaJ3Dq9RvoCLLAa
+         v1dWu2cyZE2E7gg9hCebHon3quj5/sjgZ2mIWcizRxeJIQs2pl1j3IZfQOTRWYir4yuQ
+         RNZPxmAazsjlIoaplTaB8EEhsO7hjQdjB28uZ/Sg2ufby2C2tC6S2tEtD5OexZjEXN8l
+         UV9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796491347; x=1797096147;
+        d=1e100.net; s=20260707; t=1796491353; x=1797096153;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tFIRuF+JkTiaKJcYHG6Xbp4EAFmuKBv3e0D6icsjXpU=;
-        b=0GerQFxMdsb+1v3EF7iAIPgkXARO2uCMMH6LA4DFz0viPb/bzq7ZgFWNkPiEvvcgZY
-         dhL/gf9bt9M7Ml7yumUm3A5+AJxwNkqioJL9ka2FqqGHQgONBS/pDbCmGmE5fGl2vJg3
-         L2PnoEqsQyNFZoq7lBuykYdoTvZhXRttLyBVrYWmnyjIhejAoqMZO0niLhPOywcMW4wG
-         F6ZbFxeZwlse25YTXbTQni2p0bruL98dGz84ZTYP7gsboqbCSytY5M2OLi6B6LYaUD0s
-         YQoKDjpFnrsin5yZt0NVkpVcvOKTuYz8tNrtVsOIWfygIutL/16T+N1GvHdpHVavoQCj
-         o2oQ==
-X-Forwarded-Encrypted: i=1; AL+hErE5FeMUM+jsOBrFMRRFHdHiwddacSYvqsFffMcLRbsjz1BIg+AGQPtsUmSY2MIgMOMMFNVJ1oaEQJyP@vger.kernel.org
-X-Gm-Message-State: AB4q+uHe+MgPf9GK8/r3UCWCZBs5sJGtPPI2w3WInrQnLHMTK58YykEm
-	6riunGBXt73jOWyE3/uMO8pXhTLQ4HdupkWWn8BUXv90BBcb//8rb2Bn
-X-Gm-Gg: AZFdTZdNFUimHYmy8RxOt9DOldi36livZ419CW4YWHc4ywpumyY50LJq+I+L3df/YUP
-	JN2An0dVkmXQlAxpZgvkfFan0JpC3EilNQW76/ToRvHIgl1ISZgKypiXz8/huXniEVv/Y3R4A/O
-	2PjOx0MQyBvFbdYBUfcdauxrB+PFikou7MI8hi9gMcSdURctEj9wLeJ8V90h00Pts1BVh6iLQfm
-	Su+iBDf81XnkPHY4fyCFc/k6ugVplL7A1FTEwhqBD1y4ssyoqA7i2+eLqONDwFbFcQldSLRDANm
-	umRo7tJpsQHqhknab4JMQkkoHjfWNq6RpCV+7C1Z9r4HIBDlq0OMbVyYiqkzWLWQI9Ya/gJMu3L
-	A/QAEHoc40JajXSiY6sK8TkBDW7Q8D/g0FweT6yMl5DqBHnqwwpVZDSr0QA8ldd23lGxVcWXcHL
-	BdLj/p7SGDqRfEtsLcusNvmkDzcwjyIOnxlnbVoCmyxK4BxkTkT2fYhk6jQsqyDdZ9cSotnID7o
-	whH4Gm4V2W1a9lcEryVRQyTsHsAMtKLSb9JxQ46kl+WXnEr8dsdvOjA50oY+pZx/gIhXl0Wpfpc
-	P5HXpjwuqzliFNNA3lmuzVEUmmHcszGMR7vFhzksUY1Uidv/7d1/dJXR9BlP6yyNGN7i4ZIrmxx
-	+GXbgWIXWlZDcq/MV+OW/CssTdKr7GEJWd1Ll0FwBuCq6
-X-Received: by 2002:a17:90b:3a4d:b0:3b4:1bf1:9873 with SMTP id 98e67ed59e1d1-3b5e0693f13mr5037573a91.19.1796491347392;
-        Sat, 05 Dec 2026 09:22:27 -0800 (PST)
+        bh=snq0kWf5ms61tfTxNScy8+WfqdVNsX8cagFzzwWGkpQ=;
+        b=yF5Q0VWmsP2Z0zjzB6wFzXqkFaIOcaoESRJDrnAmVqfwuL6S0rvveuFtSbcblVHzkP
+         R7DRfelWodgMNWMHkCsn71FhgTHJbrp6rMYIt02vreF2excREqlIHRF1Fbg6z0/PahDk
+         tIprdd1Krv0mKB5Nwy+xJpiYXGHGG/r/11hgZ4Ft42Iu4lDA4049Grtqub3VNcGj7cno
+         3UQU8jsScC+Q+k2YUgqOUVaH9pVnmUv6ECp5D0bMwZH8lsTO3JMO3WPVPRImsodZltED
+         6qZHz4Q2S7Ma/w9uacti3RdLy8cO2rua1dybFIDpu3u6cMrFc+ydBamAVtHEZKsZwo0e
+         QsKg==
+X-Forwarded-Encrypted: i=1; AL+hErHhBjTAcXSXuCRO/y4zIf4N/FuBgALA57b4X37+4xmld7eUwumpjUkbhEpHy5c7OrtdHQa5WLyNH8zm@vger.kernel.org
+X-Gm-Message-State: AB4q+uEIeItTFK/q6Jx9PudFWNn4hGxK+qseKaX5pXs8L+AJNnMOz+G8
+	WRlt0oJpmZ8ScLpjvLebCrOBi4wuDivt4fbqJbzqo0xYJfESrgjdChE/
+X-Gm-Gg: AZFdTZewAxpSaXZ8U5yIpxk5wt7rMg8QckKXrQMsmVuujed5ZxKxSUucdAN35xfDHpx
+	60KDKL4TAFbDTul5GcLtyXIi0W2UyG8GI9qdoc+RIdxd7mUflMC0Oq+Hp2s7tWFlR5t4aSIKtxi
+	JFIAe13PGogTFc65Cx+61hyjDB1zo3YizWRYVc4FRi573FPXuAe270iJxREYhpDLAAx7J7QE3yJ
+	RMyTQRjYn/YwKW7yMQ3Z6UnDfv+fx7rcMUch2U1cOCldVz3p5uFmnL6MOn77oipM/9sIn/IWo/h
+	A4/nkJ5jIqYMfjjQexuKW/EDPEQEQmLgwZMwuAULmEHteqcrm7riBrfhhTZCZtnz7E41n03FtHR
+	OX8Eh++O4Qz73T6GGtGc3J2oFSOIITvxXhJ6Ymqf3E4hYdWbv/uhepGFE2n5v8HQjIhTOi23iu4
+	L36ZyGqUMtYmw5YSe+GOTDzURq5ePhKFcvtuHiFSTnyHogF+iGwx0ScyutK28ixllxJwaxfVPl7
+	jpSAkc5leRxNqZVdD29EjWUfkAH/+Lq5DkhhG4wJnvKkaSGglp/QcPk55iZzEYknJfWFsIk5XNM
+	43UVdAsGa4t8lbRhWYdqziChuYTRN6c2vgCTLElWrvH8qJUHW5L1vbdzZ5DeGNrLNGpY2NU4bVm
+	q+Cqkfl+lmC4Z9jH5mbbQtsqzvu1zxJX1KRi7dlEj+Koc
+X-Received: by 2002:a17:90b:3806:b0:3b5:32db:11f with SMTP id 98e67ed59e1d1-3b5e0630aa1mr3630478a91.18.1796491352622;
+        Sat, 05 Dec 2026 09:22:32 -0800 (PST)
 Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:f48e:f199:3436:a1e6])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm14863602a91.0.2026.12.05.09.22.22
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm14863602a91.0.2026.12.05.09.22.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:22:26 -0800 (PST)
+        Sat, 05 Dec 2026 09:22:32 -0800 (PST)
 From: Ho Jie Feng <hjf3108@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -100,9 +100,9 @@ Cc: netdev@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
 	Gleb Pesin <dormancygrace@gmail.com>,
 	Ho Jie Feng <hjf3108@gmail.com>
-Subject: [PATCH net-next 02/13] net: ethernet: mtk_eth_soc: move PDMA TX ring registers to the register map
-Date: Sun,  6 Dec 2026 01:21:41 +0800
-Message-ID: <20261205172152.3142989-3-hjf3108@gmail.com>
+Subject: [PATCH net-next 03/13] net: ethernet: mtk_eth_soc: add a per-SoC TX done interrupt mask
+Date: Sun,  6 Dec 2026 01:21:42 +0800
+Message-ID: <20261205172152.3142989-4-hjf3108@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205172152.3142989-1-hjf3108@gmail.com>
 References: <20261205172152.3142989-1-hjf3108@gmail.com>
@@ -117,105 +117,202 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Prepare for RT3883, where the PDMA registers are at other offsets.
+Prepare for RT3883, where the TX done interrupt is on another bit.
 
-Add the TX ring registers to the pdma part of struct mtk_reg_map, next
-to the RX ones, and use them instead. No functional change.
+Add tx.irq_done_mask to struct mtk_soc_data, set it to MTK_TX_DONE_INT
+for all SoCs and use it instead. No functional change.
 
 Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 ---
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 18 +++++++++++-------
- drivers/net/ethernet/mediatek/mtk_eth_soc.h |  6 +++++-
- 2 files changed, 16 insertions(+), 8 deletions(-)
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 35 ++++++++++++++-------
+ drivers/net/ethernet/mediatek/mtk_eth_soc.h |  3 +-
+ 2 files changed, 25 insertions(+), 13 deletions(-)
 
 diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index e4b703a79d..20f6566a84 100644
+index 20f6566a84..a52f6a57ee 100644
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -98,6 +98,10 @@ static const struct mtk_reg_map mt7628_reg_map = {
- 	.tx_irq_mask		= 0x0a28,
- 	.tx_irq_status		= 0x0a20,
- 	.pdma = {
-+		.tx_ptr		= MT7628_TX_BASE_PTR0,
-+		.tx_cnt_cfg	= MT7628_TX_MAX_CNT0,
-+		.pctx_ptr	= MT7628_TX_CTX_IDX0,
-+		.pdtx_ptr	= MT7628_TX_DTX_IDX0,
- 		.rx_ptr		= 0x0900,
- 		.rx_cnt_cfg	= 0x0904,
- 		.pcrx_ptr	= 0x0908,
-@@ -1709,7 +1713,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
+@@ -2603,7 +2603,7 @@ static int mtk_napi_tx(struct napi_struct *napi, int budget)
  
- 		next_idx = NEXT_DESP_IDX(txd_to_idx(ring, txd, soc->tx.desc_size),
- 					 ring->dma_size);
--		mtk_w32(eth, next_idx, MT7628_TX_CTX_IDX0);
-+		mtk_w32(eth, next_idx, soc->reg_map->pdma.pctx_ptr);
+ 	if (MTK_HAS_CAPS(eth->soc->caps, MTK_QDMA))
+ 		mtk_handle_status_irq(eth);
+-	mtk_w32(eth, MTK_TX_DONE_INT, reg_map->tx_irq_status);
++	mtk_w32(eth, eth->soc->tx.irq_done_mask, reg_map->tx_irq_status);
+ 	tx_done = mtk_poll_tx(eth, budget);
+ 
+ 	if (unlikely(netif_msg_intr(eth))) {
+@@ -2616,11 +2616,11 @@ static int mtk_napi_tx(struct napi_struct *napi, int budget)
+ 	if (tx_done == budget)
+ 		return budget;
+ 
+-	if (mtk_r32(eth, reg_map->tx_irq_status) & MTK_TX_DONE_INT)
++	if (mtk_r32(eth, reg_map->tx_irq_status) & eth->soc->tx.irq_done_mask)
+ 		return budget;
+ 
+ 	if (napi_complete_done(napi, tx_done))
+-		mtk_tx_irq_enable(eth, MTK_TX_DONE_INT);
++		mtk_tx_irq_enable(eth, eth->soc->tx.irq_done_mask);
+ 
+ 	return tx_done;
+ }
+@@ -3438,7 +3438,7 @@ static irqreturn_t mtk_handle_irq_tx(int irq, void *_eth)
+ 
+ 	eth->tx_events++;
+ 	if (likely(napi_schedule_prep(&eth->tx_napi))) {
+-		mtk_tx_irq_disable(eth, MTK_TX_DONE_INT);
++		mtk_tx_irq_disable(eth, eth->soc->tx.irq_done_mask);
+ 		__napi_schedule(&eth->tx_napi);
  	}
  
- 	return 0;
-@@ -2083,7 +2087,7 @@ static int mtk_xdp_submit_frame(struct mtk_eth *eth, struct xdp_frame *xdpf,
- 
- 		idx = txd_to_idx(ring, txd, soc->tx.desc_size);
- 		mtk_w32(eth, NEXT_DESP_IDX(idx, ring->dma_size),
--			MT7628_TX_CTX_IDX0);
-+			soc->reg_map->pdma.pctx_ptr);
+@@ -3456,8 +3456,10 @@ static irqreturn_t mtk_handle_irq(int irq, void *_eth)
+ 		    eth->soc->rx.irq_done_mask)
+ 			mtk_handle_irq_rx(irq, _eth);
+ 	}
+-	if (mtk_r32(eth, reg_map->tx_irq_mask) & MTK_TX_DONE_INT) {
+-		if (mtk_r32(eth, reg_map->tx_irq_status) & MTK_TX_DONE_INT)
++	if (mtk_r32(eth, reg_map->tx_irq_mask) &
++	    eth->soc->tx.irq_done_mask) {
++		if (mtk_r32(eth, reg_map->tx_irq_status) &
++		    eth->soc->tx.irq_done_mask)
+ 			mtk_handle_irq_tx(irq, _eth);
  	}
  
- 	spin_unlock(&eth->page_lock);
-@@ -2527,7 +2531,7 @@ static int mtk_poll_tx_pdma(struct mtk_eth *eth, int budget,
- 	u32 cpu, dma;
+@@ -3470,10 +3472,10 @@ static void mtk_poll_controller(struct net_device *dev)
+ 	struct mtk_mac *mac = netdev_priv(dev);
+ 	struct mtk_eth *eth = mac->hw;
  
- 	cpu = ring->cpu_idx;
--	dma = mtk_r32(eth, MT7628_TX_DTX_IDX0);
-+	dma = mtk_r32(eth, eth->soc->reg_map->pdma.pdtx_ptr);
- 	xdp_frame_bulk_init(&bq);
+-	mtk_tx_irq_disable(eth, MTK_TX_DONE_INT);
++	mtk_tx_irq_disable(eth, eth->soc->tx.irq_done_mask);
+ 	mtk_rx_irq_disable(eth, eth->soc->rx.irq_done_mask);
+ 	mtk_handle_irq_rx(eth->irq[MTK_FE_IRQ_RX], eth);
+-	mtk_tx_irq_enable(eth, MTK_TX_DONE_INT);
++	mtk_tx_irq_enable(eth, eth->soc->tx.irq_done_mask);
+ 	mtk_rx_irq_enable(eth, eth->soc->rx.irq_done_mask);
+ }
+ #endif
+@@ -3662,7 +3664,7 @@ static int mtk_open(struct net_device *dev)
  
- 	while ((cpu != dma) && budget) {
-@@ -2750,10 +2754,10 @@ static int mtk_tx_alloc(struct mtk_eth *eth)
- 			mtk_w32(eth, val, soc->reg_map->qdma.tx_sch_rate + 4);
+ 		napi_enable(&eth->tx_napi);
+ 		napi_enable(&eth->rx_napi);
+-		mtk_tx_irq_enable(eth, MTK_TX_DONE_INT);
++		mtk_tx_irq_enable(eth, soc->tx.irq_done_mask);
+ 		mtk_rx_irq_enable(eth, soc->rx.irq_done_mask);
+ 		refcount_set(&eth->dma_refcnt, 1);
  	} else {
- 		ring->cpu_idx = 0;
--		mtk_w32(eth, ring->phys_pdma, MT7628_TX_BASE_PTR0);
--		mtk_w32(eth, ring_size, MT7628_TX_MAX_CNT0);
--		mtk_w32(eth, 0, MT7628_TX_CTX_IDX0);
--		mtk_w32(eth, MT7628_PST_DTX_IDX0, soc->reg_map->pdma.rst_idx);
-+		mtk_w32(eth, ring->phys_pdma, soc->reg_map->pdma.tx_ptr);
-+		mtk_w32(eth, ring_size, soc->reg_map->pdma.tx_cnt_cfg);
-+		mtk_w32(eth, 0, soc->reg_map->pdma.pctx_ptr);
-+		mtk_w32(eth, MTK_PST_DTX_IDX0, soc->reg_map->pdma.rst_idx);
- 	}
+@@ -3747,7 +3749,7 @@ static int mtk_stop(struct net_device *dev)
+ 	for (i = 0; i < MTK_MAX_DEVS; i++)
+ 		mtk_gdm_config(eth, i, MTK_GDMA_DROP_ALL);
  
- 	return 0;
+-	mtk_tx_irq_disable(eth, MTK_TX_DONE_INT);
++	mtk_tx_irq_disable(eth, eth->soc->tx.irq_done_mask);
+ 	mtk_rx_irq_disable(eth, eth->soc->rx.irq_done_mask);
+ 	napi_disable(&eth->tx_napi);
+ 	napi_disable(&eth->rx_napi);
+@@ -4236,9 +4238,9 @@ static int mtk_hw_init(struct mtk_eth *eth, bool reset)
+ 	mtk_rx_irq_disable(eth, ~0);
+ 
+ 	/* FE int grouping */
+-	mtk_w32(eth, MTK_TX_DONE_INT, reg_map->pdma.int_grp);
++	mtk_w32(eth, eth->soc->tx.irq_done_mask, reg_map->pdma.int_grp);
+ 	mtk_w32(eth, eth->soc->rx.irq_done_mask, reg_map->pdma.int_grp + 4);
+-	mtk_w32(eth, MTK_TX_DONE_INT, reg_map->qdma.int_grp);
++	mtk_w32(eth, eth->soc->tx.irq_done_mask, reg_map->qdma.int_grp);
+ 	mtk_w32(eth, eth->soc->rx.irq_done_mask, reg_map->qdma.int_grp + 4);
+ 	mtk_w32(eth, 0x21021000, MTK_FE_INT_GRP);
+ 
+@@ -5440,6 +5442,7 @@ static const struct mtk_soc_data mt2701_data = {
+ 	.version = 1,
+ 	.tx = {
+ 		.desc_size = sizeof(struct mtk_tx_dma),
++		.irq_done_mask = MTK_TX_DONE_INT,
+ 		.dma_max_len = MTK_TX_DMA_BUF_LEN,
+ 		.dma_len_offset = 16,
+ 		.dma_size = MTK_DMA_SIZE(2K),
+@@ -5468,6 +5471,7 @@ static const struct mtk_soc_data mt7621_data = {
+ 	.foe_entry_size = MTK_FOE_ENTRY_V1_SIZE,
+ 	.tx = {
+ 		.desc_size = sizeof(struct mtk_tx_dma),
++		.irq_done_mask = MTK_TX_DONE_INT,
+ 		.dma_max_len = MTK_TX_DMA_BUF_LEN,
+ 		.dma_len_offset = 16,
+ 		.dma_size = MTK_DMA_SIZE(2K),
+@@ -5498,6 +5502,7 @@ static const struct mtk_soc_data mt7622_data = {
+ 	.foe_entry_size = MTK_FOE_ENTRY_V1_SIZE,
+ 	.tx = {
+ 		.desc_size = sizeof(struct mtk_tx_dma),
++		.irq_done_mask = MTK_TX_DONE_INT,
+ 		.dma_max_len = MTK_TX_DMA_BUF_LEN,
+ 		.dma_len_offset = 16,
+ 		.dma_size = MTK_DMA_SIZE(2K),
+@@ -5527,6 +5532,7 @@ static const struct mtk_soc_data mt7623_data = {
+ 	.disable_pll_modes = true,
+ 	.tx = {
+ 		.desc_size = sizeof(struct mtk_tx_dma),
++		.irq_done_mask = MTK_TX_DONE_INT,
+ 		.dma_max_len = MTK_TX_DMA_BUF_LEN,
+ 		.dma_len_offset = 16,
+ 		.dma_size = MTK_DMA_SIZE(2K),
+@@ -5553,6 +5559,7 @@ static const struct mtk_soc_data mt7629_data = {
+ 	.version = 1,
+ 	.tx = {
+ 		.desc_size = sizeof(struct mtk_tx_dma),
++		.irq_done_mask = MTK_TX_DONE_INT,
+ 		.dma_max_len = MTK_TX_DMA_BUF_LEN,
+ 		.dma_len_offset = 16,
+ 		.dma_size = MTK_DMA_SIZE(2K),
+@@ -5583,6 +5590,7 @@ static const struct mtk_soc_data mt7981_data = {
+ 	.foe_entry_size = MTK_FOE_ENTRY_V2_SIZE,
+ 	.tx = {
+ 		.desc_size = sizeof(struct mtk_tx_dma_v2),
++		.irq_done_mask = MTK_TX_DONE_INT,
+ 		.dma_max_len = MTK_TX_DMA_BUF_LEN_V2,
+ 		.dma_len_offset = 8,
+ 		.dma_size = MTK_DMA_SIZE(2K),
+@@ -5613,6 +5621,7 @@ static const struct mtk_soc_data mt7986_data = {
+ 	.foe_entry_size = MTK_FOE_ENTRY_V2_SIZE,
+ 	.tx = {
+ 		.desc_size = sizeof(struct mtk_tx_dma_v2),
++		.irq_done_mask = MTK_TX_DONE_INT,
+ 		.dma_max_len = MTK_TX_DMA_BUF_LEN_V2,
+ 		.dma_len_offset = 8,
+ 		.dma_size = MTK_DMA_SIZE(2K),
+@@ -5643,6 +5652,7 @@ static const struct mtk_soc_data mt7988_data = {
+ 	.foe_entry_size = MTK_FOE_ENTRY_V3_SIZE,
+ 	.tx = {
+ 		.desc_size = sizeof(struct mtk_tx_dma_v2),
++		.irq_done_mask = MTK_TX_DONE_INT,
+ 		.dma_max_len = MTK_TX_DMA_BUF_LEN_V2,
+ 		.dma_len_offset = 8,
+ 		.dma_size = MTK_DMA_SIZE(2K),
+@@ -5667,6 +5677,7 @@ static const struct mtk_soc_data rt5350_data = {
+ 	.version = 1,
+ 	.tx = {
+ 		.desc_size = sizeof(struct mtk_tx_dma),
++		.irq_done_mask = MTK_TX_DONE_INT,
+ 		.dma_max_len = MTK_TX_DMA_BUF_LEN,
+ 		.dma_len_offset = 16,
+ 		.dma_size = MTK_DMA_SIZE(2K),
 diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-index 88a9b3b23b..1291c324a8 100644
+index 1291c324a8..9b20b39eae 100644
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-@@ -203,6 +203,7 @@
- #define MTK_RX_CFG_SDL_OFFSET	16
- 
- /* PDMA Reset Index Register */
-+#define MTK_PST_DTX_IDX0	BIT(0)
- #define MTK_PST_DRX_IDX0	BIT(16)
- #define MTK_PST_DRX_IDX_CFG(x)	(MTK_PST_DRX_IDX0 << (x))
- 
-@@ -621,7 +622,6 @@
- #define MT7628_TX_MAX_CNT0	(MT7628_PDMA_OFFSET + 0x04)
- #define MT7628_TX_CTX_IDX0	(MT7628_PDMA_OFFSET + 0x08)
- #define MT7628_TX_DTX_IDX0	(MT7628_PDMA_OFFSET + 0x0c)
--#define MT7628_PST_DTX_IDX0	BIT(0)
- 
- #define MT7628_SDM_MAC_ADRL	(MT7628_SDM_OFFSET + 0x0c)
- #define MT7628_SDM_MAC_ADRH	(MT7628_SDM_OFFSET + 0x10)
-@@ -1145,6 +1145,10 @@ struct mtk_reg_map {
- 	u32	tx_irq_mask;
- 	u32	tx_irq_status;
+@@ -1207,7 +1207,7 @@ struct mtk_reg_map {
+  * @has_accounting		Bool indicating support for accounting of
+  *				offloaded flows.
+  * @desc_size			Tx/Rx DMA descriptor size.
+- * @irq_done_mask		Rx irq done register mask.
++ * @irq_done_mask		Tx/Rx irq done register mask.
+  * @dma_l4_valid		Rx DMA valid register mask.
+  * @dma_max_len			Max DMA tx/rx buffer length.
+  * @dma_len_offset		Tx/Rx DMA length field offset.
+@@ -1228,6 +1228,7 @@ struct mtk_soc_data {
+ 	bool		disable_pll_modes;
  	struct {
-+		u32	tx_ptr;		/* tx base pointer */
-+		u32	tx_cnt_cfg;	/* tx max count configuration */
-+		u32	pctx_ptr;	/* tx cpu pointer */
-+		u32	pdtx_ptr;	/* tx dma pointer */
- 		u32	rx_ptr;		/* rx base pointer */
- 		u32	rx_cnt_cfg;	/* rx max count configuration */
- 		u32	pcrx_ptr;	/* rx cpu pointer */
+ 		u32	desc_size;
++		u32	irq_done_mask;
+ 		u32	dma_max_len;
+ 		u32	dma_len_offset;
+ 		u32	dma_size;
 -- 
 2.53.0
 
