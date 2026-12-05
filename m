@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796446855;
-	b=Bym17bFwnLm8MwQUjy5jf2uixfzC2vRJm8VvMEtkiFkn6FqF5xKOTXRU3dSTscndUFIy
-	 bZe4766g60INYejJygYww62RQBBOfD8emD+bKaxa3Agps1fCfD7veOsuzRvGlPxclgnDX
-	 IrScMe9+qdqRRELk2hZaN7TUL8Y1M3QqawZlefxm110KI6D+/njeAa27MCzE4jfDGuDVC
-	 7Ldl2W42BlUBuT0/ZvoKnNlJd2WVcdThrMArWGRDQVMUHU4M/gQXk3RY+z73beY1eF+Yi
-	 jfpLWS8fEhNP5YgeSTgVqBsMiurHfJTr5BsAPnw6fO1cWtsQUbvF1yjY+gHYEKqepPg==
+	t=1796447069;
+	b=wmAK/PzJG3ENdtlC4urigTLiwdarm0oQphCgkgNuzH5bi8jGVLuuY/kjA7cvwdkqpAk5
+	 DciuGsIFamVzJ7oeNh/sq05lGIErYfGLjdwMKYkYBmzqT8b6ugjfY/CTeagGjAYwkG9Hb
+	 w68zkKpuP36pa20SzpFN8boCeOly/czLV1PSu1WA0gZjTW/fzU7pyPLfQ9R+efhn8cSir
+	 0e96wZmrhCq+WUQ9SLNQJQHyboDzg9/ePuHTCAe6qHFJngw68YG0pZ0/U9LzxGGdf62F1
+	 gkJxHA2zNnLEgmI4TV3pmshLDgdSPa5pt8DJ9P7I3g509+nIb7jrDVmf9y3N5JA45ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796446855;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/hg3qTk2YGlfLjPhubGyF1uA74jsHrDqoOq251v0na4=;
-	b=I9SIqRPv/f+1ts69d1zdnjo1cPeITpqULuHviICfTjUsTmMw9ZIYCWOo2kjMIPazXxa9
-	 LW2hdHAulXGlgDwg0qKlCsz2AGl6S3AwalrlK1GTOhBMSpmqAldX4eDVsHoyLUtd4T55q
-	 yv48bRH9+CWZdoQZRsIH+4EIu2OzQ6CFzOEVShaWKtqqL7K9JWTfLdXzXpKG2E1f9eboh
-	 lI/q0QZKQABCeQO7JADJzCinU2RDRmhyIhVGnVB1UkffNNLzHF65IbAKZ4QlHAsKBAIjD
-	 8xH44cA1W+JigikulgzY0LteCAN/rLE8rj3/3t+wBQ8Y75VTpoabBgv4zUuZCl3c1tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796447069;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IgDClbaQV20s9P8HFff9bcmx3+xdl9Fjakjg4qvjL7M=;
+	b=eTC/77qT5e2diwyAsKR3+lkHoErXRpNXFJ6Miw81+JNGfLFJyyijrAUwcci4MKJNgBiM
+	 fH+bt/ScmzUT7JZrJIuiYXv73IBlnTZexPQmrnzLptH+1VC7+fVueJJcblNrCT2sovK1a
+	 SobHiymyeKbYFxFtIWfPSpecqSxAbyU2f88crMAlt8kHgMYeY4s8UssafzFu0aT4cvgsN
+	 vHrNMGMexw5HW7/aL1fp6MH2e5NT5hIYkJo/T+ZMTSxitRH0pOJFz13NRo4XcSgGLw+h3
+	 htJ33GgDcdWrGlC48gxPWOvAH/JlKhEFYTEjgob9ucDkAKFAJuDSS/+q3SWiKRB2zsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SuvD0UtI;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C012606A322;
-	Sat,  5 Dec 2026 05:00:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C012606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jt0AfP1B;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A61E606A322
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 05:04:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A61E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SuvD0UtI
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jt0AfP1B
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8dfe501002eso81227b3a.0
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 21:04:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=/hg3qTk2YG
-	lfLjPhubGyF1uA74jsHrDqoOq251v0na4=; b=SuvD0UtINV7m62TMf8v4WHDOOr
-	HUhLEkSxrgmK12YfjOXPdwWotwm9x+QnXe3WJdw+cdKjp1R2URU6VUOWt5YcwVAf
-	5r/BwkV5XJ7MrKZqpyFP9shx3osTk8aGB2n4DW5N+c/8ZNoTt4f/CmigZi0sNpXK
-	M0qH5zxG2DGhBytUI=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.178.189])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgBn8kaAmhNr9G4tAQ--.2324S2;
-	Sat, 05 Dec 2026 13:00:48 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	linux-bluetooth@vger.kernel.org
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
+        d=gmail.com; s=20260707; t=1796447068; x=1797051868; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IgDClbaQV20s9P8HFff9bcmx3+xdl9Fjakjg4qvjL7M=;
+        b=jt0AfP1B1+Iq5fF5ZuMcd+PdV3FWovo4cCEu6WJaYvyXeSH2uJLlbgqnADi4DkProc
+         Ppe3Ay8ohqmNuonGHp++Ll1No/sgM4K1dBKvEqXXnKb+1/Uz1UQsI3l2vwVfn+pcynov
+         NtaGrd8/DB6JfcTrRII20LTKVki+v2Odvh/B78tZ3ZUIfZ/n8c+y5f8hOlJQp+N/Y3Dk
+         gJ1M0niuBpMbTjzheyX/GrKTViV+iX2Nz7p8PX7o97zF6/qgNOGkoq6kaAQGgl4fxPyJ
+         MFNf8FRq+XllSIMnj2mCKQCHkwvJcnOaZa/3ywLhhPzg7bBpHh/wSe0bYZpzZW+Ej1eE
+         7f6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796447068; x=1797051868;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IgDClbaQV20s9P8HFff9bcmx3+xdl9Fjakjg4qvjL7M=;
+        b=FaoA+kzEnKv7S9K4HDl3mysV7aaWKeRvsmxisDRjT3Rk3kOd/Hw0ArxqhMmMxLVZpd
+         nbo032vtUaxedCMILUkgy/IOVaGmld61SdWu4GgBKmTEnzbUIBdcUbwQlrdtJy0jPJfR
+         H1N7ytTvDq6Xu674wkaNghbmkp0imLZguKuDiX14lj36Ji8FU7gXW+xDt3PBWkefBo7O
+         5wakpm5Eye3THMYR6GK1eLVNWl01IRcN3htg5tKYQiBziDk0QPF6CdkHmkMJkxHL+HPb
+         SAGZRiHX5NHuQ26d/nODdfpOcwwiz5zpJh8KlDs4Z++Ec/4dPnS5eX/xpVWvlIDME0SO
+         +UcA==
+X-Forwarded-Encrypted: i=1; AL+hErGsod0aGl/x5sRCs2Hq2yDJIU0cbBBOzKnJ9dWVW2a41uJGEsVe3uypU4uRrQp/GOBkPMtzAr1fGspq@vger.kernel.org
+X-Gm-Message-State: APuU4Z+0K8gJOhLQEsrtxThrCSl3vs9Dtr0rugbSa6f3hAWd49Qx/xe+
+	gXwNH6D8C/rJCVtZafhoGkAf4fJUM0dizQMnTUZDSrtq4n8QYWGl7xyD
+X-Gm-Gg: AZFdTZf/gAJLZGGptspzmBsYT1u8LIBf39WpZJ7qQ5fw74cQE1kQoIhrA8A78CXsmrw
+	kdx5E41jybFreq+U09H348634XKwou6Va3M2/slABDb02kP+aDsGIla3mWqbVNRO3Sw0K+Eeot7
+	53hSQ/JFPiswLjj/7gAlV9jR6gUQBwpGMkmWjDM5l+eTMIEF4yrLB0aYW1+y15sgJj5mnaSuZH6
+	03xTcQ3D0pduItfEs6pRtfrXwW9D/juvrI7jJ855MPbF5NHGyO3nhN0PizuLNui4aL7SHEwZXoe
+	+T2WfcmDAh2yDRHKoRwPVpIf5Dx3OiDs2mhJLdPHRz2erAW+VbP/+w5G/Wwag5XKyrXUE1hd33P
+	7C/B3cqMWxhUy+QZV81GwA+/e0R1guamSSvn/lUqQjt8sCMVAjtjzm4KnJirx9EmbwIRWMMMZMj
+	NDIbKnI2huSvTdhu8MCyHAx6SkMaNMOCkly+WL4SxL4naGd+DXJOuPaAhCcxrbFjIABk6l4pwAF
+	H3XTU7F+6fT0ZSSvyQU9f19tVm4ESqW+HeD3Uz+0NrFbB+56JHDHZW3AKTWFUCbBoAlbWEgjQus
+	cQQ0UKkMhNhkVGen6xaFQDnCROCiGycO9i8vWo1AIRrU9k86fmG6sr3rqTjL7vC7ZyQxRHarHIc
+	jOTm6ChiXEeOoWV96PdmuNbDIDULkIYA2mpbOBdeUhvcnoBq67TJnJa/pVvkUTnD/oFGwsShRq1
+	REjg==
+X-Received: by 2002:a05:6a00:2194:b0:8bf:ef6e:1eb5 with SMTP id d2e1a72fcca58-8de2dd04851mr3848338b3a.43.1796447068440;
+        Fri, 04 Dec 2026 21:04:28 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e35])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0f00f0d3sm2829470b3a.4.2026.12.04.21.04.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 21:04:26 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] Bluetooth: qca: add WCN7861 support
-Date: Sat,  5 Dec 2026 13:00:46 +0800
-Message-ID: <20261205050048.2994538-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH 0/2] ARM: dts: armada-385-linksys: describe switch port 6
+Date: Fri,  4 Dec 2026 21:04:15 -0800
+Message-ID: <20261205050417.61345-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,63 +102,25 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgBn8kaAmhNr9G4tAQ--.2324S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7uw13AF4DWF15CF1rWFy5CFg_yoW8Ww1xpr
-	4qqFnxGr4kJry29wn7Aa1xArWrZFsavFyUCF90qFyrCas5WF9Iqryay3WrXr17CrnYv3WS
-	9F48X343KFn0kaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I
-	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
-	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
-	wI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8fHUDUUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARELB2sR+6J5sgAfsr
 
-WCN7861 is a UART-attached Bluetooth controller that speaks the same
-protocol as the WCN7850 but ships its own firmware and PMU rails.  Boards
-therefore describe it with a dedicated compatible instead of reusing
-qcom,wcn7850-bt.
+On the Armada 385 Linksys boards, eth0 is wired to port 6 of the
+88E6176/88E6352 switch over RGMII, but only port 5 (SGMII to eth2) is
+described. Patch 1 adds port 6 as a second CPU port, as was done for the
+Turris Omnia in f87db2005f73. Patch 2 changes eth0 to plain rgmii, as
+the switch adds the clock delays. This makes no functional difference
+with mvneta.
 
-1/2 adds the binding for that compatible, so board devicetrees validate
-and the regulator requirements are checked instead of being skipped as
-unmatched.  2/2 adds the matching entry to hci_qca and reuses
-qca_soc_data_wcn7850; the firmware file names come from the device tree,
-so no separate soc_type is needed.
+Tested on a WRT3200ACM (Rango).
 
-Changes in v2:
-- 1/2: the example uses max-speed = <3200000>, which hci_qca maps to
-  QCA_BAUDRATE_3200000.  <8000000> has no entry in qca_baudrate and is
-  programmed into the controller as 115200.
-- 1/2: drop the local firmware-name node, already provided by
-  qcom,bluetooth-common.yaml.
-- 1/2: drop the top-level description, which described the schema split
-  rather than the hardware.
-- 1/2: the subject prefix follows the binding directory.
-- 2/2: unchanged.
+Claude Code (Opus) was used to help prepare these patches.
 
-Qianhui Xu (2):
-  dt-bindings: bluetooth: qcom,wcn7861-bt: add binding
-  Bluetooth: hci_qca: add WCN7861
+Rosen Penev (2):
+  ARM: dts: marvell: armada-385-linksys: add switch port 6 node
+  ARM: dts: marvell: armada-385-linksys: use rgmii phy-mode for eth0
 
- .../net/bluetooth/qcom,wcn7861-bt.yaml        | 72 +++++++++++++++++++
- drivers/bluetooth/hci_qca.c                   |  1 +
- 2 files changed, 73 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml
-
----
-*** AI-assistance disclosure ***
-This series was prepared with the help of an LLM coding assistant.  The
-author reviewed every line, checked every quoted claim against the tree,
-and ran the checks quoted in the commit messages; the design decisions
-and any errors are the author's.
+ arch/arm/boot/dts/marvell/armada-385-linksys.dtsi | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
 -- 
-2.53.0
+2.56.1
 
