@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796500782;
-	b=DzTJycIW7c7QJyp27sk6NOnQseemFNRnyxUO/RiPie8Yy02mOI0uPln+eoSVt6m4RaV0
-	 tqFQztMCM8pK7oxH6j6r1i0kDpGqhuer7ZlZje7RSU44pSn5PuUXSKaY5a0yaW1j0XFmg
-	 ZUuSb66T/yO/NYHIYzQLwMNDyDhn9N1hCVQjiQPGHHZtBzezq14V+yuz0vDRKUdeNe/Ax
-	 26kxqQ0iaNsI3GlC9nO+fKsSeslL2bZe+eVQfeyHtBSDdzkcC0U3Zy7bMaYMQPlPiwiJj
-	 zWQgj4c15pK6taGPCH5eyfj/mLM8qTb53ZdGZC58Jz/Xn8uL98oClO9PQHiwHhBFt4Q==
+	b=VBnnod/QhWD3lARFUJvQ/siTwFugYFRvsDGFR/02ej9pVsbNDT9uVasAKn5j1izdOiVS
+	 1+K3pGJAtgCc9V5RBeac4K6ZiAtHUSr7RGaQAiY0ZB5Zyqo7OcTUN8YVsqZGkoUdvYipt
+	 hspdJxnjU2mmoqWpRb9h93o2bnHXXQYL4RVt5N4lIJbF1PC/fM9MpJaFPEoaO16mgRg6n
+	 r1uCzc0YG2u8f1QvOv+7uuV3ySZqpgLKg0U4AWMLpMOULHctTNYPtm14/giB2X2EocF6r
+	 ucd3d8M0xUZRH0ZOSMt9Ukn5XBza275ZZDEVqkLiX20WVzhnGb7ELtqVLUzrBYQ0mUA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796500782;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=a0MVAFHUONNqQFaqjp8ysyouGNm+s+7IiasfEGAyj5s=;
-	b=4MC+iA0GImwQMA3VvTKquA2F9uXUg2FOo2tJ8aki9z3oddD764qRZ1pZ5aJ2hQub5oMj
-	 V/UQZEeDBVR6aUV2WRTJAlgZTanHmNSSHjdIcxXoGRvFSz0fna264qvhOf37iFF0NHKeD
-	 YCpEn5XvGdFZDK5DENaAUkmO4+LMLUHyEA6FHdeNfxa15Ajqwk9GAueaLNiEjD5Y1UjdF
-	 cXd5qqVFnbQ3heiLgYueiGpoTSii0sXaHEaJNRJEjteaC6UpAII1dthtRqjGElpRGrxXY
-	 xEkWqVuRShqUuWn+82lYal12qiOM3VIg4KcPP2VsX16fO8mPYvsGqSCGRMoW3JRWyEQ==
+	bh=lx+ym9U/E5fZ/LBf8QfXAx+PbT58/VohpOIhVt+t6Ic=;
+	b=YE1BEQPEQodSsYe2nSISJEkj/NlPqeyony43re3uvCT+HCe1Tt6OVYIVlFkowEGrmkwO
+	 qEtkEe2wqaQIp4aGexp2raAwDBhLYkFEbk/ZXI19POoGJ38vCVc6LfBlaOIxT39LOYG43
+	 GlvZAgI0/RZ4XO6Jr4iS8buSPPkflbl67hvQPGUrpWTy2oXGotnDqBUDwMB8pHZIN3BgW
+	 /OMdCgCyzZ24ZZAaILYRO2CABcbT9XYDSeGv6r8bxF2nSVqumkAmQbByvVqZ+HBIli1JM
+	 fJ5QSFxfGqaKBNjLCgtLJD0MGM85cZYBKx3z7zj/8RLycvHbQkPNZCKpg58CVLVv8Fw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+XwJ9e8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOZrp9P5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D83606A332;
-	Sat,  5 Dec 2026 19:59:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ADC0606A31F;
+	Sat,  5 Dec 2026 19:59:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+XwJ9e8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOZrp9P5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796500782;
-	b=TpEZ3j1zMBdPrYsFu9d3+nlm5KRhYUSOPaPw0FIhPueyb7FC2B0PTTv/XsTCZzraMfcB
-	 g22t0TlISd/s+I8xXLEDm71XNBvQPDMOtibMqpxKFCBuVceZI8F8e2e+EJNCgTGlB9Sjf
-	 94vW14nbHPuexo4m60yX/hs9YU4VX8/1NIyWwLGpA4DO+ZWtWqdp4bddNUFottIQCitIF
-	 HUSMQrUT8K56Xh1fpOz8+Wd3iU6uWYjK1oHbp3fpQObdRkkncz/NWdaxbxVllCBUudT7M
-	 gJnrmJ8DS9h/t5jl/KmVb6S/Z9PVoCCBakeGXl6MowC9GZN5I9hL6FlahrqFsUKSJlQ==
+	t=1796500781;
+	b=M3rAerBvPMP2rLaOYucBOwzfg0GyH8DbeDdF4hOhTlSLObYmuscXzMLx0cMekbTjwgM8
+	 3iLYdOUh0sunP3pncSPCKfUoBqniudNS1K61YT/Erfs95c/wxeuHfi+IMc/3HpWN3e9hR
+	 fmxbQG+hj7vzVElXZn+9gpeG4jRe4JgXk5sXD9856AVyrUPF1guPYFjp6zDWnCi9Xz3P6
+	 Gzgv0M1Ydl6arlvIGz+UHonWX82gyPbD80SBMfbLGOZ5ua0BlVngfDpUSbqYcCPUaLinM
+	 r6KEIllYQjrclWBIAJCLVtXYR+wu/HHtGU6WfNhv368T0z7fCmE+1lhgPtIlC1wqBMw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796500782;
+	c=relaxed/relaxed; t=1796500781;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=a0MVAFHUONNqQFaqjp8ysyouGNm+s+7IiasfEGAyj5s=;
-	b=TOVNagGVePv7P8maPwJlsw5K28B7QdbmLNI7zCDTWPR9avNRI5byky3rZKzvU7S5szgz
-	 1Iky7Stz/TIyF9qrg9KFlyuIYVFNjO+cXar2jtziSCus7nI4/riekZnt76iwOGUY0yITN
-	 LBl18lpFuERlOKkVYwAFSSaVRmBWoFuDUxdDt+7UJ7Qa6jixTbOnRJxOJZitZZzPoFh4W
-	 ekcDqoS4BeHroyYmZjY/90/FwfV4FIaajz7CWLEHEgTDhrg50AVpmXVrFdzCwMlykQ7Rc
-	 URxhF7VXNFesvLsAbMC8kqjUkKoo95AJMdiqPcqWaJyMohSwQmboVOeOKoOv8WK6qhQ==
+	bh=lx+ym9U/E5fZ/LBf8QfXAx+PbT58/VohpOIhVt+t6Ic=;
+	b=yhKUyOKqmWRT6nJJWokVmwgfzylnIm0XJfLbmoGpndkDy/s68OBULS7DyUk87q6Xo77R
+	 GzsJKF/huPcWL6KcEDZSe9MY+wCpkJZHdrkRVW6BF12BZy0VuPlf6XbdaXnvvvQ80gqdT
+	 5eoEyT8eUBIoiAhwz4CjzXtvvj2maacCIPSNn1ODeeS2NaYP/azWk+B7RHpa6OEffSCi0
+	 QA5eFwoWuie9XRLNOagVm1MeEjU2XPCpcENplPk6b2bkOWrydHBHqUp4RtJR+F5jjGg3h
+	 sRejwUESU3Sw7oXchXGjTESy8++B1vIu39BI1igqXRI62Gft4e0CIAYon5toZdsAfsg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 52CC21F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id 281531F00936;
 	Sat,  5 Dec 2026 19:59:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796500782;
-	bh=a0MVAFHUONNqQFaqjp8ysyouGNm+s+7IiasfEGAyj5s=;
+	s=k20260515; t=1796500781;
+	bh=lx+ym9U/E5fZ/LBf8QfXAx+PbT58/VohpOIhVt+t6Ic=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=l+XwJ9e8iMTBeWcNLXOYqYl71COOQFgveK6r6MvWa1Tpm43x12AqjOLwhnH2qgPY+
-	 0FxmwVk6jeARUMw5o81/I/mLtnbf+vNDpgv9J8BL3z768bT6GT+nk1/RBZ1AOeiPus
-	 6TGlpvqOzMrdf2qly7WbDFiOYO92cCU+e24xbQcnjfKiYoYg32P4LXJvwAn91Q0jvi
-	 6NYxPQ8vGTwwGiLvmrEOwznp0PGow790mplTnA+Bmr6kRxkhYkeh2bpuSvfj1tYttp
-	 D/ogDxz7dFEcti4SDPQ+ZCRWys/71ZksisbnpwopkYK+rwB1KDTwMw8bcFrRfxXGcU
-	 X30dVrTenG4pQ==
+	b=HOZrp9P5xLtFPH2UvO9zqde/trzWdx+67+UgyeCiM/3G2j0xQVb6BoOGWbh9wjjuq
+	 DMzS5PJPJEUPcsdGvyngV6Hxf4WlXVQK4arDBTKZ9U36LmJX1lhnVzlr0AsERJE9Xj
+	 lW5h2h3fNuiECYDIWVjVsPjIaynChBWpuRyTjs38Myb/vO9xae3KELnQrHBAKDy4Tn
+	 rJzstDZnlwi+TZKlD8o/iYVeyhEfor6emD8wVz//vj4CAACJTC/zNMImdHg94gVjng
+	 Nd9QkzX+cnrub7EncMbOUQMFmwHWg5eJ7lt+8XcZ+PL5IQsV219a0JqIkdOKehvnLo
+	 2lAv8DYt0gg3g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D3A1E5047E;
+	by lkml.kernel.org (Postfix) with ESMTP id A8FC55047C;
 	Sat,  5 Dec 2026 19:59:40 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 22:59:41 +0300
-Subject: [PATCH v8 2/3] dt-bindings: interrupt-controller: Add Cortina
- Systems CS7542 peripheral interrupt controller
+Date: Sat, 05 Dec 2026 22:59:40 +0300
+Subject: [PATCH v8 1/3] irqdomain: Pass temporary data to initialization
+ callbacks
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-cs75xx-intc-v8-2-a8159d212d38@gmail.com>
+Message-Id: <20261205-cs75xx-intc-v8-1-a8159d212d38@gmail.com>
 References: <20261205-cs75xx-intc-v8-0-a8159d212d38@gmail.com>
 In-Reply-To: <20261205-cs75xx-intc-v8-0-a8159d212d38@gmail.com>
 To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
@@ -93,11 +93,11 @@ To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
 Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, Fil Dunsky <filipp.dunsky@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796500779; l=2391;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796500779; l=3272;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=jD8hrhg8hRRxc3PKTmHsPeFKxEokD4uGAIkAKwH8FAU=;
- b=3Zm0du/4iXVCg6M9U2z7vD/Rp+Qjx5AGw8GMtSwE8BDrwJ1LlkwB9CrKTWC5KKGPvAQjfIdZO
- GtCQNJTF4bSDU6uTx0DiN+44QtsRzEMUfNI/zleQvH9piQKVAcTaeiG
+ bh=lmP6mNjT5a7f7ChsIyWDWiSxPGiMYH79FT6ViiBi3L8=;
+ b=ZdY1FLEvKBxwCjIUeCOGyhOkKQyQyolzvg1CKXBYT6SsaO0GFepAYvoTrQ67gy5iDv04ojQ/6
+ 6uLMxmnkOdOCEzsKPdQqHVlPb6BA48nBmDA0Y3RvlP1R7hKzHjeqE99
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -108,79 +108,82 @@ Content-Transfer-Encoding: 7bit
 
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-The low speed peripherals of the Cortina Systems CS75xx SoCs share one
-GIC interrupt. A small controller in the peripheral register block
-reports which of its 15 sources are asserted and allows masking them.
+Interrupt controller drivers may need the same temporary setup data in
+both their generic chip and domain initialization callbacks. Passing it
+through host_data requires managing its lifetime outside the core and
+risks exposing the transient pointer with a published domain.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Add init_data for the initialization callbacks and clear it before
+the domain is published. Callbacks must not retain this pointer.
+
+Suggested-by: Thomas Gleixner <tglx@kernel.org>
+Link: https://lore.kernel.org/r/87zeuoogwp.ffs@fw13
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- .../interrupt-controller/cortina,cs7542-intc.yaml  | 57 ++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
+ include/linux/irqdomain.h | 7 +++++++
+ kernel/irq/irqdomain.c    | 3 +++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/interrupt-controller/cortina,cs7542-intc.yaml b/Documentation/devicetree/bindings/interrupt-controller/cortina,cs7542-intc.yaml
-new file mode 100644
-index 0000000000..2963acaf7d
---- /dev/null
-+++ b/Documentation/devicetree/bindings/interrupt-controller/cortina,cs7542-intc.yaml
-@@ -0,0 +1,57 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/interrupt-controller/cortina,cs7542-intc.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Cortina Systems CS7542 peripheral interrupt controller
-+
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
-+
-+description:
-+  The low speed peripherals of the Cortina Systems CS75xx (Goldengate G2)
-+  SoCs (two software interrupts, two timers, the AXI bridge, SPI, the five
-+  GPIO banks, I2C, MDIO, SSP and the random number generator) share one GIC
-+  interrupt. This controller has a status register showing the level of the
-+  15 sources and an enable register to mask them. The sources are cleared in
-+  the peripherals themselves.
-+
-+properties:
-+  compatible:
-+    const: cortina,cs7542-intc
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  interrupt-controller: true
-+
-+  "#interrupt-cells":
-+    const: 1
-+    description:
-+      The number of the source, 0 to 14. All sources are active high level
-+      interrupts.
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - interrupt-controller
-+  - "#interrupt-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+    interrupt-controller@f0070004 {
-+        compatible = "cortina,cs7542-intc";
-+        reg = <0xf0070004 0x8>;
-+        interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH>;
-+        interrupt-controller;
-+        #interrupt-cells = <1>;
-+    };
+diff --git a/include/linux/irqdomain.h b/include/linux/irqdomain.h
+index d8caafcecc..2c5b9a2fe7 100644
+--- a/include/linux/irqdomain.h
++++ b/include/linux/irqdomain.h
+@@ -149,6 +149,9 @@ struct irq_domain_chip_generic;
+  * @gc:		Pointer to a list of generic chips. There is a helper function for
+  *		setting up one or more generic chips for interrupt controllers
+  *		drivers using the generic chip library which uses this pointer.
++ * @init_data:	Temporary private data for the domain and generic chip init
++ *		callbacks. It may point to stack memory and is cleared before
++ *		the domain is published. Callbacks must not retain this pointer.
+  * @dev:	Pointer to the device which instantiated the irqdomain
+  *		With per device irq domains this is not necessarily the same
+  *		as @pm_dev.
+@@ -188,6 +191,7 @@ struct irq_domain {
+ 	const struct msi_parent_ops	*msi_parent_ops;
+ #endif
+ 	void				(*exit)(struct irq_domain *d);
++	void				*init_data;
+ 
+ 	/* reverse map data. The linear map gets appended to the irq_domain */
+ 	irq_hw_number_t			hwirq_max;
+@@ -325,6 +329,8 @@ struct irq_domain_chip_generic_info;
+  *			domains are added using same fwnode
+  * @ops:		Domain operation callbacks
+  * @host_data:		Controller private data pointer
++ * @init_data:		Temporary data for the domain and generic chip init
++ *			callbacks. It may point to stack memory.
+  * @dev:		Device which creates the domain
+  * @dgc_info:		Geneneric chip information structure pointer used to
+  *			create generic chips for the domain if not NULL.
+@@ -345,6 +351,7 @@ struct irq_domain_info {
+ 	const char				*name_suffix;
+ 	const struct irq_domain_ops		*ops;
+ 	void					*host_data;
++	void					*init_data;
+ 	struct device				*dev;
+ #ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
+ 	/**
+diff --git a/kernel/irq/irqdomain.c b/kernel/irq/irqdomain.c
+index 4fdcb6df53..daa7894c05 100644
+--- a/kernel/irq/irqdomain.c
++++ b/kernel/irq/irqdomain.c
+@@ -332,6 +332,7 @@ static struct irq_domain *__irq_domain_instantiate(const struct irq_domain_info
+ 	domain->flags |= info->domain_flags;
+ 	domain->exit = info->exit;
+ 	domain->dev = info->dev;
++	domain->init_data = info->init_data;
+ 
+ #ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
+ 	if (info->parent) {
+@@ -353,6 +354,8 @@ static struct irq_domain *__irq_domain_instantiate(const struct irq_domain_info
+ 			goto err_domain_gc_remove;
+ 	}
+ 
++	/* The temporary data may live on the caller's stack. */
++	domain->init_data = NULL;
+ 	__irq_domain_publish(domain);
+ 
+ 	if (cond_alloc_descs && info->virq_base > 0)
 
 -- 
 2.53.0
