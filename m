@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796435966;
-	b=rr1WZay+1Er5n0vKXnCluoBsymgeXf5PHvzFTK5Y+GPB86mhTztU+9WMr+HSVMtGlg3J
-	 gCdcctQCIfJYY8Qu7/1uwe+ehdZqAfbq/qhuJYmoLHel4zPs4/Obm5GBhUr8Bc7ObVtAw
-	 OH4bF+vQsTHPxMwGF3hmuIUirLxCRCfgyxVoj/VpDtLIoDa0WNQr+wjY0xCaDS+lEs8XK
-	 NKB2C2LtqaNxsyohL4ZlUTA1P9kRMcu4LeWSGgMoNC0YnjpMyi30+Ir3jw7Qr94l8O7pP
-	 VRGdXp5j2PD+RyUPUHu3NRa/dpDEYkmsdOE9xs5SU1eJr33FG26ApqbzvXtqGWYL4ig==
+	t=1796435990;
+	b=oRHCgFG0AeadhMSkrTjfhFNiswV8KmvQTMgKzwKhSy+ygJuJKudrJ+6/IhcaJ34SfkWO
+	 R3v+foMqccmgDaeIG/nYQzOEFO5hkR2vpQNAJo9YrEzvi85UoaWfhdYCqF6m6u9YGDot7
+	 e/XuRur5IqLuEiQfRoO7kC/Z1FNU8wKEhe5OHLsYB0WTrjvi4OKRVTZT0snaK3Wc2pyfL
+	 2s2wUiidtn5hpOM8+QJwskKYg2xYRLMXDkgsQjxqtRavVCbHDC4WWKjigt1RabH+Jzc10
+	 Y2MxtN9PFPzxEBpdnLmNtRS2zSYAwrpfcBDv76+V+LtW8wZaFSKxWxDNf8svoQ48SbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796435966;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=FnAhIMTA7bplW7Xb6ShZV6k3cYQBDL3M6CWCL+ktCsI=;
-	b=i+zdSIe4he3KHqVvJNZ3aIxYfNLt5qlt73SNup2UvHJMAprESSb0/a4JxAUvReNtEmR+
-	 HM5A7O3JXgsfvX3wsxlKCA2wlng8U7ndm6YX8SMoFp09JfRgm88Vh+bAQHCAXeZhtzWGm
-	 FpjCxoow1z1LKjKzuHKhzcgnYhfH5vOF5OI58hcaeoosmceYIjV/bvd0YSyyd+jd+C+Vk
-	 LC5Nc3jnqqsJnuDlXeftRoe70gWg+CLe/TuxQR9B6ODFfHLJTcmKAjfnn7quV70Q1Wiqc
-	 OgZaQZEixQ590JgwASSrd0IlrvcbK62NuHcJm5Ah0Ht2YFUn8eBsTy0C0FJdSuasbbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796435990;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=OAtY7WFje3/57wcJH6frCbzGuEthwkWQwzLYttwzmwU=;
+	b=2svxrWrOaOdFTilkVhu5vX0K1zN8VbMclGfnnNfTdW5ppz1fm2db51gRgQvoDcoCum1s
+	 FT7T8PC92wgcdDBDtHqm9cK8Ouc22PYn1zmF2FUM7X70GhMy3HejFu90q8BDFLNxFgxAK
+	 zNaN5lJTHINlKut2BG54pzLWrPjH4WUfSAPncbnW8jsddeqj7Kemm4gmsDmv/XeGkwtlW
+	 /n6y5zlvgUf6Fs0FpeKyv28ozoLwmPbwYvftRIYgwOipbJp/+TaSMUppfeXQl031bVlPj
+	 IxjKS3TCZu7uk8+yAIUasiG5idK0E64M6vEv00+gMsGO5wNlV2SAPv+taUI0/ZWHifg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw6Agk3M;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 100E7606A322
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 01:59:25 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=lrh9HFXg;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 407A4606A32C;
+	Sat,  5 Dec 2026 01:59:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 407A4606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw6Agk3M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 865831F0092B;
-	Sat,  5 Dec 2026 01:59:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796435965;
-	bh=FnAhIMTA7bplW7Xb6ShZV6k3cYQBDL3M6CWCL+ktCsI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hw6Agk3MnX3yGTpXbNhbHMGKAs5d88rhpG65tVBasax/L20CdCv8/2+0S2uH5V3P5
-	 pfWLX4dMsArpPDMz4CGkXQ21eJiDWGFpur5RSUi3+G27s0YYrNzcbtyvOVsqjeGoeQ
-	 XfNO6nBsmkzJZ7x6JqpnhyzdpMNbMyzY93HuLkjo2y8VG+NyqMCpE9olRL20Y51o7v
-	 rAFnybbtV2Mrm9gcWHhtDhGqIY04ckgdPs9DBeEMZjJz087NxtsIpJfmXH/MZWCJyA
-	 8+mDBkEYtM25SGB0gO9kEv+4v5yzvQoxkv/TGF9y7fN0CpRi/VOFP7x7wI2H4u+qES
-	 wfdy1AEcz8XAA==
-Message-ID: <sashiko-outbox-250921@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/3] soc: mediatek: mtk-pmic-pwrap: Skip WDT source
- and init on arbiter SoCs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ilia Snezhkov" <iasnezhkov@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261205014926.58916-3-iasnezhkov@gmail.com>
-References: <20261205014926.58916-1-iasnezhkov@gmail.com>
- <20261205014926.58916-3-iasnezhkov@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 01:59:25 +0000
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=lrh9HFXg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=OAtY7WFje3/57wcJH6frCbzGuEthwkWQwz
+	LYttwzmwU=; b=lrh9HFXgQ66vsW0iO5swrz3MFEk1/LIitY7dvpYl1eyMo96xgi
+	QrmzTGMf5wIb836l1UG3/TvUrUa17qFeBQVFwGmOZ3IFZE4UktFFoP2I8SBDmTj0
+	+/GiQPppz6QhYKBKtxP+gF+aXJPFO9+BtPTOXBzNFHEtkRu58hMNrK+h4=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.178.189])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXlTkRcBNrG9wsAQ--.5777S3;
+	Sat, 05 Dec 2026 09:59:46 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	linux-bluetooth@vger.kernel.org
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] dt-bindings: Bluetooth: add schema for Qualcomm WCN7861
+Date: Sat,  5 Dec 2026 09:59:44 +0800
+Message-ID: <20261205015945.1695359-2-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205015945.1695359-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261205015945.1695359-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,44 +66,131 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgAXlTkRcBNrG9wsAQ--.5777S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxWF1UJr4rXrW3KryrXw1fJFb_yoW5uF1xp3
+	y5GwsxuF40qF1xX3y7Zw10kr13Wr4kuryfCry8X34fJ3Z5Ka9aqrWayw1rAFy5AF97Ja1S
+	kFZrZry3KwnYk3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmvb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26F4UJVW0owAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzV
+	Aqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUAVWUtwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S
+	6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7Mx
+	kF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVWkMxAIw28IcxkI7VAKI48JMxC20s026xCa
+	FVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_Jr
+	Wlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j
+	6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr
+	0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUv
+	cSsGvfC2KfnxnUUI43ZEXa7IU8BWlDUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARELB2sR+6J5sgAWsi
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] soc: mediatek: commit message misstates PWRAP_WDT_SRC_EN_1
-  behavior
---
+WCN7861 is wired as a serial device and speaks the same UART protocol as
+the WCN7850, but it ships its own firmware images, so board files carry
+a dedicated compatible rather than falling back to qcom,wcn7850-bt.
+Without a schema, devicetrees using that compatible fail validation with
+"failed to match any schema" and the regulator requirements go unchecked.
 
-commit 93fd92c03533ad156a501191b1868701bbd3f7fe
-Author: Ilia Snezhkov <iasnezhkov@gmail.com>
+make dt_binding_check DT_SCHEMA_FILES=qcom,wcn7861-bt.yaml passes.
 
-soc: mediatek: mtk-pmic-pwrap: Skip WDT source and init on arbiter SoCs
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ .../net/bluetooth/qcom,wcn7861-bt.yaml        | 83 +++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml
 
-This commit extends the PWRAP_CAP_ARB guard in pwrap_probe() to skip the
-pwrap_init() fallback and the PWRAP_WDT_SRC_EN and PWRAP_WDT_SRC_EN_1
-writes on arbiter SoCs.
+diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml
+new file mode 100644
+index 0000000000000..814b1ad945fd0
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml
+@@ -0,0 +1,83 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/bluetooth/qcom,wcn7861-bt.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm WCN7861 Bluetooth
++
++maintainers:
++  - Bartosz Golaszewski <brgl@bgdev.pl>
++  - Balakrishna Godavarthi <quic_bgodavar@quicinc.com>
++  - Rocky Liao <quic_rjliao@quicinc.com>
++
++description:
++  The WCN7861 speaks the same UART protocol as the WCN7850, but it is a
++  distinct chip with its own firmware images, so it carries its own
++  compatible and its own schema instead of reusing qcom,wcn7850-bt.
++
++properties:
++  compatible:
++    const: qcom,wcn7861-bt
++
++  vddaon-supply:
++    description: VDD_AON supply regulator handle
++
++  vddrfa0p8-supply:
++    description: VDD_RFA_0P8 supply regulator handle
++
++  vddrfa1p2-supply:
++    description: VDD_RFA_1P2 supply regulator handle
++
++  vddrfa1p8-supply:
++    description: VDD_RFA_1P8 supply regulator handle
++
++  vddrfacmn-supply:
++    description: VDD_RFA_CMN supply regulator handle
++
++  vddwlcx-supply:
++    description: VDD_WLCX supply regulator handle
++
++  vddwlmx-supply:
++    description: VDD_WLMX supply regulator handle
++
++  firmware-name:
++    minItems: 1
++    items:
++      - description: specify the name of nvm firmware to load
++      - description: specify the name of rampatch firmware to load
++
++required:
++  - compatible
++  - vddrfacmn-supply
++  - vddaon-supply
++  - vddwlcx-supply
++  - vddwlmx-supply
++  - vddrfa0p8-supply
++  - vddrfa1p2-supply
++  - vddrfa1p8-supply
++
++allOf:
++  - $ref: bluetooth-controller.yaml#
++  - $ref: qcom,bluetooth-common.yaml
++  - $ref: /schemas/serial/serial-peripheral-props.yaml#
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    serial {
++        bluetooth {
++            compatible = "qcom,wcn7861-bt";
++
++            firmware-name = "brhbtnv20.bin", "brhbtfw20.tlv";
++            max-speed = <8000000>;
++            vddaon-supply = <&vreg_pmu_aon_0p59>;
++            vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
++            vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
++            vddrfa1p8-supply = <&vreg_pmu_rfa_1p8>;
++            vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
++            vddwlcx-supply = <&vreg_pmu_wlcx_0p8>;
++            vddwlmx-supply = <&vreg_pmu_wlmx_0p85>;
++        };
++    };
+-- 
+2.53.0
 
-> However, pwrap_probe() only guarded PWRAP_WDT_UNIT with
-> !HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB), leaving the writes to
-> PWRAP_WDT_SRC_EN and PWRAP_WDT_SRC_EN_1 unconditional. Because omitted
-> entries in static const int regs[] default to 0, those writes land at
-> offset 0x0 (PWRAP_INIT_DONE2) and overwrite it with wdt_src
-> (0xffffffff) on every probe.
-
-[Severity: Low]
-Is this description accurate for PWRAP_WDT_SRC_EN_1?
-
-pwrap_probe() already gates PWRAP_WDT_SRC_EN_1 with PWRAP_CAP_WDT_SRC1,
-which neither pwrap_mt6873 nor pwrap_mt8195 sets, so only PWRAP_WDT_SRC_EN
-was written on probe.
-
-In addition, PWRAP_WDT_SRC_EN_1 lies past the last initialized entry in
-mt6873_regs[] and mt8195_regs[], so indexing it would read out of bounds
-rather than yielding offset 0x0.
-
-The commit message could be tightened to note that only PWRAP_WDT_SRC_EN
-was written unconditionally while PWRAP_WDT_SRC_EN_1 is moved into the
-same block for consistency.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205014926.5891=
-6-1-iasnezhkov@gmail.com?part=3D2
