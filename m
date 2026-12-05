@@ -1,110 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796431905;
-	b=QO95SuDKLzXiLWGnyD+Pu5NzUuxbZ4DkXVBGqCaf8yHQZuhfuCkyKTIGnN75T8HafMVT
-	 Gycg/mPqOnZh+VcuSeVylNiG9V+SDVCagEHq7/NzXTVw/+MuOkEcDXulZHWE60ZFVhghr
-	 tgwib34ronTrdv/ULFTJAKN7D4G8cZB53AuAoLHT11DT1lxtEiAw6HFgxEIizq2Q9gSez
-	 1yyrrXC02kg7rgTELch2mWn8gh2F/XrJeLAfsd/OMPYfByQwd1GNv0M9ybUZgRuQWmrQN
-	 SAZQGWXOPu2uUUcJ5OeqkzXSgyx5UstShSCrgay4YnSXOh0U8PBhQZcjKcTJJASWdXg==
+	t=1796432023;
+	b=YxAX+VdjNUboweTsiFzDB5QfcpA8Whd2whL9n/lSoiIACnXn2L82zRKfv5UMRN/dqi0A
+	 g+NL89kRQ+jtjLdz1nHX2r4djBeFCVDG+zmBHcN1/zoUJeAY0ZDNuIWwUCZ6HzGc+KikU
+	 GL3bAn0lvVPAHqcVVSM6qulqnM/qs3/EHpdpZ8lhe1ozloQm7zVE3zqvYVqHRc8xe35vy
+	 TR06VkZ/bLTR3L0eXfWE89r5PvzTVyuDp8gd3iRO6FX5iUS0m6ktB2zca5SLrOJWpR932
+	 cVhK7Tjl64jcpb78eqN7MfQIMJZKKFwRD3CL8Hsv1uqVbUA4WZof8fUKtFQM3nTd5wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431905;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=l4hGThRZiFKBu5Zc0nXuj4Aw5coHMVl2BzReJled6uY=;
-	b=uWRSk0B+dwO9JYmlbfWofjkXQgm562729remmh7zPMwirNHPdTQkwrcRWL5oLFnDEPoH
-	 lMnvoPXwbUWMB/vU3pIFtQ2GIfhYJV1A9VvCDCjrtqFnjIPjBOnDJM81fqibqCTNJRok+
-	 NDhkiAqRJDW6d8KKSsB45/KrupdThv+vlY7S+iP8CeG99bIyYxuWbK5VBGG0+IPSeeyh7
-	 0Kcw3Su0rb3BiuwZxC7RzEW4uQI3EYck2Oo8gW9xTwUCUnGWrBskBL69rHkMMDBucQH9y
-	 H5JMSLge4ar9OL1bkoe2vP7Urq/SRh8T5sAw6uTRjRpPlxo9hIN8ughWXem9PvQhylw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796432023;
+	h=DMARC-Filter:Received:Received:From:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=6W15TG+aSRlAA6vn2/xsRjYW/+dj4EmTdc13bdYqky8=;
+	b=ncEj8cVFOGMvPlufKLpFb3sijl2lMe3n5k7cYMzRVjm/WG/bqYLp59PbgSuHxtjdo/61
+	 0Mgi/Z1vbMZKC267rZab1NnKh2lieT8VcaYPu9Z1AE62Zig/hLE6opd6VNEh4HAn1nqAH
+	 7WKWoPZaVv4MMymoa+xzipNVNSq+p8dFxrlkNVbmg5kA5SFfaWnRaAHjXEW/H885dl+T0
+	 rKlCvrIL0nyza1izwpQzQgYXDdTAuzu76xNsW0OxxNMj2HpJNUhH1JvdVYi3P+yGvbqNk
+	 dCiWtJbnmhbRYZVTqhSnLWTzx72fFu+w+HIWWUBrR3N1s5Y41OMboBt4aL+1imgqMpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s6XtLwKi;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=aspeedtech.com;
+	spf=pass smtp.mailfrom=aspeedtech.com;
+	arc=none smtp.remote-ip=211.20.114.72
+Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE066606A684
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 00:51:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE066606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s6XtLwKi
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so7563445e9.3
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 16:51:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796431903; x=1797036703; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=l4hGThRZiFKBu5Zc0nXuj4Aw5coHMVl2BzReJled6uY=;
-        b=s6XtLwKipnipaKZe5xU80fk2EHcijm+jqWAwwh9q9/iIMa+GNDoqpHjzNSNU8v6Ix3
-         Re57zJGVeqeF4vIn4RNmvQ5Zv1JTJA7X+poOfRTuQn/3ARgveTrwl/WnN76ttU1LbTnk
-         TWvjDaAOf3bczaPtaX6evk7jpmnuTm2FsEJ92o1kn7Tao+CVjeCADgQ0S3YkYpuoYR7d
-         KVVKtjWEAhnboaVP94Tl+vdPEoJrkmVPL3XjF+FBeCV3ei2d/FE/rcjpboKGqPXrUz/A
-         lHfe/rHjVr9mV2JxOda+WHSSjfbjx9HEZyWy5F9VnLdh9hGzjScRhYAx1KHGQtYfOFhF
-         wzQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796431903; x=1797036703;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=l4hGThRZiFKBu5Zc0nXuj4Aw5coHMVl2BzReJled6uY=;
-        b=XWYd0SkFsuTBxSFPI0+pWnc2xVochP1FpruydCSuJtL31Fet5OSX55yGt+UkLK7EDZ
-         Yt42cLP9CImaalpe9n2FGZfuH7A/eAW/3LnckD4Ha3cf4A2qEsLvOC/eM0YouYTCnqBe
-         nEblbGax4RibbXxVvss2pEpYdArfbMGXyFG6qZPbuwvloUlWSf4f8McXRCQh1RB50ZH/
-         KUW5sn2Z6eXIroLJ41AeSF7JaZeyH6YoJR9Hnm/rN3GzR3shoAjkNEWrV/hVXrJcwntF
-         EJjEasnPOHfr1uvPt3FwNSn1ffVWSbF0ds7NjoIc/ADr0L5Ag24j6Q64WbcDCsr2Oh1u
-         1NdQ==
-X-Forwarded-Encrypted: i=1; AL+hErFCGN0xhYAvtqlPGw9w+CabkowhDIDMF54k6wuuZJlWqr4lbC25Zh/i4u3js8Iqrdc0s2wKhvY9DOPw@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zxS8xF3G6trGKMfBA6LBQ4ao6qWM0L0L7moh7O1z3UclRa1Tb
-	rcOS7wBL9+xOs/rNm+r4Rrk4r4aU3XIe4dcgp3bQqFhVeTvafBWCkmUT
-X-Gm-Gg: AZFdTZfwz5G2NCCmnTxXh1Cq62tu6IoJJK/KMjOR2Tb2QD/ZB1qHus+0uUdS3LHU4qe
-	gCtYTBU7wpyoGR3KFNfBwnsN0IDD6yp+WkRbWRtcrkUdomkSvDiRnXQk56iAb+6EbTeB+HTZndq
-	qtimznJBgmEDXZmj0H3UOhJJuE3RNGFJkwQ5KAHRTcjDsONHBg4HHlskO9x2c5NhbnS8s/R1n9a
-	pUk01Vw4NOqH8gzTNpvtgPxYtK3UXsLmSSoPbDx4gHq53NVfTTeX6my+TGItEg+MCRYt9czixlB
-	8UmeTDlisTmkr4rDgVmpMOobtobvQXWuCUH9fbi7AUHOjo84dOaFf592Ri1zZLPtIPbMAXeB8X5
-	7VAvrLNT0KQ8J/TQnaEih4Kf09Zi0l5mDax5vxAiMjXzLKzwTUVi72gT0qEzDtoPLnt+Kbzl+KB
-	Tv+WoWS1phg/fzulS94mvEatKs8k53dhTjXSMwNqVCfO6hRrw5snFtWtOOtLlqbvcuBqTf5zQHt
-	CmEvGrv27702bNuDHz008SHrqutj/WJ9QLshlh0VRStypXB+5bEiOL3gPLRpuEr06wmj+zbxc6X
-	IikvJhZecuCcGoaqMMCVkH92OhrdSO6ukgp949OrGQtSilORXmBJMa51J0WZV7E1smtVzSoLmmd
-	HOHWxxH7OGdcbNmAF4EbOCFlWAA2t2id7B9Wv2a1Ax7hX6dId+pXwXeJm3v4PyW848GsaHFGcuJ
-	IQhGw=
-X-Received: by 2002:a05:600d:82e5:b0:4bb:5c92:ce12 with SMTP id 5b1f17b1804b1-4bbeb8afe06mr71173675e9.17.1796431903072;
-        Fri, 04 Dec 2026 16:51:43 -0800 (PST)
-Received: from machine.tailc46b99.ts.net ([2a0d:3344:57f6::100a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm8901839f8f.41.2026.12.04.16.51.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 16:51:42 -0800 (PST)
-From: Luka Panio <lukapanio@gmail.com>
-To: lee@kernel.org,
-	danielt@kernel.org,
-	jingoohan1@gmail.com
-Cc: pavel@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	deller@gmx.de,
-	griffin@kroah.com,
-	junjie.cao@linux.dev,
-	mitltlatltl@gmail.com,
-	andreas@kemnade.info,
-	dri-devel@lists.freedesktop.org,
-	linux-leds@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-fbdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Luka Panio <lukapanio@gmail.com>
-Subject: [PATCH v2 6/6] backlight: aw99706: Add AW99703 support
-Date: Sat,  5 Dec 2026 01:51:18 +0100
-Message-ID: <20261205005118.884885-7-lukapanio@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261205005118.884885-1-lukapanio@gmail.com>
-References: <20261205005118.884885-1-lukapanio@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ABCD606A685;
+	Sat,  5 Dec 2026 00:53:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ABCD606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Sat, 5 Dec
+ 2026 08:53:34 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Sat, 5 Dec 2026 08:53:34 +0800
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+Subject: [PATCH v8 00/10] Add Aspeed AST2700 SDRAM EDAC support
+Date: Sat, 5 Dec 2026 08:53:32 +0800
+Message-ID: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,356 +49,173 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIxgE2sC/23QS27DIBCA4atErEsFwzur3qPqAjNDzaJxZCKrV
+ eS7FyduYqleDuL7QXNllcZClR0PVzbSVGoZTm3wLweW+nj6JF6wzQwEWGHBcMKYuKdgBQkglx1
+ rV88j5fJ9y7x/tLkv9TKMP7fqJJfTe8BLuAcmyQUXKgQgpAjBvcV6JsILpf41DV9sqUywkaBXC
+ U0mj77rbFDG212pnjJIu0rVJCgKhJA7zGFX6o1UYpV6eRPIgM2K0O1L85BSCLdK06RJSuZkMOu
+ Ud6V9Sin/pG0yQnTadaEV9qXbyMdvXZMqxmwRtMri/27nef4FPV+lV/kBAAA=
+X-Change-ID: 20260625-edac-8e960e02e7f7
+To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
+	<billy_tsai@aspeedtech.com>
+CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
+	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796432014; l=7253;
+ i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
+ bh=CC6To2strQDnUwElouvk7Dis4ll4lvHsqdAAkli0Nc4=;
+ b=F2CAlui1wghmnkF7EfrDv/klY93r80TzejdTVEst2kfMLAglTXL3QqfqH8yTvUBqBlJNZ5KFi
+ USYCFDW8NzaBfYYT4gKfzgvstw1ARDGVsFTLIi2cWJ4X8+56JcZVhDr
+X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
+ pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 
-The Awinic AW99703 is a 3-channel WLED driver with an integrated boost
-converter and 11-bit brightness control over I2C. It follows the same
-programming model as the AW99706 but with a different register layout,
-so add it as another chip variant.
+Add ECC error reporting for the Aspeed AST2700 to the aspeed_edac
+driver.
 
-Register values follow the AW99703 datasheet (V1.6).
+The AST2700 memory controller reports ECC errors much like the older
+Aspeed chips, but its registers are laid out differently, it has
+separate registers to read, clear and mask its interrupts, and it uses
+DDR4 or DDR5 memory.
 
-Signed-off-by: Luka Panio <lukapanio@gmail.com>
+This series is based on the edac-drivers-aspeed branch of
+git://git.kernel.org/pub/scm/linux/kernel/git/bp/bp.git, which already
+has v5 patches 1-5.
+
+Patches 1-3 prepare the driver: they drop the global variables and the
+regmap, and put the differences between chips in a table. Patch 4 stops
+unlocking the interrupt control register on the AST2600, which doesn't
+need it. Patches 5-8 prepare for the way the AST2700 handles interrupts
+and reports error addresses. Patch 9 adds the AST2700. Patch 10 is
+Stefan's step-down patch, changed to keep the entry with me as its
+reviewer.
+
+Claude, an AI coding assistant, was used in developing patches 1-9. It
+drafted parts of the code and of the commit messages. I reviewed every
+change and tested the series on AST2600 and AST2700 hardware; the
+results are below the --- line in patches 4 and 9.
+
+Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
 ---
- drivers/video/backlight/Kconfig   |   6 +-
- drivers/video/backlight/aw99706.c | 194 +++++++++++++++++++++++++++++-
- 2 files changed, 193 insertions(+), 7 deletions(-)
+Changes in v8:
+- Patch 1: refine the commit message as suggested by the reviewer.
+- Rename struct aspeed_edac to struct driver_priv and struct
+  aspeed_edac_chip to struct aspeed_mc, together with the variables
+  and tables that go with them.
+- Name the interrupt handlers and the enable functions after the SoC
+  (ast2400_irq_handler, ast2400_set_irq, ast2700_irq_handler) and
+  rename the unlock flag to unlock_needed.
+- Link to v7: https://lore.kernel.org/r/20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com
 
-diff --git a/drivers/video/backlight/Kconfig b/drivers/video/backlight/Kconfig
-index dbf4ca23a9b6..894e593cef6c 100644
---- a/drivers/video/backlight/Kconfig
-+++ b/drivers/video/backlight/Kconfig
-@@ -157,12 +157,12 @@ config BACKLIGHT_ATMEL_LCDC
- 	  in unless the board's description says it's wired that way.
- 
- config BACKLIGHT_AW99706
--	tristate "Backlight Driver for Awinic AW99706"
-+	tristate "Backlight Driver for Awinic AW99706 and AW99703"
- 	depends on I2C
- 	select REGMAP_I2C
- 	help
--	  If you have a LCD backlight connected to the WLED output of AW99706
--	  WLED output, say Y here to enable this driver.
-+	  If you have a LCD backlight connected to the WLED output of an
-+	  Awinic AW99706 or AW99703, say Y here to enable this driver.
- 
- config BACKLIGHT_EP93XX
- 	tristate "Cirrus EP93xx Backlight Driver"
-diff --git a/drivers/video/backlight/aw99706.c b/drivers/video/backlight/aw99706.c
-index 5e0f8ccd3c88..f898df0d4ed1 100644
---- a/drivers/video/backlight/aw99706.c
-+++ b/drivers/video/backlight/aw99706.c
-@@ -1,9 +1,10 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-- * aw99706 - Backlight driver for the AWINIC AW99706
-+ * aw99706 - Backlight driver for the AWINIC AW99706 and AW99703
-  *
-  * Copyright (C) 2025 Junjie Cao <caojunjie650@gmail.com>
-  * Copyright (C) 2025 Pengyu Luo <mitltlatltl@gmail.com>
-+ * Copyright (C) 2026 Luka Panio <lukapanio@gmail.com>
-  *
-  * Based on vendor driver:
-  * Copyright (c) 2023 AWINIC Technology CO., LTD
-@@ -16,6 +17,7 @@
- #include <linux/kernel.h>
- #include <linux/module.h>
- #include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
- 
- #define AW99706_MAX_BRT_LVL		4095
- #define AW99706_REG_MAX			0x1F
-@@ -57,6 +59,33 @@
- #define AW99706_MTPLDOSEL_REG			0x1E
- #define AW99706_MTPRUN_REG			0x1F
- 
-+#define AW99703_MAX_BRT_LVL		2047
-+#define AW99703_ID			0x03
-+#define AW99703_HWEN_DELAY_US		3500
-+
-+#define AW99703_ID_REG			0x00
-+#define AW99703_SFTRST_REG		0x01
-+#define AW99703_MODE_REG		0x02
-+#define AW99703_PDIS_MASK		BIT(4)
-+#define AW99703_MAP_LINEAR_MASK		BIT(2)
-+#define AW99703_WORKMODE_MASK		GENMASK(1, 0)
-+#define AW99703_WORKMODE_BACKLIGHT	1
-+#define AW99703_LEDCUR_REG		0x03
-+#define AW99703_BLFS_MASK		GENMASK(7, 3)
-+#define AW99703_CHANNEL_MASK		GENMASK(2, 0)
-+#define AW99703_BSTCTR1_REG		0x04
-+#define AW99703_SW_FREQ_MASK		BIT(5)
-+#define AW99703_OVPSEL_MASK		GENMASK(4, 2)
-+#define AW99703_OCPSEL_MASK		GENMASK(1, 0)
-+#define AW99703_BSTCTR2_REG		0x05
-+#define AW99703_IDCTSEL_MASK		BIT(6)
-+#define AW99703_LEDLSB_REG		0x06
-+#define AW99703_LEDMSB_REG		0x07
-+#define AW99703_AFLOW_REG		0x0D
-+#define AW99703_FLAGS2_REG		0x0F
-+#define AW99703_FLAGS3_REG		0x11
-+#define AW99703_REG_MAX			0x69
-+
- #define RESV	U32_MAX
- 
- /* Boost switching frequency table, in Hz */
-@@ -75,6 +104,20 @@ static const u32 aw99706_ulvo_thres_tbl[] = {
- 	2200000, 5000000
- };
- 
-+/* AW99703 boost switching frequency table, in Hz */
-+static const u32 aw99703_sw_freq_tbl[] = { 500000, 1000000 };
-+
-+/* AW99703 boost over-voltage protection table, in uV (1xx = 41.5 V) */
-+static const u32 aw99703_ovp_tbl[] = {
-+	17500000, 24000000, 31000000, 38000000, 41500000, RESV, RESV, RESV
-+};
-+
-+/* AW99703 boost over-current protection table, in uA */
-+static const u32 aw99703_ocp_tbl[] = { 900000, 1800000, 2700000, 3400000 };
-+
-+/* AW99703 boost inductor table, in nH */
-+static const u32 aw99703_inductor_tbl[] = { 4700, 10000 };
-+
- struct aw99706_dt_prop {
- 	const char * const name;
- 	const char * const legacy_name;
-@@ -171,6 +214,48 @@ static const struct aw99706_dt_prop aw99706_dt_props[] = {
- 	}
- };
- 
-+static const struct aw99706_dt_prop aw99703_dt_props[] = {
-+	{
-+		.name = "awinic,sw-freq-hz",
-+		.lookup = aw99706_dt_property_lookup,
-+		.lookup_tbl = aw99703_sw_freq_tbl,
-+		.tbl_size = ARRAY_SIZE(aw99703_sw_freq_tbl),
-+		.reg = AW99703_BSTCTR1_REG, .mask = AW99703_SW_FREQ_MASK,
-+		.def_val = 1000000,
-+	},
-+	{
-+		.name = "awinic,ovp-microvolt",
-+		.lookup = aw99706_dt_property_lookup,
-+		.lookup_tbl = aw99703_ovp_tbl,
-+		.tbl_size = ARRAY_SIZE(aw99703_ovp_tbl),
-+		.reg = AW99703_BSTCTR1_REG, .mask = AW99703_OVPSEL_MASK,
-+		.def_val = 38000000,
-+	},
-+	{
-+		.name = "awinic,ocp-microamp",
-+		.lookup = aw99706_dt_property_lookup,
-+		.lookup_tbl = aw99703_ocp_tbl,
-+		.tbl_size = ARRAY_SIZE(aw99703_ocp_tbl),
-+		.reg = AW99703_BSTCTR1_REG, .mask = AW99703_OCPSEL_MASK,
-+		.def_val = 2700000,
-+	},
-+	{
-+		.name = "awinic,inductor-nanohenry",
-+		.lookup = aw99706_dt_property_lookup,
-+		.lookup_tbl = aw99703_inductor_tbl,
-+		.tbl_size = ARRAY_SIZE(aw99703_inductor_tbl),
-+		.reg = AW99703_BSTCTR2_REG, .mask = AW99703_IDCTSEL_MASK,
-+		.def_val = 4700,
-+	},
-+	{
-+		.name = "led-max-microamp",
-+		.lookup = aw99706_dt_property_range,
-+		.min = 4800, .max = 29600, .step = 800,
-+		.reg = AW99703_LEDCUR_REG, .mask = AW99703_BLFS_MASK,
-+		.def_val = 20000,
-+	},
-+};
-+
- struct reg_init_data {
- 	u8 reg;
- 	u8 mask;
-@@ -179,14 +264,18 @@ struct reg_init_data {
- 
- #define AW99706_MAX_INIT_REGS	8
- 
-+struct aw99706_device;
-+
- struct aw99706_chip_data {
- 	const char *bl_name;
-+	void (*dt_parse_extra)(struct aw99706_device *aw);
- 	const struct regmap_config *regmap_config;
- 	const struct aw99706_dt_prop *dt_props;
- 	u8 num_dt_props;
- 	u8 id_reg;
- 	u8 id;
- 	u32 max_brightness;
-+	unsigned int hwen_delay_us;
- 	u8 brt_msb_reg;
- 	u8 brt_lsb_reg;
- 	u8 brt_lsb_bits;
-@@ -311,6 +400,9 @@ static void aw99706_dt_parse(struct aw99706_device *aw,
- 				 val << __ffs(prop->mask));
- 	}
- 
-+	if (chip->dt_parse_extra)
-+		chip->dt_parse_extra(aw);
-+
- 	brt = chip->max_brightness >> 1;
- 	max_brt = chip->max_brightness;
- 	device_property_read_u32(aw->dev, "default-brightness", &brt);
-@@ -326,6 +418,38 @@ static void aw99706_dt_parse(struct aw99706_device *aw,
- 	bl_props->max_brightness = max_brt;
- }
- 
-+static void aw99703_dt_parse_extra(struct aw99706_device *aw)
-+{
-+	u32 sources[3];
-+	u8 channels = 0;
-+	int count, i;
-+
-+	count = device_property_count_u32(aw->dev, "led-sources");
-+	if (count > 0 && count <= ARRAY_SIZE(sources) &&
-+	    !device_property_read_u32_array(aw->dev, "led-sources", sources,
-+					    count)) {
-+		for (i = 0; i < count; i++) {
-+			if (sources[i] > 2) {
-+				dev_warn(aw->dev, "invalid led-sources, enabling all strings\n");
-+				channels = 0;
-+				break;
-+			}
-+			channels |= BIT(sources[i]);
-+		}
-+	}
-+	if (!channels)
-+		channels = AW99703_CHANNEL_MASK;
-+
-+	aw99706_add_init(aw, AW99703_LEDCUR_REG, AW99703_CHANNEL_MASK, channels);
-+
-+	aw99706_add_init(aw, AW99703_MODE_REG, AW99703_PDIS_MASK,
-+			 device_property_read_bool(aw->dev, "awinic,pwm-input") ?
-+			 0 : AW99703_PDIS_MASK);
-+
-+	aw99706_add_init(aw, AW99703_MODE_REG, AW99703_MAP_LINEAR_MASK,
-+			 AW99703_MAP_LINEAR_MASK);
-+}
-+
- static int aw99706_hw_init(struct aw99706_device *aw)
- {
- 	int ret, i;
-@@ -410,6 +534,36 @@ static const struct backlight_ops aw99706_bl_ops = {
- 	.update_status = aw99706_bl_update_status,
- };
- 
-+static bool aw99703_readable_reg(struct device *dev, unsigned int reg)
-+{
-+	switch (reg) {
-+	case AW99703_ID_REG:
-+	case AW99703_MODE_REG ... AW99703_FLAGS2_REG:
-+	case AW99703_FLAGS3_REG:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static bool aw99703_writeable_reg(struct device *dev, unsigned int reg)
-+{
-+	switch (reg) {
-+	case AW99703_SFTRST_REG ... AW99703_AFLOW_REG:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static const struct regmap_config aw99703_regmap_config = {
-+	.reg_bits = 8,
-+	.val_bits = 8,
-+	.max_register = AW99703_REG_MAX,
-+	.writeable_reg = aw99703_writeable_reg,
-+	.readable_reg = aw99703_readable_reg,
-+};
-+
- static const struct regmap_config aw99706_regmap_config = {
- 	.reg_bits = 8,
- 	.val_bits = 8,
-@@ -436,6 +590,7 @@ static int aw99706_probe(struct i2c_client *client)
- 	struct aw99706_device *aw;
- 	struct backlight_device *bl_dev;
- 	struct backlight_properties props = {};
-+	const char *name;
- 	int ret = 0;
- 
- 	aw = devm_kzalloc_obj(dev, *aw);
-@@ -456,12 +611,19 @@ static int aw99706_probe(struct i2c_client *client)
- 
- 	aw99706_dt_parse(aw, &props);
- 
--	aw->hwen_gpio = devm_gpiod_get(aw->dev, "enable", GPIOD_OUT_LOW);
-+	ret = devm_regulator_get_enable_optional(dev, "vin");
-+	if (ret < 0 && ret != -ENODEV)
-+		return dev_err_probe(dev, ret, "Failed to enable vin supply\n");
-+
-+	aw->hwen_gpio = devm_gpiod_get_optional(aw->dev, "enable",
-+						GPIOD_OUT_LOW);
- 	if (IS_ERR(aw->hwen_gpio))
- 		return dev_err_probe(dev, PTR_ERR(aw->hwen_gpio),
- 				     "Failed to get enable gpio\n");
- 
- 	gpiod_set_value_cansleep(aw->hwen_gpio, 1);
-+	if (aw->hwen_gpio && aw->chip->hwen_delay_us)
-+		fsleep(aw->chip->hwen_delay_us);
- 
- 	ret = aw99706_chip_id_read(aw);
- 	if (ret != aw->chip->id) {
-@@ -479,7 +641,10 @@ static int aw99706_probe(struct i2c_client *client)
- 	props.type = BACKLIGHT_RAW;
- 	props.scale = BACKLIGHT_SCALE_LINEAR;
- 
--	bl_dev = devm_backlight_device_register(dev, aw->chip->bl_name, dev,
-+	if (device_property_read_string(dev, "label", &name))
-+		name = aw->chip->bl_name;
-+
-+	bl_dev = devm_backlight_device_register(dev, name, dev,
- 						aw, &aw99706_bl_ops, &props);
- 	if (IS_ERR(bl_dev)) {
- 		ret = dev_err_probe(dev, PTR_ERR(bl_dev),
-@@ -539,13 +704,34 @@ static const struct aw99706_chip_data aw99706_chip = {
- 	.en_val = AW99706_BACKLIGHT_EN_MASK,
- };
- 
-+static const struct aw99706_chip_data aw99703_chip = {
-+	.bl_name = "aw99703-backlight",
-+	.dt_parse_extra = aw99703_dt_parse_extra,
-+	.regmap_config = &aw99703_regmap_config,
-+	.dt_props = aw99703_dt_props,
-+	.num_dt_props = ARRAY_SIZE(aw99703_dt_props),
-+	.id_reg = AW99703_ID_REG,
-+	.id = AW99703_ID,
-+	.max_brightness = AW99703_MAX_BRT_LVL,
-+	.hwen_delay_us = AW99703_HWEN_DELAY_US,
-+	.brt_msb_reg = AW99703_LEDMSB_REG,
-+	.brt_lsb_reg = AW99703_LEDLSB_REG,
-+	.brt_lsb_bits = 3,
-+	.brt_lsb_first = true,
-+	.en_reg = AW99703_MODE_REG,
-+	.en_mask = AW99703_WORKMODE_MASK,
-+	.en_val = AW99703_WORKMODE_BACKLIGHT,
-+};
-+
- static const struct i2c_device_id aw99706_ids[] = {
-+	{ .name = "aw99703", .driver_data = (kernel_ulong_t)&aw99703_chip },
- 	{ .name = "aw99706", .driver_data = (kernel_ulong_t)&aw99706_chip },
- 	{ }
- };
- MODULE_DEVICE_TABLE(i2c, aw99706_ids);
- 
- static const struct of_device_id aw99706_match_table[] = {
-+	{ .compatible = "awinic,aw99703", .data = &aw99703_chip },
- 	{ .compatible = "awinic,aw99706", .data = &aw99706_chip },
- 	{ }
- };
-@@ -565,4 +751,4 @@ static struct i2c_driver aw99706_i2c_driver = {
- module_i2c_driver(aw99706_i2c_driver);
- 
- MODULE_LICENSE("GPL v2");
--MODULE_DESCRIPTION("BackLight driver for aw99706");
-+MODULE_DESCRIPTION("BackLight driver for aw99706 and aw99703");
+Changes in v7:
+- Split the three driver patches of v6 into nine, one change each.
+- Patch 4 is new: v6 changed the AST2600 unlock as part of the chip
+  table patch.
+- Patch 8 is new: v6 disabled the interrupts before requesting the
+  line as part of the chip table and AST2700 patches.
+- Rewrite the commit messages in plain English and give only the
+  reason for each change.
+- Move test results out of the commit messages to below the --- line.
+- Drop the aspeed_ prefix from the static functions. aspeed_probe() and
+  aspeed_remove() keep theirs, like the probe and remove functions of
+  the other EDAC drivers.
+- Link to v6: https://lore.kernel.org/r/20261117-edac-v6-0-a2a747b95c3f@aspeedtech.com
+
+Changes in v6:
+- Rebase onto the edac-drivers-aspeed branch of bp.git and drop the five
+  v5 patches applied there (v5 patches 1-5). v5 patches 6-9 are now
+  patches 1-4.
+- Patch 1: use a spinlock_t rather than a raw_spinlock_t for the
+  register lock, as regmap did; the interrupt handler is not
+  IRQF_NO_THREAD. Patches 2 and 3 follow.
+- Patch 1: drop the __guarded_by() annotations and the context analysis
+  opt-in, and assign the register base in probe without taking the
+  lock, so aspeed_probe() no longer mixes scoped_guard() with goto
+  unwinding.
+- Link to v5: https://lore.kernel.org/r/20261007-edac-v5-0-5c31fc5df4cf@aspeedtech.com
+
+Changes in v5:
+- v5 patch 2: register the ECC interrupt with request_irq() instead of
+  devm_request_irq() followed by an explicit free, and keep the
+  interrupt number alongside the driver's other state so
+  aspeed_remove() does not have to call platform_get_irq() again.
+- Link to v4: https://lore.kernel.org/r/20260930-edac-v4-0-c2e526f3ed79@aspeedtech.com
+
+Changes in v4:
+- Put the bug fixes first: the two fixes became v4 patches 1 and 2, the
+  cleanups v4 patches 3 and 4, and the bindings patch moved to v4
+  patch 5 ahead of the AST2700 work.
+- Explain in v4 patch 1 where the grain value comes from, rather than
+  the warning it silences.
+- Drop the Cc: stable tags from the two fixes. Neither meets the bar in
+  Documentation/process/stable-kernel-rules.rst; the Fixes: tags stay.
+- Merge Stefan's step-down patch into v4 patch 9 (now patch 4),
+  keeping the MAINTAINERS entry alive with a reviewer instead of
+  removing it.
+- Link to v3: https://lore.kernel.org/r/20260916-edac-v3-0-23e9ed2fbdf9@aspeedtech.com
+
+Changes in v3:
+- Establish the AST2700 interrupt mask in the driver rather than
+  deriving it from the register's contents: ast2700_set_irq() now
+  writes the mask outright, masking every source and unmasking only
+  the ECC ones, and the mask is established before the interrupt is
+  requested.
+- New patch: add myself as a reviewer for the driver in MAINTAINERS.
+- Tested on an AST2600 with CONFIG_PROVE_LOCKING=y; injected correctable
+  errors are reported from the interrupt handler with no lockdep reports.
+- Link to v2: https://lore.kernel.org/r/20260824-edac-v2-0-c8d8bb693586@aspeedtech.com
+
+Changes in v2:
+- New patch (v5 patch 2, now applied): free the ECC interrupt before
+  the mem_ctl_info in aspeed_remove(). The interrupt is requested with
+  devm_request_irq() and is only released after .remove() has returned,
+  so edac_mc_free() could free the handler's context while the handler
+  was still running on another CPU.
+- Acquire the register lock with the irqsave variant in init_csrows() and
+  in aspeed_probe(). The interrupt handler takes the same lock in hardirq
+  context.
+- Move the dev_dbg() of the interrupt status register out of the
+  raw_spinlock critical section in the interrupt handler.
+- Opt aspeed_edac.o into context analysis in drivers/edac/Makefile. The
+  check is opt-in per object, so without it the __guarded_by() annotation
+  added by the same patch was never actually verified.
+- Return IRQ_NONE from ast2700_dramc_isr() when no ECC interrupt status
+  bit is set; the handler clears only the ECC bits, so unconditionally
+  claiming the interrupt could livelock the level-triggered line.
+- Tested v2 on both AST2600 and AST2700 by injecting a correctable
+  error with the memory controller's ECC error injection; each is
+  reported as a CE with the expected failure address.
+- Link to v1: https://lore.kernel.org/r/20260812-edac-v1-0-03992edea297@aspeedtech.com
+
+---
+Ryan Chen (9):
+      EDAC/aspeed: Add a driver private struct
+      EDAC/aspeed: Replace regmap with direct register access
+      EDAC/aspeed: Put the differences between chips in a table
+      EDAC/aspeed: Don't unlock the interrupt control register on AST2600
+      EDAC/aspeed: Let each chip provide its own interrupt handling
+      EDAC/aspeed: Allow reporting an error without an address
+      EDAC/aspeed: Allow error addresses above 4 GiB
+      EDAC/aspeed: Disable interrupts before requesting the interrupt line
+      EDAC/aspeed: Add AST2700 support
+
+Stefan M Schaeckeler (1):
+      MAINTAINERS: Step down as Aspeed AST2500 EDAC driver maintainer
+
+ CREDITS                                            |   8 +
+ .../bindings/edac/aspeed,ast2400-sdram-edac.yaml   |   2 +-
+ MAINTAINERS                                        |   2 +-
+ drivers/edac/aspeed_edac.c                         | 310 ++++++++++++++-------
+ 4 files changed, 225 insertions(+), 97 deletions(-)
+---
+base-commit: 65d0a904696bae7e99a2c6eef61d4df03bac025f
+change-id: 20260625-edac-8e960e02e7f7
+
+Best regards,
 -- 
-2.55.0
+Ryan Chen <ryan_chen@aspeedtech.com>
 
