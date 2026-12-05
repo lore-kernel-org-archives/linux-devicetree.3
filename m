@@ -1,97 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796488622;
-	b=mJbzrf61mXSKI08aKqOE6iwiAUzm/fTXZA8y7JEyNNMUhiSCJILyKP1xDi0GCt0Jz92V
-	 +JyWjq4BFJlErthNfnBQTPqwV/gl+eUL64sJrGdmS+cveIW47O84LNxaXuolZfVs2TEKc
-	 zmahbYVTSMYoJ5echcOVjCg2Yxzgr0szZDCTgDvpVOIAz2djc2pDg2/849F7NrEibT6Z5
-	 g7EhSxx7UnjwZujIOEYBhUxQDfzpcN7MdPFx35qkjYWkpiUik7bD453FuHFThy9SBVokd
-	 eEi0tEEehaMigjqBL87C2A2BazNu1X4RDNH9rCQBCc4rYajat638vWPMJIZp4dFO3MA==
+	t=1796489049;
+	b=AhWoKPD6IhxLuPY7NaFWW7lOwMSA7ttmdtAEeIrLtjo2am+5b0rk/yUFTo92N0IwbQ5k
+	 Gke9TxjiKRlhnk4/BSN5T49jt+cRMfpC5qx1csOnfXmNeE+WDnvnO7qufxOxbQrlDH+we
+	 N9tV6DEJryIoMZrwSbO66qKoIJCHn9FncqrHaTuDu1ED+Z3xWQusB67YhYxnx37eYiFk8
+	 2i7QYl6hLVgRQ0Jm1r7DoP8TGDumaFCBBGa32QaxRpvg04JC5xCCjRu+5F215JrgWEXW1
+	 0INmVqFNXsYrhE+FtFg+S6SQ+aMfpe6QO4RQVxJp1DOCcD212+G2Vs5WNa7HFVCK1jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796488622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796489049;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=SJAKqwsNbXOsD1j0WR9IuAS7jtRrqzckaVZWnyQTKes=;
-	b=LHmvNp2OEctmXxzdmBR7Jnxt1FI2qJ39Z4UXZiPvdcE6iTL1HCrw7nUM13RWI9oxtBAc
-	 Lv9st7b1Ql5zq0Ei/L0iXwVNV8jYGRYThkBEebR46SjweYd6GdNlHWne5UepLIIX2pz62
-	 ZIFcePSwTSzEQqBN0i8X7zjmglynr8VeOEWypvJtoPtBfSNTl/YP0R1rBuw/xVLvH12jq
-	 YUcowYehbxmEwN1YbNi6ngO4oXlg0Wush5ZjIBrjlo8iIdEPysGOr0rfTgkZT+I1n5xhT
-	 VjRdxgCZu2OBwP4S6jQ7ap5rQcJ7UdTQECCV4yC0v1d/gBSTT4mFqWMbGhj+y++Vi8g==
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=Nw/HKiBc3sfoQbljTuN6zAst/Zj05CXOFG7L66vZNwY=;
+	b=YCP7AwEkmAYIXSYemvQzKhF1pSnLI+1HotDcXI8w0kd23QTuXFMUlevPPmgg4PNZpBlI
+	 e74yduLDw9rWsp0bRM1t4UBBcL2HQOpQTc8xOEXQ8y8iIHQ/p+fNXl9HL+mKhunvoQDpa
+	 TqC7NW5logEBB1WZZWTjg46X58flgumex7Mu3+U/WOJUnODOqhEqJO7DKWgs/MtxN7mNi
+	 vAIVCiEvcZA85qKgDfXeZ4IarLccPJ539h80UuMs5Vz0w0wZL/m332JykC6/gstdmVRJT
+	 O5bYh3aM2i/4Q2jKy+rA2U3J+5UwsS82tM82hAWv6b6uAiyD0jWMldErLTPGl/etLOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qjW+j7pz;
-	arc=none smtp.remote-ip=209.85.221.173
-Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T1/L3KLB";
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 943D0606A31F
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 16:37:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 943D0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B449606A333
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 16:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B449606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qjW+j7pz
-Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f0220251c2so389946e0c.1
-        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 08:37:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T1/L3KLB
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so21574915e9.1
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 08:44:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796488620; x=1797093420; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SJAKqwsNbXOsD1j0WR9IuAS7jtRrqzckaVZWnyQTKes=;
-        b=qjW+j7pzXfg4AJ+WhnvQhko5TmXdmv0FDt2/s52F79mKzC1MDruFO9ozNiJj+fuvQk
-         o7Cu6vIt/Aquf/S2KvcQCy6cVnPTG+B8NQUuHcRWSk3C0ymnJFzxnjkb4D9bYekuEqQL
-         qycke3LTUmz3iNzct87oYL/vZoPU+5H7hkdTUjEh/aEQM/V/Y9nFQobVB0Q/IKmHCyh9
-         QXIyzw12IIovAJKLxrkkz/3HSpc/uXN1oASQ7z05+58pvCIa0cOqjOqo6QiDfBmJDq2h
-         qIkPFzDTRQ5gUGfr3NSm+hseltNXlQBq/kLhbWOcWSIOmIR7UQvCNV9dSDDIe80PaEAl
-         ZC+w==
+        d=gmail.com; s=20260707; t=1796489047; x=1797093847; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Nw/HKiBc3sfoQbljTuN6zAst/Zj05CXOFG7L66vZNwY=;
+        b=T1/L3KLBZJupdGoYkljXDfDMKhCfT38FGUqSQR/3QX3tzMa4SBhgV3x9kwflzdibmr
+         ANYTrDstIqcbYXtAIV2C9eJt0UKR06xO3OCgQRwxY9JvsRo+FPFhyQPiV7D8NaEyBiDi
+         97ozrnaxewmv2CSH0CazWY7CLUCObQ5w1YYCfBQhOag8n/xxBdOCdI/S9pg3wU/+mNmp
+         36JgVpYwv93VfSKDtaNOsjhDYOXGHaxJjEacBTJ0hbcm7ROn8jhGkzCVK1SP9xxx6vDk
+         0au1cf7t6vD10N8YymFFJW7JDk5DXdW9YYjKSZa7U9K0cY/8oa+EP19722LXIRNAxtZC
+         81XQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796488620; x=1797093420;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796489047; x=1797093847;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SJAKqwsNbXOsD1j0WR9IuAS7jtRrqzckaVZWnyQTKes=;
-        b=hSbQkSAS1unyrPGjfd9u4gTFf5BGz8aeUFenb8JJuPo56hG2sH4xq/mocJCkkgEBwl
-         UrboGIqIN0op1DwrDwCRR1twq1qL+PmxwJc4m58pPOkkX+DuwVoJBLQQA+1v94NIl8XN
-         nfvIu0aCCun/SLINL84LvkpJ6SipLH6/BC32FCFmTuK7EG3CRmUczfY9ii2LZOOWHuBg
-         gIEMJeRyHIPJqZZOYc0FyTcfR6d2O5er/VWJ9gjWui1XEnyvHvT3dhyBbtLv+V0hHckh
-         6gOfuwqpA669MkZMVybgNEVWsi/zCBhP+SFApEG6pxDOALBKmXrsRSpz6BgYbcBK2zV/
-         VoJA==
-X-Forwarded-Encrypted: i=1; AL+hErHzPqsOx55FzU2Q9E9Nfc+gCvy02jZfcifs7gKW2BcpIVMyp4w1l80MbH/xyKkwRxe1XiV/hHsCily1@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIS+cTdQBMcWyi8lIHMw2R+mcoLUCI5o2TcfEFcJy8wEVIKcUs
-	dE8ifMKRz9o+17bTmzBegvJPUpfKc+xSmYPC/MQV0NCc7jTx2bIaPwag
-X-Gm-Gg: AZFdTZfAVMyHB0h3xec/NLMq6RrMekAk+GP/5FycRw90y8Nl4RzuAQEJLJssf36dLoD
-	BofiAzPPbBMbGIsWw3s08o2j35MfOOOhRV8bn5p5wtdJz4qeA+Yqsau9GkmEtQTyspXWmy0ZtkW
-	IHgQZwwEK/xf6dcdaubRyptjOgX50rdBYTWB6J1FS1QWKDAFMvAaQ49z8CNF+yod81HdZrEo0ZO
-	dDjR0kyWtFhLN8xcCuI14bXHq7BHCeKjBKQ+gkqd8gBbxXSSbAc/H6WJPyPEKokQNZwSAvEKRm8
-	X9yTF/BezKd5idFE7WVXP3Dtmhjqe8sTvcz/ZZAox4XCgMfV3BKlXOKr1gWGrNMPqANC2B40tTK
-	bkI4g38/YoDn9RfWRTZruK98UUTzIafR2Wdm/4eqnPVT8DsHEDd99hQ4JNDbsx8Ge8ogB0yeWAB
-	q9YqTopWes4OoIX9AcXUcGO4oM2V11ouEZcbuYzgUs30I55x53IpShBNcqW37FiBZXVtcyQ51Qs
-	UFaeXlmfAQkpGJwA9M8lLaVtFFc693xOhROOwYTXCS4bSNuzWNzcpKpDN6GKf4a+WW1fV+975FB
-	5M6iSxZAsQwpPv2Bawn7e8zpNJc=
-X-Received: by 2002:a05:6122:17a4:b0:5ec:d70c:6326 with SMTP id 71dfb90a1353d-5f01d0f9cd7mr5396103e0c.23.1796488620497;
-        Sat, 05 Dec 2026 08:37:00 -0800 (PST)
-Received: from localhost ([70.52.169.41])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99f22dbbf48sm2754172241.8.2026.12.05.08.36.58
+        bh=Nw/HKiBc3sfoQbljTuN6zAst/Zj05CXOFG7L66vZNwY=;
+        b=hJXUMME+bNVYBg5PRZCUsPS1ingTSNdbdxp5uvTOqJv4T1YIbjPlqHwCzI0AMzPsHi
+         jaljW9gY20yO8HUl8Wao0yIXtPJeDt229U0quGeWR5XMvTmbKsYwqtcoe3zrV69Ki/u2
+         hh5aVFT+cXeoBlJd+/0N4Pz2TuDD7iOJHoI17weQ8tHuHe4avAfwwfsd9D5tVedTux6H
+         nA1Do2Ws1OGUaPyaK76gmRXAkJ854uhc9v6OrGERMWMnawY0TMOldbWPHoSymrn8R1M6
+         UKbK7DSy4NvVSXDjYP3RxL427Ky4eHxyGRIQRpOdMKgX0pkGme1qr9tbLc/jU1Dj/p89
+         Agrg==
+X-Forwarded-Encrypted: i=1; AL+hErHFTBOSIr4cQpYs6bLly1unC/xgqnvEQUoydy1jVIsPO/M2PMg0iMmsUKSr0pcjSLuklU7q6bxkKr19@vger.kernel.org
+X-Gm-Message-State: APuU4Z/G+p9i5r2hnRMDpIaYn+2NhcDfuusgL7R6oaN/BZNagk6YVNh1
+	qHKOGlT7Ow2v6G+uNVENyYahII6p30Xhy9zSoMcxiN7sr5qjhX+3iBbN
+X-Gm-Gg: AZFdTZdjOIIsUNDvjpoLumtqOOudjfiwb90KV6pSZ4filei1Geq+sYqXbZJ2ptizpYF
+	53yJO23T/X7CErnM1YLwcLvTNAR+16y0sy+5Y49jd/lEwz34MjkF1tdqa0Cje/+gPwOMTP3HJxe
+	fvhiA0K7owDFwH0gRnXwBajdS8yd7IaduHLougf+W5qgHp5Q8MsKmGm0chsZZMhAf6T6izlZbwU
+	9Av1z2c/xdFvhFUdiDIcubJqAoj9+0ILdZDz7sD6qluJNIYbMH1v1xSwuKEMNHBEaMVODKuDZOu
+	ds4tGZxoRzExx+oSQyg4fEh816QMRHM0Nme4dcyJRwi0/XZuFN1xqcAr5Gh/rNNz8lCT+1xD7bC
+	Ol5NU9078Q47iNI3aMSqH0BtpRZgWpS+rasrhyA9pbi/PnEjCTTdEyFoo4MUfWTWu/JB53WVS7V
+	r8dFObbY+lKfDIlWeMFYJZWcRWFm+eHkxSdjSQEDOyXPG3to4ZUbT1Os+TT9ky+yBqX91nfRVKC
+	nhbA+BGf3GSd2RQ3PFRyREqAAhLpQzA6xcX1FCHYwqTG6TE9QxxvRqm+JnXFn444cF+gmZ1sZUU
+	KRQ6kzRReuyMpJn8vdAzlzC+m+4r5pIiv+j1g0ginnxySiiHk6//gnwyxxaqRA4zZwrfM4giUPK
+	Kw1dpyYDyjcNXVlOlNKm5R4MljcB+
+X-Received: by 2002:a05:600c:4e52:b0:4b4:a551:681a with SMTP id 5b1f17b1804b1-4bbeb8512bemr117873085e9.3.1796489046769;
+        Sat, 05 Dec 2026 08:44:06 -0800 (PST)
+Received: from [192.168.0.10] (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8e3fsm12698313f8f.42.2026.12.05.08.44.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 08:36:59 -0800 (PST)
-Date: Sat, 5 Dec 2026 11:36:47 -0500
-From: Richard Acayan <mailingradian@gmail.com>
-To: Andrey Derkach <gabin278@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: sdm670: Mark the ADSP FastRPC node as
- non-secure
-Message-ID: <axQ9n4L2KX6UYaKh@rdacayan>
-References: <20261205123947.1063981-1-gabin278@gmail.com>
+        Sat, 05 Dec 2026 08:44:06 -0800 (PST)
+Message-ID: <c8862d7bcf900f7fe10a2b7ce41db083e22d251f.camel@gmail.com>
+Subject: Re: [PATCH 0/3] Add the Exynos7885 watchdog
+From: David Virag <virag.david003@gmail.com>
+To: Paul Menzel <pmenzel@molgen.mpg.de>, Wim Van Sebroeck
+	 <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Peter Griffin
+ <peter.griffin@linaro.org>, Alim Akhtar	 <alim.akhtar@samsung.com>, Umer
+ Uddin <umer.uddin@mentallysanemainliners.org>, 
+	linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
+Date: Sat, 05 Dec 2026 17:44:05 +0100
+In-Reply-To: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,37 +106,89 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205123947.1063981-1-gabin278@gmail.com>
 
-On Sat, Dec 05, 2026 at 02:39:47PM +0200, Andrey Derkach wrote:
-> The ADSP FastRPC node lacks qcom,non-secure-domain, so the fastrpc
-> driver treats the ADSP as a secure domain and creates only
-> /dev/fastrpc-adsp-secure. Userspace expects /dev/fastrpc-adsp:
-> hexagonrpcd, which serves files to the ADSP's root and sensors PDs,
-> opens it, so on SDM670 it fails to start unless the device is linked by
-> hand. Without hexagonrpcd the sensors PD stalls and the ADSP restarts
-> about 40 seconds after every start.
+On Fri, 2026-12-04 at 18:48 +0100, Paul Menzel wrote:
+> The Exynos7885 has the usual Samsung watchdog at 0x10060000,
+> controlled
+> through the PMU like on Exynos7, but with bit 24 in DISABLE_WDT,
+> MASK_WDT_RESET and RST_STAT. Add the compatible, the driver variant
+> and
+> the SoC node (disabled).
+>=20
+> The values come from Samsung=E2=80=99s kernel source for the SM-T510 (Lin=
+ux
+> 4.4) [1]: the samsung,exynos8-wdt variant of s3c2410_wdt.c, which the
+> SoC uses, with mask and reset status bit 24 [2], and the watchdog
+> node
+> of the SoC device tree [3].
+>=20
+> Patches 1 and 2 are for the watchdog tree, patch 3 for the Samsung
+> SoC
+> tree.
+>=20
+> Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510) with a
+> board device tree that enables the node (not upstream yet =E2=80=93 it is
+> meant
+> to share a dtsi with the SM-T515, exynos7885-gta3xllte): the timer
+> runs
+> and is petted through /dev/watchdog, an unexpected close resets the
+> SoC
+> after the 60 s margin, and RST_STAT bit 24 shows the watchdog reset
+> in
+> the next boot. dt_binding_check, and dtbs_check of the Exynos7885
+> boards with the node enabled, report nothing.
+>=20
+> I found no other work on this watchdog on the lists.
+>=20
+> Claude Code (claude-opus-5-5) helped with this series: it looked up
+> the
+> values in Samsung=E2=80=99s kernel source and device tree for the SM-T510=
+,
+> wrote the changes and commit messages, ran the checks, and ran the
+> tests
+> on the tablet. Each patch carries a note saying so.
+>=20
+> [1]:
+> https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/tree/00e4b948=
+1434f9b0b644925a9bb2feaf3940219d
+> [2]:
+> https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b948=
+1434f9b0b644925a9bb2feaf3940219d/drivers/watchdog/s3c2410_wdt.c#L181-L200
+> [3]:
+> https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b948=
+1434f9b0b644925a9bb2feaf3940219d/arch/arm64/boot/dts/exynos/dtbo/exynos7885=
+.dts#L1976-L1984
+>=20
+> Paul Menzel (3):
+> =C2=A0 dt-bindings: watchdog: samsung-wdt: Add Exynos7885 compatible
+> =C2=A0 watchdog: s3c2410_wdt: Add Exynos7885 support
+> =C2=A0 arm64: dts: exynos: exynos7885: Add the watchdog
+>=20
+> =C2=A0.../devicetree/bindings/watchdog/samsung-wdt.yaml=C2=A0=C2=A0=C2=A0=
+ |=C2=A0 4 +++-
+> =C2=A0arch/arm64/boot/dts/exynos/exynos7885.dtsi=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 11
+> +++++++++++
+> =C2=A0drivers/watchdog/s3c2410_wdt.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 | 12
+> ++++++++++++
+> =C2=A03 files changed, 26 insertions(+), 1 deletion(-)
+>=20
+>=20
+> base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
 
-Yes, I knew it wouldn't create /dev/fastrpc-adsp. Inferencing from
-CVE 2024-41024, the intention is so access to /dev/fastrpc-cdsp-secure
-would be restricted so only system programs can access signed PDs
-(provided by firmware and used to access the hardware), and
-/dev/fastrpc-cdsp can be used for unsigned PDs (for compute shenanigans
-like neural SHA-256).
+For the whole set:
 
-ADSP is only intended for accessing the hardware, so it doesn't need to
-support unsigned PDs. With that in mind...
+Exynos7885 has two watchdogs. The other one is present at 0x10050000
+like on the Exynos850. The IRQ I haven't tested but I suspect it to be
+232. As for the PMU registers, I currently have no information.
 
-> Mark the domain as non-secure, as SDM845 and most other Qualcomm SoCs do
-> for the ADSP, so that /dev/fastrpc-adsp is created.
+This is the reason I haven't submitted WDT patches so far, as the other
+WDT is kind of undocumented currently.
 
-Is this the best solution?
+If information on this gets discovered, then at least the DT bindings
+will probably be wrong, as samsung,cluster-index will be needed.
 
-> Tested on the Xiaomi Mi 9 SE (SDM712, which uses sdm670.dtsi):
-> /dev/fastrpc-adsp appears, hexagonrpcd attaches to the root and sensors
-> PDs, and the ADSP keeps running.
-> 
-> Fixes: 2334f8419168 ("arm64: dts: qcom: sdm670: add adsp")
-> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+Best regards,
+David
