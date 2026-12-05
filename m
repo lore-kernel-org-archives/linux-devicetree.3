@@ -1,56 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796484122;
-	b=08vFJ25JTl1jAC4JvE4i3pErmvFEro6lDYu2F6CH5uVB6QGhdGcPHeqJxP70xT6j2h35
-	 dCOXKLWgP3Nocw4cWP+J88cFuQTkIHGk5gycShKLS7mZPYs1BqCiwT4HeFbFgXQZld/JM
-	 9MfeNMMqr6e14pCzQCTXy17eycdUekr7MA2UBs7l3UfsL+GSBgzQhM4pODaggN3UtS4Hr
-	 MB0zLIqm/Ljjwh+e3SAoy1IzKIZPmut8piUo5veShQJDwgIVqMaB1Ns7n1p5f9kd5gq0S
-	 15PNKbYnJT9rjao8NoN5bVxRLr8qM6O4bW+y4phO9CtFme+KsIm0aCdAXLCOYLcCPWw==
+	t=1796484766;
+	b=RWK5OIqrwMWwzbweHZBRh0Rsjg6Ysc2u0tY0tq3t1Fs4UTOGSrBWfM8ksZ/nyKJbB1ws
+	 1z8w0CrDSgXUGci5bqfjEIE+qNe3AOSjf4lT4wVdJftDZ1BXayzyGJ8i0MZTC4/7NrCJt
+	 v/5QVoBIu3UxAyltFqydlYU7q95/O3tPDO68UxrX/mI2Xr+ApG5ohPnO2a4bRzdJdQnrB
+	 GX4HibDr2Qp4cRxpls3W1ze5LFuvkw5UUUtd7/q18L4EHtepRXcV75y9L7Vds1fovKtco
+	 vZmEOQwwx6cBUhnrp6YxvDYjQ9roVFkwqpxqesBq1yTTrDCqfoHn1sgeqK4tXtuP8cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796484122;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=VW2TJn01SJZ04VouIkGfQIc6XSgn4t/qLxSYp4ievdU=;
-	b=tKyhpRZ9XjnHHcCzYEALrQDE7eM0PaabIZPd+lQGHu+CMOysDpXMGBZB7dpJJc+sCcMd
-	 LF5bg6E5x/RsKUHojxh6fFPKFx0tHDFqXJgBwhUrleqPNrz714qEqKQ8HjuYlcU2N540B
-	 ejbZ6RKpEyeOD1m54ywMMXzKg+2hZn3n2nCAo62KAC8vbdleJHjSQEwiVjaLoJFH21kBJ
-	 Va7SkZ8duZS3IH5ocKm5ruc29on3sabL5itai6ECPplPwqgfZ32FHwInkG7HAf3SzpuTp
-	 rbQpuJx5d5qf8ud2xyK6WD7FACw6PIWrv6HiYv1oXwy6b8hMQ/5hXy087Og8HB51cSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796484766;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=J0QCvGJ0jn1oG9v+ra5h0hRJjCvK1KWp8hKtAkk4FjY=;
+	b=kc+8ajOoHghSvRZzle0wXEtdo+Yy3DNi2noLsIHbgavBkSj36beMou43JKN7sX5JGILa
+	 JTQ40a/XU4tgYy4TELSaSxyP5ANglXX9A4aI2mgRNz8CjPe3xPj5c75OGFQiMZC/B+ns4
+	 YRZKZwISCYrTl1BogQEJjpioVlT1xhfUpN6ePhCf+2uFP5UtZp43oD4tn6K44fcbIrXL0
+	 LXinQMNC6CXi7QihZiUFXITKNqHL855TPS1ko1HUbZtkocJb7O+uEcitqVUHAP6tXC8iY
+	 7KB0WVHOWQXR4s29dnqpT8AgTiPAy2jogV2IIeLhKOmmbrnuJLdlU4b0XxkIAc8mUUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b="CFK0l/zQ";
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzoxo1DU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A42606A322
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 15:22:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2A42606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEFC9606A322;
+	Sat,  5 Dec 2026 15:32:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=CFK0l/zQ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=VW2TJn01SJZ04VouIkGfQIc6XSgn4t/qLxSYp4ievdU=; t=1796484121; x=2111844121; 
-	b=CFK0l/zQ5lqM2xH6tG0kH1mBpHaeqNwooLTSTk+KajhWN84qN90ojoJEJheeEoXnCkwVgulqr6o
-	X3U/FetCfLV5MqNiA7OkdOkCVS5zMUtI1z9owg591AlxUJ+p6mo9jRSLMlhjecAY3h0iY7LJ6Ode5
-	y3DmIuReTv0uIi3tJ8fnxBwHbesbCsdSLkH5u4JL1062L2zqmakqviZ1HqvZ6cCnYnZjc4+H56Y3U
-	59WlRVKYOLyZ+aEQw7bgFVKaZuEzkcW14gRWxFIjnVSQ1BYn2KQRmXK2m45/PDDDdinp7H6u7Z7s5
-	gdmcdcWqzKmuZ5cGfTUjy/vWBXsLY9BYhivQ==;
-Received: from [179.105.94.163] (helo=[10.0.0.1])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <mcanal@igalia.com>)
-	id 1xZraJ-00000002TiJ-3BgS;
-	Sat, 05 Dec 2026 16:22:00 +0100
-From: =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
-Date: Sat, 05 Dec 2026 12:21:44 -0300
-Subject: [PATCH v2 2/2] dt-bindings: gpu: v3d: Remove BCM7268 and BCM7278
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzoxo1DU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACB311F00936;
+	Sat,  5 Dec 2026 15:32:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796484766;
+	bh=J0QCvGJ0jn1oG9v+ra5h0hRJjCvK1KWp8hKtAkk4FjY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=hzoxo1DU4yyrEmr8EEnaolsTFqvqa1RAPCw8jt/nqKMUx+kJjhCHEaS7UK4IcQJNU
+	 f071roszuS/251/TYbviPbDOyfIqp0j7+PsFt1Fs11guzZdYYlBMiIoUP6JsMUZ60n
+	 aQec0Dpj6gm6lWqJLKEctIOaV9VecZ2F9m+AXPh+wkAwPdAyDSV9yg5zlx2EQSNQIT
+	 W9fzTKQYGIpM0b5KtJyztPTGwoxQGkVAm55DGIqKZPbCzUR5zdWFPGydvJIan0BpzU
+	 8zl0tl9h9fSiiM0k3qRQY0yMhLGzVx31ByvN4LC3pIv2sjyzR2d24/StjTyk8g5BEL
+	 mpoeC2zJ8K+hA==
+Message-ID: <4ba2e87b-87f1-4cbb-9bd1-daded02c579c@kernel.org>
+Date: Sat, 5 Dec 2026 16:32:39 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,181 +51,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261205-v3d-remove-33-41-v2-2-b87873c45c88@igalia.com>
-References: <20261205-v3d-remove-33-41-v2-0-b87873c45c88@igalia.com>
-In-Reply-To: <20261205-v3d-remove-33-41-v2-0-b87873c45c88@igalia.com>
-To: Iago Toral <itoral@igalia.com>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Melissa Wen <mwen@igalia.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Nicolas Saenz Julienne <nsaenz@kernel.org>
-Cc: kernel-dev@igalia.com, dri-devel@lists.freedesktop.org, 
- devicetree@vger.kernel.org, 
- =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4091; i=mcanal@igalia.com;
- h=from:subject:message-id; bh=svVN1JR9tsqb7K9tR5Uu+IiY0zv5VZfRnSbl7OArnXk=;
- b=owEBbQGS/pANAwAKAT/zDop2iPqqAcsmYgBrFCwLzo+QT5B3hhfsqCe+PwdJ0miUgaT43v6J+
- J/oDNILMBGJATMEAAEKAB0WIQT45F19ARZ3Bymmd9E/8w6Kdoj6qgUCaxQsCwAKCRA/8w6Kdoj6
- qkucB/9re9Q++KvWJJ+j7lX7LrAIPnldbLfo/PpMYZBR4oYDy/fdoN/6iiv3FRzs4g/VRElibyl
- H4aajW0Nmf1XXxfmVMx9HKpS+Kh3YmWG82CWbc+bxU8/Jr2tGyhQy0oRrkTHpoFMzarUZ2+YrYz
- BHift8wiigMyd392GqAYnaxE8l5/kjyc3i0Pya53JLc9P7WqA0p6pbmLqzbPZ9XA2AwoAtGGohC
- dWis/HsflYJqNRp16+we2R1/hrj8p/2jXpoY4GckiH/8q3iLb8vrhBhBgRdguPeXHvFOW329JCi
- lix22u7dub8OgltOb/Sce8i+Vl95rgpzIooHIYngyJU1FjlF
-X-Developer-Key: i=mcanal@igalia.com; a=openpgp;
- fpr=F8E45D7D0116770729A677D13FF30E8A7688FAAA
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v1 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+To: NanamiKite <nanami@yosoro.hk>, Jonathan Cameron <jic23@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261204085504.184447-1-nanami@yosoro.hk>
+ <tencent_022CC05CE10211C280F48ABCE864A0552A06@qq.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <tencent_022CC05CE10211C280F48ABCE864A0552A06@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-V3D 3.3 (BCM7268) and V3D 4.1 (BCM7278) have no in-tree or out-of-tree
-device tree users and are no longer supported by the V3D driver. Remove
-their compatibles.
+On 04/12/2026 09:55, NanamiKite wrote:
+> +  interrupts:
+> +    minItems: 1
+> +    maxItems: 2
+> +
+> +  interrupt-names:
+> +    minItems: 1
+> +    maxItems: 2
+> +    items:
+> +      enum:
+> +        - INT1
+> +        - INT2
 
-The remaining SoCs, BCM2711 and BCM2712, reset V3D through the reset
-controller, as they don't have bridge registers, so make "resets" required.
-As their register lists only differ by the SMS region, describe them once
-and constrain the number of entries per compatible.
+lowercase int1 and int2
 
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
----
- .../devicetree/bindings/gpu/brcm,bcm-v3d.yaml      | 87 ++++++----------------
- 1 file changed, 24 insertions(+), 63 deletions(-)
+I assume these are really optional?
 
-diff --git a/Documentation/devicetree/bindings/gpu/brcm,bcm-v3d.yaml b/Documentation/devicetree/bindings/gpu/brcm,bcm-v3d.yaml
-index 43c6d2d72456..9138c7d8d027 100644
---- a/Documentation/devicetree/bindings/gpu/brcm,bcm-v3d.yaml
-+++ b/Documentation/devicetree/bindings/gpu/brcm,bcm-v3d.yaml
-@@ -18,16 +18,20 @@ properties:
-     enum:
-       - brcm,2711-v3d
-       - brcm,2712-v3d
--      - brcm,7268-v3d
--      - brcm,7278-v3d
- 
-   reg:
-+    items:
-+      - description: hub register
-+      - description: core0 register
-+      - description: SMS state manager register
-     minItems: 2
--    maxItems: 4
- 
-   reg-names:
-+    items:
-+      - const: hub
-+      - const: core0
-+      - const: sms
-     minItems: 2
--    maxItems: 4
- 
-   interrupts:
-     items:
-@@ -49,6 +53,7 @@ required:
-   - reg
-   - reg-names
-   - interrupts
-+  - resets
- 
- allOf:
-   - if:
-@@ -59,13 +64,9 @@ allOf:
-     then:
-       properties:
-         reg:
--          items:
--            - description: hub register
--            - description: core0 register
-+          maxItems: 2
-         reg-names:
--          items:
--            - const: hub
--            - const: core0
-+          maxItems: 2
-   - if:
-       properties:
-         compatible:
-@@ -74,65 +75,25 @@ allOf:
-     then:
-       properties:
-         reg:
--          items:
--            - description: hub register
--            - description: core0 register
--            - description: SMS state manager register
-+          minItems: 3
-         reg-names:
--          items:
--            - const: hub
--            - const: core0
--            - const: sms
--  - if:
--      properties:
--        compatible:
--          contains:
--            const: brcm,7268-v3d
--    then:
--      properties:
--        reg:
--          items:
--            - description: hub register
--            - description: core0 register
--            - description: GCA cache controller register
--            - description: bridge register
--        reg-names:
--          items:
--            - const: hub
--            - const: core0
--            - const: gca
--            - const: bridge
--  - if:
--      properties:
--        compatible:
--          contains:
--            const: brcm,7278-v3d
--    then:
--      properties:
--        reg:
--          items:
--            - description: hub register
--            - description: core0 register
--            - description: bridge register
--        reg-names:
--          items:
--            - const: hub
--            - const: core0
--            - const: bridge
-+          minItems: 3
- 
- additionalProperties: false
- 
- examples:
-   - |
--    gpu@f1200000 {
--      compatible = "brcm,7268-v3d";
--      reg = <0xf1200000 0x4000>,
--            <0xf1208000 0x4000>,
--            <0xf1204100 0x100>,
--            <0xf1204000 0x100>;
--      reg-names = "hub", "core0", "gca", "bridge";
--      interrupts = <0 78 4>,
--                   <0 77 4>;
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/soc/bcm2835-pm.h>
-+
-+    gpu@7ec00000 {
-+      compatible = "brcm,2711-v3d";
-+      reg = <0x7ec00000 0x4000>,
-+            <0x7ec04000 0x4000>;
-+      reg-names = "hub", "core0";
-+      interrupts = <GIC_SPI 74 IRQ_TYPE_LEVEL_HIGH>;
-+      power-domains = <&pm BCM2835_POWER_DOMAIN_GRAFX_V3D>;
-+      resets = <&pm BCM2835_RESET_V3D>;
-     };
- 
- ...
 
--- 
-2.56.1
-
+Best regards,
+Krzysztof
