@@ -1,65 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796498229;
-	b=EcdL60ju2tlc+evQRAiohy8i/B55da/LIVUnfE0yx4eo3kD8hSs/KlBP+ZUI+rU6vU4w
-	 ZPzZY14QDrSoMSw9zkPiSPIqIw8qtw0yWQT0GgG2wlcigdhAu2mOvpvFcyJdctQM1pWsD
-	 7Q8VckEciy46lB+y5Ni8LjWJ7V/+RtGw6rLdYOoAmE+uNV8KixDD7ciODkQH5dScP118V
-	 hBYRJnqNshVcPnyB0VcfC/KGx3GgpucDTmlZD9sdbq+MW90sX/TLZLyj4TlDVTC9TzhOq
-	 FRvTcU/xsBTm/eFoUUEMXTfkECTadfn9rD9Fq+1u70jhYuZs3G/CKami73ip4ypeCsw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796498229;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=dGFPQSq3zRsGAxK0CLbtvMusotnOjn/wZkpl6SdLXaQ=;
-	b=Yenvzrcbdmp8+oDLjrs1KtUFdvELStRO17aUnPXXssuDdMzeBsuBk88r5kBPcJiDzDsy
-	 MXElSCIgnVKUT2O37EPiGNJkdX9LMgx1J00KYit8INuqxYbgMPfl8qykQMpJ5qzMLhcSG
-	 kCULF5Jd5LpC8sASE5VNOGsbOUEnYyRI7k8QtnE4xroRXNz6GTCIrri4YnV7PkKdiXhza
-	 Xxk4FqTQvHC25EQ7odStDVWGSkVIHdny8KqOVah+HeuHU1WuZAO1AR09gJ490sO++snez
-	 XncwNaO2Sq0Jn3uvn+TfllYFUtAaEfNeAHASaXlF3roBuAjqn54BFERxM88GKLVNN9Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=QOgXxyLa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796498754;
+	b=IlhAGnsO+4i9w8eXx/XF8GedHN6U0EAYdfY/11Iqww/SLSUGe9jW3GV7LFIfFJAwesAa
+	 2i5qmXaOx1/G9WdNPKI1tqYMxYZ20oPmouRjc4wcTD7pQzkXoOGV0ZsOCyQzWQFjuk/uh
+	 ZsruCg921YOcK859T7ADAk2Uc4czfZptwxrmt6wCVicqIhhrz/+BuAM8XUsEyPbIC4EKA
+	 5CMWw2v9yMxNkIfElk7YlqvuMxn5TuxdgFPX95no0+lgrGNKf/NSrUbj0G9CwYa75Kwgd
+	 Y6cJDf4hkw+4E4jxDoTzQLtE/l3q60BFvw98AcL1tcsdiN9RPl1swZienfw88vEEEVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796498754;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=mb8vMepo+YZ+nyo9/rB6xvwtHXVVYnWYKKZNNGU4/L8=;
+	b=F4Ybc1p83IU4qAYqEeA+os3TNhB+AjMTUx0U5qxoqNLhmPRy8k0QxRY1R3JiwhusPWSr
+	 d87b56RTqL/M5hS4V9LWNdzzeV+bKwFi+icsTYVq171dKCRGbTUg9m7CW24PZPEjLSV2L
+	 IXY6UAGoWEB4ZOZhujCA/meMMeucSa13sWvbX1nHaabIS1KnIPnkvldaPYn4jIuNWveAo
+	 UnYCFadzCSoECMqUy84pER4ox250x1Gqj1V4MgVYmVeATUJJWCet6YCYQRsFO8VCqewDS
+	 ynsRRKeVDYhJi/mLCAvkkt5W/c6xBvsWJFPVqdUgowg49lSS5P4i1dPjG8C17vJDN5A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LH7Qv2Vv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B3BD606A31F;
-	Sat,  5 Dec 2026 19:17:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B3BD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3466B606A31F;
+	Sat,  5 Dec 2026 19:25:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=QOgXxyLa
-ARC-Seal: i=1; a=rsa-sha256; t=1796498219; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=SPnU7Z3J2mzaTz0XhgIQaBfn4TQnRWL1JhH2lTcqSHw5QADclZ3ln7LPbnD9eObd1lrbqyyeZB3X8D2hZzCQoZ1BIY1t48lRDTDOVRpPUyRZ22KalW7/DXwiJ60yNWTSfjWRDuvlhRMdvq7lF9JuDYr83H6aBrenzbjKDKUHUxw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796498219; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=dGFPQSq3zRsGAxK0CLbtvMusotnOjn/wZkpl6SdLXaQ=; 
-	b=N5Xiatfusk+gfUZ9aIzmPQ6XgBit+47ioMGVa5VkmPFMG+2lMjIYCGmIF6/KBx7+DHxxrIDqB1bXzoxL3MRPtX2WWQUA9REK/7PoO2NbB3gMshu/ZIdr8/ckYndTJ2waEq6GGUB7mTaju9/brqA33UJsFlh8G1oQQ2oziTXbAEM=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=QOgXxyLajgTuwvsgWGCVA7GoXQVn2RpsEn5qo91NX8SN9un+TNs3qt/WgyI3Qw3Kq1WvxoP0rvz+026dcuI3vG/v26fPDz+bIvjIRiUiZ5NHlebD/qshB3+kwImcwzC9TyKWzT7Jsd8AuVf9KZRtEeaNaNnAjAHqnCu5EmCh+AU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=dGFPQSq3zRsGAxK0CLbtvMusotnOjn/wZkpl6SdLXaQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796498217776694.5681650973523;
-	Sat, 5 Dec 2026 11:16:57 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id 1F38518205E; Sat, 05 Dec 2026 20:16:54 +0100 (CET)
-Date: Sat, 5 Dec 2026 20:16:54 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: armandas.kvietkus@proton.me
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: power: supply: Add Maxim DS28E16
-Message-ID: <axRfr9kXLao8ak_d@venus>
-References: <20261124-ds28e16-v1-0-bed431df0578@proton.me>
- <20261124-ds28e16-v1-1-bed431df0578@proton.me>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LH7Qv2Vv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250741F0092B;
+	Sat,  5 Dec 2026 19:25:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796498753;
+	bh=mb8vMepo+YZ+nyo9/rB6xvwtHXVVYnWYKKZNNGU4/L8=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=LH7Qv2Vvq67f/1Qr+vUb2ZuUX69g/qbbD1x8V0ZwB8CcRoknOxIvUMBbU8nBU1a0+
+	 mutUQ5vPc/+19IzSQk84wMK8qlb/F6GHW3Z9NRrwct92NqnX383vV94mUMtag4VEH0
+	 RZjTbBUpffFF+KJ3oI/qlDMO9wrsH05g6O+4f/C46HjthQSZwuYOQZdMBaPLf8nxMM
+	 fpCiFHcAZcx/VVZECsFJXUOJL555HeKQgZch5GMxlte9eDJ7LEMoShuffCRO1o/U64
+	 BGf8w0SgOr5caa2gglys/B6TQ3AlEjybISh5GvqxaOZN09WORvQe28UV07x8lvzC4M
+	 DNEGhvfgrusCQ==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Alex Elder <elder@riscstar.com>, radu@rendec.net, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: Daniel Thompson <daniel@riscstar.com>, p.zabel@pengutronix.de,
+ mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ danielt@kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] irqchip: introduce TC9564 SoC MSIGEN support
+In-Reply-To: <e6d494d7-e557-484e-8b0c-848539e28239@riscstar.com>
+References: <20261012190245.3988619-1-elder@riscstar.com>
+ <20261012190245.3988619-3-elder@riscstar.com> <871p8vvx8x.ffs@fw13>
+ <6c3c21e0-e499-4b6b-83b9-b4f63e6c9b7e@riscstar.com>
+ <e6d494d7-e557-484e-8b0c-848539e28239@riscstar.com>
+Date: Sat, 05 Dec 2026 20:25:50 +0100
+Message-ID: <87tskrlebl.ffs@fw13>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,124 +63,114 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rcamecdhy5xkzjsf"
-Content-Disposition: inline
-In-Reply-To: <20261124-ds28e16-v1-1-bed431df0578@proton.me>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.487.71
-X-ZohoMailClient: External
+Content-Type: text/plain
 
+On Fri, Dec 04 2026 at 17:46, Alex Elder wrote:
+> On 11/9/26 4:37 PM, Alex Elder wrote:
+>>> You want to use generic_handle_demux_domain_irq(), which allows you to
+>>> actually implement affinity settings for individual interrupts.
+>> 
+>> That sounds better, thanks for pointing it out.
+>
+> Implementing affinity for individual interrupts would be great.
+> We have a bunch TX and RX queues with independent DMA channels
+> so it might be beneficial.
+>
+> However I don't think it will work, and if what I'm saying
+> is correct, maybe you can guide me toward a way we can still
+> use something like this.
+>
+> I'm going to reproduce the core of the function, with
+> line numbers, so it's less split up and easier to refer to.
+>
+>   1  chained_irq_enter(chip, desc);
 
---rcamecdhy5xkzjsf
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 1/2] dt-bindings: power: supply: Add Maxim DS28E16
-MIME-Version: 1.0
+Missed to point out that you should use
 
-Hi,
+       guard_chained_irq(chip, desc);
 
-On Tue, Nov 24, 2026 at 06:43:20PM +0100, Armandas Kvietkus via B4 Relay wr=
-ote:
-> From: Armandas Kvietkus <armandas.kvietkus@proton.me>
->=20
-> The DS28E16 is a 1-Wire secure authenticator found in some battery
-> packs. Its decrement counter page holds the cycle count of the pack.
->=20
-> Signed-off-by: Armandas Kvietkus <armandas.kvietkus@proton.me>
-> ---
->  .../bindings/power/supply/maxim,ds28e16.yaml       | 39 ++++++++++++++++=
-++++++
->  1 file changed, 39 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/power/supply/maxim,ds28e16=
-=2Eyaml b/Documentation/devicetree/bindings/power/supply/maxim,ds28e16.yaml
-> new file mode 100644
-> index 000000000000..b381bdf68239
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/power/supply/maxim,ds28e16.yaml
-> @@ -0,0 +1,39 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/power/supply/maxim,ds28e16.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Maxim DS28E16 battery pack authenticator
-> +
-> +maintainers:
-> +  - Armandas Kvietkus <armandas.kvietkus@proton.me>
-> +
-> +description:
-> +  The DS28E16 is a secure authenticator inside some battery packs, for
-> +  example in Xiaomi SM8250 phones. It is connected to a GPIO that is use=
-d as
-> +  a 1-Wire data line. Page 2 of its memory holds a one way decrement cou=
-nter
-> +  that stores the charge cycle count of the pack.
+instead.
 
-=46rom the datasheet [0], this chip might just as well be used for
-other things, which should be mentioned here.
+>   3  status = irq_reg_readl(gc, INT_STS_OFFSET);
+>   4  for_each_set_bit(hwirq, &status, HWIRQ_COUNT)
+>   5      generic_handle_domain_irq(irq_domain, hwirq);
+>   6
+>   7  /*
+>   8   * Clear the MSI flag. Most interrupts within TC9564 are
+>   9   * leveh-high type. If any interrupts are still asserted
 
-[0] https://www.analog.com/media/en/technical-documentation/data-sheets/DS2=
-8E16.pdf
+Most? Better all of them are or you are in trouble with handling those
+which are edge type via handle_level_irq() independent of redirect.
 
-> +
-> +properties:
-> +  compatible:
-> +    const: maxim,ds28e16
-> +
-> +  onewire-gpios:
-> +    maxItems: 1
-> +    description: GPIO used as the 1-Wire data line.
+> 10   * then clearing this flag will cause the (edge-triggered)
+> 11   * MSI to be regenerated.
+> 12   */
+> 13  irq_reg_writel(gc, MSI_MASK_VALUE, MSI_MASK_CLR_OFFSET);
+> 14
+> 15  chained_irq_exit(chip, desc);
+>
+> The key parts are the loop on lines 4 and 5, and the write
+> on line 13.
+>
+> Your suggestion is to replace generic_handle_domain_irq()
+> on line 5 with generic_handle_demux_domain_irq().
+>
+> The two functions differ in that the "demux" one calls
+> demux_redirect_remote(), which is able to ship handling
+> of sn IRQ over to another CPU, via a call to
+> irq_work_queue_on().  If that happens, the redirected
+> handler completes asynchronously (right?).
 
-If you are missing features from the w1-gpio Linux driver, you
-should extend it and then properly describe this as device on a w1
-bus.
+Correct.
 
-Greetings,
+> The bits in the INT_STS_OFFSET register represent 17
+> possible interrupt conditions--8 RX + 8 TX DMA interrupts
+> plus a general MAC interrupt.  I suspect it won't be
+> unusual to have more than one condition pending when
+> a single MSI interrupt fires.
+>
+> The problem I see is that the final irq_reg_writel()
+> call is telling the MSIGEN hardware that we have
+> finished handling *this* MSI interrupt, which implies
+> we have handled some number of underlying conditions.
+>
+> But if demux_redirect_remote() queued an interrupt
+> condition to be handled on a different CPU, its
+> handler might not have completed yet.  And in that
+> case, we should not issue that irq_reg_writel().
 
--- Sebastian
+As your input interrupts to the MSIGEN IP are level type according to
+the generic chip initializer in your patch, the obvious solution here is
+to implement the irq_chip::irq_pre_redirect() callback, which is invoked
+_before_ the redirect.
 
-> +required:
-> +  - compatible
-> +  - onewire-gpios
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/gpio/gpio.h>
-> +
-> +    battery-id {
-> +        compatible =3D "maxim,ds28e16";
-> +        onewire-gpios =3D <&tlmm 25 GPIO_ACTIVE_HIGH>;
-> +    };
->=20
-> --=20
-> 2.56.0
->=20
->=20
+static void tc_irq_pre_redirect(struct irq_data *data)
+{
+        struct irq_chip_generic *gc = irq_data_get_irq_chip_data(data);
 
---rcamecdhy5xkzjsf
-Content-Type: application/pgp-signature; name="signature.asc"
+	irq_gc_mask_set_bit(data);
+}
 
------BEGIN PGP SIGNATURE-----
+That's unfortunately a redundant operation as handle_level_irq() masks
+anyway, but that's harmless. This can be optimized and probably replaced
+by a generic implementation. We'll do that once we have a couple of
+users and can see their requirements. So far they are straight forward
+and very much the same. Let's see.
 
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsUYx4ACgkQ2O7X88g7
-+pofCRAAnVb+6LzLN1DhO7FgcnYVd/qDgYB5IYZ8/ToNlIHKNUAm5I/EtknZI37N
-05R+q6zl46UYDXxpbLEZeQepDxRH30mGpp7vAC7nh7P5UOm4gCdGgE1zNViMjNbv
-m3F2V5QxYYn6Me5OekSMpj4zP5tpR5UqqrtrK8qkVijhnZwdpDHBW9KSBJXbxtVw
-qEkj9Sfg6N8RnaKRZRLXENXQGOctBIn5LW7X3am3YUTr8uRmQpyzOLQXKpFhr95o
-jdeZYtwi5+8W4CihT3GuulzEEtYnAeVK5iT285q9F0vUPpO2ndoM+3O03f/s/hpT
-51ayD2yhBWecfDZm4iND9ZW2/tYeUtXFGL0EamK1LLqYtHPHF9dD+ZxJkUwdBtFS
-3gg8nKeJo9w3fBo1BnAQw3itFwi/D9nLFJsCFDvr3QuWnl0Q84tLjN0ImfHxzv4U
-/kS5PVJDMqxk/kPmErZTVvv7CR2iYUaZ0+lswIuzOZxfaHRMP4R9maei37LNBnwZ
-2hO2kc1BMYBFZ+2ZwqDtA5utIr7+dAtERu28Mf5N76vUt/tqijpu5A/w9xd7yuzU
-ZAnL0/ngn+G0OlWbXGdsshybxpZYEd6NA+cjQsPDQ17zXa+NmzW5ZNqOOH9nDo5A
-QXgjNTD/sRnhjhSca1FsDkkLviGGR/A7RAiZKzYrU/+ONUv9XOk=
-=DE+g
------END PGP SIGNATURE-----
+So if the interrupt is not yet handled, the input line is still active,
+but the masking excludes it from the re-trigger condition of the MSI
+output block.
 
---rcamecdhy5xkzjsf--
+After handle_level_irq() completes (either local or remote) the
+interrupt is unmasked again (if appropriate) and everything works as
+before. If the interrupt input line is still or again active, then the
+retrigger logic will send another MSI message.
+
+That's not different from how temporarily disabled level or threaded
+level type interrupts are handled.
+
+Hint: You could have looked at the two in tree users of this mechanism :)
+
+Thanks,
+
+        tglx
