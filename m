@@ -1,105 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796430129;
-	b=ejTLlp5VSP0FXBoyvCr8EMQGW5x3q06/9M5IxTKKlUWEzib+QOLjFJ7dgtLJtH2obNGV
-	 ILHTzgqOaraYVW6rWxbl/YOyU4N19KK+a2HTkZWXTDoFG/ImNWfzQ5Yd2p/OeG1t4+r5F
-	 +vWr/OaTJ7m9zaOqK01L/wj3oQVpOhcEHU+fZJyP4H3MwodPU48D4tiA+Mxl5h7EXAJW8
-	 Rqj2rQHh/FNx9AeT40OUZ1my+39ETTtMvpBQFS3nJISMpqs40kB2UvHr1cvREsenCkeuo
-	 sFreYR2NppjRwfhajjTgexxetFABvx5SlIDJ65zjkprNlv9JAYudLx5uRgSYDE+hsUw==
+	t=1796430135;
+	b=O4dPrl/hgVkHC+ifmU2b5LOdz4nMyA29Vrbv+t8jqt0KqXuu0jBEQwvoRwhgLXFCuGq+
+	 +LVxMa+HaSxPXE1CYtcJbDwpfzuvsad4sh41pmd6aHG/b+PNVeCdJZCyeB4TG8JoJRr2K
+	 gnnRYYkbfIiap1ddZl5adD85ck7MBpgxWq8WueNrYqqZzUom0+IEOIJxmrSpXTeUKDZaS
+	 Nnl31/dv9AbCFObky+Cji8vVIKIB3hW6dpuRTWABHoU0pYIxMfvcn1Fjce+cwp0+wWts6
+	 xVqvLDzx9fwAKIMcT4lp5HnV82mzpG6GvnniWa3XWlPlN66nu0pgIbi0T4ZIFu6lfMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796430129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796430135;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=/LwRpu2qVHVOSfm6uRGS4YtS7NNi5Ops/PpaMsb+ArY=;
-	b=CbXtMSBq/8x2vgqug7QZA9DpGowt1Yays1rXaxr23O9gTVPKoti3qjH0+O0CTYeoXWXE
-	 sZ7E3lTJd74TGgjADJapD1qJy3ii/TLB2c+6gKsTcDIIoaSvpOToT0h+mzxmsVcWdEo73
-	 HjUe2EutRdYZWwzNi4kgmEy+dxUAJzePT4YzDTwcF6k1/I2UZA64CeS6UgWS3wDPX4je3
-	 NIxgLiQ/yhO8KHXM0QPMVkzuaUcCtg5leEFdTwpvckZuA3gE2OBwVIChAqJBexQb6pjzU
-	 MtH2LHPkVWdw+WDNtqv7HXgvoPQppy6Wwiv8MEuk6juHbkZ8Fq2Cv+Wgr1cIwL/ol6Q==
+	bh=h4AC99SLdPiDQMppdoQqhfmn5if1Ps0mceW2NFmb4B4=;
+	b=Gflw1Ic6dHl9oD/xQCi7yDUkC9GdQ7l3Opc0naITRojsmgMgB2xqZjxzZ5kZt4ngVsGD
+	 uENb89r6FnBSd1StQ4Yr8K1lzGzrzXq83snrlX4+jJpZt1o7fwslZhqEyI8rpNzwtpxVG
+	 IFAjPVWujgg5AGmbmeXkK3iNE/HM/Iub5EH4b7o7NePJY+a9uMDNxKCQQJ7o50nTjHM3i
+	 1XPPmjN34zQCtbokvnmR6KaBbLHF7umTgBRng+XUGd2+2hGNLm/SAiGipJC8aMiipI8jU
+	 bPhcnpKY/QgTwdrLbfnujJE7uIqWrMLo27HLA1dWpGPaoL01WE1roYu66/O5m11y/dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Tcwa2TZ1;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZCcWLUi9;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nnFl6E9u;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WU0isupp;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ABA1606A330
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 00:22:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ABA1606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E9B606A322
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 00:22:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16E9B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Tcwa2TZ1;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZCcWLUi9
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4Lbrg83647195
-	for <devicetree@vger.kernel.org>; Sat, 5 Dec 2026 00:22:07 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nnFl6E9u;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WU0isupp
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4LbrB1267434
+	for <devicetree@vger.kernel.org>; Sat, 5 Dec 2026 00:22:14 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=/LwRpu2qVHVOSfm6uRGS4YtS7NNi5Ops/Pp
-	aMsb+ArY=; b=Tcwa2TZ1OwHmsTO+2TZMitmAGKxrcaX0YnHaOsGp0/G+CQ5tOBq
-	Ru5QKi2tLWkPpBYHbXu1L5tqn5k0ZGqzob4NwTTPTw3lm1hhJ/sqc/9N1OZoqKYb
-	nflJdKaGKUdISsbZf9wsX7bpPYA15U6Zb3mAYW6FrAKeJ4ZGRaEANSFvIpVlKrwg
-	HHf0BEXG6ODajhQ5i5SAm9P7ZrXVXIkGpOpWmpDXw7Hk+3miKMARsh8RDz2Q6FcQ
-	zeSkhKhitFeiGIjZV9Sqgn+TlG1AQfAFnaqszKglzgn7zwlWncqHwaiNugxQZXd3
-	cz2Vau37m2BQB6FFcApHVzSVqtn3Nm1h0zg==
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=h4AC99SLdPi
+	DQMppdoQqhfmn5if1Ps0mceW2NFmb4B4=; b=nnFl6E9uUwXytbK0cmLZcRApxxB
+	USfOYOcPRoyHxgh7zEtEAHlnqCMA+YZ2gPJfUAC80mAnN3XJ1QEM2UgDvcygsm9s
+	K9D6/Xvzaf65oLg61CzSRwFrLdTPsGhZHoZZbigaVuWJ08DitP42AXnrNs0Q+qKf
+	iRfjPbDVA+BrGUXXAk+KwksZmocfDtQfXNRPJrvStrvjCVVk9huznELJsyQUMtAe
+	dSuVNOY1GO+vExwgdz96SMQ5qBba+SeTK3zDQ7PKMXOAYDKbGgJjvSI0oEHj6/Dm
+	IhfKsc/SVwFf4FSq8DlkV+niYaG8Zu0IlQ2GF9ldNJoSSUTQ43htIDWqhag==
 Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jc3tv8ps8-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jc3ttgpf5-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 00:22:07 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386c3309469so2708322eec.0
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 16:22:07 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 00:22:14 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-387568f8f14so1471466eec.1
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 16:22:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796430126; x=1797034926; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/LwRpu2qVHVOSfm6uRGS4YtS7NNi5Ops/PpaMsb+ArY=;
-        b=ZCcWLUi9j6IPOX9mA4ws8xXlCO9CEIh2ZoYVeSyO/NrTnMrWdk9i+nwpPiXfMx4fbi
-         pMFpPV0Os96JXgKvgnIFZ6k+FU6r4bJ/aaWreg0BMApbFhhmblgobHCJblOVx9FIQAYr
-         dpB4Go2yZ+TvG7pY/45ytLSCMP2wSKuhdQtarfJSHDR3eljruZN7z9jIJYU+vWgsHij4
-         LytOn3i8W7P9NxUCJLtJx8HuGWxPLkSJaZ30cNWDn6Lx5rn+AUdGGHZ3ro6ovMCeOIz4
-         slkoB34xXTmjADYsSAwxs15ic+9GR1PbIuerC2OYnIn45BvoCXqlwpZ3n22GVqSR8y3a
-         htjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796430126; x=1797034926;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1796430134; x=1797034934; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/LwRpu2qVHVOSfm6uRGS4YtS7NNi5Ops/PpaMsb+ArY=;
-        b=d00p3rHMieVRAzwdRVeA0ToH0JmoAM01GRyd7Gb95mGm33SlvZTtkFOd+pKHdDwEV3
-         mnCqF3SccX5X0yGoIEQH75iQqQ243vzqYw1F6IE4u4xjjY3OrtUDmXxRTWS7bkLjxPPI
-         s0RjPYOoeb828fVc4VbFfWZdk3apQn84NtzQMK+CNqrU+iElC1wowYWwz/y3cdKBArmA
-         ZwY+dGJd7EX3ISBPKjiTLAg4suY4OM4IykGhnceBbHdhtgBL4EIW2OJuW/ut70xSWxD4
-         SQKsV4oJJ2jH5fGJS5N60bjEWOqOJrSIqJ9E1Lyc8b1YPTeZluKOdIakBEYy24Nccbtw
-         W//A==
-X-Forwarded-Encrypted: i=1; AL+hErGCyOd9AQGIteTj+g+M3FauuokiIS3kyuOq01uraqlZLA2hQylQ8iT23qfsOnv+Psn4gLl0T51OwwTO@vger.kernel.org
-X-Gm-Message-State: AB4q+uERbJpIftcRSq2v4MARkXkLx9UyNiI8PNKApmTQiuguw2jGIYtj
-	sFQ1ua3BGYigPuPKkSMWlHF8e/f8c8rb4ekAxndvdtIAUtlJCawVB12vPN+afwoZI45EihPw7c3
-	PBKAHjfYxF49nPUyy60SBWwbPAx+oadRKqNdd67lBTQyktySi7ssMQPnKRJibxziw
-X-Gm-Gg: AZFdTZcV+Lh8/r3xFc7rqIwzSmyH4uQUSnieFIQgR/+WibC7cEGw+Vm9GzH65xbhOdC
-	AUJF43mDDobgkMqaF6sz19KuwQhfeMZzj9BYffir4eJRvl7k4fBsskmZpE32kljPWVM/Du+RGyH
-	ogswrhBZ20+A5pCHfOumE39D+uuLyQCGmQq9XiROVvj/sFzzHVjORx8NmjxpPUWh6yj2nivNeXQ
-	YD5pLuXO5X1X+b5YJKU/Ali/HHDFUvXaH6otd4AjG/vilRz6KR8LwTnFGqAbfFd1D8Lj/3E0F/c
-	we6DPhixsHOW1psCQ47gZjxZh0KEVX/95o3Lg+xRQEVJccwu9ITXGLoRRiT7tD6JnkNRqX2SvbD
-	4ZFb/6xhHVX9REF5Rv8j3Sn2yrPqI3zeyu8yl9DOX1twvY43S9DCg2kR9HXodAGJYpLL3jB0JxL
-	8g
-X-Received: by 2002:a05:7301:618b:20b0:387:4ec4:82ab with SMTP id 5a478bee46e88-38751fc2c36mr3045254eec.3.1796430126084;
-        Fri, 04 Dec 2026 16:22:06 -0800 (PST)
-X-Received: by 2002:a05:7301:618b:20b0:387:4ec4:82ab with SMTP id 5a478bee46e88-38751fc2c36mr3045227eec.3.1796430125444;
-        Fri, 04 Dec 2026 16:22:05 -0800 (PST)
+        bh=h4AC99SLdPiDQMppdoQqhfmn5if1Ps0mceW2NFmb4B4=;
+        b=WU0isuppVGrGoEKSNc+dm2CXWUjBATKx6TkKIBCs9Xwb/G/eGhlcwLlBUDW732mZWi
+         Pk4MwhFLRqUntpb02W+mbMxPZkGY1VDxGuRbRj/WwMEIwOp6qfLN8NzDYMEAdNH28wip
+         hAUYpcTZ1hY8+UDe4tsyVCCt0Pk2VrtXF0epJ30osyTyCrS/9Zie1UVs36sig1E5sliu
+         4PLgNkvuLZBiyIDctM052LnV0n/eB1pa6diLfmD6u/q5L+OLYBHFUzU5DoPO/HWEb2k/
+         FS8rs+cQ+nM62cUacQPEIj796sdC5iyxL1EpQV/Bi2Kfj5UbWy0JjkUYlQ4q6FoNje1H
+         NZrw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796430134; x=1797034934;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=h4AC99SLdPiDQMppdoQqhfmn5if1Ps0mceW2NFmb4B4=;
+        b=z5LcUZDYDFHdH1SWcruH67tSyXVJdeiQilL2lKtZzhogcx1YcsNlXnhf9m5g4t6F+t
+         4yJ7ut1Yr2428ndY8pD16oR6IgyUr9kZ3Ti6OBfbm4md3MKwbXStJCe9q5Nc03Kg8KnL
+         2WFBO89g4lh4WdQcG/g/aRdHBx/Dxpo6WPubO+thBaxGENzaX+eXu3tmmpTqN+GYCcON
+         qIu24QdCSK4es30mfIP2BAQLYc9/NKRdAnEUckZJ/4xXGz+m+ksTh3UZPCa4Y2GKZiox
+         mUVtKYWptE4XltbPUepDYpZ68gaoMCSY1E+GGmXT17bB+11b/5jIpnzv+ZqHyNGs8C0U
+         3smw==
+X-Forwarded-Encrypted: i=1; AL+hErFJWkyK7XFBAZSqTJlutsqEnaMnnYlZZtFXEo0hJQ9+8qldqQL8BMb+8Oqem8MUuaxt4Y9OQyXHEl8m@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIm0TvJciWLo22RwUdbutqO0NG46SqtBqwmhsQttocjO++lLPI
+	rAsEMojg3iNDd5ms85FHWxKSEIGO2vJtRG82NJ+fes3JcCpxS5W4cjO8BKpcpSsmz5oxU9hnu5Q
+	SbYP96cNhJlYm9EmSGMM+dwz/b4UJYXzpI7EEzvuDVAKAQqWl9J0LL0HQ5AKVp3PBbY8ahsab
+X-Gm-Gg: AZFdTZfgt+hecjM75O215DUSzglD3ufmzBvxi/gOBufF3f6WbmWN7vKY6Ee18+vKgYo
+	4bS6+yvvwlGceMzSbV1W8hpMewpnFHbC7Eb+Ebx08UKKKuXRTQpPTOaXXD1qVfeW/vjELnhHCLz
+	fWl3YpWarLgs7cnyHtTTbvV18StGBlB6gFvH9BSipwuvmGmngT23f9Sb9ZNwpYr/xdVdj72amxZ
+	vpEMC+6ktiBpTh9WKcbstIf9JDFTqBZHD1KdZThCOxAhnlw1CY/+hSJlWEkpx3MfWQqo8+aZLjo
+	dHu+nwEiD7MiHJbTbjduAt89x2T/g3ARtLJplOlw5wMTeaAc8POAMBXQZNryCtpV/mTvSk8NkhN
+	hCB17Vk/GXTURF9dl6dzJj/F3OlaXib15gTPjOJO4qaoozAchpuThHGmS/UavWJLXt9+klQKgL8
+	sO
+X-Received: by 2002:a05:693c:65d5:b0:387:44b0:947c with SMTP id 5a478bee46e88-387521d138amr3587339eec.42.1796430133631;
+        Fri, 04 Dec 2026 16:22:13 -0800 (PST)
+X-Received: by 2002:a05:693c:65d5:b0:387:44b0:947c with SMTP id 5a478bee46e88-387521d138amr3587309eec.42.1796430133002;
+        Fri, 04 Dec 2026 16:22:13 -0800 (PST)
 Received: from hu-ahari-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm16370025eec.10.2026.12.04.16.22.01
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm16370025eec.10.2026.12.04.16.22.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 16:22:04 -0800 (PST)
+        Fri, 04 Dec 2026 16:22:12 -0800 (PST)
 From: Anjana Hari <anjana.hari@oss.qualcomm.com>
 To: ulfh@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
         adrian.hunter@intel.com, anjana.hari@oss.qualcomm.com
@@ -108,10 +109,12 @@ Cc: linux-arm-msm@vger.kernel.org, linux-mmc@vger.kernel.org,
         shazad.hussain@oss.qualcomm.com,
         manivannan.sadhasivam@oss.qualcomm.com, nitin.rawat@oss.qualcomm.com,
         ram.gupta@oss.qualcomm.com
-Subject: [PATCH v2 v2 0/2] mmc: sdhci-msm: Add firmware-managed resource support for Nord SDCC
-Date: Sat,  5 Dec 2026 05:51:48 +0530
-Message-Id: <20261205002150.2655647-1-anjana.hari@oss.qualcomm.com>
+Subject: [PATCH v2 v2 1/2] dt-bindings: mmc: sdhci-msm: Document Nord SDCC
+Date: Sat,  5 Dec 2026 05:51:49 +0530
+Message-Id: <20261205002150.2655647-2-anjana.hari@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261205002150.2655647-1-anjana.hari@oss.qualcomm.com>
+References: <20261205002150.2655647-1-anjana.hari@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -122,85 +125,153 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: BINx1EwQIV9PNln3nSeNSqBi4C_AQeU-
-X-Proofpoint-ORIG-GUID: BINx1EwQIV9PNln3nSeNSqBi4C_AQeU-
-X-Authority-Analysis: v=2.4 cv=avAnmiZV c=1 sm=1 tr=0 ts=6b13592f cx=c_pps
+X-Authority-Analysis: v=2.4 cv=DvbDa2/+ c=1 sm=1 tr=0 ts=6b135936 cx=c_pps
  a=Uww141gWH0fZj/3QKPojxA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
- a=-G20AFQS6myY4aoz9Y0A:9 a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDAwMSBTYWx0ZWRfXzyQioObGxdyr
- xRUYulE6dX5FIkypeuimxUCPQ230DTqIZ+5Uu8rY9PBA2ThfAxHjp+za/ql4qA+WAH7uHWKChkz
- OQB3aXMq2TsEsC582+O1b7y5Tq1veYA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDAwMSBTYWx0ZWRfXwvVOGdLuPjlh
- 0NyZ7AYmtkeCQSMx4YWE8m8QFJH9YWHsoTId2VVawk5Cr+5iGbEVA3ezYgSd1ybVB7c2brKYgJE
- b745Z2tqRbO8P73lrkxQWZ8zwZpFPTGu/Xz0M/MNAjKcXG++gqVc0CKSb3rAmfRNhMSuXILbBLM
- olhIRKKq+Es8eTVxToFqUjkIwcdbeNgqq8pvY0jyiCgmOSJgrVZS/NusPfjzTEURsSEclIIzmc4
- T1HSywu2IF6ehoqJPvg/qxdBh20CzNcGWjvcfxcOl491i1PPtDiFS2xEtvDZD4+TozBdjrmM2sc
- HEjXY0hpfTdweqE0im0xYwa1YTZbbve642ZC8a5VBrYiOKjoaO1iXciwsmdVMK0GDd/ON1UMV/z
- f1C80MU2hDb/yBWtyyiAeXs2OjQUjOtBiBdmwFxSqROpfzbCeHcCkrIhQeZcE/yuQXXMLxpGjY3
- vj4M6ezu/AKVWOQtQJA==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=gEfo2CItAAAA:8
+ a=EUspDBNiAAAA:8 a=o3jdfBYt8dMtDUvNEAUA:9 a=PxkB5W3o20Ba91AHUih5:22
+ a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDAwMSBTYWx0ZWRfX54o/6GIqhDwC
+ V4pdtKtduLIERQMJMfBFtVVyPxb64eifq/TGn0pjhtYPjG0cnZFiBeVRQzKYFR6cLLfqLoZU6ou
+ dZ34Uk63mKi6gKa1UefpK8sLwjQt9a4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDAwMSBTYWx0ZWRfX3omcq48G0Nru
+ 4bumetixHKMzNWZZpJevv4DAV0f0mSCxiwcStWWWNM3gnN7qdSFUzrWYgFBNKHyZ/BdIsUeF69r
+ RFVLRZzqYoPC5HoyFTQzta6RGPRSr/artfiXagnQsRzW5ONz/EQ9woeImgX70kbND/BVjXlBMzI
+ Z+HObgYka6RMQNqThOxA0hrMWyAKCqLobj8H4ZAJwBXFxxcdxmU+G8dZzz1ZUtRk2WSZOv1ch6O
+ Lsj8zUkaOLrfoCMg/6oPuyodsJaCbfAVqOLESZc39VzmnWIWoUoFwLToHgrJSsMUOL/QSdEvbxP
+ kZyoR0GkppefW5aP8dJCexVM4fwbqOhFq9oD8dutOsYld5UoPieXBXMulzddwAi5RgXVciszNat
+ kTsbYB7XRh3SDWqoa/RzVqleJ6EmZJ23fw+pUMgjA71nGK87Gh4PyaMEtRkEV5WQGWLseq4U1b2
+ Mvk0LHaIhVBYIfnmzaQ==
+X-Proofpoint-GUID: pph9cVRde3W44EtQh4tMvniQwGtgUslX
+X-Proofpoint-ORIG-GUID: pph9cVRde3W44EtQh4tMvniQwGtgUslX
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_05,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 bulkscore=0 impostorscore=0 phishscore=0 suspectscore=0
- spamscore=0 priorityscore=1501 clxscore=1015 lowpriorityscore=0 adultscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1015 impostorscore=0 bulkscore=0
+ malwarescore=0 adultscore=0 spamscore=0 priorityscore=1501 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050001
 
-On certain Qualcomm automotive SoCs such as Nord, platform resources
-including clocks, interconnect bandwidth, resets, and regulators are
-owned and managed by firmware rather than directly by Linux. The
-firmware abstracts these resources behind logical power domains and
-exposes control through the SCMI power protocol.
+Add Device Tree binding for the Nord SDHCI variant of the Qualcomm
+sdhci-msm controller, where platform resources are managed by firmware
+through the SCMI power protocol rather than being directly accessible
+to Linux.
 
-This series extends the sdhci-msm driver to support this
-firmware-managed model. Instead of directly programming GCC clocks and
-PMIC regulators, the driver operates through two logical power domains:
+Unlike existing sdhci-msm variants, this binding does not require
+clock, interconnect, reset, or regulator properties. Instead, platform
+resource control is abstracted behind two logical power domains:
 
-  - "power": controls the SDCC rail. The driver requests power state
-    transitions via pm_runtime_resume_and_get() / pm_runtime_put_sync()
-    on the domain device, which are forwarded to firmware as SCMI
-    power-state messages.
+  - "power": controls the SDCC rail power state.
 
-  - "perf": the SCMI perf domain driver dynamically registers the
-    supported clock frequencies as OPPs by querying firmware at probe
-    time. Clock rate selection uses dev_pm_opp_find_freq_floor() and
-    dev_pm_opp_set_opp() on this domain.
+  - "perf": exposes the supported clock frequencies as OPPs populated
+    dynamically by the SCMI perf domain driver at probe time via the
+    SCMI performance protocol.
 
-Patch 1 adds the Device Tree binding for the new "qcom,nord-sdhci"
-compatible string, documenting the two power-domain properties and the
-absence of clock, interconnect, reset, and regulator entries.
-
-Patch 2 introduces the firmware-managed variant in the driver. A new
-sdhci_msm_fw_v5_var descriptor is added with its pd_data populated;
-probe detects this and selects firmware-specific platform data and ops.
-The new ops implement clock rate selection through the perf domain OPP
-path and route suspend/resume through SCMI power-state transitions
-rather than local clock and regulator management.
-
-Changes in v2:
-- dt-bindings: drop redundant "bindings" from subject [Krzysztof Kozlowski]
-- dt-bindings: remove driver implementation details from commit message [Krzysztof Kozlowski]
-- dt-bindings: document that CQHCI is not supported on this interface [Krzysztof Kozlowski]
-- dt-bindings: drop redundant description from iommus property [Krzysztof Kozlowski]
-- Fix host->runtime_suspended not updated on fw_managed runtime PM paths [sashiko-bot]
-- Fix NULL deref and PM refcount underflow in sdhci_msm_remove() [sashiko-bot]
-- Remove redundant pwr_dev RPM refs under PD_FLAG_DEV_LINK_ON [sashiko-bot]
-- Fix unused label fw_detach causing build failure with CONFIG_WERROR=y [sashiko-bot]
+Both domains must be listed under power-domains with their names
+declared in power-domain-names.
 
 Signed-off-by: Anjana Hari <anjana.hari@oss.qualcomm.com>
 ---
-Anjana Hari (2):
-  dt-bindings: mmc: sdhci-msm: Document Nord SDCC
-  mmc: sdhci-msm: Add support for firmware-managed resource platforms
-
- .../bindings/mmc/qcom,nord-sdhci.yaml         |  89 ++++++++
- drivers/mmc/host/sdhci-msm.c                  | 192 +++++++++++++++++-
- 2 files changed, 275 insertions(+), 6 deletions(-)
+ .../bindings/mmc/qcom,nord-sdhci.yaml         | 89 +++++++++++++++++++
+ 1 file changed, 89 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/mmc/qcom,nord-sdhci.yaml
 
+diff --git a/Documentation/devicetree/bindings/mmc/qcom,nord-sdhci.yaml b/Documentation/devicetree/bindings/mmc/qcom,nord-sdhci.yaml
+new file mode 100644
+index 000000000000..883a607accb6
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mmc/qcom,nord-sdhci.yaml
+@@ -0,0 +1,89 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mmc/qcom,nord-sdhci.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm Nord SDHCI Controller
++
++maintainers:
++  - Anjana Hari <anjana.hari@oss.qualcomm.com>
++
++description:
++  SDHCI (SD Host Controller Interface) present on Qualcomm Nord SoC.
++  Clock and power resources are managed by firmware through an SCMI
++  server, so no clock entries are required in the device tree node.
++  This interface does not support command queuing (CQE/CQHCI).
++
++properties:
++  compatible:
++    const: qcom,nord-sdhci
++
++  reg:
++    maxItems: 1
++
++  reg-names:
++    items:
++      - const: hc
++
++  interrupts:
++    maxItems: 2
++
++  interrupt-names:
++    items:
++      - const: hc_irq
++      - const: pwr_irq
++
++  iommus:
++    maxItems: 1
++
++  dma-coherent: true
++
++  power-domains:
++    maxItems: 2
++
++  power-domain-names:
++    items:
++      - const: power
++      - const: perf
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - interrupts
++  - interrupt-names
++  - iommus
++  - dma-coherent
++  - power-domains
++  - power-domain-names
++
++allOf:
++  - $ref: sdhci-common.yaml#
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    mmc@b84000 {
++        compatible = "qcom,nord-sdhci";
++        reg = <0x000b84000 0x1000>;
++        reg-names = "hc";
++
++        interrupts = <GIC_SPI 261 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 227 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "hc_irq", "pwr_irq";
++
++        bus-width = <4>;
++        no-sd;
++        no-mmc;
++        non-removable;
++
++        iommus = <&apps_smmu 0x1580 0x0>;
++        dma-coherent;
++
++        power-domains = <&scmi34_pd 0>, <&scmi34_dvfs 0>;
++        power-domain-names = "power", "perf";
++    };
 -- 
 2.34.1
 
