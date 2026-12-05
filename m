@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796490412;
-	b=3kPYfxjcO6zuHfaeCT8Bkk0gnNsPtXrza0BMvDi9pfhirGe9TBSVIg+t80ha/vwudLoi
-	 YiIb/xIaNLjMMTPZqjetIHr5/8UYg7yoL7ZXAp1aJpy6Ad6xXozx+1pbiVRyLmwRP7OPA
-	 XoPZoV3m7WNwo9lpzYIEwNZdbMpPr2pVR39mId2dF7YbwBbR8/opl6KXFRE+5W8AQW7QX
-	 IyMGyVRngfJ2P8u17MZOtTCSCOCAqv0pVUsAiaCaACqzGIBTLQH7AAn8M7FT+nRVVAeMb
-	 2TRvYKeSq24lYYvwBB1dKwAUe+4Pk2WASol223FmoPNBPgrukjVkEyNZ6Lrjn0eCb6w==
+	t=1796490652;
+	b=wa47PDXvibLdilope9vEdwuiFxq7FtfWUK0yjaunvonSlXsiUF0uoOzkBoAQKwhqayc1
+	 MFdU0bQgJnU9FFOXiK+SFG1w0ryMYMwr16Pp5N1mNf5NbaNHdPb+a2e2JTPyWCBUe5z0R
+	 huYoj1fEfZS3BlgeqXGiYosezIuqwT2BHXYFPlfe6znex4AgtHn+NPZBLITztyIGOSc6b
+	 62jsXVSMcGUM7ggVHvOWeMIzZNCN33LKiT0B7K1krMreoJGmZ0dCkvJSryLqT8DebhwV5
+	 C2lOkgFSBb+c9u9/JQBD+41vPe4QYjN+Vp0wtJJUz21iMclGshZnMHstZJLszunKT8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796490412;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=JsT835/sQSQjxStupcKJgiQPNaGcBw/xTVu1hVPMlPg=;
-	b=nOHr0E8Snb/afgomxsg0zUdPlaRtabiJIVEktVx1eWihEKfkawRP1qFbCKUblAHUNZl8
-	 HEr3SDcUys00r2Ote4ZVlZ4wG85uLodkwZcTyi+3eBdNpnhmjwz9JS2don9MdewXF9D5K
-	 1gZW/8NIKCmM13oWJtAZ+smm59bYHko2x2I65m6p4QAcfiMRh2G5MqfD+lJwVydrNVtpV
-	 HtbYrdbwvqGP9u01fA9qn0GjHyVVuHOOVh35MBEpwP3e3+6G2iZdpNrVsvr8QVaUa1L80
-	 o6DXlqRPAJWajIT450t4u6b5wjFASMIEfDMUZugpGJVgO57xxplXtTvdJZVba0Cuciw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796490652;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=xZvSL5F/fts9zL4etwWE5TNv2LgeGlvr5KRfPcnI0Go=;
+	b=SSV5LdzD+wSRmbedBrp5Cd+2ValEJBJfFv21xJ2jxZm67k/swhmNEDFODQBsVINk0MTe
+	 GxZl2XhxnOajqVxcMDZnG1NfbmoV23jfeuncyXU0hbtG1ZFR1is8sPLNH55inM5VJGboU
+	 WkKeAKt28wDfHjk0TLGEI4eoOfmmAwcPIB+DzRXrMYtH9+omYepBuA4ob/8t3hJ9w0u4L
+	 C9Gbj3oOsE+r8bl8tnux8h5doeQwHjDWRSCfKCbXHwXpUSf/2oFi05AwHKNSdOQ8DMXxD
+	 dQ+aKY2v6shl23IKdAkEg2+CGWfeRbwLerqk7dIRAlENtzI9J67m/kEsD1+bV+K88tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iNaEqhPX;
-	arc=none smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UGFFWPHl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D362F606A31F
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 17:06:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D362F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFCB7606A31F;
+	Sat,  5 Dec 2026 17:10:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iNaEqhPX
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c15ccd7fb5so1187048e87.2
-        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 09:06:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796490410; x=1797095210; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JsT835/sQSQjxStupcKJgiQPNaGcBw/xTVu1hVPMlPg=;
-        b=iNaEqhPX1B8L9QfUD850U2kCrM/iblai9q7RyHw4IxzUKopvyIiqc540ClSR8UVhxj
-         AI2inFv2SGrK8aEqXQQru119JS6WD0Rb3WhNYj0/VonjEymWJaNIz71dRt1kUTqCxBXg
-         OONE+1THBcghK37xkWmHx8H/iaYoR3SQtTzh7hW4VXsZ6tl68JzvZpFqkEIT2mUaEkuJ
-         fudGluzXQfErC4aw6rf1bJIKLNxv5LspAteq44AQI3X1qtZ3toVh++RezaU7lL4+RrfI
-         a9Nno221uI4+3v2utw7NBmoPviu/OBA2iMsqJvU+C0BLMGGIEnoEYKK+4yq1PjHlTVLH
-         rKbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796490410; x=1797095210;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JsT835/sQSQjxStupcKJgiQPNaGcBw/xTVu1hVPMlPg=;
-        b=n1waBdOteHmdJsykIKygV1fJ5KqIrNTBwa93VVv2e0PRLgg8bTPQYteN+9Kj6fl0En
-         KueO/jnkgY7zv304nuQ5vEalsT+4SPlIda7Am6bSyc/Jppu8jKw8eNdUftX0+CYtP3Y/
-         39kUiYFivhsgEanjkAZjVqMxML6Xj3l3+4QEZ60DBRKU0HeR5USSl6A3FpXXG1p+D8zj
-         X4xpFK28ChT0PdLWQvfypF3H5wIyOePUzVpSmP/GnGe+dqsLUu+GexP3ykYxDV1bJKbB
-         l+uAzynb3Emjd05SSM6hS6fExAVydO/PF2HQlxtHKFG1UVOnGA8s5Yy/0BlHoYJQg+RX
-         RZqg==
-X-Forwarded-Encrypted: i=1; AL+hErEmH1LQjt7Ff1B7dwM4gOhHryMZqkKRemVqkFD8BhG8Nk70UURjwOPnX5U2Kcz6VNpqGL8t9GN8FiD4@vger.kernel.org
-X-Gm-Message-State: AB4q+uFodQt4/xA1xpcYrQeNG8DUqBIM0v5p/qXUyIL0YSQcmPMRinHB
-	mScJJsYIyT6WBbE1xuZFfn7ykS9DpaPNdHXlPkfHRtrdkdXP6wWMeSvf
-X-Gm-Gg: AZFdTZcSWwj/x1gr5lqE9WWdiubuH14EfdtXhXpJVeEYCM0AYRL3vKjq3x8HGW/8HjE
-	xOUAw59uLAqXVJbXX12I8vtFCmXoTkNWpu/xCXJLTcJRBxtN2/zMPmelCHj/sqS1MjwLu0LC8wW
-	BFchpdxsqJesxt954wm0loA/hk8b4hnZ3hS9oxVC8iR2MloIQIIQCY4vycSAhpNwxq3j7bBA5zp
-	edBgDim8ml6tIRq+Qk6Q347GWj4Mwn1EFlFNx1YpL6W6TstgLbGG1e8Djoy3PZGws9beaKqU8Es
-	+LRJc24cv1R+RoNoLSrb9WcE0iPQF6UHc942kkNYjIf0EtStUFBfN03PA5vhIjRMB0PL41BsKV0
-	AcJk7jwDXD6+POSclPDhvHC8gxgUWmfz6nvuylW0gcao/SUcF7JM92oJkK99G4/J5xiLt2IQxeT
-	PPsM8wwFKTctNWWECnq9LRSmeqoL951Y1thdhgNvxvbUCRA1rEnY442vALTN8d/kOiWeJsvuIaU
-	sVwEVfmCOz0aN3Zph9uo1BMgFx7kNP/OzBvb33IDKqMXmm+3eRwzyl0tmOyzUwGb7enrDOvbK+C
-	kyGHlcOUUjYKRYLxQb45qhGYGR3OcVgTFRblqH5HNTE53Bm3VzaG85rWjPdER+iFXuqTMgHEtLK
-	UjNMEfabGbjFAsjyf3XYxbIPMIkWiYZrFgwmQnLvEekNlJqOcjdb6hJl1peOH3NKKx8NRGSwkor
-	LWYESIK8XvSXTVQoDSnaL0hl4w3Pv7DyI=
-X-Received: by 2002:a05:6512:118d:b0:5c1:5970:ae1f with SMTP id 2adb3069b0e04-5c38623f73emr1393066e87.63.1796490409753;
-        Sat, 05 Dec 2026 09:06:49 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384a768e4sm1652385e87.43.2026.12.05.09.06.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:06:49 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: Richard Acayan <mailingradian@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: sdm670: Mark the ADSP FastRPC node as non-secure
-Date: Sat,  5 Dec 2026 19:06:34 +0200
-Message-ID: <20261205170634.1355983-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <axQ9n4L2KX6UYaKh@rdacayan>
-References: <20261205123947.1063981-1-gabin278@gmail.com> <axQ9n4L2KX6UYaKh@rdacayan>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UGFFWPHl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F1B21F00936;
+	Sat,  5 Dec 2026 17:10:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796490652;
+	bh=xZvSL5F/fts9zL4etwWE5TNv2LgeGlvr5KRfPcnI0Go=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UGFFWPHlpzCSIt4aj5Zs4+aCJR+0Izbi2Axdvc+U1fD2Vj1EzWlEw86u7jzdtuHbM
+	 o715lWEPksMVrQlrUQhak2u0wrTVQVAZEfoSP4oJM1K4OmvguE8ev7xUPRFaIJTcku
+	 0r0PP3tXED+hJ5xg8hLSTFUmoCGD0XhpGW5j0eLvsy/Q0ceic0K7enA+STpgA8l+05
+	 nGLtK5N/4lNeGioFdJnoR5BbCtBSatnr43AazCtS1SV+1IvjOSbRiPbkDj1mbmNUB9
+	 l3gbIYWEbr1VHv5x6mI321g6pSBxKqLtzPePapQvtvIFN0jIAwX0wNgnkdMmogH4no
+	 7K+p/sKvympJQ==
+Message-ID: <sashiko-outbox-251754@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: serial: renesas,rsci: Document RZ/T2N
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Biju Das" <biju.das.au@gmail.com>
+Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com>
+References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
+ <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 17:10:51 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,17 +60,67 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 05, 2026 at 11:36:47AM -0500, Richard Acayan wrote:
-> ADSP is only intended for accessing the hardware, so it doesn't need to
-> support unsigned PDs. With that in mind...
->
-> > Mark the domain as non-secure, as SDM845 and most other Qualcomm SoCs do
-> > for the ADSP, so that /dev/fastrpc-adsp is created.
->
-> Is this the best solution?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: serial: RZ/T2N compatible rationale contradicts
+  RZ/T2H schema
+--
 
-Makes sense, thanks for the explanation. I'll drop this patch and look
-into fixing the hexagonrpcd service scripts in Alpine instead.
+commit 6726688cff01b759b63a07dc6671eeb693fb433f
+Author: Biju Das <biju.das.jz@bp.renesas.com>
+
+dt-bindings: serial: renesas,rsci: Document RZ/T2N support
+
+This commit adds the renesas,r9a07g076-rsci compatible string for the
+Renesas RZ/T2N SoC to the RSCI serial binding and applies the existing
+RZ/T2H property constraints to it.
+
+> diff --git a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml b=
+/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+> index 85ebb3056066f..4fc9a7b0a9e89 100644
+> --- a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+> +++ b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+> @@ -14,6 +14,7 @@ properties:
+>    compatible:
+>      oneOf:
+>        - enum:
+> +          - renesas,r9a07g076-rsci # RZ/T2N
+>            - renesas,r9a08g046-rsci # RZ/G3L
+>            - renesas,r9a09g047-rsci # RZ/G3E
+>            - renesas,r9a09g077-rsci # RZ/T2H
+> @@ -102,7 +103,9 @@ allOf:
+>        properties:
+>          compatible:
+>            contains:
+> -            const: renesas,r9a09g077-rsci
+> +            enum:
+> +              - renesas,r9a07g076-rsci
+> +              - renesas,r9a09g077-rsci
+>      then:
+>        properties:
+>          interrupts:
+
+[Severity: Medium]
+Should renesas,r9a07g076-rsci declare renesas,r9a09g077-rsci as a fallback
+compatible like renesas,r9a09g087-rsci (RZ/N2H), or are RZ/T2N's clock
+differences missing from the schema?
+
+The commit message justifies a standalone compatible by claiming SCK on
+RZ/T2N is fed by a CPG mux rather than a fixed bus clock as on RZ/T2H.
+In fact, RZ/T2H already defines operation, bus, and optional external sck,
+with r9a09g077-cpg.c driving sci0fck from CLK_SCI0ASYNC and bus from PCLKM.
+
+Meanwhile, this allOf block applies the exact same interrupts, clocks,
+clock-names, and resets constraints to RZ/T2N as to RZ/T2H.  The follow-up
+commit "serial: sh-sci: Add support for RZ/T2N RSCI" also binds
+renesas,r9a07g076-rsci directly to of_rsci_rzt2h_data with no clock changes.
+
+Because Devicetree bindings define a permanent ABI, omitting a fallback
+breaks compatibility with existing RZ/T2H drivers if only the upstream CPG
+mux differs.  If RZ/T2N instead has distinct RSCI clock inputs or IP
+differences, the schema should constrain them and the changelog explain why.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-t2n_serial=
+_bindings-v1-0-7d98125dce02@bp.renesas.com?part=3D1
