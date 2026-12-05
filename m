@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483200;
-	b=vC+kALru6+CASvVRjTHbhnM7770zdn0/0lvLwWPAWsPjq5H4J+nxCMPNrL1ZhjLhAoJn
-	 s6MvDqLIdbRlf/32ZLqlO4KrnfMRau2FCdnikp82OSmiiwnztDBWXzALDKUcp3VZdUe6O
-	 7WwlPtKcuHAzVE41DZjV1As3kuwqXbmNL1LMRzl/0Wpaactu9D7AMPZC7eqXEjoMigNkr
-	 efzBDVVy6YW7kMPbI6+ECPjz++CahIhH80vDq6VWpLxfsafXKldVyyiZr38sv5zfj8Ogh
-	 YM1ic+1IoUOJoU/IXyBr5duI+XR2cJPfYV2i+3SAs7xAMHSX4p3LWpQ0yskwgOr6cOA==
+	t=1796483445;
+	b=0reSPZQoNkNwfOSZyyW+fP+whs4xZVVsZ4JrtCtYiy6Q1yrU0ZHT/dXbt0fGBggrpyrN
+	 jdkaQGyAwVSCCgmurMP/gzr3EfDar1v1De2e8NeR4Jjb4fMBQirCl9T2dltJamqkHU2lo
+	 tqG8ibKPfIJ05X3rr+swU135NMJT/7uAzLJngMDePF2N+dlTcsXo7+haxDdF95GZvEN6l
+	 qgQHqtmTtv2Qr8zQ69GeWxD+bvxqDlXdTLOSi/u615aD/xMB+n4xMYc+J7dBsFI6s4aLz
+	 ag5uQg1neHsFa12EBzEwOBKxHVUtrCe1B4E78r3CFs3RIEcaf1SIEQjzP/XLDqGHODw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483445;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=7HRDN9bnw+2+0DkRSZ+CwI2VZp1pjMx1A5OrqEHSmI4=;
-	b=hOHLFIS8RaNx2YQ5vcBNpCp6s3NuwGhvpNyzaOMKwI+XVFx68x1fMjGMWXMjFc0YGCHc
-	 yfPzwenUGV1sKkurxuY9DueofFI7wEfFi01sm3CCuZ3j4QHOqIpKaf2gGx92MHLEHuNEK
-	 88zIVMLRLR4WG8/Ln2nDPpramltXODxKvF61/GY3UKe0XsgY4P2ykfhyEz5YYvws4zTXh
-	 Hn3DISGbx8L/K7WOUfLkZYB0x/IXNsBt7qwMshGPP2wRLBOdGHqRPPW+micW+fxuckA3H
-	 iOZSWkrpBp3Q769kbSPKa2t0g6AdhOtD5Q2fkkFAzWF1tAI+m+36oDbeHlL+E1ulgzQ==
+	bh=xz7IXSZxnrgmDxT2TtZKfvLQtss/MJrxnOrP09RObsY=;
+	b=4DxQJVeAYW4V1f3rviOdCgi/dF9M53775eIEyQJSFqJq7TDeTdaO7TsudHvdkYTFQrrV
+	 JG5yrU7Tv5eGLzuF/oNX6fcpyBCEtdzDpO3Dnm/9OATiB9x+OjOM9FvguqlWOMnwRdzdF
+	 nRxyHcYr8Lm5I5wYpneqyEfb7prLuKcfKgdEoy68UkjcQ9Uhk+hV6AetfJF0fjwqEk94R
+	 c8jfPFmBxCUgiag2/PIBsCs1AxUwJUQ4icRF/9fnvHj93jvY5eJXh39GW2U/CWcKFHPeK
+	 gy5oZuy/iqO/oRISYnrA6GBWPE79AU7tAMxZsic1gGyM5wBocJ42/X1j1l4n5Y8X3yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPpTA+Pl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCdg10kW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFEBB606A322;
-	Sat,  5 Dec 2026 15:06:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9674B606A322;
+	Sat,  5 Dec 2026 15:10:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPpTA+Pl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B72591F0092B;
-	Sat,  5 Dec 2026 15:06:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCdg10kW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98F741F0092B;
+	Sat,  5 Dec 2026 15:10:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796483199;
-	bh=7HRDN9bnw+2+0DkRSZ+CwI2VZp1pjMx1A5OrqEHSmI4=;
+	s=k20260515; t=1796483445;
+	bh=xz7IXSZxnrgmDxT2TtZKfvLQtss/MJrxnOrP09RObsY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZPpTA+Pl6K73AGp6RiB4V0u0+CpDwseD6SnIH/OdtZugt5EVJP71/5HnVV7KDUNxC
-	 Fw/g0EG3rn0UIr4FSicu/EaGd3XuJvvDuAc7+1V8SrdWRRAnDzyCwyDzG/gMPCPAZ4
-	 crM1jno3Q8b4iOZ5Jzp77y86c5W33cjhE5GwjMbVM/KASLpQtPRd7kTj9UEpOWDGTy
-	 hzbq0g3qPzOGshFcq1hcqOXod2GnsDHkZ6rHIF3RYoRImdah48NLM8hElzdu5LKPJq
-	 Bn6ftfVIjvUK4hUYNCutaif0LgSCUH+X4DHtjJHOG35jbzJEA25IprT/XKfDl6k1+C
-	 2wJrHcLvzPy4Q==
-Message-ID: <8105d2d6-df33-4e93-b882-2b6ce210d678@kernel.org>
-Date: Sat, 5 Dec 2026 16:06:24 +0100
+	b=OCdg10kWYs9wI9DsSy+cPNihhC4KCjM7AhP3KhqoxciX6tvmXNmsixGpS34y4VrNS
+	 xMWl5Zd+boREs7rXb2px5Il7FArfBQ+Xu46ZJQiG+0nZ67JVsDu/sbytM+0g+dJ9le
+	 0HRHghBmjrGVv9uI9s0bQk5+GkSFUsnz3JEdiGdiRhmULtdjJ5HGodlTCzwYWhwyza
+	 nLfIgxPDEkYAIzY5hJDVihCVfSflZO0tsEyjp5GU9adELLBww5v0+L8r78ucRy6BBD
+	 4i7J3C9LA6h32t/Jsr+qWHHt3fSuBOhN6qHO6TV1ZLpOXB0g3xwxeoVVz6WVdJ5fF8
+	 sGHNjbcnDFNlQ==
+Message-ID: <9489621d-0435-426e-89b3-329b2293d565@kernel.org>
+Date: Sat, 5 Dec 2026 16:08:20 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,17 +52,21 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] arm64: dts: qcom: eliza-mtp: Add WCD9390 USB-SS mux
- for DP alt mode
-To: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>,
+Subject: Re: [PATCH 1/7] arm64: dts: qcom: eliza-evk: Enable HDMI output
+To: Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
  Bjorn Andersson <andersson@kernel.org>,
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Mahadevan P <mahadevan.p@oss.qualcomm.com>
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>
-References: <20261112-eliza-wcd-mux-fix-v2-1-ce7eedf47bb3@oss.qualcomm.com>
+ linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org,
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ venkata.valluru@oss.qualcomm.com, Jessica Zhang <jesszhan0024@gmail.com>
+References: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
+ <20261127-eliza_disp_all-v1-1-a18be7f65fd4@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -108,31 +112,27 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261112-eliza-wcd-mux-fix-v2-1-ce7eedf47bb3@oss.qualcomm.com>
+In-Reply-To: <20261127-eliza_disp_all-v1-1-a18be7f65fd4@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/11/2026 11:18, Balaji Kalkonda wrote:
-> The WCD9390 USB-SS mux routes the AUX/SBU lines between the USB-C
-> connector and the DP PHY, but eliza-mtp lacks the devicetree node for
-> it. Without a physical path for AUX, every DPCD probe times out and
-> the display never comes up:
+On 27/11/2026 09:49, Vishnu Saini wrote:
+> Enable HDMI output on Qualcomm Eliza EVK through the LT9611UXD
+> DSI-to-HDMI bridge connected to the DSI0 B2B connector. The bridge is on
+> I2C8, with reset and interrupt lines wired to TLMM GPIO16 and GPIO13.
 > 
->   msm_dpu ae01000.display-controller: [drm:drm_dp_dpcd_probe [drm_display_helper]] dpu_dp_aux: 0x00102 AUX -> (ret=-110)
->   msm_dpu ae01000.display-controller: [drm:msm_dp_bridge_hpd_notify [msm]] type=10 link hpd_link_status=0x0, status=2
->   [drm:msm_dp_bridge_detect [msm]] failed to read caps
->   [drm:msm_dp_bridge_detect [msm]] aux not connected
+> Add the HDMI connector, fixed 3.3 V display regulator, bridge node and
+> DSI0 endpoint wiring needed for the HDMI DSI0 B2B connector path.
 > 
-> Add the wcd_usbss typec-mux node on i2c3, along with its supply and
-> reset line, and wire its SBU endpoint to a new port on the pmic-glink
-> connector. This gives the AUX/SBU signals a physical path from the
-> USB-C connector through the mux to the DP PHY.
+> The HDMI DSI0 B2B connector path expects SW3.5 to be off.
 > 
-> Fixes: 193fd5f1aadf ("arm64: dts: qcom: eliza-mtp: Enable DisplayPort on USB")
-> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+> Signed-off-by: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
+> ---
+>  arch/arm64/boot/dts/qcom/eliza-evk.dtsi | 90 +++++++++++++++++++++++++++++++++
+>  1 file changed, 90 insertions(+)
 
-v1 which was reviewed DID NOT have a Fixes tag. Why did you add it after
-review?
+Why are you sending work which was already done by me in HWE branch for
+long time?
 
 Best regards,
 Krzysztof
