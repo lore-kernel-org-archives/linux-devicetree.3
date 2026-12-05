@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796485115;
-	b=hGRmDyXBUQCvElUhchy9kHlIzHcKLQOQ3ms9h/jiWh9OYrNDXFNUO0PFIUiFJdbP89EI
-	 1QPB3i4JNb1kWIimFg0d4/+2RxAU8H8bjwxF0hoOGVwXG7Ael7YMxzIX654yv/nXa/bCc
-	 6niBcl2eKRfz5EYrN8gaFbgrlB3z5fnvXvwmDpfsJzyW9Kkd/y0vdKR9dnf01JO01Vio1
-	 UeraB6pmw5Edk4lt7AEkYfQfawmjGauQmvJytNyjuw9ANtSxEekPitne2ADlTghCdz3iC
-	 hWIP3+o7hcbeBJtiKRjGRR5bd1O5Frlumw18uA5BQyeBhSqtaI664kYBC0mG/hlrOzw==
+	t=1796485248;
+	b=eC6TPF1eOICUykkDsmM5DkCLR1x7gy7vseN7rnQarBTKeZWB1AmdiBSaj6SDLycUTjK8
+	 immOhWidoyjp6vAoxo42b4isRpxmSkrNxb5bOe9oziUEZCppUaXjhrwZepi6IPSS44UKK
+	 E+iTIZLynUEVN4uQOzer5KVRbzW7H42RwIwHh0R9UK4H4BMtfzP1O2Ygf0UKaCi4rJ72Q
+	 Pw5Zk4I2XwUyYVmKBDD7qhumtlEJvJVqhT+Hr8agYObMTcV63NP07YJYqI5una+0CrXL8
+	 X+Xx4K3jaOoh5iI2oyPRpin/Z/0COdXbTKAYVSc4Kux3pL0H8HH/T8k4vfXDNx4yCKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796485115;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=B4vmNNV26nKA4qowxE7o/ZHEKx0H+ermUqWkEyxXsKg=;
-	b=2zjTRwukAX/lBAUVhErRAqnJXwkpF3u+CZ/V+R4D5PFoGEbgsOrY3wiS1oIfE7XPd3cC
-	 rfvkDqoZOyPK+zHS94Wn2TfZqbol2AD63MGiwpAYyfzyJv5I0n1SqYGQgUkVyBuG7UwO+
-	 /aoTivjPk6jyAl4kaQqgVDz870HMCBHDNpZIxHnIDtg2H66lpIkjATTGChdJA+/fkqHyB
-	 kRYbq3yM/7ogwvOJuv92ZQJxtsHxUBedQogSjHLmZRFslrOCI1iVNzew02b4zGEkWROrU
-	 pIbLXY0ZAk3OSwR9JJiltLXQiPgE0zqKWGM5pTsoTs/Sa2bnxgdskbMeGJCNPORZnZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796485248;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=RPo/eTMliYsB85Wd9ybexsAD+l5qdlmVfqIlaxXJUqo=;
+	b=mxry/3QxQPCeqB7LuVf/OyF3Bntplj8p5ZPR92nApUYhg7zF+BSj5IdoCNjWOITu1bdq
+	 tH2osKZPCuvsjv+F1k8RsZxECqyVHz/38b2LGZM5tRkU9pw5+FxYa5FfHF6gNjp1WLTFb
+	 t9dIxRTf96RPimbw7T2yX7Ewz8ipcnI/7w883NnzlNog/2ftttgIuLL2lVHFjnm6cu+PH
+	 jCQv7YNVFX3xBzZct5fopCdXe4f2a3FYe0KOGndDZ7C+XziKBqqrj6SJYjEvZiXYNO9+C
+	 0eZuuC1j5BJkY0vXw1Iloffap8fL0rXu3dzAcsfBJDpILW4o6Pro6OVA8z1IFcOwYTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yx4eXXwv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XCt8bJtW;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB80606A322
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 15:38:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 000AA606A322;
+	Sat,  5 Dec 2026 15:40:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 000AA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yx4eXXwv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CF0A1F0092B;
-	Sat,  5 Dec 2026 15:38:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796485115;
-	bh=B4vmNNV26nKA4qowxE7o/ZHEKx0H+ermUqWkEyxXsKg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Yx4eXXwvHqBIPFayVE3wchsm8ceV98GP8XpFNwxF+h4glSyvseQ/CV09qEFV0LYss
-	 8YebK67wO0x7RiWiPEHhcTkotVyvTgGrsqrFDd+/9131X9VQLiQ5gA6v998uakzkuT
-	 O6YqTqIfnHCHjvyLAmCwEhybftgHSOlMiHhCQN4EoTla/wsGkF+XXP+JAFiOQ0XhBZ
-	 Ndnb+qupqMbN1BrXXGoNI3sTvuyfMp84tBK8XmrK39TjAzajUUr2Ft8850ane0WvvN
-	 DK+a4FZNgLjZC9hqSRzh1fWq0H+s5f31F7CyXMVl9F+lRzilXD3sJlucfKkCyQ1zIV
-	 tPamL2xI955uQ==
-Message-ID: <sashiko-outbox-251705@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] drm/v3d: Remove V3D 3.3 and 4.1 support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWHDrXJhIENhbmFs?= <mcanal@igalia.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261205-v3d-remove-33-41-v2-1-b87873c45c88@igalia.com>
-References: <20261205-v3d-remove-33-41-v2-0-b87873c45c88@igalia.com>
- <20261205-v3d-remove-33-41-v2-1-b87873c45c88@igalia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 15:38:34 +0000
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XCt8bJtW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id; bh=RPo/eTMliYsB85W
+	d9ybexsAD+l5qdlmVfqIlaxXJUqo=; b=XCt8bJtWIJ9NQanA485mxWSD8xr5Mej
+	XsAToPXc7P3pugAJdp7FppfKEOzyHWhlY8XFUsB397YdFWitZl/CEBXesz0WIGtd
+	yJeOJuRniZBVNJl6mUqg0eHr+5wcN8JaYVC5artTQMut1sZsHnTd46V5+B0kr6Xb
+	JcNZw1V0Y2ds=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wB3ZzlXMBRrYH4nMw--.1996S3;
+	Sat, 05 Dec 2026 23:40:08 +0800 (CST)
+From: Zunyi Hu <roberhu001@163.com>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Zunyi Hu <roberhu001@163.com>
+Subject: [PATCH v2 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
+Date: Sat,  5 Dec 2026 23:40:01 +0800
+Message-Id: <20261205154002.13537-2-roberhu001@163.com>
+X-Mailer: git-send-email 2.17.1
+In-Reply-To: <20261205154002.13537-1-roberhu001@163.com>
+References: <20261205154002.13537-1-roberhu001@163.com>
+X-CM-TRANSID:_____wB3ZzlXMBRrYH4nMw--.1996S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW7trWxur1xtw4kAF4rXrW5ZFb_yoW8XFW3pF
+	Z3CF1ktFWfXw13W3yxt3WxCrn8XryUua1YkFWDXrnrKwsrCF4FqrsIkwn0v3WUAF4xAFWS
+	gF109w1rtr1qyr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pMJPiDUUUUU=
+X-CM-SenderInfo: purev2tkxqiii6rwjhhfrp/xtbC6BgCnWsUMFjfBwAA3g
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,53 +76,47 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/v3d: V3D_MISCCFG_OVRTMUOUT exposed on V3D 4.2 in
-  v3d_v3d_debugfs_ident()
---
+Add the ailian vendor prefix and document the MR-DHV3 V1.0 board
+compatible string.
 
-commit 65147bf2622012333ff6969f7b4c3c0a5972f6fd
-Author: Ma=C3=ADra Canal <mcanal@igalia.com>
+The MR-DHV3 V1.0 is a commercial Allwinner V3s OEM/B2B board used in
+China. PCB silkscreen reads "MR-DHV3_V1.0".
 
-drm/v3d: Remove V3D 3.3 and 4.1 support
+Signed-off-by: Zunyi Hu <roberhu001@163.com>
+---
+ Documentation/devicetree/bindings/arm/sunxi.yaml       | 5 +++++
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 2 files changed, 7 insertions(+)
 
-This commit drops support for V3D 3.3 (BCM7268) and V3D 4.1 (BCM7278),
-removing their device tree compatibles along with V3D 3.x/4.1-specific
-registers, reset paths, and performance counter handling.
+diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documentation/devicetree/bindings/arm/sunxi.yaml
+index 28437c47ac01..f91c7f6159f0 100644
+--- a/Documentation/devicetree/bindings/arm/sunxi.yaml
++++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
+@@ -579,6 +579,11 @@ properties:
+           - const: allwinner,mk808c
+           - const: allwinner,sun7i-a20
+ 
++      - description: MR-DHV3 V1.0
++        items:
++          - const: ailian,mr-dhv3
++          - const: allwinner,sun8i-v3s
++
+       - description: MSI Primo81 Tablet
+         items:
+           - const: msi,primo81
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06f93f1..80315fd860b9 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -76,6 +76,8 @@ patternProperties:
+     description: Aeroflex Gaisler AB
+   "^aesop,.*":
+     description: AESOP Embedded Forum
++  "^ailian,.*":
++    description: AiLian
+   "^airoha,.*":
+     description: Airoha
+   "^al,.*":
+-- 
+2.17.1
 
-> diff --git a/drivers/gpu/drm/v3d/v3d_debugfs.c b/drivers/gpu/drm/v3d/v3d_=
-debugfs.c
-> index 634cc796ba232..938622c730d04 100644
-> --- a/drivers/gpu/drm/v3d/v3d_debugfs.c
-> +++ b/drivers/gpu/drm/v3d/v3d_debugfs.c
-
-[ ... ]
-
-> @@ -210,8 +194,6 @@ static int v3d_v3d_debugfs_ident(struct seq_file *m, =
-void *unused)
->  		if (v3d->ver <=3D V3D_GEN_42) {
->  			seq_printf(m, "  BCG int:      %d\n",
->  				   (ident2 & V3D_IDENT2_BCG_INT) !=3D 0);
-> -		}
-> -		if (v3d->ver < V3D_GEN_41) {
->  			seq_printf(m, "  Override TMU: %d\n",
->  				   (misccfg & V3D_MISCCFG_OVRTMUOUT) !=3D 0);
->  		}
-
-[Severity: Low]
-Should the Override TMU printout and V3D_MISCCFG_OVRTMUOUT be removed
-instead of being folded into the V3D 4.2 path?
-
-Commit a7dde1b7a5c9 ("drm/v3d: Don't try to set OVRTMUOUT on V3D 4.x.")
-notes that OVRTMUOUT was removed in V3D 4.x, and this patch itself drops
-the V3D_CTL_MISCCFG write from v3d_init_core().
-
-Keeping this printout under v3d->ver <=3D V3D_GEN_42 causes v3d_ident in
-debugfs to report bit 0 of V3D_CTL_MISCCFG as Override TMU on V3D 4.2,
-and the "Only V3D 4.x" comment added on V3D_MISCCFG_OVRTMUOUT in
-v3d_regs.h contradicts that history.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-v3d-remove=
--33-41-v2-0-b87873c45c88@igalia.com?part=3D1
