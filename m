@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796460406;
-	b=iRO4qX8eKjmkw0QL1CoOTTooHcHcL4HGzdxOico7cbrMHOs3w9Q1P/u3yPKPFbt8GVI3
-	 /ohPbXePaNYj585mSiT24V6dSA6yORYE5VDZLcypIZvbR6MeNNO02fGTTN4XsCIriPQpE
-	 CCghpd+X4I9gg243SILLD2I0v8fXbMoppeeqZBjDNqp2pX7KcjAuliy4azv8dGI7y+/Jt
-	 wi0RIqxe9Gn8PAVbAVJlMGW0FIRogROOdIPIeiKfub5gnVN3kg+qCy90BtAbi8tq7iAaY
-	 1Y/Yoaz0lClq+blk71VOIPH5HXnPeGInmQUFVgidUxK5Gv7wJyVdztRMO/GbWQFhbqw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796460406;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=aZWs10Lg4XaYeqoFiDPKbd2q4bopyjVoHIlJ7ldv6gM=;
-	b=Eq8BrMtVHabYoQQPx4LncYaHBo5RAI7Iss/ih6WFqwlOZpHKZYLtsSc5XAAkNMEX5bks
-	 3IEQ4PueWoca8xcIRFq9g2QRSnI86MMH3nuDioicSzgNEjh3+X3nq6Um1PwoYkne1U+HI
-	 gc6L0BE5mmwUGEEb3iucosAcVVS0hknn22RypEYIoPWVwbsyFt/FMdY9GE9XwwSrqOEA8
-	 qOz9Z2Ov7zDtlYRxtYnZixGfuCcXuuWBt2a5WEksDoXmb7Fl4oUOWhoRHbbjOeGGShHxO
-	 QOh3UeteNRmi/d6BNiTNDAnzasv6Gqv/7iraKLnniVxeRb4x95gM0ywP0g5DIZmbFGQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpFkBwBT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796460418;
+	b=udmYnxJj7RxmcZ+6nU8YAtBXR3dzVB4GzHAb8vvK0gU2C5od0X9LKDNab1tRuqJb94jj
+	 GlM42hPo/MK/iM9KM9yDq33k6QCKeqNq9h39/MoOM4gtKs3tETMuxhuTxHD/cXIok298o
+	 po6IbOH7DF5FspnywTNHtE7NEa2qLJs4Dv/D4lw4UbAL2BR4zUwO2OsuMyVI4Kn2AzQcv
+	 Lp1P3O9M1VknyTcGJIccvmVsKcO6Cg/sQ4+JZeSza4oCrM30B1nS98luCdyBdZHmKT/Tc
+	 4QbttHyZhHBJ1s/8KGXRXK4t46Bly8UZy8PXbLB5o01sggO16JBPOTVXIRbFpZn2cxQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796460418;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=iH6YIDDnzApt8w4uVlrwzkAlPJJiFIFoiehM4jJUX5o=;
+	b=ymorfqQf9jn6PNbefB9kQnlaHZpgHjhuozwpfjBnsPaWJ7SvbIYkMGvHpKsq2XxJygrc
+	 DXAjiFGSpQnG+3MRzuRkBBz+JrD215LxKCVe/nCy0DsuFXK2VI4CKV69tWN+aadow1FiZ
+	 LKM5o6Ef+fkONkOwluzVULsjRDH2RLD+ZiSZSD9I+T+sXdMXygJFREdzu8PoX40fhNyv1
+	 ial/zNCMMtJHZ8XnuvJ6dI+MaY208/+lrIRj2aOOZd37IdZas4lovKe15AD/w64fWzBpx
+	 d8Fv7ILeHw9M2m6BX/reXWkpue/2JimGDV8aLSm70ljNKQEY2KQQwlwJi4K6Ow5LQ1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tISfbd1p;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66AC4606A322;
-	Sat,  5 Dec 2026 08:46:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF33606A332
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 08:46:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DF33606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpFkBwBT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 344861F0092B;
-	Sat,  5 Dec 2026 08:46:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796460406;
-	bh=aZWs10Lg4XaYeqoFiDPKbd2q4bopyjVoHIlJ7ldv6gM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JpFkBwBT2wb20xmNOMO9EUiy6eysqL1ymUAzpkKLTH5sNqBvEWnbtcz9sekcSWwbh
-	 +lVYaJCtGQ5wjh7MM2mJHehxi8dkpdiNPbzGssM/JEf2+PfFyiUTfh1tIlpey0oDGr
-	 kvgRMApJrh2sGzU/IfODW2+UWaH9cuDBn8OnTaIItvsPyZf+9AoTMTodMsMTUyrXAM
-	 BG6wu2JVFbNAaEvblh0I/rLaY/52+NLvaxYXYc1v07NseuCWR/5jwwDkL3/+/1GvR9
-	 m8WmxrUPPF7tsMXR+aH8vbsVIrjvCD2imWEV06C/QsPhb1eTGu6P9cxR35jB04Pdui
-	 mcz5VkwpV9/mg==
-Subject:
- Re: [PATCH net-next v9 2/2] net: phy: dap8211r: add PHY LED control support
-From: netdev-bot+sashiko@kernel.org
-To: a.shimko.dev@gmail.com
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- maxime.chevallier@bootlin.com, pavel@ucw.cz, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-leds@vger.kernel.org,
- netdev@vger.kernel.org
-Date: Sat, 05 Dec 2026 08:46:44 +0000
-Message-ID: <179646040477.3146.15286579704926683101@kernel.org>
-In-Reply-To: <20261204081448.3199171-3-a.shimko.dev@gmail.com>
-References: <20261204081448.3199171-3-a.shimko.dev@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tISfbd1p
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38431138772so2462907eec.1
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 00:46:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796460417; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KNwDLDKvwJMt4dyJXWsbbiNqp6RWcsVfDVl17QD2AAwZBHrJRL5TL+2cGHKbVI4y+2
+         1qRxR6vmiUvkHtaymLuLzrDOdL2vnonrrSrSvyKMb+bOZWtAJjNXCxr9gfRaZSdW2GRZ
+         2Jw6b4o8PPedPM59W8OouBsVLQDHWcCPl+ypCuu9tBxvQ1rKWZ5afJLlrpGhaduBR8Wi
+         T1kbM6Q5hndMTi3Dw/LBIv+zs60eDqOjho7ZN0dNBlTqXjPF779MXSOs+mDwzZKDvbqX
+         ICCXbAzbaVTzCn1rDUE//cY9dHyeOYpQNVjB4XY8jNXbL9cDyYgmBhzdFUybJuhwK8ed
+         icIQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=iH6YIDDnzApt8w4uVlrwzkAlPJJiFIFoiehM4jJUX5o=;
+        fh=jsY+1LrsswH5m3foHy7fkJAogTiqs7xbACrmRJGfoxk=;
+        b=RcIXLOh0QGFiBuU9qRS5YjwVG8TdHNXM6CTSoAU09GzhQCjzrYVEOQsMM/31rmfZ5W
+         ldEMBFq3bS5Qu+WgY6rPWDdrC0E/Tj8qNYkBIGDWeoKcpXdOuN55WxNuDsnx1dRXuF6L
+         5n/vQOhlSgK269ZDZ15ys3wqsVN9wgMCaVEg4DNaP34To6gMZBgxmxvCD4uCwY5sejws
+         qua/aIfDYruKd/8Sp4uNTRAohZA/QHiu3SObD//mALzr8N7+z0hanKT6s3IOxPoMyXA1
+         fYJ7W8J/nAboGgyy+fULurSZePOE4TSUTos5+1HpPYIrDlJnGNtTt8soq4M0rodWUZ51
+         scpA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796460417; x=1797065217; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iH6YIDDnzApt8w4uVlrwzkAlPJJiFIFoiehM4jJUX5o=;
+        b=tISfbd1pYmSjHSNn798vcoPZyyrpGkxgoeVP7xicjJht+4R2B7wvWOdme+zjvt5GRo
+         NopM6GzaDQ4ssUyhW4P8A3GwqWoPvqzWE6IhwXSKA/EpfC2d05lUPb/m/840/KxzouKa
+         0cU76mgmEprlBDy2MG9uNOivy8qryt1N5JNtfwhVn/PXOWISpkrtF9h80nCSMEJuutcW
+         tTQXVJIM0/FWao3k3Cr4PlLTrolvJMDfhiEeQA8OqxWoZfT8AHhHYiLTX9iSZ7XwNlEc
+         pCSykeZUCGWqr2gkr65Qk/0rwDhvGit4ZvB2bH7/h0/zBrILrgnSLh4VxU/XUzwbTHsS
+         k3gQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796460417; x=1797065217;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iH6YIDDnzApt8w4uVlrwzkAlPJJiFIFoiehM4jJUX5o=;
+        b=ePcNFJDaD4fp7GyubdgZxSCH4WDd6hp3uYhdDaTMI3OeJrbAMjf2pjbByisXJWvTjs
+         33kTBhPknKV5Sz0uL1MzOpm+Jm1EIKSaVKZ7UEOtPSQXiAMSt+UExdNg4s9R0hF9dcMS
+         IRGjGL+c4RnVkIGJ9ts42ByadQdMNQg/rOKKG6yRxiOhZSAqw8V5Dp5q7ZUdnj+cPe3O
+         XpJApEptGMWUfXZ14oKCEZMC/FcO7yLB1sZXoGWkyV5yjjs5fWj1q3PbUp4zH1dArRrw
+         2qN00Pe/yrtn5agLUzDC9+yv95V9xcRwDJmn9V+/XD8flEQCxR1mSrSBkyBGbrTjBndQ
+         2e6A==
+X-Forwarded-Encrypted: i=1; AL+hErFwsuZyVT4MQanMPKy3FSJYrM0HPIeRP6YXIRHJcwSYu0qE26R04+F+EHJA5Eemw235LHK41ncz/VtC@vger.kernel.org
+X-Gm-Message-State: AB4q+uGGSOPDReIzteKJDmxkvXSYhmEs4YSoVK9dMvtb3q7setxOgVt9
+	+qxr1xpLjjOe0yntytLQ/fHAS7tmxwi8mpYUOL+w9YUwDo1E24MkxXG6P5HEh3TXnt3+ENNcwdy
+	Og36b+RgxIKK0zRSeN2MJhWkyh/DMvbw=
+X-Gm-Gg: AZFdTZcrC0+qxiZwIZ0uA1OV16tGIAo0GXIjRKwkeddlR46Pcse97/tydwqqytSBVob
+	aWjNXkOumRkK91/3F4SXRxbLNaYN/Agt6DMuC7vXC7eDT643FdaZal5k+zbK1CfWKc4I7wtgx/f
+	EHFGEI95n1gKAw5pIKvQfCKGvpwOeqs+Uk5w03PRteSG0mrV760UDn6TNvpjmUai39d5fgMXsPI
+	Tn2DbaF6LHTOnD5YQBpwZGi3eMfJEBDWKwAbLanHQvUI8G/rOOTpf5mcHeSvb/j+eHQyKzNqMgZ
+	sgtym2j9PXnFKFnmXxaqCPnkWk88QEssodCHO9b9FJ9hwIHu+MWv8dBvP3y9+Bl9fJmNpvb4Z90
+	mVYSaXrPOL048QzgslldSV0lrLs+sR8IcjsWf0oeUGQFILhrLyOLaubVqU66RLbQPcC25BFYd0i
+	SW/LNStGZuG13U04EVv2VQLZyV8CPl2Bu+OZUKHr0qrirLg7F/fME=
+X-Received: by 2002:a05:693c:831a:b0:383:b90a:3535 with SMTP id
+ 5a478bee46e88-387521b3227mr4437025eec.24.1796460417211; Sat, 05 Dec 2026
+ 00:46:57 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,131 +105,101 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261204060605.20688-1-clamor95@gmail.com> <20261204060605.20688-4-clamor95@gmail.com>
+ <sashiko-outbox-249210@kernel.org>
+In-Reply-To: <sashiko-outbox-249210@kernel.org>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Sat, 5 Dec 2026 10:46:45 +0200
+X-Gm-Features: Aa3M54pvENreVrBrLdkaycmcU5BJIPRyPRb8HVSM8shBuZ4ITC6qaSkgErojhfw
+Message-ID: <CAPVz0n38607froq2HMBi_A8zzbyeviU4dbAp8eKy7szX_Fhahg@mail.gmail.com>
+Subject: Re: [PATCH v8 3/4] mfd: aat2870: Convert to use OF bindings
+To: lee@kernel.org
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+	mfd@lists.linux.dev, dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+=D0=BF=D1=82, 4 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 08:26=
+ <sashiko-bot@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] mfd: aat2870: unchecked NULL of_node in aat2870_i2c_probe()
+> - [Low] mfd: aat2870: unused MFD_CORE select and missing OF Kconfig
+>   dependency
+> --
+>
+> commit 8eae6697bf7acb1c55037a0723f2cae6756c9ef2
+> Author: Svyatoslav Ryhel <clamor95@gmail.com>
+>
+> mfd: aat2870: Convert to use OF bindings
+>
+> This commit converts the AAT2870 MFD core, regulator, and backlight drive=
+rs
+> to use Device Tree bindings and gpiod helpers, removing platform data
+> support and the MFD cell registration table.
+>
+> > diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> > index c7ff8997beb15..889155282b82f 100644
+> > --- a/drivers/mfd/Kconfig
+> > +++ b/drivers/mfd/Kconfig
+> > @@ -130,7 +130,6 @@ config MFD_AAT2870_CORE
+> >       select MFD_CORE
+> >       depends on I2C=3Dy
+> >       depends on GPIOLIB || COMPILE_TEST
+> > -     depends on GPIOLIB_LEGACY
+> >       help
+> >         If you say yes here you get support for the AAT2870.
+> >         This driver provides common support for accessing the device,
+>
+> [Severity: Low]
+> Should MFD_AAT2870_CORE drop select MFD_CORE and add a dependency on OF
+> (or OF || COMPILE_TEST)?
+>
+> The driver no longer uses the MFD core API after switching to
+> devm_of_platform_populate().  Without CONFIG_OF_ADDRESS,
+> devm_of_platform_populate() compiles to a stub that unconditionally
+> returns -ENODEV, causing aat2870_i2c_probe() to always fail.
+>
+> > diff --git a/drivers/mfd/aat2870-core.c b/drivers/mfd/aat2870-core.c
+> > index 5d43fd1da96e9..f5409dd91efb3 100644
+> > --- a/drivers/mfd/aat2870-core.c
+> > +++ b/drivers/mfd/aat2870-core.c
+>
+> [ ... ]
+>
+> > @@ -347,60 +307,27 @@ static int aat2870_i2c_probe(struct i2c_client *c=
+lient)
+>
+> [ ... ]
+>
+> > +     ret =3D devm_of_platform_populate(&client->dev);
+> > +     if (ret) {
+> > +             gpiod_set_value_cansleep(aat2870->en_pin, 0);
+> > +             return dev_err_probe(&client->dev, ret, "Failed to popula=
+te cells\n");
+> >       }
+>
+> [Severity: Medium]
+> Can this populate the root Device Tree node and leak child devices if
+> client->dev.of_node is NULL?
+>
+> Because aat2870_i2c_driver retains .id_table, an I2C client can still bin=
+d
+> without a Device Tree node (for example via sysfs new_device).  When root
+> is NULL, of_platform_populate() falls back to of_find_node_by_path("/")
+> and populates top-level DT nodes under &client->dev.
+>
+> On unbind, of_platform_depopulate() skips cleanup when parent->of_node is
+> NULL, leaking any devices populated during probe.  Dropping .id_table or
+> returning an error when client->dev.of_node is NULL would prevent this.
+>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Should I drop .id_table? Since this driver was set for removal due to
+lack of in-kernel users I see no benefit in keeping .id_table. The new
+device using this driver (LG Optimus 2X P990) I am going to upstream
+relies on device tree.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] dap8211r_led_hw_control_get() (drivers/net/phy/dap8211r.c:343)
-  can return a set of hardware-control rules that the hardware is not…
-
---
-
-net: phy: dap8211r: add PHY LED control support
-
-This adds LED support for the three LEDs on the DAP8211R PHY. It adds a
-dap8211r_write_ext() helper and the led_brightness_set, led_hw_is_supported,
-led_hw_control_set and led_hw_control_get callbacks. Brightness is driven
-through the force mode bits in LED_COMCON, and hardware control is driven
-through the per-LED LED_x_CON rule registers.
-
-> diff --git a/drivers/net/phy/dap8211r.c b/drivers/net/phy/dap8211r.c
-> index 1fe20efd394d7..c6d18312c8c34 100644
-> --- a/drivers/net/phy/dap8211r.c
-> +++ b/drivers/net/phy/dap8211r.c
-
-[ ... ]
-
-> @@ -114,6 +190,196 @@ static int dap8211r_modify_ext(struct phy_device *phydev, u16 reg, u16 mask, u16
->  	return ret;
->  }
->  
-
-[ ... ]
-
-> +static int dap8211r_led_hw_control_get(struct phy_device *phydev, u8 index, unsigned long *rules)
-> +{
-> +	u16 led_reg;
-> +	int led_mode = 0;
-> +
-> +	switch (index) {
-> +	case DAP8211R_LED_ID_0 ... DAP8211R_LED_ID_2:
-> +		led_reg = DAP8211R_LED_0_CON + index;
-> +		break;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +
-> +	led_mode = dap8211r_read_ext(phydev, led_reg);
-> +	if (led_mode < 0)
-> +		return led_mode;
-
-[Severity: Medium]
-Can this return rules that the hardware is not actually following?
-
-This function only reads LED_x_CON. It never checks FORCE_EN(index) in
-DAP8211R_LED_COMCON. So when the LED is in force mode, it still returns 0
-along with whatever LED_x_CON happens to hold.
-
-The led_hw_control_get description in include/linux/phy.h says the callback
-should "Set *@rules to how the HW is currently blinking" and return an error
-"if the current blinking cannot be represented in rules". The kernel-doc
-above this function also promises -EOPNOTSUPP for that case.
-
-netdev_trig_activate() trusts a 0 return:
-
-drivers/leds/trigger/ledtrig-netdev.c:netdev_trig_activate() {
-    ...
-			trigger_data->hw_control = true;
-			set_device_name(trigger_data, name, strlen(name));
-
-			rc = led_cdev->hw_control_get(led_cdev, &mode);
-			if (!rc)
-				trigger_data->mode = mode;
-    ...
-}
-
-On this path, set_device_name() skips set_baseline_state(). That means
-hw_control_set() is never called and FORCE_EN is never cleared.
-
-This sequence looks like it would hit the problem:
-
-  echo none > trigger
-  echo 1 > brightness
-    dap8211r_led_brightness_set()
-      LED_x_CON = 0, FORCE_EN | FORCE_ON set
-  echo netdev > trigger   (PHY attached)
-    netdev_trig_activate()
-      hw_control_get() reads LED_x_CON = 0, returns 0 with mode = 0
-
-After that, the trigger reports hardware control with no rules, but the LED
-stays forced on. This lasts until a later mode, device_name or netdev event
-calls hw_control_set().
-
-The same thing would happen if firmware or a bootloader leaves FORCE_EN set
-with non-zero LED_x_CON rules. Those rules would be reported as active while
-the LED is forced.
-
-Would it make sense to also read DAP8211R_LED_COMCON here and return
--EOPNOTSUPP when FORCE_EN(index) is set?
-
-A related question is what happens when only half of a two-register update
-succeeds. In dap8211r_led_hw_control_set():
-
-	ret = dap8211r_write_ext(phydev, led_reg, led_mode);
-	if (ret)
-		return ret;
-
-	return dap8211r_modify_ext(phydev, DAP8211R_LED_COMCON,
-				   DAP8211R_LED_FORCE_EN(index), 0);
-
-If the COMCON modify fails, the LED stays forced, but hw_control_get()
-reports the new rules. set_baseline_state() also ignores the return value
-of hw_control_set().
-
-In dap8211r_led_brightness_set(), LED_x_CON is zeroed before the COMCON
-modify. If that modify fails, the LED has lost its rules and is not in
-force mode either.
-
-Should either of these restore the first register when the second access
-fails?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204081448.3199171-1-a.shimko.dev%40gmail.com
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204060605.20=
+688-1-clamor95@gmail.com?part=3D3
