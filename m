@@ -1,80 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796456089;
-	b=N4anlkzpqv+g+J8AISLDf9zQBYmbQy+mrCmcmJjpsVueKxh/zXekK3/6+ZV0GQPHBUij
-	 r2JrGHyNKkF9LaL0DJoVt6O00YTfFEAeximzwHFR8wKFaSGmBA57f0uG82FbzspgM0ap9
-	 NOHe8zvRmUec4OVviYJOXxF+7DlgQFhSuX0wiWsufVcg+cGb1atXYV9R1uF6YCCU5L9IK
-	 sqOXjkqh3wyURH+LxF1ebZpPJi2ddZmIBV0eofv5PJ0Ny65pyPqhZVmY/OioLAFxRKEHB
-	 +p/jByDpirQVjI61oCQbF+WTfRJSoeUGDuoj6ARL+qdbYowQNk3HX3wnHY+3NriaPgw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796456089;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=QNKeJfZz9F1V/gk+jSvHLMxs7qka5SW8cncAdYkOKJM=;
-	b=qulR5Y3La9wPjBd6VUT5T+mUX+qW+VfPbXCkp/Qvs6C8o3oTaDFUhHLMs45moUAOSupc
-	 1GREbvQo2rzPwDCAaDUUw4Bm+Ty4wGg3x/uipgN0fpTxlVcpvfNEQf2mGW9nVeEz6XBvd
-	 uob0x2kh9hGUp3BCAxW4lc5q4F76OgUk1F+XwS9ZNRYUmvm1moDWe+Cdy9QYKMnm2R1FQ
-	 93fdgayDbJct/yB56pXnXKHr7ls612fp/i8IYIRGoZWndEotjkWCkspLqoz32Ad8WlI/m
-	 cuDkwVkJpsQmvcSvi8Le7A2G+du/gYTw1xvySBGNsMFI4HCn4WTnvtogGTxAbw8idkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzcWzGq0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796456266;
+	b=s9xLFZjdSGkPf8fiFX43Q7JErgQ2JXcGjZivs8fPJAoWW9dTC1VgPOb9SIkOqmxaBisd
+	 6fMkQA0H85OUBkrCwf6x8a2Zjl2vTdjqHxaSPVWsh62e2NPxw87LWo/S8i3WrpQ2Q12d9
+	 bPQbD4PicK1ZmWhB6E7+fRypQtXcfbII08i/xOXPQem/9vqRgVlVCinSs9iiEZgqJfc/p
+	 MHoRU4DSpUeSlYNOhU8CrjLhX2VORd49w2kXHGIdlMmTnN/uvnluiFsSYk6MUAlXlQAVB
+	 8fGlMiI2Gd+LUtJqek5LJ7JPCHADv9LKjY6bUR2NZZ1DqBInN126IjW6GXgMQa4kcCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796456266;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=JY0zMFnOrbtttbKwiViuRSbezlqlC8wPSEcGa77RDuk=;
+	b=4/J2oVqXjQJUqimQ2rJCcotf2LJv93ZLRE/OO/LyY1ZGoU80bDRsr3GwPwGqGzFywtke
+	 kKEgekEO4zDkq+jSKLGgMtt/EUc5NsERgz0YkgW/DnPKR60jACwzPVhFpIOA0udQtMtfR
+	 UHEGPJxW/R90JahSFHqD69S56XQhI3rFIZ5njDRF/TKV/y6KnpM22vDcI3Yu/9vwL6ElW
+	 kOB5gRk3AH16YphLqMXWSVb4CDPhTyUmG/7LYHgOoJ1VgVweMSPZ6hfCGKghQSYwlueNi
+	 F4dM05qy1vg97Ew05RbiBcohQgxPr9jnByWuCJLm2pouLY8FoxgvAMMWi60lV65zcoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoZob+M1;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7604606A32F;
-	Sat,  5 Dec 2026 07:34:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4869B606A322
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 07:37:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzcWzGq0
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796456089;
-	b=tXMKqLwFlns6anJUlaHtohkK+ek2x8624gxijwhYqTin954gjekXJEurconrABYoHH92
-	 Hean23SBrgPTOso5kCwzBsAjTHiMTgqbySGC1XHvUoXFfdaPSYRbspO3raZwLHZwTDhLy
-	 HR3319ohESnH/SpkrH/e95eSUuCNAcvrxEeiw52OtMqkB+yAk3SMXspLBpNuvHnJTu6y3
-	 TIjWYvyoSO/VJBFvkGFDxtKjXdEK1Kqydew3MXEZYEhnik7Zthbp2iA8f2gIJ0sb21FMM
-	 MfCtxcdJVHn7xaOYynYWgyiPIXwfUjxC0HfB2xiBzGLOQeWfWXMZ94y9VPzJAVJ2Zdg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796456089;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=QNKeJfZz9F1V/gk+jSvHLMxs7qka5SW8cncAdYkOKJM=;
-	b=2tFA5vfPTZKmbQ4ROdaIwluROXJkwh4Og48UURpqfgjqWt+UxYHvrpEBuzgJ3eT3i2v/
-	 mnwF3DNpNv9CDl5uzHm0FHtlJ+EUDHxWJwGk7HxvvDA7WHX+KR4BjMfA6mKpzDF7Atn5W
-	 YXV3EIp+ZZn2/i5U9hPYFE/UF10AnS8sgtjC4p/sIkgxfzZgh9wdBUA7zlqsTFfOKgGyX
-	 xTaYdrU1QdAMRBObULgH35wW5FfrTALUnwnkMvXfiFk6A38ECd4WLfpV3ppnsOUOXtUif
-	 ymJOqK/DezkGECnkHME3yrvJdRj589Es7p2TzEob+Z3/6On96tAFbPEnHFmOcmmjwpg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D9D951F00A12;
-	Sat,  5 Dec 2026 07:34:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoZob+M1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FFEB1F00936;
+	Sat,  5 Dec 2026 07:37:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796456089;
-	bh=QNKeJfZz9F1V/gk+jSvHLMxs7qka5SW8cncAdYkOKJM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=dzcWzGq05lDPLWI8WcMExbYCl0chjSXxIk2Im98jezVYDAM/3J11ep9AZ9NVL8W61
-	 Soz9TUaQORn1MRgSzvKiu84ebFhpL7LSOffwjZHedeA3lFMp3vMeT0HOp7HNTGXQvb
-	 kqj/nWA4m7IFeLl+bYMBBxcR4np+dEwZvvcZxkF/cB4Ke7igzIyhsloW6fU/DhTE6M
-	 xjLo0P44DIS2hcMtuiGTWkQPe6ccMYclkYJuaQCcggaPu7D1+u5uzfCWFteNy5xQl+
-	 QjpQya/OExtiIAe95D6Mzakt4NZKkEV86DYzAq2nucQ+I06PMqW0BjaLeTld6zGZSj
-	 md6C0Dz7/B6Gg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3D15C50202;
-	Sat,  5 Dec 2026 07:34:48 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH v8 0/3] rtc: Add Cortina Systems CS7542 calendar clock
- support
-Date: Sat, 05 Dec 2026 10:34:46 +0300
-Message-Id: <20261205-b4-cs7542-rtc-v8-0-b3ee34c6cac8@gmail.com>
+	s=k20260515; t=1796456265;
+	bh=JY0zMFnOrbtttbKwiViuRSbezlqlC8wPSEcGa77RDuk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WoZob+M10jem5OOAoOkVNVWQxJ1iaS71I9tcuz5W1i1ZbE7qAvo9V15wXeVy/fDST
+	 bogYnn5eRyvqaTluUFaEnVjDIAGzRbXuPqBRKTULC/9sE/JGtcTVTpvl5Dv25B1A2H
+	 HVVTcWbAnQYySIghOoJZ7eOsM2n3GcatJhc/UvKvdcVrc9Ddr665RPGhi73hAk8nFL
+	 9SK9EGZknHCFGnNxTEJis7pf90W28rv4vjchDdVJ2D4CflyJZ61VwvRwfl/CQ8DB87
+	 RaA/M67JALQQlf7CpPPKhiL7k2glHzKmnbmYIvS0zBiwLgRopo4S4kXS4douDAa+NC
+	 VdXPNUbHM1DTg==
+Message-ID: <sashiko-outbox-251234@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/2] iio: magnetometer: add Infineon TLE493D-W2B6
+ driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Viral Patel" <viral8854@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261205-tle493d-v3-2-19fc44f81339@gmail.com>
+References: <20261205-tle493d-v3-0-19fc44f81339@gmail.com>
+ <20261205-tle493d-v3-2-19fc44f81339@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 07:37:45 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,180 +60,165 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33QTU4DMQwF4KtUWROUOL9lxT0QCydx2iDaQZNhB
- Krm7mTKglEqunySv2fLF1ZpLFTZ0+7CRppLLcO5Bf+wY/GI5wPxklpmIMBKCYoHzWN1RgMfp8i
- z8NIn53JCYM18jJTL17Xv5fU318/wRnFaS9aJY6nTMH5fF85ynfuve5ZccBuNclbmjEI9H05Y3
- h/jcGJr9wx3NTStJAatMsToqddqq3WvVdNG7QWEHEjgjdZ3tW46RKKcvNbC6V6bPw1C9to0rdF
- bbQXJHEyv7V1t169hQoE2W5Kh126rby53TYNEERL4PQa/1cuy/ABQoAq6MAIAAA==
-X-Change-ID: 20261123-b4-cs7542-rtc-f0818d77fda2
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Sashiko <sashiko-bot@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796456087; l=7053;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=Q3pxQkPWhpvIzNk90IGWIH6bQ+ZQm5Is7aUvlvQPL14=;
- b=tL0M6vbSKorvHVnwRGIjlJaesn7k5KDXMfQnV0cd66jT7pbTRJ4n5Cs3nyJ4U+9toLgrj6rgi
- 6EKlx4PRBC1Bt4Rap2KyWPKQ3hnPU690TKg0AgSNgSDxtQvsmaBYQug
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
 
-Add the memory-mapped calendar clock of the CS7542, based on the GPL
-vendor and OpenWrt implementation. Use an independent OF/HAS_IOMEM
-Kconfig option so the driver can be reviewed without the pending
-platform series.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] iio: magnetometer: tle493d_probe() broadcast reset breaks
+  sibling sensors
+- [Medium] iio: magnetometer: tle493d_reset() lacks I2C bus lock across
+  reset frames
+- [Medium] iio: magnetometer: tle493d_measure() can read torn data with
+  CA disabled
+- [Medium] iio: tle493d: missing power-on delay after vdd enable in
+  tle493d_probe()
+--
 
-Decode the four-digit BCD year, bound retries across second changes and
-retain RTCEN after programming. Keep the control state unchanged during
-probe and reads. A retained calendar can be read with RTCEN clear. Reads
-fail while CLKRST is asserted or a BCD digit is invalid. The RTC core
-validates the decoded calendar and handles absent alarm callbacks.
+commit eb9704b11b9a3ed71756d6e4d39fe59ef234e32f
+Author: Viral Patel <viral8854@gmail.com>
 
-Validate each BCD digit before decoding. Advertise the physical
-0000-9999 range and let the RTC core apply any offset before it
-validates the calendar.
-Alarm interrupts and suspend wake are not implemented.
+iio: magnetometer: add Infineon TLE493D-W2B6 driver
 
-The three patches are the binding, driver/Kconfig/Makefile and a
-MAINTAINERS entry, based on v7.4-rc4 without the pending CS75xx platform
-or clock/pinctrl series.
+This commit adds an IIO driver for the Infineon TLE493D-W2B6 3-axis Hall
+effect magnetometer and temperature sensor over I2C, supporting sysfs reads
+and triggered buffer capture in master-controlled mode.
 
-Validation for v8: the RAM test on Almond+ reported the update interrupt
-capability cleared through RTC_PARAM_FEATURES and read the calendar
-successfully. The driver also builds for ARM with warnings as errors.
+> diff --git a/drivers/iio/magnetometer/tle493d.c b/drivers/iio/magnetomete=
+r/tle493d.c
+> new file mode 100644
+> index 0000000000000..9982362b57cd2
+> --- /dev/null
+> +++ b/drivers/iio/magnetometer/tle493d.c
+> @@ -0,0 +1,580 @@
 
-Validation for v7: dt-doc-validate, the compiled binding example, a
-common start-year property and rejection of an unknown property. The
-RTC driver is unchanged from v6. On Almond+ running Debian, the RTC
-seconds advance and rtc0 reports hctosys=1.
+[ ... ]
 
-Validation for v6:
-- ARM driver object compilation against Linux and OpenWrt headers with
-  -Werror, plus strict checkpatch.
-- actual read/set/probe functions and core calendar validation helpers
-  with mocked MMIO and UBSAN: 10000 BCD-year round trips from 0000 through
-  9999, all 256 control-byte patterns, valid reads with RTCEN clear,
-  reset rejection, read-only register access, known-time writes, future
-  boundaries and error paths;
-  ordinary pre-1970 core rejection and malformed BCD are tested separately
-  from callback decoding.
+> +static int tle493d_measure(struct tle493d_data *data, u8 *buf)
+> +{
+> +	u8 last_frm =3D tle493d_diag_frm(data->regs[TLE493D_REG_DIAG]);
+> +	u8 diag;
+> +	int ret, err;
+> +
+> +	/* Rewriting Config with the write trigger starts a single conversion */
+> +	ret =3D tle493d_write(data, TLE493D_REG_CONFIG,
+> +			    data->regs[TLE493D_REG_CONFIG], TLE493D_ADDR_TRIG_WRITE);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* The result cannot be ready before the conversion time has passed */
+> +	fsleep(TLE493D_CONV_US);
+> +
+> +	ret =3D read_poll_timeout(tle493d_read, err,
+> +				err || tle493d_conversion_done(buf, last_frm),
+> +				TLE493D_POLL_US, TLE493D_TIMEOUT_US, false,
+> +				data, buf, TLE493D_DATA_LEN);
 
-On Almond+, a normal OpenWrt boot produced RTCCON=0 with a valid,
-retained calendar, which the previous driver rejected at hctosys.
-With the RTC driver briefly unbound, clearing RTCEN left the raw BCD
-seconds advancing on each of three one-second samples. The original
-control value was restored before rebinding the driver.
+[Severity: Medium]
+Can tle493d_measure() return a torn measurement when a conversion finishes
+mid-read?
 
-Earlier hardware validation
+tle493d_init() sets TLE493D_MOD1_CA, disabling clock stretching, and
+tle493d_measure() sleeps only the typical conversion time (175 us) before
+reading registers 0x00 through 0x06 in one transfer.
 
-On Almond+, an additional Linux 7.4-rc4 RAM-only fixture called the actual
-RTC callbacks under ops_lock to check the physical lower range. It
-bypassed core calendar validation only inside the separate test module.
-These six transitions passed, with raw BCDYEAR and decoded callback
-fields recorded:
-- 0000-01-01, 00:00:00 to 00:00:01, with raw year 0
-- 0000-02-28 to February 29
-- 0099-12-31 to 0100-01-01
-- 0100-02-28 to March 1
-- 0400-02-28 to February 29
-- 1969-12-31 to 1970-01-01
-The module recorded 219 checks, no failures, and verified current-UTC
-restoration. The outer RAM supervisor independently verified restoration
-before watchdog return, followed by fresh host-UTC restoration in
-installed OpenWrt. Firmware was not flashed. Direct pre-1970 callback
-reads succeeded while the unchanged core validator returned EINVAL;
-the transition into 1970 became core-valid.
+If the conversion completes after byte 0x00 starts clocking out and before
+Diag (0x06) is read, buf[0..5] can mix old and new bytes while buf[6]
+already reports completion.
 
-The v3 review run had already checked disabled/reset reprobe, invalid
-reads, known-current-time set/enable and counting. Its separate range
-fixture passed 1970 and 2038 ticks, year 2000 leap day, century carries into
-2100/2200/2400, non-leap 2100/2200, leap 2400, and 9999-12-31 at 23:59:58 to
-23:59:59. These are targeted hardware cases. The 10000-year round trips
-above are software encoding checks, not a hardware sweep of every year.
+Because tle493d_data_parity_ok() only checks a single XOR parity bit, half
+of torn frames fail with -EIO and the other half silently pass with
+corrupted readings.  A clean read once Diag confirms completion (or
+sleeping past the worst-case conversion time) would avoid this.
 
----
-Changes in v8:
-- Clear the unsupported update interrupt capability exposed through
-  RTC_PARAM_FEATURES. Calendar I/O is unchanged.
-- Link to v7: https://patch.msgid.link/20261204-b4-cs7542-rtc-v7-0-21a0bd289ab8@gmail.com
+[ ... ]
 
-Changes in v7:
-- Close the binding with unevaluatedProperties after composing rtc.yaml.
-- Carry the conditional binding Reviewed-by after making that change.
-- Link to v6: https://patch.msgid.link/20261201-b4-cs7542-rtc-v6-0-6ada0a6f6e1b@gmail.com
+> +static void tle493d_reset(struct tle493d_data *data)
+> +{
+> +	struct i2c_adapter *adap =3D data->client->adapter;
+> +	static const struct {
+> +		u16 addr;
+> +		char read_write;
+> +	} frames[] =3D {
+> +		{ 0x7f, I2C_SMBUS_READ },
+> +		{ 0x7f, I2C_SMBUS_READ },
+> +		{ 0x00, I2C_SMBUS_WRITE },
+> +		{ 0x00, I2C_SMBUS_WRITE },
+> +	};
+> +
+> +	if (!i2c_check_functionality(adap, I2C_FUNC_SMBUS_QUICK)) {
+> +		dev_dbg(&data->client->dev, "adapter cannot send the reset sequence\n"=
+);
+> +		return;
+> +	}
+> +
+> +	/* The reset frames are not acknowledged, so ignore the return values */
+> +	for (unsigned int i =3D 0; i < ARRAY_SIZE(frames); i++)
+> +		i2c_smbus_xfer(adap, frames[i].addr, 0, frames[i].read_write, 0,
+> +			       I2C_SMBUS_QUICK, NULL);
+> +
+> +	fsleep(TLE493D_RESET_DELAY_US);
+> +}
 
-Changes in v6:
-- Read a valid warm-boot calendar with RTCEN clear, as verified on Almond+.
-- Restore the physical lower bound (year 0000).
-- Return the decoded calendar directly so the core can apply an offset
-  before validating it. Keep the invalid-BCD check from v5.
-- Link to v5: https://patch.msgid.link/20261201-b4-cs7542-rtc-v5-0-4a86460e1fb5@gmail.com
+[Severity: Medium]
+Should tle493d_reset() hold the I2C segment lock across all four reset
+frames?
 
-Changes in v5:
-- Reject invalid BCD digits before decoding, populate weekday and day
-  of year, and use the core default lower time bound.
-- Link to v4: https://patch.msgid.link/20261124-b4-cs7542-rtc-v4-0-bceefd844074@gmail.com
+i2c_smbus_xfer() acquires and releases I2C_LOCK_SEGMENT on each call, so
+another driver on the adapter can interleave a transfer between frames and
+silently break the reset sequence.
 
-Changes in v4:
-- Describe the hardware's 0000-9999 range using RTC_TIMESTAMP_BEGIN_0000;
-  keep the core's ordinary pre-1970 calendar validation unchanged.
-- Check year 0000, early-century carry/leap transitions and 1969 to 1970
-  through direct callbacks in a guarded RAM-only fixture.
-- State the hardware calendar range explicitly in Kconfig help.
-- Link to v3: https://patch.msgid.link/20261124-b4-cs7542-rtc-v3-0-53902bfbe0ae@gmail.com
+If the sensor fails to reset and retains a non-zero MOD2.PRD,
+tle493d_init() computes FP assuming MOD2.PRD is 0 and can write a bad
+parity bit that drops the sensor off the bus.
 
-Changes in v3:
-- Preserve RTC enable/reset state at probe; report disabled/reset time
-  as invalid and initialise it only when setting a known time.
-- Let the core validate calendar fields and remove redundant ALARM
-  feature clearing and the two noisy probe messages.
-- Advertise 1970-9999 after checking the 16-bit BCD field, critical century
-  carries, Gregorian century leap rules and the 9999 endpoint on hardware.
-- Link to v2: https://patch.msgid.link/20261123-b4-cs7542-rtc-v2-0-31ab43f2cc8e@gmail.com
+Locking with i2c_lock_bus(adap, I2C_LOCK_SEGMENT) around four
+__i2c_smbus_xfer() calls and unlocking with i2c_unlock_bus() would keep the
+sequence contiguous on the bus.
 
-Changes in v2:
-- Place RTC_DRV_CS75XX in the on-CPU RTC section, outside the HID section.
-- Keep the Makefile entry alphabetical. Driver C code is unchanged.
-- Link to v1: https://patch.msgid.link/20261123-b4-cs7542-rtc-v1-0-6c53761ffa03@gmail.com
+[ ... ]
 
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-Cc: linux-rtc@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
+> +static int tle493d_probe(struct i2c_client *client)
+> +{
 
----
-Fil Dunsky (3):
-      dt-bindings: rtc: Add Cortina Systems CS7542 RTC
-      rtc: Add Cortina Systems CS7542 RTC driver
-      MAINTAINERS: Add Cortina Systems CS7542 RTC support
+[ ... ]
 
- .../bindings/rtc/cortina,cs7542-rtc.yaml           |  48 ++++++
- MAINTAINERS                                        |   7 +
- drivers/rtc/Kconfig                                |   9 ++
- drivers/rtc/Makefile                               |   1 +
- drivers/rtc/rtc-cs75xx.c                           | 172 +++++++++++++++++++++
- 5 files changed, 237 insertions(+)
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-change-id: 20261123-b4-cs7542-rtc-f0818d77fda2
+> +	ret =3D devm_regulator_get_enable(dev, "vdd");
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to enable vdd regulator\n");
 
-Best regards,
---  
-Fil Dunsky <filipp.dunsky@gmail.com>
+[Severity: Medium]
+Does tle493d_probe() need a power-on startup delay after enabling the vdd
+regulator?
 
+devm_regulator_get_enable() only waits for the regulator's own ramp time,
+not the sensor's internal power-on reset and fuse-loading startup (~250 us).
 
+When vdd is cold-enabled, especially on adapters without
+I2C_FUNC_SMBUS_QUICK where tle493d_reset() returns with no delay, the
+single non-retried MOD1 write in tle493d_init() can get a NACK and fail
+probe.
+
+> +
+> +	tle493d_reset(data);
+> +
+> +	ret =3D tle493d_init(data, iicadr);
+
+[Severity: High]
+Will calling tle493d_reset() on every probe break already-probed TLE493D
+sensors sharing the same I2C bus?
+
+The driver supports all four factory address variants in
+tle493d_i2c_addrs[], but tle493d_reset() sends unaddressed broadcast frames
+(0x7f and general-call 0x00) that hardware-reset every TLE493D on the bus.
+
+When a second sensor probes, it resets any already-initialized sibling back
+to power-on defaults (PR=3D0, CA=3D0, INT=3D0, non-master mode), disrupting=
+ any
+in-flight measurement and re-enabling /INT pulses on the shared SCL pin.
+
+Because tle493d_measure() only rewrites Config and never restores MOD1,
+previously probed sibling sensors stay permanently broken while only the
+last-probed instance remains configured.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-tle493d-v3=
+-0-19fc44f81339@gmail.com?part=3D2
