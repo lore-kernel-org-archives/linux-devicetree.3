@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.134
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796496434;
-	b=CLrImkE/uh6qtEOc0m3T+qP5fllRvClJV9GMaIyz1cOKrSdhxET2clspMMcUrStDGjEQ
-	 W2wqa2coJue3DoGGxWRsBkc18a+kJ/9F99S6xzkDRYQgKRhPnW6bZ3H8JyPtuYWEHQYT2
-	 HRsh9sff4GpZkgVauY3c46ss0mHAPPwXEpB9dMhYrXrN73ab/m5zRXROFtlbY3CJ0Wnhw
-	 /y2KTIIsdl1gAD2Ac2z9eX4oRLGhcICTmCw622E1PX4L5+7FdkIiuWFkwzOZUZ/PlNsA4
-	 79QcUGAbzGRof0nKNfYSa3cNUfT8bhMiX/pP8b7PElXPou7+sK1SCMjGKrRoDe3bXeg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796496434;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=r1VWOO9C+RqIb2YEX81I1SeuUzLr8/9GlX+d3lGC9u8=;
-	b=Wno/Nx74kS0NbgH7On8FasaONwKLqas0xX28VV8LheB6KIBip2LAu4RDP9brKuyl154Y
-	 7CtfgoOLXbutHBtICwEdXkmH4CXC3soZ06MewQ5GMeb1ASkhVudWEiSgC6XwKO2ayqR9T
-	 U3gOyfMXkszmsMWi0b8DY1iKM57m96Qe/wCmV/1vlg1zIlVvRhcfrY9PS0s0F6eOVK9pG
-	 nG3fWZ2YIoXjxWxnePcGE9DcTGSm+5lydBA7ASfNQLZHhV4fuMgFejjkKySVV+yLRHzSU
-	 QjctFLyPHdVElU62ay/0xE2qiPeg85z8b4ucf2yLF7w0Ajhzvo2UMmHXYMn/kfxUkFQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oldschoolsolutions.biz;
-	spf=pass smtp.mailfrom=oldschoolsolutions.biz;
-	dkim=pass header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=XcaL1H5V;
-	arc=none smtp.remote-ip=212.227.126.134
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.134])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796496474;
+	b=dfULSD88Onhlk54UhIYgKZ8eIrnGcyIsedgrCzF9sXP4/jsTskS2ob6cSe/InvI/Dt7z
+	 OVSRmw/2visrEd3ezQCrL1rOdADHXSOEID4fG8HXpE7da5REV4mb+tRtVb4uBGRT5Yp+S
+	 2KGiic+zo5Qvs4eSKc1SFznShZfCc517/ZJbw0/zzUjZfKqEpJUFEytVFvWUFnOmRV84y
+	 Q9YrzPi/7uMoi2gvgYgO5iXIzaYclgIUWabigkDeCkV9AyQAtqq65Yxn7MKRVAN8IfEt7
+	 QGHNsmkebfONSpMKXs7h2BAHuVw1un9FAxl0GPb+XOCVfell1jvAFKyhmK/O/WHTDiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796496474;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iUhuxoNwq1ObQ8ir3thbZMB4/VIrGIgGYNqDwDmG5po=;
+	b=cAHa41yRt2fZZW/qINrN0cSApM2hAj0lM9Rq1Pjjc0Z7VVzor2N11Ux/w+L0qHA3PPr4
+	 JF6x78wnFo2qWJrG8AWlpUlhQW8j2Eo0CCNKNJhaaPcXskkCAy2pYIY4hzaDIbaefeB/S
+	 WEY/QgOYa32fVIDYc4SNmsLiLzQRNUJKKUvY/JZrovusjUlZBGl2qXotUW5XL5thCSWsc
+	 B4FgoG0cbjAm8Q2nOJTfe2kAia3y59SGUyepSD9AjL6S+ZKGkYrCgUOHyPmy38I/cDPN2
+	 At1hQoQAvzo80hyreu693qTsjG+xq0i/y3j7LvoEynPHlQBqn68y21yXZsujKkKyDTg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LADCcSW/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FFB5606A682
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 18:47:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FFB5606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oldschoolsolutions.biz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oldschoolsolutions.biz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA509606A685;
+	Sat,  5 Dec 2026 18:47:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=XcaL1H5V
-DKIM2-Signature:  i=1; m=1; t=1796496425;
- mf=PGplbnMuZ2xhdGhlQG9sZHNjaG9vbHNvbHV0aW9ucy5iaXo+;
- rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
- d=oldschoolsolutions.biz;
- s=s1-ionos:rsa-sha256:h3zztBLtUPp1KjPimjEZd+IKm4SP
-   LGGoJeAklF1Y276KAdX9r+S/76lMKoE7GpIOv6ARpsCo7iQQqCRfNxwaQA07xftl/QaMG8T4B9P
-   JKlUvKBf1+jUXHBn+NG6Kv17dA3IRidIYcKAyCt/nluI4Pk9NWU77bJNVwnBCKBfWT3ua+Msqum
-   2YgHdmGQ7HIUc1VZUukH/bDYI7zuoHUFY5TzD5iqfXMiqSiQCOfXlAFPq65Z3gyyy2jc2Xutx1X
-   Hyqay0fdz3VHIYHbPChZIOtVSqip3KD34ZH4V+ht32vE92TukDaR/Jqa+JMsfgJFeZ/cfbsb2F8
-   N3/I2cioBfyPsw==;
-Message-Instance:  m=1;
- h=sha256:
-   Iazgp/YZmzIk5kGRlrMRK7vRhD7t7F9yWCL2f9cCjYk=:
-   jIawgaQeeD51Pj1yH6MR/Mar/OklH0Wj3kBth2yyrB4=,
-  sha512:
-   ThSUcKW8UKLQQWYjBn7ITFQoe8wmC4kkvfQaycCvm6sME1V7iULqVyVg4mppTWOwmwz+Rv1WlxkQI/tH5b7jUA==:
-   jyu9egwbSaqVMgJCKJo/AfnpnUcTRKDeYZiMrsnAyNbEVwr25tuCDIfD3zt+o4Nqbu/cjWBxYDr5NE3A+h9LzQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=oldschoolsolutions.biz; s=s1-ionos; t=1796496419; x=1797101219;
-	i=jens.glathe@oldschoolsolutions.biz;
-	bh=r1VWOO9C+RqIb2YEX81I1SeuUzLr8/9GlX+d3lGC9u8=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=XcaL1H5VFQIl6qCjkWxh0ZllqCetP9xE+5DLJSijbZ6h68Uikmp90yxfgsMnjiBe
-	 U0h6V651QWldaAPX5bSqtYcmma7AtLZV7Y7LqLcfFG6M0nRTdkzdUxqAVlyZV3e+B
-	 ntohmHUdsR+ggy3is7baia7er4uqet4Osdn4PpSkNAKtAWP/QK94BEbuajdytY/fk
-	 WBHhCAq5jtqLJPyToMuQr16rx9/1GKfe1/YD0MAjKHkSqW2/2l/s7nDGQIDdlybbI
-	 Pn9eEJLJDFmWLQZPOJQVbbAVRa0pczMO+B6tsWn8Pff3PyA2QmqkevqC/lA4F6Y3H
-	 8D046e/RUTjCU2SKKg==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue012
- [212.227.15.167]) with ESMTPSA (Nemesis) id 1MBBCI-1xkO6P2mEQ-002B4q; Sat, 05
- Dec 2026 19:46:59 +0100
-Message-ID: <e6fb09e3-ade3-435f-80e3-41381030e9a1@oldschoolsolutions.biz>
-Date: Sat, 5 Dec 2026 19:46:57 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LADCcSW/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796496474;
+	b=ibKFhNssb9Vwi1kiDsILL7ll1uNom2ekqIiU45rRVWQT6QGKyf67WlbuBkK78OBmOXwv
+	 hUuSexDh8Cz67pmdmXgZ3yRiHByV1FfYLPdYuJeuXqPZ+mILOuh++qqNFTKnCeXht7wqi
+	 Kmq6zG1enxFAMM6vAjOStZOCVxKCEGV5kHAqNpXy4oBMRlTDESMXQFVRPmS5siz0cXV/G
+	 Vqxc94Bqqn2F0DJSlDb6p9kkK6OKts6WAyDBVja+OhACZX+aoyaixaF3KoaF79yg7kzin
+	 PqQRnDTUZTiHbkIf8u+BS2yqh2XJgjqPhQao8wtEbpc4A0Pm4taTV9NaBN87uPgXqRw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796496474;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iUhuxoNwq1ObQ8ir3thbZMB4/VIrGIgGYNqDwDmG5po=;
+	b=m2DxTlmypmrZy5tkqS97CjfytQVaYOD5xpiLMxNvUf+xwAD3w95dbtixdJflt2hj6XgY
+	 zzaqb+FqLMETnkCezQ4N8+u/TJ1M5jynE8daektMCEyTr9GUcfxqRPW93yCxQj0hf+c59
+	 lJs+EhUg9VUT8bYBpRK8HvgGTZ8UJ931GClJEpWZgIvyj1fiIj1CPoxoi9vmRavn68aly
+	 Cgqlej5tGVbvcbyMf731iQi4L03aYMoe3hSTGbVYXiuj+YQtp+ELSiPbj4Ree6vEtMQJY
+	 9dZbBRR0jBhAYYU760uDwEJNS3WENTbSSaQSdZhHjuKuHTfZhSySAL0f3hHNpus2pvA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 06EA91F00A07;
+	Sat,  5 Dec 2026 18:47:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796496474;
+	bh=iUhuxoNwq1ObQ8ir3thbZMB4/VIrGIgGYNqDwDmG5po=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=LADCcSW/mC0TEkEVkG4DXkN5/4AzQ5IuaR2Is3dxWXrh6AhtoMqWhID6vtEGIOXTa
+	 uOSS7KDhFTmonqZBuSc40BImUe14fArO65112RI1b3yL7eXjhqsdRyX8MdfX3EaTxW
+	 RBxsQwbrz25u8C+rDHSX/CMdbHEvFBI+K4d9ZsuVzH+pmsYKVtg38lLVRaXk/FUFHH
+	 dNl4tnI1mrVHXF4Al2/tTdQTcR0PWNRXKsIjG8ZKLDMoqNpk/OW38Ed67j71w39MGa
+	 1qqZqQW605bkmhgWDRAJ1qWHyE3/ZOsT8xx6PmuNmLxG+z2hfqWRGh75fA0eHFA0vb
+	 /xllHnPasXggQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8826850449;
+	Sat,  5 Dec 2026 18:47:53 +0000 (UTC)
+From: Ricardo Pardini via B4 Relay <devnull+ricardo.pardini.net@kernel.org>
+Date: Sat, 05 Dec 2026 19:47:45 +0100
+Subject: [PATCH v3 2/3] dt-bindings: arm: rockchip: Add Mekotronics
+ R58X-Pro
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,105 +83,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 0/3] Lenovo ThinkPad X13s embedded controller support
-To: Alex Robinson <alex@ironrobin.net>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Steev Klimaszewski <threeway@gmail.com>,
- platform-driver-x86@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261010145519.8370-1-alex@ironrobin.net>
-Content-Language: en-US
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-In-Reply-To: <20261010145519.8370-1-alex@ironrobin.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:kqN3LA9NF/oOsDubKINdZX4pvM2lwNhyXy7qn+HY7bT28vuzz4w
- 5oE1FJ7+ap6I8MFSNbzZfBOQiHCGRoDyQVyiD/wpdpFO4iJVAzXC/2suyXclbYWAK38rSlZ
- OIqDrhJVgtNCW1967dQ8WtdK+Om1vcomOEeGJyXjvbm3V0EUhN6OiVFRfF7kdUjn7kid/jd
- Fm7zWf8X95xZjUVch7qpw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:2Ec98qF+2Js=;gUHI/SStTsvqxod1aatZpgEgdkE
- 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
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-rk3588-mekotronics-r58x-pro-v3-2-1cef1cdf1e13@pardini.net>
+References: <20261205-rk3588-mekotronics-r58x-pro-v3-0-1cef1cdf1e13@pardini.net>
+In-Reply-To: <20261205-rk3588-mekotronics-r58x-pro-v3-0-1cef1cdf1e13@pardini.net>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Ricardo Pardini <ricardo@pardini.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=907; i=ricardo@pardini.net;
+ h=from:subject:message-id;
+ bh=2G78J0UgfXoTrXCAbZ5jv/J7JIo2b+DqfUU1E8WzZBA=;
+ b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrFFxX2GSN23ByAI3fbB0UWsIW4oawG8pqXDg2N
+ zXhx3TZ90SJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCaxRcVwAKCRA7Xj/jnsft
+ 6SzeCACtT0bX9tJWVE/gv7ALO6R5zntW4dHORWEbLqZKgvlQniwVGQLGoLPi2ogJtupMGKMucXr
+ MHF7eCdApFu9Ol3E7gV3Xe9ojsT2StIjnAaggsgD6gNNk12q7DK/bddzXzKLUXvlY8CfqohqF8y
+ fI4yEyS4/Hifby6hZOhnL+uV+f+ZqU50xW+8FwxYcBLYOzVa5JNg4keop5RqsWiGICneMU4oqO+
+ sVrbauZr1mUPNr8Oaerf3yjE2bkPl7FvLhEh1yNUxdX15HPXcelauxu+6aH2DptnPivBnTuXeEv
+ f518/LTvC9Wqyd0bL0nRhQ4YJLA/8WcfjDGNXgFcPxvy5BgW
+X-Developer-Key: i=ricardo@pardini.net; a=openpgp;
+ fpr=AC18230CF6AFEACADC4888933B5E3FE39EC7EDE9
+X-Endpoint-Received: by B4 Relay for ricardo@pardini.net/default with
+ auth_id=588
+X-Original-From: Ricardo Pardini <ricardo@pardini.net>
+Reply-To: ricardo@pardini.net
+Content-Transfer-Encoding: 7bit
 
-Hi Alex,
+From: Ricardo Pardini <ricardo@pardini.net>
 
-thank you for this effort.
+Add the compatible for the Mekotronics R58X-Pro, an industrial mini PC
+based on the Rockchip RK3588 SoC.
 
-On 10.10.26 16:55, Alex Robinson wrote:
-> Add Device Tree support for the ThinkPad X13s embedded controller,
-> providing keyboard-backlight control and firmware-driven brightness
-> notifications. Its event, backlight and power-management interfaces
-> differ from the T14s EC and require a separate driver.
->
-> EC wakeup remains disabled by default because lid closure can trigger
-> an unwanted wakeup and no selective event mask is known. Other EC event
-> mappings remain outside the scope of this series.
-[...]
-> Alex Robinson (3):
->    dt-bindings: embedded-controller: Add Lenovo ThinkPad X13s EC
->    platform: arm64: Add Lenovo ThinkPad X13s EC driver
->    arm64: dts: qcom: sc8280xp-x13s: Add embedded controller
->
-> base-commit: 93f51579e7df248780214094418f205253383cc5
-I added the series onto my LLM-assisted experiment [1] on bringing down=20
-sc8280xp sleep power draw, and it works well. It about halves the power=20
-consumption from 1.78W to 0.89W which is good. I haven't seen other=20
-negative effects on the Fn key, other than that Fn key lock actually=20
-does that (function keys first), which is sorta the other way round on=20
-X1 laptops. But since Fn and Ctrl are switched on the X13s, too, thats=20
-only fair.
+Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
+---
+ Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-[1]:=20
-https://github.com/jglathe/linux_ms_dev_kit/tree/jg/sc8280xp_sleep_clean
+diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
+index a24949b163cf..e8817cebdba9 100644
+--- a/Documentation/devicetree/bindings/arm/rockchip.yaml
++++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
+@@ -864,6 +864,11 @@ properties:
+           - const: widora,mangopi-m28k
+           - const: rockchip,rk3528
+ 
++      - description: Mekotronics R58X-Pro
++        items:
++          - const: mekotronics,r58x-pro
++          - const: rockchip,rk3588
++
+       - description: mqmaker MiQi
+         items:
+           - const: mqmaker,miqi
 
-Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+-- 
+2.47.3
 
-with best regards
-
-Jens
 
