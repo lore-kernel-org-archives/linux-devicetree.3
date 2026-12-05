@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796447393;
-	b=NjYoT0IBcyDldfhbAjidUGYk9la6rPowNYIjVwMod0r32oLEuITGmz7NOzZOey5XOGPz
-	 +N6HnhTN8yiIQZ3g6LZW7UBe+sp3O3YnFpDO1jcLdI7KPueUo0jM/ClzhUb+sce46D1qN
-	 NicYn0RyiZ9+ndqKzOOOqSGMjGoDLG7fkiOtfwk1Sr0f6aeqe8X4oH7YSk8cZV4lC5ckb
-	 QoWyzz3SKG0uMP2l4zc/mcoBUuCTvrhtKgELh35ZX3ySmGzlIXsGXiCm8r51+1KNAuZSD
-	 wQLOhCw52/+eqHyEi1GmYLk4+/grtlTMRg+uP1m4RMwwcWvfRoYx6OjphqXGx334osw==
+	t=1796447609;
+	b=bPD6xSwHm257vAEk2y62ULCa1UZwz3ZYfLz0MykpAGS/g+reddBBasbVgg1OcKv/YIZC
+	 tlhQtSahiAQFDgKr450uOVpOI+Dqt4+Z5cGYuSRGAIQkKYS2MSLfqBeazaYpx4mLDTQZf
+	 ax+Tj9kGMIWz2eT/nLu7aokOZ9llNE0fI9HKqNW+hpNQD9CBH77aYqU3ukBZlbqU7rzyu
+	 BikAHpvvHhlFkIFvBlFgQVGCGUM4uSQ7EDfZ4vU44sJE508u9ZsGZel1JoCLidl+ROU9P
+	 YwhwJKUGetpQREBgZqWTJn77Y7+LOEzk58WIE9M5Wj3f0pZ3PiB9ll3VfFx2MZZU8PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796447393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796447609;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=PnqDsMrcA6GWVqiUOi24jBcprkRVa/6yzq19RrZTp88=;
-	b=rm2uQxhUnpWnbQafk/KNtgY+kIifo1Nqu8iwljnxPtbesviEDjXs6B74t//OYne9xNvX
-	 5etKwa/gStxwk/hq95LTYfCnWP/MFQT8SRyCRlBLT+UIdrnBaBIE+tSFIFQM6tQ3NmZyp
-	 CZwMWOPt1OMH4Rv5jYwOGW+NTSerT1gUcj9tLq3LS68yZJcopPYQzOYE7OW3ZcZp/kEco
-	 kKjYv5RDUSVMH26tF9miQ2xNEaX8RD1qS9051PFacl81E/Y5UUKBaIQI0+PRSjUzUbgoM
-	 Z0NTpTSN8vRHen27NVhLKhc7YkvN8ivLTHragZb+aTYPMkF1r8zBcgAuVOnewEp3uzg==
+	bh=b4312mmk3DOAIhgaemvnVbwLoxJ3wRe57xQcPB/Xabc=;
+	b=ArpEW8uvMJ4NMxSFZqLnQegLMxfKPBbS+3r/fY7adILm46gmSjnj1qGzcJL2U4HfkG0a
+	 SizsbpBig1QCdiSZpHE1Vk4PUxnruq1Abi/iqCczQD5ooUi7nD558fiBagBMi+WqMB55B
+	 q0Y+MYfNU57vkYoR1sZCVxXJ4XgzhgFyF5SnyfOP6y/R/lx+R5gCj6kax9i8qgZi2QXJq
+	 8Yqgo/9VTvZFwrkqNLXNFZsc0rc1vMJPYoF1XQgvfz87JZtl7b/bu/F7HGCePrADZkx6d
+	 fur8Rj+OOSpZTPrBhRVMmoPm8lrNBFs4awMQ5v6U+p9r1/xY+cybV+dHpkuV0u9rXwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGneWVjZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoxtsL8b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9F2606A322
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 05:09:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E403606A322
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 05:13:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGneWVjZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A63511F00A07;
-	Sat,  5 Dec 2026 05:09:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoxtsL8b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D781F00936;
+	Sat,  5 Dec 2026 05:13:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796447392;
-	bh=PnqDsMrcA6GWVqiUOi24jBcprkRVa/6yzq19RrZTp88=;
+	s=k20260515; t=1796447609;
+	bh=b4312mmk3DOAIhgaemvnVbwLoxJ3wRe57xQcPB/Xabc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gGneWVjZBh2y0WrUWPFGpRhNKr1K5cm8vAJOEgFd/0ZqL6OBKixBqrNIv2cj1JYRd
-	 eKLJboyFaNkYBxbCOM1ImDtk2XeXwv/VXfPDR3zVDopiR7B/fW0+7y9HGR5p3eDhSZ
-	 xAoKwKx00Hy4UHn/OYAoZ0CZ8Z8OsIJTildFgyYIa9CIOr1qXGIDvh7xF9gsjrvT01
-	 NxRslXawz+eBdQmX5p91v4mUqcWcQscPZfxE51G6Z1LQ9oMzMWVs/lodhOpVLrF+i1
-	 u4RVUAI7chvy7kDiRAPNonSz+KH4NXZPvto+fYJf/GJ9Ym+xuZb1UtJRLtgfinS/Go
-	 AcNkTLDG6NIOg==
-Message-ID: <sashiko-outbox-251108@kernel.org>
+	b=LoxtsL8b8y/Np7ulrXh6bscR9+llnZLpG3vKSSeN0u8HvkIuMclKqjOf5b73NfHba
+	 34VmMhnLRYSMJm0ABDEBzJQs3nzOy1F1ACsbtM9JhAi8Ul99QgFFjngX9aNY5sJGfz
+	 rv4+Fn1sYbmaolE4VO463YISjszP6/Q5XIfYoMEd2OOe4qVpt/YUjO0Slw9wqN5XmC
+	 AVHLyxdRu8GZgcjEbkcEBti3aU33GGkgf3U3TFhrW5xKMLnTDiyMfrT1J2K6iQNG5t
+	 fpTjEdNs1VD49+MRhGoE+CnZGH9+enasLSAvPZkJG2fGLsFdO+pNppdEvsmIU3cfwN
+	 wKhPqSOZIZ4jg==
+Message-ID: <sashiko-outbox-251112@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] ARM: dts: marvell: armada-385-linksys: use rgmii
- phy-mode for eth0
+Subject: Re: [PATCH v2 1/2] dt-bindings: bluetooth: qcom,wcn7861-bt: add
+ binding
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rosen Penev" <rosenp@gmail.com>
+To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261205050417.61345-3-rosenp@gmail.com>
-References: <20261205050417.61345-1-rosenp@gmail.com>
- <20261205050417.61345-3-rosenp@gmail.com>
+In-Reply-To: <20261205050048.2994538-2-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261205050048.2994538-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261205050048.2994538-2-xiaqinghuan@mail.ustc.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 05:09:52 +0000
+Date: Sat, 05 Dec 2026 05:13:28 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,34 +61,82 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ARM: dts: marvell: commit message misstates eth0/eth1 wiring vs
-  Turris Omnia
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: commit subject repeats redundant word binding
+- [Low] dt-bindings: required list order in qcom,wcn7861-bt.yaml
+  mismatches properties
 --
 
-commit b8dc038100a0fe8fc038b9a456a8ad034263d621
-Author: Rosen Penev <rosenp@gmail.com>
+commit b31c7eaed9f0db9855071f129f249b6277a83789
+Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-ARM: dts: marvell: armada-385-linksys: use rgmii phy-mode for eth0
+dt-bindings: bluetooth: qcom,wcn7861-bt: add binding
 
-This commit changes eth0's phy-mode from "rgmii-id" to "rgmii" in
-armada-385-linksys.dtsi because switch port 6 adds the RGMII delays.
+This commit adds a Device Tree binding schema for the Qualcomm WCN7861
+Bluetooth controller.
 
-> eth0 is connected to switch port 6 through a fixed link. The RGMII clock
-> delays are added by the switch, which is described as rgmii-id, so the
-> MAC side should be plain rgmii. This matches the Turris Omnia, which has
-> the same eth0/eth1 to 88E6176 wiring.
+> dt-bindings: bluetooth: qcom,wcn7861-bt: add binding
 
 [Severity: Low]
-Is the commit message accurate about the eth0/eth1 wiring matching the
-Turris Omnia?
+Per Documentation/devicetree/bindings/submitting-patches.rst, the
+dt-bindings: prefix already indicates a Device Tree binding, so repeating
+"binding" in the subject should be avoided (for example, "dt-bindings:
+bluetooth: Add Qualcomm WCN7861").
 
-In armada-385-linksys.dtsi, eth1 is not used; ethernet-port@5 connects to
-eth2 over SGMII, whereas armada-385-turris-omnia.dts wires ethernet-port@5
-to eth1 over RGMII.  Only the eth0 to switch port 6 RGMII connection
-matches, so it would be clearer to refer specifically to that link.
+> diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861=
+-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.=
+yaml
+> new file mode 100644
+> index 0000000000000..cf88a5646b330
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml
+> @@ -0,0 +1,72 @@
+
+[ ... ]
+
+> +properties:
+> +  compatible:
+> +    const: qcom,wcn7861-bt
+> +
+> +  vddaon-supply:
+> +    description: VDD_AON supply regulator handle
+> +
+> +  vddrfa0p8-supply:
+> +    description: VDD_RFA_0P8 supply regulator handle
+> +
+> +  vddrfa1p2-supply:
+> +    description: VDD_RFA_1P2 supply regulator handle
+> +
+> +  vddrfa1p8-supply:
+> +    description: VDD_RFA_1P8 supply regulator handle
+> +
+> +  vddrfacmn-supply:
+> +    description: VDD_RFA_CMN supply regulator handle
+> +
+> +  vddwlcx-supply:
+> +    description: VDD_WLCX supply regulator handle
+> +
+> +  vddwlmx-supply:
+> +    description: VDD_WLMX supply regulator handle
+> +
+> +required:
+> +  - compatible
+> +  - vddrfacmn-supply
+> +  - vddaon-supply
+> +  - vddwlcx-supply
+> +  - vddwlmx-supply
+> +  - vddrfa0p8-supply
+> +  - vddrfa1p2-supply
+> +  - vddrfa1p8-supply
+
+[Severity: Low]
+Should the supply entries in required: match the alphabetical order used in
+properties: and examples:?
+
+Documentation/devicetree/bindings/writing-schema.rst asks for entries in
+properties: and required: to be placed in the same order.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205050417.6134=
-5-1-rosenp@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205050048.2994=
+538-1-xiaqinghuan@mail.ustc.edu.cn?part=3D1
