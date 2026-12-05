@@ -1,47 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478637;
-	b=bsAobmBL+/MUh2GAYsfr8mc6dUDz3TeEnLuc5FLAXKIgKlZOI7+azbVWVUgrFt1D70+X
-	 RUVSR1ESf6DI868z1VdGo3eAFajgQ27LAKRNgPW6QYoSlRbh5dgOQ5Cl+71YGiBfEi0hE
-	 8sWLNERmL2o4csI0YR4DzkIqMo5CISVqWdEUJszGTqV9Igce4pKBwXab/xGeWfApGu9Vu
-	 i1tx/qD7kRhRU/gbKmwmwKP1NQDeMpemvqzHRYP0ujSZ11akBnN76rD0Of/E7z2Zgs0VF
-	 yXYLhsjRUBQzLkhlR4nxKOg+4lEU1tlnlFwohbxFeJK/IBr2M+u8YbsNSzgqUF+vvfg==
+	t=1796479483;
+	b=1eI3dileC0yJiJWtXqKSPT5LiHwIXVOSF/PMaatK7unfnKmArQtcOjM2tieCq9ckjzKQ
+	 Web3kRoIgdoBNB465+pQwv8Y77OnPqD0SBiNSMj0mW8l3a5f3nyMFqhFiWz4tRWqM118s
+	 VWmBSzfXLu12GlwlIiu9kOFLeDWr+Ozi/i2QbiRaakczDxOaKQ8oBObV+mUiMr3Y8qBwD
+	 KyVVE+Mi5z4uPwyLk2i3Cj2+vZwvCzlx/GW5oIzwWMmEUs8/PEAg54LoDSP4Ja7oyDgCM
+	 i3nvzI5tDz7QaAZkoe6D7cM80M73BW+Uj97UXZWtEET7Y87FwB8ArLlONFCS1pa1c9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478637;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=V0cnas9PlDJllFZxsa+TqebJQSGnrKcQnVBlJWhvW/0=;
-	b=tI0wBR9gYGZ//CU1ighvrMZj4m2smxQV2LkwetPV4ib8y/QGJETt4gYu9gxzqTU/zv7I
-	 Y6TYEoppZ7QmceqjUIyL4pp/L6c4f19ZcEhQyhLL22EwV3aGLM60FHOtmGOd8qzvSk4MQ
-	 87HBH/KjxIIRpTN6THV6nQAa9+6a55y+JXEYt4FXKPs1qPI3b96u0kYAS73BqBLR9zT7z
-	 StuNVJumKlTmUPmgK8Ddx36DRVxuDktXxcrNes7IsLhb6nbnP00P4NqLhTmNPa555BMhV
-	 vM9sJmX2XVHHdmabrZHlXBsAo9ntZM1HyrnN08EcaifdA58iN7oT9jaMeq2GHNah2SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796479483;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=VgQmJoMi2mKqlK11YHhxseLSPS0CLqo90uUJxgGx6tA=;
+	b=fnWqmBz8nyDTEm+yYWaZqZzFSLJKd7p+FgUO6k3KBHsjz+zSML2aLeThGx3dD5pbRcbQ
+	 NYQfDqqek+5/qimh/d6ZiYveEJ5co2xI9WG5//yAC1+aNscoanr3zhEKmahvp3ghb7TMC
+	 QqVAVQ+yE3JzdX+zTs63sOJc9kJZ0WBUEHjvbuweqvxCR7ShmZghpga3AFiowBlYR0Ca3
+	 0yxjRGfzUVmEi7Yvuh9iPAux42OHzPfoLaDFA8xJjcRhURABUmc25BpaSvPca2Mbwmm+O
+	 0yk0PKN1UtXdeowMHCeFjqT7phChU/s9Mme+1fV43jsTw9tJQbqgJgUVY/Qo8O6PIxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cwrjit8k;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="x/3SqCBP";
+	arc=none smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F157606A32F;
-	Sat,  5 Dec 2026 13:50:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81F9B606A335
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 14:04:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81F9B606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cwrjit8k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6D731F0092B;
-	Sat,  5 Dec 2026 13:50:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478636;
-	bh=V0cnas9PlDJllFZxsa+TqebJQSGnrKcQnVBlJWhvW/0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Cwrjit8kfxcMCP9raXYxdqXzKft1o46KY5+x5HF3TCzHOaz6TnIHTS2c22qEHfgZW
-	 4lDJaLJ0GoVaHnhnhTaxDSaekW6EH63rWw7t8x5D1ak5dFnYiukV0nO5Ue2s1oXwLQ
-	 wC9PnG722vZOpJsTgOOVKp2EATUtal3LL5DcvLOEH/p2nusT5UEd9547wjSS/ddSev
-	 YGRrb07Y0K1JQbDmtxNV3WlVLLKGPQRu1+5eyqJdPk1m/Xqge4G6JIGqqGuIvIocdX
-	 L1yfwhZUoqjXXLkBMwLDlcnRAM/gu6VMlTACfs6WActfKGH8oXvURnHW6yF46gvkdF
-	 /8DDUnVunGDeg==
-Message-ID: <052844e8-00d0-4d30-94e1-1ac3109e3e9f@kernel.org>
-Date: Sat, 5 Dec 2026 14:50:12 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x/3SqCBP
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c158c4c15fso1959446e87.1
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 06:04:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796479482; x=1797084282; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VgQmJoMi2mKqlK11YHhxseLSPS0CLqo90uUJxgGx6tA=;
+        b=x/3SqCBPLfHgioIwWyz5nNqdwN6wzPuehOSKPhv8Z0NE8U+bB+mu/WqKSHJT0/ndxq
+         4svbc5mCaeZsvmvQolcZUgp6BeoyH/RRjS/ww+VLbxUgDWzG1+GDVyTUCADuiL6fJeeo
+         aZA8hI3xlw2tuWKEfvTYj6OuckJTrwhz3Hman/gk8cSjUDaglhvoMaAypzADDuhIO3Iy
+         vhz4KW6snbiKEHAinwtmpFlJcPMLWDLyTTQOut3hvRilaxkBQRoKhoPvhn+fOUjobP6+
+         drubCmP7LppPvSffXsObR/ORDLtOI4gLqFnLVOW+etZkukAGKedvzYZS/mpPgj4Cg3PQ
+         GEzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796479482; x=1797084282;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VgQmJoMi2mKqlK11YHhxseLSPS0CLqo90uUJxgGx6tA=;
+        b=k+OVppQ9dOcFhKilRAlQYHlsHwB8qVSKEZUgsBDXzVprpCERvWTJUixPPpcu3a4Rv3
+         7/kfbuIDSYYlTalXuWjlRMsu/ey+7gjNIj/ObFgXOizaRczt0//rBqpBP9uOemJVTYfm
+         z7+PcKB/N2m35Snye+EaEc/TVFeSylXc0SCrH7NPHOFsdZEAGTM98U90/p+Yz7ztEetS
+         05o7Ai8PiDa8x+Oi0P+JGNkFjKnk07D8qUsDTPBmxdO5ew6dt49C6Z6IAIusb1CHRS7T
+         r2Z8GCg8vOAutLgvk3wKi+6y9ftLKUTuhHWSX4o98IkeO7N5UCzZHF4uZjTnzJrX9+DG
+         cq2Q==
+X-Forwarded-Encrypted: i=1; AL+hErGgWzhsxe1yqA88/h4g6SzCirg1vFE+p2ECNfYJwy9NNm4ev5aTGx/1/cig3If4q3b4jxwobnzhuLgi@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwnYedOSdmYCCzl+JfB+XJS3pYyvEGBdot4RRxbHHxDLBv/2gt
+	DThZ+BoXCnv8qEwmvSsSfIKQ6m8CWNSkUwg3dzTO/ajVrHfTgn77flNd
+X-Gm-Gg: AZFdTZfziI3ofD7P49Q+zjN0NnTxvAfgLMqBywwc629jDQ2JJ61av0cI3Rh028yLa2Y
+	Yw0zc9V2wA/xAW75qD3c3APIfY8JTRyC9MYYCtFTwSys4BIh6cSDnqPYpNWTVPVPUy2YMltOEBE
+	uoYQbuXrcIyThwqBQVBIy7h7gz0jdorhEGkocjnO00vrK/a8jQBvEOLn1DNtsOzqxfTQKbuRhfX
+	2lWS42V+jjaaFLfh2xn7vtZVhaX2OqBCiT/dWDKL25Z4R4o1J9R4174kVTn6n7JaD3QV8CFLzg+
+	+B6C0WT+5R5XCLkBLLXSPA0Dez3mLTf3fjzD1n/55XmNcz2+NZ2jQAzIshDO9kDIU82w7MRxCTi
+	KzSQvjH9XAZ8tBAD4gK8qDlGueWysG8w4cDR7cBDNL1oIKxeuXqR1dzHPI0q1wDyzc/sJWNnJCi
+	cl6qKm2glwVgPofUkBykBbYkQPfy2ukTM3zTOf5k3+wdrZGahIo+z4UOCicHUu3iR0IGw0VzTiX
+	3jq2WfAgFF858tUceu26WaYEMiULbGpIFjYraTOsaTziJDazkRy4z+mYKuwGHMpXvbmHSTfrRir
+	K4mDCu1qBQJzbihppKtxV6BzR1aTWM5kFymMZH71wPUAflKMmgeAIFU=
+X-Received: by 2002:a05:6512:3e1c:b0:5c1:4ede:6fcb with SMTP id 2adb3069b0e04-5c38616b8damr1155141e87.8.1796479481584;
+        Sat, 05 Dec 2026 06:04:41 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384abe58csm1460087e87.84.2026.12.05.06.04.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 06:04:41 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+Subject:
+ Re: [PATCH net-next v8 2/3] net: cortina: Add CS7542 CPU network datapath
+Date: Sat, 05 Dec 2026 13:53:41 -0000
+Message-ID: <179647882170.6.6820387330319858360@gmail.com>
+In-Reply-To: <sashiko-outbox-251080@kernel.org>
+References: <20261204-b4-cs7542-ethernet-v8-0-4b625ce9fe82@gmail.com>
+ <20261204-b4-cs7542-ethernet-v8-2-4b625ce9fe82@gmail.com>
+ <sashiko-outbox-251080@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,76 +102,29 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH V6 3/3] arm64: dts: qcom: monaco-evk: Add SDHCI support
- for eMMC via overlay
-To: Monish Chunara <monish.chunara@oss.qualcomm.com>, andersson@kernel.org,
- dmitry.baryshkov@oss.qualcomm.com, konradybcio@kernel.org, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, mani@kernel.org
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, sarthak.garg@oss.qualcomm.com,
- pradeep.pragallapati@oss.qualcomm.com, nitin.rawat@oss.qualcomm.com,
- shiraz.hashim@oss.qualcomm.com,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-References: <20261105101955.3732723-1-monish.chunara@oss.qualcomm.com>
- <20261105101955.3732723-4-monish.chunara@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261105101955.3732723-4-monish.chunara@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 05/11/2026 11:19, Monish Chunara wrote:
-> Enable the SDHCI controller for eMMC functionality on the Monaco EVK
-> using a device tree overlay.
+Thanks for the review. v9 disables netpoll for the shared TX ring,
+takes a reference on each port's DT node until after phylink teardown,
+uses GFP_KERNEL for the probe-time RX pool, and uses DEV_STATS_INC()
+for the error and drop counters.
 
-But why? Why would eMMC be an overlay? Memory is soldered, attached to
-the board, not pluggable.
+The linear and scatter-gather TX paths share the descriptor helper and
+write the DMA words in little-endian order. The head is published once,
+after the complete frame has been mapped. Updates to head, tail and
+fault use WRITE_ONCE() to pair with the lockless reads. The shared lock
+still protects mapping and completion against per-port TX and teardown.
 
-This looks like pushing downstream overlay approach to upstream.
+RX now uses the refreshed XRAM write pointer. The IRQ handler still
+acknowledges the latch, so a stale latch can cause an extra empty poll.
+The current RX lock and jumbo skb allocation are retained. The receive
+path copies from a persistent DMA pool, and transferring those pages
+to the stack would also require changing how the pool is replenished.
 
-Best regards,
-Krzysztof
+The DRR bypass command addresses the port shaper, so v9 issues it once
+per port, outside the queue loop. The per-queue DRR enable commands and
+the existing LT/ST programming are retained.
+
+I'll post the full v9 series separately.
+
+Thanks,
+Fil
