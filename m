@@ -1,97 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796435067;
-	b=eSRTXmIhtocWqEfOYs69VY+kevHCZNdU4etVSzNlAKLTH6Kx/0WBVSsWrpwGrIVby0gr
-	 Tkxq8eQ0gb5zxdoEB8gF7vw7ll7RgisGVrAkEgFPsLarFukVsdtcsnJddGP3S88r18PBR
-	 H1+4JyGrxwzMB30Fdy6+4/DP2Et2G94oQwarEvvoTG1Cs00uYPVGQc6Cwd27uoCfHZP4e
-	 deNLUbzyZO3ayRYErp5xRTxOu/6J5w8VPZG2htdJvHsCquIBViy7Hae0fJoy+Ivv26Pwc
-	 /cijiVpo2jUlxLadvEWfSnz1mm2g3hsBxJVylkamO3lwNERmVSu2HqxOoHEnUHCJDNQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796435067;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=G7hS8RHZlxlhrhPMCC8i8uY59GJhHDeWeUg6Uw+aU+c=;
-	b=qRITBCIcOniEuvClJoGKH2cZa3fsC6fkUmWnGxbPn3iEbNULOmdYj+TqTnH6le2NPSKx
-	 gIdOaVBrq7I49MDqtGRUeiE6t72Etti6PAOmEMM/aWW/IE0XRrubpB61KX+Q6sTzVChIr
-	 rjHuBcp2qq6VSOX2dxOFIUZUCI9h2L99DAdWaIkhag4vCo/ikegJ3AmsP29hP3TSljRJs
-	 W5vjHY46DUkwGlBw06g/dUgXmXzd3Dl+bdKCz2XWucFKqPb+GC+5eyKkp1zxb0MDycmbh
-	 fq+cJSQEV/oaFe+W4eYTnM+qPIT7u+c+LMs2vzpS+suD5JJQDsQgBymk73Lc5gBG68A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bZtaecTk;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796435369;
+	b=CvUCbhIMWwIaSluolwwEu7BaJCelM2HDksglzkgThrfSclFsaErtvLwQSHf0lQdECrGZ
+	 XflL0IhbENqSoBwNZXYRIlaPWcWCJ6L61p60lqhWXF7ZaLw2XjOmv0mffSwc/3goMVYG5
+	 8MVucri/LWLEDHhpTYm6b6KdHVa4eLg/CWrJAdoFXhioYwKjgt7OQMDHxm9F/zd7cqs5d
+	 aL+BwJ5oI8nfK/qVc9lvlA6DsJimWJTWZXkAOrJFTCbWnPve3RS3fbX4O43/lGBTXyIfa
+	 Jvj8Uji4IiOY5fyylhyG2qayqrAAXPk246DEwy+ijlv0NQ6miyKGoH4dIcdsu6CIz8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796435369;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=WQnHFCms9WMbQmNh8EtdHcSm2s8I37rPkufbi0EEYDA=;
+	b=3HuzWyRbMKuFNbhGBLjz0Dw4bvfgTW8enrO+0d1edGDfMzwol5elFA8R4m5iMX4Z5YpM
+	 Qgk8xZh0yi25tCUSgOyJdG9BSHY08j7wU7NqXzq1kRTVARyRulREIuyeSki00+ZyhdTfe
+	 2i0WEUPQl60eDCgsF+MxoH+Jr8KmqeFou8fEAODDNpcxOA9Yml6eKPc2U9+WzK8NtHTLv
+	 YFYNes1eiSHBLtTFaJf9IUy7b2lFssSqLgZP8EMJnrjW8FnIbtUsJmu7e1SwJeYVowGd9
+	 92dxhY8n8y2MVigp1rAY6WyjuJSe/xtClbP2nf1gQ58uJEwphPe/JLhXM72WIM22AwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oaUCWmy/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14014606A322;
+	Sat,  5 Dec 2026 01:49:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaUCWmy/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796435368;
+	b=KgefXYmdQr/0ijHhwD3cmo1n3GvpGucjM6swS1bSDIFXbqpzC8QQo6OOd+0cq/kZbvtD
+	 7asT8tMNdMKbL/iPyG0qzr6h7SC3Lp1HA7y7Tu7PBOzvohKukALEUT6d09TpJXqaXU4OG
+	 yAyGjIZkPgN6fIqc0Jvn+FvEi+zoVjvFDl1u60rflqL0OCPpp3IJyTvUELIDLNrYun00c
+	 GwJr8bag8kxjw4oms9+RLaawMQkzEVHGTqq/8btdAGgJG+MNqxkCpk4iHepi1iQMvUQQ5
+	 +ltPa0OA0OVlXiIIvZwFAaVidTqTiDwElsLJj9iHc3bP7I/PiPFC8mpVFw6iEWsdh4Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796435368;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=WQnHFCms9WMbQmNh8EtdHcSm2s8I37rPkufbi0EEYDA=;
+	b=J7uFGtNQghPDAbW/Fb2QS4PH0lTo72p6styfViSO/sBMhvl7/lLviQOqXZX0wHndd0TY
+	 fhcB7Dwtz6fiJkyLxW30I6fqKwTXH1OOPuNKB1c+5cvWjq/VeIPN4ZmjNld25RSUU41Hh
+	 dkTpbTKIU0oTTE1NUalCmIShMSoCaey9SoyysJe7MKH5NzWy5pJuNYRozimRp8uPuvaej
+	 CsMAsUYeKGoGNQrcyISN7+2xq5Ksqelnto5F0xOo1/C9KY8dXvxidJAXBJO3CfrCmf9G1
+	 3irU4J6k2qE4CLjNTF6g0K2hCQ5iyp7/y9aHrNIqoKHpENEhBy9Avz1ZElsBeYDB9fw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 431AF606A32D
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 01:44:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 431AF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bZtaecTk
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38190551625so1850079eec.1
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 17:44:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796435066; x=1797039866; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=G7hS8RHZlxlhrhPMCC8i8uY59GJhHDeWeUg6Uw+aU+c=;
-        b=bZtaecTk6GR6SgQ66Yysh1Xh2T59xHye0nK8VvVxMoN22DTxYkx30/yzd0hWY0kAUc
-         D+6Ln+IBeorb/VbVUUcHArF2Tb1HNco6k9wvIgZ7ldMSyaOmMg0xs47+4asVE82uvxAM
-         aSVvQLoylJRkj39fOqt1JsPezQj5fP4nulV8Uc55PhA8q5arXLENoCbdk/eT1+rWiEOm
-         PWeRUXPJ84Z4Zr585mC0PfBwXZNof1okKcwY1fPvQxNMQoelEjact0N7358iaxSfBhj9
-         MwLVhzBwJNhJF2R8Hvqih4NFly6gg9K5zdHeWAKWKw3OIIfiFOkTHDzUcaHT26jrFwEJ
-         mj0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796435066; x=1797039866;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G7hS8RHZlxlhrhPMCC8i8uY59GJhHDeWeUg6Uw+aU+c=;
-        b=uPrhIetTT0KlelioRq92gAxE2kgOCfzDaGb9gYFWhWVrPmpIdX3Yv8mIu0MsuH8aFC
-         IzO8rkw8GzsY2/cCSyhOIXXZ96BZpkNCuPLx+dBWsaj7PcT7rvQPca0vktC2JHGUaF7S
-         HhYjBazjkILp47MuEBbnBa7ja0RG3h0ajDDv43kRMH+AG8oMA4LhDk3XL61F1LBJlVSU
-         +NJ/XlaaXkHiMmreXgPBTfiq2eV5qP2+Sz5tzMzi1dNmWKLDttZgoJ7MBgKtfzk5Spij
-         pnRvrFExMf7I6dCRUvuOVw+trFAPw8cS8TavrcUAvrhW5kUP1JGcJUg2Y6qIaTICyFv+
-         ryRA==
-X-Forwarded-Encrypted: i=1; AL+hErH2S2mmJioWtVLFUVg9R2IaRVHscBbizHxfevGs6i2qnqkjDkjzDqM1DHxpVoCVHQAr0c2yP06PKVe1@vger.kernel.org
-X-Gm-Message-State: AB4q+uE11gAf7cxGX1ZrzCECC9+7Xyu5hcBGGJ/vbh7CGxWgcnqRzpyA
-	sHz8JURhLMvUiBnH0j9pNPQxcgRUTAiHIF8gTlpvvNZPcz54vb4xji/Q
-X-Gm-Gg: AZFdTZcjyery0Ckp9V0MoUB64AQs7vCbAQRyWgW7zQNdAiC96LsE8DhWp/Rjy48jJ/N
-	bgIGeFGl9+aB+WbdWaJse7ys6blNtLlxuxj89Bs6wZFRqZmcgbH0/CaGrzFb3/0wd3xnj+OZaIV
-	7/K+w0rc28df93mFzeAXdEYNb7H+V1pRpFybqmCsw9xDhUFqMvE/MLUvN5HOgXOq843mPtlLkoQ
-	Cgu8Ruqn03X/tbAWoSGissaup1DR2rTbbHObcc+OVK+3ZjnPmoLYb0bRizNhD/ykKD6oQAw6Tbo
-	DiCmi+dFU0gBU4spKoRVrsIBfuNESdx+o7e1f9im6S49oQUkc3Rr1bxGwVoxa77T509OZzkfj6d
-	v/gtfeFtvh2HArwMp7IuJxliT2TZQOqtxuXTiVlXQ+Fyq65mXIDP672Eai0VnES90t4U/2wAPhi
-	CWwryM/gY2kZPuPVicq4sGLIbSH/X8JCD7F0O/SzrUdoqfbxJ2OacSMpHoSMxWrIa+hFLOdXS8Z
-	7pyKE+QNb8/dW87METtMLWAmGQhJsJD8Zod6lZJKrhdWl8FeJzvppbwVSSZXixV/J4mVg++eVs6
-	WYM8fofZQH1W9F5D90/hmUfExic0H3FlWf3aXLni7a+KOeMRqB7/DljEc35ANIxtqeJ+lQ==
-X-Received: by 2002:a05:7300:56a7:b0:374:ba43:ae2e with SMTP id 5a478bee46e88-38752162d3cmr3724597eec.14.1796435065818;
-        Fri, 04 Dec 2026 17:44:25 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:17a1:4895:5021:5d36])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm17197487eec.7.2026.12.04.17.44.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 17:44:24 -0800 (PST)
-Date: Fri, 4 Dec 2026 17:44:21 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: marco.mattiolo@runbox.com
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Andi Shyti <andi.shyti@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, linux-input@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, David Heidelberg <david@ixit.cz>
-Subject: Re: [PATCH 1/5] dt-bindings: input: touchscreen: samsung,s6sy761:
- Introduce reset and mode-switch GPIOs
-Message-ID: <axNsBVyU9JV0I6I3@google.com>
-References: <20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com>
- <20261204-crosshatch_touchscreen-v1-1-9f76ff10eab1@runbox.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 1E6D01F00936;
+	Sat,  5 Dec 2026 01:49:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796435368;
+	bh=WQnHFCms9WMbQmNh8EtdHcSm2s8I37rPkufbi0EEYDA=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=oaUCWmy/AbH43EVYCQaKsBwoZTb187kzyy0Y/Dmy6hwCaJuMcKT72NsIhZppekspn
+	 gd9Dmw0ukJsBZycTBeo3ANqIS8rR4jh8pYvqqzXyIFANI7hOo0RcUTLW6VRuVtChQd
+	 anj7faY1KbjYluoidw9Anah46O6ls7qznRM72ugFXFZjIIqjUEivDQtF7PeoKw4Eus
+	 GsmRiweHt1KnAGFITtwY1aXBeXJYWhjNA0qxO/XQqx7Omg5f+BZ6b6m5wXOU7CYEcJ
+	 QlWr7Wt3lhm15nAZCYSncrBwXHpoEAft03eetyfMTHTEtsTC7gJH6qpZv+fq7D8pBd
+	 Zwb8XcGwQgGqg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 78CAA50125;
+	Sat,  5 Dec 2026 01:49:27 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: rva333@protonmail.com, amergnat@baylibre.com, me@adomerle.pw, 
+ devicetree@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v6 0/3] soc: mediatek: pwrap: Add MT6789 support
+Date: Sat, 05 Dec 2026 01:49:26 +0000
+Message-Id: <20261205014926.58916-1-iasnezhkov@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,48 +89,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-crosshatch_touchscreen-v1-1-9f76ff10eab1@runbox.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796435366; l=1303;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=1iBlxwHJj0kJZtnFxcidVsH2bVbaRrFakv9Zgpfm4Vs=;
+ b=36/BD1RCx+jFsG4db+xbgK4PXiibo/jtoFNRs/Zcj3yx8rN8BaIejXXzexCEaiMQ57Z4k3mXX
+ ciyQmpSutXoCihNWgguxjzsZw6NmbrVGa+92j2l9sNuJ/mShfHvWpRp
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reply-To: iasnezhkov@gmail.com
 
-Hi Marco,
+This series continues the MediaTek MT6789 (Helio G99/G99+/G100/G200,
+MT8781) PMIC wrapper support originally posted by Arseniy Velikanov
+(on CC). Original authorship and Signed-off-by are preserved on patches
+1 and 3.
 
-On Fri, Dec 04, 2026 at 11:13:12PM +0100, Marco Mattiolo via B4 Relay wrote:
-> From: Marco Mattiolo <marco.mattiolo@runbox.com>
-> 
-> Pixel 3 XL (google-crosshatch) features this touchscreen using reset and
-> mode-switch GPIO pins.
-> 
-> Suggested-by: David Heidelberg <david@ixit.cz>
-> Signed-off-by: Marco Mattiolo <marco.mattiolo@runbox.com>
-> ---
->  .../devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml | 10 ++++++++++
->  1 file changed, 10 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml b/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
-> index 1ffd17af3c53..6f9af51d8461 100644
-> --- a/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
-> +++ b/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
-> @@ -25,6 +25,16 @@ properties:
->    avdd-supply: true
->    vdd-supply: true
->  
-> +  reset-gpios:
-> +    description: Reset GPIO (active-low)
-> +    maxItems: 1
-> +
-> +  mode-switch-gpios:
-> +    description:
-> +      Selects the I2C bus master on boards that share the touch bus between
-> +      the AP and the SLPI sensor DSP. Asserted gives the bus to the AP.
-> +    maxItems: 1
+Changes since v5:
+- Patch 3/3: reworded the commit message to drop the non-upstream MT6833
+  reference and describe the MT8195 register layout as similar rather
+  than identical (per Roman Vivchar).
 
-Does this really belong to the touch controller binding? This seems a
-board quirk, completely independent from the touch controller.
+Previous versions:
+- v1: https://lore.kernel.org/linux-mediatek/20250715225746.1321-1-me@adomerle.pw/
+- v3: https://lore.kernel.org/r/20261126031001.27288-1-iasnezhkov@gmail.com
+- v4: https://lore.kernel.org/r/20261127030009.10572-1-iasnezhkov@gmail.com
+- v5: https://lore.kernel.org/r/20261128043629.67417-1-iasnezhkov@gmail.com
 
-Maybe pinctrl can be leveraged here somehow?
+The v3-v6 rebases and arbiter fix were prepared with an AI coding
+assistant.
 
-Thanks.
+Arseniy Velikanov (2):
+  dt-bindings: soc: mediatek: pwrap: Add compatible for MT6789
+  soc: mediatek: mtk-pmic-pwrap: Add MT6789 support
+
+Ilia Snezhkov (1):
+  soc: mediatek: mtk-pmic-pwrap: Skip WDT source and init on arbiter
+    SoCs
+
+ .../bindings/soc/mediatek/mediatek,pwrap.yaml |  1 +
+ drivers/soc/mediatek/mtk-pmic-wrap.c          | 50 +++++++++++++++----
+ 2 files changed, 42 insertions(+), 9 deletions(-)
 
 -- 
-Dmitry
+2.54.0 (Apple Git-157)
+
+
