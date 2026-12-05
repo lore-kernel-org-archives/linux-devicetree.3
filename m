@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796495382;
-	b=XPIaSfLuI7QqfeTDpcDYxQv9v3ZNrGD5mccogCrfd5ayZ3Y3G8u9/idJng9K98ADvrqm
-	 A2MWxSDSQFQwXW5raNNYO3iJbUeIq5h4EVQSjqpWLpFWumx2iNTTIr7FwvgThF5a5IMbh
-	 plJdH4ib7BNr+IOX1bh1KfH+piyB6c5gTrZzA28HwS+RUrOM2mfIRrAt3ozNfhcQo4U10
-	 oRn0dcPU9JI6Zmg0+rlB3KEJyHbBjm8zUotteHD8FO5/aBSsmcYi4EXxqkfUnzD91SUU4
-	 iancEEyKrwbVAL1Yzs86aRtbtTVqSmCtOz2uOEZOoXtfSPxzmcXpRRw0DAnn+Niq+aQ==
+	t=1796495383;
+	b=vkOgE3pWQTOASAOVTKcrTYAlIlR19Vdrz/lNeuvIIb6qhZvn56jTMP+jBZHACT2y+p2m
+	 XIgLEpODS9zIaWGpm/a+tLql+pW9N3iHP8NdTy1u2XLBQlFMvr5NdgS744F7tl+eDgbnJ
+	 UJGZbfYle1MOx1k5Ec7zk7R5BfWt/uGEsZW9Rug+qNR/XUpfS8O6+dAxdHUcPNH1Jr+mR
+	 WhW8ZOG7lpnxEnjUr3qASudQyXANwH4FRWV+T6c9lEOwX/4YHKnP+hk+dzM6b40YMi5T2
+	 b6ByOBxvLZWlvBzcJB8I4dy520seBOvH74nwWumFgavIlc2d8MCK2eMlFGZ0a5JykLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796495382;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796495383;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0I/M1o3snPL2DnfnhUt3+eyDlRziMoGNoqu5KhIIMQU=;
-	b=5YzkOB/YTawB19GQxbm8B+wwputqcDGZYvX8qVnQJ+6l/wrZ0we3G+qmhOHOvnw+j/6C
-	 HryxfM/A1hBgSAEbki0gY/TwK0a2ltJRM4dYtgUBWReVg4BeFOcZqOaDgBRS14DAjQQBS
-	 JcZH1Dq/b0+05vC8lO7jjzMiEoyruTczpgfGRMGRGGMZrJDCwIDfb5tSDyEHQqkySzG2A
-	 rQSq2Hl0LglLN21WSvAJy4A+T9yjxEpwM/dKphyH+6HntgvM3NkpslemUl5ovMch0xcpU
-	 1Hb0ZsSQu3SBcSNz8mySmR+wwRRnDTZA4Ct/q1eUfUHMze8menOVKUHavJeHwgUyRuQ==
+	bh=zk+OEpCHjPsWhFEPUFjBRjaFjbGz/QFu8pgjRFro8Jg=;
+	b=paPKjF3LZRrU+KETamgxWR5RNsYdgpu8gQ2s46JlUwg8gbrtZ7U+fLUj82T5Jh+0+SHn
+	 9rqQEqS/rT+t+RXtaZE4yxkeDFdATvuiVLdCTYJWNTcZp6S2/I8KNTDDzHFigq9GTvHDK
+	 p/CvjMqavvimyLitplkCYBrVlShqXo2QzyQk/z1/00ZL/GNATYz2pb4SEurge+kUoqNf5
+	 oyYZwzTAn5hZb1vN2y9zBrDY9RiMVh5Ec+zHX+Ra+cJrgZEj53RthMqzoJv8UEnRjjwWH
+	 YMzTIGBuCz+YtL7g4fyMg5ygBDa7yTRYOG0CJHoA8yzKsB8mnLKDFeAfNy87fH0lQDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7edMdpc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbLWPW5d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B639606A31F
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 18:29:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ACC0606A31F
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 18:29:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7edMdpc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D4D41F0092B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbLWPW5d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEA1A1F00936;
 	Sat,  5 Dec 2026 18:29:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796495382;
-	bh=0I/M1o3snPL2DnfnhUt3+eyDlRziMoGNoqu5KhIIMQU=;
+	bh=zk+OEpCHjPsWhFEPUFjBRjaFjbGz/QFu8pgjRFro8Jg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I7edMdpchkdHW0xBANJCPWWSUwWtLiWMF9qGBhksjBBTfJC52pXQ5nt8rcpiDwPQz
-	 D1bZm/Sh8S/k/gRE9xoOb9ews5RMuGZnv/Aj5U6KT9TNCMdrob9/Bk2oa0xtZsKV5E
-	 7Jb/JVU/tLGezQ6dpmZ8Wl4ojo0OxxC8oWtKhjh/2bOzoPTZ9k1NAnJb+ze3LrWYq3
-	 ABLp64P2uhgC8CHyLStlFzX7jHXifs2msjJ2FLUwybBuDlKwJMPwd1afh0ZzMuzsxa
-	 mTjxiYfvufITPTeAtbl7E7ERBL+38BWS79Elvk/rK8NvNKKiKIXgKpHtIcr/4OPvNN
-	 vsVrl4FLwqcEQ==
-Message-ID: <sashiko-outbox-251793@kernel.org>
+	b=AbLWPW5df+68urpuli9O4SafEK0JQrRDi03Zj22IytLm2Xapolt52IVVXxZ3M1PSo
+	 u8pS52SM+d9FtHee0HJl35f/fRHbnyw9Qroij6K/kSAYP7YUfcWtolvXbSCHZ18hzD
+	 UyFL+0Ceq0iG30XOX4UqS/ED0iJouMWa14+LToDYnM7u174cvhIV0y4yrQPir2aX3p
+	 cCM+1Hm8mZlo8o4WDD5/e9xyt0BNUu86oUgqu0JHG1kFCothXEzol18qez0y0lqtmu
+	 uSpyTv5SL3ouVd3qIixJmYmu6061BzWc3F50bFOUfpTE4S+Xuw8AVfIphlR0YQqxDP
+	 WuELqO/seE/eQ==
+Message-ID: <sashiko-outbox-251794@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH net-next 2/6] net: dsa: realtek: add new mmio
- interface for drivers
+Subject: Re: [RFC PATCH net-next 3/6] dt-bindings: net: dsa: realtek: add
+ new rtl9607c switch compatible
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Rustam Adilov" <adilov@disroot.org>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204182553.33952-3-adilov@disroot.org>
+In-Reply-To: <20261204182553.33952-4-adilov@disroot.org>
 References: <20261204182553.33952-1-adilov@disroot.org>
- <20261204182553.33952-3-adilov@disroot.org>
+ <20261204182553.33952-4-adilov@disroot.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 18:29:41 +0000
+Date: Sat, 05 Dec 2026 18:29:42 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,77 +61,114 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] net: dsa: realtek: typo ev_err in rtl83xx_probe() breaks
-  compilation
-- [Medium] net: dsa: realtek: syscon_node_to_regmap() conflicts with
-  reset_ctl
+- [Medium] dt-bindings: realtek: missing closing brace in RTL9607C
+  example
+- [Medium] dt-bindings: realtek: single-string compatible enum rejects
+  syscon list
+- [Medium] dt-bindings: realtek: reg conditional applies SPI schema and
+  bans mdio
+- [Medium] dt-bindings: realtek: undeclared #address-cells/#size-cells
+  in example
 --
 
-commit a99121781fa35662391557be96c8afc97592c136
+commit 8258ecde66c556092d02b98bb36dc923750f3241
 Author: Rustam Adilov <adilov@disroot.org>
 
-net: dsa: realtek: add new mmio interface for drivers
+dt-bindings: net: dsa: realtek: add new rtl9607c switch compatible
 
-This commit adds a platform driver interface for MMIO-connected Realtek
-switches using syscon to obtain the regmap, and updates rtl83xx_probe()
-to support syscon-backed regmaps.
+This commit documents MMIO-connected Realtek switches in realtek.yaml,
+adds the realtek,rtl9607c-switch compatible string, and provides a device
+tree example for RTL9607C.
 
-> diff --git a/drivers/net/dsa/realtek/rtl83xx.c b/drivers/net/dsa/realtek/=
-rtl83xx.c
-> index ad42c05d0a88d..f8b8d16003a93 100644
-> --- a/drivers/net/dsa/realtek/rtl83xx.c
-> +++ b/drivers/net/dsa/realtek/rtl83xx.c
+> diff --git a/Documentation/devicetree/bindings/net/dsa/realtek.yaml b/Doc=
+umentation/devicetree/bindings/net/dsa/realtek.yaml
+> index b7bb60af623ca..761a79bc28d94 100644
+> --- a/Documentation/devicetree/bindings/net/dsa/realtek.yaml
+> +++ b/Documentation/devicetree/bindings/net/dsa/realtek.yaml
 
 [ ... ]
 
-> @@ -189,20 +188,29 @@ rtl83xx_probe(struct device *dev,
->  	if (ret)
->  		return ERR_PTR(ret);
-> =20
-> -	rc.lock_arg =3D priv;
-> -	priv->map =3D devm_regmap_init(dev, NULL, priv, &rc);
-> -	if (IS_ERR(priv->map)) {
-> -		ret =3D PTR_ERR(priv->map);
-> -		dev_err(dev, "regmap init failed: %d\n", ret);
-> -		return ERR_PTR(ret);
-> -	}
-> +	if (interface_info->syscon) {
-> +		priv->map =3D syscon_node_to_regmap(dev->of_node);
-> +		if (IS_ERR(priv->map))
-> +			return dev_err_cast_probe(dev, priv->map,
-> +						  "regmap init failed\n");
+> @@ -53,6 +56,7 @@ properties:
+>      enum:
+>        - realtek,rtl8365mb
+>        - realtek,rtl8366rb
+> +      - realtek,rtl9607c-switch
 
 [Severity: Medium]
-Can this syscon_node_to_regmap() call conflict with priv->reset_ctl later
-in rtl83xx_probe()?
+Does adding realtek,rtl9607c-switch to the flat compatible enum reject
+the multi-string compatible in the new example?
 
-When a syscon-compatible MMIO switch DT node defines a resets property,
-syscon_node_to_regmap() -> of_syscon_register() acquires the reset line
-via of_reset_control_get_optional_exclusive() and keeps it held.  Later in
-rtl83xx_probe(), devm_reset_control_get_optional() requests the same
-exclusive reset control again, which triggers WARN_ON(!rstc->shared ||
-!shared) in __reset_control_get_internal() and fails probe with -EBUSY.
+A top-level enum restricts compatible to one string, so the example's
+"realtek,rtl9607c-switch", "syscon", "simple-mfd" fails dt_binding_check.
+Conversely, rtl83xx_probe() calls syscon_node_to_regmap(), which requires
+"syscon" and returns -EPROBE_DEFER if it is omitted.
 
-of_syscon_register() also deasserts the reset immediately, which happens
-before rtl83xx_probe() enables var->supplies.
+In addition, "simple-mfd" has no MFD child bindings or child nodes here.
+Either drop syscon and simple-mfd (mapping reg directly in the driver),
+or use oneOf with items to allow the list and model any MFD children.
 
-> +	} else {
-> +		rc.reg_read =3D interface_info->reg_read;
-> +		rc.reg_write =3D interface_info->reg_write;
-> +		rc.lock_arg =3D priv;
-> +		priv->map =3D devm_regmap_init(dev, NULL, priv, &rc);
-> +		if (IS_ERR(priv->map)) {
-> +			ret =3D PTR_ERR(priv->map);
-> +			ev_err(dev, "regmap init failed: %d\n", ret);
-> +			return ERR_PTR(ret);
-> +		}
+[ ... ]
 
-[Severity: High]
-Typo: ev_err() should be dev_err().  This breaks compilation whenever
-CONFIG_NET_DSA_REALTEK is enabled.
+> @@ -421,3 +427,54 @@ examples:
+>                      };
+>              };
+>        };
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/mips-gic.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    ethernet-switch@1b000000 {
+> +            compatible =3D "realtek,rtl9607c-switch", "syscon", "simple-=
+mfd";
+> +            reg =3D <0x1b000000 0x1000000>;
+
+[Severity: Medium]
+Does the existing reg conditional in realtek.yaml reject this MMIO reg
+property and forbid the mdio child node?
+
+Any node with reg matches "if: required: [ reg ]", applying
+spi-peripheral-props.yaml# and setting mdio: false.  That schema limits
+reg to single-cell values in [0, 256], so <0x1b000000 0x1000000> fails
+dt_binding_check while SPI properties are spuriously allowed.
+
+Omitting reg instead falls into the else branch requiring SMI GPIOs, as
+reg is not required for realtek,rtl9607c-switch.  Setting mdio: false
+also conflicts with rtl9607c_main.c, where rtl83xx_setup_user_mdio()
+returns -ENODEV if the internal mdio child node is absent.
+
+> +            #address-cells =3D <1>;
+> +            #size-cells =3D <1>;
+
+[Severity: Medium]
+Are #address-cells and #size-cells rejected on ethernet-switch@1b000000
+by unevaluatedProperties: false?
+
+Neither realtek.yaml nor its referenced schemas define #address-cells or
+#size-cells on the switch node, so dt_binding_check fails.  No direct
+child in the example has a reg property or unit address either, which
+also triggers a dtc warning for unnecessary address/size cells.
+
+[ ... ]
+
+> +                    ethernet-port@9 {
+> +                            reg =3D <9>;
+> +                            ethernet =3D <&gmac0>;
+> +                            phy-mode =3D "internal";
+> +                            fixed-link {
+> +                                    speed =3D <1000>;
+> +                                    full-duplex;
+> +                            };
+> +                    };
+> +            };
+
+[Severity: Medium]
+Is ethernet-switch@1b000000 missing its closing brace?  The final "};"
+only closes ethernet-ports, leaving the switch node unclosed at the end
+of the file and causing dtc to fail with a syntax error during
+make dt_binding_check.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204182553.3395=
-2-1-adilov@disroot.org?part=3D2
+2-1-adilov@disroot.org?part=3D3
