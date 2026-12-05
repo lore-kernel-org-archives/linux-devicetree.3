@@ -1,72 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796495480;
-	b=JZV4qJipfuylARlwzDbRfs/C9iJvaWf7dQkY1ln1aZodIkJVDJ8nuJyC7ShVOUlWyk0V
-	 rCG2ztAkQHBchaJmobYbWEC/edPn0IXUyLf9LPaLNde5DzfKNeUNUgIi/H5i0bH1H1WUE
-	 2lLLCkIgXwxXfkzRz7BXFqgPuVxZfqbUHuw6NR5RHHHQLOp2AqmEEq8T1qLwAuHAO8Htk
-	 JI+l89zkTiotFTT+ujKmgD/MywFtrohBZ19C5oxN0Bj76F57DCgzkAtWfLHGjn9/HJpc6
-	 wR9g9hRwAzAAdgqwmAgz74r0dZ+SUVnnmUGYA6XZR0dif8e72kqAYWpeGa9VeIqdptg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796495480;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=08pfY37q5WB/vETGsZS7qAB/UjKrI7CN/T54AeWFGK8=;
-	b=F1lkjAmMJuIeKvQ8VPOFaJcqgUaq94OGQpH/X/UOjCKzqxoNM2NK/dCNuiAEwxhl6A/1
-	 X9NO15z1q0jnS+KixaeM1OxwbLWezkrmoz2R+JnV9uMsWWD2WxDuIfE8d9rcsyvVhf7x4
-	 tafNIoImhyX7/MnJdLAiLUwlKbqTDbbwRKd4YmoN/kGQTPdKPAmX41w2DdDaK/R/Xa9rs
-	 qhGiS7jde0huiqjqzqrVzaSwEgO2xjWyyztVLYh/lvWQPQgD8nM8YxM4RRnN3wZ185/li
-	 bWRVumGE8yywoqv9PsQTKE4/IYFmeFYvDU2F27p9IVHcLCp4VnUEyIEv10w8HSGdJDA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=CBwF3w+y;
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796495684;
+	b=b90GuRcmk4QTW1Olp1unF/9k4Rm29rjzpipsdhUFsX26SSis2YGBYLIOk+YTt/ljgAyV
+	 lxWtmVgewL3kPkYs3h1o1f78/zL5ExTFZPfugLudWaqh9cQukBKoOjEZmdY+Po8xW21+U
+	 EaxjsZfrqAVoKhwQYtaNFOjWo2scnpJDpXgMSPGcN6bK1jEqNtOJNnz8mFH9Hg8w3kYqY
+	 LefyJ9leN2QD3UVaPYb/ft1nJSZSA6nKujohszEgoid/SkucW/CMisXYWj/3wsyBcqzH+
+	 d6IiZJ8qC9qFS+8o8URMehiMAhzo4e2Dxv8aAdrgFstzXa0Z0M6CeqYnbPlIqQzz6rA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796495684;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uwqjtFV0iIu/lFGKrWgJVlT6rPWTVnLaOI0kBhipByU=;
+	b=JrZVombh4+FXNX1y01CDhiORzMZkK1mp/HPA8fo/PGivbeh+Cw116cdvEFkWGnhvsslE
+	 07UVR3eApNUBqzfG58BwnU+IiASpG9+5q3tvD0Vu664T0x7ZFK4cT0Cb773C2qdn1afVc
+	 kMAPVI7phxszgeFl5PjSZwmc5dkQlYLo/Nieiv5yk2ftasjvzHU+K4bPpJXYmJsyig433
+	 6Du8Z7bm/el21H1dSOvwaBn//xjnXGUSEVO7mheIRmUMIpm+r3P5x6q5F2qapGErPRvI9
+	 VaaMqE1LazIydhrhaM7l1zI/+v5h53rayDJM6ZjSfUZaD1RoK/8A2tH4swrMdUgKCUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="VI2/xRDZ";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B49606A322
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 18:31:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B49606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29382606A31F
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 18:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29382606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=CBwF3w+y
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
-	by cmsmtp with ESMTPS
-	id ZgrWxwKDiVK9UZuXXxg2xY; Sat, 05 Dec 2026 18:31:19 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id ZuXWx6Ot6l0cZZuXXxSjJY; Sat, 05 Dec 2026 18:31:19 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b145877
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=CttbX9XdZd3LcGbO2NoA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=08pfY37q5WB/vETGsZS7qAB/UjKrI7CN/T54AeWFGK8=; b=CBwF3w+yvAmX
-	x+TKIeOHB0dBn8HOM6rCZqIwnUV++ztfpKNHmPfBt/UBM5Jf9HJLIziwka9yG7HFpCSDjt8yQd1/H
-	6rTVUICEIYXradBE3VDJDv+fm2QntPrbDeA/twshyZiky5VRyfMhMJmPNYuk2hXMJD/+ZOTUUlc1g
-	OzqB7prMJynkp5orScCJJN9UahAmgKj6sKMti4Eipo49UNBBqY0khUqCZqSm9jDU+KKMVCI7KGrgb
-	R03YrehcybhEJEVEAuSS46anp6hhJRdO1kg879Nk/8J0NK1nACLVTPuezD7b2wa7eZi/htlqk27G5
-	LyMBmwBK3rxivKnADIVViQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51546)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xZuXW-00000000tKK-0kWd;
-	Sun, 06 Dec 2026 00:01:18 +0530
-Message-ID: <a3cd3927-b7af-4477-8c89-466428169a5d@roeck-us.net>
-Date: Sat, 5 Dec 2026 10:31:16 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VI2/xRDZ
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55e31e33b00so20785811cf.1
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 10:34:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796495683; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JMzUcLexK0CKhRId6lizJdY0vI1015CM7VQ9Y7BBjXOouAdFeQRjUG8gVuT8GZ10Ej
+         5T2vvarO1Uv1dJnMF/bsqzUjZvpUaZ+V93xQVFF6s1Let5M6ILKWeWpWdEHzXDwl5reb
+         opiNiU0RckQDKtDnJ4pdr+l+5lT8zpX3g/fGk5punE2Q4ZPaHpsg3oFF7bfJpiFfVduq
+         raUMIKYF+2hs9gm2tSK/IMcfmnhKAFtqfbM8HgWR4uTB7YMScIHJEzaZbl8oZStOVjOF
+         PlFQEDwFbksN+tRKm6EuWBEIQ2NKlKraXV/P8ruovVw8NhSshbA+2H832qfnuR14OPE0
+         vNxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=uwqjtFV0iIu/lFGKrWgJVlT6rPWTVnLaOI0kBhipByU=;
+        fh=VcjenPEVG11Mogd5XDNQSrCOgfuKXvnC8iGAuxJzCig=;
+        b=m4tlqrlAYOMYiuwgm4XkZqyeIkKKErMZU7vJNu7MOhXGRpNPk2JuzNGeNpUAKxskxE
+         h5tccEN+w5Uk8sLwge3xTFbs6afieG+eY19SRoD5mv2izsepTD6CDnkJx8SX+yhnKR/T
+         0FXE3r/aQtrh8isanpDFl81lNEtxBqHRw+LqW8oTu6GgOzCdfx7+LVUAFrDmSLYSPLQw
+         /uVhwbBUlanZzGSHjas23fRbXi64bKuzSCcvsxlgQcZN/AVokTX0RIuBPtQPIDH0IYmQ
+         mkK2IEHx6mkt4kDXiJRg3UbGKiSyCGF4rN196Csp+NMeJ/T1tMftaYOwj/sKTVqhl9E1
+         sWAA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796495683; x=1797100483; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uwqjtFV0iIu/lFGKrWgJVlT6rPWTVnLaOI0kBhipByU=;
+        b=VI2/xRDZq4VW89prEmH4BPAwwsk6TMNO9xD5U6hA7e1J+47D6F2rjptk3GVnGhT5Ax
+         4uUf9mFuyIMoQ86+tRdIiJibFHnTOf3jbGtBjx5fcX5LB/r5QTl86e2/ca2G8l/2UUDT
+         j/QM1zcM/KpFmSOiAwkVKQiQPL+l9XAjauUSuhAbnmH6DI1Gmvu5yFEFXUEKjhx2MU4k
+         9zAbx1+HX2P2aXVjbil6XhQNL5OoVuy6oXSqXDea1WUYErrdsPk1m2l9vfXa294W6H4k
+         I3sDjxaDRIDCwaTW3TQX5ugNCn8Qf7tjRa7+sOX85LlRHe3QAZ5Rl/UAoNWb88EfzZs0
+         nvcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796495683; x=1797100483;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uwqjtFV0iIu/lFGKrWgJVlT6rPWTVnLaOI0kBhipByU=;
+        b=e0Fu9s0DhdPCJo9zEq2PTLlxRgc8/oPLwgHT9k+KkSXkpQXtTkfNjFqohDiZ9b+ZKC
+         fgJ80stiTyvB/9Shy/3Dc7pNQh+/IbAnN0ZRZph0YB4U3eLwgMdYn3FEoj9NdGp+ZVn0
+         voCMVqxM2/aZGiSZjtNVdkaAZHEUaBgREQzmRyfJCV2S/wgqianFaqw0JZC0P8JFLFId
+         qHf33eqfKbzBS5uF46E+pkyt4zScBc7cIiyS97QniwHtmTBeNkarAmvV//gICdH181el
+         2G03daud+oil/UA/iLwCEfW6yMjBZaPA1Kelp7pC7smq0ZypbuzWrX11gdvaeBANeLal
+         4jUQ==
+X-Forwarded-Encrypted: i=1; AL+hErEPKuXkP8Zl5g3JWd4y0LvYFidUKjKwI0FeIyU6R+Cc373p6/w6ok96OJjut3SSJCF8PQ3eo2fHqqzJ@vger.kernel.org
+X-Gm-Message-State: APuU4Z8MZOY9fUMuIEPoyGvJ8Em6dp3Qjre0PQrynFeYptphbwVFNtom
+	B3tV3FT/sUmX88vA1QCUclWm93U3aczonqULpHnmVEcNNihyoxSJj1iggwLFEd/Vj8AJ9AyjUSR
+	7fbHCFcQJLcrO/WFSXI4luQr0OCQrDIN60Bc4
+X-Gm-Gg: AZFdTZftzHW2Zvos0BkRGhT1hHMEUogzNRebUxK4R6ynMANuHh1FfQ+nmtyJTb4lQlD
+	YOlo9DGQ7EcSqt6025e74JRCune8srSDDNJYZ1ikMSRC+2GAiPAtbjNQ4T+UdQLQRTOSRG2tS1F
+	yJJ1CEXyDjW/xEVq+S0o2SoiECmUEbL6eoNj9HBVuf795gqy334UykIK44/y4qnUgttwmRZFiWg
+	i/RognFd+z0OZcpRdEEdv7VndTUyIH97WdJ7pZDVYKAXMWfevTOVp9o8H1YdTXuGu+fB/+lQQIY
+	lE/M5G26OZsr9Zz4LxjCAobyEZtuyNrxLpY7AHuIDSVrEeKlZMKbthmadYeyNFt7PQn+OHUn2f+
+	9a5HtNS6qUM0Dux60RYfdv3lwj+teWOeWq+5aP5KuQNrr/F9jhC077uO9/7D0Cm8Ojl0ENq3MSA
+	REapKpFIKXVpzLI3SNHROGnX/+/mM=
+X-Received: by 2002:a05:622a:1f09:b0:55d:1944:a2a8 with SMTP id
+ d75a77b69052e-55e38d78f9bmr77303131cf.50.1796495683159; Sat, 05 Dec 2026
+ 10:34:43 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,117 +105,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] Add the Exynos7885 watchdog
-To: David Virag <virag.david003@gmail.com>,
- Paul Menzel <pmenzel@molgen.mpg.de>,
- Wim Van Sebroeck <wim@linux-watchdog.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Peter Griffin
- <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
- Umer Uddin <umer.uddin@mentallysanemainliners.org>,
- linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
-References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
- <c8862d7bcf900f7fe10a2b7ce41db083e22d251f.camel@gmail.com>
- <bdc6ed3c39f191be3c9a53dac54d3cc258cfcb0f.camel@gmail.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <bdc6ed3c39f191be3c9a53dac54d3cc258cfcb0f.camel@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xZuXW-00000000tKK-0kWd
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:51546
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 25
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfJWN0ORte2Kj9JN0ABKpBaC5jpnTEvCVjAwR2XPeJFAA9w3rx9JvOEwu3RaxwFQDuJF9Lsvxo7QFEA6TuVgKjcmpX5qkj/FyVW8mTmKByAT0smmIjH5C
- /YzLK3GUTgB8owMwR11bh5n9pq/Se8Up13MAwbclJcoSFYm9+n6RWEx+9yavEZ6M3nHpJ9Q5wX0hSBkFfbAdMs1b1K1sPEH2HV6mI4Y5G9s7IBaYzdHAPw6Z
+References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
+ <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com> <sashiko-outbox-251754@kernel.org>
+In-Reply-To: <sashiko-outbox-251754@kernel.org>
+From: Biju Das <biju.das.au@gmail.com>
+Date: Sat, 5 Dec 2026 18:34:31 +0000
+X-Gm-Features: Aa3M54qjep_P83JbsqRHWt0NXQl-zvNNE5dmcs7qLrMTiWaRRN_uCEYzvl4gtzs
+Message-ID: <CADT+UeCphkpndxSFsvLbOFxqJEfj5sK-u=ttLaaM2+gPD2d-jw@mail.gmail.com>
+Subject: Re: [PATCH 1/2] dt-bindings: serial: renesas,rsci: Document RZ/T2N support
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, 
+	conor+dt@kernel.org, wsa+renesas@sang-engineering.com, 
+	linux-renesas-soc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi David,
+On Sat, Dec 5, 2026 at 5:10=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] dt-bindings: serial: RZ/T2N compatible rationale contradicts
+>   RZ/T2H schema
+> --
+>
+> commit 6726688cff01b759b63a07dc6671eeb693fb433f
+> Author: Biju Das <biju.das.jz@bp.renesas.com>
+>
+> dt-bindings: serial: renesas,rsci: Document RZ/T2N support
+>
+> This commit adds the renesas,r9a07g076-rsci compatible string for the
+> Renesas RZ/T2N SoC to the RSCI serial binding and applies the existing
+> RZ/T2H property constraints to it.
+>
+> > diff --git a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml=
+ b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+> > index 85ebb3056066f..4fc9a7b0a9e89 100644
+> > --- a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+> > +++ b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+> > @@ -14,6 +14,7 @@ properties:
+> >    compatible:
+> >      oneOf:
+> >        - enum:
+> > +          - renesas,r9a07g076-rsci # RZ/T2N
+> >            - renesas,r9a08g046-rsci # RZ/G3L
+> >            - renesas,r9a09g047-rsci # RZ/G3E
+> >            - renesas,r9a09g077-rsci # RZ/T2H
+> > @@ -102,7 +103,9 @@ allOf:
+> >        properties:
+> >          compatible:
+> >            contains:
+> > -            const: renesas,r9a09g077-rsci
+> > +            enum:
+> > +              - renesas,r9a07g076-rsci
+> > +              - renesas,r9a09g077-rsci
+> >      then:
+> >        properties:
+> >          interrupts:
+>
+> [Severity: Medium]
+> Should renesas,r9a07g076-rsci declare renesas,r9a09g077-rsci as a fallbac=
+k
+> compatible like renesas,r9a09g087-rsci (RZ/N2H), or are RZ/T2N's clock
+> differences missing from the schema?
+>
+> The commit message justifies a standalone compatible by claiming SCK on
+> RZ/T2N is fed by a CPG mux rather than a fixed bus clock as on RZ/T2H.
+> In fact, RZ/T2H already defines operation, bus, and optional external sck=
+,
+> with r9a09g077-cpg.c driving sci0fck from CLK_SCI0ASYNC and bus from PCLK=
+M.
+>
+> Meanwhile, this allOf block applies the exact same interrupts, clocks,
+> clock-names, and resets constraints to RZ/T2N as to RZ/T2H.  The follow-u=
+p
+> commit "serial: sh-sci: Add support for RZ/T2N RSCI" also binds
+> renesas,r9a07g076-rsci directly to of_rsci_rzt2h_data with no clock chang=
+es.
+>
+> Because Devicetree bindings define a permanent ABI, omitting a fallback
+> breaks compatibility with existing RZ/T2H drivers if only the upstream CP=
+G
+> mux differs.  If RZ/T2N instead has distinct RSCI clock inputs or IP
+> differences, the schema should constrain them and the changelog explain w=
+hy.
 
-On 12/5/26 10:22, David Virag wrote:
-...
->> For the whole set:
->>
->> Exynos7885 has two watchdogs. The other one is present at 0x10050000
->> like on the Exynos850. The IRQ I haven't tested but I suspect it to
->> be
->> 232. As for the PMU registers, I currently have no information.
->>
->> This is the reason I haven't submitted WDT patches so far, as the
->> other
->> WDT is kind of undocumented currently.
->>
->> If information on this gets discovered, then at least the DT bindings
->> will probably be wrong, as samsung,cluster-index will be needed.
-> 
-> Update: From manual testing on jackpotlte, I can confirm that the IRQ
-> is 232, and the PMU registers are the same, but use bit 23 for the
-> other WDT (both rst_stat_bt and mask_bit). The other WDT is perfectly
-> functional.
-> 
 
-Sashiko mentioned the same. As I mentioned in the other e-mail,
-I don't think this is my call to make. I'll leave the decision how
-to proceed to Paul.
+RZ/T2H hardware manual does not mention about External clk connected to CPG=
+.
 
-Thanks,
-Guenter
+From the clk frequency driver needs to distinguish External serial clk
+for RZ/T2N
+and program the  serial register. Currently the driver does not support ext=
+ernal
+clock as we don't have a board with external serial clk to validate
+the  feature.
+Binding describes hardware.
 
+Cheers,
+Biju
+
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-t2n_seri=
+al_bindings-v1-0-7d98125dce02@bp.renesas.com?part=3D1
