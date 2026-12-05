@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796484766;
-	b=RWK5OIqrwMWwzbweHZBRh0Rsjg6Ysc2u0tY0tq3t1Fs4UTOGSrBWfM8ksZ/nyKJbB1ws
-	 1z8w0CrDSgXUGci5bqfjEIE+qNe3AOSjf4lT4wVdJftDZ1BXayzyGJ8i0MZTC4/7NrCJt
-	 v/5QVoBIu3UxAyltFqydlYU7q95/O3tPDO68UxrX/mI2Xr+ApG5ohPnO2a4bRzdJdQnrB
-	 GX4HibDr2Qp4cRxpls3W1ze5LFuvkw5UUUtd7/q18L4EHtepRXcV75y9L7Vds1fovKtco
-	 vZmEOQwwx6cBUhnrp6YxvDYjQ9roVFkwqpxqesBq1yTTrDCqfoHn1sgeqK4tXtuP8cw==
+	t=1796485064;
+	b=JHJRkUxHkX7n1E+ZYmNrLlooquO9JAxVMeRFLfxLd3+mPgMrIaWSAUg86CaIYzRzTTnD
+	 AM3W48L7ilHJGKzT/RP0mRK+syx+R+cyW0wpnlE+61I+iaUKSYOisxSTyp4hCQGsNfuNl
+	 ZPS3wQuxVj8p8qvd68Kkk0mibild10aXlgChvMqbelZqoABrH7XpANS7SR4v1IuACDAjy
+	 xQZ5IRnU9RyEgJQRCl/93nKwmpAbtHCwrXTu+67AcUeAHrGKsxjPk7OJwk+92NYOX6oxg
+	 6P1wVsWYU53DO8UgET/0aOc8vh43aJ2m/rpJBEX4QIHYN+DkjVbLpfnw/zthPwEntYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796484766;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=J0QCvGJ0jn1oG9v+ra5h0hRJjCvK1KWp8hKtAkk4FjY=;
-	b=kc+8ajOoHghSvRZzle0wXEtdo+Yy3DNi2noLsIHbgavBkSj36beMou43JKN7sX5JGILa
-	 JTQ40a/XU4tgYy4TELSaSxyP5ANglXX9A4aI2mgRNz8CjPe3xPj5c75OGFQiMZC/B+ns4
-	 YRZKZwISCYrTl1BogQEJjpioVlT1xhfUpN6ePhCf+2uFP5UtZp43oD4tn6K44fcbIrXL0
-	 LXinQMNC6CXi7QihZiUFXITKNqHL855TPS1ko1HUbZtkocJb7O+uEcitqVUHAP6tXC8iY
-	 7KB0WVHOWQXR4s29dnqpT8AgTiPAy2jogV2IIeLhKOmmbrnuJLdlU4b0XxkIAc8mUUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796485064;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kszZBy8D7vf9LBz8eRp52q66MYnGdvZeXh+lfN/XTkQ=;
+	b=Hvyer1AlrC5NfivTsuLUY2JgzAT4GFeMRkCQ34gFvwmbuZ8GodktRuTf0ydZTfj6nIok
+	 Epkz+YBHNO+HdkLoR/JJDC/4s/Wen+4dlLLwATq5r9MMr2W0qI7dRdpdu6oiZ5QqUzgx+
+	 soXhZEL3Ii0d7/Z7C6wBgPe/riF/IU/RP4xxVMpeqAq8ZyzoDUcEFqUymwgT+RAEx4Gby
+	 FEJHpq2K7AOyI7y3MHHnPGSJ+AasgL9cSHtaXZCNVHS7/iB5PrW+Q1Igy4QFwp6IeDFKr
+	 TSHU5zx3T7zVoY3ZQcY1eEpgNZ6M5Wono50x2vRhcif0CpQe3+wCAyaexouLfiIuxHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzoxo1DU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=mgcrea.io;
+	spf=pass smtp.mailfrom=mg-crea.com;
+	dkim=pass header.d=mgcrea.io header.i=@mgcrea.io header.a=rsa-sha256 header.s=google header.b="f/ab8e4U";
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEFC9606A322;
-	Sat,  5 Dec 2026 15:32:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A20606A335
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 15:37:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9A20606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mgcrea.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mg-crea.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzoxo1DU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACB311F00936;
-	Sat,  5 Dec 2026 15:32:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796484766;
-	bh=J0QCvGJ0jn1oG9v+ra5h0hRJjCvK1KWp8hKtAkk4FjY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=hzoxo1DU4yyrEmr8EEnaolsTFqvqa1RAPCw8jt/nqKMUx+kJjhCHEaS7UK4IcQJNU
-	 f071roszuS/251/TYbviPbDOyfIqp0j7+PsFt1Fs11guzZdYYlBMiIoUP6JsMUZ60n
-	 aQec0Dpj6gm6lWqJLKEctIOaV9VecZ2F9m+AXPh+wkAwPdAyDSV9yg5zlx2EQSNQIT
-	 W9fzTKQYGIpM0b5KtJyztPTGwoxQGkVAm55DGIqKZPbCzUR5zdWFPGydvJIan0BpzU
-	 8zl0tl9h9fSiiM0k3qRQY0yMhLGzVx31ByvN4LC3pIv2sjyzR2d24/StjTyk8g5BEL
-	 mpoeC2zJ8K+hA==
-Message-ID: <4ba2e87b-87f1-4cbb-9bd1-daded02c579c@kernel.org>
-Date: Sat, 5 Dec 2026 16:32:39 +0100
+	dkim=pass (2048-bit key) header.d=mgcrea.io header.i=@mgcrea.io header.a=rsa-sha256 header.s=google header.b=f/ab8e4U
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so1619358f8f.3
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 07:37:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mgcrea.io; s=google; t=1796485062; x=1797089862; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kszZBy8D7vf9LBz8eRp52q66MYnGdvZeXh+lfN/XTkQ=;
+        b=f/ab8e4UPQCuOOM+dP2mP8S34maXIV+eleo8uokA2qIhYbmcBfED61dxDGeJLF6jmP
+         +ExuEC7k+MmJWE+vwsslKFY5yD8tl5OdHpXJ/XCElgHg+7SkJFjceQSR9Ey3BkFlbqow
+         FVqE89Zudge9a6g0OvTa1NypsuF57SoAHCnpbYPAj4o+MOEe7/TEcBxIigg/1bONyW59
+         ztgzC+81cVfsiXVQUF69qGY9BKHNfIE/BNijXF/ycoFfeW2zQvrnrMaACr3hk52ZZaAj
+         329fdxUVDfEqOVHq0ZcH/VYA+vAYp/9TF3XyBQUGCmir2n7wtc68TdRPLvq16HVwhqM6
+         lcmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796485062; x=1797089862;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kszZBy8D7vf9LBz8eRp52q66MYnGdvZeXh+lfN/XTkQ=;
+        b=fG7Gg/hpmtyjszC2HTnRgP9wicQruhADhobc5VYiDQ4rthAmoXetxqWfYI1jU599vW
+         S4p4yG7xL04e+IDZIJ2dKbrGwcnN4WzGHePEqyECmkRV8Wlsd5wy8vK6FuehT+wcZOQF
+         y7AbY6H60/w/4yC/lzk6of9X1EGOzqsRaomanMKdxUPFb9727HgZvih54ywdrnizUe6D
+         lbnhHMSw+KShe2QG+yT1MzkATLs0rDdNuoES27/Zpe/j/5Q2TKTfbsi8hNckcrWJonq3
+         jULs62v7VVMcB5mw1Vi9J/wwl7036kEmwDYU/c/UTE0LUQhHDrtcDjeBH39kzxjadKze
+         n30A==
+X-Forwarded-Encrypted: i=1; AL+hErGbP0cywnkJz1tbldTnt3KJuUYKgNSJXqqyDyqzpTnmYKroGksIq6nGWH5pdl1Bbi4Oizg3VCTAeqcD@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnijYFKXZQdHRupynktXVRL60Nu6JnNQn7jP0H+HPjaBDyF571
+	Lw0u1tLWkJ6Jn/haX+FTtxaH5tu58B0I5dWvEstrvIZz88oGF8yAogENvyGQVvLE7TQ=
+X-Gm-Gg: AZFdTZemb0+IkzEq+5ob1coEonLWR3dp4+DKCq/zYJTVz6bSzxkorVVL5Tlrib3C1nE
+	2Qvs8PP8Jml1q25XzbCkB1bh/KquBkjaXXxSZhLugQAf9yUQcjAN8npC3/y62H8J/0BqysOGdBo
+	Kc7smfwVy/7BCI5oRmbsgn3Pv3F9Yu2bRLIZvxbXSCxGs6kMLfMxd+2Xpgzy8oWSZcAZUgW2tBS
+	UJATh2izr/yb/aS/oAiO+dP+XoRSehaBqYvkz1d0qnbwABpJWomnJzpZwQ/E+GZIDbhhPWLiibn
+	P99GNRpWBQDeKQ1woht0AJ3lplmFcYNlPym4cuS1kJ9hXfmzMVmOiZT06nXRJFHR8eJo3TbTpff
+	gqbwihDY+JuZx0a3Rryp1mM37QCoUvwn4cDqgod8zYc8KXD0BoOWYwLNhQ5CjD7Lv5a7DfLx0b7
+	3Rk7lMLRWccRn4AEmpFgRsBvQpG5DvCaFIm7LdpNzP4Zge+r1oRuQ/Hp+DnfAKZkvD3ZhA6yqek
+	Tc42t+uxxc8BpNA152GsT7F10u2o99V0T8M237Jer1k1IBZemLIgMVY/bCAAkVu7kNs3m6shOGb
+	BY9qsPFdSZkC2aLxxesKqyFIpYj+432M4F+oV8DweYXAsCf6ejrB1u0tnoSC1Mw=
+X-Received: by 2002:a05:6000:3c5:b0:4a4:368:409d with SMTP id ffacd0b85a97d-4d1e291c322mr10599300f8f.3.1796485062466;
+        Sat, 05 Dec 2026 07:37:42 -0800 (PST)
+Received: from localhost.localdomain ([2a01:e0a:9d2:5a71:51b0:ac1f:5c10:21da])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174ef2372sm12196506f8f.59.2026.12.05.07.37.41
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 05 Dec 2026 07:37:42 -0800 (PST)
+From: Olivier Louvignes <olivier@mgcrea.io>
+To: Lee Jones <lee@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>
+Cc: Olivier Louvignes <olivier@mgcrea.io>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	mfd@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 1/7] dt-bindings: mfd: x-powers,axp152: Add the AXP2101
+Date: Sat,  5 Dec 2026 16:36:18 +0100
+Message-ID: <20261205153625.21329-2-olivier@mgcrea.io>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261205153625.21329-1-olivier@mgcrea.io>
+References: <20261205153625.21329-1-olivier@mgcrea.io>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,83 +104,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v1 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-To: NanamiKite <nanami@yosoro.hk>, Jonathan Cameron <jic23@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261204085504.184447-1-nanami@yosoro.hk>
- <tencent_022CC05CE10211C280F48ABCE864A0552A06@qq.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <tencent_022CC05CE10211C280F48ABCE864A0552A06@qq.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 04/12/2026 09:55, NanamiKite wrote:
-> +  interrupts:
-> +    minItems: 1
-> +    maxItems: 2
-> +
-> +  interrupt-names:
-> +    minItems: 1
-> +    maxItems: 2
-> +    items:
-> +      enum:
-> +        - INT1
-> +        - INT2
+The AXP2101's interrupt line is optional, as for the AXP313A and the
+AXP15060: the driver then registers only the regulators. It has no DCDC
+frequency setting.
 
-lowercase int1 and int2
+Signed-off-by: Olivier Louvignes <olivier@mgcrea.io>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
+ Documentation/devicetree/bindings/mfd/x-powers,axp152.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-I assume these are really optional?
+diff --git a/Documentation/devicetree/bindings/mfd/x-powers,axp152.yaml b/Documentation/devicetree/bindings/mfd/x-powers,axp152.yaml
+index 45f015d63..024de5553 100644
+--- a/Documentation/devicetree/bindings/mfd/x-powers,axp152.yaml
++++ b/Documentation/devicetree/bindings/mfd/x-powers,axp152.yaml
+@@ -69,6 +69,7 @@ allOf:
+             contains:
+               enum:
+                 - x-powers,axp15060
++                - x-powers,axp2101
+                 - x-powers,axp305
+                 - x-powers,axp313a
+                 - x-powers,axp323
+@@ -85,6 +86,7 @@ allOf:
+               - x-powers,axp313a
+               - x-powers,axp323
+               - x-powers,axp15060
++              - x-powers,axp2101
+               - x-powers,axp717
+ 
+     then:
+@@ -108,6 +110,7 @@ properties:
+           - x-powers,axp806
+           - x-powers,axp809
+           - x-powers,axp813
++          - x-powers,axp2101
+           - x-powers,axp15060
+       - items:
+           - const: x-powers,axp228
+-- 
+2.39.5
 
-
-Best regards,
-Krzysztof
