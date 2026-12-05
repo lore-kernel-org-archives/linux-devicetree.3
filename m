@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796485251;
-	b=2NmKx0+TlwtWhudUy3sMv8NkYV+W7Zyo1/IStbMKFfPbeb6b5gRlKaEmUqEY6NshrG4F
-	 8rnygiN3mkmaqZ/ZrD+U6NCcG159d+3+81YA/K0X/liZ+Lqq+j4ojsTgBERlR9LFscCAe
-	 3HEt4RCbQf0S6Jwjzx9zlIkqMHK2n4aSafIroS439gkxIRsiEqidUD8k2V6mr2aSdi1qR
-	 jhHR15g6FC7ibBuz7G3be41Ruydm7tzS2SqGphYoRdqQ0mQ8VleKygyxBhegb1GpgAXwr
-	 CoOnPBej6ZHX1A9rgs3Vyl64Ymq4WqFwJESszYEK5nR+BY7pIlHhHOYlKHydS7IGOdQ==
+	t=1796485757;
+	b=IbpE7sRpvS+TBwDdrbwJ5CUh4xFUD1cD8Qk7kVZaL11IWxPRSMfUkqPP611o52Inz1XO
+	 5+Oqg8yRI9qXpsLUIDtFEl5g5PDhdYMBwNDPXyjAvKhnH6N2RIbnNSfs8WV5/j9VpWbYB
+	 vVMFVTJ8zxYwMS0gOjjRVPnxOx+yNUTIGNkM4/eNB5N5ao/N/We3cg+9MuC55YpOGCjOC
+	 W2GK9dAzBVwF96Jtffds7OjpOc5Y6eEE35582rcpy5eZszm9scv2EQ/VHm/B+7wXJOW6N
+	 TOPaNr68CDY1RWTICMevQHl47v5urWc/MgZQn2JSlgEhZLI35ToTDI0dkeE2iP4MgDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796485251;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=B3KIc32cplVEhMGPZHVyBVJ+CAs1F9y/f4M0t2mXyIw=;
-	b=SyyeWKcWGg/hU7sNXjtxOXotgs4kNnHwwPPIZX6TEo04x+aUROGhRQoiEJvYlmPu5wJ0
-	 XJplflVHgHWc3FmVhQa9wfSkpbbLceaYAmkJSzcG81HeEZmeZ6qOwR2Z+WC6BpnYwYXj4
-	 tg1ulWU8m7slmCZsmTW7t2ugXPIWlIzSTCHIvf8i3tuFQaKhEqZCrhv573Tm+UUwet+lX
-	 SsOY0FXzLdcrX7NcCb5AIl4n70IJ6Xd2RIbfAmIKECjGHyNcO3srOhob/MC8KzqFUaKwr
-	 9qALRRYCfjFHUKtXXjwoaUvRAdpWge+1UWGOFoQNuMPWrtIYvuI1QoGzE5a8RSLmVsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796485757;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ehVWo3xefLfRMs6Cw/r3SNdfnfB4OHQQublnNpM/sMU=;
+	b=g+koTYF/9NTIloFDg6OTBwjbRee1aho9+Ji9CEiVBgEhWt7f5rO3XgnPfPgnfgJUX/wM
+	 tQTcaF79agOGqbVFOqGe7WpK+s4U2j5bY/fcrTfL3Z5f5NtL1MsJ4jQbtrEc2AEZdTmFs
+	 8Jc4EkV+23mO2gmM9i9ewf9WTkU9JVHBCOVY2FzxQRWg7Z+jo/d2Xwxx8c8OKsuDXWb4N
+	 qrV1Lm0fm/avTqEv3uZwgpSWY5QL3w1sAgHEixXtgVTMKyHou9gaLCnMvEY9WB3PWcB7C
+	 +H8QQWY58tTyOp5N68jd3R7SzoIVKqQM+LCHWpzAAeRz8xvfhAiKSBf6EJ0sY5hoo3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Kx+nokcO;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QusMkdxB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87596606A68E;
-	Sat,  5 Dec 2026 15:40:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87596606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE063606A322
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 15:49:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Kx+nokcO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id; bh=B3KIc32cplVEhMG
-	PZHVyBVJ+CAs1F9y/f4M0t2mXyIw=; b=Kx+nokcOkPLF0hIklY6YiA554/91FPb
-	WN8D7mTIl4864G2Ul+Fkq3pwHaGuxJMOdzF3lc7giS8yS8+DHi8qMv72Ap2hSxQd
-	t8IP/1MfqBSqfGhcYO7fKXe3BlkCsB+rjWQ4tckjw6z9gQpCvw3pvjHT/1LJ7Sbh
-	eQc6OX1zT0cc=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wB3ZzlXMBRrYH4nMw--.1996S2;
-	Sat, 05 Dec 2026 23:40:07 +0800 (CST)
-From: Zunyi Hu <roberhu001@163.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] Add AiLian MR-DHV3 board (Allwinner V3s) with SPI NAND
-Date: Sat,  5 Dec 2026 23:40:00 +0800
-Message-Id: <20261205154002.13537-1-roberhu001@163.com>
-X-Mailer: git-send-email 2.17.1
-X-CM-TRANSID:_____wB3ZzlXMBRrYH4nMw--.1996S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU7EfODUUUU
-X-CM-SenderInfo: purev2tkxqiii6rwjhhfrp/xtbC6BcBnGsUMFffAQAA3k
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QusMkdxB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 296BF1F0092B;
+	Sat,  5 Dec 2026 15:49:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796485757;
+	bh=ehVWo3xefLfRMs6Cw/r3SNdfnfB4OHQQublnNpM/sMU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QusMkdxBnfQ1/eSzVc2z0DQS3DjyD+ODJWEkppmv17qztuQouFNmSEz/HgxZM5vPA
+	 Yu1UvosLuCXTX0+ZzhZegmgFefn/EFqt5P9gKkdcMhLVMMiw/5Ks14BNldR+ixF3uf
+	 SSouFh8ib6gnl5UQgaGATZ8V5yP62js7685LH0N2wBqrbqKmK3qRNLWWRWduKd2xab
+	 YfH/qOMV3SjNgdAKLDrMn/LxJbErx2VvVObMzHVXvMBWrwCbHMWow56Kpgn4fAXFXv
+	 mopDQnB7YF8rSPt5XHQNWvt/c801pCI+fVXf0Ljhjulcg2Z8u3p2i3QOmiEXxI18fu
+	 VbtbnEqXkh0kQ==
+Message-ID: <sashiko-outbox-251712@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v5 2/2] net: stmmac: Add glue layer for
+ Synaptics SL2610 SoC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jisheng Zhang" <jszhang@kernel.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204152836.31432-3-jszhang@kernel.org>
+References: <20261204152836.31432-1-jszhang@kernel.org>
+ <20261204152836.31432-3-jszhang@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 15:49:16 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,16 +61,62 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Add DT support for the AiLian MR-DHV3 V1.0 (Allwinner V3s) board with onboard W25N01G SPI NAND
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: stmmac: dwmac-syna: legacy MDIO fallback bypasses shared
+  MDIO guard
+--
 
-Changes in v2: 
-- Include board hardware details in the commit messages
-  (PCB silkscreen, SoC, SPI NAND, UART0) as requested by Chen-Yu.
+commit 0674470f740697cd1b761fe5d4f86ac719e8f2f7
+Author: Jisheng Zhang <jszhang@kernel.org>
 
-Patch 1 adds the ailian vendor prefix and board compatible binding. 
-Patch 2 adds the board device tree.
+net: stmmac: Add glue layer for Synaptics SL2610 SoC
 
-Tested on MR-DHV3 hardware.
+This commit adds the dwmac-syna platform glue driver for the Synaptics
+SL2610 SoC, configuring PHY interface selection and shared external MDIO
+master routing via syscon.
 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/n=
+et/ethernet/stmicro/stmmac/dwmac-syna.c
+> new file mode 100644
+> index 0000000000000..b2cb47c0d39e4
+> --- /dev/null
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
 
+[ ... ]
 
+> +static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
+> +{
+> +	if (!dwmac->plat->mdio_node ||
+> +	    !of_device_is_available(dwmac->plat->mdio_node))
+> +		return 0;
+> +
+> +	if (test_and_set_bit(0, &syna_mdio_claimed))
+> +		return dev_err_probe(dwmac->dev, -EINVAL,
+> +				     "Shared MDIO bus already claimed\n");
+> +
+> +	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio, NU=
+LL);
+> +}
+
+[Severity: Medium]
+Can stmmac's legacy MDIO fallback bypass syna_mdio_claimed and the
+SYNA_MDIO_MASTER_SEL programming in syna_dwmac_init()?
+
+When a DT node omits mdio, phy-handle, and fixed-link,
+stmmac_mdio_setup() allocates plat->mdio_bus_data while leaving
+plat->mdio_node as NULL.  Both syna_dwmac_claim_mdio() and
+syna_dwmac_init() return early on a NULL plat->mdio_node.
+
+stmmac_mdio_register() still registers and scans an MDIO bus whenever
+plat->mdio_bus_data is non-NULL, since of_mdiobus_register() falls back to
+__mdiobus_register() for a NULL node.  If MAC0 takes this path, MAC1 can
+later probe with an mdio node and switch SYNA_MDIO_MASTER_SEL away.
+
+Checking plat->mdio_bus_data in both helpers, or clearing it when no
+available plat->mdio_node exists, would keep the guard aligned with
+stmmac_mdio_register().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204152836.3143=
+2-1-jszhang@kernel.org?part=3D2
