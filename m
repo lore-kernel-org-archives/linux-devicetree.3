@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796489792;
-	b=0MdoKXT4u+UoknAuDKb1189kQCk+HJEiji3qnrFpjPBC8fFExGZRQs6n2ThfZ6Ii+AiX
-	 VAWJ5McaM3pP/MjxylYJVNOmacU4j1MwgbU+T+USAIwbK6jKVC8jzaDJBahnlJ3fHFP4T
-	 h06UD4Wo7d0L5eggPZa4YmunOGztVBD1F/sS3sQ86siLG4a/fYa86Ssat78Z4lQkMl71S
-	 ZUi0wtxdMrJ34XuXzzBtRYMjul76aBn0bD/mHpLQTv4YMewcSR6emP0nB7/HrxXUk9hSw
-	 9Fs/q/Ja8IorsPS02A2wy05vLQLy9fMo5ASb38xmDiOm8EaJr3fu3x5VeI19oZffOaw==
+	t=1796489793;
+	b=Wg6Gt23NjQ52fhG7LdqIOVWEQM1DX1bea64AWjGW/Em9d1i0qUxdtl81OhWEhMHuIjP2
+	 pM263aPAQLxtEdlY5mt2s5VnTnLE83XaCjvlFaxhbli0PO3ySughwQUZJuD86vWOKurcp
+	 mP/JJeTkayDWJvPmKyITveYKgf7MG90WpIV7/MHaw88UPTN9Es4w4b+5LpCgbf23O3HRb
+	 qFBjcPDmVmd0TYqVdhiUjC7KRR/K02fYqTev23KMSk/KHCMirAFvx4hbKClqUwJAFSIeS
+	 eNSCMDYN5aOEtMQeYZNsplb91KQhWQSAzRx7j3n7/cPecvStQIVsE2QMo6weX5PBcnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796489792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796489793;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=3jrVUD5A6yGc5Sf51KYiydSdfCU91X+clh2Ug4+dfFE=;
-	b=Etzj3PtwSw9fLB/Yn/LhKS7qN9TtouAs+P4LmhzYqPDfn+iMeK2+RuOw4Ul1cVfomM0h
-	 3hE2jA20eC3hEZcIkre/hrRnhFRJPg5IorAC8dU9zHuDrT1WAY4yvwFmAZQBLGeDeApny
-	 4rlFyF9mIfzJwF873j60WOQz5ONV/tpjqA72Q/ib5090/VdzHR2x9CNOxSLrq2DvMR4fr
-	 1NZOl0h8kry3VnXWf/WPwZFdXLCpASIkSMhRaOXIDb1JS8plJj37a23jgYZZbsuG41c93
-	 55CC5TfTn7oMY/7vUhzAXIV7aZfKw7wCdWfCAGXh41KXpDSvNwwrO0oeVAOLxt+Ae0g==
+	bh=uZtZOvxQMA8AMgkRg0SWlRi0izZxAL/fFPbCcuvrkUA=;
+	b=CRr/qIzymqCo6YacMchPLM2c/liqcp77+OtIsLeWoINS1XxZLBnj3yN/RAMq9ia9KaRw
+	 ePx0FmqIHbfvOs9oD6RsWD8tAw5Tgen2GoU8TppHKjRr2eEVglniehxXyy4lU5+Jv5rEv
+	 Q4cja1QMsaeXQLaSyDuDi5IOQzgrjpsLeRLsJMnOnx0IwEEZYl8BT76+qc9Oz2MyjsHBB
+	 fQzkd/kYbO+4g91+NTa3hMK4kKOk+LYal53X5lKsVX4G8d1SsgObqRRlTK+niCDNYEfpY
+	 cujnhjL3Qd/xk00WCPfncP/bb2Yr8J/CzlGaJF1oUx7l9G3o37ljlDSX9AB6yRBjjJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lP15iKSN;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=huhXqr+I;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46DE8606A31F
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 16:56:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46DE8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E36A606A33B
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 16:56:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E36A606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lP15iKSN
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so11891115e9.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=huhXqr+I
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so21653365e9.1
         for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 08:56:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796489791; x=1797094591; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3jrVUD5A6yGc5Sf51KYiydSdfCU91X+clh2Ug4+dfFE=;
-        b=lP15iKSNjV9OiqyvMFGMNSqxOncvHMivmRrdgs9gu/wxXUmvFRzhyHGbaqhTyMyEWC
-         jkOZT0SEWpdgKo9c+oSQcsK8egMQFqAKOWiyNHIWmjMN+87CrBDq5IuQ36qqhbWxiVgX
-         RAucut5WxHMElk18kv+280doepC5nNOd+4YPf+zgnWHe1x6kWWrJa8yeJofbb0+felWa
-         WvFdTLhNry0B7LZCdxSp0GoiwLJT1sd2Inw2oQpPz8+KlOCcF1jt7MfgUr/wJbqAja1X
-         5MmeH74xxAJ/dYgzcnTXV/vPiz0zFko/UGGm4HrqAYj2BI5sLbrP8wawpGc2YoGuzO5i
-         3Wzg==
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uZtZOvxQMA8AMgkRg0SWlRi0izZxAL/fFPbCcuvrkUA=;
+        b=huhXqr+IT16ZN8Kh5TkAf8iqKQRyiHTky3Y1UhvC4ZMlyLbkD5QIWKEGhhFYiDKrOx
+         Xck4xTBsS8A0ZctX9dXVeh0Bw5TrEEugvQWwAPRegyqlRu4VPCra/JRi4QU3qm6uSygW
+         WKtPady19bDtguhAB2oFY6UaoGsJg73jonQ5I0wyGdW+aWZxrp5iips6q3OtM5qjUq55
+         jxwcYs0JjiDRgDAv8veVDONImzJSamfG5BDYtqs+hGrblMfrr9aE6hs2KDxhJF55bJMD
+         FhUX6iN6QYRMHcIGgkY8rYuUEiyiEvCpOLWY4ylStVtenhvrUbAvfmrY8nEVFbddgqC+
+         GB2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796489791; x=1797094591;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3jrVUD5A6yGc5Sf51KYiydSdfCU91X+clh2Ug4+dfFE=;
-        b=S0C9MIC6hk5eiizYXFJSeKUKPcLz/lHCGGtu+mpaFb6WV/dTIsTrZeFxgG4lfXqYR2
-         InWKeB66M1CevFH0h0Fq+7zh1yg+z0hJxSEUSGf+aovuu/vsRjjIaQX2DmFizksz2pzV
-         D/iNBU1WuCYd7l/f17OzvHzkhrU4WLyhLwV/uHAeHdrhawSxH+Gf/ujVXCblAEZs9CJD
-         2Kautp/p2FnbQhScfCa029F5yvzBzYYOWl4FYOwbdhN/LFhtYLikWlxZy0ufFtplbn8r
-         iLLkCfvJxfcBNoSTG+q2qLsZx61Jq1OPIbCNOFmS6aifXEZaQj7qaH7AnhtUixsghQ8d
-         /r5g==
-X-Forwarded-Encrypted: i=1; AL+hErF2zFMF8ozIkR5U+As5+uHpA2AExh1X404Pr824vOPcBZq5x6znT+HgMkEGDQj2M8ko8S3XhndA6gGe@vger.kernel.org
-X-Gm-Message-State: APuU4Z8kVB+FGfOKYhSTSTsIp7qdeSK5cOL5OCC1YJRlPsbXrA9rlUqD
-	UtCMo5JCvGsByJ1XOSQQkiyY+UYpJSmEhRHkM2xqEI5xhyqz42t8lExjN22DAQ==
-X-Gm-Gg: AZFdTZeRh+iBVFhtCAoi40BOaAq20Z0NHBu+LaNlSLdQGnv4hX2NVOa1vi4roA9LCfE
-	NLlB6du+QVWnDZ1S0ccMiQbJ4TXm6FSbevjYanaX5nwe55bfi5zHG7CtDlSytRs+Vpd/U9fglLK
-	2VuGD8RB3wQrndCo6QWRm/wD7sYuXEtMJIjwv6x1RZyig+6CN2QFd1zRUCSJP+35RqibkeYIYAD
-	G2Ku54aX+3R7bfrJjzjZ036emnfxbh6zn3M3YceWr9m4ax5gyn2UmG9mYR+NwSkuBImjq9z3FRP
-	9ppaZPAvQ/mIK9AYjO9H9W1spzQqj8HRHIqEfZvgedYlJrwmVGfHg9IuIzMKLK3HNH/SlizZUEi
-	6NAsjnQDVNi6jk8GW0xhkPBCiFvFoK0y6HxixRJUqJeiz04wseV+3YZc0Xqximl028BNs9ysFZ+
-	y2/NP137Hl4BiaAopellJwtT4b1KexA1FIbsMuQDcAzg86c/Shob0JCCbDTkAx6+9pYp6h8r870
-	Fg+uLr52JB0vjkNg5EpVvvJFR5xkrpJFqp7OAFp/a3Bxa3bOPOUNGra7ry/EtnzckMTIj4uFjbt
-	glOOMqmk4MTPZQfy+VERiwEAQmRVv5yub5uo995PVReYcjackHHR1IKyhvaAYsdSsg==
-X-Received: by 2002:a05:600c:a49:b0:4bb:e8b5:7c8e with SMTP id 5b1f17b1804b1-4bbeb8cf93cmr102876975e9.35.1796489790645;
-        Sat, 05 Dec 2026 08:56:30 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796489792; x=1797094592;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uZtZOvxQMA8AMgkRg0SWlRi0izZxAL/fFPbCcuvrkUA=;
+        b=wqENzlZyoRjNZtZE7bS2QKksmG4lBu3EjKK9QOoCaiMt71knyEA8mo62g6GZx7xzIg
+         72FQF5YIb8ZQRWS10pFc+3FjifEJPEipG3ip8UleUF1/lrYC/33H+fTMedeX4mTa+ev9
+         rsvj2wiVRpcdB8lwhRXTHC9pv43PZmHX2jNY5emrQv0prXXopK0thvck64fS/G5XZ0lC
+         /neKobZA+UhiZpP2PHxkwhOfRj8O+LGioDc5+Ul1o1/d99PkpKHMJm4tj6Ia7/kMdzRw
+         JFhlg91J/+m7uQw9plDjVCFvSwqRD1qB0OMylZC8ugrGVl3eWOA9liyt8ty+of83bl5R
+         tjgg==
+X-Forwarded-Encrypted: i=1; AL+hErGWw5aR9DmKGeJ7ughsi3u9R7Fl065fGWP+ZWhREJcNGeLLjMZATkROH/MDgQd/JrecxTaTip342G4u@vger.kernel.org
+X-Gm-Message-State: APuU4Z+EjfiRivQtmJpfVX1kHkM6MA9+niS5Q6pk27Gr1JCfC5Fr0NKt
+	Z7NxkEXtRga1Lw2eEc7O9tO3SgcBiNYp3HPe4qewfMIAJR446H2q59tOlYy7iw==
+X-Gm-Gg: AZFdTZfHx9sE1xM9UXxgINjbECemNYd6X5p0EmUulwkcjqVYAFMDUVgrN5MKNc58e8u
+	fxrnce9g0qjxBb0qF4al8ys3eo3hEmQ4LQd/z+U7jodLgDt/6KyfPJRpaOKUEW3aKiDzr+ud0Kv
+	6wiXuRehMGm5rFK3T11xZTFAwRIN3CazYBN/1TAMZ2iLsmcRXkd9y6luu9E2eCWn8Et3Mn+2dgf
+	bWPPj54BrPVTOcEQ3utpB8YD8FCGIvqMiX8kBhD1OEoW/9iaRH54WMhqNjdq6vN7oUe1SBGWQM/
+	tiTk0C3ZYPgvDBiWwuCc/oPnGVxbjZGzhJoxcmZr6pWcMzs9PH6uawNS80tiSrUTihlAWIFKy55
+	YbZCohil2udFn32U91qR5h6Bbot/Mb2vo2lqAi3gYVYVTsbqvtptFgvTJ1uJIGorjJK1DkxZYwA
+	uPQ1mO3p3DIwGj4Zt6gJX4Dp8CWivdXdv6RhxYtPx2kNataABvEjmO0SlNXGvE0OVs3b26uYT29
+	WdOHZCuG5YUZsH65F+At6v2nKcA9e7G+fceHLI7nXa7BykHX9Iac5YmbCWDlcbYFPpCdKTF6Pfv
+	R2qRkNG/EROAdcGZth5q/AkSAxhmWwbYZHt/M3U42W8Cx0g3R/y1Z/AUfGb6PNOtOA==
+X-Received: by 2002:a05:600c:4743:b0:4a2:1960:6fa with SMTP id 5b1f17b1804b1-4bbeb851326mr107945325e9.4.1796489791546;
+        Sat, 05 Dec 2026 08:56:31 -0800 (PST)
 Received: from [127.0.1.1] ([2a00:23c4:a702:d301:dd5e:bea4:e35a:320f])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17eefe6sm59769875e9.5.2026.12.05.08.56.29
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17eefe6sm59769875e9.5.2026.12.05.08.56.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 08:56:30 -0800 (PST)
+        Sat, 05 Dec 2026 08:56:31 -0800 (PST)
 From: Biju Das <biju.das.au@gmail.com>
-Subject: [PATCH 0/2] Add RSCI support for RZ/T2N
-Date: Sat, 05 Dec 2026 16:56:28 +0000
-Message-Id: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
+Date: Sat, 05 Dec 2026 16:56:29 +0000
+Subject: [PATCH 1/2] dt-bindings: serial: renesas,rsci: Document RZ/T2N
+ support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,10 +95,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIADxCFGsC/32NQQqDMBBFryKzbiRJNZiueo8iMuqoA22UjEiLe
- PfGHqDL9+G9v4NQZBK4ZTtE2lh4DgnMJYNuwjCS4j4xWG2dsbpUqw3N6eCzaTn0HEZRztvWDRb
- LotKQzCXSwO9f9VEnnljWOX5+J5s51/+9zSittK/c1XhEj8W9XfJIgQQl7+YX1MdxfAHx/arIu
- wAAAA==
+Message-Id: <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com>
+References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
+In-Reply-To: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -109,44 +109,54 @@ Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
  linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-renesas-soc@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796489789; l=1317;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796489789; l=1514;
  i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=o2Lo1OsmpIBT4JZAmo8fDktSdJ+OHF4WSY6+AMFP4T4=;
- b=ur0JFgUrfaplKglecR2YOjxav7s3UgJiMP+BPnOPnUbYzSbexlnCy7G+/vWAxYTqFS3Kaa+40
- ku9ooJ/vZyUDttLP6wwO1yQTM4liUaCKKkkLsCVBRPuFCQ+HR8Z5ADj
+ bh=8G1anHnFTPYyGk4HBRbS4bFP9NeT4Gt5PlaT1EK0K4o=;
+ b=9ifsmVs4e4AB7ZPuqGlsOtPkfgHUUzFWZuHSwxoIXAzk/FE4YZiFl+4S6tH+NnLfDFMYLEJUT
+ /ZJHbVNNB32BuE4vMlHsptlwU0GXmV+qV3nhH2x29zGvV8Pdge7ZVnD
 X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
  pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
 
-The RZ/T2N (R9A07G076) SoC has an RSCI IP that is similar to the one on
-the RZ/T2H (R9A09G077) SoC. The difference is that its serial clock
-(SCK) is connected to a CPG mux that selects between the PLL1/PLL4
-dividers and an external clock input.
+From: Biju Das <biju.das.jz@bp.renesas.com>
 
-Because of this clock topology, a separate compatible is added for RZ/T2N
-rather than reusing the RZ/T2H one. The driver can tell from the clock
-frequency whether the external clock is in use, so no additional DT
-property is needed.
+Document the serial communication interface (RSCI) found on the Renesas
+RZ/T2N (R9A07G076) SoC.
 
-Patch 1 documents the RZ/T2N compatible and shares the RZ/T2H
-clocks/interrupts constraints.
-Patch 2 adds the OF match entry and earlycon declaration to the driver,
-reusing the RZ/T2H RSCI data.
+The RSCI IP on RZ/T2N is similar to that on RZ/T2H (R9A09G077), but its
+serial clock (SCK) is not a fixed bus clock. It is fed by a CPG mux that
+selects between the PLL1/PLL4 dividers and an external clock input. Since
+the clock topology and the resulting clock handling differ from RZ/T2H,
+add a separate compatible instead of reusing the RZ/T2H one.
 
 Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 ---
-Biju Das (2):
-      dt-bindings: serial: renesas,rsci: Document RZ/T2N support
-      serial: sh-sci: Add support for RZ/T2N RSCI
-
  Documentation/devicetree/bindings/serial/renesas,rsci.yaml | 5 ++++-
- drivers/tty/serial/rsci.c                                  | 1 +
- drivers/tty/serial/sh-sci.c                                | 4 ++++
- 3 files changed, 9 insertions(+), 1 deletion(-)
----
-base-commit: aefb2932fc3869865e001ba6fe14e2781f5b23d6
-change-id: 20261205-t2n_serial_bindings-692b6f2a5480
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Best regards,
+diff --git a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+index 85ebb3056066..4fc9a7b0a9e8 100644
+--- a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
++++ b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+@@ -14,6 +14,7 @@ properties:
+   compatible:
+     oneOf:
+       - enum:
++          - renesas,r9a07g076-rsci # RZ/T2N
+           - renesas,r9a08g046-rsci # RZ/G3L
+           - renesas,r9a09g047-rsci # RZ/G3E
+           - renesas,r9a09g077-rsci # RZ/T2H
+@@ -102,7 +103,9 @@ allOf:
+       properties:
+         compatible:
+           contains:
+-            const: renesas,r9a09g077-rsci
++            enum:
++              - renesas,r9a07g076-rsci
++              - renesas,r9a09g077-rsci
+     then:
+       properties:
+         interrupts:
+
 -- 
-Biju Das <biju.das.jz@bp.renesas.com>
+2.43.0
 
