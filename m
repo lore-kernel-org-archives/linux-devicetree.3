@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796432774;
-	b=pnnbkWxw26wITdds1sIxb26Y+VImzjGsxxn8FCXbwTxzwVz8jRyHZ2MMz3bBGamWWgd7
-	 FtBlyR7U01XrOxnHQWDYwpT2G5bmzH5bW1Wp/KBq/zQO2IPW0N45v55+3I93UGmrLrarz
-	 sIJlWNxQnwgTsTkDlLVKwlQ4d84SkVzJgtmEZgT8F7ZfaNLqr94gnAkZ30MC1n5hOjyCR
-	 VLtWt2WMRGWg7Sk+QGe/YUiByv/X6OVQKulTVNih1lAdQ38uH6tvNF/mKR/RoL7FTCXGW
-	 OS31P21EpBAEiNC61P11+fxCQ4e8Qh4JZygGx1duYWwIJMRb44OtyWmNruCKiuHw97w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796432774;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Mal6H+s5kQzkiZjrzMWdbtxezc37L9cess2+xOcjZEs=;
-	b=Kh4Cy/ACtzcC1P/KiCVYTcLcKxQ3T59GPZhJHcpXMZLtpfzPUX4bZgmV9jg3eboQ/Tf+
-	 xkON21LiQ7ln5r8TgOhs5LoQ+imltHwzR7DJfZtwu+x5QnkD8mWLocrjSyWKRD1TDltlS
-	 /C1VVM5hRhXcE4maWQVOFhyjf5xUBS+DLuqWINNjf/0jK0L2DoFot/35mxGdaxB7rZYZl
-	 yWJo07wO8LENzZLNLeZIufFJWHZBeo4yMbXp7w7Uv86EIGYfC+nsNoSTlydECPlHWZfw6
-	 WW6iHMxkszQXNMnqxdZJ/DMnkRJ5+kMicqZ/urAhGhsZHHTbU/9zb/JVTm+Cj3YUjgg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PiroIYdV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796433057;
+	b=ief5iuPiKOXQkB8Zm+g2pZqZorYnmESYYqxMSHkx8BzD4ZYPJCYR1681e9zpxVWsjQSZ
+	 3+QUTGdCJk+RPYJ/OE6Y7nN1LBsZFuooJ34L0FlXHx2O16cBcbCvXcvpr3fSN6D0BSuMd
+	 Ry0HzLZid1dQk6tLHQkmkn6SykAaCSNZw8+6Pde+gYJfTVYfchtQhS5H6hKmJoA66qN1Y
+	 ZgarIh38nyNWeW9PJCjdIJKM591rmI/1JrjHhIKrc4o70M4zPNHfFgecKcWoIk92vIRJg
+	 VKapseWkVPbeJCHVK0apUut4wMNq8/Jqy94/6kpULcOWkRgND/1jLeXCZnRGutxSQ/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433057;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=393J5jYgzjfLd7bp8ZRo8hvho62cuuYLzOM+yY51q58=;
+	b=WqW2BHv0luQ8YhrDEmeVysRojQlhawCNZ7BmPOvyXb0YBB2fP61oD0lAAiZj+sfp/5nr
+	 uYgnDZ4MSLJVXr9YB5zANs/9CcYAjCwGXZKtZhnGYyxFkHZBrkcddd3uHy4RU2FO7hC+G
+	 7RpMWnd3HRozxWDXDU+jfBA933L5eFcqJIKvgV3YNtxVuusDjkK0A2/CZ+umGgZPOOZvo
+	 nJMzQv4L5qeYHEVSY0rrg+nONwSwsXZxL3Los/N6No/yTmNBgcsxr+oCYj6f2HlNt4QWH
+	 K7m5vPqYqbKUAr24+VZaRSJ2rRfWOI1CFZcORkwQN2qIvuhALpA9cYSRUOvyuKSWXKA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYxWNuCK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0241F606A32C
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 01:06:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0241F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66AD8606A322
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 01:10:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PiroIYdV
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b4d26094beso13224957b3.1
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 17:06:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796432773; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Sh8BgwbSHseM4aVOBT8fzojl5Uatp+GspxsM3pINqIoY8l6Kw1ZPxB4p/bV3zoxdG+
-         BYrrOQUHht3UnyznvfodxA1SssG27ftqqutZ8A6nnYAoZ2zkpdNAVY0StLIiXdt1QXhe
-         au7Zcn8DS4szMQzYmU2jywZboGXYP4xf+bb60q5FmkeCV8C2QdZT6uLAK2iGLqdtQwSO
-         Lbr/mJQNrOooCW2gF4tXV8zDkQaBlop9i8oJ6NDm/WsNkSeupC+sJsL5pUgwzFsa4QIo
-         GK1HISKKv618p39mGmUFgR7k2rB62ftOOSR8bzSFPcXK36mS50jshnEYRno4Cwo6NSKO
-         u3bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Mal6H+s5kQzkiZjrzMWdbtxezc37L9cess2+xOcjZEs=;
-        fh=710PaTI2lscr8l05TsYjkHzCkmE+st4NcQLyf45Ad20=;
-        b=hh/iPWfhoUoULh7MSvea4NMK5ThuzNpYy+GFCgtHUku/PYhkCdTdh5X88zAi1iZr3h
-         Wc7PUW2Xyh6XWKDTWhX5iFkvO+tY9fNpR4bJuMNDVKcVXfvQipnGKeG5ZnOI/tS86V9m
-         ZwgEb8zMLpr2PO3BAvx0Znn4TzsRRYcRTxfU+N/ILMbM1UPKblHoSES2gd1qiuHPEpDr
-         xZdKxjVz9006eTYgZ091wadlZpvfMgk5hPg4LKFkMLPCFOxKfFazcmEV8yv5HXK4Yl8y
-         6wUh0ovI5AO9ysk/p0gHgcxlT7SowMomTsHl0d+AlUYyW8LFyRugJEdZKzbTms/RLE1d
-         6rEA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796432773; x=1797037573; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Mal6H+s5kQzkiZjrzMWdbtxezc37L9cess2+xOcjZEs=;
-        b=PiroIYdV+HqFc2D50KBm/9VbsCo0ukHusvlDMRWZNAFcDITVARjnFYycaXct4ke4Lq
-         tQbLXs5a4OcbqHgVDHxNS6VfcX8G26DOUU6/6jMtl5COFVMw3cVzlk0SyKGDLx8/ES1p
-         NH7OecXyWrnC9XeSyymrFU0HpJy7FUzKFbl5rtuyBDtI/LRMnDfHNRdeUtTJkEJ2loJu
-         WzGTyw/qNoPP9v18hxVb5BY0dMk6CHIUTyneqIJcYZ7c0vun5Le1cO1ws27XFb/Upho7
-         4o1i2sf05ge6AX8uP2e9ByOjRYQ1fDXYYqcroIUFdTbyR8NRIuL4Ru76OEH1YDsCGQKC
-         +hVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796432773; x=1797037573;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Mal6H+s5kQzkiZjrzMWdbtxezc37L9cess2+xOcjZEs=;
-        b=g8zyZbr/v20JN8l7YHCnsn0UIxFRbsLy2yNUDcB7uXnzrfABVs/wig6g8cJ/V7E4UK
-         Y12lQokE8K/1bp+EfeVlfW2eEDQO+bgApnWTqCwL+wblL21j6ySqSJddUZDPOFORQEiw
-         dIPvLvtgh9FpTjnaIeEhtJJV8HubPtGYaWPA5HqFyDfVp/9cp9w2C9ks5nxJodX99JX6
-         m+r+K6qWlLvyhgS5Fl2dCN28p7lWkTRNEcb2F4mwlXb1CPkaito1gK8a8ZK+tmfTdjZM
-         itx+hr9g7l+PViKc8FzlIhWdXPbwtfnqkNdZeP3+G0C9tL68m8pvpV+0QtdtHHWnNCE/
-         fCCw==
-X-Forwarded-Encrypted: i=1; AL+hErEpebvA49rnmN75Yzf79/ASOU4Tes/yEoA04Kw/ksaxGvejegqrFSi+MkOioid1jpFVkOc06Jwab7jP@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/yHOOUEnMT5OvOWWOcPMkLY/BMnpovOxj2R2+7f34s1V+XeBS
-	gDf4d56hCiLOHRB1XEckDhm9jKYgeBvWbNVnTl54PqW/HJNzDC4RKQbQKucSWRrbRyh+9g2gHd1
-	FFlYSZB30mBQKWkX9iqhmJLJFDrSFdFk=
-X-Gm-Gg: AZFdTZeInhIg3I1F9yXL0LFSyNxurhI2FpLK2g0TcMLIljXcHS+Igcp9e6M5k14tpC8
-	ARGmA9RlCNpkEH8HeGRruOgCbcKijxk32sRv6zAo6BEmXrsmMxdOUkGmHEY7X+LuRrkR9JgZT9f
-	hSbAlMa+O6v4GLJdhlb/8LI7YDgbFSh+mFcWEYlC4Mz/sXED867mIvkujxKxLhQptBzyebvoaAp
-	6B37jrukwf24SgEd/q/PK3kEVKTDbbBL+IT47q0GMO5ls8vI2fmwa3Ynmje0Bj7Nfv+aVEIeVBX
-	DqcOf4MTkMSaHEfDVIKX3qXTEc+7/iygeeUSyfpW0b7GSMGwKhbSKeUu7xKRIqzW+S3G7xVONCy
-	0ScIKq9xCH7Zyy+LHzUhKXKgd8sRoZTsr6jPpbt8=
-X-Received: by 2002:a05:690c:f8b:b0:8b0:a352:f994 with SMTP id
- 00721157ae682-8b66065858dmr22444437b3.10.1796432772835; Fri, 04 Dec 2026
- 17:06:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYxWNuCK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C2E61F00936;
+	Sat,  5 Dec 2026 01:10:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796433057;
+	bh=393J5jYgzjfLd7bp8ZRo8hvho62cuuYLzOM+yY51q58=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XYxWNuCKEyzJZh4HovI8yhuc8LrUxF0dsIsICSzNGLKqw/U2VHEe3f8+yaTQAXCtU
+	 oNMzdRQjPTO+/i63GonMrVTUbbluv5Wh0TZNVUt5E8bUuObMTsNp0bNitjjYM6gxgX
+	 WXQvYzAHc57CCtMZktSswEoWvppLdUte0r9GQEYMLtgraE8etJeKJmCAC+Wd6TMSoN
+	 OMvrLQZmPZZcecwPonna6Wfp/7iuCH5WvygWZj19vAXlLc4KGaYA+GsSxSpDBVHQAF
+	 VhmXWzuSUbWjJVEKEwh/yvMNyTCcUzngBChxlyxCgNeDL+/uvyz4ebOQIfToKpzkag
+	 rAB8bkYiOcBHA==
+Message-ID: <sashiko-outbox-250884@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 09/10] EDAC/aspeed: Add AST2700 support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ryan Chen" <ryan_chen@aspeedtech.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261205-edac-v8-9-8a27981a6053@aspeedtech.com>
+References: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
+ <20261205-edac-v8-9-8a27981a6053@aspeedtech.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 01:10:56 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,99 +59,102 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261127025817.20090-1-prasanth.padarthi10@gmail.com>
- <20261127025817.20090-3-prasanth.padarthi10@gmail.com> <9c7e2c877422850b71221efc3c1316157e563a90.camel@codeconstruct.com.au>
- <CAMFFDGgU2rVreDZp53e8Kviy247omqNJCLTRZrVv03nfCm7-SA@mail.gmail.com> <e92989540519f4c136dae00d8d1d7cdaf1530b5d.camel@codeconstruct.com.au>
-In-Reply-To: <e92989540519f4c136dae00d8d1d7cdaf1530b5d.camel@codeconstruct.com.au>
-From: Prasanth <prasanth.padarthi10@gmail.com>
-Date: Sat, 5 Dec 2026 06:36:01 +0530
-X-Gm-Features: Aa3M54oollGDLR520BAnxs8nzSejBUTNftm3ymYh2jqscmuCdm92VikIFngqMWM
-Message-ID: <CAMFFDGjAazObZQp2G1N+RZNNbnRwm3PMxW6_txhh_Mc=8UwMDA@mail.gmail.com>
-Subject: Re: [PATCH v4 2/2] nvmem: aspeed: Add read-only AST2600 OTP support
-To: Andrew Jeffery <andrew@codeconstruct.com.au>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
-	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Neal Liu <neal_liu@aspeedtech.com>, Tan Siewert <tan.siewert@9elements.com>, 
-	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Andrew,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] edac: aspeed: AST2700 IRQ clear/counter mismatch in
+  ast2700_irq_handler()
+--
 
-You=E2=80=99re right that this driver never writes SEC54. I retained the
-per-read check because Neal clarified that the register is monotonic
-and may be increased by firmware or another privileged agent until ARM
-reset.
+commit 1990ff4c873d797149e12eca773229e520b466dc
+Author: Ryan Chen <ryan_chen@aspeedtech.com>
 
-Our board had SEC54 =3D 0, and we did not induce a protected-read case,
-so we do not currently have hardware evidence describing the
-controller=E2=80=99s response to such a read.
+EDAC/aspeed: Add AST2700 support
 
-Neal, can you confirm whether Linux is expected to coexist with
-another agent that may increase SEC54 after probe? If not, I can
-simplify the driver to rely on the fixed NVMEM keepout and remove the
-live check. If such changes are supported, I propose retaining the
-conservative per-read check and returning -EACCES before issuing a
-command for a sampled protected range.
+This commit adds EDAC support for the Aspeed AST2700 memory controller,
+including its interrupt handler, IRQ mask configuration, and device tree
+match entry.
 
-Regards,
-Prasanth
+> diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
+> index 4435820b20917..12c7d770afa6c 100644
+> --- a/drivers/edac/aspeed_edac.c
+> +++ b/drivers/edac/aspeed_edac.c
 
-On Fri, Dec 4, 2026 at 11:14=E2=80=AFAM Andrew Jeffery
-<andrew@codeconstruct.com.au> wrote:
->
-> Hi Prasanth,
->
-> On Fri, 2026-12-04 at 07:21 +0530, Prasanth wrote:
-> > Hi Andrew,
-> >
-> > Thanks for the detailed review. I=E2=80=99ll address these points in th=
-e next revision.
-> > - fix the continuation indentation and unwrap the short bounds check.
-> > - use readl_poll_timeout() for idle polling. The 1 =C2=B5s delay will
-> > remain only after issuing an OTP command, as required by ASPEED=E2=80=
-=99s
-> > clarification.
-> > - reject odd addresses in the internal pair-read helper. Public reads
-> > may still begin at an odd word by selecting the containing even pair.
-> > - move offset and length validation into the helper that performs the
-> > arithmetic and copying, while preserving zero-length success and
-> > overflow-safe bounds checks.
-> > - ensure the failure latch is checked before any further controller
-> > operation. Probe already stops after the first initialization failure
-> > and only performs relock cleanup.
-> > - consider the mutex annotations and context-analysis support for
-> > state protected by the mutex.
-> > - inline the single-use initialization helper if that makes the flow cl=
-earer.
-> > - use devm_kzalloc_obj() if there is no compatibility concern with the
-> > supported kernel baseline.
-> >
-> > The probe-time NVMEM keepout covers the fixed CONF0 range. Neal
-> > confirmed that SEC54 can increase until an ARM reset, including while
-> > Linux is running,
-> >
->
-> Sure, but what actually increases it? Nothing I saw in the driver does
-> so.
->
-> >  and recommended checking it on each read.
-> > https://lore.kernel.org/linux-aspeed/KL1PR0601MB3986A356BD06F98D0FF9AD5=
-E80792@KL1PR0601MB3986.apcprd06.prod.outlook.com/
->
-> I don't think we should be accounting for it changing outside of the
-> driver's control.
->
-> > If SEC54 grows after probe and a request falls within the newly
-> > protected range, would you prefer the driver to return -EACCES before
-> > issuing the read, or rely on the controller=E2=80=99s response?
->
-> If we can't rely on the controller's response here I wonder how we rely
-> on the controller at all? Can you describe its behaviour when you try
-> accessing the secure region?
->
-> Andrew
+[ ... ]
+
+> @@ -198,6 +215,58 @@ static void ast2400_set_irq(struct driver_priv *priv=
+, bool enable)
+>  			enable ? ASPEED_MCR_INTR_CTRL_ENABLE : 0);
+>  }
+> =20
+> +static irqreturn_t ast2700_irq_handler(int irq, void *arg)
+> +{
+> +	struct mem_ctl_info *mci =3D arg;
+> +	struct driver_priv *priv =3D mci->pvt_info;
+> +	u32 int_sts, ecc_sts, fail_addr;
+> +	u8 rec_cnt, un_rec_cnt;
+> +	phys_addr_t addr;
+> +
+> +	int_sts =3D readl(priv->regs + AST2700_INT_STS);
+> +	if (!(int_sts & AST2700_INT_ECC))
+> +		return IRQ_NONE;
+> +
+> +	ecc_sts =3D readl(priv->regs + AST2700_ECC_STS);
+> +	fail_addr =3D readl(priv->regs + AST2700_ECC_FAIL_ADDR);
+> +
+> +	/* clear only the ECC interrupts */
+> +	writel(int_sts & AST2700_INT_ECC, priv->regs + AST2700_INT_CLR);
+> +
+> +	rec_cnt =3D FIELD_GET(AST2700_ECC_REC_CNT, ecc_sts);
+> +	un_rec_cnt =3D FIELD_GET(AST2700_ECC_UNREC_CNT, ecc_sts);
+> +
+> +	/* the register holds address bits [35:4], in units of 16 bytes */
+> +	addr =3D (phys_addr_t)fail_addr << 4;
+> +
+> +	/*
+> +	 * Only the address of the latest failure is recorded, shared by both
+> +	 * error types. When both occurred, attribute it to the uncorrectable
+> +	 * errors and report the corrected ones without an address.
+> +	 */
+> +	if (un_rec_cnt) {
+> +		count_un_rec(mci, un_rec_cnt, addr, true);
+> +		count_rec(mci, rec_cnt, 0, false);
+> +	} else if (rec_cnt) {
+> +		count_rec(mci, rec_cnt, addr, true);
+
+[Severity: Medium]
+Can ast2700_irq_handler() double-count ECC errors or take a spurious
+re-entry when the other error type arrives between reading AST2700_INT_STS
+and AST2700_ECC_STS?
+
+AST2700_INT_CLR only clears the bits sampled earlier in int_sts, while
+both rec_cnt and un_rec_cnt from ecc_sts are reported unconditionally.
+Because config_irq() requests the IRQ with IRQF_TRIGGER_HIGH, an
+unacknowledged bit immediately re-triggers the handler:
+
+CPU0 (<hardirq>)                   Memory controller
+ast2700_irq_handler()
+  readl(AST2700_INT_STS)
+  /* only recoverable bit set */
+                                   unrecoverable ECC error arrives
+                                     sets unrecoverable bit & un_rec_cnt
+  readl(AST2700_ECC_STS)
+  /* sees rec_cnt & un_rec_cnt */
+  writel(int_sts & ..., INT_CLR)
+  /* clears only recoverable */
+  count_un_rec() & count_rec()
+  return IRQ_HANDLED
+ast2700_irq_handler()              <-- re-enters, unrecoverable still set
+
+If AST2700_INT_CLR resets the recoverable and unrecoverable counters
+independently per bit, un_rec_cnt remains non-zero and is reported a
+second time; if the counters clear jointly or on read, the second entry
+is a spurious interrupt with zero counters.
+
+Either gate reporting of rec_cnt and un_rec_cnt on their respective
+int_sts bits, or include the corresponding clear bit in the
+AST2700_INT_CLR write whenever a counter read from ecc_sts is non-zero.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-edac-v8-0-=
+8a27981a6053@aspeedtech.com?part=3D9
