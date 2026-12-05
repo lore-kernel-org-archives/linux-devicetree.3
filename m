@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796468386;
-	b=g0X2DReuXhCbXzJDFBcRoSqq+5tWXOldU0fxTvtFYwuZeKw/NskAXFNudKxgywTseIdL
-	 7Ub+Eb1OSBqDa1/y/2MU/xwOCxC12OZEXW0RHqAQ/o7ZwvfgTNiPSgDU2+JntB7U9OA46
-	 kX1OEe9p6Knr7jehH0WPPj+mZ/5gjuE9nPiDesNGsGOKdd3czFwpI3fBT0HpA4Cc7Nja+
-	 TYU1hahLRXFEuOgKYfUgWEQIKA+yD3fC+Te+nvk3mZ6EPdH4VaQf3DGBcHfiNjIQTaHjr
-	 3lpcw7wPNIzPJoP5u38cA2/ApKKmA6bis75dYnrKkp6LtNlRknLaDGbte46TJxgEaxA==
+	t=1796468391;
+	b=Xw5Gar5i1ARqyjil+m323ldclRP+PRODm2FwvcljNodPrdXOQb7caJgfvhTEcNA2fdUh
+	 2IvOoaweDfP1f5SETlu9CkpoO6tvFeJkVYLeQMIMaQtnZu9q7qo2G1NDsh3ObVGMewVY+
+	 xEA3img0QvEcgOaOQMRAuLus40P19ECcwx/ilN2yeAnoEfXhIJ3h0Qqj8Emjcmonx+jg2
+	 soktcP3gyv25cjENODqo+fehtpM8vzN1WbosQthHF5/T7VKS1F1Fzg6IVC69ugpACTHRp
+	 nacVQlAh8Fi6+y9eDOqVo1/Nvz935Nuve4uVfPdr+MKFFaF5eL3uxIWOoc5P2R6xDBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796468386;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=olegy/fCLvSzrmguKF5YRgoxpbY/gbAocgqC1cxe6Ow=;
-	b=1x8LhvRe/GGzWYKLgBMAYV6reJj7MpgzlA4iyMGvGy+wJ9jKScju3lCC4ATOAJkU0Uck
-	 Sy4oSw4lwG0xxLgCoS0iGWKAro4joe4NXCYZwYLgw6Zt+chkYKcA3G5lFuQXFTBmSaUwT
-	 mP7L17Up38cLr+3QjziL6sZO4STatapMwYk/OPHO7qt5rZKRkSWCwI2d88GkiOsMpnmQA
-	 PIhJuM8KFgR5K483G9X+qHunNmm3nBnzx1ylpkYT8K7dQOBTFIod1/4qSImCRkQP3e412
-	 M5u8WdGfIcMIuYexRxhRPl0jV9ZfPj8DVeG7J71HGWHeGQXsqBeA0HtDMdSb+R0gRDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796468391;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=T+FmTJpu065OhnLLT09JQgO9VrZDe1M553HSRu6lWYU=;
+	b=h3YMCo+qTvB63K5qc83pH7wZyNOR/5NcEzK0CsibN166fmF77C9gzC/b2aupNshx4DaW
+	 RcqXx98XN5YAYlYcN0OjlhApwsUzLyMXIHSUC0mx90FG4MSNcZAdXC405kWA9kdJz7ogC
+	 BCCnjhvSKuKPcKYTeQGPkRpvPM/xPdhqeCL7GH6tfgJc6znBVZM7BEWo61Igq/Ni/Iulv
+	 93z2LDox08QvY9mqt6E1M/yzJ2UvmeluEeN3wiC1Lk9gRstVWD8Ttt61pcupoz5ajHhNS
+	 s0RZhO2dtcX8enI/DQ7LIdkQMlwJaPyPtgjmZ2qxa/x6M46Pd7zkOk9r2e8kkd6MsEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iy9kcJPP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxijuSTY;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 934BC606A32F
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 10:59:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE695606A330
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 10:59:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE695606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iy9kcJPP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 372621F00A12
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 10:59:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796468386;
-	bh=olegy/fCLvSzrmguKF5YRgoxpbY/gbAocgqC1cxe6Ow=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=Iy9kcJPPgMYZMzH4tq6V7IbwbBImifDUjzEavHzTbps5CQcw4+zqCiirXMYDNHFFT
-	 xdwJ6MxALeQjF3Ufdv+uI1z6o/+yjmzIdV1UKnUZZb6qre0v7bgsA3awcoealGLVW2
-	 luNXLTBZsjI+NJwi+EDuasXexwwo783BtZI0Yc+yELTaVY4tloC/qpvXW5OozprcIt
-	 pfmc7xuRmebFtIKYJ1WiOKIZYp3sljAt9eQaA/b+bypIg6dlHx+4/flGcjCETzsWQu
-	 h0K0iTWzwx8xiWPJjONPLUMf59oG6QB+AMtwf4fMLMSTDei0fK3099pJu1AqpMpSaT
-	 tTKZ2WhinFkGg==
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b00573377eso9639851fa.1
-        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 02:59:46 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGi1Ol6rjhGsIIE9UMg58cAKa6SnPWLPAHxX3w7I89qYgIzmZQtQWIBNCnL/b9uJry049XPGw3V/HJv@vger.kernel.org
-X-Gm-Message-State: AB4q+uHa5ZEXvUS6JygUexZpdXUyWO25Gr1xnqBamN2Dvuxos4xJ0+wd
-	kQ0I02zIUjLB/LZazWxe7Lrevd2Yre1Yi4k9n0pDzA0H3nyJELRseH/6Ak1lLR4tayBJrHplGUe
-	uETdOt43dwiKQsjHS+HZmFxtzzPGxCCs=
-X-Received: by 2002:a2e:beab:0:b0:3ad:f2f4:3fb8 with SMTP id
- 38308e7fff4ca-3b004481afbmr13638111fa.21.1796468384587; Sat, 05 Dec 2026
- 02:59:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxijuSTY
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c52760864dbso152864066b.3
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 02:59:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796468389; x=1797073189; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:sender:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T+FmTJpu065OhnLLT09JQgO9VrZDe1M553HSRu6lWYU=;
+        b=TxijuSTYP7vxNm+bKUKtRHxvskuJOsJaaKsYRuh59XcJaw/AMF1Vrg0gYkST6RQ8gC
+         S3gSAUtGKpuNVSKvboAzzAoPfIGsxeRfh20bp/Vjbdz1WBcS600IdKWgizYzmD5uJSqg
+         nV6abt2MLdr0zpCa4RTQoOkzeL0YwmV7/W0KUOMWI91+ZZdAiE7z0ypEWqgnp49WaPst
+         sEYd827Q2GIXIifKd03/dEdqxgACHysioQ/pVaqjWM4r6YW2TveGrms1FVCEB9k2iRNo
+         jdrUXz6YKwjaOiHfYR7fXuM/yr1nQ0qknqzy7sJH0Z66aWr5YS7BMiA79SBJ9ghqnCim
+         Q93w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796468389; x=1797073189;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:sender:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=T+FmTJpu065OhnLLT09JQgO9VrZDe1M553HSRu6lWYU=;
+        b=qPMJSwp+yIih0b8YOYoFC76X3VUYRZ5AAvwaJ4vZZXj3R2qOH8M9SFDpzluYGqZTR6
+         yPYEjPDK/NkIqhJU+YN6zAQcwNyycRGC7uVbxlB23zkZlksp629wlH7Lr4JN+yldSLIw
+         KwF9+VrcEibos1avAlt6afE7MAm9vi+h8rNrASh5r6VRhmLiiyDRpaFIPvIh2HAam5Oq
+         5tRpA75gGzeO5MKvQJZWh+1O38KGlz3F5CV1jUqU65zce/S5fIpQEcZ1Yk1/jW+FD9z7
+         39ZRB+EASzSPneXrQe1EKrIf5IYCFTPDCsbDZFLnsnaaOZw+RPgdhqsXWK3PLHBXTYaq
+         BYeg==
+X-Gm-Message-State: APuU4Z/OpV4W4GWRKMRpPnj4WIlPfk6GZDrA3m71DhyUL7P5vHg69kVP
+	PPpgtk3kH6pEEvXVMlpx0GDYGokk5o1SgixTmgY2bGQw+2iJqbp3AWxT
+X-Gm-Gg: AZFdTZeNhPE5GWem4GNWMLSyhd0/XV4Rhy+P1Qt5H+kMnsvn+hWQoV03pAZct6VHvLf
+	J/lxW4bv4jPrMYhRzOdgqX1QZWdPtoycX4hgadtF79qioPZuTdraZ+1aZ9i+uiymbn5gfPJSDHC
+	MXfph0SfMJEB1D8Kjxtboh2ZJauQU0mYrLO/Z6GyEldC+eM1KiY89CKPPY9BVbfXBvbJjm2obJ3
+	FiumSXB0NFbib9P3jysJE7AwpU6oWToeuQPxS8eXfuTlFk+d4+bX73YH58rNYAoEPGaW81JuiXI
+	nFrwq7RspWCaGxmCo1Qy2vz3ECzyJcBtgPrhNXhzlxvNEarw3/EC/hvJN0a7PIdd8PRCGNQvR6y
+	frXRuwzwDU4LmsfmqYhptm5rlNg0TDzjgvKcOYZSYbMenygLULrsgDTKanb6xMtvMqjPU7jzTuF
+	YoUnz/xfjNkJBih+JKA9VpZMbaR/VyllTJ13fGmHjJuPN6hJtzd3TvSP4QYR4xN11quXafLK1Ix
+	r+3H1GXeTLaUYYwuPhGDqZJF6wWXGekpegczu98rXaEvgw7EPeaZ4oa1zIR9hv6OsdbV7AaEwnJ
+	uH6AsN60mSwnCqs9EtwcdqRcRPa7TUUcwQj/o48A7ZNUCOR5kb0=
+X-Received: by 2002:a17:907:7294:b0:c50:750a:6a1b with SMTP id a640c23a62f3a-c526223e76fmr347674166b.29.1796468389166;
+        Sat, 05 Dec 2026 02:59:49 -0800 (PST)
+Received: from [192.168.0.68] ([79.133.247.80])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b37fcf5sm233987766b.29.2026.12.05.02.59.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 05 Dec 2026 02:59:48 -0800 (PST)
+Sender: Erikas Bitovtas <erikas99876@gmail.com>
+Message-ID: <4a394f1c-8b74-4672-8e0a-cf366e6640a2@gmail.com>
+Date: Sat, 5 Dec 2026 12:59:48 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,93 +91,37 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204171319.745792-1-wens@kernel.org> <20261204171319.745792-7-wens@kernel.org>
- <20261205115406.57dfeddd@ryzen.lan>
-In-Reply-To: <20261205115406.57dfeddd@ryzen.lan>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Sat, 5 Dec 2026 19:59:30 +0900
-X-Gmail-Original-Message-ID: <CAGb2v673eqSqMVxTCnvXZJZCQMab6bMU4ZcvvZcXJqAc+MHrJw@mail.gmail.com>
-X-Gm-Features: Aa3M54qrnmoBmkTnjkmduHUBreSm1muiq0BpKE-mMXxgk-TZI6uPkydL4xFqgws
-Message-ID: <CAGb2v673eqSqMVxTCnvXZJZCQMab6bMU4ZcvvZcXJqAc+MHrJw@mail.gmail.com>
-Subject: Re: [PATCH 6/9] arm64: dts: allwinner: h6: orangepi: Add cpu-supply
- to all CPU cores
-To: Andre Przywara <andre.przywara@arm.com>
-Cc: Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Cristian Filipescu <filipescu.cristian@gmail.com>, =?UTF-8?Q?Ond=C5=99ej_Jirman?= <megi@xff.cz>, 
-	=?UTF-8?B?Q2zDqW1lbnQgUMOpcm9u?= <peron.clem@gmail.com>, 
-	Jagan Teki <jagan@edgeble.ai>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] arm64: dts: qcom: sm7125-samsung: add fuel gauge
+To: sashiko-reviews@lists.linux.dev, Erikas Bitovtas <erikas99876@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261204-sm7125-samsung-fuelgauge-v3-1-af0083219ffd@gmail.com>
+ <sashiko-outbox-249399@kernel.org>
+Content-Language: en-US
+From: Erikas Bitovtas <xerikasxx@gmail.com>
+In-Reply-To: <sashiko-outbox-249399@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 5, 2026 at 7:54=E2=80=AFPM Andre Przywara <andre.przywara@arm.c=
-om> wrote:
->
-> On Sat,  5 Dec 2026 01:12:56 +0800
-> Chen-Yu Tsai <wens@kernel.org> wrote:
->
-> Hi,
->
-> > All four Cortex-A53 cores on the Allwinner H6 share the same VDD-CPU
-> > supply (AXP805 DCDCA+DCDCB). Add cpu-supply to cpu1 through cpu3 in
-> > sun50i-h6-orangepi.dtsi so every core describes its power supply.
-> >
-> > Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
-> > all four DTBs only add cpu-supply referencing dcdca on cpu1-cpu3.
-> >
-> > This patch and commit message were drafted by Antigravity (AI coding
-> > assistant) based on the board schematics and user direction.
-> >
-> > Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
->
-> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
->
-> Btw: what was the story with just describing CPU0? I guess the kernel
-> figured that there is only one voltage and power domain for all cores,
-> but were we just lazy when just specifying the regulator for core0? Or
-> was there more to it?
+> [Severity: Low]
+> Should gpi_dma1 and qupv3_id_1 stay disabled until a peripheral under them
+> is enabled?
+> 
+> In sc7180.dtsi, i2c4 is a child of qupv3_id_0 and references only gpi_dma0,
+> while every child serial engine under qupv3_id_1 remains disabled.  Enabling
+> both unused controllers probes them and registers unused DMA channels with
+> the default dma-channel-mask.
+> 
+I've seen some device trees where I2C controllers are enabled but no
+devices are enabled due to missing drivers, like so:
 
-I think we were just being lazy, since all cores are tied together,
-and the cpufreq driver knows about it.
+&i2c0 {
+	status = "okay";
 
-But someone (I don't remember who or on which platform) mentioned that
-if one boots with core0 disabled (masking it out using the cmdline option)
-or disables core0 (can't remember which), then cpufreq gets confused.
+	/* Samsung S3NRN4V NFC@0x27 */
+};
 
+Should I do the same?
 
-ChenYu
-
-> Cheers,
-> Andre
->
->
-> > ---
-> >  .../arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi | 12 ++++++++++++
-> >  1 file changed, 12 insertions(+)
-> >
-> > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/ar=
-ch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> > index fbf881ccaadc..f77a6c496a75 100644
-> > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> > @@ -74,6 +74,18 @@ &cpu0 {
-> >       cpu-supply =3D <&reg_dcdca>;
-> >  };
-> >
-> > +&cpu1 {
-> > +     cpu-supply =3D <&reg_dcdca>;
-> > +};
-> > +
-> > +&cpu2 {
-> > +     cpu-supply =3D <&reg_dcdca>;
-> > +};
-> > +
-> > +&cpu3 {
-> > +     cpu-supply =3D <&reg_dcdca>;
-> > +};
-> > +
-> >  &de {
-> >       status =3D "okay";
-> >  };
->
+Respectfully,
+Erikas Bitovtas
