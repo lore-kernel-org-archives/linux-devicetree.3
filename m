@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796473663;
-	b=TTluwqF8MCUVH67bF1+qIZ0urRRrWh1s/nvTr3JUpdYgjOVYOxkCHNUV7kUGe6Z7ZpEl
-	 vif125VN6uAub+1R4pA5oW9pG39oBUIhl/UoqxS5yy4FdmTW31J2pkGr2vMiLju2voha2
-	 ZOCexKW15w4wocPAT8ZPj0lKPDuwNzEFqFf1iSrrR6H6+FSC9nDI9MIHO/nw/J4jjuzkC
-	 VbidNGbpQr7y2yEI3ephLZXgqPIMheuK0pt539Uzzpq6YGA53hpMqfIdTkUz7ADftFZO5
-	 ScuZLMezjdpkJ48YMv6U5GX+6h6/fDEnUF9IApscY97uNdOBko5iLlPpbY73pgjnPSg==
+	t=1796474395;
+	b=EIckvQx+rYKD+ysTzrbSpscUKmEHbCpRD83aRpTDu9oLtqPaMgLv8jDhIGnUeHexIQXF
+	 akfCgXPm3UT9KqUxgWmQ9tR/U6y77sSoT1ZCX5NNuVPkxKISusG5vmSzx550yEgMdKALl
+	 D1Gh/A+e2C2OQ+TIb8iOAu2b1dMv998SCpSrKtKQX1AdTRzn3+yyfejCmNEs2JnfxlrkM
+	 FRfMGLtsRLMjS3zCgAEfairf2eNtUiRT0+cbW8cfMJjmKrWYpwI59gVDORRAkmt5BAdoQ
+	 IpGptPaVPORY1lQn9T67A++jJb32zdjmw7j4ltY8kwm+D+CqiGG+ewHnN/yarBKTryg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473663;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=c656YX567zw4obXkp2lM9VLKzYwVe3G15nqW/vOy1PM=;
-	b=dfnzFQGgIlDB9OtqaYLBuX0E1TBC7tqAChbmpVcs6pwC8b1vIRz7UfDF64srHbUlk0UV
-	 3Kzr9YclO3uJhrTuP6sQ15QgOWlSW7PmVKVhWFhVPaZ4ekz2IGbBGjPdVTVWyXadpUcG7
-	 YW7DT+bpnYDejMJocpLf6inFL1+JVQi4IgYLIQtln9XDSRruXOFwMl5ZS+doo2DzvLA9z
-	 wwDZnLlGkcbV8Fb/Cx4uhU2b87I6WrNtwuqUcPaxBF9ceqqUg9cIhrg0mlY1/rEbD8dSK
-	 lN/sRWF20fDQL7reKcg69gzOy+MnGLm/VdiTFP/w0njzFwevec/oTjrj+x987aCCBrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796474395;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JPUs2L2zf4egwLQ/XMQx7X2wVl/+/xAh6ttMjwEgoX8=;
+	b=27FSrVOaUn8+yWldhWnTm67ks9yTBs88TNpN+j266cZmtQ+vgWICa9KWudPaTazZDG/Y
+	 HpRwBF48jdu2u995Pv1X6xjH8l2QsY9AdVvhhZk4I92yV1ElGQM/tJCSprxY/5v+k+G8g
+	 mr+Hxrv+kME5hMjofqxGBtcPCwgXN2kKhMWiAhMTB3Rs7QB04N2qEIqA464avy7ezvr82
+	 LT3d+Lh8L4/XlgsABmJ8NKr5e9igiDNmFaTBThjr7jOrCskBPLKV+sQd1LI4vUGqPHs8W
+	 pjTRPbCzAB/Igyh6rVzpXT326VRZ1fHUBJaYFD/qoyvGgFgC/8zxP5BtY15126czf7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DlIQi1vM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FrUk8ozk;
+	arc=none smtp.remote-ip=209.85.208.171
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55031606A322
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 12:27:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E875606A322
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 12:39:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E875606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DlIQi1vM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC1031F0092B;
-	Sat,  5 Dec 2026 12:27:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796473663;
-	bh=c656YX567zw4obXkp2lM9VLKzYwVe3G15nqW/vOy1PM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DlIQi1vMIaOmEdjWLnrmV8hmY7skELusnEcm1He3YzaoHoqv0vP/z5o36fNdNlTJ4
-	 9fEsQVivV+ymThxMoNsEVNYnltSrwA9u/1dG7ajJQOWSMfjmqzfSnyLA0lH22xzGDq
-	 4zTV2nfxcNm+14Y6RIeTnw997Z/QxLO+GO+Bvi5hGoI+UQ+t0xPXgXuM3OKi+FEriR
-	 2AzJ/ttJyvEKcT4sL6HiaaOWfLgy86O4xYW2xrIBrgYyUW2JeTfKq3f5oQVr0Gezpk
-	 7iIvBpb9zjgbwJwmglaG/oK0mxA2c0wQzrOD7ffHt8CvJS9AU7Ke8vB63PPECE+si5
-	 AXjP9piGuC2ZA==
-Message-ID: <sashiko-outbox-251492@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] arm64: dts: rockchip: rk3328: Add Meibeike BeikeYun
- P1
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jun Yan" <jerrysteve1101@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261205121507.52434-4-jerrysteve1101@gmail.com>
-References: <20261205121507.52434-1-jerrysteve1101@gmail.com>
- <20261205121507.52434-4-jerrysteve1101@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 12:27:42 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FrUk8ozk
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3ae5ab4fcdcso16588031fa.3
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 04:39:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796474393; x=1797079193; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JPUs2L2zf4egwLQ/XMQx7X2wVl/+/xAh6ttMjwEgoX8=;
+        b=FrUk8ozkyZHo+tjysbBHvDq0maB6ZyiT4FEy3p2+Rz+gOtucC5QQiusCK7kGIwam/g
+         hHfxx7DIdOZJ7TFKwMohQyYhA4GmppZ4gExi/EebVNgU3RpPV9F7epr8jUBgXTj5C2Jb
+         o5cvGtGM7z1TwEhMdASmfnYtAbsMTWyyE9jiuAmQUaqzsdIlC1O9cbTLv9d0QRMpwPeG
+         GrJUauuwqgDn8kXq6ZFs/J6t9nBGhAXeChX5Rr8tSVa7W/Pc+ciuhfL+9yps/EDXX6iq
+         YBvs0DicmDpsNd7s9232bXTAONX+LzmB61ZtnNfR+ZD9uybYIxTzd/2wj9wviX684P9m
+         eSyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796474393; x=1797079193;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JPUs2L2zf4egwLQ/XMQx7X2wVl/+/xAh6ttMjwEgoX8=;
+        b=AZzPCtmG7qJcWiMQyHRqufOFEu7/Pwog+K2SYBSB+Hn+cAGsUukekwZ3jwaZ2Skvtm
+         yT4+vHGAyh6buW/CBEs+k6p4Q+n3lq/BS/z0wbsPZx7/b6r4R7G3u2AYE/iKKVWcLImq
+         r4og1PrP9NJ3d1NGPRKHMy0i9HMhYHqqEYPWe7g3G2SkL39ImH7vo5m9BW6qjEmbVWU2
+         eVzt7H+xteG9fG4w616qWPzG/AJVqVgv9Dj+9xx5C9J2OtmDoQHZdM+nHU8272MicRbl
+         N0dTJ5fQhtNLbvYdMtMGb0GdrHHHPlFpDsumJtgDKTi9Jk4Ei1ObWVeZ5A/RyJb8Olp6
+         M+aQ==
+X-Forwarded-Encrypted: i=1; AL+hErGhjltvIH13rBHP+hhELODPYXQA0V5gernd9eRFI2Bzlpo0oMDIs7PSCPDnddzr2uQc+e9o0hDyMtdq@vger.kernel.org
+X-Gm-Message-State: AB4q+uFnoIGMX/T38YMHQjldseoJsKzWZcFWEqrhEHgQrcCDKB8T9nwp
+	oaNfh5znyieMLCCeqHB/R6l5jUu2pxUz+9t6Yzlvr1c9kymWELcEskav
+X-Gm-Gg: AZFdTZchY5yrAj0LEgXoUg8ubZXnIQgHBKnjweK7Wd71rbzTVNlw0IS9FtzwImXzOyx
+	y2GDDJSt57YySypEIbuhd9Jxwdeh8mNG2kP5REi37dJiuiUgjuzFISeHRgTHnXTKZem0vdx1ff3
+	HjIyTWD0tZ9RSxesZDXkMf9aUg/1FTngwA1yfoeqeHDaHavW2ddKJXTuV0UK8/vx4w9gjM5uvrs
+	fY9xmC3c2RbGmDLefyak1y/90OKwprRmGhb0Tq4FuiS49/pzVVTde2JsoHeiavD5a78SPhdssOl
+	TsHvPx1w4gwsMg3Z4CyHX5SWLvBlsKx9HIMfylmb6E95tlAIYvPI4Bvt1+7AQZ0LoFsja5SYkBF
+	XnaVVjkJzLwm38TBxIUAtDq8/Nq+FcLU3VUfeePFhJJ12d2JpiaEFYcCOwbmk0b8slfAirfp/SJ
+	jd6Y4dymEfxiPj6+fqZADyMveUlS6BZt4mFCLiXNBlpIQsDYT3m0Pa6DZrFIheX8A0pOk1jftcF
+	ZyB2yGagqACvxA3Nhr0eOY2lHR+wL+mJT1cakKVCPTrFf9rko5BD+DJDGREWSQNUTKjo3JtTiKu
+	rD53hKQlcyWncGF/0U82wugRl7PtGAHq+g3gnHZHQo83Ikn+/wJtQ+vVgdfM1owZ7W8CeeO+fW8
+	l+CPHcjI5U4PbkS6NPl+HJ9GKPHYKn7uL/3thQAT7xxi56qLW5qcXAG55SwEM02y7a8wkpmqQm7
+	/4hOVkUK03E3C3rm34xg9deD8iJFZPGGU=
+X-Received: by 2002:a05:6512:a86:b0:5c3:8280:3da7 with SMTP id 2adb3069b0e04-5c3861aa356mr1184544e87.63.1796474393170;
+        Sat, 05 Dec 2026 04:39:53 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa5564sm1441973e87.74.2026.12.05.04.39.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 04:39:52 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Richard Acayan <mailingradian@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH] arm64: dts: qcom: sdm670: Mark the ADSP FastRPC node as non-secure
+Date: Sat,  5 Dec 2026 14:39:47 +0200
+Message-ID: <20261205123947.1063981-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,170 +101,47 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] arm64: dts: rockchip: missing rk3328-beikeyun-p1.dtb in
-  Makefile
-- [High] arm64: dts: rockchip: regulator-ramp-delay shadows settling
-  time
-- [Medium] arm64: dts: rockchip: missing ethernet-phy-id for rtl8211f
-  reset
-- [Low] arm64: dts: rockchip: non-generic regulator and fixed-clock node
-  names
-- [Low] arm64: dts: rockchip: missing ethernet0 alias and duplicate
-  serial2
-- [Low] arm64: dts: rockchip: vcc_sys_5v regulator has no consumers
---
+The ADSP FastRPC node lacks qcom,non-secure-domain, so the fastrpc
+driver treats the ADSP as a secure domain and creates only
+/dev/fastrpc-adsp-secure. Userspace expects /dev/fastrpc-adsp:
+hexagonrpcd, which serves files to the ADSP's root and sensors PDs,
+opens it, so on SDM670 it fails to start unless the device is linked by
+hand. Without hexagonrpcd the sensors PD stalls and the ADSP restarts
+about 40 seconds after every start.
 
-commit 5da83738a588b346d9b23770d35081f911bb026b
-Author: Jun Yan <jerrysteve1101@gmail.com>
+Mark the domain as non-secure, as SDM845 and most other Qualcomm SoCs do
+for the ADSP, so that /dev/fastrpc-adsp is created.
 
-arm64: dts: rockchip: rk3328: Add Meibeike BeikeYun P1
+Tested on the Xiaomi Mi 9 SE (SDM712, which uses sdm670.dtsi):
+/dev/fastrpc-adsp appears, hexagonrpcd attaches to the root and sensors
+PDs, and the ADSP keeps running.
 
-This commit adds a devicetree source file for the Meibeike BeikeYun P1, an
-RK3328-based set-top box.
+Fixes: 2334f8419168 ("arm64: dts: qcom: sdm670: add adsp")
+Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+---
+Commit 6b032524be16 ("arm64: dts: qcom: sm8750: mark the ADSP fastrpc
+node as non-secure") in the qcom tree makes the same change for SM8750.
 
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts b/arch/a=
-rm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
-> new file mode 100644
-> index 0000000000000..db4f51b5708f6
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
-> @@ -0,0 +1,257 @@
+ arch/arm64/boot/dts/qcom/sdm670.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
 
-[ ... ]
+diff --git a/arch/arm64/boot/dts/qcom/sdm670.dtsi b/arch/arm64/boot/dts/qcom/sdm670.dtsi
+index 1df63c38cf87..a03f44c53871 100644
+--- a/arch/arm64/boot/dts/qcom/sdm670.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm670.dtsi
+@@ -2735,6 +2735,7 @@ q6routing: routing {
+ 				fastrpc {
+ 					compatible = "qcom,fastrpc";
+ 					qcom,glink-channels = "fastrpcglink-apps-dsp";
++					qcom,non-secure-domain;
+ 					label = "adsp";
+ 					#address-cells = <1>;
+ 					#size-cells = <0>;
 
-> +/ {
-> +	model =3D "BeikeYun P1";
-> +	compatible =3D "meibeike,beikeyun-p1", "rockchip,rk3328";
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+-- 
+2.53.0
 
-[Severity: High]
-Should rk3328-beikeyun-p1.dtb also be added to
-arch/arm64/boot/dts/rockchip/Makefile?  Without an entry in
-dtb-$(CONFIG_ARCH_ROCKCHIP), Kbuild will not compile, install, or run
-dtbs_check on this new board devicetree.
-
-> +
-> +	aliases {
-> +		mmc0 =3D &emmc;
-> +		serial2 =3D &uart2;
-> +	};
-
-[Severity: Low]
-Should aliases include ethernet0 =3D &gmac2io so bootloaders can apply
-local-mac-address fixups to the enabled Gigabit Ethernet interface?  Also,
-serial2 =3D &uart2 is already defined in rk3328.dtsi and can be dropped.
-
-[ ... ]
-
-> +	gmac_clkin: external-gmac-clock {
-> +		compatible =3D "fixed-clock";
-> +		clock-frequency =3D <125000000>;
-> +		clock-output-names =3D "gmac_clkin";
-> +		#clock-cells =3D <0>;
-> +	};
-
-[Severity: Low]
-Can external-gmac-clock and the six regulator nodes (vcc-sys-12v,
-vcc-sys-5v, vccio-1v8, vccio-3v3, vdd-arm, vdd-logic) use generic clock-*
-and regulator-* node names?  Non-generic names rely on deprecated $nodename
-fallbacks in fixed-clock.yaml and fixed-regulator.yaml.
-
-[ ... ]
-
-> +	vcc_sys_5v: vcc-sys-5v {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "vcc_sys_5v";
-> +		regulator-min-microvolt =3D <5000000>;
-> +		regulator-max-microvolt =3D <5000000>;
-> +		vin-supply =3D <&vcc_sys_12v>;
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +	};
-
-[Severity: Low]
-Is vcc_sys_5v missing its downstream consumers?  Nothing in this DTS
-references &vcc_sys_5v, leaving vcc_sys_12v and vcc_sys_5v disconnected
-from the rest of the power tree.  Consider wiring it to the downstream
-regulators (vin-supply or pwm-supply) or dropping the unused nodes.
-
-[ ... ]
-
-> +	vdd_arm: vdd-arm {
-> +		compatible =3D "pwm-regulator";
-> +		pwms =3D <&pwm0 0 5000 1>;
-> +		regulator-name =3D "vcc_arm";
-> +		regulator-min-microvolt =3D <950000>;
-> +		regulator-max-microvolt =3D <1400000>;
-> +		regulator-settling-time-up-us =3D <250>;
-> +		regulator-ramp-delay =3D <12500>;
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +	};
-> +
-> +	vdd_logic: vdd-logic {
-> +		compatible =3D "pwm-regulator";
-> +		pwms =3D <&pwm1 0 5000 1>;
-> +		regulator-name =3D "vcc_log";
-> +		regulator-min-microvolt =3D <900000>;
-> +		regulator-max-microvolt =3D <1300000>;
-> +		regulator-settling-time-up-us =3D <250>;
-> +		regulator-ramp-delay =3D <12500>;
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +	};
-
-[Severity: High]
-Does regulator-ramp-delay =3D <12500> prevent regulator-settling-time-up-us
-from taking effect on vdd_arm and vdd_logic?
-
-In continuous-voltage mode, pwm-regulator delegates settling delays to
-_regulator_set_voltage_time(), where a non-zero ramp_delay short-circuits
-settling_time_up:
-
-drivers/regulator/core.c:_regulator_set_voltage_time() {
-	...
-	if (rdev->constraints->ramp_delay)
-		ramp_delay =3D rdev->constraints->ramp_delay;
-	else if (rdev->desc->ramp_delay)
-		ramp_delay =3D rdev->desc->ramp_delay;
-	else if (rdev->constraints->settling_time)
-		return rdev->constraints->settling_time;
-	else if (rdev->constraints->settling_time_up &&
-		 (new_uV > old_uV))
-		return rdev->constraints->settling_time_up;
-	...
-}
-
-At 12500 uV/us, a 50 mV CPU OPP step waits only 4 us (less than one 5 us
-PWM period) instead of 250 us, which can raise CPU or GPU clocks before the
-rail settles and cause lockups.  Removing regulator-ramp-delay lets
-regulator-settling-time-up-us take effect.
-
-[ ... ]
-
-> +		rtl8211f: ethernet-phy@0 {
-> +			reg =3D <0>;
-> +			reset-assert-us =3D <30000>;
-> +			reset-deassert-us =3D <50000>;
-> +			reset-gpios =3D <&gpio2 RK_PC1 GPIO_ACTIVE_LOW>;
-> +		};
-
-[Severity: Medium]
-Can ethernet-phy@0 fail to probe with -ENODEV if the RTL8211F is held in
-reset?
-
-Without an ethernet-phy-id compatible string, fwnode_mdiobus_register_phy()
-calls get_phy_device() to read the PHY ID over MDIO before
-phy_device_register() parses and deasserts reset-gpios.
-
-This breaks Ethernet on cold boots where the bootloader does not bring up
-the PHY, as well as after driver unbind/rebind since phy_device_remove()
-asserts reset-gpios.  Adding compatible =3D "ethernet-phy-id001c.c916" avoi=
-ds
-probing MDIO before reset is released.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205121507.5243=
-4-1-jerrysteve1101@gmail.com?part=3D3
