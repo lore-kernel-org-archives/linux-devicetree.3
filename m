@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796447970;
-	b=SWU8+G5qWRsYkCKaDI3kLoyg3wHPq0aLv/eV827BOMAriJztg93ym0eEHp1HlgOVTD/J
-	 tZVH8/8mOIzpxGvCh1TaxgJntI+zjqUpfaK2MiPk294W7tDYi0cgf6ZnLusAydbP5qIR2
-	 JZ/3RDrlaO1+C1+cJ8a644HYwqh6eCOt9EvXSfZnbZl0fwkTB9GABCKTjgqitnuCCjbco
-	 GO/hA6zEZOOd/9cmAhkE/OyKCqDjkie2k4IE6aXzy0QDcu5SwkuiwoaDXbqRStscrqHis
-	 Gxt2JhcYJfRzBWRi0PRaWVe6xtO0vtsqEj/O+Yu1DqVbBuwHVGNrC7HL8i3xevwzfvw==
+	t=1796448150;
+	b=kyWVf952xQ03YlXGw9s21twrBpDJEvPJQldgZ95mwuivwfUPmZEpe/qCsgTk6StlnmXg
+	 g4Qxd9B11OSkeXUiW0+DuOvz9H84dexLGPy4hMY174eZsrv98HzsH7wJ2oyzrme0Bf38/
+	 Kv2mFzeRZdEYGf9QIRz/TXdY24/Fs6f1Isr+y5vJuES2Pb48+Kvi8U41bBsswICa80sU6
+	 5IOhUzJy3+UfB7u/yPe7KbT/QWvYGMbqO9MtQo1wtH5BnllilywW6KYEwEEQsU9ZYkeiX
+	 WzNsPDyW6NBDE+Aiv/VRILu7IzqIsBHaf+Z+x4TfD7yDSZ1pbR8W8WcMbOfxQAmcavA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796447970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796448150;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sys2RqmJ4dYy03Kk0MGgvIfxQvwWG23s0U3JsbOsBVM=;
-	b=kxKoAYkmz13WSLm3ZfB7+rZhV/RxVp4NQV3K9OXd6PesoZu2pe6+yi6khx/fF49UsMYW
-	 eyrQVY9tKJ5gObOYe6iyuyAClIGZ3nA4lgLFvy/zFOK/rMtmsuh9WCgESWvWcvaeWPxBF
-	 dpYtdv2/MTuYCtZcSmmTXzQbInm0Si9zhyd8KXPSJSpQ0Vtsey4Mb/eMgJA4cfRSzIFip
-	 Nv79ZXV6qpbs+e7aax29XuCHDy5SMJTsRc0m/yrgpfU01hfLrIfLItOoUkHdcWq+taxM6
-	 fpv81uOzNfmMIiZdxzS1uzrNXjtbD9tkH53s0iLcVfDk2745EAqwFeI2JJk/MQC9qcw==
+	bh=F/G8DaOZ4NKuJ/WHzhf9xKSKAZqu/tYA3MAenBMXMuU=;
+	b=HZdWatFf8RpG0f53Thq2OFZiSsRF+RaajpI9QeGzCzvKNAKlWyLeTUDrRpjb+N3dIhPf
+	 HW95tfMqsKmeXWM03RWIkKEBt/q5WwlyVqjxt6S1VJMptc5hKFBtAACfnLB7UNKDXvB9u
+	 Q/z/n66eoG3Y6JpkV/i4e7VZS1NjFQRRwodkBBzANGxTXVyCMHAFHx5oRmHc/BAXXitGv
+	 t3o5A3doKhvHsPUjvI18eD83e5SqvLtpGAkpoLipI7VAb0gprEOy2jE0a7Vnl0mvXdWRK
+	 D9TQhQnnKcJvGF7ckJx92Wj7F7h0r9cPr1EocQgmahIIMuMmp/mMsfRoalhqpBmovdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8FV4Y9D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ovlwq+6J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDD43606A322
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 05:19:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43960606A322
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 05:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8FV4Y9D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27EDC1F00936;
-	Sat,  5 Dec 2026 05:19:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ovlwq+6J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A153B1F00936;
+	Sat,  5 Dec 2026 05:22:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796447970;
-	bh=sys2RqmJ4dYy03Kk0MGgvIfxQvwWG23s0U3JsbOsBVM=;
+	s=k20260515; t=1796448149;
+	bh=F/G8DaOZ4NKuJ/WHzhf9xKSKAZqu/tYA3MAenBMXMuU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E8FV4Y9DLZWiQoqQzbJGwKyUAEtp0SNIpuClDCZP8Z7aMVucccyKpXJA+Fu/yM5ds
-	 cz5CUsS3LKzPX7zzt5ktvEEghQmgjJ9wUPCju0+ejR4pIntqwm6K3uokLQlQMpk+Mf
-	 IZUOs94GnCb/I5/Gi0WeGjDHTCc1Z8Cf9hQ6XKGdLh4QShGKCz1Z+vX2KwtXlKeo9U
-	 CQQNvuqaPx8v1Pzg4gdOvlSMyyslAvrKvc45hQcxW17gWzyngRD9rNWJtS3N3FKNe9
-	 AASY+jjCCzZZ+pKrW7Gce57ra9BwwCCD2NzmsN+Y2Iy9fHaBQ8g6+9OtU16T0pVS8w
-	 CxsY/1awUPK8Q==
-Message-ID: <sashiko-outbox-251113@kernel.org>
+	b=ovlwq+6JVzz/5U9+E7LUpGrtmPU/8iRVd84Z0n70ueugFBPi+LlkVBB3WkEmV5FTt
+	 zxNN66LoIaa6ybM9IZi49R5u4ZZG6hW+yQ4ZpwOnkta49JxyTSvmsm2FciGiLTMSNG
+	 mOM7rOVXd+Xwr/rDGG/1GjlEeWeue5Z8TPo8T7yWzwjWVSahzBNUSsS4HYWLlJuk+N
+	 KG919QOlUyqR+IGu9wYFmP+vnuDZLzUsjG7jDvLqf1k79bPfNKVbbXIrGiw/6jAz5E
+	 x3DbNHqMQGf7yrQf7Jjo43Sxr4+5X60+B6TM3qvQW7kofLrLJnQwqrM6qE9xTpP5XZ
+	 0peawlsjQj74Q==
+Message-ID: <sashiko-outbox-251114@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] Bluetooth: hci_qca: add WCN7861
+Subject: Re: [PATCH 1/2] ARM: dts: marvell: armada-385-linksys: add switch
+ port 6 node
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
+To: "Rosen Penev" <rosenp@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261205050048.2994538-3-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261205050048.2994538-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261205050048.2994538-3-xiaqinghuan@mail.ustc.edu.cn>
+In-Reply-To: <20261205050417.61345-2-rosenp@gmail.com>
+References: <20261205050417.61345-1-rosenp@gmail.com>
+ <20261205050417.61345-2-rosenp@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 05:19:29 +0000
+Date: Sat, 05 Dec 2026 05:22:29 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,51 +61,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] Bluetooth: hci_qca: WCN7861 falls back to WCN7850 firmware in
-  qca_uart_setup()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ARM: dts: marvell: port 6 overwrites mv88e6xxx CPUDest register
+- [Medium] ARM: dts: marvell: port 6 causes duplicate bridged floods in
+  mv88e6xxx
 --
 
-commit 5a874947a7ac653b0c540f9dcf6826f936bbdbac
-Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+commit 1b3971c987afa66e2e2ce1fae1d3f6e610fa8eba
+Author: Rosen Penev <rosenp@gmail.com>
 
-Bluetooth: hci_qca: add WCN7861
+ARM: dts: marvell: armada-385-linksys: add switch port 6 node
 
-This commit adds a devicetree match entry for qcom,wcn7861-bt to the QCA
-serdev driver, reusing qca_soc_data_wcn7850.
+This commit adds switch port 6 as a second DSA CPU port connected to eth0
+over RGMII with internal delays on Linksys Armada 385 boards.
 
-> diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-> index d693e28427251..9ef4362e9406b 100644
-> --- a/drivers/bluetooth/hci_qca.c
-> +++ b/drivers/bluetooth/hci_qca.c
-> @@ -2831,6 +2831,7 @@ static const struct of_device_id qca_bluetooth_of_m=
-atch[] =3D {
->  	{ .compatible =3D "qcom,wcn6750-bt", .data =3D &qca_soc_data_wcn6750},
->  	{ .compatible =3D "qcom,wcn6855-bt", .data =3D &qca_soc_data_wcn6855},
->  	{ .compatible =3D "qcom,wcn7850-bt", .data =3D &qca_soc_data_wcn7850},
-> +	{ .compatible =3D "qcom,wcn7861-bt", .data =3D &qca_soc_data_wcn7850},
->  	{ /* sentinel */ }
->  };
->  MODULE_DEVICE_TABLE(of, qca_bluetooth_of_match);
+> diff --git a/arch/arm/boot/dts/marvell/armada-385-linksys.dtsi b/arch/arm=
+/boot/dts/marvell/armada-385-linksys.dtsi
+> index 4116ed60f7092..58ee283735e0b 100644
+> --- a/arch/arm/boot/dts/marvell/armada-385-linksys.dtsi
+> +++ b/arch/arm/boot/dts/marvell/armada-385-linksys.dtsi
+> @@ -201,6 +201,18 @@ fixed-link {
+>  					full-duplex;
+>  				};
+>  			};
+> +
+> +			/* RGMII, delays strapped on the switch */
+> +			ethernet-port@6 {
+> +				reg =3D <6>;
+> +				phy-mode =3D "rgmii-id";
+> +				ethernet =3D <&eth0>;
+> +
+> +				fixed-link {
+> +					speed =3D <1000>;
+> +					full-duplex;
+> +				};
+> +			};
+
+[Severity: High]
+Does adding port 6 as a second CPU port overwrite the switch-wide CPUDest
+register from port 5 (eth2) to port 6 (eth0)?
+
+dsa_tree_setup_cpu_ports() assigns all user ports to the first local CPU
+port, port 5 (eth2), so dsa_user_open() leaves eth0 administratively down.
+
+During mv88e6xxx_setup(), mv88e6xxx_setup_upstream_port() runs in
+ascending port order and dsa_upstream_port() returns port itself for every
+CPU port.  Iteration 6 therefore overwrites the global CPUDest and monitor
+destination registers from port 5 to port 6.
+
+Trapped control frames such as IGMP, MLD, and STP BPDUs then egress port 6
+toward the down eth0 interface and are silently dropped.  Because
+mv88e6xxx_switch_ops lacks port_change_conduit, userspace cannot move user
+ports to eth0 or bond eth2 and eth0 into a conduit LAG.
 
 [Severity: Medium]
-Can reusing qca_soc_data_wcn7850 cause WCN7861 to load WCN7850 firmware?
+Can bridged user ports duplicate flooded frames when eth0 is brought up
+alongside eth2?
 
-firmware-name is optional in qcom,wcn7861-bt.yaml (and the common binding
-allows a single entry), and qca_serdev_probe() leaves omitted entries NULL.
-qca_uart_setup() then falls back to QCA_WCN7850 defaults (qca/hmtbtfw%02x.t=
-lv
-and hmtnv), loading incompatible WCN7850 firmware onto WCN7861 hardware.
+When user ports join a bridge, mv88e6xxx_port_vlan() adds every local
+DSA_PORT_TYPE_CPU port to each bridged port's Port Based VLAN Map without
+restricting it to dp->cpu_dp:
 
-Relying on hardcoded firmware-name entries in the device tree also bypasses
-ROM-version and board-ID selection in qca_get_nvm_name_by_board().
-qca_setup() also logs "setting up wcn7850" when initializing WCN7861.
+drivers/net/dsa/mv88e6xxx/chip.c:mv88e6xxx_port_vlan() {
+	...
+	dsa_switch_for_each_port(other_dp, ds)
+		if (other_dp->type =3D=3D DSA_PORT_TYPE_CPU ||
+		    other_dp->type =3D=3D DSA_PORT_TYPE_DSA ||
+		    dsa_port_bridge_same(dp, other_dp))
+			pvlan |=3D BIT(other_dp->index);
+	...
+}
 
-Should WCN7861 get its own QCA_WCN7861 soc_type with WCN7861 firmware
-prefixes and soc_name, or enforce both firmware-name entries in the binding
-and probe?
+Because dsa_tree_setup_conduit() attaches DSA RX handling to both eth2 and
+eth0 and dsa_conduit_find_user() does not check dp->cpu_dp, every
+broadcast, multicast, and unknown-unicast frame on a bridged port is
+flooded to both conduits and delivered twice to the same user netdev.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205050048.2994=
-538-1-xiaqinghuan@mail.ustc.edu.cn?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205050417.6134=
+5-1-rosenp@gmail.com?part=3D1
