@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796468898;
-	b=N/Rqv7PD+bNWr9wvaX2UR2hTU6o63aJPd5x/ngE4ewUakc3AQT/xEE8GKx0AGqtzra9Y
-	 qGvGP+PXAY4qSzU70tK14cuoTB5MRAOgRPI+DTifqCo6BR7+l86M5luytAGp6jqxCf5dd
-	 pz03DRl2emMUIKUh9kJdx4L970lBb/USTnvtYvcJN20p8xzT/GO+kvtI1vFRWMn4IeYuT
-	 FKCCvXFHzUwRAdZyk0iBPm90+6E3qm/HBAJhv3QpMzS86fEeLU/XMtoLh1RbiMjH+4uhm
-	 sMRcgpIQ6zeyMcE1Z3Jsf9ElodCZOpeXJtkfRYfePJMvNn3U8W1Cj168QbheXh+WmWw==
+	t=1796468926;
+	b=cC06vprbYXvSmGQV5L73TYuKokDOqTUmLkZGJrHJibodXPpsgAC7yGbk3F/Po2KtESl4
+	 pweqM1At8axGsp8Tkkwyk9ru94obHENl/oX+vBFZBt1F5npNGigN9gWQ5DiwMf2pY6HZq
+	 YpmBENNz68Zya+u9N0kf/KhaNJzHhYOoxXtFpk+E0N23P0NTvfuPPTp0lckp0JHOhUNbL
+	 hi3RMuced9F15beFkC8sbYLGIL/3yXlGaCXEFzc2qco3aVI9CVYU2UOL9uUKJxAYD06fi
+	 ux98GupkE5bw4eSv0rBAF0mmBHkv0l5c91pYBs+FnDpiewBVmfYILg4xuFFIm8VVV2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796468898;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=m6y5vWHo8emPzb4g6lRSPPkHY66yp7qhgDjv5DSE0Zs=;
-	b=5QuOhSfGvqbqeViwDLBKzJOkaIKyE7VVLx7NAkVO9PrCpXk0yz+xGAJNl02dai/lcvFH
-	 /QinWOL0Z7l42NmQ/lUGCbXSaKf7K29x7g1SPtu/94JtC3TAA8mlZXUi+z9ibIe07GG1T
-	 Tyd82VQsZQAmLyX7auVt09GkpDaeZDMpvRnRqPDL8mTyZ28rRhyArigEUYg2TraWWXHp5
-	 rjh3OxhJ6jPhXKyh/xLfVxPRnZHjFfvRJ+P0rAOeJNnarWSrLiBNg4qDfeSIG79d5kOzS
-	 VvXIHLxT4InwKQStLISvChvgAUObHvlao6UJNRJjLuE0wylzOztciaqfsMkrVi/E0aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796468926;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=EKvQGkEIUjaSe6Xas7dLCrJ42z63Pd1zS0T2TpRoJvM=;
+	b=a0Qjf1s0o87Ie1YNjoO05KwC38foQKBiJ55FXBEwhqR8rKuV3lIEwT5sSU5sMlxC7u5s
+	 z7xNzFSAVvWlC1JQJCozpKw331yk5varGj2IQMDbQ3xQ391t2Bddnj1ThDNjBUbgX4IFo
+	 EPpAL0CR2Rd3mVWa6lTYP+iFNvbcI7gKyRZz5nPDfnGiU2fof1GYRodlEdZxZUR6VpUgq
+	 F+8q0yZeQ+j7O4xrSRZtEX7ONy1hef7Ms4TXATImI0lkJ0myHqYUJsaoVNH3vDzFt0Qbn
+	 HdEQuKLEN9PXGtNwOCwJ4KY8+MI+e7TJ5FpzfaJLnhl3gACXrDGb1FyeKt38CRYJaQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+ELMFQr;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGj01i+s;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE5D606A322;
-	Sat,  5 Dec 2026 11:08:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACE5D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 540C1606A322
+	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 11:08:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+ELMFQr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796468897; x=1828004897;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=m6y5vWHo8emPzb4g6lRSPPkHY66yp7qhgDjv5DSE0Zs=;
-  b=K+ELMFQrP8OQ1iNznsxZ7TSL+Qbs+F+Op6OXaqTLFWcHf/T0eLYYhNSY
-   pS5IdfR7kLylqXXZtD+JBn2B0E7m5PbmrLJMFICYvTcphPP+TgGBdS7lo
-   RQZWH8uWDducVrnFWZiHlzRaqDGUh3Xu/EU5WO6nwAuseQmL1vIogzJ7Z
-   Zk0gsBVNVi9pHuLhckP8KJP6k2tKqJSfXJxEsQaDOTiC7uUdzgKjqH54G
-   zxI6p9K0leHgnur9SMATgNOLHZWr+IbcSEzhouToenfzbyuiubyiXNhXN
-   qU8zqzBHHmCWu5+LfgTL1MIByB/MH3z/s6I7N0UNZzXDvD/v6kc7C6MRh
-   g==;
-X-CSE-ConnectionGUID: RVQo4QH2Q2awZQa31GYXaw==
-X-CSE-MsgGUID: xcch+n7GQxqGIhrwZc2kNg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5364163"
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5364163"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:08:17 -0800
-X-CSE-ConnectionGUID: 1xqgojPdQlWaKdhpQDkO2w==
-X-CSE-MsgGUID: h9htpRtBTw2mXqDoCCZTjg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14488701"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.126])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:08:14 -0800
-Date: Sat, 5 Dec 2026 13:08:11 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Adil =?iso-8859-1?Q?H=FCsrev?= Tepe <tadilhusrev@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v4 0/2] iio: proximity: add Imagis ISG5320A (Samsung
- Galaxy XCover5)
-Message-ID: <axPwm2b85mMpF6CD@ashevche-desk.local>
-References: <20261205-isg5320a-v4-0-a9bb8573c064@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGj01i+s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEF061F0092B;
+	Sat,  5 Dec 2026 11:08:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796468925;
+	bh=EKvQGkEIUjaSe6Xas7dLCrJ42z63Pd1zS0T2TpRoJvM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kGj01i+sRhkfITD8F9hq+KYk6s4fHnRrnynN0WyA7kNi0es25+MEpULo0meSJqeeA
+	 VK8D6yFr7BbidM7+83z+IUD65f8Fv904PJBqOf2AMqc3RIFhOWEWVKl8rdAsQz1+yd
+	 PdzUXxRMvF3sXNlgYAkFUcRbCkO43RWf2WXfPS8o2bLE5BoOq5UbFBFcgySFcNiIOC
+	 vRte6TS/AgOkGk4cl3NnO0zZlaGuVe7DcfTkJz625X+V6j/hGiHS3vdJ88xaMSOpCy
+	 sXKaJ3iOk49jxP3xZb2Wckw6BMAj/YG4ERgH0ZwPavqt0hoc62JiLmTTKnQOwmrrRl
+	 7nW38T0NFII7Q==
+Message-ID: <sashiko-outbox-251442@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next 01/12] dt-bindings: net: Add Ethernet MII
+ multiplexers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Maxime Chevallier" <maxime.chevallier@bootlin.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204110622.1106492-2-maxime.chevallier@bootlin.com>
+References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+ <20261204110622.1106492-2-maxime.chevallier@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 11:08:42 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,53 +60,96 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261205-isg5320a-v4-0-a9bb8573c064@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sat, Dec 05, 2026 at 06:35:39AM +0300, Adil Hüsrev Tepe wrote:
-> This series adds an IIO driver and its DT binding for the Imagis
-> ISG5320A capacitive SAR/grip proximity sensor (I2C), as fitted on the
-> Samsung Galaxy XCover5 (SM-G525F, Exynos850).
-> 
-> Andy asked on v1 why this is a brand new driver: mainline has no driver
-> for this chip or its register map. The two Imagis drivers in the tree,
-> drivers/input/touchscreen/imagis.c (IST30xx touchscreen controllers)
-> and drivers/input/misc/isa1200.c (a haptic driver), are for unrelated
-> devices, and the SAR drivers in drivers/iio/proximity are for chips
-> from other vendors (Semtech, Awinic, TYHX).
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: net: mii-mux-auto allows >2 ports and extra
+  takes-precedence
+- [Low] dt-bindings: net: mii-mux-auto leaves takes-precedence trigger
+  unspecified
+--
 
-Right, but sometimes different vendors doesn't mean completely different IPs.
-Have you checked for similarities? (I think it's implied by "mainline has no
-driver for this chip or its register map".)
+commit 15b0b40dd7397c1fe9390dd7da13fe9a18c062a8
+Author: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-> v4 reworks the driver along the v3 reviews from Jonathan Cameron and
-> Joshua Crofts and the v2 review from Andy Shevchenko, which v3 had not
-> addressed, and fixes the two Sashiko AI findings on v3:
-> 
-> - Reads much less like a vendor driver: the per-line vendor references,
->   the init-table read-back check, the CHIPID read and the dev_info()
->   noise are gone, constant write sequences use regmap_multi_reg_write(),
->   and the 16-bit registers use get_unaligned_be16().
-> - The init table was checked against the values read back after a soft
->   reset (one unit): 29 of the 150 entries repeat them. Two are dropped.
->   The other 27 are next to a register that the table changes and stay,
->   because the register layout is not documented.
-> - The binding now requires vdd-supply, so Krzysztof's Reviewed-by on
->   v3 1/2 is dropped. The driver uses devm_regulator_get_enable()
->   instead of the _optional variant and always applies the power-on
->   delay.
-> - Power management is simpler: no disable_irq(), no wakeup support for
->   now (DEFINE_RUNTIME_DEV_PM_OPS), devm_pm_runtime_set_active_enabled(),
->   no shutdown(), and the chip is put back to sleep if probe fails after
->   starting it.
+dt-bindings: net: Add Ethernet MII multiplexers
 
--- 
-With Best Regards,
-Andy Shevchenko
+This commit adds generic and hardware-switched Ethernet MII multiplexer
+devicetree bindings, adds a mii-mux-handle property to
+ethernet-controller.yaml, and adds a MAINTAINERS entry.
 
+> diff --git a/Documentation/devicetree/bindings/net/mii-mux-auto.yaml b/Do=
+cumentation/devicetree/bindings/net/mii-mux-auto.yaml
+> new file mode 100644
+> index 0000000000000..7a965f6e8dcce
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/mii-mux-auto.yaml
+> @@ -0,0 +1,89 @@
 
+[ ... ]
+
+> +allOf:
+> +  - $ref: mii-mux.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: mii-mux-auto
+> +
+> +patternProperties:
+> +  "^port@[0-9a-f]+$":
+> +    $ref: mii-mux.yaml#/$defs/port
+> +    unevaluatedProperties: false
+> +
+> +    properties:
+> +      takes-precedence:
+> +        type: boolean
+> +        description:
+> +          The multiplexer switches to this port by itself as soon as the
+> +          port gets active, whatever the state of the other port.
+
+[Severity: Low]
+Should the takes-precedence description specify what physical event counts
+as "active"?
+
+Without software control or state readback, drivers must infer when the
+hardware switches.  "Active" could mean SFP module presence (mod_def0),
+optical signal detect (RX_LOS), or link-up, letting incompatible hardware
+share the same DT representation.
+
+It also leaves takes-precedence permitted on phy-handle ports even though
+no activation trigger is defined for a PHY port.
+
+> +
+> +required:
+> +  - compatible
+> +  - port@0
+> +  - port@1
+> +
+> +oneOf:
+> +  - properties:
+> +      port@0:
+> +        required:
+> +          - takes-precedence
+> +  - properties:
+> +      port@1:
+> +        required:
+> +          - takes-precedence
+> +
+> +unevaluatedProperties: false
+
+[Severity: Medium]
+Does this schema still allow a mii-mux-auto node with port@2 or higher?
+
+Both this file and mii-mux.yaml match "^port@[0-9a-f]+$" without bounding
+reg, so port@2+ children pass unevaluatedProperties: false.  Because oneOf
+only checks port@0 and port@1, an extra port can also set takes-precedence
+and still pass dtbs_check.
+
+Narrowing the pattern here to "^port@[01]$" alone would not reject port@2+
+because mii-mux.yaml still evaluates "^port@[0-9a-f]+$" via allOf;
+constraining reg to [0, 1] (or rejecting higher ports explicitly) would
+enforce both invariants.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204110622.1106=
+492-1-maxime.chevallier@bootlin.com?part=3D1
