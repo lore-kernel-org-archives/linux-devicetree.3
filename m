@@ -1,90 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796511136;
-	b=VHYVF5e1YKfmGV02zsQl7yhKY6YTIqPGt2BWrgAH+0dXQXSec7hoLAST9OldfhGn19s4
-	 DBeiEE5XbRACu5jeLHmDuY/kgCwBBInoTtTroqlmnDpGZWfwqnc4eaKPm8kg8oHSgS5L4
-	 g6jOncvn8aTvKhI8j6r1irM5iKbl7rb4nsHCmYV+p1snlRdKtzFsKynaZV7eELyYmaJ4Z
-	 WZP8U7nMmjROQsMwoo2/K+Csp9jEyHciIfX2zBtLVOAIjp9ur/g58xv0wsUzdGeCPv+Zz
-	 R3AiA5JM3sEpbbKrY/WiI8rq8I8KqFY8OvbQc/JG+ztEGAbumFJ77IbmHudRKmoVrnA==
+	t=1796511137;
+	b=XrTOg0euVm76CIFVmQLBUOf3YbpU8RvdGeeKhCoz+wTB8pFratcjA/NN+OwtyTTTRFZT
+	 TAWY6sTLemwm3g7WBw0RmJADiCJtZv59qIgW6H9p0cjQzMOHpAxJ+1o9kxY+ByiQ9KoUl
+	 wRgjhhOoyZYyqxsPiN5k8IjuwZdkxmVwHdAMPW3y9XIHLLb/kjhlXOZ+BRFzg/cG0WhN0
+	 +bF/vZD1kMmgUdLARgi2yjD1QzOiLRtOqZlcso66JUoE9/qY7z4oeKwzKVsg4FduPM/Ut
+	 0vhurKH6+LBDtTvj1iFEqJvfSl44I+V+5ctauGxa86wg98hKRo0dtONrv7yFYkkeguw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796511136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796511137;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=tZ0brOwME/9FQvFniu3UXnbKQM5ig4aBLO/kg03Naso=;
-	b=bm6GblWg6tVg6g6+VjX/Zvat0ULpkN9Fkb4bbt8IbEZSeP4mdIwOifyLjzzOX8CHL9xL
-	 MlP4qHIZKIogS3hYZi1ZX1DREsiMUviiExIURadIXRP5c//Ve5gmZy/HPh7uXPyERND8v
-	 /cZvSeSowEAsL0MU71ifQQ6Xdtd/azkvmx/bRyykqFhGQ4BKFWynwQgbmltt+ZOcGCo/X
-	 IByznsGBZ6Ma8BVluMuzFG7B4KSgcBpnV6fL+c7TFdlJQ8/nDOspYA8BN3z9zCBdZ2cTw
-	 /Qpq9eUYLLWWZqw3gHdqAqYZJiIcbv8FUpurPsr9Gu7gQt8P2M/7w41xaquUCFBHcOQ==
+	bh=AmL3Hpq9nMa5k4Zu46MnQfehw6hnyXrXBCB3LKYf8Wg=;
+	b=2tnHaJQkKmMrwTtbd/AysvBaccsrChGlIBDU6LgM8YdFkCEtjIGJqKogs0E6lsQ/+LeJ
+	 G3xLpTwieRDN1MILcGFNRdMciXNvtxXmBSlHQnntkQ87/CKPmA80OQpKtdVr+9eZha0KA
+	 ZWcIwoJ+DLOGvRBQtHeKpueiWKSVTwlS/qLLXArqXqhz7WyeD5+q8IQ7sbjQ2M8kCWeJM
+	 4rFlBqeZtJTvLebtpbeUcSIwaarxEYvms0N+sq1lI77/riquNBwmkorPOfkJvqs23TKHe
+	 p82K4L3QoiCSvNLMgnFbkusuLh1XlAZ1x/0J9Vv4bEBbppys+W9vL9maQjqasgCUnYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=9elements.com;
 	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=babYIVZj;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b="KdQ9Rr/z";
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9782E606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA4B606A337
 	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 22:52:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9782E606A332
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFA4B606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=babYIVZj
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so15220045e9.0
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=KdQ9Rr/z
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so15711535e9.0
         for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 14:52:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=9elements.com; s=google; t=1796511135; x=1797115935; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tZ0brOwME/9FQvFniu3UXnbKQM5ig4aBLO/kg03Naso=;
-        b=babYIVZjVTr3jztIPqQI2BqKXMTQ2KNn/chorSvv5n4e3lHS76A7B4eZ43TqtyCsSB
-         S2EqtpUDbv/G9cAyFsBOnpghfWU2WkC0QNqjfC4brxjfZTuoXX3vqZBPG9LfY4QQ5NKw
-         uujwJdNKK8WqCYF1kdTL5l8bhIKO3UPWOCRDzRkfnUgZsmH84lxZ+hEOD0fk8+5XnRdd
-         1gA2LJXl/tYvDoqmiKNoPRGVzZR7Aw42bMmDkgGyMEFhjBxO423Luoh9Df4JYLPznZaN
-         WZrzrKBYZ9SvlSAstk0wn2UhLxeJXNDQtltPxJoDJBpGToEQnQdNGYvP06LfiX29HKN4
-         uQ7Q==
+        bh=AmL3Hpq9nMa5k4Zu46MnQfehw6hnyXrXBCB3LKYf8Wg=;
+        b=KdQ9Rr/zWqYNgwTlYp7mTIKsq5Skn/8gHajlr+2IsER8O96bvECePU64cXKU24E2AF
+         YrqrMl50/Dr5ySTivIR9thCx8o5tU+qbtO2q+IQnfbONsW7uh0JJGUDBmHM3VI/U2w5s
+         OHbj7CQoKdLZWYnj7Fc2/+jekMnvsChqANSL+PRW6+/O/iEVYOtkSj1sS0V2yVuvNnVR
+         Gm2ayY/4+N3c9De9TdupeI69KDWROoirdXjGp3+IZqLhPw/6jXH+z3NI/Gmo6QGfczb8
+         iB8ddmLym0FDadwOBAGqYhYyiTPfqVfxUbxZZ3i5NRRLkiqwpKpZr8IqxNW6I+uIqIhT
+         Rahw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796511135; x=1797115935;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tZ0brOwME/9FQvFniu3UXnbKQM5ig4aBLO/kg03Naso=;
-        b=ibCazDEhskvN4h7P2ReHv9vhFwo03TSHP3iB2iYGoRnLR1ril6sHVL51V+FuM3qYFp
-         bz08EnSs3y91gaTdxUgkNQjcBLzTqMHQkjpIbRAqV3NjvHinYdNI4AhLSefmFUzUZznl
-         lcS1QJNvGCZIKioY/GgKdoKAyhZBBUJahXCl0zjT2qqfKWfZfRdQ8D3ZFtUn24JRcrQU
-         Y4oSX2ntvqezEU3C2Ph8VzlQ+sx6QURKoj2eh8vd4sDRDqAkLQfvyYrqbM370VfjU6gn
-         kTTVyFpomflS2vShf3UhbyaUI3p7dfp48ugNZdSZIPSLLCkSg5kD31cAj58G7yoYcZ8q
-         KkhQ==
-X-Forwarded-Encrypted: i=1; AL+hErHo26la7SQFjf2kgUq6N324dr7+zRNowHDC0WOpjYASouxt9hbmvVHqZ26s6FlYJlewJf/P2U1HsXo7@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Y45/uMsoi49UUMjOJdpsCustNVWOOhaePsNXi/D7xGLjrJrjl
-	/5s3ReDqrLZ6DkbmhhUDAFHIfd+z2BhhrHqSn1JlMYqj8SlE70392V/h2AYwPi9dnurJkvUXyqc
-	dF8VfHyKz
-X-Gm-Gg: AZFdTZdLO0TzcL5H8xwsuxd9mR7XS7ijbzcVFwrX9R40oZX3H4qvgWnrF+z/bDswY/J
-	55sw1wE1u4hhBIDH8e2qX+D7A3C7Wm3wzgZrjTTPW7Y5XgdoB/PcjMyAFqvNE77Vg/wI3vSU/zP
-	SXp3ZmEcDe4MN+oCvjOXDGi3elGVe5tS3o95KKLCJn+0WWWxYWOFpkx/056sTP7U3cBmyNAqUd7
-	OM2kv4SuyojtD1Ps9wBhO1T/8uq5eqJolK0A9Bx0Ja0DacRNMOSPsowfM+vmec+gY3Q8+OS58K3
-	e6clJk5JEbuYUJnRSBrHa3e1d8b4so5wdMv/8f49z0buRFMQUAZLRdgPcb9TTNwgFSetfVfqVr1
-	S7TPuilahtqlOfaPTJC5oZiIS+tntGm6bxZmlVzCStHe23CQcLecQO7FagsGYW2gZq1KAtksODF
-	no7XCn0dyPyru31V0+XQM/8/BcF9yPqmjNzD94aAQGv/J1C+cGzyt8t3a0dupn9M/MPNc5PHIoP
-	ADLuYmdbLuUR9jMYHHpcyPxREImWBImo1YpeH/qknJRw1BjCTG7L0k1AY3bY9qkgDaKAzKFma9N
-	uMHY6GGQaTYA0Q33J+23RIh4wLhhr3kuayyfCoFasF99nphDlSVSNq+ylcVDY5SYkrC2vztr
-X-Received: by 2002:a05:600c:3556:b0:4a2:e0c:2b0a with SMTP id 5b1f17b1804b1-4bbeb8cb001mr125428325e9.16.1796511134585;
-        Sat, 05 Dec 2026 14:52:14 -0800 (PST)
+        bh=AmL3Hpq9nMa5k4Zu46MnQfehw6hnyXrXBCB3LKYf8Wg=;
+        b=kPwcjmkuenIC6yPBwnTSZcI6pp97Qs/EC42neqxtQ7LC2S5MA88Wj41d+ym5DtyHCg
+         kuAT/H5hFep9mcud3qtCFQCfmR+vlc/z/TvUEay3pL/pyrPxJ7EdGUA0zY0pmVzrNv/c
+         N/IF8yAUpNyU+KI1IEugfU4IriWSY8AG3GxFKedWpSHcSg7jsYKI5gUVWSHLPUwjzqzr
+         MSN3Qjf+GM7ZNhGExb2X/QLQ0KD79U77KiuTOB0ML0cP1PwQiMY/2l24BIqogA5W6cqX
+         P+4j5NuJXBJ/EnR2b3jqq5KeUFvZCxwx4sTod/HKVHZxGHrZbHY+nrqqvHIg+GMfP5GW
+         teVQ==
+X-Forwarded-Encrypted: i=1; AL+hErHPGUzfCIOhoFCNBEnajr6+2ecgHjnAM8TQG+1G/Me3zo4x3XjbuP9oMWDyAZYImqDOvyxuOMKOC16L@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ssI1OoYxSgFdBAH8WDTcuDEj3qyO4hVE5hwL97jG3MtSlMMeb
+	7jbe6jB/bcDdEalI4kHSHbINkoq031h9hu7uCD8pHrcfNxHkAFf3k3is2QldWnbL/A==
+X-Gm-Gg: AZFdTZeALIPiKKETa4VR8qSe4uLvvukREOkxJkeVwwsGYVqPMrTv1gSNvzm2/UbHli6
+	obyp31kxXLY7TnCh6mbQsFRAvcTpu2ZZEM+hxvrrxaxTuzio7NIQX1JtQu1qRraZPw/TQUya5oY
+	ShwGAldh7quMuT7O6K1rRAh6AASCz3+zFoicCT5YtTDi1vb2rPuu0LMcb0OvudlmGxzQI8mn8Jm
+	QAZkQcN/xSlchbiqzk9MM12g0RF6WbseOAwX5SIbWR4AyvxWJu65oZAFHk9dm4C/O0hhObCMIJj
+	/LgC2uW0sl6CpahxiAveSWEGn8zXC57jk332NL+MXyuZLFlUeWOECSDPxQRIKar49gV/GKWuMnd
+	2XJIVpdGYgdictuGRQYRorwb+dDHjMxtyqCuNE8AkY7xGvy/mc2r+LCTHJ9x7t+RKWE0CsiSUsF
+	IJ12+xXWE39zCV7uqcgApsC0E3nMCY14gI/DmBE/oIUOE+Swv7pCNkQayfXuQ6Dm69dA9Vu1xJ6
+	HUkYPOnBSdaAW4psBmNnOlRKGt2R/IafpQQcELaEwuV5cK2P4WK3d957HkzX4B5leCMaKz+4nRU
+	V1Sgud+wOPALilgwcyN8SuMf4bV7aY89/QQHj6lsQ6qMl5vQ6ji8nLgE/5WkTu9tHjBoKrZ3
+X-Received: by 2002:a05:600c:8b42:b0:4bb:6b6b:fbaa with SMTP id 5b1f17b1804b1-4bbeb8acb65mr118782685e9.16.1796511135300;
+        Sat, 05 Dec 2026 14:52:15 -0800 (PST)
 Received: from [127.0.0.2] (5073F89B.static.ziggozakelijk.nl. [80.115.248.155])
         by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a2e7sm163082845e9.2.2026.12.05.14.52.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Sat, 05 Dec 2026 14:52:14 -0800 (PST)
 From: Michal Gorlas <michal.gorlas@9elements.com>
-Date: Sat, 05 Dec 2026 23:51:38 +0100
-Subject: [PATCH net-next 1/5] dt-bindings: reset: add HPE GXP reset
- controller
+Date: Sat, 05 Dec 2026 23:51:39 +0100
+Subject: [PATCH net-next 2/5] reset: simple: add HPE GXP support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -96,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-umac-v1-1-0796aa6e51c7@9elements.com>
+Message-Id: <20261205-umac-v1-2-0796aa6e51c7@9elements.com>
 References: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
 In-Reply-To: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
 To: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>, 
@@ -110,79 +108,66 @@ To: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
 Cc: Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, netdev@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1545;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1698;
  i=michal.gorlas@9elements.com; h=from:subject:message-id;
- bh=VFaa/Xy8B8aRmXvyNvBJnj+osyfLKgrRHbfYJguuQqU=;
- b=owEBbQKS/ZANAwAKAWKaksyA3pPLAcsmYgBrFJWU3dR/ui+0otpmPJQINWd6c0FXzr+ziHIGv
- sjl42wlDgOJAjMEAAEKAB0WIQTgoC0bQQLz7jVH2W9impLMgN6TywUCaxSVlAAKCRBimpLMgN6T
- y4JFEACAIeSO6jlqKaXpD/xDgoK2BZlsDh80+n1NZogs1p0BunqS2kqwJ+LCkRIkTTHYRZWCwLi
- py86JovMtvysK4CSfwvR5v3QMAQ4Dw2KMUp+ycQsRrR/ou8/DwhW57PbCdNm+B7cmGRWu5VOtRf
- mf/MF/iGdc2eA1Sjp2DDvoDQhd/VxyEZQ9Yd5FXVuf5fFQr9LBUclv6GHULBtm1UUxGC/473zuz
- CXdZywqknWWWBRNuMge+96w0I+G4wLIlRTgILYxFK/DIBi5k6Me1H8bujsum9f8Qlm7t3/iyUOP
- ks9zLq+0+QnjTraBvvUHcyOX1c+i4T8uHNBgmcdbyWlAROpRyJwhooDeLbGATMciLwOHrAL1dnY
- 5sCHqHV2MmRgJX50xnMILwjzoQo/2uuiiL76dgRMlMrMLkYwDuKoQAC3aOJMHBcy4Zam/Uft9SO
- gESdKXbyazLD/F5XkqTYdVkWinQ1mYJKgipZeABZO5gkgFYO5TUn13NysJ7YthTS2lmG3+3og0d
- doghLa0cKKVCizWBRYYNJR49JQWLanszQBBktRaelkgtY3s8lmzLhfyQvHRlRrfzyY8m9tcPF7t
- P8a+HoEPBI1BwtrN0vv4B0BpdW/zLBnfv4L12gdPVh/RmvbYINGzCWdf5TP8zBMgYfrvN4mt25G
- jYFOetpwXh76ZeA==
+ bh=z+ipZzwI9Nb+alHlXPhhVdFpEyagvOXgw2vRpkMTCaA=;
+ b=owEBbQKS/ZANAwAKAWKaksyA3pPLAcsmYgBrFJWXVLNY8W9cTm4GHob/zqTv5efmKFlTAGF9U
+ eXNfkyiwwKJAjMEAAEKAB0WIQTgoC0bQQLz7jVH2W9impLMgN6TywUCaxSVlwAKCRBimpLMgN6T
+ y5CUD/9exWPCWdtIea0CxLjgKG4nmFNxGeV1+DkPkiFMiTP8dGPrOyMhSUUiO7AM65aIUtulPz8
+ I07VqpkcEBAeSCz43yziHezj47zI5JVfgPMqi6619OiBHKoXjZcG8VSgzWHjKD6CR8MI5MnsI5R
+ BCi1tD2UxoEIiiJIb9Q2XcBmlEIyPYn3gqUjWLfKiJvacb+33xdrZEqnMRW/OedlWAD+c4xwXHI
+ VZBa0mR1UFG3CZTsy9kbS5Z+clIw61063GEvK08NzDSZe/wtCRXsedg50MVoboUtNNPuvFD+PYY
+ yrFVVZgI1/slNE5JERLz22KPu/6i7fYJT1qSnTLiUVRzYs4HEqkd8A9ZmvuvdvCtEhe+a7l4ecM
+ 0a8XQJu5cImBgQcU1x4HzZ9sYcgCZFG48xV92umAHwKBSckK8HSubY1wgqa/yC15diVT86YNa/y
+ gBOtBK/L+/jXPD/Z0quTNMVc7ORJiu0cUeScAeAsSr9H89o8kMztAHJotqcAtMMHqSafnxF8hg/
+ ekk4XFv/Ds5vtP14Fmulg0xAWgegOZRYVwlMrLyoKaauOIlmGl4pnQxNcinKWhNhXN2REeC3soi
+ SshCw+QB+v39Nou2hT7iKf2O1HjdacF94Bcuzl/thBjC+4Kgf4pl+gvR/tOg6oqjeFt6xw0HDZh
+ sCWxq3lcMQ5HXaQ==
 X-Developer-Key: i=michal.gorlas@9elements.com; a=openpgp;
  fpr=B4EB74EA41969D1140A4D1791596726986433F8C
 
-Add bindings for the HPE GXP SoC reset controller. Consists
-of a single register which holds one reset line per bit. A
-line is asserted while its bit is set.
+Reuse reset-simple driver for the HPE GXP reset controller.
+It is used on the GXP SoCs for the UMAC controller resetting.
 
 Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
 ---
- .../devicetree/bindings/reset/hpe,gxp-reset.yaml   | 40 ++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+ drivers/reset/Kconfig        | 3 ++-
+ drivers/reset/reset-simple.c | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
-new file mode 100644
-index 000000000000..715e26f8fe41
---- /dev/null
-+++ b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
-@@ -0,0 +1,40 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/reset/hpe,gxp-reset.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: HPE GXP Reset controller
-+
-+maintainers:
-+  - Michal Gorlas <michal.gorlas@9elements.com>
-+
-+description: |
-+  Reset controller of the HPE GXP SoC. The register holds one reset
-+  line per bit. A line is asserted while the bit is set.
-+
-+properties:
-+  compatible:
-+    const: hpe,gxp-reset
-+
-+  reg:
-+    maxItems: 1
-+
-+  '#reset-cells':
-+    const: 1
-+    description: Bit number of the reset line.
-+
-+required:
-+  - compatible
-+  - reg
-+  - '#reset-cells'
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    reset-controller@c00000c0 {
-+        compatible = "hpe,gxp-reset";
-+        reg = <0xc00000c0 0x4>;
-+        #reset-cells = <1>;
-+    };
+diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+index eda9c698a95f..fb20f52451fe 100644
+--- a/drivers/reset/Kconfig
++++ b/drivers/reset/Kconfig
+@@ -297,7 +297,7 @@ config RESET_SCMI
+ 
+ config RESET_SIMPLE
+ 	bool "Simple Reset Controller Driver" if COMPILE_TEST || EXPERT
+-	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_REALTEK || ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) || ARCH_SUNXI || ARC
++	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_HPE_GXP || ARCH_REALTEK || ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) || ARCH_SUNXI || ARC
+ 	depends on HAS_IOMEM
+ 	help
+ 	  This enables a simple reset controller driver for reset lines that
+@@ -313,6 +313,7 @@ config RESET_SIMPLE
+ 	   - Allwinner SoCs
+ 	   - SiFive FU740 SoCs
+ 	   - Sophgo SoCs
++	   - HPE GXP SoCs
+ 
+ config RESET_SKY1
+ 	bool "Cix Sky1 reset controller"
+diff --git a/drivers/reset/reset-simple.c b/drivers/reset/reset-simple.c
+index 85e3ac55cccf..d1d4c471b181 100644
+--- a/drivers/reset/reset-simple.c
++++ b/drivers/reset/reset-simple.c
+@@ -155,6 +155,7 @@ static const struct of_device_id reset_simple_dt_ids[] = {
+ 		.data = &reset_simple_active_low },
+ 	{ .compatible = "sophgo,sg2042-reset",
+ 		.data = &reset_simple_active_low },
++	{ .compatible = "hpe,gxp-reset" },
+ 	{ /* sentinel */ },
+ };
+ 
 
 -- 
 2.56.0
