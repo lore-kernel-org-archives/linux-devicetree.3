@@ -1,44 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.126.93.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796445642;
-	b=3PMI7C6SjPYNgIN3a9rh6j8y0w8KN0jNQeMBDqWmwrKpP6O3qpbYtCDuvqwWtGFhAwHP
-	 Ou/+O94hJfQNHr8zNEWqwl7ChuLO4oaJRTLv50hvdmsEdjoUNFfcRS8l85uWUuAYQBFhu
-	 +W+uCdZ6zq8CqYwYiOucdIsl5u+99yZ5quZ8ryNsjwM9GnV62TxVq+v48UhVqNYR3o+ZX
-	 HbWVvcp+piGk9lKOlQoVHXKMQJhD5bNt5WJ7UZjOjB66KRhVNvkb1bsTGU1j0MDuESvFg
-	 j+SC7pK9Ufbk/BS+/dC77IBf8/mzVkM+CwzOFfrwvuMzvBE10yVnOw05rskXfA9hL4A==
+	t=1796446158;
+	b=pDYhx9xoSdWDubkPKRTq5RVBf8Gq2Mk96s7ZtXa0687LVILa5nZf4E2+xIW2+ThvLjlq
+	 f7Jt5ZYF2VQAtiMDVBf5v0C5Lm2VAnbuQBz8TYw3iGMsP6kT7o3KEVYxt640XTVqoM0No
+	 gi0/hahVT1sHr5h4rWmIyDVXL10Paa9WbsWJDsqAMKXTioODiG5WWnTLjOqfV0FXtY+DS
+	 1RY4vwH8DFKN3kjezjqJbyug0TB62zDDim0rTR5LhErQXE2eUemnyb1WjTEj2nPwqe2QP
+	 svv0h8U/8oNaTkVYe+cP64typtG6+JF0EIMca0D38SUBIAxJRdaoLhrjTudQf1OMbkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796445642;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=eto3VWOmORBLJ4mYHNG0mJsQLd/KQsch/HEJgAy7xvM=;
-	b=TSXL3K2CxIex9FuQ+cBuGtxPDxs1Qufsgg1Hg4GDt98Fo173pqrcHHLrIOfr+eJhNvQP
-	 62nxPPmR3098iOabB/t45wXHoBE5iB/iYqG8HcDQrostzg02UccWuN/hcOT7esMb/LJEH
-	 8Ch+AhndqYvdUb+7ppZngDzdX0MY8zyp6pCltctpDDvfDgV74KnAkLbXvBk2g9fBP+jrT
-	 G0C5bMppg2qcw+LgOxNlxEBVf6kQ52dvmMuBCjXGzdGgVKSx7fyrRn9IgREHoGDzIu3GP
-	 JGkZ4D34AuQlB1H2GXfvVKyJFeQwTfoXabTiBiTf0adb6EADyfZuAcgT/40oYlazcyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796446158;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=QNmrUx59pBpjxP7NbwQf9+jMFuyxMIUVxT2a+1/SXOU=;
+	b=nRAq4bPAIBu7sr27irHiP/gJRkyQ28ZDNgaTizUojxArBgWFCLluse4KwkOeReWLvRrK
+	 x2TP0rghxSFnvzgosZgEPm7XaC+7r2ikLOJM25pxjKY2ttiu19ix+EqTfPwJuC6IKgXbj
+	 9XgNE9cw3Veczrdh5uVczsnDRmDcm+ht+/VC6XeSNYeXxuC5TKA4/6lgwsfEFu3vMX2Eq
+	 dy46xnCiAbIrvvv3fDnhtRqb3Ay/bsHZvWxcw9+D3AcEXOdDJc52BrX62kDT5EN13LcTm
+	 FpXc0fVdhYM0lqwiM5bnLmZdenkMuL2KDk6KN1j3DgYA+zrPkyQ7kz1RWAOM10pnM7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ZKuIupGf;
-	arc=none smtp.remote-ip=103.126.93.196
-Received: from mail-m93196.xmail.ntesmail.com (mail-m93196.xmail.ntesmail.com [103.126.93.196])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9exh3NY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F92606A322
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 04:40:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F92606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBFF7606A32D;
+	Sat,  5 Dec 2026 04:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ZKuIupGf
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fd05f4da;
-	Sat, 5 Dec 2026 12:40:28 +0800 (GMT+08:00)
-Message-ID: <6c9cea64-a491-48ca-84da-ad4db2fb0833@rock-chips.com>
-Date: Sat, 5 Dec 2026 12:40:26 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9exh3NY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 977991F00936;
+	Sat,  5 Dec 2026 04:49:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796446158;
+	bh=QNmrUx59pBpjxP7NbwQf9+jMFuyxMIUVxT2a+1/SXOU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=K9exh3NY18U2/2UUbp5vfEiSAcOYMT49SfJ5lzUIgxTTVwTUiKqgq1fiD7bqRwhdY
+	 u8AvMSOh2wa+xAJND/jvIFDMH1NOq4q3F1Vtfn52WEnG/q1muxrNxW6jfCNg2yUiTc
+	 pQ2ZyQ1rXqJrh2N7CdedmNrOi+WeSJBkKvg67bpBUwZPKwnl2bmkv+YCUc7pUFllXQ
+	 s4kTM6XkHJm3qrN1zMEEH8QJTV/tkI3O+zF+8FKm1xA2mGZ6HKV8NOk0RqfAs/Xk1H
+	 Lh5s4SqY++pUulg9CQlH/CRYnq9ruS4toKwLnr7yb5DxF73arOPXfxABHls+5U9Kat
+	 a/XxKDqYbrHhQ==
+Subject:
+ Re: [PATCH net-next v5 2/3] net: mdio: Add Cortina CS7542 bus controller
+From: netdev-bot+sashiko@kernel.org
+To: filipp.dunsky@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ andrew+netdev@lunn.ch, willemb@google.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sat, 05 Dec 2026 04:49:17 +0000
+Message-ID: <179644615714.3146.7992850630581806957@kernel.org>
+In-Reply-To: <20261204-b4-cs7542-mdio-v5-2-c9b9b51bf58d@gmail.com>
+References: <20261204-b4-cs7542-mdio-v5-2-c9b9b51bf58d@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -48,142 +65,199 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
- the DRM IOMMU domain
-To: Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Robin Murphy <robin.murphy@arm.com>,
- Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
- <20261204153227.7794-1-pavone.lawyer@gmail.com>
- <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
- <480259ce-4971-45d4-b34e-e8b5a8e6ee29@rock-chips.com>
- <axOLv-dNDUzEM3Ps@venus>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <axOLv-dNDUzEM3Ps@venus>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa24480e9a903a7kunm6289fd472129b5
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHx9JVk1LT0xOQkxJHUNOHlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=ZKuIupGfnZ5ieDMygn5EvCc/qcbxaNNm0haXKX0eSXlfs9d21lkA+hu7Jw0W2XixDEHjYUzosA/vID00Mk6a+dHDf6/7V7PSs4f+TmNsMD7yqpG7o9jT0nEwrKYNi4D/5Hwk1zFCiOYvraVBybO6LQtWOlYpa1L6Ktp2eX00D7c=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=eto3VWOmORBLJ4mYHNG0mJsQLd/KQsch/HEJgAy7xvM=;
-	h=date:mime-version:subject:message-id:from;
 
-Hi Sebastian,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-On 12/5/2026 12:06 PM, Sebastian Reichel wrote:
-> Hi,
-> 
-> On Sat, Dec 05, 2026 at 10:19:07AM +0800, Chaoyi Chen wrote:
->> Hi,
->>
->> On 12/5/2026 1:14 AM, Robin Murphy wrote:
->>> On 04/12/2026 3:32 pm, Francesco Saverio Pavone wrote:
->>>> Hi Robin,
->>>>
->>>> On 2026-12-04 12:00, Robin Murphy wrote:
->>>>> If you reach the point of creating private abstractions of entire
->>>>> IOMMU API concepts inside a DRM driver, you should probably stop and
->>>>> think "Why aren't other drivers doing this?"
->>>>
->>>> Thank you. That was blunt, and it was right. I went and looked: no
->>>> driver outside drivers/iommu walks the reserved regions the way my
->>>> patch does.
->>>
->>> Heh, sometimes it's hard to see the wood for the trees when you're working backwards from one very specific symptom of a larger issue.
->>>
->>>> I am withdrawing the series.
->>>>
->>>> The driver already does the standard takeover. I think the real gap
->>>> is smaller: the VOP2 is not stopped before it is attached to the
->>>> IOMMU domain, while the older VOP driver resets itself first. I will
->>>> look at that instead, and only send something if it removes the
->>>> faults on my board.
->>>
->>> I don't doubt that both the IOMMU driver and the VOP drivers might need a bit of smoothing out to make this properly work, it's just one of those scenarios where I'm almost certain that taking a step back to do things the "right" way will end up being easier.
->>>
->>> And that's not to say that this "minimal glitch" approach of pre-mapping the initial framebuffer prior to attaching the domain (and ideally unmapping it again as soon as we're sure it's out of use) isn't still potentially worth exploring, just that I'd hope we could pull the relevant config straight out of the VOP registers, or at worst add a DRM-appropriate way to query any existing sysfb aperture. But yeah, if just stopping the thing for the duration of driver registration is good enough for now, even simpler!
->>>
->>
->> Yes, this depends largely on what we are trying to achieve. 
->>
->> If we merely want to eliminate the IOMMU warnings, then resetting the
->> hardware before attach, or stopping the DMA, would easily accomplish that.
->>
->> But if we want the display to remain completely continuous throughout the
->> entire boot process and to transition smoothly from IOMMU disabled to
->> IOMMU enabled, then it may require more effort.
->>
->> I saw some interesting examples:
->>
->> - Exynos uses a default domain. 
->> - Msm mdp4/mdp5 disable display before attaching IOMMU.
->> - i915 wraps the reserved region as a GEM object (DRM framebuffer)
->>   and displays it.
->>
->> If we adopt an i915-style takeover, perhaps we need to do the following:
->>
->> {
->>   rockchip_gem_alloc_object() /* alloc object */
->>   drm_mm_reserve_node() /* optional? reserve old iova */
->>   iommu_map_sgtable() /* map old iova to new GEM */
->>   /* copy old fb data to new GEM */
->> }
->>
->> /* Now iova is in private domain */
->>
->> rockchip_drm_dma_attach_device() /* IOMMU take over! */
->>
->> /* after userspace take over */
->> {
->>   iommu_unmap();
->>   drm_mm_remove_node();
->>   drm_gem_object_put();
->> }
->>
->> This looks more like something done in the DRM world. 
->> Robin, what do you think of this? Thank you.
-> 
-> FYI there is some ongoing work for generic DRM helpers regarding DRM
-> state readout from prior boot stages (I haven't found the time to
-> look at this closer myself, so not sure how much they help with the
-> IOMMU specifically):
-> 
-> https://lore.kernel.org/dri-devel/20261127-drm-state-readout-v10-0-0259582d45a8@kernel.org/
-> 
+Critical: 0 · High: 0 · Medium: 3 · Low: 0
 
-Yes, I noticed this series earlier, but I think its benefit for the
-IOMMU is limited.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-It is intended to establish the initial state by reading hardware
-registers. In my view, this can help us maintain resources such as
-clocks and power domains during the boot process, and without needing
-to repeatedly perform enable and similar operations on the PHY.
+- [Medium] cs75xx_mdio_probe() (drivers/net/mdio/mdio-cs75xx.c:96-98)
+  keeps whatever MDC prescaler is in PER_MDIO_CFG[31:16] and never…
+- [Medium] When cs75xx_mdio_wait() (drivers/net/mdio/mdio-cs75xx.c:31-41)
+  times out, it returns -ETIMEDOUT and leaves the hardware alone.
+- [Medium] net: mdio: cs75xx_mdio_wait() uses 1 us sleep in
+  readl_poll_timeout()
 
-And once the IOMMU operations described above are justified, the two
-could perhaps be combined in some way.
+--
 
-> Greetings,
-> 
-> -- Sebastian
+net: mdio: Add Cortina CS7542 bus controller
+
+This adds a platform driver for the Cortina CS7542 MDIO controller that
+supports Clause 22 reads and writes. Probe enables the APB clock and
+switches the controller to manual mode, keeping the firmware-configured
+MDC prescaler. Bus allocation and registration use managed helpers.
+
+> diff --git a/drivers/net/mdio/mdio-cs75xx.c b/drivers/net/mdio/mdio-cs75xx.c
+> new file mode 100644
+> index 0000000000000..0405723eb7932
+> --- /dev/null
+> +++ b/drivers/net/mdio/mdio-cs75xx.c
+
+[ ... ]
+
+> +static int cs75xx_mdio_wait(struct cs75xx_mdio *priv)
+> +{
+> +	u32 val;
+> +	int ret;
+> +
+> +	ret = readl_poll_timeout(priv->base + PER_MDIO_CTRL, val,
+> +				 val & MDIO_CTRL_DONE, 1, CS75XX_MDIO_TIMEOUT_US);
+> +	if (!ret)
+> +		writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
+> +	return ret;
+> +}
+> +
+> +static int cs75xx_mdio_read(struct mii_bus *bus, int phy, int reg)
+> +{
+> +	struct cs75xx_mdio *priv = bus->priv;
+> +	int ret;
+> +
+> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
+> +	writel(MDIO_ADDR_READ | FIELD_PREP(MDIO_ADDR_REG, reg) |
+> +	       FIELD_PREP(MDIO_ADDR_PHY, phy), priv->base + PER_MDIO_ADDR);
+> +	writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
+> +	ret = cs75xx_mdio_wait(priv);
+> +	if (ret)
+> +		return ret;
+> +	return readl(priv->base + PER_MDIO_RDDATA) & 0xffff;
+> +}
+
+[Severity: Medium]
+cs75xx_mdio_wait() passes a sleep_us of 1 to readl_poll_timeout().
+In poll_timeout_us() a non-zero sleep turns into
+usleep_range((sleep_us >> 2) + 1, sleep_us), which here becomes
+usleep_range(1, 1).
+
+With min == max, usleep_range_state() computes a delta of 0. Every
+poll iteration therefore arms an exact-deadline 1 us hrtimer with no
+slack for coalescing, and then schedules out.
+
+The first poll right after MDIO_CTRL_START will always see
+MDIO_CTRL_DONE clear. The binding keeps the preamble, so a Clause 22
+frame is 64 MDC cycles. That is at least 25.6 us at 2.5 MHz, and
+longer with a slower firmware prescaler.
+
+As a result, every cs75xx_mdio_read() and cs75xx_mdio_write() goes
+through a run of back-to-back 1 us sleeps. Each one costs a clockevent
+reprogram, a timer interrupt and a wakeup. On a timeout that could be
+up to roughly 10,000 of them within CS75XX_MDIO_TIMEOUT_US.
+
+This matters because the path runs on every PHY access. That includes
+probe-time bus scanning and the once-a-second phy_state_machine()
+polling for each PHY on the bus.
+
+The comment above fsleep() in include/linux/delay.h notes that
+hrtimer-based sleeps are not worth it at or below about 10 us. Most
+drivers under drivers/net/mdio/ poll with an interval of 10 us or
+more.
+
+Would a sleep of 10 to 20 us work for this controller, given the
+expected frame time at the inherited MDC rate? Or is there a reason
+the 1 us interval is needed here?
+
+[Severity: Medium]
+What happens to the in-flight transaction when cs75xx_mdio_wait() times
+out? It returns -ETIMEDOUT but does not abort the transfer, wait for it to
+finish, or reset the engine. The controller may still be shifting the
+frame out.
+
+The next cs75xx_mdio_read() or cs75xx_mdio_write() does not check that the
+controller is idle first. It clears DONE, rewrites PER_MDIO_ADDR (and
+PER_MDIO_WRDATA for writes), then sets START. If the earlier transaction
+finishes after that DONE clear:
+
+  cs75xx_mdio_read(bus, phyA, regA)
+    cs75xx_mdio_wait() -> -ETIMEDOUT, transfer still running
+
+  cs75xx_mdio_read(bus, phyB, regB)
+    writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
+    writel(... phyB/regB ..., priv->base + PER_MDIO_ADDR);
+    writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
+                          <- phyA/regA transfer finishes, DONE set again
+    cs75xx_mdio_wait() -> returns 0 immediately
+    readl(priv->base + PER_MDIO_RDDATA) -> phyA/regA data
+
+Could phylib then get the RDDATA from the earlier transaction as a valid
+value for phyB/regB? In the same way, cs75xx_mdio_write() could return 0
+for a write that never went out. Rewriting ADDR/WRDATA while the shifter
+is busy might also corrupt the frame on the wire. This assumes DONE is
+write-1-to-clear and that START has no effect while busy.
+
+The inherited 16-bit prescaler makes this plausible. A large divisor can
+slow MDC enough that a 64-bit Clause 22 frame takes longer than
+CS75XX_MDIO_TIMEOUT_US (10 ms).
+
+The commit message says:
+
+    Report timeout errors directly without tracking a pending transaction.
+
+That suggests nothing returns the controller to idle after a timeout.
+
+Probe has a similar gap. It sets MDIO_CFG_MANUAL and clears DONE without
+waiting for any auto-poll cycle that firmware may have left running.
+
+Other MDIO drivers wait for idle before issuing a command.
+ipq4019_mdio_read_c22() calls ipq4019_mdio_wait_busy() first, and
+mscc_miim_read()/mscc_miim_write() call mscc_miim_wait_pending(). Does
+this driver need a similar idle check, or an abort on timeout?
+
+> +
+> +static int cs75xx_mdio_write(struct mii_bus *bus, int phy, int reg, u16 val)
+> +{
+
+[ ... ]
+
+> +	clk = devm_clk_get_enabled(dev, NULL);
+> +	if (IS_ERR(clk))
+> +		return dev_err_probe(dev, PTR_ERR(clk),
+> +				     "failed to enable APB clock\n");
+> +
+> +	/*
+> +	 * Select software-initiated accesses instead of automatic PHY polling.
+> +	 * Read-modify-write preserves the firmware MDC prescaler in bits 31:16.
+> +	 */
+> +	cfg = readl(priv->base + PER_MDIO_CFG);
+> +	cfg |= MDIO_CFG_MANUAL;
+> +	writel(cfg, priv->base + PER_MDIO_CFG);
+> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
+
+[Severity: Medium]
+Does anything make sure the prescaler inherited in PER_MDIO_CFG bits
+31:16 gives a usable MDC? The APB clock is enabled, but clk_get_rate() is
+never called. The driver therefore cannot tell whether the resulting MDC
+is within the 2.5 MHz Clause 22 limit.
+
+In several cases MDC is just whatever those bits hold:
+
+  - the bootloader never set up MDIO
+  - a kexec'd kernel inherited a different value
+  - CFG was reset
+
+If MDC is too fast, PHY accesses could be silently wrong. If it is too
+slow, every access could time out. There are also no PM callbacks to
+restore CFG or MDIO_CFG_MANUAL if register context is lost.
+
+The companion patch "dt-bindings: net: Add Cortina CS7542 MDIO controller"
+describes a "programmable 16-bit MDC prescaler". It references mdio.yaml
+and disables only suppress-preamble. With unevaluatedProperties: false, a
+DT that sets clock-frequency from mdio.yaml would still pass validation.
+This driver then ignores that property and prints no message.
+
+The commit message says:
+
+    The firmware MDC prescaler is preserved; no clock-rate or divisor
+    programming is introduced.
+
+So leaving the divisor alone is a deliberate choice. If so, should the
+binding also disallow clock-frequency, as it already does for
+suppress-preamble? And should probe at least warn when the APB rate and
+prescaler give an out-of-spec MDC?
 
 -- 
-Best, 
-Chaoyi
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-b4-cs7542-mdio-v5-0-c9b9b51bf58d%40gmail.com
