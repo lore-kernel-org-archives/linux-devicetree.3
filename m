@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796482136;
-	b=iIsM1d4OOIcUdhSclr0BNbXwENhtgP6Jg2LzHB56HnEUpsZqRtaABDJc7WcBY9eGHg/9
-	 EVH/j4I3GoQI+sgajhFfMqHcYZIXBrCfWQW6kLi57w6kRMhmS7DVw+hRCZEu36/IWUDA+
-	 DGrOLysUU4bz5Jn+ZGshrA1RzS+ToFwRwAr43HutjXZT3X9I7+NfiId6T3Y4mcdSkabDA
-	 IimVAi1lR8GSGxB+EbHAnwomJYbKXNuByBoxpRYExG4FVyufefI+zOL79dy4lttjzvdO5
-	 gZxapDzpA2GZ/0Jejz7HV3TTMcH1ObWH1WOxSilI4IB9hLuU95laPdijgawD+ywWEug==
+	t=1796482277;
+	b=1pvXA8/HaKlx1m8qpOjtWcaI5E038rofl7PUN9CzeHiHEzhs3qTgjrrr0l9AStUZxyVQ
+	 dK2tpfVx8b4IGpqLeVQnGvXpsx2BXhB7NkVZ0Uz532uAC2HPH1t5ShnCS/y1fL2AWbGlg
+	 NKG5bztBxuNXKQNySbac5dHzOi/BieukAMXIDsLscVXCc1tUjw9GzWZdSI0oHSjxc5qEG
+	 Xhvs7k+RflQ0Dam9wrTHS6rPhXEPyo1W10n2omJr/GxN4nCNldkTzsL9iIgkMDmT891nk
+	 kYVXrRL3DwPQvU/SNXMUwqD2wgIJeE08fHqau+yWjqu4IvNYiSijaGvPDVML18wtOwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796482136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796482277;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=BhtFnOEwsZdjft8VIZejr8cVGcW3fND/45yQsQgwV7c=;
-	b=BHmo3CWxso4wkcxVt0/yAzfmPHAWkm0/vexA7xycxfZzKemD/3oGz8+qqxe8erpxyOdL
-	 i1ggQiHqyIMFgbpY3onvxNS1JZoCnVhHsaHB7x3I4IYdoC9YqkxsIWbxdvSYfTJsnD9uq
-	 RywL48s63NNRFLD4Gk2AuExdEnSVWs+jGmaXFXEirGkVGBkukr392Z/0igIg3m9XQYlyq
-	 tUO1shFXStUaFVdUtZkfUzS9sKhYZK3UyGeBJ4ck0ekY6BoTgLuEexZfuqPCbCl29Melk
-	 R/eQervyLWzaxUBMUjC5TRGqFhVqfPtSFNOUHHozvutLMVHwT/q0ZNrOgs34xc2lQAw==
+	bh=oLVRWJ+w40kGUFwVnnT/LfnE0kffritF6IXmd9hIoZU=;
+	b=jdHyTJ/jTZSQUKunlomgjdTI4jMebLt4V/+pr0uTXjVi+kQirepoNHlRcISXjYsSsTBG
+	 n9sHpMfl41bNJEi9OwPw7tiqdoWhdfoxKjGeFekKAjmWb/l/MX0sXBw4kx453hwMGtIXf
+	 laoW2m1SRE25W1bk1GND+QDHAFxlYmMasnK4sVPZOtazB6I7QwXkgX96qXqk8nfIp/W8/
+	 NaWG4IpGEVOgOHVTb4exmdWXbhkD3PDWM4zjvzN+QJ6JVxC+6pGG4pLxOz8o338JyZwKD
+	 BclRvsqsxpIY1Bg+nNOz1I45RLb+8Aj5f6vygwW/IHMTja+b2yOI+0FglzNV4pL5lyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2n8sTyN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNsc4uCj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F990606A322;
-	Sat,  5 Dec 2026 14:48:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282DE606A322;
+	Sat,  5 Dec 2026 14:51:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2n8sTyN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA29D1F00936;
-	Sat,  5 Dec 2026 14:48:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNsc4uCj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 016C91F00A10;
+	Sat,  5 Dec 2026 14:51:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796482135;
-	bh=BhtFnOEwsZdjft8VIZejr8cVGcW3fND/45yQsQgwV7c=;
+	s=k20260515; t=1796482277;
+	bh=oLVRWJ+w40kGUFwVnnT/LfnE0kffritF6IXmd9hIoZU=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=R2n8sTyN0pURBpOHaNKXtou4mRsxEIP8rF3663t6IB2U5Y/W777grfwfUu3mDAUkP
-	 KDNnZRcYlAo1Tff5mfE5zzv34Zkh4JHkn1VDREFMAg/ECYkb615KZScOzuqo+HBHZJ
-	 oTBCNnrFip/JV0LoOI/LIGoJFZb8+vajFyV7iLHN4x9L6naAmd+vTe6z6QXXQBFVp7
-	 qDQtKXSOKctnh50F827PVfnCXbEaatvV4+aVD+Ge7nVfAo/v6i7CbIUZGx6jCSC7lt
-	 dPLvfpfKMgpmUMp8EyGJEzvO843oFz3v9YWLeoiyqB2WitdxNxbY54iPC8W9o5hZLt
-	 VUW9ULtpVcdkA==
-Message-ID: <cdf8bf24-de60-47d8-ba6c-2d84a4eabe17@kernel.org>
-Date: Sat, 5 Dec 2026 15:48:37 +0100
+	b=MNsc4uCj7WRc5XJ9uVlFIFgvhroABMyXmjSn+pJPVLSdi1RRIw5c4toaZsl7dCxSh
+	 n5/J2H1WlsNYsJRho4WUpfpDvk5Len3zLX76d1SNEufA6wmF7gqWpBA4IK9rWhSixi
+	 XIhxKusNoOd1vDmmzYD43QZwhltScu4LC8NCJKQS9/YRPCyvILpcrXbxLFohivPqqv
+	 lOX8BcX0jIh6axiE3Ij1fkzq1A0taKIAG3THGK5xjuYLvRGsWi0WvEWZMsN+PStlXv
+	 Lq0SZK3D1hWOecWac7Q570yf4vGDbOBRTc1s6N8z6Uy1dVubqxS8zCVbQNWoV3bgmy
+	 qCXh1i8yuWYKw==
+Message-ID: <aaf06f08-845e-4db1-b73d-cfa853d456c8@kernel.org>
+Date: Sat, 5 Dec 2026 15:50:58 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,8 +52,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] dt-bindings: bluetooth: qcom,wcn7861-bt: add
- binding
+Subject: Re: [PATCH v2 2/2] Bluetooth: hci_qca: add WCN7861
 To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>,
  Marcel Holtmann <marcel@holtmann.org>,
  Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
@@ -63,7 +62,7 @@ Cc: Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>,
  <conor+dt@kernel.org>, devicetree@vger.kernel.org,
  linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
 References: <20261205050048.2994538-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261205050048.2994538-2-xiaqinghuan@mail.ustc.edu.cn>
+ <20261205050048.2994538-3-xiaqinghuan@mail.ustc.edu.cn>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -109,35 +108,24 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261205050048.2994538-2-xiaqinghuan@mail.ustc.edu.cn>
+In-Reply-To: <20261205050048.2994538-3-xiaqinghuan@mail.ustc.edu.cn>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 05/12/2026 06:00, Qianhui Xu wrote:
-> WCN7861 is wired as a serial device and speaks the same UART protocol as
-> the WCN7850, but it ships its own firmware images, so boards carry a
-> dedicated compatible rather than falling back to qcom,wcn7850-bt.  Without
-
-You cannot use the same compatible, so I understand you speak about
-fallback, but then why it cannot use same fallback since driver code is
-THE SAME?
-
-> a schema, devicetrees using that compatible fail validation with "failed
-> to match any schema", and the regulator requirements go unchecked.
-
-Drop this part, irrelevant.
-
-
+> WCN7861 is a UART-attached controller that uses the same setup and
+> firmware download sequence as the WCN7850.  It ships its own firmware
+> images and PMU rails, so boards describe it with a dedicated compatible;
+> without a match entry the serdev driver never probes and the controller
+> stays unconfigured.
 > 
-> The example uses max-speed = <3200000>, which qca_get_baudrate_value()
-> maps to QCA_BAUDRATE_3200000; an unsupported value such as 8000000 falls
-> through to its default and programs the controller at 115200.
-> 
-> make dt_binding_check DT_SCHEMA_FILES=qcom,wcn7861-bt.yaml passes.
+> Reuse qca_soc_data_wcn7850 for it.  The firmware files are taken from the
+> firmware-name property in the device tree, which boards already provide,
+> so no new soc_type is required here.
 
-Drop this part. Do not put to commit msgs obvious things, like that you
-built some C code or run completely standard and expected process like
-checking bindings with dtschema.
+v1 was sent three hours before. I think you just keep ignoring our
+feedback - you were told multiple times you send too many versions the
+same day.
 
 Best regards,
 Krzysztof
