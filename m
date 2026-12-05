@@ -1,55 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796508600;
-	b=c9yEub46x/6z8BwbktPXqKBl663p4LmrAU0fiXC0gqOgKR+aiUx4Usd+tcAPe6mmSEX5
-	 BcqKfLtLEqM8qU3w0cINcTUFUyFaNk2G3DOR9clLaTp3/ugAtfZOqnamOG8g5IFUHq2Uq
-	 n1mwWZncqOk2GsVpP2M3MXystkKTX/HKTN1Lh5PzOOYjy56fsCMMffCA4B+sdlXN7VXyY
-	 H+W4BRdNjG+6v/Ps61a5/TYRkSVsEF30ipjVuoBDQdo/7sp/qUGDIA9YuOGHVLjb5P05P
-	 BYeJbMm0Yyta484cJJsvujJr++u80ieB3pM1olrQrofnkrdt8wudVfUyW2sA6gLpsHA==
+	t=1796509331;
+	b=opavDBhZvzYbe9+Oa2/kD/XsLa/fxYMLJYzXKdWFS0m8BR7/DJ+5NWWgX/PlAQ3IKU0k
+	 M5pQCmHzdHKPVraqMMqsIiV6woln1LIDOROv7Wo00uH6VWfWm0jRqqw+2dG+phrKO9jrT
+	 VTK5NOikjQ6cCOSsqemndGCqfuU90wTNRjIVC/Jz2cCoQju2tg1DTRlcAZkIjBmm9ACip
+	 +BHKqzjWP0v4n+FWVPLZv1U+VKaRDI3PW/Shnqmmg32wk7Wds3kQe+r49zq7vier1joQB
+	 xYTswiRtSSXpF+pVbL0TyyU5UULr4NIVBQyOnoVScy7Y01FSTQojpGZmc/uWpFIY9ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796508600;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sCouXozGUxu6MGhHV2ZiZYyCl1GGVe3KiYLFRlZLXDo=;
-	b=TwFZTig4j318ohcdUmPSYCn5qCd8c37HmSzW1iWqAueLaRZJedLNwytfCMeqS2DROGeq
-	 6kAftt/kQ/FBeiJa9+Mn+Xf6qKZLWkSqkSrBPHojuieIscanUNtHzfF+S0Rk2bh2yXG4Y
-	 jgJv/6nHa59uVhIV357adMYJj25fOrYoRzf7cA347EBSakK3JYzmBjqexzTTgx9m5AzSO
-	 ExkbxkcsrICdAT9NaghnzbRxUb6pWxVYx+va23Mz8d8toVXVbVrw/8bS6G77b4BFl6nFE
-	 wawotPK+iK0j+IPK1L13mPFEVm76GAM/wqyrGhvmsC/WcslSB3QIZie3kEqVl8/QM9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796509331;
+	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=ysstyB+xDxd6FmNPYLoKpxvUqEL/3vpb7r0arjr8P/I=;
+	b=2ONqMOK/fBtnUKHGMI+t79zwYqCack+hoikMp9hlg2ar0Pm4kDRnGEpPnVCgafyTgH4p
+	 QWFcO7iZRFXdYLXEWWGVh3oovLjBGagFNVU7DYVutz80c5Nk9vo78Q7qrUfAt8BN+tJF4
+	 g5qMNCGu6czoVUs1RGTaVE5+1hxLQMsShID0sP/wd7krSAA/LtWVJNUCOy5/JyqGqsTNT
+	 iw6suYBrfkLmXuSph1C8k8EQkAUlVHFlSqUVT4GG7SLZ/Q8Ar1v8kW26yBB6FhYg1+BoD
+	 O1TFBCG28LdmrzFAUMbxEeVgmZul5Qd6U1PhP6a0N7Y4nFM0jf6HptXydfbKqZiQliA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPKxeFph;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 348EE606A31F
-	for <devicetree@vger.kernel.org>; Sat,  5 Dec 2026 22:09:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPKxeFph
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A395A1F00936;
-	Sat,  5 Dec 2026 22:09:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796508599;
-	bh=sCouXozGUxu6MGhHV2ZiZYyCl1GGVe3KiYLFRlZLXDo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oPKxeFpha1j5AOA2LkQghXFEtnk3WGMXumQdHwhz4TWpGesMREYmfb0ZfEpbkyg2u
-	 cqJyp9WmLWScHlKT+e4W9bPNtQVOP3LmgWX6iGBm/KybkG/6vehXwTvXuGoPZfETbY
-	 x9N9FDJ7OmpcUPK1HuV0pMuRJJrV7LeYz9aMak1Jdb0vCqpWrdeCP/jKSryxv1lpXh
-	 5QxE6XKwWc1wl0vOot2dMN+TI6wiTFim9YHBB2cRb4hz2/deoAwQDMIsVerm1D+Dt8
-	 mfQcxIuJNFduldiW3o2lVaxdAzO2Kj8yBFmoxH8VdGcXbhB+vlPX1HFB+YT59h3Qeq
-	 eCT2gQhXrosdg==
-Message-ID: <sashiko-outbox-251956@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: sm7125-samsung: enable remoteprocs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Erikas Bitovtas" <erikas99876@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261206-sm7125-samsung-remoteprocs-v1-1-0388e5483ecd@gmail.com>
-References: <20261206-sm7125-samsung-remoteprocs-v1-1-0388e5483ecd@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 22:09:59 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D1B606A335;
+	Sat,  5 Dec 2026 22:22:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F24301F0092B;
+	Sat,  5 Dec 2026 22:22:10 +0000 (UTC)
+Received: by venus (Postfix, from userid 1000)
+	id 88758182060; Sat, 05 Dec 2026 23:22:09 +0100 (CET)
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Kaustabh Chakraborty <kauschluss@disroot.org>, 
+ =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Yassine Oudjana <y.oudjana@protonmail.com>
+In-Reply-To: <20261128-s2mu106-fg-v2-0-2c3142e05aaf@gmail.com>
+References: <20261128-s2mu106-fg-v2-0-2c3142e05aaf@gmail.com>
+Subject: Re: [PATCH v2 0/3] power: supply: s2mu005-battery: add S2MU106
+Message-Id: <179650932954.293755.501902174425823619.b4-ty@b4>
+Date: Sat, 05 Dec 2026 23:22:09 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,59 +51,34 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] arm64: dts: qcom: commit message omits venus firmware-name
-  overrides
-- [Low] arm64: dts: qcom: sm7125-samsung: omit qcom,gsi-loader on
-  enabled IPA node
---
 
-commit 930ddcea4e803ccea6e1ecd4385e25ded0c11545
-Author: Erikas Bitovtas <erikas99876@gmail.com>
+On Sat, 28 Nov 2026 01:32:52 +0300, Adil Hüsrev Tepe wrote:
+> Add the Samsung S2MU106 fuel gauge (found on the Samsung Galaxy XCover5,
+> Exynos850) to the s2mu005-battery driver. It has the same direct
+> voltage, current and state-of-charge registers as the S2MU005 but no
+> MONOUT averaging, so it gets its own compatible and match data. The
+> XCover5 does not wire the gauge's alert line, hence patch 2.
+> 
+> This supersedes the standalone s2mu106-fuelgauge series [1], as asked
+> by Kaustabh and Krzysztof.
+> 
+> [...]
 
-> arm64: dts: qcom: sm7125-samsung: enable remoteprocs
->
-> Enable ADSP, IPA, MPSS remoteproc nodes for Samsung Galaxy A52 and
-> A72, and list firmwares needed for them.
->
-> Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
+Applied, thanks!
 
-[Severity: Low]
-Should the commit message also mention the firmware-name overrides added
-for &venus in sm7125-samsung-a52q.dts and sm7125-samsung-a72q.dts, as
-well as the memory-region wiring in sm7125-samsung-common.dtsi?
+[1/3] dt-bindings: power: supply: samsung,s2mu005-fuel-gauge: add S2MU106
+      commit: 612015e94293d73cfcd9d169f1acd6e7fa825c73
+[2/3] power: supply: s2mu005-battery: make the alert interrupt optional
+      commit: f6bff06f4add3046cec79ec29063e67eb2896aea
+[3/3] power: supply: s2mu005-battery: add S2MU106 support
+      commit: d32fe444d7d1625c229dc2be345b96a81848c821
 
-Venus is mentioned only below the --- separator, which git am strips
-when applying the patch.  Also, venus has no status =3D "disabled" in
-sc7180.dtsi, so this patch overrides its firmware-name rather than
-enabling it.
+Best regards,
+-- 
+Sebastian Reichel <sebastian.reichel@collabora.com>
 
-[ ... ]
-
-> diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi b/arch/a=
-rm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-> index 59ef4921f31e9..d432a49d44ea6 100644
-> --- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-> @@ -379,6 +379,10 @@ &dispcc {
->  	status =3D "disabled";
->  };
-> =20
-> +&ipa {
-> +	memory-region =3D <&ipa_fw_mem>;
-> +};
-> +
-
-[Severity: Low]
-Should &ipa also set qcom,gsi-loader =3D "self" here?
-
-sc7180.dtsi does not define qcom,gsi-loader on the base IPA node.
-Documentation/devicetree/bindings/net/qcom,ipa.yaml documents omitting
-qcom,gsi-loader as deprecated legacy behavior, even though
-ipa_firmware_loader() still falls back to IPA_LOADER_SELF.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-sm7125-sam=
-sung-remoteprocs-v1-1-0388e5483ecd@gmail.com?part=3D1
