@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796577818;
-	b=llSLQijtyg4J47kdA2WSordPE4ACWTQaJ2RWF0XxmbCR/PdFodmZdfI54HCCScafr6VG
-	 NQD2ursCpuxX75L8DkDwm3WvzC0dS5H3nfJUrShZtZGfSDZFW5IzRQHK9i4f78wN5suGN
-	 22B6UjWifrpIFUyqXjVWT+7Q7+kyMHduM6QoZTwP4oWsHDnuOi5Ak4RZ/YM3mM9jLOYF2
-	 Q8meMnAUSIRAaRgs4F3dr+cHTQgrHgC+6rSjj4wV1++nV0Xif3cza6QnvqoCqSYOtZ1js
-	 dXFeiF6XN3snFFuJJ68ZBIuvpHwO+5Faq7mlhMQC8k/wVGdG1+oejEN9ZWn/8ovzX+A==
+	t=1796577819;
+	b=EsaVRpkjN5F0EpIdC9mB8ongQwZENltiRw17RKgHUFdr7BfKM4NGCvPgOKgl6mfE0MPb
+	 AEsEEFgt5KZKht3HCuYfgYDohZgOsantcl5BcttcnT0KFDSnjDs8FKI1/RRlgxYFnJzfx
+	 gx36Jw7+DfUgw0at3bEyl1M0yK/Ys07fD2gMjkZZsuGgEW4RR4L873VYxNr9KT2aOFee4
+	 KtBQOn2Re4WtdzV/1KwmCgKRFts3WU+jFyy11xjqpsavAyx22BOv8mT8+5W83ufIiM0gD
+	 8szWycMm1idCbkzVYHyNCNZroxO+g655bvYpyDmjztL78Wh9PoZiE6mlQGTCYbUXt3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796577818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577819;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MH9x3fwkcDOCuORI1WIBZeRZWjaVSixLMat/53M0tf8=;
-	b=SaqoOBV01YMoNgBKTiRJFJffBol3PacnrOhkcDDOOX44UKUuLjHdatk+7u3D1alqOB5w
-	 xBIbNDOKp3AORrpqJey4YYONhZK1qSvkgpWLjZYtxqUVkuC11b6TGERP4AW1zEQxwNAqg
-	 XHzrnkiKV8kX83CtW8WeJPk96ayEGwUQoL+5WK4crJKnmvl/3uX8IDZW58oSprxck5biz
-	 ciI4Z+2nin2iGB42ivpt4TKMrzbTm5Y+xSbiLghU+sWjjmPWKiPznD70HE6t8oJNfIC7b
-	 Hm7HRoVKKGZSuITfi6pP/VKAPAZy7d5Mfkq2e8MZKz5yGkn54EtdDoLzuTD2BpkGIyg==
+	bh=Id6a8ChnthhsyyIXKkz1hwtbr0mXeTcc/NWS4G5JHhs=;
+	b=rZxZZHpdF4S9gqArpURAwqZBb9H+O48piLgjuls+oibJ3w87U0PTWNaoMpATE5zOFnyg
+	 vI8Y4z+kESMwpg/Krd5QfQRb2XlZTktfmf63p+RMEc/6E9MrdfIUB3tEhctDWlOOoG50S
+	 K1vkqxJXzYeUEw3Bc9UQCKJCkQfJB4OOVUg8rumdO97vKHgkhXISRMbnnJYGjekTY6x1e
+	 azF7TdaScmEPD+3XXs47XDyDnfFGzWs9n9Pzix4nwbIkHlz++iVQxBE6HPpmX/96PUdsD
+	 misQH3Tr3fQWWaNI3YJwyApwT34/TsqaBwhO0z1Qaa0orIT/jwXFoZ+0KVrBcyKoVug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtU0s4mr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YN9Lw1KK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65428606A326
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 17:23:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 604CD606A321
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 17:23:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtU0s4mr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B1091F0092B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YN9Lw1KK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7EFB1F0092B;
 	Sun,  6 Dec 2026 17:23:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796577818;
-	bh=MH9x3fwkcDOCuORI1WIBZeRZWjaVSixLMat/53M0tf8=;
+	bh=Id6a8ChnthhsyyIXKkz1hwtbr0mXeTcc/NWS4G5JHhs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LtU0s4mr8FSo5qyBJqw0EDfoUQP/Yy3wqdDS5k9Y62hitksJgu/g+BuDnJQoPuor2
-	 iJpG3ZcFNtmaIdXlYQihXUU/8cZum8mbzbZvTDgjQ/bAYR7pntZXjmaJpZBhmptDwo
-	 hIFNoKWela6uzB0BD8wuYlzruDIW21YCg72EpIUi9V3indGiaPlH9pMADrWBoFL6sH
-	 URXqX9vLbA7WlL0sA2eQba02ro60OHG++OUJvqoJbXFsMikfHBemD0dA5tHE1t9k9h
-	 8azaxiwEoX8yy0sTFFA+FGTPBKkRCc0W2RML//YvWYMpCd6BMNVjpdZ8fWTiittJDc
-	 Jz5rrguSf62gg==
-Message-ID: <sashiko-outbox-252641@kernel.org>
+	b=YN9Lw1KKlzMR/xiL1sY4NSc7BWBfr6g4g/z2TSL4WGSpnEUyExytCx4BArK2RyFd5
+	 82Pud0WZqos0ip/Ag2w4O0wLFJupTarpu1Hc6YK7Uzb7wdyQ7jQ6ikqZlRlUYDnqAO
+	 SY2U0CTbofI2hLNhAUyJq5OkORGELnGZMIQ68ag/I1NsvrehcW1ATXYX+QXPVKzWp5
+	 TVHXpdn3xHLllL65M+XZZf7b9enLXx1n0fX2qBmZDva8u2ljvD/slKPnzUVF3/RRq9
+	 yWhXUDlt2lxufWz38Q2Y78GketZ8F+VrUl+nGdQ9lRD9M0Z921602zYH27ewVhm8MA
+	 BpSRVbozjyF7A==
+Message-ID: <sashiko-outbox-252642@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 10/13] dt-bindings: net: mediatek,net: add
- ralink,rt2880-eth
+Subject: Re: [PATCH net-next 11/13] net: ethernet: mtk_eth_soc: add RT2880
+ support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ho Jie Feng" <hjf3108@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261205172152.3142989-11-hjf3108@gmail.com>
+In-Reply-To: <20261205172152.3142989-12-hjf3108@gmail.com>
 References: <20261205172152.3142989-1-hjf3108@gmail.com>
- <20261205172152.3142989-11-hjf3108@gmail.com>
+ <20261205172152.3142989-12-hjf3108@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 17:23:37 +0000
+Date: Sun, 06 Dec 2026 17:23:38 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,48 +63,62 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: net: mediatek,net: omit wed-pcie/sram/infracfg bans
-  on rt2880
+- [Medium] net: mtk_eth_soc: mtk_napi_rx() aliases RT_FE_GLO_CFG via
+  MTK_INT_STATUS2
 --
 
-commit e023b0927272cfeb67ff72fb1ca87c8bc9f3b836
+commit 397351e589bd0107ee20b210331628757b7a3092
 Author: Ho Jie Feng <hjf3108@gmail.com>
 
-dt-bindings: net: mediatek,net: add ralink,rt2880-eth
+net: ethernet: mtk_eth_soc: add RT2880 support
 
-This commit adds the ralink,rt2880-eth compatible to the MediaTek
-Ethernet binding, reusing the RT3883 limits and the Ralink ethsys and
-WED exclusions.
+This commit adds RT2880 SoC support to mtk_eth_soc, reusing the RT3883
+register map and capabilities with checksum offload disabled and a
+128-entry PSE free queue configuration.
 
-> diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Do=
-cumentation/devicetree/bindings/net/mediatek,net.yaml
-> index 5c3ec3b3a4833..97eb4229dec8a 100644
-> --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/et=
+hernet/mediatek/mtk_eth_soc.c
+> index 33750f6b5456b..d442c33ee8d14 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 
 [ ... ]
 
-> @@ -475,6 +478,7 @@ allOf:
->          compatible:
->            contains:
->              enum:
-> +              - ralink,rt2880-eth
->                - ralink,rt3883-eth
->                - ralink,rt5350-eth
->      then:
+> @@ -5840,6 +5844,31 @@ static const struct mtk_soc_data mt7988_data =3D {
+>  	},
+>  };
+> =20
+> +static const struct mtk_soc_data rt2880_data =3D {
+> +	.reg_map =3D &rt2880_reg_map,
+> +	.caps =3D RT3883_CAPS,
 
-[Severity: Low]
-Should this Ralink block also disallow mediatek,wed-pcie, sram, and
-mediatek,infracfg?
+[Severity: Medium]
+Can mtk_napi_rx() clobber RT_FE_GLO_CFG on RT2880?
 
-Its then: block only sets mediatek,ethsys: false and mediatek,wed: false,
-so dtbs_check will not reject mediatek,wed-pcie, sram, or
-mediatek,infracfg on ralink,rt2880-eth (or the other Ralink compatibles)
-even though RT2880 has no WED, SRAM, or infracfg support.
+Unlike mtk_napi_tx(), which checks MTK_HAS_CAPS(eth->soc->caps, MTK_QDMA),
+mtk_napi_rx() calls mtk_handle_status_irq() unconditionally on every RX
+poll.  On RT2880-family SoCs, MTK_INT_STATUS2 (0x08) does not exist and
+aliases RT_FE_GLO_CFG, where rt2880_hw_init() programs RT_US_CYC_CNT:
 
-The other non-WED SoC blocks in this schema (such as mediatek,mt2701-eth
-and mediatek,mt7621-eth) explicitly set all three properties to false.
+drivers/net/ethernet/mediatek/mtk_eth_soc.c:mtk_handle_status_irq() {
+	u32 status2 =3D mtk_r32(eth, MTK_INT_STATUS2);
+
+	if (unlikely(status2 & (MTK_GDM1_AF | MTK_GDM2_AF))) {
+		mtk_stats_update(eth);
+		mtk_w32(eth, (MTK_GDM1_AF | MTK_GDM2_AF),
+			MTK_INT_STATUS2);
+	}
+}
+
+If bit 28 (MTK_GDM1_AF) or bit 29 (MTK_GDM2_AF) is set in RT_FE_GLO_CFG,
+this writes 0x30000000 to offset 0x08, wiping out RT_US_CYC_CNT and other
+fields.  Because RT_FE_GLO_CFG is read/write rather than write-1-to-clear,
+those bits stay set and repeat the overwrite on every later RX poll.
+
+Guarding mtk_handle_status_irq() in mtk_napi_rx() with
+MTK_HAS_CAPS(eth->soc->caps, MTK_QDMA) to match mtk_napi_tx() would avoid
+touching offset 0x08 on RT2880 and RT3883.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205172152.3142=
-989-1-hjf3108@gmail.com?part=3D10
+989-1-hjf3108@gmail.com?part=3D11
