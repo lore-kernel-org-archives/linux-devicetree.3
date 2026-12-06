@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796517098;
-	b=UXHlCxC2UfiKqttdk2npCNCq15yf1ihRYfLCesiDruLI6sKTkZWeekuqRPM9AvPhrJOI
-	 wcQJFEkwupxxeb+UnEuAFTtrIwCCNrf/AIjGKck8XMwbFAhvRfRCF9IssTiJIHZ87rDkM
-	 gZkemtuGc1pjvFArZ5oDbKO9bGUrm+PWWH3iEvagtWMX/IZ7K/H6gg9a8YZeC9Lw+i5aN
-	 tEgif1EGii/OCLMm8XDhEt/bsv5d0Vd7m8MURaMZ9ks4i78IPPSMP4QmFTtrIIX62+whN
-	 zgCKCkFn7rWvkaqRWmx+YTe0+f8j6rqpo1D3NfWNyyiAtcY0ksjp+H5bhf26xauS1Gg==
+	t=1796517511;
+	b=bzX3n1a1DPz+AWJCRNYvmeSmtZ3AHSdrULKi8jgiKPn4t/tOMPBT7CNtK8NDYDQpOHXF
+	 pGpDe32QQ8HveZEfG0Z4UPvojerDLYfft4cY7hB8KhYW6q6GD/cOatE6Np5G4QN3KZ+/n
+	 +UUgzrZvB149t60cBGa5r6bBCyPilXoejW9J0gD4XLJVdx1vEjSS/4w8l6pClvKwHbhlF
+	 JUzqlvo4eJKI5AWsoCLC8qyKMp+AbqC99Q/sq2SrAvYjxCz3jwBKFhjaoMG8Byit1LAlr
+	 vEY/GjJNagbAYkrpUEONw40DYAnbkYFruCWCQnUkrya525Gy4lmQu8O6+1rIN9bWFjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796517098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796517511;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Ic1MTSHOSCPlaxA5KzBMYcHDVo1Rc0rjZR/tA8+ECsw=;
-	b=PxvCBRtdjIdedMidYZilCTr/W2hwczR0pAVKZihO57RttrSnTUuaWtjwX0qomXGJ6BMV
-	 Y/60pZQ/XLvBWXdgl8guoXadwTbHP7GYJ3hHiNwJm8gdVisKqEO+dDq6ExhZ2DIBxHndj
-	 IsCexv/9/+PTlESpaEu57bXzYrjgPqVARsw+dChiseCGenu7X8MTc5sGk/SpAK6hysYHy
-	 zHyxbYwzXFZW4X1bI1JidoNMCmkfis1UAcnsrx9WFBHUbMOOvhQr5e9/PcamDL3YPYPN2
-	 190OF/e14fNrXLL1syMZAaYriup4wDxQZAxNFf/qndAy0oDPfI801DRi2jYpXmTqNSA==
+	bh=V+qtN114yiPpjGKTCe2Ls5vPCikqO9p0xpygJqXGGlg=;
+	b=EpuGLijO7BpGh1Dib9FAraN3yqrMtuwxk2TqxwKRaOTz/08LHRK9QKKeNoodWTVeyE5a
+	 sqrXg1QHEl3qZaIS2lM6pcGoZtpi1sy3AY8VnUTnidikr6dFVafj9Q+1TL6QdsgsKNedw
+	 S3A17YHmf24ciFMhu3Zexfa96aQnZmHpKXX/sYdVnJzNMnhTqriEirJBNZgD4wG4nzlQZ
+	 wiZyfsZA6m65KWriIxFKB9KEyRhwCOP4uJKXWnD1HLPhQh82d2Kzk+P8jr3FwOYRSI61o
+	 LlSQIRL+SXopnTo8+LyR7B7S/6FDdO7BhII4hA+YDDRD4tofQ2MCi3h13iwMK9HlFhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhHDMXX1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLtvDMei;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D81606A31F;
-	Sun,  6 Dec 2026 00:31:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72350606A31F;
+	Sun,  6 Dec 2026 00:38:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhHDMXX1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 524CE1F0092B;
-	Sun,  6 Dec 2026 00:31:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLtvDMei
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAE871F0093B;
+	Sun,  6 Dec 2026 00:38:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796517097;
-	bh=Ic1MTSHOSCPlaxA5KzBMYcHDVo1Rc0rjZR/tA8+ECsw=;
+	s=k20260515; t=1796517511;
+	bh=V+qtN114yiPpjGKTCe2Ls5vPCikqO9p0xpygJqXGGlg=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FhHDMXX1SEy98C3WWtMAmfPCQ2yzIZJq7wovCCv+KpQpMhba/968h6Qov24qzjxRp
-	 fPvrbYFOYgGzG43gjDwH9GSO55yTFql/X7to975B2TwI9oQ5WC7M0ABqd5gUMvsJkN
-	 9fgwEh+gycwWnqtW3k0y+y972pQin7eR5afC1HXJVy8ZPYsN9B3gLUo7pA3TRfXNMV
-	 Qh/hz90BE/vyvLFErdaLZMJ5Dbx70husJjDFOXFDE/OVbzGZkS95mKQu/TPQbmAeSH
-	 87QqT5NrJD6eUAtlgpGB198hmjQckDAv/CXK9JzQdRkVk6tw2jTh5c9jhwm4Mvt6zg
-	 CjSKTTKm0lEJg==
-Date: Sun, 6 Dec 2026 00:31:34 +0000
+	b=kLtvDMeiWDS2CKOA99iEwJJuCfxbMZV+UHvAjAoWJZWUhWjOzKW26IUfHTaNrL1hl
+	 h1+cpSguNUjKQTdGZ/WDyqJQpcQumezvrsAKYpgyJlNN0gzRNr2ZL07UII1A3DqX+q
+	 0dWNei2udTkYtZSrhu5TWmLphM8+cV6w5ripNqX4y1qQ6xlxRcE3GiRBwI0eTjYIAt
+	 npYfdT+Lqs2r/Xs4QOMSXxH9CHE1ZcGiDhJ5Y0hsd5jI5J1qbRb0S8f/ePs5XfWoTr
+	 rWEx1kfrp0LpGyOl6ZBOC7A3m+LVWIH6rnar7brQsRga5ERX4QCw0sfLcErAb7p8Ig
+	 lM1EL/oCE/hLA==
+Date: Sun, 6 Dec 2026 00:38:23 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux@analog.com, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Arnd
- Bergmann <arnd@arndb.de>
-Subject: Re: [PATCH v2 11/11] iio: adc: ad7793: add firmware support
-Message-ID: <20261206003134.10525eef@jic23-hlaptop>
-In-Reply-To: <20261202-iio-adi-legacy-platdata-v2-11-0fd64abe73f4@analog.com>
-References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
-	<20261202-iio-adi-legacy-platdata-v2-11-0fd64abe73f4@analog.com>
+To: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
+ <andy@kernel.org>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: iio: proximity: Add ST STHS34PF80
+ infrared sensor
+Message-ID: <20261206003823.6fbfa424@jic23-hlaptop>
+In-Reply-To: <20261203005055.26666-2-donggeunyoo.kernel@gmail.com>
+References: <20261203005055.26666-1-donggeunyoo.kernel@gmail.com>
+	<20261203005055.26666-2-donggeunyoo.kernel@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -64,37 +64,29 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, 02 Dec 2026 17:05:43 +0000
-Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
+On Thu,  3 Dec 2026 09:50:54 +0900
+Donggeun Yoo <donggeunyoo.kernel@gmail.com> wrote:
 
-> The driver refuses to probe without platform data, which no one can
-> provide anymore. That means the driver can not be used at all on a
-> modern system.
->=20
-> Get the configuration from firmware properties instead, following the
-> binding:
->=20
-> - The reference is REFIN (REFIN1) if refin-supply is present, REFIN2 if
->   refin2-supply is present, and the internal 1.17 V reference otherwise.
->   Parts without an internal reference need refin-supply.
-> - An external clock on the CLK pin is used if given. A 128 kHz clock
->   is divided by 2 internally.
-> - The input buffer stays enabled (as it is at power-up) unless
->   adi,low-source-impedance is set, and unipolar coding is used unless
->   bipolar is set.
-> - The bias voltage generator and the excitation current sources get
->   their own properties.
->=20
-> Also add an OF match table.
->=20
-> Acked-by: Arnd Bergmann <arnd@arndb.de>
-> Signed-off-by: Nuno S=C3=A1 <nuno.sa@analog.com>
-I had nothing to add to Andy's review.
+> The STHS34PF80 is an infrared sensor for presence and motion detection.
+> It has an I2C and a 3-wire SPI interface, an optional interrupt output
+> and a single supply, vdd.
+> 
+> Datasheet: https://www.st.com/resource/en/datasheet/sths34pf80.pdf
+> Assisted-by: LLM
 
-Probably wait on the DT binding getting reviewed before sending v3.
-Looked fine to me, but I still miss things in those!
+Convention on this changed again recently.  Now just add a note on how
+you used the LLM, either below the --- or in the cover letter.
+We no longer want a record in the git log.
+
+> Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
+Other than that, this looks good to me.
+
+Thanks,
 
 Jonathan
+
+
+
