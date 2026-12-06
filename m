@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796577816;
-	b=BgRg/HjGLphqu4BVI7m/F9qL7mRJXO1/QY82LwZDea22YQu0e6Ykzf/iIdRPoDfDoZQY
-	 gqk+0oiQBg9pUJi5ObBXVF4C006ediZ1YMW8SEKetcD/YtskAfHmTYxVAl8L38j6VQXx8
-	 UZa3nLqOhtk9/94QueAxxig/NDj7HwWF22E32s037UElZGQneHfkGkLHzZO/KtSzHM5+x
-	 no2N2i+/nFkhyx3qGtAaUpscoNJXfEYx19NmqgUBOyTo+3ZXfjvBAkI1n8ky2LNn1OUHh
-	 0YxGeFxog5iFgKDC+6h4dRev26y5sOTfdJvFGnFxqvR4vEAZ5k3kQ4OdeVWi2Ur11GQ==
+	t=1796577817;
+	b=zpRN6jnVvS5fM8LTTjX6zA+B/QLZI9ANIfgKiT8Vo4Dy6ao9Cn4l9pFQtypkqHkJ7Mgb
+	 yXHCz96YtKP83lJ3vGzmAx/D2kDIH6UIitD/nZHpCvMzC/wy0fMZqAHvPzFEZgWdiP0bt
+	 jTdDln3BnuHep0fABN9nEmiF0Uaq9AFnaHeMV56e2a2HEl0s4uXEUloNmyQk+cxHsBUBx
+	 tb6J03G2Cp9rQhkOqDPrRZ5oGB9l2UkHczbVpySlT1piptls9H4kcTF+/2rn4BQRZZhJC
+	 +Cf+IFvGMy5xm2kNKjNKAKXioYzhGojwjSdAQV/8HduLuwoNm4Yx5u/SslCtyQGmPHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796577816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577817;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=UU3ex0HXLGKFgUqQdKcHQrBY5oHOikdZ3lJp99quAiE=;
-	b=RWSGGRGZkpo9bMgU6oBoX5liKaPAxT4yc3FirjcMeyoB++VDYDHot3USj3ICMqpqewIc
-	 7FvYF7PFZoT/VR+5LQEeWGUCysvvAd6yDocNCFTUvX1AZhj+N781fYSITEgHP10jh9ZgP
-	 huQho+YxcyR3qSpmqm9ML3eqCL//0C7vWgVJm0Rpz6/E0LN8tHPzlfjgTVm2qSRi/Bp7i
-	 kXd8LOCcdXqH6fr0gVjAVdjLgLzwBEbNEYmY0K8tvV9gC8dNOQUkviGv4lT2kd0tmOezC
-	 Yo6GopIJdioWYbEF+5FFo0d31+tCvFbUPfoBSry2z2+M9smsBg5ZSMN0C2ZrQF3e85A==
+	bh=R188SmE0g5clIDzPj5dr+rwncF/P4fms2If+brtNYug=;
+	b=TIgfuyoxN3U2Tf8NoErZSJBNnsY7oef0xrK3Wnvw7Knx1BgJW7ZSWuEs/UIgF09vUiei
+	 pAV0WoUo4aCyW5gijspGI+9Qrb7M7/5k80b1b/RC/TIMQiuCCfNFzLCboAxWUgM6VKOL4
+	 NBkG77Fjrol117/YeQ/AXqpBRnNIoticV76sgy20rFO5jeP9E5R3+l0HUicBuA4hE+xxR
+	 fjpyXPXlZDT9iULXxUfDOuFVkXNy/qb5I0IJsrqf1pgMZkQdqWcFrRwUce35wwZCHoWLY
+	 9KvHhotiyMqTeV89ROqi5WHJBy12IA3ZvZxnNvLuyIo59v7/sb1IPdb9MXboe5REi0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ot3Fj9VS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQd1JYbT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91638606A324
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 17:23:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CA68606A324
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 17:23:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ot3Fj9VS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339B61F0093B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQd1JYbT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE8751F00A07;
 	Sun,  6 Dec 2026 17:23:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796577816;
-	bh=UU3ex0HXLGKFgUqQdKcHQrBY5oHOikdZ3lJp99quAiE=;
+	s=k20260515; t=1796577817;
+	bh=R188SmE0g5clIDzPj5dr+rwncF/P4fms2If+brtNYug=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ot3Fj9VSvRb1b9jfpExDjKdjEMxd0qupu1XzfLb/GeYbVNLGRKfNGBdPQqzNj1nyV
-	 +qP0cnptk/odI3I6tVIrmYS4Xr+eF2JEiAaCPtZumBlrJFtl6u+AOii+pZ4u+9r+tI
-	 0LX/xYqZceXD+4oesODwLYDffVUb1p2ZA04bviVcc5wY3aY8uQeitgjE/VAfDjMK2b
-	 k5eEMrClHwHZYz44xydPvIyLlojgXweB5zF2FdfYDj/hq4YrHL/BLNH93k7CT7ShWS
-	 zRLbq0C95JH+On1DHCURN6rZTpB7HXW6IaAnMpr2J3/XiFriD2SWy+zVZJit59ePKM
-	 1B9jab5whjkSQ==
-Message-ID: <sashiko-outbox-252637@kernel.org>
+	b=MQd1JYbT/X+1sox37MzE1yIbqju3BhRYBmU75eK2+239WS8Mk8BUEQZbq+IMT8nGI
+	 Ex8XgQdJqXnzRklTbrKHS4vTTlFaEb0kj8YsDSzD10hF+ryOm2N6Ju2yeFI/DkTelp
+	 dhm8NKEwdTgr30gVmBI41IlRLgnHUWLS7Se0DcDby5Hba2m6bhSnvezagW6iIeCRnN
+	 Z/qfQswhco6i3sNPKSqMLTmQkAWCWtDekkZ2wJ6VOaXEG4ervqEcBpXaiX5/RxRjWd
+	 Ds18OelZpvDz8lp8c4YKK3w1hHB9RNb9CcseiYW3/ROuLq+cDTX+Z4nuIg3G3whuis
+	 KYdwp2f957qyA==
+Message-ID: <sashiko-outbox-252638@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 06/13] dt-bindings: net: mediatek,net: add
- ralink,rt3883-eth
+Subject: Re: [PATCH net-next 07/13] net: ethernet: mtk_eth_soc: use
+ BIT_ULL() for the required clocks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ho Jie Feng" <hjf3108@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261205172152.3142989-7-hjf3108@gmail.com>
+In-Reply-To: <20261205172152.3142989-8-hjf3108@gmail.com>
 References: <20261205172152.3142989-1-hjf3108@gmail.com>
- <20261205172152.3142989-7-hjf3108@gmail.com>
+ <20261205172152.3142989-8-hjf3108@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 17:23:35 +0000
+Date: Sun, 06 Dec 2026 17:23:36 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,82 +61,35 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: net: mediatek,net: list clocks before interrupts
-  for rt3883
-- [Low] dt-bindings: net: mediatek,net: disallow sram, infracfg,
-  wed-pcie on rt3883
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] net: mtk_eth_soc: missing Fixes trailer for BIT_ULL() fix in
+  mtk_probe()
 --
 
-commit 6e73bd32056c95eb55e32798c5d4291f8741eb46
+commit 670206a7959eb1165779abf7207d635c1f6a1f54
 Author: Ho Jie Feng <hjf3108@gmail.com>
 
-dt-bindings: net: mediatek,net: add ralink,rt3883-eth
-
-This commit adds the ralink,rt3883-eth compatible to the MediaTek Frame
-Engine Ethernet binding with single-entry interrupt, clock, and reset
-constraints and adds it to the shared Ralink conditional block.
-
-> diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Do=
-cumentation/devicetree/bindings/net/mediatek,net.yaml
-> index a7291852bf65b..5c3ec3b3a4833 100644
-> --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-
-[ ... ]
-
-> @@ -440,11 +441,41 @@ allOf:
->          mediatek,wed:
->            minItems: 2
-> =20
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: ralink,rt3883-eth
-> +    then:
-> +      properties:
-> +        interrupts:
-> +          maxItems: 1
-> +
-> +        interrupt-names:
-> +          maxItems: 1
-> +
-> +        clocks:
-> +          maxItems: 1
-> +
-> +        clock-names:
-> +          items:
-> +            - const: fe
+> net: ethernet: mtk_eth_soc: use BIT_ULL() for the required clocks
+>
+> Prepare for RT3883, which requires the fe clock.
+>
+> required_clks is a u64, but mtk_probe() tests it with BIT().
+> With fe (11) required, along with top_netsys_warp_sel (43),
+> the probe fails.
+>
+> Use BIT_ULL().
+>
+> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 
 [Severity: Low]
-Should clocks and clock-names be listed before interrupts and
-interrupt-names here?  DT binding schemas follow the canonical property
-order (clocks, clock-names, interrupts, interrupt-names), which the
-top-level properties section in this file already uses.
+This fixes a 32-bit shift-out-of-bounds bug in mtk_probe() left behind
+when required_clks was widened to u64.  Since it can be backported
+standalone, should this include:
 
-[ ... ]
-
->    - if:
->        properties:
->          compatible:
->            contains:
->              enum:
-> +              - ralink,rt3883-eth
->                - ralink,rt5350-eth
->      then:
->        properties:
-
-[Severity: Low]
-Should this Ralink block also disallow sram, mediatek,infracfg, and
-mediatek,wed-pcie?
-
-Those properties are defined at the top level with no else branch
-rejecting them, so dtbs_check still accepts them on ralink,rt3883-eth
-nodes even though RT3883 has no WED.  Sibling older SoCs in this schema
-(such as mt7621 and mt7622) explicitly set them to false.
+  Fixes: c75e416ccfd2 ("net: ethernet: mtk_eth_soc: convert clock bitmap to=
+ u64")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205172152.3142=
-989-1-hjf3108@gmail.com?part=3D6
+989-1-hjf3108@gmail.com?part=3D7
