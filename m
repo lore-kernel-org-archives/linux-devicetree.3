@@ -1,57 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796582071;
-	b=BaI8DkA8KpR/IaOks9NpPLINzO4akYxuGe5t4FF/HBBACiFZCPtpxDDUYzZAi8PKL/q6
-	 79XNbStlnz0e8dDdJHW/93su+F85io2tLPtBetiNPvQ0LRDYVAZF12sCXvc+yFW+f4qBh
-	 CPjIyJFo1sFAvwhB5uKVkO/TZ1zekq/GGFblNzDs/tOi6eeu1xHaDhBVJv6YShafZcvZF
-	 X8znCbhGjmalBSg7Kt4qr1j22sFs3mDUTvR+T+9RJclZ4Ivr/09+zQdSVwR5Gs8Bq+VOg
-	 FCQbpI4U7Dh1XnH7wbQhugeLPbAgto8ssEjGBY3B55kUzUlqs1tmb6GEvCcSo8rmwSw==
+	t=1796582281;
+	b=LxsqkqbIPT3y+Q0rYvc/h3OvB2nUVOm3IuF9he56LbXHiQ06JeVBPqa2z7iOF4Yac+Re
+	 sRIO+iEpaOC1KSNV4dRuDQFyNPndmVXX8D9NWw3HVnvWuQwIUmqyfRdl9K0YgvZHvlyu/
+	 8GVLgAWhYfJ+xuBJByrTwE7EfKS3VKTZtGWbd7yOk/Vz5di1Cz+pzMOznVXF+A+Skytbw
+	 U+v8cfhMbB8erfLI6SNAdQl++MYIFcYTaXOB+kuOPbOtyXWymTO16HlIf55GQENSxayWw
+	 /ikuogHbfEAxU9T7hBAXnRYPiRWVikwFN+pXLsHcisXNXeWa65UqE7Wn3fB0hxtsQRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796582071;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=PY5zX5UuP6gCtaP1Qr0GeoIQsZgK7XSLIRknn/0AMbE=;
-	b=vxBlrOQnJLZD+jwtoi9F86Ah8uWQ8fGnuS56gr8Fo3JzGAmxWUuRQwMUpvz6iSYJfrZn
-	 xACNPckgic5cTnf3RV9ArlJ2lfGPpjtH5LnxJOf3K2T/vqjDNSMuYPryekdhz9fSmovP3
-	 PFH1TaZHFdMz74+3sFY4hVMW0nDYYZnvFEL3naWxnYafsf/+7g8hynIXBjdDbbZjd/El7
-	 wzEE24+3A+ZJs6BKANXvu5tHxKHYJHaACEhQUMVBSUaOzIwgHc8wdDDk/6BeKGtszttXz
-	 fclrGe3GS/dK8SUeVxu367sjNxmQR3i0L8StL2DgfDCsNIG6aqu02la7se77V/Lvgvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796582281;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=rtEYNOVmKe75vPFuvwso2EwmhA54rM6vskPvW7eLJtM=;
+	b=cq3yBwjIsBycbSRbugwujWDgmH/FIeLiAOORKNlainWRR6PY+p0JrrlRYrMayfpzojTe
+	 OaeLHz1SphwG+w7bCo8Xj+8oLvUmgpnh9yMZAieafPY8n1lMrgv9PtIrhixLfYeMKsz3K
+	 ztCUZkeMLzhy1aOpSRNDOwI/3mFFvmdMEYOOv34zXaPigkDg3zYTq3WHa13gpV1rlpQGW
+	 1TiNoOhlK5wrSMknvzOHNCP26lnUtHX8r7oeGajAezYwmTa9nQREYGFjpQN7BJpkTMt/B
+	 GOvVXuthAEktWMa8emLD0sFG9P7tVTnad38POVDJzmVmUVrHAurQ+iXqum2sFdubaNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mH9Fh3jj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=pardini.net;
+	spf=pass smtp.mailfrom=pardini.net;
+	dkim=pass header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=ByK+6OW5;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 123DA606A31F
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 18:34:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F22C606A321
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 18:38:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F22C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pardini.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pardini.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mH9Fh3jj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C09C1F0092B;
-	Sun,  6 Dec 2026 18:34:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796582070;
-	bh=PY5zX5UuP6gCtaP1Qr0GeoIQsZgK7XSLIRknn/0AMbE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mH9Fh3jj6jasRi2o4hcpu/IF3BIKjo6D3+84xKi6rH/7lGZdmBWF5k2BbuaXGevVS
-	 b5nTxSTa2lx3cO6iRtHab2ukUoXvRDsFC5cabdbO0z5LdytVFQc7RrQmjgw/WAAuNJ
-	 6zm73uFA7uVxCZjyO69Ls+1SOTL6Jv2HcDmdC5V5UKLpadXrx5Mp4hco/F/mrzxEfl
-	 +GLKyXDjF4+crx1fAtafTBhOVcrYU8LUWa3ad1aqrtw/pK13O6luQ3kDE8W08N6kE6
-	 +xtyi+Fc5gkJEQidz2O/ExElgw5SVSL7t0466PjjKj9lw7IWV0ybqXMBsNomY1mYme
-	 P1SYkbX6Got9w==
-Message-ID: <sashiko-outbox-252710@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v1 5/6] selftests: firmware: Add AST2600 SSP counter
- test image
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Prasanth Kumar Padarthi" <prasanth.padarthi10@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261206182304.105150-6-prasanth.padarthi10@gmail.com>
-References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
- <20261206182304.105150-6-prasanth.padarthi10@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 18:34:28 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=ByK+6OW5
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5272b99fabso158130466b.2
+        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 10:38:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=pardini.net; s=google; t=1796582279; x=1797187079; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rtEYNOVmKe75vPFuvwso2EwmhA54rM6vskPvW7eLJtM=;
+        b=ByK+6OW5lPtcwpwr3iTLEGg6Aw+rh2oCiCT5siFXDbqNn62qcU8OZyT1YQGufeqIEw
+         TcaW3VUDsylkCPzCXm6+KZxu8zH0PdeWu88heQAF/7e743wvSi9XmcIxcPRjO0bWOdGU
+         vU7MZUr6P9do0tpRq5KwVBgGjf19JG+nKYk2RHbiIL9Hbco2TQl4Nx1ronJRs24PSMA8
+         8D+TM7JrADVjCm5W06kwVDCgPHRB3KKTzYyLxTx+y7qfkpws98CYpqjZlhWcYMUI47RQ
+         QMXTncHMZ+3rcY7ZwKNDBjDOHYUIf3ZABNhUhKp30E6dwp1QKH4GvWDz02Au2HFJ4o6O
+         hr3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796582279; x=1797187079;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rtEYNOVmKe75vPFuvwso2EwmhA54rM6vskPvW7eLJtM=;
+        b=cP9Zd/Lgwt9+MOd0JzSGPYyBqS9oGZckJF8rLBpFwSig8weaR9VRSvZ3g+exDVgKsJ
+         rXE2Ayvs83PkYhh4kuq/g5Qo8xbKuMJL0pJPZoIhLVOvOohbtOW9mOMB68X41wGMEEsv
+         JTAJlkP2PcphruuVsorvJT8QQK6ccTUnFZCc3QEzKZDLJbWVXDHvCM1r7Y4PRYkwW+yE
+         HkcNpdL6p9VXYlCiH4bz/SAWkWhOkci1D7HQ+Y6Q3X8y+56O6m60xlMFRfCP2oNqYGPR
+         k9zQOFagv4YmwpbD4EQrhrRUk/YNDSR2+rkwlIR0h3o/TD0Ix62J1JLha+Z5HsLDIwaz
+         Ll9Q==
+X-Gm-Message-State: APuU4Z/qbtTP60woWC/zeImI28+JW8IVvQlsC/cNP6Wa3bGa1YvLC8Ck
+	NYRHH49IAvnUO764GEowWDdbxBEe2tgv6U+zoMSJqukDDGTgXpCsQkyqoDuZG75l5g==
+X-Gm-Gg: AZFdTZfI67YgHn7Dp5GB0OZ0HFU8Gbc12Bowmn2vIcXi92dtWfHGmzuYhtsITN6NiXe
+	jg4sVn/nxM+YsT2HfpJ4j7nfcfarayti7J3/yizC/7g95tjue/NSbdISx14nT4EOKspWPcJRe6l
+	lxyHHwU5fxiPA52nebW5AGe8sW7kxxBBZEEBw+0WmC2KarZMSsYLLkepGYRsw9zk/hwk4uuwMWW
+	j2DBYpgRCZCOaf8tXEeWFZS3NpO8VAoN7j12P0ppW+6M+vcYgVN7NJxO47MGUCkpQ2Su5u7O+l5
+	Z9fcMqIf71NkYjp/NLd3MXahj71kQoFpb7d2ncsETYDi7sefAfFmLlJzIVu20Fey442C6DFP5WR
+	KtgoFtRnCoqgqpouidDoPLYh7Wzt6QrrD7GRcAdOe85uWBpNgHojj970vikjMLXIDgKEvysOvUn
+	NU9n7NDKkNY78jeAxyPB2z7ZbxTyeGpudQGAgWyiboM70kylkpoIjZ5Z8ngFHLPGGSsdRZK9SVM
+	Zukc6Ssm+XukjNfx3HNnglhxoNt5at6NNhRXebFjUaIscs8jasKO8HaYwcvFSIV1mIILmfcn0Rf
+	ZmExb5d4P9d1W9D+L8oKbA2RWfvIBCMC7LQJzpCqn73vKwZ0iBXO9gBVHXm/OQdN4U+q+fe8m5X
+	yshDbeALkB9QaYOn48JcgOoRJLiLVbRZZYQqg7hzbWlGvE+L5Fgez6sg6bdCqJb2CCYMJ4ade
+X-Received: by 2002:a17:906:3718:b0:c52:6301:f577 with SMTP id a640c23a62f3a-c526301f6cfmr353308166b.30.1796582279415;
+        Sun, 06 Dec 2026 10:37:59 -0800 (PST)
+Received: from ?IPV6:2a02:a466:4d7a:0:8c4:d1d9:9134:b015? (2a02-a466-4d7a-0-8c4-d1d9-9134-b015.fixed6.kpn.net. [2a02:a466:4d7a:0:8c4:d1d9:9134:b015])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b380300sm357124366b.23.2026.12.06.10.37.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 10:37:58 -0800 (PST)
+Message-ID: <b5671e2a-c7c5-41dc-9b17-3f2f4d784a9a@pardini.net>
+Date: Sun, 6 Dec 2026 19:37:58 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,114 +90,41 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] arm64: dts: rockchip: Add Mixtile Blade 3
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ Kevin Zhuang <kevin.zhuang@focalcrest.com>
+References: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
+Content-Language: en-US
+From: Ricardo Pardini <ricardo@pardini.net>
+In-Reply-To: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] selftests: firmware: missing Makefile and unresolved header
-  in ast2600-ssp
-- [Low] selftests: firmware: remoteproc image misplaced and unrunnable
-  by driver
-- [Low] selftests: firmware: counter.lds.S lacks orphan discard and
-  output format
---
+On 06/12/2026 18:38, Ricardo Pardini via B4 Relay wrote:
+> This series adds support for the Mixtile Blade 3, a single board
+> computer based on the Rockchip RK3588. It's notable as it has
+> two FUSB302, and a U.2 edge connector that, with a breakout board,
+> allows for PCIe endpoint mode.
+> [ ... ]
+> Patch 4 adds an overlay for a board-to-board PCIe link through the U.2
+> breakout board, with one board in endpoint mode (tested Gen3 x2 with
+> pci-epf-test). CHECK_DTBS gives one warning for it, vpcie3v3-supply on
+> pcie-ep, as for the ROCK 5B endpoint overlay: the driver uses the
+> supply in both modes, but the endpoint binding lacks it. I might send a
+> binding fix separately later if you all agree.
 
-commit d423819f50bf54273f726c5418b9461854f3cbd8
-Author: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+Actually, Rob has already sent it [1] and it's in linux-next.
 
-selftests: firmware: Add AST2600 SSP counter test image
+Sashiko flagged it as I based on v7.4-rc5.
 
-This commit adds a minimal Cortex-M3 assembly source and linker script
-under tools/testing/selftests/firmware/ast2600-ssp/ for an AST2600 SSP
-counter test image.
+Thanks,
+Ricardo
 
-> diff --git a/tools/testing/selftests/firmware/ast2600-ssp/counter.S b/too=
-ls/testing/selftests/firmware/ast2600-ssp/counter.S
-> new file mode 100644
-> index 0000000000000..32f2fa8cbdd02
-> --- /dev/null
-> +++ b/tools/testing/selftests/firmware/ast2600-ssp/counter.S
-> @@ -0,0 +1,40 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +#include "aspeed_ast2600_ssp_layout.h"
+[1] https://lore.kernel.org/all/20261109184948.477095-1-robh@kernel.org/
 
-[Severity: Medium]
-How are counter.S and counter.lds.S meant to be built?  Both include
-"aspeed_ast2600_ssp_layout.h", which only exists as a driver-private
-header under drivers/remoteproc/, and nothing wires these files into
-tools/testing/selftests/firmware/Makefile.
 
-As a result, "make -C tools/testing/selftests TARGETS=3Dfirmware" ignores
-the new sources, and building them manually fails without undocumented
-flags (-Idrivers/remoteproc, -E -P for counter.lds.S, -nostdlib, -no-pie)
-and the expected ast2600-ssp-counter.elf output name.
-
-Should a Makefile and kselftest runner (skipping with a reason when a
-Cortex-M3 toolchain is unavailable) be added, with the layout header
-placed in a shared include path?
-
-[ ... ]
-
-> +.syntax unified
-> +.cpu cortex-m3
-> +.thumb
-
-[Severity: Low]
-Does a bare-metal Cortex-M3 remoteproc image belong under
-tools/testing/selftests/firmware/?  That directory tests the generic
-firmware_loader subsystem (request_firmware() paths), not single-SoC
-remoteproc firmware.
-
-In addition, ast2600_ssp_prepare(), ast2600_ssp_load(), and
-ast2600_ssp_start() in drivers/remoteproc/aspeed_ast2600_ssp.c all return
--EOPNOTSUPP, so the driver cannot load or execute this image.
-
-If the goal is to test ast2600_ssp_validate_elf(), could a KUnit test
-under drivers/remoteproc/ using synthetic ELF32 buffers cover it instead,
-without needing a Cortex-M3 cross-toolchain?
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/firmware/ast2600-ssp/counter.lds.S b=
-/tools/testing/selftests/firmware/ast2600-ssp/counter.lds.S
-> new file mode 100644
-> index 0000000000000..d6ecc6ccdfbbc
-> --- /dev/null
-> +++ b/tools/testing/selftests/firmware/ast2600-ssp/counter.lds.S
-> @@ -0,0 +1,18 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +#include "aspeed_ast2600_ssp_layout.h"
-> +
-> +ENTRY(reset_handler)
-> +
-> +PHDRS
-> +{
-> +	image PT_LOAD FLAGS(5);
-> +}
-> +
-> +SECTIONS
-> +{
-> +	.vectors AST2600_SSP_VECTOR_BASE : { KEEP(*(.vectors)) } :image
-> +	.text : { *(.text) } :image
-> +
-> +	ASSERT(SIZEOF(.vectors) =3D=3D 64, "invalid Cortex-M3 vector table")
-> +	ASSERT(. <=3D AST2600_SSP_STACK_BASE, "image overlaps the SSP stack")
-> +}
-
-[Severity: Low]
-Can orphan sections such as .note.gnu.build-id break linking or image
-validation here?  Standard Linux ARM cross-compilers pass --build-id by
-default, and this script has no /DISCARD/ block for .note*, .comment*, or
-unwind sections.
-
-Without discarding them, an allocatable .note.gnu.build-id section can
-collide with .vectors at 0x0 or land ahead of .vectors at offset 0 of the
-PT_LOAD segment, failing the vector table check in
-ast2600_ssp_validate_elf().
-
-This script also omits OUTPUT_FORMAT("elf32-littlearm"), so a big-endian
-ARM toolchain invoked without -EL emits an ELFDATA2MSB image that
-ast2600_ssp_validate_elf() rejects.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206182304.1051=
-50-1-prasanth.padarthi10@gmail.com?part=3D5
