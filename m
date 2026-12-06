@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796564103;
-	b=b+0rlfHDF8efEcIYzWPtfGXcO1xvKBqpI/tQy2ispRIpnUm1z1Ldx6KFPlOxL8pJvtmK
-	 SaTyKgWuwRCNFGvCewvoAbfdS+TCSMetQ+bV6FvgdF8W4WleSKBaZWYV3zeHfwyFRwTfm
-	 SPFWMCcC0wL/VQMxmfbvvAKYomKBH7WcrtweAzdI7oX4dyR4SBvVa6f3maYpQ17I6qmeO
-	 x451B2Dm9QPE+bu6VTn5E5MtbaPbcgKta4MF5ZVI7ICWo92TefrnlKX1r11o4iSJEpigr
-	 wRG31NPnP716MvnklkwDCzT5mUQfSgS4joX+I8bixHbcGITRVzeGDFfnXShy9H3m6Zg==
+	t=1796565895;
+	b=cDBqnqLRvY4VyoUyEG5oIVHfK6mPTqrzlFlQb++L9Ak08CkOF76v1ECoKTed3xmM6PFC
+	 VYEfGm9dAy5YMck+bfvFMVW7W8c4XJlEA21TlRgJYQHHqOXquNc1sZ27+h3CKg960DJ9a
+	 r4Tt5Yfg/ldmJ7j9R8syxsqAT49wy0298zWTH3E7EUENTClPwcggBlT7ICdYVSQhzChBS
+	 2jEeI/iFOKx67hslmmaq/deqwD327v4t81MiUCxCPgp6GMvdwmrNdQZAn+qQSY1bgNWVh
+	 hFjitsb5DALC/yJJlMmou8mn+UoUM5gxcEDuzKbjYMv8Q9qpxe7EsdYLhZquLFkpr/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796564103;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=kYOqTY495BDFRl46A5aZtohIjuYBjzZfs9CrPFc+r4s=;
-	b=W3bYRwI2Ds+vSk9NPSItKqSVOS8vdBQL62r/HE4cuBnGV/Z/+nhqOzDCKmdNl3uqJmCk
-	 ++XQgNkEfqE0nmQgSJZ6zDY3f0Tvnhtd5VybGnPbNsQkhUFX60UV5zfPcEopw5fdAfeRx
-	 7WR6rVTO3NMUPnnMmzftcENm59aCndpGQVs7Cc4m67hEhXfgzw64YFTxdWeNqeZxFaOQq
-	 1f7IJ7Lsf+R7CGi7jqZdfNsSOWMG5NRdNoLz4/N/fu+XM1rfALrSC++MvQyeoPiXkbXfB
-	 f6zu4sgT9mzP6sWQKdEZ3/s1Z3UyzB/588X1PxV6PBLSvr7wN9ZA8Kuu+AlstvWLacw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565895;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=3RBKslcJmAT5L2AQXq06SyyU3rFN4zZcOIaf8EIZ7iM=;
+	b=5LKhMY2A5jcXFuFnhbUV1g5t+jl286hKOpRypKIRklmcaeVm0ovBYootd9FTVv+qW2Iy
+	 arwqOc7RCGQ0ax0IXIuSe36ClA1TWBANKxEhXNw8CYPosSdg66q/XlfwqqVrwvvmdKRaa
+	 cW0e7IV3tVWDN3B41VjZLnaWhNnNobImRjKkG/wqOrPIjYvgfoPfTE69+ZyR0OmahRmRC
+	 RRp9ca8xe8JMQC7WEqlm55t0SyCQCaoBaICizosYSLWVslfZZBCd3051oqGtZ83w60rno
+	 hXgL/q2n8Q2vsKk6r4J5aVxJrkDaNcrmf5G9o5o/UL5Fhie8yD77xRlP4oyPuA7X+aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVgJvvLG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6DC606A31F
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 13:35:03 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VbXotthN;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 710C8606A321;
+	Sun,  6 Dec 2026 14:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 710C8606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVgJvvLG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAC9E1F0093B;
-	Sun,  6 Dec 2026 13:35:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796564103;
-	bh=kYOqTY495BDFRl46A5aZtohIjuYBjzZfs9CrPFc+r4s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KVgJvvLGRZyUoqH4ILLaHFdiB/qIT6vz5x/ZtW60pieJzsLeG6qLfDtDpos9PElB8
-	 EkuLfxxBtlURQ9uFlmnUzPlWqOw5wmn+FYm7NeOllIMfDLaOdpP5+ZgSNZQ/Pqmzga
-	 51L63DIBGLVuALIQ9OdaWxTS7SbH9vjJp9pmg0jpibU8WhDmtAb/WXllb6D41LYq43
-	 pdOp0RFDNSCtL2CUD+dOVDsc4UWclrlOxS7P1Lrgqo6zfdXr2+gclAJu7MK1b39LhA
-	 fE69k6/AJ444sPGMF9N5EPcqQsM45Rtj89kN/YiNMVCCjw0PByvRTjUANJPzgYhmDh
-	 vRNAe26nnpOiQ==
-Message-ID: <sashiko-outbox-252450@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 2/2] drm/sitronix: Add driver for Sitronix ST75256
- LCD panels
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cyril Hrubis" <chrubis@suse.cz>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261206131330.1754178-3-chrubis@suse.cz>
-References: <20261206131330.1754178-1-chrubis@suse.cz>
- <20261206131330.1754178-3-chrubis@suse.cz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 13:35:02 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VbXotthN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=3RBKslcJmAT5L2AQXq06SyyU3rFN4zZcOI
+	af8EIZ7iM=; b=VbXotthNK3kwKikVGW4+nCl4YfMyH8iSsgrddLw8xIgCgTF6zY
+	8JmXsfHGtOJEhoK6ZxnGsHhGeOWLEUXfKlfK3LKTp98y++csCRoBwyzKf9y6Z8m7
+	3zfdY9Vlww5DWFg60mVp+WQWbugV3SfE3vi+001VUXiCl7Z5S4APuB38A=
+Received: from xuqianhui.ustc.edu.cn (unknown [114.214.183.134])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCnJTp5axVrj9MzAQ--.813S3;
+	Sun, 06 Dec 2026 22:04:42 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	abelvesa@kernel.org
+Subject: [PATCH 1/1] arm64: dts: qcom: sm8750-lenovo-elden: describe camera PMIC inputs
+Date: Sun,  6 Dec 2026 22:04:41 +0800
+Message-ID: <20261206140441.3420706-2-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261206140441.3420706-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261206140441.3420706-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,209 +65,77 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgCnJTp5axVrj9MzAQ--.813S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZF4kXry5KFWfXr15ZrWkWFg_yoW8tF1fpF
+	W3CrsxKrWvk3Wxta1Ygw18Xwn3uan7Ga97AryDCryYyw43Zw1kGr1ak3Z5WF1Ut395G34F
+	yr9xAry5CFn5ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
+	02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE
+	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82
+	IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC2
+	0s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMI
+	IF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF
+	0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87
+	Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUgbdbDUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARENB2sUnqMX9AAjsY
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Critical] drm/sitronix: heap overflow in st75256_fb_blit() on
-  fractional src coords
-- [High] drm/sitronix: double offset OOB read and raw vmap memcpy in
-  st75256_fb_blit()
-- [Medium] drm/sitronix: unsafe memcpy() on vmap->vaddr in
-  st75256_fb_blit()
-- [Medium] drm/sitronix: partial damage clips after CRTC enable leave
-  screen blank
-- [Medium] drm/sitronix: inconsistent hardware state after
-  st75256_hw_init() failure
-- [Medium] drm/sitronix: drm_dev_enter() blocks
-  st75256_crtc_atomic_disable() on remove
---
+Commit ca0eb21c2777 ("arm64: dts: qcom: sm8750-lenovo-elden: add Lenovo
+Legion Y700 Gen4") added the WL2868C camera PMIC with only its VSYS input
+described.  The binding keeps vin12/vin34/vin5/vin7-supply optional, but
+only because a board need not describe an input whose outputs it does not
+use; this board uses LDO1, LDO2, LDO3, LDO4, LDO5 and LDO7, so VIN12,
+VIN34, VIN5 and VIN7 are now declared.  They all point at the always-on
+system rail that vsys-supply already used, since the SPMI PMICs that
+generate it are not described yet.  The comment on that regulator now says
+which pins it feeds.  VIN6 is left out together with LDO6, which is not
+wired out on this board.
 
-commit 0a4d4758a47b4e9c1bc202d6013889ca0bafb0a1
-Author: Cyril Hrubis <metan@ucw.cz>
+Reported against v9 2/2: "missing vin*-supply properties on pmic@2f for
+active LDOs".
 
-drm/sitronix: Add driver for Sitronix ST75256 LCD panels
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-This commit adds a DRM driver for Sitronix ST75256 monochrome and
-4-level grayscale SPI LCD panels, supporting R1, R2, and XRGB8888
-framebuffers with damaged-area updates.
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index 73f4452..5fb094d 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -46,9 +46,12 @@
+ 	};
+ 
+ 	/*
+-	 * VSYS of the camera PMIC is the always-on system rail of the tablet.
+-	 * The SPMI PMICs that generate it are not described yet, so it is
+-	 * modelled as a fixed regulator without a voltage constraint.
++	 * Always-on input rail of the camera PMIC: VSYS (control logic and
++	 * I2C) and the four LDO inputs.  The SPMI PMICs that generate it are
++	 * not described yet, so it is modelled as one fixed regulator without
++	 * a voltage constraint, standing in for those rails; the board's
++	 * actual input wiring is not documented in the sources this file
++	 * derives from.
+ 	 */
+ 	wl2868c_vsys: regulator-vsys {
+ 		compatible = "regulator-fixed";
+@@ -74,6 +77,10 @@
+ 		reset-gpios = <&tlmm 126 GPIO_ACTIVE_LOW>;
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&camera_pmic_default>;
++		vin12-supply = <&wl2868c_vsys>;
++		vin34-supply = <&wl2868c_vsys>;
++		vin5-supply = <&wl2868c_vsys>;
++		vin7-supply = <&wl2868c_vsys>;
+ 		vsys-supply = <&wl2868c_vsys>;
+ 
+ 		regulators {
+-- 
+2.53.0
 
-> diff --git a/drivers/gpu/drm/sitronix/st75256.c b/drivers/gpu/drm/sitroni=
-x/st75256.c
-> new file mode 100644
-> index 0000000000000..4a931208cec52
-> --- /dev/null
-> +++ b/drivers/gpu/drm/sitronix/st75256.c
-
-[ ... ]
-
-> +static int st75256_hw_init(struct st75256_device *st75256)
-> +{
-
-[ ... ]
-
-> +	st75256_cmd(st75256, &err, ST75256_DISP_MODE, ST75256_MODE_GRAY);
-> +	/* Clock divider, duty, line inversion */
-> +	st75256_cmd(st75256, &err, ST75256_DISP_CTRL, 0x00, panel->width - 1, 0=
-x01);
-> +	if (err)
-> +		return err;
-> +
-> +	st75256->hw_mode =3D ST75256_MODE_GRAY;
-> +
-> +	err =3D st75256_clear(st75256);
-> +
-> +	st75256_cmd(st75256, &err, ST75256_DISP_ON);
-> +
-> +	return err;
-> +}
-
-[Severity: Medium]
-Can an SPI error during st75256_hw_init() leave the controller in an
-inconsistent state for subsequent plane updates?
-
-Early error returns leave reset deasserted, potentially with the internal
-booster enabled and ST75256_EXT2 still selected while st75256->hw_mode stays
-0.  Because st75256_crtc_atomic_enable() returns void,
-st75256_plane_atomic_update() still runs, sees mode !=3D st75256->hw_mode, =
-and
-sends opcode 0xf0 without selecting ST75256_EXT1 (which is
-ST75256_FRAME_RATE in EXT2 instead of ST75256_DISP_MODE).
-
-In addition, st75256->hw_mode is set to ST75256_MODE_GRAY before
-st75256_clear() and ST75256_DISP_ON succeed.  Asserting reset on error,
-updating hw_mode only after init succeeds, and bailing out of
-st75256_plane_atomic_update() when hw_mode is 0 would keep the state
-consistent.
-
-[ ... ]
-
-> +static int st75256_fb_blit(struct st75256_device *st75256,
-> +			   struct drm_framebuffer *fb,
-> +			   const struct iosys_map *vmap,
-> +			   const struct drm_plane_state *state,
-> +			   const struct drm_rect *damage,
-> +			   struct drm_format_conv_state *fmtcnv_state)
-> +{
-> +	unsigned int ppb =3D st75256->hw_mode =3D=3D ST75256_MODE_MONO ? 8 : 4;
-> +	int src_x =3D state->src.x1 >> 16;
-> +	int src_y =3D state->src.y1 >> 16;
-> +	struct drm_rect dst =3D *damage;
-> +	unsigned int row_len;
-> +	u8 *tx =3D st75256->tx_buf;
-> +	int y;
-> +
-> +	/* Framebuffer to display coordinates, aligned to whole bytes */
-> +	drm_rect_translate(&dst, -src_x, -src_y);
-> +	dst.x1 =3D round_down(dst.x1, ppb);
-> +	dst.x2 =3D min_t(int, round_up(dst.x2, ppb), st75256->panel.width);
-> +	row_len =3D drm_rect_width(&dst) / ppb;
-
-[Severity: Critical]
-Can fractional 16.16 source coordinates overflow st75256->tx_buf here?
-
-st75256_plane_atomic_check() does not reject fractional bits in src.x1 or
-src.y1.  When a framebuffer taller than the panel is committed with a
-fractional src.y1, drm_atomic_helper_damage_iter_init() rounds plane_src.y1
-down and plane_src.y2 up, producing a damage height of panel->height + 1.
-
-Because dst.y2 is not clamped to st75256->panel.height, the row loop runs
-panel->height + 1 times and writes panel->width / 4 bytes past the end of
-st75256->tx_buf in 2bpp grayscale mode.
-
-On a 256-pixel-tall panel this also truncates y2 - 1 (256) to 0 in
-ST75256_SET_COL_ADDR.  Similarly, a damage clip on the trailing fractional
-column clamps dst.x1 =3D=3D dst.x2 =3D=3D panel->width without returning ea=
-rly,
-sending inverted out-of-range page bounds to ST75256_SET_PAGE_ADDR.
-
-[ ... ]
-
-> +	} else {
-> +		const u8 *src =3D (const u8 *)vmap->vaddr + fb->offsets[0] +
-> +				(dst.x1 + src_x) / ppb;
-
-[Severity: High]
-Does adding fb->offsets[0] here cause an out-of-bounds read for R1 and R2
-framebuffers with a non-zero offset?
-
-st75256_plane_atomic_update() passes &shadow_state->data[0] as vmap, which
-already had fb->offsets[0] applied by drm_gem_fb_vmap() during
-begin_fb_access.  Adding fb->offsets[0] a second time shifts the read by
-2 * fb->offsets[0], reading up to fb->offsets[0] bytes past the end of the
-mapped GEM buffer and corrupting display output or faulting on a guard page.
-
-> +
-> +		for (y =3D dst.y1; y < dst.y2; y++) {
-> +			memcpy(tx, src + (y + src_y) * fb->pitches[0], row_len);
-> +			tx +=3D row_len;
-> +		}
-> +	}
-
-[Severity: Medium]
-Is it safe to dereference vmap->vaddr directly with memcpy() here instead of
-using iosys_map_memcpy_from()?
-
-DRM_GEM_SHMEM_DRIVER_OPS enables PRIME dma-buf import, and
-drm_gem_shmem_vmap_locked() maps imported buffers via dma_buf_vmap(), which
-can return an iosys_map with is_iomem set.  Using plain memcpy() on I/O
-memory can cause alignment or bus faults on architectures such as arm64.
-
-[ ... ]
-
-> +	mode =3D fb->format->format =3D=3D DRM_FORMAT_R1 ?
-> +	       ST75256_MODE_MONO : ST75256_MODE_GRAY;
-> +
-> +	if (mode !=3D st75256->hw_mode) {
-> +		ret =3D st75256_set_mode(st75256, mode);
-> +		if (ret)
-> +			goto err;
-> +		/* Display RAM layout changed, repaint everything */
-> +		drm_rect_fp_to_int(&damage, &new_state->src);
-> +	} else if (!drm_atomic_helper_damage_merged(old_state, new_state, &dama=
-ge)) {
-> +		goto out;
-> +	}
-
-[Severity: Medium]
-Can partial FB_DAMAGE_CLIPS after a CRTC enable or modeset leave the rest of
-the panel blank?
-
-st75256_crtc_atomic_enable() runs before st75256_plane_atomic_update() and
-calls st75256_hw_init(), which clears display RAM and sets hw_mode to
-ST75256_MODE_GRAY.  When the plane uses XRGB8888 or R2 with unchanged src
-and partial damage clips, mode already matches hw_mode and
-drm_atomic_helper_damage_merged() only blits the damaged sub-rectangle onto
-the cleared RAM.
-
-Setting new_state->ignore_damage_clips =3D true in
-st75256_plane_atomic_check() when drm_atomic_crtc_needs_modeset(crtc_state)
-is true would force a full repaint.
-
-[ ... ]
-
-> +static void st75256_remove(struct spi_device *spi)
-> +{
-> +	struct st75256_device *st75256 =3D spi_get_drvdata(spi);
-> +
-> +	drm_dev_unplug(&st75256->drm);
-> +	drm_atomic_helper_shutdown(&st75256->drm);
-> +}
-
-[Severity: Medium]
-Does calling drm_dev_unplug() before drm_atomic_helper_shutdown() prevent
-st75256_crtc_atomic_disable() from powering down the panel on unload?
-
-drm_dev_unplug() sets dev->unplugged =3D true, so the drm_dev_enter() check=
- in
-st75256_crtc_atomic_disable() always returns false during
-drm_atomic_helper_shutdown().  As a result, backlight_disable() and
-st75256_hw_fini() are skipped on module unload or sysfs unbind, leaving the
-panel, its internal booster, and the backlight powered on.
-
-Sibling SPI drivers such as st7586 omit drm_dev_enter()/drm_dev_exit() in
-their atomic_disable callback so regular driver unload turns off the displa=
-y.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206131330.1754=
-178-1-chrubis@suse.cz?part=3D2
