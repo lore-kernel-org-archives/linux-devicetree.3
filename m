@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796567835;
-	b=YJ0iWIsdbUSrbOyQmAVO9kIOazukSnkdR3joFdns9nHwPJGL5vLQABtT0e+tMDFPBgSD
-	 4+GoLerWtdcksi1abUatt0Aj2XLEhrGu2JEDUTN+sQQMsKTbwq0ZHLGk0v7p/SexHF2S3
-	 Gyb1ISDFHnayIHn163dLfBDhi45QQL/Yz8dJNjOOQxHusSLZGkPDdXHPkEKlqTVpE/EEm
-	 owGK+d93A5/K4Y7IGGOeRdiOE8EsWiP2MBcsYouB+DM1YqOR9DYHvTwJJQYbo6uSKJIyK
-	 zLhjNXykui93qLDsGwPDaGTpOA5jGN7WI0wr9sQWYg5tFEJK/DhojNk+vAtPufjZGTw==
+	t=1796567878;
+	b=R3bwc7wOVXiXmOLlHl5qLKrXJ+i8BKe1z3MdW4RudsSSp2VtqEMIBlH8kQHdZVyt3tBk
+	 3OE2tFaB2/FX4AtEEVK0K3oVwzlYj7dU35EZzvp27MdfXfSGlx4q0DQ90uMof3WK2FveC
+	 DtnZH75KEiiV2APlbHZZjSD5YaZK5l3fuCNcalzdyD/8X4UqtRXnJO+PSY+eMs8uIKp1m
+	 FRzfMgiIMiokagPFI+7ntXd18qbhMMwAoa1U7rCCtvjJJjPe147TybU1AjP0+V/gBZVn4
+	 r4FIXlcBg40ZpETo8yugXLFXJ4RRudqaPayYX2khCDavCK1lpkGNbYCha7ttO/BkzQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796567835;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4Z5OBrUUiQR22anoqfGbb1lQBcdZ00lRoX2b3P94CEo=;
-	b=R0RVAgBpPh6XQ6LxwOpK42stjuW7alwH4PYzw5+A6MKB79ftGKpXA3d+6Jo15cXf5UtE
-	 LC/s4prCRoPCNvjvsieWKqfw6kqae8j24WQCiSKjKrHrhHL7NQurUfWDazq7sQ4RLre19
-	 vh8WiYrLRTvwASFW9tjHneXWcPAeTFLQCnEjLGawIIb7Qa7h+ZlK0woNDnygRWez62s8f
-	 q64VG5O+kSJUftiruDAfufW0pzJrknmacb3KiGZgDDJ/Lsmsnptwlea1+Uuigh3c6q+33
-	 A1/A7LfF/gyjcMDm35Y7N+61J4Hy26/u/nnfBZEXSoFkuqGXoKeUzh49FhXzJqzJI4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796567878;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=F551lJn/1Lbn3k2hlFZDP7L2052tW3AbsPmjeYb8jno=;
+	b=cTSFx5W6XxNhmAZPeTElyZ5/Tmn9cQytIEo2E2k1thpu1OA0gu1b+++F17D8D7lBWG5g
+	 V9u7xCV3XxTZ/rNFtN1D0BZ/qsi/nb2ZfdvETemhqw8QeSY5FX/Q8FGRjI+4wJxb8JP5j
+	 Pyc13BTS/w8OaqojD/PbIPMy2/akRy3fvXFZvW/dmNdJXjYJ/8zOCRU/PFnNL7RjvUc51
+	 vYFCYHCjGqjC/gfZw/a2S8BN4P4iC/snnzO57+n5T9m/tFREqi39zQafzg4oLmAlGFuAk
+	 CVuLxctuNe41H+Th5qXtLQAV3pNm55mcYZJCBOJ7YYgdS6Jfsbo/PBSoV3ub5GHc/sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLQcUagv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Uj8Suklc;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75609606A31F
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 14:37:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 331C4606A31F;
+	Sun,  6 Dec 2026 14:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 331C4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLQcUagv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFDFE1F0092B;
-	Sun,  6 Dec 2026 14:37:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796567835;
-	bh=4Z5OBrUUiQR22anoqfGbb1lQBcdZ00lRoX2b3P94CEo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GLQcUagvBJN4skKO+wXpx7y56rsDJbdov5K5KBPh9X4hODS3pQSruhdUdbuaTXAuz
-	 OWMNxXD56poCBhz6Xj1dFNZbHkcUxWFAjsIAnCpSzdTlb7XsLMgvF50B1D3z3gb+0a
-	 tSuil9/v8aKeP/IdT0B+L12ozeyD2qk4D+aGoGT8HC+/Jk89lWiP2SlZ7EPHUYpRHV
-	 FrI76aqyHlMoM/5zq9l+FPbsKT3Hxff3VZBQpvPFSweF8WX1X97cqtfQjDMhcETSyw
-	 sSwG8OBY7xOgBMsJzqpv9LgcrsX4df4/ghUP5FQ+55XbUdTkw0dOAUtp2T0V0GmRQ2
-	 cJg4Pnv80FvBQ==
-Message-ID: <sashiko-outbox-252483@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v6 2/3] net: mdio: Add Cortina CS7542 bus
- controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261205-b4-cs7542-mdio-v6-2-228e312ff14b@gmail.com>
-References: <20261205-b4-cs7542-mdio-v6-0-228e312ff14b@gmail.com>
- <20261205-b4-cs7542-mdio-v6-2-228e312ff14b@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 14:37:14 +0000
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Uj8Suklc
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 66117C026D8;
+	Sun,  6 Dec 2026 14:38:08 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7CB5C604C0;
+	Sun,  6 Dec 2026 14:37:55 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2A27011EA16D6;
+	Sun, 06 Dec 2026 15:37:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796567873; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=F551lJn/1Lbn3k2hlFZDP7L2052tW3AbsPmjeYb8jno=;
+	b=Uj8Suklc+NTlLBKq9w7gUFBjiHWHZ2wdh/iGnJU2fHPS4LcpVYQJQbhK8ulvve66n32q0r
+	kcAv70yU4dyVPz7xrPYr5VnfSSHyMbQwpCZd/9NrjCCANyh5gTfNawPf0XnHOikycvHkjA
+	iQrVXlj3JRdSlt1kRMlTqlutOcq0lDScvK6zxXyXCp5ONWmpnGhhhl7vIaRUR72acB+kd8
+	1myS67S6rANf/1AgnYrbElwaUmWB59e84Tk7cIqa4ijOvorX/H2NNs+xoHjfD6srOxvtB3
+	VftPwVtJqfzBWpwP3Yt7JiXoI1qTBw+O4UKnzKqzS3TS1sfxw6SeP1DJigHtsQ==
+Message-ID: <a19d46d2-516d-4af4-a0b8-609d3ee229f3@bootlin.com>
+Date: Sun, 6 Dec 2026 15:37:45 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,53 +61,148 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 04/12] net: phy: phy_mux: Allow attaching a mux
+ to a net_device
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
+ edumazet@kernel.org, willemb@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, kabel@kernel.org, sebastian.hesselbarth@gmail.com,
+ gregory.clement@bootlin.com, hkallweit1@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
+ conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+ christophe.leroy@csgroup.eu, herve.codina@bootlin.com, f.fainelli@gmail.com,
+ vladimir.oltean@nxp.com, kory.maincent@bootlin.com, o.rempel@pengutronix.de,
+ nicveronese@gmail.com, horms@kernel.org, marcin.s.wojtas@gmail.com,
+ daniel@makrotopia.org, dimitri.fedrau@liebherr.com,
+ frank.wunderlich@linux.dev, p.ameruoso@live.it, f@lex.la
+References: <20261204110622.1106492-5-maxime.chevallier@bootlin.com>
+ <179647310752.3146.1046625871089751112@kernel.org>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <179647310752.3146.1046625871089751112@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] net: mdio: incremental revision notes and review-bot tag in
-  commit message
---
 
-commit 379ac427eb9577dfa713c4d1c08ac4ee36e7a682
-Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-> net: mdio: Add Cortina CS7542 bus controller
->
-> Support Clause 22 reads and writes through the CS7542 management
-> interface. Retain the firmware-configured prescaler and unrelated
-> configuration bits while enabling manual operation.
->
-> Use sleepable polling for the bounded wait in the MDIO bus callbacks.
-> Report timeout errors directly without tracking a pending transaction.
-> Use managed bus allocation and registration to cover probe failures
-> and removal.
->
-> Acquire and enable the required APB input before accessing registers,
-> and retain it for the lifetime of the registered bus. Managed bus teardown
-> runs before the managed clock is disabled. The firmware MDC prescaler is
-> preserved; no clock-rate or divisor programming is introduced.
->
-> Allow a 6 to 20 us timer window between register checks instead of
-> requesting usleep_range(1, 1). The first check remains immediate
-> and the transaction timeout remains 10 ms.
->
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Link: https://lore.kernel.org/all/sashiko-outbox-251027@kernel.org/
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+On 12/5/26 13:18, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 6 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 3 · Low: 3
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] Only the parent's optional pops->detach can undo an attach.
+> - [Medium] At this commit phy_mux_detach() takes no lock and asserts
+>   none, yet it clears mux->pops, mux->parent_priv and mux->netdev and…
+> - [Medium] net: phy: phy_mux: phy_mux_attach() clobbers dev->sfp_bus
+> - [Low] The commit message and kernel-doc describe things this commit
+>   does not contain.
+> - [Low] The patch deletes the still-accurate kernel-doc line "The mux
+>   still has to be freed with phy_mux_free()" from phy_mux_unregister().
+> - [Low] fwnode_phy_mux_attach() holds the global phy_mux_mutex across
+>   phy_attach_direct() for every muxed PHY, across device_link_add(), and…
 
-[Severity: Low]
-Should this commit message be rewritten to describe the new driver
-standalone?
+[...]
 
-Because mdio-cs75xx.c is a new driver, delta notes against earlier unmerged
-revisions (such as replacing usleep_range(1, 1) with a 6 to 20 us window,
-or not tracking a pending transaction) belong below the --- tearoff line
-rather than in the permanent commit log.
+> [Severity: Medium]
+> phy_attach_direct() does more than set dev->phydev. When the PHY has a
+> downstream SFP cage, it also does this:
+> 
+> drivers/net/phy/phy_device.c:phy_attach_direct() {
+>     ...
+> 	if (dev) {
+> 		phydev->attached_dev = dev;
+> 		dev->phydev = phydev;
+> 
+> 		if (phydev->sfp_bus_attached)
+> 			dev->sfp_bus = phydev->sfp_bus;
+>     ...
+> }
+> 
+> The sysfs link creation is skipped when phydev->mux_port is set, but
+> this assignment is not. phy_mux_attach() then resets dev->phydev to
+> NULL and leaves dev->sfp_bus as it is.
+> 
+> Suppose one of the muxed PHYs has its own SFP cage, through an sfp
+> property handled by phy_sfp_probe() as on 88E1510, 88X3310 or QCA807x.
+> Attaching the mux then overwrites whatever dev->sfp_bus already held.
+> That could be the mux SFP cage that phylink_register_mux_sfp() sets up
+> later in the series, or another muxed PHY's cage.
 
-Similarly, the Reported-by: and Link: trailers point to review feedback on
-an earlier unmerged revision rather than an upstream bug report, and can
-be dropped from the commit message.
+So,
+          /--- SFP
+MAC --- MUX
+          \--- PHY --- SFP
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-b4-cs7542-=
-mdio-v6-0-228e312ff14b@gmail.com?part=3D2
+This is creative, we don't handle that no.
+
+> [ ... ]
+
+> [Severity: Medium]
+> phy_mux_detach() clears mux->pops, mux->parent_priv, mux->netdev and the
+> per-port attached state without taking or asserting any lock.
+> phy_mux_attach() writes these fields under phy_mux_mutex. The
+> check-then-call on them in phy_mux_unregister() below holds only rtnl.
+> 
+> Suppose a parent calls phy_mux_detach() without rtnl while the mux driver
+> is being unbound. Could that race with phy_mux_unregister() and cause a
+> NULL mux->pops dereference, or a double phy_detach()/put_device() on the
+> muxed PHYs?
+
+I can add an ASSERT_RTNL here ye
+
+
+
+> [Severity: Medium]
+> Is the optional pops->detach() the only thing that can undo an attach?
+> phy_mux_attach() treats the ops as optional:
+> 
+>     if (pops && pops->attach)
+>         pops->attach(mux, priv);
+> 
+> fwnode_phy_mux_attach() only returns an int. The parent can therefore
+> only get the mux pointer that phy_mux_detach() needs through
+> pops->attach.
+> 
+> If pops or pops->detach is NULL, or the detach callback does not call
+> phy_mux_detach(), nothing here detaches the PHYs. phy_mux_free() then
+> calls phy_mux_port_destroy() on every port. For ports that still have
+> port->attached set, that only unbinds the PHY and never calls
+> phy_detach():
+> 
+> drivers/net/phy/phy_mux.c:phy_mux_port_destroy() {
+>     ...
+> 	case PHY_MUX_PORT_PHY:
+> 		phy_mux_port_unbind_phy(mux_port);
+> 		fwnode_handle_put(mux_port->fwnode);
+> 		break;
+>     ...
+> }
+> 
+> Would this leak the references taken by phy_attach_direct(), the
+> link_topo entry and mux->devlink? It would also leave
+> phydev->attached_dev pointing at a netdev that may be freed later.
+> 
+> At the end of the series, the only in-tree parent is phylink. It always
+> passes phylink_mux_ops with all callbacks, and phylink_mux_detach()
+> calls phy_mux_detach(). Triggering this would take a caller that misuses
+> the API.
+> 
+> Could phy_mux_attach() reject NULL attach/detach ops with -EINVAL? As an
+> alternative, phy_mux_unregister() could call phy_mux_detach() itself when
+> mux->netdev is still set after the callback.
+> 
+
+This is defensive programming :(
+
+Maxime
