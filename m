@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796582451;
-	b=bAXgbqjYmOciTyj3dj5Lb92DKX1XXXQrRk1s8o8Q0PRSKQwAvW8S4XOQXF/fSOEoIbjt
-	 vOjE+cayThqvFWBJJ5p99SYWfWI80//ByDUSL2P0NArS0FMYjtDeAWZnxCPo0F+a59Ba1
-	 sRGHp7M/tt+0Z81Weak9cMnNt2v0dIc18ziwYeyd58FnHjdhE7sViC3r/S+Azur00A6Hh
-	 3m01EBIti7GgqM2ABp6I01mOqvHGNJLVrbO60eFF/lMuYVvGyK+LgRof0Yv3COlEa5OLL
-	 4SzmJi5iE4tVI9W+3RzweeUdd0nB7da6oek8PMDFWWu5t45FU+PrFoOCCZXvD8rrpYg==
+	t=1796582631;
+	b=wYgDbHAhnodPh+1MGDHKIxpt0+lLLNvhPP5bkWYL1vB/t+rIoekKqdMfliRzNVGhjcSU
+	 EVR9oqqMaVsyswYXOLaJKaMJMjLQCo4jrdBjRaUw0pBZHWdHRGOUQ5XVrSJxoVvOKx8Zm
+	 1SCVrPiUvNemCdD49WmYCaHyxi9Ivba7CJCviVUvEsCaYjl6m+QNiQcsif5RAGLI+wX3e
+	 g8GAERYuU9Y8nhCjcyIu79mDKHyHjEmeeEzgAjJ6hmsV2k0qO6L+S7VhKv/WIyySCszIB
+	 y6ny+SRfqTbbY0Pubg98TflZUW8X+/8aHN0E2IVccFBCs1CbetsfSsk357Puc54MQXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796582451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796582631;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=a6IpBGxHl3BWK8PnMqQkY9y9pX9h++qMFxRe4N04h+c=;
-	b=MAXeMo5RJogs5TgNzmdARgKdTkDSlrmq2sR55qzZamAnA1JIado8Wifv9gexPI914UO0
-	 +kqc8WT6gIO/5QX+KBTovLiEWjV93nHFnaIFROfzLAl5Hmx8mErtPXuuKuJuzqCzF/e94
-	 eWVET3sZMLtKxpy5RI8N1b1WvkZS7bmHBg4Q4nSxEaBIOG5m+YrfHN1bciXNJMPBmN2lC
-	 FxYAl2KKEGs0XJNEt07j4XcG2TxRD0xItXB01aGQLxDN8KaXjAfIsNiJqAIPZIjSNzeum
-	 cFueANQ5qh6ACCzhDOAFUNd5DpGEi7Wf1b+B5V4PmQ4Z1z+ckk+cEuOVTqJuy5svoQw==
+	bh=SREGlXeU5jCboslI5n65cL9ijkSGrS+lwcdxuNDZ46I=;
+	b=jOLfeoc1xbDBQshhZMuHpGRfUHuvQgTlw0BRgQsaAgaLsvRyQZn+MHA7ApzV1tl9Htgw
+	 cHPCbyiUzyqijXZNVe23tlexr8RvMalpGpiA2O5RueEVVl2tiM49h5wuZDso1B145dNSU
+	 BHYkl6X+eMwtZumGxtXgZt9SpLPvKqt4Qh2K/LDWZjc6/2/DcoXJ7/K3esfZu9WH8bye8
+	 NiFUvwnjYq7HUYOee3dNiVPnb08pyOt5SicDBtpe+p/lBLt2h42etjkfmSTZ6ajpSHcsP
+	 3IA0z9P21Y+NAwhhI+Tbi/b/7P8xqFaB5AWdgxmWv02foyMT1pw+3RjquKGgVpuXysg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FewqcTXZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uvk1071H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD6CD606A31F
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 18:40:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C28B3606A31F
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 18:43:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FewqcTXZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B79B1F0093B;
-	Sun,  6 Dec 2026 18:40:51 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uvk1071H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40F9A1F00A07;
+	Sun,  6 Dec 2026 18:43:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796582451;
-	bh=a6IpBGxHl3BWK8PnMqQkY9y9pX9h++qMFxRe4N04h+c=;
+	s=k20260515; t=1796582631;
+	bh=SREGlXeU5jCboslI5n65cL9ijkSGrS+lwcdxuNDZ46I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FewqcTXZ2xLyJQ7g/IDSM/sWO3WPywQjP2CtU4QpLjBrXFQMDNU2mGbm+aDiPeimC
-	 brAkh4aSn8HH59c58Nw7FRzrb77z951P3y1sljYynVNvtntV58vDAuju66s+ZkAXaV
-	 e+E4y/4qv0V29P2JFLyKaI2V3gaP5WTMOtFLJrfGJYNywM4piFY+3h/Sv1KNM/bboZ
-	 5Xw+hqMEguXKo0lMP1T2TYpswce/+gjdP2qzkusO/9OLwHHwfdcu/rAiihgdsvn1jq
-	 3z3jwrUVWX4miARJhDLmyhJnAMGLpbQw+iQ04R+afc7bAzIeUgms/e49N33lzVU6Gn
-	 Xwb7eGMGrSdqA==
-Message-ID: <sashiko-outbox-252715@kernel.org>
+	b=Uvk1071HWh9w4GAUdCI4dnitSrHtmuJLohPRHWGeL//DisNsndsrADnrNST51DISa
+	 CQ2Xqa8v0fgWfUSqUSGHRJAbd0WoJReksG3w5Ac6C87NIjKWuP7KRVZlTO3e1cKvlr
+	 exwF9YLm2u882UEKD7+jyz/0Ua7mvS6fl2+N+IwMrVkTBOY2L0HQbhtA71jPCHrQS4
+	 8NpTBzyCb5iPsostfgb/IbCJEuLsloX6IIr0NomfhzW9dn+pE37ALQQkGVNS51Lx9P
+	 h+bpCZ8VjZ7GCLjtA+FdI1gCfgwexSIUGGxeN2K0DOA1nzfZSi7M676IBPXlFouMD7
+	 Qnd/K2yFEBR5Q==
+Message-ID: <sashiko-outbox-252718@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v1 4/6] remoteproc: Add fail-closed AST2600 SSP
- bring-up driver
+Subject: Re: [RFC PATCH v1 2/6] ARM: dts: aspeed: Add ASRock Rack B650D4U
+ BMC
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Prasanth Kumar Padarthi" <prasanth.padarthi10@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261206182304.105150-5-prasanth.padarthi10@gmail.com>
+In-Reply-To: <20261206182304.105150-3-prasanth.padarthi10@gmail.com>
 References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
- <20261206182304.105150-5-prasanth.padarthi10@gmail.com>
+ <20261206182304.105150-3-prasanth.padarthi10@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 18:40:50 +0000
+Date: Sun, 06 Dec 2026 18:43:50 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,194 +61,92 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] remoteproc: 32-bit wraparound bypasses DDR window check in
-  ast2600_ssp_probe()
-- [Medium] remoteproc: aspeed_ast2600_ssp fails all ops as
-  non-functional stub
-- [Medium] remoteproc: aspeed_ast2600_ssp hardcodes lab counter layout
-  and 32 MiB window
-- [Medium] remoteproc: ast2600_ssp_validate_elf() accepts 1-byte or
-  vector-table entry
-- [Low] remoteproc: ast2600_ssp_probe() ignores required aspeed,scu DT
-  property
-- [Low] remoteproc: aspeed_ast2600_ssp_elf.h is missing required header
-  includes
+- [Medium] ARM: dts: aspeed: duplicate serial alias for uart5 on b650d4u
+- [Medium] ARM: dts: aspeed: b650d4u omits pinctrl_fwqspi_default on
+  quad-SPI fmc
 --
 
-commit 02d85b6aaa5cd01da8db057c5dfa59c3cb8fa644
+commit 3eeb26b7e6a782ebfad44f5e3d579f4351b5fcda
 Author: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 
-remoteproc: Add fail-closed AST2600 SSP bring-up driver
+ARM: dts: aspeed: Add ASRock Rack B650D4U BMC
 
-This commit adds a remoteproc bring-up driver for the ASPEED AST2600 SSP
-that validates a Cortex-M3 counter ELF image and blocks prepare, load,
-and start until DDR quiescence is established.
+This commit adds the AST2600-based device tree for the ASRock Rack
+B650D4U BMC and enables it in the Aspeed DTS Makefile.
 
-Link: https://github.com/AspeedTech-BMC/linux/commit/e2eb082ff25be4e8f0728f=
-f06f9c7fe78953a7c9
-
-> diff --git a/drivers/remoteproc/aspeed_ast2600_ssp.c b/drivers/remoteproc=
-/aspeed_ast2600_ssp.c
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts b/arc=
+h/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts
 > new file mode 100644
-> index 0000000000000..955ffd30d33c0
+> index 0000000000000..a4e384588a549
 > --- /dev/null
-> +++ b/drivers/remoteproc/aspeed_ast2600_ssp.c
+> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts
+> @@ -0,0 +1,135 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/dts-v1/;
+> +
+> +#include "aspeed-g6.dtsi"
+> +
+> +/ {
+> +	compatible =3D "asrock,b650d4u-bmc", "aspeed,ast2600";
+> +	model =3D "ASRock Rack B650D4U BMC";
+> +
+> +	aliases {
+> +		serial0 =3D &uart5;
+> +	};
+> +
+> +	chosen {
+> +		stdout-path =3D "serial0:115200n8";
+> +	};
+
+[Severity: Medium]
+Does overriding serial0 =3D &uart5 create duplicate serial aliases for
+&uart5?
+
+aspeed-g6.dtsi already defines serial0 =3D &uart1 through serial4 =3D &uart=
+5,
+so merging leaves both serial0 and serial4 pointing to &uart5.
+of_alias_get_id() picks the first match (serial0) and binds &uart5 to
+ttyS0 instead of ttyS4.
+
+If the bootloader passes the standard AST2600 console=3DttyS4,115200n8
+parameter, of_console_check() ignores stdout-path and the BMC console
+fails to attach.  Dropping the /aliases override and using
+stdout-path =3D "serial4:115200n8" would avoid the conflict.
 
 [ ... ]
 
-> +static int ast2600_ssp_prepare(struct rproc *rproc)
-> +{
-> +	/*
-> +	 * SCU reset readback and the reset event log do not establish that
-> +	 * outstanding SSP DDR transactions have drained or been canceled.
-> +	 */
-> +	dev_err(&rproc->dev, "SSP DDR quiescence is unverified\n");
-> +	return -EOPNOTSUPP;
-> +}
+> +&fmc {
+> +	status =3D "okay";
 > +
-> +static int ast2600_ssp_load(struct rproc *rproc, const struct firmware *=
-fw)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
+> +	flash@0 {
+> +		compatible =3D "jedec,spi-nor";
+> +		reg =3D <0>;
+> +		label =3D "bmc";
+> +		spi-max-frequency =3D <50000000>;
+> +		spi-rx-bus-width =3D <4>;
+> +		m25p,fast-read;
 > +
-> +static int ast2600_ssp_start(struct rproc *rproc)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
+> +		status =3D "okay";
 > +
-> +static const struct rproc_ops ast2600_ssp_ops =3D {
-> +	.prepare =3D ast2600_ssp_prepare,
-> +	.sanity_check =3D ast2600_ssp_sanity_check,
-> +	/* An explicit load op keeps the core from installing default ELF ops. =
-*/
-> +	.load =3D ast2600_ssp_load,
-> +	.start =3D ast2600_ssp_start,
+> +#include "openbmc-flash-layout-64.dtsi"
+> +	};
 > +};
 
 [Severity: Medium]
-Should a driver that binds to the generic aspeed,ast2600-ssp compatible be
-merged while every operational callback unconditionally returns -EOPNOTSUPP?
+Does &fmc need pinctrl-0 =3D <&pinctrl_fwqspi_default> and
+pinctrl-names =3D "default" for quad-SPI mode?
 
-This registers a user-visible remoteproc device with no .stop callback and
-no SCU or hardware control, so any attempt to boot the SSP fails.  Hardware
-control (verified SCU quiescence, firmware loading, start, and stop) should
-be in place before claiming the generic SoC compatible in mainline.
+On AST2600, FWSPIQ2 (AE12) and FWSPIQ3 (AF12) are muxed via SCU438 bits 4
+and 5 and shared with GPIOY4 and GPIOY5.  Without pinctrl_fwqspi_default,
+Linux neither muxes nor claims those pins.
 
-> +
-> +static int ast2600_ssp_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev =3D &pdev->dev;
-> +	struct resource memory;
-> +	struct rproc *rproc;
-> +	int ret;
-> +
-> +	struct device_node *region __free(device_node) =3D
-> +		of_parse_phandle(dev->of_node, "memory-region", 0);
-> +	if (!region || !of_property_read_bool(region, "no-map") ||
-> +	    of_property_read_bool(region, "reusable"))
-> +		return dev_err_probe(dev, -EINVAL, "expected a dedicated no-map memory=
--region\n");
-
-[Severity: Low]
-Should ast2600_ssp_probe() also validate the required aspeed,scu property?
-
-Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp.yaml lists
-aspeed,scu as required, but probe only checks memory-region.  A Device Tree
-node that omits aspeed,scu or points to an invalid phandle currently probes
-and registers a remoteproc device without error.
-
-[ ... ]
-
-> +	/*
-> +	 * SCUA04 encodes the DDR base in 1 MiB units. Use the SDK's lab
-> +	 * window size and ensure its one-past-end limit fits in 32 bits.
-> +	 */
-> +	if (!IS_ALIGNED(memory.start, SZ_1M) ||
-> +	    resource_size(&memory) !=3D SZ_32M || memory.end >=3D U32_MAX)
-> +		return dev_err_probe(dev, -EINVAL, "invalid SSP DDR window\n");
-
-[Severity: Medium]
-Can a 32-bit wraparound in memory.end bypass the upper-bound check here?
-
-On 32-bit ARM builds without CONFIG_PHYS_ADDR_T_64BIT (the native config
-for ARCH_ASPEED), of_reserved_mem_region_to_resource() computes
-res->end =3D res->start + size - 1 in 32-bit arithmetic.
-
-For a DT memory-region starting at 0xff000000 with size SZ_32M, memory.end
-wraps to 0x00ffffff, resource_size(&memory) wraps back to SZ_32M, and
-memory.end >=3D U32_MAX is false.  Checking memory.end < memory.start would
-reject wrapped ranges on both 32-bit and 64-bit resource_size_t builds.
-
-> +
-> +	rproc =3D devm_rproc_alloc(dev, dev_name(dev), &ast2600_ssp_ops,
-> +				 "ast2600-ssp-counter.elf", 0);
-
-[Severity: Medium]
-Does hardcoding the lab counter image layout and exact 32 MiB window
-prevent this driver from loading general AST2600 SSP firmware?
-
-ast2600_ssp_probe() requires an exact SZ_32M memory-region and hardcodes
-ast2600-ssp-counter.elf, though the DT binding only requires 1 MiB base
-alignment.  ast2600_ssp_validate_elf() also limits segments to 56 KiB,
-requires p_vaddr =3D=3D p_paddr, and checks for a literal AST2600_SSP_STACK=
-_TOP.
-
-Real Cortex-M3 firmware can exceed 56 KiB, place its initial stack anywhere
-in RAM, or use distinct LMA/VMA.  Using rproc_of_parse_firmware() and the
-generic remoteproc ELF helpers (and removing the board-specific B650D4U lab
-wording from Kconfig) would keep the generic SoC driver reusable.
-
-> diff --git a/drivers/remoteproc/aspeed_ast2600_ssp_elf.h b/drivers/remote=
-proc/aspeed_ast2600_ssp_elf.h
-> new file mode 100644
-> index 0000000000000..ad5c68f133d07
-> --- /dev/null
-> +++ b/drivers/remoteproc/aspeed_ast2600_ssp_elf.h
-> @@ -0,0 +1,84 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +#ifndef ASPEED_AST2600_SSP_ELF_H
-> +#define ASPEED_AST2600_SSP_ELF_H
-> +
-> +#include "aspeed_ast2600_ssp_layout.h"
-> +
-> +#define AST2600_SSP_MAX_PHDRS	16
-> +#define AST2600_SSP_VECTOR_SIZE	64
-> +
-> +/* The counter image and its loader both use little-endian ELF32. */
-> +static inline int ast2600_ssp_validate_elf(const void *data, size_t size)
-
-[Severity: Low]
-Is aspeed_ast2600_ssp_elf.h missing its required header includes?
-
-It uses types, ELF definitions, EINVAL, and memcpy()/memcmp() without
-including linux/elf.h, linux/errno.h, linux/string.h, or linux/types.h, so
-standalone inclusion fails to compile.  aspeed_ast2600_ssp.c currently
-includes linux/elf.h only to satisfy this header.
-
-[ ... ]
-
-> +		if ((phdr.p_flags & PF_X) && entry >=3D phdr.p_paddr &&
-> +		    entry - phdr.p_paddr < phdr.p_filesz)
-> +			have_entry =3D true;
-
-[Severity: Medium]
-Can ast2600_ssp_validate_elf() accept a truncated 1-byte Thumb entry
-instruction or an entry point inside the vector table?
-
-On Cortex-M3 the minimum Thumb instruction width is 2 bytes, yet this only
-guarantees 1 file-backed byte at entry.  An odd p_filesz with entry on the
-last byte passes validation even though the second instruction byte is not
-in the file; checking phdr.p_filesz - (entry - phdr.p_paddr) >=3D 2 fixes i=
-t.
-
-This check also does not require entry >=3D AST2600_SSP_VECTOR_SIZE, so when
-the vector table and code share an executable segment at 0x0, a malformed
-ELF with e_entry pointing inside the 64-byte vector table (such as 0x1) and
-matching vectors[1] passes validation.
+If the bootloader leaves SCU438 bits 4 and 5 cleared, 4-bit reads and
+calibration on flash@0 fail or return corrupted data; even if firmware
+sets them, a GPIO request on GPIOY4 or GPIOY5 clears those bits in
+aspeed_gpio_request_enable() and breaks active BMC flash access.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206182304.1051=
-50-1-prasanth.padarthi10@gmail.com?part=3D4
+50-1-prasanth.padarthi10@gmail.com?part=3D2
