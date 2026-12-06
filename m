@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796538772;
-	b=YVStv99K8mp8jW47PM1rDg10Gde4D09mdyp6v3DYAoqRfjPKxrJsiVLnfDMu4wAS2Z07
-	 Ka+nw292Is7YIziSK7k2Wo1CeC/eSd/uTodw9TKLqkxsj2RoFOcHPFZu4IIhJtDIRf7J6
-	 NjHQnkqmZCIBE68PSc3Mq2ukw1YqqywovoSxblkCZszqEMumOmPYZ+g3gTWu7j/KsP5aA
-	 hfvfUwTXY0E/9Y7o1bp8HZGN6hQvkRkzoJzBws0snbZizdzkdQgV3WqOMqk1JaBjKiJBl
-	 RBg1yRWXg8z0dlYz2pUSTDUTs4iY73bvrDQR9phFnAlkqQc9Ntdt2pkVGJkH+eFubGA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796538772;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sTm6egIIJ6FMTWrFt24O8ZkNJLVk5xlPLLdidHjDJUg=;
-	b=XfXrut/yccAyGqCq9Sq53TAXRqv4NEKtw/yyDUb7KQ6LijVncBRkHHsDq4l7+aJg1ah9
-	 YoW02ZJ9KCfzyyhR1K9PQ9hP5WsKuAncK9+FAFYgFePclvYCFui0FTsOzmco5wu4S6HE9
-	 BvLjxdkDwga8FMRi4lST3RkhqnZEmdhmsRXoS6RFkNEicJJjsRyvU9x/rfOCgdobVeJ6k
-	 dxH96qIGiVavQmR2OQ+0yLR06/XUcH3dQtv1gitrct6lYxCbVh81KifwB7wI219wkLrMc
-	 GN86byRNTiRFsESuEN0yfdVd05rsx5UpgcjXxZepybs99qzacCaxD1H5GMLez/f1YdQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIONhqNJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796541798;
+	b=L9eNZVuS1OAe64Qdn4+ZIaoIZU38Eb+dykdgcbxTn3QL0IhlPcUZQJV66d6Ppgo8kf2N
+	 DvJHJVvYD9zwkx6uL5bE1q6k/FlyPNNBoIg0jvk0afhceHqyaC4wwFUCTFOmZNg8dvDfQ
+	 ufKnOaqPZ4u/GIwXEUUajqNKXCMW2b4WJzJ4J16YAdbhW7M0HmX1BllLGP/uikRtkBwTo
+	 kiaa5o2ngZ1BaFX/bxKjL1Lh5EyQKyF344QUIA1GdUAQPRCMpt5UQgs0NNFmw4Wa/Q26v
+	 TKUWb7N15nn8ZeHI5tIk9TUyYMhwfTuRfHP5DJFMx9tuH+CZVM91Tcn1x3U+70PC0Zw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796541798;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=oyh3V8K6vfZ2zEndFqWfNMWC4BbOqmfxTfj0X49zMGo=;
+	b=jH/A1q+JaxMBjN8gpiOqHFBarS2pyYajFLNJFGhuzGsGLhkpvXClx/BlFJJzGPgNSwD7
+	 toLoMqZf+H5xrflDKxYdA0eiochBYkDOrbXdizuDAAzIrX5/6xVR8EnVcpCS1Pm9hoEwp
+	 DTmgRBR+qVei4thg418S+aDG61WvkAVZsnc/YQi1+Ophs1CE+3kpmOIUDYNpN5u2+YFlb
+	 z3Cj8MZHDiMEgTd2sK20x2KQJ0yf5CuN/5pD4C3MpyLVvODNGDZZJA76IjdExzxaEP4+J
+	 2mfRaDB93Ex+Dlw/FLBZ9CfUnL2qu28Fh43alcA9X+BCOoWa2/uYhDnHbitqnzuElMg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HDk9K0a8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.41
+Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03B8606A697
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 06:32:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 342EB606A32F
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 07:23:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 342EB606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIONhqNJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 380B71F00A18;
-	Sun,  6 Dec 2026 06:32:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796538771;
-	bh=sTm6egIIJ6FMTWrFt24O8ZkNJLVk5xlPLLdidHjDJUg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TIONhqNJWDjWQgPFE0LhnPuBrsQ8MZr1YzIlk2BxUU2GOEI1Gtnzihb/e0TwDI9My
-	 7b2gusLfyXPqB/wg1V9NNSA1jGZbc/J2LbiACVJ+z3UFo3wCy9lCto/7tXsNWuYFBY
-	 NSNdMGVpR/ESsCyA0gsk0R66c20w6T6805PD4II1r7bo0afTXnVJRE6Oxi2Oq0qK+P
-	 O3LeUY2Da98kPtHF+kzICkBubCtkx0rtflIr7mkEAL3Stwv5UnCfO/r16WzspWwmYm
-	 SECprkiAwA83AbOwjY6CAr4Z88erav+e8sl3FvM+1zLv9+aRyUupMpspAUjLM+S3rL
-	 wgzn2umJcD9lA==
-Message-ID: <sashiko-outbox-252224@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 17/18] media: verisilicon: Reset the RK3588 AV1
- decoder after an error
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arun Iyengar" <aiyengar1990@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261206-hantro-robust-v4-17-b99d33a5ec6d@gmail.com>
-References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
- <20261206-hantro-robust-v4-17-b99d33a5ec6d@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 06:32:50 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HDk9K0a8
+Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-843b6f8e2c7so3551503a34.1
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 23:23:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796541797; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KOQa7nEQvIz9nQOyr2U6CF8Q/RVj+StZfxXha/WjpFEye2zT0KjLD+qK5wND+KOpq0
+         YU9usm9WUmr4SFVB3ubyyStqfBWJTPL4PwMhEP38mXtWKRymLmxG3P8EQOfxiFEdVbro
+         sE9QwlrWIxWz7raeQzE/hujQyGs5dgvvJj0B3aN19PisQG1LM/LeroJIvr7jjKdLfAKF
+         6M9VCCW2mMwwk9Bn3MELwOV+UKtw49x0hB2iKZeTZk5TOUH8DdhFPs806S/RzMXmNQQk
+         xqZOVMAJZMYrzOxzgkCWbXHnE4MvvexXx9y3ijGqzD714pgaiJurtTosm7GIXpA4G/xZ
+         2KdA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=oyh3V8K6vfZ2zEndFqWfNMWC4BbOqmfxTfj0X49zMGo=;
+        fh=SStW/Lm7IYfyQKNVOmtDGXPIXgjKkWHmmTpmFdTJQxo=;
+        b=WZOrOKkFhLBhPOhUM7y8On2a5UgbCHkxZo6jFNY7KP9NQOjiul6rwPsiL3ZqYwhVSO
+         D7GnyzWBtqp1QNfGD7MecW7pglkLemxxFhPAIOdN55FVMZ08wGE/3fXGf8S0CsHzaCTS
+         1UNWkErXH46gINQjrJT1zB/cJwN7hJhgUqX57TSgaW/hP1bN54ShRITNXLJRQ4AlvIgx
+         RSBnAGeRXYHHTFtXkYcy3BXbktfYNmWQah3nk1swBWo0uB+QKm93IlEvlZnCuXFRg8us
+         NJ0RlJGWADY8Grqzu6fgJNbV299w3yfflTTz1eSoUFLwrs3NopXZBYdTatzoURUZwREB
+         OzBQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796541797; x=1797146597; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oyh3V8K6vfZ2zEndFqWfNMWC4BbOqmfxTfj0X49zMGo=;
+        b=HDk9K0a8QbKuY18N56pcud2wyWXIBHChmEhzOcnuKCD7carRgRMmbimkQsERA+g3po
+         0WeYASoCzM3OQiwiT2ulCR+jv4TCbbEoAqpBgc+EZj27syf476+l2VY5AyYro87fOrBT
+         TOxNpaOVlro6hkVYDsXoTxwFLN7PZ43+ZaH0KKVKJK1JB5UcDSbh1mHAtc1ObsONtLen
+         ksaXU1KoZGH9qy6CoISzIQirW/b6z8Uv+aQMNNsOhRkG4ztB1yw3zDrLTqs7fLtuv2JE
+         gTnFS0mxzoE7Rpqf1lO3wKtnSAPTG9wCfyLouLY0RHNPNoSaSxUV4COVSmWYqzG0psBG
+         2u3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796541797; x=1797146597;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oyh3V8K6vfZ2zEndFqWfNMWC4BbOqmfxTfj0X49zMGo=;
+        b=jRN15nR8m9qD2A2uWskoElk4Q1NVbI8ASuQL1tYp6JZQOVHNESsu//d8D+KcwbZz5M
+         7ma3dUsHPUjfHLdn4MIYQBIY/lIJk4kMVNr7ANTT9Sk6EIrjauDCUHEA5wPaxVOfv3Y+
+         SU59ta1WZNZuV0tIrLpL5IDDNgb4te1ScKknENNDPRbO5//MPzXezh2KTyLVuL4rN+of
+         kecRcA5zS3eIWXnqyDCd+yI4I23QPg2JAOrEhsMS24ez4StrZKWvrVYhIS5KJ+jAWU/4
+         qGqSGtBDqnoSLk1zeM4OIlu/MvPW2cGQQCx/qp+nLH45s9CUtJG4oviNgK2QmhTKgeaE
+         nU2g==
+X-Forwarded-Encrypted: i=1; AL+hErG+gx1ks14e+tMpPQ5DNZGNWCFCG+Yh/qA1BTWqVxIavfSy1iY9HzhwMqdhga9f6LU7bMQdCmyqgPDk@vger.kernel.org
+X-Gm-Message-State: APuU4Z+r9Zw5nFrSK4ZgxCAfeQDkUeVPS4S93lo4c+xhX+dcBiycVQHO
+	StC4a4ZFOrYEE6/T8ehoE6qsuS95joqzIUblGa7BSegEQ7jRWk8oqvV8hT767YAhuXLLk6vOScL
+	sFWlSlKUXUoeIFzTPzfzgncQhT40y7W4=
+X-Gm-Gg: AZFdTZe9M/JMBTpxN6ouo74q9gJ+wOfexYrsJwvbBFK6yuWVvbDd3nxHcdPNfEQnO6p
+	XU4PL6ajPYKeID93KT2zzDjQTmttw20agNTRfDRdaTrPQPE1S4xGRYvyhXxZZBpLiLaqGa8Z8Qg
+	toMV5iTkxcjbdSSWQjTAFoo48rEpNqPw5P9EY9PYmbxSLWIi/HDA+OH144ABamqpTatIXJRk9fs
+	XxJYiNYnXeoQB1j/H6vWoYq5jE3lGe8gmCTnIRMm+wOnzsImR2X3BGhDq9SysLDT9bafHUdMzmW
+	8uG7lnU1ZHK/7rcKIKUClt3pOqt5FabHxtyNQeSeoXclli0pHFf05TpLRLtxWT+wLLgXxgm6Mmr
+	Cgm4O5tYW1UJVbzZkZiVZhNKf9RZUESlFQ4WMC46yhM8dYnEQ8/w8P+5fQFtmLsIQehyfMH/kE+
+	oHvhLKjX0Fh5kc6lPBgN/T0uRMibpiPXE=
+X-Received: by 2002:a05:6871:54d:b0:491:a2d5:ab31 with SMTP id
+ 586e51a60fabf-4e3d4e69112mr6233969fac.12.1796541797081; Sat, 05 Dec 2026
+ 23:23:17 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,225 +103,109 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261204143652.386911-1-wafgo01@gmail.com> <20261204143652.386911-2-wafgo01@gmail.com>
+In-Reply-To: <20261204143652.386911-2-wafgo01@gmail.com>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Sun, 6 Dec 2026 15:22:41 +0800
+X-Gm-Features: Aa3M54qfB2PDcEfG9OMQd4l5KDhjsFohIkjy43ggTjK-EeoWGI7bhf1GtUDuPHk
+Message-ID: <CABOQOSVZ+NbE62q_3SNxzp1yXk5CH=ODVBk9JmzWukv0WKp0qA@mail.gmail.com>
+Subject: Re: [RFC PATCH net-next 1/2] dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	William Zhang <william.zhang@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
+	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Russell King <linux@armlinux.org.uk>, bcm-kernel-feedback-list@broadcom.com, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] media: verisilicon: IOMMU park in AV1 reset races with
-  vsi-iommu TLB flush
-- [High] media: verisilicon: probe IOMMU restore breaks Allwinner H6
-  sun50i-iommu
-- [Medium] media: verisilicon: unsynchronized vsi_iommu_irq() during AV1
-  bus idle reset
-- [Medium] media: verisilicon: AV1 IRQ left masked after non-ETIMEDOUT
-  reset failure
-- [Medium] media: verisilicon: autosuspend disables AV1 IOMMU on fatal
-  reset failure
-- [Medium] media: verisilicon: hantro_irq_done() can cancel queued error
-  reset
---
-
-commit b0061f03847e949dc6ad1fe23da4402a10a0f6ce
-Author: Arun Iyengar <aiyengar1990@gmail.com>
-
-media: verisilicon: Reset the RK3588 AV1 decoder after an error
-
-This commit adds error and timeout reset handling for the RK3588 AV1
-decoder using rockchip_pmu_idle_reset() and parks the IOMMU on an empty
-domain during the reset.
-
-> diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/me=
-dia/platform/verisilicon/hantro_drv.c
-> index 26b273cd339d0..bb611b414e75d 100644
-> --- a/drivers/media/platform/verisilicon/hantro_drv.c
-> +++ b/drivers/media/platform/verisilicon/hantro_drv.c
-
-[ ... ]
-
-> @@ -132,29 +134,55 @@ int hantro_iommu_restore(struct hantro_dev *vpu)
-
-[ ... ]
-
-> +/* For a failed job whose core needs a reset: the watchdog work resets i=
-t and ends the job. */
-> +void hantro_irq_reset(struct hantro_dev *vpu)
-> +{
-> +	if (cancel_delayed_work(&vpu->watchdog_work)) {
-> +		vpu->error_reset =3D true;
-> +		schedule_delayed_work(&vpu->watchdog_work, 0);
-> +	}
-> +}
-
-[Severity: Medium]
-Can hantro_irq_done() cancel a queued error reset if a second interrupt
-arrives before hantro_watchdog() starts?
-
-rk3588_vpu981_irq() clears AV1_REG_INTERRUPT to 0 without setting
-AV1_REG_INTERRUPT_DEC_IRQ_DIS, and hantro_irq_reset() re-arms
-vpu->watchdog_work into the pending state.  If a DEC_RDY_INT interrupt
-arrives before a kworker dequeues watchdog_work, hantro_irq_done() calls
-cancel_delayed_work(&vpu->watchdog_work) without checking
-vpu->error_reset.
-
-That drops rockchip_vpu981_av1_dec_reset(), finishes the errored job as
-VB2_BUF_STATE_DONE (running hantro_av1_update_prob() on errored state),
-and leaves vpu->error_reset true until a later timeout suppresses its
-timeout log.  Checking vpu->error_reset in hantro_irq_done() or using a
-separate work item for error resets would avoid this.
-
-[ ... ]
-
-> @@ -1178,7 +1211,7 @@ static int hantro_alloc_empty_domain(struct hantro_=
-dev *vpu)
->  	vpu->empty_domain =3D domain;
-> =20
->  	ret =3D devm_add_action_or_reset(vpu->dev, hantro_free_empty_domain,
-> -				       domain);
-> +				       vpu);
->  	if (ret)
->  		return ret;
-
-[Severity: High]
-Does the unconditional hantro_iommu_restore() call at the end of
-hantro_alloc_empty_domain() break probing on Allwinner H6?
-
-In arch/arm64/boot/dts/allwinner/sun50i-h6.dtsi, video-codec-g2@1c00000
-(sunxi_vpu_variant) has both resets and a DMA domain on sun50i-iommu, so
-hantro_alloc_empty_domain() (added in commit "media: verisilicon:
-Reinitialize the IOMMU after resetting an encoder core") calls
-hantro_iommu_restore() -> iommu_attach_device() during probe.
-
-Because sun50i-iommu uses generic_single_device_group, video-codec-g2
-shares its IOMMU group with mixer0 and video-codec@1c0e000, so
-iommu_attach_device() fails list_count_nodes(&group->devices) !=3D 1 and
-hantro_probe() fails with -EINVAL.  Even with a single device in the
-group, sun50i_iommu_attach_device() increments sun50i_domain->refcnt
-(initialized to 1), preventing sun50i_iommu_detach_domain() from running
-during domain swaps and leaking DMA mappings and clock references.
-
-> diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drive=
-rs/media/platform/verisilicon/rockchip_vpu_hw.c
-> index f04d3cc0c1a85..6bb85ccbf4601 100644
-> --- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-> +++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-
-[ ... ]
-
-> @@ -540,6 +555,73 @@ static void rockchip_vpu2_enc_reset(struct hantro_ct=
-x *ctx)
-
-[ ... ]
-
-> +	status =3D vdpu_read(vpu, AV1_REG_INTERRUPT);
-> +	if (status & AV1_REG_INTERRUPT_DEC_E) {
-> +		vdpu_write(vpu, status | AV1_REG_INTERRUPT_DEC_ABORT_E |
-> +			   AV1_REG_INTERRUPT_DEC_IRQ_DIS, AV1_REG_INTERRUPT);
-> +		if (readl_poll_timeout(vpu->dec_base + AV1_REG_INTERRUPT, status,
-> +				       !(status & AV1_REG_INTERRUPT_DEC_E), 100, 100000)) {
-> +			dev_err(vpu->dev, "The core does not stop, refusing further jobs\n");
-> +			hantro_iommu_park(vpu);
-> +			vpu->iommu_lost =3D true;
-> +			goto release;
-> +		}
-> +	}
+On Sun, 6 Dec 2026 at 15:17, Wadim Mueller <wafgo01@gmail.com> wrote:
+>
+> Add binding for the SYSTEMPORT Ethernet controller in BCM47622 family
+> SoCs. It uses the same UniMAC as brcm,systemport but the DMA engine is
+> different, so it is not compatible.
+>
+> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+> ---
+>  .../net/brcm,bcm47622-systemport.yaml         | 57 +++++++++++++++++++
+>  1 file changed, 57 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+>
+> diff --git a/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+> new file mode 100644
+> index 000000000..0fcb6d086
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+> @@ -0,0 +1,57 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/brcm,bcm47622-systemport.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +	if (hantro_iommu_park(vpu))
-> +		goto out;
+> +title: Broadcom BCMBCA SYSTEMPORT Ethernet controller
+> +
+> +maintainers:
+> +  - Wadim Mueller <wafgo01@gmail.com>
+> +
+> +description:
+> +  SYSTEMPORT Ethernet controller in BCM47622 family SoCs (e.g. BCM6755).
+> +  Not compatible with brcm,systemport, the DMA engine is different.
+> +
+> +allOf:
+> +  - $ref: ethernet-controller.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: brcm,bcm47622-systemport
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    items:
+> +      - description: RX
+> +      - description: TX completion
+The block does have more interrupts like the WoL interrupt. Based on
+vendor sources:
+SYSPORT0: INTRL2_0..4 on SPI 96-100, PHY/WoL line on SPI 101
+SYSPORT1: SPI 102-107
 
-[Severity: High]
-Can hantro_iommu_park() race with concurrent DMA maps or unmaps on
-another decoder context in vsi-iommu?
-
-CPU0 (kworker)                    CPU1 (other decoder context)
-rockchip_vpu981_av1_dec_reset()   vsi_iommu_unmap()
-  hantro_iommu_park()               spin_lock(&default_domain->lock)
-    vsi_iommu_attach_device()       vsi_iommu_flush_tlb(default_domain)
-      spin_lock(&empty->lock)         list_for_each_entry(iommu, ...)
-      spin_lock(&iommu->lock)           pm_runtime_get(iommu->dev)
-      list_del_init(&iommu->node)
-      list_add_tail(&iommu->node,
-                    &empty->iommus)
-      spin_unlock(&iommu->lock)
-  rockchip_pmu_idle_reset()             spin_lock(&iommu->lock)
-    [bus stopped]                       writel(..., VSI_MMU_FLUSH_BASE)
-                                          <-- write on stopped bus
-                                      list_next_entry(iommu, node)
-                                        <-- walks onto &empty->iommus
-
-vsi_iommu_attach_device() ignores the old domain parameter and never
-takes default_domain->lock, while vsi_iommu_flush_tlb() iterates
-default_domain->iommus and drops iommu->lock around pm_runtime_get() and
-pm_runtime_put_autosuspend().
-
-Moving iommu->node onto empty_domain->iommus mid-loop makes
-list_for_each_entry() miss the &default_domain->iommus sentinel and
-compute an out-of-bounds container_of() pointer before empty_domain,
-corrupting adjacent slab memory.  Because vsi_iommu_attach_device() also
-leaves iommu->enable set, an in-flight vsi_iommu_flush_tlb() can still
-write VSI_MMU_FLUSH_BASE after rockchip_pmu_idle_reset() stops the
-RK3588_PD_AV1 bus, raising an SError.
-
-> +	ret =3D rockchip_pmu_idle_reset(vpu->dev, rockchip_vpu981_core_reset, v=
-pu);
-
-[Severity: Medium]
-Can vsi_iommu_irq() still access av1d_mmu registers while
-rockchip_pmu_idle_reset() has the RK3588_PD_AV1 bus stopped?
-
-av1d_mmu shares RK3588_PD_AV1 with av1d but uses a separate interrupt
-(GIC_SPI 109).  rockchip_vpu981_av1_dec_reset() only disables av1d's IRQ,
-and hantro_iommu_park() does not clear VSI_MMU_STATUS_BASE or synchronize
-av1d_mmu's IRQ.
-
-If a failing decode raises an IOMMU page fault right before
-AV1_REG_INTERRUPT_DEC_E clears, vsi_iommu_irq() on another CPU can pass
-pm_runtime_resume_and_get(), take iommu->lock after
-vsi_iommu_attach_device() drops it, and read/write VSI_MMU_STATUS_BASE on
-the stopped bus, causing the idle handshake to time out or raising an
-SError.
-
-> +	if (ret) {
-> +		dev_err(vpu->dev, "Failed to reset the core: %d\n", ret);
-> +		/* Bus state unknown: keep the IOMMU and the handler off it. */
-> +		if (ret =3D=3D -ETIMEDOUT) {
-> +			vpu->iommu_lost =3D true;
-> +			goto release;
-> +		}
-> +	}
-
-[Severity: Medium]
-Does runtime PM autosuspend still call vsi_iommu_suspend() after either
-fatal failure path sets vpu->iommu_lost =3D true?
-
-After rockchip_vpu981_av1_dec_reset() returns on the -ETIMEDOUT or
-core-did-not-stop path, hantro_watchdog() calls hantro_job_finish() ->
-pm_runtime_put_autosuspend(vpu->dev).  Once av1d suspends, its runtime PM
-device link drops av1d_mmu's reference and vsi_iommu_suspend() calls
-vsi_iommu_disable(), writing 0 to VSI_MMU_AHB_CONTROL_BASE before gating
-the shared ACLK_AV1 and PCLK_AV1 clocks.
-
-On the -ETIMEDOUT path, that MMIO write hits the unknown-state bus and
-can raise an SError; on the core-did-not-stop path, it disables IOMMU
-translation while the unstopped core is still clocked.  Holding a runtime
-PM reference on these fatal paths would keep av1d_mmu from autosuspending.
-
-> +	hantro_iommu_unpark(vpu);
-> +out:
-> +	enable_irq(irq);
-
-[Severity: Medium]
-Is AV1_REG_INTERRUPT_DEC_IRQ_DIS left set in hardware if
-rockchip_pmu_idle_reset() fails with an error other than -ETIMEDOUT?
-
-When a timeout aborts a running core, AV1_REG_INTERRUPT_DEC_IRQ_DIS is
-written to AV1_REG_INTERRUPT.  If rockchip_pmu_idle_reset() then returns
-a non-ETIMEDOUT error (for example -EOPNOTSUPP when
-CONFIG_ROCKCHIP_PM_DOMAINS is disabled), the core is not reset and
-vpu->iommu_lost stays false, yet AV1_REG_INTERRUPT is never cleared.
-
-Because rockchip_vpu981_av1_dec_run() only updates bits 0, 5, and 7 via
-hantro_reg_write(), bit 4 stays latched and every subsequent AV1 job
-times out until the power domain is power-cycled.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-hantro-rob=
-ust-v4-0-b99d33a5ec6d@gmail.com?part=3D17
+Could be added later when more functionality is added
+> +
+> +  interrupt-names:
+> +    items:
+> +      - const: rx
+> +      - const: tx
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - interrupt-names
+> +  - phy-mode
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    ethernet@80400000 {
+> +        compatible = "brcm,bcm47622-systemport";
+> +        reg = <0x80400000 0x10000>;
+> +        interrupts = <GIC_SPI 96 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH>;
+> +        interrupt-names = "rx", "tx";
+> +        phy-handle = <&phy8>;
+> +        phy-mode = "internal";
+> +    };
+> --
+> 2.56.1
+>
+>
