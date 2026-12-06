@@ -1,103 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796600357;
-	b=JeMdZMuKDMPALxRRL2rW7ZSYbSvv6kVWKdXE8vlL2YddBD+W9u/JcTIqbHEFaoTyVf9h
-	 rIiTDUL5dD45lHQUgaa4pnQ9rb6icD6oYUSpWpJbBGjD3GIU7HbJrEaoCvoMH9HhBTVJV
-	 oqAcefvNoponptdIY+3ZyiTQtdOLMgPlQJjs9J0EjYBqDi4H9G90zecHaM230UynpAFAv
-	 qoS2kSext8aJ6eAxOk0YFMa/YpyiCts9ag5G+76cvDXUrZh4AkwnC+Yne9frn6gAjAlzj
-	 bNOUV8qDdrGra325bGtui/9lTrMuGjwjfvZBd/Kljkavc/N7G3GuZ0BYPdQuFIzQoLQ==
+	t=1796600486;
+	b=zwCNCVNEmx6lbi/Htya7/2AMZSV8oJUezo8euEeR4js08ioEGiGha5KW2u3dpJtLGA8I
+	 5bL3VdN67GVXVRgn1UMvvhiApq9EWT76wZ0ieFzSmPRi1fKYybxnlsEbgeWdw7nJncevu
+	 nh5JIDLtm5kDv9IINMYV1lbMUHvJSa0AkarSOU+a8zRw7lOFRGzKl2GpvV/e9EUGmTIfV
+	 6wtHXix31703M07rqkoW7S0zigu2ENpXfgcH7pxU+VP9hkYiy3ZyLZzl2a0VeNS3LPrGn
+	 UgL0CBIJcGEbJMyykwir7CnoqrK9wVmIZzdNFUuzckchlH4P3XkKoCRgP5rYQgZzHtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796600357;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 Content-Transfer-Encoding:MIME-Version:Content-Type;
-	bh=cZCLqSxJpY8kmdaMxBFjskJFAWrX1fY4k++nYRcRAxQ=;
-	b=UlOEf71qdLssWVETDpNV88CIvWBBLqU/UVL9qc7GR6Kn+TYmGBHQqfg0nBiu9f1Bbj4h
-	 P6FAbce6smqcxbRjNxuwW9NYkEauzY2jrcU34iUH8Q17MUX3sF+Wa/mZZ6f3cZYvJCO3I
-	 uQkyc24fzTuYnuoA24VzPaqruFW3Dcph4Ju/JfzL7wFQEkXl1Xny22dV7gTlWsUPifCED
-	 A2/r1oBbA8vwlNy1L1tjp7/95yR2GVUuI/FoqGOAqzunmOt43pV/10WcPs3MLr6uW12pd
-	 gHEjIRDc1vVDTNgX3N+PPnYZTHe1kjlsy8trANnPj10q3rJtIhgy3QXfBpfUFJ1XkdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796600486;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0Ku9ESS+3ZPwL9JTLtVr4ISYd1AQW6PrGeeLr4mJS+o=;
+	b=LPWSJdsiyV4tXPNfZkSQ+YqPnWl5sPmlIM64cea9jWfSGD+v/9fZGJhJNKKAefKOwIZ8
+	 /7FsvicaIx/OX28GS2g2jqrIVY/5/CzM1N4ZXxCTYlezHlU+s4kE803NdSqVDBdS8euJv
+	 Laul1qaoKdjIro+k6K57TWBWCHVIZvUCW+oNYz/PSUSIQXF8d+3xuVtiwe4ShSjNDx0+y
+	 H8ftlnN+JASDNc0GmiuEbzxWf+VYiVxLHor7Caec1FkewE54v/R8gFJO2Pymim1hyfss6
+	 KLuwov0MeKpT4UC4hq3ykP9T58IbMlDTuCGTlDYMUiutXnayQDKsdjg6yfd6AEBo8pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GKbsngpO;
-	arc=none smtp.remote-ip=209.85.167.53
-Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT+bV0Rs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772D0606A321
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 23:39:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 772D0606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1EC606A31F;
+	Sun,  6 Dec 2026 23:41:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GKbsngpO
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c3a2476ee5so45922e87.1
-        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 15:39:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796600356; x=1797205156; darn=vger.kernel.org;
-        h=content-type:mime-version:content-transfer-encoding:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cZCLqSxJpY8kmdaMxBFjskJFAWrX1fY4k++nYRcRAxQ=;
-        b=GKbsngpO0Po9Q0d8Dz+BhbXoTrBdk4K4xhWwbnYvZaRbgwzE1T8hsKcVIljOZE6qxQ
-         MBd69RxUOmyQLXL+H0dqOJ0F7ls62Rv3gC09N+/C5cWu6qXcxO9xY3oVXYmPqIxzJ85y
-         6WPRr8Xdusl9hBKDSKi3CVcM72mU1R6A7G35RPK2z/V5oqjh1m8PjZrpbZCxLVDo+g39
-         rXcgjzQ4oKsFpH0zDtP4qDPEqL2W1vqDh26RDIXwuuJCCJFYCwnmO0qDmqcYbJyBeJgN
-         33MRUzW8hz0CO0KALnOujWaZfeX2G9rH0/rGYxua2tPTht5HyyfUqlkqAzt8B3hewhO0
-         Bgkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796600356; x=1797205156;
-        h=content-type:mime-version:content-transfer-encoding:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cZCLqSxJpY8kmdaMxBFjskJFAWrX1fY4k++nYRcRAxQ=;
-        b=Y9c0M23bNxnGN21wvWKxHzNiPQ8bE4qp/KAtTVY+DDo4EtE94poD8a7E5V0CKCRkFk
-         XgGOUm32WZapxDRN23n6GYpwaSXGU1gtEVmMZu0PeQbnKkTc6R1QAbmHOjs0v31iY+Xx
-         ZwKYs/+LY0amlcF8LC++eznssInJhV2ZyRfNXWCY9zGSw4G+rjBcGCYChN7N16w8Nvsl
-         jqXQL+AhZBPQN3OJJoqkn24ERy1nEc04bGYDgvww4IJE/+TU6RqPga+mPZmpRFkkSsvb
-         ku/U5DogO1aGWox9UNpe4opTy5dmhhgHbeRfp7JiNjw2/yrrPMrsez99uLMcZ2GcTZOS
-         hNZA==
-X-Forwarded-Encrypted: i=1; AL+hErGweHCmbOOIG9Cpxlp9XO6SOEeAEHTW50BiNiba59nAu/z3+q5bEFRDP0bntU8Kz+7tuoF8U5qbt+HO@vger.kernel.org
-X-Gm-Message-State: AB4q+uElBWfrLCyXrUwADpGpJxmEHSgms5HseZC8HnrkRfL/3//g1BKL
-	S2ztFdPmqDMXjKBCRpB/VXnoxUGMbT6FcIZ/qJraOR0H/4v/8jezJ3Xe
-X-Gm-Gg: AZFdTZfIWmMljmxtaBHNgZJaUVI22X2GjndBXA0jv6/ybJxJZ1rc3c9hkEQRpblQsLy
-	64JvWg3ipszz9iuQeGpP77ez5JjbeKjk2IS1uTith+PK1LPuf62UOnWvkNfIIKLVdZ4ecYW6nK3
-	ZBrlYYiEkt5TCYfGzCyge70+avzZfBTtI7TeEM+fc8SJ5Fspr3mrEb59u8xFP0DGhjMT3MW20iA
-	uRlIgNPv2btWHtX49DMtQOqzPek4PkpGsBcaI5E8Hl8HTbFs2CmxBSiNRD2sQDxMK0LGeuXgHqb
-	g9znE3Am1cYgBNDvrXIWkJ0u77OmEEmDadS5dyMa7ZXIZ/B5mx8onSKddfSRzNc8PCNLEu1lN4c
-	ScoLbgiqgmOEsm571XuJmFCix2+xn4VMe5dSlUWGRdkEJwsTEBajXkduLqkrd2FXCDUVx1fKnqO
-	00L/8Tz/l8jfsSXVza1nEuI2TYLlcu34SPXqesYPOT1mZveJYPyFQdG2KeXxxLBwfbCQMz6Ejbx
-	lTTUog4YRSSU8XKpKGqydTGWcDYvJlOeGttkyJJHX+7py0Do/EYVz6jmRio9x0v5GSExwUBe5k+
-	ntbO5NvPP9R1+8AjyAcaDVKb7+djDp8OWPtRsOhtVtWkp1bSNGImJHo=
-X-Received: by 2002:ac2:5695:0:b0:5c1:5be1:2ecf with SMTP id 2adb3069b0e04-5c3861b8115mr2093895e87.51.1796600355467;
-        Sun, 06 Dec 2026 15:39:15 -0800 (PST)
-Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c39f024dc2sm298237e87.51.2026.12.06.15.39.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 15:39:15 -0800 (PST)
-From: Fil Dunsky <filipp.dunsky@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Willem de Bruijn <willemb@google.com>,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
-Subject:
- Re: [PATCH net-next v6 2/3] net: mdio: Add Cortina CS7542 bus controller
-In-Reply-To: <2049d255-3438-4862-90ba-af4fb93b50df@lunn.ch>
-References: <20261205-b4-cs7542-mdio-v6-0-228e312ff14b@gmail.com>
- <20261205-b4-cs7542-mdio-v6-2-228e312ff14b@gmail.com>
- <2049d255-3438-4862-90ba-af4fb93b50df@lunn.ch>
-Date: Mon, 07 Dec 2026 02:39:00 +0300
-Message-ID: <179660034021.5.4772645226449275795@gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT+bV0Rs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1BB41F0092B;
+	Sun,  6 Dec 2026 23:41:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796600486;
+	bh=0Ku9ESS+3ZPwL9JTLtVr4ISYd1AQW6PrGeeLr4mJS+o=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=OT+bV0RsZ9fz6w2y9PDRY/CHfvf3Z8iZWEVVeinGjsPrYMv3YDSG59Ld3pHtQXS9t
+	 xk6+JTuOULLwoZSWUlxNSf4mIY6vqXNbaa+hh9Lk4NtJQQmqzSA2G4MvyCFifFqgaC
+	 Io9xDfrDOUNLBCT4h0VG8dVv3zxTIRok47r8ncJSmPhLa1dx1HiwrZEJAKpqQudhK3
+	 R9xqjo6+gMgT2ZZvpbwSbdZDfYYvwIXPQDVOhBYsOoynLlVyGJ0FaJs82XNoWyWvVG
+	 e+JYTk3x24n5iAqGZa/sjk5gJ8EsGsaAyvNdL4R6B2LYZTI7nQgXN+pU0MrIkQ6r1P
+	 FBSyv7ayc9M2Q==
+Date: Sun, 6 Dec 2026 17:41:24 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Ahmed Tiba <ahmed.tiba@arm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>,
+	Saket Dumbre <saket.dumbre@intel.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dan Williams <djbw@kernel.org>, Ira Weiny <iweiny@kernel.org>,
+	Li Ming <ming.li@zohomail.com>,
+	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
+	acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-edac@vger.kernel.org,
+	linux-doc@vger.kernel.org, pawel.chmielewski@intel.com,
+	rdunlap@infradead.org, justin.he@arm.com, David.Hu2@arm.com,
+	Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com,
+	maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com
+Subject: Re: [PATCH v8 22/22] RAS: add firmware-first CPER provider
+Message-ID: <20261206234124.GA1292060@bhelgaas>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,10 +81,79 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"; format="fixed"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
 
-Thanks, Andrew. I have removed the Reported-by and Link trailers
-from the new driver and binding in the v7 draft.
+On Thu, Dec 03, 2026 at 01:40:27PM +0000, Ahmed Tiba wrote:
+> Add a firmware-first CPER provider that reuses the shared
+> GHES helpers, wire it into the RAS Kconfig/Makefile and
+> document it in the admin guide.
+> 
+> Update MAINTAINERS now that the driver exists.
+> 
+> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+> ---
+>  Documentation/admin-guide/RAS/main.rst |  15 ++
+>  MAINTAINERS                            |   1 +
+>  drivers/Makefile                       |   1 +
+>  drivers/acpi/Kconfig                   |   5 +
+>  drivers/acpi/acpi_extlog.c             |   7 +-
+>  drivers/acpi/apei/Kconfig              |   1 +
+>  drivers/acpi/apei/Makefile             |   1 -
+>  drivers/acpi/apei/ghes.c               |   9 +-
+>  drivers/acpi/apei/ghes_cper.c          |  46 +++--
+>  drivers/pci/pcie/aer.c                 |   4 +-
+>  drivers/ras/Kconfig                    |  13 ++
+>  drivers/ras/Makefile                   |   1 +
+>  drivers/ras/cper-esource.c             | 356 +++++++++++++++++++++++++++++++++
+>  include/acpi/ghes_cper.h               |  23 ++-
+>  include/cxl/event.h                    |   2 +-
+>  15 files changed, 456 insertions(+), 29 deletions(-)
+> 
+> diff --git a/Documentation/admin-guide/RAS/main.rst b/Documentation/admin-guide/RAS/main.rst
+> index c1040e5a5b35..b75c27f1e3c1 100644
+> --- a/Documentation/admin-guide/RAS/main.rst
+> +++ b/Documentation/admin-guide/RAS/main.rst
+> @@ -205,6 +205,21 @@ Architecture (MCA)\ [#f3]_.
+>  .. [#f3] For more details about the Machine Check Architecture (MCA),
+>    please read Documentation/arch/x86/x86_64/machinecheck.rst at the Kernel tree.
+>  
+> +Firmware-first CPER providers
+> +-----------------------------
+> +
+> +Some systems expose Common Platform Error Record (CPER) data through
+> +platform firmware, with the error source described in DeviceTree.
+> +Enable ``CONFIG_RAS_CPER_ESOURCE`` to support those providers. The
+> +current in-tree binding is
+> +``Documentation/devicetree/bindings/firmware/arm,ras-cper.yaml``.
+> +
+> +The DeviceTree node describes the firmware-owned status buffer and ack
+> +buffer used to exchange CPER data with the OS. The driver reuses the
+> +shared GHES CPER handling helpers, so parsing, logging, notifier
+> +delivery, and memory failure handling follow the same paths as ACPI
+> +GHES whether the error source is described by ACPI or DeviceTree.
 
-Fil
+I think "CPER" is defined by UEFI, and "GHES" is an ACPI thing; maybe
+there should be some pointers so readers can learn about them?
 
+"Firmware-first" is also an ACPI concept and I don't know how it
+applies in a DeviceTree platform.  Maybe some sketch of how this works
+would be useful?
+
+> +++ b/drivers/acpi/acpi_extlog.c
+> @@ -235,9 +235,10 @@ static int extlog_print(struct notifier_block *nb, unsigned long val,
+>  			struct cxl_cper_sec_prot_err *prot_err =
+>  				acpi_hest_get_payload(gdata);
+>  
+> -			cxl_cper_post_prot_err(prot_err,
+> -					       gdata->error_severity,
+> -					       gdata->error_data_length);
+> +			if (IS_ENABLED(CONFIG_ACPI_APEI_PCIEAER))
+> +				cxl_cper_post_prot_err(prot_err,
+> +						       gdata->error_severity,
+> +						       gdata->error_data_length);
+
+This change doesn't look obviously related to a DeviceTree CPER
+provider.  Maybe this and similar changes could be separate
+preliminary patches to make things easier to review?
