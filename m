@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796577819;
-	b=fnjV883GvE8vwB/0lJ2ltbFCtnpz6aTWzU0D65+9smNMb0MNhe6YJATH4hHdAP+xiLv6
-	 LHrrGjAMDKN6iB9NBZqQJ6OB+oRDaP9TMS4xY60Vzjp/yuWkMNG0HjHsaKKWtJI/yEtNx
-	 M0YoTh5TKTU/kWO4YbLtZrD85GtbVaeZ29/V+57MgpFcoxCcplMioLi5IffsCGaGIFriO
-	 MMUq5WlnWWB6gdXXbWLMq/Da6VTB29GWWlBX74QnzhfWe0Z3ku31Qnriv1I8vTlB3PXyG
-	 6QcF13ogA4yehDRVxbZk+xiw1aRERbTw4nwvYQ3zFXR+MWhUEIYNbfoCAwf0HhvpT/Q==
+	t=1796577820;
+	b=bK0LPv7fwEVtHu8mubaI1OSneIAc3NdFAdZzm4blmZPvqiv2+aFaOxwYWWBEGuPkBW/p
+	 VRM4RiLyCB4VzPnKyACm6nju7gvvTw4rnH7hTBY0zhdEbFzkFv4RIgHmLDO28mnkrg770
+	 +uFjPGbni1fQF8mFu3GkJZQY4ojc3UFYKNR49+zzVaCUf6rlMxp4KvBUg4euV3Nblhrtn
+	 rJnxvTgkO+gIR/llbWJztcVM7aABxK9NxXF64AfvhZn9R3QNgmgknweAfBnjOhg8FYEGZ
+	 grrlulcIrcTrXyjX3ZrwNH6nFcP3IKWLfn1bUtRjBn4biTXI8OOaVeSoY/MJ7de+hZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796577819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577820;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=LregdppFrnk0vfXBhSSmVgztWYmrxKfJN6SJC/F/UhQ=;
-	b=FCtlEyeNe+FM8iLomgptHDv9lAchWOwoJXQnG2YtsRmOXRBIuOL+NreKfIdqAwUyuLUJ
-	 nQy05dGdowgkFq6mnhe82++Xx/uy5zxe5VwdHMFj+vLHoGQcM++9OcO4oYUXxXMT+fuST
-	 RI++edbzBl9bHTp8EXNB4XlxcINh/llAWvXL8GV4aWlwh8Y4zrMNTCfRTcdbvV2gkVfA+
-	 /OvdBtbPvo779PHjb6ujx7EDCiRIiBJhfBAXkZ1IIbZtGSSmw7fBmDj50/fuL4OMalRbO
-	 MZE+D4lawk816+Txznf9/9X/WUNRiJN0XBizExwkVRbCuGjbEKAJc3WCLQpXMBhlt4Q==
+	bh=uJFOTA5y9lUfWRRsyRfv40XwtBINO2yim+ulD8VR7io=;
+	b=zhbK4oCgoPQEWNLTtx9LQuJciQxTu4u2gJxQenXpUuSFEmnG9oXrbqIbv7NhNuzH5x62
+	 u2XqoBzROGrH8FTOkEFnZHT7EJ+NVC4GZxnUKPRyOw7ubACRQpXftZn41ijyQor2jOMZn
+	 lLkfkKOiu6DjYu6hqY5WhfRUsn8T5OML3TXr9SMJXG8fiY2B/tnq0LA/Jt4mfqQ+tU52c
+	 fWwS4oVzhC1yDSohtPXpgE2gPRQY6UmSnh1Cn7EgLwUzO2zlodkj7JgptrpipPA6RlIwT
+	 V5flutQZmwehJaoWqnPMFaYZQsbjrlXP6LoP0VsChw0vBLrAu33h304YhaOzReZvXCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Hk/NMxPy";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YsRitxdT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B57B4606A32F
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 17:23:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9613E606A324
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 17:23:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hk/NMxPy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6628B1F00A10;
-	Sun,  6 Dec 2026 17:23:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YsRitxdT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14A171F00A1C;
+	Sun,  6 Dec 2026 17:23:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796577819;
-	bh=LregdppFrnk0vfXBhSSmVgztWYmrxKfJN6SJC/F/UhQ=;
+	s=k20260515; t=1796577820;
+	bh=uJFOTA5y9lUfWRRsyRfv40XwtBINO2yim+ulD8VR7io=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hk/NMxPyfW8gitZXOJPGAqMCsgD6q1onZ/6yXfTuJMH5KU/OFaj00xP6Cip8zNVSg
-	 8VvSD2NAa+vGTdc2BTwCXLmLepBiT3ho/nzlkJkoR/ss14gHx9Ihoz7ip0k58qWP9o
-	 U9C1BFQkBHcqnpcfG1NN9/Pn9idZ9S1Fbg+cM6z2uMdS3Ab+1Pbir2zbangsiCpMuh
-	 hal4RXnousDL7pQGGGjJ/ffgE1uuaeyfIX3CUv0ouU4k8clJSixkKTyXIBA95lgUNF
-	 W/F9ldX6M7sIieDGfuoVWeaUtnu5zM4sudyedLUtfbzat+3LXYSq8oEtIu8G7CzGy9
-	 bJ5cy3nDDARdQ==
-Message-ID: <sashiko-outbox-252643@kernel.org>
+	b=YsRitxdTveMyhtdbFHUd/2mfYw9WH6Qk28POocuNvWF9yCtlrd0OKaZBNcND8WjLS
+	 9TfjKsmtl9JiMR0rwXSVVrnogevadC4imDxb5mVnpYNueShVxN5gneeMhA8deu/KCJ
+	 k4CS0R4621Vm2cNShnDCjOpOvnN3QbuW1VRvMjfZKtOs4g5eZKD/VRViALNLC7E7h/
+	 g1Is36lhbAoEufX7nAdkzxjE1VkJKJ5miyQeye/hrCGNQJLGYR86DNWfrFKQDUrimO
+	 3ibhgq6kKJz/HML+ytKy9RzsR7uHgCj96YLjMotj/CTKS/aTOc5CahNnz/fKEWdncW
+	 W95POBzAMBuEw==
+Message-ID: <sashiko-outbox-252644@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 12/13] dt-bindings: net: mediatek,net: add
- ralink,rt3050-eth
+Subject: Re: [PATCH net-next 13/13] net: ethernet: mtk_eth_soc: add RT305x
+ support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ho Jie Feng" <hjf3108@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261205172152.3142989-13-hjf3108@gmail.com>
+In-Reply-To: <20261205172152.3142989-14-hjf3108@gmail.com>
 References: <20261205172152.3142989-1-hjf3108@gmail.com>
- <20261205172152.3142989-13-hjf3108@gmail.com>
+ <20261205172152.3142989-14-hjf3108@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 Date: Sun, 06 Dec 2026 17:23:39 +0000
@@ -63,65 +63,76 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] dt-bindings: mediatek,net: missing SoC-specific compatibles for
-  RT305x/RT3352
-- [Low] dt-bindings: net: mediatek,net: ralink block allows sram,
-  infracfg, wed-pcie
+- [Medium] net: mtk_eth_soc: mtk_napi_rx() aliases RT_FE_GLO_CFG via
+  MTK_INT_STATUS2
+- [Low] net: mtk_eth_soc: commit message omits rt_jumbo and
+  RT_PSE_FQ_CFG rationale
 --
 
-commit 8c2e9507b5dfe390d0cd20cf498fe42db717e45b
+commit f3fe8bf2024369ea21ca476f78b04c6279a10306
 Author: Ho Jie Feng <hjf3108@gmail.com>
 
-dt-bindings: net: mediatek,net: add ralink,rt3050-eth
-
-This commit adds the ralink,rt3050-eth compatible string to the MediaTek
-Ethernet DT binding and includes it in the Ralink allOf constraint blocks.
-
-> diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Do=
-cumentation/devicetree/bindings/net/mediatek,net.yaml
-> index 97eb4229dec8a..ff228da5584d1 100644
-> --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> @@ -26,6 +26,7 @@ properties:
->        - mediatek,mt7986-eth
->        - mediatek,mt7988-eth
->        - ralink,rt2880-eth
-> +      - ralink,rt3050-eth
->        - ralink,rt3883-eth
->        - ralink,rt5350-eth
+> net: ethernet: mtk_eth_soc: add RT305x support
+>
+> RT3050, RT3052, RT3350 and RT3352 have the RT3883 frame engine with a
+> single GMAC, which is wired to port 6 of the embedded switch. It has no
+> MDIO_CFG to force the link with, so use the MAC operations of MT7628.
+>
+> Add support for the RT305x SoCs.
+>
+> Build tested only, as no RT305x hardware was available.
+>
+> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 
 [Severity: Low]
-Should RT3052, RT3350, and RT3352 also have SoC-specific compatibles with
-ralink,rt3050-eth as a fallback?
+Could the commit message also explain why RT305x omits rt_jumbo (capping
+max_mtu to ETH_DATA_LEN) and leaves RT_PSE_FQ_CFG at its reset value?
+Since this patch is build-tested only, documenting those hardware
+differences would help reviewers validate the RT305x configuration.
 
-Adding ralink,rt3050-eth to a plain single-string enum prevents DTS files
-for those SoCs from declaring a SoC-specific compatible (as recommended in
-Documentation/devicetree/bindings/writing-bindings.rst), which makes it
-impossible to handle SoC-specific quirks later without breaking DT ABI.
-
-Other Ralink bindings such as mediatek,mtmips-sysc.yaml already distinguish
-RT3050, RT3052, and RT3352, and the allOf rules here already use contains:,
-so allowing a fallback list via oneOf/items would fit cleanly.
+> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/et=
+hernet/mediatek/mtk_eth_soc.c
+> index d442c33ee8d14..e71607feed920 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 
 [ ... ]
 
-> @@ -479,6 +481,7 @@ allOf:
->            contains:
->              enum:
->                - ralink,rt2880-eth
-> +              - ralink,rt3050-eth
->                - ralink,rt3883-eth
->                - ralink,rt5350-eth
->      then:
+> @@ -5869,6 +5874,30 @@ static const struct mtk_soc_data rt2880_data =3D {
+>  	},
+>  };
+> =20
+> +static const struct mtk_soc_data rt3050_data =3D {
+> +	.reg_map =3D &rt2880_reg_map,
+> +	.caps =3D RT305X_CAPS,
 
-[Severity: Low]
-Should this Ralink allOf block also disallow sram, mediatek,infracfg, and
-mediatek,wed-pcie?
+[Severity: Medium]
+Can mtk_napi_rx() corrupt RT_FE_GLO_CFG on RT305x?
 
-The other SoC blocks in mediatek,net.yaml (such as mediatek,mt7621-eth)
-explicitly set those properties to false when unsupported, whereas omitting
-them here lets dtbs_check silently accept them on ralink,rt3050-eth nodes.
+Unlike mtk_napi_tx(), which gates mtk_handle_status_irq() on MTK_QDMA,
+mtk_napi_rx() calls it unconditionally on every RX poll.  RT_FE_GLO_CFG
+and MTK_INT_STATUS2 share offset 0x08, and the RT2880 family has no
+INT_STATUS2 register (as noted in mtk_hw_reset_check()).
+
+drivers/net/ethernet/mediatek/mtk_eth_soc.c:mtk_handle_status_irq() {
+	u32 status2 =3D mtk_r32(eth, MTK_INT_STATUS2);
+
+	if (unlikely(status2 & (MTK_GDM1_AF | MTK_GDM2_AF))) {
+		mtk_stats_update(eth);
+		mtk_w32(eth, (MTK_GDM1_AF | MTK_GDM2_AF),
+			MTK_INT_STATUS2);
+	}
+}
+
+If bit 28 or 29 is set in RT_FE_GLO_CFG, mtk_handle_status_irq() writes
+0x30000000 to offset 0x08, wiping RT_US_CYC_CNT and the lower fields.
+Because RT_FE_GLO_CFG is read/write, that latches bits 28 and 29 so
+every later RX poll runs mtk_stats_update() and rewrites 0x30000000.
+
+Guarding mtk_handle_status_irq() in mtk_napi_rx() with
+MTK_HAS_CAPS(eth->soc->caps, MTK_QDMA), matching mtk_napi_tx(), would
+avoid touching offset 0x08 on PDMA-only Ralink SoCs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205172152.3142=
-989-1-hjf3108@gmail.com?part=3D12
+989-1-hjf3108@gmail.com?part=3D13
