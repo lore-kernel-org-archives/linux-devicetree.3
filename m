@@ -1,72 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.56.97.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796547887;
-	b=E2rY2eK1E6P+uQlruInBvXmweVYWfNOSjn6mhqVDhKSMOX6TQ/yhmwjp+mJTdk2GrsDm
-	 58oDENRGHtC+HP6gL9KR7/Rly3y9jrxFdvEKWWvBt/LAuD9hjge7ytYbE905+EhGeAsA2
-	 xBLJApEa70VIhYYaimRrS7bYuuGKRGLXlxLpgTQ/Qoa+wMenrrgX9R0hjgP6VTv1C7HU/
-	 XO2XTo7XZpj1soVgGeNkD9h8CwlwszcHs73GLWV1eMz6jhgDpqJXXwroIb5Qau/kr+VBn
-	 8hjT/NtEU3FNPSins0aRjKyYl8l3EX1mxFFCmhjZvEirvZK15SGwoeftRc5pwoB1JSw==
+	t=1796548531;
+	b=qMpJfwYNwSWcbMLYEh1exuiGOrfne7MwqK16fA/aucFU8DyRoBL2/5qofJGba9payGrF
+	 EAYG/eF5f+jiWoFHstoreSwqaG6PV4i1edSByhDQojrkcCWwjPEgoMVDnJbQADvKLaXpl
+	 hSrSKnZT9L6Sy8pXXDYy9HBZG9h7RAuOVEfSo5h78G3pMGpk7xKm0eHrmzVW8nIymQLQ0
+	 ht5IXlMdYghapFD7aYeqKrdSkDeDpKRvUGp0r4F/vheTqxqVJHoUTABY8OIM8DeaDgf5M
+	 wmyosIcQgzFUxuNCtJRRkVkGn8XwyvsgwccwCBjAXiRQcN52huSkCNFQ/uvkdtqNfeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796547887;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-Rspamd-Queue-Id:
-	 X-Rspamd-Server:X-Rspamd-Action:X-Spamd-Result;
-	bh=Dt8kqd6V6TA6cQHYUixkiabYxpJgQlYXTq/29F+RN80=;
-	b=RBeTtSOwWroVJD+FVQxnKFylVKr4wSHMZNo36+ulQ66V9SYsgyssvEC0ZvPlSYqeyvWY
-	 Hb9RbLXP7oijWXR8QINGvl/buQtV589+1NoPiPG++PQGIQrdME+a2IvNA0XOMyUAhHRjD
-	 qESAMiNtYh1My46RZdtHqzwNkVbFET0aGuitpp/Tum2+u6mB9kpoKW3yaR7cvHRWV5Rp+
-	 LtviYyE2kTiInSJIS0oLPR+eIgbeCSMkXMajjI/J8JWKUe3yEI7TDLPCJA4sztEb1IlIX
-	 MJi0aj5YFDFgW9n3Xjvr6IzyZQQ/Rd/bhBxnaehhMWkGam3QKbG9bcNKNtJ0iJLDrXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796548531;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=3P1FBG+H71IyJT+wzt1ffy8DJdEOMUX9In9cbiQLm+Q=;
+	b=Wzv2SKTIVQH27UBs/Cj3IPVuMkL0xwfB+n9bO62QGqtCj9RxfsTdwyMg/S5PNv6l5g31
+	 q1TXWW6pescyc/O50LpywoB1AlqKo8gv8qflYm+3VbjsR+2FcIf3RGQPqd3fm/9+m7zz2
+	 ZnjbZbpJTcKNP2YML+V8ARWFQP4P/G06/YjpKOYSEWm3+h3iyNBgjAtwawCuoojIpyfco
+	 Kv1gx01IS5o3bvRv+5VB7rv4EIG9mNis02rYWFG3wf8agCgP7+BR+Qcj/fpXgjcNVcf3T
+	 pnHp8+kRdQbB63iqEolUbeEKfifCoBV5PGgGEvgguW13SNgPE2Tt+U98056bNdBDJpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aosc.io;
-	spf=pass smtp.mailfrom=aosc.io;
-	dkim=pass header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=Dni3o4Wl;
-	arc=none smtp.remote-ip=149.56.97.132
-Received: from relay1.mymailcheap.com (relay1.mymailcheap.com [149.56.97.132])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWagxWAB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC1C0606A688;
-	Sun,  6 Dec 2026 09:04:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC1C0606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aosc.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aosc.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 853E8606A321;
+	Sun,  6 Dec 2026 09:15:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=aosc.io header.i=@aosc.io header.a=rsa-sha256 header.s=default header.b=Dni3o4Wl
-Received: from nf2.mymailcheap.com (nf2.mymailcheap.com [54.39.180.165])
-	by relay1.mymailcheap.com (Postfix) with ESMTPS id E18EA3E98D;
-	Sun,  6 Dec 2026 09:04:39 +0000 (UTC)
-Received: from mail20.mymailcheap.com (mail20.mymailcheap.com [51.38.223.107])
-	by nf2.mymailcheap.com (Postfix) with ESMTPSA id 1897B40073;
-	Sun,  6 Dec 2026 09:04:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aosc.io; s=default;
-	t=1796547878; bh=Dt8kqd6V6TA6cQHYUixkiabYxpJgQlYXTq/29F+RN80=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=Dni3o4WlBUOh9fjXPmeZ2aXw4NQ9545FvzWP4lENyd+HLfFpkEh/6MSXEjuP6rIiZ
-	 2r+qQrTK4UpyViM+V7lVBt3ZO2tcveTS3HorQQRhDYxZdTqMIujK6an+COTKvaLpuE
-	 WLmz8lDGeZV11gXaYGMvBGftYMe/ozWjaBI6WQNI=
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.103.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by mail20.mymailcheap.com (Postfix) with ESMTPSA id BBFD3E1EFA;
-	Sun, 06 Dec 2026 09:04:32 +0000 (UTC)
-Message-ID: <591607deba0be8543cc6cca549f796cbf826950a.camel@aosc.io>
-Subject: Re: [PATCH v5 RESEND 0/3] Add Nsiway NS2009 resistive touchscreen
- support
-From: Icenowy Zheng <icenowy@aosc.io>
-To: founder@crepuse.com, dmitry.torokhov@gmail.com
-Cc: krzk+dt@kernel.org, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, conor+dt@kernel.org, robh@kernel.org, 
-	devicetree@vger.kernel.org, Icenowy Zheng <uwu@icenowy.me>
-Date: Sun, 06 Dec 2026 17:04:28 +0800
-In-Reply-To: <179624792144.94024.11185562601429753102.ns2009-v5-resend-0@crepuse.com>
-References: 
-	<179624792144.94024.11185562601429753102.ns2009-v5-resend-0@crepuse.com>
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWagxWAB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 197181F0092B;
+	Sun,  6 Dec 2026 09:15:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796548531;
+	bh=3P1FBG+H71IyJT+wzt1ffy8DJdEOMUX9In9cbiQLm+Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IWagxWABiZ22/WnfkRVMC6q6EMcFz+IhCfjC1iTkEBZO3hg61WdttK2Jv93Z2cci+
+	 A4KWN6mbWu7KT2OJTU9MSd92PkYkk7tLl8K5AWcAG2duSYPvCphE/V5gkf0uK6pXdw
+	 w0IEHU9mT5ufE64HQB6PorrSQ4bOsFtgXcXGrCkfK1BazMXHO2sntl9tIjQgLXz71H
+	 y9+IJh627cVglybyCsZ8vD5WLvoQWw+EbGRtjR3Sbh1UL9jn6dLIsKrmYH5HduYQeE
+	 DtMq0Im234DAF6WagjFvAdackpNtdytY6Hf+NiI8wmrDz6fa1I0KZbSHZhPzPWZj5J
+	 zCwZtnGi0Zdvg==
+Message-ID: <sashiko-outbox-252306@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RESEND v2 3/3] serial: core: Drive the transceiver
+ interface select GPIO
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tapio Reijonen" <tapio.reijonen@vaisala.com>
+Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261206-serial-rs485-mode-gpio-v2-3-b9ea0dc2af3a@vaisala.com>
+References: <20261206-serial-rs485-mode-gpio-v2-0-b9ea0dc2af3a@vaisala.com>
+ <20261206-serial-rs485-mode-gpio-v2-3-b9ea0dc2af3a@vaisala.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+Date: Sun, 06 Dec 2026 09:15:30 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,102 +60,131 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Rspamd-Queue-Id: 1897B40073
-X-Rspamd-Server: nf2.mymailcheap.com
-X-Rspamd-Action: no action
-X-Spamd-Result: default: False [1.20 / 10.00];
-	SUSPICIOUS_RECIPS(1.50)[];
-	R_SPF_ALLOW(-0.10)[+mx];
-	R_DKIM_ALLOW(-0.10)[aosc.io:s=default];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	ASN(0.00)[asn:16276,ipnet:51.38.0.0/16,country:FR];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_ONE(0.00)[1];
-	DMARC_POLICY_ALLOW(0.00)[aosc.io,quarantine];
-	TO_DN_SOME(0.00)[];
-	TAGGED_RCPT(0.00)[dt];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	R_DKIM_ALIGNED(0.00)[strict];
-	RCVD_TLS_ALL(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_TO(0.00)[crepuse.com,gmail.com];
-	LOCAL_OUTBOUND(0.00)[];
-	ALIAS_RESOLVED(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	DKIM_TRACE(0.00)[aosc.io:+]
 
-=E5=9C=A8 2026-12-02=E4=B8=89=E7=9A=84 21:45 +0000=EF=BC=8CMizuno Miotsuki =
-via B4 Relay=E5=86=99=E9=81=93=EF=BC=9A
-> Add the Nsiway vendor prefix, hardware binding and standalone polling
-> input driver for the NS2009.
->=20
-> Changes since v4:
-> - Remove the review-attribution sentence from the binding commit message.
-> - Add Conor Dooley's Reviewed-by to the binding. No code changes.
->=20
-> Changes since v3:
-> - Require vdd-supply following Conor Dooley's review; keep vref-supply
->   optional, including for the 10-pin package without a VREF pin.
-> - Manage declared supplies over the input open/close lifecycle and retain
->   an outstanding enable reference if disabling fails.
-> - Use a named I2C device-ID initializer following the bot review.
-> - Preserve Conor's Acked-by on the unchanged vendor-prefix patch.
->=20
-> Tested on UNIHIKER M10 V1.2 with the real vcc_io regulator: touch, releas=
-e,
-> dragging, open/close and inhibit/uninhibit passed. Tests used a validatio=
-n
-> module and a temporary live-DT supply property; the final DTB has not bee=
-n
-> booted. s2idle resume passed; deep wake remains unresolved.
->=20
-> TSC2007 reuse was investigated, but polling and raw-contact handling stil=
-l
-> need separate policy and TI hardware regression coverage is outstanding.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] serial: rs485_select_gpio driven before async rs485_config()
+  parks RTS
+- [Medium] serial: uart_set_rs485_config() leaves rs485_term_gpio high
+  on disable
+- [Medium] serial: core: set_mctrl() runs before uart_rs485_config()
+  leaves RS485
+--
 
-I originally only implemented polling because the hardware I used then,
-Lichee Pi Zero, didn't have the IRQ pin connected.
+commit 42e26c01d500a86e5f47a0d41e2915cadf1d5b27
+Author: Tapio Reijonen <tapio.reijonen@vaisala.com>
 
-BTW please Cc uwu@icenowy.me if this patchset will be updated again. The
-aosc.io spam filter works so bad that the mailbox is flooded with spams, so
-I now rarely check it.
+serial: core: Drive the transceiver interface select GPIO
 
-Thanks,
-Icenowy
+This commit adds an optional rs485-select-gpios property to
+uart_get_rs485_mode() and drives it from uart_rs485_config() and
+uart_set_rs485_config() to select between RS485 and an alternative
+transceiver interface.
 
->=20
-> The board DTS is a separate Rockchip series depending on this binding and
-> the previously submitted common I2C2 enablement.
->=20
-> Signed-off-by: Mizuno Miotsuki <founder@crepuse.com>
-> ---
-> Mizuno Miotsuki (3):
->       dt-bindings: vendor-prefixes: add Nsiway
->       dt-bindings: input: touchscreen: add Nsiway NS2009
->       Input: add Nsiway NS2009 resistive touchscreen driver
->=20
->  .../bindings/input/touchscreen/nsiway,ns2009.yaml  |  79 +++++++
->  .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
->  MAINTAINERS                                        |   7 +
->  drivers/input/touchscreen/Kconfig                  |  10 +
->  drivers/input/touchscreen/Makefile                 |   1 +
->  drivers/input/touchscreen/ns2009.c                 | 230 +++++++++++++++=
-++++++
->  6 files changed, 329 insertions(+)
-> ---
-> base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
-> change-id: 20261013-review-self-ns2009-v4-20261013-693ff98b425f
->=20
-> Best regards,
-> -- =20
-> Mizuno Miotsuki <founder@crepuse.com>
->=20
->=20
->=20
->=20
+> diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial=
+_core.c
+> index 9516f50a72139..6c0a6d9dcb851 100644
+> --- a/drivers/tty/serial/serial_core.c
+> +++ b/drivers/tty/serial/serial_core.c
+
+[ ... ]
+
+> @@ -1446,13 +1447,22 @@ static void uart_set_rs485_rx_during_tx(struct ua=
+rt_port *port,
+>  				 !!(rs485->flags & SER_RS485_RX_DURING_TX));
+>  }
+> =20
+> +static void uart_set_rs485_select_gpio(struct uart_port *port,
+> +				       const struct serial_rs485 *rs485)
+> +{
+> +	gpiod_set_value_cansleep(port->rs485_select_gpio,
+> +				 !!(rs485->flags & SER_RS485_ENABLED));
+> +}
+> +
+>  static int uart_rs485_config(struct uart_port *port)
+>  {
+>  	struct serial_rs485 *rs485 =3D &port->rs485;
+>  	int ret;
+> =20
+> -	if (!(rs485->flags & SER_RS485_ENABLED))
+> +	if (!(rs485->flags & SER_RS485_ENABLED)) {
+> +		uart_set_rs485_select_gpio(port, rs485);
+>  		return 0;
+> +	}
+
+[Severity: Medium]
+Does uart_configure_port() drive RTS via set_mctrl() before this path
+takes the transceiver out of RS485 mode?
+
+When rs485-select-gpios is strapped active and
+linux,rs485-enabled-at-boot-time is not set, uart_get_rs485_mode() keeps
+the select line active through probe.  uart_configure_port() then calls
+port->ops->set_mctrl(port, port->mctrl) before uart_rs485_config().
+
+On drivers where clearing TIOCM_RTS drives the physical RTS/DE pin high
+(such as imx_uart_set_mctrl() or pl011_set_mctrl()), that enables the
+RS485 driver onto the shared bus until gpiod_set_value_cansleep()
+switches the transceiver to the alternative interface.
+
+Deasserting rs485_select_gpio before set_mctrl() in uart_configure_port(),
+matching uart_set_rs485_config(), would avoid the glitch.
+
+[ ... ]
+
+> @@ -1503,6 +1515,10 @@ static int uart_set_rs485_config(struct tty_struct=
+ *tty, struct uart_port *port,
+>  	uart_set_rs485_termination(port, &rs485);
+>  	uart_set_rs485_rx_during_tx(port, &rs485);
+> =20
+> +	/* Leave RS485 before RTS reverts to modem control below */
+> +	if (!(rs485.flags & SER_RS485_ENABLED))
+> +		uart_set_rs485_select_gpio(port, &rs485);
+
+[Severity: Medium]
+Does disabling RS485 here leave rs485_term_gpio asserted after switching
+to the alternative interface?
+
+When userspace enables RS485 with SER_RS485_TERMINATE_BUS and later
+disables RS485 via TIOCSRS485, uart_set_rs485_termination() returns early
+because SER_RS485_ENABLED is clear.  uart_set_rs485_select_gpio() then
+switches the transceiver to RS232 on the same bus pins while
+rs485_term_gpio stays high and TIOCGRS485 reports termination off.
+
+On boards where termination is not internally gated by the select pin,
+the resistor stays connected across the RS232 lines and overloads the
+driver.  Dropping the early return in uart_set_rs485_termination() would
+clear it, since uart_sanitize_serial_rs485() already clears the flag.
+
+[ ... ]
+
+> +	/* Enter RS485 only once the driver has parked RTS */
+> +	if (rs485.flags & SER_RS485_ENABLED)
+> +		uart_set_rs485_select_gpio(port, &rs485);
+
+[Severity: Medium]
+Can uart_set_rs485_select_gpio() here (and in uart_rs485_config()) enable
+RS485 before drivers with asynchronous rs485_config() callbacks park RTS?
+
+SPI/I2C drivers such as max310x and sc16is7xx call uart_get_rs485_mode()
+but defer hardware setup to a worker because port->rs485_config() runs
+under port->lock.  In max310x, the worker blocks on port->mutex, which
+serial_core holds across the GPIO update:
+
+uart_ioctl()                        kworker (max310x_rs_proc)
+mutex_lock(&port->mutex)
+uart_set_rs485_config()
+  max310x_rs485_config()
+    schedule_work(&one->rs_work)
+                                    mutex_lock(&port->mutex)  <-- blocks
+  uart_set_rs485_select_gpio()  <-- RS485 enabled with unparked RTS
+mutex_unlock(&port->mutex)
+                                    max310x_set_rts_ctl_params()
+
+sc16is7xx_config_rs485() similarly queues reg_work on s->kworker and
+races with uart_set_rs485_select_gpio().  If RTS is asserted from RS232
+modem control on an open port, switching to RS485 before the worker parks
+RTS enables the RS485 transmitter onto the shared bus.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-serial-rs4=
+85-mode-gpio-v2-0-b9ea0dc2af3a@vaisala.com?part=3D3
