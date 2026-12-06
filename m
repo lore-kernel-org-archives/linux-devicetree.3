@@ -1,98 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796575053;
-	b=NuLL6kgF1tHREazw90DkBeEdtrOrntZ9YBCpB2h6WXkeTzNMBhCNoarEfHcQXcadexq4
-	 0vDMiuffX1+bwIiqRpSH+uRKQBwkzlIY8G3A8+uMGP0Dy4YHZ6ltIW1pWiOyyojOWqleN
-	 UisM4CQoGynP26uoZdfFfwgaIu870W/oDsxKAlzjImYV5UirfC1ec2mSTMimJAC5CvBLW
-	 IJ2YP0gYUqafSg1XI+vPmLWVpr05CI9JoDIxiU5BItUHTUoBvS8jmGJbUDu7RyFmLSWwj
-	 tG/Bu/kZycQPCwDVCPedR/Go4FElszU0LNhEo3W0evSJZiCuzh7Ehv1FS3bsntFNEbg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575053;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wSw2/MlUhFiMxcwHoh8LQES4+/9h+ZXlKRLV177DdM8=;
-	b=leyur4Hv1uCnf80jC7Roccg2Ek5B2wrXkx2cZUvX4+U4KLiMEzI6yXIktgV37J4fwzHF
-	 buT5YtTFOObXCaaJXQHAd7I5z7eguyYPOW5jbr/7b9yO8cS7rFVoMEr76kJEvfN3R2NI6
-	 NpR+/lgUvvhUUhWii3oAyOA9I+uVWt/OGHU9yxK64fHIicCqoh+MaXST+MxARrSo3s5l6
-	 eVg67MvL1sav0hWjJXZglGnynu5pTLJu0qT6TzqNNTC5pJ9Yxxil/MJugepzO7EpkkTUU
-	 Ho3cNOyHiaRfq6LqffpGBuPFXEdp0MRF63t8sZ4rxljmeDa98m+yc5eo3RgDBCUBiSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="sBphwko/";
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796575380;
+	b=ITsMkFFrtbrQreGR1wNRDsqiDS5olAahFMuaD7wQETViittSqHfrrnV1p7NhYQYZAWrw
+	 uORLZjVniHND9Cf59bmy0gNr46XZcW3SHXNzmm22VDH9wMRuLEQPOLqhwNc2/xGTPqGn4
+	 VnkU7CEuv9Yzq1dVCNqQ4g4FDGyicid+lmBvxp5nvOvEGEKs0/fiP/qW+WiWpXkCMaiuE
+	 7FtkRN4bF317S+WTGL/sye1P8Fc57hZP1dLXjo0wd6hG9MBJSzWzSkZZVeWXSaHpWAUtU
+	 4JjvKPB+aa4J9WvYU4X+mRf1UQHfettm1EImef448mPW0lRyCWJKVzQNABaFdDUHcfQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796575380;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=vBb8IWMULVLlpvnFIfaiwLEMN2hgQf8OBnlLsViuMnU=;
+	b=Yuql5ZaIMKKrqlva3CTM6YVPgxG+lQNwM7rwpHRXfJC9D30mc1qRjkufkekPUkwidCdl
+	 lE3fiX1rif2tjQnzo703aH1MjNyYpVnCvIRjDHHpQpl7WQKi2u3NCyFKe31JNhmri7xLm
+	 8j+SuRl2VTXq67uPrPcczwDvKRKRk5VI7e1cK7JezsMZliCIBLc+xvAff7K4F8FTGQe/h
+	 OTQ+zvA2L+e0zkfrIhjnb12z5Y32rsTThZPE/VrZWXgG2TiEvB25H8g9z8lDhi0+LQXAg
+	 hoMLyt3usNL6i/2pomVc/Vxj26qmmlOnvFBV4cQ+kb1yna2uUB26gypta5fN6j6ShNw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fPtgBJEb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51347606A31F
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 16:37:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51347606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2117F606A31F;
+	Sun,  6 Dec 2026 16:42:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2117F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sBphwko/
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5552751333so43820566b.3
-        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 08:37:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796575052; x=1797179852; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wSw2/MlUhFiMxcwHoh8LQES4+/9h+ZXlKRLV177DdM8=;
-        b=sBphwko/1fyGWm2zbMjrpAZsTDjglV5Nv2KbXIsOJVEA/CVC4oaDWBXgS6pqKKkFob
-         nKiSe7Oha9C/iGn+S7gqX/DDVuVS4QCFz66SNowpwJYqLd+A7AtQBKiMdmwopx1rOOMJ
-         uqzttDf0Zv6zRyMX1B3ku7g/i6Nj/mf3BO5EZYSNEl7+HzaVgbO1RI4g4CHt5VATsE4r
-         HYOHAUDurx9bNwN/M6YEPJXTOOkBp1OTWAs7DbnZsvQ7dzPFPg/2F12YMEUjS3nVwqtw
-         Kn01dLMJF/IcCJucF07NGLpeDXDGIbXOzrsP6qtY0uEXiVPXSOkZNfNKjfNY7ZTNhQ4S
-         Kh5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796575052; x=1797179852;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wSw2/MlUhFiMxcwHoh8LQES4+/9h+ZXlKRLV177DdM8=;
-        b=uD5as8215sK92NqLOuwYhgb0nPuVukWy72MjPOJLs52w8ofEFBHoYMlVnAZ8TmAoLW
-         HLeBqAM3aocW+nK42uVfK/IdB9bNNW/EkaWiaJkBJn6YIE8cnV+zKQFei8ECEed3mvcy
-         gdZ4UHnGFlYFsolJ0HSPtg2SMa1e/WmfgvZj2TXDRDX+Cia1IBXGOA+GlOuVYoR8O1Fu
-         cwJpjb/N8yVgPtaMgpIpC0t9XuDUWnIbCypYRQGggg+obkW6PpNYzJBP2eSMlg4oT/rD
-         xOJjo9tCdXEBVv9t+SMHHw6FwZPsP1U8DqOvxT+LrdH2p4zL6RotB9QDU8vjirBf27ZJ
-         gjVw==
-X-Forwarded-Encrypted: i=1; AL+hErFhgXBKy4CG2u/Z6umlHa3uT0sy1hL0/Q+I+9kjIXQI0osm2eLlm1t1dESDJBYEgVK657CzR8FTOFrr@vger.kernel.org
-X-Gm-Message-State: APuU4Z80D7wO+Cpegm+qClB9zSfDTj0sxDwWHyxGDXkELrifGOehnvmA
-	hdf09T4H3C0ww3MSukMAWFE3YMudrf0jeJrDrfhGejeW/5e2iUu+337j
-X-Gm-Gg: AZFdTZd1hz/uvRYw7VROETxeyaKvZNu8Punpl5ABY00+eKZrm7Zhz87Ca+N4QYo5mgn
-	v+wSEom7zGpVEyDEbokxBd3OrSTKFdmzL9RueiIfJ4W9c0m18cP9nBtKLQ2QTuU+Q5kcO/Enw1e
-	ltHP7Ui5Q2nm/ramahYBMlaLn4MmKiLgW8bo0Ddro+Wi4U+F8CifMxHcnPohclFZ0EQKGXdsA8I
-	t7BpCb9xLwyNHCeaCYQGEoxIOnoFwrOGz+aebZxUoQI5cHDutw+1F0wxYkTnuKKRoiGMUIIre17
-	CUYwirk4793PVKYqF/Mr0oouuhFHuSLZ1G3HqeRmD8luJAXWUT7qi33xatU8C/3uagvKR+caYsY
-	pSBBTjb6ksDGw0Xb6EJNRdAFv1sUTtFbQ/8oT0usIp5o9oqWjXUpoDjegn5BUZmvHlOZTgaYCRz
-	7cLoLJAlu+Pv/pUp1YlZXxiPr4QAOYCjTk10ou9GUb7X7Yc8RIYyD0zDNU41cc/MDbkP6MUV/ei
-	YDt4gkF4ggEbNY0SrPXJTqpMROUG/jH6LSVseRsQAT61K8Hf07dNEIc+DcG9CmPCwrI7SL4e9wm
-	EBXR0ITU4oV2eShMOlQKawnyTjbiG1gBpIlvaHXvlxD+QY4X/puzNlEh+YaO2pBcdkwePyqk8TG
-	DTaYH/v31y/8=
-X-Received: by 2002:a17:907:969f:b0:c51:982e:28bf with SMTP id a640c23a62f3a-c5262667217mr562753666b.40.1796575051646;
-        Sun, 06 Dec 2026 08:37:31 -0800 (PST)
-Received: from fedora.tux.internal (85.191.71.118.dynamic.dhcp.aura-net.dk. [85.191.71.118])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2baac1sm351042866b.1.2026.12.06.08.37.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:37:31 -0800 (PST)
-From: Bruno Thomsen <bruno.thomsen@gmail.com>
-To: linux-hwmon@vger.kernel.org,
-	devicetree@vger.kernel.org
-Cc: Guenter Roeck <linux@roeck-us.net>,
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fPtgBJEb
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 5F3152001FC;
+	Sun, 06 Dec 2026 17:42:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796575376;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vBb8IWMULVLlpvnFIfaiwLEMN2hgQf8OBnlLsViuMnU=;
+	b=fPtgBJEbmf3Jqwfjh7RfQhFRkZPqBd5mhuYq1eCFrGiOt3Tw0LtJz+hjfNy9Hl0FwGInlu
+	0MQpBSy7FeBFLFo3I+REL5MAGgxw/1IfbSveWAX9AyX28qEA7KrYgZM37UvW2BZDxZyxsu
+	UyF8W49vCTEDofc2tZ/vQ4m55njOnwFyumGaEQ5zaHjtgJbjKpF6C8N7JBGHfNoZ5oOWmp
+	VmbgaLXIT5wdQWynClYAMoqZ7jKqhJ0UUXbOU7SaxfPC57F6ePZlDpJn3zuR/8vazipLGy
+	BBdjKJ+zxe+ZNOJ2m0lO4CbJVQEBqdwG7orkjZTN0LczCeJec9BsD/v4jnEcdw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796575376;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vBb8IWMULVLlpvnFIfaiwLEMN2hgQf8OBnlLsViuMnU=;
+	b=J+9kUhCB65QKVdnMUhHSFXYNDo+kBgi86fpx+ofhOyMyPC7KNhPVvL4zmrmxjt37fYFe9H
+	wbTPPnOMd3xIhvDEA8W+ffwFPgf/DIaVbQDlnlUAZDn4fvmvk85FhR10fDb+17JK5rA6C/
+	vYJR1nnbFO5S+GQdfh92HVATcrIFOMx2ttBI+LdXD0f/DshFChaAlQVCVxT0hthqYb24i5
+	mIfpXHL5WWNmsQMkW4WaaIQQMaPH9nHC9drcAQA+mIjl6A6Sj8Fgt2l/lvpp0yjytJIz8O
+	0P1qeBh2v6ppGyzZj1pRv+pQKX4++DaNnacJX9Xs2DmHkhAn/oj//GiUR5oJqA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796575376; a=rsa-sha256;
+	cv=none;
+	b=XsyX5F46bECv4/q7KlFBtubiA1tyjfE6+DNhA9mEIUEBH1EKSehIShT4zsJz9O8JO9qL9w
+	vTTJonYuskWlnWzW958TbUtKAupdiUN6qZH2stLFQYU1dlr02MG4vJWGjCRYu1JmusElfg
+	/a6CAK6aKYlJn4KIdYC2EoYTjMmCjvxaITOMzCc45V2Wi1EVU0QR2m3yjXiFvEqvahjBx7
+	W+gAsrpQ7xuMpJ6e46QGWdqWJLkNhks8u6dus2I2yMXLabLHQUfF+YHLMfKGZOT56wsGdg
+	pbeuzbKOnPqXEALKyYhOKEvht9hCr9jsDbXffwco5OOrCibQ6DnLoGUjvbaaIA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
+	id 42D0B1BF919; Sun, 06 Dec 2026 17:42:56 +0100 (CET)
+Date: Sun, 6 Dec 2026 17:42:56 +0100
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+To: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bruno Thomsen <bruno.thomsen@gmail.com>
-Subject: [PATCH v3 2/2] hwmon: (tmp401) add channel label support
-Date: Sun,  6 Dec 2026 17:37:17 +0100
-Message-ID: <20261206163717.13924-2-bruno.thomsen@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206163717.13924-1-bruno.thomsen@gmail.com>
-References: <20261206163717.13924-1-bruno.thomsen@gmail.com>
+	Conor Dooley <conor+dt@kernel.org>, roman@damex.org,
+	maxime.chevallier@bootlin.com,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
+Subject: Re: [PATCH net-next 2/8] net: pse-pd: Add helpers to convert between
+ mW and uA
+Message-ID: <axWQkMaIGlk5Fslx@pengutronix.de>
+References: <20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com>
+ <20261202-feat_tps23861-v1-2-7d8320369817@bootlin.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,118 +99,26 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261202-feat_tps23861-v1-2-7d8320369817@bootlin.com>
 
-Read the optional per-channel label from the device tree and expose it
-through tempX_label, so user space can select a temperature sensor by
-the name the board gives it instead of hardcoding a sysfs index.
+On Wed, Dec 02, 2026 at 03:08:09PM +0100, Kory Maincent (AddSecure) wrote:
+> The conversion between power in mW and current in uA for a given
+> voltage in uV is done several times in the PSE core and drivers.
+>
+> Add pse_to_mW() and pse_to_uA() helpers to avoid duplicating the
+> conversion code.
+>
+> Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
 
-The channel index comes from the child node reg property. Reject a reg
-value that the detected chip does not implement, since only TMP432 has
-a second remote channel; accepting it would add a tempX_label with no
-matching tempX_input.
+Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
 
-This mirrors what lm90 already does.
+Two nits if you respin,
 
-Signed-off-by: Bruno Thomsen <bruno.thomsen@gmail.com>
-Reviewed-by: Guenter Roeck <linux@roeck-us.net>
----
-Changes in v3:
-- Add Reviewed-by from Guenter.
+-static inline int pse_to_mW(int uA, int uV)
++static inline int pse_uA_to_mW(int uA, int uV)
 
-Changes in v2:
-- Fix continuation-line alignment in tmp401_read_string() reported by
-  checkpatch --strict.
-- Expand commit message: the channel index comes from the child node
-  reg property, and a reg value the detected chip does not implement is
-  rejected so no tempX_label is created without a tempX_input.
-- Skip child nodes not named "channel", as lm90 and tmp421 do.
----
- drivers/hwmon/tmp401.c | 36 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
-
-diff --git a/drivers/hwmon/tmp401.c b/drivers/hwmon/tmp401.c
-index 2fceeacdc88c..7b645d982c9a 100644
---- a/drivers/hwmon/tmp401.c
-+++ b/drivers/hwmon/tmp401.c
-@@ -117,6 +117,7 @@ struct tmp401_data {
- 	struct hwmon_channel_info temp_info;
- 	const struct hwmon_channel_info *info[3];
- 	struct hwmon_chip_info chip;
-+	const char *channel_label[4];
- };
- 
- /* regmap */
-@@ -467,6 +468,16 @@ static int tmp401_read(struct device *dev, enum hwmon_sensor_types type,
- 	}
- }
- 
-+static int tmp401_read_string(struct device *dev, enum hwmon_sensor_types type,
-+			      u32 attr, int channel, const char **str)
-+{
-+	struct tmp401_data *data = dev_get_drvdata(dev);
-+
-+	*str = data->channel_label[channel];
-+
-+	return 0;
-+}
-+
- static int tmp401_write(struct device *dev, enum hwmon_sensor_types type,
- 			u32 attr, int channel, long val)
- {
-@@ -502,6 +513,7 @@ static umode_t tmp401_is_visible(const void *data, enum hwmon_sensor_types type,
- 		case hwmon_temp_fault:
- 		case hwmon_temp_lowest:
- 		case hwmon_temp_highest:
-+		case hwmon_temp_label:
- 			return 0444;
- 		case hwmon_temp_min:
- 		case hwmon_temp_max:
-@@ -521,6 +533,7 @@ static umode_t tmp401_is_visible(const void *data, enum hwmon_sensor_types type,
- static const struct hwmon_ops tmp401_ops = {
- 	.is_visible = tmp401_is_visible,
- 	.read = tmp401_read,
-+	.read_string = tmp401_read_string,
- 	.write = tmp401_write,
- };
- 
-@@ -531,6 +544,7 @@ static int tmp401_init_client(struct tmp401_data *data)
- 	struct regmap *regmap = data->regmap;
- 	u32 config, config_orig;
- 	int ret;
-+	u32 ch;
- 	u32 val = 0;
- 	s32 nfactor = 0;
- 
-@@ -590,6 +604,28 @@ static int tmp401_init_client(struct tmp401_data *data)
- 			return ret;
- 	}
- 
-+	for_each_child_of_node_scoped(data->client->dev.of_node, child) {
-+		if (!of_node_name_eq(child, "channel"))
-+			continue;
-+		ret = of_property_read_u32(child, "reg", &ch);
-+		if (ret) {
-+			dev_err(&data->client->dev, "missing reg property of %pOFn\n", child);
-+			return ret;
-+		}
-+		if (ch >= ARRAY_SIZE(data->temp_channel_config) ||
-+		    !data->temp_channel_config[ch]) {
-+			dev_err(&data->client->dev, "invalid reg %u of %pOFn\n", ch, child);
-+			return -EINVAL;
-+		}
-+		ret = of_property_read_string(child, "label", &data->channel_label[ch]);
-+		if (ret == -ENODATA || ret == -EILSEQ) {
-+			dev_err(&data->client->dev, "invalid label property in %pOFn\n", child);
-+			return ret;
-+		}
-+		if (data->channel_label[ch])
-+			data->temp_channel_config[ch] |= HWMON_T_LABEL;
-+	}
-+
- 	return 0;
- }
- 
--- 
-2.53.0
+-static inline int pse_to_uA(int mW, int uV)
++static inline int pse_mW_to_uA(int mW, int uV)
 
