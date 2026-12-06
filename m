@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796567965;
-	b=FnZ9s4pumAu21LzI3iajaZ2pTod0DoQBa/WFsz/Ij9RQGvrWoSUVjrIXsDAn21kH58Nu
-	 oteeYv+ff+6W3AzbxK3lWKiRmYpXN1uh454xyYpu3WAwp9Swjgt5bzz1pRYWZ8YLFCySW
-	 5P1IdqhA3OZdMgsUN9NrbU4N1kwpFAprhzlKeGQOVunh2dpTgi5XBHPl624BQhxyTmebu
-	 PMmuaWEH5e3sBFzdO9vEFMe/QuYwIqMk/6gkTpQXz7U+9GC/mJxN6M/gFnW+6a71IZ6ZB
-	 /oKQ5tnxcxK7iZDybVd1JFUuHW1tbHep+L5r8EEYu+LEn7YnpX78axdSUSuLE/EInSQ==
+	t=1796568130;
+	b=5ZKeA5SxD2VAOJuVN2a6FN094DllsWybyhx6MJSC1b9+hLoaYuzxMIfA4R2/DIf5frka
+	 dixZaE5aIh2dTIMmcHkdBjmaHYGtsRAwCx/ZKcE7/H+sIoPb0J1oShfWwasqMJHQ505zA
+	 z2Mi5lWq7EN3IL0n+HZE9Yf+PrMntSHViOQDNSdUeFfuDSjTFVfErFlUACnID21cp7C0H
+	 EfuxL/eYrgulNujxDPP+dyMDtefwstbGgwEaei7pq8cRMapK3Hn7Q2LrIaXEG62TWPNCJ
+	 bdVImbqUWB5a7jSxVCbSysxJPVIAMFHbjRfi3m5ipBPsn2DZBEFZ6cE1mLPCkupuqng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796567965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796568130;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0z+BzbZvAUn31o+layB7PN1kj37fGt8EHjUI/APgri0=;
-	b=pqTeTswhyzOSL1WwwJ90qcxwkU5bBVOoO6eky2OCeUytnK4Snjgat1cmumFc9DpvdIux
-	 Ia4Hr6sZA7495yD4Aq6p5/ISIT590zBJPHb6UFclIkNS/O0cDYwDGbw4oGGXKaaNT+jOk
-	 URs1kDAoyE0gjW9uG0szZNRbdMZoGZDKujTauTx/81ZQfjAXXMJmc6wKfcF1ABtJEe8LL
-	 DERlGq7svRTWm2V/vGW9U0kNEY9EMAGvMtwUiZJB2zGPKQG4FMI9e2FYoHKt41aaYpObm
-	 OhO6kLcx3Wio/dBkdoPRamKzbbE++NTaPSPpFUdm8oh1IdJfS92EtUedgEt7txSBFbA==
+	bh=Nn0Ip/67fy+Olm6uf7ih85e2MrkdBBKzqNvMi3QBOAg=;
+	b=ztlRT+3IGejRYrnwi9qZnxRNsG5s634UxmF1+TySZavZ7RuyeXkVLqRXQ5i2qyP5d4a6
+	 EnzflJpxDcma9HNjHYRw3GHJiVRo5G9UjgFf1FkynSppWe2ZD8q63aXVyeCQYxxFlh2c6
+	 8w4twlAN1wViMR9TsIVeWASu3sqRSf82wGHyI1jofmKV4BepLBgl6saOOK4RyoGy9rmgR
+	 UuFuwAf6m1nIDM75cGpnPlUXLK1zFZELolUypOI6cFLu3lkppNN/w+naeWbkTgnkSWlqb
+	 2KtzcqE/to+aitcE88yFsct0gVXi1ylk3CVADN1Qzd6Jt0GYojS+AJ/UsNA/y8G+dUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLYYr3hw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcNlhjRS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234E2606A31F
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 14:39:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BCFA606A31F
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 14:42:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLYYr3hw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 881901F0092B;
-	Sun,  6 Dec 2026 14:39:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcNlhjRS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0447D1F0092B;
+	Sun,  6 Dec 2026 14:42:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796567964;
-	bh=0z+BzbZvAUn31o+layB7PN1kj37fGt8EHjUI/APgri0=;
+	s=k20260515; t=1796568130;
+	bh=Nn0Ip/67fy+Olm6uf7ih85e2MrkdBBKzqNvMi3QBOAg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BLYYr3hwFeVxP3IyBiOxc+28kSDtoihK4qepINX8fDjvJKzeoF5NOCoKSPXU091TB
-	 bSt6osAUj4m+KaTvgTeL1ixYK7licPUW8SOPnp0U82sUH6DzhZIwAvAULLG76+ujHe
-	 B9S4UbZHvlZvPHHQ/daBTGV3wayKFyJ/KrlTvq1EoY+tT3N6gteN2wdAWmFXU/jUc+
-	 WKVNIYzuCg4JUPe8thmDG3I1kBaDe8OA9VE643+7//n5q6zkMvz6Y38OYj9LCAPhUi
-	 GgNxXOkMzBpeTo2ftaqpxjoTaECAYVe8zjRcpL0Q8iYoXZQftuTsS/SfrI9D3FyY+K
-	 oNVd4/6W0UZqw==
-Message-ID: <sashiko-outbox-252485@kernel.org>
+	b=QcNlhjRSf/SXytD0pOkhjAn9m+9JtjWKvzuGzNW3OBo86KpNy7w5ZXhI7H1LELFot
+	 nlH/G0KGTZki5bdX2ByFw4OBTRW7atFg7bB38+56zMZ09RX5XcCdOCZeE4hlveLXPb
+	 pwHmfVk5oW/8ruhL1HQlqt2ZawkctGJku+d4RGa2P3e1aqMEK6NL4fRODRso7H0S3X
+	 XvJIrVIMlCKMUWaF+qLQnsryYuBzpN6ALMPkakb579s3H7ojZYf3TysUXD1aM0t39a
+	 +uFyWUW8ko+gOxGHqCMN1rqkYDTWNpj7vd14anf8OVwyzpVC1Lp1lBx6NVAaNiFm5G
+	 dE5tip5lkfdaA==
+Message-ID: <sashiko-outbox-252486@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] arm64: dts: qcom: Add X1P64100 dtsi with fused-off
- cores removed
+Subject: Re: [PATCH v9 2/4] dt-bindings: mtd: Add Cortina CS7542 NAND
+ controller
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dale Whinham" <daleyo@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261206-sp11-x1p-10core-v2-1-31a62d0eb508@gmail.com>
-References: <20261206-sp11-x1p-10core-v2-1-31a62d0eb508@gmail.com>
+To: "Fil Dunsky" <filipp.dunsky@gmail.com>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
+ Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Rob
+ Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>
+Cc: linux-mtd@lists.infradead.org, devicetree@vger.kernel.org
+In-Reply-To: <20261206-b4-cs7542-nand-v9-2-b79bd1478bec@gmail.com>
+References: <20261206-b4-cs7542-nand-v9-0-b79bd1478bec@gmail.com>
+ <20261206-b4-cs7542-nand-v9-2-b79bd1478bec@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 14:39:24 +0000
+Date: Sun, 06 Dec 2026 14:42:09 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,42 +64,125 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: qcom: missing Fixes trailer for
-  x1p64100-microsoft-denali.dts
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: mtd: cs7542-nand claims shared multi-interface
+  flash controller
+- [Low] dt-bindings: mtd: cortina,cs7542-nand omits hardware DMA
+  properties
+- [Low] dt-bindings: mtd: cs7542-nand reg minItems allows omitting data
+  aperture
 --
 
-commit df4315be6bac20706f4e4d59eee1b5cf98151ea2
-Author: Dale Whinham <daleyo@gmail.com>
+commit ce4d2c13d0ce1e664cc4d0a332e069a1b216c301
+Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-> arm64: dts: qcom: Add X1P64100 dtsi with fused-off cores removed
->
-> X1P64100 is a 10-core binning of hamoa: the last core of clusters 1 and
-> 2 (MPIDR 0x10300 and 0x20300) is fused off. The Surface Pro 11 LCD MADT
-> marks these two GICC entries as disabled, and booting them via PSCI
-> fails:
->
->   psci: failed to boot CPU7 (-22)
->   psci: failed to boot CPU11 (-22)
->
-> They also show up in the cpufreq policies' related_cpus.
->
-> Add an x1p64100.dtsi on top of hamoa.dtsi that drops cpu7, cpu11, their
-> idle power domains and their cpu-map entries, and use it for the
-> Surface Pro 11 LCD. Label the two cpu-map entries in hamoa.dtsi so they
-> can be deleted by reference.
->
-> Signed-off-by: Dale Whinham <daleyo@gmail.com>
+dt-bindings: mtd: Add Cortina CS7542 NAND controller
+
+This commit adds a Devicetree binding schema for the Cortina Systems CS7542
+NAND controller, describing its register block, optional banked data
+aperture, clock, interrupt, shared reset, and NAND chip children.
+
+> diff --git a/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.ya=
+ml b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
+> new file mode 100644
+> index 0000000000000..7c9953c59127d
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
+> @@ -0,0 +1,90 @@
+
+[ ... ]
+
+> +  The flash controller also has access to the shared SSP DMA engine;
+> +  the programmed-I/O interface does not require that DMA resource.
 
 [Severity: Low]
-This fixes the PSCI boot failure and invalid cpufreq related_cpus on the
-X1P64100 Surface Pro 11 LCD, where x1p64100-microsoft-denali.dts directly
-included hamoa.dtsi.  Should this include:
+As reported by Miquel Raynal on v2 [1], should this binding include optional
+dmas (and dma-names, if multiple channels exist) properties for the shared
+SSP DMA engine?
 
-  Fixes: 0d72ccaa1e84 ("arm64: dts: qcom: Add support for X1-based Surface =
-Pro 11")
+Bindings should describe the hardware resources even when a driver uses
+programmed I/O.  Because unevaluatedProperties: false is set, any DTS node
+that wires up the DMA engine will fail dtbs_check until those properties are
+added.
+
+[ ... ]
+
+> +properties:
+> +  compatible:
+> +    const: cortina,cs7542-nand
+> +
+> +  reg:
+> +    minItems: 1
+> +    items:
+> +      - description: Flash controller registers
+> +      - description: Banked NAND data aperture
+> +
+> +  reg-names:
+> +    minItems: 1
+> +    items:
+> +      - const: regs
+> +      - const: data
+
+[Severity: Low]
+Why do reg and reg-names allow omitting the banked NAND data aperture via
+minItems: 1 for a single-SoC compatible?
+
+Neither the binding nor the commit message documents a CS7542 variant where
+the data aperture is absent.  Allowing it to be omitted lets incomplete DTS
+nodes pass dtbs_check and risks breaking forward compatibility if a driver
+later relies on that region.
+
+[ ... ]
+
+> +  interrupts:
+> +    maxItems: 1
+> +    description: Flash controller interrupt
+> +
+> +  resets:
+> +    maxItems: 1
+> +    description: Reset shared by the NAND, parallel NOR and serial flash
+> +      interfaces in the flash controller
+> +
+> +patternProperties:
+> +  "^nand@[2-9a-f]$": false
+> +  "^nand@[01]$":
+> +    type: object
+> +    $ref: raw-nand-chip.yaml#
+> +    properties:
+> +      reg:
+> +        minimum: 0
+> +        maximum: 1
+> +    unevaluatedProperties: false
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - interrupts
+> +
+> +unevaluatedProperties: false
+
+[Severity: Medium]
+Should this binding model the shared flash controller as a parent node
+instead of claiming it under a NAND-only compatible?
+
+This schema gives cortina,cs7542-nand exclusive ownership of the flash
+controller registers, interrupt, and reset, while nand-controller.yaml# and
+patternProperties restrict children strictly to ^nand@[01]$.  The resets
+description notes the same block also serves parallel NOR and serial flash.
+
+Commit "mtd: rawnand: Add Cortina CS7542 controller support" exclusively
+maps the 0x300-byte block of interleaved controller and NAND registers, so
+a sibling NOR or serial flash node cannot claim it.  Locking in a NAND-only
+ABI prevents adding those interfaces later without deprecating the binding.
+
+Putting the shared registers, clock, interrupt, and reset in a parent flash
+controller node (as in st,stm32-fmc2-ebi.yaml or arm,pl35x-smc.yaml) would
+avoid tying the whole block to NAND.
+
+[1] https://lore.kernel.org/r/87pkvryiii.fsf@bootlin.com
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-sp11-x1p-1=
-0core-v2-1-31a62d0eb508@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-b4-cs7542-=
+nand-v9-0-b79bd1478bec@gmail.com?part=3D2
