@@ -1,95 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796575455;
-	b=mT8/KEzSKtYaFyLSO1Y2Fyug+ATp0D5uHqqkSvfqUv85QcYzdeQyH3J3OcqZJDVT2Po9
-	 LthE+RP9DTVkyuSheWcKuB2oIlvrIIDawF6Q8WXzOXYMEMv2EhLukDSo23xDZN/gsiNU4
-	 Yhoq/J+Tqg3X0QJvG86/6gwPEiU9CY2eExfmPakZVRyzrJIv85WfqRa+O3pFShDDfQ9AX
-	 +VLVhoZUTHBhyuKY4ArkpZjRPYFVTLB3LiZqfPxJmuwC9z5VoJtBAa2vQ4PoGZVx+9+V/
-	 Rz2Hnh+qOjRigEa27/92MPdlDLdZXBfl6Q7Xurm2tgewOeeep/VG9rTy3drOgzHfS7g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575455;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=m6ZB31dSY3DoYIbufHnUEYFcvkVdO7gcyu6wMxhP1lc=;
-	b=1RGIh53dN2CzdNvK50iY3CaGvFFS/yHJldBtD4j0YQrs3uh/DDBmDfdndADgC8HUSM/j
-	 He8pPP7J/UHBu2xtpYPKOMMsFviAaLBUg3beE12TUsyUX51DlI20vWeWufEQqSUsdDBOx
-	 UMmsWlx4rwqaSP6/M8xayyoIA2CG5L9DmZL7Otz1mwjWSTJ1Zy80tJvXQtyQaO28MxR4v
-	 dShb1sLu1+LSD5DcU7r2CipcgNTU93NNxifcGtBCfhBANt4zcucqF1cbWoApfRI2oZin0
-	 9fO7GNhOWcC1KhDTD2qRtv21ctNJtjGyc7jztiDq6DtiSbxFZnzELi+YNcwy8Gzt+5Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=SnMYhVdW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796575464;
+	b=JmKFTR8A6QQu/e4Rv8QW4LtyICLXZCmkl2Xp2cVYsxxJRglCNe/4Uu7ExIaXgWtkQ6Ji
+	 NfgmMuiQ/aULNcP9Pmlwq7CMemgQ2P8h21sMuWuRUnGxQbvVX4WhusBfBG4EC69xhUgSm
+	 vk/WxpXVfID8kdn/3J9nUbuxzNntAYCmXJvH8qYRfvoRWOMFwGRw9W5LgvWODEukvQjSb
+	 6fvih4pljyoO0HsqRyHRvTGgRaR7hnELzoFyBqtIfwDjfNdv2VQ9h4WDL+36ESmhtEx4T
+	 eFggY0qL8gwItXRWHgvFSYSTjkQ8yylealStert2FrBjsmeu/0S3OnMYVa5Isa6u1wQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796575464;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=KbOjVPo2ew5vanI35GN3BGVkCjJ5wi9530CcSIdE2B8=;
+	b=nLAn1ohA2/n/rXE8E79YJ8wDd3gMXyEsTK5sAlPtL/cmBpeIsV6J1x+6doZGNhQ9m8Cd
+	 u3J5NgIYoTh36b5i1R+5jH1nOgd/a2OAAttCGzES8uAWJpylQc6h7zQUMYWc083MQQrHT
+	 4aEbUxO45zq8GuPbnCRTYvdeUNHvGpqFpbwWdaiHx/xRGTrmaJ/KlfcBomoqzy/x9/gfT
+	 6tgC0OIy42jTHJ6rMJjqltM4NQXL3HkctmTqBd+jYgP9MxdAsQsXbOeNfXYx/Ube8awbv
+	 zAVGjEEyfzDfIKCOSJi/xxFaeyk1YS5/FDlRPOzCyQ2ZHFQVS20x1WdEgrtvTY5LHyg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kNQzrgVU;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D837B606A31F;
-	Sun,  6 Dec 2026 16:44:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D837B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02FA5606A684
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 16:44:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02FA5606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=SnMYhVdW
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 30CB02001FC;
-	Sun, 06 Dec 2026 17:44:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796575453;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m6ZB31dSY3DoYIbufHnUEYFcvkVdO7gcyu6wMxhP1lc=;
-	b=SnMYhVdWnX7yaOnCPt9r1UV1v/gjQSiImN/VddVenXH7e1Wy2jOUelbUXP375d4NEsYSHn
-	ByR772FQH9oTPbM1/pt23VtRdk3gF88wX/Tp7i/PUuuAGoSWMrAOr9xSvtiZVJFPvnttBP
-	QkfNoxmV2w268zNKLnb1oDyyCCWY4iLIs2TONBOR6UHFELBW+uunVnef1guSi297xjlnNc
-	0EpjvnSc9wjzp0b67rU9uq/IFColBmL3sdOiqAlwWzR//3CyI+godenr6GFHTBNcBlXwHr
-	NRUuNWzHPMzQBEacuVRuu+fzJvtFfQja6wY1gIk2xFVoYyySW3RCOpShZDTseg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796575453;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m6ZB31dSY3DoYIbufHnUEYFcvkVdO7gcyu6wMxhP1lc=;
-	b=BKCrEyx0rglT9lObW4OfoV+pgobQO2RleFKG77eU6Bqlq4Q0yFBZkkjTYvXwI7CNwuHqxs
-	8dk4AdobcPzwiCdOZEhBbjL7FSkfqUZURC1w1X53Pg1GzXv+oBQSuDIMu+cDHRDPaDYhdv
-	2uQuDTIfn+CuHwZop/mtws0SOGwi+1h3a2SakEitQjINJnDIhUmKjT2+llmq6gnOlNRK6e
-	RWf/U9kMk9qNFuL9dsy7uVwVfp9MJyL9qmxmaLfi0ApRxQOkMnMeSf8iog0LSsTU7MRkaQ
-	EzT4bFFXySDKhNe03xK/gnA5yUG7yMc6eNK0t1jKRmsryRHDbbzgXXm6weFNRA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796575453; a=rsa-sha256;
-	cv=none;
-	b=QVa+C8mg8bQX8smtCgZxTzGRJdQh56E4xEnc6r+XhtwmbKVvV0kWuakFtFaaWc3R4KBuPf
-	ym3Ntuzt+hSYKTD2AuIMAhDgfSIRhP6EFxaRaNK4WAGj/iDF8iRR7lxGySE+9/5QljEhtC
-	IuHBB/X6uNBwacB4yYgfZ6Q1GrY+qKKlP/lEpNq+/C9J9b0fSh7G3WHhqAQA61pcA9sb7E
-	mHmQmfkd151JN9MRruqLu3eaT96i5wz5PJVLZtJghqrtlvmCPMfRQav17ETJhEzBqyyI5Y
-	xYVo4P5RgOL5bOSR5QfyLN9QkCzuC7QtxVJ45zs8yCNLqNpCUcYGBi66UzZRWQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id 1DE3A1BF919; Sun, 06 Dec 2026 17:44:13 +0100 (CET)
-Date: Sun, 6 Dec 2026 17:44:13 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, roman@damex.org,
-	maxime.chevallier@bootlin.com,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
-Subject: Re: [PATCH net-next 4/8] net: pse-pd: tps23881: Use new mW/uA
- conversion helpers
-Message-ID: <axWQ3d7mwRzsg4M7@pengutronix.de>
-References: <20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com>
- <20261202-feat_tps23861-v1-4-7d8320369817@bootlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kNQzrgVU
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5276c2a802so157549766b.3
+        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 08:44:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796575462; x=1797180262; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KbOjVPo2ew5vanI35GN3BGVkCjJ5wi9530CcSIdE2B8=;
+        b=kNQzrgVUstBGR4mxRst8ju6SFoQT2XEDHomux1O31jEbkV6PdpcVLQLSpBzCPLo9bG
+         UAimHHtCtbbUUGBE+O4eAubHDghJh3KtJAgRrkqlztdvtU0mJkD9ZqUsn6TGqru/uGhO
+         U4Y6KoGSNbgBKm5nPXS4d+riCxIfpCUkrM3XctprmgBganJX/sJMuwiDWrwXgTV8g6km
+         s9EYI30F3R98nzgiHiAKdtdG2uRtrqf9b/6thmd2sZrdO98n/etAAnE+wQURh1vlmrq1
+         UtUbQWb96TBT9knoQv8B/cLfPpfBwmGE9mDQgVNfW5HrnPf1KcsMh1l9cxuSY9/94+ji
+         xaNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796575462; x=1797180262;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KbOjVPo2ew5vanI35GN3BGVkCjJ5wi9530CcSIdE2B8=;
+        b=vrgav6QIYw/klmU8Q2rwn0QR6E3WKfIXf5xT7hoxLHtGv9j1ftcUVKds3j6FMtj1pJ
+         6xrLwuQD+kXIw43aD2VMp8hDfU7omMwiKTCzbBIyAPkCGviFFmPOq03HKmrtPAjKJnKt
+         wHHOSwXVu8tKvpzxvHlwrKc1INebqw83mr4WHDh7QhwVcz6LFX3FAqMBn6ShdwAmEqVL
+         N6AYk6Hf68W34YHNWbPn8K50sbVFgduoZ+0fY0xQnoqRyGgEvPozp81RiY7mAkVtUhDU
+         MYWfgq9Iet94dBJGa5M3ARlrRaMZE4PvwhCBbN09tcuXt+MAWXqbQaaK6emQDqMkc2uS
+         6zcg==
+X-Forwarded-Encrypted: i=1; AL+hErH2CbHEXrIldCayp3OnlUt/yHH4jFzTWy78+0xveCZb/0gVSYS6Va2QChYLMe7Pm84DnJ229n9HjX/W@vger.kernel.org
+X-Gm-Message-State: APuU4Z/a0M8nFXWXCvnjPWBWZ5BH47vjRkfgPsapwgFNHaAuGSsHO3af
+	omtEarfNx7a/fZhcz7dMn3UjwW6cR43JAwAe9WPU/PcjFfq3qRNgV3ej
+X-Gm-Gg: AZFdTZfiWsDgP3w1bcrYft9/hqSl7tIMS19O61p08DZnR2YpBrxXXCYtRPc9oo/epjx
+	4k9wX9AlDsYE/qGhjGHdw66vhc6ZdQaD0j81bhS/91YnRkFgf+u5wRF0Hi0boq1Q5AYh4etOu7y
+	fqrWQXaig2M4WkwA0m8wCMaSSNKPNUXMITmPNLF3W3ORiTTPOOvGPbvyF0RhVpVjQ/LfigO2k75
+	5MKpDAdeJ/Erv7F37SP8t9yDzSo06tTgdJryvyFpRNFFzQIuEVShfvFntQIedy2GiaHvWPjoO1k
+	tk+ua9MfIaNTKWUymWHN2zyt+CMym6hiBMzeyscs+dG99WqGvGwl8NVr99PgM5DdRwaCjLcWjQW
+	bIL+ttmvgR48EkH6Qyz+IrbHld55xfmgrpoo7rvOVxtwaby67DhEbXqLVvWzJkRFq/JwuKoI8Or
+	2L0Q3hCqBpc+UJw+UnyvrCm3yZ5vsjP+w+F/9JIbJX/PD+fUhk2wsFYNcPBtgRx1cSi+jJFBhGs
+	82fS3suPWht+FUFdN8opcOLj6d6zKWea3y/zmTxQTvqOyCBC58Fb4rKMHHz/iTDa89Wt+cNOexe
+	elaPHa685jUPkSMjDZQGS8g1exIl4mr29kltXvssiL9HUg4=
+X-Received: by 2002:a17:907:60c9:b0:c51:282b:5489 with SMTP id a640c23a62f3a-c5261a3985fmr488732366b.3.1796575462229;
+        Sun, 06 Dec 2026 08:44:22 -0800 (PST)
+Received: from localhost.localdomain ([195.155.168.196])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b724esm348230866b.42.2026.12.06.08.44.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 08:44:21 -0800 (PST)
+From: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>,
+	jic23@kernel.org,
+	dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	crofts@kernel.org
+Subject: Re: [PATCH v4 0/2] iio: proximity: add Imagis ISG5320A (Samsung Galaxy XCover5)
+Date: Sun,  6 Dec 2026 19:44:19 +0300
+Message-ID: <20261206164418.1881017-2-tadilhusrev@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axPwm2b85mMpF6CD@ashevche-desk.local>
+References: <axPwm2b85mMpF6CD@ashevche-desk.local>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -99,14 +108,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261202-feat_tps23861-v1-4-7d8320369817@bootlin.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 03:08:11PM +0100, Kory Maincent (AddSecure) wrote:
-> Now that we have helpers for the mW/uA conversion, use them in the
-> tps23881 driver to avoid duplicating the code.
+On Sat, Dec 05, 2026 at 01:08:11PM +0200, Andy Shevchenko wrote:
+> > Andy asked on v1 why this is a brand new driver: mainline has no driver
+> > for this chip or its register map. The two Imagis drivers in the tree,
+> > drivers/input/touchscreen/imagis.c (IST30xx touchscreen controllers)
+> > and drivers/input/misc/isa1200.c (a haptic driver), are for unrelated
+> > devices, and the SAR drivers in drivers/iio/proximity are for chips
+> > from other vendors (Semtech, Awinic, TYHX).
 >
-> Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+> Right, but sometimes different vendors doesn't mean completely different IPs.
+> Have you checked for similarities? (I think it's implied by "mainline has no
+> driver for this chip or its register map".)
 
-Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Yes, I compared the register map and the programming model against the
+existing IIO SAR/proximity drivers before writing a new one, not just the
+names:
+
+  - Semtech sx9310/sx9324/sx9360/sx9500 (sx_common core): status in
+    STAT0/STAT1 with CONVDONE/FAR/CLOSE as an IRQ mask (BIT(3)/BIT(5)/
+    BIT(6)), phase- and PROX_CTRL-based configuration, no protect or
+    soft-reset handshake.
+  - Awinic aw96103: 16-bit register addresses (IRQSRC 0xF080, RESET
+    0xFF0C, CHIPID 0xFF10 reading 0xa961), configured from a firmware
+    blob.
+  - TYHX hx9023s: CHIP_ID 0x1D, PROX_STATUS 0x6B, also firmware-driven.
+
+The ISG5320A matches none of them. It is an 8-bit register map with a
+single IRQSTS byte (CLOSE/FAR in BIT(4)), a protect-unlock handshake
+(write 0xDE to 0xCD) and soft reset (0xDE to 0xFD), and a two-stage
+coarse/fine (CFCAL via SCANCTRL1) then baseline (BFCAL via SCANCTRL2)
+calibration; a sample is a 16-bit CDC value and its 16-bit baseline. None
+of that register-level behaviour is shared with the Semtech, Awinic or
+TYHX parts. The only thing in common is the generic "capacitive SAR with
+a CLOSE/FAR interrupt" model, which is already abstracted by the IIO
+proximity channel and threshold-event ABI this driver plugs into.
+
+So there is no register-level IP to reuse, which is why this is a separate
+driver rather than an extension of an existing one. I'll add a short
+version of this to the cover letter in the next revision.
+
+Thanks,
+Adil
