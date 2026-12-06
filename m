@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796585665;
-	b=zOBno2co0ZMtN0xYHVNPbRo3wIce3xk7KzeziQ1qUzKyxMuz478S5AaIvxu8pZ0t8oNn
-	 qoOFwkXayKFfJYY5hZBmUKgn1wcgb+QYBbxaIE74ZkhDODEOBLznYLJBuUG+y1s02YCmG
-	 u/4FEUCmEV7pJ47uDRPzy5f9UXClbn9yygPvwMRnLKMckfup8f+yBkA2JZAOaMZHk7WmV
-	 bItZZ0SfoOO/zqzM38u7Rgd6j5uqHO/BV4IJCQf/mZ7GWHJDcIon1tTTydyNNNQoAvrMQ
-	 sUgHXsyo7aCJQHMoBEn4LkMbYa4SLRKWSt0dtrkzmJlf/1gceRTbOsE335twXITxAIA==
+	t=1796585666;
+	b=BbGHlFbNJHPcggswFeYU0w/1JwfKhp7VGXEx4nQcWFZrC07H5E6KYyGcXGc9khL/PXwp
+	 HyqLQqYbLneh35oZdEJQpGYIKOXotOPSYIf3FYnJ4rdpVNf/lOLnCugMolzu/72fVrw7g
+	 UE20qB/C8o8gfr5fvlKXgPUPztJeMyFqQnDMxu/kz0CCTG1Smz4x9Et4NfM4YrW+UaFyI
+	 1Vh0+HHUd/lMoA/fY0E4F3WhCR1M3iABsLk63vBkGKOOMs910AfHfUsKRNNpSM6uHPgai
+	 jN4YY55zLQa5W+FuDzUYTS4+ASXHH36fZenu4wvOShaHxzsLbOmEaaFNNg7gqPfUC0A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585665;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=xEwqQuC4TJQggbvmoqH20SZQ4WmsvFQLFbSNML0pcmk=;
-	b=xpbG0uzz8QRDUc4wbNaE4b+M9z8MgpQTq2SflYTxkl0oZo9CXFcXwMKJVowziA4HN0ps
-	 m125O0vG/k1jGQszcqb7fd0HqyrmF98gf9mMAZkagywGH1u41e8XHF9pdyLbiB/lqoaRj
-	 Io85+u5Zv201bpgulTxY3ZdOCgeoNCASeBX4tVjjygt9CanxKFHsV38wJk7n7Gk0mg3UO
-	 spOVIA+XYaQDPxkAlYyTcsGcIGUm8WCu6jfES02bs1vawQUY0zkWEAXI1+e7Wv6kN+050
-	 jzQ5liG7bhTfu3KTtecZ+ifylCMRwXKN1HjlQYbZBtg13l99NaT2JdNHPq4WGaeW2hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585666;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4sxjaDHkOprP93TOhNMfHflH+h8XuBKeeRaHUNj/rHw=;
+	b=eRW11kNTLUWtBhldOmHtLBeOkHMGgivNWzWYa/9DgXxwBnamxs+Lr2LzDJrWPgBnPbwn
+	 tUSGTjZsQkBZTnIxfsslbx4GC7lESX//dnBRzOCj9/UikDWuN4AdghEzas7pwhPq2wvHM
+	 DJk0coxbFkkCxxkrVUoqdaQCwo53Q9w7i66K2TQy3gm/VGmqQ2PIfvFe3YEwIO+s7Tztg
+	 qL4S8yGO5r9GxLve0KDQ/PS6I8mQQW0e1ypQCI7znkpmYuCAc0NUHsFpAJ4lUm4gv7YSf
+	 ucx/1M/xkgkZQOdJC3r5ZYJT3ujk4lh9f3bjXSkLphopXKBtA65ibWx6rwJUT99LX2w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0VzGs1C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEDrADxL;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A692606A31F;
-	Sun,  6 Dec 2026 19:34:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415A0606A336;
+	Sun,  6 Dec 2026 19:34:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0VzGs1C
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEDrADxL
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796585664;
-	b=mGKKO6kRiKQx3EOI6UMzbV3AgZ8jKUZgre3MPZWsAjn9uHLfcGWv5MOn+jjQgd/P/XOL
-	 KmmtMRsQvhEbowST4XO7ZKLp3VDP4vGHoaDLtZL9ucFw1Tmn/g6EbpiggQzUCM1nNq8+p
-	 6wpf4iVK6sWyXssKsNur5888EwTEshGtyr2Qc7rY2s4WhKhP9Dp/5RRPY90UK+IzxoGp3
-	 yX5ydSTMLOLv9azh1h9qtnFQhM9ixktwdDKulCxrGD2M6JSuY03F4x+L8zG80ga57T709
-	 c9nCODJYMZf5MgQEmp3ddGLpxs4aOXZ+ObSpznCR+uMfxl8mY++4RE/fEIRBnsL5BMA==
+	t=1796585665;
+	b=Hhnvn8HWKtUsKEuedE2I9sGpRlkIXD5I2S4LtpGvzHg3oXiDf7PeUpuJYPY7rnETEeyv
+	 sPmzzvEOPAhzrmdCqfHoHTMKYb/YPjMc6rUrtIm/TAsrhmt1cVVW7YrxJdNwhbsvbyPPA
+	 OAm9FzSAnzMr58uRyG3DaSKHAver4RYkzyFTJ4GTVeI5IcQ5UCCHEDDTYo35XEDb9JD1m
+	 tjVMbc1x3nc3NbkUeQUv4Zrkg/IAIb+4qeCYrqoFxjUq6vRSU/0cdK4+caXKnd53hYl+c
+	 78Vobp1fhLFDEToo6EJsWJJX71e1xlB+USf8pNwfcCVcVyPQU4krsJN0WEAZ1UNlNtg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796585664;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=xEwqQuC4TJQggbvmoqH20SZQ4WmsvFQLFbSNML0pcmk=;
-	b=L5gHXy6zLofthhuvKytwI5DNhOeULXGF/xa3HAq998rpBo+JeMuRvye/CPFOcEL5VA4/
-	 4aadgP2vUgfTpxuzkFcYfZgzU9hsrqVBmSIUdqkhp04QtAqZ8qwqOMmEBp33m8XJh+s+r
-	 jBa3jdS/xw8f+cIJhE2JabCoQsWNRtT97XyTlHeHaWOdU1CzfpKMHYuQFVRsfCrxOGRGV
-	 PY6B2EWUOVvJOvSC95TMIsvTFJN22VO0HD5ZXGucDUGyQLGCzTn70vxqg16XzgivgKEjw
-	 1/3amVPB/NmErvOc9K57qDDZIKOUkW0CJ8F4v9URSJP0jdsDOfwE5raqPa6wylR1l+w==
+	c=relaxed/relaxed; t=1796585665;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4sxjaDHkOprP93TOhNMfHflH+h8XuBKeeRaHUNj/rHw=;
+	b=XlAsQMS+d3e6X/Pq0Z20yVJMwvrwXVPSluasAXShRxGrtI2zE7GBgfyR2NWo2mf5qgwr
+	 jWwRCFt2mfjuyXQu7OUJ0hdiYf26qy5j+ACzjmI8RIrFRq5NxkjXASY4ussgBQJ1uA3Yw
+	 i2m+FQmrEeN8HGjgW5FA/k0VBUyvFXPgHUHH/mEDLiAUcjtAuoz240kGdsMy3wFCryTiQ
+	 n57264skNRECkDGc4E1MDK7C+iDIBgzzlmeRbSJJWQIhTE9FXFhDfcwJIm5KNLOG6gzss
+	 5n7RF6/SP7p+MQfdCeTWpuFjV28oWP8BQmLK6qC1hbRbbrLnvtaAZwbP55vdcFAYsmg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 641CF1F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id BA9BE1F00A07;
 	Sun,  6 Dec 2026 19:34:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796585664;
-	bh=xEwqQuC4TJQggbvmoqH20SZQ4WmsvFQLFbSNML0pcmk=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=g0VzGs1CwPWAo7UFyrZnvPqrP447u51UtnWm5DMcD3Nx5nTo+EdPjmuPhrMGLYPWT
-	 MK1upXgdO1n45k//eSym8bo92cSAGNQnuHLivhYH4riCpdpZ4NBp/BIdgw9VnmQbW/
-	 9GXVkwCcyepRsSvWnHST4CLmz1/hZZG+ZmNmlifGJxbhHiXMGHOk5fCl/BjH+KaukE
-	 LXLVJbqpcxMay7UFAgG1rFtkOcBj6VmAjFqnyDdsuY/JLRc/jr1UhhWsA0QHPFBbSE
-	 0G0lM65L1IX4vc3k6/GBtAUSOgYGviHIQF8LpietVcfOlJQDFL/7/jI2Q8QEhiRlq2
-	 rHNA1/v1UwREQ==
+	s=k20260515; t=1796585665;
+	bh=4sxjaDHkOprP93TOhNMfHflH+h8XuBKeeRaHUNj/rHw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hEDrADxLrqWjAO0Y5yT2WCD8LR52mfGNl26H9jcCw7tJcbHbu6mUiHLKKNp8dMGTL
+	 q1vipH70XAgP+qyG+0VeEHR2hoEZgRZi1On37caUkQj3QOty48sa0cfA1BhdJgP+aC
+	 VlcqKez7eD6dE950U1Rm9+ONVlAcIwuOE7JBtr3u6r8pUdlcc9n1JvOytUFHHKlypF
+	 mSgF9t0SG25zcY9ji2h8btfsuuPqsh+pNvhOG764z3V2IjYoUFkcynUeTIai0qzdwm
+	 JLpeyKU0SWqNMOVRT7Y2FRFsOw943Jo+6kWGy9fK2RrBrQ+qD3QIAMhlU8RepVfxzM
+	 FCjkNuJnV2CgQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EC969508E2;
-	Sun,  6 Dec 2026 19:34:23 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4EC40508E9;
+	Sun,  6 Dec 2026 19:34:24 +0000 (UTC)
 From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
-Subject: [PATCH 0/2] arm64: dts: qcom: Add initial OnePlus Pad 3 support
-Date: Sun, 06 Dec 2026 20:34:17 +0100
-Message-Id: <20261206-arm64-dts-sm8750-oneplus-erhai-v1-0-52f223793285@gmail.com>
+Date: Sun, 06 Dec 2026 20:34:19 +0100
+Subject: [PATCH 2/2] arm64: dts: qcom: Add OnePlus Pad 3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,11 +83,9 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIALm4FWsC/yXNQQ6CMBBA0auQWTtJW2gVr0JYlDLIGCmkA8SEc
- HerLt/m/wOEEpPAvTgg0c7Cc8zQlwLC6OODkPtsMMo4bZRDnyZXYb8KynS7WoVzpOW1CVIaPWO
- ofdnVQ2WtLiFHlkQDv3+Dpv1btu5JYf1W4Tw/l+XqsIIAAAA=
-X-Change-ID: 20261206-arm64-dts-sm8750-oneplus-erhai-c9a3b9f45513
+Message-Id: <20261206-arm64-dts-sm8750-oneplus-erhai-v1-2-52f223793285@gmail.com>
+References: <20261206-arm64-dts-sm8750-oneplus-erhai-v1-0-52f223793285@gmail.com>
+In-Reply-To: <20261206-arm64-dts-sm8750-oneplus-erhai-v1-0-52f223793285@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -97,51 +94,663 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, 
  Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796585663; l=1409;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796585663; l=16578;
  i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
- bh=jQRoTcLpjqfOvD52dwX/VkIdrYf2eSS6SAXVGnitBs4=;
- b=2PCmUu649wLbaKIgoyqERBjbyAYcox6jaiR9KBqR35YukSI+KmPqzW30IW6sSLNKy/jZNhuGw
- 5G931YTZUhpCU3zEgugqLIy20+MKavE2kpxrIHY2/PpLoAzDb1Na9US
+ bh=bL8rq3L9oJqW3BHwypbMxThU3iOWTanJO+y0JwYZKNk=;
+ b=hB57gE88tA7gTlitfl/cLxVMJXpzJ8Xg7aEdiBrpqhDBkXpdkXhvWOSGIgsmHBPOAJimZ2QI8
+ zLzuAAfhdIXAAnYK73V+N0+or6usG2ypjeXqKpVDs3SpApg6oZX76eH
 X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
  pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
 X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
  with auth_id=1767
 X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 Reply-To: gollusciolorenzo@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Add the DT binding entry and initial board Devicetree for the OnePlus
-Pad 3 (codename erhai), a tablet powered by the Qualcomm Snapdragon 8
-Elite (SM8750) SoC.
+From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 
-This initial series covers the core platform components already
-supported in mainline: PMICs and RPMh regulators, buttons, UFS storage,
-USB-C (DWC3, M31 eUSB2 PHY, PMIH0108 repeater, QMP USB3/DP PHY,
-WCD9395 USBSS, PMIC GLINK), Iris video codec, ADSP remoteproc, PMK8550
-VADC channels, and UART7 console. Display panel, touchscreen, cameras,
-wireless, and audio speakers will follow in separate series once their
-driver bindings land upstream.
+Add initial Devicetree support for the OnePlus Pad 3 (codename erhai),
+a tablet based on the Qualcomm Snapdragon 8 Elite (SM8750) SoC.
 
-Validated with dt_binding_check and dtbs_check (W=1) and hardware-tested
-on OnePlus Pad 3.
+This initial description enables:
+- PM8550, PM8550VE, PM8550VS, PMK8550, and PMIH0108 PMICs and RPMh
+  regulators
+- Power, Volume Up (PMIC resin), and Volume Down (PM8550 GPIO) buttons
+- UFS storage
+- USB-C / DWC3 controller with M31 eUSB2 PHY, PMIH0108 repeater,
+  QMP USB3/DP combo PHY, WCD9395 USBSS SBU mux, and PMIC GLINK
+- Iris VPU35 video codec
+- ADSP remoteproc and PMK8550 VADC thermal channels
+- GPI DMA engines, QUPv3 wrappers, and UART7 console
 
-Tooling note: patch formatting, upstream linux-next verification, and
-changelog drafting were assisted by Antigravity (Gemini 4 Neon).
-
+Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 ---
-Lorenzo Golluscio (2):
-      dt-bindings: arm: qcom: Add OnePlus Pad 3
-      arm64: dts: qcom: Add OnePlus Pad 3
-
- Documentation/devicetree/bindings/arm/qcom.yaml   |   1 +
  arch/arm64/boot/dts/qcom/Makefile                 |   1 +
  arch/arm64/boot/dts/qcom/sm8750-oneplus-erhai.dts | 602 ++++++++++++++++++++++
- 3 files changed, 604 insertions(+)
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261206-arm64-dts-sm8750-oneplus-erhai-c9a3b9f45513
+ 2 files changed, 603 insertions(+)
 
-Best regards,
---  
-Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 38baa0d88..426ecd738 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -511,6 +511,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm8650-mtp.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8650-qrd.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8650-valve-deckard.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8750-mtp.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8750-oneplus-erhai.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8750-qrd.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= talos-evk.dtb
+ 
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-oneplus-erhai.dts b/arch/arm64/boot/dts/qcom/sm8750-oneplus-erhai.dts
+new file mode 100644
+index 000000000..2d322b680
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8750-oneplus-erhai.dts
+@@ -0,0 +1,602 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) 2026 Lorenzo Golluscio <gollusciolorenzo@gmail.com>
++ */
++
++/dts-v1/;
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/gpio-keys.h>
++#include <dt-bindings/input/linux-event-codes.h>
++#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
++#include "sm8750.dtsi"
++#include "pm8550.dtsi"
++#define PMK8550VE_SID 8
++#include "pm8550ve.dtsi"
++#include "pmih0108.dtsi"
++#include "pmk8550.dtsi"
++#include "sm8750-pmics.dtsi"
++
++/ {
++	model = "OnePlus Pad 3";
++	compatible = "oneplus,erhai", "qcom,sm8750";
++	chassis-type = "tablet";
++
++	aliases {
++		serial0 = &uart7;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++
++	clocks {
++		xo_board: xo-board {
++			compatible = "fixed-clock";
++			clock-frequency = <76800000>;
++			#clock-cells = <0>;
++		};
++
++		sleep_clk: sleep-clk {
++			compatible = "fixed-clock";
++			clock-frequency = <32000>;
++			#clock-cells = <0>;
++		};
++
++		bi_tcxo_div2: bi-tcxo-div2-clk {
++			compatible = "fixed-factor-clock";
++			#clock-cells = <0>;
++
++			clocks = <&rpmhcc RPMH_CXO_CLK>;
++			clock-mult = <1>;
++			clock-div = <2>;
++		};
++
++		bi_tcxo_ao_div2: bi-tcxo-ao-div2-clk {
++			compatible = "fixed-factor-clock";
++			#clock-cells = <0>;
++
++			clocks = <&rpmhcc RPMH_CXO_CLK_A>;
++			clock-mult = <1>;
++			clock-div = <2>;
++		};
++	};
++
++	gpio-keys {
++		compatible = "gpio-keys";
++
++		pinctrl-0 = <&volume_down_n>;
++		pinctrl-names = "default";
++
++		key-volume-down {
++			label = "Volume Down";
++			linux,code = <KEY_VOLUMEDOWN>;
++			gpios = <&pm8550_gpios 6 GPIO_ACTIVE_LOW>;
++			debounce-interval = <15>;
++			linux,can-disable;
++			wakeup-source;
++		};
++	};
++
++	pmic-glink {
++		compatible = "qcom,sm8750-pmic-glink",
++			     "qcom,sm8550-pmic-glink",
++			     "qcom,pmic-glink";
++		#address-cells = <1>;
++		#size-cells = <0>;
++		orientation-gpios = <&tlmm 61 GPIO_ACTIVE_HIGH>;
++
++		connector@0 {
++			compatible = "usb-c-connector";
++			reg = <0>;
++
++			power-role = "dual";
++			data-role = "dual";
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					pmic_glink_hs_in: endpoint {
++						remote-endpoint = <&usb_dwc3_hs>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					pmic_glink_ss_in: endpoint {
++						remote-endpoint = <&usb_dp_qmpphy_out>;
++					};
++				};
++
++				port@2 {
++					reg = <2>;
++
++					pmic_glink_sbu: endpoint {
++						remote-endpoint = <&wcd_usbss_sbu_mux>;
++					};
++				};
++			};
++		};
++	};
++
++	vph_pwr: vph-pwr-regulator {
++		compatible = "regulator-fixed";
++
++		regulator-name = "vph_pwr";
++		regulator-min-microvolt = <3700000>;
++		regulator-max-microvolt = <3700000>;
++
++		regulator-always-on;
++		regulator-boot-on;
++	};
++};
++
++&adspslpi_mem {
++	reg = <0x0 0x9ee00000 0x0 0x5080000>;
++};
++
++&apps_rsc {
++	regulators-0 {
++		compatible = "qcom,pm8550-rpmh-regulators";
++		qcom,pmic-id = "b";
++
++		vdd-bob1-supply = <&vph_pwr>;
++		vdd-bob2-supply = <&vph_pwr>;
++		vdd-l1-l4-l10-supply = <&vreg_s3g_1p8>;
++		vdd-l2-l13-l14-supply = <&vreg_bob1>;
++		vdd-l5-l16-supply = <&vreg_bob1>;
++		vdd-l11-supply = <&vreg_s7i_1p2>;
++		vdd-l12-supply = <&vreg_s3g_1p8>;
++		vdd-l15-supply = <&vreg_s3g_1p8>;
++		vdd-l17-supply = <&vreg_bob2>;
++
++		vreg_bob1: bob1 {
++			regulator-name = "vreg_bob1";
++			regulator-min-microvolt = <3008000>;
++			regulator-max-microvolt = <4000000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_bob2: bob2 {
++			regulator-name = "vreg_bob2";
++			regulator-min-microvolt = <2704000>;
++			regulator-max-microvolt = <3008000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1b_1p8: ldo1 {
++			regulator-name = "vreg_l1b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l4b_1p8: ldo4 {
++			regulator-name = "vreg_l4b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++		};
++
++		vreg_l5b_3p1: ldo5 {
++			regulator-name = "vreg_l5b_3p1";
++			regulator-min-microvolt = <3100000>;
++			regulator-max-microvolt = <3148000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l11b_1p2: ldo11 {
++			regulator-name = "vreg_l11b_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l12b_1p8: ldo12 {
++			regulator-name = "vreg_l12b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l13b_3p0: ldo13 {
++			regulator-name = "vreg_l13b_3p0";
++			regulator-min-microvolt = <3000000>;
++			regulator-max-microvolt = <3000000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l15b_1p8: ldo15 {
++			regulator-name = "vreg_l15b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l16b_2p8: ldo16 {
++			regulator-name = "vreg_l16b_2p8";
++			regulator-min-microvolt = <2800000>;
++			regulator-max-microvolt = <2800000>;
++		};
++
++		vreg_l17b_2p5: ldo17 {
++			regulator-name = "vreg_l17b_2p5";
++			regulator-min-microvolt = <2504000>;
++			regulator-max-microvolt = <2504000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-1 {
++		compatible = "qcom,pm8550ve-rpmh-regulators";
++		qcom,pmic-id = "d";
++
++		vdd-l1-supply = <&vreg_s7i_1p2>;
++		vdd-l2-supply = <&vreg_s1d_0p97>;
++		vdd-s1-supply = <&vph_pwr>;
++		vdd-s4-supply = <&vph_pwr>;
++
++		vreg_s1d_0p97: smps1 {
++			regulator-name = "vreg_s1d_0p97";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <1100000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s4d_0p85: smps4 {
++			regulator-name = "vreg_s4d_0p85";
++			regulator-min-microvolt = <852000>;
++			regulator-max-microvolt = <1036000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1d_1p2: ldo1 {
++			regulator-name = "vreg_l1d_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2d_0p88: ldo2 {
++			regulator-name = "vreg_l2d_0p88";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-2 {
++		compatible = "qcom,pm8550ve-rpmh-regulators";
++		qcom,pmic-id = "f";
++
++		vdd-l1-supply = <&vreg_s1d_0p97>;
++		vdd-l2-supply = <&vreg_s7i_1p2>;
++		vdd-l3-supply = <&vreg_s3g_1p8>;
++		vdd-s5-supply = <&vph_pwr>;
++
++		vreg_s5f_0p85: smps5 {
++			regulator-name = "vreg_s5f_0p85";
++			regulator-min-microvolt = <852000>;
++			regulator-max-microvolt = <1000000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1f_0p88: ldo1 {
++			regulator-name = "vreg_l1f_0p88";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <920000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2f_1p2: ldo2 {
++			regulator-name = "vreg_l2f_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3f_1p8: ldo3 {
++			regulator-name = "vreg_l3f_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-3 {
++		compatible = "qcom,pm8550ve-rpmh-regulators";
++		qcom,pmic-id = "g";
++
++		vdd-l3-supply = <&vreg_s7i_1p2>;
++		vdd-s3-supply = <&vph_pwr>;
++
++		vreg_s3g_1p8: smps3 {
++			regulator-name = "vreg_s3g_1p8";
++			regulator-min-microvolt = <1856000>;
++			regulator-max-microvolt = <2000000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_LPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3g_1p2: ldo3 {
++			regulator-name = "vreg_l3g_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1256000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-4 {
++		compatible = "qcom,pm8550ve-rpmh-regulators";
++		qcom,pmic-id = "i";
++
++		vdd-l1-supply = <&vreg_s7i_1p2>;
++		vdd-l2-supply = <&vreg_s7i_1p2>;
++		vdd-l3-supply = <&vreg_s1d_0p97>;
++		vdd-s7-supply = <&vph_pwr>;
++
++		vreg_s7i_1p2: smps7 {
++			regulator-name = "vreg_s7i_1p2";
++			regulator-min-microvolt = <1224000>;
++			regulator-max-microvolt = <1340000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1i_1p2: ldo1 {
++			regulator-name = "vreg_l1i_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++		};
++
++		vreg_l2i_1p2: ldo2 {
++			regulator-name = "vreg_l2i_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3i_0p88: ldo3 {
++			regulator-name = "vreg_l3i_0p88";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-5 {
++		compatible = "qcom,pm8550vs-rpmh-regulators";
++		qcom,pmic-id = "j";
++
++		vdd-l1-supply = <&vreg_s1d_0p97>;
++
++		vreg_l1j_0p9: ldo1 {
++			regulator-name = "vreg_l1j_0p9";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <920000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++};
++
++&gpi_dma1 {
++	status = "okay";
++};
++
++&gpi_dma2 {
++	status = "okay";
++};
++
++&i2c3 {
++	status = "okay";
++
++	wcd_usbss: typec-mux@e {
++		compatible = "qcom,wcd9395-usbss", "qcom,wcd9390-usbss";
++		reg = <0xe>;
++
++		vdd-supply = <&vreg_l15b_1p8>;
++
++		mode-switch;
++		orientation-switch;
++
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			port@0 {
++				reg = <0>;
++
++				wcd_usbss_sbu_mux: endpoint {
++					remote-endpoint = <&pmic_glink_sbu>;
++				};
++			};
++		};
++	};
++};
++
++&iris {
++	status = "okay";
++};
++
++&pm8550_gpios {
++	volume_down_n: volume-down-n-state {
++		pins = "gpio6";
++		function = "normal";
++		bias-pull-up;
++		input-enable;
++		power-source = <1>; /* 1.8 V */
++	};
++};
++
++&pmih0108_eusb2_repeater {
++	vdd18-supply = <&vreg_l15b_1p8>;
++	vdd3-supply = <&vreg_l5b_3p1>;
++
++	status = "okay";
++};
++
++&pmk8550_vadc {
++	channel@144 {
++		reg = <ADC5_GEN3_AMUX1_THM_100K_PU(1)>;
++		label = "pm8550_skin_therm";
++		qcom,ratiometric;
++		qcom,hw-settle-time = <200>;
++		qcom,pre-scaling = <1 1>;
++	};
++
++	channel@146 {
++		reg = <ADC5_GEN3_AMUX3_THM_100K_PU(1)>;
++		label = "pm8550_wlan_therm";
++		qcom,ratiometric;
++		qcom,hw-settle-time = <200>;
++		qcom,pre-scaling = <1 1>;
++	};
++
++	channel@147 {
++		reg = <ADC5_GEN3_AMUX4_THM_100K_PU(1)>;
++		label = "pm8550_pa_therm_1";
++		qcom,ratiometric;
++		qcom,hw-settle-time = <200>;
++		qcom,pre-scaling = <1 1>;
++	};
++
++	channel@148 {
++		reg = <ADC5_GEN3_AMUX5_THM_100K_PU(1)>;
++		label = "pm8550_rear_tof_therm";
++		qcom,ratiometric;
++		qcom,hw-settle-time = <200>;
++		qcom,pre-scaling = <1 1>;
++	};
++};
++
++&pon_pwrkey {
++	status = "okay";
++};
++
++&pon_resin {
++	linux,code = <KEY_VOLUMEUP>;
++
++	status = "okay";
++};
++
++&qupv3_1 {
++	status = "okay";
++};
++
++&qupv3_2 {
++	status = "okay";
++};
++
++&remoteproc_adsp {
++	firmware-name = "qcom/sm8750/OnePlus/erhai/adsp.mbn",
++			"qcom/sm8750/OnePlus/erhai/adsp_dtb.mbn";
++
++	status = "okay";
++};
++
++&tlmm {
++	gpio-reserved-ranges = <36 4>, <74 1>;
++};
++
++&uart7 {
++	status = "okay";
++};
++
++&ufs_mem_hc {
++	reset-gpios = <&tlmm 215 GPIO_ACTIVE_LOW>;
++
++	vcc-supply = <&vreg_l17b_2p5>;
++	vcc-max-microamp = <1300000>;
++	vccq-supply = <&vreg_l1d_1p2>;
++	vccq-max-microamp = <1200000>;
++
++	status = "okay";
++};
++
++&ufs_mem_phy {
++	vdda-phy-supply = <&vreg_l1j_0p9>;
++	vdda-pll-supply = <&vreg_l3g_1p2>;
++
++	status = "okay";
++};
++
++&usb {
++	status = "okay";
++};
++
++&usb_dp_qmpphy {
++	vdda-phy-supply = <&vreg_l2d_0p88>;
++	vdda-pll-supply = <&vreg_l3g_1p2>;
++
++	status = "okay";
++};
++
++&usb_dp_qmpphy_out {
++	remote-endpoint = <&pmic_glink_ss_in>;
++};
++
++&usb_dwc3_hs {
++	remote-endpoint = <&pmic_glink_hs_in>;
++};
++
++&usb_hsphy {
++	vdd-supply = <&vreg_l2d_0p88>;
++	vdda12-supply = <&vreg_l3g_1p2>;
++
++	phys = <&pmih0108_eusb2_repeater>;
++
++	status = "okay";
++};
+
+-- 
+2.56.1
 
 
