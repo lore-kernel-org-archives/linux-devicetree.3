@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796581469;
-	b=NhqefTuKF3V8TuKgNkMCktY89XI40BJvJSiNACh0zWbwl5+g6m9zCyj3aMSPTiVUK0oH
-	 96S+A+tkAUqKLF9mQVNFABIjQosSDT5g7X0vMl6DlBe1NlZNWzoapAXK0fJ9kw46lq8RS
-	 NLAZZbLV2LvNx87EPuvECj0VnA9yPekQBJA1Cgl135qj0e7jJkmTuCbNDNgsMqJc/zdIX
-	 u7V8XjHiNpSWYKkXaToyeMxWskkByhI83uzh/V6PdwVpfsrNsnwtbrWz6xScXz5skPofs
-	 0MtPAKX+l+Z0o4oE8yS1haHgi8LGAWslH6Sk3O7XkNOGTDbAKUoJNsPjFokaw98olSw==
+	t=1796581476;
+	b=YDANUuYyCKZwsjO70C4uFiW4Cu5IbsIA6VdWLZBpDklGaiaFygKuBDDhLBTOPYXv1VVn
+	 qpSnNdTKhEv6CV5t8rMg/DEGyQYhwBTZWQdjRUNLM61nQLp4WdbkcqKziSKRRCKTQhX2z
+	 F+fv2Cp195kUuAL0e+N+wcyDbthbBXj0Q1NTQOA+NixDbjOI+Us0hKO7n8X30VDpr8R+m
+	 BLXwIWeeZ6KxIXSiDcesRwD1zzL7WtE+FQ/BuqjYa1Q3qsZt2vvXJYQktmizv5Mir8oJb
+	 X3TteFQbkSHx4FTAdupGmdS46GPdR4jwh57M+MaQR4Z2LTxZRmuVZBXnDvw0rdmsKJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796581469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796581476;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dStcbhY+rumd3OvNKAll20rKoWFwQ08aAwWyl88q55Y=;
-	b=yYWqVj0I4KYI+F36yKBte/rByPKRgyNYDfFfQYGYVoZs+0icrtyVWgxtxvfBcaU/9cRT
-	 tJiYelp+jTvL9RqjRkYl3ms+k6JXj5gEkAevtaTWMR/Z8+QD2zbOpIm6sQwNWneaxD6qo
-	 5hGsacNsuTkLC5Gd4NSob+TK+V2tQxagdcT4cZ7ov4KC69k2Rp0DYp7aJ3lh3SwpBwAb/
-	 j7dE9Z0CDninxtfZXK2mQO8o0e/YTxoiu9Ids0TwsSLUPKIjzjD/85NBiJ4x7IJoEovpn
-	 w09Zx3uPurfGJyunJwoQ6djN6NaH09l/gF7/xxupvubLueDa9XOkad0I9DG3e2LLtMw==
+	bh=YkKJ8vovRzlJqcyjWuSv5T7og+V60QgLLie7Rpdufe8=;
+	b=krZpPOy4/hopUm6eWM5wMTjYgNBo9HPndBg3W7AgGYb+GlmIe4ijTryPTYQABd/KfDLE
+	 JrGsvsyARsjlc6/TevmpteJSeQjJ9CjBGpZVHmBKPE0vC95He1RZAEiGhTzFnN5WmDlja
+	 BeS57yUSyZf7e2/8CgdwVEBGTvz5yB6/Oin6pPp/PUoZRR/fUNwv5zS6WvjRKZX14jkTu
+	 GodbqSaGjYsU3PMrs7B5KJpPvnb21WVEEF4NVmTfMOrV/INlQmqIkt0dtQ5N9LdRCRjel
+	 GNfs0fR5aznqzpYcalr6i2Xti8Z5ykUoqsZ2H/0o7VPQLR/wqOuymcqowNyeeyxEaFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QVLrXZON;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y8gjdCuq;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE6B0606A324
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 18:24:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE6B0606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F8A606A321
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 18:24:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75F8A606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QVLrXZON
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-387486ad5abso4326686eec.0
-        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 10:24:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y8gjdCuq
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3282db206d3so2291914eec.0
+        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 10:24:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796581468; x=1797186268; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796581475; x=1797186275; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dStcbhY+rumd3OvNKAll20rKoWFwQ08aAwWyl88q55Y=;
-        b=QVLrXZONXO4GNoGfikrG1UDskklDhRNB9H9tthVP2Pm68Q0tD3crsi2NGIiIhxIMtO
-         N+B1ACWF7sgE0/Mt0BWDDc/wd+8KXH6YMWC1Y2RrDVb6wBT7BZdp/61nb+pOtKieEVNp
-         8ziUlgLljGu2YR8BiGh/94xvvuqi9wkLTyOG5ltNAN42GAMruRTQNHEz8A0XhyP+PBSC
-         zz16GXof+0bwTiuN49CGNcDLkx/nUAJehuOVbx6Ll/lytCDMUhZpp+LSRL05Awdk/e0Y
-         lWDCYxOYLNyRdd9bPwfZ/iilOkH5ALSk67Gf1TE0qmbpXyTY6dvfBdXAY3wvxh/egBMO
-         UtUQ==
+        bh=YkKJ8vovRzlJqcyjWuSv5T7og+V60QgLLie7Rpdufe8=;
+        b=y8gjdCuqN5OpCePIqxyRtFvuI5RzYWrgrC4hm6HSyXm/iphUu2eki1pkGAXg67Mns4
+         lqYnAuzPxxrH/1EngJjPQ/tA7jy/lyaIK5N1NalYnkdPYrpMduGtFh6QozJj0QUyio9C
+         l+v4a7kiM8lTJbL2bSjwT60pbHcC7Pq9NnYR/UAqOtp6WWaWoByP/t9tZZb+1JQoUoXM
+         qvEdWbbwsRiuMLb06Djd7PCUvV3Vgv9aE1rIlFwUCo5HP3OKjqA128A2BDbNtOBzvR1h
+         gX6twzT/qDwvp1yB1coCR7FYZeghKbVeal+DQE3lecfkCY/XIxDDhR0NYWLa4Xe2M/k0
+         +wQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796581468; x=1797186268;
+        d=1e100.net; s=20260707; t=1796581475; x=1797186275;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dStcbhY+rumd3OvNKAll20rKoWFwQ08aAwWyl88q55Y=;
-        b=S67PrcOFTmJBnplUz96cNI8hbeIRRuv9p8/MwRrSjk+JiT1k7xJQ5usmH1VS2vknjg
-         ZfiRkMhbbnQb6T1/ozJZZMfODqJQ0MnKgakppgCKKQQ9hLVQ3zlPJa6jPlInBtC9YrxW
-         x3aiNACWTuIgEfVi3+zrrPe5BWG1cFPedcsLsdYZjWfTn6a6zSool/+/ncXgo8XBZWrl
-         cIeEulJQy0tuoVdFFxfB1AUsQAMDPz+rc4Q66Ee7ymirEopQHyW3fqXwdTgJrN3VGlVV
-         C31w7t3hz99ZLwCJbfsfdgoCNeBzoN4iwvBI7LsfodA15m7AHgyE+OkYVFLYCI5wXeBN
-         o6+Q==
-X-Forwarded-Encrypted: i=1; AL+hErFjJaM/BsUkDqyQwK4VxBuWMgsJqnUkJw1L7k2XfEJfKdO8T19i8IqntSQP8giFK28TMWaQTShSkNNd@vger.kernel.org
-X-Gm-Message-State: AB4q+uH39lTBvg4egW2SGVkrWlQqWTUjYa3Zcz6Swjhm2sApJfv60Xwz
-	09asctVJDfJBbbmBzemNNPPbYA9B6vbLSh4Ck1coGSftwfzN9dluCxZB
-X-Gm-Gg: AZFdTZc+mLERmteDbH6M6St5x6LgHDgj/AyHW6F9ccbMS/CJEzX9tB2NC7AOiatj5u6
-	uSj94LhMFXVvzZaKp4I+d4DCXZFZzG27jR1ptLoe97qV3qMcRvYI2nMYu5h4Jn1rwOvYP4ce9IC
-	v1Z8AfL+8HDw3cAN3dWrXz5EH7o2zFOi54RM49mxPdGk+G6G7Iz/xgsNizviK5QuARHEWf9eYfM
-	01vv2V2GE5rynI7/Uy/ueL5h1TMHlZCDOjdvc6cGdsLGs7Yw7oxNyQWtpVypOAD7Dqg/JXKiSti
-	WPKUQuijr5+SU0O4+S09JO3jGBzrw2C1dSBxBOQMTnV6t3cwO2BK+dtvMYmwYYO3XB7eMIwAa5D
-	nPLPX7UjGpqajPreiw+D3dzfko75yliGbqzheHp4qa2LCTvZOjHy0St7pML/fJk/zbu5Yop80Ue
-	MAoiaxm7zrumQAoYol7jSa6Y5MuTQbb+pWwX8UcjLbceh8JbJRy/v5284VfCkQyd/UryyjAO6US
-	XR9Z8XN2U9rEj36GYFYgoJJke7HIvfdLYF16rVRXP5qcLNMRNq76qX14OjuGvvXhbfzOpoZCiA9
-	w4pshPlOEJFdlFrTCGwFhUQJBQ+SEqN0Hen1PFpwUnjmnYY=
-X-Received: by 2002:a05:7300:f281:b0:385:4c54:3c8c with SMTP id 5a478bee46e88-38751fe26f1mr7595499eec.1.1796581468031;
-        Sun, 06 Dec 2026 10:24:28 -0800 (PST)
+        bh=YkKJ8vovRzlJqcyjWuSv5T7og+V60QgLLie7Rpdufe8=;
+        b=yPflSGHYUQYcqIu+odtGoN326tMqRi7Rgbg8sun5pF74aYQD8RH7qGAt7VD9ftSkOR
+         Xk8sEx+uxCROJQtYT6335Z5bg2uEMm1agDoBRufrT1nPr55dgjfpEMtiipjpwIw5nLZx
+         NlFjewF16/17H9MkC8AVEHHi5zJygsZ3a77raJ/W/PBORoK2yAj2anDzAuA09lS0acgv
+         RDF9MAEvkyfdrjOAaoTyt3ilvOQBMRqf4SqMS0LBig1KvWnnBhPGyBiCu1cPhxPeY5I3
+         aia70vRlhyYrYtZcosBBhdxmOAVG9aI+SPyDksEQGw351bdYCpM6Q6NSVBGJ1X4ZMZen
+         9h5g==
+X-Forwarded-Encrypted: i=1; AL+hErGgX6Wbb1w5jaVT8R5+OYMfVRI15SFQy5xyiLk7QDDwfFmP0/6/4AatkWNM6fgjk3JQEhCBT/eTVta1@vger.kernel.org
+X-Gm-Message-State: AB4q+uGI7sDXVBvuaickRQzRKS+42CE8/WJabJa9r+RMuV48LAySN47G
+	RyZyoSL7FrxoMnA8tizahq/NhCosHZvn9I4TptU1Cn/sqb2Buw4oSGiC
+X-Gm-Gg: AZFdTZemWHh3S2Ps6zVAPjrn10+7qK4HDsjJ3eynHY384JJuco4zO1LOUpktPVz2iON
+	zzREdnCGjjWMMAePH9iBeUpFHxmTodKGDx9nTfEQSkinZduhzzBpf+r1g+FRQ7yb16x0D96l4Vj
+	RSI/ZIjIyqurK96aGLPstxHS7J4TtnZOGcsIJ13E8mXFv6TBSROLHqgRIYvANo5PxazBUHwdq46
+	nmkXCuiruqkaTLm/rCFij9HW3Ja+14npVDYxRJxZNvbcGfNf3v7zt/jZuIf0+PeXV6mXe8ft51f
+	8Zv7tRrLVCZDcAopK0a7T28Wop6JFo6ly+NqMNojSX7k5ZCOYUswfEsJWFyG2U+2fQS9vsHOGkh
+	OZaaHNvuHB0vkupYE01xDlotXa0xqH4xHl7/D4FrOjya6IgpfRztKfkSH1on5ZZU1bBZYvoHeLJ
+	4iA8RgcXzl7Zk3z67k9ftfyuxlkUAoWpqVwIHuGWqDBHB2d6uPyssWiSIwIPeuACIRHXGbqbBGA
+	0PX/qfCpG5z2HKtgAcKgbFrr/ak4/90sVw8U9gRjIYRfchJx/ZHeTCk6FdXnHihuWv1rBScuq7i
+	5LE/A00B025dx+zYFaFThSFeugRpuF1eROTfBM5+4w6E7n4=
+X-Received: by 2002:a05:7301:9f11:b0:386:9a67:3be with SMTP id 5a478bee46e88-38752144578mr11233378eec.23.1796581474617;
+        Sun, 06 Dec 2026 10:24:34 -0800 (PST)
 Received: from debian.prasanth ([103.175.135.204])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm33301315eec.12.2026.12.06.10.24.23
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm33301315eec.12.2026.12.06.10.24.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 10:24:27 -0800 (PST)
+        Sun, 06 Dec 2026 10:24:34 -0800 (PST)
 From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 To: linux-remoteproc@vger.kernel.org
 Cc: Bjorn Andersson <andersson@kernel.org>,
@@ -95,9 +95,9 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v1 2/6] ARM: dts: aspeed: Add ASRock Rack B650D4U BMC
-Date: Sun,  6 Dec 2026 23:53:00 +0530
-Message-ID: <20261206182304.105150-3-prasanth.padarthi10@gmail.com>
+Subject: [RFC PATCH v1 3/6] dt-bindings: remoteproc: Add ASPEED AST2600 SSP
+Date: Sun,  6 Dec 2026 23:53:01 +0530
+Message-ID: <20261206182304.105150-4-prasanth.padarthi10@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
 References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
@@ -112,178 +112,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the device tree for the ASRock Rack B650D4U BMC, which is
-based on the ASPEED AST2600 SoC.
+Describe the SCU and reserved DDR resources required by the AST2600
+Secondary Service Processor. Keep the lab firmware layout and window
+size policy out of the binding.
 
-Describe the BMC memory, SPI NOR flash layout, UART console,
-GPIO line names, video framebuffer memory, I2C EEPROM, and MAC0
-connected to an RTL8211F Ethernet PHY.
-
-Use the EEPROM on I2C7 as the NVMEM provider for the MAC0 address.
-
-Configure MAC0 to use the RTL8211F in RGMII-ID mode.
-
-Reviewed-by: Andrew Lunn <andrew@lunn.ch> # MAC0 and MDIO nodes only
 Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 ---
- arch/arm/boot/dts/aspeed/Makefile             |   1 +
- .../dts/aspeed/aspeed-bmc-asrock-b650d4u.dts  | 135 ++++++++++++++++++
- 2 files changed, 136 insertions(+)
- create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts
+ .../remoteproc/aspeed,ast2600-ssp.yaml        | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp.yaml
 
-diff --git a/arch/arm/boot/dts/aspeed/Makefile b/arch/arm/boot/dts/aspeed/Makefile
-index 6b68671f9379..b109491d5c8f 100644
---- a/arch/arm/boot/dts/aspeed/Makefile
-+++ b/arch/arm/boot/dts/aspeed/Makefile
-@@ -10,6 +10,7 @@ dtb-$(CONFIG_ARCH_ASPEED) += \
- 	aspeed-bmc-ampere-mtmitchell.dtb \
- 	aspeed-bmc-arm-stardragon4800-rep2.dtb \
- 	aspeed-bmc-asrock-altrad8.dtb \
-+	aspeed-bmc-asrock-b650d4u.dtb \
- 	aspeed-bmc-asrock-e3c246d4i.dtb \
- 	aspeed-bmc-asrock-e3c256d4i.dtb \
- 	aspeed-bmc-asrock-paul-ipmi-card.dtb \
-diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts
+diff --git a/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp.yaml b/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp.yaml
 new file mode 100644
-index 000000000000..a4e384588a54
+index 000000000000..abc9496f022e
 --- /dev/null
-+++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts
-@@ -0,0 +1,135 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/dts-v1/;
++++ b/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp.yaml
+@@ -0,0 +1,35 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/remoteproc/aspeed,ast2600-ssp.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+#include "aspeed-g6.dtsi"
++title: ASPEED AST2600 Secondary Service Processor
 +
-+/ {
-+	compatible = "asrock,b650d4u-bmc", "aspeed,ast2600";
-+	model = "ASRock Rack B650D4U BMC";
++maintainers:
++  - Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 +
-+	aliases {
-+		serial0 = &uart5;
-+	};
++description:
++  The AST2600 Secondary Service Processor is a Cortex-M3 core. The
++  system control unit controls the core and configures its DDR window.
 +
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
++properties:
++  compatible:
++    const: aspeed,ast2600-ssp
 +
-+	memory@80000000 {
-+		device_type = "memory";
-+		reg = <0x80000000 0x20000000>;
-+	};
++  aspeed,scu:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: Phandle to the AST2600 system control unit.
 +
-+	reserved-memory {
-+		ranges;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
++  memory-region:
++    maxItems: 1
++    description:
++      Dedicated no-map DDR reservation for firmware and data. The DDR
++      base must be aligned to 1 MiB.
 +
-+		gfx_memory: framebuffer {
-+			compatible = "shared-dma-pool";
-+			alignment = <0x01000000>;
-+			reusable;
-+			size = <0x01000000>;
-+		};
-+	};
-+};
++required:
++  - compatible
++  - aspeed,scu
++  - memory-region
 +
-+&fmc {
-+	status = "okay";
-+
-+	flash@0 {
-+		compatible = "jedec,spi-nor";
-+		reg = <0>;
-+		label = "bmc";
-+		spi-max-frequency = <50000000>;
-+		spi-rx-bus-width = <4>;
-+		m25p,fast-read;
-+
-+		status = "okay";
-+
-+#include "openbmc-flash-layout-64.dtsi"
-+	};
-+};
-+
-+&gfx {
-+	memory-region = <&gfx_memory>;
-+
-+	status = "okay";
-+};
-+
-+&gpio0 {
-+	gpio-line-names =
-+		/* A0-A7 */	"","","","","","","","",
-+		/* B0-B7 */	"","","","","","","","",
-+		/* C0-C7 */	"","","","","","","","",
-+		/* D0-D7 */	"","","","","","","","",
-+		/* E0-E7 */	"","","","","","","","",
-+		/* F0-F7 */	"","","","","","","","",
-+		/* G0-G7 */	"","","","","","","","",
-+		/* H0-H7 */	"","","","","","","","",
-+		/* I0-I7 */	"","","","","","","","",
-+		/* J0-J7 */	"","","","","","","","",
-+		/* K0-K7 */	"","","","","","","","",
-+		/* L0-L7 */	"","","","","","","","",
-+		/* M0-M7 */	"","","","","","","","",
-+		/* N0-N7 */	"","","","","","","","",
-+		/* O0-O7 */	"","","","","","","","",
-+		/* P0-P7 */	"button-reset-n","control-reset-n",
-+		"button-power-n","control-power-n",
-+		"button-nmi-n","control-nmi-n",
-+		"","",
-+		/* Q0-Q7 */	"","","","","","","","",
-+		/* R0-R7 */	"","","","","","","","",
-+		/* S0-S7 */	"","","","","","","","",
-+		/* T0-T7 */	"","","","","","","","",
-+		/* U0-U7 */	"","","","","","","","",
-+		/* V0-V7 */	"","","","","","","","",
-+		/* W0-W7 */	"","","","","","","","",
-+		/* X0-X7 */	"","","","","","","","",
-+		/* Y0-Y7 */	"","","","","","","","",
-+		/* Z0-Z7 */	"","","","","","","","";
-+};
-+
-+&i2c7 {
-+	status = "okay";
-+
-+	eeprom@57 {
-+		compatible = "atmel,24c128";
-+		reg = <0x57>;
-+		pagesize = <16>;
-+
-+		nvmem-layout {
-+			compatible = "fixed-layout";
-+			#address-cells = <1>;
-+			#size-cells = <1>;
-+
-+			eth0_macaddress: macaddress@3f80 {
-+				reg = <0x3f80 6>;
-+			};
-+		};
-+	};
-+};
-+
-+&mac0 {
-+	nvmem-cells = <&eth0_macaddress>;
-+	nvmem-cell-names = "mac-address";
-+	phy-handle = <&ethphy0>;
-+	phy-mode = "rgmii-id";
-+	pinctrl-0 = <&pinctrl_rgmii1_default>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&mdio0 {
-+	status = "okay";
-+
-+	ethphy0: ethernet-phy@0 {
-+		compatible = "ethernet-phy-ieee802.3-c22";
-+		reg = <0>;
-+	};
-+};
-+
-+&uart5 {
-+	status = "okay";
-+};
++additionalProperties: false
 -- 
 2.47.3
 
