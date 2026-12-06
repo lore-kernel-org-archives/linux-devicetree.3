@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796541798;
-	b=L9eNZVuS1OAe64Qdn4+ZIaoIZU38Eb+dykdgcbxTn3QL0IhlPcUZQJV66d6Ppgo8kf2N
-	 DvJHJVvYD9zwkx6uL5bE1q6k/FlyPNNBoIg0jvk0afhceHqyaC4wwFUCTFOmZNg8dvDfQ
-	 ufKnOaqPZ4u/GIwXEUUajqNKXCMW2b4WJzJ4J16YAdbhW7M0HmX1BllLGP/uikRtkBwTo
-	 kiaa5o2ngZ1BaFX/bxKjL1Lh5EyQKyF344QUIA1GdUAQPRCMpt5UQgs0NNFmw4Wa/Q26v
-	 TKUWb7N15nn8ZeHI5tIk9TUyYMhwfTuRfHP5DJFMx9tuH+CZVM91Tcn1x3U+70PC0Zw==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796542009;
+	b=bx+nTLYB7Berct3xjMVAW7rxDbUQ1xYYCV7ojtCK7ATW22i73FC3mhiKgt0p/cw0XUQ9
+	 YWe0CfiWgNVxhmFwl5qFsdeiXxOOJH4CZU4bo5ZzOxu5ON/b/jQA7DOsdqp6r9fKU7D+o
+	 vEUnHtF/epzIiie+W4jAc6vdmRcvpTTAGpT4OvzKeiyP7hJQbK0RIT2AYB/Fe3nNM5Ib9
+	 JhHVl/n8KhD/zr3l+sexgRbtmZ6Ht828DheynxltnMLL5DEpozZk8Ll3jkWGovqytufqf
+	 wSm/YDRw08bLVTZHEsYx3ET08egA19WvzYZAe4aZ81C00hilmJjH9PF5zykLmn7uUkw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796541798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796542009;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=oyh3V8K6vfZ2zEndFqWfNMWC4BbOqmfxTfj0X49zMGo=;
-	b=jH/A1q+JaxMBjN8gpiOqHFBarS2pyYajFLNJFGhuzGsGLhkpvXClx/BlFJJzGPgNSwD7
-	 toLoMqZf+H5xrflDKxYdA0eiochBYkDOrbXdizuDAAzIrX5/6xVR8EnVcpCS1Pm9hoEwp
-	 DTmgRBR+qVei4thg418S+aDG61WvkAVZsnc/YQi1+Ophs1CE+3kpmOIUDYNpN5u2+YFlb
-	 z3Cj8MZHDiMEgTd2sK20x2KQJ0yf5CuN/5pD4C3MpyLVvODNGDZZJA76IjdExzxaEP4+J
-	 2mfRaDB93Ex+Dlw/FLBZ9CfUnL2qu28Fh43alcA9X+BCOoWa2/uYhDnHbitqnzuElMg==
+	bh=y3upMmxAWEjoewj2cPc9n9DOCvaunKc5Ue6LWf1YDNk=;
+	b=JQDRgiej7bz3cpQK29tEKc7YNlnX/MhxeQ45AI1GPqtFRKIHGLkncDwzKH4pwZxKx4wB
+	 kme8IYxz3tKTpRj3Aut6OLAKS9fa3IdG5BXeNvoJrJs1wo7HFSoS7hHJ5dBxbSs0s7CjN
+	 n4VLOLsz/XPb8g1Xv59USS0+U3HSY8Yn5BcvZgBMuCYlZYmX1MUtcBCX+HX6CeHMqBpQ5
+	 fEMXDGogzBidyEl7LgNof742dj8y99t9Th/+fopSXd26za+UGYoqc7IsZm0Ct6Ti+5Smy
+	 J7ZuhWVgMsX5zdYVNovnhe8LnWhvVk6Oul16WP8F3OeIsOUmkbgL/4Bh/JqPvrPUmvg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HDk9K0a8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uxaBYSZn;
+	arc=fail smtp.remote-ip=209.85.160.45
+Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com [209.85.160.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 342EB606A32F
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 07:23:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 342EB606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989E8606A321
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 07:26:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 989E8606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HDk9K0a8
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-843b6f8e2c7so3551503a34.1
-        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 23:23:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796541797; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uxaBYSZn
+Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-4d3dc583029so1512052fac.0
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 23:26:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796542007; cv=none;
         d=google.com; s=arc-20260327;
-        b=KOQa7nEQvIz9nQOyr2U6CF8Q/RVj+StZfxXha/WjpFEye2zT0KjLD+qK5wND+KOpq0
-         YU9usm9WUmr4SFVB3ubyyStqfBWJTPL4PwMhEP38mXtWKRymLmxG3P8EQOfxiFEdVbro
-         sE9QwlrWIxWz7raeQzE/hujQyGs5dgvvJj0B3aN19PisQG1LM/LeroJIvr7jjKdLfAKF
-         6M9VCCW2mMwwk9Bn3MELwOV+UKtw49x0hB2iKZeTZk5TOUH8DdhFPs806S/RzMXmNQQk
-         xqZOVMAJZMYrzOxzgkCWbXHnE4MvvexXx9y3ijGqzD714pgaiJurtTosm7GIXpA4G/xZ
-         2KdA==
+        b=Dx0gj2GW8GrvlUBnTx4AvVrHmZIk48Cp+v8UNjbZzdapDWAtLmiOS31loK9m7NQWji
+         UDeJPVMV+3h2QHS7yBJ1/fe1XpEUGdQDrbWaAiThVs0kGuh6QiUyLZ2AN7tivIXZBQtp
+         iD6hVaTz9fscPfIy8K2mMzJkkkoMTCTmdsywMeW3pO2x6ugbxv5+UHBl/Oat9HW1w2o8
+         yeGKKSfivvrTXasudL4RfJcaXvUNlxsAQhSKsFWbwRfw/QTrhKUncUjpH2rLnIRSZeql
+         Bcm8EnM3va7XDbmFRXptFQ8als1WkNEybs9+u/5fd6Me79D0SCsesS9psAQ3SlLDEtum
+         B4Yg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=oyh3V8K6vfZ2zEndFqWfNMWC4BbOqmfxTfj0X49zMGo=;
-        fh=SStW/Lm7IYfyQKNVOmtDGXPIXgjKkWHmmTpmFdTJQxo=;
-        b=WZOrOKkFhLBhPOhUM7y8On2a5UgbCHkxZo6jFNY7KP9NQOjiul6rwPsiL3ZqYwhVSO
-         D7GnyzWBtqp1QNfGD7MecW7pglkLemxxFhPAIOdN55FVMZ08wGE/3fXGf8S0CsHzaCTS
-         1UNWkErXH46gINQjrJT1zB/cJwN7hJhgUqX57TSgaW/hP1bN54ShRITNXLJRQ4AlvIgx
-         RSBnAGeRXYHHTFtXkYcy3BXbktfYNmWQah3nk1swBWo0uB+QKm93IlEvlZnCuXFRg8us
-         NJ0RlJGWADY8Grqzu6fgJNbV299w3yfflTTz1eSoUFLwrs3NopXZBYdTatzoURUZwREB
-         OzBQ==;
+        bh=y3upMmxAWEjoewj2cPc9n9DOCvaunKc5Ue6LWf1YDNk=;
+        fh=axp1f6+1YGK2hhdQnF9mQD+G27l/Ry+soPTogj2gE90=;
+        b=YHYUkWF4avZUqGjX3AfSHkAElopuMesUyMGN05Ss7YXu/WlUYmtjpRj1YHCxTddDLN
+         DYzJ9y2533N7SL709cPcIZDMCAmo53n7SMZnuBR8TnVSwkyOqabouNVKexoNpmkiEvHo
+         /w4pyzoPO/dJSe6QN9M8c7M7yKHqPexASoH6TC6q7bPbG/hEphMGyq6rdaezCsHfq6Ug
+         +g78nln9SXwR31fFfs4WVEjIFJC7dytY3/6RIVa0a65ELqzuCrOKkaEBOwf8P1EgB2ah
+         RBOY+ZzqCrwRkBBhqrQuzmaaFr6X+EwLIWXTlT+RhnhiG8jrpwdKZEwdgrpXSP+O7JyB
+         yFcw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796541797; x=1797146597; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796542007; x=1797146807; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oyh3V8K6vfZ2zEndFqWfNMWC4BbOqmfxTfj0X49zMGo=;
-        b=HDk9K0a8QbKuY18N56pcud2wyWXIBHChmEhzOcnuKCD7carRgRMmbimkQsERA+g3po
-         0WeYASoCzM3OQiwiT2ulCR+jv4TCbbEoAqpBgc+EZj27syf476+l2VY5AyYro87fOrBT
-         TOxNpaOVlro6hkVYDsXoTxwFLN7PZ43+ZaH0KKVKJK1JB5UcDSbh1mHAtc1ObsONtLen
-         ksaXU1KoZGH9qy6CoISzIQirW/b6z8Uv+aQMNNsOhRkG4ztB1yw3zDrLTqs7fLtuv2JE
-         gTnFS0mxzoE7Rpqf1lO3wKtnSAPTG9wCfyLouLY0RHNPNoSaSxUV4COVSmWYqzG0psBG
-         2u3w==
+        bh=y3upMmxAWEjoewj2cPc9n9DOCvaunKc5Ue6LWf1YDNk=;
+        b=uxaBYSZnFHiwSZTiIU14DIxGp+MneLSS4WiVpSRx/hHBtf3/M5B+IQ39DrSgtx0CWS
+         gcVO9YMJhUS56XfEo3fLpsdWdX2G3FyMmZkoFLBT6Uraoaf7tQOZc5GG7VS2Lta0zELV
+         StAhGnUPWh88ne9Xtq4uVdUjssuuY2r1yMDq9+CxEptMlbE8h5ZsItg+p5oWfeznUR4D
+         DhF+w3Wc0+IkYMoDVTX/mJU8TrUnL8SDZRKOX/nvg9ey+8xB3WoTw8XT3THMZfRXVKhG
+         k34swNWV/Qw8qeLKgSCorXvQRMSOIomQtVPdYr3zX5v8siA3Rqf+NaQ8MUtMCcKY45Mr
+         P0gA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796541797; x=1797146597;
+        d=1e100.net; s=20260707; t=1796542007; x=1797146807;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=oyh3V8K6vfZ2zEndFqWfNMWC4BbOqmfxTfj0X49zMGo=;
-        b=jRN15nR8m9qD2A2uWskoElk4Q1NVbI8ASuQL1tYp6JZQOVHNESsu//d8D+KcwbZz5M
-         7ma3dUsHPUjfHLdn4MIYQBIY/lIJk4kMVNr7ANTT9Sk6EIrjauDCUHEA5wPaxVOfv3Y+
-         SU59ta1WZNZuV0tIrLpL5IDDNgb4te1ScKknENNDPRbO5//MPzXezh2KTyLVuL4rN+of
-         kecRcA5zS3eIWXnqyDCd+yI4I23QPg2JAOrEhsMS24ez4StrZKWvrVYhIS5KJ+jAWU/4
-         qGqSGtBDqnoSLk1zeM4OIlu/MvPW2cGQQCx/qp+nLH45s9CUtJG4oviNgK2QmhTKgeaE
-         nU2g==
-X-Forwarded-Encrypted: i=1; AL+hErG+gx1ks14e+tMpPQ5DNZGNWCFCG+Yh/qA1BTWqVxIavfSy1iY9HzhwMqdhga9f6LU7bMQdCmyqgPDk@vger.kernel.org
-X-Gm-Message-State: APuU4Z+r9Zw5nFrSK4ZgxCAfeQDkUeVPS4S93lo4c+xhX+dcBiycVQHO
-	StC4a4ZFOrYEE6/T8ehoE6qsuS95joqzIUblGa7BSegEQ7jRWk8oqvV8hT767YAhuXLLk6vOScL
-	sFWlSlKUXUoeIFzTPzfzgncQhT40y7W4=
-X-Gm-Gg: AZFdTZe9M/JMBTpxN6ouo74q9gJ+wOfexYrsJwvbBFK6yuWVvbDd3nxHcdPNfEQnO6p
-	XU4PL6ajPYKeID93KT2zzDjQTmttw20agNTRfDRdaTrPQPE1S4xGRYvyhXxZZBpLiLaqGa8Z8Qg
-	toMV5iTkxcjbdSSWQjTAFoo48rEpNqPw5P9EY9PYmbxSLWIi/HDA+OH144ABamqpTatIXJRk9fs
-	XxJYiNYnXeoQB1j/H6vWoYq5jE3lGe8gmCTnIRMm+wOnzsImR2X3BGhDq9SysLDT9bafHUdMzmW
-	8uG7lnU1ZHK/7rcKIKUClt3pOqt5FabHxtyNQeSeoXclli0pHFf05TpLRLtxWT+wLLgXxgm6Mmr
-	Cgm4O5tYW1UJVbzZkZiVZhNKf9RZUESlFQ4WMC46yhM8dYnEQ8/w8P+5fQFtmLsIQehyfMH/kE+
-	oHvhLKjX0Fh5kc6lPBgN/T0uRMibpiPXE=
-X-Received: by 2002:a05:6871:54d:b0:491:a2d5:ab31 with SMTP id
- 586e51a60fabf-4e3d4e69112mr6233969fac.12.1796541797081; Sat, 05 Dec 2026
- 23:23:17 -0800 (PST)
+        bh=y3upMmxAWEjoewj2cPc9n9DOCvaunKc5Ue6LWf1YDNk=;
+        b=ua2H6i8LZ7At2UHoXSOxrh/TFe22Yi8DGIjhMF9/k6MiDDPbdpNQ6u4qu97YFYrVo/
+         e1aHPaVqmzAoJ2+c9//bif5gO9lFveKrSp22MSyqE8alrkhBoibe+LkVlsytxz3b70QU
+         G/w6SptcMeWM+pfyk9oPerGtH73gqHHRkWeKxt4AgDb5AiDKhEpmSUWzDG7lBHNhiArQ
+         Zxt8tbF4YDRZuL0aZW/8CufvQaQynRVqIJS5ze7rKFT1a6jABJXRMCRxu9PQrqSUVs7M
+         scjJPkriyOgQPcPOCOab4mTUga8XiUgUdmpkL/gvv4/9lKOgddQFHJ5g1pEzgIjrlTK4
+         pKyA==
+X-Forwarded-Encrypted: i=1; AL+hErGXNG24qyUZui3CzHoeXxjNngyLO8yKmOlaxVCNs4LvIwlCYHrTYtT+CnpsR4QYnSxPQIofhPUHfRtJ@vger.kernel.org
+X-Gm-Message-State: APuU4Z8uVqJgfB7tqHR8tQnuWaQBftQ1V+NsuGvLTqUh1eBw4KI8jk6s
+	1G0gVfNTWONvdSzJ/2EiO9kBlAnVr/c+qo8o1pvC7LV+44SbERg8YSdInrD2+D3H0/XLK6fJUfa
+	VzBkVwVy+OcpTAfG81ve5OBbSyJ/ZH9g=
+X-Gm-Gg: AZFdTZfa2iQFwGaLnkgZxpLyNdCk/yf6nmH8wDmSQiVQhZF4xXUqgWmGl36+CzoOiDq
+	a3DewHDlc2qgDqjMVFXY9lwI73H/rNnTXUJ/Mhj3E6IFofPIlSnb03cMtK30e85bAtJfc+hUVfy
+	Nkku1QOY/jp8V+64bbhLp232A003eUo1jJ0vSygLLyPYt6JsX7h2Azf0fd4qYyds845VMSLNRE/
+	FYYoHonU+awOFCX3pL8xQjvZ0MWTYoOTFvVUjDSIjTGssBmKO5v4+uSMHRvA+W7Ufx0qE2uLgQJ
+	M9BR/JBg8qiex9Lf8B8rNJIll5ZaS2PM45bt+T7OnSn/qAZkT1b9eYoudTa6ts7kUbIpbFhRXCp
+	LLVyLAC4CwyR8lMEOMfT0usrpZJNhkErYARCzf9bjHmzf68QlPdw1jCNJebAnwnJJDMRV5m1eah
+	gam4X+fAg0FdG+PyefrGVKvuXJ1ltSyIE=
+X-Received: by 2002:a05:6870:9d9c:b0:4a9:4cd1:416 with SMTP id
+ 586e51a60fabf-4e3d6612109mr5653110fac.23.1796542007604; Sat, 05 Dec 2026
+ 23:26:47 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,13 +104,13 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204143652.386911-1-wafgo01@gmail.com> <20261204143652.386911-2-wafgo01@gmail.com>
-In-Reply-To: <20261204143652.386911-2-wafgo01@gmail.com>
+References: <20261204143652.386911-1-wafgo01@gmail.com>
+In-Reply-To: <20261204143652.386911-1-wafgo01@gmail.com>
 From: Jie Feng <hjf3108@gmail.com>
-Date: Sun, 6 Dec 2026 15:22:41 +0800
-X-Gm-Features: Aa3M54qfB2PDcEfG9OMQd4l5KDhjsFohIkjy43ggTjK-EeoWGI7bhf1GtUDuPHk
-Message-ID: <CABOQOSVZ+NbE62q_3SNxzp1yXk5CH=ODVBk9JmzWukv0WKp0qA@mail.gmail.com>
-Subject: Re: [RFC PATCH net-next 1/2] dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
+Date: Sun, 6 Dec 2026 15:26:11 +0800
+X-Gm-Features: Aa3M54oEGw4wH_fksqTkck3ZzfKDzye9qY57xMYIsbL5X3vT6Coq2sU8uvL4jAI
+Message-ID: <CABOQOSVfr-ryxK4WW22Dpnj64DsoyxLeB5+=V1QMxsXLakwuZA@mail.gmail.com>
+Subject: Re: [RFC PATCH net-next 0/2] Add Broadcom BCMBCA SYSTEMPORT driver
 To: Wadim Mueller <wafgo01@gmail.com>
 Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
 	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -124,87 +124,46 @@ Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Sun, 6 Dec 2026 at 15:17, Wadim Mueller <wafgo01@gmail.com> wrote:
->
-> Add binding for the SYSTEMPORT Ethernet controller in BCM47622 family
-> SoCs. It uses the same UniMAC as brcm,systemport but the DMA engine is
-> different, so it is not compatible.
->
-> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
-> ---
->  .../net/brcm,bcm47622-systemport.yaml         | 57 +++++++++++++++++++
->  1 file changed, 57 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
->
-> diff --git a/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
-> new file mode 100644
-> index 000000000..0fcb6d086
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
-> @@ -0,0 +1,57 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/brcm,bcm47622-systemport.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Broadcom BCMBCA SYSTEMPORT Ethernet controller
-> +
-> +maintainers:
-> +  - Wadim Mueller <wafgo01@gmail.com>
-> +
-> +description:
-> +  SYSTEMPORT Ethernet controller in BCM47622 family SoCs (e.g. BCM6755).
-> +  Not compatible with brcm,systemport, the DMA engine is different.
-> +
-> +allOf:
-> +  - $ref: ethernet-controller.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: brcm,bcm47622-systemport
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    items:
-> +      - description: RX
-> +      - description: TX completion
-The block does have more interrupts like the WoL interrupt. Based on
-vendor sources:
-SYSPORT0: INTRL2_0..4 on SPI 96-100, PHY/WoL line on SPI 101
-SYSPORT1: SPI 102-107
+Hi,
 
-Could be added later when more functionality is added
-> +
-> +  interrupt-names:
-> +    items:
-> +      - const: rx
-> +      - const: tx
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts
-> +  - interrupt-names
-> +  - phy-mode
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    ethernet@80400000 {
-> +        compatible = "brcm,bcm47622-systemport";
-> +        reg = <0x80400000 0x10000>;
-> +        interrupts = <GIC_SPI 96 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH>;
-> +        interrupt-names = "rx", "tx";
-> +        phy-handle = <&phy8>;
-> +        phy-mode = "internal";
-> +    };
+On Sun, 6 Dec 2026 at 15:15, Wadim Mueller <wafgo01@gmail.com> wrote:
+>
+> This is a driver for the SYSTEMPORT Ethernet controller in BCM47622
+> family SoCs (BCM6755 on ASUS RT-AX56U).
+Vendor sources note this as systemport v2, but since there is no name
+collision with bcmsysport, I guess it can drop the v2 part and just
+use bcmbca_sysport.
+> UniMAC is the same as in bcmsysport, but the DMA engine is different
+> (DDR descriptor rings, 32 byte RX status block, TX completion written to
+> memory, other register layout). I made a new driver and share only
+> unimac.h, like genet and bcm4908_enet do.
+>
+> Questions:
+> - Is a separate driver ok, or do you want this in bcmsysport?
+> - The controller is reset by the PMC in the vendor code. I use the
+>   TOPCTRL flush instead. Is that acceptable for now?
+It might not be not fine with TX frames still in flight.
+> Only one RX queue and one TX ring, no Broadcom tag yet. Tested on the
+> WAN port of RT-AX56U.
+>
+> The board DTS using this is in a separate series:
+> "ARM: bcmbca: Add BCM47622 SMP and ASUS RT-AX56U".
+>
+> Wadim Mueller (2):
+>   dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
+>   net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
+>
+>  .../net/brcm,bcm47622-systemport.yaml         |  57 ++
+>  MAINTAINERS                                   |   7 +
+>  drivers/net/ethernet/broadcom/Kconfig         |  13 +
+>  drivers/net/ethernet/broadcom/Makefile        |   1 +
+>  .../net/ethernet/broadcom/bcmbca_sysport.c    | 891 ++++++++++++++++++
+>  5 files changed, 969 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+>  create mode 100644 drivers/net/ethernet/broadcom/bcmbca_sysport.c
+>
+>
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 > --
 > 2.56.1
 >
