@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796555837;
-	b=w8aVEO0h6K4w6pkY7W2kLFPSFHmiU1vpCM/eXnz3JUgkphLgIAhcDBQ/OFUzVKuwbqPR
-	 p78wOTvlFZpYNEhjdkD6ssX4Vbuu+y3CX3rrr0ofodewKxVRkitavVyEAQ4iJVUBNeYOy
-	 crUOJ/+/X7oAxN9Ymv+lc8zzb3tcWNuFuHzHeuBB+75NJCwKpOY1bx7M46LAfOa1kOZpc
-	 7D6UHqEKGULv9SzHRAf4uR3u82ELitC7sv54kI1EdkmWnnmFAO3ZodCYhxZZhDJp10Vg5
-	 Uhb9K4MTDExMZQ9Jj5eZuL+f+2ERZH5hFs9g5/KsFN2EsaxoBQ1JUb2TsDqblzPK6Xw==
+	b=PTY7ZkPNO1s5qxZ/jabvbWFzh2P8hhJI0MZu+7/lLwACmmizRfLQoLhYeknVHRAD9w6K
+	 W/5Q3D2Q+qokheRk062eM1WfNHgws92ER9zTdiuqQM1nsA+GSYdAc3qDozolj90LBxl14
+	 cxyU3y4t9HdO5uuMdV7n2jzEVmjU5Dm3DT/r6uCBu/sEuuQY5kBWwpqfknppP6zpQyWtp
+	 smUAJJt2ONmdh2b2wPFaqQB8cSqOXiofoBE2KmPpL9J38dhxflO9zadXeVaywHRbTa4uH
+	 MapZhdKbNJcvbfoTqlre1cKsEM+BIATVBAAt6dGWxp3E50BkA//g9OTwyQBjrk4JG+g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796555837;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hLkxJsP+YBA8lD3/0pV+dBzFl6aGVfi4KB6rTgw1YLg=;
-	b=fdVLRaTWKMiqtiD8lMNqBDgQTwX7peaNHXkjihICm/RZw40KV4YdGOOTRH/OXYGmlRw1
-	 vjR0Hj+F4AXYqmwoP0Enywh76vvWPVpQ0z/BUK3JxFgqcuMeNTkWYgbk464hR+89aa2wW
-	 nEFq3/3Zg2OSHy3dKspCQu/+rWHwR34PSOZnYYZhWTgm6XQ6c8WlxaoebHhjx5jbmm3d7
-	 SwgveloPNULzHtzPr633rhluX4pEKSiA9RcGkkqtjCa8UoWKtQZLMhSjPvW3vuV2N9Mui
-	 g4ApIMxSI0wJ1+tnbIZN4JXmIQHFCTSATYYqbDijzl3DHW9n/V8fCBh//oMfojrdskQ==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=WR5tiYCaaP7FqnkSnETe1Qc+LNgnDPx8oqXcU5wwOd4=;
+	b=tSFstsPa+Q9Ba6BQfcBbDpI3IimaPnPo7zIKHMdNRSef3KENewzSgD2Hhg8nJKUbLBsR
+	 7PCtBL9lGmG3VSpDGlhrPUM+wtSiCo1x/G36xC9fyYmA3QAOmYpq3WZ7+9ZAJe5ql69nL
+	 ZboYn6goQ0fImf2idR/M9zNzVpGISFYw7eXJugtxq2iv15qxwv9XKSh4Pdo00KKfzHteA
+	 1Q01aKivIUlQP244rPWDc4U2sK1gFJUcDQatyHvZUBO1CtqBY10mPBCmL5zfuRXGUxYGH
+	 QU/ZcnIovKpHuQYGF40S6EI/nwUTprozeEBydc3iwMSSZMI4MsIc7xOhHW/qxiKRwqA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GuTDLPjc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DzwPZZ9C;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AD8606A32F;
-	Sun,  6 Dec 2026 11:17:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F22DE606A31F;
+	Sun,  6 Dec 2026 11:17:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GuTDLPjc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DzwPZZ9C
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796555837;
-	b=aMCVsDosTAfmjYl9feQp9sw9mX/pDl+L3h366S87cICxHYZJFYf7y9y8VUh2AhitNQgw
-	 A8vPT5kHUT/ezwYFyKEpzR0dlslsQM+qd6nkuoTboL1siyXvmmizSs8Wv+htmWoqeVwUW
-	 5dEd3lDspG5sZJ/T9F0ganWj1ulIshAayx7zdrPfN/ClHhGICgM7JBVqvTt/cQ6KzVBWw
-	 HPLqh8usIdN85kB4ivRl60QjjUmw5wetpLfSQJAQWATUuMo36N+ZcQDUx2N6ogwCoeq9M
-	 w7x7AiS6Kt1p6jYQEEvHs9Hf5lQqM1c22u7ni+3DSDNOW6d6/tH2B653bucPAkQ8VNg==
+	t=1796555836;
+	b=PScMtPrZvATFTPuNMFQKknBimR4QjX0ErdvYR1bZPNbka7szMe/sHrHRStKDyFo0Y6WB
+	 XKeRdBo2IoNBFK9OBpIqlbv1mPWSNDoe8FhHKp3CIkPOYl7vTY6Ueips6v+NF2D1g10Fr
+	 1pvOvHr6q4tyg+q3+62Y6qHrk6Mi2oc2kF92ZZXjnQQLEEwT0nDs94OSyv/rjI6mXc/3x
+	 ziq31tnUVk/GI9eH9FZHbWBvXJhVnCo4ljbytu6W43bFOeDLoYhVihIzc0CdKshJS1Wio
+	 CCJWQ+9nD53lonSC0S7XMafsMR906yTItwFVJupXbBXRT0Muvt3RdrAIRgdnPx7YhKg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796555837;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hLkxJsP+YBA8lD3/0pV+dBzFl6aGVfi4KB6rTgw1YLg=;
-	b=pxRrJpRIJfS5uom0y7y5yRv7MmtBqhl6KLgVf+JpJhfpKGbvt5PmFZJdtviqrKwUz3MN
-	 k/STAvTxuadxznJed4E9q0RVJ6tE6s9uwK/qh0E6cHKaA8hmrhAEL9aTlyCeCvZRZ4IJV
-	 Z+4L2IWhdWZKYBsF2EEI38HPw58rDrkr60kHqwCFmkTyl6Yy9rV9QWfxgeRQ6hNxHKQFU
-	 xCQPOkGBkPC4nskUBpwosF8lBGkBmGe/8X2qOBeED6MVZrc6fVi4U02qFXr6IlUgCE6PB
-	 iIYVWwtplaFdl/lKzSDNO/JLm+WEoGPQZHI8d5U3uw4VrSm6Kg7C1jJFSi290WDQiQw==
+	c=relaxed/relaxed; t=1796555836;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=WR5tiYCaaP7FqnkSnETe1Qc+LNgnDPx8oqXcU5wwOd4=;
+	b=15DPWHB3zNsXdzOgeSMMeghEXs5MYRqVA7t14kcz7oRpEVYbx4ONjEZz0YUDo1MMLtM5
+	 0livrOKY4njn2FRfpgVYmPvpUQgn/6UXqcB+r1fwBk8e/DwtYFpTZmEnclUCBvUks9kZ+
+	 65tCYilpQHU2kcIh6rh+KBl/KlK5LFkG6Qxu/6SrDeBy0C7luKJC0/FbgqbP/7w5R2LhY
+	 4qsnFaHKw7ADS53eBfcSy5kG+69aNQYGgpU6+13X8X9+JmS+gMsiNI37MlHgwxgAFyPRS
+	 BL6MDAn6umu+nibD885PMl164OcSjBqfHO58oJtZPGS97VzgyNKS9tGoxlMQUSrLMaQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 85E521F0093B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 52E981F0092B;
 	Sun,  6 Dec 2026 11:17:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796555837;
-	bh=hLkxJsP+YBA8lD3/0pV+dBzFl6aGVfi4KB6rTgw1YLg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GuTDLPjcSkirelxxrzLC3vYm7QZ3tChLG4ngwbwptMQZFUSkBYnFpLQfO7T5fx/AT
-	 OMEAJ2lvWdFHMHyylOo1vnjwKH38BnU12GWXtQtGFkF5vJGWyPEsNp0ZyXQ2tA9Ufo
-	 C3JQ5oIfu/bpF8VgPxGrCejGZqRecS4FMQPk2A30iZ6kZlyKg0IL8uD6QUj62LLEm8
-	 apUofFHTWgyQXBUhxmy8kT/3q1y84YbgAAxXGOyVPDWlIm7xNg3HJhiSm591jh9wFa
-	 eTkSyYyzp3CaNsI6RAQdg1RtSK7bHv0PhuhQYN4tXzxXrWmRx/3OKlhUnMqezMlrfB
-	 pbRY4hpikl7Gg==
+	s=k20260515; t=1796555836;
+	bh=WR5tiYCaaP7FqnkSnETe1Qc+LNgnDPx8oqXcU5wwOd4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=DzwPZZ9CyTdD+YiUrWhXPRlpL1TTjJDNprvHBaHPbZ/4/ZAYDBmwD2HQWpa+HgqbY
+	 OnveT9TnuGmzL7z1vsx9vsPoQ0321+TCIoypmdqxiVvCEI4cNPuGQW1u2WX3xwCq5z
+	 Xquo8wFZEXPewlaC105cUBaJEszgVOvrYGjpJDX1kc52G0oHlv/dIw3d1q9tqzmYwB
+	 W9ENfmv/mOWrmw2t8t857csEttoriAvcQPA6Z+hrP30gQYjKxEHRKXemlqI0BK/Rpg
+	 2MK5HD66x3lfFrmciL7VBxpytd7nCLpUQMIQSF0mRRM3OUMD4rZlSOfPQvlY4yKW6Z
+	 NWFI8GGygd8gA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0D3D95073C;
-	Sun,  6 Dec 2026 11:17:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D4E4050734;
+	Sun,  6 Dec 2026 11:17:15 +0000 (UTC)
 From: Chiyuki Akatsuki via B4 Relay <devnull+thesnowfield.sakurapi.org@kernel.org>
-Date: Sun, 06 Dec 2026 19:17:10 +0800
-Subject: [PATCH 1/3] dt-bindings: display: rockchip-vop: Add RK3308 support
+Subject: [PATCH 0/3] Add Rockchip RK3308 VOP and RGB LCDC display support
+Date: Sun, 06 Dec 2026 19:17:09 +0800
+Message-Id: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,9 +84,11 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-b4-rk3308-vop-v1-1-f686c327e0e7@sakurapi.org>
-References: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org>
-In-Reply-To: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADZEFWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwMz3SQT3aJsY2MDC92y/ALdZEsjA9OkNMNUI0sTJaCegqLUtMwKsHn
+ RsRB+cWlSVmpyCcgQpdpaAE3MmCdxAAAA
+X-Change-ID: 20261206-b4-rk3308-vop-c9205bf1e294
 To: Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
  Andy Yan <andyshrk@163.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -97,55 +100,56 @@ Cc: Yuanpai Zhang <ssp97@sakurapi.org>, dri-devel@lists.freedesktop.org,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Chiyuki Akatsuki <thesnowfield@sakurapi.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=963;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1143;
  i=thesnowfield@sakurapi.org; h=from:subject:message-id;
- bh=cerGCLWAHc39JlEjpTeWtvOWM+ZlAU6EnpyT/Itq3IY=;
- b=owEBbQKS/ZANAwAKAf0QWRfOSKdCAcsmYgBrFUQ3Td2/RtfKO2lgtGRI7ZHAQuWh8SSiJ3JLR
- as4JQd6VqmJAjMEAAEKAB0WIQTMQFercuRbcSOsU3v9EFkXzkinQgUCaxVENwAKCRD9EFkXzkin
- Qi15D/9T4oJDirGEIeWCEsixG5lycFY2U7MQ+M53Qz0ydygH5BVQntEEMMIfTrA0u2glR5MkvpU
- AvgZhoUtIVw4epMmX1gEQtXlUrqNKPUj73chFkk78eudOyHDeuxSvShUKBVrnYWYidaow4R4f+p
- NmpIpie8SwEfftLip7xi3Jf4n+pi7EsX9Uvk6IFmKNEaRcizwbivV8z2jEVoVQqDqSB4VHk4Qza
- wDAB9X691FpD2hn5NuERoTkhuE4QbeFgzxvUSYRLECXHwu3s6Ce/ejUSdlDQOZx+dbdUOy9mtqT
- 4DARFPNIeDAO050GJ2qYn7UdVrqM4FxZzlvew65XhNaY788QLkTd9XHZVOxTdWNlSVzImDMSsPN
- UKOXpOzDTQJHaN2MeuvAOIPDCLhcNPsY31HJijc1A7Yr4bj6Va/l94TFuohklpu3d6h7WQCIEzh
- sWbpASxWgJJsrvPwZJceqqKWvf97PLlB9qAIsuYp9Rkf+19vVx1QrmKAkL+Isys4PKGg7A6Vj0Q
- LOoo3kl3Ka/kHXnycjd1Ruv7G01vlI2RlIYXH9OU6S2f5emHuPPJUObsnXYZA96YueCT9OGFrrN
- ybgQ3K6GVmYtsLbIQvYoV8Yu65aGH0dQpLyabjeku7od9gE3wxnq3c6nT08YjYMTt1IZJ1usyHH
- aJGK/qaC1agANaw==
+ bh=m5xpNu1aVixnJtFJpBiBIrmFBjTjn2WaTCXnQPHylSk=;
+ b=owEBbQKS/ZANAwAKAf0QWRfOSKdCAcsmYgBrFUQ2XjtHerYmB2wzB0BqwchqBvDw6xL77QGs5
+ iwceMVULwqJAjMEAAEKAB0WIQTMQFercuRbcSOsU3v9EFkXzkinQgUCaxVENgAKCRD9EFkXzkin
+ QssWEACDdlFXAaqyjyx0IjyW+QHZwP4Xxwyycc+Y/WsJk69LgfvGYPQuqbAj50+DOUX3dqowo7A
+ bPl/haJoczKPtPv6RpB/l2TEUVYwyO1toJJIUFRnJJPvqYGWbJIo4vX4fh8LImb3DA1RuYI9/09
+ 0dW8NxE1kmcDUYIR2I7BAJowfvJWXdqAOSGiAPDhhebQAxY4ivP4cza9YsinnrYcy5AyTfy9Y5j
+ kfJ1JsxGsYSTQMBq/yovarbD6e/nVTo9f9iFq6GEVEkx2Z+IUTLto9EjM3baG+ejnYP/Scszwc2
+ nlPWOdI3M5iARaKLKtK6kh7vLuK52mZfkIAUHBo+9WGch9vwNOdcALJO1juhuF8GaPetWChqh/R
+ QTZuLEr2Sj/iiXjqDFk+gl55zQTepvYs6zy698aqYo6463Plk2Q6NCwyxcvSFIY6hrkBrMOD0Dq
+ BOPFuBixR+LJowqi1eJvtAj9rSk9dOo1nasdqVvyP+QN9QHAOtrI1iuGOh0VhwtsjopU+U432aL
+ QnSCgHf9kCwDQON0DAqHdAexNw97Dkzv0wiUXYMe49z/7vBgVFUI597HgmM8y7nVfVZ+kOmzGzX
+ PcaBJhp/YJuRtg3h7OYRT9my5XQ+c1sf7IqQhvXUO+HWCnHnnWy7JIt6hmuhgkYUDpM9UP54+C0
+ M0neC7RUbWAHaMQ==
 X-Developer-Key: i=thesnowfield@sakurapi.org; a=openpgp;
  fpr=CC4057AB72E45B7123AC537BFD105917CE48A742
 X-Endpoint-Received: by B4 Relay for thesnowfield@sakurapi.org/default with
  auth_id=1762
 X-Original-From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
 Reply-To: thesnowfield@sakurapi.org
-Content-Transfer-Encoding: 7bit
 
-From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+This series adds Video Output Processor (VOP) and internal RGB LCDC display
+support for the Rockchip RK3308 SoC:
 
-Add the compatible string for the Rockchip RK3308 Video Output
-Processor (VOP).
+- Patch 1 adds the "rockchip,rk3308-vop" compatible to the rockchip-vop
+  devicetree binding.
+- Patch 2 adds RK3308 VOP support to the drm/rockchip VOP driver, reusing
+  the shared VOP 2.x (PX30) register and plane definitions.
+- Patch 3 adds the display-subsystem, VOP controller, and LCDC RGB pinmux
+  nodes to rk3308.dtsi.
 
-Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org>
-Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org>
 Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+
 ---
- Documentation/devicetree/bindings/display/rockchip/rockchip-vop.yaml | 1 +
- 1 file changed, 1 insertion(+)
+Chiyuki Akatsuki (3):
+      dt-bindings: display: rockchip-vop: Add RK3308 support
+      drm/rockchip: vop: Add support for RK3308
+      arm64: dts: rockchip: Add VOP and LCDC pinctrl to RK3308
 
-diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop.yaml
-index fdf4b1109..5dab85fc8 100644
---- a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop.yaml
-+++ b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop.yaml
-@@ -26,6 +26,7 @@ properties:
-       - rockchip,rk3188-vop
-       - rockchip,rk3228-vop
-       - rockchip,rk3288-vop
-+      - rockchip,rk3308-vop
-       - rockchip,rk3328-vop
-       - rockchip,rk3366-vop
-       - rockchip,rk3368-vop
+ .../bindings/display/rockchip/rockchip-vop.yaml    |   1 +
+ arch/arm64/boot/dts/rockchip/rk3308.dtsi           | 102 +++++++++++++++++++++
+ drivers/gpu/drm/rockchip/rockchip_vop_reg.c        |  40 ++++++++
+ 3 files changed, 143 insertions(+)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261206-b4-rk3308-vop-c9205bf1e294
 
--- 
-2.47.3
+Best regards,
+--  
+Chiyuki Akatsuki <thesnowfield@sakurapi.org>
 
 
