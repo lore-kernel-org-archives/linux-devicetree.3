@@ -1,59 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796517914;
-	b=3aBOFYRVtz6n39dNg6B0JCSe738BD0bF1Bz/Y73mRWJPYy4K8v8d3AAh90Z3zr++5USS
-	 WQsB97KrA8T+djtXzBAYh1VSEx0ufm+gfMGa69rBoRE1It3oYbdM5uiiJI8aIf+C5W9QG
-	 zX9gxtRtOAFp+svz1a+OVOjBJkY8a4H5Fv3NwjzAfKQhXE8izdil1LJpRCyadrJ5uV7Fs
-	 BfPHpNCa2WOmhMGmxZAw6DaXreQdycc/xz/MljWNBZMOooPGiO7WEBEbJubvs/Ws7GwKS
-	 bIr1gWGZCsG72BlplqWfIdIt6qOfh3sMKHeXXNpxHLG2RvYVi4ZyM30jNY/Mqkqrarw==
+	t=1796524246;
+	b=3prTOUpE0jRii8nQeN0DWUPQcVHBRicCoktqiPK57DVRq0BI7hPITK91z8t/ofzjHRkZ
+	 8QnP45gk7Xc7AQHOw9D3QIIrIFbwd+JiQ2EJbsr4e+KXtotOu1JIQGBNCo0TwhoLGmMcn
+	 mWFHDOabnihFMNlqFJTEhif4HfmV8kYUGgrqjgRNN0Y2OOdDfx/hT6Zt9wE0g/oKryk6v
+	 Iu7U470NZPrZ8/7YYY1Xl/IIej0l845Wp1fHACEs15Whh+xeOnTl+DDh2n5Ozf0lyiZAV
+	 UDl43C2xnYIAQb4pQiu61RG+3VypuGWCvSo/rABNBYPOi76lwNwh+b9Pih1q9l0/Xug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796517914;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796524246;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Zobq68zWJgpAyD6Hri0npJa7OxaQsPMSGNydyxHV8c0=;
-	b=PlXNBDzAGVu2Wl3ddYi7nZ2jZY5n2W5ZyU34EqsVIRJZxhVdhFIBrukRzFHzCpYlcsZq
-	 MPEnQ+/2ZBMFc8X8z0sPwFFxkeFZ/0D5++vjh47bD73/3D5z3/YTpZH7RRsr4nDXWRyP1
-	 u+n8yfichqtkRDxP6f/+fNZb9g+mMMuawjOZLaxDTVfFSYWiiaXxw5viWEHBTmqu3E/uq
-	 7Lz8yq4IeuovnskjtmNgu3hugZhfUhKiu1P04cLzgTK5ivz9c0bDR9CLHaDCBeojH08z4
-	 LfIQk3EWm9NHJXQ0YmpPT/MUG+OecAG8r83Y3nBAW7c+4JjnyFCKP/tdcSxVp9/e/mA==
+	bh=iEKpVFQI2JNDFllkulPA8da6eQo09jJz+7OOu9tcXVE=;
+	b=XWSDBC2j/6XY2Z0Bq1Q6c75UaSNAZh6PPK9i0ariA/6tkXlAVJnidZlehPluC0zNJNGB
+	 Bflj4z7ZF0aI+rIofz0cognWLCR6ues08FzpVNKT6+6Gbd4OkkZBrPL55rPBC+jtPxPvh
+	 ak5pLFFdhxzvL0/Nvbe8G9qbdOCdL8hXAX040HnpnXAa1qcBWzPdxZOaSW8C1uR93a9oV
+	 FcHDFrQ4prn9qqBhOMagNaPFvmzw4fes9trwJDyst3fXFF45H8dTvlL3mqipVcweJn9ad
+	 WTaMVr3Abne84m9lVhimH/tC8lTgsS6ZrZDFuJ/lp93FRf9Uzy8nN43jTyTy1Cx6ZJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI4n9te8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m13xSjNQ;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4060E606A31F;
-	Sun,  6 Dec 2026 00:45:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E59D606A322
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 02:30:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E59D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI4n9te8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C7DE1F0092B;
-	Sun,  6 Dec 2026 00:45:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796517914;
-	bh=Zobq68zWJgpAyD6Hri0npJa7OxaQsPMSGNydyxHV8c0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=MI4n9te8wX/1DdOfzkbI0wMQwlWWIlOEFu2lRXK10rBbs8+A/QflQXnBlRWZeKg6m
-	 RziwIM1YMJ3v43Rsdf458+Wvo2eV34pY5ZtTbd2Z70SgBy4zn8xrgzNEHpNmGQR7yG
-	 reyCbE1nLm1K1FgIp6q6kpHdly254+ToJ/a79KnJXgpnRfIGEJ8z6dHL58G5pipit+
-	 9Y76QD8P7/Usfo7/6ncYY0UCaB/oc8ZP/4M2kU5VDA/rRWRhE/HZIWDpmhcBknJNsf
-	 9sfNbzuLBJBZ0Tv1EZzfSqTHMPrrw3PXsyj+SQyGW5xTGsJLDbuVDK49M7UnvRNBSy
-	 uhQiKm76FcPjg==
-Date: Sun, 6 Dec 2026 00:45:10 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, David Lechner <dlechner@baylibre.com>,
- Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
- <andy@kernel.org>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] iio: proximity: Add driver for ST STHS34PF80
-Message-ID: <20261206004510.27b1157b@jic23-hlaptop>
-In-Reply-To: <20261203005055.26666-3-donggeunyoo.kernel@gmail.com>
-References: <20261203005055.26666-1-donggeunyoo.kernel@gmail.com>
-	<20261203005055.26666-3-donggeunyoo.kernel@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m13xSjNQ
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8a07078200fso1193045b3a.2
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 18:30:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796524245; x=1797129045; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iEKpVFQI2JNDFllkulPA8da6eQo09jJz+7OOu9tcXVE=;
+        b=m13xSjNQ1oYkpKtLFDowRtZGeDIoIAYttCxe1EzjMNaZFhWtkQdOyZcrAR88C8418q
+         SgjEAzAZVwegfZW5q8jZrlJpCBTqiqPpo3ZU9U6JXlFlVHz7HrWpw+O0nd8rikkBF+HR
+         JlqQRhesREJ7KxPtyH6Ivkp2hv3BxaH7k33jNIGLIc3wnO1+VWClRiLMq9PcAr+FiOu1
+         sxv8A3hJhRFm32bdtWn/zq3PJkrLRmniIueYB+zjI9hS7SZdZSyS6BDxnoPYgXUpzEKD
+         3VRbzsqkTK1ICbKTjJKZzRk+zSpQKKKhisx1Y6GynSjae9k9kwSRHzhcqvXfwXhDCC4V
+         9pQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796524245; x=1797129045;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iEKpVFQI2JNDFllkulPA8da6eQo09jJz+7OOu9tcXVE=;
+        b=rECDAL3GOkW4zEkjUpBKLCBa0N2kbzYHRTn8yiaCrWO0BNFnZCNI8kL1x41Apdjonz
+         XYSgOgB58EOaPvfizP7ig1qse3zey2H9AgJxX2RblaynHHVU7/4l9OInjUVw1FuyjZu9
+         0fUybNs2gE+q9/iGadgfgI7wvTfcbPk9p7THYtTtswm82yLNXMCloc3KuEYh1x6Vc7Pi
+         jHnIQ36NOluB64YIOwqeWUEy7mZFtpdvoC7869eaiyoytpJJm28+SiZefqhQ+eZYLBur
+         nPZsp9B8M3wZ3Rtjb+79/AyHkSg2+W8BGPzNieqlde45WPiZUOCPP3Tj2UUApVuRiB/r
+         gW8w==
+X-Forwarded-Encrypted: i=1; AL+hErGpqWo1Xs7oHOlV96xrRxJqL+J4IWg4CNHEdViWPpdupNdfCMNjAp8HU44Lj+rCIRuhSALb/EoBXPpN@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ukQUHNkUnzsfuNGOfqfzhnV+RD5V88K2xNBnn7XwDrsIXaGgD
+	DE5jtw1S7qCw7VLn4W5v4h7Z6WMjutdRIODG68BGjAvuunsV7QgSBh3R
+X-Gm-Gg: AZFdTZe9kC8P71sOarJNbTdmdjOoKxaV9IRocr2LWXFLExCXyKU60CdhB99+NOcILhg
+	2Ta70jRyNQ22nnd7lIALkNaYjbRUaIenabh1FpHx0xnvkeCoCgDcBuLSRIgwRde5BKwA8MgV57I
+	Xthjh/tL90Ys6nzfu+SLxZXUd7P890jJ76P3vlE8V9u+h2SelZRoCext9DP+/VoJ34MCXcKdQui
+	X8Bc2UYdFoRBtHUxzWxXf2re4LXtPjxFZbZq0bAjulJaaSo9Zt7n3/OWHybCoLFKCx9+mMWb5qP
+	/h4FrEtxVFhNtdLm3buGl6YhyxctcNl0wQ5c9ETJ61xYlHC5qZzz+t4VtqSRJ5OQmZq/00QzFDA
+	M5pj7h5wMUbA9MRCdWhwYpzcjYnH9nYfmL9IZSB7uVoeHdeZ8PwMR3zhPUbTK+fZ3ML14fqg7LO
+	0DYRGcT0f/3exNjdPG0N2qB5VQcZ4c8Wsgxt4O0zGt55vAuZ5YTen5bI7Tx7+cUwi1gifCAm+kL
+	R4O4u5UaKKoshK8lp3xaXaduPx3QVtJ5OvKRmRxBPbatuTGYUwFTiQkWswTsR19jqmsVove2BSC
+	kzL7ZCf0E6Yb8laWDJhgT7vzACgDvQ3Ytbm8oFbhpN03ECzU/MsQSJqroA0GoVBc/syatE1raG+
+	93BVIN+NcH17YGXNUeqvzyhI=
+X-Received: by 2002:aa7:8892:0:b0:8e0:91dc:994c with SMTP id d2e1a72fcca58-8e091dc9b1fmr1441276b3a.22.1796524244798;
+        Sat, 05 Dec 2026 18:30:44 -0800 (PST)
+Received: from LDYT9Q2G2M ([2a09:bac5:cad4:154b::21f:db])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de128c254asm3911247b3a.23.2026.12.05.18.30.39
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 05 Dec 2026 18:30:43 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Emil Renner Berthing <kernel@esmil.dk>,
+	Hal Feng <hal.feng@starfivetech.com>,
+	Drew Fustini <drew@beagleboard.org>,
+	linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zhiqi Zhang <zhiqizhangg@gmail.com>
+Subject: [PATCH v3 0/2] pinctrl: starfive: jh7100: validate pins/pinmux groups
+Date: Sun,  6 Dec 2026 10:30:33 +0800
+Message-ID: <20261206023035.36598-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,151 +103,34 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu,  3 Dec 2026 09:50:55 +0900
-Donggeun Yoo <donggeunyoo.kernel@gmail.com> wrote:
+The JH7100 binding documents each pin group as using exactly one of
+"pins" or "pinmux". This series encodes that rule in the schema and
+keeps a small driver-side validation helper so unvalidated DTs do not get
+silently accepted.
 
-> Add a driver for the STMicroelectronics STHS34PF80, an infrared sensor
-> for presence and motion detection, connected over I2C.
-> 
-> Each read triggers a one-shot measurement. The driver exposes the
-> ambient temperature and the object temperature. The object temperature
-> is not linear in the raw readings. The driver computes it from the raw
-> object and ambient readings and the sensitivity stored in the device,
-> as described in AN5867, and reports it as a processed value.
-> 
-> Presence and motion detection, the interrupt, buffered capture and SPI
-> are not supported yet.
-> 
-> Datasheet: https://www.st.com/resource/en/datasheet/sths34pf80.pdf
-> Assisted-by: LLM
-> Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
-Very nice.  Just a couple of small comments inline.
+OpenAI Codex helped draft this revision, and I reviewed the result.
 
-Thanks,
+Tested with:
+- scripts/checkpatch.pl --strict --ignore UNKNOWN_COMMIT_ID --git HEAD~2..HEAD
+- gmake DT_SCHEMA_FILES=starfive,jh7100-pinctrl.yaml dt_binding_check
 
-Jonathan
+Changes in v3:
+- Fix the dt-bindings patch Fixes tag to cite the binding commit.
 
-> diff --git a/drivers/iio/proximity/sths34pf80.c b/drivers/iio/proximity/sths34pf80.c
-> new file mode 100644
-> index 0000000000000..a32e0c920a0c9
-> --- /dev/null
-> +++ b/drivers/iio/proximity/sths34pf80.c
+Changes in v2:
+- Add schema validation requiring exactly one of "pins" or "pinmux".
+- Factor the driver property presence/count checks into a static helper.
 
-> +
-> +static const struct iio_chan_spec sths34pf80_channels[] = {
-> +	{
-> +		.type = IIO_TEMP,
-> +		.modified = 1,
-> +		.channel2 = IIO_MOD_TEMP_AMBIENT,
-> +		.address = STHS34PF80_REG_TAMBIENT_L,
-> +		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
-> +				      BIT(IIO_CHAN_INFO_SCALE),
-> +	},
-> +	{
-> +		.type = IIO_TEMP,
-> +		.modified = 1,
-> +		.channel2 = IIO_MOD_TEMP_OBJECT,
-> +		.info_mask_separate = BIT(IIO_CHAN_INFO_PROCESSED),
-> +	},
-> +};
+Zhiqi Zhang (2):
+  dt-bindings: pinctrl: starfive,jh7100: Require pins or pinmux
+  pinctrl: starfive: jh7100: Reject malformed pin properties
 
-> +
-> +static int sths34pf80_read_s16(struct sths34pf80_data *data, unsigned int reg,
-> +			       int *val)
-> +{
-> +	struct regmap *map = data->regmap;
-> +	__le16 raw;
-> +	int ret;
-> +
-> +	ret = regmap_bulk_read(map, reg, &raw, sizeof(raw));
-> +	if (ret)
-> +		return ret;
-> +
-> +	*val = (s16)le16_to_cpu(raw);
+ .../pinctrl/starfive,jh7100-pinctrl.yaml      |  6 ++
+ .../starfive/pinctrl-starfive-jh7100.c        | 61 +++++++++++++------
+ 2 files changed, 49 insertions(+), 18 deletions(-)
 
-As below. Slight preference for an explicit sign_extend32();
-
-> +
-> +	return 0;
-> +}
-
-> +
-> +static int sths34pf80_read_object(struct sths34pf80_data *data, int *val)
-> +{
-> +	struct regmap *map = data->regmap;
-> +	int tobject, tambient;
-> +	/* TOBJECT and TAMBIENT are adjacent */
-> +	__le16 raw[2];
-> +	int ret;
-> +
-> +	guard(mutex)(&data->lock);
-> +
-> +	ret = sths34pf80_one_shot(data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_bulk_read(map, STHS34PF80_REG_TOBJECT_L, raw, sizeof(raw));
-> +	if (ret)
-> +		return ret;
-> +
-> +	tobject = (s16)le16_to_cpu(raw[0]);
-> +	tambient = (s16)le16_to_cpu(raw[1]);
-For these, generally prefer the documentation advantage of
-
-	tobject = sign_extend32(le16_to_cpu(raw[0]), 15);
-over casting to s16 to force the sign extend.
-
-> +
-> +	return sths34pf80_calc_object_temp(data, tobject, tambient, val);
-> +}
-> +
-> +static int sths34pf80_read_raw(struct iio_dev *indio_dev,
-> +			       struct iio_chan_spec const *chan,
-> +			       int *val, int *val2, long mask)
-> +{
-> +	struct sths34pf80_data *data = iio_priv(indio_dev);
-> +	int ret;
-> +
-> +	switch (mask) {
-> +	case IIO_CHAN_INFO_RAW: {
-> +		IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
-> +		if (IIO_DEV_ACQUIRE_FAILED(claim))
-Claiming direct mode doesn't make sense until you add support
-for buffered mode.
-
-If this is being used to serialize some of the accesses, that should
-be done with a separate driver local lock instead.  A driver should
-not assume any particular implementation of core locking.
-
-> +			return -EBUSY;
-> +
-> +		ret = sths34pf80_read_channel(data, chan->address, val);
-> +		if (ret)
-> +			return ret;
-> +
-> +		return IIO_VAL_INT;
-> +	}
-> +	case IIO_CHAN_INFO_PROCESSED: {
-> +		IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
-> +		if (IIO_DEV_ACQUIRE_FAILED(claim))
-> +			return -EBUSY;
-> +
-> +		ret = sths34pf80_read_object(data, val);
-> +		if (ret)
-> +			return ret;
-> +
-> +		return IIO_VAL_INT;
-> +	}
-> +	case IIO_CHAN_INFO_SCALE:
-> +		*val = MILLIDEGREE_PER_DEGREE / STHS34PF80_TAMBIENT_LSB_PER_DEG;
-> +		return IIO_VAL_INT;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +}
-
-
+-- 
+2.54.0 (Apple Git-157)
 
