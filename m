@@ -1,79 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796585486;
-	b=fD35WOttHJur66luFXnXmK2iTgvZ9BQSX3bfTweQTMtNwSu+83xEhBRIVj2qgAl1D6Wa
-	 l2ejX63m6RhdZb5eDt/+z1w8V1BcG4rc7MeLRxv2wXa/RO7a2WzJPTty0mggT9uG7puXq
-	 PtO7jmyviMNMqjMQnrzAmwZfEEMMSZ5ehkctwnMHvJURHUcGLGyH6WnrlGv9TDBSQRmQQ
-	 bZW7sdSCGmwXPPsiSwkBAZY4acIJ6qTj3cQ3phDgakFw/YfKgYmDwkht9tXDOt6biW5ZP
-	 zAqq2FDEWBFY5g8m7CynKCHeDkNdWJlMyG8hHdOXje2lujR54v1n0ZPM+XUiuRV1jbw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585486;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0SImuaBZuq+0aJTYjB7stm1d8f3rvQ8vwHtiGj83Zmk=;
-	b=3KMMi/mQ9XPsNTk2jNIp65QFuH1m4UusUZnB+bR6aLjXfCaUvFUVsBFTYDJSPkmzMcYk
-	 qjCRlHpcJhg5nVqZKRvg10qP/SMwzvX0PFLxk8y7yNheVPknbm9M6/XPwbkE3URXcWEIi
-	 GofFSX94d9Xzvh/LIuqb30E36dtGuUVjL4x2U71YMHBEMrVxVgUGWRNUbeXWXA7q4JAZe
-	 PGHRRJNAGRAvAb/0mIDoph2VywKf+ts5LZIjvwDP/wxIe6EJTIgqlwlq2lTapp4m3d+h+
-	 Ck3KHDIuouzgrk4uc8W4CUghfDUMqdDQw1qcxbRh/m2RNfyLpfjh6Vclu2SeR89nzpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1fkmGZI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E141A606A321;
-	Sun,  6 Dec 2026 19:31:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1fkmGZI
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796585485;
-	b=RovVgzURjSN34Hbv8/sISm5SgvvhQJFK7TwlWhOu105xPv2U+cPpfarRC5brJLfT4TrB
-	 BIuAHmFAXqdXu2xrHOW/dDYSYBSt1ZojoEROff5kDeyH5JUetXWgtVMPGG9seZJoMH/5h
-	 xZCyCLi0cD55x5IYPnTdXH1didQlavOR2gkcvc714iR+79IItnuQIjldn5aWUvTflwywJ
-	 9pVYT6aNfaZ2nYiuohDmPDAbAgyHfoaP6V41uN5MLHPpdqPBc0AuPBFzhpgRSRapIrbUb
-	 KQbuSD+f4AbDV7i532nzRQIdgJA6NENyTNWuKwbJfXwvheh7w4N2JbI/hrwl8gOxL1A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796585485;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0SImuaBZuq+0aJTYjB7stm1d8f3rvQ8vwHtiGj83Zmk=;
-	b=Ren0a8lq8u4hse+AjQziZcdYuUQYTDFTE9Mu1ehFOQfj0l/92aAtDxIy7SK8re+kIJzn
-	 kQdasnZ7is5NsMzpFSbqWIMqYaaHDPri/zw4OxG+INbAYPs3Utt4w3BMGjRLksD3DvmL5
-	 Z23CSJztTSHMXiN5ojwmmUh7/onxzgdV/10jj4lonep9gfuuvMErwiAf4RHo7tYbIKbaR
-	 pv5E3Z+EU7cJ9R35njvHo6GHsAESpZUVsoaSY2+PELum1G4E5//V9RRZqYKpvkf6MBmcZ
-	 cAwzs8AJ/iu5ZB++W3gpvlSPdvP7ZCYJpGgPLk1Yp3yxoP751VBEWzmdpRYeBE4iA4w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796585514;
+	b=EXIguGW/XKm+Y/A+7jDFPVf4PWKeFPL/6CgPQsjmMK2sOrQMBaP1Vz1ebNOGBp4kbsYm
+	 06+YWUkUJj+MCPf/g+5IHrw06a2KrXIkihwr/yUK5dgIQtLkbBRVzncv3kOgmqaivExC2
+	 EYW0o+4Us0IODg8809WZsiv0EPhv7/thWfwJihNV+wrNWrwY9/f4YGRZVH6uQ36xBTunL
+	 P8OyPirq6HoO1V5TDQSyNbWtfLEHlc30M8aHM0Ag9BUyNcmQjfso4ypnShrxWDn3rqqS9
+	 v8+vWPRtUvYAEM3NK/cM05amdqGTAex+/SI9bIXLyQxYdb3DhP8+moYQs4Z4W3iGoiA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585514;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2EeNap0uX6fCRX+ghhTxfGwwKwmS4HDG0DVktplWH0Y=;
+	b=ZeimeR6zIEI5AeXAzPSxC7PnS0OIYpMPxtaJT9buxLiSSDHg59drpsMzNUCOqifNpDGm
+	 BSj/OnDNtTF9w9sFpt8JEq/w7tmdrM+YI36ZKSxIfSxsQJ1raTiZ3+zNMZScAC1V2xiBs
+	 4C4i4+wUvKMwuoRIRcqNpqiP4qiOWeTvXcRCU0uhMSHZJbmxrMl5YRo8Td0z1Ur6+9QhA
+	 OaeLb4V8d1n39+58WY98AUGxFttwkdEWXUyObuqtoWK6y7vJV8y+JLWIVdTrLS9tEh8eM
+	 74J2IzL+tkUMpmrmjlw22OxyO2nspRNcialyoP/SclX7HNjk89YdtKKpcPMhCkqEqDA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="R/dGFzaO";
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6D8861F00A12;
-	Sun,  6 Dec 2026 19:31:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796585485;
-	bh=0SImuaBZuq+0aJTYjB7stm1d8f3rvQ8vwHtiGj83Zmk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=J1fkmGZI0sqsjrfTrCL/HTEFks8evtHzJVfZfo9T9aHqqGo2UJiB/10VzAyI7uWB4
-	 fjM3Vr/HOtGwCL3c5Pmka604DiUJ2n0/JvO0iUqbUlA6Fn9Im/DClQQye3twrVvX/h
-	 NMmAKnCt44v/+J2auPWf+dB05+GUO2y+B8R3aG4S59rJskl9tMvKKUHOYVPWMETnPu
-	 7Da0bP9N9uiaYvXAcs3cTkFXu5eur5mo76+7kBU2L7k6zBJFucfJEyP6G/BQ18n8xu
-	 62LzCMeRT7EF80j8uhDn+Vyz7B0H/kjQPjse8Aiu1UrVqIiYCR9wspWTUawmCFM6/h
-	 l2vDK2AJhb00g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 02D24508CA;
-	Sun,  6 Dec 2026 19:31:24 +0000 (UTC)
-From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 20:31:22 +0100
-Subject: [PATCH v4 1/4] media: i2c: ov7251: wait for software reset before
- global init
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 618A3606A321
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 19:31:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 618A3606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R/dGFzaO
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4aa5833c263so1996344f8f.2
+        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 11:31:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796585513; x=1797190313; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2EeNap0uX6fCRX+ghhTxfGwwKwmS4HDG0DVktplWH0Y=;
+        b=R/dGFzaOdwt9cJrkeK4+wljr/36f5YU/7MC3BCvymLR8iT8eZ8g3RInRtE/1fpt56b
+         rOhgIcbZ2K23mQ3PZ0S3z+e6lI7oFkO91nZqXwOnh9EWpv+hyFqGnp40KdJ5/OFzwG+6
+         iUG5jIXzXmM592GQo0zmJzs/L05MZ/aTmI+VUC4xyrbl+5Bc/NX3BknX1CvZNXHgMoC5
+         EG4LT+3i1uDxrqVMwkDyq2d/dd1aEs1io/zIf/rejpTy8mQ8UFuxfvJUKwBcr8fyyLTx
+         xVkPSRLNMSx4zTPS6GjPd99CaopAks3rrviJRlK2cb3KfhVygHkTeDCqbpUaX81xFRqE
+         HGdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796585513; x=1797190313;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2EeNap0uX6fCRX+ghhTxfGwwKwmS4HDG0DVktplWH0Y=;
+        b=R1AHYhzujF2zhnmmcFzRMaXMeq4gg3Z46Vwj/w7suMGtLgrhXBEWT3OeU5Zwrw59bH
+         xXkL2g8fI/TO7zH0VSkUTwnEKTE4OmBLc6tsEn+D3er+GeVJVwp8HFn4HgFL0zgDKqoq
+         4xrJLWp5bggchfLsAiMhsy+sISybCOc1I00aciLBlupBX9H8kFtQDDmZCaW6qlvjDfoe
+         P5SA3MA9erJ1NNzl5qH2rNebV5OtCA3O/SDwZ5o68U9UthOK8M5sp2NtdYT6N0pdGmSi
+         r+WoYcTN063plKp9v8FVSecdRs0i8pI2OLruOkeuqhR+4VPnRrT50QUurx3evCaUOc4S
+         yVrQ==
+X-Forwarded-Encrypted: i=1; AL+hErGnlgiE7hcLu0+VRsoGm7rEukUfCD4NsIijR0x2kfesPrnPxQg7dUY3Zclcr/Yg1CmKToxTEX57UAkp@vger.kernel.org
+X-Gm-Message-State: AB4q+uEz//DQNMg+beaUbo5zcOFZDQ3vMoiWgYr6B8G4XCDJv7waSvUy
+	BAzWYY98bNCs/rCLb6yEvP+2PnmevIDXTrghycpHZBcbOb942K9IGAKm
+X-Gm-Gg: AZFdTZe6iEjW602YtGEt4c4I+uzTb+ubL8BWLlDzODO/1TUonBB4yBfg85PS/Ki6zRx
+	YTD3rIALQ61HzU6U5A+aM7iV+QymYqVHgq29UIaean444EWCOPnwdKwIs0oBasxWty+ZB1QdkkM
+	Vu+KPOKrdmddHX3yPom6blx76bRHz9F1dT7BTfF8hrnLwRKshE1q/JLPPTcdcFG4hWw+/ho4YrA
+	XhoM/Uxb1fX4eX+KD+O1f4A0D4UTYJ7ZSct4jncF5/xR/ADKxgPDmzap1F5rsNkhnCnMFCosGMr
+	ETI6P3zJp7xT3Kaw8OqzUVljuWQQ55wHHiGi5DQvLOvXdYYIYhpcX1Ij25uV9EXVvrnUCuOvAXP
+	lqeT1D7Orv4QUyVhQPQx0337X9nGd/Rz3+Pnc0y89A1dlycbrqmtkH1QbTgM/Z5j5LRAr3/PQVa
+	TZlyuZ5CDYjImzaghcJo/aU6mtOcrPt853jJglCXqBUuhaq5ts2KJdpPr4IKGe3fG20gCVo4aZV
+	5CStdW7JDD3xYGjyoiHiLWC7l8i6Nnv2jZYQnfQCQMGL9Baz7T8geF2hZM/H6qFAQlPOan1N2Gr
+	isMRzeESRjvSUlis4TFI72f5DSY=
+X-Received: by 2002:a5d:5550:0:b0:4a7:9630:7b57 with SMTP id ffacd0b85a97d-4d1ec16d42cmr12618507f8f.44.1796585512652;
+        Sun, 06 Dec 2026 11:31:52 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:a7a0:969:aa02:c198:7d11])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8aadsm19151230f8f.18.2026.12.06.11.31.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 11:31:52 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: Jie Feng <hjf3108@gmail.com>
+Cc: William Zhang <william.zhang@broadcom.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	=?utf-8?b?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Ray Jui <ray.jui@broadcom.com>,
+	Scott Branden <scott.branden@broadcom.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	bcm-kernel-feedback-list@broadcom.com,
+	devicetree@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Linus Walleij <linusw@kernel.org>
+Subject: Re: [RFC PATCH 2/6] ARM: bcm: Add brcm,bca-smp enable-method
+Date: Sun,  6 Dec 2026 20:31:44 +0100
+Message-ID: <20261206193146.136175-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CABOQOSWoMPD5YR5pEXTNnjkJg74ZS3W+OHFoq90nKWp+Z-f3Hg@mail.gmail.com>
+References: <20261204151052.393800-1-wafgo01@gmail.com> <20261204151052.393800-3-wafgo01@gmail.com> <CAHi4H7FF6FNFumAcQYNSC2P9SuexwRp7C_08fEoTbqtZ3gp0ww@mail.gmail.com> <20261206165727.71090-1-wafgo01@gmail.com> <CABOQOSWoMPD5YR5pEXTNnjkJg74ZS3W+OHFoq90nKWp+Z-f3Hg@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,115 +114,25 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-ov7251-strobe-ncont-v4-1-f4562c3cf5b5@gmail.com>
-References: <20261206-ov7251-strobe-ncont-v4-0-f4562c3cf5b5@gmail.com>
-In-Reply-To: <20261206-ov7251-strobe-ncont-v4-0-f4562c3cf5b5@gmail.com>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jacopo Mondi <jacopo@jmondi.org>, 
- Todor Tomov <todor.too@gmail.com>, Daniel Scally <djrscally@gmail.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Antoine Pichot <antoine.pichot@gmail.com>, 
- Dave Stevenson <dave.stevenson@raspberrypi.com>, 
- linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Robert Ijtsma <robertijtsma@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796585483; l=2636;
- i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=gja4gmUK/P6m/C+30QwKsLqtTC0I74LPaF3f8WsYKVM=;
- b=UnQp4HUCJjB/7Pne3R5aF0xF8VQl7/O42kXk10Cq7jzzdp3bHazY+5t2ghCCUPFPyZvRQk5P7
- /GB3k+L0F44Bk+N6Mf0/2wc4jOP569085JLsh/q0J9GuoXz0yu3Imlx
-X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
- pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
-X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
- auth_id=1604
-X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
-Reply-To: robertijtsma@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Robert Ijtsma <robertijtsma@gmail.com>
+Hi Jie,
 
-ov7251_set_power_on() writes software reset (0x0103 = 0x01) as the first
-entry of ov7251_global_init_setting[] and immediately follows it with
-the remaining common initialization registers.
+On Mon, 7 Dec 2026 at 01:47, Jie Feng <hjf3108@gmail.com> wrote:
+> There is already a patch for additional CPUs, see:
+> https://lore.kernel.org/linux-arm-kernel/20261202-bcmbca-smp-gicv2-v2-1-da89fbb5dbb8@kernel.org/
+> https://lore.kernel.org/linux-arm-kernel/20261205080738.1477219-1-hjf3108@gmail.com/
+>
+> This patch can be dropped entirely.
 
-Issue OV7251_SC_SOFTWARE_RESET explicitly and wait via
-fsleep(5 * USEC_PER_MSEC) for the sensor to finish resetting before
-writing ov7251_global_init_setting[] so subsequent I2C writes are not
-NACKed or lost during reset.
+Thanks, you are right. I was wrong about CFE, with the direct SGI from
+Linus' patch only the target core wakes up, so no pen is needed.
 
-Fixes: d30bb512da3d ("media: Add a driver for the ov7251 camera sensor")
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
----
- drivers/media/i2c/ov7251.c | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+I tested both patches on RT-AX56U, all 4 CPUs come up (4 boots). I
+dropped my SMP patches, v2 is based on soc/next with your and Linus'
+patch as prerequisites.
 
-diff --git a/drivers/media/i2c/ov7251.c b/drivers/media/i2c/ov7251.c
-index 9e9bbee998ad..b3de3f727df3 100644
---- a/drivers/media/i2c/ov7251.c
-+++ b/drivers/media/i2c/ov7251.c
-@@ -17,6 +17,7 @@
- #include <linux/pm_runtime.h>
- #include <linux/regulator/consumer.h>
- #include <linux/slab.h>
-+#include <linux/time.h>
- #include <linux/types.h>
- #include <linux/unaligned.h>
- #include <linux/units.h>
-@@ -30,6 +31,8 @@
- #define OV7251_SC_MODE_SELECT		0x0100
- #define OV7251_SC_MODE_SELECT_SW_STANDBY	0x0
- #define OV7251_SC_MODE_SELECT_STREAMING		0x1
-+#define OV7251_SC_SOFTWARE_RESET	0x0103
-+#define OV7251_SC_SOFTWARE_RESET_ASSERT	0x01
- 
- #define OV7251_CHIP_ID_HIGH		0x300a
- #define OV7251_CHIP_ID_HIGH_BYTE	0x77
-@@ -248,7 +251,6 @@ static const struct ov7251_pll_cfgs *ov7251_pll_cfgs[] = {
- };
- 
- static const struct reg_value ov7251_global_init_setting[] = {
--	{ 0x0103, 0x01 },
- 	{ 0x303b, 0x02 },
- 	{ 0x3005, 0x00 },
- 	{ 0x3012, 0xc0 },
-@@ -698,17 +700,27 @@ static int ov7251_set_power_on(struct device *dev)
- 			       DIV_ROUND_UP(ov7251->xclk_freq, 1000));
- 	usleep_range(wait_us, wait_us + 1000);
- 
-+	ret = ov7251_write_reg(ov7251, OV7251_SC_SOFTWARE_RESET,
-+			       OV7251_SC_SOFTWARE_RESET_ASSERT);
-+	if (ret < 0)
-+		goto err_power_off;
-+
-+	fsleep(5 * USEC_PER_MSEC);
-+
- 	ret = ov7251_set_register_array(ov7251,
- 					ov7251_global_init_setting,
- 					ARRAY_SIZE(ov7251_global_init_setting));
- 	if (ret < 0) {
- 		dev_err(ov7251->dev, "error during global init\n");
--		gpiod_set_value_cansleep(ov7251->enable_gpio, 0);
--		clk_disable_unprepare(ov7251->xclk);
--		ov7251_regulators_disable(ov7251);
--		return ret;
-+		goto err_power_off;
- 	}
- 
-+	return 0;
-+
-+err_power_off:
-+	gpiod_set_value_cansleep(ov7251->enable_gpio, 0);
-+	clk_disable_unprepare(ov7251->xclk);
-+	ov7251_regulators_disable(ov7251);
- 	return ret;
- }
- 
+I sent my Tested-by to both patches.
 
--- 
-2.56.1
-
-
+Thanks,
+Wadim
