@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796586281;
-	b=XRH4kn0h3BnmoDmowp7xyZ0CZgc65PuztuR+IgB8ts9EdTmLhduJs+O128/SRZ5rOfUT
-	 jqJShwO5XhGIoP3FoPAc8zvfWA6as8jVMF7VscttXaSK2TMgU8cm17k7cJVWnfATTyp4Z
-	 ST71bAIQHdlN6uaZP59hMkic3MMwZZiZzZobqdyZEvG35MFafLgsEOQUjKmJ3maRwDfwg
-	 xJal0MLjGKnAlV+ABWjbb/0XyyXDUTm3gizcPnpBUSrDoULwndFLzF8SU1xEudXe6w1TC
-	 DtUa2cVHSRCyzD2gbwVi/2J8c/yOlCV5+s8/27tSBwBKLJtRZzERMMGJY+QEhLwB2ZA==
+	t=1796586473;
+	b=5Wu10EcpTtmpf5vDlpwsUdMFJb+OYP2UJaS2eV5sbs92s714hS0g1bM3tZI/igRwttwp
+	 vzhLx0/DPPRiiJqDM+fZnSkiBQ9Kmvx3iDcbd0m4pPZy0x6+86SNEUhxuoy+K232GjKML
+	 11/iiS52/iYpUu5yf7roPzwiTWyDPoMyH03q2TaiWK6KW+/6ReaiiKqp/N12qWDGhdg7W
+	 7q9bc0dw0MZBxGL5FXZlpGdD7IUpQei/zYdbsdXFfh32R+Ld+N+AHYg8nT3BS3u35MDGe
+	 lWVG1CesHV35jIcCo2x+hQ7mBJjkzLKm+kkzyQJEzupLdLOAhODfgv1Rl1vbbeaz6Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796586281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796586473;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Suazszhuxs96Cp6fbczxYbhWXSeCEv68vji+J4WfDPc=;
-	b=hBXL0X0iGmZU5HTN6zHvLn6nNrPZ+OkzGORNmbYyib5hXUExGLF4PHuZYzpAU1ful26c
-	 mb1TBSBEd2YMfQvrqD6txLba3VskhVoYy3qDAKbUwKkrIfhOhBxwNyeUeMUCJ8bdlFzTY
-	 /A4ojFuwVr8yF1iGZBFpWZrK8ZmL9GISBhSUPHZ7H916f0qtIOcS/fMGMT09ZZO8A+0gZ
-	 mIJXHjvGpSvIMrE7FFv4QjKzkTGi8qrn7G4LrFMfIGbGQ3oGtL8dTEKvjFvx1TvEqeV79
-	 bwD4GLSo4Pu8n8xabD7ovVzdmSEpAMG27SFkOB7Eln3dD8C9rUlE2jjHnFghLO9z/9A==
+	bh=a/i1kegIyjVFSMxMaO4xLyqUvcwDif1DMs8WD2HQvEo=;
+	b=AE7QJ4SEyyQUOup9lbDJL7vQkGjWTuO7vSS2IAmOPZRCYSaNBBu6lymNX6Z6DdipQPFq
+	 CkYrDgswkxV7+LinoSl0PxjDrkAeOBD0SHttj61XyIhfuhBLndsimemd6cUcJ9C9Xs6WZ
+	 Jjw4T2uiBCkqib0uBdOlugOlzvRCf1OmqLB4E6tBI+SQmXm12r1FNPSy9wP19kImYkXl0
+	 id5GcYGdqbZGcKoWBP4RwOgzGN7isDCTiFB3MX0RPezv/c2GuXqq2cIyA7NWr9QK+sixL
+	 mCum/TWCvFEyx4J6rGiWp3SgU7qQW4lbyUo5I7SapEoqtK2jSpl52eX21x889pmqcuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+0MWBBM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ap19q0Xm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC34606A31F
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 19:44:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC399606A31F;
+	Sun,  6 Dec 2026 19:47:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+0MWBBM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9127B1F0092B;
-	Sun,  6 Dec 2026 19:44:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ap19q0Xm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 593D21F0092B;
+	Sun,  6 Dec 2026 19:47:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796586280;
-	bh=Suazszhuxs96Cp6fbczxYbhWXSeCEv68vji+J4WfDPc=;
+	s=k20260515; t=1796586472;
+	bh=a/i1kegIyjVFSMxMaO4xLyqUvcwDif1DMs8WD2HQvEo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F+0MWBBM1+fgNZlXsBAtIm8KNpyzPM4Z6pADKzN3heZTIQEbyQK8PTt630W6hvI0j
-	 AWJqp7eLISmaYcgCuXkzHbnOoNiNQ8R4i2PhACczwUtVKaAy+jBQxc2yHI4op6VTOS
-	 8v093A14OAwTEezJJ9xEhz4uQ+iONxdEPzo6i/+pDmqTmqxtK25Shx1BnVDAo7fxcO
-	 hXuHfHOZSE8lJQZpB+kgHkO8D2/SfbTVTCrDBZF5yQQcqCMMrLiZS7xP2MWzrppEXq
-	 Fm2w1Iv8OxoEWpNhMFxSGdr28IDYyjdBr7rXhmy+k6E4Y7r+ZhY1j8hmQdV2NDA4gK
-	 2JwEu8WWD6fdw==
-Message-ID: <sashiko-outbox-252804@kernel.org>
+	b=ap19q0XmA8VA3hm7/29A8YVgpiI/jtmztmu1WSfn7OTtRxErphAu9TJ6xjRMeul4W
+	 3ouzFKUi1PFiw+ds11QByxlhwhgxdRGu+mAmyntF/TeU8D7VzJOZ0cDQZNk62ikRW5
+	 eM3USppuBZhJqDI14xsKL7N5vyXCnwB25uDML7vJFGksNXbJ469K2ioW+moZ9orvNl
+	 Zlg0GPes0bTYV8LbRKb8jgGfccAaVS0hWAYHzap6f1oCrHeu4auE/mUnE49l38O4Z7
+	 7FpkTpA9yipF6DpsKDk2ZKcLqlKfC+CdqN+L8AmlDjQSMpx7bk4nIU68aRfhkqe7aC
+	 ITS+Nyt+ArxCg==
+Message-ID: <sashiko-outbox-252808@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/3] arm64: dts: qcom: sc8180x: add IPA node
+Subject: Re: [PATCH v2 1/4] dt-bindings: mfd: brcm,twd: Add BCM47622
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Robert Ijtsma" <robertijtsma@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261206-sc8180x-dts-ipa-v4-3-ec706490b5bc@gmail.com>
-References: <20261206-sc8180x-dts-ipa-v4-0-ec706490b5bc@gmail.com>
- <20261206-sc8180x-dts-ipa-v4-3-ec706490b5bc@gmail.com>
+To: "Wadim Mueller" <wafgo01@gmail.com>
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261206193528.136838-2-wafgo01@gmail.com>
+References: <20261206193528.136838-1-wafgo01@gmail.com>
+ <20261206193528.136838-2-wafgo01@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 19:44:40 +0000
+Date: Sun, 06 Dec 2026 19:47:51 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,68 +60,32 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: sc8180x: undocumented qcom,sc8180x-ipa
-  compatible
-- [Low] arm64: dts: qcom: sc8180x: oversized ipa-shared reg size in
-  ipa@1e40000
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: mfd: brcm,twd: commit message omits reboot child
+  node addition
 --
 
-commit d6b6f0c47df36d8bee6d1da4b0e5351fc110d61d
-Author: Robert Ijtsma <robertijtsma@gmail.com>
+commit 705b552befc43c0fb3d4be21a20a5fad43f03e95
+Author: Wadim Mueller <wafgo01@gmail.com>
 
-arm64: dts: qcom: sc8180x: add IPA node
-
-This commit adds the disabled IPA node and default ipa_fw_mem
-reserved-memory region to sc8180x.dtsi, and deletes ipa_fw_mem and the
-IPA memory-region property on sc8180x-primus.
-
-> diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/=
-qcom/sc8180x.dtsi
-> index e67941cbe36d5..0c293a2c30842 100644
-> --- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-
-[ ... ]
-
-> @@ -2253,6 +2258,54 @@ ufs_mem_phy: phy-wrapper@1d87000 {
->  			status =3D "disabled";
->  		};
-> =20
-> +		ipa: ipa@1e40000 {
-> +			compatible =3D "qcom,sc8180x-ipa";
-
-[Severity: Medium]
-Is qcom,sc8180x-ipa missing from the Devicetree binding?
-
-Documentation/devicetree/bindings/net/qcom,ipa.yaml does not list
-qcom,sc8180x-ipa in its compatible enum, so make dtbs_check cannot match
-or validate this node.
-
-In addition, ipa_match[] in drivers/net/ipa/ipa_main.c has no entry or
-IPA v4.1 data for qcom,sc8180x-ipa, so enabling the node in a board
-devicetree will not bind to the IPA driver.
-
-> +			reg =3D <0x0 0x01e40000 0x0 0x7000>,
-> +			      <0x0 0x01e47000 0x0 0x19000>,
-> +			      <0x0 0x01e04000 0x0 0x28000>;
-> +			reg-names =3D "ipa-reg",
-> +				    "ipa-shared",
-> +				    "gsi";
+> dt-bindings: mfd: brcm,twd: Add BCM47622
+>
+> BCM47622 has the same timer/watchdog block as BCM4908 but a larger
+> register window (0x100 instead of 0x4c), so it cannot fall back to
+> brcm,bcm4908-twd.
+>
+> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 
 [Severity: Low]
-Does the 0x19000 ipa-shared size cover more than the shared SRAM block?
+Should the commit message also describe the new reboot child node added
+under properties in Documentation/devicetree/bindings/mfd/brcm,twd.yaml?
 
-0x19000 covers the full remainder of the 128 KiB IPA aperture, whereas
-sibling SoCs with the same +0x7000 ipa-shared offset (sdm845.dtsi,
-sc7180.dtsi, and agatti.dtsi) use 0x2000.
-
-ipa_mem_init() remaps the entire DT ipa-shared resource with MEMREMAP_WC.
-If the SC8180X SHARED_MEM_SIZE register reports a smaller SRAM, this maps
-non-SRAM MMIO space as write-combining and causes ipa_mem_config() to
-warn and clamp ipa->mem_size on every probe.
+Adding the syscon-reboot child node extends the binding for all TWD
+compatibles in this schema, not just brcm,bcm47622-twd.  Documenting
+why it is added here, or splitting it into a separate patch, would make
+the change clearer in the git history.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-sc8180x-dt=
-s-ipa-v4-0-ec706490b5bc@gmail.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206193528.1368=
+38-1-wafgo01@gmail.com?part=3D1
