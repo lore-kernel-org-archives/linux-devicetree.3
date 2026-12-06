@@ -1,70 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796527619;
-	b=5o7IKP8zaAzQaF6oZJukQDJCSy6StLX18fpePoA1RUb1QUSFO2+nAlL4c5ImLAeXWyf8
-	 SjL+qHw4f/z+XeY52SwkMsdesLWBIn9KzAwicPydb73pDhNo+oLWaLLHbN/0YT52oSWea
-	 mQMh1LMfQOvjvlOZSOtkQ1Fr6GLmwVEih2ybc/kRr6C1OXhcUJXm1jAA5lGWguokFDdMT
-	 4ihbJAB+5vcht3fI6/jyMCTnh5TKYnIRxPvQNZXBL1NYqhqwcSQ9KwSE10YzBkcwwO1sK
-	 bxD/1+0BT1nKgVOig65najWs1KBK5VpWRz66aPHlWAvEe70OTq//grW/4veAaoBme/Q==
+	t=1796528755;
+	b=jm562VvXZEQtZiVpEFZlgpPnOGOFQlJMV/CtuwAomARjtGocVF8bEw0Hva1RQcttNGSp
+	 WvUAIvWENjpS4UtjHojYmQG1ZZCaOBM3IcgM57PQenb37PtikwsezfatkuZ/gTOXcEqbN
+	 XV+hmJLiTgqmhKHQEi7UuWCLaW0nwDlTUxjnLvCAw8pIRBGuuEjr11dHCT7mctJ1kp+8U
+	 JGmHzOwbnR9eH10Nl5uNZDHDGNl3a2o8ivp7t2WlOL4O/2W9T/t7PYrwtEcbT33Gk8TZl
+	 OWrQKtTgA6qZgqIF0Q1rgesLe7X/6ArQET+b+rHQAjE3nnpn/Jj+I63cWSWBF+Ok3fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796527619;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=jVRMZBSdlpXuSDBuxMvPY0//4wIg+k/b7Aze5vbPzrA=;
-	b=ZckYGJrnjBtA48iQm/JgO33cHKmM2QfupfMeLecwX6G5XHiOG/BAJpw4Y8pM1SCS6o69
-	 48wHrJhFk322ZQLSXMHs1Bz8SrcMHsYbPOSaYT54aKD5v5G1eqDuA4W+uLqL6CxOXJdkp
-	 CiYFViWhr0QRz0pDpYcPmHZ/dA5fEW2WeyAdoMTs/5XF/x5JVYwpiGJsP69QBq1ahfiAa
-	 HHP1hI5/qNA09lWUPvYJVmD2O4B8/iOOhjBula65PAkTkdfya2Q3HCOfjOATjKWTpHgs6
-	 MuhwxVVhXOOzUzvyd2nCmZL7FJaDvC6npro6xHo0DuD/xrT8fTN6Rfd/rXGEhwxBSZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796528755;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=rKpXOHEPduPjL2Gcjt0TXwZfTz+yTCeTrzJ758wWSRc=;
+	b=nwEjhlNcSz2Bhl0UgsuJ0Lu3otck8izo5mECpZQm3QdYa0kK4yis9YLoL6A0vuEULfzV
+	 1SbLOuUsUuDYss+kGxSx9pewHBW19Ku0RdVK4e+TkorUZ1ehJa4hR8WHDt0t2NPW407+B
+	 PzIrj08MdP+9MZpr4eUMIjBbOr1e39uxnNkf87tyWLBNQD0HRhOmvM23u43KHVOTs1iHw
+	 26UKzRJV56KhS4YzhJWErp0O0W5a+SYHB0dPOc5ZpFdX0VHRv+Ht6HL/h52NlugK62+KO
+	 OzSZwqerZeMUM0Td+MkyEy3P/2D+9UFt7CMJDZqdtpHKBaiMqsdmKxp6pBzo/meR1iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vvKjJUYe;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ya1XZRr8;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDB6606A31F;
-	Sun,  6 Dec 2026 03:26:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FDB6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D70606A31F
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 03:45:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25D70606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vvKjJUYe
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=jVRMZBSdlpXuSDBuxMvPY0//4wIg+k/b7Aze5vbPzrA=; b=vvKjJUYexi/S0o1SRsSJPq/ZtT
-	f9JYHIJDGtpml0omdfpO30+O3bbFmskiKnTZfnH6ZtHvJUYXNaq0xUmB1SRDx6TEFhn+oVxMHrfCu
-	ZepBHaJSVhK6SbbcgAgFnzj1R1ndp/yBOI3l1VYw7sBlLUT7rk2RJt4LOWj2i2PlalV0=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xa2th-003U4g-1s; Sun, 06 Dec 2026 04:26:45 +0100
-Date: Sun, 6 Dec 2026 04:26:45 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Michal Gorlas <michal.gorlas@9elements.com>
-Cc: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ya1XZRr8
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d60183f9so2755961c88.1
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 19:45:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796528754; x=1797133554; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rKpXOHEPduPjL2Gcjt0TXwZfTz+yTCeTrzJ758wWSRc=;
+        b=ya1XZRr8zzd+EX+0nJ7REyVVo1sea8bSGkW0pTOsJYSK1Tj5EeF4VegCV/i4QgT+sJ
+         KJvai8cHFbnMKWuO3CorvcRHfwPVFD/VWDHg5kENWzFBv3oIL1+wAzyJ+3B1yXqJBXSB
+         jZiISAo6qOKa85DdMTPKTolveOkMFdS+YKPO8s9dvykOKzmQhjhjiFkVCWFlp09E4cqN
+         uNQAh6NVFEQ919yfaSmWo6STPl2/KcKiXEKyGdv1XXXIswFOlTfU2zxydOYwa5ZwINWq
+         LFN1aEEKh71CMM1MGIQu6BhfwS/4sALlG2GlZkM32+DA/oBHnKE9xmdRIzWegRj7034Y
+         NeKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796528754; x=1797133554;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rKpXOHEPduPjL2Gcjt0TXwZfTz+yTCeTrzJ758wWSRc=;
+        b=GmqoDv7WLtdxhkr5BFoag596+cHlRvrEOQnVCiIga6ofic4nGWaF7wefVVm80r52GX
+         ksiyPzOKfmcyM1jZX457j7Hn780QVUh9mA4PabAXn6Uflvg6XKKx6pOETcA4ejSYZoXC
+         G0GNVoamWFEWcLIUR8TYC3QXF8sk19MAVRop4Gfz3cqwfe9KRE/3zg2OORidvdhZjI5V
+         1TJvD1nQtmgnixuHqoGBLMuowX0EDK00n255toWN+Kot5+TbmItGCbeo67JJQU3fjq4k
+         oy+yoWcLbQh9GKS6xpkj+lCJpIDBAt9e1q5J/3fB2UnFXL0TCKQ7jJ1xQpJoziYsYd8w
+         p0Gw==
+X-Gm-Message-State: APuU4Z+BDytRT2W849Ixp8OOCc13oAGbaBudoLzOrcoDOpu+i4QzPNGm
+	IlBLmFB5W0RYAXr9LBuunPp++Ow4Mwmh+k9fD5tMWBVva8FD/Qvazagr
+X-Gm-Gg: AZFdTZeMutKG6/shq1XxgLOdhDYPgj7LduyQ8NAumPTpXxGXUCkKZ4hmosV3cOpmpRx
+	ocsS1Xg2KX+hhb7K0B5OMjMN8WTKrSH4i1huwKPo6XDm3BBTpI6+D5HoCeEhr4aDGWNXmGRopC0
+	7/vRJIYGYjiUYQNlDSkoJJrzpigIrzKnUCoTkhQbgL0BmFfDlaTdtBQ+7SQ7HjywEIe1yi3ZLwX
+	sXSdkeMr5Z0WcnrPEP9R0gm3szT+o59rO5yfHR/kYd9u8pF57Y1mXjRMnJIQY96MzBiT6jM4urE
+	WLITttCTuqpw0dVqNI1b2niERYmuhc79J7K2G1i1Q5nwnXFiAkrd7aMR338j+EJZ9MCx96Xa+4/
+	yM0lADhOUnP1XrxH83Q7XlPRS7hBLAypYOVlv6L5Qh905H0imnNYoHtTlhVKni4OtmA5BPUYMUc
+	EsnaCOHjRUVqRqUgie4LJM1Vvk/B/nI1tgxJs1aduu0MqX9tq2qVSETZ9Xr9xd6ktiNZ8UUV8Yg
+	HR+urguOgIqJjVuxqiDe3kQYNk0c9L2Ti/hU9CCmUOgKKiUCt1TWqq4AxQTkc686oa+6x1aDr2N
+	Zz2MTbQIVB7HvlgxS2tEFGsJYPtZnTLL4XX4IOo=
+X-Received: by 2002:a05:701a:ccd5:20b0:179:a1d0:be39 with SMTP id a92af1059eb24-1b5d724773bmr5484924c88.29.1796528754132;
+        Sat, 05 Dec 2026 19:45:54 -0800 (PST)
+Received: from arch.localdomain ([152.175.35.65])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d64706d3sm21586625c88.13.2026.12.05.19.45.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 19:45:53 -0800 (PST)
+From: Jun Yan <jerrysteve1101@gmail.com>
+To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	Georg Hackel <georg.hackel@9elements.com>
-Subject: Re: [PATCH net-next 4/5] net: ethernet: add HPE GXP UMAC driver
-Message-ID: <d5596001-c5b5-4862-b42a-4e5abd3d8a02@lunn.ch>
-References: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
- <20261205-umac-v1-4-0796aa6e51c7@9elements.com>
+	Heiko Stuebner <heiko@sntech.de>
+Cc: devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Jun Yan <jerrysteve1101@gmail.com>
+Subject: [PATCH v2 0/3] arm64: dts: rockchip: Add Meibeike BeikeYun P1 support
+Date: Sun,  6 Dec 2026 11:45:42 +0800
+Message-ID: <20261206034545.183825-1-jerrysteve1101@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,91 +98,36 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205-umac-v1-4-0796aa6e51c7@9elements.com>
+Content-Transfer-Encoding: 8bit
 
-> +	/* For phylink ops */
-> +	struct mutex cfg_lock;
+This series adds support for the BeikeYun P1, an RK3328 based set-top
+box from Shenzhen Meibeike Technology Co., Ltd.
 
-phylink does its own locking. What is this actually protecting.
+The first two patches add the Meibeike vendor prefix and the board
+compatible string, the last one adds a device tree based on unifreq's
+out-of-tree Linux v6.18 tree, reworked to follow mainline bindings and
+conventions.
 
-> +static int umac_alloc_rings(struct net_device *ndev)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	struct platform_device *pdev = umac->pdev;
-> +	int err;
-> +
-> +	err = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
-> +	if (err) {
-> +		dev_warn(&pdev->dev, "No suitable DMA available\n");
+Changes in v2:
+- Add the new DTB to the Rockchip Makefile.
+- Add the ethernet0 alias and drop the redundant serial2 alias.
+- Use generic node names for the fixed clock and fixed regulators.
+- Add vin-supply for vccio_1v8 and vccio_3v3.
+- Drop regulator-ramp-delay from vdd_arm and vdd_logic, their settling
+  times are already described by regulator-settling-time-up-us.
+- Add compatible = "ethernet-phy-id001c.c916" to the PHY node.
 
-Is this a warning, or is it a fatal error? dev_err()?
+Link to v1: https://lore.kernel.org/linux-rockchip/20261205121507.52434-1-jerrysteve1101@gmail.com/
 
-> +static void umac_drop_tx(struct umac_priv *umac)
-> +{
-> +	int ret;
-> +
-> +	umac_wait_idle(umac, UMAC_STS2_IDLE_MASK);
-> +
-> +	/*
-> +	 * Disabling MAC when a transfer is in progress can leave it in a
-> +	 * state where the first frame after re-enabling is lost. Thus reset
-> +	 * here.
-> +	 */
-> +	mutex_lock(&umac->reset_lock);
-> +	ret = reset_control_assert(umac->rst);
-> +	if (!ret) {
-> +		usleep_range(10000, 20000);
-> +		ret = reset_control_deassert(umac->rst);
-> +	}
-> +	mutex_unlock(&umac->reset_lock);
-> +
-> +	if (ret)
-> +		netdev_err(umac->ndev, "MAC reset failed: %d\n", ret);
-> +
-> +	umac_free_tx_skbs(umac);
+Jun Yan (3):
+  dt-bindings: vendor-prefixes: Add Meibeike
+  dt-bindings: arm: rockchip: Add Meibeike BeikeYun P1
+  arm64: dts: rockchip: rk3328: Add Meibeike BeikeYun P1
 
+ .../devicetree/bindings/arm/rockchip.yaml     |   5 +
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ arch/arm64/boot/dts/rockchip/Makefile         |   1 +
+ .../boot/dts/rockchip/rk3328-beikeyun-p1.dts  | 258 ++++++++++++++++++
+ 4 files changed, 266 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
 
-If you cannot get the device out of reset, isn't it dead? Not
-returning an error here seems odd.
-
-> +static int umac_init_hw(struct net_device *ndev)
-> +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	unsigned long flags;
-> +	unsigned int value;
-> +
-> +	umac_channel_disable(umac);
-> +	if (umac_wait_idle(umac, UMAC_STS2_IDLE_MASK)) {
-> +		netdev_warn(ndev, "MAC failed to stop\n");
-> +		return -EBUSY;
-> +	}
-
-umac_wait_idle() returns ETIMEDOUT. You should not replace one error
-with another, it makes it harder to work backwards to the source.
-
-Also, if you cannot stop the make, is that a fatal error?
-netdev_err()?
-
-Please check all your warnings and see if they should actually be
-errors.
-
-> +static void umac_mac_link_up(struct phylink_config *config,
-> +			     struct phy_device *phy, unsigned int mode,
-> +			     phy_interface_t interface, int speed, int duplex,
-> +			     bool tx_pause, bool rx_pause)
-> +{
-> +	struct net_device *ndev = to_net_dev(config->dev);
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	int err;
-> +
-> +	mutex_lock(&umac->cfg_lock);
-> +	umac->speed = speed;
-> +	umac->duplex = duplex;
-> +	umac->link = true;
-
-Does the MAC support flow control. rx_pause and tx_pause are ignored
-here.
-
-	Andrew
