@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796527465;
-	b=uV5q95KJTfeocumLF/iCfIyzCySzkoa8+lkc5r8CgiDzlQYScdcy4igQVCaMs5z46H9G
-	 TObUyshlLrxvZu5SkvqFPSoyZ0jqZL+aUR2QCO9BckHCC/BZUgT6JmYyZt8mdQUN4yUyf
-	 /CWsWx5sACrm3N3XKckQJngxiheOsCiUYYHu5OICq9SvwXZeFKM7RtdT8umRWyuxGUC2F
-	 Gthrf68MqmNnNhdSOZnJnNJTn5dcp76/83AjtEGeiAPu6MarzCncbNwnXK0rYcD8vaBgW
-	 C3I5Ha3GPxtYmOWuQmsrF+JAP98JO0+MaCRIW28uCVI1ZqNSCwkan8tLh2wjGU5IamA==
+	t=1796527575;
+	b=mwtRXypPed2FMuG/L8dxrjwOzJp1zf5iZgT87mWSHsjK2T30tpUrKWC7dHNIGjR3ktbw
+	 FEU3vp/EOEfjcjOhMPzpOpEFVHfEVrEbFmCllisKUq1bDFgfy6uVO4ABPoPYr4Tj6oKQ+
+	 4cwIYWVt3fQes7ckz0jHbWBrPXyzWO9DjZPECVdqaQ8vFJ5/9LNcVHWPfU9E8ZYvqv+ly
+	 eBX32Tjog0KwcwlATRtLwzqjQWLyEijsNcBMeobLunGsvypiQrd1XrZI2yakNLU5ocZlE
+	 RDx6vHWW72MWJLHaecmA7zTa7XE6c0/ikSwn1wbPU52zZ1n8Xl1vN3zW6xkZXEFCT2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796527465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796527575;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=o65m/Ed8k/txt8jQLpgPJXRmVynpry++XyNQCYw+d6U=;
-	b=CgDE2EN7mtSLFjWlKCRv57h0OXaBuTB2tBJLneaiZkb0Z5ipDkmwY4dhurimi1hYJ5vI
-	 a1Vrgsx7ZOSKjmLPYPJ4EY8RU+nvK0op5/m/SfPzTNwtMJGqrZNcFJjWDSnaVPoUV21gK
-	 /fmSi6KH9Q0x9s1WnYeruFQB2DYyE3X82G2OicHxeP59VrLPh+jYz2Ki1Mb/1uWfmV4Z3
-	 PcU7RAC29RkmUDOZpw0GlhkQtakPqZa15hFB7ozCdtDJVH97meStma8tzWRgBNxQFhN2J
-	 0gjpN5qyFCifT2/ggmjvy0X8XpFXCJhP0g0AzTtod6gnQK+E/+ip10zss0BeU7/0j7Q==
+	bh=wstxzyyAc7Xva441VsAIkGPGPSPelHyDZPZNcwYqP24=;
+	b=HFMOaHGqFKfNdIMthcCZpxipydosicDz1jJZmxU8ltT2sBFaAcEvTs4H7l8kot0odHdl
+	 8vMCffwYSHegSr3Isj2KMKXI+Zk/l6vH2wamNi3YFpzEW+ZxG/ydrUJdYjbv/ztLbl5e/
+	 aCmdwv2J1il6RMc1dwPczOBuOEyofXHPAV+1O4wJWkqTt9mf9c3tG0neFDm/MlZk8HKMW
+	 GKdyIxg/UVCTYdRamqGp+wOTS78SI4NpaWxERIyyc/mLbWe7K15MFGCeE6oy+l1a/UE+D
+	 AjZ5M5VTh53FvnG9u6xM18kpUr0rd2L4jbsZs04CHj3wMovTlFjrzaDeLWweU6C6zrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp2Pt+bB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjqUwzNV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F741606A31F;
-	Sun,  6 Dec 2026 03:24:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C168606A321
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 03:26:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp2Pt+bB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DE5A1F0093B;
-	Sun,  6 Dec 2026 03:24:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjqUwzNV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1215A1F0093B;
+	Sun,  6 Dec 2026 03:26:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796527465;
-	bh=o65m/Ed8k/txt8jQLpgPJXRmVynpry++XyNQCYw+d6U=;
+	s=k20260515; t=1796527575;
+	bh=wstxzyyAc7Xva441VsAIkGPGPSPelHyDZPZNcwYqP24=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Cp2Pt+bBCuIBve85i73KDOBjWKb6OIt8avlaxyZsrHWMlIbeo2qaT3pvIhbR2CRx/
-	 nUE6i6ZmhNMbRkNa+VJu18OTHCICATODA6QR1pVdQIyxAyv1WcJolCgc4cqvoQV426
-	 4aNAvm+UaANDFocaoAFfw1FZa/PWAhEojqqPB7UO1EOzJqSU7t+mb/77+EHSN72Hi5
-	 SEQcAEOVXBOafknmpXO/g38gs27wgEtHPgDlkEkeS3em4j4XlHWeo59IwRwkWW8c3G
-	 cosUcMmGzU1heVJUzZE0Gdz07z6PwCwoB2z0d+9PRdI30/IOHgLWc3YaGKTLpLNLYu
-	 VSbCnAyLYwvVQ==
-Message-ID: <sashiko-outbox-252122@kernel.org>
+	b=QjqUwzNV9BDx4794dctTZbMiLXR7PVgSHul5nrTy7NRTV9LwHzMgf6SiWGlsckWfs
+	 B6wEh6rShd0yGOffPHkEJLEK1fG95QcmoGrb4nxyE3MXu2Pn+Xh14HVpdx6MuOHH9z
+	 UbvOnswN6QKd+KeV6AjDca4+8v8N636MB6gqsit7ENUBiS7ByhlAo/E3CO8uT0wGs4
+	 U0Cyp7XHl16/W0PZsgyEzYKcFbQiUlBtUdBGqqRk0YhJOH67NS8JwfbuY8BLv4JPvG
+	 c4vo/3t99Keb+R/CezOBRE4mjNfUR/DxI4V0+ToM3ZqBA53VEtDATkVtAWnmxoBv8C
+	 3knOnde5taZ9g==
+Message-ID: <sashiko-outbox-252125@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 7/9] power: axp20x_battery: Estimate AXP192 capacity
- from the OCV table
+Subject: Re: [PATCH 4/5] drm/rockchip: lvds: Add RK3128 support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TW9sbsOhciBNw6F0w6k=?= <matemolnar88@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <20261206-axp192-v7-7-0200fc77da53@gmail.com>
-References: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
- <20261206-axp192-v7-7-0200fc77da53@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261206-rk3128-lvds-v1-4-09543f8e1e9f@gmail.com>
+References: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
+ <20261206-rk3128-lvds-v1-4-09543f8e1e9f@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 03:24:24 +0000
+Date: Sun, 06 Dec 2026 03:26:14 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,145 +60,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] power: axp20x_battery: probe race on bat_info and batt in ocv
-  capacity path
-- [Low] power: axp20x_battery: missing has_fg in axp717_data retains
-  unused bat_info
-- [Low] power: axp20x_battery: unconditional CURRENT_NOW read in ocv
-  capacity path
-- [Low] power: axp20x_battery: stray board codename in
-  axp20x_battery_ocv_capacity()
-- [Low] power: axp20x_battery: axp192_battery_props duplicates
-  axp20x_battery_props
+- [High] drm/rockchip: Inno D-PHY left uncycled across RK3128 LVDS
+  disable/enable
+- [Low] drm/rockchip: unbalanced pm_runtime_put() on rk3128 LVDS enable
+  error
 --
 
-commit a78f3397c5935dce53f82b239be5baaf83190c73
+commit 167c38fbb5c46d1d5b1e6afa49ade12ee926ef77
 Author: Moln=C3=A1r M=C3=A1t=C3=A9 <matemolnar88@gmail.com>
 
-power: axp20x_battery: Estimate AXP192 capacity from the OCV table
+drm/rockchip: lvds: Add RK3128 support
 
-This commit estimates battery capacity from the battery's OCV table on
-PMICs without a fuel gauge, exposes POWER_SUPPLY_PROP_CAPACITY on AXP192,
-and keeps the parsed battery info around after probe for those PMICs.
+This commit adds RK3126/RK3128 LVDS transmitter support to the Rockchip
+LVDS driver, configuring GRF_LVDS_CON0 in new encoder enable/disable
+callbacks and factoring D-PHY initialization out of px30_lvds_probe() into
+a shared helper.
 
-> diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply=
-/axp20x_battery.c
-> index b55089a81e17d..3c3cf349f9dda 100644
-> --- a/drivers/power/supply/axp20x_battery.c
-> +++ b/drivers/power/supply/axp20x_battery.c
-
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_lvds.c b/drivers/gpu/drm/r=
+ockchip/rockchip_lvds.c
+> index 231258974639a..a187e1caf3238 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_lvds.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_lvds.c
+> @@ -422,6 +422,43 @@ struct drm_encoder_helper_funcs px30_lvds_encoder_he=
+lper_funcs =3D {
 [ ... ]
-
-> @@ -285,6 +288,50 @@ static int axp717_get_constant_charge_current(struct=
- axp20x_batt_ps *axp,
-
-[ ... ]
-
-> +	ret =3D axp20x_battery_get_prop(axp20x_batt->batt,
-> +				      POWER_SUPPLY_PROP_CURRENT_NOW, &i);
-> +	if (ret)
-> +		return ret;
+> +static void rk3128_lvds_encoder_enable(struct drm_encoder *encoder)
+> +{
+> +	struct rockchip_lvds *lvds =3D encoder_to_lvds(encoder);
+> +	int ret;
 > +
-> +	if (info->factory_internal_resistance_uohm > 0)
-> +		v.intval -=3D div_s64((s64)i.intval *
-> +				    info->factory_internal_resistance_uohm,
-> +				    1000000);
+> +	ret =3D pm_runtime_resume_and_get(lvds->dev);
+> +	if (ret < 0) {
+> +		DRM_DEV_ERROR(lvds->dev, "failed to get pm runtime: %d\n", ret);
+> +		return;
+> +	}
 
 [Severity: Low]
-Should the POWER_SUPPLY_PROP_CURRENT_NOW read be moved inside the
-factory_internal_resistance_uohm check?
+Can this early return cause an unbalanced pm_runtime_put() in
+rk3128_lvds_encoder_disable()?
 
-When factory-internal-resistance-micro-ohms is omitted from devicetree,
-power_supply_get_battery_info() leaves factory_internal_resistance_uohm at
--EINVAL and i.intval is discarded.  Reading CURRENT_NOW unconditionally
-triggers unnecessary volatile I2C reads on every capacity query and fails
-capacity estimation if the unused current channel returns an error.
+Because drm_encoder_helper_funcs.enable is void, DRM still treats the
+encoder as enabled if pm_runtime_resume_and_get() fails (for example,
+via the dphy supplier in RK3128_PD_VIO).  The later disable then calls
+pm_runtime_put(lvds->dev), underflowing the runtime PM usage count.
 
+Tracking whether runtime PM was acquired on struct rockchip_lvds before
+calling pm_runtime_put() would avoid the imbalance.
+
+> +	regmap_write(lvds->grf, RK3128_GRF_LVDS_CON0,
+> +		     RK3128_LVDS_P2S_EN(1) | RK3128_LVDS_MODE_EN(1) |
+> +		     RK3128_LVDS_MSBSEL(1) | RK3128_LVDS_FORMAT(lvds->format));
+> +}
 > +
-> +	/* ponytail: no temperature sensor wired up, assume 20 C */
-> +	ret =3D power_supply_batinfo_ocv2cap(info, v.intval, 20);
+> +static void rk3128_lvds_encoder_disable(struct drm_encoder *encoder)
+> +{
+> +	struct rockchip_lvds *lvds =3D encoder_to_lvds(encoder);
+> +
+> +	regmap_write(lvds->grf, RK3128_GRF_LVDS_CON0,
+> +		     RK3128_LVDS_P2S_EN(0) | RK3128_LVDS_MODE_EN(0));
+> +	pm_runtime_put(lvds->dev);
+> +}
 
-[Severity: Low]
-This isn't a bug, but "ponytail" looks like a leftover out-of-tree board
-codename in a generic PMIC driver comment.
+[Severity: High]
+Does leaving lvds->dphy uncycled across disable and enable break LVDS
+output after system suspend/resume?
 
-[ ... ]
+rockchip_lvds_dphy_init() calls phy_power_on(lvds->dphy) once at probe
+time, while rk3128_lvds_encoder_disable() and rk3128_lvds_encoder_enable()
+never call phy_power_off() or phy_power_on().  During system suspend,
+RK3128_PD_VIO is powered off and the Inno D-PHY loses its register state.
 
-> @@ -955,6 +1006,7 @@ static enum power_supply_property axp192_battery_pro=
-ps[] =3D {
->  	POWER_SUPPLY_PROP_HEALTH,
->  	POWER_SUPPLY_PROP_VOLTAGE_MAX,
->  	POWER_SUPPLY_PROP_VOLTAGE_MIN,
-> +	POWER_SUPPLY_PROP_CAPACITY,
->  };
+Because inno_dsidphy_driver has no suspend/resume callbacks and
+rockchip_drm_sys_resume() relies on drm_mode_config_helper_resume() to
+re-enable the encoder, the D-PHY is never reinitialized on resume.
+It also keeps its PLL, clocks, and RK3128_PD_VIO active during DPMS off.
 
-[Severity: Low]
-With POWER_SUPPLY_PROP_CAPACITY added, axp192_battery_props[] is now
-identical to axp20x_battery_props[].  Can axp192_batt_ps_desc reuse
-axp20x_battery_props directly and drop the duplicate array?
-
-> @@ -1237,7 +1289,11 @@ static int axp20x_power_probe(struct platform_devi=
-ce *pdev)
-> =20
->  	if (!power_supply_get_battery_info(axp20x_batt->batt, &info)) {
->  		axp20x_batt->data->set_bat_info(pdev, axp20x_batt, info);
-> -		power_supply_put_battery_info(axp20x_batt->batt, info);
-> +		/* Without a fuel gauge the OCV table is used for the capacity */
-> +		if (axp20x_batt->data->has_fg)
-> +			power_supply_put_battery_info(axp20x_batt->batt, info);
-
-[Severity: Low]
-Does gating power_supply_put_battery_info() on data->has_fg retain an
-unused battery_info allocation on AXP717?
-
-axp717_data omits .has_fg =3D true even though AXP717 has a hardware fuel
-gauge and axp717_battery_get_prop() reads AXP717_BATT_PERCENT_DATA
-directly without ever using axp20x_batt->bat_info.
-
-> +		else
-> +			axp20x_batt->bat_info =3D info;
->  	}
-
-[Severity: Medium]
-Can concurrent sysfs readers race with axp20x_power_probe() on
-axp20x_batt->bat_info and axp20x_batt->batt?
-
-devm_power_supply_register() calls device_add() and sets
-psy->initialized =3D true before returning, so userspace (such as udev or
-UPower) can read capacity while probe is still storing axp20x_batt->batt
-and axp20x_batt->bat_info:
-
-CPU0                                CPU1
-axp20x_power_probe()
-  devm_power_supply_register()
-    device_add()
-    psy->initialized =3D true
-  axp20x_batt->batt =3D psy
-  ...
-  axp20x_batt->bat_info =3D info
-                                    sysfs read capacity
-                                      axp20x_battery_ocv_capacity()
-                                        info =3D axp20x_batt->bat_info
-                                        axp20x_battery_get_prop(
-                                          axp20x_batt->batt, ...)
-                                          <-- NULL deref if reordered
-
-Both pointers are written and read with plain accesses and no locking or
-release/acquire ordering.  Early readers before bat_info is stored get
-spurious -ENODATA, and on weakly-ordered architectures CPU1 can observe a
-non-NULL bat_info alongside uninitialized *info fields or a stale NULL
-axp20x_batt->batt, leading to a NULL pointer dereference in
-power_supply_get_drvdata().
-
-In addition, __power_supply_register() already parses and stores
-psy->battery_info before device_add() for POWER_SUPPLY_TYPE_BATTERY
-devices, so keeping bat_info duplicates that allocation.  Passing psy from
-axp20x_battery_get_prop() into axp20x_battery_ocv_capacity() and reading
-psy->battery_info avoids the probe race, the bat_info field, and the
-duplicate allocation.
+Cycling phy_power_off()/phy_power_on() in disable/enable (while ensuring
+rockchip_lvds_unbind() does not disable an already-disabled encoder) would
+restore D-PHY state on resume and allow it to power down when blanked.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-axp192-v7-=
-0-0200fc77da53@gmail.com?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-rk3128-lvd=
+s-v1-0-09543f8e1e9f@gmail.com?part=3D4
