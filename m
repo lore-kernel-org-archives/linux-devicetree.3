@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796585665;
-	b=R0pdaU/zBO2UKYeyle4XicjttRriWjUh2YYAAe6cbnFD+WGy4TtCrkSHcIE3AuccNfIE
-	 vLmDyphvUf4wp9yA0xegoYLLg4C5wAkz2KEvNNy0/H30oicfisGBB7cOtB4YUI0SaPwdT
-	 WgcOgxXwmcZifp/nnaBoAHC36wLMQyxXDSiew8Uel8zv21kSi57YzttZjszeP9YvKs87u
-	 9nFh75JDLhSWR+zNWZYqCYNdAW1/ybhDZhBg5ZeCP68lQgjDTNAIDv9gWWWByHsOvlj31
-	 QK1JsypXzScnFlBV4l38n9cH8lGsV/sx4t17sZjfm1A7PNbwl0qSbATfaJ3noec7u7Q==
+	b=zOBno2co0ZMtN0xYHVNPbRo3wIce3xk7KzeziQ1qUzKyxMuz478S5AaIvxu8pZ0t8oNn
+	 qoOFwkXayKFfJYY5hZBmUKgn1wcgb+QYBbxaIE74ZkhDODEOBLznYLJBuUG+y1s02YCmG
+	 u/4FEUCmEV7pJ47uDRPzy5f9UXClbn9yygPvwMRnLKMckfup8f+yBkA2JZAOaMZHk7WmV
+	 bItZZ0SfoOO/zqzM38u7Rgd6j5uqHO/BV4IJCQf/mZ7GWHJDcIon1tTTydyNNNQoAvrMQ
+	 sUgHXsyo7aCJQHMoBEn4LkMbYa4SLRKWSt0dtrkzmJlf/1gceRTbOsE335twXITxAIA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796585665;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=njjXkHwiNxGX4V8JsVj0n5oWsSeYmXSyydFbVMihSEw=;
-	b=rpjU7tKsESOmy333r42JwIXCsC+oHXq/RJcht0ePc1TfmZIeO/JPTUTjgtTkINOOF343
-	 0jBtO8slje8ERKdjx9OKO23KLrcXYJkzTRDqtDYUzFx1YLxmoERGBREwtYRHVxw6WI8jF
-	 ewhXHryDX290Jh3BKEPoXOCxbT+lSoUHil5+2eOTpRgE/YeRjWIyvvK/YOpgY2fhOdJSS
-	 jpQKF8Z0FIrwD3fgjkgUna2nqMRmUNx6mg25HYhbTdoyglEcCuBnhxaugcV/H+vmfeX8B
-	 OJO31dZfOQs6sCFJh9xi/iQ4SrsglttTQQdDC/+HKLasqzRb/9MAQVLtot6PPXjnDmg==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=xEwqQuC4TJQggbvmoqH20SZQ4WmsvFQLFbSNML0pcmk=;
+	b=xpbG0uzz8QRDUc4wbNaE4b+M9z8MgpQTq2SflYTxkl0oZo9CXFcXwMKJVowziA4HN0ps
+	 m125O0vG/k1jGQszcqb7fd0HqyrmF98gf9mMAZkagywGH1u41e8XHF9pdyLbiB/lqoaRj
+	 Io85+u5Zv201bpgulTxY3ZdOCgeoNCASeBX4tVjjygt9CanxKFHsV38wJk7n7Gk0mg3UO
+	 spOVIA+XYaQDPxkAlYyTcsGcIGUm8WCu6jfES02bs1vawQUY0zkWEAXI1+e7Wv6kN+050
+	 jzQ5liG7bhTfu3KTtecZ+ifylCMRwXKN1HjlQYbZBtg13l99NaT2JdNHPq4WGaeW2hg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DiGnZGom;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0VzGs1C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A75E606A321;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A692606A31F;
 	Sun,  6 Dec 2026 19:34:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DiGnZGom
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0VzGs1C
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796585665;
-	b=vR4pOupf6RmkiKUaATPDb3hxZFMHorsSGaB76ojyunMznQQOvKjTazAYe02bKmTL46DI
-	 Zf6jTwWoGgkyXENcgrFmNJnIcmS88b+uLaXGjcAVaRU/dOWT0hUMjvDmqPbrG+elI42Qb
-	 nYLDQ1tx7cHBfJFvvqyui5HK0oxcl1jmZAqK48b6V4tp/S1IfnsfuCLSMUX/gqG6NZcDa
-	 BLCIYrsIqtaiTI75s5F8VMCXdmtzten2EWFmT3hdJIZAGn9zN3SgeKnS32E2RM2IOXoRA
-	 tU5NqAWKfh1IIqPzDlumoZEwX4tS8U8DbiRaSTXYWHlhT7ahqjKDFRGCYxtHTTbGzug==
+	t=1796585664;
+	b=mGKKO6kRiKQx3EOI6UMzbV3AgZ8jKUZgre3MPZWsAjn9uHLfcGWv5MOn+jjQgd/P/XOL
+	 KmmtMRsQvhEbowST4XO7ZKLp3VDP4vGHoaDLtZL9ucFw1Tmn/g6EbpiggQzUCM1nNq8+p
+	 6wpf4iVK6sWyXssKsNur5888EwTEshGtyr2Qc7rY2s4WhKhP9Dp/5RRPY90UK+IzxoGp3
+	 yX5ydSTMLOLv9azh1h9qtnFQhM9ixktwdDKulCxrGD2M6JSuY03F4x+L8zG80ga57T709
+	 c9nCODJYMZf5MgQEmp3ddGLpxs4aOXZ+ObSpznCR+uMfxl8mY++4RE/fEIRBnsL5BMA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796585665;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=njjXkHwiNxGX4V8JsVj0n5oWsSeYmXSyydFbVMihSEw=;
-	b=OWPxiiD6LJpDc8msaDrAPSuFwdw4EzfnKW1gSjqgGgrMH2z4pYnKUOp6V9YNT1htcqUL
-	 N0sYbBHgDin86lXT4nLlc+RAF93FSIXo9VDSYcUl9NnVPyozhvIQIJrIJg9SENMatnqy9
-	 y0F40DKNxPZouWVsm9SF9d7N5PXhD7nKEXQIOgLbP6JS3KaA9dYPB2Ux+gK3wwj1reIDj
-	 gmUMVlPb8ORongJqHtCOL2Fg29/NU+TqsUAPmV460trdfmPV4EE+UMF2pQ7KCZqJ538nB
-	 WldlRIG9Jom4vWBzceBcOLp9P8UF2ms7yAYJFD0dERxmRfOPdR3JZpAFZNUMz2oV/0g==
+	c=relaxed/relaxed; t=1796585664;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=xEwqQuC4TJQggbvmoqH20SZQ4WmsvFQLFbSNML0pcmk=;
+	b=L5gHXy6zLofthhuvKytwI5DNhOeULXGF/xa3HAq998rpBo+JeMuRvye/CPFOcEL5VA4/
+	 4aadgP2vUgfTpxuzkFcYfZgzU9hsrqVBmSIUdqkhp04QtAqZ8qwqOMmEBp33m8XJh+s+r
+	 jBa3jdS/xw8f+cIJhE2JabCoQsWNRtT97XyTlHeHaWOdU1CzfpKMHYuQFVRsfCrxOGRGV
+	 PY6B2EWUOVvJOvSC95TMIsvTFJN22VO0HD5ZXGucDUGyQLGCzTn70vxqg16XzgivgKEjw
+	 1/3amVPB/NmErvOc9K57qDDZIKOUkW0CJ8F4v9URSJP0jdsDOfwE5raqPa6wylR1l+w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 90A271F0093B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 641CF1F0092B;
 	Sun,  6 Dec 2026 19:34:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796585665;
-	bh=njjXkHwiNxGX4V8JsVj0n5oWsSeYmXSyydFbVMihSEw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DiGnZGommX3f9t2vPjQ3X7EJrQoJixEpOenZbRdY935pBG+l0UrOznWgO9U4W0K8O
-	 F8CKjWmxVlPqA6y9RbRZMnPNzedT6ptSKQTlH14mIfKJVo3qm++AHAAkbULYvVRSb9
-	 r8YJ3r18+MvBVeha0I81SHpDlaP00QJZVhnbVE2iaYlvjNHnp3Knzx0oXhfKkUigGD
-	 UGNGexl4JhkjYnG+PjptY40CbN2J6h8k+hBNLtInQaPmMtZLU2ydAD3zPy6Y6Y+mDh
-	 dGc+oFv544utbx4M20bpXtEeonL6XSpiNMa+SpDHh0FI1LPIcLLd0wFZVl7I6XpRFL
-	 rCHrpjB0Ggfxw==
+	s=k20260515; t=1796585664;
+	bh=xEwqQuC4TJQggbvmoqH20SZQ4WmsvFQLFbSNML0pcmk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=g0VzGs1CwPWAo7UFyrZnvPqrP447u51UtnWm5DMcD3Nx5nTo+EdPjmuPhrMGLYPWT
+	 MK1upXgdO1n45k//eSym8bo92cSAGNQnuHLivhYH4riCpdpZ4NBp/BIdgw9VnmQbW/
+	 9GXVkwCcyepRsSvWnHST4CLmz1/hZZG+ZmNmlifGJxbhHiXMGHOk5fCl/BjH+KaukE
+	 LXLVJbqpcxMay7UFAgG1rFtkOcBj6VmAjFqnyDdsuY/JLRc/jr1UhhWsA0QHPFBbSE
+	 0G0lM65L1IX4vc3k6/GBtAUSOgYGviHIQF8LpietVcfOlJQDFL/7/jI2Q8QEhiRlq2
+	 rHNA1/v1UwREQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 25A2D508DE;
-	Sun,  6 Dec 2026 19:34:24 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EC969508E2;
+	Sun,  6 Dec 2026 19:34:23 +0000 (UTC)
 From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 20:34:18 +0100
-Subject: [PATCH 1/2] dt-bindings: arm: qcom: Add OnePlus Pad 3
+Subject: [PATCH 0/2] arm64: dts: qcom: Add initial OnePlus Pad 3 support
+Date: Sun, 06 Dec 2026 20:34:17 +0100
+Message-Id: <20261206-arm64-dts-sm8750-oneplus-erhai-v1-0-52f223793285@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,9 +84,11 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-arm64-dts-sm8750-oneplus-erhai-v1-1-52f223793285@gmail.com>
-References: <20261206-arm64-dts-sm8750-oneplus-erhai-v1-0-52f223793285@gmail.com>
-In-Reply-To: <20261206-arm64-dts-sm8750-oneplus-erhai-v1-0-52f223793285@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALm4FWsC/yXNQQ6CMBBA0auQWTtJW2gVr0JYlDLIGCmkA8SEc
+ HerLt/m/wOEEpPAvTgg0c7Cc8zQlwLC6OODkPtsMMo4bZRDnyZXYb8KynS7WoVzpOW1CVIaPWO
+ ofdnVQ2WtLiFHlkQDv3+Dpv1btu5JYf1W4Tw/l+XqsIIAAAA=
+X-Change-ID: 20261206-arm64-dts-sm8750-oneplus-erhai-c9a3b9f45513
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -94,43 +97,51 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, 
  Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796585663; l=778;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796585663; l=1409;
  i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
- bh=jDw2NlIiSaPmulgRjW+FQtaCLuxlKuHhv22iMapbKl8=;
- b=v/nud/0iw3qbHUTCMJuFBC4zt/J8QYceO3PTBNcKGhprBaLdt7Ll4z5rvcn+mRwSPndKO/2rl
- wbihzTJIjBYBJtIY71O4Qb1RykKFpawnQbPCRx6aN3Yi1KOdlROLhrd
+ bh=jQRoTcLpjqfOvD52dwX/VkIdrYf2eSS6SAXVGnitBs4=;
+ b=2PCmUu649wLbaKIgoyqERBjbyAYcox6jaiR9KBqR35YukSI+KmPqzW30IW6sSLNKy/jZNhuGw
+ 5G931YTZUhpCU3zEgugqLIy20+MKavE2kpxrIHY2/PpLoAzDb1Na9US
 X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
  pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
 X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
  with auth_id=1767
 X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 Reply-To: gollusciolorenzo@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Add the DT binding entry and initial board Devicetree for the OnePlus
+Pad 3 (codename erhai), a tablet powered by the Qualcomm Snapdragon 8
+Elite (SM8750) SoC.
 
-Document the compatible string for the OnePlus Pad 3 (codename erhai),
-a tablet based on the Qualcomm Snapdragon 8 Elite (SM8750) SoC.
+This initial series covers the core platform components already
+supported in mainline: PMICs and RPMh regulators, buttons, UFS storage,
+USB-C (DWC3, M31 eUSB2 PHY, PMIH0108 repeater, QMP USB3/DP PHY,
+WCD9395 USBSS, PMIC GLINK), Iris video codec, ADSP remoteproc, PMK8550
+VADC channels, and UART7 console. Display panel, touchscreen, cameras,
+wireless, and audio speakers will follow in separate series once their
+driver bindings land upstream.
 
-Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Validated with dt_binding_check and dtbs_check (W=1) and hardware-tested
+on OnePlus Pad 3.
+
+Tooling note: patch formatting, upstream linux-next verification, and
+changelog drafting were assisted by Antigravity (Gemini 4 Neon).
+
 ---
- Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
- 1 file changed, 1 insertion(+)
+Lorenzo Golluscio (2):
+      dt-bindings: arm: qcom: Add OnePlus Pad 3
+      arm64: dts: qcom: Add OnePlus Pad 3
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index badf99e92..4aaffa765 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -1270,6 +1270,7 @@ properties:
- 
-       - items:
-           - enum:
-+              - oneplus,erhai
-               - qcom,sm8750-mtp
-               - qcom,sm8750-qrd
-           - const: qcom,sm8750
+ Documentation/devicetree/bindings/arm/qcom.yaml   |   1 +
+ arch/arm64/boot/dts/qcom/Makefile                 |   1 +
+ arch/arm64/boot/dts/qcom/sm8750-oneplus-erhai.dts | 602 ++++++++++++++++++++++
+ 3 files changed, 604 insertions(+)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261206-arm64-dts-sm8750-oneplus-erhai-c9a3b9f45513
 
--- 
-2.56.1
+Best regards,
+--  
+Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 
 
