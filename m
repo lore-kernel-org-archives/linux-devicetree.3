@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796581489;
-	b=GpZrwMMrkZgIdw819dyxxdjQ4wPsscP246/1lzQqiiclYdDDU0I1suIZf9dWvWTy7NWq
-	 rHNY5QrptyAMC75Yf3A7wSsB5NiKICXtYBKRIH4rBEk+fHL5cgMmGFzs9BZo2MCyrfVtq
-	 JigIsR3VctrE9ysNY/ErBVZKbKshbEajsdE+mwadrmjjgGiS+S3SVrzNp2wI8AN/3Bv49
-	 HU3hr6KvjpS7QDuOCaRV+2SJzbTcTE2Upc1eaNrG11mowaPusHmhWzvcQdFVTDbpUbE6w
-	 wgSbDwAwmrnIXfgFLYrHrGZ6eLZXo4OExPoNDiU01Babtiw932a5XC7o34RA+tCuiUQ==
+	t=1796581495;
+	b=2UfxoWpoyT94RhW6O/8gCwd5bnevgh1zm2oA4QNpat9/uHToTv3xXKrWqhA1e0MMI4vs
+	 GYlv9BVOG5Vo5RrasP/qERZCmebwwwUfrNE82p9mHQvGugB2BonUWlXZAXMoojYFK53Qg
+	 Q1Td50pvU9RP2Hr0lDRJJHIRp6tO8XEV8k9H+fCQw24Pq6QMeZj3ecBI9RAbv995WLwQ1
+	 wNUfTySbpV8WhMFNZmyph9OGPYiZIS1plhNRV/p1Pbggn/cAM1/x20pGyHlZXwzRrbIiV
+	 NJH5DbFq1261cKH2jy+Uutla0mINcKwnb2RfHnvVnbBDmoA0r1kRP52VyKK/Gm71KyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796581489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796581495;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=w1773JaZdHJ9uuJnzZg0ltVolqmQhLrUS7CzPBPvHs0=;
-	b=roDTxOxAG7dG9S88N8wig25EJWL/16HQyAe+DXIZNkipoUMRPAqQz7NaXSqZW5y2D4Ru
-	 EFpaV65Ue4KLuiGQ4aUreo6FJ8s04AmhmQUHvEV6uVQhH4dPd/x599smr5gXIrI2NqfYV
-	 dk1eLE9MCMCyeP6Qj8jmYhjtshKsuqoKiP0vIrKy96xRKnrzlZkRQ0KbN/IFTPjHVTm1G
-	 riQjR816uyJhEt2eqSJ0MzFQ/UcTFmeOpBs/TkJuwm5x3f/uzyZPf/Xpz78nEvSAYkdxW
-	 yOJg+y6g2HmBvkQRvge1yXE63tjT7dgEJo3WCMnYRFVb2moItgNHFbq1lLXf12cqYmw==
+	bh=b1qCBNpPrF96AVUvtYxlcpCaDnSRQF9zaJvf4DR4msg=;
+	b=YOUxpDmXXa7A3LOSOBVaHMkKa/5BkMyd7Rl28+DQRnPHOMQ6tDqLCPBA1cXocOvIQ6df
+	 3JS19J9zWmr/9qt4GOkYIwJzYTbdwhOoPk+eGTgELnJ3BGtOad6PKvpk6bcFnKAU2+CEj
+	 2XDfHB89OVPw4AJ2qkrnPuEzVfCPyHnj8kEBlI7nceGmvXkW9D2teMdkDYZ6SDKi4izNM
+	 LESEwRfq4PNgLlidLwCvDx3UpbUWypwoF3iX4drUi8RW8XJUP+umc8fn4aOhDqY4Om4X0
+	 a1dRL7O9EFRLP0MazELC6COjNYJ7ydA0QJdsc4vSmnQsd8bt3XDU/+zWZuWM4L+vQbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hv7leF/8";
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNK5Y7hx;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F13BF606A322
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 18:24:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F13BF606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75428606A326
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 18:24:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75428606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hv7leF/8
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b59dfe466bso3307627c88.1
-        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 10:24:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNK5Y7hx
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386bd881d39so4693052eec.1
+        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 10:24:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796581488; x=1797186288; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796581495; x=1797186295; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=w1773JaZdHJ9uuJnzZg0ltVolqmQhLrUS7CzPBPvHs0=;
-        b=hv7leF/8b3gR5/1PXIWl4VG88/P/OEUjSt5i9vpmJhiBqBYCOeW+60ESnYTqxO9tJY
-         Q4ipSnFkRqZOKkMao0aZg6ri1b1Wv+zGVcc82iGGJ/ROqOEgJ3YR37jr/B4ZENIbJmJi
-         MxHrCqJRtBTECub3ckBmcJG2ucH3b+0TXJ4Ab9ZwVidIyWM4Ht7Bv4pC4LMZEeG4bgWB
-         vXsfVtNMYWcYrqiVyLO/GLcV6hgyG4lI79iwIgOu6fUGH/pRhta+CyqTTGARY6c5ai00
-         BNdBIDiygpouGl42pS4dFk7D0Zd9pMP6uQzFvtkhhQPos/i1mZb3ZLl2Xu+LHBEppyM0
-         kmvA==
+        bh=b1qCBNpPrF96AVUvtYxlcpCaDnSRQF9zaJvf4DR4msg=;
+        b=SNK5Y7hxpzg6dBAOgD3C/NU6LVZpbS34Rwr7fbnjs/f7OIOipBEKTS/8tal3Egit79
+         TTiDTcifCQhiJYT7nUspKEzJBCWY7WNXrN6yID0Fy0eyp9Nif1iAADp0oNFpCX1cDLBN
+         82CSd2TcUWb6Stc1p5TwwPVVQIMhoxOkFwve9fzqPxsh4g6azlVa+eRVJga6fflXC6Qj
+         DBhGTpKEZTpXuIvfJD/gnofPtxwpvrYG/x0bclZStHPejR6BkyifovK/euZD7vPmKuVf
+         5xJb3cpfd4Uj8y3ZoqS10zpZY5Ao7nzkwCWfI0kSGbJjLOW2sqyIDgrljT/JPcFPoVk7
+         YoSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796581488; x=1797186288;
+        d=1e100.net; s=20260707; t=1796581495; x=1797186295;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w1773JaZdHJ9uuJnzZg0ltVolqmQhLrUS7CzPBPvHs0=;
-        b=wNTE1fAVouoZdYR5vfcoccEMFkZVHI5lzwmrLh+eBeHwVUCoaKILUPR659FJryT6NU
-         S9EuK17RYUxZQmyIK1G/LWW83abuV0z8HMoIMJ3lt0KaDHCoc0zzpkx/51EqJPLHYz6E
-         zLbPQLFN7o6NBM3FwM+mHw31OkePVDXAWEbgY1K2j8BwnW696fYwS9mf1m5dOtK/SlLk
-         lm4DUnHxI7bT2Q8cNG26K2thkP9gS7Zwfs3SnN+IbCA3hosYe6WB1BQTkjaIgP3/YMOw
-         02Y3SyHbPf2Yk1nB2E/kCJx7qMbwVRPFcpxImx+UeW/F+danycf6WY29DPb5Ut8VprmY
-         ZLfQ==
-X-Forwarded-Encrypted: i=1; AL+hErHqnrk8PGoSeYc/a24lVv7CzW/8N17dAe+zQd6ZUHseHQDLm3dWgct9LznLHecwj99xtuqIrcGvvUmE@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1RLTmA/ocnn2z8+TXehnwp7xFx+ze/5iKae7kLMvTG2S94/YX
-	yAj6Xkeryffldz4BGWbhe7XFCt9gpnIz9Y/hTuue0o3iLg2tWniG3gDe
-X-Gm-Gg: AZFdTZcFH7yZ1eWk4RprBQkcwTVtov1MPTA8FBK10d16cbah/2HSqqKlGfSskRFjvt6
-	c5/UCBV/TrqYzjqaXcnVvjKVgjdLWgjen/QSTWSf7fEpo9gCI9mfKSgDz4XoHY8vnlZ/aEw8r8t
-	2/5t8ntS3sxQ6s+/mpiyNTx7zkltuZ1EeBxZbID4WAQxAaeupe+UVScQLB2VvRh71vhaCaLYhVj
-	K/RGZxKzmMr3x0ij8BybG6GyHxvqZC/HJXa8ezPljmP/j+PDnfWoP+DQdixmjP6kk/Rb3TJf+ON
-	l9F3JAyzGGD9tIGwKTZoQ7CFcmyPoDM774ZooGJs8i78sbw76z6QdrwV5PVWeZzxoJJP99ckGk2
-	Js4kYiTlzVxAqJTGY2o5NYfA09jOj6KKCWY95gF0MG4Bbed8J6lNxV4WHqS30zgIY3xSJFMFWt1
-	30V1C1qTJmsnkKrGS8D6vM7r4LKH7ONqwjm6ToN8vPHZeMCpMY5e3ZER9HpGbaKxaiQj1ip2Scf
-	kZ4q3BsBm8IC41nlMb6NQfjHYwsF/12fqsvqI6Xxcpqu+XCjPHtKNJWFVMqjGvsHbGQxIpZihyY
-	7r0//IUVhvRElNRqYoPmMgfkjqin/dtHHk3OqLe+DWJr+C4=
-X-Received: by 2002:a05:7300:2a93:b0:389:9662:df38 with SMTP id 5a478bee46e88-3899662dfd1mr1663305eec.5.1796581488043;
-        Sun, 06 Dec 2026 10:24:48 -0800 (PST)
+        bh=b1qCBNpPrF96AVUvtYxlcpCaDnSRQF9zaJvf4DR4msg=;
+        b=W6o1f5KrnYbv3qHgm6ZH+nyBT3kp+9vyoyTGD7qXsk6IupRLcw+z4TwDyLGhlR2whV
+         B+yXRcu0vBKUUqmO6BpgdnK2Yco7ishCtpReB2wza9GYhgQlCt+ZH5VRLYEYhx4XotWo
+         XVPccn8nlajhVfzX7/8unyo8Z4mbzimoBAOlDiQPrpXS+OhOXTA371Abgv9ABO6CfZjG
+         +D5qNP25fRaJ8tCYr5c88OM/Wh0/z+W0bpy6QVReS88WUsD/VVTbY5yDCK47uutZ7XhB
+         wxdt9SNKJF+KF5pEAyOTGkFoNQ044Uf4mT4GVNEHaJpDWVMOMQF+sxw96Y4IBAw6A0mk
+         LzJA==
+X-Forwarded-Encrypted: i=1; AL+hErFN9dpLrT1ID/W4DHxRfrqaFOtq38VDOLLaqndESEcuKTDJDETayZYqw1Og4+BiPcQu+bEq+kk+h+EN@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUe3UGMnfiK24W85rK9Hy00HgPnVYzUTmWKToXh2kHP44EfLba
+	NHuRT9s/nrkS6cFqQv2dDrukjcU7QDP4aG+uUwe5PiyfbmH4lL5XdbE+
+X-Gm-Gg: AZFdTZcee2BpOjb/2e8tmjqwTFUzLtMLCHNA6GbxRgn8A1GVnQfx4jRAhwK0jSeIYdX
+	pSTr3kshtCSdoYqtrLnBse+dvvN/Ie9bCWI+YobQVntkTR/caDWyoyKAP4B0GDBu3fJb2+K+rNs
+	aEwkzwBSw+XOLINRowB+dAEEnIyatIPqEzQ7m9TNK3ACAbvY5AFAolpCn3Kg1L897ZENH4kJLtK
+	7rCplS7cktrEaVT/nveluUTTX+JdweF9ybq2V4PdoP8mPi4J545Eblj8NMYbdwDpp2YzeA9I+gG
+	LxWjugxfTXCdhdxrb+BWYaukf7lKr+GCHTOV2/ghF4ZPdr1COR8m1IuvLCYD1vrLuB8JgXs7rat
+	Yx96fpphu8QHRWZpPmXtg8OB46LsF9tsDfrD70I3WGOMKd0pefhQl8CzrdSdfAauiXv5c4dvdLK
+	d60kFkYeV01HfAZwdX2nYH69vwRUC6CnC0rscjgk33qgENTiIyZLCEXZIusF1yeEx7nqP27Xl3t
+	XBO834SergdygD/VOxmFBdS3lkCYBjV+NBUSUW3KDkBtuw4saeUPy0UOqLnukraoElBZabDIMUN
+	q0bQMPMXX7alG3+wNI5yTaeXHbR/74XOLtPlOiOPGrA9GP4=
+X-Received: by 2002:a05:693c:8843:b0:381:c532:3d88 with SMTP id 5a478bee46e88-3875212ff71mr9425800eec.23.1796581494501;
+        Sun, 06 Dec 2026 10:24:54 -0800 (PST)
 Received: from debian.prasanth ([103.175.135.204])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm33301315eec.12.2026.12.06.10.24.43
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm33301315eec.12.2026.12.06.10.24.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 10:24:47 -0800 (PST)
+        Sun, 06 Dec 2026 10:24:54 -0800 (PST)
 From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 To: linux-remoteproc@vger.kernel.org
 Cc: Bjorn Andersson <andersson@kernel.org>,
@@ -95,9 +95,9 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v1 5/6] selftests: firmware: Add AST2600 SSP counter test image
-Date: Sun,  6 Dec 2026 23:53:03 +0530
-Message-ID: <20261206182304.105150-6-prasanth.padarthi10@gmail.com>
+Subject: [RFC PATCH v1 6/6] ARM: dts: aspeed: Add opt-in B650D4U SSP lab DTB
+Date: Sun,  6 Dec 2026 23:53:04 +0530
+Message-ID: <20261206182304.105150-7-prasanth.padarthi10@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
 References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
@@ -112,88 +112,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Provide a minimal Cortex-M3 ELF source for the B650D4U SSP bring-up
-test. Use the same vector, stack and observation addresses as the
-driver validator.
+Add an explicitly built lab DTB with a dynamic, no-map SSP DDR
+reservation. Keep the search window below the CMA ranges observed on
+the B650D4U and let memblock select an available base.
 
 Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 ---
- .../selftests/firmware/ast2600-ssp/counter.S  | 40 +++++++++++++++++++
- .../firmware/ast2600-ssp/counter.lds.S        | 18 +++++++++
- 2 files changed, 58 insertions(+)
- create mode 100644 tools/testing/selftests/firmware/ast2600-ssp/counter.S
- create mode 100644 tools/testing/selftests/firmware/ast2600-ssp/counter.lds.S
+ .../aspeed-bmc-asrock-b650d4u-ssp-lab.dts     | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
 
-diff --git a/tools/testing/selftests/firmware/ast2600-ssp/counter.S b/tools/testing/selftests/firmware/ast2600-ssp/counter.S
+diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
 new file mode 100644
-index 000000000000..32f2fa8cbdd0
+index 000000000000..c4f96953fa3f
 --- /dev/null
-+++ b/tools/testing/selftests/firmware/ast2600-ssp/counter.S
-@@ -0,0 +1,40 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#include "aspeed_ast2600_ssp_layout.h"
++++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
+@@ -0,0 +1,26 @@
++// SPDX-License-Identifier: GPL-2.0
 +
-+#ifndef SSP_RUN_ID
-+#define SSP_RUN_ID 1
-+#endif
++#include "aspeed-bmc-asrock-b650d4u.dts"
 +
-+.syntax unified
-+.cpu cortex-m3
-+.thumb
++/ {
++	model = "ASRock Rack B650D4U BMC (SSP lab)";
 +
-+.section .vectors, "a", %progbits
-+.word AST2600_SSP_STACK_TOP
-+.word reset_handler
-+.rept 14
-+.word default_handler
-+.endr
++	reserved-memory {
++		ssp_memory: ssp-memory {
++			/*
++			 * SDK window size and alignment. Keep the allocation
++			 * below the live board's video and graphics CMA pools.
++			 */
++			size = <0x02000000>;
++			alignment = <0x01000000>;
++			alloc-ranges = <0x80000000 0x1c000000>;
++			no-map;
++		};
++	};
 +
-+.section .text, "ax", %progbits
-+.global reset_handler
-+.thumb_func
-+reset_handler:
-+	ldr	r0, =AST2600_SSP_COUNTER
-+	movs	r1, #0
-+	str	r1, [r0]
-+	dmb	sy
-+	ldr	r2, =AST2600_SSP_RUN_ID
-+	ldr	r3, =SSP_RUN_ID
-+	str	r3, [r2]
-+	dmb	sy
-+1:
-+	adds	r1, #1
-+	str	r1, [r0]
-+	b	1b
-+
-+.thumb_func
-+default_handler:
-+	b	default_handler
-+
-+.ltorg
-diff --git a/tools/testing/selftests/firmware/ast2600-ssp/counter.lds.S b/tools/testing/selftests/firmware/ast2600-ssp/counter.lds.S
-new file mode 100644
-index 000000000000..d6ecc6ccdfbb
---- /dev/null
-+++ b/tools/testing/selftests/firmware/ast2600-ssp/counter.lds.S
-@@ -0,0 +1,18 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#include "aspeed_ast2600_ssp_layout.h"
-+
-+ENTRY(reset_handler)
-+
-+PHDRS
-+{
-+	image PT_LOAD FLAGS(5);
-+}
-+
-+SECTIONS
-+{
-+	.vectors AST2600_SSP_VECTOR_BASE : { KEEP(*(.vectors)) } :image
-+	.text : { *(.text) } :image
-+
-+	ASSERT(SIZEOF(.vectors) == 64, "invalid Cortex-M3 vector table")
-+	ASSERT(. <= AST2600_SSP_STACK_BASE, "image overlaps the SSP stack")
-+}
++	secondary-service-processor {
++		compatible = "aspeed,ast2600-ssp";
++		aspeed,scu = <&syscon>;
++		memory-region = <&ssp_memory>;
++	};
++};
 -- 
 2.47.3
 
