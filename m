@@ -1,73 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796574667;
-	b=saoz+3z1HsflLB6k+0ySFkIotGkCLiD//dG7Da1YbeoK/5gEOHnqAv3IHn0bPOjgbe7V
-	 GzMKgm00S1UMWNDzhepu/qToOTkbshHI2+cUD4YJeIQy2avtZVTmSLmAJnvIJFVlNKp3M
-	 se/PKbcS+L1VnW1wsrJzp97UdgfBUSJML0eHwDl+EdRG+VTuYS1RrurHZxcODYKYl18e8
-	 djLYfUEi12HqpVZe2jjByN/rRwBCQqOAvLmMf3mfhfl1gvUb8OUhSuoSeMgoRMMnE1tMh
-	 WwDD3BuOg5oygwsj6cfCvOeHoSJdDgKSH8ksocWRGyGqqiINRWChGn4SAdqtE1ID0sg==
+	t=1796574891;
+	b=zBPlqx1eC275L5DK9j7sSWrKc36d49iW3CcuDFbXsTRoKmH709TaVRxUYM0WGGKWNhhg
+	 /DgQIO/et1heRIpGTGf9Tx0Ukp5H7jMxSUsFnaqVSFgPm0mEXoYDO4DWCI/9waNOOZjx0
+	 nlVnJ706kNs277hpQ4d0ADVgtC4W193DYBrpJFxsyK3s88yG87foVQxqcV+wp5e+/fX4D
+	 XwPvAqzyLCENWo6WFbPDJ9PW8Cbzj7uiPJ68D6HEECbZaKI4qkSQebpG9OeLBCi5uCV7K
+	 loLzZv1ivtzuX/cjBROijVuHKHUEvHc5sqo8tmbrxKtmwH/WQ2sdvVcQNnDm1rYdOEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796574667;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=1EBXhdUwiFwf1vM7F7WAstTGZMl9AGitu3n2UwPhJdA=;
-	b=AeQOroejLK+Mac8+XGZEq4yxXtNM3hl7MsRUsBLAo787PwK5Cop0MrQDnuYwZxcYEKZ6
-	 faC9XWd+5TOExMLvbK+Cp0++YxLUzD9gnJfHcSwOfDQHS1GV1H402aKhfeToGEo0otVOB
-	 Yz88Pyz9fGo3E/63b8TgHTZmt8oc2Hj/cgq68YHLtrFzZFopV+fPk4kazWN+ugnB/8TsY
-	 kij5Ro0rTuwmXzmX1Xj7ODbtEg8E6smF874P/fM+O4WfT5rptbt/vDkpr+A+oTkBKaEZg
-	 2EHCTTv4khN+lKx5xL7pWqyiDefjkhn3x2MBMOX5WZKvDvirkJMXEP/I3iPbcoU534g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796574891;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TvESmfFAejBrlSvC6n4teKj6OM4w8Ufz2OpfQ57OvpQ=;
+	b=Wsq2xXIg6QPYZAQ6hMh4hotvt9f6UVPrQgt6K6wKsnrTmVmwMVmXulWyywc0mxdoJ2Ea
+	 G0QiP1UgzkkByFuSCVxT2NTViXhgLrPehRcXQ9LfGYhctCa36OOduaRGLImnn2aRdj7P6
+	 pkqgJVDPsk56krh4zpmxJ0UJ36sPNLSqJBltjV00LqiYEybgyH0cuE5At5xBMfcOuDd+8
+	 JZ0fcDJ8QfdQltF4Fr3i/Z2pE3PzOUKS6mkLnJJkVQK040z9DEgLQyMZGX0FLBSMTJAmS
+	 I4iRpQhfi9PeQzS2BJvX4tkih58F8+Vs/ZjVVPMYjLeT7qAU8cZ4V4elxbqGJDB4OWA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=fXT3EU2O;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hXR/xhJz";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD9E606A31F
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 16:34:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXR/xhJz
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796574891;
+	b=YK42tMdQwTyxozfM2c28ntblzeDYebGxMwc+pnNPpbWmys68Q8z2bXNzzkHfKk79CW6N
+	 uxBZFq3vcND4YZzFZ6P26IaAgbh1f5nNx+Tp7eznXWCqQLg1atKoLQFpOti3bceOF9//H
+	 gJB9BOjSIvv68n57o/tJWVoj4gpE2bhuYkshi1mL/EUdvnvxJ+W16qR+KatnAqHsTMx2B
+	 Vn+mDm02M1MFLdTBniv2H8dWwKs51//Rd0l6JM2v2mFy5dlCtovWhjaMCl9BpzDDjb6CW
+	 ZNWslh/DgoeX58iXBJCSNeEOrLPBLQhcgHN0Th/MIKDEBdQt70OtsLn7RkC4UfvZz7w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796574891;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TvESmfFAejBrlSvC6n4teKj6OM4w8Ufz2OpfQ57OvpQ=;
+	b=zpEAHEhlMMmqBKhPp+ahyddOktEZtQNwSS4ptJ6XwvvxjuUK7WyR4nRHbTuKqeA1sYeE
+	 22BRtRE7i0sByn9pZdtotdTfKM2Zc4f862LioPO80nheKadmdpeb6bmij+5DSZi3vEu9a
+	 FxzF4bIemtxzjiSYxdyAxNKI3lOcPunsLE2D/8jPrXXha12IR9udcXhgIIDsHjjT9RfwT
+	 MSrkEQvf6kVZhUazXeyIi+Fw3o8CKu6GoRHcVVDXqGUvfW/ie/c9iWeK7oRiTRR1hPxkC
+	 JhaZ4dhyDhrT6ro2vhSMAB1nfiiJMq+ZaRDjMDbv8cv48yBEELRVNz1e93vWJEP/ctw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0914D606A31F;
-	Sun,  6 Dec 2026 16:31:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0914D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=fXT3EU2O
-ARC-Seal: i=1; a=rsa-sha256; t=1796574648; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Bs5lmuuOdo1Udox2zh2zKOmhhb82NJ7+bzyGCTmpFAXV8d80pZhkKRUBrRY7vfPaPU0Bk4ANq4kA5fq+IzG0adBlDNIcBSRcL4HdsSHuWtF4G0JuOfZ8gVCfrKgovVKHds7X5U3tuABBuR3uzDTyKGGG8RCI/4VTbIveCDkOqT8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796574648; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=1EBXhdUwiFwf1vM7F7WAstTGZMl9AGitu3n2UwPhJdA=; 
-	b=ZedSKKGUxQc+sWWFMT7n1tdy/s+x7e+pNYuZ1QsT3mPfLJAGyP6PsjLUgPjI7GJfcNF/SHV7reRc0500Y8nX6nyR7g1XlbXDRC6HLyqtBzpTUq6O6kL7z9zbb88nMLlvnERFDqZUu+iZ0VEwipzl8whAawgE8WMAnZqurbb82Ow=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=fXT3EU2OWyGKmCOJJYPl6x/4md877tBdsealheqNMkG9d2cR0Fph0rSsNQAP6cKM/V1WeB/u68xDUOrxKai3EihWhsL5ZOYAcnb70tyc4+786D0We02USq+LZkhbcRXf6/PyBAlEYCsyJWebnthSXaQJHf2Fpxe22+g28k/cNr0=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=1EBXhdUwiFwf1vM7F7WAstTGZMl9AGitu3n2UwPhJdA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796574645718774.1588933445939;
-	Sun, 6 Dec 2026 08:30:45 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Alexandre Mergnat <amergnat@baylibre.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Moudy Ho <moudy.ho@mediatek.com>,
- Jerome Brunet <jbrunet@baylibre.com>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org
-Subject: Re: [PATCH 0/3] Add the MT8196 GPU temperature sensor
-Date: Sun, 06 Dec 2026 17:30:39 +0100
-Message-ID: <nLSP-gbNTJSEwsZEESZ0ow@collabora.com>
-In-Reply-To:
- <CAFGrd9qc_oQzbhr+FeUABx4x=rK=9EZ7HFk=yrenH-WujUePsw@mail.gmail.com>
-References:
- <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
- <Vrdt09nZT2iMW5lPBHQhyQ@collabora.com>
- <CAFGrd9qc_oQzbhr+FeUABx4x=rK=9EZ7HFk=yrenH-WujUePsw@mail.gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id CBF9F1F0092B;
+	Sun,  6 Dec 2026 16:34:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796574891;
+	bh=TvESmfFAejBrlSvC6n4teKj6OM4w8Ufz2OpfQ57OvpQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=hXR/xhJzv8TvMGbOTNIPw3xibw9kXJec95VlU4he/nlYDnCA7DJXn2UrZhKddhavn
+	 L6pLTTVC93i1+ennq2tZxubPVemNcgBXEjOxMnPFEeB/2E/dr7VibJ5FuUsob07DiG
+	 0q2fswgwIQWiLcreFnWjw0d656Tvq6NjJB7FqsIV0bhto/6jQUG1c8xmoXLtLvFuES
+	 67VFMqF024IV1tqPUQ7bJjWHz5DSPrKL2n+SAO497qFZcAmJNo1rFPexCwGHLlGp3U
+	 0Sivt0jr35rRGEenXnh0dLSlm/EzG65TPweHD5M84166ORWzGUe7TQVGP4aS4Cii2O
+	 Xakl/u+8ykgjA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2CAB3507F9;
+	Sun,  6 Dec 2026 16:34:50 +0000 (UTC)
+From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
+Date: Mon, 07 Dec 2026 00:34:47 +0800
+Subject: [PATCH fixes] riscv: dts: thead: meles: run the eMMC at HS400
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,37 +82,72 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-meles-emmc-fix-v1-1-1d532de0fc82@iscas.ac.cn>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QrCMBAEf6Xccw+SUKz4K6UPMW70xETJqRRK/
+ t3Uvu0M7KykKAKlU7dSwVdUnrmB7TsKN5+vYLk0JmfcwTozcsIDykgpcJSF/XG03tgBJkZqp1d
+ B0//gRPuad62f8x3hvcWo1h8Bn03YeQAAAA==
+X-Change-ID: 20261207-meles-emmc-fix-a871a014e0ff
+To: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
+ Fu Wei <wefu@redhat.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Han Gao <gaohan@iscas.ac.cn>
+Cc: Han Gao <rabenda.cn@gmail.com>, linux-riscv@lists.infradead.org, 
+ devicetree@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796574888; l=1147;
+ i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
+ bh=zHTPVE/DIvSTDUGVjJ+q+oTzgxgJakf2b/t/nS2EuDU=;
+ b=BmQspJ3ILzkFOD6IdkFSDrkwVlZ5bqMNam1Kjq1mfQmRk7wjWaivs/Me32E8+WPzEs2nvBh+p
+ rss9W9hYqZ4AyxAc3UXlWBxZ4Aor5m1UBTlGSMns7Bs3X7VobA14hLs
+X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
+ pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
+X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
+ auth_id=1262
+X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+Reply-To: gaohan@iscas.ac.cn
+Content-Transfer-Encoding: 7bit
 
-On Friday, 4 December 2026 12:24:00 Central European Standard Time Alexandre Mergnat wrote:
-> On Tuesday, 1 December 2026 14:10:25 CET, Nicolas Frattaroli wrote:
-> [...]
-> 
-> > ACK from me for the general approach, as for implementation I haven't
-> > looked too closely at it but am wondering whether this also means I messed
-> > up when making the mtk-mfg-pmdomain.c driver a clock provider, instead of
-> > having a clock provider driver suckling on an auxiliary bus there. Any
-> > thoughts on whether that should be refactored, i.e. if there's a benefit?
-> 
-> A split would not change the DT: an auxiliary device created with
-> devm_auxiliary_device_create() shares the node of the gpufreq device,
-> so the clock provider would stay on that node. The two clocks only
-> report the rate that the GPUEB gives, and the DVFS goes through the
-> performance states of the power domain, so the clock driver would only
-> hold that read. The benefit would be mostly organisational: the clock
-> code would live in drivers/clk and reach the clk maintainers, the same
-> way the thermal sensor reaches the thermal ones in this series. If you
-> and the maintainers find it worth the churn, I can look at it in a
-> separate series after this one.
-> 
+From: Han Gao <gaohan@iscas.ac.cn>
 
-Thanks for the offer, but I think the current approach is fine then.
-The clock provider within this driver is tiny, so the churn of moving
-it elsewhere would not be worth the very few times a clock maintainer
-would want to look at this part.
+The eMMC node limits the clock to 52 MHz. The module runs HS200 at
+49.5 MHz. Reads reach 43.3 MB/s.
 
-Kind regards,
-Nicolas Frattaroli
+Run the module at HS400 with a 198 MHz clock. On a 16 GiB Meles with an
+A3A562 module, reads reach 163.7 MB/s. Two 256 MiB reads return the same
+data as before.
+
+Fixes: 8360e1bcc246 ("riscv: dts: thead: add Milk-V Meles")
+Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+---
+ arch/riscv/boot/dts/thead/th1520-milkv-meles.dts | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/arch/riscv/boot/dts/thead/th1520-milkv-meles.dts b/arch/riscv/boot/dts/thead/th1520-milkv-meles.dts
+index 1c9de6b37a3e..f23a22c5d08c 100644
+--- a/arch/riscv/boot/dts/thead/th1520-milkv-meles.dts
++++ b/arch/riscv/boot/dts/thead/th1520-milkv-meles.dts
+@@ -100,9 +100,8 @@ &dpu {
+ 
+ &emmc {
+ 	bus-width = <8>;
+-	max-frequency = <52000000>;
+-	cap-mmc-highspeed;
+-	mmc-ddr-1_8v;
++	max-frequency = <198000000>;
++	mmc-hs400-1_8v;
+ 	non-removable;
+ 	no-sdio;
+ 	no-sd;
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261207-meles-emmc-fix-a871a014e0ff
+
+Best regards,
+--  
+Han Gao <gaohan@iscas.ac.cn>
 
 
