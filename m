@@ -1,71 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525405;
-	b=nescG5+dwuTCZRzZbdFYvVcK1xMts8J00qaXG0qZWInJqdQOMOSD+A1qSepIHzNc4t+l
-	 2MpKLZRfpSt0uI9CxEVCtQKZzwjTAG5UopDXo1uFANGoK+t0YlnnojmlZHxdiO+3aiQFw
-	 MMy9CejMGgIoFkHev+W4o0r7+T41WCoD4ejCE4O375PAjwOif63tPNKL15wt4h8d+nWse
-	 M8zSYClRuCSRTQeBJTbtBOcB19lQ/VDiGl/bhIFmLxcj43VX4DGrYRbLKrZuei79eW/ri
-	 GFrH96bKYeXR78tcT++YkuIJj9uAj/q3omPcnd/ydS4UXBPd9lpj6yOYcsjI/M7/2VA==
+	t=1796525650;
+	b=mEPSkz9uJi+8jJhgbHFDwREcpoalO3G3A/Et9uaaRNCJ7k8ypSEMo5i51hFywe7qLxMn
+	 RsFk8i1K+r37RYUOtQfYzb/uU9lDzGrvnykxvG7/V0vHoxMKn9ZehNMTj72+dA49A/4xT
+	 kv5HGZhU45A1+NkM8Gxsqc3fVOA+y2VCQXngPxh9w2YLAI1gPK9QxIDLbq9JDNpF8aJOT
+	 zYvMNXrsawX1DlWm96KH5cQJ3O0/oHeJLHqFnYFi8pHhk0jf4pm3ELqUq/AdocwrTD213
+	 BvE80tgp2v7eDDaSKOknRiK9JlTnMOCodBuOM+h2tPNpTtjS95hn9BjwjmPYMsLUbJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525405;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=MJJvj+J2OHdP+1A6+nW1uwzhO0t16N+gDcElYJl1cWg=;
-	b=briqOd8XloW4U51E5TSlOPajpFcxxqpFNUkF1OvcuPrAKeZdE9/86ObGYxAo4TwT4Sov
-	 YAkXYxUc9KumDJQJa99nYhn1ajbBSzSiu4W63r3aJOz+YGH/S3B0fuNsmh77DDxxPk4kM
-	 i6DTalIjGyhL46VkgrwmrhwC5YibfLkUoOLR+h1vJSIPphepyWU0cJEjGfb8xJVyXCkay
-	 YFEm+9oxIrSjw6C1Oq/hSqoEK/LBJKkm1+/ZyIwFCs3Ns9ZNttIGIfBiMWoKfMK+vC9cV
-	 MWQOxsuBXaiBo0e5+F8NaLZJ+7Fj5X/iqSz/xkxZ0Vi5NLh4wtxr444lo+q/uGftXcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525650;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Content-Type:Content-Transfer-Encoding;
+	bh=mW197A1TSKgMxQvevl47kSXLdX6MCkYAz6rUa05ZGVY=;
+	b=3IdxXGDNWTbv9qUWfxAO9qMcPmoMPolU6vOvrrk8SPZtmRaAhlaPWwDH6kX1u8lK9hhu
+	 UjIqdZUB7fsCmqR8orgnAE7EmCMN6R/d+dLdq2LYLWAzI3GcMqyIYlUm8lZBnfHAjKbeW
+	 51eJuDXhBDqzgegllGkZWGvvc6tEzuxU0btLKWV/7kSwXUnakoGsTjP+0zg4vUe71Lu+n
+	 C+1QvbNEDJuUXJqzQZusLVe9uDLZ8/FHItlGkvA5cbvrsUhqfk6NjqFLe1r+fquK7mXjw
+	 eDATSW6COC0J1dcUiDUkVXTRROR3UYo+Eha2v4kJ8fgl+RRQf2FfWPSv22SuHORqTAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jOPR1MRg;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMw9iO45;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 176F0606A31F;
-	Sun,  6 Dec 2026 02:50:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 176F0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F66606A31F
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 02:54:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jOPR1MRg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id; bh=MJJvj+J2OHdP+1A
-	6+nW1uwzhO0t16N+gDcElYJl1cWg=; b=jOPR1MRgyASxtIkntaKOP6+y5NtiFep
-	LLW9K3hXWBiQpDnJT9QoIXtWFqRC5CIKC+xdqa8mSazCP07FRzDmpzymtqpf/mMQ
-	wO2DUfxSW/x90LXbTC1Lddbsd0yZtn5AX2CzD4KFMuAMOvUaOHahEyKrjJn28+yw
-	VYmMluRbnfeU=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wCHZiM6zRRr1GHwMg--.48864S2;
-	Sun, 06 Dec 2026 10:49:31 +0800 (CST)
-From: Zunyi Hu <roberhu001@163.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Zunyi Hu <roberhu001@163.com>
-Subject: [PATCH v3 2/2] arm: dts: sunxi: Add AiLian MR-DHV3 board with SPI NAND
-Date: Sun,  6 Dec 2026 10:49:27 +0800
-Message-Id: <20261206024927.8895-1-roberhu001@163.com>
-X-Mailer: git-send-email 2.17.1
-In-Reply-To: <20261206024158.31959-1-roberhu001@163.com>
-References: <20261206024158.31959-1-roberhu001@163.com>
-X-CM-TRANSID:_____wCHZiM6zRRr1GHwMg--.48864S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGFWUuFy8Kw4xur47urW7Jwb_yoWrAr47pa
-	nrurZ5Gws5Wr15K343WFyxAF15Jr1ktFWFyr1DCFyxCrsFqa4qgrWktrZ8Cr13GrWDXw4a
-	vF93uryDtFs0qaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUUhL8UUUUU=
-X-CM-SenderInfo: purev2tkxqiii6rwjhhfrp/xtbC5xth-GsUzTtengAA3o
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMw9iO45
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B4CB1F00A07
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 02:54:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796525650;
+	bh=mW197A1TSKgMxQvevl47kSXLdX6MCkYAz6rUa05ZGVY=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To;
+	b=PMw9iO45IjIzuFA/buMBqWh4nUqNBuxryEMYQgZAUXgbelnN0M5hRVvbaH6NM8QJ9
+	 0XAc4e5/4iz2RLH8M8lp6Y0d0/EnAi1azNMFEe6PoTjgL3hCSQg29RI7TtURWCd1QN
+	 RCx8DTJtfbx1fWBWlFWibJJijvRQZ7K0rCnzKxc7oEmw3To5ErFwljdLtaEePgOe/q
+	 5/QOAthTjNK0KnupBU4ptdaMgVZInrkW9ObmSeg1h0cISIMo0/M45x/kcbSkNnWQ6E
+	 JXCbIqDu8oBfdCzWGYPORGKikx4y0+ayFnF8Oei/pMbmDlX9aktnMq7JivWqF3brS2
+	 /gqwKbAeEBhCA==
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ace304021eso23024111fa.2
+        for <devicetree@vger.kernel.org>; Sat, 05 Dec 2026 18:54:10 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFaThieNAQopHG+4dz4CjRWRqLulJNwk8O6Ks8Ij5/aHudKQMjhYNwIYlShejY1blgMxZfWOfC0o+je@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJREGB9Xsqb6EkQot+fK+d5iZenGa6Ej6DNLabXwPzgb7Wsgp/
+	tmm+20k6CDPwS7zUJU8BJYFNFQitrfLgWF0+9iCINN4h4TRXIVo+uDDLTFjBmMtNsKuD8lrdLaw
+	/es9ODMcjyn9kA9avfjSlVUjDXXus7eM=
+X-Received: by 2002:a05:651c:2105:b0:3ac:45df:83d0 with SMTP id
+ 38308e7fff4ca-3b00406093cmr15641951fa.2.1796525648517; Sat, 05 Dec 2026
+ 18:54:08 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,173 +58,158 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261204171319.745792-1-wens@kernel.org> <20261204171319.745792-8-wens@kernel.org>
+ <20261205120946.6c6c953e@ryzen.lan> <dilqs5wma2ep6p6nplqupy7y67gkvw2m33dkjgwmdhlhhoaexk@j7qnzumexm3d>
+In-Reply-To: <dilqs5wma2ep6p6nplqupy7y67gkvw2m33dkjgwmdhlhhoaexk@j7qnzumexm3d>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Sun, 6 Dec 2026 11:53:55 +0900
+X-Gmail-Original-Message-ID: <CAGb2v65YcKheodEeAL_Hz3w9Tbu7WrLQWKP3gFdokY3dYgL=cA@mail.gmail.com>
+X-Gm-Features: Aa3M54rtXA81u1Hp-6WfKULiPYhQ33U_w7cp2p_x4zc0EhthRUKyJdBP8f788xA
+Message-ID: <CAGb2v65YcKheodEeAL_Hz3w9Tbu7WrLQWKP3gFdokY3dYgL=cA@mail.gmail.com>
+Subject: Re: [PATCH 7/9] arm64: dts: allwinner: h6: orangepi: Drop unused usb0_id_det-gpios
+To: =?UTF-8?Q?Ond=C5=99ej_Jirman?= <megi@xff.cz>, 
+	Andre Przywara <andre.przywara@arm.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Cristian Filipescu <filipescu.cristian@gmail.com>, =?UTF-8?B?Q2zDqW1lbnQgUMOpcm9u?= <peron.clem@gmail.com>, 
+	Jagan Teki <jagan@edgeble.ai>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The MR-DHV3 V1.0 is a commercial Allwinner V3s OEM/B2B board used in
-China. PCB silkscreen reads "MR-DHV3_V1.0".
+On Sat, Dec 5, 2026 at 8:55=E2=80=AFPM Ond=C5=99ej Jirman <megi@xff.cz> wro=
+te:
+>
+> On Sat, Dec 05, 2026 at 12:09:46PM +0100, Andre Przywara wrote:
+> > On Sat,  5 Dec 2026 01:12:57 +0800
+> > Chen-Yu Tsai <wens@kernel.org> wrote:
+> >
+> > > All Orange Pi H6 boards force usb2otg to host-only mode because USB0
+> > > VBUS is hardwired to 5 V. In host mode, phy-sun4i-usb never reads
+> > > usb0_id_det-gpios, and because H6 Port C has no interrupt support,
+> > > specifying PC6 or PC15 only forces unnecessary periodic polling (in
+> > > addition to conflicting with eMMC on PC6 for boards with eMMC).
+> > >
+> > > Drop usb0_id_det-gpios from sun50i-h6-orangepi.dtsi and remove the
+> > > board-specific override and deletion from Orange Pi 3 and 3 LTS.
+> >
+> > Shame that the 5V supply line is hardwired to the micro-B(!) port,
+> > but that's from the era of micro-USB power supplies. And we indeed
+> > declare the port as host-only already, so ID-det GPIO is pointless.
+>
+> You can use/power Orange Pi 3 from microUSB port and use it in
+> otg/peripheral mode. ID-det is not pointless. It's how I do recovery with=
+out
+> network. ;)
+>
+> I have adbd running on the OTG USB port, and this would break it. I patch
+> dr_mode via fdtput during install. Having to patch usb0_id_det-gpios back=
+ in
+> would be way more annoying, since it's not just a string.
+>
+> Anyway, just saying that there's nothing inherently unsupported about
+> having otg enabled instead on orange pi 3. Just don't connect anything
+> else to the board.
 
-Hardware details from the board:
-- SoC (U1): Allwinner V3s (R4054BB 2741), 24 MHz (Y1), 32.768 kHz (X1)
-- SPI NAND (U6): Winbond 25N01GVZEIG (W25N01GV, 1 Gbit) on SPI0
-- Console (J12): RX0 / TX0 / GND (UART0)
-- USB audio (U11): C-Media CM108B hardwired to USB-DP/DN (mic + line-out)
+OK. Let me rework the phy driver instead to not do needless polls.
 
-Enable UART0, MMC0, EMAC, USB host (ehci/ohci), and describe fixed MTD
-partitions for boot0, U-Boot, kernel and rootfs.
+> It'd make more sense to just enable dr_mode =3D "otg" instead. Maybe with
+> a comment. In any case, connecting power supply while having board powere=
+d
+> from microUSB is risky regardless of dr_mode value.
 
-Signed-off-by: Zunyi Hu <roberhu001@163.com>
----
-Changes in v3:
-- USB host for onboard CM108B; enable ehci/ohci; drop ID GPIO
-- Board-local fixed vcc3v3 instead of sunxi-common-regulators.dtsi
-- Drop redundant mmc1 disabled override; sort nodes
+I'm curious how gadget mode works though, given there is no vbus detection
+to trigger the gadget to start.
 
- arch/arm/boot/dts/allwinner/Makefile          |   1 +
- .../boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts  | 124 ++++++++++++++++++
- 2 files changed, 125 insertions(+)
- create mode 100644 arch/arm/boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts
 
-diff --git a/arch/arm/boot/dts/allwinner/Makefile b/arch/arm/boot/dts/allwinner/Makefile
-index 75b2b6a2f7a6..35582b0d8277 100644
---- a/arch/arm/boot/dts/allwinner/Makefile
-+++ b/arch/arm/boot/dts/allwinner/Makefile
-@@ -273,6 +273,7 @@ dtb-$(CONFIG_MACH_SUN8I) += \
- 	sun8i-v3s-anbernic-rg-nano.dtb \
- 	sun8i-v3s-licheepi-zero.dtb \
- 	sun8i-v3s-licheepi-zero-dock.dtb \
-+	sun8i-v3s-mr-dhv3.dtb \
- 	sun8i-v3s-netcube-kumquat.dtb \
- 	sun8i-v40-bananapi-m2-berry.dtb
- sun8i-h2-plus-orangepi-zero-interface-board-dtbs += \
-diff --git a/arch/arm/boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts b/arch/arm/boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts
-new file mode 100644
-index 000000000000..0b8c57f8cf94
---- /dev/null
-+++ b/arch/arm/boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts
-@@ -0,0 +1,124 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (C) 2026 Zunyi Hu <roberhu001@163.com>
-+ *
-+ * Device Tree for MR-DHV3 V1.0 (Allwinner V3s network phone).
-+ * Onboard SPI NAND is Winbond W25N01G on SPI0 (PC0-PC3).
-+ * USB-DP/DN go to a fixed C-Media CM108B USB audio codec (mic + line-out).
-+ */
-+
-+/dts-v1/;
-+#include "sun8i-v3s.dtsi"
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/leds/common.h>
-+
-+/ {
-+	model = "AiLian MR-DHV3 V1.0";
-+	compatible = "ailian,mr-dhv3", "allwinner,sun8i-v3s";
-+
-+	aliases {
-+		serial0 = &uart0;
-+		ethernet0 = &emac;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led-run {
-+			gpios = <&pio 6 3 GPIO_ACTIVE_HIGH>; /* PG3 */
-+			linux,default-trigger = "heartbeat";
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_HEARTBEAT;
-+		};
-+	};
-+
-+	reg_vcc3v3: regulator-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc3v3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+	};
-+};
-+
-+&emac {
-+	status = "okay";
-+};
-+
-+&ehci {
-+	status = "okay";
-+};
-+
-+&mmc0 {
-+	broken-cd;
-+	bus-width = <4>;
-+	vmmc-supply = <&reg_vcc3v3>;
-+	status = "okay";
-+};
-+
-+&ohci {
-+	status = "okay";
-+};
-+
-+/*
-+ * W25N01G 1 Gbit SPI NAND on SPI0 (PC0-PC3). Standard 4-wire SPI only;
-+ * the V3s SPI0 pinmux does not expose IO2/IO3 for quad mode.
-+ */
-+&spi0 {
-+	status = "okay";
-+
-+	flash@0 {
-+		compatible = "spi-nand";
-+		reg = <0>;
-+		spi-max-frequency = <48000000>;
-+
-+		partitions {
-+			compatible = "fixed-partitions";
-+			#address-cells = <1>;
-+			#size-cells = <1>;
-+
-+			partition@0 {
-+				label = "boot0";
-+				reg = <0x0 0x200000>;
-+			};
-+
-+			partition@200000 {
-+				label = "uboot";
-+				reg = <0x200000 0x200000>;
-+			};
-+
-+			partition@400000 {
-+				label = "kernel";
-+				reg = <0x400000 0x800000>;
-+			};
-+
-+			partition@c00000 {
-+				label = "rootfs";
-+				reg = <0xc00000 0x7400000>;
-+			};
-+		};
-+	};
-+};
-+
-+&uart0 {
-+	pinctrl-0 = <&uart0_pb_pins>;
-+	pinctrl-names = "default";
-+	status = "okay";
-+};
-+
-+/*
-+ * Host-only: USB-DP/DN are hardwired to onboard CM108B (U11), not an OTG
-+ * connector. Enable ehci/ohci so the USB audio device can enumerate.
-+ */
-+&usb_otg {
-+	dr_mode = "host";
-+	status = "okay";
-+};
-+
-+&usbphy {
-+	status = "okay";
-+};
--- 
-2.17.1
+ChenYu
 
+> Thanks,
+>         o.
+>
+> > > Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
+> > > 3 LTS DTB is identical, and One Plus, Lite 2, and Orange Pi 3 only dr=
+op
+> > > usb0_id_det-gpios from usb2phy.
+> > >
+> > > This patch and commit message were drafted by Antigravity (AI coding
+> > > assistant) based on the board schematics and user direction.
+> > >
+> > > Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+> >
+> > Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+> >
+> > Thanks,
+> > Andre
+> >
+> > > ---
+> > >  .../boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts      | 4 ----
+> > >  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts   | 4 ----
+> > >  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi    | 9 ++++++-=
+--
+> > >  3 files changed, 6 insertions(+), 11 deletions(-)
+> > >
+> > > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.d=
+ts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+> > > index 0d1a899a7446..a571fb1adf89 100644
+> > > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+> > > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+> > > @@ -109,10 +109,6 @@ &mmc2 {
+> > >     status =3D "okay";
+> > >  };
+> > >
+> > > -&usb2phy {
+> > > -   /delete-property/ usb0_id_det-gpios;
+> > > -};
+> > > -
+> > >  &usb3phy {
+> > >     status =3D "okay";
+> > >  };
+> > > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts b=
+/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
+> > > index 1b2181ce603d..27bba0455093 100644
+> > > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
+> > > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
+> > > @@ -106,10 +106,6 @@ bluetooth {
+> > >     };
+> > >  };
+> > >
+> > > -&usb2phy {
+> > > -   usb0_id_det-gpios =3D <&pio 2 15 GPIO_ACTIVE_HIGH>; /* PC15 */
+> > > -};
+> > > -
+> > >  &usb3phy {
+> > >     status =3D "okay";
+> > >  };
+> > > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/=
+arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+> > > index f77a6c496a75..7e97d72a7bfa 100644
+> > > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+> > > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+> > > @@ -286,8 +286,7 @@ &uart0 {
+> > >
+> > >  &usb2otg {
+> > >     /*
+> > > -    * OrangePi Lite 2 and One Plus, where this DT is used, don't
+> > > -    * have a controllable VBUS even though they do have an ID pin.
+> > > +    * OrangePi H6 boards don't have a controllable VBUS on USB0.
+> > >      * Using it as anything but a USB host is unsafe.
+> > >      */
+> > >     dr_mode =3D "host";
+> > > @@ -295,7 +294,11 @@ &usb2otg {
+> > >  };
+> > >
+> > >  &usb2phy {
+> > > -   usb0_id_det-gpios =3D <&pio 2 6 GPIO_ACTIVE_HIGH>; /* PC6 */
+> > > +   /*
+> > > +    * USB0 ID detect (PC6 on One Plus and Lite 2, PC15 on Orange Pi =
+3;
+> > > +    * absent on 3 LTS) is not assigned because usb2otg is forced to
+> > > +    * host-only mode and Port C has no IRQ support (causing polling)=
+.
+> > > +    */
+> > >     usb0_vbus-supply =3D <&reg_vcc5v>;
+> > >     usb3_vbus-supply =3D <&reg_vcc5v>;
+> > >     status =3D "okay";
+> >
