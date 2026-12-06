@@ -1,104 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796575464;
-	b=JmKFTR8A6QQu/e4Rv8QW4LtyICLXZCmkl2Xp2cVYsxxJRglCNe/4Uu7ExIaXgWtkQ6Ji
-	 NfgmMuiQ/aULNcP9Pmlwq7CMemgQ2P8h21sMuWuRUnGxQbvVX4WhusBfBG4EC69xhUgSm
-	 vk/WxpXVfID8kdn/3J9nUbuxzNntAYCmXJvH8qYRfvoRWOMFwGRw9W5LgvWODEukvQjSb
-	 6fvih4pljyoO0HsqRyHRvTGgRaR7hnELzoFyBqtIfwDjfNdv2VQ9h4WDL+36ESmhtEx4T
-	 eFggY0qL8gwItXRWHgvFSYSTjkQ8yylealStert2FrBjsmeu/0S3OnMYVa5Isa6u1wQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575464;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KbOjVPo2ew5vanI35GN3BGVkCjJ5wi9530CcSIdE2B8=;
-	b=nLAn1ohA2/n/rXE8E79YJ8wDd3gMXyEsTK5sAlPtL/cmBpeIsV6J1x+6doZGNhQ9m8Cd
-	 u3J5NgIYoTh36b5i1R+5jH1nOgd/a2OAAttCGzES8uAWJpylQc6h7zQUMYWc083MQQrHT
-	 4aEbUxO45zq8GuPbnCRTYvdeUNHvGpqFpbwWdaiHx/xRGTrmaJ/KlfcBomoqzy/x9/gfT
-	 6tgC0OIy42jTHJ6rMJjqltM4NQXL3HkctmTqBd+jYgP9MxdAsQsXbOeNfXYx/Ube8awbv
-	 zAVGjEEyfzDfIKCOSJi/xxFaeyk1YS5/FDlRPOzCyQ2ZHFQVS20x1WdEgrtvTY5LHyg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kNQzrgVU;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796575476;
+	b=ZK10yMKjuM/SuH6TYTnDQHDIPt066rFKmg5AHRTAjwJ4kkZIilw6LtlJT+EU5z/vP0oY
+	 qtXYEoXDjXQ99S6r1IiVmsRs2m6HQkCyLuaNWuilHGew7IPbYQ7+HqyFypffN81SyFn/b
+	 D4DnKg6tWzrRXK+t3SOq7fA6GAMWg+ytQs3bd/Vkbe62PsebKBWSxp/73UiIW7AIfzVfu
+	 gIdimRnCT+K8tclhT7LXwCjYjpv87T3WhsTjT3YCTXcASjSoq7WcTBiJETISc+L+DPav5
+	 dt4cs60AMRyQcITNvocJ7bnZ1mcJmK0FE5B6JUqUOOWkB4DyGpu+c+XBHDljNMnf42g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796575476;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=BO8v5plrH58BRbYI2detZo0dybne+jpKHsnK7I06LGI=;
+	b=rYoDVxGbIY3r2f/VqeEujdDfrwX7VlHSnD9zjBRdlX3BgYEM4y2TRCxY6dAfKHRFYvo/
+	 BqaAki2dYiTM0zaWvx1VZtJcTNObqz4Q7Eo2lKJGjBEhY9HJa8cQrvBPKDsvrtgmP2yJS
+	 EDEZ51Nmy2nXoTHo5HNlzowf5Jnq5DFxTZgQmKvGnEuJTJUw2udtXx1qdIRTTi0CxXQMZ
+	 xsuEcHXWA0/QQZM1JhBc/XlS3GqPI0habgdHkNp94qlEZZ6V8SPYMuC21RXgEr+31WiKi
+	 wXiqrfAJc9KxL7LkkPBAOMwZGzjWvsDFfGlG+GjlcIMjYvhHc1R3ZXpy7TuVIsvM0OA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGKHSxzH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2AA60A3829;
+	Sun,  6 Dec 2026 16:44:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGKHSxzH
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796575476;
+	b=AuA/n1DChIaD+Uk+iwHJi4FELWv5DIO4UZhHhouuJphb5EoY/M3ZACfYx5r7IGcMPj41
+	 ko/3wSUNMBRpmAHaUDCDfv7mPolCFtDFR/oHwQoKxs9S+kkFGFOpFsVneIjNjCxHSjs7L
+	 pRQN0bs5QHTlL7XCgY/KrpnhnqHUxnqm8H9qHQIUN/QjHU3Q4WG8kSK50CVl5LJTqbOsY
+	 eiWWfvq293GukEVqnwjdD5dx7ffqzS87rt/YPSfS3r1lvFLak/8JFBHomtl2X0azYWARe
+	 f9/2Kr5W6hDsPl6LaVftFCC5zdGNFqOZz7sQTHs+YANReP03qwYUKj/W2IZCmfGLb7A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796575476;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=BO8v5plrH58BRbYI2detZo0dybne+jpKHsnK7I06LGI=;
+	b=LsIIUQh6E6dZFKACS6O6el/Cj5Qs414LvoyHGgtTmW5KESh95Mw4/p3QsA7rMbgsrm2P
+	 OTrXzSz5YkoiIAJzwgJpA4/mNydK3Ys6cNoDS86XwOWmiuBtDttTeIiu6+M6N5rV0fAbu
+	 Qp5lZRnqn4I06S0Jaxl2DTohg6SMJV4ewgJqkCVb9/WC1tUT5J+I32KKotb/uWzWMd+Ll
+	 FHvPfB830vSkotoxe+wfMA5TUV7dZGsTWNX93g0U5NxxofvxyxWbZddnEDcqaUSv3jTe1
+	 RFcHAZzz8Kb5nDqpeggKz+ZebKxJH2XS1xUCyzdpi1vlWM0e4abFgoT+em4GvV8Gbow==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02FA5606A684
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 16:44:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02FA5606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kNQzrgVU
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5276c2a802so157549766b.3
-        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 08:44:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796575462; x=1797180262; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KbOjVPo2ew5vanI35GN3BGVkCjJ5wi9530CcSIdE2B8=;
-        b=kNQzrgVUstBGR4mxRst8ju6SFoQT2XEDHomux1O31jEbkV6PdpcVLQLSpBzCPLo9bG
-         UAimHHtCtbbUUGBE+O4eAubHDghJh3KtJAgRrkqlztdvtU0mJkD9ZqUsn6TGqru/uGhO
-         U4Y6KoGSNbgBKm5nPXS4d+riCxIfpCUkrM3XctprmgBganJX/sJMuwiDWrwXgTV8g6km
-         s9EYI30F3R98nzgiHiAKdtdG2uRtrqf9b/6thmd2sZrdO98n/etAAnE+wQURh1vlmrq1
-         UtUbQWb96TBT9knoQv8B/cLfPpfBwmGE9mDQgVNfW5HrnPf1KcsMh1l9cxuSY9/94+ji
-         xaNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796575462; x=1797180262;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KbOjVPo2ew5vanI35GN3BGVkCjJ5wi9530CcSIdE2B8=;
-        b=vrgav6QIYw/klmU8Q2rwn0QR6E3WKfIXf5xT7hoxLHtGv9j1ftcUVKds3j6FMtj1pJ
-         6xrLwuQD+kXIw43aD2VMp8hDfU7omMwiKTCzbBIyAPkCGviFFmPOq03HKmrtPAjKJnKt
-         wHHOSwXVu8tKvpzxvHlwrKc1INebqw83mr4WHDh7QhwVcz6LFX3FAqMBn6ShdwAmEqVL
-         N6AYk6Hf68W34YHNWbPn8K50sbVFgduoZ+0fY0xQnoqRyGgEvPozp81RiY7mAkVtUhDU
-         MYWfgq9Iet94dBJGa5M3ARlrRaMZE4PvwhCBbN09tcuXt+MAWXqbQaaK6emQDqMkc2uS
-         6zcg==
-X-Forwarded-Encrypted: i=1; AL+hErH2CbHEXrIldCayp3OnlUt/yHH4jFzTWy78+0xveCZb/0gVSYS6Va2QChYLMe7Pm84DnJ229n9HjX/W@vger.kernel.org
-X-Gm-Message-State: APuU4Z/a0M8nFXWXCvnjPWBWZ5BH47vjRkfgPsapwgFNHaAuGSsHO3af
-	omtEarfNx7a/fZhcz7dMn3UjwW6cR43JAwAe9WPU/PcjFfq3qRNgV3ej
-X-Gm-Gg: AZFdTZfiWsDgP3w1bcrYft9/hqSl7tIMS19O61p08DZnR2YpBrxXXCYtRPc9oo/epjx
-	4k9wX9AlDsYE/qGhjGHdw66vhc6ZdQaD0j81bhS/91YnRkFgf+u5wRF0Hi0boq1Q5AYh4etOu7y
-	fqrWQXaig2M4WkwA0m8wCMaSSNKPNUXMITmPNLF3W3ORiTTPOOvGPbvyF0RhVpVjQ/LfigO2k75
-	5MKpDAdeJ/Erv7F37SP8t9yDzSo06tTgdJryvyFpRNFFzQIuEVShfvFntQIedy2GiaHvWPjoO1k
-	tk+ua9MfIaNTKWUymWHN2zyt+CMym6hiBMzeyscs+dG99WqGvGwl8NVr99PgM5DdRwaCjLcWjQW
-	bIL+ttmvgR48EkH6Qyz+IrbHld55xfmgrpoo7rvOVxtwaby67DhEbXqLVvWzJkRFq/JwuKoI8Or
-	2L0Q3hCqBpc+UJw+UnyvrCm3yZ5vsjP+w+F/9JIbJX/PD+fUhk2wsFYNcPBtgRx1cSi+jJFBhGs
-	82fS3suPWht+FUFdN8opcOLj6d6zKWea3y/zmTxQTvqOyCBC58Fb4rKMHHz/iTDa89Wt+cNOexe
-	elaPHa685jUPkSMjDZQGS8g1exIl4mr29kltXvssiL9HUg4=
-X-Received: by 2002:a17:907:60c9:b0:c51:282b:5489 with SMTP id a640c23a62f3a-c5261a3985fmr488732366b.3.1796575462229;
-        Sun, 06 Dec 2026 08:44:22 -0800 (PST)
-Received: from localhost.localdomain ([195.155.168.196])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b724esm348230866b.42.2026.12.06.08.44.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:44:21 -0800 (PST)
-From: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>,
-	jic23@kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	crofts@kernel.org
-Subject: Re: [PATCH v4 0/2] iio: proximity: add Imagis ISG5320A (Samsung Galaxy XCover5)
-Date: Sun,  6 Dec 2026 19:44:19 +0300
-Message-ID: <20261206164418.1881017-2-tadilhusrev@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <axPwm2b85mMpF6CD@ashevche-desk.local>
-References: <axPwm2b85mMpF6CD@ashevche-desk.local>
+	by smtp.kernel.org (Postfix) with ESMTPS id 757B21F00A07;
+	Sun,  6 Dec 2026 16:44:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796575476;
+	bh=BO8v5plrH58BRbYI2detZo0dybne+jpKHsnK7I06LGI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=oGKHSxzHsH+P+yfF6Qd8XffpcXWy9jhONEeXYRxNzJjwyzWYbqZXFvV4ib4dHq7wV
+	 WcztiFTEcXoAsbifSVuVo8YTSyn/YR/IvxcvNNDnmW/J2T+lxXE/oXRED7Tkztr0Oe
+	 6ujCoh+7wHNBPGC21Lrmz2bXl58+qi625wjsbh1TSelryBqN7CYBl1Ee5mgB6grKcf
+	 kZZD5jbk2hCrJVej6iB50mC8//V6whrUEMQlGUj11TxsapxmZztyYBs/RKOh85wDln
+	 n7uTf8JDcH3j9M6a/3fQu015V5Aj9jx1z/GEw0nHdF+WJP3Fwf9VxwZQL9r3iNRu+S
+	 cIV2REy5AEvpw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C546F507FE;
+	Sun,  6 Dec 2026 16:44:34 +0000 (UTC)
+From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
+Subject: [PATCH 0/4] riscv: dts: thead: th1520: describe the CLINT as
+ ACLINT devices
+Date: Mon, 07 Dec 2026 00:44:19 +0800
+Message-Id: <20261207-th1520-aclint-v1-0-44c738580a61@iscas.ac.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,46 +84,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NSwqEMBAFryK9nkDS/nCuMrjQ2GqLZDSJIoh3N
+ 36WBfXq7eDIMjn4RjtYWtnx3wRQnwh0X5mOBDeBASVmCmUufK9SlKLSIxsvsqZIUCPJNI8hbCZ
+ LLW9371c+7JZ6IO2vyGtYmpdw5F/tOE4cluj7hgAAAA==
+X-Change-ID: 20261207-th1520-aclint-6d942c2e0573
+To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Inochi Amaoto <inochiama@outlook.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
+ Fu Wei <wefu@redhat.com>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>
+Cc: Han Gao <rabenda.cn@gmail.com>, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
+ Han Gao <gaohan@iscas.ac.cn>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796575473; l=1341;
+ i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
+ bh=mDNDAhBpPB6krtZbqRXOOnxIypauo6FighBhCvJmlNA=;
+ b=ZA98LF4b5k87VCwGUWGu7LhUWnOWE1d03s3goI08EMzx1fDC0jQ3UCNBdECu8vJOP7C9ciNJ9
+ KdHjMbGor0MCfrEdTuwexmR6d/ceFfvh/I0CV/27BiMOktXT31M0QUg
+X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
+ pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
+X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
+ auth_id=1262
+X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+Reply-To: gaohan@iscas.ac.cn
 
-On Sat, Dec 05, 2026 at 01:08:11PM +0200, Andy Shevchenko wrote:
-> > Andy asked on v1 why this is a brand new driver: mainline has no driver
-> > for this chip or its register map. The two Imagis drivers in the tree,
-> > drivers/input/touchscreen/imagis.c (IST30xx touchscreen controllers)
-> > and drivers/input/misc/isa1200.c (a haptic driver), are for unrelated
-> > devices, and the SAR drivers in drivers/iio/proximity are for chips
-> > from other vendors (Semtech, Awinic, TYHX).
->
-> Right, but sometimes different vendors doesn't mean completely different IPs.
-> Have you checked for similarities? (I think it's implied by "mainline has no
-> driver for this chip or its register map".)
+The TH1520 CLINT uses the T-HEAD C900 ACLINT layout. Patches 1 to 3 add
+TH1520 compatibles to the MSWI, SSWI and MTIMER bindings. Patch 4
+describes the CLINT with these nodes. Linux then sends IPIs through the
+SSWI instead of the SBI.
 
-Yes, I compared the register map and the programming model against the
-existing IIO SAR/proximity drivers before writing a new one, not just the
-names:
+The SSWI needs firmware to set MXSTATUS.CLINTEE. Guo Ren's series drops
+the CLINTEE check from the SSWI driver and adds a C900 SSWI compatible:
+https://lore.kernel.org/all/20261129-sswi-v1-1-003d9b8b9588@kernel.org/
 
-  - Semtech sx9310/sx9324/sx9360/sx9500 (sx_common core): status in
-    STAT0/STAT1 with CONVDONE/FAR/CLOSE as an IRQ mask (BIT(3)/BIT(5)/
-    BIT(6)), phase- and PROX_CTRL-based configuration, no protect or
-    soft-reset handshake.
-  - Awinic aw96103: 16-bit register addresses (IRQSRC 0xF080, RESET
-    0xFF0C, CHIPID 0xFF10 reading 0xa961), configured from a firmware
-    blob.
-  - TYHX hx9023s: CHIP_ID 0x1D, PROX_STATUS 0x6B, also firmware-driven.
+On a Milk-V Meles, the kernel uses the SSWI for IPIs on all four CPUs.
 
-The ISG5320A matches none of them. It is an 8-bit register map with a
-single IRQSTS byte (CLOSE/FAR in BIT(4)), a protect-unlock handshake
-(write 0xDE to 0xCD) and soft reset (0xDE to 0xFD), and a two-stage
-coarse/fine (CFCAL via SCANCTRL1) then baseline (BFCAL via SCANCTRL2)
-calibration; a sample is a 16-bit CDC value and its 16-bit baseline. None
-of that register-level behaviour is shared with the Semtech, Awinic or
-TYHX parts. The only thing in common is the generic "capacitive SAR with
-a CLOSE/FAR interrupt" model, which is already abstracted by the IIO
-proximity channel and threshold-event ABI this driver plugs into.
+---
+Han Gao (4):
+      dt-bindings: interrupt-controller: thead,c900-aclint-mswi: Add T-HEAD TH1520
+      dt-bindings: interrupt-controller: thead,c900-aclint-sswi: Add T-HEAD TH1520
+      dt-bindings: timer: thead,c900-aclint-mtimer: Add T-HEAD TH1520
+      riscv: dts: thead: th1520: describe the CLINT as ACLINT devices
 
-So there is no register-level IP to reuse, which is why this is a separate
-driver rather than an extension of an existing one. I'll add a short
-version of this to the cover letter in the next revision.
+ .../thead,c900-aclint-mswi.yaml                    |  1 +
+ .../thead,c900-aclint-sswi.yaml                    |  1 +
+ .../bindings/timer/thead,c900-aclint-mtimer.yaml   |  1 +
+ arch/riscv/boot/dts/thead/th1520.dtsi              | 29 ++++++++++++++++------
+ 4 files changed, 25 insertions(+), 7 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261207-th1520-aclint-6d942c2e0573
 
-Thanks,
-Adil
+Best regards,
+--  
+Han Gao <gaohan@iscas.ac.cn>
+
+
