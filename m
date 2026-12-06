@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796575477;
-	b=etXGpCn4EwH2Z8sAdZqojL6eKqYM7XeOLQkYrHbFz6dtTGYGAfayyxYytA8Xr0RYzLyT
-	 0lRXOQEmf9fjLLVJWZagJx77CHmv02KXw4Sn3lQTvs0mKtmWD3T7Viyn/K7wJDedkl+MI
-	 vjipohQkHOM9LbcLh1ZS6f7XfO9VI+rUiXvSCljv9kmJwCIUrpGiDVsBxQyJFvihDFOHc
-	 8tKSoSTOG0R32eQPkdOb3onZtka9Vv/XFeG0ZOKZp4uvGu5upLYHds4nVIGBqkXmgCVo5
-	 dguwufD66DHu9QQ9swU6T1LGXcxTtiDNMmUbQmPNASL2JByncIwLZkJEcME881ApdwA==
+	t=1796575478;
+	b=fbGOqt/2lNFR1zR3jFNILvIESOR0jJGyQ5idWewCYIWQHCSvfYWqZ5m0nu7/PHLmV9A3
+	 hNVy3fAp8RRUj8f+tW7tmfU7BapcPrtFY/9NXPAn8Qy9CXSYrnmVLFGJL2IZ1wVSLy6Lg
+	 Jr7qOGIj6D9T4WrMeHlaAIyKc85HfxrMneNiJNvqdBqoI6i/BYWkr9Ujpv8Dft40LBspY
+	 iiI7HPVCYUUy6SX0DsbG9OKB4pyqq1JEaVEiczUaTfPtFgfbbrewfbQmcU80KVNpRUY1w
+	 Iqh9lbEfBFw28t3a/JgjCQgrmL6446ao/u+DUESimWxJm9OUKYt5rpnWbMazI8yGtQg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796575478;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NjLn3EFtm/DxdOfb0Tb1ZE0447MN7juHcrGGg7x4Xyo=;
-	b=GITb0DcdnOH5Omz4RpVnM6ipNBL7aQupaUAqHB5aeEEa7U9WD3bjBhztFyv9DHTnXUNR
-	 mJFe6/tjbuy6WKV7TePHa3RxIMXFIQ7nVTKK/f37N2tWyLd0LA9oFawCHgfmfPu2rwXpN
-	 DCaZ6GS9r3qn5/4H/y2Y0cCXAYDwsCwiYmDVj0F5oOx+0mZfsU13icmPF9S2Ph8z43cET
-	 fGMQB5JoBaUmx7mpwUcBqZffPhRnDECYEQVZ+G7AD0IGGHM+bS1qaMYPNJvJXfsalyfZR
-	 sF66A/1c6qq/+iw+2WzNN7ND3PKr4PcPK4Ix5yoZXOksKZj//lEsXKDDKpJ/OZ8s4AA==
+	bh=Jsmq98N4nITlfT85XBaGfHSMl2fZDX9GdNIEtkiQJV4=;
+	b=2kAlJ+2Lt/mucnhu/3l9kKVN7Q0RCb4r49hOay91nJlJjGUbPRCiI0Qa0YKGNacdPMQ1
+	 EMjOdQ8rkSJPHjh7LvvdLlT/I1Rd+dHa+/VyS762ndqjmmykMBivZ6wQSaZtVxcRbHbCh
+	 8/WHb/6jpekcOJWaM32fB+ainIcNNyrU2GVKkVgw5hTT4DEaKhAJNBnSFl0mXyJn2kHug
+	 VPTAhN2RADE7gLeoNB0R6FPSkggz9wRUo3DKMXiDwBOP8RgUNpECiB3Qm9tvuD+F001PQ
+	 K+Op2kn5MqjmlTl3RIt143SCl5P3Ilxs97np1BKZXzTyDFzUc4VQDKbcJzd6QREUAtQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DA4UIEhO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5QXVipf;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF7F60A5BC9;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC06460A5BE8;
 	Sun,  6 Dec 2026 16:44:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DA4UIEhO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5QXVipf
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796575477;
-	b=aSqMvmK765folxg6cYV74Trta1i9LRQCkMNp88lafkd4SkfRfQ/ctJzarhUeh2PPxGAd
-	 lEsPjZS7I1u+tei9spMrzYNpt9+nbZCcb5n8ylSVALKYA1VoSNEcnoBfsUxr1gY/EUEpX
-	 hUbouxZDzCdl/MBBoIdNA6yni9sAcJHqeqJJyeFqxDgGxcLfVDYqoue3Bklg+ZYTG8iNT
-	 UDVOHRwU4zu1R87fGYT6UTUBNxutN7mIgBqBquoZrPjrjyqt27Zxi4aFRstJIdnFglWyF
-	 E5rI0w62NrTuLDGrsmgMlv22RpAie58DFxohRn26jJ97m0e9MRXtsz3EoPa9DBnoKnQ==
+	b=g23PWvJM5TmhrLh9T82zaHilEeveeWQT57oGgAshUKY/dElTOhug3hT6gBITXByhXkn9
+	 QgpyyUYNvGnMOquIHD+XRgTvWZ+7xAnzueCAo+OT3C6bLuG+RZSeX9++wfe1Mw+ueZyW4
+	 QF8084xHTF7/vcSS8fc9RoJfECoaM0+ZiUOy/nqbOiaOjK11XymCUgFIm5wpRyoYiBpVb
+	 31RjMUCXYs3UiVBg2iSHiYNRlcZKC39P/uGANdXTQahtzH3LbqgTOW/IE1IoUHhPJPbC4
+	 5EddzwawmlKEbulk3eoyvNuu82c2ml+tWBJ75T7AxRBhsZs6trUOniTtLp5Fyvlz9FQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796575477;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NjLn3EFtm/DxdOfb0Tb1ZE0447MN7juHcrGGg7x4Xyo=;
-	b=aY6vSO2oal+vg86UUJp4dAqfhybXqV0+qJYo6VJHyOUYdQvvwdUijL5Ms1mxb+6dmGGx
-	 A5LNI0IyyITtuAYoSLP/ZoQIwCiup292OW52woneFqr830cQ7KYwPENw7o3gvk/aDxwkf
-	 dx4w1+qB64DjaUNCQO/TXw8hSrZV91USUuhk4SJrzwMtzGsMvqOWhHdVeJymQqLeqFlnN
-	 1CBEasroTOqtpY7FIwN94JpkhsvwZ4kKsXutFJ/15jmwgWm0Zqj7BqDuzXQ5Ev2KwmXBi
-	 e2bhZlurBWT80rYSoft0uePzNoiEEA0kF5jm1HrxUXQbxwQpC0LBJftonAnT0mgTO1w==
+	bh=Jsmq98N4nITlfT85XBaGfHSMl2fZDX9GdNIEtkiQJV4=;
+	b=KUzJCnqJeG6lowIypyevslsdb15zSCmhFCCzUAMKuzMGg/uo9MvH3pGAG0ieSgH2E/p6
+	 I8jTYU3/vE819Ic4g486S/ffDadi61AwcT798zI4ZxQGcrxM/7vOvpmIxSUPmE0mDy0jS
+	 a4VfI2JgHsKKhh12C5ZnYarTXWyuRKF6x50MGNhmugu/JHzLDFAbYUO4tlH6SGjyFtSfS
+	 TRiDhVN6Zm+ahbgRAtDRkhs6EbVNm9uLN/yj+Gq0HUilOhGvIL7piREvme46mkW72+6eY
+	 SoPsJM3b+IiEtq0gXbmqWRt1dvYoQbDYVbPRNUQOOxdUs+PAyhUVqfB5CMkPV/TTriA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F2B5A1F00A12;
+	by smtp.kernel.org (Postfix) with ESMTPS id C65B21F00A1D;
 	Sun,  6 Dec 2026 16:44:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796575477;
-	bh=NjLn3EFtm/DxdOfb0Tb1ZE0447MN7juHcrGGg7x4Xyo=;
+	bh=Jsmq98N4nITlfT85XBaGfHSMl2fZDX9GdNIEtkiQJV4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DA4UIEhOwrdTEtlb3SQ2JVG9hI7Nxh+oJ8EsOhXR7Jw3HHEzMxOoX9MKE/gn9tF38
-	 Lhplrt4ddwwkoxE3Fk+8VPheIV+9CWtz1LgpWtguR6zEo+/QHhTFzcR5CAUwjf4G/i
-	 P/f3H77OqPhPO657OM04VcUQEqugL3Iew6hQNCsCw5qeJ3viZ7AGbmtcQ3jSRdxb53
-	 k90PE97tNEaZuKKzHrEiK4ni0Pf7pVexP5bQlz1lfHWzP6M/WgZwN8nTjxlvZNKK2D
-	 vGvrmaYxfnMLEXY9BMFagjFKEIJlnwOLNZZ/M2G6jnBPcYM+dA19D+HAXtctOplqqA
-	 EwWf8axP+ubYQ==
+	b=f5QXVipfaCzW+SjJe0EOjE+zTX6W4QuXktibgZZEV/D60d+s+jURmFE+R8SYxrnW7
+	 2lLTTcn5yAM6m9ssniyvNoWgaaEFZAYVnlx5BiFjXytfdMgOvHgdGZAnd3H/W5sPaH
+	 cm6CKkcEmXNodnpVlDICYWuGNlN19m5/oxjVJzr9wzir/d/0jbXj4uBbiez2l0dDaf
+	 5RD4ha0FbuuhBi5sMWJrkPDDqAhKJNSKwGmC787Sq/D9PVJBguFE4SdqAvctQL+e9R
+	 ZqZ4FgPssgJ/TZm0IP/va/YatoWZvsiAwlSHa6Zm814EbNTd70plSIv4tNNEZDDZBm
+	 q7F1bwg43EGEA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 791195080F;
+	by lkml.kernel.org (Postfix) with ESMTP id 4DEDC5080B;
 	Sun,  6 Dec 2026 16:44:35 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Mon, 07 Dec 2026 00:44:23 +0800
-Subject: [PATCH 4/4] riscv: dts: thead: th1520: describe the CLINT as
- ACLINT devices
+Date: Mon, 07 Dec 2026 00:44:22 +0800
+Subject: [PATCH 3/4] dt-bindings: timer: thead,c900-aclint-mtimer: Add
+ T-HEAD TH1520
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-th1520-aclint-v1-4-44c738580a61@iscas.ac.cn>
+Message-Id: <20261207-th1520-aclint-v1-3-44c738580a61@iscas.ac.cn>
 References: <20261207-th1520-aclint-v1-0-44c738580a61@iscas.ac.cn>
 In-Reply-To: <20261207-th1520-aclint-v1-0-44c738580a61@iscas.ac.cn>
 To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
@@ -99,11 +99,11 @@ Cc: Han Gao <rabenda.cn@gmail.com>, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
  Han Gao <gaohan@iscas.ac.cn>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796575473; l=2001;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796575473; l=924;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=RypsdHbBDD9rLsMC9iUHanfRhguKiVYYYSfjdptG+zs=;
- b=h6IsKCnPM8mbzxe4s3YRAfShKqD+ymHHxr9Gqpbwf/3JgqWxaf0OOkeVWA1xkmbjCHjCcrq4e
- KU/jS04HW/wCiWfdS6G5UJ6wXSK1nbOowHeBXrajMeg5w+cCY9dbcHx
+ bh=udZypikmOCvwGpNdgKatUL4AP4Cd2AkXMBp9ya7XAZU=;
+ b=h4rG0NDMcowHyjCxkrtExbagxv4K3MkH5VwJAeDiDmbNDc3NLEdbXAELul4nlEVO4kGfrGOD5
+ upGvbHfDBKJCzgkBUOUVPF1CDZf8hWjTZnjkH9QUk7vn/r2dmqERUmW
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
@@ -114,57 +114,26 @@ Content-Transfer-Encoding: 7bit
 
 From: Han Gao <gaohan@iscas.ac.cn>
 
-The TH1520 CLINT uses the C900 ACLINT layout. Describe it as MSWI,
-MTIMER and SSWI nodes. Linux then sends IPIs through the SSWI instead
-of the SBI.
-
-The SSWI needs firmware to set MXSTATUS.CLINTEE.
+The T-HEAD TH1520 CLINT uses the C900 ACLINT layout. Its MTIMER
+compares are at offset 0x4000. Add a TH1520 compatible.
 
 Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- arch/riscv/boot/dts/thead/th1520.dtsi | 29 ++++++++++++++++++++++-------
- 1 file changed, 22 insertions(+), 7 deletions(-)
+ Documentation/devicetree/bindings/timer/thead,c900-aclint-mtimer.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/riscv/boot/dts/thead/th1520.dtsi b/arch/riscv/boot/dts/thead/th1520.dtsi
-index b01a94785d87..7ef083909442 100644
---- a/arch/riscv/boot/dts/thead/th1520.dtsi
-+++ b/arch/riscv/boot/dts/thead/th1520.dtsi
-@@ -280,13 +280,28 @@ plic: interrupt-controller@ffd8000000 {
- 			riscv,ndev = <240>;
- 		};
- 
--		clint: timer@ffdc000000 {
--			compatible = "thead,th1520-clint", "thead,c900-clint";
--			reg = <0xff 0xdc000000 0x0 0x00010000>;
--			interrupts-extended = <&cpu0_intc 3>, <&cpu0_intc 7>,
--					      <&cpu1_intc 3>, <&cpu1_intc 7>,
--					      <&cpu2_intc 3>, <&cpu2_intc 7>,
--					      <&cpu3_intc 3>, <&cpu3_intc 7>;
-+		aclint_mswi: interrupt-controller@ffdc000000 {
-+			compatible = "thead,th1520-aclint-mswi", "thead,c900-aclint-mswi";
-+			reg = <0xff 0xdc000000 0x0 0x4000>;
-+			interrupts-extended = <&cpu0_intc 3>, <&cpu1_intc 3>,
-+					      <&cpu2_intc 3>, <&cpu3_intc 3>;
-+		};
-+
-+		aclint_mtimer: timer@ffdc004000 {
-+			compatible = "thead,th1520-aclint-mtimer", "thead,c900-aclint-mtimer";
-+			reg = <0xff 0xdc004000 0x0 0x8000>;
-+			reg-names = "mtimecmp";
-+			interrupts-extended = <&cpu0_intc 7>, <&cpu1_intc 7>,
-+					      <&cpu2_intc 7>, <&cpu3_intc 7>;
-+		};
-+
-+		aclint_sswi: interrupt-controller@ffdc00c000 {
-+			compatible = "thead,th1520-aclint-sswi", "thead,c900-aclint-sswi";
-+			reg = <0xff 0xdc00c000 0x0 0x1000>;
-+			#interrupt-cells = <0>;
-+			interrupt-controller;
-+			interrupts-extended = <&cpu0_intc 1>, <&cpu1_intc 1>,
-+					      <&cpu2_intc 1>, <&cpu3_intc 1>;
- 		};
- 
- 		rst_vi: reset-controller@ffe4040100 {
+diff --git a/Documentation/devicetree/bindings/timer/thead,c900-aclint-mtimer.yaml b/Documentation/devicetree/bindings/timer/thead,c900-aclint-mtimer.yaml
+index 082378b04d72..0502273c41ba 100644
+--- a/Documentation/devicetree/bindings/timer/thead,c900-aclint-mtimer.yaml
++++ b/Documentation/devicetree/bindings/timer/thead,c900-aclint-mtimer.yaml
+@@ -17,6 +17,7 @@ properties:
+           - enum:
+               - sophgo,sg2042-aclint-mtimer
+               - sophgo,sg2044-aclint-mtimer
++              - thead,th1520-aclint-mtimer
+           - const: thead,c900-aclint-mtimer
+       - items:
+           - enum:
 
 -- 
 2.55.0
