@@ -1,110 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796576285;
-	b=tVIHjW9bNEbQnQzhYJ2VvAXn7p8DW6ADuTqzlhazmzJe0XiTMeKD0F/wvPjdDl6Dlgbp
-	 uAlTbLBMAx5HkpkA3sEKCTtxTE7Gc3VeSE2Bv3wKupPfi7nHIZtdt+2Zhjc2ZCAZX7e8r
-	 esmJF8ll0ul4owJy6kkKrQQ4GwoShcCwXIi48oAEHAg6l9uNxj+fL22doVDfpR5Y2Pa1k
-	 ChPqqjFVhYjpTmvq2RLLmftyID3630+CkemiXZidywWDMLmtdVoVeWEvRISVakcXHzcqe
-	 cKwScOshhvBTbeRIKt962zAOkHJmNiUsU2UBnscKRDGJDrSfnjYHDKlP5J4FBN4BoQA==
+	t=1796576592;
+	b=WOdDpVmbDeRw5ImszyxQjTOkdXQOMBJD02/Lgx53BwHV4Hulvmkolbeazjk+z41dr4xT
+	 uHO5xkEh3unRkzd/xvFGS0uwmPCiu9+etrgu67OlFXEoNtzmBAEp8kYabbHLhFhgKcIBx
+	 FatCbq1gxZaI492k6rg4mCAjXF7Uo17LcBODJWr/AcX8ZoqJJdsHdfQAAc+gpf3QxK1xd
+	 6JuwduhxLNWtoOzoG3zPPmaPKTvBuHwrgp8NS75gJfpanxwkaCd3fzJgV33dsbSo/Pxko
+	 PVTRsY0pm5CdOOyjBSG4o/wSFmZxBvFxH5mq5dRK92/2XuQ5WgFSWnWJT/FswfCsDZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576285;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mB6GhJHGOYOKNvUA/VynEWph9CTeDYJXMsZCaGC/kGE=;
-	b=1YhzfCwSlGh5xt+/xVCtHnxYvx9BHX07nuh6FyiKPgQxeZpvBs+5tfBCwJrMXeGWuDUx
-	 Xtrw0VEL2Sx1bTCldno/ANuxt43dbkD4VerA+HLB0NYILrMnlTlPe96X1jl7hJWQfZCMW
-	 CABUbXW/BMC/6X/vQbifRMwST9MrQQsgeJJCmfCE6/uldMU9h5GH7iBqVFsJPlwIpBLyC
-	 doe7Q7FzKGmOzcEsyi8jMX1Esx9rnDdQZRzgH8DREhJupXEuZ1QhFXkb5Hnr7MFJ+hGlt
-	 wNlL5OXzcLZ2ky1V1LXuMXOov7OiiVMFHh9d/zviY0S3aiw7YXl1yS4o4e6IWq8kBjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576592;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Jk0bLNgl1+yZdyD14VWlt6lQVq/C/AvudRR3WiUfQ58=;
+	b=E7JCveF5vE3L1FVAWq4tKsJpwcr8oC8SIqINkqqbviERgcXnlh2IFjJvfHJ0/USPuPfa
+	 QxC/vocLeG/QIH9atRw0qKt8PMJXDKR6oVd/bJr5elCQ1VaC88M+aolmtOLk19DUr8KJ4
+	 BQLc1PT/YPb0E6MCLDmIXBCJGkdlq9z2hZXgL8BwtgwtCbrE4ch9NVPqDp6HY/lsHxj8P
+	 PxvTTTMZ9GXhhdWvXWVjT3qvV7J4wDE1pH80feAdhQdc+ivZ/WS/S34XPwXWDoLq9Z+Gf
+	 6VPD+mJHDEDM5mIIjKqsST35brrV6cXL87YCmd6SpiVHDKD+V+t3y+Ui5vShqK106fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rX5WzSxs;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kwc5i13W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9FD6606A31F
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 16:58:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9FD6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34354606A31F
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 17:03:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rX5WzSxs
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so17662315e9.2
-        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 08:58:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796576283; x=1797181083; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mB6GhJHGOYOKNvUA/VynEWph9CTeDYJXMsZCaGC/kGE=;
-        b=rX5WzSxsGYYbS6GoK5GWYGlBsGdK19+Jlacx05YFZ5ihKYb0D0svFhbzMKInuWxFJ8
-         nUh/KneVI8r1hKVue+u6Ctk0yMTZlfYnjKUk9xd9f9wv/SqbTghL7fLaRVC1AsVktw0C
-         x9SgCtnhZq973VocQfLZ44XN0TNQAsKTmTBnxD4ng+oJA64EN5VNET7mW3sGmUAhRW9F
-         Q9rsSLj3hMDx/EyLZFIHeYnOl0NOne61dGzz1akpYzYtXufUojNjgepX9QvHB0k8J6Yz
-         pMZMf+tEb86vTSrfARo4aBpCDlLEAUa0+hSCXVZ11hNdO8qfn8XxlGcN17WMENOdtxm+
-         vUSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796576283; x=1797181083;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mB6GhJHGOYOKNvUA/VynEWph9CTeDYJXMsZCaGC/kGE=;
-        b=vFLoHDsKhmhAaVzgw7RXPyONQ1h7k5lf0NFLUK7t/Un0nLAmA9jJRLhk0K16JJNA40
-         h3hyGwbmj+cA3Nzj8ixyIzLGS0CryU4YTTZifYlM9JHErVjHRh0gbsiqJFzD4cZRw4DX
-         n2lfSLrzJtN3KEde+wLg7G6aedeAdLv4tu/IOgZiRMtmPyy8Z3F7XCfeDOoCQI8B1kWp
-         t9l/L9bvHtAPJajwJwdjgRJPHf9qo9ouF0c0TM210lh5BtlBBm8rnp2exGPgRHLZY1YJ
-         YmnCzIZuO8NRIy8/toxXtBoDqfLEe0ATKzCQpXitERXZRuE0EMNgIpifBQ/rZ+DvXTK6
-         fB2g==
-X-Forwarded-Encrypted: i=1; AL+hErFtwLnyUz+7p+90a6VmYqQVmHnKFX4qelIi4xQLCDkWMAk1hDVSgOIiqKuEuonzfr4t41MfGjJ/ieNz@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Z9/yqogcKx9vrQeJOg73zMlyncMr2nkT7vdSzrPOvO+vRJXoG
-	sPRh+tYmgk6AkBc9p2dieGXlW2doCRUtcB5Ufh/ryJAqBUWyI0jr+hYR
-X-Gm-Gg: AZFdTZdMDcCWolJrvnaHNwsb3TTNWvh0BXxaro2f4BhPRyXdVCw8laNXBz8ZIkJAz/+
-	vNcWR9wXR1mUm3Bsj74H/LXK9AfN2hfcSTA58mRMqM3ha4BoYMu+PqvmBIZ/etowPeTN7JMmcci
-	Ikcuxw6rxrZ9lTngNnFFgAJZiT+gE3jnP0D7daE2N7y9xydF4VvwWATIQJpEkBs6SPsJ74XnS7i
-	h0q00wCOBzauAQuI0WmIIAWtP7QTSntHPvczSI0t3LNq0Fd7ntE0G+pFN6RAhJ1xkeuWP0QDyY0
-	rWIOJzQUBS8lFrZ0NEDAackrDAFh4gtqDUIZvnZtzePbhdlh+AG8rYN2kwsJvYKvpNYoVT8G7wF
-	ZY898tbUQ7DGgAd6hVCtGGSG9AOHZIess48hTZQCH6qBvX4KFlCUgp/Qha6k18QAjaVArN4unxr
-	EhrUIrtL/haC3FOaYaB+1x9jDgRAwMif7tGzBXj3TMY2i5pnejaJcu4ATz6aVo5zyyIfDuRic/6
-	gRZBerhMZH+QYCwKpp4SVC94C5oofP3cQNVxT294mNCvDnf1UFt3gPeKFhLURV+hfzxndAUO8Bg
-	kYMEe0vVEdYEz6m45uf3FCF7L8jFXgd1GvU4XBFSddsAyHSn
-X-Received: by 2002:a05:600c:4595:b0:4bb:6c71:b268 with SMTP id 5b1f17b1804b1-4bbeb8ce499mr162865885e9.6.1796576282932;
-        Sun, 06 Dec 2026 08:58:02 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:a7a0:969:aa02:c198:7d11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174fe6fbcsm18851463f8f.58.2026.12.06.08.58.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:58:02 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: Jie Feng <hjf3108@gmail.com>
-Cc: netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?utf-8?b?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-	Russell King <linux@armlinux.org.uk>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH net-next 2/2] net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
-Date: Sun,  6 Dec 2026 17:57:58 +0100
-Message-ID: <20261206165800.71217-1-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CABOQOSXCj2UjN9m0niGiaYmqKp=yFHjxi12X54fMnW-yhk-6yQ@mail.gmail.com>
-References: <20261204143652.386911-1-wafgo01@gmail.com> <20261204143652.386911-3-wafgo01@gmail.com> <CABOQOSXCj2UjN9m0niGiaYmqKp=yFHjxi12X54fMnW-yhk-6yQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kwc5i13W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 844581F0092B;
+	Sun,  6 Dec 2026 17:03:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796576591;
+	bh=Jk0bLNgl1+yZdyD14VWlt6lQVq/C/AvudRR3WiUfQ58=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Kwc5i13WmNlK8w0Wfg2GZRBA5WFn1fX50oxjU/Jxuh+mu049ImdAKKswP3GBHFwO2
+	 P7O6Y59I8PvvQp0w75cXV7d0UHSAsB8oNqguSSCIUJbiPsDqIaD351BSe4ORo8iK8D
+	 XbI2kLRaWt7LIwKuEAtkx1UOfZ1oi53ZOpVPpJRMu776b9L4maPTuxK5HXxY3r8emV
+	 ueXdiP7l8/xznHCs94V7/peBTM45vxFHBHTUS6Qh0kkBLPDV645z2EwC3pECg528bv
+	 R9pJrgtOnZTyifUkccidwjbDB35tGLSZjCHWxD3Q/iZoIjmJRBcupr23l3mtG8ZUlW
+	 R7Wh4JfBh83yg==
+Message-ID: <sashiko-outbox-252599@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/4] riscv: dts: thead: th1520: describe the CLINT as
+ ACLINT devices
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Han Gao" <gaohan@iscas.ac.cn>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-th1520-aclint-v1-4-44c738580a61@iscas.ac.cn>
+References: <20261207-th1520-aclint-v1-0-44c738580a61@iscas.ac.cn>
+ <20261207-th1520-aclint-v1-4-44c738580a61@iscas.ac.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 17:03:11 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -113,112 +60,109 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi Jie,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] riscv: th1520 aclint_sswi bypasses CLINTEE check in
+  thead_aclint_sswi_probe()
+- [Medium] riscv: dts: th1520: removing clint node breaks older firmware
+  DT ABI
+--
 
-thanks a lot for the detailed review. All of this goes
-into v2 if not written otherwise.
+commit f348fc91c1df1ee5ad26eca5980edbdf5ec1e47a
+Author: Han Gao <gaohan@iscas.ac.cn>
 
-On Sun, 6 Dec 2026 at 15:57, Jie Feng <hjf3108@gmail.com> wrote:
-> > +#define  RXCHK_BIT19                   BIT(19)
-> The vendor driver defines this as LLCSNAP_HDR_ERR_ACT, bit 20 as
-> PPPOE_HDR_ERR_ACT. Better to give the bits a name instead of an opaque
-> "BIT19"
+riscv: dts: thead: th1520: describe the CLINT as ACLINT devices
 
-Done, both have names now.
+This patch replaces the TH1520 CLINT node in th1520.dtsi with separate
+ACLINT MSWI, MTIMER, and SSWI nodes so Linux can send IPIs through SSWI.
 
-> > +#define  RDMA_RING_CFG                 BIT(1)
-> > +#define  RDMA_BIT2                     BIT(2)
-> RING_CFG is a two-bit field (bits 2:1), so GENMASK(2, 1) with
-> FIELD_PREP() might be better for this.
+> diff --git a/arch/riscv/boot/dts/thead/th1520.dtsi b/arch/riscv/boot/dts/=
+thead/th1520.dtsi
+> index b01a94785d870..7ef083909442d 100644
+> --- a/arch/riscv/boot/dts/thead/th1520.dtsi
+> +++ b/arch/riscv/boot/dts/thead/th1520.dtsi
+> @@ -280,13 +280,28 @@ plic: interrupt-controller@ffd8000000 {
+>  			riscv,ndev =3D <240>;
+>  		};
+> =20
+> -		clint: timer@ffdc000000 {
+> -			compatible =3D "thead,th1520-clint", "thead,c900-clint";
+> -			reg =3D <0xff 0xdc000000 0x0 0x00010000>;
+> -			interrupts-extended =3D <&cpu0_intc 3>, <&cpu0_intc 7>,
+> -					      <&cpu1_intc 3>, <&cpu1_intc 7>,
+> -					      <&cpu2_intc 3>, <&cpu2_intc 7>,
+> -					      <&cpu3_intc 3>, <&cpu3_intc 7>;
+> +		aclint_mswi: interrupt-controller@ffdc000000 {
+> +			compatible =3D "thead,th1520-aclint-mswi", "thead,c900-aclint-mswi";
+> +			reg =3D <0xff 0xdc000000 0x0 0x4000>;
+> +			interrupts-extended =3D <&cpu0_intc 3>, <&cpu1_intc 3>,
+> +					      <&cpu2_intc 3>, <&cpu3_intc 3>;
+> +		};
+> +
+> +		aclint_mtimer: timer@ffdc004000 {
+> +			compatible =3D "thead,th1520-aclint-mtimer", "thead,c900-aclint-mtime=
+r";
+> +			reg =3D <0xff 0xdc004000 0x0 0x8000>;
+> +			reg-names =3D "mtimecmp";
+> +			interrupts-extended =3D <&cpu0_intc 7>, <&cpu1_intc 7>,
+> +					      <&cpu2_intc 7>, <&cpu3_intc 7>;
+> +		};
 
-Done.
+[Severity: Medium]
+Does removing the existing clint node break DT backwards compatibility
+for older M-mode firmware?
 
-> > +#define RSB_FLAGS_OFFSET               0x0e
-> > +#define  RSB_FLAG_ERROR                        BIT(0)
-> On my side the first word RSB is a copy of the descriptor status word.
-> Can you check if this is correct?
+th1520.dtsi has shipped thead,th1520-clint / thead,c900-clint since
+commit 8e396880a864 ("riscv: dts: add initial T-HEAD TH1520 SoC device
+tree").  Older firmware such as OpenSBI before v1.4 cannot match the new
+ACLINT nodes and will fail to discover the M-mode timer and IPIs.
 
-I think you are right, it looks like rx_status_len in struct bcm_rsb of
-bcmsysport. The flag at 0x0e was my guess from the vendor binary. I will
-check it on the hardware and take the error, SOP and EOP bits from the
-first word.
+The Linux SSWI driver only needs aclint_sswi, so the commit message
+should justify replacing clint and breaking older firmware consumers if
+this ABI change is intended.
 
-> The upper half of RDMA_PINDEX counts frames that found no free buffer.
-> It report its delta as rx_missed_errors.
+> +
+> +		aclint_sswi: interrupt-controller@ffdc00c000 {
+> +			compatible =3D "thead,th1520-aclint-sswi", "thead,c900-aclint-sswi";
+> +			reg =3D <0xff 0xdc00c000 0x0 0x1000>;
+> +			#interrupt-cells =3D <0>;
+> +			interrupt-controller;
+> +			interrupts-extended =3D <&cpu0_intc 1>, <&cpu1_intc 1>,
+> +					      <&cpu2_intc 1>, <&cpu3_intc 1>;
+>  		};
 
-Done.
+[Severity: High]
+Can enabling aclint_sswi here bypass the CLINTEE check in
+thead_aclint_sswi_probe() and break boot on firmware that has not set
+MXSTATUS.CLINTEE?
 
-> A frame longer than UMAC_MAX_FRAME_LEN is truncated length and
-> delivered with a good status, so this check does not catch it. A
-> possible fix would be to program UMAC_MAX_FRAME_LEN from the MTU and
-> check SOP or EOP for a frame longer than the buffer.
+drivers/irqchip/irq-aclint-sswi.c:thead_aclint_sswi_probe() {
+    ...
+	if (riscv_cached_mvendorid(0) =3D=3D THEAD_VENDOR_ID &&
+	    !(csr_read(THEAD_C9XX_CSR_SXSTATUS) & THEAD_C9XX_SXSTATUS_CLINTEE))
+		return -ENOTSUPP;
+    ...
+}
 
-UMAC_MAX_FRAME_LEN is set from the MTU now. I also forgot the FCS there,
-this is fixed too. The SOP/EOP check comes with the RSB change above.
+Because TH1520 CPU nodes define riscv,isa-extensions, riscv_fill_hwcap()
+returns from riscv_fill_hwcap_from_ext_list() and skips
+riscv_fill_hwcap_from_isa_string(), the only pre-init_IRQ() caller of
+riscv_get_mvendorid().
 
-> RSB_LEN < NET_SKB_PAD, would more headroom be needed so the networking
-> stack does not need to reallocate along the way, such as during
-> forwarding?
+riscv_cpuinfo_init() does not populate mvendorid until arch_initcall,
+long after init_IRQ() runs thead_aclint_sswi_early_probe().  So
+riscv_cached_mvendorid(0) is still 0, the CLINTEE check is skipped, and
+aclint_sswi_probe() claims the IPI virq range.
 
-Yes, the buffer has NET_SKB_PAD headroom now.
+When init_IRQ() then calls sbi_ipi_init(), riscv_ipi_have_virq_range()
+is already true and SBI IPI fallback is skipped, causing S-mode MMIO
+faults or broken IPI delivery on firmware without MXSTATUS.CLINTEE.
 
-> sysport_writel() is writel_relaxed(), which is not ordered against
-> normal memory accesses, so the refilled descriptors may not be visible
-> before the doorbell. writel() here might be better here, then you
-> won't need dma_wmb()
+Before enabling aclint_sswi on TH1520, thead_aclint_sswi_probe() should
+query mvendorid directly or boot CPU riscv_cpuinfo should be populated
+before init_IRQ().
 
-Done, writel() without dma_wmb().
-
-> This can race with sysport_xmit(), which reads tx_cons and stops the
-> queue under tx_lock, which isn't taken here. The
-> netif_txq_maybe_stop() and netif_txq_completed_wake() helpers might be
-> better for this
-
-Done, I use the helpers and the tx_lock is gone.
-
-> napi_complete_done() must not be called with a budget of 0. See napi.rst
-> Try `if (budget && napi_complete_done(...))`
-
-Will do.
-
-> The TDMA stalls while a received pause frame is in effect. The wait
-> then can be exceeded, and the teardown done before all the TX frames
-> in flight are drained.
->
-> A UniMAC reset pulse with TX/RX disabled ends the pause, and the queue
-> then drains.
-
-Thanks, I did not know this. The stop path does the UniMAC reset pulse
-now before it waits for the TDMA.
-
-> Do you need to clear bit 20 (PPPOE_HDR_ERR_ACT) here also?
-
-Yes, both are cleared now.
-
-> Magic number 0x00a00020 here, if you can find out the meaning of ths
-> bits, please use the names. Same with the other magic numbers in the
-> code.
-> This seems to be related to coalescing, so you might consider adding
-> support for ethtool -C get/set_coalesce in a future patch or in v2.
-
-I will name the fields where I can find the meaning. ethtool -C I would
-like to do in a follow-up patch, when the basic driver is in.
-
-> Does this need .ndo_set_rx_mode?
-
-Added. For now it handles only IFF_PROMISC, the multicast filter (MDF)
-comes later.
-
-> ether_setup() already fills in these.
-
-Removed.
-
-> Printing out the rev using TOPCTRL_REV_CNTL might also be useful.
-
-Done.
-
-Thanks,
-Wadim
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-th1520-acl=
+int-v1-0-44c738580a61@iscas.ac.cn?part=3D4
