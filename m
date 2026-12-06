@@ -1,87 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796582281;
-	b=LxsqkqbIPT3y+Q0rYvc/h3OvB2nUVOm3IuF9he56LbXHiQ06JeVBPqa2z7iOF4Yac+Re
-	 sRIO+iEpaOC1KSNV4dRuDQFyNPndmVXX8D9NWw3HVnvWuQwIUmqyfRdl9K0YgvZHvlyu/
-	 8GVLgAWhYfJ+xuBJByrTwE7EfKS3VKTZtGWbd7yOk/Vz5di1Cz+pzMOznVXF+A+Skytbw
-	 U+v8cfhMbB8erfLI6SNAdQl++MYIFcYTaXOB+kuOPbOtyXWymTO16HlIf55GQENSxayWw
-	 /ikuogHbfEAxU9T7hBAXnRYPiRWVikwFN+pXLsHcisXNXeWa65UqE7Wn3fB0hxtsQRA==
+	t=1796582288;
+	b=3D/pja2rRv4G6yJ3/AqRtdTtsnqKcm86Ya9lgQPVBH/RyEusY34a8X8CTirpV5FUgRWr
+	 H+YW9Iza+vYVA1Vmnq4Nf7pxx/Kz24lkp7mZuEkILykx8dSPKqeBXbJxuuK20G/gy88P3
+	 asAsJhHaA1fnxx5UNkd0WmhzvknNMBcvIunRJm51cCUR6kH836UV9Nlb0nbpEzvYG5M2w
+	 og7UN+AtTx9thDHY+QXKA/XwjWOsjFRDf608MBg/D/UYdWPxAfjvfUxGxoexZKGBdfPYj
+	 Z1YxtljAbrs+fphFm5Qa+pAIGuAh/9JsaRRfU1CCzjumnW6hC2lOT+aLP+fTRJIN4zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796582281;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=rtEYNOVmKe75vPFuvwso2EwmhA54rM6vskPvW7eLJtM=;
-	b=cq3yBwjIsBycbSRbugwujWDgmH/FIeLiAOORKNlainWRR6PY+p0JrrlRYrMayfpzojTe
-	 OaeLHz1SphwG+w7bCo8Xj+8oLvUmgpnh9yMZAieafPY8n1lMrgv9PtIrhixLfYeMKsz3K
-	 ztCUZkeMLzhy1aOpSRNDOwI/3mFFvmdMEYOOv34zXaPigkDg3zYTq3WHa13gpV1rlpQGW
-	 1TiNoOhlK5wrSMknvzOHNCP26lnUtHX8r7oeGajAezYwmTa9nQREYGFjpQN7BJpkTMt/B
-	 GOvVXuthAEktWMa8emLD0sFG9P7tVTnad38POVDJzmVmUVrHAurQ+iXqum2sFdubaNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796582288;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=b+jrh9pRe9SZO1gSQG0dg5vNGaO2RA9BfczbDht6Xgc=;
+	b=QbjXtDg2E746gXbzCyEEbAY14fqnRtPdkQMqr1q/M/Cm4Lftz397a9jOLauU0A49zWqd
+	 Ubaxgv7pBG1MqgRW+cKDn1MnsnL2HYH20RqojjTgqe26+4BGLoABZwfTgY5vbXUXsP+XG
+	 VmDuzxazeSzqo9Dsks1Lq6sCLDtulE3csm1GjcZgRwsYc2z0EoGGgVDh10x54IEn1w4gJ
+	 ooqo9DiqAMYRcc49ZiSuM+XxrUZe4sX9XbrkaqBNguceOE3nfaMuceiFWN9QSGa685BHE
+	 W0RCizpvcx7ImRsPnuN8yGzyzoKEFWUKfM/ssv53fxPYAvt/NqPcjiiuiYUE4ZIreCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pardini.net;
-	spf=pass smtp.mailfrom=pardini.net;
-	dkim=pass header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=ByK+6OW5;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsBkMlxB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F22C606A321
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 18:38:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F22C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pardini.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pardini.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA56F606A31F
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 18:38:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=ByK+6OW5
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5272b99fabso158130466b.2
-        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 10:38:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pardini.net; s=google; t=1796582279; x=1797187079; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rtEYNOVmKe75vPFuvwso2EwmhA54rM6vskPvW7eLJtM=;
-        b=ByK+6OW5lPtcwpwr3iTLEGg6Aw+rh2oCiCT5siFXDbqNn62qcU8OZyT1YQGufeqIEw
-         TcaW3VUDsylkCPzCXm6+KZxu8zH0PdeWu88heQAF/7e743wvSi9XmcIxcPRjO0bWOdGU
-         vU7MZUr6P9do0tpRq5KwVBgGjf19JG+nKYk2RHbiIL9Hbco2TQl4Nx1ronJRs24PSMA8
-         8D+TM7JrADVjCm5W06kwVDCgPHRB3KKTzYyLxTx+y7qfkpws98CYpqjZlhWcYMUI47RQ
-         QMXTncHMZ+3rcY7ZwKNDBjDOHYUIf3ZABNhUhKp30E6dwp1QKH4GvWDz02Au2HFJ4o6O
-         hr3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796582279; x=1797187079;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rtEYNOVmKe75vPFuvwso2EwmhA54rM6vskPvW7eLJtM=;
-        b=cP9Zd/Lgwt9+MOd0JzSGPYyBqS9oGZckJF8rLBpFwSig8weaR9VRSvZ3g+exDVgKsJ
-         rXE2Ayvs83PkYhh4kuq/g5Qo8xbKuMJL0pJPZoIhLVOvOohbtOW9mOMB68X41wGMEEsv
-         JTAJlkP2PcphruuVsorvJT8QQK6ccTUnFZCc3QEzKZDLJbWVXDHvCM1r7Y4PRYkwW+yE
-         HkcNpdL6p9VXYlCiH4bz/SAWkWhOkci1D7HQ+Y6Q3X8y+56O6m60xlMFRfCP2oNqYGPR
-         k9zQOFagv4YmwpbD4EQrhrRUk/YNDSR2+rkwlIR0h3o/TD0Ix62J1JLha+Z5HsLDIwaz
-         Ll9Q==
-X-Gm-Message-State: APuU4Z/qbtTP60woWC/zeImI28+JW8IVvQlsC/cNP6Wa3bGa1YvLC8Ck
-	NYRHH49IAvnUO764GEowWDdbxBEe2tgv6U+zoMSJqukDDGTgXpCsQkyqoDuZG75l5g==
-X-Gm-Gg: AZFdTZfI67YgHn7Dp5GB0OZ0HFU8Gbc12Bowmn2vIcXi92dtWfHGmzuYhtsITN6NiXe
-	jg4sVn/nxM+YsT2HfpJ4j7nfcfarayti7J3/yizC/7g95tjue/NSbdISx14nT4EOKspWPcJRe6l
-	lxyHHwU5fxiPA52nebW5AGe8sW7kxxBBZEEBw+0WmC2KarZMSsYLLkepGYRsw9zk/hwk4uuwMWW
-	j2DBYpgRCZCOaf8tXEeWFZS3NpO8VAoN7j12P0ppW+6M+vcYgVN7NJxO47MGUCkpQ2Su5u7O+l5
-	Z9fcMqIf71NkYjp/NLd3MXahj71kQoFpb7d2ncsETYDi7sefAfFmLlJzIVu20Fey442C6DFP5WR
-	KtgoFtRnCoqgqpouidDoPLYh7Wzt6QrrD7GRcAdOe85uWBpNgHojj970vikjMLXIDgKEvysOvUn
-	NU9n7NDKkNY78jeAxyPB2z7ZbxTyeGpudQGAgWyiboM70kylkpoIjZ5Z8ngFHLPGGSsdRZK9SVM
-	Zukc6Ssm+XukjNfx3HNnglhxoNt5at6NNhRXebFjUaIscs8jasKO8HaYwcvFSIV1mIILmfcn0Rf
-	ZmExb5d4P9d1W9D+L8oKbA2RWfvIBCMC7LQJzpCqn73vKwZ0iBXO9gBVHXm/OQdN4U+q+fe8m5X
-	yshDbeALkB9QaYOn48JcgOoRJLiLVbRZZYQqg7hzbWlGvE+L5Fgez6sg6bdCqJb2CCYMJ4ade
-X-Received: by 2002:a17:906:3718:b0:c52:6301:f577 with SMTP id a640c23a62f3a-c526301f6cfmr353308166b.30.1796582279415;
-        Sun, 06 Dec 2026 10:37:59 -0800 (PST)
-Received: from ?IPV6:2a02:a466:4d7a:0:8c4:d1d9:9134:b015? (2a02-a466-4d7a-0-8c4-d1d9-9134-b015.fixed6.kpn.net. [2a02:a466:4d7a:0:8c4:d1d9:9134:b015])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b380300sm357124366b.23.2026.12.06.10.37.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 10:37:58 -0800 (PST)
-Message-ID: <b5671e2a-c7c5-41dc-9b17-3f2f4d784a9a@pardini.net>
-Date: Sun, 6 Dec 2026 19:37:58 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsBkMlxB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4902E1F0092B;
+	Sun,  6 Dec 2026 18:38:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796582288;
+	bh=b+jrh9pRe9SZO1gSQG0dg5vNGaO2RA9BfczbDht6Xgc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lsBkMlxB5lMWoj0L4tLTGljn3PatfOIZr/WeWG2CgA0HB/FttoxAKJbyfhXpFzSKn
+	 Qv2qVjYIc0SsLU8EdJddFU4d1UFUBqCDh/bWOh9NSG0adzVfMRSv1Xi+LdlSdT12Uf
+	 o9IxqSjYTskhgdR7rY4+LNRPkPHl1qGN225g0k1Yo4zTfQaoPslN2NmUOIUshuIit3
+	 k6++IX2wCQ2XXqGv/bru2ObKrRd8PIOnQz6w+x6jFm62Mcf1JD+N7MqXFkORtN1hkJ
+	 PWFzTPvzHht8VHa/UCTV2lAwyWGncSDWujK1S5K7yVyQbfrY9c7AFly8sv2SGleQnM
+	 p41rqJ8tibKXg==
+Message-ID: <sashiko-outbox-252713@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v1 6/6] ARM: dts: aspeed: Add opt-in B650D4U SSP lab
+ DTB
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Prasanth Kumar Padarthi" <prasanth.padarthi10@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261206182304.105150-7-prasanth.padarthi10@gmail.com>
+References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
+ <20261206182304.105150-7-prasanth.padarthi10@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 18:38:07 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,41 +60,96 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] arm64: dts: rockchip: Add Mixtile Blade 3
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- Kevin Zhuang <kevin.zhuang@focalcrest.com>
-References: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
-Content-Language: en-US
-From: Ricardo Pardini <ricardo@pardini.net>
-In-Reply-To: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 06/12/2026 18:38, Ricardo Pardini via B4 Relay wrote:
-> This series adds support for the Mixtile Blade 3, a single board
-> computer based on the Rockchip RK3588. It's notable as it has
-> two FUSB302, and a U.2 edge connector that, with a breakout board,
-> allows for PCIe endpoint mode.
-> [ ... ]
-> Patch 4 adds an overlay for a board-to-board PCIe link through the U.2
-> breakout board, with one board in endpoint mode (tested Gen3 x2 with
-> pci-epf-test). CHECK_DTBS gives one warning for it, vpcie3v3-supply on
-> pcie-ep, as for the ROCK 5B endpoint overlay: the driver uses the
-> supply in both modes, but the endpoint binding lacks it. I might send a
-> binding fix separately later if you all agree.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ARM: dts: aspeed: duplicate lab-only board DTS with misplaced
+  SoC SSP node
+- [Low] ARM: dts: aspeed: non-generic secondary-service-processor DT
+  node name
+- [Low] ARM: dts: aspeed: omit b650d4u-ssp-lab.dtb from Makefile dtb-
+  targets
+--
 
-Actually, Rob has already sent it [1] and it's in linux-next.
+commit f5e9ac24b188cc70293f00de282a7253e4acd13b
+Author: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 
-Sashiko flagged it as I based on v7.4-rc5.
+ARM: dts: aspeed: Add opt-in B650D4U SSP lab DTB
 
-Thanks,
-Ricardo
+This commit adds an opt-in lab Devicetree for the ASRock Rack B650D4U
+BMC with a 32 MiB no-map reserved-memory region and an AST2600 secondary
+service processor node.
 
-[1] https://lore.kernel.org/all/20261109184948.477095-1-robh@kernel.org/
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.d=
+ts b/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
+> new file mode 100644
+> index 0000000000000..c4f96953fa3fd
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
 
+[Severity: Low]
+Should aspeed-bmc-asrock-b650d4u-ssp-lab.dtb be listed under dtb- +=3D in
+arch/arm/boot/dts/aspeed/Makefile?
 
+Without a Makefile entry, make dtbs, CONFIG_OF_ALL_DTBS=3Dy, and make
+dtbs_check skip it, so future DTS or binding changes can silently break
+it.  Adding it to dtb- +=3D preserves the opt-in default build behavior
+while keeping compile and schema coverage.
+
+> @@ -0,0 +1,26 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +
+> +#include "aspeed-bmc-asrock-b650d4u.dts"
+> +
+> +/ {
+> +	model =3D "ASRock Rack B650D4U BMC (SSP lab)";
+> +
+> +	reserved-memory {
+> +		ssp_memory: ssp-memory {
+> +			/*
+> +			 * SDK window size and alignment. Keep the allocation
+> +			 * below the live board's video and graphics CMA pools.
+> +			 */
+> +			size =3D <0x02000000>;
+> +			alignment =3D <0x01000000>;
+> +			alloc-ranges =3D <0x80000000 0x1c000000>;
+> +			no-map;
+> +		};
+> +	};
+
+[Severity: Medium]
+Does upstream need a parallel lab-only full board DTS with the same root
+compatible strings as aspeed-bmc-asrock-b650d4u.dts?
+
+The AST2600 SSP is an SoC-level peripheral, so its node belongs in
+arch/arm/boot/dts/aspeed/aspeed-g6.dtsi (disabled by default) rather
+than directly in a single board file.
+
+This file also permanently removes 32 MiB of DDR via no-map for
+drivers/remoteproc/aspeed_ast2600_ssp.c, whose prepare, load, and start
+callbacks all return -EOPNOTSUPP.  The ssp_memory comment also refers to
+a video CMA pool absent from upstream aspeed-bmc-asrock-b650d4u.dts.
+
+Opt-in per-board enablement or memory reservation would fit better as a
+Devicetree overlay (.dtso) or standard board enablement once the driver
+is functional.
+
+> +
+> +	secondary-service-processor {
+> +		compatible =3D "aspeed,ast2600-ssp";
+> +		aspeed,scu =3D <&syscon>;
+> +		memory-region =3D <&ssp_memory>;
+> +	};
+> +};
+
+[Severity: Low]
+Could this node use the generic name remoteproc (for example,
+ssp: remoteproc) instead of secondary-service-processor?
+
+secondary-service-processor is an ASPEED-specific name rather than a
+generic device class, and neither the binding nor the driver depends on
+the node name.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206182304.1051=
+50-1-prasanth.padarthi10@gmail.com?part=3D6
