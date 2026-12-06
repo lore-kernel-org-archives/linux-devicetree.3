@@ -1,55 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796591311;
-	b=xOW/JZGqCoqkqsOmhhV+ia6mJUemrO35y6yaRUCMdHwVUpos11mF6fBaPjcfHAFQpDmc
-	 RA4Ug+z+mJnPuGe75YMRzQ3oKckiXuJK3CMzUq+3GTGeIs9HxB5XCfy8KGQmja9alrneW
-	 +uS9VAViDN9sUGlAT5sfqJoXsnsMaZeNvwuBhSktDhNNQ3dwnNnUmYKAyPiTZGfd5QvUX
-	 54nEYM8o1s72iOZixOROIFiPXY+du4TBhjd9CUR2EGOi1x0HE71cf9t9LPX+ELIin29se
-	 loO1vSMHNPIEFb1UCOud3K46YUXxJjNLYerBQZ7AAjQz5GQjJn35J3CCAN+D7J6IYow==
+	t=1796591571;
+	b=T2VVceUA7O5BIu68jlnff19HcH5Ztb93uIpQbnbVXXeBbbrS0hNDOOR0EbeyPT6LNkSw
+	 0XArc5squGTALh2QpzDxYHLZhYJLyKXMdaENGkYx/y84rDq62Qx1/4rR4B4v0SVKj5v1y
+	 B5EFFYvxHIfQHs9PH3I4hQi/vLrPhpZoReCZsNcKXiAPzc/jn8hoKSGGRq+ECR0KO4ZqS
+	 +yNeEp4i323ksXjJmUZ9uumSgX8TLQYJwa1OlFCram2n0mZPf4GJTXPipgr9HVKjb+crr
+	 KuYkvy6rtwIe7pRrk75QNoiFiDR0jqk8EBC3S2mgo7UAtSfwyjL8CoTlfb+VtrqjlFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796591311;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=BghqLpNW4nWZZvxYDZOYxmlY+KZxmGWp5w1wnSh2MMw=;
-	b=K3wWJv80fkbxha0+YTAJd1GaG4Dg72/Fc0JBzm0csPxuqGvcd+05Guh10KMzRxYC+wmA
-	 XSXXORqYaG2pF6Hy05lvMU6o+hLA5UvUv5c1NHLZSCDD6oaHT38Q91qnekEKl1OvtqxR4
-	 JvpdTwn8vyADVEWCwTDc/EuwZpiiDiFOqYjy7UXUtzUQA/nKzJ+9xIKj+x8TL5pWFvKl0
-	 n5L0nJIvD0WkUwkcgr2nG46g7hs2sECECRVDROJn2oU/WT1e7SabO5gHfOyUEhGMHDRYY
-	 N2LelQ2NuZ7LCh7T01S/2n3erIgq6D0mmzjiY1XZQQIoRumLvtmOR3VKRhIa+tcck0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796591571;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dhgQXWB9hpYDx3naE8pXQR8JZzj/j1UgDapQJo0wSrs=;
+	b=z1iREN6u229hsDtq1d5DXhe3cyYdGxxNlnamAV0TSKeoHyn1KT9xRhV2wKCLgL+GGXN0
+	 uKHzRUMEaBeZ0eXGRWCruK3w1S5SZnZLeurSqVjaQyJdj/5U7cNykpgIzchCZolNrdqis
+	 yOH7Hw7tjueBSf9+v6/u4r5fcCVcROwPWOzn8f8QQB9hG9Op6sRJpSdq64/3SUpQgtwym
+	 bZ25c7ovqn2bfERgjDdHDw+NLcZRVeqdk//tRwhIOYVWvlAd341Vp7YurcsnB2Kg/gM9+
+	 HcpPgAz903dvpDdwyNchNBzN0jKU55/La+zk2PoRELsvamaXb9Guv5dz9rjbAAlQ9UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XrZZg3Zg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jweGKl5J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4725606A321
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 21:08:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EAB6606A31F;
+	Sun,  6 Dec 2026 21:12:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XrZZg3Zg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 873DC1F00A1B
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 21:08:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jweGKl5J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AA3F1F0092B;
+	Sun,  6 Dec 2026 21:12:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796591311;
-	bh=BghqLpNW4nWZZvxYDZOYxmlY+KZxmGWp5w1wnSh2MMw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=XrZZg3Zghk+wk032ovGtnBu2wLB1s9z+u7LDzs0HzKuXPgS92mpadRImjWnANMaoi
-	 gaGfVHuI4W1rQG8+n2y5IhgyDu73yjNWlgz+ck9vXYIyA4Cn+qDYSO43uNcGVXJkY0
-	 JsRb0eOJuSRgAuyE9CocBtgQVe1YBg+gFo0idV9EDSKj2PXY10Kvg0KCYcvn+kS56B
-	 vxYQ/eEh1IdnIw8kPH67Rar997OSN3T3Eqwhlf4vWXY5Pmj8M03E5gmTv5INc6a07c
-	 OOWec1UHR7c4VWBewmZqnfNPsndd/aOwBy+sGktR4WwmC0KfEwRRcUmHFcsQUd1W24
-	 DxQGu4bGnnH5g==
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c1479a959aso2171056e87.2
-        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 13:08:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE3OEgqsmMgU0F8L8GXVyOSzvgtdxpwYUmZUgkO8YDe2dnJokAIp1gcOSTAuklTmO1SyqXgVolucgVX@vger.kernel.org
-X-Gm-Message-State: AB4q+uEsmaxp/Y8cga1338ofK4lBPekAYo3NmDKjmwbsMlJhlkDcJDL0
-	efv2hZItpxVrEB9wkkCtRIL02V/adaOfIpDyWyTk/qAgCTP751s/ELpnsdkU2Tbaa0lRZaUHTp8
-	JaxN/E7n0fR0nBuTisZ5lHp19a9b5byY=
-X-Received: by 2002:a05:6512:3e1c:b0:5c3:99ae:a5b5 with SMTP id
- 2adb3069b0e04-5c399aea81dmr564390e87.17.1796591310328; Sun, 06 Dec 2026
- 13:08:30 -0800 (PST)
+	s=k20260515; t=1796591570;
+	bh=dhgQXWB9hpYDx3naE8pXQR8JZzj/j1UgDapQJo0wSrs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=jweGKl5Jf5HBY4fECcSKmJDFLeBqqJ1+GIZQ0W+2rbQFoocO4ynY2+DKIEQlsSsRM
+	 fZ7swE7hTm/mzd1LZ8qRYIrTJpXsiWNQLdXJb8DLSyWW0OszPeGdZPQREo3ofYJnyi
+	 y3fGNyKLdoNai7ZxePYpd5SmgwOZY0hnqVtAB09aie8rJ/Yfq9P30xlczO5V/RiZp1
+	 5/DNc/U8PdJ3t6brusNRu4I/mghrOG7zr9yhVBiwoOqX50GLynwEWGYaBWd4X1G5hs
+	 NGx6ctXhgHgziAUVslSHZrojnKRn+sxNZT1Bun44HXJchpve22KN1tfD1VLX5VhHS3
+	 OF9TMJfAqJ9Ow==
+Date: Sun, 6 Dec 2026 21:12:41 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
+ David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, "Ana-Maria Cusco"
+ <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
+ <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
+ <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH 10/18] iio: adc: ad4170-4: Fix lock order inversion with
+ IIO direct mode
+Message-ID: <20261206211241.219b7dfe@jic23-hlaptop>
+In-Reply-To: <20261203-ad419x-release-v1-10-18578ab50524@analog.com>
+References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
+	<20261203-ad419x-release-v1-10-18578ab50524@analog.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,64 +68,95 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206193528.136838-1-wafgo01@gmail.com> <20261206193528.136838-3-wafgo01@gmail.com>
-In-Reply-To: <20261206193528.136838-3-wafgo01@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Sun, 6 Dec 2026 22:08:18 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=SyhddG5aX7J9JmtZsT4VNBGP7tcHYgTEzhAqpwfxxuQ@mail.gmail.com>
-X-Gm-Features: Aa3M54ryIqhp8JvwdfQte17KVaYPOh4e8mTfprbDoNj7nQX3yc2tjqEaZXaNjVg
-Message-ID: <CAD++jL=SyhddG5aX7J9JmtZsT4VNBGP7tcHYgTEzhAqpwfxxuQ@mail.gmail.com>
-Subject: Re: [PATCH v2 2/4] ARM: dts: broadcom: bcm47622: Add TWD, reboot and MDIO
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, William Zhang <william.zhang@broadcom.com>, 
-	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
-	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Jie Feng <hjf3108@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>, 
-	Russell King <linux@armlinux.org.uk>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
-	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Wadim,
+On Thu, 3 Dec 2026 16:19:50 +0100
+Janani Sunil <janani.sunil@analog.com> wrote:
 
-thanks for your patch!
+> ad4170_read_raw() and ad4170_set_filter_type() take st->lock before
+> claiming direct mode, while ad4170_write_raw() and the IIO core claim
+> the mode lock first and then take st->lock. A raw read or filter_type
+> write racing with a sampling_frequency, calibbias or calibscale write
+> can deadlock, each holding one of the two locks.
+> 
+> Claim direct mode before taking st->lock in both functions.
 
-On Sun, Dec 6, 2026 at 8:35=E2=80=AFPM Wadim Mueller <wafgo01@gmail.com> wr=
-ote:
+Switch to the ACQUIRE form for the direct mode claims and this will end up
+somewhat simpler.  That does make life a little harder for those backporting
+a long way, but it gives us nicer code going forwards so I'd prefer we
+just deal with backports separately as needed.
 
-> Add timer/watchdog block, reboot via its soft reset bit and the MDIO
-> controller.
->
-> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
-(...)
-> +               twd: timer-mfd@400 {
-> +                       compatible =3D "brcm,bcm47622-twd", "simple-mfd",=
- "syscon";
-> +                       reg =3D <0x400 0x100>;
-> +                       ranges =3D <0x0 0x400 0x100>;
-> +                       #address-cells =3D <1>;
-> +                       #size-cells =3D <1>;
+> 
+> Fixes: 5731f2a06c0f ("iio: adc: Add basic support for AD4170-4")
+> Fixes: a770f70b4f5b ("iio: adc: ad4170-4: Add digital filter and sample frequency config support")
+> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+> ---
+>  drivers/iio/adc/ad4170-4.c | 19 +++++++++++--------
+>  1 file changed, 11 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
+> index 25a47fae9ebb..419bef6e16e7 100644
+> --- a/drivers/iio/adc/ad4170-4.c
+> +++ b/drivers/iio/adc/ad4170-4.c
+> @@ -882,10 +882,10 @@ static int ad4170_set_filter_type(struct iio_dev *indio_dev,
+>  	 * filter_fs value affects the ODR (sampling_frequency), changing the
+>  	 * filter may lead to a change in the sampling frequency.
+>  	 */
+> -	scoped_guard(mutex, &st->lock) {
+> -		if (!iio_device_claim_direct(indio_dev))
+> -			return -EBUSY;
+> +	if (!iio_device_claim_direct(indio_dev))
+> +		return -EBUSY;
+
+		IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
+		if (IIO_DEV_ACQUIRE_FAILED(claim))
+			return -EBUSY;
+
+>  
+> +	scoped_guard(mutex, &st->lock) {
+Make this a guard()
+
+>  		if (val == AD4170_SINC5_AVG || val == AD4170_SINC3)
+>  			setup->filter_fs = clamp(setup->filter_fs,
+>  						 AD4170_SINC3_MIN_FS,
+> @@ -900,8 +900,8 @@ static int ad4170_set_filter_type(struct iio_dev *indio_dev,
+>  					    filter_type_conf);
+>  
+>  		ret = ad4170_write_channel_setup(st, chan->address, false);
+Then you can return directly here.
+
+> -		iio_device_release_direct(indio_dev);
+>  	}
+> +	iio_device_release_direct(indio_dev);
+>  
+>  	return ret;
+>  }
+> @@ -1290,15 +1290,18 @@ static int ad4170_read_raw(struct iio_dev *indio_dev,
+>  	unsigned int pga, fs_idx;
+>  	int ret;
+>  
+> -	guard(mutex)(&st->lock);
+> -	switch (info) {
+> -	case IIO_CHAN_INFO_RAW:
+> +	if (info == IIO_CHAN_INFO_RAW) {
+>  		if (!iio_device_claim_direct(indio_dev))
+>  			return -EBUSY;
+
+Same as above. Combine the ordering fixes with an ACQUIRE() for the direct mode.
+
+>  
+> -		ret = ad4170_read_sample(indio_dev, chan, val);
+> +		scoped_guard(mutex, &st->lock)
+> +			ret = ad4170_read_sample(indio_dev, chan, val);
+>  		iio_device_release_direct(indio_dev);
+>  		return ret;
+> +	}
 > +
-> +                       watchdog@80 {
-> +                               compatible =3D "brcm,bcm6345-wdt";
-> +                               reg =3D <0x80 0xc>;
-> +                       };
-> +
-> +                       reboot {
-> +                               compatible =3D "syscon-reboot";
-> +                               offset =3D <0x8c>;
-> +                               mask =3D <0x1>;
-> +                               value =3D <0x1>;
-> +                               priority =3D <128>;
-> +                       };
+> +	guard(mutex)(&st->lock);
+> +	switch (info) {
+>  	case IIO_CHAN_INFO_SCALE:
+>  		pga = FIELD_GET(AD4170_AFE_PGA_GAIN_MSK, setup->afe);
+>  		switch (chan->type) {
+> 
 
-Skip this reboot hack, use the patch mentioned:
-https://lore.kernel.org/linux-watchdog/20261015-genexis-xg6846-watchdog-res=
-et-v1-1-9577d65223d5@kernel.org/
-
-Yours,
-Linus Walleij
