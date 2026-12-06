@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796590739;
-	b=cE8DTkDBQZ9HWIYmBew5oy2ZERdUXJEfaBCGOqXqgRlPlko6rgnwmLSE7vUyT4BSZp36
-	 6rHCGgUxCvJxh8sOPf8u2p9L6UrsvW/wOYHLAkeMwNDiPpkvQuUXRQsNaLhMEnpCt8PV4
-	 MyNbVQlTENk2Y2s6FMkBVEj5Zr2G/VRT8j51rWkLWCQjmvFCxlKsMG3j5ISXrTb4Jgu4e
-	 ITAaWX9QMiZm3WoQ2gJbIc3ssSOgqosrA8xcrFWIkfBJbwDeJHynFhd79NPw8mYCs7/XE
-	 VUZuvnWbMRc+caVk6g7v7D/4ltv/1g4OGO9Uo+53ol5HfHi1Kgj0zwvo295WEPYgn/A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796590739;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sCAODaBmhiEQEjlq+RvlzbCSkpAY3kfi4Mjm4IeRDn8=;
-	b=LqwvAcQqeoXq/L2IcnQGMhBxq5zLaEIJqtdwgFVJdyklgvHyLETIk1Tqma0Bc7pthi+A
-	 XJc+ONXvQ8zSO6DEIGwi8NGrjn6WKwdgSrT8BDgr7EV46HHDJP3aTXIP2kQsAptTBsi58
-	 vwOkOWLWpAjPVsMi0mkpB0M4HsYLHaPxhfu25Q3tKTno8jVBZclK7ctXAqdLK0zwZkat9
-	 /KCjnvg1dAMJHDxkwJEDbaKiK0O2Honq88XijefLlX41Gjlxo9TFSIiKdwaPOajRoOEZC
-	 bGoGGrLYfU9BKyRV1owxR6dWcUczIKB6k1uRC+2cGk3AuWXGgo5fneTvIrgLxZp8/3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CuYyf+/B";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796590777;
+	b=SKmrouFIF2DNUX+yimjNz0O+ejYgVGt59uINjHQ69WQmBUXJAHOy4LDgQE7aLwyl49WP
+	 bDrt1QkkHk45zdR8WUIax9RBjVY2U5QaAW/ejSPecnzXhx8tJR7ecETBGjtCoS7qYcKB1
+	 pbF3yiw8IysE+vGd8FMs22NgW0dDYr3pbswvXNObpZu+QSm3yc3CGcVC6RkWRCluPM5fX
+	 MejfM/ouC3DciGLOoqC4TtK7NrAXP7TZ8jqaO/3Q1ymbzPYp1Rr6qYeJbqDsBv0NV7xli
+	 Gf/HElyfxkq2JNInJWECDc8Mr2Y+zC20Oo/UHQUEoyHsfU1GgpCJSELZ4NVE8QYPHJw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796590777;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=FGp6DM9BRBBGJQWBv/gkIUOCHgF6CDEfAF0pbk5ng4A=;
+	b=YLN9iciibqIsjqUIDJ8VvTtIm/d71hMHL9Sj3U4e2PEZ6948LC5URoWdbCyeAm+LBpOL
+	 o11QrlKmpWVOXpk7lGATO/cUd7Xa25yi+5Pwl8GQxSIEcicj2m0sERJa1dvG+sktC7JP4
+	 eyOh+XzEBJEsWqIgObELkqShPWKpcYI8xrWZb/Ma3wTzXdfbwdUBqboNtlYzkWHIvmV3z
+	 2bHPFJ2NfZyCFAx6GLRrH1Sjb0SIQkyHQ47Tvh2KgAi0obxDkpAhsxci4D37pYTC04vya
+	 i7G9m/chjskPFmH/ovhq6YHZq2IkzczfXgwsdhVO82epjCHMS1Mc0tUWjR9YPuudFRQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hafRUPJf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A31606A31F;
-	Sun,  6 Dec 2026 20:58:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226C7606A321
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 20:59:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 226C7606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuYyf+/B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDF0B1F0092B;
-	Sun,  6 Dec 2026 20:58:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796590739;
-	bh=sCAODaBmhiEQEjlq+RvlzbCSkpAY3kfi4Mjm4IeRDn8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CuYyf+/BuqgQHkCOPj3ZFa+scO7W3NcAPcHGvU49DbF7zgo9MFnC0DEJr0ejZIwiG
-	 V+eiW1aE99GAEUIvaiRQGspzFpwZ2r1ltLc5hfgOZaPT3TV2fphAZ638dFD2nCIP2Z
-	 SPmaAHyurb6AtG81SSTL95E9oyxIiwS7O3Q/kYZgoazPZyTHLqPrj8l93/fZSsGKVv
-	 FyOpBOHsPLpuz5AZptFDgwULFYBgOWJ5Xk6jPkQO0Si1hzXpDNpFuQTzxRde5r3fqX
-	 NN0YS2CDT1vcqmJIiaMow0cwBK9c84gG2ppzhTRmSZjFkom6aPu45SP9WTd9zqFJVp
-	 ggXzFtlJJFo3g==
-Message-ID: <sashiko-outbox-252857@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/7] ASoC: qcom: sm8250: Clock a CS47L35 on SLIMbus
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fabricio Akio" <fabricioakio@gmail.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261206-madera-slimbus-v1-7-0ac48aaacaff@gmail.com>
-References: <20261206-madera-slimbus-v1-0-0ac48aaacaff@gmail.com>
- <20261206-madera-slimbus-v1-7-0ac48aaacaff@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 20:58:58 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hafRUPJf
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3b00cf8f411so8058701fa.0
+        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 12:59:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796590775; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SdVm33RABbEUhJSLLXZbjhUKAaRGISy039fhY5OgnYqsw1+9JTWNNcYBJM7yAMNxhX
+         Ia5izvpbZXh8AsF08xEX9tBx1JuJBYQk913zOFDj7ykjSFrFrKtjCUVp100wV14f3d/L
+         FwJZgn6pfNYD4euoad+5MRECVfcGhVuOEJHOYTth1zxFLyhe4bfejexEyapQ54KG1F75
+         gcPuX6Eh0nSPihwbytVDwgwT8kI45MO6JZlMrVP9ONhxdLBgVYIy8VtM6WCKSWC0sP8u
+         Q3oMkb3YXZZu+DUagRECofGauAD0okPaMr03rp5j55bqOMTInnA/16guHdMWXwKFdmhC
+         LWAg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=FGp6DM9BRBBGJQWBv/gkIUOCHgF6CDEfAF0pbk5ng4A=;
+        fh=yQGxgUi/AqkAqU6MdYmTFxLCzVSQf1dXGJYjstIh898=;
+        b=cNLU635fD1UbWe+b1sSuW+kczqEdyJUWCRvmsTHmKjSqQ82Weeurs2N+Jgaemv7poZ
+         ny5xAjhNoBTcozlYxljGT4FYiia2W2Xvgh0M+7JGgutYA9wIlGFcW5Y/GsnbffWUvdAm
+         anufVOIYiqHXS283xKRWoYe+8LZmVW5+WoJFXPKpE9hd4lNKPItYkq2Ptirq2WU18RBI
+         4KFNS4zN8mo2ghZXYyyrncIfsB4aNHdVT60qOlO2jSgq1t+AIs8moFKdnBqLsewHWewv
+         9/BqyNSogvfiD1g/tFPQKFE1Bt1AM7b7oWtVOUkwmlUSsgNyUnO8JGFbeoM+UBaYGKGX
+         0zmg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796590775; x=1797195575; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FGp6DM9BRBBGJQWBv/gkIUOCHgF6CDEfAF0pbk5ng4A=;
+        b=hafRUPJfQHsPBCHKaBCQTbF7rs0QPZ66+LiJArt5soVB+qjneI4kGI/+0/zZ1bEaR9
+         ghC+EvOQuJG4JyoeTTbkqmdyRsFkWAaZlj9kJvJLeqyw32fIZpdqKI4EcDg4kYyv4oER
+         /jGegAAvENeSaNeXfCThpR1wuKeH/f4Dw9SVTySjkGqJqaUtJOM5Bzn2c8Ss5atSYI7p
+         wtUAx3C/sOsX7rCzYM86eUsocWiRzjiIE2S31tyCuO0tNwatj1faQ5ZUKlJ+ViF6skbm
+         tu0zjuTUkyfYOmySzN6idkAtErm+wLNLeWZlWwm7xYfXESgSOh8mNUmmZSo8uKGg8T4c
+         2aCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796590775; x=1797195575;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FGp6DM9BRBBGJQWBv/gkIUOCHgF6CDEfAF0pbk5ng4A=;
+        b=JfMINaa3XWEVOo59SKw7kVqXJv0/yQEBGn3LZduOluwTbU8ipF1ohVW8xe48qny1AY
+         t7XHFPEXqCSAvNhvBBDoHXGqviO3T55r3/4B2p9fj3U5jm+z5EhPhd/BaYQ5/PUOXse5
+         Bl6aiw97GFonSXh4xQTzeIV6FZWq8cLjbnzoMnWfAnjt/4bBzIMhDplSHfxUsvFa+7Fu
+         HI0KGEsW/adU2PlVQ6gQ6mof2gHOu0Xy2Ryadd49EbGiyKsNV0pG0VxRsnmtLLjsuYWg
+         2xCzFTU+1JZ8XHosrC/AWw7dDUJLkM9km1iSCFSAc1ZbIE9U0eU5SO5joRh345aIBWaV
+         VYIQ==
+X-Forwarded-Encrypted: i=1; AL+hErEkd+qq1yBb604NJpvKl484osZYPHwGLyeTSznH1ZjVXiMJySQR7gaiLOmbN01rKZ7yuOHerIMFQ1tS@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOZmP+VrYUD2kFUxc3aSH40Ahd/FLqi7NdydhZdh4VvwXZp4P0
+	mqW3YUqZY293mYFu5L/MFmsUhZetu7m+T8iLnZH7uVMziTXpfMXoyZAUm0QbhaPhTXspsAmoJiw
+	sNmCy0IPP3943YCDG80WFPfWScoUhJTI=
+X-Gm-Gg: AZFdTZcvaDvV6LSE5UyuJhwVLPXido9xrNGKGp81K+7hZoWHuvFgPHSAaNvnoScjrIa
+	FaMIxck0QnYEkI4SScnQGIyFOKdJG7hGvp3uF/UX6LMDfTqMh7uxtqg/ZwMWHGU0/T67/yphfp3
+	9+KwuTtr5OaGuNnYY7ybqZfgWUlpYCcSusjstfdYd2+zg703pD+cogyI6kXXqOZ5UkmfVeg3YB+
+	w6qzuc1BVAs/fLiiPswiu42xhw0Wh7E+QewaXgCi8Pdc7/tXh4DSO8ez0kqjvT0Shn0e2rNsb1f
+	iwvEt89Smn209WQnOTq0S54Ndow5WdR5Wc1o0nZ/66Whoo+/kL+TBTgNm4rhgaivBQcxUZ+Zq5w
+	DprlRbEsIJBQqqRaLdsp8/z7BFUd2/nWPfBdqmLEHtnZBDRy7JC/WbBMkWTxKniEKBv3INAjBlH
+	/r+mCD1XuNBM4p1K41/w==
+X-Received: by 2002:a05:651c:41d4:b0:3ab:3b73:4560 with SMTP id
+ 38308e7fff4ca-3b0043fbb1emr19550141fa.11.1796590775036; Sun, 06 Dec 2026
+ 12:59:35 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,137 +101,88 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+From: Robert IJtsma <robertijtsma@gmail.com>
+Date: Sun, 6 Dec 2026 21:59:24 +0100
+X-Gm-Features: Aa3M54qMxi16QAtO1BAn7tZz_c9Y2TaoMc-GPziMFmGfyB68000NUTUAlbllXyY
+Message-ID: <CAPcTEm9F+Cu2SQdpeYxK-_XrUt1G3xSEgeDn3RQT-tk-Bu+dkQ@mail.gmail.com>
+Subject: Re: [PATCH 2/5] arm64: dts: qcom: sc8180x: Add Microsoft Surface Pro X
+To: val@packett.cool
+Cc: jimmie.lin@gmail.com, andersson@kernel.org, konradybcio@kernel.org, 
+	abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	luzmaximilian@gmail.com, hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
+	alexandre.belloni@bootlin.com, linux-arm-msm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-rtc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ASoC: qcom: sm8250: always-on CS47L35 FLL1 blocks runtime PM
-  suspend
-- [Medium] ASoC: qcom: sm8250: DAPM FLL1 SLIMCLK switch out of order
-  with Q6AFE port
-- [Low] ASoC: qcom: sm8250: direct codec register write and hardcoded
-  SLIMbus gear
---
+Hi Val,
 
-commit eedda840fa3c8b22675ab06bc5abe3a9f56426e2
-Author: Fabricio Akio <fabricioakio@gmail.com>
+This answers your request for hwids from the cellular variants in the
+Surface Pro X thread:
 
-ASoC: qcom: sm8250: Clock a CS47L35 on SLIMbus
+https://lore.kernel.org/r/4a7e0f27-60b6-46ec-956b-8897812622a2@packett.cool
 
-This commit configures FLL1 and SYSCLK for a CS47L35 codec on SLIMbus,
-switching FLL1 between MCLK2 and SLIMCLK via a DAPM supply widget routed
-to the DSP's SLIMbus AIF widgets.
+That message never reached my inbox, so I can't send this as a threaded
+reply, sorry about that.
 
-> diff --git a/sound/soc/qcom/sm8250.c b/sound/soc/qcom/sm8250.c
-> index d01834766ab01..93d5676b92991 100644
-> --- a/sound/soc/qcom/sm8250.c
-> +++ b/sound/soc/qcom/sm8250.c
+Here is the cellular SQ2 (carina). fwupd isn't installed on this
+machine, so I computed the IDs from the DMI fields with a small script
+that reproduces all 15 of Haipeng's GUIDs from his values. The kernel
+does not expose bios_release here, so BiosMajorRelease and
+BiosMinorRelease are both 0xff, as on Haipeng's unit.
 
-[ ... ]
+Surface Pro X SQ2 LTE:
 
-> @@ -31,6 +39,40 @@ struct sm8250_snd_data {
->  	bool jack_setup;
->  };
-> =20
-> +/*
-> + * The codec's FLL runs from the 32 kHz clock on MCLK2, and from the SLI=
-Mbus
-> + * clock while the DSP's SLIMbus port of one of the codec's links is pow=
-ered.
-> + */
-> +static int sm8250_madera_mclk_event(struct snd_soc_dapm_widget *w,
-> +				    struct snd_kcontrol *kcontrol, int event)
-> +{
-> +	struct snd_soc_card *card =3D snd_soc_dapm_to_card(w->dapm);
-> +	struct sm8250_snd_data *data =3D snd_soc_card_get_drvdata(card);
-> +
-> +	switch (event) {
-> +	case SND_SOC_DAPM_PRE_PMU:
-> +		return snd_soc_component_set_pll(data->madera,
-> +						 MADERA_FLL1_REFCLK,
-> +						 MADERA_FLL_SRC_SLIMCLK,
-> +						 MADERA_SLIMCLK_RATE,
-> +						 MADERA_SYSCLK_RATE);
-> +	case SND_SOC_DAPM_POST_PMD:
-> +		return snd_soc_component_set_pll(data->madera,
-> +						 MADERA_FLL1_REFCLK,
-> +						 MADERA_FLL_SRC_MCLK2,
-> +						 MADERA_MCLK2_RATE,
-> +						 MADERA_SYSCLK_RATE);
-> +	default:
-> +		return 0;
-> +	}
-> +}
+BiosVendor: Microsoft Corporation
+BiosVersion: 8.256.140
+BiosMajorRelease: ff
+BiosMinorRelease: ff
+Manufacturer: Microsoft Corporation
+Family: Surface
+ProductName: Surface Pro X
+ProductSku: Surface_Pro_X_H_1876
+EnclosureKind: 9
+BaseboardManufacturer: Microsoft Corporation
+BaseboardProduct: Surface Pro X
 
-[Severity: Medium]
-Can switching FLL1 in DAPM PRE_PMU and POST_PMD run out of order with
-q6afe_port_start() and q6afe_port_stop()?
+Hardware IDs, same order and field sets as in Haipeng's list:
 
-When an active FE stream is dynamically routed to a SLIMbus BE (e.g. via
-msm_routing_put_audio_mixer() -> snd_soc_dapm_mixer_update_power()),
-dapm_power_widgets() runs PRE_PMU before snd_soc_dpcm_runtime_update()
-starts the BE AFE port.
+HardwareID-0: {b18eebbd-173b-57bb-8cc3-fa35af6c1763}
+HardwareID-1: {fb1ca58b-d355-5eec-9fa3-405c884d5f55}
+HardwareID-2: {858a14e2-a541-5074-a7ed-c0e3ca250540}
+HardwareID-3: {a69f75c4-e2b4-5c7d-88a7-8f710f8deb42}
+HardwareID-4: {543c4fc6-a4b0-58fa-a7bc-010641eb42a4}
+HardwareID-5: {cc2bc434-a08a-59c0-85ac-2576ed611de6}
+HardwareID-6: {4854a9b4-2482-54b7-9888-a9ee49902103}
+HardwareID-7: {4ef0b61a-cdaa-5b5e-affa-b513f000a2e9}
+HardwareID-8: {b07028e2-19c1-577d-a3c9-2eabef35c2a1}
+HardwareID-9: {5d018db8-6de6-55f8-8d8b-4b773caf8450}
+HardwareID-10: {db7e6e61-56bf-531d-b594-e4b1660d04aa}
+HardwareID-11: {ca2e5189-1d32-509f-88a0-d4ebcc721899}
+HardwareID-12: {aca387a9-183e-5da9-8f9d-f460c3f50f54}
+HardwareID-13: {f199ec04-d0d9-542b-b035-209532a4d1f6}
+HardwareID-14: {cc0aea32-ad2c-5013-8bed-cede6be8c9f4}
 
-If SLIMCLK is paused after qcom_slim_ngd_runtime_suspend(),
-madera_enable_fll() disables MCLK2, clears MADERA_FLL1_FREERUN, and
-stalls ~290 ms until madera_wait_for_fll() times out, leaving FLL1 and
-SYSCLK unlocked.
+As far as I know, 1876 is also the model number of the original SQ1 LTE
+(cambria), so the SKU-based IDs may not tell cambria and carina apart.
+Output from a cambria unit would show whether only the BiosVersion-based
+IDs differ.
 
-In the other direction, soc_compr_free_fe() and PCM re-prepare in
-q6afe_dai_prepare() call q6afe_port_stop() while the SLIMbus AIF widget
-and CS47L35 MCLK supply are still powered, stopping SLIMCLK while FLL1
-is still clocked from it.
+A few more data points from this unit. I compared your v1 carina.dtb
+(built with the smb2351 labels Haipeng mentioned) against the
+devicetree this machine runs every day, which is based on linux-surface.
+I have not booted v1 itself, so this is not a Tested-by:
 
-[ ... ]
+- uart13 (Bluetooth) and uart15 (SAM) need qupv3_id_2 enabled, as
+  Haipeng found; their parent is disabled in v1.
+- The lid Hall sensor is missing. Here it is TLMM GPIO 121, active low,
+  EV_SW/SW_LID, marked as a wakeup source, and it is in daily use.
+- The gold cluster's cpufreq LUT on this SQ2 goes up to 3148800 kHz,
+  with 3072000 kHz as the step below, which supports Haipeng's
+  suggestion to move those two OPPs into the shared dtsi.
 
-> +static int sm8250_madera_start_clocks(struct snd_soc_card *card,
-> +				      struct snd_soc_component *component)
-> +{
-> +	struct sm8250_snd_data *data =3D snd_soc_card_get_drvdata(card);
-> +	struct snd_soc_dapm_context *dapm =3D snd_soc_card_to_dapm(card);
-> +	int ret;
-> +
-> +	ret =3D snd_soc_component_write(component, MADERA_SLIMBUS_FRAMER_REF_GE=
-AR,
-> +				      MADERA_SLIMCLK_GEAR);
-> +	if (ret)
-> +		return ret;
+I'm happy to boot-test v2 on this carina.
 
-[Severity: Low]
-Should this machine driver write the codec-private
-MADERA_SLIMBUS_FRAMER_REF_GEAR register directly?
-
-Calling snd_soc_component_write() from a machine driver bypasses ASoC
-component encapsulation, and hardcoding MADERA_SLIMCLK_GEAR,
-MADERA_SLIMCLK_RATE, and MADERA_MCLK2_RATE globally in sm8250.c breaks
-other boards sharing this driver.
-
-Programming the framer reference gear belongs in the Madera codec or
-SLIMbus driver.
-
-> +
-> +	ret =3D snd_soc_component_set_pll(component, MADERA_FLL1_REFCLK,
-> +					MADERA_FLL_SRC_MCLK2,
-> +					MADERA_MCLK2_RATE, MADERA_SYSCLK_RATE);
-> +	if (ret)
-> +		return ret;
-
-[Severity: High]
-Does enabling FLL1 unconditionally here prevent the CS47L35 from ever
-runtime suspending?
-
-madera_enable_fll() takes pm_runtime_get_sync(madera->dev) when starting
-a disabled FLL, and the matching pm_runtime_put_autosuspend() only runs
-in madera_disable_fll() when fout is 0.
-
-Since POST_PMD switches FLL1 back to MCLK2 at 98.304 MHz and FLL1 is
-only stopped on card teardown in sm8250_madera_stop_clocks(), the
-runtime PM usage count stays non-zero for the lifetime of the card.
-
-Because madera_pm_ops relies solely on runtime PM, this keeps DCVDD and
-FLL1 continuously powered during audio idle and across system suspend.
-Enabling and disabling FLL1 dynamically with DAPM or bias-level state
-would let the codec suspend when idle.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-madera-sli=
-mbus-v1-0-0ac48aaacaff@gmail.com?part=3D7
+Thanks,
+Robert
