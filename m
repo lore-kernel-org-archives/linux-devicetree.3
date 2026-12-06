@@ -1,56 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796586871;
-	b=enN44+q/EJ4oeoAsogVCUcMEX+0LkdP4ji6OMjFJBvq8gM3epYCZTM8DxwVvYuFNh/Ow
-	 q+yvlP5xZNJFA+yJBIyE33G8vvE6stDak4nxJJo8waDnE1K7C5EJtLXTbsqYJEMt3gKvB
-	 J1Qjm6YJuD+pcxLULdS14fr4g4FmWbk/d1wlx2NSR0jLLtJnqyXhpKBGaNRSgKDePnK6R
-	 ANVRVlcf6LlRXHMzZXiDPXGWI96NlEZ1vuWf6emB3aMJ/05S4jOraNEGRyg0f7wQ+L6q8
-	 xBehqy0T4uB2x7GUDw5SJgf4TDEPOv3NCRwWIl5W5GvjKkX7bXVoRisBNRr5+O4VWnw==
+	t=1796586977;
+	b=2xv+c0tIDeZKAlL3DHIXTJwrd0jQo0wtHi5s5ft53RQvD/6WvL8tOK7BFmcL2qSukoTs
+	 vHIiDAhC58ckVKriSmsxzTz+bwLctjwD7pSMDD33cFtZNx1IlqHHkRAY5u+vAJPF8FLvN
+	 k57EGsWn6oGwHxvWdlaqk9e5/GQFsylja/Rt5SQeaupw9yJtzcaBYuuWxK2d15dU9/PRE
+	 AzonwK2rSFBoLrDCo7lOXyrA0qy19bE+1G20ZUJ3nNPfOR2h+9JbsraCyEx751eAOo6p/
+	 nuvFnuuh7qwVfzrYCBL0XkIn3sX8+f7z2hlUFAQ6Wyu9CJRazNJEBTi6QgGcR/Wmw8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796586871;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=V5Y4xxnKa9br5p7whhYmx3NF71GO0wJ9HH40djbY02Q=;
-	b=gM4c5NgeGfSCbHn9ndIRlRu1DZccC7rpctxpF83yrxANOnVGXTq6wyOmZbTk0RSyye0/
-	 w/WP3eKuHtILBxESBrUz8yEMdIyRtta0JSQsFFDGmw4y8iDQ0kqXNr8q35L25JHo7wr/O
-	 jIQQ4QV60eqW0KowjlO9+//asp6/CtHk2GvVxTm92YsoBVfvoU5Bg0sqJJ3ORpQn1v+bq
-	 FLha614dc1tqRQA+5xps4ssKySlp0nA4Hx93L3DiPHoIAGmA1qbqWSWI8DmEjjMWQFyZg
-	 oAzhm5KgEJWh+FktE/HMViKfNye0MZoe2Q2TjU5kOa+jGgU5tofW1o4BdndIwqwm8uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796586977;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MPjPxgFbgloEqdFalFSyJYqWnJSU1iM+3qnCdjrZ0RY=;
+	b=TcRmTdEzA02iR92N4U1e7zjEWvGZOU0eTsvg1TeG7joyUR4MPSQo0Zq9qMIzmBNrxPSk
+	 oWwlqSJuOSdBVMAbPbvG29P/FMehTgDhUU0UBCuU6HZYRpF1RPaHQsixEOwL4/3pn4LOB
+	 Vq/5fbi1IonjnEFDLlSA2KpBXl66JTARyt+rfFI2NSLxqNuAU5KLsRjt1VgV+1hib6HSx
+	 9imATnzuzEm6JvtrXtJkKj5K01Q4zqPqjZYhxMunXrSk9BLaDlkYhvteDau+Hhol79WnF
+	 SX3hRc+24EbAjXMrY6zIbYJu/HmjoFxx9zIF5qRAhBgxUsD6NzP54bI+d4igw7AnLkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpoJJ7di;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YNXq/vqO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C35606A31F;
-	Sun,  6 Dec 2026 19:54:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A221606A31F;
+	Sun,  6 Dec 2026 19:56:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpoJJ7di
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91B8B1F00A07;
-	Sun,  6 Dec 2026 19:54:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNXq/vqO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07AE81F0092B;
+	Sun,  6 Dec 2026 19:56:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796586870;
-	bh=V5Y4xxnKa9br5p7whhYmx3NF71GO0wJ9HH40djbY02Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RpoJJ7di4K+slOAovpmlTX/uJJtfWu1o7Z3313RD5ERoeyc4IuJB4pvLFs6XUflnB
-	 yKKcnSb9qySaXVImiqgSUb/deggOOqCH6j0eUXWzJX3DpulIFMj5me72Yx8taJ2+00
-	 lbjchpUYzFZAWI/p81IqCfmtJJ1wN6agKH5s5kYYz0G7nkSeQA/SoDOrrOuWH+AcwY
-	 fLeDoZ2n9Q4xPawt3Uyl0ZFDCDfxNUld3m96skP430+lj+XO4j6EEjkF/wx37O0+jf
-	 CdM1Mn7o+S7zFw5F4tvyvxA7m+uQcq/ZwQBTmmhgr3aBn/SODEXMUGyutysOyYxUzZ
-	 MbwKkTA/A3oZw==
-Message-ID: <sashiko-outbox-252821@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/4] ARM: dts: broadcom: Add ASUS RT-AX56U
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wadim Mueller" <wafgo01@gmail.com>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261206193528.136838-5-wafgo01@gmail.com>
-References: <20261206193528.136838-1-wafgo01@gmail.com>
- <20261206193528.136838-5-wafgo01@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 19:54:30 +0000
+	s=k20260515; t=1796586977;
+	bh=MPjPxgFbgloEqdFalFSyJYqWnJSU1iM+3qnCdjrZ0RY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=YNXq/vqOiwKHW7ZtyuD3HYT0KjRHDepBvZMNl3ArZikdMcccPvB9fly31+Su/xUUR
+	 Q+pvRwrbGTz9YxCSvL8JbESSd/Nc73lHdjMOhOFdQXiKfHo2Y6cpLHWC7vJfQfqWa1
+	 9sgsJ834m8FwrXUa6ccZ0MtRoRtiQzjaRkgzXfawgOq69q07vwNXMqDp6Hm2c4iGVb
+	 mNbkCM/yBlub+JCEnPmi2m1rl7ktxZbTYyo1AP5pgla+vsEOLmmr1tx5fU8McGb2Xf
+	 0ZV79tTbqe5hQ84/q1VOaIsfzTWWqZGDhbtXSFV/5Q6yjGb2avCqUslfIW2P3bkldi
+	 4psH26Yt+PH6g==
+Date: Sun, 6 Dec 2026 19:56:09 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
+ David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, "Ana-Maria Cusco"
+ <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
+ <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
+ <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH 05/18] iio: adc: ad4170-4: Fix out-of-bounds accesses to
+ pins_fn[]
+Message-ID: <20261206195609.125562a3@jic23-hlaptop>
+In-Reply-To: <20261203-ad419x-release-v1-5-18578ab50524@analog.com>
+References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
+	<20261203-ad419x-release-v1-5-18578ab50524@analog.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,79 +67,78 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ARM: dts: broadcom: missing reserved-memory for CFE stub on
-  RT-AX56U
---
+On Thu, 3 Dec 2026 16:19:45 +0100
+Janani Sunil <janani.sunil@analog.com> wrote:
 
-commit ed32c99875c0db09253c8838f134f0e36d97a8fa
-Author: Wadim Mueller <wafgo01@gmail.com>
+> pins_fn[] has one entry per analog input pin, but it is indexed with
+> unchecked devicetree values. Special inputs such as AVSS and REFOUT are
+> encoded as 17 to 29, so the VBIAS tests in ad4170_get_ain_voltage_uv()
+> and ad4170_parse_external_sensor() read past the end of the array
+> whenever a channel uses one.
 
-ARM: dts: broadcom: Add ASUS RT-AX56U
+I'm  a little unclear on this.  Are those special values things that are
+allowed by the dt-binding?  If this is protecting against values
+we never expect to see then make that clear. It may affect decisions on 
+whether people backport this or not. It is also a bit borderline for those
+cases whether we consider it a fix or hardening against bad firmware.
 
-This commit adds a devicetree for the ASUS RT-AX56U board (BCM6755)
-using brcm,bca-smp for secondary CPU bring-up under CFE, and registers
-it in the Broadcom ARM Makefile.
 
-> diff --git a/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts b/arch/=
-arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
-> new file mode 100644
-> index 0000000000000..cad20ec1bf5b8
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
-> @@ -0,0 +1,132 @@
+Thanks,
 
-[ ... ]
+Jonathan
 
-> +	memory@0 {
-> +		device_type =3D "memory";
-> +		reg =3D <0x0 0x20000000>;
-> +	};
-> +};
+> 
+> Bound the two VBIAS tests and reject out-of-range adi,vbias-pins.
+> 
+> Fixes: 6098df897d13 ("iio: adc: ad4170-4: Add support for weigh scale, thermocouple, and RTD sens")
+> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+> ---
+>  drivers/iio/adc/ad4170-4.c | 14 +++++++++++---
+>  1 file changed, 11 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
+> index a04ab03f3938..9bad480e69d7 100644
+> --- a/drivers/iio/adc/ad4170-4.c
+> +++ b/drivers/iio/adc/ad4170-4.c
+> @@ -984,7 +984,8 @@ static int ad4170_get_ain_voltage_uv(struct ad4170_state *st, int ain_n,
+>  	 * So, we do AVDD - AVSS to compute the DC voltage generated by the bias
+>  	 * voltage generator.
+>  	 */
+> -	if (st->pins_fn[ain_n] & AD4170_PIN_VBIAS) {
+> +	if (ain_n < AD4170_NUM_ANALOG_PINS &&
+> +	    st->pins_fn[ain_n] & AD4170_PIN_VBIAS) {
+>  		int v_diff = st->vrefs_uv[AD4170_AVDD_SUP] - st->vrefs_uv[AD4170_AVSS_SUP];
+>  		*ain_voltage = v_diff / 2;
+>  		return 0;
+> @@ -2144,7 +2145,8 @@ static int ad4170_parse_external_sensor(struct ad4170_state *st,
+>  	ac_excited = fwnode_property_read_bool(child, "adi,excitation-ac");
+>  
+>  	if (s_type == AD4170_THERMOCOUPLE_SENSOR) {
+> -		if (st->pins_fn[chan->channel2] & AD4170_PIN_VBIAS) {
+> +		if (chan->channel2 < AD4170_NUM_ANALOG_PINS &&
+> +		    st->pins_fn[chan->channel2] & AD4170_PIN_VBIAS) {
+>  			reg_val = BIT(chan->channel2);
+>  			ret = regmap_write(st->regmap, AD4170_V_BIAS_REG, reg_val);
+>  			if (ret)
+> @@ -2568,8 +2570,14 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
+>  			return dev_err_probe(dev, ret,
+>  					     "Failed to read vbias pins\n");
+>  
+> -		for (i = 0; i < num_vbias_pins; i++)
+> +		for (i = 0; i < num_vbias_pins; i++) {
+> +			if (vbias_pins[i] >= AD4170_NUM_ANALOG_PINS)
+> +				return dev_err_probe(dev, -EINVAL,
+> +						     "Invalid vbias pin %u\n",
+> +						     vbias_pins[i]);
 > +
-> +&{/psci} {
-> +	status =3D "disabled";
-> +};
-> +
-> +&CA7_0 {
-> +	enable-method =3D "brcm,bca-smp";
-> +};
-> +
-> +&CA7_1 {
-> +	enable-method =3D "brcm,bca-smp";
-> +	cpu-release-addr =3D <0xff800568>;
-> +};
-> +
-> +&CA7_2 {
-> +	enable-method =3D "brcm,bca-smp";
-> +	cpu-release-addr =3D <0xff800568>;
-> +};
-> +
-> +&CA7_3 {
-> +	enable-method =3D "brcm,bca-smp";
-> +	cpu-release-addr =3D <0xff800568>;
-> +};
+>  			st->pins_fn[vbias_pins[i]] |= AD4170_PIN_VBIAS;
+> +		}
+>  	}
+>  
+>  	ret = ad4170_parse_channels(indio_dev);
+> 
 
-[Severity: Medium]
-Does this board need a reserved-memory node at 0x0 to protect CFE's
-secondary-CPU wakeup stub?
-
-arm_mm_memblock_reserve() only reserves swapper_pg_dir (0x4000..0x8000
-non-LPAE), leaving physical 0x00000000..0x00003fff free in memblock.
-Before smp_init() wakes CA7_1..CA7_3, memblock_free_all() ->
-__free_pages_prepare() zeroes those pages under init_on_free=3D1.
-
-If stock BCM6755 CFE places its secondary-CPU holding pen at physical
-0x0 without injecting an FDT reservation, overwriting that region
-corrupts the stub and hangs or crashes secondary CPU bring-up.
-
-The other BCMBCA CFE board using brcm,bca-smp and mailbox 0xff800568
-(bcm6846-genexis-xg6846b.dts) reserves 0x00000000..0x00008000 without
-no-map; see 21f853182146 ("ARM: dts: broadcom: Use CFE CPU bring-up on
-the XG6846B").
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206193528.1368=
-38-1-wafgo01@gmail.com?part=3D4
