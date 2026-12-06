@@ -1,61 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796595187;
-	b=ZdvqGPoI918XaZov+LWSSLv5a4s0/NySOmB9iUKLtU7+TakhsnPjQPBSTMHuJ9JXRPWz
-	 P5TcoXsVEgxvSFvQTKivT3GYEkyKYjhyf9RphR6Kfl7nbi/uj+zZ/cO2zm2c3uuxoNbzz
-	 L56QRMXgazjRqn0AI8uj43/ayYRQfyna7wCwpDWiBpVtI/P3x8QlJbphbczhUcfJOTiKz
-	 quRuaa1YLEh+Wy/1JUfilwbQiplnyRqxqP2leZrKjhj47EACtlqfF9QuEwgOu4SDwWNHQ
-	 O/NH3m8+jsbN4ZTSNJfHTp3UVCyIQj5b0QGicA7QEumzqH+SxWXVySrU4l5xtDW4t+A==
+	t=1796595385;
+	b=FfxXuH8EfSoYkaG7S8vfLVtJVHCn5TWPnX4NWFB2IM8AjdN5h9FvEHaIYf/Juj63M8Kw
+	 0TdvcvtRmRMAlvfvqpx4JUm6dM8QKPlqiLy13La/bIPqBj8Ojfs+wY/J9NJvpvdm21mZy
+	 M5bIY55rDeAImMrOc8KbpTCM7KuFNYsrt2o7o3oKM752DndpJewhrSqEhpWqxer7Un84g
+	 f/DQHhvflNgtE2215ycYpw9ilCSjrIInvzQIpOUwl/UgSrboGoMpnBiP+3Y/GtkHjVlQd
+	 FdJhsv95N6/nffK7PzEW6ASadtOIV2lHRn2SaB6sf05vxpzJJPc10vaXMoK6JU4Q0lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796595187;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YFumOlPIk3kgFcUd2KVe/HtgL735KxbjCk7zPYFNH74=;
-	b=opLj+xMZM7+G5GQ/AsWs8LiWEcwKzIePZJSCHMZVzhS1Wspn/RPNyitNeexBjqJn0L4A
-	 ZZLAxsHgzUtusFzsx+6jcWosxs/+N+xT9/pqlGwxFi8t+M3sreA1GiDs/iWYh4XNk80He
-	 8aUSsBfqh9eY2tdCKWPAbmwePUGHrL/HS+Udjx2jhA/vfnka/fxL+VQMtuj1BzGfmfS36
-	 uzmRebMqyV+1zeIjtPbMw8L1yN+wMUkogiUy440UBrly8qDROQNOL7sqcSHAS+/3SCMjE
-	 KQgtN0XU/ljKRr2FwfYgn4zKXQG8bkUCR+ZRxoBsCufRmiJHC4VwqI+Sh0LazBuap/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796595385;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ih+COR18a7xixHLDNVTS5wpd3PmgARI97P3LRu9Kclo=;
+	b=l+/PVSaGKeETibqNnLkuViTUo8wnvokQbXVCUEjK3OyC90Qc/JGgF/E/ALJ5uD04M8VO
+	 0oQ48BpZQ8B/ICXFg+9vmezAkEIxRUl+ht+BIkv/d3NN2MvAbZF/uLtWouV6PFhrFmsSt
+	 sTJlBs0IFmnKGTg0+lc8eyrtoszzqxsjqRix+oqrbvEc872d0co3B7qIu/nPZrvy9TfK9
+	 QD5Zz4VhC+fsB9gvBXZRiQ+LeYkRt/WqEmuVZuPkRQcwT+ZoBKhiAZ0IlvJ1yJWi4cswj
+	 Zts1t7pMXZJXq1+sNlyx/133aY7CzuowAN3Dggqp9He8LjVpwHWG7xkOYnTBVwCMAPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzmdBwI8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=OTjKgvWg;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA34606A31F;
-	Sun,  6 Dec 2026 22:13:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F86606A321;
+	Sun,  6 Dec 2026 22:16:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90F86606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzmdBwI8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56B5C1F0092B;
-	Sun,  6 Dec 2026 22:13:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796595186;
-	bh=YFumOlPIk3kgFcUd2KVe/HtgL735KxbjCk7zPYFNH74=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=LzmdBwI8oolNld6+sHxCyj4AhO8eL5Xkp75brEPWc1RIRnC3j4pNgNFk1kBqJ2Cg8
-	 PDKv51CLCLOLiISd75fNq8ifkOOiCuTHDT7fyR/TtHUBPhwBc8d+xD5gCmyE1Rk+dO
-	 xoJJGn91PJAHtbRBXfCjzXedLxIzoFXPSfWNFLR+HOfxfLN2pY8WOiU5VBC9uxTn8h
-	 HW6CG7/KuuG6PZKKBbR/phUDhq1rY6cLW024tXxheUZYh+3zeBTrzbXWkNwlV9eXas
-	 6SDw+d36U24QrfJkKxQL8M1yB0mZu9kt8aCiEBJ5OWv0i6InvDhWz4Zxiuk7qMm/qd
-	 9Ax+b0lK8m3fQ==
-Date: Sun, 6 Dec 2026 22:12:57 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Siratul Islam <siratul.islam@linux.dev>
-Cc: Donggeun Yoo <donggeunyoo.kernel@gmail.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] iio: proximity: Add driver for ST STHS34PF80
-Message-ID: <20261206221257.566c5d33@jic23-hlaptop>
-In-Reply-To: <3D4803A8-74A3-400C-BD19-5F8EC604CDE8@linux.dev>
-References: <20261203005055.26666-1-donggeunyoo.kernel@gmail.com>
-	<20261203005055.26666-3-donggeunyoo.kernel@gmail.com>
-	<3D4803A8-74A3-400C-BD19-5F8EC604CDE8@linux.dev>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=OTjKgvWg
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=ih+COR18a7xixHLDNVTS5wpd3PmgARI97P3LRu9Kclo=; b=OTjKgvWgn/LGvlttcZrWr/V1kJ
+	WfdEVwnc+Qbt56J2pQ0W20Hx+kGkWtsi8apCLwTFw5EADJhmGvP/Al28EgtwJMADb8Hg7h/74cEGP
+	l9weuaWpPvOOXYsKOPVYMTfVeIlTSlsLoBiT3cbOWKtAaJlKuVXEOBlrkL1X/9fwvxRw=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xaKWo-003ZaT-49; Sun, 06 Dec 2026 23:16:18 +0100
+Date: Sun, 6 Dec 2026 23:16:18 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: filipp.dunsky@gmail.com
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH net-next v6 2/3] net: mdio: Add Cortina CS7542 bus
+ controller
+Message-ID: <2049d255-3438-4862-90ba-af4fb93b50df@lunn.ch>
+References: <20261205-b4-cs7542-mdio-v6-0-228e312ff14b@gmail.com>
+ <20261205-b4-cs7542-mdio-v6-2-228e312ff14b@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,66 +73,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205-b4-cs7542-mdio-v6-2-228e312ff14b@gmail.com>
 
-On Mon, 7 Dec 2026 02:01:16 +0600
-Siratul Islam <siratul.islam@linux.dev> wrote:
+On Sat, Dec 05, 2026 at 05:37:01PM +0300, Fil Dunsky via B4 Relay wrote:
+> From: Fil Dunsky <filipp.dunsky@gmail.com>
+> 
+> Support Clause 22 reads and writes through the CS7542 management
+> interface. Retain the firmware-configured prescaler and unrelated
+> configuration bits while enabling manual operation.
+> 
+> Use sleepable polling for the bounded wait in the MDIO bus callbacks.
+> Report timeout errors directly without tracking a pending transaction.
+> Use managed bus allocation and registration to cover probe failures
+> and removal.
+> 
+> Acquire and enable the required APB input before accessing registers,
+> and retain it for the lifetime of the registered bus. Managed bus teardown
+> runs before the managed clock is disabled. The firmware MDC prescaler is
+> preserved; no clock-rate or divisor programming is introduced.
+> 
+> Allow a 6 to 20 us timer window between register checks instead of
+> requesting usleep_range(1, 1). The first check remains immediate
+> and the transaction timeout remains 10 ms.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Link: https://lore.kernel.org/all/sashiko-outbox-251027@kernel.org/
 
-> > On Dec 3, 2026, at 6:50=E2=80=AFAM, Donggeun Yoo <donggeunyoo.kernel@gm=
-ail.com> wrote:
-> >=20
-> > Add a driver for the STMicroelectronics STHS34PF80, an infrared sensor
-> > for presence and motion detection, connected over I2C.
-> >=20
-> > Each read triggers a one-shot measurement. The driver exposes the
-> > ambient temperature and the object temperature. The object temperature
-> > is not linear in the raw readings. The driver computes it from the raw
-> > object and ambient readings and the sensitivity stored in the device,
-> > as described in AN5867, and reports it as a processed value.
-> >=20
-> > Presence and motion detection, the interrupt, buffered capture and SPI
-> > are not supported yet.
-> >=20
-> > Datasheet: https://www.st.com/resource/en/datasheet/sths34pf80.pdf
-> > Assisted-by: LLM
-> > Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
-> > --- =20
-> ...
-> > +
-> > + ret =3D regmap_read(regmap, STHS34PF80_REG_WHO_AM_I, &whoami);
-> > + if (ret)
-> > + return dev_err_probe(dev, ret, "Failed to read WHO_AM_I\n");
-> > +
-> > + if (whoami !=3D STHS34PF80_WHO_AM_I_VAL)
-> > + dev_info(dev, "Unknown WHO_AM_I: 0x%02x\n", whoami); =20
-> How about say here something more conventional like unknown "device id"=20
-> instead of naming the register? Users would have to look into datasheets=
-=20
-> to know what's "WHO_AM_I".
-> This is also, I think, serious enough to at least deserve a "dev_warn" in=
-stead of "dev_info"#
+These tags are generally used to when fixing bugs reported by real
+live people. If a person has reported them, they are much more likely
+to bother somebody, so we might consider back porting.
 
-Nope. dev_info() is the most this should print.  If we are hitting this we
-mostly assume that is down to a new part that is fully compatible (up
-to the WHO_AM_I) and hence using a fallback compatible in DT.
+This is however new code, and the current trend is, all new code is
+broken to some degree or other when looked at by an LLM. But nobody is
+actually bother by the bugs because this code is not in use yet.
 
-The print is just there in case that isn't the case.
+So please don't dilute the meaning of these tags by placing them on
+new code.
 
-Thanks,
-
-Jonathan
-
-> > + =20
-> ...
-> > +
-> > +MODULE_AUTHOR("Donggeun Yoo <donggeunyoo.kernel@gmail.com>");
-> > +MODULE_DESCRIPTION("STMicroelectronics STHS34PF80 presence and motion =
-sensor driver");
-> > +MODULE_LICENSE("GPL");
-> > --=20
-> > 2.53.0
-> >=20
-> >  =20
-> Best regards,
-> Sirat
+	Andrew
