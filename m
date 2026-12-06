@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796581449;
-	b=uKdDL53XPnczomM+kdVTtX1yRMwByYR0kcMqWuO1ih1TK2Ji+LCEL/nadeux5lncS6Zh
-	 hMivJ/sgWTOC2f+gVz0+PgMsE4VwE3JyI67kIVSzKPn4jPclaSJvufSFRqesgX7CS69lK
-	 dakKK8feN8tgNV/0y5etpDJEh9eckTSr1a39zfPFaVJOgSMBXFH9UjAeeQETdzWdN/xcS
-	 f7mH/KZFiMqGhRJwccJl7ywrVtZaJ5Tq8NE4Ci/gDyuK7qWQbCUzA1/GvE6mbG4EquvtO
-	 x9q4nVTPrEZMe4dEnvljv1Sg6Bc8kjWVeqaRfR8PT3WloS98Kg/vX147A1bZ9tHaYvw==
+	t=1796581462;
+	b=2Mwf4amHJpTLtYgbB8qWsf4M8aJ9CnfCrKRHgDbt86FGk0l/nGADf5nP3dG42coENhGU
+	 cM5maXKijVQ5qhelOoU4y/Xz1QMBT3tkhmY78VAWQYl6Q2usVyDoFMHywJC7YqFaKWuO9
+	 nOs1JVo0r9zhGkLDMCMOLgl1xtZxhMmdRbTnuHamVXdoE/0B1rVrErXUcMk1XyVACTwYv
+	 +6OkYOzbBe6YmEnTCz8EETOJtPiATAI0aq0aqPnEnzO+w15pcbiCa/HT+obUczYNaCeD6
+	 ZRx0/z8bb0Mu53mVF+qukBO9ac9PSr/rwBawuZh7syHDE3UPmW97WcHqXmuXUIN/K5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796581449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796581462;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=H0K9JBONbW3ExNAUmfomMSErV8kCnQqP3ZAie7KKNHg=;
-	b=CAAPC2bwCpJn7EQovF3IYh466HHLIGJP2ITHU6CR0f/9xs2KaheLyUKNam2DpVShfBHY
-	 tZbxI+1Xzr1YtGAkiZ+o06sEMU+RO85h8ftYFHzdhsLIrs/SiQyDpzbHN6vLqO70iClTu
-	 /E7Ci48OzjBQfMWhJsY8PQitjNStrCFLXtsvK+k5P+RYO1kDxZn8wqBIYFWt8u1F2Ynrw
-	 dOeVV6Ujm057h/NyUg35cyjD/Z3Tx6JOgi4ilIDBkXYpZwjTggAAUOvN6yIyXMjbAYalN
-	 7UqPrsvNJaAlFUyypiSF8+sbLCA+aGlSe88koWEiF1QRKDOJlB2GAgpUrW0e2GMyLzA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=zFgqZZ/QvPsBmAAw+qE2mW8Ppw4UCRHhSwZh7Mf1cBo=;
+	b=lyHnJ/H1CgMnAqmirZv3lFulKe7CJfl7s/Oxpa1ObColAvagyAugvHACY2tVV/gxTXgm
+	 AfYOs27YsrgYpVnozdi8JPy2kadrPldkZKxedULc5hqoJza3QSoAuzOuKTnAJ3HW1RoFs
+	 GPx0l5xx5z7Itp7omVrnPBzrsIH/SGZpyf00QOJt/kAUg8MXeSRx7lpzsznCbkGvQmq3+
+	 uz9WHfsu+QyHPnUg4D9x7Aji++cawAD3ctWdY8+QdRBXq0nPHD+3i+Z6TQ7ncxdgZz6Eg
+	 wNke+0qM8wdVk2eSqu+CSNgGoBPxRnA0xD+K5F+LB2oQSJR7WcQ/8Ne2ko3mJbcOnwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=boAt+QWN;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zB2Q+XmE;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 642E0606A324
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 18:24:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 642E0606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FEF7606A321
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 18:24:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FEF7606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=boAt+QWN
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38692f62b22so5536058eec.0
-        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 10:24:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zB2Q+XmE
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38699cf08dfso3883548eec.1
+        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 10:24:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796581447; x=1797186247; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H0K9JBONbW3ExNAUmfomMSErV8kCnQqP3ZAie7KKNHg=;
-        b=boAt+QWNQQ1Oq0dl40tSyDz4muNQVfHMmDlSXrPL/amav07uq5eaclI6pk9LivkVL5
-         OzB09vFe+WExv9fCCMScSjlpyQPMyGZ8YNH/zqjhBq0XPiRjlgg/A2U1MI3kmeSmuWqv
-         DzUhbjyqewtNUP8z/xsVdQtIucLdJ6RWZtDX0n2i7jYHWoK7hKCN34eVhJGy1T6FFoo1
-         laiM0SVZ/u9IJ2iaDqworVt+F2KxtED2benkmiGgJgPHxyjCkmzy5qrWglPvkjrkoQx/
-         4D9GOOn6cZ4EdWZ8iUUK6aqdygVIKZXMiQ4zALZOidEZ1W6C4UahRtTYcQutdSakpDjo
-         jLHA==
+        d=gmail.com; s=20260707; t=1796581461; x=1797186261; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zFgqZZ/QvPsBmAAw+qE2mW8Ppw4UCRHhSwZh7Mf1cBo=;
+        b=zB2Q+XmEKe0VPECOND4Z8qdd/hgVZtiqG9iqOgMAp93m1qq2JbpOLWsyYQ56e7WKNq
+         3F5ZDwmDTkb3uBwuR9QVJ6Tx6mNEbunziV4sEUZUpnJ8loVnpwKg7p/gFY8XwG52BPlJ
+         EWHXSipAgesFnicTleLI2YxI51ujRNwVzVMxKTG6eEcIIgr/bbd1x9uRZLI7m7ggRKGv
+         Wr8Du7HsZfqBKdNu3pxEI1xHWl9VgJjULRlJdAhc0nzFDxFGPo18dsJQWwvu7Lhon7Yf
+         a72JqrR5X6Id6lFQP4Ew+e1jhMiBgdJAo5MFgM4mK5Ebzqn8lA91llQEDx4IM1yigNCf
+         eoiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796581447; x=1797186247;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=H0K9JBONbW3ExNAUmfomMSErV8kCnQqP3ZAie7KKNHg=;
-        b=TbyrNJaCpAkZGX2BJj+dY3yG+IyQmBaD/N+nUPSZFxC8dhALl+2H7Q/jkloa39Kx6P
-         1GeXhbAyJZUglPRvR+pRjsfPWKtF/DJau0GZbixKXLul9cldCgZY1fWlI08c98lmMP6d
-         kTPf95UQkmqZ+6SIU6wt8nI8U1qmOG68LqyrX2GiehdfqE4k7l4Sokua30IQ7tc9xcX7
-         D2sRLD0JuArve/hugWlAxYBlvbVRTC6pd11rfhjjxykkWsrfgL0Q2Hms8a2DofKOARd2
-         n0EUC4Ypnkmzp2BdzSYzHL+xFkf4x3xoqdoqaPlwQMdwfiw0Kr6ovt/sC4a947U3jvuf
-         GzfQ==
-X-Forwarded-Encrypted: i=1; AL+hErElJlzucEtwc1qDD2Hn861g/4oC7R7/JN2+0C0TcKs7CceNmCbItaJJ+ayL7kd8TLL2GABtiGu0g6gZ@vger.kernel.org
-X-Gm-Message-State: AB4q+uHiQqc9Nt/vE6CkQj+1IDg+/FgkTbCfJcS54t0T4OqvdvC7Sw2U
-	//ZKCcS/BMzIOniQWtBicubPsHESYEmzNkxxRifzU0yoOwmYl60oy1Te
-X-Gm-Gg: AZFdTZcUnjef94IArJgDv4lCorf7j9EhpAej44Tjl4UtKP6dYBPdqGbj9SUsvkO00T9
-	mNE4sRpZTl262veUwPopVQB58sTi91W/rDiUTgMssMjx6k2Vjv+xePkuMW6Zle3Mn+z0DZMtBDB
-	/iMaXdurWJQ1I8Tt/xWFBWZYBlLT98IL2G6g1i8QMHAHVrsL6QFkcljL+RSXTgWruFRFkSzwIK+
-	D4C6MnWqWo5Rx9B0j3JVY5jAUYfxNzFM85Vkb0Rd/+K60+4xjbjaJO6t00hczgZ5b8ht8vQLrVw
-	kyOgRm0+UTwhh7YDOdsBk6ITIAGzV4t+0mTY3Tt6cXoQ+YCzskzkgpjxmSH5jHera+L6Qxv288i
-	bXH1VfomfOjC1ffR5lT/loKP6N/Bb+mQMxgRivp1OHAZKsyGXpoOJEYmZn+otThjhnRzOl7RPoc
-	I42H/SeBcW8rfhb2ZULY6fRTndqb/zsQci3kj0GqgKfWDL0RgCQaUolilTAlXTpcxA4dPWb0h35
-	GW6irAikRPNAa8sOc4kBTQJr3AZ82wpfT7edfNf/Gb0qP3xjREnqkDy9eLJmF6nYr/CmwOvmMzG
-	7FO5B2EMGg459hpvKcy9ZTzCxzW2cIwrVRQ1+zAkHT/8KbRp
-X-Received: by 2002:a05:7301:4294:b0:380:d1bd:ed2c with SMTP id 5a478bee46e88-387521d24d9mr8406632eec.27.1796581447320;
-        Sun, 06 Dec 2026 10:24:07 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796581461; x=1797186261;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zFgqZZ/QvPsBmAAw+qE2mW8Ppw4UCRHhSwZh7Mf1cBo=;
+        b=I4tDGfZfk433FIicbhpsFGs2zsm2C0jbtOe9ZkMkk/pFQLGXdlw7etc0nhAMg2qRIJ
+         UwO3aAscsQF3bI6z537OxYhw0B97DX0S4zxLlDo6qlLmk0VvVOwKKeP40l0Lmz8qZYey
+         /FoNzNRiRDAOCp3cEpjQXvv2Y7nlkAeQ+P5Da/s1yG2w2/JaZyoc/ix6MwKJGoFCx5tP
+         q7xqeW3pm55YDBMtyQM2YhoHzRpwUShaYEcXC4EqxE2o0muiNrzhuKh3jNwp1VMaXLPW
+         LbVLNqGMmzfQCAtReTE6y/hKuh76bKMuYM8mw9Eot0ZA+JydfLujlww0jfLsQn0gVt3I
+         x3sg==
+X-Forwarded-Encrypted: i=1; AL+hErEptCwD0Ra56m1tES9NFt9MD5KRrY3qbSPdPFTsFWogs1wnocMYzL/6AyS4fkZVmS3WOY9+fv5qSpPV@vger.kernel.org
+X-Gm-Message-State: AB4q+uF187bX09hlaB7z0pOubasqoImZ9FDI3hlpGbH0yd27Ygvgdcsh
+	3FPwz6+u9PDWkTl+qCrnax/0j+kV7kCd73gDaNU9Xpadi2cNIwwQVug5
+X-Gm-Gg: AZFdTZd3PztZ3CIwJyUjD0XPxUJFipYyk8q4dtEwJscmhBRyMgPTWHkZT5yhDrJkcPM
+	4H9L/9XO2Tz6xyoeBZba1if64we5F35WvoM8Yp299UkiEjmKWOAw966PgUVu9fEQA1wa23yXWTj
+	gWlG4RsmuJw0OTwDnnSDcg2I/E3qStbnCdpmJwCqdP7rTGqGv6GEDyFGOknlNrDBkoJtd7Q5tv1
+	fLS2JKNZTO3dz9+P26HZYdMqAeLw3NKQHmihx3OyAlSiNQ9xJC2z9KgMTufF5maqfFzKy6m53iS
+	mOGgTBsgg8xlSb2qBkxnPg/HGlVNzMgJWMfTd1XqgZZNdqZJznVU+7UCpEHfJVggvNSUkRfbvGt
+	yJHfUaFb7Ga/j2uUP/ZCnRkuTWfzC0o2jScXEUN/rCfZqFqDavwRvLk2M/k01I96pM3vbEgwR6v
+	UN2AKH0Awtsp6mY4npCiwli3NKu79brPDO/CwQFLyEfiwulbHe0RNM4aZ2rXi61VsgkdJ0guhph
+	5CcWM1EnVu5yJDPNZilhErWPnY+VgkH5+ziJZLLI1OUzbQEXGbZ+IwVcHIzY1FLycX/mkBPi/66
+	2IBb02lh8FwGQsGG26DjAL0NCqlfgZ2C5jdK3L9Ck+Zan8Q=
+X-Received: by 2002:a05:693c:60c6:b0:387:428e:611e with SMTP id 5a478bee46e88-38752147b1bmr8857530eec.23.1796581461450;
+        Sun, 06 Dec 2026 10:24:21 -0800 (PST)
 Received: from debian.prasanth ([103.175.135.204])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm33301315eec.12.2026.12.06.10.24.02
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm33301315eec.12.2026.12.06.10.24.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 10:24:06 -0800 (PST)
+        Sun, 06 Dec 2026 10:24:21 -0800 (PST)
 From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 To: linux-remoteproc@vger.kernel.org
 Cc: Bjorn Andersson <andersson@kernel.org>,
@@ -95,10 +95,12 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v1 0/6] ASPEED AST2600 SSP remoteproc bring-up on B650D4U
-Date: Sun,  6 Dec 2026 23:52:58 +0530
-Message-ID: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
+Subject: [RFC PATCH v1 1/6] dt-bindings: arm: aspeed: Add ASRock Rack B650D4U
+Date: Sun,  6 Dec 2026 23:52:59 +0530
+Message-ID: <20261206182304.105150-2-prasanth.padarthi10@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
+References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,125 +110,29 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When OpenBMC Linux stops making progress, platform reliability
-engineers need evidence of what happened before the BMC was reset.
-A proposed recorder on the AST2600 Cortex-M3 Secondary Service
-Processor (SSP) would track an A7 heartbeat and record a stall with
-the last breadcrumbs published by Linux. OpenBMC could retrieve the
-record after recovery if the reset path preserves it. This RFC asks
-for feedback on using remoteproc to load and manage that firmware.
-The counter ELF is a bring-up fixture for the interface.
+Add the compatible string for the ASRock Rack B650D4U BMC,
+which is an AST2600-based server motherboard.
 
-The ASPEED SDK loader, introduced by e2eb082ff25b in the downstream
-tree, copies a raw image before its first SSP control write. The A3
-datasheet v1.2 (pp. 526–527) describes SCUA04 mapping the DDR base to
-M3 address zero in 1 MiB units. Its reset logic and reset event log
-leave open when outstanding DDR transactions complete or are
-canceled. The RFC requires that condition before every overwrite,
-including reload.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+---
+ Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-The driver walks all PT_LOAD entries before returning success from
-sanity checking. It checks file and device-address bounds before
-computing segment ends, then checks for overlap. The stack and
-observation record are outside the loadable window. The core calls
-.prepare() after sanity checking and before resource parsing or
-segment loading. The rejecting .load() keeps rproc_alloc_ops() from
-installing the default ELF operations and replacing the SSP-specific
-.sanity_check. Both load and start are blocked.
-
-Questions for review
-
-  1. On A3, what stop or reset completion condition guarantees that
-     outstanding SSP DDR transactions have completed or been canceled
-     for a previously active core? If a status bit or delay is required,
-     what does it guarantee and what bounds it? Do the SDK's 1 ms
-     delays cover DDR completion or control timing? What ordering and
-     cache handling are required for reload?
-  2. Is .prepare() the appropriate boundary for taking ownership and
-     establishing quiescence before loading? How should a future
-     driver handle a failed stop during unbind or teardown?
-  3. Does the draft binding describe the SCU and reserved DDR resources
-     appropriately? The 32 MiB window and 16 MiB allocation alignment
-     are SDK lab choices. The default board DTB has no lab SSP node.
-
-The first two patches carry the B650D4U board prerequisites for
-Linux 7.4-rc1. The remaining four cover the SSP binding, fail-closed
-driver, counter source and opt-in lab DTS.
-
-Validation
-
-  * Physical ASRock Rack B650D4U, AST2600 A3, with
-    7.4.0-rc1-ssp-rfc-v1-g2409f80e903a. The lab FIT RAM-booted and
-    reserved 0x99000000–0x9affffff (32 MiB, no-map), clear of the live
-    16 MiB CMA pools at 0x9d000000 and 0x9e000000.
-    remoteproc0 registered as secondary-service-processor. The
-    66,200-byte counter ELF matched its SHA-256. One manual start
-    reached .prepare(), logged "SSP DDR quiescence is unverified",
-    returned -EOPNOTSUPP (-95), and left state offline. This verifies
-    the rejection path. Counter execution, DDR quiescence and record
-    retention remain untested.
-  * On the 7.4-rc1 rebase, offline ARM W=1 driver-object builds,
-    default and lab DTB builds, SSP schema validation, counter ELF
-    build and vector inspection, and the QEMU gate test passed. The
-    later Kconfig help-only edit was outside the board-tested FIT.
-    This copy of the RFC was reconstructed from the surviving sources
-    after the original temporary patch directory was lost.
-  * Earlier physical 6.18.47 lab run
-    (6.18.47-ssp-lab-00196-gd899c05edb9d-dirty): the same fail-closed
-    outcome. This is separate from the 7.4-rc1 result.
-
-To build the counter from the root of the tree:
-
-  fw=tools/testing/selftests/firmware/ast2600-ssp
-  arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb -I drivers/remoteproc \
-      -c "$fw/counter.S" -o counter.o
-  arm-none-eabi-gcc -E -P -x assembler-with-cpp -I drivers/remoteproc \
-      "$fw/counter.lds.S" -o counter.lds
-  arm-none-eabi-ld -T counter.lds counter.o -o ast2600-ssp-counter.elf
-
-Build aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dtb explicitly and
-enable CONFIG_REMOTEPROC and CONFIG_ASPEED_AST2600_SSP_REMOTEPROC.
-With the counter ELF available to the firmware loader, one manual
-start on the SSP instance should return -EOPNOTSUPP at prepare.
-
-AI assistance was used, Driver Design Decisions & Development, offline checks and
-patch text & The board runs were performed by the submitter.
-
-Prasanth Kumar Padarthi (6):
-  dt-bindings: arm: aspeed: Add ASRock Rack B650D4U
-  ARM: dts: aspeed: Add ASRock Rack B650D4U BMC
-  dt-bindings: remoteproc: Add ASPEED AST2600 SSP
-  remoteproc: Add fail-closed AST2600 SSP bring-up driver
-  selftests: firmware: Add AST2600 SSP counter test image
-  ARM: dts: aspeed: Add opt-in B650D4U SSP lab DTB
-
- .../bindings/arm/aspeed/aspeed.yaml           |   1 +
- .../remoteproc/aspeed,ast2600-ssp.yaml        |  35 +++++
- arch/arm/boot/dts/aspeed/Makefile             |   1 +
- .../aspeed-bmc-asrock-b650d4u-ssp-lab.dts     |  26 ++++
- .../dts/aspeed/aspeed-bmc-asrock-b650d4u.dts  | 135 ++++++++++++++++++
- drivers/remoteproc/Kconfig                    |  13 ++
- drivers/remoteproc/Makefile                   |   1 +
- drivers/remoteproc/aspeed_ast2600_ssp.c       |  98 +++++++++++++
- drivers/remoteproc/aspeed_ast2600_ssp_elf.h   |  84 +++++++++++
- .../remoteproc/aspeed_ast2600_ssp_layout.h    |  12 ++
- .../selftests/firmware/ast2600-ssp/counter.S  |  40 ++++++
- .../firmware/ast2600-ssp/counter.lds.S        |  18 +++
- 12 files changed, 464 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp.yaml
- create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
- create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts
- create mode 100644 drivers/remoteproc/aspeed_ast2600_ssp.c
- create mode 100644 drivers/remoteproc/aspeed_ast2600_ssp_elf.h
- create mode 100644 drivers/remoteproc/aspeed_ast2600_ssp_layout.h
- create mode 100644 tools/testing/selftests/firmware/ast2600-ssp/counter.S
- create mode 100644 tools/testing/selftests/firmware/ast2600-ssp/counter.lds.S
-
-
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+diff --git a/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml b/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml
+index dd7996960de3..ab46a828f9af 100644
+--- a/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml
++++ b/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml
+@@ -81,6 +81,7 @@ properties:
+               - ampere,mtmitchell-bmc
+               - aspeed,ast2600-evb
+               - aspeed,ast2600-evb-a1
++              - asrock,b650d4u-bmc
+               - asus,ast2600-kommando-ipmi-card
+               - asus,x4tf-bmc
+               - facebook,anacapa-bmc
 -- 
 2.47.3
 
