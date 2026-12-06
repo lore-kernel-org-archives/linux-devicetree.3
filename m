@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796579389;
-	b=hgn0tzu4+cDJvBdHJEC1js0x18S0SABM82RNzTIb2c+oH0jQxNk1X6jWfVNtadBYoROV
-	 Xg9z4s3THjsAyFx9pfa/9iGOEodjT2hvyfEP8TY9dCwM89GzcUCLIO2bRTUzqCLbtUwHl
-	 kLha9DAKwr4w77CMvNolbzKQeLmiClfz0pXLp0mmRok7PqNNrWtwyud4ic5xDWh7oASII
-	 HJ6Qh/ziNuK1CWvES34tDY2qyx7DtbsqYaUUtAYmKloSXKwbz2lMa8SYzJWXq+lP82TaZ
-	 Q0M1/qzbbe4+b6z27zU9oHfeosVPy97TM6k9IArczoTo9ht7meyEZxDJGTuiUD8IOkA==
+	t=1796579492;
+	b=NSewvkcAOsv+fgsL9tu9vjPXSb8RXVIGEMuEGVrEFMfO8YOaUzLLEHrIY5bbyYOsE8GN
+	 e+XMOVcjhLYatha5lowHh17T8wu+LOZGAPIHFhqnOGHl7wCSauIyEK2SS1BUcRFXLffeV
+	 dpywx/IP1Fhp4Spdj6eMzohcrMFSXjhQaAX4lHJiO4FyDeDm+Zz+1M4x1LbWh7zq2gD1j
+	 oATuChvzpfQpU9nsRYDkWMPqDaElkmzEcm/EcZfG5gY288lsIPE1sgqB4YAcM0rPUnCX5
+	 5ckl9pm49Bul26o7moAVNvfAeGwrIkzeh7QnmN7M91TmcULhCiQpomRGREZw9kgTBRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796579389;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=Shmm+uiJGTNBmhD7k7IvG9qiAk+Sy/t8D9u3YWzXnTo=;
-	b=16dxgOSDcfXv2lFMflWlQy8Djv+bI0f5wmY5xYRzgDETE7GVqlWkfaKKLHdKZJGjnuaL
-	 W4e5dlD2BbUseKYOA11+Wi5v/xH20VP1d2ZgD9cc+6/ypOtBsCDOuOs03XlwM9fmLiCA5
-	 XXdXcKCAb3suxA6qbSId99yibJZMs0AuaeQrJ3FCeMGGAbnqbtWU9wGEL/7O3N27u18Y2
-	 VHusBIkOjjH3cr5mXjHQGUzDmKEcfEa/SYv97hgtn+VQLf0mBZOoAK2DgQFrnNEEP+cnX
-	 sR4cxPsE6OhNayL10qa25KFcaM+2ojHtmRVwiWo7JozmOcisPifCepEkgWxMqRVjuCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796579492;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=qiAvnol686yhiO2mZsWew8I63tqz4LnCdvVszyf8RUo=;
+	b=hXRy8vuX8y67SGGuhlehlF8Pq4k3nyymKCckpCLfCdxw8A3Mv/kCv9o1u+doLJn8eAeL
+	 ei7NS8lSBqj+COc5V4u1yg+FEaWiCs2UxGZ3zALWA+aldItAyhBl9eyPUOxD0/nC/E4qu
+	 pFPXU19ZPDuMr4HMso/D78eXRqbriC0nZNccrYhCnIc8dPVTHfdYiNgby167Zr21oJSSI
+	 FmXdhzuKBjKEkjr8cEcvnXSSU31IPr4epElK1JwtHV9i3tyt16NWFBcf/yESO7W+P844I
+	 c47mElBss4OkGqot+KnvzC8LPhEVnVFhd2m0JOmF4OyCJgSk9/RJb4oUEmP/gOU0aGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZrfesVe2;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TaTmdA/l";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C86606A322
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 17:49:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14C86606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0875F606A31F
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 17:51:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZrfesVe2
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 59CFCC026FA;
-	Sun,  6 Dec 2026 17:49:58 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6A2B9601DE;
-	Sun,  6 Dec 2026 17:49:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DE1A711EA16D8;
-	Sun, 06 Dec 2026 18:49:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796579384; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=Shmm+uiJGTNBmhD7k7IvG9qiAk+Sy/t8D9u3YWzXnTo=;
-	b=ZrfesVe2ZTuzBcxoPWbcS4VmtJ1l91WUbUkwIWV6GHyj+JELrYV+7FiL2XTQNo72qw2jEP
-	6EZfF6E6pnLK3liXh6bBLqzypZhnw3RoE3etGi5EhxVt0l2NMg0GZZ/nsu8lz5GWNqxwUl
-	DiggelSxE9RBEeX5FvE3aDlTRPy8al96Mjxx1d1Ls5KdFMPYAZw88c0oDYdIda7FdGrmMI
-	wwQOTPZLBOix8/cMigOUYM4BW4O27fmAUCmQpsiLC51KN2OlaPzVFAUwIn1SHsjukL1NnY
-	6Bb73G/lir3Tq8FSE4zeNF58HqzGLE7jSs3glOVfWSmkLGSvC7f58S5tTIyVvw==
-Message-ID: <5939a896-5fe7-4de3-97c4-6e1e61cde55f@bootlin.com>
-Date: Sun, 6 Dec 2026 18:49:31 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaTmdA/l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 755C51F0092B;
+	Sun,  6 Dec 2026 17:51:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796579491;
+	bh=qiAvnol686yhiO2mZsWew8I63tqz4LnCdvVszyf8RUo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TaTmdA/lBfA98HFXhpKhQ+5mUPQo46IYqeXtNDo3Ac6RzHw7NsEsVdQT+GwgTwojj
+	 BDmSF31cNG4bLg7pR8/cpDBRtJsnyZTgLVeChn/zetiF2G3lu4BuIABPNuCkw7ES/s
+	 rgTVubgAK1p8ZFLGqjVkhYYzJ0R66tYtT6Dswh/PNIiJjtZMKc1SPHI3YD47FdauwR
+	 p1m5/2dCKK4Wji62gs3Vhi6zI8dbrbWPIsE+1yLcC6ee3a8SzGI4UZaQkNUeyultML
+	 X8wAo1v9PotbCkYHplj/0q4P2xhpYoOAoNfP2XnZaWDfUACnuH/0a7LC/I4ArTlaqh
+	 cfH8h+VTC7+jA==
+Message-ID: <sashiko-outbox-252679@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/4] arm64: dts: rockchip: Add Mixtile Blade 3 U.2 PCIe
+ endpoint overlay
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ricardo Pardini" <ricardo@pardini.net>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261206-rk3588-mixtile-blade3-v1-4-49e5e73f3968@pardini.net>
+References: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
+ <20261206-rk3588-mixtile-blade3-v1-4-49e5e73f3968@pardini.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 17:51:31 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,83 +60,54 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-next v2 4/4] e1000: disable EEE on a CE4100 PHY under
- phylink
-To: Joseph Telaak <joseph@telaak.dev>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261203-e1000-phylink-v2-0-0a8f80515363@telaak.dev>
- <20261203-e1000-phylink-v2-4-0a8f80515363@telaak.dev>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20261203-e1000-phylink-v2-4-0a8f80515363@telaak.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: rockchip: undocumented vpcie3v3-supply on pcie3x4_ep
+--
 
-On 12/3/26 07:13, Joseph Telaak wrote:
-> The MAC has no LPI support. phylink only disables EEE in a PHY when the
-> MAC implements the LPI operations, so the PHY keeps its default EEE
-> advertisement. With EEE negotiated, an RTL8211E blinks its link LED about
-> once a second while the link idles, and a link LED offloaded to the PHY
-> no longer shows the link state.
-> 
-> Implement the LPI operations with no LPI capabilities, so that phylink
-> disables EEE in the PHY. With them, phylink also tells the PHY when it
-> attaches to keep its receive clock running in LPI, as
-> eee_rx_clk_stop_enable stays false.
-> 
-> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+commit 10a71bc7c346a8301ba2aaa392e82fc3a56e3f48
+Author: Ricardo Pardini <ricardo@pardini.net>
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+arm64: dts: rockchip: Add Mixtile Blade 3 U.2 PCIe endpoint overlay
 
-Maxime
+This commit adds a Devicetree overlay for the Mixtile Blade 3 that splits
+the U.2 PCIe 3.0 x4 lanes into a x2 endpoint on PCIe3_4L and a x2 root
+complex on PCIe3_2L for board-to-board links via the U.2 breakout board.
 
-> ---
->  drivers/net/ethernet/intel/e1000/e1000_main.c | 16 ++++++++++++++++
->  1 file changed, 16 insertions(+)
-> 
-> diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/ethernet/intel/e1000/e1000_main.c
-> index 1ac21f2c18b8..a8ca9bb95a8e 100644
-> --- a/drivers/net/ethernet/intel/e1000/e1000_main.c
-> +++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
-> @@ -1076,10 +1076,26 @@ static void e1000_mac_link_up(struct phylink_config *config,
->  	mutex_unlock(&adapter->phylink_lock);
->  }
->  
-> +/* The MAC has no LPI. LPI operations with no LPI capabilities tell
-> + * phylink so, and it disables EEE in the PHY.
-> + */
-> +static void e1000_mac_disable_tx_lpi(struct phylink_config *config)
-> +{
-> +}
-> +
-> +static int e1000_mac_enable_tx_lpi(struct phylink_config *config, u32 timer,
-> +				   bool tx_clk_stop)
-> +{
-> +	/* Never called: no LPI capabilities */
-> +	return 0;
-> +}
-> +
->  static const struct phylink_mac_ops e1000_phylink_mac_ops = {
->  	.mac_config = e1000_mac_config,
->  	.mac_link_down = e1000_mac_link_down,
->  	.mac_link_up = e1000_mac_link_up,
-> +	.mac_disable_tx_lpi = e1000_mac_disable_tx_lpi,
-> +	.mac_enable_tx_lpi = e1000_mac_enable_tx_lpi,
->  };
->  
->  /**
-> 
+Link: https://damwold5pt25n.cloudfront.net/blade3/file/Schematic_Blade_3_v1=
+.2.0.pdf
+Link: https://downloads.mixtile.com/blade3/file/BLADE3_U2_Breakout_Board_Sc=
+hematic_V110.pdf
 
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-mixtile-blade3-u2-pcie-e=
+p.dtso b/arch/arm64/boot/dts/rockchip/rk3588-mixtile-blade3-u2-pcie-ep.dtso
+> new file mode 100644
+> index 0000000000000..54c6e0fb40fea
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/rockchip/rk3588-mixtile-blade3-u2-pcie-ep.dtso
+
+[ ... ]
+
+> +&pcie3x4_ep {
+> +	num-lanes =3D <2>;
+> +	vpcie3v3-supply =3D <&vcc3v3_pcie_refclk>;
+> +	status =3D "okay";
+> +};
+
+[Severity: Low]
+Does adding vpcie3v3-supply to pcie3x4_ep introduce a make dtbs_check
+warning on rk3588-mixtile-blade3-u2-pcie-ep.dtb?
+
+Documentation/devicetree/bindings/pci/rockchip-dw-pcie-ep.yaml enforces
+unevaluatedProperties: false, and neither it nor any of its referenced
+schemas (including rockchip-dw-pcie-common.yaml) declares vpcie3v3-supply,
+which currently lives only in rockchip-dw-pcie.yaml.
+
+Since rockchip_pcie_probe() consumes vpcie3v3 in both RC and EP modes,
+moving vpcie3v3-supply to rockchip-dw-pcie-common.yaml in a preceding
+binding patch would let dt-validate accept this property.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-rk3588-mix=
+tile-blade3-v1-0-49e5e73f3968@pardini.net?part=3D4
