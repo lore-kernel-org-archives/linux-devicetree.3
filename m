@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796576592;
-	b=WOdDpVmbDeRw5ImszyxQjTOkdXQOMBJD02/Lgx53BwHV4Hulvmkolbeazjk+z41dr4xT
-	 uHO5xkEh3unRkzd/xvFGS0uwmPCiu9+etrgu67OlFXEoNtzmBAEp8kYabbHLhFhgKcIBx
-	 FatCbq1gxZaI492k6rg4mCAjXF7Uo17LcBODJWr/AcX8ZoqJJdsHdfQAAc+gpf3QxK1xd
-	 6JuwduhxLNWtoOzoG3zPPmaPKTvBuHwrgp8NS75gJfpanxwkaCd3fzJgV33dsbSo/Pxko
-	 PVTRsY0pm5CdOOyjBSG4o/wSFmZxBvFxH5mq5dRK92/2XuQ5WgFSWnWJT/FswfCsDZw==
+	t=1796577816;
+	b=nznkHGdUb5ld6kcKquYcnSO2jyMvl+/9BWWNV4/g/o1D91XJ5LxBLbRk9/LZcX2+waNl
+	 za9pI2ywv2/Zip/DPpUS72/AUCGlm9OxZswfkPKjyEtvuzjh7JZfmfQkDFyS3qqHeYWKZ
+	 VQYWhhSzoZcyTyGN2QV941qaW9+mcetlDncQW0FVNSqtr94S1HEp3uJAo8WoD+DY8rEO4
+	 uPTyKpaHxxOJQV9vZhupdpcivdKIOsJhIRa+K0vI0lWkS/k8EZajlPH6Ul3HcVeNIGlab
+	 KjNiG8eoNYosUUW+anQVPFaXmNzPLSVHX0EORUNPR8lPKWdIMGefEkbYJE9kUMyINbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577816;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Jk0bLNgl1+yZdyD14VWlt6lQVq/C/AvudRR3WiUfQ58=;
-	b=E7JCveF5vE3L1FVAWq4tKsJpwcr8oC8SIqINkqqbviERgcXnlh2IFjJvfHJ0/USPuPfa
-	 QxC/vocLeG/QIH9atRw0qKt8PMJXDKR6oVd/bJr5elCQ1VaC88M+aolmtOLk19DUr8KJ4
-	 BQLc1PT/YPb0E6MCLDmIXBCJGkdlq9z2hZXgL8BwtgwtCbrE4ch9NVPqDp6HY/lsHxj8P
-	 PxvTTTMZ9GXhhdWvXWVjT3qvV7J4wDE1pH80feAdhQdc+ivZ/WS/S34XPwXWDoLq9Z+Gf
-	 6VPD+mJHDEDM5mIIjKqsST35brrV6cXL87YCmd6SpiVHDKD+V+t3y+Ui5vShqK106fQ==
+	bh=g5bpTHdmDway3BeT7RyDqu22x8m0RqTkGmvaJkQyC/4=;
+	b=fyplMzoXu8CUS600FQzwiZyje4ZJ3xlVosIOUOY32YOPFQE9QfUMvNNb9ftg7vEAqYj+
+	 wwTkMc4bbAei43X6YiWpJ6wTP29iGcuZrijDmKTxh0xnJi/PXRpwRQrfxWUKQTaBGOtmZ
+	 x44W9brhiOSxQ9MgAT4z1jXbLWY0upvPfnWWHGMvfVHae53ZHJJALepEYhEmlMhnckWgU
+	 wXtivBOian7+MqQsbsXCTv/7cgLg/Veescthp+OZ7PIjtw1bxD+PhPcxi+a0xuq3Z/jzH
+	 EwZHtgAzqvN4oUpAyO1BwRfMevlg3XjfQWuB+D+Uvpm7vP6zx5clJv/j6bUDJ+PfTvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kwc5i13W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7uHz3k+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34354606A31F
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 17:03:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 365BE606A31F
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 17:23:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kwc5i13W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 844581F0092B;
-	Sun,  6 Dec 2026 17:03:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7uHz3k+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9087E1F0092B;
+	Sun,  6 Dec 2026 17:23:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796576591;
-	bh=Jk0bLNgl1+yZdyD14VWlt6lQVq/C/AvudRR3WiUfQ58=;
+	s=k20260515; t=1796577815;
+	bh=g5bpTHdmDway3BeT7RyDqu22x8m0RqTkGmvaJkQyC/4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Kwc5i13WmNlK8w0Wfg2GZRBA5WFn1fX50oxjU/Jxuh+mu049ImdAKKswP3GBHFwO2
-	 P7O6Y59I8PvvQp0w75cXV7d0UHSAsB8oNqguSSCIUJbiPsDqIaD351BSe4ORo8iK8D
-	 XbI2kLRaWt7LIwKuEAtkx1UOfZ1oi53ZOpVPpJRMu776b9L4maPTuxK5HXxY3r8emV
-	 ueXdiP7l8/xznHCs94V7/peBTM45vxFHBHTUS6Qh0kkBLPDV645z2EwC3pECg528bv
-	 R9pJrgtOnZTyifUkccidwjbDB35tGLSZjCHWxD3Q/iZoIjmJRBcupr23l3mtG8ZUlW
-	 R7Wh4JfBh83yg==
-Message-ID: <sashiko-outbox-252599@kernel.org>
+	b=e7uHz3k+uJlsAMny/kjxds1IoT8jI9Wdh5AMDmzGZYCajzMZJz7piiIiLXzTFwTil
+	 BT3QTIAY/l7BuBZc+hHYSeE38T5WVap4hGSxmewWuhdVe/qkcyN1m9nXx21IjZ4KwG
+	 3bzgqt5GH2ljAALgrLFm5y8C+xe6bLQUfB0u4y+qcOhbywcsk8q/ba5duhj2znCtEC
+	 abjxVPB7qnfRe7Ye2syElLeYSE9pqO8XEvQTKIetazyfOmXHynSoQheH1YMOys+B/N
+	 L7dtwRRx1vt8wOzfNPWD3gEq/XGu4w4FO8N2CDsIkbxc05NG+Ko8qXNU1Uu6LJ+lWe
+	 5Ox34EBFGj/5g==
+Message-ID: <sashiko-outbox-252636@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] riscv: dts: thead: th1520: describe the CLINT as
- ACLINT devices
+Subject: Re: [PATCH net-next 05/13] dt-bindings: net: mediatek,net: fix the
+ ralink,rt5350-eth constraints
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Han Gao" <gaohan@iscas.ac.cn>
+To: "Ho Jie Feng" <hjf3108@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-th1520-aclint-v1-4-44c738580a61@iscas.ac.cn>
-References: <20261207-th1520-aclint-v1-0-44c738580a61@iscas.ac.cn>
- <20261207-th1520-aclint-v1-4-44c738580a61@iscas.ac.cn>
+In-Reply-To: <20261205172152.3142989-6-hjf3108@gmail.com>
+References: <20261205172152.3142989-1-hjf3108@gmail.com>
+ <20261205172152.3142989-6-hjf3108@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 17:03:11 +0000
+Date: Sun, 06 Dec 2026 17:23:35 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,108 +61,98 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] riscv: th1520 aclint_sswi bypasses CLINTEE check in
-  thead_aclint_sswi_probe()
-- [Medium] riscv: dts: th1520: removing clint node breaks older firmware
-  DT ABI
+- [Medium] dt-bindings: net: incomplete ralink,rt5350-eth schema
+  constraints
+- [Low] dt-bindings: net: redundant clocks/clock-names minItems in else
+  branch
+- [Low] dt-bindings: net: missing Fixes trailers for ralink,rt5350-eth
+  fix
 --
 
-commit f348fc91c1df1ee5ad26eca5980edbdf5ec1e47a
-Author: Han Gao <gaohan@iscas.ac.cn>
+commit a4bb5a6385182fcbbac3f75918bd126272758c64
+Author: Ho Jie Feng <hjf3108@gmail.com>
 
-riscv: dts: thead: th1520: describe the CLINT as ACLINT devices
+> dt-bindings: net: mediatek,net: fix the ralink,rt5350-eth constraints
+>
+> RT5350/MT7628, under ralink,rt5350-eth, have no ethsys syscon and no
+> WED, and fewer clocks and resets. The binding still requires
+> mediatek,ethsys and at least two clocks and three resets, and allows
+> mediatek,wed.
+>
+> Only require these for the MediaTek SoCs, and disallow mediatek,ethsys
+> and mediatek,wed for ralink,rt5350-eth.
+>
+> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 
-This patch replaces the TH1520 CLINT node in th1520.dtsi with separate
-ACLINT MSWI, MTIMER, and SSWI nodes so Linux can send IPIs through SSWI.
+[Severity: Low]
+This fixes broken schema constraints for ralink,rt5350-eth.  Should it
+include Fixes tags for the introducing commits?
 
-> diff --git a/arch/riscv/boot/dts/thead/th1520.dtsi b/arch/riscv/boot/dts/=
-thead/th1520.dtsi
-> index b01a94785d870..7ef083909442d 100644
-> --- a/arch/riscv/boot/dts/thead/th1520.dtsi
-> +++ b/arch/riscv/boot/dts/thead/th1520.dtsi
-> @@ -280,13 +280,28 @@ plic: interrupt-controller@ffd8000000 {
->  			riscv,ndev =3D <240>;
->  		};
-> =20
-> -		clint: timer@ffdc000000 {
-> -			compatible =3D "thead,th1520-clint", "thead,c900-clint";
-> -			reg =3D <0xff 0xdc000000 0x0 0x00010000>;
-> -			interrupts-extended =3D <&cpu0_intc 3>, <&cpu0_intc 7>,
-> -					      <&cpu1_intc 3>, <&cpu1_intc 7>,
-> -					      <&cpu2_intc 3>, <&cpu2_intc 7>,
-> -					      <&cpu3_intc 3>, <&cpu3_intc 7>;
-> +		aclint_mswi: interrupt-controller@ffdc000000 {
-> +			compatible =3D "thead,th1520-aclint-mswi", "thead,c900-aclint-mswi";
-> +			reg =3D <0xff 0xdc000000 0x0 0x4000>;
-> +			interrupts-extended =3D <&cpu0_intc 3>, <&cpu1_intc 3>,
-> +					      <&cpu2_intc 3>, <&cpu3_intc 3>;
-> +		};
+  Fixes: c78c5a660439 ("dt-bindings: net: mediatek,net: convert to the json=
+-schema")
+  Fixes: 06ab21c3cb6e ("dt-bindings: net: mediatek,net: add top-level const=
+raints")
+  Fixes: bc41fbbf6faa ("dt-bindings: net: mediatek,net: Correct bindings fo=
+r MT7981")
+
+> diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Do=
+cumentation/devicetree/bindings/net/mediatek,net.yaml
+> index 6bbd83c6aaf74..a7291852bf65b 100644
+> --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
+> +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+
+[ ... ]
+
+> @@ -442,12 +444,30 @@ allOf:
+>        properties:
+>          compatible:
+>            contains:
+> -            const: ralink,rt5350-eth
+> +            enum:
+> +              - ralink,rt5350-eth
+>      then:
+>        properties:
+> -        mediatek,wed:
+> +        mediatek,ethsys: false
 > +
-> +		aclint_mtimer: timer@ffdc004000 {
-> +			compatible =3D "thead,th1520-aclint-mtimer", "thead,c900-aclint-mtime=
-r";
-> +			reg =3D <0xff 0xdc004000 0x0 0x8000>;
-> +			reg-names =3D "mtimecmp";
-> +			interrupts-extended =3D <&cpu0_intc 7>, <&cpu1_intc 7>,
-> +					      <&cpu2_intc 7>, <&cpu3_intc 7>;
-> +		};
+> +        mediatek,wed: false
 
 [Severity: Medium]
-Does removing the existing clint node break DT backwards compatibility
-for older M-mode firmware?
+Should the ralink,rt5350-eth branch also tighten the clock, reset,
+interrupt, and MediaTek-only property constraints?
 
-th1520.dtsi has shipped thead,th1520-clint / thead,c900-clint since
-commit 8e396880a864 ("riscv: dts: add initial T-HEAD TH1520 SoC device
-tree").  Older firmware such as OpenSBI before v1.4 cannot match the new
-ACLINT nodes and will fail to discover the M-mode timer and IPIs.
+Top-level required still lists clocks and clock-names, which rejects
+valid MT7628 nodes because MT7628_CLKS_BITMAP is 0 and
+mt76x8_pherip_clks exposes no Ethernet peripheral clock, while the then
+branch leaves 1 to 24 arbitrary clocks allowed.
 
-The Linux SSWI driver only needs aclint_sswi, so the commit message
-should justify replacing clint and breaking older firmware consumers if
-this ABI change is intended.
+In drivers/net/ethernet/mediatek/mtk_eth_soc.c, mtk_hw_init()
+unconditionally calls device_reset() for MTK_SOC_MT7628 and fails probe
+if absent, so resets should be required and capped at maxItems: 1 along
+with reset-names.
 
-> +
-> +		aclint_sswi: interrupt-controller@ffdc00c000 {
-> +			compatible =3D "thead,th1520-aclint-sswi", "thead,c900-aclint-sswi";
-> +			reg =3D <0xff 0xdc00c000 0x0 0x1000>;
-> +			#interrupt-cells =3D <0>;
-> +			interrupt-controller;
-> +			interrupts-extended =3D <&cpu0_intc 1>, <&cpu1_intc 1>,
-> +					      <&cpu2_intc 1>, <&cpu3_intc 1>;
->  		};
+MT7628_CAPS also uses a single shared FE interrupt (MTK_SHARED_INT), yet
+interrupts and interrupt-names stay unconstrained at 1 to 8 entries, and
+other MediaTek-only properties such as mediatek,wed-pcie, sram,
+mediatek,infracfg, mediatek,sgmiisys, and mediatek,hifsys remain allowed.
 
-[Severity: High]
-Can enabling aclint_sswi here bypass the CLINTEE check in
-thead_aclint_sswi_probe() and break boot on firmware that has not set
-MXSTATUS.CLINTEE?
+>      else:
+>        properties:
+>          clocks:
+>            minItems: 2
+> =20
+> +        clock-names:
+> +          minItems: 2
 
-drivers/irqchip/irq-aclint-sswi.c:thead_aclint_sswi_probe() {
-    ...
-	if (riscv_cached_mvendorid(0) =3D=3D THEAD_VENDOR_ID &&
-	    !(csr_read(THEAD_C9XX_CSR_SXSTATUS) & THEAD_C9XX_SXSTATUS_CLINTEE))
-		return -ENOTSUPP;
-    ...
-}
+[Severity: Low]
+Are clocks and clock-names minItems: 2 needed in the else branch?
 
-Because TH1520 CPU nodes define riscv,isa-extensions, riscv_fill_hwcap()
-returns from riscv_fill_hwcap_from_ext_list() and skips
-riscv_fill_hwcap_from_isa_string(), the only pre-init_IRQ() caller of
-riscv_get_mvendorid().
-
-riscv_cpuinfo_init() does not populate mvendorid until arch_initcall,
-long after init_IRQ() runs thead_aclint_sswi_early_probe().  So
-riscv_cached_mvendorid(0) is still 0, the CLINTEE check is skipped, and
-aclint_sswi_probe() claims the IPI virq range.
-
-When init_IRQ() then calls sbi_ipi_init(), riscv_ipi_have_virq_range()
-is already true and SBI IPI fallback is skipped, causing S-mode MMIO
-faults or broken IPI delivery on firmware without MXSTATUS.CLINTEE.
-
-Before enabling aclint_sswi on TH1520, thead_aclint_sswi_probe() should
-query mvendorid directly or boot CPU riscv_cpuinfo should be populated
-before init_IRQ().
+Every non-Ralink compatible in this schema already has its own if/then
+block under allOf enforcing an exact clock count of 2 or more, so these
+constraints are redundant.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-th1520-acl=
-int-v1-0-44c738580a61@iscas.ac.cn?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205172152.3142=
+989-1-hjf3108@gmail.com?part=3D5
