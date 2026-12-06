@@ -1,55 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796575983;
-	b=PhnGlET3qZSuIU9W8bXdWgv2p9YsbJfEDrrCdmBfqTVcAbIEquJ2B/KKdW8S+TdjD7IC
-	 KJ34MrWVcGB7a4PoWOGW0YSGC5IbfOhl+U0VBTkCRTvWEa/MUJujWVxlt2rvSpAzgs9yQ
-	 p6IyzlJfEQOcF3MMxQVYPP2NSl/A1D18+/JvMnNvaSzUlH/usLN0xJOJIJETyvhdzrFpt
-	 FM94VAV8pLDhTN00PJ2IPzKorYxfwm1mk2EHQ62ShlT/kQI0LDpaVZ/eeVugYpKYQZ1Np
-	 qUQpdhL3ORUCmnq6qpQ80926YtcOx4Vd9maUYUazmCVIvkiE+/QejJfMNSQEwbqkzAQ==
+	t=1796576252;
+	b=o1J9p2fib0DFKGhxelwANcz/QyAF+ne56h1toyfG6kylZj+UWA2oJrIeGOQZb3dR9IeX
+	 lIX3muo00PFaiphAikfIct8FDyQaJLZTUGo2XcnCpeaAAomOppGz9U4lL4XVkWU8hDjli
+	 jNKx1HqpezBoa+cxG2uWBF3Pe5I1oeXeOzHBf5bzaSy40ohiWc9StTXFjAQZwW8Y/UjGp
+	 TKqYAoqq0wEcA2EStMBdDg6cXUg1DbseJnp0I22oeOvgAuVywJobZlw9ehG7Zf9jnPyYJ
+	 9BoetCpSU/U8bTZxC4V10b33WVAqTug3nvedyrSqt36rvRcdip/cSZa1LRfY1WOg9wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575983;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=fDOohiYWzibE99OiFCT9FXIYNkRgIOt6ek06BY4TUew=;
-	b=BZvXFuxtjzGiXmkOBMaxK3ohzpT+9V/IT2TgKfIbbVmNAUrTKl91ZSVinp7HoGC767LA
-	 4BNp8phgPbCCVj1uvtT65GOfVGc9bDJwzi4+bPx15zMDS/Jvfw0FqKYCJndwbtVtYD2L9
-	 ygZ4xkrYplHViOI+FVFQCVvoWKtsMBLf+nFof3DltX0ygdIMitMOVbZwk58CBeAcYiiqh
-	 LVY5wz1MeZwAb3RZQxDbEhDFn9NJfLWD26hgNoff0wkMwAU6GqbVx5oPRVkbVRxOBjGme
-	 p8AGu1rcf/6Cxcb/DP6K8tXRx6zInFj+YvGYnxLJZk5q0qjuzwdJpT+B3Dwrwlyu1Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576252;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wYrEz2WkFwAvQHEG67IfLrwzPJ4rQ7aAh5DPa6YAH1I=;
+	b=kdAJLE3euunf7sIsRxscvAE5OsF7oKgdABzjnbKYu4t848lxXg8jVOTDNV+TcwmReoBd
+	 vLMvDdlxNUiu0SecpyNYsI21zBCgT0sdTxJzs2/RiDi0kTUehURPHLC8dCie9QZPZU2AH
+	 +Pudw1+r1ILlcZ3Jxo13QhKnqe/KdY7no/7JIAuaoVgEGAZ0+KY7xFLtxFI5WZ6cQicbx
+	 2OmwYAYrgEYLJsNb5jLBIeANnrZnr7G6JRL56gX7jnqk+Ffsc/VS7i6DI5XGt+UiFb9rB
+	 Gx6NRR4Gb9t1ftKEzUvinhAschycqlB8zcbrVVIU4lt29uAi4OgASG3fuzS2ZAGVH8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exHJqYF2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="jhl6S/Dg";
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B50606A31F
-	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 16:53:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 523BC606A321
+	for <devicetree@vger.kernel.org>; Sun,  6 Dec 2026 16:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 523BC606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exHJqYF2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1435A1F0093B;
-	Sun,  6 Dec 2026 16:53:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796575983;
-	bh=fDOohiYWzibE99OiFCT9FXIYNkRgIOt6ek06BY4TUew=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=exHJqYF2XG3Te1eoj6+OqF+tfTc0aU14feYqEikSbhmBO8uxPZqOO06BThisQlbII
-	 IAQvu2K8F/yW0fhAIPuYERu2Vm//IGy+Pfqr+AOBPlelZS3rcqTCIfN2IweuMU5cAM
-	 kB4h1ZTYy0dE/5phoOjEpH2P2e2zOMi9PcomvL6XgScccMgrbZebreAD7HmBLVMFAY
-	 kPSaa1xaWCD9uzdTfrEYw7ms0CUIKWKxOKDmBiyNrr/SmgCSn9Pf+iJCwPUUavnXAf
-	 a7Vc1o89meuhG22eL6s3RGLtsl7VXett3vcbIC9CPYVoV3W94yiEm7Y0WGiZOJgVte
-	 oCzxuFlgk+aIw==
-Message-ID: <sashiko-outbox-252569@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH fixes] riscv: dts: thead: meles: run the eMMC at HS400
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Han Gao" <gaohan@iscas.ac.cn>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-meles-emmc-fix-v1-1-1d532de0fc82@iscas.ac.cn>
-References: <20261207-meles-emmc-fix-v1-1-1d532de0fc82@iscas.ac.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 16:53:02 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jhl6S/Dg
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so12099045e9.3
+        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 08:57:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796576251; x=1797181051; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wYrEz2WkFwAvQHEG67IfLrwzPJ4rQ7aAh5DPa6YAH1I=;
+        b=jhl6S/DgGsjzL0zCtb0qtjTHeBgNhbjvTFrFzz10VjPt+F//TtuQgl8TGGq3L5nV/q
+         A4OXkMi40CTZXsUU1EbuogK2hqzIBDfdOvHuzX3UDJVX9iZSlmmiNeVJsS/ystGLEWX8
+         EtCiaCfvj4wuGzZo4+EIyBHlFla8ko/fQLQylL2jPTT6y8o9pR6+ek1N2vIKpW/TLLAX
+         3zo4qjDUOAy7ylHdVGcB88W5StXlhi8gPeeogQfXLHJeKi054As9RjTnGXDMAYkWuhrt
+         B66ab1hN8cRlKRydzmrNOHp6Gn4J6Ut0VWYKRpz3ch5UAxfwE3cUUlTuDTz9sBFL0Cyt
+         ob6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796576251; x=1797181051;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wYrEz2WkFwAvQHEG67IfLrwzPJ4rQ7aAh5DPa6YAH1I=;
+        b=kBxlatR99YpTX+ElXBSyHQBI4psT2mE8pDy3/6I4w6DNyBgoY4xNiq6aX4dvedwFuK
+         n9SFqONiG2vsMplh0MX16Qb9hzSu35DlJp2wOrBotn7Qb6Ku/mmCFSFWTLPiY36z5lOa
+         xFpGEOMjcicHflSoZ4A8nJmKF8tBtfWn+Qb21VFP0YDk/Pcc2ANDMKWcdfgAdGl8y8a6
+         8oQRhTpXedjyuLtcpedg/Tot+1E9yCvW1eYvMwfEU8GvOZgpIqNde2cmPNEPrSRNCbdI
+         0WDQjF98G/AVLEvW5/qYwe446hcB/aCcI6wXmOo/KhzoKtCNqRq/MQ4YrpKZAdbkRWi9
+         AfhA==
+X-Forwarded-Encrypted: i=1; AL+hErE1YHnUNg77pCThc01U/iENWWZIOd0oF0+kTvUdppK1Im6Ar9/BG97HB3bs/y2cFHo3jFY2a6X3yV1A@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4KMWCbVSfvMlcnAZjlDz1PD/WS3F+yA3D9XKCWSK8DghQJvct
+	fcEYDZ5eNxrkou/k2HI0L3wIL9eKZTVm5D24XNM+pajKE0Rlyqt5bKc+
+X-Gm-Gg: AZFdTZdcV1jLSH/68LlMzH1MLMfdWlyfCGpVjKYEObRdCFHikXRDJ/ALjZYtP4WcIlg
+	OItk7EcF2/T300p1TgcPmGLzg5DvhaVbpURkkXbl/c8iD+UG2ezuUV63VuGa8Pds8VLjLuxQK0b
+	xDGe3iLJV1OMjpvrO2+Hr2FLMHv/1teAX62e+UvAHqwj25deOTb+jl1a7rpQh9MO8igwBF/5a2/
+	sY8nAXq4t+jBY6UONFf4+X1L+415e2DOuvHdmOHa5+LLIbL+dQBWrCrm5Vgj2n/MvDi+xXf1BoB
+	KoWDnHC0PMRD0On76bMIdGtdVlwtmcmMKS5T9ilGr1hSK1bGsthfvdLbrEdZXBPoMjjFyjGLWLp
+	hDYNKiJFspzRW4euOQ/YnEuP+qcOkb6dL1+ktJjadf61zbQxKEb5+b+V/+3daQnzLNeUB6n56+n
+	0IprRPzrv/4KqaD44I2N8riKtdDIOro2dKvULqtOGZW3g2LpI8XPp47lKJGZ9YVKG+m/U56UFqG
+	EKgtrqXOjesXvHjQBGjxQbkY3sbsHdXFLTSMTZNaUXDpHsug4M/C8ILdmXBmZW5lOGdIzWkerWh
+	iBuh/wE5nyRs3q+crKM8+1g6fljPIUSpilb9ynFxvFpudmSf
+X-Received: by 2002:a05:600c:c0ca:b0:4a1:dda8:eb73 with SMTP id 5b1f17b1804b1-4bbeb8d0c7bmr118596055e9.27.1796576250598;
+        Sun, 06 Dec 2026 08:57:30 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:a7a0:969:aa02:c198:7d11])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25cd84sm209205335e9.3.2026.12.06.08.57.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 08:57:30 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: William Zhang <william.zhang@broadcom.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	=?utf-8?b?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Ray Jui <ray.jui@broadcom.com>,
+	Scott Branden <scott.branden@broadcom.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	bcm-kernel-feedback-list@broadcom.com,
+	devicetree@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Jie Feng Ho <hjf3108@gmail.com>,
+	Linus Walleij <linusw@kernel.org>
+Subject: Re: [RFC PATCH 2/6] ARM: bcm: Add brcm,bca-smp enable-method
+Date: Sun,  6 Dec 2026 17:57:23 +0100
+Message-ID: <20261206165727.71090-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAHi4H7FF6FNFumAcQYNSC2P9SuexwRp7C_08fEoTbqtZ3gp0ww@mail.gmail.com>
+References: <20261204151052.393800-1-wafgo01@gmail.com> <20261204151052.393800-3-wafgo01@gmail.com> <CAHi4H7FF6FNFumAcQYNSC2P9SuexwRp7C_08fEoTbqtZ3gp0ww@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,53 +113,26 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] riscv: dts: thead: removing mmc-ddr-1_8v drops
-  MMC_CAP_1_8V_DDR on Meles
---
+Hi William,
 
-commit ab9930fa00422a503d5fa7c1ad58325dde106895
-Author: Han Gao <gaohan@iscas.ac.cn>
+On Fri, Dec 4, 2026 at 09:29, William Zhang <william.zhang@broadcom.com> wrote:
+> This smp enable method was already added by Linus recently:
+> https://lore.kernel.org/all/20261105-genexis-xg6846-smp-v7-3-rc1-v5-2-4103df2588d3@kernel.org/
 
-riscv: dts: thead: meles: run the eMMC at HS400
+Thanks, I missed this. I will drop my binding patch and rebase on
+Florian's soc/next.
 
-This commit increases the Milk-V Meles eMMC max-frequency to 198 MHz and
-replaces cap-mmc-highspeed and mmc-ddr-1_8v with mmc-hs400-1_8v.
+There is one difference on BCM47622: it has four cores and CFE wakes
+up all secondary cores together, and they all jump to the same address.
+Linus' code only supports CPU1, so with more cores I need the holding
+pen. In v2 I will send this as an extension on top of Linus' code, it
+keeps reading cpu-release-addr from the secondary CPU node, so XG6846B
+should work like before.
 
-> diff --git a/arch/riscv/boot/dts/thead/th1520-milkv-meles.dts b/arch/risc=
-v/boot/dts/thead/th1520-milkv-meles.dts
-> index 1c9de6b37a3e6..f23a22c5d08c8 100644
-> --- a/arch/riscv/boot/dts/thead/th1520-milkv-meles.dts
-> +++ b/arch/riscv/boot/dts/thead/th1520-milkv-meles.dts
-> @@ -100,9 +100,8 @@ &dpu {
-> =20
->  &emmc {
->  	bus-width =3D <8>;
-> -	max-frequency =3D <52000000>;
-> -	cap-mmc-highspeed;
-> -	mmc-ddr-1_8v;
-> +	max-frequency =3D <198000000>;
-> +	mmc-hs400-1_8v;
+Linus, I hope this is ok for you, I will put you on Cc.
 
-[Severity: Medium]
-Does removing mmc-ddr-1_8v drop MMC_CAP_1_8V_DDR for this eMMC host?
-
-In drivers/mmc/core/host.c:mmc_of_parse(), mmc-hs400-1_8v only sets
-MMC_CAP2_HS400_1_8V and MMC_CAP2_HS200_1_8V_SDR, and neither sdhci nor
-sdhci-of-dwcmshc sets MMC_CAP_1_8V_DDR.  Without it, mmc_select_card_type()
-omits EXT_CSD_CARD_TYPE_DDR_1_8V from card->mmc_avail_type.
-
-As a result, mmc_select_hs_ddr() returns early and leaves DDR52-only eMMC
-modules (or HS200 fallbacks) in 52 MHz SDR instead of DDR52.  Even in HS400
-mode, mmc_select_powerclass() checks EXT_CSD_CARD_TYPE_DDR_52 and selects t=
-he
-SDR power class instead of EXT_CSD_DDR_BUS_WIDTH_8.
-
-Keeping mmc-ddr-1_8v alongside mmc-hs400-1_8v preserves both DDR52 support
-and DDR power-class selection.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-meles-emmc=
--fix-v1-1-1d532de0fc82@iscas.ac.cn?part=3D1
+Thanks,
+Wadim
