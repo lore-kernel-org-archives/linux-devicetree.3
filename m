@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796526145;
-	b=Zd8WVT9IRXmG2mreFxpJyQilcp2CpQe1p4Ra2Mbw3p0kaDlamGmtnhdtuCn6zOSLcZPB
-	 pNqLFrso0NiG9V9wabYrcfi5HoxFGlgrQRjZRUR8TDFzxyjiOIANKDaKX0y/TCZz/w0xo
-	 SAv4Ox6LZY1/H6XZ/h9F9iBWBMIkxLzmcOj+I8JpLoaKLsou/pA0qfmWejEGhZprSOrZT
-	 o89bBBbxdVEY0cfqljx+xohmMtbtjcjVfcGn59ua9eO6kDZTk3CxkSzqzlb7L6jHdhX1o
-	 8huwZASs9rovWWbG+mhViWVjD8cDMAeW0iQAM8HX2k02liw1bx35lKmLdSdIIRSsfLA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796526145;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=yxjfcpTuQ4+RP/yKAPGnfLgwR267jJjAqjxsPncixyg=;
-	b=wT+9g7PCodJOAF7rIjXmp46t9GNnoJPxcx9vDgIsw030NhdRf5yf5F2IFA+CWeopXgMn
-	 AMD+zwJUvQyCDgg08byP9tVpnmL3S+p+GG7nr1+3Wg+ZZ3fA6nZn9ArrGPHVyYlY5kHPY
-	 tbLU+LkRWIA2aM22ZMbbn1toYw8H7ONzToJKML6/l2x2Ts8YrVVvICe3UMNJ1i79nVDaW
-	 FVaEIjYi0L8hLroYs2ud8rW0qds0+J8gmFcwlDF11TN0br85jyj4IhKqChg+sgEmef39/
-	 rjLnHTk70SYBfKpvuvpS1iRbc4mwVzmsN6DbO5BDNKnRTpqFzjPlC6be5M7wEiJXeXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0YKuokX;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796526516;
+	b=gXiZtgkSB+4ctj4pHPdhOk04Twj6TXw+YORgI1r4F5CJLQvYU8EpSXtiVP8RtCd1xW4U
+	 Zu+PQjjT4Nwh5jdtyBZfcipBgTsvYvfxghOQ7Nlhq8amo1bLTfZCV8k0zzchQpnKQRqIx
+	 yFFGo4JKsQ+3VSFqWCBPwXhb2OoQ5Fje5g4OaMwCKMchvUbVqgYgwPecWWxrB5NF+PaDp
+	 pDJB0lnki7uVeIrkrsH22Sv93dP/W5/9q3LUarKz6TsL3A3Zcv6JQ5AbW5Gkluo7nhv8I
+	 OD0d35/hSS312KhjGApGc/VvmVPUQ25AhqLh84xEeZSeY7L8BY7U0/RZdLD/DH8SwWQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526516;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jSOORgnd4XfrgJ4LmYU9qQO/EU5qznZhWbcj4ofWnfY=;
+	b=4dQt5maMqfETbWpPtmkJA3ADPpUGquLuFWFYPVtRHCyPoo9f7xa4Q3iTJI0O41wC0aXq
+	 ExYMmKJwdQLZCpBxujdli39jn1AidIUJhYRjU/54Doggga8dt9WLjgw4J/RHGWzZoU/To
+	 SGiV/BI7OInJqTQceyBZ9ZVZVXiIX68oDOtL5qqOSIAaOjyq8qvkzAhUXvtpDIEcyU1Fp
+	 MomqvVgWMkir6xzS5ozLTWIgoJPDj/5zPBccGTBxpNni07Obe1gcdcsUh8jZOWesibexA
+	 8gI3b3GnpYFcAdfKSiMwCrbXGkoMUwv40Gqdc2HE7uZEGYsOq3qEhZ96byyMW5rJcGQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lt0zk9Nt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2BEF606A31F;
-	Sun,  6 Dec 2026 03:02:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EBE606A332;
+	Sun,  6 Dec 2026 03:08:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0YKuokX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26EC61F0093B;
-	Sun,  6 Dec 2026 03:02:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lt0zk9Nt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796526516;
+	b=m55lMT8fZx3KJLw6w9LNCXEj06hzP7tF6iF8Zr7WfUyQddJgd/ICWc5I4PsUMAr4dSEs
+	 orZikxFjWMXNsdCQCqSM2ab4kmHRrrgXYBn8mRslS79Jyu0Ai2QeIuDRC0B7ihW6TqyX4
+	 eSbnXp2hs61xzWoXSMYSpCFvkqx0vVE+YcKDlGHP0X7A0PZoZZxpd+3UXcG8XdxttU6sw
+	 2S652y6xeT8sUXL572BpEB7cN7RDOFO3iRK01OHvPx50tikAA8mkTS9g7WrpFvJWBjFaY
+	 KLh1CkgtubIQ+L4swsC5UVNs8imlelV09CwruEqhBjW8byXtvxkcb8hH8R5jjUWUJuQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796526516;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jSOORgnd4XfrgJ4LmYU9qQO/EU5qznZhWbcj4ofWnfY=;
+	b=IGqIqoUPEygo1t6X/IbHswh8SvPTlkR346y4+bGFnBScaNz8CFxRbkPzJrRdkNZjktD/
+	 yo0NiZvtBSP7SML5RNXQ2n1+ZPQwcEqS+78oFSKxyDxdmisUIet2t+6okMNO+MSwqBq/1
+	 k4WKzXl00rxAWGHmOygebvVieDvNUD/M7pAU+f0Y/NdBdiJZ5Ji8IZ3qAWVmReGiidJJB
+	 19gJgUAxhFowR5JdoWKqEFcYyhm8kZQPS3r3ZpMkAsGHuyMlS1K1BfpkFeY/WOUKifWbA
+	 CSXQcsoV+Q18wfDxzYzy1bzu8z/88OG3Z7MhWRLK2rpg/XqSp6kYzLSDRhCCfx8WgYA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8CCA91F0093B;
+	Sun,  6 Dec 2026 03:08:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796526145;
-	bh=yxjfcpTuQ4+RP/yKAPGnfLgwR267jJjAqjxsPncixyg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g0YKuokXkIkpTZz9DrdGUUT5gO86imnLmhDrrBtvj1l27adv2ADxnMwVm8Rd7Bvr4
-	 lZ2kFTFAu2C9w5AeugMPpk2jPxW6j+Jc765LOMytvqNduNWbC14+dWqlppnUvnZ3JJ
-	 d2f1cnRKLIRgszrEI3yxGHpDn9yYVWHSi63D1IVpqVCZ7Cgd/zuZwgzmw/eX74wiv8
-	 z9vBcE/zdnyiwklTaWFm2Y4aENwePr0279uOwS/nlBiuJ9VVBlKpw/9InAz1utaX5J
-	 9yA3qda+fPy+e4uqzRu5dVPVPZWUhta/yWhMXUsBZnbuhoAy6PPXaPmQaOEiGl29Yy
-	 lid0CFRVqZt4A==
-Message-ID: <sashiko-outbox-252100@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] arm: dts: sunxi: Add AiLian MR-DHV3 board with
- SPI NAND
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zunyi Hu" <roberhu001@163.com>
-Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261206024927.8895-1-roberhu001@163.com>
-References: <20261206024158.31959-1-roberhu001@163.com>
- <20261206024927.8895-1-roberhu001@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 03:02:24 +0000
+	s=k20260515; t=1796526516;
+	bh=jSOORgnd4XfrgJ4LmYU9qQO/EU5qznZhWbcj4ofWnfY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Lt0zk9NtlwNN/uNRpR8DY+NI7o0hTzRdcFddyUW6CyYvv7DFv8bo3mn5y0KkQrKGB
+	 eQ4XemH2H+bGGXG8F1PMzQQp9e2gt1s8nhNAkfvhkAS9sqh0GUmgOYych0JGRmUu/Q
+	 o/bj+bzZ1T/IOW1DA7M1aHKC9/Ocd9yO2d1SKhUg1XDAeNKR7nf8bvoaaLvduBipX0
+	 b0/ocGXEPPDRNsEmfXMw4CZASV1caDXrNFhF2c84VAJd4dGRTfkf3dc0Nea/3lSLnD
+	 HdWKXibUefcCsof55fdp5ijVBppvfWsYqNTK5xV+jlWtPbQkQlGq+ByHmVe8wepvdF
+	 xqU5B3BDTlohw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1901550558;
+	Sun,  6 Dec 2026 03:08:35 +0000 (UTC)
+From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9_via_B4_Relay?= <devnull+matemolnar88.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 04:08:32 +0100
+Subject: [PATCH 1/5] drm/rockchip: lvds: Do not override the panel bridge
+ funcs
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,139 +82,121 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-rk3128-lvds-v1-1-09543f8e1e9f@gmail.com>
+References: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
+In-Reply-To: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
+To: Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+ Damon Ding <damon.ding@rock-chips.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ Albert Esteve <aesteve@redhat.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, 
+ =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796526513; l=3139;
+ i=matemolnar88@gmail.com; s=20261206; h=from:subject:message-id;
+ bh=W+c+AijGARjG3a7OkdRjhZFcajKjxytreUxicQFqjkA=;
+ b=PhIMrYf9DXZ4cLKKRrgTnMJNQLNywGXI5yuGI9JH2frZKBRdDhfELjO9tsgIjtrMGZvMaWYRd
+ ulvYoIXXFMSBmA0dBtnBHY7Og/wp56lcFAG/HvGpAnna8uuaEoBIhI1
+X-Developer-Key: i=matemolnar88@gmail.com; a=ed25519;
+ pk=o0eaP3d+Tu4uOuWOIB+3z9PU2PVp44IJx39jgd4q4F4=
+X-Endpoint-Received: by B4 Relay for matemolnar88@gmail.com/20261206 with
+ auth_id=1759
+X-Original-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>
+Reply-To: matemolnar88@gmail.com
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] ARM: dts: allwinner: hardcoded fixed-partitions in spi0 flash
-  node
-- [Low] ARM: dts: allwinner: unsorted phandle overrides placing emac
-  before ehci
-- [Low] ARM: dts: allwinner: incomplete changelog, sunxi prefix, and
-  filename
-- [Low] dts: sunxi: missing pio bank vcc-p*-supply properties on MR-DHV3
---
+From: Molnár Máté <matemolnar88@gmail.com>
 
-commit c72f501f202897e5229d40cc82044368901878bc
-Author: Zunyi Hu <roberhu001@163.com>
+rockchip_lvds_bind() wraps the panel in a panel bridge and then replaces
+that bridge's funcs, ops and driver_private with its own, which only
+implement get_modes() through lvds->panel. Since commit b71a623598d3
+("drm/panel: of_drm_find_panel() return a counted reference"), lvds->panel
+is cleared right after the panel bridge is created, so:
 
-> arm: dts: sunxi: Add AiLian MR-DHV3 board with SPI NAND
->
-> The MR-DHV3 V1.0 is a commercial Allwinner V3s OEM/B2B board used in
-> China. PCB silkscreen reads "MR-DHV3_V1.0".
->
-> Hardware details from the board:
-> - SoC (U1): Allwinner V3s (R4054BB 2741), 24 MHz (Y1), 32.768 kHz (X1)
-> - SPI NAND (U6): Winbond 25N01GVZEIG (W25N01GV, 1 Gbit) on SPI0
-> - Console (J12): RX0 / TX0 / GND (UART0)
-> - USB audio (U11): C-Media CM108B hardwired to USB-DP/DN (mic + line-out)
->
-> Enable UART0, MMC0, EMAC, USB host (ehci/ohci), and describe fixed MTD
-> partitions for boot0, U-Boot, kernel and rootfs.
->
-> Signed-off-by: Zunyi Hu <roberhu001@163.com>
+ - the panel bridge's own pre_enable/enable/disable/post_disable are
+   gone, and nothing calls the panel's prepare/enable any more;
+ - the drm_panel_prepare()/drm_panel_enable() calls left in the RK3288
+   and PX30 encoder hooks now get a NULL panel and do nothing.
 
-[Severity: Low]
-The commit message omits the green heartbeat GPIO LED (led-run on PG3)
-that the DTS enables.
+The panel supply is never enabled and the panel stays dark. On an RK3126
+board with a panel-lvds panel, vcc_lcd is switched off by the regulator
+core's unused-regulator cleanup while the CRTC is active.
 
-Current commits under arch/arm/boot/dts/allwinner/ also use the
-"ARM: dts: allwinner:" subject prefix rather than "arm: dts: sunxi:".
+The panel bridge already provides modes, atomic state handling and the
+panel power sequence, so drop the override and the now unused
+rockchip_lvds_bridge_funcs.
 
-In addition, sun8i-v3s-mr-dhv3.dts and its Makefile entry omit the
-"ailian" vendor prefix used by sibling V3s boards (such as
-sun8i-v3s-anbernic-rg-nano.dtb).  Fixing the filename before merge avoids
-breaking bootloader or userspace references later.
+Fixes: b71a623598d3 ("drm/panel: of_drm_find_panel() return a counted reference")
+Cc: stable@vger.kernel.org
+Signed-off-by: Molnár Máté <matemolnar88@gmail.com>
+---
+ drivers/gpu/drm/rockchip/rockchip_lvds.c | 26 --------------------------
+ 1 file changed, 26 deletions(-)
 
-> diff --git a/arch/arm/boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts b/arch/arm=
-/boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts
-> new file mode 100644
-> index 0000000000000..0b8c57f8cf94e
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts
-> @@ -0,0 +1,124 @@
+diff --git a/drivers/gpu/drm/rockchip/rockchip_lvds.c b/drivers/gpu/drm/rockchip/rockchip_lvds.c
+index 6b51fab44..231258974 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_lvds.c
++++ b/drivers/gpu/drm/rockchip/rockchip_lvds.c
+@@ -60,11 +60,6 @@ struct rockchip_lvds {
+ 	struct dev_pin_info *pins;
+ };
+ 
+-static inline struct rockchip_lvds *brige_to_lvds(struct drm_bridge *bridge)
+-{
+-	return (struct rockchip_lvds *)bridge->driver_private;
+-}
+-
+ static inline struct rockchip_lvds *encoder_to_lvds(struct drm_encoder *encoder)
+ {
+ 	struct rockchip_encoder *rkencoder = to_rockchip_encoder(encoder);
+@@ -105,23 +100,6 @@ static inline int rockchip_lvds_name_to_output(const char *s)
+ 	return -EINVAL;
+ }
+ 
+-static int
+-rockchip_lvds_bridge_get_modes(struct drm_bridge *bridge, struct drm_connector *connector)
+-{
+-	struct rockchip_lvds *lvds = brige_to_lvds(bridge);
+-	struct drm_panel *panel = lvds->panel;
+-
+-	return drm_panel_get_modes(panel, connector);
+-}
+-
+-static const
+-struct drm_bridge_funcs rockchip_lvds_bridge_funcs = {
+-	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
+-	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
+-	.atomic_create_state = drm_atomic_helper_bridge_create_state,
+-	.get_modes = rockchip_lvds_bridge_get_modes,
+-};
+-
+ static int
+ rockchip_lvds_encoder_atomic_check(struct drm_encoder *encoder,
+ 				   struct drm_crtc_state *crtc_state,
+@@ -618,10 +596,6 @@ static int rockchip_lvds_bind(struct device *dev, struct device *master,
+ 	}
+ 
+ 	if (lvds->bridge) {
+-		lvds->bridge->driver_private = lvds;
+-		lvds->bridge->ops = DRM_BRIDGE_OP_MODES;
+-		lvds->bridge->funcs = &rockchip_lvds_bridge_funcs;
+-
+ 		ret = drm_bridge_attach(encoder, lvds->bridge, NULL, DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+ 		if (ret)
+ 			goto err_free_bridge;
 
-[ ... ]
+-- 
+2.43.0
 
-> +	reg_vcc3v3: regulator-3v3 {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "vcc3v3";
-> +		regulator-min-microvolt =3D <3300000>;
-> +		regulator-max-microvolt =3D <3300000>;
-> +	};
-> +};
 
-[Severity: Low]
-Should this DTS also add a &pio node wiring vcc-pb-supply, vcc-pc-supply,
-vcc-pf-supply, and vcc-pg-supply to &reg_vcc3v3?
-
-uart0, spi0, mmc0, and led-run request pins on banks PB, PC, PF, and PG,
-and sunxi_pmx_request() calls non-optional regulator_get() for each
-vcc-p<bank>.  Without those supplies, _regulator_get_common() falls back
-to the dummy regulator and logs four warnings on every boot.
-
-> +
-> +&emac {
-> +	status =3D "okay";
-> +};
-> +
-> +&ehci {
-> +	status =3D "okay";
-> +};
-
-[Severity: Low]
-&emac is listed before &ehci, while the rest of the top-level phandle
-overrides are sorted alphabetically.  Should &ehci move ahead of &emac?
-
-[ ... ]
-
-> +&spi0 {
-> +	status =3D "okay";
-> +
-> +	flash@0 {
-> +		compatible =3D "spi-nand";
-> +		reg =3D <0>;
-> +		spi-max-frequency =3D <48000000>;
-> +
-> +		partitions {
-> +			compatible =3D "fixed-partitions";
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <1>;
-> +
-> +			partition@0 {
-> +				label =3D "boot0";
-> +				reg =3D <0x0 0x200000>;
-> +			};
-> +
-> +			partition@200000 {
-> +				label =3D "uboot";
-> +				reg =3D <0x200000 0x200000>;
-> +			};
-> +
-> +			partition@400000 {
-> +				label =3D "kernel";
-> +				reg =3D <0x400000 0x800000>;
-> +			};
-> +
-> +			partition@c00000 {
-> +				label =3D "rootfs";
-> +				reg =3D <0xc00000 0x7400000>;
-> +			};
-> +		};
-> +	};
-> +};
-
-[Severity: Low]
-Should this fixed-partitions layout be dropped from the board DTS?
-
-Hardcoding an 8 MiB kernel partition constrains larger multiplatform
-kernels or custom UBI/FIT layouts, and leaving boot0 writable risks
-overwriting early boot firmware.
-
-Unless an immutable factory bootloader requires these exact offsets
-(which should be noted in the commit message, with firmware partitions
-marked read-only), the layout can be supplied by the bootloader via
-mtdparts or FDT fixup.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206024158.3195=
-9-1-roberhu001@163.com?part=3D2
