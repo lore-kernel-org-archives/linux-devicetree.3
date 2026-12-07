@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670870;
-	b=Vb6HPsnLFAZ5cokW/h+20v0kFlNuQRYnvsbiIJv2HRHxG+jg4P5MJgMjWT7FEfBpzt+F
-	 WL8sDgxdUOnAPMlX4UOxpD83/PB/Se1d6qT2PWGHQaBw07fQkmwfYOqqjX62FAbwyRjfH
-	 vTK7gbqcCLcuIvC8uBRvqJLRzRu+OBERDn8OkM8GaMIH0s48rvrUrsYkPM+entDoXPyYx
-	 m/ODVcGSVdOnSrMW2/KQEhiRnHxMMf5Zy/2iEF88+BJQsQQ6yIwF4Y6pUybl77WudDJt7
-	 XsHIFMarKLZvb2Tuy+P5tr1b8XCNMbzq1361oxadB4TfQ3+z8+lIbDP9S+xJ5gGv8AQ==
+	t=1796670877;
+	b=vAU+139XDaZ8UrQJUSrVw/RsT9dTY9A+N/2lBKvcmYusU4kL08adLhJ3lGWkIpVJN17o
+	 /2/1DTXoHxROe6jt0z6SB1Mv4Dq7X8or82insy+So4v2ct3D4T5nrxXBLn0SJzOr49mpK
+	 kUhA3Q+jy75Nq3F5TBoPxWyFWG/45nDV8THlwxkBJZlWxVB1hwGO018jAkdhMhbWHLBV4
+	 yXd4+1AOp+nmIPXqO0izVgI1d7GSP4Ju0HpFKVimRyoMf/gMiC+USvWpqvZy66ObQQIzf
+	 YMAmxVWnHp+a3QwZZ+q9hQrEPncyn/pwpUrxkAgNVZ6u4WSzHxwbeECccGmbCGLaP1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670877;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=L5RZx/gTHKUTkPm3dUibGzV0ZQuRx7lp/kIuPmRFql4=;
-	b=yG0LAdITFlStfwywVB5n5EwlgqKJrK7FbJNAucyB3q3tOPhkIDTwo5kxRXpXVU93VYKI
-	 bpxq6Tvkp3S9BhCxFGSeeoKgqfnG1LjtPkhxKmFJTbr65JtFkQOGnq4wd1AFarz60h+Hy
-	 KsQVgPGYo4AxX0HVd8RnLK8+pGbG9K0UdLI9TrWkWPlce28pv3ZXrulrOn6RGV0VJ2L00
-	 C2m8GFnCoFmdb0y7EJ9HxozfSPmFhL4qTlmtbrN7ohHqhkh3d/Ueli+dRM2WNfydGAA0f
-	 XRxJyyMm1QQBEY0kVGFHYME7ri54cxrs7SM9fLlyrFxxu9vEShX35S3mz1IHn3SSUsA==
+	bh=PvvIDvMlNl1JxNbQSIHeq5Alo96rzeSltLFuw59+WaE=;
+	b=qDNHyLdmzBKBpORtMURN+fwKBrfAV8kX5RL3RQ/6MUl6mljpoqT+fdAFekNLliq79uCD
+	 VWxdWTAWL6Xyds33w1ME4MSJhhR7qpN80vj153W3cO+yte5HJ67nALXaPaAqlre6kCMlx
+	 lm4VRoLz+qYxFLvj8wp41udcuherbWJ2+yvLNeFmKy2EvrwtOQztkUnXMgxMjhgUo+5Lq
+	 MOUfidWJe8tTkX7VeiMHbue48rnmaZRsO7Q3PfDHbaBhqVaKet1BpTrqsPJHMkSUn5T5R
+	 IMNBAvwn8MbkkDdS7iJ2sihgo29Yl0aV3iSU3PkEy4NlLCgA2ML86wteMjn6SOzOg5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PzZS05fn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAW0DOXP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66AF1606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 19:14:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F69606A31D;
+	Mon,  7 Dec 2026 19:14:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PzZS05fn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 453351F00936;
-	Mon,  7 Dec 2026 19:14:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAW0DOXP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CC711F00936;
+	Mon,  7 Dec 2026 19:14:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670870;
-	bh=L5RZx/gTHKUTkPm3dUibGzV0ZQuRx7lp/kIuPmRFql4=;
+	s=k20260515; t=1796670877;
+	bh=PvvIDvMlNl1JxNbQSIHeq5Alo96rzeSltLFuw59+WaE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PzZS05fng/uQWAqUWlo2lhhVcGEZx2Ngo5of1VkFo1nVm2ehNZmwL9pkegqk9bn4E
-	 l8WqqN+8fB7aVmU/WwMnNzj92N9oOCiRtT7h5plznG1vqWhBkl7t3CkhCHK+MDW8w1
-	 ZjYbXOZ4qp+NTJwugzlL4RnK1wnAqejw2CHAYQ4ZuILI99d6kTqOcY4Gw4ofl3Hxct
-	 lFC5toJ6WFP/fiEYR9tKcbx0JJZZrnwJbIsQKNK4LiJKEaqyciCqtPp8mFxjRUL1OW
-	 auiPKiBZ+JuBQIEPitUsizeqsGISqYIOGhU41x4MoNcg0AhmN32EVomxI7FZ3p0Q6L
-	 peqdAx0R+jqOg==
-Date: Mon, 7 Dec 2026 19:14:25 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Alessandro Zini <alessandro.zini@siemens.com>
-Cc: neil.armstrong@linaro.org, jesszhan0024@gmail.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org,
-	maarten.lankhorst@linux.intel.com, mripard@kernel.org,
-	tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
-	thierry.reding@gmail.com, sam@ravnborg.org,
-	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-	Wang Yang <yang.wang-wy@siemens.com>
-Subject: Re: [PATCH v3 2/3] dt-bindings: display: simple: Add Goworld
- TFM19048B panel
-Message-ID: <20261207-deskwork-coronary-6c3a36d72578@spud>
-References: <20261207150206.561354-1-alessandro.zini@siemens.com>
- <20261207150206.561354-3-alessandro.zini@siemens.com>
+	b=bAW0DOXPRBs4TVloHVCurgZ+/cNL6ivIp4YDIvVnjvPrnU9jfrMOfSt0d7DCUNr26
+	 UVNtbHbrqdU6PI9JNSYwhvC+YpncnP4cBLP06ZDxDeNTF8gKJn5Uy37gWI37TstBzb
+	 oKob3qS5xjD6reJHSGXKEv6IeciRCUp9M/CwRSEpBOno4oVXaV2NvgzOC8g2YgJmgs
+	 5YHs3T3bbUQcsqLhyNA7XXbcH7By7XZe5MLlIi8YesIHy/2pTfVq0xHgO2R5cJTmIn
+	 LaVmPAwui2ZFJISrPOoYXrn7gi6Aq8Ppjlw5HvJketJPVHGeZigHWfcBv+9c50vTZq
+	 z0WJzZRPFY+8A==
+Date: Mon, 7 Dec 2026 13:14:34 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Binbin Zhou <zhoubinbin@loongson.cn>
+Cc: Xuerui Wang <kernel@xen0n.name>, Huacai Chen <chenhuacai@loongson.cn>,
+	Haowei Zheng <zhenghaowei@loongson.cn>,
+	linux-serial@vger.kernel.org, Huacai Chen <chenhuacai@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	loongarch@lists.linux.dev, Jiri Slaby <jirislaby@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Binbin Zhou <zhoubb.aaron@gmail.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: serial: 8250: Document
+ Loongson-2K3000 UART compatible
+Message-ID: <179667087369.2489239.7372148223767502097.robh@kernel.org>
+References: <cover.1795761142.git.zhoubinbin@loongson.cn>
+ <c429fd68b6c08e3bf4f9af2bbed40c699cf205a9.1795761142.git.zhoubinbin@loongson.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,27 +64,23 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="PZYSLcuMN1KYbSlw"
-Content-Disposition: inline
-In-Reply-To: <20261207150206.561354-3-alessandro.zini@siemens.com>
-
---PZYSLcuMN1KYbSlw
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <c429fd68b6c08e3bf4f9af2bbed40c699cf205a9.1795761142.git.zhoubinbin@loongson.cn>
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
 
---PZYSLcuMN1KYbSlw
-Content-Type: application/pgp-signature; name=signature.asc
+On Fri, 27 Nov 2026 14:53:42 +0800, Binbin Zhou wrote:
+> The Loongson-2K3000 UART does not require MCR/MSR signal inversion,
+> unlike earlier Loongson UARTs. Add a dedicated compatible so the driver
+> can distinguish it from the existing Loongson UART variants.
+> 
+> Reviewed-by: Huacai Chen <chenhuacai@loongson.cn>
+> Signed-off-by: Haowei Zheng <zhenghaowei@loongson.cn>
+> Signed-off-by: Binbin Zhou <zhoubinbin@loongson.cn>
+> ---
+>  Documentation/devicetree/bindings/serial/8250.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
 
------BEGIN PGP SIGNATURE-----
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcFkQAKCRB4tDGHoIJi
-0jwaAP0WoGHOq8o61nW+ML8iBR5v8tAZpjpmFeuoX9B6iqEqegD7BE0X4FpvkIiL
-SmbNkjPFwpPu3eUlowt6xC2hn2cFdAo=
-=Z9rm
------END PGP SIGNATURE-----
-
---PZYSLcuMN1KYbSlw--
