@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648001;
-	b=Ol7QEbNQgDl9LosPQV4dpYTNRtZeEeXrxV+6msf2TRnz7ZXaD3DSnOlwl2Njzxi1yJuR
-	 C5YAVGXHMc55u/HfMKjhw+hUdb72s0h6EFIIo5GF6Kl6EJS/dw7e9bza9VSO+wsOUOlaq
-	 uLniPhoca8DWAWFqnh13wb93BZNjF9OTiz9+mv/J6jyRXXJK79h3MKsWWCwGs4HKRLp7T
-	 Bh5QMAxP8ToctQgrZSFBE5X0317Go7MNg+3U0cZ/4v7QODmqTqavBpcKYB69cqO7zarMJ
-	 e4y39Z2pT07z4MHbnT/shb/t/yva6tyxrjFR5wilCojaYH+Hxd/KOo51I80QVB8WB/w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648001;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=19Icf62RKG4sqtkYIC6ZaA1tWps6db//W2zOChSbaJk=;
-	b=AgPSvcL5I8Y5egAjf1PmNypsoU4Dl8Oukc2PK4nVfHxscS7LAWZgtF0XuPUq9YXk3v5V
-	 Bjp6hKomO5e/6Q8vhAaQTYOraM6isHZcPe5mrtlI8Nhvn5CglIK0OnOe+GINtN1+4ll+v
-	 i9pEvuMmf6N2uI7DIv0KiF7Hk1vmQp1K8Wqhd86SrPG+5Ez5D3Oz+QXKkiz/+j86+bnYk
-	 caQDTBDTX4GH8SBTaK1uh3StfR5HmvbWp7weT8oqplNW8nnzXC++3pfsFjKsTWc7LJrNS
-	 1ZZwWweJSJ5KulS4DjIvqdb3+5D2Fh0DLndKtox9cZZRLLGHKZ8gPwPN7cGGdpATz6A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXanY5s4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796648042;
+	b=LSyhGaRAxTjPfIfCUdF9ZZTu4GLh0J04BMGlWpbPj+0jy0SWhvjhiN2zISuJMR+Xacrc
+	 G29ByPpVhmW1VuYVPVV0on/6Zc6luc0A5AyqvXMKtYorMvxAJUiU5zUZMFDBGCjhiegYf
+	 jeUonpDOPZNHt1IehzawiuP4iJmaOY3DHs1FT9rB9NtBemhNOuVfxoGiGMH/w6Xcmjirf
+	 VWIYjESP+s1Oz18f5fm/inO/0082Rz3AZrCMdBDe9UbPp+stE6Oa29W9G2Dx/VnyXS7FF
+	 5vV5dnNR6X7qOQdAMq1zMIW5REJsxkk2HAHUSchjBIhKFNxbirh7LAJLEfcXsr52cJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648042;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=UGDkyP8UrbPRhMmNUcC0lFcxNSU8lE8vtZHixODiCJs=;
+	b=LugZ75+NBCrF/ywBF+hixkO3mrx5b5iENAJwVTJ0qwf6QG++P5kGONOoSHaERMKyh03M
+	 DzqKbT0JQdZXBWwimzO+hbQyOkaDWveLGDAi0qIhiV7SXxK1FA/ARdooktxHkRKPM2Dcq
+	 8WuaPjMzgT5lRkGSD2+FIV2uO8KUjNnCzXdJcbIaM6xsBx1HRDvWiuuy6eHfLTzazAj1T
+	 MXS5B/JBN+auab3jpcZJx9cmY4pz9dIfW7tq3YtJeir3FylA83XdPi7CZ5+S4+BhfNnDE
+	 aVSunmQ2uhOlBEH9n1YboHiCEs87Ru0KnvtLIRUvH5KY0E8KzWXUCTsVaC2DHDUqaVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uySjnVv/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44374606A31D;
-	Mon,  7 Dec 2026 12:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A9A606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 12:54:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09A9A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXanY5s4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3F8C1F00936;
-	Mon,  7 Dec 2026 12:53:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648001;
-	bh=19Icf62RKG4sqtkYIC6ZaA1tWps6db//W2zOChSbaJk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hXanY5s4SiMkWy++fhKB/dpjnklhuIzFah082AHlbNCw7nGrlP1q10X5mCN5wv6oq
-	 ItDTS16KZsY61ActhX2dvk7LmYSltAIvZGOYMSCO3OpEutvz705f2j9kzDp0tpbz3a
-	 G431Udz36GpkUuxdTE0ySzS7OGi7E8AmXPIm3J1tRtpw+ICExFxkXw2mDERQSesvPX
-	 M239GWvaq90TydKARogyj1KiGW6kdaVYvviBIYwbSULfcVYBqk5F8/o9j7UZsqRNgz
-	 uKARZiQUnI0QWFn9TQ9yTzjmOGqUAM4kAPQECKsb98z12x1O0nrZjZy+JqfhEgk2mQ
-	 W13vVwjcnG7pw==
-Message-ID: <sashiko-outbox-254059@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
- rockchip,rk3576-pwm
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Damon Ding" <damon.ding@rock-chips.com>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261207123026.2491912-2-damon.ding@rock-chips.com>
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207123026.2491912-2-damon.ding@rock-chips.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:53:20 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uySjnVv/
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c39f9b64c2so800090e87.1
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 04:54:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796648040; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BkISzn+pvgVxEnVNZIDtMqTbEgQZS4O6j8ZeR40MchFqFFKp0JryoNWos3C8ycamKy
+         bDBMHGgzclqYa7cGs+rDiOOaJxGY14tgjGwajSQA5qJFYmaYzZYZEynpWTUhat6zqujf
+         pDu4DKziKeNCH/Ay3Ol3ZfO/N5FSuoCEEP4JRdl47f4EbAoP8ssG+ddoN1EsFe4xTWYO
+         DTOK7Cp9FGZ+6HFem8s+9uy1eLWYZnevfqlTeBf/krXM8BgYTNRypJtnWwXLXyPTsAJ0
+         XrpztATHvalYKG1HzgM9GXHV7zeeAMkFVjbiI08GFhONHSyF8S/JUhuzqp4z2rICpzv5
+         k0hg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=UGDkyP8UrbPRhMmNUcC0lFcxNSU8lE8vtZHixODiCJs=;
+        fh=7SoJgE/a6JxIXM+M7syD2bWShaoHxcdd3iSBbyFQEjI=;
+        b=O6b5FWcOO5kh29dxeip5NYsDEBpK6JpJI0pLL4/+fuoXlEv//bkRPX4AL8y5Dg0oZi
+         3ba/JDXNwdph8Yh2yXbd6Skczh9Sdjiv1x0aYcbQ85cvzxM4rplGyCidWZr23+ZPkYqi
+         6XM1UvVo6RBtQ38rQ9dz+stcSz4ZSMqNvpZ0QP3vbnmU2I3v6GnfBQXL2R4yn2nBMCrr
+         8tRWsHj2b8ST/q49G2mIrsU7yh7tQ6UHpQEhwYTPnwu+r5rD6D9V2CFUoN5+usRK43dx
+         tE7HUu48q5COn471lxzyTDniDAyl7lhbCTLF16scTL+xHEdxyHaN0rH+T2LMUwya6ZZ+
+         jRPA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796648040; x=1797252840; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UGDkyP8UrbPRhMmNUcC0lFcxNSU8lE8vtZHixODiCJs=;
+        b=uySjnVv/xYO5jfLE4xF3EWSGyFnuG/uuouKq9kgAiUUG+udjyUruFv6YqCox+Drgvk
+         Y1J9ldEO3uRaJg43f2K89u2728jqzMGA+/JF2CKo2VyrZnMkvhlwuMO1XacFH29sBkEN
+         jM6FkbFPNU7fbCeqETvAPUH7Eqz5T7gXgQHJ+Iq9oEtgPf3s2YTR7r5iE8EgVpjIUBkr
+         JcTnP0cY2//+vVz4sGV48CYk/aHZhE1llQjsn8FEdIr7thYHcqzp4Q0H8jaUb5fVig5q
+         ifNIl9ZVnOBhhY52gpZ4uoH8Ym48Xx7BfmIIGr8o0oxyt23JwXAnBpHZ5NfMiIYDjdzy
+         vrwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796648040; x=1797252840;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=UGDkyP8UrbPRhMmNUcC0lFcxNSU8lE8vtZHixODiCJs=;
+        b=JDF2pzEn0UOLIqogTaf85Hrw3gANwsFWiPnfRu8QsEgFHLI6H5QnJVG+yuV8bYWimv
+         IR5dsf1c7mheGSkRKrNnjALdMvqM4/o6jUDrzza1CxY4CmETCnwq7oj5YxzPhPowWQ9w
+         3FRDO3LeSFOIvKIL4xjLdI+z/xzdeMCLP+gNtA2gnVb+Prggpz6w22fjgTYDyVjC1OVm
+         HREJ7kbwXhIj2M3GthFjmCr8MdaSh8uY6go40YIdzRkgfW0wmtdwmiMn/ajl4UjZh7PB
+         8vauVawnJ2fMq332ER1dj+vQ8j/yr2vC2tSux5gDF07C8eeu0FyKdZ4Z8h4RbWjDt0N8
+         zvVA==
+X-Forwarded-Encrypted: i=1; AL+hErExGemtIKbA4Uu0KoOMrgbSxS5VNyKcNG7NXlcIOB9/Ugr/VSS5tTij9v9zRNxC7W1bcCYgxjqorVtU@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgtawzmw3mRn2IWhrczBZkA70TBH2gVxNDi5RQPVgYg/HwjQbp
+	2tOz4oZD+s+3UlECPb5cdT25TdJ+6jXZqWVoiy+e4RKcoKiaG/UuJjMcF/qyuJdkN2u/3lvl2/P
+	9jc1jQeuGtzt1p9uKrh2PZQpocPQtZ/Y=
+X-Gm-Gg: AZFdTZez5D30ZrN8NYVRaKhtVJp8URM5vLUWfhvTdnQ14RFoTaQFJsmZht7xDL+lzup
+	4dbfBs3kGVxOCLjcDXiPo/qag4zVkmIsOH1bk8FB7MxREQ9VU8br/80vw/lPuQBbbHiX974SpUg
+	dDgy0rZBtfblaBbKvvYfWVJawoqXT0DH+pvMdWS25Y0nnUahhtCTE2e7FP3hnxuYnWPQbqL5rtd
+	thM2GWTsX824DG2JYuziqCQDqjr25IkaZ2tvvnBA+6Fye+ZYW6ZX3as264XNPNanwsAsikh/zbD
+	51WAm4wZhPZPQWNukJp9YVRmmTTntoIydK6KkqrZ83j/hvRmp6GbzZH33ZSPpJJqO06u4A9a4s+
+	b+YHfV59TewCFMY5bnT8bjKmBewAIWktm7722pYs=
+X-Received: by 2002:a05:6512:6d1:b0:5c3:a2dc:1728 with SMTP id
+ 2adb3069b0e04-5c3a2dc197dmr403957e87.17.1796648040044; Mon, 07 Dec 2026
+ 04:54:00 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,207 +102,37 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261203-sdm630-slimbus-v1-0-deea19192b3e@gmail.com>
+ <20261203-sdm630-slimbus-v1-1-deea19192b3e@gmail.com> <179662836550.586375.6380650501100407104.b4-reply@b4>
+In-Reply-To: <179662836550.586375.6380650501100407104.b4-reply@b4>
+From: Fabricio Akio <fabricioakio@gmail.com>
+Date: Mon, 7 Dec 2026 09:53:22 -0300
+X-Gm-Features: Aa3M54pM2s7UZ3uw_ozGVAF3Q6ltdT-htTewdIMTKnpJlNv96qkqhthCLd0bTwM
+Message-ID: <CANxzQdF1G=riZR2i0pYSxCq1_9Ln_DV6agYBoOuwEwEC6HzX4A@mail.gmail.com>
+Subject: Re: [PATCH 1/2] dt-bindings: slimbus: qcom,slim-ngd: Add the SDM630's controller
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+	Martin Botka <martin.botka@somainline.org>, Alexey Minnekhanov <alexeymin@minlexx.ru>, 
+	linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org, 
+	devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] dt-bindings: pwm: resource-less child nodes and Linux wording
-  in rk3576-pwm
-- [Medium] dt-bindings: pwm: required #address-cells/#size-cells trigger
-  dtc W=3D1 warnings
-- [Medium] dt-bindings: pwm: rockchip,clk-src encodes software policy in
-  Devicetree
-- [Low] dt-bindings: pwm: rockchip,clk-src ordered before standard
-  interrupts property
-- [Low] dt-bindings: pwm: example fails dt-check-style on node order and
-  status spacing
-- [Low] dt-bindings: pwm: subject repeats redundant word binding
-- [Low] MAINTAINERS: unmentioned ROCKCHIP PWM entry has dangling paths,
-  omits binding
---
+On 2026-12-07 08:26 +0100, Krzysztof Kozlowski wrote:
+> On 2026-12-03 23:01 -0300, Fabricio Akio wrote:
+> > +      - items:
+> > +          - const: qcom,slim-ngd-v2.0.0 # for SDM630
+>
+> Not really needed. We do not document each version. Optionally we could
+> switch to SoC based compatibles.
 
-commit 90fed9d4d5d617d545c56b2e6c58533b16146e82
-Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Understood, I will drop the version. In v2 the SDM630's controller gets
+a SoC-specific compatible, with the existing one as the fallback:
 
-dt-bindings: pwm: Add a new binding for rockchip,rk3576-pwm
+  compatible = "qcom,sdm630-slim-ngd", "qcom,slim-ngd-v2.1.0";
 
-This commit adds a Devicetree binding schema for the Rockchip RK3576
-PWMv4 multi-function controller and creates a ROCKCHIP PWM entry in
-MAINTAINERS.
-
-> dt-bindings: pwm: Add a new binding for rockchip,rk3576-pwm
-
-[Severity: Low]
-The dt-bindings: prefix already indicates that this adds a binding, so
-"a new binding" in the subject is redundant per
-Documentation/devicetree/bindings/submitting-patches.rst.  Something like
-"dt-bindings: pwm: Add Rockchip RK3576 PWMv4 controller" would follow
-subsystem conventions.
-
-> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.ya=
-ml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-> new file mode 100644
-> index 0000000000000..b9ab894c94850
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-
-[ ... ]
-
-> +  rockchip,clk-src:
-> +    description: |
-> +      Select the clock source of the PWM controller. The "pwm" clock com=
-es
-> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the inte=
-rnal
-> +      RC oscillator.
-> +    $ref: /schemas/types.yaml#/definitions/string
-> +    enum: [pwm, osc, rc]
-> +    default: pwm
-
-[Severity: Medium]
-Does rockchip,clk-src encode software policy in Devicetree rather than
-hardware wiring?
-
-All three working clock inputs (pwm, osc, rc) are already supplied via
-clocks and clock-names and are wired identically on-chip across boards.
-Fixing one statically in a custom vendor property prevents the driver from
-picking the best clock dynamically for the requested period or capture
-precision; if a static mux parent is needed, standard assigned-clocks and
-assigned-clock-parents should be used instead (as done when deprecating
-ti,clock-source in ti,omap-dmtimer-pwm.yaml).
-
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +    description: Used by the individual functions to signal events.
-
-[Severity: Low]
-If rockchip,clk-src is kept, it should appear after the standard
-properties (interrupts, etc.) rather than between clock-names and
-interrupts, to follow canonical DT schema property ordering.
-
-> +
-> +  "#address-cells":
-> +    const: 0
-> +
-> +  "#size-cells":
-> +    const: 0
-
-[Severity: Medium]
-Won't requiring #address-cells and #size-cells here trigger dtc W=3D1
-warnings on every conforming DTS node?
-
-Neither the parent nor the child nodes allow reg, ranges, or dma-ranges,
-so scripts/dtc/checks.c:check_avoid_unnecessary_addr_size() warns under
-make W=3D1 dtbs whenever both properties are present, while omitting them
-fails dtbs_check because they are in required.  Both properties should be
-removed from properties, required, and examples.
-
-> +
-> +  pwm:
-> +    type: object
-> +    allOf:
-> +      - $ref: /schemas/pwm/pwm.yaml#
-> +    additionalProperties: false
-> +    description: PWM generation function.
-> +
-> +    properties:
-> +      compatible:
-> +        const: rockchip,rk3576-pwm-output
-> +
-> +      "#pwm-cells":
-> +        const: 3
-> +
-> +    required:
-> +      - compatible
-> +      - "#pwm-cells"
-> +
-> +  capture:
-> +    type: object
-> +    additionalProperties: false
-> +    description: PWM capture function, exposed through the counter frame=
-work.
-> +
-> +    properties:
-> +      compatible:
-> +        const: rockchip,rk3576-pwm-capture
-> +
-> +    required:
-> +      - compatible
-
-[Severity: Medium]
-Should the pwm and capture child nodes be dropped in favor of describing
-the channel directly in the parent node?
-
-Per Documentation/devicetree/bindings/writing-bindings.rst, multi-function
-devices should not add resource-less child nodes just to instantiate
-drivers, and a single node can act as multiple providers.  Here neither
-child owns DT hardware resources (#pwm-cells can live on the parent), and
-selecting between mutually exclusive modes via status =3D "disabled" on
-synthetic children bakes static mode selection into the DT ABI without
-being able to enforce mutual exclusion in the schema.
-
-The binding also refers to Linux-specific concepts ("whose drivers live in
-their respective subsystems" in the top-level description and "exposed
-through the counter framework" in capture), which writing-bindings.rst
-asks bindings to avoid.
-
-[ ... ]
-
-> +            pwm {
-> +                compatible =3D "rockchip,rk3576-pwm-output";
-> +                #pwm-cells =3D <3>;
-> +            };
-> +
-> +            capture {
-> +                compatible =3D "rockchip,rk3576-pwm-capture";
-> +                status =3D "disabled";
-> +            };
-
-[Severity: Low]
-If these child nodes are kept, the example fails scripts/dtc/dt-check-style
-in strict mode: unaddressed sibling nodes should be in alphabetical order
-(capture before pwm), and status =3D "disabled" must be preceded by a blank
-line.
-
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 93abbb315065d..fcd38d1dc9485 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -24281,6 +24281,19 @@ F:	Documentation/userspace-api/media/v4l/metafmt=
--rkisp1.rst
->  F:	drivers/media/platform/rockchip/rkisp1
->  F:	include/uapi/linux/rkisp1-config.h
-> =20
-> +ROCKCHIP PWM
-> +M:	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> +M:	Damon Ding <damon.ding@rock-chips.com>
-> +L:	linux-rockchip@lists.infradead.org
-> +L:	linux-pwm@vger.kernel.org
-> +L:	linux-iio@vger.kernel.org
-> +S:	Maintained
-> +F:	Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-> +F:	drivers/counter/rockchip-pwm-capture.c
-> +F:	drivers/mfd/rockchip-pwm-v4.c
-> +F:	drivers/pwm/pwm-rockchip.c
-> +F:	include/linux/mfd/rockchip-pwm-v4.h
-> +
->  ROCKCHIP RK3568 RANDOM NUMBER GENERATOR SUPPORT
-
-[Severity: Low]
-Should the F: entries for drivers/counter/rockchip-pwm-capture.c,
-drivers/mfd/rockchip-pwm-v4.c, and include/linux/mfd/rockchip-pwm-v4.h be
-added in the commits that introduce those files (or in a final patch)?
-
-None of those three files exist at this commit, so
-scripts/get_maintainer.pl --self-test=3Dpatterns emits "no file matches"
-warnings here and splitting this series across subsystem trees would leave
-dangling entries.
-
-In addition, the commit message does not mention adding the ROCKCHIP PWM
-section or taking maintainership of drivers/pwm/pwm-rockchip.c, and the
-entry omits Documentation/devicetree/bindings/pwm/pwm-rockchip.yaml even
-though it covers the legacy Rockchip PWM driver.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207123026.2491=
-912-1-damon.ding@rock-chips.com?part=3D1
+Thanks,
+Fabricio
