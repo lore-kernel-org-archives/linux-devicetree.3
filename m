@@ -1,56 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796635240;
-	b=Z8nlCnjvG8uVUQnn9+bAj7zjJ0tJmgbcQnQjFoHQ6/J+nPkJm9PECB5TicAr4p10Ueda
-	 iUZnb2Q+50WditwaBXyueFYQWM8ybONGe78gQOS1cNH+JLQZqYH/TjxP6j5QKXkf37sS8
-	 pCs3EMd9oQ9YQ1iylXE6UGKSmE08sxahYyrW1cmixTQdvXu829kACBkEKktKqDIyomM5X
-	 g08zuH9ZLXzhrTuuYQgPYjRVClIvSU/CcSW7gKNHwg1sp3fzqtSfGJzeAcBcvxRTLcGxa
-	 x9inQT88Dp5RkRjQtCN+1TG4J76Wn/C0Nfc7GWVF1A58alq9L0XFksTF3QqDvMPxBnw==
+	b=QvepTm2uhqcDNSoHmgT24wouFzHznYYWjN490fdFpreh5JjQDrJfMaXuIl2G0cwIM31c
+	 uYrjsVz7vDx4q0BgKxef9EiCuAlqmRR3bv7aqVSHRX2kydh2wsz0QgubfwqRBKgUnycvF
+	 +o06HrdFfBT4v5OgVi/m7zF0Sl4Br587ROEXa/gcS9Vy9IPLB8hJTJjbDfXmhqXf7LnYD
+	 4oAmimcZwblGE4kCUvZZ6kITQvUJ2RzFXLlfd9BgSLGIRRkHg9ha5Mtsli5y03tzl0DXh
+	 LK3cFnmJyAbxew/hohJRqMUlMU4bPJ6GbvakrUHqcTXzvSCgr9KksQ4gL+W2eTcoWew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796635240;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=7td1j4W6XbBiZ3h7ChVPhcD0ghjvIRw0BpeDUy2nqw8=;
-	b=RPLz3ifLtTP6R08TI4Y0Xft0xwbW5htR8ZgxvJBbR/VX44cEUc+0heaMZcWICH7JDJlO
-	 /iyEwoaiD0GtPZcTNpt6GOMutbMLuhZAynHeYgBS9dcVc1p/1ssbJKrIzfs8eXCNVfvNT
-	 t8DoCn2ZY8M7U4nLpN6ko0PGiNGhCoIKFikIcuvyeBfxgREqhZEiPgBEx1pOguzKY/BZa
-	 nwqNpon+tcvik2CybgnyLJfW89rJ6PcdfXZNhRXB22sSIYW4vowF+BBh5jEexiDN1f/hs
-	 /ZshFdsqwhwVvI2xWigpaxrUEZ6tC8MiGQhS+kBrS6eKqZ4bVml+yAlI6mSmfAhiGxA==
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=pzPKVX4uGKhv3TuTm/BwuZZ7P7YjfZPzxEJKnZGLQa0=;
+	b=gXB+637lQri+XDw/TSWo2o+ZGxgjUYrBgFdSA+xTZ5mmxTrUZwqTN/8Z+WHGqL7ei87O
+	 AWIH+vF0rom1QBv87/BGxlO+fA/zoUri4UY1/oi9pUA4Dt/xAIjYqOZdfbDiLLRwhvgMa
+	 TYEE6PMJdwb8pD/XT8bj6AnjWH02aoXdBtMFg8pRhwT/6rJVjZ5wAUwJpwliUf0bmnBj+
+	 RA91kfeSO8m/vXI/kT6moQu4sveKL28PDL53Jd6T7r1NBBeLMOmFuWKUN+8O8j2wo6JBr
+	 wCsKh0aC+XYIEZJLQtpWjXz79luzjS2cardVFpCa3ei5KDkKZKDxm7OSwkMEoR3Uokg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOgqhetM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DZNqX9Rq;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bN2on+E3;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9315606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B8EC606A324
 	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:20:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B8EC606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOgqhetM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D7621F00A14;
-	Mon,  7 Dec 2026 09:20:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796635240;
-	bh=7td1j4W6XbBiZ3h7ChVPhcD0ghjvIRw0BpeDUy2nqw8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FOgqhetM3RgNwnAAiiiE14TNnMYSa0lni9KuJmIOVwERHN/ZKwhDrTajrCYtXvPpd
-	 eWTxxMm1Wn0YT+211xhDRBm4SfeCxuoBuBJLvj6hoReObmG9kVqNjEr7Jxx8e6RI4l
-	 HbQIcK0lquN+p9Pqn5afwuetgrA6Or3gQV+R5YkggZDBq9Jd0fZ9kHK8d/RkBqJWW3
-	 LfFyoelPSNX4KgkSQATH28Se2GrhkZ/N8wM08q11Q7akutRu3QSXnM8W95Z9HySRMZ
-	 yF3RcbRhhiOtlWnRrlDEHx/Klh2L2a4zHn6Y4p4fx88I6ssb53Fda2blQazkU3xnRg
-	 y3sUCamUWVLyg==
-Message-ID: <sashiko-outbox-253683@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 5/6] ARM: dts: sunplus: add Tibbo LTPP3G2 board
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrew Gaylard" <ag@ffroot.co.za>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207085848.397481-6-ag@ffroot.co.za>
-References: <20261207085848.397481-1-ag@ffroot.co.za>
- <20261207085848.397481-6-ag@ffroot.co.za>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 09:20:39 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DZNqX9Rq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bN2on+E3
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76jsiS1900631
+	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 09:20:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	pzPKVX4uGKhv3TuTm/BwuZZ7P7YjfZPzxEJKnZGLQa0=; b=DZNqX9RqN5mx1iha
+	WDuaJN6f5CgQdiZGftms8zOrJr/ekj6jSMYhC6idHpEHntAn3jQW2tASjD+gWR8U
+	LjmAH1I1Nob4oifk1t2EAzqgrV13/XvSoIjPmD5J+NcNguW+lEYAAMWC2ifCAYKj
+	EPYqTnAqDeilobeMBUZcpSNIWOipUsjPe/L5g1ZwdsTREFatsdHmKfgqPU6Xp5d5
+	9W0qle/X1nDliPfQklZU+M4IqP8WxByrC6jqa+KVi2QbYNyhYr/kDNNXo9M+bBWy
+	3gFPevfYt909CxLB2sRGTm5W1Z4ehpWf57TB3lU73W0nLlJBmnatRKPfVVa82g8Y
+	P1pztg==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdpk0s0n7-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 09:20:39 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f05b674e3eso30791135ad.0
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 01:20:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796635239; x=1797240039; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pzPKVX4uGKhv3TuTm/BwuZZ7P7YjfZPzxEJKnZGLQa0=;
+        b=bN2on+E3vOCTS7dgrWGzoJtW6iQC1g8IjqN142GEUIU24sKDQp+u2PnlxQpijwlBJU
+         /1MTwdTEYdVJEYAMc6HRLNSJw8OBP1bTbkxXpuAQQOkFFQRgdsMkUY+yYX5Nj8wX9Fdn
+         qO9DNmx455VNEQkmJkTDMA+ZC0/7ruYnryFG9VlOd2o+9j8ZqEGXDOdJXqugcSRSapAc
+         apkVfqdAPl1WrkaL62z/cN1JRMFQs7dn2NYELa+rj7WkN/UJ2kVDrdB0BD9LEyg24zK0
+         1bzOHVqU0pL+lWwmJHdbCFhJNXV7mBhcU1nN6uO4PTF6v0vRjlFeBu9FdeYmp+ETqZ7p
+         S3LA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796635239; x=1797240039;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pzPKVX4uGKhv3TuTm/BwuZZ7P7YjfZPzxEJKnZGLQa0=;
+        b=gGdG6AhMuSHeo3erhe+b6vJyR7bU5nZpah9EiXWTR0iI2NM0o2CU6bJOgXNlcpLVPm
+         3mE5PH3L1w6/f+PFgCnN1XNR4J15Qhci+oY9XBFwsXxLR5Ptd7nOq00dWp2oPPWm65X4
+         XqxBTF3npVCyKexO97SWbf8rOBqbIJGsFBh+YZ0cLYencF1nF3lwwrT9MkB92fLUBtTD
+         Q60o2sdyu0cQpacdpOWR3llpsN7sJfPdrlGY5dqC9gLPsLGLWaDxxdf8O6nMfbrHVULB
+         xmeWdPpkUBsXgQlqalc9+DEayn3niMdioofLskQaalsAfk7EUapQDlbE0LjEHfZT5D5O
+         2F4Q==
+X-Forwarded-Encrypted: i=1; AL+hErHEYuYtaDxAFL8VtrdZPkBiCCbSGil/w6KHkQzpKE+2ZYbLJDkfvtGz9om3iYDFqiMsDDv03a9V6C/l@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAkB4QntPo6OXHCaIfnWHUOLbv/reLzoIALRtTYkxw2KzMhPYI
+	vg8WWLOqPMtoMptc71VI6dlEK0owucuPvGbQEtz+ZmvvuskCLHs3468hDK/hP2yILuVRqGd7qST
+	fj0YkB3mLA5Idy9siGdF36HFWTOtpPUKwAD3PpBWpnzKehZtCtYpDNis1DuHvXLkC
+X-Gm-Gg: AZFdTZeQ3xL3RE6WSFDmBRcus4Rh5syf2Yo5YKfF3JWI/JylwFqtarbkwLfKymZjXUY
+	mDOWIFt6m83kK0TrQ9OUPaf9mUU32qMFQSpi8qzPN54UHV2QoPaRLYizO7qtRdzmKLPJJDBtLqf
+	sgtkP72vHnzVZZpgCTDtC9ugdpxpRWcGIMx8Or3jdVPP36yAYecJRW60sMHZLfF9xVZCM12E5r/
+	UP86te3eABb9SZp8Qj+QvligOJn5N9F/XQ23otdLTqleixsmWE/SxmS1ZxCJH42ThaN9N5USspA
+	Qskc114VBsAGd1GY7LILug0bHVAnlFQADq0xVjqyYh8MN0hOFHSeeoYri1FebbZfBYsFOBBcAyl
+	n9Lqt2x+9AixaLoFl6jPk0VXOJL6T4LIZYHSYgIptGASAdfYlmwmpYhvxQSdD4fQMgrfgAT3QyG
+	zyhP1Snkd6z4bYr/4qtYH/vP+u9n2r7/mffA==
+X-Received: by 2002:a17:902:ec8c:b0:2f0:4fa1:9661 with SMTP id d9443c01a7336-2f1ba12d51dmr96575505ad.18.1796635238805;
+        Mon, 07 Dec 2026 01:20:38 -0800 (PST)
+X-Received: by 2002:a17:902:ec8c:b0:2f0:4fa1:9661 with SMTP id d9443c01a7336-2f1ba12d51dmr96575345ad.18.1796635238384;
+        Mon, 07 Dec 2026 01:20:38 -0800 (PST)
+Received: from [192.168.2.85] (mx-ll-171.5.52-41.dynamic.3bb.co.th. [171.5.52.41])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b798d2efsm45468345ad.73.2026.12.07.01.20.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 01:20:38 -0800 (PST)
+Message-ID: <a0118a44-b1c3-4539-9107-6cd8247c4c4b@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 10:20:33 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,124 +113,72 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 5/8] drm/msm/hdmi: Add HDMI for Eliza SoC
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+        linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+        vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
+ <20261207-drm-msm-hdmi-eliza-v2-5-844fad3d958d@oss.qualcomm.com>
+ <sashiko-outbox-253356@kernel.org>
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <sashiko-outbox-253356@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNyBTYWx0ZWRfX/1d62rm3xm2E
+ fseUHeYM9DU+1Pslh0pp3caHOOz65xOa74Sb5eCbi7Ja9vlkv6F4xIE30xUkhtAYj4dqt+Cr+7v
+ H7eevhyL3PucevKZEU/+7Cgr5czUSPPsMB37LYvrd07tYoUtETv6IMbVtmKjhWuvvbso9vbFs5n
+ RVrHsX/SWhVUP8Rb8I6qA+LVC8X6z3UHBfxt+a5IG8dboQv0k0eO2WD5JTmyWzOAZeF0sAmbN6R
+ UYJhFh1eVeFxTdEE7z4agejZcP5OYyDJmrCfLqIirXwnjUaxaiDwXFWFV5ZzNofBOhMZGgB0oxO
+ Yjv/dYz0U2zJU+7AFr7Zb0kpEFFbtYqA+bz6zBokaGdyNFtX2QjEr5vgx7puR6U5oiK8AdtAzhs
+ Z5IcyH+H7ePOBH90vzbWC5dn09sE7jFJPxnzKQ5iVMM0+dE7kogWnf3ZFMAgrBuGy/jUKZ1S5oZ
+ gdUgsl2r768Na6KNu5A==
+X-Proofpoint-ORIG-GUID: 2I8vmENpjQeIXmM3Q7JurYW8h5sxayDJ
+X-Proofpoint-GUID: 2I8vmENpjQeIXmM3Q7JurYW8h5sxayDJ
+X-Authority-Analysis: v=2.4 cv=SvIFe/O0 c=1 sm=1 tr=0 ts=6b167a67 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=xlTNmU7augWXnt7T9n0q3A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=VwQbUJbxAAAA:8 a=bnVPhv4hEBaIJJHQna8A:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNyBTYWx0ZWRfX6sftOJBwtIRL
+ 3iECOuNEv7OC+rIwTxnb2C3W9IKQT1Yl0gWNfswDibHuaubX4v5fxEqFAZQDX5O9ftiRitU0PVt
+ vDs145RZUtvg/4yepkViqYDNDPj8yOY=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 lowpriorityscore=0 priorityscore=1501 adultscore=0
+ malwarescore=0 spamscore=0 impostorscore=0 suspectscore=0 clxscore=1015
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070027
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] ARM: dts: sunplus: zero-flag GPIO pinctrl hog
-  pins_gpio_nobinded is a no-op
-- [Low] ARM: dts: sunplus: leds sleep pinctrl state leds_s0_slp is
-  unused and a no-op
-- [Low] ARM: dts: sunplus: deprecated label property used in leds child
-  nodes
-- [Low] MAINTAINERS: ARM/TIBBO LTPP3G2 BOARD entry is out of
-  alphabetical order
---
+On 07/12/2026 06:26, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 8 potential
+> issues to consider:
+> - [High] drm/msm/hdmi: phy_iface_clk rate conflicts with read-only Eliza
+>   divider
+> - [Medium] drm/msm/hdmi: mishandled negative dev_pm_opp_get_opp_count()
+>   return
+> - [Medium] drm/msm/hdmi: unlocked hdmi->power_on read and PHY/clk race
+>   in mode check
+> - [Medium] drm/msm/hdmi: clk_round_rate() skipped when hdmi->power_on is
+>   false
+> - [Medium] drm/msm/hdmi: OPP vote leaked on clk_prepare_enable() failure
+> - [Medium] drm/msm/hdmi: unbalanced clk_disable_unprepare() in
+>   atomic_post_disable()
+> - [Low] drm/msm/hdmi: incomplete commit message and mixed DPU1/HDMI
+>   changes
+> - [Low] drm/msm/hdmi: unused pll field added to struct hdmi_phy
+> --
 
-commit 0b466f0f37fde657cd9a74735fc9e928383c0570
-Author: Andrew Gaylard <ag@ffroot.co.za>
+Ack on all, except pre-existing lack of return value for
+msm_hdmi_bridge_atomic_pre_enable().
 
-ARM: dts: sunplus: add Tibbo LTPP3G2 board
 
-This commit adds the devicetree source for the Tibbo LTPP3G2 board based on
-the Sunplus SP7021 SoC, wires it into the sunplus DTS Makefile, and adds a
-MAINTAINERS entry for the board.
-
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index bb36b126e5315..5cda2447d592d 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -3855,6 +3855,12 @@ F:	drivers/reset/reset-sunplus.c
->  F:	include/dt-bindings/clock/sunplus,sp7021-clkc.h
->  F:	include/dt-bindings/reset/sunplus,sp7021-reset.h
-> =20
-> +ARM/TIBBO LTPP3G2 BOARD
-> +M:	Andrew Gaylard <ag@ffroot.co.za>
-> +L:	linux-arm-kernel@lists.infradead.org
-> +S:	Maintained
-> +F:	arch/arm/boot/dts/sunplus/sunplus-sp7021-ltpp3g2.dts
-> +
->  ARM/Synaptics SoC support
->  M:	Jisheng Zhang <jszhang@kernel.org>
->  M:	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
-
-[Severity: Low]
-This entry is out of alphabetical order in MAINTAINERS.  It belongs
-between ARM/TEXAS INSTRUMENTS NSPIRE ARCHITECTURE and ARM/TOSHIBA VISCONTI
-ARCHITECTURE rather than before ARM/Synaptics SoC support.
-
-> diff --git a/arch/arm/boot/dts/sunplus/sunplus-sp7021-ltpp3g2.dts b/arch/=
-arm/boot/dts/sunplus/sunplus-sp7021-ltpp3g2.dts
-> new file mode 100644
-> index 0000000000000..2d321c41067cd
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/sunplus/sunplus-sp7021-ltpp3g2.dts
-
-[ ... ]
-
-> +&leds {
-> +	pinctrl-names =3D "default", "sleep";
-> +	pinctrl-0 =3D <&gpio_leds_pins>;
-> +	pinctrl-1 =3D <&leds_s0_slp>;
-
-[Severity: Low]
-Is the sleep pinctrl state (leds_s0_slp) needed here?  gpio_led_driver
-defines no dev_pm_ops and never selects the sleep state.
-
-Even if it were selected, leds_s0_slp uses zero-flag SPPCTL_PCTL_G_GPIO
-entries, which perform no register writes in sppctl_pin_config_set() and
-leave pins 6 and 7 configured as outputs.
-
-> +	led-0 {
-> +		label =3D "system-led";
-> +		gpios =3D <&pctl 6 GPIO_ACTIVE_HIGH>;
-> +		default-state =3D "off";
-> +		linux,default-trigger =3D "heartbeat";
-> +	};
-> +	led-1 {
-> +		label =3D "SG";
-> +		gpios =3D <&pctl 7 GPIO_ACTIVE_HIGH>;
-> +		linux,default-trigger =3D "mmc0";
-> +		default-state =3D "off";
-> +	};
-> +};
-
-[Severity: Low]
-Should these LED nodes use the function and color properties instead of
-label?  Documentation/devicetree/bindings/leds/common.yaml marks label as
-deprecated for new devicetrees in favor of function and color.
-
-[ ... ]
-
-> +&pctl {
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&pins_gpio_nobinded>;
-
-[ ... ]
-
-> +	pins_gpio_nobinded: pinmux-gpio-nobinded-pins {
-> +		sunplus,pins =3D <
-> +			SPPCTL_IOPAD(30, SPPCTL_PCTL_G_GPIO, 0, 0)   /* was L2SW_LED_FLASH1 */
-> +			SPPCTL_IOPAD(39, SPPCTL_PCTL_G_GPIO, 0, 0)   /* was L2SW_LED_ON1  */
-> +		>;
-> +	};
-
-[Severity: Medium]
-Does pins_gpio_nobinded actually detach pins 30 and 39 from
-L2SW_LED_FLASH1 and L2SW_LED_ON1?
-
-sppctl_dt_node_to_map() turns SPPCTL_PCTL_G_GPIO entries into pin-config
-maps using the 8-bit flags field (0 here), without creating a mux map.
-When pinctrl_enable() claims the hog, sppctl_pin_config_set() sees no
-SPPCTL_PCTL_L_* bits set and returns 0 without writing any registers.
-
-Because no GPIO consumer requests pins 30 or 39,
-sppctl_gpio_request_enable() never runs either, leaving bootloader
-L2SW_LED_FLASH1 and L2SW_LED_ON1 muxing active.  Unmapping them requires
-sunplus,zerofunc =3D <MUXF_L2SW_LED_FLASH1 MUXF_L2SW_LED_ON1>;.
-
-pins_bt_reset below uses the same zero-flag SPPCTL_PCTL_G_GPIO entry and
-will likewise perform no register writes if uart4 is enabled.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207085848.3974=
-81-1-ag@ffroot.co.za?part=3D5
+Best regards,
+Krzysztof
