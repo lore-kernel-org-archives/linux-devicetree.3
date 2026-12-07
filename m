@@ -1,53 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.235
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634482;
-	b=kCj1K96fMwJLNOPkj6P/UH3BMJpGRG1eI08LxeT1rrBK08hh8r+VJR8jdFeY23878/Kk
-	 D4XqcZh/8hPY2sYtZaH1R95/GTENxnmlm+o23aRh2IVP+jZPzTde1K345CnjaIhOS87Mb
-	 BhjMi0d09SN9XM2uIVyI+y9qX4cIUnECXh9bj6L6BxVlQGobhw30sp6iMIUj2ksucXAAi
-	 Zywhvw5luUgcoKMXK6FMNy1y7eGP9Gwg+sdcLhFN/+3aiHMHTfxDZQjMM6UX+YRcJcEXT
-	 SZahYVUUXC55iuh+T0vRMz7dUEMpBt8LVa/jfg2OyLGmVid1JvasE3Iru7XLofa2cwQ==
+	t=1796634488;
+	b=LyrIAkTmi7HjvzlimPI5akjQwHSYUYMbiKIqEFhc/ctnusftYUiOQkiyQe1HmVdTdvHt
+	 /qRTgIjfkdX3UONHhk88FCfHIotM1n4+zFkw4nJ3/PRRG0HcSAG+W3WWBZxZpuVqKAcVg
+	 GWloVxzxpJ5j7AO0ysIfcpTDDFUl4BwrZrdY5wccjo+WxCnGImwSPsGZ8UFBsL5lS0KV1
+	 VKwyTZuDNUu/IvNnRb/Gfah5Aj1KnxqCL/wAGHmUyzoc0EnhXwmnV8ey+/DukiILgOh4b
+	 syev6BqtWp+n4bE3nffMZYKTztcV6HwArsxpmYQtdVhbHayihNM4vRUlm+v7D0QloyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796634488;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dYPPAFJ/3ETCh61LHCN6WZUrUdhpGFs+OGlDS1ptMGQ=;
-	b=itBdSd1Iffw6Zi7oJ3CEa4eOSHLLw2f9iOq2Ug63XcfZr+Xd948+x8rvmZM1DPXUbsn/
-	 HdnCSRtw7PvN8WQnm80Ou7A5nUL3dL35T3iBjOOrzxI49XGGz8jDcI++xJkQeYdN+Zkur
-	 PyCONXwd6ieTi+f/XlZmkur9Sni/iK9FPaRMZg7yNiPlgQG0KhaJysN1oMMDdxSzzAkSO
-	 mtyxcaO4pmcBjaaiEjdfqp5s7N0oCCt8Bc5sZ0WXtAdgrtoV8n/XFbC8LHqVfJM9jjXZJ
-	 pVczF8bPEOifCJxXyD2LMpXfOUbYiIQhZY/O8KVAQ3iZaGLmG+pDjK7yJ5slUQiHqbA==
+	bh=g5gtXJLnBcxx1cgJviB9WDbNLgwQRhw+eemdFZRzQuE=;
+	b=rnhveCEEX1KIHGp3Dbd/AaS3EGXndIgCSSXmZtTipyz6n+1xw1dFd+Yw3+nbWkt11kwx
+	 Evc8ErW/RETEM7MqHx/YNJYcTeKG6lq6Vz1wZCs11bz7wVPXav0hv18jvGC5j9gKqJMl9
+	 dapq3n2pPGH12sxjz7y/MO8qEoYyBqmQNqCP0GTj8tM0iS4uoX9y/0CJcgLAfw70CMhee
+	 q/VA6H3LBn/+owUXS9jFfifoohj8nIu3MKDHD+PG2UnhMqO7lscWTwJPJwwJ5iM3k6hxs
+	 RVGnT3okl128RA7SOHOjQy+7pzzg4f5RVWi91wrOfcfTomUvRrcIMtrOKYBpVwi2xAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=packett.cool;
 	spf=pass smtp.mailfrom=packett.cool;
-	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Oe963Fvc;
-	arc=none smtp.remote-ip=91.218.175.235
-Received: from mta0.migadu.com (out-235.mta0.migadu.com [91.218.175.235])
+	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=MpTYuOO6;
+	arc=none smtp.remote-ip=91.218.175.245
+Received: from mta0.migadu.com (out-245.mta0.migadu.com [91.218.175.245])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 497FF606A330
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:08:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 497FF606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1218606A31F
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:08:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1218606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=packett.cool
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=packett.cool
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Oe963Fvc
+	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=MpTYuOO6
 X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=+4OeQt+OIAE6VlvWP9sNlD9QLmUb72jfhh6arsseYUQ=;
+DKIM-Signature: a=rsa-sha256; bh=clMTZDuePVu2ZS6+EZXEhGBw/q8tmLy/urIp5xxnEWs=;
  c=simple/simple; d=packett.cool;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796634479; v=1; x=1797239279;
- b=Oe963FvcHDYFBC/2GPYqAa1OuaZeHO72kBl08jxygWN5rDJRvmwCix18SkHIHLm3IwmmJgl2
- vRo8YnyNxeYeTi5Z6hUQetZrKTBUKqe+EZLmQRblOSn+ZsBSIMkQwvTyTAoWZZSVQek63TfbQHw
- i0Wwjid4i77VV4AtETim86oWVpONkwKwG1R6bP+BSQr7vbbd7FH+t8UwMvofN+o4zZnkLP/kZ6w
- VUgjHEOpmibcvXA5YgvV6WBJxacFkwAL8ItTH4w1iWE5XYOhwsDVcv4N+2w8q68ZunF7ck1l4yo
- TjOXFu/DyFkxA6oNVJHkGeq577DhKlNqLtAjqR78MvrKA==
+ t=1796634485; v=1; x=1797239285;
+ b=MpTYuOO6X3ln75jLJ+QCYtmIFlAP+Bm5lCyuaRgtq4XDnvMzLFByVhUau43NmTisCdRZvjeM
+ BfaIU2TeKrzkNSOhuYltEbjd+ktk63pm3CCYS4QkIkCktlFNoKqjJddcksjO+cUsx46cXpg7Gao
+ ycwGCI+IXCoTO22+HztZcd7RktbNwdDi7eTJ5kOtPrua+sUYNKhhG9vaf2rnIUBltkGKIsucTMi
+ adSlAkUM2zS7AyYbkg6DkvEijmx5FhXWkKdLe4O2OeM83TgBeMUx0N9pQgckaKz69I+m/NEHTEa
+ vwV0d2UmeuhRhX2Jfcccjprth9sBSvNkHFng+4q31JMIg==
 X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 76b44e896c089ed8;
-	Mon, 07 Dec 2026 09:07:59 +0000
-X-Mizu-Trace-ID: 76b44e896c089ed8
+Received: by smtp.migadu.com with ESMTPS id d19db87fde2504e9;
+	Mon, 07 Dec 2026 09:08:05 +0000
+X-Mizu-Trace-ID: d19db87fde2504e9
 X-Migadu-Flow: FLOW_OUT
 From: Val Packett <val@packett.cool>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -62,9 +62,9 @@ Cc: Val Packett <val@packett.cool>,
 	linux-arm-msm@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	devicetree@vger.kernel.org
-Subject: [PATCH 2/3] arm64: dts: qcom: sm8150: Add BWMON nodes
-Date: Mon,  7 Dec 2026 06:06:51 -0300
-Message-ID: <20261207090656.158494-3-val@packett.cool>
+Subject: [PATCH 3/3] arm64: dts: qcom: sc8180x: Add BWMON nodes
+Date: Mon,  7 Dec 2026 06:06:52 -0300
+Message-ID: <20261207090656.158494-4-val@packett.cool>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207090656.158494-1-val@packett.cool>
 References: <20261207090656.158494-1-val@packett.cool>
@@ -79,32 +79,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the CPU and LLC BWMONs (skip the NPU ones for now) on sm8150.
+Add the CPU and LLC BWMONs (skip the NPU ones for now) on sc8180x.
 
-The OPP table is derived from downstream sm8150.dtsi/sdmshrike.dtsi.
+The OPP table is derived from downstream sm8150.dtsi/sdmshrike.dtsi
+(which should be identical to sc8180x). Tested on a Surface Pro X.
 
 Signed-off-by: Val Packett <val@packett.cool>
 ---
 
-Compile-tested only, Tested-by's appreciated.
-
-Though since this exact thing (sm8150's table) works on sc8180x, I
-wouldn't expect it to fail on the actual sm8150 :)
+I couldn't find a proper Windows reference for these things but
+the sm8150 table seems to work fine. I have checked that it's active
+using the tracepoint.
 
 ---
- arch/arm64/boot/dts/qcom/sm8150.dtsi | 100 +++++++++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/sc8180x.dtsi | 100 ++++++++++++++++++++++++++
  1 file changed, 100 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8150.dtsi b/arch/arm64/boot/dts/qcom/sm8150.dtsi
-index cef84fc3da3e..78f428ce74ff 100644
---- a/arch/arm64/boot/dts/qcom/sm8150.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8150.dtsi
-@@ -1831,6 +1831,106 @@ mmss_noc: interconnect@1740000 {
- 			qcom,bcm-voters = <&apps_bcm_voter>;
+diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+index be79608b7161..6ff1b436a8b7 100644
+--- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
++++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+@@ -2702,6 +2702,106 @@ port@2 {
+ 			};
  		};
  
 +		pmu@90b6400 {
-+			compatible = "qcom,sm8150-cpu-bwmon", "qcom,sdm845-bwmon";
++			compatible = "qcom,sc8180x-cpu-bwmon", "qcom,sdm845-bwmon";
 +			reg = <0 0x090b6400 0 0x600>;
 +
 +			interrupts = <GIC_SPI 581 IRQ_TYPE_LEVEL_HIGH>;
@@ -144,7 +144,7 @@ index cef84fc3da3e..78f428ce74ff 100644
 +		};
 +
 +		pmu@90cd000 {
-+			compatible = "qcom,sm8150-llcc-bwmon", "qcom,sc7280-llcc-bwmon";
++			compatible = "qcom,sc8180x-llcc-bwmon", "qcom,sc7280-llcc-bwmon";
 +			reg = <0 0x090cd000 0 0x1000>;
 +
 +			interrupts = <GIC_SPI 81 IRQ_TYPE_LEVEL_HIGH>;
@@ -204,8 +204,8 @@ index cef84fc3da3e..78f428ce74ff 100644
 +		};
 +
  		system-cache-controller@9200000 {
- 			compatible = "qcom,sm8150-llcc";
- 			reg = <0 0x09200000 0 0x50000>, <0 0x09280000 0 0x50000>,
+ 			compatible = "qcom,sc8180x-llcc";
+ 			reg = <0 0x09200000 0 0x58000>, <0 0x09280000 0 0x58000>,
 -- 
 2.56.1
 
