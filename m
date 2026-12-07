@@ -1,66 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660023;
-	b=hIiEJODKhFAETMWHgOEduh42iABW1SpBFBUeTJIlxPEOEhH/yoDvCh72yH4T1sVpTCUj
-	 P2ogygmNSioidHLKFwZHFVGr2H3e3qeWRFzD/VIr5CCt+JY1lAL5qAWXIXJk9QNzkhYvp
-	 mNOqy0SftEBl+DYOD9sYngX47rGTqm3i0RPM7m85fgej/V6l4zknK4uy/hxJ2jeFpztu+
-	 6KOx/z1qK119qyBGCmH0hoot8Hg2Mh+CcLxHGmJYVUHBe5pUqHRS566n8C6obkNC9m3SL
-	 QFkzNBxT+CsM2+t5r4+Cj6yERuN/CdcR9zqvQrBWFmJnGcJkOpYUzqYgouhiGkKvqQQ==
+	t=1796660140;
+	b=A9osvx43axprO3oDPmYSsXiV5qFaiR4ZMFcbLu/lthDx0c/EpOua4Re+fS5XVAC2/lUh
+	 iDvUCuJVH1OpYPmXZUHL/4r26Y0REJH5+oBmcuAsxBDBu4RQqhXXG4f48DPGliWp49oDM
+	 vwv2oC4k0ccOcwIs6yqcoQzv+N8c6iV4ReAQ/RMVH0fKe0r6NuFO9Y9TWSG2ByhKdGP2e
+	 iB2pa+EakFcihukp3puvcufi4H3THOAvS/WW1OrWzBL0el7SHz0LXM3TV4lM4sKHhEFIg
+	 i24Mj+7V3FxjOv6dMfmJKPgziT4MwfJvnKLIta2q6OymAUFU1ahGKy23VfecXjBWdtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660023;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=K9Krkjf4R1H2dLZQ/EAjBxLix3yJF6Cv+J/OGCaiMq4=;
-	b=JRdPwkvTlIqPww6qK2vViZurKQFUVS1FcL/EqWxzZJv5cqQNrk0hmuKti26NmhBRvUeG
-	 k8gLr6p9xDEr/ac/AqXNeyUZUBW2/6B0idYRKdQR0jdhIQHbhdzsMEz0xEchTCU1SNlpK
-	 8xdL18p93w85Id/P5Kegz51MVI1RQkNS9fIv3dpBeXzFfwC4Ki6NLaFQ4H8a65Bugr2iu
-	 JJqj+mU7CkmREiE/AzgayTiruY8icb3/TgtQ9Il+kypSqovbK9T5AK29LVv3HEromvLAH
-	 Ks0l4Q7/ent9yQqlmjOZPiu2ax2nXJFcB0rHzO1ryTZ0RA7KGWOJX6AZsAtEPDnadRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660140;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=BmaA4v6ZG6zOv9YNgWLi/v0HnZDTkTEhrorINztXOzI=;
+	b=R2qCiXl1d/vu9YzjmPehmOjufJiuI+xZ1rmFcIQgeE2YfJnhv09VLDDDMKO6gDAk+bud
+	 WecswBGBleXGwPrhNfH8PERCkDAGVZGu66zs7fScl3iQNhOWRImnPFmgIrjX2hDyit5Yk
+	 IpAycPJ7v7m3M2VKWYiXPW8Zywho5aYnL7Xi4Z1OvOV00sqXYZa8OClciky0hd2sCI2JU
+	 wMTvLIXl17Mmll57vUiekmL82PgqHq6K0RaOacWqJnApx90KWXrJGrA1alaYzwAPhbBBr
+	 6tDI7550CZH5IarOsxwphD32mulkeZz8TW1GALGJMTx/omxMY6PdjJy23xy751SU12g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=S4QT0Qdw;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Us6B17wB;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9564606A69C
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 16:13:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9564606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4169A606A322;
+	Mon,  7 Dec 2026 16:15:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4169A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=S4QT0Qdw
-Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
-	by mail11.truemail.it (Postfix) with ESMTPA id 2028C1F8DA;
-	Mon,  7 Dec 2026 17:13:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1796660019;
-	bh=K9Krkjf4R1H2dLZQ/EAjBxLix3yJF6Cv+J/OGCaiMq4=; h=From:To:Subject;
-	b=S4QT0QdwWQ/kcaTZJXfaxaAYfHoYmTUSMyphr1HpgC/f76WzN89GYR0ZPetU/XDEh
-	 xaR4DT5LKgOk2JHWsgFg7cFpWuZFnDmqIU+L2AAKo+Tm1q4j8E/FJbuGvG2bIxJS20
-	 lMjXFviGlZHF6FoywMDzMpIyh+jgH43fCq03Lely0XsNRfWCmYtVFBQxtDQWepi7p6
-	 /YvCtYpSTW3IYFYsXsgiWxEx9gBpfwfWj8PkAUhOg7MSBi5xPHRpXIIs4A4hkw8SQH
-	 q+AUiDJqLqWLE/BudM6az+RdPoFLYEnO9DjA+dR8yiIe1kDy6NlJpyhJw1s5NRXQDO
-	 Ny+cJp9rKTW6Q==
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Francesco Dolcini <francesco.dolcini@toradex.com>,
-	Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Us6B17wB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796660141; x=1828196141;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BmaA4v6ZG6zOv9YNgWLi/v0HnZDTkTEhrorINztXOzI=;
+  b=Us6B17wBNfGk3iQumozasDO2SydLTyU487bfzA7lHs+mVyqBKF94c//o
+   /omILRKRc+6glt5JadssifsJw7WlbUpP92MCco47zUvtzVYlGkCJbrFpG
+   YzPn73OgvMma2grUAyJsE4W+2569qHEDq09ublXDjEsRlSFIVrMElHvwY
+   V7VON2OJWEPbk7VdOByzhe602fXS1Gg4IwDdu+Rc/FLaPuk4Jh4pSn2V1
+   7ARL5PCx5slKfbvL6ZRw4uMoZcWd6p2bvYGdM65ckm9k2PDd0GBS9RpuL
+   qcchXVZBhW+ucTu5runsYKIoWtA9IuDtYuuaCmZLOnVm8YwAVJ2/kMFNl
+   Q==;
+X-CSE-ConnectionGUID: iuZoNk+EQy+OvmPcHC6a/A==
+X-CSE-MsgGUID: zYGr3mjtTEuCg3W+lRL+lw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5652596"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5652596"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:15:40 -0800
+X-CSE-ConnectionGUID: ZTAlwGIeQnG2qd0ES4eCOA==
+X-CSE-MsgGUID: TUBLkXLiR16CNbGFq7okXg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14792180"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:15:37 -0800
+Date: Mon, 7 Dec 2026 18:15:34 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+Cc: Robert IJtsma <robertijtsma@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>
-Cc: linux-bsp@toradex.com,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2] ARM: dts: imx7-colibri: fix UART_A CTS/RTS SODIMM pin comments
-Date: Mon,  7 Dec 2026 17:13:34 +0100
-Message-ID: <20261207161335.353425-1-francesco@dolcini.it>
-X-Mailer: git-send-email 2.47.3
+	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/2] iio: light: add ams OSRAM TCS3430 XYZ and ambient
+ light sensor driver
+Message-ID: <axbbpqhi7GNlwPtV@ashevche-desk.local>
+References: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
+ <20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com>
+ <axafvRaD8vIEnxzP@ashevche-desk.local>
+ <CAPcTEm_dZjWEw_Eroc4sZBNR-869EEyi5TvQe_65otrZv2pX=g@mail.gmail.com>
+ <3f531a2a-2a8d-401c-9bc2-a277bdac6da2@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,39 +89,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <3f531a2a-2a8d-401c-9bc2-a277bdac6da2@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-From: Francesco Dolcini <francesco.dolcini@toradex.com>
+On Mon, Dec 07, 2026 at 03:32:08PM +0200, Matti Vaittinen wrote:
+> On 07/12/2026 15:18, Robert IJtsma wrote:
+> > On Mon, Dec 07, 2026 at 01:59:57PM +0200, Andy Shevchenko wrote:
 
-The pinctrl_uart1 comments have SODIMM 25 and SODIMM 27 swapped.
+...
 
-UART_A RTS is on SODIMM 27, connected to ball D8 (SAI2_TXC, muxed as
-UART1_DTE_CTS, which is the output in DTE mode). UART_A CTS is on SODIMM
-25, connected to ball D9 (SAI2_TXFS, muxed as UART1_DTE_RTS). The gpio6
-gpio-line-names already match this.
+> > > > +	ret = iio_gts_find_new_gain_by_gain_time_min(gts, prev_gain,
+> > > > +						     prev_time, val2,
+> > > > +						     &new_gain, &gain_in_range);
+> > > > +	if (ret)
+> > > > +		return ret;
+> > > > +	if (!gain_in_range)
+> > > > +		dev_dbg(dev, "optimal gain out of range for integration time %d\n", val2);
+> > > 
+> > > Why is it not a problem? new_gain is still supplied below...
+> > 
+> > When the ideal gain needed to keep the scale constant at a longer
+> > integration time falls below 1x, iio_gts_find_new_gain_by_gain_time_min()
+> > sets gain_in_range = false and clamps new_gain to the minimum supported
+> > hardware gain (1x) so the integration-time change still succeeds without
+> > saturating. I'll add a brief comment and clarify the dev_dbg() message in
+> > v6 (and move 'i' into the for-loop header in probe).
+> 
+> I think you're using this API for the exact purpose it was written for. I
+> see this exactly same usage pattern in all drivers using it. I don't think
+> there is anything exceptional here. Hence, I am not sure it warrants a
+> comment. (Not against one though, assuming people see it worthy. It's just a
+> bit 'meh' to me, if we end up replicating the same comment in all drivers
+> using this API. Especially so, because it seems to me this is the sole
+> purpose it exists.)
 
-Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
----
-v2: dropped Fixes tag (Frank)
----
- arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Means that API is not ideal. Or this debug message is confusing and should not
+be put in the first place.
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi b/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
-index bd66745312a0..ad192d6701aa 100644
---- a/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
-@@ -943,8 +943,8 @@ MX7D_PAD_GPIO1_IO11__PWM4_OUT		0x79 /* SODIMM 67 */
- 
- 	pinctrl_uart1: uart1grp {
- 		fsl,pins = <
--			MX7D_PAD_SAI2_TX_BCLK__UART1_DTE_CTS	0x79 /* SODIMM 25 */
--			MX7D_PAD_SAI2_TX_SYNC__UART1_DTE_RTS	0x79 /* SODIMM 27 */
-+			MX7D_PAD_SAI2_TX_BCLK__UART1_DTE_CTS	0x79 /* SODIMM 27 */
-+			MX7D_PAD_SAI2_TX_SYNC__UART1_DTE_RTS	0x79 /* SODIMM 25 */
- 			MX7D_PAD_UART1_RX_DATA__UART1_DTE_TX	0x79 /* SODIMM 35 */
- 			MX7D_PAD_UART1_TX_DATA__UART1_DTE_RX	0x79 /* SODIMM 33 */
- 		>;
+Taking your comment, Matti, I tend to suggest dropping the debug message
+altogether. If we ever need that, the GTS APIs should do that for all users
+(if it's considered helpful).
+
 -- 
-2.47.3
+With Best Regards,
+Andy Shevchenko
+
 
