@@ -1,120 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665661;
-	b=fj/nUw8HOGVQH41YZ9si5B26u2jjsaSGV3Z3ZEeSQT4zEKakEqW7cA+Uq9owMu5k3zTO
-	 QW4lXbrd2JVY5ZuRyVmgGrm9ZO516H9S5fv1uiNiqBtTKpBhNWRaiLvLXFzu8NvobZBs/
-	 9VrZ6LVibev8BGYPU/kwViADPbYeY0qVpOUNGmyeKH2E7hmIcX14pskiInHdsNFrxTjDM
-	 7cPmm4J8B8vj/c/EpS3WV79aLS06raLw/eolyNI0zUsMZFey13yF5V/ApgcOlMHN/OrRn
-	 +YHkHWhlxfz90l5M3fvskJb1gs1oVO01qI56L0ARf7b5H57/p2u0Fy5VpvYatHMzNQQ==
+	t=1796665717;
+	b=esPCzQQxku/FBIk1pjBOQOZ+ZWzARlcXH7jvHxXt1dZuJfDPVuoVV778HCSycSti2QQi
+	 ttRGjHTqxVd7Rz5/v5TSkN3M5XMHXXOt2xn8xhsX6Jl79+mWNKpuTREhxyBp3tDzNl+z7
+	 96rVwy9c3tadSLCyxw4olxeYRwiPmhwr0fwp88Y4s+4Ys+5LbJjPmyfne3FR4kM0QuhdM
+	 n3g2saTALpNFPSOrIasE2NMs9IrkTNS4ulKVCdMj2x9b1QDhTGfMoNtqFTQ+ma6PM2Pss
+	 RFrcERRfHYKe0htenbBMJMwPG8ge5b07/t6ew8uMRnRYlBbBDnBePZUEPg4IZcQ+33A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665661;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=IhNnr7c6W1z1XCiBALWQaDF6kH8jMNYu+xufxsCtmOU=;
-	b=AxV9wEA/GN0HrzL9m6r1RAcMEGXDbW0pSYvS2Nx9Xh6QQxDMvSxvFxTXw35fa65mRYK8
-	 DKRod4PiHhNXHdD+vkXqEuJBBpt0XvQpT6Zjcn0Z2wWOuyGCEF/OxFkdBOkRn7B2l7Mlg
-	 ws+xmyR1I3nFw2ucuQXvy0YprQk+itkW9/NefstCjCf2PVcXpgpJBN9FC+evfsKyzVkk+
-	 O+ODaY6pMJRYKS0jkipf8O86K6vWyCjZa4Sysyj2QD4AWKMkaTPkFG9E8IZSsuj2js8Vh
-	 jNmxs5AqTYiFHZ6s12hMJMeLgCY6SZs2OPdQ65sDpUvZEEX/oCnuEPcMqNXh2ydcF6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665717;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9/7+n2rDHkLXIQNas5fx0jIeBN+qiUtU5DO0falv8CU=;
+	b=ux09NwUEwLH7Z7FMT4G91l2p3Q62Kl1DL6qO/8Ta3DUPk0dhZQoipL3YC6SG3od96AgU
+	 xcIqbr+jGn7IxySUSSn+xdbrfnoVLks3IbCbAelryPxCPE8WCHM4PI6jdQyaa4jOvNVoY
+	 ghYlxuBldLteaPAtoVWg7GUUktRvZTUZszwE71j63sc//rd8AGpHwsSVEYs0hVaebUITO
+	 qY9HnCNh72zAJn46oNUbzyAeB2Zoe40qo0s+uUpsaKwyluWkTW12Rs4WlCrYydk8KmYMD
+	 MHJ9ZdS/V+ieUNAUrHkBYoj2ENc2jgAW15mN8PYKJGqU2GIM6Jb1+Dw4CAGj7dthw7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=hCMRkdkv;
-	arc=none smtp.remote-ip=74.125.82.97
-Received: from mail-dl1-f97.google.com (mail-dl1-f97.google.com [74.125.82.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJ7SJaD5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BE6606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 17:47:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72BE6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DA2606A32D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 17:48:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=hCMRkdkv
-Received: by mail-dl1-f97.google.com with SMTP id a92af1059eb24-15ea896ddc8so4747906c88.0
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 09:47:41 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796665660; x=1797270460;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IhNnr7c6W1z1XCiBALWQaDF6kH8jMNYu+xufxsCtmOU=;
-        b=GlDw4EZTUO+RuW1Pckx1yNoO9gfq+Vutm/vznfYUoler+2KZq9LAZeMFeLlNePMAFa
-         AsdZUgAbeGuhLNDYtWCZYU5Aq8OVhYvu1JvBJLBSYkAotfJ0neBQK64+16aKEgvVvatg
-         mMu8cP50rQS+Yojrgsx3OasAZVu0qjbMPYmRPO61Gq8pfNK+FZNsSfTxbSnLmoYkO7+M
-         4mq3S4jLS5qU7hUBn25vRd2rh8DwLx3yK87B01bL0p3yEcgFaYuPwescPt4X6YBTgUaN
-         LUB4d4nYQVFLhvGAxX8ogOWSWPjKcho4MY2mlRfM0hxp9I5SJSBAnysroo/Rdaqz+au9
-         sZGA==
-X-Forwarded-Encrypted: i=1; AL+hErFcgTE15XhQbXolW8odupUZkUKLEqMIb9DVGsG0/aiCGSy/yBubgZFPlSTfQ7rvIh0RoN7H3osGqWkv@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ribbWxGT+aiFNC1yu33bvOkBz8YkdBsKVLCJ5FTd4Ld6rPnLV
-	eZSSU5aO1Vs8JUV+am3QQ94eiNXdHw0OGBQRcMaj/1iv3q0ldUe9yOACc2WXur64qfGha+6cttq
-	COz/xeaChrOXbw9ifVsCwLxt71iyljyr8seyjMxqaHSL2QBQQqmXOqhD2YOaYiDC8td2IF4qTA6
-	1zyOFNNUvyhlAJmGb+Q5gqRGbvNZwxA+Pv4PBoflZ0rouTgk0UWix3kZtXMr97je3qiNGA/i6h2
-	xz/hYgjdcjlBNhtBPGhSA==
-X-Gm-Gg: AZFdTZdG1/SBjzBzs2oDWTxbIynExLXKtwBwM8rIukjbc/M7Wot8TA36WElPPzjzdWz
-	/HP/H64G7AxSNsxue2ZC4VA9F11KoDGGTOd5j1PJqX8qXBlsLEsCrNzGFW62tXgEOmXkK6gytps
-	k9FUymW5ShwkZeMpfni3w4dAbsQnnemCXh+TkHINkE5XVYxd1h+DN+hnySGzS3DOhb4t/VEvuQN
-	iBZXsMJIfLP2wwzYi5KEHvG632WwajbA3yhtPHUrbCFuyy56xn3ZGXiShYuSiDcKfKtJuHdytE4
-	NiUthBI9VM4vUVfeTFFVkwarm4Vh8WNyDDbdI9rD5PKwJgQKZ2NepeA5l/EWe4Pcpna3DLJARoW
-	NXmMMclHn2gCGPqNyALuKuc4zLv3av9MqGdRxQIUeCOMUEaNIuPJDMUXTsuYI7/iBHY7IvdJYzj
-	bt4s58E7eFwIAF2sGAmXzfMlQWKINpJh22IMr4WXs04aA=
-X-Received: by 2002:a05:7022:b153:10b0:1b2:558a:d781 with SMTP id a92af1059eb24-1b5d70644a6mr10398399c88.5.1796665660065;
-        Mon, 07 Dec 2026 09:47:40 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
-        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-3875222dfedsm1862456eec.28.2026.12.07.09.47.39
-        for <devicetree@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 07 Dec 2026 09:47:40 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8d3a6306dadso2331738b3a.3
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 09:47:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796665658; x=1797270458; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IhNnr7c6W1z1XCiBALWQaDF6kH8jMNYu+xufxsCtmOU=;
-        b=hCMRkdkvLd/MQ0CfRGmW0xWU6v52byGAo5MLgyO9wIacoIQYI4px2s3nu7XITGhbmD
-         +A4e8sATq9y89O5i7VZ1ub6Z/7aNpvhvpB3mA6nF61kzooGcMyU5WtS0sE/+aT/IXJAf
-         Hs79oJjxo1W8UYvedwANPlrYL5k07uDeo8/dY=
-X-Forwarded-Encrypted: i=1; AL+hErHOJm7uV3dioXAMVN2lBCERgs0gSrCbyMz+R8vqg8YZnYMVi5T1gM1UTsmhswkfUrWRWM9wjuL+notP@vger.kernel.org
-X-Received: by 2002:aa7:9221:0:b0:8df:dd76:648 with SMTP id d2e1a72fcca58-8dfdd760805mr5051742b3a.52.1796665658381;
-        Mon, 07 Dec 2026 09:47:38 -0800 (PST)
-X-Received: by 2002:aa7:9221:0:b0:8df:dd76:648 with SMTP id d2e1a72fcca58-8dfdd760805mr5051720b3a.52.1796665657945;
-        Mon, 07 Dec 2026 09:47:37 -0800 (PST)
-Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fee00sm6443948b3a.18.2026.12.07.09.47.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:47:37 -0800 (PST)
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-To: bcm-kernel-feedback-list@broadcom.com,
-	Ho Jie Feng <hjf3108@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?iso-8859-2?q?Rafa=B3_Mi=B3ecki?= <rafal@milecki.pl>,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2] dt-bindings: arm: cpus: Require cpu-release-addr on bca-smp secondaries
-Date: Mon,  7 Dec 2026 09:47:35 -0800
-Message-ID: <20261207174736.764085-1-florian.fainelli@broadcom.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205080738.1477219-1-hjf3108@gmail.com>
-References: <20261205080738.1477219-1-hjf3108@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJ7SJaD5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C22A81F00A14
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 17:48:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796665716;
+	bh=9/7+n2rDHkLXIQNas5fx0jIeBN+qiUtU5DO0falv8CU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OJ7SJaD5EC3myAfl2INCxe1+6X/FO4h0UzKcdvqmtWwsFbRvV+Fljo8/7wx/SHNIF
+	 yWjmJOa3d47a/45bkndIwNIw61M6k1tFL8eiyln+8HfDgTaiB0VVA4sSMgvF+6YF69
+	 mc8uDFbZXyLuEaLLxqDTOHM5SHVrdqc87oKpzdbjceZ/uOTX/07RtcCphYYDLfCkbZ
+	 jbAZWo676ynKE5f+UxuTD0LLFcKmCLpmN6dthZL4seoQbNcqas2jZ+GwBEyHDBH16l
+	 5vshsw80oMTTOkB7V94tFmT0tA6SoET2s0K2Wj/isnFHNw1GywmCm7gfVQwzZ2DyYb
+	 B0bdJaFzpKpuw==
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso4340480a12.3
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 09:48:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF4jLvbrSqbwJ74iJhEqLwHCrKXDKAwfU9Hh0ZGf4AcbFPaBXbi3FZqldHAC3LTaQ2C3TIsJ77xDVDU@vger.kernel.org
+X-Gm-Message-State: AB4q+uHS1odmzexEP+lP9bv8NMF9iCpKhWE3QpLZm7tLezJAc4Niv2f0
+	RxMbn/GIpbDYlPnBoVcl2YrwlehvWGG3XVmedCs1MzuH1pmvV9G13KpxzNQENK1QoeOFdTwRpl1
+	HcJS8sGasDTfU7C18/YVA3YodXXr9yA==
+X-Received: by 2002:a05:6402:4593:b0:6ba:a79a:348 with SMTP id
+ 4fb4d7f45d1cf-6bcc213f1bemr5938573a12.28.1796665715288; Mon, 07 Dec 2026
+ 09:48:35 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -124,22 +59,47 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+References: <20261121-t8122-smc-dt-v1-0-898f3f5d6228@gmail.com> <179633215469.35928.14067100508861678749.b4-ty@b4>
+In-Reply-To: <179633215469.35928.14067100508861678749.b4-ty@b4>
+From: Rob Herring <robh@kernel.org>
+Date: Mon, 7 Dec 2026 11:48:24 -0600
+X-Gmail-Original-Message-ID: <CAL_Jsq+P0bvckEWCTXbKmPw4gokOJQHm_OG0wiLzTGS_ChC8vA@mail.gmail.com>
+X-Gm-Features: Aa3M54pWV1tiC2UEo3wc_JtxQ6Wzc6xlWk95bpQUXP5FET0abpI3DNzOM1eQz0E
+Message-ID: <CAL_Jsq+P0bvckEWCTXbKmPw4gokOJQHm_OG0wiLzTGS_ChC8vA@mail.gmail.com>
+Subject: Re: (subset) [PATCH 0/4] arm64: dts: apple: t8122: Add SMC and NUB
+ SPMI device tree nodes
+To: Sven Peter <sven@kernel.org>
+Cc: Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Stephen Boyd <sboyd@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Sasha Finkelstein <k@chaosmail.tech>, Lee Jones <lee@kernel.org>, 
+	Michael Reeves <michael.reeves077@gmail.com>, asahi@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, mfd@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Florian Fainelli <f.fainelli@gmail.com>
+On Thu, Dec 3, 2026 at 3:10=E2=80=AFPM Sven Peter <sven@kernel.org> wrote:
+>
+> On Sat, 21 Nov 2026 08:34:14 +0000, Michael Reeves wrote:
+> > This series adds the System Management Controller and its NUB SPMI
+> > bindings and device tree nodes for the Apple M3 (T8122) SoC.
+> >
+> > The SMC node includes its ASC mailbox, GPIO, hwmon, reboot, and RTC
+> > child nodes.
+> >
+> > It is based off apple-soc/dt-7.5.
+> >
+> > [...]
+>
+> Applied to git@github.com:AsahiLinux/linux.git (apple-soc/dt-7.5), thanks=
+!
+>
+> [3/4] arm64: dts: apple: t8122: Add NUB SPMI controller and PMIC
+>       https://github.com/AsahiLinux/linux/commit/ab8224429ddd
+> [4/4] arm64: dts: apple: t8122: Add SMC and its mailbox
+>       https://github.com/AsahiLinux/linux/commit/ffbcfb46cc0e
 
-On Sat,  5 Dec 2026 16:07:36 +0800, Ho Jie Feng <hjf3108@gmail.com> wrote:
-> On BCMBCA SoCs with more than two cores, CFE parks all secondary CPUs
-> on the same mailbox. Extend the brcm,bca-smp schema requirement so
-> cpu-release-addr is required on all secondary CPUs, not just CPU1.
-> 
-> CFE leaves the secondary CPUs in WFI, not in a holding pen. Correct the
-> property description to match.
-> 
-> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
-> ---
+Are you going to pick up the SPMI binding change too? Now getting
+warnings in next.
 
-Applied to https://github.com/Broadcom/stblinux/commits/soc/next, thanks!
---
-Florian
+Rob
