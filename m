@@ -1,73 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.245
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634488;
-	b=LyrIAkTmi7HjvzlimPI5akjQwHSYUYMbiKIqEFhc/ctnusftYUiOQkiyQe1HmVdTdvHt
-	 /qRTgIjfkdX3UONHhk88FCfHIotM1n4+zFkw4nJ3/PRRG0HcSAG+W3WWBZxZpuVqKAcVg
-	 GWloVxzxpJ5j7AO0ysIfcpTDDFUl4BwrZrdY5wccjo+WxCnGImwSPsGZ8UFBsL5lS0KV1
-	 VKwyTZuDNUu/IvNnRb/Gfah5Aj1KnxqCL/wAGHmUyzoc0EnhXwmnV8ey+/DukiILgOh4b
-	 syev6BqtWp+n4bE3nffMZYKTztcV6HwArsxpmYQtdVhbHayihNM4vRUlm+v7D0QloyQ==
+	t=1796634561;
+	b=sXzWYmla6h6qSUxTNj9svq7haavKpCNX2vgfDWdjiLK8gHeiS7PXFuM9t6H09LjYiTrH
+	 klIXa6YVas40IsMsJZp/oBJLy/rne0JaORbpfYF2jzRyitSCfDpaBcC6siuxPpK9M0lxU
+	 2bXLhSRmvKmdTX0v0+9pFv3bsg3bk7cyiBOBeP9Zs7fihzoTV2VeFgq6vwwM0Lmmqyz+h
+	 HkIhhZT0Dg/dt+0HLy9VmY9K1QKIML+DksurONtTbZCnd6x0M1s/gam0e4gHwd9FCFLJj
+	 IxH9GYsmKeTr6MzQnBJDKjRHMmfppuGK0QCpYXrLpEIAUxWq6Ga2ET6Zeym0T19r35A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634488;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=g5gtXJLnBcxx1cgJviB9WDbNLgwQRhw+eemdFZRzQuE=;
-	b=rnhveCEEX1KIHGp3Dbd/AaS3EGXndIgCSSXmZtTipyz6n+1xw1dFd+Yw3+nbWkt11kwx
-	 Evc8ErW/RETEM7MqHx/YNJYcTeKG6lq6Vz1wZCs11bz7wVPXav0hv18jvGC5j9gKqJMl9
-	 dapq3n2pPGH12sxjz7y/MO8qEoYyBqmQNqCP0GTj8tM0iS4uoX9y/0CJcgLAfw70CMhee
-	 q/VA6H3LBn/+owUXS9jFfifoohj8nIu3MKDHD+PG2UnhMqO7lscWTwJPJwwJ5iM3k6hxs
-	 RVGnT3okl128RA7SOHOjQy+7pzzg4f5RVWi91wrOfcfTomUvRrcIMtrOKYBpVwi2xAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796634561;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=nff1WRSf4whsiGy2VwINOkNsfnXMD4gRwPZ9gq7qZOM=;
+	b=1sCl1wMCjffmgvqauVHzSi7uJL8hoSFLq6F6m6RbNh4GQ13yN7P4BZMFtxqttd4VT5X5
+	 58h00D3x8cwers+pJoGJwMmEykDEfHFS9kwFTCaRfe+7iOo8V8l7NOaphPNWq7UBOajjy
+	 ZGlgm441YUwv8DnZwpY520tAIVBwN1d2DD3ljA8OxRBdUSPM2H+hqMqcgVbKxp/G0w7SF
+	 fyG3TYk3ComK3hAG8vHG38yswhcbdNOuVLrZFl2Zo1I6a73y4HHSLVUbcrljKUCCXMm1x
+	 ewV62O6U5KVOcrA4EWIeRmCROUgFM9eTGOKtIJXyIdBKSmu6h2NqcrFYkg60xYMm3IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=packett.cool;
-	spf=pass smtp.mailfrom=packett.cool;
-	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=MpTYuOO6;
-	arc=none smtp.remote-ip=91.218.175.245
-Received: from mta0.migadu.com (out-245.mta0.migadu.com [91.218.175.245])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNsaJBuk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1218606A31F
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:08:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1218606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=packett.cool
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=packett.cool
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E824606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:09:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=MpTYuOO6
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=clMTZDuePVu2ZS6+EZXEhGBw/q8tmLy/urIp5xxnEWs=;
- c=simple/simple; d=packett.cool;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796634485; v=1; x=1797239285;
- b=MpTYuOO6X3ln75jLJ+QCYtmIFlAP+Bm5lCyuaRgtq4XDnvMzLFByVhUau43NmTisCdRZvjeM
- BfaIU2TeKrzkNSOhuYltEbjd+ktk63pm3CCYS4QkIkCktlFNoKqjJddcksjO+cUsx46cXpg7Gao
- ycwGCI+IXCoTO22+HztZcd7RktbNwdDi7eTJ5kOtPrua+sUYNKhhG9vaf2rnIUBltkGKIsucTMi
- adSlAkUM2zS7AyYbkg6DkvEijmx5FhXWkKdLe4O2OeM83TgBeMUx0N9pQgckaKz69I+m/NEHTEa
- vwV0d2UmeuhRhX2Jfcccjprth9sBSvNkHFng+4q31JMIg==
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d19db87fde2504e9;
-	Mon, 07 Dec 2026 09:08:05 +0000
-X-Mizu-Trace-ID: d19db87fde2504e9
-X-Migadu-Flow: FLOW_OUT
-From: Val Packett <val@packett.cool>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Val Packett <val@packett.cool>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH 3/3] arm64: dts: qcom: sc8180x: Add BWMON nodes
-Date: Mon,  7 Dec 2026 06:06:52 -0300
-Message-ID: <20261207090656.158494-4-val@packett.cool>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207090656.158494-1-val@packett.cool>
-References: <20261207090656.158494-1-val@packett.cool>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNsaJBuk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEDE21F00936;
+	Mon,  7 Dec 2026 09:09:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796634561;
+	bh=nff1WRSf4whsiGy2VwINOkNsfnXMD4gRwPZ9gq7qZOM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SNsaJBuksw8vsy27o1MMNCQ2LZiaso44UVU8AI376VHrzoW/+iiQaDobNNQelZiJw
+	 gWmVrbwDy1ebzhEl7fgIy3AI1AJW4BE+0mAocsozwQvqDXOk7UEuVC+mmH4L45BGqG
+	 /0dzPI7k7lEQc96cX1Kqw3rEPAoTRKnj2wt2aTE7HsiEiRboe3YQmH70h3zb8jEZ6n
+	 BQTyVhrasjXvhvVfNmBz3yPgR8PDILqFyr6IHN2KEFcWeCbWqCL6bxcGDLPGcbiaum
+	 9RspBoGlBS4hiN2mvh5NNfl8V3ArSH6SZxyd61jdbu39fNpnz5VxAeWWyXxu4FtqcK
+	 eazCACzE8AUAg==
+Message-ID: <sashiko-outbox-253658@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] drm/panel: simple: Add Youritech ET050WV05 panel
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Frank Obergfell" <frank.obergfell@bytesatwork.ch>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207090242.410114-3-frank.obergfell@bytesatwork.ch>
+References: <20261207090242.410114-1-frank.obergfell@bytesatwork.ch>
+ <20261207090242.410114-3-frank.obergfell@bytesatwork.ch>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 09:09:20 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,136 +59,70 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add the CPU and LLC BWMONs (skip the NPU ones for now) on sc8180x.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] drm/panel: simple: accidental removal of connector_type from
+  mchp_ac69t88a
+--
 
-The OPP table is derived from downstream sm8150.dtsi/sdmshrike.dtsi
-(which should be identical to sc8180x). Tested on a Surface Pro X.
+commit 5263ac6b05a0327de58bc705f25f0fd9f4f2d12b
+Author: Stephan D=C3=BCnner <stephan.duenner@bytesatwork.ch>
 
-Signed-off-by: Val Packett <val@packett.cool>
----
+drm/panel: simple: Add Youritech ET050WV05 panel
 
-I couldn't find a proper Windows reference for these things but
-the sm8150 table seems to work fine. I have checked that it's active
-using the tracepoint.
+This commit adds panel timing, descriptor, and compatible table entries
+for the Youritech ET050WV05 5" 800x480 LVDS panel in panel-simple.
 
----
- arch/arm64/boot/dts/qcom/sc8180x.dtsi | 100 ++++++++++++++++++++++++++
- 1 file changed, 100 insertions(+)
+> diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel=
+/panel-simple.c
+> index fe93f59c1d8ee..1fd2ed3fc7c38 100644
+> --- a/drivers/gpu/drm/panel/panel-simple.c
+> +++ b/drivers/gpu/drm/panel/panel-simple.c
+> @@ -5666,6 +5666,33 @@ static const struct panel_desc mchp_ac69t88a =3D {
+>  	},
+>  	.bus_flags =3D DRM_BUS_FLAG_DE_HIGH,
+>  	.bus_format =3D MEDIA_BUS_FMT_RGB888_1X7X4_JEIDA,
+> +};
+> +
+> +static const struct drm_display_mode youritech_et050wv05_ct_mode =3D {
+> +	.clock =3D 25000,
+> +	.hdisplay =3D 800,
+> +	.hsync_start =3D 800 + 8,
+> +	.hsync_end =3D 800 + 8 + 8,
+> +	.htotal =3D 800 + 8 + 8 + 4,
+> +	.vdisplay =3D 480,
+> +	.vsync_start =3D 480 + 8,
+> +	.vsync_end =3D 480 + 8 + 8,
+> +	.vtotal =3D 480 + 8 + 8 + 4,
+> +};
+> +
+> +static const struct panel_desc youritech_et050wv05_ct =3D {
+> +	.modes =3D &youritech_et050wv05_ct_mode,
+> +	.bpc =3D 8,
+> +	.num_modes =3D 1,
+> +	.size =3D {
+> +		.width =3D 108,
+> +		.height =3D 64,
+> +	},
+> +	.delay =3D {
+> +		.prepare =3D 50,
+> +		.disable =3D 50,
+> +	},
+> +	.bus_format =3D MEDIA_BUS_FMT_RGB888_1X7X4_SPWG,
+>  	.connector_type =3D DRM_MODE_CONNECTOR_LVDS,
+>  };
 
-diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-index be79608b7161..6ff1b436a8b7 100644
---- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-@@ -2702,6 +2702,106 @@ port@2 {
- 			};
- 		};
- 
-+		pmu@90b6400 {
-+			compatible = "qcom,sc8180x-cpu-bwmon", "qcom,sdm845-bwmon";
-+			reg = <0 0x090b6400 0 0x600>;
-+
-+			interrupts = <GIC_SPI 581 IRQ_TYPE_LEVEL_HIGH>;
-+
-+			interconnects = <&gem_noc MASTER_AMPSS_M0 QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>;
-+
-+			operating-points-v2 = <&cpu_bwmon_opp_table>;
-+
-+			cpu_bwmon_opp_table: opp-table {
-+				compatible = "operating-points-v2";
-+
-+				opp-2400000 {
-+					opp-peak-kBps = <(150 * 16 * 1000)>;
-+				};
-+
-+				opp-3200000 {
-+					opp-peak-kBps = <(200 * 16 * 1000)>;
-+				};
-+
-+				opp-6448000 {
-+					opp-peak-kBps = <(403 * 16 * 1000)>;
-+				};
-+
-+				opp-8528000 {
-+					opp-peak-kBps = <(533 * 16 * 1000)>;
-+				};
-+
-+				opp-10656000 {
-+					opp-peak-kBps = <(666 * 16 * 1000)>;
-+				};
-+
-+				opp-12432000 {
-+					opp-peak-kBps = <(777 * 16 * 1000)>;
-+				};
-+			};
-+		};
-+
-+		pmu@90cd000 {
-+			compatible = "qcom,sc8180x-llcc-bwmon", "qcom,sc7280-llcc-bwmon";
-+			reg = <0 0x090cd000 0 0x1000>;
-+
-+			interrupts = <GIC_SPI 81 IRQ_TYPE_LEVEL_HIGH>;
-+
-+			interconnects = <&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ACTIVE_ONLY>;
-+
-+			operating-points-v2 = <&llcc_bwmon_opp_table>;
-+
-+			llcc_bwmon_opp_table: opp-table {
-+				compatible = "operating-points-v2";
-+
-+				opp-800000 {
-+					opp-peak-kBps = <(200 * 4 * 1000)>;
-+				};
-+
-+				opp-1200000 {
-+					opp-peak-kBps = <(300 * 4 * 1000)>;
-+				};
-+
-+				opp-1804000 {
-+					opp-peak-kBps = <(451 * 4 * 1000)>;
-+				};
-+
-+				opp-2188000 {
-+					opp-peak-kBps = <(547 * 4 * 1000)>;
-+				};
-+
-+				opp-2724000 {
-+					opp-peak-kBps = <(681 * 4 * 1000)>;
-+				};
-+
-+				opp-3072000 {
-+					opp-peak-kBps = <(768 * 4 * 1000)>;
-+				};
-+
-+				opp-4068000 {
-+					opp-peak-kBps = <(1017 * 4 * 1000)>;
-+				};
-+
-+				opp-5184000 {
-+					opp-peak-kBps = <(1296 * 4 * 1000)>;
-+				};
-+
-+				opp-6220000 {
-+					opp-peak-kBps = <(1555 * 4 * 1000)>;
-+				};
-+
-+				opp-7216000 {
-+					opp-peak-kBps = <(1804 * 4 * 1000)>;
-+				};
-+
-+				opp-8368000 {
-+					opp-peak-kBps = <(2092 * 4 * 1000)>;
-+				};
-+			};
-+		};
-+
- 		system-cache-controller@9200000 {
- 			compatible = "qcom,sc8180x-llcc";
- 			reg = <0 0x09200000 0 0x58000>, <0 0x09280000 0 0x58000>,
--- 
-2.56.1
+[Severity: High]
+Does inserting the new definitions here accidentally detach .connector_type
+from mchp_ac69t88a and move it into youritech_et050wv05_ct?
 
+With mchp_ac69t88a.connector_type left at 0, probing microchip,ac69t88a in
+panel_simple_probe() warns about the missing connector type, registers the
+panel as DRM_MODE_CONNECTOR_DPI instead of DRM_MODE_CONNECTOR_LVDS, and ski=
+ps
+LVDS data-mapping override handling.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207090242.4101=
+14-1-frank.obergfell@bytesatwork.ch?part=3D2
