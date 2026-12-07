@@ -1,57 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657375;
-	b=rjdO+a4PXWOwf0Dn6eq95jIBb6w875ujm/OGIJ6Q/B12MI3UO2MzrTv1eJgIs2P17PiO
-	 e+gfdf8rVuAI4igg/D2/bXPYtarczukNGoz+eWoymChJlg6u88TTBLUQWmcegaNKxn6pW
-	 sgaRHHdjiaFGNU8MrSNj64FXsHNapKTfFlGNvKLC3NlFExkeVSTcpTWZEMT8rC4lLq18v
-	 aVrXbUTAo79Ke5mWc/gNQxLpjxlYFl7H+gChCrZDu/4Byy+HkPIiOBU93DDm4AEEMAXZN
-	 xkp2vT+u/M8Q3e/RfzHSqZmCW553lgtyLKhiKaum1YqMMzhL+Q2fKrt7OVgqcm6Nb5g==
+	t=1796657394;
+	b=uXdCrZ6LwvIBpdPHagxWuXAVOu/CiW0mQR6NqEbiVYsLpgBdmo5Vq3OPUvI87hgikJyM
+	 iimzt2WzOjFv3WN6As6IFZbj/5k7RyLT0pWuB6AN+jOfhhM96zy0zl9I8rp8KNyPJFiNK
+	 nOvxBhpAH7g0jiz5r4L6Qn28ZtNn4hvyMc9m4w5Ji9gQZhr3aOo9IwP7k2o0nUWvVsAOF
+	 jBT/xJnGl3kgyjAJPEvOYVEDAjQE6b2DCT8wzqP7PDECjaustq/WSjyEaazMbAFYr+fcW
+	 7jjxrIxB3nneUZ4FQOU4lPZB5ohaPsVsi7p48Fq01ePiuJ2rzEdUwTw350PNALv/07Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657375;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=E4Ymy4YRT+akqQmecmDtvlYr9j353YAhGNaWiDglWfk=;
-	b=lXnMTpG0eWHnjChmDZmhyLdGS+RChKhLumIZuwqkh4NgLJi6S5Ydu2+S2MRz4wTaeJab
-	 mgSYJ3p6+fN2eirETfPFxSwTylj9nHASvC14F5eo2f3ccvjC1cXSw6Jpzy/2TmdVVR6bk
-	 eci1PFQw1XVoLJdcYctKLFBIxIeDOTJMGFUaSuINJ5lc8N1MLW8Y+I1iJryTHCjI3Yv1R
-	 zNaWGQ+fta2OoLjygVMIdLXoIXBN3NG0z5DX2OciiqkN+e++KlwvQICxUjaViRLibaKKj
-	 A56MIRpjlOH9BFHM2hq0cijXwiBKX8hm8fyZkA8if6Hs9/Y8NpQrft+xtMgpTMyQX2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657394;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=c9kLIZtmvmiTyavCdRf6JCV2O29t+AvgVN7aQKOz2tg=;
+	b=XxeKanKY+JMnWeb8An8MlVcG/Ib7t40IxFB64Xfa57gJbxGBS0dxPMIh77hE9UaXdpnz
+	 KU2QDw3fgKFK8KVao8an8seKq6WAX3LMtbNd9B2KWOGTOwI3GltopBhfqcar50+N594ao
+	 xPQGeaIzlV6tQKekGd2z6W7ubv9xpM9h0GTBT4pkb8pbherwpFkW69seOHxaoqvoniZV5
+	 FQ/kXRjIqcaQZvKKduhJhh6RuOFMNyqIk7mJwTV5P/sy7hpmlj6hvjznhmdLibER4DoRK
+	 zjD6kMQlq9VwAY8XTEhKctljJFnp4d4XPhlsyu40yxw9he+nkrmcjjQ9e6f3kLXIBZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSVhvUhI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGOq8gwX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB63606A68E
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 15:29:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EEB6606A333;
+	Mon,  7 Dec 2026 15:29:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSVhvUhI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2D8B1F00936;
-	Mon,  7 Dec 2026 15:29:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGOq8gwX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 323121F00A10;
+	Mon,  7 Dec 2026 15:29:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796657374;
-	bh=E4Ymy4YRT+akqQmecmDtvlYr9j353YAhGNaWiDglWfk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QSVhvUhITtcCDUHsc8tBvtaPHcwNGcE4GX8lnN2WQQeTXZF/u2rOphIPiHJOoaZG3
-	 7iewTEVyQLWqJwZy+sURv8kz3h5pgK5fOQd1pnwNAV4JPnUJ1GSI1pPCsmIsf6QoOg
-	 MHQdaFqXh8Qq+e9Y1afcGnClevEq2bsVUteG5TuSbwsvBdUOFHfALjQBQ6nDbCqbXh
-	 wfxg2PYGtNaap8psxl1Ik0LsId7C7KNzhMlqPoAllclHX4jhEcpe+JKsjWrZY3CZm/
-	 Z6G55U9BOVHbgrdNnKz0Z31e4rM6WE7j3/oeIYQy/Nvk79zBos1r9cNhybB21DXWo4
-	 GEOaciknYLTWQ==
-Message-ID: <sashiko-outbox-254358@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/6] iio: magnetometer: ict1531x: :add pulsed mode and
- sampling frequency attribute
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aurelie Fontaine" <aurelie.fontaine@tdk.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-iio-mag-ict1531x-v1-3-e64942d73e49@tdk.com>
-References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
- <20261207-iio-mag-ict1531x-v1-3-e64942d73e49@tdk.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 15:29:34 +0000
+	s=k20260515; t=1796657394;
+	bh=c9kLIZtmvmiTyavCdRf6JCV2O29t+AvgVN7aQKOz2tg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KGOq8gwXx8IHxcROGH+qBK0x6fLS5x2uFtbmGtRoBslhTnQxYk+7n8ln9EybGwLfG
+	 yWn7SXKUg4F2EXwWJm1Hgz6UYW23eD/CI3btkRArqbHscj+dPaNNKPXHSYgMCHyKnG
+	 CdDgvzRtpJLEIE2ys6jZl3XsT0v84e2A+bnhWrEhkK3Q6raFEb4S68INIGJWplmJye
+	 V1QiagptXS2CAkkz+DrgKPfYMoIQrNGmDlgo3s3dLtA/G2QeGCArVIINAUuqyOHDA6
+	 3ksKB7/Esr8AHM1GDKAMORR6x3c7/tJShb4sxk6sIdlLzF6L52mYIb9Tdcbii6mPM/
+	 vy+X/aOSJ13oQ==
+Date: Mon, 7 Dec 2026 09:29:49 -0600
+From: Rob Herring <robh@kernel.org>
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	linux-pci@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/4] thermal/of: Add thermal_zone_get_zone_by_node() API
+Message-ID: <20261207152949.GA27187-robh@kernel.org>
+References: <20261125-glymur-thermal-fix-v1-0-b93a9feae156@oss.qualcomm.com>
+ <20261125-glymur-thermal-fix-v1-1-b93a9feae156@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,222 +68,49 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-glymur-thermal-fix-v1-1-b93a9feae156@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] iio: ict1531x: UAF of hrtimer trigger in ict1531x_remove()
-  teardown order
-- [Medium] iio: ict1531x: writing 0 to sampling_frequency leaves pulsed
-  mode running
-- [Medium] iio: ict1531x: unlocked iio_buffer_enabled() in
-  ict1531x_samp_freq_store()
-- [Medium] iio: ict1531x: st->odr updated before ict1531x_start_pulsed()
-  succeeds
-- [Medium] iio: ict1531x: use IIO_CHAN_INFO_SAMP_FREQ instead of custom
-  sysfs attrs
-- [Medium] iio: ict1531x: stale or duplicate samples in
-  ict1531x_read_data() pulsed mode
-- [Low] iio: ict1531x: ict1531x_samp_freq_store() accepts unadvertised
-  320 Hz rate
---
-
-commit 7fda07879174174d33ca1fd2c29b53df3805213f
-Author: Aurelie Fontaine <aurelie.fontaine@tdk.com>
-
-iio: magnetometer: ict1531x: :add pulsed mode and sampling frequency attrib=
-ute
-
-This commit adds pulsed measurement mode support to the ICT-1531x
-magnetometer driver along with sampling_frequency and
-sampling_frequency_available sysfs attributes.
-
-> diff --git a/drivers/iio/magnetometer/ict1531x.c b/drivers/iio/magnetomet=
-er/ict1531x.c
-> index bc7ea859998b3..82379cd8135c9 100644
-> --- a/drivers/iio/magnetometer/ict1531x.c
-> +++ b/drivers/iio/magnetometer/ict1531x.c
-
-[ ... ]
-
-> @@ -232,8 +244,92 @@ static const struct iio_chan_spec_ext_info ict1531x_=
-ext_info[] =3D {
->  	{ },
->  };
-> =20
-> +static const unsigned int ict1531x_mode_freqs[] =3D {
-> +	[ICT1531X_MODE_CTRL_ODR_100Hz] =3D 100,
-> +	[ICT1531X_MODE_CTRL_ODR_50HZ] =3D 50,
-> +	[ICT1531X_MODE_CTRL_ODR_20HZ] =3D 20,
-> +	[ICT1531X_MODE_CTRL_ODR_10HZ] =3D 10,
-> +	[ICT1531X_MODE_CTRL_ODR_5HZ] =3D 5,
-> +	[ICT1531X_MODE_CTRL_ODR_320HZ] =3D 320,
-> +	[ICT1531X_MODE_CTRL_ODR_200HZ] =3D 200,
-> +};
-
-[Severity: Low]
-Should ICT1531X_MODE_CTRL_ODR_320HZ be omitted from ict1531x_mode_freqs[]?
-Because 320 is present in the table, ict1531x_samp_freq_store() accepts
-writing 320 and programs it into hardware even though
-sampling_frequency_available intentionally leaves 320 Hz out.  Leaving that
-entry unset makes ict1531x_samp_freq_store() reject 320 with -EINVAL.
-
-[ ... ]
-
-> +exit:
-> +	scoped_guard(mutex, &st->lock) {
-> +		st->odr =3D odr;
-> +		if (iio_buffer_enabled(indio_dev) && st->odr >=3D 0) {
-
-[Severity: Medium]
-Can iio_buffer_enabled(indio_dev) race with buffer disable here?
-
-iio_buffer_enabled() reads iio_dev_opaque->currentmode without holding the
-IIO device mode lock, and iio_disable_buffers() invokes postdisable before
-clearing currentmode back to INDIO_DIRECT_MODE:
-
-CPU0                              CPU1
-iio_disable_buffers()
-  ict1531x_disable_buffer()
-    lock(&st->lock)
-    write SLEEP mode
-    unlock(&st->lock)
-                                  ict1531x_samp_freq_store()
-                                    lock(&st->lock)
-                                    iio_buffer_enabled() -> true
-                                    ict1531x_start_pulsed()  <-- restarts
-                                    unlock(&st->lock)
-  currentmode =3D INDIO_DIRECT_MODE
-
-When this happens, the chip is left running in pulsed mode while the buffer
-is disabled.  Acquiring IIO_DEV_GUARD_CURRENT_MODE(indio_dev) before
-st->lock would serialize against buffer enable and disable transitions.
-
-> +			ret =3D ict1531x_start_pulsed(st);
-> +			if (ret)
-> +				return ret;
-
-[Severity: Medium]
-Does updating st->odr before ict1531x_start_pulsed() succeeds leave software
-state out of sync on I2C errors?
-
-If regmap_write() fails when switching from single-shot mode (st->odr =3D=
-=3D -1)
-to pulsed mode while buffered, st->odr stays non-negative even though pulsed
-mode never started.  Subsequent triggers in ict1531x_read_data() then skip
-ict1531x_do_single_meas(), stalling buffered capture.  Passing odr to
-ict1531x_start_pulsed() and updating st->odr only after it succeeds would
-avoid this.
-
-> +			/* init frame count for ignoring 1st value */
-> +			st->frame_cnt =3D -1;
-> +		}
-> +	}
-
-[Severity: Medium]
-Does writing 0 to sampling_frequency while the buffer is enabled leave the
-chip stuck in pulsed mode?
-
-When sampling_frequency is 0, st->odr is set to -1 and the branch above is
-skipped without writing ICT1531X_MODE_CTRL_MODE_SLEEP or resetting
-st->frame_cnt.  If the buffer is then disabled before a trigger runs
-ict1531x_do_single_meas(), ict1531x_disable_buffer() sees st->odr < 0 and
-also skips writing SLEEP mode, leaving the hardware running in pulsed mode
-indefinitely.
-
-[ ... ]
-
-> +/* do not advertise 320Hz because it is not possible with single measure=
-ment */
-> +static IIO_CONST_ATTR_SAMP_FREQ_AVAIL("0 5 10 20 50 100 200");
-> +static IIO_DEV_ATTR_SAMP_FREQ(0644, ict1531x_samp_freq_show, ict1531x_sa=
-mp_freq_store);
-> +
-> +static struct attribute *ict1531x_attributes[] =3D {
-> +	&iio_const_attr_sampling_frequency_available.dev_attr.attr,
-> +	&iio_dev_attr_sampling_frequency.dev_attr.attr,
-> +	NULL,
-> +};
-> +
-> +static const struct attribute_group ict1531x_attribute_group =3D {
-> +	.attrs =3D ict1531x_attributes,
-> +};
-> +
->  static const struct iio_info ict1531x_info =3D {
->  	.read_raw =3D &ict1531x_read_raw,
-> +	.attrs =3D &ict1531x_attribute_group,
->  };
-
-[Severity: Medium]
-Should sampling_frequency use IIO_CHAN_INFO_SAMP_FREQ via
-info_mask_shared_by_all / info_mask_shared_by_all_available with write_raw
-and read_avail instead of custom sysfs attributes?
-
-With custom attributes in ict1531x_info.attrs, in-kernel IIO consumers
-calling iio_channel_read() or iio_write_channel_attribute() for
-IIO_CHAN_INFO_SAMP_FREQ fail with -EINVAL in iio_channel_read().  In
-addition, kstrtouint() rejects standard fixed-point strings such as "100.0"
-that the IIO core accepts via write_raw.
-
-[ ... ]
-
-> @@ -294,17 +390,43 @@ static const unsigned long ict1531x_scan_masks[] =
-=3D {
->  static int ict1531x_enable_buffer(struct iio_dev *indio_dev)
->  {
->  	struct ict1531x_state *st =3D iio_priv(indio_dev);
-> +	int ret;
-> =20
->  	guard(mutex)(&st->lock);
-> =20
-> +	/* start pulsed mode if odr is configured */
-> +	ret =3D 0;
-> +	if (st->odr >=3D 0)
-> +		ret =3D ict1531x_start_pulsed(st);
-> +
->  	/* init frame count for ignoring 1st value */
->  	st->frame_cnt =3D -1;
-> =20
-> -	return 0;
-> +	return ret;
+On Wed, Nov 25, 2026 at 11:17:41AM +0100, Manivannan Sadhasivam wrote:
+> Add an API to allow the drivers to get a registered thermal zone from OF
+> node.
+> 
+> Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+> ---
+>  drivers/thermal/thermal_of.c | 21 +++++++++++++++++++++
+>  include/linux/thermal.h      |  8 ++++++++
+>  2 files changed, 29 insertions(+)
+> 
+> diff --git a/drivers/thermal/thermal_of.c b/drivers/thermal/thermal_of.c
+> index 9e96fb1b033e..e38f67c19c8e 100644
+> --- a/drivers/thermal/thermal_of.c
+> +++ b/drivers/thermal/thermal_of.c
+> @@ -530,6 +530,27 @@ void devm_thermal_of_zone_unregister(struct device *dev, struct thermal_zone_dev
 >  }
+>  EXPORT_SYMBOL_GPL(devm_thermal_of_zone_unregister);
+>  
+> +/**
+> + * thermal_zone_get_zone_by_node() - get a registered zone from its OF node
+> + * @np: device tree node of the thermal zone
+> + *
+> + * Thermal zones described in the device tree are registered using the name
+> + * of their device tree node, so resolve @np to its registered thermal zone
+> + * by that name.
+> + *
+> + * Return: a valid thermal zone on success, an ERR_PTR otherwise (-EINVAL for
+> + * an invalid argument, -ENODEV if no zone matches @np and -EEXIST if the name
+> + * is not unique).
+> + */
+> +struct thermal_zone_device *thermal_zone_get_zone_by_node(struct device_node *np)
+> +{
+> +	if (!np)
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	return thermal_zone_get_zone_by_name(np->name);
 
-[Severity: Medium]
-Can pulsed mode push stale or duplicate samples into the IIO buffer?
+Don't use the name pointer directly. I want to get rid of it (we store 
+name with and without the unit-address currently).
 
-ict1531x_start_pulsed() returns immediately without waiting
-ICT1531X_MEASUREMENT_TIME_US, and ict1531x_read_data() does not check
-ICT1531X_STATUS_DATA_READY.  Because st->frame_cnt is reset to -1 here (and
-in ict1531x_samp_freq_store()), ict1531x_read_data() skips the duplicate
-frame_cnt check on the next trigger tick and pushes stale register data
-(or the previously emitted sample again) if the hrtimer fires before the
-new conversion finishes.
-
-[ ... ]
-
-> @@ -366,6 +488,8 @@ static int ict1531x_probe(struct i2c_client *client)
->  	st =3D iio_priv(indio_dev);
->  	st->map =3D regmap;
->  	mutex_init(&st->lock);
-> +	/* init odr to single mode */
-> +	st->odr =3D -1;
-
-[Severity: High]
-Does mixing non-managed iio_sw_trigger_create() with
-devm_iio_device_register() in ict1531x_probe() cause a use-after-free on
-device removal?
-
-On unbind while the buffer is enabled on the default hrtimer trigger,
-ict1531x_remove() runs before devres cleanup and calls
-iio_sw_trigger_destroy(st->sw_trig), which calls iio_trig_hrtimer_remove()
-and frees trig_info while indio_dev->trig still references the trigger.
-devm_iio_device_unreg() then runs iio_device_unregister() ->
-iio_disable_all_buffers() -> iio_trigger_detach_poll_func() ->
-iio_trig_hrtimer_set_state(), calling hrtimer_cancel(&trig_info->timer) on
-freed memory.
-
-Registering iio_sw_trigger_destroy() via devm_add_action_or_reset() before
-devm_iio_device_register() would keep teardown in reverse order.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-iio-mag-ic=
-t1531x-v1-0-e64942d73e49@tdk.com?part=3D3
+Rob
