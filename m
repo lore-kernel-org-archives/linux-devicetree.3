@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621172;
-	b=vBqFbL2z1U7QiYOfB/UNKA9xFmuL6KBzZV2RO2qD0CsAh6m8uOOMtoHN7gZFfkgGBRdT
-	 wgsmXH2Ex1wm6b7zjVSxxqRETVcjBO72T0MvtYfkHcrvWfVw23aBv1bG6HV2fhsGPH188
-	 x2Pany3CBsaXUH7kKsjo1CrY2u7dKcpik9asDeOg5/Jy+ivU5i+GQmBWt5zPJ95nKaUnt
-	 /j8pg6m1Nl35LdwQLImsLIy2H9SeJiAhFwNlLWYoJvDRSjO0xI0fSTFwaCE5YxLJ7CgyY
-	 XuBYRXDYdXA5So5TePz42j+/vQMys0ZAcR7SRi7TYxu3n4Z0v9sKZlL/xdsfPG6HUaQ==
+	t=1796621288;
+	b=Pejl/vLi7NmyVCG4oyal7KlnLfV1HiOHghzy+4Kuy2S57iYWdoGfGSXEzjSrE/lfn+k9
+	 VQDUNP/45nKgR7o+uSmKzo6LPEjZqE3IUso9PouqT9fWnPYnFJaqLz2OzaWaXDh/GvJNS
+	 2uIH7OB9Do2j0xy0f5S9g0bYRH5cexBA0TswjB7FiRVUvRSkrwzYJNToWqfiAotQTgqyi
+	 bvNYGRd3bcMFWd5ABgYkw5nJxpDCGfyfphnESUrP1g4WI96IHr+LIy/szn4WDOC8Z7Krs
+	 deVFAK2FSHxEYj5d+SiHy88LO8OibJ1kIlxGnrsGgpIrH/MVYm62HRTu4Lg3rpAD3ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621288;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zAFWt3ejxsvxFTSVZkGukvUYIZeOELtMKXVBubr0Hn0=;
-	b=guoS/fPhZtNICJRHyGgUvM58i3Yya563qOluat1jJREFqpeRfadByPZi+lPlcuVbad5N
-	 cxu1sYiCcL7CTc9lT/kBQK9q/WyfSEaengDr6Qsoc18QZfKO49P2z3HitLr4iRtz7XkgI
-	 u25UMCnB5KNzFrPPuQ5VKM4qzz+AFPRDUWxvCDgx5RR6paFo+4fsg/BrP/lAergV1TiK0
-	 s72H0AA1sNUK6D6wuScTVup2itPxe74AxzKh1ZyNPFUCA5XAPyyBEaY0TNizLjNYBotyF
-	 A6CVMKC9TldIc4nPGNUxt2wgGDLdAOdcOOzXpkaZ9iYD+/MNGNm2/2rWMOi+0GFMbng==
+	bh=HIac6vWB1mhvWo5opLIqSgfsVuHOiBjvchmU9fM/Nss=;
+	b=y7Fsiew2fpgyU8fqjexbP9GPXIP2Q2VR+xYr7aq03Yi+64bEKhGu562JOJhF4XepQSwb
+	 DyI7wahjqe8v4np1cVG7Vqn3Y8VAGvuSQoUTuM+etp5dmMNzh5vBHyrFNGTg74xqKM4u2
+	 wZO3kwPI0fqdbmAcTWrtFPQzcZmrrzIQNrEbb69mg4AQqD0LyDA+indg8LBqSWqmf5mXy
+	 NSCGsuDtrcytuIQmPR4mBhuQ5svFLpi09bOwG/VnVVpuS+5e9StwMGBRlwTtj9A5eZrls
+	 0LDeaiUdcdQla/lWIL48yolTpMXwFrPT0AjIk3hRooAvaI4ASPGY3jHaA28oq8CpiIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIGYKPEG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aARF7Dk+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C9C606A326
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 05:26:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68478606A31F;
+	Mon,  7 Dec 2026 05:28:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIGYKPEG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B50AC1F00936;
-	Mon,  7 Dec 2026 05:26:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aARF7Dk+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB1BB1F0093B;
+	Mon,  7 Dec 2026 05:28:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796621172;
-	bh=zAFWt3ejxsvxFTSVZkGukvUYIZeOELtMKXVBubr0Hn0=;
+	s=k20260515; t=1796621288;
+	bh=HIac6vWB1mhvWo5opLIqSgfsVuHOiBjvchmU9fM/Nss=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HIGYKPEGnxl4ka24hv6GQMF3sil/hJK4Q/8NJC/p774L6ssq5uQH35hKjRlofXCp9
-	 YCQBQEykKgBs+A2OGh0PE1oGZw4Hf2AF0N8jCDFKMqXp0Z9TdATrbnk11BxFOBLn0g
-	 1WX5kx1uiAc0m9D64jVhurq0OL7rhZq0M+nd1E2EU6qtEHPKdxpMkoS1V+xzqm2Fcp
-	 B2KPXoq61agZk3x6tYRbB8kPehMfVX6mKb5QURW1XStV+4xl8/1Ys+YFACI/MrnLDQ
-	 NVZL0U4ZZVVZllul9omjXgrJgqso1WK9psSGD4FqL1c1bztFq3eflg050ZHE0XMifk
-	 lDstNoFONBj7w==
-Message-ID: <sashiko-outbox-253356@kernel.org>
+	b=aARF7Dk+JGpamnK40hpZ6cjxr0WSkXSHXrNVSED9WDH01q4amzHeE8wwD/kZR0Da6
+	 bRwonXefa0F21vKQRjvL0dwNxxYnfh9za2NnLzWijluDggAA/xQdxCexqMyFsDL8mA
+	 wkrEYfwe5KBsAjIK0GxKbwLUI5vJrDGb9vSorrkjBOYf9WTdkQ4gzEUZjeNeLn98I6
+	 pDfvdo/IO0GApWkcal5Fz+O8p2JRoJS/vHKVGdrYcaJBe9NY5UTuEVweMDw44B28wA
+	 yTt83tJW8Mm4Yn+ml1+RkAh1CMe7JIXT8yQiktxAQ+nlOAeMNcjT9dhX8y4yTuYIO8
+	 nfrvD2gu78SyQ==
+Message-ID: <sashiko-outbox-253357@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/8] drm/msm/hdmi: Add HDMI for Eliza SoC
+Subject: Re: [PATCH v8 1/4] dt-bindings: rtc: Add NXP PCF8525 RTC
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261207-drm-msm-hdmi-eliza-v2-5-844fad3d958d@oss.qualcomm.com>
-References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
- <20261207-drm-msm-hdmi-eliza-v2-5-844fad3d958d@oss.qualcomm.com>
+To: "Shiv Prakash Gupta" <shivprakash.gupta@nxp.com>, linux-rtc@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261207051209.1600357-2-shivprakash.gupta@nxp.com>
+References: <20261207051209.1600357-1-shivprakash.gupta@nxp.com>
+ <20261207051209.1600357-2-shivprakash.gupta@nxp.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 05:26:11 +0000
+Date: Mon, 07 Dec 2026 05:28:07 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,302 +60,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] drm/msm/hdmi: phy_iface_clk rate conflicts with read-only Eliza
-  divider
-- [Medium] drm/msm/hdmi: mishandled negative dev_pm_opp_get_opp_count()
-  return
-- [Medium] drm/msm/hdmi: unlocked hdmi->power_on read and PHY/clk race
-  in mode check
-- [Medium] drm/msm/hdmi: clk_round_rate() skipped when hdmi->power_on is
-  false
-- [Medium] drm/msm/hdmi: OPP vote leaked on clk_prepare_enable() failure
-- [Medium] drm/msm/hdmi: unbalanced clk_disable_unprepare() in
-  atomic_post_disable()
-- [Low] drm/msm/hdmi: incomplete commit message and mixed DPU1/HDMI
-  changes
-- [Low] drm/msm/hdmi: unused pll field added to struct hdmi_phy
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: rtc: nxp,pcf8525 allOf rejects wakeup-source
+  with intb-only IRQ
 --
 
-commit 7886b0a3eb76d2c7e6a5e1e06ef1bf4a45eae667
-Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+commit 00c3e54d6960e1d59b7e6a460c0b775a2cb5cbff
+Author: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
 
-> drm/msm/hdmi: Add HDMI for Eliza SoC
->
-> Qualcomm Eliza SoC with DPU v12.4 comes with HDMI on INTF_11 with
-> additional INTR registers.  The device clocks look different comparing
-> to last variant of HDMI from MSM8998.
->
-> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+dt-bindings: rtc: Add NXP PCF8525 RTC
 
-[Severity: Low]
-This commit message doesn't mention the rework of
-msm_hdmi_bridge_tmds_char_rate_valid() (adding OPP ceiling checks, a
-600 MHz pixel clock cap, power_on gating around clk_round_rate(), and
-+/-1 Hz rate tolerance) or the new pll field in struct hdmi_phy.  It
-also mixes DPU1 catalog/interrupt changes with HDMI TX driver changes,
-which makes the patch harder to bisect and review; splitting the DPU1
-and HDMI parts and documenting the mode-validation changes would help.
+This commit adds a Devicetree binding schema for the NXP PCF8525 I2C
+RTC, describing its optional INTA and INTB interrupts and the
+nxp,xtal-type property.
+
+> diff --git a/Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml b/Doc=
+umentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
+> new file mode 100644
+> index 0000000000000..3c254d3ed74e7
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
 
 [ ... ]
 
-> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi.h b/drivers/gpu/drm/msm/hdmi/h=
-dmi.h
-> index 306b988bca727..2fa9bec455b42 100644
-> --- a/drivers/gpu/drm/msm/hdmi/hdmi.h
-> +++ b/drivers/gpu/drm/msm/hdmi/hdmi.h
-
-[ ... ]
-
-> @@ -171,6 +174,7 @@ struct hdmi_phy {
->  	struct platform_device *pdev;
->  	void __iomem *mmio;
->  	struct hdmi_phy_cfg *cfg;
-> +	void *pll;
->  	const struct hdmi_phy_funcs *funcs;
->  	struct regulator_bulk_data *regs;
->  	struct clk **clks;
-
-[Severity: Low]
-Is this pll field needed?  Nothing uses it in this commit, and across
-the rest of the series commit "drm/msm/hdmi_phy_eliza: Add support for
-Synopsys-based HDMI phy on Eliza" only assigns phy->pll =3D pll in
-msm_hdmi_pll_eliza_init() without ever reading it.
-
-> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c b/drivers/gpu/drm/msm=
-/hdmi/hdmi_bridge.c
-> index 655ca0598eea9..e3dae928b9555 100644
-> --- a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
-> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
-
-[ ... ]
-
-> @@ -29,18 +41,39 @@ static int msm_hdmi_clk_prepare(struct drm_bridge *br=
-idge)
->  	struct hdmi *hdmi =3D hdmi_bridge->hdmi;
->  	int ret;
-> =20
-> +	msm_hdmi_clk_reparent(hdmi);
->  	if (hdmi->extp_clk) {
-> +		/*
-> +		 * Set rate to hdmi->pixclock: PCLK_CLK_SRC and PCLK_CLK
-> +		 * Set rate to hdmi->pixclock/2: INTF_CLK and PCLK_DIV_CLK_SRC
-> +		 * Set rate to hdmi->pixclock: HDMI PHY PLL
-> +		 */
->  		DBG("pixclock: %lu", hdmi->pixclock);
-> =20
->  		ret =3D dev_pm_opp_set_rate(&hdmi->pdev->dev, hdmi->pixclock);
->  		if (ret)
->  			DRM_DEV_ERROR(dev->dev, "failed to set OPP rate: %d\n", ret);
-> =20
-> +		ret =3D clk_set_rate(hdmi->pixel_src_clk, hdmi->pixclock);
-> +		if (ret)
-> +			DRM_DEV_ERROR(dev->dev, "failed to set pixel src clk rate: %d\n", ret=
-);
-> +
-> +		ret =3D clk_set_rate(hdmi->phy_iface_clk, hdmi->pixclock / 2);
-> +		if (ret)
-> +			DRM_DEV_ERROR(dev->dev, "failed to set pixel iface clk rate: %d\n", r=
-et);
-
-[Severity: High]
-Can clk_set_rate(hdmi->phy_iface_clk, hdmi->pixclock / 2) actually
-program the divide-by-2 divider on Eliza without clobbering
-pixel_src_clk and the HDMI PHY PLL?
-
-On Eliza, phy_iface is DISP_CC_MDSS_HDMI_INTF_CLK, whose parent
-disp_cc_mdss_hdmi_pclk_div_clk_src is registered read-only with
-CLK_SET_RATE_PARENT:
-
-drivers/clk/qcom/dispcc-eliza.c:disp_cc_mdss_hdmi_pclk_div_clk_src {
-	...
-	.clkr.hw.init =3D &(const struct clk_init_data) {
-		.name =3D "disp_cc_mdss_hdmi_pclk_div_clk_src",
-		.parent_hws =3D (const struct clk_hw*[]) {
-			&disp_cc_mdss_hdmi_pclk_clk_src.clkr.hw,
-		},
-		.num_parents =3D 1,
-		.flags =3D CLK_SET_RATE_PARENT,
-		.ops =3D &clk_regmap_div_ro_ops,
-	},
-};
-
-Because clk_regmap_div_ro_ops has no .set_rate callback,
-divider_ro_determine_rate() propagates (pixclock / 2) * current_div up
-to disp_cc_mdss_hdmi_pclk_clk_src and mdss_hdmi_phy instead of updating
-the divider.  If the divider register is at its reset value of 0
-(div =3D 1), this halves pixel_src_clk, extp_clk, and the PLL rate on
-every modeset; even if pre-set to div =3D 2, odd pixel clock rates are
-truncated and re-program the parent RCG and PLL.
-
->  		ret =3D clk_prepare_enable(hdmi->extp_clk);
->  		if (ret) {
->  			DRM_DEV_ERROR(dev->dev, "failed to enable extp clk: %d\n", ret);
->  			return ret;
->  		}
-> +
-> +		ret =3D clk_prepare_enable(hdmi->phy_iface_clk);
-> +		if (ret) {
-> +			DRM_DEV_ERROR(dev->dev, "failed to enable phy iface clk: %d\n", ret);
-> +			clk_disable_unprepare(hdmi->extp_clk);
-> +			return ret;
-> +		}
->  	}
+> +allOf:
+> +  - $ref: rtc.yaml#
+> +  - if:
+> +      required:
+> +        - wakeup-source
+> +        - interrupt-names
+> +    then:
+> +      properties:
+> +        interrupt-names:
+> +          contains:
+> +            const: inta
 
 [Severity: Medium]
-Do these error paths leak the OPP vote acquired by dev_pm_opp_set_rate()
-above?
+Does this allOf rule reject a valid wiring where INTA goes to an
+external PMIC wake pin and INTB goes to an SoC IRQ?
 
-If clk_prepare_enable() fails for extp_clk or phy_iface_clk,
-msm_hdmi_clk_prepare() returns without calling
-dev_pm_opp_set_opp(&hdmi->pdev->dev, NULL), and its caller
-msm_hdmi_bridge_atomic_pre_enable() unwinds via err_clk_prepare without
-clearing the OPP vote either, leaving the performance-state vote pinned.
+The schema allows wakeup-source with no interrupts at all.  Because INTA
+and INTB are independent pins, a board can wire INTA to a PMIC wake pin
+while routing the INTB watchdog output to an SoC GPIO with
+interrupt-names =3D "intb", which this rule rejects in dtbs_check.
 
-> @@ -65,6 +98,7 @@ static void msm_hdmi_clk_unprepare(struct drm_bridge *b=
-ridge)
->  	struct hdmi *hdmi =3D hdmi_bridge->hdmi;
-> =20
->  	if (hdmi->extp_clk) {
-> +		clk_disable_unprepare(hdmi->phy_iface_clk);
->  		clk_disable_unprepare(hdmi->extp_clk);
->  		dev_pm_opp_set_opp(&hdmi->pdev->dev, NULL);
->  	}
-
-[Severity: Medium]
-Can msm_hdmi_bridge_atomic_post_disable() call clk_disable_unprepare()
-on clocks that were never enabled?
-
-Because atomic_pre_enable returns void, if
-msm_hdmi_bridge_atomic_pre_enable() fails early in
-msm_hdmi_phy_resource_enable(), msm_hdmi_power_on(), or
-msm_hdmi_clk_prepare(), DRM still calls
-msm_hdmi_bridge_atomic_post_disable() on disable.  There,
-msm_hdmi_phy_powerdown(), msm_hdmi_clk_unprepare(), and
-msm_hdmi_phy_deinit() run before the if (hdmi->power_on) guard, causing
-CCF enable/prepare count underflow warnings on phy_iface_clk and
-extp_clk and running PHY teardown while PHY resources are off.
-
-> @@ -467,21 +501,60 @@ static enum drm_mode_status msm_hdmi_bridge_tmds_ch=
-ar_rate_valid(const struct dr
->  	 * mdp4/dtv stuff where pixel clk is assigned to mdp/encoder
->  	 * instead):
->  	 */
-> -	if (kms->funcs->round_pixclk)
-> +	if (kms->funcs->round_pixclk) {
->  		actual =3D kms->funcs->round_pixclk(kms,
->  						  tmds_rate,
->  						  hdmi_bridge->hdmi->encoder);
-> -	else if (hdmi->extp_clk)
-> -		actual =3D clk_round_rate(hdmi->extp_clk, tmds_rate);
-> -	else
-> -		actual =3D tmds_rate;
-> +		DBG("requested=3D%lld, actual=3D%ld", tmds_rate, actual);
-> +
-> +		if (actual !=3D tmds_rate)
-> +			return MODE_CLOCK_RANGE;
-> +		return MODE_OK;
-> +	} else if (!dev_pm_opp_get_opp_count(&hdmi->pdev->dev)) {
-> +		if (hdmi->extp_clk)
-> +			actual =3D clk_round_rate(hdmi->extp_clk, tmds_rate);
-> +		else
-> +			actual =3D tmds_rate;
-> +
-> +		if (actual !=3D tmds_rate)
-> +			return MODE_CLOCK_RANGE;
-> +		return MODE_OK;
-> +	} else {
-> +		struct dev_pm_opp *opp;
-> +		unsigned long pclk_rate =3D tmds_rate;
-> +
-> +		if (mode->clock > 600000)
-> +			return MODE_CLOCK_HIGH;
-> +
-> +		opp =3D dev_pm_opp_find_freq_ceil(&hdmi->pdev->dev, &pclk_rate);
-> +		if (!IS_ERR(opp)) {
-> +			dev_pm_opp_put(opp);
-> +		} else if (PTR_ERR(opp) =3D=3D -ERANGE) {
-> +			/*
-> +			 * An empty table is created by devm_pm_opp_set_clkname() even
-> +			 * if there is none. Thus find_freq_ceil will still return
-> +			 * -ERANGE in such case.
-> +			 */
-> +			return MODE_CLOCK_RANGE;
-> +		} else {
-> +			return MODE_ERROR;
-> +		}
-
-[Severity: Medium]
-Should this check dev_pm_opp_get_opp_count(&hdmi->pdev->dev) <=3D 0
-instead of !dev_pm_opp_get_opp_count(&hdmi->pdev->dev)?
-
-When no OPP table is attached to &hdmi->pdev->dev (for example when
-optional extp_clk is absent and DT has no OPP table),
-dev_pm_opp_get_opp_count() returns -ENODEV.  Negating -ENODEV is false,
-so execution skips the fallback branch and enters the OPP lookup else
-branch, where dev_pm_opp_find_freq_ceil() returns ERR_PTR(-ENODEV) and
-rejects every display mode with MODE_ERROR.  The comment about an empty
-table returning -ERANGE in the else branch is also stale, since a zero
-count is already handled above.
-
-> -	DBG("requested=3D%lld, actual=3D%ld", tmds_rate, actual);
-> +		/*
-> +		 * Don't round rate when pixclock is not properly parented or
-> +		 * PHY block is off, because it would return useless rate.
-> +		 */
-> +		if (hdmi->power_on && hdmi->extp_clk)
-> +			actual =3D clk_round_rate(hdmi->extp_clk, tmds_rate);
-> +		else
-> +			actual =3D tmds_rate;
-> =20
-> -	if (actual !=3D tmds_rate)
-> -		return MODE_CLOCK_RANGE;
-> +		/* 174499999 Hz for 174500000 Hz is fine */
-> +		if ((actual >=3D tmds_rate - 1) && (actual <=3D tmds_rate + 1))
-> +			return MODE_OK;
-> =20
-> -	return 0;
-> +		return MODE_CLOCK_RANGE;
-> +	}
-
-[Severity: Medium]
-Can reading hdmi->power_on without hdmi->state_mutex race with bridge
-enable and disable?
-
-struct hdmi documents hdmi->state_mutex as protecting hdmi->power_on,
-and non-blocking commit workers run atomic_pre_enable/post_disable
-concurrently with connector mode probing or atomic check:
-
-CPU0 (mode probe / atomic check)      CPU1 (commit work)
-msm_hdmi_bridge_tmds_char_rate_valid  msm_hdmi_bridge_atomic_pre_enable()
-                                        mutex_lock(&hdmi->state_mutex)
-                                        hdmi->power_on =3D true
-                                        mutex_unlock(&hdmi->state_mutex)
-  if (hdmi->power_on && extp_clk)
-    clk_round_rate(extp_clk, ...)     <-- PHY uninit, clk unparented
-                                        msm_hdmi_phy_init()
-                                        msm_hdmi_clk_prepare()
-                                          msm_hdmi_clk_reparent()
-
-Similarly, msm_hdmi_bridge_atomic_post_disable() powers down and
-deinitializes the PHY and unprepares clocks before clearing
-hdmi->power_on, so an unlocked reader can still call clk_round_rate()
-after teardown and spuriously reject valid modes with MODE_CLOCK_RANGE.
-
-[Severity: Medium]
-Does gating clk_round_rate() on hdmi->power_on skip pixel clock
-validation on initial mode probing and initial modesets?
-
-During initial connector probing and initial modeset atomic_check()
-(before atomic_pre_enable() runs), hdmi->power_on is false, so this
-branch forces actual =3D tmds_rate and returns MODE_OK for any rate up to
-the ceiling OPP frequency.  On Eliza, hdmi_eliza_pll_determine_rate()
-enforces a 25 MHz minimum purely in software and
-disp_cc_mdss_hdmi_pclk_clk_src has fractional divider constraints, so
-unsynthesizable modes are accepted while HDMI is off and then fail clock
-setup or get rejected once HDMI is powered on.
+Treating interrupts index 0 as the wake IRQ is a Linux
+i2c_device_probe() behavior, not a hardware limit, so encoding it in the
+binding conflicts with writing-bindings.rst.  Dropping this rule and
+clearing any spurious wake IRQ in the driver keeps the DT ABI accurate.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-drm-msm-hd=
-mi-eliza-v2-0-844fad3d958d@oss.qualcomm.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207051209.1600=
+357-1-shivprakash.gupta@nxp.com?part=3D1
