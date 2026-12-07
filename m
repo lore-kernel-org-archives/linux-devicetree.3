@@ -1,57 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796613555;
-	b=zaxT/TxJ4aElA0xfb3dWNWcVavmJTG/PGPRRfhuSZ2xdrLXoedKKxQiolcAz7jy8EqAD
-	 t9SsnbSi+tzrMkaHe9ByEeFZRr/fp7HctS2nSmJvRCNF3QuDu2xUOT8rKsdZVKCAfJ0T/
-	 a0iQJAf74lZzgZgsPzxCpj8XQVHdfTERCMWkcPsuEkG5mgOmosoiomDa457BVajT2tt3H
-	 yqwovcSzWwFlp9zBhmXOP6RsXdfg3TkLg4gc6aDJnNzFn0d4x/+Tp+LjBDSgmGKf0a/jl
-	 7Io3rCPujS1xsQsxPzp0BvpLrJUWdHKZ2DuIoBoNG5u9O0uh2dkadKHcl4sNoMoDfrg==
+	t=1796614655;
+	b=NhLKi1M7wPdy7oDbAmg8WLFk8p4F3CNz7k9UbufSKoxf3gVPX7MkA3Jd4WMiLwk2q4tv
+	 U3dCJEfBGJ0H7eH50hFSEXezfnNxvTTnqDvtRIlkVWXNm2gdqgCb//LRtpWRiUSSTMVZ7
+	 VAvs8e6gEMZILojUBGKVGHTA+sbU9m/QaQXPDwcNtFslOKk4B2Wwk7DNXOfq7WRW+9Oxq
+	 iQOLU+mO+rhvn0q5a1VhvUDYoxma/HGU0H0spDe7NsCARNkjsW96zWkzxe8M/fvh6fv6l
+	 KZv7E3fZ7NEP12kULldqoCqrdfJiJo/bIPwI2aIruhIHqLtDdWKrosd0PqfzQ/fXOSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796613555;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=SltAlrqa8TOL34IHSakJ989avu1kItVrtapRhl02heE=;
-	b=C/VQE6qPmR37AYKX2VTw57Yws0Rn1BVU8V2+LiZ01KuQ9a97YLOvNDLdeUPqw9wSG9nZ
-	 rLtzpYDHG5ZcffMC4Zsk+FlAyUryP4nUwa3bRnNQ4EAI42bdvMxcJ48e8rPnSh8nPQsH2
-	 ArV1jK41Ac8RQ5Hqd7bdNlOlZn/hdd6Td2vQUlO7QY+Sp1Gb/MqB2QQL0ohPDYi9Cs0gm
-	 XTypaVgk9R5mmov89vBmP6ytMCjBF50nm4uIdzFC4z3Hd22vzv59jNhotke/6upBBpUNe
-	 EgO9V3Z0STlEWMTb9ksBpVVQzlGPg8+mqwHm9/L+ERUJlXxyPoh0ujyXesTnr/pP/cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614655;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
+	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
+	 In-Reply-To:References;
+	bh=/1vThSOx4XLVrcC/4wu8y2K0OZKAC5918Fc2SLC/Lf4=;
+	b=jjAtgCAmndCk/hUDIKb9RciwZXUnZkljJ5fmtzqRv4M81IOGupJRFeG3c0d9syXzLe65
+	 r4JYZ2MkNC8DxsevMqkIAMn/IDhh6YXxE2n32uxYf/SyHGoHD5/kqpFW3VavUtVr6sR/V
+	 KN07s84T2Eow6Zs91Gt7oPHZmVHMSfnxuOjXSue/KiSwDn4KijiljjUsXWcYHkBNpaETf
+	 L9yV7dUY65GHbFl8q5D50+ilGCzkkJbNV7M73yR0COH+QQECxs9OPxA6Ygtx8ffA6VXlV
+	 OI19ulXj2f8etpmzVCtRqtGsW86fl34PSj+jSzAVmy/HfoIFEuuXaWMNhU0th7wFwCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7hCQF+7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cyVYewom;
+	arc=none smtp.remote-ip=95.215.58.83
+Received: from mta1.migadu.com (out-83.mta1.migadu.com [95.215.58.83])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB3D606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 03:19:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2002606A332
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 03:37:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2002606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7hCQF+7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B82F31F00936;
-	Mon,  7 Dec 2026 03:19:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796613554;
-	bh=SltAlrqa8TOL34IHSakJ989avu1kItVrtapRhl02heE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y7hCQF+7dXmGOMeGXCTU1aPXV2NCgnsIDkNYOyG9XfvmbiZhQU/4Cf1vT0rFuYjdo
-	 0A50YHpYCgs2+sV5HjyL0xscNEuA0XRgbF/YO7lWykMe+9olI7LDoZyC5WpOUj3kSk
-	 2KeBsBWL55BPdCEoF/MckajLDmaxcnKLlIpnV+1UHo/EjdwNzteYpRzqRXyhD3EHv8
-	 5sESgnHtOSmAo7CY1Ms3aobsoo+KUEvKQSu2XeJdBfkTpC44MRVWXh9+pibIG3hZjK
-	 ch9eCXlpQONhJAPI6gK+McmIZdpFtPC9qkVqBvA3hb5z63WEmnFhH/yddGP/hqGOlQ
-	 dgWpbA/PMSWXw==
-Message-ID: <sashiko-outbox-253197@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 1/3] dt-bindings: platform: introduce EC for Dell XPS
- 13 9345
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aleksandrs Vinarskis" <alex@vinarskis.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-dell-xps-9345-ec-v9-1-682283292169@vinarskis.com>
-References: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com>
- <20261207-dell-xps-9345-ec-v9-1-682283292169@vinarskis.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 03:19:14 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cyVYewom
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=jyrOPPFKqgdisOESOzBX5+EAJzh/6abyITbkjzlexOQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796614652; v=1; x=1797219452;
+ b=cyVYewom2zT/pVxhyMOHz18403CLvWdTS2H79Xka+w1UkwuEKNBuU04o/IeYiYU/zFHiHdFH
+ uBDLMN2SVyp+94yXxfcA7fU6Xqv+bgfT5Dvbtyh/OXe9+bQ2PGNCuYiqeTFY9Hji0b8ZK0n5ekr
+ FW0bzH/k8lGmeGXtcp7LnmNE=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9e84dbd0b18d7a20;
+	Mon, 07 Dec 2026 03:37:31 +0000
+X-Mizu-Trace-ID: 9e84dbd0b18d7a20
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,31 +55,85 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Date: Mon, 07 Dec 2026 03:37:31 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+From: "Siratul Islam" <siratul.islam@linux.dev>
+Message-ID: <c47783d1a90f3a762b1a1cdb0b0a5c471096c326@linux.dev>
+TLS-Required: No
+Subject: Re: [PATCH 2/2] iio: proximity: Add driver for ST STHS34PF80
+To: "Jonathan Cameron" <jic23@kernel.org>
+Cc: "Donggeun Yoo" <donggeunyoo.kernel@gmail.com>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "David Lechner" <dlechner@baylibre.com>,
+ "=?utf-8?B?TnVub1PDoQ==?=" <nuno.sa@analog.com>, "Andy Shevchenko"
+ <andy@kernel.org>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261206221257.566c5d33@jic23-hlaptop>
+References: <20261203005055.26666-1-donggeunyoo.kernel@gmail.com>
+ <20261203005055.26666-3-donggeunyoo.kernel@gmail.com>
+ <3D4803A8-74A3-400C-BD19-5F8EC604CDE8@linux.dev>
+ <20261206221257.566c5d33@jic23-hlaptop>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: commit subject uses non-existent platform prefix
---
+December 7, 2026 at 4:12 AM, "Jonathan Cameron" <jic23@kernel.org> wrote:
 
-commit b9474f517029afad036a041a6d501608e9442e1b
-Author: Aleksandrs Vinarskis <alex@vinarskis.com>
 
-dt-bindings: platform: introduce EC for Dell XPS 13 9345
-
-This commit adds the DT binding schema and MAINTAINERS entry for the Dell
-XPS 13 9345 Embedded Controller under
-Documentation/devicetree/bindings/embedded-controller/.
-
-> dt-bindings: platform: introduce EC for Dell XPS 13 9345
-
-[Severity: Low]
-Should the subject prefix be "dt-bindings: embedded-controller:" instead
-of "dt-bindings: platform:"?
-
-There is no platform/ directory under Documentation/devicetree/bindings/,
-and Documentation/devicetree/bindings/submitting-patches.rst specifies
-using "dt-bindings: <binding dir>:" matching the binding directory.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-dell-xps-9=
-345-ec-v9-0-682283292169@vinarskis.com?part=3D1
+>=20
+>=20On Mon, 7 Dec 2026 02:01:16 +0600
+> Siratul Islam <siratul.islam@linux.dev> wrote:
+>=20
+>=20>=20
+>=20> On Dec 3, 2026, at 6:50 AM, Donggeun Yoo <donggeunyoo.kernel@gmail.=
+com> wrote:
+> >=20=20
+...
+>=20>  Assisted-by: LLM
+> >  Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
+> >  ---=20
+>=20>  ...
+> >  +
+> >  + ret =3D regmap_read(regmap, STHS34PF80_REG_WHO_AM_I, &whoami);
+> >  + if (ret)
+> >  + return dev_err_probe(dev, ret, "Failed to read WHO_AM_I\n");
+> >  +
+> >  + if (whoami !=3D STHS34PF80_WHO_AM_I_VAL)
+> >  + dev_info(dev, "Unknown WHO_AM_I: 0x%02x\n", whoami);=20
+>=20>  How about say here something more conventional like unknown "devic=
+e id"=20
+>=20>  instead of naming the register? Users would have to look into data=
+sheets=20
+>=20>  to know what's "WHO_AM_I".
+> >  This is also, I think, serious enough to at least deserve a "dev_war=
+n" instead of "dev_info"#
+> >=20
+>=20Nope. dev_info() is the most this should print. If we are hitting thi=
+s we
+> mostly assume that is down to a new part that is fully compatible (up
+> to the WHO_AM_I) and hence using a fallback compatible in DT.
+>=20
+>=20The print is just there in case that isn't the case.
+Ah that makes sense. Thanks for pointing it out!
+>=20
+>=20Thanks,
+>=20
+>=20Jonathan
+>=20
+>=20>=20
+>=20> +=20
+>=20>  ...
+> >  +
+> >  +MODULE_AUTHOR("Donggeun Yoo <donggeunyoo.kernel@gmail.com>");
+> >  +MODULE_DESCRIPTION("STMicroelectronics STHS34PF80 presence and moti=
+on sensor driver");
+> >  +MODULE_LICENSE("GPL");
+> >  --=20
+> >  2.53.0
+> >=20=20
+>=20>=20=20
+>=20>  Best regards,
+> >  Sirat
+> >
+>
+Best regards,
+Sirat
