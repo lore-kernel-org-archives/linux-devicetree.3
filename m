@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679071;
-	b=VqgG3wyzZB6CJg8zooAwxZYrnaX8vTa71xscIGtNVS4lp2Qo8XnGAKGe3RfBYnLbVYME
-	 DnbOXFj9mLweTzavjaBMAG5cbbHOpE8v10L0F8MqXwFFn3PtHpj1sIeOKnC+EqRGkhzvY
-	 vLUQE3pO4fi2z076ns9Wd4p6gFa5qe2309iKdnfvC8RJg8/p3jNlhC5FUmSXJtTr8/fiF
-	 JnV1tcZrxKQxrjKzB1EGNxUnM4kxGG0C8qe6eR7WZR/pQbwSc/7+B4SM7fuv2K3IhIJ0n
-	 bLVexTt+CZzbtjz1IAdyUWqOwP3O7ENF9HvxT0jADCssV3GXIEMafhaxq9nQsI1Mr5w==
+	t=1796679138;
+	b=ud2POLUbahxjzmr8oAjlJ3oqkjvTXGSZuKfnrejij954MxPbM03gNtVjk3/NQ8eGgK+J
+	 5yoL8pP80Ht086ELWwSQ/FKdTodsfkWnc8UonccH4T4TafpXt4B70byY5p2HPueZ6FOFP
+	 zD5iPQvhxRrJomGX187wV5SAHHUqKpf0COJ1CikM2OlRlNrJHckYEZDNOPoZxlMZzPO8X
+	 Mi8kqHnvDZkg6iwG8MfS4vaz4MQYVBy0i4Kj5VEcp5jFKqSwwrg3INk26+h7QUNEHdAWW
+	 KuFWMEW07Y7/itPhbNoAHMnAUxAYf0OWd/FNsOXlM0lNjTNm0OJN9S2ObjzRVVz567A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679071;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OB2EOy9EOYbIgCpH9TE0eRVvg/2imXqQZpzOs9udzW0=;
-	b=AZbnbhwUX1SxjxEunl2UAGgY/Xm4ugLGZKsOC11Fob0qqydTjpI5jmfMXcFAvCQDHk2z
-	 rbPj60aAFrcBwGfvCu+6TnegxnGXhbFfxB2gjY5BjaBBOfBi49fzkKJRzkEJ9LU8H1off
-	 Ulbw+iNfx+TSn4DKsrk7LKHGN79ItREk7wlYmQSdgmDNYpr2tUPGNBtDiR5wudHatElbY
-	 k5aoadn99OtcmpDlju2J0304rAeECMjq43hSfhKegGZteTCxKKe8tn+/erDiUslKVvwTl
-	 b+C0RToa+KVayA6baI26OZawZ2LZbbY+p4uNSAi8rdQ6i3YdlqxCfBQlrwhi/0mYM6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679138;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=H2dwat+ytUuCRbe2eaXRERii5vOr0ZYX0api8vpZigc=;
+	b=S35qwodVcAS7jAamQWEuny1k2i7yPyokh7efZ/63zRKw9sHqykiBxh04OLtiP8/m+BIo
+	 otLoDZ1E6fnPs+/8PcZQgmVaLcpnflNCAPrxthWWSuRQnZtFlgClr9TDrEMJ2Vy1kBEhS
+	 ZcFshjggK6xdJq1o/Q3upinaHcfSQ7bnoc1A75HmUbt6zk3BXsGjPyVUZVly7+XRidhRj
+	 m+BG7oTAe1hjf4w6/oQxTI84GRdmb8MIL6b9TdDA+ZkSBZCSYJB0Vuqh3bxFX1qKl5cX1
+	 Ih/uRrLp+MSI9ET+JNTiCkHEVNpMWKpI8ErEjQ5Ip4dNUyltdFIzBgCTpNdU9jxFqDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWtFRfGO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZCL7Q8U8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C397606A333;
-	Mon,  7 Dec 2026 21:31:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E3C606A31C
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 21:32:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWtFRfGO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A55B1F00A04;
-	Mon,  7 Dec 2026 21:31:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZCL7Q8U8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DC171F00936;
+	Mon,  7 Dec 2026 21:32:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679071;
-	bh=OB2EOy9EOYbIgCpH9TE0eRVvg/2imXqQZpzOs9udzW0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aWtFRfGOr1/q3lE/Jb7QGvBPin7t5e7FQrYOt1D9y8gqllFBc7R5DLTEhaCkVQPzE
-	 PlnuXdq3lIubbjyoLDvCh3lM4rcVLxnpfz9xJxA1kJhemZgB4tHw8lNVa1BGqT88gh
-	 E+AhLnc7oo4nluUYsLYEn1kTzVQ8Cmt8OPIKarSTbpu+5k+QSpkNeYK/1yTD+vjQwH
-	 aMDDvTzNmeY2YMoIklJ/9rOmjokL/qQlSSLDYixYorUCP8kTlU5NNx3PoTEzdlhv9h
-	 4wpaQdtSn/VEAjIUXvh70JdCoc+JncvaS8iybN8PcNfjh/+QsjwYh+C9buyw/uEOzm
-	 xSPpgusUL1+wQ==
-Date: Mon, 7 Dec 2026 15:31:09 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Demeter Barna <me@fromdisposition.org>
-Cc: Bjorn Andersson <andersson@kernel.org>, devicetree@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: vendor-prefixes: Add Razer
-Message-ID: <179667906892.3387588.12972633742391953246.robh@kernel.org>
-References: <20261130-razer-edge-v1-0-7cc9274057ab@fromdisposition.org>
- <20261130-razer-edge-v1-1-7cc9274057ab@fromdisposition.org>
+	s=k20260515; t=1796679138;
+	bh=H2dwat+ytUuCRbe2eaXRERii5vOr0ZYX0api8vpZigc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZCL7Q8U8I/kglEO844PE8Gq0+PJpIPTxZEOL8yKSGKA7rj6qfFPij5umzorQQiN8N
+	 uVzO4GnQ9csSsGhG75cj0ylnekcH0Tiq/FnANA5znWRiousHhXe4Agk0f1cjlU0Sc7
+	 DyBCiC3F0IP9OCusIOIrN+mHDpXNM874WC+b0mLqYr2Y9L89MjwskFPXcIQ0Zs6cp9
+	 uN4mkd0qR9KlAYcwEWzP766S4/lCTSCGmNOW84pRAMWWw9XK7QCaanDNzeMV8lJcFt
+	 afVo8PS33RKMZ78xb6VrlBN+TDgBaO5Wt+bBMzIpXm9o/ARAO7cKZVsIIBVg/epUn5
+	 DsTy871d4CwSw==
+Message-ID: <sashiko-outbox-255170@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 2/3] ARM: dts: BCM5301X: Archer C9 v1: enable gmac2
+ alongside gmac0
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rosen Penev" <rosenp@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207210426.70691-3-rosenp@gmail.com>
+References: <20261207210426.70691-1-rosenp@gmail.com>
+ <20261207210426.70691-3-rosenp@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 21:32:17 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,20 +60,67 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-razer-edge-v1-1-7cc9274057ab@fromdisposition.org>
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ARM: dts: bcm4709-tplink-archer-c9-v1 leaves gmac0 and gmac2
+  disabled
+--
 
-On Mon, 30 Nov 2026 05:59:42 +0000, Demeter Barna wrote:
-> Razer Inc. makes gaming hardware, including the Razer Edge handheld.
-> 
-> Signed-off-by: Demeter Barna <me@fromdisposition.org>
-> ---
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  1 file changed, 2 insertions(+)
-> 
+commit 5163cec4865c19209e490bd47970cf9571018178
+Author: Rosen Penev <rosenp@gmail.com>
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+ARM: dts: BCM5301X: Archer C9 v1: enable gmac2 alongside gmac0
 
+This commit adds an nvram node for the Archer C9 v1, assigns MAC address
+nvmem cells to the wan port, gmac0, and gmac2, and enables switch port 8
+while dropping status =3D "okay" from gmac0.
+
+> diff --git a/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts b=
+/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts
+> index bedd0b2219d8b..71522b1c5e3de 100644
+> --- a/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts
+> +++ b/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts
+
+[ ... ]
+
+> @@ -148,13 +160,15 @@ port@4 {
+>  		port@7 {
+>  			status =3D "disabled";
+>  		};
+> -
+> -		port@8 {
+> -			status =3D "disabled";
+> -		};
+>  	};
+>  };
+> =20
+>  &gmac0 {
+> -	status =3D "okay";
+> +	nvmem-cells =3D <&et0macaddr 0>;
+> +	nvmem-cell-names =3D "mac-address";
+> +};
+> +
+> +&gmac2 {
+> +	nvmem-cells =3D <&et0macaddr 1>;
+> +	nvmem-cell-names =3D "mac-address";
+>  };
+
+[Severity: Medium]
+Does removing status =3D "okay" from gmac0 and omitting it on gmac2 leave
+both Ethernet controllers disabled at this commit?
+
+At this point in the series, arch/arm/boot/dts/broadcom/bcm-ns.dtsi still
+sets status =3D "disabled" on gmac0 and gmac2.  Because bcma_register_devic=
+es()
+skips disabled nodes, neither interface probes and dsa_port_parse_of()
+returns -EPROBE_DEFER indefinitely, breaking networking during bisection.
+
+Commit "ARM: dts: BCM5301X: enable gmac0 alongside gmac2" later in the
+series drops status =3D "disabled" from bcm-ns.dtsi.  Ordering that patch
+before this one, or keeping status =3D "okay" on gmac0 and gmac2 until then,
+would keep the series bisectable.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207210426.7069=
+1-1-rosenp@gmail.com?part=3D2
