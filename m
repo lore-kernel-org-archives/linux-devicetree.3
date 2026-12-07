@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.32.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632970;
-	b=XTKj7ItuG3o281z3yhw7UiD3J+au9+jVUiDhtlI2h1Y6HHzddY5d0HcOL2UuCAsvm7CF
-	 zN9b8AZRj0KVF9JGL2C/v0KSbc1/tkSQtMaKogeX6/O+DKcLt1L8E0tAlPGy8E7tA3mnF
-	 wi+3KF38mi3Tvj2bB9IAKUiQ5KEDqtKh5a1Kd8SZXXyOaOwuL/IpXcfXpINJdWYCf4C19
-	 VcVmoR8w4UGVeHbhWOz5cTxaIH6+gMlaC/caNPvh0ldlXO4bHd18lfPkZnX+aR3eo+e1X
-	 aD19fALO91Gbbmb9dIJeO6QzBPAJwMmVOQ/gx9RaEmHAbrkcOb3RFwDoKXj79tviC+g==
+	t=1796632992;
+	b=JH9K8w80QZjRoGHJz307SWgS+AKHM6FCEZ7qlDxcWV/Zy8jcdNv0mSAQchka2PvvyJCS
+	 2mFtfsFo25FNt9sFX6ixegSu71e93BuJW8UOCf175APdpSE4mQ99Zr8cdzugqRhuyOYSX
+	 g3joKXQwihT6zy+KV+Sf6xer5B+D15yRqnA08Z1WsO9tGms713eJrxM1VF0v0LjW5sxjr
+	 thZQeCS5VwnMfF17On80Ghj09xXqnazlkEBZ29oiep0RNJ2NdFdkhPzdq+GW1kdBIye3j
+	 JDn4FeQG7nm35XaFrlaiN5ZlJeNNEPEqwPEESZFQDw4u6ggNGnaGOr/vlKNnp9WrC+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632970;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Epj3m0UFsbcX5FnYL7uKxNt28vlglfsqqDYFia7E6Jw=;
-	b=RoHMBUuaLmCDw7xTZV4MDfmS25G0EKPuCO/8G3YAnInGPVWXt5zjwEAWnk07Ln7adBOd
-	 vmvHuTApBap3yMXcOcajj1LjL8pJQkYmpsoFyoMncpCLNqJ+LevscL2VNAGak2ymvrH7U
-	 rll3QTlW2pmXiJVCQ1tU1f5SVtEbSSMYIw+HB1pOQPox7VtexdeR4tTxwYjZ+uoy7B9y1
-	 LLhp6OnWwvQ2zekFZ6MRd78FXPGwJ4g09mfHAm/ZZLNFoB6ENZ8ea0/uWwAzqGe4moTku
-	 dTAPrtFzgzUsikDmPhEvueFllF0Ve46wbT94GqBeBEkd+ISmn0oIg3p0GDbDaO71HtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632992;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=CvorHalilgAx+lg10Oa354xPmysH2QLh27FIxKGjFYI=;
+	b=WRqpJILwPknGJmEQvBIwWWU2GmZQnPNn8YmDNSQ/aAsEMYYrrL2YEfW4KyXdovtZVnB/
+	 qB7pDOYEf+B7Aqcf/kbB0blwegNG6btWcgK6V29dqNzg02fFHE04/lZlnQPcQuP1PYwQh
+	 kil9r0EC3tOBxwqnWizHXeTk1eygWesq9W+5HKoXZnx6F+uRy7mzaSOL+xyj0KsYVVS9Y
+	 R9FRoytp8quk9PqOlu3xTpbd8rZh6lZdqdglvvkmmcfNwRd1Ng+wyRUDFfRCfQc/+KmIm
+	 NiU1aW1kPi+h6Wu34baHmyHB0iUMybtmQqsNeY9eEv+FQzQ9kxqmLN+u98jbIv1KViw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KE5/UYJ4";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=yeah.net;
+	spf=pass smtp.mailfrom=yeah.net;
+	dkim=pass header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b="A7d04IN/";
+	arc=none smtp.remote-ip=220.197.32.18
+Received: from mail-m16.yeah.net (mail-m16.yeah.net [220.197.32.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 619BC606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 08:42:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA07E606A31F;
+	Mon,  7 Dec 2026 08:43:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA07E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yeah.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yeah.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KE5/UYJ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C177D1F00A07;
-	Mon,  7 Dec 2026 08:42:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796632969;
-	bh=Epj3m0UFsbcX5FnYL7uKxNt28vlglfsqqDYFia7E6Jw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KE5/UYJ4XSMLg1ktWRaBU2DTDycJsaz+N5erfvs5jeLNt47vbuqYcacVyR8hUce7m
-	 LFtSl5fSNnctTVYjKeadmSwF+SgIz5EvPMRgcK+Jd1yXZ6kPl3hjwnxFDBIcYsPman
-	 xTsoNAd2Zb7sfzGP8hAhjXRt+Kg1VJ7OPmZsdhTRZaeh5kfjQEFAzNr5hx2x/zdd14
-	 EOvrhKsU6UB/ji+d4kP7PPXd0K75WkJDj9JwFTd2CBZg3yxYyXrNFm1FB6Md6x0i1P
-	 LYyWB0KJNuSiX30IRIMToHuattTtlfUIX9dw/ecaZmxf2jLx4ZTAR58h/7kzicdIp6
-	 Ib1fI+JHiw+bw==
-Message-ID: <sashiko-outbox-253607@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 15/22] ARM: dts: samsung: exynos3250-artik5: sort all
- nodes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Henrik Grimler" <henrik.grimler@axis.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-exynos-arm-cleanup2-v1-15-d703c6e16ec3@grimler.se>
-References: <20261207-exynos-arm-cleanup2-v1-0-d703c6e16ec3@grimler.se>
- <20261207-exynos-arm-cleanup2-v1-15-d703c6e16ec3@grimler.se>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 08:42:49 +0000
+	dkim=pass (1024-bit key) header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=A7d04IN/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yeah.net;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Cv
+	orHalilgAx+lg10Oa354xPmysH2QLh27FIxKGjFYI=; b=A7d04IN/FX9HocaTkb
+	GWArjwMH69pSMkPPzJM+6+YtWQidT0ytWTGvFppxwl8dEF6lRgZ8MRA+3+vqzbPh
+	TG2fuDxWz/m9rAPZCKJ2xt0OQUbeDtK7B90LEe3jdNkaGehc5WzD+3oh8evbyJwq
+	XMgc4MmqF1YeL/RPTeJy04KmQ=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with UTF8SMTPA id Ms8vCgD3D6BfcRZrn6YSBg--.38288S2;
+	Mon, 07 Dec 2026 16:42:08 +0800 (CST)
+From: wenswang@yeah.net
+To: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux@roeck-us.net,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org
+Cc: devicetree@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Wensheng Wang <wenswang@yeah.net>
+Subject: [PATCH 1/2] dt-bindings: hwmon: Add MPS mpq8746
+Date: Mon,  7 Dec 2026 16:42:01 +0800
+Message-Id: <20261207084202.1430938-1-wenswang@yeah.net>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261207084012.1430605-1-wenswang@yeah.net>
+References: <20261207084012.1430605-1-wenswang@yeah.net>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,28 +70,37 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:Ms8vCgD3D6BfcRZrn6YSBg--.38288S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7JryrXF15Zw1rGFWfJr4Dtwb_yoWfWrX_Cw
+	1xZw1qkrykJF1S9anIkrs7JF1UX3WIkF48Cw1ktF4ku34S9FZIgF9Yy343J34xWF4xur15
+	uF9agrZ5uwnrGjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
+X-CM-SenderInfo: 5zhq24xdqjq5hhdkh0dhw/1tbiNQHUeWsWcWHXAwAA3g
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ARM: dts: samsung: commit message refers to rinato instead of
-  artik5
---
+From: Wensheng Wang <wenswang@yeah.net>
 
-commit 28e6e676f212558f151003961a2f1fb7acaf6e8d
-Author: Henrik Grimler <henrik.grimler@axis.com>
+Add support for MPS mpq8746 controller.
 
-ARM: dts: samsung: exynos3250-artik5: sort all nodes
+Signed-off-by: Wensheng Wang <wenswang@yeah.net>
+---
+ Documentation/devicetree/bindings/trivial-devices.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-This commit sorts nodes in arch/arm/boot/dts/samsung/exynos3250-artik5.dtsi
-by reg address or alphabetically by name.
+diff --git a/Documentation/devicetree/bindings/trivial-devices.yaml b/Documentation/devicetree/bindings/trivial-devices.yaml
+index a8b2b9deade4..70682b37c684 100644
+--- a/Documentation/devicetree/bindings/trivial-devices.yaml
++++ b/Documentation/devicetree/bindings/trivial-devices.yaml
+@@ -369,6 +369,8 @@ properties:
+           - mps,mp9945
+             # Monolithic Power Systems Inc. digital step-down converter mpq82d00
+           - mps,mpq82d00
++            # Monolithic Power Systems Inc. digital step-down converter mpq8746
++          - mps,mpq8746
+             # Murata D1U74T-W power supply unit
+           - murata,d1u74t
+             # Temperature sensor
+-- 
+2.25.1
 
-> Nodes should be sorted by reg address, or alphabetically by name in
-> the absence of a reg. Move around rinato's nodes to achieve it.
-
-[Severity: Low]
-Should "rinato's" here be "artik5's" instead?  This commit only modifies
-arch/arm/boot/dts/samsung/exynos3250-artik5.dtsi.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-exynos-arm=
--cleanup2-v1-0-d703c6e16ec3@grimler.se?part=3D15
