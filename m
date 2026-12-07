@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609494;
-	b=jfmqW5VR/uRCj+T6j1896q3Zot26+QOOqQw6XSX20t8Yzl5QSzW2thC0TBAyOsMhkxZ+
-	 1ubwx7l0ADLLB8crcQnF/kjfHSFbVvYzZv6/Sz4gggrprTem9e+YCqQOukyZjAEwx2g+F
-	 1ahSLiH59z+TW5gHKMnsnZaTlRctSkSxOIDnPKp9vIB5PIpmrCjvlZVp7Ty2IzJtG3pLZ
-	 qmm7XwW4zDN1rQpyUuOeSmSfz/jGbuQkdTJyP7uScJ9Gi25jrxGaWi0HR+b6mL57TZQzJ
-	 KW0ilfMEGjKB7Az6DxfgE1FY5PutAGKlvEATuJRRm/APsG4jDa86IuuJUYDEemMLTIQ==
+	t=1796609526;
+	b=vjkDsjPZeUiDsSgRrXmX7vVg8E2GW0ZKY+1BPTmoiiKBWujHig/iSSO7XWasK/d5RWDb
+	 rYTxseHB+hNjJQTwOHPwJ+tAMnb2QcWHUnE3PvE/PFIIfBrHLYnKRk8rod45bRfyU63y4
+	 nhOBiKCPVjT1h2ei5BTZ/w6dcVFcFA39DMYR1POKGRlnUyORDnLUroVYKm4IuwsdnhPyA
+	 VqYTetyMal9Ak6aWfvAiE88qHhWio4aJtx4UA8A6bMkdN7hTcxtwbedIAdwaRWSuV2was
+	 jxs1H+1lpehBFWgpj7UTIX8EceqENaDgWfCPqeFmTx36g6aphBPqLMxs7lPLoQXlhYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609494;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=bUYgdNSZbkzbX20mYf7kmPnLthpv0QT6XL9O/2YjAw4=;
-	b=gwRvgr7HQNpNPAPoptOghx8Q/PSyDFMvzAOJhonL+b5ndKA2uAYsf7evRXYtzUfMpfG5
-	 plxPeZWjaPsi6va1YV1sh/ao2YEYiGTMwig7EdE89H7NaLhOYP9Kierwy5nJ0isnzjr9t
-	 P8HUoiPJqo75yfQDW/zHrmtU3yH6keQ1LrDJ0KP//XguO2jKOPQGAsMVqbJCL+4R5XGJr
-	 D2CWXRKcFmONv4dfrPhY6nZPxgtjkJn8iW6hHL3uyvFypjRqT4nR/KmGT1VtSyY85K7vX
-	 qCzP3NucQSSgmMaQuZT4t+JTPYLAEKnh7/UmYe3hifFUDQJ+f8j4lzjJnBJLrwNcQaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609526;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=88Sp0DiZWgCFtHgTAN1CdLg4BCU/0ZiNucpH4+AJ3EA=;
+	b=2QSAKF2dSKMU6MYOlv9iNrK8BdixUaCEJpD6rZX9Kx8REI02mDEcZ5N8ZDyTmKiuWKXf
+	 Sp0QYyX7pIMY4LrF//1XeangU8VyeO6MFnGlLvXcQKkj/aAyGKh40wQwa6D/7iz1TXj0i
+	 4qyUts8MCWz2s7of0+J19jE6iEdJmmXhFmbAe9LT05ZlXqvMSgzdEvKxMWiMuZPrbvfLa
+	 Dyo9E/Hehhey1L3S1+yTCTVirzLa03IplZypuHMpF70QlG/HngStTCUqb3152BX6N9D0h
+	 0LFGczSZ3wRkTNlbO6njaaYzEBPJDoxV42DK2WQKMW4m6XyXxQ5G7QI9opOsBAGAtzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lkvDDr96;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uqjJwwz7;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66FA9606A31F
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 02:11:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3678D606A31F
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 02:12:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3678D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lkvDDr96
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3F8D1F0093B;
-	Mon,  7 Dec 2026 02:11:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796609493;
-	bh=bUYgdNSZbkzbX20mYf7kmPnLthpv0QT6XL9O/2YjAw4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lkvDDr961CKLpU/JUfwpHpBCG8/lcuNKG/Yey0IIz3pCUJmMcJKJ8wxr5j6luQuXz
-	 SEPlHfk/msaBLeSAXaPDXnz9D86G3q4+5qLV5ZUu/e3eFEFJsQCKeNY0KslhU2H7aE
-	 iEERmEHcytkHBkygR847ipqE0KEFzDEzsLixCb8T+xqk6m0IyOH91NZTmXkRLyRpDJ
-	 7GBZaHkezFIp6lbfQq1Em/30LeANzhfPRr7BVWoe04/vT4pbdPwuZc9vdx7Nh20sRm
-	 w46id/5Qzz4Asv6BG7odxe3MPS6W6GvkB2zTlPdQyFblM5IPEwqCDHnWoSpU+fpeq7
-	 L6XhZeapwKeug==
-Message-ID: <sashiko-outbox-253109@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/5] spi: loongson: Add SPI-IO interrupt-driven
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Binbin Zhou" <zhoubinbin@loongson.cn>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <baf37aa092709a3f24139a756c7a20edeb9bab8d.1796607746.git.zhoubinbin@loongson.cn>
-References: <cover.1796607746.git.zhoubinbin@loongson.cn>
- <baf37aa092709a3f24139a756c7a20edeb9bab8d.1796607746.git.zhoubinbin@loongson.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 02:11:33 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uqjJwwz7
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-53664b4860bso30609671cf.1
+        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 18:12:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796609524; x=1797214324; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=88Sp0DiZWgCFtHgTAN1CdLg4BCU/0ZiNucpH4+AJ3EA=;
+        b=uqjJwwz7G1MmjprQehNX8ABS/oPp+NOB7Um3D4FQm6vOx56xGpwCw9o4BU2KYX/MsY
+         SQqkgj/VWKp3Yb34r5ZccpAcLa35M6YfXjsOUgftAcymLYjTyRx2C5m/x0D0aZSARJTN
+         jG7qOZSIcVXkNTMItJnCQng72eSBIPrdNtNYfEqWCKeq9ngITgusNAAHG8KlbCZ4zaXy
+         ndJPyobL1phMcFw3BKVSmCE3ne5lV6QumNXQ+JV1RSke4F6/YruhpjsV/o/FUZm6P3gE
+         aNmCjb91W6umd+WFSG6gIw/GWrjnv85MiMcQQT3OiedGkPqgRJ7OPryTCv6YgcjqjTVf
+         y+7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796609524; x=1797214324;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=88Sp0DiZWgCFtHgTAN1CdLg4BCU/0ZiNucpH4+AJ3EA=;
+        b=i5imOfNHCWgS/kX2mRQD5q0vILoXg3iSuzUc4VglhwXThHgLhq0l7mcK2/ZhBs0uI6
+         kzhaFppBpYwhlcvfCFQvgKovGHLvDBp1BkhJ8nry9LBcW1kMIlUZLi60nD0Q0q6seWvK
+         tzncqn6gwCpjcuuIEZCP/roWFJsv95nm1sCD+8leG3/wFe4Z6OEs0uMSLXjBCPec7uQA
+         fsK3S93lju4ihfVnIEn95Ht6OsKg8Uugp97APBP25JPq7kEHgvE2NDq6Y9kO5nl4lxDP
+         1r1KciahVYBpgh8SXF2Xb1lDC+0KreGFxW+Vpk88hobCiX7k5mlWHlbXupcm9C48l+xx
+         dOAQ==
+X-Forwarded-Encrypted: i=1; AL+hErEeWUfrqmwA8TnrFdrvVR0ae4wnOyDediKMQ1lsCUzzxJ9mduWvo72NgnRGuJKXSckjTrgVVXCyuTv/@vger.kernel.org
+X-Gm-Message-State: APuU4Z/mHVKbZGr2xNSjv6WR8MjEnbzuyn3ccyivvzkuhZwdlsOxDm2v
+	dimXkICxjWRIZF/HQu81sfvzbkdwljngoqhVcfgDf0sxH/ToOqnqJRlq
+X-Gm-Gg: AZFdTZf9P79eXHYXQaCanLHSHEgZbYckTYqXz8V6yXu4RmcmiVPYulk168bF/wXsrwL
+	C+6zL2di6ZMzCUgSXNBzWqUBVGrjtHrsVdUSuBB2wKmjYixeTG1i4YrN+wBJRD/Y/wSicgJho47
+	u2vMyRh+X9y4JDd6e9ZQ+Ofi6GA5TAWz61usJE64TdD7XW//FyBFxkRenrHHm8NJC6czF7uUYDT
+	8Zp4j0JCY3Zd91TPov7M4SbkCoDJFZMY1lfLZE4xWuy/nGqRNEFdaS8Od1wWN6vojUMXZ7qvuVZ
+	5eHj6FIXfwZToh1YvMeHMwFcv8FqPg2sz/pbjXhvarXGNFxJ9s8BnJxfHvo2zM7JtjyhAfmjk9U
+	N91h8owbarQs4l6K7KTz+c8rfPv+RHNgvTBsSIg4B7Xdu8eCJIfb9NtZ2mJYHhU4riF1JBWrIo4
+	WbEWPB4nHsFmAVwawwjULwcRKx4jDAWEPW6ph8pJyeS9HxLl/jh9iNDGiXVFTjEyiyfNqF6yVaS
+	mCb1Hl9TpMajUuN/7RAJ33E47FBEJFcHgyb+q/uoVcjtuac8J2szoQq1t7yP6JcXFSli0ZNfMT/
+	kamgOQSjtugrM0rfMgx13aL40mcwV3zkVbOOX8Krl/mpdAoHm9DjBKR961F3qorJrxQUPbbzlL8
+	cvWY6IOX+gzcoz2i89RERyLmdnmUfPDjwaJnguKnNL1iILsmaezoC
+X-Received: by 2002:a05:622a:5e1b:b0:55d:666e:48fa with SMTP id d75a77b69052e-55e38956749mr136128051cf.23.1796609524184;
+        Sun, 06 Dec 2026 18:12:04 -0800 (PST)
+Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05b381asm77871046d6.41.2026.12.06.18.12.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 18:12:03 -0800 (PST)
+Message-ID: <77265beb-a687-4f18-a757-a091e96fe614@gmail.com>
+Date: Sun, 6 Dec 2026 21:12:02 -0500
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,223 +92,113 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] arm64: dts: qcom: Add X1P64100 dtsi with fused-off
+ cores removed
+To: Dale Whinham <daleyo@gmail.com>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261206-sp11-x1p-10core-v2-1-31a62d0eb508@gmail.com>
+Content-Language: en-US
+From: Haipeng Lin <jimmie.lin@gmail.com>
+In-Reply-To: <20261206-sp11-x1p-10core-v2-1-31a62d0eb508@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] spi: loongson: loongson_spi_io_unprepare_message() breaks
-  keep_cs
-- [High] spi: loongson: CFG1 CPOL/mode programmed after CS is already
-  asserted
-- [High] spi: loongson: error IRQs left enabled on completion in irq
-  handler
-- [Medium] spi: loongson: probe leaves CFG1 and frame_bytes
-  uninitialized
-- [Medium] spi: loongson: unbounded SR2.RXFLV poll loop in
-  loongson_spi_io_drain_rx()
-- [Low] spi: loongson: loongson_spi_io_cfg_write() kernel-doc
-  contradicts code
---
-
-commit c8789a948f09f401f787d1a110ba38a7efd8a7d0
-Author: Binbin Zhou <zhoubinbin@loongson.cn>
-
-spi: loongson: Add SPI-IO interrupt-driven driver
-
-This commit adds a platform driver for the Loongson-2K0300 SPI-IO
-controller supporting 8/16/32-bit words, SPI modes 0-3, LSB-first,
-programmable clocking, hardware chip select, and interrupt-driven FIFO
-batch transfers.
-
-> diff --git a/drivers/spi/spi-loongson-io.c b/drivers/spi/spi-loongson-io.c
+On 12/6/26 9:28 AM, Dale Whinham wrote:
+> X1P64100 is a 10-core binning of hamoa: the last core of clusters 1 and
+> 2 (MPIDR 0x10300 and 0x20300) is fused off. The Surface Pro 11 LCD MADT
+> marks these two GICC entries as disabled, and booting them via PSCI
+> fails:
+> 
+>   psci: failed to boot CPU7 (-22)
+>   psci: failed to boot CPU11 (-22)
+> 
+> They also show up in the cpufreq policies' related_cpus.
+> 
+> Add an x1p64100.dtsi on top of hamoa.dtsi that drops cpu7, cpu11, their
+> idle power domains and their cpu-map entries, and use it for the
+> Surface Pro 11 LCD. Label the two cpu-map entries in hamoa.dtsi so they
+> can be deleted by reference.
+> 
+> Signed-off-by: Dale Whinham <daleyo@gmail.com>
+> ---
+> Changes in v2:
+> - Label the cpu-map core nodes in hamoa.dtsi and delete them by
+>   reference instead of by path (Konrad)
+> - Link to v1: https://patch.msgid.link/20261121-sp11-x1p-10core-v1-1-5fed8ce846c7@gmail.com
+> ---
+>  arch/arm64/boot/dts/qcom/hamoa.dtsi                    |  4 ++--
+>  arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali.dts |  2 +-
+>  arch/arm64/boot/dts/qcom/x1p64100.dtsi                 | 14 ++++++++++++++
+>  3 files changed, 17 insertions(+), 3 deletions(-)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/hamoa.dtsi b/arch/arm64/boot/dts/qcom/hamoa.dtsi
+> index 48f47aa6ba3c..02e1e2c80c3d 100644
+> --- a/arch/arm64/boot/dts/qcom/hamoa.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/hamoa.dtsi
+> @@ -250,7 +250,7 @@ core2 {
+>  					cpu = <&cpu6>;
+>  				};
+>  
+> -				core3 {
+> +				cpu_map_cpu7: core3 {
+>  					cpu = <&cpu7>;
+>  				};
+>  			};
+> @@ -268,7 +268,7 @@ core2 {
+>  					cpu = <&cpu10>;
+>  				};
+>  
+> -				core3 {
+> +				cpu_map_cpu11: core3 {
+>  					cpu = <&cpu11>;
+>  				};
+>  			};
+> diff --git a/arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali.dts b/arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali.dts
+> index d96202e2afc6..cbe2c1a4adc8 100644
+> --- a/arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali.dts
+> +++ b/arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali.dts
+> @@ -5,7 +5,7 @@
+>  
+>  /dts-v1/;
+>  
+> -#include "hamoa.dtsi"
+> +#include "x1p64100.dtsi"
+>  #include "x1-microsoft-denali.dtsi"
+>  
+>  / {
+> diff --git a/arch/arm64/boot/dts/qcom/x1p64100.dtsi b/arch/arm64/boot/dts/qcom/x1p64100.dtsi
 > new file mode 100644
-> index 0000000000000..fc4c624279a70
+> index 000000000000..6f3ffdcaf246
 > --- /dev/null
-> +++ b/drivers/spi/spi-loongson-io.c
-
-[ ... ]
-
-> + * The caller must ensure that no transfer is active. In normal SS mode
-> + * ss_o =3D !SPE, so callers must also ensure CS is deasserted; toggling=
- SPE
-> + * while CS is active glitches the CS line.
+> +++ b/arch/arm64/boot/dts/qcom/x1p64100.dtsi
+> @@ -0,0 +1,14 @@
+> +// SPDX-License-Identifier: BSD-3-Clause
+> +/*
+> + * Copyright (c) 2026 Dale Whinham <daleyo@gmail.com>
 > + */
-> +static void loongson_spi_io_cfg_write(struct loongson_spi_priv *priv, u3=
-2 reg, u32 val)
-> +{
-> +	u32 cr1 =3D loongson_spi_readl(priv, LOONGSON_SPI_IO_CR1_REG);
-> +	u32 cr1_off;
 > +
-> +	if (cr1 & LOONGSON_SPI_IO_CR1_SPE) {
-> +		/*
-> +		 * (SPE=3D0, SSREV=3D!R) yields the same CS level as (SPE=3D1, SSREV=
-=3DR),
-> +		 * so the chip-select line does not move across the two CR1 writes.
-> +		 */
-> +		cr1_off =3D (cr1 & ~LOONGSON_SPI_IO_CR1_SPE) ^ LOONGSON_SPI_IO_CR1_SSR=
-EV;
-> +		loongson_spi_writel(priv, LOONGSON_SPI_IO_CR1_REG, cr1_off);
-> +	}
-
-[Severity: Low]
-This isn't a bug, but the kernel-doc comment above
-loongson_spi_io_cfg_write() contradicts the implementation right below it
-and the comment on loongson_spi_io_update_state().  Because cr1_off flips
-SSREV in lockstep with clearing SPE, toggling SPE does not glitch CS while
-it is active.
-
-[ ... ]
-
-> +static void loongson_spi_io_drain_rx(struct loongson_spi_priv *priv)
-> +{
-> +	while (FIELD_GET(LOONGSON_SPI_IO_SR2_RXFLV,
-> +			 loongson_spi_readl(priv, LOONGSON_SPI_IO_SR2_REG)))
-> +		loongson_spi_io_read_dr(priv);
-> +}
-
-[Severity: Medium]
-Can this loop hang indefinitely if the controller is wedged or an MMIO read
-returns all-ones?
-
-loongson_spi_io_drain_rx() is called from loongson_spi_io_prepare_message()
-and on timeout recovery via loongson_spi_io_handle_err() ->
-loongson_spi_io_reset_state().  If SR2.RXFLV stays non-zero after a
-transfer timeout, the SPI message pump will spin forever here.  Since the
-RX FIFO is only four bytes deep, bounding the loop to a small iteration
-count or timeout would prevent a hang.
-
-[ ... ]
-
-> +static void loongson_spi_io_update_state(struct spi_device *spi, struct =
-spi_transfer *t)
-> +{
-> +	struct loongson_spi_priv *priv =3D spi_controller_get_devdata(spi->cont=
-roller);
-> +	u8 bits_per_word =3D spi->bits_per_word;
-> +	u32 brint;
+> +/* X1P64100 is a binned hamoa with the last core of clusters 1 and 2 fused off */
+> +#include "hamoa.dtsi"
 > +
-> +	if (t && t->bits_per_word)
-> +		bits_per_word =3D t->bits_per_word;
-> +
-> +	if (t && t->speed_hz) {
-> +		brint =3D loongson_spi_io_calc_brint(priv, t->speed_hz);
-> +		if (priv->brint !=3D brint)
-> +			loongson_spi_io_set_clk(priv, brint);
-> +	}
-> +
-> +	if (((spi->mode ^ priv->mode) & (SPI_MODE_X_MASK | SPI_LSB_FIRST)) ||
-> +	    priv->bits_per_word !=3D bits_per_word)
-> +		loongson_spi_io_set_mode(priv, spi->mode, bits_per_word);
-> +}
+> +/delete-node/ &cpu_map_cpu7;
+> +/delete-node/ &cpu_map_cpu11;
+> +/delete-node/ &cpu7;
+> +/delete-node/ &cpu11;
+> +/delete-node/ &cpu_pd7;
+> +/delete-node/ &cpu_pd11;
+> 
+> ---
+> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+> change-id: 20261121-sp11-x1p-10core-ece30a046de5
+> 
+> Best regards,
+> --  
+> Dale Whinham <daleyo@gmail.com>
 
-[Severity: High]
-Won't programming CFG1 here toggle SCLK while chip select is already
-asserted?
-
-In drivers/spi/spi.c, spi_transfer_one_message() calls spi_set_cs() before
-invoking transfer_one().  Because loongson_spi_io_update_state() is only
-called from loongson_spi_io_transfer_one() ->
-loongson_spi_io_setup_transfer(), the first transfer to a Mode 2 or Mode 3
-device (or any CPOL change between messages) writes CFG1.CPOL after CS is
-active.  That idle-clock transition clocks a spurious SCLK edge into the
-selected target and shifts the bit stream.
-
-Programming the device-scoped mode bits (CPOL, CPHA and LSB_FIRST) in
-loongson_spi_io_prepare_message() would set SCLK polarity before CS is
-asserted.
-
-[ ... ]
-
-> +		if (priv->remaining =3D=3D 0) {
-> +			loongson_spi_update_bits(priv, LOONGSON_SPI_IO_IER_REG,
-> +						 LOONGSON_SPI_IO_IER_EOTIE, 0);
-> +			loongson_spi_update_bits(priv, LOONGSON_SPI_IO_CR1_REG,
-> +						 LOONGSON_SPI_IO_CR1_CSTART, 0);
-> +			priv->xfer_ret =3D 0;
-> +			complete(&priv->xfer_completion);
-> +		} else {
-
-[Severity: High]
-Should the normal completion path mask all interrupts in IER instead of
-only clearing EOTIE with an unlocked read-modify-write?
-
-Leaving LOONGSON_SPI_IO_IER_ERR_MASK enabled and priv->xfer_mode set to
-XFER_INTERRUPT across complete() opens several races between the hardirq
-handler and process context:
-
-CPU0 (transfer_one_irq)           CPU1 (<hardirq>)
-wait_for_completion_timeout()
-  [times out]
-                                  loongson_spi_io_irq_handler()
-                                    readl(IER) -> EOTIE | ERR_MASK
-loongson_spi_writel(IER, 0)
-                                    writel(IER, ERR_MASK)  <-- re-arms ERR
-synchronize_irq()
-
-Even without a timeout, error IRQs stay armed between transfers in a
-multi-transfer message.  An error IRQ arriving after complete() or during
-the next transfer's setup races on CR1 and priv->xfer_ret, and can have its
-IER =3D 0 overwritten by the RMW in loongson_spi_io_transfer_one_irq().
-
-If an EOT IRQ then runs while priv->remaining is 0, subtracting
-priv->batch_size underflows unsigned priv->remaining and accesses past
-rx_buf and tx_buf.  Also, an error IRQ arriving while priv->xfer_mode is
-XFER_IDLE clears SR1 without masking IER_ERR_MASK, risking an IRQ storm.
-
-Writing 0 to IER and setting priv->xfer_mode to XFER_IDLE before complete()
-(and checking priv->remaining >=3D priv->batch_size) would close these race=
-s.
-
-[ ... ]
-
-> +static int loongson_spi_io_unprepare_message(struct spi_controller *ctrl,
-> +					     struct spi_message *msg)
-> +{
-> +	struct loongson_spi_priv *priv =3D spi_controller_get_devdata(ctrl);
-> +
-> +	loongson_spi_io_reset_state(priv);
-> +
-> +	return 0;
-> +}
-
-[Severity: High]
-Does calling loongson_spi_io_reset_state() here break xfer->cs_change
-(keep_cs) across messages?
-
-loongson_spi_io_reset_state() calls loongson_spi_io_reginit(), which
-unconditionally sets LOONGSON_SPI_IO_CR1_SSREV and drives hardware CS high
-(deasserted).  When the last transfer of a message sets xfer->cs_change,
-spi_transfer_one_message() intentionally keeps CS asserted across
-unprepare_message() and leaves ctlr->last_cs pointing at that target.
-
-On the next message to the same device, spi_set_cs() sees that
-spi_is_last_cs(spi) is still true and returns early without calling
-loongson_spi_io_set_cs(), so the entire subsequent message runs with
-hardware CS deasserted.  Running loongson_spi_io_reset_state() here also
-performs unnecessary MMIO writes on every message by reprogramming CFG3
-and CR2 thresholds.
-
-[ ... ]
-
-> +	loongson_spi_io_reginit(priv);
-> +	loongson_spi_io_set_clk(priv, loongson_spi_io_calc_brint(priv, host->ma=
-x_speed_hz));
-> +	loongson_spi_writel(priv, LOONGSON_SPI_IO_IER_REG, 0);
-> +	loongson_spi_writel(priv, LOONGSON_SPI_IO_SR1_REG, LOONGSON_SPI_IO_SR1_=
-CLEAR_MASK);
-
-[Severity: Medium]
-Should probe initialize CFG1.DSIZE and priv->frame_bytes before registering
-the controller?
-
-devm_spi_alloc_host() leaves priv->frame_bytes at 0, while
-loongson_spi_io_prepare_message() calls loongson_spi_io_drain_rx() ->
-loongson_spi_io_read_dr() before the first transfer_one() ever calls
-loongson_spi_io_set_mode().
-
-If stale RX FIFO data is present after probe, loongson_spi_io_read_dr()
-falls into its default branch and issues a 32-bit readl() regardless of the
-hardware DSIZE width, which can fail to drain the FIFO properly.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796607746.gi=
-t.zhoubinbin@loongson.cn?part=3D3
+Tested-by: Haipeng Lin <jimmie.lin@gmail.com> # Surface Pro 11 (LCD, X1P-64-100)
