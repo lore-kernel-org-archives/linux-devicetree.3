@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678932;
-	b=RfNmyYJiAjw8AmbXF+Pb6BZtSMcHrhLaToiXFvqYU6XW/lL3yWYC/Rf8Mg+bO+sjaT9H
-	 DHWNrhMNXsrCC+NnVOY7OfJai1mOFRDReHUzt106LL/LtZVfiUqPCFbZZA4199GwXjKVh
-	 b/e6klDB6GeND82FX3REw4New1c9PtYjIsvvJJyyHaC9DQqScoYGwoUis9uOJM0ENxbWy
-	 90hXyeWg1P2co2k4tTHXyHSFXUWOrkip7To1jioIn2+I7dF6NMnicGr9GwuxBRtmRgE+a
-	 T8XuTFkCa0RiOW2hj7TSqpHxqN7GdJPB7WLrpHXpEfsqEnnfbc7GgR7jePRxHfsnqqQ==
+	t=1796679059;
+	b=SBs6Q6ws18+7y6wfmBGSZLKxdfxF0n/nNkZPItCAs5K5PCj/x4oT2WT1PoGcs+75x1eM
+	 D6qrIaCIw1wWMljAuXBcPohA7KCwIvUAlYXX06j6chPVTuOdSUx31E9UTnhVY3OMROZI7
+	 oAw9xOjGvT+ftna0T3vNbZ4OSkvs47zx8CW2Bog9xCV+se7bk7Z2/pqtvV8CoZQy/wBaX
+	 uJ5IGrL9DQ0FSyBSCTgWkMtSQ8tU1+jvuzT17E2DNjWognB1PULwPTu5oz143DvAsVHP0
+	 AYr+ANgm9Ww/caEbY/xGqPpLzkcf0Ed3XVEIYgOKR1OaUMViplIo5SQ/yh5Z3d6Qqjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679059;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/pfDbkUxPM0ciXAFpcx+C9j6wKqwasJ4fzWACWmtc74=;
-	b=Ej3htg4CImVa+ZAt6iEpKyZcMB9gD/OZdauA6MJc+M2MFC8YWWuSZI1s2203FsWVb/7P
-	 sPykYcz+KnzGVUv4wyByTZd8QHZ/mJWqpD52ZG086w76FkyxTwyUimeHFqid52v0E+n7G
-	 jmJbgspJHkWgE8qdRrO834LwuwqaUQFTSUXwBjTVmEbnHOx+tdOopk7WSC/miShNaKmXC
-	 Qv0q9Rk4TRM44lczyDOYChFSkeKMPZW1vBSzxIubXDl493S7iL3LUFPie/ig+XxEwb96y
-	 OCjnFCzcwkZ+Dz70YesB7go977qlIDy8Xmh2ss+TcNzNn019mrewStzgouy0YNrSmzw==
+	bh=rG9aHiVa/0YZnKARndnwBl9mLckPjRe3Y0IUh7CgphI=;
+	b=yJoZUe6BL2ipfQmW+KI3dragUUligEAXOpa8mkK42G+5aVLsCYMlf4/NcnZOmtyCRbaw
+	 wiQigwDKpyilG4PGd8Mr9lJBT0btdMTwcuT3qTG1eDtNVt4ZUAt/LhGSCYVj9dk7HDQJS
+	 SYVpjiGY1LcmzMfvdJtDPKot5aEOC5knQ4Sl3nVWHTnPGcvVnu1QXx4/aTF7IcwFvl2xe
+	 q2T17pjJHlW2Dw97dsr+ByhfTJ2g9IwMtYPYNfgg7bSbJh2XdUlOhLsedXA0Sp5+UdkHQ
+	 54MY/G1k/kEs2tK9epcN+9uqE32uJYJFqu0Hx0+jkLOtzD5CE298F0Jd8MQdY4IF7jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Atz4Y9ZN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxnIcYLU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20693606A687;
-	Mon,  7 Dec 2026 21:28:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4058C606A31C;
+	Mon,  7 Dec 2026 21:30:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Atz4Y9ZN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C18B1F00AC8;
-	Mon,  7 Dec 2026 21:28:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxnIcYLU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA4DA1F00936;
+	Mon,  7 Dec 2026 21:30:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796678931;
-	bh=/pfDbkUxPM0ciXAFpcx+C9j6wKqwasJ4fzWACWmtc74=;
+	s=k20260515; t=1796679059;
+	bh=rG9aHiVa/0YZnKARndnwBl9mLckPjRe3Y0IUh7CgphI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Atz4Y9ZNfeekRnpunFdTt6pYMcpMDQr2wFEVMy6ZAMzf5fDH4Loq0vurwfu+E0ElG
-	 V6ZqFJWm/bzGF7sdSkayS0Gp0hjxL6doawT0hjeE0WPY9ecYkO1RUqLx1mZi6sTxow
-	 JDjDRpzsd2E5VoAU7tE7Ger82Jqd2IfcGDHF62DhY/42o96yqxMYMIayXPY6w7rzOF
-	 YDCMdVi9DulaVak0kXGTzyAw8GME1uIpNxxi8sJHujb2AvQaWePUW/URs1+qPKnKBV
-	 5ABJ8D/tAW/djbcke8WQH/uni6k2dh8f3MCG+RfTiydAHleoS3Hzvq43itt8cfrFuV
-	 34vXSdMaPMjEQ==
-Date: Mon, 7 Dec 2026 15:28:49 -0600
+	b=bxnIcYLUphQJwP/GIIkVc5mxCvDr1eC4DyHcKlrA2dj4Z5QEe+ZkCtMEkFEfDeAnx
+	 gD4fTD0vE1ziHYWSyNYpbXJu8ex6ZuoBcrgewKOpnthXXOkp4PyfMAAqMnVYIP+vEM
+	 Z/anqSgakoMgK01p80zyYWu+9hGU2T9DvAphz3r/RKOhOfY5jPjJZ6ArcQ2bf9A8Pi
+	 yktBmlVFA5BIOdAHT6iFKYymRWnxfoq8a8WgDJaliM70xAqlrLsE394IHSWpjweQ4B
+	 uvGOzj4Kutr30+hj7iAlYQPVlz4Mm3NAjtmlrQEhbtDpAVhjh4KZM2AweAMP7NFELx
+	 Uekx/BA9hevmA==
+Date: Mon, 7 Dec 2026 15:30:56 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Christopher Hoover <ch@murgatroid.com>
-Cc: Lukasz Luba <lukasz.luba@arm.com>, devicetree@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	linux-rockchip@lists.infradead.org, Zhang Rui <rui.zhang@intel.com>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH 1/4] dt-bindings: rockchip-thermal: Add RK3308 compatible
-Message-ID: <179667892941.3383528.10936235327451818338.robh@kernel.org>
-References: <20261130060147.4048953-1-ch@murgatroid.com>
- <20261130060147.4048953-2-ch@murgatroid.com>
+To: Demeter Barna <me@fromdisposition.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/4] dt-bindings: arm: qcom: Document Razer Edge
+Message-ID: <179667905645.3387098.4875823832294884964.robh@kernel.org>
+References: <20261130-razer-edge-v1-0-7cc9274057ab@fromdisposition.org>
+ <20261130-razer-edge-v1-2-7cc9274057ab@fromdisposition.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,19 +63,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130060147.4048953-2-ch@murgatroid.com>
+In-Reply-To: <20261130-razer-edge-v1-2-7cc9274057ab@fromdisposition.org>
 
 
-On Sun, 29 Nov 2026 22:01:44 -0800, Christopher Hoover wrote:
-> The RK3308 has a TSADC with two channels, compatible with the RK3328
-> TSADC apart from the channel count.  It needs no GRF.
+On Mon, 30 Nov 2026 05:59:43 +0000, Demeter Barna wrote:
+> The Razer Edge (codename nicole) is a gaming handheld based on the
+> Snapdragon G3x Gen 1, an SM8350 derivative. It is sold as a 5G and a
+> Wi-Fi model.
 > 
-> Add the rockchip,rk3308-tsadc compatible.
-> 
-> Signed-off-by: Christopher Hoover <ch@murgatroid.com>
+> Signed-off-by: Demeter Barna <me@fromdisposition.org>
 > ---
->  Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml | 1 +
->  1 file changed, 1 insertion(+)
+>  Documentation/devicetree/bindings/arm/qcom.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
 
 Acked-by: Rob Herring (Arm) <robh@kernel.org>
