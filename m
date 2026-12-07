@@ -1,79 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796666695;
-	b=19OV9VfPutkrq0r/OA7gKn5+QNfkiHtTq1bB8Xckou+U33vzeuhgUFw+aqdQNc0sOsjm
-	 4v3ghUA5BiR4TzN9yK7tbe38+Rrh5xfW9UFvwTkncwIKVH9gc6Sbs7Ku3OsVJkTxu5jFj
-	 qjMbkyaoNdErLRWZ+MGOWDfcsKrH/FQpUgbXUiC2lDglzgCNhj6DDyN5XH6jcQ5+VWnr2
-	 UG6ancNagUVFekvqfUwPGAr1/EjAGUvZ3ObnB8+Sxclp3JYv78ZvRhjN9SxwL/3WHCl1I
-	 nzqFjLuRQUV32ydT6yF9BF/1oO+FCWrAieMsAYhPf8H6yEQoGGGPP6epQ+HtbIBnItA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666695;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rMA/3KGwku8+9HNxpErkWhtxOAuYqhP2loBlpAIwTRQ=;
-	b=SQbrDF20xsasxipxH4+2rderX/1PErbyHQL+WSC62pa314N31S+m2/Dj21JlBmMhfM9b
-	 KgQkIP/lI2rlKKhr5MClR+fSXH5AduGIrlx4zQqeIZLeh+D4o5LJcM+Oet7cadm7aZKia
-	 JIIMDF33ODFR59a86Ti6JieyWKqVIxBnt1aQOp8zXqqyq0Z2x3D2wlE9XVhB6c3YFrH2o
-	 3Zvq/xMrrpB0NCa+OYHEKMCGOfpjqvUawHA7wpoXtezzk6M+CC47xVSEwqCwx2UcG8GuS
-	 Vo5H/uEwh8qlTdvvrZq//5Jf5G8Dppu9nWlcBxmV2p7V4/dIYqyVpWOwAxoVbIyWL6Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f10XA2Hv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796666704;
+	b=uIf8XvHoS6+tidd7Pym2tHVczQv+qmSS2xVaV2cCe2pN3ATjNsTG4+XN1BwjL/jeLbOb
+	 BK9UQ5Eu+wVl9MOfiy/aGE0EuWkGDgrZyKwJ2dYJSbuPz7hgInix2uxPjcFrkYJ6x8br5
+	 v+TvL4+pCDbd72ZGLqXT8Ut/nvbehgOBIlhdCAoOc82HWDox9NpLwRK1FCs0IadkV6CNV
+	 GOumna/A+Hn/2oCfpbQ9tKgRQxONcqWoSc8JXs7DCj6OfglOj8wffXBoAwTaj7mErciGQ
+	 v2KuCOqg3pQKSF5sH6Bf+TNfIoAE40RyTBA3k/TMWWGoVaWE5BDa46NXfLXPULujOBw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666704;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nxW7Qv4TMx1vJRImaKX0cC4UYe4nYiLClETaLTxujr0=;
+	b=Q3Zdk/pzkn3uHQoH7HNiqL0qGo9B71Wl/Oh3AK+LSKQmWK4FqGthvfceu4JcljS5+UgY
+	 toNZWOLnorYFP7Zg3X4NO4BhqruyUMACX926bKPIP8lQdU0i8QL7I0NBt+Jw+rCO0hNEQ
+	 EI/2FtB9RdcF+Ki5VR03Xuev+7s1yw1rBE6983jUqw5uv/bYVbauAwQzxq2nYgBwF104s
+	 45wNRWgjlJkViUs6QsMcDSip62jWW6ltpcUEm5mOpiLKO8TtSvhHQj4031PS9o5DduItA
+	 AS3PrbPD4RGzLbhQocjwqcsIDf6dRalT/jLhltc3hvfEaxAz4bsXvS1EA++qUxV6cYQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vi2bDbP5;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37EE606A68E;
-	Mon,  7 Dec 2026 18:04:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B7F606A31D;
+	Mon,  7 Dec 2026 18:05:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f10XA2Hv
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796666695;
-	b=H5XvMtOtcT+S8K7HUfilfj2i+mDoCNxzavzy9tlWTm+VquX3cCbKKJkV/phJv2rzJlMH
-	 w82t1m4DUReSd+gYXFkknG+KB+l5U6CZiv8ApcPnuGHqEgVgoa6vfCldECRe40kTqb4aU
-	 Q/jZYxMAjm9tWi77zAopLdSOC8iWz5B/We9yD7a9MQNLzpOpZPbLTVKs9R5TgPvb1dHAr
-	 g/hQGumGZDELfEsU9SRIL1R73Efdwz/cxUwfZSBVY6ApJec/zjAv4ws0qpz+j3e9eUDJS
-	 TUtyXvQb2PcUidGKLBBIOJ5563jERDlOmj/q5VV3Vzq7lwIbaBZtLZ6FZBJvnhjOWEQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796666695;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=rMA/3KGwku8+9HNxpErkWhtxOAuYqhP2loBlpAIwTRQ=;
-	b=Z321TwkcgMswvL/gUk+zjZZbFhZTABAdlUdlmFudoRA2/v+gWC+O0l1zjIPZNNHn1T/S
-	 vhaq0YZ7tAooDviwndYHymN/E8aZ8znB/3YMYKltatoNLEvv5wwT1+U9Qloml5jX9rBhq
-	 OiciTVjCmcPRhOSRe8oXXYKpK/QaMfZHn1w0ferlrpCQsWSMC+t7DKmUGKf8/Gm7fhrkR
-	 HtZjbWaCyQROfnHkeJLjyniTNqHAbQaLKQewwL3zUG16W3dDDA4h72kOyLby8z2MmnPDl
-	 gLZZ6FsxP8gwKDA2uX67YIDuNui33MeEcR6H3spftXju2u3f9cucTxTYA/IDPHL/i9Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0D1BD1F00A17;
-	Mon,  7 Dec 2026 18:04:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vi2bDbP5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CEFA1F00A04;
+	Mon,  7 Dec 2026 18:05:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666695;
-	bh=rMA/3KGwku8+9HNxpErkWhtxOAuYqhP2loBlpAIwTRQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=f10XA2HvlV1Qc7C0m69eRIZNbSOuFsIJmVYbZjkJ/Z885ixUeFAXw2KX1aoqnp6d/
-	 VJfatENlvca9M1KVIzHa6mGfIBQutT9qbHpfMix+QKVqoneLxPFv6mdcmE7uLedCgQ
-	 LoU5F/TJ7wDBcMiJnQ/RspJR72pQ849mCzVjQNSq4jowdH5cjHp82hz8fHq4MrpWOd
-	 k1abKrr13h4TBb78wUKSg0DrNcNpt1r8LAjQXcvFDsnmm/PKcYFF7FiW5WtY7SyUqz
-	 tf0XG4cz8zQIOPZA9Puns1T239NE0hxBy6N79UEPqdg0gBezbKb5Yj8NPo2a8b6t0F
-	 Vqdc2wAkFtZvg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 90EDB50E52;
-	Mon,  7 Dec 2026 18:04:54 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Mon, 07 Dec 2026 18:04:52 +0000
-Subject: [PATCH] arm64: dts: amlogic: meson-g12b-odroid-n2: use FAST_READ
- for the SPI NOR
+	s=k20260515; t=1796666704;
+	bh=nxW7Qv4TMx1vJRImaKX0cC4UYe4nYiLClETaLTxujr0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Vi2bDbP5qZsPhWqp4DXSUcvCqTBtJGr7eDkzuaS/aeupE4wxRoEq32Iyc4zElWqh9
+	 Y777tfvc6QeVQJYMMGsBWbs4NHCSWvd6WWJXjFlB1zQ78KMr5nunVbz0IFTJgVRJty
+	 W992Zycg9HqIw/fCLjn/KBUj2DW7xQ+r+y7Gx5aOjo1swSZ5EQK4YjZP+uP7LozDnH
+	 1igwwEg9e2JbAy7iMMdoLoCox8UdT55JYP4ROyFElAWgrTRxF/brgCblj0SRLSSIwR
+	 lB77korvVHhje0CdGmY2Rq40q0KyruWFXxOGBH5lpUitMv9zueJs92QeixfXhl/xdH
+	 eEv55p44nEFIw==
+Date: Mon, 7 Dec 2026 12:05:02 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+Cc: Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	linux-media@vger.kernel.org,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+	linux-kernel@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+Subject: Re: [PATCH v2] dt-bindings: media: qcom,nord-iris: Add nord video
+ codec
+Message-ID: <179666670237.1446542.6541997553906748833.robh@kernel.org>
+References: <20261126-nord-iris-binding-v2-1-95c960de80ff@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,73 +67,37 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-b4-n2-spi-nor-fast-read-v1-1-43ca235e658c@iav.lv>
-X-B4-Tracking: v=1; b=H4sIAEP1FmsC/x3MwQqDMAyA4VeRnA20mXS4VxkeoqYulyrJGELx3
- Vc8fof/r+BiKg6vroLJT1330hD7DpYPl01Q12agQClSeOI8YCH0Q7Hshpn9iya84jgknjNFHpc
- HtPowyXre5/d0XX88q58jaQAAAA==
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1433; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=SgvZJYRBt5btlzQS+F8nTAp3uClZhYdts9Q2y7VxPaA=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNliX121CjIqAnd3sggkMG47/u/qsRfXE8+9YpixK67ZW
- TjFZT9/RykLgxgXg6yYIsuEQxq3MpZc/evvYf4AZg4rE8gQBi5OAZiI/StGhj7FbUWCx+W2rrzK
- tfj0jf93Kj6eubbg5RPeDbbSbNqT+qMYGZYv7LJbaD7rtavWTtWw8PJd12/NsJm3u13tm3kh43L
- PjSwA
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Reply-To: iav@iav.lv
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-nord-iris-binding-v2-1-95c960de80ff@oss.qualcomm.com>
 
-From: Igor Velkov <iav@iav.lv>
 
-The MX25U6435F is rated for 104 MHz with FAST_READ (0Bh) but 50 MHz
-with READ (03h). The node asks for 104 MHz without m25p,fast-read, so
-the SPI NOR core reads with 03h above its rating: on ODROID-N2+ at
-111 MHz, 36 of 50 4 KiB blocks read back wrong.
+On Thu, 26 Nov 2026 18:49:27 +0530, Gourav Kumar wrote:
+> From: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> 
+> The nord platform uses the same dual-core iris video codec hardware as
+> glymur, with matching clocks and power domains. Add a qcom,nord-iris
+> compatible string that falls back to qcom,glymur-iris, allowing nord to
+> reuse the existing glymur iris devicetree schema.
+> 
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> Co-developed-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+> Signed-off-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+> ---
+> This is the dt-bindings patch of the v1 series, sent on its own so it can
+> go through the media tree. The matching DTS patches enabling iris on the
+> Nord Ride Embedded and Nord RRD boards are sent as a separate series.
+> 
+> Depends on the glymur iris binding, which provides qcom,glymur-iris.yaml:
+> https://lore.kernel.org/all/20261125-glymur-v12-0-5c34dfd73fc2@oss.qualcomm.com/
+> 
+> Changes in v2:
+> - Split out of the v1 series and sent on its own, so it can go through the media tree (Shawn).
+> - Link to v1: https://lore.kernel.org/all/20260919-nord-iris-v1-0-94428761ec06@oss.qualcomm.com/
+> ---
+>  Documentation/devicetree/bindings/media/qcom,glymur-iris.yaml | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
 
-Set m25p,fast-read. 0Bh read 200 of 200 blocks correctly at both
-111 MHz and 74 MHz, the rate spifc picks once its divider rounds up.
-
-Fixes: a084eaf3096c ("arm64: dts: meson-g12b-odroid-n2: add SPIFC controller node")
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
-Tested with an overlay enabling spifc (eMMC at 4 bits, SW1 at SPI).
-Divider fix: e547ac8cabe6, spi for-7.5. 03h at 74 MHz also passed but
-exceeds its 50 MHz rating.
----
- arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi b/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi
-index edb7ed6b0ec0..ada12e5ae0c3 100644
---- a/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi
-@@ -300,6 +300,7 @@ mx25u64: flash@0 {
- 		compatible = "mxicy,mx25u6435f", "jedec,spi-nor";
- 		reg = <0>;
- 		spi-max-frequency = <104000000>;
-+		m25p,fast-read;
- 	};
- };
- 
-
----
-base-commit: 49db8ad2807a09ca535c26eaac1b4dfe13b8db9f
-change-id: 20261207-b4-n2-spi-nor-fast-read-946abf21a9c3
-
-Best regards,
--- 
-Igor Velkov <iav@iav.lv>
-
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
