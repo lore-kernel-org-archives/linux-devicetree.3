@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611064;
-	b=tPV1lYqo9WWeNPvAsD9ZwVWSmklyUqQ5tGjIUeFHBaC88LtnRpSTNPjMn9/jPiUGquEZ
-	 5vBkNPiBFuBN6MLMwntgVnMx290upr2o8lhK7YSDNxPKmyuWgZU5v7AGfvCjUJOI/oL4F
-	 ByZYsDeH9dtyOdkqYsGQEjkg950CCoBqHPO4rFuGukRWl1LnSotHr+D0U70YfTVv82sU5
-	 kuF/VeQSFdPVG8CdRoC/LBbUFj38LgZ/7uP8LGRI1PohqX6SpYguj0R91oL6Yy5gfG7yg
-	 SQHC4UfhRitrT5xWYc/en2THOakCEgN5QH27Yi6KWu6QEDdS0q6KfyFsP5XqelhKf2w==
+	t=1796611175;
+	b=rOyPF+RtL4UCoGUgIz0CU1cjsBZ+AqlklbovRSHgEWGaPxfAhUvvpc7LVcqxHYqdZ/DU
+	 RQDFfZRqxpj1K+iSJIHx56ZEKSuumDDuJUSH7xPrRgQTmq99agdVc8nL6xhCtJwdqrxvR
+	 6O3fV8ORxt/NylAFHBoKoHL8czmZVjEBMIPo9xCWT67y3d/FJI5Usa3tEKziE09P/+MjG
+	 KRCD8aJv+lcjDiRCn79wEGrKIMHVbL9YVFAxpMPJvyoglFhXWKhB2gAn87/QRuJdub57x
+	 aUKzA691YjqVPpGFxB0KK+RcMRfNRQHx4okFLB73cwNqIxHpGPMjL8bJ9Enew+9YqYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611175;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YdbTRgC+l2eN1QsCrTNf+gGWkdBoqjqUAtw95H1znWI=;
-	b=Oc9+IF1fJnArJy1o7jbuEyszmVQlZxW6nVOEPpoxhpnfYMXTHpU6AjFWzfIO8N336N6r
-	 vm/C+2dYYkTc87c6pHQIT9XQT+0aJM7a0bvUjHli9mr5taOctoVsvE8c4VJpI183e86K7
-	 dPVptzkQkfT17dm5J7Y1JrdiXBSolPpDQk6ShNZXDhi+j2agcNFWuVwR2WoEkc9KNudN4
-	 zl32ZTvZ9wcTVcsxxZEq2jEiuxwE1C7RbygWWLVd5gDjcKOn05jXR9RjDollvSSmQEOoj
-	 1ofeCj+m3xRRNZ4+t3SwNs7EDORXPeJPrGrBLCgvVY+uYmYJbnr3v/KpQXroQjhLyRg==
+	bh=dk0l6d2kVXEO1HX5wDXs54gZiwPyL+JErLIbs6/qacw=;
+	b=YJVurEplVQ/loYgwXO5NeG1ozdMxUjpmuFQuOWOtZwjGtH88Jtl/2+akQuhLGdWrYjja
+	 +O4HKv+kYVa7+kuHYjtcB/JrXpWKMEQ/lAgpdCW3FRNan5thtOIlsaSjbRr9JPHybB4Zf
+	 FFkn0dFQGgImDKp2jlllhS14wmcP8OocjBNZg+q+5MYoWoV3FfwgmITyKqiw30AlEZbzX
+	 Va4hY78Wn2EeoZTGAoYp9Q44cD0xze6agpe1iq8POwHFx80SAS96rRAb2hfpcq1RZDvhZ
+	 YgYLIyz3OnqsPydEZbdgt2neLNaknROXtJ4/MIkZW//CHgHlgOPl8onpMS39gRXk/2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBnegLpS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPY2LWxk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 773CE606A324
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 02:37:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7CAF606A330
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 02:39:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBnegLpS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F35D81F00936;
-	Mon,  7 Dec 2026 02:37:42 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPY2LWxk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFEE01F00936;
+	Mon,  7 Dec 2026 02:39:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796611064;
-	bh=YdbTRgC+l2eN1QsCrTNf+gGWkdBoqjqUAtw95H1znWI=;
+	s=k20260515; t=1796611175;
+	bh=dk0l6d2kVXEO1HX5wDXs54gZiwPyL+JErLIbs6/qacw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NBnegLpSkHmy2RUdsV2MLyb2o/MgI5mRGEjMg9/fIEAbpODhgAV3NKy1RgaGQtC0M
-	 /YBP6r8Cg6eht8t++CeViIevaYkU2Bq9qnOA2ZosNCYGhNl14fyTxvMXCQFszKK5tP
-	 zAAJvr4AZ0QWIfgsNPJ1gdt95e98m4luByp/MFYrAt9AMc5HK9aOiEvsqqbqinTYTS
-	 P4p0y1q1D9uARf2qppW1ru1+ub/syQTx+nNYUZ8z/bxuUm26TdvIYFkFe0e5Aa9LGs
-	 S9pYA1GnPF1PugvWyMYsVXM2Rk+Ho7RjboPxlHve3O9MBI7ky06XSd1pY99/2DqsTg
-	 4ZpFAQvB5jSHg==
-Message-ID: <sashiko-outbox-253131@kernel.org>
+	b=FPY2LWxkLYLnAa/57nZuvwcJmul8g7zylyLvz1IKSCvFOFu+EgUb3jSRKPrn+/HEU
+	 urM2GA363fLozK38xuktHLqCu6OjwLmS3uNGNS1IIUlhlSCVgdd2CMGFAxltvY0JOK
+	 3igP+2n9s3pMXBEZCpl1h4PMTKj66lZzRzHKkoJODd5tsU27duLa9lKxTzSlP0lrsd
+	 YGLFRXO00kZr0OJrdJow30EhDzhe8lPNs7sncCXx/Hb8LO/6h2isbsxe4aGNNuTGoX
+	 /xL04NBcMPQZIgQ0OUDxK3yoV0L2f1GnbK3AQgVgVMN+BNGRBPghZazk2v3SpIsbKs
+	 bnPLdkU7NNJwA==
+Message-ID: <sashiko-outbox-253132@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND v10 1/2] dt-bindings: phy: add CIX Sky1 USB/DP
- combo PHY
+Subject: Re: [PATCH v10 2/2] phy: cix: add Sky1 USB/DP combo PHY driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Gary Yang" <gary.yang@cixtech.com>
 Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261207022411.1118675-2-gary.yang@cixtech.com>
-References: <20261207022411.1118675-1-gary.yang@cixtech.com>
- <20261207022411.1118675-2-gary.yang@cixtech.com>
+In-Reply-To: <20261207021533.1117005-3-gary.yang@cixtech.com>
+References: <20261207021533.1117005-1-gary.yang@cixtech.com>
+ <20261207021533.1117005-3-gary.yang@cixtech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 02:37:42 +0000
+Date: Mon, 07 Dec 2026 02:39:34 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,71 +60,184 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] dt-bindings: phy: cix,sky1-usbdp-phy omits x4 PHY reference
-  clock
-- [Low] dt-bindings: phy: cix,sky1-usbdp-phy: unconstrained
-  cix,s5-syscon PHY index
+- [Medium] phy: cix: udphy_dp_phy_power_off() error return desyncs phy
+  power_count
+- [Medium] phy: cix: missing MMIO readback before
+  reset_control_deassert()
+- [Low] phy: cix: udphy_dp_phy_power_off() skips sync after failed DP
+  power-on
+- [Low] phy: cix: duplicate common and PLL entries across Sky1 mode
+  tables
 --
 
-commit 02768161edcb819b8c0b3dad77c43eb3d7227797
+commit 6e4b50a2898dd2b007c90247ede5d0fc1aef9415
 Author: Gary Yang <gary.yang@cixtech.com>
 
-dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
+phy: cix: add Sky1 USB/DP combo PHY driver
 
-This commit adds the devicetree binding schema for the CIX Sky1 USB/DP
-combo PHY, describing its clocks, resets, S5 syscon reference, and Type-C
-switch graph ports.
+This commit adds a driver for the CIX Sky1 USB/DP combo PHY, exposing
+separate USB3 and DisplayPort PHYs along with a Type-C orientation switch
+and mux.
 
-> diff --git a/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yam=
-l b/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+> diff --git a/drivers/phy/cix/phy-cix-usbdp.c b/drivers/phy/cix/phy-cix-us=
+bdp.c
 > new file mode 100644
-> index 0000000000000..20027e923b4e1
+> index 0000000000000..47cf3a432fcc4
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+> +++ b/drivers/phy/cix/phy-cix-usbdp.c
+> @@ -0,0 +1,1850 @@
 
 [ ... ]
 
-> +  clocks:
-> +    maxItems: 1
-> +    description: PHY APB clock.
-
-[Severity: Medium]
-Should clocks also describe the per-instance x4 PHY reference clocks
-(CLK_TREE_USB3C_DRD_PHY_x4_REF and CLK_TREE_USB3C_H0..H2_PHY_x4_REF in
-include/dt-bindings/clock/cix,sky1.h) along with clock-names?
-
-Capping clocks at maxItems: 1 under additionalProperties: false prevents
-DTS nodes from listing the reference clock, creating an ABI gap if a
-driver later needs it.
-
-Also, scmi_clk_ops_init() registers SCMI clocks without
-CLK_IGNORE_UNUSED.  Unless firmware forbids OS state control on these
-clocks, clk_disable_unused() can gate off an unreferenced PHY reference
-clock and break USB3 and DisplayPort operation.
-
-If the reference clock is not OS-controllable, documenting that here
-would explain the omission.
-
-[ ... ]
-
-> +  cix,s5-syscon:
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> +    items:
-> +      - items:
-> +          - description: phandle to the S5 system controller
-> +          - description: PHY instance index within the system controller
+> +static const struct reg_sequence sky1_udphy_usbdp_conf_normal[] =3D {
+> +	{CMN_SSM_BIAS_TMR,              0x0018},
+> +	{CMN_PLLSM0_PLLPRE_TMR,         0x0030},
+> +	{CMN_PLLSM0_PLLLOCK_TMR,        0x00f0},
 
 [Severity: Low]
-Should the second item of cix,s5-syscon constrain the PHY instance index
-to 0..3 (with minimum: 0 and maximum: 3, or enum)?
+This isn't a bug, but sky1_udphy_usbdp_conf_normal, sky1_udphy_dp_conf,
+and sky1_udphy_usbdp_conf_flip duplicate roughly 80 common timer, PLL0/PLL1,
+and PMA register entries verbatim, and expand identical per-lane writes
+four times even though PHY_LANE_STRIDE is already defined.
 
-Sky1 has four USB/DP combo PHY instances (SKY1_USB_DP_PHY0..3_RST_N in
-include/dt-bindings/reset/cix,sky1-s5-system-control.h).  Without a
-constraint, dtbs_check accepts out-of-range values and leaves the valid
-range undocumented until probe fails at runtime.
+Factoring out the shared common table and smaller mode/orientation delta
+tables would cut down the repetition and make future table updates less
+likely to drift out of sync.
+
+[ ... ]
+
+> +static int sky1_udphy_reinit(struct cix_udphy *udphy)
+> +{
+> +	int ret;
+> +
+> +	udphy->active_flip =3D udphy->flip;
+> +
+> +	sky1_udphy_set_orientation(udphy);
+> +
+> +	/*
+> +	 * The APB clock is still enabled, so the block can be reset without
+> +	 * running the full power-on sequence again.
+> +	 */
+> +	reset_control_assert(udphy->reset);
+> +	reset_control_assert(udphy->preset);
+> +	reset_control_deassert(udphy->preset);
+> +
+> +	sky1_udphy_write_mode_table(udphy);
+> +
+> +	reset_control_deassert(udphy->reset);
+> +
+> +	ret =3D sky1_udphy_wait_common_ready(udphy);
+> +	if (ret)
+> +		dev_err(udphy->dev, "PMA common block not ready\n");
+> +
+> +	return ret;
+> +}
+> +
+> +static int sky1_udphy_init(struct cix_udphy *udphy)
+> +{
+> +	int ret;
+> +
+> +	udphy->active_flip =3D udphy->flip;
+> +
+> +	sky1_udphy_set_orientation(udphy);
+> +
+> +	/* usb rcsu reset is default deassert */
+> +	reset_control_assert(udphy->reset);
+> +	reset_control_assert(udphy->preset);
+> +
+> +	ret =3D sky1_udphy_clk_enable(udphy->apb_clk);
+> +	if (ret) {
+> +		dev_err(udphy->dev, "failed to enable APB clock\n");
+> +		return ret;
+> +	}
+> +
+> +	reset_control_deassert(udphy->preset);
+> +
+> +	sky1_udphy_write_mode_table(udphy);
+> +
+> +	reset_control_deassert(udphy->reset);
+
+[Severity: Medium]
+Can reset_control_deassert(udphy->reset) release core reset before the final
+mode-table writes reach the PHY?
+
+udphy_write_table() issues posted writel() calls to udphy->base, which on
+arm64 is mapped Device-nGnRE and only orders accesses to the same
+peripheral.  reset_control_deassert() writes to the separate s5_syscon
+regmap in sky1_reset_deassert() before sleeping, so it does not flush
+posted writes to udphy->base.
+
+If the final writes are still in flight when core reset is deasserted, the
+PMA can come up with an incomplete configuration.  A single readl() from
+udphy->base at the end of sky1_udphy_write_mode_table() would ensure the
+table writes have drained first.
+
+[ ... ]
+
+> +static int udphy_dp_phy_power_off(struct phy *phy)
+> +{
+> +	struct cix_udphy *udphy =3D phy_get_drvdata(phy);
+> +
+> +	guard(mutex)(&udphy->mutex);
+> +
+> +	udphy->dp_powered =3D false;
+> +
+> +	if (!(udphy->cur_mode & UDPHY_MODE_DP))
+> +		return 0;
+
+[Severity: Low]
+Does this early return leave the PHY powered on after a failed deferred DP
+power-on?
+
+When udphy_dp_phy_power_on() defers power-on while USB3 is active and a
+4-lane DP mux switch fails in udphy_dp_phy_power_on_locked(),
+usbdp_typec_mux_set() returns before udphy_sync_mode().  cur_mode stays
+UDPHY_MODE_USB with next_mode set to UDPHY_MODE_DP and needs_reinit true.
+
+When the DP consumer later calls phy_power_off(), returning 0 here skips
+udphy_sync_mode(), leaving the PHY powered with apb_clk enabled until the
+next mux change or USB3 exit.
+
+> +	udphy->cur_mode &=3D ~UDPHY_MODE_DP;
+> +	phy_set_bus_width(phy, 0);
+> +
+> +	if (udphy->cur_mode !=3D UDPHY_MODE_NONE)
+> +		return udphy_sync_mode(udphy);
+> +
+> +	/*
+> +	 * The DP PHY was the last user, but the USB3 controller may still hold
+> +	 * the PHY initialized. The PHY is still powered here, so account the
+> +	 * USB mode again and only apply a deferred reprogramming instead of
+> +	 * running the power-on sequence a second time.
+> +	 */
+> +	if (udphy->u3_initialized && (udphy->next_mode & UDPHY_MODE_USB)) {
+> +		udphy->cur_mode |=3D UDPHY_MODE_USB;
+> +		return udphy_sync_mode(udphy);
+> +	}
+> +
+> +	return cix_usbdp_phy_power_off(udphy);
+> +}
+
+[Severity: Medium]
+Can returning the error from udphy_sync_mode() here desynchronize driver
+state from phy->power_count?
+
+By this point dp_powered, UDPHY_MODE_DP, and the bus width are already
+cleared.  If sky1_udphy_reinit() inside udphy_sync_mode() fails with
+-ETIMEDOUT, phy_power_off() aborts before decrementing phy->power_count,
+calling phy_pm_runtime_put(), or disabling phy->pwr.
+
+Consumers like dw-dp ignore the return value of phy_power_off().  On the
+next enable, phy_power_on() sees power_count =3D=3D 1 and skips
+udphy_dp_phy_power_on(), leaving UDPHY_MODE_DP cleared so all later
+udphy_dp_phy_configure() calls are ignored.
+
+Since DP teardown has already completed and udphy_sync_mode() logs the
+error while keeping needs_reinit set, should udphy_dp_phy_power_off()
+return 0 after calling udphy_sync_mode()?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207022411.1118=
-675-1-gary.yang@cixtech.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207021533.1117=
+005-1-gary.yang@cixtech.com?part=3D2
