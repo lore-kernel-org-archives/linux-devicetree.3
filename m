@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621602;
-	b=Sl0aL8CoOUt3f/IZ61FDKArSFLkIKd2jWo5hTNZaFZ4X5Ad8Q3YJbKjx+zMoG/SJzNO9
-	 gRls/lUniKbz4ZBC4fgVitOCQRzHdZeA5lN67tzcmVUfD4vZb68aJ4jZADKUBDZKIdtXC
-	 2XSGyG9pqlG+TKU9ple7gwV0rRzAuntOG6BQP48j5Lc5YnmqQ0fCtNYQCBreWZNivB3T1
-	 UOLCl3puoyq1RTkkvINdOSYukh0hd4yI0PQ5RWnysrQR7nQCCl6vFihF9GTefTO2Ay3yG
-	 v5WUnTXjJbRD89gmSox8Ij/Wmm0X3+otk/ecJA/oVGcCmiIBAGZh4D8KJNjFzzdIlyw==
+	t=1796621683;
+	b=rAy2o91VNXnYyKzbRPDZIi4qhu8WiKUjXpwkHmPSvgB6Zp2tY2Pr4HuXxNPp+e3kfHCp
+	 FTTTgzfxI00YFPsj/Az+ei2jS+BE9j+r/0StPp5SxuFnHhbSp99jZriPKpVbM3/QBCf4P
+	 BLTWsnGJ8qp2wn3anpIqz7AO0ovvVSCNiqsNQ7iN+Aa5pZFSiA+3iQ1AHgnhV/l78jwvZ
+	 wdJn2fFk8n2huzrTZ/DoLPR+frD8tLocAomE3fxEOYTkncVOWNWSNEez20rxoRfej2meH
+	 rYSdWWj7XbhEsK/fqkuybcabowxnkryGPosYq7p5ACLexsuEqhAxs3URA40CUOSHVfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621683;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Ebs48EDlQtVWDuHNEnihIr33Qq5JecFRdr6auPV/sjY=;
-	b=ANDU2tj/pbIQkKWz8AsJyCtPtHOz6CichmDVenpvNIoMFo8JOOfI8MwGrV6LOeC4WF5n
-	 39Nw8ECR1KP+pYg+rQYQJqeQ5WJ0d+yX7+dPmDfTofEaOwFTr0/7jZNksn185ir1ZkXIV
-	 r8IChRbLs5lSL1UegeoTSsyABzGvvezT5gzK1cmjML7aKoEl0FTIeIWb+lRIG5iKkf61Q
-	 frA5q+FgbYz78TnPfF97TAfXkYgeDqAJJQMuBPvchztl+ZIKt6YnC9RDdQaTVUShvPnXL
-	 ZlrynJ6/zvXYxsYnshiewcZXnmPIoT6M3k7DnyzFNAO8PFzjH5etlv58tiXp/hd1L5g==
+	bh=oPXxrxktur4oI5Msb9VtOpdhjMaVT6LTtKBptF62kjI=;
+	b=R2nWdPiNcpmoPufm0oQH31thCfxJYhvl4Gb9pSju6uUeniaGajR0t7VphMeNHhSiB3VJ
+	 ETKmGxgYlKJ9NlEIgpI8H9CDAN52PKmg0iE1wJy9wGVyLCZx4Ju9v2RLUfkPdR37fRNgZ
+	 S0pt99eq3SFVEJrvgzY5VG53v8jY1oWEcpFNYaIRymgn4qHPlBkZ8KFa9YMPZOGf7qMKs
+	 IqqmcBKrnBQxB59sPQF+AOlnSKHz69+7jxTQpt6WV1NyTGijxK2uzXfMadI5f4Odsg8iu
+	 Wwm0O+iVctugQn/If4cOWwXzk6Fz7VcaV91R0ocPTkLRJDgXRlJxu4ydQP/MHMLhvdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCi8y678;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7uZRWEZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 181B960A381B
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 05:33:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88D82606A31D;
+	Mon,  7 Dec 2026 05:34:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCi8y678
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B11D21F00A13;
-	Mon,  7 Dec 2026 05:33:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7uZRWEZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F19A1F00936;
+	Mon,  7 Dec 2026 05:34:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796621601;
-	bh=Ebs48EDlQtVWDuHNEnihIr33Qq5JecFRdr6auPV/sjY=;
+	s=k20260515; t=1796621683;
+	bh=oPXxrxktur4oI5Msb9VtOpdhjMaVT6LTtKBptF62kjI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LCi8y678rbTrqeHEp1WGhxG/q/fUqqYnDoWZ3D/vBaze/xj77uFu3cOCLiqWdf8sP
-	 1IOA76xqGkHQZ1mf7c3DwzARikMB2fNR28+V5u0eNyuheS38X1NC5ZbxufIREYamQK
-	 maL4LEu0eXfQX+85YB79d3HmomZAqFCrCd/dhp57gmamPlhye3hpVp190uq476f855
-	 gPc1tOfcmlf6tHCVCDXWBqUcWNKd7iSuNd4jWvLhR5DMgRMVnErF18khIZ9fbmv8nt
-	 TZt0r90AH3qbz/VOPxmH7hMHn8UKmLWZ22rFXux14j1n8XFdhqGV90XOoMo1jN/yxw
-	 9KLEt/alrAplg==
-Message-ID: <sashiko-outbox-253367@kernel.org>
+	b=M7uZRWEZaydwYT0s01zW/EEno2lPjMe/n/su8I6DVFbIAw5em6YEG0K0gBV5JbFIY
+	 iBbHylTgC+IIw/1ZS6gC73xUIRPzQ/xeXejpqH2WoLyRw+jhHJfnSzL6kwd97r20uC
+	 jLK++tUZYdW55gccxVaXzFwri1RVZCkMQUVm5SCTIGfrkdUGX8ovlQPNf7xUWUTqGN
+	 aM6a93kaYpTl5If4SnGyKhfQExh23+bGPLLMxsfE71hPuNnBwq1L/b1JFqU49U7IOQ
+	 sHv6m2O6OEpKYcgIGmbhGzqivliVG11/+hBQxXVnWFym1LCEtCBnxC3/H1b+4JBDtb
+	 HXwoj8ZC+Bsag==
+Message-ID: <sashiko-outbox-253369@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861
- fallback
+Subject: Re: [PATCH v8 2/4] rtc: pcf8525: Add NXP PCF8525 RTC driver
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn>
+To: "Shiv Prakash Gupta" <shivprakash.gupta@nxp.com>, linux-rtc@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261207051209.1600357-3-shivprakash.gupta@nxp.com>
+References: <20261207051209.1600357-1-shivprakash.gupta@nxp.com>
+ <20261207051209.1600357-3-shivprakash.gupta@nxp.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 05:33:21 +0000
+Date: Mon, 07 Dec 2026 05:34:42 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,110 +60,225 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] dt-bindings: qcom,wcn7850-bt: fake fallback with mandatory
-  firmware-name
-- [Medium] dt-bindings: qcom,wcn7850-bt: redundant qca/ prefix in
-  example firmware-name
-- [Medium] dt-bindings: qcom,wcn7850-bt: missing minItems 2 for WCN7861
-  firmware-name
+- [Medium] rtc: pcf8525: concurrent I2C accesses during
+  pcf8525_otp_refresh() blackout
+- [Medium] rtc: pcf8525: wakeup init mismatch in pcf8525_probe() hides
+  wakealarm
+- [Medium] rtc: pcf8525: RTC_VL_READ in pcf8525_rtc_ioctl() omits OSF
+  and VLF flags
+- [Medium] rtc: pcf8525: failed OTP refresh in pcf8525_set_time() is not
+  retried
+- [Low] rtc: pcf8525: undocumented timestamp sysfs ABI and timestamp1
+  semantic clash
+- [Low] rtc: pcf8525: missing multi-byte I2C functionality check in
+  pcf8525_probe()
+- [Low] rtc: pcf8525_ts_apply_offset() duplicates rtc_add_offset() via
+  private fields
 --
 
-commit 1fe1c0a686cf73173c0d85eb37b25320811c0a3b
-Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+commit 012a5ad85a9a7eb0efd7d87a0fa07d62230b403d
+Author: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
 
-Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861 fallback
+rtc: pcf8525: Add NXP PCF8525 RTC driver
 
-This commit adds the qcom,wcn7861-bt compatible as a fallback to
-qcom,wcn7850-bt, makes firmware-name required for it, and updates the
-example node.
+This commit adds an I2C RTC driver for the NXP PCF8525 with alarm, external
+and last-write timestamp, aging offset, and backup power switchover support.
 
-> diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850=
--bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.=
-yaml
-> index 8108ef83e99b9..2147ef2ae8186 100644
-> --- a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
-> +++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
+> diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
+> new file mode 100644
+> index 0000000000000..48363898b241b
+> --- /dev/null
+> +++ b/drivers/rtc/rtc-pcf8525.c
 
 [ ... ]
 
-> @@ -13,8 +13,14 @@ maintainers:
-> =20
->  properties:
->    compatible:
-> -    enum:
-> -      - qcom,wcn7850-bt
-> +    oneOf:
-> +      - items:
-> +          - enum:
-> +              - qcom,wcn7861-bt
-> +          - const: qcom,wcn7850-bt
+> +static int pcf8525_otp_refresh(struct pcf8525 *pcf8525)
+> +{
+> +	unsigned int val;
+> +	int ret;
 > +
-> +      - enum:
-> +          - qcom,wcn7850-bt
+> +	ret =3D regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CLKOUT,
+> +				PCF8525_CLKOUT_OTPR);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_set_bits(pcf8525->regmap, PCF8525_REG_CLKOUT,
+> +			      PCF8525_CLKOUT_OTPR);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* The OTP refresh needs up to 100 ms; do not access the chip meanwhile=
+. */
+> +	msleep(PCF8525_OTP_REFRESH_MS);
 
 [Severity: Medium]
-Should qcom,wcn7861-bt be a standalone compatible instead of falling back
-to qcom,wcn7850-bt?
+Can concurrent I2C accesses reach the chip during the 100 ms OTP refresh
+window?
 
-Software binding to qcom,wcn7850-bt cannot operate WCN7861 without
-overriding the default WCN7850 firmware, which goes against
-Documentation/devicetree/bindings/writing-bindings.rst (no fake fallbacks
-and no properties added to avoid matching a specific compatible).
+CPU0                              CPU1
+rtc_set_time()
+  mutex_lock(&rtc->ops_lock)
+  pcf8525_set_time()
+    pcf8525_otp_refresh()
+      msleep(100)
+                                  timestamp1_show()
+                                    pcf8525_ts_read()
+                                      regmap_bulk_read()  <-- I2C access
 
-This locks every WCN7861 DTS into carrying firmware-name in the DT ABI,
-and older kernels without two-entry firmware-name support would bind via
-the fallback and load WCN7850 rampatch firmware onto WCN7861.  Listing
-qcom,wcn7861-bt directly in enum and matching it in hci_qca avoids this.
+rtc->ops_lock only serializes rtc_class_ops callbacks, and regmap only locks
+around individual register transfers.  timestamp1_show(),
+timestamp0_show()/timestamp0_store(), the threaded pcf8525_irq() handler,
+and pcf8525_unmask_irqs_inta() after devm_rtc_register_device() can all
+issue I2C accesses while pcf8525_otp_refresh() sleeps.
+
+Accessing the chip during this window violates the hardware requirement and
+can cause I2C errors or fail the OTP refresh with -ETIMEDOUT.  A chip-wide
+mutex (or custom regmap lock) ordered inside rtc->ops_lock and held across
+pcf8525_otp_refresh() would serialize all callers without deadlocking
+devm_rtc_unregister_device().
 
 [ ... ]
 
-> @@ -73,6 +79,14 @@ allOf:
->    - $ref: bluetooth-controller.yaml#
->    - $ref: qcom,bluetooth-common.yaml
->    - $ref: /schemas/serial/serial-peripheral-props.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,wcn7861-bt
-> +    then:
-> +      required:
-> +        - firmware-name
-
-[Severity: Medium]
-Does this if/then block still allow a single-entry firmware-name for
-qcom,wcn7861-bt?
-
-qcom,bluetooth-common.yaml defines firmware-name with minItems: 1, so a
-node supplying only the NVM filename passes validation.  qca_serdev_probe()
-then leaves qcadev->firmware_name[1] NULL, and qca_uart_setup() falls
-back to the WCN7850 default rampatch qca/hmtbtfw%02x.tlv.
-
-If mandatory firmware-name is kept, the then block should also constrain
-firmware-name to minItems: 2.
+> +	refresh_otp =3D old_time[0] & PCF8525_SC_OSF;
 
 [ ... ]
 
-> @@ -80,8 +94,9 @@ examples:
->    - |
->      serial {
->          bluetooth {
-> -            compatible =3D "qcom,wcn7850-bt";
-> +            compatible =3D "qcom,wcn7861-bt", "qcom,wcn7850-bt";
-> =20
-> +            firmware-name =3D "qca/nvm.bin", "qca/rampatch.bin";
+> +	/* The write cleared OSF, so refresh the OTP even if STOP failed. */
+> +	if (!ret && refresh_otp) {
+> +		int otp_ret =3D pcf8525_otp_refresh(pcf8525);
+> +
+> +		if (!ret2)
+> +			ret2 =3D otp_ret;
+> +	}
 
 [Severity: Medium]
-Will the leading qca/ prefix in firmware-name cause request_firmware() to
-look for doubled qca/qca/ paths?
+If pcf8525_otp_refresh() fails here, will a retry of pcf8525_set_time() skip
+the OTP refresh?
 
-qca_uart_setup() in drivers/bluetooth/btqca.c unconditionally formats
-both firmware-name entries with "qca/%s", so a board DTS following this
-example would request qca/qca/rampatch.bin and qca/qca/nvm.bin and fail
-Bluetooth initialization with -ENOENT.
+The preceding bulk write to PCF8525_REG_100THS already cleared
+PCF8525_SC_OSF in hardware.  If pcf8525_otp_refresh() fails with a transient
+I2C error or -ETIMEDOUT, the next RTC_SET_TIME call reads OSF as 0 and
+returns success while leaving OTP calibration unrefreshed.
+
+Tracking a pending OTP-refresh flag in struct pcf8525 (or checking
+PCF8525_CLKOUT_OTPR) would ensure a subsequent pcf8525_set_time() retries
+the refresh.
+
+[ ... ]
+
+> +	switch (cmd) {
+> +	case RTC_VL_READ:
+> +		ret =3D regmap_read(pcf8525->regmap, PCF8525_REG_CTRL3, &val);
+> +		if (ret)
+> +			return ret;
+> +
+> +		if (val & PCF8525_CTRL3_BF)
+> +			flags |=3D RTC_VL_BACKUP_SWITCH;
+> +
+> +		return put_user(flags, (unsigned int __user *)arg);
+
+[Severity: Medium]
+Should RTC_VL_READ also report PCF8525_SC_OSF and PCF8525_MN_VLF?
+
+pcf8525_read_time() treats PCF8525_SC_OSF as invalid time and warns on
+PCF8525_MN_VLF, but RTC_VL_READ only inspects PCF8525_CTRL3_BF.  After power
+loss or brownout with backup power disabled or depleted, userspace querying
+RTC_VL_READ receives 0 instead of RTC_VL_DATA_INVALID.
+
+[ ... ]
+
+> +/* The RTC core only applies the start-year offset to calendar reads. */
+> +static time64_t pcf8525_ts_apply_offset(struct pcf8525 *pcf8525, time64_=
+t ts)
+> +{
+> +	struct rtc_device *rtc =3D pcf8525->rtc;
+> +
+> +	if (!rtc->offset_secs)
+> +		return ts;
+> +
+> +	if ((rtc->start_secs > rtc->range_min && ts >=3D rtc->start_secs) ||
+> +	    (rtc->start_secs < rtc->range_min &&
+> +	     ts <=3D rtc->start_secs + rtc->range_max - rtc->range_min))
+> +		return ts;
+> +
+> +	return ts + rtc->offset_secs;
+> +}
+
+[Severity: Low]
+Could pcf8525_ts_apply_offset() reuse a helper exported by the RTC core
+instead of reaching into rtc->offset_secs and duplicating rtc_add_offset()?
+
+No other RTC driver reads rtc->offset_secs, which is internal to
+drivers/rtc/interface.c.  The duplicated comparison also copies the mixed
+signed/unsigned arithmetic with timeu64_t rtc->range_max, which wraps if
+start-year is set below 1870 and causes the offset to be skipped.
+
+Exporting a time64_t offset helper from drivers/rtc/interface.c would avoid
+both the layering violation and the duplicated arithmetic.
+
+[ ... ]
+
+> +static DEVICE_ATTR_RW(timestamp0);
+> +static DEVICE_ATTR_RO(timestamp1);
+> +
+> +static struct attribute *pcf8525_attrs[] =3D {
+> +	&dev_attr_timestamp0.attr,
+> +	&dev_attr_timestamp1.attr,
+> +	NULL
+> +};
+
+[Severity: Low]
+Are these sysfs attributes missing Documentation/ABI/testing/ entries, and
+does timestamp1 clash with existing RTC drivers?
+
+Neither timestamp0 nor timestamp1 is documented in
+Documentation/ABI/testing/sysfs-class-rtc.  In addition, rtc-pcf2127.c
+exposes timestamp1 as a writable attribute for a second external tamper
+timestamp pin, whereas here timestamp1 is read-only and reports the last
+calendar write time.
+
+[ ... ]
+
+> +	pcf8525->regmap =3D devm_regmap_init_i2c(client, &pcf8525_regmap_cfg);
+
+[Severity: Low]
+Should pcf8525_probe() check i2c_check_functionality() for I2C_FUNC_I2C or
+I2C_FUNC_SMBUS_I2C_BLOCK?
+
+On an adapter that only supports I2C_FUNC_SMBUS_BYTE_DATA,
+devm_regmap_init_i2c() falls back to regmap_smbus_byte, which has no bulk
+read callback.  regmap_bulk_read() in pcf8525_read_time() then splits the
+7-byte calendar read into single-byte SMBus reads, allowing torn calendar
+values across rollovers.
+
+[ ... ]
+
+> +	/* Wakeup must be set up before registering so wakealarm is exposed. */
+> +	if (irq > 0 && !(client->flags & I2C_CLIENT_WAKE)) {
+> +		ret =3D devm_device_init_wakeup(dev);
+> +		if (ret)
+> +			return ret;
+> +	}
+
+[Severity: Medium]
+Does gating devm_device_init_wakeup() on irq > 0 hide the wakealarm sysfs
+attribute in wakeup-only mode on non-OF platforms?
+
+The I2C core sets I2C_CLIENT_WAKE from wakeup-source only for OF nodes, and
+for ACPI only when irq > 0.  On an ACPI or software-node system with
+wakeup-source and no INTA IRQ, skipping devm_device_init_wakeup() leaves
+device_can_wakeup() false at registration time, so rtc_does_wakealarm() hid=
+es
+/sys/class/rtc/rtcN/wakealarm.
+
+Conversely, because wakeup is initialized only from
+device_property_read_bool(dev, "wakeup-source") without checking
+client->flags & I2C_CLIENT_WAKE, a board-info client with I2C_CLIENT_WAKE
+and irq <=3D 0 has RTC_FEATURE_ALARM cleared and wakeup-only alarm setup
+skipped.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207052222.2113=
-49-1-xiaqinghuan@mail.ustc.edu.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207051209.1600=
+357-1-shivprakash.gupta@nxp.com?part=3D2
