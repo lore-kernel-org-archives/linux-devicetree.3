@@ -1,111 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654879;
-	b=e1H4O0O6FhJ66Je27XkuC0rJb3kEMwDUwNl9CD1eOI+2xhaa6EwzDRnCToK4pC7u8KZg
-	 x/IM+dgIqNcWhrw1NcfJ6INCIGtmszEl/9Dc/xldCAu+zp0YdwbzBRXPA7JuuOxFt+DjZ
-	 UnWgspEgYXOBTNe4oT/u2lTRHHB1qddxbn3dtWtFDs6ZWl61joEnCEaaxPNgWcvotFB6g
-	 DUmW7PS9ZKd7Mq9ecPX964nSdYLfSd2nj+dV21q5mdHh2hGkays0i3BXF2VHJHLLqsCU4
-	 2haJzYbag5oTxjWRyEUrf6zKuKBKTbUd9e8HkOEy9BhQuynFE62dsSeMEnta3LpHHFw==
+	t=1796654999;
+	b=0INS9J6YKr35SKO6vvbeb/78XVHbJPQeRHPlJuvaRL0jzYcIFImYc5Ba0wd/2tPCY5Mj
+	 sryfQx4Ed+u1H588UKO59HXlWJcSVYslB4noHwXQxE3hfQpEFQY8IJXqcLlr06efsQ9Zg
+	 +SZt05CoNi2psFOrxYTgThNlONdvwMu9xsyy08ceu1MHsnLWuevq/KtNCkS1WmDLEwi+Y
+	 tUTUYiQK/8Nuwy5tOFLl1E82r5uZOy4x4sKt2bPLpbVKdbuHA0qC3uBGzBdFqN8lu4dkt
+	 zNLsPwCQP7Gq0jB73o4eVwmVCl68hCtX8Q5aX37GDlzW6Xb40MmAH/Kz5g/XL3mn9Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654879;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=t4MRifFGQuL8O/gKmQ4IbPni/K15oMhZ63Mwm2Lll5w=;
-	b=rJ1T9OlSrjbTFWpLnCaTFzLP+J+vWRYm3qH5jYGf4xMlOuBiqBvf7n/WdgDMIp2uz6A2
-	 /N7nIhcmkStWlbOlDbcSi8quW592Xmxz2ZTiEx5F7gYO7VtDsEHjnY9luWCiwQxQFvOwr
-	 MIr/lOevUXz964D9EkQ9Gyz3caADS/rrGNH4yb6GI8kzy6pyTSmZSpSrkSEBIJW3ccCsn
-	 yse1Y5/umYzkri97kZXXWZM5gl1of1DJHMEuI3cUJ4L0NhQJo7y0enVaTSVY/pcJD3BwR
-	 0gQ4I0Hd8soPupQlXiUYuj1S/d/RwK0pP0iOAmHA5w/Mq+QUjCyQwANSpap50WBbAoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654999;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=cv0PAkYaEW48ea0YwMdtHEFST+813NWqCljfw/vxyT0=;
+	b=M1sbHepEEPCBJXysWwYkIRuqmikK+2FW2To5wC9dDaAw0zPDciFB7LR9nKIHaGJY8ZQ2
+	 au3WVd24YbYxhIX+Y+IMMbwzOQA4wlIcuRYJaz20sZ0mxtNBqoDI7V2dmgE/4gUhcxQ9F
+	 2WyR2ypTnpFySsemlgRF44wJSGvwSqKnSmY0kCpDiy5c8712OB3rLj6TMipxGKfz8lYU3
+	 BSX8Rj7P9m7ZMEJniLjwD+uBxO4bsXHUoFii6x/C3Uni0M83N3z+iIIj2HXKHrreGwvwp
+	 p2nPPX+qN6shRYgxohNsAc2jp5wigRvw82dU0FgZNMqOexGL4NYPZ+DyHNGYZiDnNHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Mf1ll3R5;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A89CA606A332
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 14:47:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A89CA606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Mf1ll3R5
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so2035422f8f.2
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 06:47:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796654877; x=1797259677; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t4MRifFGQuL8O/gKmQ4IbPni/K15oMhZ63Mwm2Lll5w=;
-        b=Mf1ll3R5kOgA6PymfcVS5FF6Y+vDawqdF1JN46Ek6b6XxdurZIQR4H5pMGkkVJRYEY
-         lOjrpLjRDIpbW3pIDIxOmkYnZQ+d/BCxjDt2oEflwiUcDtIugX7MO/wqRhHxQKucEZpa
-         m4z2I5Y5xMOMss26A5HpIQ8sP5wDlX/zxcXUUEs/+Kg4h8q3rb31lmgNxv9NqT3ztDTv
-         meln2Pn029/WFhy8jlZl2/+8cLhX2CAwvAM0x5/xu+0/6bbkxIKNoI+v8/gp/v35PXLl
-         Q4hQ7IF59Xp+emGiMw1qlGJ+hgF0GbGtM13Ul8OQ18ymySynG/ADiegZeyUZ2DySTvc4
-         YVPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796654877; x=1797259677;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=t4MRifFGQuL8O/gKmQ4IbPni/K15oMhZ63Mwm2Lll5w=;
-        b=U7r+TMZkFKz3AENxV+kteeZ/VgdMJanYLCgjamXQkLNvbyQbhiw8MaWL7pNTqmBjGz
-         MkaxHdCFaRyCSFPLScuMSkPGe2CH3DRhQ/KCVn/tDieGK5d5auzJGcJA12sPQsgZqxc5
-         3TTAme8yMsV/ui9IDBp3Tm8gh6qAeVIwLnDReIu18b6840IihqWISxHXcFVkXpRLJRBm
-         wj2j7lbypQT/X/LY177TGAjn92oEpxaZvU+SgJGI5xGzf3hLY+Ru5fhWacuGIosTTEfX
-         j7r7BdmPbnMb4ekYB5C2RyymZRHrSDr1RES3oO1X0FcITsO9sku+42XVfPJe1v+Na0W6
-         Dh7g==
-X-Forwarded-Encrypted: i=1; AL+hErHEGDXeFau1APagkO7AETLoBwo8bRG6wG0yWtuMIKAIGVpHTe8k7/UtfFwHXS1hftN37Pm3rUWV8Tie@vger.kernel.org
-X-Gm-Message-State: AB4q+uENdgskAczxEU81Z05vQ6H78ktCy1+5EGGdempG1uJghxDld0dJ
-	l7H7SowB2sdDzsbjZIboM4ewhoROlBZwqsMOkd+bOZjYWckJ5rEbEefnubc4gIs+Z8c=
-X-Gm-Gg: AZFdTZcgaCWOuhJ6lBd/O4duC4Slc4dL0ub9VA00UK2nhQQfW5cLlWOJ9/QNkpZWim0
-	//suRgsvDlvEG9ra9IlVJ6newAZuOhFqddYPBh9ofBM04zSpocBZqya6SeGk0bJUmAgJ23UbUCw
-	IoX3ofG8oikhIDPjaXDbfdCVK6wyNhUhm1slZlxgFcIUEorLio+aND4zNVgPeVqExyTBHH/S2DP
-	B2OwjNZwTv/yk8lnrtydX4F4rl+QiU6NK+xBdu1CU7FaWgty61gv6xxFoBnqjijsZD+28JwLqlv
-	Ez65CT1DDTFVhlgFg5wZ5i+6CnZNUUTvWLBs6xueoHftv61X8D6SzTu+jg9ahyIOsPizP4zf49v
-	ZlUbkH0kFJGjI38/saEB+Vp4LpLBOE5SB6szrypKMU6HlD6+2dkt5kNBMtYSPglUxR+vmJlTamd
-	2ufKqn4UUVnizeW8v4iRH66Y57PUq4UzvDKz3GKqkWcB4MxSEmvR/nzKP8ilkiidnI62pD4NuZ/
-	bCMDXz+ig9DfEEYIst/UGlXVLzWQQcFipo5P2bYhD5EeNPmt5WuuzaW1eGTvVH1/37VzMxgeyQi
-	khRHTr/7sW7B0A8tqVlJ6mjf88s=
-X-Received: by 2002:a05:6000:4310:b0:4a6:bc53:2466 with SMTP id ffacd0b85a97d-4d1e8611ec9mr22200217f8f.16.1796654876988;
-        Mon, 07 Dec 2026 06:47:56 -0800 (PST)
-Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e1a604csm19671490f8f.4.2026.12.07.06.47.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:47:56 -0800 (PST)
-From: Andrea della Porta <andrea.porta@suse.com>
-X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Mon, 7 Dec 2026 15:51:59 +0100
-To: Stefan Wahren <wahrenst@gmx.net>
-Cc: cleverline1mc@gmail.com, Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A0A606A33F;
+	Mon,  7 Dec 2026 14:49:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A0A606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xaYRK-000000007vX-2Q5V;
+	Mon, 07 Dec 2026 14:49:50 +0000
+Date: Mon, 7 Dec 2026 14:49:47 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Ray Jui <ray.jui@broadcom.com>,
-	Scott Branden <scott.branden@broadcom.com>,
-	Kanak Shilledar <kanakshilledar111@protonmail.com>,
-	Florian Fanelli <f.fainelli@gmail.com>,
-	Andrea della Porta <andrea.porta@suse.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	linux-spi@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Miroslav Ondra <ondra@faster.cz>,
-	=?utf-8?B?TWF0b3XFoSBIw71ibA==?= <hyblmatous@gmail.com>
-Subject: Re: [PATCH 2/4] ARM: dts: broadcom: bcm2711: Add DMA to spi0
-Message-ID: <axbID6J0CGYS3urz@apocalypse>
-References: <20261127-bcm2835-spi-dma-v1-0-8b134991ba2e@gmail.com>
- <20261127-bcm2835-spi-dma-v1-2-8b134991ba2e@gmail.com>
- <bb3deda6-372b-47d5-a43e-da3fc71bcdb4@gmx.net>
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, John Crispin <john@phrozen.org>,
+	Songjun Wu <songjun.wu@linux.intel.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	devicetree@vger.kernel.org
+Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Subject: [PATCH v2 0/5] x86: Initial support for MaxLinear Lightning Mountain
+Message-ID: <cover.1796654085.git.daniel@makrotopia.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,83 +64,142 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <bb3deda6-372b-47d5-a43e-da3fc71bcdb4@gmx.net>
 
-Hi Kryštof, Stefan,
+The MaxLinear (formerly Intel) Lightning Mountain SoCs, such as the
+URX641, are network processors built around Atom Airmont cores. They
+have no ACPI and no BIOS or UEFI: a U-Boot based boot loader passes a
+device tree to the kernel. Drivers for several of their peripherals
+have been in the tree for years (clk-lgm, reset-intel-gw, the Lantiq
+ASC UART, pinctrl-equilibrium, ...), while the tree has no device tree
+for any board using them.
 
-On 20:43 Sun 29 Nov     , Stefan Wahren wrote:
-> Am 27.11.26 um 16:21 schrieb Kryštof Černý via B4 Relay:
-> > From: Kryštof Černý <cleverline1mc@gmail.com>
-> > 
-> > On BCM2835/6/7, spi0 gets its DMA channels from bcm2835-common.dtsi,
-> > where commit 3ce82be9ae3d ("ARM: dts: bcm283x: Move BCM2835/6/7 specific
-> > to bcm2835-common.dtsi") moved them together with the DMA controller.
-> > Commit 7dbe8c62ceeb ("ARM: dts: Add minimal Raspberry Pi 4 support")
-> > then added the BCM2711 DMA controller without any of its users, so on
-> > BCM2711 spi0 falls back to PIO and logs an error:
-> > 
-> >    spi-bcm2835 fe204000.spi: error -ENODEV: no tx-dma configuration found - not using dma mode
-> > 
-> > The BCM2711 has the same legacy DMA engine and DREQ numbers, and the
-> > /soc dma-ranges already limit spi0 to the lower 1 GiB that the engine
-> > can address. Add the same dmas as on BCM2835/6/7.
-> Andrea della Porta is working on 40 bit DMA support [1], so I doubt this
-> paragraph is correct from hardware perspective.
+This series adds what is needed to boot the MxL25641-HDK-6 reference
+board (URX641, two cores) into a shell on the serial console:
 
-I think this is correct, we have two buses on BCM2711. SPI is on the legacy
-bus (/soc) where you can only use legacy DMA. Other high speed peripherals
-are on AXI4 bus (/scb) and can therefore uses DMA40.
-Since this patch is only concerned with the SPI, everything is fine.
+ - the "intel,lgm-asc" compatible, matched by the ASC driver, is
+   documented
+ - the HPET binding is converted to DT schema, so that the new device
+   tree passes dtbs_check without warnings
+ - root node compatibles, a platform Kconfig option and the device
+   trees themselves, in arch/x86/boot/dts
 
-> > On a Raspberry Pi 4 B, 64 KiB transfers at 31.25 MHz go from 26.8 Mbit/s
-> > with 11% of CPU0 left in PIO mode to 32.5 Mbit/s with CPU0 nearly idle.
-> > 
-> > Fixes: 7dbe8c62ceeb ("ARM: dts: Add minimal Raspberry Pi 4 support")
-> I don't think this is a bugfix.
-> 
-> Full DMA support wasn't intended by this commit:
-> "This adds minimal support for the new Raspberry Pi 4 without the fancy
-> stuff like GENET, PCIe, xHCI, 40 bit DMA and V3D." [2]
+The clock controller only probes with a node which follows its binding
+once "clk: mxl: Look up the CGU regmap by device node" is applied. That
+fix was patch 1 of v1 and is now sent to the clk maintainers on its
+own [1]; the series builds and passes all checks without it.
 
-Agreed, fixes tag shoudl be dropped, this patch is just addressing a performance
-bottleneck, not a functional one.
+The x86 device tree code already sets up the local APIC, the I/O APIC,
+the HPET and the secondary CPU from this device tree, no change is
+needed there.
 
-> 
-> In general I think this change okay, even there is no 40 bit DMA support in
-> Mainline yet.
+As Krzysztof suggested, I would like the series to be merged through
+the SoC tree, as Documentation/process/maintainer-soc.rst describes
+for a new platform, and it is based on soc/for-next. Dave, Thomas,
+Ingo, Borislav: an Acked-by for the Kconfig patch would allow that.
 
-Correct, this patch has nothing to do with DMA40, so:
+The device trees are in arch/x86/boot/dts, where the dtbs, dtbs_check
+and dtbs_install targets find them, which Krzysztof named as the
+preferred place. arch/x86/platform/ce4100/falconfalls.dts stays where
+it is: nothing builds it today, most of its bindings are still in text
+form, so moving it would only add dtbs_check warnings for a board I
+cannot test, and Arnd has raised whether the CE4100 platform should
+stay at all.
 
-Acked-by: Andrea della Porta <andrea.porta@suse.com>
+Sebastian, the converted HPET schema names you as its maintainer, as
+you added the device tree support of x86 and the CE4100 device tree,
+and I have no CE4100 hardware. Please say if you would rather not be
+listed there.
 
-Thanks,
-Andrea
+Booting: the vendor U-Boot (2022.01-MXL) starts a bzImage with the
+standard boot protocol and passes the device tree as SETUP_DTB:
+
+  tftpboot 0x8000000 mxl25641-hdk-6.dtb
+  tftpboot 0x8200000 bzImage
+  setenv fdtaddr 0x8000000
+  setenv bootargs mem=4G
+  zboot 0x8200000
+
+mem=4G is required with this boot loader, its e820 map reports RAM
+from 4 GiB to 17 GiB which the board does not have. The console is
+taken from stdout-path.
+
+Tested on a MxL25641-HDK-6 with v1 on top of next-20261127: boots
+into a busybox shell from an initramfs with both CPUs online, serial
+console input and output work, reboot resets the board through the
+RCU restart handler. v2 changes only the order of properties in one
+node and drops the clk fix from the series.
+
+Checks run on v2: dt_binding_check and dtbs_check with W=12 and
+DT_CHECKER_FLAGS=-m, dt-check-style --mode=stricter, yamllint -s with
+the bindings' .yamllint, dtc with all checks as errors, and
+checkpatch.pl --strict --codespell, all without findings.
+
+Known limitations, to be addressed separately:
+ - a panic or emergency restart hangs, as
+   native_machine_emergency_restart() never reaches the restart
+   handler of the reset controller
+ - the kernel probes for a CMOS RTC which the SoC does not have, which
+   costs about a second during boot; Andy pointed out that Intel MID
+   has the same issue, and a common solution for both is the plan
+
+Tool use: An LLM coding assistant (Claude Code) was used to find out
+which of our downstream changes mainline still needs for a console
+boot, by booting unmodified linux-next on the board and analysing the
+failures, and it drafted the patches and changelogs of this series.
+For v2 it also ran the checks listed above and drafted this cover
+letter. I personally review every line of code before submission, and
+test manually on the hardware, then add my SoB. LLM is producing
+drafts queued for human review and submission.
+
+Changes since v1:
+ - patch 1 (clk: mxl: Look up the CGU regmap by device node) sent
+   separately to the clk maintainers [1]
+ - clocks and clock-names before interrupts in the ASC binding example
+   and in the ASC node, following dts-coding-style.rst (found by
+   Sashiko AI review)
+ - HPET schema: Sebastian Andrzej Siewior as maintainer, and the schema
+   listed in the HPET: x86 entry of MAINTAINERS
+ - rebased onto soc/for-next
+
+v1: https://lore.kernel.org/all/cover.1796234065.git.daniel@makrotopia.org/
+[1] https://lore.kernel.org/all/5f5e0a86b98ba0100f44e61fc9c950e1578ff6f8.1796650756.git.daniel@makrotopia.org/
+
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+
+Daniel Golle (5):
+  dt-bindings: serial: lantiq,asc: Add Lightning Mountain
+  dt-bindings: timer: Convert intel,ce4100-hpet to DT schema
+  dt-bindings: x86: Document MaxLinear Lightning Mountain
+  x86/platform: Add MaxLinear Lightning Mountain SoC option
+  x86/dts: Add MaxLinear MxL25641-HDK-6 board
+
+ .../bindings/serial/lantiq,asc.yaml           | 46 ++++++++--
+ .../bindings/timer/intel,ce4100-hpet.yaml     | 37 ++++++++
+ .../devicetree/bindings/x86/maxlinear.yaml    | 29 +++++++
+ .../devicetree/bindings/x86/timer.txt         |  6 --
+ MAINTAINERS                                   |  7 ++
+ arch/x86/Kconfig                              | 16 ++++
+ arch/x86/boot/dts/Makefile                    |  2 +
+ arch/x86/boot/dts/maxlinear/Makefile          |  2 +
+ .../dts/maxlinear/lightning-mountain.dtsi     | 87 +++++++++++++++++++
+ .../x86/boot/dts/maxlinear/mxl25641-hdk-6.dts | 26 ++++++
+ arch/x86/boot/dts/maxlinear/urx641.dtsi       | 13 +++
+ 11 files changed, 257 insertions(+), 14 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
+ create mode 100644 Documentation/devicetree/bindings/x86/maxlinear.yaml
+ delete mode 100644 Documentation/devicetree/bindings/x86/timer.txt
+ create mode 100644 arch/x86/boot/dts/Makefile
+ create mode 100644 arch/x86/boot/dts/maxlinear/Makefile
+ create mode 100644 arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
+ create mode 100644 arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
+ create mode 100644 arch/x86/boot/dts/maxlinear/urx641.dtsi
 
 
-> 
-> Thanks
-> 
-> [1] - https://lore.kernel.org/linux-arm-kernel/20261127122236.4976-1-andrea.porta@suse.com/
-> [2] - https://lore.kernel.org/linux-arm-kernel/1570375708-26965-9-git-send-email-wahrenst@gmx.net/
-> 
-> > Signed-off-by: Kryštof Černý <cleverline1mc@gmail.com>
-> > ---
-> >   arch/arm/boot/dts/broadcom/bcm2711.dtsi | 2 ++
-> >   1 file changed, 2 insertions(+)
-> > 
-> > diff --git a/arch/arm/boot/dts/broadcom/bcm2711.dtsi b/arch/arm/boot/dts/broadcom/bcm2711.dtsi
-> > index 5e3b4bb39396..8ebf52b20c66 100644
-> > --- a/arch/arm/boot/dts/broadcom/bcm2711.dtsi
-> > +++ b/arch/arm/boot/dts/broadcom/bcm2711.dtsi
-> > @@ -1154,6 +1154,8 @@ &sdhost {
-> >   &spi {
-> >   	interrupts = <GIC_SPI 118 IRQ_TYPE_LEVEL_HIGH>;
-> > +	dmas = <&dma 6>, <&dma 7>;
-> > +	dma-names = "tx", "rx";
-> >   };
-> >   &spi1 {
-> > 
-> 
+base-commit: 95e3d33c69117b13561e96036d363f214225bce2
+-- 
+2.56.1
