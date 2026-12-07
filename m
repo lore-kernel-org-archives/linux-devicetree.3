@@ -1,69 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796623622;
-	b=tk/UnXUjlo1VavsFLq6h12eXUs+rRRUEKepk+KodxqCIOlaze/tcd+S4rl15KLiG1dID
-	 vuoV+oHOKscRt/1bjuOJH4UvkZqTP4+13gWxQJsIgpa2Pk3AgVW345G+otEsY321Yyyvi
-	 AAspi6XXx0myypjjDEt+z7eUSB5vd+Lu8+iwYS0jIgFjUOgYJjzJxSEb/65KvvTfFo+kn
-	 Cch9jmC/JUMknk0gVBQOB1UIytE/r8bE3KtfOvRNaGKoQLLIM/4YuwLGSdKUS8mdemxX1
-	 ia2T2Be8/fBHQpAWSMTFaHp89H2f2seYprvVeToaj31vS5PKoV+gy2RKAJkpcRgpg7g==
+	t=1796623703;
+	b=5MTKRsJanZ7APBMI148zSur+y8+PHqyVQot2Qxn2yTq8mjrGwIJHrRa8YMEZbqOxxVpg
+	 vb2D9xV784x9mmx6GWSPSNmDKMoiTHj8asn+gqopqz17dmBmuNOm+AOZ43J12twBssYot
+	 QZGp0jyVdvGUbh74rDe1t+ZqbIQw+DViVfCqPr06UO3N++VRjb9l1aN2JxXrP25BLp5Z1
+	 K57KvK7dS59yq1FWQloEalUfvbudugSiM07Vb7y41DnzQvejHcGIDUHI41NG8oC/m2HU1
+	 VtsurBevar/W1UiHYXHdbPMo5cyaaGWNo7P0Jw1fbYlEG+Ib/fnU5rXbfWBfmxFDsDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796623622;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=zSmayX5TxgnVMiN79B2f2lKwXwOmsO1kVuvkZsfE6UM=;
-	b=c31NUz3LR1R+nW3Bzxg8jBe68pj3zwYU+67nYdnB+o+1FZB274jDYQRCEOPj0O9JNQtO
-	 fk556B8yOJdC/okUJWXs7bgS1vkbsZgbMYbhCbrbx+hX+kW3ahXGwi2Nm9DICWPzrcGt/
-	 ykAYRSkdLAYXe1DbnR2WIkUgfq1kZtwPO8M8NW8aUxceOK+/PnCj3gPbMvS52cEGYVZg+
-	 TdykEY5RWuoEJ3fOmki4ySJmQcKVlYpnWWY6KUrIUGgvRiFJFZqRKbamwNuGStvfDZNxP
-	 CSwvcH0tAUJeJ81OGlNumt2cl38s1htTSonM5uGS6tBFNiwlx6pZ8EEo6OVjQyB/4Qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623703;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=992FS6ofFoG43zr2tk7M8GC231vfT4xQGzLbodcw40A=;
+	b=rYOr4oKkV45F6kz/9FOf7GQyoon3JLYQacNkoTujAsb4Er0Fu4MhyJSUb5PjeBDw5jXk
+	 b6Z1eNm56L5LVAs+fhflE78qeOFM/NZkH/SX/xIEVtcAj5tBrSh0SRA+haMNOWV+rFxq/
+	 Jw49791PkRajnb4Fv3mknRoSQ8MdI3gOZ5wJ8977+H6dsu90B5PpZyE5XrYhUP+cJBBmg
+	 rcYhOnCD32gRHIpMJ008XZDHmvgvuvi58eKabJmPwZ95cySqiU/JBwPnPARFfq2re9Hrs
+	 F3PLFuOZcr/XecMioRtZYskXEHm65QwuK4UvTqtxHEREEmpyJAcwaRARAPGKO3yGHsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b="jOAY9qa/";
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMitxrC0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E77606A31D;
-	Mon,  7 Dec 2026 06:07:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E77606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEDD4606A31D;
+	Mon,  7 Dec 2026 06:08:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=jOAY9qa/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796623619;
-	bh=zSmayX5TxgnVMiN79B2f2lKwXwOmsO1kVuvkZsfE6UM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jOAY9qa/1f8s9FiLNEkSTIWONkBUDB79EBYziOrlz9BETHlbnWL/WI4XrcTUcDQRv
-	 ctRb9klXMIS/9ezZJ/W9yRXKIkhp657DFWmJnF4vrTKafXL9soTK4zUyqr0iqp0s/+
-	 wsjJrmn3zLlPO4TEMBM5bF7nFGFFmCMTTYOvgUO7hcJ/YUoBNHb6GUFgoS5zO+ChEB
-	 eqPnhEnzrk6ZWEEvexIheR2PvMsGE6LKwi9eukfzlGCqbPC/IzGJShiYgjW4MmqJa0
-	 Vw5w4zzmrrXeCzybU2/HVwiZM+2jIJqxKdDdlDoBJKv14QL0y21XiVT7TIP22HcXHG
-	 tYQ0LgTw3Y3cA==
-Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id F4053611FA;
-	Mon,  7 Dec 2026 14:06:58 +0800 (AWST)
-Message-ID: <ae0372a6d840aa1a15bae492a6b1f771e16a2b8a.camel@codeconstruct.com.au>
-Subject: Re: [PATCH] arm64: dts: aspeed: Enlarge AST2700 EVB kernel
- partition to 12 MiB
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Cooper Huang <cooper_huang@aspeedtech.com>
-Cc: billy_tsai@aspeedtech.com, chin-ting_kuo@aspeedtech.com, 
-	conor+dt@kernel.org, devicetree@vger.kernel.org, joel@jms.id.au, 
-	krzk+dt@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org,
- robh@kernel.org, 	ryan_chen@aspeedtech.com, vince_chang@aspeedtech.com
-Date: Mon, 07 Dec 2026 16:36:56 +1030
-In-Reply-To: <20261116051541.3503805-1-cooper_huang@aspeedtech.com>
-References: 
-	<bc6e605a8c5bee59ad9bcbce5f4fe775c9c3324e.camel@codeconstruct.com.au>
-	 <20261116051541.3503805-1-cooper_huang@aspeedtech.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMitxrC0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC7B01F00936;
+	Mon,  7 Dec 2026 06:08:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796623702;
+	bh=992FS6ofFoG43zr2tk7M8GC231vfT4xQGzLbodcw40A=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=TMitxrC0LluGAcG1nOX0eGd46pYHxhc8+tgCy2vRbOCOvuI0Ah3jdov8SmOtBeiMS
+	 eleucCEaGnq0eXTxa3MC3PQQu7XHCQrf5jEjKf+RXOEI+rknjqxtu6TGlge5ofY0WM
+	 faU0GWD26wuJ4Tb5kYTbSYN4YtH6nPe9WTnYI0zyWdRJk6gbzTKs4dt84cFU1BONpX
+	 in7Wsf85DBgLUyPOQOIjfLGkrqExOf2rn0nzgd/NpEUeiBUNU6iDAmmEp9k1UalhRE
+	 XswHKDOu4NCh5IkjLw7KIbdtiML9wnWZOcXr56QJaqFcypmljGRuomK5CxA588hzyy
+	 aaEc6iPc/zrrQ==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,17 +49,48 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 1/2] dt-bindings: leds: Add StarFive JHB100 heartbeat
+ LED controller
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261204020702.3787-2-lianfeng.ouyang@starfivetech.com>
+References: <20261204020702.3787-1-lianfeng.ouyang@starfivetech.com>
+ <20261204020702.3787-2-lianfeng.ouyang@starfivetech.com>
+Date: Mon, 07 Dec 2026 07:08:18 +0100
+Message-Id: <179662369860.586375.3998357378933147225.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Mon, 2026-11-16 at 13:15 +0800, Cooper Huang wrote:
-> If this sounds reasonable, I'll send a v2 with the rationale and
-> representative numbers in the commit message, and with the SDK
-> history described correctly.
+On 2026-12-04 10:07 +0800, lianfeng.ouyang wrote:
+> From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+> 
+> The StarFive JHB100 SoC has a hardware heartbeat generator that drives a
+> single LED. It outputs a pulse with a programmable width and period,
+> both derived from its input clock. While the CPUs show no bus activity,
+> it uses a second, longer period instead. The output can only blink, it
+> cannot be held permanently on.
+> 
+> The LED is described by the controller node itself, so reference
+> common.yaml to allow the standard LED properties such as "function",
+> "color" and "default-state".
+> 
+> Signed-off-by: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+> ---
+>  .../bindings/leds/starfive,jhb100-leds.yaml   | 57 +++++++++++++++++++
+>  1 file changed, 57 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/leds/starfive,jhb100-leds.yaml
 
-Yeah, okay, better to do it now than later.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-At least the change affects a dtsi that should be only included in the
-EVB devicetree (judging by its name), and isn't currently included
-anywhere else. That said, I'm not sure the name is helpful - why use a
-dtsi if its only intended to be included in the EVB dts? Anyway...
+Best regards,
+Krzysztof
 
-Andrew
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
