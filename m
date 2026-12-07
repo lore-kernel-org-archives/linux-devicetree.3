@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667972;
-	b=TWi1iNGXTfT3ZuWYOc5FCauYpsnH4X1hn1eCgcDPrOO1D5TikNQaTOHb8X4fo9Lkjn6b
-	 Lh9Dd7JOWlUScrVFp/dmwNcyvVknojYWKQ8WAMnlaszyh+8Iyjby0T29Qg0ZMIA9OMNag
-	 Q1kDDeH9Teqa/S6ZWzPPYrCa61IHNnQ+4KggrKqy/Qcq3grgDKRO7Sj2c9aLI5L4Yl8LV
-	 bVOxGS4q2BXoawy9gvtfy6oeXNSFO8jfFVdypeJixCGxyzDB101MKlI4xXRvmeFpcdDkL
-	 1GFTsE5xar/06l5PABkjGGXpleEMIs/mr/ZUUvYR7of/34loPDRNsXLqygcLhIOpdAQ==
+	t=1796667973;
+	b=M2fVNg0cf8JWmSYGTB4viFT/PmNwGVdvvp2CbczLOzF3nDSKFHreUkEDyZRqke0W5yno
+	 WpPTvhHd2aezyOeyIakIkkAQU5ojrpg9B7+dIP8pBCN/yEnKSJYZnOjQL9cPnfCt/K62W
+	 x/eXi9/VhVbJB5dICZpb7GejipBhjzLbiyjOd+6Crq1otMDXj224CtvJVzRSEtH90+wyM
+	 tk9QZHqLAGp9MoOfUkgrdBvqAStIKs9w6++KSkugdQpDCUJDGfG19ujv/a0Gy4EBBeluW
+	 kkIk7bbIw5G22x5QM5JiS4d3EMWwhyYh+r/DbX4B/3n7ORb3yEr9Ps25Y+VYRveTj+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667973;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MxgEgbCjxhCrnlQFdhgWZb+h7g0acmlXG+5iHLhidck=;
-	b=2SVzCrolDZH0lkZh3n3WT1h6Wx3CCvQyDSKyrBapjg9Znv84b9rF+cmzwCj5CXnwe/GT
-	 MLPbPvi1MQuUfDCH94jxXZeLBHiSK6p/PXsv8T1AfWR7RjL29doU+r3OKKr73hAve0/sR
-	 hlj0P1uR0J8K4rNaW7OQmJE0y8qrQcUEebh2VV+uEmqARYQvjLagob5pIfO4RIzx8V088
-	 PAOunDA55TusHI3ulkzxkwWfikORg2iXKSSGwQ3DRgeawI6SqG22vVf/qTBQMfYwdcEvg
-	 buuabzzcUHdRq/brEWqmw0q6azdksFf3l/x/DuTu1q6buRjDc/Xlk/CBISqZFsoZIEw==
+	bh=r+Aroezro2fCybAGJLwR+dBjFqJIm0tKuJzF+8Y3FTY=;
+	b=t1PGBLeVBc3+f0jPHT5QFqgbsisTmHmpZN17JfJy+Vf8g/MgrPXAqQnCMVefV7gZ10Jp
+	 Fs1Y9t2JVL8oJrq93GmFcS/QtBvV/8VOUarkPvS+kffD4npzPmh3XNFVnCX/7ibdGTnRx
+	 8pekwOegNG9wIqMbWr0gw+z+p3mBH4zFiCnC9xuvXh2tAgbfCF2NPg0w8K7CiobjCAXrI
+	 tqfEhow9rgMMO1e03DFXdKzy2p0iFIZi4WL5vv48Prjiva2UpQhflPZmUz8HIA7pxWvfi
+	 NwmU2PB6UafmUA6HUwUlYJtjGiKv7jFYCkce7J7BOEs4Ds0mVwpJvX3hNAIPRpMxCwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dwqd56gC;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Foq6l48w;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8464A60A2604
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 18:26:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8464A60A2604
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 162CC60A2612
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 18:26:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 162CC60A2612
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dwqd56gC
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so17692f8f.3
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 10:26:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Foq6l48w
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4aa5833c263so2722724f8f.2
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 10:26:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796667969; x=1797272769; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796667970; x=1797272770; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MxgEgbCjxhCrnlQFdhgWZb+h7g0acmlXG+5iHLhidck=;
-        b=dwqd56gC+YfVqe9eDGY3pIrCYenuTFx5fJRKttF4Jp6Wt7Aw8eJ7PkOMRl1fZm+RWc
-         DjZFDp1AWDMiAw+Zv6WNwtQ5hSpatpCJtmiOwHoXCiBMC83iarMWUhrvMCMqhqlDplm+
-         yUVirz1Nz8FFSXv5UmkcN5+XypmJEZbtc674jb3F4v1lL2Zk4qwmGveI6YlBwsqEj9PB
-         5Nyp3QE2RTOZtsIbpldvXpR47hZVOnbM1aEfa8Wl+IW6GyK2ZdDNovmilNBlLyQKRuwf
-         yul8AVyPDKASwOzUc0LSOSFZOrJvqXp3ENmAR3ktmP8CMY0gl5OcmQnpzmRHqZ4iCE5o
-         WS4Q==
+        bh=r+Aroezro2fCybAGJLwR+dBjFqJIm0tKuJzF+8Y3FTY=;
+        b=Foq6l48wQRTInB1ugnTXwbl7JJMW8KCHDVDh1keYvzuA+xYk+ir8MsqmYKiF+vcWuQ
+         W4l1CU5cNZ/LYqAd/leTTAgwqzdFJB8x5dA1FZK6Aa0zUpenHDliT1N5/xFGVmkGCPhP
+         7a0461d/eiPC9fHqK6xCiLrTArSnuHuwbZozJ2BOBpzDMLSlkqx9V8pVlfZLCXSGD8kt
+         f8Y9V84vq9cHW2rraSZ+bPihQVoDAIeaAKUGAg0UHtpVb0i8UmuAuWWG+MHtKFIieisl
+         5/l0XLH/vBx/eZuNfwzePXT27hAaxsOayvpabG5mxAlH66sazHhXRwusqTQlGxsXs+4L
+         qTGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796667969; x=1797272769;
+        d=1e100.net; s=20260707; t=1796667970; x=1797272770;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MxgEgbCjxhCrnlQFdhgWZb+h7g0acmlXG+5iHLhidck=;
-        b=qWkL+t3M1dbF6vJI7C1MWw2FMA0kkNjB90SDG3WOHX85JAVmo6t5ruTaKpiSU8zpk+
-         ch0B03aL2pt/m5VvVg4Y2Za91AZR6+61d0hWNm31NXf5gAwJwKJufMUtXLHZqknC0CZ1
-         e1O2vUiFh/JYwIW7flYt40uyLDEyDxTDexY1Y+owoz4wQe+eYjWHI+proiKDf+LpPgBB
-         SWrFTX+9RbkTrjMIwyaP8eCSL7gA9I4qefwk7bUuRimGzKc5rAhT0bpJLkdyRaltYo0n
-         kv6coImmFNwH9UiI3F0Zd1K0m4YFInrT54t/APSbXHX6AtNA+AqW7Hn42OEiFuiHPJX9
-         RaOQ==
-X-Forwarded-Encrypted: i=1; AL+hErEihLIpSTRRN9G9z5yGc7mTHaJnvcwYEwAW6rTWO3hocAgg1LBn5nju+dceB2Y2Sn8XISpP0syMsFAK@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSVkertTH1rSBEN3EI22a9QqHSSZyqT3b+JTnvWDSSSHpVMUOh
-	tJmWYfPtZYQpe9coq4OqzEHFYvlzp9j2D5kmUmhbaxD2wOkVm8PATj3/
-X-Gm-Gg: AZFdTZf5iLeogkzvAiwLhD8JXAd7expOAnuSOZgM+1V8f2w5xD9R1H4AxrQAVPV6kli
-	fBLS2luxfTKCnuqA9DAJ8BOJ5Nz3QoSESjFSTlCaZfrVRc1wsn2lBHGTeS7+tLcWCw1wq3809/+
-	RaF9QwpcLR8x/6nUr0L9BH+m+hmpxn8z8HAyXzkp9hw4oh/GNMJbYrTUfVs1MxXW6WuomtUdpld
-	V7bhVd0HWOdWvWb4BUe+HDHjRaPfx0q7qHtmGvuvWyMp2CIKhzXK3GTkTUlPpYeaURQKyAmeHjP
-	pkH+p3UfN/UE5Xfd3+YJqGycKmxBg2CKYldfK+s5QsYA6HZ+QNWCZND+7AUvzWReyct1dNcxHDl
-	SM7E9GAoYCbemXuLpNS2G7Apb3Pja3KJHdW+XDiz+RRhYwgtVdLTjCxV/0ZSSXpij5zrwSV/ur4
-	Wlp9dxyiZL1KN7NSzMGWfxCae1uYb5t8cKV+FcHc9ry/MQ77GrOCviGt5GI8g4RSnllvrNbrBHQ
-	KDT8hLToHvouEHU5tvX1ceWIDH1Adl3lXXGIcUTVroVPoaF0cE4cJY+p7IjyE3pgOH4Ufa8wZKd
-	gzKoJCu1Uedm9gel/VPdi3yTMgy3SZjPj4Oh7VZDvwxVr5dMrq1nYzJTgtumiAcQ8G70n+iVlGl
-	rdqr1nNWpB7h9GI2T3t5uKoQDm+6yOXwGl4kcD4QgYq7KGgoGuHPLr9w=
-X-Received: by 2002:a05:6000:2903:b0:4c7:d3ec:39a2 with SMTP id ffacd0b85a97d-4d1e236050bmr23368369f8f.7.1796667968890;
-        Mon, 07 Dec 2026 10:26:08 -0800 (PST)
+        bh=r+Aroezro2fCybAGJLwR+dBjFqJIm0tKuJzF+8Y3FTY=;
+        b=UY3oCITP8jVG8GwLzP2KBGU5dohcZGNQLzPo5Ff7DmiW7Pq9nk7SeUOQnK2MSIXDOH
+         BWO8/goX5iVzJl4b84Bzvjdr//KosJh+Ed51jSYbCPX1zuntIawF43s2dfaqv03jyCsh
+         YhP242zp6z6fZNxHf/guhj70m7oq5wamTmji0DiEomy8SzoTij05idVTgNsDURDPbbui
+         JnbWVhUGk0//sAzxEKGtZoVWeaNsXftWTjQeerEsRy5oWxVC36lW+F/QAwpPwkBV+zTY
+         gSO1Y4HtIr5oydpul9frheJMfzTvR72qmQoTyfVjQbLLeQfwojRLzMWmLTNgc9TiDRvq
+         Y2HQ==
+X-Forwarded-Encrypted: i=1; AL+hErESee2mesvucbd5u+GUzehXS2e2c26b52YzpLnTKTNHGDmVB6eA1Z8M2PREPMX5QuLsOf3f1knS4QJ2@vger.kernel.org
+X-Gm-Message-State: AB4q+uFiP9ffHvqHzvgVtomz25UxX+WkV1/btzY/r36sx2Z8U/tq8MDV
+	6IC3Xfwj4vy0kM6oOPoSi+qMiGxrr//ZpcElwdaRsfDg7NlnIbakf1eK
+X-Gm-Gg: AZFdTZeVrfUEkme5UlMAy9Z95kjknUx14KfEppeZ6Eafb88UyVN8iT5mj8AEucZLzhe
+	m1Gm1/qHv8Qp9D0Uxz69bRv1mA7fJ7xgfKR7/rvQFH8l5826/oRqW0MxIYCAD5KR3pl9g7j0/Ng
+	gbpRk/aYz+Kxj6wszGRdan2ZuFyzBKQZdRJbUQdwh1xb5P2xbIx1X8EVjRw+Dm/lTm/rgmYWNZo
+	r1TGrXF4tgZ4I091ftbAtKJubgVoCMEQewLnkCqsDdq9d5WQoGq1EUmDY5aL+dTTrm0jlZAzKV7
+	eZi2DEXvWWrCXsij0rLUEE04nfbc2CJDYzBXphnENTHIYk4EDlV/uOZdpfW7N4hYS2Dk008ydEZ
+	BEPdHvHTqSLWyR+numUNuu27sWRYQoczhoUUmG6FjzWoi/Pf1IZCLDOoXNNATfi2B6Q7XsMWNNT
+	iutjBEM7X1iuKM6laqU3MdyPcS3bBik+r+73viwAw2gP6ro7LQMPYpXtD06ZcXq5mEx75Le2zHy
+	r7yPZgnhPa80h4uDadJP04JpPciynHiJ5RgvhbKm9vQzv7JQQSUGV4WJyn12bgl4IAU758clLLm
+	iSQpjYXKDxeSKiPEHw60FgzEKenSbi6Rr6dmZs46QdAMxWc5tEQ19IoHF4p7//ioR7G4NiTHzot
+	4LOsGJr7F99T6sq/pEu2ZAZaPMyAdyB+wyLNd8gVTjQv+1QvezIP6kVk=
+X-Received: by 2002:a05:6000:18ad:b0:4cd:2310:d329 with SMTP id ffacd0b85a97d-4d1e909a56dmr22911680f8f.11.1796667970355;
+        Mon, 07 Dec 2026 10:26:10 -0800 (PST)
 Received: from Lord-Beerus.station ([93.146.104.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173e9514csm26068527f8f.43.2026.12.07.10.26.07
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173e9514csm26068527f8f.43.2026.12.07.10.26.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:26:08 -0800 (PST)
+        Mon, 07 Dec 2026 10:26:09 -0800 (PST)
 From: Stefano Radaelli <stefano.radaelli21@gmail.com>
 X-Google-Original-From: Stefano Radaelli <stefano.r@variscite.com>
 To: Frank Li <Frank.Li@nxp.com>,
@@ -106,9 +106,9 @@ Cc: pierluigi.p@variscite.com,
 	Antoine Gouby <antoine.gouby@toradex.com>,
 	Marek Vasut <marex@nabladev.com>,
 	Qiu Guochang <guochang.qiu@cn.bosch.com>
-Subject: [PATCH v6 05/13] ARM: dts: imx6ul: Add Variscite storage and wireless options
-Date: Mon,  7 Dec 2026 19:25:48 +0100
-Message-ID: <27196af3d257b13f19d85c4b84dc14005f65bf20.1796660600.git.stefano.r@variscite.com>
+Subject: [PATCH v6 06/13] ARM: dts: imx6ul: Extend Variscite support and add a DART-6UL board
+Date: Mon,  7 Dec 2026 19:25:49 +0100
+Message-ID: <0ab8f912c9780cc000acd791342ae3336e85cbea.1796660600.git.stefano.r@variscite.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796660600.git.stefano.r@variscite.com>
 References: <cover.1796660600.git.stefano.r@variscite.com>
@@ -125,416 +125,859 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefano Radaelli <stefano.r@variscite.com>
 
-Extract usdhc2 and its pinctrl groups from the VAR-SOM-6UL common
-file into imx6ul-imx6ull-var-emmc.dtsi. Update all four existing
-Concerto boards to include it in the same patch, so NAND variants
-can use the module common file without enabling eMMC.
+Describe the shared DART module and carrier, the i.MX6UL SNVS pads
+and the VAR-SOM ADC reference. Move the panel timings into the LVDS
+option for reuse on DART with its PWM1 backlight.
 
-Add shared NAND and IW61x descriptions for VAR-SOM-6UL and DART-6UL,
-and describe the fixed 3.3 V supply in the existing SD card option.
-
-Rename imx6ul-var-som-wifi.dtsi to imx6ul-var-som-wifi-brcm.dtsi
-and update both existing users to distinguish Broadcom from IW61x.
-Add keep-power-in-suspend to advertise the Broadcom SDIO host's
-ability to retain power during suspend.
+Register the eMMC VAR-6ULCustomBoard with microSD and WM8904 as
+the first board using the DART module on this SoC.
 
 Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
 ---
 v5->v6:
- - Put the NAND chip on CS0 (nand@0, reg = <0>) and move its fixed
-   partitions under the chip. This clears the GPMI address-cell
-   warning with W=1 and preserves the partition offsets and sizes.
+ - Split out the i.MX6UL module and carrier changes. Move the common
+   DART module, VAR-6ULCustomBoard and panel files here for their
+   first user.
+ - Move the i.MX6UL DART board with eMMC, microSD and WM8904 and its
+   Makefile entry here from the final i.MX6UL variants patch.
 
 v4->v5:
- - Extract the existing eMMC controller and all three pinctrl states
-   from the module common file, updating the four Concerto users in
-   this patch.
- - Reuse imx6ul-var-som-sd.dtsi and add its fixed 3.3 V supply here.
- - Rename the existing Broadcom file to imx6ul-var-som-wifi-brcm.dtsi
-   instead of introducing a replacement. Retain its regulator GPIO,
-   MMC power sequence, Bluetooth node, non-removable and no-1-8-v.
- - Update the existing Broadcom users alongside the rename and add
-   keep-power-in-suspend.
+ - Clarify the title and description: extend the existing VAR-SOM-6UL
+   support and add DART-6UL module files.
+ - Extend imx6ul-var-som-common.dtsi and the existing SoC wrappers
+   instead of replacing them. Keep the eMMC and I2C1 descriptions here
+   until the patches that move them and update their consumers.
+ - Retain the Broadcom pin groups and add a separate IW61x group with
+   GPIO5_IO02 and GPIO5_IO06 matching the power-sequence pins.
+ - Configure i.MX6ULL SNVS pads under iomuxc_snvs.
 
 v2->v3:
- - Share identical eMMC, NAND, Broadcom Wi-Fi and IW61x DTSI files
-   between the two modules.
- - Drop address and size cells from the IW61x SDIO host, which has no
-   child node.
+ - Constrain the fixed touch and ADC reference regulators to 3.3 V on
+   both modules so the ADC can report a valid scale.
 
- .../dts/nxp/imx/imx6ul-imx6ull-var-emmc.dtsi  | 64 ++++++++++++++++++
- .../dts/nxp/imx/imx6ul-imx6ull-var-nand.dtsi  | 67 +++++++++++++++++++
- .../imx/imx6ul-imx6ull-var-wifi-iw61x.dtsi    | 43 ++++++++++++
- .../dts/nxp/imx/imx6ul-var-som-common.dtsi    | 58 ----------------
- .../nxp/imx/imx6ul-var-som-concerto-full.dts  |  3 +-
- .../dts/nxp/imx/imx6ul-var-som-concerto.dts   |  1 +
- .../boot/dts/nxp/imx/imx6ul-var-som-sd.dtsi   | 10 +++
- ...ifi.dtsi => imx6ul-var-som-wifi-brcm.dtsi} |  1 +
- .../nxp/imx/imx6ull-var-som-concerto-full.dts |  3 +-
- .../dts/nxp/imx/imx6ull-var-som-concerto.dts  |  1 +
- 10 files changed, 191 insertions(+), 60 deletions(-)
- create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-emmc.dtsi
- create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-nand.dtsi
- create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wifi-iw61x.dtsi
- rename arch/arm/boot/dts/nxp/imx/{imx6ul-var-som-wifi.dtsi => imx6ul-var-som-wifi-brcm.dtsi} (98%)
+ arch/arm/boot/dts/nxp/imx/Makefile            |   1 +
+ ...x6ull-var-dart-6ulcustomboard-sd-card.dtsi |  31 +++
+ ...mx6ul-imx6ull-var-dart-6ulcustomboard.dtsi | 240 ++++++++++++++++++
+ .../dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi  | 207 +++++++++++++++
+ .../imx/imx6ul-var-dart-6ulcustomboard.dtsi   |  18 ++
+ ...l-var-dart-emmc-sd-card-6ulcustomboard.dts |  21 ++
+ .../nxp/imx/imx6ul-var-dart-lvds-panel.dtsi   |  30 +++
+ .../arm/boot/dts/nxp/imx/imx6ul-var-dart.dtsi |  44 ++++
+ .../imx/imx6ul-var-som-concerto-board.dtsi    |  38 +++
+ .../imx/imx6ul-var-som-concerto-common.dtsi   |  23 --
+ .../nxp/imx/imx6ul-var-som-lvds-panel.dtsi    |  24 ++
+ arch/arm/boot/dts/nxp/imx/imx6ul-var-som.dtsi |  13 +
+ 12 files changed, 667 insertions(+), 23 deletions(-)
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboard-sd-card.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboard.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-6ulcustomboard.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-emmc-sd-card-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-lvds-panel.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-board.dtsi
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-emmc.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-emmc.dtsi
+diff --git a/arch/arm/boot/dts/nxp/imx/Makefile b/arch/arm/boot/dts/nxp/imx/Makefile
+index dd8c8fb7ab54..ca8a9383ce9c 100644
+--- a/arch/arm/boot/dts/nxp/imx/Makefile
++++ b/arch/arm/boot/dts/nxp/imx/Makefile
+@@ -583,6 +583,7 @@ dtb-$(CONFIG_SOC_IMX6UL) += \
+ 	imx6ul-tx6ul-0010.dtb \
+ 	imx6ul-tx6ul-0011.dtb \
+ 	imx6ul-tx6ul-mainboard.dtb \
++	imx6ul-var-dart-emmc-sd-card-6ulcustomboard.dtb \
+ 	imx6ul-var-som-concerto.dtb \
+ 	imx6ul-var-som-concerto-full.dtb \
+ 	imx6ull-14x14-evk.dtb \
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboard-sd-card.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboard-sd-card.dtsi
 new file mode 100644
-index 000000000000..8e2133fa8330
+index 000000000000..f6cec58f5a4e
 --- /dev/null
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-emmc.dtsi
-@@ -0,0 +1,64 @@
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboard-sd-card.dtsi
+@@ -0,0 +1,31 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
 + * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
 + */
 +
-+&usdhc2 {
-+	pinctrl-names = "default", "state_100mhz", "state_200mhz";
-+	pinctrl-0 = <&pinctrl_usdhc2>;
-+	pinctrl-1 = <&pinctrl_usdhc2_100mhz>;
-+	pinctrl-2 = <&pinctrl_usdhc2_200mhz>;
-+	bus-width = <8>;
++/ {
++	reg_sd1_vmmc: regulator-sd1-vmmc {
++		compatible = "regulator-fixed";
++		regulator-name = "VSD_3V3";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++	};
++};
++
++&usdhc1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_usdhc1>, <&pinctrl_usdhc1_gpio>;
++	cd-gpios = <&gpio4 19 GPIO_ACTIVE_LOW>;
 +	no-1-8-v;
-+	non-removable;
 +	keep-power-in-suspend;
 +	wakeup-source;
 +	status = "okay";
 +};
 +
 +&iomuxc {
-+	pinctrl_usdhc2: usdhc2grp {
++	pinctrl_usdhc1_gpio: usdhc1-gpio-grp {
 +		fsl,pins = <
-+			MX6UL_PAD_NAND_RE_B__USDHC2_CLK		0x10069
-+			MX6UL_PAD_NAND_WE_B__USDHC2_CMD		0x17059
-+			MX6UL_PAD_NAND_DATA00__USDHC2_DATA0	0x17059
-+			MX6UL_PAD_NAND_DATA01__USDHC2_DATA1	0x17059
-+			MX6UL_PAD_NAND_DATA02__USDHC2_DATA2	0x17059
-+			MX6UL_PAD_NAND_DATA03__USDHC2_DATA3	0x17059
-+			MX6UL_PAD_NAND_DATA04__USDHC2_DATA4	0x17059
-+			MX6UL_PAD_NAND_DATA05__USDHC2_DATA5	0x17059
-+			MX6UL_PAD_NAND_DATA06__USDHC2_DATA6	0x17059
-+			MX6UL_PAD_NAND_DATA07__USDHC2_DATA7	0x17059
-+		>;
-+	};
-+
-+	pinctrl_usdhc2_100mhz: usdhc2-100mhzgrp {
-+		fsl,pins = <
-+			MX6UL_PAD_NAND_RE_B__USDHC2_CLK		0x100b9
-+			MX6UL_PAD_NAND_WE_B__USDHC2_CMD		0x170b9
-+			MX6UL_PAD_NAND_DATA00__USDHC2_DATA0	0x170b9
-+			MX6UL_PAD_NAND_DATA01__USDHC2_DATA1	0x170b9
-+			MX6UL_PAD_NAND_DATA02__USDHC2_DATA2	0x170b9
-+			MX6UL_PAD_NAND_DATA03__USDHC2_DATA3	0x170b9
-+			MX6UL_PAD_NAND_DATA04__USDHC2_DATA4	0x170b9
-+			MX6UL_PAD_NAND_DATA05__USDHC2_DATA5	0x170b9
-+			MX6UL_PAD_NAND_DATA06__USDHC2_DATA6	0x170b9
-+			MX6UL_PAD_NAND_DATA07__USDHC2_DATA7	0x170b9
-+		>;
-+	};
-+
-+	pinctrl_usdhc2_200mhz: usdhc2-200mhzgrp {
-+		fsl,pins = <
-+			MX6UL_PAD_NAND_RE_B__USDHC2_CLK		0x100f9
-+			MX6UL_PAD_NAND_WE_B__USDHC2_CMD		0x170f9
-+			MX6UL_PAD_NAND_DATA00__USDHC2_DATA0	0x170f9
-+			MX6UL_PAD_NAND_DATA01__USDHC2_DATA1	0x170f9
-+			MX6UL_PAD_NAND_DATA02__USDHC2_DATA2	0x170f9
-+			MX6UL_PAD_NAND_DATA03__USDHC2_DATA3	0x170f9
-+			MX6UL_PAD_NAND_DATA04__USDHC2_DATA4	0x170f9
-+			MX6UL_PAD_NAND_DATA05__USDHC2_DATA5	0x170f9
-+			MX6UL_PAD_NAND_DATA06__USDHC2_DATA6	0x170f9
-+			MX6UL_PAD_NAND_DATA07__USDHC2_DATA7	0x170f9
++			MX6UL_PAD_CSI_VSYNC__GPIO4_IO19		0x1b0b1
 +		>;
 +	};
 +};
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-nand.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-nand.dtsi
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboard.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboard.dtsi
 new file mode 100644
-index 000000000000..cc11408dbd30
+index 000000000000..acb6ff31af48
 --- /dev/null
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-nand.dtsi
-@@ -0,0 +1,67 @@
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboard.dtsi
+@@ -0,0 +1,240 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
 + * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
 + */
 +
-+&gpmi {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_gpmi_nand_1>;
-+	status = "okay";
++/ {
++	chosen {
++		stdout-path = &uart1;
++	};
 +
-+	nand@0 {
-+		reg = <0>;
++	gpio-keys {
++		compatible = "gpio-keys";
++		pinctrl-names = "default";
++		pinctrl-0 = <&pinctrl_gpio_keys>;
 +
-+		partitions {
-+			compatible = "fixed-partitions";
-+			#address-cells = <1>;
-+			#size-cells = <1>;
++		key-user {
++			gpios = <&gpio1 0 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_BACK>;
++		};
++	};
 +
-+			partition@0 {
-+				label = "spl";
-+				reg = <0x00000000 0x00200000>;
-+			};
++	leds {
++		compatible = "gpio-leds";
++		pinctrl-names = "default";
++		pinctrl-0 = <&pinctrl_gpio_leds>;
 +
-+			partition@200000 {
-+				label = "uboot";
-+				reg = <0x00200000 0x00200000>;
-+			};
-+
-+			partition@400000 {
-+				label = "uboot-env";
-+				reg = <0x00400000 0x00100000>;
-+			};
-+
-+			partition@500000 {
-+				label = "kernel";
-+				reg = <0x00500000 0x00c00000>;
-+			};
-+
-+			partition@1100000 {
-+				label = "rootfs";
-+				reg = <0x01100000 0x3ef00000>;
-+			};
++		led-d16 {
++			gpios = <&gpio4 20 GPIO_ACTIVE_HIGH>;
++			linux,default-trigger = "heartbeat";
 +		};
 +	};
 +};
 +
-+&iomuxc {
-+	pinctrl_gpmi_nand_1: gpmi-nand-1-grp {
-+		fsl,pins = <
-+			MX6UL_PAD_NAND_CLE__RAWNAND_CLE		0xb0b1
-+			MX6UL_PAD_NAND_ALE__RAWNAND_ALE		0xb0b1
-+			MX6UL_PAD_NAND_WP_B__RAWNAND_WP_B	0xb0b1
-+			MX6UL_PAD_NAND_READY_B__RAWNAND_READY_B	0xb000
-+			MX6UL_PAD_NAND_CE0_B__RAWNAND_CE0_B	0xb0b1
-+			MX6UL_PAD_NAND_RE_B__RAWNAND_RE_B	0xb0b1
-+			MX6UL_PAD_NAND_WE_B__RAWNAND_WE_B	0xb0b1
-+			MX6UL_PAD_NAND_DATA00__RAWNAND_DATA00	0xb0b1
-+			MX6UL_PAD_NAND_DATA01__RAWNAND_DATA01	0xb0b1
-+			MX6UL_PAD_NAND_DATA02__RAWNAND_DATA02	0xb0b1
-+			MX6UL_PAD_NAND_DATA03__RAWNAND_DATA03	0xb0b1
-+			MX6UL_PAD_NAND_DATA04__RAWNAND_DATA04	0xb0b1
-+			MX6UL_PAD_NAND_DATA05__RAWNAND_DATA05	0xb0b1
-+			MX6UL_PAD_NAND_DATA06__RAWNAND_DATA06	0xb0b1
-+			MX6UL_PAD_NAND_DATA07__RAWNAND_DATA07	0xb0b1
-+		>;
-+	};
-+};
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wifi-iw61x.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wifi-iw61x.dtsi
-new file mode 100644
-index 000000000000..d2f116bc8d70
---- /dev/null
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wifi-iw61x.dtsi
-@@ -0,0 +1,43 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Copyright 2026 Variscite Ltd. - https://www.variscite.com
-+ */
-+
-+/ {
-+	reg_sd1_vmmc: regulator-sd1-vmmc {
-+		compatible = "regulator-fixed";
-+		regulator-name = "VSD_3V3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+	};
-+
-+	iw61x_pwrseq: mmc-pwrseq {
-+		compatible = "mmc-pwrseq-simple";
-+		post-power-on-delay-ms = <100>;
-+		power-off-delay-us = <10000>;
-+		reset-gpios = <&gpio5 6 GPIO_ACTIVE_LOW>, /* WIFI_RESET */
-+			      <&gpio5 2 GPIO_ACTIVE_LOW>; /* WIFI_PWR_EN */
-+	};
++&can1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_flexcan1>;
++	status = "okay";
 +};
 +
-+&tsc {
++&fec1 {
++	pinctrl-0 = <&pinctrl_enet1>, <&pinctrl_enet1_gpio>;
++	/delete-node/ mdio;
++};
++
++&fec2 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_enet2>, <&pinctrl_enet2_gpio>, <&pinctrl_enet2_mdio>;
++	phy-mode = "rmii";
++	phy-handle = <&ethphy1>;
++	status = "okay";
++
++	mdio {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		ethphy0: ethernet-phy@1 {
++			compatible = "ethernet-phy-ieee802.3-c22";
++			reg = <1>;
++			clocks = <&rmii_ref_clk>;
++			clock-names = "rmii-ref";
++			reset-gpios = <&gpio5 0 GPIO_ACTIVE_LOW>;
++			reset-assert-us = <10000>;
++			reset-deassert-us = <100000>;
++			micrel,rmii-reference-clock-select-25-mhz = <1>;
++			micrel,led-mode = <1>;
++		};
++
++		ethphy1: ethernet-phy@3 {
++			compatible = "ethernet-phy-ieee802.3-c22";
++			reg = <3>;
++			clocks = <&rmii_ref_clk>;
++			clock-names = "rmii-ref";
++			reset-gpios = <&gpio1 10 GPIO_ACTIVE_LOW>;
++			reset-assert-us = <10000>;
++			reset-deassert-us = <100000>;
++			micrel,rmii-reference-clock-select-25-mhz = <1>;
++			micrel,led-mode = <1>;
++		};
++	};
++};
++
++&i2c1 {
++	clock-frequency = <100000>;
++	pinctrl-names = "default", "gpio";
++	pinctrl-0 = <&pinctrl_i2c1>;
++	pinctrl-1 = <&pinctrl_i2c1_gpio>;
++	scl-gpios = <&gpio1 28 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
++	sda-gpios = <&gpio1 29 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
++	status = "okay";
++};
++
++&i2c2 {
++	touchscreen@38 {
++		compatible = "edt,edt-ft5406";
++		reg = <0x38>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&pinctrl_ft5x06_ts_gpio>;
++		interrupt-parent = <&gpio3>;
++		interrupts = <4 IRQ_TYPE_EDGE_FALLING>;
++		touchscreen-size-x = <800>;
++		touchscreen-size-y = <480>;
++		touchscreen-inverted-x;
++		touchscreen-inverted-y;
++	};
++
++	/* DS1337 RTC module */
++	rtc@68 {
++		compatible = "dallas,ds1337";
++		reg = <0x68>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&pinctrl_rtc>;
++		interrupt-parent = <&gpio5>;
++		interrupts = <7 IRQ_TYPE_EDGE_FALLING>;
++		wakeup-source;
++	};
++};
++
++&snvs_rtc {
 +	status = "disabled";
 +};
 +
-+&uart2 {
-+	bluetooth_iw61x: bluetooth {
-+		compatible = "nxp,88w8987-bt";
++/* Console UART */
++&uart1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_uart1>;
++	status = "okay";
++};
++
++/* ttymxc2 UART */
++&uart3 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_uart3>;
++	uart-has-rtscts;
++	status = "okay";
++};
++
++&usbotg1 {
++	dr_mode = "host";
++	status = "okay";
++};
++
++&usbotg2 {
++	dr_mode = "host";
++	status = "okay";
++};
++
++&wdog1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_wdog>;
++	fsl,ext-reset-output;
++};
++
++&iomuxc {
++	pinctrl_enet2: enet2-grp {
++		fsl,pins = <
++			MX6UL_PAD_ENET2_RX_EN__ENET2_RX_EN	0x1b0b0
++			MX6UL_PAD_ENET2_RX_ER__ENET2_RX_ER	0x1b0b0
++			MX6UL_PAD_ENET2_RX_DATA0__ENET2_RDATA00	0x1b0b0
++			MX6UL_PAD_ENET2_RX_DATA1__ENET2_RDATA01	0x1b0b0
++			MX6UL_PAD_ENET2_TX_EN__ENET2_TX_EN	0x1b0b0
++			MX6UL_PAD_ENET2_TX_DATA0__ENET2_TDATA00	0x1b0b0
++			MX6UL_PAD_ENET2_TX_DATA1__ENET2_TDATA01	0x1b0b0
++			MX6UL_PAD_ENET2_TX_CLK__ENET2_REF_CLK2	0x4001b031
++		>;
++	};
++
++	pinctrl_enet2_gpio: enet2-gpio-grp {
++		fsl,pins = <
++			MX6UL_PAD_JTAG_MOD__GPIO1_IO10		0x1b0b0
++		>;
++	};
++
++	pinctrl_enet2_mdio: enet2-mdio-grp {
++		fsl,pins = <
++			MX6UL_PAD_GPIO1_IO06__ENET2_MDIO	0x1b0b0
++			MX6UL_PAD_GPIO1_IO07__ENET2_MDC		0x1b0b0
++		>;
++	};
++
++	pinctrl_flexcan1: flexcan1-grp {
++		fsl,pins = <
++			MX6UL_PAD_LCD_DATA09__FLEXCAN1_RX	0x1b020
++			MX6UL_PAD_LCD_DATA08__FLEXCAN1_TX	0x1b020
++		>;
++	};
++
++	pinctrl_ft5x06_ts_gpio: ft5x06-ts-gpio-grp {
++		fsl,pins = <
++			MX6UL_PAD_LCD_RESET__GPIO3_IO04		0x80000000
++		>;
++	};
++
++	pinctrl_gpio_keys: gpio-keys-grp {
++		fsl,pins = <
++			MX6UL_PAD_GPIO1_IO00__GPIO1_IO00	0x17059
++		>;
++	};
++
++	pinctrl_gpio_leds: gpio-leds-grp {
++		fsl,pins = <
++			MX6UL_PAD_CSI_HSYNC__GPIO4_IO20		0x1b0b0
++		>;
++	};
++
++	pinctrl_i2c1: i2c1-grp {
++		fsl,pins = <
++			MX6UL_PAD_UART4_TX_DATA__I2C1_SCL	0x4001b8b0
++			MX6UL_PAD_UART4_RX_DATA__I2C1_SDA	0x4001b8b0
++		>;
++	};
++
++	pinctrl_i2c1_gpio: i2c1-gpio-grp {
++		fsl,pins = <
++			MX6UL_PAD_UART4_TX_DATA__GPIO1_IO28	0x1b0b0
++			MX6UL_PAD_UART4_RX_DATA__GPIO1_IO29	0x1b0b0
++		>;
++	};
++
++	pinctrl_uart1: uart1-grp {
++		fsl,pins = <
++			MX6UL_PAD_UART1_TX_DATA__UART1_DCE_TX   0x1b0b1
++			MX6UL_PAD_UART1_RX_DATA__UART1_DCE_RX   0x1b0b1
++		>;
++	};
++
++	pinctrl_uart3: uart3-grp {
++		fsl,pins = <
++			MX6UL_PAD_UART3_TX_DATA__UART3_DCE_TX	0x1b0b1
++			MX6UL_PAD_UART3_RX_DATA__UART3_DCE_RX	0x1b0b1
++			MX6UL_PAD_UART3_CTS_B__UART3_DCE_CTS	0x1b0b1
++			MX6UL_PAD_UART3_RTS_B__UART3_DCE_RTS	0x1b0b1
++		>;
++	};
++
++	pinctrl_wdog: wdog-grp {
++		fsl,pins = <
++			MX6UL_PAD_GPIO1_IO08__WDOG1_WDOG_B	0x78b0
++		>;
++	};
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
+new file mode 100644
+index 000000000000..f7190f6d50b5
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
+@@ -0,0 +1,207 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/ {
++	memory@80000000 {
++		device_type = "memory";
++		reg = <0x80000000 0x20000000>;
++	};
++
++	/* ref_clk for micrel ethernet phy */
++	rmii_ref_clk: clock-rmii-ref {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <25000000>;
++		clock-output-names = "rmii-ref";
++	};
++
++	reg_3p3v: regulator-3p3v {
++		compatible = "regulator-fixed";
++		regulator-name = "3P3V";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		regulator-always-on;
++	};
++
++	reg_gpio_dvfs: regulator-gpio-dvfs {
++		compatible = "regulator-gpio";
++		regulator-name = "gpio_dvfs";
++		regulator-min-microvolt = <1300000>;
++		regulator-max-microvolt = <1400000>;
++		regulator-type = "voltage";
++		gpios = <&gpio4 13 GPIO_ACTIVE_HIGH>;
++		states = <1300000 0x1
++			  1400000 0x0>;
++	};
++
++	touch_3v3_regulator: regulator-touch-3v3 {
++		compatible = "regulator-fixed";
++		regulator-name = "touch_3v3_supply";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		regulator-always-on;
 +	};
 +};
 +
-+&usdhc1 {
-+	pinctrl-names = "default", "state_100mhz", "state_200mhz";
-+	pinctrl-0 = <&pinctrl_usdhc1>, <&pinctrl_wifi>;
-+	pinctrl-1 = <&pinctrl_usdhc1_100mhz>, <&pinctrl_wifi>;
-+	pinctrl-2 = <&pinctrl_usdhc1_200mhz>, <&pinctrl_wifi>;
-+	keep-power-in-suspend;
-+	non-removable;
-+	vmmc-supply = <&reg_sd1_vmmc>;
-+	mmc-pwrseq = <&iw61x_pwrseq>;
++&clks {
++	assigned-clocks = <&clks IMX6UL_CLK_PLL4_AUDIO_DIV>;
++	assigned-clock-rates = <786432000>;
++};
++
++&cpu0 {
++	arm-supply = <&reg_arm>;
++	soc-supply = <&reg_soc>;
++};
++
++&fec1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_enet1>, <&pinctrl_enet1_gpio>, <&pinctrl_enet1_mdio>;
++	phy-mode = "rmii";
++	phy-handle = <&ethphy0>;
++	status = "okay";
++
++	mdio {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		ethphy0: ethernet-phy@1 {
++			compatible = "ethernet-phy-ieee802.3-c22";
++			reg = <1>;
++			clocks = <&rmii_ref_clk>;
++			clock-names = "rmii-ref";
++			reset-gpios = <&gpio5 0 GPIO_ACTIVE_LOW>;
++			reset-assert-us = <10000>;
++			reset-deassert-us = <100000>;
++			micrel,rmii-reference-clock-select-25-mhz = <1>;
++			micrel,led-mode = <1>;
++		};
++	};
++};
++
++&i2c2 {
++	clock-frequency = <100000>;
++	pinctrl-names = "default", "gpio";
++	pinctrl-0 = <&pinctrl_i2c2>;
++	pinctrl-1 = <&pinctrl_i2c2_gpio>;
++	scl-gpios = <&gpio1 30 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
++	sda-gpios = <&gpio1 31 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
 +	status = "okay";
 +};
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
-index 9aab7c402f2c..0a1a23bca0c7 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
-@@ -140,51 +140,6 @@ MX6UL_PAD_SD1_DATA2__USDHC1_DATA2	0x170f9
- 			MX6UL_PAD_SD1_DATA3__USDHC1_DATA3	0x170f9
- 		>;
++
++&pxp {
++	status = "okay";
++};
++
++&snvs_poweroff {
++	status = "okay";
++};
++
++&snvs_pwrkey {
++	status = "okay";
++};
++
++&tsc {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_tsc>;
++	xnur-gpios = <&gpio1 3 GPIO_ACTIVE_LOW>;
++	measure-delay-time = <0xffff>;
++	pre-charge-time = <0xfff>;
++	status = "okay";
++};
++
++/* Bluetooth UART */
++&uart2 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_uart2>;
++	uart-has-rtscts;
++	status = "okay";
++};
++
++&iomuxc {
++	pinctrl_enet1: enet1-grp {
++		fsl,pins = <
++			MX6UL_PAD_ENET1_RX_EN__ENET1_RX_EN	0x1b0b0
++			MX6UL_PAD_ENET1_RX_ER__ENET1_RX_ER	0x1b0b0
++			MX6UL_PAD_ENET1_RX_DATA0__ENET1_RDATA00	0x1b0b0
++			MX6UL_PAD_ENET1_RX_DATA1__ENET1_RDATA01	0x1b0b0
++			MX6UL_PAD_ENET1_TX_EN__ENET1_TX_EN	0x1b0b0
++			MX6UL_PAD_ENET1_TX_DATA0__ENET1_TDATA00	0x1b0b0
++			MX6UL_PAD_ENET1_TX_DATA1__ENET1_TDATA01	0x1b0b0
++			MX6UL_PAD_ENET1_TX_CLK__ENET1_REF_CLK1	0x4001b031
++		>;
++	};
++
++	pinctrl_enet1_mdio: enet1-mdio-grp {
++		fsl,pins = <
++			MX6UL_PAD_GPIO1_IO06__ENET1_MDIO	0x1b0b0
++			MX6UL_PAD_GPIO1_IO07__ENET1_MDC		0x1b0b0
++		>;
++	};
++
++	pinctrl_i2c2: i2c2-grp {
++		fsl,pins = <
++			MX6UL_PAD_UART5_TX_DATA__I2C2_SCL	0x4001b8b0
++			MX6UL_PAD_UART5_RX_DATA__I2C2_SDA	0x4001b8b0
++		>;
++	};
++
++	pinctrl_i2c2_gpio: i2c2-gpio-grp {
++		fsl,pins = <
++			MX6UL_PAD_UART5_TX_DATA__GPIO1_IO30	0x1b0b0
++			MX6UL_PAD_UART5_RX_DATA__GPIO1_IO31	0x1b0b0
++		>;
++	};
++
++	pinctrl_tsc: tsc-grp {
++		fsl,pins = <
++			MX6UL_PAD_GPIO1_IO01__GPIO1_IO01	0xb0
++			MX6UL_PAD_GPIO1_IO02__GPIO1_IO02	0xb0
++			MX6UL_PAD_GPIO1_IO03__GPIO1_IO03	0xb0
++			MX6UL_PAD_GPIO1_IO04__GPIO1_IO04	0xb0
++		>;
++	};
++
++	pinctrl_uart2: uart2-grp {
++		fsl,pins = <
++			MX6UL_PAD_UART2_TX_DATA__UART2_DCE_TX	0x1b0b1
++			MX6UL_PAD_UART2_RX_DATA__UART2_DCE_RX	0x1b0b1
++			MX6UL_PAD_UART2_CTS_B__UART2_DCE_CTS	0x1b0b1
++			MX6UL_PAD_UART2_RTS_B__UART2_DCE_RTS	0x1b0b1
++		>;
++	};
++
++	pinctrl_usdhc1: usdhc1-grp {
++		fsl,pins = <
++			MX6UL_PAD_SD1_CMD__USDHC1_CMD		0x17059
++			MX6UL_PAD_SD1_CLK__USDHC1_CLK		0x17059
++			MX6UL_PAD_SD1_DATA0__USDHC1_DATA0	0x17059
++			MX6UL_PAD_SD1_DATA1__USDHC1_DATA1	0x17059
++			MX6UL_PAD_SD1_DATA2__USDHC1_DATA2	0x17059
++			MX6UL_PAD_SD1_DATA3__USDHC1_DATA3	0x17059
++		>;
++	};
++
++	pinctrl_usdhc1_100mhz: usdhc1-100mhz-grp {
++		fsl,pins = <
++			MX6UL_PAD_SD1_CMD__USDHC1_CMD		0x170b9
++			MX6UL_PAD_SD1_CLK__USDHC1_CLK		0x100b9
++			MX6UL_PAD_SD1_DATA0__USDHC1_DATA0	0x170b9
++			MX6UL_PAD_SD1_DATA1__USDHC1_DATA1	0x170b9
++			MX6UL_PAD_SD1_DATA2__USDHC1_DATA2	0x170b9
++			MX6UL_PAD_SD1_DATA3__USDHC1_DATA3	0x170b9
++		>;
++	};
++
++	pinctrl_usdhc1_200mhz: usdhc1-200mhz-grp {
++		fsl,pins = <
++			MX6UL_PAD_SD1_CMD__USDHC1_CMD		0x170f9
++			MX6UL_PAD_SD1_CLK__USDHC1_CLK		0x100f9
++			MX6UL_PAD_SD1_DATA0__USDHC1_DATA0	0x170f9
++			MX6UL_PAD_SD1_DATA1__USDHC1_DATA1	0x170f9
++			MX6UL_PAD_SD1_DATA2__USDHC1_DATA2	0x170f9
++			MX6UL_PAD_SD1_DATA3__USDHC1_DATA3	0x170f9
++		>;
++	};
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-6ulcustomboard.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-6ulcustomboard.dtsi
+new file mode 100644
+index 000000000000..142ffd381e69
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-6ulcustomboard.dtsi
+@@ -0,0 +1,18 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Variscite VAR-6ULCustomBoard for DART-6UL
++ *
++ * Link: https://variscite.com/carrier-boards/var-6ulcustomboard/
++ *
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++#include "imx6ul-imx6ull-var-dart-6ulcustomboard.dtsi"
++
++&iomuxc {
++	pinctrl_rtc: rtc-grp {
++		fsl,pins = <
++			MX6UL_PAD_SNVS_TAMPER7__GPIO5_IO07	0x1b0b0
++		>;
++	};
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-emmc-sd-card-6ulcustomboard.dts b/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-emmc-sd-card-6ulcustomboard.dts
+new file mode 100644
+index 000000000000..418ec6d0a4ed
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-emmc-sd-card-6ulcustomboard.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++/dts-v1/;
++
++#include "imx6ul.dtsi"
++#include "imx6ul-var-dart.dtsi"
++#include "imx6ul-imx6ull-var-emmc.dtsi"
++#include "imx6ul-imx6ull-var-dart-wm8904.dtsi"
++#include "imx6ul-var-dart-6ulcustomboard.dtsi"
++#include "imx6ul-var-dart-lvds-panel.dtsi"
++#include "imx6ul-imx6ull-var-dart-6ulcustomboard-sd-card.dtsi"
++
++/ {
++	model = "Variscite DART-6UL with i.MX6UL, eMMC, SD card & WM8904 support on VAR-6ULCustomBoard";
++	compatible = "variscite,dart-6ul-imx6ul-emmc-sd-card-6ulcustomboard",
++		     "variscite,dart-6ul-imx6ul",
++		     "fsl,imx6ul";
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-lvds-panel.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-lvds-panel.dtsi
+new file mode 100644
+index 000000000000..75af399a35ab
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-lvds-panel.dtsi
+@@ -0,0 +1,30 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * LVDS panel backlight wiring for DART-6UL on VAR-6ULCustomBoard.
++ *
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++#include "imx6ul-var-som-lvds-panel.dtsi"
++
++&lcd_backlight {
++	pwms = <&pwm1 0 20000 0>;
++};
++
++&pwm1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_pwm1>;
++	status = "okay";
++};
++
++&pwm4 {
++	status = "disabled";
++};
++
++&iomuxc {
++	pinctrl_pwm1: pwm1-grp {
++		fsl,pins = <
++			MX6UL_PAD_LCD_DATA00__PWM1_OUT		0x110b0
++		>;
++	};
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart.dtsi
+new file mode 100644
+index 000000000000..eaac0455357d
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-dart.dtsi
+@@ -0,0 +1,44 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Common dtsi for Variscite DART-6UL
++ *
++ * Link: https://variscite.com/system-on-module-som/i-mx-6/i-mx-6ul/dart-6ul/
++ *
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com/
++ *
++ */
++
++#include "imx6ul-imx6ull-var-dart.dtsi"
++
++&adc1 {
++	vref-supply = <&touch_3v3_regulator>;
++	status = "okay";
++};
++
++&iomuxc {
++	pinctrl_brcm_bt: brcm-bt-grp {
++		fsl,pins = <
++			MX6UL_PAD_SNVS_TAMPER4__GPIO5_IO04	0x1b0b0 /* BT_REG_ON */
++		>;
++	};
++
++	pinctrl_brcm_wifi: brcm-wifi-grp {
++		fsl,pins = <
++			MX6UL_PAD_SNVS_TAMPER2__GPIO5_IO02	0x1b0b0 /* WL_PWR */
++			MX6UL_PAD_SNVS_TAMPER6__GPIO5_IO06	0x1b0b0 /* WL_REG_ON */
++		>;
++	};
++
++	pinctrl_enet1_gpio: enet1-gpio-grp {
++		fsl,pins = <
++			MX6UL_PAD_SNVS_TAMPER0__GPIO5_IO00	0x1b0b0
++		>;
++	};
++
++	pinctrl_wifi: wifi-grp {
++		fsl,pins = <
++			MX6UL_PAD_SNVS_TAMPER2__GPIO5_IO02	0x1b0b0
++			MX6UL_PAD_SNVS_TAMPER6__GPIO5_IO06	0x03029
++		>;
++	};
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-board.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-board.dtsi
+new file mode 100644
+index 000000000000..b44093b393c0
+--- /dev/null
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-board.dtsi
+@@ -0,0 +1,38 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Variscite Concerto carrier board for VAR-SOM-6UL
++ *
++ * Link: https://variscite.com/carrier-boards/concerto-board/
++ *
++ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
++ */
++
++#include "imx6ul-var-som-concerto-common.dtsi"
++
++/* ttymxc4 UART */
++&uart5 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_uart5>;
++	uart-has-rtscts;
++	status = "okay";
++};
++
++&iomuxc {
++	pinctrl_enet2_gpio: enet2-gpiogrp {
++		fsl,pins = <
++			MX6UL_PAD_SNVS_TAMPER5__GPIO5_IO05	0x1b0b0
++		>;
++	};
++
++	pinctrl_ft5x06_ts_gpio: ft5x06-ts-gpio-grp {
++		fsl,pins = <
++			MX6UL_PAD_SNVS_TAMPER9__GPIO5_IO09	0x80000000
++		>;
++	};
++
++	pinctrl_gpio_key_wakeup: gpio-keys-wakeupgrp {
++		fsl,pins = <
++			MX6UL_PAD_SNVS_TAMPER8__GPIO5_IO08	0x17059
++		>;
++	};
++};
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-common.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-common.dtsi
+index e5637310ba63..80824f84d6ae 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-common.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-common.dtsi
+@@ -44,29 +44,6 @@ led-0 {
+ 			linux,default-trigger = "heartbeat";
+ 		};
  	};
 -
--	pinctrl_usdhc2: usdhc2grp {
--		fsl,pins = <
--			MX6UL_PAD_NAND_RE_B__USDHC2_CLK		0x10069
--			MX6UL_PAD_NAND_WE_B__USDHC2_CMD		0x17059
--			MX6UL_PAD_NAND_DATA00__USDHC2_DATA0	0x17059
--			MX6UL_PAD_NAND_DATA01__USDHC2_DATA1	0x17059
--			MX6UL_PAD_NAND_DATA02__USDHC2_DATA2	0x17059
--			MX6UL_PAD_NAND_DATA03__USDHC2_DATA3	0x17059
--			MX6UL_PAD_NAND_DATA04__USDHC2_DATA4	0x17059
--			MX6UL_PAD_NAND_DATA05__USDHC2_DATA5	0x17059
--			MX6UL_PAD_NAND_DATA06__USDHC2_DATA6	0x17059
--			MX6UL_PAD_NAND_DATA07__USDHC2_DATA7	0x17059
--		>;
--	};
+-	lvds_panel: lvds-panel {
+-		compatible = "sgd,gktw70sdae4se", "panel-lvds";
+-		data-mapping = "jeida-18";
+-		width-mm = <153>;
+-		height-mm = <86>;
 -
--	pinctrl_usdhc2_100mhz: usdhc2-100mhzgrp {
--		fsl,pins = <
--			MX6UL_PAD_NAND_RE_B__USDHC2_CLK		0x100b9
--			MX6UL_PAD_NAND_WE_B__USDHC2_CMD		0x170b9
--			MX6UL_PAD_NAND_DATA00__USDHC2_DATA0	0x170b9
--			MX6UL_PAD_NAND_DATA01__USDHC2_DATA1	0x170b9
--			MX6UL_PAD_NAND_DATA02__USDHC2_DATA2	0x170b9
--			MX6UL_PAD_NAND_DATA03__USDHC2_DATA3	0x170b9
--			MX6UL_PAD_NAND_DATA04__USDHC2_DATA4	0x170b9
--			MX6UL_PAD_NAND_DATA05__USDHC2_DATA5	0x170b9
--			MX6UL_PAD_NAND_DATA06__USDHC2_DATA6	0x170b9
--			MX6UL_PAD_NAND_DATA07__USDHC2_DATA7	0x170b9
--		>;
--	};
--
--	pinctrl_usdhc2_200mhz: usdhc2-200mhzgrp {
--		fsl,pins = <
--			MX6UL_PAD_NAND_RE_B__USDHC2_CLK		0x100f9
--			MX6UL_PAD_NAND_WE_B__USDHC2_CMD		0x170f9
--			MX6UL_PAD_NAND_DATA00__USDHC2_DATA0	0x170f9
--			MX6UL_PAD_NAND_DATA01__USDHC2_DATA1	0x170f9
--			MX6UL_PAD_NAND_DATA02__USDHC2_DATA2	0x170f9
--			MX6UL_PAD_NAND_DATA03__USDHC2_DATA3	0x170f9
--			MX6UL_PAD_NAND_DATA04__USDHC2_DATA4	0x170f9
--			MX6UL_PAD_NAND_DATA05__USDHC2_DATA5	0x170f9
--			MX6UL_PAD_NAND_DATA06__USDHC2_DATA6	0x170f9
--			MX6UL_PAD_NAND_DATA07__USDHC2_DATA7	0x170f9
--		>;
+-		panel-timing {
+-			clock-frequency = <35000000>;
+-			hactive = <800>;
+-			vactive = <480>;
+-			hback-porch = <40>;
+-			hfront-porch = <40>;
+-			vback-porch = <29>;
+-			vfront-porch = <13>;
+-			hsync-len = <48>;
+-			vsync-len = <3>;
+-			hsync-active = <0>;
+-			vsync-active = <0>;
+-			de-active = <1>;
+-			pixelclk-active = <0>;
+-		};
 -	};
  };
  
- &pxp {
-@@ -210,16 +165,3 @@ &uart2 {
- 	uart-has-rtscts;
- 	status = "okay";
- };
--
--&usdhc2 {
--	pinctrl-names = "default", "state_100mhz", "state_200mhz";
--	pinctrl-0 = <&pinctrl_usdhc2>;
--	pinctrl-1 = <&pinctrl_usdhc2_100mhz>;
--	pinctrl-2 = <&pinctrl_usdhc2_200mhz>;
--	bus-width = <8>;
--	no-1-8-v;
--	non-removable;
--	keep-power-in-suspend;
--	wakeup-source;
--	status = "okay";
--};
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts
-index 66c9deaea083..bd39138b67dd 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts
-@@ -9,8 +9,9 @@
- /dts-v1/;
- 
- #include "imx6ul-var-som.dtsi"
-+#include "imx6ul-imx6ull-var-emmc.dtsi"
- #include "imx6ul-var-som-concerto-common.dtsi"
--#include "imx6ul-var-som-wifi.dtsi"
-+#include "imx6ul-var-som-wifi-brcm.dtsi"
- #include "imx6ul-var-som-enet2.dtsi"
- #include "imx6ul-var-som-enet1.dtsi"
- #include "imx6ul-imx6ull-var-wm8904.dtsi"
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts
-index 4905abf5aa08..82920ebd812b 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts
-@@ -10,6 +10,7 @@
- /dts-v1/;
- 
- #include "imx6ul-var-som.dtsi"
-+#include "imx6ul-imx6ull-var-emmc.dtsi"
- #include "imx6ul-var-som-concerto-common.dtsi"
- #include "imx6ul-var-som-sd.dtsi"
- #include "imx6ul-var-som-enet2.dtsi"
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-sd.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-sd.dtsi
-index 0e6d9b945eb4..bef0a60abfa9 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-sd.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-sd.dtsi
-@@ -4,8 +4,18 @@
+ &can1 {
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-lvds-panel.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-lvds-panel.dtsi
+index 996b37d35d6e..f2ce219d9f3f 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-lvds-panel.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-lvds-panel.dtsi
+@@ -4,6 +4,7 @@
   *
   * Copyright 2019-2024 Variscite Ltd.
   * Copyright 2026 Dimonoff
 + * Copyright (C) 2026 Variscite Ltd.
   */
  
-+/ {
-+	reg_sd1_vmmc: regulator-sd1-vmmc {
-+		compatible = "regulator-fixed";
-+		regulator-name = "VSD_3V3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
+ / {
+@@ -41,6 +42,29 @@ lvds_enc_out: endpoint {
+ 			};
+ 		};
+ 	};
++
++	lvds_panel: lvds-panel {
++		compatible = "sgd,gktw70sdae4se", "panel-lvds";
++		data-mapping = "jeida-18";
++		width-mm = <153>;
++		height-mm = <86>;
++
++		panel-timing {
++			clock-frequency = <35000000>;
++			hactive = <800>;
++			vactive = <480>;
++			hback-porch = <40>;
++			hfront-porch = <40>;
++			vback-porch = <29>;
++			vfront-porch = <13>;
++			hsync-len = <48>;
++			vsync-len = <3>;
++			hsync-active = <0>;
++			vsync-active = <0>;
++			de-active = <1>;
++			pixelclk-active = <0>;
++		};
 +	};
+ };
+ 
+ &iomuxc {
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som.dtsi
+index feea24c0e068..2936081749fb 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som.dtsi
+@@ -4,6 +4,7 @@
+  *
+  * Copyright 2019 Variscite Ltd.
+  * Copyright 2025 Bootlin
++ * Copyright (C) 2026 Variscite Ltd.
+  */
+ 
+ /dts-v1/;
+@@ -16,6 +17,11 @@ / {
+ 	compatible = "variscite,var-som-imx6ul", "fsl,imx6ul";
+ };
+ 
++&adc1 {
++	vref-supply = <&touch_3v3_regulator>;
++	status = "okay";
 +};
 +
  &iomuxc {
- 	pinctrl_usdhc1_gpio: usdhc1-gpiogrp {
+ 	pinctrl_brcm_bt: brcm-bt-grp {
  		fsl,pins = <
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-wifi.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-wifi-brcm.dtsi
-similarity index 98%
-rename from arch/arm/boot/dts/nxp/imx/imx6ul-var-som-wifi.dtsi
-rename to arch/arm/boot/dts/nxp/imx/imx6ul-var-som-wifi-brcm.dtsi
-index 6d16ff7909da..36db8b87e806 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-wifi.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-wifi-brcm.dtsi
-@@ -64,6 +64,7 @@ &usdhc1 {
- 	pinctrl-2 = <&pinctrl_usdhc1_200mhz>, <&pinctrl_32k_clk>;
- 	no-1-8-v;
- 	non-removable;
-+	keep-power-in-suspend;
- 	mmc-pwrseq = <&usdhc1_pwrseq>;
- 	vmmc-supply = <&reg_sd1_vmmc>;
- 	status = "okay";
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts
-index 880b72833091..2a3c75ce8dfa 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts
-@@ -9,8 +9,9 @@
- /dts-v1/;
- 
- #include "imx6ull-var-som.dtsi"
-+#include "imx6ul-imx6ull-var-emmc.dtsi"
- #include "imx6ul-var-som-concerto-common.dtsi"
--#include "imx6ul-var-som-wifi.dtsi"
-+#include "imx6ul-var-som-wifi-brcm.dtsi"
- #include "imx6ul-var-som-enet2.dtsi"
- #include "imx6ul-var-som-enet1.dtsi"
- #include "imx6ul-imx6ull-var-wm8904.dtsi"
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts
-index c481839a98a5..3a527e7de682 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts
-@@ -9,6 +9,7 @@
- /dts-v1/;
- 
- #include "imx6ull-var-som.dtsi"
-+#include "imx6ul-imx6ull-var-emmc.dtsi"
- #include "imx6ul-var-som-concerto-common.dtsi"
- #include "imx6ul-var-som-sd.dtsi"
- #include "imx6ul-var-som-enet2.dtsi"
+@@ -35,4 +41,11 @@ pinctrl_enet1_gpio: enet1-gpiogrp {
+ 			MX6UL_PAD_SNVS_TAMPER0__GPIO5_IO00	0x1b0b0 /* fec1 reset */
+ 		>;
+ 	};
++
++	pinctrl_wifi: wifi-grp {
++		fsl,pins = <
++			MX6UL_PAD_SNVS_TAMPER2__GPIO5_IO02	0x1b0b0
++			MX6UL_PAD_SNVS_TAMPER6__GPIO5_IO06	0x03029
++		>;
++	};
+ };
 -- 
 2.47.3
 
