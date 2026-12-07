@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647737;
-	b=Ta8tll5CgZZhui4HmSu6M47J841Q79dPIpdr8YSvDw+p5MpuzXA9GxFI6CZsEBsvfiBV
-	 uwjJHkIv5WaCbvOAdzWA9t0vFz+ODBTz/horzsQz0VeGO/VBYwKmFaDtmy/sOAr2MUP8I
-	 QzwlAmi9aIaY2agBw9Agnq2cDxOa5NQhwqfwyzzAf43O8krs3sPrvELodiuWexv+OhB//
-	 J7961FEwoshhS2Rl9kihd9KOmI54FUuqCLz/4T4d8aiBc+VwJEQIkMf7SiA51HBv8cNGu
-	 mCKEMpYJXYElEd4ysvmolaTtILOU6M88e0bCEeotRjQZWM0mesH81u/gGUY5wKTlF0w==
+	t=1796647792;
+	b=5FT2PrgBAfWamXKOCTs3KcJGrGIih6ltShf45ADBfN4lqTu0IyEBM+rQHC4IdW5R8CJj
+	 /bu7Wc4DY8e8eWKPNvAbQik+1K/9r2aTCfCQeLGhYGXEFK+/29WCN4aOF0G/j3JaYBjUF
+	 2xGk5fJ5UCU0Q3iPuVqvlKVfmMv3Tgd/sDROctSB6CddHIjKnwea8jG89UHfYTSflQ0EB
+	 Q3Cr6cqtZBwjn+K6ZYJt1zr5Hl5NMg2weSxzxnZ4RnkkPrvHL//N8uexwNItxthI9sNGU
+	 z11In0GwG2c4JinPv9HgQLJFwCft1p5jUL3DxlWonDv0voS/YCigZz9y4rC3p9KhV9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647737;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FQuVevpfidxdhAlAg4lbzR4N4D1oOfkZiFMZqErNvm0=;
-	b=WefC7I4zp5bQGMmlCrRkdcJQmWQqopz4TMkN3tL5trnWVPYFK77wzNk2u8KI+waNAMVe
-	 r3957p4GF3kndf+GD0Alga9UkIurQjDmLLp6QoNE9hGO9JZFzIlvIWjBauvdHtbyK+tUy
-	 hJqvDQWeNNmjDP1lCkrMz6OxNM93uCR0ja/ImWFPgssKdtCAJhS1RosWfW29ovtt0MEAE
-	 MzbIAbD5mzjV7bh41CBZP7yT1Ghc3mbplcgBsFmJNlAHONOiiou59MoZ3krHfTa5XJT7k
-	 mIDfHo0IOFL3ccZW7vl80pIa0ZmgXXKEQZ105d3uaXZgVOEPF3KimnzFyoHlvdRBjNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647792;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=o+IzeZuzd02yUsGxff81bbuoGDdWmgIQ2q7k+7hKoW0=;
+	b=fyU3QVfMrKbyU2aEurnmJso1BvKKVS31S7TpUtBqodm8f+omF/ZvUoP0utvmo1cjAv+Z
+	 usDCLsm6OsaDQzSFGqOj3jDMhcKhVono/IB09xfuzeSAh0D4t9VcnErEm83WYfXhBdbdP
+	 1qSeIOBQeFQo26QsHY7mM391Fbxei5kZUU1SlQ5aiEUJOiogU4Qq/dLytC6BjHKNFMOXT
+	 JxRiG3VrZxU5AjDiMXYfSonPJjPZ3EKggV2ZRwgvOmZtRT3eeKvTwkiMgq564GwJTh0JN
+	 VLeRio4viPddcDTWdZo66tzKkuR/UrwEfDdjshe6nv14FGlVLm6JJ1wfbpWmGK/CW2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HfvdXKNV;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c28TWD/8";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E33606B28A
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 12:48:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54E33606B28A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D0EA606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 12:49:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HfvdXKNV
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso2162180b3a.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 04:48:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796647736; x=1797252536; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FQuVevpfidxdhAlAg4lbzR4N4D1oOfkZiFMZqErNvm0=;
-        b=HfvdXKNVtHezmCPETXlwP3lVb4iU49VotnlbQeTnTpx6X7G+M1KvuqGNaFthAqpVUV
-         eW3cC7YTknjif5YiCLCn0O5G729PIH0WmBcTQbmL0fAr+u+8XgUN6/k+Nsku3Z2l+Wvc
-         A7VaDulRyIvPxgD/xWJ5lScgGdz21QKB6Lm88bJW8Gv8l7ki2a5CQz9JSYOyfU5RWQVb
-         GQ6oyA53dDFg0+wmS75D8zoOC1ez2Ban6FFX66kbU4QeDAbvzbIwi6wGXX5ZfRhLKDNt
-         EF5m1atr+52cMdJcsT5yjp1JfAz8RZWPp4yxy/5IYj207O2I5CIVvJaMAUSj6h5yB1kr
-         opuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796647736; x=1797252536;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FQuVevpfidxdhAlAg4lbzR4N4D1oOfkZiFMZqErNvm0=;
-        b=pJXS3qhEdSqvQtsnBAkrzOtUvNApZeT8Ra2F37Ly0Q1gWCoZod+7qQY+vJmKGMIOoL
-         spuroAMlxtPBJnTqg0H3aaDDps6h2VgHSxzosGLp6NoSiNGVWZIkvZSXSTr5Bj2iQOLo
-         fmmxfTlcJWwiRa+9XrIDyNicK7PnmVXdRbRLPitD7iIY/SH+tCZW87VYcTbILk92/W2A
-         hGfBEEAAIeAxTKADerr+9X0S6r7mlc0csebGiB3r5q1XenwcIoCz18SRWFmI+QzfCvbo
-         17dIFZRST2bdQPobUwFDD1y8Z+a2Z9WKEPRtZbFFCvmYo8Mc9VwT+Tcfjg2ONpKDC1jg
-         m55w==
-X-Gm-Message-State: AB4q+uEykFU73sm7lIFnr/LKpKj4wBU+8+3p5D3x31W5F5kuhtcRmRMf
-	2AD3g2m0WmcK5S5IelK93fWKDjHvsSNhPTGaupPKLViaIoJpkh28vdL1
-X-Gm-Gg: AZFdTZdXxAbAzKyHCL3HyQLTE85CAzjXreEXYIOsP5rHfTabihofRpuZzOwqJj6KLF+
-	aVhGbSCtWo05nKHauVusurbrK+sScJCpPsHvnLnR3oHY/YMI/s1pj3HAZloLWFeQ1DNx4WWRHzu
-	/tIG4Psb4owPNbWzTwyvEnnofCcY7cZT+fnIbKMVzZLJL6aTWKtQGaQymg2/nbIpNVFxr9Yw3x3
-	f1exCN0r5b+0sqkmgq5fdWg/jD34RjjqtxGS9vT4rLzAV/UrY/6U3+ctcvJU1Sm4RcAU4NXrGZU
-	kx374io1ImSWycJKy6Fd1eB4yyQ5cdD6g1ggHIu6WcBuF6KqoDKqT9mxY8ctUmFoAYkuvivKWSm
-	DMVtQPie49BImLxFlLHAKB7JfK6nult+JJWs1jMOfEy9XP7744WGyqfYGt1O5IUKWr+lE5j4BfL
-	4b/sy5KFpN7E8WVLz6vDXiAzmCivv3pL0baGscCF9m0sk7GRj8ACCaHIlUtwa9emEyK7xPZs/3R
-	r+8XU7ody9bCqwe+FlW9qq0UVeqjl1rGeLAd+2BBrK+ESkWDFrM74O++RtqIc0KDKxK4CxijZUx
-	yWUJzDz6syNEwasJ24MJx1Y1LNeNEvOPTl5/Ybw=
-X-Received: by 2002:a17:90b:1dc3:b0:3ac:7a5f:2cee with SMTP id 98e67ed59e1d1-3b5cbce918fmr8965519a91.39.1796647736332;
-        Mon, 07 Dec 2026 04:48:56 -0800 (PST)
-Received: from arch.localdomain ([152.175.35.92])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de128bf1f0sm5925705b3a.22.2026.12.07.04.48.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:48:55 -0800 (PST)
-From: Jun Yan <jerrysteve1101@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Jun Yan <jerrysteve1101@gmail.com>
-Subject: [PATCH v3 3/3] arm64: dts: rockchip: rk3328: Add Meibeike BeikeYun P1
-Date: Mon,  7 Dec 2026 20:48:38 +0800
-Message-ID: <20261207124838.434594-4-jerrysteve1101@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207124838.434594-1-jerrysteve1101@gmail.com>
-References: <20261207124838.434594-1-jerrysteve1101@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c28TWD/8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99371F00936;
+	Mon,  7 Dec 2026 12:49:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796647791;
+	bh=o+IzeZuzd02yUsGxff81bbuoGDdWmgIQ2q7k+7hKoW0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=c28TWD/8G8teWla5LzoyNZACkD5hi2yHHXcs6+mA4XGHHvYXaL/mgBkbAsnqzvlgG
+	 w/9vFE3GarAUnin2lfRFd2uEOGSkxotl3iIa9pKD2rHk+8UHeWWyvDZK73Ju0jLLQD
+	 z8jBzMnuYsrfS41DQ5sK1RfcJ6f6HmBmERegJ2fxMsNzxd9WLmefYRR2XlaUkEJ28f
+	 Qr/mjFGKjb64+eysIflTS1QyiOl4EDhkCCjkX49Wmgr7F3Jiu4gx1VubcmuGpZumj3
+	 1qGQP9dRmVX0F5jTUSJyxgqyNDffxQ+qxsUNCEc8IcdvUA//4C1y0dklr3Z4hmgkx7
+	 5MG4vnOw/zYXQ==
+Message-ID: <sashiko-outbox-254052@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RESEND v6 3/3] arm64: dts: qcom: oneplus-kebab: new
+ device
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Frieder Hannenheim" <git@fhannenheim.net>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-kebab_dts-v6-3-94aecc0b5bc5@fhannenheim.net>
+References: <20261207-kebab_dts-v6-0-94aecc0b5bc5@fhannenheim.net>
+ <20261207-kebab_dts-v6-3-94aecc0b5bc5@fhannenheim.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 12:49:51 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,310 +60,101 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add a device tree for the BeikeYun P1, an RK3328 based set-top box from
-Meibeike.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] arm64: dts: qcom: battery design energy computed from max
+  voltage
+- [Medium] arm64: dts: qcom: pm8008 ldo1/ldo2 max voltage exceeds
+  vreg_s8c_1p3 supply
+- [Low] arm64: dts: qcom: misspelled contributor surname in commit
+  trailers
+--
 
-The device tree is based on unifreq's out-of-tree Linux v6.18 device
-tree:
+commit 542b1a9f3220a13ac1ee2fefadce49c876a7be3f
+Author: Frieder Hannenheim <git@fhannenheim.net>
 
-https://github.com/unifreq/linux-6.18.y/blob/main/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-1296mhz.dts
+arm64: dts: qcom: oneplus-kebab: new device
 
-It has been reworked to follow the mainline bindings and conventions.
+This commit adds the initial devicetree for the OnePlus 8T (kebab) based
+on sm8250-oneplus-common.dtsi and adds it to the qcom devicetree Makefile.
 
-Hardware description:
+> Co-developed-by: Casey Connonly <casey.connolly@linaro.org>
+> Signed-off-by: Casey Connonly <casey.connolly@linaro.org>
 
-- SoC: RK3328 (no PMIC)
-- RAM: 1G DDR3L
-- Storage: 8G eMMC
-- Gigabit Ethernet port
-- HDMI port
-- USB 3.0 via a GL3520 4-port USB hub
-- USB 2.0 OTG
-- Two GPIO LEDs
+[Severity: Low]
+Casey Connolly's surname is misspelled as "Connonly" in both trailers
+(matching neither the email address nor .mailmap).
 
-Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
----
- arch/arm64/boot/dts/rockchip/Makefile         |   1 +
- .../boot/dts/rockchip/rk3328-beikeyun-p1.dts  | 258 ++++++++++++++++++
- 2 files changed, 259 insertions(+)
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
+> diff --git a/arch/arm64/boot/dts/qcom/sm8250-oneplus-kebab.dts b/arch/arm=
+64/boot/dts/qcom/sm8250-oneplus-kebab.dts
+> new file mode 100644
+> index 0000000000000..72ee7b5452307
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/sm8250-oneplus-kebab.dts
 
-diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
-index 9cbe2730e116..346700d2ff9d 100644
---- a/arch/arm64/boot/dts/rockchip/Makefile
-+++ b/arch/arm64/boot/dts/rockchip/Makefile
-@@ -28,6 +28,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3326-odroid-go2.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3326-odroid-go2-v11.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3326-odroid-go3.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-a1.dtb
-+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-beikeyun-p1.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-evb.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-nanopi-r2c.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-nanopi-r2c-plus.dtb
-diff --git a/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts b/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
-new file mode 100644
-index 000000000000..e047be8ee8af
---- /dev/null
-+++ b/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
-@@ -0,0 +1,258 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+// Copyright (C) 2026 unifreq
-+// Copyright (C) 2026 Jun Yan <jerrysteve1101@gmail.com>
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/leds/common.h>
-+#include "rk3328.dtsi"
-+
-+/ {
-+	model = "BeikeYun P1";
-+	compatible = "meibeike,beikeyun-p1", "rockchip,rk3328";
-+
-+	aliases {
-+		ethernet0 = &gmac2io;
-+		mmc0 = &emmc;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial2:1500000n8";
-+	};
-+
-+	gmac_clkin: clock-125m {
-+		compatible = "fixed-clock";
-+		clock-frequency = <125000000>;
-+		clock-output-names = "gmac_clkin";
-+		#clock-cells = <0>;
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led-0 {
-+			color = <LED_COLOR_ID_RED>;
-+			function = LED_FUNCTION_DISK_ACTIVITY;
-+			gpios = <&gpio2 RK_PD2 GPIO_ACTIVE_HIGH>;
-+			linux,default-trigger = "mmc0";
-+		};
-+
-+		led-1 {
-+			color = <LED_COLOR_ID_WHITE>;
-+			function = LED_FUNCTION_STATUS;
-+			gpios = <&gpio2 RK_PC7 GPIO_ACTIVE_HIGH>;
-+			default-state = "on";
-+		};
-+	};
-+
-+	vcc_sys_12v: regulator-12v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_sys_12v";
-+		regulator-min-microvolt = <12000000>;
-+		regulator-max-microvolt = <12000000>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vcc_sys_5v: regulator-5v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_sys_5v";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&vcc_sys_12v>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vccio_1v8: regulator-1v8 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vccio_1v8";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		vin-supply = <&vcc_sys_5v>;
-+		regulator-always-on;
-+	};
-+
-+	vccio_3v3: regulator-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vccio_3v3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&vcc_sys_5v>;
-+		regulator-always-on;
-+	};
-+
-+	vdd_arm: regulator-vdd-arm {
-+		compatible = "pwm-regulator";
-+		pwms = <&pwm0 0 5000 1>;
-+		regulator-name = "vcc_arm";
-+		regulator-min-microvolt = <950000>;
-+		regulator-max-microvolt = <1400000>;
-+		regulator-settling-time-up-us = <250>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vdd_logic: regulator-vdd-logic {
-+		compatible = "pwm-regulator";
-+		pwms = <&pwm1 0 5000 1>;
-+		regulator-name = "vcc_log";
-+		regulator-min-microvolt = <900000>;
-+		regulator-max-microvolt = <1300000>;
-+		regulator-settling-time-up-us = <250>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+};
-+
-+&cpu0 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&cpu1 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&cpu2 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&cpu3 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&emmc {
-+	bus-width = <8>;
-+	max-frequency = <150000000>;
-+	cap-mmc-highspeed;
-+	mmc-hs200-1_8v;
-+	non-removable;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&emmc_clk>, <&emmc_cmd>, <&emmc_bus8>;
-+	vmmc-supply = <&vccio_3v3>;
-+	vqmmc-supply = <&vccio_1v8>;
-+	status = "okay";
-+};
-+
-+&gmac2io {
-+	assigned-clocks = <&cru SCLK_MAC2IO>, <&cru SCLK_MAC2IO_EXT>;
-+	assigned-clock-parents = <&gmac_clkin>, <&gmac_clkin>;
-+	clock_in_out = "input";
-+	phy-handle = <&rtl8211f>;
-+	phy-supply = <&vccio_3v3>;
-+	/* TX and RX delays are applied by the MAC, see tx_delay/rx_delay. */
-+	phy-mode = "rgmii";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&rgmiim1_pins>;
-+	snps,aal;
-+	snps,pbl = <0x4>;
-+	tx_delay = <0x26>;
-+	rx_delay = <0x11>;
-+	status = "okay";
-+
-+	mdio {
-+		compatible = "snps,dwmac-mdio";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		rtl8211f: ethernet-phy@0 {
-+			compatible = "ethernet-phy-id001c.c916";
-+			reg = <0>;
-+			reset-assert-us = <30000>;
-+			reset-deassert-us = <50000>;
-+			reset-gpios = <&gpio2 RK_PC1 GPIO_ACTIVE_LOW>;
-+		};
-+	};
-+};
-+
-+&gpu {
-+	mali-supply = <&vdd_logic>;
-+};
-+
-+&hdmi {
-+	status = "okay";
-+};
-+
-+&hdmi_sound {
-+	status = "okay";
-+};
-+
-+&hdmiphy {
-+	status = "okay";
-+};
-+
-+&i2s0 {
-+	status = "okay";
-+};
-+
-+&io_domains {
-+	vccio1-supply = <&vccio_3v3>;
-+	vccio2-supply = <&vccio_1v8>;
-+	vccio3-supply = <&vccio_3v3>;
-+	vccio4-supply = <&vccio_1v8>;
-+	vccio5-supply = <&vccio_3v3>;
-+	vccio6-supply = <&vccio_3v3>;
-+	pmuio-supply = <&vccio_3v3>;
-+	status = "okay";
-+};
-+
-+&pwm0 {
-+	status = "okay";
-+};
-+
-+&pwm1 {
-+	status = "okay";
-+};
-+
-+&tsadc {
-+	rockchip,hw-tshut-mode = <0>;
-+	rockchip,hw-tshut-polarity = <0>;
-+	status = "okay";
-+};
-+
-+&uart2 {
-+	status = "okay";
-+};
-+
-+&u2phy {
-+	status = "okay";
-+};
-+
-+&u2phy_host {
-+	status = "okay";
-+};
-+
-+&u2phy_otg {
-+	status = "okay";
-+};
-+
-+/*
-+ * The OTG port is routed to through-holes on the board and is used
-+ * for factory firmware download, so keep it in peripheral mode.
-+ */
-+&usb20_otg {
-+	dr_mode = "peripheral";
-+	status = "okay";
-+};
-+
-+&usb_host0_ehci {
-+	status = "okay";
-+};
-+
-+&usb_host0_ohci {
-+	status = "okay";
-+};
-+
-+/* A Genesys Logic GL3520 4-port USB 3.0 hub is connected to this port. */
-+&usbdrd3 {
-+	dr_mode = "host";
-+	status = "okay";
-+};
-+
-+&vop {
-+	status = "okay";
-+};
-+
-+&vop_mmu {
-+	status = "okay";
-+};
+[ ... ]
+
+> +&battery {
+> +	charge-full-design-microamp-hours =3D <4500000>;
+> +	energy-full-design-microwatt-hours =3D <19575000>;
+> +	voltage-max-design-microvolt =3D <4350000>;
+> +};
+
+[Severity: Medium]
+Should energy-full-design-microwatt-hours be computed from the battery's
+nominal voltage rather than voltage-max-design-microvolt?
+
+19575000 uWh is 4500000 uAh * 4.35 V exactly, which overstates the design
+energy because cell voltage drops below the maximum across discharge.
+
+Since bq28z610_props in bq27xxx_battery.c does not provide
+POWER_SUPPLY_PROP_ENERGY_FULL_DESIGN, power_supply_core exposes this value
+directly via sysfs, skewing userspace battery health and capacity
+calculations.
+
+[ ... ]
+
+> +&i2c2 {
+> +	status =3D "okay";
+> +
+> +	pm8008: pmic@8 {
+> +		compatible =3D "qcom,pm8008";
+> +		reg =3D <0x8>;
+
+[ ... ]
+
+> +		vdd-l1-l2-supply =3D <&vreg_s8c_1p3>;
+
+[ ... ]
+
+> +		regulators {
+> +			ldo1 {
+> +				regulator-name =3D "vreg_l1p";
+> +				regulator-min-microvolt =3D <528000>;
+> +				regulator-max-microvolt =3D <1504000>;
+> +			};
+> +
+> +			ldo2 {
+> +				regulator-name =3D "vreg_l2p";
+> +				regulator-min-microvolt =3D <528000>;
+> +				regulator-max-microvolt =3D <1300000>;
+> +			};
+
+[Severity: Medium]
+Do the regulator-max-microvolt limits on ldo1 and ldo2 exceed what
+vreg_s8c_1p3 can supply?
+
+vreg_s8c_1p3 is fixed at 1.352 V in sm8250-oneplus-common.dtsi, while
+qcom-pm8008-regulator.c defines ldo1 and ldo2 as step-down NLDOs with a
+225 mV dropout.  ldo1 allows up to 1.504 V (above the input rail) and both
+exceed the 1.127 V regulated ceiling (ldo2 allows up to 1.296 V clamped).
+
+Because vreg_s8c_1p3 has min =3D=3D max, REGULATOR_CHANGE_VOLTAGE is not set
+and regulator_set_voltage_rdev() skips supply-headroom checks.  Consumers
+requesting unachievable voltages will succeed and get an under-regulated
+rail.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-kebab_dts-=
+v6-0-94aecc0b5bc5@fhannenheim.net?part=3D3
