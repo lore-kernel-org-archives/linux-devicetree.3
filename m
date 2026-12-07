@@ -1,102 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668928;
-	b=oseN096WRxW+4uyS6J17MM9ZDPSZNZY45rJZcy8ZSkFI00+OSTPm7IzsylmdrbmDeV+r
-	 ugXXo+7tP+tOVnGKM6JQpT0xViBpebuNFSCyRRJHMZKDKcPq3PSf4FR8GWjmCNHjVN75J
-	 4Nb7RnmdavVcT0FbStWmRe1RQ8Pj3403xY87SDOrdrxXW9oEIeiR531S8vlZ1AoPtCxlj
-	 b4pL0hAPDLFMh6HNktDUtZh2FMPfdZNuPuWOTPAISWHll5yDBasez2LV2jibTqS1wOj6z
-	 M4iZYhR25P5/OtTDylWPhcfV+4EJYRR1Y7U+XAVTuF+V6KHsUtburWSfSbepXFoYO0g==
+	t=1796669043;
+	b=DBpIQxL/N2RziybayAwG0lo3KhN7XFRB1gEPl6FEYpyzxqpF4mYSubvBHiUxVR3YptvI
+	 D2nZPnD56rzGZx64YJthk4SX16ln93j1zzHRAyr/5i+zH6muBckAZjOTQwljnWPxllIx6
+	 b3xiGjmSNaZfGzPYPntjJrIVrlfWmxdKAoS3DY30BHc6OqPtAuXaZs9wuIGQ6FQuUIMwt
+	 pY4qLyPdlM4NGJtRY/ZWJuhmo6uKcyuKhJvS3fFODCTGngi6edEq/FHRQnpx5IgKOHZRF
+	 LLIiiRgvk+ucUxFUEnGnewmYJNJRTF9Mhlxw+CLHESKnzz1oOXekwCIGiA/h5kJQdtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668928;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type;
-	bh=LnaEadTqV3KQTI6aM0nevvacPDe3Z0GFV2JsXpfC8Gs=;
-	b=XAe9koA5bncp2vM2PCj36LwBLDqjv1SMnUS+ESCn3+9EojRfDNTSQoANgagjXThYTStA
-	 7T0u9qJ4BBLGsSSR7lcrXBOqv1UwLszhugwHARhRPCgtqJwKgA6fKfZol3Rc8SQ9CtQx4
-	 9zDzy8ThI5OdSoBolE6Mzy9Zu2qoIwV0P3W+QdgiAsmlSY+c9PzWkoEshvOkbSCwa2RAX
-	 iY9nZMWavApvt2Knj7NT7p/Kqv7nwjuBSnZzW3MclBIuBZ8NbB/LM+qetHrCR40GLDCuO
-	 /BnsdKIG5VsHzV+6zLBReIfyjaTAc8uiEc3HxC9+FQ17llpk3tcnXmqp4Kx3rYFFR0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669043;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=O94RmvE5qteLGiTRa57QgrU7niDxr/pttDjOtTb6Ok8=;
+	b=LsDLMerX+iNlmJesZ2r6Nzr22Qz53UzA7n2x6YJ9v/U7/7FYq5nOtxby5vpNaS9Wgd79
+	 v4WS09mbt3FylDotdTzJtcCjEaokJguX2bvonsJ8fdfdXL9Ezyoq/V0tcg+a48i2QLfef
+	 fJL8v8vSsMkY++Epg5NpkP83OU8Msx2G+BvK4jBXTs9hqpb9hCHlne+YK6oy8qft5Nubn
+	 P+3Ac0KGW2SSwVAMeBiiTHu63tzHrsiyXkh7gliqzK8GhvDcrAgqicHtGcKuC+/XnIYlf
+	 cVZWX6oaG9ojdby9ZAI6raEeacs5yehhGroGucje9Xi/B2JdT0NQtWteRapsFFLumQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LOyLdk8y;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUibchSt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E5F4606A330
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 18:42:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E5F4606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6DD606A31D;
+	Mon,  7 Dec 2026 18:44:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LOyLdk8y
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso35211865e9.3
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 10:42:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796668927; x=1797273727; darn=vger.kernel.org;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LnaEadTqV3KQTI6aM0nevvacPDe3Z0GFV2JsXpfC8Gs=;
-        b=LOyLdk8yxTbTHefOhrEcIlHb5JHRYGL4VfXskyX4T67rRTghaqImU2B7guMwMHhCNE
-         L7I2G4ucwmzugfTaKakx2+B5AQiwSOUiXB3/z9LiKayBl7FeVJRQHMTr/3lDprHbK9C9
-         wv966eJWfZKBHPzujhbZaycVKDkQaSft6nwhd9ozaRbYTmuLzOSM6y6boVZTuGkWMBxJ
-         HTCNPnX+AuVdo4dCJ3QECPD5ZVjZZv7FE53zlYh/wpDueKAyDVpi93xmzxH4u1dpPv8q
-         e/yAMs0lwWWvqBVu99tqWpiT4fAAwUY6m5uVgwUoIXUDQKP4vP/uZwyn3z9pQ5AkSZhh
-         m0BA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796668927; x=1797273727;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LnaEadTqV3KQTI6aM0nevvacPDe3Z0GFV2JsXpfC8Gs=;
-        b=Y6/2AZ5+9oDwSjNDAz7O6ipnzv60+vxj3lOaqbdmssCcUea4W45iPInFAqryoObttf
-         Mvv4sLDjgO3I05ZLE7FS70vIkqez02HnGqKyiZz/EUkbiypKH2Gsc7OvEBQlrx2wbE2X
-         9fNPH+7UE/B08aEeF1UDjd90J8w32BONuK0QaEyt7P/LrU+6Qy+e/NZGN3uy/nfVBwtX
-         wp4bPrkRdjUaoDFXeyE+2xBk5FTZ2QSJXDtfd05ntJ18hmPSydfzzjzDRO8ZhPACtLG+
-         OJYQhGrlFBjG6jF325wvIY8y1R0V+vYfqiL+jSfZo23atNpCHDaPupBYRjubj+X3CV71
-         Mz4A==
-X-Forwarded-Encrypted: i=1; AL+hErGVZOsen4IxjOgZXSVlaTGsBoybvUbX+YwCG+5+KdWGdGXLHglG1tTzAa7uWWLvoTTlozVKQfhYlP5t@vger.kernel.org
-X-Gm-Message-State: APuU4Z/srD29RkHrnla6ISKzEIO2DQbj4uCUIIZlIj3RVvGLlToVEGRg
-	Np2pM1lxLtyU81ZERnz04G+avt/i8GLZP5ShXA3HA62oqTnPFLeGzig3
-X-Gm-Gg: AZFdTZeX+jNxNxHFhoByHX0kFp8rXFMkG0KI+4+pj//MmrNFr4w8U4kIDmVQ6cJ8BxC
-	vHFMBCKvyoR1yLNSL3dFxcRV/FhjPp9HSXRtq93PeufvoUf8XFjitTa6cEz4T+xoVRm3PPWLkW3
-	sHrvMIjXS8PJxjAzWuBFH2hZAQFMD/ixW/XeY+5hgksFy944UF/YIoFD8Rk0rknnP7uwxAcnWmL
-	dsi38Vnjiy751Hz/HJk7tyXnDMW6PF1uKmBK7waAJ/Hn7A3JTB6KllDLOP42WnCTjhDi+WxoXmv
-	2DjDUD7CAqr2skZ9wVVByPnpeQhyKiZoCtdtQOPkVrlA6mJXJ6aSbv8Prbtu/5Emtq3MThpxSAx
-	askm4nJG7q+JgXSzEmNeG+192KdOw30K6cDLQAOo5wqUypjBfkno36fE5PFqslhOUM6xIsdx3kA
-	KUw1zDCyJrdFK1DcVUEuMnqPGhyHfMx5054N+Eqkm3ooTLiNDU5glBMcJqD6sMn2pJ8ST4BHY+x
-	qRYEwNbw+VReVb08D36fI4eXl2WEnDWLAwRLqAJfk9bVUnDhnIGGWH0sU1PpVh8OUhayV2Cgm26
-	e2Wk5IrSPtp1iCS9OG/0xEjYNPskkOTW/BIDNLku
-X-Received: by 2002:a05:600d:82f2:b0:4bb:6a5a:7834 with SMTP id 5b1f17b1804b1-4bbeb8ae149mr226363705e9.20.1796668926470;
-        Mon, 07 Dec 2026 10:42:06 -0800 (PST)
-Received: from strix.localnet ([197.250.49.105])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06ba19desm6470625e9.3.2026.12.07.10.42.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:42:05 -0800 (PST)
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Ulf Hansson <ulfh@kernel.org>, Vinod Koul <vkoul@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>,
- Navid Ghahremani <ghahramani.navid@gmail.com>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- mfd@lists.linux.dev, linux-pm@vger.kernel.org, linux-phy@lists.infradead.org
-Subject: Re: [PATCH 2/6] mfd: zx297520v3: Add socsys to the mfd host driver
-Date: Mon, 07 Dec 2026 21:41:11 +0300
-Message-ID: <nsvnPEOCQFCLVklhhR9zXQ@gmail.com>
-In-Reply-To: <20261202171205.GB98551@kernel.org>
-References:
- <20261120-zx29usb-v1-0-b0433258e51b@gmail.com>
- <20261120-zx29usb-v1-2-b0433258e51b@gmail.com>
- <20261202171205.GB98551@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUibchSt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B04781F00936;
+	Mon,  7 Dec 2026 18:44:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796669043;
+	bh=O94RmvE5qteLGiTRa57QgrU7niDxr/pttDjOtTb6Ok8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CUibchStvff6j0/F79OXNN1Fu7f12del45Ykrw2kyCGUoCESTz+f/bIeVTbRocZxs
+	 4+e+KMCyswkZi0rguxI3DmOYoMMc4Jf4uBehKyC6ohvjzpUdiVswpVcihyxI7FOkF2
+	 usCntY2rfWuLO4dXmt6PpuNJQIt1cNPVCJF/qvvFKqVWN3N4nE+5HwxuR58v7GJdcB
+	 8KfE30aq6cXqAEmhXiiJRD4LlQ/Dq5crm8+Kxy4gkN/zkkj7PufIPUW1pMu+SxAWKD
+	 ymsMNjHG+QA17rYNlNT+oZVAhBLDTKIa6kBuIxmnh4rAF2RTBNaKKchp4aPRIGhm0Q
+	 bzOKGTwjl2ayw==
+Message-ID: <sashiko-outbox-254769@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 14/17] riscv: dts: allwinner: add the Allwinner V861
+ SoC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Han Gao" <gaohan@iscas.ac.cn>
+Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, "Alexandre
+ Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261208-v861-v2-14-5f227d05c20a@iscas.ac.cn>
+References: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
+ <20261208-v861-v2-14-5f227d05c20a@iscas.ac.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 18:44:02 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,72 +61,64 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPartYX-tyRuTRlegKAGqzU_ElQ";
- micalg="pgp-sha256"; protocol="application/pgp-signature"
 
---nextPartYX-tyRuTRlegKAGqzU_ElQ
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-To: Lee Jones <lee@kernel.org>
-Subject: Re: [PATCH 2/6] mfd: zx297520v3: Add socsys to the mfd host driver
-Date: Mon, 07 Dec 2026 21:41:11 +0300
-Message-ID: <nsvnPEOCQFCLVklhhR9zXQ@gmail.com>
-In-Reply-To: <20261202171205.GB98551@kernel.org>
-MIME-Version: 1.0
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] riscv: dts: deprecated non-generic node name osc24M-clk for
+  fixed-clock
+- [Low] riscv: dts: unused dt-bindings/reset/sun252i-v861-r-ccu.h header
+  include
+--
 
-Am Mittwoch, 2. Dezember 2026, 20:12:05 Ostafrikanische Zeit schrieb Lee 
-Jones:
+commit 77493f1d353727dc412298aef387ad740383862f
+Author: Han Gao <gaohan@iscas.ac.cn>
 
-> > +static const struct mfd_cell zx297520v3_socsys_cells[] = {
-> > +	MFD_CELL_NAME("zx297520v3-socsys-reset"),
-> > +	MFD_CELL_NAME("zx297520v3-socsys-power"),
-> > +};
-> 
-> Where are the drivers for these?
+riscv: dts: allwinner: add the Allwinner V861 SoC
 
-The power driver is in the next patch ("pmdomain: zte: Add a zx297520v3 power 
-domain driver"). I'll mention it in the patch notes in v2.
+This commit adds the devicetree include file for the Allwinner V861 SoC,
+describing its two C907 CPUs, interrupt controllers, timers, clocks, RTC,
+pin controllers, and UART0.
 
-The reset part isn't there yet, I plan to submit it in a patchset that adds 
-support for the Ethernet controller. I can do one of three things:
+> diff --git a/arch/riscv/boot/dts/allwinner/sun252i-v861.dtsi b/arch/riscv=
+/boot/dts/allwinner/sun252i-v861.dtsi
+> new file mode 100644
+> index 0000000000000..673ce77c62ad3
+> --- /dev/null
+> +++ b/arch/riscv/boot/dts/allwinner/sun252i-v861.dtsi
+> @@ -0,0 +1,295 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+> +/* Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn> */
+> +
+> +#include <dt-bindings/clock/sun252i-v861-ccu.h>
+> +#include <dt-bindings/clock/sun252i-v861-r-ccu.h>
+> +#include <dt-bindings/clock/sun6i-rtc.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +#include <dt-bindings/reset/sun252i-v861-ccu.h>
+> +#include <dt-bindings/reset/sun252i-v861-r-ccu.h>
 
-1) Simply mention this fact in the patch notes
-2) Remove it here, at the cost of an extra patch for adding the line in the 
-Ethernet patchset, spread across kernel subtrees
-3) Send the reset driver in this patchset - although that will just move the 
-unused-for-now code from one place to the other
+[Severity: Low]
+Is dt-bindings/reset/sun252i-v861-r-ccu.h used here?  None of its reset
+macros (RST_BUS_R_PPU or RST_BUS_R_RTC) are referenced in this file, so
+the include appears to be unused.
 
-Please advise what you prefer.
+[ ... ]
 
-Cheers,
-Stefan
+> +	osc24M: osc24M-clk {
+> +		compatible =3D "fixed-clock";
+> +		#clock-cells =3D <0>;
+> +		clock-frequency =3D <24000000>;
+> +		clock-output-names =3D "osc24M";
+> +	};
 
---nextPartYX-tyRuTRlegKAGqzU_ElQ
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
+[Severity: Low]
+Should this node use a generic lowercase name such as clock-24m or
+clock-24000000 instead of osc24M-clk?
 
------BEGIN PGP SIGNATURE-----
+Documentation/devicetree/bindings/clock/fixed-clock.yaml prefers
+clock-<freq> (matching ^clock-([0-9]+|[a-z0-9-]+)$) and marks arbitrary
+node names as deprecated.  Renaming the node preserves both the osc24M
+label and clock-output-names.
 
-iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsW/ccbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJED0TvMhUTxoi4XYP+gNN14OUt31laHh760l/
-BQtzWKJNyp10jEQJeiFqnD5czNXC2VKeACDHhF1tGCeDkw/+mc4IdPrYsgmHDxUZ
-ZGN2RlOuilRnvVocbG1I5riQCQckHDL5MeiSaLmrhsy/ZUO6kZH9WTxCgMB1ZjWT
-/9kvT/R6HTOX9oxihqemccLzATqTjBNQT/oeia4QzkfMuwH2merl5Nzod+l8CACq
-bp3ZYaB+kFUx3RCxON1WhghOjlPKzrHJDHsTC+n3LNDBpSNJNepWJLqRKH3HOUGH
-wGQ9+G35jERYQB4WkickPKnzUA0YzoO632c64I2dl9+krqlhZ8Eh3nbJRhDTW+NN
-UfMikWpXcq2h+HCPjxiKHIvxe65/ew1LhaO80HjpyWMrndyuaVr1OyxtNMcKbmGN
-ujNdnWsBPbPjAxT4rXpf2VDilMjzy7s5xAix8140uEu5TcYfhrdMSnUS8H8BDWKz
-hm84sWs1oS6fxRk0PwGrFLihadUijLQU7v1P4mZePy/kWhJQRldmNaKdRoRgCHjK
-k0Xwk2O8cBEc5e93FnuJJO0hqz/yLCVU74MrwAixMwT8bK//FAwTApbRUwjWtSl1
-c4Ic2LZWJQsk/ahYW/uL7irG+wAfm1nzEMmdn+7W1ggmvFvtPiagbEyX+DJrA6Fz
-lc26PwsA9ijMCqtCGxN2WPdH
-=QlQp
------END PGP SIGNATURE-----
-
---nextPartYX-tyRuTRlegKAGqzU_ElQ--
-
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-v861-v2-0-=
+5f227d05c20a@iscas.ac.cn?part=3D14
