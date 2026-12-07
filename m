@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662610;
-	b=vqRG3mAeyKoe9ro0sZNJxKDePxCJShUBaEIq8PbAkY/zz32eHXFoYscxzm8+TuN4QfdH
-	 6A4S7JKGWTGUG78D4BqlNbYT7Sy0jewBn2nzlKPiY4ertERSmljaUlKyRrHH0FE2Wmhjo
-	 8Fse4ZTxsUUwR1vXHDOLOu1YWXQmsGtvsfxlzNa35FljhUzOw5APDoJHQ71V6JQdF4nIv
-	 +rXqq1bCD3SnNsPbM3K2CwZgAFRjcuYGWXaRsZFhTKY/3gCJd4LAKRNbkTDMZEGE7Z7Ca
-	 nHQPsP/P2DU/gzMci97awf+KRcVXYgN0ayaq7CfRzFXkuvonKNou+xp7W42TTyMYorA==
+	t=1796662618;
+	b=fm/P7GcrQ1AclFRomAi6fH1/nXlV52e3brTIVbxu3GKE3IbZKbFHFUGM9RV06Xe6/R/E
+	 Pmimw6SdnS/qqMh4Ma7TtF1ROb628OIZnB/55WBHhw8w3jyh7w3byY44a36qiHyiBJIkK
+	 TOq/3dhVP9/zqbwMhJkXpjG/+/TVjgD9M06mdq7PYvcNvFHbyUmYvyHrqVGPnyfNNBrF0
+	 5JuiLlu/h4tGawB3PPY2blJoKHacGefT10/fzEWc6G8BycArwpsuFCvhkmxnV2Y8FfaPJ
+	 3iWj+zSCjoSRRrqt8Dc3ib5hCtEm1Oss4ZzUM+r7GS3ljsjaaKh2URC38n9X5KfFc4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662618;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=UDKA+5q1Ups97hZb1j6vpMr7Yxn2rfSbXgTFH7LA9Ds=;
-	b=5lC3PB7j1GfcS7cHHZmmiyEF/F4Jf6SYJNVDSqKYgWbeFYRh1+kGaLmuS7clTO6u8k9Y
-	 gRKRJKiDlz60vQWqmaO0VBS/J2dznn4W+TWI85t8yfpb27Lmerpd+v36XWkdAF3Yzdttj
-	 TjEMhCKrCPvEc0Y5NNqc1eTVPLm6s75lpXpq5AErnL7JGIgmBtCCwN06RVJHgdIv8Pwuj
-	 FcUmfipc33b4J6kFaJDAz3QeltJ2UOPQHbF+qRxdSOyWWDphHckdlxj6OuSAtlGw67UJk
-	 sUFW1KYSDSIOL1Eljm1qPF+ZCWQITjpd2f70plwsu71+nhTUrkuo+bEXJuH1jfbtlZg==
+	bh=vWu7Ykm9k9ChzItdYSsD0rd2CxqBbNXTn24by5hH2oY=;
+	b=s7mamRzQhbhvb5yWtE2aLITmBiXVZeVIonbtf5dv7Yc4V/4nod40mNnkf6XJXbfI+Tke
+	 lwixW4xp8Nq2b6Hu0b+5BZOMDbwV/p7v7xNgtES881s0A10xPU1pH/upWsitZdsbWY+RV
+	 8SdNT4ee/GWsbbhwEu1i0fuZpIxftKSKmIGTC5ncFkyA1AuOcipSsHYDmPBYJCv3JZ+Rv
+	 OnArvXiKNHwJ7X5eoU0q2HofGqk0ywOr7iduXt2plrxq7VOTFSxkN1pzQSr/FUSWHgXPM
+	 r2xTxkRCjkM3ygxfm1uHJhduN518W1GLCaLMEdFhEZqkiA+pc1DsmHd9xtBWUvIYiWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=us68SYd1;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=reoH73Mm;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC2D606A68C
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 16:56:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BC2D606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E926F606A698
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 16:56:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E926F606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=us68SYd1
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-490d59c3edaso16958f8f.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 08:56:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=reoH73Mm
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so2163603f8f.0
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 08:56:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796662609; x=1797267409; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796662616; x=1797267416; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UDKA+5q1Ups97hZb1j6vpMr7Yxn2rfSbXgTFH7LA9Ds=;
-        b=us68SYd1gCWfJ3jac2tP1osQML6APl2cN+5UrOAqswvZutcAOy9/dFj67sWZlulAho
-         SjZIdWz7M+TVTtnRdthZnanIuwRsxnFF9H0jiVAWvEozWyJxSzy/hgq1CkuWgTr/0Gxg
-         BCcrgsi0TiBP+cQ2aYkB5qytxQDH1Bq+k6OS/UEMUZjKA3MEGsv+r+T19/wqYAaF+XqV
-         2C6fQrtNTMKF2FdAOnpTmtMmcZNK4plkxUPiBC/RChDaWeVzEKNCdAJRdw6p4qCX10qm
-         YHtF9wpVBa9iusjNeO7+7kYr0LADOfN9qf0ggBECKkdCsq2xDfZkbVT//ORJLcjMg3Jt
-         TGAA==
+        bh=vWu7Ykm9k9ChzItdYSsD0rd2CxqBbNXTn24by5hH2oY=;
+        b=reoH73MmX+jPNFUHQcnbPTYM3zOWGhdLUacoPAzTiW+gc2W7/jorDpZSqZdQv+w50X
+         lkFtq/bIRSIOpoO7y1HqCThPvbToBba6DBqtS/LGJ2AzG2UM+NYHFecHV+ameePCESmF
+         /8IXaUecG18M/fspEPf/Sn+WYbVFGn+rIyQ9TWaBPr3D1H67VM/vWXjfEb0rZ57y/8Ux
+         PGrC/38a8EsjfV3oNpEJvqUp4Qqo9SaQmTQhOgDxe3H+hkE8zzbyECalEAdnDRwppIXZ
+         NfvgGhUYkdUMcjgaMijhzwJBNs4fziNCDG/oSp4GVi8mwvuHE4nxndnbS/4YAOK54qtO
+         erKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662609; x=1797267409;
+        d=1e100.net; s=20260707; t=1796662616; x=1797267416;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UDKA+5q1Ups97hZb1j6vpMr7Yxn2rfSbXgTFH7LA9Ds=;
-        b=ZOmegqMPVt+xrAFAAf7z6UYQBIQsThbhXxzPevwWrpB9lW0q42DcY4W3vNBP0OOXoA
-         zy1gJJh7fhAkVM39UDOMvC1PLZRZS/99XrYXIBkKsUsidVqea716XImFsVxsjdey0NFT
-         +SvjIav9NYjluD8uam9POa0s5wNKfwLHi/Qi3Vp+Q8KTW2sAdaDaxjLGDoNvXDVc4YDH
-         bQgox0nusz5/j+6SLh4gRwrHrM+6aSXvt0JH1LPZpJ2Hd51VRHBjErL8UVau5lTyILIl
-         Lvsl6dpYIgb4A1nTVODk+sYgExrtXebWjk1FvxBCnWebih2+HQlpCvj7QjIV7j53WGsf
-         /5zA==
-X-Forwarded-Encrypted: i=1; AL+hErGvFE0m+4hPToy6xVDnw9Wdusahrvt3xdV3TPULaiPqnrnVOFDgyQW9dWh3VbSfnNmvdvvi6lEw+A9p@vger.kernel.org
-X-Gm-Message-State: AB4q+uGYQhg3B1pDLVRWB7ZtrENgEJEMz8ubSYWZ/fyCdGnw84H55Rar
-	EPAEcrKITari9Ynf/NfsZhSlM08BSKfo3JP8ZLvwkJfdNeYIgKRgUxgnjvcNj3Dx
-X-Gm-Gg: AZFdTZdYrs06t8DAgD5bqzQqGHp2NpfENkaxcC97efcPV7+4tJQjthZZLekwBeLhapZ
-	HUiX1mqzTrB2pWoeQuJ8UJFVvAvTKY3cZsZ9XRIfOftbaEEibh65u56Oj/ZuRn04C36m0k1PRr9
-	jnCaKnGxdes8uvgwyFYczdyUVk3N5Ai60hbHnFS3LXHZHGe1FnNH1nbS4G3LmeR+lqSZ5JaVFc0
-	wi/V0VF/sLNXtM2Ov7LzJ4a34Rzj/tpbkb9y++ffq/+P5agf5FLKeilIGQTZdUZVEufKj3YgyCc
-	wQTf85Lp7QMZkJ75H2MeYVEWJPVAJYYMeoQ1RaRVbGtyYkM6x3fT1eBYH/L0EUqiqWlbuhzNtqX
-	Xi0AIVn60RL+02MjlyZgCQ++4rMjZHhgi9AvnFtfOv9ltmjsk9fa/NtWQ3AnkwC5e8HhJ4hNi4E
-	eTCUeDjUzROKLFKKhTI6L0HOtv7/lCKap2Yjvk577Ozc+NhPQn9ryUwzWZM5AKFDAPIVN632pFe
-	dWYiCvwiynwci1p/ay3Md2tRcIR6tN+ZiSLc7fmN5gTEBc8bavG/lwutqPbAWYX8rsvxSFAGuQb
-	LvCVsqdwaFwb1kGPrthKeunBpiyTEdSyr2NrHf7QseSX8Adau91CS0h2pE8INYMfRpUS31TE
-X-Received: by 2002:a05:6000:40e1:b0:498:364d:7509 with SMTP id ffacd0b85a97d-4dd8325a840mr48405f8f.24.1796662608722;
-        Mon, 07 Dec 2026 08:56:48 -0800 (PST)
+        bh=vWu7Ykm9k9ChzItdYSsD0rd2CxqBbNXTn24by5hH2oY=;
+        b=wkCQVvSJUdVTw5T92n3+FdbgT5e4mZ8sH0qu29D37yMPXTa7mAWMe5B8hXsBwzqZW1
+         98nz+iSIkcbFwo1v+WaIWD7tEZfYdB2vDpzqxYwQoeZaQumwH0P5ctG77v9sw9njRqNN
+         KJxy8RUmgQew/o8uPLqUEFTDknKyG/Glr8AYQus4K7K25yTy2YxccRasP2SReKB+tjO3
+         uV1H/lUEMNWVHhQ5YL11crg4DE6Q//++K/O1Z8wS37WlCVBBVsQ/twa2dbltTan/+OWq
+         sKrc9G0ocihPnKJmErS3XcZz+sBUqRM074HSBsy/VqLohlsasKgUYCgIFEXF08+RfidK
+         2UDA==
+X-Forwarded-Encrypted: i=1; AL+hErFO1bLkHVd68uQBxwAvRw2eItJqdGJwyapoX9/fcDpQi3fbDo3Li3DHysTtZ/UCt13Pmlr38r7a7yXK@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8thKKok/dvGXU+Ote6F9Exw889aCZWB6bAD12QEDacfngVlsr
+	swkptjW87S3ukoysx8q5hpYvlZA71Z3QNbZCWbvS0N36eWBkEzPyWJ2bcEGXkSfX
+X-Gm-Gg: AZFdTZfWlWwukr4pbQ20jWsfgjJtAsO+VDiD98wzCSo1083jfAiBy6+akRDyHEJGU4+
+	qMgrKjyvMGljU0ukmc9j83gmtpgHD1DvZ7WzzXb67P3El3F8pfa7VqdxOaEdjpqDQTI4C/0CJ1C
+	wWHUapbtPE6HIH242VdzxdUJa6Gth6EvIhOmC0gkHU4Gx32QH3I5PrEiHTzEkUZ+U795vprRhN6
+	FKUqziApNdPuGkNDLehacQcwxff8ZJPIqYrJV0xmYSmtecrIPeAV5J4ALV3BjeCo+doC5Z9t8O4
+	bsdj429z7Rwcv3Zs2Xx/Btsugx6B1BRO78D17htXloY4NBIcRaNX55jiqNGdPUgrQZpnlWcOE/A
+	B8WmxfmBBtJ+9N1zSS2GaE9pnL7WdJdoWGGVm8pEnZMnel5P71kPRcaHbEeHxwmmU8ETX8D4Igy
+	jzCPqdxheRr2BGWtxBx7SMCm+KMaukua1S6sj4x2IdB0jbcG1cywkEgMuFDRXD8cOL80ylhM7P0
+	JYWIB0gigBUPdBqJ2LpMrYofJRxg/Gp5Z4CHE74lRWn6L6Y8sVF2V78J97Jzssty+Xvwi6e7d0C
+	4lR2Fl+EB0NIFOUfHLv5sydSCGcVbGeaJ8E+h1WAKMR9Xb2MSKoPdXmKUiPlLNsPZgpsKKfp
+X-Received: by 2002:a05:6000:2c13:b0:4a6:4687:233e with SMTP id ffacd0b85a97d-4d1e2b0796emr22647952f8f.7.1796662616479;
+        Mon, 07 Dec 2026 08:56:56 -0800 (PST)
 Received: from [192.168.1.100] ([2a00:1370:81aa:2314:e157:3256:2dc2:48fd])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.56.45
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.56.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:56:48 -0800 (PST)
+        Mon, 07 Dec 2026 08:56:56 -0800 (PST)
 From: Alexander Letuchiy <asalde.le1@gmail.com>
-Date: Mon, 07 Dec 2026 19:56:01 +0300
-Subject: [PATCH 13/19] clk: mediatek: Add MT6895 mmsys clock support
+Date: Mon, 07 Dec 2026 19:56:03 +0300
+Subject: [PATCH 15/19] clk: mediatek: Add MT6895 imgsys clock support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-clk-mt6895-v1-13-50b3bea13c96@gmail.com>
+Message-Id: <20261207-clk-mt6895-v1-15-50b3bea13c96@gmail.com>
 References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
 In-Reply-To: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
 To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
@@ -107,73 +107,65 @@ Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org,
  mfd@lists.linux.dev, devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Add support for the clock gates of the MT6895 multimedia
-infrastructure (mminfra_config: GCE and SMI) and of the two display
-blocks, mmsys0 and mmsys1.
+Add support for the clock gates of the MT6895 image processing blocks:
+imgsys_main, dip_top_dip1, dip_nr_dip1, wpe1_dip1, wpe2_dip1, wpe3_dip1
+and ipesys.
 
-The mmsys0 and mmsys1 blocks also hold the display routing, so their
-nodes are bound by the mmsys driver, which registers the clock driver
-by name. As on MT8196, the display clock driver therefore only has a
-platform_device_id table.
+The gate registers can only be accessed while the ISP power domain of
+the block is on. For dip, wpe and ipe, use runtime PM. Powering
+ISP_MAIN off times out unless the larb gates of imgsys_main are open,
+and the dip, wpe and ipe blocks are only clocked through its other
+gates: like the SMI gates of mmsys and mdpsys, SCPSYS needs them as
+subsys clocks, so imgsys_main can not depend on that domain and does
+not use runtime PM. Mark the gates CLK_OPS_PARENT_ENABLE, as on MT8196,
+so that their state is not read while the block mux is off.
 
-The vendor driver never gates the mminfra_config clocks. Describe them
-as plain gates instead: the GCE gates belong to the GCE mailbox, and
-the SMI gates of mminfra_config, mmsys0 and mmsys1 are needed by SCPSYS
-to power their domains off, as the SMI acknowledges the bus
-protection. SCPSYS gets them as subsys clocks at probe, so these
-controllers can not be in the power domain they clock (SCPSYS would
-wait for the controller and the controller for SCPSYS): like the mmsys
-blocks of MT8192 and MT8195, they do not use runtime PM. Mark the gates
-CLK_OPS_PARENT_ENABLE, as on MT8196, so that their state is not read
-while the block mux is off.
-
-The vendor driver parents mm1_sig_emi to an undefined hf_fdisp2_ck;
-use disp1_sel, the parent of all other mmsys1 gates.
+The vendor driver also registers a second clock for some of the gate
+bits, only to check the power domain state; leave them out.
 
 Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
 ---
- drivers/clk/mediatek/Kconfig              |   7 ++
- drivers/clk/mediatek/Makefile             |   1 +
- drivers/clk/mediatek/clk-mt6895-mminfra.c |  67 ++++++++++
- drivers/clk/mediatek/clk-mt6895-mmsys.c   | 200 ++++++++++++++++++++++++++++++
- 4 files changed, 275 insertions(+)
+ drivers/clk/mediatek/Kconfig          |   7 ++
+ drivers/clk/mediatek/Makefile         |   1 +
+ drivers/clk/mediatek/clk-mt6895-img.c | 147 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 155 insertions(+)
 
 diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
-index b0b850ca28f1..f02a2c9a91e5 100644
+index 5b299dacd7d1..8821fe6a3e8b 100644
 --- a/drivers/clk/mediatek/Kconfig
 +++ b/drivers/clk/mediatek/Kconfig
-@@ -397,6 +397,13 @@ config COMMON_CLK_MT6895_MFGCFG
+@@ -390,6 +390,13 @@ config COMMON_CLK_MT6895_IMP_IIC_WRAP
  	help
- 	  This driver supports MediaTek MT6895 mfgcfg clocks.
+ 	  This driver supports MediaTek MT6895 I2C clocks.
  
-+config COMMON_CLK_MT6895_MMSYS
-+	tristate "Clock driver for MediaTek MT6895 mmsys"
++config COMMON_CLK_MT6895_IMGSYS
++	tristate "Clock driver for MediaTek MT6895 imgsys"
 +	depends on COMMON_CLK_MT6895
 +	default COMMON_CLK_MT6895
 +	help
-+	  This driver supports MediaTek MT6895 mminfra and display clocks.
++	  This driver supports MediaTek MT6895 imgsys clocks.
 +
- config COMMON_CLK_MT6895_UFSSYS
- 	tristate "Clock driver for MediaTek MT6895 ufssys"
+ config COMMON_CLK_MT6895_MDPSYS
+ 	tristate "Clock driver for MediaTek MT6895 mdpsys"
  	depends on COMMON_CLK_MT6895
 diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
-index a79950db9afc..002989d7ee0a 100644
+index 3446246c874c..27a1834dcb4e 100644
 --- a/drivers/clk/mediatek/Makefile
 +++ b/drivers/clk/mediatek/Makefile
-@@ -39,6 +39,7 @@ obj-$(CONFIG_COMMON_CLK_MT6895) += clk-mt6895-apmixedsys.o clk-mt6895-topckgen.o
+@@ -38,6 +38,7 @@ obj-$(CONFIG_COMMON_CLK_MT6895) += clk-mt6895-apmixedsys.o clk-mt6895-topckgen.o
+ 				   clk-mt6895-infra_ao.o clk-mt6895-peri_ao.o \
  				   clk-mt6895-vlpckgen.o
  obj-$(CONFIG_COMMON_CLK_MT6895_IMP_IIC_WRAP) += clk-mt6895-imp_iic_wrap.o
++obj-$(CONFIG_COMMON_CLK_MT6895_IMGSYS) += clk-mt6895-img.o
+ obj-$(CONFIG_COMMON_CLK_MT6895_MDPSYS) += clk-mt6895-mdpsys.o
  obj-$(CONFIG_COMMON_CLK_MT6895_MFGCFG) += clk-mt6895-mfg.o
-+obj-$(CONFIG_COMMON_CLK_MT6895_MMSYS) += clk-mt6895-mminfra.o clk-mt6895-mmsys.o
- obj-$(CONFIG_COMMON_CLK_MT6895_UFSSYS) += clk-mt6895-ufs.o
- obj-$(CONFIG_COMMON_CLK_MT2701) += clk-mt2701.o
- obj-$(CONFIG_COMMON_CLK_MT2701_AUDSYS) += clk-mt2701-aud.o
-diff --git a/drivers/clk/mediatek/clk-mt6895-mminfra.c b/drivers/clk/mediatek/clk-mt6895-mminfra.c
+ obj-$(CONFIG_COMMON_CLK_MT6895_MMSYS) += clk-mt6895-mminfra.o clk-mt6895-mmsys.o
+diff --git a/drivers/clk/mediatek/clk-mt6895-img.c b/drivers/clk/mediatek/clk-mt6895-img.c
 new file mode 100644
-index 000000000000..62ed1440a5cc
+index 000000000000..02593dfb4456
 --- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6895-mminfra.c
-@@ -0,0 +1,67 @@
++++ b/drivers/clk/mediatek/clk-mt6895-img.c
+@@ -0,0 +1,147 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Copyright (c) 2021 MediaTek Inc.
@@ -189,263 +181,137 @@ index 000000000000..62ed1440a5cc
 +#include "clk-gate.h"
 +#include "clk-mtk.h"
 +
-+static const struct mtk_gate_regs mminfra0_cg_regs = {
-+	.set_ofs = 0x104,
-+	.clr_ofs = 0x108,
-+	.sta_ofs = 0x100,
++static const struct mtk_gate_regs img_cg_regs = {
++	.set_ofs = 0x4,
++	.clr_ofs = 0x8,
++	.sta_ofs = 0x0,
 +};
 +
-+static const struct mtk_gate_regs mminfra1_cg_regs = {
-+	.set_ofs = 0x114,
-+	.clr_ofs = 0x118,
-+	.sta_ofs = 0x110,
-+};
-+
-+#define GATE_MMINFRA0(_id, _name, _parent, _shift)			\
-+	GATE_MTK_FLAGS(_id, _name, _parent, &mminfra0_cg_regs, _shift,	\
++#define GATE_IMG(_id, _name, _parent, _shift)				\
++	GATE_MTK_FLAGS(_id, _name, _parent, &img_cg_regs, _shift,	\
 +		       &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
 +
-+#define GATE_MMINFRA1(_id, _name, _parent, _shift)			\
-+	GATE_MTK_FLAGS(_id, _name, _parent, &mminfra1_cg_regs, _shift,	\
-+		       &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
-+
-+static const struct mtk_gate mminfra_config_clks[] = {
-+	GATE_MMINFRA0(CLK_MMINFRA_GCE_D, "mminfra_gce_d", "mminfra_sel", 0),
-+	GATE_MMINFRA0(CLK_MMINFRA_GCE_M, "mminfra_gce_m", "mminfra_sel", 1),
-+	GATE_MMINFRA0(CLK_MMINFRA_SMI, "mminfra_smi", "clk26m", 2),
-+	GATE_MMINFRA1(CLK_MMINFRA_GCE_26M, "mminfra_gce_26m",
-+		      "mminfra_sel", 17),
++static const struct mtk_gate imgsys_main_clks[] = {
++	GATE_IMG(CLK_IMG_LARB9, "img_larb9", "img1_sel", 0),
++	GATE_IMG(CLK_IMG_TRAW0, "img_traw0", "img1_sel", 1),
++	GATE_IMG(CLK_IMG_TRAW1, "img_traw1", "img1_sel", 2),
++	GATE_IMG(CLK_IMG_VCORE_GALS, "img_vcore_gals", "img1_sel", 3),
++	GATE_IMG(CLK_IMG_DIP0, "img_dip0", "img1_sel", 8),
++	GATE_IMG(CLK_IMG_WPE0, "img_wpe0", "img1_sel", 9),
++	GATE_IMG(CLK_IMG_IPE, "img_ipe", "img1_sel", 10),
++	GATE_IMG(CLK_IMG_WPE1, "img_wpe1", "img1_sel", 12),
++	GATE_IMG(CLK_IMG_WPE2, "img_wpe2", "img1_sel", 13),
++	GATE_IMG(CLK_IMG_ADL_LARB, "img_adl_larb", "img1_sel", 14),
++	GATE_IMG(CLK_IMG_ADL_TOP0, "img_adl_top0", "img1_sel", 15),
++	GATE_IMG(CLK_IMG_ADL_TOP1, "img_adl_top1", "img1_sel", 16),
++	GATE_IMG(CLK_IMG_GALS, "img_gals", "img1_sel", 31),
 +};
 +
-+static const struct mtk_clk_desc mminfra_config_desc = {
-+	.clks = mminfra_config_clks,
-+	.num_clks = ARRAY_SIZE(mminfra_config_clks),
++static const struct mtk_gate dip_top_dip1_clks[] = {
++	GATE_IMG(CLK_DIP_TOP_DIP1_LARB10, "dip_dip1_larb10", "img1_sel", 0),
++	GATE_IMG(CLK_DIP_TOP_DIP1_DIP_TOP, "dip_dip1_dip_top", "img1_sel", 1),
 +};
 +
-+static const struct of_device_id of_match_clk_mt6895_mminfra[] = {
-+	{ .compatible = "mediatek,mt6895-mminfra-config",
-+	  .data = &mminfra_config_desc },
++static const struct mtk_gate dip_nr_dip1_clks[] = {
++	GATE_IMG(CLK_DIP_NR_DIP1_LARB15, "dip_nr_dip1_larb15", "img1_sel", 0),
++	GATE_IMG(CLK_DIP_NR_DIP1_DIP_NR, "dip_nr_dip1_dip_nr", "img1_sel", 1),
++};
++
++static const struct mtk_gate wpe1_dip1_clks[] = {
++	GATE_IMG(CLK_WPE1_DIP1_LARB11, "wpe1_dip1_larb11", "img1_sel", 0),
++	GATE_IMG(CLK_WPE1_DIP1_WPE, "wpe1_dip1_wpe", "img1_sel", 1),
++};
++
++static const struct mtk_gate wpe2_dip1_clks[] = {
++	GATE_IMG(CLK_WPE2_DIP1_LARB11, "wpe2_dip1_larb11", "img1_sel", 0),
++	GATE_IMG(CLK_WPE2_DIP1_WPE, "wpe2_dip1_wpe", "img1_sel", 1),
++};
++
++static const struct mtk_gate wpe3_dip1_clks[] = {
++	GATE_IMG(CLK_WPE3_DIP1_LARB11, "wpe3_dip1_larb11", "img1_sel", 0),
++	GATE_IMG(CLK_WPE3_DIP1_WPE, "wpe3_dip1_wpe", "img1_sel", 1),
++};
++
++static const struct mtk_gate ipesys_clks[] = {
++	GATE_IMG(CLK_IPE_DPE, "ipe_dpe", "ipe_sel", 0),
++	GATE_IMG(CLK_IPE_FDVT, "ipe_fdvt", "ipe_sel", 1),
++	GATE_IMG(CLK_IPE_ME, "ipe_me", "ipe_sel", 2),
++	GATE_IMG(CLK_IPESYS_TOP, "ipesys_top", "ipe_sel", 3),
++	GATE_IMG(CLK_IPE_SMI_LARB12, "ipe_smi_larb12", "ipe_sel", 4),
++};
++
++/*
++ * SCPSYS needs the imgsys_main larb gates to power ISP_MAIN off, and its
++ * dip, wpe and ipe gates to switch ISP_DIP1 and ISP_IPE, so this
++ * controller must not depend on the ISP_MAIN domain.
++ */
++static const struct mtk_clk_desc imgsys_main_desc = {
++	.clks = imgsys_main_clks,
++	.num_clks = ARRAY_SIZE(imgsys_main_clks),
++};
++
++static const struct mtk_clk_desc dip_top_dip1_desc = {
++	.clks = dip_top_dip1_clks,
++	.num_clks = ARRAY_SIZE(dip_top_dip1_clks),
++	.need_runtime_pm = true,
++};
++
++static const struct mtk_clk_desc dip_nr_dip1_desc = {
++	.clks = dip_nr_dip1_clks,
++	.num_clks = ARRAY_SIZE(dip_nr_dip1_clks),
++	.need_runtime_pm = true,
++};
++
++static const struct mtk_clk_desc wpe1_dip1_desc = {
++	.clks = wpe1_dip1_clks,
++	.num_clks = ARRAY_SIZE(wpe1_dip1_clks),
++	.need_runtime_pm = true,
++};
++
++static const struct mtk_clk_desc wpe2_dip1_desc = {
++	.clks = wpe2_dip1_clks,
++	.num_clks = ARRAY_SIZE(wpe2_dip1_clks),
++	.need_runtime_pm = true,
++};
++
++static const struct mtk_clk_desc wpe3_dip1_desc = {
++	.clks = wpe3_dip1_clks,
++	.num_clks = ARRAY_SIZE(wpe3_dip1_clks),
++	.need_runtime_pm = true,
++};
++
++static const struct mtk_clk_desc ipesys_desc = {
++	.clks = ipesys_clks,
++	.num_clks = ARRAY_SIZE(ipesys_clks),
++	.need_runtime_pm = true,
++};
++
++static const struct of_device_id of_match_clk_mt6895_img[] = {
++	{ .compatible = "mediatek,mt6895-imgsys-main",
++	  .data = &imgsys_main_desc },
++	{ .compatible = "mediatek,mt6895-dip-top-dip1",
++	  .data = &dip_top_dip1_desc },
++	{ .compatible = "mediatek,mt6895-dip-nr-dip1",
++	  .data = &dip_nr_dip1_desc },
++	{ .compatible = "mediatek,mt6895-wpe1-dip1", .data = &wpe1_dip1_desc },
++	{ .compatible = "mediatek,mt6895-wpe2-dip1", .data = &wpe2_dip1_desc },
++	{ .compatible = "mediatek,mt6895-wpe3-dip1", .data = &wpe3_dip1_desc },
++	{ .compatible = "mediatek,mt6895-ipesys", .data = &ipesys_desc },
 +	{ /* sentinel */ }
 +};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6895_mminfra);
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6895_img);
 +
-+static struct platform_driver clk_mt6895_mminfra_drv = {
++static struct platform_driver clk_mt6895_img_drv = {
 +	.probe = mtk_clk_simple_probe,
 +	.remove = mtk_clk_simple_remove,
 +	.driver = {
-+		.name = "clk-mt6895-mminfra",
-+		.of_match_table = of_match_clk_mt6895_mminfra,
++		.name = "clk-mt6895-img",
++		.of_match_table = of_match_clk_mt6895_img,
 +	},
 +};
-+module_platform_driver(clk_mt6895_mminfra_drv);
++module_platform_driver(clk_mt6895_img_drv);
 +
-+MODULE_DESCRIPTION("MediaTek MT6895 mminfra_config clocks driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/clk/mediatek/clk-mt6895-mmsys.c b/drivers/clk/mediatek/clk-mt6895-mmsys.c
-new file mode 100644
-index 000000000000..2198bb70f34f
---- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6895-mmsys.c
-@@ -0,0 +1,200 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2021 MediaTek Inc.
-+ * Author: Ren-Ting Wang <ren-ting.wang@mediatek.com>
-+ * Copyright (c) 2026 Alexander Letuchiy <asalde.le1@gmail.com>
-+ */
-+#include <dt-bindings/clock/mediatek,mt6895-clock.h>
-+
-+#include <linux/clk-provider.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+
-+#include "clk-gate.h"
-+#include "clk-mtk.h"
-+
-+static const struct mtk_gate_regs mm0_cg_regs = {
-+	.set_ofs = 0x104,
-+	.clr_ofs = 0x108,
-+	.sta_ofs = 0x100,
-+};
-+
-+static const struct mtk_gate_regs mm1_cg_regs = {
-+	.set_ofs = 0x114,
-+	.clr_ofs = 0x118,
-+	.sta_ofs = 0x110,
-+};
-+
-+static const struct mtk_gate_regs mm2_cg_regs = {
-+	.set_ofs = 0x1a4,
-+	.clr_ofs = 0x1a8,
-+	.sta_ofs = 0x1a0,
-+};
-+
-+#define GATE_MM0(_id, _name, _parent, _shift)				\
-+	GATE_MTK_FLAGS(_id, _name, _parent, &mm0_cg_regs, _shift,	\
-+		       &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
-+
-+#define GATE_MM1(_id, _name, _parent, _shift)				\
-+	GATE_MTK_FLAGS(_id, _name, _parent, &mm1_cg_regs, _shift,	\
-+		       &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
-+
-+#define GATE_MM2(_id, _name, _parent, _shift)				\
-+	GATE_MTK_FLAGS(_id, _name, _parent, &mm2_cg_regs, _shift,	\
-+		       &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
-+
-+static const struct mtk_gate mmsys0_clks[] = {
-+	GATE_MM0(CLK_MM0_DISP_MUTEX0, "mm0_disp_mutex0", "disp0_sel", 0),
-+	GATE_MM0(CLK_MM0_DISP_OVL0, "mm0_disp_ovl0", "disp0_sel", 1),
-+	GATE_MM0(CLK_MM0_DISP_MERGE0, "mm0_disp_merge0", "disp0_sel", 2),
-+	GATE_MM0(CLK_MM0_DISP_FAKE_ENG0, "mm0_disp_fake_eng0", "disp0_sel", 3),
-+	GATE_MM0(CLK_MM0_INLINEROT0, "mm0_inlinerot0", "disp0_sel", 4),
-+	GATE_MM0(CLK_MM0_DISP_WDMA0, "mm0_disp_wdma0", "disp0_sel", 5),
-+	GATE_MM0(CLK_MM0_DISP_FAKE_ENG1, "mm0_disp_fake_eng1", "disp0_sel", 6),
-+	GATE_MM0(CLK_MM0_DISP_DPI0, "mm0_disp_dpi0", "disp0_sel", 7),
-+	GATE_MM0(CLK_MM0_DISP_OVL0_2L_NW, "mm0_disp_ovl0_2l_nw",
-+		 "disp0_sel", 8),
-+	GATE_MM0(CLK_MM0_DISP_RDMA0, "mm0_disp_rdma0", "disp0_sel", 9),
-+	GATE_MM0(CLK_MM0_DISP_RDMA1, "mm0_disp_rdma1", "disp0_sel", 10),
-+	GATE_MM0(CLK_MM0_DISP_DLI_ASYNC0, "mm0_disp_dli_async0",
-+		 "disp0_sel", 11),
-+	GATE_MM0(CLK_MM0_DISP_DLI_ASYNC1, "mm0_disp_dli_async1",
-+		 "disp0_sel", 12),
-+	GATE_MM0(CLK_MM0_DISP_DLI_ASYNC2, "mm0_disp_dli_async2",
-+		 "disp0_sel", 13),
-+	GATE_MM0(CLK_MM0_DISP_DLO_ASYNC0, "mm0_disp_dlo_async0",
-+		 "disp0_sel", 14),
-+	GATE_MM0(CLK_MM0_DISP_DLO_ASYNC1, "mm0_disp_dlo_async1",
-+		 "disp0_sel", 15),
-+	GATE_MM0(CLK_MM0_DISP_DLO_ASYNC2, "mm0_disp_dlo_async2",
-+		 "disp0_sel", 16),
-+	GATE_MM0(CLK_MM0_DISP_RSZ0, "mm0_disp_rsz0", "disp0_sel", 17),
-+	GATE_MM0(CLK_MM0_DISP_COLOR0, "mm0_disp_color0", "disp0_sel", 18),
-+	GATE_MM0(CLK_MM0_DISP_CCORR0, "mm0_disp_ccorr0", "disp0_sel", 19),
-+	GATE_MM0(CLK_MM0_DISP_CCORR1, "mm0_disp_ccorr1", "disp0_sel", 20),
-+	GATE_MM0(CLK_MM0_DISP_AAL0, "mm0_disp_aal0", "disp0_sel", 21),
-+	GATE_MM0(CLK_MM0_DISP_GAMMA0, "mm0_disp_gamma0", "disp0_sel", 22),
-+	GATE_MM0(CLK_MM0_DISP_POSTMASK0, "mm0_disp_postmask0", "disp0_sel", 23),
-+	GATE_MM0(CLK_MM0_DISP_DITHER0, "mm0_disp_dither0", "disp0_sel", 24),
-+	GATE_MM0(CLK_MM0_DISP_CM0, "mm0_disp_cm0", "disp0_sel", 25),
-+	GATE_MM0(CLK_MM0_DISP_SPR0, "mm0_disp_spr0", "disp0_sel", 26),
-+	GATE_MM0(CLK_MM0_DISP_DSC_WRAP0, "mm0_disp_dsc_wrap0", "disp0_sel", 27),
-+	GATE_MM0(CLK_MM0_FMM_DISP_DSI0, "mm0_fmm_clk0", "disp0_sel", 29),
-+	GATE_MM0(CLK_MM0_DISP_UFBC_WDMA0, "mm0_disp_ufbc_wdma0",
-+		 "disp0_sel", 30),
-+	GATE_MM0(CLK_MM0_DISP_WDMA1, "mm0_disp_wdma1", "disp0_sel", 31),
-+	GATE_MM1(CLK_MM0_FMM_DISP_DP_INTF0, "mm0_fmm_dp_clk", "disp0_sel", 0),
-+	GATE_MM1(CLK_MM0_APB_BUS, "mm0_apb_bus", "disp0_sel", 1),
-+	GATE_MM1(CLK_MM0_DISP_TDSHP0, "mm0_disp_tdshp0", "disp0_sel", 2),
-+	GATE_MM1(CLK_MM0_DISP_C3D0, "mm0_disp_c3d0", "disp0_sel", 3),
-+	GATE_MM1(CLK_MM0_DISP_Y2R0, "mm0_disp_y2r0", "disp0_sel", 4),
-+	GATE_MM1(CLK_MM0_MDP_AAL0, "mm0_mdp_aal0", "disp0_sel", 5),
-+	GATE_MM1(CLK_MM0_DISP_CHIST0, "mm0_disp_chist0", "disp0_sel", 6),
-+	GATE_MM1(CLK_MM0_DISP_CHIST1, "mm0_disp_chist1", "disp0_sel", 7),
-+	GATE_MM1(CLK_MM0_DISP_OVL0_2L, "mm0_disp_ovl0_2l", "disp0_sel", 8),
-+	GATE_MM1(CLK_MM0_DISP_DLI_ASYNC3, "mm0_disp_dli_async3",
-+		 "disp0_sel", 9),
-+	GATE_MM1(CLK_MM0_DISP_DLO_ASYNC3, "mm0_disp_dlo_async3",
-+		 "disp0_sel", 10),
-+	GATE_MM1(CLK_MM0_DISP_OVL1_2L, "mm0_disp_ovl1_2l", "disp0_sel", 12),
-+	GATE_MM1(CLK_MM0_DISP_OVL1_2L_NW, "mm0_disp_ovl1_2l_nw",
-+		 "disp0_sel", 16),
-+	GATE_MM1(CLK_MM0_SMI_COMMON, "mm0_smi_common", "disp0_sel", 20),
-+	GATE_MM2(CLK_MM0_DISP_DSI, "mm0_clk", "disp0_sel", 0),
-+	GATE_MM2(CLK_MM0_DISP_DP_INTF0, "mm0_dp_clk", "disp0_sel", 1),
-+	GATE_MM2(CLK_MM0_SIG_EMI, "mm0_sig_emi", "disp0_sel", 11),
-+};
-+
-+static const struct mtk_gate mmsys1_clks[] = {
-+	GATE_MM0(CLK_MM1_DISP_MUTEX0, "mm1_disp_mutex0", "disp1_sel", 0),
-+	GATE_MM0(CLK_MM1_DISP_OVL0, "mm1_disp_ovl0", "disp1_sel", 1),
-+	GATE_MM0(CLK_MM1_DISP_MERGE0, "mm1_disp_merge0", "disp1_sel", 2),
-+	GATE_MM0(CLK_MM1_DISP_FAKE_ENG0, "mm1_disp_fake_eng0", "disp1_sel", 3),
-+	GATE_MM0(CLK_MM1_INLINEROT0, "mm1_inlinerot0", "disp1_sel", 4),
-+	GATE_MM0(CLK_MM1_DISP_WDMA0, "mm1_disp_wdma0", "disp1_sel", 5),
-+	GATE_MM0(CLK_MM1_DISP_FAKE_ENG1, "mm1_disp_fake_eng1", "disp1_sel", 6),
-+	GATE_MM0(CLK_MM1_DISP_DPI0, "mm1_disp_dpi0", "disp1_sel", 7),
-+	GATE_MM0(CLK_MM1_DISP_OVL0_2L_NW, "mm1_disp_ovl0_2l_nw",
-+		 "disp1_sel", 8),
-+	GATE_MM0(CLK_MM1_DISP_RDMA0, "mm1_disp_rdma0", "disp1_sel", 9),
-+	GATE_MM0(CLK_MM1_DISP_RDMA1, "mm1_disp_rdma1", "disp1_sel", 10),
-+	GATE_MM0(CLK_MM1_DISP_DLI_ASYNC0, "mm1_disp_dli_async0",
-+		 "disp1_sel", 11),
-+	GATE_MM0(CLK_MM1_DISP_DLI_ASYNC1, "mm1_disp_dli_async1",
-+		 "disp1_sel", 12),
-+	GATE_MM0(CLK_MM1_DISP_DLI_ASYNC2, "mm1_disp_dli_async2",
-+		 "disp1_sel", 13),
-+	GATE_MM0(CLK_MM1_DISP_DLO_ASYNC0, "mm1_disp_dlo_async0",
-+		 "disp1_sel", 14),
-+	GATE_MM0(CLK_MM1_DISP_DLO_ASYNC1, "mm1_disp_dlo_async1",
-+		 "disp1_sel", 15),
-+	GATE_MM0(CLK_MM1_DISP_DLO_ASYNC2, "mm1_disp_dlo_async2",
-+		 "disp1_sel", 16),
-+	GATE_MM0(CLK_MM1_DISP_RSZ0, "mm1_disp_rsz0", "disp1_sel", 17),
-+	GATE_MM0(CLK_MM1_DISP_COLOR0, "mm1_disp_color0", "disp1_sel", 18),
-+	GATE_MM0(CLK_MM1_DISP_CCORR0, "mm1_disp_ccorr0", "disp1_sel", 19),
-+	GATE_MM0(CLK_MM1_DISP_CCORR1, "mm1_disp_ccorr1", "disp1_sel", 20),
-+	GATE_MM0(CLK_MM1_DISP_AAL0, "mm1_disp_aal0", "disp1_sel", 21),
-+	GATE_MM0(CLK_MM1_DISP_GAMMA0, "mm1_disp_gamma0", "disp1_sel", 22),
-+	GATE_MM0(CLK_MM1_DISP_POSTMASK0, "mm1_disp_postmask0", "disp1_sel", 23),
-+	GATE_MM0(CLK_MM1_DISP_DITHER0, "mm1_disp_dither0", "disp1_sel", 24),
-+	GATE_MM0(CLK_MM1_DISP_CM0, "mm1_disp_cm0", "disp1_sel", 25),
-+	GATE_MM0(CLK_MM1_DISP_SPR0, "mm1_disp_spr0", "disp1_sel", 26),
-+	GATE_MM0(CLK_MM1_DISP_DSC_WRAP0, "mm1_disp_dsc_wrap0", "disp1_sel", 27),
-+	GATE_MM0(CLK_MM1_FMM_DISP_DSI0, "mm1_fmm_clk0", "disp1_sel", 29),
-+	GATE_MM0(CLK_MM1_DISP_UFBC_WDMA0, "mm1_disp_ufbc_wdma0",
-+		 "disp1_sel", 30),
-+	GATE_MM0(CLK_MM1_DISP_WDMA1, "mm1_disp_wdma1", "disp1_sel", 31),
-+	GATE_MM1(CLK_MM1_FMM_DISP_DP_INTF0, "mm1_fmm_dp_clk", "disp1_sel", 0),
-+	GATE_MM1(CLK_MM1_APB_BUS, "mm1_apb_bus", "disp1_sel", 1),
-+	GATE_MM1(CLK_MM1_DISP_TDSHP0, "mm1_disp_tdshp0", "disp1_sel", 2),
-+	GATE_MM1(CLK_MM1_DISP_C3D0, "mm1_disp_c3d0", "disp1_sel", 3),
-+	GATE_MM1(CLK_MM1_DISP_Y2R0, "mm1_disp_y2r0", "disp1_sel", 4),
-+	GATE_MM1(CLK_MM1_MDP_AAL0, "mm1_mdp_aal0", "disp1_sel", 5),
-+	GATE_MM1(CLK_MM1_DISP_CHIST0, "mm1_disp_chist0", "disp1_sel", 6),
-+	GATE_MM1(CLK_MM1_DISP_CHIST1, "mm1_disp_chist1", "disp1_sel", 7),
-+	GATE_MM1(CLK_MM1_DISP_OVL0_2L, "mm1_disp_ovl0_2l", "disp1_sel", 8),
-+	GATE_MM1(CLK_MM1_DISP_DLI_ASYNC3, "mm1_disp_dli_async3",
-+		 "disp1_sel", 9),
-+	GATE_MM1(CLK_MM1_DISP_DLO_ASYNC3, "mm1_disp_dlo_async3",
-+		 "disp1_sel", 10),
-+	GATE_MM1(CLK_MM1_DISP_OVL1_2L, "mm1_disp_ovl1_2l", "disp1_sel", 12),
-+	GATE_MM1(CLK_MM1_DISP_OVL1_2L_NW, "mm1_disp_ovl1_2l_nw",
-+		 "disp1_sel", 16),
-+	GATE_MM1(CLK_MM1_SMI_COMMON, "mm1_smi_common", "disp1_sel", 20),
-+	GATE_MM2(CLK_MM1_DISP_DSI, "mm1_clk", "disp1_sel", 0),
-+	GATE_MM2(CLK_MM1_DISP_DP_INTF0, "mm1_dp_clk", "disp1_sel", 1),
-+	GATE_MM2(CLK_MM1_SIG_EMI, "mm1_sig_emi", "disp1_sel", 11),
-+};
-+
-+static const struct mtk_clk_desc mmsys0_desc = {
-+	.clks = mmsys0_clks,
-+	.num_clks = ARRAY_SIZE(mmsys0_clks),
-+};
-+
-+static const struct mtk_clk_desc mmsys1_desc = {
-+	.clks = mmsys1_clks,
-+	.num_clks = ARRAY_SIZE(mmsys1_clks),
-+};
-+
-+static const struct platform_device_id clk_mt6895_mmsys_id_table[] = {
-+	{ .name = "clk-mt6895-mmsys0",
-+	  .driver_data = (kernel_ulong_t)&mmsys0_desc },
-+	{ .name = "clk-mt6895-mmsys1",
-+	  .driver_data = (kernel_ulong_t)&mmsys1_desc },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(platform, clk_mt6895_mmsys_id_table);
-+
-+static struct platform_driver clk_mt6895_mmsys_drv = {
-+	.probe = mtk_clk_pdev_probe,
-+	.remove = mtk_clk_pdev_remove,
-+	.driver = {
-+		.name = "clk-mt6895-mmsys",
-+	},
-+	.id_table = clk_mt6895_mmsys_id_table,
-+};
-+module_platform_driver(clk_mt6895_mmsys_drv);
-+
-+MODULE_DESCRIPTION("MediaTek MT6895 mmsys clocks driver");
++MODULE_DESCRIPTION("MediaTek MT6895 imgsys clocks driver");
 +MODULE_LICENSE("GPL");
 
 -- 
