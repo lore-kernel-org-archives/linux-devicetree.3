@@ -1,91 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631916;
-	b=QQ5PVeyzvgUHoaQV7c87RasLfpSdSxjwqF+i/JK/OUyucppDXjdtK5o+yGpt3F9aOZlo
-	 YkU8RbL8YwAN7drsB6xwQ5OxGNo9Wc3MhQtSwnpwFPlKquXtrsZQnCo4jo7wstPGVzIYx
-	 9kuzbYf9wo/7jCha3mbvTt/Xag1zEtQVlW3f9Jc9tWxyxoVHcLsRWFGlaWmCB5tNJFBzH
-	 4Yk3RGJc52/kaXK55Osi7+FD2qvGYSLt/s4loxzDN16Ge2BZ5ZkokmijQzueUIcb3hCn9
-	 KR/Ppys4xXk15RvvZlrHVtKEo/059Y5c+HdqfxCIq8Kb6G9Xhw5kHe/dkxk7fwMzdPg==
+	t=1796631934;
+	b=rpoHTg1MzQ7HTpvPekJffC7CMhI62YqyZE8fCgadEl9hgYFkuMv96dm6vrbVU0BYcKdv
+	 RfOpNfsQSdBKx5rbMTSPuCaXJ26eECFq2emtiaRxaQ6OvZLh6CRhQQTLB1VdyPGuCgDlP
+	 RtRZcY/rR9wRqa4V2FZK14gp5cvot3+u6fIAT8wnbXiigKXzgNCj2yWreP/ex/2pNih2l
+	 BYDsyxe3L2/Oh7l5Z92Jr28dliFDR05It9kfUBk9CeHR9D/X9IhzWwrJeWVUERpsmjzSL
+	 fOvSewuaK6sutMzCjVkq/d1IgnaINxkSzzJ1Qz6cFct1DvcERUEmM9VHnoR2VLBJQtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631916;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zKWuame6rI33NP9eQuzPXMoLuh9e4MaKJeVZt6rAUG8=;
-	b=rns9fbWLkG1rZ3AgjbqG751TJKRX7xrKkXdXUeF6CL/sZb6FgkYXpgLGZEbzQvGtlf1n
-	 VL3nLXorVxFkIIzhORoMbamjkKxgP8GmC7F2sbCRbtCXMzAiuz9EA3QqIk4lZZ8HTzVEH
-	 jFGstr2rp1l2g2ynW1LAasVod7uLLq4etfmtEzFS7L5eBoaptu8fcWx9dMov/a2HM6KRI
-	 8eE9kmAN74cHfKPT10kXJir2T+e3d4W8l6Z1XQ8cwS1MgpdIf95vkP2emp2YlS2BLoCPh
-	 z3/7e/KM10mntfAjchZBBQJgZn83aLRGlpvawt+VeNcPNfoyoCF2F6XM1d8VRi/1+mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631934;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=xCm4Fy2VkZaMkFag8eGy2mkviewYG5GX5Nj7rU8UxOg=;
+	b=5muyZDlUXa63cE9aU4xZzc38gNiRWOUGrCdmnSquT98Rh/6DZJNps1oR1fJ0Kk5OdoBF
+	 0H7UOalhY+ewd1VwZC/Zk6WCnwXwEypIEK7nYUowVZSJVaMH+Q/VGK5NSdz4RUoP1piqT
+	 zuuk6bQYnGgteNrNCU0whcA1D0Cx4b+CL6QZIRoDynGwmi0Np+RIRr7H7GK8IsEnLRKJk
+	 wuIQnPFNls6/wqox++VG414VT3xUSVaMZ3K6UsJU1gMjmIz5jnlrEsL+WelGDfw5wYnHM
+	 cETHEqcnkgAoD1b3uUSs+7hNfcwpsRuXqQT7pvXMwrpQWOVh0gafWuRs3qElyZDmT/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mid14BNY;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmmhKqjR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6AAF606A31D;
-	Mon,  7 Dec 2026 08:25:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6AAF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7809A606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 08:25:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mid14BNY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796631915; x=1828167915;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=zKWuame6rI33NP9eQuzPXMoLuh9e4MaKJeVZt6rAUG8=;
-  b=Mid14BNYHJr6CYbaqj4LRwT9+Y3vE7I16Ws7bKbjMV0+snqBeiaXCPK8
-   UbWPWRSAdQblmmNWl6wQtTD+0VdHVCbSekZJvetV8u1RziDXgtj4F3DV0
-   qmpMXPqeDfsJVN2mn+M3W2EhojszLOSrt4neX+qGstbachIKD4flFJhTo
-   8c66B4M/Mu1jna3se+BMb0CviZjdSdDlvMx4rYQHPODt/UTHVKJR1Owpx
-   SQeEg+gTne/RUuwvSPFg0Q0i0b1fjklB9zTJzXeLUgPwMTu/VJ8wRbsjP
-   lR8iOq6qMBLINjvsqOgTyc2OMi7yke4aeRi8Y/YwpAy2hee7LWJHn6xUw
-   g==;
-X-CSE-ConnectionGUID: CITfvRUrT4WhV2UZUddoKQ==
-X-CSE-MsgGUID: xtZx3LOOT0mhZ23pTGljJA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5457830"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5457830"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:24:57 -0800
-X-CSE-ConnectionGUID: cgTiFto1R5ycAUyk9+D9IQ==
-X-CSE-MsgGUID: g0PPSU25SfqP8Nq3FCYuQg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14984517"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.228])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:24:53 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with SMTP id AE30511F8C5;
-	Mon, 07 Dec 2026 10:24:52 +0200 (EET)
-Date: Mon, 7 Dec 2026 10:24:52 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Robert Ijtsma <robertijtsma@gmail.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jacopo Mondi <jacopo@jmondi.org>, Todor Tomov <todor.too@gmail.com>,
-	Daniel Scally <djrscally@gmail.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Antoine Pichot <antoine.pichot@gmail.com>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 3/4] media: dt-bindings: ovti,ov7251: allow
- clock-noncontinuous
-Message-ID: <axZtVMqVskdNNgfd@kekkonen.localdomain>
-References: <20261206-ov7251-strobe-ncont-v4-0-f4562c3cf5b5@gmail.com>
- <20261206-ov7251-strobe-ncont-v4-3-f4562c3cf5b5@gmail.com>
- <179661713395.531324.11436943405336457859.b4-reply@b4>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmmhKqjR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B17C11F00936;
+	Mon,  7 Dec 2026 08:25:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796631934;
+	bh=xCm4Fy2VkZaMkFag8eGy2mkviewYG5GX5Nj7rU8UxOg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bmmhKqjROnlCN7JMBaBw8X+ye1Riv9goI1am8+2HZ0kXWDPSSAIbOhK2Fn0Dsj/0F
+	 D5hoa3EAHAL1aKbTUUGLMTrcH9ZgombJXGroDGp0mHYzFstEiemJks52RQGpnU8Hai
+	 E97/WaRfYW+xLOo3rBTWUr+203bgBsZD0IUlZ1oGmEzHiUkKFY11uiU4IMlGF5WdHi
+	 u7xIdanlKG8WQFb53kY/RHPe3J2+ncqabWIbdoFThbn8yeFW40zv6X+J+BGWqTqqq2
+	 X4IZgUyiyYHQHI3DgaMF/0gSCLOBEiOuxbvB1LNDfyFWXf6lOApSX5bR5efB4w8XWp
+	 60d/6pUSB8ELw==
+Message-ID: <sashiko-outbox-253560@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10 2/4] dt-bindings: mtd: Add Cortina CS7542 NAND
+ controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fil Dunsky" <filipp.dunsky@gmail.com>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
+ Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Rob
+ Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>
+Cc: linux-mtd@lists.infradead.org, "Markus Elfring" <Markus.Elfring@web.de>, devicetree@vger.kernel.org
+In-Reply-To: <20261207-b4-cs7542-nand-v10-2-cf1eeb051708@gmail.com>
+References: <20261207-b4-cs7542-nand-v10-0-cf1eeb051708@gmail.com>
+ <20261207-b4-cs7542-nand-v10-2-cf1eeb051708@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 08:25:33 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,46 +63,114 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179661713395.531324.11436943405336457859.b4-reply@b4>
 
-Hi Krzysztof,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: mtd: cs7542-nand claims shared multi-interface
+  flash controller
+- [Low] dt-bindings: mtd: cortina,cs7542-nand omits hardware DMA
+  properties
+--
 
-On Mon, Dec 07, 2026 at 05:18:53AM +0100, Krzysztof Kozlowski wrote:
-> On 2026-12-06 20:31 +0100, Robert Ijtsma wrote:
-> > The OV7251 supports gating its MIPI CSI-2 clock lane in LP-11 during
-> > blanking intervals, which is required by CSI-2 receivers such as
-> > Qualcomm CAMSS on SC8180X.
-> > 
-> > Allow the standard clock-noncontinuous property on the sensor's CSI-2
-> > endpoint.
-> > 
-> > Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
-> > ---
-> >  Documentation/devicetree/bindings/media/i2c/ovti,ov7251.yaml | 2 ++
-> >  1 file changed, 2 insertions(+)
-> > 
-> > diff --git a/Documentation/devicetree/bindings/media/i2c/ovti,ov7251.yaml b/Documentation/devicetree/bindings/media/i2c/ovti,ov7251.yaml
-> > index 922996da59b2..8aee4c9799ae 100644
-> > --- a/Documentation/devicetree/bindings/media/i2c/ovti,ov7251.yaml
-> > +++ b/Documentation/devicetree/bindings/media/i2c/ovti,ov7251.yaml
-> > @@ -60,6 +60,8 @@ properties:
-> >            clock-lanes:
-> >              maximum: 1
-> >  
-> > +          clock-noncontinuous: true
-> 
-> It's already there through $ref, no?
+commit 139458065f2b1f34a807d871295e0e0d089a8a86
+Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-It is documented, but the device bindings also should say the property is
-relevant for the device. A lot of what's in video-interfaces.yaml isn't.
+dt-bindings: mtd: Add Cortina CS7542 NAND controller
 
-The bindings for ov7251 also use "additionalProperties: false" for both
-device and endpoint nodes, so AFAIU the above line is needed.
+This commit adds a Devicetree binding schema for the Cortina Systems
+CS7542 flash controller configured in NAND mode.
 
--- 
-Kind regards,
+> diff --git a/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.ya=
+ml b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
+> new file mode 100644
+> index 0000000000000..552521c366440
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
+> @@ -0,0 +1,90 @@
 
-Sakari Ailus
+[ ... ]
+
+> +description:
+> +  The CS7542 flash controller on the AXI peripheral bus can be configured
+> +  for NAND, parallel NOR or serial flash. This binding describes the blo=
+ck
+> +  configured for NAND. In this mode it has two chip selects and supports
+> +  8-bit and 16-bit devices, programmed I/O, hardware Hamming ECC with
+> +  256-byte or 512-byte steps, and hardware BCH ECC. The controller regis=
+ters
+> +  select the bank exposed in the data aperture. The flash controller also
+> +  has access to the shared SSP DMA engine.
+
+[Severity: Low]
+As reported by Miquel Raynal on v2 [1], should this binding also describe
+the hardware connection to the shared SSP DMA engine, for example with
+optional dmas and dma-names properties?
+
+Because unevaluatedProperties: false is set below, any device tree that
+describes the DMA connection will fail dtbs_check.  Bindings should
+describe all wired hardware resources even if a driver only uses programmed
+I/O, or explain why no DT property is needed for the SSP DMA engine.
+
+> +
+> +allOf:
+> +  - $ref: nand-controller.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: cortina,cs7542-nand
+> +
+> +  reg:
+> +    items:
+> +      - description: Flash controller registers
+> +      - description: Banked NAND data aperture
+
+[ ... ]
+
+> +  interrupts:
+> +    maxItems: 1
+> +    description: Flash controller interrupt
+> +
+> +  resets:
+> +    maxItems: 1
+> +    description: Reset shared by the NAND, parallel NOR and serial flash
+> +      interfaces in the flash controller
+> +
+> +patternProperties:
+> +  "^nand@[2-9a-f]$": false
+> +  "^nand@[01]$":
+> +    type: object
+> +    $ref: raw-nand-chip.yaml#
+> +    properties:
+> +      reg:
+> +        minimum: 0
+> +        maximum: 1
+> +    unevaluatedProperties: false
+
+[ ... ]
+
+> +unevaluatedProperties: false
+
+[Severity: Medium]
+Should this binding model the shared multi-interface flash controller at a
+parent or controller-generic node rather than claiming the entire register
+block exclusively under cortina,cs7542-nand?
+
+The description and resets property note that NAND, parallel NOR and serial
+flash share the controller and its reset, yet this NAND-only schema claims
+the full register block and interrupt while limiting children to nand@0 and
+nand@1 with unevaluatedProperties: false.
+
+On a board using NAND alongside parallel NOR or serial flash, a sibling
+node cannot claim the same MMIO window without resource conflicts, forcing
+a binding hierarchy replacement later (as with st,stm32-fmc2-ebi.yaml and
+st,stm32-fmc2-nand.yaml).
+
+If hardware strapping strictly limits a board to one flash interface at a
+time, the binding should state that constraint and explain why resets is
+described as shared across all three interfaces.
+
+[1] https://lore.kernel.org/r/87pkvryiii.fsf@bootlin.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-b4-cs7542-=
+nand-v10-0-cf1eeb051708@gmail.com?part=3D2
