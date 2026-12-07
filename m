@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672146;
-	b=Zj5yBjgBRSXiicBZwC4G61ezCqQUoSJgOtw5X8ZmwCqtzBQfHHSqhT+mXZVXUagBfEa7
-	 cqr/Jpbfjar73I4Pk21A341jSIt2mfw+rwlIaidm5GfUYrMv6v5zu4a6B/ksjhzKmqKrV
-	 Hwe2Pb2d9aaxhBxy6NGSdb9OKNg2LKrcQV7dUIn0Bl0yNMzBsZw9nmqAR9irxs1UkhSgS
-	 bLD3xNuSS66hhfPdclPssZBosB1Tn+ojAYagtuQzl6ROaJXJuIkM0CCsI6Bly0ce8SAyC
-	 tETO3PPrkTE+ofqylcyCtSGGtt+1lRfWxtNPGUko8OrWPF393tUc3yd7K+E9NuJzW7Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672146;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=5EoGS8qgkdoUo/pXmXtgtu3ksskiOw80uqsCi3yo3ds=;
-	b=PB/iOjucpZCe0SRKevxTLf7SYSpbIM6tjwPGXF9e4gvExl7ePlq59hlGnRHuiZPtCEzm
-	 Ou1qrrIywdTiLdbu2p1MWzEdgLugUEaQ3GEe5F0F/Gpbk9xhkbIyi9VxPYokORWLi0SF8
-	 RrhgJlPqdSzBfLdnDe4y6YEkiflsTWogUHlJJWLbqTNPF/p8ZCX/Q+uCUjF6vbqO+SOFh
-	 oW7MsR1SWJBABa+BxY8WfomI7QWlN6gR38cm6v2Mi8RvIt2PCvzT0h3vwQbRaoVKcrp3A
-	 CFLBWLmAADLwW6I7qiKYpSaZir4l49YG5BiroGCNAXyhW8yF30GtXk+8PnkjpCH6QdA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggojmbaB;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796672177;
+	b=Hn9ZSVKRIU6AVm9OoYVkWWoVgIn7F2SHSdKdKfxiDW4ona9/wc4pVZoF6PUqzIlrX0rE
+	 MylD+pWv0V5kELB1neXXO+dFNZps9vqFA5NH3TrdTmxjnNpd4KEG2pCAqERbi7kr/VOSm
+	 e2fNDveSax1GPsSllp/b3cXg4qasbd67IkHpqvGNEgrTNVPROq59Wkh4Tuwj8sBW2TzQE
+	 KWogj9yyGHFvZGi9tnhwmyL+H8vCHaiijFpr8DmQglHf5KuJosOazd3LbjHhqrUc2lE1K
+	 VxQ+Oh3ZvBJk6tt027TdBKxjiVMOMyMHv0RrjBPBoe7ncNc0U2fSnsmjpphl8YqH5eQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672177;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=DwNIkrVnzGT85tkvMlNVEGJtkX1cZg+OZaGfYPa7DI8=;
+	b=D9tN6JQiwtyVa4Jiri3DnVfzppSL1zyfJ5LfsjIS2fl/+zGqBgjEuAsiaafn8X4+3fgu
+	 Am7m1SNgaH7t06+szpS9p4TEtCi68Dw43SEGsoA3uD8yhwDdfcIMwGD0I/8qskYkP1gH/
+	 ryg4p7OdxDc5FF4dfmQr1TQ8NweATmcekPdNb3GYSzkXjq/sGKEib/ZjjIv30qRSnB0b5
+	 PF05rU1VwZ58jjqHpm+YvHquSSATcUr6KDscyhb09qIZmmZJ/RMVJ5zJs59WbqWWgcIUq
+	 clf/+OwHi2DgAsKw3QVwnrwYfqxoLrS2NxuNtdEEgV/USFDr3MWoqB27i8H+PsHbhFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjjDJiwX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D03606A339
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 19:35:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49FD7606A31D;
+	Mon,  7 Dec 2026 19:36:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggojmbaB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 964CF1F00936;
-	Mon,  7 Dec 2026 19:35:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjjDJiwX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796672177;
+	b=PNueLO2qZMoMHxJdmaS4AvtDLNmcBQ5dzDcRqsneM+3VhoOtBNinG+A+6TIDyisrb0mA
+	 toqNcGNzgLUF49T8UBrI3kaisfaxtRN72djQ9kDjn5h5rmm5RMyNRuZcRGivOeRnwr9fU
+	 ZgYFe3nod0Cd8YPvSqDM5+/6KK4R35PynD9a1zPwo6GXz3se43DBG0/mPjpvtqAXlQHGQ
+	 VrFJEfoENf39j/nJm3aJeCJW5iRS1q/NtnQcPbI/2TnplrDR+e8NJ6XG/2nvnpUzvc8LG
+	 KkoIthK5ZFeKfzr1JEhZuMiXkOmMNker2NeBZ3YLSNp8bgbr2HFDJeqjGphP8Qk7x+A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796672177;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DwNIkrVnzGT85tkvMlNVEGJtkX1cZg+OZaGfYPa7DI8=;
+	b=V30bCvncuDF/SKloN5SnUufCYymTtJ+CkpMcgLIkLXOkg3rlGSif2nFHx2EqGCFvVQge
+	 KFknmQMDKoKVwCWC7ple7gprtNv0yd3FCtF2MlWpf4tkLvRk97AHyohHIamGEUKxAWb6r
+	 ixscodo6TOADv+i4QVWvgS4+5Ba1OsF3JN8j+zsq1PHEb9MjeqK35a4LADJeGoH7/HwjC
+	 XTxxNA3rXGsrV3M6pCB0voWvZT9QnpFiFtgABhWL0U9MWr1WSIYa/UTb+ID1rQE6K6Khf
+	 npL68jOkOsyryzmBJoFsICJlu6siwk2wRg05PT8xJ06qpQWlPqXHfZq8AjA1mQb0gnQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3F7321F00936;
+	Mon,  7 Dec 2026 19:36:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796672145;
-	bh=5EoGS8qgkdoUo/pXmXtgtu3ksskiOw80uqsCi3yo3ds=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ggojmbaBC8icDEXngap+bHT2tCABs1xmA5JSW6zFtTXzYpAy8R3+t+sjDtSykQgk4
-	 Fz5ityXDyCSRwxdWZ1EL25aaFnSUQciMHzh/iBuQm6lBAeY0GaMBNAUHASF2kRmr55
-	 6DwEI9yvkOy3Sol5Uj0psax1ZGN5a/EXBzahxuoPW0ZUqEaHDQFueBNMY7KOxFT3cU
-	 1r3XVYwSh8nkhmPPD5y3hBj6OtDfNbpsfuFvWo6XCCin4OzRECZHS6sZy0W5EZTZRw
-	 Y+aTmmC2UqyMrLEeGABhiyYw1XUiDwH4Vf/ciHS1Cj6/DkkkaJ1lzxpW85gDtaiyeX
-	 U9mgEsgf9KSXg==
-Message-ID: <sashiko-outbox-254899@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: media: qcom,sm8150-iris: document
- SM8150 and SC8180X Iris VPU
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Robert Ijtsma" <robertijtsma@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261207-qcom-iris-sc8180x-v1-1-cea59ec42c95@gmail.com>
-References: <20261207-qcom-iris-sc8180x-v1-0-cea59ec42c95@gmail.com>
- <20261207-qcom-iris-sc8180x-v1-1-cea59ec42c95@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:35:45 +0000
+	s=k20260515; t=1796672176;
+	bh=DwNIkrVnzGT85tkvMlNVEGJtkX1cZg+OZaGfYPa7DI8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=SjjDJiwXaT2UAWYRnfcGSA9a27bMwSxxXKN9OoF2GLMVkGYCUZ2MvMTJaHl8IUdAN
+	 aBhdj1+wu91oxXPc32QvAIjqDlSEW9V3QZQKgxXQMwdFMJsCUGtyYabbsznBfMl+WR
+	 xq8wNb2kpzPOUXh+y4heUEuWdMxeMJD9qM5DA99b3J3QEW4SIA/+rEzTs7xwcjQiSE
+	 MN2k/C7PWrD4BFwFvLVY7mgTpJxDH0Cl77W+4sUTdzVQJI0vbXReXV5RQKN38aE3zH
+	 ZhdDJTks8wCzQNFr/WMv0PbblubghjL0WfCHRk0owoLi+0PCi0gvmoswaj6Ed5XQKb
+	 FyfvTdMI1SbVQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 693C850EB6;
+	Mon,  7 Dec 2026 19:36:15 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Subject: [PATCH v11 0/4] Add Cortina Systems CS7542 NAND controller support
+Date: Mon, 07 Dec 2026 22:36:13 +0300
+Message-Id: <20261207-b4-cs7542-nand-v11-0-758666f732ca@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,52 +82,191 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33RwU7DMAwG4FeZeibITtI44cR7IA5L4m5F0KF2V
+ KBp7447DkSJ4OjI3x/ZvnQLzyMv3cPu0s28jst4mqRAvNt16bifDqzGLA+dBu0QtVHRqrRQb7W
+ a9lNWnkIgNgBAoRP0PvMwft4Sn55/6uUjvnA6bylbx3Fczqf56/blilvfn+ErKlCUGCkkQGT9e
+ Hjbj6/36fTWbeGr/p9r4SGHAbwD3xtbc1PyvuFGOESX0WJC0FxzW3LXcCvceLbeD27wEWvel5w
+ a3gu3fcR90DGjyTV3v1wDNtwJZxchk4RLTs2p5LrhJNxjNpyNTE9Uc19y23AvPEZw3lk7EA41D
+ yVvVxc2TkHmtuQjp5ojlL7dHcrhVBqQOUKPBL4MuF6v3/hVsXP4AgAA
+X-Change-ID: 20261123-b4-cs7542-nand-87997e300079
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-mtd@lists.infradead.org, Markus Elfring <Markus.Elfring@web.de>, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796672174; l=8365;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=vl9hjEs/pKNLh4AuqrO1/tXM6dOVfFjHm3SrzW2an3Q=;
+ b=GsoJJoPByz3KOXBEbKjSKOQUemzFRBmo32y7zBjqWO3xpYz+hf21us+V4pkW/XzvyiHi6Iw3h
+ o2ud/LDLPJyAD5pxd/cIofKIiAnIrMHN2peFf7XoF5vktWdQWRDSDAr
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: media: qcom,sm8150-iris: example lists interrupts
-  before clocks
---
+Add a programmed-I/O driver for the Cortina CS7542 NAND controller.
+The controller accepts complete command, address and data phases. Use
+the NAND core operation parser to validate and issue those phases.
 
-commit d19940d7f812af1e811a720a0e40f1aec4cc47f2
-Author: Robert Ijtsma <robertijtsma@gmail.com>
+The binding describes both chip selects, both bus widths and the
+Hamming and BCH engines. The driver supports one 8-bit target,
+on-host Hamming with the existing Almond+ layout, software ECC and
+raw data. It initializes the reset and NAND timing at probe.
 
-dt-bindings: media: qcom,sm8150-iris: document SM8150 and SC8180X Iris VPU
+On Almond+, the reviewed driver identified the 512 MiB Spansion
+S34ML04G1 and read matching U-Boot and kernel samples from RAM. It
+returned to the installed OpenWrt with all partitions read-only.
 
-This commit adds the Device Tree binding schema for the Qualcomm Iris 1
-(VPU 1.0) video processing unit on SM8150 and SC8180X SoCs.
+I tested the v9 driver from a Linux 6.18 RAM kernel on Almond+ with
+one isolated spare eraseblock writable per run. Hardware Hamming,
+software Hamming in SmartMedia order, and ECC_NONE each passed page
+writes and reads, erase verification, auto OOB and raw data/OOB. Both
+Hamming modes corrected a single changed bit. ECC_NONE returned the
+changed byte without correction.
 
-> diff --git a/Documentation/devicetree/bindings/media/qcom,sm8150-iris.yam=
-l b/Documentation/devicetree/bindings/media/qcom,sm8150-iris.yaml
-> new file mode 100644
-> index 0000000000000..74461407971a6
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/qcom,sm8150-iris.yaml
+Each test restored the original erase-counter header and verified that
+the remaining pages were erased. The hardware Hamming run returned
+to the installed OpenWrt. The software Hamming and ECC_NONE runs
+returned automatically to the original USB Debian, where the full
+raw eraseblock hashes, including OOB, matched the pre-test reads.
 
-[ ... ]
+I repeated the software Hamming and ECC_NONE cases with the v10
+driver in a native Linux 7.4-rc5 RAM kernel on Almond+. Page reads and
+writes, erase and raw data/OOB passed. Both runs restored the original
+raw eraseblock bytes and returned automatically to the original USB
+Debian. ONFI/JEDEC fallback was checked with the actual NAND parser
+on the host.
 
-> +    video-codec@aa00000 {
-> +        compatible =3D "qcom,sc8180x-iris", "qcom,sm8150-iris";
-> +        reg =3D <0x0aa00000 0x100000>;
-> +        interrupts =3D <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
-> +
-> +        clocks =3D <&gcc GCC_VIDEO_AXI0_CLK>,
-> +                 <&gcc GCC_VIDEO_AXIC_CLK>,
-> +                 <&videocc VIDEO_CC_IRIS_AHB_CLK>,
-> +                 <&videocc VIDEO_CC_MVSC_CORE_CLK>,
-> +                 <&videocc VIDEO_CC_MVS0_CORE_CLK>;
-> +        clock-names =3D "iface",
-> +                      "iface1",
-> +                      "bus",
-> +                      "core",
-> +                      "vcodec0_core";
+---
+Changes in v11:
+- Describe the shared flash registers, data aperture, clock, interrupt
+  and reset at the controller node. Describe NAND under the controller.
+- Allow the NAND child to describe the receive and transmit sides of
+  SSP DMA queue 5. The driver continues to use programmed I/O.
+- Document why on-host Hamming requires whole-page writes. The page
+  callback emits ECC for every step and partial writes would program ECC
+  bytes for steps that must remain erased.
+- Validate the binding and test the new controller hierarchy on Almond+.
+  With one prechecked spare eraseblock writable per run, page reads and
+  writes, erasing and OOB passed with hardware Hamming, software Hamming
+  and ECC_NONE. Raw data and OOB matched before and after each run.
+  All three runs returned automatically to installed USB Debian.
+- Link to v10: https://patch.msgid.link/20261207-b4-cs7542-nand-v10-0-cf1eeb051708@gmail.com
 
-[Severity: Low]
-Should interrupts be placed after clocks and clock-names (and before
-power-domains) in the example node?  DT binding conventions order standard
-properties as compatible, reg, clocks, clock-names, interrupts, and
-power-domains, matching sibling bindings like qcom,sm8750-iris.yaml.
+Changes in v10:
+- Acquire the scoped device-node reference after checking the child
+  count, as suggested by Markus Elfring.
+- Stop advertising commandless data transfers. The full raw page and
+  OOB operations stay monolithic and the NAND core can use Change Read
+  Column for later ONFI or JEDEC parameter-page copies.
+- Require the register bank and data aperture in the NAND binding.
+  Describe the NAND configuration of the shared flash block.
+- Exercise the actual operation parser for the parameter-page fallback
+  and raw I/O. Verify the binding example and the Almond+ DTB, including
+  rejection of a DTB that omits the aperture.
+- Link to v9: https://patch.msgid.link/20261206-b4-cs7542-nand-v9-0-b79bd1478bec@gmail.com
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-qcom-iris-=
-sc8180x-v1-0-cea59ec42c95@gmail.com?part=3D1
+Changes in v9:
+- Keep the shared flash interface out of reset without pulsing it.
+  Validate the chip-select child first and reset the local NAND FSM.
+- Reset the local FSM on controller and Hamming timeouts. Avoid
+  advertising panic writes, relax sleepable poll intervals and keep
+  both bounded PIO deadlines.
+- Handle target-less checks without advertising unsupported cache reads.
+- Restrict NAND children to the two chip selects and omit the
+  deprecated ECC-mode property from the binding example.
+- Link to v8: https://patch.msgid.link/20261204-b4-cs7542-nand-v8-0-bb068644f71f@gmail.com
+
+Changes in v8:
+- Use the NAND operation parser and transfer data directly to and from
+  the caller's buffers.
+- Reject unsupported transfers before programming the controller.
+- Reset the controller and program its default asynchronous timing.
+- Keep controller-supplied raw page callbacks in the NAND core for
+  ECC_NONE. Disable on-host ECC for software ECC and NONE. Keep the geometry
+  checks and the full-page write constraint local to on-host Hamming.
+- Use the standard MTD name and remove informational probe messages.
+- Link to v7: https://patch.msgid.link/20261202-b4-cs7542-nand-v7-0-81d3ed341c77@gmail.com
+
+Changes in v7:
+- Keep the 100 ms PIO transfer budget independent of NAND WAITRDY.
+- Use time-based tight polling for generic PIO completion.
+- Reproduce the v6 regression and check full parameter and page reads,
+  readiness errors and a stuck request in mocked MMIO; compile the
+  affected ARM object for Linux and OpenWrt.
+- Share the 100 ms transfer budget across Hamming page data and OOB.
+  Keep separate ECC and ready/busy waits, and the per-word stall limit.
+- Treat a cleared request bit on the final word as completion. Cover
+  expiry at the boundary, a delayed observation of completion and a
+  final request still pending at the deadline in the MMIO model.
+- Before the final-word change, the driver in an OpenWrt RAM kernel
+  on Almond+   matched ECC data and raw/generic OOB for 128 pages across all four
+  banks, with all MTD partitions read-only. The watchdog returned to
+  OpenWrt. The Hamming write and timeout faults were tested in MMIO
+  mocks with GCC and Clang.
+- Link to v6: https://patch.msgid.link/20261201-b4-cs7542-nand-v6-0-e6b0d712745b@gmail.com
+
+Changes in v6:
+- Bound each PIO transfer with one deadline and preserve the cached
+  read position when rejecting a change-column request.
+- Link to v5: https://patch.msgid.link/20261127-b4-cs7542-nand-v5-0-45b1a92bd13d@gmail.com
+
+Changes in v5:
+- Select the available NAND child, including CS1 when CS0 is disabled.
+- Reject ECC_NONE; retain software ECC and monolithic raw transfers.
+- Check the changed attach and probe paths with actual-source tests.
+- Link to v4: https://patch.msgid.link/20261126-b4-cs7542-nand-v4-0-38e488f6f8b1@gmail.com
+
+Changes in v4:
+- Address Miquel Raynal's binding and driver review on v2.
+- Describe controller capabilities rather than only the initial driver.
+- Add the AXI clock, flash IRQ, optional reset and data aperture binding.
+- Separate supports_op() and remove the NAND opcode whitelist.
+- Use core page helpers for hardware ECC; allow software ECC/raw transfers.
+- Support either chip select and reject multiple connected targets explicitly.
+- Preserve bus timing through clock rate exclusivity; do not pulse flash reset.
+- Clarify the vendor EXTADDR convention; retain the existing Hamming layout.
+- Link to v3: https://patch.msgid.link/20261125-b4-cs7542-nand-v3-0-0b6d141c102e@gmail.com
+
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Richard Weinberger <richard@nod.at>
+To: Vignesh Raghavendra <vigneshr@ti.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-mtd@lists.infradead.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Fil Dunsky (4):
+      mtd: rawnand: Honor controller raw page callbacks in ECC_NONE
+      dt-bindings: mtd: Describe the Cortina CS7542 flash controller
+      mtd: rawnand: Add Cortina CS7542 controller support
+      MAINTAINERS: Add Cortina CS7542 NAND controller entry
+
+ .../bindings/mtd/cortina,cs7542-flash.yaml         | 114 +++
+ MAINTAINERS                                        |   7 +
+ drivers/mtd/nand/raw/Kconfig                       |  11 +
+ drivers/mtd/nand/raw/Makefile                      |   1 +
+ drivers/mtd/nand/raw/cs752x_nand.c                 | 773 +++++++++++++++++++++
+ drivers/mtd/nand/raw/nand_base.c                   |  10 +-
+ 6 files changed, 912 insertions(+), 4 deletions(-)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+change-id: 20261123-b4-cs7542-nand-87997e300079
+
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
+
+
