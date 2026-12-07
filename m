@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642056;
-	b=Lh7lACBqG4M6CmpGnGv0WGsbstUPhd3UDCnMOAMHdi0AZQKTRz2NqwUpSmCkdP8HShGu
-	 KIvlI/BSmUTKog/S9yo4/FvnUvMdpNH1WBi8DxYxHr2U/5h4mb2iph455WLO++zRijlHQ
-	 /xE2PV94DxeTlvuX3lGPr+mZtlt6OZJ2jUqqEhuolUw4PvMmoy39sQ7lea659kmB+YGuN
-	 ElsFjGX/ZiFYFo/1W8tQsLiAlrTisbaV6bIhzhCNBmNHGPiyHjITK4Gj690pG4OAHoO1M
-	 zrvX28y5yBpImrgJCK7/s1R4z9KvUErUY0qRIF0yv8PbRKvBzhsA8e9RODI3VbRJKHw==
+	t=1796642122;
+	b=XFfdJN/t3xrbkrv1iWhagNxarvAHqiXAV38tXbCUuchwippGm4V/G6Ud7RLVA6sOGQO9
+	 gE3FiwvM2C3LHXK8/luTqJ7bPJgEouOZMpANxemy14cdSDkGbZ1dgwi3HcpxCUpOqS112
+	 Wb8o+TufBB/iO6IER8Fap/lkj+rxeJeSGWjTknk2k/q/kSpBq6XlEjEJcCMf6LROW3LsQ
+	 CtG4rp7+rNH65PNn25SySaYdzIn7Ni7PJruppo+xdE7xb6UsDhC3pHFByhUNIzs4/vO12
+	 zJYcvYn04FH73HICDa5YCGtHDEL9VEJFJucEyPDA8EtYWNn5jXmJHMalBTUqyz18mLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642056;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=085WPgqXFZdhVjCP8hjDcDxTHeEZP1asxztBk1p10Gk=;
-	b=YyYBORowpd3qepz+9+GbcS9Aim30XVWTjkATWrco8Sh+0pz98fcHguE0sD6H6BeQ3C7B
-	 fWAmdVyc6cxj+lwqiFo//kdgwBx72s5HYUaKOo/ropWePYmHntta1jLtBvSombcdm25Mv
-	 tudm2HxK4BmSrPi2dY0swcSuU0+HfTXXfmU2bCVUkJ6N4u19NK2DMXLL3M/Rn4yq6umUf
-	 LZtOpBKlvVnF01rL24Fz8r50BUmHkPAzOI2NidO9jTG36VLhl4w5ZLi05VVGGGioVbtBq
-	 4huej0cfguGLnQP0ZKrLj+j8fNhJhDntAoxMzn/EaI4jT/2oUT+6OI1WrmsFnC9T/1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642122;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=S/n9XoVw8MqffWxEd2OyUh5/0yMGTWn3yxwynd9iics=;
+	b=5LkKjCt5z5xsl1nk7Ty+ogDSYl8MEK0neVyYuQxdCmK8/zAgf4hz8ucvF4IFIyzpx7o5
+	 5PlbuLdGw1st5EZs2sAC2a6Ebq5hd5vLUqORA18xk0nzvPHdpAbHQurXPdcsm+wHV9iiF
+	 ZHWdmaDYwqAextKR6NT0YNSpRD0WHHOTjnAcHPSsadu1d9PS0yXVdZXcQAWNDTFo/XWj0
+	 qBdMn5P+M4jcyoOJAHZRFvgNyPkWkBSb5gWXhJDJRjR4uZNaxIBT9MANgYcySgd40lqFC
+	 tM7KpC54LcpKAGIVZfoOjbGoajyHUqtRViUmZpnKhxOjfd6sq57Top2OB/tspFoPOzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QcYTYsQv;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZKVyt89m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A61A606A31D;
-	Mon,  7 Dec 2026 11:14:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A61A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E223606A31F
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 11:15:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QcYTYsQv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796642055; x=1828178055;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=085WPgqXFZdhVjCP8hjDcDxTHeEZP1asxztBk1p10Gk=;
-  b=QcYTYsQvzQiGnKlGkS9ihyWSGBoeY45oLCR6FYeNq6V1tUn7G5ss1FEB
-   yUs2eqvFfGcLTUOx/Z9jmoJoJeD82iw8z1FR6EZbOYWsC2JS3goSg5H5I
-   sIquCJyNWtLJELKOFjFxKqWhld4rkpVLWJbXvYy5Ig0R9rBmH3zmEwtpd
-   1RcHHXGcqqZAkwdQkgb5yg6vqrM9P1+JrQdhiafjwEInhIhG025NM+L3Q
-   bUuU1zZYhhDv1iiwGuNhB0aB3N8xykV46EtXp5ZJrXh19owBoxjUH6jGI
-   f8Di0s/8gE5Y79HP26CRtteOunbzfYZpKFur+M0BkEh2x1SO8AOsXsV83
-   w==;
-X-CSE-ConnectionGUID: v5/C+RdKTkqpsl6NmDtlqg==
-X-CSE-MsgGUID: c8llMuuJTgeBk9i2Wpfc8Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5562083"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5562083"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:14:14 -0800
-X-CSE-ConnectionGUID: zcx4Vs/1T2O1trQUOP5tdA==
-X-CSE-MsgGUID: GPAcS5f8RauVXmpLqYXBNg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14719471"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:14:10 -0800
-Date: Mon, 7 Dec 2026 13:14:07 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Matti Vaittinen <mazziesaccount@gmail.com>
-Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
-	Matti Vaittinen <matti.vaittinen@linux.dev>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Kim Seer Paller <kimseer.paller@analog.com>,
-	Ariana Lazar <ariana.lazar@microchip.com>,
-	Rodrigo Alencar <rodrigo.alencar@analog.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Janani Sunil <janani.sunil@analog.com>,
-	Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 4/4] iio: dac: bd79703: Support ROHM BD7971x DACs
-Message-ID: <axaU_7h35oD_UNG_@ashevche-desk.local>
-References: <cover.1796635514.git.mazziesaccount@gmail.com>
- <02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZKVyt89m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2AD81F0093B;
+	Mon,  7 Dec 2026 11:15:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796642122;
+	bh=S/n9XoVw8MqffWxEd2OyUh5/0yMGTWn3yxwynd9iics=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZKVyt89m3QS3xO2INEHKIFdzdgxSqhc6qKQE1kxXuUrwn/FHQfD435NnCiWWPF4Z9
+	 0VOvvyqO23CoGa101j/Z/M+l/OsGM10LiWRoLIkbIObXz4hyDbsMma8Mck02zb3aSA
+	 qdiWY2QUAC1kFhypPWVhjMPyN84eWOUhmpE+zyfrFVlviNBRyVlKPf8L84fE//2Nke
+	 HX6RL6amaYrztqtSToyvvnZE/km7Xtnm+oN0aT8+HenE5FJKlZBSzM+10pPlWm8YuR
+	 I0bMGyDqUKwIPDdaeA9d9Y0078fzuFCTWDd+vvKTJV57MmUB7uFBXZcdZNMDDqaK6M
+	 0lKEcMOD+KE0g==
+Message-ID: <sashiko-outbox-253878@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 1/5] dt-bindings: nvmem: layouts: add Qualcomm eFuse
+ Ethernet MAC layout
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-nvmem-byte-mask-for-split-macaddr-v6-1-a2598b14abbb@oss.qualcomm.com>
+References: <20261207-nvmem-byte-mask-for-split-macaddr-v6-0-a2598b14abbb@oss.qualcomm.com>
+ <20261207-nvmem-byte-mask-for-split-macaddr-v6-1-a2598b14abbb@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 11:15:21 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,69 +60,136 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 07, 2026 at 11:34:10AM +0200, Matti Vaittinen wrote:
-> 
-> The BD7971x are logically similar to BD7970x. Main difference is the
-> amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
-> BD7971x use 10-bit DAC word.
-> 
-> The SPI data format differs. The BD7971x requires two least significant
-> bits to be zeroes, and carries the DAC word in following 10 bits. The
-> channel number is in highest 4 bits.
-> 
-> Add support for the BD7971x family of DACs.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] dt-bindings: nvmem: MAC-only layout blocks other cells and
+  splits QFPROM
+- [Medium] dt-bindings: nvmem: mismatched cell unit-addresses and
+  decimal-only regex
+- [Low] dt-bindings: nvmem: off-by-one reg size bound for qcom,byte-mask
+- [Low] dt-bindings: nvmem: trailing whitespace in
+  qcom,efuse-eth-mac.yaml
+--
 
-...
+commit bcf67e2cadfceb286bd23d62597e5544611596b2
+Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
->  config BD79703
-> -	tristate "ROHM Semiconductor BD79703 DAC driver"
-> +	tristate "ROHM Semiconductor BD797xx DAC driver"
+dt-bindings: nvmem: layouts: add Qualcomm eFuse Ethernet MAC layout
 
-This...
+This commit adds a Device Tree binding for the Qualcomm eFuse Ethernet MAC
+NVMEM layout, registers it in nvmem-layout.yaml, and adds the
+qcom,nord-qfprom compatible to qcom,qfprom.yaml.
 
->  	depends on SPI
->  	select REGMAP_SPI
->  	help
-> -	  Say yes here to build support for ROHM Semiconductor BD79703 Digital
-> -	  to Analog Converter (DAC).
-> +	  Say yes here to build support for a few ROHM Semiconductor Digital to
-> +	  Analog Converters (DAC).
+> diff --git a/Documentation/devicetree/bindings/nvmem/layouts/qcom,efuse-e=
+th-mac.yaml b/Documentation/devicetree/bindings/nvmem/layouts/qcom,efuse-et=
+h-mac.yaml
+> new file mode 100644
+> index 0000000000000..5c87b2ebd6301
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/nvmem/layouts/qcom,efuse-eth-mac.=
+yaml
+> @@ -0,0 +1,93 @@
+
+[ ... ]
+
+> +patternProperties:
+> +  "^eth[0-9]+-mac@[0-9]+$":
+> +    type: object
+> +    description: Ethernet MAC address cell
 > +
-> +	  | 8-bit   |  10-bit | channels | voltage ranges |
-> +	  | BD79700 | BD79710 |    2     |  1 (VCC)       |
-> +	  | BD79701 | BD79711 |    3     |  1 (VCC)       |
-> +	  | BD79702 | BD79712 |    4     |  2 (VFS, VCC)  |
-> +	  | BD79703 | BD79713 |    6     |  2 (VFS, VCC)  |
+> +    properties:
+> +      reg:
+> +        maxItems: 1
+> +        description:
+> +          Physical span within the NVMEM device as <offset size>. The
+> +          size declares the byte range from which MAC bytes are selected;
+> +          the highest set bit index in qcom,byte-mask must not exceed si=
+ze.
 
-This is an interesting approach, does it look like a table in the help? What if
-the screen terminal is narrow, does it look okay? Also it's not how we have it's
-done in the many other drivers that support number of chips. Not that I insist
-to follow the style, but just questioning the chosen approach.
+[Severity: Low]
+Should this say "must be less than size" (or "must not exceed size - 1")?
 
-...
+qcom,byte-mask uses 0-based bit indices for bytes 0 through size - 1, so a
+bit index equal to size addresses one byte past the reg span and is
+rejected by the driver with -EINVAL.
 
-> - * BD79703 ROHM Digital to Analog converter
-> + * Driver for the ROHM BD79703 and similar Digital to Analog converters.
+> +      qcom,byte-mask:
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +        minimum: 1
+> +        description:
+> +          Bitmask selecting which physical bytes within the reg span
+> +          contribute to the 6-byte output MAC address. Bit i set means
+> +          byte i of the span is included; selected bytes are compacted in
+> +          ascending bit-index order and remaining output bytes are
+> +          zero-filled. The number of set bits must not exceed 6. Absent=
+=20
+> +          when all 6 bytes are contiguous.
 
-...this...
+[Severity: Low]
+There is a trailing space after "Absent", which triggers a trailing
+whitespace error in scripts/checkpatch.pl and a warning on git am.
 
-...
+[ ... ]
 
-> -MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
-> +MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    soc {
+> +        #address-cells =3D <2>;
+> +        #size-cells =3D <2>;
+> +
+> +        efuse@360d4320 {
+> +            compatible =3D "qcom,nord-qfprom", "qcom,qfprom";
+> +            reg =3D <0x0 0x360d4320 0x0 0x8>;
 
-...and this have three (!) different texts. Please, unify to have
-the same or very similar one.
+[Severity: Medium]
+Does restricting the layout solely to eth[0-9]+-mac cells with
+additionalProperties: false prevent other QFPROM cells from coexisting on
+the same nvmem provider?
 
--- 
-With Best Regards,
-Andy Shevchenko
+An NVMEM provider supports at most one nvmem-layout child container via
+of_nvmem_layout_get_container(), and direct child cells are deprecated.
+As shown in the example, this forces carving a QFPROM block into a
+synthetic 8-byte qcom,qfprom node just to attach the layout driver.
 
+Supporting both generic fixed cells and masked Ethernet MAC cells in one
+Qualcomm QFPROM layout binding would let the full QFPROM node use a
+single nvmem-layout container without splitting the hardware block.
 
+> +            nvmem-layout {
+> +                compatible =3D "qcom,efuse-eth-mac";
+> +                #address-cells =3D <1>;
+> +                #size-cells =3D <1>;
+> +
+> +                eth0-mac@1 {
+> +                    reg =3D <0x0 0x6>;
+> +                };
+> +
+> +                eth1-mac@2 {
+> +                    reg =3D <0x0 0x7>;
+> +                    qcom,byte-mask =3D <0x5f>;
+> +                };
+> +            };
+
+[Severity: Medium]
+As reported by Rob Herring (Arm) on v5 [1], do the unit addresses @1 and
+@2 contradict reg =3D <0x0 ...> here, and does the decimal-only pattern
+^eth[0-9]+-mac@[0-9]+$ reject valid hexadecimal offsets?
+
+Unit addresses must match the reg base address and use lowercase hex
+digits per dts-coding-style.rst, so offsets containing a-f fail schema
+validation.  Changing both nodes to @0 instead triggers dtc's
+unique_unit_address_if_enabled warning across sibling nodes.
+
+Adding an optional comma sub-qualifier as in fixed-layout.yaml
+(@[a-f0-9]+(,[0-7])?$) would disambiguate cells sharing a base offset while
+keeping unit addresses aligned with reg.
+
+[1] https://lore.kernel.org/r/179638952505.2348566.14750622000881517504.rob=
+h@kernel.org
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-nvmem-byte=
+-mask-for-split-macaddr-v6-0-a2598b14abbb@oss.qualcomm.com?part=3D1
