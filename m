@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621416;
-	b=giifBGb8JOiG9m+5YCTwBUGrDuaWVWkLBUFwnCA+89CqOJtmgP6J8nFXk4HwKS+l+wcx
-	 t+xTVk+EphZslKqgskhbgvUOp2+2AVAKjLMqzq/11C8V2RHUc0+Nm8DecKxjOGfcaZFFy
-	 LeLj4rE1LNiRc16byLF3tZ6CbyFEqn4jo8uKudU9KluRccJV6HBdVTgb4akwMuuASgwSQ
-	 KmtR97ikU6KkIQagQjsclGEdCxFursJZ7t+1IIMDh4owT55rsyV9Ph7D9pBOilH/YCN6l
-	 M94dsbo1aWj8OfNnVDXZNTbkesKHIN8mQYNtV3LTs9fDzy9/7v0QgMj6MVbzfHTJMYQ==
+	t=1796621482;
+	b=CSCeEBJnPorAZllUWjaCPqg06yd/hyP7tTPmSRzrcskUmk6TkuV9sv5zSYtz06CTj/IU
+	 iPs8X01dWrp1mNSWsUEaLdapKDQJF8dTHp4mRpezZL0MUsQ5a9WKUXcZ2ClnIYeup9F5D
+	 Uel0aYpiJEIZHZUFV/MWWikiWzEyH/452MhGkNucnb/rdL8Dz85lWLpxJJhELC5Rm0rmp
+	 ga6cdh0UM2/ALEcRhR27RY5EijM01KJqocPNUziUx12tJPJ4GNGjr/fd+861NRuyQJH1h
+	 QWxUdCoRHZUNx7nbCNpxuGhoPuqbPdVidds8wkKFmKvTN+2wmgne7b5JK8wcIvR1cng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621482;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=fByv+6QwO9gLf9VwYIWgSXmNEiHEnkZ4s3rQn9YJogQ=;
-	b=LRHpnxsvcTWKkjnzj/VqG8kxZba3h9djvKFC6imbPSho81o+G4EOluvn8opAjmhaQuhb
-	 ro6Yj52sccueHq//dD5xmXmiC4wLiNP+sVpdoQkLWkIGt3wAK7ODZTdLskY9lmz0iJzgJ
-	 DXRopIzbKpzpWGvclRbksM34DG0AS+WfUF6A27N3LpK/fHqL60TaZUDfv1TaDS1igR2e+
-	 GTAOcvDFw7donTChJj4PucdpqDKMgroO8n8VZRH3W1pfgbozgkf0rws+yaxz2+hPbg4rv
-	 KXcolqOX7deR6a3AU7O//SduDb7+LgCrsh0vP0NWmwmGtoSxu+Gx4OnRLe3lomHWFEQ==
+	bh=aEsEcl9EH5L3Wqxec/mZxGD0u/bsja8972el8YTXvXA=;
+	b=G5UxHp08iD9vikYulxfLx6PLzAtwoyrJsukZGYMHOJyRV75rNIQoyg9A7523/wOXyOk2
+	 peJlZ1xjZvze+Dlw4P+UUEZkREF1MYQhmYjrfWM6/Fn7T+NzTM58x6Z8WijyNoK38t8u1
+	 rcxUG2vllXhHpbfdO9QdR8qESdfPKIHKcHVsSQmejGjHOoC5j1qiJJefAhTHbCPAV5Joe
+	 taPkPmOnXOhzuBZoFEhGCX0WR+VAy8BVDmDG9Wc1rnaSP4Y7u0QhKVmoYX97cDTRu+ifG
+	 fHvOeDa/2Hzyqc8NRgAjHVFdddRZ220CW5ZGzr6CsTZfvONDIMWQ85DbLt8pJWlE8hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETwqCE9x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nm+fpliE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA842606A682;
-	Mon,  7 Dec 2026 05:30:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED076606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 05:31:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETwqCE9x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26B491F00A07;
-	Mon,  7 Dec 2026 05:30:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nm+fpliE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 644A41F0093B;
+	Mon,  7 Dec 2026 05:31:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796621415;
-	bh=fByv+6QwO9gLf9VwYIWgSXmNEiHEnkZ4s3rQn9YJogQ=;
+	s=k20260515; t=1796621481;
+	bh=aEsEcl9EH5L3Wqxec/mZxGD0u/bsja8972el8YTXvXA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ETwqCE9x7oDm2mSa2Bq03Sr+5zXIw2ZFQLwmLO4LDDon/gZyOH5hvTvIknyUrzq81
-	 Qp61+hEEXWpLAARK8YJzk+qQ0ruTw0Kty9SY3DVpUPuQjRxUZFxnsKyMip6RVJt4bj
-	 SiFrnhNpCT9VktVkbUx2m8/Q97dp9YyRxL0zAVd8l1UL3S5NuwUwEJSwNlVg5c4QVC
-	 zzqeYcnbU1D4X7xmc61hDh+YEJp/VWEPQyGeYDZ/OGssDITOp4EQkj6+IS+cCX1R8Q
-	 3UXcP58+9OdVMVcXyleUlGNGuo95TJDGXqyjNK0chUVJI5AqwQvQuHKB1UtHIqDi+L
-	 oej/GbjgauLoA==
-Message-ID: <sashiko-outbox-253361@kernel.org>
+	b=Nm+fpliEsnV4+VzWOQY3Dqop/oLUiX4yodIcSMzMgxV99/4j8D8LBz2sXqN4QVgas
+	 zNdpUaHh9BzAbP0r3781GPWLRJHlmPr3mAFKnX+tQwbdTNYbTiI2mVeuNRQM0Ys3Fs
+	 VgF8a/4Ql2OiZzjwtaUcr4k91ZmmAfClSRiAi+BZoSJHo0TB4/8IzWCNrg5l3Z241H
+	 ctlmZoApu7DapekNRayCmfQEIhX03KWZLybQR2FnQ2Z4e/oZUoY+N/YeegLb6EEAHk
+	 N9M8TXM/28tKDrkiXI06BzNt9rPYNz0U12j3vampPDs21vz+KQQfyTowsx4ixPgztZ
+	 jJdVbFhu6khew==
+Message-ID: <sashiko-outbox-253364@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 3/4] rtc: pcf8525: Add watchdog support
+Subject: Re: [PATCH v2 6/8] drm/msm/hdmi_phy_eliza: Add support for
+ Synopsys-based HDMI phy on Eliza
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shiv Prakash Gupta" <shivprakash.gupta@nxp.com>, linux-rtc@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261207051209.1600357-4-shivprakash.gupta@nxp.com>
-References: <20261207051209.1600357-1-shivprakash.gupta@nxp.com>
- <20261207051209.1600357-4-shivprakash.gupta@nxp.com>
+To: "Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261207-drm-msm-hdmi-eliza-v2-6-844fad3d958d@oss.qualcomm.com>
+References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
+ <20261207-drm-msm-hdmi-eliza-v2-6-844fad3d958d@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 05:30:14 +0000
+Date: Mon, 07 Dec 2026 05:31:21 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,260 +61,387 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 15 potential
 issues to consider:
-- [Medium] rtc: pcf8525: pcf8525_wdt_arm() can leave watchdog disarmed
-  on resume error
-- [Medium] rtc: pcf8525: pcf8525_get_intb_irq() swallows named INTB
-  mapping errors
-- [Medium] rtc: pcf8525: pcf8525_probe() fails RTC probe on INTB error
-  without WATCHDOG
-- [Medium] rtc: pcf8525: pcf8525_suspend() lacks INTB IRQ sync before
-  I2C bus suspend
-- [Medium] rtc: pcf8525: watchdog I2C access races with 100 ms OTP
-  refresh quiet window
-- [Low] rtc: pcf8525: timeout-sec parsed by watchdog init is missing
-  from DT binding
-- [Low] rtc: pcf8525: overly terse commit message omits watchdog design
-  rationale
+- [High] drm/msm/hdmi: premature platform_set_drvdata() in
+  msm_hdmi_phy_probe()
+- [High] drm/msm/hdmi: PLL registers not reprogrammed on re-enable at
+  same pixclock
+- [High] drm/msm/hdmi: negative s64 values passed to unsigned
+  DIV_ROUND_DOWN_ULL()
+- [High] drm/msm/hdmi: 64-bit divisors truncated to 32 bits in do_div()
+  and gcd()
+- [High] drm/msm/hdmi: wrong tx_clk_div and rxvcosel rounding in PLL
+  calculator
+- [High] drm/msm/hdmi: off-by-one multiplier overflows 16-bit quotient
+  register
+- [High] drm/msm/hdmi: inverted vco_freq band values in
+  hdmi_eliza_pll_calculator()
+- [Medium] drm/msm/hdmi: premature division truncates REF_CLK_HZ 38.4
+  MHz to 38 MHz
+- [Medium] drm/msm/hdmi: wrong tx_clk_div above 500 MHz in
+  hdmi_eliza_pll_calculator()
+- [Medium] drm/msm/hdmi: wrong mpll_lut entries for 27.027 MHz and 25.2
+  MHz
+- [Medium] drm/msm/hdmi: missing tx_clk_div read in
+  hdmi_eliza_pll_recalc_rate()
+- [Medium] drm/msm/hdmi: hdmi_eliza_phy_init() ignores SRAM and TX poll
+  timeouts
+- [Low] drm/msm/hdmi: commit message mismatches actual core PHY changes
+- [Low] drm/msm/hdmi: 32-bit overflow in pixclock * bpp in TX lane
+  configuration
+- [Low] drm/msm/hdmi: 32-bit overflow in hdmi_eliza_phy_tx_lane_config()
 --
 
-commit 402143a59e6bc3f802d96b6d86672c232adb16d0
-Author: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+commit c3166c4b531d46a7ecee8df248d6db62fb922863
+Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-> rtc: pcf8525: Add watchdog support
+> drm/msm/hdmi_phy_eliza: Add support for Synopsys-based HDMI phy on Eliza
 >
-> Extend the PCF8525 driver with an optional alarm-only watchdog.
+> Add driver for HDMI phy block from Synopsys used on Eliza SoC.  There is
+> no similarity regarding older HDMI phys.
 >
-> Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
-> Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+> Core parts for handling HDMI phy needs some adjustments as well, because
+> according to programming sequence:
+> 1. The HDMI PHY should be initialized before preparing its PLL.
+> 2. Final power up - enabling the TX lanes - should be performed after
+>    PLL is prepared.
+>
+> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 [Severity: Low]
-Could the commit message describe the design choices in this change?
-
-This patch adds INTB lookup, clears PCF8525_CLKOUT_CLKOE to repurpose the
-pin for INTB, configures 1/4 Hz watchdog scaling, and adds sleep callbacks
-that mask INTB instead of stopping the counter. Summarizing these behaviors
-and why the watchdog is alarm-only via INTB would help reviewers follow the
-hardware constraints.
-
-> diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
-> index 48363898b241b..f85103529c9c0 100644
-> --- a/drivers/rtc/rtc-pcf8525.c
-> +++ b/drivers/rtc/rtc-pcf8525.c
+Does the commit message match the core PHY changes in this patch?  The
+init/PLL/powerup sequencing described here was already done in commit
+"drm/msm/hdmi: Split PHY init from power up", whereas this patch adds
+num_mmio across the PHY configs and moves platform_set_drvdata() in
+msm_hdmi_phy_probe() without mentioning either change.
 
 [ ... ]
 
-> @@ -712,6 +733,244 @@ static const struct rtc_class_ops pcf8525_rtc_ops =
-=3D {
->  	.param_set =3D pcf8525_param_set,
->  };
+> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c b/drivers/gpu/drm/msm/hd=
+mi/hdmi_phy.c
+> index 9a91151d7e4e6..450433ad09cfa 100644
+> --- a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
+> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
+
+[ ... ]
+
+> @@ -178,13 +181,17 @@ static int msm_hdmi_phy_probe(struct platform_devic=
+e *pdev)
+>  	if (!phy->cfg)
+>  		return -ENODEV;
 > =20
+> -	phy->mmio =3D msm_ioremap(pdev, "hdmi_phy");
+> +	if (phy->cfg->num_mmio > 1)
+> +		phy->mmio =3D msm_ioremap(pdev, "hdmi_phy");
+> +	else
+> +		phy->mmio =3D msm_ioremap(pdev, NULL);
+>  	if (IS_ERR(phy->mmio)) {
+>  		DRM_DEV_ERROR(dev, "%s: failed to map phy base\n", __func__);
+>  		return -ENOMEM;
+>  	}
+> =20
+>  	phy->pdev =3D pdev;
+> +	platform_set_drvdata(pdev, phy);
+> =20
+>  	ret =3D msm_hdmi_phy_resource_init(phy);
+>  	if (ret)
+
+[Severity: High]
+Can moving platform_set_drvdata() ahead of msm_hdmi_phy_resource_init()
+expose a half-initialized or freed struct hdmi_phy to msm_hdmi_get_phy()?
+
+msm_hdmi_get_phy() reads platform_get_drvdata() locklessly and treats any
+non-NULL pointer as proof that PHY probe completed.  While probe is still
+running, a concurrent caller can observe uninitialized phy->regs, phy->clks,
+or runtime PM state, and if msm_hdmi_phy_resource_init() returns
+-EPROBE_DEFER, device_unbind_cleanup() frees the devm-allocated phy before
+clearing drvdata:
+
+CPU0                                CPU1
+msm_hdmi_phy_probe()
+  platform_set_drvdata(pdev, phy)
+  msm_hdmi_phy_resource_init(phy)
+                                    msm_hdmi_get_phy()
+                                      hdmi->phy =3D platform_get_drvdata(..=
+.)
+  returns -EPROBE_DEFER
+device_unbind_cleanup()
+  devres_release_all(dev)
+  dev_set_drvdata(dev, NULL)
+                                    ...
+                                      msm_hdmi_phy_init(hdmi->phy, ...)
+                                        <-- use-after-free
+
+Passing phy directly into msm_hdmi_phy_pll_init() and storing it in
+struct hdmi_pll_eliza would allow keeping platform_set_drvdata() at the end
+of msm_hdmi_phy_probe().
 
 [ ... ]
 
-> +static int pcf8525_wdt_reload(struct watchdog_device *wdd)
-> +{
-> +	struct pcf8525 *pcf8525 =3D watchdog_get_drvdata(wdd);
-> +
-> +	return regmap_write(pcf8525->regmap, PCF8525_REG_WD_VAL,
-> +			    pcf8525_wdt_timeout_to_val(wdd->timeout));
-> +}
+> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy_eliza.c b/drivers/gpu/drm/=
+msm/hdmi/hdmi_phy_eliza.c
+> new file mode 100644
+> index 0000000000000..a28b9df82d01c
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy_eliza.c
+
+[ ... ]
+
+> +static const struct hdmi_pll_eliza_mpll mpll_lut[] =3D {
+> +	{ 25200000, { MPLL(0xb0, 0xe525, 0, 1, 5, 2, 0, 3, 0xc, 0x11) }, },
+> +	{ 27000000, { MPLL(0xc0, 0x8000, 0, 1, 5, 2, 0, 3, 0xc, 0x11) }, },
+> +	{ 27027000, { MPLL(0xc0, 0x9ccc, 4, 1, 5, 2, 0, 3, 0xb, 0x12) }, },
 
 [Severity: Medium]
-Can watchdog I2C accesses race with the 100 ms OTP refresh quiet window in
-pcf8525_otp_refresh()?
+Are the mpll_lut[] entries for 27.027 MHz and 25.2 MHz programmed with the
+wrong divider parameters?
 
-On the first pcf8525_set_time() after oscillator stop (PCF8525_SC_OSF set),
-pcf8525_otp_refresh() toggles PCF8525_CLKOUT_OTPR and sleeps for 100 ms whi=
-le
-the chip must not be accessed. pcf8525_set_time() is serialized only by
-rtc->ops_lock, and regmap drops its lock between individual register writes.
+The 27027000 Hz entry sets remainder =3D 4 with denominator =3D 1 (remainde=
+r >=3D
+denominator); denominator should be 5 for exact 27.027 MHz, otherwise
+hdmi_eliza_pll_recalc_rate() reports 27027011 Hz, outside the +/- 1 Hz
+tolerance in msm_hdmi_bridge_tmds_char_rate_valid().  The 25200000 Hz entry
+encodes 25174822 Hz (25.2 MHz / 1.001) instead of 25200000 Hz (which is
+exact at multiplier =3D 0xb2, quotient =3D 0).
 
-CPU0                              CPU1
-pcf8525_set_time()
-  pcf8525_otp_refresh()
-    regmap_set_bits(..., OTPR)
-    msleep(100)
-                                  pcf8525_wdt_ping()
-                                    pcf8525_wdt_reload()
-                                      regmap_write(...)  <-- I2C during OTP
+[ ... ]
 
-The watchdog ops, pcf8525_wdt_irq(), and the PM callbacks all run outside
-rtc->ops_lock. Issuing I2C transfers during the refresh window violates the
-hardware no-access requirement and can cause I2C errors or a failed OTP
-calibration reload.
+> +	/* expon =3D floor(log2(4.999999e9/base_rate)) */
+> +	utemp =3D 4.999999e9;
+> +
+> +	do_div(utemp, base_rate);
+> +	expon =3D fls64(utemp) - 1;
 
-> +/*
-> + * Load the counter with INTB masked and enable WD_CD and the INTB route=
- last.
-> + * @rollback stops the timer if starting fails; resume must keep it runn=
-ing.
-> + */
-> +static int pcf8525_wdt_arm(struct watchdog_device *wdd, bool rollback)
-> +{
-> +	struct pcf8525 *pcf8525 =3D watchdog_get_drvdata(wdd);
-> +	struct regmap *regmap =3D pcf8525->regmap;
-> +	int ret;
-> +
-> +	ret =3D regmap_set_bits(regmap, PCF8525_REG_INTB_MASK1,
-> +			      PCF8525_MASK1_WD_CD);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D regmap_clear_bits(regmap, PCF8525_REG_WD_CTL,
-> +				PCF8525_WD_CTL_WD_CD);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D pcf8525_update_ctrl2(pcf8525, PCF8525_CTRL2_WDTF, 0);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D pcf8525_wdt_reload(wdd);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D regmap_set_bits(regmap, PCF8525_REG_WD_CTL,
-> +			      PCF8525_WD_CTL_WD_CD);
-> +	if (ret)
-> +		goto rollback_start;
-> +
-> +	ret =3D regmap_clear_bits(regmap, PCF8525_REG_INTB_MASK1,
-> +				PCF8525_MASK1_WD_CD);
-> +	if (!ret || !rollback)
-> +		return ret;
+[Severity: High]
+Can do_div() and DIV_ROUND_UP_ULL() silently truncate 64-bit divisors to 32
+bits here and later in hdmi_eliza_pll_calculator()?
+
+Even on 64-bit architectures, do_div() casts its divisor to uint32_t.  For
+any non-LUT pixel clock >=3D 429.497 MHz, base_rate and bit_rate exceed
+U32_MAX, so do_div(utemp, base_rate) and the later DIV_ROUND_UP_ULL() calls
+dividing by bit_rate and base_rate truncate the divisor and cause the
+calculation to fail with -EINVAL or overflow.
+
+In addition, aux1 is 38400000000 (> U32_MAX), so gcd(aux1, aux2) exceeds
+U32_MAX for common non-LUT modes such as 25.175 MHz or 40 MHz and is
+truncated by DIV_ROUND_UP_ULL() (and on 32-bit builds, gcd() itself
+truncates 36-bit aux1 and aux2 to unsigned long).  Using div64_u64() /
+DIV64_U64_ROUND_UP() and avoiding the redundant 1000x scaling of aux1 and
+aux2 avoids the truncation.
+
+[ ... ]
+
+> +	/* multiplier =3D 2*(floor(bit_rate) * 2**expon / ref_clk_int) -16) */
+> +	multiplier =3D DIV_ROUND_UP_ULL(vco_freq, ref_clk_int);
+> +	multiplier =3D 2 * (multiplier - 16 - 1);
+> +	cfg->multiplier =3D multiplier;
+
+[Severity: High]
+Does computing multiplier with ceil - 1 undercount by one integer step when
+vco_freq is an exact multiple of ref_clk_int?
+
+For a non-LUT rate like 144 MHz (vco_freq =3D 2.88 GHz =3D 75 * 38.4 MHz),
+DIV_ROUND_UP_ULL() returns 75 and subtracting 1 yields multiplier =3D 0x74
+instead of 0x76.  That produces cfg->quotient =3D 0x10000, which
+hdmi_eliza_pll_configure_pll() silently truncates to 0x0000 across the two
+8-bit registers, leaving the PLL output off by ~1.3%.  Floor division via
+div_u64(vco_freq, ref_clk_int) without subtracting 1 avoids this.
+
+> +	/* f_rx_vco =3D bit_rate * 2**floor(log2(6e9/bit_rate)); */
+> +	utemp =3D 6e9;
+> +	f_rx_vco =3D DIV_ROUND_UP_ULL(utemp, bit_rate);
+> +	f_rx_vco =3D ilog2(f_rx_vco);
+> +	f_rx_vco =3D bit_rate * (1UL << f_rx_vco);
+
+[Severity: High]
+Does ceiling division in the f_rx_vco calculation misprogram cfg->rxvcosel
+for non-LUT rates in [400 MHz, 500 MHz]?
+
+For rates in (300 MHz, 600 MHz), 6e9 / bit_rate is in (1, 2), so
+DIV_ROUND_UP_ULL() rounds it up to 2 instead of flooring to 1 as the comment
+specifies.  Between 400 MHz and 500 MHz this doubles f_rx_vco above 5 GHz
+and selects rxvcosel =3D 4 instead of 3 (compare 495 MHz in mpll_lut[], whi=
+ch
+uses rxvcosel =3D 3).
+
+[ ... ]
+
+> +	/* tx_clk_div =3D log2(round(vco_freq/base_rate) * 2) */
+> +	utemp =3D DIV_ROUND_UP_ULL(vco_freq, base_rate);
+> +	cfg->tx_clk_div =3D ilog2(utemp * 2);
 
 [Severity: Medium]
-Can a transient I2C error in pcf8525_wdt_arm() during resume leave an active
-watchdog silently disarmed?
+Does DIV_ROUND_UP_ULL(vco_freq, base_rate) compute the wrong tx_clk_div for
+non-LUT pixel clocks above 500 MHz?
 
-pcf8525_suspend() leaves the counter and PCF8525_WD_CTL_WD_CD running while
-masking PCF8525_MASK1_WD_CD, and pcf8525_resume() calls pcf8525_wdt_arm()
-with rollback set to false expecting the timer to stay running. Because
-pcf8525_wdt_arm() clears PCF8525_WD_CTL_WD_CD unconditionally, a regmap
-failure in pcf8525_update_ctrl2(), pcf8525_wdt_reload(), or the subsequent
-regmap_set_bits() returns with WD_CD cleared and INTB masked.
+When rate > 499.9999 MHz, expon is -1 and vco_freq / base_rate is 0.5, which
+DIV_ROUND_UP_ULL() rounds up to 1, giving tx_clk_div =3D 1 instead of 0
+(compare 594 MHz in mpll_lut[]) and halving the output pixel clock.  Setting
+cfg->tx_clk_div =3D expon + 1 directly avoids this.
 
-The PM core logs the resume error and continues with WDOG_ACTIVE still set.
-Since pcf8525_wdt_ping() only writes PCF8525_REG_WD_VAL, subsequent
-keepalives never restore WD_CD or unmask INTB, and under
-CONFIG_WATCHDOG_NOWAYOUT userspace cannot stop and restart the watchdog.
+> +	/*
+> +	 * FIXME: For rate 198000000, LUT has vco_freq 2 but calculator gives 3
+> +	 * FIXME: For rate 198000000 and many others, LUT has cp_prop_holder 11,
+> +	 * but calculator gives 12
+> +	 */
+> +	utemp =3D 3.389e9;
+> +	utemp2 =3D 5e9;
+> +	if (vco_freq <=3D utemp) {
+> +		cfg->vco_freq =3D 2;
+> +	} else if (vco_freq < utemp2) {
+> +		cfg->vco_freq =3D 3;
 
-[ ... ]
+[Severity: High]
+Are the cfg->vco_freq band values inverted here?
 
-> +	wdd->timeout =3D PCF8525_WD_DEFAULT_TIMEOUT_S;
-> +	watchdog_init_timeout(wdd, 0, dev);
-> +	pcf8525_wdt_set_timeout(wdd, wdd->timeout);
-
-[Severity: Low]
-Should timeout-sec be documented in
-Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml?
-
-With timeout_parm set to 0, watchdog_init_timeout() reads the timeout-sec
-property from firmware. nxp,pcf8525.yaml sets unevaluatedProperties: false
-and only references rtc.yaml#, which does not define timeout-sec, so any
-DTS specifying it fails dtbs_check.
+Across all 21 entries of mpll_lut[], VCO frequencies <=3D 3.389 GHz use
+vco_freq =3D 3 and VCO frequencies between 3.389 GHz and 5 GHz use
+vco_freq =3D 2, the opposite of what hdmi_eliza_pll_calculator() assigns.
+This also explains the FIXME above for 198 MHz.
 
 [ ... ]
 
-> @@ -732,6 +991,31 @@ static int pcf8525_get_inta_irq(struct i2c_client *c=
-lient)
->  	return client->irq;
->  }
-> =20
-> +static int pcf8525_get_intb_irq(struct i2c_client *client)
+> +	/* stemp =3D (REF_CLK_MHZ/2**ref_ana_mpll_div) */
+> +	stemp =3D (REF_CLK_HZ / 1000000) * precision3;
+
+[Severity: Medium]
+Does dividing REF_CLK_HZ by 1000000 before scaling by precision3 drop the
+0.4 MHz fractional part of 38.4 MHz?
+
+Integer division turns 38400000 into 38, giving stemp =3D 38000 instead of
+38400 (REF_CLK_HZ / 1000) and shifting the computed cp_int_holder by 1 on
+the fallback calculator path.
+
+[ ... ]
+
+> +	/* stemp3 =3D cp_int_param[1] * stemp; */
+> +	stemp3 =3D DIV_ROUND_DOWN_ULL(stemp * cp_int_param[1], precision3);
+
+[ ... ]
+
+> +	/* stemp3 =3D cp_prop_param[1] * stemp; */
+> +	stemp3 =3D DIV_ROUND_DOWN_ULL(stemp * cp_prop_param[1], precision3);
+
+[Severity: High]
+Can passing negative s64 products to DIV_ROUND_DOWN_ULL() corrupt
+cp_int_holder and cp_prop_holder?
+
+Both cp_int_param[1] (-679588) and cp_prop_param[1] (-1160252) are negative,
+while DIV_ROUND_DOWN_ULL() casts its dividend to unsigned long long before
+dividing.  That wraps the products near U64_MAX and writes bogus charge-pump
+register values (0x15 and 0x1c) on every calculator invocation; div_s64() is
+needed instead.
+
+[ ... ]
+
+> +static int hdmi_eliza_pll_prepare(struct clk_hw *hw)
 > +{
-> +	struct fwnode_handle *fwnode =3D dev_fwnode(&client->dev);
-> +	int irq;
+> +	struct hdmi_pll_eliza *pll =3D hw_clk_to_pll(hw);
+> +	struct hdmi_phy *phy =3D pll_get_phy(pll);
 > +
-> +	irq =3D fwnode_irq_get_byname(fwnode, "intb");
-> +	if (irq >=3D 0 || irq =3D=3D -EPROBE_DEFER)
-> +		return irq;
+> +	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_CLOCK_PATTERN_CONFIG_0, BI=
+T(1), BIT(1));
+
+[Severity: High]
+Are the PLL registers left unprogrammed when HDMI is re-enabled at the same
+pixel clock?
+
+On disable, hdmi_eliza_phy_deinit() asserts software reset, and on the next
+enable hdmi_eliza_phy_init() resets the PHY again and overwrites
+MPLLB_CONTROL_12, MISC_CONTROL_2, and MISC_CONTROL_0 (leaving MISC_CONTROL_0
+at 0x7 instead of 0).  Because neither hdmipll nor
+disp_cc_mdss_hdmi_pclk_clk_src bypasses CCF rate caching,
+clk_core_set_rate_nolock() skips hdmi_eliza_pll_set_clk_rate() when the
+requested rate matches the cached rate, so hdmi_eliza_pll_prepare() starts
+the PLL with reset and overwritten registers on DPMS off/on or hotplug.
+
+[ ... ]
+
+> +static unsigned long hdmi_eliza_pll_recalc_rate(struct clk_hw *hw,
+> +					       unsigned long parent_rate)
+> +{
+> +	struct hdmi_pll_eliza *pll =3D hw_clk_to_pll(hw);
+> +	struct hdmi_phy *phy =3D pll_get_phy(pll);
+> +	u64 rate;
 > +
-> +	if (irq !=3D -ENOENT && irq !=3D -EINVAL && irq !=3D -ENODATA &&
-> +	    irq !=3D -ENXIO)
-> +		return irq;
+> +	pll->cfg.multiplier =3D hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CON=
+TROL_3) << 8;
+> +	pll->cfg.multiplier +=3D hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CO=
+NTROL_2);
 > +
-> +	if (fwnode_property_present(fwnode, "interrupt-names"))
+> +	pll->cfg.quotient =3D hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTR=
+OL_7) << 8;
+> +	pll->cfg.quotient +=3D hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONT=
+ROL_6);
+> +
+> +	pll->cfg.remainder =3D hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONT=
+ROL_9) << 8;
+> +	pll->cfg.remainder +=3D hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CON=
+TROL_8);
+> +
+> +	pll->cfg.denominator =3D hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CO=
+NTROL_5) << 8;
+> +	pll->cfg.denominator +=3D hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_C=
+ONTROL_4);
+> +
+> +	if (!pll->cfg.denominator)
 > +		return 0;
+> +
+> +	rate =3D hdmi_eliza_pll_vco_freq(REF_CLK_HZ, pll->cfg.multiplier,
+> +				       pll->cfg.quotient, pll->cfg.remainder,
+> +				       pll->cfg.denominator);
+> +
+> +	/* rate =3D vco_freq * 2 / (10 * 2^tx_clk_div) */
+> +	rate *=3D 2;
+> +	do_div(rate, 10);
+> +	rate >>=3D pll->cfg.tx_clk_div;
 
 [Severity: Medium]
-Does pcf8525_get_intb_irq() swallow IRQ mapping errors when "intb" is
-explicitly listed in interrupt-names?
+Should hdmi_eliza_pll_recalc_rate() read REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_1
+instead of shifting by the cached pll->cfg.tx_clk_div?
 
-fwnode_irq_get_byname() matches the name and calls fwnode_irq_get(), which
-converts IRQ mapping failures into -EINVAL (and missing or malformed
-specifiers return -EINVAL or -ENOENT). Converting those errors to 0 whenever
-interrupt-names is present silently disables the watchdog instead of failing
-probe. Checking fwnode_property_match_string() before fwnode_irq_get() would
-distinguish a missing name from a real IRQ lookup failure.
+When devm_clk_hw_register() calls recalc_rate() during probe,
+pll->cfg.tx_clk_div is still 0, so a bootloader-initialized PLL with
+tx_clk_div > 0 is reported at 2x to 32x its actual frequency.  The 8-bit
+reads from MPLLB_CONTROL_2..9 also omit & 0xff masking, so any non-zero
+upper bits would corrupt the reconstructed values.
 
 [ ... ]
 
-> @@ -809,6 +1093,38 @@ static int pcf8525_setup_wakeup_only(struct device =
-*dev,
->  	return pcf8525_update_ctrl2(pcf8525, PCF8525_CTRL2_AF, 0);
->  }
-> =20
-> +static int pcf8525_suspend(struct device *dev)
-> +{
-> +	struct pcf8525 *pcf8525 =3D dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	if (watchdog_active(&pcf8525->wdd)) {
-> +		/* Keep the counter and WD_CD state; only detach WDTF from INTB. */
-> +		ret =3D regmap_set_bits(pcf8525->regmap, PCF8525_REG_INTB_MASK1,
-> +				      PCF8525_MASK1_WD_CD);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	return 0;
-> +}
+> +	if (pixclock * bpp >=3D HDMI_PHY_MAX_BIT_RATE)
+> +		hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_TX_COMMON_CONTROL_0, BIT(=
+2), 0);
+> +	else
+> +		hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_TX_COMMON_CONTROL_0, BIT(=
+2), BIT(2));
 
-[Severity: Medium]
-Can an already-woken pcf8525_wdt_irq() thread issue I2C transfers after
-pcf8525_suspend() returns?
+[Severity: Low]
+Can pixclock * bpp overflow 32-bit unsigned long on 32-bit kernels?
 
-pcf8525_suspend() runs during dpm_suspend(), before suspend_device_irqs()
-runs in dpm_suspend_noirq(), and IRQ threads are not frozen by
-freeze_processes(). If INTB fires just before PCF8525_MASK1_WD_CD is set,
-the handler can still run while the parent I2C adapter is suspended:
-
-CPU0                              irq/pcf8525-wdt
-dpm_suspend()
-  pcf8525_suspend()
-                                  <INTB fires>
-    regmap_set_bits(..., WD_CD)
-  parent_i2c_suspend()
-                                  pcf8525_wdt_irq()
-                                    regmap_read(...)  <-- I2C suspended
-
-Calling synchronize_irq() or disable_irq() on pcf8525->irq_intb in
-pcf8525_suspend() (and re-enabling on resume if disabled) would ensure no
-in-flight handler accesses the bus after suspend.
+For pixel clocks >=3D 178.96 MHz (such as 594 MHz 4K60), unsigned long *
+unsigned int wraps below HDMI_PHY_MAX_BIT_RATE on 32-bit builds and sets
+the wrong BIT(2) polarity in TX_COMMON_CONTROL_0.  Evaluating the product
+in u64 arithmetic avoids the overflow.
 
 [ ... ]
 
-> @@ -837,6 +1153,11 @@ static int pcf8525_probe(struct i2c_client *client)
->  	if (irq < 0)
->  		return dev_err_probe(dev, irq, "failed to get INTA IRQ\n");
-> =20
-> +	pcf8525->irq_intb =3D pcf8525_get_intb_irq(client);
-> +	if (pcf8525->irq_intb < 0)
-> +		return dev_err_probe(dev, pcf8525->irq_intb,
-> +				     "failed to get INTB IRQ\n");
+> +	if (hdmi_eliza_phy_sram_init(phy))
+> +		return;
+> +
+> +	if (hdmi_eliza_phy_tx_ready_poll(phy))
+> +		return;
+> +};
 
 [Severity: Medium]
-Should pcf8525_get_intb_irq() be skipped when CONFIG_WATCHDOG is disabled?
+Should hdmi_eliza_phy_init() propagate -ETIMEDOUT from SRAM and TX ready
+polling instead of discarding it?
 
-pcf8525->irq_intb is only used in pcf8525_watchdog_init(), which returns
-immediately when !IS_ENABLED(CONFIG_WATCHDOG). Resolving it unconditionally
-here causes RTC probe to fail or stay deferred if INTB points to an
-unavailable or deferred interrupt controller on a kernel built without
-CONFIG_WATCHDOG.
+Because struct hdmi_phy_cfg::init and msm_hdmi_phy_init() return void,
+msm_hdmi_bridge_atomic_pre_enable() cannot detect a PHY initialization
+timeout and proceeds to prepare clocks, power up TX lanes, and enable HDMI
+mode instead of unwinding.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207051209.1600=
-357-1-shivprakash.gupta@nxp.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-drm-msm-hd=
+mi-eliza-v2-0-844fad3d958d@oss.qualcomm.com?part=3D6
