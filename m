@@ -1,120 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649678;
-	b=nr5tvzW1XcJ0GtVi8oqgNaf5y79su/z2tlhlLlU2BVM89qOLnWwSsKcHVddYXHksnzYd
-	 dRQbyFfPbzDNwrBmhy/lG4lC1Gpv1pYCAo8H3kZzFZvqd2Kw0otKoP/JGPQBMzGl739b3
-	 V50rRWuT54LwqGLtdJhi63hYsB4hg9LLe5SpwyCm/QXQnzaPzzG1mbfTw6n4ckhjPAY9u
-	 /eCf5gePL9ON1SXaLamrWSKKt5qYlE2ur3j19FvBDLLkYyN8JgcfBasEj2+FDOWD+6qda
-	 NrKfFwY+kKe7UMLZ+QrMrzuABQcmXG0+H0R1oyxwvfYdi1s+Vy32eak38S3U9/1g5QA==
+	t=1796649774;
+	b=S64eIav9cKa1xzQI8KUPB1bI53Vd6ZTOo2RC/X4Z0bdInDHTTK4UT3UwNPmBL8VGYRCS
+	 d0V2M4jkY6GPB4WIVphCBqyN8bHfNe4SkIDHbxBZtNLZe6C7S6N1neL7RnLbbPF495vmx
+	 MItZ8l99VsPxvTWbeFbNSp4FRL/ULTqn1u0GnooGK4AT+qnLKFmi6+UdJOFi+fovGSqXH
+	 ji/+E2Iu7XG82YrSztTS1Q94EAc8T2gQNWDyFirMHEdQliPlX9jri31Qtorpdw1hysEaH
+	 aoe0kt5yi650DghI/kkmL8TdfctAYuYyPFN1aVSiGQmeh5hEroDiSUd3aTDWtfoitFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649678;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=eMP27Tler8Bl9OkWueKon4FsgLG62l8XayD3Xs2F/2Y=;
-	b=fU103NAUm0yV5yLYHpVwk2JguCbMdN2jLtxsHVg1X0iQmsUl/hJrbtQ+5EwfYwG3kAQ7
-	 Zh6LHl9uae/wL4UMfWcQlU9kOTcRK1mP7w9Lgekc30SgFNPlhLHzI7F+esJeAe/zL657A
-	 xsDrMdSuKr+rWgwrw0oN++yapAXrAOrZabB5ftPqbFW7icwpDIsVSN3zJD0u+JN2pSW0q
-	 ijzdNk/qSQbWH8ucuaB3kZ9hhs+uayCkFO+2BARiLdytbLKRBoy9T10r5bMRaVtRIvYJo
-	 I7bVGdEAFd3QzaIMu0WE5IAni1wjVMcqFJOx3+daHzUg2tJSJPoVxZcI/BVon/1TFGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649774;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rcbGhf7crtX/Howq1rrVgd4yC30bTn4t2dtsyCtPKic=;
+	b=b4ArHCKCFyfM1jxLqJj0JDUlRF2wpdXYpuYZEtzFSTnmL53i2saEa192v/UTfVGmeUk5
+	 lSA1x9oozIV3i1E+xBfVglsLmA+vKQlYlf0m0j7eUdEqacb5NZaItk/Q3Nn+GFY3WpSxM
+	 Tt9dkx/cxS3r0ru6Fi9waWm5/nTktFpmEsJUw7Rl2hEwCzZ5pUSRcUUn0SWXv8St7L1yo
+	 UiYWgm3kKxdyXLHKJRAiIVtazguZJwKeKRYONKBUlT54kaK4lKJQTlpAqJiUV9PWwxmDo
+	 QgkElmblZmkBFRXoYwuBTQpMd5CuYQAXWb2cS6pKjNG0P57DV10qgmo/zOrTUt+WBBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=4stbOHSh;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=KKzBMKBl;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3Rrx+D0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2032A606A31D;
-	Mon,  7 Dec 2026 13:21:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2032A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DD9606A695;
+	Mon,  7 Dec 2026 13:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=4stbOHSh;
-	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=KKzBMKBl
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1796649676; bh=eMP27Tler8Bl9OkWueKon4F
-	sgLG62l8XayD3Xs2F/2Y=; b=4stbOHShBad59XoUbySepAUB7O4lsLUYyiJYlon62kXI8AUq+7
-	2FHAHIjIRs43QFgziZ+r4pLQZJFUN9UZpxCQ==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1796649676; bh=eMP27Tler8Bl9OkWueKon4F
-	sgLG62l8XayD3Xs2F/2Y=; b=KKzBMKBlM5Q4IKOoz1TrrR1tZJyUSTV4HG/QxlWTN7uCth6Heb
-	EmHzZubl43IdGvahXVFdOmPcIVSv7Tp2sXHSMKhqMQYWZTNm4UsycS0i5/vTUQnF0yS77JEG2KC
-	WVinJCilPJKj3B7uOvQVRPzQyIJGmEpHoR+BjZd8KL4Fx5/Hy41ELHBFbwIRf396JghPMmrRX2I
-	FpoVRQ9Pp47fDo9nWAzDkcmmqLXYoHDA1XOfYp8QaALeFEwKydjaeQwxslTpf+MZwHjkk7CPvAM
-	YiLQisYx/PDG0J2CH2rz771CWWbkVvXDqcijghjXS+1J6z8tEZjee6nLgvoAP3u0qnQ==;
-Message-Instance: m=1; h=sha256:LTx/0zHS6s5ylkNJ1LyvD55wVzfvn9RBaMyWlNrC
-	mNA=:34DqnlviIZjKDkyGeK/Elrx8B04S/wlgc+jNSH1Gyww=;
-DKIM2-Signature: i=1; m=1; t=1796649676; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
-	QGdtYWlsLmNvbT4=,PHZsYWRpbWlyLmx5cGFrQGdtYWlsLmNvbT4=,PGFiZWx2ZXNhQGtlcm5l
-	bC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNv
-	bm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5v
-	cmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsr
-	ZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZr
-	b3VsQGtlcm5lbC5vcmc+,PGFuZHJldytuZXRkZXZAbHVubi5jaD4=,PGtvbnJhZC5keWJjaW9A
-	b3NzLnF1YWxjb21tLmNvbT4=,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdl
-	ci5rZXJuZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1t
-	c21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5l
-	dGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:I0jetm59
-	SQuq8fSFu2sT0sq5wfnFBw+CdG6/pdGbg13Uml8q/ulr2T0B27rJ2I5WOu/S6THvEDJkX4bJ
-	mX65AQ==|v2-mldsa44-20261206:mldsa44:HNEJQDmBC5pYX3VoTbGJyK+NDMEx/lo5jK0l
-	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
-	AAAAAAAAAAAAAAAAABUnLz8=|v2-rsa-20261206:rsa-sha256:ChvCCRIRaQA9py2G+ZwB
-	qkmB+JcrVGfER55Bq6WZnKdS2Mvzs6MI3K/lv5NXxic7YAK10hzqc5sYIZ3OETBJxYquhr5a
-	+pzpj5zBfdHq21DMz2vHXVBuagcReZ6W3VZE5Uo1tQx7hUQ6NQX2WVzDW8AjVtMF+yqjzQxt
-	cd7yfSvDdEfU04xqhxgGcwFFVDUE5VxuDUmrNvdjljUEBhwVspvJ/n9OfYrXJ9bvaQGwmNXk
-	OpSD6bvsfo4YwxdDD1YR+zFayejkD/qLgUtwbO92uCGGEjFNfa5l+tgl+Yhe4ZTEiZe4Ebgk
-	c6m/1wXwzJRobwYdrMcdJKNrYuk3FyOqrQ==;
-Message-ID: <c8300736-113e-432e-a110-8b3f9c10f3ec@mainlining.org>
-Date: Mon, 7 Dec 2026 16:21:14 +0300
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3Rrx+D0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888571F0093B;
+	Mon,  7 Dec 2026 13:22:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796649774;
+	bh=rcbGhf7crtX/Howq1rrVgd4yC30bTn4t2dtsyCtPKic=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=o3Rrx+D0X93u4cvHcJ+lNulatNUqzGKWOjrs/YcxPaGzvRfwTDAAUJFngZ0zHZIPI
+	 N95TIIIWE1iKUjOl6e1toTct8YBPIxH7HWmIdRGhrCWxc7XRLcBIrjr4s9qsAz2AF8
+	 7b0pjisSQv97LQLuoGazAZk+RJOlZZwxqFAVn3K3MgVgCEMoH9X8CRefbQwOn9T0XV
+	 0BraX4IBtig3dqRRDRfP0jqCFrD75u9ZL5ZyOyi0uusxW6+vcDaR02tOOWuoc3qlnx
+	 AWid2J7OjA4zj3D8tiGUfp8m5BVDU/hCMoVZntF8mn/hprCZ3QvCjl3EQqTyy7GPbP
+	 H0AUB4arNAiaw==
+Date: Mon, 7 Dec 2026 14:22:51 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Chris Scott <gilroyscott1970@gmail.com>
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, pawlik.dan@gmail.com,
+	zhengping.zhang@airoha.com
+Subject: Re: [PATCH net-next 3/3] net: airoha: npu: use coherent memory for
+ mailbox messages
+Message-ID: <axazK1i6rGKqvSIs@lore-desk>
+References: <20261207120955.88611-1-gilroyscott1970@gmail.com>
+ <20261207120955.88611-4-gilroyscott1970@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -124,91 +64,232 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/16] net: ipa: refactor GSI code
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
- devicetree@vger.kernel.org, Vladimir Lypak <vladimir.lypak@gmail.com>,
- Sireesh Kodali <sireeshkodali1@gmail.com>
-References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
- <20261207-qcom-ipa2-support-v1-2-b8c03d7f69d2@mainlining.org>
- <5af63cd1-031f-415f-bec7-af9866718111@oss.qualcomm.com>
- <b2255c18-7e73-42b9-bf09-50d13d05c2fa@mainlining.org>
- <b6148897-af01-4e76-ba4e-375a6f3d3d42@oss.qualcomm.com>
-Content-Language: ru-RU, en-US
-From: Nickolay Goppen <setotau@mainlining.org>
-In-Reply-To: <b6148897-af01-4e76-ba4e-375a6f3d3d42@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="G6e5JVxcjqrH2MyU"
+Content-Disposition: inline
+In-Reply-To: <20261207120955.88611-4-gilroyscott1970@gmail.com>
 
+--G6e5JVxcjqrH2MyU
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-07.12.2026 16:19, Konrad Dybcio пишет:
-> On 12/7/26 2:09 PM, Nickolay Goppen wrote:
->> 07.12.2026 16:08, Konrad Dybcio пишет:
->>> On 12/7/26 1:46 PM, Nickolay Goppen wrote:
->>>> Co-developed-by: Vladimir Lypak <vladimir.lypak@gmail.com>
->>>> Signed-off-by: Vladimir Lypak <vladimir.lypak@gmail.com>
->>>> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
->>>> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
->>>> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
->>>> ---
->>>>    drivers/net/ipa/Makefile                           |   2 +-
->>>>    drivers/net/ipa/gsi.c                              | 319 +++++++++++----------
->>>>    drivers/net/ipa/gsi_reg.c                          |  12 +-
->>>>    drivers/net/ipa/gsi_reg.h                          |   8 +-
->>>>    drivers/net/ipa/ipa.h                              |   6 +-
->>>>    drivers/net/ipa/ipa_cmd.c                          |  78 ++---
->>>>    drivers/net/ipa/ipa_cmd.h                          |  20 +-
->>>>    drivers/net/ipa/{gsi.h => ipa_dma.h}               | 183 ++++++++----
->>>>    .../net/ipa/{gsi_private.h => ipa_dma_private.h}   |  61 ++--
->>>>    drivers/net/ipa/ipa_endpoint.c                     |  74 ++---
->>>>    drivers/net/ipa/ipa_endpoint.h                     |   6 +-
->>>>    drivers/net/ipa/ipa_gsi.c                          |  18 +-
->>>>    drivers/net/ipa/ipa_gsi.h                          |  12 +-
->>>>    drivers/net/ipa/ipa_main.c                         |  16 +-
->>>>    drivers/net/ipa/ipa_mem.c                          |  14 +-
->>>>    drivers/net/ipa/ipa_power.c                        |   4 +-
->>>>    drivers/net/ipa/ipa_table.c                        |  28 +-
->>>>    drivers/net/ipa/{gsi_trans.c => ipa_trans.c}       | 185 ++++++------
->>>>    drivers/net/ipa/{gsi_trans.h => ipa_trans.h}       |  89 +++---
->>>>    19 files changed, 632 insertions(+), 503 deletions(-)
->>> A 1000+ lines of diff with no commit message doesn't spark
->>> confidence. Please describe follow the obligatory:
->>>
->>> https://docs.kernel.org/process/submitting-patches.html#describe-your-changeslore
->>>
->>> and if possible, split up this commit into smaller, more
->>> digestible chunks
->> Oh, my bad, forgor to add a description
-> Please also run b4 prep --check for the next submission which
-> will run checkpatch on the whole patchset, it will point out
-> some obvious problems like this one.
->
-> If you're into that, you can prompt an LLM with something simple
-> like:
->
-> """
-> We're in a linux kernel tree, don't build it, don't edit .config.
-> Review the patches on this branch.
-> """
-checkpatch didn't point.me at absence of descriptions
->
-> It's not as good as sashiko, but it gets you ~80% there for a
-> couple cents (with the cheap models at API rates) or next to
-> nothing if you have subscriptions/a local setup
->
-> Konrad
+> From: Daniel Pawlik <pawlik.dan@gmail.com>
+>=20
+> airoha_npu_send_msg() maps the caller's kzalloc() buffer with
+> DMA_BIDIRECTIONAL. These buffers are small and not cacheline aligned,
+> so on arm64 the mapping bounces through swiotlb. On a 2 GiB EN7581
+> board the default swiotlb pool sits above 0xc0000000 (0xff6cf000 on
+> W1700K), outside the 0x80000000-0xbfffffff window the NPU can address;
+> higher addresses alias the lower 1 GiB. On W1700K + MT7996 this makes
+> WLAN_FUNC_GET_WAIT_NPU_VERSION read back 0.0 and mt76 does not bind
+> NPU offload.
+>=20
+> Allocate one coherent buffer per NPU core at probe and reuse it under
+> the per-core mailbox lock. With the previous patch it comes from the
+> NPU DMA pool, inside the window. airoha_npu_send_msg() is also called
+> from PPE foe_commit under spin_lock_bh(), which rules out a per-message
+> GFP_ATOMIC coherent allocation.
+>=20
+> Add __airoha_npu_send_msg() with an optional reply buffer so only
+> callers that consume the NPU response copy it back: GET callers copy
+> the trailing response payload and airoha_npu_ppe_stats_setup() the
+> whole message. SET-only callers, including the PPE foe_commit hot
+> path, skip the copy.
+>=20
+> The original version of this patch was written with Cursor (composer-2);
+> it was rebased onto net-next and its commit message rewritten with
+> Claude (Anthropic).
+>=20
+> Link: https://lore.kernel.org/r/20260809152813.585797-1-pawlik.dan@gmail.=
+com
+> Link: https://lore.kernel.org/r/atCRsquzA1UxSpCc@mediatek.com
+> Signed-off-by: Daniel Pawlik <pawlik.dan@gmail.com>
+> [chris: airoha_npu_send_msg() no longer copies the reply back;
+>  airoha_npu_ppe_stats_setup() asks for it explicitly]
+> Signed-off-by: Chris Scott <gilroyscott1970@gmail.com>
 
--- 
-Best regards,
-Nickolay
+Hi Daniel and Chris,
 
+I guess this patch is fine, just a couple of nits inline. Fixing them:
+
+Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+
+> ---
+>  drivers/net/ethernet/airoha/airoha_npu.c  | 70 +++++++++++++++++------
+>  include/linux/soc/airoha/airoha_offload.h |  3 +
+>  2 files changed, 54 insertions(+), 19 deletions(-)
+>=20
+> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ether=
+net/airoha/airoha_npu.c
+> index 00f4e30550..93bd223775 100644
+> --- a/drivers/net/ethernet/airoha/airoha_npu.c
+> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
+> @@ -24,6 +24,12 @@
+>  #define NPU_EN7581_FIRMWARE_RV32_MAX_SIZE	0x200000
+>  #define NPU_EN7581_FIRMWARE_DATA_MAX_SIZE	0x10000
+>  #define NPU_DUMP_SIZE				512
+> +/*
+> + * Mailbox DMA payload size. Covers sizeof(struct ppe_mbox_data) (28) and
+> + * WLAN TLV messages (header + payload); largest in-tree WLAN payload to=
+day
+> + * is 16 bytes (INODE_TXRX_REG_ADDR). Keep headroom for future commands.
+> + */
+> +#define AIROHA_NPU_MBOX_SIZE			256
+> =20
+>  #define REG_NPU_LOCAL_SRAM		0x0
+> =20
+> @@ -161,23 +167,32 @@ struct wlan_mbox_data {
+>  	DECLARE_FLEX_ARRAY(u8, d);
+>  };
+> =20
+> -static int airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
+> -			       void *p, int size)
+> +static int __airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
+> +				 const void *data, int len, void *reply,
+> +				 u16 reply_len)
+>  {
+> -	u16 core =3D 0; /* FIXME */
+> -	u32 val, offset =3D core << 4;
+> -	dma_addr_t dma_addr;
+> +	struct airoha_npu_core *core =3D &npu->cores[0]; /* FIXME: core */
+> +	u32 val, offset =3D 0;
+>  	int ret;
+> =20
+> -	dma_addr =3D dma_map_single(npu->dev, p, size, DMA_BIDIRECTIONAL);
+> -	ret =3D dma_mapping_error(npu->dev, dma_addr);
+> -	if (ret)
+> -		return ret;
+> +	if (len > AIROHA_NPU_MBOX_SIZE)
+> +		return -EINVAL;
+> =20
+> -	spin_lock_bh(&npu->cores[core].lock);
+> +	if (reply && reply_len > len)
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * The NPU only reaches DRAM at 0x80000000-0xbfffffff; a streaming
+> +	 * mapping of the caller buffer may bounce through swiotlb outside
+> +	 * that window. Use the probe-time coherent buffer, which comes from
+> +	 * the NPU DMA pool when one is declared.
+> +	 */
+> +	spin_lock_bh(&core->lock);
+> =20
+> -	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(0) + offset, dma_addr);
+> -	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(1) + offset, size);
+> +	memcpy(core->buf, data, len);
+> +
+> +	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(0) + offset, core->addr);
+> +	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(1) + offset, len);
+>  	regmap_read(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, &val);
+>  	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, val + 1);
+>  	val =3D FIELD_PREP(MBOX_MSG_FUNC_ID, func_id) | MBOX_MSG_WAIT_RSP;
+> @@ -190,13 +205,21 @@ static int airoha_npu_send_msg(struct airoha_npu *n=
+pu, int func_id,
+>  	if (!ret && FIELD_GET(MBOX_MSG_STATUS, val) !=3D NPU_MBOX_SUCCESS)
+>  		ret =3D -EINVAL;
+> =20
+> -	spin_unlock_bh(&npu->cores[core].lock);
+> +	/* Copy the trailing reply_len bytes of the response. */
+> +	if (!ret && reply)
+> +		memcpy(reply, core->buf + len - reply_len, reply_len);
+> =20
+> -	dma_unmap_single(npu->dev, dma_addr, size, DMA_BIDIRECTIONAL);
+> +	spin_unlock_bh(&core->lock);
+> =20
+>  	return ret;
+>  }
+> =20
+> +static int airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
+> +			       void *data, int len)
+> +{
+> +	return __airoha_npu_send_msg(npu, func_id, data, len, NULL, 0);
+> +}
+> +
+>  static int airoha_npu_load_firmware(struct device *dev, void __iomem *ad=
+dr,
+>  				    const char *fw_name, int fw_max_size)
+>  {
+> @@ -445,8 +468,9 @@ static int airoha_npu_ppe_stats_setup(struct airoha_n=
+pu *npu,
+>  	ppe_data->func_id =3D PPE_FUNC_SET_WAIT_FLOW_STATS_SETUP;
+>  	ppe_data->stats_info.foe_stats_addr =3D foe_stats_addr;
+> =20
+> -	err =3D airoha_npu_send_msg(npu, NPU_FUNC_PPE, ppe_data,
+> -				  sizeof(*ppe_data));
+> +	err =3D __airoha_npu_send_msg(npu, NPU_FUNC_PPE, ppe_data,
+> +				    sizeof(*ppe_data), ppe_data,
+> +				    sizeof(*ppe_data));
+
+why do you need to use __airoha_npu_send_msg() here? I do not think you are
+waiting for a reply. I think you can just use airoha_npu_send_msg(). Am I
+missiing something?
+
+>  	if (err)
+>  		goto out;
+> =20
+> @@ -500,9 +524,8 @@ static int airoha_npu_wlan_msg_get(struct airoha_npu =
+*npu, int ifindex,
+>  	wlan_data->func_type =3D NPU_OP_GET;
+>  	wlan_data->func_id =3D func_id;
+> =20
+> -	err =3D airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len);
+> -	if (!err)
+> -		memcpy(data, wlan_data->d, data_len);
+> +	err =3D __airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len,
+> +				    data, data_len);
+>  	kfree(wlan_data);
+> =20
+>  	return err;
+> @@ -801,6 +824,15 @@ static int airoha_npu_probe(struct platform_device *=
+pdev)
+>  	if (err)
+>  		return err;
+> =20
+> +	for (i =3D 0; i < ARRAY_SIZE(npu->cores); i++) {
+> +		struct airoha_npu_core *core =3D &npu->cores[i];
+> +
+> +		core->buf =3D dmam_alloc_coherent(dev, AIROHA_NPU_MBOX_SIZE,
+> +						&core->addr, GFP_KERNEL);
+> +		if (!core->buf)
+> +			return -ENOMEM;
+
+can you just move it in the for loop above? Maybe you need to move even
+dma_set_mask_and_coherent() but I guess that's fine.
+
+> +	}
+> +
+>  	err =3D airoha_npu_run_firmware(dev, base, &res);
+>  	if (err)
+>  		return err;
+> diff --git a/include/linux/soc/airoha/airoha_offload.h b/include/linux/so=
+c/airoha/airoha_offload.h
+> index 7589fccfee..16a988ad74 100644
+> --- a/include/linux/soc/airoha/airoha_offload.h
+> +++ b/include/linux/soc/airoha/airoha_offload.h
+> @@ -173,6 +173,9 @@ struct airoha_npu {
+>  		/* protect concurrent npu memory accesses */
+>  		spinlock_t lock;
+>  		struct work_struct wdt_work;
+> +		/* Coherent bounce buffer for mailbox cmd/rsp */
+> +		void *buf;
+> +		dma_addr_t addr;
+>  	} cores[NPU_NUM_CORES];
+> =20
+>  	int irqs[NPU_NUM_IRQ];
+> --=20
+> 2.53.0
+>=20
+
+--G6e5JVxcjqrH2MyU
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxazKwAKCRA6cBh0uS2t
+rECcAQDYMyIRd1PpphGCD3mK31OTOS1x8ZNDWImtE7w2lG2WaQEAhcF1e3FRK8/g
+PHTN8yoB6wOrufGajU4S+fYvYx3rYww=
+=QTN3
+-----END PGP SIGNATURE-----
+
+--G6e5JVxcjqrH2MyU--
