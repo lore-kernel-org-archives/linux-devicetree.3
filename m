@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621683;
-	b=rAy2o91VNXnYyKzbRPDZIi4qhu8WiKUjXpwkHmPSvgB6Zp2tY2Pr4HuXxNPp+e3kfHCp
-	 FTTTgzfxI00YFPsj/Az+ei2jS+BE9j+r/0StPp5SxuFnHhbSp99jZriPKpVbM3/QBCf4P
-	 BLTWsnGJ8qp2wn3anpIqz7AO0ovvVSCNiqsNQ7iN+Aa5pZFSiA+3iQ1AHgnhV/l78jwvZ
-	 wdJn2fFk8n2huzrTZ/DoLPR+frD8tLocAomE3fxEOYTkncVOWNWSNEez20rxoRfej2meH
-	 rYSdWWj7XbhEsK/fqkuybcabowxnkryGPosYq7p5ACLexsuEqhAxs3URA40CUOSHVfg==
+	t=1796622054;
+	b=TsGrdHbOIsbsILzzbRdEimbYmZN1DjfTBVQHbs6kgt0VbCjfsX00t0aKXbC0mGyN5f+O
+	 cUFn9ArASUcTE2L/Txw/twyebr6KAYPSNAcG1cNq796QBh4KsNdqddusK2toYp5wwW1MM
+	 +zhBIwRIaRRfUxGNRL5W2peuZ49PY8sauh1CDVl366hZLzqowyccT3ZDuqgjjsu+/0FQD
+	 fQPe/4dNAdsZudt0a8Y1ExSs+gS0iYoKXapg1k3P9PCyor2XB6bI5IcndepR6yEtK7C5b
+	 D+WbJDt/+MppMJlqHZRklpQhW1a+w02fggoBn7bwZ0JomN5Rc8yWI6eAHhS3UYE0WtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621683;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=oPXxrxktur4oI5Msb9VtOpdhjMaVT6LTtKBptF62kjI=;
-	b=R2nWdPiNcpmoPufm0oQH31thCfxJYhvl4Gb9pSju6uUeniaGajR0t7VphMeNHhSiB3VJ
-	 ETKmGxgYlKJ9NlEIgpI8H9CDAN52PKmg0iE1wJy9wGVyLCZx4Ju9v2RLUfkPdR37fRNgZ
-	 S0pt99eq3SFVEJrvgzY5VG53v8jY1oWEcpFNYaIRymgn4qHPlBkZ8KFa9YMPZOGf7qMKs
-	 IqqmcBKrnBQxB59sPQF+AOlnSKHz69+7jxTQpt6WV1NyTGijxK2uzXfMadI5f4Odsg8iu
-	 Wwm0O+iVctugQn/If4cOWwXzk6Fz7VcaV91R0ocPTkLRJDgXRlJxu4ydQP/MHMLhvdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796622054;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=dInaA/5f9QvYHGVmP0CyUJ6J213UGdXVxbgR4l4sXvE=;
+	b=DdLXhdwqdIusBqfe/d+fqFswnSoSWNdCpg+h8TNDh5778MQxEsBd3hK0HU9BMnBLnVPx
+	 4y7ywUGDaO4utd+kEgfxwYsEy95nmpb66UD4ykWC/hfApnPqSb4zZn1O8Wb2V4Ygb0zSm
+	 BpAl3EF6KQGixMpGmjAnMUoZXx16iXoPbFImjBu5gGvk/P/86kQUx0YvTgPxsx0D1pZc7
+	 582zEEm/PhJdnmkd+oRC9TqBFAYx42o65yIMLU9yGh+BfTwEhNxTkd43ww47JSuo2Xb/q
+	 SfbLium4ETi9cXqECryS3ug84Ibn9TVrasG5RldpbxxTKmVSwgcBVoEqaQk+iaO654g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7uZRWEZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZS2hwQt/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88D82606A31D;
-	Mon,  7 Dec 2026 05:34:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE22B606A31D;
+	Mon,  7 Dec 2026 05:40:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7uZRWEZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F19A1F00936;
-	Mon,  7 Dec 2026 05:34:43 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZS2hwQt/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 084BC1F0093B;
+	Mon,  7 Dec 2026 05:40:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796621683;
-	bh=oPXxrxktur4oI5Msb9VtOpdhjMaVT6LTtKBptF62kjI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M7uZRWEZaydwYT0s01zW/EEno2lPjMe/n/su8I6DVFbIAw5em6YEG0K0gBV5JbFIY
-	 iBbHylTgC+IIw/1ZS6gC73xUIRPzQ/xeXejpqH2WoLyRw+jhHJfnSzL6kwd97r20uC
-	 jLK++tUZYdW55gccxVaXzFwri1RVZCkMQUVm5SCTIGfrkdUGX8ovlQPNf7xUWUTqGN
-	 aM6a93kaYpTl5If4SnGyKhfQExh23+bGPLLMxsfE71hPuNnBwq1L/b1JFqU49U7IOQ
-	 sHv6m2O6OEpKYcgIGmbhGzqivliVG11/+hBQxXVnWFym1LCEtCBnxC3/H1b+4JBDtb
-	 HXwoj8ZC+Bsag==
-Message-ID: <sashiko-outbox-253369@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 2/4] rtc: pcf8525: Add NXP PCF8525 RTC driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shiv Prakash Gupta" <shivprakash.gupta@nxp.com>, linux-rtc@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261207051209.1600357-3-shivprakash.gupta@nxp.com>
-References: <20261207051209.1600357-1-shivprakash.gupta@nxp.com>
- <20261207051209.1600357-3-shivprakash.gupta@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 05:34:42 +0000
+	s=k20260515; t=1796622054;
+	bh=dInaA/5f9QvYHGVmP0CyUJ6J213UGdXVxbgR4l4sXvE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ZS2hwQt/UakGctqpPBqT7NMd/R5027/e9Sv6nnvdeNLBy1MCrqLgtHnbWvX59xias
+	 juIC1JbGu0/Y+K/87V/HIrc8DFJPsA88fnEwvpuVXIpmVv+coPyl0asco7plpNgm+x
+	 QGrskQXoC9UOIQBpGNgqtO22I7Z1eVWqzjfHzkDWXzujjnLVYompSLXVEh4mJUDGMZ
+	 3uf5Q5XB1Dw0vTzqHbs827/+VAqD9dVVmRwsfymSXSP0Ld8GcjnKoEslCzJoqMFvOU
+	 kR7zAWMXs7jwCjLjbZd6ftqw+99vQgrbQe3RJ7LNvf2EeK05xONk5ZdPJ/p5yU9IEZ
+	 n/lTicoekrW6g==
+Message-ID: <cc57194a-0810-4d23-aebf-ea858b8b00f1@kernel.org>
+Date: Mon, 7 Dec 2026 06:40:48 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,226 +50,111 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] arm64: dts: qcom: eliza-mtp: Add WCD9390 USB-SS mux
+ for DP alt mode
+To: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261112-eliza-wcd-mux-fix-v2-1-ce7eedf47bb3@oss.qualcomm.com>
+ <8105d2d6-df33-4e93-b882-2b6ce210d678@kernel.org>
+ <0b0f0c01-4436-44c1-b0cb-bb6a93ce76c9@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <0b0f0c01-4436-44c1-b0cb-bb6a93ce76c9@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] rtc: pcf8525: concurrent I2C accesses during
-  pcf8525_otp_refresh() blackout
-- [Medium] rtc: pcf8525: wakeup init mismatch in pcf8525_probe() hides
-  wakealarm
-- [Medium] rtc: pcf8525: RTC_VL_READ in pcf8525_rtc_ioctl() omits OSF
-  and VLF flags
-- [Medium] rtc: pcf8525: failed OTP refresh in pcf8525_set_time() is not
-  retried
-- [Low] rtc: pcf8525: undocumented timestamp sysfs ABI and timestamp1
-  semantic clash
-- [Low] rtc: pcf8525: missing multi-byte I2C functionality check in
-  pcf8525_probe()
-- [Low] rtc: pcf8525_ts_apply_offset() duplicates rtc_add_offset() via
-  private fields
---
+On 07/12/2026 06:18, Balaji Kalkonda wrote:
+> 
+> On 05-12-2026 08:36 pm, Krzysztof Kozlowski wrote:
+>> On 12/11/2026 11:18, Balaji Kalkonda wrote:
+>>> The WCD9390 USB-SS mux routes the AUX/SBU lines between the USB-C
+>>> connector and the DP PHY, but eliza-mtp lacks the devicetree node for
+>>> it. Without a physical path for AUX, every DPCD probe times out and
+>>> the display never comes up:
+>>>
+>>>   msm_dpu ae01000.display-controller: [drm:drm_dp_dpcd_probe [drm_display_helper]] dpu_dp_aux: 0x00102 AUX -> (ret=-110)
+>>>   msm_dpu ae01000.display-controller: [drm:msm_dp_bridge_hpd_notify [msm]] type=10 link hpd_link_status=0x0, status=2
+>>>   [drm:msm_dp_bridge_detect [msm]] failed to read caps
+>>>   [drm:msm_dp_bridge_detect [msm]] aux not connected
+>>>
+>>> Add the wcd_usbss typec-mux node on i2c3, along with its supply and
+>>> reset line, and wire its SBU endpoint to a new port on the pmic-glink
+>>> connector. This gives the AUX/SBU signals a physical path from the
+>>> USB-C connector through the mux to the DP PHY.
+>>>
+>>> Fixes: 193fd5f1aadf ("arm64: dts: qcom: eliza-mtp: Enable DisplayPort on USB")
+>>> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+>> v1 which was reviewed DID NOT have a Fixes tag. Why did you add it after
+>> review?
+> 
+> Hi Krzysztof,
+> While reviewing eliza-mtp, I noticed that the DisplayPort node was already enabled, so I initially assumed DP support had been fully enabled. However, DP was not functional on hardware, and I observed repeated AUX timeout and "aux not connected" errors.
+> 
+> Further investigation showed that the WCD9390 USB-SS mux node was missing from the DTS. After adding the mux and the required connections, DisplayPort came up successfully. Based on that finding, I submitted this fix upstream.
+> 
+> The Fixes tag was intended to reference the commit that enabled DP over USB-C, but I inadvertently omitted it from v1 and added it in v2.
 
-commit 012a5ad85a9a7eb0efd7d87a0fa07d62230b403d
-Author: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+The DP patch from that time, before the rest of USB stack was in place,
+yet it was still correct code. Nothing to be fixed here, because your
+change is incorrect when combined with the older/mentioned 193fd5f1aadf
+commit - there is no USB there.
 
-rtc: pcf8525: Add NXP PCF8525 RTC driver
+> 
+> Hi @jorn,
+> If you would prefer not to have the Fixes tag, I can send a v3 with it removed.
 
-This commit adds an I2C RTC driver for the NXP PCF8525 with alarm, external
-and last-write timestamp, aging offset, and backup power switchover support.
+Patch was merged, so nothing to change now.
 
-> diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
-> new file mode 100644
-> index 0000000000000..48363898b241b
-> --- /dev/null
-> +++ b/drivers/rtc/rtc-pcf8525.c
-
-[ ... ]
-
-> +static int pcf8525_otp_refresh(struct pcf8525 *pcf8525)
-> +{
-> +	unsigned int val;
-> +	int ret;
-> +
-> +	ret =3D regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CLKOUT,
-> +				PCF8525_CLKOUT_OTPR);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D regmap_set_bits(pcf8525->regmap, PCF8525_REG_CLKOUT,
-> +			      PCF8525_CLKOUT_OTPR);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* The OTP refresh needs up to 100 ms; do not access the chip meanwhile=
-. */
-> +	msleep(PCF8525_OTP_REFRESH_MS);
-
-[Severity: Medium]
-Can concurrent I2C accesses reach the chip during the 100 ms OTP refresh
-window?
-
-CPU0                              CPU1
-rtc_set_time()
-  mutex_lock(&rtc->ops_lock)
-  pcf8525_set_time()
-    pcf8525_otp_refresh()
-      msleep(100)
-                                  timestamp1_show()
-                                    pcf8525_ts_read()
-                                      regmap_bulk_read()  <-- I2C access
-
-rtc->ops_lock only serializes rtc_class_ops callbacks, and regmap only locks
-around individual register transfers.  timestamp1_show(),
-timestamp0_show()/timestamp0_store(), the threaded pcf8525_irq() handler,
-and pcf8525_unmask_irqs_inta() after devm_rtc_register_device() can all
-issue I2C accesses while pcf8525_otp_refresh() sleeps.
-
-Accessing the chip during this window violates the hardware requirement and
-can cause I2C errors or fail the OTP refresh with -ETIMEDOUT.  A chip-wide
-mutex (or custom regmap lock) ordered inside rtc->ops_lock and held across
-pcf8525_otp_refresh() would serialize all callers without deadlocking
-devm_rtc_unregister_device().
-
-[ ... ]
-
-> +	refresh_otp =3D old_time[0] & PCF8525_SC_OSF;
-
-[ ... ]
-
-> +	/* The write cleared OSF, so refresh the OTP even if STOP failed. */
-> +	if (!ret && refresh_otp) {
-> +		int otp_ret =3D pcf8525_otp_refresh(pcf8525);
-> +
-> +		if (!ret2)
-> +			ret2 =3D otp_ret;
-> +	}
-
-[Severity: Medium]
-If pcf8525_otp_refresh() fails here, will a retry of pcf8525_set_time() skip
-the OTP refresh?
-
-The preceding bulk write to PCF8525_REG_100THS already cleared
-PCF8525_SC_OSF in hardware.  If pcf8525_otp_refresh() fails with a transient
-I2C error or -ETIMEDOUT, the next RTC_SET_TIME call reads OSF as 0 and
-returns success while leaving OTP calibration unrefreshed.
-
-Tracking a pending OTP-refresh flag in struct pcf8525 (or checking
-PCF8525_CLKOUT_OTPR) would ensure a subsequent pcf8525_set_time() retries
-the refresh.
-
-[ ... ]
-
-> +	switch (cmd) {
-> +	case RTC_VL_READ:
-> +		ret =3D regmap_read(pcf8525->regmap, PCF8525_REG_CTRL3, &val);
-> +		if (ret)
-> +			return ret;
-> +
-> +		if (val & PCF8525_CTRL3_BF)
-> +			flags |=3D RTC_VL_BACKUP_SWITCH;
-> +
-> +		return put_user(flags, (unsigned int __user *)arg);
-
-[Severity: Medium]
-Should RTC_VL_READ also report PCF8525_SC_OSF and PCF8525_MN_VLF?
-
-pcf8525_read_time() treats PCF8525_SC_OSF as invalid time and warns on
-PCF8525_MN_VLF, but RTC_VL_READ only inspects PCF8525_CTRL3_BF.  After power
-loss or brownout with backup power disabled or depleted, userspace querying
-RTC_VL_READ receives 0 instead of RTC_VL_DATA_INVALID.
-
-[ ... ]
-
-> +/* The RTC core only applies the start-year offset to calendar reads. */
-> +static time64_t pcf8525_ts_apply_offset(struct pcf8525 *pcf8525, time64_=
-t ts)
-> +{
-> +	struct rtc_device *rtc =3D pcf8525->rtc;
-> +
-> +	if (!rtc->offset_secs)
-> +		return ts;
-> +
-> +	if ((rtc->start_secs > rtc->range_min && ts >=3D rtc->start_secs) ||
-> +	    (rtc->start_secs < rtc->range_min &&
-> +	     ts <=3D rtc->start_secs + rtc->range_max - rtc->range_min))
-> +		return ts;
-> +
-> +	return ts + rtc->offset_secs;
-> +}
-
-[Severity: Low]
-Could pcf8525_ts_apply_offset() reuse a helper exported by the RTC core
-instead of reaching into rtc->offset_secs and duplicating rtc_add_offset()?
-
-No other RTC driver reads rtc->offset_secs, which is internal to
-drivers/rtc/interface.c.  The duplicated comparison also copies the mixed
-signed/unsigned arithmetic with timeu64_t rtc->range_max, which wraps if
-start-year is set below 1870 and causes the offset to be skipped.
-
-Exporting a time64_t offset helper from drivers/rtc/interface.c would avoid
-both the layering violation and the duplicated arithmetic.
-
-[ ... ]
-
-> +static DEVICE_ATTR_RW(timestamp0);
-> +static DEVICE_ATTR_RO(timestamp1);
-> +
-> +static struct attribute *pcf8525_attrs[] =3D {
-> +	&dev_attr_timestamp0.attr,
-> +	&dev_attr_timestamp1.attr,
-> +	NULL
-> +};
-
-[Severity: Low]
-Are these sysfs attributes missing Documentation/ABI/testing/ entries, and
-does timestamp1 clash with existing RTC drivers?
-
-Neither timestamp0 nor timestamp1 is documented in
-Documentation/ABI/testing/sysfs-class-rtc.  In addition, rtc-pcf2127.c
-exposes timestamp1 as a writable attribute for a second external tamper
-timestamp pin, whereas here timestamp1 is read-only and reports the last
-calendar write time.
-
-[ ... ]
-
-> +	pcf8525->regmap =3D devm_regmap_init_i2c(client, &pcf8525_regmap_cfg);
-
-[Severity: Low]
-Should pcf8525_probe() check i2c_check_functionality() for I2C_FUNC_I2C or
-I2C_FUNC_SMBUS_I2C_BLOCK?
-
-On an adapter that only supports I2C_FUNC_SMBUS_BYTE_DATA,
-devm_regmap_init_i2c() falls back to regmap_smbus_byte, which has no bulk
-read callback.  regmap_bulk_read() in pcf8525_read_time() then splits the
-7-byte calendar read into single-byte SMBus reads, allowing torn calendar
-values across rollovers.
-
-[ ... ]
-
-> +	/* Wakeup must be set up before registering so wakealarm is exposed. */
-> +	if (irq > 0 && !(client->flags & I2C_CLIENT_WAKE)) {
-> +		ret =3D devm_device_init_wakeup(dev);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-Does gating devm_device_init_wakeup() on irq > 0 hide the wakealarm sysfs
-attribute in wakeup-only mode on non-OF platforms?
-
-The I2C core sets I2C_CLIENT_WAKE from wakeup-source only for OF nodes, and
-for ACPI only when irq > 0.  On an ACPI or software-node system with
-wakeup-source and no INTA IRQ, skipping devm_device_init_wakeup() leaves
-device_can_wakeup() false at registration time, so rtc_does_wakealarm() hid=
-es
-/sys/class/rtc/rtcN/wakealarm.
-
-Conversely, because wakeup is initialized only from
-device_property_read_bool(dev, "wakeup-source") without checking
-client->flags & I2C_CLIENT_WAKE, a board-info client with I2C_CLIENT_WAKE
-and irq <=3D 0 has RTC_FEATURE_ALARM cleared and wakeup-only alarm setup
-skipped.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207051209.1600=
-357-1-shivprakash.gupta@nxp.com?part=3D2
+Best regards,
+Krzysztof
