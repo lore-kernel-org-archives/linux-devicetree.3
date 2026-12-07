@@ -1,57 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676050;
-	b=sA6SAOpsqtLhzBXFgFbfkn4HynMMd1BKmZmLao3fHgv+9l7kkIUSlK72YdRIpLARBrjh
-	 kmRUn1kj32QXAR1AD/CcPhcZJbK4dySI9DB5IMQf+yVIz+anFffjuZNVLkOKxIcdP2NE0
-	 5lOhh+KK/OVMdheTiI+IA2z7ZqfhpnTKBZ+z89Eurow5nx/fNeHt8GMFSQILKbFn9AEmd
-	 9/eM6HD1ApRK433yuRia9QJLK0SDZaHLIbEOWimat0mFChXEsR2Dt/ihumo+3K+orjZp+
-	 2adYYOAwzY3w0O4sJ+kr4Xpzj4Kb6zThNJC/e+OhRZBHe8hA5EIBNbdg1mK65UBQ97w==
+	t=1796676138;
+	b=sRNTLeRcYIf3IRq1LVR3aOYgrf6zqKajGM/MVB8PBTPJLACoQEAmDq3edJ0pLqJS/0QB
+	 mmXwwvjyiRK+Us3UtygGmmSFFy5eicl+vn8e3UAjfF8W8ZaMs4LmxGy13hTTew9zGuefv
+	 67rrjb/rKKuQYmBXgNVqEuVhwvJZuK371Ni3LbN8PU7djB0cdoVRGHTVubRyYXON15eN/
+	 bDev0eBuz/O7z6F/Bo49HWBmW7DhwxD1hUZkCrG0i3bShyX9BJo8DLihwu75Ri+7wG3Yd
+	 /WKQu39uBOmQAJYGbm3QN4bTHVZcf23I55SkfZGXtKzHJuTVsHuf0/yp0Sn2JL6yxRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676050;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MCxAW8qi2uBjUJdcsSNc9P1wd9KTI0aHPV+Zei1i3Yk=;
-	b=qYiA6FO27EZjcpAYvpilOLDf//sgUzc+E5OHwVMjsBazYHy2h7lbeY3ClXID5cXAZzEM
-	 n7+fGsel1qbPM38yG2hpkc4piYYo3vFN3E0yQ1sFOEFTgDlYihb249XEVLyyTtglUcCwE
-	 CISPYFYH2ugG75z6v9OXGKlUS8dt0XDTmpYsyt2X5nJTW9mHGFk+EfbGA1mFNE+Wu/NEY
-	 r4mC0ZnkRCOLV9HrtuGNXSl1cROss3VSbYHWb/kCD/Vk28TUrx9b/BCPOdfHpwxFugoRR
-	 FBgFwc9lklEVplyPLcwKPgLPqRcIytB1n/plxFg1xWLRhpeL2UlMh9mPgsVuWoVnq8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676138;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kUYG2cZecFGm9Lp9dp2sk0jnVxgHYdcmXwHzyJVRWHQ=;
+	b=OBC3tg1ymLwOADmtrx7M7iZrlg6TGQcyWEftnje+kYnZL6SaxahU/ChtBR686Pl5bMro
+	 0qFHVvDMzfM/Q2aoxI7OyiS/73AxRcpz99uZ9pkMBTPXMCMtmOMh5amgReYOX4SUxMDu6
+	 8zbkWe3t+uyl06BJO6zhaQ3pYRjcT8sS7ehAjrKxIj3koaIl087OBvejQa0bhoKlVqwYR
+	 GDFdKHY7xfXTrVBz3KAhZmGiHF9guHiM74qq7qmxoogLAaaWNKBzWvkO5Pls72sSlkQTk
+	 cl2L4WrUI9SIFYlHL9nzD/oZOAJQLjR96/unwJugcL8sHIQOvA8AKJi+DRmEm8TZJmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tb8FMmdW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=to5VSLRl;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F84606A6A9;
-	Mon,  7 Dec 2026 20:40:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5FF606A6AB
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 20:42:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D5FF606A6AB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tb8FMmdW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F32B11F00936;
-	Mon,  7 Dec 2026 20:40:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796676050;
-	bh=MCxAW8qi2uBjUJdcsSNc9P1wd9KTI0aHPV+Zei1i3Yk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Tb8FMmdWnE5MMTi0W7x5LSC/nYWsZPZBcV7g4x7WwC9+RDDLKLKfvO9rKaupYFmGw
-	 wwXUQEU9Q0KqbLRxRevXeLSC/0qhh3VaOFUpwdyN+Jx+BnU2clGDoEMIa2PB6zZrzW
-	 Zn2joaKepN5lBEvNe4caPVzqCTbRj07lb8MO85dNvcolO9jvvjMoUCMg5EGiKhdop0
-	 BwXl1Iw6xD+RYnFd5bznmJLBPwpFeEwyeXXfvgfg3cr7MlC2+avJpvRalFMXwhZvUA
-	 shE69foCU5mz9sDMEux+YzNRyC3QwXSUpEtomBQlL/kRyydkWSe8NxEhjZIk5oWQiO
-	 oeSrLQN/gHU9Q==
-Message-ID: <sashiko-outbox-255049@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 07/13] ARM: dts: imx6ull: Extend Variscite support
- and add a DART-6UL board
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
-Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <5458b5451db33f14f6e790a216bddc974af6a9bb.1796660600.git.stefano.r@variscite.com>
-References: <cover.1796660600.git.stefano.r@variscite.com>
- <5458b5451db33f14f6e790a216bddc974af6a9bb.1796660600.git.stefano.r@variscite.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 20:40:49 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=to5VSLRl
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0426a65e0so22068725ad.3
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 12:42:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796676136; x=1797280936; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kUYG2cZecFGm9Lp9dp2sk0jnVxgHYdcmXwHzyJVRWHQ=;
+        b=to5VSLRlSIYQcZVDGHT18oLwNvgF5vL2P7U3CtU89t8JK3V7jlaEY+254OZCkCaWp6
+         96fydov7bnIszq5DtY94WBMH3VqdCpqhQvysrV9hbKMsqmgm0aIAS9jjJfoSsXGwIiYp
+         2F1WvjoLv+M2/70z/fdZ2w2H28ymzG80IONfewv3nrnyQPLdfXckkj/3dJXM5XJbJKzT
+         s8CUhUjUWNJbM8N5Pk2uVCUNspO0cev49kOKRDmf7NPun/MfE0N3UEryzfM6Ozo+zcZ2
+         quNZ43d7K70xcUC96s+qhsI2ybfUtUbzBO6W1O+LELARaahFuSPPw5l2dmtyFr+cskiy
+         1GiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796676136; x=1797280936;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kUYG2cZecFGm9Lp9dp2sk0jnVxgHYdcmXwHzyJVRWHQ=;
+        b=LDV+IwYxc7r/t7bVXn7/KcYxMoLPyRsyK4ovysQ1pQeRntBHycavBPj9vdCCj7pReQ
+         k5NVjozBh5ujqMh/2YQJ/U1fJhbjdKoLrio+Nps87uWbhvFvHTrP6Z4FQJ3qh+8n2vrZ
+         P2pyNuR97zNAsSqJ29J0r/lvRHWr8nBAG0yjSS86Lm+s7TxftKxDYELaIGRpQCsUWok6
+         Wud6LaEqfhJPzEE8n6xaGcf6iV1IPj59B3uxbhiFEEG86UCx0nUAquqARyVoJ0QmSqme
+         7eyeubzS0gFh/q76WRQdsNbOj0ImAgU6piONEDaG2QLaomKVYPOXgKr/nuZMlQLGrK6t
+         83Zw==
+X-Forwarded-Encrypted: i=1; AL+hErH0jTpzFuaomEQH0fVs6JOLen5lyUw6TG07AL5M5QU9nWM07D2xlKdm/lakr3SnzuxIiXrdueHu6FhQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0MaB1tRPaMuWLfkRwsyvdjU5MGDWAeJrpUTCjwx8k99qpoVhQ
+	4SUpGZ+sPxcPuyoyPOd0zYDXCU7AJNXK1nn+lVkdggU02AbuKiqVAE/O
+X-Gm-Gg: AZFdTZenuWfxeovK/FuvV7+9dxzKf4JJMnxmxBEbFyRz72tUuVrClG76RbywmQJMYSJ
+	o3LXKfWEQOAxs5AydyST5CxMGRBzn78AewIN/Mi3yD1qkJ7fZ9aE1nKn4xIaYVwFGOcf1Mc458y
+	GlYy3Soj/kSemcLHPn8vVJoS+JN7rbnHa9kDq7BpWn56FlPGMYI6absv5SY4xvfU1VgFYJxAXgU
+	NIdglF14XgdyhwllvGJrrx5YK+qh12DcdYyZrwU2CHSOp6k/v9VO3Q/Iz9PsaF8+JOFqDH18Rh1
+	MsUh5FMm0qzuyEo8WyVT0GMRmZsFwJ2r6r0BB+5lySAdfMcCRym2MPOLIkRctLNoc3fOnCsOEw2
+	aM+DZQcYUNI1n5NMlVKAQoWTfC2iqyZxi/pfTgPQ6u26rHeNAhlI65Nsos93PCYo4IlP3hsdIOS
+	3IRiVWdWyUbJzBdfw6vsWatfWnfzdnM6K1Br9ppaYZGEY3LMYjQclkaQ8l2duJWgUyxNfquSNDO
+	N+63F/+NScSi9rR9BnVRrJmg9Zjwr3EjJIqAr9NO6oKgkbsM6cM/hxWJ1Rkek2PWT/D9Sop1SHW
+	lIhqds2qixFHrlJzg+5lhzzFkXG2moLNpXdKSrcY3kME/EUQvi+Xa0T/9/dhlvxVQCN1VHMnUMc
+	AdB2OHk/tI+yjw180w9/T+ss5JDHh6DD5RgeUCOF7YcWpjypu1eJIYuUo9H7wYr+4DrsP9CypeX
+	KiGQ==
+X-Received: by 2002:a17:902:d2cc:b0:2dd:ad73:c98b with SMTP id d9443c01a7336-2f1ba12c05dmr102631055ad.35.1796676136412;
+        Mon, 07 Dec 2026 12:42:16 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791b095sm56224865ad.29.2026.12.07.12.42.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 12:42:15 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Alban Bedel <albeu@free.fr>,
+	Antony Pavlov <antonynpavlov@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	linux-mips@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH v5 3/7] MIPS: ath79: stop using ATH79_CLK_END
+Date: Mon,  7 Dec 2026 12:42:03 -0800
+Message-ID: <20261207204207.55818-4-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207204207.55818-1-rosenp@gmail.com>
+References: <20261207204207.55818-1-rosenp@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,63 +108,41 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ARM: dts: imx6ull: bundles iomuxc_snvs fix without splitting or
-  Fixes tags
---
+ATH79_CLK_END counts the clocks in the dt-bindings header, which means
+it has to change whenever a clock is added, but it is not part of the
+ABI. Size the clock table from the IDs that the clock code uses
+instead, so the define can be dropped from the header.
 
-commit 8477f4c37775bb4b8b57ef5a23d3169b63a53d9b
-Author: Stefano Radaelli <stefano.r@variscite.com>
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ arch/mips/ath79/clock.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-ARM: dts: imx6ull: Extend Variscite support and add a DART-6UL board
+diff --git a/arch/mips/ath79/clock.c b/arch/mips/ath79/clock.c
+index d72e4e4dff97..5c366965831e 100644
+--- a/arch/mips/ath79/clock.c
++++ b/arch/mips/ath79/clock.c
+@@ -25,13 +25,15 @@
+ #include <asm/mach-ath79/ar71xx_regs.h>
+ #include "common.h"
+ 
+-static struct clk *clks[ATH79_CLK_END];
++#define ATH79_CLK_NUM	(ATH79_CLK_MDIO + 1)
++
++static struct clk *clks[ATH79_CLK_NUM];
+ static struct clk_onecell_data clk_data = {
+ 	.clks = clks,
+ 	.clk_num = ARRAY_SIZE(clks),
+ };
+ 
+-static const char * const clk_names[ATH79_CLK_END] = {
++static const char * const clk_names[ATH79_CLK_NUM] = {
+ 	[ATH79_CLK_CPU] = "cpu",
+ 	[ATH79_CLK_DDR] = "ddr",
+ 	[ATH79_CLK_AHB] = "ahb",
+-- 
+2.56.1
 
-This commit adds i.MX6ULL DART-6UL and Concerto carrier dtsi files,
-registers the eMMC VAR-6ULCustomBoard DTS, supplies the ADC reference on
-VAR-SOM, and moves existing VAR-SOM SNVS pin groups under iomuxc_snvs.
-
-[ ... ]
-
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi b/arch/arm/bo=
-ot/dts/nxp/imx/imx6ull-var-som.dtsi
-> index f120b1dca75ce..ac41ffd353f6a 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi
-[ ... ]
-> @@ -14,7 +15,12 @@ / {
->  	compatible =3D "variscite,var-som-imx6ull", "fsl,imx6ull";
->  };
-> =20
-> -&iomuxc {
-> +&adc1 {
-> +	vref-supply =3D <&touch_3v3_regulator>;
-> +	status =3D "okay";
-> +};
-> +
-> +&iomuxc_snvs {
->  	pinctrl_brcm_bt: brcm-bt-grp {
->  		fsl,pins =3D <
->  			MX6ULL_PAD_SNVS_TAMPER4__GPIO5_IO04	0x1b0b0	/* BT_REG_ON (BT_EN) */
-
-[Severity: Low]
-Should moving pinctrl_brcm_bt, pinctrl_brcm_wifi, and pinctrl_enet1_gpio
-from &iomuxc to &iomuxc_snvs be split into its own bug-fix patch?
-
-Those groups use MX6ULL_PAD_SNVS_TAMPER* offsets relative to iomuxc_snvs,
-so under &iomuxc they wrote to the wrong registers instead of configuring
-GPIO5_IO00/02/04/06 for ENET1 reset, Wi-Fi, and Bluetooth on existing
-imx6ull-var-som-concerto-full.dtb.
-
-Splitting this out with a changelog explaining the broken pinmuxing would
-let stable trees backport the fix without pulling in unrelated new board
-files, with:
-
-  Fixes: 235c070343eb ("ARM: dts: imx6ul-var-som: add proper Wifi and Bluet=
-ooth support")
-  Fixes: 38296261b071 ("ARM: dts: imx6ul-var-som: add support for EC config=
-uration option (ENET1)")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796660600.gi=
-t.stefano.r@variscite.com?part=3D7
