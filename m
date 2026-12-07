@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675665;
-	b=gDu8G9LoKt1htFdlNbPfT2oZ6heOUzcJPM82A6YlVs60a9t2uDcJcHpM8XdLPUopaRXn
-	 hSrXCG3WwQpUKrIMH7AJrbQbap7UjS01m7UBQQYso56+ayKlL0QidATUO37npMGhFPcJx
-	 Op0HODuYbEezxBT6CpGQXpEMQYhi/xvR20Qs/iUtFtSt8l+5AZkA1kO0SsCmnGka+fx3A
-	 e710WPTBOGgs/tJrvubqVfkryBicy/Veh+faHDq9/yx40Yx3zAzFoZ2e+cNr5NIMld3jZ
-	 eJemojoU5D8arxV9zeXZSzZE4eGuGmYTZNS4Mmkza4ymmMnVLk0nmRU/xbsu60U0tLw==
+	t=1796675690;
+	b=yg32SPdjDzapMC/fXhrq0SRzItVYYIvZ1+CeXU6hhs2D5sNZNFnT6H8yqp3swPo7StgQ
+	 DQ6dhd88DQV7GOHK9VSO5NnsummsJODHh+1K9/x8V6a4Fng2q9Uk3jVikS7Bp9a+AmnsL
+	 B5FdqRX0KmyHCmqZeb7Sg9XYTTisgBZo2dqel7o6s2cFzBOjtp3OgmPyQ/HajB3GUkUt/
+	 UBqXHEBp9r1IPA4nvLzo5CODZjy+uTQaOTXT2HjdhSLQTLy4+THOKgCLkxHiSSgaf52V1
+	 dV5TgReDRen+fpwsZpJ/XgG3kp07csNrelSfjFjpC3PxiR5dN2cJSxigBPuPBjwZOcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675690;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ymH9aRQYADq2tmE3/EtSia/HZBuSNS/krhbsUwYEwtA=;
-	b=cqeUkpETvoAW0dAvicEt8GpJ0jiKuQp4Qeg7OFDPoc14sjwizN9X5QnsoVqc0qpCHw1/
-	 Miffsh7NjdcciLX04BM2gHPOaCvr3MDphi5oCH/f25jeHqF+lcCCcEf4CHNvhM4aD0PPP
-	 hntxQue+lrqI/DwfKWm+trVUEE6YHj7yK9OZdH0xYEPW746Sl6aAMiM2K9H5ncaqy8NyK
-	 ZRYa6oCPiHUNSkxA5jzG2FR5jpuw1mzEA+iHoOUvR7cwPBMu2bbUQMz0RrgCENYGQ86vp
-	 UVYX0Q5MWfVoaYBNFdXScDgQj/oJ5e56mvJADp9Zjzlb32B94FXnJa5WeZfzU45HSaQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=2/qzZqAkOBeKMtCQZG3b6vj8lhQmOlPb59PwXU5T1O0=;
+	b=E9yK9yrxyLcKWFvgYkRfs130PTbYXK1+WFgsbX80keUiLAiVgJOoF9LdVB1lPZkEidDx
+	 lAYk3kdTaZNKly2/TfYFIChEThTDbmDiMSklANaX87LKYhVP5Lzul4tjJERiOOKicnIoF
+	 3cJl9l6Z3wMnuSK2g8ewtLBb0mgo5SRz305mXKjibG0oo0z1lJcQLr7naJOpHeBa02AVX
+	 t8aKi2cvNJ9yQoNtx5sUORSYF/2r6m1+pclqGRZI620HCHMtMPXQCpAmduEGiu3cseweY
+	 AGo6RMd2A8XCnScUvJaNQMUn8TrCz+dhJVm6EnEPFPouhQptdVUPi7mWVCxuuK+O07g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGRPpURQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HzsSNCyV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7FB7606A31C;
-	Mon,  7 Dec 2026 20:34:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52E2C606A31C;
+	Mon,  7 Dec 2026 20:34:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGRPpURQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39CBF1F00936;
-	Mon,  7 Dec 2026 20:34:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HzsSNCyV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B17921F00936;
+	Mon,  7 Dec 2026 20:34:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796675665;
-	bh=ymH9aRQYADq2tmE3/EtSia/HZBuSNS/krhbsUwYEwtA=;
+	s=k20260515; t=1796675690;
+	bh=2/qzZqAkOBeKMtCQZG3b6vj8lhQmOlPb59PwXU5T1O0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GGRPpURQXfM82tZO/98bHGASJUOjD6nshPQmOcVWLoqe/cGjjSSTdZla8cTvEVHkU
-	 5ik3XuyiLrhLmaw2thTkNxrCfKGkjSPMjBMkbwjVTA9kYKil0YrzJPJxRVhGAFbqQE
-	 Jf0iqMTW/QONg4xZZDtCpgh+YKUFZTQSmShMY0ES62RcHF2gxEP1c8GQ3EsducWh1c
-	 6wJOWHze9dUyZQ6MrZd8VZXA+HSyv+fPDSx8rDr7tl8zadA9ixokDYjrS0bL1JdZvc
-	 qPca50WBl4YmI2x/QccDgZCUGkPwEsrMUtme5GceS5i1qpkKukwTtYqGQ+93qXOcSZ
-	 EPjP9zPq/AoAg==
-Date: Mon, 7 Dec 2026 14:34:23 -0600
-From: Rob Herring <robh@kernel.org>
-To: Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
-	devicetree@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH v1 1/3] dt-bindings: embedded-controller:
- asus,tf201-ec-pad: Move TF701T EC into separate compatible
-Message-ID: <20261207203423.GA3280551-robh@kernel.org>
-References: <20261129184454.183355-1-clamor95@gmail.com>
- <20261129184454.183355-2-clamor95@gmail.com>
+	b=HzsSNCyVWYisRInAyd2f+6CLDcaPxQ41b4xVUL/Z6A4HpEpbnC87QR6orc/ohUXR0
+	 KrGASlOqto9Nt2lzXlL91ayIrFAIncMC/OYRLnbKBEoWKoqbI05TLYxchY8RzERwBC
+	 +yGPSLWYBvqpm6QFvL/batrqhUybPzhUC6AVLMSiC/VuzK2ByOk3qFxnspIKVkf481
+	 t+nbcqfERaRyQqmg+ESJLNzgl4yZmLYrS+ULvSObjZvr+Jtm6uXxY2k21YjfW6tKIa
+	 GOONldlYhjeXXNEtT/9/UZQeR9y9PfFjWF1dt1gmLVBwAkT542H+6scGV7y8hB3h3O
+	 Rr2txvUvFP6ug==
+Date: Mon, 7 Dec 2026 14:34:48 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Alexandru =?utf-8?Q?Andrie=C8=99?= <alex.andries.aa@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>,
+	linux-arm-msm@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	devicetree@vger.kernel.org, Konrad Dybcio <konradybcio@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>
+Subject: Re: [PATCH 1/2] dt-bindings: arm: qcom: Document Xiaomi MIX 4 (odin)
+Message-ID: <179667568763.3287298.7954716158915882242.robh@kernel.org>
+References: <20261129-upstream-sm8350-xiaomi-odin-v1-v1-0-4711c4fec4bd@gmail.com>
+ <20261129-upstream-sm8350-xiaomi-odin-v1-v1-1-4711c4fec4bd@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,20 +61,21 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261129184454.183355-2-clamor95@gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261129-upstream-sm8350-xiaomi-odin-v1-v1-1-4711c4fec4bd@gmail.com>
 
-On Sun, Nov 29, 2026 at 08:44:52PM +0200, Svyatoslav Ryhel wrote:
-> The pad embedded controller of the TF701T has multimedia key handling
-> linked to it, while the P1801-T and TF600T controllers do not have this
-> feature. Give the TF701T EC its own compatible since it requires a
-> separate programming model.
+
+On Sun, 29 Nov 2026 20:17:29 +0100, Alexandru Andrieș wrote:
+> Add the board compatible string for the Xiaomi MIX 4 smartphone,
+> powered by the Qualcomm Snapdragon 888+ (SM8350) SoC.
+> 
+> Signed-off-by: Alexandru Andrieș <alex.andries.aa@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 
-This breaks a new DT with an old kernel. I assume the TF701T worked to 
-some extent before this series? If so, then this change is wrong. You 
-only need the kernel change to improve support. And that is how 
-'compatible' is supposed to work.
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-Rob
