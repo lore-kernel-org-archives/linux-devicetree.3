@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.88
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614655;
-	b=NhLKi1M7wPdy7oDbAmg8WLFk8p4F3CNz7k9UbufSKoxf3gVPX7MkA3Jd4WMiLwk2q4tv
-	 U3dCJEfBGJ0H7eH50hFSEXezfnNxvTTnqDvtRIlkVWXNm2gdqgCb//LRtpWRiUSSTMVZ7
-	 VAvs8e6gEMZILojUBGKVGHTA+sbU9m/QaQXPDwcNtFslOKk4B2Wwk7DNXOfq7WRW+9Oxq
-	 iQOLU+mO+rhvn0q5a1VhvUDYoxma/HGU0H0spDe7NsCARNkjsW96zWkzxe8M/fvh6fv6l
-	 KZv7E3fZ7NEP12kULldqoCqrdfJiJo/bIPwI2aIruhIHqLtDdWKrosd0PqfzQ/fXOSw==
+	t=1796614673;
+	b=eQFalsAyEN+8SyTt8uYsbbgeP6vRAqrjLE/nxhNuDnnUeSuh200+btkw3hbZQ/PKwlXp
+	 erg3/LUTf5p7I91ru4gyZMe7dyGGDT0qcZ8xGG7H+YRrsvfJFVm9T+VVu4EP69+tnOuN+
+	 kyXwYBN7bI4g4gL5bOXvQc7zdXzBgZigvmzJQoK4xs5BwLxV80kLk6Pf6CNGcPvquTKn5
+	 jiWZR4jHbu0sWk/bv9gSuOTEt5h22e/nlW78i//30ZNL+U4VkOx7etDIDIcr4uyW7KJkw
+	 65hhgH1i/8vGMxH+D9rsrxtNeg2lPXTPRnaO1b6PJujBnnfisNvHKRMl5lmtj+cJFvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614673;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
 	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
 	 In-Reply-To:References;
 	bh=/1vThSOx4XLVrcC/4wu8y2K0OZKAC5918Fc2SLC/Lf4=;
-	b=jjAtgCAmndCk/hUDIKb9RciwZXUnZkljJ5fmtzqRv4M81IOGupJRFeG3c0d9syXzLe65
-	 r4JYZ2MkNC8DxsevMqkIAMn/IDhh6YXxE2n32uxYf/SyHGoHD5/kqpFW3VavUtVr6sR/V
-	 KN07s84T2Eow6Zs91Gt7oPHZmVHMSfnxuOjXSue/KiSwDn4KijiljjUsXWcYHkBNpaETf
-	 L9yV7dUY65GHbFl8q5D50+ilGCzkkJbNV7M73yR0COH+QQECxs9OPxA6Ygtx8ffA6VXlV
-	 OI19ulXj2f8etpmzVCtRqtGsW86fl34PSj+jSzAVmy/HfoIFEuuXaWMNhU0th7wFwCg==
+	b=H6uaDAtO4zdjRhWIbo48mjt51bkeElN87DKTpMa5SASy/6HBJQ6F2P4259DMcU1pXMe8
+	 wICMkNKjK7Tdmt5Ezf+VwywuRoToMget2NuU0WjZHfx62borUy3iYFSuuL42TcVy7pd/s
+	 K3YHYeJ0EH9DvKM7Xp52RKKhR2CVRUylmw/xKjuoR43+VFt9aWcbFtASU5O8+8/9HTa2l
+	 z0v4uLLmhKafyn00C6aFF48e7wVRW7sT9R7CAKizjUpMebzQFfsOpIzc6Hyozbql386zb
+	 W6N/M4ey2NUZpycq8QL2t9cGHc6EWNXeMUGgg31o+YamhuCyL6LrVl5Q/8oY2AiW+CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cyVYewom;
-	arc=none smtp.remote-ip=95.215.58.83
-Received: from mta1.migadu.com (out-83.mta1.migadu.com [95.215.58.83])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T3jtdmAN;
+	arc=none smtp.remote-ip=95.215.58.88
+Received: from mta1.migadu.com (out-88.mta1.migadu.com [95.215.58.88])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2002606A332
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 03:37:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2002606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E49606A321
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 03:37:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00E49606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cyVYewom
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T3jtdmAN
 X-Envelope-To: devicetree@vger.kernel.org
 DKIM-Signature: a=rsa-sha256; bh=jyrOPPFKqgdisOESOzBX5+EAJzh/6abyITbkjzlexOQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796614652; v=1; x=1797219452;
- b=cyVYewom2zT/pVxhyMOHz18403CLvWdTS2H79Xka+w1UkwuEKNBuU04o/IeYiYU/zFHiHdFH
- uBDLMN2SVyp+94yXxfcA7fU6Xqv+bgfT5Dvbtyh/OXe9+bQ2PGNCuYiqeTFY9Hji0b8ZK0n5ekr
- FW0bzH/k8lGmeGXtcp7LnmNE=
+ t=1796614670; v=1; x=1797219470;
+ b=T3jtdmANcFXnXZ5wnzXAt3iuo1pk+J7/BRfmcfZVQBMRh6gKU6WodJyA1AfdduWDjeg7uuMO
+ mU9iIqijh6WmHfuxa5eGgO11N+ljOZGBANRkbuYMluI3FPX55yZlCgR9CLReJDSyK8zc9X94Rye
+ Wxu1/HJMNez+h37Tuu1mJ8+k=
 X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9e84dbd0b18d7a20;
-	Mon, 07 Dec 2026 03:37:31 +0000
-X-Mizu-Trace-ID: 9e84dbd0b18d7a20
+Received: by smtp.migadu.com with ESMTPS id 8da7a5fa0e80088d;
+	Mon, 07 Dec 2026 03:37:50 +0000
+X-Mizu-Trace-ID: 8da7a5fa0e80088d
 X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -56,11 +56,11 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 03:37:31 +0000
+Date: Mon, 07 Dec 2026 03:37:50 +0000
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 From: "Siratul Islam" <siratul.islam@linux.dev>
-Message-ID: <c47783d1a90f3a762b1a1cdb0b0a5c471096c326@linux.dev>
+Message-ID: <4cf19b4ea8390706deeca1182f6a2f4ee5f13006@linux.dev>
 TLS-Required: No
 Subject: Re: [PATCH 2/2] iio: proximity: Add driver for ST STHS34PF80
 To: "Jonathan Cameron" <jic23@kernel.org>
