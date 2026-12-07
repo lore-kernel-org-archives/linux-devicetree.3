@@ -1,64 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647406;
-	b=IVBNydr7TweM7/Ygav8fEUGxowNhRZBScrRnTTEXhDCO77g6yL5HyBEofS/fAQDdVzAm
-	 6fDWvp0gD0KpqYkHctWc4kVwP+A1kKGQFai8sKXmV8sqG8QVlyg7hrBsou/iZz+rNFp0x
-	 EpNs4dqaJAfB8TG8chYKKBm8i8wfcg4YvTmgVR+iZN2SFwbbd/rWoyQxWqBaw+7SEP0wh
-	 zznA+HEnm70u3wOa9uChKkPpUPGEQqHaAuvj9FVozd5ane6cJLy39v3y0hV+DnsA4Y3SA
-	 Lerd3bXWhJ9mVQAAgFbkU2hN+S1pTnXKt2Ji7PKE6QRH54fNbJ0jAtaYF6/oo9n/J4A==
+	t=1796647527;
+	b=CwGhpue0ma+u4bqMOlXeA1d0z6vVvlFLjVhGBaYZgl+Wz1BcXRxEgueBGmxnv18tIeM0
+	 RJ8wuBaOFOces5hKS/IlRbGIIxSPWhZRkkv2ulNL3aoHrkF/xN0nVxTrbmNmY46PcPJfs
+	 m/IjDb/5ELgO2fMtcgkP2S3psC9UkxfcPc9ZO8F+hvvVtE1JaVFO6sAfYmVTpT6KBzYJL
+	 ppoJnP8hExmq9YyhTTVlORZdGCFaSJ324lGhgZuuY7ERo9to4bsGsFO1vGX5xNuuQU06u
+	 eRSAFxRvLQbePFn6i0XaUA5MsAckoVl5YFY9x38FqOIPyn6W1uOSHP0lKinZ3EmdAfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647406;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=zArRECp07IU2wLxYdbxzFkC5+L/hB7pwjYnmEdK9mBs=;
-	b=C6XumAHCilttycj8TMMbffG5N5KrsfxNBJUqcncwdjOuMTsSxEu4ByeIbFL/YmbbVE1e
-	 mXjjqnBHc32x918eG2sQIQfISdcPwOcT9iEuDxx9BX8rImmdLY3JBIDAJjKlthK5zTzsx
-	 +ssifqghyofVf/oR0zS6yTu7OriP+lcqTJfEm+hldb6fYBcfW2ysUofsAPvINcTsVS6zU
-	 WR9jCsCh6MdMQFi6HQhMQ7hrnnC6Vhg15BLfzPelvilov1xhGArJ9aHGYw1V4pIB/Q5Sc
-	 RB7UhUmXWrN19npFbu3qEne+PLkoo347/iWOmO6JDemRJ8Y5P+mI45Ry/cIy9mEYikQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647527;
+	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
+	bh=/RzchYhGGnxbyzunv8VvDP7NG+98fN1UkDcvo5gExeE=;
+	b=utANoI1lRDZwE6PymKwLxCKEGeJ0lya9xV67weslOxh0nlJbZbWw6Q50sClSswOABcsI
+	 xOVV76vgwW5y73NwilCbIIe6DLwStMlOefZeEy7CfA+uUebtcoWeD3DmjYXCzy9o2WXQg
+	 2ohKhp7tnfjX3CDUu0g/0jFaEXCaWnYDiUzgIbAv34borFUUZvw2NBjnA6fl3ujKO5uuz
+	 mHBl57kDDlR8gaoqQ4OpyOd7VIlWheMqrqJVhJo0zBha1YD3Omz008k294mqfOIAtoBu+
+	 JSUXXQ1+8jg2X9YZpKP5tEEQHzNoHnp9kRBuTyWkHRHB2C4z17KWB69G34VhFwlLuog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=JWpZFImG;
-	arc=none smtp.remote-ip=212.27.42.6
-Received: from smtp6-g21.free.fr (smtp6-g21.free.fr [212.27.42.6])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJjousPs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C60606A31D;
-	Mon,  7 Dec 2026 12:43:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50C60606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0000E606A335;
+	Mon,  7 Dec 2026 12:45:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=JWpZFImG
-Received: from L30177.local (unknown [78.242.207.27])
-	(Authenticated sender: vjardin@free.fr)
-	by smtp6-g21.free.fr (Postfix) with ESMTPSA id 23644780504;
-	Mon,  7 Dec 2026 13:43:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1796647397;
-	bh=ROZz0ZlzXDkd8v21lL5fdT644ZcRgdOQu4Oj5hdTBvc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=JWpZFImG5Plhp7mZ5e/OAqpfB9LNORbux+Jue6vE8LrZjR0dyfRhqmhXsP9WzV24i
-	 A8VoHOwePkwITm8Mq3cVpdkzyOer/RH1S67KQr1SVEhkE89FSSqXaSGW8bZycStVIU
-	 tOgoEtNkDQNUqtx84xVxuN/tuCb+iRaE4MZsTZFuH447azPv2usNNGo9uiJN6hbwWb
-	 Ce0ILZ6QS9qRecWea/RKmSwI+YNl/pGa/eLFgosLUEoLYp9f0b7Mt6Ih6S6s7rKeOG
-	 j7tnMj52mhvk0YcXkkPWxmd5+2DL7b72Qne4mMb/fw+ScMa/duUkATjNCpR9KxGRZl
-	 12Bg4IIHtl5yQ==
-Date: Mon, 7 Dec 2026 13:43:02 +0100
-From: Vincent Jardin <vjardin@free.fr>
-To: Wensheng Wang <wenswang@yeah.net>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	linux@roeck-us.net, corbet@lwn.net, skhan@linuxfoundation.org,
-	rdunlap@infradead.org, devicetree@vger.kernel.org,
-	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: hwmon: Add MPS mpq8746
-Message-ID: <axap1kFWLLkzytvV@L30177.local>
-References: <20261207084012.1430605-1-wenswang@yeah.net>
- <20261207084202.1430938-1-wenswang@yeah.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJjousPs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4311F00A13;
+	Mon,  7 Dec 2026 12:45:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796647526;
+	bh=/RzchYhGGnxbyzunv8VvDP7NG+98fN1UkDcvo5gExeE=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=OJjousPsN2aLLn0KqNiZf7LCILmsJ1UlsMvHGwl9bYWUW9t3cbU4AGUy7e57qXu67
+	 D3KuCTdYe3XsiX0XqsYe0sIBK3oOmP8ViILhLX81CELtZHSmygJsRNmfaUuDC+tkcY
+	 retKfLnFPydMlXw96GQCkOnJ+ysfPnG/NfT+VRPkhQs9HDZFaPnTlbnZ97VOqTxuIS
+	 0ombckHg2wqgxWlu7FGjNN0EJf+HksbVIkPU5Y9/u0nIQmdfFYxDQuFuq/zPlzJuQK
+	 UNUK7CqrrcYx/aOtRqX5JM2G+wU7FkZBZOeZVL7t5g+tb4oQTpcbXQZX8RQzRfl6Wr
+	 J/Aq6pnrh9azQ==
+Date: Mon, 07 Dec 2026 06:45:24 -0600
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,23 +51,57 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261207084202.1430938-1-wenswang@yeah.net>
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: nicolas.ferre@microchip.com, devicetree@vger.kernel.org, 
+ mfd@lists.linux.dev, alexandre.belloni@bootlin.com, lee@kernel.org, 
+ conor+dt@kernel.org, krzk+dt@kernel.org, 
+ linux-arm-kernel@lists.infradead.org, claudiu.beznea@tuxon.dev
+To: Shaunak Datar <shaunakkdatar@gmail.com>
+In-Reply-To: <20261204213115.366227-1-shaunakkdatar@gmail.com>
+References: <20261204213115.366227-1-shaunakkdatar@gmail.com>
+Message-Id: <179664749518.3211398.7580172672868007464.robh@kernel.org>
+Subject: Re: [PATCH] dt-bindings: mfd: atmel,at91sam9260-smc: Convert to DT
+ schema
 
-Hi,
 
-On Mon, Dec 07, 2026 at 04:42:01PM +0800, wenswang@yeah.net wrote:
-> +            # Monolithic Power Systems Inc. digital step-down converter mpq8746
-> +          - mps,mpq8746
+On Sat, 05 Dec 2026 03:01:15 +0530, Shaunak Datar wrote:
+> Convert the Atmel SMC binding to DT Schema format.
+> 
+> Changes during conversion:
+> - Add the "atmel,at91sam9260-smc" fallback for sam9x60, as used in DTS
+> - Add "simple-mfd", interrupts, clocks, #address-cells, #size-cells,
+>   ranges and the ecc-engine child node, as used on sama5 SoCs
+> 
+> Signed-off-by: Shaunak Datar <shaunakkdatar@gmail.com>
+> ---
+>  .../bindings/mfd/atmel,at91sam9260-smc.yaml   | 105 ++++++++++++++++++
+>  .../devicetree/bindings/mfd/atmel-smc.txt     |  22 ----
+>  2 files changed, 105 insertions(+), 22 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
+>  delete mode 100644 Documentation/devicetree/bindings/mfd/atmel-smc.txt
+> 
 
-Does the MPQ8746 have the VOUT_SCALE_LOOP command of the MPQ8785 and
-MPQ8646, set from the output feedback divider ?
+My bot found errors running 'make dt_binding_check' on your patch:
 
-Those parts are in hwmon/pmbus/mps,mpq8785.yaml with the
-mps,vout-fb-divider-ratio-permille property, which trivial-devices.yaml
-cannot carry. If the MPQ8746 has it too, then should it be added there
-instead ?
+yamllint warnings/errors:
 
-Thank you,
-  Vincent
+dtschema/dtc warnings/errors:
+Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.example.dtb: /example-0/smc@ffffc000/ecc-engine@ffffc070: failed to match any schema with compatible: ['atmel,at91sam9g45-pmecc']
+
+doc reference errors (make refcheckdocs):
+
+See https://patchwork.kernel.org/project/devicetree/patch/20261204213115.366227-1-shaunakkdatar@gmail.com
+
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
+
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
+
+pip3 install dtschema --upgrade
+
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
+
