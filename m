@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675288;
-	b=IVMiz7RIlNW1NEW7NpFFXm9rYTbQ7zal4TSRPPLvqkJ2FEk9est+9BJZT8Wfc/n7iZbZ
-	 rieodhfMdc7Ls4ZjeJBj8vWTSfti70Qno3bP+/U+vQPEOIZ1gHNcf1eOlH/R13b1YO6D3
-	 mum4nzTGss6tVgfQjAHoec7HVOKGnvMSa/ZDLB1clYW/y/kvjBkZKJib7HtXy5ON3g29F
-	 xt4qvRlbIR3GCHRsdm4H1EborrE1OHP/h/0YWKGaiNNBjmG7dixUEderzKtRdR6UohWRe
-	 AwHgS+BN3UR2eyTN4WpuzLM71c5dVxlzMGDFIPcHjTnPc8oVY8hKoMcrcoogVAPZeRg==
+	t=1796675408;
+	b=Bz9jBoweIoIPvbgmDHLp9p0XKP8iYLb1bOpusV00EupNaK8kCNx19Lqn/PVnhDNYdtO7
+	 2bi9CvUrIaRbWdxYsaTDD/j9aNHubbjc93pWTlOiwh/fGWfupLpKDDw2KQvcvGTIZk2qw
+	 8E1Z2nEIsYZcxwVtKLz+a5f1YFMSUOObwNOkjjVTRDFXip1PiNmwRgJApO8XgZc2DCWSs
+	 bbjgFc6hq/HOIkzhyHcYxIn9SBqIdGTq3JZ6rAwzSDt2ltqu6l9L/1ToN5wx+8ck8aTTC
+	 wi5dPWlwwvJjhceUrcavVelXLYabrOqcMR58JsrSRDgkp0dKokau8D4C3k/jD7MroKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675408;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=G2U3awxvybKKBUgqQnG6h44QKZZVJmCK2tYIhpvWaA8=;
-	b=zA4F17w2jfNs8b3Yu1eWh+fKFafmCl+f6sixS93jIEa+duQiL4mbGAVQzFR+o9km6Ear
-	 mXT4Kc7Tu8Yuyar2s76lEdIUyg/8NgDm+hmPAlzV3I1sr/QLdUTc60xmo0BDlQGhreQW+
-	 72Mg2rYQFoKtA2QrAev0fTbOj2F6OcfO35TS2eDhWWjvoDyLAHTY0CMYYUz7ByrPhDHka
-	 Ghd6DlOmoNccfQdzH5QarGW2BzhCTp/PMwSXMKtTw/uK008MZ8/rL+KJOyUf6ALNHD74g
-	 ZEJHixGUVTzNRW48GqwEwYLhrWVF9JZkPYvf6t/ztGUGduOoGJBCcrpfZdBs9UayaHA==
+	bh=YHGLPWzMY4sVpGyodUpYjn71o8cJRGL161GsvEWAIrk=;
+	b=SDrzo1oUzCCoAnvpR70kVsg8yV07bjsM/FPzvVJ7omwyhqUZ4sR7LS57LbwdhQcEeDg8
+	 QiteDrNUIeg7Ijmt3bUbCx/2vPpFjhWJ6dqkVjiA2UXiuLR68CQvGnOuG3+Fe9BqTVOB6
+	 9RYvufhwqk054jFpfiKohNEq4xqPTkBDQKeMZJBvesRQ+lQyHSWC9Wu9Q/AQT3FcdYmlx
+	 Px9m1zPBQJrVVPjWtKIEX3iTGvippyQ1Z/sQjN6BxlVXgYkeceE6qbCQQQyYavBgox+y2
+	 +kkEaCG5JUD//aQC1mBX8R23G2N7DY8S/MT3aDy0n/SalP8K7ZlqfFOy4gBwEzP1muw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKOiZije;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aa9TeFwj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED511606A330;
-	Mon,  7 Dec 2026 20:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A87606A333;
+	Mon,  7 Dec 2026 20:30:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKOiZije
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54DAE1F00A04;
-	Mon,  7 Dec 2026 20:28:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aa9TeFwj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 431C91F00A06;
+	Mon,  7 Dec 2026 20:30:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796675287;
-	bh=G2U3awxvybKKBUgqQnG6h44QKZZVJmCK2tYIhpvWaA8=;
+	s=k20260515; t=1796675407;
+	bh=YHGLPWzMY4sVpGyodUpYjn71o8cJRGL161GsvEWAIrk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gKOiZijeD/pWFHOxGYNYiGUvgxlfBOlez1PsIoQcDdFdLU62/1e/SWn0lwQyZApZO
-	 8gc3eOUs8ArT/is3FXi49jPkv0FglMZD9lSkkWFK+5y4pM5BhZUJv0/U97/N9L0uJR
-	 UQd12Xr30W8HGRi48xBkHC3ePPGRHVQYjHABRejaMdBRCAQst0fNTGB2ylgE1XPaIV
-	 nP+SDT1ZX5teTL4s/eBLlnQHRfz/xFo2GcaJT7Y0W8K7nAlyPT4RWcwxWKYscuisK/
-	 MJ8yhuhw1mFPMhz+aPC2cRGFMDz0aejzA+N/od89mF+e+O2+4DIdIpA1gYT7QBBoAc
-	 uHcMbMkDQMQcw==
-Date: Mon, 7 Dec 2026 14:28:05 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Marek Vasut <marek.vasut+renesas@mailbox.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	MyungJoo Ham <myungjoo.ham@samsung.com>
-Subject: Re: [PATCH v2 1/2] dt-bindings: extcon: ptn5150: Document CON_DET
- enable
-Message-ID: <179667528497.3277099.7381613621611338061.robh@kernel.org>
-References: <20261129174205.292359-1-marek.vasut+renesas@mailbox.org>
+	b=Aa9TeFwjBcWA8NB33iJyWn/rGHKVLsWfFu2LhjeIiMRmgLexXlZ4fjig1QIjo7fcI
+	 x1ZHU113X6SzxIvtgGdcu5XcLpNCFsYGGZBt41KNZUgm5vyW9YG4HFJaPp37AQ7MRN
+	 j+RIqt57GbbF3An1qZAuWgVCNa6VwJG/ulQDQj+EJYMU/wsMZI1ERKNJqPz1FT+1in
+	 9jz0v6asILLxFZrHuHToC+wPVIcn6bsgRetjMR8aXgMRKMyP+wA2H3JskanKh7JEo+
+	 UrVtrNyaMlmVe/bQNwIP4E6kixE4fnX7QZ/vshUooj8THTlM+vHF9NVNsSdZ2ZdY4f
+	 2Ab7Yd5E4n78g==
+Date: Mon, 7 Dec 2026 14:30:05 -0600
+From: Rob Herring <robh@kernel.org>
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Julius Bairaktaris <julius@bairaktaris.de>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: pinctrl: qcom,ipq6018: correct the function
+ list
+Message-ID: <20261207203005.GA3277381-robh@kernel.org>
+References: <20261129175957.2591505-1-julius@bairaktaris.de>
+ <bwzibbykmrchmxgjflj4shjw3slyrdycfxiqvez2vm655sz66a@t7253jg23nec>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,29 +65,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129174205.292359-1-marek.vasut+renesas@mailbox.org>
+In-Reply-To: <bwzibbykmrchmxgjflj4shjw3slyrdycfxiqvez2vm655sz66a@t7253jg23nec>
 
-
-On Sun, 29 Nov 2026 18:41:59 +0100, Marek Vasut wrote:
-> Document boolean property "nxp,con-det-enable", which selects whether the
-> CON_DET signal is output on Pin 5 of the chip. Chip default is disabled,
-> which is also the behavior when the property is not present.
+On Wed, Dec 02, 2026 at 09:53:16AM +0100, Bartosz Golaszewski wrote:
+> On Sun, Nov 29, 2026 at 06:59:57PM +0100, Julius Bairaktaris wrote:
+> > The function enum of the IPQ6018 TLMM does not match the functions of
+> > pinctrl-ipq6018.c, which have not changed since the driver was added.
+> > 83 of the driver's 122 functions are missing, among them mdc, mdio, the
+> > pwm, mac, pcie0 and audio functions and blsp3_uart to blsp5_uart, the
+> > eight qdss_cti_trig_* functions are spelled qdss_ctitrig_*, and 91 of
+> > the listed names, such as cam_mclk0 and gsm0_tx0, are not functions of
+> > the driver. A board that muxes its MDIO, PWM or PCIe wake pins fails
+> > dtbs_check although the driver accepts the node.
+> > 
+> > Replace the enum with the functions of the driver.
+> > 
+> > Fixes: eed1015c4c42 ("dt-bindings: pinctrl: qcom: Add ipq6018 pinctrl bindings")
+> > Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+> > ---
+> > 
 > 
-> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
-> ---
-> Cc: Chanwoo Choi <cw00.choi@samsung.com>
-> Cc: Conor Dooley <conor+dt@kernel.org>
-> Cc: Krzysztof Kozlowski <krzk@kernel.org>
-> Cc: MyungJoo Ham <myungjoo.ham@samsung.com>
-> Cc: Rob Herring <robh@kernel.org>
-> Cc: devicetree@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> ---
-> V2: No change
-> ---
->  Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
+> I checked it against docs and it looks correct. I'll wait for an Ack
+> from the DT maintainers before queueing it.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+That's more than I would ever do, so probably not something you needed 
+to wait for us on.
 
+Rob
