@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.71
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796673847;
-	b=Klsi647cDSJN8QpaxYPpNzUfpDVAsN7tFQC/zD2Ma5VuzppAerD7ggFXjt92VW1ksgU/
-	 PK37ErcDxFoiJexP4owQ3elRNs6eM0tMfZV4SDWm09G1rRHcay67XRI9R6PwmEfz58YSE
-	 UtiU/v9mgU7Kf8Img4AJBmJ+j6blmwHPCC8+PfHOj15pIovAIG88p93R8f7oCJkGt/7A7
-	 4Cg3nvTOamTDjLtRfWkMYeuojaZn5Iaiss5tZs6hdKgNX2sI1dId+hFaq1OpYeVi5WIRS
-	 87R+HLwvkIk3JxflCW0areJJxtTimH64dr57HO57SZnNC7r7i3YHU0f04xTEvlagidA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673847;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=J8H0ZhFd5p+i++1E4XFBxMGhgJmzNo30AKaKk+VfmWM=;
-	b=Hg7n+OhC6x+vc6MOW+CEQLtASe2/XE9UEuIuwkTlhNtDgH42rrCJH4PrHkcFjG41BgPP
-	 dSc+n9lDKsaj6Rf4fyzPVagrOA3TiITiNKPW0Ohmm5MYdMl8+mE+Q4pAB0s+BDE7q6jh2
-	 3CbF0BOaM22WJ2ioTfCopJBOMvJCOVE7wjoMfG4Z1SQs4VckVMuFlNU6MdbvaAEkbn2L2
-	 oJgQc5TVM643Ah+WOHCEHOTgWn/gb+oL/1sc+5ZJ+HD+TeEDTS+0bPaoLA+L61iRJBihG
-	 7q3wZDAVCzgLckXRvJRgtkUgHAxm2oKWOdO+2Ka90i6hKPIyCrwTaMc+krBoisk5WXw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="FRlTm/21";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.71
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010071.outbound.protection.outlook.com [52.101.84.71])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796673896;
+	b=sowlPgvDacqjfKaZ/5TOkkPJAVpIObtvul/vIi1bCWLSHYTpQHTCt6HsQ7zOkdiludTx
+	 pTydGFdkDVhZgoAXt8Cl4NgyJzSjGf9fV93nay+2TaLEbrajWMUJ7RBNDDryE0fSmbPvh
+	 4H+cgGV+9RkpVqB2vWdjaZSC19PcDNNcPR81UzeVrSJ79A9ouERZClO+J8lAhC5XQZ8Kr
+	 jhHY28V/zvMXnmKfAsmaH90ofehe1zZER3jp7X74p15b8JWqwEZkRXPSkZ2s8G5enyTVu
+	 Z46IFrnPhhHmuTM9Cq/L7O6ki1T/nZk+pnOi27eX7jHkpIxlmy28fFori4akrVkgsmw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673896;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=cjstS50iZH/nV1a/5jiikZGRLOLDq4l1+tpRcYoNNZ4=;
+	b=o48rGTNjYKfjRXI+L8+2MxY6kwyjfD/d0lL9fN80yF03lYbrFpm0bK/PH9k91Kikyrjd
+	 UqX4SXGusHgRMZAwZqmYFmnE+1mrNJF/I4gWGPApFyycQO2+RxHaOpreV7YsWD5YalZX8
+	 +OEicLqIYkfERJlKPccRkPX6wIRJtXh306K95WcKppg9ReM1IrOWG6HmFMX/3Xzyk4arV
+	 iNuYPUcE4880jEwdMG/riwMlB0PYJad5e53esSy0myPetoZ0fwc8zSVJubz8g6VAyBZNL
+	 zT9gcVVW+gqKnM2pTmFKDS5L6laQPR4d+/besYNQAoBTay4jCu+QW7PGb/1XLuDpguA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKy8pSiC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C79D606A31C
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 20:04:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C79D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 831EA606A685;
+	Mon,  7 Dec 2026 20:04:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=FRlTm/21
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Mms+/01x2zPHjC9ovbqpCqNsSiFu1u9SvAZ34wHnmYKaIywcjaNCuSXv1zrauGicdz61VPXX+2kxwWKtmJhJeq0P0WVhn3nDXVt+Jmy55F5aRdG82z37k3mmLcrHD5O2buLE/tnrOLO+9OrmKXN5Y7wq1uoFJojQ8gcOOb53bIoYeyBKaxmqFhYufB1KjFcR/ouEvZXx0LYMLGm3mk64WTdcM+1njIWmh56dykbKaB4tHEeMGM2ec1vVeQ8JKQTHorMhvnsNGC/VjmTZvIPIe24WaFynb+WfbMe589v/b0Xe1hvEeA3od8kK6pl2KSq91vCy7zurzqlD1xmUi6ihAw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=J8H0ZhFd5p+i++1E4XFBxMGhgJmzNo30AKaKk+VfmWM=;
- b=b3tbkt+T6Io+dUEUbJZhRVObH1TdGKJ4sJFU9dc05nhAazmFImy3KIcBo7XYJR393u8C7n4U1lFz2dKahG8Gx3VjMI7j6wMKetKrrIIukZ3DrcHFs+4QtkJjoBQHZXZ6AjgQfJqNf+KMueieqsnoLP+/TJpWkOzd4WVOvPAgEFaQ/kX5KDoZ1WyB6O0B2RvYQbxRY3DOf4Q7t+XxVoqX566VTlHnyiohvkAax3ElFPC2aDttehCOflDd0dHjzAzJDbmMPixKSroLCXHHW7Zq6zWuIbm1tY+M+NC+SPwAvfQbzkAxH/q4EDBTJljv9baLiF28oVwO9dc/aklxNjxD7A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=J8H0ZhFd5p+i++1E4XFBxMGhgJmzNo30AKaKk+VfmWM=;
- b=FRlTm/21humiCmsL5G5yJuxp6njpVSvIODzezoZQuKhaeLNGKJw7kDwqBaZNhQG+2fcz9kVjAAQ3nowN6ocsJLuNZDLxsMtKlgknDIjmgJa1Uppkpg8x1vO7F4ZXsekOF2or23hcTeyb33FCmvoXETJgrC357+wSJs1Idfql6grWqZ/Uupr+w1pjuvxoEUcqZKYcolkDlULSrvEylZbgW8AXWXrICODYOMGCdB8ld9dMnmeW3q5hYFVsp73UbNglyFrSkaAom1eCVfRVioCUFxFq6Puv/eXRlcbCSxI/LUtYxvzu2oLLQNRdae0pHSaO2fHb87vMjbhpULLyCNLikg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AM9PR04MB8454.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
- 20:04:03 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 20:04:03 +0000
-Date: Mon, 7 Dec 2026 14:03:54 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Fabio Estevam <festevam@gmail.com>
-Cc: Frank.Li@nxp.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, devicetree@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] ARM: dts: imx6qdl-sabrelite: Remove undocumented
- 'gp-gpios'
-Message-ID: <axcRKv8CICV28Zgz@SMW015318>
-References: <20261207193010.158276-1-festevam@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207193010.158276-1-festevam@gmail.com>
-X-ClientProxiedBy: PH7P222CA0018.NAMP222.PROD.OUTLOOK.COM
- (2603:10b6:510:33a::12) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKy8pSiC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4A621F00A06;
+	Mon,  7 Dec 2026 20:04:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796673896;
+	bh=cjstS50iZH/nV1a/5jiikZGRLOLDq4l1+tpRcYoNNZ4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XKy8pSiC/5LRf40WMgUBO3SYhRDxtVTMWLQ1QezR6fpFKjnx+VsIMO2YIYeKWs6vy
+	 Z3OorhfxDGnlcQL+8RTsi+5mxKDmfzkr4mLecyX+LqOTfVuIPcB3vwNrjor1UpJ124
+	 faRbUojezQuHZlJmWblXA6oG9OpsFv0CoG5JSCVdSbcYdwv2gfsph6IF+9gbefLlTv
+	 74TP0q/n0MOVqBifyQnLdDxsw3uReYFfv2pS8aOVxt3Hwp6A6EiRB8X2w/r5L7wzCl
+	 bxbuL+Se9vni0fRSojOi+B5EyWWV71G/nI2IRwkQpM5BDVwLeR7i95mnFLJoNC77DV
+	 /w54bNDNTMICA==
+Message-ID: <sashiko-outbox-254969@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 6/8] clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Biju Das" <biju.das.au@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261207-t2n_bringup-v1-6-16d01baa330a@bp.renesas.com>
+References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
+ <20261207-t2n_bringup-v1-6-16d01baa330a@bp.renesas.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 20:04:55 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,106 +60,93 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM9PR04MB8454:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 917c80e6-ce94-4884-9aee-0c0a1bbada2a
-request-id: f0508307-4eb2-4e73-4e69-08df549d3dbe
-X-MS-Office365-Filtering-Correlation-Id: f0508307-4eb2-4e73-4e69-08df549d3dbe
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|18002099003|22082099003|261028144727099003|10067099003|56012099006|261026121527099003|261026140227099003|261021123027099003|261022075727099003|261022105027099003|261009223027099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	7gqvGe8fgLfYDxvNj3dwh9DgTjCC+jULfVUUxlKvj+vaaS1058t0Zvih6SXJPtTeu40qJuLWtJQfhBi74YKEKzVXjEyVu0vjWKH4pTvu90AAFkIdNsJaMBBhMLyl/MO++Hs+XOCG7le8vyxmjU9SdxNEZ2JzmoNLyoBlfiGgfmTvEL/Go8SojLKxgNr2dOxyLjBv7z74GwQ52/ls8oZRlZz3k+jp2g0XIc3at3fsDxJLs5/adbo78QrnGVSHYmZvZtUteZnNkQV2rC/YvKmY75Dho+EDCITJyfIm+qJZxKQmY5D3qtcjw32Kzvjn1opplSacEiECDDzvwSYXfmixxewhkJ5b8PyWlQCUVPMrjxtbValyDI9rQSLuyWaUMYzii3i2ONsVr+MTu07zrdFkzrvTyIyaHGBhhLrJmqiS0VJ+4lFsab3v3p0aNfnuM4gTNRYnzHBc59tshsjtUsxezSB1dPoxcxRGbVljGsi89e6oXvjWVJTBdX+24HBO5hZzx74w0348ebMQPNHr7NFZMPw8teLVN2U7fFl7tYCvgonMI14vA8eJ9oojZCQSpIbWAjglwcAkh3eLZyx0bcZUssVR1Qoaj4midvSxF2CijHHaVzHehJdbCtsSbZek+b+U2tRFHDueKIAE6sv6TGovHn6RsT+eLV9eFEVHDa3/9h8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(18002099003)(22082099003)(261028144727099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261021123027099003)(261022075727099003)(261022105027099003)(261009223027099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?6VB5Q60ceSyRgDFS1BYrqSLgkh2D6eryOdUtFTk+/G8aDStQp2iihrACdOYl?=
- =?us-ascii?Q?xWCK8sNYPzsEhIe9nNKlPBAZWQkQEIeID15zpbNr93cWpzgvgGyDDrgbwpzK?=
- =?us-ascii?Q?X2seRaw7DiQIlLObZGVBHj5ZAzkagwuGFe9FI4R0vBF7QTgNlDPhKcgXXf5w?=
- =?us-ascii?Q?JijrEuhnwjvRIxxIQ+/dteFmI+HYf/HtTI2BgsQ/mgO4wISB60qEtPQRsl1c?=
- =?us-ascii?Q?VMK7UFgvZ5LgY4ueKrIcHQPer7CuzKH6gVVF8c3OgZXrwUNFOXK3plQIUksF?=
- =?us-ascii?Q?Adh5oV1n25WdmZWob66xYtPMpc9bEO7wgiu6urZqpFVB9hOa/YHsYcfIBmBT?=
- =?us-ascii?Q?2iLVHLJpuH3bfxxxa94xAr5rSTA8Z3XoGaixoKRnxgXYiNHDjayDG1Q2QlvT?=
- =?us-ascii?Q?NReIsqfwYd3oIGeaMAY+ysSTNvCtNxkUvTzcYzFMT4wJFkggKn9cGeB60vRH?=
- =?us-ascii?Q?ryGyMoB3Qmw1io0zqk3rYXqeMvw5YAxOSr9m5eqvP4KvUMAklU9QYSquee8G?=
- =?us-ascii?Q?NNHeplGrPtxUq9cIqQQSx6VWUce7qelAwtrRehZWgaN5lj7sdzL69F/nayQC?=
- =?us-ascii?Q?e5LVCkUtQR533h2mxcCDDI1iuGdeWxsFGOvx9RFgrRHNtrhxL4VB5qxey5MW?=
- =?us-ascii?Q?hNso1Co//DolZS/VEb7QfeApQo8suorGjs4LJ53AYg1YGJm/0LYIQg+RquoS?=
- =?us-ascii?Q?0x1yOy2p3UblaviKE6UMcQ1xGlKaJaMXYibo045ygm2z8AucJ5QR6BD0ZMOo?=
- =?us-ascii?Q?GmbRQHOw78O9MdTk9sVeNjEvQQfSwPSFyEfFzHxfMajWYRgn+WkgcsGdU4a/?=
- =?us-ascii?Q?/hHyF/+1rlnU4FFNVGNoFQ7udMUqzEOfnpMvxOvMspHINUj39ZABTzW1yVL/?=
- =?us-ascii?Q?zb+nsOuGIBlw2DfpmE5duVD9ST9R1zB/vqrKNjLywKblqlNUD3pBVP02Eo9Y?=
- =?us-ascii?Q?ODMy9w8vy4cdpxn9+cGfYW5r3keKVp6kD52X0At6+vVszdnZKXee3hvtimj4?=
- =?us-ascii?Q?Vfm53sBB7M1yYpiafl+E94wYLBHS0KUGq0CsHkYGtIzfCrfni1CaXNKWMBTb?=
- =?us-ascii?Q?3zwEm2OfNO+7+9TpgFQz4IhbCXw1io0bYtbr49pnySnykecxYIuUD/JI/SUu?=
- =?us-ascii?Q?xxtNkEHAMvFdEnQ+qczf8SfDOxug+75NjbxXWmkUni/OMad1f5lG1Y5dj7SK?=
- =?us-ascii?Q?gyGyaONCksiDW2BjFjD2GbtB47BtulWk33FJEFrQ66pCmdJL/9uv7Zf32zp6?=
- =?us-ascii?Q?ZAOLr+E2e36HJOxR2b7XPoLhQK3LuzOwzP2urF2HPW8foEv7Fqe8rL/P4g4i?=
- =?us-ascii?Q?1+MpjEvSSaOOvbGknQa5ZuZ7XQXMpp0qHBsCeP4veqcJDxlSIIke1EGi1yID?=
- =?us-ascii?Q?c0XpJg6F4fuosLycayX5RgjUhMHa+2flfomVzfqT0eYSQCq5tg4wqsBcPUSQ?=
- =?us-ascii?Q?c+oB3OaX9aBhRsvRCS4/DeYdNOyW7dLcaUCE1VNjRLA18yWNDIQ7VTtsaN2X?=
- =?us-ascii?Q?9d/O/pSixlguzK15QrUG9qqcK63nR+iBi0Vs23XyI7oTuDR3BpL5iTDFFZoS?=
- =?us-ascii?Q?XsmsKDarjgVGCI3PoSTg5K3qQptlOXjP3pp98f1tia8asPBHBtkvrJRxIESY?=
- =?us-ascii?Q?OlZEy3MlSaWYm87N4TzNqcdGApsJ83wE9BMBDdFykKnrXgRicIJISlFivdem?=
- =?us-ascii?Q?VG44PM0TaXp0QaRz0SKomSdO5mZ3vT0PBxoGfexYFpe8vLCS0Z90RDkwC/ME?=
- =?us-ascii?Q?OHaVqXmAanfffQxUQCs+Nv0dooVvt3zSnE452OBRnqu1awks8tuL?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f0508307-4eb2-4e73-4e69-08df549d3dbe
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 20:04:03.4447
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XEgvJAV+O+RNodYhhxdYKZyzbbB2bKZZ3n+BEs37DxdpjUXMlqjkPOOhfCkFTp4eJJ53TYbCZV/k/c0iBmP8io/ZskL7dT3bsjXA/a+FwFiT0VF7kmsuZOpFnp8fQyqD
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8454
 
-On Mon, Dec 07, 2026 at 04:30:10PM -0300, Fabio Estevam wrote:
-> The 'gp-gpios' property is not document in ovti,ov5642.yaml.
->
-> Remove it to avoid the following dt-schema warning:
->
-> 'gp-gpios' does not match any of the regexes: '^pinctrl-[0-9]+$'
->
-> Signed-off-by: Fabio Estevam <festevam@gmail.com>
-> ---
->  arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi | 1 -
->  1 file changed, 1 deletion(-)
->
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
-> index 308db8af7371..a94428e3c25f 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
-> @@ -366,7 +366,6 @@ ov5642: camera@42 {
->  		reg = <0x42>;
->  		reset-gpios = <&gpio1 8 GPIO_ACTIVE_LOW>;
->  		powerdown-gpios = <&gpio1 6 GPIO_ACTIVE_HIGH>;
-> -		gp-gpios = <&gpio1 16 GPIO_ACTIVE_HIGH>;
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] clk: renesas: r9a07g076 lacks optional 0 Hz sciextclk
+  fallback
+- [Medium] clk: renesas: r9a07g076: sci1async mux bypasses DT
+  clock-names for sciextclk
+- [Low] clk: renesas: r9a07g076_cpg_mssr_info missing __initconst
+  annotation
+--
 
-Actaully, I want to remove it long time ago. But I am not sure that
-gpio1 16 control what. GPIO1_16 connect to PIN33 of J5. But I have not
-found camera module's schemetic.
+commit 8dd3473645aa760659e5b9da2a1041879739a699
+Author: Biju Das <biju.das.jz@bp.renesas.com>
 
-according to datasheet of ov5642
+clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support
 
-F9 GPIO0 I/O GPIO port 0 / AFC port 0
-F10 GPIO1 I/O GPIO port 1 / AFC port 1
+This commit adds the r9a07g076-cgc-clma clock driver and wires up the
+RZ/T2N MSTP and MRCR register layout in renesas-cpg-mssr for the Renesas
+RZ/T2N (R9A07G076) SoC.
 
-Most likely connect to F9.
+> clocks and the SCI1 asynchronous clock mux. SCIEXTCLK is optional. If
+> the board doesn't provide it, a 0 Hz fixed clock is registered so the
+> mux still has all its parents.
 
-So I think it'd better fix binding to allow control F9/F10, even through
-driver have not used yet.
+[Severity: Medium]
+Does the driver actually register a 0 Hz fallback clock when sciextclk is
+omitted?
 
-Frank
+r9a07g076_core_clks[] only declares DEF_INPUT("sciextclk", CLK_SCIEXTCLK),
+and cpg_mssr_register_core_clk() handles CLK_TYPE_IN by calling
+of_clk_get_by_name() and logging an error on -ENOENT.  If a board DT omits
+sciextclk, parent 3 of .sci1async is left unresolved.
 
->  		status = "disabled";
->
->  		port {
-> --
-> 2.43.0
->
->
+Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml also requires
+both extal and sciextclk, so either the 0 Hz fallback is missing from the
+driver (and the binding) or the commit message needs to be updated.
+
+[ ... ]
+
+> diff --git a/drivers/clk/renesas/r9a07g076-cgc-clma.c b/drivers/clk/renes=
+as/r9a07g076-cgc-clma.c
+> new file mode 100644
+> index 0000000000000..5ca732b199037
+> --- /dev/null
+> +++ b/drivers/clk/renesas/r9a07g076-cgc-clma.c
+
+[ ... ]
+
+> +/* 75 MHz, 80 MHz, 96 MHz or the external SCIEXTCLK (up to 20 MHz) */
+> +static const char * const sel_sciasync[] =3D {
+> +	".pll4d32", ".pll1d20", ".pll4d25", "sciextclk"
+> +};
+> +
+> +static const struct cpg_core_clk r9a07g076_core_clks[] __initconst =3D {
+> +	/* External Clock Inputs */
+> +	DEF_INPUT("extal", CLK_EXTAL),
+> +	DEF_INPUT("sciextclk", CLK_SCIEXTCLK),
+
+[ ... ]
+
+> +	DEF_MUX(".sci1async", CLK_SCI1ASYNC, SELSCI1ASYNC,
+> +		sel_sciasync, ARRAY_SIZE(sel_sciasync), 0),
+
+[Severity: Medium]
+Does .sci1async bypass the DT clock-names lookup for sciextclk?
+
+DEF_INPUT("sciextclk", CLK_SCIEXTCLK) resolves the DT clock into
+pub->clks[CLK_SCIEXTCLK], which is never used.  rzt2h_mux_clk_register()
+passes sel_sciasync[] to devm_clk_hw_register_mux(), so CCF resolves
+"sciextclk" only by global clock name via clk_core_lookup().
+
+If a board DT supplies sciextclk from a provider whose clock name is not
+literally "sciextclk", parent 3 of .sci1async will not resolve and
+.sci1async becomes orphaned when selected.  Using clk_parent_data with
+.fw_name =3D "sciextclk" or pub->clks[CLK_SCIEXTCLK] would fix this.
+
+[ ... ]
+
+> +const struct cpg_mssr_info r9a07g076_cpg_mssr_info =3D {
+
+[Severity: Low]
+Should r9a07g076_cpg_mssr_info be marked __initconst?
+
+All of its pointers reference __initconst or __init symbols, all consumers
+in renesas-cpg-mssr.c are __init, and the other *_cpg_mssr_info descriptors
+use __initconst so the descriptor can be discarded with initmem.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-t2n_bringu=
+p-v1-0-16d01baa330a@bp.renesas.com?part=3D6
