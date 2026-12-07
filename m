@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669862;
-	b=uQTvgxwAj3lnYjHdqBCfGcUBMTpD4BQPdGZwwu0oGWPssjIp0x3mrmiwVf2b9VHGSsQq
-	 /8tVmxwyQSMD3uoBGfcXdqfCogdURDkOfAZl+AUFeTcleSE3v7LKi6CGQT7HJ/fKewG2d
-	 kO0a8nIkb0BmZhgIGAog0T8HcfgdStdeUBWOGkKZTEkTUb8Nz/zBMtG64CGFc31r4jZDR
-	 lydzzjyY1jf23dgREoWjRw5ugutEP3B9BbRvNOigrvRO+Zn2Oh3eIlPYV2Ub2psALjj6O
-	 gTlM075Tc0ba2OTcML0UgyHOVFt1/aspZWx7bKc9bPMUUk/eB00Ohui3V8y/pQTVzpA==
+	t=1796669888;
+	b=GQ9+skOm0zRew0+eoTAio4ikjMcbEjpx6GPl/W/K9ACAxk10t9ERy4W3eWUSGiamdcD/
+	 9zvDw1ET7R8siPlib5WFIZp8Dg3I9yZ9W8RBDohyBQCuaIYdJ/IudwdESovLLuxyFK+v/
+	 bL21SzZ5H4nqmQeBKOIky+pomsneNPtLxfVCzTUO8jQwhCCrLGdkQHpkPPVScnJQk7yBp
+	 RJXcAwaIkNz039QKzsD3KWVFCRBSA36WZ6eYvNaQ1kMwSWvCa/Ahe6EvMMh/1vnEh60O9
+	 FX38GhdKQytwKanxam6XCc0i3Sxj8dgGbjdceIEVhEwps16TW9AjYarVHHpTNkSXjnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669888;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZKq41wH4hyF9X12FXpMilhKW6Q4d4qrwQYyOd9BPoZk=;
-	b=pdK8bGov+CoKWLrJEg/rZs8z+vN+EuMHI4WTHSI30o8Kw0ErZbvaZX9YCHYLxLroya6A
-	 l9YxF03kkCWqLWQASSUrbmgKSh+mrUJDrDz0BS+IRNvAe+MDh5W1e0RK3T2lqOhho0p/U
-	 LgUkcF0yI3X7DWdeApvknPV+R8iLfTO7rHsd47/0QaP/eb8qn6+AS59v92Uos/V0jo+SR
-	 vzj/+OM7TNzvpWfraHSAnx98Kn4Ie/3O7ItCzH8igvszP7gX7feehcQIcIUjh42HW9Z8G
-	 lyx6yTBmHkzwPvvOCDMrUPl39h34BJmVEjkzj9p9IwNNpUEuW6g6pozR3SSK+EhUohw==
+	bh=5Pl1iRTKvPmmB+a0/nZfOgyI/nhCuUHb2Z4ZkjkTdkE=;
+	b=zsziTXih6EiMJGeUJoAkdb6JJXFr9i1LEJQTc2bGJXRnhmYc91fuE/qRumkhiKO9bHXv
+	 AEn4ANgOdr11KkGsy45Pt3ml/NdZoseIdKABwUdkXvJ03zITzxfO8qk6G+f3HDl2CCarw
+	 4WVg+RIQ/8VFNhu5jrYXpIvcfrYaaA8NBRBGVIItwA5y6hCgbGRLuwNvqM6o2B48k2WWV
+	 mTu1z8sU/GMhallLQOKtvYMupLvHi59HLMw68i2DBo9/6A9GnNYcDDMUDynaZ9otfrwUh
+	 WuSupB95u/gtBQAcDjpTaPjJzXkdF0oj9ykKSmDSktAtjXVOIoqAoA67/GMvk6Uom3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gJD45Rq/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcX89M1b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2249F606A31D;
-	Mon,  7 Dec 2026 18:57:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE3B606A31D;
+	Mon,  7 Dec 2026 18:58:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJD45Rq/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E37E1F00936;
-	Mon,  7 Dec 2026 18:57:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcX89M1b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72AC41F0093B;
+	Mon,  7 Dec 2026 18:58:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796669861;
-	bh=ZKq41wH4hyF9X12FXpMilhKW6Q4d4qrwQYyOd9BPoZk=;
+	s=k20260515; t=1796669887;
+	bh=5Pl1iRTKvPmmB+a0/nZfOgyI/nhCuUHb2Z4ZkjkTdkE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gJD45Rq/8zuDOorDg+8FQZHxfEKIXx8uEUe9jCWHQhI+Kl98Op2f8HsoXh7FmmgR/
-	 J35VRZQ4+UT5EUAxQ7RWBGt3e9+0FnuhRymG//HJK5KiuVnU5iw1fvKDt+X6p6KaJb
-	 NagP6LoPPI6+xu3gsCGwrIHRiSLM2MVYqdnFUWPU3iY5Z0jnLUBujxI+GkCODlyfZ9
-	 LB5HplPj+mkHBZ5ZastdXJnsWegWIimp+qvmQtAUrzU2kHqCV8952/VyYPTj3Jd+dr
-	 Kr/vvx8K6aioXXdNuJslTuuQuUVvrdQpNRTsY3Al57fDZrPieS7YuitkAXLI0Qz53/
-	 UE7pUuA1M0Vzg==
-Date: Mon, 7 Dec 2026 18:57:36 +0000
+	b=PcX89M1bPBKOAM31BZ6y7ByAOm5a16kw9AVZHOymUDS4cpBScviMR26N+nEVeTc8n
+	 RlBZDpshXNw7Ti0ux57RWp3tFIHsk9j1Eb+yoziIlvFgt3RVojjdYxTdd9GC5jSigD
+	 IoxfiBTen9FBzug2XCcC3LGYEmcREfl2lOkwvB1xcUrCVGeoGco2apvuzBDzzZrIK2
+	 +//o21ibNU0mbMbDQG8HXoV15BT33S+xhAho32zzYtjpCqDKHrjFxt4MM7HW+zClpc
+	 un4cd10goKaJVmIW+Gaj288M+gYnjAAErbnh8hJQVssQU6bizBssY2VNTw4QWghYtd
+	 g91/M0Eg+cJ/w==
+Date: Mon, 7 Dec 2026 18:58:02 +0000
 From: Conor Dooley <conor@kernel.org>
 To: gaohan@iscas.ac.cn
 Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
@@ -54,11 +54,11 @@ Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
 	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
 	Han Gao <rabenda.cn@gmail.com>, linux-kernel@vger.kernel.org,
 	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org
-Subject: Re: [PATCH 3/4] dt-bindings: timer: thead,c900-aclint-mtimer: Add
- T-HEAD TH1520
-Message-ID: <20261207-countdown-unpaired-84124f701096@spud>
+Subject: Re: [PATCH 1/4] dt-bindings: interrupt-controller:
+ thead,c900-aclint-mswi: Add T-HEAD TH1520
+Message-ID: <20261207-underfeed-raft-1e066d7cce32@spud>
 References: <20261207-th1520-aclint-v1-0-44c738580a61@iscas.ac.cn>
- <20261207-th1520-aclint-v1-3-44c738580a61@iscas.ac.cn>
+ <20261207-th1520-aclint-v1-1-44c738580a61@iscas.ac.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,26 +69,26 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="/OQoc/0Kb/kUdQHP"
+	protocol="application/pgp-signature"; boundary="Ov6IakgiGAWO1RyF"
 Content-Disposition: inline
-In-Reply-To: <20261207-th1520-aclint-v1-3-44c738580a61@iscas.ac.cn>
+In-Reply-To: <20261207-th1520-aclint-v1-1-44c738580a61@iscas.ac.cn>
 
---/OQoc/0Kb/kUdQHP
+--Ov6IakgiGAWO1RyF
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 pw-bot: not-applicable
 
---/OQoc/0Kb/kUdQHP
+--Ov6IakgiGAWO1RyF
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcBoAAKCRB4tDGHoIJi
-0vmuAP0dApo2xm6AYlMxEDP575OKonaqbXZai4tGrovXjSu7hwD/U+IGzh8IYOEB
-v43TlxcyDNWLuMNWUPooWN7wu0XR6wY=
-=UXIx
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcBugAKCRB4tDGHoIJi
+0hTxAQDYNnM0zO9A5h4mOloGPDiqPpC3LYifGElEsTSL04P5CQEA7HAfgipMhBEg
+IlU/h8RxrLRk58Jy9kpYyUWptyUs6wY=
+=aqWt
 -----END PGP SIGNATURE-----
 
---/OQoc/0Kb/kUdQHP--
+--Ov6IakgiGAWO1RyF--
