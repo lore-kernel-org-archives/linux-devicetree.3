@@ -1,112 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680821;
-	b=Qv1f4NhkgP5sQvqgttZKxikQyS1As3DSnXKhPYyBEheSz6BvQOrmmCnqIKa7USrh9I5x
-	 LxxjC+HfP4lxPSfnWjqzcRdnVFSYvXr420NgE1TnajhcP3Ms25MhAV1h8+kC3LIDTI5G8
-	 ax8nZ3AVqYmXAWWTzovI3bgyYCsJEwLRtp6woI8WZtWLTEOozApC8LARUOtieJ8+pAo0y
-	 FM0nnYdlFseOxIpRiRlKhGNdqEXsv+dEPrtOqx5tfUmL7rNUjx2OHPCRx+4jlq0CaDMPa
-	 +bF6RTK6GpuBGHijjJ266pNVdAWsM36+lN27wlitw5iOs6qG+RqzOdlTvn1oh6LTNRQ==
+	t=1796680827;
+	b=2PnzddcBw66t9Csur16YOpxKnxGYSvwH8OMVQO6wnGN1Vb4w4y5lrCS2hbJzKU0wHtN3
+	 AY7XC149YjULXOc7EZjpwDo0yue0JwK3pjaY24p5frf3zgCdksZrUev7Oh65DSI5I98uk
+	 odDVbbU3uGi2Ey9VeBAWP0ottc1s4628+QHsKPvmi+DRmgMHNXdE6S840YUtAOn+y5ttx
+	 WiLbPLrsfG5obHGb8BZZdxQdK9ARQVl7DFk8WHpd6RRlma36ro9/jHJADj8T8TBJWw7+p
+	 z+3boPugZA+eFo+SKla64Dm/ty4VF+FEQSg1NYwZAM2Y+W9Fa+KI6ZYDigf2Zi6QOSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680821;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=JrjwOjEE+QG8MLeUEOPlyF5YrnpEOMIOzC3Aw/oMXhs=;
-	b=MANhwYfSb/G4appHFVtA1RPbTXuAcm2noxJbpLbXssbD2DlpBMCZcNJOilJfOwAdjCzQ
-	 54RqJbWM5bEGAm1/Vf1uhZoZvaiQREFNE9u0n5i9aJbYDAnREzPQYttnqYbqRmDdiEeTo
-	 ritIyT0euQruZvAg40v//bElnJxhZB3y8c4OOKxxTmuiL/hYVyTviuUL7Mwa0V0/YyIMR
-	 BOgUItqy+0kaDqyrHzc+9Rs7kG2OgKXytcWjAuOcrXaJBWsBbcmjzCEuGnB/J5Vqq80Fh
-	 Ld6Hnp9SSN9U80SFhaDjZyGvIkjW3q1rp9EIlkNxqvy6iZ40nvFD5U6A/m2PsyABqUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680827;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=0MkTuteovMf5n3eru+kxAoW2TecJL71oRkXTGjkC1dE=;
+	b=brzvRu1bBsKI4IclaYj62q0N0UTgVbNlPPDe0/1TD2n/WfPpBhAMdAxNRUxkfIV/eC27
+	 nBffjpn/eshLqGX5KZeFl5PdxrJoWYJEWlLt4WWUS1/pKmW/E5D7o/XyrZ7JLCTZJBEh+
+	 xHUSvq4ImGh6ahFKpWOnXfh/BhBUUUzOubm00J4YSfjk6JxJeY0zn/P+xo5TUv0J8qjUw
+	 p1ZWfHHHfbMrM0NhAGa0TnUAdw1n2tfYi+TA4lFeNklRokKPkPbl+3R3tNiLW1kFR+4RN
+	 RMM+MGSiJD3iAfeFvDunzRYKF9PlZM8Ptdi/j/Fr/kPJXumP5M9B/Ktck3fpKgouFuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MjU2QOp+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CsRKlbiu;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n/8aBLj0";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C78F2606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 22:00:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C78F2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1EC4606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 22:00:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MjU2QOp+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CsRKlbiu
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7L3KcZ1400469
-	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 22:00:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	JrjwOjEE+QG8MLeUEOPlyF5YrnpEOMIOzC3Aw/oMXhs=; b=MjU2QOp+Z1gO9IQw
-	3Gd0DXGLywQyx9fpUQX+9su5Iv/+RqKYkf38vCJPecvd2UsvGOZTeg4QJfLWNwio
-	glmcSAPuQ3PwQfOXfZP9dlqTT0YMRDhAsEaje8rdGNsMQCFig3kMMjixLFk7tE4X
-	neTrxNREf2tYG5RGdqJbeTloJulDgMI4TI17jUv/4qNxOmYAzxdFaZwghCNKIXtp
-	6pzMzWPu78/R8kYgeh/+06Q7RrC/nO8YQHHNwk2M010Ln4MQ6JZEPluGYUs+zUIs
-	BMnnhVBp9nMJ/og3ntg3pE3o0jlJp7KA9oJY1fJ7rthkppBbq8G6lELF5iuNmsm5
-	nvhX2A==
-Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdtqt321k-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 22:00:19 +0000 (GMT)
-Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-990c957f129so243569241.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 14:00:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796680819; x=1797285619; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JrjwOjEE+QG8MLeUEOPlyF5YrnpEOMIOzC3Aw/oMXhs=;
-        b=CsRKlbiuE8jhOQk1PZUf+N7xTpcj/0Ru/Tv1xcgiErUZn5t9Zac9FzXY5MzPDJ62wX
-         2zbz3OFh+3UTsiWYWowhQ7o/pZBFDxbzRtvjb6dPYSIfVfamp5YnRn1CfNVRe94nlMas
-         YAnx5zoHXTpvIW73zYNtyyQqPkCItoWGKO8lx8rDLyQxHicMaYsvz8f7eMlEQwc9BMhH
-         hs7z5VEBbNxLRZoxNkg5GooJY8rUAdWS5v+pfguDo7ZfBNhkjyYDKMuzjasedTfOuT37
-         +wQOXMXhPL81QAgITcxoU65vvtsxcDXqrYYWQNkHWgiu8ReP5W1MLi9090To2Jo8gFix
-         QEyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796680819; x=1797285619;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JrjwOjEE+QG8MLeUEOPlyF5YrnpEOMIOzC3Aw/oMXhs=;
-        b=P7eZO8hPxGwUBQq+cDQT8fQ5qB2GAlZiS19d1EvGh35sgTBi67508vQVPLmrdZKtso
-         XVc1GKvXB4wuQwLz939asu9XimqjFfdIUI6tPcgl5cTv62AcD3muwVJINVwHhUD12UNR
-         K3ybnEvOX7sI659tA0BnjueLYsG66Y575zr+g2mkjO/sleUn5ZNqzF4qm+ctWr83neHh
-         Z3vJJZMdY3NNPs4jIGLdPyZIMwLrT9fO7Lu2R0dB1b03dHtSSomy4sE2SYKjL4Ud591g
-         gOmTIr7CptLylrA8mhxSE3KB1LZr5x3gpDvq3i6Y3mnA7/3hIcT5CSt4XAM2LJzKL/oZ
-         Akfg==
-X-Forwarded-Encrypted: i=1; AL+hErH6g8Q+0KNH9c96yGlh0VX7aj/vOSvFA7VSxgPCpvk7bnTwIvKU0LlQ3U4E4SB6FYpf0LYrHrqDFWNy@vger.kernel.org
-X-Gm-Message-State: AB4q+uHu2W4iW2z33cPFMpvv20AP+L3lD6iYRiomlkSl/foyZlveM06J
-	ZDErP43KYiL5NzCMb9l4ENjL9mRm/GXW2i1UohFLexEiTSJb3Kar290zGmb4/zb7LfTQW5QSkov
-	0eHObeOa8kx3FBMQgx14yiOiYWu4ajQ8nNxEn27gn1Kcld7p80vlqC8CjFRcKqULA
-X-Gm-Gg: AZFdTZczFJ/CEDWaPJJk6D0bXzGaZeEez02h3eSVOm5jYLvuEyp/KCapbPJ3eQYqXiK
-	dS/eqKGGaoY+n7E5bR1iHJrFwaZ+/1oKl4cJ7Qyi8GClbYgcLMJ4P3eDhAJv0xouqywQW8rKC1M
-	Ej5SJ+/0mfB/7qXbCzBYPgZ1OC+f0TziMy2eSSMGMjfhONucpvLzn/ZJHRNX9wAFtowYadSqR1N
-	40EFO/qwqSAnmbBCDcG6GC4o+LPLdpHhcVOWg5K0hWCTyQCDfMplLcz8CZajaKOXo9Yb6rvFy9b
-	LvICTjDJMbSj03ldDaXo2IwcqpiI7vCxbl740zh/41IdeFD0nSvdIz1nQ2XSSuCUGJUB/F2cExM
-	AClS5Kt7duMpZAfYW3X64ralDr2oaebu4bkhPDmS0VF5XnwwwMUIH74/f1yPZrWMwPLl4HqOTc6
-	KaHK2/zV0TTyavuCWPrN97DUeCZo5DZ1cF/A==
-X-Received: by 2002:a05:6102:290b:b0:7d2:7c63:5a12 with SMTP id ada2fe7eead31-7db31914d4amr648328137.41.1796680818914;
-        Mon, 07 Dec 2026 14:00:18 -0800 (PST)
-X-Received: by 2002:a05:6102:290b:b0:7d2:7c63:5a12 with SMTP id ada2fe7eead31-7db31914d4amr648298137.41.1796680818312;
-        Mon, 07 Dec 2026 14:00:18 -0800 (PST)
-Received: from ?IPV6:2a05:6e02:1041:c10:959e:9be1:6523:696a? ([2a05:6e02:1041:c10:959e:9be1:6523:696a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41e06sm26579069f8f.24.2026.12.07.14.00.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 14:00:17 -0800 (PST)
-Message-ID: <34a60033-cf65-4d7e-a21e-ac3a72129959@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 23:00:16 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n/8aBLj0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7FF1F0093B;
+	Mon,  7 Dec 2026 22:00:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796680826;
+	bh=0MkTuteovMf5n3eru+kxAoW2TecJL71oRkXTGjkC1dE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=n/8aBLj0eeQGccCReGVSHQeyXT/MJ+RDP41YhkUIiG1aa55y0QVlMZpD63QND2Z8E
+	 VJUCb3Gr0xVKu76JpnuIhbp/U1Y8Y9hPoyrgiI+XhL/v0X2kwL5KU6rKUPesKi4BGW
+	 2WpaILZrAsjRMtk/T2AtZtgSp29s1oPwL1qfJfd/rlqrzy2D8FIy8/jJeZkjDn0aTO
+	 Ee0jObB1zl1NTA9PPMfieps8NRiP45CvP56Vea5RZZuscJIsWZeWC6rni6nl65ULTy
+	 LnCkBamHqyxkAhQ6QM3eXVgXsNA8SLLC0RqJ5PGr8XIXKtAFV1kRZNh8bMXTC9ZhWs
+	 BWPSdMlIx2nTw==
+Message-ID: <sashiko-outbox-255225@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 3/3] ARM: dts: BCM5301X: enable gmac0 alongside gmac2
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rosen Penev" <rosenp@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207210426.70691-4-rosenp@gmail.com>
+References: <20261207210426.70691-1-rosenp@gmail.com>
+ <20261207210426.70691-4-rosenp@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 22:00:25 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,83 +59,289 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] Add RK3308 TSADC support
-To: Christopher Hoover <ch@murgatroid.com>, Heiko Stuebner <heiko@sntech.de>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        "Rafael J . Wysocki" <rafael@kernel.org>
-Cc: Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-rockchip@lists.infradead.org
-References: <20261130060147.4048953-1-ch@murgatroid.com>
-Content-Language: en-US
-From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-In-Reply-To: <20261130060147.4048953-1-ch@murgatroid.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3NyBTYWx0ZWRfX5faY1ePhfek7
- EChBP00vq3aIMVHOubs0IoddH+R1hEp8RhtEFFUojK772a5hSybCCPyU/zEyqLmCUFiDI2mmKGs
- gyBc/teP18OFR70EvjhJ8FaaHHyGb34=
-X-Proofpoint-GUID: 2fkCMXyLPkYFZABphwzhx6MmQGQ0Lrjb
-X-Proofpoint-ORIG-GUID: 2fkCMXyLPkYFZABphwzhx6MmQGQ0Lrjb
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3NyBTYWx0ZWRfX8ajzdCmM6+KX
- GBrC03puKpNdjttzpCAUgmn1FjwNSKmctf2DvuOJOLehMJqgSKEEScIJdgdtugnbv8k+nK0w6S/
- BacgvxxnQr3akh28h4d6NFLuMXfnDmCYZvKkQu916wJAy02uB0Xq9pVfevFkjgf4i2pHiN4fpSZ
- wIovE+/nOmOKdBBtRQPd5C+5QxdJAolhgszXzlrXXepV/JPYOWDir1Dr/LeFCf0FBGTvACp9gI1
- sriuSMH1+j0vWTH76tm+mfdPflL6cW33Wel03zoj98JMJkZVoFP62TUdZobD4S61u4enPd+aae/
- zHz7W3Nrg/XWbvZUt6TFVVo98vORwi7S1XcdU3v4/3MMnKVce+P2/RDvzQyKfRzf+h8JRub8R55
- wjlw5vmcq2Aqlp2y3zUYN9IrNRbiVr4GKXQ902pecbJkXdUjHuGHlxSY3ObrCBUii8AU/CgvQsi
- 5oud579krTG4pRfP/+w==
-X-Authority-Analysis: v=2.4 cv=OdoNnRTY c=1 sm=1 tr=0 ts=6b172c73 cx=c_pps
- a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=eIi_Q0kqzExiAt-39d0A:9
- a=QEXdDO2ut3YA:10 a=1WsBpfsz9X-RYQiigVTh:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 phishscore=0 lowpriorityscore=0 suspectscore=0 clxscore=1015
- spamscore=0 priorityscore=1501 bulkscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070077
 
-On 11/30/26 07:01, Christopher Hoover wrote:
-> The RK3308 TSADC is not supported upstream: there is no compatible, no
-> driver data and no node in rk3308.dtsi.  It is an RK3328-style TSADC
-> with two channels (channel 0 logic, channel 1 CPU), as in the Rockchip
-> vendor kernel.
-> 
-> Patch 1 adds the compatible to the binding, patch 2 the driver data,
-> patch 3 the TSADC node (disabled) and thermal zones to rk3308.dtsi,
-> patch 4 enables the TSADC on the Radxa ROCK Pi S.  Patches 1 and 2 are
-> for the thermal tree, patches 3 and 4 for the Rockchip tree.
-> 
-> Tested on a Radxa ROCK Pi S V1.3 (RK3308) running 6.18 with patch 2 and
-> an equivalent TSADC node and critical trips in a board DTS: both
-> channels read, in daily use.  The passive trips and the cpu0 cooling
-> map were not exercised.  The RK3308B variant is not covered.
-> 
-> dt_binding_check (rockchip-thermal.yaml) and dtbs_check (rk3308-evb,
-> rk3308-rock-pi-s) report nothing for these changes; checkpatch --strict
-> is clean.
-> 
-> Christopher Hoover (4):
->    dt-bindings: rockchip-thermal: Add RK3308 compatible
->    thermal/drivers/rockchip: Support RK3308 SoC in the thermal driver
->    arm64: dts: rockchip: Add TSADC and thermal zones to rk3308
->    arm64: dts: rockchip: Enable the TSADC on rk3308-rock-pi-s
-> 
->   .../bindings/thermal/rockchip-thermal.yaml    |  1 +
->   .../boot/dts/rockchip/rk3308-rock-pi-s.dts    |  4 ++
->   arch/arm64/boot/dts/rockchip/rk3308.dtsi      | 70 +++++++++++++++++++
->   drivers/thermal/rockchip_thermal.c            | 26 +++++++
->   4 files changed, 101 insertions(+)
-> 
-Applied patch 1 & 2
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] ARM: dts: BCM5301X: enabling port 5 reverts DSA CPU port from
+  port 8 to port 5
+- [High] ARM: dts: BCM5301X: WAN MAC offset on gmac0/gmac2 causes
+  LAN/WAN MAC collisions
+- [High] ARM: dts: BCM5301X: missing gmac0 MAC on Meraki MR26 and MR32
+- [Medium] ARM: dts: BCM5301X: missing gmac0 nvmem-cells duplicates MAC
+  on 5 Luxul boards
+- [Medium] ARM: dts: BCM5301X: enabling gmac0 in bcm-ns.dtsi probes
+  unconnected AC88U GMAC
+- [Medium] ARM: dts: BCM5301X: enabling gmac2 in bcm-ns.dtsi orphans
+  gmac2 on 8 boards
+- [Low] ARM: dts: BCM5301X: stale gmac2 comment in
+  bcm47094-dlink-dir-890l.dts
+--
 
-Thanks !
+commit 45c63f09efe17e73efbc0ecaebe407ed9cefb38e
+Author: Rosen Penev <rosenp@gmail.com>
+
+ARM: dts: BCM5301X: enable gmac0 alongside gmac2
+
+This commit enables gmac0 and gmac2 by default in bcm-ns.dtsi, removes
+port@5 status =3D "disabled" across Northstar board DTS files, and
+reassigns NVRAM MAC address offsets between gmac0 and gmac2.
+
+> diff --git a/arch/arm/boot/dts/broadcom/bcm-ns.dtsi b/arch/arm/boot/dts/b=
+roadcom/bcm-ns.dtsi
+> index 850b74a0fe6af..b2889d483635f 100644
+> --- a/arch/arm/boot/dts/broadcom/bcm-ns.dtsi
+> +++ b/arch/arm/boot/dts/broadcom/bcm-ns.dtsi
+> @@ -335,8 +335,6 @@ gmac0: ethernet@24000 {
+>  			reg =3D <0x24000 0x800>;
+>  			phy-mode =3D "internal";
+> =20
+> -			status =3D "disabled";
+> -
+>  			fixed-link {
+>  				speed =3D <1000>;
+>  				full-duplex;
+
+[Severity: High]
+Does re-enabling gmac0 and port@5 revert the active DSA CPU port from
+port@8 (gmac2) back to port@5 (gmac0) on all 29 boards where port@5 was
+disabled?
+
+During registration, dsa_switch_touch_ports() appends ports in ascending
+index order, so port@5 always precedes port@8 in dst->ports.  Because
+b53_switch_ops does not implement .preferred_default_local_cpu_port,
+dsa_tree_setup_cpu_ports() assigns every user and DSA port to the first
+CPU port it finds (port@5 / gmac0), leaving port@8 (gmac2) unused.  Nor
+can userspace switch back at runtime, since b53_switch_ops does not
+implement .port_change_conduit.
+
+In addition, b53_setup() calls b53_brcm_hdr_setup() in ascending port
+order:
+
+drivers/net/dsa/b53/b53_common.c:b53_brcm_hdr_setup() {
+    ...
+	b53_read8(dev, B53_MGMT_PAGE, B53_GLOBAL_CONFIG, &hdr_ctl);
+	if (port =3D=3D 8)
+		hdr_ctl |=3D GC_FRM_MGMT_PORT_MII;
+	else if (port =3D=3D 5)
+		hdr_ctl |=3D GC_FRM_MGMT_PORT_M;
+	b53_write8(dev, B53_MGMT_PAGE, B53_GLOBAL_CONFIG, hdr_ctl);
+    ...
+}
+
+Port 5 ORs GC_FRM_MGMT_PORT_M (0xC0) into B53_GLOBAL_CONFIG, and port 8
+then ORs GC_FRM_MGMT_PORT_MII (0x80) without clearing bit 6, leaving
+management frame trapping stuck on port 5 instead of port 8 and
+reverting 9e649e0daaa2 ("ARM: dts: BCM5301X: use gmac2 as the CPU port").
+
+> @@ -359,8 +357,6 @@ gmac2: ethernet@26000 {
+>  			reg =3D <0x26000 0x800>;
+>  			phy-mode =3D "internal";
+> =20
+> -			status =3D "disabled";
+> -
+>  			fixed-link {
+>  				speed =3D <1000>;
+>  				full-duplex;
+
+[Severity: Medium]
+Does enabling gmac2 globally leave it orphaned on the 8 boards that still
+disable port@8 in &srab?
+
+bcm4708-buffalo-wzr-1166dhp-common.dtsi (wzr-1166dhp and wzr-1166dhp2),
+bcm4708-buffalo-wzr-1750dhp.dts, bcm47081-buffalo-wzr-600dhp2.dts,
+bcm47081-buffalo-wzr-900dhp.dts, bcm47081-tplink-archer-c5-v2.dts,
+bcm4709-buffalo-wxr-1900dhp.dts, and bcm953012er.dts all keep port@8
+disabled without disabling &gmac2.
+
+On these boards, bcma_register_devices() now probes gmac2 and registers
+an unattached Ethernet interface whose switch peer port is disabled by
+b53_disable_port(), regressing 7d53e394bbe4 ("ARM: dts: BCM5301X: enable
+GMACs in boards that use them").
+
+> diff --git a/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts b/arch/=
+arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts
+> index 433e3719cab63..be027b449bc94 100644
+> --- a/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts
+> +++ b/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts
+> @@ -102,13 +102,16 @@ &usb3_phy {
+>  	status =3D "okay";
+>  };
+> =20
+> -&gmac2 {
+> -	status =3D "okay";
+> -
+> +&gmac0 {
+>  	nvmem-cells =3D <&et0macaddr 0>;
+>  	nvmem-cell-names =3D "mac-address";
+>  };
+> =20
+> +&gmac2 {
+> +	nvmem-cells =3D <&et0macaddr 1>;
+> +	nvmem-cell-names =3D "mac-address";
+> +};
+> +
+>  &srab {
+>  	status =3D "okay";
+
+[Severity: High]
+Does assigning the WAN port's NVRAM MAC offset to gmac0 or gmac2 cause
+LAN and WAN ports to collide with identical MAC addresses?
+
+In dsa_user_create(), every user port without its own nvmem-cells calls
+eth_hw_addr_inherit() to copy the MAC address of its active CPU conduit.
+On the 6 et1macaddr/et2macaddr boards (such as bcm4709-asus-rt-ac87u.dts
+and bcm4709-netgear-r8000.dts), giving &gmac0 the WAN offset causes all
+LAN ports inheriting from gmac0 to collide with the wan port immediately.
+
+On the 15 et0macaddr boards like this one (plus bcm4708-netgear-r6250.dts,
+which assigns offset 1 to all ports), giving &gmac2 the WAN offset will
+trigger the same LAN/WAN MAC collision as soon as port@8 (gmac2) becomes
+the preferred CPU port.
+
+[ ... ]
+
+> diff --git a/arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts b/arch=
+/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts
+> index eeda1a7a3ccbf..ce67577db6b2d 100644
+> --- a/arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts
+> +++ b/arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts
+> @@ -62,8 +62,6 @@ button-restart {
+>  };
+> =20
+>  &gmac2 {
+> -	status =3D "okay";
+> -
+>  	nvmem-cells =3D <&et0macaddr>;
+>  	nvmem-cell-names =3D "mac-address";
+>  };
+> @@ -84,10 +82,6 @@ port@4 {
+>  			label =3D "lan";
+>  		};
+> =20
+> -		port@5 {
+> -			status =3D "disabled";
+> -		};
+> -
+>  		port@7 {
+>  			status =3D "disabled";
+>  		};
+
+[Severity: Medium]
+Does leaving &gmac0 without nvmem-cells give gmac0 and gmac2 the same
+MAC address on the five single-MAC Luxul boards?
+
+Here (and in bcm4708-luxul-xwc-1000.dts, bcm47081-luxul-xap-1410.dts,
+bcm47094-luxul-xap-1610.dts, and bcm47094-luxul-xwc-2000.dts), &gmac2
+reads et0macaddr from DT nvmem, while bgmac_probe() for &gmac0 falls
+back to sprom->et0mac, which bcm47xx_fill_sprom_ethernet() populates from
+the same et0macaddr NVRAM entry.  Both active CPU ports on the switch
+therefore share an identical MAC address.
+
+[ ... ]
+
+> diff --git a/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts b/arch=
+/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts
+> index 284d1807c4d02..dbc9b41fdcc1d 100644
+> --- a/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts
+> +++ b/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts
+> @@ -100,8 +100,6 @@ &gmac1 {
+>  };
+> =20
+>  &gmac2 {
+> -	status =3D "okay";
+> -
+>  	nvmem-cells =3D <&et1macaddr 1>;
+>  	nvmem-cell-names =3D "mac-address";
+>  };
+
+[Severity: Medium]
+Does enabling gmac0 in bcm-ns.dtsi without adding an explicit
+&gmac0 { status =3D "disabled"; } override here probe an unconnected GMAC
+on ASUS RT-AC88U?
+
+On this board, sw0_p5 deletes the inherited ethernet phandle and connects
+via RGMII to the external RTL8365MB switch instead of gmac0.  Without
+disabling &gmac0 here, bcma_register_devices() probes an unused interface
+ahead of gmac1 and gmac2, shifting eth interface numbering and regressing
+7d53e394bbe4 ("ARM: dts: BCM5301X: enable GMACs in boards that use them").
+
+[ ... ]
+
+> diff --git a/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts b/arc=
+h/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts
+> index 234fb73f23202..f189af385119e 100644
+> --- a/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts
+> +++ b/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts
+> @@ -119,16 +119,19 @@ et0macaddr: et0macaddr {
+>  	};
+>  };
+> =20
+> -&gmac2 {
+> -	status =3D "okay";
+> +&gmac0 {
+> +	nvmem-cells =3D <&et0macaddr 0>;
+> +	nvmem-cell-names =3D "mac-address";
+> +};
+> =20
+> +&gmac2 {
+>  	/*
+>  	 * The NVRAM curiously does not contain a MAC address
+>  	 * for et2 so since that is the only ethernet interface
+>  	 * actually in use on the platform, we use this et0 MAC
+>  	 * address for et2.
+>  	 */
+> -	nvmem-cells =3D <&et0macaddr 0>;
+> +	nvmem-cells =3D <&et0macaddr 1>;
+>  	nvmem-cell-names =3D "mac-address";
+>  };
+
+[Severity: Low]
+This isn't a bug, but the comment in &gmac2 still states that et2 is the
+only ethernet interface in use and reuses et0's MAC address, which
+contradicts the newly enabled &gmac0 (offset 0) and &gmac2's updated
+offset 1.
+
+[ ... ]
+
+> diff --git a/arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts b/arch/a=
+rm/boot/dts/broadcom/bcm53015-meraki-mr26.dts
+> index ddbaf5b7f362e..fba8682aae5f4 100644
+> --- a/arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts
+> +++ b/arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts
+> @@ -58,8 +58,6 @@ &uart1 {
+>  };
+> =20
+>  &gmac2 {
+> -	status =3D "okay";
+> -
+>  	nvmem-cells =3D <&macaddr_board_config_66>;
+>  	nvmem-cell-names =3D "mac-address";
+>  };
+> @@ -126,10 +124,6 @@ port@0 {
+>  			label =3D "poe";
+>  		};
+> =20
+> -		port@5 {
+> -			status =3D "disabled";
+> -		};
+> -
+>  		port@7 {
+>  			status =3D "disabled";
+>  		};
+
+[Severity: High]
+Does re-enabling gmac0 and port@5 without assigning a MAC address to
+&gmac0 cause the poe port on Meraki MR26 and MR32 to get a random MAC?
+
+Both this board and bcm53016-meraki-mr32.dts keep their factory MAC
+nvmem-cells only on &gmac2 and have no Broadcom NVRAM et0macaddr in
+SPROM.  When bgmac_enet_probe() probes gmac0, it logs an invalid MAC
+error and calls eth_hw_addr_random().
+
+Because DSA currently selects port@5 (gmac0) as the conduit and port@0
+(poe) has no explicit MAC address, dsa_user_create() inherits gmac0's
+random MAC instead of the board's factory MAC on every boot.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207210426.7069=
+1-1-rosenp@gmail.com?part=3D3
