@@ -1,114 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652597;
-	b=JhYU9fxvMSrpQiJ1ZXtvNmhho1chaz2itzEzXUCvzeHsahs+4FCsf5H7a1s0Zm63CZc0
-	 cGVUAr21qSzvoesvktqUaMMfBP4GMcOVnpDFw62TvXfIn1N22NewpjScQB+jPQ5W6qmHb
-	 GRtIjgtmIKn3CLnRqjlTqBTYHWhNXrqOsXyLgW7iCuBq4wZX2DyEhKGekKE7YW2p3z8/j
-	 aMoox0XOCukRqrT9JQncPEFC4N+kHSDJ1dZsfPo3+bea/OIv1VcaWmNkxX0pJizhtoT+T
-	 zCcW025pGILPdGO+4JC7TXEVDFF7UUrmBYn5j7EMV+6ns4YMneg7KYwx3vX3bBdgsww==
+	t=1796652840;
+	b=HAYyNol4cXwVuNWPak+Wf7f0eXIhetGc0HZUH4FQYXFJ8t0D1rmU+Soa0u44zitIspd3
+	 POncLFMZFp+KDZbhOfPTCYRp6KEdwwsL2Dyk0bJrv7dQCoWtZNDG6sddsSUwLHgSNbMI8
+	 pNPdxKYAXKuJA69p6c5+clhkS/stFCFswxLn30/8c5VQJy1wehUw4mnXK+OeYZOmoh5la
+	 p1I8Iwvf1A/mTmh3wOX5qUTZ0cNBx6jetcbNVOJd0kW7y1smMx1HajXLHBmMgYF/0UmlM
+	 TR0TiDUf7rd/NZfcYq9gQZAFUP4V4BRKuiM0suM+kaGd+NofDLeNJwcxtt/gB8a2Vow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652597;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=k6ay5iwvKKOVD7N6KrrYeD9gXNge4RgrbYSKPMCyzRA=;
-	b=GiXYajB6kdots/l2ihulNldFxuDrJcA0u0Up/1Vu3RYEu33LECvRya3kRW3t7CajjcU2
-	 FuoIxjux4YaI95+QoVKej3ScwGXwd83gGqOeR8SxYoZuQDHh7Qb26keMIT12Fxotgxd5q
-	 Xm4mwu8hk29l2xhAoqehJ+Gdyuq3aHBMQ51ittA7df/4z+m01Czgh3HTnOvjyJIvNjAsx
-	 9iNSPom96vkU7p/og/JeE58P2ypPyf13DrcRvXrlc1uR9IMGwiaPr4eObiLhUEyHUUSON
-	 10PyUENcFVB7MoINtOHCcNp5O8KZk8NFeaaUKrniE9I43Jj75uUVmHiAz8mVsMRs0wQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652840;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=OgaGfSYMnkLyxlC3+gdYCplN0x5ZPmUfkNCeBNTFf+s=;
+	b=ltQRAN9WnqVg9OHm47TQ2uW9Ub9m1zuhmLMxkUR30EcpQ8sWVlZNC4vaUJDIz2PEgTMs
+	 SGvKaB0UzhOxQBVp3bm4RBmMOGMdik/tbPB0+T2Plg46Id4CjVeZNbFYJ+5cIuazzA/Xn
+	 nGcQdNm3vE6nz0hIhC7RPgpecsPeWnZjcyMnuqwbW54LxHFZc61TfYbcUUOIf+6jwN1Ek
+	 juLqKLtB89yZUaCUztErXOgxsBShR9uVf6nJATa23B8zbfms9ze5jvfKl8zIpMy3grAp7
+	 1exnZlnX8tAmKgugAIO6wkfCn3nBDy2YsAbxl46DedmJUFLovmYuwzNxWcSPxaQr5ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FfKGTKCK;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=j5wqv2JG;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB840606A332
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 14:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB840606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67AA9606A330;
+	Mon,  7 Dec 2026 14:13:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67AA9606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FfKGTKCK
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a9be758734so2768137f8f.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 06:09:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796652595; x=1797257395; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=k6ay5iwvKKOVD7N6KrrYeD9gXNge4RgrbYSKPMCyzRA=;
-        b=FfKGTKCKyqEgEV5q8AI4uGUbZ4r18Ltd7fNiEjyGnt169l1qVoDL5QYQzk9HgO12HB
-         J5sZs9KjAH5fIN7DI3d3Poafl3NzM3+mom//Shfhczg174FA0byYhSobwMYPVO/TFIN1
-         nzLChGWh48l/whB7S1LYzoLzQ60P/El9k8w0i95x2sVadgqGHrNzrG2xXOyka2gMXBMc
-         IdIcRjBM5hrHZ2t8gnlDHjMBl0PBvgcK2lQCwnitcnN4QxS1JcGz84UsfM5lBiF5aXFt
-         /Dn6QiWZ31QCAwmAPh+Mbibo2epBps/0kQgdB4H/cvTgUjs613wMGwmz90UhW3CZJaZB
-         QGEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796652595; x=1797257395;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k6ay5iwvKKOVD7N6KrrYeD9gXNge4RgrbYSKPMCyzRA=;
-        b=rC68hanVIqbIGre1dVUs9OhYYmMyzHbJQQUW1dU+Ycqym3nYkh2JLyRZ2rKF6u7Vf9
-         4IXwiVkaLxPRbwYyNw2NbV7jH6CLUF6mqzc61NQNQNqQKDQN/cdszYEGXRZaIzVMHsxI
-         iX+OQCc+S+6Cup3UE0IykrRrkQv5NQxfuSjXT4PZo6BQ9fZl7J60n+1jm4BaVeAm/nDk
-         Fmuk0FV7h8U6q3YjZ4RKZ8B8LG7bu6nRXrvQUGHFoyZ1VE9QaK/WuGWkaJSr8/x6Hh89
-         82QcN2b3QrLklQykWsZws/7Fb7VvXHHb8g69BfKrB8nMjNnxJL7JBF3PLn6gG6peVmH3
-         ZeLg==
-X-Forwarded-Encrypted: i=1; AL+hErEudDFJ355GVMbqYgy/FlORhXJSWwEJLeg13sT7eUso8fc9Sf3w5wzSTuuChHSYkhIA7kjvq7zU65oL@vger.kernel.org
-X-Gm-Message-State: AB4q+uEv3xFmy9pWrrraeSeVlUJoT0SaGjKsBlXwza0d8OxuTBlfauKn
-	Q1sHlh/oAY/TkvrR6TXalcYOSiW8cChkYntxXKey9PBaHh/dkFVgfKJLy0mlilpKdPU=
-X-Gm-Gg: AZFdTZePwmb7dnWM+xhzM4RHdoYaNjPm8DUWJ8iu92ReA5Pld7Pd61Q1EYmnN3gK8Ad
-	gkS1x6RfvKsmd0rfmhcM2obLpkCI9yYngiImiSFwy7H4FKEE7rrDUOi6yWP3V6cRnNQMuWQi2tN
-	klUCg+WshsMs4A0qp2DFwxHMvpMfnzb00sHIamcOPHGe5siWBidXJFim5d9HCez6wBu5Obh/B9K
-	CA1aPQlpVYl9OxCxiu6ulrFV5zPQGYAWpmOJ59hNvFUVVI/iC7B+opnUOsxYcdzkFNZzXNIFFka
-	/EbDxjFgfSXJ3HC64mLcdKhG7dtB3Tp8koaSi6WGix7pH9c4cHSXoX82B8ILgfyAjVj1KFj9xEc
-	Ts/rqbj2voPe6GSnBxwoFu4RPX4M03gpsfBiVYadCSS/uKDxGfPh7yGZ4wWZ4QpAXxbdHb8Va02
-	STkslYY4z+wAKQALB5sV2DETF9PUTWa+H717SwM0KO45XyMw9+8NQCHz6RNj9pfpf2WCTsKsVn8
-	3wUOs84JubgWtEGoSXfVCB641W+1MXKxPv3HQoxBQ7nlq8gQzgXiRV8f56q+ms5y37Slbnl06Ad
-	c/5Q8LSDdl8DKvYtuCrR5uEXvXJlcsugCth7ZGouHfZQghXXPg==
-X-Received: by 2002:a5d:64c9:0:b0:4a5:a777:b5d5 with SMTP id ffacd0b85a97d-4d1eb8ccbe9mr21535752f8f.55.1796652595124;
-        Mon, 07 Dec 2026 06:09:55 -0800 (PST)
-Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm26852038f8f.41.2026.12.07.06.09.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:09:54 -0800 (PST)
-From: Andrea della Porta <andrea.porta@suse.com>
-X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Mon, 7 Dec 2026 15:13:57 +0100
-To: Stefan Wahren <wahrenst@gmx.net>
-Cc: Andrea della Porta <andrea.porta@suse.com>,
-	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=j5wqv2JG
+Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
+	by mail11.truemail.it (Postfix) with ESMTPA id B2F751FC02;
+	Mon,  7 Dec 2026 15:13:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1796652837;
+	bh=OgaGfSYMnkLyxlC3+gdYCplN0x5ZPmUfkNCeBNTFf+s=; h=From:To:Subject;
+	b=j5wqv2JG6T5vfViokUu4oBlfKgYbotvUWM3N09iWNBRDDHsF2fWIx4NiFbfUqkxPv
+	 gHli36O2NYb3kHcGYWDQVY276i0eJzIxfnhDo7NhRlPgWyms3xi0roAFXIWO9FbjRR
+	 gqkN/RrpW5jI4Cfkd3lPNM7Y7gDSm9vh3hSfHmXaxyeL6FXvgV4HQd0SHfF542eJRh
+	 zHWzCf8HrVOXuXQur6NDe6T+bas4oWA9+6qSeKaAjaYNSsSTw9FqkmXsWEHYmPscmy
+	 w1XCMUUDADoGrZtBG1l7zD1+pvmnN45MdSVdQuM4jgv4xjr7NMbseekz18DXtzOqxi
+	 7LVib5dMbwQQQ==
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Dom Cobley <popcornmix@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 06/28] dt-bindings: dma: brcm,bcm2835-dma: Document
- dma-channel-mask and DREQ flags
-Message-ID: <axa_JW8F6yQPeZHX@apocalypse>
-References: <20261123145728.29082-1-andrea.porta@suse.com>
- <20261123145728.29082-7-andrea.porta@suse.com>
- <e2d27b2e-db69-4fac-b7f3-28961a9e094c@gmx.net>
- <awhL0itLEAIsK4HR@apocalypse>
- <ba983cd0-68d7-4184-ab75-d79f2666520c@gmx.net>
- <awnSy5BOabcnj73I@apocalypse>
- <95404e33-369c-4cf3-b9ad-75d6ea8dff18@gmx.net>
+	Conor Dooley <conor+dt@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>
+Cc: linux-bsp@toradex.com,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ARM: dts: imx7-colibri: fix UART_A CTS/RTS SODIMM pin comments
+Date: Mon,  7 Dec 2026 15:13:38 +0100
+Message-ID: <20261207141340.300206-1-francesco@dolcini.it>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -118,134 +71,38 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <95404e33-369c-4cf3-b9ad-75d6ea8dff18@gmx.net>
+Content-Transfer-Encoding: 8bit
 
-Hi Stefan,
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-On 22:31 Fri 27 Nov     , Stefan Wahren wrote:
-> Hi Andrea,
-> 
-> Am 27.11.26 um 19:58 schrieb Andrea della Porta:
-> > Hi Stefan,
-> > 
-> > On 19:23 Fri 27 Nov     , Stefan Wahren wrote:
-> > > Hi Andrea,
-> > > 
-> > > Am 26.11.26 um 16:10 schrieb Andrea della Porta:
-> > > > Hi Stefan,
-> > > > 
-> > > > On 18:49 Mon 23 Nov     , Stefan Wahren wrote:
-> > > > > Hi Andrea,
-> > > > > 
-> > > > > Am 23.11.26 um 15:56 schrieb Andrea della Porta:
-> > > > > > The available channels are currently described by the vendor specific
-> > > > > > brcm,dma-channel-mask property, while the generic dma-channel-mask
-> > > > > > property from dma-common.yaml carries exactly the same information.
-> > > > > > Allow the generic property and mark the vendor one as deprecated,
-> > > > > > requiring at least one of them, so that device trees can provide both
-> > > > > > for compatibility with older kernels.
-> > > > > > 
-> > > > > > The single specifier cell is also not limited to the DREQ number: the
-> > > > > > driver interprets some of the upper bits as per-channel flags (AXI
-> > > > > > priorities, wide accesses, burst and write-response handling). Document
-> > > > > > the meaning of those bits.
-> > > > > > 
-> > > > > > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> > > > > this patch should before the bcm2835-dma patches which modify the dma-cell
-> > > > > behavior.
-> > > > Ack.
-> > > > 
-> > > > > > ---
-> > > > > >     .../bindings/dma/brcm,bcm2835-dma.yaml        | 26 ++++++++++++++++---
-> > > > > >     1 file changed, 23 insertions(+), 3 deletions(-)
-> > > > > > 
-> > > > > > diff --git a/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml b/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
-> > > > > > index c9b9a5490826..f619e395cf0d 100644
-> > > > > > --- a/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
-> > > > > > +++ b/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
-> > > > > > @@ -37,15 +37,30 @@ properties:
-> > > > > >         maxItems: 16
-> > > > > >       '#dma-cells':
-> > > > > > -    description: The single cell represents the DREQ number.
-> > > > > > +    description: |
-> > > > > > +      The single cell contains the DREQ number in bits 0-4, optionally
-> > > > > > +      combined with the following per-channel flags:
-> > > > > > +        bits 16-19: AXI priority
-> > > > > > +        bits 20-23: AXI panic priority
-> > > > > > +        bit 24: use wide (128-bit) source reads
-> > > > > > +        bit 25: use wide (128-bit) destination writes
-> > > > > > +        bit 27: do not wait for AXI write responses
-> > > > > > +        bit 28: wait for outstanding writes before signalling completion
-> > > > > > +        bit 29: do not pause the channel when the debug signal is asserted
-> > > > > > +        bit 30: use multi-beat bursts
-> > > > > No strong opinion, but mixing DREQ number with per-channel flags is ugly
-> > > > I agree it isn't pretty, but it is the encoding the downstream DTBs have been
-> > > > using for years. Switching to #dma-cells = <2> (or introducing new exotic properties)
-> > > > would mean supporting both formats in the driver: I'm trying to play nice here in
-> > > > order to not break compatibility with downstream DTBs, which I think should be wise.
-> > > > The header I'll add in v4 with the definitions for these flags at least makes the
-> > > > device trees readable.
-> > > as I said I don't have strong opinion about this.
-> > > 
-> > > Imho adding these configuration bits to the DREQ number was a downstream
-> > > hack. Furthermore providing some kind of compatibility with downstream was
-> > > never intended and cannot be guaranteed.
-> > Fine then, let's move those flags to teh second dma cell.
-> since I'm not a maintainer, maybe we should wait for at least one of them.
+The pinctrl_uart1 comments have SODIMM 25 and SODIMM 27 swapped.
 
-Agreed. Let's wait for an authoritative feedback.
+UART_A RTS is on SODIMM 27, connected to ball D8 (SAI2_TXC, muxed as
+UART1_DTE_CTS, which is the output in DTE mode). UART_A CTS is on SODIMM
+25, connected to ball D9 (SAI2_TXFS, muxed as UART1_DTE_RTS). The gpio6
+gpio-line-names already match this.
 
-Thanks,
-Andrea
+Fixes: 12c8aa9b8d41 ("ARM: dts: imx7-colibri: add clarifying comments")
+Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+---
+ arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> 
-> Best regards
-> > 
-> > Thanks,
-> > Andrea
-> > 
-> > > Best regards
-> > > > > >         const: 1
-> > > > > > +  dma-channel-mask:
-> > > > > > +    maxItems: 1
-> > > > > > +
-> > > > > I think, the dma-channel-mask stuff should be a separate change.
-> > > > Ack.
-> > > > 
-> > > > Regards,
-> > > > Andrea
-> > > > 
-> > > > > Best regards
-> > > > > >       brcm,dma-channel-mask:
-> > > > > >         $ref: /schemas/types.yaml#/definitions/uint32
-> > > > > > +    deprecated: true
-> > > > > >         description:
-> > > > > >           Bitmask of available DMA channels in ascending order that are
-> > > > > >           not reserved by firmware and are available to the
-> > > > > >           kernel. i.e. first channel corresponds to LSB.
-> > > > > > +      Use the generic dma-channel-mask property instead.
-> > > > > >     unevaluatedProperties: false
-> > > > > > @@ -54,7 +69,12 @@ required:
-> > > > > >       - reg
-> > > > > >       - interrupts
-> > > > > >       - "#dma-cells"
-> > > > > > -  - brcm,dma-channel-mask
-> > > > > > +
-> > > > > > +anyOf:
-> > > > > > +  - required:
-> > > > > > +      - dma-channel-mask
-> > > > > > +  - required:
-> > > > > > +      - brcm,dma-channel-mask
-> > > > > >     examples:
-> > > > > >       - |
-> > > > > > @@ -96,7 +116,7 @@ examples:
-> > > > > >                             "dma14",
-> > > > > >                             "dma-shared-all";
-> > > > > >             #dma-cells = <1>;
-> > > > > > -        brcm,dma-channel-mask = <0x7f35>;
-> > > > > > +        dma-channel-mask = <0x7f35>;
-> > > > > >         };
-> > > > > >     ...
-> 
+diff --git a/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi b/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
+index bd66745312a0..ad192d6701aa 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
+@@ -943,8 +943,8 @@ MX7D_PAD_GPIO1_IO11__PWM4_OUT		0x79 /* SODIMM 67 */
+ 
+ 	pinctrl_uart1: uart1grp {
+ 		fsl,pins = <
+-			MX7D_PAD_SAI2_TX_BCLK__UART1_DTE_CTS	0x79 /* SODIMM 25 */
+-			MX7D_PAD_SAI2_TX_SYNC__UART1_DTE_RTS	0x79 /* SODIMM 27 */
++			MX7D_PAD_SAI2_TX_BCLK__UART1_DTE_CTS	0x79 /* SODIMM 27 */
++			MX7D_PAD_SAI2_TX_SYNC__UART1_DTE_RTS	0x79 /* SODIMM 25 */
+ 			MX7D_PAD_UART1_RX_DATA__UART1_DTE_TX	0x79 /* SODIMM 35 */
+ 			MX7D_PAD_UART1_TX_DATA__UART1_DTE_RX	0x79 /* SODIMM 33 */
+ 		>;
+-- 
+2.47.3
+
