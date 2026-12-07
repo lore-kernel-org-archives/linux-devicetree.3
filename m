@@ -1,81 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655346;
-	b=5e3/PcHBzp/Qaparx792RcGWPo0zQvZQ+LArrf4gWFc+2dz2jt2ZKfNq7FqlbY/zvxaY
-	 wK/IqmqkrglqLlAZ0g7ZL0M3eOwXmYShBXtPplK2y/Bq09WM18lNNgrvYawbqwAoVP2JS
-	 E8NCswDg6sGoORTqKoxgyi0DkYalTgTwPfKqURTiTn1um1H58lMwyz8/anZ1G+vXsKqHh
-	 fynzgRMLzAAL+uqPAmGgJ56HYeeIHKWtwiGsMb8qXtCbM1jhypJF5tXnW57aD2wiVQO75
-	 M8H374NK8l0AAybLAf7rY+yUklm6v/0V2nOn3P2WeEaBKbq3ORZjCz3oYsN5wQJszpQ==
+	t=1796655351;
+	b=DSfnAOqlw2Eb9OTe8vJqduaivb/Y1z4IBR467trIDB16ozf3XS9so7FmCTO1d6fRLE7b
+	 u8ywAkAVtg+OvdivaUxUZ87f2ucu37LY2PYqZPmsJi8ZEL0GFhhurfYsF8LbFdpqri0SC
+	 HtSAhYRBGkg6gUijrzOqzdA5xK/XmecIMJme/dYvkp/zn4gxwtWo69Hpcg3/Gkm5ikRJq
+	 cPH8trRmZfxcL42XbbYPds4TFR1jhlFYPEgJsUwkFmDjDEFT2Ho6n6kAvPySDfWm52p1s
+	 ylx56PopPs42rvTU31CXvGnfSW13wXWAxBVTBImWhSlaEPZmlcRC0DYm+6WNKNRQyEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655346;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PZANtnRFKp1CGFdj56/YtcXp5TkOywnNEYdKz7Evr00=;
-	b=DjvXKBSnfUqb7yCrKjv0raJ27z56dSfiAEbRZ4/HZgG59DQH79TzJqo+uqD7u8e3gI/U
-	 zUEfp6vys5FHmhX3Fc0TATmmkRR4D2iyssBWY5QXOOFXMhnUafXkHvmnNYbmRi+ae/h+d
-	 Dl7vsmObK81OxbZGxNNHBmv2wYFXeWfJnyjMg8z//I9p6oZn0bMqOi83RX5qtFJwbhPn+
-	 wUyDYo9z2qWV+9kwILR+yCjpRrU+MkkGkOoc1VtZ8xQT5hu1JJ9/luD34sgptOGYjtHFA
-	 ptYKUUaG0Hb0MGGwe9BomzB0CPNOaihAqcHNdAYdNOv88axi3aosaiZJZa0MIMKfW6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655351;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=SraIQVUcJSNZZSkX+m7lcKA5gKc8/eTJ5elu3/+5aAs=;
+	b=w3AAx7KTmB3SNvLZdW7Wx1jvsQztI9UJ392pfrgvDtU9gAcJtn3iZaNwa8CTpx2kXju4
+	 kJjs290FRqAteVn46cdHGC+V1cMeCb+mU24ovQ9W5vN/MoKxjk8AzjGgyZ6n00eL8SstB
+	 Bp1LOfMmSQtaE0UVl3JFQC7OqTuF/F8HYq349c78gGtqYvOqcGo+LQZoE7q4FTyLfdZT+
+	 BPqgoYOXjHMy2wh9cWoEU25C9WiiCZY45IcS+f/73PJZ4mFYGm9Mq3rdKItUGQzYkRy1U
+	 7yM0LKLUVbCKC796S9fAur4GizpW6dobbXaqF++SXZyHOb3l4DPSn/ROGbn2Xt1o8TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bUTl/du3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uubcce8J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F79606A691;
-	Mon,  7 Dec 2026 14:55:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9936606A31F;
+	Mon,  7 Dec 2026 14:55:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUTl/du3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F18B11F00A13;
-	Mon,  7 Dec 2026 14:55:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uubcce8J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 672231F00A15;
+	Mon,  7 Dec 2026 14:55:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655346;
-	bh=PZANtnRFKp1CGFdj56/YtcXp5TkOywnNEYdKz7Evr00=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bUTl/du3lBoamHMgb6jn7DnElCdWeAR2zPyYHnkybPjRfYX6s1Qg943zkssWHRB1o
-	 15MXWpjPoH0JBKSTbyg57UVAJ4tvniyFTPfPjHhRv6gLZ/BejMHJU8FHtkH5KubFZv
-	 nbFyxGgTXTVsXVo+vQoxWKp1q5W1cXnw9hEMEgy9srpkyJIFive0U9UHfJ0PLom8TY
-	 MajOiDOPAXyE6DfcpRShF7o+0Q1lY+P4B9yC4U2Z4UA4vcFzvyhKb2PsL1CvndgJpv
-	 qNVEqLu4vR9VpH5R5eYiGf1tf9lMMBoyTPaU2k8rCnYYsk4y3amEbFkU1pynYOIXCN
-	 KJ9ly5G7j2q7w==
-Date: Mon, 7 Dec 2026 08:55:44 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: "H. Nikolaus Schaller" <hns@goldelico.com>
-Cc: Helge Deller <deller@gmx.de>, Kevin Hilman <khilman@baylibre.com>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Simona Vetter <simona@ffwll.ch>, David Airlie <airlied@gmail.com>,
-	kernel@pyra-handheld.com, Maxime Ripard <mripard@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Pavel Machek <pavel@kernel.org>, Tony Lindgren <tony@atomide.com>,
-	Peter Ujfalusi <peter.ujfalusi@gmail.com>,
-	Roger Quadros <rogerq@kernel.org>, Mark Brown <broonie@kernel.org>,
-	Andreas Kemnade <andreas@kemnade.info>, linux-gpio@vger.kernel.org,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	linux-arm-kernel@lists.infradead.org,
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-	Daniel Thompson <danielt@kernel.org>, linux-fbdev@vger.kernel.org,
-	linux-sound@vger.kernel.org, linux-pwm@vger.kernel.org,
-	letux-kernel@openphoenux.org, Takashi Iwai <tiwai@suse.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Linus Walleij <linus.walleij@linaro.org>,
-	devicetree@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jarkko Nikula <jarkko.nikula@bitmer.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Jessica Zhang <jessica.zhang@oss.qualcomm.com>,
-	linux-leds@vger.kernel.org, linux-omap@vger.kernel.org,
-	Lee Jones <lee@kernel.org>
-Subject: Re: [PATCH v2 01/20] dt-bindings: gpio: twl4030: Document REGEN GPIO
-Message-ID: <179665534373.4056047.4108367585040750676.robh@kernel.org>
-References: <cover.1795505160.git.hns@goldelico.com>
- <21030cf6957c49c8114829970cf64c2638050220.1795505160.git.hns@goldelico.com>
+	s=k20260515; t=1796655351;
+	bh=SraIQVUcJSNZZSkX+m7lcKA5gKc8/eTJ5elu3/+5aAs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Uubcce8Juaj/Oh+2/qsJnEjGg1XXzkycicoGaU/xfehZwVpvSa7WnTx1TMeBEsVE3
+	 2AMqP2JxWEH/SGSb5/7b2xcgeDZ/tj3Hxk6NFEYqDDuDT7kjuyiSYSuRPW8lr6IzUq
+	 JHpkFrblG/WrF6cWZkTIiQMs3Mg86IjELUtYj1wVVceowgfCbwFtY/I2/80Tv6cT2E
+	 Hxe4Wf9pYotHbRRuSYhgzjHN7RzsUzX3KF1OVQ6nkCJ++AC4pQCitsHJmqfbMnCnUg
+	 KCI4xAkm2m8uL5RV+LOUcrka7J+4pvYtOXHOlh2xl1Xb43Ng3tyY4QTxfuvUe7fqOE
+	 5hu1v5ocuIViA==
+Message-ID: <sashiko-outbox-254297@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 8/8] arm64: dts: apple: Enable DockChannel HID on M2
+ and M3 laptops
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Michael Reeves" <michael.reeves077@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-8-5981a5a9700d@gmail.com>
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-8-5981a5a9700d@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 14:55:51 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,36 +60,91 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <21030cf6957c49c8114829970cf64c2638050220.1795505160.git.hns@goldelico.com>
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: apple: M3 MTP compatibles missing from mailbox
+  and DART schemas
+- [Low] arm64: dts: apple: custom keyboard OF alias violates DT policy
+--
 
-On Tue, 24 Nov 2026 08:25:41 +0100, H. Nikolaus Schaller wrote:
-> Document the optional ti,use-regen property for the TWL4030 GPIO
-> controller. It exposes the REGEN power-management output through the
-> GPIO controller so that device tree consumers can control it using a
-> GPIO specifier.
-> 
-> The property is opt-in to preserve the existing GPIO numbering for
-> systems that do not use REGEN as a GPIO.
-> 
-> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
-> ---
-> 
-> Notes:
->     Changes against V1:
->     - Replaces the former REGEN regulator binding following Mark Brown's
->       recommendation to model the control signal as a GPIO and
->       Krzysztof Kozlowski's binding review.
->     - Expand the binding commit message to explain why REGEN exposure is
->       opt-in and how consumers use it.
->     - Commit-message review assisted by ChatGPT.
-> 
->  Documentation/devicetree/bindings/gpio/ti,twl4030-gpio.yaml | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
+commit c75b6f303bfaaf464270f724c4af693e6e645697
+Author: Michael Reeves <michael.reeves077@gmail.com>
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+arm64: dts: apple: Enable DockChannel HID on M2 and M3 laptops
 
+This commit enables the MTP mailbox, DART, DockChannel mailbox, and
+DockChannel HID nodes and adds a keyboard alias across the M2 and M3
+laptop device trees.
+
+> diff --git a/arch/arm64/boot/dts/apple/t602x-j414-j416.dtsi b/arch/arm64/=
+boot/dts/apple/t602x-j414-j416.dtsi
+> index 0e806d8ddf81b..52862feb2c640 100644
+> --- a/arch/arm64/boot/dts/apple/t602x-j414-j416.dtsi
+> +++ b/arch/arm64/boot/dts/apple/t602x-j414-j416.dtsi
+> @@ -16,6 +16,12 @@
+> =20
+>  #include "t600x-j314-j316.dtsi"
+> =20
+> +/ {
+> +	aliases {
+> +		keyboard =3D &mtp_hid;
+> +	};
+> +};
+
+[Severity: Low]
+Should the custom keyboard alias be dropped here and in the other seven
+modified DTS/DTSI files?
+
+Custom OF aliases outside the standard subsystem-generic set are disallowed
+by Documentation/devicetree/bindings/writing-bindings.rst.  No kernel driver
+queries /aliases/keyboard: dchid_create_work() reads hid-country-code from
+its own node, and mtp_hid carries both keyboard and trackpad interfaces.
+
+The commit message also says the alias is added "so the transport can expose
+the internal keyboard", which inaccurately implies the kernel driver relies
+on it.
+
+[ ... ]
+
+> diff --git a/arch/arm64/boot/dts/apple/t603x-j514-j516.dtsi b/arch/arm64/=
+boot/dts/apple/t603x-j514-j516.dtsi
+> index bbee373044f94..e564dcecfeebf 100644
+> --- a/arch/arm64/boot/dts/apple/t603x-j514-j516.dtsi
+> +++ b/arch/arm64/boot/dts/apple/t603x-j514-j516.dtsi
+
+[ ... ]
+
+> @@ -67,3 +68,20 @@ &serial0 {
+>  &fpwm0 {
+>  	status =3D "okay";
+>  };
+> +
+> +&mtp_mbox {
+> +	status =3D "okay";
+> +};
+> +
+> +&mtp_dart {
+> +	status =3D "okay";
+> +};
+
+[Severity: Medium]
+Will enabling mtp_mbox and mtp_dart on the M3 laptops (here and in
+t8122-j504.dts, t8122-j613.dts, and t8122-j615.dts) break make dtbs_check?
+
+The M3 SoC nodes from commit "arm64: dts: apple: Add MTP DockChannel HID
+nodes" use apple,t6030-asc-mailbox, apple,t6031-asc-mailbox,
+apple,t8122-asc-mailbox, apple,t6030-dart, apple,t6031-dart, and
+apple,t8122-dart.
+
+None of these compatibles are documented in
+Documentation/devicetree/bindings/mailbox/apple,mailbox.yaml or
+Documentation/devicetree/bindings/iommu/apple,dart.yaml, so enabling these
+nodes fails schema validation across all nine M3 laptop DTBs.
+
+Adding the M3 compatibles to both binding schemas before enabling the nodes
+would avoid the dtbs_check failures.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-b4-apple-m=
+tp-keyboard-v6-0-5981a5a9700d@gmail.com?part=3D8
