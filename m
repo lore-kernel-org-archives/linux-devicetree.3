@@ -1,57 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683645;
-	b=3kkKSkOraa0uKn+qaMORemcSH6HQ805CGYVJzxthh7+28+FqzomolxsdbdgpxG0KYIh1
-	 yrMbDSW4MK1VsXiBNRa1fZMKy2CHDuP54SbUw+uF8eTac8gMS0ZapDECSoNddouFgLKSL
-	 1kfzR1PW1V25TijTuX30s4x1VMDi+1xvoVinHpF3jww+tfJ+YT8bFenvBkQbWG+9ytNxz
-	 G2L7O9z3KdB2UMCvWUsmxa12KynAedVWGNYMoaYh+1N95AJf6ISb1+mNJaTh46y+VZL6z
-	 nXh6gll7WF/X/yu0i7vnPgly3o5Q8818uWT2AzhhT7jQqjEvC3gJcfYmtNJzKlmdQkQ==
+	t=1796685191;
+	b=BzY0mhujU2tPaM9dfQNc+eZC0WmvkV+AZU3B7Kh1cQGYNeNf2mbZoeikuXoddzhTwOXG
+	 LHYtY35/5eqTjhdau8OlkjgxkIcItw29G6WtVvgWqUcrhti9GLhVvZ/sj/L7RMRh3lDKh
+	 2MEmsQADznIxWbvFBy/4aEhUwfeEKxmql3vd9h11MWy0TUmX9qCKVt+p1Bpxa6MnLEuFD
+	 kU9aYQh24v2VqFVXB7rFlGBhgHNietWIurbX+aOUW5zgTbOYCnEacf8vqwHg2YuULK3Gy
+	 e4/VMc5XCBpGQ+PiA0W7TQOaxOPVhqGuvSzRcnW4xuWywiUAevvkzWGH/hrq/CRBKvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683645;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=CsOv72n0XB6YFi6gwNr2xETOtPIy0Ov/PNDCZF2srM8=;
-	b=yV6TCjM+sGLYkMojjRF7KArxPdyAkhW9q365EsqIenhqAWwv1aTBDhxFF407m1yPsc0n
-	 H494BP4sM0wExjmy7wnU6lBtZGCnbOmeckgxBkurCU6Ev3CYYyDackvWSp6s3JE81fWmH
-	 KBVlKx/oDEFzZPCq5n1iM7arQkWirZfTIxSYBnsgxbhUa5U/0R3nFgDYzwNherFqC5fIw
-	 Y91mTqsrpMEDXnQNtjoIwJpRAqLHmhtcMejM1BaJzDIOyEiXipsk7v8kgBuiau+NNxuVM
-	 v3+n0keakM6yZtxQd764zva3eq22jg4qg70zYY0vKPN2PSDE/gF2JxMqYUtZRNJVWaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685191;
+	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=ksxkAL8T8fC6acXa/G7ZW7cs/TsvaOYX+ir1wyeSqxA=;
+	b=AGBg55ek7uwdM2OAbxRxd9XdX+CT+cV4XYPcWndXj9hVxhh3JqhFOQlM0A/KiaELsbdu
+	 o2Vsn5uSYlxjmb6w7iyJ3eYv19dexR4OcGshlSwSCcRAf/02sekLuFf/68j0s9TpoiKFL
+	 61MoPgPjVJRJM2WL0xJ+/xqjJJtZdNY+Z1PuSzZMJHpzUbNrKcGa2/W0VvRGRXE89HF1o
+	 Zp0KlKQ7nswUtmpFHh2Pw5pqR37G8xqGdQU9fKdTmlimP7sBuArIA3RrS4tyi82m7Sf0Y
+	 pqPGpZhPYwEVg39j+YeKMAfrGpVER0uRgNNbJJLI7NEI3HUaWzP+g1/dyhnnNmJnWow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FruQRI9K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1404F606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 22:47:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FruQRI9K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4EA1F00936;
-	Mon,  7 Dec 2026 22:47:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796683644;
-	bh=CsOv72n0XB6YFi6gwNr2xETOtPIy0Ov/PNDCZF2srM8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FruQRI9KcMiJruv57IMkFfylxZ8rpllUQoM0cUqWvN4Dcl/dqUQ0v8ueiscFYGcT5
-	 QonbO4IGusb5+7CDR5hGDhSn567N8A8sZ7B/9HJFjHx6tzx+2Fnwh4mFNI38B2glez
-	 luqTD7/m8AAYwcWampqUxbGjIb0qhus/sVpLzYXvCRpnNqXuw0d5MoJi2K8sPQwsBh
-	 PnndS6Q0BbzCual8u0UqLzJJpdiZAsUvdoONj1ZKd0AM+Cmo3A1rRsj+pM/ipDJvgW
-	 NGoMogQqhyI+fNh9u4sEMs1J5keqTNloFejJyTos6ARBlEj4dr4Bs/BEvMkSKJNfKI
-	 FZT3u+FIZfsRQ==
-Message-ID: <sashiko-outbox-255327@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/4] dt-bindings: mailbox: goog-mba: Add goog-mba
- mailbox bindings
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Douglas Anderson" <dianders@chromium.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207141749.v3.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
-References: <20261207221902.1761867-1-dianders@chromium.org>
- <20261207141749.v3.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:47:24 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7040606A31D;
+	Mon,  7 Dec 2026 23:13:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B31F1F0093B;
+	Mon,  7 Dec 2026 23:13:11 +0000 (UTC)
+Received: by venus (Postfix, from userid 1000)
+	id 36603182201; Tue, 08 Dec 2026 00:13:09 +0100 (CET)
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: linux-rockchip@lists.infradead.org, 
+ Chris Morgan <macroalpha82@gmail.com>
+Cc: devicetree@vger.kernel.org, shawn.lin@rock-chips.com, 
+ linux-pm@vger.kernel.org, heiko@sntech.de, conor+dt@kernel.org, 
+ krzk+dt@kernel.org, robh@kernel.org, sre@kernel.org, t.schramm@manjaro.org, 
+ xsf@rock-chips.com, Chris Morgan <macromorgan@hotmail.com>
+In-Reply-To: <20261207175202.3423121-1-macroalpha82@gmail.com>
+References: <20261207175202.3423121-1-macroalpha82@gmail.com>
+Subject: Re: (subset) [PATCH V6 0/3] Add Cellwise CW2217
+Message-Id: <179668518919.12445.5000556108592317706.b4-ty@b4>
+Date: Tue, 08 Dec 2026 00:13:09 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,58 +49,31 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: mailbox: commit subject repeats bindings and uses
-  stale goog-mba
-- [Low] dt-bindings: mailbox: required list orders ranges before reg
---
 
-commit e0a69bc17d933a09c539fe9f51386b26480ba7ff
-Author: Douglas Anderson <dianders@chromium.org>
+On Mon, 07 Dec 2026 11:51:59 -0600, Chris Morgan wrote:
+> From: Chris Morgan <macromorgan@hotmail.com>
+> 
+> Add the Cellwise CW2217 battery gauge driver. This driver is based on
+> the sources used for Rockchip's Board Support package [1] but has
+> been updated to use the regmap API and devm helpers.
+> 
+> [1] https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/power/supply/cw221x_battery.c
+> 
+> [...]
 
-dt-bindings: mailbox: goog-mba: Add goog-mba mailbox bindings
+Applied, thanks!
 
-This commit adds the Device Tree binding schema for the Google Laguna
-MailBox Array (MBA) IP block and registers it in MAINTAINERS.
+[1/3] dt-bindings: power: cw2015: add cw2215, cw2217, and cw2218
+      commit: c30ebaae5d05cbe7ff9ed7d0f3159220363fc2a8
+[2/3] power: supply: cw2217: Add support for Cellwise cw2217
+      commit: 0573359ca7a313cfe272982d817e128af914aac5
 
-> dt-bindings: mailbox: goog-mba: Add goog-mba mailbox bindings
+Best regards,
+-- 
+Sebastian Reichel <sebastian.reichel@collabora.com>
 
-[Severity: Low]
-Should the subject drop the redundant "bindings" and the "goog-mba" name?
-
-Per Documentation/devicetree/bindings/submitting-patches.rst, the
-dt-bindings: prefix already indicates a binding, and "goog-mba" does not
-appear in the schema.  "dt-bindings: mailbox: Add Google Laguna MailBox
-Array" would match the binding title and subsystem conventions.
-
-> diff --git a/Documentation/devicetree/bindings/mailbox/google,lga-mailbox=
--array.yaml b/Documentation/devicetree/bindings/mailbox/google,lga-mailbox-=
-array.yaml
-> new file mode 100644
-> index 0000000000000..2d91c34e93afe
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.=
-yaml
-
-[ ... ]
-
-> +required:
-> +  - compatible
-> +  - ranges
-> +  - reg
-> +  - "#address-cells"
-> +  - "#size-cells"
-
-[Severity: Low]
-Should reg be listed before ranges here?
-
-Documentation/devicetree/bindings/dts-coding-style.rst and
-writing-schema.rst place reg ahead of ranges in the canonical property
-order, which the properties block and example node in this file already
-follow.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207221902.1761=
-867-1-dianders@chromium.org?part=3D3
