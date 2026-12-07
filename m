@@ -1,111 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647814;
-	b=t1H1baub28Wo5dQTNM965fnXhbfkRJVVEo0BjNtTrdz5hvYt1UR+b15M7eMPaua96qiS
-	 lpyBoVBQhGT3rQ6SRG5qL6PXm4zHe6HUi7XkXeDz4N0zIIMNibWschVln0WQkQ41ifrqM
-	 axuV8/fz1xZ48Zc82G4c1faaUnJQbSK58AuhviZyT4UsHiSnALVYvaanGOCBPTO1GbBr2
-	 LgfH1oy/4W2xO+fw2tj+mD6FZmYreEyslAVcW8YqO/reQjzYtCyrcELfwIqyCWTsywr7x
-	 f3ECDLC+2TpajSmLlBbeItGpsV/smlHshOMR0CCHRG0Tdv4Qqg7VrjC6jysLFGnG5vw==
+	t=1796647886;
+	b=piYxVHvb+ByU/O2Vs93Ne8td12Liw2FNwUJcaXsJxN1J9TIBoDsfs+sHdjQSOqboUxH2
+	 HhkJZoJ/q1cUCuIJeaBM74lG6HBus8mxWoxV0YYaqCGPmDeyrqPb8h5SvSGRq++94JzQ+
+	 8AE5A3JUiD3dsL6YXSu6uhuQyQ1l7DXCZ3avwCCfSVjetaOZDJZM9X6tyLmguqkD5jepZ
+	 wcqRTdiX/mfkJ0WVomirehqyfOycEUN+UCW7NRtoGc1r17DLQyJhw5gJU0IhJxgVQiIpU
+	 YIb+ViYSt3bU7OlJZPzaCDHeRTReg8eBGbYT+ADu/ZZ785hT66FL8EgzmQtjFsi21ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647814;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=VefGtCnqx0d/ZGhlftyzpfRWIbZL8vuODxlCPAUaIuo=;
-	b=TJfxBefG3KbiCpRwzbi7IElOg3e7nlY02+Z6WnOzE80jCPIulRt9gaszZJ1iYvFOEzm1
-	 pYLj5qnjFSJETSVM7683hlQ2J2MtlXii7Y0ULJPyGRE8Ucfhvm8S4rJYsTZbLZ+hk6Yld
-	 fIx4HcC0pWAp4UtPaRkoCm+FEuyk4ZmrywbaxgYrnxCz4H72WxSFdMqpcjbMYaV9O6YNm
-	 EV09HTEZbuWLj1DqDEO7xAaK376Xro2DVpGcNALv94oTQAhDAiLxGV7FVAPpbF/fejiwy
-	 coMMUEJl5RmyBDDdrXIwW4OylDwKiVzXZtFwTlmS4PCrNoYljGXbNm496cjTEkv3ZEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647886;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=lfZSTMSoOi7j1AF4r7QIQEdP30+N1DnN36iYvPe4grM=;
+	b=Tf+RRMjU62FzFQNUItQ7Logozm8kUs5+ZkcX8BFUwQDITNXWhm0qRH0s/CiWl28MLL6Q
+	 CGreKVsi3PRDt1iKxZQivLGl3G3EKUi5AdN/aSashLDxpY57+UVFtYUaQwODTn8Y6Ohd9
+	 klvd1lRJk7AhWz8g7I2dakRm0cJBlTYzKBcEjk5Dc0ognKTpPWUcARHfvMJ6mDZrQuIzU
+	 abRNwxsGQkykzzj4G0IwActA3IZFkrsuZg8uHDBxeXP8TmnJ/jnxPYnZtAUXz9MClamoN
+	 kMNZBqEUVjZbpFCajF2b44jedBKj2rU+GLwMfxr7jH5VbLiyeJFGWFD9W8VUhtXBmzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=M02FCqrD;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WZs7778F;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEEQmU0W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6972F606A330
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 12:50:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6972F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D849606A326;
+	Mon,  7 Dec 2026 12:51:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=M02FCqrD;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WZs7778F
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AR7cu840467
-	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 12:50:13 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	VefGtCnqx0d/ZGhlftyzpfRWIbZL8vuODxlCPAUaIuo=; b=M02FCqrDr2n18+z1
-	0mqe4ZkcuovSqMlz9gPxNPoZ0X1sunCCwy6P0opBZEJzx2PCdfHYesC3JiLjz/DT
-	PJSCsYKjqkyByBl6o/5R1TbkR8PofPKjt9PCN1kz6LSO19GfMkGbA0O6EnUemJGU
-	NCRQPRss5ELuxETEqYE9iCDDW2io8nTTpOOHOkt6nrHgcRH+U1yldquLYsiNDXdc
-	ay8Xw3iLjsr8xwU4IUO2UtTCO79wdTwh2Y54C8cawjIbEAvW30SdLxTB98RKGMfZ
-	pvraNZ1thcHMMAnf5fJUEOSHI63zzbh+bHdHnZ1wM6Fn5N63Qy5qwqBVoKgPZ7cR
-	U3fVjg==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdqt9hmy3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 12:50:13 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55dc507006bso7053371cf.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 04:50:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796647813; x=1797252613; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VefGtCnqx0d/ZGhlftyzpfRWIbZL8vuODxlCPAUaIuo=;
-        b=WZs7778FtiL88XZ73fSkzBbzXm6c93Ol3hMt3zsf7Fw3g0s078/MLG5brXARsaiyFF
-         tC3MnthUFbVQmtcWpC2LFQWquiyU7RC2y1s7XFh5UVr3aa+I/fHuG5TW4KzJVgp/4blV
-         n3BiPfXl7I+NQ6R5P5GsARQ0HYsCSWOczgdlcUH999oyC67YJW/pg7vrctTWPA3g/cQz
-         ywNNX8UdJqpdVmR5BxvdAdrSQd84M6CHhoAS3xgpE6XV0NCtsnVro6MjwCn5AUF7WjbD
-         XqFHvV9dPt/5QrBaatORHQuT4UTs4JVCWsnkqSu6FVYNNCQYhXbAolAax6fJpaiJOoFZ
-         cRuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796647813; x=1797252613;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VefGtCnqx0d/ZGhlftyzpfRWIbZL8vuODxlCPAUaIuo=;
-        b=Ob/0qhv7K7OUTxX4g6XWZhQ0jFVbACd1l+5cy4CCREAVaE0mGK1FdT2OF+pMqAOYkh
-         aldLaeTLn5PeuNkAnyF4pfZBgFh6+O6ED7Pk3gWhyNbVNK+h7KO7dTcN5haMseCLT7bJ
-         Rj8P641uNLqgUf7Mar5g+JUePsZBKEOEXSIuMHY5COhtiRcu/F12FEGf1e/gwRlb+ucf
-         0qwYd9he02+KpPKn58cj/bDIQXaz442+Da1ctlSnljbAiQiGDcb2xl8spFMobxNjwjN+
-         Nqwpf89W5246dzV3paRebdLuvF/6NkE5opx0uE95BJho0f90OTsElvoF//wuoKRa2eHp
-         EVhw==
-X-Forwarded-Encrypted: i=1; AL+hErH7nVsiv+Yg2zp/AuktjVHdIq88YTmW85zV6sRi8f4vrThO9DS3mNyglHribngFT+zrqB4noGpYOgpA@vger.kernel.org
-X-Gm-Message-State: APuU4Z/g2pBTp7TEBrOwn+eZUTmweGaH1rcYkrDUKgVDcToKQAL3gGyg
-	sq99LqdmCcqGbGK4C02ejKraVm5EZBl354cCk6QsKclY54XvmL1EVSp1Dv/UWjmMZnHTAJl81aP
-	AEIu2acoRjgtNueZqz/qWoBNj9LjAEov7BZnfN3wuvofDCBHTBAKBiIB/nAXJHLc4
-X-Gm-Gg: AZFdTZdpQj8duSsGrEb6gV9Zl0BKoZGUqaGb0AqOj9HcrHR974qPodPBGV0VvX60oOx
-	i5kbBcGmGdR92tOYf+gcXyPyhum8M8RQnAQdxKoZoF7xmoBmN5XS8FK/630HTDnzgZQPZOHnb7r
-	1W4vPEo7A0vzYVw9B7fGmdyn4Dms8Q41SSPYnjtinwOZ9jYSUut/LTCOWdfkOcO5f0sDXxJQi48
-	v4niupdCUkRY+3gKv3GrntrJsXgVkh0mLkv7P7wrXRfrABzSU9mvEnxuJv0g2vajUJwzyO5Gh2L
-	A6N9fzUpz+Tho+6UxnET0N9K7Es34noea2Bwwzed9EFKifR/MVZ+v3ajuZfo40jr4Xl/UZPsLN9
-	ry3yuJ3v+gClii/jy3N0fhAJqqgzS5Hdeni7XefXakcvo44zq+M4XW54DJWIypa3mJE5QRQ==
-X-Received: by 2002:a05:620a:541a:10b0:949:436e:45f1 with SMTP id af79cd13be357-94a8e14639amr1258645485a.0.1796647812669;
-        Mon, 07 Dec 2026 04:50:12 -0800 (PST)
-X-Received: by 2002:a05:620a:541a:10b0:949:436e:45f1 with SMTP id af79cd13be357-94a8e14639amr1258639885a.0.1796647812187;
-        Mon, 07 Dec 2026 04:50:12 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfa2d1asm3052127a12.9.2026.12.07.04.50.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 04:50:11 -0800 (PST)
-Message-ID: <0b9ad0a7-7866-4add-8331-0510ea8f6f7f@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 13:50:06 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEEQmU0W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2E371F00936;
+	Mon,  7 Dec 2026 12:51:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796647886;
+	bh=lfZSTMSoOi7j1AF4r7QIQEdP30+N1DnN36iYvPe4grM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iEEQmU0WkFhJIoewca822JA2Pu1/FqiyfXwOsywTIkhxCJiqPBZ+Sv+RjeM11aoZN
+	 6qPKldieOnM1umK1SznLqTm7ZgP8dUu5glSYXInSBsPqT1EfHpZAnWwLGSiCSxQRLn
+	 5MG0YqpzLusq4toDiFw+o64UtPBllvII7dQPlCsyu1yyoRH1oVOpEI7HGyMYi39CeF
+	 /pv8/TD+0aQNMCOwkXNJC7u7UG2QvfCkA7OIhl3n05foN7eYfKMZqLre1/utjD2S4Q
+	 VPOm7/cgFxhbldTFyli1PLaA5Af9tPpa2uS1WPQdVuQ0SOtJVTurBRcPQ/EXONij4D
+	 MUx4zteBMmO8A==
+Message-ID: <sashiko-outbox-254054@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 03/16] dt-bindings: clock: at91: Allow referencing
+ main rc oscillator in DT
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexander Dahl" <ada@thorsis.com>
+Cc: =?utf-8?b?b3BlbiBsaXN0OkNPTU1PTiBDTEsgRlJBTUVXT1JL?= <linux-clk@vger.kernel.org>,
+ =?utf-8?b?b3BlbiBsaXN0Ok9QRU4gRklSTVdBUkUgQU5EIEZMQVRURU5FRCBERVZJQ0Ug?=
+ =?utf-8?b?VFJFRSBCSU5ESU5HUw==?= <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207091603.37152-4-ada@thorsis.com>
+References: <20261207091603.37152-1-ada@thorsis.com>
+ <20261207091603.37152-4-ada@thorsis.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 12:51:25 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,95 +62,56 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v28 07/10] arm64: dts: qcom: Add psci reboot-modes for
- kodiak boards
-To: Shivendra Pratap <shivendra.pratap@oss.qualcomm.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Arnd Bergmann <arnd@arndb.de>, Bjorn Andersson <andersson@kernel.org>,
-        Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
-        Souvik Chakravarty <Souvik.Chakravarty@arm.com>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        Mark Rutland <mark.rutland@arm.com>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        John Stultz
- <john.stultz@linaro.org>,
-        Moritz Fischer <moritz.fischer@ettus.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Christian Loehle <christian.loehle@arm.com>,
-        Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-        Pavan Kondeti
- <pavan.kondeti@oss.qualcomm.com>,
-        Abel Vesa <abelvesa@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
-        Sudeep Holla
- <sudeep.holla@kernel.org>, Andy Yan <andyshrk@163.com>
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
-        Krzysztof Kozlowski <krzk@kernel.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-        Andre Draszik <andre.draszik@linaro.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>,
-        linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, Srinivas Kandagatla <srini@kernel.org>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-References: <20261127-arm-psci-system_reset2-vendor-reboots-v28-0-da05a33b08d8@oss.qualcomm.com>
- <20261127-arm-psci-system_reset2-vendor-reboots-v28-7-da05a33b08d8@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261127-arm-psci-system_reset2-vendor-reboots-v28-7-da05a33b08d8@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfXynqGJFN4HN1M
- HlMN1FVfifEiPU7KJ7CZFPIKX0vyO3Cy6nloGLDEAiiBwUIJ19c61ZSxCs4XrsRn8m8y3iyZSLp
- OJ+6XBAZnKu47vzSjmntdQCmZzYai6hlC2qyVs0518SG51g3KUQnuFkt0UlINgzKCEkOIIEhJYa
- f77iXme7pd+1ZrHR2FfbfBgu2uSvux98UwSoPIYmZ9UtGia9IS2hVCHi8n/sCpQ5+Ce5i4L12/H
- 5DeVZIWcxBII3xY2te1f3R09WkKcBtEPh8Awit0EkKKDEXVJIyzAoJ6Bq8Ap/rhgMzY0ZEhm/Ao
- 0orHZYlAy6Amv7d722Iq8o0vaKpGwujLyDVVz0IoFkop+DQcDhlnXmo4wUQU0jIOuFPv7G2JlPY
- XZtX3PtoaL43VS8gPeRE5RK5+RCMVlaCPF2xxBRNhD/QCLXHD/qlAjI6by6qdjN6h/fZQDqRAM4
- 6JQiEZ8C3A3yIOLg8BQ==
-X-Proofpoint-ORIG-GUID: xuNzkzFCDw0rpazIE0fd88skYBRRrMOh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfX5gkMYSeo3OWB
- iLdB4Gtn4+zptzWukO+UEZy0qjvITKlfq18r0zCFS9MyNG47AQgexJ83A0B//k8NMekBBPJ2x0Z
- B9lmafISYA1+3u+M0pocOjaUuOnetpI=
-X-Authority-Analysis: v=2.4 cv=eoBKXYpX c=1 sm=1 tr=0 ts=6b16ab85 cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=4wuITOyn1pdjjq_Hru4A:9 a=QEXdDO2ut3YA:10
- a=kacYvNCVWA4VmyqE58fU:22
-X-Proofpoint-GUID: xuNzkzFCDw0rpazIE0fd88skYBRRrMOh
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 priorityscore=1501 phishscore=0 adultscore=0 bulkscore=0
- spamscore=0 impostorscore=0 malwarescore=0 lowpriorityscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070040
 
-On 11/27/26 3:27 PM, Shivendra Pratap wrote:
-> Add PSCI SYSTEM_RESET2 reboot-modes for qcm6490-idp and qcs6490-rb3gen2
-> for use by the psci-reboot-mode driver.
-> The following modes are defined:
-> - bootloader: reboot into fastboot mode for fastboot flashing.
-> - edl: reboot into emergency download mode for image loading via
->   the Firehose protocol.
-> 
-> Support for these modes is firmware dependent and not available across
-> all kodiak based boards.
-> 
-> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> Signed-off-by: Shivendra Pratap <shivendra.pratap@oss.qualcomm.com>
-> ---
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: clock: at91: SAMA7G5_PMC_MAIN_RC reuses PMC_CPU
+  clock ID 12
+--
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+commit 5446a5867e8ff2cc95472bbe66ba5a36dfef8b3d
+Author: Alexander Dahl <ada@thorsis.com>
 
-Konrad
+dt-bindings: clock: at91: Allow referencing main rc oscillator in DT
+
+This commit adds DT binding clock IDs for the main RC oscillator on
+SAM9X60, SAM9X7, SAMA7D65, and SAMA7G5.
+
+Link: https://lore.kernel.org/linux-devicetree/20250207-jailbird-circus-bcc=
+04ee90e05@thorsis.com/T/#u
+
+[ ... ]
+
+> diff --git a/include/dt-bindings/clock/microchip,sama7g5-pmc.h b/include/=
+dt-bindings/clock/microchip,sama7g5-pmc.h
+> index 27668634b0a2b..d0cf7d521bf0a 100644
+> --- a/include/dt-bindings/clock/microchip,sama7g5-pmc.h
+> +++ b/include/dt-bindings/clock/microchip,sama7g5-pmc.h
+> @@ -18,6 +18,7 @@
+>  #define SAMA7G5_PMC_AUDIOPMCPLL	9
+>  #define SAMA7G5_PMC_AUDIOIOPLL	10
+>  #define SAMA7G5_PMC_ETHPLL	11
+> +#define SAMA7G5_PMC_MAIN_RC	12
+>  #define SAMA7G5_PMC_MCK1	13
+> =20
+>  #endif
+
+[Severity: Medium]
+Does assigning ID 12 to SAMA7G5_PMC_MAIN_RC break DT ABI by reusing the
+retired PMC_CPU clock ID?
+
+The commit message states PMC_CPU was never used in code, but commit
+91f3bf0d5315 ("clk: at91: sama7g5: register cpu clock") defined it as 12
+and exported sama7g5_pmc->chws[PMC_CPU] (cpuck) in sama7g5.c until commit
+facb87ad7560 ("clk: at91: sama7g5: remove prescaler part of master clock").
+
+Booting a new SAMA7G5 DTB referencing SAMA7G5_PMC_MAIN_RC on a v5.11-v5.15
+kernel resolves index 12 to cpuck instead of failing, and an older DTB
+referencing PMC_CPU on a new kernel resolves it to the 12 MHz main_rc_osc.
+
+Using an unused index such as 14 (and passing SAMA7G5_PMC_MAIN_RC + 1 to
+pmc_data_allocate() in sama7g5_pmc_setup()) avoids reusing the retired ID.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207091603.3715=
+2-1-ada@thorsis.com?part=3D3
