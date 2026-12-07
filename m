@@ -1,66 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634883;
-	b=0mKxhJVAmDqxd8euio5X0sz8/72kxtBPse+WkuRwjGGFHXVPpTIll24nRfupKJ6okQt6
-	 +Pg/aykXTa9ru+8XIh3eph5ZG7jA0nSh+OlZK5iXiUHYqd4kHOcj5AezeUVUU5HdEsMHg
-	 hSTZMKD1KRcZepBZuB0/utSz3yXOrsXy6ABGingvmRU6vUeY+WcJBeMvRCfZvpFUKIxUe
-	 T5sr8v03/5bt6QV/cFXFJpGFoNTN6pfw+rkKKVKY1+o7yaM1RkOZAxE3xYn2sLGa+9/jt
-	 gNQ6e07dstzayCbMxzW1R+G1rA/XiMU9wNNmopA5ElhEmqEQmJIn3UatqeLDU0KWLzA==
+	t=1796634935;
+	b=MRSRDOeEZWKAjdUEohjB5sokL9e4sGB2uiw0rMu27Zp4pu/ygygV4qF97u9CRDaHbiTa
+	 T9UCoANl3m+ak1dcves5bIWDSkKn8Aoyx4C9aUthZfG1JLCpIFm8W3knVXey2rpNrfQX+
+	 QLab9ONLG/Uz3u0PSP3/BB3rVP8bfv5WjskilPoNqTpAWpKkkEfrAhL/JZmwQVupL5Am5
+	 N2tIgmj5/cIzhye9LsAKk7kEB+e83wAJ5W1HSsRMM7Fitx1rlxRitNAHJW0zfLpD5UmSZ
+	 Mq3KOhntHXhQeGfhg6yqGxD2GMYy2MJRmtePsXVZMrhDHFeStqu9Ak/0n1kSg7PqZ4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634883;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=x1f9FnqSenASrC+9/vE18m5LodCIXuTJFtlkaLWI7v4=;
-	b=xhdcjHfxm+G0Mbv1uFtVHaYruuEmfNGYL41W9eYml2gxJUu6vgP34GZsiclcdPjs11jW
-	 Q7gvJ3xny+RbnlyRSmUf7LmeVt8DiHwRHuEx3cO+kqeoIgEFp3v8m9YMsuYe34D0Z5qQ/
-	 R7Sv/KWPIRj9muCBJ71SKvIgB4jNeof8PLRUqqsb9x/5OqP/Sn4Pp8QhXXtREP0Lq7B8Q
-	 2qC10Zcp4TG6mnBWymOpTw+elZnwVrN+DUWBrNvUg/jkULURo6KZbZ/M1KSJdovj/N4Pd
-	 Np5tlyjrSyXI7WDldlWlDWqt2Lbv2yHhW/AFxP7z61gW55sEjBSURraPcMdW68lp+qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796634935;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=2JFzNw81CD8DSpv5FMn4l8CAFY2SvQIRo6k4wvmIzTw=;
+	b=CsXvGZvp/U9SQ6JiWhTUTJeL+QW50xEw0R54n79JjiDcZ8TvrQ2sebUUyvOn/u7c3Bl9
+	 UqrwUItfFOgUrYh4AlqjrPR0sgET7RlzKbPXXFSF/ACSBxN7oo8IbDrvGnurrhhmQygZc
+	 NkY1xH8gTR8y7sKtDVZQTALMYBPyiKqb/OePo3dj6wlLo0jbQnC68Swoxt2IMF7X8rwr2
+	 EffRJUi1t+p3OTnIExt7lX3SnH/GE+8tzYP7zYnNKpgqtwy0oBy0LJ6pPohnK+uBYqZXa
+	 jYNVHp+guQ0BIPxoacdYlDnZdjVey6GYBBxUxkpge7o5mOnpQUtn/V8S1/Y0COgGN/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NK8807E1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsvWso1m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D37A5606A31D;
-	Mon,  7 Dec 2026 09:14:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF2C606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:15:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NK8807E1
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1B3B01F00936;
-	Mon,  7 Dec 2026 09:14:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsvWso1m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A9001F0093B;
+	Mon,  7 Dec 2026 09:15:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796634883;
-	bh=x1f9FnqSenASrC+9/vE18m5LodCIXuTJFtlkaLWI7v4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NK8807E1LwVjWpXqfyMrSPL10shJWBcIb3kCVWa7f/BFH0PR3D9jWGRDchOOL1IQb
-	 GmYefdjhv+mjnooLXYyGAYCjNMwqNiSwJboLn9Kz7w3OPA2a2HQfvFQNe/wJvloYGC
-	 Ok1AnmX/SculmGhRpClZ2GqKB3r43ejkOOtOvrpU6fa8J1V27GPHmBXKcwsZXRv3hi
-	 /R54DLXaEYULIJdQ4MusYACDsXv2JKwXnt3FYwN72LCGRAKOufwV0FsIHWiF+5iqWe
-	 uOv3PBywE6HypGRt7jI5y+AbHosRri1u9zMB7P6LjIxsJlVeMIV/RMF7ytPAt0HoNB
-	 ZRkBEaX2zobww==
-Date: Mon, 7 Dec 2026 10:14:41 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Alejandro Colomar <alx+linux-hardening@kernel.org>
-Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
-	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <tsulqd4bexiv6hmru3lchcoo34aiaiy3vbeqr4kelkepqp7gwy@ulxy5wth3jgf>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
- <axKxwhUiNoSqZ4kt@devuan>
+	s=k20260515; t=1796634935;
+	bh=2JFzNw81CD8DSpv5FMn4l8CAFY2SvQIRo6k4wvmIzTw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RsvWso1mRhTMofoGp+S2NRaO3sGLppUzPGKgh2m0ELc60oKzcQ76Bmb20hWiGtbYm
+	 FVkzVf0+BF9atQjnsJlXx+sEjK2UnvW96OZ3mvvU98jFfYSDoV2f0GCJPAEXUPqOEL
+	 IWkH5w4Nz/dYH0t11giUE+KQi0+beD7r9k2CuWzzS5/FHm8Uuc6/0RKNLmgaZdUuKx
+	 twQoRj36uNC1koupbdFPyHKpNFIDmwXXIskbmcy22g0E0mey7g+vMUXOh42xQluFel
+	 oAd1gpPVkQ81Fa//pvGBP4YG51eYSzNDeMxyJQExFnl5qWB3owBXeulLVDoJwCFkbU
+	 nI47z2qOgv3fA==
+Message-ID: <sashiko-outbox-253670@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/5] spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC
+ SSI v2.02a controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Prakriti Sharma" <Prakriti.Sharma@synopsys.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207085728.190151-2-prakriti@synopsys.com>
+References: <20261207085728.190151-1-prakriti@synopsys.com>
+ <20261207085728.190151-2-prakriti@synopsys.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 09:15:34 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,21 +60,123 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axKxwhUiNoSqZ4kt@devuan>
 
-On Fri, Dec 04, 2026 at 01:29:07PM +0100, Alejandro Colomar wrote:
-> Hi,
-> 
-> Here's a gentle ping on this patch set.
-> 
->
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: spi: missing else in interrupt-names allows 2-4
+  unnamed IRQs
+- [Medium] dt-bindings: spi: reg-names minItems conflicts with allOf reg
+  conditional
+- [Low] dt-bindings: spi: DTS example uses 2-space indent failing
+  dt-check-style
+--
 
-While I agree with the ping and would love to move this series forward
-too, could you please trim your responses? There's no need to include the
-entire cover letter here.
+commit b24f9bf762896b4c7ced3fff292d037cc301db4a
+Author: Siddhant Kumar <sidkumar@synopsys.com>
 
-Thanks,
-Bart
+spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC SSI v2.02a controller
+
+This commit adds the Device Tree binding schema and MAINTAINERS entry for
+the Synopsys DesignWare SSI Gen2 (DWC_ssi v2.02a) SPI controller.
+
+> diff --git a/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yam=
+l b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+> new file mode 100644
+> index 0000000000000..2cc7d9f4b1049
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+> @@ -0,0 +1,142 @@
+
+[ ... ]
+
+> +  reg-names:
+> +    minItems: 1
+> +    items:
+> +      - const: ssi_base
+> +      - const: xip_mem
+
+[ ... ]
+
+> +  interrupts:
+> +    description:
+> +      The DWC SSI Gen2 IP exposes per-source interrupt outputs alongside=
+ a
+> +      combined ssi_intr. Provide either a single combined IRQ with no
+> +      interrupt-names, or all four named lines in the order below.
+> +    minItems: 1
+> +    maxItems: 4
+> +
+> +  interrupt-names:
+> +    items:
+> +      - const: rxf
+> +      - const: txe
+> +      - const: txaf
+> +      - const: wsf
+
+[ ... ]
+
+> +allOf:
+> +  - $ref: spi-controller.yaml#
+> +  - if:
+> +      required:
+> +        - interrupt-names
+> +    then:
+> +      properties:
+> +        interrupts:
+> +          minItems: 4
+
+[Severity: Medium]
+As reported by Rob Herring on v2 [1], should the interrupt-names
+conditional include an else branch setting interrupts maxItems: 1?
+
+Without an else branch, a node that omits interrupt-names falls back to
+the top-level minItems: 1 / maxItems: 4 and passes validation with 2 to
+4 unnamed interrupts, even though the binding expects either a single
+combined IRQ or all four named lines.
+
+Also, the four interrupt-names entries (rxf, txe, txaf, wsf) have no
+per-entry descriptions of the hardware signals they represent; moving
+per-entry items descriptions into the then/else branches avoids
+restating the item-count constraints in the interrupts description.
+
+> +  - if:
+> +      required:
+> +        - reg-names
+> +    then:
+> +      properties:
+> +        reg:
+> +          minItems: 2
+> +    else:
+> +      properties:
+> +        reg:
+> +          maxItems: 1
+
+[Severity: Medium]
+Does this reg-names conditional conflict with reg-names setting
+minItems: 1?
+
+A single-region node with reg-names =3D "ssi_base" fails validation
+against reg: minItems: 2, while a two-region node with only one
+reg-names entry passes with an unnamed second region.
+
+If reg-names is only meant for two-region nodes, dropping minItems: 1
+from reg-names keeps both properties in sync; otherwise, conditioning on
+reg: minItems: 2 can require two names in then and limit reg-names to
+maxItems: 1 in else.
+
+> +
+> +examples:
+> +  - |
+> +    spi@20100000 {
+> +      compatible =3D "snps,fpga-dwc-ssi-2.02a", "snps,dwc-ssi-2.02a";
+> +      reg =3D <0x20100000 0x1000>, <0x60000000 0x10000000>;
+
+[Severity: Low]
+The DTS example uses 2-space indentation per nesting level instead of
+4 spaces, which fails scripts/dtc/dt-check-style in strict mode.
+
+[1] https://lore.kernel.org/r/20261130164106.GA872464-robh@kernel.org
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207085728.1901=
+51-1-prakriti@synopsys.com?part=3D1
