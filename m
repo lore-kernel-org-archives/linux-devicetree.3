@@ -1,107 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796635726;
-	b=aWosjBq5lGkFNt43hdFZfffr7Oo2TMvsow1Lz495/oB4CXwFdsGgosk+i/zAVKWtZpnA
-	 hMZjFbp4GO7BPRpCfM3GcCpZdft0pBIarUKdzVdKWHeWabJ+9XKfDOl8dddDZ/Qc9yAgj
-	 8vATgYDxrsbtyL9Fmk3Qw/kacexYwsDLoR23an/mqpfx1FdciQksnIrpMQ4V+JNFCTwok
-	 /4sOWMofu5Vturp/C81ZdxDnE+5M1ZckL6fxf/JJ6HSMSPpLgfesd8hpZsbpEY/QL/T7d
-	 tPxpn6FjpGCxgETVOExMK7bfKdXBOTfK6LZnJ3CSMxC+rPvB8o+iOVSNp201WGINDYw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635726;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vbFLkaDdcSZBAqv1lkbbH+PFA8bM3sHrPfQlrMrZrUs=;
-	b=knc0f0V03h9ibeJwQh1R6pH/lIQoID1/owCXcb5fj1QitPjUDLXadv27fDZ2WgknrTfa
-	 frO2r6mWwoy9eV5JYRPCik5Ui5TOUF+9kYvSvHUGR8kzXJmQKWDenEb60gknIRHfcnaTo
-	 PXtLzyWGQ/Ju/SrxmK+w9dmSz/X2XBVQXM4GZ+jenJ1QiMsENvXQXlcxueM0BTii/IidM
-	 tEvV4PIKI/+d1+Vg6sSZ3p1mrommmXoF8NdG9ZhOrYwAeWkXZVfoiLxp6qf+NDbGPfClg
-	 yFM1TVnn8No9NLiZTfK5vGzegd5y/CkaZTrGikTB0T1fiVyPR565xFWipBidGPcbUSA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AbZ7tTd7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.47
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013047.outbound.protection.outlook.com [52.101.83.47])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796635903;
+	b=ja+0z5mDw6t06RtbmMrmHR6ZAHo+nhclf8z1RF5lhkgBuocpVw0pzxlASvortxL1Rcab
+	 KaxacLrKdklKqAlhyRv6ARnxAqosyoJWUzr/+JlZMZD/5TPIAMF94O9cJFhrzRrDYgSgc
+	 V2u+kexErowgrtq9j/buUXGmjqH8jmuQjdpt2G9kVZasWyI9ZlhyiU/08gOI37brGUfMw
+	 /Rcz7IWojqJt3gtwW0ihylCEDo/V18+vNpycb6pEKHVZKv6L7ApciMKiaoiGespJlVLma
+	 7R9wf1ej3GJWVyPHPlEpazBKPuhr0Yo977+WXjgvMqWWb7ZMWxLSWdv/yRMZY/iT+JA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635903;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ROyhs4kxq+jcPFc1IFODT2gW2n/YVdG4Jyb3imTSD98=;
+	b=gqDRaks4E1+stakHgZmU4CUNaP+IPB6DRcYDvQqTNfDfyMa1msmXW8JWIkKd8/HW7MdW
+	 XrFlxz711K3G4JGw4yOg33ABEZOOYKzXBJAbkhYoNX6F13xQu+xOyAfRNj32fuFhMt4xE
+	 9RyETMmq8nDJbrIDkrbY5h1ggiwBzfTEGaCCQlZAUHJjiyIAD32wriLc6Eor1VSLporYv
+	 5AcQcB6UI2krxM5FD65p5JB9iDEYQvb5vWvVPk13OjjSXoAansnQwLP5Vuka4d7/9Pagj
+	 gu9LUP/RiC/3sdzA3YvuRzTZiTMGmJIdfMyoPzuI8EKTmTpSN5cpw8ceGpRg3gjnW1Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhNnqqhA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE34C606A68A;
-	Mon,  7 Dec 2026 09:28:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE34C606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F21606A684
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:31:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AbZ7tTd7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pdxBVV2rLwcil5wlyoZ1osFD4OV+0VxD5QUQNtjvG3RugtMPGOXcpL4k082WC+w5aOy2GcuLe1Q8m23RX63Av0NAD5NnoyDO5/eSkcLjIMEEsdBbp4SZlGJfR6EPaaZUWMAOglk9eLvLajuPun2WJJVkdhZAaid6C5vIS4jU70kvb+8MT+toCn4fJod2sS1HvN44QAK8In4X0m1VoGkcNrcdOieaeN8/EE4L8H+s2KwBh2HwNa5CuBv2eNBhvHn5NvuiQCcGbbO5H/mShiAmP+pXTCWbRS0V/qLqZKS5k0pzVse7gvl4leL2zy2u6//KTylcwPDXwZd7HsE3Zd/ecw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vbFLkaDdcSZBAqv1lkbbH+PFA8bM3sHrPfQlrMrZrUs=;
- b=toqPeAAC/nPRQ1vNNM4BMugvFG7KtdsAJSr3k7MU5nYj/EY/liGQ5cBb3Ent4yfgXLsZthldDRXVvNiYbvd8mrtOsoq3fktBk/5099erc+SZLApkhWPXIYODfHFWUdUJCm4aJx0UpXwTdwPki/ttf4xZUgre1x6We6lt0xe9g1kW/+q8bLYyzk4xivECBL5I2Hc435AqcgOmjbX2UVUqCGzw2W2BAococ07p97E4gS30aA65tfgDcMSVzWQND3RO1YzDHbHCMrDZdbt1FsO9kY84CRFiwAeVCLH+uWOJnWWIFqs2E5eOAp53i7Qs9wAtuhxXt0j1NZuFEmWWmhy9gQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vbFLkaDdcSZBAqv1lkbbH+PFA8bM3sHrPfQlrMrZrUs=;
- b=AbZ7tTd70b3XgeGZZl0m/nqSPOHzqacP2uQGaZQstGcI9SY9y03+gvvE2q2Z0cOZpWINSLNbOVlayAMyHBPRpZ0DJmT2+HAWA69ybXW0jeBNLcVbSbE48xyG3xbxPWmZpEIdnn7v+Hr9lY1MaWvK5aawuTmW/xl65fiPhkFgyoU0VfLpsBYv4gl9mnebM/0Qwayw5INyW0gRAMc9TyJevEn/J/07/UJurwt3180fkLMR86vsrznDQASJVWEnS5TZXs3dXgioC5+LZt8qsuIJZWtTylBS3MIZg2KjeqgYZs40UzA7N+othdGgbqZfjaWvJHMFDb5n1tMuJ5JPgKpGDQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from BR2PPF9D47B45B4.eurprd04.prod.outlook.com (2603:10a6:2d0::cd)
- by VI0PR04MB874820.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
- 2026 09:28:40 +0000
-Received: from BR2PPF9D47B45B4.eurprd04.prod.outlook.com
- ([fe80::6e42:6ee4:6b13:69cd]) by BR2PPF9D47B45B4.eurprd04.prod.outlook.com
- ([fe80::6e42:6ee4:6b13:69cd%7]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
- 09:28:40 +0000
-From: xiaoning.wang@oss.nxp.com
-To: netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	daniel.baluta@oss.nxp.com,
-	frieder.schrempf@kontron.de,
-	Wei Fang <wei.fang@nxp.com>,
-	Rob Herring <robh@kernel.org>
-Cc: Claudiu Manoil <claudiu.manoil@nxp.com>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>,
-	imx@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Clark Wang <xiaoning.wang@nxp.com>
-Subject: [PATCH net-next V3 7/7] ptp: netc: use 133MHz as the default reference clock rate for i.MX952
-Date: Mon,  7 Dec 2026 17:27:35 +0800
-Message-ID: <20261207092735.3028324-8-xiaoning.wang@oss.nxp.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
-References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2PR01CA0047.apcprd01.prod.exchangelabs.com
- (2603:1096:4:193::10) To BR2PPF9D47B45B4.eurprd04.prod.outlook.com
- (2603:10a6:2d0::cd)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhNnqqhA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F37C1F00A07;
+	Mon,  7 Dec 2026 09:31:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796635902;
+	bh=ROyhs4kxq+jcPFc1IFODT2gW2n/YVdG4Jyb3imTSD98=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hhNnqqhAa8FE0bHMkFpBWq8TLsd2Bs2q1sIJKCtWTYrLx51ABYr+POjAmQUCizWd0
+	 td+zb1z/wAg/z0wNQQTQ5UV0zoAVvfrqsDvvS5beWaEE8pN6V+O9hr3cu2S8OVVkTZ
+	 CERxQ8z0xmsUHihwWAgIivd4D7wRzsEx7kyTJna6IftyuWntLxQKgF+X7oTFe7e46t
+	 61Ygvo08AcPUrN3zC2IG7g31r//euXK1tTriCO/h7Z6dv9EeSTxCGIYdWzGJasooyo
+	 qsIE9VDlc0fCy/IWyW4e8wSkWkcI8Z3aVa/XYHvjVvPDLRL9RQtMcRYZGn0D3TEfmW
+	 pGGpJYzG0YB/g==
+Message-ID: <sashiko-outbox-253697@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 4/5] spi: dw-g2: Add support for SPI-NAND devices
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Prakriti Sharma" <Prakriti.Sharma@synopsys.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207085728.190151-5-prakriti@synopsys.com>
+References: <20261207085728.190151-1-prakriti@synopsys.com>
+ <20261207085728.190151-5-prakriti@synopsys.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 09:31:42 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -110,109 +59,245 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: BR2PPF9D47B45B4:EE_|VI0PR04MB874820:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 5346d0d9-171d-4a87-b8d5-c5991de39185
-request-id: 050e471d-a0bf-4d4f-a40b-08df54447ac9
-X-MS-Office365-Filtering-Correlation-Id: 050e471d-a0bf-4d4f-a40b-08df54447ac9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|376014|366016|23010399003|7416014|1800799024|11063799006|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	rAKfftkKYYhMLkRg4dcUY0eetnHccUqCTBNS5y2LzE9XlImJczr4zjAClthCe6guVkuUJG+BOT4f2bEbRBDa+L7RL5i0erpTzKTaYUi1e1KqdPaAkjNeROfWFqeIHDxBKZaiBzS0ixKH+aB2Dqfpqd0s6bC6h2fUl3AP3OyzVs5GjzGedN7oQOa9+gCuEyFo4vMExFj0I6UhJ4ZRSO3I9T7MjjMPPdthnqKJVn1jNx78D5T+5NQxTmXX0yTWRlCAven/bCN4tsgtgh11enGYOw/RhVr7L+tM84piWhbMhZUuu6d/FbbBNlvsschCIX51ZL+PztJN9JZy/qJYHZlhPOnPtapOqX4zp6RKaX+0ouvC+iF0GsxFc5kb9ewuQ4tZgBS6lHN54Nu3S0GsHRHcKXpv3REsTLjAB10Kuh9iWaUv7eRNEgxEA6coCOSH68oiRcciMaof8bNsxcNcUBycdTxGsURtktwxJSvXzEDzGDivbOkC/Yvm3KhK90hbtk2dqnaaw07dm0h00BROropHteSiOhIoUbAeQKLEUepDGSlKagwZfpy1HRoBdwpi9z2yhcjGDShJZw5KLtSb0V2BmlaOcLDuUkJjc+203YydcpPoLp+yY1/8z5/jmZH1Pl1rEL0tpzTE3N8StRk+ZQuAzmL5MredgAAklEBgcr6dd/4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(366016)(23010399003)(7416014)(1800799024)(11063799006)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?dSdFo4g984TaXzrt0YWEHdS0T/oG3man7iDoswDUCDV6ChlPsy4rPWIy1mxb?=
- =?us-ascii?Q?4J/u7Bm/BBiNq4Ma8HFDEB6xoQRhVr8fNHFn7xEJgNHRSMwBgCtRJy3G0kAp?=
- =?us-ascii?Q?eqxfgWbUYFAsEzry2QsyqgsIsBpgGAs5lzbeffmhUYfQHdDhH8VO6CqU+5nM?=
- =?us-ascii?Q?LiKNw1sITxYAn1sc1HQuD3jZU37FKxzcphsQEg+iHUgo8lAg2hvoXxekMQvb?=
- =?us-ascii?Q?BcIFv6cEwf/PfsByem7dnwFGkB0W7nNIu2+1T/gbtiBOXrIWflyVtgmr5mQB?=
- =?us-ascii?Q?cCgVpbmEinXsyD09iV0gQ5IGY3DcE6qH25RIvMVG8aiYTeCx/rxMJ3xi8go7?=
- =?us-ascii?Q?g4tk0iJm0PThNCQPw70bPK7BSDWxDaWN8EXiJzCvP2otnej8Ckc7CN4o99iS?=
- =?us-ascii?Q?A0RnRkQsx6wZaOLpgt/7+W+/0NEjkTjtFlMa4gSD148B5o8mABnwrEZ52PIH?=
- =?us-ascii?Q?iuwn7w1awPmCwJLIcnQ4YiJot65jwQI5PP+iyH0sfcDIk6urBzKT1+7M2nSJ?=
- =?us-ascii?Q?cQFBrKyp0UU67/F0IVx4RLWaZxYHIo6SuXLB6hh+seZIhsbncLnGuaCoFgj0?=
- =?us-ascii?Q?z9HrV4m+9DxVlt1k+uKZKJ3/29I1yUT2ObkfyKIiNJL3tj1y4e0iIccCGUdg?=
- =?us-ascii?Q?XQWn2AulEoMJOSOVwNY6RzdEFsmF4FOFAGoNe2yf+E5cGiVELoXAlq72pkNe?=
- =?us-ascii?Q?ahw19kDVdYqGsvUFwHqPVbk1EgtbAWMQC+tm3NsW30cOPpX58ATr7uq37BtL?=
- =?us-ascii?Q?KJttmk+L8HymqUvzQEg20xPyED8j9Q5mQr+6FclKiBLHHOup9tv/cLz8Gmc/?=
- =?us-ascii?Q?MoAYs3MRDMm4hx57ayNsG4Uuz3e82qab5i2qnAWjWKmJiBGQ9nGM/lhPVcsA?=
- =?us-ascii?Q?0pm5iZ+5rhEgF04fjnhRTHWU9LfRU8jRQO2xQV/n8tPAzeOKMd+8BQk5u+l6?=
- =?us-ascii?Q?EXAQfmS2ib5HrKwSVv2YVix63yNWjJLxMuVYv40s3/VyxsCMzCWIK0GgUigk?=
- =?us-ascii?Q?eZ2C2ITq/l5QBF3ThvJWXTGXF9ikPEXNeiyUdszfVoSUTrHQoz7o29aJ/Rzn?=
- =?us-ascii?Q?4J/pGZACROTU5LGjtULCzfjLsBwskVmFG2ogZ6vmG/KGHIPPWkJiONgqU95V?=
- =?us-ascii?Q?tXPUWVSx0vcQMrOrfHHW7A94zPrbeg0C+yt9e1Zh2a6NFEJ7zdPzHT3+kAL+?=
- =?us-ascii?Q?kmyaviMl4V/8QGfqrLc3YjIm01j3GJF0MxaIwXY+jtOnRmwNB5QUsLPjvIa3?=
- =?us-ascii?Q?MnkAtP3IqnpuY2XOwISvBHwe0HjDTqM+h8VRn6oyHLGsroT/17QO2trGTEx9?=
- =?us-ascii?Q?AlSHtlFNzsX/vQQ22yR0VUMLiCyjCZNFmMxJ68Ryd+FgnOaNiPCiz/qHil5/?=
- =?us-ascii?Q?QOjfVHu5+i/9id5q2cd6HUQAIeyRUlTl4EPYBRNlVO/1W2ggJtz6aovp+9LS?=
- =?us-ascii?Q?WAz7iGWOtK5eNTrJtZouXGapCMA+rtrkZDIq64ILV2JaFls5Y/gY2Es1+lEY?=
- =?us-ascii?Q?Nw4d7YjnuZwpfEMQ8gK4dxZ+F3L1dRUKz1eyFMM9fY0G4aXkbLYtSyRt5Upk?=
- =?us-ascii?Q?569CHSB7I5mirWszT4BhLEyPAfjDLy9Z6tpnwToINw9ZiILPY7eBoMmerwcS?=
- =?us-ascii?Q?FVhfmyadLuhjkqjXivvZYL3XZhgOVHx2wWImtHANA9T5R3yyXbuyF7sv26MM?=
- =?us-ascii?Q?RWeu66qNs2uY5oLe6n376Nrb9LhpeD0NADCugePBx166wmokH2aWtkg5Nmn/?=
- =?us-ascii?Q?DZy6UTU6W1rsoPv0vxEYAth06rFnXWdCZO8itST2CZxWF4mkCQC1?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 050e471d-a0bf-4d4f-a40b-08df54447ac9
-X-MS-Exchange-CrossTenant-AuthSource: BR2PPF9D47B45B4.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:28:40.7019
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yk5ad6l+4XGjLHwq1zDcB4mgN+ymy/CUO8W5aM5bXiBb3bHDJJ5kX0baDJZKZsFdDH+c1HI9xUNzzYCsHnC2Y/wkVWyEatjJ+q1DYKHfQCEA9s12oWWesh0W1botMj3m
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB874820
 
-From: Clark Wang <xiaoning.wang@nxp.com>
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] spi: dw-g2: asymmetric DTR support breaks Octal-DTR SPI-NOR and
+  SPI-NAND DTR
+- [High] spi: dw-g2: dw_spi_g2_supports_mem_ops() allows 1-wire DTR
+  cmd/addr phases
+- [High] spi: dw-g2: BAUDR=3D1 allowed in standard-SPI setup without
+  INST_L/ADDR_L
+- [Medium] spi: dw-g2: DTR reads unconditionally enable RXDS strobe
+  without DQS check
+- [Medium] spi: dw-g2: misplaced SPI-NAND delay after SER assert in
+  dw_spi_g2_reg_op()
+- [Medium] spi: dw-g2: hot-path of_device_is_compatible() lock in
+  dw_spi_g2_reg_op()
+--
 
-If the 'clocks' property is not present in the DT node, the NETC system
-clock is selected as the reference clock of the NETC Timer, and the
-driver assumes that its rate is 333MHz. However, the NETC system clock
-of i.MX952 (NETC v4.6) is 133MHz. Therefore, use 133MHz as the default
-reference clock rate for i.MX952.
+commit 5a35694ca99e0eb14ca0c8264684677d78bc112e
+Author: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
 
-Signed-off-by: Clark Wang <xiaoning.wang@nxp.com>
----
- drivers/ptp/ptp_netc.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+spi: dw-g2: Add support for SPI-NAND devices
 
-diff --git a/drivers/ptp/ptp_netc.c b/drivers/ptp/ptp_netc.c
-index 1a327a7561e3..1c542cab4a7d 100644
---- a/drivers/ptp/ptp_netc.c
-+++ b/drivers/ptp/ptp_netc.c
-@@ -72,6 +72,7 @@
- #define NETC_GLOBAL_IPBRR0		0xbf8
- #define  IPBRR0_IP_REV			GENMASK(15, 0)
- #define NETC_REV_4_1			0x0401
-+#define NETC_REV_4_6			0x0406
- 
- #define NETC_TMR_FIPER_NUM		3
- #define NETC_TMR_INVALID_CHANNEL	NETC_TMR_FIPER_NUM
-@@ -87,6 +88,7 @@
- #define NETC_TMR_SYSTEM_CLK		1 /* enet_clk_root/2, from CCM */
- #define NETC_TMR_EXT_OSC		2 /* tmr_1588_clk, from IO pins */
- 
-+#define NETC_TMR_SYSCLK_133M		133333333U
- #define NETC_TMR_SYSCLK_333M		333333333U
- 
- enum netc_pp_type {
-@@ -858,7 +860,10 @@ static int netc_timer_get_reference_clk_source(struct netc_timer *priv)
- 
- 	/* Select NETC system clock as the reference clock by default */
- 	priv->clk_select = NETC_TMR_SYSTEM_CLK;
--	priv->clk_freq = NETC_TMR_SYSCLK_333M;
-+	if (priv->revision == NETC_REV_4_6)
-+		priv->clk_freq = NETC_TMR_SYSCLK_133M;
-+	else
-+		priv->clk_freq = NETC_TMR_SYSCLK_333M;
- 
- 	/* Update the clock source of the reference clock if the clock
- 	 * is specified in DT node.
--- 
-2.43.0
+This commit adds operation validation in dw_spi_g2_supports_mem_ops(),
+advertises DTR support in dw_spi_g2_mem_caps, caps enhanced reads to the
+RX FIFO depth, and adds a post-CS delay in dw_spi_g2_reg_op() for
+SPI-NAND devices.
 
+> diff --git a/drivers/spi/spi-dw-g2-core.c b/drivers/spi/spi-dw-g2-core.c
+> index 12fefdfa29292..8468c0b3d475a 100644
+> --- a/drivers/spi/spi-dw-g2-core.c
+> +++ b/drivers/spi/spi-dw-g2-core.c
+> @@ -338,6 +338,12 @@ static inline bool dw_spi_g2_is_reg_op(struct dw_spi=
+_g2 *dws,
+>  	       op->data.nbytes > 0 && total <=3D limit;
+>  }
+> =20
+> +static bool dw_spi_g2_spi_is_nand(struct spi_device *spi)
+> +{
+> +	return spi && spi->dev.of_node &&
+> +	       of_device_is_compatible(spi->dev.of_node, "spi-nand");
+> +}
+
+[Severity: Medium]
+Does calling of_device_is_compatible() on every dw_spi_g2_reg_op() add
+avoidable locking overhead on the I/O path?
+
+of_device_is_compatible() disables local interrupts, acquires the global
+devtree_lock raw spinlock, and walks the device's compatible list.
+Because dw_spi_g2_reg_op() handles every status poll and every 1-1-1
+read or write chunk (up to 253 bytes) for all DT-backed spi-mem devices,
+this runs continuously during normal flash I/O.  Caching a per-CS
+boolean in dw_spi_g2_setup(), alongside rx_sample_dly[], would avoid
+taking devtree_lock on the hot path.
+
+[ ... ]
+
+> @@ -674,6 +680,15 @@ static int dw_spi_g2_reg_op(struct dw_spi_g2 *dws, c=
+onst struct spi_mem_op *op)
+> =20
+>  	dw_spi_g2_cs_assert(dws, dws->cs);
+> =20
+> +	/*
+> +	 * SPI-NAND: short settle after CS before ID/feature reads.
+> +	 * Check the current device (not a sticky controller flag).
+> +	 */
+> +	if (dw_spi_g2_spi_is_nand(dws->curr_spi)) {
+> +		(void)dw_spi_g2_readl(dws->regs, DW_SPI_G2_SR);
+> +		usleep_range(10, 20);
+> +	}
+
+[Severity: Medium]
+Does this usleep_range() actually insert a settle delay after CS
+assertion before the transfer starts?
+
+By this point dw_spi_g2_reg_op() has already enabled the controller,
+pre-filled DW_SPI_G2_DR0 with all len bytes, and written DW_SPI_G2_SER,
+which starts clocking the transfer immediately in hardware and
+de-asserts native CS as soon as the TX FIFO drains.  Sleeping here
+therefore does not delay SCLK after CS assertion; instead it stalls the
+CPU for 10-20 us on every SPI-NAND standard-SPI reg_op, including every
+GET_FEATURE status poll and 1-1-1 DATA_OUT cache write chunk.
+
+In addition, matching "spi-nand" via of_device_is_compatible() inside
+the controller driver bypasses the standard SPI CS timing properties
+(spi->cs_setup / cs_hold / cs_inactive) and will not trigger on non-OF
+platforms.
+
+[ ... ]
+
+> @@ -1045,11 +1060,73 @@ static int dw_spi_g2_indirect_write(struct dw_spi=
+_g2 *dws,
+>  static bool dw_spi_g2_supports_mem_ops(struct spi_mem *mem,
+>  				       const struct spi_mem_op *op)
+>  {
+> +	bool op_is_dtr =3D
+> +		op->cmd.dtr || op->addr.dtr || op->dummy.dtr || op->data.dtr;
+> +
+> +	if (op_is_dtr) {
+> +		/*
+> +		 * DTR requires enhanced SPI modes (Dual/Quad/Octal).
+> +		 * Reject standard-width DTR since it has no practical use
+> +		 * and the hardware doesn't support it meaningfully.
+> +		 */
+> +		if (op->data.dir !=3D SPI_MEM_NO_DATA && op->data.buswidth =3D=3D 1)
+> +			return false;
+> +
+> +		/*
+> +		 * In DTR mode all phases must agree on DTR =E2=80=94 reject
+> +		 * mixed STR/DTR within a single operation.
+> +		 */
+> +		if (op->addr.nbytes && op->addr.dtr !=3D op->cmd.dtr)
+> +			return false;
+> +		if (op->data.dir !=3D SPI_MEM_NO_DATA &&
+> +		    op->data.dtr !=3D op->cmd.dtr)
+> +			return false;
+> +		if (op->dummy.nbytes && op->dummy.dtr !=3D op->cmd.dtr)
+> +			return false;
+> +	}
+> +
+> +	/*
+> +	 * cmd_only / indirect_write stay FRF_STANDARD. Reject multi-wire
+> +	 * or DTR data-out and command-only so spi-mem falls back to 1-1-1.
+> +	 * Multi-wire reads use the enhanced RO path when get_tt() works.
+> +	 */
+> +	if (op->data.dir =3D=3D SPI_MEM_DATA_OUT ||
+> +	    op->data.dir =3D=3D SPI_MEM_NO_DATA) {
+> +		if (!dw_spi_g2_op_is_std_spi(op))
+> +			return false;
+
+[Severity: High]
+Can standard-SPI spi-mem operations program BAUDR=3D1 without INST_L or
+ADDR_L configured?
+
+dw_spi_g2_transfer_one() clamps BAUDR to at least 2 with the comment
+that BAUDR=3D1 is not allowed for standard SPI without INST_L/ADDR_L.
+However, dw_spi_g2_reg_op_setup(), dw_spi_g2_cmd_only_setup(), and
+dw_spi_g2_indirect_write_setup() all configure DW_SPI_G2_FRF_STANDARD
+without INST_L/ADDR_L and call dw_spi_g2_program_baudr() directly.  When
+a flash device has spi-max-frequency >=3D ssi_clk (or leaves max_speed_hz
+unset), dw_spi_g2_baudr() returns 1 and writes BAUDR=3D1, violating the
+hardware constraint on standard-SPI reads, writes, and commands.
+
+> +	} else if (!dw_spi_g2_op_is_std_spi(op)) {
+> +		u32 dummy_cycles =3D 0;
+> +
+> +		if (dw_spi_g2_get_tt(op) < 0)
+> +			return false;
+> +
+> +		/* CTRLR0.SPI_FRF is one width for data and multi-wire cmd/addr */
+> +		if (op->data.buswidth =3D=3D 1 ||
+> +		    (op->cmd.buswidth > 1 &&
+> +		     op->cmd.buswidth !=3D op->data.buswidth) ||
+> +		    (op->addr.nbytes && op->addr.buswidth > 1 &&
+> +		     op->addr.buswidth !=3D op->data.buswidth))
+> +			return false;
+> +
+> +		/* indirect_read() pushes the address as one 32-bit FIFO entry */
+> +		if (op->addr.nbytes > 4)
+> +			return false;
+> +
+> +		if (op->dummy.nbytes && op->dummy.buswidth) {
+> +			dummy_cycles =3D op->dummy.nbytes * 8 / op->dummy.buswidth;
+> +			if (op->dummy.dtr)
+> +				dummy_cycles /=3D 2;
+> +		}
+> +		if (dummy_cycles > DW_SPI_G2_SPI_CTRLR0_WAIT_CYCLES_MAX)
+> +			return false;
+> +	}
+
+[Severity: High]
+Does dw_spi_g2_supports_mem_ops() still allow 1-wire DTR command and
+address phases?
+
+The op_is_dtr check only rejects op->data.buswidth =3D=3D 1, and the
+enhanced read check only compares cmd.buswidth and addr.buswidth against
+data.buswidth when they are > 1, so 1D-2D-2D, 1D-4D-4D, 1D-8D-8D, and
+1D-1D-xD reads all pass.  On Dual or Quad SPI-NOR flashes whose SFDP
+4BAIT table advertises SNOR_HWCAPS_READ_1_2_2_DTR or
+SNOR_HWCAPS_READ_1_4_4_DTR, spi-nor selects those DTR reads over SDR
+reads and dw_spi_g2_indirect_read_setup() programs INST_DDR_EN and
+DDR_EN with 1-wire TRANS_TYPE=3DTT1, breaking reads.
+
+Also, when op->dummy.dtr is set, dividing dummy_cycles by 2 silently
+truncates odd half-cycle counts instead of rejecting them.
+
+>  	return spi_mem_default_supports_op(mem, op);
+>  }
+> =20
+>  /*
+>   * Controller capabilities advertised to the spi-mem core:
+> + *   - .dtr: the indirect paths program INST_DDR_EN / DDR_EN.
+>   *   - .per_op_freq: BAUDR is reprogrammed at the start of every op, so
+>   *     op->max_freq may differ from mem->spi->max_speed_hz.
+>   *   - .no_cs_assertion: without clock stretching, the native chip select
+> @@ -1057,6 +1134,7 @@ static bool dw_spi_g2_supports_mem_ops(struct spi_m=
+em *mem,
+>   *     across FIFO-sized chunks.
+>   */
+>  static const struct spi_controller_mem_caps dw_spi_g2_mem_caps =3D {
+> +	.dtr =3D true,
+>  	.per_op_freq =3D true,
+>  	.no_cs_assertion =3D true,
+>  };
+
+[Severity: High]
+Will advertising .dtr =3D true while accepting 8D-8D-8D reads and
+rejecting DTR writes and command-only ops break Octal-DTR SPI-NOR
+flashes?
+
+In spi_nor_spimem_adjust_hwcaps(), read and page-program capabilities
+are checked independently, so an Octal-DTR flash without SNOR_F_SWAP16
+selects nor->read_proto =3D SNOR_PROTO_8_8_8_DTR while nor->write_proto
+falls back to SNOR_PROTO_1_1_1.  spi_nor_set_octal_dtr() then skips
+switching the flash into 8D-8D-8D mode because write_proto is not
+8D-8D-8D, and spi_nor_init() also skips 4-byte address mode, leaving
+the flash in 1S-1S-1S while every read sends 8D-8D-8D frames.
+
+For SPI-NAND, the same rules reject every in-tree DTR protocol:
+1S-xD-xD cache reads (such as W25N01JW 1S-4D-4D) fail the cmd.dtr
+agreement check even though dw_spi_g2_indirect_read_setup() sets
+INST_DDR_EN and DDR_EN independently, and 8D-8D-8D ODTR fails in
+spinand_init_odtr_instruction_set() because 8D-0-0 NO_DATA and 8D-8D-8D
+DATA_OUT ops are rejected.  The new comment above dw_spi_g2_mem_caps is
+also inaccurate, since dw_spi_g2_indirect_write() is unreachable for
+DTR ops and hardcodes DW_SPI_G2_FRF_STANDARD.
+
+[Severity: Medium]
+Is it safe to advertise .dtr =3D true when dw_spi_g2_indirect_read_setup()
+unconditionally enables RXDS data-strobe sampling for every DTR read?
+
+dw_spi_g2_indirect_read_setup() sets
+DW_SPI_G2_SPI_CTRLR0_INST_RXDS_EN_MASK and selects
+DW_SPI_G2_SAMPLING_DATA_STROBE whenever op->data.dtr is set, without
+checking whether the target flash actually provides a DQS/RXDS signal
+(for example via spi_mem_has_dqs(mem)).  On Dual or Quad DTR flashes
+that have no DQS pin, or Octal DTR boards without DQS wired, sampling
+against a nonexistent strobe line causes RX FIFO timeouts or corrupted
+reads instead of falling back to DW_SPI_G2_SAMPLING_RX_DELAY.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207085728.1901=
+51-1-prakriti@synopsys.com?part=3D4
