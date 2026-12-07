@@ -1,75 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685555;
-	b=4j8OWeWGnM1P+Eh8ytG9SCZ60j+MEz4D7WPI0KyuRUyOeV9QATIsCAmJzZbmlzUiMF2P
-	 hxQI61GYrBIqY1o3AEv2UJjVvTilI2JlSNj2CGLHjWZQod6ZphNfN+T95oOYI5pJ8Sd9c
-	 wR1mxVG1wo7+A4uKTAEOkD+3IXlhmQ+QGHaXs4aoEWAQUq36G2SBsfkQj2m+LqYBZDlb8
-	 Otc0pEG8K3BCweBQC8s2w0GNaXiVNLKgI2oKgURn4nbB40gehqSWSo2DDY8yWv787sgs9
-	 Tc1jy3tmiCDCU0C0JgSf5cjQPCalLbqSrCwEkXPNYu5J43dL7jsaWm1K1sisgquSWBQ==
+	t=1796685557;
+	b=iNEBt48frntMAXGnnSZtRMkndq4/CpuX/IFVRSdlM20lA9ijRm08MRNvCghfOf6wOvkt
+	 1T4B6ruE+bYWeWcoE6QOqBbhFhGFD+FXRDiC+zanrFqMjq7nI3Y1yIX0tJneynZPl0JQ7
+	 0DPt0TJ+aLHvxIJHFl5EPLBA6X7S6ZKNVb5S36KnYtdunjVFt56MDVTkloaWmmReB+z76
+	 B6OxHidwOVgVrVvXoVG/gMCHt2cOTjWaIFgyuBW0w0dZnsJUbm1O4QAS8yUeQuDuqtkrI
+	 /w2h/alyvICE18APft9qqFBHi2T5CQXxUfiFlF2SvNK04jiRbDwV3QOV75tOxG4viJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685557;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=upiJRY48a3cyAN9rxbjOnbAZuGEMZoKJson4onLKSy0=;
-	b=K2w34Ap4BlJS+MGzK132d8C+dFPAffqloPZmGXlrkEEwUah3JhbaKH8nmbJBgxRiWDnT
-	 rDtTrp5CO5iTPl9sgI+YtZI43/B1owhybwqSjmqa5HeUTspyTdxMa9ztQWdPb+o8ZpBO8
-	 /gEX054tgDMxTvtm13b7OtNEHc98bqP7Low0qiBMM4R/B1cIQ2WX35V3Ru6r4LEQ8sTl7
-	 KYpTmiO4dapHYbuYQBQM4phujqHAABPiGUgIs1/8EElctQXCWzloFx+5PC3VBd0RFy6/h
-	 CR2vysRP0LXxVj/TIOj574zHaK1nClvjdJKZzeLz9EJErTGmaL6Fj/kABxWmkG31DSA==
+	bh=Ret+IJTRhenkVGbtCNctYPhfRnNyNacu/sTSDnkpyyo=;
+	b=N4XXby0MSb1yZiVV00L1iX3M0ayTb1hBgiCtZxm4d0rzqpwTDVbWys2Xfd5aYZ9kTa2z
+	 pMbkvQTDGBSMsTYSsCMcthmkbOgJ0oAjaBSx9r2QT8LfBC/kXi4R73JRbqL2iLwmbWx2Q
+	 QyyL7Z0BOSYNS6OXJZsghsMlXGwsn12DuOZOK6JI1cgn7QYr8YRZcYPh4KUrUmQruxp9m
+	 HKhbH2KPisYPFJCG4hKJ8O6XTxloZfyvBRuXnEdC4/crYEPvl1e7N23LKptt+MvMBvGny
+	 gqp50nlk/w9VlAmHuwP2fHJoa52x02f1fCbI74SqXd9bAWsZWh+pEoTUgOt3a6cjCGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ6quY4B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBb622TP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE19E606A69A;
-	Mon,  7 Dec 2026 23:19:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A808B606A33B;
+	Mon,  7 Dec 2026 23:19:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ6quY4B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C20101F00A15;
-	Mon,  7 Dec 2026 23:19:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBb622TP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BAD61F01559;
+	Mon,  7 Dec 2026 23:19:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685555;
-	bh=upiJRY48a3cyAN9rxbjOnbAZuGEMZoKJson4onLKSy0=;
+	s=k20260515; t=1796685557;
+	bh=Ret+IJTRhenkVGbtCNctYPhfRnNyNacu/sTSDnkpyyo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gQ6quY4B+zGAO3DY76k8RxAhf0oFLUXdtIsYjhCnMc1YIJjPA8zXzNhMTXrSWPJlO
-	 4iMk8qp7M8gForAe3CTsAM0FwWdqKdxTCAXKWbebJTNwdbfIiCzuoNdQ51x+aEqc2s
-	 blg4kEQ8S7yuSLMXfnO18iHcj4KdCKKdo3yIMROStxQZNSQdWHprl8TczwBa9HAX5m
-	 7Q9tiDQ77QJGHhixS2rY87WQDp+KOJVMUEMjvs3oLW23/j0mg1PsbrJFR/fhOHzt+h
-	 ZH0S6L1l6SPVaI+D6xAvEG4m7+6NsBFvTnifHUpIfO9wse/ny0fMniuET6NCDkAuhy
-	 BhkApFx0+zQiQ==
+	b=IBb622TPGeFQXnZ6gLcNVpnbuWmlrvmbfhtRGhS8w9UAKKF+Dutn17xF8GhjBBjlL
+	 70rGqOgfggEkKj8Xpz0DId5zUD4/J99EVaDP+1XoUIx3hU6gFwNCzxVLXUEvpzbv1Q
+	 FqBsId/H8CN4+Nq7NURO6C0MORPBqUwIybJ2DDbkn6ofOHkuBZIwt6YRJa914VTq2U
+	 IN4SGgrFAuo7w4sUtyGh3KbRZvxILHS6VVfy4j/csJom71amAovLqBC6x+HvatSIyb
+	 EYsDLQUQGJs0h4RK3mKb/l05bvyLOuqUfeWTlf3TH53e//Xyg5ApUopeXXoSzfQQCP
+	 nlTLr/b6jXapw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Cc: Alex Elder <elder@riscstar.com>,
-	Daniel Thompson <daniel@riscstar.com>,
-	Sushrut Shree Trivedi <sushrut.trivedi@oss.qualcomm.com>,
-	linux-pci@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
+To: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	Maxim Storetvedt <mstoretv@cern.ch>
+Cc: lkml@antheas.dev,
+	marcus@nazgul.ch,
+	marijn.suijten@somainline.org,
 	linux-arm-msm@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v5 5/5] arm64: dts: qcom: qcs6490-rb3gen2: Enable TC9563 embedded GPIO controller
-Date: Mon,  7 Dec 2026 17:18:48 -0600
-Message-ID: <179668553318.339392.18134961002999108951.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	abel.vesa@oss.qualcomm.com,
+	johan@kernel.org,
+	konradybcio@kernel.org,
+	kirill@korins.ky
+Subject: Re: (subset) [PATCH v9 0/3] Add initial DTS for Samsung Galaxy Book4 Edge
+Date: Mon,  7 Dec 2026 17:18:50 -0600
+Message-ID: <179668553346.339392.12743589397536273577.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260909-pci-tc9563-aux-v5-5-c9b33f56c8d3@oss.qualcomm.com>
-References: <20260909-pci-tc9563-aux-v5-5-c9b33f56c8d3@oss.qualcomm.com>
+In-Reply-To: <20261122184337.6551-1-mstoretv@cern.ch>
+References: <20261122184337.6551-1-mstoretv@cern.ch>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,22 +74,34 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 09 Sep 2026 16:55:57 +0200, Lorenzo Bianconi wrote:
-> The Toshiba TC9563 PCIe switch embeds a GPIO controller providing 37 GPIO
-> lines. The controller is registered as an auxiliary device by the TC9563
-> power controller driver and accessed through the same i2c device.
+On Sun, 22 Nov 2026 19:43:17 +0100, Maxim Storetvedt wrote:
+> This patch introduces devicetrees to support the hamoa Samsung Galaxy Book4
+> Edge, and includes the X1E80100 14-inch SKU and X1E84100 16-inch SKU.
 > 
-> Describe the switch node itself as the embedded GPIO controller and us
-> it to drive the PERST# reset lines of the two external downstream port
-> (pcie@1,0 and pcie@2,0), as expected by the TC9563 power controller after
-> switching to the GPIO descriptor API for per-port resets.
+> It continues the earlier patch series started by Marcus Glocker, and the
+> previously submitted v8 [1].
+> 
+> Supported:
+> - Keyboard
+> - Touchpad
+> - USB C (as init by firmware only)
+> - USB A (on 16 inch)
+> - Display
+> - HDMI
+> - WiFi
+> - Bluetooth
+> - ADSP / CDSP
+> - GPU
+> - UFS
+> - Suspend
+> - Touchscreen
 > 
 > [...]
 
 Applied, thanks!
 
-[5/5] arm64: dts: qcom: qcs6490-rb3gen2: Enable TC9563 embedded GPIO controller
-      commit: be6040f6be8a9a770185248746c2e1b5a111b716
+[3/3] arm64: dts: qcom: Add hamoa Samsung Galaxy Book4 Edge devicetrees
+      commit: 05bfe94e74fc45d6a42266600a6f7861ce1cafa7
 
 Best regards,
 -- 
