@@ -1,49 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660429;
-	b=5iQPH7zGEruHTdF/7gegkLnkQlNEXVrQcmDVqET9F2WB1ZZsVyOo6OVXvnOFbcGEifZq
-	 TITiXOLxLnXsZknal+QwxYuA015kkYmX2fmzlsHQAaKsFRJRd5Kdr/lRQoMpFkRvmFR4k
-	 sN1r5rDF+I16VrN8j4xdErwMuu9gn7/T/Ynm61ElE6fwuz8JvGAY7gP9GNf1comGcGEp+
-	 OhwG6mzrpxNvREQGjNdpTdup5XpT/X8sNm4LQPGoq7bfL+N8FVz2YCioWPKfvti4H/nH3
-	 tBxMQ9wPf3v1CnWB2bfApd5Pu01hcEMgdZSNTTIzLTT9Nej47ZjY8Rt8X4k4CvgnPaA==
+	t=1796660584;
+	b=kbpRTXVnouWkFar7lhgR92A5Xr2AVQ3Dj/Pd53OPPspD7mRvJaNML8xxcA2qz/UcMpbN
+	 sYsaCpj+60hBElhmC1m5uxC2ISz+SqNbWU35y2PKbHOtPZehMUDJxlaLX6uMNpQ9sz97F
+	 iDrtRBDObN4omFyKNoFLpewJiEgeimshLjdHxLW6FTWDC0K26N0iewUmAnzN+offGEEZi
+	 LC68fZp34ui9q3hhyvM/ZOxcvTcF5rcI67AAkb4D3D3YFOjHQWIv9311+T15U+athUQA/
+	 ox8EyJTcaZz58yMj4U+nmqyaQQnexSU3FgBmZoVHIYnWU47FGkzmQ04IZJuQ7YtwXtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660429;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vzOVM7UxdH//9dIs5jxl2hqvrgPwmo3A6Go1BvHzYWo=;
-	b=R1OcSf/O8kFKqKDgkUKFrkRyZowtA8jh5EqosAjK+6Ah3j/vsmxhZolE1MWkCkwec7UM
-	 /I6TF6PsmA+uO1yUwZ2f0vq/4NfNB0k2rkSZHgIfZbew5fNuMjyzNRcZR5OLn9W9oyIUy
-	 UYYz1dUmZNvl2svhqXEEIHv0HtDYi2PPv7oRjnqBsSPqZRVdLmQs/ciyZmTA+jxadTSWi
-	 +vGeEckCX9MrjJZXj4186oj3KEpS0YcDU+P0V8maI+tvglZDgizti9qVYLpMlGWQDLSA4
-	 OHn2icUoboFCZi8tPJ85oucb36YVvXluclHCMrRUZD1LPmVLXQPqFeD5b6cgIgFlj6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660584;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=NxvAX6wj9hTguvI59Wq1VDBt0Rhor+BT5rvT1cglaKA=;
+	b=aBIBOK8nTL14NQRqpinavNTVVS/xXa8hEircBBR2N6ZRmyCGmJFvlUTVuBVzo5XyMpEO
+	 4X3B3Y0E+NNd85yrj1A/GI2Y3epdsYsj1CCbso2OQm7N6j4wqBuauqgNLieKVUWFwmwGy
+	 vX7yh6BpfraU6sQ+qdAKio76gpqJ5H428yY0Lk3kdtzIb8HMp+Gltr8o5JU13sl1cFtPJ
+	 JJ/8R7g+H+a/L+0ddw0iZI18HKNZvTKAcVePtdhrbbHuZEly7wF8qh+2frAGQmUi925nU
+	 8VDb+4FLdUEHhLGHXTO2+/SGMm9Ime86JF2b9xFLgGb52bU6EdWJrlq5crfwADKfbLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Y4S39RMX;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D8F9606A31D;
-	Mon,  7 Dec 2026 16:20:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D8F9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mxglEOX0;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7CE7606A31D;
+	Mon,  7 Dec 2026 16:23:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7CE7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Y4S39RMX
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B152D1476;
-	Mon,  7 Dec 2026 08:20:24 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D55613F632;
-	Mon,  7 Dec 2026 08:20:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796660427; bh=aZRqaWAN4+hklFGSM5AIpvKMPRoAoZ+jTNrm4nq27bo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Y4S39RMXALOCGIq/AcdGQNSe4sYjURvwTjqXZE6WXVxLpGTt2DLOS+OisMRM185KR
-	 iFVO44foW/OWWmzrzL3/hhtzfl0+a1/Aggchg60iRLMQjFXptGB/17RL2jxl37frje
-	 3pVIW5Hinaxj2ou3YPqmRFbPTR58GNaPfFM9rwhc=
-Message-ID: <b3bdec98-95ab-47cb-a42a-c9850c41be81@arm.com>
-Date: Mon, 7 Dec 2026 17:20:23 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mxglEOX0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796660584; x=1828196584;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=NxvAX6wj9hTguvI59Wq1VDBt0Rhor+BT5rvT1cglaKA=;
+  b=mxglEOX0s/E3AFSPhLUtNUe1LAkP4eMe/6JJrN2bJp1JUlKCz+Ujlxs1
+   nIe7Gospz9wptlc8I819nj53tLDXsNkvFjT8WIO1u/wv++ZA/wL3JPbMI
+   FUtNzQ5amAl6/L0WkuLm0Mm7so/pfuYkP5fUGUPKJG1+6IUrK3ocsD5Wa
+   MIvK3AwUW42Uhop/REFwd4R456Emi10rxNjzDSJ6vODA+d0vydxCv+A2N
+   8y7aH6mMUVGbYgNh8zPQV+pQd1X1zfHRK78e60WnMwPeJSkIUKox6n0lQ
+   KrMopv+8mN2LMtodHix83vDworzXYbq9XEwhJJ9TZ+7vI4ikpsPSBID+J
+   Q==;
+X-CSE-ConnectionGUID: ffythcPJSyG5VN1mXz9bXg==
+X-CSE-MsgGUID: DoOuGwagR2moOrRUju4mjA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5581639"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5581639"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:17:09 -0800
+X-CSE-ConnectionGUID: olpVto+kQ16J+uKIE6wrZA==
+X-CSE-MsgGUID: 5iv2druCR06o/l5bQBTooQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14872551"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:17:06 -0800
+Date: Mon, 7 Dec 2026 18:17:03 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: robertijtsma@gmail.com
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matti Vaittinen <mazziesaccount@gmail.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v6 0/2] iio: light: add support for ams OSRAM TCS3430
+Message-ID: <axbb_1ebGbsQ1sYE@ashevche-desk.local>
+References: <20261207-iio-tcs3430-v6-0-85274d6e0baa@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,140 +86,32 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC support
-To: Lee Jones <lee@kernel.org>, Mark Brown <broonie@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev, linux-sunxi@lists.linux.dev,
- Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>,
- Jerome Brunet <jbrunet@baylibre.com>, Hans de Goede <hansg@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>
-References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-iio-tcs3430-v6-0-85274d6e0baa@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Lee, broonie,
-
-On 11/27/26 11:37, Jerome Brunet wrote:
-> This patch series adds support for the X-Powers AXP318W PMIC, which is
-> used recently on new boards with Allwinner SoCs (the A733).
-
-Is there any chance you could take this series and put it in next?
-If I understand correctly, you were fine with it, there was just a 
-conflict, which Jerome fixed by rebasing on -rc2?
-
-There is a whole new SoC DT series (for the Allwinner A733) that depends 
-on the binding patch in here, so it would be awesome if we could get 
-this in, to move forward on this.
-
-Cheers,
-Andre.
-
-> The PMIC features 9 DCDC buck converters and 28 LDOs, plus the usual ADC,
-> interrupts, and power key components.
-> A datasheet can be found linked in this Wiki table:
-> https://linux-sunxi.org/AXP_PMICs
+On Mon, Dec 07, 2026 at 02:18:07PM +0100, Robert Ijtsma via B4 Relay wrote:
+> Add Devicetree binding documentation and an IIO driver for the ams OSRAM
+> TCS3430 ambient light and CIE 1931 XYZ tristimulus color sensor.
 > 
-> There was an unclosed topic regarding the handling of LDOs output
-> voltage being limited to input voltage being provided by the supply.
-> Chen-Yu noted the min_dropout_uV would be a good fit for that but
-> the actual minimal dropout value was unknown. I've arbitrarily picked
-> 1uV because it is the minimum the framework supports. Realistically a low
-> dropout regulator is bound to have some dropout. This choice does the
-> trick for now and is certain be less restrictive than what it is in
-> reality.
+> Tested on Microsoft Surface Pro X SQ2 (SC8180X), where the sensor is
+> connected on I2C at 0x39 and used for ambient light sensing.
 > 
-> If anyone has problems because the dropout is actually higher
-> * it is arguably an HW design error
-> * it is a good time to let us know what the actual dropout is
-> 
-> Changes in v9:
-> - Resend rebased on v7.4-rc2
-> - Link to v8: https://patch.msgid.link/20260910-axp318-regulator-v8-0-e906a61a7f3d@baylibre.com
-> 
-> Changes in v8:
-> - Fix interrupt optional in the binding (mis-understanding on my end)
->    Resent quickly to avoid wasting time on v7 over this
-> - Link to v7: https://patch.msgid.link/20260910-axp318-regulator-v7-0-de720ceb9bac@baylibre.com
-> 
-> Changes in v7:
-> - Rebased on v7.3-rc1.
-> - Applied Chen-Yu change requests.
->    - More complete register definition all in the MFD change.
->    - Add writeable region holes.
->    - Fix invertion between short and long press IRQ.
->    - Drop confusing comment about DVM.
->    - Use MFD_CELL_NAME() for the regulator device.
-> - Link to v6: https://patch.msgid.link/20260812-axp318-regulator-v6-0-d6b84b55c000@baylibre.com
-> 
+> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+> ---
 > Changes in v6:
-> - Apply wording suggestions from Chen-Yu
-> - Link to v5: https://patch.msgid.link/20260720-axp318-regulator-v5-0-a1afa7ee24f9@baylibre.com
-> 
-> Changes in v5:
-> - Fix shutdown register offset
-> - Re-order patches to put fixes first
-> - Tighten DT regexp around swout
-> - Other points raised by Sashiko on v4 are unrelated to the addition
->    of the AXP318 support and pre-exist the series. They are not
->    addressed ATM.
-> - Link to v4: https://patch.msgid.link/20260717-axp318-regulator-v4-0-50aff97084dd@baylibre.com
-> 
-> Changes in v4:
-> - Capitalize patch 3 title
-> - regulator: add support for workmode and poly-phase.
-> - i2c: fix probe through i2c sysfs
-> - Link to v3: https://patch.msgid.link/20260717-axp318-regulator-v3-0-779dc1b97dd4@baylibre.com
-> 
-> Changes in v3:
-> - Correct mess up v2 errors regarding ops and ids.
-> - Correctly propagate errors when checking axp318 threshold.
-> - Fix DT binding regex regarding dcdc max ids
-> - Add missing RTCLDO.
-> - Remove axp318 PEK MFD cell:
->    As pointed out by sashiko, the driver name did not match anything in the
->    pek driver. While the device does support some handling of the power
->    button, it does not seem to match the existing driver. Register 0x36
->    relates to DLDO3, not the power key, as expected by the misc driver.
->    Leave this out for now.
-> - Constify axp313 and axp717 mfd_cells array for consistency.
-> - Link to v2: https://patch.msgid.link/20260710-axp318-regulator-v2-0-ee5f1c56b49f@baylibre.com
-> 
-> Changes in v2:
-> - Dropped _NUM_VOLTAGES macros
-> - Use min_dropout_uV to limit LDO voltage to supplies
-> - Add bypass mode for EDLO4/5
-> - Prevent crossing 1.54V threshold for DCDC6/7/8/9
-> - Link to v1: https://lore.kernel.org/r/20251021112013.2710903-1-andre.przywara@arm.com
-> 
-> ---
-> Andre Przywara (3):
->        dt-bindings: mfd: x-powers,axp152: Document AXP318W
->        mfd: axp20x: Add support for AXP318W PMIC
->        regulator: axp20x: add support for the AXP318W
-> 
-> Jerome Brunet (2):
->        mfd: axp20x: Constify axp313 and axp717 cells
->        mfd: axp20x-i2c: Fix i2c instantiation
-> 
->   .../devicetree/bindings/mfd/x-powers,axp152.yaml   |  29 +-
->   drivers/mfd/axp20x-i2c.c                           |  26 +-
->   drivers/mfd/axp20x-rsb.c                           |   1 +
->   drivers/mfd/axp20x.c                               |  93 +++++-
->   drivers/regulator/axp20x-regulator.c               | 319 ++++++++++++++++++++-
->   include/linux/mfd/axp20x.h                         | 148 +++++++++-
->   6 files changed, 590 insertions(+), 26 deletions(-)
-> ---
-> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git clk-next
-> change-id: 20260710-axp318-regulator-43545ce3261f
-> 
-> Best regards,
-> --
-> Jerome
+> - Replace struct tcs3430_scale_spec with a direct 2D int array and
+>   declare loop index 'i' locally in tcs3430_probe() (Andy Shevchenko).
+> - Document and clarify the minimum-gain clamping fallback when
+>   !gain_in_range in tcs3430_set_itime() (Andy Shevchenko).
+
+No, sorry, you are not supposed to issue a new version while the previous round
+is under discussion. So, NAK from the process point of view to this one.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
