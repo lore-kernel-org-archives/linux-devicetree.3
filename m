@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659794;
-	b=i4XpnbOjvtt0hjx+baX28TeL8Y4e7dXHlEo7RzFb8JQkoJ/2nLPvD0wUsQjBZTnJVSpo
-	 CuRmcO3g9XwoX/Ov9oLr1Jmb5zAIlHx/tsA5qDkxXG78ZvazFZcgU8xoGfGbnEz950WFy
-	 XS4u7N1aIMcuOQ/w24wl44o3Xsa0epwp9/zoCi2eBYTzi170b0utZ9L3BT1/8WnERm0vI
-	 oGkDJpjLR+O/j8OFIOzlMb8REkzL7FvQUuFNoDNZuYdT/A/0Y4wOFLryjYSr4zkrQOgHH
-	 XZBJf94mzzGKuu0cw4vkkzABJ1P1W9JHeHSZatMQsWZvvGyutGSV9PTe9Sc6ZDjg4vA==
+	t=1796659799;
+	b=eEvMWf8b6zylmgesOw+dRkT/k+A5GwRnHsi+Fx0QNfQVmjG7X2AY/5DnYzKmi28CBDjs
+	 9JrElBrEDnVLSCAUkaO65YzonrAKCMJ7XgaMMdlATvZh7FJwjEsqAHWB2VlKVLW+2dLvU
+	 yvn0VPJP9r9JuwxveMhPhQTmLNGHH0n4oXgelVQxcIYj83WtvxDDrNAZlO3tjHeBOXgGe
+	 5KLr3buncXPO1wpXumB0FMkSP2Bl+VIZ8xY7hRGP3yIfxWYNrhjsb76jY4mzy+sTo3ZfO
+	 VJP6pbB2MvHFV4fAjScoCyqwkUXJPW7CWZUlKRRxf2eCPqqt4/eIzzX/2PFrB8BCSuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659794;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=jkxeKVAjUZg72y8ssR4HLdRxcPM2LJIpTyQ6ed24ChI=;
-	b=EzIHjvN2TzTDWaJ2DKAAjA2UWKTvomlMea49PHWqSjqaWnec31EYSTrpF+0DIRTZrisl
-	 icrdBfq+YjgyLVO1dppySf8G0i8Z3dWl+EGYTL66gHae4592dQA8ZSc3jsGi3BHybZ4Bp
-	 8P99/UPLSiKB2WpgQWY9nml9NeQDOUrnD9c8wVqnHujHZBgV2R68GsiW7tWVHSUcC4P3Q
-	 GI7HuKzpdfsx9+5/XOaNInys8vg1vjxUcRbh86s+J9T5cK7hOZIz9IZTo54w5yqKVdLSw
-	 8E86qJMPHAoh+aAkoAcl4Dx+cmmEbTUc8oCFlHDt96bis6FtZ7N+8TaCG6SHMncUg1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659799;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QqmmeS/sUHMNycYTrJjTZoUwjHODzK3XQoX+kP9ix9w=;
+	b=Reg/OccdTF0LJECzsHjChJY5NKYWebrKX4WJSl/9RZ2usX6/u50YTtsgYmXdUbB9Bfy9
+	 B5GyDFhd9IIJFMYTwPxXAkzdIb93fZyxiYqS3fhIEORKJnBx1GFvb2Jf4v3jcQWo9dt0Z
+	 d5oPe8YlS6J5HdWcQDpZC2mQAQ9Cdtwk3xvU4MduRCPYg60X6d/mH4CRzZUvv/TUzkN+Q
+	 vnT/yYjCx+KykxEL9RlUZuSHyRvjo/HMmmVcsNqedMQwLfVEhl0AQ5XqZxjJETWzSyUm0
+	 7ieszsgjm/7VfmJF8HN55WoK95xooNh4sqpAGg5W+HXiL/TKkLjjwJgW560eK0lLbVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSGo7Y6Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHs18Mij;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB30606A31F;
-	Mon,  7 Dec 2026 16:09:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B957A606A682;
+	Mon,  7 Dec 2026 16:09:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSGo7Y6Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28F0F1F00936;
-	Mon,  7 Dec 2026 16:09:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHs18Mij
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E10111F00A1A;
+	Mon,  7 Dec 2026 16:09:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796659793;
-	bh=jkxeKVAjUZg72y8ssR4HLdRxcPM2LJIpTyQ6ed24ChI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PSGo7Y6Z9aKZuCTBnCSnHoeDl93Fs50E1J+T4v/9DIKcqDJWbKddIg9wl1Bdh4b2o
-	 3OixJHRgyDfObelHbiPhaJZVgvMd3lgQwvwptFtQ7aEXfD5CTE3dVUeNzCQbX5/eZC
-	 BZmnDPs4bvFwRRnbcsBxjeqm86l4bDBI2wrvuHMHtbT8ZO53wk5ev0V66En9rsFjfm
-	 54d0VKtQ0TwKYQv6La4gS8eAZgP6cHvOwEzeFnMtrF/JBeO5VspQQjB8vI87uF4y4G
-	 kBV2QVdRl1/PyjZBRB8zMklfnGl5F54k0hryYUevRXvocr36DejeT5O5u5jcHYAL09
-	 ncNn57kFAx/fg==
-Message-ID: <sashiko-outbox-254432@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/1] PCI: imx6: Add default max link speed to i.MX95
- driver data
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefan Ghetu" <stefan.ghetu@nxp.com>
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261207150040.2949859-2-stefan.ghetu@nxp.com>
-References: <20261207150040.2949859-1-stefan.ghetu@nxp.com>
- <20261207150040.2949859-2-stefan.ghetu@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 16:09:51 +0000
+	s=k20260515; t=1796659799;
+	bh=QqmmeS/sUHMNycYTrJjTZoUwjHODzK3XQoX+kP9ix9w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LHs18MijDXfuAqCRmqWfziUPHm3QWAfvx3nmnYcoJPwYom/mp+VgozKqomNBTbhuN
+	 I9rHZYuk/HuVAlAK16IG0c56M1UMzzTLTXDyFnVMf1AeO/T69hvTxxbDuWRZppT/x7
+	 L6Eser3x6LP5wgcJdT5z036aOhI7yFcPHYYFrJr1qtBZJ5HxM9w7FEWFQ689xb6uEN
+	 YYNIHwps0zzlhaFV/poVWl38qMul2UO9W+Ac77M8NIJf0JBUST+FD6zf+5o2YrdW7R
+	 u2uPrXfO66Q8AN8VyzpzbybJFzUpi60IJDoI4eMxwA6Y7P/9o7QVCd/0MnU60jEi9+
+	 2b1DLWCQzIMgw==
+Date: Mon, 7 Dec 2026 17:09:56 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Damon Ding <damon.ding@rock-chips.com>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Amin Gattout <amin.gattout@gmail.com>, Sebastian Reichel <sebastian.reichel@collabora.com>, 
+	Michael Riesch <michael.riesch@collabora.com>, Alexey Charkov <alchark@flipper.net>, 
+	Detlev Casanova <detlev.casanova@collabora.com>, Shawn Lin <shawn.lin@rock-chips.com>, 
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
+	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org, linux-iio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+Subject: Re: [PATCH v6 4/5] counter: Add rockchip-pwm-capture driver
+Message-ID: <axbZ5LkpUfREBjRu@monoceros>
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <20261207123026.2491912-5-damon.ding@rock-chips.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,77 +65,59 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="j5wifuzko277it5i"
+Content-Disposition: inline
+In-Reply-To: <20261207123026.2491912-5-damon.ding@rock-chips.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] PCI: imx6: IMX95 Gen3 default contradicts fsl,max-link-speed
-  DT binding
---
 
-commit c4e266d1a1befeca1ece58aaba94544332795481
-Author: Stefan Ghetu <stefan.ghetu@nxp.com>
+--j5wifuzko277it5i
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v6 4/5] counter: Add rockchip-pwm-capture driver
+MIME-Version: 1.0
 
-PCI: imx6: Add default max link speed to i.MX95 driver data
+Hello,
 
-This commit adds a max_link_speed field to struct imx_pcie_drvdata, sets
-it to 3 for IMX95 and IMX95_EP, and uses it in imx_pcie_probe() as the
-default when fsl,max-link-speed is not set in devicetree.
+On Mon, Dec 07, 2026 at 08:30:25PM +0800, Damon Ding wrote:
+> +#include <linux/clk.h>
+> +#include <linux/counter.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/mfd/rockchip-pwm-v4.h>
+> +#include <linux/mod_devicetable.h>
+> +#include <linux/of.h>
+> +#include <linux/platform_device.h>
 
-> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controll=
-er/dwc/pci-imx6.c
-> index 38a59795f98f1..149c1c3a4c155 100644
-> --- a/drivers/pci/controller/dwc/pci-imx6.c
-> +++ b/drivers/pci/controller/dwc/pci-imx6.c
+<linux/platform_device.h> already provides of_device_id, so
+please don't include <linux/mod_devicetable.h>.=20
 
-[ ... ]
+> +#include <linux/regmap.h>
+> [...]
+> +
+> +static const struct of_device_id rockchip_pwm_capture_of_match[] =3D {
+> +	{ .compatible =3D "rockchip,rk3576-pwm-capture" },
+> +	{ /* sentinel */ },
 
-> @@ -1973,8 +1974,11 @@ static int imx_pcie_probe(struct platform_device *=
-pdev)
->  				 &imx_pcie->tx_swing_low))
->  		imx_pcie->tx_swing_low =3D 127;
-> =20
-> -	/* Limit link speed */
-> -	pci->max_link_speed =3D 1;
-> +	/*
-> +	 * Use the SoC default link speed, falling back to Gen1 if none is
-> +	 * provided. The fsl,max-link-speed property can still override it.
-> +	 */
-> +	pci->max_link_speed =3D imx_pcie->drvdata->max_link_speed ?: 1;
->  	of_property_read_u32(node, "fsl,max-link-speed", &pci->max_link_speed);
->  	imx_pcie->supports_clkreq =3D of_property_read_bool(node, "supports-clk=
-req");
-> =20
-> @@ -2183,6 +2187,7 @@ static const struct imx_pcie_drvdata drvdata[] =3D {
->  	},
->  	[IMX95] =3D {
->  		.variant =3D IMX95,
-> +		.max_link_speed =3D 3,
->  		.flags =3D IMX_PCIE_FLAG_HAS_SERDES |
->  			 IMX_PCIE_FLAG_HAS_LUT |
->  			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
-> @@ -2243,6 +2248,7 @@ static const struct imx_pcie_drvdata drvdata[] =3D {
->  	},
->  	[IMX95_EP] =3D {
->  		.variant =3D IMX95_EP,
-> +		.max_link_speed =3D 3,
->  		.flags =3D IMX_PCIE_FLAG_HAS_SERDES |
->  			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
->  			 IMX_PCIE_FLAG_SUPPORT_64BIT,
+Please drop the trailing , after the list terminator
 
-[Severity: Medium]
-Does defaulting IMX95 and IMX95_EP to Gen3 contradict the
-fsl,max-link-speed devicetree binding and break backwards compatibility?
+> +};
+> +MODULE_DEVICE_TABLE(of, rockchip_pwm_capture_of_match);
 
-Documentation/devicetree/bindings/pci/fsl,imx6q-pcie-common.yaml defines
-default: 1 for fsl,max-link-speed unconditionally, and both
-fsl,imx6q-pcie.yaml and fsl,imx6q-pcie-ep.yaml inherit it without
-overriding the default for i.MX95, i.MX94, or i.MX943.
+--j5wifuzko277it5i
+Content-Type: application/pgp-signature; name="signature.asc"
 
-An existing board DTB or overlay that omits fsl,max-link-speed relying on
-the documented Gen1 cap (for instance due to signal-integrity limits)
-would now advertise and negotiate 8 GT/s (Gen3) instead of 2.5 GT/s
-(Gen1).
+-----BEGIN PGP SIGNATURE-----
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207150040.2949=
-859-1-stefan.ghetu@nxp.com?part=3D1
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsW2lEACgkQj4D7WH0S
+/k7uZQf/RxMhFrZrC0f8WIcGL26b/BMLethrhW0OzI07l/R/7tfQre+nV8N+y4it
+/xMcE5TAdjVDSDamGR94E1TsASPAksl3KmbzRHG8XysWjb6YHdmjPeXnRNnwPaWB
+q7xK9wVu/swa4U9SaFAEFgkYXayoHa5IjqiSHf9weYJDm2qlFQq9DN6ANVcFXI3X
+/RUwmNTBe0Y8CQtFgfDtCllxE9MLJF/kJUEvDRzXSSdshHJA6jp1C6P0/v+1XDov
+UZVsAyPso2t1r/orOANrEUmBPI9wIMDAsf5+3tRrdJdr25rEuuDRiFyaxYiPuUaR
+q7i5gBLzbWwrRK4m8JLPzmDiiRvHsQ==
+=FRJL
+-----END PGP SIGNATURE-----
+
+--j5wifuzko277it5i--
