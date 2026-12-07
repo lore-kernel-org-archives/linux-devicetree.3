@@ -1,71 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655762;
-	b=ittK1YMlPDDXvvauc1gDAqFjJ51JG/xEQh9b0aJMjDM28PsYNtf04eT4hsNgqk1zXJVY
-	 TRRhICMKTcZTI5HsH+3MqOeMD2OEybv6Iw+1llPFy8va4/hiMQ9xoHoggtkGaa6nmy6Qn
-	 HAaB4Sb7pMRALt1occhg+FHRH8DNXoMF2o8mbjFOhh2M5uo44SmY69XrWt16dUNiXfu6v
-	 NmFxzK9jfSO2sc3yLoAAh+bCV0WVWwGH06ilndVGIczfcX954RhqGBokVbNUD9fEgJn8l
-	 ShgXImkLJDqbkSmm9jEPvfiOIxRvy2LE5JKywI2eAykMe7LNgZXIfPRpX817raskYVg==
+	t=1796656145;
+	b=IScLqL51iZJ08rRE/miV5GGnc4c4y5JFUXsIo2JBIKQd7qmyhLqXDZ4QYVaT5CTqQKEx
+	 p0rbR079T3Cs4ggmP2Gebv+uu+xB1AF/tyoE1F51c7ugbiFZwOVdplFkxdJWVIK4QSzMv
+	 xEroVCf6BLRgb1g10DqdLmQmKX7zC+DejSM7Gl2baE+XlRaRWPEt91CgAppQJ3r1kgPhd
+	 f/zahNaOIhQbtcgPTi7h3Z+rj3jyzhMT2Nc6LJEvl88ZV5k+g3a3p6GJQdkR5de1D9OB9
+	 2MGzxbyxEEuCx5gwjr8Pj0tJ8JVvxlPZ33eRpon6Ps9DtHEq5CsD3pnGtDSGiiftCEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655762;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
-	bh=kdsKdOFTKSqX2C5MHBF0gsfYJeTXWfE++3kCjQ5C7XE=;
-	b=B+8VpHJmKTa2hzxdznwk0VDzeDFSkezwqV66y4saQ0WQ5MG3bunKIc+kM8z1SWXqgz0N
-	 ei3QliwtJlCBSG4mI5erPETzuP594GVMUXk0mD5rj0FrgMWzHR/8gmNlxyb5IkztYw57G
-	 iKWr4ilr6DZqOB/mQCEuCISJPIqyRmxdrX9JbB/KgW9yBmp1AV8NzUvDxPAjx5xmTiurl
-	 6cC5MZ6f49aDhs5v8b8IEFZvDX0A05jTbEsg5o+/+jmQDz9FDB/JiM0DGzeHFIS98I/xn
-	 +XxCRidzr1VGq5neOXqZjM+pbOu+/FFy5wKrCS9sSH078Jsv6y1LEOsXMwkYd/Tabhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656145;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=DUl7B+B9m7FuBoWHxwCiw0VtXLRpVGPcCbJrp9AlG+A=;
+	b=ntrZxzgvYFx7E2LwYN4fJGJ3Y1KQLfmAlwls+NKAyxV/7+nVreboHzuRJ7h0AUAP4QDV
+	 lbidbfyO3hVMxSA9rXGfDs0dBoFjlEg1CwtmakjlzwLWJ9WpMrniD1zylwXMcAYtV+M2H
+	 YbxZzIxo8BEtF5CLpGrhQ4v+kses3O2bYLHpcS0o81oqAbQS0kICQSOUWTc1sSBCJResh
+	 3HMtMOFmEsKFEobl5Pu7rChAyptAGEMM9YFShbP1cJF+CgnTTlLui93Z2oTikAfuW+I3u
+	 bRKFgnX4Bb83D9W35MqL0k8yBc4EI8EzUehr4wnWIAnecpz46boCutnp8Y95AskLVPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=XUEGoLTq;
-	arc=none smtp.remote-ip=185.136.64.227
-Received: from mta-64-227.siemens.flowmailer.net (mta-64-227.siemens.flowmailer.net [185.136.64.227])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoX6zAlL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE86660A380E
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 15:02:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE86660A380E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D19606A684
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 15:09:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=XUEGoLTq
-Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 20261207150223f1d07a596d000207c8
-        for <devicetree@vger.kernel.org>;
-        Mon, 07 Dec 2026 16:02:23 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=alessandro.zini@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=kdsKdOFTKSqX2C5MHBF0gsfYJeTXWfE++3kCjQ5C7XE=;
- b=XUEGoLTqJ4JmSvCgJmpRKHQUSaT7z1Crkg/e3Bdk1wxm804fH3bYpuuXTQK98MP0h7aRKX
- CfcFNmhCBpEozc//vPNJ6RZetemsJRF2Dh4ciyPWozWP0FfqgwBHie4ZAjsKcO8CSCLW91vu
- vqwp5D5pPiciiVUEw2oJ8In2ux/JGv4bXDShmMrDmYlOL0XjPdiEQAUX3nXkigmOlNMsujiK
- mc3jsglodc1N4MhlT61X6nhcAK1n8aYGauoIbpsBUo3yXkZsvRnMctnGXXbWZcopIDGMgmlx
- FHhEnEj9HIhyeSU7IkmkmWEE2hGZPnGoPTwg/dpLaPcEZPgSky3aXmPw==;
-From: Alessandro Zini <alessandro.zini@siemens.com>
-To: neil.armstrong@linaro.org,
-	jesszhan0024@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	thierry.reding@gmail.com,
-	sam@ravnborg.org,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	Wang Yang <yang.wang-wy@siemens.com>,
-	Alessandro Zini <alessandro.zini@siemens.com>
-Subject: [PATCH v3 3/3] drm/panel: simple: Add support for Goworld TFM19048B panel
-Date: Mon,  7 Dec 2026 16:02:06 +0100
-Message-ID: <20261207150206.561354-4-alessandro.zini@siemens.com>
-In-Reply-To: <20261207150206.561354-1-alessandro.zini@siemens.com>
-References: <20261207150206.561354-1-alessandro.zini@siemens.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoX6zAlL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19C651F00A14;
+	Mon,  7 Dec 2026 15:09:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796656145;
+	bh=DUl7B+B9m7FuBoWHxwCiw0VtXLRpVGPcCbJrp9AlG+A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aoX6zAlLVf+gOq7UYdFBaIGQ1g17oJZNEk8niPplS4UMMwoxQ+Z/lnbbX+5M0sJVu
+	 H/Cisqqv8CSCqkVq9pWxArW2pTpt0dw0PaFwJoHcCnSpuqb8MiIOF2/t7l9m4mWFjd
+	 X8kfni4L2w9qlOYIRRsrX07/oMS7d+JiuWoi02rl+vClysUlcTFzkpfvcdfsjKIVR3
+	 UGXfwCyWfQv0meaWwW4BnaADcJtrLmxt6dOGptWmuDRlcUKD/4I80d/ouVIZQfKzLR
+	 HWwWUQmg04XNVNKxyFeUljQROByPzqyuV7iG6UZ9H0FgXJqXAxabiRWYKLghPPLyY4
+	 E646C3JzSqEdA==
+Message-ID: <sashiko-outbox-254322@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 4/5] arm64: dts: st: add bootph properties for
+ STM32MP23 boards
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Patrice Chotard" <patrice.chotard@foss.st.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-upstream_uboot_properties-v9-4-f5fc541a9629@foss.st.com>
+References: <20261207-upstream_uboot_properties-v9-0-f5fc541a9629@foss.st.com>
+ <20261207-upstream_uboot_properties-v9-4-f5fc541a9629@foss.st.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 15:09:04 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,86 +60,50 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-1327013:519-21489:flowmailer
 
-From: Wang Yang <yang.wang-wy@siemens.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: st: bootph-all splits imx335-en-hog comment in gpiob
+--
 
-Add display timing and panel descriptor for the Goworld TFM19048B LCD
-panel.
-Register the panel in the of_device_id table with the compatible string
-"goworld,tfm19048b".
+commit 7d6b2e190d974e15a10b344826a81e197767b278
+Author: Patrice Chotard <patrice.chotard@foss.st.com>
 
-The module is also known as TFM16701A and TFM17839B, earlier revisions
-with the same timing, interface and outline, so the compatible uses the
-module number and not ILI6150H6, the driver IC of revision A.
+arm64: dts: st: add bootph properties for STM32MP23 boards
 
-The back porches subtract the sync pulse, which the datasheet counts in
-them: the default mode is 1344 x 635 instead of 1345 x 638, the same
-totals as the in-tree startek,kd070hdfld092 and avic,tm070ddh03.
+This commit adds bootph-all properties to stm32mp235f-dk.dts for nodes
+needed during early boot phases, mirroring the U-Boot devicetree
+overlays.
 
-.size is the active area, 154.2 x 85.9 mm.
+> diff --git a/arch/arm64/boot/dts/st/stm32mp235f-dk.dts b/arch/arm64/boot/=
+dts/st/stm32mp235f-dk.dts
+> index 1f9dfa390f19c..3aece5e95a5fb 100644
+> --- a/arch/arm64/boot/dts/st/stm32mp235f-dk.dts
+> +++ b/arch/arm64/boot/dts/st/stm32mp235f-dk.dts
 
-Signed-off-by: Wang Yang <yang.wang-wy@siemens.com>
-[alessandro: module number as compatible, DE flag, datasheet values]
-Signed-off-by: Alessandro Zini <alessandro.zini@siemens.com>
----
- drivers/gpu/drm/panel/panel-simple.c | 33 ++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+[ ... ]
 
-diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
-index fe93f59c1d8ee..f6f637a85e91d 100644
---- a/drivers/gpu/drm/panel/panel-simple.c
-+++ b/drivers/gpu/drm/panel/panel-simple.c
-@@ -2525,6 +2525,36 @@ static const struct panel_desc giantplus_gpm940b0 = {
- 	.bus_flags = DRM_BUS_FLAG_DE_HIGH | DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE,
- };
- 
-+static const struct display_timing goworld_tfm19048b_timing = {
-+	.pixelclock = { 44900000, 51200000, 63000000 },
-+	.hactive = { 1024, 1024, 1024 },
-+	.hfront_porch = { 16, 160, 216 },
-+	.hback_porch = { 20, 159, 159 },
-+	.hsync_len = { 1, 1, 140 },
-+	.vactive = { 600, 600, 600 },
-+	.vfront_porch = { 1, 12, 127 },
-+	.vback_porch = { 3, 20, 22 },
-+	.vsync_len = { 1, 3, 20 },
-+	.flags = DISPLAY_FLAGS_DE_HIGH,
-+};
-+
-+static const struct panel_desc goworld_tfm19048b = {
-+	.timings = &goworld_tfm19048b_timing,
-+	.num_timings = 1,
-+	.bpc = 8,
-+	.size = {
-+		.width = 154,
-+		.height = 86,
-+	},
-+	.delay = {
-+		.enable = 25,
-+		.disable = 25,
-+	},
-+	.bus_format = MEDIA_BUS_FMT_RGB888_1X7X4_SPWG,
-+	.bus_flags = DRM_BUS_FLAG_DE_HIGH,
-+	.connector_type = DRM_MODE_CONNECTOR_LVDS,
-+};
-+
- static const struct display_timing hannstar_hsd070pww1_timing = {
- 	.pixelclock = { 64300000, 71100000, 82000000 },
- 	.hactive = { 1280, 1280, 1280 },
-@@ -5903,6 +5933,9 @@ static const struct of_device_id platform_of_match[] = {
- 	}, {
- 		.compatible = "giantplus,gpm940b0",
- 		.data = &giantplus_gpm940b0,
-+	}, {
-+		.compatible = "goworld,tfm19048b",
-+		.data = &goworld_tfm19048b,
- 	}, {
- 		.compatible = "hannstar,hsd070pww1",
- 		.data = &hannstar_hsd070pww1,
--- 
-2.56.1
+> @@ -206,8 +228,13 @@ phy1_eth1: ethernet-phy@1 {
+>  	};
+>  };
+> =20
+> +&gpioa {
+> +	bootph-all;
+> +};
+> +
+>  &gpiob {
+>  	/* Enable the IMX335 power line */
+> +	bootph-all;
+>  	imx335-en-hog {
+>  		gpio-hog;
+>  		gpios =3D <11 GPIO_ACTIVE_HIGH>;
 
+[Severity: Low]
+This places bootph-all between the comment for imx335-en-hog and the
+subnode itself, making the comment appear to describe bootph-all.
+Moving bootph-all above the comment (with a blank line before the
+commented child node) would keep the comment attached to imx335-en-hog.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-upstream_u=
+boot_properties-v9-0-f5fc541a9629@foss.st.com?part=3D4
