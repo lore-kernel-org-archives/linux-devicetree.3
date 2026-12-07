@@ -1,65 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796627601;
-	b=zh3mMPnYUmUGFsRtvMJUsLYLShT6eeyWt+Cr75WzVKsaJ6lGa305rvTHzV5K57sjutZ5
-	 e5t9Zn+iQ3FXMHvFpxugyzjnhuQgqcjZn0ghYkcI21z0HwQmu1IoU8MappBW78qJTs4Iz
-	 kdn2Q4xqGIYpbt31NbBwR0sTm2G5LdzuvknwDuVOAwRSGjabS+ksaddwxEU/0+hy6PA16
-	 YoMhLOPLhkNZgb7r6EZfSFXz/jykUezAwVIuqH5Oh4JWyXT2eTCOHYTG1OTLhUVseI7Io
-	 o9nCOlZcpUmLsHJB9vMdw1nCPPbzMINq1VnfVyKM+N0gTj1v9M7qMmV1aASLtdu0aTw==
+	t=1796627628;
+	b=mrHc92b6McZePLnhKwrsuYDjNmhoAoQyy8ql7ssiuqRm1syOOQj736YCBuIlzD8YUUoX
+	 VIXJswuGuxCYAPiLhBLod9UNcQU+ieS/BBjBuVixfA5ZnFAcdZ3dh6LN3XdhZbCtDjd46
+	 aWkqKn+S31+aOguqackt6MBUskYYQruvcKg72EHbZN7QbfUfZbo95OArCK5NaUxdWxe5q
+	 6+ARelP3MCl6vS4PfGLvVVHVewa/UHfJFX68RApqNK40mVU2WK83Ll+DI6crtl/t3QrA6
+	 6haKsfTbPlYtRflIFZPfbDO3cwYAS8Tp6JOUDY75aPK3iNkJJSAIHuiJed1O38u+kew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796627601;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=+vyCg55GbUNnJF6a34bvOz1TSwi9n8VUCLei/pZQrKI=;
-	b=F8lC2kCXX8G6hq8heuvPlW6NrkvmXmyCoGLY9NjK35/9QVsxTaNLCMr6gsEXTXYu8Aem
-	 3J3ouhZ0tIMjXrudVLkseT1HZB+zlphablfuX4izNRgcJZdSa1k4MwVjJXEtQOQk743mY
-	 x1KYbGbDYYvD0RECjfY5RI88PtbaQw5RDAq1l5sZtf5FJlEkZZjuLe7cQmuEq+3TWwedm
-	 4XXLE7gzTU2e8T2vCr1vawSq0sR1jHwE8Fc2vantnGAOrYGtC77ZrkXzliRpOoRGXB4cU
-	 m2FbeZnc5y+ZfT0tMD8xvkK8xZ7RlRiQlHyTYZWz8QQaWB/e0EWLEe+IhcgZ3gPvruA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796627628;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=8sMfVWIxhUXJH9Xy/C+5XTESJLC7SGpFD0mQdO/5iP0=;
+	b=BO7nCYwgiDi+al4mMQFwZw3kaSTTMm1BrxIyzsXRyjuc7qpgwIHwm+9aRCihH9U0c/6b
+	 HWVxFeb+3fAByTBGFvLjqiXdJ+//pBk5K2uCfm3/rKqTXkPbNfkQAg8Gxl9M/rflnv7eT
+	 6xwg3Uil3bFunFyFzdsEvTL7seQaP7W3MEYj57GRJGQJ/7VbOE+e3kw2sCBYqeSGsJ6XX
+	 HW9gu2821H8ylB2XkQxhbVxMj5w90kEmRPpLXdu1WfiSuYPbWFVEit886Oj9B5dgHPviT
+	 ISJvSYzcdpxFLn3n1PJyJT5j386L9knOHgpK4Avi3dcDJ+teklQ9SEmBnLkW6tC5t/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=NeT0vPTG;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jmHXDlxt;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Xro8S8L9;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A6C606A31F;
-	Mon,  7 Dec 2026 07:13:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A6C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 538FF606A335
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 07:13:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 538FF606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=NeT0vPTG
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jmHXDlxt;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Xro8S8L9
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76jsmf2839526
+	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 07:13:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	8sMfVWIxhUXJH9Xy/C+5XTESJLC7SGpFD0mQdO/5iP0=; b=jmHXDlxtM7YkyNRN
+	VW2/qR02ChOGaSZL7uNGpTyuYtwYeeQb4BlaGH6aD2m3xrO/zj43FCuqezQwQFQC
+	INMJHxTvAAWy2esmwGVEImtdULyGva0OOOraiu7a0f0xwyYS1ieQ/iPGQKSq3+ri
+	SCHzfY8Yf5OChgMMOIsWFLs62XJFyso2aGQ676kAOIT8nQ6ZRlnTPJN5DsCGQBqN
+	Q8egnudtUYvh+HEQKxok5Q4qaBoviz2T8BLKUMZ+I68CUmIrzMSFe1JIc+aYMXcs
+	yHFj4ZV6LTjmJGFaA9vC0fU9u54bE6XV/YzyGdDcyuyTMOBanoHhP21jHVterY7U
+	xrW0Ww==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbk564y7-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 07:13:47 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0578f1d51so43784115ad.3
+        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 23:13:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796627599;
-	bh=+vyCg55GbUNnJF6a34bvOz1TSwi9n8VUCLei/pZQrKI=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=NeT0vPTGL8O9i/PeA+qcNczjy2V5kTr+RUnMAD7gpxe2IRszxu2ktqF1YYN+u97xy
-	 KJ669071GMJNc/H/lhKzZnNcUrE7RgN9gk/bGKqgw6KZbcHL9vdDciRacP+vuxL4MK
-	 PdnRYQLxrDw3miofXtSR7MsS4+hgQdhv0CEKXODnqqhIZErfMsDubsh9Tu561smuYR
-	 WMLJd+QWgpOEFPsTG8pvR4oq/AdHfYThby30wswXNj1aRU3uHYSt129q3uJuX/2PlB
-	 PUP0xqHhPBajMGi9Jt0iFSpb7DWX1rcDyDCB4l+6OSRdKe/N6RMVG+IMQ0KEODR/y8
-	 KI2TasNewwt6g==
-Received: from [127.0.1.1] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id BE75760349;
-	Mon,  7 Dec 2026 15:13:18 +0800 (AWST)
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
- Ryan Chen <ryan_chen@aspeedtech.com>, 
- Billy Tsai <billy_tsai@aspeedtech.com>, 
- Kyle Hsieh <kylehsieh1995@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261111-ventura2-dts-update-v2-0-bce5b5dafc1f@gmail.com>
-References: <20261111-ventura2-dts-update-v2-0-bce5b5dafc1f@gmail.com>
-Subject: Re: (subset) [PATCH v2 0/5] ARM: dts: aspeed: ventura2: Add ADCs
- and GPIO line names
-Message-Id: <179662759872.3456342.15905012529434428988.b4-ty@b4>
-Date: Mon, 07 Dec 2026 17:43:18 +1030
+        d=oss.qualcomm.com; s=google; t=1796627627; x=1797232427; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8sMfVWIxhUXJH9Xy/C+5XTESJLC7SGpFD0mQdO/5iP0=;
+        b=Xro8S8L9SsGDQhxqTT0K8ENx5IEE3nDtqtg9Wyzhko8mCRjQbJJGXOzva3Oyjjisje
+         VfJOSa++GljRnnJLyOlByMEQNi0t6BExeLG0+jBnkvM5tq8ywuQFlUf2jgmRstIXPflY
+         BSDkoOOQzH+uUSFtDr7TllhfqXFL643rpBbsF15vgWqwhwpvMrF50qdvgBWQZ4gVAe3P
+         CSXdySrMLpgHR09MErciz7oPntvj0YXB/6WFRYwoFbH79wyGkjXAL8w2Do5CI8M3E+lY
+         vfUgYfvxiW4l9os07ML8pt/AlTDLU3xRGDXlpmm7XZ7yqVbUMb1ajJ4wR3AfYnV0Lb2y
+         GW9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796627627; x=1797232427;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8sMfVWIxhUXJH9Xy/C+5XTESJLC7SGpFD0mQdO/5iP0=;
+        b=WzMaf2U9J6sgulwwCSFhhuDVAdb7GS2lr3DbB52/ojbWIw2gHNfDreRZbSGu2ad/Ai
+         Eq3YzaATB8hBPmzTtUMU2pNThi0h54Fc3RzID4J47NgSWrVryBxZjKXtDMgUzJZ4Kqn/
+         9rbKxpgi9l29u1hM9iRp9/chL1Fmmy90ZFqP+VB8M1Ywe/RdiopMt65/H1Wu9K5/KI9l
+         wv3o3/NJpBcTfhU+Wm2nRRWjKjcXPHjVADOhGOLnpp5n5zR37XNU3/H/s8WMfOdgF4tz
+         wolAYfq1YlCSW07hmH6huATS1f9EHWNYjyhHqCkKoMv41eoiYYN7fFgtN43LOh+1/gz/
+         tQGw==
+X-Gm-Message-State: AB4q+uEJS/FogJMgzhVJ23iHwDG7pBIEfBCWp74uR243UGI7jSMQBTqg
+	i0fypmM1vWKZV7enI3XkxopE5+tjshUlYP4bpMd9mRYQkxAu+CLHePAxTJgvfY6DjNbCl+q8W+U
+	au+jzHOFGjmYUd2ZzZv2fLNUhqOKidPRlq6Va4AflvlSv2luDCrd+nCy0aF+tGia4
+X-Gm-Gg: AZFdTZcGSVfUGm0XDZ8QgAdynSwS1nQyzUhRVyFIWh5jkkwXgJuquGjDsCp1xJeAiyq
+	O1I66gd2wL4Y2mz/sM/i0Mwqtrb/1ZqyZn69KHlo80IY5pXK+wKy2nZIvVsltIWTZRMP5kIFddK
+	rcb/gKgy49N5BB7Iy8/yeliuABjmw5HMjnRq9PS8yJiVrir8V1dRBcYZTjXD1z+Y2UfgHqFbGVS
+	5fK6sFpDgF2nV5S5acijU9K5U2/Blnof2r81+YDFkUSGRu1PVs+Eq6RDhZWpoQDTLQk5LRG8TOk
+	4Rmu1hk5Mm1emYHtZ4g0cXhoJBeu5IDIsXHE8A7jZLJuqgprml5pw+dJU3Yu7R9GNAPxsL69Sj9
+	53wDWUMoSoobuFs0if+oC9cMZopThpf8Kyyd+FV2gZi7Ch4dKM2PKJuBEpmSzgRNeQA6eX5lrz3
+	AD7ouWb0xkOpdZcO4wZduLYgKudAPo4yZfpQcSzrDv/4Fi9sGn/RYjALlG7/lHaKaRlt13lu634
+	g==
+X-Received: by 2002:a17:902:dac9:b0:2ed:379:158d with SMTP id d9443c01a7336-2f1ba13a19dmr94324685ad.9.1796627626511;
+        Sun, 06 Dec 2026 23:13:46 -0800 (PST)
+X-Received: by 2002:a17:902:dac9:b0:2ed:379:158d with SMTP id d9443c01a7336-2f1ba13a19dmr94324545ad.9.1796627626047;
+        Sun, 06 Dec 2026 23:13:46 -0800 (PST)
+Received: from [10.149.81.110] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7960dc9sm45494395ad.58.2026.12.06.23.13.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 23:13:45 -0800 (PST)
+Message-ID: <51a965ea-7bfe-4a25-9aa6-e455d6728efa@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 12:43:42 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,24 +115,305 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] arm64: dts: qcom: Add Microsoft Surface Laptop 8th
+ Edition
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261129-mahua-surface-laptop-v4-1-b6ceb31303fd@oss.qualcomm.com>
+ <sashiko-outbox-240571@kernel.org>
+Content-Language: en-US
+From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+In-Reply-To: <sashiko-outbox-240571@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxOCBTYWx0ZWRfX3PAXbt/f+lNL
+ hfum585B+FOIY3aBolteeGk/2O3PBn2pnMIhWHQM6xqcHiVJdbcvQq1MVehTs/hByxfr0z959Tc
+ 0zO7YbIZ5V9LSI1O8b5aiEFhKDrL1k4=
+X-Authority-Analysis: v=2.4 cv=S51MU4sP c=1 sm=1 tr=0 ts=6b165cab cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=zitRP-D0AAAA:8 a=tIWAzGrGmGkS0l6WECgA:9
+ a=QEXdDO2ut3YA:10 a=324X-CrmTo6CU4MGRt3R:22 a=xwnAI6pc5liRhupp6brZ:22
+X-Proofpoint-GUID: j-rOXn9Rz5H_mrr-B-Yb0NrCgmvaCJ0V
+X-Proofpoint-ORIG-GUID: j-rOXn9Rz5H_mrr-B-Yb0NrCgmvaCJ0V
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxOCBTYWx0ZWRfX6Wk2OmTzKhWs
+ gm6YgYu29N5v1iogMg2WsJMvDFM6VBbiLNDKVFk1J71JWywyC/mWUbjzXen93ORLtpTq6RDAYLs
+ F63oF/25T9UvnIsxPkuNhfIj9A5iHS3iBcj/l3JoKs0h4B/d9plaLkoGGv0oWGhGQRf0NzzJgUH
+ Ak8qVbqdMCTBZX8YNe9YkSSk027n/h98pO+OOH4GEBzJx/mYFThSq0ZnXqNzPtI4WKJyLhbMpbz
+ wdFdVtqM7cDe7nBRwlWIpW2oTdskxM/AB7B7TlmnxDdw7RkFzdsA0uRBQqB+D6KLbflfpvXmlsD
+ S8BkFdEIiamsc+774/JpG/Nq8Qj+WOopCK5O1cSdQzJqsjL+qgquOKcC/UEkMX9ktBRKFXFwfjx
+ OggyFo6XTE79XpiiR56CjvIaA0DH1acpYCLaJMsw6v2vAxp0XyZYosWldgEE8K7Zb0fqr/9k3E1
+ WHoN8Tu8R0laIWth1Uw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 phishscore=0 priorityscore=1501 suspectscore=0
+ impostorscore=0 lowpriorityscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070018
 
-On Wed, 11 Nov 2026 14:14:41 +0800, Kyle Hsieh wrote:
-> This series adds hardware description that the Ventura2 devicetree
-> applied from v10 [1] left out. Patches 1-2 add the LTC2305 and ADS1015
-> ADCs. Patches 3-5 name GPIO lines that userspace uses to detect the
-> COMe module and to reset the USB-UART bridges and the 88E1512 PHY.
+On 11/30/2026 12:46 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+
+Thanks, I'll fix these in v5:
+
+> - [High] arm64: dts: qcom: root compatible mismatch breaks
+>    ssam_platform_hub_probe()
+
+the driver match is fixed by a separate patch that is waiting for review 
+[1]. I'll list it as a dependency in the cover letter.
+
+https://lore.kernel.org/all/20261027-surface-laptop-8-sam-compatible-v1-1-022cc782b0f4@oss.qualcomm.com/
+
+> - [Medium] arm64: dts: qcom: re-added L4F0 regulator and stale CoB rail
+>    overrides
+
+will use the schematic names from fbd35c7b770a.
+
+> - [Medium] arm64: dts: qcom: missing qcom,uefi-rtc-info property on
+>    pmk8850_rtc
+
+https://lore.kernel.org/all/awfZQEs2PmbPtcHM@hovoldconsulting.com/
+
+> - [Low] arm64: dts: qcom: legacy RPMh regulator phandle and
+>    regulator-name format
+
+will drop them. I checked on the board that the rails come up at the CoB 
+values.
+
+> --
 > 
-> The LTC2305 ADCs use their internal reference and describe no
-> vref-supply, so patch 1 depends on [2]; without it, dtbs_check reports
-> a missing vref-supply.
+> commit 25f14792a9751d8f7285b0da2eaf22af4fd33acf
+> Author: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
 > 
-> [...]
-
-Thanks, I've applied this to the BMC tree.
-
--- 
-Andrew Jeffery <andrew@codeconstruct.com.au>
+> arm64: dts: qcom: Add Microsoft Surface Laptop 8th Edition
+> 
+> This commit adds the devicetree for the Mahua-based Microsoft Surface
+> Laptop 8th Edition (13.8 inch).
+> 
+>> diff --git a/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13p8.dts b/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13p8.dts
+>> new file mode 100644
+>> index 0000000000000..8bb96cc73ebaa
+>> --- /dev/null
+>> +++ b/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13p8.dts
+>> @@ -0,0 +1,965 @@
+>> +// SPDX-License-Identifier: BSD-3-Clause
+>> +/*
+>> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+>> + */
+>> +/dts-v1/;
+>> +
+>> +#include "mahua.dtsi"
+>> +
+>> +#include <dt-bindings/gpio/gpio.h>
+>> +#include <dt-bindings/input/gpio-keys.h>
+>> +#include <dt-bindings/input/input.h>
+>> +#include <dt-bindings/interrupt-controller/irq.h>
+>> +#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+>> +
+>> +/ {
+>> +	model = "Microsoft Surface Laptop 8th Edition (13.8 inch)";
+>> +	compatible = "microsoft,surface-laptop-8-13p8", "qcom,mahua";
+> 
+> [Severity: High]
+> Does the root compatible string mismatch ssam_platform_hub_of_match in
+> drivers/platform/surface/surface_aggregator_registry.c?
+> 
+> Commit e93536b1fcf7 ("platform/surface: aggregator_registry: Add Surface
+> Laptop 8th Edition") added the match entry with the v1 compatible string
+> "microsoft,surface-laptop-8-13in".  When ssam_platform_hub_probe() calls
+> of_machine_get_match_data(ssam_platform_hub_of_match), it returns NULL
+> for "microsoft,surface-laptop-8-13p8" and fails with -ENODEV, leaving the
+> SAM keyboard, fan, and platform profile devices unregistered.
+> 
+> [ ... ]
+> 
+>> +&rpmh_vregs_b_e0 {
+>> +	vreg_bob1_e0: bob1 {
+>> +		regulator-name = "vreg_bob1_e0";
+>> +		regulator-min-microvolt = <2200000>;
+>> +		regulator-max-microvolt = <4224000>;
+>> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
+>> +	};
+>> +
+>> +	vreg_bob2_e0: bob2 {
+>> +		regulator-name = "vreg_bob2_e0";
+>> +		regulator-min-microvolt = <2540000>;
+>> +		regulator-max-microvolt = <3600000>;
+>> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
+>> +	};
+>> +
+>> +	vreg_l2b_e0_2p9: ldo2 {
+>> +		regulator-name = "vreg_l2b_e0_2p9";
+>> +		regulator-min-microvolt = <1804000>;
+>> +		regulator-max-microvolt = <2904000>;
+>> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+>> +	};
+>> +
+>> +	vreg_l8b_e0_3p3: ldo8 {
+>> +		regulator-name = "vreg_l8b_e0_3p3";
+>> +		regulator-min-microvolt = <3304000>;
+>> +		regulator-max-microvolt = <3304000>;
+>> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+>> +	};
+>> +
+>> +	vreg_l9b_e0_2p9: ldo9 {
+>> +		regulator-name = "vreg_l9b_e0_2p9";
+>> +		regulator-min-microvolt = <2960000>;
+>> +		regulator-max-microvolt = <2960000>;
+>> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+>> +	};
+>> +
+>> +	vreg_l12b_e0_1p14: ldo12 {
+>> +		regulator-name = "vreg_l12b_e0_1p14";
+>> +		regulator-min-microvolt = <1144000>;
+>> +		regulator-max-microvolt = <1144000>;
+>> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+>> +	};
+>> +
+>> +	vreg_l17b_e0_2p4: ldo17 {
+>> +		regulator-name = "vreg_l17b_e0_2p4";
+>> +		regulator-min-microvolt = <2400000>;
+>> +		regulator-max-microvolt = <2700000>;
+>> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+>> +	};
+>> +};
+>> +
+>> +&rpmh_vregs_f_e0 {
+>> +	vreg_s7f_e0_1p32: smps7 {
+>> +		regulator-name = "vreg_s7f_e0_1p32";
+>> +		regulator-min-microvolt = <1320000>;
+>> +		regulator-max-microvolt = <1352000>;
+>> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+>> +	};
+>> +
+>> +	vreg_s8f_e0_0p95: smps8 {
+>> +		regulator-name = "vreg_s8f_e0_0p95";
+>> +		regulator-min-microvolt = <952000>;
+>> +		regulator-max-microvolt = <1200000>;
+>> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+>> +	};
+> 
+> [Severity: Low]
+> This isn't a bug, but the board-level RPMh regulators under
+> rpmh_vregs_b_e0, rpmh_vregs_f_e0, and rpmh_vregs_f_e1 still use the old
+> vreg_<rail>_e<idx>_<voltage> naming format instead of the schematic
+> format (vreg_l2b0, vreg_l8b0, vreg_s7f0, etc.) unified in commit
+> fbd35c7b770a ("arm64: dts: qcom: Unify Glymur/Mahua regulator handles").
+> 
+>> +	vreg_l4f_e0_0p3: ldo4 {
+>> +		regulator-name = "vreg_l4f_e0_0p3";
+>> +		regulator-min-microvolt = <1080000>;
+>> +		regulator-max-microvolt = <1200000>;
+>> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+>> +	};
+>> +};
+>> +
+>> +&rpmh_vregs_f_e1 {
+>> +	vreg_s7f_e1_0p3: smps7 {
+>> +		regulator-name = "vreg_s7f_e1_0p3";
+>> +		regulator-min-microvolt = <300000>;
+>> +		regulator-max-microvolt = <1200000>;
+>> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+>> +	};
+>> +};
+>> +
+>> +&vreg_l7b0 {
+>> +	regulator-min-microvolt = <2790000>;
+>> +	regulator-max-microvolt = <2792000>;
+>> +};
+>> +
+>> +&vreg_l1c1 {
+>> +	regulator-min-microvolt = <832000>;
+>> +	regulator-max-microvolt = <832000>;
+>> +};
+>> +
+>> +&vreg_l2c1 {
+>> +	regulator-min-microvolt = <1144000>;
+>> +	regulator-max-microvolt = <1144000>;
+>> +};
+>> +
+>> +&vreg_l3c1 {
+>> +	regulator-min-microvolt = <890000>;
+>> +	regulator-max-microvolt = <980000>;
+>> +};
+>> +
+>> +&vreg_l4c1 {
+>> +	regulator-min-microvolt = <720000>;
+>> +	regulator-max-microvolt = <720000>;
+>> +};
+>> +
+>> +&vreg_l2f0 {
+>> +	regulator-min-microvolt = <832000>;
+>> +	regulator-max-microvolt = <832000>;
+>> +};
+>> +
+>> +&vreg_l3f0 {
+>> +	regulator-min-microvolt = <720000>;
+>> +	regulator-max-microvolt = <720000>;
+>> +};
+>> +
+>> +&vreg_s9f0 {
+>> +	regulator-min-microvolt = <1900000>;
+>> +	regulator-max-microvolt = <2000000>;
+>> +};
+>> +
+>> +&vreg_l1h0 {
+>> +	regulator-min-microvolt = <832000>;
+>> +	regulator-max-microvolt = <832000>;
+>> +};
+>> +
+>> +&vreg_l2h0 {
+>> +	regulator-min-microvolt = <832000>;
+>> +	regulator-max-microvolt = <832000>;
+>> +};
+>> +
+>> +&vreg_l3h0 {
+>> +	regulator-min-microvolt = <320000>;
+>> +	regulator-max-microvolt = <2000000>;
+>> +};
+>> +
+>> +&vreg_l4h0 {
+>> +	regulator-min-microvolt = <1080000>;
+>> +	regulator-max-microvolt = <1320000>;
+>> +};
+> 
+> [Severity: Medium]
+> Should ldo4 under rpmh_vregs_f_e0 and these 12 CoB rail overrides be
+> dropped?
+> 
+> L4F0 is VDD_LPI_MX, which is controlled by RPMh as an ARC/RPMHPD power
+> domain and was removed across Glymur/Mahua DTs in commit b7ff5f19bb27
+> ("arm64: dts: qcom: glymur: Drop L4F0"); exposing it here as an unused
+> VRM regulator allows regulator late cleanup to disable or misconfigure
+> it.
+> 
+> In addition, the 12 overrides from vreg_l7b0 through vreg_l4h0 revert the
+> consolidated on-SoC peripheral rail voltages in glymur-cob.dtsi back to
+> the stale glymur-crd.dtsi values that commit 6fdce1f4a17b ("arm64: dts:
+> qcom: Consolidate Glymur CoB power grid") replaced, causing
+> qcom-rpmh-regulator to program lower voltages on these on-SoC USB/PCIe
+> PHY, eUSB2 repeater, PLL, TCSR, and DDR/QFPROM rails at probe time.
+> 
+> [ ... ]
+> 
+>> +&pmk8850_rtc {
+>> +	qcom,no-alarm;
+>> +};
+> 
+> [Severity: Medium]
+> Is qcom,uefi-rtc-info missing on pmk8850_rtc?
+> 
+> Commit d3daf22e99cd ("firmware: qcom: scm: Allow QSEECOM on Surface
+> Laptop 8th Edition") enabled QSEECOM on this board to access the RTC
+> offset stored in UEFI variables, and pmk8850.dtsi does not define an
+> offset nvmem cell or qcom,uefi-rtc-info.  Without qcom,uefi-rtc-info
+> here, pm8xxx_rtc_probe_offset() leaves rtc_dd->use_uefi unset, so RTC
+> reads return the raw unadjusted PMIC counter and pm8xxx_rtc_set_time()
+> fails with -ENODEV.
+> 
 
