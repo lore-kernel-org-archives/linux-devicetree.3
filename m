@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658408;
-	b=yvhAX8bT+JLTEt6rKH9Aoc+WXQrdk/GUjB+Dlkq4VAkeFYyca/PKA0obDR2gnv9MfT5S
-	 q8LKr1IqB05uAR5bPPSZeYICQwU9he3nk7P8hU6yzbZ+eKtlDdhsRYGTT+/fruLnwYM6S
-	 qjwrbmTQRuUBV4w4SzU0RR/Eo9PtPueiOz5gIp9W4fmbKRbzw+Jd0TxjmCp3pv6Z2b7v5
-	 AVkYZvO1gJjUWzklMcuXU3ZEJnf9zEjAeFRZGI2CDZM5JdC4QOkDyUmi5QFIgjbkHMd12
-	 2BN1eVG3NZRF3X6P/uIFpK38GjID9+klWAwI3MSO+yybP3sd56Uqe2JtsKlPDI0gAHQ==
+	t=1796658473;
+	b=Q+rmgt8C3kJn5cvrpjGOMF/9v5qub4q0LipN2POYbmZ+nJZNe/mEVcctJaEE0y48S8jO
+	 rq5l7DIsE0ht/3XTNW5cNv6n+FRwZ8LVB3SpNQePCuT3bMtj9kPgMkh5RCTKjjWFXEFAZ
+	 lxL0SKFpGcx8uCx2hxveOCEOOg49esAQyqXcXnTuZhImNgRH6EhlJvIAKOM7mp87DWJDN
+	 WHZtBI7UPDFNgcF8lNCQW+p+Xbgtk4M505odPLwfz+Q+BbFy+CpzwpnWxjrWLGqVzxXZp
+	 eZhd+Zvkqc1ZB74tWmBZOSO9VxHgDzLEexgDvNmtS3I+eitD/jWSczcL5oR93Vkb9Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658408;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=oE94w1IdDxKGGYNx1NQ1IBCOJuTSogvlEl/NMdxcdRw=;
-	b=TaBB9m6CBpexcjpU1ufaju9gH+l+Mv6Csii5j4ni+c3cpfVRufHxIHrqvqiTNwkTx7WE
-	 6VmDNv6OGTrb7EbxbrRUyYbqJaiOKn+DIAdGDYBYZwQpKJNlMKVUov4qCZOwwaaMsb+eV
-	 U7qU6h+h9q2e+k+5pmYDwTEBQmi5OoBjFmQp5ci2+0DyEewygMo4VpN5y0gPsvR8wo+mr
-	 4fk2+gixtUE8dOxZCBFCquelC3XW476r+eabwL+HVRKDYHPNV9wtS+ok440f3jmtp+7bZ
-	 ZrnBR/ROswIvo8KlQmtCrO3r+FOdAuNfltnF8OoN4sdxRKaEP5+LIboSVAaSvPViljA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658473;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=Iy6ukPeVfa+dNCADDTtK3pMnHpgqFsV1uaVGNCFui6U=;
+	b=B2fIvq1K9ncGgp5Qb4UDi3TkL8xfDt+ASgWE2lupGaIlMVHYj5Fek3vgHH4iVdQsuypK
+	 Uxjwm+qq6oeK1B5YohlGJgTQBAelnL7tiT4h3MPtTEpyiy59d3JP2aEpurdNV/UDbCH6N
+	 oHSTwu1DvfOO9i1StX6XYoYW5MKM3s92tqvIM1J1V4Lz0S78czsp10RhU1GdeIgUD4rYQ
+	 MDgb76ATCvanrKTi+PQ6DdvxtdJtmyYJgoWlfDyy78fWHPSsn+R9h1yivFPo2F2SgAM8i
+	 16bla991VxxXWbdMRX8cCEIxebvZRVYEuxxyaf8dfkcWInajq+Jo01vFKtaveuGeLRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+k3kA9U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MMTKE+gV;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E06606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 15:46:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F61606A31D;
+	Mon,  7 Dec 2026 15:47:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F61606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+k3kA9U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB8F1F00936;
-	Mon,  7 Dec 2026 15:46:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658408;
-	bh=oE94w1IdDxKGGYNx1NQ1IBCOJuTSogvlEl/NMdxcdRw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V+k3kA9UeXqEeb+3ivos8/KXcnzlxiTj2x93XBAKmdud5sBtsK4fI3hF2rS9dwGph
-	 RiFC7YavA7Tc4chxe21aHBe3spm2piwdpar6xK9UYCljGYSJuX9J6523QIFTbTSvkS
-	 OfH3uuDuA4r9L/c1gR5iUjAeqT3P3phf1X48+TrdzYMrafRoeB04OhpK3mQgLGgSkV
-	 iqrN/XTn2RbdNEj722tSuBFdrGvfYQi+D8w3JJfmzVLc+IcDix8uYfBciDBjz6FYei
-	 slqzsuxWUQ6poqocUQAp69KmN0XKh6m9S7CAvpu3ASpNLAAz6LdpAKkD9L3ETpKLsN
-	 2RbCrcL6NxtgA==
-Message-ID: <sashiko-outbox-254384@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/6] iio: magnetometer: add PM suspend
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aurelie Fontaine" <aurelie.fontaine@tdk.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-iio-mag-ict1531x-v1-4-e64942d73e49@tdk.com>
-References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
- <20261207-iio-mag-ict1531x-v1-4-e64942d73e49@tdk.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 15:46:48 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MMTKE+gV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796658474; x=1828194474;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=Iy6ukPeVfa+dNCADDTtK3pMnHpgqFsV1uaVGNCFui6U=;
+  b=MMTKE+gVI8KmLJSV0SbSjlWhG8L/WLzWEuTk4MlF1KwjDWMpFoC3pK/d
+   s7Idd9EhHFLawFoBCi7c6dlw0xNn3VdM9Zje/4VUlBgg2W+VuUiM15Rod
+   y0sUDE8b4qfdu7MoHcA2OtPNw0/mjHUxxC9+IIG8YhwSDJx4KhKdand9o
+   oUEKyjpvbOND/8Ghth31BMQ1D+QzoYNg+Rpb6PzFp5T1PEMBXmcCRO0Or
+   75Ovh6rtZF1COHINjRGu6df3pMxfZ01ZDeRuvgWa0P2xy8ZMQ9xocRAun
+   QIew5/M/g0ld92fBenwH0Gq21J3lf5AsnSX4NBcm6ZI2lbWMxoG8Y5lu2
+   g==;
+X-CSE-ConnectionGUID: FobG6lC+Tp+ssgSMSiyj+g==
+X-CSE-MsgGUID: kkAeDwg7Txemr1Gtx/qTjA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5577998"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5577998"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:47:53 -0800
+X-CSE-ConnectionGUID: GVuZbny4RA2Lg+p+/TVyng==
+X-CSE-MsgGUID: j/ePk1tsSm6T3T5cVh4RfA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14523282"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:47:48 -0800
+Date: Mon, 7 Dec 2026 17:47:45 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: r4nd3l8888@gmail.com
+Cc: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Lee Jones <lee@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-input@vger.kernel.org, mfd@lists.linux.dev,
+	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
+	Alex Bee <knaerzche@gmail.com>
+Subject: Re: [PATCH v8 06/10] power: axp20x_battery: Support battery status
+ without fuel gauge
+Message-ID: <axbVIcer-mStKBp2@ashevche-desk.local>
+References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
+ <20261207-axp192-v8-6-26fc6a4890b4@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,174 +91,103 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261207-axp192-v8-6-26fc6a4890b4@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] iio: magnetometer: ict1531x_suspend() does not suspend active
-  IIO triggering
-- [High] iio: magnetometer: UAF of hrtimer trigger data in
-  ict1531x_remove()
-- [Medium] iio: magnetometer: ict1531x_samp_freq_store() leaves chip in
-  pulsed mode
-- [Medium] iio: magnetometer: ict1531x_samp_freq_store() races with
-  iio_disable_buffers()
-- [Low] iio: magnetometer: ict1531x_pm lacks static and uses pm_ptr()
-- [Low] iio: magnetometer: commit message omits ict1531x prefix and PM
-  details
---
+On Mon, Dec 07, 2026 at 01:39:26PM +0100, Molnár Máté via B4 Relay wrote:
 
-commit a8b28103b97b4722b60b6f1994081797fb0f2b6c
-Author: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> Add a "has_fg" flag to indicate that the chip has a fuel gauge.
+> Report battery full status on chips with no fuel gauge using the
+> battery voltage, unless charging is disabled or there is no battery.
 
-> iio: magnetometer: add PM suspend
->
-> Add suspend and resume for power management.
->
-> Signed-off-by: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> Signed-off-by: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+> [Molnár Máté: rebased onto the current driver, which now has per-variant
+>  descriptors and callbacks; dropped the review tags because of the rework;
+>  move the check into a helper, check the charger enable and battery
+>  presence bits, use MICROVOLT_PER_MILLIVOLT, set has_fg on the AXP717]
 
-[Severity: Low]
-Could the subject include the driver prefix (iio: magnetometer: ict1531x:)
-and mention resume as well, and could the commit body explain what the PM
-callbacks do (disabling and re-enabling buffered mode) and why?
+Instead of polluting each patch, just make the summary in the cover letter,
+more review rounds more changes more pollution here.
 
-> diff --git a/drivers/iio/magnetometer/ict1531x.c b/drivers/iio/magnetomet=
-er/ict1531x.c
-> index 82379cd8135c9..d51d99f3db6bb 100644
-> --- a/drivers/iio/magnetometer/ict1531x.c
-> +++ b/drivers/iio/magnetometer/ict1531x.c
-> @@ -550,6 +550,30 @@ static void ict1531x_remove(struct i2c_client *clien=
-t)
->  		iio_sw_trigger_destroy(st->sw_trig);
->  }
+...
 
-[Severity: High]
-Can destroying st->sw_trig in ict1531x_remove() cause a use-after-free of
-trig_info during device removal?
-
-ict1531x_probe() registers indio_dev with devm_iio_device_register(), so
-ict1531x_remove() runs before devres_release_all() unregisters the IIO
-device.  When the device is unbound with the buffer enabled,
-iio_sw_trigger_destroy() frees trig_info in iio_trig_hrtimer_remove(), and
-devm_iio_device_unreg() -> iio_device_unregister() ->
-iio_disable_all_buffers() -> iio_trig_hrtimer_set_state() then dereferences
-freed trig_info in hrtimer_cancel(&trig_info->timer).
-
-Destroying st->sw_trig via a devm action registered before
-devm_iio_device_register() would preserve reverse teardown order.
-
-> =20
-> +static int ict1531x_suspend(struct device *dev)
+> +/*
+> + * Without a fuel gauge, report a battery as full when its voltage is at least
+> + * the recharge threshold. According to the AXP192 datasheet, charging restarts
+> + * when the battery voltage drops below V_rch = V_tgt - 0.1 V.
+> + */
+> +static int axp20x_battery_status_no_fg(struct axp20x_batt_ps *axp20x_batt,
+> +				       int *status)
 > +{
-> +	struct iio_dev *indio_dev =3D i2c_get_clientdata(to_i2c_client(dev));
-> +	int ret =3D 0;
+> +	unsigned int reg;
+> +	int max_uv, bat_uv;
+> +	int ret;
+
+Keep it in reversed xmas tree order. Also I would distinguish mV and µV and use
+SI suffices
+
+	int max_uV, bat_mv, bat_uV;
+	unsigned int reg;
+	int ret;
+
+> +	ret = regmap_read(axp20x_batt->regmap, AXP20X_PWR_OP_MODE, &reg);
+> +	if (ret)
+> +		return ret;
 > +
-> +	if (iio_buffer_enabled(indio_dev))
-> +		ret =3D ict1531x_disable_buffer(indio_dev);
+> +	if (!(reg & AXP20X_PWR_OP_BATT_PRESENT)) {
+> +		*status = POWER_SUPPLY_STATUS_UNKNOWN;
+> +		return 0;
+> +	}
 > +
-> +	return ret;
+> +	ret = regmap_read(axp20x_batt->regmap, AXP20X_CHRG_CTRL1, &reg);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (!(reg & AXP20X_CHRG_CTRL1_ENABLE)) {
+> +		*status = POWER_SUPPLY_STATUS_NOT_CHARGING;
+> +		return 0;
+> +	}
+> +
+> +	ret = axp20x_batt->data->get_max_voltage(axp20x_batt, &max_uv);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* IIO reports the battery voltage in mV */
+> +	ret = iio_read_channel_processed(axp20x_batt->batt_v, &bat_uv);
+
+	ret = iio_read_channel_processed(axp20x_batt->batt_v, &bat_mV);
+
+> +	if (ret)
+> +		return ret;
+
+> +	bat_uv *= MICROVOLT_PER_MILLIVOLT;
+
+	bat_uV = bat_mV * MICROVOLT_PER_MILLIVOLT;
+
+> +
+
+Drop redundant blank line as the below related to the above assignment.
+
+> +	if (bat_uv >= max_uv - 100000)
+
+100 * MICROVOLT_PER_MILLIVOLT ?
+
+	if (bat_uV >= max_uV - 100 * MICROVOLT_PER_MILLIVOLT)
+
+> +		*status = POWER_SUPPLY_STATUS_FULL;
+> +	else
+> +		*status = POWER_SUPPLY_STATUS_NOT_CHARGING;
+> +
+> +	return 0;
 > +}
-> +
-> +static int ict1531x_resume(struct device *dev)
-> +{
-> +	struct iio_dev *indio_dev =3D i2c_get_clientdata(to_i2c_client(dev));
-> +	int ret =3D 0;
-> +
-> +	if (iio_buffer_enabled(indio_dev))
-> +		ret =3D ict1531x_enable_buffer(indio_dev);
-> +
-> +	return ret;
-> +}
 
-[Severity: High]
-Does ict1531x_suspend() leave active IIO triggering running across suspend?
+-- 
+With Best Regards,
+Andy Shevchenko
 
-The attached iio-trig-hrtimer software trigger has no PM callbacks, so
-iio_hrtimer_trig_handler() keeps invoking ict1531x_read_data() after
-ict1531x_suspend() returns.  In single-shot mode (st->odr < 0),
-ict1531x_disable_buffer() is a no-op and ict1531x_read_data() keeps
-starting measurements; in pulsed mode, it keeps issuing I2C bulk reads.
 
-Once the parent I2C adapter suspends, those transfers hit
-__i2c_check_suspended(), triggering dev_WARN("Transfer while suspended")
-and -ESHUTDOWN failures.  Because trig->subirq_chip has no irq_disable or
-IRQCHIP_MASK_ON_SUSPEND, hrtimer firings during noirq suspend can also leak
-trig->use_count and stall triggering after resume.
-
-Calling iio_device_suspend_triggering(indio_dev) before
-ict1531x_disable_buffer() (resuming on error) and
-iio_device_resume_triggering(indio_dev) after ict1531x_enable_buffer()
-would quiesce and synchronize the pollfunc IRQ.
-
-[Severity: Medium]
-Can ict1531x_samp_freq_store() leave the magnetometer in hardware pulsed
-mode through buffer disable and ict1531x_suspend()?
-
-drivers/iio/magnetometer/ict1531x.c:ict1531x_samp_freq_store() {
-	...
-	scoped_guard(mutex, &st->lock) {
-		st->odr =3D odr;
-		if (iio_buffer_enabled(indio_dev) && st->odr >=3D 0) {
-			ret =3D ict1531x_start_pulsed(st);
-			if (ret)
-				return ret;
-	...
-}
-
-When sampling_frequency is changed from a non-zero rate to 0 while the
-buffer is enabled, st->odr becomes -1 without writing
-ICT1531X_MODE_CTRL_MODE_SLEEP.  Later, ict1531x_disable_buffer() checks
-st->odr >=3D 0 and skips putting the sensor to sleep.
-
-Separately, assigning st->odr =3D odr before ict1531x_start_pulsed() succee=
-ds
-leaves st->odr out of sync with the hardware if the write fails.
-
-[Severity: Medium]
-Can ict1531x_samp_freq_store() race with iio_disable_buffers() and leave
-the sensor running in pulsed mode while the buffer is disabled?
-
-CPU0                                CPU1
-iio_disable_buffers()
-  ict1531x_disable_buffer()
-    lock(&st->lock)
-    write MODE_SLEEP
-    unlock(&st->lock)
-                                    ict1531x_samp_freq_store()
-                                      lock(&st->lock)
-                                      iio_buffer_enabled() =3D=3D true
-                                      ict1531x_start_pulsed()
-                                      unlock(&st->lock)
-  currentmode =3D INDIO_DIRECT_MODE   <-- chip left in PULSED mode
-
-iio_disable_buffers() runs postdisable before clearing currentmode, and
-ict1531x_samp_freq_store() only takes st->lock without the IIO mode lock.
-Once currentmode is INDIO_DIRECT_MODE, subsequent ict1531x_suspend() calls
-skip ict1531x_disable_buffer() and leave the chip active.
-
-Guarding ict1531x_samp_freq_store() with IIO_DEV_GUARD_CURRENT_MODE before
-st->lock would serialize it against buffer state transitions.
-
-> =20
-> +DEFINE_SIMPLE_DEV_PM_OPS(ict1531x_pm, ict1531x_suspend, ict1531x_resume);
-
-[ ... ]
-
-> @@ -568,6 +592,7 @@ static struct i2c_driver ict1531x_driver =3D {
->  	.driver =3D {
->  		.name =3D "ict1531x",
->  		.of_match_table =3D of_match_ptr(ict1531x_of_matches),
-> +		.pm =3D pm_ptr(&ict1531x_pm),
->  	},
-
-[Severity: Low]
-Should ict1531x_pm be declared static and assigned with pm_sleep_ptr()?
-
-DEFINE_SIMPLE_DEV_PM_OPS() does not include static, so omitting it creates
-an undeclared global symbol (warning under sparse and W=3D1) and prevents
-dead-code elimination.  Using pm_ptr() instead of pm_sleep_ptr() also keeps
-a reference to the sleep-only ops when CONFIG_PM=3Dy and CONFIG_PM_SLEEP=3D=
-n.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-iio-mag-ic=
-t1531x-v1-0-e64942d73e49@tdk.com?part=3D4
