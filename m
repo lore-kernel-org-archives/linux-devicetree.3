@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796629887;
-	b=acdHE2LQSCigJpyFmZI+fL9y4SojnJrg0S3f7pnpEt/bq34g+QDGobCwsWh3j3QwM/qR
-	 0a5dxGV6wnR5lqoVt+HkDc9YpezK7XZ+ZeyCZPSZQek/wpu46jWAy4X+0oFdVCJ3Qqlnd
-	 XUA+4Zoh1wgRK3zA706hDR4oVF6CQtEgGeVYNQGnRy7sqRfJ3mo3Fncrv2BCpOBVCzA1M
-	 WxXxvMZ5olsyd2sTMukoFYlJ401ZopDH2c9C+e/FttKps8UHkaGlXVk1+WUsfQQGocEfh
-	 rjuXaIKbdAGFwZ/iI8LmW7rL0PuKVwBT+T8cpiux9lehZtsKzyZCOCKzWF8azzuU6xg==
+	t=1796629888;
+	b=HNnwBTSX30f/OSAH5fHHKjEWY5eIU79A0RzZExHoiJDHDiPvtETePoOg8HPD+U8bIwh9
+	 eD5+aOf66jOy7+4L8GeXobzGyoBHMMeHPdJBtbtIfKAUatxaXzefLLL4+P8O21/F42Tua
+	 7AKIzXDs0vHRfb8dgI0x2AUxFkHhH/f7uohRprNvr8TItzMtv/yAcm0MXt0KFaA/4ghBX
+	 5gH0O4iD8k54VaaUY2kWXMIrFnRn/nHB3TBJqHNUVGEZEi0aQDMK2/cC12je8J0CFlMkA
+	 pjyyiQ2zbY0lx/LCdAI47VUa+3p0hP44pVpKMNidFfwpff5CWZnRseB+dsUjJn5ypFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629887;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=bOpZFgprui0p22srSSHySUh1wHQb/h2pKmxrtHYZX4o=;
-	b=LS/8e3TrvWnTPs6B6bgDhOOTvO8FCt8s37P+VxON6rHjCigC+awdoFqCxKA76RBP9F46
-	 Hf6tB7p+7VOPwtK2Fc1RA4bj4YgjcYq+cI451WpMp4PoeONANySJm8gHj6dk2jWNVxG+8
-	 aPUsqBWiP9A/b9pXqkrQV99vZy7BViHcOKipZozsOGJCDb2NnIp70V7S91GaXi9kUMgBX
-	 kn3j7OUusTjUvZzXr7RGdtbdGSr1tcYz3aRBupnOU63XFJD+BSLmtxvDhiYtbfKjdt9I9
-	 xfm1VEj9cmEo5uiE0ISjyJCOyscAX9yEUEz0EGgZv13ACwoWJDDdczsfyBZM7RsnT7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629888;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8mFDfE/EIeLKTsF6v/nW9XWBsgBkEB9thV/oQ4rAW0Y=;
+	b=XgCXRgmiXqDw5reO4EPfQ208BqNo1SssgOl+Cp55vbOwEA1znwx0qLIzWS0i3JHfvOc7
+	 06FDBRB7T49DRWfdBl5efKOX9IY47hl+y+atZQy91a6B8a64t1Oqii8NxIz8DnGVooj6J
+	 FfRSlObf26xoXkb949tfT4ODrelU4gHyfawhmIMNKJ35LGjRzdBI7EkAvkAS7mDeHkbQq
+	 78PdiJ6xA/+ieSSqAv6ms67hirDTS9keI1yrXInFCp026DtyWjAKE/0IBJNXDYsBpMks3
+	 LHjR6yoHiBHXrasytmF8GbvZBgIuwhN8Od8khq1VIQVTxpZNrnyhNIIHc0ocd2RaO7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYXkBGqH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hN/BKPt2";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED582606A31F
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 07:51:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F627606A333;
+	Mon,  7 Dec 2026 07:51:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYXkBGqH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A7231F00A07;
-	Mon,  7 Dec 2026 07:51:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hN/BKPt2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23631F0093B;
+	Mon,  7 Dec 2026 07:51:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796629886;
-	bh=bOpZFgprui0p22srSSHySUh1wHQb/h2pKmxrtHYZX4o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eYXkBGqHo7oo27UszdtSdsi/89gSd5Jn2ATkOs+DyHWxrDV8F2vjPn1tJf7B4mzv/
-	 SMMKFSIDb4+jaLcPT+7l/uD5FaDeLkDq1NnpFWz36nM8CLBOp3QgssDLyhYMvkGfE6
-	 iihiRQypsVLKA/8dLw44SlKKbqH5vaotO8881TTC9N6oD+n25K3BRguK+NvT8zT5L4
-	 V7ABpOxr67s4Ccf44uTl9NZcPSmfGb3QcWvPVxO1hCEgaou3AWfzquU7HgA4vPbWVv
-	 Nk7KmWOgjow8lcNQozenNNjEL9eGEV+/iyqk5kqvCQ9D1V/MGNKlddAdCHYAO3YHIF
-	 5VBYeR2njvWVQ==
-Message-ID: <sashiko-outbox-253512@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] drm/panel: ili7807s: Add WLED supply
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arpit Saini" <arpit.saini@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-wled-supply-series-v2-2-8bec8c11c578@oss.qualcomm.com>
-References: <20261207-wled-supply-series-v2-0-8bec8c11c578@oss.qualcomm.com>
- <20261207-wled-supply-series-v2-2-8bec8c11c578@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 07:51:25 +0000
+	s=k20260515; t=1796629888;
+	bh=8mFDfE/EIeLKTsF6v/nW9XWBsgBkEB9thV/oQ4rAW0Y=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=hN/BKPt2xg5zD9DjOf4F1DIX1xzAtaiEWQr464C6Oe6aM2aSCzYPX/kCuUSWV+UHi
+	 A7scfm6ngJKlPJkFJTjM+zaDuAK34kFg+VqW69TneYKpPGzbxbYBjbhoA6ligxxMmS
+	 Jr8IGB7WNdSwRE554alrclG1RrXEV2ZtduW2sTtqs8ba0v0INCXJAkD5j596rMIM3F
+	 iDjdbHRF8x2S87NBDB6QhWBoLdHwu+JsZ62JsRK1PQVTDAn4BsWdqreCk2VVR8gS2M
+	 GQZMCOjFKdIQue4s9LPqpXsDpqZiBndjeQFDmcxIAFVFq0T1QVcgjJQv17nG3PUYy6
+	 DuCzAaOPiPRjw==
+Message-ID: <48af74e3-f8f0-411c-8e3a-f5311f5edb78@kernel.org>
+Date: Mon, 7 Dec 2026 08:51:21 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,53 +50,81 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 1/5] dt-bindings: nvmem: layouts: add Qualcomm eFuse
+ Ethernet MAC layout
+To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com>
+ <20261204-nvmem-byte-mask-for-split-macaddr-v5-1-13c12a99383f@oss.qualcomm.com>
+ <ff0c4b91-9f49-4531-96e3-f032c9ea850f@kernel.org>
+ <CAPTcHHQ41PZfM2J=zegZc6yDNqRX1KPhLKVzWHDncw6LxWhZvA@mail.gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <CAPTcHHQ41PZfM2J=zegZc6yDNqRX1KPhLKVzWHDncw6LxWhZvA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/panel: ili7807s enables WLED in prepare() instead of
-  backlight lifecycle
---
+On 07/12/2026 08:45, Hongmei Xu wrote:
+> You are right. In v5, nvmem-layout.yaml was missing
+>   - $ref: qcom,efuse-eth-mac.yaml
+> in its oneOf list. With select: false and no explicit $ref from
+> nvmem-layout.yaml, the schema was never selected by dt-validate and
+> the example was not actually exercised.
+> 
+> This these will be fixed in the revised series: nvmem-layout.yaml now
+> includes - $ref: qcom,efuse-eth-mac.yaml in its oneOf, following the
+> same pattern as fixed-layout.yaml and the other layout schemas. With
+> that in place, dt_binding_check now passes cleanly.
 
-commit c05c5b3cdc6a7804a65b4a2c24d16909668c0032
-Author: Arpit Saini <arpit.saini@oss.qualcomm.com>
+That's LLM output you pasted. Sorry, no time for such patches.
 
-drm/panel: ili7807s: Add WLED supply
-
-This commit adds the wled regulator to ili7807s_supplies[] so it is
-enabled and disabled in bulk along with vddi, avdd, and avee.
-
-> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili7807s.c b/drivers/gpu/=
-drm/panel/panel-ilitek-ili7807s.c
-> index 12b491b0bca4c..eba74f2677ed7 100644
-> --- a/drivers/gpu/drm/panel/panel-ilitek-ili7807s.c
-> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili7807s.c
-> @@ -38,6 +38,7 @@ static const struct regulator_bulk_data ili7807s_suppli=
-es[] =3D {
->  	{ .supply =3D "vddi" },
->  	{ .supply =3D "avdd" },
->  	{ .supply =3D "avee" },
-> +	{ .supply =3D "wled" },
->  };
-
-[Severity: Medium]
-Does adding wled to ili7807s_supplies[] power the backlight on too early
-and keep it energized while blanked?
-
-ili7807s_prepare() enables ctx->supplies via regulator_bulk_enable(),
-which schedules all bulk supplies concurrently without ordering.  This
-asserts wled before rail stabilization, ili7807s_reset(), panel init,
-and active video scanout, which can cause power-on flashes or artifacts.
-
-Because ili7807s_bl_update_status() only sends DCS brightness commands
-and ili7807s_panel_funcs has no enable or disable callbacks, blanking
-the backlight or setting brightness to 0 leaves the WLED driver powered
-on while the panel stays prepared, wasting power.
-
-During teardown, wled also remains powered through ili7807s_off() and
-reset assertion in ili7807s_unprepare() until regulator_bulk_disable().
-Requesting wled separately and gating it on backlight (or panel enable
-and disable) transitions would keep it aligned with active display use.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-wled-suppl=
-y-series-v2-0-8bec8c11c578@oss.qualcomm.com?part=3D2
+Best regards,
+Krzysztof
