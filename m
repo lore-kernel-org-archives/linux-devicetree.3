@@ -1,87 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658392;
-	b=lmWi+I64HaUXBj1odqKbwIcLnfjEUpzvdrgBkB6zD5AOKcRMn/tUC6WO/lkmRjaOqRMa
-	 JDpHX2H646y7fknNim30Ml54tSo5BtNoZ2HE5+yecfRkzzNvvfSJ738W5GvC09OFwXwLD
-	 m1FcMFEAdtbcZ2Wr9/zDKMsNDzkFACJ0G6cVA6RNDQzq1zotpuG40martJLioMgh6WKPI
-	 30mA4309tIElfncsw6l+rSud5A8SWvLy2/N277bWD/7EZxfD/6yeYgOhr4p6GgLigq0eQ
-	 7BIzta1sUmyIZbt3e05ooM7BuwZaUhFTiQZuh5Ptc/7PETqrKr41qR5BCEpw8PlnshA==
+	t=1796658408;
+	b=yvhAX8bT+JLTEt6rKH9Aoc+WXQrdk/GUjB+Dlkq4VAkeFYyca/PKA0obDR2gnv9MfT5S
+	 q8LKr1IqB05uAR5bPPSZeYICQwU9he3nk7P8hU6yzbZ+eKtlDdhsRYGTT+/fruLnwYM6S
+	 qjwrbmTQRuUBV4w4SzU0RR/Eo9PtPueiOz5gIp9W4fmbKRbzw+Jd0TxjmCp3pv6Z2b7v5
+	 AVkYZvO1gJjUWzklMcuXU3ZEJnf9zEjAeFRZGI2CDZM5JdC4QOkDyUmi5QFIgjbkHMd12
+	 2BN1eVG3NZRF3X6P/uIFpK38GjID9+klWAwI3MSO+yybP3sd56Uqe2JtsKlPDI0gAHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658392;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=pmcL4v1tGufNoWQ3D69ZsSRcXp/EtixBSZ1b+Fe7iUQ=;
-	b=s9h1fo1/FzTMZxkU6g5wD98u+nXaQNNjydwjI+TyZKEaJO6xvylpMgm0zmWmJwjwnkaP
-	 qYN8uRKsvoCut6ZSYODLABMbCUdVaAARtf856dcwUXdutXPTEGGn9QvBffc61n72cBXZJ
-	 hnp8UyVJ49DrULwm36Lt2NkfJJEBnzwRnzWLteSM0aM//WmlFFRS7pT+7+i1bt9kUYT7K
-	 c0LjhMwjySusF/XbhxegVUuW918+NWBFnjUo/fvWUwQCG/bUpx1nnOERtEwV1CQ3Rr703
-	 LKN0cfEHyzXVVNBSfdSyMqKSEg/xBxXA3xq7T0A68PpOpPYVd+Xz4h+aGVs/aOFvnZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658408;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=oE94w1IdDxKGGYNx1NQ1IBCOJuTSogvlEl/NMdxcdRw=;
+	b=TaBB9m6CBpexcjpU1ufaju9gH+l+Mv6Csii5j4ni+c3cpfVRufHxIHrqvqiTNwkTx7WE
+	 6VmDNv6OGTrb7EbxbrRUyYbqJaiOKn+DIAdGDYBYZwQpKJNlMKVUov4qCZOwwaaMsb+eV
+	 U7qU6h+h9q2e+k+5pmYDwTEBQmi5OoBjFmQp5ci2+0DyEewygMo4VpN5y0gPsvR8wo+mr
+	 4fk2+gixtUE8dOxZCBFCquelC3XW476r+eabwL+HVRKDYHPNV9wtS+ok440f3jmtp+7bZ
+	 ZrnBR/ROswIvo8KlQmtCrO3r+FOdAuNfltnF8OoN4sdxRKaEP5+LIboSVAaSvPViljA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="ogP5L/IQ";
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+k3kA9U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC7E3606A321
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 15:46:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC7E3606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E06606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 15:46:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ogP5L/IQ
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-49d05d51553so23727505e9.2
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 07:46:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796658390; x=1797263190; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=pmcL4v1tGufNoWQ3D69ZsSRcXp/EtixBSZ1b+Fe7iUQ=;
-        b=ogP5L/IQY2wqZ1XQBfnmMla78p65wTOIjRiVp1JHhOkU3fEvLYcoEvmncgLBkrbtP7
-         huXPLP2DLZDm3HuDYoaFu/GX3zl/2BD8FkPMa0PI7V7xVmrhl6tfICOGxfWuoCzwxWSJ
-         K5Dp/qaZLbR2eYei5MNJaeGeWu2ntBt/IcT3ZdiH9hZBZE6lSCRr7xfUZBACptqTn78H
-         4URalqg7l37N2/Izy4yMJ7R8uBJmmDOqbPwzA5J6NwmQPPxTnr7KrzVhjSnZA3QfQH1t
-         PCdVyBo5aFDVMpuDyor/95f8XoeZOLnUJ3zFRwiS4yOFLYzG//pXGV8BPeh4PXdnbDwZ
-         vbfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796658390; x=1797263190;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=pmcL4v1tGufNoWQ3D69ZsSRcXp/EtixBSZ1b+Fe7iUQ=;
-        b=Gl0bm87IifGuY6m19lfFBiwuOhVQF0l5cvc/spfPFWFUvgqJgq1jmkUhNtRS9Lehkp
-         OzIAi49rTcJA4Khd/Q43MAJYn+V6e66rXENB8vBpswvt5bMLamHzwxtZGDxka6RUdpNd
-         3AUAy7gMtqyc52RfNL6mkQjRyPjt/BT+fZnw3pwRnSRSMsy3BY/FYMExrEeOm6oNBsIM
-         JEDXhW07OhxnLJ8hXtUHGyIhDDNMV3SbgUAPGmLARVMZIv2HSXMuVgtPY1yxRIVnvBLf
-         makLrHh8pkYcymRRUnJ4F8ZjhsFYVq5DnHjSAZSiv692H0BzjGBRptci/cjD3nB9WFsO
-         FMYw==
-X-Gm-Message-State: APuU4Z8UJTIJkOe3IWlUmj9+Jr8BOQxkRuasn09cCkCbnC9wlQ2QZXTt
-	Wam8WMlz4HMluitIE4EcNcVSaleJ4E6OYD5X0gDkGtG0toTpAlRCeGoRCA5wRJ4CPjeuOXchlbM
-	vszGly8I=
-X-Gm-Gg: AZFdTZcnUWih/ierYQiAaT11OHA8co5vOi0HbCLiOyHb49VbBy2F+7qV/nE1h+EspcA
-	ECY5WXu4PBywjuYAvMRz7jufMrjpC5sUxVSy5N50xsNeM88ROGNujGbZlWojY50ybS2RXiT4oCv
-	fjLd0/reomdYIX+k5rY7lJxjJobmwpcthWZR+K1mP9evmr8iz9FsO0eZT9CcZLJ9+SPTcYi9AgJ
-	pI2cFk6QmFYVrqIj8vIx1B71coi9a6Ip3E6/DjMiNpcJ0t/rbLZ1eXuOexPxs4GjatTDAVwyEfz
-	xmvUh/TrMU+bJCgI7RrkOV+vQuYSkX0r5COJD2iosPJ+fgDGCLbymAsMYqY95h+IRZ9AwFPipvs
-	UKSGWxsQXdxdZhFgHIzY+hWMTAWsZrORjCVFUfnEenZ48roVWg7qvHpSCxbOj+9Ha0Tni0BR3jZ
-	bKhZKvquWbdKD5xUFYpKIrjiex/3tA2odKdhGEVwejz2DaXtetN3GGdV7nxLBmJ3RzKXEa/axqP
-	SUizLvbkRduEvVuV6OMqfpl6YKlATFqLlkhFQ9Sh6dN+SNl8GmdqARc2XV8DRtMsnPzsJcz9Qt5
-	koNt9WCdJLZ2IC7lYNADb3oo+XYv6RsJj0bjO27IxGAJsei0CKS8C0FN
-X-Received: by 2002:a05:600c:3510:b0:4a4:fc8c:cfd9 with SMTP id 5b1f17b1804b1-4bbeb8e0e88mr196841445e9.25.1796658390080;
-        Mon, 07 Dec 2026 07:46:30 -0800 (PST)
-Received: from [127.0.1.1] (82-230-44-19.subs.proxad.net. [82.230.44.19])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bbea2a0484sm306915845e9.11.2026.12.07.07.46.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:46:29 -0800 (PST)
-From: Alexandre Mergnat <amergnat@baylibre.com>
-Subject: [PATCH v2 0/3] Add the MT8196 GPU temperature sensor
-Date: Mon, 07 Dec 2026 15:46:19 +0000
-Message-Id: <20261207-mtk-mfg-thermal-v2-0-794816882aa8@baylibre.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+k3kA9U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB8F1F00936;
+	Mon,  7 Dec 2026 15:46:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796658408;
+	bh=oE94w1IdDxKGGYNx1NQ1IBCOJuTSogvlEl/NMdxcdRw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=V+k3kA9UeXqEeb+3ivos8/KXcnzlxiTj2x93XBAKmdud5sBtsK4fI3hF2rS9dwGph
+	 RiFC7YavA7Tc4chxe21aHBe3spm2piwdpar6xK9UYCljGYSJuX9J6523QIFTbTSvkS
+	 OfH3uuDuA4r9L/c1gR5iUjAeqT3P3phf1X48+TrdzYMrafRoeB04OhpK3mQgLGgSkV
+	 iqrN/XTn2RbdNEj722tSuBFdrGvfYQi+D8w3JJfmzVLc+IcDix8uYfBciDBjz6FYei
+	 slqzsuxWUQ6poqocUQAp69KmN0XKh6m9S7CAvpu3ASpNLAAz6LdpAKkD9L3ETpKLsN
+	 2RbCrcL6NxtgA==
+Message-ID: <sashiko-outbox-254384@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/6] iio: magnetometer: add PM suspend
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aurelie Fontaine" <aurelie.fontaine@tdk.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-iio-mag-ict1531x-v1-4-e64942d73e49@tdk.com>
+References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
+ <20261207-iio-mag-ict1531x-v1-4-e64942d73e49@tdk.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 15:46:48 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,72 +59,174 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAMvUFmsC/2WOy27DIBREf8W661IBsS8lq/5HlAWPS0wb4hSIl
- Sjyv5fY3XU50syZ84RCOVKBffeETHMscbq0IN86cKO5nIhF3zJILlEIMbBUv1kKJ1ZHysmcmQ6
- 9Uc6pDzQEbXXNFOJ9JR6OWy43+0WuvjB/jUw/t3ZVtxpYU4i5KaVY911A7FF7rflgd9pLJ5EbM
- Xjl0dt+4KH3FpUT8KKPsdQpP1b9WaywzXTH/5nOgnFGHIUiiUFz+WnN4xxtpvf2DcdlWX4BDOF
- yXw8BAAA=
-X-Change-ID: 20261115-mtk-mfg-thermal-9f4a7cc786ae
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-pm@vger.kernel.org, Alexandre Mergnat <amergnat@baylibre.com>, 
- Moudy Ho <moudy.ho@mediatek.com>
-X-Mailer: b4 0.16.0
 
-No mainline driver reports the temperature of the MT8196 GPU, so a
-thermal zone cannot throttle the GPU when it heats up. This series
-takes the temperature that the GPUEB, the microcontroller managing
-the GPU power and frequency, reports to the kernel, and makes it a
-thermal sensor that a device tree thermal zone can use.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] iio: magnetometer: ict1531x_suspend() does not suspend active
+  IIO triggering
+- [High] iio: magnetometer: UAF of hrtimer trigger data in
+  ict1531x_remove()
+- [Medium] iio: magnetometer: ict1531x_samp_freq_store() leaves chip in
+  pulsed mode
+- [Medium] iio: magnetometer: ict1531x_samp_freq_store() races with
+  iio_disable_buffers()
+- [Low] iio: magnetometer: ict1531x_pm lacks static and uses pm_ptr()
+- [Low] iio: magnetometer: commit message omits ict1531x prefix and PM
+  details
+--
 
-The usual way to get this temperature would be to extend the driver of
-the SoC thermal controller (LVTS) to its GPU sensors. This series uses
-the value that the GPU firmware reports instead, because the firmware
-already reads these sensors. Any read clears the flag that marks a new
-measurement, so this flag cannot be shared by two readers: a read by
-one makes the other miss that a new measurement is there. A prototype
-Linux reader of these sensors often found the flag already cleared
-without having read it. On the test board, the value that the firmware
-reported stayed within one degree of the average of these sensors.
+commit a8b28103b97b4722b60b6f1994081797fb0f2b6c
+Author: Aurelie Fontaine <aurelie.fontaine@tdk.com>
 
-Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
----
-Changes in v2:
-- Drop the <linux/mod_devicetable.h> include from gpueb_thermal.c (Uwe)
-- Link to v1: https://patch.msgid.link/20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com
+> iio: magnetometer: add PM suspend
+>
+> Add suspend and resume for power management.
+>
+> Signed-off-by: Aurelie Fontaine <aurelie.fontaine@tdk.com>
 
----
-Alexandre Mergnat (2):
-      pmdomain: mediatek: mfg: Expose GPU temperature
-      thermal/drivers/mediatek: Add GPUEB thermal driver
+[Severity: Low]
+Could the subject include the driver prefix (iio: magnetometer: ict1531x:)
+and mention resume as well, and could the commit body explain what the PM
+callbacks do (disabling and re-enabling buffered mode) and why?
 
-Moudy Ho (1):
-      dt-bindings: power: mt8196-gpufreq: Add #thermal-sensor-cells
+> diff --git a/drivers/iio/magnetometer/ict1531x.c b/drivers/iio/magnetomet=
+er/ict1531x.c
+> index 82379cd8135c9..d51d99f3db6bb 100644
+> --- a/drivers/iio/magnetometer/ict1531x.c
+> +++ b/drivers/iio/magnetometer/ict1531x.c
+> @@ -550,6 +550,30 @@ static void ict1531x_remove(struct i2c_client *clien=
+t)
+>  		iio_sw_trigger_destroy(st->sw_trig);
+>  }
 
- .../bindings/power/mediatek,mt8196-gpufreq.yaml    |  4 ++
- drivers/pmdomain/mediatek/Kconfig                  |  1 +
- drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c       | 29 ++++++++++++
- drivers/thermal/mediatek/Kconfig                   |  9 ++++
- drivers/thermal/mediatek/Makefile                  |  1 +
- drivers/thermal/mediatek/gpueb_thermal.c           | 51 ++++++++++++++++++++++
- include/linux/soc/mediatek/mtk-mfg.h               | 13 ++++++
- 7 files changed, 108 insertions(+)
----
-base-commit: f66469d9905b39d2c260a15d7d6db450f4db67c1
-change-id: 20261115-mtk-mfg-thermal-9f4a7cc786ae
+[Severity: High]
+Can destroying st->sw_trig in ict1531x_remove() cause a use-after-free of
+trig_info during device removal?
 
-Best regards,
---  
-Alexandre Mergnat <amergnat@baylibre.com>
+ict1531x_probe() registers indio_dev with devm_iio_device_register(), so
+ict1531x_remove() runs before devres_release_all() unregisters the IIO
+device.  When the device is unbound with the buffer enabled,
+iio_sw_trigger_destroy() frees trig_info in iio_trig_hrtimer_remove(), and
+devm_iio_device_unreg() -> iio_device_unregister() ->
+iio_disable_all_buffers() -> iio_trig_hrtimer_set_state() then dereferences
+freed trig_info in hrtimer_cancel(&trig_info->timer).
 
+Destroying st->sw_trig via a devm action registered before
+devm_iio_device_register() would preserve reverse teardown order.
+
+> =20
+> +static int ict1531x_suspend(struct device *dev)
+> +{
+> +	struct iio_dev *indio_dev =3D i2c_get_clientdata(to_i2c_client(dev));
+> +	int ret =3D 0;
+> +
+> +	if (iio_buffer_enabled(indio_dev))
+> +		ret =3D ict1531x_disable_buffer(indio_dev);
+> +
+> +	return ret;
+> +}
+> +
+> +static int ict1531x_resume(struct device *dev)
+> +{
+> +	struct iio_dev *indio_dev =3D i2c_get_clientdata(to_i2c_client(dev));
+> +	int ret =3D 0;
+> +
+> +	if (iio_buffer_enabled(indio_dev))
+> +		ret =3D ict1531x_enable_buffer(indio_dev);
+> +
+> +	return ret;
+> +}
+
+[Severity: High]
+Does ict1531x_suspend() leave active IIO triggering running across suspend?
+
+The attached iio-trig-hrtimer software trigger has no PM callbacks, so
+iio_hrtimer_trig_handler() keeps invoking ict1531x_read_data() after
+ict1531x_suspend() returns.  In single-shot mode (st->odr < 0),
+ict1531x_disable_buffer() is a no-op and ict1531x_read_data() keeps
+starting measurements; in pulsed mode, it keeps issuing I2C bulk reads.
+
+Once the parent I2C adapter suspends, those transfers hit
+__i2c_check_suspended(), triggering dev_WARN("Transfer while suspended")
+and -ESHUTDOWN failures.  Because trig->subirq_chip has no irq_disable or
+IRQCHIP_MASK_ON_SUSPEND, hrtimer firings during noirq suspend can also leak
+trig->use_count and stall triggering after resume.
+
+Calling iio_device_suspend_triggering(indio_dev) before
+ict1531x_disable_buffer() (resuming on error) and
+iio_device_resume_triggering(indio_dev) after ict1531x_enable_buffer()
+would quiesce and synchronize the pollfunc IRQ.
+
+[Severity: Medium]
+Can ict1531x_samp_freq_store() leave the magnetometer in hardware pulsed
+mode through buffer disable and ict1531x_suspend()?
+
+drivers/iio/magnetometer/ict1531x.c:ict1531x_samp_freq_store() {
+	...
+	scoped_guard(mutex, &st->lock) {
+		st->odr =3D odr;
+		if (iio_buffer_enabled(indio_dev) && st->odr >=3D 0) {
+			ret =3D ict1531x_start_pulsed(st);
+			if (ret)
+				return ret;
+	...
+}
+
+When sampling_frequency is changed from a non-zero rate to 0 while the
+buffer is enabled, st->odr becomes -1 without writing
+ICT1531X_MODE_CTRL_MODE_SLEEP.  Later, ict1531x_disable_buffer() checks
+st->odr >=3D 0 and skips putting the sensor to sleep.
+
+Separately, assigning st->odr =3D odr before ict1531x_start_pulsed() succee=
+ds
+leaves st->odr out of sync with the hardware if the write fails.
+
+[Severity: Medium]
+Can ict1531x_samp_freq_store() race with iio_disable_buffers() and leave
+the sensor running in pulsed mode while the buffer is disabled?
+
+CPU0                                CPU1
+iio_disable_buffers()
+  ict1531x_disable_buffer()
+    lock(&st->lock)
+    write MODE_SLEEP
+    unlock(&st->lock)
+                                    ict1531x_samp_freq_store()
+                                      lock(&st->lock)
+                                      iio_buffer_enabled() =3D=3D true
+                                      ict1531x_start_pulsed()
+                                      unlock(&st->lock)
+  currentmode =3D INDIO_DIRECT_MODE   <-- chip left in PULSED mode
+
+iio_disable_buffers() runs postdisable before clearing currentmode, and
+ict1531x_samp_freq_store() only takes st->lock without the IIO mode lock.
+Once currentmode is INDIO_DIRECT_MODE, subsequent ict1531x_suspend() calls
+skip ict1531x_disable_buffer() and leave the chip active.
+
+Guarding ict1531x_samp_freq_store() with IIO_DEV_GUARD_CURRENT_MODE before
+st->lock would serialize it against buffer state transitions.
+
+> =20
+> +DEFINE_SIMPLE_DEV_PM_OPS(ict1531x_pm, ict1531x_suspend, ict1531x_resume);
+
+[ ... ]
+
+> @@ -568,6 +592,7 @@ static struct i2c_driver ict1531x_driver =3D {
+>  	.driver =3D {
+>  		.name =3D "ict1531x",
+>  		.of_match_table =3D of_match_ptr(ict1531x_of_matches),
+> +		.pm =3D pm_ptr(&ict1531x_pm),
+>  	},
+
+[Severity: Low]
+Should ict1531x_pm be declared static and assigned with pm_sleep_ptr()?
+
+DEFINE_SIMPLE_DEV_PM_OPS() does not include static, so omitting it creates
+an undeclared global symbol (warning under sparse and W=3D1) and prevents
+dead-code elimination.  Using pm_ptr() instead of pm_sleep_ptr() also keeps
+a reference to the sleep-only ops when CONFIG_PM=3Dy and CONFIG_PM_SLEEP=3D=
+n.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-iio-mag-ic=
+t1531x-v1-0-e64942d73e49@tdk.com?part=3D4
