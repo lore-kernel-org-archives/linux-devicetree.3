@@ -1,110 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633283;
-	b=QIx0t55hsanKaBnVkRLFDU4QhQX69Au3TtKUFYhxT524M1ZQxwXd5YN6rsXMkggvNkJp
-	 cUKq71npOv9EcrUa2esrQ64xDIO+hHcxQPaC639dqfmPhzDtF4E9hmYQGS9twdr1XDtaq
-	 NuUAadz+G4JolagDkpOSkcwZroppQdlodoBgRjj6/6DhwTbHBqWYDBfYz+0+Qe3ROpxkf
-	 D58WW2gFFc/08RQcMCNWGJrRq3psBuxzkK4WpIDcASPsYGJNIm6Y3AXMG2GLRfFIXC4Ld
-	 8JLiUqPSWIQKHDa+R6n6ZzHe+KyiFq+zdDMyiychoGrp0Vf5If3rPLYDJU/Y+IvlByw==
+	t=1796633289;
+	b=fjklB66b5h9PQRjZzTjJd7PKOq7xE5OO/6ixQJsEIJegak1YaJPUglrHN+Yz4ij7T7s3
+	 /u6o5QsOdjl0/cOmxmZZ5TwfLV0YIoz3siyWWg8FRB/NBGsj8lzcArS9jfttWlXMbNuWs
+	 z8VEnKYOW1mr1Vh3WKQpguhCJINUe6gy4C9Mm0THMbkBqY6KFBjgHYzxcwZybFS/pnxgx
+	 XlXjbNFFTTLk+LyjVlGceagqQoZyzs1jfqJDTGqXAaBwV9lX19l7dGySmdiIJZN/LOwHH
+	 oWbHOHFiV/0QiBGUb9rb1uILaOnq7bRK3CsbHB0lrFW67OeRNtdSIxM482M30D2Zzpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633283;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=XmV6ttF6w3xZdg4zTmaHw5lPl31BTcaqsFjEiNUdQoo=;
-	b=melLlgGJgbhzLIzSUlcIriodkgM82NHWKa84eFz2G4IQvd6Vp+ut4pbfdrWDbVZAwQg7
-	 41HSQ7cowP4h3bzoJsc2/GYW14/e1Hnt+e/iyfRYCpt8UallP49e5E3M6XS+obMgYOV+B
-	 5yAS+mz6eA+D2PYb7bpF0WfFQEN+lkKeAJmot5tp5nUmsFC/GpUg62vk4wDFymTyVmURS
-	 7S26T4pq9yrOnLC7VkQeQ+74EKOEUwzSJ2w9yAseAmuzIRNqg7Bj8QtGFzgSjaE3NgaHH
-	 M5SEEBh/5QkK2Q6eARPUuKeniKqaOwFXTz/fufEkjhMxUJGF6rcAIrKLHhWpkoTAoLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633289;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=hoiMpkpAdrWzxwHrTboi/HenTwVwZGF2Y/iCGTrZZ9g=;
+	b=5OZJ1pZ6n1ClFLR1FHhxqXdXBa13xm6WgMhBdP2o4OLsXZfgMuH6mXjqmIG/iWRlF58d
+	 fq3R1KkgM9QUUk272dGX0sHzPyxO3EYUngE6FfxF9wL9rmer3kg6FXVg8SsP74vAP2Zmu
+	 qMjzHom4cjof55KXk81XWGbtT7VJkJhX/Nz1VpheL/1RUY2y4O2RFbtB9YecUun0mKCQj
+	 XOSFTSv/WIvI3j8p6Xa46XrHgMCrw5k4YmiL3U1PW/jrwYpV6XNUDYz/mrazLFBJKPkLg
+	 12DQtUGz2WEHoNxkaIot8sHk5JAs8C/qzuuC+7IX7ifBk/8X/pcT4fbMvtgNKmyGjSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HZirtcz+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZZxZ3y3l;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=af3EDdSc;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5DA606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 08:48:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD5DA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A97F6606A31F
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 08:48:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A97F6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HZirtcz+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZZxZ3y3l
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76k7dp2322184
-	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 08:48:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	XmV6ttF6w3xZdg4zTmaHw5lPl31BTcaqsFjEiNUdQoo=; b=HZirtcz+b1o4cjWr
-	m2RPE6PVcbIKEnpAjKXRJf9x/e4GMHWZS35F7hzmBAlruhdwJcR0udaDQVMAJHl/
-	Yf6Ng14pEp8AGWJHAqTNY1RPMklJR20qEndwmrnz/u/ppoDUpcJGePgTDTrQ7lb4
-	LRzm7hLh+p+WQF19VhSks6DafcxZfm2nCeNGueqC9fP1726D+YcRKL3v6lMQKXQe
-	2XYJ5akqC8yAAYX/iDNJxjBY1/EI1zHYZBkdoR1caIWnG/auGUnnJzbPquN7emAa
-	44UQIpAzmImVmxvmxGcNky7tuPG9ma0nwkhVT/VbvRHKU6awAfpM7TUi/Dg/1j4g
-	cFrI0A==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjs6k1m-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 08:48:01 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b57ee0749fso2723782a91.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 00:48:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=af3EDdSc
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c52748f6330so312171066b.1
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 00:48:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796633281; x=1797238081; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XmV6ttF6w3xZdg4zTmaHw5lPl31BTcaqsFjEiNUdQoo=;
-        b=ZZxZ3y3l6KG3lrbvcYJTmWPYgXtg/N/hxg5q6Kq8jaE450rn1RR4F7IOZE59yjsbxo
-         1bWt1lZ+xzIhVkR8N1n9Cp+ir7TXiU3F4keILlXakx9MTc7uLgXs6EiJjbQnfYD3JNBZ
-         nWm4FdjVhtIVjrVFydTl1fzLCOCRa/GBfA/BhNSgUXAB53s9kmmxk1vwerxlep1HoYEu
-         AC7A7C1JXqH4igmU6Zf9OnPwAGJzwcD9e9ZYpN0r/h8MC02ag9blikT8eJGIVSxwhP3l
-         rTxaKAqEb7gvaQHlcfKam52Z6ziyQdCU/WGet5wgv84ft53A3EEgUDqo44744hoCsuWe
-         X45w==
+        d=fairphone.com; s=fair; t=1796633286; x=1797238086; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=hoiMpkpAdrWzxwHrTboi/HenTwVwZGF2Y/iCGTrZZ9g=;
+        b=af3EDdScy171PJA+AX7z4xbDR/wK521VqTFxlHBUD9BKTXJ+XaKUGPzERX8fzkkFWv
+         ci6Y5oM8kmEVMl7TJnowsGRl3RydILUJ5RGRG9kRzKRgN39Z1qEyz+wM50LAF1sdlDjN
+         K0/ZFJoDe/Mqh+gkCPRMkAUb9/EfA0/wPzpI1nzWBcZcV1bTwioBb2qp1FoKyVVA549I
+         zxyL09/hVwJWBIvT8t6WSTOdkwC2E+DMhKf5gW0E0Lj5ETCKyFtuZlsnbIexxValUPSR
+         C0E6/pD55HpPV0SDa3B91RSTPcMDDHp+MgTzVBEjU8MUQEoVJ/ZHv8al76/F23mI/Ys1
+         R+kA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796633281; x=1797238081;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XmV6ttF6w3xZdg4zTmaHw5lPl31BTcaqsFjEiNUdQoo=;
-        b=idzCInNGg3awiYE3V5w6wcO/1qXmhV2EP9kgW4LBBfvogd3nBSpNkQ7MY8lgPmcNc6
-         2IQBxewp55WPTy0pcS3AlBE1NyZMS/63SNaJfdLhww7EwPVz8yL4yRxrT8Rw9oiEZlR6
-         TbUrJq3WYK3esXsgpp7eDSBs7EH/cs4+09AwoBDt9FKl2PbVaH2lZ4i77jNb0fDEL8jQ
-         HLiL6XYg6I193Vl4piO2ySM97aMj7hkigOc3lGLn+iQ54Jb+HoYrIg0QOrnqgNpgg4DG
-         DhpZkt49EBfexB9UpgJ+i/t5hKCTgfzEIIZkeR3BKOLHdiYJ1Z7XLx2abc4iUct4ANCL
-         EcBA==
-X-Forwarded-Encrypted: i=1; AL+hErG1GH1YYB69sVrdheqXYNFwatUTb5PGSnbuyqlq+W4TaifNHWZ6pr/ywOmkBesKFH8T1vndU7JHMh3A@vger.kernel.org
-X-Gm-Message-State: AB4q+uHo3nH3ilgCrHtHIWj2VKnwxJfyIvPwJJ3scpeeSJM1QHQfNC6y
-	FFNOuqH+Xa2Q/M1idMg5wfnJy0I/V+DSuHC/lskOs5vtChXNCTpY209dobMV6+zA5gprObg8C0B
-	/wT/2Sa3p5HfYxuMHaxCeLPDChdDjhPJWJN7UmknS24e+W46fhUU/uiZSEwMh2qsp
-X-Gm-Gg: AZFdTZf5HnrMILG2PniI5CZlb7i8htR6Cz4+86qBrHnNwJXiqeInXSvUMr1T5Dga2PT
-	6oRh+aNcp2QvLTrZlaw48m18LhNtvn8+oJPywh1JFq9G/vwdSnsKtJqlEVpiBm9Mifrhuzr7yKc
-	JkmxRI0L3Ih2oSFCDBpP2KL5wSnkkx26nIodOg8XGJW7hT8RMTO7A9oAl69CbdYLrkuZP35lVo/
-	H+FGCV0+mqVLEeff5rynL5stMMIpqf4ciM0Eci/oY1RAw/SMrhkRpJ8IiNM2cYeyOSTUaxgNQ26
-	MOu2ZZDCbIHDVmxQXbMKPlzlaLzsUz1Lh/TMWASLmeP69m/gkLwDnfKI72LNk84h8bwTcRLsedK
-	SXu2ryVnEBJZhrz161L5JtebYIAt0CGjOriVVnjT6yDEdxFIW+gGIHFyiVinlKFiuJu/xOXWDqR
-	w2pt0GacwLg1YZ6FQTRXh9OSZkbT0v+8/PUw==
-X-Received: by 2002:a17:90b:1844:b0:3b1:bf11:c65 with SMTP id 98e67ed59e1d1-3b5e0537a12mr8402746a91.1.1796633280876;
-        Mon, 07 Dec 2026 00:48:00 -0800 (PST)
-X-Received: by 2002:a17:90b:1844:b0:3b1:bf11:c65 with SMTP id 98e67ed59e1d1-3b5e0537a12mr8402723a91.1.1796633280404;
-        Mon, 07 Dec 2026 00:48:00 -0800 (PST)
-Received: from [192.168.2.85] (mx-ll-171.5.52-41.dynamic.3bb.co.th. [171.5.52.41])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1341ef1d2sm1738085b3a.8.2026.12.07.00.47.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 00:48:00 -0800 (PST)
-Message-ID: <81493247-8102-49fd-8e55-91a8d78cfec2@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 09:47:54 +0100
+        d=1e100.net; s=20260707; t=1796633286; x=1797238086;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=hoiMpkpAdrWzxwHrTboi/HenTwVwZGF2Y/iCGTrZZ9g=;
+        b=WmBcODmH61XOVVXhJENTmDd0vcpCCL+N4k55XIQe/Xjt6aKs9x4EfSMkGE9Tm9A6te
+         l85UOHg4ehAx5gvBSXIbIXju/WHJipDJ2SCBKeOnVrS3ycAMWDW7E4UtiJPxHXZ7fFVK
+         dm+U0j+ebrzc4ewtgdvoiJshJHKsq+LJfvUI5J/A5rtQpVbRg7pzmVVot7aE6Y67QENX
+         494wJIL74hKE5MJW/5sAptL1bF0KuxYlp3C5kWSFdmsN0uzsFiE+SwQp1IareCanNJJh
+         /J4WkSGWqv2bUyJ/gEJk5mzL3My7+WvJ5QXSWU7f28x1d9dfzf508k0YHbLFnDTF5Qvb
+         X3Iw==
+X-Forwarded-Encrypted: i=1; AL+hErElXMnMnIeoHl+h6M3WVEa4P5lrF6/ftR3ePW3nZ4QNbhlr95BB42xbIX5XAjoPr1ZsSySmKtOynE/5@vger.kernel.org
+X-Gm-Message-State: APuU4Z9NCDv2tby4okPv7mY0VtTRZKZ1ZD7oJrxG/mG4mtQTYev5oiZk
+	ibAmD6aGT86iNpgqRKMzBv40B9ZS+Q4x72HZpoyM6zOztIFZ2CENlzpLHOwFfOvSo68=
+X-Gm-Gg: AZFdTZfxoRANQBnUmP3kE0DMiYla6cQ+3RZJ+D7zNxcW9UMgN2t2BNridHHoVZKMdyk
+	+qAAoJgfSHqmEmERPYWKc7jaaJukkPkG5V7O+PZBVnJpE9J1o54L7P0Ezj42RwploxhZtWXHIQy
+	UDsYp5mb6GJKCpkL5NV66o/q/EHO1OlVqni23nzSUOXpFN8CXFhIPd6uQAELk/M5zxF8f/NSi7x
+	aMUY3aqJuQVeKgaE0N+W6borRYlTQEbYaYbVuWU4U4xIffoJKZ9JghEnUcpNfTjmipYm3XvP94j
+	FtZRfb/aNjiVAfZlMtJu6JmzEEbrcPp6Cdy0tJryYmydMggIvbMLyQdbwZCeXTTpjo31/0FLkjY
+	Ly1vxl3Nqg0YBQdrl7YlxRijULJHG0XlOagdRePkjMvg4WNl4xnbkufn1xuf50C14OG5MrtyKAm
+	2oz/Ck//RxxxIyG8qi3A3pYRZ946yIxD8epQVs/dccUKMeenbXYU4RqTiXS/e9078gncCxFTvC7
+	Ht+U0qH6/yHml7HsKX5suSahzRm6K1IDdmfJXU/erDiQisUqZtO3tHbBpDlqT5zY70SS4dA02kN
+	hKQbJ3KaUazAHqMtd5kEvMensLddfJkNEuortgTbd6zOO3xVXmXc+0G8RVPytYOqIHLzdM6sTQC
+	yPz9h9kU=
+X-Received: by 2002:a17:906:9f87:b0:c49:cdc8:10cf with SMTP id a640c23a62f3a-c52624bf94bmr556351066b.40.1796633286148;
+        Mon, 07 Dec 2026 00:48:06 -0800 (PST)
+Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b42fe31sm402940666b.60.2026.12.07.00.48.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 00:48:05 -0800 (PST)
+From: Luca Weiss <luca.weiss@fairphone.com>
+Date: Mon, 07 Dec 2026 09:48:02 +0100
+Subject: [PATCH v2] arm64: dts: qcom: kodiak: Elite-ify LPASS macros
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,139 +92,235 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/8] drm/msm/hdmi: Add support for PM OPP table
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-        linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
-        vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
- <20261207-drm-msm-hdmi-eliza-v2-4-844fad3d958d@oss.qualcomm.com>
- <sashiko-outbox-253340@kernel.org>
-From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <sashiko-outbox-253340@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNCBTYWx0ZWRfX8vD2QPQ7A6dF
- a2m8s+v8i9G/YH1iJFm9Yz9LV0napIRCH4Fq1p5o+XE/b4T5e30TTKzAx7LXr5jGYctbJy/Uf+O
- yapnnWawjdeLojumcH0JIuysvZJg/OHQjC3ZEmxbKjNUgSFoyXn0NvxJWYoT0fClyFDSiXfBFVC
- HefIozxgAnF+dpXJbw5gSJ0QpF2IXmrdhXyqJLB48N0DUOeAt2dOVlQfjxjXLdqzSTnxAp010BE
- vM4Z5FYdcvw9X+98tomHE2HHdBqfmrUTP9VUieoINOmZTVZMVhRAiSfCJvDzvjY6H5x4pUGOOi4
- TAIO5dd1W34tWm+PJOvhpf82tTpqkQ7g/e2K3Y+KZ0RuStbri8zK3y9vbHutV+xAM5mkDIDoZRs
- lUChSYHqSNtHw2w3TMQZ81zCX3b5OyX9L1ndi3VgD+CTtjXMe+nKlbcpxLR/0nG+nO9elTUgFHw
- sZNHpsVOLScsxyo4exw==
-X-Authority-Analysis: v=2.4 cv=OqzaWC/t c=1 sm=1 tr=0 ts=6b1672c1 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=xlTNmU7augWXnt7T9n0q3A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=CSO7eA40MHfkX17a4eQA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNCBTYWx0ZWRfXyR8hx5zvS3rw
- dW4L9qaqLdv8F7s+duGIIvUQPG0ohFVKqnvqTLqSEjkwKqcFZmyp+Djb7yMHvbfMc8ZdnNHEZ4r
- o2CFgaEk9JtIbLE7gMOTJc14xan+0VE=
-X-Proofpoint-ORIG-GUID: tPWfE8JLpLt21oTuHRVAYfHjU4a1WJeO
-X-Proofpoint-GUID: tPWfE8JLpLt21oTuHRVAYfHjU4a1WJeO
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 suspectscore=0 lowpriorityscore=0
- spamscore=0 clxscore=1015 bulkscore=0 phishscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070024
+Message-Id: <20261207-kodiak-elite-macros-v2-1-88f61106b11c@fairphone.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32OwQ6CMBBEf4Xs2TVtBTSe/A/joZStrArFthIM4
+ d8t6NnjJDPvzQSBPFOAYzaBp4EDuy4FtcnANLq7EnKdMiihSlEohXdXs74jPTgSttp4F9DmVBh
+ 5KGy505CWvSfL40o9X745vKobmbigfg1Pz1fSxW8NKh0IjWtbjsesozHiopRK5LAgGg7R+ff6c
+ 5Dr4u+lQaLE/LAvS6mNVHtxspp937iOtskCl3meP3/H8nX9AAAA
+X-Change-ID: 20260522-kodiak-elite-macros-f4e5c185f63a
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, cros-qcom-dts-watchers@chromium.org
+Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ Luca Weiss <luca.weiss@fairphone.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796633285; l=8020;
+ i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
+ bh=kU01QVW722+eql2W8FKUUW4qomu7YpkS3WCrsC3+pOA=;
+ b=GyMJbB0BwDuy+Xf31NJNq5GjnqYK64QX+yJjhMLkzEuMyqX+ARP/OisG1FrKunDPe3ZFTwLY+
+ ipwii+ju7uWD6zxE6Y4yDhDOQnIuJle6mcMf0ejKF0i+jXl2fCE1qwv
+X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
+ pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 
-On 07/12/2026 06:18, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] drm/msm/hdmi: leak OPP vote on error in
->   msm_hdmi_clk_prepare()
-> - [Medium] drm/msm/hdmi: ignored dev_pm_opp_set_rate() error in
->   msm_hdmi_clk_prepare()
-> - [Medium] drm/msm/hdmi: unbalanced clk_disable_unprepare() in
->   atomic_post_disable()
-> --
-> 
-> commit 9449dbb5b148ba1908675275afe1569fadbaf3aa
-> Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> 
-> drm/msm/hdmi: Add support for PM OPP table
-> 
-> This commit wires up PM OPP table support for the MSM HDMI driver using
-> the "extp" clock, replacing clk_set_rate() with dev_pm_opp_set_rate() in
-> msm_hdmi_clk_prepare() and dropping the OPP vote in
-> msm_hdmi_clk_unprepare().
-> 
->> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
->> index 760d4721b2015..655ca0598eea9 100644
->> --- a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
->> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
-> 
-> [ ... ]
-> 
->> @@ -30,9 +31,10 @@ static int msm_hdmi_clk_prepare(struct drm_bridge *bridge)
->>  
->>  	if (hdmi->extp_clk) {
->>  		DBG("pixclock: %lu", hdmi->pixclock);
->> -		ret = clk_set_rate(hdmi->extp_clk, hdmi->pixclock);
->> +
->> +		ret = dev_pm_opp_set_rate(&hdmi->pdev->dev, hdmi->pixclock);
->>  		if (ret)
->> -			DRM_DEV_ERROR(dev->dev, "failed to set extp clk rate: %d\n", ret);
->> +			DRM_DEV_ERROR(dev->dev, "failed to set OPP rate: %d\n", ret);
-> 
-> [Severity: Medium]
-> Should msm_hdmi_clk_prepare() return ret here instead of falling through
-> when dev_pm_opp_set_rate() fails?
-> 
-> If OPP lookup or required-opps scaling fails, ret is overwritten by
-> clk_prepare_enable() and msm_hdmi_bridge_atomic_pre_enable() proceeds to
-> power up the HDMI PHY and enable HDMI TX without the required domain
-> voltage corner or pixel clock rate.
-> 
+Due to initial kodiak/sc7280 bringup being done for Chrome platforms,
+some Chrome-specific bits still remain in kodiak.dtsi, like the clocks
+and power-domains for the LPASS RX/TX/WSA/VA macros.
 
-No, that's not a fatal error.
+Move them to sc7280-chrome-common.dtsi and put Elite (q6afecc)
+equivalents in its place. The qcs6490-audioreach.dtsi file can also drop
+deletion of power-domains properties then.
 
->>  
->>  		ret = clk_prepare_enable(hdmi->extp_clk);
->>  		if (ret) {
-> 
-> [Severity: Medium]
-> Does the error path for clk_prepare_enable() leak the OPP vote set by
-> dev_pm_opp_set_rate()?
-> 
-> When clk_prepare_enable() fails, msm_hdmi_clk_prepare() returns without
-> calling dev_pm_opp_set_opp(&hdmi->pdev->dev, NULL), and the
-> err_clk_prepare path in msm_hdmi_bridge_atomic_pre_enable() does not call
-> msm_hdmi_clk_unprepare().
-> 
-> Because HPD holds a runtime PM reference (and genpd restores cached
-> performance states on runtime resume anyway), the shared domain rail stays
-> pinned at an elevated voltage corner while HDMI is off.
+This follows previous commits moving Chrome-specific configuration to
+the correct file, leaving kodiak.dtsi for Elite and
+qcs6490-audioreach.dtsi for AudioReach.
 
-ack
+No functional change intended. The clock-output-names property will now
+exist for both Chrome and AudioReach devices but this shouldn't have any
+relevant effect. And WSA macro clocks weren't added to Chrome because I
+don't believe this would've ever worked given it already referenced
+q6afecc and the nodes were originally added during AudioReach bringup.
 
-> 
->> @@ -62,8 +64,10 @@ static void msm_hdmi_clk_unprepare(struct drm_bridge *bridge)
->>  	struct hdmi_bridge *hdmi_bridge = to_hdmi_bridge(bridge);
->>  	struct hdmi *hdmi = hdmi_bridge->hdmi;
->>  
->> -	if (hdmi->extp_clk)
->> +	if (hdmi->extp_clk) {
->>  		clk_disable_unprepare(hdmi->extp_clk);
->> +		dev_pm_opp_set_opp(&hdmi->pdev->dev, NULL);
->> +	}
->>  }
-> 
-> [Severity: Medium]
-> Can this trigger an unbalanced clk_disable_unprepare() on hdmi->extp_clk?
-> 
-> msm_hdmi_bridge_atomic_post_disable() calls msm_hdmi_clk_unprepare()
-> outside its if (hdmi->power_on) check:
-> 
+Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+---
+Changes in v2:
+- Rebase on linux-next
+- Link to v1: https://patch.msgid.link/20260522-kodiak-elite-macros-v1-1-487661ac1270@fairphone.com
+---
+ arch/arm64/boot/dts/qcom/kodiak.dtsi               | 48 +++++++++++++---------
+ arch/arm64/boot/dts/qcom/qcs6490-audioreach.dtsi   |  6 ---
+ arch/arm64/boot/dts/qcom/sc7280-chrome-common.dtsi | 38 +++++++++++++++++
+ 3 files changed, 67 insertions(+), 25 deletions(-)
 
-Pre-existing issue
+diff --git a/arch/arm64/boot/dts/qcom/kodiak.dtsi b/arch/arm64/boot/dts/qcom/kodiak.dtsi
+index 10e9a5279ed6..0372e65d3481 100644
+--- a/arch/arm64/boot/dts/qcom/kodiak.dtsi
++++ b/arch/arm64/boot/dts/qcom/kodiak.dtsi
+@@ -2712,14 +2712,18 @@ lpass_rx_macro: codec@3200000 {
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&lpass_rx_swr_clk>, <&lpass_rx_swr_data>;
+ 
+-			clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>,
+-				 <&lpass_aon LPASS_AON_CC_TX_MCLK_2X_CLK>,
++			clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_CLK_ID_TX_CORE_NPL_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+ 				 <&lpass_va_macro>;
+-			clock-names = "mclk", "npl", "fsgen";
++			clock-names = "mclk",
++				      "npl",
++				      "macro",
++				      "dcodec",
++				      "fsgen";
+ 
+-			power-domains = <&lpass_hm LPASS_CORE_CC_LPASS_CORE_HM_GDSC>,
+-					<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
+-			power-domain-names = "macro", "dcodec";
++			clock-output-names = "mclk";
+ 
+ 			#clock-cells = <0>;
+ 			#sound-dai-cells = <1>;
+@@ -2765,14 +2769,18 @@ lpass_tx_macro: codec@3220000 {
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&lpass_tx_swr_clk>, <&lpass_tx_swr_data>;
+ 
+-			clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>,
+-				 <&lpass_aon LPASS_AON_CC_TX_MCLK_2X_CLK>,
++			clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_CLK_ID_TX_CORE_NPL_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+ 				 <&lpass_va_macro>;
+-			clock-names = "mclk", "npl", "fsgen";
++			clock-names = "mclk",
++				      "npl",
++				      "macro",
++				      "dcodec",
++				      "fsgen";
+ 
+-			power-domains = <&lpass_hm LPASS_CORE_CC_LPASS_CORE_HM_GDSC>,
+-					<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
+-			power-domain-names = "macro", "dcodec";
++			clock-output-names = "mclk";
+ 
+ 			#clock-cells = <0>;
+ 			#sound-dai-cells = <1>;
+@@ -2816,8 +2824,8 @@ lpass_wsa_macro: codec@3240000 {
+ 			compatible = "qcom,sc7280-lpass-wsa-macro";
+ 			reg = <0x0 0x03240000 0x0 0x1000>;
+ 
+-			clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>,
+-				 <&lpass_aon LPASS_AON_CC_TX_MCLK_2X_CLK>,
++			clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_CLK_ID_TX_CORE_NPL_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+ 				 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+ 				 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+ 				 <&lpass_va_macro>;
+@@ -2889,12 +2897,14 @@ lpass_va_macro: codec@3370000 {
+ 			compatible = "qcom,sc7280-lpass-va-macro";
+ 			reg = <0 0x03370000 0 0x1000>;
+ 
+-			clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>;
+-			clock-names = "mclk";
++			clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
++			clock-names = "mclk",
++				      "macro",
++				      "dcodec";
+ 
+-			power-domains = <&lpass_hm LPASS_CORE_CC_LPASS_CORE_HM_GDSC>,
+-					<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
+-			power-domain-names = "macro", "dcodec";
++			clock-output-names = "fsgen";
+ 
+ 			#clock-cells = <0>;
+ 			#sound-dai-cells = <1>;
+diff --git a/arch/arm64/boot/dts/qcom/qcs6490-audioreach.dtsi b/arch/arm64/boot/dts/qcom/qcs6490-audioreach.dtsi
+index c1867711298b..037a5f6c030a 100644
+--- a/arch/arm64/boot/dts/qcom/qcs6490-audioreach.dtsi
++++ b/arch/arm64/boot/dts/qcom/qcs6490-audioreach.dtsi
+@@ -11,8 +11,6 @@
+ #include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
+ 
+ &lpass_rx_macro {
+-	/delete-property/ power-domains;
+-	/delete-property/ power-domain-names;
+ 	clocks = <&q6prmcc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+ 		 <&q6prmcc LPASS_CLK_ID_TX_CORE_NPL_MCLK  LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+ 		 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+@@ -33,8 +31,6 @@ &lpass_tlmm {
+ };
+ 
+ &lpass_tx_macro {
+-	/delete-property/ power-domains;
+-	/delete-property/ power-domain-names;
+ 	clocks = <&q6prmcc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+ 		 <&q6prmcc LPASS_CLK_ID_TX_CORE_NPL_MCLK  LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+ 		 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+@@ -48,8 +44,6 @@ &lpass_tx_macro {
+ };
+ 
+ &lpass_va_macro {
+-	/delete-property/ power-domains;
+-	/delete-property/ power-domain-names;
+ 	clocks = <&q6prmcc LPASS_CLK_ID_VA_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+ 		 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+ 		 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
+diff --git a/arch/arm64/boot/dts/qcom/sc7280-chrome-common.dtsi b/arch/arm64/boot/dts/qcom/sc7280-chrome-common.dtsi
+index debf62baec9b..5b25501484fa 100644
+--- a/arch/arm64/boot/dts/qcom/sc7280-chrome-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sc7280-chrome-common.dtsi
+@@ -67,11 +67,49 @@ &lpass_hm {
+ 	status = "okay";
+ };
+ 
++&lpass_rx_macro {
++	power-domains = <&lpass_hm LPASS_CORE_CC_LPASS_CORE_HM_GDSC>,
++			<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
++	power-domain-names = "macro",
++			     "dcodec";
++
++	clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>,
++		 <&lpass_aon LPASS_AON_CC_TX_MCLK_2X_CLK>,
++		 <&lpass_va_macro>;
++	clock-names = "mclk",
++		      "npl",
++		      "fsgen";
++};
++
+ &lpass_tlmm {
+ 	/delete-property/ clocks;
+ 	/delete-property/ clock-names;
+ };
+ 
++&lpass_tx_macro {
++	clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>,
++		 <&lpass_aon LPASS_AON_CC_TX_MCLK_2X_CLK>,
++		 <&lpass_va_macro>;
++	clock-names = "mclk",
++		      "npl",
++		      "fsgen";
++
++	power-domains = <&lpass_hm LPASS_CORE_CC_LPASS_CORE_HM_GDSC>,
++			<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
++	power-domain-names = "macro",
++			     "dcodec";
++};
++
++&lpass_va_macro {
++	clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>;
++	clock-names = "mclk";
++
++	power-domains = <&lpass_hm LPASS_CORE_CC_LPASS_CORE_HM_GDSC>,
++			<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
++	power-domain-names = "macro",
++			     "dcodec";
++};
++
+ &lpasscc {
+ 	status = "okay";
+ };
+
+---
+base-commit: 43e43ba26bd6085bf63c91fb6ea07fb4195b43ce
+change-id: 20260522-kodiak-elite-macros-f4e5c185f63a
 
 Best regards,
-Krzysztof
+--  
+Luca Weiss <luca.weiss@fairphone.com>
+
