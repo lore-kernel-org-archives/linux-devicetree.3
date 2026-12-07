@@ -1,56 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652510;
-	b=2QxVFq3rSa8D+SxFRcV5g1BVG6mdZ4kSin/VzBhsHNMPG0kFzvMTnsyUAiWSWONM3jFB
-	 ZMmmNtL6nP3DiKTvTtSMJ30y7kx/KDD72kC9xdoelpyYQ2HZdf3YktzWXXT6M4/MqcsEA
-	 G0NqZuQkbPMlH55P46mMGnR1KRlQd90TvNT1OlLr2qMzjbBWL8zaCh5fKJbcW9uO+kB9A
-	 bm64kA9YpsW+hfOh+My+McPhwZJZpf8Y86hlOHKgotnFqp3lfnSLwfR3+OvChQtalR/+5
-	 ji/fKqVODiyWPAYNVLIFnaB9Yu1jKlFtElsWFvGzSkF4LEgfECAZalH/6u0PSGQzXSQ==
+	t=1796652597;
+	b=JhYU9fxvMSrpQiJ1ZXtvNmhho1chaz2itzEzXUCvzeHsahs+4FCsf5H7a1s0Zm63CZc0
+	 cGVUAr21qSzvoesvktqUaMMfBP4GMcOVnpDFw62TvXfIn1N22NewpjScQB+jPQ5W6qmHb
+	 GRtIjgtmIKn3CLnRqjlTqBTYHWhNXrqOsXyLgW7iCuBq4wZX2DyEhKGekKE7YW2p3z8/j
+	 aMoox0XOCukRqrT9JQncPEFC4N+kHSDJ1dZsfPo3+bea/OIv1VcaWmNkxX0pJizhtoT+T
+	 zCcW025pGILPdGO+4JC7TXEVDFF7UUrmBYn5j7EMV+6ns4YMneg7KYwx3vX3bBdgsww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652510;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MyTiXExyPgUnggVwd2JraiCU0tyYkVzRMX9sRjyKZBg=;
-	b=zTQ5OrR68KYe4OOM/I0QMLffwhkjq3PIphR/gfSf/soTgbO3KiNd6t+Dnngr4y/ED9RG
-	 hPR+xmtXZK3O7G76x0IT8W0Br0GYdKpqw2CCjchDA19Fs7FslPArW82VfutYnVJwzdv5o
-	 B9eKCJi20uepBkxstwvAlo7xxslveRqahRn7sR/m0bXXagkBTUkQRLrQJA+EaoRJ+xuy4
-	 lQH/sk2FNIvfAG2rKAoajUqH24TNzpqhtVENrmMg5Qs/drvWOqLEcwW+orXTNjh6SWZ7p
-	 oGOnXyzAifA1Ymms8FDmFlqGvccwhrFZ2El3fPlAxla15u7izv//h+5NdVWWseMkOyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652597;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=k6ay5iwvKKOVD7N6KrrYeD9gXNge4RgrbYSKPMCyzRA=;
+	b=GiXYajB6kdots/l2ihulNldFxuDrJcA0u0Up/1Vu3RYEu33LECvRya3kRW3t7CajjcU2
+	 FuoIxjux4YaI95+QoVKej3ScwGXwd83gGqOeR8SxYoZuQDHh7Qb26keMIT12Fxotgxd5q
+	 Xm4mwu8hk29l2xhAoqehJ+Gdyuq3aHBMQ51ittA7df/4z+m01Czgh3HTnOvjyJIvNjAsx
+	 9iNSPom96vkU7p/og/JeE58P2ypPyf13DrcRvXrlc1uR9IMGwiaPr4eObiLhUEyHUUSON
+	 10PyUENcFVB7MoINtOHCcNp5O8KZk8NFeaaUKrniE9I43Jj75uUVmHiAz8mVsMRs0wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGsTZvQ2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FfKGTKCK;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD982606A326;
-	Mon,  7 Dec 2026 14:08:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB840606A332
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 14:09:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB840606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGsTZvQ2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F9E01F00A07;
-	Mon,  7 Dec 2026 14:08:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796652510;
-	bh=MyTiXExyPgUnggVwd2JraiCU0tyYkVzRMX9sRjyKZBg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YGsTZvQ2uQMc+eVdq4V7u9g4rhqp0zEoz+Pvr6nYc2jte057NDGQ14fpb6e5y66eR
-	 mxMVH0Pm/lVC75hyQz3zm+JcMjX4kq/ViXOYPGX9P7GTInM1sqxaWcTHPNpiVEhICe
-	 g5dK6aMqnmdV9lu46QBoX4AccGndgDBcYJChZnLmKUOfMz3G/N2eHkDqlYIx0SbnkU
-	 pLGEEfsObVnaztyasqi9t/3f6laR2mx69mwWeumYN4wbGB2yxtEQa2oC5VRQLmggrY
-	 EHGN7SKK48gJYwkfzs9qnQyn7SgMtZd0twebCv7ijSgoRholME2Q01bHRVbdXI0e7B
-	 8006NJ0G1R82g==
-Message-ID: <sashiko-outbox-254204@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 4/5] counter: Add rockchip-pwm-capture driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Damon Ding" <damon.ding@rock-chips.com>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261207123026.2491912-5-damon.ding@rock-chips.com>
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207123026.2491912-5-damon.ding@rock-chips.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 14:08:29 +0000
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FfKGTKCK
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a9be758734so2768137f8f.1
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 06:09:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796652595; x=1797257395; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=k6ay5iwvKKOVD7N6KrrYeD9gXNge4RgrbYSKPMCyzRA=;
+        b=FfKGTKCKyqEgEV5q8AI4uGUbZ4r18Ltd7fNiEjyGnt169l1qVoDL5QYQzk9HgO12HB
+         J5sZs9KjAH5fIN7DI3d3Poafl3NzM3+mom//Shfhczg174FA0byYhSobwMYPVO/TFIN1
+         nzLChGWh48l/whB7S1LYzoLzQ60P/El9k8w0i95x2sVadgqGHrNzrG2xXOyka2gMXBMc
+         IdIcRjBM5hrHZ2t8gnlDHjMBl0PBvgcK2lQCwnitcnN4QxS1JcGz84UsfM5lBiF5aXFt
+         /Dn6QiWZ31QCAwmAPh+Mbibo2epBps/0kQgdB4H/cvTgUjs613wMGwmz90UhW3CZJaZB
+         QGEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796652595; x=1797257395;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=k6ay5iwvKKOVD7N6KrrYeD9gXNge4RgrbYSKPMCyzRA=;
+        b=rC68hanVIqbIGre1dVUs9OhYYmMyzHbJQQUW1dU+Ycqym3nYkh2JLyRZ2rKF6u7Vf9
+         4IXwiVkaLxPRbwYyNw2NbV7jH6CLUF6mqzc61NQNQNqQKDQN/cdszYEGXRZaIzVMHsxI
+         iX+OQCc+S+6Cup3UE0IykrRrkQv5NQxfuSjXT4PZo6BQ9fZl7J60n+1jm4BaVeAm/nDk
+         Fmuk0FV7h8U6q3YjZ4RKZ8B8LG7bu6nRXrvQUGHFoyZ1VE9QaK/WuGWkaJSr8/x6Hh89
+         82QcN2b3QrLklQykWsZws/7Fb7VvXHHb8g69BfKrB8nMjNnxJL7JBF3PLn6gG6peVmH3
+         ZeLg==
+X-Forwarded-Encrypted: i=1; AL+hErEudDFJ355GVMbqYgy/FlORhXJSWwEJLeg13sT7eUso8fc9Sf3w5wzSTuuChHSYkhIA7kjvq7zU65oL@vger.kernel.org
+X-Gm-Message-State: AB4q+uEv3xFmy9pWrrraeSeVlUJoT0SaGjKsBlXwza0d8OxuTBlfauKn
+	Q1sHlh/oAY/TkvrR6TXalcYOSiW8cChkYntxXKey9PBaHh/dkFVgfKJLy0mlilpKdPU=
+X-Gm-Gg: AZFdTZePwmb7dnWM+xhzM4RHdoYaNjPm8DUWJ8iu92ReA5Pld7Pd61Q1EYmnN3gK8Ad
+	gkS1x6RfvKsmd0rfmhcM2obLpkCI9yYngiImiSFwy7H4FKEE7rrDUOi6yWP3V6cRnNQMuWQi2tN
+	klUCg+WshsMs4A0qp2DFwxHMvpMfnzb00sHIamcOPHGe5siWBidXJFim5d9HCez6wBu5Obh/B9K
+	CA1aPQlpVYl9OxCxiu6ulrFV5zPQGYAWpmOJ59hNvFUVVI/iC7B+opnUOsxYcdzkFNZzXNIFFka
+	/EbDxjFgfSXJ3HC64mLcdKhG7dtB3Tp8koaSi6WGix7pH9c4cHSXoX82B8ILgfyAjVj1KFj9xEc
+	Ts/rqbj2voPe6GSnBxwoFu4RPX4M03gpsfBiVYadCSS/uKDxGfPh7yGZ4wWZ4QpAXxbdHb8Va02
+	STkslYY4z+wAKQALB5sV2DETF9PUTWa+H717SwM0KO45XyMw9+8NQCHz6RNj9pfpf2WCTsKsVn8
+	3wUOs84JubgWtEGoSXfVCB641W+1MXKxPv3HQoxBQ7nlq8gQzgXiRV8f56q+ms5y37Slbnl06Ad
+	c/5Q8LSDdl8DKvYtuCrR5uEXvXJlcsugCth7ZGouHfZQghXXPg==
+X-Received: by 2002:a5d:64c9:0:b0:4a5:a777:b5d5 with SMTP id ffacd0b85a97d-4d1eb8ccbe9mr21535752f8f.55.1796652595124;
+        Mon, 07 Dec 2026 06:09:55 -0800 (PST)
+Received: from localhost ([195.94.148.180])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm26852038f8f.41.2026.12.07.06.09.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:09:54 -0800 (PST)
+From: Andrea della Porta <andrea.porta@suse.com>
+X-Google-Original-From: Andrea della Porta <aporta@suse.de>
+Date: Mon, 7 Dec 2026 15:13:57 +0100
+To: Stefan Wahren <wahrenst@gmx.net>
+Cc: Andrea della Porta <andrea.porta@suse.com>,
+	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Saenz Julienne <nsaenz@kernel.org>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>,
+	Dom Cobley <popcornmix@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 06/28] dt-bindings: dma: brcm,bcm2835-dma: Document
+ dma-channel-mask and DREQ flags
+Message-ID: <axa_JW8F6yQPeZHX@apocalypse>
+References: <20261123145728.29082-1-andrea.porta@suse.com>
+ <20261123145728.29082-7-andrea.porta@suse.com>
+ <e2d27b2e-db69-4fac-b7f3-28961a9e094c@gmx.net>
+ <awhL0itLEAIsK4HR@apocalypse>
+ <ba983cd0-68d7-4184-ab75-d79f2666520c@gmx.net>
+ <awnSy5BOabcnj73I@apocalypse>
+ <95404e33-369c-4cf3-b9ad-75d6ea8dff18@gmx.net>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,357 +117,135 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <95404e33-369c-4cf3-b9ad-75d6ea8dff18@gmx.net>
 
-Thank you for your contribution! Sashiko AI review found 12 potential
-issues to consider:
-- [High] counter: rockchip-pwm-capture: unsynchronized pc->enabled and
-  clock refcounts
-- [Medium] counter: ROCKCHIP_PWM_CAPTURE and MFD_ROCKCHIP_PWM_V4 omit
-  select REGMAP
-- [Medium] counter: rockchip-pwm-capture: capture IRQ enabled before
-  pc->enabled is set
-- [Medium] counter: rockchip-pwm-capture: remove() runs before
-  counter_unregister()
-- [Medium] counter: rockchip-pwm-capture: IRQ outlives
-  counter_unregister() causing UAF
-- [Medium] counter: rockchip-pwm-capture: IRQ handler returns IRQ_NONE
-  after handling IRQ
-- [Medium] counter: rockchip-pwm-capture: missing function_read creates
-  mode-0000 sysfs
-- [Medium] counter: rockchip-pwm-capture: probe() omits counter->parent
-  initialization
-- [Medium] counter: rockchip-pwm-capture: missing watch_validate accepts
-  bogus watches
-- [Medium] counter: rockchip-pwm-capture: unconditional IRQs in
-  rkpwmc_enable_write()
-- [Medium] counter: rockchip: missing PWMV4_CTRL_UPDATE_EN in
-  rkpwmc_enable_write()
-- [Low] counter: rockchip-pwm-capture: probe() adopts running capture
-  without INT_EN
---
+Hi Stefan,
 
-commit b207c1abd79e82077b5645fc6e0ce4ec4c6f6b6a
-Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+On 22:31 Fri 27 Nov     , Stefan Wahren wrote:
+> Hi Andrea,
+> 
+> Am 27.11.26 um 19:58 schrieb Andrea della Porta:
+> > Hi Stefan,
+> > 
+> > On 19:23 Fri 27 Nov     , Stefan Wahren wrote:
+> > > Hi Andrea,
+> > > 
+> > > Am 26.11.26 um 16:10 schrieb Andrea della Porta:
+> > > > Hi Stefan,
+> > > > 
+> > > > On 18:49 Mon 23 Nov     , Stefan Wahren wrote:
+> > > > > Hi Andrea,
+> > > > > 
+> > > > > Am 23.11.26 um 15:56 schrieb Andrea della Porta:
+> > > > > > The available channels are currently described by the vendor specific
+> > > > > > brcm,dma-channel-mask property, while the generic dma-channel-mask
+> > > > > > property from dma-common.yaml carries exactly the same information.
+> > > > > > Allow the generic property and mark the vendor one as deprecated,
+> > > > > > requiring at least one of them, so that device trees can provide both
+> > > > > > for compatibility with older kernels.
+> > > > > > 
+> > > > > > The single specifier cell is also not limited to the DREQ number: the
+> > > > > > driver interprets some of the upper bits as per-channel flags (AXI
+> > > > > > priorities, wide accesses, burst and write-response handling). Document
+> > > > > > the meaning of those bits.
+> > > > > > 
+> > > > > > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> > > > > this patch should before the bcm2835-dma patches which modify the dma-cell
+> > > > > behavior.
+> > > > Ack.
+> > > > 
+> > > > > > ---
+> > > > > >     .../bindings/dma/brcm,bcm2835-dma.yaml        | 26 ++++++++++++++++---
+> > > > > >     1 file changed, 23 insertions(+), 3 deletions(-)
+> > > > > > 
+> > > > > > diff --git a/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml b/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
+> > > > > > index c9b9a5490826..f619e395cf0d 100644
+> > > > > > --- a/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
+> > > > > > +++ b/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
+> > > > > > @@ -37,15 +37,30 @@ properties:
+> > > > > >         maxItems: 16
+> > > > > >       '#dma-cells':
+> > > > > > -    description: The single cell represents the DREQ number.
+> > > > > > +    description: |
+> > > > > > +      The single cell contains the DREQ number in bits 0-4, optionally
+> > > > > > +      combined with the following per-channel flags:
+> > > > > > +        bits 16-19: AXI priority
+> > > > > > +        bits 20-23: AXI panic priority
+> > > > > > +        bit 24: use wide (128-bit) source reads
+> > > > > > +        bit 25: use wide (128-bit) destination writes
+> > > > > > +        bit 27: do not wait for AXI write responses
+> > > > > > +        bit 28: wait for outstanding writes before signalling completion
+> > > > > > +        bit 29: do not pause the channel when the debug signal is asserted
+> > > > > > +        bit 30: use multi-beat bursts
+> > > > > No strong opinion, but mixing DREQ number with per-channel flags is ugly
+> > > > I agree it isn't pretty, but it is the encoding the downstream DTBs have been
+> > > > using for years. Switching to #dma-cells = <2> (or introducing new exotic properties)
+> > > > would mean supporting both formats in the driver: I'm trying to play nice here in
+> > > > order to not break compatibility with downstream DTBs, which I think should be wise.
+> > > > The header I'll add in v4 with the definitions for these flags at least makes the
+> > > > device trees readable.
+> > > as I said I don't have strong opinion about this.
+> > > 
+> > > Imho adding these configuration bits to the DREQ number was a downstream
+> > > hack. Furthermore providing some kind of compatibility with downstream was
+> > > never intended and cannot be guaranteed.
+> > Fine then, let's move those flags to teh second dma cell.
+> since I'm not a maintainer, maybe we should wait for at least one of them.
 
-counter: Add rockchip-pwm-capture driver
+Agreed. Let's wait for an authoritative feedback.
 
-This commit adds a Generic Counter driver for the capture function of
-Rockchip's PWMv4 controllers, exposing high and low polarity cycle
-counts and state-change events via the shared PWMv4 MFD core.
+Thanks,
+Andrea
 
-> diff --git a/drivers/counter/Kconfig b/drivers/counter/Kconfig
-> index d30d22dfe5774..c070e5da3345e 100644
-> --- a/drivers/counter/Kconfig
-> +++ b/drivers/counter/Kconfig
-> @@ -90,6 +90,13 @@ config MICROCHIP_TCB_CAPTURE
->  	  To compile this driver as a module, choose M here: the
->  	  module will be called microchip-tcb-capture.
-> =20
-> +config ROCKCHIP_PWM_CAPTURE
-> +	tristate "Rockchip PWM Counter Capture driver"
-> +	depends on MFD_ROCKCHIP_PWM_V4
-> +	help
-> +	  Generic counter framework driver for the PWM capture functionality
-> +	  of Rockchip's PWMv4 controllers.
-
-[Severity: Medium]
-Should ROCKCHIP_PWM_CAPTURE select REGMAP, and MFD_ROCKCHIP_PWM_V4 select
-REGMAP_MMIO?
-
-Neither COUNTER nor MFD_ROCKCHIP_PWM_V4 selects REGMAP_MMIO or REGMAP.  In
-minimal or randconfig builds where nothing else enables regmap,
-rockchip-pwm-v4.c fails to link on __devm_regmap_init_mmio_clk, and
-rockchip-pwm-capture.c compiles regmap_read() and regmap_write() against
-the disabled stubs that trigger WARN_ONCE() and return -EINVAL on every
-register access.
-
-> diff --git a/drivers/counter/rockchip-pwm-capture.c b/drivers/counter/roc=
-kchip-pwm-capture.c
-> new file mode 100644
-> index 0000000000000..dc46cc16d05ba
-> --- /dev/null
-> +++ b/drivers/counter/rockchip-pwm-capture.c
-
-[ ... ]
-
-> +static int rkpwmc_enable_write(struct counter_device *counter,
-> +			       struct counter_count *count,
-> +			       u8 enable)
-> +{
-> +	struct rockchip_pwm_capture *pc =3D counter_priv(counter);
-> +	struct rockchip_pwm_v4 *v4 =3D pc->v4;
-> +	int ret;
-> +
-> +	if (enable =3D=3D pc->enabled)
-> +		return 0;
-> +
-> +	if (enable) {
-> +		/*
-> +		 * Capture interrupts require the APB clock to stay enabled, so
-> +		 * keep a reference for as long as capture is running.
-> +		 */
-> +		ret =3D clk_enable(v4->pclk);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret =3D clk_enable(v4->core);
-> +		if (ret)
-> +			goto err_disable_pclk;
-> +
-> +		ret =3D clk_rate_exclusive_get(v4->core);
-> +		if (ret)
-> +			goto err_disable_core;
-
-[Severity: High]
-Can concurrent writes to count0/enable and count1/enable race on
-pc->enabled and corrupt the clock and exclusive-rate refcounts?
-
-Both COUNT_LPC and COUNT_HPC attach rkpwmc_ext to the same pc->enabled
-flag, and counter_comp_u8_store() invokes rkpwmc_enable_write() with no
-lock held.  Because clk_rate_exclusive_get() and clk_rate_exclusive_put()
-can sleep, two concurrent writers can both pass the enable =3D=3D pc->enabl=
-ed
-check and double-acquire or double-release v4->pclk, v4->core, and the
-exclusive rate lock, leaking references or underflowing refcounts on shared
-clocks.
-
-Serializing enable, disable, and remove transitions with a mutex (without
-taking it in the hardirq-reachable read callbacks) would prevent this.
-
-> +		regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false));
-> +		regmap_write(v4->map, PWMV4_REG_CTRL, PWMV4_CTRL_CAP_FLAGS);
-
-[Severity: Medium]
-Does PWMV4_REG_CTRL need PWMV4_CTRL_UPDATE_EN written to PWMV4_REG_ENABLE
-for PWMV4_CTRL_CAP_FLAGS to take effect?
-
-In commit "pwm: rockchip: Add support for PWMv4", rockchip_pwm_v4_write_wf()
-unconditionally writes PWMV4_CTRL_UPDATE_EN to PWMV4_REG_ENABLE right after
-PWMV4_REG_CTRL, even when enabling from a disabled state.  If the hardware
-requires that trigger to latch PWMV4_MODE_CAPTURE, capture mode will
-silently fail to activate and produce no measurements or interrupts.
-
-> +		regmap_write(v4->map, PWMV4_REG_INT_EN,
-> +			     PWMV4_INT_LPC_W(true) | PWMV4_INT_HPC_W(true));
-
-[Severity: Medium]
-Is it necessary to unmask PWMV4_INT_LPC and PWMV4_INT_HPC whenever
-capture is enabled, even with no event watchers attached?
-
-Because rkpwmc_irq_handler() keeps no software state and only calls
-counter_push_event(), every PWM edge triggers two wasted hardirqs when
-userspace is only polling sysfs counts.  Since v4->map is initialized with
-devm_regmap_init_mmio_clk(), each regmap_read() and regmap_write() in the
-handler also calls clk_enable()/clk_disable(), contending on the regmap
-spinlock and the global clock enable_lock spinlock on high-frequency
-waveforms.
-
-Implementing counter_ops.events_configure would unmask only actively
-watched channels, assuming the hardware still latches PWMV4_REG_LPC and
-PWMV4_REG_HPC while interrupts are masked.
-
-> +		regmap_write(v4->map, PWMV4_REG_ENABLE,
-> +			     PWMV4_EN(true) | PWMV4_CLK_EN(true));
-> +
-> +		pc->enabled =3D true;
-
-[Severity: Medium]
-Can an early capture interrupt read pc->enabled as false and push a 0
-count to userspace?
-
-Stale bits in PWMV4_REG_INTSTS are not cleared before unmasking
-PWMV4_REG_INT_EN, and pc->enabled is set only after enabling interrupts
-and capture:
-
-CPU0                              <hardirq>
-rkpwmc_enable_write()
-  regmap_write(..., INT_EN, ...)
-  regmap_write(..., ENABLE, ...)
-                                  rkpwmc_irq_handler()
-                                    counter_push_event()
-                                      rkpwmc_count_read()
-                                        if (!pc->enabled)  <-- returns 0
-  pc->enabled =3D true;
-
-rkpwmc_enable_read() and rkpwmc_count_read() also perform unsynchronized
-plain reads of pc->enabled, and the disable path turns off the hardware
-and clocks before clearing pc->enabled without synchronizing with
-in-flight interrupts or readers.
-
-[ ... ]
-
-> +static const struct counter_ops rkpwmc_ops =3D {
-> +	.action_read =3D rkpwmc_action_read,
-> +	.count_read =3D rkpwmc_count_read,
-> +};
-
-[Severity: Medium]
-Does omitting .function_read leave count0/function and count1/function
-unreadable in sysfs?
-
-counter_count_attrs_create() unconditionally registers a function attribute
-for each count, so with both .function_read and .function_write NULL those
-files are created with mode 0000, and COUNTER_COMPONENT_FUNCTION watches
-fail with -EOPNOTSUPP.  Adding a .function_read callback returning
-COUNTER_FUNCTION_INCREASE fixes both.
-
-[Severity: Medium]
-Should rkpwmc_ops implement .watch_validate to reject unsupported events
-and channels?
-
-Without it, counter_add_watch() silently accepts arbitrary 8-bit event
-types and channels >=3D 2 instead of returning -EINVAL, so userspace waiting
-on an unsupported event blocks indefinitely.  Enabling many bogus
-(event, channel) entries also allocates slab memory that
-counter_push_event() linearly scans under spin_lock_irqsave() on every
-capture interrupt.
-
-[ ... ]
-
-> +	if (clr)
-> +		regmap_write(pc->v4->map, PWMV4_REG_INTSTS, clr);
-> +
-> +	/* If other interrupt status bits are set, they're not for this driver =
-*/
-> +	if (intsts !=3D clr)
-> +		return IRQ_NONE;
-> +
-> +	return IRQ_HANDLED;
-
-[Severity: Medium]
-Why does rkpwmc_irq_handler() return IRQ_NONE after handling and clearing
-capture interrupts when other bits in PWMV4_REG_INTSTS are set?
-
-The IRQ core always invokes every handler on a shared line and ORs their
-return values, so returning IRQ_HANDLED does not suppress other handlers.
-Returning IRQ_NONE here causes note_interrupt() to count handled interrupts
-as unhandled and permanently disable the IRQ line once the spurious
-threshold is hit, especially since rockchip_pwm_v4_probe() allows only one
-active function child per channel.
-
-[ ... ]
-
-> +	counter->name =3D pdev->name;
-> +	counter->signals =3D rkpwmc_signals;
-> +	counter->num_signals =3D ARRAY_SIZE(rkpwmc_signals);
-> +	counter->ops =3D &rkpwmc_ops;
-> +	counter->counts =3D rkpwmc_counts;
-> +	counter->num_counts =3D ARRAY_SIZE(rkpwmc_counts);
-
-[Severity: Medium]
-Should rockchip_pwm_capture_probe() set counter->parent =3D dev?
-
-counter_add() populates counter->dev.parent and counter->dev.of_node from
-counter->parent.  Leaving it NULL registers the counter as an orphan under
-/sys/devices/counterX with no parent device symlink or OF linkage, which
-prevents userspace and udev from mapping /dev/counterN to a specific PWMv4
-channel.
-
-[ ... ]
-
-> +	if (running) {
-> +		ret =3D clk_enable(v4->pclk);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret =3D clk_enable(v4->core);
-> +		if (ret) {
-> +			clk_disable(v4->pclk);
-> +			return ret;
-> +		}
-> +
-> +		ret =3D clk_rate_exclusive_get(v4->core);
-> +		if (ret) {
-> +			clk_disable(v4->core);
-> +			clk_disable(v4->pclk);
-> +			return ret;
-> +		}
-> +
-> +		pc->enabled =3D true;
-> +	}
-
-[Severity: Low]
-If firmware left capture running with LPC/HPC interrupts masked in
-PWMV4_REG_INT_EN, will adopting it here leave events silently broken?
-
-rkpwmc_hw_is_enabled() only checks PWMV4_REG_ENABLE and PWMV4_REG_CTRL, and
-setting pc->enabled =3D true causes later sysfs writes of 1 to enable to
-return early as a no-op without unmasking PWMV4_REG_INT_EN.
-
-Separately, the err_disable_pclk label in rkpwmc_enable_write() writes
-PWMV4_REG_ENABLE even though both error jumps occur before any capture
-register has been modified.
-
-> +	ret =3D devm_request_irq(dev, v4->irq, rkpwmc_irq_handler, IRQF_SHARED,=
- pdev->name, pc);
-> +	if (ret)
-> +		goto err_release_clks;
-> +
-> +	ret =3D devm_counter_add(dev, counter);
-
-[Severity: Medium]
-Can rkpwmc_irq_handler() cause a use-after-free on counter->events_list
-during unbind because devm_request_irq() is registered before
-devm_counter_add()?
-
-Because devres unwinds in LIFO order, counter_unregister() runs before
-free_irq() and wakes chrdev readers while the shared IRQ handler is still
-active:
-
-CPU0                              CPU1
-devres_release_all(dev)
-  counter_unregister(counter)
-    counter->ops =3D NULL;
-    wake_up(&counter->events_wait)
-                                  counter_chrdev_release()
-                                    counter_events_list_free(...)
-                                    <hardirq>
-                                      rkpwmc_irq_handler()
-                                        counter_push_event()
-                                          list_for_each_entry(...)
-                                            <-- use-after-free
-  free_irq(v4->irq, pc)
-
-Binding devm_request_irq() to &counter->dev, or freeing the IRQ before
-counter_unregister(), ensures the handler is torn down before counter->ops
-is cleared.
-
-[ ... ]
-
-> +static void rockchip_pwm_capture_remove(struct platform_device *pdev)
-> +{
-> +	struct rockchip_pwm_capture *pc =3D platform_get_drvdata(pdev);
-> +	struct rockchip_pwm_v4 *v4 =3D pc->v4;
-> +
-> +	if (pc->enabled) {
-> +		regmap_write(v4->map, PWMV4_REG_INT_EN,
-> +			     PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false));
-> +		regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false) | PWMV4_CLK_EN=
-(false));
-> +
-> +		clk_rate_exclusive_put(v4->core);
-> +		clk_disable(v4->core);
-> +		clk_disable(v4->pclk);
-> +		pc->enabled =3D false;
-> +	}
-> +}
-
-[Severity: Medium]
-Can userspace re-enable capture via sysfs after
-rockchip_pwm_capture_remove() has already run?
-
-Because the counter is registered with devm_counter_add(),
-__device_release_driver() invokes rockchip_pwm_capture_remove() before
-devres_release_all() calls counter_unregister().  A sysfs write to
-count0/enable in that window leaves capture running and leaks the
-v4->pclk, v4->core, and exclusive-rate references, while a concurrent
-disable races on pc->enabled and double-releases them.
-
-Moving this teardown into a devm action registered before
-devm_request_irq() and devm_counter_add(), or calling counter_unregister()
-explicitly in remove() first, ensures sysfs is gone before stopping
-capture.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207123026.2491=
-912-1-damon.ding@rock-chips.com?part=3D4
+> 
+> Best regards
+> > 
+> > Thanks,
+> > Andrea
+> > 
+> > > Best regards
+> > > > > >         const: 1
+> > > > > > +  dma-channel-mask:
+> > > > > > +    maxItems: 1
+> > > > > > +
+> > > > > I think, the dma-channel-mask stuff should be a separate change.
+> > > > Ack.
+> > > > 
+> > > > Regards,
+> > > > Andrea
+> > > > 
+> > > > > Best regards
+> > > > > >       brcm,dma-channel-mask:
+> > > > > >         $ref: /schemas/types.yaml#/definitions/uint32
+> > > > > > +    deprecated: true
+> > > > > >         description:
+> > > > > >           Bitmask of available DMA channels in ascending order that are
+> > > > > >           not reserved by firmware and are available to the
+> > > > > >           kernel. i.e. first channel corresponds to LSB.
+> > > > > > +      Use the generic dma-channel-mask property instead.
+> > > > > >     unevaluatedProperties: false
+> > > > > > @@ -54,7 +69,12 @@ required:
+> > > > > >       - reg
+> > > > > >       - interrupts
+> > > > > >       - "#dma-cells"
+> > > > > > -  - brcm,dma-channel-mask
+> > > > > > +
+> > > > > > +anyOf:
+> > > > > > +  - required:
+> > > > > > +      - dma-channel-mask
+> > > > > > +  - required:
+> > > > > > +      - brcm,dma-channel-mask
+> > > > > >     examples:
+> > > > > >       - |
+> > > > > > @@ -96,7 +116,7 @@ examples:
+> > > > > >                             "dma14",
+> > > > > >                             "dma-shared-all";
+> > > > > >             #dma-cells = <1>;
+> > > > > > -        brcm,dma-channel-mask = <0x7f35>;
+> > > > > > +        dma-channel-mask = <0x7f35>;
+> > > > > >         };
+> > > > > >     ...
+> 
