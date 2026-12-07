@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645185;
-	b=Q9D+swvbDpK7+3SNrWVOX6sxEssxj9lfk7cky1cyq6bgWY/L1/ZTGKxMkhB+/fokBmKK
-	 HUmONFSfrfQWJ04d+Ream3NYAgjOVZ7fZyhavyLtSQZX+BNAQiLOaJr7LrUMwLLcD/0oy
-	 2zhFnaVUCqrpAurBPz0oKHBy1nvCksL4TxjQSuvzYZEK2fwUxIo6b9PHGRNpAuPglonqO
-	 Z/9iHA+KSd9avnSKXFSrVJYAI3LOBzQAZdo3FtrK1MFcQcvddTFb/1bemA8yWFL4SDJsj
-	 4/1vPUwi+ZxToXprtd1/X5plHDTAUkh5PfQhBIfClIi6HHQC0enNfsFmOXohvemmQBw==
+	t=1796645279;
+	b=IBC77FBQ7wwLaw+qmr6ouz6lGKqOYO5hg4GSE4wdc4jP/wl3jC+6fyGo0tmPOopp4TsO
+	 1JSBVmupW7gWfKkLXycXXC1sFikZ4R4P4bDsc66Ong1YopBpd4H29HawoyCFGAoOgT5iv
+	 Iux1V7Tj9dO9RrH8Znb31Wwor4zuLZ2uE9N7NLUz0HjfuK8Y5mWJKBT9VHxi2QjX0A28d
+	 k6HqmBeQwTP59KCrkf2YxZGZZs+SFoYPGUfz6G7+ENjB4oD/HmtqQjyREbUr7g3oudpO5
+	 LNIOyl3kVnJLk8UtAIJoAVTQ/5Hpa5aD0UTVM6RKD2TAFQrxNpgQimtgxPf5j7CigDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645185;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=KEnn8RKDcpQ6K0SR+6uBtjYQtp/cZA0hF/RKd1xgtpY=;
-	b=lNhZc8tj1CY7nEbOVVjyyDJAYrV351kFMu9ZC7Qvjr3a+gkODO4pK8AHMBfHJENsS+Wy
-	 Q5CzyLLmXSppnswAPpKWobU+iu9Rp5g8cAyJKP5xG90hjvmYzu3jbVIWRwT9P4Qhsw8Xj
-	 xeZPJX5u2HUbgp4lVC+DmsB9XOuJmdh97CJ8VqeuFSHosFeTNfMhxUbRMSXvmgSxZDAMP
-	 3wA6Tg91CMB0PVNGzZPKmPwX8NCZyTJRAqtGZ5aBoZ9t7hpUYAFzKSA0fWF5kKpUyIEOP
-	 tYd1XfRbrSXbJ0m5Jg4uSZDymPgDBL3VAfSOA1OpvYmXPvn8ve7J86dSvfwOL2OwVNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645279;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=W1lJNebpIZ4uTcsDKUQdlvPjH85pglyVZM/WULggmxQ=;
+	b=jmpZ5fTyAQMs2FB3rJAO7H93P9/ap+h28TAhhwGATL6jC4bcbCD7XDxwmPfpdDQT8dS+
+	 efm9TrQzARmgK/uGPePBv5AzqyJJ31IK/ZewRgS1pl8FDpgQ4FmqgQ7DP03rUxISoplOk
+	 jj23K92kl+xri9TGmwdhl3CtGOLTzcmwTZx4A371HZy7psyGeimNTWdCea/N3UIwHS2l3
+	 4C2c4VBQAxLu0QuhoJsspHsWO7W6ecZ9/2DtjI1gnr+2oCQx9Z3K5p94kRw7iiXsi336Y
+	 zbSmZ9qSud3Xkvh3BAQ4loBLNsieblla6b5OsS9bIdkpdra4/OqfFc0XLQBerevMnag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZTvPe1tz;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iQDALkgL;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC998606A32D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 12:06:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC998606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B4F606A31F;
+	Mon,  7 Dec 2026 12:07:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9B4F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZTvPe1tz
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso27525425e9.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 04:06:24 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iQDALkgL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796645183; x=1797249983; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KEnn8RKDcpQ6K0SR+6uBtjYQtp/cZA0hF/RKd1xgtpY=;
-        b=ZTvPe1tzyvFYukNnCpnqphQon0E9LV4c0QmVtovn2M9mzBpjTkoykzRmbDGIhwkf60
-         JwUFvbzGYQicCiOvCNk3tb30Os6STmjEV3fc2wKkOpGMqXm0jNtUTRTPPrC2ztIn/FHD
-         iqhiWQ4psZ+pnX4deJsq4exQ/y1jqXcoSDHM8a4K6utFmQB915TWOe/bT0iPiqd72l0Q
-         65ulUuLGSTXsn0PLpHRTzhpKKONhWp/G+jUtclRtBz5yOIHOE1JQLTB6cVe/7O7JWfhP
-         rhXQAUxfL4NOVmDNBCfU6zrHFwyC+RdMb1wXiZubh2iJVLYP6DPLVu6hS1szO6NuEoDw
-         dYBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796645183; x=1797249983;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KEnn8RKDcpQ6K0SR+6uBtjYQtp/cZA0hF/RKd1xgtpY=;
-        b=LeaFCxujiXXNNtJyd4CJiSmoFxZve63vee7Su7EKCivJpv5AbLxzUEizDBbmcN1EtY
-         l57EcJYNX57d0LqmtKjqFWOgiGyMcjfkBWvNgrnnTr5xpGl3SOx5/H4HYK32zNrPOJ/+
-         PtOLxqcP0vl+UAkbXTAx+7d4Ug08QEVRBpZEsTC7jk1h141OKxWQ/fI/rUKZ8h69Jjjg
-         vobcR0yId7IUyFnlr32hslQE1qPBEq/7GnDBfznMkdOd5kt4uP9SMVV2Xie0z83joDYt
-         UYykOuR3gTJE9+MsMq1VT6L8kisJzKVzSHaJW868qFxiVsT8KkQTSWwPukE2VwHmeVaB
-         gvQQ==
-X-Forwarded-Encrypted: i=1; AL+hErEmA4mXjnDRGIQGLRg3t/NJuzJQWjQiuM38exl7n5luNdFeq+NbH/eQUseA62A0kt5pefXA+eDC0wM3@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ot8+uPEYlfaFOQwdjTEPH6bROeXkXezPVGVUAp8am+9H/lIHa
-	khqAowzUyiB4r8dPEZbZDZ7VKR0Z7Gce6Rs8yA37Wjv5rAaJI6/ElN/YyVP8ot52
-X-Gm-Gg: AZFdTZf+8ZhTkG4V3zYUaRA58XNEGk8ksm68sGM7GClwEIZFFSNOK0ihGElUwtKUQxB
-	P8jB0hIOKWaf9Mf26TrDAWDpTZXcjYrm8oyR+rr0pKm57wDbyhI/5+OUT1lfM+oKyQ66t4EC8ps
-	zeCyuIB/eZP6slgLNKBziobE1YPazr15tNnt3Fyadr7kzGdHs286wSPbluhdq4GFxMpTqrOse+2
-	6PC00zcyQbBgf+zKOmxMQyzZyoIg3MW56SduJGcq++1Mkoz0nKXTtrxie8XjH8+4M5IrZBrCOkP
-	FN3Ss0sOCID1pntkDCXvygKtEsRkOuJVAAwV19QcNz5PCu//xsQt7R6TP7w1YRefsNnk7xdK8s+
-	Q0b2bEn1MlGETvr5hzLw/okRZvf4uVGCIKnkqRsRla4WuVS76ad5hfGkEKR+6q/rDyp2baodDsW
-	hJu4FSNzuvtKK0aZa//as1YA+n0P44z4jI90S4qHZaDZ9Cvq9F9PISoUg4VPx6f44slRZ20/SZC
-	KkPMYT+QnmKAr7v9VbUe22zgP6S1pOLzTu2rLz5dfcjrP2WVqPoPFXWrI8z4Bxnajtuivbsaeem
-	38Pj9pF7rSLdK/HKsGg1WK0SwhXwvQPVxE8LCBJzLEdcKOfwR4GmgDMFyZJNA2ODIRr6TZ9qPN+
-	CU3T+/bSuShvtXtqAZB5JQX1J9uTx
-X-Received: by 2002:a05:600c:8b13:b0:4bb:68b9:f615 with SMTP id 5b1f17b1804b1-4bbeb8c9438mr214765785e9.17.1796645182940;
-        Mon, 07 Dec 2026 04:06:22 -0800 (PST)
-Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm413161715e9.3.2026.12.07.04.06.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:06:22 -0800 (PST)
-From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-Date: Mon, 07 Dec 2026 13:06:17 +0100
-Subject: [PATCH v2 1/3] arm64: dts: imx8mp-verdin: Add DSI to HDMI adapter
- overlay
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796645278; x=1828181278;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=W1lJNebpIZ4uTcsDKUQdlvPjH85pglyVZM/WULggmxQ=;
+  b=iQDALkgLtdyFJVBGZiC349l/X79vJGb3H+FE7Zbs1jyRv+Ml7MzP6vID
+   RRmRpNtatJNjnpENK5VQQURUtM+4wPD2llI6DWrG/RDwcVN/teyQ/m22s
+   fVkOBZMsYiy4OO9nIRNf1p1bLdYFiiEITZYag7Wi7TS9kumYHqxtKKG90
+   okuFGZKhcusHFm7ezpbxMGs7BOgZyN8gTZnItieLXs2tIjj81AqazUrQ8
+   qyCZs6bIq3vwRBFHb0rfhy5+Xpt9xmz2r13De7ZWwpWhAESgaBI6dF9os
+   Es81AOWTQVJGz2CEPDnQF+qLV4Y+QLRXmgbvJ9E8s0nRgEEsPaIzf2ofH
+   Q==;
+X-CSE-ConnectionGUID: 6FHHlHZlQNCoqvCDYNQT8Q==
+X-CSE-MsgGUID: jz4qL1zlT/uKW6VmLW8bXQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5464808"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5464808"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:07:57 -0800
+X-CSE-ConnectionGUID: Mpo3OvRDQ82TUhxIc/b0UA==
+X-CSE-MsgGUID: g+aIF7quSHyHkfqLBJrz2A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14549896"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:07:53 -0800
+Date: Mon, 7 Dec 2026 14:07:51 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+	Matti Vaittinen <matti.vaittinen@linux.dev>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Kim Seer Paller <kimseer.paller@analog.com>,
+	Ariana Lazar <ariana.lazar@microchip.com>,
+	Rodrigo Alencar <rodrigo.alencar@analog.com>,
+	Joshua Crofts <joshua.crofts1@gmail.com>,
+	Janani Sunil <janani.sunil@analog.com>,
+	Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 4/4] iio: dac: bd79703: Support ROHM BD7971x DACs
+Message-ID: <axahl_Ad1Ren2Ytz@ashevche-desk.local>
+References: <cover.1796635514.git.mazziesaccount@gmail.com>
+ <02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
+ <axaU_7h35oD_UNG_@ashevche-desk.local>
+ <297b742b-3a91-4733-ad27-9e1321195bca@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,202 +95,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-verdin-imx8mp-non-camera-overlays-ready-v2-1-2b083c472ba6@toradex.com>
-References: <20261207-verdin-imx8mp-non-camera-overlays-ready-v2-0-2b083c472ba6@toradex.com>
-In-Reply-To: <20261207-verdin-imx8mp-non-camera-overlays-ready-v2-0-2b083c472ba6@toradex.com>
-To: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <297b742b-3a91-4733-ad27-9e1321195bca@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+On Mon, Dec 07, 2026 at 01:48:08PM +0200, Matti Vaittinen wrote:
+> On 07/12/2026 13:14, Andy Shevchenko wrote:
+> > On Mon, Dec 07, 2026 at 11:34:10AM +0200, Matti Vaittinen wrote:
 
-Add a device tree overlay for the Toradex DSI to HDMI Adapter, an
-accessory that connects to the Verdin DSI_1 interface and provides a
-full-size HDMI Type-A output. The adapter is based on the Lontium
-LT8912B DSI-to-HDMI bridge.
+...
 
-The overlay is also combined with the Verdin iMX8M Plus carrier board
-device trees to provide ready-to-use DTBs for the Dahlia, Yavia and
-Development Board carriers, in both WiFi and non-WiFi SoM variants.
+> > >   config BD79703
+> > > -	tristate "ROHM Semiconductor BD79703 DAC driver"
+> > > +	tristate "ROHM Semiconductor BD797xx DAC driver"
+> > 
+> > This...
+> > 
+> > > - * BD79703 ROHM Digital to Analog converter
+> > > + * Driver for the ROHM BD79703 and similar Digital to Analog converters.
+> > 
+> > ...this...
+> > 
+> > > -MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
+> > > +MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");
+> > 
+> > ...and this have three (!) different texts. Please, unify to have
+> > the same or very similar one.
+> 
+> I suppose I can do this, although my personal opinion is that this is again
+> a _very_ silly requirement. I am wondering what artificial problem this
+> solves...
 
-Link: https://developer.toradex.com/hardware/accessories/add-ons/dsi-hdmi-adapter
-Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
----
- arch/arm64/boot/dts/freescale/Makefile             |  13 +++
- .../dts/freescale/imx8mp-verdin-dsi-to-hdmi.dtso   | 102 +++++++++++++++++++++
- 2 files changed, 115 insertions(+)
+It solves these:
+- whenever we change one text, we may see that there is another that most
+likely needs an update
+- grep on the tristate makes it easier to find the driver without parsing
+Makefile
+- the same information in the `modinfo` makes user easily to see if the
+module at the config is the same that is mentioned in the module description.
 
-diff --git a/arch/arm64/boot/dts/freescale/Makefile b/arch/arm64/boot/dts/freescale/Makefile
-index db966657ecb7..39c214feefa6 100644
---- a/arch/arm64/boot/dts/freescale/Makefile
-+++ b/arch/arm64/boot/dts/freescale/Makefile
-@@ -798,18 +798,24 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mp-venice-gw75xx-2x.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-venice-gw82xx-2x.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v1.dtbo
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v2.dtbo
-+dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-dsi-to-hdmi.dtbo
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1.dtbo
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2.dtbo
-+dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-dahlia-dsi-to-hdmi.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-dahlia.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-dev-dsi-to-hdmi.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-dev-uart4-mcu.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-dev.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-ivy.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-mallow.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-yavia-dsi-to-hdmi.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-yavia.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-zinnia.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-tdx-panel-cap-touch-10inch-lvds-v1.dtbo
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-tdx-panel-cap-touch-10inch-lvds-v2.dtbo
-+dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dahlia-dsi-to-hdmi.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dahlia.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-dsi-to-hdmi.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v1.dtb
-@@ -820,10 +826,16 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-ivy.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-mallow-tdx-panel-cap-touch-10inch-lvds-v1.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-mallow-tdx-panel-cap-touch-10inch-lvds-v2.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-mallow.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-yavia-dsi-to-hdmi.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-yavia.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-zinnia.dtb
- 
-+imx8mp-verdin-nonwifi-dahlia-dsi-to-hdmi-dtbs := imx8mp-verdin-nonwifi-dahlia.dtb imx8mp-verdin-dsi-to-hdmi.dtbo
-+imx8mp-verdin-nonwifi-dev-dsi-to-hdmi-dtbs := imx8mp-verdin-nonwifi-dev.dtb imx8mp-verdin-dsi-to-hdmi.dtbo
- imx8mp-verdin-nonwifi-dev-uart4-mcu-dtbs := imx8mp-verdin-nonwifi-dev.dtb imx-tdx-uart-mcu.dtbo
-+imx8mp-verdin-nonwifi-yavia-dsi-to-hdmi-dtbs := imx8mp-verdin-nonwifi-yavia.dtb imx8mp-verdin-dsi-to-hdmi.dtbo
-+imx8mp-verdin-wifi-dahlia-dsi-to-hdmi-dtbs := imx8mp-verdin-wifi-dahlia.dtb imx8mp-verdin-dsi-to-hdmi.dtbo
-+imx8mp-verdin-wifi-dev-dsi-to-hdmi-dtbs := imx8mp-verdin-wifi-dev.dtb imx8mp-verdin-dsi-to-hdmi.dtbo
- imx8mp-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1-dtbs := \
- 	imx8mp-verdin-wifi-dev.dtb \
- 	imx8mp-verdin-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1.dtbo
-@@ -843,6 +855,7 @@ imx8mp-verdin-wifi-mallow-tdx-panel-cap-touch-10inch-lvds-v1-dtbs := \
- imx8mp-verdin-wifi-mallow-tdx-panel-cap-touch-10inch-lvds-v2-dtbs := \
- 	imx8mp-verdin-wifi-mallow.dtb \
- 	imx8mp-verdin-tdx-panel-cap-touch-10inch-lvds-v2.dtbo
-+imx8mp-verdin-wifi-yavia-dsi-to-hdmi-dtbs := imx8mp-verdin-wifi-yavia.dtb imx8mp-verdin-dsi-to-hdmi.dtbo
- 
- imx8mp-evk-lvds0-imx-dlvds-hdmi-channel0-dtbs += imx8mp-evk.dtb imx8mp-evk-lvds0-imx-dlvds-hdmi-channel0.dtbo
- imx8mp-evk-lvds0-imx-lvds-hdmi-dtbs += imx8mp-evk.dtb imx8mp-evk-lvds0-imx-lvds-hdmi.dtbo
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-dsi-to-hdmi.dtso b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dsi-to-hdmi.dtso
-new file mode 100644
-index 000000000000..e572fd13b987
---- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dsi-to-hdmi.dtso
-@@ -0,0 +1,102 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
-+/*
-+ * Copyright (c) Toradex
-+ *
-+ * Toradex DSI to HDMI Adapter on Verdin DSI_1.
-+ *
-+ * https://developer.toradex.com/hardware/accessories/add-ons/dsi-hdmi-adapter
-+ */
-+
-+/dts-v1/;
-+/plugin/;
-+
-+#include <dt-bindings/gpio/gpio.h>
-+
-+&{/} {
-+	hdmi-connector {
-+		compatible = "hdmi-connector";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_pwm_3_dsi_hpd_gpio>;
-+		ddc-i2c-bus = <&i2c2>;
-+		/* Verdin PWM_3_DSI (SODIMM 19) - HPD */
-+		hpd-gpios = <&gpio3 20 GPIO_ACTIVE_HIGH>;
-+		label = "hdmi";
-+		type = "a";
-+
-+		port {
-+			hdmi_connector_in: endpoint {
-+				remote-endpoint = <&dsi_hdmi_bridge_out>;
-+			};
-+		};
-+	};
-+
-+	reg_dsi_hdmi: regulator-dsi-hdmi {
-+		compatible = "regulator-fixed";
-+		enable-active-high;
-+		/* Verdin CTRL_SLEEP_MOCI# (SODIMM 256) */
-+		gpios = <&gpio4 29 GPIO_ACTIVE_HIGH>;
-+		regulator-boot-on;
-+		regulator-name = "DSI_1_PWR_EN";
-+	};
-+};
-+
-+&hdmi_lontium_lt8912 {
-+	pinctrl-0 = <&pinctrl_gpio_10_dsi>;
-+	vcchdmipll-supply = <&reg_dsi_hdmi>;
-+	vcchdmitx-supply = <&reg_dsi_hdmi>;
-+	vcclvdspll-supply = <&reg_dsi_hdmi>;
-+	vcclvdstx-supply = <&reg_dsi_hdmi>;
-+	vccmipirx-supply = <&reg_dsi_hdmi>;
-+	vccsysclk-supply = <&reg_dsi_hdmi>;
-+	vdd-supply = <&reg_dsi_hdmi>;
-+
-+	status = "okay";
-+
-+	ports {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		port@0 {
-+			reg = <0>;
-+
-+			dsi_hdmi_bridge_in: endpoint {
-+				data-lanes = <1 2 3 4>;
-+				remote-endpoint = <&mipi_dsi_out>;
-+			};
-+		};
-+
-+		port@1 {
-+			reg = <1>;
-+
-+			dsi_hdmi_bridge_out: endpoint {
-+				remote-endpoint = <&hdmi_connector_in>;
-+			};
-+		};
-+	};
-+};
-+
-+/* Verdin I2C_2_DSI */
-+&i2c2 {
-+	clock-frequency = <10000>;
-+
-+	status = "okay";
-+};
-+
-+&lcdif1 {
-+	status = "okay";
-+};
-+
-+&mipi_dsi {
-+	samsung,esc-clock-frequency = <16000000>;
-+
-+	status = "okay";
-+};
-+
-+&mipi_dsi_out {
-+	remote-endpoint = <&dsi_hdmi_bridge_in>;
-+};
-+
-+/* Verdin PWM_3_DSI (SODIMM 19) repurposed as HDMI HPD GPIO */
-+&pwm3 {
-+	status = "disabled";
-+};
+I do not (obbiously) consider this "_very_ silly" requirement.
+I would refrain from using 'silly' too often, I think you implied
+'insignificant' which I even *might* agree with (to some extent).
+
+> Furthermore and in general, the requirements for a first line of a header
+> comment is completely different from the requirements for a single line of
+> help-text, that is also baked into a binary. Also, requirements for the
+> first line of a config text is different from the above mentioned
+> requirements. Finally, even if the text serve same type of purpose, the
+> purpose is still different for each of them. Hence, it is just natural they
+> _can_ be different, and it would be better if we didn't invent yet another
+> "general rule of thumb", just for the sake of inventing it. That'll actually
+> degrade the outcome.
 
 -- 
-2.43.0
+With Best Regards,
+Andy Shevchenko
+
 
