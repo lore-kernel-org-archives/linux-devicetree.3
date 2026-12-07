@@ -1,76 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.241
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636014;
-	b=IlA33rYZQJoBPeGa8gL3R343JpS8CH1i/SoKqfAyEwXz1C6ZgnBQdpKUABa3oVo72CnZ
-	 RxGaOjIVqDdycHRODtxRHUBZlfOSb5QlM9GpWKuPXXu7ZOETPTo6IWJvLLov47s/zQj16
-	 4RGV61fk96Mj4dJqcifLL1p77ewb/ej0LwaoMF+YAy5JIyu8o8wON4Cc3qfOZN/sL959a
-	 0/eDh3BfEww/1LFfW7Jud01j4nvv7CsMDKZaLf1VuqG8/5FZ72V6lPb/Fv8HCkMpnWUGL
-	 nz1aYH42Kp4LegvxAELme5Yng7GPxtGj7MEh5rSmBekXF+amGqzNQITsSRBcHYAQ9lA==
+	t=1796636026;
+	b=jAv11nJ7xskUUmXuuILqbivZAscFj7vaX4NKNsCawuF8XiWCOw4Or8/8BYpGkL60Gw3e
+	 /VHiE8Jtl6T+W9WVuE1vQbGvExLTQCwrlAKFbcRZ8qEbMkpFA5O9jyTtE3BpMR08Y3XaZ
+	 UQdvuG1dW+Smw0lAq9qVik3l//PLbQ3pGvx7IBPMRUgJVQwuTVNLakJ/uH4ELW9P1dbjJ
+	 b6xBhhGv72rNkN32jctCXASF1wSj0Jpzb0FtXqKuB4BvcQ6E0y/onPnU9unPdAPJYqvEB
+	 rzyfgyS/jMcNTLyiauk9B5k7wSvUmn80RGHKGKpsIC5o75pvao8l/d36A62TXcEtkXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636014;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=7AQbltCDD7Nu2xPJH+R9I5n90Vn7vJ8VjzVZwYhB/JY=;
-	b=q26ZyGkLELCH1edbd4Aqq77TH31TlVWa6f6wubFeAUF89Bui0GZhOB889In8u09h0Gis
-	 VIr69dBdMf2e05Tv3LQFIqcoJbu3KCnSQ4irtAqMvMHWaT44+bMZi51cxDJB79eDmReo7
-	 E6dlQALN5PL36Ziy+0jeLqclNByyhvcqQBjDV+G4K5plBLyNw/L2aBJ+A2C9crb1m9seH
-	 BuuvzeypWYN/Y9XzssM/kmQQdxX1uF75TKNrHy2O0KVoDl4LhFo9Wllf9K68CISF1BAq8
-	 3nrNHAJ5ft7rwIO7H6279Ej52VSMUZZ2uDYMHdjjzBPLglEICzg5jOYTYsnCI3HOUUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636026;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=OCksvkc/PoYZ7f6cZJuy8ExXWUI/n9c2ErEBDdEuhDA=;
+	b=x9gai1d2uKYd+cJrFWkxOko1yUWq43Y0iYMh8T/c8bCSORj4BBERx3y/5eqPb61nUdAa
+	 uye4uayIQVEU37EXODapHxxrCtpZCLH4br3isHt2usANI3gtySypl3P/+h2GU2MlbdUUl
+	 LkKrrk4wWVYZh47HUY3nFKi7wp0JHxVy273pmg7I5vaQbSGopxZ2J97ajw+Kn5z0HT9WY
+	 ZakgTqgiNyn/TLt4oorz+nahI8tJ+nqXSLqcKg32ybp/Bb+plNdA8c2NMLqfqUt3lRAK6
+	 1hncm7jprCXkrGKLmhEQTLB8/AesqNjtt3rXZmW7exEPAkHEUu8WOt77h3AyB0AwmnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=r2B61Mr1;
-	arc=none smtp.remote-ip=91.218.175.241
-Received: from mta0.migadu.com (out-241.mta0.migadu.com [91.218.175.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NKkblmyb;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D215606A33D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:33:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D215606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F305606A6B4;
+	Mon,  7 Dec 2026 09:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F305606A6B4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=r2B61Mr1
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7P8eJryKLl3CCXnT7BAFFPF5ErR33KX+RzuXdhGYG+I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796636011; v=1; x=1797240811;
- b=r2B61Mr1FUoaVOJIeb25wsJ7V87XT3IAgj6P8Me/DyXUX2NZ1dqoujVxhfon9/h76vlpegOF
- vdsEB8cKAPsJtJnXC0rwAEHZnXoiyfD0MJhmuCfutbORoZUVWq6hc0thf3MyF2kMhopchAulXzz
- itVL2Ya346OIQKSXzoCiNOpU=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id ee6ef2d153b0ada4;
-	Mon, 07 Dec 2026 09:33:31 +0000
-X-Mizu-Trace-ID: ee6ef2d153b0ada4
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 7 Dec 2026 11:33:27 +0200
-From: Matti Vaittinen <matti.vaittinen@linux.dev>
-To: Matti Vaittinen <mazziesaccount@gmail.com>,
-	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
-	Matti Vaittinen <matti.vaittinen@linux.dev>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NKkblmyb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796636026; x=1828172026;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=OCksvkc/PoYZ7f6cZJuy8ExXWUI/n9c2ErEBDdEuhDA=;
+  b=NKkblmybKwsI4qjl0cR6L9sXkHReF55j6c+7gSn/uLE2n4I0jKSnRZ+B
+   4SwWYY68O4HGJFHKL5KT2pcqBUXD+DgeffBlROi8T70+rk9hEUdAfdy3V
+   PY5+Ht0X7pk2T9XuPcC9Fww67gs9hiW3oLndqmGubKnFDPXJRGHtISzuI
+   nD0/n8R9R6PJrVhxzA4GInTpQ4bVdrZ/my408UaiV7FTTR3DKesV2qCGc
+   oYjFdNDAXKTel9uTiVjG9VYFpv4HAobg4KMy7uV4ywIziPeXPUEAeg8nx
+   +x7dNYjNnfw/BSEi/nA2JmsfAtcPifrRWmdPA80HdiZ8GIHokKlZeTG2e
+   g==;
+X-CSE-ConnectionGUID: JJoRAM8aTN6PGf4gFJzi/g==
+X-CSE-MsgGUID: Zwwz+WKxQTWwhRUHFODXfg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5481438"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5481438"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:33:46 -0800
+X-CSE-ConnectionGUID: mYRQL2lVSYijsuLTvBQf8g==
+X-CSE-MsgGUID: DLyOs7jQRDyD713n63STxg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="16286834"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:33:42 -0800
+Date: Mon, 7 Dec 2026 11:33:40 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: zl020895 <zl020895@163.com>
+Cc: Michael Walle <mwalle@kernel.org>, longzhao@ambarella.com,
+	Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
+	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	Kim Seer Paller <kimseer.paller@analog.com>,
-	Ariana Lazar <ariana.lazar@microchip.com>,
-	Rodrigo Alencar <rodrigo.alencar@analog.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Janani Sunil <janani.sunil@analog.com>,
-	Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	Mika Westerberg <westeri@kernel.org>, devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/4] dt-bindings: iio: bd79703: Fix VFS explanation
-Message-ID: <f78d979cd7ec6df009da2439468003c272d1de6a.1796635514.git.mazziesaccount@gmail.com>
-Reply-To: Matti Vaittinen <mazziesaccount@gmail.com>
-References: <cover.1796635514.git.mazziesaccount@gmail.com>
+Subject: Re: Re: [PATCH v15 03/14] gpio: regmap: remove gpiochip before
+ tearing down irqchip
+Message-ID: <axZ9dDUaHErJQ_jk@ashevche-desk.local>
+References: <20261118-cv75-gpio-v15-0-e3c563673fe1@ambarella.com>
+ <20261118-cv75-gpio-v15-3-e3c563673fe1@ambarella.com>
+ <av6n3oNVl2pyeLBK@ashevche-desk.local>
+ <58bc2391.8c7d.1a2178371d0.Coremail.zl020895@163.com>
+ <DN54QQWONZY2.188GEUWLPOSOS@kernel.org>
+ <axKnbV-Uew_7pRgX@ashevche-desk.local>
+ <778fc2ff.4103.1a24ec740c6.Coremail.zl020895@163.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,78 +92,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="75bLOz5yR1ZrxmMi"
-Content-Disposition: inline
-In-Reply-To: <cover.1796635514.git.mazziesaccount@gmail.com>
-
---75bLOz5yR1ZrxmMi
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <778fc2ff.4103.1a24ec740c6.Coremail.zl020895@163.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-=46rom: Matti Vaittinen <mazziesaccount@gmail.com>
+On Mon, Dec 07, 2026 at 12:33:30PM +0800, zl020895 wrote:
+> At 2026-12-04 19:43:41, "Andy Shevchenko" <andriy.shevchenko@linux.intel.com> wrote:
+> >On Thu, Nov 26, 2026 at 01:09:34PM +0100, Michael Walle wrote:
+> >> On Thu Nov 26, 2026 at 12:00 PM CET, zl020895 wrote:
+> >> > At 2026-11-19 15:40:14, "Andy Shevchenko" <andriy.shevchenko@linux.intel.com> wrote:
+> >> >>So, AFAIR Michael rose the question that this patch makes the unregister flow
+> >> >>not reverse symmetrical to the register one. I took a look at this and I can
+> >> >>say that this is a bit twisted. The pure creation part is independent, but
+> >> >>to function it requires GPIO chip to be instantiated. So, yeah, this patch
+> >> >>is a bit controversial. Let me see what we can do here.
+> >> > Hi Andy,
+> >> >
+> >> > Any conclusion on the unregister ordering in 03/14? I have a v16 ready
+> >> > (Sashiko IRQ-defer fix). OK to send v16 as-is, or should I wait for your proposal
+> >> > on the teardown order?
+> >> 
+> >> FWIW, I'm working on a cleanup and a fix for
+> >> https://lore.kernel.org/r/20261123040142.48880-1-joseph@telaak.dev
+> >> 
+> >> This might also help with your case.
+> >> 
+> >> I hope I'll have something ready later today.
+> >
+> >Thanks! Indeed, that looks awesome. I suggest Ambarella people to incorporate
+> >what Michael does into your tree and give a good test. And if works as
+> >expected, rebase patches based on Michael's series.
+> 
+> Hi Andy, Michael,
+> 
+> Thanks for the nice solution.
+> 
+> I already tested Michael's v2 on Ambarella CV75 with gpio-pl061
+> converted to the new create/remove_irq_domain contract: unbind/bind
+> stress and gpio-hammer both look fine. I will rebase our GPIO series
+> on top of his once it settles.
+> 
+> I had planned to reply with a Tested-by, but my @ambarella.com
+> address appends a confidentiality footer by default, so it is not
+> suitable for list mail. That is why I always use this @163.com
+> address for replies. I am checking with IT whether that can be
+> removed.
 
-The BD79702 and BD79703 have a VFS-pin, which is used as a full-scale
-voltage for part of the outputs. The binding document claims that this
-voltage is used as full-scale voltage for all of the outputs.
+You can use @163.com address for the tag, as we know that it's you.
 
-Fix the binding document by listing the exact outputs and what is used
-for full-scale voltage.
-
-Fixes: f6ed0ca1d9c3 ("dt-bindings: Add ROHM BD79703")
-Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
-
----
-Revision history:
- v1 =3D> :
- - No changes
----
- .../devicetree/bindings/iio/dac/rohm,bd79703.yaml         | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml b/=
-Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
-index c00fa50e42e8..1ec44e62f50b 100644
---- a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
-+++ b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
-@@ -34,13 +34,15 @@ properties:
-=20
-   vfs-supply:
-     description:
--      The regulator to use as a full scale voltage. The voltage should be
--      between 2.7V .. VCC. Not present on BD79700 and BD79701.
-+      The regulator to use as a full scale voltage for outputs AO1 and AO2
-+      on BD79702, and for AO1, AO2, and AO3 on the BD79703. The voltage
-+      should be between 2.7V .. VCC. Not present on BD79700 and BD79701.
-=20
-   vcc-supply:
-     description:
-       The regulator supplying the operating voltage. Should be between
--      2.7V ... 5.5V. Is used also as a Vfs on BD79700 and BD79701.
-+      2.7V ... 5.5V. Is used also as a Vfs for all outputs on BD79700 and
-+      BD79701, for AO3 and AO4 on BD79702, and AO4, AO5, and AO6 on BD7970=
-3.
-=20
- required:
-   - compatible
---=20
-2.56.1
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
---75bLOz5yR1ZrxmMi
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsWfWcACgkQeFA3/03a
-ocVogwgA0FVcpoxJunbqBCfwzyKZ0dDeeYGGUgaX2H0arEQb02WJLRQsq3dxcThH
-Jin6GU7Qi4QgJ6ZLU46//Ix5b8R7WgwKqNkL25+tvPtNsRL4tQ24mnr5Ctfs/sEi
-mBiVTWMt4ZTR/zcgO7SgN2ZraPOpKQbQElUrNFHfVixIMp8t273V4cEkogooBeUh
-q3TIgkVpGh8mm5OPG8sbMifCW2442VNOYaGUeS33KvSfgFOKjlIGnCMvKLKswaPj
-HZk9H6NuqriAvARjcehjyqU+wcS09xkcLnH/7LvEnEoOOi+RDmMxf1tdPmGxvMKK
-NKlQJZPsXIk8xtmpFUtRde7SOQVdrQ==
-=MGQW
------END PGP SIGNATURE-----
-
---75bLOz5yR1ZrxmMi--
