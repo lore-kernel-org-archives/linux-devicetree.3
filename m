@@ -1,107 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796635720;
-	b=F+rIq2dBHpWsuAS4pqWJPJ4oM0TjXsXQDrFrijU2lpnt8CvxPYVZPhdcdzFV1+TE/NDP
-	 JxaQSA1P58G8PG6OlQBS2hNAMUwMZ5ho3ijcYM40n+TI/3GL+spM5zrPNJPErkxr6mSA2
-	 nw/fLpnJNovrLrTMkvwIcdbjbetgAGVdYteVb5xKlJQBlOpPOd5KfS9kulY4ArszBrJSM
-	 GFOGWe0ySXs2HjQUh3fzUKlUt4Q6cfnv33W15tkQUhxzsBnnsWuhacrWWt6zjRyEmlI1p
-	 hi13rka6vAYhrxdGDEW5CwYOKZmE7o2dIMzOP5G/ODvg2xsKVPTGX2JAWh4bWl7L3Vw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635720;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Opm0bkBWoh9Zao3+KYGuxAdufNaJHXPr0vVPKnCIaxk=;
-	b=vGn7auG84JhD3Ox4F1RZEXvHZZUsThsswu2gxi2M5YxhK7md62wOX5ke6RoXjGWNj4Xa
-	 JMRR7V0/WfAQ1+GRvvxHIYpxk9ml6WBe3JeMPNSnQdY5g/XUx8jCfWViC+I7O6iV2sdu9
-	 TR1A197otdzgVK+5XKKLl/BzR9mg+d+tOJMIvl1gfaczGeMsMb7obrTdq1O/QPPCufS3I
-	 mjZjlEsL3lkd1gIFOQY3AQHrP07I6qM2UlstyVvb0IPSjCJjC/4M0IGs0jfFxz/Vz8l1x
-	 cBndFbHjyGw7s3KKig5FeuizvG0/ezLcWdAebmangUk9G9C6ON8uE6FHEt+qUy3vqzw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=QMhLoREe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.9
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011009.outbound.protection.outlook.com [40.107.130.9])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796635727;
+	b=Z0wCQqKXLIFngKOE7YUaDbd80WB9YahJvgsPztM71XCQP/8zaaTm+wnU7h6GXGoB0hyP
+	 2TTvX30ebQ1LXM0wMOCsdKITKUbHB6DGHl3196hMMMUUOI1Ny22hBABIXeo0gn5iAbqtT
+	 /O+85C8Dimb2Bdk0tDJKL+9xcQxAK385a38ZUWp157ERRQxuQaNJXQeGRup/hLb05h/Yr
+	 2FzHBgptxNwJw7Niqx4kV96/v0Uef57GSch4v9viPp6VxXbW5g0qVhTZQy5XL4ExRciY2
+	 A/4woneKFXKs3mES8brUxlaQ7QmgOpqpO910nXcHMA3cF6F8ao61wxEgOwWeNxPxcZA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635727;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=F5aAP9jgVb7a6boKN9lH5hFpWzCJXG7SYIOoDBh5rt4=;
+	b=eqdmiKH0BDS1dcn/k5hb2VsmLTRSRHutFvtBQOPngSG2eFj+Vq8Wc7evJmZEfwvQR2BO
+	 R+1gx2ibgQbm5jqmOkl2i360vJRQPY1seibb7hgh0A+yAp3ptyG6ZOXjedWLT2Ro0GGhP
+	 zaZRwwslRqE2jWUrVJd7MbqiJViGFDSUggYEWYoyaLrvQZaE98lStgYhKBYsKC6VLKWGJ
+	 MNjhpFikbF7qgJCMzz8IC3dJObqSnREWB89XVNBQMJHARuXbNhLGamWOm2h9eiDYDHzQs
+	 tDuSgfc0pDA3V5QJIzyrnxMes8gXOSHZzMhkAQlgWW+peelJkKCeIk6JoOlzQfC+qMg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2OJHZo9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B73D2606A690;
-	Mon,  7 Dec 2026 09:28:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B73D2606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F026C606A699
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:28:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=QMhLoREe
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eiHzMsz9O0juCSSK4YxzWcyThdXn4N2jRrV3Id1cTmPJW3D4b4GPNRbBwjMu38fFWH/fFUYl1wurQH+PK8pzzXrPwaPf7qdzQkjh07yW+5Vfb3LaX/qeqAW4rdlYjkARq8eQm8EjK3h24PhkEkrXkqgWKrrnqLNpU04+81VOsItWt2XQdEk8/hOEg7O/Z7KrPwUTNVvIU9XQtRBsRgUsm+9zSmZ67KViMD31/sak+lzoh+Jx1YsB9F288tEOa+6JSqfrCGUhgn9mC92GWgBGBnDNpMF8BC/Pe8coxWRqwBnNlBqb6mebVyKh9hdZafsJ6iFJAJONJTGPzPV/ceR7OA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Opm0bkBWoh9Zao3+KYGuxAdufNaJHXPr0vVPKnCIaxk=;
- b=xPKQMUHJVK0lpzxZcpY+fxg+xv+CiFqQ8PzpQ8HQt6C7IHdelaATwlrwsUzqDehXnR+Jd6XZzo69+i1lhCsLmikVNgjbYSSlBpMkQaBh10ddmWr2KCMUguHoKxJpRRRGtzQ6NPICwyHqyw5ih8J7F7Fbn1IMJE+/ToFd5mhGk1dt61YfZNbWGzLmOiMkHGFw06KaeVgSI93RTuvaSjHhPmvTN26FxVwYKFL20zMJgOjiSi/t2HuXZTmBBaEJCG49+r+rAgZBAfuqhY1pP+WQcZpuzReG5YMNk6e6MbT0bYjHSsXH7jqf0H1wqrJzzSMZ+XCzBZHwZ0C8KfuGsbZAVQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Opm0bkBWoh9Zao3+KYGuxAdufNaJHXPr0vVPKnCIaxk=;
- b=QMhLoREe02oP7wskCOllGBDM5TPubw/vQ4I+5Pot5k/Le39tqaPWY9VnaSvoUGBCSX4HkqnCfLgTHxm3s+LDfZMnFOH+3t5XzfasavVwI2ws3/TgiSOEODhSmYUIPjFnSQE4EKxajkP2ppaZf2eA1V5muxEeo+oCOlDo373cpSQTcQOrnJJ8t6kCnT6BC98og+0S6cKZuo+o8n6vKSxsIQ8r7XSAFbLiBG5tGRz+MEBY9vQvU6Glov9/ONth9S5pH5ixHuiT8g+F/GkJJEV/smC6E1cFWkJDDYI7/UXWpIMdZzjkUj0QkfRf3xLi41i9IPnri0kvWqF8Tr1/YsP7GQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from BR2PPF9D47B45B4.eurprd04.prod.outlook.com (2603:10a6:2d0::cd)
- by AMBPR04MB12181.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
- 2026 09:28:35 +0000
-Received: from BR2PPF9D47B45B4.eurprd04.prod.outlook.com
- ([fe80::6e42:6ee4:6b13:69cd]) by BR2PPF9D47B45B4.eurprd04.prod.outlook.com
- ([fe80::6e42:6ee4:6b13:69cd%7]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
- 09:28:35 +0000
-From: xiaoning.wang@oss.nxp.com
-To: netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	daniel.baluta@oss.nxp.com,
-	frieder.schrempf@kontron.de,
-	Wei Fang <wei.fang@nxp.com>,
-	Rob Herring <robh@kernel.org>
-Cc: Claudiu Manoil <claudiu.manoil@nxp.com>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>,
-	imx@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Clark Wang <xiaoning.wang@nxp.com>
-Subject: [PATCH net-next V3 6/7] net: enetc: add i.MX952 ENETC support
-Date: Mon,  7 Dec 2026 17:27:34 +0800
-Message-ID: <20261207092735.3028324-7-xiaoning.wang@oss.nxp.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
-References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI3PR02CA0003.apcprd02.prod.outlook.com
- (2603:1096:4:295::15) To BR2PPF9D47B45B4.eurprd04.prod.outlook.com
- (2603:10a6:2d0::cd)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2OJHZo9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 614251F00A17;
+	Mon,  7 Dec 2026 09:28:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796635726;
+	bh=F5aAP9jgVb7a6boKN9lH5hFpWzCJXG7SYIOoDBh5rt4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=a2OJHZo9hJmBq7YnikqTbVUwgCoFz/KJ1mbFwB5GIqiNOqykaAkp6fUYaACt8WjbV
+	 tRFyX0bImgMBQ/j/FoLeGMkll1F39tG7wiLgGFjrFOS0GYeSCo/KeMMrvf5EMGz8/m
+	 PrAXRij6+GE7BlXjPL07qlCqWDbsvhTqiUKIV4eV5V/WsNLKPbfwN0ejCvv366D5Lw
+	 PBlWshLO3Db8ACmqWTfnbO0qeDNjjcv4ynWoMVlgzjb1enklhU5xvm8mX85fQ9suCK
+	 vZM/RMf3obwkTw6BJStxZ8EBUxuTZNDqOdctsDOtxHNbU0/kFjWtbDMUdVO2ZoMjro
+	 DWMiGau/KPF9w==
+Message-ID: <sashiko-outbox-253695@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/5] spi: dw-g2: Add support for indirect read and
+ write for spi-mem transfers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Prakriti Sharma" <Prakriti.Sharma@synopsys.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207085728.190151-4-prakriti@synopsys.com>
+References: <20261207085728.190151-1-prakriti@synopsys.com>
+ <20261207085728.190151-4-prakriti@synopsys.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 09:28:46 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -110,168 +60,115 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: BR2PPF9D47B45B4:EE_|AMBPR04MB12181:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: a62e60d5-5f34-4abf-8a78-580c00903373
-request-id: a6cefba8-eba3-4d2e-9c71-08df544477e1
-X-MS-Office365-Filtering-Correlation-Id: a6cefba8-eba3-4d2e-9c71-08df544477e1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|19092799006|366016|376014|7416014|23010399003|10067099003|261102123227099003|56012099006|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261009223027099003|18002099003|22082099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	08R+3Ta0GBHHeUpuZEysKkmZnTFaoxhUpj7832Zv0tWfE2kJ5IYNYBYek0QaGJv5OgkBbgly1AjVCknQ74kg/2cGLpF7RVHhTxCY454SzVUKl7+7o2JrSZlF51nd4P6vPQKPI4eHhuAauz52O59OdawUtAINlDLoUvwNYlRRgyHYFtrm4yyU3+QUFSRtZtqtu/LjAztbrEwZp4gz5K+zNYZk7eYpb8WWrO+XcKBdXttzMUDCrvgVTBrV74HckSJhcOsI32Ca15wUOHy5Mbu6W6NEPC/ATU1P1wSOMGZYDJ9vCCdwrxoMkXshwVKfbCFqPIF0ZKJzqZM8ln+nG0YIMYT7eOoC7ebRoXfU2E5CZw7NkRIHHoXwCEwaTjjczwKnHZhV9bD+qto+dO6EBKdoVsVMRtrx17fNb96FCkaSqso3kzW+nw+9+ZVdzWyU8t1C5M3PNnNoMUwMGzYzBPtip9knX7yRUrv7Kwdc8dgzZhmB92EzHmnTHbxfb+LXgKrMDmvhYztGv5b0F8Mr4J4Y6pwFxH1kyhrudcedbRC4ClCuj+CjBgc75UFOhFKDp8XOT85lRX6zMyMr6LTTFblEleVdseFj0q+wrxRfW7dUiUzUekWz0CT1/mC8eVdYqKERTZDCBGe2HYmu2MJWyfsxo94qBll+5qih50vTRmejEYM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(366016)(376014)(7416014)(23010399003)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261009223027099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?mw0Zk6e01XbNpjKt+kqdlES4wWbjYxdPNaBys5TS0vdMF2Osz7naZ3bJ/YFM?=
- =?us-ascii?Q?xsDIiU5Dh6F9GHF6hF9TfcL7ToypaJWJ+k2CGm1Ul8Ln5YwDNdjSnQ5rw39c?=
- =?us-ascii?Q?HjkKAHNee/odDALeVbcCTg2WdFU20NtAK1nLXy/SsBtYS+blG6mE9tJ+7K21?=
- =?us-ascii?Q?nr9DnpF65rlXZZZJ0i31tk7mxKf7miO1aVatK/+fYqHkVVhxdNOt+GZ73Bbj?=
- =?us-ascii?Q?+aRy03Bj+ZwFT9t05h9F7RXtjpVFpLmZTvt9AoENrze3T+KqUx/TSrMCdgw/?=
- =?us-ascii?Q?YF7b4RKmrzDNhVC3Ik3sIAMg5cwXVRSHd6kgrCRlivObxMbfgbrcrSqcUzd5?=
- =?us-ascii?Q?IwevFC5i7zPsSLCETxeOg4imvbJKowLGKmjNHZ8dFgKjRlUdWXiuhzglPmYa?=
- =?us-ascii?Q?PsGwlXN/Yn2wFyFNl2kLupN43Cg4zDrP2uASg9ib9XSOI9IKBl71sAX62Zdt?=
- =?us-ascii?Q?9h1YY0STYzVoV/ryhpH5ql+TjUaatbJy2vH1B9Wp1yQoWi/ZsUDfsFIFjNA3?=
- =?us-ascii?Q?j9in7sctGIriqpDszCvqjXoYtFEF7+cr96rFGzFQ5MV3A436lwVPfAeI9225?=
- =?us-ascii?Q?wOcqP6eZBp7oBwqhR7cbVWhmql70Qk1OYegOBGOltAGL1kDVAcRirdj31YRQ?=
- =?us-ascii?Q?vk3zdmhc37aW/38BbOtZ/rqqxTAsPDuNvsV65/1v9olylM3IbWsW3Klf5bC4?=
- =?us-ascii?Q?2k4ZnBrX+PFt3g8XiaIRxhhU9YcIiNRhETLreaCeKMLM2DUftJ2SpUFh9WLU?=
- =?us-ascii?Q?YuK8CX4dmPUFYuB7lrJ4L2Z+hfAcVjQqYd5F/NFwjI+oVM/f36RuEcD2zRmQ?=
- =?us-ascii?Q?OrACE115qQTEHRvPdHQsIgHp2sVFOUQ5j14cu2P/2oEIktVzuRxwm+iAEY7D?=
- =?us-ascii?Q?SwtC4lef9WrWpToNsZtPMTZrE+9rMrOnsGHesoDw86+QM9ilD3bWfJwR3hnH?=
- =?us-ascii?Q?n82T/9jGg27Vs+KGgLMszHcUXapTntY+/YbUUMLjzMGdCOo2evUWa0aLlThJ?=
- =?us-ascii?Q?/JFcXPAkMsUwplLHHEHgwOMyKAMDicECEYf7C9Khs/AWoEjg7y4fb0X21UwC?=
- =?us-ascii?Q?3gYy0gIdPH7yDYT8Y7pvr77zwNpEf2nnxvJoqAWKPUzWEEygC7nbqQepWqfU?=
- =?us-ascii?Q?gzXkMJey1mkG9Si0ax4jh7Ppf60kJh+e+1ZqxJn/OiIoW/0t1SapsUlb2pHe?=
- =?us-ascii?Q?8zF7uMP51rT24w8cShl9lG1rutwvDFcftPhdrJDjCF5IomxDpLkohCfklWkR?=
- =?us-ascii?Q?PkqTgLLOUNDudWLtCTPhXWJtUGJmlhPLdHk0dTUc/5sjL5FO6Kpg7lxVquZT?=
- =?us-ascii?Q?0KnrVQtS9QU0q8fNFZ3zYphkXO5fUnycCcTIKKsxuwenCem6EXwuWXGmzWcK?=
- =?us-ascii?Q?FaKZMP+93Jhnt+uuVd6G/TfPfRu0rU8RBV1qYAAhiREmpvHGLWk1HGkMjRPm?=
- =?us-ascii?Q?sJL91Lz6uSCr2wROOZS8gOobUCk2QO+WnGTDZ1UkWWHuIhjXGcUO2jWV6TXz?=
- =?us-ascii?Q?JVyWyNwZsgu5W7zsoc56ggPKF7qzctK0JIaxc+z+hDL4MSLmmPKX3NkQ4Lbp?=
- =?us-ascii?Q?3S60TzPoB2b4tIBwfE+JE1CSB19q8EKnPKKeMzN/W6BBizdzUfrc8QZUnrDW?=
- =?us-ascii?Q?JwiDgKovIHKqQqaPJkPkp/y+sYDPmJBQMAyaSYS8JXLyn6sWw+8pzXfo5Rb7?=
- =?us-ascii?Q?HUBZa3y2aCxqCgZe/fQnxhzY0bFI5GW60t23mNf/J91Y2CBaWPVGwPbP3dqU?=
- =?us-ascii?Q?49GddFaogX49ATTr04m7L9sGD6E5tHclsFi/xY+HPnAO9gNPld0P?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a6cefba8-eba3-4d2e-9c71-08df544477e1
-X-MS-Exchange-CrossTenant-AuthSource: BR2PPF9D47B45B4.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:28:35.6473
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: TAOtLvtfsYY03m3aYO+uTIOozFKsM1N3fbAlo5Ksq6gPUdLdFpascYEl6uaiTa2TVFXCQxXIMYI2pXxu0UKp8dqix3Z6ypB6EvraQvzj4/jq2tIGkCwjy3bP2KTI2yeU
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB12181
 
-From: Clark Wang <xiaoning.wang@nxp.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] spi: dw-g2: missing CPOL/CPHA in dw_spi_g2_build_ctrlr0() for
+  indirect ops
+- [Medium] spi: dw-g2: dw_spi_g2_indirect_write_setup() can program
+  illegal BAUDR=3D1
+- [Medium] spi: dw-g2: dw_spi_g2_indirect_write_setup() may program
+  illegal BAUDR=3D1
+--
 
-The driver gets the driver data of ENETC based on the IP revision, so
-the ENETC PF and VF fail to probe on i.MX952 because its revision(v4.6)
-is not present in enetc_info.
-Add the v4.6 entries to enetc_info.
+commit ca9f9f0e7a66b94efd9886869e11f98aef153b7d
+Author: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
 
-Unlike i.MX95 and i.MX94, the NETC system clock of i.MX952 is 133MHz
-rather than 333MHz. So add the new PF and VF driver data with
-ENETC_CLK_133M for ENETC v4.6.
+spi: dw-g2: Add support for indirect read and write for spi-mem transfers
 
-In addition, similar to i.MX94, the PTP timer is function 1 of device
-0 on the PCIe bus of ENETC 0, so update enetc_get_phc_index_by_pdev()
-to support getting the PHC index for ENETC v4.6. ENETC 1 resides on a
-separate PCIe bus and uses the 'ptp-timer' DT property to reference
-the shared timer (which its VF also inherits via pci_physfn()).
+This commit adds FIFO indirect read and write support to the DesignWare
+SPI G2 controller driver for bulk spi-mem data transfers.
 
-Signed-off-by: Clark Wang <xiaoning.wang@nxp.com>
----
- drivers/net/ethernet/freescale/enetc/enetc.c  | 23 +++++++++++++++++++
- .../ethernet/freescale/enetc/enetc_ethtool.c  |  1 +
- .../net/ethernet/freescale/enetc/enetc_hw.h   |  2 ++
- 3 files changed, 26 insertions(+)
+> diff --git a/drivers/spi/spi-dw-g2-core.c b/drivers/spi/spi-dw-g2-core.c
+> index bda13e9c5e592..12fefdfa29292 100644
+> --- a/drivers/spi/spi-dw-g2-core.c
+> +++ b/drivers/spi/spi-dw-g2-core.c
 
-diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
-index e3aa117d323d..d0cfe30005e2 100644
---- a/drivers/net/ethernet/freescale/enetc/enetc.c
-+++ b/drivers/net/ethernet/freescale/enetc/enetc.c
-@@ -3820,6 +3820,14 @@ static const struct enetc_drvdata enetc4_pf_data = {
- 	.eth_ops = &enetc4_pf_ethtool_ops,
- };
- 
-+static const struct enetc_drvdata enetc4_6_pf_data = {
-+	.sysclk_freq = ENETC_CLK_133M,
-+	.tx_csum = true,
-+	.max_frags = ENETC4_MAX_SKB_FRAGS,
-+	.pmac_offset = ENETC4_PMAC_OFFSET,
-+	.eth_ops = &enetc4_pf_ethtool_ops,
-+};
-+
- static const struct enetc_drvdata enetc4_ppm_data = {
- 	.sysclk_freq = ENETC_CLK_333M,
- 	.tx_csum = true,
-@@ -3854,6 +3862,13 @@ static const struct enetc_drvdata enetc4_s32n79_vf_data = {
- 	.eth_ops = &enetc_vf_ethtool_ops,
- };
- 
-+static const struct enetc_drvdata enetc4_6_vf_data = {
-+	.sysclk_freq = ENETC_CLK_133M,
-+	.tx_csum = true,
-+	.max_frags = ENETC4_MAX_SKB_FRAGS,
-+	.eth_ops = &enetc_vf_ethtool_ops,
-+};
-+
- static const struct enetc_platform_info enetc_info[] = {
- 	{ .revision = ENETC_REV_1_0,
- 	  .dev_id = ENETC_DEV_ID_PF,
-@@ -3896,6 +3911,14 @@ static const struct enetc_platform_info enetc_info[] = {
- 	  .dev_id = NXP_ENETC_VF_DEV_ID,
- 	  .data = &enetc4_s32n79_vf_data,
- 	},
-+	{ .revision = ENETC_REV_4_6,
-+	  .dev_id = NXP_ENETC_PF_DEV_ID,
-+	  .data = &enetc4_6_pf_data,
-+	},
-+	{ .revision = ENETC_REV_4_6,
-+	  .dev_id = NXP_ENETC_VF_DEV_ID,
-+	  .data = &enetc4_6_vf_data,
-+	},
- };
- 
- int enetc_get_driver_data(struct enetc_si *si)
-diff --git a/drivers/net/ethernet/freescale/enetc/enetc_ethtool.c b/drivers/net/ethernet/freescale/enetc/enetc_ethtool.c
-index dd0654683b09..e9d385fd0929 100644
---- a/drivers/net/ethernet/freescale/enetc/enetc_ethtool.c
-+++ b/drivers/net/ethernet/freescale/enetc/enetc_ethtool.c
-@@ -1149,6 +1149,7 @@ static int enetc_get_phc_index_by_pdev(struct enetc_si *si)
- 		devfn = PCI_DEVFN(24, 0);
- 		break;
- 	case ENETC_REV_4_3:
-+	case ENETC_REV_4_6:
- 		devfn = PCI_DEVFN(0, 1);
- 		break;
- 	default:
-diff --git a/drivers/net/ethernet/freescale/enetc/enetc_hw.h b/drivers/net/ethernet/freescale/enetc/enetc_hw.h
-index 8e6a9d366d40..e0648f5a0ee3 100644
---- a/drivers/net/ethernet/freescale/enetc/enetc_hw.h
-+++ b/drivers/net/ethernet/freescale/enetc/enetc_hw.h
-@@ -415,6 +415,7 @@ enum enetc_bdr_type {TX, RX};
- #define ENETC_REV_4_1		0X0401
- #define ENETC_REV_4_3		0x0403
- #define ENETC_REV_4_4		0x0404
-+#define ENETC_REV_4_6		0x0406
- 
- #define ENETC_G_EIPBRR1		0x0bfc
- #define ENETC_G_EPFBLPR(n)	(0xd00 + 4 * (n))
-@@ -1049,6 +1050,7 @@ struct enetc_cbd {
- 	u8 status_flags;
- };
- 
-+#define ENETC_CLK_133M		133333333ULL
- #define ENETC_CLK_333M		333000000ULL
- #define ENETC_CLK_400M		400000000ULL
- #define ENETC_CLK_500M		500000000ULL
--- 
-2.43.0
+[ ... ]
 
+> @@ -653,6 +747,301 @@ void dw_spi_g2_program_baudr(struct dw_spi_g2 *dws,=
+ u32 freq)
+
+[ ... ]
+
+> +static int dw_spi_g2_indirect_read_setup(struct dw_spi_g2 *dws,
+> +					 const struct spi_mem_op *op)
+> +{
+> +	u32 ctrlr0 =3D dw_spi_g2_build_ctrlr0(dws, DW_SPI_G2_CTRLR0_TMOD_RO,
+> +					    dw_spi_g2_get_frf(op));
+
+[ ... ]
+
+> +	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR0(dws->cs), ctrlr0);
+
+[Severity: Medium]
+Do dw_spi_g2_indirect_read_setup() and dw_spi_g2_indirect_write_setup()
+drop the device's SPI_CPOL and SPI_CPHA settings?
+
+dw_spi_g2_init() advertises SPI_CPOL | SPI_CPHA in ctlr->mode_bits, and
+dw_spi_g2_supports_mem_ops() accepts non-Mode-0 devices.  Unlike
+dw_spi_g2_transfer_one(), which ORs DW_SPI_G2_CTRLR0_SCPOL and
+DW_SPI_G2_CTRLR0_SCPHA from spi->mode, dw_spi_g2_build_ctrlr0() only sets
+DFS, TMOD, and FRF.
+
+A flash device configured for SPI Mode 1, 2, or 3 will therefore silently
+run indirect reads and writes in Mode 0, breaking communication.  Should
+dw_spi_g2_build_ctrlr0() program SCPOL/SCPHA from dws->curr_spi->mode, or
+should dw_spi_g2_supports_mem_ops() reject unsupported SPI modes?
+
+[ ... ]
+
+> +static void dw_spi_g2_indirect_write_setup(struct dw_spi_g2 *dws,
+> +					   const struct spi_mem_op *op)
+> +{
+> +	u32 ctrlr0 =3D dw_spi_g2_build_ctrlr0(dws, DW_SPI_G2_CTRLR0_TMOD_TO,
+> +					    DW_SPI_G2_FRF_STANDARD);
+> +	u32 spictrlr0 =3D 0;
+
+[ ... ]
+
+> +	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR0(dws->cs), ctrlr0);
+> +	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR1(dws->cs), 0);
+> +	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SPI_CTRLR0(dws->cs), spictrlr0);
+> +
+> +	/* Per-op BAUDR: tuned ops use op->max_freq, others cap to safe rate */
+> +	dw_spi_g2_program_baudr(dws, dw_spi_g2_op_freq(dws, op));
+
+[Severity: Medium]
+Can dw_spi_g2_indirect_write_setup() program an illegal BAUDR=3D1 here?
+
+This path configures CTRLR0 with DW_SPI_G2_FRF_STANDARD and leaves
+INST_L=3D0 and ADDR_L=3D0 in SPI_CTRLR0, where dw_spi_g2_transfer_one()
+enforces a minimum divisor of 2:
+
+drivers/spi/spi-dw-g2-core.c:dw_spi_g2_transfer_one() {
+	...
+	/* BAUDR=3D1 is not allowed for standard SPI without INST_L/ADDR_L */
+	dw_spi_g2_writel(dws->regs, DW_SPI_G2_BAUDR(dws->cs),
+			 max(dw_spi_g2_baudr(dws, xfer->speed_hz), 2U));
+	...
+}
+
+Because dw_spi_g2_mmio_probe() sets dws->max_freq equal to dws->clk_rate,
+any write whose op->max_freq or spi->max_speed_hz reaches dws->clk_rate
+(or is unset) gets BAUDR=3D1 from dw_spi_g2_baudr(), which can cause
+malformed clocking or failed bulk flash writes.
+
+[Severity: Medium]
+Does calling dw_spi_g2_program_baudr() without a >=3D 2 floor violate the
+controller's BAUDR=3D1 restriction on standard-SPI page programs?
+
+In spi_setup(), a flash device whose spi-max-frequency is omitted or
+greater than or equal to ssi_clk gets spi->max_speed_hz set to
+ctlr->max_speed_hz (dws->clk_rate).  Standard-SPI writes routed through
+dw_spi_g2_indirect_write() (including SPI-NOR page programs in commit
+"spi: dw-g2: Add support for memory-mapped XIP") then write BAUDR=3D1 with
+INST_L=3D0 and ADDR_L=3D0, risking corrupted flash writes.
+
+The same missing BAUDR >=3D 2 clamp also affects dw_spi_g2_cmd_only_setup()
+and dw_spi_g2_reg_op_setup() from commit "spi: dw-g2: Add support for
+Synopsys DWC SSI v2.02a controller".
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207085728.1901=
+51-1-prakriti@synopsys.com?part=3D3
