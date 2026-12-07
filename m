@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667443;
-	b=zJx+fWtyhhtjOGc+K4blUAICG/dtGcv+nwpqMMTNsXmdKzlcC9Wdz/9X7NdOutZ58gNH
-	 UaH5sYnHSeBH+reynilYThf8w9MssWPKsSSI/FhH14v3PKN03cwNFp0qtmd2gKElkPAAm
-	 uyeCqjT+dlvEbOsZ9rPkzmoj4PprO7JlCRKlVa7HOdKetWSE335O53HYaXwx9qc2lJfDd
-	 LCV767zxFoF7+wnasNwF8tPOFFxlXzTjAjUg49pn8PNVS6wTbLQ6Q1rwZ5DCFLu389PsX
-	 46YTqtlVoDqHxGKAiXlu559OuaFjotLGxJhmgT15Syi1qEl6trMR2VyuZ4L3zVbK5Qw==
+	t=1796667456;
+	b=Itzs21nUJxRUViZko3OnnnoPdGi6m8mfdRtsOkn6GGZJDZxTsHhbSgGw9cC0iFyEhLwX
+	 Cj50e+e0KkjFGHb4C4LqAJgwazwhC2KipFvoulG0qbV6pxPoMCFzudHt26ixFgL3FSU3f
+	 fkbw970hpSJO8z1onvUArEf1hXEqYfZoZnKXZtNIXHXD1/hoK10gCEnPRg22mK16hHnfM
+	 l51SBL+8Z0cbMMr7E57kcqjlzdRyVagaRYKSR5q6MFY6tl1PSuKK0nnurQBqr4DNSLbbi
+	 Am5xvp5M3wOdIwke3ogvb+DbpPC2aLP3USEeWIKTvkz5queUSUJ5R9/UuC51RKO9Wfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667456;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=2k7DJSts7mtPBeXXez4RXfiaIZWJRYd7qbO9IkvMqMo=;
-	b=NM0P3bgJa6eydBf25bu501S7ZYbdbBa+e4WYLSiCo+dU6YTJyTrrVrvckCVA9rB4mTDZ
-	 icVAMKD9d9MlGhVHLeLu2CPyIEfP7jH26HtMfiUoTEzQHOi3C4NAl41NZClbmPi1/Bnn7
-	 t0ftDdXBXxhcrk/dcOIC+T5ziUDxrOv18NxNHe1hyYHytUTmKLyAZd7RRj6hjfrTx6jvH
-	 zLJ3ANAVvwm5pmnx6oyEikJ31NfwshrmgJtm7IkANaOUbAiyUNJF48DHMnlvF92IBDuuv
-	 Ggc6+n9MTQlRjdAyfFGS2TEfWrNN8cf79z9x68p49ZtKlNblsHKb79u3p3uU6C/FmrQ==
+	bh=Zryd9Wla3sIZRGogV2m59e1Kj1OxMtDhuqMeq+dpf9M=;
+	b=LoyCEfAkSqvzhL7pNkOzDWjteK/QmRimdfW44/w7satGyHzkPzDWeBPoGBMUn1/W808q
+	 Ihetptha6yYPRolr7BQtEVNschcxv6FjVNmOskg+c8xWR0NQWp8pvg8qptY16RxUXiS0J
+	 l+4Tfl/EcxpzJm7fWCsXqldfHzAURQlOa1pc6I7miArtcTNT/R81M34emvZWv0VIXnubW
+	 0x2J3tyoUozcWr/ixkMLDa/6M4urlGO8XdYghnl/8Q/1fVtc3cTXFM2kcDw6cz9G+nJQG
+	 gsY8/369ck894HuOqO1VXETmt3rweIlUzXhcqmUmApCS9AIoEz4K9rAC78w5akQJpMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=VnbEUbCF;
-	arc=none smtp.remote-ip=209.85.210.227
-Received: from mail-pf1-f227.google.com (mail-pf1-f227.google.com [209.85.210.227])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="U9iG5/D7";
+	arc=none smtp.remote-ip=74.125.82.228
+Received: from mail-dy1-f228.google.com (mail-dy1-f228.google.com [74.125.82.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFFB4606A333
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 18:17:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFFB4606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5F6A606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 18:17:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5F6A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=VnbEUbCF
-Received: by mail-pf1-f227.google.com with SMTP id d2e1a72fcca58-8b2382bf051so1947469b3a.3
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 10:17:22 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=U9iG5/D7
+Received: by mail-dy1-f228.google.com with SMTP id 5a478bee46e88-38692f62b22so7531360eec.0
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 10:17:35 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796667442; x=1797272242;
+        d=1e100.net; s=20260707; t=1796667455; x=1797272255;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:dkim-signature
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=2k7DJSts7mtPBeXXez4RXfiaIZWJRYd7qbO9IkvMqMo=;
-        b=2QVAJg7thbK/zK5IYN0zliEtCL1LohP/prhkyDKCQFaUmvz1EOAGkCkEQ0F3rS9y+Q
-         SHdhBBKIwYj1OZYpsL94at7qaN+dqdWF4ilKn5Jp4EboiA5vn9g3QW8FWcp6BwV92if7
-         Wj1EHAj+1tf3xUPM1mjI9z4KBUi1EEe0Bm/eKTqNLe+IyY331KeYFxRxxGirfaHWZNT5
-         3wUN1A5G9uxv11VSD2uPKLRrHrUCCj+/sSwBLlCpBVYniN0fGQD4GsHoivK7zJVF46Ub
-         JkZQ9eAIoI9Pb/+Dn9U/lUFowcuDe8Ee3YN2UyQrlQTbYYPzkJx4ppsQ7CB/DkU6LurX
-         zMnQ==
-X-Forwarded-Encrypted: i=1; AL+hErFQcLq1Q7RCAB9Z7nmuRjcEtlNHkfBUrS312R71v45ROuv3E2C0xkXYrjjQmMZHhwXswRpn2L0slHsl@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5DS/aCz50qw6IjWzheVE1DpnQykWJ4O86HVJwSatIMA3WYnPN
-	1fAgPYv7QDswtnsyj0vCQ5B9YI2dTSh/bUTFWIkdoMbwYg6BMqOiFaNsQ65agQHohpBnvuM8qh6
-	wq8ZRk1qYftcTu4SExgBphQWhfGEta6QxavZgoek8475pu1xLGRPBWAU9CR5Rrb5km0XTPK8eoX
-	fjAaFOX0mCtqpy1C0+gj7o/jnOz/o9nzHjajqwVe1xkVYiMmdjdV3r7kHSWOB83F4bzJuCfTgl1
-	zt38dSC///5mfLBdy4UMw==
-X-Gm-Gg: AZFdTZd5nZpUgkDLljgLFvP0gWsPYsURJhPhZCWeh50Yf7c76ShANsD/g70yQZ0iNx8
-	mrytvXOcBm7HwFh/2SpZ8qUxgl9+npS/ocCNdGK83rggymwRx5OsZr5LreahZR5lpaMp8LVoe0W
-	4LM5X2Z2uIxnfdmdacqakbi3aCox380WKat1Txkb0HyMoOWroN12giKBx++phdjve7MKVBqxlZ/
-	dxlZRGhDz8Y2UQDSluznEeURe6oT1BSJq9Ikuugm2QK3hkzTHaZJPpMphJMoXSrxmcysrclNZ2M
-	oTcXrBlEPO1hkQo0Y7u8olOjbrY7jo33aO6dkedrawisk7msgFS2pn6WSJWOQaHjVzi3xE12ODn
-	APXngLqCabHYHT8V0x/fnSxjnGNsbR16wIWfyjD86sPhLwiCGR0X+T9esGKUh3qU05rN6AiwEZB
-	atO2G84Vuxx0m6hGkC7PnAOSph6cNYjkVPFbebQeNv
-X-Received: by 2002:a17:90b:3850:b0:3b3:a9a4:a60e with SMTP id 98e67ed59e1d1-3b5e0604d38mr10950514a91.25.1796667442069;
-        Mon, 07 Dec 2026 10:17:22 -0800 (PST)
+        bh=Zryd9Wla3sIZRGogV2m59e1Kj1OxMtDhuqMeq+dpf9M=;
+        b=o9hz+BoXBkawvOwKt5yB1GBus238f1z+mZCJ0a9BPv0mAzvlMxxkzeJ/o0bQIMNDwA
+         f+YztlflhnrcVe/4u6xLNEKCCq64Y/eBNnbAd62erRCtyIgNow+ZviivEBu6SmrnewXN
+         PtgZR5gYF9jsIRNAl9hSrCRhuGMQQqNstZ42P3oW8m7m51gMFgjxswqhaLedeW2J72QK
+         rZYTLNQzlrUpizR3zNh47HBXCldCiFn6IlWGNzysnkHtC/1/Q0dIdr7ZThKZojog6uYW
+         fz7vyVWJql0uXidUni9upUiCJSjkFfpvVjmbov70r2XxZytolCsnacymQn7EATNIjKyV
+         OCjw==
+X-Forwarded-Encrypted: i=1; AL+hErGB9yOl9NnKqKYJXsDKJgD5w7nFR/mVgv2vanTU3rsOK+n2aOPRV/wfmDYZfRmCirjisYTy06FdxGWy@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzdTMH5u+f8Jn2MSAxgr3T2EdN9KCnbqRY6nMOegZ+SSH43b6i
+	WWgO8W0SlzD66yUwje9BlG0NlUUoxu1VyybPzGHDMQ4nZw/vNkIFSy0upMc7MwBem061RbOLp+K
+	QgasqX2IemO9ofq6U+bUU8+zy+TWzqeMyJdjCaKFKcV97rb3/P5n3zZwpU1sjXd29ZU1yFL0Gc9
+	USxRhabwVzgxZFvLn0dBv9nuyo3bJqhfgmhZ8+1bb43OmAWxw1C7zATppwFZQENI7nrXOSSLrCU
+	NnCNDLTJKJlaHoa0SWVxw==
+X-Gm-Gg: AZFdTZcdtf9JMC8eMc+x4i9NY+1WSvSgfbpSghbVqpTfudQgSvrWXt3r06DkoTzLoJx
+	xPnWrllNcme0+dBkBWspf1F2ABFJvaiq2CAtd1rJXnXWVHTgOL618eXv0bqRZByJRbvjgimYLeA
+	TXaNMFdNg1bmVeev5rxovmScS+/YD8p0PzBBumQM5F3b4RYLCoG0DpRDP1gcFLSw0RCsA0IvA/d
+	rbnml+iqkt+R08V973F2lm7FYoMwYmXW+tHoIm7KVMyrL1gnzi8vMyffH/Ls+HoqAieESwab6A1
+	WPiI55Otl2z7hsknxh+1BXzUS4kVcoId2gDU0d7Hc5hmzzWLVvcgSj6vaqHvViJpu74ak17Hu4U
+	HiiYhrzfST4Pw8jlOkeqmvF8PeZNvyyk/SkYDO201Y+04jFFBCx+4bGma2agF8gFjEpoluYHtEJ
+	AwwQE5/z/mjkoaD5Yr/DIWXoEVB4IPgQSTu8/vueYF
+X-Received: by 2002:a05:7301:9e48:b0:386:98bf:c6c1 with SMTP id 5a478bee46e88-387521d242dmr16341443eec.26.1796667454602;
+        Mon, 07 Dec 2026 10:17:34 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-26.dlp.protect.broadcom.com. [144.49.247.26])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b84bd062f8sm157014a91.2.2026.12.07.10.17.21
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-3875220a322sm1734002eec.26.2026.12.07.10.17.34
         for <devicetree@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 07 Dec 2026 10:17:22 -0800 (PST)
+        Mon, 07 Dec 2026 10:17:34 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd60e4e8bc3so2378676a12.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 10:17:21 -0800 (PST)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e1a621de0aso1058410b3a.1
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 10:17:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796667440; x=1797272240; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796667453; x=1797272253; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=2k7DJSts7mtPBeXXez4RXfiaIZWJRYd7qbO9IkvMqMo=;
-        b=VnbEUbCFnpa+bIvuZguR7ihNRBbMhnWk15kltduvjUUAqwRvoWrvzyVKwZWuibQVaX
-         Wq0Hpo+ckPzVwnI4uSIuSbxG/w62npUlizYeZXH2UDytQ7aKl3HISGPrvmcKdEJrPV/6
-         GWTeiIEEjaJIsArj1uvHArRKzl60yrmIrN0/4=
-X-Forwarded-Encrypted: i=1; AL+hErG8mPywTgQPIUhl9PbePoCKo4gHQnnjoUkTCIIpiCbAsa/YZhDlLTvPYL3C7X0K9gRzF8Yyt7lu50Mq@vger.kernel.org
-X-Received: by 2002:a05:6a20:1105:b0:41a:c764:a42c with SMTP id adf61e73a8af0-41ac764a5dbmr171503637.34.1796667439703;
-        Mon, 07 Dec 2026 10:17:19 -0800 (PST)
-X-Received: by 2002:a05:6a20:1105:b0:41a:c764:a42c with SMTP id adf61e73a8af0-41ac764a5dbmr171460637.34.1796667439085;
-        Mon, 07 Dec 2026 10:17:19 -0800 (PST)
+        bh=Zryd9Wla3sIZRGogV2m59e1Kj1OxMtDhuqMeq+dpf9M=;
+        b=U9iG5/D7nIsnN9IiG64xBHtUp+4+GPpT+Tw/pS0pKJXMpqGjgDWE4ZkC+VIOoBU/Na
+         w4U6UFJ1zXQyFiR2bzuQUAQrEPsupukiSB2TBV4ywViHvaMHxc777N/ft/echeOIJIYz
+         KkM4SEdlhrIObvx0HR04x/UqbGI3rLARPt3ps=
+X-Forwarded-Encrypted: i=1; AL+hErFRO29Zd/6BC+ZzMI0wkKXNyF1zauyl0wPmItx39IfOVHA+rV+ArxyGJG55ANfG2mKOoNQcDvoH2N1U@vger.kernel.org
+X-Received: by 2002:a17:90b:4d8c:b0:3b5:35eb:5e88 with SMTP id 98e67ed59e1d1-3b5e064c9b5mr9464463a91.27.1796667452618;
+        Mon, 07 Dec 2026 10:17:32 -0800 (PST)
+X-Received: by 2002:a17:90b:4d8c:b0:3b5:35eb:5e88 with SMTP id 98e67ed59e1d1-3b5e064c9b5mr9464435a91.27.1796667452156;
+        Mon, 07 Dec 2026 10:17:32 -0800 (PST)
 Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12355c744sm5604315a12.8.2026.12.07.10.17.17
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd12359sm144672a91.4.2026.12.07.10.17.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:17:18 -0800 (PST)
+        Mon, 07 Dec 2026 10:17:31 -0800 (PST)
 From: Florian Fainelli <florian.fainelli@broadcom.com>
 To: bcm-kernel-feedback-list@broadcom.com,
 	=?iso-8859-2?b?S3J5uXRvZiDIZXJu/Q==?= via B4 Relay <devnull+cleverline1mc.gmail.com@kernel.org>,
@@ -115,12 +115,12 @@ Cc: Florian Fainelli <f.fainelli@gmail.com>,
 	Miroslav Ondra <ondra@faster.cz>,
 	=?iso-8859-2?b?TWF0b3W5IEj9Ymw=?= <hyblmatous@gmail.com>,
 	=?iso-8859-2?b?S3J5uXRvZiDIZXJu/Q==?= <cleverline1mc@gmail.com>
-Subject: Re: [PATCH 3/4] ARM: dts: broadcom: bcm2711: Add DMA to i2s
-Date: Mon,  7 Dec 2026 10:17:16 -0800
-Message-ID: <20261207181716.768889-1-florian.fainelli@broadcom.com>
+Subject: Re: [PATCH 4/4] ARM: dts: broadcom: bcm2711: Add DMA to sdhost
+Date: Mon,  7 Dec 2026 10:17:29 -0800
+Message-ID: <20261207181729.768983-1-florian.fainelli@broadcom.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261127-bcm2835-spi-dma-v1-3-8b134991ba2e@gmail.com>
-References: <20261127-bcm2835-spi-dma-v1-0-8b134991ba2e@gmail.com> <20261127-bcm2835-spi-dma-v1-3-8b134991ba2e@gmail.com>
+In-Reply-To: <20261127-bcm2835-spi-dma-v1-4-8b134991ba2e@gmail.com>
+References: <20261127-bcm2835-spi-dma-v1-0-8b134991ba2e@gmail.com> <20261127-bcm2835-spi-dma-v1-4-8b134991ba2e@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -136,22 +136,22 @@ X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
 From: Florian Fainelli <f.fainelli@gmail.com>
 
-On Fri, 27 Nov 2026 16:21:08 +0100, Kryštof Černý via B4 Relay <devnull+cleverline1mc.gmail.com@kernel.org> wrote:
+On Fri, 27 Nov 2026 16:21:09 +0100, Kryštof Černý via B4 Relay <devnull+cleverline1mc.gmail.com@kernel.org> wrote:
 > From: Kryštof Černý <cleverline1mc@gmail.com>
 > 
-> On BCM2835/6/7, i2s gets its DMA channels from bcm2835-common.dtsi.
+> On BCM2835/6/7, sdhost gets its DMA channel from bcm2835-common.dtsi.
 > Commit 7dbe8c62ceeb ("ARM: dts: Add minimal Raspberry Pi 4 support")
-> added the BCM2711 DMA controller but gave i2s no channels, although the
-> binding requires them. The driver has no PIO fallback, so on BCM2711
-> i2s fails to create its PCM and no sound card using it can register:
+> added the BCM2711 DMA controller but gave sdhost no channel, so a
+> BCM2711 board that enables sdhost runs it in PIO mode:
 > 
->   bcm2835-i2s fe203000.i2s: Missing dma channel for stream: 0
+>   sdhost-bcm2835 fe202000.mmc: unable to initialise DMA channel. Falling back to PIO
 > 
 > Add the same dmas as on BCM2835/6/7; the BCM2711 legacy DMA engine uses
-> the same DREQ numbers.
+> the same DREQ number.
 > 
-> Tested on a Raspberry Pi 4 B with simple-audio-card and a dummy S/PDIF
-> codec: 48 kHz/S16 and 192 kHz/S32 stereo play without xruns.
+> Tested on a Raspberry Pi 4 B: the driver gets its channel and reports
+> "DMA enabled". Nothing on that board is wired to the sdhost pins, so
+> transfers are untested.
 > 
 > Fixes: 7dbe8c62ceeb ("ARM: dts: Add minimal Raspberry Pi 4 support")
 > Signed-off-by: Kryštof Černý <cleverline1mc@gmail.com>
