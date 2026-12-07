@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796676145;
-	b=H0QnV7GLd2YSHAn7oM+uTSdpfXPX3Iko+xh2AZE90JT4qDAilxIXOyJVfr4w0LmEXkrO
-	 fM7O0DkM5sgqSIbWNgt2pTXwNitHkUNJZcCTYUgL3RljNS3H0uTYwtJxUbcrpyTT82L0Y
-	 sK2F2C/RCHHtUENn6e4UH1OfCz7+P03n9NVM6Uxs3JakIaSPwBK6WJNpZSkoxxSjg87SI
-	 ZUdNFQ0+U/RPxfN1xJFTqHj7WOBx4BCQHJurryZ1PwHpwxieJ37TizZmB2clypNnAdx22
-	 bi6kHcdxY1puCn7Qe0R4HXPsc6Xyukt6IKwjCNPlQLANpCm/T6LDdUUXT/Pa1vDeUUA==
+	b=5ciYHC4F982MEz3rZJSYyZHRqfCZyPDOgw8tLIcBBezQDXbOPqecLxciDgoNcqWQRhdR
+	 0PzYddAqxsfcTDiuah+nePiU1KJbXMonBJUW6bm5z25n8CH3/5tY6qKxqUIB/LSoOg7EX
+	 DUtA0o9NDJKAXZ7qKfdt8EkR16Fn9pNMLszhuzbTAt8fqYsW71Cgk9Frt1Q/8hgazOpUi
+	 IaVPASZdxAuU3OkqVJYHWyu9kiSFoniG49t82w8RIamnH9u2uLP6PKm5ZXhqlEYAdDq+S
+	 V+Si/wy8On6joyJEc1OK/Eeqpb0uDExEBxJPD9uBXmX3lJ47rIbLudZhacuQDjzR7DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796676145;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LnbbGN6Rzsvq72Abuvfq2ahyRlP6ggz0K+TE+MxVe3o=;
-	b=KTvei1joJtto/RnC+rOkd4QEwdsLlfwQqCPmIf0Tg1OLH2n8H4Epxqfnh7CFX1sGHiiP
-	 H+YzkOcW37QeAbGf02yiNYIWrddk4IXczci2I/zwRojHEpUvOFExRCy4Pq2xkC7dGk25y
-	 LLwbTehK+bXbxiXbrmfGQYMZg9/kmfHrRSawZ0SBi547YPDBC6udwJC/Z4LNm1bPkrG5F
-	 ISzXUA77RxmqODJirJW8wu8Xj0VQtpVwBCy3Br7LGv5dK8+yKG2mmEnGN2FJNdMCjWHnb
-	 6MdHO5Ih8cRl0hIwkEx8GWw/eOoX3iCVc4KWJtZas3+CIZY0sTozNZYcAVYzNXQMfcg==
+	bh=JWCkkqyatzaq/LAvVS79rI7L4NSXXy2yS1c+w7T1i3s=;
+	b=px6t1nTjduuU66GYaXRIvnHBumAgl7KP408CMYSNgXJrv+zUM8njNploxccjFI66AWvQ
+	 1GxP+GJIYIvl7KSRqXt0chWKIM9KUhQHS+Fexjhz7sCbcrMqmmu5M8fAXjlAvSIcoT9pq
+	 dTmQBt+fRzACRvXVJr8x/haies3Gi0hbglMltbYlu+2eelPDYVz0TLTJa/wCyJleCbppr
+	 h3hQQOMvuwB5wf5NmD3Jlv0zHX9avA44waI4OEef0JQd2vEmTmCJBp1eQ2Nt9BhSOkXZY
+	 dh+3+S9iYILVgIOCaaaedXXxSFs0DKhyI/FPoKohLaBP5OTxvL7XN+zG+h8E9OgYLSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6sMNors;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgLqWSg2;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A9A606A6AB
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 20:42:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A9A606A6AB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73A8606A691
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 20:42:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C73A8606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6sMNors
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f11330e550so730315ad.0
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 12:42:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgLqWSg2
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f1d18fbb98so23693885ad.3
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 12:42:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796676139; x=1797280939; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796676135; x=1797280935; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LnbbGN6Rzsvq72Abuvfq2ahyRlP6ggz0K+TE+MxVe3o=;
-        b=K6sMNors8eW74wU4mJY0RCzaJnDtes0PoxbR41gBlmDvFpK/yGzjUbNYqoKugjFfkV
-         1kjmZaRsVF25r7gxCR6utLDhm7ba2U52zrb0rvX8OzdBzbXbXQhePJ2kqd8bKYxumITI
-         9AZYW+JOwpjhudYz4DKi7T4V0tUETiCbI+Anf/dss3R60pzoA0sjqHs+dyw8Ou4EOdSw
-         NJfUUn+/jDCxi105Gfw9UhrS5z+GliuQ6bnJDn6mr+k8AbgNnU9wwL0VsIA9k5PoDQwz
-         jRi5OlaWxcCwdkmp5k4T2ZGOIPlzTsThawGy7OZLdRS/OMRdqADZbDDKLhbN1KqJYQpT
-         Luqg==
+        bh=JWCkkqyatzaq/LAvVS79rI7L4NSXXy2yS1c+w7T1i3s=;
+        b=zgLqWSg2O3BLJoVTOJXjxvq6LLAEzIBMBv1YxQfUXFzj1CcZIJQtWJEvlN6JIZNKAr
+         BelKnPIX6y3y/F9PkV/BzW5PZmJsG3GjiaTekOcHTHAT847m35aLGI5oLsqzLglaIEr5
+         oR5/YClnEYy2Ub2MwE96jF+gs+bIAsmn5S6mScC0tQqqINyFQMD+iYTCNkBzHqMgUpu+
+         vg75SFj9c7Lvwqmu6cqzv0kKfHYyio4wYVjQ/Me4L2c+S+XK87ni0YyGtOXge/+mH26Y
+         nvpRxG6Ho3gnfMzoEscxcdrimC3iBgT/TXSYjJI3aRQZ60Odza1GxYWfFvPSfoy+JyUd
+         9wVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796676139; x=1797280939;
+        d=1e100.net; s=20260707; t=1796676135; x=1797280935;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LnbbGN6Rzsvq72Abuvfq2ahyRlP6ggz0K+TE+MxVe3o=;
-        b=DLZBrBOSmEM2IwD046hvxSBPsZcRbIQc44fsqV1pQhCxmFTcu78DbUW1FM8ny93paT
-         4j250fRWnAOI8jZUyEUPxmq2rtNn8lW9FYo634kNn+KRLFn9g7XiuM7vXR2iiFb/NukN
-         xu0pyknxqK8GWReaE1wkV7mJbwpvTt0iz4dScjfG2o7mnhayfnhWTexIhbWqBsnedSLa
-         xHLgK6fLDI6Cx9/DNYyxdl4vDH2Go5NiO66ylRKBaXBxCn42Io6KFFLYlEG1desxDBrK
-         3w6nimtcsd88S+5hlGz3CCjZ9d2+SPtBCRJEgtUWWbiXTvjQn3Y90uUVoRzo4efdBCaQ
-         0Yxg==
-X-Forwarded-Encrypted: i=1; AL+hErGvCBHgZJsEWwcBkQ7Ock56gvUsS3BM7GzLGsyfzChdD5WsRcO0PgTfoIhiG2G0DTzC316fp8UCmt33@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2L1d5bSqfi3P3nH0VC7hxdzpJTXqWv+1I170szW1KIDF0MDa9
-	SdGE3EmJm4Z/peiP9FZD5S5TmAbELg08n5QOvjK9kqYQ5TWMCCGo0S4d
-X-Gm-Gg: AZFdTZdtb3sPMH3aklZYjV4jbs05HSpKqhdiYLgRXc9zZDmDCkV+rHCpvCpTZv34UrT
-	1jnnk/+VUve4x+IMg1BvqrkfOB5vdNxNfdqV0a2vah1zklYTf4mNcXcmLX2Eu+OCbfCq74LTUHN
-	4J1XJbMI0DbNIHYkzk0g/JCyT4jDCzkbb0Lxb/TH34PqwtjFEhPzz4cVQdCvalbbikCz9oLn6r3
-	+cizLyj7SCtkEULhdgGG37Vr4CarI5XfHztHIvO996zPwZu7Oar6j1dDxTDU5x9f3V0hov9UhWE
-	+IDzNwarRRZ+ED+LEQH/btyhU1q7GImz57nG8H5b5PwVC75NgyuGNsjitNB0oZVvR/ROYxMaiWV
-	Z6W7EbWP9FRjFeQBe4c/2q8Y82j+3FgxUShtUdKOvt4bIFmbill6uhA4UWIjClcHxfbOTrT1A2c
-	fWaZY+FGpxE6pM6DGYfC+V3VI1eWyHQjqHlbQMe7PfNM+9jn1kA747di1a3aDVz8rln1rlh1h/v
-	1yYKtY0HuSHW/5pWtR+nc9GXcDkp+mxsMDQmB9aFaS5h+EcVYgILeLyxXOWns0ifyIqLorMoNBC
-	Bu2KuLAbD08KAQ2V0pKNzRYe2238NDArCa0aeeZOs1DjoCl1Mtza7zeL/jikWF64UjZnvqpRhPe
-	+/IWjZOE5bTx6g5mNRZntVire2qcZfiswR9H1hj9YsBUFInMB/9BwCaOGnDeBJ1aaYiQu34211P
-	AH6w==
-X-Received: by 2002:a17:903:2cd:b0:2f0:429a:e3a8 with SMTP id d9443c01a7336-2f1ba20a1cfmr106324055ad.47.1796676139246;
-        Mon, 07 Dec 2026 12:42:19 -0800 (PST)
+        bh=JWCkkqyatzaq/LAvVS79rI7L4NSXXy2yS1c+w7T1i3s=;
+        b=XfGIgCDM2xD5LHsE2EUVv5jxlDdmocACJm5PJeCML/eXHC43xwJQHmTAE9wYGqF+2m
+         eXTo6IIjzHRCuwHoceLPjfl4Z7YZuz6UHzwMn6KBWzBOk0g83OxMAqyiX/cHf36hk0ry
+         lLtiitPLbQKRKA1ARENpXZsR6RWNfc2fd6/k5jMbCZDCQ+LQVvE0IklFSyCvtTcIvQmB
+         Jswvus1wiSoacQN/ThEpKBryeM2By2lUzD2RKuvw9pisnBgUByBdCJ+wt/dYwPJGZEdS
+         Lk3cy3arH63R/u3JXYQ527ukArjMwHe+AzLlybfTYVdo7Cdn7LF4LdUXNXNjssONKr0s
+         oLPw==
+X-Forwarded-Encrypted: i=1; AL+hErFjYVvG0Q3G4cYz6FyAmVHJI7G5sVvNQF28IKvvOQiH1qSnOZgtDtmvjeKTedSyYPAXLbESRibY9eHz@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOBd4llRvVqNPdUrxokxIFXzuxksXQDvokSEN5CfUzfRmFIKVq
+	MCMMSl38314HZgfFXQf0oXLqcLgGzYF+sg+1zO0wj8MwyJHaIDqS2iiF
+X-Gm-Gg: AZFdTZczvvtCOJKZ0RXNeKO/Bw18X/VF6CoVx5RSiJAqUMLeTxr2ObI5VlpuI31bGz1
+	IPI1eKwmQxm+Z9BIkrqGqFNvUziusrj6e17zbtt5MAFwkJ8sjSlcBY+y1suyKrf23HgXXROs/Sd
+	0vFVSMoPQ3vk1veIXsjttb+SRN48LGM5yuyvEB66F4m40j0HPi/qE98z8ebvgasSGhdZWtC/F/b
+	GButOh2cgYui1AsO6KSTc76B4YuB9EupIJkSUJlqPzTzqZTvBVyXbEWEpaJQ3KXaAVf+EPkZfnt
+	3WuqqnAVNfuvXqrqatYtCO0aZ2C3pTSg+mmv6kofnJ3MPqGTzneM1B6LsvQnnuSeLZYw5L59s3s
+	ASLKbDmMtWoeWg0YWdWl9fL+l7zeJObmT9aGoXRBBnqvRMBl7FyHndZxiGeKmyOgqkh9bH3mjUf
+	67GAY20e1ypq7TQ+/H+7qAs8a3tPrCvr4oJz+Vfsp4NKaAB85WkL9lVOK+raBvKoy1fa4U437hf
+	deuvwRgnRDyylTXGhsRXmkxvhFIfrt0so6YMJafVKVGjSYkneRagK/BhBbWOa/GZAiNq4b5YHOP
+	f1epa9tEWCpkgRhvFVMGhFTzGmeM07XZaly/XRQzTrnMYrl8XmSFv95FR6b3YxioNur7m9iSoGE
+	bccQCiOC0D+KZkZq1f8/ZM50bqbAFOKcJj1i64HD5yDX1d53CdyFIIhPlMcdJ/V7hy6Xk8DZ3nU
+	8uIV7hD6yoi+JVidx10SGtV5I=
+X-Received: by 2002:a17:903:2b0c:b0:2ee:1fab:158f with SMTP id d9443c01a7336-2f1ba1daad4mr113213895ad.43.1796676135023;
+        Mon, 07 Dec 2026 12:42:15 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791b095sm56224865ad.29.2026.12.07.12.42.18
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791b095sm56224865ad.29.2026.12.07.12.42.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 12:42:18 -0800 (PST)
+        Mon, 07 Dec 2026 12:42:14 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Stephen Boyd <sboyd@kernel.org>,
@@ -94,9 +94,9 @@ Cc: linux-kernel@vger.kernel.org,
 	linux-mips@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org
-Subject: [PATCH v5 5/7] dt-bindings: clock: ath79: add the UART1 and PCIe PLL clocks
-Date: Mon,  7 Dec 2026 12:42:05 -0800
-Message-ID: <20261207204207.55818-6-rosenp@gmail.com>
+Subject: [PATCH v5 2/7] MIPS: ath79: move the bootstrap reference clock to setup
+Date: Mon,  7 Dec 2026 12:42:02 -0800
+Message-ID: <20261207204207.55818-3-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207204207.55818-1-rosenp@gmail.com>
 References: <20261207204207.55818-1-rosenp@gmail.com>
@@ -111,32 +111,296 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add IDs for two more clocks:
+The qca,ath79-pll binding requires the reference clock as an input, and a
+rate in the device tree already took precedence over the 25/40 MHz that
+the clock code read from the bootstrap pins. Many AR933x boards leave the
+rate out, though, and rely on the pins.
 
-The second, high speed UART of AR934x, which is compatible with the
-qca,ar9330-uart one, can run from a 100 MHz clock instead of the
-reference clock.
+Read the pins in plat_time_init() instead. When the device tree gives
+no rate, so that the fixed-clock driver can't register the clock, register
+it from the pins as the provider of the reference clock node. The clock
+code then takes it from the device tree, like every other consumer of the
+node, such as the AR933x UART, and no longer needs ath79_reset_base.
 
-AR724x, AR934x, QCA953x, QCA955x and QCA956x have a PCIe PLL, which the
-PCIe host controller nodes need to reference.
+When the device tree does give a rate, warn if it disagrees with the
+pins: a wrong rate leaves the CPU, DDR and AHB rates off, the UART baud
+rate included.
 
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- include/dt-bindings/clock/ath79-clk.h | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/mips/ath79/clock.c | 66 ++++++-----------------------
+ arch/mips/ath79/setup.c | 94 +++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 106 insertions(+), 54 deletions(-)
 
-diff --git a/include/dt-bindings/clock/ath79-clk.h b/include/dt-bindings/clock/ath79-clk.h
-index 27e31452544d..57d966ae9722 100644
---- a/include/dt-bindings/clock/ath79-clk.h
-+++ b/include/dt-bindings/clock/ath79-clk.h
-@@ -11,5 +11,7 @@
- #define ATH79_CLK_AHB		2
- #define ATH79_CLK_REF		3
- #define ATH79_CLK_MDIO		4
-+#define ATH79_CLK_UART1		5
-+#define ATH79_CLK_PCIE		6
+diff --git a/arch/mips/ath79/clock.c b/arch/mips/ath79/clock.c
+index dfea050bfa6a..d72e4e4dff97 100644
+--- a/arch/mips/ath79/clock.c
++++ b/arch/mips/ath79/clock.c
+@@ -25,9 +25,6 @@
+ #include <asm/mach-ath79/ar71xx_regs.h>
+ #include "common.h"
  
- #endif /* __DT_BINDINGS_ATH79_CLK_H */
+-#define AR71XX_BASE_FREQ	40000000
+-#define AR724X_BASE_FREQ	40000000
+-
+ static struct clk *clks[ATH79_CLK_END];
+ static struct clk_onecell_data clk_data = {
+ 	.clks = clks,
+@@ -78,16 +75,12 @@ static struct clk * __init ath79_set_ff_clk(int type, const char *parent,
+ 	return clk;
+ }
+ 
+-static unsigned long __init ath79_setup_ref_clk(unsigned long rate)
++static unsigned long __init ath79_get_ref_rate(void)
+ {
+-	struct clk *clk = clks[ATH79_CLK_REF];
+-
+-	if (clk)
+-		rate = clk_get_rate(clk);
+-	else
+-		clk = ath79_set_clk(ATH79_CLK_REF, rate);
++	if (!clks[ATH79_CLK_REF])
++		panic("ath79: no reference clock");
+ 
+-	return rate;
++	return clk_get_rate(clks[ATH79_CLK_REF]);
+ }
+ 
+ static void __init ar71xx_clocks_init(void __iomem *pll_base)
+@@ -100,7 +93,7 @@ static void __init ar71xx_clocks_init(void __iomem *pll_base)
+ 	u32 freq;
+ 	u32 div;
+ 
+-	ref_rate = ath79_setup_ref_clk(AR71XX_BASE_FREQ);
++	ref_rate = ath79_get_ref_rate();
+ 
+ 	pll = __raw_readl(pll_base + AR71XX_PLL_REG_CPU_CONFIG);
+ 
+@@ -126,7 +119,7 @@ static void __init ar724x_clocks_init(void __iomem *pll_base)
+ 	u32 mult, div, ddr_div, ahb_div;
+ 	u32 pll;
+ 
+-	ath79_setup_ref_clk(AR71XX_BASE_FREQ);
++	ath79_get_ref_rate();
+ 
+ 	pll = __raw_readl(pll_base + AR724X_PLL_REG_CPU_CONFIG);
+ 
+@@ -143,7 +136,6 @@ static void __init ar724x_clocks_init(void __iomem *pll_base)
+ 
+ static void __init ar933x_clocks_init(void __iomem *pll_base)
+ {
+-	unsigned long ref_rate;
+ 	u32 clock_ctrl;
+ 	u32 ref_div;
+ 	u32 ninit_mul;
+@@ -152,15 +144,8 @@ static void __init ar933x_clocks_init(void __iomem *pll_base)
+ 	u32 cpu_div;
+ 	u32 ddr_div;
+ 	u32 ahb_div;
+-	u32 t;
+ 
+-	t = ath79_reset_rr(AR933X_RESET_REG_BOOTSTRAP);
+-	if (t & AR933X_BOOTSTRAP_REF_CLK_40)
+-		ref_rate = (40 * 1000 * 1000);
+-	else
+-		ref_rate = (25 * 1000 * 1000);
+-
+-	ath79_setup_ref_clk(ref_rate);
++	ath79_get_ref_rate();
+ 
+ 	clock_ctrl = __raw_readl(pll_base + AR933X_PLL_CLOCK_CTRL_REG);
+ 	if (clock_ctrl & AR933X_PLL_CLOCK_CTRL_BYPASS) {
+@@ -237,18 +222,11 @@ static void __init ar934x_clocks_init(void __iomem *pll_base)
+ 	unsigned long ahb_rate;
+ 	u32 pll, out_div, ref_div, nint, nfrac, frac, clk_ctrl, postdiv;
+ 	u32 cpu_pll, ddr_pll;
+-	u32 bootstrap;
+ 	void __iomem *dpll_base;
+ 
+ 	dpll_base = ioremap(AR934X_SRIF_BASE, AR934X_SRIF_SIZE);
+ 
+-	bootstrap = ath79_reset_rr(AR934X_RESET_REG_BOOTSTRAP);
+-	if (bootstrap & AR934X_BOOTSTRAP_REF_CLK_40)
+-		ref_rate = 40 * 1000 * 1000;
+-	else
+-		ref_rate = 25 * 1000 * 1000;
+-
+-	ref_rate = ath79_setup_ref_clk(ref_rate);
++	ref_rate = ath79_get_ref_rate();
+ 
+ 	pll = __raw_readl(dpll_base + AR934X_SRIF_CPU_DPLL2_REG);
+ 	if (pll & AR934X_SRIF_DPLL2_LOCAL_PLL) {
+@@ -355,15 +333,9 @@ static void __init qca953x_clocks_init(void __iomem *pll_base)
+ 	unsigned long ahb_rate;
+ 	u32 pll, out_div, ref_div, nint, frac, clk_ctrl, postdiv;
+ 	u32 cpu_pll, ddr_pll;
+-	u32 bootstrap, dith;
+-
+-	bootstrap = ath79_reset_rr(QCA953X_RESET_REG_BOOTSTRAP);
+-	if (bootstrap &	QCA953X_BOOTSTRAP_REF_CLK_40)
+-		ref_rate = 40 * 1000 * 1000;
+-	else
+-		ref_rate = 25 * 1000 * 1000;
++	u32 dith;
+ 
+-	ref_rate = ath79_setup_ref_clk(ref_rate);
++	ref_rate = ath79_get_ref_rate();
+ 
+ 	pll = __raw_readl(pll_base + QCA953X_PLL_CPU_CONFIG_REG);
+ 	out_div = (pll >> QCA953X_PLL_CPU_CONFIG_OUTDIV_SHIFT) &
+@@ -453,15 +425,8 @@ static void __init qca955x_clocks_init(void __iomem *pll_base)
+ 	unsigned long ahb_rate;
+ 	u32 pll, out_div, ref_div, nint, frac, clk_ctrl, postdiv;
+ 	u32 cpu_pll, ddr_pll;
+-	u32 bootstrap;
+ 
+-	bootstrap = ath79_reset_rr(QCA955X_RESET_REG_BOOTSTRAP);
+-	if (bootstrap &	QCA955X_BOOTSTRAP_REF_CLK_40)
+-		ref_rate = 40 * 1000 * 1000;
+-	else
+-		ref_rate = 25 * 1000 * 1000;
+-
+-	ref_rate = ath79_setup_ref_clk(ref_rate);
++	ref_rate = ath79_get_ref_rate();
+ 
+ 	pll = __raw_readl(pll_base + QCA955X_PLL_CPU_CONFIG_REG);
+ 	out_div = (pll >> QCA955X_PLL_CPU_CONFIG_OUTDIV_SHIFT) &
+@@ -536,15 +501,8 @@ static void __init qca956x_clocks_init(void __iomem *pll_base)
+ 	unsigned long ahb_rate;
+ 	u32 pll, out_div, ref_div, nint, hfrac, lfrac, clk_ctrl, postdiv;
+ 	u32 cpu_pll, ddr_pll;
+-	u32 bootstrap;
+-
+-	bootstrap = ath79_reset_rr(QCA956X_RESET_REG_BOOTSTRAP);
+-	if (bootstrap &	QCA956X_BOOTSTRAP_REF_CLK_40)
+-		ref_rate = 40 * 1000 * 1000;
+-	else
+-		ref_rate = 25 * 1000 * 1000;
+ 
+-	ref_rate = ath79_setup_ref_clk(ref_rate);
++	ref_rate = ath79_get_ref_rate();
+ 
+ 	pll = __raw_readl(pll_base + QCA956X_PLL_CPU_CONFIG_REG);
+ 	out_div = (pll >> QCA956X_PLL_CPU_CONFIG_OUTDIV_SHIFT) &
+diff --git a/arch/mips/ath79/setup.c b/arch/mips/ath79/setup.c
+index d9e1cc77ad04..d06e8cc378bc 100644
+--- a/arch/mips/ath79/setup.c
++++ b/arch/mips/ath79/setup.c
+@@ -15,6 +15,8 @@
+ #include <linux/memblock.h>
+ #include <linux/err.h>
+ #include <linux/clk.h>
++#include <linux/clk-provider.h>
++#include <linux/of.h>
+ #include <linux/of_clk.h>
+ #include <linux/of_fdt.h>
+ #include <linux/irqchip.h>
+@@ -235,6 +237,97 @@ void __init plat_mem_setup(void)
+ 	pm_power_off = ath79_halt;
+ }
+ 
++static const struct of_device_id ath79_pll_ids[] __initconst = {
++	{ .compatible = "qca,ar7100-pll" },
++	{ .compatible = "qca,ar7240-pll" },
++	{ .compatible = "qca,ar9130-pll" },
++	{ .compatible = "qca,ar9330-pll" },
++	{ .compatible = "qca,ar9340-pll" },
++	{ .compatible = "qca,qca9530-pll" },
++	{ .compatible = "qca,qca9550-pll" },
++	{ .compatible = "qca,qca9560-pll" },
++	{ /* sentinel */ }
++};
++
++/* the crystal that the bootstrap pins select */
++static unsigned long __init ath79_bootstrap_ref_rate(bool *strapped)
++{
++	unsigned int reg;
++	u32 bit;
++
++	*strapped = true;
++	if (soc_is_ar933x()) {
++		reg = AR933X_RESET_REG_BOOTSTRAP;
++		bit = AR933X_BOOTSTRAP_REF_CLK_40;
++	} else if (soc_is_ar934x()) {
++		reg = AR934X_RESET_REG_BOOTSTRAP;
++		bit = AR934X_BOOTSTRAP_REF_CLK_40;
++	} else if (soc_is_qca953x()) {
++		reg = QCA953X_RESET_REG_BOOTSTRAP;
++		bit = QCA953X_BOOTSTRAP_REF_CLK_40;
++	} else if (soc_is_qca955x()) {
++		reg = QCA955X_RESET_REG_BOOTSTRAP;
++		bit = QCA955X_BOOTSTRAP_REF_CLK_40;
++	} else if (soc_is_qca956x() || soc_is_tp9343()) {
++		reg = QCA956X_RESET_REG_BOOTSTRAP;
++		bit = QCA956X_BOOTSTRAP_REF_CLK_40;
++	} else {
++		/* no bootstrap pin for the crystal on AR71xx, AR724x, AR913x */
++		*strapped = false;
++		return 40000000;
++	}
++
++	return (ath79_reset_rr(reg) & bit) ? 40000000 : 25000000;
++}
++
++/*
++ * The clock code takes the reference clock from the device tree. Many
++ * AR933x boards leave its rate out and rely on the bootstrap pins, so
++ * register it from those for them, as the provider of the DT node so that
++ * its other consumers find it too. Otherwise warn if the device tree
++ * disagrees with the pins, as a wrong rate leaves every derived clock off,
++ * the UART baud rate included.
++ */
++static void __init ath79_setup_ref_clk(void)
++{
++	struct device_node *np, *ref_np;
++	unsigned long strap_rate;
++	struct clk_hw *hw;
++	bool strapped;
++	u32 dt_rate;
++	int ret;
++
++	strap_rate = ath79_bootstrap_ref_rate(&strapped);
++
++	np = of_find_matching_node(NULL, ath79_pll_ids);
++	ref_np = np ? of_parse_phandle(np, "clocks", 0) : NULL;
++	of_node_put(np);
++	if (!ref_np)
++		return;
++
++	if (!of_property_read_u32(ref_np, "clock-frequency", &dt_rate)) {
++		if (strapped && dt_rate != strap_rate)
++			pr_warn("ath79: reference clock is %u Hz in the device tree, but the bootstrap pins select %lu Hz\n",
++				dt_rate, strap_rate);
++		goto out_put;
++	}
++
++	hw = clk_hw_register_fixed_rate(NULL, "ref", NULL, 0, strap_rate);
++	if (IS_ERR(hw)) {
++		pr_err("ath79: failed to register the reference clock\n");
++		goto out_put;
++	}
++
++	ret = of_clk_add_hw_provider(ref_np, of_clk_hw_simple_get, hw);
++	if (ret) {
++		pr_err("ath79: failed to add the reference clock provider\n");
++		clk_hw_unregister_fixed_rate(hw);
++	}
++
++out_put:
++	of_node_put(ref_np);
++}
++
+ void __init plat_time_init(void)
+ {
+ 	struct device_node *np;
+@@ -254,6 +347,7 @@ void __init plat_time_init(void)
+ 		ath79_reset_wr(AR71XX_RESET_REG_MISC_INT_ENABLE, misc);
+ 	}
+ 
++	ath79_setup_ref_clk();
+ 	of_clk_init(NULL);
+ 
+ 	np = of_get_cpu_node(0, NULL);
 -- 
 2.56.1
 
