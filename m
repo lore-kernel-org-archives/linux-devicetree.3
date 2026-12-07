@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796623456;
-	b=n27b5PN5w0Vi2jhC14WkhR/ABlgKjTI0XU6tKlrROYqFbCDaCmc5PPrJra1DC2idfnqO
-	 lfC4reHrq7PPmNXpGyF8EAdDWHch/coVud5ilWKkHPMxYJSopNf7T/4nloRydbfmkrPxX
-	 xAFAFv7dBc6LzanyKyC9VZXDyiKyfSB6zrwi8UPlhEG2DCbbwxTSWViO8/PDFs+l/myJn
-	 GrNmu0lSB1yk0J2FUxTfhoz4ebdX6GbhYriqr5pNVIddbhbemAlv28A9RiHyYfY61i0g+
-	 50QihaAzU79300mTx4MAMkOotrZGKYkjkty+0fu86T9TKmArR/cXITjIv9haemGs8Mw==
+	t=1796623479;
+	b=RWPbT8jhFwrxJ4btdeKbfpRYDqu/+gsUNYoU7eDGMLYh16gQZPprrO+0HjZfpEJKK9jC
+	 46AFYW9kk4iPqMliEEBseRIh2xZ7SaCZpZa/cm9K9rG9b00f1KbqUqs5b3KJPpQgacvvO
+	 2qCPYxJ6aoSTsiUGiqfuuHkqPYxpx9gMnzzNgCe8NcCoM2YpIe4rd1/HaBx3jd3CIwqqT
+	 6AExY/vxjOhXkDcbfOswfv6ZEm3Qo2nmmv+To1icK4xSbGYlA73MUzq+AB58Pvgk/RHzT
+	 c0sFQyaLG9ABTDwyXCwALXdU+Dqn1D470AflTXHxp+gikeIG61BArlbxV4qboWc8b9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796623456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623479;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=aDxg3/oVl/aYYuWbvxXaxE8fyaT33VehlS3nikvQxr4=;
-	b=A7EK4BHicSUTWqv1b2jzNk4Df6wTjRFhXe7p7GAaK2lhs/6kmppQoPH1706wzc29XYcr
-	 84Gb/kuArrkDwuTIUYMa7qGHdDHMbDEt71HazduDq42li/46SQcwJONdf6l86ER6YMV7K
-	 bmMhnG4AAATfNoFHBgW9gjeVLPOxO1QKWISqXNRnI9qqMm8rjgsVLe/P/YTQm8hvLJ4CW
-	 ynke5sgTzXcA8/qEkXFgcjh6rVjJmvX/H6yQmMW9LYCNWU5gAwkDa4eDCig6iXwGgv90H
-	 fnZ3Lg6cnH6IWM8fYeHs1GKsps6KcAJx5dxzCji0eEGFHentiiyP3Tp/HXEgnTprurg==
+	bh=joTRgobZPBao36DJxzZrd1sop5IUrVt7D9PKPuWhumg=;
+	b=NhkXcnhR2uG2pkBv/UaogrGJ70wAEfg4AXR8raoebOatULY886k48c0T9pSjYDOkMrT/
+	 SA5MF+SsyDPoIrB6tONvOQW8AZ+0o+uAG7kPaaMiKDoB+MzeedRF+moatcO/hWtmJ9IDm
+	 phujLjz+kEYz9PSn+fKTlmxrmhK3HE0ltV+c/C3eHZA3ssXOakwypZY1Ur61BwONkPRWp
+	 unkQC51Fb7OpCnz4ivnxwAU7SPHoKoeus43MhX1MpuGcYomXadQ8LkCk9VSpdqJEYVU8X
+	 8C+a5jgf9OkijKUucYU27HF7KvR/ZgcfxziopQ3Qwtx4enJG5mj0ysclj/7aV5BsbPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+MELfA3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+9yVbec;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323B2606A31D;
-	Mon,  7 Dec 2026 06:04:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 240B8606A31D;
+	Mon,  7 Dec 2026 06:04:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+MELfA3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5D7A1F00936;
-	Mon,  7 Dec 2026 06:04:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+9yVbec
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF2FB1F00936;
+	Mon,  7 Dec 2026 06:04:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796623455;
-	bh=aDxg3/oVl/aYYuWbvxXaxE8fyaT33VehlS3nikvQxr4=;
+	s=k20260515; t=1796623478;
+	bh=joTRgobZPBao36DJxzZrd1sop5IUrVt7D9PKPuWhumg=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=M+MELfA3jvFOefWTgLO4dqPrcGCBHTNA/GIqR+I0hlO1mK74HY+Qizk+kPlf7yhyA
-	 YCk36PU+F95FQHT5E5Y/shn8bl2VC+7rUt6N7RTidkP9Io8Oy+PfhBWUMn1ux7+Ody
-	 dDpRTKw8LmrPwXP1/Z3cr+IpD0G2Q+s881swi7GX64rm8Nu7I8tH95uBoXYfWvYZp7
-	 CMWKFBqlQeSe/fcw6REZcTsLMFDl2H3djSC5rLVjKWVotGEUzKUwaDQZFKxoBFdEmk
-	 VbnjLyG9QDsU681J5HuopCMFduc2CaKb7WNMlQhEzqwj8S5yDok8B286Kn4IXR34sn
-	 UW67PFoviGAew==
+	b=X+9yVbecDRWVJxyo22oVJcaTv/wjt7kvLmlCAbsv8Sw3bj417DI6Cto1VWl8pvSCd
+	 zqwhLADdYW6fn1LteqFzpKdB2w/EKUVzGtFYQ8Zm6sR4+4rUjHcHtAv3VKkP2fWiIk
+	 fMnbdHA8Z2epBZRBd3UjMnFgSLsakPDUBkaXHRwmK9q94Np1H5TUh1HnROeYLZvlw0
+	 Ppxl6F8d11Ek+k46yAI3/9v3n0bHqgVC+Zch3flNEejxlaXQ2a99H1UvZ87vbO19eC
+	 t3ysuPQh4LXiQ7pFq1tzzkBXN9I+uw027S/i9HA30I9wyE1027x5L5SanmPdrkdWVa
+	 Nkvc/gR4eGZmA==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,58 +51,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] dt-bindings: mailbox: th1520: add compatibles for
- other mboxes
+Subject: Re: [PATCH 1/2] dt-bindings: watchdog: renesas,wdt: Add R-Car X5H
+ support
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Cc: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
- Fu Wei <wefu@redhat.com>, Jassi Brar <jassisinghbrar@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: linux-renesas-soc@vger.kernel.org, 
+ Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
- Michal Wilczynski <m.wilczynski@samsung.com>, 
- linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, Icenowy Zheng <uwu@icenowy.me>, 
- Han Gao <gaohan@iscas.ac.cn>, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261204-th1520-mbox-binding-other-mboxes-v1-1-4781f2658f52@iscas.ac.cn>
-References: <20261204-th1520-mbox-binding-other-mboxes-v1-1-4781f2658f52@iscas.ac.cn>
-Date: Mon, 07 Dec 2026 07:04:11 +0100
-Message-Id: <179662345195.586375.8520878504877754859.b4-reply@b4>
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org, 
+ devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261204081949.3794-5-wsa+renesas@sang-engineering.com>
+References: <20261204081949.3794-4-wsa+renesas@sang-engineering.com>
+ <20261204081949.3794-5-wsa+renesas@sang-engineering.com>
+Date: Mon, 07 Dec 2026 07:04:34 +0100
+Message-Id: <179662347478.586375.1822387809762012786.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-04 17:32 +0800, Icenowy Zheng wrote:
-> The TH1520 mailbox has a weird design: for the Nth mailbox, the overall
-> interrupt control registers is in the Nth 4K page, and the other 4K
-> pages are 3 individual channels, so mailboxes with different ID behave
-> differently.
+On 2026-12-04 09:19 +0100, Wolfram Sang wrote:
+> And with it, the family compatible for the Gen5 family.
 > 
-> As the user manual assigned names for all individual mailboxes, add
-> compatible strings for the previously unsupported mailbox with their
-> name at the end of the compatible string. The currently supported first
-> mailbox, called C910T, has its compatible string kept unchanged for
-> compatibility.
-> 
-> Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 > ---
->  Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
-> index 0971fb97896ef..2d548abe8fd6f 100644
-> --- a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
-> +++ b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
-> @@ -17,7 +17,11 @@ maintainers:
->  
->  properties:
->    compatible:
-> -    const: thead,th1520-mbox
-> +    enum:
-> +      - thead,th1520-mbox # C910T
-> +      - thead,th1520-mbox-e902
-> +      - thead,th1520-mbox-c906
-> +      - thead,th1520-mbox-c910r
+>  Documentation/devicetree/bindings/watchdog/renesas,wdt.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
 
-Missing users, so this patch is redundant/pointless. See also
-requirements mentioned in submitting patches in DT.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
