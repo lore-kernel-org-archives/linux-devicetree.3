@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633026;
-	b=wdOhYULto+LmyGYGsZDnyyRprrN8S0vhBS2IOfH218RKGF4APQztcRTu+I65zDNzScAW
-	 oXYsa+LsRPwiSxOQDJIuOSmGAPFrcl9xEx6w4ADRUQCLgsbDwhMlyPnnF3n2nSLTwXXuH
-	 Mzrf4d74X6/rl9wRxh6ZkFkhK0Rf4SMIiLLuAj5Wu70NRfCoOKC+/xoqKB7Eam5leKZi5
-	 F735OECIBZ67vqgpZEIYAKlnDoUDtm0XopMk5R9kN4BFxRZkjmQwtic6eyouPCWxpbq43
-	 8whYMJxrswCoCYixMkNFRiAcLXbuYDnhaDRMJBBFa4O7ThIc8Em0nVpnCEZODTcl0ZA==
+	t=1796633042;
+	b=VobJiwuDbRGOSoGc1PtglRXOfkZBXpPv5LhiJeZ5aWlPt0t4andrZq0zzSU6t38Krq3+
+	 Jt1ULP8GQbb1nG+sP46aUpdxxoItZdDjuCb1WvKpZqPfHaPm4Rmn3oCu+KFlx/DfEWW0l
+	 kWJgGy+daM001auIPio7HSYcPQ7mZW9ttLpwZLvE4NCpbUXs69HxJaqXz8Qt6KThGuA+I
+	 xlftJPpfpNJkpmBqIBWvV8Lv2L9G+E1Y98QqLEtbM5yTaw7NxUJb6cH4v4R2r4LgIU6Q+
+	 BDDHwXMhR5VSbyAWOt9HkZmdKDgn3fLK4z7OC40WzSmaLIxKvUJbQXKJxHBGPeZrgig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633042;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0MkabzXEF2rlheWqVfcTjuen8DgErVHIJWOrW79tkFg=;
-	b=jg93PUbK0FfHgexiEsPzT2Q+hq5tswAhy+Fgs3TOXjPC7mwHMP7vWBChqqmDHp9+83rD
-	 nIuftvBvRGZHQNWboJsq0JOcj12gFtMxCpAjemkW+uK82O+8qqYV72qLW6OrJsH1rYhqb
-	 d2wpJIl3D+6sAwZKdoncwVxS4BtLds9c571X684ag2ZePux2yQcDLEgbryPAgk6j9mfHy
-	 BWFG2/cPCtXC2PPZXFr228c/RjsXqOXzu1MNcNgsvJ3Div5Ouii1rzfjbRE8e6Htdd531
-	 pUwVDFm2MWAWlniOmQ8LuUGVCY/a6S9HcgClizmvyqrgDYy0EUdY4Ydzj+q8xy4b2yQ==
+	bh=Oooq1v1KGjLkqmpt4yzlIAbG9gYQLVFHVigvlGHTyhs=;
+	b=ee+Mpak6RXjbvdOK5mJ9Bj1C8YwmUp8UhkgJKXil+GJ4P0dngiMetMs5cEQ65vONWkIB
+	 233V1JCj1lohFt7Eyy+20+7/VgObh9j2EQ97AB5RDhRf2HEqLh7dVDS3AkeJlJk4UdyDY
+	 e38B7yrjVdDgqX2uYduiqD2Dgo5Z+wjEdqZP0/0xgO3wGzto0ZbakEUmo6j0anZnAHa5C
+	 pOpE1zhesSaE1mpea7QLrN+v/J+PvLItUZwHB/UwnAqLAlJiZmcg48zqO6qzsSqHnnmeS
+	 WltG1vBRSMxuATAidWm8kgExIHo2yUA6b982gJwQgeeBBKAaerl7jedc0lj7anMRGNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXJn9Tym;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmYh16g7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 580A2606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 08:43:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D230606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 08:44:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXJn9Tym
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0E421F00936;
-	Mon,  7 Dec 2026 08:43:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmYh16g7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D8591F00936;
+	Mon,  7 Dec 2026 08:44:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796633025;
-	bh=0MkabzXEF2rlheWqVfcTjuen8DgErVHIJWOrW79tkFg=;
+	s=k20260515; t=1796633041;
+	bh=Oooq1v1KGjLkqmpt4yzlIAbG9gYQLVFHVigvlGHTyhs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eXJn9Tym9Go5WWHBwMH7dbGw0q7XC5B7vnb5Y+IrnQkXnjdHv32z+lEtS3HlcoWJw
-	 Rmkts3EcFDGETCdcIIirNFPRmJ0A754Yb89/mvPCMJKpuovoNhk4lR/QPO/G3HIBWA
-	 RBoswAWgnJf32VfcMVmQx5zOzHtbSw+xppw5vXz+4BHhMGv8ExPIeOsXSEDoZD+N1O
-	 tb3EnslRzNQq0CiD9Tkp4rrc0tx4qB5J1T9PMXhGYGZg/BJ4bptdVHSkfTd/CrIWnq
-	 Wr4p8HpTAkE1BvFv8GO05l3uCL3ksz0aN02S6tf+9ZmQQ8DpQ/eYMLrIVmAIvK3BSp
-	 fTFQx1iDXMOqw==
-Message-ID: <sashiko-outbox-253609@kernel.org>
+	b=hmYh16g7AVyRw/SyZwJMn8jqudDE5ABEdH92cS7QaxkyPj2uV+l6WTpy9AxQ1ycTT
+	 vwvL8elLOEd/9JH1xqBtJjrHvixAjPWmhRUj1EwqoH0Vd3tm+WCvUZHMZ8A9XHOA+/
+	 bUzhH6a900RIi5K4vXw3Uvq2lfDyiKjmfgvh1OR6C5p46++E9Yut75++Ev/gLnf/kE
+	 UNylOoLveJGyjwS0WpMaPRnA7sz9CAdMWGaSg9JdloRuuF+ltWdRNUCC+QixFavHOn
+	 gw6s6FsGcr2gfeaM1vo3YUqzUHKuTcnBmcvhmpG2i5AWh4ozZ/yvNtmpRaEBo/iSDc
+	 576oBqwNQmA1w==
+Message-ID: <sashiko-outbox-253611@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 7/7] thermal/drivers/loongson2: Add Loongson-2K0300
- support
+Subject: Re: [PATCH 13/22] ARM: dts: samsung: exynos3250-artik5: sort all
+ properties
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Binbin Zhou" <zhoubinbin@loongson.cn>
+To: "Henrik Grimler" <henrik.grimler@axis.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <4e13cd7dc7f0d4b3fdf3b146fdcb3f7d7e195376.1796630519.git.zhoubinbin@loongson.cn>
-References: <cover.1796630519.git.zhoubinbin@loongson.cn>
- <4e13cd7dc7f0d4b3fdf3b146fdcb3f7d7e195376.1796630519.git.zhoubinbin@loongson.cn>
+In-Reply-To: <20261207-exynos-arm-cleanup2-v1-13-d703c6e16ec3@grimler.se>
+References: <20261207-exynos-arm-cleanup2-v1-0-d703c6e16ec3@grimler.se>
+ <20261207-exynos-arm-cleanup2-v1-13-d703c6e16ec3@grimler.se>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 08:43:45 +0000
+Date: Mon, 07 Dec 2026 08:44:01 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,78 +61,45 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] thermal: loongson2: missing PM ops to restore LS2K0300 sensor
-  registers
-- [Low] thermal: ls2k0300_thermal_hw_init() clears IRQ status before
-  disabling trips
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ARM: dts: exynos3250-artik5 commit claims alphabetical sort not
+  performed
 --
 
-commit ae43e299f2b6e472b94e74c52c83c6163b0520cf
-Author: Binbin Zhou <zhoubinbin@loongson.cn>
+commit 54a47d33d84205bc39526efba7c1ce85a9ce2d21
+Author: Henrik Grimler <henrik.grimler@axis.com>
 
-thermal/drivers/loongson2: Add Loongson-2K0300 support
-
-This commit adds Loongson-2K0300 support to the loongson2 thermal driver,
-reading calibration offsets from the chip ID syscon, initializing the sensor
-configuration register, and falling back to an old-fuse formula when the
-calibrated reading is out of range.
-
-> diff --git a/drivers/thermal/loongson2_thermal.c b/drivers/thermal/loongs=
-on2_thermal.c
-> index fd00bda820f76..7e7d61f10cf95 100644
-> --- a/drivers/thermal/loongson2_thermal.c
-> +++ b/drivers/thermal/loongson2_thermal.c
-
-[ ... ]
-
-> +static int ls2k0300_thermal_hw_init(struct platform_device *pdev,
-> +				    struct loongson2_thermal_data *data)
-> +{
-
-[ ... ]
-
-> +	/* Clear pending interrupts and disable trip interrupts left by firmwar=
-e */
-> +	writeb(LOONGSON2_THSENS_INT_CLR, data->ctrl_reg + LOONGSON2_THSENS_STAT=
-US_REG);
-> +	writew(0, data->ctrl_reg + LOONGSON2_THSENS_CTRL_HI_REG);
-> +	writew(0, data->ctrl_reg + LOONGSON2_THSENS_CTRL_LOW_REG);
+> ARM: dts: samsung: exynos3250-artik5: sort all properties
+>
+> compatible and reg should be places first, the vendor prefixed
+> properties be placed last before status, and the other properties be
+> sorted alphabetically. Fix it up, to make the nodes easier to follow,
+> and to fix warnings from dt-check-style in strict mode like:
+>
+>   samsung/exynos3250-artik5.dtsi:89: [property-order] property 'pinctrl-n=
+ames' must be placed after 'pinctrl-0'
+>   samsung/exynos3250-artik5.dtsi:91: [property-order] property 'reg' out =
+of canonical order (should sort before 'pinctrl-0')
+>
+> Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>
 
 [Severity: Low]
-Should LOONGSON2_THSENS_CTRL_HI_REG and LOONGSON2_THSENS_CTRL_LOW_REG be
-zeroed before clearing LOONGSON2_THSENS_STATUS_REG?
+Does the commit message match what the diff actually changes?
 
-If firmware left trip interrupts enabled with an active threshold violation,
-the hardware can re-latch the pending status bit before the control
-registers are zeroed.  Because loongson2_thermal_probe() always requests the
-IRQ, that re-latched bit would trigger a spurious interrupt on registration.
+The subject and body claim that all properties are sorted alphabetically,
+but the patch only fixes canonical property group ordering and
+pinctrl-0/pinctrl-names pairing for dt-check-style.
 
-> +
-> +	writel(LS2K0300_THSENS_INIT_MASK, data->ctrl_reg + LS2K0300_THSENS_CFG_=
-REG);
-> +
-> +	/*
-> +	 * Wait for the ADC to produce the first valid conversion before
-> +	 * using OUT_REG for the old-fuse sanity check.
-> +	 */
-> +	usleep_range(1000, 2000);
+In &mshc_0 and &mshc_1, bus-width is still placed after pinctrl-names and
+samsung,dw-mshc-sdr-timing remains before samsung,dw-mshc-ddr-timing.  The
+bluetooth node under &serial_0 leaves its other properties unsorted, as do
+untouched nodes like &adc and &i2c_0.
 
-[Severity: Medium]
-Does LS2K0300_THSENS_CFG_REG need to be restored on system resume or
-hibernation restore?
-
-loongson2_thermal_driver registers no pm ops, so LS2K0300_THSENS_CFG_REG is
-only written during probe.  After hibernation restore or suspend/resume
-resets SoC peripheral registers, dpm_complete() calls thermal_pm_complete()
--> thermal_zone_device_resume() -> ls2k0300_thermal_get_temp().
-
-Without a resume callback to reprogram LS2K0300_THSENS_CFG_REG (with the
-conversion wait) and clear firmware-left trip interrupts, temperature reads
-will come from an uninitialized ADC output register and firmware-enabled
-trip interrupts can fire spuriously.
+Should the properties be sorted alphabetically as stated, or should the
+commit message be narrowed to describe only the canonical group and
+pinctrl ordering fixes?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796630519.gi=
-t.zhoubinbin@loongson.cn?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-exynos-arm=
+-cleanup2-v1-0-d703c6e16ec3@grimler.se?part=3D13
