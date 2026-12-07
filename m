@@ -1,58 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636618;
-	b=YC9WFr+4joMbAT/aJXKWNHghQSVbqfDJqh0lFI1WPmV9+K1E00ekGVUV4TCfMdLrRySI
-	 29VZiuK8f4jJJostkfU9hmhUCsRbbtai24Nvt/XaFQvCd5M0HuvghDn+Ig6NM2XXP2SdT
-	 p56VpeMoxctWW1TB3cgCB8M8+MuDu8sZHjyD2/yxFn1687eB9pfgMfbLPlh3LxlVsYeC4
-	 TRmfocGyaYyA93gwWSNVYqzdk/RZPmg3RlFG/ZJkWUOSd+KcD/7tOlaWoTOP9zWUFrnl/
-	 syps0O3Qe8T5k4HFplY7j0QCVDnx75Lj8xXu6/GE2jc94aJr9MyoxkiAW4fUbTQEajQ==
+	t=1796636668;
+	b=NFvTH/cRoBPi5y5MGBk0yeKQLIXz4ueJxuq0ok6Y+X6xNg89eaN39WQRlep4Tl1itF81
+	 Fx9sL3SwnwTwPz9Uc42T6jsY9LCJFBf96z6lCA/8jlzXak5uVcUcG4r5KpEWif/3wCGx8
+	 tVc7/sEtSwE5SrXAzgNsneDDW6NMSx2dzvXN1tYTqx7yMu9wSpnM6vI5bWuEABAoUYDKR
+	 c6+SJ9jPhTvBM/lomi6VthLzGHKVWR9AnG7TREy4QAcjRpmTH1h7hJswjy+faanRr2fme
+	 pHOlT9p7mP9+EnFYf7QQis8L5KS19g962wRGCLttLLya7GRtZDJI5mBzbwMQZscSCFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636618;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=ZscaLgEKj6vNqV7zBNsvXjlSUuerVrZ1HooA/55p+lg=;
-	b=ToeyF3vowqHpSp0D42c5xT4P7EoBLNmy5Q/i5rMpDR85Bw3LR+KYV4M2h3xWQYRPU8vH
-	 iEmr/KJILUvdpIo7fFyEgsP8seFf8qAyBj0vuR9i+07Gk3AvWQWT4QEA55MpkTKURK4Ms
-	 JZ0ZmHBFflmu2oOO//9S9Vm0Q8knYWwX7kdneJFLugYl/JjHh9cU4PpxKjkt/m0F4HPdQ
-	 oKGHK2xNIOGhxeWWzD3M4tipFuy9uHhf7ZXuf5mKwH4yvdeZ42Xq8I0KGku550WyicYAy
-	 UGSAt6/4R8p++EhD11PSK1vei7Q/WFhEt0bs/CwPOz8TTHkoJWpLQPkE3ycnkk1Csgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636668;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=8POcUgfVlejX8FeCLcGmdXV/VgrAyoah26p3jbXs6Vw=;
+	b=OaciU7rgInLmwqlzGdXF0eF2J4YodKXOKvNRtbCxdWKib04Zr8F5p/MXMNo3i400IOY8
+	 sRv9IXeo61dOxQuScbyS6rLi7E8rJXithP4dA7w/jAQ1no1/ReYxD2l9XZ1yvghLViBRu
+	 OH1z5xUKyPixXUm+T684qe4Fr8jJRulbp/lXawO902OqttfJCJT8yabjtTdNJkIiVsLEl
+	 Le0tVbwg7dvOPSTzlXQeVCvYDra//jzVs37HGqJ/Uvt/qEZO2wjcs0TAETGHZa/NDY3lX
+	 mwCSE1HuBlYR5TourqWWoDipyMhg/+9KM6QQjPJeS9GGENykulKbKGotOQ2i1O8onxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JOv432xR;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jckb3NNB;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MNSXjYO1;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5023D606A321
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:43:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5023D606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC02B606A332
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:44:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC02B606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JOv432xR
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 533B74E418F3;
-	Mon,  7 Dec 2026 09:43:35 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 26BCD602E2;
-	Mon,  7 Dec 2026 09:43:35 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7EFEA11EA0DEF;
-	Mon, 07 Dec 2026 10:43:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796636614; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=ZscaLgEKj6vNqV7zBNsvXjlSUuerVrZ1HooA/55p+lg=;
-	b=JOv432xRHc9OCwZm3usxXTa60oNuGqqv7naL2MEx1VB+bEOfwRvN0sE3/GZoPwYep3Wr/J
-	MWNnTvcFzfdtDr+qef8jzfBi6SWTi4iwpIM/RRoRochTbUR43Dnifp+WRAusejIZ6eVZpy
-	s7tHd/L+/dASbgDpgBSmQ1z2FpcVRjTvDWqDVP3d8o31F+n+aC48w2Ge6hkJ+pa3XsTO2n
-	6JXF1yl+DjrJ2jBY4XgYLtkmQctJaiHyidWIywZmjkV2PQGATiEVCH3QyR39dcpHwlwbn6
-	+rDkSZfcqVL5Mia6YYAzZALY4qj6sDN2NhehCOPOZuPDfzGO9lbQe6GPmIz8Tg==
-Message-ID: <b54314af-b76a-4793-8fa5-5e8589a62cae@bootlin.com>
-Date: Mon, 7 Dec 2026 10:43:29 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jckb3NNB;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MNSXjYO1
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76k5vU3655923
+	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 09:44:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	8POcUgfVlejX8FeCLcGmdXV/VgrAyoah26p3jbXs6Vw=; b=jckb3NNBldMEj7Io
+	UU0xVKxjzH49Uv2xBBF0kNTumqcXKMQYWA1JTlfveuTaRRzqILdKV7qkqxyGKEH7
+	MNhrHVkCS227xdJOdhH9vkQP/RkWioIw/Pfy0fGUJMGmsdniGz9uwB07+jOAB1OC
+	WMB5+zcYkueqa90NFxq74/M9ay2RZe61/A7ZBpg0Z3DHBLKf0c9Ofgvlg1wdnKl1
+	vM4W4e2a0b7JI5fWs6hqfkvybNXPQ/yRd96RbI21n4s5PSebvJZEZGbsC5cOJ4Du
+	0D+lOsW+rlelM75NcNaD6+M8US+5kGZqi+ZOPlQi0C0sRSrFFIlHpP55vax6Qzkc
+	Zq4VXw==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbmwxxsv-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 09:44:26 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5360b8cf8f5so5684351cf.3
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 01:44:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796636664; x=1797241464; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8POcUgfVlejX8FeCLcGmdXV/VgrAyoah26p3jbXs6Vw=;
+        b=MNSXjYO1dupIfp0/lQ69p8PJTXQc0DKkD44YSFDs6VfW7KlEriZ40hB3S6PqC6TeJ5
+         TSUVB36aGJ1NX5ajlesQDB/13Fvw9jY+FwFXSv2IPpEvjH0gHmipxR5C29dLpdmTsf29
+         CqF/egOvTRoMtplohFWoBf5uxZtzspMyquvF2lpyRxkAo2c+QHAWXt4g7gVKdj6QocU3
+         X+/+xdNzRXKUGVvayXfK1olmxpnHUOzXYNnM9+IDfjwVJMnkBLZ+7Zg4M8oS42E4KykF
+         sQ9qC3A4u6BkNwfJLAYXlI/n/xsbn2RVPtmFqAorRzRSIqPQk4Q0u0Pi9gCSJVxRQFuw
+         tAvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796636664; x=1797241464;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8POcUgfVlejX8FeCLcGmdXV/VgrAyoah26p3jbXs6Vw=;
+        b=n615GqvYCr9/vyiHlQAiEyzeZIw8/aIUjmQz/R5M2skogdr2YGIwc/L2ELiznBA9VE
+         aR3XHzsb5b8aLtW2+FGmAUFEi7UBgF/gYy1lTC0VrxBAPEdB+4Ze5SFtPdvSW2VRN17a
+         7WImF4Md+7Lb1Pdwod1LI5o591x0cYJwdvV/c3J/X6/IMyp4gwTM0EPqJ3YO2UIfXzYV
+         A5a4Iy13QtXIwvoYU87VQ7GRQPSmZWAMsXnmy0ILJ/WX0WxAZ/NHCkBWH5y8Jh3aA+Cm
+         cnvDO1zGtgCCQQC3t1wdbJx+bqdwuFmTwhUTkIjjzM+fDneyfLrvWJiY4f2pZBb3FmON
+         3g+A==
+X-Forwarded-Encrypted: i=1; AL+hErGLS7P6HF+V3kN1jsN+mBfy8ODnn7K0mtACw/8+i7nJE3exgVRPrql79StnbaiATWuyQ+6L5pLyFTvF@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ajYWWWuJNzG8oeCmtfWjpiMWkyq9RbSWnDCrq/oQZ88uiPU0E
+	MwNZ4qnDh3baZU6Otv0W8ermeuT3blTqH/afBRyklvpEJsESqmi0iase/Vu6l4BHXAXojUsZ+5L
+	trhB9+71KBV5Px2fIvC31SJkcVEtig4OHLMyqYnyJWglquuBpHTEznKKV4H9ZdSXM
+X-Gm-Gg: AZFdTZdKE5eQkDEK4lN4UH681NI5Yc0LNgSo9+y6ww+MjuirQTuARvqeXjxfL36qz2F
+	Jmdonhzt6lov1N/qx0Ptpl/XIE/nS5cK8/dF7WhUFCjRVj4Mba4IfmZzkax4fSs4qAFBEh4Ls60
+	P2UYYDFIoFZlEivTtuljZlMMq4e6YE0DvJgfzdZIUAR40Atac+hzoBrap6XXCHSo43j6vI4Avjh
+	kRpi9FiOBKtTAfkzmxaGHWcyE4aclaIGwrDrH5B6H9YVH9TY9I2QfHlxz/QCznrzq0jCA3GLe+R
+	GlYg3ffgxBMPUsfnU5SG28rojtNkgIsdpSSKX0yLvsagFQq1XkuYp5StQSUpVV7kj1d8K4gikWi
+	7QduB3rpU5HhNbMxQQ41Q1vmQA6WS+nUW4zdbnIDPFBNAefzFPKdOYjn+cR8o8axrH4YvtA==
+X-Received: by 2002:a05:620a:541a:10b0:949:436e:45f1 with SMTP id af79cd13be357-94a8e14639amr1195527185a.0.1796636664526;
+        Mon, 07 Dec 2026 01:44:24 -0800 (PST)
+X-Received: by 2002:a05:620a:541a:10b0:949:436e:45f1 with SMTP id af79cd13be357-94a8e14639amr1195524485a.0.1796636664050;
+        Mon, 07 Dec 2026 01:44:24 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3821basm411451866b.30.2026.12.07.01.44.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 01:44:23 -0800 (PST)
+Message-ID: <eda7ad25-9679-4833-aecf-af7ebb75b04a@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 10:44:18 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,59 +115,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH] arm64: dts: st: fix ethernet2 PHY reset deassert delay on
- stm32mp257f-ev1
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Christophe Roullier <christophe.roullier@foss.st.com>,
- Marek Vasut <marex@denx.de>, Andrew Lunn <andrew@lunn.ch>
-Cc: thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261206085434.77855-1-maxime.chevallier@bootlin.com>
-From: Kory Maincent <kory.maincent@bootlin.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/3] remoteproc: qcom_q6v5_mss: Publish socinfo for
+ Pixel modems
+To: david@ixit.cz, Bjorn Andersson <andersson@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Miro Mraz <mraz.miro@seznam.cz>
+Cc: Richard Acayan <mailingradian@gmail.com>, linux-arm-msm@vger.kernel.org,
+        linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org
+References: <20261203-modemsmem-v4-0-49279fa61909@ixit.cz>
+ <20261203-modemsmem-v4-2-49279fa61909@ixit.cz>
 Content-Language: en-US
-In-Reply-To: <20261206085434.77855-1-maxime.chevallier@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261203-modemsmem-v4-2-49279fa61909@ixit.cz>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: ilYR1d_lWXSY3f4sD6SKHqBkf-Q_G9GX
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyOCBTYWx0ZWRfX3cglbWooWi5a
+ QLGx3bc1zVwOXg0KQLiDbSmGVsBXME5aeyqVr8xNlGYv3X50jlCDj6CyMhISLOjpKd+gqPOabE6
+ ja7orgBZLSZk+UmpTbEGL9IwZysWVKc=
+X-Authority-Analysis: v=2.4 cv=ToJzFzXh c=1 sm=1 tr=0 ts=6b167ffa cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=5DQ7ndiF4k4S2Tq0LCEA:9 a=QEXdDO2ut3YA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyOCBTYWx0ZWRfX4OBMEI3RbnsE
+ 35e6egJjAVXKQdy0LwfBVHqxcO2GsZE+ifMwXiZFlgJTWrcP6QAncBiira7NmwEb7tg8RjdFmLw
+ OfwMguP0Rc9+4E16nkuiATqBLP9dssznRqOFdNhILv9Y+N4mGLtuICuMv1AyzF6u7TAkQEMkLnt
+ XqMFtWVggHL08w32K9oGPMe+9oyqWBpRh4/UYqEMJ2ZmKjbaKRjcMsBQ0DXVROFL6PYbCa6ucVY
+ NUeeCEjKjt9xYrT8nQ9j59uwGvDVOBY6FewO7XJNYSbcjeJtIN2/nUmj8BYbyKazEmW83tBSWUv
+ VArkDmRhAeYn9GALd5dWXYqEXuZlC5yYjEjZMBcd7kB8WibJMwz9aXAWhnyOeasHymqRvEweXSt
+ JBMknThNsS0WAD33WRM3oI+KcB+P657JLCFg9ntCGn0yWB3lQ7MmNme0ZAhtHD0gfVjZWr9zclV
+ cCywJH1t1RggCXsw/SQ==
+X-Proofpoint-ORIG-GUID: ilYR1d_lWXSY3f4sD6SKHqBkf-Q_G9GX
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 phishscore=0 spamscore=0 suspectscore=0 impostorscore=0
+ priorityscore=1501 adultscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070028
 
+On 12/3/26 8:53 PM, David Heidelberg via B4 Relay wrote:
+> From: David Heidelberg <david@ixit.cz>
+> 
+> The modem firmware on Google Pixel boards (Pixel 3 through Pixel 5a)
+> reads the SoC platform type, subtype and revision from the first
+> vendor-reserved SMEM item (item 134) when it boots, and refuses to
+> come up unless the application processor has filled it in.
 
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-On 12/6/26 09:54, Maxime Chevallier wrote:
-> The 2 network interfaces on the stm32mp257f EV1 devkit have the same
-> characteristics. It's the same kind of MAC, and the same Realtek
-> RTL8211F PHY is used.
-> 
-> However ethernet1's PHY has a reset deassert delay of 80ms, whereas the
-> one on ethernet2 has only 300 microseconds, which is way too short.
-> The PHY needs more time to come out of reset.
-> 
-> This causes some bad register values to be read at PHY bringup,
-> especially the PHY capabilities appear corrupted.
-> 
-> ethernet2's PHY reports 1000BaseX support, and no EEE available, whereas
-> it can do EEE but can't do fiber.
-> 
-> Bump the deassert delay to 80ms, like on ethernet1.
-> 
-> The value comes purely from the ethernet1 configuration, not from
-> datasheets. Looking at other DT files for boards with a similar PHY,
-> it's always in the order of 50 to 100ms, so this sounds about right and
-> is enough to get reliable readings from the PHY after reset.
-> 
-> This has been found while trying to test EEE on stm32mp2 while
-> implementing kselftests for this feature.
-
-Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
-
-Thank you!
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
-
+Konrad
