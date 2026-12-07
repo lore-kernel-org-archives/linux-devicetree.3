@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674258;
-	b=r0d7tc7OcSqdYoV3xtLM5usFqsebKV0hZfY4MjL0a3Jlw6UV0ah8czoOsjH8MEXSXNUt
-	 FOGKZNP5j28DgyCcULpeNap5xkdnakOlYgSZRdvqBzYlwkiIgKnXO/gR/EjepBvTSHB4J
-	 aOA3EDmvAuusNPy+WyvRmS83wCxDQ3341teE75ej5/81dzwiZPbopURI5ElzQAsuz80ik
-	 +tg1K7G+1HTkpG8/z+o3BViX9kSsvxCXz9cyIy2a7bDW1adafSL9VykYrDBV9hXqZg0s9
-	 LIVDOA8GP38oA2yeXvEC7L8HHVf7hfnUaZpDsNOYfeuAV3YM2+tq5XX+M4T4sc9Ew4w==
+	t=1796674285;
+	b=p6dCL2b0fo9jIUV20NNWDA8rtUR6LzcZZC1/ZNybV451hyjYe8qWErlOH34haW2ijuON
+	 OYpPJ1Y6TEu55ubyKowL+RBJ/YbGVotj21GwvG5P/TuAV5Qe1FRaQH7o8IAklLJezJ99g
+	 BuHrozK4xWg8LiAmURd8WLxdeLyeV34FQ8Ns7LR2AuWv0hbVqc4ae2kKRH4/6PKDXBPxS
+	 NUypkEtAEevUhAGxq6QP4qLL6DQDMINnn16UYWTSDQ7Ze+KeRDlshgyTrU1Gg8HZ4F1o7
+	 sjk3H/gjF8D4u9zZ52AaqS/OSvHgrCgiakXaO3b2IvGDZ8MGOaTvxvpJo5s6bP1NXIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=q3FWkKC18WSIPROaBiQhjvw7dsfef/YYHOVSljBAnZI=;
-	b=hh2sfbtffIMgmdmJ21+TLMWfsvLHHZTM2IqRarBJLp+GTtc912QuO7KKOiHSvlfq1xM8
-	 Kucrz6MM8Cieg7XHsyT+aa2JDfcqll9yXodVd321hdJtZKusYv9MoBKZv/8M0RN8v+RQt
-	 4jvkHOwL6i9XI2VLF5hitr4EKNnpg4+Vhy/qZ9Hi1224M6X7UUXYYySjU4VaV8hpggqud
-	 gdCBC5yiCdFbmWK/PYbKpwGhewa8ydxyEzZ5bis5ciBA9A2EwP0XMTz0R015Lbwx7ChN+
-	 WdGEsIXnzWQ6VHQofB0xyEuMcNc00WaugW1v+B+q28krzJAeM5LDEmVNF+UGhlr+VUA==
+	bh=gZyZD1RjtdhWc3/zDNX2l4dNyFsNlpzkeoQV7KTQpBc=;
+	b=ezZxldXk/ffQgmRgSgiRjv+KEcJpqIac3spp2ug+6Tqaq/66fD2HKjr4ro2gRb2M7Q+N
+	 nNtGQFx75i4IX1Bz/vURownIvbElUmyAkHSsaFNpaZdxRMvNOxBwu856olnEjPaz6o62U
+	 qtjvN6wPCXt3TiSdpI9HQvWfv0X2nOE5GwktePI0Mmiv5wvF4tWYY13CHihhiXCihmRCu
+	 khjkLrLfNvtEC7z9+aQS+ozjqynE1t9uiDU6SGaRsSgHaV0p0a4Jib5NVwJWSWrgHugcA
+	 TvyFzenweHqRj/jwqZiUStpNGX8SlHqzgauiVBpVe6LKHpUmWQDfDGyYM+oH4+WdMqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9Qeq4xZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/yG0DoV";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC25606A684;
-	Mon,  7 Dec 2026 20:10:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5649606A686
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 20:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9Qeq4xZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 523D41F0093B;
-	Mon,  7 Dec 2026 20:10:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/yG0DoV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B3531F00936;
+	Mon,  7 Dec 2026 20:11:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674257;
-	bh=q3FWkKC18WSIPROaBiQhjvw7dsfef/YYHOVSljBAnZI=;
+	s=k20260515; t=1796674285;
+	bh=gZyZD1RjtdhWc3/zDNX2l4dNyFsNlpzkeoQV7KTQpBc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m9Qeq4xZ6lOgWp/60kOAe5q+1pwmjpVXV+JolOZfeYXrgmmhgxxTXvDupexPPxEET
-	 0dQdd5nC5Kpc2LSTw19y68cTtpYAWxAKU38I6w8rW0ezHB4uDV2yHRLVBor1d2xGoo
-	 aimAtdTdzbznwntATwwx51q33mawlDWDSU/2WdQZ5kV0mFKFkXkcYtBvPEdYSItt7O
-	 ju6mPyhSLW+RdkV+dWmFYPOS/Vs5MpA9Ec23SEqX2HfkYIycDJcqgX/ZtrUlt0XjAz
-	 h3q3BfId/AAlQSocA3gswxosFZ4uNzAkdFpcFN51u+j/Hm2GyzLDtjA4RH58j6u7Cs
-	 0qgOaLTYPHiMg==
-Date: Mon, 7 Dec 2026 14:10:55 -0600
+	b=F/yG0DoVqaz6yjROPSx8QFRSOLsgF9r75FEb2iFZ7Caq2KPc2gueroZB6YLTU088W
+	 +MURZI0z8I+imTngxB5zw0sHaAFowLi2y4MZY5sFm0UhTfqi9+7Zvs0/Pp7O6bRMd9
+	 Y9clQMKMhN59Fn5mjkAlsppvK5NzsKetwqGh3zHdfAkj7K2HEXqGwuCrnAfSE3it8y
+	 PN9IEtZcQYrzjZeL85xLgDYOlczZnVDOU041qnVlfKt6oPq7YHruYxBVqjs9AM3bjK
+	 HbrJZvc0Mnop8TMfw26FxmEU4YLsmkXlnUCvJl+LARV2eWe6X82zqmeeNN0UGAe567
+	 TYvQH760XlLMQ==
+Date: Mon, 7 Dec 2026 14:11:23 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Arun Iyengar <aiyengar1990@gmail.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Samuel Holland <samuel@sholland.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, Chen-Yu Tsai <wens@kernel.org>,
-	devicetree@vger.kernel.org,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, netdev@vger.kernel.org,
-	linux-sunxi@lists.linux.dev, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>,
+To: Jonas Karlman <jonas@kwiboo.se>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-rockchip@lists.infradead.org,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Srinivas Kandagatla <srini@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
-	Maxime Ripard <mripard@kernel.org>
-Subject: Re: [PATCH net-next] dt-bindings: net: sun8i-emac: Require the
- mdio-mux node on H3 and V3s
-Message-ID: <179667425542.3003996.1530337714048656295.robh@kernel.org>
-References: <20261128-sun8i-emac-mux-required-v1-1-187490b1aa45@gmail.com>
+	Heiko Stuebner <heiko@sntech.de>
+Subject: Re: [PATCH 1/3] dt-bindings: nvmem: rockchip,otp: Add compatible for
+ RK3506
+Message-ID: <179667428314.3008502.7863843044391038877.robh@kernel.org>
+References: <20261128221713.47445-1-jonas@kwiboo.se>
+ <20261128221713.47445-2-jonas@kwiboo.se>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,25 +64,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261128-sun8i-emac-mux-required-v1-1-187490b1aa45@gmail.com>
+In-Reply-To: <20261128221713.47445-2-jonas@kwiboo.se>
 
 
-On Sat, 28 Nov 2026 19:00:43 +0000, Arun Iyengar wrote:
-> Commit 0569929d9799 ("dt-bindings: net: sun8i-emac: Convert the binding
-> to a schemas") dropped the mdio-mux requirement for H3 and V3s, but the
-> driver fails the probe without the node. Restore it.
+On Sat, 28 Nov 2026 22:17:10 +0000, Jonas Karlman wrote:
+> Add compatible string for the OTP controller in RK3506. Similar to the
+> RK3528 the OTP in RK3506 does not have a phy clock or reset.
 > 
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
 > ---
-> Found by Sashiko [1]. dt_binding_check is clean, dtbs_check of the in-tree
-> H3/H5/V3/V3s/S3 DTBs is unchanged, and an orangepi-pc DTB without the
-> node now fails. Developed with Claude (Anthropic); I reviewed it.
-> 
-> [1] https://lore.kernel.org/r/179551897695.3135.144965187993855310@kernel.org
-> ---
->  Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml | 3 +++
->  1 file changed, 3 insertions(+)
+>  Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
