@@ -1,60 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649004;
-	b=LHcMh4f0OtbjvWkkkG0klzUwj8P4pylVitmS1UBIhpgAQkqEzph3MmV57Yeaf8hWNQUx
-	 riYJDSml3SRqF18l12xyN70NmoSGBWbNxF0cQ8viaz9PGpq8nmRWAId5uDvIxL8+x0wsP
-	 2yKdFTGMNn+UzAaqcUFUSvIZs+INj0TQbwcTbPrvve5UjhGpQS+z+Q5IyIhvBDr5hwe/2
-	 xISWkjsnAZnTYOYkTQ+jKnnq2bkJSWDj/eiO21QAwVMPOmr8Bt3w0EVIe3jvLRCnOjVOQ
-	 CTIqbKw+jUwe3kUO2t+mJ7OGoEsl1j2EZKK5AYW4zltIJPI02JHL/EhoARwvt+AWMug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649004;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=NYhc4WGyrbgQwibsQSBULsPGJkkzsKOayP92OJMpvVQ=;
-	b=zWG4B/NkG8II0nY+xVX6bz3T6CPqYeQt4ejMn5smw1W/7EssHR63JZJFzN7ffO9wxuQ5
-	 AxuZ3zMDUCrkXgsHgY2CUfqHkzD7jAiqU8xuQoi8MwS0XF3EyszSjh2g8LW8rKeTRx7pw
-	 ZbQI3bL7+FLW9D0YB7Qnmyfln81ZrD9b00zEfH6BMX6SZHnaojjbfGZXG4xic2d9hUVZM
-	 JyDWGbx+npT8gvaaLyNwErUQxFingt3it68SuMMN7fnEPJ/jlQQSYjxVcPz+BDyTVdg1E
-	 hnNhkTwnsHa2AkgI/F3BlAFFw/6zFk3SlpWkn63dzPF/3CkTmVO5odAU1fV9q9VlQUQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yy4iEvm2;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796649392;
+	b=wSPFKIbOyieirgE7VNU3nzM7JI4gveIcFZjNT3EW2KnKF2YcUVN88X/4lvEGhUFdn3y6
+	 SxXTmwiXwdNaAMZRazMGgvHQZ23q7NujA8no0xzdlOjxmMTAA6Y3HejpYDoTsF+ukt+RR
+	 9PVZI/k1fff4Y9TJDqYSuZ8SuBrpqOOmZqBNjHkvUTjsQiaUYwYBZ9hpV+zPIILeNrYZs
+	 tKu0DCtwfvkLImxwgTnmWbrHTS9UN+YVUdCyNUclEbLSz2XbCQOs2WxrYxBMSbTPwXo97
+	 3yegMyk11dpSqWF6L8pl3GeLFjasJLbO3tVSjXeLv4op+bHbvI8fhi78g3G4VvFFuWQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649392;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=jnqcqQwF1cIS4YReUBNKgWSEU0tlhn+y9huun14kDRE=;
+	b=qWVlT/bJ39edF7fK2KUgHuxMbfwge3/0q/H31v5+W5FcdSO2pCEsW1mMA7Mx3BS6/guG
+	 mddvFxbW2lf83tUeM1G49DJ3DYrbxJwgKzhjQeQHj2Gx1jRFJmHJIkx44cyTf5N68mLen
+	 IR0vLlSknnIGzRWjh9FFfDbnmDwTMx/2zOlrGWila28d6L37obZdgpRrUDTLtwBvaTpJF
+	 c25bXGm+fTz7YXb5YbkLPl16VPkeZroddxye95xZDd2hUrf2biH4DwCYw6JTEjAkQeJb+
+	 zJa0GH/3gdWy27clTz0Any/E64FujEPM3fITSKKvNb87EPJlLRXwuZHA4yY+5knqYDw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bshg.com;
+	spf=pass smtp.mailfrom=bshg.com;
+	dkim=pass header.d=bshg.com header.i=@bshg.com header.a=rsa-sha256 header.s=selector2 header.b=r5cnzNWV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.68
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011068.outbound.protection.outlook.com [52.101.65.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D65EF606A6AA
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 13:10:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D65EF606A6AA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8083D606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 13:16:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8083D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bshg.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bshg.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yy4iEvm2
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 8CEFF1A19BB;
-	Mon,  7 Dec 2026 13:10:02 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 61076602E2;
-	Mon,  7 Dec 2026 13:10:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0FDB511EA15C5;
-	Mon, 07 Dec 2026 14:09:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796649001; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=NYhc4WGyrbgQwibsQSBULsPGJkkzsKOayP92OJMpvVQ=;
-	b=yy4iEvm27kEWRHZOyMs/I/7RZOJWvap1Uo1buWhlkxOus7MMEoZQ9ujDP4yx0ktgQuhygE
-	KKensSxVCKii+tZXnNMX9y/cwgHyJFBNPi6/rutovghyp3Z4hXtydrSSMWEKimGCbh0Y8A
-	FGOlbPzT1Fj1Nqv0WDoPZawatcKTuVIHLfyX9I7PQrDFgBchoumbaQjpa44Mkej88KijdN
-	AbMfCMztTUqLMjMqLjqfES2OWsrghVaK4nc1+QNtQySjrhc2JvAbfH95p39BDBAxzfKrV3
-	0pUCWD+tMdoTrzluTFMKhaixOmFe9wIZYFNlSHgDXU4hQBeExvvXRqjcxeCo+w==
-From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Date: Mon, 07 Dec 2026 14:08:50 +0100
-Subject: [PATCH net-next v2 8/8] net: pse-pd: tps23881: Add support for Vdd
- and Vpwr power supply
+	dkim=pass (2048-bit key, unprotected) header.d=bshg.com header.i=@bshg.com header.a=rsa-sha256 header.s=selector2 header.b=r5cnzNWV
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sZ3pkcxAtchiIzP3xxvuqneq0hxEXQ1/7fyLY2pcH5bnYhkcgRmvngdkIrYH7+JbHHIuf2JjAg3EA9gQMkVxv87nr4NrfpWr3r4V8zkFgufX2/Oj2EHYnZ8n8N1jGt7lXKVJwQ58fjQIENt3bxuAa4k2lI5hl/IXydd2NoZIkDdsYHxMNwPrehIzkBpTALfByGdOzP+HJsudD2nhVSK2MbKySUpX4hpmY9dX0cO1p/rcv0bfXXjOGNJG7l++HJFwFL9JqXtbzaU6tPgiZudgtd5SQOjGh5lzNcuC1rXrpXPKknzznX0DFAH95KSwLFJ7gqZvL/fpS0tk/mFzcdTUew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jnqcqQwF1cIS4YReUBNKgWSEU0tlhn+y9huun14kDRE=;
+ b=gwtNTF1QC2KP3dhbRnu7SWAS9ODtoECRt/jSKpCEiTrr78tAngKrV7RcoF6SEUzE/Bs100B5vzY9AG6CKkX8AkfPtRMdXWaVrCRzQE9tsOqzpby7Kbnd7b2VfRGeDU4QgQv8Eq9DQsv5/IGugZ/ix/di86xK+DsK5a28IWPI6vslsMcPhsPIk7oRs19OE0ByDSy/e56n2kCbRdHwa/M9eyA6A2D86HVSqarYfi4YU0PyJEdLUhM6BeHz/dHDdqSF0La6dSXedzv91pdwv6iXMG0Sb+MWOxjJ7CjMbCwI80Bhr+V0S/l2YuD1kxp6CDynpOr3jiomZ6pcOG7dhFZHdw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 139.15.153.205) smtp.rcpttodomain=nxp.com smtp.mailfrom=bshg.com; dmarc=pass
+ (p=reject sp=none pct=100) action=none header.from=bshg.com; dkim=none
+ (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bshg.com; s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jnqcqQwF1cIS4YReUBNKgWSEU0tlhn+y9huun14kDRE=;
+ b=r5cnzNWV3d1c9v3Ax5SlSgsuF3EZsjvlUJylFYbOYSrBOHNXmuZ+Vrv67PFvESoLYV/0Fy24aPmgL+XQF8Dp5yLlVoxnH2unC5Sv/wGNsHH+Kv4eIcf7S0jBeJvtaSgHiug9hRt4rq5ZHg56qkGKKammzpHx+zMVCPZixnUJtoAVEGXiWA27gZBaOwaolj+1iwqMQcCRIN+5G1YSBQO1DfZZKitr0/+1uAl1cBkQ+DxtleNg1/YgFuA89WoFrSZr/bv9L1yqs4T0A2ECZd6LemIMAz+riFKex7r+ZqJOOGl/SCsoxZTuIm7qZmeeofE9bRkVdxAsbP6HBoCAQfrUhw==
+Received: from AM6P192CA0057.EURP192.PROD.OUTLOOK.COM (2603:10a6:209:8d::21)
+ by AS5PR10MB8080.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:652::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 7 Dec 2026
+ 13:16:15 +0000
+Received: from AMS1EPF00000099.eurprd02.prod.outlook.com
+ (2603:10a6:209:8d:cafe::6f) by AM6P192CA0057.outlook.office365.com
+ (2603:10a6:209:8d::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
+ Dec 2026 13:16:15 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 139.15.153.205) smtp.mailfrom=bshg.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=bshg.com;
+Received-SPF: Pass (protection.outlook.com: domain of bshg.com designates
+ 139.15.153.205 as permitted sender) receiver=protection.outlook.com;
+ client-ip=139.15.153.205; helo=eop.bosch-org.com; pr=C
+Received: from eop.bosch-org.com (139.15.153.205) by
+ AMS1EPF00000099.mail.protection.outlook.com (10.167.242.70) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 13:16:15 +0000
+Received: from RNGMBX3003.de.bosch.com (10.124.11.208) by eop.bosch-org.com
+ (139.15.153.205) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 14:15:56 +0100
+Received: from TRTWCN12235.de.bosch.com (10.44.106.233) by smtp.app.bosch.com
+ (10.124.11.208) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 14:15:55 +0100
+From: Waldemar Rymarkiewicz <external.Waldemar.Rymarkiewicz@bshg.com>
+To: Frank Li <Frank.Li@nxp.com>
+CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawnguo@kernel.org>, Waldemar Rymarkiewicz
+	<waldemar.rymarkiewicz@gmail.com>, <devicetree@vger.kernel.org>,
+	<imx@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH 2/2] arm64: dts: imx8mn-bsh-smm-s2/pro: keep SDIO Wi-Fi powered during suspend
+Date: Mon, 7 Dec 2026 14:15:15 +0100
+Message-ID: <20261207131515.117875-1-external.Waldemar.Rymarkiewicz@bshg.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <axCbhSlXJ04DENvP@lizhi-Precision-Tower-5810>
+References: <axCbhSlXJ04DENvP@lizhi-Precision-Tower-5810>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,93 +113,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-feat_tps23861-v2-8-56cd36af4767@bootlin.com>
-References: <20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com>
-In-Reply-To: <20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com>
-To: Oleksij Rempel <o.rempel@pengutronix.de>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: roman@damex.org, maxime.chevallier@bootlin.com, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com, 
- devicetree@vger.kernel.org, 
- "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-X-Mailer: b4 0.16.1-dev-17221
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMS1EPF00000099:EE_|AS5PR10MB8080:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0a4562d9-6996-45a2-7060-08df546445e4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|36860700016|23010399003|1800799024|82310400026|19092799006|10067099003|56012099006|261026121527099003|261022075727099003|18002099003|22082099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	jxWSGjlgL+bFm7Cnk/Bo4OdNk3TJXcdR19DtLIoLXnK5QesLwjpPN+kTfE0Sk/+sWisa8egAvUQU6uKfs3OqdTVANNsAVelerB+qTdeGqLqmKmytxQmM5rQvpY1Di78QP45RZvcrixa56rMjiBl+1dkNMfSXg/UTEA4GzFbyGELcLNWCR07FlHLSO2Fs8ccjhV5983+Jt07gHkXB8IfARvrA30BM6iCWK/NDV2Ho/axerSs/4DSquSlPDjJoKyxTei9rNox/S0IFdygEtugmCkMTK8Q+dJ5sYzA6GD2B+MnBI7AP9w+NTV9DwQPQyFeq0qtOdax2gwPwhm4KkKM02v/LFd5Ioa7jtxAjVa2o4edX+au6ClWUklyj7TKKp8ztVhfv8nWSNb28tA1dfEaPIN+/nK35PypKCzAniMGZwnZXFzkbwaY2yRo7kE5G0gBCJ8L1Ozy//YZKTjn460y65czsWBbPAENNlIdXwSBrZwsm0dJQ4ro3BJhZn/8AMwSeqx3dXDwCmC+hlmApWUH4et2KntuyjmUIIo9x7WrX/m6xyrIZKFMLpvrTioK1LzdIKu9JfcJsQwRt5XNnpNxCkrisQG/cYtyc4lnfNmftTd4bfFhHlz8l4z9uW5jtwlZsw6ftkSl9DufJajn0HNWwleMEbZyEaipH72bu56bh5E18H+Mnz9fhB21nFnz/CXEQp3tZ4F0YejSqevIlRp8jPg==
+X-Forefront-Antispam-Report:
+	CIP:139.15.153.205;CTRY:DE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:eop.bosch-org.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(19092799006)(10067099003)(56012099006)(261026121527099003)(261022075727099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	dZDwFRVthwqAqlp0kGM64xwFdISoXi5ecWmlo1d6hXww5CNEkWGb2YG8LRURP+Q05yQIDeHWpSHh8STafbbsTqzDARrgAfo4Tl8XQVcwf935ssQcLRR5IItYS24CAt1Jp6lzVfh5o5BeNhdm1zoW1Pm+sU9ScxuJ7+mDkLq85LAvAnbxflrMHGwRNNNcpp5FMMl4W25wHXOfNjrRNzCm/Db7GBTWexWZJjIpYdKNCuViIM8akybe4KPi6ubvwNaPMbnKGrfdaHJ1n1hwtP4uvtCIFfy4GHVtNfMAPzuNm85v/K3rt0RTBjdXwfesaoV+THcIM5u8/kA6L2HJjy8JEL9XRjuLeMfJW5yliDhQu+axl/lBPhDPAYrSw0wrzymtxauQuI8FpG52hlwKov58oivUyfMNo6NnrQUmy67lu0YpmqcDfM0KccACJ3mpkx13
+X-OriginatorOrg: bshg.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:16:15.5229
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0a4562d9-6996-45a2-7060-08df546445e4
+X-MS-Exchange-CrossTenant-Id: 0ae51e19-07c8-4e4b-bb6d-648ee58410f4
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0ae51e19-07c8-4e4b-bb6d-648ee58410f4;Ip=[139.15.153.205];Helo=[eop.bosch-org.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	AMS1EPF00000099.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS5PR10MB8080
 
-Add support for the Vdd and the Vpwr power supply, and enable them at
-probe time.
+On Wed, Dec 2, 2026, Frank Li wrote:
+> Does it conflict with previous patch to add cap-power-off-card, which
+> allow power during runtime suspend. You set keep-power-in-suspend to keep
+> power.
 
-Move the required initialization sleep time out of reset, now that probe
-can power up the chip itself.
+Hi Frank,
 
-Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
----
+They don't conflict, they cover different things.
 
-Change in v2:
-- Move the msleep out of reset.
----
- drivers/net/pse-pd/tps23881.c | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+cap-power-off-card (MMC_CAP_POWER_OFF_CARD) is used by the MMC core
+for runtime PM: the card may be powered off when no function driver
+holds a reference. brcmfmac also uses it as a hint that the board
+can really cut power to the chip, so on system suspend it removes
+the device and re-probes on resume.
 
-diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-index 8348545dc7ad0..be65bdf7b5467 100644
---- a/drivers/net/pse-pd/tps23881.c
-+++ b/drivers/net/pse-pd/tps23881.c
-@@ -1442,6 +1442,7 @@ static int tps23881_setup_irq(struct tps23881_priv *priv, int irq)
- 
- static int tps23881_i2c_probe(struct i2c_client *client)
- {
-+	static const char * const regulators[] = { "vdd", "vpwr" };
- 	struct device *dev = &client->dev;
- 	const struct tps23881_info *info;
- 	struct tps23881_priv *priv;
-@@ -1462,6 +1463,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
- 	if (!priv)
- 		return -ENOMEM;
- 
-+	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
-+					     regulators);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to enable regulators\n");
-+
- 	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
- 	if (IS_ERR(reset))
- 		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
-@@ -1470,17 +1477,17 @@ static int tps23881_i2c_probe(struct i2c_client *client)
- 		/* TPS23880 datasheet (Rev G) indicates minimum reset pulse is 5us */
- 		usleep_range(5, 10);
- 		gpiod_set_value_cansleep(reset, 0); /* De-assert reset */
--
--		/* TPS23880 datasheet indicates the minimum time after power on reset
--		 * should be 20ms, but the document describing how to load SRAM ("How
--		 * to Load TPS2388x SRAM and Parity Code over I2C" (Rev E))
--		 * indicates we should delay that programming by at least 50ms. So
--		 * we'll wait the entire 50ms here to ensure we're safe to go to the
--		 * SRAM loading procedure.
--		 */
--		msleep(50);
- 	}
- 
-+	/* TPS23880 datasheet indicates the minimum time after power on reset
-+	 * should be 20ms, but the document describing how to load SRAM ("How
-+	 * to Load TPS2388x SRAM and Parity Code over I2C" (Rev E))
-+	 * indicates we should delay that programming by at least 50ms. So
-+	 * we'll wait the entire 50ms here to ensure we're safe to go to the
-+	 * SRAM loading procedure.
-+	 */
-+	msleep(50);
-+
- 	ret = i2c_smbus_read_byte_data(client, TPS23881_REG_DEVID);
- 	if (ret < 0)
- 		return ret;
+keep-power-in-suspend only sets MMC_PM_KEEP_POWER in host->pm_caps,
+i.e. it advertises that the host can keep the card powered across
+system suspend. It doesn't force anything; the SDIO function driver
+has to request it via sdio_set_host_pm_flags() on each suspend.
+brcmfmac does that when WoWLAN is enabled, which requires the host
+to advertise MMC_PM_KEEP_POWER.
 
--- 
-2.43.0
+So with both set: without WoWLAN the chip is powered off and
+re-probed, with WoWLAN it stays powered and can wake the system.
 
+The commit message is indeed a bit misleading, I'll reword it in v2.
+
+Thanks,
+Waldemar
