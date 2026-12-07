@@ -1,56 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796627408;
-	b=twUplIzQUxEXGQkhtjb3j/Xcc1F8JC40uQaB7jsjhUy7/Jng7Z8TvniCdgYPQg+gO+bV
-	 2fAuK5i6TnlzFjK3RVJZRNTcAMguDDHBetAteRPwSb5dLySQHleqv4/SepAuDaedVaHWH
-	 R0m9RC1di1BIuhq2q2TyptV7KDgiu8pU0dBEww9U6YCEPKWr+5nU9VgDxjxbDCpGiIbKa
-	 2FlEuG6tEpPoWAjzEWx8evveLoM77oIAGcE2hBgxK8CdizH5S6mO00qBE+XDxxr2DFDxx
-	 siknKb1NV8cuRCbb8c0MJJsLstVUw21ntdxudHU1tdgHinWlEe7ieyxrvYwnmrG7bKQ==
+	t=1796627601;
+	b=zh3mMPnYUmUGFsRtvMJUsLYLShT6eeyWt+Cr75WzVKsaJ6lGa305rvTHzV5K57sjutZ5
+	 e5t9Zn+iQ3FXMHvFpxugyzjnhuQgqcjZn0ghYkcI21z0HwQmu1IoU8MappBW78qJTs4Iz
+	 kdn2Q4xqGIYpbt31NbBwR0sTm2G5LdzuvknwDuVOAwRSGjabS+ksaddwxEU/0+hy6PA16
+	 YoMhLOPLhkNZgb7r6EZfSFXz/jykUezAwVIuqH5Oh4JWyXT2eTCOHYTG1OTLhUVseI7Io
+	 o9nCOlZcpUmLsHJB9vMdw1nCPPbzMINq1VnfVyKM+N0gTj1v9M7qMmV1aASLtdu0aTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796627408;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=Wj6TczB72f2FtbTTL24PKYkkp7BqFQoJw2ficw3Mb4A=;
-	b=liobuxkRQ0XIuJxVbhwu6xDI3hCJqgKvNjd3Bu6m2nfPIE+/MtQMLZPLeSYxyfrbBKjY
-	 3curVGziYnTy36CXqYrbhzSvbkC8HGmzORxWye9bzAGMjk/wuzSQtkWokAWlcWtOJBgr6
-	 YpWEJ3ou04AWzRa9IXPG1vLLlybmBq7Nu0AWF4rzd4KLwHwv1udQuPjTvDlK/J8tz2F0X
-	 CQPnmsfwQr/qP03tPvakiBbjuFZXY9rlY8j4JhF3ANcokjRpnQApcErRGNfrBPF/7Ag3z
-	 CG+p2lbM2Wz1ka9diZTyQAyX/IL1kT5wVi4R5YQoKyZjlgu9yRdgspeq9dZXn2LGAlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796627601;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=+vyCg55GbUNnJF6a34bvOz1TSwi9n8VUCLei/pZQrKI=;
+	b=F8lC2kCXX8G6hq8heuvPlW6NrkvmXmyCoGLY9NjK35/9QVsxTaNLCMr6gsEXTXYu8Aem
+	 3J3ouhZ0tIMjXrudVLkseT1HZB+zlphablfuX4izNRgcJZdSa1k4MwVjJXEtQOQk743mY
+	 x1KYbGbDYYvD0RECjfY5RI88PtbaQw5RDAq1l5sZtf5FJlEkZZjuLe7cQmuEq+3TWwedm
+	 4XXLE7gzTU2e8T2vCr1vawSq0sR1jHwE8Fc2vantnGAOrYGtC77ZrkXzliRpOoRGXB4cU
+	 m2FbeZnc5y+ZfT0tMD8xvkK8xZ7RlRiQlHyTYZWz8QQaWB/e0EWLEe+IhcgZ3gPvruA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=minlexx.ru;
-	spf=none smtp.mailfrom=minlexx.ru;
-	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=vj2621cx;
-	arc=none smtp.remote-ip=31.31.198.150
-Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=NeT0vPTG;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 522C8606A31F;
-	Mon,  7 Dec 2026 07:10:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 522C8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A6C606A31F;
+	Mon,  7 Dec 2026 07:13:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A6C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=vj2621cx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
-	s=dkim; h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=Wj6TczB72f2FtbTTL24PKYkkp7BqFQoJw2ficw3Mb4A=; b=vj2621cx/7Wdz6A5V2TjQPPQ1B
-	61/yy62Ltl8dhsEQr6Yt6inqiFcxu8CWIcvmRmfUkNfzBJzwseNfecYJWmuMeI7KbBHGyzP/IlBo2
-	36g77Ee+XU3gaRvUBcqImPKiOaYqzzVpLlrnIplNhnVjUOCv+elEzv0nfjMUt7jourmM=;
-Received: 
-	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(envelope-from <alexeymin@minlexx.ru>)
-	id 1xaSrE-0000000GkMm-2OeE;
-	Mon, 07 Dec 2026 10:09:57 +0300
-From: Alexey Minnekhanov <alexeymin@minlexx.ru>
-Date: Mon, 07 Dec 2026 10:08:23 +0300
-Subject: [PATCH 1/3] arm64: dts: qcom: sdm630-sony-nile: Set pin properties
- for volume down
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=NeT0vPTG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796627599;
+	bh=+vyCg55GbUNnJF6a34bvOz1TSwi9n8VUCLei/pZQrKI=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=NeT0vPTGL8O9i/PeA+qcNczjy2V5kTr+RUnMAD7gpxe2IRszxu2ktqF1YYN+u97xy
+	 KJ669071GMJNc/H/lhKzZnNcUrE7RgN9gk/bGKqgw6KZbcHL9vdDciRacP+vuxL4MK
+	 PdnRYQLxrDw3miofXtSR7MsS4+hgQdhv0CEKXODnqqhIZErfMsDubsh9Tu561smuYR
+	 WMLJd+QWgpOEFPsTG8pvR4oq/AdHfYThby30wswXNj1aRU3uHYSt129q3uJuX/2PlB
+	 PUP0xqHhPBajMGi9Jt0iFSpb7DWX1rcDyDCB4l+6OSRdKe/N6RMVG+IMQ0KEODR/y8
+	 KI2TasNewwt6g==
+Received: from [127.0.1.1] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id BE75760349;
+	Mon,  7 Dec 2026 15:13:18 +0800 (AWST)
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+ Ryan Chen <ryan_chen@aspeedtech.com>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>, 
+ Kyle Hsieh <kylehsieh1995@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261111-ventura2-dts-update-v2-0-bce5b5dafc1f@gmail.com>
+References: <20261111-ventura2-dts-update-v2-0-bce5b5dafc1f@gmail.com>
+Subject: Re: (subset) [PATCH v2 0/5] ARM: dts: aspeed: ventura2: Add ADCs
+ and GPIO line names
+Message-Id: <179662759872.3456342.15905012529434428988.b4-ty@b4>
+Date: Mon, 07 Dec 2026 17:43:18 +1030
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,66 +71,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-sdm630-sony-nile-some-fixes-v1-1-14a00d0dba79@minlexx.ru>
-References: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
-In-Reply-To: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- phone-devel@vger.kernel.org, Alexey Minnekhanov <alexeymin@minlexx.ru>
 X-Mailer: b4 0.16.0
 
-Add missing pinctrl description for volume down key (which is on PM660L
-gpio number 7). The missing description did not cause problems for linux
-in practice, but lack of proper pin configuration was visible e.g. in
-U-Boot.
+On Wed, 11 Nov 2026 14:14:41 +0800, Kyle Hsieh wrote:
+> This series adds hardware description that the Ventura2 devicetree
+> applied from v10 [1] left out. Patches 1-2 add the LTC2305 and ADS1015
+> ADCs. Patches 3-5 name GPIO lines that userspace uses to detect the
+> COMe module and to reset the USB-UART bridges and the 88E1512 PHY.
+> 
+> The LTC2305 ADCs use their internal reference and describe no
+> vref-supply, so patch 1 depends on [2]; without it, dtbs_check reports
+> a missing vref-supply.
+> 
+> [...]
 
-Signed-off-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
----
- arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi b/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
-index 40522e237eac..c54f6ceb350f 100644
---- a/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
-@@ -11,6 +11,7 @@
- #include <dt-bindings/input/input.h>
- #include <dt-bindings/input/gpio-keys.h>
- #include <dt-bindings/leds/common.h>
-+#include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
- 
- / {
- 	/* required for bootloader to select correct board */
-@@ -90,7 +91,7 @@ cam_vana_rear_vreg: cam-vana-rear-regulator {
- 
- 	gpio-keys {
- 		compatible = "gpio-keys";
--		pinctrl-0 = <&gpio_keys_default>;
-+		pinctrl-0 = <&gpio_keys_default &vol_down_default>;
- 		pinctrl-names = "default";
- 
- 		key-camera-focus {
-@@ -214,6 +215,16 @@ &blsp2_uart1 {
- 	/* HCI Bluetooth */
- };
- 
-+&pm660l_gpios {
-+	vol_down_default: vol-down-default-state {
-+		pins = "gpio7";
-+		function = PMIC_GPIO_FUNC_NORMAL;
-+		bias-pull-up;
-+		input-enable;
-+		qcom,drive-strength = <PMIC_GPIO_STRENGTH_NO>;
-+	};
-+};
-+
- &pm660l_lpg {
- 	qcom,power-source = <1>;
- 
+Thanks, I've applied this to the BMC tree.
 
 -- 
-2.56.1
+Andrew Jeffery <andrew@codeconstruct.com.au>
 
