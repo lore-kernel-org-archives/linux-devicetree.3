@@ -1,60 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649774;
-	b=S64eIav9cKa1xzQI8KUPB1bI53Vd6ZTOo2RC/X4Z0bdInDHTTK4UT3UwNPmBL8VGYRCS
-	 d0V2M4jkY6GPB4WIVphCBqyN8bHfNe4SkIDHbxBZtNLZe6C7S6N1neL7RnLbbPF495vmx
-	 MItZ8l99VsPxvTWbeFbNSp4FRL/ULTqn1u0GnooGK4AT+qnLKFmi6+UdJOFi+fovGSqXH
-	 ji/+E2Iu7XG82YrSztTS1Q94EAc8T2gQNWDyFirMHEdQliPlX9jri31Qtorpdw1hysEaH
-	 aoe0kt5yi650DghI/kkmL8TdfctAYuYyPFN1aVSiGQmeh5hEroDiSUd3aTDWtfoitFA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649774;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rcbGhf7crtX/Howq1rrVgd4yC30bTn4t2dtsyCtPKic=;
-	b=b4ArHCKCFyfM1jxLqJj0JDUlRF2wpdXYpuYZEtzFSTnmL53i2saEa192v/UTfVGmeUk5
-	 lSA1x9oozIV3i1E+xBfVglsLmA+vKQlYlf0m0j7eUdEqacb5NZaItk/Q3Nn+GFY3WpSxM
-	 Tt9dkx/cxS3r0ru6Fi9waWm5/nTktFpmEsJUw7Rl2hEwCzZ5pUSRcUUn0SWXv8St7L1yo
-	 UiYWgm3kKxdyXLHKJRAiIVtazguZJwKeKRYONKBUlT54kaK4lKJQTlpAqJiUV9PWwxmDo
-	 QgkElmblZmkBFRXoYwuBTQpMd5CuYQAXWb2cS6pKjNG0P57DV10qgmo/zOrTUt+WBBA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3Rrx+D0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796649858;
+	b=o36P78edEfjvgV37RcpvqK54XjRpU/lp52PlEnWhP9a9AzLqCX4UwiDxhQFsyE6ytXUg
+	 IDLL79yh4rjUoUw8dpnLunVTSUkq6ZcMRtPtP7+ssRr7Qq6t9JU8f5xzULsPEiMtHW3rY
+	 t1g+hWiiqc3ZmjWJF7c+bXIjqwMXoT+4Knr9HVbPE46PtltyL14y1pEHJnxrnNhCAwGgf
+	 nwH7673WAwiwj/ojWUGaprqSdSiI62Im38O7X6d7duc0xTSrSVlQOLyD+Q82LKU4NNT+v
+	 puvpSGRCjtYfkr+AUr5iPnqMa5Llw0u9TyaQNMxozKpEV2EY8TXQef/cujHb3nfz04A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649858;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=2CvU3qvt5WfJzOTmbPeLRGqlk0IL0C1ikPlL4ZsXYcI=;
+	b=DQ8h/v0IwFYyKPz1AeLvdo7wDCbfat2CtpSc8Y1IU6cZ1k4fxrwzpBmN0CJDtGvDmVg9
+	 J9TSENoQXTQzWv3/EtZ5DA4lfeJVxfBHkRv43zF5qFGAVSUgLzAeOq1kNwiclMGrOGMhZ
+	 exOG0w39OIrfa85A2A+i1hIcaJ4KujgA4+X/6yx1CJeIP+JGHc8bHGnHPciU2kmtmRmNF
+	 fwDXAoft/hdC+xeSTnHq+rJUKAb0gUiFlv+QxuAu0isV2dt3xYWnq81aWEPYiET0/6ttS
+	 xf8oSC/OZgtupPaHw00ma0HcmN6E28xOW/vQct7bM3msh9xFF48MpogRmOXq2iZdDgw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bshg.com;
+	spf=pass smtp.mailfrom=bshg.com;
+	dkim=pass header.d=bshg.com header.i=@bshg.com header.a=rsa-sha256 header.s=selector2 header.b=H4G3Nqj4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.15
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013015.outbound.protection.outlook.com [52.101.83.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DD9606A695;
-	Mon,  7 Dec 2026 13:22:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00ABE606A31F
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 13:24:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00ABE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bshg.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bshg.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3Rrx+D0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888571F0093B;
-	Mon,  7 Dec 2026 13:22:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649774;
-	bh=rcbGhf7crtX/Howq1rrVgd4yC30bTn4t2dtsyCtPKic=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=o3Rrx+D0X93u4cvHcJ+lNulatNUqzGKWOjrs/YcxPaGzvRfwTDAAUJFngZ0zHZIPI
-	 N95TIIIWE1iKUjOl6e1toTct8YBPIxH7HWmIdRGhrCWxc7XRLcBIrjr4s9qsAz2AF8
-	 7b0pjisSQv97LQLuoGazAZk+RJOlZZwxqFAVn3K3MgVgCEMoH9X8CRefbQwOn9T0XV
-	 0BraX4IBtig3dqRRDRfP0jqCFrD75u9ZL5ZyOyi0uusxW6+vcDaR02tOOWuoc3qlnx
-	 AWid2J7OjA4zj3D8tiGUfp8m5BVDU/hCMoVZntF8mn/hprCZ3QvCjl3EQqTyy7GPbP
-	 H0AUB4arNAiaw==
-Date: Mon, 7 Dec 2026 14:22:51 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Chris Scott <gilroyscott1970@gmail.com>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, pawlik.dan@gmail.com,
-	zhengping.zhang@airoha.com
-Subject: Re: [PATCH net-next 3/3] net: airoha: npu: use coherent memory for
- mailbox messages
-Message-ID: <axazK1i6rGKqvSIs@lore-desk>
-References: <20261207120955.88611-1-gilroyscott1970@gmail.com>
- <20261207120955.88611-4-gilroyscott1970@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bshg.com header.i=@bshg.com header.a=rsa-sha256 header.s=selector2 header.b=H4G3Nqj4
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rdJv049dQmjjICIuAR5xz5C1k/YZn6upp6ftw/Fwm19f4bPJOxG1/KIE8cwLqbEMMYBsN6gr6VO/zVxniSjxp+Rzl1vfv+eS5kivyaTnlXTFa0cwMb399mWTxk2l904gh6ybevl+742n14K47aWrOXjrPEzUEtbj5wd+g4t/jUE5sWe3oQ70vzIJ5KEhbVOReUaonOep9m6PegwnzCcKiXsTsr2Vvkcg+l2rswdXZFklyxPKqv72NugS1kQ3VC8lq48aNNpn+gQeF5yfV97Ytla05w4VKR9Bg5WSbWSevEmRokvLeVdAxp3oz7ajMFF3bLSBnlyKEI2K2esG4hgqKg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2CvU3qvt5WfJzOTmbPeLRGqlk0IL0C1ikPlL4ZsXYcI=;
+ b=xURiPPo12z95vywBMBJlbvh4a5fcJ3fwsEiVBURajECJqYlVcLk+C+pFOGtcZgFYPbqjHl8djYGCMX4EMNxuMMBSxWtHZAS5tP+8v8K9WCe5WrDeMLsgXd6xZ/h2ydIppzNGwGOTMyth1EB86V8kfNySKPnkLiqjhFeMK1yL07yGaWdqIwKs9KZFY54XtJSj5oCZl8ilaRjaJkWLemqy/Aan0YJ0TKlpPHAqWiHCpStXqf9IB89dawFYVhT/+2U6oiWSDD/T606AwaNrbw4jQ/SucGZjsvrrhGv6+ZHylUMxc+xTPjwb8BAmiHoJ2aB2X1/0rUUZF0Jr8KHKTD1omQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 139.15.153.205) smtp.rcpttodomain=kernel.org smtp.mailfrom=bshg.com;
+ dmarc=pass (p=reject sp=none pct=100) action=none header.from=bshg.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bshg.com; s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2CvU3qvt5WfJzOTmbPeLRGqlk0IL0C1ikPlL4ZsXYcI=;
+ b=H4G3Nqj4Jt9sZaSLgm6YQYNiJSS+K4rfvzNzXGoQTYIKtne5bKNYLKGp6a5OyZ3N8Z2s08bSdB8bbtxE9Ty5SBTIRu5B0K4CDfE3zgB1R6zAvi5n1urFq2xI3eNePFRxBWwsZrbOK/1xjd5MA5eTjr7Dk5beVomqS4cwFmCfiKTNJI1Kd3aNXjMPNocOMVlxvIUQnuuNiY2pLb3ArIPTawWUVpsBkuNiKSWDveIVRUPUUV+P6S/vaB3TMteWZE05ims5XqOuwjUC6nJ3QaSDp1hw+uhX3C1aIYUXVXI7TzWKWiP2cf2r0VL93kWxyxA5eDgztWA5hvkbYqYa2tQjyQ==
+Received: from AS4P190CA0069.EURP190.PROD.OUTLOOK.COM (2603:10a6:20b:656::15)
+ by DB9PR10MB7148.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:451::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 7 Dec 2026
+ 13:24:13 +0000
+Received: from AMS1EPF0000008D.eurprd05.prod.outlook.com
+ (2603:10a6:20b:656:cafe::4b) by AS4P190CA0069.outlook.office365.com
+ (2603:10a6:20b:656::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
+ Dec 2026 13:24:11 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 139.15.153.205) smtp.mailfrom=bshg.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=bshg.com;
+Received-SPF: Pass (protection.outlook.com: domain of bshg.com designates
+ 139.15.153.205 as permitted sender) receiver=protection.outlook.com;
+ client-ip=139.15.153.205; helo=eop.bosch-org.com; pr=C
+Received: from eop.bosch-org.com (139.15.153.205) by
+ AMS1EPF0000008D.mail.protection.outlook.com (10.167.242.84) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 13:24:11 +0000
+Received: from RNGMBX3003.de.bosch.com (10.124.11.208) by eop.bosch-org.com
+ (139.15.153.205) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 14:23:51 +0100
+Received: from TRTWCN12235.de.bosch.com (10.44.106.233) by smtp.app.bosch.com
+ (10.124.11.208) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 14:23:50 +0100
+From: Waldemar Rymarkiewicz <external.Waldemar.Rymarkiewicz@bshg.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer
+	<s.hauer@pengutronix.de>
+CC: Shawn Guo <shawnguo@kernel.org>, Waldemar Rymarkiewicz
+	<waldemar.rymarkiewicz@gmail.com>, <devicetree@vger.kernel.org>,
+	<imx@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>, "Waldemar
+ Rymarkiewicz" <external.Waldemar.Rymarkiewicz@bshg.com>
+Subject: [PATCH v2 0/2] arm64: dts: imx8mn-bsh-smm-s2/pro: improve SDIO Wi-Fi power management
+Date: Mon, 7 Dec 2026 14:23:08 +0100
+Message-ID: <20261207132310.120964-1-external.Waldemar.Rymarkiewicz@bshg.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,232 +112,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="G6e5JVxcjqrH2MyU"
-Content-Disposition: inline
-In-Reply-To: <20261207120955.88611-4-gilroyscott1970@gmail.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMS1EPF0000008D:EE_|DB9PR10MB7148:EE_
+X-MS-Office365-Filtering-Correlation-Id: 05f0eca8-97f0-47ef-9956-08df546561d4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|36860700016|376014|7416014|23010399003|19092799006|82310400026|18002099003|10067099003|56012099006|261022075727099003|261022105027099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|11063799006|13003099007;
+X-Microsoft-Antispam-Message-Info:
+	uk9Fr9kQlG4t4q0hmpx1lDxwoxJjDwsvS8IeQ6o4Q1ZJIovt2E5rTi26M4qxh2RSa829G+8wUIh0o54U6YRPARB34sEVUg9DgfzlOhig7IeQN5PUQOo9BpVgPQ4U6l0U1mT5DyQAqi16IXyi2yrLNZiVtk8ZFQFas6jkz0ZlslJMgqO8Ofr8nN7vfk6+7CBvtxnYGFY6aXSvcgTYLSM4NmuK7qAEMRaiRlygEsEs0woafhFUPVoYHM6QTl/F/lk2VrfcUWWcwknlRUr7naxU7V+cAODqSHb5zlriKKVAq6DFzHlxOiOxoDbjJFxwHxuxJ2fuBcfW08eCGswKa6JSc01csulikcoCcLWzqjne/nMB4Gan2LpM25v24WDFJCeErXHesAzkWymbetXitUI+pEc3LCjtQToVz2fprlGpc5XQ1cEaRJl9Gg9P8xjnxG0era8JC/YMRA2W8vEYc46zyS8705/8py2n4VIDl6gV8eeFrGzwZT6VHsrNRePm40AOz9ORSJPyzCEpEYcQZNY5+qzTMeac66gvmVhBvumXT0VSb7pyj7KrOiauI9NXDQ2Rpd4xNXThXJMR64P3GUDEJIeea44Dd9g2uKW4ceykmMBRZixnjLoFY8w81j/TRS9GFGNiXmAPZmMznx89naL+/YFVZwrUWv4y/6LXwyrVBic=
+X-Forefront-Antispam-Report:
+	CIP:139.15.153.205;CTRY:DE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:eop.bosch-org.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(376014)(7416014)(23010399003)(19092799006)(82310400026)(18002099003)(10067099003)(56012099006)(261022075727099003)(261022105027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(11063799006)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	Tq/CjRpn8EihMrI0iFo9mQN2gqpMYm7FQvzvrRcC2fxpxrM5kURFcOe9/Z2n8TLLRwTLhRFRzoI08+T5Kpd4YqKCL1sV1Bphxfe4SJvbT3boFixUrlRIvN8AJ8x0oTNmIPEwMmX3LihUpmDX/N6D3UBcRLG5WbA8knDsNtJPK0/39RtnWgbNY1kDkgwy4VKKZqeLMFBf8BxjrCN0jEWvO5GvpIgY3vaIu4FLd4WHBLotfXxPAWIjJ+L09KGqof0uAY3kh3dNJPjijm/tw4un0yRKi+Zq/QSEruAzmtvBolAwkcJzjDH2y1pxQWvUfQQIVkMdfvk6JISrhwn/zrgOCzURoO9xsJ28JmVjLLmu+uv2YOh3omVKaITBku6PNmgtfc0Y0BG1wsZbeAUnv+vktbDJS0tzPfjEyFHQqZWnMXHwBcpFIibO2BhTTs0oJ9c1
+X-OriginatorOrg: bshg.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:24:11.8893
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 05f0eca8-97f0-47ef-9956-08df546561d4
+X-MS-Exchange-CrossTenant-Id: 0ae51e19-07c8-4e4b-bb6d-648ee58410f4
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0ae51e19-07c8-4e4b-bb6d-648ee58410f4;Ip=[139.15.153.205];Helo=[eop.bosch-org.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	AMS1EPF0000008D.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR10MB7148
 
---G6e5JVxcjqrH2MyU
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Configure the usdhc2 SDIO controller on imx8mn-bsh-smm-s2/pro boards so
+the onboard Broadcom Wi-Fi module can be properly power-cycled, while
+still allowing the function driver to keep it powered across system
+suspend when needed (e.g. for WoWLAN).
 
-> From: Daniel Pawlik <pawlik.dan@gmail.com>
->=20
-> airoha_npu_send_msg() maps the caller's kzalloc() buffer with
-> DMA_BIDIRECTIONAL. These buffers are small and not cacheline aligned,
-> so on arm64 the mapping bounces through swiotlb. On a 2 GiB EN7581
-> board the default swiotlb pool sits above 0xc0000000 (0xff6cf000 on
-> W1700K), outside the 0x80000000-0xbfffffff window the NPU can address;
-> higher addresses alias the lower 1 GiB. On W1700K + MT7996 this makes
-> WLAN_FUNC_GET_WAIT_NPU_VERSION read back 0.0 and mt76 does not bind
-> NPU offload.
->=20
-> Allocate one coherent buffer per NPU core at probe and reuse it under
-> the per-core mailbox lock. With the previous patch it comes from the
-> NPU DMA pool, inside the window. airoha_npu_send_msg() is also called
-> from PPE foe_commit under spin_lock_bh(), which rules out a per-message
-> GFP_ATOMIC coherent allocation.
->=20
-> Add __airoha_npu_send_msg() with an optional reply buffer so only
-> callers that consume the NPU response copy it back: GET callers copy
-> the trailing response payload and airoha_npu_ppe_stats_setup() the
-> whole message. SET-only callers, including the PPE foe_commit hot
-> path, skip the copy.
->=20
-> The original version of this patch was written with Cursor (composer-2);
-> it was rebased onto net-next and its commit message rewritten with
-> Claude (Anthropic).
->=20
-> Link: https://lore.kernel.org/r/20260809152813.585797-1-pawlik.dan@gmail.=
-com
-> Link: https://lore.kernel.org/r/atCRsquzA1UxSpCc@mediatek.com
-> Signed-off-by: Daniel Pawlik <pawlik.dan@gmail.com>
-> [chris: airoha_npu_send_msg() no longer copies the reply back;
->  airoha_npu_ppe_stats_setup() asks for it explicitly]
-> Signed-off-by: Chris Scott <gilroyscott1970@gmail.com>
+Patch 1 adds cap-power-off-card. The MMC core uses it for SDIO runtime
+PM, allowing the card to be powered down via mmc-pwrseq when no
+function driver holds a reference (e.g. on unbind). brcmfmac also uses
+it as a hint that the board can really cut power to the chip, so on
+system suspend without WoWLAN it removes the device and re-probes it
+on resume.
 
-Hi Daniel and Chris,
+Patch 2 adds keep-power-in-suspend, which advertises MMC_PM_KEEP_POWER
+in the host pm_caps. It does not force power to be kept; the SDIO
+function driver requests it per suspend via sdio_set_host_pm_flags().
+brcmfmac does so when WoWLAN is enabled, which requires the host to
+advertise this capability.
 
-I guess this patch is fine, just a couple of nits inline. Fixing them:
+With both properties set, the Wi-Fi chip is powered off during system
+suspend unless WoWLAN is enabled, in which case it stays powered and
+keeps its firmware state.
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+Changes in v2:
+- Reword patch 2 commit message: keep-power-in-suspend only allows the
+  driver to request power retention, it does not retain power by
+  itself
+- Clarify in the cover letter how both properties interact
 
-> ---
->  drivers/net/ethernet/airoha/airoha_npu.c  | 70 +++++++++++++++++------
->  include/linux/soc/airoha/airoha_offload.h |  3 +
->  2 files changed, 54 insertions(+), 19 deletions(-)
->=20
-> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ether=
-net/airoha/airoha_npu.c
-> index 00f4e30550..93bd223775 100644
-> --- a/drivers/net/ethernet/airoha/airoha_npu.c
-> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-> @@ -24,6 +24,12 @@
->  #define NPU_EN7581_FIRMWARE_RV32_MAX_SIZE	0x200000
->  #define NPU_EN7581_FIRMWARE_DATA_MAX_SIZE	0x10000
->  #define NPU_DUMP_SIZE				512
-> +/*
-> + * Mailbox DMA payload size. Covers sizeof(struct ppe_mbox_data) (28) and
-> + * WLAN TLV messages (header + payload); largest in-tree WLAN payload to=
-day
-> + * is 16 bytes (INODE_TXRX_REG_ADDR). Keep headroom for future commands.
-> + */
-> +#define AIROHA_NPU_MBOX_SIZE			256
-> =20
->  #define REG_NPU_LOCAL_SRAM		0x0
-> =20
-> @@ -161,23 +167,32 @@ struct wlan_mbox_data {
->  	DECLARE_FLEX_ARRAY(u8, d);
->  };
-> =20
-> -static int airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
-> -			       void *p, int size)
-> +static int __airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
-> +				 const void *data, int len, void *reply,
-> +				 u16 reply_len)
->  {
-> -	u16 core =3D 0; /* FIXME */
-> -	u32 val, offset =3D core << 4;
-> -	dma_addr_t dma_addr;
-> +	struct airoha_npu_core *core =3D &npu->cores[0]; /* FIXME: core */
-> +	u32 val, offset =3D 0;
->  	int ret;
-> =20
-> -	dma_addr =3D dma_map_single(npu->dev, p, size, DMA_BIDIRECTIONAL);
-> -	ret =3D dma_mapping_error(npu->dev, dma_addr);
-> -	if (ret)
-> -		return ret;
-> +	if (len > AIROHA_NPU_MBOX_SIZE)
-> +		return -EINVAL;
-> =20
-> -	spin_lock_bh(&npu->cores[core].lock);
-> +	if (reply && reply_len > len)
-> +		return -EINVAL;
-> +
-> +	/*
-> +	 * The NPU only reaches DRAM at 0x80000000-0xbfffffff; a streaming
-> +	 * mapping of the caller buffer may bounce through swiotlb outside
-> +	 * that window. Use the probe-time coherent buffer, which comes from
-> +	 * the NPU DMA pool when one is declared.
-> +	 */
-> +	spin_lock_bh(&core->lock);
-> =20
-> -	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(0) + offset, dma_addr);
-> -	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(1) + offset, size);
-> +	memcpy(core->buf, data, len);
-> +
-> +	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(0) + offset, core->addr);
-> +	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(1) + offset, len);
->  	regmap_read(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, &val);
->  	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, val + 1);
->  	val =3D FIELD_PREP(MBOX_MSG_FUNC_ID, func_id) | MBOX_MSG_WAIT_RSP;
-> @@ -190,13 +205,21 @@ static int airoha_npu_send_msg(struct airoha_npu *n=
-pu, int func_id,
->  	if (!ret && FIELD_GET(MBOX_MSG_STATUS, val) !=3D NPU_MBOX_SUCCESS)
->  		ret =3D -EINVAL;
-> =20
-> -	spin_unlock_bh(&npu->cores[core].lock);
-> +	/* Copy the trailing reply_len bytes of the response. */
-> +	if (!ret && reply)
-> +		memcpy(reply, core->buf + len - reply_len, reply_len);
-> =20
-> -	dma_unmap_single(npu->dev, dma_addr, size, DMA_BIDIRECTIONAL);
-> +	spin_unlock_bh(&core->lock);
-> =20
->  	return ret;
->  }
-> =20
-> +static int airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
-> +			       void *data, int len)
-> +{
-> +	return __airoha_npu_send_msg(npu, func_id, data, len, NULL, 0);
-> +}
-> +
->  static int airoha_npu_load_firmware(struct device *dev, void __iomem *ad=
-dr,
->  				    const char *fw_name, int fw_max_size)
->  {
-> @@ -445,8 +468,9 @@ static int airoha_npu_ppe_stats_setup(struct airoha_n=
-pu *npu,
->  	ppe_data->func_id =3D PPE_FUNC_SET_WAIT_FLOW_STATS_SETUP;
->  	ppe_data->stats_info.foe_stats_addr =3D foe_stats_addr;
-> =20
-> -	err =3D airoha_npu_send_msg(npu, NPU_FUNC_PPE, ppe_data,
-> -				  sizeof(*ppe_data));
-> +	err =3D __airoha_npu_send_msg(npu, NPU_FUNC_PPE, ppe_data,
-> +				    sizeof(*ppe_data), ppe_data,
-> +				    sizeof(*ppe_data));
+Link to v1: https://lore.kernel.org/all/20261125094825.3873696-1-external.Waldemar.Rymarkiewicz@bshg.com/
 
-why do you need to use __airoha_npu_send_msg() here? I do not think you are
-waiting for a reply. I think you can just use airoha_npu_send_msg(). Am I
-missiing something?
+Kaiwen Zhang (1):
+  arm64: dts: imx8mn-bsh-smm-s2/pro: allow powering off SDIO Wi-Fi card
 
->  	if (err)
->  		goto out;
-> =20
-> @@ -500,9 +524,8 @@ static int airoha_npu_wlan_msg_get(struct airoha_npu =
-*npu, int ifindex,
->  	wlan_data->func_type =3D NPU_OP_GET;
->  	wlan_data->func_id =3D func_id;
-> =20
-> -	err =3D airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len);
-> -	if (!err)
-> -		memcpy(data, wlan_data->d, data_len);
-> +	err =3D __airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len,
-> +				    data, data_len);
->  	kfree(wlan_data);
-> =20
->  	return err;
-> @@ -801,6 +824,15 @@ static int airoha_npu_probe(struct platform_device *=
-pdev)
->  	if (err)
->  		return err;
-> =20
-> +	for (i =3D 0; i < ARRAY_SIZE(npu->cores); i++) {
-> +		struct airoha_npu_core *core =3D &npu->cores[i];
-> +
-> +		core->buf =3D dmam_alloc_coherent(dev, AIROHA_NPU_MBOX_SIZE,
-> +						&core->addr, GFP_KERNEL);
-> +		if (!core->buf)
-> +			return -ENOMEM;
+Michael Trimarchi (1):
+  arm64: dts: imx8mn-bsh-smm-s2/pro: allow keeping SDIO Wi-Fi powered
+    during suspend
 
-can you just move it in the for loop above? Maybe you need to move even
-dma_set_mask_and_coherent() but I guess that's fine.
+ arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi | 2 ++
+ 1 file changed, 2 insertions(+)
 
-> +	}
-> +
->  	err =3D airoha_npu_run_firmware(dev, base, &res);
->  	if (err)
->  		return err;
-> diff --git a/include/linux/soc/airoha/airoha_offload.h b/include/linux/so=
-c/airoha/airoha_offload.h
-> index 7589fccfee..16a988ad74 100644
-> --- a/include/linux/soc/airoha/airoha_offload.h
-> +++ b/include/linux/soc/airoha/airoha_offload.h
-> @@ -173,6 +173,9 @@ struct airoha_npu {
->  		/* protect concurrent npu memory accesses */
->  		spinlock_t lock;
->  		struct work_struct wdt_work;
-> +		/* Coherent bounce buffer for mailbox cmd/rsp */
-> +		void *buf;
-> +		dma_addr_t addr;
->  	} cores[NPU_NUM_CORES];
-> =20
->  	int irqs[NPU_NUM_IRQ];
-> --=20
-> 2.53.0
->=20
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.43.0
 
---G6e5JVxcjqrH2MyU
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxazKwAKCRA6cBh0uS2t
-rECcAQDYMyIRd1PpphGCD3mK31OTOS1x8ZNDWImtE7w2lG2WaQEAhcF1e3FRK8/g
-PHTN8yoB6wOrufGajU4S+fYvYx3rYww=
-=QTN3
------END PGP SIGNATURE-----
-
---G6e5JVxcjqrH2MyU--
