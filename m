@@ -1,70 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668890;
-	b=Bad5bl7nzqgozghJphJoMWCrj+WqFYFatqsHS+foX9Q3CgHW0T94kNJJTXxb3v1PuRcB
-	 mK/WXZYLLYA/KWAKfhH2ZKrs5xyc35RqlDVv2qOQz0Y/pJGGW+2xVIzEJJKs3gPTvatdy
-	 l0/kUxEMytuga46JK3aIq8AO/St4tr2oTbvs4LBp290IkH4XY2iVCaAHmId6tWfme8JOl
-	 cAWH84kt/dloaeUmAcu7jHF+PgTibtswomoSprj85CLRJ9IQSNDfTwyz2yPVhjIGfo+UA
-	 mikYaEdY7uvz8cDg1k45exwYU1KLijivVMkkUrUi/FgZHj/mAS/QvGg9ELgkrxQ4tBg==
+	t=1796668896;
+	b=wyZ24vjc0gwd/PmL0XpsrqXBesILJ3KcUICL3Iw0WmUarlg8clZY7J+pl2Af+0lWMxBe
+	 MTMMomiD71cY7ajygIVhNZDPD+g8pMgH6QVhiXKQGYIfnNe2M48hA7dqI9+/l9j03IBj3
+	 M/n3MrKEnvnNpsg5F4RYwvnacM+XJg4vxpJJMhu0FkXYN2pBdmvHLwwMT0NpmSEwLaTh8
+	 8ro/i0JpJzfu5kQxE7/ukQYis3IjZbySTNbU/Vk97HB83DX1Swhv9dMfqBIBU1WASPnUX
+	 /j367rlvYmw544ufloEDyHNbRuT3WOgG4DgMklSuOHY7261rK1UUa798SJombKRFOww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668896;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Bc18gOe9g0Rgfy1BUquuee0FuWHw7tptbhKNlxqU7HQ=;
-	b=zyYushIog+VvKYy99xaXDSr0yhvWoQO3ssR+HUI8r7rdp/WuvfrIJTdk9W9L/xRAZCud
-	 4F/VW/rG2FsjtfapcJ5bUkKQQPdcqrZ5cnq1eb8ywTjA7Bls4Ix24nzU9E08NJ/czNA06
-	 5ejy7TdW1bH9+IMbV+zsgefNpCLvRetZ/aCAvDWXDXP/O5OeyjCz27Pa7PfdVo1NrvLSe
-	 pKp6KKSkCNUTg4VtgkxetPeeNjKTL7D2NkdYj4m7ag9l/mIn15eKJqWNgmade8gzYLA1S
-	 e9EyDT6CHwAMvLKgsQpExVkmUyMQ3BlVfxQ6OpfA5d3/WaOeeD4aaqNRP9GCy+Kvd0Q==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1Ltf/7XLywLcCwemFS719hxuAT9w0FKYT7jpLckVYjc=;
+	b=3L25FMTKi38SD8Zw8gO0tWdZ2vQbpVXKyVR3/KeSzPAEDkjBnpI2WE4tr+qjvUFUYZi/
+	 q/ywZkUhvk+Qf3Lg3CrgM8fIUkNQlV/d+DtczYKYEwIhCS1Hrm88os1LYzGjbl0cUi26q
+	 QS0jatSKQU4PWSXjwPbp/jDqjjedDouXTWljGTGXneSNmOosNb8DLr1hoEyi4GUFt6ry6
+	 ufuoyrttU9LuHCKAHIdK8dAtaoD7JKncvoDl6j/bkdCcK+KvEH0XL7lM9HLSAb0wAzMYV
+	 e6K//bekJlh8r0cFUWSwlsAOuHiRsbMQ9vuUPJKYrYYGTerF+XkWNzH2aLHGAAjJKQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=packett.cool;
 	spf=pass smtp.mailfrom=packett.cool;
-	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=hsuysbPq;
-	arc=none smtp.remote-ip=91.218.175.223
-Received: from mta0.migadu.com (out-223.mta0.migadu.com [91.218.175.223])
+	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=lZ0y9bgF;
+	arc=none smtp.remote-ip=91.218.175.232
+Received: from mta0.migadu.com (out-232.mta0.migadu.com [91.218.175.232])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76764606A32D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 18:41:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76764606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 034BE606A334
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 18:41:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 034BE606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=packett.cool
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=packett.cool
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=hsuysbPq
+	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=lZ0y9bgF
 X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4VtnWVb7Gzi6ZxCzfEx6ihWa0fd2orAZWepyRRWvAoE=;
+DKIM-Signature: a=rsa-sha256; bh=zk/gB3kK99ZzsjSkmEEM3ybchYVvrGCdblDOTcGvN34=;
  c=simple/simple; d=packett.cool;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796668887; v=1; x=1797273687;
- b=hsuysbPqIN5Tvl89gXNKnaR60V6/Qu2QSUWWdk864BW/ZaTC6eCxVLiesHA2Qv54XryREzLn
- kxY+i9DRi0GZ7iNoYwApJB3g0lj0U/cPe+x+MuykAeKnB1rdjTMc8ObZt5+srXDFIhNvEJFaqmI
- Zz+tueEPQVjb+24J1pYPwo8bV1Cr/MpKKLFfcsB5wmNIx0NxVKrvaeiR/3revpbrO5YL4W2ODus
- NPHPBizoZ1sKuOAP25avFElCT0huKE7k2Q9tyZYAJLQE7myXb/1N0UJc2rHPe8vDFu6kWbdhsrf
- RGMNLf5VQlaa7+UNhaLNsSNW2pj2I8YzOCw1toMfDv5gQ==
+ t=1796668894; v=1; x=1797273694;
+ b=lZ0y9bgFssy9Uei54EQiy92lkND7ZlLk5MQXPYPUBVElML88EXnvz51NDL3+RUFTLb9HtY2R
+ NtjLSEiNtd30b7iy8Whodnr4wRpKBVw+qiwSflyDms2a5Fy5HTe2MN9DulYCK64jkagKio2c+QU
+ F+i84s6awg+YB37KV5tOL8mHZE882nhpr9HCUEuCUwpMdAL4yqRr2nl+xtExfppjKLY0mE4bRpd
+ xOdo8DatcAp+7rFG7f7rEXC37B4jhuJYyq8Vi4JgbZCnqPTwQUGsVzE0Ef3GvVOls+ZtlraQycM
+ ORcDsTTUW3dgUZ/LabkZ6vxu8cKNSdwwA78yLY6tGd67w==
 X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6664930b3e359cb5;
-	Mon, 07 Dec 2026 18:41:27 +0000
-X-Mizu-Trace-ID: 6664930b3e359cb5
+Received: by smtp.migadu.com with ESMTPS id 9d212b0c6a8f6cf8;
+	Mon, 07 Dec 2026 18:41:33 +0000
+X-Mizu-Trace-ID: 9d212b0c6a8f6cf8
 X-Migadu-Flow: FLOW_OUT
 From: Val Packett <val@packett.cool>
-To: 
-Cc: Val Packett <val@packett.cool>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
+To: Krzysztof Kozlowski <krzk@kernel.org>,
 	Georgi Djakov <djakov@kernel.org>,
 	Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Val Packett <val@packett.cool>,
 	Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	devicetree@vger.kernel.org
-Subject: [PATCH v2 0/3] Add BWMON nodes for SM8150/SC8180X
-Date: Mon,  7 Dec 2026 15:39:11 -0300
-Message-ID: <20261207183918.284220-1-val@packett.cool>
+Subject: [PATCH v2 1/3] dt-bindings: interconnect: qcom,msm8998-bwmon: Document SM8150/SC8180X BWMON compatibles
+Date: Mon,  7 Dec 2026 15:39:12 -0300
+Message-ID: <20261207183918.284220-2-val@packett.cool>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207183918.284220-1-val@packett.cool>
+References: <20261207183918.284220-1-val@packett.cool>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,23 +78,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-v2: pick up R-b, sort nodes for sm8150
-v1: https://lore.kernel.org/all/20261207090656.158494-1-val@packett.cool/
+Document the SM8150/SC8180X CPU BWMON, compatible with the SDM845 one
+(v4), and the LLCC BWMON, compatible with the SC7280 one (v5).
 
-Thanks,
-~val
+Signed-off-by: Val Packett <val@packett.cool>
+---
+ .../devicetree/bindings/interconnect/qcom,msm8998-bwmon.yaml  | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Val Packett (3):
-  dt-bindings: interconnect: qcom,msm8998-bwmon: Document SM8150/SC8180X
-    BWMON compatibles
-  arm64: dts: qcom: sm8150: Add BWMON nodes
-  arm64: dts: qcom: sc8180x: Add BWMON nodes
-
- .../interconnect/qcom,msm8998-bwmon.yaml      |   4 +
- arch/arm64/boot/dts/qcom/sc8180x.dtsi         | 100 +++++++++++++++
- arch/arm64/boot/dts/qcom/sm8150.dtsi          | 120 ++++++++++++++++--
- 3 files changed, 214 insertions(+), 10 deletions(-)
-
+diff --git a/Documentation/devicetree/bindings/interconnect/qcom,msm8998-bwmon.yaml b/Documentation/devicetree/bindings/interconnect/qcom,msm8998-bwmon.yaml
+index 0f7f512fd66d..88648fb8847c 100644
+--- a/Documentation/devicetree/bindings/interconnect/qcom,msm8998-bwmon.yaml
++++ b/Documentation/devicetree/bindings/interconnect/qcom,msm8998-bwmon.yaml
+@@ -37,10 +37,12 @@ properties:
+               - qcom,sa8775p-cpu-bwmon
+               - qcom,sc7180-cpu-bwmon
+               - qcom,sc7280-cpu-bwmon
++              - qcom,sc8180x-cpu-bwmon
+               - qcom,sc8280xp-cpu-bwmon
+               - qcom,sdm845-cpu-bwmon
+               - qcom,sm6115-cpu-bwmon
+               - qcom,sm6350-llcc-bwmon
++              - qcom,sm8150-cpu-bwmon
+               - qcom,sm8250-cpu-bwmon
+               - qcom,sm8350-cpu-bwmon
+               - qcom,sm8550-cpu-bwmon
+@@ -57,9 +59,11 @@ properties:
+               - qcom,qcs8300-llcc-bwmon
+               - qcom,sa8775p-llcc-bwmon
+               - qcom,sc7180-llcc-bwmon
++              - qcom,sc8180x-llcc-bwmon
+               - qcom,sc8280xp-llcc-bwmon
+               - qcom,shikra-cpu-bwmon
+               - qcom,sm6350-cpu-bwmon
++              - qcom,sm8150-llcc-bwmon
+               - qcom,sm8250-llcc-bwmon
+               - qcom,sm8350-llcc-bwmon
+               - qcom,sm8550-llcc-bwmon
 -- 
 2.56.1
 
