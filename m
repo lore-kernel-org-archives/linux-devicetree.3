@@ -1,57 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628431;
-	b=JKgBwAEebPfA3JRFGPAfPJAm9eF5FCcQx4YqgpYm0bVFT4mfc3g/R4axl5vEuAFcasNk
-	 kgnbF2TzQGGXAtPE9w+4ltohZ1M2G1J+ZfERn6QykgEg7LK1zDRtRGcW+tz9LzB9erjfs
-	 cusAZqV4ZKxrwXk2l1B/gn3NQgTc1fDbgn1zfenAQ63OvdPM06hjxE9CGZkdRM64fFxou
-	 /ErSZZzYPAIN9P/A86TFgsezlB3dNw9XUzpCU/Ax8EYALJLTOFpg54gwlceGmrbBLgAR3
-	 unCS6T3xUTwU9p26sQBy1ft+ea6iLk1YzVopBu7wHHvWx802c1Zmuld5oKc6ra0PQOQ==
+	t=1796628442;
+	b=TYnApj5N50NH8O4KfQq4PmozL22QXx/69meNV+u86RHCzqEPa6VDVEIpnoKlB3Kkmmc5
+	 rNQEZ73XbpHHbkLSz26FZMvPriMw0I6dGNfrc/ebv9dZadFibn2ZsTIYyp/FpC+Dicxbx
+	 lm98ZVd5CMSHaivUP/7XMuYEY8H6A0SSSyzittlHZs509wtv4z81njgKfj/Jq1GeXK0S4
+	 LyqAtHpvkdXpmb+FFVMz3Agv9e8S/2bjPX0sWd0yFV12ZNuAhm8br833Huf+UPe6vvm1j
+	 9su5LaRvhe25GY5yW/DPdx/VLlGK5eKg5h3+hPExuNRtfnaEPQRVm78aaoxCFnnnXUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628431;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ot6AvtJ3Lh+4WUqtqFlzlvGdcmezpnhd58sTA9cy2tw=;
-	b=NSh9brrOk0xTHAUrgyESTpz4IrG/58HZcqdsAxfJJEcShlrD24iH3qjSy+bnIOvV+Pt1
-	 8RJ/U6tkWKYHKnbdwQK8tMOWAh01dOFn/dj+JTKbeN8KJSnq+0a7pngLeOB2cnXvTy1vZ
-	 16nD8K/fR7VSVB3RUqBVGE2i/bN+KTfAf9SHCfAH80IQvUBCEaw3pAtO3AlfdB1uPtLgr
-	 f+7fbTyby74ZnsDaugjI3FlTJqWrwD/bVQdKqs0GPx/aGb4oWTK3+n5iPt+7vGB2wu/ZR
-	 tHO806OxBR/pcPP1aWfrWVYmFJgHwd468Dx+VQoCzQhv0P2El6G8ZP1RKKcqOL+dfLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628442;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=w/70lQ8cfa6y3jaGiQyb4tdOx1ewER4pNNhJWgplRII=;
+	b=PRDLYmv3qguy6xFLtt9OHiBy9lQP9e5tW2+VSxRjjSMuDpgD13INwRs+8d6M2zqVAA7s
+	 Y3po5NOUVx1ZkWvVyIZShBq7tCay+RibPoRPuuZZGX456p9n3Usm+aiMwCwwuX812scuk
+	 cpqkQkBFdnKbBzqogxwtwO3i3oAl+sAwSDgYD8xXtKs/0O+tCSLOKFQWiBbqVo0k3CYpj
+	 J9VnLowoS2OEda+XxgeYZsnVKQFVGClwIG9NWAw4N36lsKGh9JIk9u1UKRhN+Oei3hymE
+	 ci93WYoG7gcQYbTkDvptl1BKwd0UCYWjsjMxXGTwXDajiAYxCMKlc5/nMSSGk1uuT0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bA4ZQFf5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cENLsWRR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C658C606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 07:27:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2524F606A321;
+	Mon,  7 Dec 2026 07:27:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bA4ZQFf5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45AED1F0093B;
-	Mon,  7 Dec 2026 07:27:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cENLsWRR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08A4A1F0093B;
+	Mon,  7 Dec 2026 07:27:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796628431;
-	bh=ot6AvtJ3Lh+4WUqtqFlzlvGdcmezpnhd58sTA9cy2tw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bA4ZQFf5aJNYArRil76lo051hIMR1+4vWrOUI3gTteR3Dmk8jZmQE1xRvR72muRlE
-	 9LLKPC3qO4ieHYFOxQe3XdZyjd3h6et8x4u8t7eqoomIe39QH9S9WrbMzR7rjs0OSY
-	 2li5yXCJdh7LccZNhSjuPLDZnO638t78eYFmekxIQHumkf3WAa14Vx6mA03DBQdceI
-	 Lu/tcyDP6A325lz6XAkHUYGQXyIcoWivrlyKysZIc651YKa2aVAZszUuvOW/kw882n
-	 TJOKwxaoUa/HlszhqUeR2mhOBAtRjHcZBk1Ht1akEt5F+CbYwzQzBNG/PcyPWOy6Fo
-	 Ds1RcSrvCkH/g==
-Message-ID: <sashiko-outbox-253489@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] arm64: dts: qcom: sdm630-sony-nile: Add missing SD
- card detect GPIO
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexey Minnekhanov" <alexeymin@minlexx.ru>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-sdm630-sony-nile-some-fixes-v1-3-14a00d0dba79@minlexx.ru>
-References: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
- <20261207-sdm630-sony-nile-some-fixes-v1-3-14a00d0dba79@minlexx.ru>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 07:27:10 +0000
+	s=k20260515; t=1796628441;
+	bh=w/70lQ8cfa6y3jaGiQyb4tdOx1ewER4pNNhJWgplRII=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=cENLsWRR9GeLBLUQvY7SxCVWaTSk3FqcpCxcl79CLebfwfG+AB3G0EUmcrCf1WuDy
+	 BHD3YrBD/vbZaT1I0Sco0wCNwLm0ACWiD/873YLqMUkk7VLOKDyIB56hABTeELh2GW
+	 54IhQuN59gaXX7E+1GM6MX0mGn9DsInTwjyuqSGlsomOidvspMFu7u84xI48PdrVhK
+	 RyQiXn5yYcdonmOmVqv+Zib0Yle3udgYcJzXVtC559viFH6lLpFLtX7pUcnlZsALZP
+	 thlrSlbf288b8opmNaZ32D8E4lgB9+vn/S05+uFxKoF0mDvmorHsqi6/3GWzTHSkpa
+	 izjSRXsPpAk4w==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,84 +48,45 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 2/9] dt-bindings: arm: cpus: add Phytium FTC310 and
+ FTC664
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Harry Bit <idleassetsd@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Linus Walleij <linusw@kernel.org>, Drew Fustini <fustini@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
+ soc@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261204005905.29740-3-idleassetsd@gmail.com>
+References: <20261204005905.29740-1-idleassetsd@gmail.com>
+ <20261204005905.29740-3-idleassetsd@gmail.com>
+Date: Mon, 07 Dec 2026 08:27:18 +0100
+Message-Id: <179662843832.586375.16307107719286957378.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: sdm630-sony-nile: potentially inverted
-  cd-gpios polarity
-- [Medium] arm64: dts: qcom: sdm630-nile: sdc2_state_off disables CD pin
-  pull-up
-- [Low] arm64: dts: qcom: missing Fixes trailer for sdhc_2 cd-gpios fix
---
+On 2026-12-04 08:58 +0800, Harry Bit wrote:
+> Document the CPU compatible strings for Phytium FTC310 and FTC664 ARMv8
+> cores integrated in PE220x SoCs.
+> 
+> Based on original work by Chen Baozi <chenbaozi@phytium.com.cn>.
+> 
+> Signed-off-by: Harry Bit <idleassetsd@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/arm/cpus.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
 
-commit cc18930e3685b9b3f93009af5ec69b6f0ac1db9c
-Author: Alexey Minnekhanov <alexeymin@minlexx.ru>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-> arm64: dts: qcom: sdm630-sony-nile: Add missing SD card detect GPIO
->
-> Similarly to other SDM630/660 based board designs, and also according
-> to schematics, TLMM GPIO 54 is used as card detect GPIO. Missing
-> cd-gpios does not cause problems for linux (driver falls back to
-> polling), but is needed to fix SD card detection in e.g U-Boot.
->
-> Another note for Nile boards, due to combined slot with SIM card,
-> this also can be used to detect SIM card presence (schematics call
-> this GPIO line "SD_SIM_CARD_DET_N2").
->
-> Signed-off-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
+Best regards,
+Krzysztof
 
-[Severity: Low]
-This adds the missing card-detect GPIO for the uSD slot enabled in
-e634d8196f7d ("arm64: dts: qcom: sdm630-nile: Enable uSD card slot").
-Should this include:
-
-  Fixes: e634d8196f7d ("arm64: dts: qcom: sdm630-nile: Enable uSD card slot=
-")
-
-> diff --git a/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi b/arch=
-/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
-> index 2461ee6475b8b..14b7f369febb0 100644
-> --- a/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
-> @@ -637,6 +637,8 @@ &sdhc_1 {
->  &sdhc_2 {
->  	status =3D "okay";
-> =20
-> +	cd-gpios =3D <&tlmm 54 GPIO_ACTIVE_LOW>;
-
-[Severity: Medium]
-Is GPIO_ACTIVE_LOW the right polarity for GPIO 54 on Nile and Ganges
-hardware?
-
-All 14 other arm64 Sony Xperia platforms in arch/arm64/boot/dts/qcom/
-use GPIO_ACTIVE_HIGH for cd-gpios, even when the schematic net name
-ends in _N (such as SD_CARD_DET_N in sm8150-sony-xperia-kumano.dtsi).
-Once cd-gpios is present, sdhci_setup_host() no longer enables
-MMC_CAP_NEEDS_POLL and sdhci_get_cd() relies solely on this GPIO, so an
-inverted polarity would break SD card detection in Linux.
-
-Note also that sdm630-sony-xperia-ganges-kirin.dts (and mermaid via
-kirin) includes sdm630-sony-xperia-nile.dtsi and will inherit this
-setting as well.
-
-[Severity: Medium]
-Does &sdc2_state_off need to keep the same bias on gpio54 as
-&sdc2_state_on?
-
-Adding cd-gpios attaches an edge-triggered interrupt via
-mmc_gpiod_request_cd_irq() that stays active while the bus is powered
-off.  When the slot is empty or a card is removed,
-sdhci_msm_handle_pwr_irq() -> sdhci_msm_set_pincfg() selects the sleep
-state (&sdc2_state_off), which configures bias-disable on gpio54 while
-&sdc2_state_on sets bias-pull-up.
-
-If there is no external pull-up resistor on the board, dropping the
-internal pull-up when the bus powers off lets the active-low CD input
-float, which can cause spurious interrupts or missed card insertions.
-As in dfbda20dabaa ("arm64: dts: qcom: msm8916/39: Fix SD card detect
-pinctrl"), gpio54 should use bias-pull-up in both states if no external
-pull-up is populated, or bias-disable in both states if one is.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-sdm630-son=
-y-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru?part=3D3
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
