@@ -1,113 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679604;
-	b=cdy8pKgierb+goHPhZ15YhxkjzQXuCNC9u4ctEpaagBw+kfFz9h8I5ICtLDqAuqQCSTw
-	 Hm1Ivf0lf7sQ2vvUlZkWzXMoaTwdPkfNr2X2af5uQh/SMKJryoOXzBDZHyOqklsuG+H0h
-	 EaBkuO8T/zad0u2429SHbbYY812RmoDFVx3LD7jW8iMFEmZMdSwMPZZJG5alRMO6wkr4B
-	 uI/9J3uUutRRHVnFt0t8rGoTIuqp+ZxfuTQ+gInOe+itQtelLOGlED341etC0FtOwe1tO
-	 P7vMyFxMmcL3kuMfmX5y0qVi+EezC+hIqG+unTjFBIhIM22P4Tm4K6ShMRbOXALi3NA==
+	t=1796679673;
+	b=VEwUNqG6MQMGKG7mLVvEPoslsCKJ7HFhbRfv9UfWwy4GgYdqrVuFGXajyt8hTPs6sr8U
+	 +CQ8zhO2Wb/pu5FCHS0pdTutBv4BCp+S5rxLhWPgXVhU+VrF1uYzanVfna2zE/1RmSusI
+	 usj8x4uywKzT9QdffgQ0NyVa71yhG0JJuL5wF25wGnwRlr+lqTXtc9aPEgVzUk/QV5q+2
+	 ikeEgf7nXQ67kOSi9yqjyyBmDNJBr4ClPvD+Cx4UsRNkhk/xdaQKy2CObpQDHREtiIjtN
+	 eiFeHR40yDidwGbRa31QBowr5meH9eeFARqkSNUQ5dvWwz/VA/fhueChawW92enWotw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679673;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tJ2aS0uaDk/3MPW9nDZzxccYNwMhRFZFpMq9uzkXUWM=;
-	b=ehej9gzs/YvncKPRB7nnIzzzoKoMFJkG5se93BO3ThxdezQL3WV3RiIiGHj8W3UXfkyr
-	 i3Bbeosb249ReGlw90PYwLunBD0nkdv+eHUa4rRB1GPlKVUK0Oh1ACZA9vTyHcDlj9B7S
-	 Ue/SNzid3kuG2dbxEDYjT/4FAq+ZBgsSSkHqtXXs7PqGzH6mPcesUjsi7qs2bQFIAPjM0
-	 tQVX7NnVJBgcA2JXgMoAyEhOs6VjR7a3XIpfPrdCAN1Cs7KiJ5Wi659Z8RBXkKw3/azbW
-	 uRRnp+3HTmE88SMK9UjeAipeR6otce0jAOtRTGetET2PghadwPNnBxdTvTk96HTuRHQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+Rg7qlg2dZ85UzefSoAHS3I6rvcKaygkk1hiBP8qjZg=;
+	b=scHeijacZMaKWml56od6b31moaocEFkZkjNwARpgyCnpZSAVsP0TkH6hOhjg1skLKYT8
+	 kXF0uYPBynwhYyqmS0TH/Y8wskOkDp154dUNZxO05PWlCPKw0AjtydY10+21hD1OEn3fM
+	 JO9nzetlaYM8PsQdzIXA7tUfpMtJrvKfGizrtnnxg5BX61Kz8agZs5YiZIkMiMPP8bUTA
+	 xLhHIRYqHq1w+0Gb7f6NT5dGeo0iOAquOknNnhWFXPwsoujNbVCroYXdcH36UpiepB4va
+	 /VmKo7xkQVjKKdCEf0ufCUkWmz3pKVG/T0aTqOWkAtSeckujBEYHr7NFICNHr4dRMGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OCpSExyu;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uBtuIK97;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19347606A33E
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 21:40:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19347606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5CFE606A33A
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 21:41:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5CFE606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OCpSExyu
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386bd881d39so6939938eec.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 13:40:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uBtuIK97
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a3c08d6928so5625268c88.0
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 13:41:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796679603; x=1797284403; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tJ2aS0uaDk/3MPW9nDZzxccYNwMhRFZFpMq9uzkXUWM=;
-        b=OCpSExyuELSnDpy1ewlU2j4+smk04S6VUjWHlnsOBbDd+NaypvVNgw2Oy8XLi9j83f
-         NCGUCqpbgMUQnP/ay+xHURZ95R54PiXoAqL4iABHFuiI4iX2l6uSfQ45FAgJQH5K3L60
-         RY9sypGyN/5+MmwyiTqfVHJjoB8u8LtDP65/pB7vtA51OY1wPpHAFQPTTIgcG229pMKH
-         5XJBQtqm2LXOaDNa32bJp1j8qSSRNDHUhefArKJCOdhx+NMrQ7Y0RCplyL843F+fssF8
-         hJIZtMz/nABgc7h2yI1FXxeM/OKfM4+4Rc+wJ+7uWBBBaKO7qaJjbYFwzi+kAdh+ckt9
-         MIeQ==
+        d=gmail.com; s=20260707; t=1796679672; x=1797284472; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+Rg7qlg2dZ85UzefSoAHS3I6rvcKaygkk1hiBP8qjZg=;
+        b=uBtuIK97ZsfJGNZSHjumpVw+xC1RUtESw7o7rxM1+m7c3io+R+LgswGMyZ1dwQrKg0
+         pHidFzcrhgMc6ItjldWHYiIklqNV/nNisctCqFAWLgC7BK4NFDH2FcYr1LGMhTI65J2m
+         RkDinOAqkOwBpTlxEEZQzNkknTfMyMbI0zcETvd+7z1Iv38rzeuPbNTXHlo5eqK95+Ih
+         P7U8pKeHSLK5gHn3fBL2cI2TVLS/W9FoFTPoHEY36y1bPKm621oNEl/h6W1ZLKyAPG7n
+         BgVF2BP9I5ABbrjYEUwW1L4B4cXPYub9fsTJttUPe9BMyQ8/PvFqjqH6ry+n+ypiM/ux
+         AJ9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679603; x=1797284403;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tJ2aS0uaDk/3MPW9nDZzxccYNwMhRFZFpMq9uzkXUWM=;
-        b=Lc1IE91mNHHk3ILbRqpCmYbtJuiJIp+NUTkhR8jeNNTquYMFiBY3ADRFJ0E+qy1Y1/
-         IDV5x+FQZbbJdYaF+jongQqDXU8K0b2iUwzHWZPdTwvcXjqfLU1tcYYMATKJXFo1nbWY
-         3ZufhdvhAWvmOxju3gfRCHrAH4mWW9It04Q9l/gboidtZAZdyW5JHEUKfo5hBTkfVuI9
-         97Jw5XCdopmWLrq2IYNE+b8Z43z8xN8GUgyFF0nfcG+xl3xiNOsYlgroW6IDFiu5AJPA
-         5HDmtS96rW/psfxg4SnhpPtQ5lFk5C1t5Dmr0HJ+bbZoaM9ceUnnD4xAoxIeg24ZMOiN
-         yRzg==
-X-Forwarded-Encrypted: i=1; AL+hErGCwfzvFqkUGFwP7xs0mPnD/q77Sbmp8fXcRiJMDYQxQR4swut0jzv6a59wlTJIGCfemHBz82pgN+DQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeYYEbc1Lpu2Q1gpNJFONnWT9AVfNhkzDEt8wclxnDw90KsiOT
-	7PTSIBGJ9xNaL/4tTEAqZMw6L56mh4EGks6YvPMBUrs/rxPsf3E3Pu2v
-X-Gm-Gg: AZFdTZfXJhm1VlY/NGC5uEGXN9Fwmm2F5Up768TdeGSbdCbt54iA4zErg61eQc/UR1J
-	jh3WsloHASnEyMG4ynpSYNAsXLYzCDsaozIfdX2yNsdHsObicLm+GUU9aj0N7zZCWizlcjtNGRc
-	gYEsuE6T5KiM1jVHD7pmihLR1vZR0khRdLMtIl3M4EjdUGoobCyY8aa0zhrI8WR4g4B3J2QX5OQ
-	JxdPO+kG7Pk4vIzyuI3HD/PDfgqqMkyMnMgENXQ1N1Kxzy2AzWgOG2xHioP/Bx9o7kJgb7u40e6
-	8Vymz/11+ldwPfZskvXpM3RVqxU1NmErtBv8BH0HYmxNkyr1bzI/mrqw1kWKe3OgnrL4+KX/Hji
-	Rgs123eAGtBDtQ7sgE/VN148frI/ER2744jg3Zyzg+4/+9KbuSiaV33/4HwuZ23AVV/3/wL6j1M
-	K3GEYTqXunbC1QYcGA/PpNCOjm+CCVpQq4zb/46TyQWoIi6ERInkectMk/59TvjqGvCTAtSzrZD
-	rVbcp3JCWyU5AcexaugPL8L0rEo5McDIBXb77dnJKWXaDdDZa5jq4bgKF6NBWhvCl962eXYUN0Z
-	Kq5/L9DBAIaSqcRbb1PEjwOdUefIRF/n6lGojIS6b6cqZx/mdVxpdaGlJohvNIQBNakNDQcy+0l
-	2/h6V0bO6+lo158OR+YdQkVW94ff6ApdCU1Aavi9JW7GTGFpU
-X-Received: by 2002:a05:7301:907:b0:369:f291:49da with SMTP id 5a478bee46e88-3875219bfc0mr12341689eec.40.1796679603141;
-        Mon, 07 Dec 2026 13:40:03 -0800 (PST)
-Received: from localhost.localdomain ([2804:1b2:aa43:7765:5d80:1c2b:a0eb:d0c1])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm52743596eec.21.2026.12.07.13.39.56
+        d=1e100.net; s=20260707; t=1796679672; x=1797284472;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+Rg7qlg2dZ85UzefSoAHS3I6rvcKaygkk1hiBP8qjZg=;
+        b=gI5WfGkrZE0VPX0b4He7iKscM+D7WEgRzi12UmDVNMGJIG66ZxU9/dxTXu2kdSU4PA
+         NWpyM6Reajzb95tglgO/uu6ugG3NA/LnesYepUQWzYuCVhS/+6AUi+S4hjxjT5ky1zZ+
+         0shfgCV1j8V3QYP8sCsXQxzAq31z3yPVU9SVL/fvtHGWcF4WJZbPvsJ8+AWIu2pCVZ9N
+         QsOx/TBbgQsNt9Enn/yESOMpiAIe52z72+GfDvr3uEzopRIvVZ90VA1TZN03/mKyoDuc
+         IjWQEitJxIAk9JkwUwH3fVXhJFjW/xY4ypwW67VrdbRZ1ChxOy5vvr+ZIh9ungy5AgMF
+         LDHw==
+X-Forwarded-Encrypted: i=1; AL+hErFpUSxITxZiS0cucdpThMhZx645ro8616PQ4cFasml0b8n7ajOwR7kGfhzGCQsUkvfuXgYuQ5dDXRg1@vger.kernel.org
+X-Gm-Message-State: APuU4Z8u6ZLRBZz7IB/KrpoQCZzSA3TlmXEoyNkvJYWY7KJhj1SVBM2K
+	9SMnAs0JVfzFU+DkI6NeiPeZcP5LKvA/HSSozK2rXREHZnLXAljWEheW
+X-Gm-Gg: AZFdTZeLfQPAicJEL+V6a/9hGXBggczRDwToJtLRfZetQ1X3xwcrO8BnH55oxLB7Thh
+	WfWX18AcQQXX8HmQvw0a6v7hAct/P1TfnTCM4BC06ceMHFRqasNC7tcea7sDLFjJJmgAbJ34M/3
+	jmYBDDmdeAs9DhosILjGZ0z5MYkbqZ8Kc90qJjUEUkx0fZ/6LaNUrA2QtTQVBsBXACnDNJk12T5
+	iG0mkW3E1srIPWTMfAurF6HpfbJ4QiEh17u18m/YRLjRLcB9mc1PUcY5jyiy1i2Uk/6RvGRn1nq
+	dQYovOU0WnuGeuBUDezF/n5+C2vwC+TOpqrgH/X9OsFib4g7HXqJbbPgcPceOnJcNPLb7eYK38o
+	dGsUZhw1w9rz/Z5ty0ntftmHYJID3lnK3Z3g3LxS9tZfKJZnedsMdrXbXmkpcpj8muQxzUXGypt
+	D+L/RhRlp4XSl9BonUVPo2/N7F/Rv/Yeta8O/gRE5lnE2j94KKcMrMd0hdBQTH9OEhN8oftuymt
+	uPTmaiZxcm0kHYV/FVRTZkg5dC4PQDVZeux3OLCUPQUiUQcyUnLHA65KNYGhbKIONgJkCEmna9y
+	eeLFvWGaE9zHtU96C0NgVZNrUO45ymqHNAQd7fxC3mV+BNxM8upuaVv6e0sWrQ==
+X-Received: by 2002:a05:701b:2704:b0:151:2e62:fe6d with SMTP id a92af1059eb24-1b5d7125d62mr11916618c88.22.1796679671509;
+        Mon, 07 Dec 2026 13:41:11 -0800 (PST)
+Received: from shaunak ([103.174.30.139])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642de41sm34651803c88.3.2026.12.07.13.41.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:40:02 -0800 (PST)
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: Rob Herring <robh@kernel.org>
-Cc: Alastair D'Silva <alastair@d-silva.org>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	linux-phy@lists.infradead.org,
+        Mon, 07 Dec 2026 13:41:11 -0800 (PST)
+From: Shaunak Datar <shaunakkdatar@gmail.com>
+To: lee@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: nicolas.ferre@microchip.com,
+	alexandre.belloni@bootlin.com,
+	claudiu.beznea@tuxon.dev,
 	devicetree@vger.kernel.org,
+	mfd@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun50i-a64-usb-phy: Add Allwinner A733
-Date: Mon,  7 Dec 2026 18:39:32 -0300
-Message-ID: <20261207213934.315664-1-vinicius.eduardo.pedrosa@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207203810.GA3287559-robh@kernel.org>
-References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-2-alastair@d-silva.org> <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com> <9b3dc660c6848fff732409000070a22643a5a593.camel@d-silva.org> <20261207203810.GA3287559-robh@kernel.org>
+	Shaunak Datar <shaunakkdatar@gmail.com>
+Subject: [PATCH v2] dt-bindings: mfd: atmel,at91sam9260-smc: Convert to DT schema
+Date: Tue,  8 Dec 2026 03:09:50 +0530
+Message-ID: <20261207213950.415419-1-shaunakkdatar@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -119,30 +104,158 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Rob,
+Convert the Atmel SMC binding to DT schema format.
 
-On Mon, Dec 7, 2026 at 02:38:10PM -0600, Rob Herring wrote:
-> No, Vinicius' series should be fixed. We don't want incomplete bindings
-> nor patches that don't apply because of dependencies.
+Changes during conversion:
+- Add the "atmel,at91sam9260-smc" fallback for sam9x60, as used in DTS
+- Add "simple-mfd", interrupts, clocks, #address-cells, #size-cells,
+  ranges and the ecc-engine child node, as used on sama5 SoCs
 
-Agreed. I have a revised binding that keeps the D1 fallback and
-requires CLK_BUS_OTG ("bus") for the A733. It applies on linux-phy
-next without the DTSI patches.
+Signed-off-by: Shaunak Datar <shaunakkdatar@gmail.com>
+---
+Changes in v2:
+- Drop the ecc-engine child from the example, its compatible is not yet
+  documented in DT Schema
 
-> Or maybe this is another case of needing a bus/interconnect driver to
-> manage bus clocks?
+ .../bindings/mfd/atmel,at91sam9260-smc.yaml   | 99 +++++++++++++++++++
+ .../devicetree/bindings/mfd/atmel-smc.txt     | 22 -----
+ 2 files changed, 99 insertions(+), 22 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
+ delete mode 100644 Documentation/devicetree/bindings/mfd/atmel-smc.txt
 
-USB1 doesn't access the PHY0 control registers behind that gate, and
-works with the gate disabled on Alastair's OrangePi 4 Pro. PHY0 does
-need it for ISCR and PHYCTL, as Alastair measured. On D1 and A523 MUSB
-holds the OTG bus clock, while my revised A733 driver enables it for
-PHY0 from phy_init to phy_exit. I haven't found a need for a separate
-bus driver here.
+diff --git a/Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml b/Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
+new file mode 100644
+index 000000000000..d9c6e9a75bd1
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
+@@ -0,0 +1,99 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mfd/atmel,at91sam9260-smc.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Microchip AT91 Static Memory Controller (SMC)
++
++maintainers:
++  - Nicolas Ferre <nicolas.ferre@microchip.com>
++
++description:
++  The SMC registers are used to configure Atmel EBI (External Bus Interface)
++  to interface with standard memory devices (NAND, NOR, SRAM or specialized
++  devices like FPGAs).
++
++properties:
++  compatible:
++    oneOf:
++      - items:
++          - const: atmel,at91sam9260-smc
++          - const: syscon
++      - items:
++          - enum:
++              - microchip,sam9x60-smc
++              - microchip,sam9x7-smc
++          - const: atmel,at91sam9260-smc
++          - const: syscon
++      - items:
++          - enum:
++              - atmel,sama5d2-smc
++              - atmel,sama5d3-smc
++          - const: syscon
++          - const: simple-mfd
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 1
++
++  ranges: true
++
++patternProperties:
++  "^ecc-engine@[0-9a-f]+$":
++    type: object
++    description: PMECC engine (still a .txt binding, mtd/atmel-nand.txt)
++    additionalProperties: true
++
++required:
++  - compatible
++  - reg
++
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: atmel,at91sam9260-smc
++    then:
++      properties:
++        interrupts: false
++        clocks: false
++        "#address-cells": false
++        "#size-cells": false
++        ranges: false
++      patternProperties:
++        "^ecc-engine@[0-9a-f]+$": false
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++    #include <dt-bindings/clock/at91.h>
++
++    smc@ffffc000 {
++        compatible = "atmel,sama5d3-smc", "syscon", "simple-mfd";
++        reg = <0xffffc000 0x1000>;
++        interrupts = <5 IRQ_TYPE_LEVEL_HIGH 6>;
++        clocks = <&pmc PMC_TYPE_PERIPHERAL 5>;
++        #address-cells = <1>;
++        #size-cells = <1>;
++        ranges;
++    };
++  - |
++    smc@ffffec00 {
++        compatible = "atmel,at91sam9260-smc", "syscon";
++        reg = <0xffffec00 0x200>;
++    };
+diff --git a/Documentation/devicetree/bindings/mfd/atmel-smc.txt b/Documentation/devicetree/bindings/mfd/atmel-smc.txt
+deleted file mode 100644
+index fd62add38a79..000000000000
+--- a/Documentation/devicetree/bindings/mfd/atmel-smc.txt
++++ /dev/null
+@@ -1,22 +0,0 @@
+-* Device tree bindings for Atmel SMC (Static Memory Controller)
+-
+-The SMC registers are used to configure Atmel EBI (External Bus Interface)
+-to interface with standard memory devices (NAND, NOR, SRAM or specialized
+-devices like FPGAs).
+-
+-Required properties:
+-- compatible:		Should be one of the following
+-			"atmel,at91sam9260-smc", "syscon"
+-			"atmel,sama5d3-smc", "syscon"
+-			"atmel,sama5d2-smc", "syscon"
+-			"microchip,sam9x60-smc", "syscon"
+-			"microchip,sam9x7-smc", "atmel,at91sam9260-smc", "syscon"
+-- reg:			Contains offset/length value of the SMC memory
+-			region.
+-
+-Example:
+-
+-smc: smc@ffffc000 {
+-	compatible = "atmel,sama5d3-smc", "syscon";
+-	reg = <0xffffc000 0x1000>;
+-};
+-- 
+2.53.0
 
-The binding checks and the driver build pass. I haven't tested the
-revised driver on hardware yet.
-
-I'll coordinate the DTSI change with Alastair before reposting.
-
-Thanks,
-Vinicius
