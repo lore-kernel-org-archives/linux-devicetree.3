@@ -1,47 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677682;
-	b=yj4/Fd1w5Bp5f2Uw6Q83HNsCU83ItdJf9fMMYQJbduleINScpp4EyJurqnfX3p4D4Caw
-	 XzXBiuRph3SilcZyxsc4jvNw7pf2dmUTpy+B0HvwIE+cxIxCb5zJ1GQA/lHlLCxranhg4
-	 UgMxN8AaJNG1lUxk/1nB6jGnQXs/rShzE4SHPSXkGo9/5ROkczKjNSd5kwHAdizAqpSur
-	 Sv2cwM54MdmIDZo+icKVBUK7c+QZUHmUIXJ9W0/6QeWTsp9X31L4UFrOj6FjTf0+K3Gts
-	 FMrVdnba8awmURYig8QIhjZaYYIY0nF5Ies7/9J1tbuvSCJB9dommTDQ17MWNQ/5JeA==
+	t=1796677808;
+	b=Ux62UwmkgsUaF+O61XVa6znQa7aPBOkHTCpHg5Sj8CkNX7iAbh8HPPFUyVlYrJdO5/Wk
+	 5yt/5rStMvvODIBA0nf7d7Oh4ajkwUIVhRKey82NwaU2VIKEgdX3O8FzjKoOKgMJ8LlPH
+	 IPrTMYgJpWR4nbPOI200VyXnZjxG9es9hbX91+0y0o9UFkperQrNxDvesX4TXTSlO5Byu
+	 ZevEH3Vycm4FvNpjjrEpko5eK040u9cppjbGc0OsarlA23MYqvxS5BwDNb/IgMJgGcGUu
+	 SF3nDdlRK4X1BX3CplxFTFZwP3FVqvmfyFia3zXgmqHWljyfNsaT4G0Fr4XfrC0y85A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677682;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ufqAAEt9E8Y2lVN4XyD2JHsOG6xx9HGG8vp0dy/VKI8=;
-	b=ErNQyrWTIPoer3KN2dFOdqqYGqi9afonAFaDgyV8waBTFQKEV4pS3+4D27mjaKrxK8zb
-	 8SJy8ZVXPDZZgmS9JoNedbURuuALbm6VLy5IpSjuXjGcnAW9MRO/+msEOJCFtn/U+oZGZ
-	 VhMcNaTDbyx5xULzRdu/PngHqNH5teQaeaY/43X8NR0XzlGcnYbVh8L6eKvVUTyx0x+yw
-	 UCjhow7ZeriVX7f8P645tyc4oSX3kQ9ZRxjHb5qG3zWW6FCu40Fecf1AQddpfKBmVZrhl
-	 oIUvtXZxz7RprJy5wrZAFAEYM2UTuBxUR17I9AfaNbSmeeQa9VyZ8sp1PHSkAX/F4FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677808;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+PgRwlEdKVCLIsHS2cVqO4DuE7x3QJiO2SwvwtP8pEE=;
+	b=5Nc3gTErlVJky7Qo1R1XYXB5oWNeTB4pTL6QY7dc2ygrAX4vhTmC2nACr5HkrGOU/tz9
+	 KT0b4OSman1p3Y0lE82FUVnYRB7+V5fw8QAQnbJ35pwvPf7mz+ASrZkjBjwAPQRlagiHu
+	 ZVvKph+0CPheqyZvb7W4vlT1mOGe41Ke88zPNe+obo8EfYiE28TgQlLJjyvkJL6YacRBC
+	 MdrUJGg0Ypr8J9D7fU9y2dc1o4RRBdOd/xZ3+3xnZNhwbNyNg+2D73QNoCMopcliVYlHw
+	 xVCf3Lk7gXT81Au3Ms7uV/mITq/7SbKFErHyPQnVwFMI0xOE73AopJnbGeYRKN7NK6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kkhIEy/O";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jw7ovT28;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51FF0606A31C;
-	Mon,  7 Dec 2026 21:08:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C63F606A31C;
+	Mon,  7 Dec 2026 21:10:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkhIEy/O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C10BC1F00936;
-	Mon,  7 Dec 2026 21:07:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jw7ovT28
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7DD41F00936;
+	Mon,  7 Dec 2026 21:10:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677681;
-	bh=ufqAAEt9E8Y2lVN4XyD2JHsOG6xx9HGG8vp0dy/VKI8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=kkhIEy/O7b6oI8PfQOH2jKHUxm0RbHyoLxJZLGdLLO+F4uTqzoTCsiLXYYxYFeI2E
-	 16dtrfTmmVB14cifdKfGfClaYTAuocZUf7/bUeAchSa9/qCUqyQO11Fyh8ceg4Ifrz
-	 IqQajqiMi9GjvpK4ItUYxhl1M2+IBmaGOB/Sy7Q2IMtw+nZS5/MMNv9GvwKyYwVw2L
-	 ELvLESqWOM8+kOpsmHUYIeL5JSUXMbklWFt7b0qbgi6Tdvr6EpWmJ1Wtd2ZBYkbAM+
-	 0b2S2OfueVgzUh/UcVhJWoijC3tGZLOEKd9C5Sp5Q0VKDlBB9T0bhOScqmvOGKb4at
-	 4fVhyeFrWSRng==
-Message-ID: <1c80a3e7-d0c5-4c82-9c53-54974cee417e@kernel.org>
-Date: Mon, 7 Dec 2026 22:07:56 +0100
+	s=k20260515; t=1796677808;
+	bh=+PgRwlEdKVCLIsHS2cVqO4DuE7x3QJiO2SwvwtP8pEE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Jw7ovT282hFNpQ/2Dshp3H7RnjWGCoR9sN1L4hm89YFNPEejFmVH247hkaFNB6Iec
+	 uTU1kaVB6sAIBJ5pOJUOm5EXL382oml6O+PRTMwk8BRzALRKECF1XhjNbRVelyEsEe
+	 8q9WznCHNnjThngf/TVK8LvDtAegA+Ab/XOjU9Wo8jpI2hO75lBtbyB6a5LvS6MCSH
+	 HiL2zTwmQHol01dYkKCjM4tIKGTKnpJmlLdWWqN8ZlvyGQMMGx5vuge4boNsVq6iBZ
+	 xVzE3WpfgDGxFe4zM8FHf1BHNztZkPt1n2MbPI9pxLAC5b7sW+LO4tMkOOVZWTPpVh
+	 fELIetfG3ECBA==
+Date: Mon, 7 Dec 2026 15:10:06 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Jernej Skrabec <jernej.skrabec@gmail.com>, linux-sunxi@lists.linux.dev,
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	devicetree@vger.kernel.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-kernel@vger.kernel.org, Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>
+Subject: Re: [PATCH v3 1/2] dt-bindings: arm: sunxi: Add Xunlong OrangePi 4
+ Pro
+Message-ID: <179667780580.3341785.15492933025642015062.robh@kernel.org>
+References: <20261130052956.216825-1-alastair@d-silva.org>
+ <20261130052956.216825-2-alastair@d-silva.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,61 +64,19 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: (subset) [PATCH 0/4] arm64: dts: apple: t8122: Add SMC and NUB
- SPMI device tree nodes
-To: Rob Herring <robh@kernel.org>
-Cc: Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Sasha Finkelstein <k@chaosmail.tech>,
- Lee Jones <lee@kernel.org>, Michael Reeves <michael.reeves077@gmail.com>,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev
-References: <20261121-t8122-smc-dt-v1-0-898f3f5d6228@gmail.com>
- <179633215469.35928.14067100508861678749.b4-ty@b4>
- <CAL_Jsq+P0bvckEWCTXbKmPw4gokOJQHm_OG0wiLzTGS_ChC8vA@mail.gmail.com>
-Content-Language: en-US
-From: Sven Peter <sven@kernel.org>
-In-Reply-To: <CAL_Jsq+P0bvckEWCTXbKmPw4gokOJQHm_OG0wiLzTGS_ChC8vA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130052956.216825-2-alastair@d-silva.org>
 
 
+On Mon, 30 Nov 2026 16:29:55 +1100, Alastair D'Silva wrote:
+> Document the Xunlong OrangePi 4 Pro board compatible.
+> 
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  Documentation/devicetree/bindings/arm/sunxi.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
 
-On 12/7/26 18:48, Rob Herring wrote:
-> On Thu, Dec 3, 2026 at 3:10 PM Sven Peter <sven@kernel.org> wrote:
->> On Sat, 21 Nov 2026 08:34:14 +0000, Michael Reeves wrote:
->>> This series adds the System Management Controller and its NUB SPMI
->>> bindings and device tree nodes for the Apple M3 (T8122) SoC.
->>>
->>> The SMC node includes its ASC mailbox, GPIO, hwmon, reboot, and RTC
->>> child nodes.
->>>
->>> It is based off apple-soc/dt-7.5.
->>>
->>> [...]
->> Applied to git@github.com:AsahiLinux/linux.git (apple-soc/dt-7.5), thanks!
->>
->> [3/4] arm64: dts: apple: t8122: Add NUB SPMI controller and PMIC
->>        https://github.com/AsahiLinux/linux/commit/ab8224429ddd
->> [4/4] arm64: dts: apple: t8122: Add SMC and its mailbox
->>        https://github.com/AsahiLinux/linux/commit/ffbcfb46cc0e
-> Are you going to pick up the SPMI binding change too? Now getting
-> warnings in next.
->
-> Rob
-
-Sorry about that, I thought it was already picked up. Should be in next 
-now as well.
-
-Applied to git@github.com:AsahiLinux/linux.git (apple-soc/dt-7.5), thanks!
-
-[1/4] dt-bindings: spmi: apple,spmi: Add t8122-spmi compatible
-      https://github.com/AsahiLinux/linux/commit/ec881cf8b4bb
-
-
-
-Sven
-
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
