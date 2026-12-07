@@ -1,81 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646436;
-	b=buAJsmD7MeJG7I59qdV42bOvtMwhKerHo2Qqp1XfwCJc34dE7VHAmFWUyvwKPDJfAZxr
-	 grjYMysKTiXhAjVbR/jseO1lzY6BjxA2MGr6OkTx203g/6BBF+3ZfezO9JkAU/DzkGAhC
-	 6H5X8ryJajQia4aUChC7f9WyRqy7CjJoQzGyPBYQkGFz4BaeLzdoOxY4GbpCRF1S6gJ80
-	 T6nzIlaOH+IXIHpTwldeO7xdvfyJuZhzBYATO4n51yA7qv8kd/Z/WFDnoF/Hr4xkuhw9d
-	 KM1ATcvAuxSofdAgHnCC6133ngTmBdp4Zb/y5tLvPRnCYScTrfjc/MKkcf/3ZZdc0ag==
+	t=1796646556;
+	b=ov7W2ybtlgZkv1yJ/3D8f9MoLA1HcrorQwSkoirMCe0WwQvWSvUgyEMfXE1sszPdbcHn
+	 nfsWCxkQwki3oyG59Dp3p5y/ocIzNG1YMPswUp03y+0S2NOEavppbWeQ0kDqzxeJlfSWP
+	 0LZZbXGuBp4/tSgggrTtmEH5L9ii5Is+KYzggTSj/VxAr4WN/MdmsPjExel0TNiI9rPrI
+	 aPNvg7MRzUoXDz5mllXT5rNWeXDVoZmwnzkdD+q2C2k7161amtju2st3WbH8GGSLV1xGc
+	 WHKXNB4hOg2U26J1v2uo2HonF/eUPgJWGYCWBS2eh1OC0dG5sklGIRIMNdp+Cu9husQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646436;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
-	bh=mU61Z9RmYn8bHtwhyad8ijCwUsJZLQsDh4Lbi75tCqA=;
-	b=GafRzFkt+nGtEZ7peR6/B9qdc+sVIWcb00OgS26MBrtnEdUihZ/fSRP1Kyn6G5dfa6dq
-	 T/zprgwjPbZFWzj7rXfSRIViYLehhiEstMS3+jj0vQZTtUtWVt7OQ/uatTwXK6j6DBEiS
-	 Sqyvn8FdVizy6Ie86cHMDgY15G9W8c0qclBYqGEzJRhaap4GYYNv2XNiDpI4tfIe0eFYP
-	 PzfT7fvrVTQr213Gkt8enE4kYP92T6cy2xO9Bws6FSS+xtERlJR+qARalzjb58c8SNncG
-	 JZL4Hk/4Ug5XpJn+6ZZz219QMZyCbl6cRSfyeRPow0iKuO+eLkmLxdHXad78QtX3A5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646556;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Q8WFwRFkh/tqQvwJHHln1vePGop6SbMBAfgQW0UcCDc=;
+	b=GWEywqikJpqhBpwbChJfpycXZfVGZlAgfpFtyp7IfzFL0KZIO2KUJycu+TBkDzauwRvc
+	 Rf+SNKlsDPK5P1+7T6BGvciRjwJ3EYdYvVIXFFB0RjStfKyW54M52J70VTnDHH85MFU+0
+	 dFGWAIJkqer5asDIVwJL875QeF7iNwenjMTEd6vsvC/u725wjlOpme1OvkhHVsONQ831r
+	 obXNp8vDFbxlJOKpvJTrrwQ0Sw+wTQHLOf//lWBEV/wATCw2HVc4c6Zb+TczSot5Lwpbh
+	 u08o1x4r1WAX2IG4NxrbNFeXhuKwfQVc4NNt6w/RV7Tvm+CCDailj4r+iMYHukIRG+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ew.tq-group.com;
-	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=EYPL+DW4;
-	arc=none smtp.remote-ip=188.40.3.216
-Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lFTcvyFX;
+	arc=none smtp.remote-ip=209.85.167.46
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 832A6606A321;
-	Mon,  7 Dec 2026 12:27:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 832A6606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44856606A33A
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 12:29:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44856606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=EYPL+DW4
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=mU61Z9RmYn8bHtwhyad8ijCwUsJZLQsDh4Lbi75tCqA=; b=EYPL+DW4ZqOB/oS88Pm2lvngew
-	7P/hEcnTYuNfVxCLAjkcKBvuGdo9n+wdEG1Q75Ia+TOMcc4JS/S+2vb8A1J+qVL3Kc9xw63kHHfu1
-	UPO4ECWJjwyyeseZQAoiZMcN2Amp1BwFSahrg7LlZ0x3NdcZ3OUTwcPxwpaz20BBzD02hWQC9bFxU
-	+ucP630CcKzpZJfj+YcCLod60L71ZgajnKUA4cD2Wohhc/XEY6PlBefHUJV4BOVUhWLYmYoH5UKPe
-	P7UK3ZK6+FZM+n+GNO/mqkrXBhK61uA6yk0pRqqgeBihL8EkPNo6vcrUCDpk4et6D9P6jRLCsC0FQ
-	7CCMo+Hg==;
-Received: from sslproxy03.your-server.de ([88.198.220.132])
-	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xaXoH-0005xJ-19;
-	Mon, 07 Dec 2026 13:27:13 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xaXoG-000Bh0-2t;
-	Mon, 07 Dec 2026 13:27:12 +0100
-From: Alexander Stein <alexander.stein@ew.tq-group.com>
-To: Colin Foster <colin.foster@in-advantage.com>, Lee Jones <lee@kernel.org>,
- UNGLinuxDriver@microchip.com, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Richard Cochran <richardcochran@gmail.com>, netdev@vger.kernel.org,
- Jens Emil Schulz =?UTF-8?B?w5hzdGVyZ2FhcmQ=?=
- <jensemil.schulzostergaard@microchip.com>
-Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org,
- Jens Emil Schulz =?UTF-8?B?w5hzdGVyZ2FhcmQ=?=
- <jensemil.schulzostergaard@microchip.com>
-Subject:
- Re: [PATCH v2 3/5] dt-bindings: mfd: Add the Microchip LAN9645x switch family
-Date: Mon, 07 Dec 2026 13:27:11 +0100
-Message-ID: <6332899.lOV4Wx5bFT@steina-w>
-Organization: TQ-Systems GmbH
-In-Reply-To: <DNEFNDZ21EP6.1EJ4JX4RARREB@microchip.com>
-References:
- <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
- <2863005.mvXUDI8C0e@steina-w> <DNEFNDZ21EP6.1EJ4JX4RARREB@microchip.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lFTcvyFX
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c39c3bb0d3so744133e87.2
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 04:29:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796646554; x=1797251354; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Q8WFwRFkh/tqQvwJHHln1vePGop6SbMBAfgQW0UcCDc=;
+        b=lFTcvyFXUJ2gYo4hA3JPyCDUFoCA+1JrOhQFFV4Cwz4cWlHNhX3k6gV4AJn5Ozv2EA
+         Ty7BOD+QuS1tOsrcFOdWjYvRMxekqe67d+hJa6JPkW5cInfDDePHDFm1mamB4tLgF7zm
+         JtOLKa0rI3u19q4r7396cKWgWlDC49p03bzheMpARWhwFmNWgEMoA/vIs3dFBkbgfwqR
+         XfIOsMbzpRtafnCPDjdX+OZxlXUlhyzHWFXL1RIhZQa75XYS6DWS53PjpmUkqNJ8BaLu
+         93jK1EbR1K9pk+N+c+Bu6jgbHylAVcWOz0k1bQbg8ASGzE23IQwga80BhfAV1ViD920m
+         E7SA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796646554; x=1797251354;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q8WFwRFkh/tqQvwJHHln1vePGop6SbMBAfgQW0UcCDc=;
+        b=Owi1BPGebJCtuVzOrifbnWMwXH80ahyDuR1TKPQIFY9P0yWqfzitBNjntgTRdDFAhV
+         kFXXYNuo0BlMMdXiINMsIq1mBlOqDSfqLMFSu00PGHjtNFcaT0TD9zpXurkpceD0UqTx
+         shj+2fsI8AI+viYLGH01oJg56p2Il67WYIsKVCXZlckR+pRJGEb7P6yE1vfVRMem3BjI
+         yNhjN7Zt0CdO6da6tSVjrJlyFkbQkhYPMyzWAQ3zxTDIfEuL7HWXvTFCtAYTIrpv/0fM
+         aC6n8/uxVceFZAmrJi/3nchI/kX1BS89rHET6sH2cAkEYEmldZRstMnabP9AK2oyjH9/
+         pE1Q==
+X-Forwarded-Encrypted: i=1; AL+hErFFUq4vLTjr8Dh1ixP3tMLGPKQVHeVagwum7sDRoDoLAiKFQvunz2QOrTq8RF51J2vBiqrNDNlhchkC@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZXEwNYnQijnhHlYGHzoPf9OKthOr3GN6pyG198bSR3RZF23v8
+	CipL0zstqxathVcVdsQCi8mNpEOEWzkKc8Na2yqQOJecYSAOf0vAEN5x
+X-Gm-Gg: AZFdTZd979s/XvnZ72l38mKVSg6JZJtNzqPM9pn7H5h/XwlFifdtVr0s3u6VJ5VwxMM
+	Nm2p9aKO2bHiX1m4g3MqG59VMyvaBlwP98FXBTrnxlQkB7MozGpBFfk0RpTISsH8lsPwVLns+4P
+	QspnEWPVLNO9g1g41h4g7/uZyISULJDsBiOlmXHDM9MFehM28XO/yrslHczI+2B8Qugm+9TQ2zZ
+	WiZ/Tk4Jk8jci7V2nlKUZGRaraI33y3EgbBXbZYywgC0pP7ji7W6S7mJV4xY7BcQUKpjdU1yDFj
+	OJIlpK8k6Dmj8XIn+1nN7V0W2Nyp40gzdRhJSw2btFRIf1qhasqjWFpwNocEQ1L+JjVezllq8qw
+	zAGkQh75u06a3897mpZm/V2GJZtQXxbCrIz4ibP77ht+D6wJWQPNCYVXTv4kWbB8zIPlT7KCMfU
+	pQ2CiFfyl17rxETSR0OuHyqkQjBJ/Ooe38CMoFMbQRU9DJ39ti9bbLS8dnCA7UCeFQXSmge7NZF
+	8pH4aoSK23D58crYc/NJ4rUBbvPGUotNWQwTqSscxd4o33CFxsICSb2qO9GZndWQKCG3TLSTxSc
+	vgwrZMSpQeXiGqf4GVSj85jrtJ26wjUtP4s8uiIAouzR++uffXhhlcdvk9/iKqIVSTTGWULYtwU
+	aAM2t949c
+X-Received: by 2002:a05:6512:224d:b0:5c1:5bf9:83fa with SMTP id 2adb3069b0e04-5c38616f224mr2566909e87.35.1796646554365;
+        Mon, 07 Dec 2026 04:29:14 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3a223e439sm450876e87.0.2026.12.07.04.29.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 04:29:13 -0800 (PST)
+Message-ID: <e6077e77-1fce-4316-8704-06fb04a84071@gmail.com>
+Date: Mon, 7 Dec 2026 14:29:12 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,52 +93,126 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28204/Mon Dec  7 07:25:44 2026)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 4/4] iio: dac: bd79703: Support ROHM BD7971x DACs
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+ Matti Vaittinen <matti.vaittinen@linux.dev>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Kim Seer Paller <kimseer.paller@analog.com>,
+ Ariana Lazar <ariana.lazar@microchip.com>,
+ Rodrigo Alencar <rodrigo.alencar@analog.com>,
+ Joshua Crofts <joshua.crofts1@gmail.com>,
+ Janani Sunil <janani.sunil@analog.com>,
+ Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <cover.1796635514.git.mazziesaccount@gmail.com>
+ <02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
+ <axaU_7h35oD_UNG_@ashevche-desk.local>
+ <297b742b-3a91-4733-ad27-9e1321195bca@gmail.com>
+ <axahl_Ad1Ren2Ytz@ashevche-desk.local>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <axahl_Ad1Ren2Ytz@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Emil,
+On 07/12/2026 14:07, Andy Shevchenko wrote:
+> On Mon, Dec 07, 2026 at 01:48:08PM +0200, Matti Vaittinen wrote:
+>> On 07/12/2026 13:14, Andy Shevchenko wrote:
+>>> On Mon, Dec 07, 2026 at 11:34:10AM +0200, Matti Vaittinen wrote:
+> 
+> ...
+> 
+>>>>    config BD79703
+>>>> -	tristate "ROHM Semiconductor BD79703 DAC driver"
+>>>> +	tristate "ROHM Semiconductor BD797xx DAC driver"
+>>>
+>>> This...
+>>>
+>>>> - * BD79703 ROHM Digital to Analog converter
+>>>> + * Driver for the ROHM BD79703 and similar Digital to Analog converters.
+>>>
+>>> ...this...
+>>>
+>>>> -MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
+>>>> +MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");
+>>>
+>>> ...and this have three (!) different texts. Please, unify to have
+>>> the same or very similar one.
+>>
+>> I suppose I can do this, although my personal opinion is that this is again
+>> a _very_ silly requirement. I am wondering what artificial problem this
+>> solves...
+> 
+> It solves these:
+> - whenever we change one text, we may see that there is another that most
+> likely needs an update
+> - grep on the tristate makes it easier to find the driver without parsing
+> Makefile
+> - the same information in the `modinfo` makes user easily to see if the
+> module at the config is the same that is mentioned in the module description.
 
-Am Montag, 7. Dezember 2026, 11:36:22 Mitteleurop=C3=A4ische Normalzeit sch=
-rieb Jens Emil Schulz =C3=98stergaard:
-> Hi Alexander,
->=20
-> On Mon Dec 7, 2026 at 8:37 AM CET, Alexander Stein wrote:
->=20
-> [...]
->=20
-> >> +  reg:
-> >> +    maxItems: 1
-> >> +
-> >> +  "#address-cells":
-> >> +    const: 1
-> >> +
-> >> +  "#size-cells":
-> >> +    const: 1
-> >
-> > These switches have a nRESET pin. Should a 'reset-gpios' property added=
- here as well?
->=20
-> The chips do have an nRESET pin. On the boards I have, nRESET is driven
-> by a reset supervisor on the board reset line, so I cannot test driving
-> it from a host GPIO.
+Thanks for the explanation. I don't think I agree with the first bullet 
+though.
 
-I suspected already something like this.
+For the second one, I think it is valid to some extent. I am not at all 
+worried that people seeing:
 
-> I can add an optional reset-gpios, even without driver support. Support
-> in the driver can follow when tested, so the delay after releasing
-> nRESET before the first SPI access is verified.
+tristate "ROHM Semiconductor BD797xx DAC driver"
 
-Please do so. Thanks
+and
 
-Best regards
-Alexander
-=2D-=20
-TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
-any
-Amtsgericht M=C3=BCnchen, HRB 105018
-Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
-neider
-http://www.tq-group.com/
+Driver for the ROHM BD79703 and similar Digital to Analog converters.
 
+or
 
+Driver for ROHM BD79703 DAC et al.
+
+couldn't very easily see they are a match. I still think same part 
+number should be usable for grep. For example doing:
+
+grep -RIn tristate |grep <part-from-source-or-modinfo>
+
+would ideally produce a match. So, while I don't agree with the "should 
+be very similar" -requirement, I do agree that it'd be nice to have 
+similar part number in all of these.
+
+> I do not (obbiously) consider this "_very_ silly" requirement.
+> I would refrain from using 'silly' too often, I think you implied
+> 'insignificant' which I even *might* agree with (to some extent).
+
+I really meant that _I_ consider this silly. I also explained why I 
+think so below.
+
+>> Furthermore and in general, the requirements for a first line of a header
+>> comment is completely different from the requirements for a single line of
+>> help-text, that is also baked into a binary. Also, requirements for the
+>> first line of a config text is different from the above mentioned
+>> requirements. Finally, even if the text serve same type of purpose, the
+>> purpose is still different for each of them. Hence, it is just natural they
+>> _can_ be different, and it would be better if we didn't invent yet another
+>> "general rule of thumb", just for the sake of inventing it. That'll actually
+>> degrade the outcome.
+
+TLDR; I will do some rewording so that same part-number can be found 
+from the KConfig tristate, file header and modinfo. I'll wait for a 
+couple of days to see if others have anything to add before respinning. 
+I'll add a dt-binding fix-up patch to next version as well (to reject 
+the vfs-supply on parts not having the VFS-pin).
+
+Oh, thanks for the review.
+
+Yours,
+	-- Matti
+
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
+
+~~ When things go utterly wrong vim users can always type :help! ~~
