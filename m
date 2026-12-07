@@ -1,56 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796656464;
-	b=DFtaN/4Z1Thr9pShgpHfpBXOb9mCnBQJtAxGcf/3jzs+KOJgs+W0ZafJGXPU1A/VQ+q4
-	 1tglfTt6rrnDduqwHl4A52xLLh0CWiRxmDMU900dl74okyuxmPj2JgyqLRIJsGczR9YVn
-	 oPK1O9OYnOrAlrVp8O33qA/DAH4yQdOM9IZAFuuwcylO3trVnKowJBDSGC04U6EAu5tlQ
-	 QecjmYwoaJKXSwcWt5nF+lxM5KbzzonjMIUQUVPOdUfaKDm032LJv3Mb8AaFFFSuXrUEz
-	 X2MFCM/ubYOMZNfsoT6BvRV0ljr5gFK7hyZUO3Cyk3H2AeafGM2gbTfayFYA2y8H3rQ==
+	t=1796656513;
+	b=jObZClmPB2G+usa/qkKCtQgXTxGdccW39xWnEZEQgxMTKyuo7wQ3Dc7JablzzahxsxYR
+	 g/nwphRZpDL8HKaDynqE5txpBGuXsPVehFqZZX2U4HXh2OdwBhHYyiackn7O+GLpHG7OK
+	 HxHRvyWTEaUTEdZqGSJomCCfAVxy5gvsixl1VFp/BM/SRukICqV0H1F00p3gXwAEpQaHM
+	 G/U9BOcECDs2VZeezsugu2olmu420u7EbKUB3G3PtteDhnIX8p0abdWl6yl0Cly6888uX
+	 vzO7ROcYMF7hgYIsZoDgfttf4DgcH/ud9nZklTTAymtO+xoPqpG82ojNHu66F8E1B6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656464;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=x59cx4HwVegtGB+gSxN0gGn4gtrgKGVg2KucP+GwR6U=;
-	b=byXmKrCCzSsXwmOxusGrIFhnq4EUs+eEA+uG70a5gGK22/JyFdZbTtjU5aKZUJfj8iZK
-	 69uRuNw9ORuM4nAvQuX+h8BTqD9e2exqtWEi9m8R8XY8CCc2rJKU6sqeQivf5Et2oeN1a
-	 jvOENX7Yn/8UolJdq7dHmg1HM6ZcNgag9tuy6SspmzI/AV1jT+iEuqmdxENmde82nTrU2
-	 yZ0JeApzTdzOjZUjNX5udqF0HBiITCk21D7++x2lh7j86yIlzb4d6j1ggRxRIdSn4UUSt
-	 CczAXx6kou5cqQMGzkAzzUtWI3YB3HCo9m9tv8MB3SheEx27Xxmzc2y83U7O0LfXGOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656513;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=7037RRBEt89NmhBXNvvR2BCT0g+Znq1Qlp9J+8qLRCY=;
+	b=4lMa043Nmvj/woxWMIMQ9d36z3bSm/4wY7MHt8aKCgkZp2P+qlWzaZ5JkacKnMcjyjcL
+	 VlgfJ/dWXwrxGjs0a0ZWC0E8YGC3+zDM/mm2a665b8GxaaPmBUWkPi25jc0Q71gwAB+Ag
+	 48jxkyr2/pZNx6pPmoKq9EvHKrsoOqFr89F3t+l4o9KV/gLCUSpxVMcpgyDrat+Qhjg+v
+	 sP8fzKzflvDAXEv0XfhBP9hL4FaU2+sDRmRFNScEiH9V4Co3ELbqdMjPTz3BzgOnj41ah
+	 cniy7hNUVw26YgzN59pQxTiW3OKVAY8itsFtujLrfZp4ZpkjmjNNySZ2LFFQ+MJJy7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQCCnHIo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="nrPojE5/";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dEyAxVXe;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE75606A68E
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 15:14:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF81606A687
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 15:15:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFF81606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQCCnHIo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 601401F00936;
-	Mon,  7 Dec 2026 15:14:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656464;
-	bh=x59cx4HwVegtGB+gSxN0gGn4gtrgKGVg2KucP+GwR6U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oQCCnHIoJlOhvagBS1/QxmkNT1ZqRMuvVMJE8INIgCckIR2eWloub0f/BpkaKpcDW
-	 u5i+Gt4AX6cXWqOXSUwJTj5EGqSZmTQDMie6v8dbWfJK9t6mkmpPM653yfvTaAOIAN
-	 K0SqX5frjaNommv5iAaoFCUTkFjPXpMXqM66lyOYIJgPhZzYoBhccyqKZsrl7oh5qv
-	 tGJulEwf5Fj9GqRuNHgkuKhtHZggJRcLRh+AT9KDh3ZQ2IzpP5/x/msX5gTFfmA9d8
-	 yMS4Eb11YIY4oOZ4YxkUj/s3wZdB+toI1oget2w4x7i1JdWMYzb52rClW6AXuhYLaS
-	 gbElLQ5Q+Y3hQ==
-Message-ID: <sashiko-outbox-254329@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/6] iio: magnetometer: add ICT-1531x driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aurelie Fontaine" <aurelie.fontaine@tdk.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-iio-mag-ict1531x-v1-2-e64942d73e49@tdk.com>
-References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
- <20261207-iio-mag-ict1531x-v1-2-e64942d73e49@tdk.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 15:14:23 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nrPojE5/;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dEyAxVXe
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AsCsg2889240
+	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 15:15:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	7037RRBEt89NmhBXNvvR2BCT0g+Znq1Qlp9J+8qLRCY=; b=nrPojE5/ccx5hQPt
+	f0q3kcG4FAw7eCbxjMeytpypCy4oPZtA96EL28dm7m1gOb6M2d2vwPscGUwPYf6Q
+	IJvvLiaDGCgwA3Q5zRF/v4hJnEouHZPj7i+TgLa5JGv76fZwUQzgVGiGxwg2NChc
+	YVdlSdD570xlKh2uRA6MwXwpHfxITLt4LrWUE7wjEX+xaP/Xb+Tcr9btoD3zQnHt
+	SWwKUg0X5MEaUdEJKTmoxNibBaSmtzBJQOuYpUCY0A08w9pTsKZBBOG7BKCM+w/K
+	JDrILb5oj5BGO/vMQzc4JSaQ0Vgd40pknvHyTt65W6J5EZeaFtPRsZ61nijgXmbc
+	CUL8QQ==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduf40yc4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 15:15:09 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f32050e72so983490685a.1
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 07:15:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796656509; x=1797261309; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7037RRBEt89NmhBXNvvR2BCT0g+Znq1Qlp9J+8qLRCY=;
+        b=dEyAxVXei59vJWf0MJ2tE7vgKx2b3gHbdN5kx8nAVcl2oFlq87LpcHMx3WY7wMba3F
+         xHEx+cNMvYvUxknbFOc+oZJ45bKmpzcl6N0Ak0eyK/V/dNx7MYFcw4xfLecyov6++swT
+         cQDj1X3OWWIDeplDfIwxmf+q08/PY4kPKXHhmIZaJ2t/oNrFizGnnkj1D3oeXKICtx0d
+         l533pNnYqdhXcGH8cK965M74FRvc0SdJfSNFqPV/KNfk7LGBdVeFDAUtg3ANhea4VLjg
+         HDMIwBjinjJFw4UIKonOpnwBihoq2o81jmjR3AwfnrcjhfpCCczl0htsetRiEgJE2zxN
+         /c2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796656509; x=1797261309;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7037RRBEt89NmhBXNvvR2BCT0g+Znq1Qlp9J+8qLRCY=;
+        b=r0JDvvdLYw2XUkxMyIzDKespGmbyJQjBW/hedJEdN5ul+N96yw9x5Z2CKgGXtG4JaL
+         jkUMXeP5kO9gknEI88C50PLhaNisOq3AqsNh0MjPq+JnWfwAicOuVwU/yialw4XVv+hT
+         nB/Nb6cSzIod+9EFUZ/SQvQlnNg/XWiegAoUsfUBb8c8Sot12OPaNNEtHQGvRtIDWugx
+         yz4wPU9BmniKBmQn9O9q3JJ3FmITiXvqsnxh1kaM/66cfJjEljhh+caJ6ZNKOoNhp6wk
+         LF0eY4cDWi8ttd1OsrLsIfVg16o+9CPpoogkHmgRsqAARkC2XyRcfSVmHULY+YeOUcVa
+         shXg==
+X-Forwarded-Encrypted: i=1; AL+hErEY1hlrCdnQ5+mn92RnhOLdGtfWJT5bxo2eC4FQRDR1xKckDXkYAFN8flXEo98wddaOUpIZgBvyQvWM@vger.kernel.org
+X-Gm-Message-State: APuU4Z+GPcAhMauiW/mXvsjtm+56lyKDtWep93zzV7I+2a9R3VA/mQ7y
+	P0Cz6C8DI8BJz35FAyBxqu8MwQelUkrY4/I41Q1w2CzJGCPUUpqTj0isiCtxpO4MOpwx3MiNk+B
+	aSyrmQ0FsiIA/2UsNpK8SA28UezqvVP21BgmwqLBCZTjd/gU3yce2sm7bZkxgOcnY
+X-Gm-Gg: AZFdTZfiPQGNUGqyjEWXjPjmsminHXOWMKFOe3xry3VqlMbVBmAilBvIIu85/zZ3bk/
+	O174E72hKHmglPpFu2Dl0/Tc/wLxwWtnW8KXZE7o3jnF8LMb0C2ylO7cXvQvL+CoYWVb8BOjMXT
+	QF94VxpEFWKXF1GF0lZGSCbm2VseOoAVnbrYY+YrQSb1al5xDWqk9+cWQdVh/XNkU5CspnXTGVi
+	lJeWk1lmKklLs+HtG1JqNIow1fU/EzPAIknG5Zuh/2DV0A6FBwkMT9jUHLvrBW+ExQxeA1vt9/D
+	CrfDsNUsNAy1bBI25IbTCtEBQgompI+6ZF/r6JKj1tbFdgFKylR3qkhMfcM6xhgsEIf0pI4FtW/
+	FdG6n0MUOo7XM8fp126qWLouTAJQzic+QMcoZqE6AZYtoUmGxTbIhm9X04Vsh3Mfl0Z0=
+X-Received: by 2002:a05:620a:4411:b0:94a:57df:83bb with SMTP id af79cd13be357-94a826b6eaemr1700554885a.12.1796656508858;
+        Mon, 07 Dec 2026 07:15:08 -0800 (PST)
+X-Received: by 2002:a05:620a:4411:b0:94a:57df:83bb with SMTP id af79cd13be357-94a826b6eaemr1700544585a.12.1796656508224;
+        Mon, 07 Dec 2026 07:15:08 -0800 (PST)
+Received: from [10.40.99.77] ([78.108.130.194])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c556503e62asm77393566b.28.2026.12.07.07.15.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 07:15:07 -0800 (PST)
+Message-ID: <56199c49-136a-4f8b-b65a-f087507bab5d@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 16:15:05 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,245 +112,84 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Subject: Re: [PATCH 1/2] arm64: dts: qcom: x1e78100-lenovo-thinkpad-t14s:
+ Describe the PCIe M.2 Key M connector
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        manivannan.sadhasivam@oss.qualcomm.com,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261207-pci-m2-glymur-dts-v1-0-adf125da736d@oss.qualcomm.com>
+ <20261207-pci-m2-glymur-dts-v1-1-adf125da736d@oss.qualcomm.com>
+ <23bf8937-cf75-4ec4-b832-c9a0b9c9e2a2@oss.qualcomm.com>
+Content-Language: en-US, nl
+In-Reply-To: <23bf8937-cf75-4ec4-b832-c9a0b9c9e2a2@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: kSNcCy50Fh1nUny4GUxGgKQKJ5VOqvx1
+X-Proofpoint-GUID: kSNcCy50Fh1nUny4GUxGgKQKJ5VOqvx1
+X-Authority-Analysis: v=2.4 cv=dJszC+Zb c=1 sm=1 tr=0 ts=6b16cd7d cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=rrvG0T/C2D967D07Ol03YQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=8TDD6eQzMhtxZVWb3vMA:9 a=QEXdDO2ut3YA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1MCBTYWx0ZWRfX81Qeo9cslS9a
+ KDjWGS7eR57nCLq9avEPKCbmJ3lCw2MKtcB1x92aBf2R2yL7FoqkOIFYPYp9fg0JKzjnb5MC3uX
+ AvQ7UmrCGKvc+OBWI3N94ygZj3MU7jw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1MCBTYWx0ZWRfX4nMyyhibaDqm
+ XOmUqthD86rJDCsv+G5wK5jtDhQX+YKy1n86RjikIhinCKqHO909llBNGltWZkE9mIKsSJFWVhL
+ iNAMuixilKZBste8S4hPeEJOmnDqv8JG+qX5eJPmWpiIsYrNQeH53RLUYh2++ypCFgY4ZmRo4E9
+ FwZ1HrqrBMq1EMsfxXJ1m19VvFniyJB/NPHi6XyAWl5dQbFokEhpF+UyQv+MkLaV2+9n+/1s6KY
+ /DYl54bxHXPAaRbY0Y6BGQmMNrV1kyDTzStj6aY0it9WJT6XCkbSbJ9XpO6sV7NmTiHmyc3JqXR
+ QRZxnAT6/Nj0L8lqt/BcE0gz2vxy5tifvZgtaDYG5iRvWQz80RGurRKzDpBfp3EI/1dek5OrvQc
+ 0R1FNBzMIp0JcvqSRk2QsLjpZ49CfglPKIekVyl3KJUG/lRu1m4KpTRH3YE2nnVhhj/t0pUuhqS
+ 8e9a+tY4M6fSeN5ix2w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 impostorscore=0 adultscore=0 suspectscore=0 spamscore=0
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070050
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] iio: magnetometer: UAF of iio_hrtimer_info in ict1531x_remove()
-- [High] iio: magnetometer: missing linux/bitfield.h include in
-  ict1531x.c
-- [Medium] iio: magnetometer: broken in-driver hrtimer sw trigger in
-  ict1531x_probe()
-- [Medium] iio: magnetometer: ict1531x_probe() runs before
-  iio-trig-hrtimer when built-in
-- [Medium] iio: magnetometer: hardcoded trigger name in ict1531x_probe()
-  breaks 2nd device
-- [Low] iio: magnetometer: ict1531x_read_data() mixes guard(mutex) with
-  goto exit
-- [Low] iio: magnetometer: ict1531x_read_data() logs incremented
-  frame_cnt as prev_cnt
-- [Low] iio: magnetometer: ict1531x_ids uses positional i2c_device_id
-  initializers
-- [Low] iio: magnetometer: unused vdd/register macros in ict1531x and
-  incomplete log
-- [Low] iio: magnetometer: of_match_ptr() breaks ACPI PRP0001 matching
---
+Hi,
 
-commit 3bd4bbd501a281763d1400b28570eab0501ed5f2
-Author: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+On 7-Dec-26 16:12, Konrad Dybcio wrote:
+> On 12/7/26 3:38 PM, Manivannan Sadhasivam via B4 Relay wrote:
+>> From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+>>
+>> This platform has the PCIe M.2 Mechanical Key M connector to connect the
+>> SSDs over the PCIe interface. Hence, describe the connector node and link
+>> it with the PCIe 6 Root Port node.
+>>
+>> Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+>> ---
+> 
+> [...]
+> 
+>>  &pcie6a_port0 {
+>> +	compatible = "pciclass,0604";
+> 
+> This belongs in the SoC DTSI, PCIe3/4 set it already, but for some
+> unknown reason, 5 and 6A don't
 
-iio: magnetometer: add ICT-1531x driver
+IIRC doing this in the dtsi causes a wifi regression on Abel's
+Dell XPS13  ?
 
-This commit adds an I2C IIO driver for the TDK-InvenSense ICT-15312 and
-ICT-15318 3-axis magnetometers with raw sysfs reads, a temperature
-channel, mount matrix support, and a triggered buffer.
+Which is why this was done in the board specific DTS rather then
+in hamoa.dtsi.
 
-> diff --git a/drivers/iio/magnetometer/Kconfig b/drivers/iio/magnetometer/=
-Kconfig
-> index d359003b248e3..230b451fd743e 100644
-> --- a/drivers/iio/magnetometer/Kconfig
-> +++ b/drivers/iio/magnetometer/Kconfig
-> @@ -209,6 +209,22 @@ config INFINEON_TLV493D
->  	  To compile this driver as a module, choose M here: the module
->  	  will be called tlv493d.
-> =20
-> +config INV_ICT1531X
-> +	tristate "TDK-Invensense ICT-1531x 3-axis magnetometer driver"
-> +	depends on I2C
-> +	select REGMAP_I2C
-> +	select IIO_BUFFER
-> +	select IIO_TRIGGERED_BUFFER
-> +	select IIO_SW_TRIGGER
-> +	select IIO_HRTIMER_TRIGGER
+Regards,
 
-[Severity: Medium]
-Should a sensor driver select IIO_SW_TRIGGER and IIO_HRTIMER_TRIGGER and
-instantiate a software trigger in probe?
+Hans
 
-No other IIO sensor driver calls iio_sw_trigger_create() or forces
-IIO_SW_TRIGGER, IIO_HRTIMER_TRIGGER, IIO_CONFIGFS, and CONFIGFS_FS in
-Kconfig.  Drivers without a hardware data-ready interrupt normally only
-register a triggered buffer and let userspace create and attach an
-hrtimer trigger through configfs.
 
-> diff --git a/drivers/iio/magnetometer/ict1531x.c b/drivers/iio/magnetomet=
-er/ict1531x.c
-> new file mode 100644
-> index 0000000000000..bc7ea859998b3
-> --- /dev/null
-> +++ b/drivers/iio/magnetometer/ict1531x.c
-> @@ -0,0 +1,457 @@
-
-[ ... ]
-
-> +#define ICT1531X_MODE_CTRL_MODE(_val)	FIELD_PREP(GENMASK(1, 0), _val)
-> +#define ICT1531X_MODE_CTRL_ODR(_val)	FIELD_PREP(GENMASK(6, 4), _val)
-> +#define ICT1531X_STATUS_DATA_READY	BIT(0)
-> +#define ICT1531X_FRAME_CNT_GET(_val)	FIELD_GET(GENMASK(2, 0), _val)
-
-[Severity: High]
-Does ict1531x.c fail to build on x86_64 because linux/bitfield.h is not
-included?
-
-FIELD_PREP() and FIELD_GET() are expanded in ict1531x_do_single_meas()
-and ict1531x_read_data(), and none of the included headers pull in
-linux/bitfield.h on x86_64.  Adding linux/bitfield.h (and linux/bits.h
-for BIT() and GENMASK()) would fix the build.
-
-[ ... ]
-
-> +struct ict1531x_state {
-> +	struct regmap *map;
-> +	struct mutex lock;
-> +	struct regulator *vdd;
-> +	struct iio_mount_matrix orientation;
-> +	struct iio_sw_trigger *sw_trig;
-> +	int frame_cnt;
-> +	struct ict1531x_data sample __aligned(IIO_DMA_MINALIGN);
-> +};
-
-[Severity: Low]
-Is struct regulator *vdd unused now that ict1531x_probe() calls
-devm_regulator_get_enable()?
-
-ICT1531X_REG_MODE_STATUS, ICT1531X_REG_STATUS, and
-ICT1531X_STATUS_DATA_READY are also never referenced.  In addition, the
-commit message only mentions exposing raw magnetic field readings via
-sysfs and omits the temperature channel, mount matrix, triggered buffer,
-and hrtimer software trigger.
-
-[ ... ]
-
-> +	guard(mutex)(&st->lock);
-> +
-> +	/* launch single measurement */
-> +	ret =3D ict1531x_do_single_meas(st);
-> +	if (ret) {
-> +		dev_err(regmap_get_device(st->map), "single measurement error %d\n", r=
-et);
-> +		goto exit;
-> +	}
-
-[ ... ]
-
-> +		st->frame_cnt =3D (st->frame_cnt + 1) % 8;
-> +		if (frame_cnt !=3D st->frame_cnt)
-> +			dev_warn_ratelimited(regmap_get_device(st->map), "data frames lost, c=
-nt=3D%d prev_cnt=3D%d\n",
-> +					     frame_cnt, st->frame_cnt);
-
-[Severity: Low]
-Does this warning log the incremented expected count as prev_cnt?
-
-st->frame_cnt is updated to (st->frame_cnt + 1) % 8 before the warning is
-printed, so prev_cnt is off by one modulo 8 when frames are skipped.
-
-[ ... ]
-
-> +exit:
-> +	iio_trigger_notify_done(indio_dev->trig);
-> +	return IRQ_HANDLED;
-> +}
-
-[Severity: Low]
-Should guard(mutex)(&st->lock) be replaced with scoped_guard() so
-st->lock is not mixed with goto exit and is released before
-iio_trigger_notify_done()?
-
-Because guard(mutex) spans the entire function, st->lock stays held
-across iio_trigger_notify_done(indio_dev->trig) and any attached
-trigger's reenable() callback.
-
-[ ... ]
-
-> +	st->sw_trig =3D iio_sw_trigger_create("hrtimer", "ict1531x-timer");
-> +	if (IS_ERR(st->sw_trig))
-> +		dev_info(dev, "cannot create hrtimer sw trigger\n");
-> +	else
-> +		indio_dev->trig =3D iio_trigger_get(st->sw_trig->trigger);
-> +
-> +	ret =3D devm_iio_device_register(dev, indio_dev);
-
-[Severity: Medium]
-Will probing a second ICT-1531x device fail to create its software
-trigger because the name "ict1531x-timer" is hardcoded?
-
-iio_trigger_register() requires globally unique trigger names and returns
--EEXIST on a duplicate, leaving indio_dev->trig NULL for the second
-sensor.
-
-[ ... ]
-
-> +static void ict1531x_remove(struct i2c_client *client)
-> +{
-> +	struct iio_dev *indio_dev =3D i2c_get_clientdata(client);
-> +	struct ict1531x_state *st =3D iio_priv(indio_dev);
-> +
-> +	if (!IS_ERR(st->sw_trig))
-> +		iio_sw_trigger_destroy(st->sw_trig);
-> +}
-
-[Severity: High]
-Can unbinding the device while buffered capture is active cause a
-use-after-free of struct iio_hrtimer_info?
-
-__device_release_driver() runs device_remove() (calling ict1531x_remove())
-before device_unbind_cleanup() runs devres_release_all().
-ict1531x_remove() calls iio_sw_trigger_destroy() ->
-iio_trig_hrtimer_remove(), which frees trig_info with kfree() even though
-indio_dev->trig still holds a reference to swt->trigger with drvdata
-pointing at trig_info.
-
-devm_iio_device_unreg() then runs:
-iio_device_unregister() -> iio_disable_all_buffers() ->
-iio_disable_buffers() -> iio_trigger_detach_poll_func() ->
-iio_trig_hrtimer_set_state(trig, false), which calls
-hrtimer_cancel(&trig_info->timer) on the freed memory.
-
-Managing trigger teardown with devm_add_action_or_reset() before
-devm_iio_device_register() (or removing in-driver software trigger
-creation) would unregister indio_dev and disable buffers first.
-
-> +static const struct i2c_device_id ict1531x_ids[] =3D {
-> +	{ "ict15312" },
-> +	{ "ict15318" },
-> +	{ }
-> +};
-
-[Severity: Low]
-New struct i2c_device_id entries are expected to use named initializers
-(such as { .name =3D "ict15312" }).
-
-[ ... ]
-
-> +static struct i2c_driver ict1531x_driver =3D {
-> +	.driver =3D {
-> +		.name =3D "ict1531x",
-> +		.of_match_table =3D of_match_ptr(ict1531x_of_matches),
-> +	},
-
-[Severity: Low]
-Does of_match_ptr() break ACPI PRP0001 matching when CONFIG_OF is
-disabled?
-
-With CONFIG_OF=3Dn, of_match_ptr() expands to NULL, so
-acpi_of_match_device() returns false and multi-entry _DSD compatible
-fallback packages fail to bind.  Assigning .of_match_table =3D
-ict1531x_of_matches directly (and including linux/mod_devicetable.h
-instead of linux/of.h) avoids this.
-
-[ ... ]
-
-> +MODULE_SOFTDEP("pre: iio-trig-hrtimer");
-
-[Severity: Medium]
-Will ict1531x_probe() fail to create the hrtimer software trigger when
-CONFIG_INV_ICT1531X=3Dy?
-
-MODULE_SOFTDEP() only affects modprobe for loadable modules.  When both
-drivers are built-in, drivers/iio/Makefile links magnetometer/ before
-trigger/, so ict1531x_probe() runs before iio-trig-hrtimer registers the
-"hrtimer" trigger type and iio_sw_trigger_create() returns -EINVAL.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-iio-mag-ic=
-t1531x-v1-0-e64942d73e49@tdk.com?part=3D2
