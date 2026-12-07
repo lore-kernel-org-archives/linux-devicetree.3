@@ -1,88 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677016;
-	b=o76p//lpdYeYcsOYE8H/0fyo53bGTwmKo+OOnhtJjWhIflO5Ayjw5uuwhVQH5cm8lSsJ
-	 dY4COz2lQ2YLvGW5nBcc1+5IJ53S9KLfjBLKjOdcQVbi4st8uwwo78kIwiDj2tSJuQRJB
-	 tpblb6Zp0wQtE7tn0tSSDUoywZEigAvj/FJWUlZ3eXS6SgzGVgMKkCsvFnB9gApdga0um
-	 RB4w6g7QXWMlE+MlP8CCjCldq/uNELH60/cKhISshnR24xHTsNTvBtjGWm3SG4q4NCtEq
-	 c3iMxp5lDlif7CTM8kAIZTOFuH6x0yizjIBQTZXmYA4SS7wd020TY08gMk5HspeNxkA==
+	t=1796677409;
+	b=k51oEo12y5j7PzvaR3BBevh33uCr+w8LwOGm0pJi3kW74TR2QMF+3Jgg5QjUNnCHINVz
+	 D7pPWBPf0LtQ3Kj67Al31hjvJxJxE/A+Sbk2KIBNuu/I7iVpEW5OfqwY42nynGkcfWICh
+	 Jh2OTQpW0uuSAcHQCYrrjbRkq0i843iWMVGz/6NtfYBXXF6/AsfGAzl/OaS9iWTMB83OW
+	 GoG7vGH7wL+3PM0cVyXkDbusBJJ9zd5cyb2hPBgk0zvrUFwhWyr+5k0Vq+3Z0m7zsT/9z
+	 rmOtAcvP6POy4N8B2aIdCDZTPborwrPOw2qrSBXkNPYVB1Z5WKdTJv+V98/ty9tQrcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677016;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TOnMpcuYQTMCCQEsiDLcAxVrCvi52RjgosDe0t0KiQ0=;
-	b=cQUcCX5zVxOAwtncUO6yoZqvLBLy/dTl8pPqzOnpRBbY1AxPcpGpj5Bfwqb0ln3XSRUW
-	 Uzo5KjBWNtqs8OVTCrQzBeyl4AwlPZk3vX42y6PYCnKYWO6Up2uDnZL+dZWTQYJD8O/Il
-	 t3Hkn1Igi/Ttxc46am3mUMckvX9cvWnxI6MyvVx/WAyOvmOfTdKL9NsZxs2qzgwHLj5gj
-	 m6e+Yh19UXb2xJqV4Gl7pEKpBrnw9vJLGJ2n87uCR80mE8IXHpBCzEinV+q72eERGzlhc
-	 ttSRIp6hXzE/SW5fzBJP/7h1F+WCiLwn2wkofMRKEGYjNbYQUeOPB1XkSvbwlUQlo4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677409;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ByWa6BjHhfezKUhxyzETfCA9M6d8iGq8XwT4MGizmjo=;
+	b=eposw5qS6t0xWlBsf6ZR06Wn1og7pwPbEFZcBoAAC8I2+Y8ZijfDayHW3HVfOjuk3kHB
+	 3emBH0cIMXedFyN4z8CNFIhznILQmfE2whVF4bQGh8yy1gvHrGqFSG1DwtJ+pqlJPHpRG
+	 gKaU707x2nEWYU1vCVs+O3d3qO1et/XgAwAoav/vJd+Tee25kHWD7dUFFP6xJDdq8zdJG
+	 WC3momULUfFAGdyT1iaftXqH8B/kZ1uK6k33M0GWYyRzsN5anYeMrx39DozdzImkNYdhP
+	 gVxXKBFi8KGJqoDutf4o5AOHcokUObb4IRb9csQNDAYG/5Q0GEJUyweAHeP25hxpypQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=UZZ3wkWU;
-	arc=none smtp.remote-ip=209.85.161.52
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZOrOgm6z;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 012CA606A330
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 20:56:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 012CA606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00FF3606A335;
+	Mon,  7 Dec 2026 21:03:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00FF3606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=UZZ3wkWU
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-71ac9e15640so2601025eaf.3
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 12:56:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZOrOgm6z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796677015; x=1797281815; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TOnMpcuYQTMCCQEsiDLcAxVrCvi52RjgosDe0t0KiQ0=;
-        b=UZZ3wkWUSPEKTC8XAd2KL9iVuS4mdTudv4EVzvUX8x51j6cvhTE6bG/ESrspNBKkDF
-         9gdnF8siUE9d+SIb1ZnnyRtBct7m4Tb3lzKg5C1MEU3UEZz30Dn9a3e6NBpRrqE3RCWV
-         MwSVD+V+pFu35qlXK/DTpkreZzLOxzXZ9T9wmmceDuFmhxOntgX2EC30D9lhOCqJYCpM
-         NRLj1g4qqYIQaYWOB2v/jUIYwPVSHZpFeRX9G041StE2pPsUuTdcXTKlCsPs72VHBCJg
-         eyDmgPPMLOtOol9ChUJSBFoe46RZ2ONAZdyHkXsyv71TLEC9CAZD/p15iq5xqEvTSZz3
-         frqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677015; x=1797281815;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TOnMpcuYQTMCCQEsiDLcAxVrCvi52RjgosDe0t0KiQ0=;
-        b=Ue36oj/dt3+aP6RWEd664wYMxNRwxw789ho0lquB8vitdILoSuJtOSeD0gDfpG3awc
-         vUElkc3AtAJ48dHaG56KQohclup4nED3/7GjP+RN24r0761GGML7IjrczWFPZabYQBTV
-         9DGmnl5aG9vCaQxCmUf0bkt9ah/BG0p5NKm0moh/QxN+CV01e2/z8JlZl8jenjwMofee
-         //+wVe7jTV+oz5gKmGFgXX4wgB1f7xNHSNdlgj1gQBtn8ZmCXO1frCSTkxINo/968pef
-         98WAZDf/9nehcCR9BKFIacg8XwHk+PAhsqcsSMM6bX8+F0qIC7UylHvaJnmZ1F2OXA/i
-         rM0w==
-X-Forwarded-Encrypted: i=1; AL+hErE7WBCjoxRkdluJdrfDz7OzPckEHfz19DwO6AiEZ97YLxnTAYv3OZ+zgPj2ZNM6GIl45Yj29OVWenJZ@vger.kernel.org
-X-Gm-Message-State: APuU4Z+jwJvGdpPM4um5se5Y4LDChV1THomJ0L7fUPQ5rlumutomUl/y
-	AwtDviVov+Ugg0zenr5Czv4cZAsVIsZ9UhsikBnbfyRIga5KdnEv8OzqYNXoSC8ViVE=
-X-Gm-Gg: AZFdTZfQKD6WyYn0SwpKvUi4giGZ+Z9DoUpPPMl68Nw4afGsBSuo39nsqWmhaL7fRLR
-	w4aB75ou/VocvVbDgNmdglvwZDX3DF9C+bVTEHf7fYIS/FpGqWm4r88Firymizh5YSac61H7oul
-	6Rtd+6US6zy25dQ4BzP8K/NVQo+0fgDnFBx/yBCAZ34fEBBqrXmA8MM35dE3Z4VEonEpxLDgOTE
-	hrYnAgNFU+Hqzz2CkIn2eTuatn7pf12Osx5zuGBv931EQok9v60A3+mozUw4FpK83EcIZu8QLwi
-	8vE7Pypvzr7x2P2o0tBuNqG50MhF7sg2fesxzCBCvpL90jWWLiYAaBaHoVW0a6yyBoHAH9mEXFx
-	8am0MmrV9yx6aRCKzVmv28TtJZcRykpNcUh/GWXimxFvtyCnnY41ShCjRO4qYU6JZA8xGgWXoh1
-	pWVQgGsuzZsuRvwZRIazfWS40JkIy1V5mUcPI4HEjC3LVLLTJ9B224PObDMPxaEBRsdlOFOHF3V
-	PUq7PQE87TdGb37tr6qW2K0w0+7slR39nTcO2z8v020up45x2RQ/rsm08sE+SSK8wIBEh8TRSVI
-	gNyqrRxxQjYZdervHuB3zuOw1gqDtcw=
-X-Received: by 2002:a05:6820:c60d:20b0:71a:ef8b:4765 with SMTP id 006d021491bc7-71bf2067ab8mr6079607eaf.47.1796677014986;
-        Mon, 07 Dec 2026 12:56:54 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3a6e3d5easm8086268fac.1.2026.12.07.12.56.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 12:56:54 -0800 (PST)
-Message-ID: <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
-Date: Mon, 7 Dec 2026 14:56:53 -0600
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796677407; x=1828213407;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ByWa6BjHhfezKUhxyzETfCA9M6d8iGq8XwT4MGizmjo=;
+  b=ZOrOgm6zJHxb8GgjMRGzB0aHyB+C0FK1CRhnOX76U4o06vR8LIRU3gB9
+   aW9+HcUupOddPxuYg7/f3s6NvEgcOvVwmq9Bt8CRRYrPU6ZQW9dDEfwBl
+   QqBfyPRM3F1Vo77bVOGI+4IYEGXD2mfBW8IMp7V4HSfzEmaLYNfliA8JN
+   tF829CPM+hvurs7PqvuRpGrOhVoBobZEkd7CnRH7Si9nvJ83I6+xV9Xjk
+   l1Kwp8HCYb8NutGoB3pXfGjb3zs9usFpKFYZ4ACA5BuypajEguRq/T0qX
+   jhPN1gbehTl9/W3CqV5PlUM7j5AN39ht/sgvHzPX1NqAtDX4d4KWWyybD
+   g==;
+X-CSE-ConnectionGUID: 6729X2zpRr+CKLT6TNabbw==
+X-CSE-MsgGUID: yZ5KSia9RIeFxRFGVo/SUQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5521149"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5521149"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:03:26 -0800
+X-CSE-ConnectionGUID: hvyCd9JkRvKTdSfrxhndzA==
+X-CSE-MsgGUID: nJ/oWDraReyB/mYzkMHCvQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="16447060"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa012.fm.intel.com with ESMTP; 07 Dec 2026 13:03:23 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xafrk-00000001qYP-0tVi;
+	Mon, 07 Dec 2026 21:03:20 +0000
+Date: Tue, 8 Dec 2026 05:02:40 +0800
+From: kernel test robot <lkp@intel.com>
+To: Prakriti Sharma <Prakriti.Sharma@synopsys.com>,
+	Mark Brown <broonie@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-spi@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
+	Nelson.Costa@synopsys.com, Jose.Abreu@synopsys.com,
+	Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+Subject: Re: [PATCH v3 2/5] spi: dw-g2: Add support for Synopsys DWC SSI
+ v2.02a controller
+Message-ID: <20261208045849.5RsQL3fE-lkp@intel.com>
+References: <20261207085728.190151-3-prakriti@synopsys.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,174 +90,166 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: bhelgaas@google.com, robh@google.com, krzk+dt@kernel.org,
- conor+dt@kernel.org, daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
- lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Andrea della Porta <andrea.porta@suse.com>
-References: <20261105212412.591931-1-elder@riscstar.com>
- <20261105212412.591931-2-elder@riscstar.com>
- <179665171109.82809.12982423677725704055.b4-reply@b4>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <179665171109.82809.12982423677725704055.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207085728.190151-3-prakriti@synopsys.com>
 
-On 12/7/26 7:55 AM, Manivannan Sadhasivam wrote:
-> On 2026-11-05 15:24 -0600, Alex Elder wrote:
->> Move the bulk of what happens inside of_pci_prop_ranges() into
->> a helper function that builds up the value to be passed to
->> of_changeset_add_prop_u32_array().
->>
->> This helper will be used in the next commit to build the ranges
->> property for a statically-defined PCI endpoint devicetree node
->> when it has a "pci-ep-bus" sub-node.
->>
->> Tested-by: Andrea della Porta <andrea.porta@suse.com>
->> Signed-off-by: Alex Elder <elder@riscstar.com>
->> ---
->>   drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------------
->>   1 file changed, 83 insertions(+), 43 deletions(-)
->>
->> diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
->> index 702675672fbc5..b202f45b3660b 100644
->> --- a/drivers/pci/of_property.c
->> +++ b/drivers/pci/of_property.c
->> @@ -8,6 +8,10 @@
->>   #include <linux/of_irq.h>
->>   #include <linux/bitfield.h>
->>   #include <linux/bits.h>
->> +#include <linux/ioport.h>
->> +#include <linux/slab.h>
->> +#include <linux/wordpart.h>
->> +
->>   #include "pci.h"
->>   
->>   #define OF_PCI_ADDRESS_CELLS		3
->> @@ -104,60 +108,96 @@ static int of_pci_prop_bus_range(struct pci_dev *pdev,
->>   					       ARRAY_SIZE(bus_range));
->>   }
->>   
->> -static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_changeset *ocs,
->> -			      struct device_node *np)
->> +/*
->> + * Build a "ranges" property value that defines the mapping between
->> + * child and parent PCI address space for each of the given PCI
->> + * device's resources.
->> + *
->> + * Returns a dynamically allocated array of u32 devicetree cells, or
->> + * a null pointer if allocation fails.  The cell array is built as a
->> + * of_pci_prop_ranges structure consisting of 8 32-bit cells in host
->> + * byte order.  It is suitable for use as the value of a PCI device
->> + * node "ranges" property passed to of_changeset_add_prop_u32_array().
->> + * The total number of cells in the array is returned in *count.
->> + *
->> + * Caller is responsible for ensuring the returned pointer gets freed.
->> + */
->> +static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
->>   {
->> -	struct of_pci_range_entry *rp;
->> +	bool bridge_device = pci_is_bridge(pdev);
->> +	struct of_pci_range_entry *entries;
->> +	struct of_pci_range_entry *ep;
->> +	u32 resource_count = 0;
->>   	struct resource *res;
->> -	int i, j, ret;
->>   	u32 flags, num;
->> -	u64 val64;
->> +	u32 first;
->> +	u32 i;
->>   
->> -	if (pci_is_bridge(pdev)) {
->> +	if (bridge_device) {
->> +		first = PCI_BRIDGE_RESOURCES;
->>   		num = PCI_BRIDGE_RESOURCE_NUM;
->> -		res = &pdev->resource[PCI_BRIDGE_RESOURCES];
->>   	} else {
->> +		first = PCI_STD_RESOURCES;
->>   		num = PCI_STD_NUM_BARS;
->> -		res = &pdev->resource[PCI_STD_RESOURCES];
->>   	}
->>   
->> -	rp = kzalloc_objs(*rp, num);
->> -	if (!rp)
->> +	/* First count how many resources will get a range property */
->> +	res = pci_resource_n(pdev, first);
->> +	for (i = 0; i < num; i++, res++)
->> +		if (resource_size(res) && !of_pci_get_addr_flags(res, &flags))
->> +			resource_count++;
->> +
->> +	entries = kzalloc_objs(*entries, resource_count);
->> +	if (!entries)
->> +		return NULL;
->> +
->> +	ep = entries;
->> +	res = pci_resource_n(pdev, first);
->> +	for (i = 0; i < num; i++, res++) {
->> +		u64 size = resource_size(res);
->> +
->> +		if (!size || of_pci_get_addr_flags(res, &flags))
->> +			continue;
->> +
->> +		/* Record the size in the range entry */
->> +		ep->size[0] = upper_32_bits(size);
->> +		ep->size[1] = lower_32_bits(size);
->> +
->> +		/* Record the parent bus address from the resource */
->> +		of_pci_set_address(pdev, ep->parent_addr,
->> +				   pci_bus_address(pdev, first + i),
->> +				   flags, false);
->> +
->> +		/*
->> +		 * For a bridge device, the child address matches the
->> +		 * parent address (including its flags cell).  For an
->> +		 * endpoint device, the (flags) cell contains the BAR
->> +		 * number, and the two address cells are zero.
->> +		 */
-> 
-> The encoding of the 'ranges' property for an Endpoint node is not properly
-> documented anywhere. Even in the pci-ep-bus.yaml binding, only the constraints
-> of the property is documented, but not the actual encoding. So the driver is the
-> only place where this property gets a proper definition, which is wrong. This is
-> present even before this series, but since this series touches the same code and
-> tries to extend it, it is the high time the property gets a proper
-> documentation.
+Hi Prakriti,
 
-I agree with you.  The 3-cell "BAR addresses" are clearly different
-from 3-cell PCI addresses, and I think it might have been helpful
-to have had that better documented before I began.
+kernel test robot noticed the following build errors:
 
-So I will take a shot at documenting this address type (and
-the use of a PCI function's BAR number in its first cell) in
-"pci-ep-bus.yaml".
+[auto build test ERROR on 6ac2371c7e3134613584b34e439fd3e8f6185a6f]
 
-Is there anywhere else you think it should go?  I haven't really
-reviewed this code for a month or so, but if it seems like the
-code is lacking a good description of the format I'll try to
-improve that as well.
+url:    https://github.com/intel-lab-lkp/linux/commits/Prakriti-Sharma/spi-dt-bindings-snps-dwc-ssi-2-02a-Add-DWC-SSI-v2-02a-controller/20261207-142724
+base:   6ac2371c7e3134613584b34e439fd3e8f6185a6f
+patch link:    https://lore.kernel.org/r/20261207085728.190151-3-prakriti%40synopsys.com
+patch subject: [PATCH v3 2/5] spi: dw-g2: Add support for Synopsys DWC SSI v2.02a controller
+config: m68k-allmodconfig (https://download.01.org/0day-ci/archive/20261208/20261208045849.5RsQL3fE-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208045849.5RsQL3fE-lkp@intel.com/reproduce)
 
-> Please update the 'ranges' property definition in pci-ep-bus.yaml to properly
-> define the encoding. Especially, how cell 0 should be defined and cells 1/2
-> should be zero.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208045849.5RsQL3fE-lkp@intel.com/
 
-I'm not sure the last two of three cells is required to be 0x0.
-It makes sense to do that, but it seems to me *someone* might
-have a reason to use a different BAR-relative offset.
+All errors (new ones prefixed by >>):
 
-(Maybe I'm missing something though--please correct me if that's
-wrong.)
+   drivers/spi/spi-dw-g2-mmio.c: In function 'dw_spi_g2_mmio_probe':
+>> drivers/spi/spi-dw-g2-mmio.c:120:31: error: implicit declaration of function 'devm_request_irq'; did you mean 'devm_request_region'? [-Wimplicit-function-declaration]
+     120 |                         ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
+         |                               ^~~~~~~~~~~~~~~~
+         |                               devm_request_region
 
-> Nit: While respinning the series, please fix double spaces after full stop in
-> comments.
 
-These are very old habits and I doubt they'll ever change for me.
-But it's no big deal and I'll do what you ask.
+vim +120 drivers/spi/spi-dw-g2-mmio.c
 
-					-Alex
+    18	
+    19	static int dw_spi_g2_mmio_probe(struct platform_device *pdev)
+    20	{
+    21		struct device *dev = &pdev->dev;
+    22		struct dw_spi_g2_mmio *dwsmmio;
+    23		struct dw_spi_g2 *dws;
+    24		struct resource *mem;
+    25		struct spi_controller *ctlr;
+    26		u32 num_cs = DW_SPI_G2_MAX_CS;
+    27		int irq, i;
+    28		int ret;
+    29	
+    30		ctlr = devm_spi_alloc_host(dev, sizeof(*dwsmmio));
+    31		if (!ctlr)
+    32			return -ENOMEM;
+    33	
+    34		platform_set_drvdata(pdev, ctlr);
+    35	
+    36		dwsmmio = spi_controller_get_devdata(ctlr);
+    37		dws = &dwsmmio->dws;
+    38	
+    39		dws->dev = dev;
+    40		dws->ctlr = ctlr;
+    41	
+    42		/* MMIO */
+    43		mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+    44		dws->regs = devm_ioremap_resource(dev, mem);
+    45		if (IS_ERR(dws->regs))
+    46			return PTR_ERR(dws->regs);
+    47	
+    48		/* clocks */
+    49		dwsmmio->clk = devm_clk_get_enabled(dev, NULL);
+    50		if (IS_ERR(dwsmmio->clk))
+    51			return PTR_ERR(dwsmmio->clk);
+    52	
+    53		dwsmmio->pclk = devm_clk_get_optional_enabled(dev, "pclk");
+    54		if (IS_ERR(dwsmmio->pclk))
+    55			return PTR_ERR(dwsmmio->pclk);
+    56	
+    57		dws->clk_rate = clk_get_rate(dwsmmio->clk);
+    58		dev_dbg(dev, "SSI clock rate = %u Hz\n", dws->clk_rate);
+    59	
+    60		/* Reset control (shared: multiple IPs may use same reset line) */
+    61		dwsmmio->rstc = devm_reset_control_get_optional_shared_deasserted(dev, NULL);
+    62		if (IS_ERR(dwsmmio->rstc))
+    63			return PTR_ERR(dwsmmio->rstc);
+    64	
+    65		device_property_read_u32(dev, "num-cs", &num_cs);
+    66		if (num_cs < 1 || num_cs > DW_SPI_G2_MAX_CS)
+    67			return dev_err_probe(dev, -EINVAL, "invalid num-cs %u (1..%u)\n",
+    68					     num_cs, DW_SPI_G2_MAX_CS);
+    69		ctlr->num_chipselect = num_cs;
+    70	
+    71		dw_spi_g2_writel(dws->regs, DW_SPI_G2_SER, 0);
+    72		dw_spi_g2_writel(dws->regs, DW_SPI_G2_DEDICATED_CS_EN,
+    73				 GENMASK(ctlr->num_chipselect - 1, 0));
+    74		dw_spi_g2_enable(dws, false);
+    75		dw_spi_g2_writel(dws->regs, DW_SPI_G2_IMR, 0);
+    76		/* Clear all interrupts by writing 1s to defined ICR bits */
+    77		dw_spi_g2_writel(dws->regs, DW_SPI_G2_ICR, DW_SPI_G2_ICR_ALL);
+    78	
+    79		/*
+    80		 * Latch the static controller identity once. VERSION_ID and
+    81		 * HW_CAPABILITIES are read-only and never change at runtime.
+    82		 */
+    83		dws->version_id = dw_spi_g2_readl(dws->regs, DW_SPI_G2_VERSION_ID);
+    84		dws->hw_caps = dw_spi_g2_readl(dws->regs, DW_SPI_G2_HW_CAPABILITIES);
+    85	
+    86		dev_dbg(dws->dev, "VERSION_ID = 0x%08x\n", dws->version_id);
+    87		dev_dbg(dws->dev, "HW_CAPS = 0x%08x\n", dws->hw_caps);
+    88	
+    89		dws->max_freq = clk_get_rate(dwsmmio->clk);
+    90	
+    91		/* SPI Controller Setup */
+    92		ctlr->dev.of_node = pdev->dev.of_node;
+    93	
+    94		spi_controller_set_devdata(ctlr, dws);
+    95	
+    96		/* core init */
+    97		ret = dw_spi_g2_init(dws);
+    98		if (ret)
+    99			return ret;
+   100	
+   101		/*
+   102		 * The IP has a combined interrupt output and four per-source
+   103		 * outputs (ssi_rxf_intr, ssi_txe_intr, ssi_txaf_intr,
+   104		 * spi_wr_status_fail_intr). DT either omits interrupt-names for
+   105		 * the combined line, or lists all four names in that fixed order.
+   106		 * The handler always decodes ISR centrally.
+   107		 */
+   108		if (device_property_present(dev, "interrupt-names")) {
+   109			static const char * const irq_names[] = {
+   110				"rxf", "txe", "txaf", "wsf",
+   111			};
+   112	
+   113			for (i = 0; i < ARRAY_SIZE(irq_names); i++) {
+   114				irq = platform_get_irq_byname(pdev, irq_names[i]);
+   115				if (irq < 0)
+   116					return dev_err_probe(dev, irq,
+   117							     "failed to get IRQ %s\n",
+   118							     irq_names[i]);
+   119	
+ > 120				ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
+   121						       dev_name(dev), dws);
+   122				if (ret)
+   123					return dev_err_probe(dev, ret,
+   124							     "failed to request IRQ %s\n",
+   125							     irq_names[i]);
+   126			}
+   127		} else {
+   128			irq = platform_get_irq(pdev, 0);
+   129			if (irq < 0)
+   130				return dev_err_probe(dev, irq,
+   131						     "no interrupt specified\n");
+   132	
+   133			ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
+   134					       dev_name(dev), dws);
+   135			if (ret)
+   136				return dev_err_probe(dev, ret,
+   137						     "failed to request IRQ 0\n");
+   138		}
+   139	
+   140		return devm_spi_register_controller(dev, ctlr);
+   141	}
+   142	
 
-> - Mani
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
