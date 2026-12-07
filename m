@@ -1,90 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635512;
-	b=2wB1+Qxd3SiiJXLd1QzI2OR98MvmBgnSUA767h/Er2Z3WYN4SE/skEp/yvDpTgwKLZwh
-	 iowqS47IGs64F6ldDEv28+L5j4Z9D0/Mq8Ph/R92Gz46t4T20YH6RrahIZdCG8vlgUpQV
-	 dpnV+ojQLkZXym0GwzKWNeSW29HfRDzuGYU9P5/1iTsd37FPqNBf8ZMXs0xW6S//OW8/T
-	 MYc93rsml2qSAU+JcQ/UGSGRu4sAJWxzqTiBdYKQnQG3KD1UBV7TF3wNzu/Urg3EFlfOU
-	 srV1vV/J3RDN0pLQlF6H9swCR3+Unik/NiYQvN646J9WO4/jL9onKnDUbxbc4RntjoA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635512;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=+oULJ5igC7SSHESaLqJLybreXAKFU5BnhpJngmlEFIA=;
-	b=bS05NWDIC7bPGhzVYGbiQRgaod9IoYJq4VIRbaZiy0cHQ8mDXwY0JKHGMz1gw+B59TmX
-	 dPrRmWwzL28kjqtdHDiTYm7JxRIqZOQNZ9/sZH+6Ltoi2fiGMUCAL/ErdFikeBQ90/3sc
-	 rjV5yT61n/ryG30ttMb4tq3G5BaWysGhLHIG5nnDA+cBnBdukE4zUL3Eod9+T5giyIr2O
-	 kqEGD2WdZLhj/F+p6cajUFleedRtr8dG5vHt+dQJRY//jOw534I+7gPh0q6cdmjfsNx62
-	 Eh/CTayaI98LpNWM5BQaNTK4ubS9HX81JreqPThtNPpxXjRCwRERaUOwVCE8y66rqTw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b="hRgk/lKB";
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796635685;
+	b=PlAnXd555R4iEmTBPUcny7vndCVBU7po5G5Qt2l8GcIwkDDH8eRFD6SIIl09hW/TQ+LX
+	 UxXZUL6Yx2jMMb6ikW2ZvPb3P0e6nFIeKAlnYuhGYpYpgLFWYFb+KfsnAlVJNvZrqIjHE
+	 z+dkEkKa0LOegSPtVRjp+PK3nC4b/vY+YSWDgiIK3slKFxUQHw1wRbI9sIMPapRYjflg1
+	 gfm/+ux1571YPSQQ+8zwQ2RZ0RO6lKMyx2rD5RZjx98IaizlwQUE0mChvIjbVUsya6E9n
+	 rTN0ys4hFO+e+CQP7ivGytFYGXJ0NSRg2OStX3fF71I/owvWDE1CI6ZzetAAWGrhJtw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635685;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=1frgDtJ0582MFW2z55hvYtMyIyuBxibzcowtbVAx6rM=;
+	b=EC3F9Vt3ZaVejtbiN4hTTsHwgEWK7I9Al8jTKQFizWcFaW5Nbb0fmtXncdT6wx4QCq8i
+	 TmOPTewBjDXcr9SaKaDmYwLw9h8OVcdA5tUvVXVZAL/XyUK7iZOM9sY7Xy2s0aVWqHFlC
+	 BPhtdliG67x8kLfZLSO0sn5X2GRODcEVzU8E7T6JQkB7ixn3WSVoL6u8H4/NYGRBt6IRx
+	 NY1Yxj/IgXf9vmjAvKI/Ox2dDZIuihYlKXvUCyZpKUmuCvetLp5PD/9jjCmiSFS+AlQEC
+	 tcXBG1hCC+xlKKrrkGaGtdjJn6NZytmitxeXL8WdhF9viTh/4sTYxHaraARruwf5F5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=oQJIGfmh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.43
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013043.outbound.protection.outlook.com [52.101.72.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5907C60A2609
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5907C60A2609
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB382606A31F;
+	Mon,  7 Dec 2026 09:28:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB382606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=hRgk/lKB
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso2036654f8f.2
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 01:25:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796635511; x=1797240311; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+oULJ5igC7SSHESaLqJLybreXAKFU5BnhpJngmlEFIA=;
-        b=hRgk/lKB+FkGwxEcBYsiaOq/faktm3hHMTstLnQXdmpn0subSQHamSo/BIZ+M8sicn
-         Flldz7T65oMB1MH5/JG9LVbxS6qMwjMeFWrWMRzYyfxv+IrQStwx1bOmipDh5Q8fTMuV
-         07naohIEm3ikh8cetzvt6PuU0erPV9P6sj4QX1V/fVvaPBYhmC21E0ZHdle5zy6vODKv
-         Cp3yKqmD4Yk3AuY4TpilZii8bStSPhQgxT1+JuAynlXA+UHJaCaIB+8+qowvHU3ndEds
-         VffY012SSFuOEjZPNvPTcJkaXzZFSO7Mpkr/WZmJBMliwZIrK74WJ4FY7oDJ+PWIjxZ0
-         dyug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796635511; x=1797240311;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+oULJ5igC7SSHESaLqJLybreXAKFU5BnhpJngmlEFIA=;
-        b=Zc7r/3l40diDREN241tgwGPFUPIM3RNLj/jVd5R2gPgWCkkprGpm0eDZmC+XHTy4f2
-         TIkYyvpS5c87oFkMM5W5aySGM70RJN2NcfyDtjp+KQxQmuFnw8m9oSWnluIY1sjkSjo6
-         1D4HJ2WA7PNIZFHOUHoGve271CnN8tApmXalgVK/IApCJonhCnU9ERn2vxo+KLfHjn7n
-         giA/Av3T2f5tAjG4AnW9WtsbJAhOfvrpud0nFzQnYjX10H6PcdGv4LsE6i/VtBnOVeId
-         GkwI7qturJ/9YAYTFhXamM9PhOqiTOAOYxzPHYPmEFaTbkBEczInwWAu5sm66QPnXkH1
-         QGHw==
-X-Forwarded-Encrypted: i=1; AL+hErE1mXUHPLihOoEAXysrbpDKAqTnxoMJo7dZ2+F8FG+VjDLE8Yn/h4ho8b6jU7eEvOcBcWmOj4Sg9Itw@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ghRRcvAr5V1021Xlni7QQ0tve2JaW90wJKcVmg30g7IVDPVne
-	12LQvsAnt4MyWCqGrx+C93f3cZbigzTMiY99SvYJFl/gwZp9jwT3DDllB1TprBk1ADM=
-X-Gm-Gg: AZFdTZePz9a7s+Z/gyMAjtDgaBQKj8I/IY8dO4OmTXpK3YykFKSG6IT2/y+S+mxhE6k
-	OU8BF1M/i18eK9IdLfx9meFORJ2c211GoqDEyYgq1fDWPlriHwHIG3Jgl+rWlZsWeXpuWcygE4T
-	lMOpyGutXO0v6r/eydxGQvx5sPd3ep3dKUF7YJj34XSebB4rT8dT36atOyQieMinL29D8Nev0fm
-	lTpJKtqbACuY+uXiUBFx5Ot29rhmQqw0ZL+QU5X0GFy10Toh4Moh5smMkHsvnEr1u6UOLnmiKjl
-	Vs/hkBwQhzDHPzGcLZRhcVPOBZW2u1vcA2+wwolD0kiDyqQ1QcOpOUDQto44ieeEdiKKiAqByVy
-	+4OLog8/z/lnVt/5uLipOwWTB+donxjMfuzHWJhGBSeMx0dtizSHLOnAx7E/eH5kKtZrW/VIAXl
-	Tv++OtF5QYdTs2t0LlycF/t/urNgRxWGtHt7dbg2WkaejkbeFyHcEsf2woSvaCwQQ6pYQAyUad1
-	+9PbKsI209es4zf3XoblAidDuZWm3IJ21/mica8Qc41vgN0bRERpkS/QLi9k8W1oAKeKAiLdjG2
-	5Td76BpgjLLol2i6QTh0zvBAx1zfmAgbllgK1nXEMpOHisJ+kRYlSKuyAzZWzI/Au6sc0H6Soo8
-	1ETBN7lwX
-X-Received: by 2002:a05:600c:828e:b0:4a2:392:9de2 with SMTP id 5b1f17b1804b1-4bbeb8ede8dmr186743555e9.28.1796635510855;
-        Mon, 07 Dec 2026 01:25:10 -0800 (PST)
-Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe06edeb7sm647058565e9.11.2026.12.07.01.25.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:25:10 -0800 (PST)
-From: Alexey Charkov <alchark@flipper.net>
-Date: Mon, 07 Dec 2026 13:24:47 +0400
-Subject: [PATCH v2 3/3] power: supply: samsung-sdi-battery: Set the
- charging temperature range
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=oQJIGfmh
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jlYQ1odE0rOzkegA/Nmn6xr8+BSqrGUt+iV2n+pOapN7gSOM5vfUp5kKRLO+g/149IivKEkaBHbSU9ShDXQWR8gKcgNFDVnD9dVDa+s6hHIAiqKCT+eDSAwXa18mlorM8JKhKs1vvxrFVl4tsSOr51yW3NvlLCc54xfnqACYu8/sgxTjL4KwoonTKUohHr2dulH9oYVCAQffZSyDzW7WYgZZz+Prsf/FggV/fZiojeuGscIzUsDTkVgPPgLxt8eVPtbf42kXPc2Rc+14l1BVqwg5bk5PjRlqW/7XaW8fdjXX5MDdV4q3O1KO8pneV34Oe2eV4b4UaRwU+27xE8KIZw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1frgDtJ0582MFW2z55hvYtMyIyuBxibzcowtbVAx6rM=;
+ b=mlbB3c7tP7819FsaS6VImoTCRj/K5uaYdRBWscAHdrCm4QIe+gu38zpTidNyxX5bxEgpS0F1u1hmCIExBNpVJpVDrhrcuIaLQOlrDCnqmJycNDw7JMmTJeFYteYZgAx1oZAe0ADJ6LBlRPOlxfIVOmbF/rlVN4LZTl5C2eAHYGopcrFV5UfGg8aB5xNgfLUPn1gF7roNGIqeflg7AO8QcXhB8mdSxRzJF7MAfeFnxY1DVMJZBQm89kxEgk137sHcj0wlY+1/F7fvSG6WwCVL/Nmaohm91Tp/rL1ttEPUZLE4aM0rxZg4JhNzsly8+nbVAjukzTJDeKvpjTq8x3yOvA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1frgDtJ0582MFW2z55hvYtMyIyuBxibzcowtbVAx6rM=;
+ b=oQJIGfmhU2T5N1owO7ooZ7rxiSsvySblX5Ff5msJoE75F7q6ppQbh45qaHnIVgWlHEL7ssSx6PV8f7SUYDtRrLba+YYs44Y52FGSLHGxC1imCXkpGmz8HRI3Mffm+DRK+WC1ODOBrR9g0D5WfHcKAGnuxy994EJbzC8+VreZT503kJiFQagU6UyYU8qKjjOr2q3X554pPjoAJxjG5+HEwT49SGJQilrBlppBH998kwGsNo4fIAwUvQYrEkwivzhUwrgh4QO67Jt6lPE5V2vu379RYnWUvXoM9LeHZzDmau/IirZ8QxEwI2/9iCi3dlh+MMOsh70OxtDfje3T+N0BDw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from BR2PPF9D47B45B4.eurprd04.prod.outlook.com (2603:10a6:2d0::cd)
+ by PAWPR04MB9837.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
+ 09:28:00 +0000
+Received: from BR2PPF9D47B45B4.eurprd04.prod.outlook.com
+ ([fe80::6e42:6ee4:6b13:69cd]) by BR2PPF9D47B45B4.eurprd04.prod.outlook.com
+ ([fe80::6e42:6ee4:6b13:69cd%7]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
+ 09:28:00 +0000
+From: xiaoning.wang@oss.nxp.com
+To: netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	daniel.baluta@oss.nxp.com,
+	frieder.schrempf@kontron.de,
+	Wei Fang <wei.fang@nxp.com>,
+	Rob Herring <robh@kernel.org>
+Cc: Claudiu Manoil <claudiu.manoil@nxp.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Richard Cochran <richardcochran@gmail.com>,
+	imx@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Clark Wang <xiaoning.wang@nxp.com>
+Subject: [PATCH net-next V3 0/7] net: enetc: add i.MX952 NETC v4.6 support
+Date: Mon,  7 Dec 2026 17:27:28 +0800
+Message-ID: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI3PR03CA0012.apcprd03.prod.outlook.com
+ (2603:1096:4:297::12) To BR2PPF9D47B45B4.eurprd04.prod.outlook.com
+ (2603:10a6:2d0::cd)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,100 +109,121 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-battery-charge-temp-range-v2-3-63894c48af54@flipper.net>
-References: <20261207-battery-charge-temp-range-v2-0-63894c48af54@flipper.net>
-In-Reply-To: <20261207-battery-charge-temp-range-v2-0-63894c48af54@flipper.net>
-To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Alexey Charkov <alchark@flipper.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3147; i=alchark@flipper.net;
- h=from:subject:message-id; bh=6PiCUJmEsx98WpIK2zGzRy9+lU0B7l80VgnrvZh3he4=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWSLVRftu8k9+ccucQndhv87709sMi1NOxp3i0N0cr4W5
- 4sWJm3HjoksDGJcDJZiiixzvy2xnWrEN2uXh8dXmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
- 0EjHWMeIgYtTAKb60Q2G/9HqB9XNbvc9CO/yu7NGVFUllnFT/4yZt+w7Lxv4hBU66wNVTLPtmRr
- ifdL3+fJtGaezQ1Q4F1YKnV24bofp/GlazQyMAA==
-X-Developer-Key: i=alchark@flipper.net; a=openpgp;
- fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
+X-MS-TrafficTypeDiagnostic: BR2PPF9D47B45B4:EE_|PAWPR04MB9837:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 5bf4661f-6159-426b-97ec-8e1fc06c7827
+request-id: 428c9346-1c20-45a9-acfc-08df544462d5
+X-MS-Office365-Filtering-Correlation-Id: 428c9346-1c20-45a9-acfc-08df544462d5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|19092799006|7416014|23010399003|376014|1800799024|11063799006|6133799003|261009223027099003|261021123027099003|261021121427099003|3023799007|18002099003|261102123227099003|56012099006|261022113327099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	dLJbXoZgdihsQqSMBivtuLYzl5opXxBrTCZkEaFhsIe8xK9+SrVZ8T4xaC0N3kJkdcrsWaSYXT957fn+hFBE0SVM2YaQIFNiplZfvdHmgv6/rdi61rq6VTf+7ri7jhuUT0hHcEIm35nPKRRoMG1nK7TW3M6Ho9xdkykZrLDj6RSems9vJhr5n3PVdPpFMtFkrPFQgZdDVJdJHh8id4fUZ4Nk27EdU7lPqBbC4mcJrSapZsHTR6mUFDbUBABxMCcVsklkb5Q/4la+zG9+2E4MqsCtuYOvkasxRQh0Ghc6QlvdplpGMZCzoemIkCwKygf8w9P8pwQtT27yKW4P+hOSuMOV/C/4Dwpt+z+khw9yCNZwJ0+5ZBTzlPwxWJrQQ2bIZMlU03cmrmMaMZD6qxSKSuDZK7BNZILylvpHW24U7JhYDT/ItWpWttudC690zjKM41VBTBTAfMx7V2m8m89FUzoFFTsgBfvJ5J8MenrkDx7qUxrzqLdMtZDSfmL4kNbGLZULJ0AQLK+CgnjTSfimsHDrpEpUazuFWRrcXnIsh+tKE182bbr/QuxCfjvIXmr72FgKYpcv7c7NjHR8IU1lZX72atuNB9XipJG2bbXlzP+RFR7iXhz+iCffUryPupCz
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(19092799006)(7416014)(23010399003)(376014)(1800799024)(11063799006)(6133799003)(261009223027099003)(261021123027099003)(261021121427099003)(3023799007)(18002099003)(261102123227099003)(56012099006)(261022113327099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?5NO4cCJ7S1QtlV7tpFFbbltLQUMV+fnnHcnJRDUGMnzAkq6ZibufGpGPcbYm?=
+ =?us-ascii?Q?999VqBte7/4tZ70vl2+3fUNANADNJbXXc9A1VijFQGTcmaBMEq4G0INnWqCs?=
+ =?us-ascii?Q?X8iaqQse7dS0tT10TRjUdqD4TtQ44CfLGtbwJPmzIY6wo+RwgtHdegxFzQr/?=
+ =?us-ascii?Q?fIXLHdKcMJ/pkRgrbZNqH+AKK2K/+JArAEU+o5PX7OOZwc1Ue8Bj8oMrHgKX?=
+ =?us-ascii?Q?soIE8gEs+5okHDRjdvoptbrZQM+77WdstwmnsaqJFmhmTIHQWsP3fk067IVH?=
+ =?us-ascii?Q?MrODVnKYymwu7Lkq4ox2HJEv4spWwBxyRkc4xqLp5NOFhKk7cUZtQjqDWExu?=
+ =?us-ascii?Q?aFbVH3i/z5X2L8ah5Y8brW5bSmMm83eqEahwgZrwcGye9qDERcTBxF6/kMqX?=
+ =?us-ascii?Q?5Uar5OWSkKxotAJkfiGTMEQFrljQDE7ib/1Z/OcMSJj0w9EKIeJQ2xb/Gn6q?=
+ =?us-ascii?Q?5nRRVxYn4UBA/1su/tfu4ryaEoWOSGkK3DWYFmZ3yVxTSCtFHD7FFIq+PQ3B?=
+ =?us-ascii?Q?axqi9PGXs+cVsiEg1hr5+q1nCV9zoiIgQJ3h3VjM/Ctw/ejy6DxGhvKK1X3L?=
+ =?us-ascii?Q?cCw1Z2+0nz4ATchMf8z4wfGUDGVkvxVgK/ZxxZQ1XAxjsV5S6S8Cdu/qmT9e?=
+ =?us-ascii?Q?g3RWsaoKWHEW1mPnWvOFc4Qpspo9A2EgoN4ynBkpekgMcEav2N7bRX0/gt3w?=
+ =?us-ascii?Q?+vzMQEbk4tIasIZA0LlE66+sDVuRw/tsdEz+yk2X2q+yw8IW4FS5NdSy2jMo?=
+ =?us-ascii?Q?XaByVbtKGryPjewQaF921RGhEW0CYBFy3PDetaAqIgYhe5RjT095gS/DTOfS?=
+ =?us-ascii?Q?Scb/olfmNbOVasNLitxIOjrQI5FCZXfagorVR9yRSrDeFb02IkjdpR2/7OTp?=
+ =?us-ascii?Q?icBoNGvuUWasDQuWK06YVm08mHUeepBZ1KbTOoAU//kqiv5IkDPRp9xFnUC4?=
+ =?us-ascii?Q?vQahuwqwy1W41GNOVsFmbJI+Oe2NpQ5jJmPDp4Y61Nf04Q49okjKPQ4qjHSX?=
+ =?us-ascii?Q?d/3B2UVA3SKlQuPsLD34pbHDRztlPp5z+oS4fDpsLovYf+W4nwNoOY5ds4Yw?=
+ =?us-ascii?Q?ShIlvDVOcfNN19+NygCT8alDdpad6E1AXEVfDIvY2Fx7rAZl5WSsgSMEF6PN?=
+ =?us-ascii?Q?dYwr6+u728hLoHQ0e7Jm+0WhGvRc3Ts5P2izUXnfyOvo2xm4uHnBAWGtVNqk?=
+ =?us-ascii?Q?W8joj2+Mrsj9CY9RkqGN/PgE+47AmekeimHSVzbz2rE6smW6h3D44jP7K2AY?=
+ =?us-ascii?Q?if4b11cj6UO77WCd/SLtQRExx02PEYa23lg4GJ129mWfX8cX8RKTkBuSmNKF?=
+ =?us-ascii?Q?vf+o8W3kdle9dnIXpcHYQ1orUKT3fgBNJhRrbQGPVzJbDOZkMJzTiQv7IY6b?=
+ =?us-ascii?Q?u8aixOXC+oZkNtnJAM6x+DqoEpNUE3fooQNtOLkQUwGxxmDy5ih712Eul/Hn?=
+ =?us-ascii?Q?rU8TTBgOeLtut19vRLUHI5U/Oe83rx+8NzOSPWN7LMfF9JMxHurReiuEKzW3?=
+ =?us-ascii?Q?VWy0nVL7++ROc+Q5UfD5WsJHfCSHS9TR6fm6d6JG2BAEvsTuE/arBKfSZidi?=
+ =?us-ascii?Q?2QhZmzhtsKQdUva3SL9wl22Efxd5liDmW/zfb/Hzvv9/f3g5DwqoDsQxFFMF?=
+ =?us-ascii?Q?+emiXsLTWIllp6iGfkbLTxRb5vaOdQV6xeJN+pr4mcchmFAAfDArcP+o25Ez?=
+ =?us-ascii?Q?62Gmo1dYTL+73ePjBr0XcfrmYVh3Zmntv/JWlDBtRFPCDy15ZnYM6nj5W/Qk?=
+ =?us-ascii?Q?4eR4iQFesnNPgzeD+3OcWIF8P8yIcinvexxkUvXFB7XE4UrLhCpS4rMvJhFj?=
+X-MS-Exchange-AntiSpam-MessageData-1: kxoQP77Oa5F+pw==
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 428c9346-1c20-45a9-acfc-08df544462d5
+X-MS-Exchange-CrossTenant-AuthSource: BR2PPF9D47B45B4.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:28:00.4688
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: BMlKdo30OdXKXrbLliAfnqjiUL0ohzahqXA741hMJDlkNQxuKwKe+pQU7HvcXs3FFDRt+KmgFHgd2LVscaxIKftnz9wfx4N6GAaP384CYoydnw/MDHT1UMt91h0C4k+J
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR04MB9837
 
-Give each battery a charging range equal to its operating range, as the
-firmware parsing does when charge-range-celsius is absent, since these
-static descriptions skip that parsing: keep their behaviour unchanged.
+From: Clark Wang <xiaoning.wang@nxp.com>
 
-Leave any correction of these limits to a separate change, but note
-that they follow the charge-block thresholds of the matching vendor
-kernels, which count in tenths of a degree: the -50C and -30C lower
-limits look like a unit slip in the original import, as -50 there
-means -5C.
+This series adds Ethernet support for the NXP i.MX952, whose NETC is
+revision 4.6. Its NETC integration differs from i.MX95 and i.MX94 in
+the following ways:
+ - there are two standalone ENETCs and no switch: ENETC 0 on PCIe bus 0
+   (RMII/RGMII) and ENETC 1 on PCIe bus 1 (RMII/RGMII/SGMII), plus a
+   single IEEE 1588 timer;
+ - the NETC system clock is 133 MHz instead of 333 MHz;
+ - the reset value of the ENETC 0 Tx byte credit registers is too small
+   for jumbo frames.
 
-Signed-off-by: Alexey Charkov <alchark@flipper.net>
+The DTS patch set will be sent separately after this series is applied.
+
 ---
- drivers/power/supply/samsung-sdi-battery.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+V3 changes:
+ - Collect Acked tag for patch 1.
+ - Rename the struct from netc_link to netc_enetc_link and define the
+   generic NETC_ENETC_LINK(a) and IMX94_ENETC_LINK(a) for patch 2.
+ - Rebase patch 3/4 due to the code base has been changed.
+ - The clock was adjusted from 133000000 to 133333333 in patch 6.
+   The change to 333M will be sent as a separate patch.
+V2 changes:
+ - Add preparation patch 2 to factor out the common NETCMIX link ID
+   lookup, 'phy-mode' to MII protocol conversion, and i.MX95-style MII
+   protocol register setup into shared helpers, reducing duplication
+   across i.MX95, i.MX94, and i.MX952.
+ - Add preparation patch 3 to share ENETC port MDIO PHY address
+   configuration in IERB across i.MX95, i.MX94, and i.MX952.
+ - Rebase patch 4 due to the code base has been changed.
+ - Add preparation patch 5 to look up a VF's 'ptp-timer' phandle from
+   its PF device node via pci_physfn(), so ENETC 1's VF on i.MX952 can
+   locate the shared PTP timer on PCIe bus 0.
+ - Rebase patch 6 due to the code base has been changed.
+ - Adjust the order of NETC_TMR_SYSCLK_133M definitions in patch 7.
+V1 link: https://lore.kernel.org/all/20261104092217.1730351-1-xiaoning.wang@oss.nxp.com/
+V2 link: https://lore.kernel.org/all/20261127094729.1061755-1-xiaoning.wang@oss.nxp.com/
+---
 
-diff --git a/drivers/power/supply/samsung-sdi-battery.c b/drivers/power/supply/samsung-sdi-battery.c
-index 33565002ee27..da283735df3b 100644
---- a/drivers/power/supply/samsung-sdi-battery.c
-+++ b/drivers/power/supply/samsung-sdi-battery.c
-@@ -659,6 +659,8 @@ static struct samsung_sdi_battery samsung_sdi_batteries[] = {
- 			.temp_alert_min = 0,
- 			.temp_alert_max = 40,
- 			.temp_max = 60,
-+			.temp_charge_min = -50,
-+			.temp_charge_max = 60,
- 			.resist_table = samsung_temp2res,
- 			.resist_table_size = ARRAY_SIZE(samsung_temp2res),
- 			/* If you have tables for more temperatures, add them */
-@@ -703,6 +705,8 @@ static struct samsung_sdi_battery samsung_sdi_batteries[] = {
- 			.temp_alert_min = 0,
- 			.temp_alert_max = 40,
- 			.temp_max = 47,
-+			.temp_charge_min = -30,
-+			.temp_charge_max = 47,
- 			.resist_table = samsung_temp2res,
- 			.resist_table_size = ARRAY_SIZE(samsung_temp2res),
- 			/* If you have tables for more temperatures, add them */
-@@ -747,6 +751,8 @@ static struct samsung_sdi_battery samsung_sdi_batteries[] = {
- 			.temp_alert_min = 0,
- 			.temp_alert_max = 43,
- 			.temp_max = 49,
-+			.temp_charge_min = -50,
-+			.temp_charge_max = 49,
- 			.resist_table = samsung_temp2res,
- 			.resist_table_size = ARRAY_SIZE(samsung_temp2res),
- 			/* If you have tables for more temperatures, add them */
-@@ -790,6 +796,8 @@ static struct samsung_sdi_battery samsung_sdi_batteries[] = {
- 			.temp_alert_min = 0,
- 			.temp_alert_max = 40,
- 			.temp_max = 60,
-+			.temp_charge_min = -50,
-+			.temp_charge_max = 60,
- 			.resist_table = samsung_temp2res,
- 			.resist_table_size = ARRAY_SIZE(samsung_temp2res),
- 			/* If you have tables for more temperatures, add them */
-@@ -835,6 +843,8 @@ static struct samsung_sdi_battery samsung_sdi_batteries[] = {
- 			.temp_alert_min = 0,
- 			.temp_alert_max = 40,
- 			.temp_max = 60,
-+			.temp_charge_min = -5,
-+			.temp_charge_max = 60,
- 			.resist_table = samsung_temp2res,
- 			.resist_table_size = ARRAY_SIZE(samsung_temp2res),
- 			/* If you have tables for more temperatures, add them */
-@@ -879,6 +889,8 @@ static struct samsung_sdi_battery samsung_sdi_batteries[] = {
- 			.temp_alert_min = 0,
- 			.temp_alert_max = 40,
- 			.temp_max = 60,
-+			.temp_charge_min = -5,
-+			.temp_charge_max = 60,
- 			.resist_table = samsung_temp2res,
- 			.resist_table_size = ARRAY_SIZE(samsung_temp2res),
- 			/* If you have tables for more temperatures, add them */
+Clark Wang (7):
+  dt-bindings: net: netc-blk-ctrl: add compatible string for i.MX952
+    platforms
+  net: enetc: netc-blk-ctrl: factor out common link MII protocol helpers
+  net: enetc: netc-blk-ctrl: share ENETC port MDIO PHY address config
+  net: enetc: add i.MX952 NETC blocks control support
+  net: enetc: look up VF ptp-timer from its PF device node
+  net: enetc: add i.MX952 ENETC support
+  ptp: netc: use 133MHz as the default reference clock rate for i.MX952
+
+ .../bindings/net/nxp,netc-blk-ctrl.yaml       |   1 +
+ drivers/net/ethernet/freescale/enetc/enetc.c  |  23 ++
+ .../ethernet/freescale/enetc/enetc_ethtool.c  |   4 +-
+ .../net/ethernet/freescale/enetc/enetc_hw.h   |   2 +
+ .../ethernet/freescale/enetc/netc_blk_ctrl.c  | 340 ++++++++++--------
+ drivers/ptp/ptp_netc.c                        |   7 +-
+ 6 files changed, 224 insertions(+), 153 deletions(-)
 
 -- 
-2.56.1
+2.43.0
 
