@@ -1,56 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796629125;
-	b=1At2Hnau6BM99u7ttfpymcFnhV85YazUVxBVjr67ixUUgMaZ9SsDriDMkclB2s9MI/e4
-	 0/BrC2NHiCUREagQmDE5KisVdfqI0ZehelfuOg3XFj3KckIWHAcvb35dHNkmiaE6Fsj1d
-	 F5FeumbE+6xwyzbhFZCBR2Xfdxzan1i9dHclaF/V1Y8vLu7MI/fW1JqU7h+/Uzey1OK65
-	 svuW4WFVV4cB10wGalVL8R0wK03L6YWI/Qj+jDaubchg2FSEW8X2kuFAabDwVcJzjXhi/
-	 nORoEa12XiS2ajhig4Kr30Nz87Ak+SKOA5N7MUlCtooDO87Gp2LwLSxcHC+ng9yUDfA==
+	t=1796629379;
+	b=H7lyJCYYFEn1sDCEUWYiCVJKYxxJ2Q5lT4G8hIP35GQv886NykhKaLpAHCSv/TG0VpmT
+	 Jxe36EAfZphe/MA/P4eCPjfStbv1eJAvOD8MHWCxgia9Jt/9ENhnK110TXnouTQgCwX21
+	 L0KsLgIT1fwl39H8LJvRV8JG1Ogh6tN9ujs2PanEOASnzINYjsBo2WWFVJHo+YkQwRyVS
+	 xAOMeA31+Avn+yRPlMUTs3FwQSmOA3KjKtmbqmCXkI7lGE6RefyPiIhKYVuC9l1lvf0D+
+	 1ycHXQx8YxjmewgU1z06ZSTzm3QQ9bS2nW+eSqMFDVYrBsp1nFImvclDxnTEoZNVCUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629125;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=S+yuLUeHZfyPACJf8FCCYFOLMqw8aDpWfTFpqETTyHg=;
-	b=GGQsL5+xCA4EuNoCPgCw2kuFb9Bct0IRc9RtW7HZtuNloh5sOwAm4m4TS8KDfYpgonAH
-	 GMOdzt5MPZIJtsUye46iBCWyCuu9eUAke04v1XFbW8YBrl5NvOL+Pjde2slrmF7fMoLJ+
-	 9ZScaCz62CwCf53gY8GBpkp7qxmt6ZERwbSFUptaRI6DjqPlwOlPa9QjntCdcT8zh+sTK
-	 xda1taGh85oqULG1ec1mPtqhxhdtWSWjmY97l3aqH3qDMwaO3W6+phVfnPgSU3u4uS3iK
-	 SsQzQIpCUgXJMKxTA0THD4WteXYvYHYwyjjqu4lrPwKvSgmcvyAB2DGG/99RG16JZuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629379;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4RgubPax3LUbI+Z9Y8hMIRhNQ88alES1p/q830Zy4FI=;
+	b=OvGL5b5qEqW6nPTrBPvJDzL5LWG10B7e1qKalrJrjDVaEDxoUKN26HicnwDaScscXcBi
+	 GLfZWHU2sY5n6Tj1afdniWul+XUHgWD2hNqhzUb/eeRsvZaDLSEGeTbHGmR9aFZQ+Fxk3
+	 Vu6rkab1H8tRO8fNdFLy+SJ7y9CDqv3OEZ4ACvkTC3MXKYnrJ7IdTQhBV8bgBSy+kuNpY
+	 F0yqSJjQRS8UXEXGEXeTqvQILu5idcbztgq5X0UxX3OraE2gul1uqwIo0/X92jbOp/1m3
+	 Ab2tZmrCb/Ka5eRxjp2EQnS37M1wMEtheOotIyRzKV9YblFJ/9Rf9Ro/zUHwKnm+Fmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUccU8Hm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkMtuVaV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F27606A31D;
-	Mon,  7 Dec 2026 07:38:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1EE1606A321;
+	Mon,  7 Dec 2026 07:42:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUccU8Hm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C82AB1F00936;
-	Mon,  7 Dec 2026 07:38:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkMtuVaV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D39101F00936;
+	Mon,  7 Dec 2026 07:42:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796629125;
-	bh=S+yuLUeHZfyPACJf8FCCYFOLMqw8aDpWfTFpqETTyHg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZUccU8HmHsl1KKK+muZj/iiUmAjEUjze2D7FyycOG5ty+YcH3Em67blEVLX5YfgR6
-	 8jW8kwDRxlreG9mfVI9N0i0SptYyC8Jm1VHR3jXF17jXwEPfVeRY9FaIb9Q0du+cUe
-	 mEtdtIZ+e+I8JcwcEl7oRptaX7MGcxDCvePjHcGdm3SWKC0vQ1IkKRlU3HBkBmSzBt
-	 GgMFQ1AzRSS/srUItw5MCrT6TG5P/ErVn+PjCj7H5Vwd94j3kOZh/I17LkULTydio8
-	 DDIb8eYXlDWMJrssB+5uTB0CyQQoFqMRSI4q1u1Ih0ktmHJCBq92tBmV0+GcH7DplU
-	 5E1piugarCOdA==
-Message-ID: <sashiko-outbox-253495@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] gpio: zynq: Skip register accesses of unused banks
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vasantha Likitha T" <vasanthalikitha.tandra@amd.com>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-gpio-versal2-v1-2-6339011e1fc5@amd.com>
-References: <20261207-gpio-versal2-v1-0-6339011e1fc5@amd.com>
- <20261207-gpio-versal2-v1-2-6339011e1fc5@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 07:38:44 +0000
+	s=k20260515; t=1796629379;
+	bh=4RgubPax3LUbI+Z9Y8hMIRhNQ88alES1p/q830Zy4FI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LkMtuVaVHa8ofnaLpEKL9sqoZA0NjBQ6plGMCDlvA4D6xtkKaH/wCkM39iFHwRBHk
+	 SKOU+dfko6IYp3S+PEqQN3+ChtMq+/nn7Y50olzNnyA7oskcFHVrxjyuSOyZdcyBST
+	 +LREMD7wcF9e9avJbvW1IhulJBd4KNI/yDwK7RmSzEVYQsTv+82elGOK0eQQDYImnW
+	 +3TYnxYZUEDb3Fr0PP88ZAiSdWWAzyGBTNGZM+3O8S+hZJxn4PCFOwRdauWS9D/E0x
+	 ec5d/qeUi1LU9epv+GosMUHSFgvfQk2jD45WjxHWK6uUEYZIjG3+x71MBwHf8vHcE3
+	 /oiMgCZMZzaBg==
+Date: Mon, 7 Dec 2026 07:42:56 +0000
+From: Yixun Lan <dlan@kernel.org>
+To: Guodong Xu <guodong.xu@oss.qualcomm.com>
+Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Anup Patel <anup@brainfault.org>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC] riscv: dts: spacemit: k3: Disable the ACLINT SSWI
+ node
+Message-ID: <20261207074256-GKA170650@kernel.org>
+References: <20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com>
+ <DNCX31CXPHLC.37WA7PGMYW1Q4@pigmoral.tech>
+ <dae3d6cf369264b2aff9defe3089cb0b.guodong.xu@oss.qualcomm.com>
+ <20261207072305-GKD107080@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,43 +66,24 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261207072305-GKD107080@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] gpio: zynq: duplicate bank-skipping logic alongside
-  GPIO_QUIRK_VERSAL
---
+On 07:23 Mon 07 Dec     , Yixun Lan wrote:
+> hi Guodong,
+> 
+..
+> > >> +			status = "disabled";
+> I'd suggest to set as "reserved" status which mean it should not be enabled,
+> and can you add a brief comment for it? To let people know why we are doing 
+> like this
+> 
+> This approach could also apply to aclint_mswi and aclint_mtimer, which are
+> not used.
+> 
+Correct myself, aclint_mtimer is still used by opensbi, so keep it.
 
-commit 6037bad498737d8fc6a217b8c0335b2f19e59f7a
-Author: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
-
-gpio: zynq: Skip register accesses of unused banks
-
-This commit adds GPIO_QUIRK_SPARSE_BANKS and zynq_gpio_bank_used() so
-bank-iteration loops skip unused banks with empty pin ranges.
-
-> diff --git a/drivers/gpio/gpio-zynq.c b/drivers/gpio/gpio-zynq.c
-> index 365c4fcf6d025..78c99dc35c635 100644
-> --- a/drivers/gpio/gpio-zynq.c
-> +++ b/drivers/gpio/gpio-zynq.c
-> @@ -101,6 +101,7 @@
->  #define ZYNQ_GPIO_QUIRK_IS_ZYNQ	BIT(0)
->  #define GPIO_QUIRK_DATA_RO_BUG	BIT(1)
->  #define GPIO_QUIRK_VERSAL	BIT(2)
-> +#define GPIO_QUIRK_SPARSE_BANKS	BIT(3)
-
-[Severity: Low]
-Can GPIO_QUIRK_SPARSE_BANKS replace GPIO_QUIRK_VERSAL instead of keeping
-both bank-skipping mechanisms in all five bank loops?
-
-versal_gpio_def is the only user of GPIO_QUIRK_VERSAL, and its unused banks
-1 and 2 are already zero-initialized while banks 0 and 3 have
-bank_max > bank_min.
-
-Switching versal_gpio_def to GPIO_QUIRK_SPARSE_BANKS visits the exact same
-banks (0 and 3) without affecting pmc_gpio_def, allowing GPIO_QUIRK_VERSAL
-and VERSAL_UNUSED_BANKS to be removed from all five loops.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-gpio-versa=
-l2-v1-0-6339011e1fc5@amd.com?part=3D2
+-- 
+Yixun Lan (dlan)
