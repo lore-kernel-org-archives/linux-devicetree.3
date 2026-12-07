@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621137;
-	b=QpkjVcr6gflE82++pcn0Xlgb6R/Yn87o9BEWw522b3vsU/ewPFuN5sRM9sgivFZbHsNZ
-	 YabrrkqvS5Etsz8HaSSX2BwKfqPb2ny/HZGf879Y0KEdSL0vlHMWRMSfIumnkMvYaKq6J
-	 a7mjgnBUCJFUrw19k2BePjvMZPwZzDX0Qoevuc6zslvGMmoC0KNcjp0efILKlYH3vKrkf
-	 LtcUik+MohiSq62yODbT2wTJZb9nEBnENAlL34RMLOca5pL0wUXgJzrus6Sb7jA6F9pvk
-	 04pwuPLFr5+2vCc8CZx0jpOfnqmUnNcVWmLWlzef7gUTtJzNQT3k2F0D+EwZTsU+3MQ==
+	t=1796621148;
+	b=5XaXffPGgvZqRhfz/3vhqUv3m6y431JLUJhP0tME/DPUYvSVWhLFsuvMVstCe9lk6wCm
+	 BS2k+OnW4X+HgXHSthC/u3c9mVcLFz3no/EQ0ogi8fWOJ1dkSwpXO82PAZugCJfJp84kY
+	 u48JCRm6gHLN76yF4PAMDu6jr/Y4UAZnLOXlHrOjh+V3HBEuvMIwaurYxJgoKKe7t0uvK
+	 QfPc3oGigogSxKGVb0oJPyHQz89bDB26FL/b/xdghFEuS/6WbzkyQJlE3udnG8o6Uq/zg
+	 L2Gq9sX//Bpna9HYYAm/m8VaPmOvroxjrXMEDmg/vew/wrGkM8kSk7gWj6EC0rZdPZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621148;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=VfS9aXneIJsBAXVSNMQ2epfne0wfe1hleLEGLNxyRiU=;
-	b=yeOXiRl6CFSCv/AmM0enBiCVa5ykxfg5/SyB3W7r4i8fdb9xkNR1szw6uh7ntNguIfhe
-	 1rZi5zl1qk6JvtAxk2cu7FrDOJWySg9M+/Pe1xchsU4qGxhKrJ1vgXV+aZtwiBF/fSMaE
-	 cflbdd51eb61izaijxVcKJEsWDFQ+S3wT/ja7cI/+2281asbqPe52A9mXdIZD/24DzUrE
-	 e8+msW0SY1xeco8lK5D9FWdWbdSuNUYV1u00EOVZKX+RdjKhCqumqOGaaVU+KJfmyCgrQ
-	 yLOXUoTO0hEfduAvoe4v74ypsOYwPpshRS4KTSNRxNlPTUnJyJmvtzfFQXpqaAS42fw==
+	bh=EqkKYe1/tTDMLnmzw8Qwjv/NSSNMH/ILuwYl0C9hagw=;
+	b=aUhGyBJHI0NS+E9th6I8dtpOImc1kmFhvVjKmBaDE1cnjqdvbNhEu6k8OvRINrGcopf+
+	 Lv3PLKpyQ3h7Ff+GYi/B746ThSGQ4tXNp7kpEhxg2Mgh+Yn5+WDYMJQlqDfX3JHErJAOZ
+	 xGTHIEixCchgKHdKUwIxdv5od86A6I2W4jfJ03aYpgGvRLfrGBVe9QMHJYxzDk7rGu//x
+	 trj3rK+Vwc2KCTsYexVbWK7lUKbi/8pXkwt37Ou7katutouc2CAC41LMwXY0/ibCKJC39
+	 pBYmSY/GxXF5LqPDmW4HA6Gy7JG+vRBylLJ76TqavaWIfR5U0PliTRlzwQvyLDAL0ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYnJ6Ydy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZ0K9Bwr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A554B606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 05:25:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA8FE606A31D;
+	Mon,  7 Dec 2026 05:25:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYnJ6Ydy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26B8B1F0093B;
-	Mon,  7 Dec 2026 05:25:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZ0K9Bwr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F318E1F0093B;
+	Mon,  7 Dec 2026 05:25:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796621137;
-	bh=VfS9aXneIJsBAXVSNMQ2epfne0wfe1hleLEGLNxyRiU=;
+	s=k20260515; t=1796621148;
+	bh=EqkKYe1/tTDMLnmzw8Qwjv/NSSNMH/ILuwYl0C9hagw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nYnJ6YdyQUL8R+kfqvzD8yV0H3DMmFQCJW19g3Q7+7oPhM7R60hL/6zUpyVfBkxJ4
-	 YwCcMgj4oeqBKMYYZXrcJXrDwUs3BLDQT+/TAjgwlInsBObH442fzGqg/qkT6ZAy4p
-	 VzC8+W560ICLBprBP4wQeULtN4uMOlIjropZLvwkOjdCH05PWPoSV+bWJfjWVymzgC
-	 Gf8nhpn01MCG+hJuGoXxQENjXM6Ezv3B6kOtrKT+gEUy72ax4rEbfAtgSFoPLcmngN
-	 K2hO0plkt6x+5fj/ZNx5dQ9MsK9MFVgIoAmRv2JoclywJf4Fx6UaMrZtw4i9q0ZfK+
-	 HoMcNGvtVW8Aw==
-Message-ID: <sashiko-outbox-253352@kernel.org>
+	b=nZ0K9BwrmpJz0QseP5UEta9sQB0FcVn34/cLOwX7JZR5R9uJaUhv8bk4r50EaoMnt
+	 5uGsDPAJBiTuxYoB85csnvsrrTgpB5KoWNSW/hV6EQpd02M6WRIhCXb7pG6QZRWS25
+	 iTqOEZvbbEZ5BxiFzO8e/AC+VjZ3xkXtzrie49ww5NYBUDZztcXkdSIYIJbiKtws+2
+	 167yUNMeMFdLaheXeGSN/K/s93d7RXh9gyA70uEqFDD9ndhWMW0e6UOgytAuifuVCt
+	 JeBHPc6yvHAdbCBhgsWW4SnZlWMUblcE5/3ASwPrQSQcgvnIzT0Md1K/dFjYbAhSPt
+	 73mErRpseD2Dg==
+Message-ID: <sashiko-outbox-253354@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/8] drm/msm/hdmi: Split PHY init from power up
+Subject: Re: [PATCH v8 4/4] rtc: pcf8525: Add temperature sensor support via
+ hwmon
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261207-drm-msm-hdmi-eliza-v2-3-844fad3d958d@oss.qualcomm.com>
-References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
- <20261207-drm-msm-hdmi-eliza-v2-3-844fad3d958d@oss.qualcomm.com>
+To: "Shiv Prakash Gupta" <shivprakash.gupta@nxp.com>, linux-rtc@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261207051209.1600357-5-shivprakash.gupta@nxp.com>
+References: <20261207051209.1600357-1-shivprakash.gupta@nxp.com>
+ <20261207051209.1600357-5-shivprakash.gupta@nxp.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 05:25:36 +0000
+Date: Mon, 07 Dec 2026 05:25:47 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,160 +63,156 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] drm/msm/hdmi: unbalanced clk and PHY deinit in
-  atomic_post_disable()
-- [Medium] drm/msm/hdmi: incomplete audio teardown and power_off() order
-  on clk error
-- [Medium] drm/msm/hdmi: err_clk_prepare skips audio cleanup and
-  busy-waits 20ms
-- [Medium] drm/msm/hdmi: unlocked PHY/clk setup and error path race with
-  HPD
+- [Medium] rtc: pcf8525: unsynchronized hwmon accesses race with
+  pcf8525_otp_refresh()
+- [Medium] rtc: pcf8525: pcf8525_otp_refresh() races with watchdog, ts,
+  and IRQ accesses
+- [Low] rtc: pcf8525: wrong hwmon sysfs attribute name in Kconfig help
+- [Low] rtc: pcf8525: signed overflow and wrong TCR in
+  pcf8525_hwmon_write_interval()
 --
 
-commit 86892c34f188ad6af13ebd5d7874064d19bec8f3
-Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+commit b9cb0bea3efe4f06084c50daa8f34e546757de19
+Author: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
 
-drm/msm/hdmi: Split PHY init from power up
+rtc: pcf8525: Add temperature sensor support via hwmon
 
-This commit separates runtime PM power-on from extp_clk preparation in
-the MSM HDMI bridge driver and adds init/deinit callbacks to struct
-hdmi_phy_cfg so PHY initialization can run before configuring pixel
-clocks.
+This commit exposes the PCF8525 on-chip temperature sensor and its
+programmable measurement interval through the hwmon subsystem under
+CONFIG_RTC_DRV_PCF8525_HWMON.
 
-> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c b/drivers/gpu/drm/msm=
-/hdmi/hdmi_bridge.c
-> index 49587927e8a56..760d4721b2015 100644
-> --- a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
-> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
+> diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
+> index 68b17ad29ed40..d5c3468e98678 100644
+> --- a/drivers/rtc/Kconfig
+> +++ b/drivers/rtc/Kconfig
+> @@ -537,6 +537,16 @@ config RTC_DRV_PCF8525
+>  	  This driver can also be built as a module. If so, the module
+>  	  will be called rtc-pcf8525.
+> =20
+> +config RTC_DRV_PCF8525_HWMON
+> +	bool "HWMON support for NXP PCF8525"
+> +	depends on RTC_DRV_PCF8525 && HWMON && !(RTC_DRV_PCF8525=3Dy && HWMON=
+=3Dm)
+> +	default y
+> +	help
+> +	  Say Y here to expose the PCF8525 on-chip temperature sensor
+> +	  through the hwmon interface (temp1_input in millidegrees Celsius).
+> +	  The sensor resolution is 1 degree C.  The measurement interval is
+> +	  programmable from 1 to 32 minutes via hwmon chip_update_interval.
 
+[Severity: Low]
+Should this say update_interval instead of chip_update_interval?
+
+hwmon_chip_attrs in drivers/hwmon/hwmon.c exposes hwmon_chip_update_interval
+to userspace as update_interval, so chip_update_interval names a sysfs
+attribute that does not exist.
+
+> diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
+> index f85103529c9c0..48bb48c9e38f8 100644
+> --- a/drivers/rtc/rtc-pcf8525.c
+> +++ b/drivers/rtc/rtc-pcf8525.c
 [ ... ]
-
-> @@ -312,12 +321,33 @@ static void msm_hdmi_bridge_atomic_pre_enable(struc=
-t drm_bridge *bridge,
-> =20
->  	drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
-> =20
-> -	msm_hdmi_phy_powerup(phy, hdmi->pixclock);
-> +	msm_hdmi_phy_init(phy, hdmi->pixclock);
-> +	/*
-> +	 * Re-parent clocks and set rates once phy is properly initialized.
-> +	 * OTOH, TX DATA on the phy should not be enabled before clocks are
-> +	 * configured.
-> +	 */
-> +	if (msm_hdmi_clk_prepare(bridge))
-> +		goto err_clk_prepare;
-
-[Severity: Medium]
-Can msm_hdmi_phy_init() and msm_hdmi_clk_prepare() race with
-msm_hdmi_hpd_enable() now that they run outside hdmi->state_mutex?
-
-Previously, clk_set_rate() and clk_prepare_enable() on hdmi->extp_clk
-ran inside msm_hdmi_power_on() under hdmi->state_mutex.  In a
-nonblocking atomic modeset commit, msm_hdmi_bridge_atomic_pre_enable()
-executes in commit_work without modeset locks, while
-drm_helper_probe_single_connector_modes() -> msm_hdmi_hpd_enable() can
-run concurrently:
-
-CPU0                                    CPU1
-msm_hdmi_bridge_atomic_pre_enable()
-  mutex_lock(&hdmi->state_mutex)
-  hdmi->power_on =3D true
-  mutex_unlock(&hdmi->state_mutex)
-  msm_hdmi_phy_init(phy, ...)
-                                        msm_hdmi_hpd_enable()
-                                          mutex_lock(&hdmi->state_mutex)
-  msm_hdmi_clk_prepare(bridge)
-                                          msm_hdmi_phy_reset(hdmi)
-                                            <-- PHY/PLL reset mid-setup
-
-Because msm_hdmi_hpd_enable() asserts the PHY and PLL software reset for
-100 ms, this can corrupt PHY/PLL configuration during bring-up.
-
-Similarly, if msm_hdmi_hpd_disable() runs in this unlocked window before
-msm_hdmi_clk_prepare() fails, it observes hdmi->power_on =3D=3D true and
-leaves REG_HDMI_CTRL enabled; err_clk_prepare then clears hdmi->power_on
-and drops runtime PM without calling msm_hdmi_set_mode(hdmi,
-hdmi->hpd_enabled), leaving REG_HDMI_CTRL enabled.
-
-> +	msm_hdmi_phy_powerup(phy, hdmi->pixclock);
->  	msm_hdmi_set_mode(hdmi, true);
-> =20
->  	if (hdmi->hdcp_ctrl)
->  		msm_hdmi_hdcp_on(hdmi->hdcp_ctrl);
-> +
-> +	return;
-> +
-> +err_clk_prepare:
-> +	msm_hdmi_phy_deinit(phy);
-> +	mutex_lock(&hdmi->state_mutex);
-> +
-> +	if (hdmi->power_on) {
-> +		power_off(bridge);
-> +		hdmi->power_on =3D false;
-> +		msm_hdmi_phy_resource_disable(phy);
-> +	}
-> +	mutex_unlock(&hdmi->state_mutex);
+> @@ -241,6 +246,146 @@ static int pcf8525_rtc_set_offset(struct device *de=
+v, long offset)
+>  				 buf, sizeof(buf));
 >  }
-
-[Severity: Medium]
-Does err_clk_prepare leave HDMI audio enabled and call power_off()
-before clearing hdmi->power_on?
-
-msm_hdmi_audio_update(hdmi) was already called earlier while
-hdmi->power_on was true, enabling the audio engine and audio FIFO
-interrupts.  Clearing hdmi->power_on =3D false here without calling
-msm_hdmi_audio_update(hdmi) also causes the subsequent
-msm_hdmi_bridge_atomic_post_disable() to skip audio teardown.
-
-Calling power_off(bridge) before setting hdmi->power_on =3D false also
-leaves hdmi->power_on true while runtime PM is dropped, letting
-concurrent ALSA callbacks access powered-off registers.  Clearing
-hdmi->power_on and calling msm_hdmi_audio_update(hdmi) before
-power_off(bridge) would match msm_hdmi_bridge_atomic_post_disable()
-after 0499f0576e44 ("drm/msm/hdmi_bridge: Correct poweroff/audio cleanup
-order in post_disable").
-
-[Severity: Medium]
-Is calling power_off(bridge) here necessary when neither
-msm_hdmi_phy_powerup() nor msm_hdmi_set_mode(hdmi, true) has run?
-
-power_off() executes a 20 ms mdelay(16 + 4) busy-wait intended to wait
-for a final vblank before calling pm_runtime_put().  Before this patch,
-an extp_clk enable failure called pm_runtime_put() directly without
-busy-waiting under hdmi->state_mutex or enabling HDMI audio.
-
+> =20
+> +static const int pcf8525_hwmon_interval_ms[] =3D {
+> +	32 * 60 * 1000,
+> +	16 * 60 * 1000,
+> +	8 * 60 * 1000,
+> +	4 * 60 * 1000,
+> +	2 * 60 * 1000,
+> +	60 * 1000,
+> +};
 [ ... ]
+> +static int pcf8525_hwmon_write_interval(struct pcf8525 *pcf8525, long va=
+l)
+> +{
+> +	unsigned int tcr;
+> +
+> +	tcr =3D find_closest_descending(val, pcf8525_hwmon_interval_ms,
+> +				      ARRAY_SIZE(pcf8525_hwmon_interval_ms));
 
-> @@ -337,6 +367,8 @@ static void msm_hdmi_bridge_atomic_post_disable(struc=
-t drm_bridge *bridge,
->  	msm_hdmi_set_mode(hdmi, hdmi->hpd_enabled);
-> =20
->  	msm_hdmi_phy_powerdown(phy);
-> +	msm_hdmi_clk_unprepare(bridge);
-> +	msm_hdmi_phy_deinit(phy);
-> =20
->  	if (hdmi->power_on) {
->  		hdmi->power_on =3D false;
+[Severity: Low]
+Can an extreme negative value written to update_interval overflow signed
+arithmetic in find_closest_descending() and pick the wrong TCR value?
+
+hwmon_attr_store() parses the sysfs input with kstrtol() and passes any
+signed long straight through.  When val is in [LONG_MIN, LONG_MIN + 120000],
+the signed subtraction __fc_a[__fc_i - 1] - __fc_x (120000 - val) in
+find_closest_descending() overflows, wrapping to a negative value so
+__fc_right < __fc_left evaluates true and selects TCR 4 (2 minutes) instead
+of TCR 5 (1 minute), while triggering UBSAN signed-integer-overflow.
+
+Clamping val with clamp_val() to the supported range (or rejecting negative
+values with -EINVAL) before calling find_closest_descending() avoids both.
+
+> +	return regmap_update_bits(pcf8525->regmap, PCF8525_REG_CLKOUT,
+> +				  PCF8525_CLKOUT_TCR_MASK,
+> +				  FIELD_PREP(PCF8525_CLKOUT_TCR_MASK, tcr));
+> +}
 
 [Severity: Medium]
-Can msm_hdmi_clk_unprepare() and msm_hdmi_phy_deinit() run unbalanced
-here when msm_hdmi_bridge_atomic_pre_enable() failed earlier?
+Can concurrent hwmon accesses race with pcf8525_otp_refresh() and break OTP
+refresh?
 
-Since atomic_pre_enable returns void, DRM core still calls
-msm_hdmi_bridge_atomic_post_disable() on teardown even if
-msm_hdmi_bridge_atomic_pre_enable() aborted in
-msm_hdmi_phy_resource_enable(), msm_hdmi_power_on(), or
-msm_hdmi_clk_prepare().  In those cases hdmi->power_on is false,
-hdmi->extp_clk was never enabled, and PHY resources are already disabled
-(with err_clk_prepare having already called msm_hdmi_phy_deinit()).
+pcf8525_set_time() calls pcf8525_otp_refresh() under rtc->ops_lock, which
+toggles PCF8525_CLKOUT_OTPR and sleeps 100 ms while the chip must not be
+accessed.  hwmon callbacks only hold hwdev->lock, so nothing serializes them
+against that window:
 
-Running these calls outside if (hdmi->power_on) underflows
-hdmi->extp_clk with clk_disable_unprepare() warnings and invokes
-msm_hdmi_phy_deinit() on an unpowered PHY.  Moving
-msm_hdmi_phy_powerdown(), msm_hdmi_clk_unprepare(), and
-msm_hdmi_phy_deinit() inside if (hdmi->power_on) would keep teardown
-balanced.
+CPU0                                 CPU1
+rtc_set_time()
+  mutex_lock(&rtc->ops_lock)
+  pcf8525_set_time()
+    pcf8525_otp_refresh()
+      regmap_clear_bits(...OTPR)
+      regmap_set_bits(...OTPR)
+      msleep(100)
+                                     hwmon_attr_store()
+                                       mutex_lock(&hwdev->lock)
+                                       pcf8525_hwmon_write_interval()
+                                         regmap_update_bits(CLKOUT, ...)
+                                           <-- I2C access during refresh;
+                                               can write back OTPR=3D0
+      regmap_read(CLKOUT, &val)
+        !(val & OTPR) -> -ETIMEDOUT
+
+Because PCF8525_REG_CLKOUT is uncached and shares its byte with
+PCF8525_CLKOUT_OTPR, a concurrent update_interval write can disturb OTP
+refresh or write back a cleared OTPR bit, causing pcf8525_set_time() to fail
+with -ETIMEDOUT.
+
+The world-readable temp1_input and update_interval reads in
+pcf8525_hwmon_read() can likewise issue I2C transfers during the 100 ms
+window.
+
+In pcf8525_probe(), pcf8525_hwmon_register() also writes PCF8525_REG_CTRL5
+after devm_rtc_register_device() has exposed the RTC, allowing that write to
+race with an immediate RTC_SET_TIME.
+
+[Severity: Medium]
+Can watchdog, timestamp sysfs, and threaded IRQ paths also access the chip
+during the 100 ms OTP refresh window?
+
+The same locking gap exists for the non-RTC paths added earlier in this
+series in commit "rtc: pcf8525: Add NXP PCF8525 RTC driver" and commit
+"rtc: pcf8525: Add watchdog support".  pcf8525_otp_refresh() only runs under
+rtc->ops_lock while regmap's mutex is dropped across msleep():
+
+drivers/rtc/rtc-pcf8525.c:pcf8525_otp_refresh() {
+    ...
+	/* The OTP refresh needs up to 100 ms; do not access the chip meanwhile. */
+	msleep(PCF8525_OTP_REFRESH_MS);
+    ...
+}
+
+Because the watchdog callbacks, timestamp sysfs handlers, and threaded IRQ
+handlers (pcf8525_irq() and pcf8525_wdt_irq()) do not share a chip-wide lock
+with pcf8525_otp_refresh(), any of them can issue I2C transfers during the
+refresh window and interfere with OTP refresh or trigger -ETIMEDOUT.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-drm-msm-hd=
-mi-eliza-v2-0-844fad3d958d@oss.qualcomm.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207051209.1600=
+357-1-shivprakash.gupta@nxp.com?part=3D4
