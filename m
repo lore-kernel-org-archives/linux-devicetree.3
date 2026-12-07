@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652840;
-	b=HAYyNol4cXwVuNWPak+Wf7f0eXIhetGc0HZUH4FQYXFJ8t0D1rmU+Soa0u44zitIspd3
-	 POncLFMZFp+KDZbhOfPTCYRp6KEdwwsL2Dyk0bJrv7dQCoWtZNDG6sddsSUwLHgSNbMI8
-	 pNPdxKYAXKuJA69p6c5+clhkS/stFCFswxLn30/8c5VQJy1wehUw4mnXK+OeYZOmoh5la
-	 p1I8Iwvf1A/mTmh3wOX5qUTZ0cNBx6jetcbNVOJd0kW7y1smMx1HajXLHBmMgYF/0UmlM
-	 TR0TiDUf7rd/NZfcYq9gQZAFUP4V4BRKuiM0suM+kaGd+NofDLeNJwcxtt/gB8a2Vow==
+	t=1796652874;
+	b=yOTUd8gDWB4VjA4ysOO11QTEwkbtemudE4rADskMA6RHY2OPF0Vl09lggQ6tOTEkrXpV
+	 pi2kBIAQSEj0A7arHuTirmtdxNZefhmu40B0DnW/DkfzniugKs4SlohIiAuBLSL56UJSc
+	 +uP28Y4E1T1SDuPDzyVL97CoMIA8asZTW8TOJ2sgeNLXV2OIpHuVSssNY1u2PJIIwpZZR
+	 7h5Sd/YqiLVqxhRI1s3ouuObdx6HuarwRAigcQaGkVZVVESDrSjicNrHSAdmHO54sC6mA
+	 PhYAgIGl0j9db5hUmAxTzIb6jtvnBrfkIzKr19tnmUVwZsZp0n+vx8nf6udUaPbE1Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652840;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=OgaGfSYMnkLyxlC3+gdYCplN0x5ZPmUfkNCeBNTFf+s=;
-	b=ltQRAN9WnqVg9OHm47TQ2uW9Ub9m1zuhmLMxkUR30EcpQ8sWVlZNC4vaUJDIz2PEgTMs
-	 SGvKaB0UzhOxQBVp3bm4RBmMOGMdik/tbPB0+T2Plg46Id4CjVeZNbFYJ+5cIuazzA/Xn
-	 nGcQdNm3vE6nz0hIhC7RPgpecsPeWnZjcyMnuqwbW54LxHFZc61TfYbcUUOIf+6jwN1Ek
-	 juLqKLtB89yZUaCUztErXOgxsBShR9uVf6nJATa23B8zbfms9ze5jvfKl8zIpMy3grAp7
-	 1exnZlnX8tAmKgugAIO6wkfCn3nBDy2YsAbxl46DedmJUFLovmYuwzNxWcSPxaQr5ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652874;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Na9iYMzdZg9ljLm/3lx78/0kNKC+v/Wzgs+VDKX8Bxs=;
+	b=PfG0jQXTgteC3ziFoQAOD2wSmbZ5NHSSCCFk0gaeRNRbpw3Q+RUTxV+h3hGVRLY0umwV
+	 WWnzODvg6IbN9IAQZB9Oq97YkEdyIcZY2zYX28Gi/cjbHivszx0S7GzihFD+4TDO1UGEV
+	 AZ3A3p1FVPBV4YkAsv9hUeng5unwoQRmyEXpnANUehnjBNrjPdeptLDEBrRDkYarKYvZR
+	 D7lilxOSfEdxy1NbuTDtt9rsAZbOyZgON84Ly+k7hJKTUsuLd7UbXQJGiMpCJEABXujwz
+	 Z+C+VttTYl1Rfo9OxEkX+w9fw9FzB45oqzy3E1H6Yb9j3rRJy+kv/gnHudIrN5Rjv8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=j5wqv2JG;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vl7fRmIe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67AA9606A330;
-	Mon,  7 Dec 2026 14:13:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67AA9606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 142F5606A31D;
+	Mon,  7 Dec 2026 14:14:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=j5wqv2JG
-Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
-	by mail11.truemail.it (Postfix) with ESMTPA id B2F751FC02;
-	Mon,  7 Dec 2026 15:13:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1796652837;
-	bh=OgaGfSYMnkLyxlC3+gdYCplN0x5ZPmUfkNCeBNTFf+s=; h=From:To:Subject;
-	b=j5wqv2JG6T5vfViokUu4oBlfKgYbotvUWM3N09iWNBRDDHsF2fWIx4NiFbfUqkxPv
-	 gHli36O2NYb3kHcGYWDQVY276i0eJzIxfnhDo7NhRlPgWyms3xi0roAFXIWO9FbjRR
-	 gqkN/RrpW5jI4Cfkd3lPNM7Y7gDSm9vh3hSfHmXaxyeL6FXvgV4HQd0SHfF542eJRh
-	 zHWzCf8HrVOXuXQur6NDe6T+bas4oWA9+6qSeKaAjaYNSsSTw9FqkmXsWEHYmPscmy
-	 w1XCMUUDADoGrZtBG1l7zD1+pvmnN45MdSVdQuM4jgv4xjr7NMbseekz18DXtzOqxi
-	 7LVib5dMbwQQQ==
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Francesco Dolcini <francesco.dolcini@toradex.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>
-Cc: linux-bsp@toradex.com,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ARM: dts: imx7-colibri: fix UART_A CTS/RTS SODIMM pin comments
-Date: Mon,  7 Dec 2026 15:13:38 +0100
-Message-ID: <20261207141340.300206-1-francesco@dolcini.it>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vl7fRmIe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AF151F0093B;
+	Mon,  7 Dec 2026 14:14:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796652873;
+	bh=Na9iYMzdZg9ljLm/3lx78/0kNKC+v/Wzgs+VDKX8Bxs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Vl7fRmIeYQiACbto8yHsWol2M1eDfUzGsJcmij2wSbtuq0JOn9jpPrj8gWHDTGtwQ
+	 PZrPRUKiA5jcrYQ1dra1b/mWznyV15h4XNb5bfz2vLShWvQQBF4LPG0vgyH5P4nkJQ
+	 k+BNw+z6W4FfA6WzVRSECpqrLiFLwJ3DdrkDKvvZs+BfgjTC3GtN2/Sowi/t6yNZ6S
+	 KsWqQ15cKmvhqET522F/iJHuA8Ajx7cLRHa+voVF/SRhFiNqbP3t0rDQYK5uCj/hv1
+	 bAdtty+1aH3quoOjIXIl9howaHuJEJ34iV+oDE7z/gZGbrrxjJc1Ck0Qmn7jRdbtm5
+	 3lA2RgL8EbFDA==
+Message-ID: <sashiko-outbox-254216@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 07/10] power: axp20x_battery: Add support for AXP192
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TW9sbsOhciBNw6F0w6k=?= <r4nd3l8888@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
+In-Reply-To: <20261207-axp192-v8-7-26fc6a4890b4@gmail.com>
+References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
+ <20261207-axp192-v8-7-26fc6a4890b4@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 14:14:33 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,39 +59,59 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Francesco Dolcini <francesco.dolcini@toradex.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] power: supply: axp192_batt_ps_desc uses inconsistent sysfs name
+  axp192-battery
+--
 
-The pinctrl_uart1 comments have SODIMM 25 and SODIMM 27 swapped.
+commit 27ceb7ccb31b62d44fadad395caa0099ce18c631
+Author: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
 
-UART_A RTS is on SODIMM 27, connected to ball D8 (SAI2_TXC, muxed as
-UART1_DTE_CTS, which is the output in DTE mode). UART_A CTS is on SODIMM
-25, connected to ball D9 (SAI2_TXFS, muxed as UART1_DTE_RTS). The gpio6
-gpio-line-names already match this.
+power: axp20x_battery: Add support for AXP192
 
-Fixes: 12c8aa9b8d41 ("ARM: dts: imx7-colibri: add clarifying comments")
-Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
----
- arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This commit adds battery charger support for the X-Powers AXP192 PMIC to
+the axp20x_battery driver, using a dedicated property list without
+capacity reporting and a constant charge current lookup table.
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi b/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
-index bd66745312a0..ad192d6701aa 100644
---- a/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
-@@ -943,8 +943,8 @@ MX7D_PAD_GPIO1_IO11__PWM4_OUT		0x79 /* SODIMM 67 */
- 
- 	pinctrl_uart1: uart1grp {
- 		fsl,pins = <
--			MX7D_PAD_SAI2_TX_BCLK__UART1_DTE_CTS	0x79 /* SODIMM 25 */
--			MX7D_PAD_SAI2_TX_SYNC__UART1_DTE_RTS	0x79 /* SODIMM 27 */
-+			MX7D_PAD_SAI2_TX_BCLK__UART1_DTE_CTS	0x79 /* SODIMM 27 */
-+			MX7D_PAD_SAI2_TX_SYNC__UART1_DTE_RTS	0x79 /* SODIMM 25 */
- 			MX7D_PAD_UART1_RX_DATA__UART1_DTE_TX	0x79 /* SODIMM 35 */
- 			MX7D_PAD_UART1_TX_DATA__UART1_DTE_RX	0x79 /* SODIMM 33 */
- 		>;
--- 
-2.47.3
+> diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply=
+/axp20x_battery.c
+> index c412d3a7c34d8..223ad8072579a 100644
+> --- a/drivers/power/supply/axp20x_battery.c
+> +++ b/drivers/power/supply/axp20x_battery.c
+> @@ -972,6 +972,29 @@ static int axp717_battery_prop_writeable(struct powe=
+r_supply *psy,
 
+[ ... ]
+
+> +static const struct power_supply_desc axp192_batt_ps_desc =3D {
+> +	.name =3D "axp192-battery",
+> +	.type =3D POWER_SUPPLY_TYPE_BATTERY,
+> +	.properties =3D axp192_battery_props,
+> +	.num_properties =3D ARRAY_SIZE(axp192_battery_props),
+> +	.property_is_writeable =3D axp20x_battery_prop_writeable,
+> +	.get_property =3D axp20x_battery_get_prop,
+> +	.set_property =3D axp20x_battery_set_prop,
+> +};
+> +
+>  static const struct power_supply_desc axp209_batt_ps_desc =3D {
+>  	.name =3D "axp20x-battery",
+
+[Severity: Low]
+Should axp192_batt_ps_desc use "axp20x-battery" for .name instead of
+"axp192-battery"?
+
+Every other descriptor in this driver (axp209_batt_ps_desc and
+axp717_batt_ps_desc) uses "axp20x-battery", and sibling AXP192 power
+supplies keep the "axp20x-*" sysfs naming (axp20x-usb in
+axp20x_usb_power.c and axp20x-ac in drivers/mfd/axp20x.c).
+
+Using "axp192-battery" creates an inconsistent sysfs ABI name under
+/sys/class/power_supply/.  It also prevents reusing axp209_batt_ps_desc
+in commit "power: axp20x_battery: Estimate AXP192 capacity from the OCV
+table", where .name becomes the only difference between the two.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-axp192-v8-=
+0-26fc6a4890b4@gmail.com?part=3D7
