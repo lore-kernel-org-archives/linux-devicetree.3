@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612891;
-	b=oCD8EWYhGE2HG2/o9GVDYG9gvOxkaIRM1LrG2sU/vayOdbl8EG6KV+DfiP579Vnwulw2
-	 5szcSRXivbcXJYD/3ABlSG84dAuQiItwbk1yCWIouKwJteeNV4ISB+TVht0+xDjMLq5YH
-	 C+IjV0FGs3U72k9IJiwAHJkGTlOnh7MHMNI3OMzSehGWdkSolYlF2z68u5nIhUxbyuJgJ
-	 qgZ5oslFBHRU4rOhdsM4ioNeymYgSoc4SVqhEF+3e1Q7bPfmW9rlVaqIvni5Fh2arwslF
-	 Gl95zDfuPTtuhZTAgP78l3io50ms0oTgTjUKsyQklEGA06SsF+/bWlcpF/Rf6q0s4jw==
+	t=1796613555;
+	b=zaxT/TxJ4aElA0xfb3dWNWcVavmJTG/PGPRRfhuSZ2xdrLXoedKKxQiolcAz7jy8EqAD
+	 t9SsnbSi+tzrMkaHe9ByEeFZRr/fp7HctS2nSmJvRCNF3QuDu2xUOT8rKsdZVKCAfJ0T/
+	 a0iQJAf74lZzgZgsPzxCpj8XQVHdfTERCMWkcPsuEkG5mgOmosoiomDa457BVajT2tt3H
+	 yqwovcSzWwFlp9zBhmXOP6RsXdfg3TkLg4gc6aDJnNzFn0d4x/+Tp+LjBDSgmGKf0a/jl
+	 7Io3rCPujS1xsQsxPzp0BvpLrJUWdHKZ2DuIoBoNG5u9O0uh2dkadKHcl4sNoMoDfrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612891;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=enPvymRBTnWsSIbJ12vTBZ0qwhajtDE7XVjeMibzNa4=;
-	b=aOT84minyIhC3BNIJIhr6IKwq9uoha3l/TyH7G0v5MimlbR54YZh+0ho4g8sxRU5507Y
-	 eYFbs95JQNofo6UZwN6hPhB5hkgh3c6uMDCzy4eJiBubfJpBQ2ogHtHcgq3A87YeaS0BU
-	 l1xrymw4UMmjFkiSxaLEr6ZPQOIXEGDnDLTONMXAbyznMXlDmgApgQlcJhfMmfuzlxxfg
-	 Nbeomrexj9Sr3jgIA40UGnmjvgTBoOwdmnrbhBZKvAICz7cMmZUoJ6YWy7T731juvbl11
-	 DCldGZyi5HLK/p/tvR1A3c1QTP8ROyxNL9qLKPmTKiDbnt0nHQRoNezFeDxOaEcK7VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796613555;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=SltAlrqa8TOL34IHSakJ989avu1kItVrtapRhl02heE=;
+	b=C/VQE6qPmR37AYKX2VTw57Yws0Rn1BVU8V2+LiZ01KuQ9a97YLOvNDLdeUPqw9wSG9nZ
+	 rLtzpYDHG5ZcffMC4Zsk+FlAyUryP4nUwa3bRnNQ4EAI42bdvMxcJ48e8rPnSh8nPQsH2
+	 ArV1jK41Ac8RQ5Hqd7bdNlOlZn/hdd6Td2vQUlO7QY+Sp1Gb/MqB2QQL0ohPDYi9Cs0gm
+	 XTypaVgk9R5mmov89vBmP6ytMCjBF50nm4uIdzFC4z3Hd22vzv59jNhotke/6upBBpUNe
+	 EgO9V3Z0STlEWMTb9ksBpVVQzlGPg8+mqwHm9/L+ERUJlXxyPoh0ujyXesTnr/pP/cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vinarskis.com;
-	spf=pass smtp.mailfrom=vinarskis.com;
-	dkim=pass header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=NREBgOPz;
-	arc=none smtp.remote-ip=109.224.244.106
-Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7hCQF+7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B163B606A322;
-	Mon,  7 Dec 2026 03:08:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B163B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vinarskis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vinarskis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB3D606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 03:19:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=NREBgOPz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vinarskis.com;
-	s=protonmail3; t=1796612888; x=1796872088;
-	bh=enPvymRBTnWsSIbJ12vTBZ0qwhajtDE7XVjeMibzNa4=;
-	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=NREBgOPzRRvCbuOiXYbfHmLALpecCSOwfcoFj20b0UY/9nccdKZ8RT5PwZyGdCmUo
-	 3B8GV5VBlsI4tk2eGWH+LciJxDrlt0ulFpWk98/hxnGNwwidJoZb6F9GO3PbVH2Qgb
-	 6PLb2Z6cAPLxMgSuWM6G8AeruW/7vmqlaB8QG7Zd3yCvw+TK4TVBSoeVW9lY2yh4Rx
-	 w3RFzna4+KvtqAWmxIAKLXLSK2P2Ewoi/8S/HPuYPZGzR6I2Wy9ANO53MBvZiYjxsU
-	 nObHyU18SKajsgCfktKcN7KY0P7obvgcdNi70g4/BHTIASYF0fIn1N/VPrXNIvJA92
-	 kGspLc3Qz4YyQ==
-X-Pm-Submission-Id: 4jjRqf6jvpz1DDqv
-From: Aleksandrs Vinarskis <alex@vinarskis.com>
-Date: Mon, 07 Dec 2026 12:07:12 +0900
-Subject: [PATCH v9 3/3] arm64: dts: qcom: x1e80100-dell-xps13-9345:
- introduce EC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7hCQF+7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B82F31F00936;
+	Mon,  7 Dec 2026 03:19:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796613554;
+	bh=SltAlrqa8TOL34IHSakJ989avu1kItVrtapRhl02heE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Y7hCQF+7dXmGOMeGXCTU1aPXV2NCgnsIDkNYOyG9XfvmbiZhQU/4Cf1vT0rFuYjdo
+	 0A50YHpYCgs2+sV5HjyL0xscNEuA0XRgbF/YO7lWykMe+9olI7LDoZyC5WpOUj3kSk
+	 2KeBsBWL55BPdCEoF/MckajLDmaxcnKLlIpnV+1UHo/EjdwNzteYpRzqRXyhD3EHv8
+	 5sESgnHtOSmAo7CY1Ms3aobsoo+KUEvKQSu2XeJdBfkTpC44MRVWXh9+pibIG3hZjK
+	 ch9eCXlpQONhJAPI6gK+McmIZdpFtPC9qkVqBvA3hb5z63WEmnFhH/yddGP/hqGOlQ
+	 dgWpbA/PMSWXw==
+Message-ID: <sashiko-outbox-253197@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 1/3] dt-bindings: platform: introduce EC for Dell XPS
+ 13 9345
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aleksandrs Vinarskis" <alex@vinarskis.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-dell-xps-9345-ec-v9-1-682283292169@vinarskis.com>
+References: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com>
+ <20261207-dell-xps-9345-ec-v9-1-682283292169@vinarskis.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 03:19:14 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,142 +60,31 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-dell-xps-9345-ec-v9-3-682283292169@vinarskis.com>
-References: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com>
-In-Reply-To: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Kees Cook <kees@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- Abel Vesa <abelvesa@kernel.org>
-Cc: Liviu Nicoara <lnicoara@thinkoid.org>, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- platform-driver-x86@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>, 
- Tobias Heider <tobias.heider@canonical.com>, Val Packett <val@packett.cool>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Stephan Gerhold <stephan.gerhold@linaro.org>, 
- linux-hardening@vger.kernel.org, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2765; i=alex@vinarskis.com;
- h=from:subject:message-id; bh=oGFiSkFB57Oto7BZ7EHVTHmTilmieAaHO6aVoQbIgfs=;
- b=owGbwMvMwCX2dl3hIv4AZgHG02pJDNliSu+/ZNht0ZrF9Iy94PiKyTMajDbOfO8j2PvgTcm3S
- zw7+z1/dZSyMIhxMciKKbJ0//ma1rVo7lqG6xrfYOawMoEMYeDiFICJXJZlZNicdDRz0wWWEP6d
- N1Z/mWfYG9p95EN06sLXJxjajxkbs65gZHhpEqNrK//HVllh07pgFb4PMQbFMyvfdVl4/D3pHVj
- MyA8A
-X-Developer-Key: i=alex@vinarskis.com; a=openpgp;
- fpr=8E21FAE2D2967BB123303E8C684FD4BA28133815
 
-Describe embedded controller, its interrupt and required thermal zones.
-Add user-friendly labels for know thermal zones.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: commit subject uses non-existent platform prefix
+--
 
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Signed-off-by: Aleksandrs Vinarskis <alex@vinarskis.com>
----
- .../boot/dts/qcom/x1e80100-dell-xps13-9345.dts     | 42 ++++++++++++++++++++--
- 1 file changed, 40 insertions(+), 2 deletions(-)
+commit b9474f517029afad036a041a6d501608e9442e1b
+Author: Aleksandrs Vinarskis <alex@vinarskis.com>
 
-diff --git a/arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts b/arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts
-index bb7d91ed08ba..e69a433e9f8b 100644
---- a/arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts
-+++ b/arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts
-@@ -898,8 +898,32 @@ retimer_ss0_con_sbu_out: endpoint {
- 
- &i2c5 {
- 	clock-frequency = <100000>;
--	status = "disabled";
--	/* EC @0x3b */
-+	status = "okay";
-+
-+	embedded-controller@3b {
-+		compatible = "dell,xps13-9345-ec";
-+		reg = <0x3b>;
-+
-+		interrupts-extended = <&tlmm 66 IRQ_TYPE_LEVEL_LOW>;
-+
-+		pinctrl-0 = <&ec_int_n_default>;
-+		pinctrl-names = "default";
-+
-+		io-channels = <&pmk8550_vadc ADC5_GEN3_AMUX1_GPIO_100K_PU(1)>,
-+			      <&pmk8550_vadc ADC5_GEN3_AMUX2_GPIO_100K_PU(1)>,
-+			      <&pmk8550_vadc ADC5_GEN3_AMUX1_THM_100K_PU(1)>,
-+			      <&pmk8550_vadc ADC5_GEN3_AMUX2_THM_100K_PU(1)>,
-+			      <&pmk8550_vadc ADC5_GEN3_AMUX3_THM_100K_PU(1)>,
-+			      <&pmk8550_vadc ADC5_GEN3_AMUX4_THM_100K_PU(1)>,
-+			      <&pmk8550_vadc ADC5_GEN3_AMUX5_THM_100K_PU(1)>;
-+		io-channel-names = "sys_therm1",
-+				   "sys_therm2",
-+				   "sys_therm3",
-+				   "sys_therm4",
-+				   "sys_therm5",
-+				   "sys_therm6",
-+				   "sys_therm7";
-+	};
- };
- 
- &i2c7 {
-@@ -1166,30 +1190,38 @@ rtmr0_1p8_reg_en: rtmr0-1p8-reg-en-state {
- 
- &pmk8550_vadc {
- 	channel@144 {
-+		label = "vph_pwr_therm";
- 		qcom,adc-tm;
- 	};
- 
- 	channel@145 {
-+		label = "usb_charger_right_therm";
- 		qcom,adc-tm;
- 	};
- 
- 	channel@146 {
-+		label = "ssd_conn_therm";
- 		qcom,adc-tm;
- 	};
- 
- 	channel@147 {
-+		label = "vreg_rtmr0_1p8_therm";
- 		qcom,adc-tm;
- 	};
- 
- 	channel@148 {
-+		label = "keyboard_therm";
- 		qcom,adc-tm;
- 	};
- 
- 	channel@14a {
-+		label = "lpddr5_therm";
- 		qcom,adc-tm;
- 	};
- 
-+	/* Between Left USB charging controller and SSD connector */
- 	channel@14b {
-+		label = "sys_therm2";
- 		qcom,adc-tm;
- 	};
- };
-@@ -1272,6 +1304,12 @@ cam_indicator_en: cam-indicator-en-state {
- 		bias-disable;
- 	};
- 
-+	ec_int_n_default: ec-int-n-state {
-+		pins = "gpio66";
-+		function = "gpio";
-+		bias-disable;
-+	};
-+
- 	edp_bl_en: edp-bl-en-state {
- 		pins = "gpio74";
- 		function = "gpio";
+dt-bindings: platform: introduce EC for Dell XPS 13 9345
 
--- 
-2.55.0
+This commit adds the DT binding schema and MAINTAINERS entry for the Dell
+XPS 13 9345 Embedded Controller under
+Documentation/devicetree/bindings/embedded-controller/.
 
+> dt-bindings: platform: introduce EC for Dell XPS 13 9345
+
+[Severity: Low]
+Should the subject prefix be "dt-bindings: embedded-controller:" instead
+of "dt-bindings: platform:"?
+
+There is no platform/ directory under Documentation/devicetree/bindings/,
+and Documentation/devicetree/bindings/submitting-patches.rst specifies
+using "dt-bindings: <binding dir>:" matching the binding directory.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-dell-xps-9=
+345-ec-v9-0-682283292169@vinarskis.com?part=3D1
