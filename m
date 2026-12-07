@@ -1,44 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.126.93.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796607462;
-	b=W4Y10guTTGnSJwuyoUf35lPQAA/1EJbSK4Shyy7a1vrtxk0o/k+AE3zRYlXrD9msM3wl
-	 VEfSqGsTarmYnudEYPvNA//+xVwEadNIjkKLG6JQGBBMe9wT+4RK5vs7H4sIDIjKLOcaw
-	 8OwG3XYILUtzOSKGhNAG2GWh6C5/PQhjawXyd63MWoxgiUO/NdF7Q4t4vS85z3rLbGtzY
-	 WmFXz7CiO1DhYIwt0kmu8xiDBN7U0svyA5KlsjdYcFZCe8M7H7kVuCIY0s/8zBm8guKk0
-	 Jq1dGm9vlBRvBX0ZSDtqr/7RbMzKRKmJNWBVlkIlVIog3sB783JLPMbXgvOKR+f0l3w==
+	t=1796608063;
+	b=2Vkkgc/HoZ7R0UKfebK2atnIleaTNvXmk5usM44k1bvcNtuzqhNwFnuQRdK1OTcfPy2J
+	 1oK7UEuoyVp0nfZSMIePw+mjTrFJSwjrUH7qoso6J/94WHnUSWdXdOrRB9bYYHA/MuFRK
+	 shTGKCq1vuuFkoTCsgBFvMQaRg9h1W13a5lQpt5HJo6HxWRI7iMcmGZPWv8h2yEW4m8dW
+	 a7dbpZoKc4HXgRy5mxaqx5rMpWxy5RCln9zwGDCDBhLS4aEr0V4GfZKlTMYvy/6oBW8iA
+	 9CfAxU0zdaJuP5F1LRT8LX+JTgNyGYo0bwKlqVtIu3rcnU2UH+265u4OVjXkHB67KmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796607462;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=6lfgOQ0QhjD6TBri7qRxhaiAWv+H+tDYQL1LKF3dNYM=;
-	b=DKDmBho7PMJ94MORou5dPduLOrQOMNwLB/x0fbXTdg3yvtZ8HGo8XwiPNWLj5D94E/DT
-	 bh0p8HFZ9AOzpPrh5e7s/p6f9l11LSVaKsR1XPe7X27Ey4/0JgspWmJZVarue0ScxYFGV
-	 uB2tFkNgoyJg5FuY+752XcJ3ZrqoEoskEUrugsi+w6FnEMC5vn081gRz19VN7UObrsRVL
-	 Vtny4npmXZJ1pP2iIwDzHVolaJJ9HVpl2ccATibtEw/YnTWleyO+TTZhOKo6rgxFMDaUw
-	 Hw5ZKjhHtLRG7f18MUNlGtZat0NopU3tYJca7XmmW3gACLRqsaUQ3j5I9gWJGrHBQPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796608063;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=ZmWJLgKnQ1mKHW/PKT+Ox7JC4I2AVxdc+WdaWYARqk4=;
+	b=KWz8v9u3SfQnPkRKK1WJTrZ52agKjB+pBf2GrujqcxnbuXquRhtbblBaGkl0rFsbJF0+
+	 2uPwaJ9Lt3dzxs62OEr24VkUxgnwN91CrgE3U5CFpuJmqW/Er3YcvmMBw2qo6RA4MMUoP
+	 nVfQy/Oh1sZfYSgAhalpdvPWGVRgSReDLS1WgFKcB3SSxNUeUdiAmEmpmGTPSZZsNHEkU
+	 l2XzyGbcBnskw0ghsOyWecgFZ7PICkJ2xzWlcF3V1raQgRtsIgwQgTwVdyw5GnixIUzXF
+	 hOK1+OTinIJAYUkqo6XfcJHeSQe0wNqXRdxuo/fQoFx0WhyHFNmiCga8l/+8PE+8mFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=CJxf+Oj8;
-	arc=none smtp.remote-ip=103.126.93.99
-Received: from mail-m9399.xmail.ntesmail.com (mail-m9399.xmail.ntesmail.com [103.126.93.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A7A606A324;
-	Mon,  7 Dec 2026 01:37:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41A7A606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=CJxf+Oj8
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fe9fa295;
-	Mon, 7 Dec 2026 09:37:31 +0800 (GMT+08:00)
-Message-ID: <8b64b7ae-71db-4df8-9f1d-16321e762ae7@rock-chips.com>
-Date: Mon, 7 Dec 2026 09:37:28 +0800
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6A72D606A321;
+	Mon,  7 Dec 2026 01:47:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A72D606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [223.64.69.66])
+	by gateway (Coremail) with SMTP id _____8Ax29E1EBZrkUQmAA--.1209S3;
+	Mon, 07 Dec 2026 09:47:33 +0800 (CST)
+Received: from kernelserver (unknown [223.64.69.66])
+	by front1 (Coremail) with SMTP id qMiowJCxPs8xEBZrphU6AA--.47732S2;
+	Mon, 07 Dec 2026 09:47:31 +0800 (CST)
+From: Binbin Zhou <zhoubinbin@loongson.cn>
+To: Binbin Zhou <zhoubb.aaron@gmail.com>,
+	Huacai Chen <chenhuacai@loongson.cn>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Yinbo Zhu <zhuyinbo@loongson.cn>,
+	Mark Brown <broonie@kernel.org>
+Cc: Huacai Chen <chenhuacai@kernel.org>,
+	Xuerui Wang <kernel@xen0n.name>,
+	loongarch@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	Bingxiong Li <libingxiong@loongson.cn>,
+	Binbin Zhou <zhoubinbin@loongson.cn>
+Subject: [PATCH v3 0/5] spi: loongson: SPI-IO driver for Loongson-2K0300
+Date: Mon,  7 Dec 2026 09:47:18 +0800
+Message-ID: <cover.1796607746.git.zhoubinbin@loongson.cn>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -48,125 +61,127 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/5] drm/rockchip: lvds: Do not override the panel bridge
- funcs
-To: matemolnar88@gmail.com
-Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org, Albert Esteve <aesteve@redhat.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
- <20261206-rk3128-lvds-v1-1-09543f8e1e9f@gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <20261206-rk3128-lvds-v1-1-09543f8e1e9f@gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa24e26203f03a7kunm8563840b41ed97
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGRkfVkgdQ0pDSh9CGBlIGFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=CJxf+Oj8DMqcG7x4IYBwJZk/BhS97XNeOn4GSDBFHZZuAN6koj72m+ilNFZsiGtGE4ePkINIPve4Z72D9x5UjjTwTl+Ad45l7YdNfkK4RWod0uF7GkNm8+sznrJmbpxQUXL3oDfpAgHjHAY28IsEcaq8HfelRLpb0y7/dLOfoZU=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=6lfgOQ0QhjD6TBri7qRxhaiAWv+H+tDYQL1LKF3dNYM=;
-	h=date:mime-version:subject:message-id:from;
+X-CM-TRANSID:qMiowJCxPs8xEBZrphU6AA--.47732S2
+X-CM-SenderInfo: p2kr3uplqex0o6or00hjvr0hdfq/1tbiAgEOCGsU0oEIMgAAsT
+X-Coremail-Antispam: 1Uk129KBj93XoWxCFWxKw48Xw1xAr47ZF48KrX_yoWrXw4Upa
+	yrWwsIkr4ktrWIyrs3GrW0vF4rZ34fGw17GrW0yw48Zrs8Cw1jqFyUtas0vF47Cr92qa4j
+	vFZ5Cr15Way5urXCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUk0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6r4j6r4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc
+	02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAF
+	wI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxAIw28IcxkI7V
+	AKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCj
+	r7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6x
+	IIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAI
+	w20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x
+	0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxU70PfDUUUU
 
-On 12/6/2026 11:08 AM, Molnár Máté via B4 Relay wrote:
-> From: Molnár Máté <matemolnar88@gmail.com>
-> 
-> rockchip_lvds_bind() wraps the panel in a panel bridge and then replaces
-> that bridge's funcs, ops and driver_private with its own, which only
-> implement get_modes() through lvds->panel. Since commit b71a623598d3
-> ("drm/panel: of_drm_find_panel() return a counted reference"), lvds->panel
-> is cleared right after the panel bridge is created, so:
-> 
->  - the panel bridge's own pre_enable/enable/disable/post_disable are
->    gone, and nothing calls the panel's prepare/enable any more;
->  - the drm_panel_prepare()/drm_panel_enable() calls left in the RK3288
->    and PX30 encoder hooks now get a NULL panel and do nothing.
-> 
-> The panel supply is never enabled and the panel stays dark. On an RK3126
-> board with a panel-lvds panel, vcc_lcd is switched off by the regulator
-> core's unused-regulator cleanup while the CRTC is active.
-> 
-> The panel bridge already provides modes, atomic state handling and the
-> panel power sequence, so drop the override and the now unused
-> rockchip_lvds_bridge_funcs.
-> 
-> Fixes: b71a623598d3 ("drm/panel: of_drm_find_panel() return a counted reference")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Molnár Máté <matemolnar88@gmail.com>
-> ---
->  drivers/gpu/drm/rockchip/rockchip_lvds.c | 26 --------------------------
->  1 file changed, 26 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_lvds.c b/drivers/gpu/drm/rockchip/rockchip_lvds.c
-> index 6b51fab44..231258974 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_lvds.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_lvds.c
-> @@ -60,11 +60,6 @@ struct rockchip_lvds {
->  	struct dev_pin_info *pins;
->  };
->  
-> -static inline struct rockchip_lvds *brige_to_lvds(struct drm_bridge *bridge)
-> -{
-> -	return (struct rockchip_lvds *)bridge->driver_private;
-> -}
-> -
->  static inline struct rockchip_lvds *encoder_to_lvds(struct drm_encoder *encoder)
->  {
->  	struct rockchip_encoder *rkencoder = to_rockchip_encoder(encoder);
-> @@ -105,23 +100,6 @@ static inline int rockchip_lvds_name_to_output(const char *s)
->  	return -EINVAL;
->  }
->  
-> -static int
-> -rockchip_lvds_bridge_get_modes(struct drm_bridge *bridge, struct drm_connector *connector)
-> -{
-> -	struct rockchip_lvds *lvds = brige_to_lvds(bridge);
-> -	struct drm_panel *panel = lvds->panel;
-> -
-> -	return drm_panel_get_modes(panel, connector);
-> -}
-> -
-> -static const
-> -struct drm_bridge_funcs rockchip_lvds_bridge_funcs = {
-> -	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
-> -	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
-> -	.atomic_create_state = drm_atomic_helper_bridge_create_state,
-> -	.get_modes = rockchip_lvds_bridge_get_modes,
-> -};
-> -
->  static int
->  rockchip_lvds_encoder_atomic_check(struct drm_encoder *encoder,
->  				   struct drm_crtc_state *crtc_state,
-> @@ -618,10 +596,6 @@ static int rockchip_lvds_bind(struct device *dev, struct device *master,
->  	}
->  
->  	if (lvds->bridge) {
-> -		lvds->bridge->driver_private = lvds;
-> -		lvds->bridge->ops = DRM_BRIDGE_OP_MODES;
-> -		lvds->bridge->funcs = &rockchip_lvds_bridge_funcs;
-> -
->  		ret = drm_bridge_attach(encoder, lvds->bridge, NULL, DRM_BRIDGE_ATTACH_NO_CONNECTOR);
->  		if (ret)
->  			goto err_free_bridge;
-> 
+Hi all:
 
-Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+This series adds Device Tree bindings and a new platform driver for the
+Loongson SPI-IO controller found on Loongson-2K0300 (SPI2/SPI3), along
+with the DT compatible update for the legacy SPI0/SPI1 flash controllers.
 
+Unlike SPI0/SPI1 which use the legacy Loongson SPI IP block, SPI2 and
+SPI3 on Loongson-2K0300 integrate a separate SPI-IO controller IP with
+enhanced register definitions and capabilities. The new driver supports
+8/16/32-bit word sizes, SPI modes 0-3, LSB-first transfers, hardware
+chip-select, interrupt-driven FIFO batches, and optional full-duplex DMA
+transfers with automatic fallback to interrupt mode.
+
+Test results
+  SPI NOR flash on SPI2, spi-max-frequency = 28000000:
+  DMA:
+    read:  ~3.1 MB/s
+    write: ~401 kB/s
+  Intterupt:
+    read:  ~750 KB/s
+    write: ~300 kB/s
+
+Thanks.
+Binbin
+
+========
+V3:
+
+Issues from sashiko.
+Patch (1/5):
+- Update commit message preserving DTS ABI compatibility with the optional
+  interrupts property.
+
+Patch (3/5):
+- Track divider via `priv->brint` instead of `priv->hz` and initialize default
+  clock rate in probe.
+- Preserve CS level across `cfg_write()` by toggling `SSREV` in lockstep with
+  `SPE`, and keep CS deasserted (`SSREV`) in `reginit()`.
+- Program first batch (`TSIZE`) before unmasking IRQs and call
+  `synchronize_irq()` on timeout to prevent race conditions.
+- Add `LOONGSON_SPI_IO_SR1_CLEAR_MASK` macro.
+
+Patch 4/5:
+- Rely directly on `ctrl->dma_tx`/`ctrl->dma_rx` and `xfer->tx_sg_mapped` /
+  `xfer->rx_sg_mapped` instead of redundant private fields.
+- Delegate DMA setup failure fallback to the SPI core via
+  `SPI_TRANS_FAIL_NO_START` and `-EAGAIN` instead of calling PIO directly on
+  DMA-mapped buffers.
+- Add RX DMA completion callback (`dma_rx_completion`) to wait for FIFO drain
+  on success before terminating DMA channels.
+- Split DMA-capable messages at the 16-bit TSIZE ceiling (`MAX_FRAMES * 4`)
+  instead of 64 KiB, and program the first chunk before unmasking IRQs.
+
+Link to v2:
+https://lore.kernel.org/all/cover.1796005812.git.zhoubinbin@loongson.cn/
+
+V2:
+Issues from sashiko.
+
+Patch (2/5):
+  - Add Acked-vy tag from Conor, thanks.
+Patch (3/5):
+  - Drop SPI_3WIRE support;
+  - Add optimize_message()/prepare_message()/unprepare_message() callbacks;
+  - Split transfer_one() into setup_transfer()/transfer_one_irq()/
+    transfer_one_dma(), and share the idle restore via reset_state()
+    between handle_err() and unprepare_message().
+  - Enable the OVR/UDR/CRC/MODF interrupts (new IER_ERR_MASK); in the IRQ
+    handler clear the W1C status first and ignore errors while idle.
+  - Use DIV64_U64_ROUND_UP() for the timeout math (fixes 32-bit builds) and
+    derive max/min_speed_hz from the CFG2_BRINT limits.
+  - Request the IRQ without IRQF_SHARED, use a fixed "loongson-spi-io" name,
+    and initialize the controller before requesting the IRQ.
+Patch (4/5):
+  - Tighten can_dma(): require both tx_buf and rx_buf, non-zero length,
+    4-byte aligned length and buffers.
+  - Return PTR_ERR()/-ENOMEM on dmaengine_prep_slave_sg() failure instead of a
+    fixed -EINVAL, so the fallback to interrupt mode is taken correctly.
+
+Link to V1:
+https://lore.kernel.org/all/cover.1795425389.git.zhoubinbin@loongson.cn/
+
+Binbin Zhou (5):
+  spi: dt-bindings: loongson,ls2k-spi: Document loongson,ls2k0300-spi
+    compatible
+  spi: dt-bindings: loongson,ls2k-spi: Document loongson,ls2k0300-spi-io
+    compatible
+  spi: loongson: Add SPI-IO interrupt-driven driver
+  spi: loongson: Add DMA support to SPI-IO driver
+  MAINTAINERS: Add myself as Loongson SPI maintainer
+
+ .../bindings/spi/loongson,ls2k-spi.yaml       |   45 +
+ MAINTAINERS                                   |    2 +
+ drivers/spi/Kconfig                           |   16 +
+ drivers/spi/Makefile                          |    1 +
+ drivers/spi/spi-loongson-io.c                 | 1308 +++++++++++++++++
+ 5 files changed, 1372 insertions(+)
+ create mode 100644 drivers/spi/spi-loongson-io.c
+
+
+base-commit: 0652ebc58c33f1d35a90ea607bbfbf2a0b6f2c40
 -- 
-Best, 
-Chaoyi
+2.52.0
 
