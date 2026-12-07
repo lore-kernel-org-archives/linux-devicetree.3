@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668766;
-	b=oT0fSdi+E7tKe1je2oMz95XgCilf6WLh5Gnas8O4UxFIetcFSBEzB1jznChcVt9fQGSy
-	 zvDwkjnlCvWl9op++eDs4MDSX8ZrWiXVCc91/7xIkbBASKdsI5G+1IoNICGi4XxBxbDKb
-	 joKwlUdEV2YIEVrbTgXFxdEQMdZHH9PrNSkV8yxFayDh5pf0kpbyN9k8StFPBTlEEqgNb
-	 ovZkkXG57IX2lVsL91QERee5JyJm7XcXQqUlFYZtDp1hj7GPrhYCttsPvVMIfi3cu3NIH
-	 VgPayM8d5uj5hobmbAVGwbUmqLCvkRnpTulnWLqfpvDqWgFMZ4uASkYUV2akuatD+ww==
+	t=1796668825;
+	b=nUqTAotTkr7aEgVEAdv2aFHqk9GSn9eEsLWHLI1ai+8AMSdyxso2ECPCVxtEl8ds1hv+
+	 st/9YFJhrhfl4bxsSBoVx6eebYUOq/tV1EgI9Dx9di6eUPz0EhJuX/Cq3zbUqFTMOE6JK
+	 fCzI4UVr9Z9OTuD3ZCEmoAfys2vMaNw0MVLQp9JlYQJIA2D2lj2ApKF0THdBKmr1PQ+q+
+	 czNSBEVjBkYagKgL+Ub20jXIMXziNZVP/MsOHYONxoOsO/64+rV/tO0NbAXfWnlBVsYfx
+	 bM3HNci3/KMpfOV0CeCY62OdWGMPNdkjcUGMWcvO9PBom4RUQTUO+R0IZrdn0W3K9JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668766;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=qaRQqrDOgk3BZjblggOB7+Oy4FD1Zm59SZfAsLuFJXA=;
-	b=EeH73nQw5uXCdpaxRAJm8wEMDZVbPBv5BGligbb04CJuqZ1FkcZF21/9NJzC5W+msHyY
-	 BsJUjuoD8bmIDuG1PvuxO8DDBRFRjs6DMJVhc3Uqtx+JZJq/qgN/jPbk5nUe1//a5IeWs
-	 ccmyXFcqSxH0pJ609kgKOG7LfrfdQFdqITu06Tv3uGf4WfHAB7awH2YyLC1uaJcc3PDo5
-	 F/hEHmLy4H4att30Dt+hQvbjFNvv/B4syfE0YT+CEijTuU6pXMbeb446oShGTWMlhaFA7
-	 vudLvjphP5KUOGJSWet6EOMsB1leIZfziXIegViv5AaKkjnLq9Wo/WHopGaq5Zm7riw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668825;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=nUlmGcrRGdPjV2+RYkl8YpT44s0BkA7r/l3086+J6II=;
+	b=WXN419GcKfoytbUu4xim0JaPtBoUbK6q5o0HOcyJ0s5+GARaAfmWYl4vo1eGIP5brxMx
+	 55o8P6+V1bae2PYbEU5L76qRDTs2rF87gOa/uyhCB0WqDS1O62UGLyd8MorTPfBZctEEv
+	 D6xkXIfSdgy5yQfNZ3Op+WLVmuzmcVnihhZVI1XdPQPyuPmMongYsVvHg91HAPi7cZpq4
+	 UKiZNcO+CGsBhQNpcMGiWOCOClLZ9O9RJweMC7rvsI4x0Cb4lekEKOlDBFaTJt3BdAVd4
+	 Xrm/kZ4ayUqy45pIG0x1yD8A8I/Iq5x5x9NjxAZmnhwnBVc6GIINc81anfKgDLrbVag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jNRqxFHj;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2C8isB1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3243606A31D;
-	Mon,  7 Dec 2026 18:39:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3243606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 163AC606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 18:40:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jNRqxFHj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796668766; x=1828204766;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=qaRQqrDOgk3BZjblggOB7+Oy4FD1Zm59SZfAsLuFJXA=;
-  b=jNRqxFHjWf1x9yfgUAGB8FfCT6NiUmGRUU1J5QOUO1iTx0NhGQVueHwW
-   d0owzwuUxxAqZyacqs8P1uWhFQ0Zt1oAD/52y9t8o+dH2QTQuS7PkdiVQ
-   kvJrm8rz6dAPVFK5wXCOdI+9xg7kDfzvwaTDpUX8v12wKrZAh61ZDay6d
-   YR+knq5om0+OZmg3EiXIB18WjMtAyOHYgxxuM2754QiB2sQkwlE7Kl16u
-   2b5DsoLGgxQBOhrpPI2TetKYCITM7g52BPaI/f+QpyELMMm6xfqhkufq9
-   0b1AfKLUo+shCII4Dm/jxVs4PQ9HxVP+9H7vyuRRMdeE9VaYnPsqiQkpp
-   A==;
-X-CSE-ConnectionGUID: 9cKY2CBwSbqdPoxU6sC2Lw==
-X-CSE-MsgGUID: 690KUT90SYuoJZaSQZZveg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5478808"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5478808"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:39:25 -0800
-X-CSE-ConnectionGUID: 3y2Hp+JqTBSD7hFy+7dE4Q==
-X-CSE-MsgGUID: BmHQqtHMTZKyfIws1tb5Wg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15238057"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:39:20 -0800
-Date: Mon, 7 Dec 2026 20:39:17 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: Daniel Golle <daniel@makrotopia.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, John Crispin <john@phrozen.org>,
-	Songjun Wu <songjun.wu@linux.intel.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
-	devicetree@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>
-Subject: Re: [PATCH v2 4/5] x86/platform: Add MaxLinear Lightning Mountain
- SoC option
-Message-ID: <axb9VfA-W4Z1RhK6@ashevche-desk.local>
-References: <cover.1796654085.git.daniel@makrotopia.org>
- <c99c951c1657d78188e25b099a8a48c0ff60a0ff.1796654085.git.daniel@makrotopia.org>
- <6baf3c27-3eb5-4554-88d3-e327710efe3f@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2C8isB1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9C0E1F0093B;
+	Mon,  7 Dec 2026 18:40:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796668824;
+	bh=nUlmGcrRGdPjV2+RYkl8YpT44s0BkA7r/l3086+J6II=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=j2C8isB1AWYWIbEmG7dO714+Gtk+NT1texRH8qEKSEcsu9LIXE95lXchqDu7F2Fz8
+	 lVo2ow0DKNJgqTfubbRhCDTRycI1z+cnBar/LvidEMEq/UV3a2lvcvst1qTjritMjV
+	 yKJQDuzTWwuSiQcVWNp3IofelL5QprPPgMlsn55MHyxCTDHlmfyV0O7EEATCPsDT/X
+	 asqfFW/8pjjCViuERgXakW36Pc4/aJgIReAC0XVl+0lXznCAfZw3HIxM6sXK1CHc9Q
+	 8iJpx1VLFbo2iKiyscJuCGM9M4Dsw2NrrN4z82wI6IMAfnyKB4LgWYG8GqjYuSAgI2
+	 R7snMxF4dMaVg==
+Message-ID: <sashiko-outbox-254757@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 6/7] thermal/drivers/samsung: acpm-tmu: honour low if
+ unpolled
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-b4-acpm-tmu-irq-storm-v3-6-cf7a288d17cb@linaro.org>
+References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
+ <20261207-b4-acpm-tmu-irq-storm-v3-6-cf7a288d17cb@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 18:40:24 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,43 +60,135 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <6baf3c27-3eb5-4554-88d3-e327710efe3f@intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 07, 2026 at 10:17:09AM -0800, Dave Hansen wrote:
-> On 12/7/26 06:50, Daniel Golle wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] thermal: acpm-tmu: stale fall_low on set_interrupt_enable()
+  failure
+- [Medium] thermal: acpm-tmu: read-then-clear-all race in
+  acpm_tmu_clear_pending_irq()
+--
 
-...
+commit 2b7355eb1c663e2a67b93cd51f9a9ba44bd6fc1d
+Author: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
 
-> > +	help
-> > +	  Select for the x86 based MaxLinear (formerly Intel) Lightning
-> > +	  Mountain network processor SoC family, such as the URX641. These
-> > +	  SoCs have no ACPI, their boot loader describes the hardware to
-> > +	  the kernel with a device tree.
-> 
-> Could we put some stronger language in here, please?
-> 
-> Basically we can tell everyone that's there's virtually no reason anyone
-> would want to turn this on, no? Will these things run normal distros? Or
-> are they embedded somewhere and running some yocto build?
-> 
-> Second, could you please put a date of some kind in here? Just so
-> someone looking at this knows what decade these came from, perhaps.
-> Something as simple as:
-> 
-> 	Theses were manufactured from 2026 onward.
-> 
-> would be handy.
+thermal/drivers/samsung: acpm-tmu: honour low if unpolled
 
-Is the 2026 correct year there? I think we also need a double check on that.
-The chip itself is like few years old already if I'm not mistaken.
+This commit arms the FALL[0] comparator when low is non-negative and high is
+at or below the lowest passive trip, and reads the zone temperature on
+FALL[0] interrupts before notifying the thermal core.
 
--- 
-With Best Regards,
-Andy Shevchenko
+> diff --git a/drivers/thermal/samsung/acpm-tmu.c b/drivers/thermal/samsung=
+/acpm-tmu.c
+> index ff7a07dbd58aa..6331bec60b43c 100644
+> --- a/drivers/thermal/samsung/acpm-tmu.c
+> +++ b/drivers/thermal/samsung/acpm-tmu.c
 
+[ ... ]
 
+> @@ -267,6 +270,8 @@ static int acpm_tmu_update_thresholds(struct acpm_tmu=
+_sensor *sensor,
+>  	if (!ret)
+>  		ret =3D ops->set_interrupt_enable(handle, mbox_chan_id,
+>  						acpm_sensor_id, inten);
+> +	if (!ret)
+> +		sensor->fall_low =3D fall_low;
+> =20
+>  	if (was_enabled) {
+>  		restore_ret =3D acpm_tmu_op_tz_control(sensor, true);
+
+[Severity: Medium]
+Can sensor->fall_low go stale if ops->set_interrupt_enable() fails after
+ops->set_threshold() and ops->set_hysteresis() have already succeeded?
+
+When moving from a parked FALL[0] window (where BIT(0) is already set in
+INTEN and sensor->fall_low is -INT_MAX) to an armed window, the new
+comparator is committed and the sensor is still re-enabled on failure.
+
+Because thermal_zone_set_trips() commits the window before calling
+set_trips() and does not retry, acpm_tmu_below_low() then sees -INT_MAX and
+drops valid FALL[0] interrupts, leaving an unpolled zone stuck after coolin=
+g.
+
+Updating sensor->fall_low right after ops->set_hysteresis() succeeds would
+keep it in sync with the programmed comparator.
+
+[ ... ]
+
+> @@ -452,6 +482,27 @@ static u32 acpm_tmu_clear_pending_irq(struct acpm_tm=
+u_sensor *sensor)
+>  	return pending;
+>  }
+> =20
+> +/*
+> + * Every probe raises FALL[0] on its own, also while the zone, which rea=
+ds
+> + * as its hottest probe, is still above low.
+> + */
+> +static bool acpm_tmu_below_low(struct acpm_tmu_sensor *sensor)
+> +{
+> +	struct acpm_tmu_priv *priv =3D sensor->priv;
+> +	const struct acpm_tmu_ops *ops =3D &priv->handle->ops->tmu;
+> +	int temp =3D 0, ret;
+> +
+> +	guard(mutex)(&sensor->lock);
+> +
+> +	if (sensor->fall_low =3D=3D -INT_MAX || !sensor->enabled)
+> +		return false;
+> +
+> +	ret =3D ops->read_temp(priv->handle, priv->mbox_chan_id,
+> +			     sensor->group->id, &temp);
+> +
+> +	return ret || temp * MILLIDEGREE_PER_DEGREE <=3D sensor->fall_low;
+> +}
+> +
+>  static irqreturn_t acpm_tmu_thread_fn(int irq, void *id)
+>  {
+>  	struct acpm_tmu_priv *priv =3D id;
+> @@ -478,8 +529,10 @@ static irqreturn_t acpm_tmu_thread_fn(int irq, void =
+*id)
+> =20
+>  		handled =3D true;
+> =20
+> -		/* Ignore BIT(8) (forced enabled by firmware for slot 7) and parked FA=
+LL[0]. */
+> -		if (pending & ACPM_TMU_INTPEND_RISE0)
+> +		/* Ignore BIT(8) (forced enabled by firmware for slot 7). */
+> +		if ((pending & ACPM_TMU_INTPEND_RISE0) ||
+> +		    ((pending & ACPM_TMU_INTPEND_FALL0) &&
+> +		     acpm_tmu_below_low(sensor)))
+>  			thermal_zone_device_update(sensor->tzd,
+>  						   THERMAL_EVENT_UNSPECIFIED);
+>  	}
+
+[Severity: Medium]
+Can acpm_tmu_clear_pending_irq() wipe a newly latched RISE[0] or FALL[0]
+event without notifying the thermal core?
+
+acpm_tmu_clear_tz_irq() sends ACPM_TMU_IRQ_CLEAR with only the tzid and no
+pending-bit mask, so firmware clears all pending bits for the sensor group,
+including any bit that latched after the regmap_field_read() loop:
+
+acpm_tmu_thread_fn()              TMU hardware
+acpm_tmu_clear_pending_irq()
+  regmap_field_read() -> FALL0
+                                  hotter probe crosses high
+                                  latches RISE0 in INTPEND
+  ops->clear_tz_irq()             clears both FALL0 and RISE0
+acpm_tmu_below_low()
+  ops->read_temp() -> >=3D high
+  returns false                   <-- RISE0 crossing dropped
+
+The same race happens when a BIT(8) interrupt clears a newly latched FALL[0]
+while a hot trip is below the lowest passive trip: acpm_tmu_thread_fn()
+skips both acpm_tmu_below_low() and thermal_zone_device_update(), and
+because FALL[0] is edge-triggered, it will not re-fire once probes stay
+below the threshold, leaving an unpolled zone with a stale trip window.
+
+Checking the post-clear ops->read_temp() reading against both window bounds
+in acpm_tmu_below_low() (and doing so when BIT(8) is cleared on an unpolled
+zone) would avoid dropping events wiped during clear_tz_irq().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-b4-acpm-tm=
+u-irq-storm-v3-0-cf7a288d17cb@linaro.org?part=3D6
