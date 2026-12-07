@@ -1,71 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796624506;
-	b=VxirWzyZDoS6occcUqUQRZXkdqzRUeNlG1/J0WOVKtjKu8TuJs/yALc8SnV9mTT/nHMU
-	 +FkVSI01AWGr0JGaN3YZ0LCCIi/VpBfPwMgUTCa+v3UtjAhw/gVrIF7mSf740AMVxvudR
-	 s8tlHtObbk9h4kJEPzjh7qWdFrPHinLgFEXXSK8QIJAl+2848YxnD+rKDrK10NCujrgmb
-	 rm6Le6CZE2g4dNW5qpzj/WGiYWfSHWWJISkfv39JFOzJter+1N9pTbcJ7fsqYYKy38l1o
-	 BQrhhJcZgFCLrR9h9jMdkNEAlSu5+sholtb4S+fp8+y7HgP48FzbE864sNC+YgRpezg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796624506;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-ZohoMailClient;
-	bh=k+Oye30djm6Xllwo6RUQeQcbhMnCz5uEzKqDc1kIkHQ=;
-	b=C2DMT+4FAnUeQfZLW3byYRmDWS9inHBvugGm4BmhtxrCKOMP8lEy4GjRbSbt264EjhyL
-	 NJDEq5qvoAFLKQaqmO/tYcDZV3it6n7rSzGR5I7f8ZCqtLkBhQXyfOapKxkRLgeijq7kQ
-	 Iaq9iLy4JnZTYlGZI6h7ILOxT34sjv74fU+4Ro6bM75lR29BqmV43gwl8YufHX30f++jv
-	 U76PyQcCOlZgkn5UoMTSNVVbngvPGeT2hbcnXEyMfVeDzrWtiMoiXQ82BQhdo9QTS4X+W
-	 fALMDbwPChiwf/XRudifBdKFbRKBBPLz5/dJG7WnGPjoRcXOxbbbBdwkAHzYD6xz0Lg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icenowy.me;
-	spf=pass smtp.mailfrom=icenowy.me;
-	dkim=pass header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=acjifo4w;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796625253;
+	b=hJH+dty1+laMyXhldZVjSkoUBaTlzPy1a0oxiLEgwRrsBV+DI+dPXvQAZvY6bggIxpMy
+	 T7rUhTv4cAype/J9tkMaFAI5AOKp4DnW+izRaQRpTFloIEs14zU0g5nta4P/IZUiyUuNv
+	 Crmo+ivD2Cm1YSywYNYV2o4T60WBW0sO8QjCvduZjMiwDDJq336+y1CnmBSMuoVvTln67
+	 J1UjBKzlrXeSGm+wQ7PAti+FPpRaLIzYG4EIgm0GsAzVRZhIqxsZ3NRlM84lwpoOV/RDW
+	 KkU8u/LPJ0zdaT6EF4a1iJqQ14DWdY9ZvNfFoayUSK/05Uf30sdB9JvaKR/Og8cKbOQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796625253;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=4r8DgA5Kaupd3ieGrRBTZJiw6ttyDMPxKrOIBvhwm6A=;
+	b=uW2VgS7X4qy5umekNIfKmgUGbZkAUnqcMXZnhrYCRSHbswfmNCYC0W6pzFzbC3nswb17
+	 Tvi41K/c6JbPHWcZOxywW+Et44Y+sqJ3LFLdNYAno4zMzwogcMoxnw3iaOoOoXuFZ+KUj
+	 SnxNpJpRObOryQ+OvJcRlKEg0I/QKxmSSKIIS/gCes53FZj7/wkOVPIgQqPxKxwF2xLII
+	 wAlAJ6gyxPtkNBRGW/mMXikkMoaBZI2wLfWFxLNq2yM47V0/LJhJtW9QK3mqv7zYLmzT2
+	 NCiMnK6y8CzgSvZL5u/Wa68+tWmngJT0ZDXYTa58hfBiOsA6JCFYzDnG3yiMyPKrutQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=GHDIpbWy;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4792606A31D;
-	Mon,  7 Dec 2026 06:21:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4792606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=icenowy.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icenowy.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B195606A31F;
+	Mon,  7 Dec 2026 06:34:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B195606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=acjifo4w
-ARC-Seal: i=1; a=rsa-sha256; t=1796624488; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=RNk5lzva/OJK4QAOM1wt4pHfb9KoID6uvWQn7lXxz8c8/BdH2ixBphmaILVFXD+aK0u2qFl1kpfQmDtQVkgCu9jx0P+aURG5aZN6X0gHkeePQ5E5/6hgauZ8uDaSpbW4vCjkUZdV98IsJHy6250ms0GFoEcEp+1zrN0p16Sd2T4=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796624488; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=k+Oye30djm6Xllwo6RUQeQcbhMnCz5uEzKqDc1kIkHQ=; 
-	b=IWpj7NPiPGEeoNPLfTTua6JcvObovbvJ5o85AE7GJfCb1j+CdPdix1nIOdgmHakeTyDB+x5Tm4cNmMj2B9IaN6gPu3hLOaVHiSr3PmMm7d3Wu5z2AKkJepDiYj1KBnlPTf1+bCxRH5ow2EAuGh63/q5WVk4lymrPRiTstnx+Y28=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=icenowy.me;
-	spf=pass  smtp.mailfrom=uwu@icenowy.me;
-	dmarc=pass header.from=<uwu@icenowy.me>
-DKIM-Signature: a=rsa-sha256; b=acjifo4wDtqs2edkvx5GnjtpI7E3KQrbIPbubesp+co6tRLnK1f/l1HJ59mchb7EpAIwA4OdUYPO4ujUWFO+8kCqQSX27N0bbOioyWncE2BosYUxJ5vyfju4phi7FCk4mvlwvFLx7ZoS7W63/ySA8wMs3hDdB5fwB7S7bnomBVfS9P2wKFhzZvpUxVkWjSGw4fWXktQf2n1LRKMtMoWK6DJVzEYXFGedzRYRhfkdK3SVc57EIlhdW5rCjkxMzMvwDfVTInuOAqEB7VUc/U5EJggr0JET9fk0b2KD+vXeLLSEQmMEWor7+OVgcs8bHNYgRn+6reK0ix0oNGu6AyVDUg==; c=relaxed/relaxed; s=zmail2; d=icenowy.me; v=1; bh=k+Oye30djm6Xllwo6RUQeQcbhMnCz5uEzKqDc1kIkHQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796624485750577.689708428772;
-	Sun, 6 Dec 2026 22:21:25 -0800 (PST)
-Message-ID: <e07e2e38c2a91e17a1c6ea76c6b3287f84356b98.camel@icenowy.me>
-Subject: Re: [PATCH] dt-bindings: mailbox: th1520: add compatibles for other
- mboxes
-From: Icenowy Zheng <uwu@icenowy.me>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, Fu Wei
-	 <wefu@redhat.com>, Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring
-	 <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	 <conor+dt@kernel.org>, Michal Wilczynski <m.wilczynski@samsung.com>, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, Han Gao <gaohan@iscas.ac.cn>
-Date: Mon, 07 Dec 2026 14:21:20 +0800
-In-Reply-To: <179662345195.586375.8520878504877754859.b4-reply@b4>
-References: 
-	<20261204-th1520-mbox-binding-other-mboxes-v1-1-4781f2658f52@iscas.ac.cn>
-	 <179662345195.586375.8520878504877754859.b4-reply@b4>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=GHDIpbWy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796625250;
+	bh=4r8DgA5Kaupd3ieGrRBTZJiw6ttyDMPxKrOIBvhwm6A=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=GHDIpbWyOwETIT7wVxQFtAHZetvxjS4+scCQvk6zni5OSvyZrBNO1UjeeYZCS8box
+	 p0cLAA+vOFjGudRZa1ORJPIzNy+XP4pQ2bsFjkJ2Z45kvj7mtQeWk0xHsQwBz3BkRE
+	 OYhEjlAQsalUOQi/uZUisVB3DP4mtWUl/Co1ol7f3wXEfwMTmlFvsLahgoOf85pfFp
+	 TvVC548+aNMJ3LX2ts1oMxVXjxch8FkdcTnLFYOFhg8B+fobp+xU2yuRIO3EotdfmG
+	 CVNeN8FOaDgFn2iBGtfeTjWf4Ji6UXfDKhodbJ9ejBgKLF8VbUvyrE3FqzR3LbnqJ5
+	 A2Eu16x2enh0A==
+Received: from [127.0.1.1] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 5F3E86062C;
+	Mon,  7 Dec 2026 14:34:09 +0800 (AWST)
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+ Ryan Chen <ryan_chen@aspeedtech.com>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>, patrick@stwcx.xyz, 
+ Eric Yang <eric.yang.wiwynn@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+ Sean He <sean.he.wiwynn@gmail.com>
+In-Reply-To: <20261111-yv4-remove-ff-nodes-v2-1-aab5516c4305@gmail.com>
+References: <20261111-yv4-remove-ff-nodes-v2-1-aab5516c4305@gmail.com>
+Subject: Re: [PATCH v2] ARM: dts: aspeed: yosemite4: Remove Floating Falls
+ board nodes
+Message-Id: <179662524933.3299811.248528778541356983.b4-ty@b4>
+Date: Mon, 07 Dec 2026 17:04:09 +1030
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,57 +70,24 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ZohoMailClient: External
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-=E5=9C=A8 2026-12-07=E4=B8=80=E7=9A=84 07:04 +0100=EF=BC=8CKrzysztof Kozlow=
-ski=E5=86=99=E9=81=93=EF=BC=9A
-> On 2026-12-04 17:32 +0800, Icenowy Zheng wrote:
-> > The TH1520 mailbox has a weird design: for the Nth mailbox, the overall
-> > interrupt control registers is in the Nth 4K page, and the other 4K
-> > pages are 3 individual channels, so mailboxes with different ID behave
-> > differently.
-> >=20
-> > As the user manual assigned names for all individual mailboxes, add
-> > compatible strings for the previously unsupported mailbox with their
-> > name at the end of the compatible string. The currently supported first
-> > mailbox, called C910T, has its compatible string kept unchanged for
-> > compatibility.
-> >=20
-> > Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-> > ---
-> >  Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml | 6 +=
-++++-
-> >  1 file changed, 5 insertions(+), 1 deletion(-)
-> >=20
-> > diff --git a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbo=
-x.yaml b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
-> > index 0971fb97896ef..2d548abe8fd6f 100644
-> > --- a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
-> > +++ b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
-> > @@ -17,7 +17,11 @@ maintainers:
-> > =20
-> >  properties:
-> >    compatible:
-> > -    const: thead,th1520-mbox
-> > +    enum:
-> > +      - thead,th1520-mbox # C910T
-> > +      - thead,th1520-mbox-e902
-> > +      - thead,th1520-mbox-c906
-> > +      - thead,th1520-mbox-c910r
->=20
-> Missing users, so this patch is redundant/pointless. See also
-> requirements mentioned in submitting patches in DT.
+On Wed, 11 Nov 2026 10:04:03 +0000, Eric Yang wrote:
+> The Floating Falls (FF) board connects to the Sentinel Dome through a
+> connector and carries a PCA9537 GPIO expander at address 0x49 and a FRU
+> EEPROM at address 0x50 on each slot I2C bus. No system currently in use
+> has an FF board, and its connector on the Sentinel Dome is not populated,
+> so these addresses never acknowledge: the pca953x driver fails to probe
+> the eight PCA9537 nodes on every boot and the at24 driver does not bind
+> to the eight EEPROM nodes. Remove the nodes so that the devicetree
+> matches the actual hardware.
+> 
+> [...]
 
-Surely the E902/C906 mailboxes currently have no consumers capable of DT
-activation, however OpenSBI would take the C910R mailbox for implementing
-secondary core power management -- currently the downstream OpenSBI meant
-to be used with mainline Linux device trees has the information of this
-mailbox hardcoded, see [1].
+Thanks, I've applied this to the BMC tree.
 
-[1]
-https://github.com/revyos/opensbi/commit/1b8e883a7368676c2bafd6236dfd2dd5ed=
-abe067
+-- 
+Andrew Jeffery <andrew@codeconstruct.com.au>
 
->=20
-> Best regards,
-> Krzysztof
