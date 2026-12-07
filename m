@@ -1,111 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643956;
-	b=cULwsocTLbqVbAj77rZ4mfuSEr89oNyGzxcQhePl7nX+6flP70MiCF9C40LSlOqasyH5
-	 VGcXRfBWQGiNa27aH+agbRVug0A8gOWikJmF7TS0FRo0zXJvCZJyvgmEvNuBen3zpS69t
-	 8RDT3ydqnW2WIUfEqB6Q4jXw12wbwZDRsNsiS2cSiD0liYRCAv8wJNopDzqJJ6oW3avyM
-	 IANICd03+dq1anrvdipi7GX1Zv6e4ZtrjTXNEpzrTuG38V0jj2hHliYLy+/H/14WIRk2D
-	 SNV1WmAmdeqYXrKWg3v+kZuXZkFfkF2AOrREqLm8O13JxgOr8dIi7CUHvzSDq4ZYPTg==
+	t=1796644093;
+	b=ERmVj7j44snho6m5wkPzW2MHXfW93QiEcDViCDcxyOYkq/t1T6EEnZLLNNgL920LG+Yx
+	 keap96RkwTBhLy/LF60lu4witGzvDaafFefujqxfPFgwMt9K5bAvnHHiTQONtNoRuB+Wf
+	 CLXAqvl5dQ3NPqi/mbMmBVTRQ2lV7DWXvIe6wMH41HPNugDYL3VA6IOau2ngCWHlmyVS7
+	 4Zorq0Lw8vT9CEiTTYAs3VAntqiSsOLq3mBJQyvGz0WEysrjgrShhFub3y71fReHCUgI7
+	 X1imfRt2wdevQubXYaORiCzRbeiMBHPGUHEQl3yW6mGTwnhXzVE4dquHOgZZSwpB03Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643956;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644093;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ma/Lu/oSAlHHEi1IDG61bflZP8Gyatf9b1HwLdWKi1c=;
-	b=4F3h3d1GvkbVwt1JRIz2A/uJh65eSU9wUJ++8gkcb4gi0w+HDNHZ1qxJFDsQ974FLHsI
-	 fku51iQe9ojw/aSJpQB8GYmUSZUXDnqo7lR62qVPZZXf7IeogsmWHKjCGJ2ue/fQQJ5W4
-	 6ckaH4E+rU6IMzsqA5/r3jwRUExFooF6PXgahNK0XXUwysxGW/1ywMbcMoewj74ZUZOGJ
-	 0YkWTJuG/StJF1F1MMtf3S3q40yeDFh/n2B3EZFDIHsN34BjBOmD0sbGHi4FhfzxT5BrM
-	 Dm6iGLaHDqVNEEDkHCRpX5nGhUTUdMEJIUcElVhaI6+XjhQmw3NYreHQK2UfDDght+w==
+	 Content-Transfer-Encoding;
+	bh=+aTuU4gK/s1ZcaT/Rym1Lv2i9MnThe4StM0D3aDCfGU=;
+	b=kxtRHNmv3oXbeKD5p+A/JOPcgUJD2Hc/qtHx7XT6Y1ZUXIazQhUQzerDyrFMvyxW/Ukd
+	 dlbJmj1i72xOS5dNC4UMZp6RfcGkpyEqrMyLh1msuc94QqNjxACNQg9tlps1RUDTCwPmV
+	 4DNP254Tpe5h2Y17CVKbEVNbjDY4F0Qf6PyiI5WYBD7UWyVuT9wJNk1yAF5no6SwuVF+2
+	 6khCQFHz14F8gihVRVMczJ+gi/Vs5pBYi6W9PXtbXUXG6NzSlWbVyKPTBxnSqKI7HPDDM
+	 BNbFTWHqfN/GhJlJaKXQH1OEz7jZibMGeDC1dzHsrZVr65ivrLFXCbsmjAIXm0zCcQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=agunZ8AP;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PZ5uXIfQ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VyzAK0YI;
+	arc=none smtp.remote-ip=209.85.208.180
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8798B606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 11:45:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8798B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B49EB606A322
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 11:48:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B49EB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=agunZ8AP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PZ5uXIfQ
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7B7tMx3530212
-	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 11:45:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ma/Lu/oSAlHHEi1IDG61bflZP8Gyatf9b1HwLdWKi1c=; b=agunZ8APlWQEEKAE
-	CXxO6ub/tzNlfHbih8+QnUlKxNgOMZFWPq185VuA69vW4EDMr2IWiQ2Spx2Tl3f/
-	20NLQfe3DzUk+ywR26ab/MWaNTZtnJdI7XQcnPUKqiJs/9i/Rvc8U3rRbAE8ZzAq
-	N2ID/0RxsoD+c1CADfvDaBDv7QobIgeAgXXwPltG27g/cKbMPqJ4K/Gt+9ZlPiZ3
-	DagBKBdGkw3O+xYp1syDj+yfpxdCFZ6aQ07SwFu2meLwmccdiqyBDpiIqbPyRMJ4
-	7as2yJQuBlxj7mJTMZiGYl9Z0COuRCtfJdFjEQLPiBbExcpix0Rb4hwpgv98UImK
-	TUCGzA==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdunh04rb-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 11:45:54 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-550b1b21674so5266341cf.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 03:45:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VyzAK0YI
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b00573377eso18543291fa.1
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 03:48:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796643954; x=1797248754; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796644091; x=1797248891; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ma/Lu/oSAlHHEi1IDG61bflZP8Gyatf9b1HwLdWKi1c=;
-        b=PZ5uXIfQRVZpFT6vew+9tQe7k6xkY8TFttA8Bx6tjzDwg3/rVt57EPioPzmTidEbb0
-         INmnW3pk5U1gkFHD9EN+0ZLz94vGm54Chymxc/uDrXuRNSpDvuRykcg+wKyxMxcS59rk
-         RVln8AYftHMThl4mPyVwn3q9izM7ceGpCQJKhlmN8wbz6wq5lLOhbZ50M+Elaj7G1Pqq
-         vfVvoWkzxDMx/ZyECd6TNELdbjsANUZrPDivocFPYf/k0WznBNz96HkubFacELpuTwKy
-         Dvy5Eq8u8vwL+mkkFOhrgMD569IZ3olxSWBo8Wmb189JhHCbZPj2E5RbKLVTzCQwIRrS
-         gKsw==
+        bh=+aTuU4gK/s1ZcaT/Rym1Lv2i9MnThe4StM0D3aDCfGU=;
+        b=VyzAK0YIoT1apt+toCAl2TBeJPlRGMXcVPIHhIMYZV9q26rbPv/kZCJOGslfLm0ihF
+         +VwxN/QtCdJiBAfQ6n4f75gasgUS5425NiO98cPTwTcvUNojFtHZnuo3MjIctqTyiXLZ
+         mHQopMM5mlW3ymvX/tnQoeH59ou5yz7f1kw96q+iqKsREfxtmqWrKHzAZDCSL/aBsuEx
+         DRak8M8BIYGx1+SRh9sYA8Nv2r1aFGhsW08PWlK1mJm/L4sq41ZsCjKGH/RGnKBqRHza
+         W6vav+Gh91ZwXDYkIorUCpmbdGH8uxOGq/g1svxWjNamp53IPLASABorMiSbo22lPJd3
+         aU0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796643954; x=1797248754;
+        d=1e100.net; s=20260707; t=1796644091; x=1797248891;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ma/Lu/oSAlHHEi1IDG61bflZP8Gyatf9b1HwLdWKi1c=;
-        b=PNtq/xRcuJHkGW9bGJivMi1FKhvaLEAnp78CO9JONwUhQbmbjEixhEa9Tm1Xh5Q3uT
-         iRHSkp51bk1+0YFslT7LpaTZTsHi+WGIWDL5b9DOEBjOw3cc99S90drWdOOSmw+oUjFC
-         UhMosbUXhC/3zeivBw5wpLLJgCd4b97JSnxQRDMwhKcSRejcntoF5nDFGrCiGxpUlcHA
-         harKqQ/A1b9PdMyzn8qzZwChsgjP5+DM/Ot9R35KYg4d3WTzDqCiiqLbEm+atavnHDQQ
-         YVbuUnBMTpEBXhExSTvMJ3gp40B5lE8FQ/N5OyjWOYXH2C6bpRYdp0wLzE7a7c12g1lk
-         gu3w==
-X-Forwarded-Encrypted: i=1; AL+hErGmWvQ/b645IYHlePvJS2kSmPOGfchK4LUAu/GHEA8cYZE0bFAVFIa2mYR/yOYSosoR+Ix1PNQgXknb@vger.kernel.org
-X-Gm-Message-State: APuU4Z/X01Yj1TNPfIxziZHneIAaFQuwmiCNwsPKb20xqwGhDXszT3tW
-	wWhZ/Xk58Gm2u+ZwwDJLwUAfFF5PutPE0gjpxz2thR0Zlnl3cUWHPltlpmgnESHMxuo67M703C8
-	v343pQIcSVRHAQt+urYKM8oKMl2vahne9JMcCm7JUEa3h9ZvbQ8+Xk6TF07oPQHbi
-X-Gm-Gg: AZFdTZfXYlxwY9Hy9DjwEW7h/1g1cwV/Zd7ljk4lmM9gS5rpfNLlXYBMb9bP2IwC3RZ
-	JWTsmRTGMjbdttVxR5+am0n/6AMsUbyVer0VRxMNva5ZNfZxLR/jxenHcw06HHuBPl6LqPwnDIC
-	JH5160z5/ILBh73hBxqg8GGNVzS2iH8QgvorYb1wPwtB+wlrm7cq2hKcQN5fYUvopeJ9nLLXV20
-	PFzM6JjxHcbok1mxmKxBD9JYKapOp28zPatRRpktYEabgjXWLyW276lSF+QfiG45onhTcJlhEd5
-	wdtHW99QrNI1AOQMlMPYj5bkciANNb/6V7JlyxcwTKVvG43yd0Xk4hHE9gglKKmIZO9AAWtEuP4
-	do+ly653OlgUg7jd2W2Rd1sg5SH5jn7oHDTuY3f61XsjwvfNFmsCfALAfOWCRiiNdXdYz/w==
-X-Received: by 2002:ac8:6891:0:b0:54d:2f0d:a83f with SMTP id d75a77b69052e-55e460abd90mr115266411cf.3.1796643953864;
-        Mon, 07 Dec 2026 03:45:53 -0800 (PST)
-X-Received: by 2002:ac8:6891:0:b0:54d:2f0d:a83f with SMTP id d75a77b69052e-55e460abd90mr115266091cf.3.1796643953372;
-        Mon, 07 Dec 2026 03:45:53 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3ffe0dsm415297366b.51.2026.12.07.03.45.51
+        bh=+aTuU4gK/s1ZcaT/Rym1Lv2i9MnThe4StM0D3aDCfGU=;
+        b=L4DJ0A1EDfFJb0ka/ZlEBG7oTnGwDf8AgezWdF0PXCSmQuiG50xDd8bt7JMZ2GMpLH
+         Jg/fNzn5f21ffjyyZQcC0IrgObmBQpNZnLpvSbppLPhzCNQ0s9PYQNFHxzi1/1KoJc47
+         Ue5i+8fIU47a5AV2Q91P1WPVNhZsQ60+PXCuR/McfqIcwE3OHVzlrKi9Kv1akCw0juGT
+         i3r9jttL0UzZtDPC+KZUK437k4LPpgamH6X4Vd5gkO1co5LPiactcjGK7ZR+ssy6upml
+         oXh1w10KQ7oZMOycRHbZz7WJJutlsQ3VOazllqieoHuRQk8Jk9MEJBJYhvuBCH72eg4k
+         anEA==
+X-Forwarded-Encrypted: i=1; AL+hErGbBYp87Jjmk0iChHUp30uBbWt0QWAswU6gp+HzapUpHnepJvMLF1c+YbVvoHv1znsvHpIR6XYP03HD@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNSw24wmiwlc5GP339pL1u6DCVd7nrL2nv0MCqimcq9ObH+u4d
+	QjeSBsrUMN3m+P+GzygZtJSXCt6FAP2nUB5kgS5AgINpIQxBRNMXlEYm
+X-Gm-Gg: AZFdTZc7uRmdW95wOJ87Zw0WS2abIvG74buAsF++TXCTrVX2fGRfXDniWHZnWa1DHcL
+	mLEOJS+H147Etr4QmNcqE82ptLr8bwBT3LVkNyVPUcA+9Wkr579CzxZZ4ERjU5qy30iZdA03eWA
+	WQ9DEXrKrFpr2PEG3LyIXfX6BYQAoYpca5x1O4tcfAuFdV1T+NR1zOKzoxZF30G5GmdYLR8A4YA
+	vsnKexBAJ9VDAKD9tSFnELPxs9NpTP2S0QanEFOlOwa6uTC8fRwHSC3wao3ZYCe6O6k/7XGd8JN
+	gItfwr5HaLSE788/vlcmsWSmyJAB8GB9VLdzhotXrNiBR6zj23cZuLHPkdwmmfTcn6RkCPFeJcV
+	szZDp2MFoDUfFCYnlUedhoj21gMv8C7R+NK+yZ1I08ji2GijYBq+CONVVLE9N1DKRRZq1Yw+OFw
+	m8fBSins9uOkRcImw44Ftz1iizS7Wf737w29bRIaeo5IrsrClYeoJXxin4ccDK/eNVKA+0qHvlV
+	jucv3QpY648XrYfKJBRgN3xZqRGGa4wMRx2zDmQGJ/NLyTp4UGWT/MQghgNOnrAhLoDp/07j/Xj
+	OkcHV0EQIHZrdzZkJLwnK9VSbLdVD/mcmZLMoD2A24yw84GtLoQb2HoRkXJQY4HrtXqZQb5WoBg
+	Md9m/N6/P
+X-Received: by 2002:a05:6512:ad5:b0:5bf:d653:ff04 with SMTP id 2adb3069b0e04-5c3861cc211mr2252563e87.60.1796644090636;
+        Mon, 07 Dec 2026 03:48:10 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b01e08ec4dsm16871131fa.26.2026.12.07.03.48.09
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 03:45:52 -0800 (PST)
-Message-ID: <5c732d8e-04a1-4127-9e34-1ed2a48e4ac7@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 12:45:50 +0100
+        Mon, 07 Dec 2026 03:48:10 -0800 (PST)
+Message-ID: <297b742b-3a91-4733-ad27-9e1321195bca@gmail.com>
+Date: Mon, 7 Dec 2026 13:48:08 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,84 +94,133 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] arm64: dts: qcom: sc8180x: add SLIMbus controller and
- BAM DMA nodes
-To: robertijtsma@gmail.com, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-sound@vger.kernel.org, Srinivas Kandagatla <srini@kernel.org>
-References: <20261207-sc8180x-audio-dts-v1-0-cfdf058c6e54@gmail.com>
- <20261207-sc8180x-audio-dts-v1-1-cfdf058c6e54@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261207-sc8180x-audio-dts-v1-1-cfdf058c6e54@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v2 4/4] iio: dac: bd79703: Support ROHM BD7971x DACs
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+ Matti Vaittinen <matti.vaittinen@linux.dev>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Kim Seer Paller <kimseer.paller@analog.com>,
+ Ariana Lazar <ariana.lazar@microchip.com>,
+ Rodrigo Alencar <rodrigo.alencar@analog.com>,
+ Joshua Crofts <joshua.crofts1@gmail.com>,
+ Janani Sunil <janani.sunil@analog.com>,
+ Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <cover.1796635514.git.mazziesaccount@gmail.com>
+ <02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
+ <axaU_7h35oD_UNG_@ashevche-desk.local>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <axaU_7h35oD_UNG_@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: _wZh0CH7pTpwbHXDq-8iXlw1QCyLdQcV
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzNiBTYWx0ZWRfX8I1YapPHlr0u
- G2Kgwmc2HALhfKP0HdUtaEFvFhU+NpPRjGjSbU0d52LaSTT7lTOpEp6GcplYeOh19TtYR8NtKGU
- jXcF6heQ0BDF8t1qKS4MgHXk1rgWpKo=
-X-Authority-Analysis: v=2.4 cv=QeTzLcbv c=1 sm=1 tr=0 ts=6b169c72 cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=pGLkceISAAAA:8 a=MCS1H97H-hn3gISNR_sA:9 a=QEXdDO2ut3YA:10
- a=kacYvNCVWA4VmyqE58fU:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzNiBTYWx0ZWRfX54cvIRDQMr7Y
- McdextGpVCrh9jdqmqwWiOb/xs6RDwQYY1Am9oeJYGkeZ6M4CCxwkXR12SUtlKr1y4vEXaazqSl
- ucnRz0nUISDxIw/WhL8zsu0ppTAHi77vmd10efFZVIfqDaZx6hrWt9Y1lAka2XiEn8yZoaQy4s4
- ww2Tr88Xdb6nhjDHxXQk7HRPSdYbzkQv6vug+1Fdyn6lkODQqUyCOjYCBaWOQFVgZ9SLpu8a3K3
- JTY/p00C/sWphy1GNx37tzeCaf1VwwGmHdvR3hWtV877BcJeOiXUZcrqvMHV86zNAP3+d99aiG4
- 8BwGKTelR6APFB90Exi1ztO+cWHEXUQKie0BOTeri80+jZv747pHtNRwnbjob9BdtXzKutm+eef
- y28KhR7JBQWT6TKesYg8h0XhDsvDac2Cpyiv2bwAfIofkp+CjSZeItS1Q0BxiHz3rfZVbZhaeKt
- OhrVTng9eFgzI6jCNRQ==
-X-Proofpoint-ORIG-GUID: _wZh0CH7pTpwbHXDq-8iXlw1QCyLdQcV
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
- priorityscore=1501 impostorscore=0 phishscore=0 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070036
 
-On 12/7/26 9:27 AM, Robert Ijtsma via B4 Relay wrote:
-> From: Robert Ijtsma <robertijtsma@gmail.com>
+On 07/12/2026 13:14, Andy Shevchenko wrote:
+> On Mon, Dec 07, 2026 at 11:34:10AM +0200, Matti Vaittinen wrote:
+>>
+>> The BD7971x are logically similar to BD7970x. Main difference is the
+>> amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
+>> BD7971x use 10-bit DAC word.
+>>
+>> The SPI data format differs. The BD7971x requires two least significant
+>> bits to be zeroes, and carries the DAC word in following 10 bits. The
+>> channel number is in highest 4 bits.
+>>
+>> Add support for the BD7971x family of DACs.
 > 
-> Add the LPASS SLIMbus NGD v2.1.0 controller (slim at 0x171c0000) and its
-> companion remotely controlled BAM DMA controller (slimbam at 0x17184000)
-> to sc8180x.dtsi, disabled by default for board-level opt-in.
+> ...
 > 
-> On SC8180X boards such as the Microsoft Surface Pro X, SLIMbus connects
-> the WCD934x audio codec (and downstream SoundWire WSA881x speaker
-> amplifiers) to the ADSP.
+>>   config BD79703
+>> -	tristate "ROHM Semiconductor BD79703 DAC driver"
+>> +	tristate "ROHM Semiconductor BD797xx DAC driver"
 > 
-> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
-> ---
->  arch/arm64/boot/dts/qcom/sc8180x.dtsi | 25 +++++++++++++++++++++++++
->  1 file changed, 25 insertions(+)
+> This...
 > 
-> diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> index a85e3211958d..aa991b026f08 100644
-> --- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> @@ -3730,6 +3730,31 @@ apps_smmu: iommu@15000000 {
->  			dma-coherent;
->  		};
->  
-> +		slimbam: dma-controller@17184000 {
-> +			compatible = "qcom,bam-v1.7.4", "qcom,bam-v1.7.0";
-> +			reg = <0x0 0x17184000 0x0 0x2c000>;
-> +			interrupts = <GIC_SPI 164 IRQ_TYPE_LEVEL_HIGH>;
-> +			#dma-cells = <1>;
-> +			qcom,controlled-remotely;
-> +			num-channels = <31>;
+>>   	depends on SPI
+>>   	select REGMAP_SPI
+>>   	help
+>> -	  Say yes here to build support for ROHM Semiconductor BD79703 Digital
+>> -	  to Analog Converter (DAC).
+>> +	  Say yes here to build support for a few ROHM Semiconductor Digital to
+>> +	  Analog Converters (DAC).
+>> +
+>> +	  | 8-bit   |  10-bit | channels | voltage ranges |
+>> +	  | BD79700 | BD79710 |    2     |  1 (VCC)       |
+>> +	  | BD79701 | BD79711 |    3     |  1 (VCC)       |
+>> +	  | BD79702 | BD79712 |    4     |  2 (VFS, VCC)  |
+>> +	  | BD79703 | BD79713 |    6     |  2 (VFS, VCC)  |
+> 
+> This is an interesting approach, does it look like a table in the help? What if
 
-Please read back base+0x1008 at runtime (BAM_NUM_PIPES)
+Yes. I see it as a table, (but I am biased). If you ask whether the help 
+is actually rendered as a table in same way as markdown:
 
-If it reads back as nonzero, we can drop this property I think
+| col 1 | col2 |
+----------------
+| foo   | bar  |
+| baz   | baf  |
 
-Konrad
+
+might be rendered by a viewer - then no. It is displayed as monospace 
+text. (Tested only with `make menuconf` from a terminal, which I tend to 
+use anyways).
+
+> the screen terminal is narrow, does it look okay? Also it's not how we have it's
+
+It looks okay to me. I mean, rows aren't messed up. The rightmost side 
+of the help is just not visible if it doesn't fit. And, since most of 
+the other lines are longer than the table (which is less than 60 chars 
+wide), the problem of end of the lines not being visible hits other 
+parts of the text long before reaching this table. So, if one is 
+interested in the help text, he needs anyways widen the terminal to read 
+the help.
+
+> done in the many other drivers that support number of chips. Not that I insist
+> to follow the style, but just questioning the chosen approach.
+
+I tried a few other approaches, but the table was finally the cleanest 
+way to explain the differences while having the part-IDs properly visible.
+
+> 
+> ...
+> 
+>> - * BD79703 ROHM Digital to Analog converter
+>> + * Driver for the ROHM BD79703 and similar Digital to Analog converters.
+> 
+> ...this...
+> 
+> ...
+> 
+>> -MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
+>> +MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");
+> 
+> ...and this have three (!) different texts. Please, unify to have
+> the same or very similar one.
+
+I suppose I can do this, although my personal opinion is that this is 
+again a _very_ silly requirement. I am wondering what artificial problem 
+this solves...
+
+Furthermore and in general, the requirements for a first line of a 
+header comment is completely different from the requirements for a 
+single line of help-text, that is also baked into a binary. Also, 
+requirements for the first line of a config text is different from the 
+above mentioned requirements. Finally, even if the text serve same type 
+of purpose, the purpose is still different for each of them. Hence, it 
+is just natural they _can_ be different, and it would be better if we 
+didn't invent yet another "general rule of thumb", just for the sake of 
+inventing it. That'll actually degrade the outcome.
+
+Yours,
+	-- Matti
+
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
+
+~~ When things go utterly wrong vim users can always type :help! ~~
