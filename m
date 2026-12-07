@@ -1,60 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796601118;
-	b=3A9Bb9MqBKj592f7Y1gV/0amhipd004T5YIq9mms8nlScCdXXVC1wKhaEf8U2X54hW+e
-	 LBgqcJl3Y451ieaDAtE9ZEhB7qgRvfd6j6uIZjE8RAXXvP7WmzStstyzlgwMKUGYGaKzS
-	 ugucPMYdA/nQUHQVWy/NTVKi7ehlJyip2rUrGU9KQgt85TDmVLKNFQRhsOZ2KfNrDlzfO
-	 isT+/lZc+uh53i7VO1XPOnmCGbJpfqB4tFRvOclAzRLLgirjj0dletTK6Yu0BfTWwk4Eh
-	 g4m3b9o76fpEPONHjVQwqGYjOHVrYrFwMwX1ns/roP7A/9TVlD5Jk5pmR1RtTq0MC/Q==
+	t=1796602832;
+	b=IIUewRYJZpBIshX6uKOmpzuNS91DNWQX/GVyQ3fBzwQ9KJWl/ZjD7R69Rj7fTPpTlO5s
+	 q6dSor3et05UX7igw+AbrMvIRAplKS1rpNZW2YJBarifwWT5xUtcFmrKKJ/IxwmEld44j
+	 yrzU8mujZwOpaZwMwtjMcto3qCNA/D6yw62pHBnelObWGGtS74FdUpi7mtMoGpjxnSfhJ
+	 JpqH3HDtVmJAm5763bQqdQ7Jh3zhLvp7HuIek7LmsQdaUabVQpLaciLPf0p0tRyGa73b3
+	 i2/klFubS2gKjG+bE9Js+W2VbhBgWxU5jVzDMi/F8/i4lCH3zC4AIYUuzoA9a0AI+wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796601118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796602832;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=P1kajeoD0zAso5WSoAuZlxYRyFUEbnbFqciPOEt7r2M=;
-	b=g+BVsjJhH9vjrvWGMTTilonKTwZAaLY7EnQOCL0HHipVABYpHvt/4hmaOGQeXrF72wuu
-	 nDc9BVcMaK+Mbp1nwLbLe0vLO+qHQoDgcO4rsrRwhabUg4uvH61dtxssqFZGKp35ZYK0N
-	 dL0yBl4jicCO67VfuQNOsOmVCTrDUzbFsr7CgZ9Y7ljYhQbH8YBF2zQuH74rt0Bes/wmD
-	 gxaJYFa54HIxo/ruNty80l24LjmxehOlmi40Lo6VIsLqXJvBuLqQYZUM+WHvUtGzBw4v0
-	 xJxo1trTwm8bzP3lsTe1p1uWoUi3KtpW1yhetRJVLP2z38pR6AqyKAwG13TVpZwpcKg==
+	bh=qxjlZkGAa/cfDI4M2wTVNtpVsxk8+OP4yXaS589QAuo=;
+	b=nOnYnOOrCrmmO977iCCeeD9frCZr8id2WhYpWhVYL7Vdbo92i3B7AN7NWnlw/gTAkDmz
+	 rssrirUin7ZJfbrGJVptrXkcqNyQmXoDtrH/h3kMri+mSmlJiKQcEVuifvCA5xCRY/0gf
+	 17ysj2DqwkaKHY7466NcvMJQ2t2lulOghvoquQ0PlZlKc7qE5qJhoccuvUbC1FzRBrFK5
+	 wlrTcQiLmuIWoJx6c7/70uXXdrh2+CCR0o3h56ro19eMItdVha2kbPrp8GtXqP6fJdR3l
+	 3FRvvE9qiqDCwpHXPGTL4eRYCSSt/gVCpWtspqubzNXK5th1QER9BDbRdOrpTB+b4nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0hI4JtS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gou5xnVv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75605606A6A7;
-	Sun,  6 Dec 2026 23:51:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52BDC606A31F;
+	Mon,  7 Dec 2026 00:20:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0hI4JtS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79F3B1F00A13;
-	Sun,  6 Dec 2026 23:51:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gou5xnVv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 055D91F00936;
+	Mon,  7 Dec 2026 00:20:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796601118;
-	bh=P1kajeoD0zAso5WSoAuZlxYRyFUEbnbFqciPOEt7r2M=;
+	s=k20260515; t=1796602832;
+	bh=qxjlZkGAa/cfDI4M2wTVNtpVsxk8+OP4yXaS589QAuo=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=l0hI4JtSyrKaCqPRA+xi00/bY7IeqAQ6PAwIfOJzUNnW3YcIGtOQKx9KhnuKrfwJA
-	 h90R8/W9f4grRX85mJOlgrYfEhKoCqqpTv62ox+NuT1NbTenE+D/vejNKC1SFjP+78
-	 490v+VS4791zY+M0WmgrZe9LT4Uk+zeVAz+yO9S3Y+I5JREdzAvdDWrM6b2sykfRX2
-	 CYXzuL+odmf0s5vTs+OEHIOf+BIzi/CYSN7CxG1nz4ngymzt3Vr0M5qD9TpfW5/h5l
-	 lFhcvh7dxDj40zalyBQG3KG/rTDfn7ggdJZwbtgmP2Q2/9AQHqMtEbbgduoo4S15Le
-	 NrTPNtx7iFSGA==
-Date: Sun, 6 Dec 2026 23:51:53 +0000
+	b=Gou5xnVvZm/jqybD5+WaFpD2bREh52sOPRInfevgXJIHfc7G545BjM+5fFzcZSkDp
+	 5v5roGT8EggM95w5fR0yHsRKR0WQyzhbk8GRlQZMtbyyjy1W3mb8CQNo1eDYbGz04q
+	 k1NQvXvAb7rLxLlXt6sqxDtzmomJdIm9Z9mWECfNivmqFvDRQiehPRHw+3sG85cIPs
+	 99NtFkfutgWpHYF5tewsFoJJv948uIIVlITE52OHEQ0THCXekEUb1bRGt5XWrUAMM0
+	 0suHmkfd8QGOdpIzNWICGkeSb8Z3muld2nD1tolw+PVrnH1V91RhbGlfBnCsCfpBmV
+	 XgFzu5kMVPCvw==
+Date: Mon, 7 Dec 2026 00:20:24 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Viral Patel <viral8854@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Dixit Parmar <dixitparmar19@gmail.com>, Victor
- Chernyakin <chernyakin.victor.j@outlook.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] iio: magnetometer: add Infineon TLE493D-W2B6
- driver
-Message-ID: <20261206235153.6fa0be86@jic23-hlaptop>
-In-Reply-To: <20261205-tle493d-v3-2-19fc44f81339@gmail.com>
-References: <20261205-tle493d-v3-0-19fc44f81339@gmail.com>
-	<20261205-tle493d-v3-2-19fc44f81339@gmail.com>
+To: =?UTF-8?B?TW9sbsOhciBNw6F0w6k=?= via B4 Relay
+ <devnull+matemolnar88.gmail.com@kernel.org>
+Cc: matemolnar88@gmail.com, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Mark Brown <broonie@kernel.org>, Dmitry Torokhov
+ <dmitry.torokhov@gmail.com>, Lee Jones <lee@kernel.org>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-input@vger.kernel.org, mfd@lists.linux.dev, Aidan MacDonald
+ <aidanmacdonald.0x0@gmail.com>, Alex Bee <knaerzche@gmail.com>
+Subject: Re: [PATCH v7 1/9] dt-bindings: iio: adc: axp209: Add AXP192
+ compatible
+Message-ID: <20261207002024.7ddab4d4@jic23-hlaptop>
+In-Reply-To: <20261206-axp192-v7-1-0200fc77da53@gmail.com>
+References: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
+	<20261206-axp192-v7-1-0200fc77da53@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -65,39 +71,23 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 05 Dec 2026 12:51:25 +0530
-Viral Patel <viral8854@gmail.com> wrote:
+On Sun, 06 Dec 2026 04:08:53 +0100
+Moln=C3=A1r M=C3=A1t=C3=A9 via B4 Relay <devnull+matemolnar88.gmail.com@ker=
+nel.org> wrote:
 
-> Add a driver for a 3-axis Hall effect magnetometer with 12-bit
-> resolution and a built-in temperature sensor. Communication is via I2C.
-> 
-> The driver runs the sensor in master-controlled mode. As /INT is
-> combined with the SCL pin, the interrupt and clock stretching are
-> turned off.
-> 
-> Communication uses raw I2C transfers rather than regmap. Once the PR
-> bit has been set, a plain read always begins at register 0x00, and the
-> register address byte of a write also carries trigger bits.
-> 
-> Channel data can be read through sysfs and through a triggered buffer.
-> 
-> Datasheet: https://www.infineon.com/assets/row/public/documents/30/49/infineon-tle493d-w2b6-datasheet-en.pdf
-> Datasheet: https://www.infineon.com/gated/infineon-tle493d-w2b6-usermanual-en_dc6d4e62-cde1-4d4b-87bb-c3368e25e35c
-> Signed-off-by: Viral Patel <viral8854@gmail.com>
-
-https://sashiko.dev/#/patchset/20261205-tle493d-v3-0-19fc44f81339%40gmail.com
-
-Some interesting comments.  Not sure there is much we can do about all of them
-though given the unusual nature of this device!
-
-Please take a look and reply here with a brief answer to each one so that
-we have it for the record.
-
-Looked good to me btw, so with those minor tweaks Andy asked for v4 should
-be ready to merge.
+> From: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+>=20
+> The AXP192 is identical to the AXP20x, except for two additional
+> GPIO ADC channels.
+>=20
+> Acked-by: Rob Herring <robh@kernel.org>
+> Reviewed-by: Chen-Yu Tsai <wens@csie.org>
+> Signed-off-by: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+> Signed-off-by: Moln=C3=A1r M=C3=A1t=C3=A9 <matemolnar88@gmail.com>
+Applied this one as independent of the rest.
 
 Thanks,
 
