@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658016;
-	b=ABSJoNqz6VX22xI1rjUPCCpupug8gsgWuC1a66toIdI5h2hg9hV8hUQNZtL1QSgKt3lC
-	 QibejA/RLghLXdNGbkTFThvTXLyUQJjR2rXqUcFuwwK7A1ZooY5y2cofXtrV/IPQUXDfG
-	 TSOvILzX3SOIp/6qCM3Duj3Y8cGvDIBw1XrE5o+7doRoCHhxjdmWb/SXeVKaWikI0+XiJ
-	 i4PmBrUMuU6WJQI+iZ/W5Zf6uhdEE8EXe2uGEm8bUH4w1ZPQjididO9TZIlk5GglwUsiM
-	 7wzoj0vmm4iGlFTm8uyOnuJyH3e1A+NYlz+bJIAXkgJo7Ilnf96bGZqj56FkV5q4piQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658016;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=7Bc10A8KsafkiUPTzQ0Rp879ZaKAMbK4keO7yyPAt18=;
-	b=bkg2IulsGpvkAs7zptpa9ot6/fUyg7E3tH4PBzIdDUpr/kbOBp22hkpjjZYIGUmNuzDR
-	 q8dZ45tiiM4b+rT62kVv4Y8Y2up/z9J4u0LDl7uEQu6AKMAkSM+TBJbu+SPvfN2mBj/Sp
-	 RYMkUloWj2zm/O+b1WTOI0eZ8njzxvwnr/rUkkLFelQozrPFpyeOFZZ8Dq7UXIg0M8HsI
-	 XRbDGPLFXgxHHlbGuN84iiimCu6WCE53V84yRUySBpl9LSpTw4PDxZv8B41SYCsegSnkt
-	 Pgk4ukNK3G6HEW+TOZFIfuVsIopdy/sRUE9bTlnEwDqFJLGZd/8S3g3cbUV2kaX309g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ssf/dgGM";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.7
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796658018;
+	b=mm6stUaGZhQ5nkU/jAJ/k3AdRYPg7x521morwsrVqrfSNN+5bop+KdAr3jz0nvkIZxL/
+	 4NMZRN7qiH89E56KJKf0B4ehzLXR4aXADQsRCflmILkDF9o/H9fi577tcSF/WIX6sy1c8
+	 pjuWxWUZn2K8hyXAJvQYpYFykzpoie5TIixz6+RNk/UnnbVY2kRe9KNdWi+6nfltr+Zl4
+	 qAOEBLRtitpkUKZV/amv4Z5BxsLVOntZ2PfTHI6N5D1724TSSpkS+gOTUjFPOW17kQo4P
+	 wHUh8Xp//yl1T2JP1DFXYMSoaJjBef/BfGDsht7PbuN9IDyOmjT1O5LZq+YSCa5xdBQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658018;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6SSskTDmggRsnS+vvxRS6ZgBoz1Jva9vDC6eZW06G/Q=;
+	b=AAg35Q/jIK/ymtt2JBE3KZQuHHWmQRnF9YLYQgwEr7b6ua4JjN1rgKA5iYbv+WNA87UF
+	 KHjyYDVJp1dPz3aq77ZWjyPlQWl9vYZ3jY6V55d86+j8DkLrZoIBJY1rGdgkbvWPE14Ft
+	 Rx7+tLCInEolnoW9x94x2kFYx85ctZh97poTA+wy08KbirLEsOlRuNh2XRQcQsI+60BVn
+	 ijJoC5u9HAnIDyMFOAxxBoUiQFfUZd31+0LwN5mc+dE34WspQGG6Hdp3j28bMCXFlYH7w
+	 EQaG6T8dSR2Ul+lVsZ6BxOLttNwry/bEvE/hdKVzbVbPT4QQ5v0sFP6WFivRY6cJpmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Ckxg0pam;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.7
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011007.outbound.protection.outlook.com [52.101.65.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1FF8606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 15:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6971A606A31F;
+	Mon,  7 Dec 2026 15:40:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6971A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ssf/dgGM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 385EC1F00936;
-	Mon,  7 Dec 2026 15:40:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658016;
-	bh=7Bc10A8KsafkiUPTzQ0Rp879ZaKAMbK4keO7yyPAt18=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ssf/dgGM3l1zRpujZGUU1tXq0hlw2BZz8y1YMd/YeBR8/+FR08lCTvXqL6wMhbk96
-	 Lq7huQfNU5Tj63U5DWzS3Hb7bWAajWLQU5VWKhU5f8+xAR4EJQUYv/q+inrgatvgTx
-	 hZiDOnpFaVlRm6t/2jCsW5CqqQxTP6bkHLQkJOfDO8UpGn3cFbo3/PSS6VEXH2fq+C
-	 rQfjAaASps10xoYXdd1SpZLA9SZxEgXAX34hqiSepzOHLH9Va0cOKZx8jC0l9CW2JU
-	 35wsDlWPUmrl9U/k41SIi8mf3+WfESbNoZGP5QpMS9DpFQwDShVuxlBUdQ1uVl28HB
-	 Vq8MlFZdaULmA==
-Message-ID: <sashiko-outbox-254374@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v10 2/3] net: cortina: Add CS7542 CPU network
- datapath
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261206-b4-cs7542-ethernet-v10-2-d78a9c49c6e9@gmail.com>
-References: <20261206-b4-cs7542-ethernet-v10-0-d78a9c49c6e9@gmail.com>
- <20261206-b4-cs7542-ethernet-v10-2-d78a9c49c6e9@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 15:40:15 +0000
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Ckxg0pam
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YP26P+ProUmyOC/+CWsRFcZmJeXtSyOnaUrh4+6zxLGV3CgAjGKP86Kf6Wkg1Mc2l8YGTsQfNxUbMiIRr3qfpzLNyMa2Xce47Eu4XjHptGxnrXrS3XcYHF0KYHrFzARq0TzSegk4rZuWp0eL1rEI+l0yo2rrRyKRLk6OUN1uPGX7it+yCPQ65nYCWwg6nIlpjRBE3s9Y9Sc2QM53jDuZjOjVJf6jLZyvo0o1NHmQjS00DG17k/Ye12WprTQbbGoAwVmKNVs9w+94idtZAGUuet/t6y7Ba5RZUqlwNnauHXZq5fG+bnhYngvoRy7PvrIVCUFP+4qzFxo1TTNJ4QcjVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6SSskTDmggRsnS+vvxRS6ZgBoz1Jva9vDC6eZW06G/Q=;
+ b=wA6Ciw3gyZKOT4RM7GHA/Ie/Yux5FqTKDNsMA+hmFzAvVHXaQ/h66G8oC/kLAYFU1JSWL13rk4t2/n4fE6yNQndha/r2OOmkAFMgjmRLrcdlhf5fsEawVLD0Mr8I/E2qKKXYgRxOspwxppgqU/0RCWBr5kAmme5ah/LkRkAiVtaPiB1+7wkvylanxe8Ge9l4e+xiUe8GvwjuCMtC1eRapgvbMrBg7X+zwxr2pJlT9bFI7o0KZC44NPhn6v29G+AFWu2q4ilH1Bxt5+cjmBsK08QhYZ+XuIuhEZFBFIN5lDSAf4NrnZM0tuEC9bKVu3AEjMKWBRRbRryON6y4gVjLTw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6SSskTDmggRsnS+vvxRS6ZgBoz1Jva9vDC6eZW06G/Q=;
+ b=Ckxg0pam5EEcUVDERM3WnE/X6khOKcSniT19OTQFVkDDJcfwbyDRb5EXZzxwIVi4hFBHke9ayxul2DfhJCoNop4Xtv3b16VgCohVqPOwUfumPcGqlVPzChWpX9/isNT/HscUaAm8zSSr+nycDGnDy5c04FQcjdBAYnA7nip70g1iRikvOSS2csvInJS6vaAb5eES9Vma4muBpJ5uOlf+SKBB/Og4+QMGXY215B6WgqUrEzRxErdEdW+cKdjrPdvxXLiMtHyOlYlqqgc9ZgIdyTsHnWb28HUVjQKWm4x3iQk15DS5Xf/vSgVmakvZWH4+MV4iNUkIctzkGUCaHNPOkg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA6PR04MB11986.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
+ 2026 15:40:14 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 15:40:13 +0000
+Date: Mon, 7 Dec 2026 09:40:03 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Francesco Dolcini <francesco@dolcini.it>
+Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, linux-bsp@toradex.com,
+	devicetree@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ARM: dts: imx7-colibri: fix UART_A CTS/RTS SODIMM pin
+ comments
+Message-ID: <axbTU2Emyb7dJFzs@SMW015318>
+References: <20261207141340.300206-1-francesco@dolcini.it>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207141340.300206-1-francesco@dolcini.it>
+X-ClientProxiedBy: PH0PR07CA0095.namprd07.prod.outlook.com
+ (2603:10b6:510:4::10) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,292 +101,102 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA6PR04MB11986:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 22c4a3a4-ff59-4ec1-8061-532a6bc29a8f
+request-id: 29bd9a74-35e8-4f4e-07c1-08df5478629a
+X-MS-Office365-Filtering-Correlation-Id: 29bd9a74-35e8-4f4e-07c1-08df5478629a
+X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|19092799006|366016|23010399003|10067099003|56012099006|261021123027099003|261021121427099003|261022105027099003|261009223027099003|261026140227099003|261028144727099003|261026121527099003|261102123227099003|18002099003|22082099003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	yuOMqbXvl2j0vPOVn4IRob6WEx1/7hwN0SDf9JQKnlIKfmHv7pPwr/EW1N4dCQcQE6q5VUv+1aQf/YK8w17qe7dhJXCxS3V4B2PZNWKyxmJY/jEYlu8AG5A0ZSQo+d+qDqscX0H2XnjUkHtrMEVS3X6n4jd0O+NlHHtygrnLUBLt1e0AA2piQi9MABQKU/5eb2Gz5c14IhWGx5jZGcH2FiY9OtrB7ra/0U/1jVtT3muJPspkDmWPSrAtDIUksm7QkmX6LWkwOi7+krUKMQ/mu6p2Zp/Lqxz7G58GcI2rl965qWkq9T44GMlCeGpP4abQWzQ9r3z4K4RYHqclXbuVPqj7EvofeVXs2XZFL7yO1rHYgFqmH/0FelPqEm59Pzb03FrRVJyN1VEEypnMqqC0svAKy+C1NQpzeT4TjPr8VS6mup6o/wFngjnsrBemf87TG139sncE2pNfhIYweM6GK3MMEjUD6EDR4qVRjdUib5W+IGkDBld2X7/WCVyq2yBVeFUN00JfVXSbghp6jsE/GiZl6SWBIQDBx1X8XFDYpjIFR8WQ39MyGOWqx9f3iosQgsxMTFJkCw4/Sss29uQghGW07j2/GlM2j6h3Ay/zYhQcM1PpBTIrh7CxpRIaBTsqJd0+75cy6ii+bpGCqFMtgw+LEsxJ7yTuYRegs3WYANc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(19092799006)(366016)(23010399003)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261022105027099003)(261009223027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?g5OcA8h3yMNaznGqM1an0X4eTst7grj+WA3EsEzRJz14h/zvyVtPMZvIx3Yv?=
+ =?us-ascii?Q?sC4txdBLvC+PidYwitppR2m0FtNmf65lBw+JKyIsdOmm8KCnzrk+fAhOx8kf?=
+ =?us-ascii?Q?ynACDmu9wnb08RmK4nHj7OVbnpaPIEs9JEUOeC1fPyNSI2KFdvUgef/Skkwf?=
+ =?us-ascii?Q?cjG91jbhUqx60wh9xuIxn7JI82VLcNZ866/Ugj7y/BJntg3o/NPqqrNdQKAR?=
+ =?us-ascii?Q?PwWaO+1gOYfiKEBvOUrvnZM7EDhJiK2ySKYPezWsClisM+oz/56rvLTIsjz0?=
+ =?us-ascii?Q?5cEY9jJ+uwLGLA+GgBZBSURwNYwSLKjPeTPgZ9+uOX59NgjDxUpm9om9k5UV?=
+ =?us-ascii?Q?P0BctQqNhrmfnbMn8MBLmqToVYUtn9lKYxG46NG7LP5mhrIgooNITtlmI72G?=
+ =?us-ascii?Q?EgCwWf7QopmSchk2utrL3w96ZRj9mb7oU5MLOTx5JhaE5bVsYsS0GAIx/6Bc?=
+ =?us-ascii?Q?ZUxuRyfyzzqvcqao705Of/nFuBSbaRELenoj7hm1na2rPu1i94P5LdNT+vkS?=
+ =?us-ascii?Q?28UTFZpmUdqihn30CnYwaaILN3/4MxGE3BqLeol+TE10GShgTILOjlffYCj1?=
+ =?us-ascii?Q?xA3ZwDEfh6yScixl8oOQjk43zOLGOu8hmYXq+1yWDJym9OT9kThxhisGCDdb?=
+ =?us-ascii?Q?XOxS5bNhgI0oNjZIrjViep6p2Yx1hyeg7Qw0O3ivg99S4WdcdOQuQ8AHKwGY?=
+ =?us-ascii?Q?Vk3r4qxflf6qxDhZahPNpzapeOxn+GHPKfZXfwMrpSgv9Ka9AClKKA/zSB9Q?=
+ =?us-ascii?Q?RgjBDzIUg2kh4g2NTQJCiMOyKwpwrxwCNiUj4CcJ3rpgtxe8NU0pM6neQHfv?=
+ =?us-ascii?Q?bMmsFGwdlx+3DTPMULfEtJgGUYCraFFiwJACeU9acrhA+z7oAMSfTC5IJJCz?=
+ =?us-ascii?Q?KoD2ubru8OJo6+z2hgnY+W6287CoH/inYPQOGmB1gUQQXe8/pmWdoxHK6tD6?=
+ =?us-ascii?Q?5MZXajZryGVkY3aYhCYn5qoARxk1LlhHGtbefipoj+V+HNAPwfNAMJJcRHgs?=
+ =?us-ascii?Q?yYPxBFAJPHTwJVUQ0ANLA9+eD73E1mLI02uzDWEPW6DFa2vLyiEda03WNnJI?=
+ =?us-ascii?Q?VwvyyC2S+parGhJk51V6YxCHnhdlprpCSqGG09/u/6+t6oScaTv/X4NjpqYC?=
+ =?us-ascii?Q?ILupMTwLWFxRm1ik/8oIqTH7y27reu/nOKgXs2oS2q8Uc3G1lEoyJtzbyTev?=
+ =?us-ascii?Q?5uQIUD+RekzxPzAVHXcz6ZjEbqKrAeQ+uiYdmdK40X5grUvLDuW/38QcPWqw?=
+ =?us-ascii?Q?bNyLhcbpkh7q4gSylpTyN9pSbTaNM/n5zB+uxn9Lon7YcxjZfu86iW53OiUd?=
+ =?us-ascii?Q?uw8FarF5hfSvuDSuVIVz9Gx+0WKr9ah/evkD6Kfbo3Sy6moP/cuApUXUcK5H?=
+ =?us-ascii?Q?dAfxsK/Zjb9VGsXSlAHuCOaJdAjkwEBqX+v8XdwgYjfTu/RIQpDt5oLkcdTI?=
+ =?us-ascii?Q?i+n5dIXDYN5YilhrZ9p145NjHBpemXin6DSx5Azp5vAgTUZtvqqx/BIVtqhn?=
+ =?us-ascii?Q?o8PcJTI/hblFzmC3GHgmv+aCFCDOoleTKKXekaPbL0H3jL99CARgpxGImyPY?=
+ =?us-ascii?Q?7mhWf/Qr23+gxTjlTQ+Uod4PqhwuYV1Pys6uqCJgo4GlgqieaCa9ipMGB9DT?=
+ =?us-ascii?Q?IYHLKUFx2FzyrAq0nqrOZkC2RC42Ida2fyWDyM9wNt1Kl9XOHpQONMvOmXdp?=
+ =?us-ascii?Q?BwmN8dcS3AoZSbvHvsgeJMdhEsvbpxIC3Kb5EOh1WJ+Q1F1Y51JsWFt8spe/?=
+ =?us-ascii?Q?j0AETEMPPWNex/ln/lKewXDn5dPPscpGsm91AfscWB48dbt4tIup?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 29bd9a74-35e8-4f4e-07c1-08df5478629a
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:40:13.9179
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 6rO78d1RjYyCM43GAjiXjXSeBEbn/l0T/oy1NDKMVU5rWUZL3OWVKe0QR/mXPcB3TKZirMzA+qchi6/f/ozqH1We1woDzavICK/wMeiz2LdpGMbli2asE9KRF1aaCW6Y
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA6PR04MB11986
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] net: cortina: cs_ne_rx_rearm() races with concurrent RX poll
-  and IRQ
-- [Medium] net: cortina: per-packet rx_lock contention and MMIO loop in
-  cs_ne_rx_poll()
-- [Low] net: cortina: misplaced Link trailer inside commit message body
-- [Low] net: cortina: missing HAS_DMA and RESET_CONTROLLER Kconfig
-  dependencies
-- [Low] net: cs_ne_mac_link_up() enables RX pause outside phylink state
-  tracking
---
-
-commit 8ff95ac9981630c80f8e41d2366b525e523ce788
-Author: Fil Dunsky <filipp.dunsky@gmail.com>
-
-net: cortina: Add CS7542 CPU network datapath
-
-This commit adds the Cortina CS7542 three-GMAC network engine driver with
-phylink, per-port NAPI RX, and a shared coherent TX ring.
-
-> Link: https://lore.kernel.org/all/sashiko-outbox-251080@kernel.org/
-> The RX path bounds XRAM descriptors to their configured slices, keeps
-> the DMA buffers in their assigned pools and uses ordinary pages for
-> jumbo payload. The transmit path maps buffers before taking the shared
-> lock and frees completed SKBs after dropping it.
+On Mon, Dec 07, 2026 at 03:13:38PM +0100, Francesco Dolcini wrote:
+> From: Francesco Dolcini <francesco.dolcini@toradex.com>
 >
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> The pinctrl_uart1 comments have SODIMM 25 and SODIMM 27 swapped.
+>
+> UART_A RTS is on SODIMM 27, connected to ball D8 (SAI2_TXC, muxed as
+> UART1_DTE_CTS, which is the output in DTE mode). UART_A CTS is on SODIMM
+> 25, connected to ball D9 (SAI2_TXFS, muxed as UART1_DTE_RTS). The gpio6
+> gpio-line-names already match this.
+>
+> Fixes: 12c8aa9b8d41 ("ARM: dts: imx7-colibri: add clarifying comments")
 
-[Severity: Low]
-Is this Link trailer misplaced inside the commit message body?  It sits
-above the final prose paragraph rather than in the trailer block, which
-breaks git interpret-trailers and checkpatch parsing.
+I think it needn't fixes tag because it is not user visiual issue.
 
-> diff --git a/drivers/net/ethernet/cortina/Kconfig b/drivers/net/ethernet/=
-cortina/Kconfig
-> index aaf9e294b70b9..6a93e28bd42b2 100644
-> --- a/drivers/net/ethernet/cortina/Kconfig
-> +++ b/drivers/net/ethernet/cortina/Kconfig
-> @@ -20,4 +20,17 @@ config GEMINI_ETHERNET
->  	help
->  	  This driver supports StorLink SL351x (Gemini) dual Gigabit Ethernet.
-> =20
-> +config CS7542_ETHERNET
-> +	tristate "Cortina CS7542 network engine"
-> +	depends on OF && OF_RESERVED_MEM && HAS_IOMEM
-> +	select PHYLINK
-> +	select MFD_SYSCON
+Frank
 
-[Severity: Low]
-Should CS7542_ETHERNET depend on HAS_DMA and select (or depend on)
-RESET_CONTROLLER?
-
-cs_ne_probe() unconditionally requires both: without RESET_CONTROLLER,
-devm_reset_control_bulk_get_exclusive() returns -EOPNOTSUPP, and without
-HAS_DMA, dma_set_mask_and_coherent() returns -EIO.  Since no platform
-symbol selects ARCH_HAS_RESET_CONTROLLER for CS7542, RESET_CONTROLLER
-defaults to n and Kconfig currently permits building a driver that can
-never bind.
-
-> diff --git a/drivers/net/ethernet/cortina/cs752x_ne.c b/drivers/net/ether=
-net/cortina/cs752x_ne.c
-> new file mode 100644
-> index 0000000000000..581a0b82f228e
-> --- /dev/null
-> +++ b/drivers/net/ethernet/cortina/cs752x_ne.c
-
-[ ... ]
-
-> +/* Called with rx_lock: all CPU free-list producers share one FIFO. */
-> +static bool cs_ne_qm_push_buffer(struct cs_ne *ne, struct cs_ne_rx_buf *=
-buf)
-> +{
-> +	u32 value =3D qm_rd(ne, QM_CPU_PATH_STATUS_0);
-> +
-> +	/* Never write a full FIFO or spin until room becomes available. */
-> +	if (FIELD_GET(QM_SDRAM_ADDR_FIFO_WR_CNT, value) >=3D 28)
-> +		return false;
-> +	list_del_init(&buf->pending);
-> +	buf->state =3D CS_NE_RX_HW;
-> +	qm_wr(ne, QM_CPU_PATH_LINUX_SDRAM_ADDR(buf->pool), lower_32_bits(buf->d=
-ma));
-> +	return true;
-> +}
-> +
-> +static void cs_ne_rx_kick(struct cs_ne *ne)
-> +{
-> +	struct cs_ne_rx_buf *buf;
-> +
-> +	spin_lock_bh(&ne->rx_lock);
-> +	if (ne->rx_stopping)
-> +		goto unlock;
-> +	while (!list_empty(&ne->rx_pending)) {
-> +		buf =3D list_first_entry(&ne->rx_pending, struct cs_ne_rx_buf, pending=
-);
-> +		if (!cs_ne_qm_push_buffer(ne, buf))
-> +			break;
-> +	}
-
-[ ... ]
-
-> +static bool cs_ne_rx_claim(struct cs_ne_port *port, const dma_addr_t *dm=
-a,
-> +			   struct cs_ne_rx_buf **bufs, unsigned int count)
-> +{
-> +	struct cs_ne *ne =3D port->ne;
-> +	struct cs_ne_rx_buf *buf;
-> +	unsigned int i;
-> +	bool valid =3D true;
-> +
-> +	if (!count || count > CS_NE_RX_MAX_BUFS)
-> +		return false;
-> +	spin_lock_bh(&ne->rx_lock);
-> +	for (i =3D 0; i < count; i++) {
-> +		bufs[i] =3D NULL;
-> +		buf =3D xa_load(&ne->rx_buffers, dma[i] >> CS_NE_RX_DMA_SHIFT);
-> +		if (!buf || buf->dma !=3D dma[i] || buf->pool !=3D port->id ||
-> +		    buf->state !=3D CS_NE_RX_HW) {
-> +			valid =3D false;
-> +			continue;
-> +		}
-> +		buf->state =3D CS_NE_RX_CPU;
-> +		buf->sync_off =3D 0;
-> +		buf->sync_len =3D 0;
-> +		bufs[i] =3D buf;
-> +	}
-> +	spin_unlock_bh(&ne->rx_lock);
-> +	return valid;
-> +}
-
-[ ... ]
-
-> +static void cs_ne_rx_recycle(struct cs_ne *ne, struct cs_ne_rx_buf **buf=
-s,
-> +			     unsigned int count)
-> +{
-> +	struct cs_ne_rx_buf *buf;
-> +	LIST_HEAD(recycled);
-> +	unsigned int i;
-
-[ ... ]
-
-> +	spin_lock_bh(&ne->rx_lock);
-> +	list_for_each_entry(buf, &recycled, pending) {
-> +		buf->sync_len =3D 0;
-> +		buf->state =3D CS_NE_RX_PENDING;
-> +	}
-> +	list_splice_tail(&recycled, &ne->rx_pending);
-> +	spin_unlock_bh(&ne->rx_lock);
-> +}
-
-[Severity: Medium]
-Can the RX path avoid taking the device-wide ne->rx_lock twice per packet
-and holding it across per-buffer MMIO reads?
-
-During a full 64-packet NAPI poll in cs_ne_rx_poll(), ne->rx_lock is
-acquired 64 times in cs_ne_rx_claim(), 64 times in cs_ne_rx_recycle(),
-and again on every 8-packet batch and poll exit in cs_ne_rx_kick().  In
-cs_ne_rx_kick(), the lock is held across the entire ne->rx_pending drain
-loop while cs_ne_qm_push_buffer() issues an uncached QM_CPU_PATH_STATUS_0
-read and a QM_CPU_PATH_LINUX_SDRAM_ADDR write for each buffer, stalling
-concurrent NAPI polls on the other GMACs.
-
-Collecting recycled buffers on a NAPI-local list to splice once per
-cs_ne_rx_kick() batch, tracking available FIFO room instead of re-reading
-QM_CPU_PATH_STATUS_0 on every buffer, and using atomic state transitions
-on buf->state (since ne->rx_buffers is immutable after probe and each pool
-belongs to one port) would remove the per-packet global lock contention.
-
-[ ... ]
-
-> +static void cs_ne_rx_rearm(struct cs_ne_port *port, struct napi_struct *=
-napi)
-> +{
-> +	struct cs_ne *ne =3D port->ne;
-> +	u32 irq =3D NI_CPUXRAM_RXPKT_INTERRUPT(port->id);
-> +	u32 status;
-> +
-> +	/* Drain the latched event while masked, then check for queued work.
-> +	 * A new event after the clear can still raise the interrupt on unmask.
-> +	 */
-> +	status =3D ni_rd(ne, irq);
-> +	if (status)
-> +		ni_wr(ne, irq, status);
-> +	if (cs_ne_rx_wr(port) !=3D port->rd)
-> +		napi_schedule(napi);
-> +	else
-> +		ni_wr(ne, NI_CPUXRAM_RXPKT_INTENABLE(port->id), 1);
-> +}
-
-[ ... ]
-
-> +	if (done) {
-> +		ni_wr(ne, NI_CPUXRAM_CPU_CFG_RX(port->id), rd);
-> +		port->rd =3D rd;
-> +	}
-> +	if (retry)
-> +		return budget;
-> +	if (done < budget) {
-> +		/* ndo_stop waits for the IRQ rearm after releasing NAPI ownership. */
-> +		rcu_read_lock();
-> +		if (napi_complete_done(napi, done)) {
-> +			spin_lock_bh(&ne->rx_lock);
-> +			if (READ_ONCE(port->opened) && !ne->rx_stopping &&
-> +			    !READ_ONCE(port->rx_fault)) {
-> +				/* A delayed poll also handles completion without an edge. */
-> +				if (defer)
-> +					mod_delayed_work(system_wq, &port->rx_owned_retry,
-> +							 msecs_to_jiffies(1));
-> +				else
-> +					cs_ne_rx_rearm(port, napi);
-> +			}
-> +			spin_unlock_bh(&ne->rx_lock);
-> +		}
-> +		rcu_read_unlock();
-> +	}
-
-[Severity: Medium]
-Can cs_ne_rx_rearm() race with a concurrent cs_ne_rx_poll() after
-napi_complete_done() releases NAPI ownership?
-
-On SMP with CONFIG_NET_RX_BUSY_POLL active (or gro_flush_timeout
-scheduling napi_watchdog()), another CPU can claim NAPI immediately after
-napi_complete_done() clears NAPIF_STATE_SCHED and before CPU0 acquires
-ne->rx_lock:
-
-CPU0 (cs_ne_rx_poll)                 CPU1 (__napi_busy_loop)
-port->rd =3D rd;
-napi_complete_done(napi, done)
-  /* clears NAPIF_STATE_SCHED */
-                                     cs_ne_rx_poll()
-                                       ...
-                                       port->rd =3D rd;  <-- data race
-spin_lock_bh(&ne->rx_lock)
-cs_ne_rx_rearm(port, napi)
-  read port->rd  <-- data race
-  ni_wr(..., RXPKT_INTENABLE, 1)  <-- unmasks IRQ mid-poll
-spin_unlock_bh(&ne->rx_lock)
-
-Because port->rd is written outside ne->rx_lock, this produces a data race
-on port->rd and lets CPU0 unmask NI_CPUXRAM_RXPKT_INTENABLE while CPU1 is
-actively polling.  In the same window, a delayed cs_ne_rx_rearm() can also
-bypass a defer backoff or port->rx_fault set by CPU1, or clear
-NI_CPUXRAM_RXPKT_INTERRUPT concurrently with hardirq cs_ne_rx_irq() after
-a later poll unmasked the IRQ, causing cs_ne_rx_irq() to read status 0 and
-return IRQ_NONE.
-
-[ ... ]
-
-> +	/* Honor PAUSE from a fixed-link partner without generating it.
-> +	 * All MACs share the source address prefix used for TX PAUSE.
-> +	 */
-> +	if (mode !=3D MLO_AN_FIXED || duplex !=3D DUPLEX_FULL || !port->fixed_r=
-x_pause)
-> +		val |=3D NI_MAC_RX_FLOW_DISABLE;
-
-[ ... ]
-
-> +	/* An asym-pause-only partner can send PAUSE on a fixed link. */
-> +	fixed_link =3D of_get_child_by_name(np, "fixed-link");
-> +	port->fixed_rx_pause =3D of_property_read_bool(fixed_link, "asym-pause"=
-) &&
-> +			       !of_property_read_bool(fixed_link, "pause");
-> +	of_node_put(fixed_link);
-
-[ ... ]
-
-> +	port->phylink_config.mac_capabilities =3D MAC_10 | MAC_100 | MAC_1000FD;
-
-[Severity: Low]
-Can cs_ne_mac_link_up() enable RX PAUSE through phylink instead of
-ignoring rx_pause?
-
-Because port->phylink_config.mac_capabilities omits MAC_SYM_PAUSE and
-MAC_ASYM_PAUSE even for an asym-pause-only fixed link,
-phylink_get_fixed_state() resolves MLO_PAUSE_NONE, logs "flow control off"
-on link-up, and reports no pause support via ethtool while hardware
-actually honors RX PAUSE.  Setting MAC_SYM_PAUSE | MAC_ASYM_PAUSE for that
-fixed-link case lets phylink resolve tx_pause=3Dfalse, rx_pause=3Dtrue (and
-phylink already rejects runtime pause changes on MLO_AN_FIXED) so
-cs_ne_mac_link_up(), link-up logs, and ethtool stay consistent.
-
-Manually reading the fixed-link child node also misses the legacy 5-cell
-fixed-link array binding handled by phylink_parse_fixedlink().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-b4-cs7542-=
-ethernet-v10-0-d78a9c49c6e9@gmail.com?part=3D2
+> Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+> ---
+>  arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi b/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
+> index bd66745312a0..ad192d6701aa 100644
+> --- a/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
+> +++ b/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
+> @@ -943,8 +943,8 @@ MX7D_PAD_GPIO1_IO11__PWM4_OUT		0x79 /* SODIMM 67 */
+>
+>  	pinctrl_uart1: uart1grp {
+>  		fsl,pins = <
+> -			MX7D_PAD_SAI2_TX_BCLK__UART1_DTE_CTS	0x79 /* SODIMM 25 */
+> -			MX7D_PAD_SAI2_TX_SYNC__UART1_DTE_RTS	0x79 /* SODIMM 27 */
+> +			MX7D_PAD_SAI2_TX_BCLK__UART1_DTE_CTS	0x79 /* SODIMM 27 */
+> +			MX7D_PAD_SAI2_TX_SYNC__UART1_DTE_RTS	0x79 /* SODIMM 25 */
+>  			MX7D_PAD_UART1_RX_DATA__UART1_DTE_TX	0x79 /* SODIMM 35 */
+>  			MX7D_PAD_UART1_TX_DATA__UART1_DTE_RX	0x79 /* SODIMM 33 */
+>  		>;
+> --
+> 2.47.3
+>
+>
