@@ -1,88 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658473;
-	b=Q+rmgt8C3kJn5cvrpjGOMF/9v5qub4q0LipN2POYbmZ+nJZNe/mEVcctJaEE0y48S8jO
-	 rq5l7DIsE0ht/3XTNW5cNv6n+FRwZ8LVB3SpNQePCuT3bMtj9kPgMkh5RCTKjjWFXEFAZ
-	 lxL0SKFpGcx8uCx2hxveOCEOOg49esAQyqXcXnTuZhImNgRH6EhlJvIAKOM7mp87DWJDN
-	 WHZtBI7UPDFNgcF8lNCQW+p+Xbgtk4M505odPLwfz+Q+BbFy+CpzwpnWxjrWLGqVzxXZp
-	 eZhd+Zvkqc1ZB74tWmBZOSO9VxHgDzLEexgDvNmtS3I+eitD/jWSczcL5oR93Vkb9Tg==
+	t=1796658739;
+	b=LIbXB3P7UdH4cybdsEBqY2o2qfnE1FB1odxX0aIjUG/GWwXSrTZ1b0LJjNwqFgIn62qq
+	 DVfnPCal5z6uUe0nfPkbh+6Gm1aQTP17deCZqC3rrq03xPR0x6PjCc2069ntRUq9gKijD
+	 tv9hTEYcU4ay/mHhJJE7SlVgZ1fb0aMHoepS7tSPv/zbGyIbmjhbmLpNWTGxNrFZzkwXG
+	 4PGExO/rmHGeQxQ85BmJJmc/pG26DpFeEajUcJ1mqax8yhIBG9p/FBP2LfCgspuWunldl
+	 hCg5wQAXJhrAY5P/ubkAAwz2j75UUwdMW8CTrDTVzMK+ruAgqkHCMHWTpmOtf/aNO3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658473;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=Iy6ukPeVfa+dNCADDTtK3pMnHpgqFsV1uaVGNCFui6U=;
-	b=B2fIvq1K9ncGgp5Qb4UDi3TkL8xfDt+ASgWE2lupGaIlMVHYj5Fek3vgHH4iVdQsuypK
-	 Uxjwm+qq6oeK1B5YohlGJgTQBAelnL7tiT4h3MPtTEpyiy59d3JP2aEpurdNV/UDbCH6N
-	 oHSTwu1DvfOO9i1StX6XYoYW5MKM3s92tqvIM1J1V4Lz0S78czsp10RhU1GdeIgUD4rYQ
-	 MDgb76ATCvanrKTi+PQ6DdvxtdJtmyYJgoWlfDyy78fWHPSsn+R9h1yivFPo2F2SgAM8i
-	 16bla991VxxXWbdMRX8cCEIxebvZRVYEuxxyaf8dfkcWInajq+Jo01vFKtaveuGeLRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658739;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 References:X-Priority:X-GUID:X-Has-Attach:X-Mailer:Mime-Version:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=O22Cw8lXSGXlgdm3yMP3JNRdL5QTTtHn0pdojvhY4ro=;
+	b=zKMYi24XVBFbZhTvJcp34aYWDgJnRtPnxUN5zEjD2hG9m7foHgETw0ZKS3trfZnbO6rs
+	 qLKf0C2yGiFmjwCWZ+ddmtJBbUbScGripalyhOjoQE4jpc6EW3sQRjqpvbT4QsyRtzLDv
+	 R5nysNK0MGqnXIE6iHyCYOFbmNu+t05YIEnZaB59HsfqUZ4mt8n4EnexhDNBtQS0vOHpN
+	 TB+4gXwgPMNd7TNbroxR38VlP4TJnTd+QBYHSO/0QTepH/FFiOzKIGojDDZydnZtY5YPU
+	 QgKLnNcBzDcuemTYFtdDvAcbT2WPo8DlVsVt5aMm6+vYawfjz0Lulj+oZkHPqjQqqfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MMTKE+gV;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Vkx1gs8d;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F61606A31D;
-	Mon,  7 Dec 2026 15:47:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F61606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5837606A31D;
+	Mon,  7 Dec 2026 15:52:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5837606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MMTKE+gV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796658474; x=1828194474;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=Iy6ukPeVfa+dNCADDTtK3pMnHpgqFsV1uaVGNCFui6U=;
-  b=MMTKE+gVI8KmLJSV0SbSjlWhG8L/WLzWEuTk4MlF1KwjDWMpFoC3pK/d
-   s7Idd9EhHFLawFoBCi7c6dlw0xNn3VdM9Zje/4VUlBgg2W+VuUiM15Rod
-   y0sUDE8b4qfdu7MoHcA2OtPNw0/mjHUxxC9+IIG8YhwSDJx4KhKdand9o
-   oUEKyjpvbOND/8Ghth31BMQ1D+QzoYNg+Rpb6PzFp5T1PEMBXmcCRO0Or
-   75Ovh6rtZF1COHINjRGu6df3pMxfZ01ZDeRuvgWa0P2xy8ZMQ9xocRAun
-   QIew5/M/g0ld92fBenwH0Gq21J3lf5AsnSX4NBcm6ZI2lbWMxoG8Y5lu2
-   g==;
-X-CSE-ConnectionGUID: FobG6lC+Tp+ssgSMSiyj+g==
-X-CSE-MsgGUID: kkAeDwg7Txemr1Gtx/qTjA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5577998"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5577998"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:47:53 -0800
-X-CSE-ConnectionGUID: GVuZbny4RA2Lg+p+/TVyng==
-X-CSE-MsgGUID: j/ePk1tsSm6T3T5cVh4RfA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14523282"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:47:48 -0800
-Date: Mon, 7 Dec 2026 17:47:45 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: r4nd3l8888@gmail.com
-Cc: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Lee Jones <lee@kernel.org>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-input@vger.kernel.org, mfd@lists.linux.dev,
-	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
-	Alex Bee <knaerzche@gmail.com>
-Subject: Re: [PATCH v8 06/10] power: axp20x_battery: Support battery status
- without fuel gauge
-Message-ID: <axbVIcer-mStKBp2@ashevche-desk.local>
-References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
- <20261207-axp192-v8-6-26fc6a4890b4@gmail.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Vkx1gs8d
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Mime-Version:Message-ID:
+	Content-Type; bh=O22Cw8lXSGXlgdm3yMP3JNRdL5QTTtHn0pdojvhY4ro=;
+	b=Vkx1gs8deuTCq2KS6eDkmMCLZL+7hs9pJkViGY4C5e1WE1XPtTESLPIoi1gfGD
+	QrNX021h5OIzBMgjW/UiEe9ZRyAwedzu+V3H+GmVnO5oihZ2ZaoG3Hs7nxVwveqy
+	kFt7SNbsMg1LxNgE13HhJiC9gLc/znuNgr1LLy1PiHNio=
+Received: from roberpc1 (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgBXdHYN1hZrELLwKQ--.20046S2;
+	Mon, 07 Dec 2026 23:51:41 +0800 (CST)
+Date: Mon, 7 Dec 2026 23:51:40 +0800
+From: "roberhu001@163.com" <roberhu001@163.com>
+To: "Krzysztof Kozlowski" <krzk@kernel.org>
+Cc: wens <wens@kernel.org>, 
+	jernej.skrabec <jernej.skrabec@gmail.com>, 
+	samuel <samuel@sholland.org>, 
+	robh <robh@kernel.org>, 
+	krzk+dt <krzk+dt@kernel.org>, 
+	conor+dt <conor+dt@kernel.org>, 
+	devicetree <devicetree@vger.kernel.org>, 
+	linux-arm-kernel <linux-arm-kernel@lists.infradead.org>, 
+	linux-sunxi <linux-sunxi@lists.linux.dev>, 
+	linux-kernel <linux-kernel@vger.kernel.org>, 
+	"Krzysztof Kozlowski" <krzk@kernel.org>
+Subject: Re: Re: [PATCH v3 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
+References: <20261206024158.31959-1-roberhu001@163.com>, 
+	<20261206024746.6838-1-roberhu001@163.com>, 
+	<179661770935.531324.15521577899827993978.b4-reply@b4>
+X-Priority: 3
+X-GUID: 9806454F-E3C5-4218-8961-254E4303E41F
+X-Has-Attach: no
+X-Mailer: Foxmail 7.2.25.600[cn]
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,103 +73,64 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261207-axp192-v8-6-26fc6a4890b4@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Mime-Version: 1.0
+Message-ID: <202612072351403950840@163.com>
+Content-Type: text/plain;
+	charset="UTF-8"
+Content-Transfer-Encoding: base64
+X-CM-TRANSID:PygvCgBXdHYN1hZrELLwKQ--.20046S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJr4kJFW8Kw47Zr1DKw4DArb_yoW5JrWfpF
+	Z3CFnrtFW8Zw13W397J3WxCr45Zw1kAa1akFWDWr97trsrCF1FqrnIkwn0kFyUAFWxuFWS
+	vF409w1rKr4UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRdhL5UUUUU=
+X-CM-SenderInfo: purev2tkxqiii6rwjhhfrp/xtbC5w0ZtGsW1g09RwAA3b
 
-On Mon, Dec 07, 2026 at 01:39:26PM +0100, Molnár Máté via B4 Relay wrote:
-
-> Add a "has_fg" flag to indicate that the chip has a fuel gauge.
-> Report battery full status on chips with no fuel gauge using the
-> battery voltage, unless charging is disabled or there is no battery.
-
-> Signed-off-by: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
-> [Molnár Máté: rebased onto the current driver, which now has per-variant
->  descriptors and callbacks; dropped the review tags because of the rework;
->  move the check into a helper, check the charger enable and battery
->  presence bits, use MICROVOLT_PER_MILLIVOLT, set has_fg on the AXP717]
-
-Instead of polluting each patch, just make the summary in the cover letter,
-more review rounds more changes more pollution here.
-
-...
-
-> +/*
-> + * Without a fuel gauge, report a battery as full when its voltage is at least
-> + * the recharge threshold. According to the AXP192 datasheet, charging restarts
-> + * when the battery voltage drops below V_rch = V_tgt - 0.1 V.
-> + */
-> +static int axp20x_battery_status_no_fg(struct axp20x_batt_ps *axp20x_batt,
-> +				       int *status)
-> +{
-> +	unsigned int reg;
-> +	int max_uv, bat_uv;
-> +	int ret;
-
-Keep it in reversed xmas tree order. Also I would distinguish mV and µV and use
-SI suffices
-
-	int max_uV, bat_mv, bat_uV;
-	unsigned int reg;
-	int ret;
-
-> +	ret = regmap_read(axp20x_batt->regmap, AXP20X_PWR_OP_MODE, &reg);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (!(reg & AXP20X_PWR_OP_BATT_PRESENT)) {
-> +		*status = POWER_SUPPLY_STATUS_UNKNOWN;
-> +		return 0;
-> +	}
-> +
-> +	ret = regmap_read(axp20x_batt->regmap, AXP20X_CHRG_CTRL1, &reg);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (!(reg & AXP20X_CHRG_CTRL1_ENABLE)) {
-> +		*status = POWER_SUPPLY_STATUS_NOT_CHARGING;
-> +		return 0;
-> +	}
-> +
-> +	ret = axp20x_batt->data->get_max_voltage(axp20x_batt, &max_uv);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* IIO reports the battery voltage in mV */
-> +	ret = iio_read_channel_processed(axp20x_batt->batt_v, &bat_uv);
-
-	ret = iio_read_channel_processed(axp20x_batt->batt_v, &bat_mV);
-
-> +	if (ret)
-> +		return ret;
-
-> +	bat_uv *= MICROVOLT_PER_MILLIVOLT;
-
-	bat_uV = bat_mV * MICROVOLT_PER_MILLIVOLT;
-
-> +
-
-Drop redundant blank line as the below related to the above assignment.
-
-> +	if (bat_uv >= max_uv - 100000)
-
-100 * MICROVOLT_PER_MILLIVOLT ?
-
-	if (bat_uV >= max_uV - 100 * MICROVOLT_PER_MILLIVOLT)
-
-> +		*status = POWER_SUPPLY_STATUS_FULL;
-> +	else
-> +		*status = POWER_SUPPLY_STATUS_NOT_CHARGING;
-> +
-> +	return 0;
-> +}
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+SGkgS3J6eXN6dG9mLAoKVGhhbmtzIGZvciB0aGUgcmV2aWV3LgoKImFpbGlhbiIgaXMgU2hlbnpo
+ZW4gQWlsaWFuIFRlY2hub2xvZ3kgQ28uLCBMdGQuICjmt7HlnLPluILoib7pk77np5HmioDmnInp
+mZDlhazlj7gpLAphbiBPRE0vT0VNIGNvbXBhbnkgYmFzZWQgaW4gU2hlbnpoZW4sIENoaW5hLiBU
+aGUgTVItREhWMyBib2FyZCBpcyBvbmUgb2YKdGhlaXIgQWxsd2lubmVyIFYzcyBPRU0gZGVzaWdu
+czsgdGhlIFBDQiBzaWxrc2NyZWVuIGlzICJNUi1ESFYzX1YxLjAiLgoKSSB3aWxsIHVwZGF0ZSB0
+aGUgdmVuZG9yLXByZWZpeGVzLnlhbWwgZGVzY3JpcHRpb24gaW4gdGhlIG5leHQgcmV2aXNpb24K
+dG8gdXNlIHRoZSBmdWxsIGNvbXBhbnkgbmFtZSBzbyBpdCBpcyBlYXNpZXIgdG8gaWRlbnRpZnku
+CgpUaGFua3MsClp1bnlpIEh1CgoKwqAKCgoKRnJvbTrCoEtyenlzenRvZiBLb3psb3dza2kKCgoK
+RGF0ZTrCoDIwMjYtMTItMDfCoDEyOjI4CgoKClRvOsKgWnVueWkgSHUKCgoKQ0M6wqBDaGVuLVl1
+IFRzYWk7IEplcm5laiBTa3JhYmVjOyBTYW11ZWwgSG9sbGFuZDsgUm9iIEhlcnJpbmc7IEtyenlz
+enRvZiBLb3psb3dza2k7IENvbm9yIERvb2xleTsgZGV2aWNldHJlZTsgbGludXgtYXJtLWtlcm5l
+bDsgbGludXgtc3VueGk7IGxpbnV4LWtlcm5lbDsgS3J6eXN6dG9mIEtvemxvd3NraQoKCgpTdWJq
+ZWN0OsKgUmU6IFtQQVRDSCB2MyAxLzJdIGR0LWJpbmRpbmdzOiBhcm06IHN1bnhpOiBBZGQgQWlM
+aWFuIE1SLURIVjMgYm9hcmQKCgoKT24gMjAyNi0xMi0wNiAxMDo0NyArMDgwMCwgWnVueWkgSHUg
+d3JvdGU6CgoKCj4gQWRkIHRoZSBhaWxpYW4gdmVuZG9yIHByZWZpeCBhbmQgZG9jdW1lbnQgdGhl
+IE1SLURIVjMgVjEuMCBib2FyZAoKCgo+IGNvbXBhdGlibGUgc3RyaW5nLgoKCgo+CgoKCj4gVGhl
+IE1SLURIVjMgVjEuMCBpcyBhIGNvbW1lcmNpYWwgQWxsd2lubmVyIFYzcyBPRU0vQjJCIGJvYXJk
+IHVzZWQgaW4KCgoKPiBDaGluYS4gUENCIHNpbGtzY3JlZW4gcmVhZHMgIk1SLURIVjNfVjEuMCIu
+CgoKCj4KCgoKPiBTaWduZWQtb2ZmLWJ5OiBadW55aSBIdSA8cm9iZXJodTAwMUAxNjMuY29tPgoK
+Cgo+IC0tLQoKCgo+wqAgRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL2FybS9zdW54
+aS55YW1swqDCoMKgwqDCoMKgIHwgNSArKysrKwoKCgo+wqAgRG9jdW1lbnRhdGlvbi9kZXZpY2V0
+cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55YW1sIHwgMiArKwoKCgo+wqAgMiBmaWxlcyBj
+aGFuZ2VkLCA3IGluc2VydGlvbnMoKykKCgoKPgoKCgo+IGRpZmYgLS1naXQgYS9Eb2N1bWVudGF0
+aW9uL2RldmljZXRyZWUvYmluZGluZ3MvYXJtL3N1bnhpLnlhbWwgYi9Eb2N1bWVudGF0aW9uL2Rl
+dmljZXRyZWUvYmluZGluZ3MvYXJtL3N1bnhpLnlhbWwKCgoKPiBpbmRleCAyODQzN2M0N2FjMDEu
+LmY5MWM3ZjYxNTlmMCAxMDA2NDQKCgoKPiAtLS0gYS9Eb2N1bWVudGF0aW9uL2RldmljZXRyZWUv
+YmluZGluZ3MvYXJtL3N1bnhpLnlhbWwKCgoKPiArKysgYi9Eb2N1bWVudGF0aW9uL2RldmljZXRy
+ZWUvYmluZGluZ3MvYXJtL3N1bnhpLnlhbWwKCgoKPiBAQCAtNTc5LDYgKzU3OSwxMSBAQCBwcm9w
+ZXJ0aWVzOgoKCgo+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoCAtIGNvbnN0OiBhbGx3aW5uZXIsbWs4
+MDhjCgoKCj7CoMKgwqDCoMKgwqDCoMKgwqDCoMKgIC0gY29uc3Q6IGFsbHdpbm5lcixzdW43aS1h
+MjAKCgoKPsKgCgoKCj4gK8KgwqDCoMKgwqAgLSBkZXNjcmlwdGlvbjogTVItREhWMyBWMS4wCgoK
+Cj4gK8KgwqDCoMKgwqDCoMKgIGl0ZW1zOgoKCgo+ICvCoMKgwqDCoMKgwqDCoMKgwqAgLSBjb25z
+dDogYWlsaWFuLG1yLWRodjMKCgoKPiArwqDCoMKgwqDCoMKgwqDCoMKgIC0gY29uc3Q6IGFsbHdp
+bm5lcixzdW44aS12M3MKCgoKPiArCgoKCj7CoMKgwqDCoMKgwqDCoCAtIGRlc2NyaXB0aW9uOiBN
+U0kgUHJpbW84MSBUYWJsZXQKCgoKPsKgwqDCoMKgwqDCoMKgwqDCoCBpdGVtczoKCgoKPsKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqAgLSBjb25zdDogbXNpLHByaW1vODEKCgoKPiBkaWZmIC0tZ2l0IGEv
+RG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55YW1sIGIv
+RG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55YW1sCgoK
+Cj4gaW5kZXggNTQ3MWEwNmY5M2YxLi44MDMxNWZkODYwYjkgMTAwNjQ0CgoKCj4gLS0tIGEvRG9j
+dW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55YW1sCgoKCj4g
+KysrIGIvRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55
+YW1sCgoKCj4gQEAgLTc2LDYgKzc2LDggQEAgcGF0dGVyblByb3BlcnRpZXM6CgoKCj7CoMKgwqDC
+oMKgIGRlc2NyaXB0aW9uOiBBZXJvZmxleCBHYWlzbGVyIEFCCgoKCj7CoMKgwqAgIl5hZXNvcCwu
+KiI6CgoKCj7CoMKgwqDCoMKgIGRlc2NyaXB0aW9uOiBBRVNPUCBFbWJlZGRlZCBGb3J1bQoKCgo+
+ICvCoCAiXmFpbGlhbiwuKiI6CgoKCj4gK8KgwqDCoCBkZXNjcmlwdGlvbjogQWlMaWFuCgoKCsKg
+CgoKCkdvb2dsZSBnaXZlcyBtZSBjb3NtZXRpY3MgY29tcGFueS4gQ29tbWl0IG1zZyB0ZWxscyAo
+aGVscHMpIG5vaHRpbmcuLi4KCgoKwqAKCgoKQmVzdCByZWdhcmRzLAoKCgpLcnp5c3p0b2YKCgoK
+wqAKCgoKLS0KCgoKS3J6eXN6dG9mIEtvemxvd3NraSA8a3J6a0BrZXJuZWwub3JnPgoKCg==
 
