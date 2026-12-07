@@ -1,65 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680082;
-	b=rj1v7VQeBaFlezuMpXNft7Zhd5CbkPhwvus77xlu9HKYIrZ2HQV5aRNnoVAoxDAd6+f6
-	 xI23aaXbp6veMnaIqCjOpV97TyTFAa+kM2M9Gr1s/fcq5d6t6f/o8My0wfyLFPBWpQwP/
-	 BLsOIYlCoerfzH8aSQ9dIQHifjNfOFL69x4C5MBXbb3M2tRiN16ZM2srSex450E5ESlsP
-	 b2+ETTvjGYI7mPeM+1LF0EiAfYVmAuR44EN/u7WYTKJ73WntuSuyh1Vn1pT3ykjWcdhsP
-	 NjvjTXnpBHpeTZX1iJZgqZR88Oqq+tIEUuh9niENKZNCO7lZgMHNSetlTxzL1GraqFQ==
+	t=1796680089;
+	b=QdOfmNmrmfQBc9Zqxju02vIuoiZFOb40AyUKSNNwaedfJ2cj6RKO2KV0D68pP4QNpO4t
+	 FKngaUDIX2G5YQs9CW89ND4YFyS0QoUGrv1PYAmUljR/I/R0DHsIc2h0GmcigrAo2MjX2
+	 mZXIYyKJ8t378mkWGhLf8eDkVfNSLWLI1ULFvL05kxHpFD9nkdSs+WrxhtRXG0RShijLT
+	 p/BCx8BSPWgtjgFAkWTD1h2fva+/Q1MHmkPBzumiJnvbv8lEy1xadGi9BgMCs7FCezFQ8
+	 efrJPzBCpMYX9pWz+jw+f9As8QiQNDSwRO3TSWk/1Je8ApDmBN6UPF9nlwkVU/XOGQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680082;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=us00uDXyYKrxwf+LMdKEyV4+58HU+D0hy/eOnnsthH0=;
-	b=JOZmWkPxGYRjnG2SLW6tL5q83ZGjB+hUepwOx90jtFHcxD0+NokzelVlQat/GSwGinK3
-	 7LBp0C8C8EeOdZFl/UQRTQknG/YdzKq2Ho39stGanzTuLiutmBlYa6Q2BDYRc/mt6sv0B
-	 vLuTPkjHoulEWYMVvwTOEMe1rpNa2aRj1TKu3WLO2kQLX24mEJmZUHOxzeXKuPN8uCUr7
-	 6lgn52IhN5spoHVrk8A463FDAeJmomvCSnfG/3xLQ1WirmcB7M/tEGLIwTVl0Xt1kmq4g
-	 KYXf/ZeKJiFNnKk5hgziSaM2ZOtRM5MmTc2xcYnbUs0N48dT2ksRFtm5ZD6lVlhq9Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680089;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=hUbU882ggqXqTu/a0TxiQqkoBBxBvosoiFaJ8jO7au0=;
+	b=AkAN3TXtj/vPpcoMjGUJC3oJZIgIoOZOlfw23o2hrpq3DOl6Nx1ij0y7Pv92mhwEyajG
+	 JtjvYWx10eMkm8GVQ5nJ0Nfxa027puM4tXc7AMjGzoHTm+TkCPN9iu5lBT9UQldqqP/ke
+	 JJYlg8/7Nwgg95svIhjsJkB4CL64v0kGQaQapZ8zflOx7qelM5vViCJEbmDLdPy3iRZy3
+	 mr7PPngbHI5NIp8F0dbRNpASg5BkdClJ4KugVJbAl+ECximqiS2NhoVWHGD7TASbTdHDF
+	 v4NxSdRx/AhhFCus4uKL3YCIIzKHNP7EdL97oUYj17wryRTlFF2wAuEBa7s2Tr+lX5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=aqfEGiUK;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSSX5riY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F21A0606A31C;
-	Mon,  7 Dec 2026 21:48:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F21A0606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84981606A333;
+	Mon,  7 Dec 2026 21:48:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=aqfEGiUK
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=us00uDXyYKrxwf+LMdKEyV4+58HU+D0hy/eOnnsthH0=; b=aqfEGiUKuo48hIfnQGV9rJNt26
-	2b5lOtgsGTL+UwlyHggP9I+l9rymH/ZeJJ6DSvBqmmZul2lG4wVJ+DYwEbyrdBf6BBmr2qt8raO5E
-	KfpwufRZj0RrEBjdm+GE2oPIYI5P+o1BFRkzIfYbIrLsTFH4ZYax1P/J2oKwaxp9lqVV4T1ggZjQb
-	6uV31Z5AQjUdvq0DkXhLpRl6+6UtMNCAkyEwU3/jQ6OZstDaSbyJ8HUn9k+rg6kKKmsFLqX/mxIB/
-	/nOUYEBr+yB1FD/ySvhlT7OkHyT9Fw/EhKC0S24WRPsKTzyUurqWBDc5yJlpZgnRCgUPATJTFwfMQ
-	tKj+S8vg==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Daniel Lezcano <daniel.lezcano@kernel.org>,
- "Rafael J . Wysocki" <rafael@kernel.org>,
- Christopher Hoover <ch@murgatroid.com>
-Cc: Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, Christopher Hoover <ch@murgatroid.com>
-Subject:
- Re: [PATCH 2/4] thermal/drivers/rockchip: Support RK3308 SoC in the thermal
- driver
-Date: Mon, 07 Dec 2026 22:47:55 +0100
-Message-ID: <XKIKNX7RSZuS3B2Klkaitg@sntech.de>
-In-Reply-To: <20261130060147.4048953-3-ch@murgatroid.com>
-References:
- <20261130060147.4048953-1-ch@murgatroid.com>
- <20261130060147.4048953-3-ch@murgatroid.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSSX5riY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D21A21F0093B;
+	Mon,  7 Dec 2026 21:48:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796680089;
+	bh=hUbU882ggqXqTu/a0TxiQqkoBBxBvosoiFaJ8jO7au0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NSSX5riYW8dMgv0ljtRT3yXsbVbFUkxQfwakkuFVuG1uUOmGso1RugUuYOWys3BUn
+	 ZFX2TdGj+c07ceVNaDsS6PwwPKvnK/ffPSxMUva9h8S6uAlcITEcbMsVZRr6bKOYx+
+	 hEgZ9xWnoAPbS/DYj5FzlSeC5amEj3zh0aJ52G/8R7opCkqPFL9/BTDoYzaDXsemy0
+	 kervrDwXGRC6GR3FtteDPhKTtLzApJzCYC17nCNogCDtFkcqUmp3SwijeltRhfqG9q
+	 QL8xRE4nBMjJ053qFxfPiMv3izdOkDXUy1RvslFQwjicPixJBMkXkiAQxfRufYSNqI
+	 czGT957Q5GaMQ==
+Message-ID: <sashiko-outbox-255203@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 17/19] clk: mediatek: Add MT6895 ccusys clock support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexander Letuchiy" <asalde.le1@gmail.com>
+Cc: linux-clk@vger.kernel.org, mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261207-clk-mt6895-v1-17-50b3bea13c96@gmail.com>
+References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
+ <20261207-clk-mt6895-v1-17-50b3bea13c96@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 21:48:08 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,20 +59,70 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
 
-Am Montag, 30. November 2026, 07:01:45 Mitteleurop=C3=A4ische Normalzeit sc=
-hrieb Christopher Hoover:
-> The RK3308 TSADC has two channels: channel 0 senses the logic domain
-> and channel 1 the CPU, as used by the Rockchip vendor kernel.  It uses
-> the same register layout and code table as the RK3328 TSADC.
->=20
-> Add the RK3308 data, based on the RK3328 data with two channels.
->=20
-> Signed-off-by: Christopher Hoover <ch@murgatroid.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] clk: mediatek: mt6895-ccu accesses powered-off MMIO in
+  clk_disable_unused()
+--
 
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+commit cb34df8695b11ee4961525ac3b4ca39a67a51e6e
+Author: Alexander Letuchiy <asalde.le1@gmail.com>
 
+clk: mediatek: Add MT6895 ccusys clock support
 
+This commit adds a platform clock driver for the MediaTek MT6895 ccusys
+clock gates without runtime PM support.
+
+> diff --git a/drivers/clk/mediatek/clk-mt6895-ccu.c b/drivers/clk/mediatek=
+/clk-mt6895-ccu.c
+> new file mode 100644
+> index 0000000000000..21c83c7afb79e
+> --- /dev/null
+> +++ b/drivers/clk/mediatek/clk-mt6895-ccu.c
+> @@ -0,0 +1,59 @@
+[ ... ]
+> +#define GATE_CCU(_id, _name, _parent, _shift)				\
+> +	GATE_MTK_FLAGS(_id, _name, _parent, &ccu_cg_regs, _shift,	\
+> +		       &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
+> +
+> +static const struct mtk_gate ccu_clks[] =3D {
+> +	GATE_CCU(CLK_CCU_LARB19, "ccu_larb19", "ccusys_sel", 0),
+> +	GATE_CCU(CLK_CCU_AHB, "ccu_ahb", "ccusys_sel", 1),
+> +	GATE_CCU(CLK_CCUSYS_CCU0, "ccusys_ccu0", "ccusys_sel", 2),
+> +	GATE_CCU(CLK_CCUSYS_CCU1, "ccusys_ccu1", "ccusys_sel", 3),
+> +};
+> +
+> +/*
+> + * SCPSYS needs the ccu larb gate to switch the CAM_MAIN domain, so this
+> + * controller must not depend on that domain.
+> + */
+> +static const struct mtk_clk_desc ccu_desc =3D {
+> +	.clks =3D ccu_clks,
+> +	.num_clks =3D ARRAY_SIZE(ccu_clks),
+> +};
+
+[Severity: High]
+Can clk_disable_unused() access powered-off ccusys registers on boot?
+
+Because ccu_desc omits need_runtime_pm, clk_pm_runtime_get_all() does not
+power on CAM_MAIN.  With CLK_OPS_PARENT_ENABLE and no CLK_IGNORE_UNUSED,
+clk_disable_unused_subtree() enables ccusys_sel and calls
+clk_core_is_enabled() -> mtk_cg_bit_is_cleared() while CAM_MAIN is off.
+
+Reading an unpowered block can hang the bus or trigger an external abort.
+If the read returns 0 instead, active-low mtk_cg_bit_is_cleared() treats
+the gate as enabled and mtk_cg_disable() also writes set_ofs.
+
+After boot, clk_core_is_enabled() callers such as debugfs clk_summary can
+similarly read sta_ofs while CAM_MAIN is off whenever ccusys_sel is
+enabled, such as during scpsys_power_on() or when another processor votes
+ccusys_sel on.
+
+Adding CLK_IGNORE_UNUSED prevents the boot-time access in
+clk_disable_unused(), and avoiding register reads in is_enabled while
+CAM_MAIN is off would close the post-boot window as well.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-clk-mt6895=
+-v1-0-50b3bea13c96@gmail.com?part=3D17
