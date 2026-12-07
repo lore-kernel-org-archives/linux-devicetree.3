@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651262;
-	b=eePI1SSoJXfv30ETZUrWarU65NEZwgEezNts3CCMNyV/eEqlqQLzuoRtD+IL8lIuQnds
-	 O2w6BOfvHJ6eyrAsmKc+3jLEX/d6ys02dPE13HcR7vPu/QvHQgmuz6lIj8rneVSB4nTwX
-	 uhO++PA5tb4TSG0ZbbsPRquY8w7OaiCsqMIDPmceupnZcjQRyfcHDuatiGxnFVWKwTd3g
-	 QJ81cNJt/yc9+qqEGnnsX9LFko7zR2BBjPzFSs/ebHbaYkWhTCoInUwIvLimciGH9M2bq
-	 TRmcwQfw+jJCoW10DNg1P98VLcB2rH+XrN9+hWu4Ijq5HdKYtNOgRkcCjh/YFhHuYJw==
+	t=1796651323;
+	b=RmxB09+dtEYS6JtDMD42Bi9BR8nwMZzkeyZw4VxZWZe/UjGDv+wx0PuhS5YiQCv1mr7Q
+	 LvLjcb2V8/6ApCaGg6Av6PY5gi3wPFq4HnagJVANJSsg/7qVfpfjtqKSt+cBfjvv1gNXR
+	 Ds3XkBHGJitdwgyK11gL6MsPPJlzajXkn+zDZJYCNcFQ0/+lV44cWzdYqjIg1MrqgpOHI
+	 bd9fkGrUE0vFBR42x/S+462zSiybWlKKUiQ6KI1jL+P9N9DRHDMZDPPedMQMinoCxJGAp
+	 hwMHbtUkKd4Cg2kRihAQBTqOXL09wuERyYUCZzPZR7fJMujCyBCxlQ4LMcCdevocBsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651323;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=lI0W+K9OQbC8uqglFYMORIMO+4YE8X2YpeTcvpvzOJ0=;
-	b=U0h6wwXsoH84J8udgdsQRcOXdYp1XrharP7CcZvzihThFYjKDB4rcAi/ZgLGXBQhPNya
-	 Rh1b2cZRCTlAvGAkjnty9DRDqb4BYXJ+NRVar6bH0Jb7GPSLyGHrwpmCt1QD5I2DINoUP
-	 UbLHhapxXo7oGSUJcFkgab+w0n41oG3INYA2Z40oa4JkN8Wig3OSSH2NXoP1Mzc1STIAA
-	 C79opLJojXWNhryU7J6Ayqz9baiwLZXWENuvo1HO7ipivoeN4D/AGRHgfRVJ9Bd+z+8UZ
-	 ei8zStZ0hjrH/pvgUe5zdkeKYc9+REjN0HFmBSpj2W0A094mxxY1qq/mwvxEaN5sTfA==
+	bh=NKgafCGZlEOEDjXFLvq7sgCr9waGOjvczYEBcW65S8k=;
+	b=KJHuDQA4aNGYLLl0OwcmwrUXEjxL3KqyDqn1dki76a1NY854yf+nxuVyBa20sJTexaYX
+	 +YbmyTnxb7YOqjFNioVbNlunrh2gsdMRHFaRQ0F8gE2ruCC7BQ33NAJp3nSV8tZFLVfZY
+	 UwSFEzWcrHcpy3BbwLjH9nBYTf+Y0HT2ZjuYWxRJ8fbhCve70mLhVEinwa2KzdzkbmsAp
+	 W+/LIapaBScyVmtKhcoU/1cdPIuZFkL7Eo45Fo7L5KHyOywtkEm2/cwouRxIaE2XYlbHp
+	 x71QKSiVpdBmts+Q9vwMGxyF1osmtpT56iPZ1mnfF+wlzVXV61HiuIPjQV3wp9+PloQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWmKMrCL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MaQ1/xUZ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E555606A31D;
-	Mon,  7 Dec 2026 13:47:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 177F8606A31D;
+	Mon,  7 Dec 2026 13:48:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWmKMrCL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E11931F00A07;
-	Mon,  7 Dec 2026 13:47:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MaQ1/xUZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C12B1F00A07;
+	Mon,  7 Dec 2026 13:48:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651262;
-	bh=lI0W+K9OQbC8uqglFYMORIMO+4YE8X2YpeTcvpvzOJ0=;
+	s=k20260515; t=1796651322;
+	bh=NKgafCGZlEOEDjXFLvq7sgCr9waGOjvczYEBcW65S8k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mWmKMrCLCR4NsLQ9GV9azDM8+OXDDdn5RBjmYBLEJfrMzDmdep9i8I1mpP4NlzQ1n
-	 G7HEr54qyaGcDO1BJaEj4/RE6ZfiKmwvZb/BRPebtl6BUdiWdFiNbsSObMmKbyAqWX
-	 Oy7OYEaH0a1ass3y+R2PxRnPer35+pC23NAAgHhdVMetZTjXjb3LhJZ2VuBu2g+r3N
-	 HOGCDnhfX84varR1ROOc4XbJBuj7HfT83AoCjEXz9Ik0iAS7OgkLU3XLHXBTFwXTlT
-	 1H2xJoa8fd0gp5a2JpIKJNqGWiFPaj24B3nfV/CwIgK6a/O29W3DqL00oekU2oXSo6
-	 3R8Nofxn82rCg==
-Message-ID: <sashiko-outbox-254170@kernel.org>
+	b=MaQ1/xUZ0JxHB1g03ugBug8pt79zLGERdS1pHVTaefNLh5pNRddPHEPEJYHIPdPmH
+	 /STauSLwL0UW3VjFvK+qBhwhvW9sH5VNliZhNQg7Vy872TpxfFs3LbmRvgcQT8RnIR
+	 lx0PkY8ksDSccTcfe0vwTGecwxn2ec1cu+A0BrSdw3JicCkuT8UuixHGkFVLCiCpw2
+	 WLhpKjAo0MvwupGSf4lJFYj9ceqGsVeyslCe7cK6ynP4IT/rllL6usqSSZLJ51b5tf
+	 owgW0TAhAWVfRhaAGy/zHYjkdmn71Y+qBa16lKiiD0Cl6kLC9TQs8QNefl3+JTHuQf
+	 zrF91p7TR3oTg==
+Message-ID: <sashiko-outbox-254172@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 05/10] power: axp20x_battery: Add constant charge
- current table
+Subject: Re: [PATCH v2 1/2] arm64: dts: imx8mn-bsh-smm-s2/pro: allow
+ powering off SDIO Wi-Fi card
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TW9sbsOhciBNw6F0w6k=?= <r4nd3l8888@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <20261207-axp192-v8-5-26fc6a4890b4@gmail.com>
-References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
- <20261207-axp192-v8-5-26fc6a4890b4@gmail.com>
+To: "Waldemar Rymarkiewicz" <external.Waldemar.Rymarkiewicz@bshg.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261207132310.120964-2-external.Waldemar.Rymarkiewicz@bshg.com>
+References: <20261207132310.120964-1-external.Waldemar.Rymarkiewicz@bshg.com>
+ <20261207132310.120964-2-external.Waldemar.Rymarkiewicz@bshg.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 13:47:41 +0000
+Date: Mon, 07 Dec 2026 13:48:42 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,68 +63,39 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] power: axp20x_get_constant_charge_current() indexes ccc_table
-  with racy *val
+- [Low] arm64: dts: imx8mn-bsh-smm-s2: inaccurate changelog for
+  cap-power-off-card
 --
 
-commit 8d1f181beffd87a0a1fb2053725f81d1d0c13b64
-Author: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+commit 7deb501d7597fbdb2b4983bf2d15a3bb22814f68
+Author: Kaiwen Zhang <kaiwen.zhang@cn.bosch.com>
 
-power: axp20x_battery: Add constant charge current table
-
-This commit adds an optional lookup table (ccc_table) to struct axp_data for
-variants whose constant charge current cannot be represented as a linear
-range.  It also replaces the hard-coded 300 mA fallback minimum with the
-first table entry or ccc_offset.
-
-> diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply=
-/axp20x_battery.c
-> index 4af1a209c9cf3..a954fe9062393 100644
-> --- a/drivers/power/supply/axp20x_battery.c
-> +++ b/drivers/power/supply/axp20x_battery.c
-
-[ ... ]
-
-> @@ -253,7 +261,10 @@ static int axp20x_get_constant_charge_current(struct=
- axp20x_batt_ps *axp,
-> =20
->  	*val &=3D AXP20X_CHRG_CTRL1_TGT_CURR;
-> =20
-> -	*val =3D *val * axp->data->ccc_scale + axp->data->ccc_offset;
-> +	if (axp->data->ccc_table)
-> +		*val =3D axp->data->ccc_table[*val];
-> +	else
-> +		*val =3D *val * axp->data->ccc_scale + axp->data->ccc_offset;
-> =20
->  	return 0;
->  }
+> arm64: dts: imx8mn-bsh-smm-s2/pro: allow powering off SDIO Wi-Fi card
+>
+> Add the cap-power-off-card property to the usdhc2 node so the MMC core
+> can power down the onboard SDIO Wi-Fi module via mmc-pwrseq during
+> runtime suspend, driver unbind, or card reset instead of leaving
+> it continuously powered.
+>
+> Signed-off-by: Kaiwen Zhang <kaiwen.zhang@cn.bosch.com>
+> Signed-off-by: Waldemar Rymarkiewicz <waldemar.rymarkiewicz@gmail.com>
 
 [Severity: Low]
-Can indexing axp->data->ccc_table with *val read out of bounds if *val is
-modified concurrently during probe?
+Is the commit message accurate about what cap-power-off-card changes?
 
-axp20x_power_probe() registers the power supply before calling
-axp20x_get_constant_charge_current() with &axp20x_batt->max_ccc.  Since
-constant_charge_current_max is writable from sysfs once registered, a
-concurrent write can race with the in-place update of *val:
+mmc_sdio_hw_reset() in drivers/mmc/core/sdio.c does not check
+MMC_CAP_POWER_OFF_CARD; it already power-cycles single-function cards or
+powers off multi-function cards via mmc_sdio_detect().
 
-CPU0                              CPU1
-axp20x_power_probe()
-  devm_power_supply_register()
-  ...
-  axp20x_get_constant_charge_current(..., &max_ccc)
-    *val &=3D AXP20X_CHRG_CTRL1_TGT_CURR
-                                  axp20x_battery_set_prop()
-                                    axp20x_set_max_constant_charge_current()
-                                      axp->max_ccc =3D charge_current
-    *val =3D ccc_table[*val]
-      <-- out-of-bounds read if *val is reloaded
+On the other hand, brcmf_ops_sdio_suspend() and brcmf_ops_sdio_resume()
+in brcmfmac check MMC_CAP_POWER_OFF_CARD.  When WoWLAN is disabled,
+system suspend will now remove the device so mmc_sdio_suspend() powers
+off the card instead of keeping power, then re-probe it on resume.
 
-If the compiler reloads *val from memory after CPU1 writes a microamp value
-to axp->max_ccc, indexing the 16-element ccc_table reads past the end of the
-table.  Reading the register into a local variable before storing the
-converted microamp value into *val avoids the racy table index.
+Also, while brcmfmac is bound, sdio_bus_probe() holds runtime PM
+references on the SDIO functions, so runtime suspend of the card only
+happens when unbound or after driver unbind.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-axp192-v8-=
-0-26fc6a4890b4@gmail.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207132310.1209=
+64-1-external.Waldemar.Rymarkiewicz@bshg.com?part=3D1
