@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634186;
-	b=SPGwPQrMlaHyw9266IUPFSYHSL4JimwXIyr/fSsjuoolY0P0nJNxWcZiWYiIEREi2QsZ
-	 CluAGC4aavqwX69DM38gAoCSNcFQR4eFWGxoD1sYcdHoFIq941PeIg95vQaXVgrZLIaWg
-	 gkPPiyjROwnIPO9M0FwJa/HiOKKVPy91LNI2v7Hk5JY63e46ud5hFG6xaUfoKd9+LYTMv
-	 oY/a7UI0Q/2qnFVmRq4DIt1H7G8u4TKAcGN9Qfqk8EoRtfN7pJFoPRSS5ApvMPOKJM0zo
-	 Ej3mope1blLbgy2cLwK0VKg97/Z+1atg70u5Hz5Oa71osFyUnKUJCKKnnEnQfS/6Y3g==
+	t=1796634187;
+	b=w+DXgt5+97UOK+IU/yD3EQjF5FpNU4ZXGUNR+LRjWz28TqOLh0t0xe4QJPl002QEyTaj
+	 MK/6fMlb4Su6TnEnQZPmRyoUvffx0SqdaDMopHdnrWNwxPibFPykmDb20jn/OievJyDSv
+	 osfdd6GlUWwKEeu4SMKgEcbQvGS7z4cSyNhkjCJTquMANrWCXFcFleCzKvqD1s1mBqbXq
+	 zcAQ03yVqZFO0vW9t+5Hwre2m/jzAJMqjNlxl+1NiZwycsUdIfxl/k2rm3Ltz6iUH+UBD
+	 gvsbEEf6Isx1CO8c5YXVNJ8Mnx6a3b579jnS68vcQaWG1li+3SXnQGderTB6pqBo/wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796634187;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XNR9HVoY4qzcFaE45CIJcnpnMlj13vSafXQNupvMS8c=;
-	b=hmkZl/fSPh4WisOnLcsQM9/Tj3yfxpDPoij519Lbpy5dBsE0KiXj2ic5wHV7o7QnVQmd
-	 Phgb4kfpqMsEttsaADikn3QUWayqy7MsmxnGLmfpFZ2chNXw6xCP43/LLTBqURNYm2geU
-	 +YKlgIOjppES0iaQJRFkK7wytZqo2cS3cbTLYHL4sRehlkWCB385QGXs8/xQSf+0Ew4nS
-	 zuHW467in1/t1glu2WURR8N0Fzebt2XSTPqU9FZNYj9XbkJnZNPtYkljdKz7DMnZGrGhD
-	 fpf1qlgyrlA5tn/WpJ6C39Ckb4LoOROR6mG1MdbcXeE8IWeO+6sDcS/H5BnEAvQ0oCA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=UhndqSZDKw2NNLvW+wK68Tz1HwiOOmfOeQBCMhAJylc=;
+	b=CN9LFCEIBaCQ6keKMDsFc755JzejnF7/3zXKtyLScr7qQrDlqEkVqHpeWWin6vpnppo6
+	 /sZTFfYpX5tD1AFtWX8fKOPB+1d56SfixsBfRTvmFdM3N3P1mdrcFQhE4xwTeK9NvMIne
+	 T2AhZrvtapDVdOdb1Y11YfvnHOSUtC1xlV9wdTpF4KsNLvbNL0LV+cG5fG6Yj+QH+ljV1
+	 bcYs7CjQrAnE56iWwpO9+v+T59eYCCPK8T3MmgaBWiBEAf+rUsqrX0h1xVpDGl76WBmCD
+	 VP/gnUPC8VsgWGSolfbcaFQqvexBv0z/oQLnWqo7fP87ms14QySTABELaEeljTHxcoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytesatwork.ch;
 	spf=pass smtp.mailfrom=bytesatwork.ch;
-	dkim=pass header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hWxshCwf;
-	arc=none smtp.remote-ip=209.85.208.177
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
+	dkim=pass header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=GoLKHs8d;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14FD5606A31F
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:03:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14FD5606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F293606A31F
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:03:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F293606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bytesatwork.ch
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytesatwork.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hWxshCwf
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b01deb6c53so8920611fa.0
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 01:03:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=GoLKHs8d
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1852143f8f.1
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 01:03:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytesatwork-ch.20260707.gappssmtp.com; s=20260707; t=1796634184; x=1797238984; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XNR9HVoY4qzcFaE45CIJcnpnMlj13vSafXQNupvMS8c=;
-        b=hWxshCwfm4Grmm62Y60E1nRXQ4UzdLf7V6k6VbesPrrl/GZCe6REh42IZ+Z9KmcjvM
-         l7ZTqIkksQDSQeoq0ahsA8REnm9BZYBJp/N0NZ62GqbbF4ptMXJY8+cxHggiMh90wVkk
-         SfxCnF/Ahw1SkUpS9xAn1cMlvqnUPGSpfrHrx9Ut+eaE8ViCisBasqRsqO4/Iz5w7n4T
-         yi/wm1G05BipML8mutvIyVm4in2B7EGIIEix/NJuLUBfghpwBfWuRSdOM9SUg2iiDr6g
-         Pjlb+1EsPfbcqPz8y6gp9rM0a0TeASGFufhmt7zlGLm19EkWTKHZbYRhZD0hcRDit/8t
-         5XJA==
+        d=bytesatwork-ch.20260707.gappssmtp.com; s=20260707; t=1796634186; x=1797238986; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UhndqSZDKw2NNLvW+wK68Tz1HwiOOmfOeQBCMhAJylc=;
+        b=GoLKHs8dBT4Ib1/Jqzbly6s19TxwGZOn6Y5YVpRCpEcnexuWnDh2n4wEdd8PXi1kOB
+         o4inUitfKA7qfcrPDI5Joa8GiUgRLAYXTtoFTXVGUpyaRc1oKqIcfcc49uOFjC/Q3G/F
+         QIehBlzarxBsqpaUO2aEOQqswMw3TnZPkuBs7pr7Gy6Ba9u2fi/Hm15AW/FpC+S2h4p6
+         rNLtD6NSkK7glgWzh1SFoORK8N4DO04tJ+dtYO2lrir7hP2PJP+cum8uvXMp18Ae9ZLZ
+         SG9W/sCPOaevbcK52s3BZ0psWIkFppyo85wVIwYsAkuJrovLpOuIWITq9Zl/m5MK/b7J
+         VxuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796634184; x=1797238984;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XNR9HVoY4qzcFaE45CIJcnpnMlj13vSafXQNupvMS8c=;
-        b=c07M0pmqs5468WyVKYKS1xczf97CClnlsfuQBT9H2fwTmq4vOZ57lkyvOY/cHsbkkJ
-         RjkeKjMEsnDj5GEEr/5xsBohGEyZlnTyYiT2N6nfJh6pb/QPC06c4W9EZ4iJ8kXDg2RL
-         LwST7R+dRZusmrnVYa/NNU9YI21uhQsbFSdqgtf635c1lJStK+Z5CDxjmX9twpQY7Fgn
-         WeMRtsTIzxJUwrGGwtLZ7lQwQ8QKnL5R4Zgf2PHkb9GRNRohaDBA5d55znWKH/C6l9k5
-         G87s6yl3k4G1onj8WlTd+IukbgDBWybo7fUuuxhdZqcwEeDgY03sfdonEc2QrSiPf6qN
-         mUmA==
-X-Forwarded-Encrypted: i=1; AL+hErHC8DZ52pkZAS+hLWYvshOhk5sFiOSqsYHOPaXhVkNB8TSluNpP//lTo93q8dMzWmlgvnNsKm10SGLq@vger.kernel.org
-X-Gm-Message-State: AB4q+uEK3UQYOKoSWeIzVM3/xkXx8+PyPKDROZ9qAoPbQPmduCA2hDl4
-	2zMAnb4uHG3eO1IHKd5omx4QgDd9o+P6mrVO+4iJcklgw8+bTF1wF6S3Urgeovyb/YleLH//twF
-	VnVEMFp0=
-X-Gm-Gg: AZFdTZet1l7UwblFqGQSCm+6SJO74gckg9YUrvqPtwvRS98+YvZrgHsLSHOjRtzvOno
-	IDVknBickQuNiPslFSvScgUhOg02wlGg6tpQFuZREfxpO+TBZe345RYqXlkrl3Tnm5oH0R7/UTp
-	1ULFOODJjiNu1R7fclbEOuf9Jh4f09iVtVzHHQkENnuMEE3mf9+DLNHeFfdlAYCQtlEg6AhaoFo
-	XGA+rfmBC7rb6ScR4rXOnA15mwyl630kd9T6XdKAIYV38OmDRjc1QKX6fuxAdJ42PuKvAbD4Kao
-	T3S9sFQfCS7wOaHKDsrkAsQlLqqG0te3MVw/QjjXZznqZHLfmceduNYbNcWE8pOTD8qYIxO2LkY
-	IwDoAAl0WnFXCKmnuOtPBlUhxEFI8hSdG9XgyoFHChCsJvw2tMNjZjTNW9kB4LWciKwKsd8nlAe
-	wsoAviQR7/ECFUsoFy2MgufdpIpSkJUAwAzLPhRyDW+cHXHmKasSunxe8t0z/8FtH8d3XYQDtvr
-	4eNaAe2FXGDbCWFZnyA2jofEorkxtld3AVJLjtUuS3HkBWSjLEXI397oG4KVjrUPMcodGJF93ND
-	6GcNJNFCUCDFltPEr2aColE84y8wWYmF1ApkgbYANl4PhjBxfYDLzzki7ErXAzI5Jwlx1Il/IOG
-	yYM8I099fIw==
-X-Received: by 2002:a05:6512:a512:b0:5c3:a0f1:c2d with SMTP id 2adb3069b0e04-5c3a0f10dd4mr311415e87.34.1796634184420;
-        Mon, 07 Dec 2026 01:03:04 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796634186; x=1797238986;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UhndqSZDKw2NNLvW+wK68Tz1HwiOOmfOeQBCMhAJylc=;
+        b=A5cjCHOWlTG/IKJDyTdGVwNgU8RHXtXDZXjh80/1deSB6dMAdAN7s6RHtRwewyx1BI
+         zHF0MLwt6oDCxaJxTIMdwkZp2EnHUU2MowkEJK2uAPCpIITy00cv4VGurB8UZqpzlMFK
+         tsKAnpBYuVfis5HT64bnRp0PnJOAZXfafq5+Nyb6K0Vd8CvfAgFzXqTl3hqok2z4WP8L
+         saha9X2FXZ0n5mf+o46CcMY8OUe2KrJiMuRxN1MMUonJSiX5MFbCaYHTWMp7C7rkdh+c
+         XBMbrjq/lG6C91pyMavQJdHM05EB18EQXrnxn+xE5XTpQfUK28Ss3SvLfKonvvkgHP6D
+         IR6A==
+X-Forwarded-Encrypted: i=1; AL+hErGTINdRt+mPOkvTukopiWXiOQeeINk5GG3ipDjjHl0mUJHTp+O35yh5lcWkTQH8TlZNtxLFnJalBA23@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmFLqLz13PGRYgwJaPMqZQ07mgDkL7jzvdv+Fvbywn5rSVTL9p
+	g46OUFpRLfKesLLsgpcFNGxonhEoieuymJKE3mXaeONbG+SamY8sZc2Z0ObbSuDUQQc=
+X-Gm-Gg: AZFdTZfYATRP+zQDrBJn5QpcSAFRARPe8HE+ZHjXe74HT0ORE+XZNxtyVomykJKp34U
+	aI1tBJ4Mq3YB6Bpo7QCvzPnSRXAdn/Ku8r6UK3Hk/EB3OYRkopiCPWV45Gqta7N9p7CaleLaftu
+	40E2PlOdaxLdYSzXq+4Mi5twx4LJ20oSEipsk7E5GpKwL7rqE0ob+g0cfCckvgpFvVDGr6PbyhX
+	wTdu9CarYJTRkG13GDLE8ktNbxARR9tCYZIz4ApJKUyg3HLoWRtwpAuwUqOBNIqlLViQ/vlNB4h
+	QhgNujQDX6Z0M2DNN4f4Jlr/8D1TAkAu5r9Yhy9ToD43k3qct8UEdhEtL78ZCJWVD5BiolI1MKw
+	x05lDOVuvQtG263/JyNY6Y4mK0ANvS11P3WhyXSgi5YTuE0oUy45Z/DrAy1RJJejhbEp0eDBJFs
+	VzirkgqPLzRYPy/sbURBG8ixVfFi8WX0K6Mgbry7zRuzBimtOTUXDQFGRb1Ds76JHeCe5xEeImP
+	MFkW+2oPMKDK+diSDxCxoyi87Z7c+AxqmY2A/tqkh/Vjg3oWjhX9PcCNiES8fg3Hj8UmF/KRhkV
+	h6CQUWlAGGVjrXZQNFkiYeWsH0cP4M/Hxj6WhonWiIOvY2uikzFuXhpYVUEcBOq4FwVGSk6WAG4
+	h+4wSsF7qHQ==
+X-Received: by 2002:a05:6000:2893:b0:48e:20ed:d5e7 with SMTP id ffacd0b85a97d-4d1e9b20967mr19400867f8f.34.1796634186011;
+        Mon, 07 Dec 2026 01:03:06 -0800 (PST)
 Received: from frobdeb.bytesatwork.ch (162.40.150.83.ftth.as8758.net. [83.150.40.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41e06sm22654124f8f.24.2026.12.07.01.03.03
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41e06sm22654124f8f.24.2026.12.07.01.03.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:03:03 -0800 (PST)
+        Mon, 07 Dec 2026 01:03:05 -0800 (PST)
 From: Frank Obergfell <frank.obergfell@bytesatwork.ch>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jessica Zhang <jesszhan0024@gmail.com>,
@@ -93,10 +93,11 @@ To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Conor Dooley <conor+dt@kernel.org>
 Cc: dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
+	=?UTF-8?q?Stephan=20D=C3=BCnner?= <stephan.duenner@bytesatwork.ch>,
 	Frank Obergfell <frank.obergfell@bytesatwork.ch>
-Subject: [PATCH 1/2] dt-bindings: display: panel: Add youritech ET050WV05 5" LVDS Panel
-Date: Mon,  7 Dec 2026 10:02:41 +0100
-Message-ID: <20261207090242.410114-2-frank.obergfell@bytesatwork.ch>
+Subject: [PATCH 2/2] drm/panel: simple: Add Youritech ET050WV05 panel
+Date: Mon,  7 Dec 2026 10:02:42 +0100
+Message-ID: <20261207090242.410114-3-frank.obergfell@bytesatwork.ch>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207090242.410114-1-frank.obergfell@bytesatwork.ch>
 References: <20261207090242.410114-1-frank.obergfell@bytesatwork.ch>
@@ -109,42 +110,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the compatible string for the Youritech ET050WV05 5" WVGA (800x480) LVDS TFT LCD panel.
+From: Stephan Dünner <stephan.duenner@bytesatwork.ch>
 
+Add Youritech ET050WV05 5" WVGA (800x480) LVDS TFT LCD panel.
+
+Signed-off-by: Stephan Dünner <stephan.duenner@bytesatwork.ch>
 Signed-off-by: Frank Obergfell <frank.obergfell@bytesatwork.ch>
 ---
- .../devicetree/bindings/display/panel/panel-simple.yaml         | 2 ++
- Documentation/devicetree/bindings/vendor-prefixes.yaml          | 2 ++
- 2 files changed, 4 insertions(+)
+ drivers/gpu/drm/panel/panel-simple.c | 30 ++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/panel/panel-simple.yaml b/Documentation/devicetree/bindings/display/panel/panel-simple.yaml
-index 11d4a8275ecd..c3ba098486c5 100644
---- a/Documentation/devicetree/bindings/display/panel/panel-simple.yaml
-+++ b/Documentation/devicetree/bindings/display/panel/panel-simple.yaml
-@@ -389,6 +389,8 @@ properties:
-       - winstar,wf35ltiacd
-         # Yes Optoelectronics YTC700TLAG-05-201C 7" TFT LCD panel
-       - yes-optoelectronics,ytc700tlag-05-201c
-+        # Youritech ET050WV05 5" WVGA (800x480) LVDS TFT LCD panel
-+      - youritech,et050wv05
+diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
+index fe93f59c1d8e..1fd2ed3fc7c3 100644
+--- a/drivers/gpu/drm/panel/panel-simple.c
++++ b/drivers/gpu/drm/panel/panel-simple.c
+@@ -5666,6 +5666,33 @@ static const struct panel_desc mchp_ac69t88a = {
+ 	},
+ 	.bus_flags = DRM_BUS_FLAG_DE_HIGH,
+ 	.bus_format = MEDIA_BUS_FMT_RGB888_1X7X4_JEIDA,
++};
++
++static const struct drm_display_mode youritech_et050wv05_ct_mode = {
++	.clock = 25000,
++	.hdisplay = 800,
++	.hsync_start = 800 + 8,
++	.hsync_end = 800 + 8 + 8,
++	.htotal = 800 + 8 + 8 + 4,
++	.vdisplay = 480,
++	.vsync_start = 480 + 8,
++	.vsync_end = 480 + 8 + 8,
++	.vtotal = 480 + 8 + 8 + 4,
++};
++
++static const struct panel_desc youritech_et050wv05_ct = {
++	.modes = &youritech_et050wv05_ct_mode,
++	.bpc = 8,
++	.num_modes = 1,
++	.size = {
++		.width = 108,
++		.height = 64,
++	},
++	.delay = {
++		.prepare = 50,
++		.disable = 50,
++	},
++	.bus_format = MEDIA_BUS_FMT_RGB888_1X7X4_SPWG,
+ 	.connector_type = DRM_MODE_CONNECTOR_LVDS,
+ };
  
- if:
-   not:
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index a75a0130c4c7..d241b4d4e3bc 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -2007,6 +2007,8 @@ patternProperties:
-     description: YSH & ATIL
-   "^yones-toptech,.*":
-     description: Yones Toptech Co., Ltd.
-+  "^youritech,.*":
-+    description: Shenzhen Youritech Co., Ltd.
-   "^youyeetoo,.*":
-     description: Hong Kong Cybodev Tech Limited (youyeetoo)
-   "^ys,.*":
+@@ -6284,6 +6311,9 @@ static const struct of_device_id platform_of_match[] = {
+ 	}, {
+ 		.compatible = "microchip,ac69t88a",
+ 		.data = &mchp_ac69t88a,
++	}, {
++		.compatible = "youritech,et050wv05",
++		.data = &youritech_et050wv05_ct,
+ 	}, {
+ 		/* Must be the last entry */
+ 		.compatible = "panel-dpi",
 -- 
 2.47.3
 
