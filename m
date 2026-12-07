@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796637655;
-	b=b8LTwJ5ySUUBZth+He9JKTPi7wXG3KKUZwtFCDU02Kn5VwAFZhaW1iyP/RfktrUEtkbs
-	 d6z+EZARJQjYEzXs3v6IBSlVA0/R77CGXDsImD+Y/1F6e5GeZsjbXcFUAlyZYHLyt6sx6
-	 sndN3CaDk8k05ohAR3+04PGPFwosoeZ60kqg4jlpslmuALD8IvnRaf1hr2ivnczVaXqsn
-	 FniWNzhqRnsK7+k5iVnllloEI89bo2YRamzbbRCwnvCa9rBD0d6B5+9qz6uKWmj66FMS4
-	 0GlbaqVYqnUIaHnTaycAvIIU2a3tSceA9uzJgSR0ywYZkeHlGq6tnoj6nRimQfYEvMw==
+	t=1796637904;
+	b=4ENHtBH2a8aAv5Z7AE7w0xB8Zuh1v9Ka8zfqfwdEMiOLWSsSh5SFEQhEWVYKkmOCe6zt
+	 +QV1Li3ERxrMcpkWj30sVktpFJ9aYpvUhEYagri5NF5yT0nUn60aeIYdYiWB0dg3cz69/
+	 Ps8rIfST4Xund7Nr0+8CaQ5uTJMwdKHwk6mo/22AUMDzsrBg78Fl8onEq0+53aiHni1iV
+	 CGNs3PdqXArJO/6mWh0c+tUYIUIFzhxj29b5DYWgS104nLwk+L/4/PmYUqNUkTOHIGnUS
+	 aI1B6S+XKVGvZgtOwxpS1aZ9Ke0iSF6LXIP3KCm75KXCj5olllr++VH1UDBetosJrpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637904;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=QCE27JP77H6UVz6w399seKhDJfzH14GHeZaeilQN7t0=;
-	b=LaCzC5uAaNkq0NZCW3ywY+UyISHFTNf01E0LYYEKNf6Zw1T5yzFGKJVPnB03Gk9mgTO9
-	 oCu81Pi62Ab1FV5A8rQXev0sO6OeHWlre/eskNXwDeVtyT2Qcs0lgjLhI094MUJw9V7+B
-	 +yQTGgmfCMxxyRb4K8WIR4rWgWI4+h5y0lBUBXN84NrO2t/RsLGWCunv0JW9iweg7gfr6
-	 2RAOGiyvOESI0/3qZlyyagezXjNGcE07p9QfxoqWY68dzPEquSnUu69J5jm6OF8AbVStz
-	 +A2xua+Rppg0ZK//m60UGDMApzhubh9Za9AkSnRiS8IxWSrJQENbzMEeRFvTThQkEeA==
+	bh=c/L10J/VumilZHYA0jvMjUT5aRcyuT2tqDZjy3hm0mI=;
+	b=1cibFLskw6hsjK/fA8dxFoEKj+9cnlJt1QKZl8i2OXqiGvVvCGaXuO+sgrYB4CdZmLjo
+	 tSiSZBcwaR/YnP5I8qclDYwis4d2m/jHMMc+GR9ZfMTIVyu9uzJra3NFXOyftd5WL7S2z
+	 rpHHBUJE6BAtj2BcOSy4vtfrm0BX0A6afVtnVOmcXYjMgbP0GUGxLECa2DvraqdZr4uHO
+	 PqvRu6b4xMvha8sRZC52OBfZKqJQvgQC7cTgty4WkyVSBzwcc8N9Kn01WQhiiMdfh7koY
+	 2EKgVfZIrUBRmQYSUUyvVuwrOLDwr49ELvpXRTq1/yZcIXMpD3ncalsavQCSU+hGw5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtlquNdo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hM7Kdb4C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA799606A31F
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 10:00:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DBF606A31D;
+	Mon,  7 Dec 2026 10:05:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtlquNdo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4433D1F00936;
-	Mon,  7 Dec 2026 10:00:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hM7Kdb4C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B806A1F00936;
+	Mon,  7 Dec 2026 10:05:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796637655;
-	bh=QCE27JP77H6UVz6w399seKhDJfzH14GHeZaeilQN7t0=;
+	s=k20260515; t=1796637904;
+	bh=c/L10J/VumilZHYA0jvMjUT5aRcyuT2tqDZjy3hm0mI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QtlquNdoFFPWRtkAtAWxZzDEwo6GKPcNgJpe/dYzLlLA62a7dDaDkOtSUl0EN3WTQ
-	 lUrJ4mF/gvR8qjYLGcDwMc+0r04xblgxCRENzVWpDQxCENmleKIDQoQQARpMbSMH7a
-	 rTblRfpAVsPRzxPIa0xhICEOXZWdXx8TuLeA7OmHHQw3bAQnchr9epTmEdgIx1g4Gg
-	 R2UCkwnEmza9vnzZ1lQCRpI7L59nDGcrDVNoyVOUtTqnhciH00/0h/0/AkVqiQf8fa
-	 24IlmpggfAKLkRndqUEHAmiyYzKJF8Qc8ecSlGoDUQPmCN4eTyISjER7VASG/+skqo
-	 hcZVEnS95cIiQ==
-Message-ID: <sashiko-outbox-253750@kernel.org>
+	b=hM7Kdb4C6hVXarZ5oVZxMdFcp5t7s21I7/Ma/cIdEbHY6JtYIfEFVRx1Gj1ElJBJ3
+	 dWGngynQjvHfcLlvnYxrniSaabO9ylP+XUhNZGu2O4q3SfZMLZjyBhKReJDcPwoHE9
+	 Ne/X3PIS2wxqR1ZbK2M++dsyi8PWnUpaBJpdZ1FkqMDj10A5CRVQS5wP46FJYGyT3D
+	 k0fnp5YZfO9sRWeHqzfyl6opHlMZN9nQY77ylwG8FmWEJx+DRntOaF+D2wQkMDzyN+
+	 oRA2hFATCvf29ooEpMEYwhHJJvdQju7LwJ/CHSTDHexGDeXGPqxHSt55leRryUIo2K
+	 gKWja5mYucmLQ==
+Message-ID: <sashiko-outbox-253752@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND v4 1/2] dt-bindings: media: meson6-ir: Add
- Amlogic A9 IR compatible
+Subject: Re: [PATCH v2 1/4] PCI: imx6: Add default max link speed to i.MX95
+ driver data
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xianwei Zhao" <xianwei.zhao@amlogic.com>
-Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, media-ci@linuxtv.org
-In-Reply-To: <20261207-a9-ir-v4-1-59697b0e7109@amlogic.com>
-References: <20261207-a9-ir-v4-0-59697b0e7109@amlogic.com>
- <20261207-a9-ir-v4-1-59697b0e7109@amlogic.com>
+To: "Stefan Ghetu" <stefan.ghetu@nxp.com>
+Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261207094559.2858121-2-stefan.ghetu@nxp.com>
+References: <20261207094559.2858121-1-stefan.ghetu@nxp.com>
+ <20261207094559.2858121-2-stefan.ghetu@nxp.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 10:00:54 +0000
+Date: Mon, 07 Dec 2026 10:05:03 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,62 +61,82 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: media: meson6-ir: missing power-domains for
-  amlogic,a9-ir
-- [Medium] dt-bindings: media: meson6-ir: missing clocks property for
-  amlogic,a9-ir
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] PCI: imx6: IMX95 Gen3 default contradicts fsl,max-link-speed
+  DT binding
 --
 
-commit 66cfd7b2f89e04c365e883818e34e5596e001c69
-Author: Xianwei Zhao <xianwei.zhao@amlogic.com>
+commit e340386f7f67bfdb454c5c23de13c4074db90e85
+Author: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-dt-bindings: media: meson6-ir: Add Amlogic A9 IR compatible
+PCI: imx6: Add default max link speed to i.MX95 driver data
 
-This commit adds the amlogic,a9-ir compatible string with
-amlogic,meson-s4-ir as a fallback to the Meson IR DT binding.
+This commit adds a max_link_speed field to struct imx_pcie_drvdata and sets
+it to 3 for IMX95 and IMX95_EP, using it as the default when
+fsl,max-link-speed is absent from devicetree.
 
-> diff --git a/Documentation/devicetree/bindings/media/amlogic,meson6-ir.ya=
-ml b/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml
-> index 0f95fe8dd9ac7..db9387e43eff1 100644
-> --- a/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml
-> +++ b/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml
-> @@ -23,6 +23,10 @@ properties:
->        - items:
->            - const: amlogic,meson-gx-ir
->            - const: amlogic,meson-gxbb-ir
-> +      - items:
-> +          - enum:
-> +              - amlogic,a9-ir
-> +          - const: amlogic,meson-s4-ir
+> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controll=
+er/dwc/pci-imx6.c
+> index 38a59795f98f1..149c1c3a4c155 100644
+> --- a/drivers/pci/controller/dwc/pci-imx6.c
+> +++ b/drivers/pci/controller/dwc/pci-imx6.c
+
+[ ... ]
+
+> @@ -1973,8 +1974,11 @@ static int imx_pcie_probe(struct platform_device *=
+pdev)
+>  				 &imx_pcie->tx_swing_low))
+>  		imx_pcie->tx_swing_low =3D 127;
+> =20
+> -	/* Limit link speed */
+> -	pci->max_link_speed =3D 1;
+> +	/*
+> +	 * Use the SoC default link speed, falling back to Gen1 if none is
+> +	 * provided. The fsl,max-link-speed property can still override it.
+> +	 */
+> +	pci->max_link_speed =3D imx_pcie->drvdata->max_link_speed ?: 1;
+>  	of_property_read_u32(node, "fsl,max-link-speed", &pci->max_link_speed);
+>  	imx_pcie->supports_clkreq =3D of_property_read_bool(node, "supports-clk=
+req");
+> =20
+
+[ ... ]
+
+> @@ -2183,6 +2187,7 @@ static const struct imx_pcie_drvdata drvdata[] =3D {
+>  	},
+>  	[IMX95] =3D {
+>  		.variant =3D IMX95,
+> +		.max_link_speed =3D 3,
+>  		.flags =3D IMX_PCIE_FLAG_HAS_SERDES |
+>  			 IMX_PCIE_FLAG_HAS_LUT |
+>  			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
+
+[ ... ]
+
+> @@ -2243,6 +2248,7 @@ static const struct imx_pcie_drvdata drvdata[] =3D {
+>  	},
+>  	[IMX95_EP] =3D {
+>  		.variant =3D IMX95_EP,
+> +		.max_link_speed =3D 3,
+>  		.flags =3D IMX_PCIE_FLAG_HAS_SERDES |
+>  			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
+>  			 IMX_PCIE_FLAG_SUPPORT_64BIT,
 
 [Severity: Medium]
-Should this binding also declare power-domains for amlogic,a9-ir?
+Does defaulting max_link_speed to 3 for IMX95 and IMX95_EP contradict the
+devicetree binding?
 
-This schema sets unevaluatedProperties: false, which rejects power-domains
-in A9 DT nodes.  In drivers/pmdomain/amlogic/meson-secure-pwrc.c,
-a9_pwrc_domains[] registers SEC_PD(A9_AO_IR, 0) without
-GENPD_FLAG_ALWAYS_ON (exposed as PWRC_A9_AO_IR_ID).
+Documentation/devicetree/bindings/pci/fsl,imx6q-pcie-common.yaml
+unconditionally declares default: 1 for fsl,max-link-speed, and both
+fsl,imx6q-pcie.yaml and fsl,imx6q-pcie-ep.yaml inherit it for i.MX95,
+i.MX94, and i.MX943.
 
-Once amlogic,a9-pwrc is instantiated in the A9 devicetree,
-genpd_power_off_unused() will power off A9_AO_IR unless the IR node claims
-it, leaving meson-ir accessing a powered-off block.  Declaring power-domains
-(maxItems: 1, after interrupts) lets A9 nodes attach PWRC_A9_AO_IR_ID now.
-
-[Severity: Medium]
-Does amlogic,a9-ir also need a clocks property in this schema?
-
-Because unevaluatedProperties: false rejects clocks, A9 DT nodes cannot
-reference CLKID_AO_SYS_IR_CTRL.  Unlike s4_ir_ctrl in s4-peripherals.c
-(which sets CLK_IGNORE_UNUSED), drivers/clk/meson/a9-aoclk.c registers
-a9_ao_sys_ir_ctrl with flags 0 via A9_AO_PCLK(ir_ctrl, 20, 0).
-
-Once amlogic,a9-aoclkc is instantiated in the A9 devicetree,
-clk_disable_unused() will gate off the IR bus clock because meson-ir never
-requests it, causing MMIO accesses to an unclocked peripheral.  Declaring
-clocks (maxItems: 1, between reg and interrupts) lets A9 nodes describe it.
+Any board devicetree that omits fsl,max-link-speed relying on the
+documented Gen1 cap will silently negotiate 8 GT/s (Gen3) instead of
+2.5 GT/s (Gen1), leaving the driver out of sync with the schema.  If the
+default is changed for i.MX95, the binding should be updated to match.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-a9-ir-v4-0=
--59697b0e7109@amlogic.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207094559.2858=
+121-1-stefan.ghetu@nxp.com?part=3D1
