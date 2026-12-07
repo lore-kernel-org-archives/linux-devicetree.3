@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796649512;
-	b=I6VWMwCgYTicVPbxfO49dW4d6T/4GMBvfxI5NLlarYrOwDtfnxGwSv6lcnlCaJ2sD3Dm
-	 CizKTONhuVKXQr16Ssa927m62G3bvd0wnaGKQ8s78hcFVz65pUppxktTeclyBaM6e/Hc5
-	 4cbLZkxxlEHgLr5/DdNqtkJCOe78jTxBjXmy9wa02YCoQf/2LiMbGMfn/JGH/X0Nz7bTV
-	 eYVxhH//KO92EiVcSu0hujWqqEoxMt91+vLBiy0hTAnYXrp0P/s6Kb/cq06HtS6+MgoDH
-	 ZDD4utI+n0zOpJUoP0WUTZb24gEaYhxDA+tY+Wt1Z0cOX/mXARMj0r9bMeSocY1Ahow==
+	t=1796649532;
+	b=a7+mVfa5NdGYOapjtVNoCNmSETCsqscnrT19BQ3nLzmC/fHLQY0RdC6KfTKW0Rb+FFp7
+	 VgyaRnabGBdptYXySLIe+ezLdRo3NdHudIfOd3Uxa9GREOguiIfqM035xpaLQlTYE7zIM
+	 ld18+ooCvv5htZInbWEQ35xHbswbrt8rSUOJp2rOt5UCrAQ/p1QQegWB7KV3E1apwZAjc
+	 C6WDDF3dastJXtZUWYhSMdyb76tuDblSfqZATzQpHgzRF/BC25vqLeHoUQtceuI7pZN+A
+	 U7b7DcgrRfKHTG16/WsP4ecYEe6IrcSdLAJm06079ludcsw+VTTcN+Zf/UbAZSaCnaA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649512;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mi+M5MuDsSj3mpOTSUJlHRYjr7De0tTih+ee22obJqE=;
-	b=KRMlUEo3Szi1fv5WNdOjxFldDVVz0xq4GhdiYR9Jdxb7YtLx3xD0A5S/vwk4NT3z7a1t
-	 g/4dUfer/tK1eYjLoxyw/yqZR9o2FtaqXTqnKGoxx9yV9EjSLBCW5/+ILsXlSeCsBczhD
-	 xb3TGjgww6Yebff4aeoGi28wUHq6h2EEn8Xa+ooF+I5QL5gkTPuH/SpGi207hGZYfY2hX
-	 PNiyQuyLeZRYooWP5sD/UZxHur8SQYneWarmg6eeGXK1fwEx1Ajn1wjRS7VzzmKiB8cag
-	 VFkcZQK8LYIjOBTiB5o8DkMB6ce/dQvwNaGJz55UyCmLnu2P1XP9psIIF79ndmHN1Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649532;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=XWFJzyRR2Q7+XyvZaAdtG08dACxe+/gA2DOY1Vi2LT4=;
+	b=wg66GUDP4eGXu66SINNMMmKvfFUNHc2mebMAbO+BXUdGe0A6yZuEMpPyk8eolPO4hPwT
+	 l4nd24cJJEIr/91XCGNd1n0wXGWIbGBGCNik/ggH4Im2jY98na1eP12ge36eYWQX90lXI
+	 SwHr3svr2rdcb/1Xw3DMZUcOp1kPiXdoTiIKTf6A26o1rBZ715uqpAM5/J5S1EbBCebQ3
+	 yEsyuaS9EKt5meGyGRFWbA8U1oDdKp9voss01LTstHT6yCYegVz4gYlvbjWV21LxrxoU1
+	 EQgsF+c11HbdAyHIgaVevkL1AuMinnhQujyLcmSmz7pU7FYa4wKZHUkzNVN5izf0Dgw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyvD21GW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hpXxq9Na;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFDD3606A31F;
-	Mon,  7 Dec 2026 13:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 889FC606A31D;
+	Mon,  7 Dec 2026 13:18:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyvD21GW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hpXxq9Na
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796649512;
-	b=EbW3nh7YZMN539eOV1HFC5tXSB0xxIOOFivAoag+4NDKcb8ZAijObvH4TrZEHA7neOHN
-	 6xMAprT4IALixj3XmhagAsOTY/eyBJPFtzygLFSv1Ir7RT4HiCFghKXN6s6sifLQEORr9
-	 kS2K7cZGOJ9Q+kLdaG75AJRm4QDbnkNXQsvnZF0+KaZYbZzTmb+VbWSsi+vrTSJmbaG3g
-	 PNebAhaPLV8Hn2AtQg8ARYtuHagyE7Rq6ODCDRepA1eeoYc2OtVkYJ2qtkJe5SwIkjKr5
-	 iiPR1rqqDaAaq/1C2zVPAfjwLF8FSZRk8DxAqEqerQr1JRJcp7BcI9tFE3N3zr1TOZA==
+	t=1796649532;
+	b=wqCpUzFmiFLIMBdpNoxKlWlBaiN9GmusuwTbQGgGr0nbtkLcSNofIAX++lqXDGuIckEp
+	 Yg+67ioIZxdThMsRI5Nb7XcR5AN5YJbUK1jO+TcxU0DZVkATLef+G+VgAoa6AhI7t3jTO
+	 oef7UfnEs/ZqxfjwGSWdxL8lbPSYp81i7Je2St2oWHyDLMyAsY2NTNS3VCghK4RaMgwd/
+	 hDupYVmrUZ6eAxonwAo5R4se5Ml40XScsXk1buZAl7qmnjV4eIiXwJcMC6Saz5hhLrAeL
+	 ATLq8dF+JLPtDKgXiy0eNlJS1loQlDtkweysKowjPahstVHUyMLCitISYJMF9Sw3x2w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796649512;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mi+M5MuDsSj3mpOTSUJlHRYjr7De0tTih+ee22obJqE=;
-	b=kvbCwY3IB6LpezyMJzKjSlcMOzPtcdjyj4Tqyn062AJuT1m1KETRP0UWFrJxMBr+fHLy
-	 6vv79nxz0etE35AoIJdybJ/khdJuuRlA9zoV362pPdOUZtsAvxQIG880yH3RBLEW+7PmI
-	 futHr+O4v10JfdGxnYiKRbfXIRTuKL/QiJ7HxdK27bGWHAHfSOQMW0SHpz0M/veGMT3u3
-	 XGiSyLDUWgv5dV4sBd1DXtlEL12NUdF9yawyiBK+4sCQPz4Lh5T5lp4nn6BgRSn1wsjWv
-	 S5HBQ49SzzSYUDcvPp9AAHxJTwfu+2dIS6N4QpL7mDl0ZoiaZjUd/6eGjyrF7e2n4TQ==
+	c=relaxed/relaxed; t=1796649532;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=XWFJzyRR2Q7+XyvZaAdtG08dACxe+/gA2DOY1Vi2LT4=;
+	b=krN7eVp2Mut16iF9QpglUO4bHDU/tjrv2xxQRyu9J35vm/enS9XeyjGgHgZlDGLWClvj
+	 jNF2PIZEryPcsfGh+UfJGsT6X2PaRwLkrNT0J1mkOKGKos6ABLGM2Y9KLFwV2Y2mHNTSm
+	 P7rdrOW4CbN5AcRdEIKh9j3rvecqNNT0efPATobgitlZXtd/OGtJ+RKKtDRC284JJhRU6
+	 C8T2AMKDegZzL27D6Ud3Y3zIy5WDVVgbAgBSeiDEj7Xsr3AgLcSuKhZoutC815gQKgMso
+	 NL1FYvMOrk14TfE38zBEhByExcpd6fdzX0rXAu8bhoRV/CKH1Qn7dhDUhS2u3qSZwpQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0B7251F0093B;
-	Mon,  7 Dec 2026 13:18:32 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 902AF1F00936;
+	Mon,  7 Dec 2026 13:18:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649512;
-	bh=mi+M5MuDsSj3mpOTSUJlHRYjr7De0tTih+ee22obJqE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SyvD21GWGWiY8yDCzxC5ORymfLctzXmlWFSL3faMl3kKNovkvhB3Zfak38qQOKFgE
-	 ULeIpybEz07Ca/cwueNyMVLf/tKVV8ksCN7pwip/2Sh1L9BW2wAKOmPp9s9AAMPq4F
-	 j7KYRWNvnwsWReGb5spKpe3hwxdKU7/97Hn2KlWLXW1EzXVfqgsk0jnqQzAvAFK0sT
-	 mEc94Eyq9qC5+IrS6k/h65HwbfMp0ONn38NUBk8jklLXi0324e04NWoE1AODkOtb0x
-	 1UIl4ZyiMNJfh3+PypRJ84rgxY2Hg1uatXlb5G87SEIGI6VKX6poCjMFvGQsHFh3qV
-	 U3O2XDkbo6aQQ==
+	s=k20260515; t=1796649532;
+	bh=XWFJzyRR2Q7+XyvZaAdtG08dACxe+/gA2DOY1Vi2LT4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=hpXxq9Na12bUiJDCS1ej4REpIygUe1Ht4L+z2Te/fsWkdYjGypBaelSvpmsWfTKlF
+	 xhtGJv63pYbheaI+rAVmhoudmTjz3gtZrAKiIuMzqCbyJpJn1stTtq1arPcJmErGql
+	 h4zVI23mNxLdhm2rkepcUFo6QQU2u/sFwgLeyDxIUiues12us1GE51H+uQ4+CTFfVS
+	 hhgYwsFsfQMrngyXhRkvtkeYY4lb0ZviNVWJYsi3Gf4WeX7dwbeCPnt6h9eY6me+sQ
+	 AYgoGT2t/uA8exwYa8SkeHIGYD3FNHSsyxuIJhymbJB3hL3A/zFmWOsRzksZBMv7Ga
+	 Lz+SH3jen9jIw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8E10A50D30;
-	Mon,  7 Dec 2026 13:18:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2203950D1F;
+	Mon,  7 Dec 2026 13:18:51 +0000 (UTC)
 From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 14:18:30 +0100
-Subject: [PATCH v2 1/2] dt-bindings: i2c: qcom-cci: document
- qcom,sc8180x-cci
+Subject: [PATCH v2 0/2] arm64: dts: qcom: sc8180x: add SLIMbus and ADSP APR
+ audio support
+Date: Mon, 07 Dec 2026 14:18:48 +0100
+Message-Id: <20261207-sc8180x-audio-dts-v2-0-76fa3de4de5c@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,71 +85,66 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-sc8180x-cci-v2-1-8f9cb9e33cba@gmail.com>
-References: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
-In-Reply-To: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NwQ6DIBAFf8VwLg0QUeyp/9F4UFh0myoNq8bG+
+ O9Fe+9xknnzNkYQEYjdso1FWJAwjAnUJWO2b8YOOLrETAlVSCVKTtZII1bezA4DdxPxwpVt5Y3
+ WlcxZ2r0jeFzP5qP+Mc3tE+x0hA6jR5pC/Jynizy8f/1FcsGtd15oYwvQ+b0bGnxdbRhYve/7F
+ 3DWG3TEAAAA
+X-Change-ID: 20261207-sc8180x-audio-dts-6d7b9f855914
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, 
- Wolfram Sang <wsa+renesas@sang-engineering.com>, 
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
- linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Robert Ijtsma <robertijtsma@gmail.com>
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-sound@vger.kernel.org, Robert Ijtsma <robertijtsma@gmail.com>, 
+ Srinivas Kandagatla <srini@kernel.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796649510; l=1386;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796649530; l=1414;
  i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=l3Hlfzzreha7d0Mcvg9ajShI4aSX6Nj80Qkq48iAAuk=;
- b=5x/utVVneuMf2s9JQqtFI+IcUNcOf7H6HlFwzwHqRNprrMB8/g6FB5p91VI3K9/pQRIP0BR+W
- qec6RA1JJyGAmSV8kJF25yj9zjHeQffptyU9lQt2MltnwcCnSQ/TqII
+ bh=72B9Tuh7bcotBfXeIILov7HqlzneWTtSkTe/B8WpjNw=;
+ b=m1BUEC9KQnCxiZe/ku7dDZ85MnPNtbej8iUr8Ybmre1RL0ZkK6bzTkJRZVSccbGghMT2wHW6H
+ Y7mJC52hg8bDA1EThPL7WDDBItRuDPbSLJYe9M3kyNINFttRgJC845H
 X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
  pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
 X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
  auth_id=1604
 X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
 Reply-To: robertijtsma@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Robert Ijtsma <robertijtsma@gmail.com>
+Add the missing SoC-level audio nodes to sc8180x.dtsi:
 
-Document the Qualcomm SC8180X Camera Control Interface (CCI) v2
-compatible with qcom,msm8996-cci as fallback.
+1. The LPASS SLIMbus NGD v2.1.0 controller (0x171c0000) and its
+   remotely controlled BAM DMA controller (0x17184000), disabled by
+   default for board-level opt-in.
+2. The APR v2 audio service hierarchy (q6core, q6afe, q6asm, and q6adm)
+   under the ADSP GLINK edge, including the SC8180X Q6ASM SMMU stream ID
+   (0x1b21) and audio_pd protection domain.
 
-Like SM6150 and SM8550, camcc-sc8180x wires the internal RCG parents of
-the CPAS AHB and CCI branch clocks in the clock controller driver, so
-the node consumes the three leaf clocks (camnoc_axi, cpas_ahb, and cci).
+Verified on a Microsoft Surface Pro X SQ2 (SC8180X) with WCD9341 over
+SLIMbus and stereo WSA8815 amplifiers over SoundWire.
 
-Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
 Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 ---
- Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+Changes in v2:
+- Use SMMU SID mask 0x8 on slimbam and slim (Konrad Dybcio).
+- Set slimbam num-channels to 23 (reg size 0x2a000, qcom,num-ees = 4)
+  matching the SC8180X ADSP bam_sec_config pipe allocation
+  (0x0003ffe7 | 0x007c0018 = 0x007fffff).
+- Link to v1: https://patch.msgid.link/20261207-sc8180x-audio-dts-v1-0-cfdf058c6e54@gmail.com
 
-diff --git a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
-index 1e8def25ec0e..f43623895dfa 100644
---- a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
-+++ b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
-@@ -33,6 +33,7 @@ properties:
-               - qcom,qcs8300-cci
-               - qcom,sa8775p-cci
-               - qcom,sc7280-cci
-+              - qcom,sc8180x-cci
-               - qcom,sc8280xp-cci
-               - qcom,sdm670-cci
-               - qcom,sdm845-cci
-@@ -257,6 +258,7 @@ allOf:
-           contains:
-             enum:
-               - qcom,sa8775p-cci
-+              - qcom,sc8180x-cci
-               - qcom,sm6150-cci
-               - qcom,sm8550-cci
-               - qcom,sm8650-cci
+---
+Robert Ijtsma (2):
+      arm64: dts: qcom: sc8180x: add SLIMbus controller and BAM DMA nodes
+      arm64: dts: qcom: sc8180x: add ADSP APR audio services
 
--- 
-2.56.1
+ arch/arm64/boot/dts/qcom/sc8180x.dtsi | 87 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+---
+base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
+change-id: 20261207-sc8180x-audio-dts-6d7b9f855914
+
+Best regards,
+--  
+Robert Ijtsma <robertijtsma@gmail.com>
 
 
