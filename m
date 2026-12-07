@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649001;
-	b=on58NPalirMTGARSIq7OCvjCjhiORKlTSQw72um9hhzdLeT7TGQtocWoEab/eUr96Mv5
-	 Ai9b+tz4ae5fa1hZL0BZLGd7jR24UX08qg0DuFbMZW5rh7xar5mWLqWN6rsX5S1dDtpJV
-	 H11qRt5B8Ev46ixfZ5RgEjGUXjGvDNVl8I4RDOFdh8coLsEaVObEUxDN74O9VNJcdCoiF
-	 9jF7hxZ5ukgZdI/KP1JZjyMj7utgXYYCzM5hVnXkPyiEwo8yG2p6fXIOgwy18j/w6ydc4
-	 9WkeQxX3Ki4we7/g1IGHnt0mxiGS28fNnqUuTwYqBiORAheQOqBlkvcCHD0bU9UfBJQ==
+	t=1796649004;
+	b=LHcMh4f0OtbjvWkkkG0klzUwj8P4pylVitmS1UBIhpgAQkqEzph3MmV57Yeaf8hWNQUx
+	 riYJDSml3SRqF18l12xyN70NmoSGBWbNxF0cQ8viaz9PGpq8nmRWAId5uDvIxL8+x0wsP
+	 2yKdFTGMNn+UzAaqcUFUSvIZs+INj0TQbwcTbPrvve5UjhGpQS+z+Q5IyIhvBDr5hwe/2
+	 xISWkjsnAZnTYOYkTQ+jKnnq2bkJSWDj/eiO21QAwVMPOmr8Bt3w0EVIe3jvLRCnOjVOQ
+	 CTIqbKw+jUwe3kUO2t+mJ7OGoEsl1j2EZKK5AYW4zltIJPI02JHL/EhoARwvt+AWMug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649004;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=SsWFWFQtUY6tgqo/WjFsH3EDYbqVPPSXSJYlDx6TOr4=;
-	b=0m6Mu9M7JTMgiqOUsk+NL8EiluVtEZg+SemgHSkq7d1BubOEIK8cBbxsz1BIu09Gfo9N
-	 K0m2CuC7iJ56M2q3Cv8cqCFmDIPrnVQxCwJXGkujaEX0+EYCnZHCP3To2xAvVgiSC5JL4
-	 Xm5s9O9E7jpJwICq0SdA3ykQqE89RfEpu43DcjARSY2F4UT3YDY+ZahBspd0Eks3RiV/L
-	 ac+znl4sWlvQtuJDIILcvZGyjJ9lW0oKWQiwnup2ghpBjQ/dFGT5KgE5CHgRRANNVTu0b
-	 2KIIqzcTwoOIUTCZVzKvz2ORQyQUYsu3YxNcmjFoKOraWuHUjNgq9o61KBIfBAFcGIA==
+	bh=NYhc4WGyrbgQwibsQSBULsPGJkkzsKOayP92OJMpvVQ=;
+	b=zWG4B/NkG8II0nY+xVX6bz3T6CPqYeQt4ejMn5smw1W/7EssHR63JZJFzN7ffO9wxuQ5
+	 AxuZ3zMDUCrkXgsHgY2CUfqHkzD7jAiqU8xuQoi8MwS0XF3EyszSjh2g8LW8rKeTRx7pw
+	 ZbQI3bL7+FLW9D0YB7Qnmyfln81ZrD9b00zEfH6BMX6SZHnaojjbfGZXG4xic2d9hUVZM
+	 JyDWGbx+npT8gvaaLyNwErUQxFingt3it68SuMMN7fnEPJ/jlQQSYjxVcPz+BDyTVdg1E
+	 hnNhkTwnsHa2AkgI/F3BlAFFw/6zFk3SlpWkn63dzPF/3CkTmVO5odAU1fV9q9VlQUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=m72MGV00;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yy4iEvm2;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E987606A698;
-	Mon,  7 Dec 2026 13:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E987606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D65EF606A6AA
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 13:10:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D65EF606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=m72MGV00
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yy4iEvm2
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 1D515C08C84;
-	Mon,  7 Dec 2026 13:10:13 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 8CEFF1A19BB;
+	Mon,  7 Dec 2026 13:10:02 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E3DF4602E2;
-	Mon,  7 Dec 2026 13:09:59 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E367811EA15D8;
-	Mon, 07 Dec 2026 14:09:56 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 61076602E2;
+	Mon,  7 Dec 2026 13:10:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0FDB511EA15C5;
+	Mon, 07 Dec 2026 14:09:58 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796648998; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796649001; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=SsWFWFQtUY6tgqo/WjFsH3EDYbqVPPSXSJYlDx6TOr4=;
-	b=m72MGV00/Hdkzud5U0CXi4nAnor8SFirwIbaocfBMuPk2tjQ9OWX0mt/ppjrKRCyD40pRQ
-	UwdOgqHT3Ugvw+iro8qvZ0zt0TzGKRKGlMuykwaG3iXbN3NdlLC6u68XFaYB97ku5VSQHG
-	uE0M2jUmvsJcP3E+SVS1RQCTc/BV/vfMsH1EMf1rC4DmZdEMB4l0UawmAfLOUAP4J0M2Du
-	N338J3ES32XUkCO4W48Q4XzrFgAXt5+eIVY/LIPfqYMXwIzqGcN4Y+OxkyZnPfWCK5r76v
-	1mHpdErULK+Zhc6Jrzh6NRF02vZNBg96BfqVoQHlrBjkNg44KsE3o2LybW7oDQ==
+	bh=NYhc4WGyrbgQwibsQSBULsPGJkkzsKOayP92OJMpvVQ=;
+	b=yy4iEvm27kEWRHZOyMs/I/7RZOJWvap1Uo1buWhlkxOus7MMEoZQ9ujDP4yx0ktgQuhygE
+	KKensSxVCKii+tZXnNMX9y/cwgHyJFBNPi6/rutovghyp3Z4hXtydrSSMWEKimGCbh0Y8A
+	FGOlbPzT1Fj1Nqv0WDoPZawatcKTuVIHLfyX9I7PQrDFgBchoumbaQjpa44Mkej88KijdN
+	AbMfCMztTUqLMjMqLjqfES2OWsrghVaK4nc1+QNtQySjrhc2JvAbfH95p39BDBAxzfKrV3
+	0pUCWD+tMdoTrzluTFMKhaixOmFe9wIZYFNlSHgDXU4hQBeExvvXRqjcxeCo+w==
 From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Date: Mon, 07 Dec 2026 14:08:49 +0100
-Subject: [PATCH net-next v2 7/8] net: pse-pd: tps23881: Use fsleep instead
- of mdelay
+Date: Mon, 07 Dec 2026 14:08:50 +0100
+Subject: [PATCH net-next v2 8/8] net: pse-pd: tps23881: Add support for Vdd
+ and Vpwr power supply
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-feat_tps23861-v2-7-56cd36af4767@bootlin.com>
+Message-Id: <20261207-feat_tps23861-v2-8-56cd36af4767@bootlin.com>
 References: <20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com>
 In-Reply-To: <20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com>
 To: Oleksij Rempel <o.rempel@pengutronix.de>, 
@@ -83,47 +83,73 @@ Cc: roman@damex.org, maxime.chevallier@bootlin.com,
 X-Mailer: b4 0.16.1-dev-17221
 X-Last-TLS-Session-Version: TLSv1.3
 
-The code does not run in atomic context, so busy-waiting with mdelay()
-is unnecessary. Use fsleep() instead, which sleeps for the requested
-time instead of wasting CPU cycles.
+Add support for the Vdd and the Vpwr power supply, and enable them at
+probe time.
+
+Move the required initialization sleep time out of reset, now that probe
+can power up the chip itself.
 
 Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
-Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
- drivers/net/pse-pd/tps23881.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+
+Change in v2:
+- Move the msleep out of reset.
+---
+ drivers/net/pse-pd/tps23881.c | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-index fbf8c5ae87ec1..8348545dc7ad0 100644
+index 8348545dc7ad0..be65bdf7b5467 100644
 --- a/drivers/net/pse-pd/tps23881.c
 +++ b/drivers/net/pse-pd/tps23881.c
-@@ -260,7 +260,7 @@ static int tps23881_pi_disable(struct pse_controller_dev *pcdev, int id)
- 	 * configured again. According to the datasheet "It may take upwards
- 	 * of 5ms after PWOFFn command for all register values to be updated"
- 	 */
--	mdelay(5);
-+	fsleep(5000);
+@@ -1442,6 +1442,7 @@ static int tps23881_setup_irq(struct tps23881_priv *priv, int irq)
  
- 	/* Disable DC disconnect*/
- 	chan = priv->port[id].chan[0];
-@@ -1002,7 +1002,7 @@ static int tps23881_pi_get_pw_req(struct pse_controller_dev *pcdev, int id)
+ static int tps23881_i2c_probe(struct i2c_client *client)
+ {
++	static const char * const regulators[] = { "vdd", "vpwr" };
+ 	struct device *dev = &client->dev;
+ 	const struct tps23881_info *info;
+ 	struct tps23881_priv *priv;
+@@ -1462,6 +1463,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
+ 	if (!priv)
+ 		return -ENOMEM;
  
- 	/* For a 4-pair the classification need 5ms to be completed */
- 	if (priv->port[id].is_4p)
--		mdelay(5);
-+		fsleep(5000);
++	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
++					     regulators);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "Failed to enable regulators\n");
++
+ 	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(reset))
+ 		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
+@@ -1470,17 +1477,17 @@ static int tps23881_i2c_probe(struct i2c_client *client)
+ 		/* TPS23880 datasheet (Rev G) indicates minimum reset pulse is 5us */
+ 		usleep_range(5, 10);
+ 		gpiod_set_value_cansleep(reset, 0); /* De-assert reset */
+-
+-		/* TPS23880 datasheet indicates the minimum time after power on reset
+-		 * should be 20ms, but the document describing how to load SRAM ("How
+-		 * to Load TPS2388x SRAM and Parity Code over I2C" (Rev E))
+-		 * indicates we should delay that programming by at least 50ms. So
+-		 * we'll wait the entire 50ms here to ensure we're safe to go to the
+-		 * SRAM loading procedure.
+-		 */
+-		msleep(50);
+ 	}
  
- 	chan = priv->port[id].chan[0];
- 	reg = TPS23881_REG_DISC + (chan % 4);
-@@ -1141,7 +1141,7 @@ static int tps23881_flash_sram_fw(struct i2c_client *client,
- 	if (ret)
++	/* TPS23880 datasheet indicates the minimum time after power on reset
++	 * should be 20ms, but the document describing how to load SRAM ("How
++	 * to Load TPS2388x SRAM and Parity Code over I2C" (Rev E))
++	 * indicates we should delay that programming by at least 50ms. So
++	 * we'll wait the entire 50ms here to ensure we're safe to go to the
++	 * SRAM loading procedure.
++	 */
++	msleep(50);
++
+ 	ret = i2c_smbus_read_byte_data(client, TPS23881_REG_DEVID);
+ 	if (ret < 0)
  		return ret;
- 
--	mdelay(12);
-+	fsleep(12000);
- 
- 	return 0;
- }
 
 -- 
 2.43.0
