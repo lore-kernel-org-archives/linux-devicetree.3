@@ -1,69 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667439;
-	b=479AFCNq1zrkWMUOP6ydGnkw7KRz3/TFQOOGL47X9b86enWdXLV20kpaEeLFL0ehYBbu
-	 CpQ0luJT5Y5COveqBr5t+7Ogi5xGn0kR8xbxYJ7B0KwF+lv1b6fBXByb8tGPgKXLX/BAG
-	 v6Fbvu7/MwrzGtUzKMT5PeU+EVCkqmBzotUKXRRbiFuwxKWqTZuZ8GHiam4DHPUaEPDwk
-	 0I1BLn9Ky7MT+JyyQhqG589xM+lhFpUiZj/sZVXMy4rELCSVxWm38b171/uO9QZGLdFvO
-	 ktih5/xo5eGSkJDatn+UI3ZZzIkOdnShagWO5d2C0mPKokwBorocnp99ujmiAqfTCOA==
+	t=1796667443;
+	b=zJx+fWtyhhtjOGc+K4blUAICG/dtGcv+nwpqMMTNsXmdKzlcC9Wdz/9X7NdOutZ58gNH
+	 UaH5sYnHSeBH+reynilYThf8w9MssWPKsSSI/FhH14v3PKN03cwNFp0qtmd2gKElkPAAm
+	 uyeCqjT+dlvEbOsZ9rPkzmoj4PprO7JlCRKlVa7HOdKetWSE335O53HYaXwx9qc2lJfDd
+	 LCV767zxFoF7+wnasNwF8tPOFFxlXzTjAjUg49pn8PNVS6wTbLQ6Q1rwZ5DCFLu389PsX
+	 46YTqtlVoDqHxGKAiXlu559OuaFjotLGxJhmgT15Syi1qEl6trMR2VyuZ4L3zVbK5Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667439;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WA9oydOk6apEjXp4DrB6l2uPFzlt+JGr3RZczIn8Aro=;
-	b=qaqo+lQQIdjWEPpU+jlV51mtXyUh4VFzlA9C+QvomwkvsSn+tTBuZrOdeKU+jZgOYAWt
-	 lpBWEh/Gf0FueTCAzr8cPCgMyQIxwh8r/9vrls55UpjQXqtwj/NSbmmBBZY+xSz6ryttx
-	 poghRFRz5BmKFL16Uk7hDRRXcqGoTUQ7Ue/nP3+ESr2FUOfKoEzbgFX6AndTOPdSKOq+2
-	 1RsccLSTXA1vbAh+KcsGDrgIjSTNOoANZYk5l36O4fibT60NV2fnh9vWzFIORZB6ilqdl
-	 LX1LnAeyBvU0dGMqRBkxVrM0RSQGsO1yhg+xCmuXl55iMD+AP8UHAY68fhHBUuVtnEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667443;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=2k7DJSts7mtPBeXXez4RXfiaIZWJRYd7qbO9IkvMqMo=;
+	b=NM0P3bgJa6eydBf25bu501S7ZYbdbBa+e4WYLSiCo+dU6YTJyTrrVrvckCVA9rB4mTDZ
+	 icVAMKD9d9MlGhVHLeLu2CPyIEfP7jH26HtMfiUoTEzQHOi3C4NAl41NZClbmPi1/Bnn7
+	 t0ftDdXBXxhcrk/dcOIC+T5ziUDxrOv18NxNHe1hyYHytUTmKLyAZd7RRj6hjfrTx6jvH
+	 zLJ3ANAVvwm5pmnx6oyEikJ31NfwshrmgJtm7IkANaOUbAiyUNJF48DHMnlvF92IBDuuv
+	 Ggc6+n9MTQlRjdAyfFGS2TEfWrNN8cf79z9x68p49ZtKlNblsHKb79u3p3uU6C/FmrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HyA3Rtu8;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=VnbEUbCF;
+	arc=none smtp.remote-ip=209.85.210.227
+Received: from mail-pf1-f227.google.com (mail-pf1-f227.google.com [209.85.210.227])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42385606A31D;
-	Mon,  7 Dec 2026 18:17:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42385606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFFB4606A333
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 18:17:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFFB4606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HyA3Rtu8
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=VnbEUbCF
+Received: by mail-pf1-f227.google.com with SMTP id d2e1a72fcca58-8b2382bf051so1947469b3a.3
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 10:17:22 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796667442; x=1797272242;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:dkim-signature
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2k7DJSts7mtPBeXXez4RXfiaIZWJRYd7qbO9IkvMqMo=;
+        b=2QVAJg7thbK/zK5IYN0zliEtCL1LohP/prhkyDKCQFaUmvz1EOAGkCkEQ0F3rS9y+Q
+         SHdhBBKIwYj1OZYpsL94at7qaN+dqdWF4ilKn5Jp4EboiA5vn9g3QW8FWcp6BwV92if7
+         Wj1EHAj+1tf3xUPM1mjI9z4KBUi1EEe0Bm/eKTqNLe+IyY331KeYFxRxxGirfaHWZNT5
+         3wUN1A5G9uxv11VSD2uPKLRrHrUCCj+/sSwBLlCpBVYniN0fGQD4GsHoivK7zJVF46Ub
+         JkZQ9eAIoI9Pb/+Dn9U/lUFowcuDe8Ee3YN2UyQrlQTbYYPzkJx4ppsQ7CB/DkU6LurX
+         zMnQ==
+X-Forwarded-Encrypted: i=1; AL+hErFQcLq1Q7RCAB9Z7nmuRjcEtlNHkfBUrS312R71v45ROuv3E2C0xkXYrjjQmMZHhwXswRpn2L0slHsl@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5DS/aCz50qw6IjWzheVE1DpnQykWJ4O86HVJwSatIMA3WYnPN
+	1fAgPYv7QDswtnsyj0vCQ5B9YI2dTSh/bUTFWIkdoMbwYg6BMqOiFaNsQ65agQHohpBnvuM8qh6
+	wq8ZRk1qYftcTu4SExgBphQWhfGEta6QxavZgoek8475pu1xLGRPBWAU9CR5Rrb5km0XTPK8eoX
+	fjAaFOX0mCtqpy1C0+gj7o/jnOz/o9nzHjajqwVe1xkVYiMmdjdV3r7kHSWOB83F4bzJuCfTgl1
+	zt38dSC///5mfLBdy4UMw==
+X-Gm-Gg: AZFdTZd5nZpUgkDLljgLFvP0gWsPYsURJhPhZCWeh50Yf7c76ShANsD/g70yQZ0iNx8
+	mrytvXOcBm7HwFh/2SpZ8qUxgl9+npS/ocCNdGK83rggymwRx5OsZr5LreahZR5lpaMp8LVoe0W
+	4LM5X2Z2uIxnfdmdacqakbi3aCox380WKat1Txkb0HyMoOWroN12giKBx++phdjve7MKVBqxlZ/
+	dxlZRGhDz8Y2UQDSluznEeURe6oT1BSJq9Ikuugm2QK3hkzTHaZJPpMphJMoXSrxmcysrclNZ2M
+	oTcXrBlEPO1hkQo0Y7u8olOjbrY7jo33aO6dkedrawisk7msgFS2pn6WSJWOQaHjVzi3xE12ODn
+	APXngLqCabHYHT8V0x/fnSxjnGNsbR16wIWfyjD86sPhLwiCGR0X+T9esGKUh3qU05rN6AiwEZB
+	atO2G84Vuxx0m6hGkC7PnAOSph6cNYjkVPFbebQeNv
+X-Received: by 2002:a17:90b:3850:b0:3b3:a9a4:a60e with SMTP id 98e67ed59e1d1-3b5e0604d38mr10950514a91.25.1796667442069;
+        Mon, 07 Dec 2026 10:17:22 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-26.dlp.protect.broadcom.com. [144.49.247.26])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b84bd062f8sm157014a91.2.2026.12.07.10.17.21
+        for <devicetree@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 07 Dec 2026 10:17:22 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd60e4e8bc3so2378676a12.1
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 10:17:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796667440; x=1828203440;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=WA9oydOk6apEjXp4DrB6l2uPFzlt+JGr3RZczIn8Aro=;
-  b=HyA3Rtu8a53EjS5gOlW0qKZh3PLxd5bqGT0CUc6rMsIdkrTt9FVJNfuU
-   j6M97JFrNTmFBduMmcyw4ftBr0BSEdts6A32ERsxpVPJgt6Tfz6CPd9IH
-   F3LySutWjlm6/bCeCfTYnXV+8EvndwWqsghdxLbs9S9D3NqTopQsOit0F
-   qj1pRdSARpxaTgGYw7j97Gp99O+p+XWziN59xUvesUAanFdGZypffXAUZ
-   meJFTR3IGWk1TLKXXXkD9ZgjFLFoZ9xDVb/SQhHn/YGPzSxYQ9ySF4l2i
-   iN69jLdHOiWphxeIBCX/Ri+5xdU8ydS8eBToXEPT3IL9hYm3d1RHVWD4c
-   w==;
-X-CSE-ConnectionGUID: b1DwYGgiRFigN8y0JHTQKg==
-X-CSE-MsgGUID: 8K6k80l2SyazIXtCZkvcxA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5491533"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5491533"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:17:19 -0800
-X-CSE-ConnectionGUID: vXO2FG01TZKLORNqlyY7mw==
-X-CSE-MsgGUID: 0mMbhIPPQ3quNFHTCSVzsw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14909382"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.109]) ([10.125.108.109])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:17:10 -0800
-Message-ID: <6baf3c27-3eb5-4554-88d3-e327710efe3f@intel.com>
-Date: Mon, 7 Dec 2026 10:17:09 -0800
+        d=broadcom.com; s=google; t=1796667440; x=1797272240; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2k7DJSts7mtPBeXXez4RXfiaIZWJRYd7qbO9IkvMqMo=;
+        b=VnbEUbCFnpa+bIvuZguR7ihNRBbMhnWk15kltduvjUUAqwRvoWrvzyVKwZWuibQVaX
+         Wq0Hpo+ckPzVwnI4uSIuSbxG/w62npUlizYeZXH2UDytQ7aKl3HISGPrvmcKdEJrPV/6
+         GWTeiIEEjaJIsArj1uvHArRKzl60yrmIrN0/4=
+X-Forwarded-Encrypted: i=1; AL+hErG8mPywTgQPIUhl9PbePoCKo4gHQnnjoUkTCIIpiCbAsa/YZhDlLTvPYL3C7X0K9gRzF8Yyt7lu50Mq@vger.kernel.org
+X-Received: by 2002:a05:6a20:1105:b0:41a:c764:a42c with SMTP id adf61e73a8af0-41ac764a5dbmr171503637.34.1796667439703;
+        Mon, 07 Dec 2026 10:17:19 -0800 (PST)
+X-Received: by 2002:a05:6a20:1105:b0:41a:c764:a42c with SMTP id adf61e73a8af0-41ac764a5dbmr171460637.34.1796667439085;
+        Mon, 07 Dec 2026 10:17:19 -0800 (PST)
+Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12355c744sm5604315a12.8.2026.12.07.10.17.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 10:17:18 -0800 (PST)
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+To: bcm-kernel-feedback-list@broadcom.com,
+	=?iso-8859-2?b?S3J5uXRvZiDIZXJu/Q==?= via B4 Relay <devnull+cleverline1mc.gmail.com@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <ray.jui@broadcom.com>,
+	Scott Branden <scott.branden@broadcom.com>,
+	Kanak Shilledar <kanakshilledar111@protonmail.com>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Eric Anholt <eric@anholt.net>
+Cc: Florian Fainelli <f.fainelli@gmail.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	linux-spi@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	Miroslav Ondra <ondra@faster.cz>,
+	=?iso-8859-2?b?TWF0b3W5IEj9Ymw=?= <hyblmatous@gmail.com>,
+	=?iso-8859-2?b?S3J5uXRvZiDIZXJu/Q==?= <cleverline1mc@gmail.com>
+Subject: Re: [PATCH 3/4] ARM: dts: broadcom: bcm2711: Add DMA to i2s
+Date: Mon,  7 Dec 2026 10:17:16 -0800
+Message-ID: <20261207181716.768889-1-florian.fainelli@broadcom.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261127-bcm2835-spi-dma-v1-3-8b134991ba2e@gmail.com>
+References: <20261127-bcm2835-spi-dma-v1-0-8b134991ba2e@gmail.com> <20261127-bcm2835-spi-dma-v1-3-8b134991ba2e@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,91 +130,33 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/5] x86/platform: Add MaxLinear Lightning Mountain SoC
- option
-To: Daniel Golle <daniel@makrotopia.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- John Crispin <john@phrozen.org>, Songjun Wu <songjun.wu@linux.intel.com>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
- devicetree@vger.kernel.org
-Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-References: <cover.1796654085.git.daniel@makrotopia.org>
- <c99c951c1657d78188e25b099a8a48c0ff60a0ff.1796654085.git.daniel@makrotopia.org>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <c99c951c1657d78188e25b099a8a48c0ff60a0ff.1796654085.git.daniel@makrotopia.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On 12/7/26 06:50, Daniel Golle wrote:
-> +	help
-> +	  Select for the x86 based MaxLinear (formerly Intel) Lightning
-> +	  Mountain network processor SoC family, such as the URX641. These
-> +	  SoCs have no ACPI, their boot loader describes the hardware to
-> +	  the kernel with a device tree.
+From: Florian Fainelli <f.fainelli@gmail.com>
 
-Could we put some stronger language in here, please?
+On Fri, 27 Nov 2026 16:21:08 +0100, Kryštof Černý via B4 Relay <devnull+cleverline1mc.gmail.com@kernel.org> wrote:
+> From: Kryštof Černý <cleverline1mc@gmail.com>
+> 
+> On BCM2835/6/7, i2s gets its DMA channels from bcm2835-common.dtsi.
+> Commit 7dbe8c62ceeb ("ARM: dts: Add minimal Raspberry Pi 4 support")
+> added the BCM2711 DMA controller but gave i2s no channels, although the
+> binding requires them. The driver has no PIO fallback, so on BCM2711
+> i2s fails to create its PCM and no sound card using it can register:
+> 
+>   bcm2835-i2s fe203000.i2s: Missing dma channel for stream: 0
+> 
+> Add the same dmas as on BCM2835/6/7; the BCM2711 legacy DMA engine uses
+> the same DREQ numbers.
+> 
+> Tested on a Raspberry Pi 4 B with simple-audio-card and a dummy S/PDIF
+> codec: 48 kHz/S16 and 192 kHz/S32 stereo play without xruns.
+> 
+> Fixes: 7dbe8c62ceeb ("ARM: dts: Add minimal Raspberry Pi 4 support")
+> Signed-off-by: Kryštof Černý <cleverline1mc@gmail.com>
+> ---
 
-Basically we can tell everyone that's there's virtually no reason anyone
-would want to turn this on, no? Will these things run normal distros? Or
-are they embedded somewhere and running some yocto build?
-
-Second, could you please put a date of some kind in here? Just so
-someone looking at this knows what decade these came from, perhaps.
-Something as simple as:
-
-	Theses were manufactured from 2026 onward.
-
-would be handy.
+Applied to https://github.com/Broadcom/stblinux/commits/devicetree/next, thanks!
+--
+Florian
