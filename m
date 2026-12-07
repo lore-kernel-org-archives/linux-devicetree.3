@@ -1,56 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680089;
-	b=QdOfmNmrmfQBc9Zqxju02vIuoiZFOb40AyUKSNNwaedfJ2cj6RKO2KV0D68pP4QNpO4t
-	 FKngaUDIX2G5YQs9CW89ND4YFyS0QoUGrv1PYAmUljR/I/R0DHsIc2h0GmcigrAo2MjX2
-	 mZXIYyKJ8t378mkWGhLf8eDkVfNSLWLI1ULFvL05kxHpFD9nkdSs+WrxhtRXG0RShijLT
-	 p/BCx8BSPWgtjgFAkWTD1h2fva+/Q1MHmkPBzumiJnvbv8lEy1xadGi9BgMCs7FCezFQ8
-	 efrJPzBCpMYX9pWz+jw+f9As8QiQNDSwRO3TSWk/1Je8ApDmBN6UPF9nlwkVU/XOGQw==
+	t=1796680109;
+	b=pywxVe+QZ8u6PYDBuB3EiXuMS+/YbI8S4MwWBOHAUToOsWTd/BQZGBDoFGGrl6BOidON
+	 EQSu8JKnLFyJrwOeQmSE4xYSOFYOGae5nEARFCLud3YYqALU4s1c0w69wG8R4rG4Fk4oP
+	 jd08iAZyH6YqxGterGTSxHjrrGm8bfIIrnNEKlq/G79CLjnLjkPX7WPhK0I83qPLcj/Ry
+	 zkAvDnzm/neb9HHcZDMS6Msp1VramDk6TBrUIBdfuLM+4BuRGtFFoWUVKpdZZ1rBKMBhp
+	 LvEhuiReNPIJXteGbwU9Iwrna2petGrXy7KM5fvnHCa1xlEf84LTmHrcwYFVBjVivYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680089;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=hUbU882ggqXqTu/a0TxiQqkoBBxBvosoiFaJ8jO7au0=;
-	b=AkAN3TXtj/vPpcoMjGUJC3oJZIgIoOZOlfw23o2hrpq3DOl6Nx1ij0y7Pv92mhwEyajG
-	 JtjvYWx10eMkm8GVQ5nJ0Nfxa027puM4tXc7AMjGzoHTm+TkCPN9iu5lBT9UQldqqP/ke
-	 JJYlg8/7Nwgg95svIhjsJkB4CL64v0kGQaQapZ8zflOx7qelM5vViCJEbmDLdPy3iRZy3
-	 mr7PPngbHI5NIp8F0dbRNpASg5BkdClJ4KugVJbAl+ECximqiS2NhoVWHGD7TASbTdHDF
-	 v4NxSdRx/AhhFCus4uKL3YCIIzKHNP7EdL97oUYj17wryRTlFF2wAuEBa7s2Tr+lX5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680109;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=++NGpcxpQJYxUXo3PBuLOW6JsSBfQlslzQ0qRmthrpg=;
+	b=FWF24qzH8q/VhR+xY+fppWhBm1ST5aLyn2FqlbBgPzzMSn5ipXlKbhX8LKTXRRhlWJGz
+	 vrj0G75NDZ2/86HVmgnSWeiNNGVHrCb5XMQPnShMOTWhFckO38Nmb+wB6PQum9M3VzUjv
+	 daytVT6nXbPjZCqeohz8j56gdcwlPpyU88jizrmeWcF3Ep63EodQ7aTJ6AQyqnDPZGscq
+	 TBq9wHYZGUV7VmO7RtsU4p8tRg6ENd1CMVkfAh7bDEOQQOmMClS9NA0t8hdi8i+vKvy8j
+	 PPH66B1eVJv8CFQ0ocGkTiiOjaBigyXLSBjuEt8e1/dU4I2ZIPb31C0FzgkV5ee0JiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSSX5riY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=i17xsVep;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84981606A333;
-	Mon,  7 Dec 2026 21:48:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F797606A32F
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 21:48:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F797606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSSX5riY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D21A21F0093B;
-	Mon,  7 Dec 2026 21:48:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680089;
-	bh=hUbU882ggqXqTu/a0TxiQqkoBBxBvosoiFaJ8jO7au0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NSSX5riYW8dMgv0ljtRT3yXsbVbFUkxQfwakkuFVuG1uUOmGso1RugUuYOWys3BUn
-	 ZFX2TdGj+c07ceVNaDsS6PwwPKvnK/ffPSxMUva9h8S6uAlcITEcbMsVZRr6bKOYx+
-	 hEgZ9xWnoAPbS/DYj5FzlSeC5amEj3zh0aJ52G/8R7opCkqPFL9/BTDoYzaDXsemy0
-	 kervrDwXGRC6GR3FtteDPhKTtLzApJzCYC17nCNogCDtFkcqUmp3SwijeltRhfqG9q
-	 QL8xRE4nBMjJ053qFxfPiMv3izdOkDXUy1RvslFQwjicPixJBMkXkiAQxfRufYSNqI
-	 czGT957Q5GaMQ==
-Message-ID: <sashiko-outbox-255203@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 17/19] clk: mediatek: Add MT6895 ccusys clock support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexander Letuchiy" <asalde.le1@gmail.com>
-Cc: linux-clk@vger.kernel.org, mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261207-clk-mt6895-v1-17-50b3bea13c96@gmail.com>
-References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
- <20261207-clk-mt6895-v1-17-50b3bea13c96@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:48:08 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=i17xsVep
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=++NG
+	pcxpQJYxUXo3PBuLOW6JsSBfQlslzQ0qRmthrpg=; b=i17xsVepZqK0nKBwZiuc
+	a4EHYZuCLRh7SP34dNVVc/b3vIY5sJiTh5Vw/ROjJRs4EAcyYhRKZnn2ggOB8Z+J
+	fsp7iCkaLNUKi9rZ5oDUj+yXHjYQcmYUg1BbtztDM2RMIQftY7B5vFiIZFENSkHZ
+	4BJeD/hDalbP0jo1oeXm2neRODqd98+9xrMW7q/cbR3UHqEQLNeDKIWSR62FS3sL
+	QF0XQHU9MaM1a4tDuB5fnhWmxd35nR6bhKIdfSa3v21NQ3xTX1VCzX5dXK0LF2hc
+	xUrvpZ5/jOEDptRg1R89wjLK4XjmaGwdgnILv7pszvi4Yo7V504SMrBvNakSLmoU
+	sw==
+Received: (qmail 2035754 invoked from network); 7 Dec 2026 22:48:23 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 7 Dec 2026 22:48:23 +0100
+X-UD-Smtp-Session: l3s3148p1@nUFQLxJiwocujns0
+Date: Mon, 7 Dec 2026 22:48:22 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: linux-renesas-soc@vger.kernel.org
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: watchdog: renesas,wdt: Add R-Car X5H
+ support
+Message-ID: <axcppgdTG2jMV-TD@shikoro>
+References: <20261207091127.6862-4-wsa+renesas@sang-engineering.com>
+ <20261207091127.6862-5-wsa+renesas@sang-engineering.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,70 +70,46 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="q8jZcchMX3vNUk1e"
+Content-Disposition: inline
+In-Reply-To: <20261207091127.6862-5-wsa+renesas@sang-engineering.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] clk: mediatek: mt6895-ccu accesses powered-off MMIO in
-  clk_disable_unused()
---
+--q8jZcchMX3vNUk1e
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit cb34df8695b11ee4961525ac3b4ca39a67a51e6e
-Author: Alexander Letuchiy <asalde.le1@gmail.com>
+On Mon, Dec 07, 2026 at 10:11:28AM +0100, Wolfram Sang wrote:
+> And with it, the family compatible for the Gen5 family.
+>=20
+> Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-clk: mediatek: Add MT6895 ccusys clock support
+Please do not apply yet. I had a misunderstanding and Geert and I are
+still discussing if we need to add a second reset here.
 
-This commit adds a platform clock driver for the MediaTek MT6895 ccusys
-clock gates without runtime PM support.
 
-> diff --git a/drivers/clk/mediatek/clk-mt6895-ccu.c b/drivers/clk/mediatek=
-/clk-mt6895-ccu.c
-> new file mode 100644
-> index 0000000000000..21c83c7afb79e
-> --- /dev/null
-> +++ b/drivers/clk/mediatek/clk-mt6895-ccu.c
-> @@ -0,0 +1,59 @@
-[ ... ]
-> +#define GATE_CCU(_id, _name, _parent, _shift)				\
-> +	GATE_MTK_FLAGS(_id, _name, _parent, &ccu_cg_regs, _shift,	\
-> +		       &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
-> +
-> +static const struct mtk_gate ccu_clks[] =3D {
-> +	GATE_CCU(CLK_CCU_LARB19, "ccu_larb19", "ccusys_sel", 0),
-> +	GATE_CCU(CLK_CCU_AHB, "ccu_ahb", "ccusys_sel", 1),
-> +	GATE_CCU(CLK_CCUSYS_CCU0, "ccusys_ccu0", "ccusys_sel", 2),
-> +	GATE_CCU(CLK_CCUSYS_CCU1, "ccusys_ccu1", "ccusys_sel", 3),
-> +};
-> +
-> +/*
-> + * SCPSYS needs the ccu larb gate to switch the CAM_MAIN domain, so this
-> + * controller must not depend on that domain.
-> + */
-> +static const struct mtk_clk_desc ccu_desc =3D {
-> +	.clks =3D ccu_clks,
-> +	.num_clks =3D ARRAY_SIZE(ccu_clks),
-> +};
+--q8jZcchMX3vNUk1e
+Content-Type: application/pgp-signature; name=signature.asc
 
-[Severity: High]
-Can clk_disable_unused() access powered-off ccusys registers on boot?
+-----BEGIN PGP SIGNATURE-----
 
-Because ccu_desc omits need_runtime_pm, clk_pm_runtime_get_all() does not
-power on CAM_MAIN.  With CLK_OPS_PARENT_ENABLE and no CLK_IGNORE_UNUSED,
-clk_disable_unused_subtree() enables ccusys_sel and calls
-clk_core_is_enabled() -> mtk_cg_bit_is_cleared() while CAM_MAIN is off.
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsXKaYACgkQFA3kzBSg
+KbY0qw//QKV/AteYl22sgU+Oj1o+3f9d7Qzn7XGHCorilbcO0FNNYaVC0hkVI7CU
+ZcbwPRoi23gAcMQCibsYRAWCeykzN2nOyh/J/KACbVTvc1ovai2XRkzo6f3aemQM
+UJ+LmHzzQp3bMaReP8QOghGAwiY+hZsj5Bo4YXAAPxWtwWJJu79CtshOAbtvC9yg
+fcfoPMP4vAZ1aHidpb97ffbrGgMr1+TK11IohWzrPhc2JAg4sVxaul4VTM9etY69
+TLwqtAqS/duQRS6vti1BwWw6GDqimXOBEyFJMvF4weeA7GTNdBFQhz7Otaz8XMzK
+jumMyMYJ51laDENjrhhBRwctDQUwsX8KXoTL9Mm48vo44n8jKoSBjpjp9o5k0aN1
+3axou0hFQ7bmjlVBi0mPSmmiMau3SOp+2iHZcMtCAstr6Q1J6mYrAHw9+A6RktaK
+2nziluOSyznWYbUVc8xqa0txTGP1CWfx0WFtGJv/kJugdc1FFF1e7iIcSJy0uwJi
+h8KiR8+/WW3QQc2v1hV3f/HZ/9Un/DRaPFKYV9wMkCO8rBBwiSGn7uRqSoHzaehU
+0bgrKkXdgQ6HA98ODnXs9unDH5mfTCpco1mXKUgDD3evp3gPZSY4ujp1QBRvKFLn
+l+F/xxA9kxZXTvoQdJUCHKzWstpm22nSRIhDbMdwO0JSVfra+L8=
+=n36H
+-----END PGP SIGNATURE-----
 
-Reading an unpowered block can hang the bus or trigger an external abort.
-If the read returns 0 instead, active-low mtk_cg_bit_is_cleared() treats
-the gate as enabled and mtk_cg_disable() also writes set_ofs.
-
-After boot, clk_core_is_enabled() callers such as debugfs clk_summary can
-similarly read sta_ofs while CAM_MAIN is off whenever ccusys_sel is
-enabled, such as during scpsys_power_on() or when another processor votes
-ccusys_sel on.
-
-Adding CLK_IGNORE_UNUSED prevents the boot-time access in
-clk_disable_unused(), and avoiding register reads in is_enabled while
-CAM_MAIN is off would close the post-boot window as well.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-clk-mt6895=
--v1-0-50b3bea13c96@gmail.com?part=3D17
+--q8jZcchMX3vNUk1e--
