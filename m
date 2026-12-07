@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647886;
-	b=piYxVHvb+ByU/O2Vs93Ne8td12Liw2FNwUJcaXsJxN1J9TIBoDsfs+sHdjQSOqboUxH2
-	 HhkJZoJ/q1cUCuIJeaBM74lG6HBus8mxWoxV0YYaqCGPmDeyrqPb8h5SvSGRq++94JzQ+
-	 8AE5A3JUiD3dsL6YXSu6uhuQyQ1l7DXCZ3avwCCfSVjetaOZDJZM9X6tyLmguqkD5jepZ
-	 wcqRTdiX/mfkJ0WVomirehqyfOycEUN+UCW7NRtoGc1r17DLQyJhw5gJU0IhJxgVQiIpU
-	 YIb+ViYSt3bU7OlJZPzaCDHeRTReg8eBGbYT+ADu/ZZ785hT66FL8EgzmQtjFsi21ow==
+	t=1796648001;
+	b=Ol7QEbNQgDl9LosPQV4dpYTNRtZeEeXrxV+6msf2TRnz7ZXaD3DSnOlwl2Njzxi1yJuR
+	 C5YAVGXHMc55u/HfMKjhw+hUdb72s0h6EFIIo5GF6Kl6EJS/dw7e9bza9VSO+wsOUOlaq
+	 uLniPhoca8DWAWFqnh13wb93BZNjF9OTiz9+mv/J6jyRXXJK79h3MKsWWCwGs4HKRLp7T
+	 Bh5QMAxP8ToctQgrZSFBE5X0317Go7MNg+3U0cZ/4v7QODmqTqavBpcKYB69cqO7zarMJ
+	 e4y39Z2pT07z4MHbnT/shb/t/yva6tyxrjFR5wilCojaYH+Hxd/KOo51I80QVB8WB/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648001;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=lfZSTMSoOi7j1AF4r7QIQEdP30+N1DnN36iYvPe4grM=;
-	b=Tf+RRMjU62FzFQNUItQ7Logozm8kUs5+ZkcX8BFUwQDITNXWhm0qRH0s/CiWl28MLL6Q
-	 CGreKVsi3PRDt1iKxZQivLGl3G3EKUi5AdN/aSashLDxpY57+UVFtYUaQwODTn8Y6Ohd9
-	 klvd1lRJk7AhWz8g7I2dakRm0cJBlTYzKBcEjk5Dc0ognKTpPWUcARHfvMJ6mDZrQuIzU
-	 abRNwxsGQkykzzj4G0IwActA3IZFkrsuZg8uHDBxeXP8TmnJ/jnxPYnZtAUXz9MClamoN
-	 kMNZBqEUVjZbpFCajF2b44jedBKj2rU+GLwMfxr7jH5VbLiyeJFGWFD9W8VUhtXBmzQ==
+	bh=19Icf62RKG4sqtkYIC6ZaA1tWps6db//W2zOChSbaJk=;
+	b=AgPSvcL5I8Y5egAjf1PmNypsoU4Dl8Oukc2PK4nVfHxscS7LAWZgtF0XuPUq9YXk3v5V
+	 Bjp6hKomO5e/6Q8vhAaQTYOraM6isHZcPe5mrtlI8Nhvn5CglIK0OnOe+GINtN1+4ll+v
+	 i9pEvuMmf6N2uI7DIv0KiF7Hk1vmQp1K8Wqhd86SrPG+5Ez5D3Oz+QXKkiz/+j86+bnYk
+	 caQDTBDTX4GH8SBTaK1uh3StfR5HmvbWp7weT8oqplNW8nnzXC++3pfsFjKsTWc7LJrNS
+	 1ZZwWweJSJ5KulS4DjIvqdb3+5D2Fh0DLndKtox9cZZRLLGHKZ8gPwPN7cGGdpATz6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEEQmU0W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXanY5s4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D849606A326;
-	Mon,  7 Dec 2026 12:51:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44374606A31D;
+	Mon,  7 Dec 2026 12:53:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEEQmU0W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2E371F00936;
-	Mon,  7 Dec 2026 12:51:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXanY5s4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3F8C1F00936;
+	Mon,  7 Dec 2026 12:53:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796647886;
-	bh=lfZSTMSoOi7j1AF4r7QIQEdP30+N1DnN36iYvPe4grM=;
+	s=k20260515; t=1796648001;
+	bh=19Icf62RKG4sqtkYIC6ZaA1tWps6db//W2zOChSbaJk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iEEQmU0WkFhJIoewca822JA2Pu1/FqiyfXwOsywTIkhxCJiqPBZ+Sv+RjeM11aoZN
-	 6qPKldieOnM1umK1SznLqTm7ZgP8dUu5glSYXInSBsPqT1EfHpZAnWwLGSiCSxQRLn
-	 5MG0YqpzLusq4toDiFw+o64UtPBllvII7dQPlCsyu1yyoRH1oVOpEI7HGyMYi39CeF
-	 /pv8/TD+0aQNMCOwkXNJC7u7UG2QvfCkA7OIhl3n05foN7eYfKMZqLre1/utjD2S4Q
-	 VPOm7/cgFxhbldTFyli1PLaA5Af9tPpa2uS1WPQdVuQ0SOtJVTurBRcPQ/EXONij4D
-	 MUx4zteBMmO8A==
-Message-ID: <sashiko-outbox-254054@kernel.org>
+	b=hXanY5s4SiMkWy++fhKB/dpjnklhuIzFah082AHlbNCw7nGrlP1q10X5mCN5wv6oq
+	 ItDTS16KZsY61ActhX2dvk7LmYSltAIvZGOYMSCO3OpEutvz705f2j9kzDp0tpbz3a
+	 G431Udz36GpkUuxdTE0ySzS7OGi7E8AmXPIm3J1tRtpw+ICExFxkXw2mDERQSesvPX
+	 M239GWvaq90TydKARogyj1KiGW6kdaVYvviBIYwbSULfcVYBqk5F8/o9j7UZsqRNgz
+	 uKARZiQUnI0QWFn9TQ9yTzjmOGqUAM4kAPQECKsb98z12x1O0nrZjZy+JqfhEgk2mQ
+	 W13vVwjcnG7pw==
+Message-ID: <sashiko-outbox-254059@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 03/16] dt-bindings: clock: at91: Allow referencing
- main rc oscillator in DT
+Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
+ rockchip,rk3576-pwm
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexander Dahl" <ada@thorsis.com>
-Cc: =?utf-8?b?b3BlbiBsaXN0OkNPTU1PTiBDTEsgRlJBTUVXT1JL?= <linux-clk@vger.kernel.org>,
- =?utf-8?b?b3BlbiBsaXN0Ok9QRU4gRklSTVdBUkUgQU5EIEZMQVRURU5FRCBERVZJQ0Ug?=
- =?utf-8?b?VFJFRSBCSU5ESU5HUw==?= <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207091603.37152-4-ada@thorsis.com>
-References: <20261207091603.37152-1-ada@thorsis.com>
- <20261207091603.37152-4-ada@thorsis.com>
+To: "Damon Ding" <damon.ding@rock-chips.com>
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261207123026.2491912-2-damon.ding@rock-chips.com>
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <20261207123026.2491912-2-damon.ding@rock-chips.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:51:25 +0000
+Date: Mon, 07 Dec 2026 12:53:20 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,55 +61,206 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: clock: at91: SAMA7G5_PMC_MAIN_RC reuses PMC_CPU
-  clock ID 12
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] dt-bindings: pwm: resource-less child nodes and Linux wording
+  in rk3576-pwm
+- [Medium] dt-bindings: pwm: required #address-cells/#size-cells trigger
+  dtc W=3D1 warnings
+- [Medium] dt-bindings: pwm: rockchip,clk-src encodes software policy in
+  Devicetree
+- [Low] dt-bindings: pwm: rockchip,clk-src ordered before standard
+  interrupts property
+- [Low] dt-bindings: pwm: example fails dt-check-style on node order and
+  status spacing
+- [Low] dt-bindings: pwm: subject repeats redundant word binding
+- [Low] MAINTAINERS: unmentioned ROCKCHIP PWM entry has dangling paths,
+  omits binding
 --
 
-commit 5446a5867e8ff2cc95472bbe66ba5a36dfef8b3d
-Author: Alexander Dahl <ada@thorsis.com>
+commit 90fed9d4d5d617d545c56b2e6c58533b16146e82
+Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 
-dt-bindings: clock: at91: Allow referencing main rc oscillator in DT
+dt-bindings: pwm: Add a new binding for rockchip,rk3576-pwm
 
-This commit adds DT binding clock IDs for the main RC oscillator on
-SAM9X60, SAM9X7, SAMA7D65, and SAMA7G5.
+This commit adds a Devicetree binding schema for the Rockchip RK3576
+PWMv4 multi-function controller and creates a ROCKCHIP PWM entry in
+MAINTAINERS.
 
-Link: https://lore.kernel.org/linux-devicetree/20250207-jailbird-circus-bcc=
-04ee90e05@thorsis.com/T/#u
+> dt-bindings: pwm: Add a new binding for rockchip,rk3576-pwm
+
+[Severity: Low]
+The dt-bindings: prefix already indicates that this adds a binding, so
+"a new binding" in the subject is redundant per
+Documentation/devicetree/bindings/submitting-patches.rst.  Something like
+"dt-bindings: pwm: Add Rockchip RK3576 PWMv4 controller" would follow
+subsystem conventions.
+
+> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.ya=
+ml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+> new file mode 100644
+> index 0000000000000..b9ab894c94850
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
 
 [ ... ]
 
-> diff --git a/include/dt-bindings/clock/microchip,sama7g5-pmc.h b/include/=
-dt-bindings/clock/microchip,sama7g5-pmc.h
-> index 27668634b0a2b..d0cf7d521bf0a 100644
-> --- a/include/dt-bindings/clock/microchip,sama7g5-pmc.h
-> +++ b/include/dt-bindings/clock/microchip,sama7g5-pmc.h
-> @@ -18,6 +18,7 @@
->  #define SAMA7G5_PMC_AUDIOPMCPLL	9
->  #define SAMA7G5_PMC_AUDIOIOPLL	10
->  #define SAMA7G5_PMC_ETHPLL	11
-> +#define SAMA7G5_PMC_MAIN_RC	12
->  #define SAMA7G5_PMC_MCK1	13
-> =20
->  #endif
+> +  rockchip,clk-src:
+> +    description: |
+> +      Select the clock source of the PWM controller. The "pwm" clock com=
+es
+> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the inte=
+rnal
+> +      RC oscillator.
+> +    $ref: /schemas/types.yaml#/definitions/string
+> +    enum: [pwm, osc, rc]
+> +    default: pwm
 
 [Severity: Medium]
-Does assigning ID 12 to SAMA7G5_PMC_MAIN_RC break DT ABI by reusing the
-retired PMC_CPU clock ID?
+Does rockchip,clk-src encode software policy in Devicetree rather than
+hardware wiring?
 
-The commit message states PMC_CPU was never used in code, but commit
-91f3bf0d5315 ("clk: at91: sama7g5: register cpu clock") defined it as 12
-and exported sama7g5_pmc->chws[PMC_CPU] (cpuck) in sama7g5.c until commit
-facb87ad7560 ("clk: at91: sama7g5: remove prescaler part of master clock").
+All three working clock inputs (pwm, osc, rc) are already supplied via
+clocks and clock-names and are wired identically on-chip across boards.
+Fixing one statically in a custom vendor property prevents the driver from
+picking the best clock dynamically for the requested period or capture
+precision; if a static mux parent is needed, standard assigned-clocks and
+assigned-clock-parents should be used instead (as done when deprecating
+ti,clock-source in ti,omap-dmtimer-pwm.yaml).
 
-Booting a new SAMA7G5 DTB referencing SAMA7G5_PMC_MAIN_RC on a v5.11-v5.15
-kernel resolves index 12 to cpuck instead of failing, and an older DTB
-referencing PMC_CPU on a new kernel resolves it to the 12 MHz main_rc_osc.
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +    description: Used by the individual functions to signal events.
 
-Using an unused index such as 14 (and passing SAMA7G5_PMC_MAIN_RC + 1 to
-pmc_data_allocate() in sama7g5_pmc_setup()) avoids reusing the retired ID.
+[Severity: Low]
+If rockchip,clk-src is kept, it should appear after the standard
+properties (interrupts, etc.) rather than between clock-names and
+interrupts, to follow canonical DT schema property ordering.
+
+> +
+> +  "#address-cells":
+> +    const: 0
+> +
+> +  "#size-cells":
+> +    const: 0
+
+[Severity: Medium]
+Won't requiring #address-cells and #size-cells here trigger dtc W=3D1
+warnings on every conforming DTS node?
+
+Neither the parent nor the child nodes allow reg, ranges, or dma-ranges,
+so scripts/dtc/checks.c:check_avoid_unnecessary_addr_size() warns under
+make W=3D1 dtbs whenever both properties are present, while omitting them
+fails dtbs_check because they are in required.  Both properties should be
+removed from properties, required, and examples.
+
+> +
+> +  pwm:
+> +    type: object
+> +    allOf:
+> +      - $ref: /schemas/pwm/pwm.yaml#
+> +    additionalProperties: false
+> +    description: PWM generation function.
+> +
+> +    properties:
+> +      compatible:
+> +        const: rockchip,rk3576-pwm-output
+> +
+> +      "#pwm-cells":
+> +        const: 3
+> +
+> +    required:
+> +      - compatible
+> +      - "#pwm-cells"
+> +
+> +  capture:
+> +    type: object
+> +    additionalProperties: false
+> +    description: PWM capture function, exposed through the counter frame=
+work.
+> +
+> +    properties:
+> +      compatible:
+> +        const: rockchip,rk3576-pwm-capture
+> +
+> +    required:
+> +      - compatible
+
+[Severity: Medium]
+Should the pwm and capture child nodes be dropped in favor of describing
+the channel directly in the parent node?
+
+Per Documentation/devicetree/bindings/writing-bindings.rst, multi-function
+devices should not add resource-less child nodes just to instantiate
+drivers, and a single node can act as multiple providers.  Here neither
+child owns DT hardware resources (#pwm-cells can live on the parent), and
+selecting between mutually exclusive modes via status =3D "disabled" on
+synthetic children bakes static mode selection into the DT ABI without
+being able to enforce mutual exclusion in the schema.
+
+The binding also refers to Linux-specific concepts ("whose drivers live in
+their respective subsystems" in the top-level description and "exposed
+through the counter framework" in capture), which writing-bindings.rst
+asks bindings to avoid.
+
+[ ... ]
+
+> +            pwm {
+> +                compatible =3D "rockchip,rk3576-pwm-output";
+> +                #pwm-cells =3D <3>;
+> +            };
+> +
+> +            capture {
+> +                compatible =3D "rockchip,rk3576-pwm-capture";
+> +                status =3D "disabled";
+> +            };
+
+[Severity: Low]
+If these child nodes are kept, the example fails scripts/dtc/dt-check-style
+in strict mode: unaddressed sibling nodes should be in alphabetical order
+(capture before pwm), and status =3D "disabled" must be preceded by a blank
+line.
+
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 93abbb315065d..fcd38d1dc9485 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -24281,6 +24281,19 @@ F:	Documentation/userspace-api/media/v4l/metafmt=
+-rkisp1.rst
+>  F:	drivers/media/platform/rockchip/rkisp1
+>  F:	include/uapi/linux/rkisp1-config.h
+> =20
+> +ROCKCHIP PWM
+> +M:	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> +M:	Damon Ding <damon.ding@rock-chips.com>
+> +L:	linux-rockchip@lists.infradead.org
+> +L:	linux-pwm@vger.kernel.org
+> +L:	linux-iio@vger.kernel.org
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+> +F:	drivers/counter/rockchip-pwm-capture.c
+> +F:	drivers/mfd/rockchip-pwm-v4.c
+> +F:	drivers/pwm/pwm-rockchip.c
+> +F:	include/linux/mfd/rockchip-pwm-v4.h
+> +
+>  ROCKCHIP RK3568 RANDOM NUMBER GENERATOR SUPPORT
+
+[Severity: Low]
+Should the F: entries for drivers/counter/rockchip-pwm-capture.c,
+drivers/mfd/rockchip-pwm-v4.c, and include/linux/mfd/rockchip-pwm-v4.h be
+added in the commits that introduce those files (or in a final patch)?
+
+None of those three files exist at this commit, so
+scripts/get_maintainer.pl --self-test=3Dpatterns emits "no file matches"
+warnings here and splitting this series across subsystem trees would leave
+dangling entries.
+
+In addition, the commit message does not mention adding the ROCKCHIP PWM
+section or taking maintainership of drivers/pwm/pwm-rockchip.c, and the
+entry omits Documentation/devicetree/bindings/pwm/pwm-rockchip.yaml even
+though it covers the legacy Rockchip PWM driver.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207091603.3715=
-2-1-ada@thorsis.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207123026.2491=
+912-1-damon.ding@rock-chips.com?part=3D1
