@@ -1,73 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796628412;
-	b=D+kxh8jYQ1w00dudOvbU6VbZ765BKLH+jfM2XGYfktmInOhBcoCZuITd0FlrBl518Owu
-	 8VtIsVhbSooc87EOTPXx0UZ6caZo35OqezdlmryL+r/iPAYxgE1MAOoMy/UShBwWRVOCS
-	 OAQWXOk0NCKcK7+QHXUA1o8dIiJrm5JbEDy+QRotUopKgeEyNNhT81ru02TL67WQALC8x
-	 LmbhnBazyaGmM9rfK6n3ZT/0v8/J3v8lvYw9sAvB4vK4b+hPWXFrs9Z2kcziJ0CjMZvm0
-	 w2y7LHd7lvjpXe2reL7FaLKO90rmVIVSsPcjuD6hQY5cwfxfMJf9H4ibi+ro7dTmkJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628412;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-ZohoMailClient;
-	bh=1BKVkiXVGpxc4hqAOOSxEDJt8jw+MIf1fzPQq0Fwbec=;
-	b=cC4rnXW8crOs/qH5HJSOKJTIoBk5IjuOsDSUpLu+FTpDv1lEv4Y+p356TodhUT2x0ITU
-	 hU85qh2YpZcPP0UmOQVB/6AlFaI+SPGOcUejFW+wjWRblNsZVlxs3Rz6JZ8z99VIcJgXv
-	 0rnBw3GY7xj8BR7YMRlbnOYeHP4u073YnjGBa6iSyQhdfVtzOWdkGCx25pCh2hKIhSKEX
-	 qxdGklBFiX0+01Ebw0JkrOJBeL80ThfL0JzCnCFmTfMxb1/gpYbaasqhg6Pt4lzKOneKy
-	 rGPjH9nALEH3NdqpGFVY7jx7b+sU/HfohibJW5IZIya7D0hNo/u+0mqsO4DSz+gO9wA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icenowy.me;
-	spf=pass smtp.mailfrom=icenowy.me;
-	dkim=pass header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=JWqpX2Kj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796628431;
+	b=JKgBwAEebPfA3JRFGPAfPJAm9eF5FCcQx4YqgpYm0bVFT4mfc3g/R4axl5vEuAFcasNk
+	 kgnbF2TzQGGXAtPE9w+4ltohZ1M2G1J+ZfERn6QykgEg7LK1zDRtRGcW+tz9LzB9erjfs
+	 cusAZqV4ZKxrwXk2l1B/gn3NQgTc1fDbgn1zfenAQ63OvdPM06hjxE9CGZkdRM64fFxou
+	 /ErSZZzYPAIN9P/A86TFgsezlB3dNw9XUzpCU/Ax8EYALJLTOFpg54gwlceGmrbBLgAR3
+	 unCS6T3xUTwU9p26sQBy1ft+ea6iLk1YzVopBu7wHHvWx802c1Zmuld5oKc6ra0PQOQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628431;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ot6AvtJ3Lh+4WUqtqFlzlvGdcmezpnhd58sTA9cy2tw=;
+	b=NSh9brrOk0xTHAUrgyESTpz4IrG/58HZcqdsAxfJJEcShlrD24iH3qjSy+bnIOvV+Pt1
+	 8RJ/U6tkWKYHKnbdwQK8tMOWAh01dOFn/dj+JTKbeN8KJSnq+0a7pngLeOB2cnXvTy1vZ
+	 16nD8K/fR7VSVB3RUqBVGE2i/bN+KTfAf9SHCfAH80IQvUBCEaw3pAtO3AlfdB1uPtLgr
+	 f+7fbTyby74ZnsDaugjI3FlTJqWrwD/bVQdKqs0GPx/aGb4oWTK3+n5iPt+7vGB2wu/ZR
+	 tHO806OxBR/pcPP1aWfrWVYmFJgHwd468Dx+VQoCzQhv0P2El6G8ZP1RKKcqOL+dfLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bA4ZQFf5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DEA5606A31D;
-	Mon,  7 Dec 2026 07:26:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DEA5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=icenowy.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icenowy.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C658C606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 07:27:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=JWqpX2Kj
-ARC-Seal: i=1; a=rsa-sha256; t=1796628396; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=c7E7qHDjO/WqsRstn29r+3aj36una0HlIaBZga8HNAsd0ndu/47Tv8sGY1iH4iQiN+UA4MYz9rnP+udWWdgcCVcBdcrU7/HCj3qPmtOrU/39CZIbRTD+Lr5v/K5zZcBZChJNJWUHiaoA5kAEy9kVkhSd1QEMLxrFgA3Oj9PtjMc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796628396; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=1BKVkiXVGpxc4hqAOOSxEDJt8jw+MIf1fzPQq0Fwbec=; 
-	b=FVOUxyIi7c1mPYMfC/gqBS0t1ly8SEeTx1oaF0o8mBAC0Ph3Dqf1pyj9TLKj27cYb77E+Pr1g1yTQJZnf+9RkkGsB+STJSxoofLn52zlzEFOxVphuN1h4QFRQIZFnU9o8YZhMUuCRLSUHX6K9s/xgN5V7aCw3RW0pDVJyOdm36M=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=icenowy.me;
-	spf=pass  smtp.mailfrom=uwu@icenowy.me;
-	dmarc=pass header.from=<uwu@icenowy.me>
-DKIM-Signature: a=rsa-sha256; b=JWqpX2Kj9TXXCndLKp2Eb0iV6nnYyQili2BvOlgArMJXr9fntIDm0hWyCNNJ0sMF5XTnIpmBZQz2H/CcZBbU/vgMWkSzmV4//pXXsVlkojamPaPu1hchnNnUXrNqW3seu7iwuyaYXjeTYCIE2WOAT1taN24x6TJ2dDWTvwzf9q+OFg7NynaEqp7D6riZF/tvRFCjyWeKnDcin2WEfuYjUQDLNPiU1PiJYZQWm9kmya4731lc5hkW6SeeZTssiQ2O+Vxq3XBZ2KTjxvkclFrxvEOgsHMnkLlL4Y58S8VlK72mSgS3/NPSb5VF/mEgJemD605GIceOUyxTL9NEOaUG5g==; c=relaxed/relaxed; s=zmail2; d=icenowy.me; v=1; bh=1BKVkiXVGpxc4hqAOOSxEDJt8jw+MIf1fzPQq0Fwbec=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796628392913467.41235263305657;
-	Sun, 6 Dec 2026 23:26:32 -0800 (PST)
-Message-ID: <0d23a9f9a0cedbfce9f774c6db5517df3a83cdf8.camel@icenowy.me>
-Subject: Re: [PATCH] dt-bindings: mailbox: th1520: add compatibles for other
- mboxes
-From: Icenowy Zheng <uwu@icenowy.me>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, Fu Wei
-	 <wefu@redhat.com>, Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring
-	 <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	 <conor+dt@kernel.org>, Michal Wilczynski <m.wilczynski@samsung.com>, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, Han Gao <gaohan@iscas.ac.cn>
-Date: Mon, 07 Dec 2026 15:26:28 +0800
-In-Reply-To: <21ba2ae5-743a-40c0-b047-e3e6189c9dfb@kernel.org>
-References: 
-	<20261204-th1520-mbox-binding-other-mboxes-v1-1-4781f2658f52@iscas.ac.cn>
-	 <179662345195.586375.8520878504877754859.b4-reply@b4>
-	 <80d760386363bd5b68519484e9542538807b297b.camel@icenowy.me>
-	 <21ba2ae5-743a-40c0-b047-e3e6189c9dfb@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bA4ZQFf5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45AED1F0093B;
+	Mon,  7 Dec 2026 07:27:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796628431;
+	bh=ot6AvtJ3Lh+4WUqtqFlzlvGdcmezpnhd58sTA9cy2tw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bA4ZQFf5aJNYArRil76lo051hIMR1+4vWrOUI3gTteR3Dmk8jZmQE1xRvR72muRlE
+	 9LLKPC3qO4ieHYFOxQe3XdZyjd3h6et8x4u8t7eqoomIe39QH9S9WrbMzR7rjs0OSY
+	 2li5yXCJdh7LccZNhSjuPLDZnO638t78eYFmekxIQHumkf3WAa14Vx6mA03DBQdceI
+	 Lu/tcyDP6A325lz6XAkHUYGQXyIcoWivrlyKysZIc651YKa2aVAZszUuvOW/kw882n
+	 TJOKwxaoUa/HlszhqUeR2mhOBAtRjHcZBk1Ht1akEt5F+CbYwzQzBNG/PcyPWOy6Fo
+	 Ds1RcSrvCkH/g==
+Message-ID: <sashiko-outbox-253489@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] arm64: dts: qcom: sdm630-sony-nile: Add missing SD
+ card detect GPIO
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexey Minnekhanov" <alexeymin@minlexx.ru>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-sdm630-sony-nile-some-fixes-v1-3-14a00d0dba79@minlexx.ru>
+References: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
+ <20261207-sdm630-sony-nile-some-fixes-v1-3-14a00d0dba79@minlexx.ru>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+Date: Mon, 07 Dec 2026 07:27:10 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,72 +60,84 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ZohoMailClient: External
 
-=E5=9C=A8 2026-12-07=E4=B8=80=E7=9A=84 08:24 +0100=EF=BC=8CKrzysztof Kozlow=
-ski=E5=86=99=E9=81=93=EF=BC=9A
-> On 07/12/2026 08:21, Icenowy Zheng wrote:
-> > =E5=9C=A8 2026-12-07=E4=B8=80=E7=9A=84 07:04 +0100=EF=BC=8CKrzysztof Ko=
-zlowski=E5=86=99=E9=81=93=EF=BC=9A
-> > > On 2026-12-04 17:32 +0800, Icenowy Zheng wrote:
-> > > > The TH1520 mailbox has a weird design: for the Nth mailbox, the ove=
-rall
-> > > > interrupt control registers is in the Nth 4K page, and the other 4K
-> > > > pages are 3 individual channels, so mailboxes with different ID beh=
-ave
-> > > > differently.
-> > > >=20
-> > > > As the user manual assigned names for all individual mailboxes, add
-> > > > compatible strings for the previously unsupported mailbox with thei=
-r
-> > > > name at the end of the compatible string. The currently supported f=
-irst
-> > > > mailbox, called C910T, has its compatible string kept unchanged for
-> > > > compatibility.
-> > > >=20
-> > > > Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-> > > > ---
-> > > >  Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml |=
- 6 +++++-
-> > > >  1 file changed, 5 insertions(+), 1 deletion(-)
-> > > >=20
-> > > > diff --git a/Documentation/devicetree/bindings/mailbox/thead,th1520=
--mbox.yaml b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.ya=
-ml
-> > > > index 0971fb97896ef..2d548abe8fd6f 100644
-> > > > --- a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.y=
-aml
-> > > > +++ b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.y=
-aml
-> > > > @@ -17,7 +17,11 @@ maintainers:
-> > > > =20
-> > > >  properties:
-> > > >    compatible:
-> > > > -    const: thead,th1520-mbox
-> > > > +    enum:
-> > > > +      - thead,th1520-mbox # C910T
-> > > > +      - thead,th1520-mbox-e902
-> > > > +      - thead,th1520-mbox-c906
-> > > > +      - thead,th1520-mbox-c910r
-> > >=20
-> > > Missing users, so this patch is redundant/pointless. See also
-> > > requirements mentioned in submitting patches in DT.
-> >=20
-> > BTW I see nothing requiring a mainlined user when submitting DT binding=
-s,
-> > at least in Documentation/devicetree/bindings/submitting-patches.rst .
->=20
-> Hm? There is exact paragraph - point 8.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] arm64: dts: qcom: sdm630-sony-nile: potentially inverted
+  cd-gpios polarity
+- [Medium] arm64: dts: qcom: sdm630-nile: sdc2_state_off disables CD pin
+  pull-up
+- [Low] arm64: dts: qcom: missing Fixes trailer for sdhc_2 cd-gpios fix
+--
 
-Well, "thead,th1520-mbox" is matched by drivers/mailbox/mailbox-th1520.c .
+commit cc18930e3685b9b3f93009af5ec69b6f0ac1db9c
+Author: Alexey Minnekhanov <alexeymin@minlexx.ru>
 
-I'm documenting other mailboxes that is practically incompatible with this
-one in this patch.
+> arm64: dts: qcom: sdm630-sony-nile: Add missing SD card detect GPIO
+>
+> Similarly to other SDM630/660 based board designs, and also according
+> to schematics, TLMM GPIO 54 is used as card detect GPIO. Missing
+> cd-gpios does not cause problems for linux (driver falls back to
+> polling), but is needed to fix SD card detection in e.g U-Boot.
+>
+> Another note for Nile boards, due to combined slot with SIM card,
+> this also can be used to detect SIM card presence (schematics call
+> this GPIO line "SD_SIM_CARD_DET_N2").
+>
+> Signed-off-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
 
-Thanks,
-Icenowy
+[Severity: Low]
+This adds the missing card-detect GPIO for the uSD slot enabled in
+e634d8196f7d ("arm64: dts: qcom: sdm630-nile: Enable uSD card slot").
+Should this include:
 
->=20
-> Best regards,
-> Krzysztof
+  Fixes: e634d8196f7d ("arm64: dts: qcom: sdm630-nile: Enable uSD card slot=
+")
+
+> diff --git a/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi b/arch=
+/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
+> index 2461ee6475b8b..14b7f369febb0 100644
+> --- a/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
+> @@ -637,6 +637,8 @@ &sdhc_1 {
+>  &sdhc_2 {
+>  	status =3D "okay";
+> =20
+> +	cd-gpios =3D <&tlmm 54 GPIO_ACTIVE_LOW>;
+
+[Severity: Medium]
+Is GPIO_ACTIVE_LOW the right polarity for GPIO 54 on Nile and Ganges
+hardware?
+
+All 14 other arm64 Sony Xperia platforms in arch/arm64/boot/dts/qcom/
+use GPIO_ACTIVE_HIGH for cd-gpios, even when the schematic net name
+ends in _N (such as SD_CARD_DET_N in sm8150-sony-xperia-kumano.dtsi).
+Once cd-gpios is present, sdhci_setup_host() no longer enables
+MMC_CAP_NEEDS_POLL and sdhci_get_cd() relies solely on this GPIO, so an
+inverted polarity would break SD card detection in Linux.
+
+Note also that sdm630-sony-xperia-ganges-kirin.dts (and mermaid via
+kirin) includes sdm630-sony-xperia-nile.dtsi and will inherit this
+setting as well.
+
+[Severity: Medium]
+Does &sdc2_state_off need to keep the same bias on gpio54 as
+&sdc2_state_on?
+
+Adding cd-gpios attaches an edge-triggered interrupt via
+mmc_gpiod_request_cd_irq() that stays active while the bus is powered
+off.  When the slot is empty or a card is removed,
+sdhci_msm_handle_pwr_irq() -> sdhci_msm_set_pincfg() selects the sleep
+state (&sdc2_state_off), which configures bias-disable on gpio54 while
+&sdc2_state_on sets bias-pull-up.
+
+If there is no external pull-up resistor on the board, dropping the
+internal pull-up when the bus powers off lets the active-low CD input
+float, which can cause spurious interrupts or missed card insertions.
+As in dfbda20dabaa ("arm64: dts: qcom: msm8916/39: Fix SD card detect
+pinctrl"), gpio54 should use bias-pull-up in both states if no external
+pull-up is populated, or bias-disable in both states if one is.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-sdm630-son=
+y-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru?part=3D3
