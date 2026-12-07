@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685561;
-	b=JC/c4YtSnQ9FVkeO66FKj08tK2Ub3AGig43ru/YhxXpzmy1kkDowKMeTJOo/8uVzsUIm
-	 QRFKb5i8zd5fqzviEiYop4IdzFcnDAdosD1PZy/BmKSx3VP0oRn3HD9IXj+KY0ctEPr+n
-	 242aNb/2oofPTxx8wF3kLNgX8wtXMdEglJ3ekfPNucyTQBKbRrdptpy9CbYn0TTg+nKzK
-	 4LkfK6KUgrT5mAS16KbExQpaAJH/mqE1GwX9Wt5amICRpADj1nHYTphmRcdIh5XtYzI1M
-	 qJtUl5vKrR0uvjM5y+n8GakAt+BMOQKqnc12vzaNEHLHiasq+cSbmdQKYFNNLK6cUJA==
+	t=1796685556;
+	b=LU9C/Y5dWBFiLlosyBHtdHcoe+af9/sB80H4LPYexPGrg/Xq5Nbw63dk6nx8LzkCXAhr
+	 RerlKXDrHGrbWlyPqUPM3g1BP/mMNomMdjtvjRKu/y1hx4ZWJJX4TuzxwKRxRtNhbunLB
+	 HphMeZZRtVh2jF1km+DopJFD8JM2MDUFpl365DmAR9Xh07dVPsOh52KA4EfpY8HHAZcLp
+	 sHQlHcc3lukk8FV3FlTaVBNuyK8Zm9cJHgDGT/HbF6/ippi/gJVxhPAWLjY87s86QRUva
+	 iW0nBay8YsgitTHpIGjtTJVRxhrXK/ll7tCDLu8yj7quVeXpG6xl0w8hQ2Fhy+13TNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685556;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=MzPpxCnxZDSzH3Id5l6LKvtrCyC/RKZ2kih92uOgamA=;
-	b=GPqUlgZFxp/4p341Wqnwj5vcNpWECuOBpiM+zUXo9kvAav1EQAO5MraXGgwU+wdWJN6P
-	 ELm1wAMireQbxE90+0XVsqzFp/1LdV5T7/EDRdreBVPpKje5/wPpSMO9dMlcWvy26aRE2
-	 34AJwHnJpPa8FrjLTVR51o4X6MkLzGJ95vaiWb4u2ekl4Y4MezCo4LmDRVUkbmj4e20zN
-	 B6RpAL6ENDV3Hy4j334HhIWhp9sjWPMVDvEC3VFbnsrYGyZPCG11Iw2MC6QHD8gLb22ne
-	 Qoc/azt9NqfMd7RZBQGH1Ci6HyPocf1kq2tHbyEAj4j9rYgG64buy/2rnII393LNDMA==
+	bh=NDNLrBbTACMjjRz+kwJ4cDo3LuyRZwhHzW1lD1mqzlk=;
+	b=gugGT2hW/kbxpg+T9iE5u+8tL/6F/n5sq+mv+eaxisht6qUxmh3TjwCNz1QnCukcumDm
+	 0ca3V0ZfpILuIzGeRonuQfHvlQlq8/v7+FlecjqFKYme9K1LS9ixnrpcrFymG6fvXelGl
+	 /ZNPQyflM+IxmNu3ZXYeoVbwGsdjA+nAhq02wx/chwnCjbSZ2M2Z+QRjdsJvnN/fY3q58
+	 LOXTpOqMmJs96DxwEhhc+ghbey/oN6GIFvA6yKhgIpXuTa9gd9p7vK/U15/SECsJudq3o
+	 nqUJv3vPkhXULl64OYacG+GIEpS/h6kUEwCpK63n2kmDbvjtJpDd0slvtyQnpkhLV/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sb89ovM9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZPqCCbW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 094C6606A6A1;
-	Mon,  7 Dec 2026 23:19:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7099E60A261A;
+	Mon,  7 Dec 2026 23:19:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sb89ovM9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33FF51F00A17;
-	Mon,  7 Dec 2026 23:19:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZPqCCbW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DBCD1F00A21;
+	Mon,  7 Dec 2026 23:19:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685560;
-	bh=MzPpxCnxZDSzH3Id5l6LKvtrCyC/RKZ2kih92uOgamA=;
+	s=k20260515; t=1796685556;
+	bh=NDNLrBbTACMjjRz+kwJ4cDo3LuyRZwhHzW1lD1mqzlk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Sb89ovM9Gi59Jxx8ZZrIGmZCFoHHckxi7UNTlO+Odf/C1o7TZ55+a3EwFxaYP2tMd
-	 Be7hSmeQrwzRU4G9rtP7X8a5TPWxqOSPzzncgkEJhdJSWGHUJ6BFBVPeLQszzGr/fH
-	 QijAFqP49WIPtzQjkawnpZuzDssz7OSnEW3sKECSbIdVNebj8vzte04ihD+DkkRnxS
-	 uJVJfPayjBA+rDiGVWZm7xDysjwC4h4YDGNdcQaLu/mE0Q6Q/D/cjZht096SZzTse4
-	 Sb2pnhMuWTQK00VBNZqgCWMIjPJaliBy4JMdmBDVMYYc7Ki/U7xMFlCpqxDhuieBQW
-	 PzEPMQldu8D/Q==
+	b=hZPqCCbW+36UI1zUMWt4kAaYfoxf8DNH9AAo18pr136i5n3VWBmtLGqROWvA4Gu0D
+	 T7UZ6L3k3y/Od+HPdHXVwseb0EgCDsR77AS0g3OXJMjHxrHw7pNKrYDUeVDTWqGvaL
+	 8jTPVC1ioVJBvSeiy1/UJAULOsGXbM+/wdCOElT7o0c7eV89tAecQWkvHDoB280cvi
+	 MkSnzOJkbdHnfOwCS+U0+tfzgZgaX0e3q9s08LXFqirE5RcElGqgPdKQ4EU668PtPD
+	 iTgnGzofWeWwNOfQDtmW9vnTlFPCTFlyZhkNRgxWGRKNNE5RijS8hqb8durfZ8GAHa
+	 6fMwSLnqrBOFQ==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Zhongyuan Zhang <zhongyuan026@gmail.com>
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] arm64: dts: qcom: sm8550: Add Xiaomi 13 Ultra
-Date: Mon,  7 Dec 2026 17:18:54 -0600
-Message-ID: <179668553335.339392.15651813042831715735.b4-ty@b4>
+	Hans de Goede <johannes.goede@oss.qualcomm.com>
+Subject: Re: [PATCH 0/2] Describe the PCIe M.2 connectors on the Lenovo ThinkPad T14s
+Date: Mon,  7 Dec 2026 17:18:49 -0600
+Message-ID: <179668553320.339392.9995920281718126507.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204-upstream-ishtar-dts-v1-0-b11242304cd1@gmail.com>
-References: <20261204-upstream-ishtar-dts-v1-0-b11242304cd1@gmail.com>
+In-Reply-To: <20261207-pci-m2-glymur-dts-v1-0-adf125da736d@oss.qualcomm.com>
+References: <20261207-pci-m2-glymur-dts-v1-0-adf125da736d@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,24 +69,25 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 04 Dec 2026 11:27:58 +0100, Zhongyuan Zhang wrote:
-> This series adds a device tree for the Xiaomi 13 Ultra (codename
-> ishtar), a phone based on the Snapdragon 8 Gen 2 (SM8550).
+On Mon, 07 Dec 2026 20:08:20 +0530, Manivannan Sadhasivam wrote:
+> This series describes the two PCIe M.2 connectors present on the Lenovo
+> ThinkPad T14s (X1E78100).
 > 
-> It describes the hardware that works with drivers already upstream:
-> UFS, USB-C through pmic_glink, the keys, the ADSP, the GPU, Wi-Fi and
-> Bluetooth (WCN7850), and the bootloader framebuffer. The display panel,
-> touchscreen and audio need drivers or bindings that are not upstream
-> yet and will follow separately.
+> The first patch adds the M.2 Mechanical Key M connector used to connect the
+> NVMe SSD over PCIe 6a. The second patch adds the soldered down M.2 1620 LGA
+> connector used for the WCN WiFi/BT module over PCIe 4. Even though the 1620
+> LGA form factor is not defined in the M.2 spec, it closely resembles the Key E
+> connector by supporting both WiFi and BT interfaces, so it falls back to the
+> Key E compatible.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] dt-bindings: arm: qcom: Add Xiaomi 13 Ultra
-      commit: 0ddb6a7ca29ae4cbbd069f75cb91f5365c60e5fe
-[2/2] arm64: dts: qcom: Add Xiaomi 13 Ultra
-      commit: d8c28a57051b783564b2c9500ace3ad7b9b30032
+[1/2] arm64: dts: qcom: x1e78100-lenovo-thinkpad-t14s: Describe the PCIe M.2 Key M connector
+      commit: f2332dd0cb60d7cfb9bdb9f0e8dc5ac3bf2f54cf
+[2/2] arm64: dts: qcom: x1e78100-lenovo-thinkpad-t14s: Describe PCIe M.2 1620 LGA connector
+      commit: 01cf0bc93cffcaa7c39f01220f25ee1c389c3ccb
 
 Best regards,
 -- 
