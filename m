@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655089;
-	b=p3czC7kE3Ye7VXqx/NPagTdY0FkWUv9DLZqz/4a9wFPA6IjJmZKU/2m+BffxrC3c4D5V
-	 HFemhufD3JN21ipzu8Sef/SvO6LAlbft0I2jFZnWYnwTFunwnubKtlSanHrmd9WPSaL0T
-	 RDYNZA37z+RofZDLeP4b3lRqzL54B/Q58zkf3B6HfiO1zKVWKTLTxqQ9iw2uEm0MWfCH8
-	 TE6Pf9IUUR596BOA3bG+OqcSLZwKLG+ZsMplzdT597KizznBMPLBteQqTc9bsQC938TlZ
-	 XbKqIZ3DCWuYT27+WeuPiAiclnWQRMUXHXBYUpZ1WmyrbhYMMe7WaDpIT6JDp4U+PFA==
+	t=1796655204;
+	b=UQrlHB5eNRWouCujFyO/PAArz3CDLgzLvu1rtdskk/W5d1QOZQ/xQLBz1fssYh8GElCL
+	 98GyS2pYpVJtY6lPVgnhwknkFDuFWDr6VehWwZnmw1hi8+Dxpk5/9cB25I6sugEBYsEM3
+	 nlA5DkBOk4cz2+vuY/npo/Oiepa+BSlWWvSvlsHwTFQcWaKMXZ3c251JiOAoxFBwyTH28
+	 q+i9Udw5NJfi9+0Ab7CBOC5gaPu3AnRjZHygy5L0vhbDLM0KuNHOwE7UQv54HBhBdCxcu
+	 pj+cIpt1xwicl6TDvHFo+CC8f2JeKDPXUbgxrXT0Yx/BN1e/EpPYEk9/Z4Uq9IBdDLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655089;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XO4g0VWSknd3Ig8zgwBmZbJTyqlyVixHEPcE3H0h3iY=;
-	b=KkHlDVLhr8THgcz7xPGtFQxIMuzqsXPYEuq5GSHMoL2g37EYyNdkXUvoAi/xZ0fTd3MD
-	 v3/hFxVlduoYrrrWGa4Zj9FIAAa3Fo6ds+0FXE36JIIUNDr9kBImoSsr49oaGReKu0zO0
-	 BEl0EwZNTiLUi8K2UAxGgqARKJN+0197M/7BoL7l7u4HTYUIF0isw2Yd4FwJeLDlyWsov
-	 zD57WfUttTYy8OAJxLFljwYt9JA4QKlGNExDZ66HSVznxhBvK98oW748HpMjeErr1WPmH
-	 qNSpbefYJ/xb7LtRmlaZdxCazbrCnnnRlh3Qlm7+ifP5Zqitxj+EQ0iZdQLZDT5tRuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655204;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=2OQjgrYWcWUasyCtPWUMnZqGige7VkHDbmhLWCe6FSs=;
+	b=JOuGG9mMPvhs5PR6lK6WAgsIfPcyNiroBTo+9PJtknCcAq1Hun45a5vxc0buIYVjkCRE
+	 PVSHDU23e/0NvEX9RZgl9rsqB7OWHorpvlOmA4SrGulXJQ8g87eEarcJ3Z0YweK8Li/15
+	 CBOZAzW4OLuFyz2B/UsevZlu13Aerw7sZQgSvvpOXv9J7sNEl1LwamAoPsucFCgIVjktV
+	 GnvD1oInDbr0e5u7kRdlM8+MqFygDgs2BlnCA0Y3eY/j/Y5FK3FK8DVYklCvQvxuFMq9y
+	 CFOS8k125RZefgjK+5o0/0pJ6LN09cAMcayWOgHvdB2CdU7AG1TptDFCpyUVkQpEA6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ieee.org;
-	spf=pass smtp.mailfrom=ieee.org;
-	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=eoRGy+TL;
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OneNLlU9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1627B606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 14:51:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1627B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B9F606A336
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 14:53:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=eoRGy+TL
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-93f22a8515eso281986185a.2
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 06:51:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ieee.org; s=google; t=1796655087; x=1797259887; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XO4g0VWSknd3Ig8zgwBmZbJTyqlyVixHEPcE3H0h3iY=;
-        b=eoRGy+TLy7r3hRB/JtbVAhXgzOLLmP50W8YPiqqij/eoWG6unoAmhBINrHxqBHYBkk
-         IodQW0kI3I724R2QuuVoPjSwCwT76Ye7nLSJEtGgm2B5QBXeOag0CSG576djMPTC9EEQ
-         EO/LvCiKrxHbd+uz+rHdEnbW5OpjjzqnrRLcU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796655087; x=1797259887;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XO4g0VWSknd3Ig8zgwBmZbJTyqlyVixHEPcE3H0h3iY=;
-        b=b11ejwcce8bm3dZjkLh4oE45OWYM3khb8sOJeLoQCNLW9qLBc0EwfYYWMLD1NzBm/q
-         kVvIUChdJLijG4w0/pYyELt3uxABSQ2JKSiIPtUb4/ypiYYae9tCyW4iROaaisGfhQWJ
-         BRuk2uiR2DSEzuhJ7qGx4iKCQcF8Jp0lER0lJzHjHxRL/qsWX9MyP7os6KtXwy17sjhr
-         KtSZxFwnJHWR4WgQpHsoTMUMNbPs08j3ESwQdbS5bfgHOgNCm7AXlfzdM2dFv6WQ7Icb
-         c01RvH+bL/Yd8o14AvX2/ovvcU3M70WDfh5xoz3xVNSckQQt7SZyA33ndjcQjxgOpPSf
-         eDkw==
-X-Forwarded-Encrypted: i=1; AL+hErEHafKkr3w0X4lo3DdRrhG3L7S+HOHVGUfCug8s1Jichqqkitufoa3teZlwVUKN881htlHrplC21S3R@vger.kernel.org
-X-Gm-Message-State: APuU4Z/KpDpBjPCMoz2exZruofPj/IAuCBgjOH+L0ZSSwweMWj4Q8cdF
-	dI1mJjTL7onE7qUHALUz2Fukvy7Wa7EFK09Z1DOU6KPzxvBtocBwSUbxCWjS74L9aQ==
-X-Gm-Gg: AZFdTZdSU4lpcNEh5TDvBNvl56Pn4u1HP4MFWJzcm7fPPkYKbKY3MEvxs1dbRQeW1m8
-	2urmG8mQWxYb585DDJA6q9el/U8KIfuiDgQ9pmbwXcJped6P8GywJReFb0sMfScEaxh6Urklcs3
-	BG22m7TiHFYJHufXVbW6YPbz5yBBU0ojmgAyFZ0pCzC87cZfljTVxBV2Xa8yCfLerC7+5tbGcFQ
-	6fClCz57Je2ElL23FSHh0kjT1ZWK59Q0U2w2/kMW+0XhQtigdTeREcYdJmj+kwEbJHaiM8Y9Rwb
-	kxYPFs6RmG3IzOeDMr/pdVQcSS4OZjcAy9xPONojyUUnwfJUFlAntXdPH6V6vVPzI3M2k1lMEG4
-	XYby7Q1rl7I/jrHzS3YB06P1J5S03J5djTPprBwcbIUtNzG5BPmRUKlwgycWZtuHsvaoy3Cw0n0
-	zBCkfGz1WQkvnitRrZ8cfG5W03qLAvuq4XPARAmVFb0Bah0ehOVJm/qMCdmMI3sTX7IFl7Ey9G1
-	TS7LMjeKztNM18r1xfH2BVr5vKYXeZPebp5ir6lVs/5ugintZfHjmH+l20jcenuPCBNIqyqZv/p
-	P0pTnLet6zqE2rjZSolrBRdC5g==
-X-Received: by 2002:a05:620a:2586:b0:949:c60b:7b5a with SMTP id af79cd13be357-94a82df9013mr1506586085a.52.1796655086882;
-        Mon, 07 Dec 2026 06:51:26 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.googlemail.com with ESMTPSA id af79cd13be357-94a7f4eb49csm937164585a.30.2026.12.07.06.51.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 06:51:26 -0800 (PST)
-Message-ID: <89cbc3c0-d507-4f95-b83e-907c734e8640@ieee.org>
-Date: Mon, 7 Dec 2026 08:51:24 -0600
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OneNLlU9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E2511F00A18;
+	Mon,  7 Dec 2026 14:53:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796655204;
+	bh=2OQjgrYWcWUasyCtPWUMnZqGige7VkHDbmhLWCe6FSs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OneNLlU9b2aZyfMbiHSAweL1NwQ6t8F8Yvwan8ODB7cV9+wQoSH4pPyLjBF2UURiS
+	 ENbb9lFLYQlFZw4W9vInUOgY2+JTWe65fkH7YUPkZFHPzMgJpYjKJWhVRrEm6ylUVi
+	 cphgLeOoyiWIqLZUqbc/xkow3SPGnX7EkBEvczuK4VRaim6hHmicUJI2NZRDsRkYKw
+	 gEfyVNTT8PDYPIH1230ssoS8FnPaMMU78hNzPX6AtoraiP6k0IWb05bKk/RAThp1Jo
+	 IOP1E639HspkADAgbaGGi5fDjS8n0p6OcTdBj3J14VRsulUSsdlKtnu2nNw9+3sB7J
+	 Yv60b2+oaDyOA==
+Message-ID: <sashiko-outbox-254291@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/6] dt-bindings: iio: magnetometer: add TDK-Invensense
+ ICT-1531x
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aurelie Fontaine" <aurelie.fontaine@tdk.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-iio-mag-ict1531x-v1-1-e64942d73e49@tdk.com>
+References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
+ <20261207-iio-mag-ict1531x-v1-1-e64942d73e49@tdk.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 14:53:23 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,59 +60,117 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/3] arm64: dts: qcom: sc8180x: add IPA node
-To: Robert IJtsma <robertijtsma@gmail.com>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Alex Elder <elder@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261206-sc8180x-dts-ipa-v4-0-ec706490b5bc@gmail.com>
- <20261206-sc8180x-dts-ipa-v4-3-ec706490b5bc@gmail.com>
- <e3d4b816-dfea-454e-bcc5-171b63ddd216@oss.qualcomm.com>
- <CAPcTEm_V2yxfi=0wtzpa2M8KkiAGxEJpC57rSvf1LrfKsmH7iw@mail.gmail.com>
-Content-Language: en-US
-From: Alex Elder <elder@ieee.org>
-In-Reply-To: <CAPcTEm_V2yxfi=0wtzpa2M8KkiAGxEJpC57rSvf1LrfKsmH7iw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 12/7/26 7:18 AM, Robert IJtsma wrote:
-> On Mon, Dec 07, 2026 at 01:26:53PM +0100, Konrad Dybcio wrote:
->>> Delete ipa_fw_mem and the IPA memory-region property on sc8180x-primus,
->>> which does not enable IPA and maps adsp_mem across 0x96e00000..0x98a00000
->>> (matching the existing gpu_mem deletion).
->>
->> Why though?
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] dt-bindings: iio: magnetometer: wrong $id path in
+  invensense,ict15318.yaml
+- [Low] MAINTAINERS: mismatched DT binding and driver paths for
+  ICT-1531x
+- [Low] dt-bindings: iio: magnetometer: missing trailing newline in
+  ict15318.yaml
+- [Low] dt-bindings: iio: magnetometer: trailing blank line in DTS
+  example node
+- [Low] dt-bindings: iio: magnetometer: use generic magnetometer@1e
+  example node name
+- [Low] dt-bindings: iio: magnetometer: use additionalProperties: false
+  without $ref
+--
 
-Do you guys have a policy that states that unused memory regions
-should remain defined even if unused?  (It doesn't matter to me;
-I'm just curious.  I think the definition *exists* and the memory
-is unused whether or not it says that in devicetree.)  Keeping
-it defined is probably a good way to ensure nobody else tries to
-use it.
+commit e4ba23b340dd98d20b3b824e1f4ca99974657c96
+Author: Aurelie Fontaine <aurelie.fontaine@tdk.com>
 
->> In parallel, I found that the GPU mem region should be the same too
->> (i.e. undeleted)
-> 
-> Only because sc8180x-primus.dts currently defines adsp_mem as
-> <0x0 0x96e00000 0x0 0x1c00000> (0x96e00000..0x98a00000), which overlaps
-> 0x98700000 (ipa_fw_mem) as well as 0x98715000 (gpu_mem).
+dt-bindings: iio: magnetometer: add TDK-Invensense ICT-1531x
 
-That sounds like an error.  Shouldn't both of those regions be
-carved out of the adsp_mem region somehow?  How does ADSP use
-them?
+This commit adds the Devicetree binding schema and MAINTAINERS entry for
+the TDK InvenSense ICT-15318 and ICT-15312 3-axis magnetometer sensors.
 
-					-Alex
+> diff --git a/Documentation/devicetree/bindings/iio/magnetometer/invensens=
+e,ict15318.yaml b/Documentation/devicetree/bindings/iio/magnetometer/invens=
+ense,ict15318.yaml
+> new file mode 100644
+> index 0000000000000..52bd75bd99219
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/magnetometer/invensense,ict15=
+318.yaml
+> @@ -0,0 +1,58 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/iio/imu/invensense,ict15318.yaml#
 
-> Would you prefer that I mark ipa_fw_mem status = "disabled" by default in
-> sc8180x.dtsi (so boards enabling &ipa also enable &ipa_fw_mem, leaving
-> sc8180x-primus.dts untouched), or simply drop the sc8180x-primus.dts hunk
-> in v5 if primus's adsp_mem size is being fixed alongside gpu_mem?
-> 
-> Best regards,
-> Robert
+[Severity: Medium]
+Should the $id path use iio/magnetometer instead of iio/imu?  Because the
+file is placed under Documentation/devicetree/bindings/iio/magnetometer/,
+this mismatch causes dt-doc-validate to fail during make dt_binding_check.
 
+[ ... ]
+
+> +unevaluatedProperties: false
+
+[Severity: Low]
+Should this be additionalProperties: false instead?  No external schema is
+referenced via $ref or allOf, and writing-schema.rst recommends
+additionalProperties: false in that case.
+
+[ ... ]
+
+> +        ict15318@1e {
+
+[Severity: Low]
+Should this example node use the generic name magnetometer@1e instead of
+the part number?  Sibling magnetometer bindings and writing-bindings.rst
+use generic device class names for nodes.
+
+[ ... ]
+
+> +                           "0", "0", "1";
+> +
+> +        };
+
+[Severity: Low]
+Can the blank line before the closing brace be removed?  It fails the
+strict-mode blank-lines check in scripts/dtc/dt-check-style.
+
+> +    };
+> \ No newline at end of file
+
+[Severity: Low]
+Does this file need a trailing newline?  The missing newline triggers a
+yamllint new-line-at-end-of-file error during make dt_binding_check as well
+as a checkpatch warning.
+
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 02015eaec312d..cb392c312ec68 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -13995,6 +13995,15 @@ W:	https://invensense.tdk.com/
+>  F:	Documentation/devicetree/bindings/iio/imu/invensense,icm45600.yaml
+>  F:	drivers/iio/imu/inv_icm45600/
+> =20
+> +INVENSENSE ICT-1531x MAGNETOMETER DRIVER
+> +M:	Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> +L:	linux-iio@vger.kernel.org
+> +S:	Maintained
+> +W:	https://invensense.tdk.com/
+> +F:	Documentation/ABI/testing/sysfs-bus-iio-ict1531x
+> +F:	Documentation/devicetree/bindings/iio/magnetometer/invensense,ict1531=
+x.yaml
+> +F:	drivers/iio/magnetometer/ict1531x/
+
+[Severity: Low]
+Do these F: entries match the files added by this series?  Because x is
+matched literally, invensense,ict1531x.yaml will not match
+invensense,ict15318.yaml in scripts/get_maintainer.pl.
+
+The drivers/iio/magnetometer/ict1531x/ pattern points to a directory,
+whereas the driver is added as drivers/iio/magnetometer/ict1531x.c.
+
+In addition, Documentation/ABI/testing/sysfs-bus-iio-ict1531x is only added
+in a later patch, so scripts/get_maintainer.pl --self-test=3Dpatterns repor=
+ts
+unmatched patterns on this commit.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-iio-mag-ic=
+t1531x-v1-0-e64942d73e49@tdk.com?part=3D1
