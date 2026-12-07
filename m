@@ -1,65 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680347;
-	b=KxTWJSijkjblqG3W9D7B5cpJxES/K22MW6SHomyws+nBqOAZXcoCFj8n0Mvxln4Gu0wB
-	 QiOqXniCz41K//trLIlDZTva4h7XDRNWb3I8tok0PFChq5WhzRCBeErmi5Xw8Aj1QFIrq
-	 L3Cz/y3M5qO03DQoWB0xcJKfPSJ5f+HvKjBNv8IQj4iT4GegByNeyPLhu/rdIDgGmruZq
-	 8+/X1Oc3198pdTNQWl3HuNNNO2XvsZZkGllhJca/+lVmjF0YxTjMl+l+1lo69hUWN2yML
-	 nLJMGwfVobWVgiPAXeRXJX33WACq8LIyEFPUEbezfHWhWqNUveK186jD5gVBdCipHVA==
+	t=1796680541;
+	b=XOE9lKpGA0p+NL3m4hAMzVlNNVh3tpx42Ep/Wr6HTtNTnp1eZUH+/95HgqRmp2Kw1MFZ
+	 SptECeP1CwPe3WtL4CHGd/Szs2f0yNXeTxxj17ysASPN8z2suIQSwPkyJkb3Q5LPxCHmU
+	 f9hRBZiQ/8oyhf0f3+EehXsfMGEf9WXGWhxNwwr4faMsv9DU7osI30LjjL9a+mftrqlpZ
+	 CN0buEjRtbpJA5RI6XtnvDlKW6GFA10O9sN49oYvfuHs3skrtKKZH/C04hxzT99q9YGI7
+	 27wadftZTMm4XK/TF3+6JYmSUfpdcNSwny89sdq4IT7SdSVaKe/YdWEkVJKN9nXuq6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680541;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1PNqF9FmWo/tZ1YqWv4lC2Jg3GfBa1VInVvm8jA6Wts=;
-	b=LcGO0Ygfiw5cJ5aDI5cIE3TGe1wX92XXc5ele4B3yUJRClzxA3aal2fnOymjWy+p4vlG
-	 40BmOw6k2P4w0gUc4UViOsO45UbXG/P45jtAEZO8kG4tmNlKN5PU5pbq/KpfjO+5BY5qO
-	 0XZLAfZlMHald4oL47QWL9jgoMu2Yik75+qrNU+tki3ws/8rtyUnaEEdd1aiscwXjhx9f
-	 +3cWE5kZnVALQKbYvjbwFt5uzqeDr8dmjA2SMpiiyxYnt3iWvbfOgJQR9yVkCMkJ3bx0w
-	 SN5shSG/Sn2tUFQ9TVE4yjXQm6VfBh9PAfE7UtAKQ4+XFpoU9LcVYcQCZRzE6/VewkA==
+	bh=6aBpHozBLvCPyU3uWuGrwuiJ1dsOAeDCyy551JeMK8I=;
+	b=TMmdQBhW41a2KAkREdWxxn18O6KvKlACmtMc3b8bKZyfreKvO90X3nFavusYQFqo1/qE
+	 XlBLQ6aJkz65bauBxBdGJhEffX11J+VSfus5AZl+8RFW8/9Q+smPqesSmG6hrZcNzBeBA
+	 6R17W2AneoxkczLNg5EZQWlY0+ebQQGdkFGjY38OFx9/hjs60glj/S6cqmVdAbN4hKYD3
+	 +Pr2+AmkS6ugd7k/GaPoLKMDiB/OB4LW3/33x3quuYo6nLRWP9PbTrje2sk6XkC/Uwqi9
+	 86rT5hW1jPJd97MN0GTM9FmtZ5ZfgKMBj5VBs09Q2ucw8AC2VYaJ0RXmpZ9FcAsSL2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fOEGX/sY";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXdMGS7+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1012E606A32D;
-	Mon,  7 Dec 2026 21:52:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D155E606A31C;
+	Mon,  7 Dec 2026 21:55:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fOEGX/sY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 993261F00936;
-	Mon,  7 Dec 2026 21:52:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXdMGS7+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 725F51F00936;
+	Mon,  7 Dec 2026 21:55:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680346;
-	bh=1PNqF9FmWo/tZ1YqWv4lC2Jg3GfBa1VInVvm8jA6Wts=;
+	s=k20260515; t=1796680541;
+	bh=6aBpHozBLvCPyU3uWuGrwuiJ1dsOAeDCyy551JeMK8I=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fOEGX/sYGPzMo8WiluxuKb2P8pW/RCaY+L45LA4cT7EaLZXe9koLE5N8S3zGNQX/g
-	 BDQs8uh4by57h07IpudJxoEav96DYbNqT2UAzwG/3bt2KaxtIAVzwLDtLkptBEAJa/
-	 zCiPNuo8+k1TbUmPLiKvsks5gt3X8rGbfij5wTs6jaEmkcXCi3RQUEGLodFEHjEZtD
-	 lyWKzvPSyyexmVVlRcmI98JdC6h68MmPhLCGfZrCpbUEait3yU2Prz57lotdDxExu1
-	 Tk4L9WW34CqOZhtvz+aGiQYid2Qk4C552qoRBA/Fo0QPT4CEXNbKNOyci42osUCJKg
-	 nOfVNgrJAUIhg==
-Date: Mon, 7 Dec 2026 15:52:25 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
-Cc: devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	op-tee@lists.trustedfirmware.org,
-	Jens Wiklander <jenswi@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Fabien Dessenne <fabien.dessenne@foss.st.com>,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v23 1/6] dt-bindings: remoteproc: st,stm32-rproc: Add
- st,rproc-tee
-Message-ID: <179668034474.3434112.18068057313752856671.robh@kernel.org>
-References: <20261202-rproc_tee_v23-b4-v23-0-bac8e36eb405@foss.st.com>
- <20261202-rproc_tee_v23-b4-v23-1-bac8e36eb405@foss.st.com>
+	b=lXdMGS7+4pia/JZ8PstN6HPby6v+iR/HsOM6oHT6O4x6oUpInRf5BvFwdQFCFeIWx
+	 o/GUaeNTApzWgyW6AsIs8Y8ab29qM5ooZU6KIjpxnvo61D24leoC2XgUQvfkjNQMVV
+	 khxrYiaUyR2EdbUd37yD/JWm0f8jMuGF4f4bOoEXTL3t3hLWbX9j3MyMQJjs8alX+2
+	 xVkqkllT8fSQ7HKj7nM/CvOPHrwH552361tkVc3znaz7DgmKOTuT98lMbQGaYwGH6G
+	 R4N4JhMuJ6WGg8cJ0PGScj6tLcDZ7W4SurdxpaoEuRVZpCiNmIKOfj1aGHmqLxc9FD
+	 7LorxLj+pBtFg==
+Date: Mon, 7 Dec 2026 15:55:39 -0600
+From: Rob Herring <robh@kernel.org>
+To: Lakshay Piplani <lakshay.piplani@nxp.com>
+Cc: alexandre.belloni@bootlin.com, linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, potin.lai.pt@gmail.com,
+	krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
+	pankit.garg@nxp.com, vikash.bansal@nxp.com, priyanka.jain@nxp.com
+Subject: Re: [PATCH v13 1/2] dt-bindings: rtc: Add pcf85053 support
+Message-ID: <20261207215539.GA3434397-robh@kernel.org>
+References: <20261207104101.3113844-1-lakshay.piplani@nxp.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,47 +60,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202-rproc_tee_v23-b4-v23-1-bac8e36eb405@foss.st.com>
+In-Reply-To: <20261207104101.3113844-1-lakshay.piplani@nxp.com>
 
+On Mon, Dec 07, 2026 at 04:11:00PM +0530, Lakshay Piplani wrote:
+> Add device tree bindings for NXP PCF85053 RTC chip.
+> 
+> Signed-off-by: Pankit Garg <pankit.garg@nxp.com>
+> Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+> ---
+> V12 -> V13: - Split primary and secondary interface examples into separate
+> 	      examples using standard I2C node names.
+>             - Place vendor-specific properties after standard properties in
+> 	      the examples.
+>             - Drop Reviewed-by from Conor Dooley due to binding changes.
+> V11 -> V12: - Drop the nxp,write-access property as write ownership
+> 	      is no longer configured statically.
+> 	    - Describe nxp,interface in terms of the two hardware
+> 	      I2C interfaces.
+> 	    - Update the single-host and dual-host examples.
+> V10 -> V11: - no changes
+> V9 -> V10: - Add description for the active-low level alarm interrupt.
+>            - Move the PCF85053 MAINTAINERS entry to the driver patch.
+> V8 -> V9: - Document optional CLKOUT clock provider and add it to the example.
+>           - Disallow interrupts and nxp,write-access on the secondary interface.
+>           - Describe the alarm interrupt as active-low level triggered.
+>           - Use 'const' for the single compatible string.
+> V7 -> V8: - Use 'unevaluatedProperties: false' instead of 'additionalProperties:
+>             false'.
+>           - Fix typo in 'nxp,interface' description ("ready only" -> "read only").
+> V6 -> V7: - no changes
+>           - Added Reviewed-by: Conor Dooley <conor.dooley@microchip.com>
+> V5 -> V6: - Dropped driver-specific commentary from property descriptions.
+>           - Simplified and clarified descriptions for better readability.
+> V4 -> V5: - Updated schema validation logic to enforce correct combinations of
+>             'nxp,interface' and 'nxp,write-access' using oneOf clauses.
+>           - Refined property descriptions for clarity and hardware alignment.
+> V3 -> V4: Add dedicated nxp,pcf85053.yaml.
+>           Remove entry from trivial-rtc.yaml.
+> V2 -> V3: Moved MAINTAINERS file changes to the driver patch
+> V1 -> V2: Handled dt-bindings by trivial-rtc.yaml
+>  .../devicetree/bindings/rtc/nxp,pcf85053.yaml | 100 ++++++++++++++++++
+>  1 file changed, 100 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml b/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
+> new file mode 100644
+> index 000000000000..01da2693bf6d
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
+> @@ -0,0 +1,100 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +# Copyright 2025-2026 NXP
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/rtc/nxp,pcf85053.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: NXP PCF85053 Real Time Clock
+> +
+> +maintainers:
+> +  - Pankit Garg <pankit.garg@nxp.com>
+> +  - Lakshay Piplani <lakshay.piplani@nxp.com>
+> +
+> +properties:
+> +  compatible:
+> +    const: nxp,pcf85053
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +    description: |
 
-On Wed, 02 Dec 2026 15:48:17 +0100, Arnaud Pouliquen wrote:
-> An STM32 remote processor can be controlled in two ways, depending on
-> how the secure firmware partitions the system:
-> - by the non-secure world, which loads the firmware and drives the MCU
->   reset and hold-boot controls directly (existing binding);
-> - by the secure firmware (OP-TEE), which authenticates and loads the
->   firmware and owns the MCU reset and hold-boot controls. These are then
->   not accessible from the non-secure world.
-> 
-> This ownership is defined per remote processor by the secure firmware
-> configuration: the same STM32MP15 can run either configuration depending
-> on the secure services.
-> 
-> Add st,rproc-tee, a reference to the OP-TEE node plus the identifier of
-> the remote processor in the secure firmware. When it is present, resets,
-> hold boot and the TrustZone syscon must not be described.
-> Existing DTS without st,rproc-tee are unaffected: resets stays required
-> for them.
-> 
-> Signed-off-by: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
-> ---
-> Changes in v23:
-> - st,rproc-tee now references the linaro,optee-tz node instead of a
->   dedicated TA node; remoteproc-tee.yaml (v22 1/7) is dropped.
-> - Rework st,rproc-tee description to describe the secure firmware
->   ownership.
-> - Forbid st,syscfg-tz when st,rproc-tee is present.
-> - Example: drop the firmware node and optional syscon properties, use
->   4-space indentation.
-> - v22: https://lore.kernel.org/all/20260414152904.1679724-3-arnaud.pouliquen@foss.st.com/
-> 
-> Changes in v22:
-> - New patch: the st,stm32mp1-m4-tee compatible (v21) is replaced by the
->   st,rproc-tee property referencing the OP-TEE remoteproc service.
-> ---
->  .../bindings/remoteproc/st,stm32-rproc.yaml        | 50 ++++++++++++++++++----
->  1 file changed, 41 insertions(+), 9 deletions(-)
-> 
+Don't need '|' here.
+
+> +      Alarm interrupt output. The ALRT pin is active-low and should be
+> +      configured as a level-low interrupt.
+> +
+> +  "#clock-cells":
+> +    const: 0
+> +    description: |
+
+Don't need '|' here.
+
+With those 2 fixed,
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
+> +      Present when the CLKOUT pin is exposed as a clock provider. In a
+> +      dual-host configuration, only one PCF85053 interface node should
+> +      expose CLKOUT as a clock provider.
