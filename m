@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661947;
-	b=pQ4D/Ip+nrymR8P5fHEgV5w8bSSdUfru1MTLrvFcraZOU52HfBUkQJxRrh7y7YwvEAss
-	 pbZ+q5MrNxIRlzP0IErGCrQXy5HeHbfYl+UOKeCyqZS/MZcCM0G1+Lqwie3Rjm02sWLUm
-	 ZhFieKJr7tefG+nG/lnjLFsZEflALASIC+8FCC2BspPz44jiWfxuaPUpXDm0/GrbYoMu2
-	 8IzycZQmmAuOwRpOnImGaCCEMmoE19ck0lCcvo5bdoUf5zuoukSQYDam6MECi8loYgJuj
-	 Ow0xkQJa9hWe+IRs330W1s1xjP7Nt+YNwcEB0vN0zuuOr+4bjPqhqwLY+DvNfasBiYA==
+	t=1796661995;
+	b=1SMdRfhc+MKbVM9Jlw0jY8eCBDs2D/4JlhoWInSJ3+fRA5l3D1cfICcOp2xqIwy4/Ltv
+	 UENTJHM7Z+KTgdfRci1sHEPxDCqmqD584E1AvLqWVtgmowC3w0r7DIgeJm/M3sHH2bEHn
+	 RZmifDRX1oCRm+qmSM8+VcDa5euIrUtl81Y76WrWGyXe0heqpd95KRRckyM40cO+s+GFF
+	 HmvpndeOQNJLqPMb1txQe2VrZLqMqJ/r5LQMeGw4DvSwqcrtT7GM86kVurAFa1xQ3fZ6p
+	 HXTQPh8finDpxnRjXfI8wo3JqOiSsG6WOXohHfn3rA51+MpsAT7rYIqPx6K/+N9GLJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661947;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661995;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Rwc5MT3wezNX1zi5/tKva8RAuj5HlnepibzsZfyhiis=;
-	b=k2JgZilpU5dpYvp1JNaBLxvRfXbZm57BGuJtpxH9v+4JO+ZlY6HJRwfhE/unJwNaMdSH
-	 3EnjIW1gTmRvkt+H7jNTgrwjRBpd2J/0tsaCjcdpg+lBerbbq8JHRaRR3NyJOsQWYgDf+
-	 +Jsmq1dNDVmltbohu297zhFiyxtt5r9709598FkjyyORai3fhGtPcMsj05QjIzvvE2vVD
-	 aPvO7fdg92yjs8SIBIVzSvI+wdfVZm3HINPQ/SKCmpZOQpSv8aCcPz2v2ICxfnFnJoUVE
-	 9X+rD7tBiILrZoLCfr6+Ja6Os34kKcgZtLjSl2SQ36fPUcJjaixAESMnslk8NKB5GSA==
+	bh=dimnSUTxikiJJwM5XzGfsqX+FPHJr2FW/t3PgMaFvcs=;
+	b=jL0PWCnrIE8qoN51yVx/DYDgbWfvZDA6oBMxtOXHkT12eA++CDM9sGyWq+q1nWs6bUEo
+	 R+hD/WUfZbZjrkt3CssItkkqzXMdiGYhaIGa+yulweRTfpyQNospSQpaAaEsJjV/sW2PB
+	 OOcnNtk7Rmukvwb7ukdm7iG87YV1uncDt8P2ukTSb9jrzi7sx2eKWCgRAPD+wuk4nVvUt
+	 H/XUDHZGu6dxJPDdZABsvclokZrp1i2QLSRQA6TDgm2Wjfm8nae3FVaJBCUyT+cqGosxH
+	 YYrvy/75R1z4Zk8tZJiEKoWiqXZGt7Zk6kpIvSgpxIkHR4cLIhlsiwCgeHZJr7fGzgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7HiKXvU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtIBl0YZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F39606A31D;
-	Mon,  7 Dec 2026 16:45:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C5C3606A321;
+	Mon,  7 Dec 2026 16:46:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7HiKXvU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 916121F00A07;
-	Mon,  7 Dec 2026 16:45:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtIBl0YZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AECDC1F00A07;
+	Mon,  7 Dec 2026 16:46:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661946;
-	bh=Rwc5MT3wezNX1zi5/tKva8RAuj5HlnepibzsZfyhiis=;
+	s=k20260515; t=1796661995;
+	bh=dimnSUTxikiJJwM5XzGfsqX+FPHJr2FW/t3PgMaFvcs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=O7HiKXvUzhdQ3aU7x32mw2v5/Aaxga+dg5cGjrt89W3iEjdq5eBsOQCFQLs6aQimE
-	 NQzPsh8E9Wrzp7NsX42C2Zf1LRVRkomcqzxMC3sqElZwoG1VKslyURtGQ4XQ/43Kwy
-	 1LyHSAeev4Ach6vn41VKRJWSVSUtYIczFLiSFKgIEHNRjWO8el6sfgw6vUdbsqLmUm
-	 Cq4QxWUVmEkXkX/J3U6ycwrb0WX7GUccZtkJ58s2IPHDHIfvxUrFVtg3N6F6SaPLo4
-	 mHxnA/6r7jhbx0kutnLbd4lVzgnBSFW/2qnGODQ6IaNKd+BpxIkSZqludBRLh1NMOo
-	 nXnWG+8lAzpKA==
-Date: Mon, 7 Dec 2026 10:45:44 -0600
+	b=XtIBl0YZctAfmVciRYWifQAEK7F/zVghCU/oh93EW40DS4GhdDum/lwLlsOaTgRIt
+	 Bgdjnd6M8TRWb6PQWdC2VD2+Wcw7ZInE1eDPOkRNiFIsIDG0DDYm6NWKA5AhJ1sbvk
+	 hxg18+QQGEPBLZZwWED7yGkBbtefE1uqANBU7x+SLiHXOB5up3csKVEMINMA6KWbjL
+	 ubCcPkI/QIv1xzMiT6LpanNYMHpwig5jG9L1sTv6mwZAvMXki8BYgEoc8jD5XLRoK7
+	 gKw7BYvYxNExl3+SQnwumRtmY09wHjcRip3bYpT7KJQLekVkFt+kEco/NvUaGI6+g7
+	 Jq1MTXC1IbIjA==
+Date: Mon, 7 Dec 2026 10:46:32 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Abdur Rofik <rofikcoga@gmail.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+To: Gerard Marull-Paretas <gerard@teslabs.com>
+Cc: Lee Jones <lee@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	phone-devel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	dri-devel@lists.freedesktop.org,
-	Bjorn Andersson <andersson@kernel.org>
-Subject: Re: [PATCH v6 4/6] dt-bindings: input: touchscreen: add LG SW42902
-Message-ID: <179666194432.980222.16157092104194349871.robh@kernel.org>
-References: <20261125032802.8460-1-rofikcoga@gmail.com>
- <20261125032802.8460-5-rofikcoga@gmail.com>
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	mfd@lists.linux.dev
+Subject: Re: [PATCH] dt-bindings: mfd: st,stm32-lptimer: add resets
+Message-ID: <179666199218.981677.8047372027167196493.robh@kernel.org>
+References: <20261125132225.90891-1-gerard@teslabs.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,19 +64,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125032802.8460-5-rofikcoga@gmail.com>
+In-Reply-To: <20261125132225.90891-1-gerard@teslabs.com>
 
 
-On Wed, 25 Nov 2026 04:28:00 +0100, Abdur Rofik wrote:
-> Document the LG SW42902 I2C touchscreen controller, including
-> its interrupt, reset GPIO, power supplies, and panel touch properties.
+On Wed, 25 Nov 2026 14:22:25 +0100, Gerard Marull-Paretas wrote:
+> The RCC has a reset line per LPTIM. The STM32H7 errata (ES0445, 2.17.1)
+> advise resetting an LPTIM through the RCC rather than clearing its
+> ENABLE bit, which may leave its interrupt stuck and keep the device out
+> of Stop. Allow a reset.
 > 
-> Signed-off-by: Abdur Rofik <rofikcoga@gmail.com>
+> PebbleOS, whose STM32H747 port uses an LPTIM of each core as its system
+> timer, describes and uses these resets.
+> 
+> Signed-off-by: Gerard Marull-Paretas <gerard@teslabs.com>
 > ---
->  .../input/touchscreen/lg,sw42902.yaml         | 72 +++++++++++++++++++
->  MAINTAINERS                                   |  6 ++
->  2 files changed, 78 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/input/touchscreen/lg,sw42902.yaml
+>  Documentation/devicetree/bindings/mfd/st,stm32-lptimer.yaml | 3 +++
+>  1 file changed, 3 insertions(+)
 > 
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
