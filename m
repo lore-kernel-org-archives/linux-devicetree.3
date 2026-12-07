@@ -1,70 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658739;
-	b=LIbXB3P7UdH4cybdsEBqY2o2qfnE1FB1odxX0aIjUG/GWwXSrTZ1b0LJjNwqFgIn62qq
-	 DVfnPCal5z6uUe0nfPkbh+6Gm1aQTP17deCZqC3rrq03xPR0x6PjCc2069ntRUq9gKijD
-	 tv9hTEYcU4ay/mHhJJE7SlVgZ1fb0aMHoepS7tSPv/zbGyIbmjhbmLpNWTGxNrFZzkwXG
-	 4PGExO/rmHGeQxQ85BmJJmc/pG26DpFeEajUcJ1mqax8yhIBG9p/FBP2LfCgspuWunldl
-	 hCg5wQAXJhrAY5P/ubkAAwz2j75UUwdMW8CTrDTVzMK+ruAgqkHCMHWTpmOtf/aNO3w==
+	t=1796658794;
+	b=SI9C7ERP82xxLU8Np/4wv+nN8q/RLO97wQok59OHeO5heUgKEUIIvkvfetqBmE9LavUi
+	 /65pttSUBrgDTWmx6ERzdS8CkDdKNCEMIOMSC7ChnGC/BYjQVQsi8JkXZaoj5+fzAbCKm
+	 8d4VxF7VcP8QftKAFECtuI//G8J1fxKYrSfdcrjU7/Hh1akfFqqL+/hHr2teN/aE2QI8K
+	 ShcxIIZIMhKTmUCG9tlOeaFSQdSfrHSARRFzUhttEHygh41R05KghC6R2FjfEPyMgvO+L
+	 jNGipohZNS91K0bA2cNSQ+wEBJ+DQSmuGiyR9hjBrcgUosfE5D9mrqzcPqG4NvUol1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658739;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 References:X-Priority:X-GUID:X-Has-Attach:X-Mailer:Mime-Version:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=O22Cw8lXSGXlgdm3yMP3JNRdL5QTTtHn0pdojvhY4ro=;
-	b=zKMYi24XVBFbZhTvJcp34aYWDgJnRtPnxUN5zEjD2hG9m7foHgETw0ZKS3trfZnbO6rs
-	 qLKf0C2yGiFmjwCWZ+ddmtJBbUbScGripalyhOjoQE4jpc6EW3sQRjqpvbT4QsyRtzLDv
-	 R5nysNK0MGqnXIE6iHyCYOFbmNu+t05YIEnZaB59HsfqUZ4mt8n4EnexhDNBtQS0vOHpN
-	 TB+4gXwgPMNd7TNbroxR38VlP4TJnTd+QBYHSO/0QTepH/FFiOzKIGojDDZydnZtY5YPU
-	 QgKLnNcBzDcuemTYFtdDvAcbT2WPo8DlVsVt5aMm6+vYawfjz0Lulj+oZkHPqjQqqfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658794;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=GbLV2jLBE0UJ3xUJsjickskgbpeLegpyfd2zctZ0bfY=;
+	b=KEHNKfhrmDTcVR/NtxsCCmFwIdOoMhh8NlsUZQm/49U/uRAiZJBcxV3/gqmrVH4iHcNF
+	 pqN1MKSRBzpT9STXifduqfxArfSNqfg3UWxdHwg2OJ4wa9lkJgoetZqUX9wDlkCqBVpCF
+	 H2+Z5vFe8BZv+v6CQ3Hj/zDm9T9695e0xpFv2n04VoqsQeD398JzWQozFYJEFJBjO0Uzk
+	 JpyBWi2Glyx03idjvoPBjamKL7/mLLW1WVmMrPgSKU8rRlWyAeMhP3zIhH/N7ZmLJkaip
+	 DZYRzeLjPwOmloV091Okxih3NSlgvR92k0DlA5PofHY5PqUwlquv8bjt6AYgGXxvbQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Vkx1gs8d;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="h/7O016C";
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5837606A31D;
-	Mon,  7 Dec 2026 15:52:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5837606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD0D2606A31F
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 15:53:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD0D2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Vkx1gs8d
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Mime-Version:Message-ID:
-	Content-Type; bh=O22Cw8lXSGXlgdm3yMP3JNRdL5QTTtHn0pdojvhY4ro=;
-	b=Vkx1gs8deuTCq2KS6eDkmMCLZL+7hs9pJkViGY4C5e1WE1XPtTESLPIoi1gfGD
-	QrNX021h5OIzBMgjW/UiEe9ZRyAwedzu+V3H+GmVnO5oihZ2ZaoG3Hs7nxVwveqy
-	kFt7SNbsMg1LxNgE13HhJiC9gLc/znuNgr1LLy1PiHNio=
-Received: from roberpc1 (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgBXdHYN1hZrELLwKQ--.20046S2;
-	Mon, 07 Dec 2026 23:51:41 +0800 (CST)
-Date: Mon, 7 Dec 2026 23:51:40 +0800
-From: "roberhu001@163.com" <roberhu001@163.com>
-To: "Krzysztof Kozlowski" <krzk@kernel.org>
-Cc: wens <wens@kernel.org>, 
-	jernej.skrabec <jernej.skrabec@gmail.com>, 
-	samuel <samuel@sholland.org>, 
-	robh <robh@kernel.org>, 
-	krzk+dt <krzk+dt@kernel.org>, 
-	conor+dt <conor+dt@kernel.org>, 
-	devicetree <devicetree@vger.kernel.org>, 
-	linux-arm-kernel <linux-arm-kernel@lists.infradead.org>, 
-	linux-sunxi <linux-sunxi@lists.linux.dev>, 
-	linux-kernel <linux-kernel@vger.kernel.org>, 
-	"Krzysztof Kozlowski" <krzk@kernel.org>
-Subject: Re: Re: [PATCH v3 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
-References: <20261206024158.31959-1-roberhu001@163.com>, 
-	<20261206024746.6838-1-roberhu001@163.com>, 
-	<179661770935.531324.15521577899827993978.b4-reply@b4>
-X-Priority: 3
-X-GUID: 9806454F-E3C5-4218-8961-254E4303E41F
-X-Has-Attach: no
-X-Mailer: Foxmail 7.2.25.600[cn]
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=h/7O016C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796658793; x=1828194793;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=xbrZipwmbGW1pMbmQjciXw0d6XF0BuNJdBBP9TBdf5M=;
+  b=h/7O016C8qRY8hJXWUF2gOfT/+UzSUcc0HvTo5K1cX5kgrU4vnbOrjT6
+   uZsQkEHw5sm4uRUPNRMnDxdZPeoW11lyD2VWts+8vRI2VxR9h9nhE/1cL
+   OfwrtM436EiIgSKEUGDYELwkFUpKDJKu4uqEUbv80jJQOl1t3ZUWkxRLy
+   qz61X7ffibHB8mQIGkqAOHshK/b2hx3xc9vViuVUltkE82LNoIGP+NhQ1
+   3Bs3nzM46TXRQaukCvrPQvRYxS4UQnQo8kqdF+1kq2WKESn7BRgkzmgG0
+   z33XmQ6TO/wYTYoMQq5gNpQtWY5Z8ZZz+cKato2BAhFSmfPGESLUOW1+A
+   A==;
+X-CSE-ConnectionGUID: MuNuxQB+Q5SgA9NwPd5csQ==
+X-CSE-MsgGUID: GUD1NMN5SwOINStzkPMaaA==
+X-IronPort-AV: E=Sophos;i="6.29,84,1794898800"; 
+   d="scan'208";a="234587613"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 07 Dec 2026 08:53:12 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Mon, 7 Dec 2026 08:53:12 -0700
+Received: from jamie-dev.microchip.com (10.10.85.11) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Mon, 7 Dec 2026 08:53:10 -0700
+From: Jamie Gibbons <jamie.gibbons@microchip.com>
+To: Conor Dooley <conor.dooley@microchip.com>
+CC: Valentina Fernandez <valentina.fernandezalanis@microchip.com>, "Daire
+ McNamara" <daire.mcnamara@microchip.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>, <linux-riscv@lists.infradead.org>,
+	<devicetree@vger.kernel.org>
+Subject: [linux][PATCH] riscv: dts: microchip: update SEV kit memory map
+Date: Mon, 7 Dec 2026 16:00:40 +0000
+Message-ID: <20261207160040.115319-1-jamie.gibbons@microchip.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,64 +81,72 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Message-ID: <202612072351403950840@163.com>
-Content-Type: text/plain;
-	charset="UTF-8"
-Content-Transfer-Encoding: base64
-X-CM-TRANSID:PygvCgBXdHYN1hZrELLwKQ--.20046S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJr4kJFW8Kw47Zr1DKw4DArb_yoW5JrWfpF
-	Z3CFnrtFW8Zw13W397J3WxCr45Zw1kAa1akFWDWr97trsrCF1FqrnIkwn0kFyUAFWxuFWS
-	vF409w1rKr4UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRdhL5UUUUU=
-X-CM-SenderInfo: purev2tkxqiii6rwjhhfrp/xtbC5w0ZtGsW1g09RwAA3b
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-SGkgS3J6eXN6dG9mLAoKVGhhbmtzIGZvciB0aGUgcmV2aWV3LgoKImFpbGlhbiIgaXMgU2hlbnpo
-ZW4gQWlsaWFuIFRlY2hub2xvZ3kgQ28uLCBMdGQuICjmt7HlnLPluILoib7pk77np5HmioDmnInp
-mZDlhazlj7gpLAphbiBPRE0vT0VNIGNvbXBhbnkgYmFzZWQgaW4gU2hlbnpoZW4sIENoaW5hLiBU
-aGUgTVItREhWMyBib2FyZCBpcyBvbmUgb2YKdGhlaXIgQWxsd2lubmVyIFYzcyBPRU0gZGVzaWdu
-czsgdGhlIFBDQiBzaWxrc2NyZWVuIGlzICJNUi1ESFYzX1YxLjAiLgoKSSB3aWxsIHVwZGF0ZSB0
-aGUgdmVuZG9yLXByZWZpeGVzLnlhbWwgZGVzY3JpcHRpb24gaW4gdGhlIG5leHQgcmV2aXNpb24K
-dG8gdXNlIHRoZSBmdWxsIGNvbXBhbnkgbmFtZSBzbyBpdCBpcyBlYXNpZXIgdG8gaWRlbnRpZnku
-CgpUaGFua3MsClp1bnlpIEh1CgoKwqAKCgoKRnJvbTrCoEtyenlzenRvZiBLb3psb3dza2kKCgoK
-RGF0ZTrCoDIwMjYtMTItMDfCoDEyOjI4CgoKClRvOsKgWnVueWkgSHUKCgoKQ0M6wqBDaGVuLVl1
-IFRzYWk7IEplcm5laiBTa3JhYmVjOyBTYW11ZWwgSG9sbGFuZDsgUm9iIEhlcnJpbmc7IEtyenlz
-enRvZiBLb3psb3dza2k7IENvbm9yIERvb2xleTsgZGV2aWNldHJlZTsgbGludXgtYXJtLWtlcm5l
-bDsgbGludXgtc3VueGk7IGxpbnV4LWtlcm5lbDsgS3J6eXN6dG9mIEtvemxvd3NraQoKCgpTdWJq
-ZWN0OsKgUmU6IFtQQVRDSCB2MyAxLzJdIGR0LWJpbmRpbmdzOiBhcm06IHN1bnhpOiBBZGQgQWlM
-aWFuIE1SLURIVjMgYm9hcmQKCgoKT24gMjAyNi0xMi0wNiAxMDo0NyArMDgwMCwgWnVueWkgSHUg
-d3JvdGU6CgoKCj4gQWRkIHRoZSBhaWxpYW4gdmVuZG9yIHByZWZpeCBhbmQgZG9jdW1lbnQgdGhl
-IE1SLURIVjMgVjEuMCBib2FyZAoKCgo+IGNvbXBhdGlibGUgc3RyaW5nLgoKCgo+CgoKCj4gVGhl
-IE1SLURIVjMgVjEuMCBpcyBhIGNvbW1lcmNpYWwgQWxsd2lubmVyIFYzcyBPRU0vQjJCIGJvYXJk
-IHVzZWQgaW4KCgoKPiBDaGluYS4gUENCIHNpbGtzY3JlZW4gcmVhZHMgIk1SLURIVjNfVjEuMCIu
-CgoKCj4KCgoKPiBTaWduZWQtb2ZmLWJ5OiBadW55aSBIdSA8cm9iZXJodTAwMUAxNjMuY29tPgoK
-Cgo+IC0tLQoKCgo+wqAgRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL2FybS9zdW54
-aS55YW1swqDCoMKgwqDCoMKgIHwgNSArKysrKwoKCgo+wqAgRG9jdW1lbnRhdGlvbi9kZXZpY2V0
-cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55YW1sIHwgMiArKwoKCgo+wqAgMiBmaWxlcyBj
-aGFuZ2VkLCA3IGluc2VydGlvbnMoKykKCgoKPgoKCgo+IGRpZmYgLS1naXQgYS9Eb2N1bWVudGF0
-aW9uL2RldmljZXRyZWUvYmluZGluZ3MvYXJtL3N1bnhpLnlhbWwgYi9Eb2N1bWVudGF0aW9uL2Rl
-dmljZXRyZWUvYmluZGluZ3MvYXJtL3N1bnhpLnlhbWwKCgoKPiBpbmRleCAyODQzN2M0N2FjMDEu
-LmY5MWM3ZjYxNTlmMCAxMDA2NDQKCgoKPiAtLS0gYS9Eb2N1bWVudGF0aW9uL2RldmljZXRyZWUv
-YmluZGluZ3MvYXJtL3N1bnhpLnlhbWwKCgoKPiArKysgYi9Eb2N1bWVudGF0aW9uL2RldmljZXRy
-ZWUvYmluZGluZ3MvYXJtL3N1bnhpLnlhbWwKCgoKPiBAQCAtNTc5LDYgKzU3OSwxMSBAQCBwcm9w
-ZXJ0aWVzOgoKCgo+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoCAtIGNvbnN0OiBhbGx3aW5uZXIsbWs4
-MDhjCgoKCj7CoMKgwqDCoMKgwqDCoMKgwqDCoMKgIC0gY29uc3Q6IGFsbHdpbm5lcixzdW43aS1h
-MjAKCgoKPsKgCgoKCj4gK8KgwqDCoMKgwqAgLSBkZXNjcmlwdGlvbjogTVItREhWMyBWMS4wCgoK
-Cj4gK8KgwqDCoMKgwqDCoMKgIGl0ZW1zOgoKCgo+ICvCoMKgwqDCoMKgwqDCoMKgwqAgLSBjb25z
-dDogYWlsaWFuLG1yLWRodjMKCgoKPiArwqDCoMKgwqDCoMKgwqDCoMKgIC0gY29uc3Q6IGFsbHdp
-bm5lcixzdW44aS12M3MKCgoKPiArCgoKCj7CoMKgwqDCoMKgwqDCoCAtIGRlc2NyaXB0aW9uOiBN
-U0kgUHJpbW84MSBUYWJsZXQKCgoKPsKgwqDCoMKgwqDCoMKgwqDCoCBpdGVtczoKCgoKPsKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqAgLSBjb25zdDogbXNpLHByaW1vODEKCgoKPiBkaWZmIC0tZ2l0IGEv
-RG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55YW1sIGIv
-RG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55YW1sCgoK
-Cj4gaW5kZXggNTQ3MWEwNmY5M2YxLi44MDMxNWZkODYwYjkgMTAwNjQ0CgoKCj4gLS0tIGEvRG9j
-dW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55YW1sCgoKCj4g
-KysrIGIvRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55
-YW1sCgoKCj4gQEAgLTc2LDYgKzc2LDggQEAgcGF0dGVyblByb3BlcnRpZXM6CgoKCj7CoMKgwqDC
-oMKgIGRlc2NyaXB0aW9uOiBBZXJvZmxleCBHYWlzbGVyIEFCCgoKCj7CoMKgwqAgIl5hZXNvcCwu
-KiI6CgoKCj7CoMKgwqDCoMKgIGRlc2NyaXB0aW9uOiBBRVNPUCBFbWJlZGRlZCBGb3J1bQoKCgo+
-ICvCoCAiXmFpbGlhbiwuKiI6CgoKCj4gK8KgwqDCoCBkZXNjcmlwdGlvbjogQWlMaWFuCgoKCsKg
-CgoKCkdvb2dsZSBnaXZlcyBtZSBjb3NtZXRpY3MgY29tcGFueS4gQ29tbWl0IG1zZyB0ZWxscyAo
-aGVscHMpIG5vaHRpbmcuLi4KCgoKwqAKCgoKQmVzdCByZWdhcmRzLAoKCgpLcnp5c3p0b2YKCgoK
-wqAKCgoKLS0KCgoKS3J6eXN6dG9mIEtvemxvd3NraSA8a3J6a0BrZXJuZWwub3JnPgoKCg==
+The DTS carries an outdated memory layout including a single memory node
+(ddrc_cache at 0x1000000000). Replace this with the current layout as
+described below.
+Describe the SEV kit's cached DDR as separate low and high memory
+regions, replacing the previous high-memory range.
+Remove the obsolete fabric buffer shared-DMA-pool reservations and
+reserve the 4 MiB HSS payload area at 0xbfc00000 with no-map so Linux
+does not use it as normal memory.
+
+Signed-off-by: Jamie Gibbons <jamie.gibbons@microchip.com>
+---
+ .../riscv/boot/dts/microchip/mpfs-sev-kit.dts | 31 ++++++++-----------
+ 1 file changed, 13 insertions(+), 18 deletions(-)
+
+diff --git a/arch/riscv/boot/dts/microchip/mpfs-sev-kit.dts b/arch/riscv/boot/dts/microchip/mpfs-sev-kit.dts
+index 46ded8a4fc363..f637b9e416d07 100644
+--- a/arch/riscv/boot/dts/microchip/mpfs-sev-kit.dts
++++ b/arch/riscv/boot/dts/microchip/mpfs-sev-kit.dts
+@@ -25,30 +25,25 @@ chosen {
+ 		stdout-path = "serial1:115200n8";
+ 	};
+ 
++	ddrc_cache_lo: memory@80000000 {
++		device_type = "memory";
++		reg = <0x0 0x80000000 0x0 0x40000000>;
++	};
++
++	ddrc_cache_hi: memory@1040000000 {
++		device_type = "memory";
++		reg = <0x10 0x40000000 0x0 0x40000000>;
++	};
++
+ 	reserved-memory {
+ 		#address-cells = <2>;
+ 		#size-cells = <2>;
+ 		ranges;
+ 
+-		fabricbuf0ddrc: buffer@80000000 {
+-			compatible = "shared-dma-pool";
+-			reg = <0x0 0x80000000 0x0 0x2000000>;
++		hss_payload: region@bfc00000 {
++			reg = <0x0 0xbfc00000 0x0 0x400000>;
++			no-map;
+ 		};
+-
+-		fabricbuf1ddrnc: buffer@c4000000 {
+-			compatible = "shared-dma-pool";
+-			reg = <0x0 0xc4000000 0x0 0x4000000>;
+-		};
+-
+-		fabricbuf2ddrncwcb: buffer@d4000000 {
+-			compatible = "shared-dma-pool";
+-			reg = <0x0 0xd4000000 0x0 0x4000000>;
+-		};
+-	};
+-
+-	ddrc_cache: memory@1000000000 {
+-		device_type = "memory";
+-		reg = <0x10 0x0 0x0 0x76000000>;
+ 	};
+ };
+ 
+-- 
+2.43.0
 
