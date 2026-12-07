@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646131;
-	b=RjVZX3e6yjLZ9JZOIHbdJB4/S9Cf4Fb2AQajgY4NeTxygI2YXSwyxMxeZAuPDVtJ+ezd
-	 a1/rgoBNqI7bty473htTSIxTYUQg1BfRZ4RCjdwptoHSPsFQkETS65KsvNOgi/2y1wuuG
-	 zgB+g8dlEZgAgwStbtMWY2Ji7RhtBm/lkteCJz5qILMYTIG97fEqvoMlgVww8gIyyrS9S
-	 1sUWWRzSnDeHqxOe5U6rqXopClIOQ7ObU6Ml+QZD6IiU1AW7G1tz65xte234M4V51a9Tm
-	 nXM2bQJNjloL7B3VSyUQYnqal498u3prvjEjeX0VldVvKPt4GGx0c9wzJZK5ddVyrLQ==
+	t=1796646289;
+	b=vvZwiNZKMcuIab4AMEp1fhxD1lgwao+uNLg+Oaqlkhb3ciqEOHrMMYeSDNeTcl7deJ6R
+	 UEo2TFZUeM8oTqheDx+J1Ekxf7tUT0QxNOhSd3wBscuLlDsJJHYgVbmgTFtodfOMvLzON
+	 wxwOMUdFaU5WSzsqx5NMlC7ePHQSuMZX3o6+F18G4qRWqaz6dL486vCG4HLN5PsOs/Kji
+	 EXBY+fDD1L7MdMiT7G4Lj1n6ryd6uAnzrW08+y6a3FqrBk0hEDEdSd30N6B7iF+XLAZTJ
+	 esZDQmTtx6DUtQS2zFQzG2o7Pv/GU0GyaetnNah4/9BbrDdess9+0gM3pAkp9KKpF7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646131;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=WtpiQDRKF6u2sBv88x1Of45wnucR5H1FWNRB8i/gN3Y=;
-	b=zc9Sn9dvzB0mOvoI1Q3kKah9RAmXYAR8O0cvJHVctJ6wxwIK8QPbo0E3XOM1LdMDEyrU
-	 VoTAFYxQGxW8pFc5RPJnQyQvB2L1d9+Mi6BLLJw4hyULyfnAyYvXKQ/p4MiiqrwI6ULvu
-	 bjLYpW11QbZQY6LdyOcNM76WHM3IpVZpLLLITzHzp/7xnumWmbmQ/03DppxC9bm56n7uK
-	 tQTreT6Dr5QihLXhcUEr2YBNXqjGJw2GINYtq3J3skC6ES5mXtXQwWRBUuu/2omNmURvJ
-	 9aX/15wm8LlALFazVuNHdaEPfPfHuNyzpWM0zDxNC3aWz0EpnQh65DZbnbju2rS+sxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646289;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=M/roAnWhgwGWP6mRTSG9iUTgNbH7mDbYmD+e68xy1I8=;
+	b=jPDqu1DIeTGhP9EgtmLwmU1MV5fQxSHAAHiUHUydvldzE41YZVO0l9R1spjGt6icZlrM
+	 o1yLUOvoeMKPJ+cYwXa2YuTcc5mQzzb8IZfucIby91sXRVVvR8ohxq7bGV7UdbQs/LF6+
+	 Kz3KGQiulQLTGiVdThFGCeP3FjKMjg63QXAukKSAr8Ct8tdsNwDGa/96QLa9Q0RDNgxqf
+	 fe/xfzWdIl9ORIRpjnmd9zsaMlDq7zsDHFEwLB0JuiSXZ/fJeeHYHTcdtIEogOHPUJtRt
+	 AIIL4z1I4dlFzVq6eeBrMfBWjk0w9ZYRJlLTq+aMq05eQ93nRsMvxSiKRH6g6IROEkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFLD1726;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpKP3sE7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB44606A31D;
-	Mon,  7 Dec 2026 12:22:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309FC606A31D;
+	Mon,  7 Dec 2026 12:24:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFLD1726
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DD531F0093B;
-	Mon,  7 Dec 2026 12:22:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpKP3sE7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81F051F00A07;
+	Mon,  7 Dec 2026 12:24:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646130;
-	bh=WtpiQDRKF6u2sBv88x1Of45wnucR5H1FWNRB8i/gN3Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EFLD1726UwC/eVPXXXM9RCWYzSvvM0VandYlrkk9W2qlGFMFSKiOYbNizwtSj5OHg
-	 ZyaZ/SOW9zZrNmB3CpKlFt1mwWdaRjpBDNrSzIH6Ml5zD2RgmnuddKtXRAy/WIwmiZ
-	 wIwLCi6x/pU4/AjcCbxl2AUPx2RauzO/T0VyKnUVDQS17I3ryq+VgcEneH876DM7wb
-	 N98h+g8hc4WFnsCQLK4fMmAuJHBDPjT0mbFIuHNHFIY8S0vpgRDEF54O0B5BPsw8+j
-	 LjcealvhRo4pD9VcTE0R9wfHpa4kvsifPgl+93iSpLh0zhU4toWQ52+gA0SKgVnq7X
-	 0weviMMlWBjMQ==
-Date: Mon, 7 Dec 2026 17:51:58 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Kishon Vijay Abraham I <kishon@kernel.org>, 
-	Frank Li <Frank.Li@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Niklas Cassel <cassel@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, mhi@lists.linux.dev, 
-	linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-phy@lists.infradead.org, Anvita T <anvita.t@oss.qualcomm.com>
-Subject: Re: [PATCH 00/11] PCI: qcom-ep: Add Nord PCIe Endpoint controller
- support
-Message-ID: <axakxQG3x94R_V6F@debian>
-References: <20261122-nord_ep-v1-0-6d8839ffa9aa@oss.qualcomm.com>
- <axaiLjFR6a3bMrTo@debian>
+	s=k20260515; t=1796646288;
+	bh=M/roAnWhgwGWP6mRTSG9iUTgNbH7mDbYmD+e68xy1I8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jpKP3sE7ujZBeE0LKDolpCLwDemZXSE5R0f8a8KfvcL0qUAA+c8HeKIM2Xf6Rozop
+	 raSnHrFJqxCoycYBO7qUegpyQjgv0xgkPgUs2orzICfGjQTQhG9HsFMHNHX2QKkvpJ
+	 hG0dyynjyQ+8OvgQoU2pQalgmflbjVAECX6p5E7VBoqa4a02x6CXuU3LmwiOrMYDlc
+	 Vsj7kdvXvMkixaFwckNEr5XQhHX35HgkzfD6usSNTL2+ao3DMMP4wUkXwHmcpccmc0
+	 ucK9Azh8YHNKKjQDMK27iD9xIvEIfhBZnOSabHx59Yvpo3WuKBD58VR/ZcE5boQ2V4
+	 nSLT357wKsmCA==
+Message-ID: <sashiko-outbox-254011@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] arm64: dts: imx8mp-verdin: Add Toradex
+ Capacitive Touch Display 10.1" DSI
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ernest Van Hoecke" <ernestvanhoecke@gmail.com>
+Cc: imx@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261207-verdin-imx8mp-non-camera-overlays-ready-v2-2-2b083c472ba6@toradex.com>
+References: <20261207-verdin-imx8mp-non-camera-overlays-ready-v2-0-2b083c472ba6@toradex.com>
+ <20261207-verdin-imx8mp-non-camera-overlays-ready-v2-2-2b083c472ba6@toradex.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 12:24:47 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,65 +60,71 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axaiLjFR6a3bMrTo@debian>
 
-On Mon, Dec 07, 2026 at 05:42:22PM +0530, Manivannan Sadhasivam wrote:
-> On Sun, Nov 22, 2026 at 08:26:13AM +0530, Krishna Chaitanya Chundru wrote:
-> > The Qualcomm Nord platform has four PCIe controllers (A/B/C/D) that can
-> > operate either as root complex or as endpoint. The root-complex support
-> > was added earlier; this series enables endpoint mode on top of it.
-> > 
-> > Bringing up endpoint mode touches several subsystems, so the series is
-> > arranged as a set of generic, independently-useful changes followed by
-> > the Nord-specific enablement:
-> > 
-> > Generic (useful to any platform, can be reviewed/applied on their own):
-> > - PCI: epf-mhi: Pass the actual number of MSI vectors to pci_epc_set_msi()
-> >      Fix a pre-existing double-encoding of the MSI count; a prerequisite
-> >      for the MSI-X patch below to request the correct vector count.
-> > - PCI: qcom-ep: Add MSI-X support
-> >      Advertise an MSI-X-capable epc_features variant and route
-> >      PCI_IRQ_MSIX in ->raise_irq(). No change for existing SoCs.
-> > - PCI: dwc: Preserve glue-provided eDMA HDMA channel separation
-> >      dw_pcie_edma_init_data() hardcoded the HDMA channel register
-> >      separation (ch_space_sz) to 256 bytes, overwriting anything a glue
-> >      driver programmed. Only apply the default when it is unset, so a
-> >      glue driver can describe hardware that spaces the per-channel
-> >      register blocks further apart. Builds on the recently merged
-> >      Channel Separation support.
-> > - PCI: epf-mhi: Add MSI-X support
-> >      Let the MHI endpoint function raise MSI-X when the controller
-> >      supports it, using a dedicated MSI-X BAR from an optional "msix"
-> >      region. Falls back to MSI otherwise.
-> > - phy: qcom: qmp-pcie: Add PCIe endpoint mode support
-> >      Add a .set_mode() hook and an optional per-config EP-mode table
-> >      delta, applied as a second pass over the PLL/TXRXZ/PCS blocks when
-> >      the PHY is put into endpoint mode before power-on.
-> > 
-> > Nord-specific enablement:
-> >   - dt-bindings: PCI: qcom-ep: Add Nord PCIe Endpoint
-> >   - PCI: qcom-ep: Add Nord PCIe Endpoint controller support
-> >     (HDMA, NO_SNOOP override, MHI RAM parity-check disable, MSI-X, and
-> >      the 4K HDMA channel separation via edma.ch_space_sz)
-> >   - PCI: epf-mhi: Add Nord endpoint support
-> >   - bus: mhi: host: pci_generic: Add support for Qualcomm Nord
-> >     (lets a Linux host enumerate and drive the Nord endpoint over MHI)
-> >   - phy: qcom: qmp-pcie: Add Nord endpoint mode init sequences
-> >   - arm64: dts: qcom: nord: Add PCIe endpoint nodes (disabled by default)
-> > 
-> > Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-> 
-> This series is clearly not v1. Please revision the changes properly and add
-> changelogs.
-> 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: imx8mp-verdin: missing CTRL_SLEEP_MOCI# supply in
+  DSI overlay
+--
 
-Apologies. This is still v1 and v2 is not sent yet. Ignore above comment.
+commit f078f92e289e33d6a7daccdf76bdf7aea8efb69a
+Author: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 
-- Mani
+arm64: dts: imx8mp-verdin: Add Toradex Capacitive Touch Display 10.1" DSI
 
--- 
-மணிவண்ணன் சதாசிவம்
+This commit adds a device tree overlay for the Toradex 10.1" Capacitive
+Touch Display on the Verdin DSI_1 interface and combines it with the
+Dahlia carrier board device trees for WiFi and non-WiFi SoM variants.
+
+Link: https://developer.toradex.com/hardware/accessories/displays/capacitiv=
+e-touch-display-101inch-dsi
+Link: https://developer.toradex.com/hardware/accessories/add-ons/dsi-displa=
+y-adapter
+
+> diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-to=
+uch-10inch-dsi.dtso b/arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel=
+-cap-touch-10inch-dsi.dtso
+> new file mode 100644
+> index 0000000000000..93eac76a06a79
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-touch-10i=
+nch-dsi.dtso
+
+[ ... ]
+
+> +&i2c2 {
+> +	#address-cells =3D <1>;
+> +	#size-cells =3D <0>;
+> +
+> +	status =3D "okay";
+> +
+> +	bridge@2c {
+> +		compatible =3D "ti,sn65dsi83";
+> +		reg =3D <0x2c>;
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&pinctrl_gpio_10_dsi>;
+> +		/* Verdin GPIO_10_DSI (SODIMM 21) */
+> +		enable-gpios =3D <&gpio4 28 GPIO_ACTIVE_HIGH>;
+> +		vcc-supply =3D <&reg_1p8v>;
+
+[Severity: Medium]
+Can switched carrier power be cut to the display on Dahlia because no
+node in this overlay holds a regulator on gpio4 29 (CTRL_SLEEP_MOCI#)?
+
+bridge@2c uses reg_1p8v, backlight_pwm3 uses reg_3p3v, and
+panel-lvds-bridge has no power-supply.  Neither reg_1p8v nor reg_3p3v
+controls gpio4 29, and imx8mp-verdin-dahlia.dtsi disables
+reg_force_sleep_moci, leaving only reg_pcie and reg_usb_hub on that GPIO.
+
+Without a PCIe card, imx_pcie_host_exit() disables reg_pcie.  If
+onboard_usb_dev is not loaded before regulator_late_cleanup() disables
+reg_usb_hub, gpio4 29's enable count drops to zero and CTRL_SLEEP_MOCI#
+goes low, cutting power to the bridge, panel, backlight, and touchscreen.
+
+Defining a DSI_1_PWR_EN regulator-fixed node on gpio4 29 and wiring
+bridge@2c vcc-supply (and panel-lvds-bridge power-supply) to it, matching
+imx8mp-verdin-dsi-to-hdmi.dtso, keeps the rail enabled on Dahlia.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-verdin-imx=
+8mp-non-camera-overlays-ready-v2-0-2b083c472ba6@toradex.com?part=3D2
