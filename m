@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665927;
-	b=WCLg3GIDb2YxQMLEuu208Qs8rVv5kHJQ9zbHCWTrfdb2Xk14L6odXcXDcsbtfid/s/Yz
-	 YhaXF370KOUAqaBIqC8JBnC0aSE9JWLf84g4ikvrIdqf9eQy1/8UMSAKN8PmJMMoHDk7W
-	 XoCjU63OJAKeTZVkR9glwV2fWl452x8C5RzTQ6RmjWfeLStiP54WwwrBA6Si6oF2RDwc/
-	 oOkGhdzXo7nei0gyMcBKCdQV9BGTFbng8UvMEDk/QO/+qzeKfG3VV+GbhBBsKBDzWwdD0
-	 KdVwBLrQByZxUABdRc26/TuOvF6aghO9YvT/2Xh9Ph1/miJUKJzVdt0ho+KOd3iMOXA==
+	t=1796665929;
+	b=Iilvzrf6ydDvUepRkOGP212ZqgNgp0FhTHA6PeT2+ZlZVrizHdxHFThkzanK+MNzareX
+	 exff5yQw8tHcBexP5r+QnPZOrIvWBRYTK6eKdhf+2SBnZT25FtIsqZKohX9iUeKSUY7rh
+	 uYTfTh4zz+D2NSy3xLsIDZMnUHvdCKT46iUEWsqIIL0WksNgcl/FBn7vL6Wl8EZpeu7wV
+	 J3XYkoWFTdW/F8MutG8g/W1Fi1WyUvhNwDKC3mEhvwy7EXjq578yKy1JTEywdx4lZyUpn
+	 cEbwKuts9GtSPVVrY+8+94RBg6Ao8XD6Tst6o2J4K9/ax0+Qz+zlwZ7u2iBxxPhKmtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665927;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665929;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=UpPdluRTvqYxUknlGI9bva5BQY2bQ6WugoAXefCEBu8=;
-	b=BiUv6ZUvKJhXs3sDx3vdhjO/ITri4IprQS10vpvM5Y2aGEMpEIEXTZr+E2R1IQsXa1vH
-	 BB4SRTbYmJkeduUiUscyyy2x02PAW8q6MxN9m1bHOTn62TDl2kyc2mmjsrTzjNcriEGBb
-	 koVYWaz8kmQvES0mCNaVk8tFf/pxaOPCtxSl2aptI2pERdXxHzu5/J+MomChseN02s7ot
-	 ERvqcJtQpffNJ4AOcbRak1u3d9wbWTSP5iTHdB1zd+WeCeO7t1zSghxUa8xgr/ua3khHg
-	 MSraxNiyN585zSWT4RUgH0qtKtp2IrUqntc1EIOfySUbN+8uMhWdMyzgbOky5K+rW0Q==
+	bh=JmMbAru76i3/EAV08D1zHQqIy9AdABlMufjy77cw/JQ=;
+	b=qH5gYeZvah7uNhe6+X9gBCMpA2TZPQ8uwNYuBvvqg/fd0IyBITSUwBdLU39OPK4x+JlA
+	 Z4Frv+qFMmnhQ/d4bL6r2zwhnPI+T5F3n5YUafifkkBYXwZY5ddTC2O8wtBGS5cvp0U3i
+	 vBPcZAE625iy70mW2x78oJmMqcX7oNf2VQkRUZ4BwNduk2m5dFTcX1SofkzcpyOHObQfZ
+	 4CpigdDcEIdWQca/f3zp6UEFdIkZEu+TyzQ5MOwSr5PAvQ+SD23erC7JfsS1s+lrn9bJ2
+	 cyRwv+hY5nCfw6E/FXw0hVYpSsYXHaVJOZcT5m0Mc3K8IshFzzK7Yq6LrGXyWdX9c5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gqEc1k/h";
-	arc=none smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lSlVPPYO;
+	arc=none smtp.remote-ip=209.85.210.47
+Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953C4606A338
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 17:52:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 953C4606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10DE6606A680
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 17:52:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10DE6606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gqEc1k/h
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-8629fc8ad64so1869089a34.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 09:52:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lSlVPPYO
+Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-862b3938d98so1827946a34.3
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 09:52:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796665926; x=1797270726; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796665928; x=1797270728; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UpPdluRTvqYxUknlGI9bva5BQY2bQ6WugoAXefCEBu8=;
-        b=gqEc1k/hDmy4fL5+KGM9CSGLo86cY23CCBQr65jIyXWvlEcEDiovgZqgC84sGtRKKH
-         RFaxKeLQDMicwat1tB6n14YA1mrLjSUaLdO0aVVnlQLO8R1KVS+LsKEq/XgVEKVmY50+
-         IDBSB+f6z7XOyzvwfQXP27ER+c1jgQ3WFOeiV9e+iaMO+Z3Jg/VvbBVW3jNDFWlLMG7o
-         l08dBoQ295LlCfy09HMKfSFQRYwipkxjjKJAHliIYlJKWWMFif3Jr4VMy4KyRU7X0x6m
-         PBHGailjX6yJ13KauNkL1btczwHdIRky0lBxEijz8AKM8vpj8SB2poDezbxqYcR3DTPs
-         WjEA==
+        bh=JmMbAru76i3/EAV08D1zHQqIy9AdABlMufjy77cw/JQ=;
+        b=lSlVPPYOvxoZi7QxB3LyERlU98x1kEDshze4Zr4JCpzSa2asCcA3KvMJ+60kUejzl9
+         XdEUz3If6sYsLhrUH90sI7OaqVgU/Ts8gyaD1PxOR4n4fDLgyUCr3fQbbuDLlAumxazE
+         0kwRZdj6F++6QUccnIZqLHgtpLkdlHJuCGAh7sDqXzXLg/wb5Dg18TnS02U4KTzJIQxV
+         pcGUr7g3J+7C0UuHnDlBPHvwc0jdCjh3yT+72AwceXoLeOpeJpTMhpkptdhHyobVPp1K
+         l1O7f+2S2x1mHv2kdQ6V8Ox7YC1LM9LywW+r2W6rhqRNKmYSm0YH8N+J6fJwNSthM/3D
+         4Nrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796665926; x=1797270726;
+        d=1e100.net; s=20260707; t=1796665928; x=1797270728;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UpPdluRTvqYxUknlGI9bva5BQY2bQ6WugoAXefCEBu8=;
-        b=WyoflH+6eVTNpzgP4mXpsv5SogpXJmM/NWOIJU4HnjWge7owuMbhHL12WcwAICJnf1
-         X6lCDA/uCaNfCnIGzPd5Ez78SCejdsKh8ZcgizNV49r9pEneUrvnkfBfb5pgGB7N1hh6
-         giRBw20X9CQR0vlA4yVD9H8Z3LuOyRLOWAgH/aS7by0k875v/Zw+HMt4yxTHVwjMTuLu
-         rErP4DR55drX3boKywibYFvtRJTwW5yZtOWWf1xT0wXvBCx5lAYsp2MrbRSwgMZ42w8O
-         BWlGCZf7scU3VkfBhc1wYTVFznJbekGW/5/fWsB3KQqOr7vXastxTbpRkME7v6M4XaOi
-         rsoQ==
-X-Gm-Message-State: APuU4Z8m39xIzm+RSdyouZ426z9CbjoPjP0/9M9/BnrxLAUaiVVLkGvC
-	qd9MKVHKHcvXRSQZozIfkFYyRJibdyJyThBLc7Y2DKQBPu2LEY9NcosX
-X-Gm-Gg: AZFdTZfpoKg1jrQICKkJa4GC6lezkvZWTnNUyGRJ11nGLrUAL5HEAqFLewUP8LfZYn1
-	EwSElM3TAlDmExJ1LxRlEzu+s/4+bodLcEtbzYGScT2JsZrbJq1+2vgjNsr2UgskBRbBuiJe6Qd
-	QodItPZzxoAGpP1Qzjgo0Jb9F6n107r9TxtGnQbrigDoDylzlRTczX+Lj2G9nRbT6t3P80mSubq
-	kr10GY23dpl3ULGDwKsacc2izecnQtxaWc1IfS+tOeCq8NdV93A+Xs5TQ76k3w1sZ2nJ6fqvp3h
-	B7IaQ4HBuN3Rpp3/l65vOKw3cHZ9CqQUfhsG+caD/5OEWhWEuM7Qn3Cgftu1+wxxdoABloAzgbX
-	bTNUKA0lQZ4JwGmSl9BCabkKtX6SBedzBhhwHrc2GB+2OzGjoEpAMbgtUhrSV85gZp1NqA+kQFL
-	F248XMq4ndqmlzPdV5qH12syYOdntkrrKiTSgNjBpjzWojJbbB/tpQqjuvFMNbnAQlFoZa33KDV
-	TeCSqeajG9vAhmvhQK3I0jWWHFVhnAlzI4RFnS0OGwtil/tjOR9EPom+QRmXLR6sK8x5siSOCWN
-	sH9dBws6QPlo2BVcL6/dx2EQruQU3Q==
-X-Received: by 2002:a05:6830:270b:b0:844:4959:e840 with SMTP id 46e09a7af769-863f8a30082mr10763568a34.21.1796665926340;
-        Mon, 07 Dec 2026 09:52:06 -0800 (PST)
+        bh=JmMbAru76i3/EAV08D1zHQqIy9AdABlMufjy77cw/JQ=;
+        b=hB6HxwOD9YarvCX7BqxLPfNexg5GZjbxxWFvetC2zlB7faw0SD5yCvoEcG0/JQCiWI
+         FNMAeaiGAxq+p6sn9HLKxG40p0p0BrckJ9JrVI+Dik108p8ebhK1lfvRuU6T7J9UWiY2
+         oXb4hrd5glg4loRmUt+4BZXWJH1QAXtJs0wRz1qi/bckc/hG8jJ4FTFQdqYVB+2GOWvA
+         uD9B+4lYoOcsVsiQ1LbZW9kxsDoXuJuvi18PKtGhjVdVCpLJLrD3cSTewWIcKS4pYvwz
+         4scIIhKB3MSPrbATkpeyNf1PvXZgHxryQfRLprsFrNhTq8b4/khRHNl9mZlQo8WELk8l
+         /4vQ==
+X-Gm-Message-State: APuU4Z9ucyJU+2sgJoAuo+wL0EV5oTnPQvhf7GTAcWxYTMP08RCV3CzU
+	b9sy+CQgDvqiygq2CzvUTmALKGVuYnGptZKDHxnNpaHChuftSp27+xKK
+X-Gm-Gg: AZFdTZdjJPlEZ7VY8615I0vw9MXkgs2soBO9lrlJIGIhKWP7iHzQyYpfx5qpg29iDaM
+	p1ERh7ecUN/oLPQtSCx24J6dPixxeDkGT9WOsxEdegT9CjCQXVGDypXNmzJSjliXfeJmOxOiTdU
+	EYkfeBl4iJv2cCH5az7fUrNx401IaTb8SZILFEAz65WFm1kCjHTwtXy1MMG263oyKRrLCmPe2uB
+	Mohrru3HB3mJ5pQAaJB7h0frMtniLXFPytJbZZjzHX7dAMmcGmVHzfKGFFP/D+iA3J9NZ5KggJb
+	zYnb3vqIwyOinvbhg46b6npIKuB9OpTUI06CmDhhVa36VBEiiM/si5mGfnJjm+yo3unlKOmpdbE
+	r/k34L8G3aD1VHGvcNTbvX065wNfWOou8UQNg8fQlJSq8enBCLGixyhhsLRlEOrAbCMVLktxu8l
+	1d9/z+JCyNeNPccr3B6kz61UeUH5CvAkoVtAcvNT1b/HEC32Adi63xUgOrV+fZWMFJz2C8KfVlV
+	dSbis5a3x964vE2lOCosQlJnu85bEMGP3z88k6dUnB6q3zM9ZoWQNWr1oHBU5J7sLs5FA5w2SWq
+	IDL0iMgrUh2KYvEWPm8P58m+2j1opg==
+X-Received: by 2002:a05:6830:44ab:b0:862:c9e8:576e with SMTP id 46e09a7af769-863f89dda0bmr10968796a34.21.1796665928087;
+        Mon, 07 Dec 2026 09:52:08 -0800 (PST)
 Received: from neuromancer ([75.28.21.198])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313e75sm11215911a34.18.2026.12.07.09.52.05
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313e75sm11215911a34.18.2026.12.07.09.52.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:52:06 -0800 (PST)
+        Mon, 07 Dec 2026 09:52:07 -0800 (PST)
 From: Chris Morgan <macroalpha82@gmail.com>
 To: linux-rockchip@lists.infradead.org
 Cc: devicetree@vger.kernel.org,
@@ -89,11 +89,10 @@ Cc: devicetree@vger.kernel.org,
 	sre@kernel.org,
 	t.schramm@manjaro.org,
 	xsf@rock-chips.com,
-	Chris Morgan <macromorgan@hotmail.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH V6 1/3] dt-bindings: power: cw2015: add cw2215, cw2217, and cw2218
-Date: Mon,  7 Dec 2026 11:52:00 -0600
-Message-ID: <20261207175202.3423121-2-macroalpha82@gmail.com>
+	Chris Morgan <macromorgan@hotmail.com>
+Subject: [PATCH V6 3/3] arm64: dts: rockchip: Add Battery Gauge to Anbernic Vita-Pro
+Date: Mon,  7 Dec 2026 11:52:02 -0600
+Message-ID: <20261207175202.3423121-4-macroalpha82@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261207175202.3423121-1-macroalpha82@gmail.com>
 References: <20261207175202.3423121-1-macroalpha82@gmail.com>
@@ -110,97 +109,45 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Morgan <macromorgan@hotmail.com>
 
-Add bindings for the Cellwise cw2215/cw2217/cw2218 i2C interface
-battery gauge. It is similar in function to the existing cw2015 but
-with a different register layout. Each of the cw2215, cw2217 and cw2218
-only really differ in the minor specs and the hardware ID they display
-when queried. shunt-resistor-micro-ohms is a property in use for
-multiple devices so not appending a vendor prefix to it.
-
-Update the minItems and maxItems for the battery profile so that the
-cw2015 continues to have a min and max of 64, but the new hardware has
-a max of 80.
+Add support for the Cellwise cw2217 battery gauge to the Anbernic
+Vita-Pro.
 
 Signed-off-by: Chris Morgan <macromorgan@hotmail.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- .../bindings/power/supply/cw2015_battery.yaml | 41 ++++++++++++++++---
- 1 file changed, 36 insertions(+), 5 deletions(-)
+ .../rockchip/rk3576-anbernic-rg-vita-pro.dts  | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/power/supply/cw2015_battery.yaml b/Documentation/devicetree/bindings/power/supply/cw2015_battery.yaml
-index f7bde324153d..2db80287def4 100644
---- a/Documentation/devicetree/bindings/power/supply/cw2015_battery.yaml
-+++ b/Documentation/devicetree/bindings/power/supply/cw2015_battery.yaml
-@@ -14,12 +14,13 @@ description: |
-   phandle in monitored-battery. If specified the driver uses the
-   charge-full-design-microamp-hours property of the battery.
+diff --git a/arch/arm64/boot/dts/rockchip/rk3576-anbernic-rg-vita-pro.dts b/arch/arm64/boot/dts/rockchip/rk3576-anbernic-rg-vita-pro.dts
+index e66803b5399c..d4abd497f355 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3576-anbernic-rg-vita-pro.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3576-anbernic-rg-vita-pro.dts
+@@ -954,7 +954,25 @@ hym8563: rtc@51 {
+ 		wakeup-source;
+ 	};
  
--allOf:
--  - $ref: power-supply.yaml#
--
- properties:
-   compatible:
--    const: cellwise,cw2015
-+    enum:
-+      - cellwise,cw2015
-+      - cellwise,cw2215
-+      - cellwise,cw2217
-+      - cellwise,cw2218
+-	/* cellwise,cw221X battery manager at 0x64 */
++	cw2217: fuel-gauge@64 {
++		compatible = "cellwise,cw2217";
++		reg = <0x64>;
++		cellwise,battery-profile = /bits/ 8 <
++			0x5a 0x00 0x00 0x00 0x00 0x00 0x00 0x00
++			0xab 0xb5 0xae 0xc0 0xa9 0xa4 0xcf 0xaf
++			0x96 0xff 0xff 0xd7 0x9a 0x83 0x70 0x69
++			0x65 0x65 0x65 0xb8 0x81 0xd9 0xaf 0xd9
++			0xd2 0xce 0xcd 0xcb 0xca 0xc7 0xc8 0xc5
++			0xc2 0xba 0xa8 0x96 0x8a 0x85 0x7d 0x7a
++			0x7f 0x88 0x92 0x93 0x94 0xd3 0xff 0x5f
++			0x20 0x00 0xab 0x10 0x00 0x91 0x68 0x00
++			0x00 0x00 0x64 0x3c 0xa0 0x89 0x00 0x00
++			0x00 0x00 0x00 0x00 0x00 0x00 0x00 0xb2
++		>;
++		monitored-battery = <&battery>;
++		power-supplies = <&sgm41542>;
++		shunt-resistor-micro-ohms = <2000>;
++	};
+ };
  
-   reg:
-     maxItems: 1
-@@ -32,7 +33,7 @@ properties:
-       back a test report with the binary blob.
-     $ref: /schemas/types.yaml#/definitions/uint8-array
-     minItems: 64
--    maxItems: 64
-+    maxItems: 80
- 
-   cellwise,monitor-interval-ms:
-     description:
-@@ -43,12 +44,42 @@ properties:
-     minItems: 1
-     maxItems: 8 # Should be enough
- 
-+  shunt-resistor-micro-ohms:
-+    description:
-+      The value, in micro-ohms, of the shunt resistor used for sampling
-+      the battery current.
-+    minimum: 1000
-+    maximum: 50000
-+    default: 1500
-+
-   monitored-battery: true
- 
- required:
-   - compatible
-   - reg
- 
-+allOf:
-+  - $ref: power-supply.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - cellwise,cw2015
-+    then:
-+      properties:
-+        shunt-resistor-micro-ohms: false
-+
-+        cellwise,battery-profile:
-+          minItems: 64
-+          maxItems: 64
-+
-+    else:
-+      properties:
-+        cellwise,battery-profile:
-+          minItems: 80
-+          maxItems: 80
-+
- additionalProperties: false
- 
- examples:
+ &mipidcphy {
 -- 
 2.53.0
 
