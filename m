@@ -1,64 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657871;
-	b=A3RU2nY4uT/n4zuBBssBsaozYUoLgC2VHRUSY18CfjaYM2rqv+05MUR95jBtJX65jked
-	 UmJtw0wuulwyWRkkb4VAMqKohwvv0huCFu2mgkTsXoo/kQHl+iO+GCS8DJ+9sHVXRKYfI
-	 Cwdt2mUQvNxG3AnlAp5hbxnkrdMP78KXHgIOZTuzdxBdKqIUF5Jui8gxZS84oz3VEklRT
-	 EmgGvjykchq71CGrVgH0xpJGc0ot7Tz3NIbGwprspIgQ5ZlcNmprr7TZHMWRSvgLw27V7
-	 XZ0gcwMtOAlQ+/awl0SmFLu5qC1bb6Z/XrLyyM5IMMTASyEa44I7/4gthoN4eTO8UKw==
+	t=1796657916;
+	b=Vehb4fPfWCbg5fEAE+sQ8ISA2YgfsThGEvzt90QSdzdA0F0Kq0d8RNdhpB7r/GXEuinR
+	 itENjtzVC9zN8P2dvOZ37N+iG/oYHy4seiE0zbLczjBvJprgv1NfwwefUUX1tbgRL75Dg
+	 o9X3haKbDoP0moEx0bYCrIyB5IdWHI3pnCpf6QdBtGi8omhK5j9h+9ipgob4qx82Lm0eI
+	 25n8i3WxhHwJJGsfeGYqOASgWStiHgaJ7bPEM8vBh3mRnJlx1Xi/RSgOUPvkKG8oK7+Ov
+	 nH1nGD4++rYw9yC089l2b8fjQhsgZraAEmxXGpL5vCs07e3hsWDGVWxmhg0RgUe4+iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657916;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4BmUQUgTjjsZWRkFAI6Zg3Hl1Iid38M6x4PFksEEebo=;
-	b=0NpAEUO1lOh+e5Au5wkE1gqPf16XumJVZ60zNGU88koFtJwbbEPOxseZ55lsRgqXjjf+
-	 FELfVF5+qnap09ACPU9tGE313klvZXWF6PJKFsdWcartQ810Mi1hQDUGxK+2/2r32CHP2
-	 gx57K7R6BpTJcsOriu2Lc18Edcq2JwHF1vbEF0pQ087rht15E61QWS+kaSrVzHj5olffZ
-	 Yx6Vsq7qVFnxP9Cq0g60MT6H388ZTa+8MvA4CirJU+xFIatT2UP/TtNcht/pS3msMhqAm
-	 gzJuh00ymajZZlrxi1o2sNFbln5BEKXebsOLcOwt3CkrpO5Lv4F6T0QRDZcRrxAVlGQ==
+	bh=6JoJIBEDj7aFpDi4cgOtLD5gm2nkdJaVXsG0oGd7/t4=;
+	b=kq4BJryx+s9wV/lnN3UTa40snNaL5W4GVz/wY45L310vgL1xaXWxwcbmULjNHOjXEvkX
+	 85zUEBaGtI73Fl6u2YPtd5ol36HYYxBnjeQ/Q3oy8Fy5j4eTRU3Y+F9pl+Z7HtG3K3Z/U
+	 t4jak5EYYupyI1VN33ey8R2mPvra76mhnrAv+zlJ0ogJQx4QbuMKp1YuSG/PZaAMqghDe
+	 BjVq6KsmETaoTIKBKMKPZ5qfSDk1/vj6K5r2jIzegG+4tPKwN6xSD0h+eMLtzpdkIrQAP
+	 NFSniGDXeAOA5WiuOgVywSV7Vxslt0jruT5C8HJIVqfFzeiqSYUM8AEo6BHV9ugcOdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPRSdQYg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AKfCenj7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752E1606A31F;
-	Mon,  7 Dec 2026 15:37:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ABBA606A31D;
+	Mon,  7 Dec 2026 15:38:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPRSdQYg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 198071F00936;
-	Mon,  7 Dec 2026 15:37:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AKfCenj7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9D1A1F0093B;
+	Mon,  7 Dec 2026 15:38:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796657871;
-	bh=4BmUQUgTjjsZWRkFAI6Zg3Hl1Iid38M6x4PFksEEebo=;
+	s=k20260515; t=1796657916;
+	bh=6JoJIBEDj7aFpDi4cgOtLD5gm2nkdJaVXsG0oGd7/t4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lPRSdQYgH3BK15lDoC0smjbwaOvJFNjhTjPVxHj8RgPwLU6KwjhvQniPmm398X5Vj
-	 1tDX3Rfa3Zua8QVMi/+E6pzfCY+T/KhQKWL+51rc2gwCNh1LZ02u3jxBpBWyZqXEFE
-	 0gfsEtEexramRvxcQVUOsYNxNwFRSy/GSrozfs6tiZ8W1sun4afjwfGjntY8jEBlil
-	 9J6L3ueojymDuTtteJ643MKUJFEyrCTJogXb1lp32qooZdBKkXQpOcrPnTDVU/v/+I
-	 6iD55FBC7poDKWO7cO6vM+wjjx83OUH6YPRlq1XwraPVTPwuS+Ox82KrgFlAWta6qe
-	 Wt3rp/N0p4bhw==
-Date: Mon, 7 Dec 2026 09:37:49 -0600
-From: Rob Herring <robh@kernel.org>
-To: Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Sowjanya Komatineni <skomatineni@nvidia.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	b=AKfCenj7cuHu3wQsEQESRUJ2as2b8HltL2C+f+ojcK4ouX9eUrPsmaWedRy1z9yAk
+	 v/A8ieu81gDu8Ua+fJfeb0B6nIjWixJ9YuPISomvfoEhoh1HEeeBdRqrmUi86Lu5St
+	 bqHqX82hYNdQCJYyoozzx6aGOYUo7S5bNQxATRpzDSdOVJe4UTYrscjplrP84bzNK6
+	 /Kmbm0x6Wybbzu8FL2YWRImY3RknPoB4N8PBvf7zwtxAww6rVpniqHOtUt3l6+WXjG
+	 PAGBYhs71soW/GFOpU9XJEbOTgQ5nopysFYrqG9OJ9+MkjS/5QB9BENv009y8Nd4Mm
+	 mBwLfkNTQmm0A==
+Date: Mon, 7 Dec 2026 09:38:34 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Saeed Nourian <saeednourian82@gmail.com>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Heiko Stuebner <heiko@sntech.de>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	linux-media@vger.kernel.org, linux-tegra@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH v2 4/7] dt-bindings: display: tegra: Document Tegra114 CSI
-Message-ID: <20261207153749.GA474919-robh@kernel.org>
-References: <20261125112613.237333-1-clamor95@gmail.com>
- <20261125112613.237333-5-clamor95@gmail.com>
+	linux-rockchip@lists.infradead.org,
+	Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH 1/2] dt-bindings: arm: rockchip: Add Firefly AIO-3588Q
+Message-ID: <179665791359.496926.17917058263677790157.robh@kernel.org>
+References: <20261125114757.654051-1-saeednourian82@gmail.com>
+ <20261125114757.654051-2-saeednourian82@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,83 +63,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125112613.237333-5-clamor95@gmail.com>
+In-Reply-To: <20261125114757.654051-2-saeednourian82@gmail.com>
 
-On Wed, Nov 25, 2026 at 01:26:10PM +0200, Svyatoslav Ryhel wrote:
-> Add a separate compatible string for the Tegra114 CSI, as it has a
-> different programming model, uses three additional clocks, and does not
-> contain MIPI calibration logic.
+
+On Wed, 25 Nov 2026 15:17:56 +0330, Saeed Nourian wrote:
+> The AIO-3588Q is an RK3588 board from Firefly built from an iCore-3588Q
+> SoM on a carrier board. Add its compatible next to the other boards
+> based on the iCore-3588Q module.
 > 
-> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> Signed-off-by: Saeed Nourian <saeednourian82@gmail.com>
 > ---
->  .../display/tegra/nvidia,tegra20-csi.yaml     | 37 ++++++++++++++++---
->  1 file changed, 32 insertions(+), 5 deletions(-)
+>  Documentation/devicetree/bindings/arm/rockchip.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
-> diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-csi.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-csi.yaml
-> index a1aea9590769f..6296f3ab1d0ce 100644
-> --- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-csi.yaml
-> +++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-csi.yaml
-> @@ -14,6 +14,7 @@ properties:
->      enum:
->        - nvidia,tegra20-csi
->        - nvidia,tegra30-csi
-> +      - nvidia,tegra114-csi
->  
->    reg:
->      maxItems: 1
-> @@ -24,12 +25,12 @@ properties:
->        - description: module clock
->        - description: PAD A clock
->        - description: PAD B clock
-> +      - description: A/B lanes clock
-> +      - description: C/D lanes clock
-> +      - description: E lane clock
->  
->    clock-names:
-> -    items:
-> -      - const: csi
-> -      - const: csia-pad
-> -      - const: csib-pad
-> +    minItems: 3
->  
->    avdd-dsi-csi-supply:
->      description: DSI/CSI power supply. Must supply 1.2 V.
-> @@ -121,9 +122,35 @@ allOf:
->        properties:
->          clocks:
->            minItems: 3
-> +          maxItems: 3
->  
->          clock-names:
-> -          minItems: 3
-> +          items:
-> +            - const: csi
-> +            - const: csia-pad
-> +            - const: csib-pad
-> +
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - nvidia,tegra114-csi
-> +    then:
-> +      properties:
-> +        "#nvidia,mipi-calibrate-cells": false
-> +
-> +        clocks:
-> +          minItems: 6
-> +
-> +        clock-names:
-> +          items:
-> +            - const: csi
-> +            - const: csia-pad
-> +            - const: csib-pad
-> +            - const: cilab
-> +            - const: cilcd
-> +            - const: cile
 
-Keep the names defined in the top-level and just limit the number of 
-entries in the if/then schemas.
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-Rob
