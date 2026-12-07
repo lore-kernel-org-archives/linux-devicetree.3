@@ -1,47 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685988;
-	b=u6CoR3O9pEIpLPPfZ1T1bTPOOK+WeTZKmh4hTscygBAjhdjce9YDDxXMFCmZKYxeGQHQ
-	 0e11cWieGkqsIYKDKWTyZ7zvX4SAqF4sfiRmFjcGu+nqK+CHhM36wZ63dbotbSLD6bfXY
-	 DfB6qSfMoMr7Hj4GQNsaLDZCy75SPpTFCigrIWSFgPXFVUKhsdvocJpOqtDmIYwYK1D4N
-	 nBoxqk3Ppfwn7lUcHJ7VySFvbm3CoV7YgaoWbL9tIaMB58ZZod3BsYvdrjtMtfAu4FEdM
-	 S9bB8a8cah3vCRpz/qxBFyhyj/0uyv/MJf6f6n3CnfRWJ35zR0dlq+veYFKcQjvXJMQ==
+	t=1796686000;
+	b=PtEhgtFtIwGYXceS99bqJYIvhF06A4j2Agkt5sen/uf8uJO0QVtfPLmU9yoZPWjV998D
+	 qgqn2xQPXJtVnST6zCItNHS2UIXHnFnQikrThsf/psPI9nNWdx9amFccyRQUnQz133c8F
+	 M9VVvM+WM/EB5ajoiEOupoyyb0mv05DoO2LBy6hyqUn2SQAJEYxzHMzMarOXSQwd2m2gl
+	 hXvRzYZ++n1+lGbV/y0NflrhQrLHJqfpxQS6Am9pliH3mhoPiQ3XkH7xwfxrIpouA7q83
+	 FrTtyXEI+gs8c2pMo8yRfs6ut7sdM4W34lZQNC+Qd7lU+PygxIlLKUjyJ5NNqROi3Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685988;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ndugw9T/+kFxy0hOtkbMCbdCeiG2n4mEwd6HGkDC53s=;
-	b=SIz/RDXWDGi6WwlfG3IsLVNNc3rpc2ULKo+xa+Uejq5fMRNJFY94Qx6HR+ct7ILasmcj
-	 GO1DmTLtl7TItMpHWlo2KmUMDO+BKLeVXrPlFitNwo2ax6lL15sr1fxVQamDOOtUIZH0Z
-	 vb2ld+Gnb2BoZVDEThJ0PAkHJZpAlV/B6li1k1IOrKKeTsqcfNYVyy2WK7FFjM9zRfIM3
-	 1Lf24t8LBXxiyXRLqYw9FJJK6T22vjYO924uOjR4+WqJYM8Hqp/qRappPC67cPjcdGBVf
-	 l0F2Ry36leytTAmbQCjoivZyYpIgBG4JLFSj9lB0xLPkFJxDnUGiGjm692Qnp6wiLRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686000;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=8JQ+UtLzpOkpydxj7jssObJAIC2tjnESmWZ4UL7Gy7s=;
+	b=Mzy2q1a6tBHdls2C/xXjlkb1vn8otZa77mAq+tbmXWVe5rX/BnQREHZe2mN+cieKs851
+	 pIxmCSyd+54G0tbugnOjHTNykyAQAtIyYfAE0HAzqyqHibKrF/N5hCx3QTE0gXSyEf1g0
+	 tzHxx8qedjHxcDjS1t/r+51EhEQH1hEKPSZIfHLEQaidInzF6sZ3ZqlkYvx4iH+l2dYg/
+	 ZcDvL0JJn1a39HXtaRqRBGWdpLL8MZtflghFA1qBFN8dhiO6lRiovm4H/CQrIurq5XHRc
+	 T1dM3DKraia0SH/rBKofjt8IbHcdot/IDQEyPVXp9qS9o+HKQUxh4KdG4DrAGdxc/BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RaGmW4Qn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=txILAoeA;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02322606A31D;
-	Mon,  7 Dec 2026 23:26:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D671606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 23:26:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D671606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RaGmW4Qn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 497F21F0093B;
-	Mon,  7 Dec 2026 23:26:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685987;
-	bh=ndugw9T/+kFxy0hOtkbMCbdCeiG2n4mEwd6HGkDC53s=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RaGmW4QnBUG/9vuTRLlNWkKaaGEwsPN57mJfAYzAObwr9+HmwivpscS69e+uMakfH
-	 kH9kU2Nz1RxIvJ0W+fr5QLAUoNs2k09gA8LeGDupBIxesVEA6/VY52AZ0gwW52/Fux
-	 Mj0GAb93KP+J+wRs3bXEPdMJAnwHDhRQmATM198xb+bCV8FJDoj0vQ3zuea3n4GJWt
-	 ixBSVAQZWBwSnKQ/lPI5n8I9POCMjKBC5GbRSPPwAKZqKUaYj0KrfY0Fq2nhKZPYB3
-	 0DCZUoRNv3dgZ1u8AeIjPAdUaFnVg+NY+voCxpPaPrnpyM/+CQIwvvmqzfunvxAem3
-	 onJbxxejfSACQ==
-Message-ID: <153c37e0-3793-4080-a39d-1bf7f7d2360d@kernel.org>
-Date: Mon, 7 Dec 2026 23:26:22 +0000
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=txILAoeA
+Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	by cmsmtp with ESMTPS
+	id ahVUx8t9q4vCDai6Rx9L64; Mon, 07 Dec 2026 23:26:39 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ai6QxDNEh4Qrnai6RxKlWd; Mon, 07 Dec 2026 23:26:39 +0000
+X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b1740af
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=gAnH3GRIAAAA:8
+ a=fO8FA8A5T2qymeCR3noA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=8JQ+UtLzpOkpydxj7jssObJAIC2tjnESmWZ4UL7Gy7s=; b=txILAoeAwrkENUJePpU7XoDqGT
+	clz3N7gvQaGEpYmIoxCXcwPjfuvZRKjJ8spiKFST46cIr2OO58t+NPJRty9h3d7PUjDl1fk02L6Uh
+	PJC4tApq7gWenvgPvde/zWvVRQdI4AWtCH4hQtJNHkkZEQbsbocIoQScQoW6NCpy6UsXICFtZNkck
+	lSKFk5YrMHZk+jpQ/APsceeEBNLZ/xTDR27kJCp9bBzc9D2tIhVdgCWlaJCqSBVm7wOyzOCEvKzUG
+	nXltuWR33GYrCtXGGWCkKojmnxyiQemIT7uNVxhfBZWL+kq2ajwjDEMavXpyMFroTCjLAgkRX/dC5
+	CMCo4KgQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:50914 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xai6Q-00000000OVq-0pQI;
+	Tue, 08 Dec 2026 04:56:38 +0530
+Date: Mon, 7 Dec 2026 15:26:37 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Christopher de Guzman <christopher.deguzman@analog.com>
+Cc: Guenter Roeck <linux@sinkhole.paloaltonetworks.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-hwmon@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH 2/3] hwmon: (pmbus/ltc2978) Add support for LT7170L and
+ LT7171L
+Message-ID: <d6e1a17d-b815-47c8-8bce-cb1507cecc67@roeck-us.net>
+References: <20261125-ltc2978-lt7170l-lt7171l-v1-0-7b8d0d5f4266@analog.com>
+ <20261125-ltc2978-lt7170l-lt7171l-v1-2-7b8d0d5f4266@analog.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,281 +89,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] dt-bindings: media: qcom,sm8150-iris: document SM8150
- and SC8180X Iris VPU
-To: robertijtsma@gmail.com, Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: Dmitry Baryshkov <lumag@kernel.org>, linux-media@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261207-qcom-iris-sc8180x-v1-0-cea59ec42c95@gmail.com>
- <H5Aw3PDfGdDJJyZe_iUkxsynBwtLIovXTQrGexk7jlzxstZXtCgEOEfMRotr7jf1Vs9MUDHfKjC3IrTeR0HOYg==@protonmail.internalid>
- <20261207-qcom-iris-sc8180x-v1-1-cea59ec42c95@gmail.com>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <20261207-qcom-iris-sc8180x-v1-1-cea59ec42c95@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-ltc2978-lt7170l-lt7171l-v1-2-7b8d0d5f4266@analog.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xai6Q-00000000OVq-0pQI
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:50914
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 26
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfBhDi2KMf/RWh0hK2+xSTCRYUg2vREnRrs7jmu5OudWz3AXSlpIC7vUst+JPvYviJQavbATsHyD0b3dET7TXDLewvdtCcctf2OShbw6x2DcZYktosDIN
+ vQuRme1I5wQsP7KNUX9sf7BjIWi8hCKjANqwyMcfNE5w6i9egfKaOsdexQauai955fYi2WUVB6sh+R0PBxEru6iXsSJzW4oTtgf2EJ4j5qxTl04ibCmHSmEf
 
-On 07/12/2026 18:58, Robert Ijtsma via B4 Relay wrote:
-> From: Robert Ijtsma <robertijtsma@gmail.com>
+On Wed, Nov 25, 2026 at 12:47:36AM +0800, Christopher de Guzman wrote:
+> LT7170L and LT7171L are pin compatible with LT7170 and LT7171 and add
+> a pulse-skipping mode for improved light-load efficiency. The
+> pulse-skipping mode is a configuration setting only; telemetry is
+> identical.
 > 
-> Document the Qualcomm Iris 1 (VPU 1.0) video encode and decode
-> accelerator found on the SM8150 and SC8180X SoCs.
+> The L parts report the same MFR_SPECIAL_ID (0x1C1D) and IC_DEVICE_ID
+> strings as LT7170 and LT7171. Add i2c device IDs and OF compatibles
+> for them, mapped to the lt7170 and lt7171 chip types.
 > 
-> Compared to VPU 2.0 (SM8250), Iris 1 uses an ARM9 controller subsystem
-> with dedicated controller AXI (GCC_VIDEO_AXIC_CLK) and Iris AHB
-> (VIDEO_CC_IRIS_AHB_CLK) clocks alongside the MVS0 video codec slice
-> (GCC_VIDEO_AXI0_CLK and VIDEO_CC_MVS0_CORE_CLK), and is not hardware
-> cache-coherent.
-
-8250 doesn't declare dma-coherent so not a compared to.
-
-> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
-> ---
->   .../bindings/media/qcom,sm8150-iris.yaml           | 179 +++++++++++++++++++++
->   1 file changed, 179 insertions(+)
+> The i2c device IDs are also needed for DT instantiation, because the
+> client name is derived from the first compatible string.
 > 
-> diff --git a/Documentation/devicetree/bindings/media/qcom,sm8150-iris.yaml b/Documentation/devicetree/bindings/media/qcom,sm8150-iris.yaml
-> new file mode 100644
-> index 000000000000..74461407971a
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/qcom,sm8150-iris.yaml
-> @@ -0,0 +1,179 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/media/qcom,sm8150-iris.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Qualcomm SM8150 and SC8180X Iris video encoder and decoder
-> +
-> +maintainers:
-> +  - Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-> +  - Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>
+> Signed-off-by: Christopher de Guzman <christopher.deguzman@analog.com>
 
-Bit weird you should have ownership of a yaml file you upstream. By all 
-means add others but, IMO you own your upstream contrib.
+Applied.
 
-> +
-> +description:
-> +  The Iris 1 (VPU 1.0) video processing unit on Qualcomm SM8150 and SC8180X
-> +  SoCs is a video encode and decode accelerator.
-
-> +properties:
-> +  compatible:
-> +    oneOf:
-> +      - items:
-> +          - enum:
-> +              - qcom,sc8180x-iris
-> +          - const: qcom,sm8150-iris
-> +      - const: qcom,sm8150-iris
-> +
-> +  clocks:
-> +    maxItems: 5
-> +
-> +  clock-names:
-> +    items:
-> +      - const: iface
-> +      - const: iface1
-> +      - const: bus
-> +      - const: core
-> +      - const: vcodec0_core
-> +
-> +  interconnects:
-> +    maxItems: 2
-> +
-> +  interconnect-names:
-> +    items:
-> +      - const: cpu-cfg
-> +      - const: video-mem
-> +
-> +  iommus:
-> +    maxItems: 2
-> +
-> +  operating-points-v2: true
-> +  opp-table:
-> +    type: object
-> +
-> +  power-domains:
-> +    maxItems: 4
-> +
-> +  power-domain-names:
-> +    items:
-> +      - const: venus
-> +      - const: vcodec0
-> +      - const: mx
-> +      - const: mmcx
-> +
-> +  resets:
-> +    maxItems: 3
-> +
-> +  reset-names:
-> +    items:
-> +      - const: bus0
-> +      - const: bus1
-> +      - const: core
-> +
-> +required:
-> +  - compatible
-> +  - interconnects
-> +  - interconnect-names
-> +  - iommus
-> +  - power-domain-names
-> +  - resets
-> +  - reset-names
-> +
-> +allOf:
-> +  - $ref: qcom,venus-common.yaml#
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/qcom,gcc-sc8180x.h>
-> +    #include <dt-bindings/clock/qcom,videocc-sm8150.h>
-> +    #include <dt-bindings/interconnect/qcom,icc.h>
-> +    #include <dt-bindings/interconnect/qcom,sc8180x.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/power/qcom,rpmhpd.h>
-> +
-> +    video-codec@aa00000 {
-> +        compatible = "qcom,sc8180x-iris", "qcom,sm8150-iris";
-> +        reg = <0x0aa00000 0x100000>;
-> +        interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
-> +
-> +        clocks = <&gcc GCC_VIDEO_AXI0_CLK>,
-> +                 <&gcc GCC_VIDEO_AXIC_CLK>,
-> +                 <&videocc VIDEO_CC_IRIS_AHB_CLK>,
-> +                 <&videocc VIDEO_CC_MVSC_CORE_CLK>,
-> +                 <&videocc VIDEO_CC_MVS0_CORE_CLK>;
-> +        clock-names = "iface",
-> +                      "iface1",
-> +                      "bus",
-> +                      "core",
-> +                      "vcodec0_core";
-> +
-> +        iommus = <&apps_smmu 0x2300 0x0>,
-> +                 <&apps_smmu 0x2340 0x0>;
-> +
-> +        interconnects = <&gem_noc MASTER_AMPSS_M0 QCOM_ICC_TAG_ACTIVE_ONLY
-> +                         &config_noc SLAVE_VENUS_CFG QCOM_ICC_TAG_ACTIVE_ONLY>,
-> +                        <&mmss_noc MASTER_VIDEO_P0 QCOM_ICC_TAG_ALWAYS
-> +                         &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>;
-> +        interconnect-names = "cpu-cfg",
-> +                             "video-mem";
-> +
-> +        memory-region = <&video_mem>;
-> +
-> +        operating-points-v2 = <&iris_opp_table>;
-> +
-> +        power-domains = <&videocc VENUS_GDSC>,
-> +                        <&videocc VCODEC0_GDSC>,
-> +                        <&rpmhpd SC8180X_MX>,
-> +                        <&rpmhpd SC8180X_MMCX>;
-> +        power-domain-names = "venus",
-> +                             "vcodec0",
-> +                             "mx",
-> +                             "mmcx";
-> +
-> +        resets = <&gcc GCC_VIDEO_AXI0_CLK_BCR>,
-> +                 <&gcc GCC_VIDEO_AXIC_CLK_BCR>,
-> +                 <&videocc VIDEO_CC_MVSC_CORE_CLK_BCR>;
-> +        reset-names = "bus0",
-> +                      "bus1",
-> +                      "core";
-> +
-> +        iris_opp_table: opp-table {
-> +            compatible = "operating-points-v2";
-> +
-> +            opp-200000000 {
-> +                opp-hz = /bits/ 64 <200000000>;
-> +                required-opps = <&rpmhpd_opp_svs>,
-> +                                <&rpmhpd_opp_low_svs>;
-> +            };
-> +
-> +            opp-240000000 {
-> +                opp-hz = /bits/ 64 <240000000>;
-> +                required-opps = <&rpmhpd_opp_svs>,
-> +                                <&rpmhpd_opp_low_svs>;
-> +            };
-> +
-> +            opp-338000000 {
-> +                opp-hz = /bits/ 64 <338000000>;
-> +                required-opps = <&rpmhpd_opp_svs>,
-> +                                <&rpmhpd_opp_svs>;
-> +            };
-> +
-> +            opp-365000000 {
-> +                opp-hz = /bits/ 64 <365000000>;
-> +                required-opps = <&rpmhpd_opp_svs_l1>,
-> +                                <&rpmhpd_opp_svs_l1>;
-> +            };
-> +
-> +            opp-444000000 {
-> +                opp-hz = /bits/ 64 <444000000>;
-> +                required-opps = <&rpmhpd_opp_svs_l1>,
-> +                                <&rpmhpd_opp_nom>;
-> +            };
-> +
-> +            opp-533000000 {
-> +                opp-hz = /bits/ 64 <533000000>;
-> +                required-opps = <&rpmhpd_opp_nom>,
-> +                                <&rpmhpd_opp_turbo>;
-> +            };
-> +        };
-> +    };
-> 
-> --
-> 2.56.1
-
+Thanks,
+Guenter
