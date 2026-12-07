@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651774;
-	b=RGiE4LoQdgbbK5hSTt5H7+sCN7BwXWunyyd06z74/W7lYld9SZK++a8LOYzgz8LYpy2f
-	 D2xVVcIjBIn4Sp5vMAiFaceA94g3C0p+ZgcgquqWsOGQCNEyc8IxOxe2TLWpJylg//XMD
-	 5J/Ps2qjgsFFBmZ9edb/+1fG4M+FFmhYNH1aamXP+s7llUmsraTYRRQHR5btcEOe5YLst
-	 3CdGu3cs4VM1ADqowoTqkwyYMHvn7dU9NObEkefZfqxWEUXRQmVc9HXg52gPPutn7+8CM
-	 G3aVgBEipUaOM9XLk6QhgH0YfcGcZjBvVJJlc56iWBdk/ni3bmG+oLEd51aHA9vZqhg==
+	t=1796651776;
+	b=0URRgHGwsgHE6A2ML5pQN8fEDYG+4i6twp50goxvRNHsK3XwskVOJ50ApTGXn8DrUEjV
+	 30EmQYpT/63V5CVevUadmHzkQH3hU41Mf4/CjSyouCDh3fXttTJACt1N4UHOLpt4mhVP0
+	 m6wNxJAK9In3rGo9AV+VMHmnoPM2n6cKDGDQqlyp0rWFDJNw8AqW1HhG/1reL/oj+izOn
+	 oHwgh7G+DSWGYN55YboLcWL+QUabD6GVrDjfMUgJHeMpmS34uLelMUJoWMlPFUgg/cOuK
+	 MuZEqyDFKk9dmpXAD/jNoZRQ67CfUGhRPs6Oztx77n+A/yCSz/GePZgwn26vkH5/HbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651774;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qKIVKU3ptaJa40cEGPd9z2ez8bAjjhWRMOGcjsxIbNY=;
-	b=md5hInPV4ovWiaD8XZQHzVVu7lQ3HSstxwAuY6P/6+XVfVrxfx05iBTrcRgcX8JuEf2w
-	 1zrL6spavWGK2wRjZE5vH3J+ZAR0MqVD/+x1N3FXQFFwaeqYWY63ENAqTKLt6wwyJaqx8
-	 ciCBz1eyngHsQVOmTJspB8GKIuoKF1vDl8fRL0QHnr9d+hyskuJwUoYgs9IVLfqCp8o1P
-	 E+VSpsCcYaKh6ME/9FQk3MuKxphtBGDye0dz/hsbU9I7IuByzP/vfBiaHhlb/Jt2S1+zS
-	 TBOozVb/0X6FsHgLeeys/9zAmS9yciuZLjeUZ5dqXu3yWvZXt/mRUkSUzO5+Xs3Vw8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651776;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ZNX5OyIjnfKgLTbF6S6r+NXNzRTrk7fdNrCpO/7W124=;
+	b=YjKRkcUHaJOCd2pB83MH4qrnQoA1jE6No4DP8i1xatgapk0DXwrfub+RQTdWRie/8yoO
+	 TG9NtNxMz5uE9QIKr9sOUi1tSgje0tT+A+1+OE+ci61ZS5fOxYUrtkk7GNl6axA+QdqPf
+	 yC7RVsyUGQQPg6y9e288pnjnLs4sRWCs4Y4w9/XWXQ438vVs9JDSgdi2Osv+0rXeHTRXt
+	 H7umww4TwR9KUYWSHlXLAG7K5EuCjxeYD6B7kgbI7Mfxzq74yAFmvoYruBNHfQQ6TcBT6
+	 Tpc6d4CZzXmxIYqbLD7eWeP9ZmQJWZPwh2msRfQX+tjd2nxP2hFwiA7EcRCjbCGEEkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVQtwtW1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyu4aqac;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A75A606A339;
-	Mon,  7 Dec 2026 13:56:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB95606A683;
+	Mon,  7 Dec 2026 13:56:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVQtwtW1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A11101F00936;
-	Mon,  7 Dec 2026 13:56:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyu4aqac
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A8FA1F00A14;
+	Mon,  7 Dec 2026 13:56:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651773;
-	bh=qKIVKU3ptaJa40cEGPd9z2ez8bAjjhWRMOGcjsxIbNY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IVQtwtW1ogzjMV/cRxdHVOJ2Gld98e2WUIAYdmeVGNSX6wlr0Vwobu9XZxpkx+IeQ
-	 6SiQwsjN8Wq0Ql/b34T6kqITBCNeAw1hfAocBz4fsOa72K8NW9R4mVSJb6/Q1FMTTL
-	 2cNM6Yno5odEDC7NZXyRssxP8yNwuwOf/o3WhtMxm9jl9sN0ULcGLYkqxaYwRTMwaB
-	 e/HBQIdVIUx6Yo+3mPEhUc126xc35wJO4jHKKIh7Xqhb2Lj+LrUWHP3+nii0fHjG4F
-	 187ceopgYc/eNdbuXf0xdE3y5CaJLdqEDFP51ACK/uStorOq5x7uGBqJwKYWC0gxE6
-	 tfP6LrGYoqTSw==
-Date: Mon, 7 Dec 2026 07:56:11 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, Felipe Balbi <balbi@kernel.org>,
-	phone-devel@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH v2] dt-bindings: usb: snps,dwc3-common: Document
- usb-psy-name
-Message-ID: <179665177135.3691895.10476965499420000130.robh@kernel.org>
-References: <20261123-vantage-dwc3-v2-1-2e741a834411@yahoo.com>
+	s=k20260515; t=1796651776;
+	bh=ZNX5OyIjnfKgLTbF6S6r+NXNzRTrk7fdNrCpO/7W124=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fyu4aqacZj79cNi8JN7qs1KvfzAuOSmotYHssy62C1O0kEFAeNxgN3gSqwVJaoZXY
+	 mytzc5q1hi/0UWkom1HZS5MvxZVT8dcq9KmZ+PA8g4TjUrOUZM7l7Az3jEckNgbmVs
+	 z+amZM8obHlreARtJma9Or2RE6qknMMWziUVikmXihsF60bCyTpqWFxT4R2MHSIvrD
+	 19xvib+emFez7E2ftsxY94UuKkW+BUyXlroiegwLL+q5nrgPvPySDgR2Fn5vpmhaQ+
+	 /jpJbiZMH9kqLrrXa+EXyK7Lm+sQfD/hRwz9yLkgLA19EishB9XLxzvn3BCstLHq+1
+	 dOkoaP2cuCTtg==
+Message-ID: <sashiko-outbox-254182@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 5/8] HID: apple: Add support for DockChannel HID
+ keyboards
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Michael Reeves" <michael.reeves077@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-5-5981a5a9700d@gmail.com>
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-5-5981a5a9700d@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 13:56:15 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,47 +60,101 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123-vantage-dwc3-v2-1-2e741a834411@yahoo.com>
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] HID: apple: HID-BPF rdesc fixup wipes
+  HID_GROUP_APPLE_DOCKCHANNEL
+- [Low] HID: apple: undocumented hid_info() rewrite in
+  apple_input_configured()
+--
 
-On Mon, 23 Nov 2026 00:50:18 +0530, Venkat Yadlapati wrote:
-> The dwc3 driver reads usb-psy-name since commit 6f0764b5adea ("usb: dwc3:
-> add a power supply for current control") to tell a power supply the
-> current the USB host grants, but the property was never documented.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
-> The dwc3 driver has read usb-psy-name for a long time, but the property
-> was never documented. The Motorola Signature uses it to tell the
-> qcom_battmgr USB power supply the current the host grants.
-> 
-> Checked with dt_binding_check and with dtbs_check on the Motorola
-> Signature devicetree, which sets the property.
-> 
-> I used an LLM (Claude) to help write this patch and its commit message.
-> I reviewed it.
-> ---
-> Changes in v2:
-> - Drop the Assisted-by trailers and the LLM notes from the commit
->   messages, the LLM use is stated in this cover letter.
-> - Move usb-psy-name after phy-names, it split the phys/phy-names pair
->   (Sashiko).
-> - Sashiko also asked whether a power supply name belongs in the binding
->   rather than a phandle. The property is not new: dwc3 has read it since
->   commit 6f0764b5adea ("usb: dwc3: add a power supply for current
->   control") and this only documents it. A phandle based description
->   would need a new dwc3 interface; I am happy to do that instead if it
->   is preferred. Its other point, that qcom_battmgr cannot take the
->   limit, no longer holds since commit be5e7367bceb ("power: supply:
->   qcom_battmgr: Allow setting the USB input current limit").
-> - Link to v1: https://patch.msgid.link/20261116-vantage-dwc3-v1-1-6abb5a3277f0@yahoo.com
-> ---
->  Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
+commit f6172fb2a0434f35ecb7bbc5b17a9ad71f258675
+Author: Michael Reeves <michael.reeves077@gmail.com>
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+HID: apple: Add support for DockChannel HID keyboards
 
+This commit adds HID_GROUP_APPLE_DOCKCHANNEL, matches host-bus
+DockChannel keyboards in hid-apple with the modern Magic Keyboard Fn-key
+table, and rewords the Fn-key-disabled log message in
+apple_input_configured().
+
+> diff --git a/drivers/hid/hid-apple.c b/drivers/hid/hid-apple.c
+> index a1e4372d904df..a4a635291d11f 100644
+> --- a/drivers/hid/hid-apple.c
+> +++ b/drivers/hid/hid-apple.c
+
+[ ... ]
+
+> @@ -772,7 +782,7 @@ static int apple_input_configured(struct hid_device *=
+hdev,
+>  	struct apple_sc *asc =3D hid_get_drvdata(hdev);
+> =20
+>  	if (((asc->quirks & APPLE_HAS_FN) && !asc->fn_found) || apple_is_omoton=
+_kb066(hdev)) {
+> -		hid_info(hdev, "Fn key not found (Apple Wireless Keyboard clone?), dis=
+abling Fn key handling\n");
+> +		hid_info(hdev, "Disabling function quirk for device without function k=
+ey\n");
+>  		asc->quirks &=3D ~APPLE_HAS_FN;
+>  	}
+
+[Severity: Low]
+Why is this hid_info() message being changed here?  The commit message
+doesn't mention or explain the rewording.
+
+The same check also matches apple_is_omoton_kb066(hdev), which per
+221cea1003d8 ("HID: apple: disable Fn key handling on the Omoton KB066")
+has a physical Fn key handled in firmware rather than lacking one, so
+"device without function key" is misleading for that keyboard and drops
+the clone hint.
+
+[ ... ]
+
+> @@ -1251,6 +1261,9 @@ static const struct hid_device_id apple_devices[] =
+=3D {
+>  		.driver_data =3D APPLE_HAS_FN | APPLE_ISO_TILDE_QUIRK },
+>  	{ HID_USB_DEVICE(USB_VENDOR_ID_APPLE, USB_DEVICE_ID_APPLE_TOUCHBAR_BACK=
+LIGHT),
+>  		.driver_data =3D APPLE_MAGIC_BACKLIGHT },
+> +	{ HID_DEVICE(BUS_HOST, HID_GROUP_APPLE_DOCKCHANNEL,
+> +		     HID_ANY_ID, HID_ANY_ID),
+> +		.driver_data =3D APPLE_HAS_FN | APPLE_ISO_TILDE_QUIRK },
+> =20
+>  	{ }
+>  };
+
+[Severity: Medium]
+Will attaching a HID-BPF rdesc_fixup program permanently unbind hid-apple
+from DockChannel keyboards?
+
+When a HID-BPF program modifies the report descriptor, hid_bpf_reconnect()
+triggers device_reprobe() and __hid_device_probe() resets hdev->group
+before matching the driver:
+
+drivers/hid/hid-core.c:__hid_device_probe() {
+    ...
+		if (original_rdesc !=3D hdev->bpf_rdesc) {
+			hdev->group =3D 0;
+			hid_set_group(hdev);
+		}
+	}
+
+	if (!hid_check_device_match(hdev, hdrv, &id))
+		return -ENODEV;
+    ...
+}
+
+hid_set_group() calls hid_scan_report(), which resets hdev->group to
+HID_GROUP_GENERIC because it cannot reconstruct transport-assigned vendor
+groups like HID_GROUP_APPLE_DOCKCHANNEL.  hid_check_device_match() then
+rejects hid-apple with -ENODEV, falling back to hid-generic.
+
+The keyboard then loses Fn-key translation and ISO tilde handling, and
+detaching the HID-BPF program re-runs hid_scan_report(), leaving
+hdev->group stuck at HID_GROUP_GENERIC until the DockChannel device is
+re-probed or the system reboots.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-b4-apple-m=
+tp-keyboard-v6-0-5981a5a9700d@gmail.com?part=3D5
