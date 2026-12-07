@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635122;
-	b=dcoZsMrKvC2lW0bOPy9/cKMVGYr8LOW6Ct83Gl6MrsJvMUlsekc9VrPWPrQZMd8ZO7g2
-	 g0qx1qzkUTVsUBc/sGCe5R3vL/ZJOopjNFLbZJRv4ZMQuv14f4DcN3mrk5yzs3JWqRgoD
-	 5E+k45c2ImyLDOmzSrS3Q9M0yay4U2edpaaGjYjBUccWPlMqDNhRyWzPh2nBq1d2Jp6dW
-	 3uvBPVfWvDVimazf8Cp+5T0R/CrTJ3DkWmoH6w9vrUM+26YD2WmwccRCaIAC4Gr6bbF0E
-	 irPFquiVmX5cZQI8Wb6/wpiXSCcSAPK6kq1+T3ZYufzFUGod+4dKbiin07eifVO0KYg==
+	t=1796635218;
+	b=Ma7Zl9UY0NbjphTeDoWjyGyy2/CXudq0npVwLtnEWpMCk1wmiH9lKfuysmY86802taOx
+	 zHjw8yzeWmJBflHDhxPXSBXw3ioCzpqbuOVWyQmBMLXuuI/yb+VozlDsFF54uNIzvhemu
+	 OBQy4xWbg+7rtwUwbUh08gmpHWf7c5BBWKLywRdeX9PWZg5lVpTCuryI7j4TN+OePXZoa
+	 NiHPVVQzxfjHxttjWbZpuiYAINLOz7ii+wNrnbzz3uC2+yOLiLL4p19EDHI6J7o5mGyZq
+	 pb2N3fKNfyr3rtlyFH4aL0TeBzpkbJKRdwuUVEolMbyCd7oeDuqTmsrIhG2Rqwmbbnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635122;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=XEaGDs1znSC/cUHdSfdqtt/VAlWP410r38/st35hbzg=;
-	b=QL/Imdfrm4XaVRy5kNyzwB3Sb97VY59yHGEpbGEEdPAqBuzpeRGVFlHLhVZUUMthLsvU
-	 CnYg8gxIlVcOuey55QKFgBeerPM5/SZ/5n/c/sxs4mMboFaO6XQwpm14tLe109POeeuye
-	 5c93rZYQUbdzYn8Y503wwkUwvge2WLFxGR8Lo6XofixP/WEmdf26ce9Oon0i+kC7tZAtP
-	 KaVRRzi9OdKIcFjIRd3vLfX9JUkxScEouNYcbqk+Zc5D9Gpuy2G/uSgi6Euvs3MJJJ6K9
-	 olT1JTSlj2bjRLUvhiHEJf2N9uwipZMi/xKK3b2lBewAC+lGHYWKZBVC4OuUyfgkrXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635218;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+AGBjcI7JOfkMu7ju4Mw6ro2QEP7hsXHCBtnsrZoRzI=;
+	b=jQ+tTMk21IftGnLk6J3qtulAQ+fQpHIfWXBu56iGraCbLsPISnWk/CvqDFarbsTXavNA
+	 xh98Qm7DIgy4+50MnBH6j/igYnmAliuo0pWHC8cCYxltRgcaE3uk6pDFbQ8NtvQbdd2TU
+	 y0/x3v/uOo9VDsI4fHGLkOBnPl5rkEJxAdH66MRTm5tvKOZdGdbKAXWxCESbx2DaT57q6
+	 ial++jcKy8nIZX4Qvsss9pxF9xjIQ3LfTgqRsB/6wZggC1+s25lBcPZfmdKwltyC3yxLc
+	 EhM82sCpRqbLUT4Hq3kbczyV9POC3zKnE2pt04guc/QT/qZ2seOn3yUWyCDTW3hBL8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MVhBoJ8F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=packett.cool;
+	spf=pass smtp.mailfrom=packett.cool;
+	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=KITbOrbh;
+	arc=none smtp.remote-ip=95.215.58.9
+Received: from mta1.migadu.com (out-9.mta1.migadu.com [95.215.58.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C0F8606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:18:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00324606A31F
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:20:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00324606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=packett.cool
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=packett.cool
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MVhBoJ8F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAD751F00A10;
-	Mon,  7 Dec 2026 09:18:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796635121;
-	bh=XEaGDs1znSC/cUHdSfdqtt/VAlWP410r38/st35hbzg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MVhBoJ8FJ0GM+QRQxn7BmWFLgm3Wx8Fy5rzqNcomz5TlqcOqsFjn+/aQt/LK684uK
-	 8u1dRoZclCfUqiHYPWPu7SOL3nVm3GToC2/rTikQ3Oh9mB7OQf4AdLeSAclC/A7n+F
-	 gWMfWkQtzQMvJyRocgGPl1+s2LYdGHJeOP4RX0bQ+N5zvCpYsn1NTAcBARSoHm8kz3
-	 u7ghDSt9N/PviYdYnb2RhSzhwIT/n4xsKMFHGUAYLr5z/dHcxYvyI8XpGPtdcBlgDQ
-	 PPdPhCwVu7Ro8cHe42hQT8WK0TMFIyLUGLNj3BupGsOOsqvrBoD1QNzw6nKZ5rNUwM
-	 hguxI8Unx97Ow==
-Message-ID: <sashiko-outbox-253680@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dt-bindings: remoteproc: ti,k3-r5f-rproc: Clarify AM64x
- Single-CPU mode requirements
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hari Nagalla" <hnagalla@ti.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207091133.2114692-1-hnagalla@ti.com>
-References: <20261207091133.2114692-1-hnagalla@ti.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 09:18:41 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=KITbOrbh
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=KEl8KL/Tz1inxRhzX1ElgnKVbPfGcI9QPS7KaAaiS2I=;
+ c=simple/simple; d=packett.cool;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796635216; v=1; x=1797240016;
+ b=KITbOrbhqIoUzGXDhub1WmRe/9696rvScB/AncU6IKVg06Fv21ugNNLzfU3xC/0PBk72WGGx
+ K4Xs2G7HCV6+EONydAOmutMLHKaxmT3deA/lfkKyeR4KSdALIDeGPfSJBxBIMPDKhV+jL+6qZGb
+ T0qaorbD+eJeI9pcL1oRDUFR9pDjL2LyVOz6AdeVFOLZ7qjUl0MjP3vgCRAZB7RvHEfMpFMwuZH
+ jQ2XygoNGD5DXlwb+R6r5vnnJkyX2UpyCSRFrutvoJXMQv56MrAjXmWgUsWMe1VYBQPDugjx7xv
+ HBx0Z2+BP2Z9E92J5D+fgYCWqwpn4p2xnYl9nGBVIMlLg==
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a1cd58189c84564b;
+	Mon, 07 Dec 2026 09:20:15 +0000
+X-Mizu-Trace-ID: a1cd58189c84564b
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <24644524-68c3-45f1-82ac-2a3249c907a4@packett.cool>
+Date: Mon, 7 Dec 2026 06:20:07 -0300
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,54 +59,61 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] arm64: dts: qcom: sm8150: Add BWMON nodes
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261207090656.158494-1-val@packett.cool>
+ <20261207090656.158494-3-val@packett.cool> <sashiko-outbox-253678@kernel.org>
+Content-Language: en-US
+From: Val Packett <val@packett.cool>
+In-Reply-To: <sashiko-outbox-253678@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: remoteproc: ti,k3-r5f-rproc: comment omits
-  memory-region-names
---
 
-commit 79b3a96b5b481aca2cab5e08af36758c9a11088f
-Author: Hari Nagalla <hnagalla@ti.com>
+On 12/7/26 6:18 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] arm64: dts: qcom: sm8150: BWMON nodes placed out of unit-address
+>    order
+> --
+>
+> commit fc1b58fd233b1075f455fd223004ac5435525995
+> Author: Val Packett <val@packett.cool>
+>
+> arm64: dts: qcom: sm8150: Add BWMON nodes
+>
+> This commit adds the CPU and LLCC bandwidth monitor nodes and their OPP
+> tables to sm8150.dtsi.
+>
+>> diff --git a/arch/arm64/boot/dts/qcom/sm8150.dtsi b/arch/arm64/boot/dts/qcom/sm8150.dtsi
+>> index cef84fc3da3e1..78f428ce74ff1 100644
+>> --- a/arch/arm64/boot/dts/qcom/sm8150.dtsi
+>> +++ b/arch/arm64/boot/dts/qcom/sm8150.dtsi
+>> @@ -1831,6 +1831,106 @@ mmss_noc: interconnect@1740000 {
+>>   			qcom,bcm-voters = <&apps_bcm_voter>;
+>>   		};
+>>   
+>> +		pmu@90b6400 {
+>> +			compatible = "qcom,sm8150-cpu-bwmon", "qcom,sdm845-bwmon";
+>> +			reg = <0 0x090b6400 0 0x600>;
+> [ ... ]
+>
+>> +		pmu@90cd000 {
+>> +			compatible = "qcom,sm8150-llcc-bwmon", "qcom,sc7280-llcc-bwmon";
+>> +			reg = <0 0x090cd000 0 0x1000>;
+> [Severity: Low]
+> Should pmu@90b6400 and pmu@90cd000 be placed in ascending unit-address order
+> before dc_noc: interconnect@9160000?
+>
+> Documentation/devicetree/bindings/dts-coding-style.rst specifies ordering
+> child nodes by ascending unit address.  Although
+> system-cache-controller@9200000 is already out of order here, moving the new
+> nodes after sdhc_2: mmc@8804000 keeps them in the 0x09xxxxxx region of soc@0.
 
-dt-bindings: remoteproc: ti,k3-r5f-rproc: Clarify AM64x Single-CPU mode req=
-uirements
+Yeah I "glued" it exactly behind system-cache-controller@9200000..
 
-This commit updates a comment in the TI K3 R5F remoteproc binding to docume=
-nt
-the mboxes and memory-region requirements for AM64x Single-CPU mode on R5F
-Core0 and Core1.
+Hard to decide what's "better" when existing order is messed up.
 
-> diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-r5f-rproc=
-.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml
-> index 14e6b2f817b31..49012e50ab2ca 100644
-> --- a/Documentation/devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml
-> +++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml
-> @@ -140,9 +140,10 @@ patternProperties:
->            Should contain the name of the default firmware image
->            file located on the firmware search path
-> =20
-> -# The following properties are mandatory for R5F Core0 in both LockStep =
-and Split
-> -# modes, and are mandatory for R5F Core1 _only_ in Split mode. They are =
-unused for
-> -# R5F Core1 in LockStep mode:
-> +# The mboxes and memory-region properties are mandatory for R5F Core0 in=
- LockStep,
-> +# Split, and Single-CPU modes. The mboxes and memory-region properties a=
-re mandatory
-> +# for R5F Core1 _only_ in Split mode. They are unused for R5F Core1 in L=
-ockStep and
-> +# single-CPU mode.
-
-[Severity: Low]
-Should this comment also cover memory-region-names?
-
-memory-region-names is defined in the same section before the optional
-properties, and the schema requires it whenever memory-region is present.
-Keeping "The following properties" or listing memory-region-names would keep
-the comment consistent with the schema.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207091133.2114=
-692-1-hnagalla@ti.com?part=3D1
