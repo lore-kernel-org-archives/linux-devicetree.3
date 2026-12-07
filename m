@@ -1,78 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658794;
-	b=SI9C7ERP82xxLU8Np/4wv+nN8q/RLO97wQok59OHeO5heUgKEUIIvkvfetqBmE9LavUi
-	 /65pttSUBrgDTWmx6ERzdS8CkDdKNCEMIOMSC7ChnGC/BYjQVQsi8JkXZaoj5+fzAbCKm
-	 8d4VxF7VcP8QftKAFECtuI//G8J1fxKYrSfdcrjU7/Hh1akfFqqL+/hHr2teN/aE2QI8K
-	 ShcxIIZIMhKTmUCG9tlOeaFSQdSfrHSARRFzUhttEHygh41R05KghC6R2FjfEPyMgvO+L
-	 jNGipohZNS91K0bA2cNSQ+wEBJ+DQSmuGiyR9hjBrcgUosfE5D9mrqzcPqG4NvUol1g==
+	t=1796658844;
+	b=0c+CY+eMeou7SOEHsP8yCMsPTlCdu8geEssSIjWF5zefuHvtm35+wMirJmlIKeFqhDAF
+	 vQHuM09iJxG+v+GoksuIkPZkc+WhEiXkTv12vPjUlJDr7guTKwztD20k1Bj2Y354VcCg7
+	 bjCY21MNC5R/rgX+hr6XeoAVL/9vtoWF+IdoAV7bJYNgP+om5ODmJ8mI9JL7g8cdnjDRR
+	 hbDVwKsQHBneDNa69otIw2ElveIjRHjrWGqzrB8n6Ym0Cw0EnqMm73Touc7lVTEgtABdW
+	 UmAz8+CeLMfwSVKsttjFmJpjf4+kcZaRiP3aHhViWpDCdjl3dkdxkgcJ16hxTHyD28A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658844;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=GbLV2jLBE0UJ3xUJsjickskgbpeLegpyfd2zctZ0bfY=;
-	b=KEHNKfhrmDTcVR/NtxsCCmFwIdOoMhh8NlsUZQm/49U/uRAiZJBcxV3/gqmrVH4iHcNF
-	 pqN1MKSRBzpT9STXifduqfxArfSNqfg3UWxdHwg2OJ4wa9lkJgoetZqUX9wDlkCqBVpCF
-	 H2+Z5vFe8BZv+v6CQ3Hj/zDm9T9695e0xpFv2n04VoqsQeD398JzWQozFYJEFJBjO0Uzk
-	 JpyBWi2Glyx03idjvoPBjamKL7/mLLW1WVmMrPgSKU8rRlWyAeMhP3zIhH/N7ZmLJkaip
-	 DZYRzeLjPwOmloV091Okxih3NSlgvR92k0DlA5PofHY5PqUwlquv8bjt6AYgGXxvbQg==
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=bo5cKuKSmrPkLbWzCDHtL+Gc1MTHgLiZ3yLyuNuG8gE=;
+	b=McOmMdj+OWRy53N7+XgsXw79fY331z7ItI1MXnI9F8FIAs2WhdUH4UJE2m80aHQWlVG2
+	 VfWf2NJIg0KHIECkl5frugUC+Cx4hH5YKKEau5G0lhB1yIXc0yfazpUlaOY1OFPpWjZZI
+	 an22MQIkl2JRse+MsEREcbd7OVJS0+g/hKuSMXiVGDAIfR9a88/EaLCe6veSu2rk5TUSE
+	 rYOuDCoSBaDgNVhuxwomqEKBfQa2B/7OUI/7/NUUMaK8Kws5+7jD3lOzKqakVA5hJnMVJ
+	 aIH11MZg+j9m3aIqC8B6J1cuNeCoc6H7ryqDalDbXFxNqXC8l4G3B2LDT/Cgca369Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="h/7O016C";
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TlXbq17v;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD0D2606A31F
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 15:53:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD0D2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB27A606A31F;
+	Mon,  7 Dec 2026 15:54:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB27A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=h/7O016C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796658793; x=1828194793;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=xbrZipwmbGW1pMbmQjciXw0d6XF0BuNJdBBP9TBdf5M=;
-  b=h/7O016C8qRY8hJXWUF2gOfT/+UzSUcc0HvTo5K1cX5kgrU4vnbOrjT6
-   uZsQkEHw5sm4uRUPNRMnDxdZPeoW11lyD2VWts+8vRI2VxR9h9nhE/1cL
-   OfwrtM436EiIgSKEUGDYELwkFUpKDJKu4uqEUbv80jJQOl1t3ZUWkxRLy
-   qz61X7ffibHB8mQIGkqAOHshK/b2hx3xc9vViuVUltkE82LNoIGP+NhQ1
-   3Bs3nzM46TXRQaukCvrPQvRYxS4UQnQo8kqdF+1kq2WKESn7BRgkzmgG0
-   z33XmQ6TO/wYTYoMQq5gNpQtWY5Z8ZZz+cKato2BAhFSmfPGESLUOW1+A
-   A==;
-X-CSE-ConnectionGUID: MuNuxQB+Q5SgA9NwPd5csQ==
-X-CSE-MsgGUID: GUD1NMN5SwOINStzkPMaaA==
-X-IronPort-AV: E=Sophos;i="6.29,84,1794898800"; 
-   d="scan'208";a="234587613"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 07 Dec 2026 08:53:12 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
- chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Mon, 7 Dec 2026 08:53:12 -0700
-Received: from jamie-dev.microchip.com (10.10.85.11) by
- chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Mon, 7 Dec 2026 08:53:10 -0700
-From: Jamie Gibbons <jamie.gibbons@microchip.com>
-To: Conor Dooley <conor.dooley@microchip.com>
-CC: Valentina Fernandez <valentina.fernandezalanis@microchip.com>, "Daire
- McNamara" <daire.mcnamara@microchip.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>, <linux-riscv@lists.infradead.org>,
-	<devicetree@vger.kernel.org>
-Subject: [linux][PATCH] riscv: dts: microchip: update SEV kit memory map
-Date: Mon, 7 Dec 2026 16:00:40 +0000
-Message-ID: <20261207160040.115319-1-jamie.gibbons@microchip.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TlXbq17v
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796658844; x=1828194844;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=bo5cKuKSmrPkLbWzCDHtL+Gc1MTHgLiZ3yLyuNuG8gE=;
+  b=TlXbq17vRqovppTpXgcP74xXqn+5IpewaMVMbnEHp+LqnXkYgCu2eL+6
+   YnIPLvNYCFDFMJuppTb4m2eOKHpkEcUZD8nVL1QGZrFK7e4bIcbCXSU60
+   mgJ0oa9LAOVBtooVMUIY+MLY3AIDk2elcTrHRZbGl/8ID2MZgcyj60dVW
+   k/JEY/Q8EXjtXfsh5QsDD1DmR54dRLFSDeQmCLW2094IXoCJWGIFtohJL
+   J8SgXw7oIA5+Ec2pMmrngIcHRYnxT6rlFBLWrg4Ljq/SPRTpfJZievnrd
+   J8pX+l3Fl4OtHnI4AJNSIG2w9+YgxwAIxYjlKWfNSZxOHln9SQmAv5AP/
+   Q==;
+X-CSE-ConnectionGUID: EyGb3XQ1QY+cDLPTiiTFog==
+X-CSE-MsgGUID: dAhNfUfjSiOmKZOpr83gJA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5499321"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5499321"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:54:04 -0800
+X-CSE-ConnectionGUID: PFg8c9izTKq08pAU5mZ+Pw==
+X-CSE-MsgGUID: EQEr30jJRLydRlpBcZBnsQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14787625"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:53:56 -0800
+Date: Mon, 7 Dec 2026 17:53:53 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: r4nd3l8888@gmail.com
+Cc: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Lee Jones <lee@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-input@vger.kernel.org, mfd@lists.linux.dev,
+	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
+	Alex Bee <knaerzche@gmail.com>
+Subject: Re: [PATCH v8 08/10] power: axp20x_battery: Estimate AXP192 capacity
+ from the OCV table
+Message-ID: <axbWkYvJCZeyCjp2@ashevche-desk.local>
+References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
+ <20261207-axp192-v8-8-26fc6a4890b4@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,71 +92,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+In-Reply-To: <20261207-axp192-v8-8-26fc6a4890b4@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-The DTS carries an outdated memory layout including a single memory node
-(ddrc_cache at 0x1000000000). Replace this with the current layout as
-described below.
-Describe the SEV kit's cached DDR as separate low and high memory
-regions, replacing the previous high-memory range.
-Remove the obsolete fabric buffer shared-DMA-pool reservations and
-reserve the 4 MiB HSS payload area at 0xbfc00000 with no-map so Linux
-does not use it as normal memory.
+On Mon, Dec 07, 2026 at 01:39:28PM +0100, Molnár Máté via B4 Relay wrote:
+> 
+> The AXP192 has no fuel gauge, so the driver does not report a capacity
+> at all. Userspace then has no idea how full the battery is: UPower, for
+> example, reads 0% and powers the device off as soon as the battery
+> reports discharging.
+> 
+> Use the OCV table of the monitored battery, when one is given, to
+> estimate the capacity from the battery voltage. The voltage is corrected
+> for the drop across the battery's internal resistance when the battery
+> info has it. The battery info comes from the power supply core, which
+> keeps it for the lifetime of the power supply.
+> 
+> With the capacity in place the AXP192 reports the same properties as
+> the AXP20x, so drop its own property list.
 
-Signed-off-by: Jamie Gibbons <jamie.gibbons@microchip.com>
----
- .../riscv/boot/dts/microchip/mpfs-sev-kit.dts | 31 ++++++++-----------
- 1 file changed, 13 insertions(+), 18 deletions(-)
+...
 
-diff --git a/arch/riscv/boot/dts/microchip/mpfs-sev-kit.dts b/arch/riscv/boot/dts/microchip/mpfs-sev-kit.dts
-index 46ded8a4fc363..f637b9e416d07 100644
---- a/arch/riscv/boot/dts/microchip/mpfs-sev-kit.dts
-+++ b/arch/riscv/boot/dts/microchip/mpfs-sev-kit.dts
-@@ -25,30 +25,25 @@ chosen {
- 		stdout-path = "serial1:115200n8";
- 	};
- 
-+	ddrc_cache_lo: memory@80000000 {
-+		device_type = "memory";
-+		reg = <0x0 0x80000000 0x0 0x40000000>;
-+	};
-+
-+	ddrc_cache_hi: memory@1040000000 {
-+		device_type = "memory";
-+		reg = <0x10 0x40000000 0x0 0x40000000>;
-+	};
-+
- 	reserved-memory {
- 		#address-cells = <2>;
- 		#size-cells = <2>;
- 		ranges;
- 
--		fabricbuf0ddrc: buffer@80000000 {
--			compatible = "shared-dma-pool";
--			reg = <0x0 0x80000000 0x0 0x2000000>;
-+		hss_payload: region@bfc00000 {
-+			reg = <0x0 0xbfc00000 0x0 0x400000>;
-+			no-map;
- 		};
--
--		fabricbuf1ddrnc: buffer@c4000000 {
--			compatible = "shared-dma-pool";
--			reg = <0x0 0xc4000000 0x0 0x4000000>;
--		};
--
--		fabricbuf2ddrncwcb: buffer@d4000000 {
--			compatible = "shared-dma-pool";
--			reg = <0x0 0xd4000000 0x0 0x4000000>;
--		};
--	};
--
--	ddrc_cache: memory@1000000000 {
--		device_type = "memory";
--		reg = <0x10 0x0 0x0 0x76000000>;
- 	};
- };
- 
+> +/*
+> + * Estimate the capacity from the open circuit voltage for PMICs without a
+> + * fuel gauge, using the OCV table of the monitored battery. The OCV is
+> + * approximated from the battery voltage and current with the battery's
+> + * internal resistance, when it is known.
+> + */
+> +static int axp20x_battery_ocv_capacity(struct power_supply *psy, int *val)
+> +{
+> +	struct power_supply_battery_info *info = psy->battery_info;
+
+I would make a temporary variable
+
+	s64 resistance_uOhm = info->factory_internal_resistance_uohm;
+
+> +	union power_supply_propval v, i;
+> +	int ret;
+> +
+> +	if (!info || !info->ocv_table[0])
+> +		return -ENODATA;
+> +
+> +	ret = axp20x_battery_get_prop(psy, POWER_SUPPLY_PROP_VOLTAGE_NOW, &v);
+> +	if (ret)
+> +		return ret;
+
+> +	if (info->factory_internal_resistance_uohm > 0) {
+
+Can it be negative at all?
+
+	if (resistance_uOhm) {
+
+> +		ret = axp20x_battery_get_prop(psy, POWER_SUPPLY_PROP_CURRENT_NOW, &i);
+> +		if (ret)
+> +			return ret;
+
+> +		v.intval -= div_s64((s64)i.intval * info->factory_internal_resistance_uohm,
+> +				    MICRO);
+
+		v.intval -= div_s64(i.intval * resistance_uOhm, MICRO);
+
+> +	}
+> +
+> +	/* There is no battery temperature reading, assume 20 C */
+
+We are able to use UTF-8, so 20°C
+
+> +	ret = power_supply_batinfo_ocv2cap(info, v.intval, 20);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	*val = ret;
+> +	return 0;
+> +}
+
 -- 
-2.43.0
+With Best Regards,
+Andy Shevchenko
+
 
