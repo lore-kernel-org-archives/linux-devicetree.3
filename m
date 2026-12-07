@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796656145;
-	b=IScLqL51iZJ08rRE/miV5GGnc4c4y5JFUXsIo2JBIKQd7qmyhLqXDZ4QYVaT5CTqQKEx
-	 p0rbR079T3Cs4ggmP2Gebv+uu+xB1AF/tyoE1F51c7ugbiFZwOVdplFkxdJWVIK4QSzMv
-	 xEroVCf6BLRgb1g10DqdLmQmKX7zC+DejSM7Gl2baE+XlRaRWPEt91CgAppQJ3r1kgPhd
-	 f/zahNaOIhQbtcgPTi7h3Z+rj3jyzhMT2Nc6LJEvl88ZV5k+g3a3p6GJQdkR5de1D9OB9
-	 2MGzxbyxEEuCx5gwjr8Pj0tJ8JVvxlPZ33eRpon6Ps9DtHEq5CsD3pnGtDSGiiftCEA==
+	t=1796656285;
+	b=KQ3FoNfstfozHQjLHq5QsOafgR18lZvREueyeAgqx/4ppAcBnQxgWPRIbil1t4La9lnW
+	 OXe+fbcP+q7Njkbs4ud+3fpusht7THYg+cEyjo37D87xC/qCUj9gWn7b+qITNI99YB9Je
+	 uijan3rLsA+8DuF8pML39CawvpXdn139VnfqnvitfIIlRiMTns2Jf8VPprjJL9N6syILi
+	 atixbefibUAp81a4gnNsTa/pliqc9er/6Fvb8L5NpJhYAMmJ2PE5zystIG6M4iuMKCvmV
+	 KxJ+MDlaSY/v3irwxSalcbhtQGTKtXBHMvCZB9oztUD/gwtcaeqU2fECJq5GtQqpjbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656145;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=DUl7B+B9m7FuBoWHxwCiw0VtXLRpVGPcCbJrp9AlG+A=;
-	b=ntrZxzgvYFx7E2LwYN4fJGJ3Y1KQLfmAlwls+NKAyxV/7+nVreboHzuRJ7h0AUAP4QDV
-	 lbidbfyO3hVMxSA9rXGfDs0dBoFjlEg1CwtmakjlzwLWJ9WpMrniD1zylwXMcAYtV+M2H
-	 YbxZzIxo8BEtF5CLpGrhQ4v+kses3O2bYLHpcS0o81oqAbQS0kICQSOUWTc1sSBCJResh
-	 3HMtMOFmEsKFEobl5Pu7rChAyptAGEMM9YFShbP1cJF+CgnTTlLui93Z2oTikAfuW+I3u
-	 bRKFgnX4Bb83D9W35MqL0k8yBc4EI8EzUehr4wnWIAnecpz46boCutnp8Y95AskLVPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656285;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QnyIB1kmUWGGJ27yeE8i1J5AYtEJANTJM8dsDCyb2i8=;
+	b=r2Bhzm0sGkEQVOCmFbH6CV6ATf8apI84r2lCWmjgkb3RBl0Qh1DF3sDbijGDYyOHoZ+K
+	 DkD35MIOXTQcpNC5NmX8vvmA0rFwmzQdOh5doB6UKyY8W+iYuKKg3hbqGe//bY9FwuM+l
+	 efFVACz3NJ2B8R1YNb7C/E6G74CNwLiHHG9gFAryykdywOZm+7XZaIEocE8vq3Wa2iBjh
+	 Osmfxe6CpnMe7pKWU6CR8WWq+5AE2gcR/CNkylRvrjjTjGNIofPpWYtqXYzIZAoIfAYnV
+	 3zd721evB+weYccFA0mHLjn2fdaTuvw+l/uT2UoUuSEp5iV/xdj6idvYNsGwf5EK2xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoX6zAlL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Impirw1e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D19606A684
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 15:09:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D540606A6A9;
+	Mon,  7 Dec 2026 15:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoX6zAlL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19C651F00A14;
-	Mon,  7 Dec 2026 15:09:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Impirw1e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB3D31F0093B;
+	Mon,  7 Dec 2026 15:11:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656145;
-	bh=DUl7B+B9m7FuBoWHxwCiw0VtXLRpVGPcCbJrp9AlG+A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aoX6zAlLVf+gOq7UYdFBaIGQ1g17oJZNEk8niPplS4UMMwoxQ+Z/lnbbX+5M0sJVu
-	 H/Cisqqv8CSCqkVq9pWxArW2pTpt0dw0PaFwJoHcCnSpuqb8MiIOF2/t7l9m4mWFjd
-	 X8kfni4L2w9qlOYIRRsrX07/oMS7d+JiuWoi02rl+vClysUlcTFzkpfvcdfsjKIVR3
-	 UGXfwCyWfQv0meaWwW4BnaADcJtrLmxt6dOGptWmuDRlcUKD/4I80d/ouVIZQfKzLR
-	 HWwWUQmg04XNVNKxyFeUljQROByPzqyuV7iG6UZ9H0FgXJqXAxabiRWYKLghPPLyY4
-	 E646C3JzSqEdA==
-Message-ID: <sashiko-outbox-254322@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 4/5] arm64: dts: st: add bootph properties for
- STM32MP23 boards
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Patrice Chotard" <patrice.chotard@foss.st.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-upstream_uboot_properties-v9-4-f5fc541a9629@foss.st.com>
-References: <20261207-upstream_uboot_properties-v9-0-f5fc541a9629@foss.st.com>
- <20261207-upstream_uboot_properties-v9-4-f5fc541a9629@foss.st.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 15:09:04 +0000
+	s=k20260515; t=1796656285;
+	bh=QnyIB1kmUWGGJ27yeE8i1J5AYtEJANTJM8dsDCyb2i8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Impirw1eKie5+NkG9uc+kGCkAua67cXIy7+mRqnrV2C4XJXt1YrcTgU0DIXlu3Lmj
+	 WxUUzIzE4PZOyyVEArbqPl7XItE1vqbmSGxefOKeF4spDC/TEl3zvHMUNdOI7cakxs
+	 Y1Xe67/F8D8Lf3dewXrzoKFUriH4fFpLiCv08B1v6zmCvyL1TX2kk3owMmD23ZLipB
+	 MHZ2JpfFqdzKYdtf/Clf0wkVyEqulmubJrDbWgZoYRtJvRNkcoJJA+f/Bn+PZyfAi4
+	 GCfsLc4jy4FBhQWxZbgCJZydcSuQN1scTic4EtLDgbr3GL9bKkZwO7yTF0+20pyxP4
+	 /1BbL4Cai1UPw==
+Date: Mon, 7 Dec 2026 09:11:22 -0600
+From: Rob Herring <robh@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: clock: qcom: add SM8650 LPASS core &
+ audio clock controllers
+Message-ID: <20261207151122.GA4062722-robh@kernel.org>
+References: <20261124-topic-sm8650-el2-clks-v2-0-8086440e2c09@linaro.org>
+ <20261124-topic-sm8650-el2-clks-v2-1-8086440e2c09@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,50 +63,140 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124-topic-sm8650-el2-clks-v2-1-8086440e2c09@linaro.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: st: bootph-all splits imx335-en-hog comment in gpiob
---
-
-commit 7d6b2e190d974e15a10b344826a81e197767b278
-Author: Patrice Chotard <patrice.chotard@foss.st.com>
-
-arm64: dts: st: add bootph properties for STM32MP23 boards
-
-This commit adds bootph-all properties to stm32mp235f-dk.dts for nodes
-needed during early boot phases, mirroring the U-Boot devicetree
-overlays.
-
-> diff --git a/arch/arm64/boot/dts/st/stm32mp235f-dk.dts b/arch/arm64/boot/=
-dts/st/stm32mp235f-dk.dts
-> index 1f9dfa390f19c..3aece5e95a5fb 100644
-> --- a/arch/arm64/boot/dts/st/stm32mp235f-dk.dts
-> +++ b/arch/arm64/boot/dts/st/stm32mp235f-dk.dts
-
-[ ... ]
-
-> @@ -206,8 +228,13 @@ phy1_eth1: ethernet-phy@1 {
->  	};
->  };
-> =20
-> +&gpioa {
-> +	bootph-all;
-> +};
+On Tue, Nov 24, 2026 at 06:01:54PM +0100, Neil Armstrong wrote:
+> The SM8650 LPASS HM, core, audio and AON clock controllers need to be
+> described to drive audio from Linux without the ADSP firmware.
+> 
+> Document these clock controllers and add their clock & power domain ids.
+> 
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+> ---
+>  .../bindings/clock/qcom,sm8650-lpasscorecc.yaml    | 178 +++++++++++++++++++++
+>  .../dt-bindings/clock/qcom,lpassaudiocc-sm8650.h   |  47 ++++++
+>  .../dt-bindings/clock/qcom,lpasscorecc-sm8650.h    |  30 ++++
+>  3 files changed, 255 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.yaml b/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.yaml
+> new file mode 100644
+> index 000000000000..c26d16b4ea3a
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.yaml
+> @@ -0,0 +1,178 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/clock/qcom,sm8650-lpasscorecc.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
->  &gpiob {
->  	/* Enable the IMX335 power line */
-> +	bootph-all;
->  	imx335-en-hog {
->  		gpio-hog;
->  		gpios =3D <11 GPIO_ACTIVE_HIGH>;
+> +title: Qualcomm LPASS Core & Audio Clock Controllers on SM8650
+> +
+> +maintainers:
+> +  - Neil Armstrong <neil.armstrong@linaro.org>
+> +
+> +description: |
+> +  Qualcomm LPASS HM, core, audio and AON clock controllers provide the clocks
+> +  and power domains of the Low Power Audio SubSystem (LPASS) on SM8650, used
+> +  when LPASS is driven by Linux instead of the ADSP firmware.
+> +
+> +  See also:
+> +    include/dt-bindings/clock/qcom,lpasscorecc-sm8650.h
+> +    include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - qcom,sm8650-lpassaoncc
+> +      - qcom,sm8650-lpassaudiocc
+> +      - qcom,sm8650-lpasscorecc
+> +      - qcom,sm8650-lpasshm
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    minItems: 1
+> +    maxItems: 2
+> +
+> +  clock-names:
+> +    minItems: 1
+> +    maxItems: 2
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +  required-opps:
+> +    maxItems: 1
+> +
+> +  '#clock-cells':
+> +    const: 1
+> +
+> +  '#power-domain-cells':
+> +    const: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - clock-names
+> +  - '#clock-cells'
+> +
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,sm8650-lpasshm
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: Board XO source
+> +        clock-names:
+> +          items:
+> +            - const: bi_tcxo
+> +      required:
+> +        - power-domains
+> +        - '#power-domain-cells'
+> +
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,sm8650-lpasscorecc
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: Board XO source
+> +        clock-names:
+> +          items:
+> +            - const: bi_tcxo
+> +        required-opps: false
+> +      required:
+> +        - power-domains
+> +
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,sm8650-lpassaoncc
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: Board XO source
+> +            - description: LPASS_CORE_CC_CORE_CLK
+> +        clock-names:
+> +          items:
+> +            - const: bi_tcxo
+> +            - const: iface
 
-[Severity: Low]
-This places bootph-all between the comment for imx335-en-hog and the
-subnode itself, making the comment appear to describe bootph-all.
-Moving bootph-all above the comment (with a blank line before the
-commented child node) would keep the comment attached to imx335-en-hog.
+The list of names are always the same. Move to the top-level along 
+with the clocks descriptions, and then just 'minItems: 2' here.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-upstream_u=
-boot_properties-v9-0-f5fc541a9629@foss.st.com?part=3D4
+Rob
