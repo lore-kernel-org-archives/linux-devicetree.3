@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681057;
-	b=F/yUwAYrwrtzhEulxcTdVopw9frnON5tE+cLry2ntYdt+1n4Mk9jUv6JaWVykbu5NBp6
-	 9zrqeoKvEMSxY0pqGgB3JU5i1KIOB/HwxOk73Fk8svr/Gty2ObT0GQdG+6n0wVv/UnB1+
-	 b4JZz26kgZgUny9QZ6ce/WCvtrVNF/zWP5akQqJEUxnPTI4c7BuWYUiT2pNRkK/7WV3me
-	 vuaOT4mTcHG541mdq0VFhznKhwnebCeNsuE1uOZ9FCAvqdBvAPDmjurLKVAOe3olLBmLq
-	 GPhVjyGZYD8dsgEVdBMf9V2ogh608ZeG8r9WA12rW6Z0iLvj+Cn0fZ23wFf03GyX4ow==
+	t=1796681491;
+	b=2p7znvFaJZdx1nrI9hdXxf4m1hNLvD8fKetfmlytw/C7xIGQ2z6p4fiQgO/1MMN1BJ3G
+	 FMm7UJF/xX2Jvuebm0Aqk7jznzlI2sj8vy97Ez0V3stgNyvFdyVUqgU8G1Qcw8QmtdW8a
+	 53ST4OMDV918HMffVYiaTjsVy0Rh8CVBsNdHPiwtZ+1rxBBBHz65CfleJNc/xslQbGI2h
+	 5wWMMZ3dj82TUrPOJNgUUx6aSAnogOLyD2u5k1+PPFeNSgs9WrZPjwtsZKkygZYuU51Ne
+	 VZYUEMAPqJiwYt2ycVafvPO+rO5mhM0zFANnq/UDiqF1zmx5rStBJ2pASGyqzTwouuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681491;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=KlaGNTJxjArSPySGuJBA6QXW30ls484Is5a+dEZI130=;
-	b=xSJ2gn3ehAqd+wKijC/twGUU6ZEMUAVOOrTpGQN5EvXNpjSEE+fnsVpqlt6L9dbzH12e
-	 6EGE1sM/aqnYOOG90WR8oTtT2bvSPuI/A9B+anX6ZB8dvpnV8w+xD7ig8ytOZgIkrQA8r
-	 PADy6oX2s/SfP12iROVX9DBXBVuKUWa3lL+m2ycNH9scoFsEtINRLsGYpaQslqLD9d2LN
-	 fkLhkAPzlU5ZuZkCjhY+AV7vk6HPnqP6ZsaS4BdfJloYPYVgqL0KXyUsDpekTGg+BXm8e
-	 IuCge0zCcPJN9iJQuJMnhEVVNFt/EnXg/k5l7b4sIA681iNVqKBu3R3Fhsp9PwMmUaQ==
+	bh=oCnB7ELqziWoHmUGd8A6L085wHNVcbi1dRd3qiv2uD0=;
+	b=DfGgKl7f+SbOyZ8N0YuegPqZ0OQ+M/zmVVmZSn7Q6eckmQHcnG5jDNmt/BItPZzUacMi
+	 X8+a8cL7kzlrOnIVM54Dhn+AZ5unyoIGdN0A+rQ8kcubcBbCf4ztOsSrIUtbJCV+O+7/K
+	 IfsH5kO8nO4U6VHVEIm2gX6g7vXeSE/pBxpJnj86jU03pOR+gTK5MP8FEj2sWkVPxXSX3
+	 EkyrvZ1dJvyzKuX5ndmfaEfHXZ5ai2/YMwy1WH0LtZUNSKKY9o+Fm94FwPVeXDzU7/Tyl
+	 hJhioA2EvJxdTCvUfrshuLduesXjD4kbsbd/MpCEXcbfLT/APogFaYXGImlMvGimAEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gm8HDjVZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVF16Vx+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20BAA606A31D;
-	Mon,  7 Dec 2026 22:04:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7681606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 22:11:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gm8HDjVZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 562731F00936;
-	Mon,  7 Dec 2026 22:04:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVF16Vx+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6C51F00936;
+	Mon,  7 Dec 2026 22:11:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796681056;
-	bh=KlaGNTJxjArSPySGuJBA6QXW30ls484Is5a+dEZI130=;
+	s=k20260515; t=1796681491;
+	bh=oCnB7ELqziWoHmUGd8A6L085wHNVcbi1dRd3qiv2uD0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gm8HDjVZIyE3repP1h7iGw3leJN6HUT0hL4vsPmAciCzwR+zbAA+FOJqS48UIiN2J
-	 e+4CWSgtVDu8EPgRpqulV5zb/vxuiTmWPRtRlEYgIrybIwj5kJVwegAQir1eYFxjRV
-	 MOVH/qUTfisNpHxJQqvqzEKd5jX6a0SaLwm1m4VlxQqZzuYDJoZtla5PoaZmJNSlRl
-	 hb7o47Bh4PZykrg+V82tCgNvllbancffVL3CwUFsR7ZNDxc05ygEb433oyz/cuaUx7
-	 wQml1L/b2sno2Sv3AHqb8mFrNiS59IASeKHn2iKn/vZsl6FScDLK0geGpYfH0x6VVC
-	 DBFOpn29hFfUQ==
-Message-ID: <sashiko-outbox-255233@kernel.org>
+	b=eVF16Vx+x/8cRh0QzIVX+goocMNE6qk+AESl11qOK2yz87jOewnJkKXp7GYp3CVDp
+	 mHUYXSO86Z59TxquGnhDzzoDITkaeMbN23mchzdIqllFP2x1cGh4n/CIxRNPEAYdZs
+	 rKfqnHF8bj8UqpIo3P3Klr2RQS0+Q/z6Gg0OCO7hqR2tFM80aSRU2ejqBrXn82jZQb
+	 HoGUSHQGwwFFiI6xwuMvhzRKQxGlZJVkUTvrhJY2bsuW/yLplJLH+WWXaLMt14rUdz
+	 fDvxs8v67jklOiNXZsXRZO7Kicqda/wq6u7FFpURiqIXNKJpbS8/oZI9phaDNyqhp/
+	 jNrap+AZTfSgg==
+Message-ID: <sashiko-outbox-255251@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 18/19] clk: mediatek: Add MT6895 vdecsys clock support
+Subject: Re: [PATCH v3 1/2] arm64: dts: rockchip: fix hdmi ddc on
+ rk3588-h96-max-v58
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexander Letuchiy" <asalde.le1@gmail.com>
-Cc: linux-clk@vger.kernel.org, mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261207-clk-mt6895-v1-18-50b3bea13c96@gmail.com>
-References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
- <20261207-clk-mt6895-v1-18-50b3bea13c96@gmail.com>
+To: "Joachim Eastwood" <joachim.eastwood@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-dw-hdmi-qp-bridge_attach-v3-1-088dda295def@gmail.com>
+References: <20261207-dw-hdmi-qp-bridge_attach-v3-0-088dda295def@gmail.com>
+ <20261207-dw-hdmi-qp-bridge_attach-v3-1-088dda295def@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:04:15 +0000
+Date: Mon, 07 Dec 2026 22:11:30 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,83 +61,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] clk: mediatek: unpowered MMIO access to MT6895 vdecsys gate
-  registers
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: rockchip: HDMI DDC override drops
+  input-schmitt-enable
+- [Low] arm64: dts: rockchip: re-declare SoC pinctrl nodes instead of
+  &label override
 --
 
-commit 1aaf9c7722159798e48def586f163a76a7888e99
-Author: Alexander Letuchiy <asalde.le1@gmail.com>
+commit df5b566e5e41900b05bbc5b4365f67d05a351fad
+Author: Joachim Eastwood <joachim.eastwood@gmail.com>
 
-clk: mediatek: Add MT6895 vdecsys clock support
+arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58
 
-This commit adds a MediaTek clock driver for the MT6895 vdecsys_soc and
-vdecsys video decoder clock gates, without runtime PM support.
+This commit overrides the HDMI0 DDC SCL and SDA pin configurations on
+rk3588-h96-max-v58 to enable internal pull-ups for EDID reading.
 
-> diff --git a/drivers/clk/mediatek/clk-mt6895-vdec.c b/drivers/clk/mediate=
-k/clk-mt6895-vdec.c
-> new file mode 100644
-> index 0000000000000..3cb47249ed775
-> --- /dev/null
-> +++ b/drivers/clk/mediatek/clk-mt6895-vdec.c
-> @@ -0,0 +1,110 @@
-
-[ ... ]
-
-> +#define GATE_VDEC0(_id, _name, _parent, _shift)				\
-> +	GATE_MTK_FLAGS(_id, _name, _parent, &vdec0_cg_regs, _shift,	\
-> +		       &mtk_clk_gate_ops_setclr_inv, CLK_OPS_PARENT_ENABLE)
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts b/arch/a=
+rm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
+> index e869f7ecf93ce..8833d04480da5 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
+> +++ b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
+> @@ -348,6 +348,14 @@ hdmi {
+>  		hdmi0_tx_on_h: hdmi0-tx-on-h {
+>  			rockchip,pins =3D <4 RK_PB1 RK_FUNC_GPIO &pcfg_pull_none>;
+>  		};
 > +
-> +#define GATE_VDEC1(_id, _name, _parent, _shift)				\
-> +	GATE_MTK_FLAGS(_id, _name, _parent, &vdec1_cg_regs, _shift,	\
-> +		       &mtk_clk_gate_ops_no_setclr_inv, CLK_OPS_PARENT_ENABLE)
+> +		hdmim0_tx0_scl: hdmim0-tx0-scl {
+> +			rockchip,pins =3D <4 RK_PB7 5 &pcfg_pull_up_drv_level_5>;
+> +		};
 > +
-> +#define GATE_VDEC2(_id, _name, _parent, _shift)				\
-> +	GATE_MTK_FLAGS(_id, _name, _parent, &vdec2_cg_regs, _shift,	\
-> +		       &mtk_clk_gate_ops_setclr_inv, CLK_OPS_PARENT_ENABLE)
-> +
-> +#define GATE_VDEC3(_id, _name, _parent, _shift)				\
-> +	GATE_MTK_FLAGS(_id, _name, _parent, &vdec3_cg_regs, _shift,	\
-> +		       &mtk_clk_gate_ops_setclr_inv, CLK_OPS_PARENT_ENABLE)
+> +		hdmim0_tx0_sda: hdmim0-tx0-sda {
+> +			rockchip,pins =3D <4 RK_PC0 5 &pcfg_pull_up_drv_level_1>;
+> +		};
 
-[ ... ]
+[Severity: Medium]
+Does switching hdmim0_tx0_scl and hdmim0_tx0_sda to
+pcfg_pull_up_drv_level_5 and pcfg_pull_up_drv_level_1 unintentionally
+drop input-schmitt-enable?
 
-> +/*
-> + * SCPSYS needs the larb gate of each block to power VDE0 and VDE1 off, =
-so
-> + * these controllers must not depend on those domains.
-> + */
-> +static const struct mtk_clk_desc vdec_soc_desc =3D {
-> +	.clks =3D vdec_soc_clks,
-> +	.num_clks =3D ARRAY_SIZE(vdec_soc_clks),
-> +};
-> +
-> +static const struct mtk_clk_desc vdec_desc =3D {
-> +	.clks =3D vdec_clks,
-> +	.num_clks =3D ARRAY_SIZE(vdec_clks),
-> +};
+In rk3588-base-pinctrl.dtsi these pins use pcfg_pull_none_drv_level_5_smt
+and pcfg_pull_none_drv_level_1_smt.  In rockchip-pinconf.dtsi,
+pcfg_pull_up_drv_level_1 and pcfg_pull_up_drv_level_5 omit
+input-schmitt-enable.
 
-[Severity: High]
-Can clk_disable_unused() access unpowered VDE0 and VDE1 gate registers at
-boot?
+Because rockchip_pinconf_set() only calls rockchip_set_schmitt() when
+input-schmitt-enable is present, Linux stops configuring input hysteresis
+on these pins, risking EDID read failures across cables and sinks.
 
-Because vdec_soc_desc and vdec_desc leave need_runtime_pm false,
-core->rpm_enabled is false and clk_core_is_enabled() skips
-pm_runtime_active().  With CLK_OPS_PARENT_ENABLE and no CLK_IGNORE_UNUSED,
-clk_disable_unused_subtree() enables vdec_sel and calls mtk_cg_bit_is_set().
+Adding pcfg_pull_up_drv_level_1_smt and pcfg_pull_up_drv_level_5_smt to
+rockchip-pinconf.dtsi (or local pinconf nodes with input-schmitt-enable)
+would keep Schmitt trigger filtering enabled alongside the pull-ups.
 
-When VDE0 or VDE1 is off (without an MT6895 SCPSYS driver or with
-MTK_SCPD_KEEP_DEFAULT_OFF), that read hits an unpowered block.  Since the
-inverted ops treat non-zero reads like 0xffffffff as enabled, it can also
-issue disable writes, causing a bus hang or SError abort.
+[Severity: Low]
+Could hdmim0_tx0_scl and hdmim0_tx0_sda be overridden with top-level
+&hdmim0_tx0_scl and &hdmim0_tx0_sda label references instead of
+re-declaring them inside &pinctrl/hdmi?
 
-At runtime, since vdec_soc_clks and vdec_clks share vdec_sel, reading
-/sys/kernel/debug/clk/clk_summary while one VDE domain is on and the other =
-is
-off similarly causes clk_core_is_enabled() to read the powered-off block's
-registers.
+Both nodes already exist in rk3588-base-pinctrl.dtsi.  Using label
+references, as other RK3588 boards such as rk3588-rock-5-itx.dts do,
+makes the override explicit and avoids duplicating the SoC pinctrl
+hierarchy.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-clk-mt6895=
--v1-0-50b3bea13c96@gmail.com?part=3D18
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-dw-hdmi-qp=
+-bridge_attach-v3-0-088dda295def@gmail.com?part=3D1
