@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641627;
-	b=QZ0AGqpgipSV6Ta4BLXujvZxWvLgfI6J3/KxYw7+NT0RK9T5SZmAPGfXzHFYQvR961Ia
-	 p6UTntPgNoXuvHotrt/H28m+bfM/vC/tgQDQPf3omMx+DEf5KHQ3UlHt/bei8BjlSksQ3
-	 jOIbogtGM08tQvQ79X0UN/7MrAC/FT3RTfJ8y9k+/mwH0sxNdzT9IXlVPlR+TP/4Uuf4v
-	 4jkdZr0GFVv0WAmcJCCoQwcPHyQHmP6/W5D74Hj3p+slwz9UcZWkrDtWk6PsDpuox3U92
-	 psSpSJJqjRmmu7V5qjk+RrSZdstfuEHksyYGE6SxCYGjJiPnOyetS5ov4439j0tATUw==
+	t=1796642056;
+	b=Lh7lACBqG4M6CmpGnGv0WGsbstUPhd3UDCnMOAMHdi0AZQKTRz2NqwUpSmCkdP8HShGu
+	 KIvlI/BSmUTKog/S9yo4/FvnUvMdpNH1WBi8DxYxHr2U/5h4mb2iph455WLO++zRijlHQ
+	 /xE2PV94DxeTlvuX3lGPr+mZtlt6OZJ2jUqqEhuolUw4PvMmoy39sQ7lea659kmB+YGuN
+	 ElsFjGX/ZiFYFo/1W8tQsLiAlrTisbaV6bIhzhCNBmNHGPiyHjITK4Gj690pG4OAHoO1M
+	 zrvX28y5yBpImrgJCK7/s1R4z9KvUErUY0qRIF0yv8PbRKvBzhsA8e9RODI3VbRJKHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641627;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MRJGyinh3OPay4n9DCfNeDPqKnzzKbSNgCtDopfRMOQ=;
-	b=Eb6MpoWQpoHPqL+H0dnUiNA3OmWyiJQzjbe5NhXmtaz+dbYDPqaIpcOgK9Z/FSOP4B11
-	 4BVhhqNm/TcHUjeRmN+kvTfLJ84q7mWY8IXkslA2DUKHVnDwQLcToiHyfuu7Q6mUh/+qJ
-	 GRpxVRV+HCe/BeuenVS5l0BluR/R90CIMl6Xq0auCG1cNjcV1IuqC5kjfNE0KcLBVGz9G
-	 iGAQtD4oe9JDMv/m1BW7+OqJnVXfjdAQUpOsn0tXp2E91GU5zqlzbUeBMx18NAQEQPErw
-	 4rLxvxmKbvIvWLlKb5Cmafz/HlgNYIx4gqZ+Nnk9xe0ppl4uYVQc4oHlvi51uXIosPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642056;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=085WPgqXFZdhVjCP8hjDcDxTHeEZP1asxztBk1p10Gk=;
+	b=YyYBORowpd3qepz+9+GbcS9Aim30XVWTjkATWrco8Sh+0pz98fcHguE0sD6H6BeQ3C7B
+	 fWAmdVyc6cxj+lwqiFo//kdgwBx72s5HYUaKOo/ropWePYmHntta1jLtBvSombcdm25Mv
+	 tudm2HxK4BmSrPi2dY0swcSuU0+HfTXXfmU2bCVUkJ6N4u19NK2DMXLL3M/Rn4yq6umUf
+	 LZtOpBKlvVnF01rL24Fz8r50BUmHkPAzOI2NidO9jTG36VLhl4w5ZLi05VVGGGioVbtBq
+	 4huej0cfguGLnQP0ZKrLj+j8fNhJhDntAoxMzn/EaI4jT/2oUT+6OI1WrmsFnC9T/1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K05BeFCe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QcYTYsQv;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A0D606A31D;
-	Mon,  7 Dec 2026 11:07:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A61A606A31D;
+	Mon,  7 Dec 2026 11:14:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A61A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K05BeFCe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 712231F0093B;
-	Mon,  7 Dec 2026 11:07:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796641626;
-	bh=MRJGyinh3OPay4n9DCfNeDPqKnzzKbSNgCtDopfRMOQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K05BeFCe/BNlhmBUOAJqUgxhzubSuTdZOBOhkrym0O/QD5aHYRxTuZ0j+UZIbWhUI
-	 rs6u4+V2xyn903/7mC+A3L/vCDjPO6bQEDNNv9mNy6XiU7hH46NRD+DefywYP8qzxo
-	 6jE35xwIrSvrqThPm9v0S4Dm50rsQzrHahCBpby514WEXnDQaZ6geyZTt7PVMOvVnZ
-	 wPC6yktDyHUGwc9WVODoIL5OxKuVNZmaEYVTjNSrhdajHUBt3iwr398OaMG5wsP33G
-	 9JA9UcE03+0tLeKEvv6sjrO1I6HW7CY3+quTPDTbL+PMZ+56nhRxPYYWa6bFUKGFms
-	 BK8dGT0lpEySA==
-Message-ID: <sashiko-outbox-253852@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 2/2] rtc: Add NXP PCF85053 driver support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lakshay Piplani" <lakshay.piplani@nxp.com>, linux-rtc@vger.kernel.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261207104101.3113844-2-lakshay.piplani@nxp.com>
-References: <20261207104101.3113844-1-lakshay.piplani@nxp.com>
- <20261207104101.3113844-2-lakshay.piplani@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:07:05 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QcYTYsQv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796642055; x=1828178055;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=085WPgqXFZdhVjCP8hjDcDxTHeEZP1asxztBk1p10Gk=;
+  b=QcYTYsQvzQiGnKlGkS9ihyWSGBoeY45oLCR6FYeNq6V1tUn7G5ss1FEB
+   yUs2eqvFfGcLTUOx/Z9jmoJoJeD82iw8z1FR6EZbOYWsC2JS3goSg5H5I
+   sIquCJyNWtLJELKOFjFxKqWhld4rkpVLWJbXvYy5Ig0R9rBmH3zmEwtpd
+   1RcHHXGcqqZAkwdQkgb5yg6vqrM9P1+JrQdhiafjwEInhIhG025NM+L3Q
+   bUuU1zZYhhDv1iiwGuNhB0aB3N8xykV46EtXp5ZJrXh19owBoxjUH6jGI
+   f8Di0s/8gE5Y79HP26CRtteOunbzfYZpKFur+M0BkEh2x1SO8AOsXsV83
+   w==;
+X-CSE-ConnectionGUID: v5/C+RdKTkqpsl6NmDtlqg==
+X-CSE-MsgGUID: c8llMuuJTgeBk9i2Wpfc8Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5562083"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5562083"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:14:14 -0800
+X-CSE-ConnectionGUID: zcx4Vs/1T2O1trQUOP5tdA==
+X-CSE-MsgGUID: GPAcS5f8RauVXmpLqYXBNg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14719471"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:14:10 -0800
+Date: Mon, 7 Dec 2026 13:14:07 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+	Matti Vaittinen <matti.vaittinen@linux.dev>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Kim Seer Paller <kimseer.paller@analog.com>,
+	Ariana Lazar <ariana.lazar@microchip.com>,
+	Rodrigo Alencar <rodrigo.alencar@analog.com>,
+	Joshua Crofts <joshua.crofts1@gmail.com>,
+	Janani Sunil <janani.sunil@analog.com>,
+	Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 4/4] iio: dac: bd79703: Support ROHM BD7971x DACs
+Message-ID: <axaU_7h35oD_UNG_@ashevche-desk.local>
+References: <cover.1796635514.git.mazziesaccount@gmail.com>
+ <02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,172 +92,69 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] rtc: pcf85053_rtc_set_alarm() ignores offset_secs and livelocks
-  irqwork
-- [Medium] rtc: pcf85053_irq_enable() clears AF and drops pending alarm
-  interrupts
-- [Medium] rtc: pcf85053_rtc_set_time() uses unvalidated tm_wday
-- [Medium] rtc: pcf85053_clkout_determine_rate() ignores min_rate and
-  max_rate
---
+On Mon, Dec 07, 2026 at 11:34:10AM +0200, Matti Vaittinen wrote:
+> 
+> The BD7971x are logically similar to BD7970x. Main difference is the
+> amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
+> BD7971x use 10-bit DAC word.
+> 
+> The SPI data format differs. The BD7971x requires two least significant
+> bits to be zeroes, and carries the DAC word in following 10 bits. The
+> channel number is in highest 4 bits.
+> 
+> Add support for the BD7971x family of DACs.
 
-commit 6e14b095d089b780824b2af6563bd0974da77efe
-Author: Lakshay Piplani <lakshay.piplani@nxp.com>
+...
 
-rtc: Add NXP PCF85053 driver support
+>  config BD79703
+> -	tristate "ROHM Semiconductor BD79703 DAC driver"
+> +	tristate "ROHM Semiconductor BD797xx DAC driver"
 
-This commit adds an I2C RTC driver for the NXP PCF85053, supporting
-timekeeping, alarms, wakeup, clock output, and primary/secondary I2C bus
-access.
+This...
 
-> diff --git a/drivers/rtc/rtc-pcf85053.c b/drivers/rtc/rtc-pcf85053.c
-> new file mode 100644
-> index 0000000000000..eea4c56c9d559
-> --- /dev/null
-> +++ b/drivers/rtc/rtc-pcf85053.c
-
-[ ... ]
-
-> +static int pcf85053_rtc_set_time(struct device *dev, struct rtc_time *tm)
-> +{
-
-[ ... ]
-
-> +	/* Hardware weekday is 1-7 (Sunday=3D1); Linux tm_wday is 0-6. */
-> +	buf[6] =3D (tm->tm_wday + 1) & 0x07;
-
-[Severity: Medium]
-Can pcf85053_rtc_set_time() write an invalid weekday or overflow on an
-unvalidated tm->tm_wday?
-
-rtc_valid_tm() does not validate tm_wday, and when rtc->offset_secs is 0
-rtc_subtract_offset() leaves the userspace value untouched.  Calling
-RTC_SET_TIME with tm_wday =3D -1 or 7 writes 0 to PCF85053_REG_DW (which
-expects 1-7), causing pcf85053_rtc_read_time() to return tm_wday =3D -1;
-tm_wday =3D INT_MAX also overflows tm->tm_wday + 1.
-
-Validating tm_wday or deriving it from the validated date would keep
-PCF85053_REG_DW in 1-7.
-
-[ ... ]
-
-> +static int pcf85053_rtc_set_alarm(struct device *dev, struct rtc_wkalrm =
-*tm)
-> +{
-
-[ ... ]
-
-> +	/* The alarm matches only HH:MM:SS, so reject requests beyond 24 hours.=
- */
-> +	later =3D rtc_tm_to_time64(&tm->time);
+>  	depends on SPI
+>  	select REGMAP_SPI
+>  	help
+> -	  Say yes here to build support for ROHM Semiconductor BD79703 Digital
+> -	  to Analog Converter (DAC).
+> +	  Say yes here to build support for a few ROHM Semiconductor Digital to
+> +	  Analog Converters (DAC).
 > +
-> +	err =3D pcf85053_rtc_read_time(dev, &now_tm);
-> +	if (err)
-> +		return err;
-> +
-> +	now =3D rtc_tm_to_time64(&now_tm);
-> +
-> +	if (later <=3D now)
-> +		return -ETIME;
-> +
-> +	if (later - now > pcf85053->rtc->alarm_offset_max)
-> +		return -ERANGE;
+> +	  | 8-bit   |  10-bit | channels | voltage ranges |
+> +	  | BD79700 | BD79710 |    2     |  1 (VCC)       |
+> +	  | BD79701 | BD79711 |    3     |  1 (VCC)       |
+> +	  | BD79702 | BD79712 |    4     |  2 (VFS, VCC)  |
+> +	  | BD79703 | BD79713 |    6     |  2 (VFS, VCC)  |
 
-[Severity: High]
-Can this comparison return -ETIME for a future alarm when rtc->offset_secs
-is non-zero and livelock rtc_timer_do_work()?
+This is an interesting approach, does it look like a table in the help? What if
+the screen terminal is narrow, does it look okay? Also it's not how we have it's
+done in the many other drivers that support number of chips. Not that I insist
+to follow the style, but just questioning the chosen approach.
 
-When DT sets start-year !=3D 2000, __rtc_set_alarm() wraps tm->time into raw
-years 2000..2099 via rtc_subtract_offset().  For an alarm in the wrapped
-range (e.g. start-year =3D 2025 in 2026, alarm in 2105 wrapped to 2005),
-later <=3D now holds in raw time and this returns -ETIME instead of -ERANGE.
+...
 
-rtc_timer_enqueue() treats -ETIME as already expired, keeps the timer
-queued with pm_stay_awake(), and schedules rtc->irqwork.  In logical time
-next->expires is still in the future, so rtc_timer_do_work() loops forever
-on goto again while holding rtc->ops_lock, stalling RTC ops and suspend.
+> - * BD79703 ROHM Digital to Analog converter
+> + * Driver for the ROHM BD79703 and similar Digital to Analog converters.
 
-Applying rtc_add_offset() to tm->time and now_tm before comparing would
-avoid the wraparound mismatch.
+...this...
 
-[ ... ]
+...
 
-> +static int pcf85053_irq_enable(struct device *dev, unsigned int enabled)
-> +{
+> -MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
+> +MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");
 
-[ ... ]
+...and this have three (!) different texts. Please, unify to have
+the same or very similar one.
 
-> +	if (!enabled)
-> +		return pcf85053_set_aie(pcf85053->regmap, false);
-> +
-> +	err =3D pcf85053_clear_status(pcf85053->regmap, PCF85053_BIT_AF);
-> +	if (err)
-> +		return err;
-> +
-> +	return pcf85053_set_aie(pcf85053->regmap, true);
-> +}
+-- 
+With Best Regards,
+Andy Shevchenko
 
-[Severity: Medium]
-Can clearing PCF85053_BIT_AF in pcf85053_irq_enable() drop a pending alarm
-interrupt?
 
-rtc_alarm_irq_enable(rtc, 1) holds rtc->ops_lock across rtc_timer_enqueue()
-and ops->alarm_irq_enable(), and still invokes ops->alarm_irq_enable() when
-an earlier timer is already armed or RTC_AIE_ON is called again:
-
-CPU0                                 CPU1 (IRQ thread)
-rtc_alarm_irq_enable(rtc, 1)
-  mutex_lock(&rtc->ops_lock)
-  [alarm matches in HW, AF=3D1]
-                                     pcf85053_irq()
-                                       guard(rtc_ops)(rtc)  (blocks)
-  pcf85053_irq_enable(dev, 1)
-    pcf85053_clear_status(..., AF)
-  mutex_unlock(&rtc->ops_lock)
-                                       regmap_read(..., ST)  (AF =3D=3D 0)
-                                       return IRQ_NONE  <-- lost alarm
-
-The expired timer stays unserviced at the head of rtc->timerqueue, stalling
-later queued RTC timers.  Since pcf85053_rtc_set_alarm() already clears AF
-when programming an alarm, pcf85053_irq_enable() only needs to toggle
-PCF85053_BIT_AIE.
-
-[ ... ]
-
-> +static int pcf85053_clkout_determine_rate(struct clk_hw *hw,
-> +					  struct clk_rate_request *req)
-> +{
-> +	int i;
-> +	unsigned long best =3D 0;
-> +
-> +	for (i =3D 0; i < ARRAY_SIZE(clkout_rates); i++) {
-> +		if (clkout_rates[i] <=3D req->rate) {
-> +			best =3D clkout_rates[i];
-> +			break;
-> +		}
-> +	}
-> +	if (!best)
-> +		best =3D clkout_rates[ARRAY_SIZE(clkout_rates) - 1];
-> +
-> +	req->rate =3D best;
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should pcf85053_clkout_determine_rate() honor req->min_rate and
-req->max_rate?
-
-For clk_set_rate_range(clk, 500, 2000), the core clamps the target to
-500 Hz and this rounds down to 32 Hz, below req->min_rate.
-clk_calc_new_rates() then returns -EINVAL even though 1024 Hz fits, or if
-already at 32 Hz, clk_core_set_rate_nolock() returns 0 out of range.
-
-Selecting a supported rate in [req->min_rate, req->max_rate] (or returning
--EINVAL if none fits) would satisfy the rate-range contract.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207104101.3113=
-844-1-lakshay.piplani@nxp.com?part=3D2
