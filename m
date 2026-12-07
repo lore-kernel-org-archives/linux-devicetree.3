@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796620353;
-	b=IHMacUDH5wK+DfbbVqZa3mUs0uU1h5HD4zJQNSlN/lYFYc+ry38Bl9OJngSzbJxnTbyI
-	 d9eVm6kybNLJ1AKW0pCMeEzRfUQBtoTQpnXeJ2zJc/X385Uf1W/kUGVAyLuhs01+7fAPx
-	 sYDcrE9KvFqC28cUHRfodOzxPCExdyziDFRL0fgS02X/5wlWzLGyTnj8B/ITetS+zpsCw
-	 YZWbzaXE2EVs4PQt7FkyNGl56JYnfHYDxD+PTtmCglGkSVdHicPI3x5KGGklytPlw2ebL
-	 sktn4Kwk8WGht11ofKVzGLik1cyVyvc8hAbgWCFg6+9nVl9u9jNlP4kpmTicxZ4reHg==
+	t=1796620413;
+	b=ivTp541qCJwMvZDdd2fiU9Gz/g2EIWgNjtU4PNVPeDxrHYchkG1v59hTwzczXjCtzxeV
+	 MiU+OVnLt8pMXUJdxwH3VOiwyLiTlWd1NdybKsv9fhUBTJVZQCKp2sfr4G/ue293PdB4P
+	 c1BVOhEk0zH5+QgA3OIn+ud/2Rt6DDpsXM673W096SrN5sOYjbHSk3LfzgaIVOWmQMDOo
+	 wk/eieKqEYI64zfmEyO3bmx+9NY8YA6si7ojBciMCqYeFxZAsbb42WPOVUkuJ3nPCU3Xn
+	 4TjaK2vKbXGv9a+Er5y5oYXxEjfOOp2gaS5gomInmtroYSBYCKZRue0i4Dx4S+10dVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796620353;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lHtttvutLR3CzGtpbAOGsMAOZFENlpGaQ3/d4DQcPMI=;
-	b=flD5ExcYOlVI59FJljyFKqb9uvns5K2bLHLx18hBRNBfVnxel49ZnG2k/xMd+TlYQ9XU
-	 mFtGLfXjnHJl6j2uZj+cKL0MEAMgm7Oqtr9Vuj5Vkv4/Cz4yk5xGCma7XZA8CQ3Rx3tkB
-	 UCYQQQIkAJsYtXH78LNlXO+QcYj/wVQGbChG/c837m2zIZ6scu+DYlppodpttPBEQiAdY
-	 6PrLFNxeDnCFzpZHUMbALe8szj3OP9HrXw5ky9tk+qaHswUGF/xMv/Ff5vcUXSQj2wVVN
-	 e36CHEM3qnBMknAiLjYeTp0BGkmG6wnRp2iZ1ZJOOdzIaP9i83EBwFH5uMuouVo9/8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796620413;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=EWYLBiJhGUTY08IVkvSEbpAfPqdKbXX+xaFy7MnfImQ=;
+	b=XCAjctNJTXh6+IZcrthUjLHfSQHbkGec20fHWr6nmM7RuK86KGrz9LCLR3Sit0QV6qVM
+	 UXibGGJsOBy1OHoGHxcwH7OlWOQJQxuyyegW8cBIkoTzS+ssWUpEyZFPREgTXOf78L7v3
+	 nb/OE4RkuWpJNyspKaUp9uYJ5BIVBtHGcbxEK29auCWEwHRXplbmkGfmTNnXGxXdJpjwp
+	 gU/mLKzjl6cKo3KXxsayHUNZNf9zrCrsdDsDwN+IZ0eahn8y9ogxYMBeSI3cBK6MSIVWm
+	 TFPgu458LeJtqf7K572htcSiNGGF4mV0GK7QMUoB9Ej6oOND6v+jeZNBoFPiegPb83Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=LkK7713H;
-	arc=none smtp.remote-ip=92.121.32.54
-Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUUM1ZTx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB782606A685;
-	Mon,  7 Dec 2026 05:12:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB782606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA37606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 05:13:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=LkK7713H
-Received: from localhost (localhost [127.0.0.1])
-	by inva129.nxp.com (Postfix) with ESMTP id 491A960000A3;
-	Mon,  7 Dec 2026 06:12:31 +0100 (CET)
-X-Virus-Scanned: amavis at nxp.com
-Received: from inva129.nxp.com ([127.0.0.1])
- by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Oh3Qt7Ujn5-u; Mon,  7 Dec 2026 06:12:29 +0100 (CET)
-Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva129.nxp.com (Postfix) with ESMTP id C8AC46000099;
-	Mon,  7 Dec 2026 06:12:28 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com C8AC46000099
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1796620348;
-	bh=lHtttvutLR3CzGtpbAOGsMAOZFENlpGaQ3/d4DQcPMI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=LkK7713H5I/U7f3lIaPdKSe5HfpL1lmyV8A6OnTqd+rFCfQA/QICD6fqfQ+8hGwLe
-	 /hFZzhKkTzt14cC0fbQLy/I3iDiSExhhruQGjD6AZ/VLfBkssTVABnPzmq4qiYFGaT
-	 WHYaqeb/rXb6MW9MD9eROiWCuvtqdD9heKj8qPzLeCv/0GAjMQpdpNOXPCy7Ibonwc
-	 6PD1eMKBWIAH/+mD2rZR+PelRGIGO1bs0+EL4cz7ltSooqnbhWFxbRFWk+QnGmW1fC
-	 l/ROxgklE4QU7dFYgYJocQrWLsrE5tYzvylS4bdIyDOBDoj0H/htMvviOhmh+BQlD+
-	 /eBgJCf72tIHA==
-Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 8D56B1800224;
-	Mon,  7 Dec 2026 13:12:25 +0800 (+08)
-From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-To: linux-kernel@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	alexandre.belloni@bootlin.com,
-	krzk+dt@kernel.org,
-	robh@kernel.org,
-	conor+dt@kernel.org,
-	linux@roeck-us.net,
-	wim@linux-watchdog.org
-Cc: vikash.bansal@nxp.com,
-	priyanka.jain@nxp.com,
-	lakshay.piplani@nxp.com,
-	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Subject: [PATCH v8 4/4] rtc: pcf8525: Add temperature sensor support via hwmon
-Date: Mon,  7 Dec 2026 10:42:09 +0530
-Message-Id: <20261207051209.1600357-5-shivprakash.gupta@nxp.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261207051209.1600357-1-shivprakash.gupta@nxp.com>
-References: <20261207051209.1600357-1-shivprakash.gupta@nxp.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUUM1ZTx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEE081F00936;
+	Mon,  7 Dec 2026 05:13:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796620413;
+	bh=EWYLBiJhGUTY08IVkvSEbpAfPqdKbXX+xaFy7MnfImQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aUUM1ZTxJJkcmIMZNFtAga3d2utCgU7FpBLk0y7Q5YjmniiBCU8aYR4qWE8hXTQyL
+	 Hp9elGr92849BAoYRHGf/cS2IzYTUacI1r363/5uayOuY1EXPNaiVqKUOABbtlbEbN
+	 6QfjlSMZrpb7azPHLpQvYXfqdoxtPqLuaLStFDhbCFiOc8ZE6z2mduQiF3KIw+pZNi
+	 yvEru8ZnIAQG7LidzC6UknIsLIaAjgU8gXNP2V32o1dPBfRBW0yyVVLH9fytX/or37
+	 wl4np6eirlGpdcAnNEdFeTfatOszfE05uKH2NJWwbyCAFuvpb+vIcza5Dbxh1JBTgV
+	 J3nL1MLTwAOkg==
+Message-ID: <sashiko-outbox-253329@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/8] dt-bindings: display/msm: eliza-hdmi-phy: Add
+ Eliza HDMI PHY
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261207-drm-msm-hdmi-eliza-v2-2-844fad3d958d@oss.qualcomm.com>
+References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
+ <20261207-drm-msm-hdmi-eliza-v2-2-844fad3d958d@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 05:13:32 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,241 +60,113 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Expose the PCF8525 on-chip temperature sensor through the hwmon
-subsystem as an optional feature controlled by
-CONFIG_RTC_DRV_PCF8525_HWMON.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] dt-bindings: phy: commit subject prefix display/msm mismatches
+  binding path
+- [Low] dt-bindings: phy: inconsistent property ordering across schema
+  sections
+- [Low] dt-bindings: phy: outdated maintainer email address for Rob
+  Clark
+--
 
-Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
-Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
----
- drivers/rtc/Kconfig       |  10 +++
- drivers/rtc/rtc-pcf8525.c | 149 +++++++++++++++++++++++++++++++++++++-
- 2 files changed, 158 insertions(+), 1 deletion(-)
+commit 5b4af85be87bf47dab206628bd3ede800a624f87
+Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 68b17ad29ed4..d5c3468e9867 100644
---- a/drivers/rtc/Kconfig
-+++ b/drivers/rtc/Kconfig
-@@ -537,6 +537,16 @@ config RTC_DRV_PCF8525
- 	  This driver can also be built as a module. If so, the module
- 	  will be called rtc-pcf8525.
- 
-+config RTC_DRV_PCF8525_HWMON
-+	bool "HWMON support for NXP PCF8525"
-+	depends on RTC_DRV_PCF8525 && HWMON && !(RTC_DRV_PCF8525=y && HWMON=m)
-+	default y
-+	help
-+	  Say Y here to expose the PCF8525 on-chip temperature sensor
-+	  through the hwmon interface (temp1_input in millidegrees Celsius).
-+	  The sensor resolution is 1 degree C.  The measurement interval is
-+	  programmable from 1 to 32 minutes via hwmon chip_update_interval.
-+
- config RTC_DRV_PCF85363
- 	tristate "NXP PCF85363"
- 	select REGMAP_I2C
-diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
-index f85103529c9c..48bb48c9e38f 100644
---- a/drivers/rtc/rtc-pcf8525.c
-+++ b/drivers/rtc/rtc-pcf8525.c
-@@ -1,10 +1,11 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-- * NXP PCF8525 RTC driver with alarm, timestamp and watchdog support.
-+ * NXP PCF8525 RTC driver with alarm, timestamp, watchdog and hwmon support.
-  *
-  * Datasheet: https://www.nxp.com/docs/en/data-sheet/PCF8525.pdf
-  */
- 
-+#include <linux/array_size.h>
- #include <linux/bcd.h>
- #include <linux/bitfield.h>
- #include <linux/bitops.h>
-@@ -14,6 +15,7 @@
- #include <linux/device.h>
- #include <linux/err.h>
- #include <linux/errno.h>
-+#include <linux/hwmon.h>
- #include <linux/i2c.h>
- #include <linux/interrupt.h>
- #include <linux/limits.h>
-@@ -30,6 +32,7 @@
- #include <linux/sysfs.h>
- #include <linux/types.h>
- #include <linux/uaccess.h>
-+#include <linux/util_macros.h>
- #include <linux/watchdog.h>
- 
- #define PCF8525_REG_CTRL1		0x00
-@@ -82,8 +85,10 @@
- #define PCF8525_CTRL4_TSF		BIT(7)
- 
- #define PCF8525_CTRL5_TSIE		BIT(7)
-+#define PCF8525_CTRL5_TEMP_RD_EN	BIT(2)
- #define PCF8525_CTRL5_XTL_TYP		BIT(0)
- 
-+#define PCF8525_CLKOUT_TCR_MASK		GENMASK(7, 5)
- #define PCF8525_CLKOUT_OTPR		BIT(4)
- #define PCF8525_CLKOUT_CLKOE		BIT(3)
- 
-@@ -241,6 +246,146 @@ static int pcf8525_rtc_set_offset(struct device *dev, long offset)
- 				 buf, sizeof(buf));
- }
- 
-+static const int pcf8525_hwmon_interval_ms[] = {
-+	32 * 60 * 1000,
-+	16 * 60 * 1000,
-+	8 * 60 * 1000,
-+	4 * 60 * 1000,
-+	2 * 60 * 1000,
-+	60 * 1000,
-+};
-+
-+static int pcf8525_hwmon_read_interval(struct pcf8525 *pcf8525, long *val)
-+{
-+	unsigned int regval;
-+	unsigned int tcr;
-+	int ret;
-+
-+	ret = regmap_read(pcf8525->regmap, PCF8525_REG_CLKOUT, &regval);
-+	if (ret)
-+		return ret;
-+
-+	/* TCR values 5 to 7 all select a period of one minute. */
-+	tcr = min_t(unsigned int, FIELD_GET(PCF8525_CLKOUT_TCR_MASK, regval),
-+		    ARRAY_SIZE(pcf8525_hwmon_interval_ms) - 1);
-+	*val = pcf8525_hwmon_interval_ms[tcr];
-+
-+	return 0;
-+}
-+
-+static int pcf8525_hwmon_write_interval(struct pcf8525 *pcf8525, long val)
-+{
-+	unsigned int tcr;
-+
-+	tcr = find_closest_descending(val, pcf8525_hwmon_interval_ms,
-+				      ARRAY_SIZE(pcf8525_hwmon_interval_ms));
-+
-+	return regmap_update_bits(pcf8525->regmap, PCF8525_REG_CLKOUT,
-+				  PCF8525_CLKOUT_TCR_MASK,
-+				  FIELD_PREP(PCF8525_CLKOUT_TCR_MASK, tcr));
-+}
-+
-+static umode_t pcf8525_hwmon_is_visible(const void *data,
-+					enum hwmon_sensor_types type,
-+					u32 attr, int channel)
-+{
-+	switch (type) {
-+	case hwmon_chip:
-+		if (attr == hwmon_chip_update_interval)
-+			return 0644;
-+		break;
-+	case hwmon_temp:
-+		if (attr == hwmon_temp_input)
-+			return 0444;
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return 0;
-+}
-+
-+static int pcf8525_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
-+			      u32 attr, int channel, long *val)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+	unsigned int regval;
-+	int ret;
-+
-+	switch (type) {
-+	case hwmon_chip:
-+		if (attr == hwmon_chip_update_interval)
-+			return pcf8525_hwmon_read_interval(pcf8525, val);
-+		break;
-+	case hwmon_temp:
-+		if (attr != hwmon_temp_input)
-+			break;
-+
-+		ret = regmap_read(pcf8525->regmap, PCF8525_REG_TEMP, &regval);
-+		if (ret)
-+			return ret;
-+
-+		*val = (s8)regval * 1000L;
-+		return 0;
-+	default:
-+		break;
-+	}
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static int pcf8525_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
-+			       u32 attr, int channel, long val)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+
-+	if (type == hwmon_chip && attr == hwmon_chip_update_interval)
-+		return pcf8525_hwmon_write_interval(pcf8525, val);
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static const struct hwmon_channel_info * const pcf8525_hwmon_info[] = {
-+	HWMON_CHANNEL_INFO(chip, HWMON_C_UPDATE_INTERVAL),
-+	HWMON_CHANNEL_INFO(temp, HWMON_T_INPUT),
-+	NULL
-+};
-+
-+static const struct hwmon_ops pcf8525_hwmon_ops = {
-+	.is_visible = pcf8525_hwmon_is_visible,
-+	.read = pcf8525_hwmon_read,
-+	.write = pcf8525_hwmon_write,
-+};
-+
-+static const struct hwmon_chip_info pcf8525_hwmon_chip_info = {
-+	.ops = &pcf8525_hwmon_ops,
-+	.info = pcf8525_hwmon_info,
-+};
-+
-+static void pcf8525_hwmon_register(struct device *dev, struct pcf8525 *pcf8525)
-+{
-+	struct device *hwmon_dev;
-+	int ret;
-+
-+	if (!IS_ENABLED(CONFIG_RTC_DRV_PCF8525_HWMON))
-+		return;
-+
-+	/* A cleared TEMP_RD_EN enables the digital readout in register 0x2e. */
-+	ret = regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL5,
-+				PCF8525_CTRL5_TEMP_RD_EN);
-+	if (ret) {
-+		dev_warn(dev, "failed to enable temperature readout: %d\n", ret);
-+		return;
-+	}
-+
-+	hwmon_dev = devm_hwmon_device_register_with_info(dev, "pcf8525", pcf8525,
-+							 &pcf8525_hwmon_chip_info,
-+							 NULL);
-+	if (IS_ERR(hwmon_dev))
-+		dev_warn(dev, "failed to register hwmon device: %ld\n",
-+			 PTR_ERR(hwmon_dev));
-+}
-+
- static int pcf8525_read_time(struct device *dev, struct rtc_time *tm)
- {
- 	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-@@ -1240,6 +1385,8 @@ static int pcf8525_probe(struct i2c_client *client)
- 	if (ret)
- 		return ret;
- 
-+	pcf8525_hwmon_register(dev, pcf8525);
-+
- 	return 0;
- }
- 
--- 
-2.34.1
+dt-bindings: display/msm: eliza-hdmi-phy: Add Eliza HDMI PHY
 
+This commit adds the Device Tree binding schema for the Qualcomm Eliza
+SoC Synopsys HDMI PHY under Documentation/devicetree/bindings/phy/.
+
+> dt-bindings: display/msm: eliza-hdmi-phy: Add Eliza HDMI PHY
+
+[Severity: Low]
+Should the subject prefix be "dt-bindings: phy:" rather than
+"dt-bindings: display/msm:"?  The only file added is under
+Documentation/devicetree/bindings/phy/, and submitting-patches.rst
+specifies "dt-bindings: <binding dir>:" to match the binding directory.
+
+> diff --git a/Documentation/devicetree/bindings/phy/qcom,eliza-hdmi-phy.ya=
+ml b/Documentation/devicetree/bindings/phy/qcom,eliza-hdmi-phy.yaml
+> new file mode 100644
+> index 0000000000000..1d6dc5b2609d6
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/phy/qcom,eliza-hdmi-phy.yaml
+> @@ -0,0 +1,71 @@
+
+[ ... ]
+
+> +maintainers:
+> +  - Rob Clark <robdclark@gmail.com>
+> +  - Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+[Severity: Low]
+Should Rob Clark's email address be updated to robin.clark@oss.qualcomm.com?
+Commit ee11d953fd23 ("MAINTAINERS: .mailmap: update Rob Clark's email
+address") updated MAINTAINERS and .mailmap to replace the old gmail
+address.
+
+[ ... ]
+
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - qcom,eliza-hdmi-phy
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  '#clock-cells':
+> +    const: 0
+> +
+> +  clocks:
+> +    maxItems: 3
+> +
+> +  clock-names:
+> +    items:
+> +      - const: iface
+> +      - const: ref
+> +      - const: xo
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +  '#phy-cells':
+> +    const: 0
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - clock-names
+> +  - '#clock-cells'
+> +  - '#phy-cells'
+
+[ ... ]
+
+> +        #clock-cells =3D <0>;
+> +        clocks =3D <&dispcc DISP_CC_MDSS_AHB_CLK>,
+> +                 <&tcsr TCSR_HDMI_CLKREF_EN>,
+> +                 <&bi_tcxo_div2>;
+> +        clock-names =3D "iface",
+> +                      "ref",
+> +                      "xo";
+> +
+> +        #phy-cells =3D <0>;
+> +
+> +        power-domains =3D <&rpmhpd RPMHPD_CX>;
+> +    };
+
+[Severity: Low]
+Should the property ordering be aligned across properties, required, and
+examples?
+
+writing-schema.rst asks for properties and required to follow the same
+order.  Here, properties lists #clock-cells before clocks/clock-names and
+power-domains before #phy-cells, while required places #clock-cells after
+clocks/clock-names and the example places #phy-cells before power-domains.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-drm-msm-hd=
+mi-eliza-v2-0-844fad3d958d@oss.qualcomm.com?part=3D2
