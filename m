@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653342;
-	b=r4MwvQUGqDdhuA9jDKK3xvVshz1Q24qDx1IfqQmwwE0CBjYDz/nPcwiizN6LPjBazcfS
-	 ClA/V08+GpvCdfgfxbIX9AdyMLgxcUoTSPU11LfhQnl3t/SpTCRFaOj0P8tGtX7tBtlJY
-	 fcC7wD+Ak8P4p+EzNHrN47AwxMqvPy5k75tg1LYbKyFzjttt9Va0vm9NX1VixX7O4CmlK
-	 FOPbjHIo58WkAXSsGGvrAgpXTnv3fX0UJM3hwEfLnH3+9lPYhThj8STClcrbkLmnLRRM7
-	 1IcbWmBnoMl3dBALCklW4tKvoF8jrqd4oh/elIP+IyHTqS8JmpsBunKBbyGggBzmtEw==
+	t=1796653420;
+	b=cJ4ITpDrLYxYMVjS4rYIp8jubMegLWMBJgEoiTdFa5fzq8QTwIU0eYoJbSu/uA4W45ip
+	 9Ig2xu3oSCw0KDw7A/I/iAlOsEtnH+wWpgO7DuICd9KObJgxERXne0dOl9QUeZ15rE1rA
+	 iyrsW91Sg6hKejYFhnxKX/DgtyJ0NGVShOgORB+68DkkK141GZuKhNFcUPVmeJPaWNxuV
+	 3ZW+Np7ZnjHphFApdy8VlNtJD5MzOAQ3izjDiRydPKIT0oqEsXL7XkrFIMF6V18TIQgW+
+	 CxJjFfzKA9C/riqXf8mrTUuEXMs5hR2v4/KVmywVGhutfHHGRQfKfvhhiGyc5T9XVZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653342;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=vBRmj/j9PauYTCbPNV7xIcR1xoh7vn73IqCz91EpUF4=;
-	b=LenOmrxIFMzJ91Uqm/epEUkLioc5NrDHuvERgFhaviS4wHaBGHdIRYCsM+cC5PayiSX+
-	 iEmQ7/sDm8Rd8Dm3KfSYh2ssdzkgfDA6xURLfi+W2DjY6kCHGDNvC7H/dvOesG+qL6qnB
-	 1KkOUNtPQdsfiHICyqXRvj32HNx2Vqgq+q0M9JI8omtx2lmgZMj5LhBQyt7L9wpKKvmVE
-	 H1SNcKjtRsDMUAV+R2c3x9+gAX62hwueZn+yWIqNokQ2SUcHMt13qF9Uc//pI690eZxgX
-	 MY74DsvtNox0vVB2fac1+vmQNKK/nlSwjwKoEMuwbhNl3zo1Q1DTZGJkb0GbRHJQ+0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653420;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=BYPOHz3cIdWrCtUc4YGhQuVXliOwzNghSsrU74y5Xrg=;
+	b=Ha+naviDtcdauJLGJVmCRySfKbl7ho9WKbgtdwKkHeDDV5+bTpMwgZqH1iNKWtTO6D3C
+	 M5OiYTUMewRzA1ZwvmKjbVbWyvGusAILG1RcnWtLCZInCK5IKMJmSiITb+Ka8EXGA4/TL
+	 sTA1Ltc5/l5gL+JmM76o2QWAh7ZJgMuatCc0f2wHVKziYETqaHLTy05Bumx/vHmRycspu
+	 d/EciGStMmJEjuxs134MQ9vwL5XWPnZ26gK7B/cK0EeDoZLdmwjNgBk2pjKQn0iTYBjdG
+	 AGYdQqRHP2x2GyhUjOBSinQCmA8m0sQK6/YDk/GydcSBC5uhTYO9yf4WGQiaEYm/Gow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=H5SaVjCZ;
-	arc=none smtp.remote-ip=212.27.42.1
-Received: from smtp1-g21.free.fr (smtp1-g21.free.fr [212.27.42.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpwAQiyW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF513606A31F;
-	Mon,  7 Dec 2026 14:22:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF513606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0A0606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 14:23:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=H5SaVjCZ
-Received: from L30177.local (unknown [213.36.132.10])
-	(Authenticated sender: vjardin@free.fr)
-	by smtp1-g21.free.fr (Postfix) with ESMTPSA id F140FB0054E;
-	Mon,  7 Dec 2026 15:21:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1796653332;
-	bh=iaor0DSltC0wI1AJkDiC0b/oMP6EuVcdRFV6jMNZQ7o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=H5SaVjCZSUsj2n5nPrU0SXVA2MTdZtSi34UsNXY4KmDTkbGKNiHPlvV/9xuOUBwGz
-	 KfHkJodT7qKaZmoLY4mkbf1rfWFRhl0rH5H5xJJn9fThjF1uO2rFnL1lO46CMr5Tzp
-	 Lm3Gcbb1ZL6E3FFqEcchguH7jbWNfYhFHlJ8jP+qjtFqzHdyRqq0BmfoWgV1MPmavE
-	 O3MMNw8x0csEpY0Htog4fQ3IxP5SvaxWl/zisFSLLAf9A1SU91PK5HstHBQACrxfmN
-	 m3Rf9FW0m5ddkHSYezFvrT6Dq8ynx+DOYh7nuKNOZzgqigKKSsivADkt2+rASRgf2k
-	 +cqSONExSFpNQ==
-Date: Mon, 7 Dec 2026 15:21:57 +0100
-From: Vincent Jardin <vjardin@free.fr>
-To: Wensheng Wang <wenswang@yeah.net>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	linux@roeck-us.net, corbet@lwn.net, skhan@linuxfoundation.org,
-	rdunlap@infradead.org, devicetree@vger.kernel.org,
-	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] hwmon: add MPQ8746 driver
-Message-ID: <axbBBe9pDFuN5ndu@L30177.local>
-References: <20261207084012.1430605-1-wenswang@yeah.net>
- <20261207084202.1430938-1-wenswang@yeah.net>
- <20261207084202.1430938-2-wenswang@yeah.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpwAQiyW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE6661F00936;
+	Mon,  7 Dec 2026 14:23:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796653420;
+	bh=BYPOHz3cIdWrCtUc4YGhQuVXliOwzNghSsrU74y5Xrg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OpwAQiyWIzrCXFcOKfkQc8r1l4Ig5XEJrAco9SowdXEJ/7UvuQTKiBnnXCClp08g2
+	 sEXmZDc9I4Zo5M/5OFAbv9JJP3Q+/EknWqJ57gp/pRd8znQGGJNPYAcmhliNqQZFnV
+	 l3aREyjWEy4A4Wlx5Pt7n8JhNhtmdmab6UTk2aHcXe/KqsstD9W3ozEhJicrpNAs5C
+	 JEwD/+N5mhxy6T4UbZ4P/zD7IZEfkEFCr32sSXiSYDOnERpt1eRW2RO23t3WiM3XIL
+	 XVpQpcTSCr0l6fz2Scwom7G+TOlPqHn1F6FD+NwlgD845l0Aj5eT0+Ony3rs4iHmAW
+	 zZJy1PXlvKFIg==
+Message-ID: <sashiko-outbox-254230@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 1/5] arm: dts: st: add bootph properties for
+ STM32MP13 boards
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Patrice Chotard" <patrice.chotard@foss.st.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-upstream_uboot_properties-v9-1-f5fc541a9629@foss.st.com>
+References: <20261207-upstream_uboot_properties-v9-0-f5fc541a9629@foss.st.com>
+ <20261207-upstream_uboot_properties-v9-1-f5fc541a9629@foss.st.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 14:23:39 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,42 +60,118 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261207084202.1430938-2-wenswang@yeah.net>
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ARM: dts: stm32: missing bootph-all on i2c3/pmic ancestors in
+  dhcor-dhsbc
+- [Low] arm: dts: st: duplicate SoC and SoM bootph properties in
+  STM32MP13 board DTS
+--
 
-On Mon, Dec 07, 2026 at 04:42:02PM +0800, wenswang@yeah.net wrote:
-> +#define MPQ8746_VIN_OV_UINT	8
-> +#define MPQ8746_IOUT_OC_UINT	16
+commit 4963d1afbc5558c3e6512610a182d8c0b47171f2
+Author: Patrice Chotard <patrice.chotard@foss.st.com>
 
-typo: _UNIT instead of _UINT ?
+arm: dts: st: add bootph properties for STM32MP13 boards
 
-[...]
+This commit adds bootph-all and bootph-some-ram properties to
+stm32mp135f-dhcor-dhsbc.dts and stm32mp135f-dk.dts to mark nodes needed
+by early boot stages.
 
-> +	if (FIELD_GET(GENMASK(6, 5), ret))
-> +		data->vout_scale = 100;
-> +	else
-> +		data->vout_scale = 125;
+> diff --git a/arch/arm/boot/dts/st/stm32mp135f-dhcor-dhsbc.dts b/arch/arm/=
+boot/dts/st/stm32mp135f-dhcor-dhsbc.dts
+> index 9b8baed6a022a..bb60e8ef673d6 100644
+> --- a/arch/arm/boot/dts/st/stm32mp135f-dhcor-dhsbc.dts
+> +++ b/arch/arm/boot/dts/st/stm32mp135f-dhcor-dhsbc.dts
+> @@ -31,6 +31,20 @@ aliases {
+>  	chosen {
+>  		stdout-path =3D "serial0:115200n8";
+>  	};
+> +
+> +	firmware {
+> +		optee {
+> +			bootph-all;
+> +		};
+> +	};
+> +
+> +	psci {
+> +		bootph-some-ram;
+> +	};
+> +
+> +	soc {
+> +		bootph-all;
+> +	};
+>  };
 
-Is the register map of the MPQ8746 the one of the MPQ8785 ?
+[Severity: Low]
+Should the shared SoC and SoM bootph properties live in the common .dtsi
+files instead of being duplicated in board DTS files?
 
-The VIN, IOUT and temperature coefficients give the same 25mV, 62.5mA
-and 1C per LSB as mpq8785_info, and these two VOUT scales are the ones
-mpq8785_identify() selects. The MPQ8785 datasheet also has
-VIN_OV_*_LIMIT at 200mV per LSB and IOUT_OC_*_LIMIT at 1A per LSB, the
-8 and 16 factors used here.
+Both stm32mp135f-dhcor-dhsbc.dts and stm32mp135f-dk.dts repeat identical
+bootph tags for 20 core nodes from stm32mp131.dtsi (optee, psci, soc, bsec,
+etzpc, gpioa..gpioi, pinctrl, rcc, scmi, scmi_clk, scmi_reset, syscfg).
+Moving them into stm32mp131.dtsi also covers stm32mp133c-prihmb.dts.
 
-If so, could the MPQ8746 be a new entry of mpq8785.c instead of a new
-driver ?
+Likewise, iwdg2, qspi, flash0, qspi_*_pins_a, uart4, uart4_pins_b, and the
+core STPMIC1 rails (vdd, vdd_ddr, vddcore, vddcpu, vref_ddr) are defined
+and enabled in stm32mp13xx-dhcor-som.dtsi, so moving their bootph-all tags
+there leaves only carrier-specific overrides in stm32mp135f-dhcor-dhsbc.dts.
 
-[...]
+[ ... ]
 
-> +static struct pmbus_driver_info mpq8746_info = {
+> @@ -434,12 +538,21 @@ connector {
+>  	};
+>  };
+> =20
+> +&vdd {
+> +	bootph-all;
+> +};
+> +
+> +&vdd_ddr {
+> +	bootph-all;
+> +};
+> +
+>  /* LDO2 is expansion connector 3V3 supply on STM32MP13xx DHCOR DHSBC rev=
+.200 */
+>  &vdd_ldo2 {
+>  	regulator-always-on;
+>  	regulator-boot-on;
+>  	regulator-min-microvolt =3D <3300000>;
+>  	regulator-max-microvolt =3D <3300000>;
+> +	bootph-all;
+>  };
+> =20
+>  /* LDO5 is carrier board 3V3 supply on STM32MP13xx DHCOR DHSBC rev.200 */
+> @@ -448,4 +561,17 @@ &vdd_sd {
+>  	regulator-boot-on;
+>  	regulator-min-microvolt =3D <3300000>;
+>  	regulator-max-microvolt =3D <3300000>;
+> +	bootph-all;
+> +};
+> +
+> +&vddcore {
+> +	bootph-all;
+> +};
+> +
+> +&vddcpu {
+> +	bootph-all;
+> +};
+> +
+> +&vref_ddr {
+> +	bootph-all;
+>  };
 
-It is only copied into data->info in mpq8746_probe(): could it be const-ified ?
+[Severity: Medium]
+Do the ancestor i2c3, pmic, and regulators nodes also need bootph-all here?
 
-Thank you,
-  Vincent
+In stm32mp13xx-dhcor-som.dtsi, these seven regulators sit under i2c3 ->
+pmic -> regulators, none of which carry a bootph-* property.  Without it,
+U-Boot's fdtgrep strips their properties and skips pre-relocation binding,
+leaving these regulator tags ineffective once the U-Boot overlay is dropped.
+
+Adding bootph-all to &i2c3, &pmic, and its regulators child node would
+match the other hierarchies here (such as etzpc -> qspi -> flash0).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-upstream_u=
+boot_properties-v9-0-f5fc541a9629@foss.st.com?part=3D1
