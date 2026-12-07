@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651776;
-	b=0URRgHGwsgHE6A2ML5pQN8fEDYG+4i6twp50goxvRNHsK3XwskVOJ50ApTGXn8DrUEjV
-	 30EmQYpT/63V5CVevUadmHzkQH3hU41Mf4/CjSyouCDh3fXttTJACt1N4UHOLpt4mhVP0
-	 m6wNxJAK9In3rGo9AV+VMHmnoPM2n6cKDGDQqlyp0rWFDJNw8AqW1HhG/1reL/oj+izOn
-	 oHwgh7G+DSWGYN55YboLcWL+QUabD6GVrDjfMUgJHeMpmS34uLelMUJoWMlPFUgg/cOuK
-	 MuZEqyDFKk9dmpXAD/jNoZRQ67CfUGhRPs6Oztx77n+A/yCSz/GePZgwn26vkH5/HbQ==
+	t=1796652510;
+	b=2QxVFq3rSa8D+SxFRcV5g1BVG6mdZ4kSin/VzBhsHNMPG0kFzvMTnsyUAiWSWONM3jFB
+	 ZMmmNtL6nP3DiKTvTtSMJ30y7kx/KDD72kC9xdoelpyYQ2HZdf3YktzWXXT6M4/MqcsEA
+	 G0NqZuQkbPMlH55P46mMGnR1KRlQd90TvNT1OlLr2qMzjbBWL8zaCh5fKJbcW9uO+kB9A
+	 bm64kA9YpsW+hfOh+My+McPhwZJZpf8Y86hlOHKgotnFqp3lfnSLwfR3+OvChQtalR/+5
+	 ji/fKqVODiyWPAYNVLIFnaB9Yu1jKlFtElsWFvGzSkF4LEgfECAZalH/6u0PSGQzXSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652510;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ZNX5OyIjnfKgLTbF6S6r+NXNzRTrk7fdNrCpO/7W124=;
-	b=YjKRkcUHaJOCd2pB83MH4qrnQoA1jE6No4DP8i1xatgapk0DXwrfub+RQTdWRie/8yoO
-	 TG9NtNxMz5uE9QIKr9sOUi1tSgje0tT+A+1+OE+ci61ZS5fOxYUrtkk7GNl6axA+QdqPf
-	 yC7RVsyUGQQPg6y9e288pnjnLs4sRWCs4Y4w9/XWXQ438vVs9JDSgdi2Osv+0rXeHTRXt
-	 H7umww4TwR9KUYWSHlXLAG7K5EuCjxeYD6B7kgbI7Mfxzq74yAFmvoYruBNHfQQ6TcBT6
-	 Tpc6d4CZzXmxIYqbLD7eWeP9ZmQJWZPwh2msRfQX+tjd2nxP2hFwiA7EcRCjbCGEEkw==
+	bh=MyTiXExyPgUnggVwd2JraiCU0tyYkVzRMX9sRjyKZBg=;
+	b=zTQ5OrR68KYe4OOM/I0QMLffwhkjq3PIphR/gfSf/soTgbO3KiNd6t+Dnngr4y/ED9RG
+	 hPR+xmtXZK3O7G76x0IT8W0Br0GYdKpqw2CCjchDA19Fs7FslPArW82VfutYnVJwzdv5o
+	 B9eKCJi20uepBkxstwvAlo7xxslveRqahRn7sR/m0bXXagkBTUkQRLrQJA+EaoRJ+xuy4
+	 lQH/sk2FNIvfAG2rKAoajUqH24TNzpqhtVENrmMg5Qs/drvWOqLEcwW+orXTNjh6SWZ7p
+	 oGOnXyzAifA1Ymms8FDmFlqGvccwhrFZ2El3fPlAxla15u7izv//h+5NdVWWseMkOyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyu4aqac;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGsTZvQ2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB95606A683;
-	Mon,  7 Dec 2026 13:56:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD982606A326;
+	Mon,  7 Dec 2026 14:08:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyu4aqac
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A8FA1F00A14;
-	Mon,  7 Dec 2026 13:56:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGsTZvQ2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F9E01F00A07;
+	Mon,  7 Dec 2026 14:08:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651776;
-	bh=ZNX5OyIjnfKgLTbF6S6r+NXNzRTrk7fdNrCpO/7W124=;
+	s=k20260515; t=1796652510;
+	bh=MyTiXExyPgUnggVwd2JraiCU0tyYkVzRMX9sRjyKZBg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fyu4aqacZj79cNi8JN7qs1KvfzAuOSmotYHssy62C1O0kEFAeNxgN3gSqwVJaoZXY
-	 mytzc5q1hi/0UWkom1HZS5MvxZVT8dcq9KmZ+PA8g4TjUrOUZM7l7Az3jEckNgbmVs
-	 z+amZM8obHlreARtJma9Or2RE6qknMMWziUVikmXihsF60bCyTpqWFxT4R2MHSIvrD
-	 19xvib+emFez7E2ftsxY94UuKkW+BUyXlroiegwLL+q5nrgPvPySDgR2Fn5vpmhaQ+
-	 /jpJbiZMH9kqLrrXa+EXyK7Lm+sQfD/hRwz9yLkgLA19EishB9XLxzvn3BCstLHq+1
-	 dOkoaP2cuCTtg==
-Message-ID: <sashiko-outbox-254182@kernel.org>
+	b=YGsTZvQ2uQMc+eVdq4V7u9g4rhqp0zEoz+Pvr6nYc2jte057NDGQ14fpb6e5y66eR
+	 mxMVH0Pm/lVC75hyQz3zm+JcMjX4kq/ViXOYPGX9P7GTInM1sqxaWcTHPNpiVEhICe
+	 g5dK6aMqnmdV9lu46QBoX4AccGndgDBcYJChZnLmKUOfMz3G/N2eHkDqlYIx0SbnkU
+	 pLGEEfsObVnaztyasqi9t/3f6laR2mx69mwWeumYN4wbGB2yxtEQa2oC5VRQLmggrY
+	 EHGN7SKK48gJYwkfzs9qnQyn7SgMtZd0twebCv7ijSgoRholME2Q01bHRVbdXI0e7B
+	 8006NJ0G1R82g==
+Message-ID: <sashiko-outbox-254204@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 5/8] HID: apple: Add support for DockChannel HID
- keyboards
+Subject: Re: [PATCH v6 4/5] counter: Add rockchip-pwm-capture driver
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michael Reeves" <michael.reeves077@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-5-5981a5a9700d@gmail.com>
-References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
- <20261207-b4-apple-mtp-keyboard-v6-5-5981a5a9700d@gmail.com>
+To: "Damon Ding" <damon.ding@rock-chips.com>
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261207123026.2491912-5-damon.ding@rock-chips.com>
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <20261207123026.2491912-5-damon.ding@rock-chips.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 13:56:15 +0000
+Date: Mon, 07 Dec 2026 14:08:29 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,100 +60,356 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 12 potential
 issues to consider:
-- [Medium] HID: apple: HID-BPF rdesc fixup wipes
-  HID_GROUP_APPLE_DOCKCHANNEL
-- [Low] HID: apple: undocumented hid_info() rewrite in
-  apple_input_configured()
+- [High] counter: rockchip-pwm-capture: unsynchronized pc->enabled and
+  clock refcounts
+- [Medium] counter: ROCKCHIP_PWM_CAPTURE and MFD_ROCKCHIP_PWM_V4 omit
+  select REGMAP
+- [Medium] counter: rockchip-pwm-capture: capture IRQ enabled before
+  pc->enabled is set
+- [Medium] counter: rockchip-pwm-capture: remove() runs before
+  counter_unregister()
+- [Medium] counter: rockchip-pwm-capture: IRQ outlives
+  counter_unregister() causing UAF
+- [Medium] counter: rockchip-pwm-capture: IRQ handler returns IRQ_NONE
+  after handling IRQ
+- [Medium] counter: rockchip-pwm-capture: missing function_read creates
+  mode-0000 sysfs
+- [Medium] counter: rockchip-pwm-capture: probe() omits counter->parent
+  initialization
+- [Medium] counter: rockchip-pwm-capture: missing watch_validate accepts
+  bogus watches
+- [Medium] counter: rockchip-pwm-capture: unconditional IRQs in
+  rkpwmc_enable_write()
+- [Medium] counter: rockchip: missing PWMV4_CTRL_UPDATE_EN in
+  rkpwmc_enable_write()
+- [Low] counter: rockchip-pwm-capture: probe() adopts running capture
+  without INT_EN
 --
 
-commit f6172fb2a0434f35ecb7bbc5b17a9ad71f258675
-Author: Michael Reeves <michael.reeves077@gmail.com>
+commit b207c1abd79e82077b5645fc6e0ce4ec4c6f6b6a
+Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 
-HID: apple: Add support for DockChannel HID keyboards
+counter: Add rockchip-pwm-capture driver
 
-This commit adds HID_GROUP_APPLE_DOCKCHANNEL, matches host-bus
-DockChannel keyboards in hid-apple with the modern Magic Keyboard Fn-key
-table, and rewords the Fn-key-disabled log message in
-apple_input_configured().
+This commit adds a Generic Counter driver for the capture function of
+Rockchip's PWMv4 controllers, exposing high and low polarity cycle
+counts and state-change events via the shared PWMv4 MFD core.
 
-> diff --git a/drivers/hid/hid-apple.c b/drivers/hid/hid-apple.c
-> index a1e4372d904df..a4a635291d11f 100644
-> --- a/drivers/hid/hid-apple.c
-> +++ b/drivers/hid/hid-apple.c
-
-[ ... ]
-
-> @@ -772,7 +782,7 @@ static int apple_input_configured(struct hid_device *=
-hdev,
->  	struct apple_sc *asc =3D hid_get_drvdata(hdev);
+> diff --git a/drivers/counter/Kconfig b/drivers/counter/Kconfig
+> index d30d22dfe5774..c070e5da3345e 100644
+> --- a/drivers/counter/Kconfig
+> +++ b/drivers/counter/Kconfig
+> @@ -90,6 +90,13 @@ config MICROCHIP_TCB_CAPTURE
+>  	  To compile this driver as a module, choose M here: the
+>  	  module will be called microchip-tcb-capture.
 > =20
->  	if (((asc->quirks & APPLE_HAS_FN) && !asc->fn_found) || apple_is_omoton=
-_kb066(hdev)) {
-> -		hid_info(hdev, "Fn key not found (Apple Wireless Keyboard clone?), dis=
-abling Fn key handling\n");
-> +		hid_info(hdev, "Disabling function quirk for device without function k=
-ey\n");
->  		asc->quirks &=3D ~APPLE_HAS_FN;
->  	}
-
-[Severity: Low]
-Why is this hid_info() message being changed here?  The commit message
-doesn't mention or explain the rewording.
-
-The same check also matches apple_is_omoton_kb066(hdev), which per
-221cea1003d8 ("HID: apple: disable Fn key handling on the Omoton KB066")
-has a physical Fn key handled in firmware rather than lacking one, so
-"device without function key" is misleading for that keyboard and drops
-the clone hint.
-
-[ ... ]
-
-> @@ -1251,6 +1261,9 @@ static const struct hid_device_id apple_devices[] =
-=3D {
->  		.driver_data =3D APPLE_HAS_FN | APPLE_ISO_TILDE_QUIRK },
->  	{ HID_USB_DEVICE(USB_VENDOR_ID_APPLE, USB_DEVICE_ID_APPLE_TOUCHBAR_BACK=
-LIGHT),
->  		.driver_data =3D APPLE_MAGIC_BACKLIGHT },
-> +	{ HID_DEVICE(BUS_HOST, HID_GROUP_APPLE_DOCKCHANNEL,
-> +		     HID_ANY_ID, HID_ANY_ID),
-> +		.driver_data =3D APPLE_HAS_FN | APPLE_ISO_TILDE_QUIRK },
-> =20
->  	{ }
->  };
+> +config ROCKCHIP_PWM_CAPTURE
+> +	tristate "Rockchip PWM Counter Capture driver"
+> +	depends on MFD_ROCKCHIP_PWM_V4
+> +	help
+> +	  Generic counter framework driver for the PWM capture functionality
+> +	  of Rockchip's PWMv4 controllers.
 
 [Severity: Medium]
-Will attaching a HID-BPF rdesc_fixup program permanently unbind hid-apple
-from DockChannel keyboards?
+Should ROCKCHIP_PWM_CAPTURE select REGMAP, and MFD_ROCKCHIP_PWM_V4 select
+REGMAP_MMIO?
 
-When a HID-BPF program modifies the report descriptor, hid_bpf_reconnect()
-triggers device_reprobe() and __hid_device_probe() resets hdev->group
-before matching the driver:
+Neither COUNTER nor MFD_ROCKCHIP_PWM_V4 selects REGMAP_MMIO or REGMAP.  In
+minimal or randconfig builds where nothing else enables regmap,
+rockchip-pwm-v4.c fails to link on __devm_regmap_init_mmio_clk, and
+rockchip-pwm-capture.c compiles regmap_read() and regmap_write() against
+the disabled stubs that trigger WARN_ONCE() and return -EINVAL on every
+register access.
 
-drivers/hid/hid-core.c:__hid_device_probe() {
-    ...
-		if (original_rdesc !=3D hdev->bpf_rdesc) {
-			hdev->group =3D 0;
-			hid_set_group(hdev);
-		}
-	}
+> diff --git a/drivers/counter/rockchip-pwm-capture.c b/drivers/counter/roc=
+kchip-pwm-capture.c
+> new file mode 100644
+> index 0000000000000..dc46cc16d05ba
+> --- /dev/null
+> +++ b/drivers/counter/rockchip-pwm-capture.c
 
-	if (!hid_check_device_match(hdev, hdrv, &id))
-		return -ENODEV;
-    ...
-}
+[ ... ]
 
-hid_set_group() calls hid_scan_report(), which resets hdev->group to
-HID_GROUP_GENERIC because it cannot reconstruct transport-assigned vendor
-groups like HID_GROUP_APPLE_DOCKCHANNEL.  hid_check_device_match() then
-rejects hid-apple with -ENODEV, falling back to hid-generic.
+> +static int rkpwmc_enable_write(struct counter_device *counter,
+> +			       struct counter_count *count,
+> +			       u8 enable)
+> +{
+> +	struct rockchip_pwm_capture *pc =3D counter_priv(counter);
+> +	struct rockchip_pwm_v4 *v4 =3D pc->v4;
+> +	int ret;
+> +
+> +	if (enable =3D=3D pc->enabled)
+> +		return 0;
+> +
+> +	if (enable) {
+> +		/*
+> +		 * Capture interrupts require the APB clock to stay enabled, so
+> +		 * keep a reference for as long as capture is running.
+> +		 */
+> +		ret =3D clk_enable(v4->pclk);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret =3D clk_enable(v4->core);
+> +		if (ret)
+> +			goto err_disable_pclk;
+> +
+> +		ret =3D clk_rate_exclusive_get(v4->core);
+> +		if (ret)
+> +			goto err_disable_core;
 
-The keyboard then loses Fn-key translation and ISO tilde handling, and
-detaching the HID-BPF program re-runs hid_scan_report(), leaving
-hdev->group stuck at HID_GROUP_GENERIC until the DockChannel device is
-re-probed or the system reboots.
+[Severity: High]
+Can concurrent writes to count0/enable and count1/enable race on
+pc->enabled and corrupt the clock and exclusive-rate refcounts?
+
+Both COUNT_LPC and COUNT_HPC attach rkpwmc_ext to the same pc->enabled
+flag, and counter_comp_u8_store() invokes rkpwmc_enable_write() with no
+lock held.  Because clk_rate_exclusive_get() and clk_rate_exclusive_put()
+can sleep, two concurrent writers can both pass the enable =3D=3D pc->enabl=
+ed
+check and double-acquire or double-release v4->pclk, v4->core, and the
+exclusive rate lock, leaking references or underflowing refcounts on shared
+clocks.
+
+Serializing enable, disable, and remove transitions with a mutex (without
+taking it in the hardirq-reachable read callbacks) would prevent this.
+
+> +		regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false));
+> +		regmap_write(v4->map, PWMV4_REG_CTRL, PWMV4_CTRL_CAP_FLAGS);
+
+[Severity: Medium]
+Does PWMV4_REG_CTRL need PWMV4_CTRL_UPDATE_EN written to PWMV4_REG_ENABLE
+for PWMV4_CTRL_CAP_FLAGS to take effect?
+
+In commit "pwm: rockchip: Add support for PWMv4", rockchip_pwm_v4_write_wf()
+unconditionally writes PWMV4_CTRL_UPDATE_EN to PWMV4_REG_ENABLE right after
+PWMV4_REG_CTRL, even when enabling from a disabled state.  If the hardware
+requires that trigger to latch PWMV4_MODE_CAPTURE, capture mode will
+silently fail to activate and produce no measurements or interrupts.
+
+> +		regmap_write(v4->map, PWMV4_REG_INT_EN,
+> +			     PWMV4_INT_LPC_W(true) | PWMV4_INT_HPC_W(true));
+
+[Severity: Medium]
+Is it necessary to unmask PWMV4_INT_LPC and PWMV4_INT_HPC whenever
+capture is enabled, even with no event watchers attached?
+
+Because rkpwmc_irq_handler() keeps no software state and only calls
+counter_push_event(), every PWM edge triggers two wasted hardirqs when
+userspace is only polling sysfs counts.  Since v4->map is initialized with
+devm_regmap_init_mmio_clk(), each regmap_read() and regmap_write() in the
+handler also calls clk_enable()/clk_disable(), contending on the regmap
+spinlock and the global clock enable_lock spinlock on high-frequency
+waveforms.
+
+Implementing counter_ops.events_configure would unmask only actively
+watched channels, assuming the hardware still latches PWMV4_REG_LPC and
+PWMV4_REG_HPC while interrupts are masked.
+
+> +		regmap_write(v4->map, PWMV4_REG_ENABLE,
+> +			     PWMV4_EN(true) | PWMV4_CLK_EN(true));
+> +
+> +		pc->enabled =3D true;
+
+[Severity: Medium]
+Can an early capture interrupt read pc->enabled as false and push a 0
+count to userspace?
+
+Stale bits in PWMV4_REG_INTSTS are not cleared before unmasking
+PWMV4_REG_INT_EN, and pc->enabled is set only after enabling interrupts
+and capture:
+
+CPU0                              <hardirq>
+rkpwmc_enable_write()
+  regmap_write(..., INT_EN, ...)
+  regmap_write(..., ENABLE, ...)
+                                  rkpwmc_irq_handler()
+                                    counter_push_event()
+                                      rkpwmc_count_read()
+                                        if (!pc->enabled)  <-- returns 0
+  pc->enabled =3D true;
+
+rkpwmc_enable_read() and rkpwmc_count_read() also perform unsynchronized
+plain reads of pc->enabled, and the disable path turns off the hardware
+and clocks before clearing pc->enabled without synchronizing with
+in-flight interrupts or readers.
+
+[ ... ]
+
+> +static const struct counter_ops rkpwmc_ops =3D {
+> +	.action_read =3D rkpwmc_action_read,
+> +	.count_read =3D rkpwmc_count_read,
+> +};
+
+[Severity: Medium]
+Does omitting .function_read leave count0/function and count1/function
+unreadable in sysfs?
+
+counter_count_attrs_create() unconditionally registers a function attribute
+for each count, so with both .function_read and .function_write NULL those
+files are created with mode 0000, and COUNTER_COMPONENT_FUNCTION watches
+fail with -EOPNOTSUPP.  Adding a .function_read callback returning
+COUNTER_FUNCTION_INCREASE fixes both.
+
+[Severity: Medium]
+Should rkpwmc_ops implement .watch_validate to reject unsupported events
+and channels?
+
+Without it, counter_add_watch() silently accepts arbitrary 8-bit event
+types and channels >=3D 2 instead of returning -EINVAL, so userspace waiting
+on an unsupported event blocks indefinitely.  Enabling many bogus
+(event, channel) entries also allocates slab memory that
+counter_push_event() linearly scans under spin_lock_irqsave() on every
+capture interrupt.
+
+[ ... ]
+
+> +	if (clr)
+> +		regmap_write(pc->v4->map, PWMV4_REG_INTSTS, clr);
+> +
+> +	/* If other interrupt status bits are set, they're not for this driver =
+*/
+> +	if (intsts !=3D clr)
+> +		return IRQ_NONE;
+> +
+> +	return IRQ_HANDLED;
+
+[Severity: Medium]
+Why does rkpwmc_irq_handler() return IRQ_NONE after handling and clearing
+capture interrupts when other bits in PWMV4_REG_INTSTS are set?
+
+The IRQ core always invokes every handler on a shared line and ORs their
+return values, so returning IRQ_HANDLED does not suppress other handlers.
+Returning IRQ_NONE here causes note_interrupt() to count handled interrupts
+as unhandled and permanently disable the IRQ line once the spurious
+threshold is hit, especially since rockchip_pwm_v4_probe() allows only one
+active function child per channel.
+
+[ ... ]
+
+> +	counter->name =3D pdev->name;
+> +	counter->signals =3D rkpwmc_signals;
+> +	counter->num_signals =3D ARRAY_SIZE(rkpwmc_signals);
+> +	counter->ops =3D &rkpwmc_ops;
+> +	counter->counts =3D rkpwmc_counts;
+> +	counter->num_counts =3D ARRAY_SIZE(rkpwmc_counts);
+
+[Severity: Medium]
+Should rockchip_pwm_capture_probe() set counter->parent =3D dev?
+
+counter_add() populates counter->dev.parent and counter->dev.of_node from
+counter->parent.  Leaving it NULL registers the counter as an orphan under
+/sys/devices/counterX with no parent device symlink or OF linkage, which
+prevents userspace and udev from mapping /dev/counterN to a specific PWMv4
+channel.
+
+[ ... ]
+
+> +	if (running) {
+> +		ret =3D clk_enable(v4->pclk);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret =3D clk_enable(v4->core);
+> +		if (ret) {
+> +			clk_disable(v4->pclk);
+> +			return ret;
+> +		}
+> +
+> +		ret =3D clk_rate_exclusive_get(v4->core);
+> +		if (ret) {
+> +			clk_disable(v4->core);
+> +			clk_disable(v4->pclk);
+> +			return ret;
+> +		}
+> +
+> +		pc->enabled =3D true;
+> +	}
+
+[Severity: Low]
+If firmware left capture running with LPC/HPC interrupts masked in
+PWMV4_REG_INT_EN, will adopting it here leave events silently broken?
+
+rkpwmc_hw_is_enabled() only checks PWMV4_REG_ENABLE and PWMV4_REG_CTRL, and
+setting pc->enabled =3D true causes later sysfs writes of 1 to enable to
+return early as a no-op without unmasking PWMV4_REG_INT_EN.
+
+Separately, the err_disable_pclk label in rkpwmc_enable_write() writes
+PWMV4_REG_ENABLE even though both error jumps occur before any capture
+register has been modified.
+
+> +	ret =3D devm_request_irq(dev, v4->irq, rkpwmc_irq_handler, IRQF_SHARED,=
+ pdev->name, pc);
+> +	if (ret)
+> +		goto err_release_clks;
+> +
+> +	ret =3D devm_counter_add(dev, counter);
+
+[Severity: Medium]
+Can rkpwmc_irq_handler() cause a use-after-free on counter->events_list
+during unbind because devm_request_irq() is registered before
+devm_counter_add()?
+
+Because devres unwinds in LIFO order, counter_unregister() runs before
+free_irq() and wakes chrdev readers while the shared IRQ handler is still
+active:
+
+CPU0                              CPU1
+devres_release_all(dev)
+  counter_unregister(counter)
+    counter->ops =3D NULL;
+    wake_up(&counter->events_wait)
+                                  counter_chrdev_release()
+                                    counter_events_list_free(...)
+                                    <hardirq>
+                                      rkpwmc_irq_handler()
+                                        counter_push_event()
+                                          list_for_each_entry(...)
+                                            <-- use-after-free
+  free_irq(v4->irq, pc)
+
+Binding devm_request_irq() to &counter->dev, or freeing the IRQ before
+counter_unregister(), ensures the handler is torn down before counter->ops
+is cleared.
+
+[ ... ]
+
+> +static void rockchip_pwm_capture_remove(struct platform_device *pdev)
+> +{
+> +	struct rockchip_pwm_capture *pc =3D platform_get_drvdata(pdev);
+> +	struct rockchip_pwm_v4 *v4 =3D pc->v4;
+> +
+> +	if (pc->enabled) {
+> +		regmap_write(v4->map, PWMV4_REG_INT_EN,
+> +			     PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false));
+> +		regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false) | PWMV4_CLK_EN=
+(false));
+> +
+> +		clk_rate_exclusive_put(v4->core);
+> +		clk_disable(v4->core);
+> +		clk_disable(v4->pclk);
+> +		pc->enabled =3D false;
+> +	}
+> +}
+
+[Severity: Medium]
+Can userspace re-enable capture via sysfs after
+rockchip_pwm_capture_remove() has already run?
+
+Because the counter is registered with devm_counter_add(),
+__device_release_driver() invokes rockchip_pwm_capture_remove() before
+devres_release_all() calls counter_unregister().  A sysfs write to
+count0/enable in that window leaves capture running and leaks the
+v4->pclk, v4->core, and exclusive-rate references, while a concurrent
+disable races on pc->enabled and double-releases them.
+
+Moving this teardown into a devm action registered before
+devm_request_irq() and devm_counter_add(), or calling counter_unregister()
+explicitly in remove() first, ensures sysfs is gone before stopping
+capture.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-b4-apple-m=
-tp-keyboard-v6-0-5981a5a9700d@gmail.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207123026.2491=
+912-1-damon.ding@rock-chips.com?part=3D4
