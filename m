@@ -1,107 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.66
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796632714;
-	b=FyfeSP9btVU4b7XvNRAEUoaJVqtDlxKHhOC9x6LWziF6si80SphjlaaH8mGpBG3iJPLS
-	 M3fZyUHMEFnYFK12ZjDlej9vUek1AJmvrr9WxuxP0Gdxx6wsdG9bGzoXe8YD6WvzYuRgn
-	 oLUe1C/BCOpKxNTY7n5xIpmsAj1r2QfIgtMo5X2haL1B0V5OfK7Vn11Y1p4Y017juaqdm
-	 A6mTjsTgB5/1h1bQ4snZ+UaxAx+hULTxGD0ddOwpZdLIkN87BdWXyj5goQdrjMvYzNUbz
-	 ebmNS3idVTxNJoyvJirq9mDkg6DHyX7rF/M6MxalYmI74GWxkLb6Jq5iz55qeVGBjgA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632714;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=BuE3qP4qYWUeZI4hXMHfF3yk/vBa+pvRQWFcd3uP2QM=;
-	b=w95fO1FlKTEymI5L7Rd/80CYzp0kyr+ZDJcNU+zK3GAyJffMj6SD0wkKGrKIK7VnhsI6
-	 s9LS1bKU85/0LZJmRFbGs6JsHCukFzRh5Oh8T4BPjC65v853NmlRiiqQVOiXFjWX8nyjH
-	 jQX59A8Ed3qn2+vPCYlBP0f+h/0wgbxlmGqHsThmoQQZXPzkpnIY+Rmro6rZg8PV28bZ4
-	 LvBILNi/A3TRn0BqZZPo5Aw3DB7uZzORyaBjqTUKC5BVFAWyNuFXLeqcSLMVTC2kdYK6Q
-	 0unvfFCvOjUkdPJM48/mpTDs7MOu8JxtvC4ZTOBeARQnecXA3eG8yPCPUJovUQN2tyw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axis.com;
-	spf=pass smtp.mailfrom=axis.com;
-	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=BN4b5CBr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.66
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013066.outbound.protection.outlook.com [52.101.83.66])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796632746;
+	b=SD678ew0uZ1IE6bI7WJoGkVvjv6yi16nVZaZCf2z3SAaccxyrDNbEQpCwON0yFSVIBQf
+	 qhxs+NdicdTKFkQziAWVFzRH5zL8ve0cNWtfUrb38eNguTKm4OM0jPSV0FlCssI9I8R6V
+	 X1pSh2DT4e8b9Pic/PsxIGwLpeqS0Z4KsFzpHh0ZRI3Kjte5BrQpni4f8i7K5PSxTiE7h
+	 DG5iQRIZucUhua+e4H3vu2khyuipsdtqf8BWjoiSRdKzdH3eyOyW4HrfjBqrXo7v5DKMk
+	 L8LyyEhPrwOZ/srDRB0durFtUFIX48gRkqghskZMJ+JIxUHE6TBU1xfL/VjwJL1LN+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632746;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=oxz240eROrad+dbZbVHwjB2CkwEiv7TE7p6qc/nrJuM=;
+	b=uLr9KdSTClAbdm3mzb0QFqcr0IJKAxqh6eyTmzecHXZ9QpoupMG/iEtSXhrr6Aavn1ms
+	 YUubzakezJQj6RiJP7GtH50uSZxou7eodIivjz1BBaIom0p4OffTFt2RXSLUQnKISyvi4
+	 +mWzFknGmHKMczB8IpUy+bqup15HtwsdQdxJyiTr8Hs5BQTAYT22nwuSDGbGHIaIEiAho
+	 CfSzwL2pElbzF7KkVNkw/akKkpMGTR6WmLWQHmyIpW0zw+BEKPp3T4Peyx5wVJ+PG1Tb+
+	 JfEWBa2QK5BHyt7wzelwoo3jMeiJQYyZtXIqFfDHcOK+r0QCSP0PeRdRXbvqXzle5oQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fynU6Aah;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC71860A2600;
-	Mon,  7 Dec 2026 08:38:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC71860A2600
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890FA606A33D;
+	Mon,  7 Dec 2026 08:39:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=BN4b5CBr
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iwWAMP/yII6K2vZRdER5qfB8J/8jpeSwf6651QSUZnVu+LtvrUrBVmJ/PR0rYrTPQTR29W/oKEt90s5Tok9nX9mbZD1TAzTxohnlRb9N2gnCBXG7KSBo1qtaLSJLtpQodt7nUMBOB/gX8P2lmIq5O8MxDCc8QY9pzzehOmAcbIg+o9ABaSpFwsLmu5vD0G8OL9DJ84D2en5lT1hGZ2YhRPDOxgx/i9JALxa2kwamYgOajAlGwjg6+e3E8pH1XtDR3ojKp2fBKhfGBRJrbvo9IU4AQ7MmqbdCe+ZOc5ZiBHp4gZKO7k0jwryUYDqwmcJ2TNO6cnT3WeuO4dMHM6WW0A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BuE3qP4qYWUeZI4hXMHfF3yk/vBa+pvRQWFcd3uP2QM=;
- b=sXBAagRTx+/Bzjddg9aClxvwW478uXkzf4N+cNAizKlyfEp3qwsWQvuvhgdWVbw1SNNEtHd+nkuyeRWEo2JgRyZsTHX0HIvRIBVzNpkcyWbjnLdIefJOxJJX/gGfwv5/ap7whIbI26o3x7FdLxraA7CWgwFxxVcQOQiQjXD3sdgphJTeTLBOLDBUN1qJfxT5Lmrp9VxvqT8BC9vUyFXmXNAYAy4j9DW0wCTK0chyBABTngNnlEqeMxccAvl01QgjXXY6U70/Mwwj0cb8QzVU7POSoN6ckIw3N28FR+Xv3G+gv/89vpF0U/9AJZSoEBs+esdLu/Q3catJExWWlszsew==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=axis.com; dmarc=pass action=none header.from=axis.com;
- dkim=pass header.d=axis.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BuE3qP4qYWUeZI4hXMHfF3yk/vBa+pvRQWFcd3uP2QM=;
- b=BN4b5CBrdSUG3BaMTGKYE4zqi6957acVux9YuOZMLsMleUg1N7t0J00AFVq3tA9WpUqwNlj9Wy48EzdZ/32FaGZJ6UfLPSIpF/gqGzKSErHY+u+dunZQ7RrS3AVqedAXq3pV6gFWcEwpD35E3O8sLVHGaDkxvkd6WL5/bpwl06U=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=axis.com;
-Received: from PR3PR02MB6107.eurprd02.prod.outlook.com (2603:10a6:102:69::13)
- by DB9PR02MB7100.eurprd02.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
- 08:38:29 +0000
-Received: from PR3PR02MB6107.eurprd02.prod.outlook.com
- ([fe80::d5ff:af3e:123b:3865]) by PR3PR02MB6107.eurprd02.prod.outlook.com
- ([fe80::d5ff:af3e:123b:3865%2]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 08:38:29 +0000
-From: Henrik Grimler <henrik.grimler@axis.com>
-Date: Mon, 07 Dec 2026 09:36:32 +0100
-Subject: [PATCH 19/22] ARM: dts: samsung: exynos3250-monk: align multiline
- properties
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-exynos-arm-cleanup2-v1-19-d703c6e16ec3@grimler.se>
-References: <20261207-exynos-arm-cleanup2-v1-0-d703c6e16ec3@grimler.se>
-In-Reply-To: <20261207-exynos-arm-cleanup2-v1-0-d703c6e16ec3@grimler.se>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: kernel@axis.com, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Henrik Grimler <henrik.grimler@axis.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=903; i=henrik@grimler.se;
- h=from:subject:message-id; bh=xwH6YmOXVKqOJiqwLxoOg8guly1cij24QnDxNIjaT7M=;
- b=owEBbQGS/pANAwAKAbAHbkkLcWFrAcsmYgBrFnBKL1dYxZs5pYozHGa+w8Pk7MXT1tAWUPiM8
- nIHOpPJCiWJATMEAAEKAB0WIQQsfymul4kfZBmp4s2wB25JC3FhawUCaxZwSgAKCRCwB25JC3Fh
- a6aDB/9MHJm9uumhNetzV7DpiKWmh3hbasLlWO8SIsphBkzjVJkArYa6smHt1SflJJh4VAQ9VFe
- dkQlg4fYAkM8Zu3N7xMi9Z+A0JYPDdMJQjfaIB9b0aPh46gO9pS/sjDvEpLw4x77xpejJFwbl4C
- O8fCfuwt6GXjVF23jjjNnSJwuKc9kLp13S3LxAN+J4Dzx8SYE2GqjCUqb0yCXQ1S6EMuPeW6Cum
- Lf3BU1G4KDjspG5nAc9HMZNSbAr4KcBLP8laL0Z+uAvJDA0cb0YB5KicpUQ45ebjlDfPtMVKtuS
- H53vvRXC7P9Wbw8ejjIN7dJbEuhli+QWy8bQWPAmNcFw7UjW
-X-Developer-Key: i=henrik@grimler.se; a=openpgp;
- fpr=2C7F29AE97891F6419A9E2CDB0076E490B71616B
-X-ClientProxiedBy: OS6P279CA0039.NORP279.PROD.OUTLOOK.COM
- (2603:10a6:e10:32::16) To PR3PR02MB6107.eurprd02.prod.outlook.com
- (2603:10a6:102:69::13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fynU6Aah
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E711F00A1C;
+	Mon,  7 Dec 2026 08:39:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796632746;
+	bh=oxz240eROrad+dbZbVHwjB2CkwEiv7TE7p6qc/nrJuM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fynU6AahNTsBeQU427UC5t8XurbAQZRBqMjTc3GXq/ngreSfupRhBL/xykGnftxlC
+	 IMmDcClmnM0pT9BcHO5b2LCEXIt2tbIWv99MgzhYD9PH6DPstqmXNzZjjuJkAt2pnc
+	 WEeihKimRgPBDw0kXm7xT0qXCS5xjbnbXONJEPkDVTGQC6dW/WKrQnhK9eXqvRb4/o
+	 YD8IXU9jmfhedAbghgnzswHXW5wF+KLFpBgWgrakE0Xeb6GTYv7F8oTYd8Lz7pzCZF
+	 behvKS2KPqYIxnvfjA33VeUz60Au3Bd69Fm0emH3AD7T64Y2EvnIRDdyV3HN2j97XS
+	 FSl8KUQLu93gg==
+Message-ID: <sashiko-outbox-253589@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 2/2] rtc: Add NXP PCF85053 driver support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lakshay Piplani" <lakshay.piplani@nxp.com>, linux-rtc@vger.kernel.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261207081003.2902219-2-lakshay.piplani@nxp.com>
+References: <20261207081003.2902219-1-lakshay.piplani@nxp.com>
+ <20261207081003.2902219-2-lakshay.piplani@nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 08:39:05 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -110,97 +59,309 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PR3PR02MB6107:EE_|DB9PR02MB7100:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: d9661e61-f97c-46ce-a6e7-ef263ece9220
-request-id: c4561863-d88e-4641-309b-08df543d77bc
-X-MS-Office365-Filtering-Correlation-Id: c4561863-d88e-4641-309b-08df543d77bc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|23010399003|366016|1800799024|376014|10067099003|56012099006|261021123027099003|261021121427099003|261009223027099003|261102123227099003|22082099003|18002099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	3J4sgXvpCPkV/cV6Q4DPP9jWpmS5ZAziOpQ8QgtmahsP0EcdYqRflCsmvgXn9OWPCcdGWoqJm5pT4iibyL5ypSGrU0SwMPkrdvB71MEHAMydHj8i3r3p+Vob7dp/QwJsiwctFi9b/GbGE9TBx0c202Hwp9+RKXXurW9Nnu4oRvLHwZvhv/wrEbNxJXsx5UwI1afmHWs633MYZllYqDhhQ80qu66ld2dYIBa9aPsUYaPoamUis680jRKPZBMTd4ILXMPJliSV6TSos5F/KYekc5+FfItBgb9dK8t+m7/ZAeEO5L1JGGUyICOv9YuH+T6z3z3uAkrEoO8Ipj0282zCxvrRIG2VkqUAQpsAJ/Daq6YGzPg2143JqtIpFPdMePc2vw+rxcymx225SFFDcEZUV75ie/pnF9iuWJTn4RWmPt+zDYdQgi3GNGZA0kgw/656UxEhptv9zsEgdqxKmtSpoQ/iuAMoCOvOfHKeZGiTainh5lLb/KrFUpOJKkyyaWV19zR+bPkPbd0Y2B4+uhXWxPGX5NtJjzlDxBgVcUInYAoxjC2U5kzWo8idw/whieQmCixQGBWA5QhwNbHRlEVwL8oBNchNlDHRCxoTU8cU3JmIVKom3BJ2qg7Qlln/vnC9Bf4SlssrQSDfb6GAZppZsvx+Xb9h2p42tUbZozrzFkk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(366016)(1800799024)(376014)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(22082099003)(18002099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cXowbFg4T0N1cDBRNEhNSEQ0NEQxUFY2NUpsWGhqb1FjRkQzdjF5RUNZV2Nt?=
- =?utf-8?B?NGNjZldIeTFUVnhRbU12R2pnWFRZNnRxdDlubmxaVk5tSTJXWisrUjJUTlAr?=
- =?utf-8?B?dlZOQTdQZ3J1ZjF5OVlEd0VHZFljN01SOWFZYjZoS0NjSFU3Mk9od09neGdO?=
- =?utf-8?B?MHRma0RURllKbGNLOXVueHN1ZEhzcmY1OGVFVDVlWGxSN1dwem1VeFhzK0xt?=
- =?utf-8?B?bDhWV1dITkErVXdUczJTbXdlQzdqdlFvS0Q1VDVZZXgyM3BabUJNS3c4UHJX?=
- =?utf-8?B?dGI5b0pFZDhYcXg3enNLa0s3VmNRZHhWNzVtSTFtYVZCOXk2WUc3L2Nld0lh?=
- =?utf-8?B?VGlNOUl1VFZDNjBrRU81anROMjdNcWZhZlU0NEdiOEdwNll1Tyt1WGVtVlh2?=
- =?utf-8?B?U2l2YUZqakk5bEVhVjlSL1I3Z1dLOTBhZHVzVVZhVFYwM1dqV0pqcnIrcWNz?=
- =?utf-8?B?bkZqSkNGTmRQbUVuY09HaGxjRzhnSlF4eTltWHhobWUvckdESGRYaGxXNnBo?=
- =?utf-8?B?Y0dWbDFmR0txNkdhWEZyajRSd3p0Y1c0UmJ0RkNYVTZ5TEZiNmJKbnF3OURy?=
- =?utf-8?B?WGpqVk9kQ1pqNjRxTmc5ZkcxT1JCak1temtlNTBHNE1Oc1BwMWdRUUZOVU5v?=
- =?utf-8?B?T2xENUREU0pOWXRQWW92c005NnVYbEVBWG83Ny9vdHo2K2pnTHJlTy9tZTRx?=
- =?utf-8?B?eHhXSFlQejlXRmpaNjFPd1IrdmFGRTgrVTY3L1J2RXR3WXl3b3R2Uy82TjJ4?=
- =?utf-8?B?RUY4YUVEa3M2NFJWZmxlK0dyRkhJRVhRTWVFWlpoOTlVMEJCWHVobEtPdTFq?=
- =?utf-8?B?b3ZGdDdXMWFIK2JYYlpCMzAwalZWRHRKSkZSS0tUZENLOWZLWnhOVURZSnFG?=
- =?utf-8?B?dmpjSVJHMTMrNVRTQnlqMzZKajJDS3IwTVFZZFc2ZFA2dnIwU3hJUENQZGUv?=
- =?utf-8?B?VU1leS9nQkF2SGZqZm5NSjZ1aGQrR2dqVmhZYWJqV3NQOC9NajBKcEVUeXFN?=
- =?utf-8?B?N3Z3ZEgrVU95dGZ3R0Y1ZzJ4Yk45eFRLemtLa1RRb2JGakJWVU9ES1YzTitw?=
- =?utf-8?B?MkQvQ09EVy93OGdmT0dQTE1aMzJ5a2dkWXVQRnhpSWZJSm43bGdtUVJjbVd1?=
- =?utf-8?B?RVNMNHlYQTFQYjdZWjFEc2J2cWlnRnpTWmRwUkFnU1VRcU5iS29wWFdYbUMx?=
- =?utf-8?B?dFR1RzlyZFlNenhsYzZDd213MTYyS0I4U1pudjN5TUl3S0hWWDN0ZkNMakFK?=
- =?utf-8?B?SVU2QVRyWTVzUFlMMWRJbXFPVnFzMjhocjFVa2pnZGsvSENkNU9BMW1ZWVBB?=
- =?utf-8?B?THRXR3h4K0tqbHpkTzB5WW1xaE9mejRTeWk1NEk5b3pUeG5qUXNkbkVyNThi?=
- =?utf-8?B?Q3FlQW81RC9IWk1WUXVKNWdvSVlvbTE2WUlNQ1VBYldsbUJuZGhlZkVDSkN4?=
- =?utf-8?B?ZE9KOXMyNEhVRVhRUkw0RTdFYVRUTUpQQXU0L0d1ZGVLQWhDbU96VTQvcEtX?=
- =?utf-8?B?OS9HU0Z5M3FVejhpVTRNMEZmeTIwYllaWHRFbU9RYmlacUo4cytnMklCa2pQ?=
- =?utf-8?B?OWFTQ0tCdUNneGRFRlE5V1EyZEo3eTZYTDJPL3Ztc1pURHgvVFV2RTZTZkNI?=
- =?utf-8?B?ZGpWYkFtZTVrcnY5RDFEaTN3ZGRUaHRkSkZVNXh2WG1zL2wvWHl5U3M5WURB?=
- =?utf-8?B?RDlYVjN6Z1orN01MSWNBVVp5VkhjN1g0N0MwYTlvZHhVaFNkLzBiOUZVdy9Q?=
- =?utf-8?B?VW9RUzM1Skd1VmEyRk81N3dEclk0RjdzaTVmTlQyTE4vNS8zeElhcUQ5Qnho?=
- =?utf-8?B?clh2cFRSdDBpZFo5V1RzeTl4cXpMVFQyMEpOWi9FSlBrWjhadUpWNnJ5YnpF?=
- =?utf-8?B?TjFxSWsrdlhkbmhwMDRWNnNnRjdwUjl3VWtnM1VqNTZEWEtTOXBnWm02VTJh?=
- =?utf-8?B?YUNQVmZ0RWQ1cUdQY0x5K28zdVhyak0vL3d6amtyMFR5dTdmcjFNRXNDTjRK?=
- =?utf-8?B?Zk5pWkliR3hZZzZ5Vmg5SFlnSUJuVDV6MWg5aitvZVowVWNJRHplRXU2UStW?=
- =?utf-8?B?V09pY0tXclBKekxud21iZTdRdm9vb3IyTzF4NHYwc3I0QjUyNktpMm91Tk5z?=
- =?utf-8?B?R0tBRUczVkF1RWpYdk1RVlRONk4vMkdQbnU1dEpiUkg4bTFnbXhKOFdKVVBo?=
- =?utf-8?B?WlNPeFhRcHlLMzVZdTFpTjk3LzJxYXZabldEdEo3UTZReHJqcWM2MzUyR1JJ?=
- =?utf-8?B?eHp2VWYrL2tPWmR6VVZmMzNpTW9IY1YrUkNGejBrT3BJY2J3enhXRU9SdEdI?=
- =?utf-8?B?RHJiSS9mSzdTMi93OXRkaXF5SkNxa1RrV2dZbHpjaWlTRzlhZkFGQT09?=
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c4561863-d88e-4641-309b-08df543d77bc
-X-MS-Exchange-CrossTenant-AuthSource: PR3PR02MB6107.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:38:29.0843
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +BvzhxSw6WfF0SGj4reU37XzLa3FwzWGL4LK6YpsLwBzzDYAB3DqaecGwJ6ljoR+EB1blcMKLDhBcBYAAzpS5w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR02MB7100
 
-Multiline properties should be aligned to the first " or <. Fixes
-warnings from dt-check-style in strict mode like:
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [High] rtc: pcf85053_probe() wake IRQ registration conflicts with I2C
+  core
+- [Medium] rtc: pcf85053: pcf85053_rtc_set_alarm() returns -EINVAL
+  instead of -ETIME
+- [Medium] rtc: pcf85053: pcf85053_clkout_is_prepared() returns negative
+  errno as true
+- [Medium] rtc: pcf85053: RTC_VL_CLR clears data-invalid flags without
+  CAP_SYS_TIME
+- [Medium] rtc: pcf85053: IRQ enabled in pcf85053_probe() races with RTC
+  registration
+- [Medium] rtc: pcf85053: unlocked pcf85053_irq() races with alarm
+  programming
+- [Low] rtc: misplaced PCF85053 Kconfig/Makefile entries and OF
+  dependency
+- [Low] rtc: pcf85053: positional name initializer in pcf85053_id[]
+--
 
-  samsung/exynos3250-monk.dts:210: [continuation-alignment] continuation should align to column 46 (to < or ")
+commit 927f194763092e0cb8af03e85a8bace90b4eacea
+Author: Lakshay Piplani <lakshay.piplani@nxp.com>
 
-Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>
----
- arch/arm/boot/dts/samsung/exynos3250-monk.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+rtc: Add NXP PCF85053 driver support
 
-diff --git a/arch/arm/boot/dts/samsung/exynos3250-monk.dts b/arch/arm/boot/dts/samsung/exynos3250-monk.dts
-index d59ed46614bd..8367e7a8e042 100644
---- a/arch/arm/boot/dts/samsung/exynos3250-monk.dts
-+++ b/arch/arm/boot/dts/samsung/exynos3250-monk.dts
-@@ -207,7 +207,7 @@ s2mps14_osc: clocks {
- 			compatible = "samsung,s2mps14-clk";
- 			#clock-cells = <1>;
- 			clock-output-names = "s2mps14_ap", "unused",
--				"s2mps14_bt";
-+					     "s2mps14_bt";
- 		};
- 
- 		regulators {
+This commit adds an I2C RTC driver for the NXP PCF85053, supporting time
+and alarm operations, wakeup interrupts, a 32.768 kHz clock output, and
+primary/secondary bus ownership.
 
--- 
-2.43.0
+> diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
+> index 73ec9230edfd0..0c952a764c365 100644
+> --- a/drivers/rtc/Kconfig
+> +++ b/drivers/rtc/Kconfig
+> @@ -1031,6 +1031,17 @@ config RTC_DRV_PCF85063
+>  	  This driver can also be built as a module. If so, the module
+>  	  will be called rtc-pcf85063.
+> =20
+> +config RTC_DRV_PCF85053
+> +	tristate "NXP PCF85053"
+> +	depends on OF && I2C
+> +	select REGMAP_I2C
+> +	help
+> +	  If you say yes here you get support for the NXP PCF85053 I2C Bootable=
+ CPU RTC
+> +	  chip.
+> +
+> +	  This driver can also be built as a module. If so, the module
+> +	  will be called rtc-pcf85053.
+> +
+>  config RTC_DRV_RV3029C2
+>  	tristate "Micro Crystal RV3029/3049"
+>  	depends on RTC_I2C_AND_SPI
+> diff --git a/drivers/rtc/Makefile b/drivers/rtc/Makefile
+> index 46f1a0fc24165..bd5f5534caaac 100644
+> --- a/drivers/rtc/Makefile
+> +++ b/drivers/rtc/Makefile
+> @@ -131,6 +131,7 @@ obj-$(CONFIG_RTC_DRV_PALMAS)	+=3D rtc-palmas.o
+>  obj-$(CONFIG_RTC_DRV_PCF2123)	+=3D rtc-pcf2123.o
+>  obj-$(CONFIG_RTC_DRV_PCF2127)	+=3D rtc-pcf2127.o
+>  obj-$(CONFIG_RTC_DRV_PCF85063)	+=3D rtc-pcf85063.o
+> +obj-$(CONFIG_RTC_DRV_PCF85053)	+=3D rtc-pcf85053.o
+>  obj-$(CONFIG_RTC_DRV_PCF8523)	+=3D rtc-pcf8523.o
+>  obj-$(CONFIG_RTC_DRV_PCF85363)	+=3D rtc-pcf85363.o
+>  obj-$(CONFIG_RTC_DRV_PCF8563)	+=3D rtc-pcf8563.o
 
+[Severity: Low]
+Should RTC_DRV_PCF85053 be moved into the "I2C RTC drivers" (if I2C)
+section of drivers/rtc/Kconfig and drop "depends on OF"?  It is an
+I2C-only driver, and pcf85053_probe() already handles instantiation
+without a firmware node, so requiring OF blocks non-OF platforms
+unnecessarily.
+
+Removing "depends on OF" also means dropping the of_match_ptr() wrapper
+on pcf85053_of_match in pcf85053_driver so !CONFIG_OF builds do not warn
+about an unused variable.  In drivers/rtc/Makefile, rtc-pcf85053.o should
+also be placed alphabetically before rtc-pcf85063.o.
+
+> diff --git a/drivers/rtc/rtc-pcf85053.c b/drivers/rtc/rtc-pcf85053.c
+> new file mode 100644
+> index 0000000000000..fa1d97fc2f32e
+> --- /dev/null
+> +++ b/drivers/rtc/rtc-pcf85053.c
+
+[ ... ]
+
+> +static irqreturn_t pcf85053_irq(int irq, void *dev_id)
+> +{
+> +	struct device *dev =3D dev_id;
+> +	struct pcf85053 *pcf85053 =3D dev_get_drvdata(dev);
+> +	unsigned int st;
+> +	int err;
+> +
+> +	err =3D regmap_read(pcf85053->regmap, PCF85053_REG_ST, &st);
+> +	if (err || !(st & PCF85053_BIT_AF))
+> +		return IRQ_NONE;
+> +
+> +	/*
+> +	 * The alarm matches every day; disable AIE to make it one-shot. Mask
+> +	 * the interrupt before clearing AF so there is no window where AF is
+> +	 * cleared but AIE is still able to re-assert the line.
+> +	 */
+> +	err =3D pcf85053_set_aie(pcf85053->regmap, false);
+> +	if (err)
+> +		dev_err_ratelimited(dev, "failed to disable alarm interrupt\n");
+> +
+> +	/* Clear AF to release the interrupt line. */
+> +	err =3D pcf85053_clear_status(pcf85053->regmap, PCF85053_BIT_AF);
+> +	if (err) {
+> +		dev_err_ratelimited(dev, "failed to clear alarm flag\n");
+> +		return IRQ_HANDLED;
+> +	}
+> +
+> +	rtc_update_irq(pcf85053->rtc, 1, RTC_IRQF | RTC_AF);
+> +	return IRQ_HANDLED;
+> +}
+
+[Severity: Medium]
+Can pcf85053_irq() clobber a newly armed alarm because it runs without
+rtc->ops_lock?
+
+CPU0                              CPU1
+pcf85053_irq()
+  regmap_read(ST) -> AF=3D1
+                                  alarmtimer_suspend()
+                                    ...
+                                    mutex_lock(&rtc->ops_lock)
+                                    pcf85053_rtc_set_alarm()
+                                      clear AF, set AIE=3D1
+                                    mutex_unlock(&rtc->ops_lock)
+  pcf85053_set_aie(false)  <-- clears newly armed AIE=3D1
+  clear AF
+  rtc_update_irq()
+
+Because rtc->irqwork runs asynchronously on system_wq and pm_stay_awake()
+does not abort normal suspend when events_check_enabled is false, the
+system can enter suspend with AIE=3D0 and miss the wakeup alarm.
+
+Also, if pcf85053_clear_status() fails after pcf85053_set_aie(false) has
+already succeeded, returning early skips rtc_update_irq(), leaving AIE=3D0
+without scheduling rtc_timer_do_work() to reprogram queued timers.
+
+Holding guard(rtc_ops)(pcf85053->rtc) in pcf85053_irq() serializes it
+with alarm programming, and calling rtc_update_irq() even if clearing AF
+fails avoids stranding queued timers.
+
+[ ... ]
+
+> +static int pcf85053_rtc_set_alarm(struct device *dev, struct rtc_wkalrm =
+*tm)
+> +{
+> +	struct pcf85053 *pcf85053 =3D dev_get_drvdata(dev);
+> +	bool is_24h, is_bin;
+> +	struct rtc_time now_tm;
+> +	time64_t now, later;
+> +	unsigned int ctrl;
+> +	u8 sec, min, hr;
+> +	int err;
+> +
+> +	/* Secondary has read-only access to the alarm registers. */
+> +	if (!pcf85053->is_primary)
+> +		return -EACCES;
+> +
+> +	/* The alarm matches only HH:MM:SS, so reject requests beyond 24 hours.=
+ */
+> +	later =3D rtc_tm_to_time64(&tm->time);
+> +
+> +	err =3D pcf85053_rtc_read_time(dev, &now_tm);
+> +	if (err)
+> +		return err;
+> +
+> +	now =3D rtc_tm_to_time64(&now_tm);
+> +
+> +	if (later <=3D now)
+> +		return -EINVAL;
+
+[Severity: Medium]
+Should this return -ETIME instead of -EINVAL when later <=3D now?
+
+If the hardware seconds counter rolls over between __rtc_set_alarm() and
+pcf85053_rtc_read_time(), the RTC core relies on -ETIME to schedule
+rtc->irqwork and expire the alarm.  Returning -EINVAL instead causes
+rtc_timer_enqueue() to fail and dequeue the timer, and causes
+rtc_timer_do_work() to drop it without invoking its callback.
+
+[ ... ]
+
+> +	case RTC_VL_CLR:
+> +		/* Only the primary interface may write the status register. */
+> +		if (!pcf85053->is_primary)
+> +			return -EACCES;
+> +
+> +		return pcf85053_clear_status(pcf85053->regmap,
+> +					     PCF85053_BIT_OF | PCF85053_BIT_RTCF);
+
+[Severity: Medium]
+Should RTC_VL_CLR be removed here?  Clearing PCF85053_BIT_OF and
+PCF85053_BIT_RTCF clears the RTC_VL_DATA_INVALID condition without
+programming a valid time, defeating the validity check in
+pcf85053_rtc_read_time() so later readers trust corrupted clock values.
+
+In addition, rtc_dev_ioctl() only checks CAP_SYS_TIME for core
+time-setting ioctls and dispatches RTC_VL_CLR directly to ops->ioctl(),
+allowing any user who can open the RTC device to bypass CAP_SYS_TIME.
+Data-invalid flags should only be cleared by set_time().
+
+[ ... ]
+
+> +static int pcf85053_clkout_is_prepared(struct clk_hw *hw)
+> +{
+> +	struct pcf85053 *pcf85053 =3D clkout_hw_to_pcf85053(hw);
+> +	unsigned int val =3D 0;
+> +	int err;
+> +
+> +	err =3D regmap_read(pcf85053->regmap, PCF85053_REG_CLKO, &val);
+> +	if (err)
+> +		return err;
+> +
+> +	return !!(val & PCF85053_REG_CLKO_CKE);
+> +}
+
+[Severity: Medium]
+Does returning a negative errno here get treated as true by the clock
+framework?
+
+clk_core_is_prepared() assigns the return value of ops->is_prepared() to
+a bool, so an I2C read failure like -EIO evaluates to true.  During
+clk_unprepare_unused_subtree(), that causes the clock framework to call
+pcf85053_clkout_unprepare() and claim XCLK and disable CLKOUT even though
+reading the register failed.  Returning 0 on error avoids this.
+
+[ ... ]
+
+> +		err =3D devm_request_threaded_irq(dev, client->irq,
+> +						NULL, pcf85053_irq,
+> +						IRQF_ONESHOT,
+> +						"pcf85053", dev);
+> +		if (err)
+> +			return dev_err_probe(dev, err,
+> +					     "unable to request IRQ %d\n",
+> +					     client->irq);
+
+[Severity: Medium]
+Can requesting client->irq without IRQF_NO_AUTOEN race with
+devm_rtc_register_device() if an alarm is already pending in hardware?
+
+CPU0                              CPU1
+__devm_rtc_register_device()
+  __rtc_read_alarm() -> AIE=3D1
+                                  pcf85053_irq()
+                                    pcf85053_set_aie(false)
+                                    clear AF
+                                    rtc_update_irq()
+                                  rtc_timer_do_work()
+                                    timerqueue empty, AIE stays 0
+  rtc_initialize_alarm()
+    enqueues aie_timer  <-- AIE is 0 in hardware
+
+Because probe leaves AIE and AF untouched, a pending alarm can fire
+immediately and clear AIE while __devm_rtc_register_device() is still
+initializing, leaving an enabled timer queued in software with AIE=3D0 in
+hardware.  Concurrently, rtc_device_get_offset() writes rtc->start_secs
+and rtc->offset_secs without ops_lock while rtc_timer_do_work() reads
+them.
+
+Requesting the IRQ with IRQF_ONESHOT | IRQF_NO_AUTOEN and calling
+enable_irq() after devm_rtc_register_device() closes this window.
+
+> +		set_bit(RTC_FEATURE_ALARM, pcf85053->rtc->features);
+> +		err =3D devm_device_init_wakeup(dev);
+> +		if (err)
+> +			return dev_err_probe(dev, err,
+> +					     "failed to initialize wakeup\n");
+> +		err =3D devm_pm_set_wake_irq(dev, client->irq);
+> +		if (err)
+> +			return dev_err_probe(dev, err,
+> +					     "failed to set wake IRQ\n");
+
+[Severity: High]
+Does unconditionally calling devm_pm_set_wake_irq() break probe whenever
+wakeup-source is set in device tree?
+
+When wakeup-source is present, of_i2c_get_board_info() sets
+I2C_CLIENT_WAKE, and i2c_device_probe() already calls
+device_init_wakeup() and dev_pm_set_wake_irq() before invoking
+pcf85053_probe().  Calling devm_pm_set_wake_irq() again hits the
+dev_WARN_ONCE() check in dev_pm_attach_wake_irq() and returns -EEXIST,
+causing probe to fail.
+
+The driver can rely on the I2C core's wakeup-source handling, or skip
+setting up wakeup and the wake IRQ when device_can_wakeup(dev) is already
+true.
+
+[ ... ]
+
+> +static const struct i2c_device_id pcf85053_id[] =3D {
+> +	{ "pcf85053", .driver_data =3D (kernel_ulong_t)&config_pcf85053 },
+> +	{ }
+> +};
+
+[Severity: Low]
+This isn't a bug, but new struct i2c_device_id entries should use named
+initializers for all fields (i.e. .name =3D "pcf85053").
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207081003.2902=
+219-1-lakshay.piplani@nxp.com?part=3D2
