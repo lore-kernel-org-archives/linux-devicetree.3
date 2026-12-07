@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649439;
-	b=mycksEDtiuzE+acgta3hX2z8ksXegnPxQc4SlCfD+vO5k8TCMAZ6Vc6DrZE9F/0qRcFZ
-	 vi68SfNbBbHjWICqJMG3OZaCx+sx0W1PgIsaeLrwXY4CHSBZNS0NH1Zk8ub2vxAOyS7dT
-	 zz7qNaHnpiPFSf2Qta7el5M+At95kduDJOj4cpkkvBJJ0gPNp7af9tmpKbT2Ad6nUysmJ
-	 wKLQdpquCJfxE0tOawSMp7iJD3Oa/35L9MtpfU1lJqMWbVp3OmvY5F7Aara6yYVyfdLs2
-	 PA39owxquPNm5jog1U1/23rjwA+snCzwwDYRgjlGxmFcOFzvdjcPu7qabmyvWRqFwOA==
+	t=1796649475;
+	b=01rKq0Cd1Iyi35G8FOQeeA6ooOn/rJ8xqvgp9uH6k8HqgGvfQY8NhMvrZXfgO//DiGWK
+	 QZdTVK8CxfyviZ3sRvsQb/KZ2xOMu+2dgj2ikzyD24qCW/vfHNh4Y1rh4FTUwTbXuVOfG
+	 orKYhEb8wCx26Shi/s+rzQ7rsh6tkQOLGmK9jukMVbIMxRPOVhyDI5w3gFadGEGtPO9wo
+	 S/8a4+P+E0g5WNo6S1heEIhcEX0fTxwu/G6Wo53tZVojkZup7tIjZ/47kV3mfJb881O2k
+	 N/ylobMji8fxw66nBoi/LL0kud6ieQjAtEYzlVBSurCqel4WUJt49KCjLSlmoSwUlag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649439;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Fajhj9C0o6Am892z+gO9fzfCKVejIsWUW7z8gNY6xWA=;
-	b=efg7OsFoopiAkj08rB10aTMJd5jHZ3M2loYcnQbWPfEBEccJyVKfRJxyqEVyM9F4370F
-	 PuXE59OatB380bkC6cM8iaGcmAJMNiUhs0kAEwr5Pj21d6nb3vSeBokAPoNA9wUPR+89x
-	 c9NQVZcvof5pv6rq3O64/949RnPThuHOmyNxnaeZsqx9QICNg0xiewjV94EeEo0zbBWjl
-	 tqxO9I8uUTbWRPKNMtfHLjYcynoDN+Or68484oHshOfzojuaSqKBmlAC7qegNeTs2yUyC
-	 oMF32EzIlIiHJVcggqqR+j6wUfguqU0Wt+XhoSGB1NBIV2RaS4P3mWcVHZxiGuPyVHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649475;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=k3GtvU4bjiblsJkle5VDMKQ04oIGxybf1AFXzq9PiSU=;
+	b=dt5bvvzMuEQ23XnKWeYUJUD4sQFKp7+0NK913MbupmpLGM81k2hFegM64cVapV/zH9ut
+	 Vi4CqoziOBfyA8L3zUYAogOWw9hfjeuHv9J0klOZ9YPxrjUb+slLc3ZMF7sE3qsiTXKXK
+	 I03jPNqwC3IwQBh8P46k4FIwGu4w2EgwaO/3qoEy7Ul01V5LrZm2JG5MXAH2aNBcV8zqP
+	 TS2WxWJ/DOUu4pCImZP82Yq7+06eBMotYcV4MKCmmNgZpm2zYYGYsFkeBtRr8nOsBfPI7
+	 MmXsfVTbKgkGG19CL7lE59q5CVOMEr6NFIvYoy9ae/rWXY5cAN/sbm/pmvmbQL3WxIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcr1rfid;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHBDAL0S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C3B606A31D;
-	Mon,  7 Dec 2026 13:17:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4747B606A31D;
+	Mon,  7 Dec 2026 13:17:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcr1rfid
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 025951F00936;
-	Mon,  7 Dec 2026 13:17:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHBDAL0S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B6DA1F00936;
+	Mon,  7 Dec 2026 13:17:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649439;
-	bh=Fajhj9C0o6Am892z+gO9fzfCKVejIsWUW7z8gNY6xWA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hcr1rfidVVebTWV1Anpn2UpybAwnyZKTfOzaCsiUO3971dj5QXZaob4SommkWTYl+
-	 ob95w5nDOeWNN8u/wMsui6TegF1cC8etgs9IUMHGJeWH6b79tqAhm7Vjw8btBkO4s8
-	 Xr7bzRxfdDdBhnYO78/iXNpRQlUMP61Iur658mS42q59ytzuwysVqq9hIFpINI0o4k
-	 sIIm4/uKlD/wBJIDpcvFMbFCETlp3yPgmAG8g7tS82ly+hWlKf2VtIvDxOowezm0jX
-	 zjb/fDEOf0FRTaGiiDhaQ1A3AUWwJJA5RmAmv2EHxuR/oczNorPjZ+pj86rHYrm8YN
-	 VxDQwTvbxr12g==
-Message-ID: <sashiko-outbox-254114@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/5] mfd: Add Rockchip PWMv4 core driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Damon Ding" <damon.ding@rock-chips.com>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261207123026.2491912-3-damon.ding@rock-chips.com>
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207123026.2491912-3-damon.ding@rock-chips.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 13:17:18 +0000
+	s=k20260515; t=1796649474;
+	bh=k3GtvU4bjiblsJkle5VDMKQ04oIGxybf1AFXzq9PiSU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DHBDAL0S8XVidrhIZ3vUUhyCQrE0fwUnzPRvz7s4nbqo1rzy3beITYYIiUBkRH1v0
+	 DPhBPjzexElEJBWHaOQBJCED8h/NM12h3xCGrhRIEOUtedWq0vnSpa33pa5p/xFLnv
+	 bFPxFHF8uqsvzIrPzGqzTlkFuOMG7Y8r7I+6zF5xfbPRvjphj4++G0sdJAAKrouA5O
+	 /KUjDYL9OXsuVniQ7OaUe9WZ4UQQs/BEk2XPKOOphv89VxC8Rkr1PjfANe3wav9xa8
+	 1La+GjT8eG5bsCtI9rEvEe3qL4yd8hpoykjl1E+rlkjRNvp5Dc1kTz74Q9Uq67TOoo
+	 kVjbZOYR9h87A==
+Date: Mon, 7 Dec 2026 14:17:52 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Chris Scott <gilroyscott1970@gmail.com>
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, pawlik.dan@gmail.com,
+	zhengping.zhang@airoha.com
+Subject: Re: [PATCH net-next 2/3] net: airoha: npu: attach a coherent pool in
+ the NPU window
+Message-ID: <axayAOuweCkokZRe@lore-desk>
+References: <20261207120955.88611-1-gilroyscott1970@gmail.com>
+ <20261207120955.88611-3-gilroyscott1970@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,170 +63,113 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Mm6ogmgICWzxPVjO"
+Content-Disposition: inline
+In-Reply-To: <20261207120955.88611-3-gilroyscott1970@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] mfd: rockchip-pwm-v4: missing select REGMAP_MMIO in Kconfig
-- [Medium] mfd: rockchip-pwm-v4: unclocked MMIO mux ops and missing
-  NO_REPARENT
-- [Medium] mfd: rockchip-pwm-v4: partial enable mask check in
-  rockchip_pwm_v4_is_enabled()
-- [Low] mfd: rockchip-pwm-v4: hardware mux programmed before child-count
-  check in probe
-- [Low] mfd: rockchip-pwm-v4: unnecessary bespoke parent accessor
-  rockchip_pwm_v4_from_dev()
---
+--Mm6ogmgICWzxPVjO
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit a5982e3a453267799322896ebc33fd493a1cb8d6
-Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> The EN7581 NPU can only address host DRAM at 0x80000000-0xbfffffff;
+> higher addresses alias the lower 1 GiB. The coherent buffers allocated
+> on the NPU device are all shared with the NPU: since mt76 uses the NPU
+> device as dma_dev, these are the NPU TX/RX descriptor rings, the HW-RRO
+> ba_bitmap/addr_elem/msdu_pg/session buffers and the NPU TXD buffers.
+> On a 2 GiB board nothing keeps them below 0xc0000000; they normally
+> land there only because of early-boot allocation order. With low DRAM
+> reserved away on W1700K the SoC hangs right after mt7996 firmware load.
+>=20
+> If the NPU node has an optional "dma" reserved-memory region, attach it
+> as the device coherent pool so all of these come from the window. The
+> next patch moves the mailbox buffers to coherent memory as well.
+>=20
+> Unlike a restricted-dma-pool this leaves streaming mappings alone.
+> Packet buffers are passed through to the WiFi DMA engine: on W1700K
+> with 96% of TX skbs and ~20% of RX page_pool buffers above 0xc0000000,
+> host-path traffic and sha256 file round-trips stay intact, at the same
+> throughput as without a pool, whereas a restricted-dma-pool (swiotlb
+> bouncing) costs ~22% of host-path TX.
+>=20
+> A device coherent pool has no fallback once full; mt76 and the mailbox
+> use ~10.7 MiB with MT7996, so the DT region should be 16 MiB.
+>=20
+> This patch was written with the help of Claude (Anthropic, claude-
+> opus-5-5).
+>=20
+> Link: https://lore.kernel.org/r/atCRsquzA1UxSpCc@mediatek.com
+> Tested-by: Daniel Pawlik <pawlik.dan@gmail.com>
+> Signed-off-by: Chris Scott <gilroyscott1970@gmail.com>
 
-mfd: Add Rockchip PWMv4 core driver
+Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
 
-This commit adds the core MFD driver and shared register/state header for
-the Rockchip PWMv4 hardware block, owning the shared MMIO regmap, clocks,
-and interrupt and populating a single enabled child function device from
-device tree.
-
-> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-> index 87ed55c155f03..d577e15fd259e 100644
-> --- a/drivers/mfd/Kconfig
-> +++ b/drivers/mfd/Kconfig
-> @@ -1433,6 +1433,21 @@ config MFD_RN5T618
->  	  additional drivers must be enabled in order to use the
->  	  functionality of the device.
+> ---
+>  drivers/net/ethernet/airoha/airoha_npu.c | 27 +++++++++++++++++++++++-
+>  1 file changed, 26 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ether=
+net/airoha/airoha_npu.c
+> index edec6b1118..00f4e30550 100644
+> --- a/drivers/net/ethernet/airoha/airoha_npu.c
+> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
+> @@ -693,6 +693,31 @@ static const struct regmap_config regmap_config =3D {
+>  	.disable_locking	=3D true,
+>  };
 > =20
-> +config MFD_ROCKCHIP_PWM_V4
-> +	tristate "Rockchip PWMv4 multi-function core"
-> +	depends on ARCH_ROCKCHIP || COMPILE_TEST
-> +	depends on OF
-> +	depends on HAS_IOMEM
-> +	depends on COMMON_CLK
-
-[Severity: Medium]
-Should MFD_ROCKCHIP_PWM_V4 select REGMAP_MMIO?
-
-rockchip_pwm_v4_probe() unconditionally calls devm_regmap_init_mmio_clk().
-Without select REGMAP_MMIO, configurations with CONFIG_REGMAP=3Dn,
-CONFIG_REGMAP_MMIO=3Dn, or CONFIG_MFD_ROCKCHIP_PWM_V4=3Dy and
-CONFIG_REGMAP_MMIO=3Dm fail to compile or link due to the missing
-__devm_regmap_init_mmio_clk() symbol.
-
-> diff --git a/drivers/mfd/rockchip-pwm-v4.c b/drivers/mfd/rockchip-pwm-v4.c
-> new file mode 100644
-> index 0000000000000..b861e67fb6b39
-> --- /dev/null
-> +++ b/drivers/mfd/rockchip-pwm-v4.c
-
-[ ... ]
-
-> +	parent_hws[0] =3D __clk_get_hw(ddata->pwm_clk);
-> +	parent_hws[1] =3D __clk_get_hw(ddata->osc_clk);
-> +	parent_hws[2] =3D __clk_get_hw(ddata->rc_clk);
-> +	mux =3D devm_clk_hw_register_mux_parent_hws(dev, mux_name, parent_hws,
-> +						  ARRAY_SIZE(parent_hws), CLK_SET_RATE_PARENT,
-> +						  ddata->base + PWMV4_REG_CLK_CTRL,
-> +						  PWMV4_CLK_SRC_SHIFT, PWMV4_CLK_SRC_WIDTH,
-> +						  CLK_MUX_HIWORD_MASK, NULL);
-> +
-> +	clk_disable(ddata->pclk);
-
-[Severity: Medium]
-Can CCF access PWMV4_REG_CLK_CTRL while ddata->pclk is disabled, or
-reparent ddata->core away from rockchip,clk-src?
-
-Without CLK_SET_RATE_NO_REPARENT, clk_set_rate() or
-clk_set_rate_exclusive() on ddata->core evaluates all three parents in
-clk_mux_determine_rate_flags() and can switch parents.  clk_change_rate()
-then invokes clk_mux_set_parent() with a raw writel() to PWMV4_REG_CLK_CTRL
-while ddata->pclk is disabled.
-
-On RK3576, pclk is a gated CRU clock, so unclocked MMIO access can stall
-the bus, raise an SError abort, or silently drop the write.
-
-Additionally, if PWMV4_REG_CLK_CTRL initially holds the reserved encoding
-0b11, the mux lands on clk_orphan_list and a concurrent clock registration
-before rockchip_pwm_v4_set_clk_src() calls clk_mux_get_parent() with pclk
-disabled.
-
-Since the clock source is selected statically from rockchip,clk-src,
-programming PWMV4_REG_CLK_CTRL via ddata->map (or using
-CLK_SET_RATE_NO_REPARENT with pclk-aware mux ops) would avoid both
-unintended reparenting and unclocked MMIO accesses.
-
-[ ... ]
-
-> +	ret =3D rockchip_pwm_v4_set_clk_src(ddata);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/*
-> +	 * A channel can only run one function at a time. Refuse to probe if
-> +	 * the device tree enables more than one function child.
-> +	 */
-> +	if (of_get_available_child_count(dev->of_node) > 1) {
-> +		dev_err(dev, "only one function may be enabled per PWMv4 channel\n");
-> +		return -EINVAL;
-> +	}
-
-[Severity: Low]
-Should the of_get_available_child_count() check happen before
-rockchip_pwm_v4_set_clk_src()?
-
-When a device tree enables more than one child, rockchip_pwm_v4_probe()
-still reprograms PWMV4_REG_CLK_CTRL without restoring it before returning
--EINVAL, which can disrupt a bootloader-configured channel.  Moving this
-check to the start of probe also avoids unnecessary resource setup.
-
-> diff --git a/include/linux/mfd/rockchip-pwm-v4.h b/include/linux/mfd/rock=
-chip-pwm-v4.h
-> new file mode 100644
-> index 0000000000000..408ebe6906c9b
-> --- /dev/null
-> +++ b/include/linux/mfd/rockchip-pwm-v4.h
-
-[ ... ]
-
-> +static inline __pure bool rockchip_pwm_v4_is_enabled(unsigned int val)
+> +static void airoha_npu_rmem_release(void *data)
 > +{
-> +	return (val & PWMV4_EN_BOTH_MASK);
+> +	of_reserved_mem_device_release(data);
 > +}
-
-[Severity: Medium]
-Should rockchip_pwm_v4_is_enabled() require both bits in PWMV4_EN_BOTH_MASK
-to be set?
-
-Returning (val & PWMV4_EN_BOTH_MASK) evaluates to true when only one of
-PWMV4_EN_MASK or PWMV4_CLK_EN_MASK is set.  If bootloader state leaves a
-single bit set, callers treat the channel as running and can skip
-clk_enable() on update, then underflow it on disable.
-
-Checking (val & PWMV4_EN_BOTH_MASK) =3D=3D PWMV4_EN_BOTH_MASK would match t=
-he
-sibling check in drivers/pwm/pwm-rockchip.c.
-
-> +/**
-> + * rockchip_pwm_v4_from_dev - get the shared PWMv4 state for a function =
-device
-> + * @dev: the function device, a child of the PWMv4 core device
-> + *
-> + * Function drivers obtain their shared resources through this helper. K=
-eeping
-> + * the lookup centralized makes it possible to support layouts where a f=
-unction
-> + * no longer lives below a core device, as is expected for later IP revi=
-sions.
-> + */
-> +static inline struct rockchip_pwm_v4 *rockchip_pwm_v4_from_dev(struct de=
-vice *dev)
+> +
+> +static int airoha_npu_reserve_mem_region(struct device *dev,
+> +					 struct resource *res)
 > +{
-> +	return dev_get_drvdata(dev->parent);
+> +	int err;
+> +
+> +	err =3D of_reserved_mem_region_to_resource(dev->of_node, 0, res);
+> +	if (err)
+> +		return err;
+> +
+> +	if (of_property_match_string(dev->of_node, "memory-region-names",
+> +				     "dma") < 0)
+> +		return 0;
+> +
+> +	err =3D of_reserved_mem_device_init_by_name(dev, dev->of_node, "dma");
+> +	if (err)
+> +		return err;
+> +
+> +	return devm_add_action_or_reset(dev, airoha_npu_rmem_release, dev);
 > +}
+> +
+>  static int airoha_npu_probe(struct platform_device *pdev)
+>  {
+>  	struct device *dev =3D &pdev->dev;
+> @@ -729,7 +754,7 @@ static int airoha_npu_probe(struct platform_device *p=
+dev)
+>  	if (IS_ERR(npu->regmap))
+>  		return PTR_ERR(npu->regmap);
+> =20
+> -	err =3D of_reserved_mem_region_to_resource(dev->of_node, 0, &res);
+> +	err =3D airoha_npu_reserve_mem_region(dev, &res);
+>  	if (err)
+>  		return err;
+> =20
+> --=20
+> 2.53.0
+>=20
 
-[Severity: Low]
-This isn't a bug, but MFD child drivers normally obtain parent data
-directly with dev_get_drvdata(pdev->dev.parent) rather than through a
-bespoke parent-provided accessor like rockchip_pwm_v4_from_dev().
+--Mm6ogmgICWzxPVjO
+Content-Type: application/pgp-signature; name=signature.asc
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207123026.2491=
-912-1-damon.ding@rock-chips.com?part=3D2
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxayAAAKCRA6cBh0uS2t
+rIUBAP0dP7FrtkQwFn+ipx9MUVmxA3nLpMFATy0G4Td5JWK7UQD9H0mDvpLywgvo
+3p71ioxNBWE9BXkp/n9f5fm6van2Zwo=
+=C1E5
+-----END PGP SIGNATURE-----
+
+--Mm6ogmgICWzxPVjO--
