@@ -1,105 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674342;
-	b=49yJ8rm//BpJErjB5vbV0x4j/vgXY2o8UQM/AdPMbkgHF4fUmYE8DAhvs74U27N2XcxF
-	 I+FDmNxrtRa3MB6hNJZ9c3SCE3jqOr9gQOS9t65/xbINKiUzNn/lwNIDkNrrqVv7B3IuN
-	 HLiQL8qrvx25zoajzJnzO3dLdBYgEvSTn0+wvouXTxAcFVOowymUiPeoI1ejFNE3qO32p
-	 Kx2oU1gcE3EWEDseoaf8mXjKO4NMpyd/kLu2h7tfzaK5x1NaeliOHePhk8T1TMZhjkzVq
-	 iuc8rllkR30rhcbTKt2z91RlzqlIhNHiaEOv/2/Jj5+prbIpdZE/J9qINBtCsVqlMHg==
+	t=1796674392;
+	b=NBYzVarjkZus9k0afHKAodVZJotEa5mZaWe1iv45J5Y0oVScYCF4u9HaNS/q2Lj++lhX
+	 VF6EUYS7JLcasYHD4mrcdlI7WNRZuFT8Llznfm5sUUgNV9jby4SaviPNdvduZK7Eeor1J
+	 KyO6AGRQYZNoUajlpd32E52/2EdTMoJyYfQqrQly47TQE+sbtKO/vDg7X6YvPC/JMsE3S
+	 XUg3yeZbeu2ZciU5x3+zZuLCNCIJtvhXpZYukQpCMDT60gw6V8SqV5jJ0QZmy6yZY9Xx3
+	 cuePpbxd3GMPjuKRoz+W4lngoqoPhNkdb3GHRCwkThUgEGysgSuyKlWrjUgXCcOZv+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674392;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=a1iQhX312UeLL2cAl2/7MUI280uWxraz1RLBUxCrqj8=;
-	b=y7EPzQROa33SADUzau+gTfShwtJ07tMCFT6j4UQVyFUnksmJaFynU50fdTcsrWFBV/Mt
-	 r8YnLIW9yXvxfy6C4fVIo6N1mtIByw+5fEODSmkmdgHYC/i+9eCFsfLxUxkYcjGu2AvOw
-	 FNz+VmAFAUOSKS4p/qmKujAv7geWjy9yT3Ab8w+I47Qw7R4i2Z6UwYs8CIWqVs8rwG0so
-	 BDzkaYk3SjB59Z8CZmO69xhNsn357wxcy9u+vXdf410gBetuc6o/nBWgg7UrpAzEPpAux
-	 md+PZSJYd14EIxzd7BCVmdVjHSRh7BANiFUB1Ad+VopTus2xxpHI8B7A/qsCHTfzpKA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tJ5UuFxUMLB2XArg9yTybVgfHVSWm47bDoDb1cdPkMU=;
+	b=UXvYu/7aiWxB6GAJ8kmEcyRahQpGUCUys0lfw1E3LrHM0hz4QPgPoBnHKcOhe3xViOqX
+	 5u3jnqGSD9WhEiKQC0FmbFzH3W1dx4Tt9F9cu0GejvzNov3+Zc5M/Qy+9NLsm8Su3ttFX
+	 f5gky5vyNJkYyR84YQanayw6R2bngBNMFme4+iHKcQ3tLit2o7xZBzuW8h69AVQ1afslC
+	 /V6yuRAadj87emTgJncvFNo6YLL1eaCH5/8mjibktNnv9GYt9YdNUiCTGtC1u+L75Rt75
+	 k+hIjR9MtFKd+NrS/F2J5OvYQ/Al8PG43l92oz40Qi1faSzzCoymA5rK+4UZ4EeJYxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="Z2o/aGJF";
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dmarc=none header.from=tuxon.dev;
+	spf=pass smtp.mailfrom=tuxon.dev;
+	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=QQCO3+wv;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C099B606A336
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 20:12:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C099B606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B30606A31C
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 20:13:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4B30606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tuxon.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxon.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Z2o/aGJF
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so34322765e9.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 12:12:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=QQCO3+wv
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so23228215e9.1
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 12:13:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796674340; x=1797279140; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=a1iQhX312UeLL2cAl2/7MUI280uWxraz1RLBUxCrqj8=;
-        b=Z2o/aGJFg+RDfnzn5eAZqvp0TVMdfGkHez9TSvBn4w/EByc/L9q/pI9PDeHX7sy1uI
-         xiU1EucvCnA5vYkzCDB0PLM1VpfoCMdxeoduNdD96pGMsQz6vaQZq3a6QVVmjjXwqPDG
-         mGXaveJscw8KRsdsvwmOVTEcLoiMoedL9yWH5/QY5l8Z0+YCDWu0+37JzkdRaTiv/89A
-         tMV4k2K8X7kHcq2VqtWtKU961lJwTbRc9iIv8go+me0TQ2Q0t4bsJaCut03ZIqP+RQGr
-         L7VKSwAafnS7n/3OiR+cD5g1IvOSmHb3PHzEyA4Ch3eFaRGEBVselBpmHhhtvG1/RrS5
-         D6Xw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796674340; x=1797279140;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=tuxon.dev; s=google; t=1796674390; x=1797279190; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=a1iQhX312UeLL2cAl2/7MUI280uWxraz1RLBUxCrqj8=;
-        b=nIBeA7RGKXtAZsFNcvM8w8l8JCf8BePU+8sWEZ1Tpro9EszHMCQZ7oBP0DSXpXNRyF
-         2oQ7h/1zhYoe2pX9ZU+QeMR/FiKAgYKeqbwUhKTAVjOSuyRPgciC1h/owBP31c0W5WTd
-         +AoV+gO5zRUtErpCkas4LVxGhQMAJ4mV/YdkNqEHPDZR1zniC5ih4ulblLe5WI9cmNO8
-         NtO/nDTG2l5+EuFw+ckSKYjfGD4On2KjjopnmzXoFV334uqFeB9Tv4D6JkZLJ94jWfgn
-         SC/2PQd3xdyVc0LJPXg6nkXb/g40t6/HxbWmwIuLDOAOtjuPap6+emC9AYF/e+kiiWFX
-         IF8g==
-X-Forwarded-Encrypted: i=1; AL+hErGoQUiR9UwP/snse/bjWZuycOftO213J/fOAhoRL0xMZ4LVc+cXeeaQR5fhHXicj8aTirXX9uvqf/mF@vger.kernel.org
-X-Gm-Message-State: APuU4Z9gGjagieJe2OWBtP6AcAARlcVn5b0emPpZnAOomJstM3VucPNC
-	qTWr3OFqlatrRVrmGsesehDMcS/lIuGvb9Fd5z8PsLM+mEuRALvUOOfjWpf1ZLInjps=
-X-Gm-Gg: AZFdTZenJpfR94mmYZVz/JuxW3uo6iqGnDwQHs04TL7JxUaShN5stWCFRcjSdFC2Hlg
-	Qm4lOulAR+AXA1d3H98VoENsrLCDGCaGkaLh2CuWNEtKp2KNV9HGy6CkbJUTetgZhBOzrlUK4Lq
-	2ctNar46ZxhcO8V0v/dAy8nDT7lh+OX1Z31EJWPzboPUjTm/KIt01IGyeAgjRWttrugxmpdyPT+
-	zz1IBbNagn2At2T2wX3pE495nzObb7zcT/Ajd4a5QHbU70Q3wrcj9yy7brzQqvWDtrhALH59j6t
-	dfI5L1iOuaMur8XOvcyRFqVM5hPsJLhrWlc0aEZnONwZYnyGr8EfqLgyrN0X03C281srAK/n0nx
-	8vdqsHbMWxV3h1SASDxEsOe15jYk0N53k1ML8vNsU/f3Vw5DLYYIWMx9EgHav/yc3jsXRDr0tvm
-	P1zWGqGuzeyJlxPRL0ru/7iGsgH5+UrqlP/i5GE1/5S7FZWMlHU+V6xVZN5ej8/8d9CGa3/G1tG
-	iuxdBXMd8/4vCCc6cjs1kWxaXeXjSHP51kEiC8Mxm1/JNN04GF8K4l+o7dRzV551f3gBQgAMYYA
-	/rdq2ePXkPYWi07acSagMskEdlG3GQoMZWhptg==
-X-Received: by 2002:a05:600c:628b:b0:4bb:81b2:c801 with SMTP id 5b1f17b1804b1-4bbeb8dc56amr241499875e9.20.1796674340264;
-        Mon, 07 Dec 2026 12:12:20 -0800 (PST)
-Received: from [10.107.160.30] ([80.233.70.38])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c12652sm13030275e9.5.2026.12.07.12.12.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 12:12:19 -0800 (PST)
-Message-ID: <b3fa802af9c1a18280f8855b92b236c71ea5b620.camel@linaro.org>
-Subject: Re: [PATCH v2 6/7] arm64: dts: exynos: gs101-raven: add S6SY791
- touchscreen
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Lukas Timmermann <foss@timmermann.space>, Dmitry Torokhov	
- <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Andi
- Shyti	 <andi.shyti@kernel.org>, Peter Griffin <peter.griffin@linaro.org>,
- Tudor Ambarus <tudor.ambarus@linaro.org>, Alim Akhtar
- <alim.akhtar@samsung.com>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org
-Date: Mon, 07 Dec 2026 20:12:19 +0000
-In-Reply-To: <20261128-lat3st-google-raven-touch-upstream-v2-6-1be5c1029087@timmermann.space>
-References: 
-	<20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
-	 <20261128-lat3st-google-raven-touch-upstream-v2-6-1be5c1029087@timmermann.space>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-10+b1 
+        bh=tJ5UuFxUMLB2XArg9yTybVgfHVSWm47bDoDb1cdPkMU=;
+        b=QQCO3+wvsEASWt/m5XI67fShalRU4EeA4lTWP+R8QSEXEAVKBwN1fZRWwaFt0eKh/v
+         59zkDXnEk9w2BNwVgRLhpt6YXmS8w13TVHJac9QX6Bn6a2Nqj0xzTiHu1ysS6Fit0ORU
+         kzdrCiK84bI7vlxhTLNFfAbLaGf2lCXmGMFgrLZIb5oxPnSyKJu4+8oLmNlWxnvtTw14
+         jOenVbKCEKDS9hHYFSpKn66WApd46N018xyS/MJA/LqyYHKenMe2Peo6R+leFM41pcWg
+         25Bq4x92uWHv41HaLnYZVKmXI/kD4EfXpvta1ou0f+/QQushGjkTLdVczAyqxUI3CxDi
+         KflA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796674390; x=1797279190;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tJ5UuFxUMLB2XArg9yTybVgfHVSWm47bDoDb1cdPkMU=;
+        b=oDQvnV0Mbj8FNqDT+8eVp5rDLoi9LyAe105/3jCV9SXxLnL9ima3ceISaxIAHHCDrj
+         OvRzWo2POQjcmYRAZaf99qD3kNVw47xoDbE4u4cBlcd6Hdh4nOI0DfOcgSTPDImTqnNm
+         AQaiYIDw2pjN5y+YLSVwNTBlgbcLL58eIueXwf9lpM7InauJDWaI15jt2RanjQezCPXH
+         qLG8vTBYZMMlu5zE3kIhoF2/8ixTB5KTuh1QBMXsb5sf/iPkoUmxOpskJFfO0EooQUtb
+         3AliIkSRXm6mkPPPK3pA+14wtfgX2fKt1lrhQ3nzTtorzE0/jPHNfJGVpT4yDIVC8MSN
+         7FUw==
+X-Forwarded-Encrypted: i=1; AL+hErEYDMHQafcnb0G4f1nBoJV9NUCe3PEdvuex3IvTEZhHIAC2q/B1sTO6PQn//0UQiOb2y1pm3OF1UNEy@vger.kernel.org
+X-Gm-Message-State: APuU4Z+KZhISftkAkiiJi3OVCVx/QNkXuGy1PEWSi2bx5gLJgwHq0bVu
+	RkoOBQC436aIcQXUkaEFiVB5Q8rVB9QvrueSnUBof+W9gVBQ3i6EFxcMZ7HtUkdZrxc=
+X-Gm-Gg: AZFdTZcHCytRTrWzxTHv2UyCL48QXQz+4BefzaCBvWi2r06fOtBnFuLE5Txdo6jnt6l
+	rq5XJ9ZZqj8/u4bzndHEQl+bYNbSsJQtF5wp2hlyTFiDvCqMnCN0QFNkNETSHcPE3VNetLJe3m9
+	exbzHX/Vb89IIOmJHUHNXMDWUBFBmITwzI3PmlktU26jvStKbRtwmHGQ0S8aECVATdY0it5BnX4
+	XyRMSDzw2+puJsFu6RBWhpCu6JZm/IMdWgDoPgv1E+aC/TdtrHVfL6pUNNJb9RW/i8IIUwVnGQa
+	03a9MBqHFgF4XEle9vEf6vZ4cB70XiK2BztuIvfcsThCgVRtTRknnbwDN0iaHE9cKrS04UbMSmC
+	7p1fOReM/VmOWeVSiaOMmqhIZxI79E2WC/2hRLSA4MmkwrgZs+XStsCM2Npl8Sypw7XL05i0OJ5
+	YzI9XYEAEkUiCHdZW3kUefwDeEusUpH1APThL+um0Jz7zgOK0W5dmZet7ncLxOUHhnxkIokvGPR
+	iS7jL+ZsU7FsSVWWKIJsQ2b+ZkuBF2pdXP/CGtrl21DrP6SThJ1QvsRRCcvi1vVvPGBdLOCFnIU
+	BFtfIHZu27o1fFRl8VuJNj1DuLUSwUL14s8=
+X-Received: by 2002:a05:600c:3543:b0:4a2:a9:ed5a with SMTP id 5b1f17b1804b1-4bbeb8cf033mr229142835e9.8.1796674389808;
+        Mon, 07 Dec 2026 12:13:09 -0800 (PST)
+Received: from [192.168.50.4] ([82.78.167.35])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08d42sm25323467f8f.55.2026.12.07.12.13.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 12:13:09 -0800 (PST)
+Message-ID: <59c8a7d6-0a8b-40b2-910b-493c913493f2@tuxon.dev>
+Date: Mon, 7 Dec 2026 22:13:06 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,89 +92,54 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 10/18] nvmem: microchip-otpc: add tag-based packet
+ lookup
+To: Varshini Rajendran <varshini.rajendran@microchip.com>,
+ Jonathan Cameron <jic23@kernel.org>, Srinivas Kandagatla <srini@kernel.org>
+Cc: Eugen Hristev <ehristev@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Nicolas Ferre <nicolas.ferre@microchip.com>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261202070458.87970-1-varshini.rajendran@microchip.com>
+ <20261202070458.87970-11-varshini.rajendran@microchip.com>
+Content-Language: en-US
+From: claudiu beznea <claudiu.beznea@tuxon.dev>
+In-Reply-To: <20261202070458.87970-11-varshini.rajendran@microchip.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Lukas,
 
-Thank you for your patch!
 
-On Sat, 2026-11-28 at 14:51 +0100, Lukas Timmermann wrote:
-> Configure USI11 as SPI controller and add the S6SY791 touchscreen with
-> its supplies, reset and interrupt lines.
->=20
-> The touch SPI bus can be muxed between the AP and the AOC coprocessor
-> via TS_SPI_SEL (gpp26-1). Hog it low so the AP owns the bus.
->=20
-> Signed-off-by: Lukas Timmermann <foss@timmermann.space>
-> ---
-> =C2=A0arch/arm64/boot/dts/exynos/google/gs101-raven.dts | 50 ++++++++++++=
-+++++++++++
-> =C2=A01 file changed, 50 insertions(+)
->=20
-> diff --git a/arch/arm64/boot/dts/exynos/google/gs101-raven.dts b/arch/arm=
-64/boot/dts/exynos/google/gs101-raven.dts
-> index 7c4273796a22..02b19e39055a 100644
-> --- a/arch/arm64/boot/dts/exynos/google/gs101-raven.dts
-> +++ b/arch/arm64/boot/dts/exynos/google/gs101-raven.dts
-> @@ -47,3 +47,53 @@ &framebuffer0 {
-> =C2=A0
-> =C2=A0	status =3D "okay";
-> =C2=A0};
-> +
-> +&gpp26 {
-> +	/* TS_SPI_SEL: low =3D AP owns the touch SPI bus, high =3D AOC */
-> +	ts-spi-sel-hog {
-> +		gpio-hog;
-> +		gpios =3D <1 GPIO_ACTIVE_HIGH>;
-> +		output-low;
-> +		line-name =3D "ts-spi-sel";
-> +	};
-> +};
-> +
-> +&pinctrl_gpio_alive {
-> +	ts_irq: ts-irq-pins {
-> +		samsung,pins =3D "gpa9-0";
-> +		samsung,pin-function =3D <GS101_PIN_FUNC_EINT>;
-> +		samsung,pin-pud =3D <GS101_PIN_PULL_NONE>;
-> +		samsung,pin-drv =3D <GS101_PIN_DRV_2_5_MA>;
-> +	};
-> +};
-> +
-> +&spi_11 {
-> +	cs-gpios =3D <&gpp23 3 GPIO_ACTIVE_LOW>;
-> +	num-cs =3D <1>;
-> +	pinctrl-0 =3D <&spi11_bus &spi11_cs>;
-> +	pinctrl-names =3D "default";
-> +	status =3D "okay";
-> +
-> +	touchscreen@0 {
-> +		compatible =3D "samsung,s6sy791";
-> +		reg =3D <0>;
-> +		spi-max-frequency =3D <10000000>;
-> +		spi-cpol;
-> +		spi-cpha;
-> +
-> +		interrupt-parent =3D <&gpa9>;
-> +		interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
+On 12/2/26 09:04, Varshini Rajendran wrote:
+> Add support for accessing OTP packets by their tag which is a FourCC
+> while preserving backward compatibility with the existing ID-based
+> lookup.
+> 
+> The OTP memory layout can vary across devices and may change over time,
+> making the packet ID approach unreliable when the memory map is not
+> known in advance. The packet tag provides a reliable way to identify
+> and access packets without prior knowledge of the OTP memory layout.
+> 
+> Two offset encodings are now supported:
+>    1. Legacy ID-based: offset = OTP_PKT(id) = id * 4
+>       Used in DT as: reg = <OTP_PKT(1) 76>;
+>    2. TAG-based: offset = 4-byte ASCII packet tag (FourCC)
+>       Used in DT as: reg = <0x41435354 0x4c>; (tag "ACST")
+> 
+> The driver resolves offsets matching valid legacy selectors (multiples
+> of 4 within the packet count) through ID lookup, falling back to tag
+> lookup for other valid values. This ensures existing device trees
+> continue to work while enabling new tag-based access. During probe,
+> packet meta data including the tag is read and cached.
+> 
+> The stride of the nvmem memory is set to 1 in order to support tag based
+> offsets, comment in the header file is updated accordingly.
+> 
+> Signed-off-by: Varshini Rajendran<varshini.rajendran@microchip.com>
 
-I haven't looked at this in-depth, but noticed this one:
-All pixel DTS files use interrupts-extended. Could you please
-keep that style.
-
-Cheers,
-Andre'
-
-=20
-> +		pinctrl-0 =3D <&ts_irq>;
-> +		pinctrl-names =3D "default";
-> +
-> +		reset-gpios =3D <&gpp26 0 GPIO_ACTIVE_LOW>;
-> +
-> +		vdd-supply =3D <&s2mpg10_ldo25m>;
-> +		avdd-supply =3D <&s2mpg10_ldo26m>;
-> +	};
-> +};
-> +
-> +&usi11 {
-> +	samsung,mode =3D <USI_MODE_SPI>;
-> +	status =3D "okay";
-> +};
+Reviewed-by: Claudiu Beznea <claudiu.beznea@kernel.org>
