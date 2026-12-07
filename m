@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645099;
-	b=L8UD3Z/Ks1CPLo3jdsD0nhmIvMvzE99hFcNtCbIRLNOWu+ezkerqxXmD9Cghs1YO/j5Y
-	 4f/ROePFcDOfydXBR1AARfpTqv++LPl6nh8oP/OPJqTj5R/Wy/wMNUpFmtmCiyNIk6M5+
-	 WB4q9wmLFvbBHjg2MrAncXIIc0F/MBAtB4oc3B2Q75bFdW3ylVbRpAI7sp2BuH4ds2A71
-	 189iErStUbQo5AOk6L0ayuv8MkDPQjml8NQ9pvj9EVLBOT8fb8iUAVMFOlEWRU+Cbrzz9
-	 VugsUJp8vvdaAFKC1rUwL76BN7CVKpdFS/xZFAHrYFfxCu3/uUPSDA4zHG/2/NnZNtQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645099;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=jeSxAKy/HsyGydwRHIBIMtvciH6gQPmF1z2+uVAhrWk=;
-	b=TQQuT+VmCVXKr5iHLf2sqDItPvXElGPnCfzmShetKvozikab3SN/yLmIYjNOHuZAMDXA
-	 5oaua9hmoGv8Gxv3bwFIxgxAcs7vB0yvqijaSDy96UYmtKSKzz0oqhPlhTHv43tn9ctgv
-	 2mJUDYrdf9CUe4zfoxChNRfk8KmbOQTFbC216YwsUJXKJh1EZnklS/e9P11f5TfGCOk/J
-	 Ql5ShcUKET31T7c2+soxu0T2I2MNjGxN0KGNVgf1PCljEzAmhMCb/Zz2OgL5DI1DFAnrR
-	 +t7IK39MFgaYeDxuPullEaW8hrCcqu6cNa/CAobc8JXmeNAkFMsUQWAvNwNS5AG3Qkg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oXWW17H9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.142
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796645102;
+	b=K6bfk0LX/hX3G35Cm8bpwGp82K3/0oSO+Zj1O0S0i6s9Me+VgQe0jxNHXkNz/5j66CX6
+	 0uZ3own5d+SoApH7aKkZCWyhaAlrBOCP68ckrSxfmSr0JLWILqlfPysXBrGCInyl5KcX2
+	 A+Oacww07x2rbt1dMklaWROcv4jkUpI4XsxI8J+0pv9mAQjIUJyMRfU9gItRyBJ8OM0ro
+	 2r7S7wRTb7PcuYs/PQ1JlyTp25h6wIqY+eHQYJCdOFLKlmxJUNBd5i5eeUvHQBwKaAi+k
+	 +a81OBnGjSoZrBTTBbtgerNa+o5v20TZjOUhNQ40AgDG0H8rruI0f3TNSg1Sp3LZNPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645102;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=+GkzLGOBVMs8KDbl8H8Z43qm/HKu1KwvUT8VZgMZhW8=;
+	b=OR70lvi5/dJXU9Fr0eRXLSRZc4LoPbLSra6TAI1dTom56FiqR1r2AsKSUquiR5oxShO6
+	 kMeG0yCFrh2mrwBkTgzpz4tFqx1dKz6J8yGd9Ws/6QF1Qn4nQCj2Cp+XYNwbKEz2z9SEn
+	 ZztnY2eadiWoc6xOBxyvr1rSvRhnvsYzVhDr49W/kDCUECFI1aNTPGKEo/mfRSy2zgAvP
+	 eO/UuBSM4Yz8M5efonukbm7bHX4N8SKGnj8i/it8nY3EcpeVdnNgNgHX7opnTL8hZwiDp
+	 n+QlcbfR33zZrvv4b+yDkzlELvrHfVzsZQO6xMffdKG7xdqlavK/REvqIuSauOHB9Kw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=RrlmwnJ5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.142
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022142.outbound.protection.outlook.com [52.101.126.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF1E606A31F
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 12:04:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38608606A31D;
+	Mon,  7 Dec 2026 12:05:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38608606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oXWW17H9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8809A1F0093B;
-	Mon,  7 Dec 2026 12:04:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796645098;
-	bh=jeSxAKy/HsyGydwRHIBIMtvciH6gQPmF1z2+uVAhrWk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oXWW17H9pDZ9aKXPXLGS8X50rMCII49yl9oB+/i5fheeI8WLUEsPtLodQeko2ekbG
-	 4V2MMterH3US8zo/dUSRd4J7nC0ckWwkuamPSuDWOr96wk1TKxqoWO7Q8aVHjZ4rl3
-	 KJ3HtuKTVd9b6GxdTGmPeGKeqKruf+cos5lz7zoFuZ0eawoJrBNZSqWyfgtAIfxx3I
-	 YLs8hrlLaDFSprDUp4pwZeXTIlXutf5P0xOFqsj7QdxUClqso88XSW37cVMZzeOzYy
-	 GoTCHSrVfDsC08x/GrmbqqDtcihP1A9S2V4g03qJ1EII8Bv2aeaf2f2i0V0yeccUHT
-	 rDr52xQnxOIIg==
-Message-ID: <sashiko-outbox-253974@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 5/5] arm64: dts: qcom: Add eFuse nvmem cells for
- Ethernet MAC addresses
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-nvmem-byte-mask-for-split-macaddr-v6-5-a2598b14abbb@oss.qualcomm.com>
-References: <20261207-nvmem-byte-mask-for-split-macaddr-v6-0-a2598b14abbb@oss.qualcomm.com>
- <20261207-nvmem-byte-mask-for-split-macaddr-v6-5-a2598b14abbb@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:04:58 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=RrlmwnJ5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UZBUed3gIKLz8vwo9eMIgZLuB5/npLuBIBHb0fmem6cG0i8BS8Sk+ixxA+rTeaYOUjj1fovqUdmKs5ZNm4KF0K0bY7tNMr8b72RVpItSfVIlZW0a7/kATYnOPky6GmW12R7i3Rimhj+8bLf3IRQlrQhDq/k7CJ7Yvv4xH9/txSbc4Z9e2Csz2INdf2Uf4fyOf2LMzZ65BoaDVayFeovjF1HH6uP6FVIiw9bACMbEb1Kgv64qF8VBIzzNKsFlI1KGkXFGxNdRaU0JLEbrdaBqloCe9xLKqDaHj1k8Kqe/jzTic4EJOgK2aKleiMbmDG99N6B6tx8Ho+0/plUJR0B0cw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+GkzLGOBVMs8KDbl8H8Z43qm/HKu1KwvUT8VZgMZhW8=;
+ b=PQKmwYuq8wJe3MmUmRp0PE/hrfQCfT2QCLQUSYulu8kg8ownP3TZYml+h0pcP/zwIsKDI3gcGGosenz4b9MYXnxXHYNEvFouPYJbSTCN/jcGTxAi1N75wauTN3EzHrHVlrc5J9rsRS7fNL29IFWb1hgu8GpAQW3If+5N5ZoWYnPOaTEywPd6FzZ5ncb9wVQe3d2BbScwo20LCgYea3rDJ1s8u4qCeE5liBlHpMMZm/tWDyQNd+tIP10W4UX5hlzmfxD8Lm8GJAQUW73UOOwjQvR17cjNqLBC2YdSOe1jOkUnamlxaZTz1C5cESgVpQ0F93SqlODSPFTBBjV0gvpBdA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+GkzLGOBVMs8KDbl8H8Z43qm/HKu1KwvUT8VZgMZhW8=;
+ b=RrlmwnJ55B6YdmSI/eA+jCdqQDRzpNmRUKYC0jL0mjVfd8WC7lSuP2p17mIwfgALhEXEVvT4iby4XUkYes8cGHV1Nl/S1z0U97rL7YoDQbG00RX60w7fHgDMKDdKGiQdTMaVB6SgLBZ1ZLG7u7TI0JZLsA018AdF+hPjDpHeEL7iFpowPKkopDc4+Qdr1EyNLcc8o3AJepjR1/Kr7VtuQgfaNzK4WGVOz0lvuno3l1/Tlpgic/A0yEdcyjuJrufiLTr+dlya1oheltkMJUt5yY09jxDsxWCQXwXGssZ3TZEiicBBgsqsm1uk4ugBOX0UyNaWspOC/4JrMo7rLebhuA==
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
+ by SEZPR03MB7265.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
+ 12:04:58 +0000
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506%3]) with mapi id 15.21.0662.012; Mon, 7 Dec 2026
+ 12:04:57 +0000
+Message-ID: <29dbd070-4df7-4a4b-9623-93fb425256f4@amlogic.com>
+Date: Mon, 7 Dec 2026 20:04:55 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC RFT v3 04/13] clk: meson: axg: Model the PLL
+ pre-divider as a divider clock
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org
+References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-4-f85a4460fd80@amlogic.com>
+ <179631186463.3767986.3442138496590879190.b4-review@b4>
+From: Jian Hu <jian.hu@amlogic.com>
+In-Reply-To: <179631186463.3767986.3442138496590879190.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SI2PR06CA0015.apcprd06.prod.outlook.com
+ (2603:1096:4:186::7) To KL1PR03MB7149.apcprd03.prod.outlook.com
+ (2603:1096:820:ca::7)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,136 +102,93 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|SEZPR03MB7265:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 898059d3-074f-43ce-8e98-426b7fc9e6ce
+request-id: b268adc5-6c19-40c4-a62c-08df545a4ff8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|261026140227099003|56012099006|10067099003|11063799006|261028144727099003|261021123027099003|261022105027099003|18002099003|22082099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	LykFPgT3VapbcI6AxSuiznB2vAzSgI8yxlD5vqmi5jpxTojTpsIMAtGBAn73iRY2Lqai59xr6ClkkdW+yEFVGIRBVMkHXh1LL3x2xwoKbu24nR4lfOyOTzIIi0M8OC2JSG/1FCJyl9Elyzo0CttHs/7WSr6RCsscaRtwe1nXx5hx4Az9Lkqdi0dUvX2ryeAxWejcqPqtZqlM7ja00REHmMJDHhxMaEPMiDOjlLPyezaQ3eQF1CPgSt0iuuEX1+Inln/0aLm3N3a6mqRIHdTBH3yjU9CwmeWHASGfua/3PshgRAHOwA8VgavZQqpgVLB84KrTLZqEFD/HFnIPcltFRotugAWn871bv92clTQqXW4vQNb44j2W8D4/jGUmTsefVhonQr/DxsWB1ktb1f3MM4xzZdaJxVm0Sxk3t2n5BkEwWueeDEldlIlwCsbBz1jIf5ZMaJVTFHqO/tS81THGN5xOjxO0s0QsWDnr22BE/J/KK4iU5enkdnhnQz1QVPYvf4PwK4mUDFpICHgaQfKZTjZsJQuq7TOwxWhX628Brflv/JT89bwF92ce6T2mQZEZtHygpY5vF49grfJ9JM74moU7eeo1cYcdZDoNxJ8oZLQ0QNdFn9YGOPLYMfKtV718IToE5vfi9pWU/l5t5G5/2bDB4j3U3Xk4yTjz0g0S1Hc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(261026140227099003)(56012099006)(10067099003)(11063799006)(261028144727099003)(261021123027099003)(261022105027099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VVZZYkhUZzRja1ArdllYNjFxdWNYUGhwY0xIanU4S1VZdEhOeGVNYXloUmZk?=
+ =?utf-8?B?VnVvSGF0Uk56NW5icnNVaFdtVVNVZEl6MlVNMkIwM21YbzY4VlVNdWVva2V5?=
+ =?utf-8?B?UkI5NUV1Q0EyakFDM3lScUlsSjg2MXhCYU01LzF3V21DemFnVGhVQ1NzTFNY?=
+ =?utf-8?B?RzRpQy8xT21ZT2cxb2JaZ0VPR05LNE5weGdSRnY2b0oxVGFMeTZ0RFhuWGlZ?=
+ =?utf-8?B?OS9MVmI5VWZxZTJzY3NYdHN0Q2FCRXUzWTNlR1pqSlFIYU5wWnQ4WTRXd1M4?=
+ =?utf-8?B?SGVHNDExb2lpbEFzbTRQb2RxZzIrRnZJQkphRDBFeDAwOFdRWDdreGFjS1VT?=
+ =?utf-8?B?Q2dnT2RNSU1zZUYrMzNNQnFhWWNlT2pWUnowS1NMNEdwYmovUjFXQXhYV2k0?=
+ =?utf-8?B?N2VHMEp1YmxCQjMzSnltTnE3Nlo4SGJIQ09iNzRrMHl4MU1aaVI4enFUcnFi?=
+ =?utf-8?B?L3FOeTI3M1VoMjB1VjFxeGkxcVcxWmFnbXFKRWpjUnU1aDVWMDVPWk1uYnNz?=
+ =?utf-8?B?SXp6aFdPdWxLWmVHR3hlKzRDdDRwM3lPdTVqcnpudkxtbEZxanhZb1N6QzAz?=
+ =?utf-8?B?bjNEK3RkemN4SWg5VEcydTZsQ2dNcVl5SEJsRVJGcGNVNlZjME8yekFOWTBs?=
+ =?utf-8?B?WGl5ekc5UzlpLzRzRHFWRWdOaytTOWVaUUREUy9lVGVML1NqVXN5cUJ2bTNn?=
+ =?utf-8?B?dmd4V045THkwVjJuQVdpZzdIQW5nMm9uTE5BQ0t3WkVwVEdORDFpR3lJanBk?=
+ =?utf-8?B?YjJrWHRkOE9MbnIzTGNaRWU0VWtzeVFkOW9PMkJ3WmtQSXNQNXpPbGtlWjlH?=
+ =?utf-8?B?bW9SN3BpRlBaVmQvWU16RE9nbjNwSElDbFNSWU00Y0RCaW9TY0haUGNGK0ZU?=
+ =?utf-8?B?dWE3TWZ0WklrQzhzaDZQZUNLejBxRjRHbkI4Mmg0TmROdzIyUzdkSzFmYnhO?=
+ =?utf-8?B?RSszNjJHRFdwZk5JY0ZSQ2s4V2RsTEtvT3FaZkpWZCthOGV6VUhpMXRFRzRQ?=
+ =?utf-8?B?TWxuSlVsbUFwVk1oemxxcU1GdmtobndLRDNNdUUvNEpjV2NCWVhocnZnL1hF?=
+ =?utf-8?B?MVBkUUp2R2hScGh1bVV4SGx0a0kyRjE4bEtGZFZEanVBN2hBRWhkYWFQZllh?=
+ =?utf-8?B?K203RmxIOVhKQVE0TiszRVlYcHdyWUM2OGRtS3R6djM2bWYvemxOVktrYXpB?=
+ =?utf-8?B?UnFMZUQzM0xSemZ3QU9DbzNBWlEvUVFjZDRrdUtWVlVsVUtSd0hqVTFKc1A0?=
+ =?utf-8?B?Y1g4N2pMYktOSmlRb2FBc3VYSnQweEFFT2U0SnpyTTE2TDlpUVBuL0x4aFdU?=
+ =?utf-8?B?K1pDazNyS1hKazJoVWttV3lhekRsTDlHSGV1Zko3UzNhZXQxUUxZV3UxT2FP?=
+ =?utf-8?B?UitjUTU2aTRxeHFTQThrRXM1S294YmdGelZhcXlDVXM5UXpSSlNmcmd6SGU0?=
+ =?utf-8?B?bFZTZ1lOZXhBa0FpQTg4TXZ2WEtrYmk2aVFpcjVrU1NobGYwS0prYk1pdjJn?=
+ =?utf-8?B?RDhHV0NDUmpHNFlTdXBncVpPS1BqeVRNR0xDYlpseUZiRHpNNThtaWY5MmpT?=
+ =?utf-8?B?Z2NQcjJuK3JmVUZnK0orZHRWOVhONXZNVFU4UmNrUmVvZXpKZnM0Q2ZaOWZi?=
+ =?utf-8?B?KzRuMWNxN3RtTDRyZGtlZHE1SmlaMmo1SjhDYUs1QnhXNUFmc013K2JyTnZu?=
+ =?utf-8?B?MVpLYy9qUTFNR0Vhck1OV3VPNGVyR05zbDN5RDlKUngxdTRHOHFSRVdUcU9F?=
+ =?utf-8?B?cWJWNjVnQU50bkRaQ3dsRytHb0dUTjl3NU9pNGxXdlh6UnNja0FXTzJFcWlh?=
+ =?utf-8?B?eVVzVEVrUFY2TjlpQlAvQlB2OHpSUkc4RmZYR3crR0hiTVJ0VHVtMXlTczF2?=
+ =?utf-8?B?eGNtcDU3SWtLaFNxZExUUDlndVpkWXBULzVmWVR3VFF3bUlVSzBQSjRwbTZH?=
+ =?utf-8?B?T0RIRi9vcGhkSXdLNE9GbjU3Z0dkTDZYZU1SNjRBVDloN3FYRUxaYVc3cGhw?=
+ =?utf-8?B?YjZaZmNOb1lwQ3lZL1ZYblNsOEdvT21JVHc4azZaUUt0Rkl2Rlg4R2kyc2Fo?=
+ =?utf-8?B?WGlxWmowS0hrdXN1WVAvREo1b2puYUI0Q0JvVWlZZGRKTnR0clkrZnBzZjYy?=
+ =?utf-8?B?bmN4YUEvWlpNTnA5ZW9TTEt1aFFBb3dBVXFQQ3hOdFhQYjM1aXlubWp4TWpR?=
+ =?utf-8?B?UGl2WUgrbEhuVXNsUXpROFRGSk9iandxcFpFZmxmdVZsa1RhbUxGRXN0YWRU?=
+ =?utf-8?B?VC9MTkFURUdyUjRlNzFJOEJjOTNrWENTUkFnMWhtMUJwMENWcWdqYlZrNFVq?=
+ =?utf-8?B?RVNaVld2eHB3dmR6R1B4aHU3M2J6bndkZkRSZ3BBQUE1TjBKY2cwZz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b268adc5-6c19-40c4-a62c-08df545a4ff8
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 12:04:57.6534
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: m92zvi4m1zkeswRvCt/BvI2aorQRFh94EpTdYTFpYjDa9fZJ5Xs977Tov1tzQ7mgoVJNI+Br6VHxxp+6CP8wGw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR03MB7265
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: 8-byte QFPROM slice breaks DT modeling and
-  ABI
-- [Medium] nvmem: qcom-eth-mac: parent-devm priv leaked on errors and
-  rebind
-- [Medium] nvmem: qcom-eth-mac: premature
-  fw_devlink_purge_absent_suppliers() drops links
-- [Low] arm64: dts: qcom: eth-mac cell unit addresses mismatch reg
-  offset 0x0
+
+On 12/3/2026 11:31 PM, Jerome Brunet wrote:
+>> The pre-divider is currently described by a dedicated n parameter,
+>> although it is a plain divider between the input clock and the DCO.
+>>
+>> Model it as a regular divider clock and make it the parent of the DCO.
+>>
+>> The GP1 PLL table lists contiguous multipliers, describe it with a
+>> pll_mult_range instead of a table.
+> Fix the description
+
+
+Ok, I will fix GP1 to GP0 in v4.
+
+>
+> Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
+>
+> --
+> Jerome
+
 --
 
-commit 45763e99cb994b3a5d46b12aed64edffa8a03866
-Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Jian
 
-arm64: dts: qcom: Add eFuse nvmem cells for Ethernet MAC addresses
-
-This commit adds an 8-byte QFPROM eFuse node in nord.dtsi using the
-qcom,efuse-eth-mac nvmem-layout to expose the EMAC0 and EMAC1 Ethernet MAC
-addresses as nvmem cells.
-
-> diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qco=
-m/nord.dtsi
-> index fdbe290350ddd..8804629a99745 100644
-> --- a/arch/arm64/boot/dts/qcom/nord.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-> @@ -2116,6 +2116,26 @@ llcc: system-cache-controller@21800000 {
->  				    "llcc_broadcast_base",
->  				    "llcc_broadcast_and_base";
->  		};
-> +
-> +		efuse: efuse@360d4320 {
-> +			compatible =3D "qcom,nord-qfprom", "qcom,qfprom";
-> +			reg =3D <0x0 0x360d4320 0x0 0x8>;
-
-[Severity: Medium]
-Does mapping only an 8-byte slice at 0x360d4320 as a standalone qcom,qfprom
-device conflict with adding the full QFPROM corrected region later?
-
-qfprom_probe() claims reg entry 0 exclusively via
-devm_platform_get_and_ioremap_resource().  A future node for the enclosing
-QFPROM corrected region (such as TSENS calibration or speed bins) will fail
-probe with -EBUSY unless efuse@360d4320 is removed, breaking DT ABI.
-
-Widening this node later does not help either: of_nvmem_layout_get_containe=
-r()
-allows only one nvmem-layout child per NVMEM device, and
-qcom_eth_mac_add_cells() registers every child under qcom,efuse-eth-mac as a
-6-byte Ethernet MAC cell, preventing non-MAC fuses from sharing this node.
-
-> +
-> +			nvmem-layout {
-> +				compatible =3D "qcom,efuse-eth-mac";
-
-[Severity: Medium]
-Can qcom_eth_mac_add_cells() leak priv allocations on layout probe errors or
-sysfs rebinds?
-
-In commit "nvmem: layouts: add Qualcomm eFuse Ethernet MAC address layout
-driver", qcom_eth_mac_add_cells() allocates priv with
-devm_kzalloc(layout->dev.parent, ...), tying its lifetime to &nvmem->dev
-instead of &layout->dev:
-
-drivers/nvmem/layouts/qcom-eth-mac.c:qcom_eth_mac_add_cells() {
-    ...
-	priv =3D devm_kzalloc(layout->dev.parent, sizeof(*priv), GFP_KERNEL);
-    ...
-	ret =3D nvmem_add_one_cell(nvmem, &info);
-	if (ret) {
-		of_node_put(info.np);
-		dev_err(dev, "failed to add cell %s: %d\n", info.name, ret);
-		goto out;
-	}
-    ...
-}
-
-If nvmem_add_one_cell() fails, or a later cell fails after an earlier one
-was added, priv is not freed and leaks until the parent NVMEM device goes
-away, while earlier cells remain registered on nvmem->cells.
-
-Because nvmem_layout_unregister() is an empty stub, unbinding and rebinding
-the layout driver also leaks new priv allocations and appends duplicate
-cells on every cycle.
-
-[Severity: Medium]
-Should qcom_eth_mac_add_cells() avoid calling
-fw_devlink_purge_absent_suppliers() on child cell nodes?
-
-Calling it on each cell node during probe invokes
-fwnode_links_purge_consumers(), deleting consumer links before
-device_links_driver_bound(&layout->dev) runs.  Driver core then never
-migrates those links onto layout->dev as managed device links.
-
-As a result, supplier/consumer suspend, resume, shutdown, unbind, and
-sync_state ordering is lost for Ethernet consumers of eth0_mac and eth1_mac.
-If nvmem_populate_sysfs_cells() fails afterward in nvmem_layout_register(),
-the cells are removed while the consumer links stay purged.
-
-fixed-layout.c uses the same registration path without purging consumer
-links, letting fw_devlink_pickup_dangling_consumers() handle them on bind.
-
-> +				#address-cells =3D <1>;
-> +				#size-cells =3D <1>;
-> +
-> +				eth0_mac: eth0-mac@1 {
-> +					reg =3D <0x0 0x6>;
-> +				};
-> +
-> +				eth1_mac: eth1-mac@2 {
-> +					reg =3D <0x0 0x7>;
-> +					qcom,byte-mask =3D <0x5f>;
-> +				};
-
-[Severity: Low]
-Why do eth0-mac@1 and eth1-mac@2 use unit addresses @1 and @2 when both
-have reg starting at 0x0?
-
-A node's unit address should match the first address cell in reg, and
-eth0-mac / eth1-mac embed instance numbers instead of using generic node
-names.  The binding in qcom,efuse-eth-mac.yaml also restricts unit addresses
-to decimal [0-9]+ rather than lowercase hex [0-9a-f]+, rejecting hex offset=
-s.
-
-Since of_nvmem_cell_get() already supports #nvmem-cell-cells =3D <1>, a sin=
-gle
-generic cell node at @0 spanning the 7-byte region could serve both EMACs
-via cell index specifiers without overlapping reg properties or fabricated
-unit addresses.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-nvmem-byte=
--mask-for-split-macaddr-v6-0-a2598b14abbb@oss.qualcomm.com?part=3D5
