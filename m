@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645432;
-	b=BZrn+JZtESTdyXEFSI6QXwc+aISdfbeEXFCjLfuF0nyafCSX3sR4idzzmtudtrciCoj1
-	 vc2e8V3XbU2vdDJdufh/z9ui9AktqgIDT3hjJCApKzG6DSFdHJBY3Eh/OwlzJPlYMGu4a
-	 ZDb8j1HDlfkZCoTPvZcQc8XJgIv0PlZP0F2erMqys3tqrEoiU5lJpM67yvl0IqZimaB/c
-	 NP3g+s+pGm1dg82RPJNrf8EeLL1kJaFTLlFCCkkPcJnwR4rCgMHQu/gs8Cnl8ghJWwE1B
-	 PQRsJCtMFPwaN/KaRewY0ErzzxbY4U07CgEGNqzM7fgnclv49KeUkC8rc0netcw4sFA==
+	t=1796645439;
+	b=HSQAadPG4NWzEK4BxM1iB6fqNe4wnF9HxEQCBrwLwXDeEb9Zg9uYnF4hANT8QvN3X+eQ
+	 rCxlxNtYa81MCdcez/G4nVCZ011bn1cOImysbJWhPZI0y7xzK0j1PSNzS7nBgqw3LY3Ag
+	 m5nOp40kccUngFAXmJk7bhMfg+S0c7T2usBGVTXjiX1WjmvLI18FXxhu2Nw8zuY1kMAqq
+	 9A5N39/Ik0OVMoCu/4cuPsh01HwjrAB+2vEPGU6D2YaP3yy7gLC7S+o2gW39FsQg4ubOp
+	 GeGlDgrnnd6VKK9EPfNrY8/P0e8Z55GCkvnpVX4kfSui3xyU2MIrfOgx5u3YKYzVPgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645439;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=His/WbEvht1icfSI+8Mz6WBP0FHhbvRzjFHrRuzarPc=;
-	b=hy3ZcL4/3v5XQ8Rz5T3U/jv74zLKLrMCHzGaJ8j0oENSaCFBi8jl/jOeZ230bZaUDCjR
-	 2e8o+4albwEldYMTOoHjR5GU3WOUaqq48EPLtmOnSIPtjClSA8qGWi/Jx2sUtM7C5DDb0
-	 6AbzUIbSWJjB97tHqlklNloDGsgyNWaEUHhWPwo143b6k8qFsMvANWWqBBEoKy86Yimmm
-	 xJyOp0T9fJNqMjaPPPFhX63zBZxL5t8BKXEK3N+Hc7kE5vNQlHfNVGDp7HFMiOOCLRI7e
-	 pR85tWXHV3w5Sz8HVGOfww6OeDdeQwNDhd5TZqAa9yVTfWcadEZsUiL/kD+8u7Nxt+g==
+	bh=GJsH3Loxqqo9k+DjZ8yzgJqIPH1Gc/CBmsx+KMbY/z4=;
+	b=1PQj99wl/hLsfD44ybMV+hNOxfqno2GsGOjMNoX1GfsbHgcwGekRii47gH71IOBITeQ8
+	 61odyJJ/Cn2Zpbvvjk2TrgrIM5Gqo3xjYoNCJNh4H48EvexF4JnGKBA6iQcZ9uVeb0nB+
+	 Bh7GynkO6w7pKvsAz2FlZXqacxVn5EZuRqFBjEg/NdHgpSGluvq8r/S3rYKbtGym4Yzcm
+	 2LYAwXNgw5sNckcMEIGjoG3iWchvt1CaWRnqTNnD7OXSWBi9LmCqnxFQaSLA8CvWJdnSe
+	 W7LXXBpFnxjem9PocGlG1BmYQbKwV54HBujEJP6qAk9Ex0E/UR/8/90n3/IIpqf7+Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jBbPnrSR;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zakLuSqz;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB137606A31F
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 12:10:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB137606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071BB606A31F
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 12:10:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 071BB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jBbPnrSR
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38431138772so4614426eec.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 04:10:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zakLuSqz
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-387609bc451so1723947eec.1
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 04:10:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796645431; x=1797250231; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796645438; x=1797250238; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=His/WbEvht1icfSI+8Mz6WBP0FHhbvRzjFHrRuzarPc=;
-        b=jBbPnrSRT6T4WBGtECo5FaGUYQh6dbFCV9D4hnZov5MtucIQEZtWAVzAu+Tk7fsFqP
-         rbJBJMDuT9Tz2F+ZHF6Dqvow1yTzvpjgVszbpeC3+5pepExci4F5d2hGC62li6D/9iER
-         yE78F1vYQmUHBNeM4ZVub6cVk9Yl6dfNjGB68torJ+TQSmuI7h8d3JLkGQ3dY+HKXYe+
-         i5V74HuGOODH4IciTzPAfKx7sScXl1YrBvxDe5dbxo5O45LcP4i1Ij2ZpTC8jv13jwAC
-         hs8nsH3uCxYE2sV9ss4oJxbBxmrb4yXfBMZ22C/CGSurXs1iJnI7IJVNVysbZsK43yvF
-         X0Dw==
+        bh=GJsH3Loxqqo9k+DjZ8yzgJqIPH1Gc/CBmsx+KMbY/z4=;
+        b=zakLuSqzOzHkfHMvycoFVZaKqV2rn42I7hbbFh9zvtY9Ig1IrX1updECQhUCpnwUfb
+         ziuGqra2TrAB9fuWXCeVmMZYRcOwstr4fyZtAxEnaEZ2IwTWoVRSXE47mpExJ7QSxmvQ
+         8k6fYs0xgiouZ6aABwx9kRL9jg3+0VWpXr9yP7GEGxvgcuf+ewl/9xcUesBVcdhzxCq9
+         gQb+u1z6KJXggTfoRwa+8d6wigk8bubjJC4K9BUknqLvpZnTaRhuK78jDTsV0WAjlyK2
+         VyCKZp3B6/Ja7XQJFdyZn+6F5x0Nka1rEXnU3d5SGvI9Dtd+liSIfQon6lg7Q3ZY6ft1
+         OeDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796645431; x=1797250231;
+        d=1e100.net; s=20260707; t=1796645438; x=1797250238;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=His/WbEvht1icfSI+8Mz6WBP0FHhbvRzjFHrRuzarPc=;
-        b=BbqQqn73Y4QyZtwpvXgOMdyQJxeVbshdDIJtHP3miNBdwyK6OHxnNcImjxYN8P7R3K
-         8//qFM/NUX6N98gfapzObINFRIq2FEqdQcLgHi0CVUZfqoy/CYMVNO1D2IXUqRUDgL3k
-         09geDZ5tPTkwO2nZU0DPqfSOZW69hJMw7BBQI47qnRMwia0hseqnlHzzA5wAvqt4hlWM
-         rtaa1rVOGmU6r/Er4pfscRSU8lUWFg9cj57KpCUzQU8tdmwmD0StEiRyxwy85eU5GAeM
-         bHWOV7IwqOursCT/xZBz9+bnI0ULjmmxYBZzOsFvUhie6OV4UBUVAT/VguOvFhyqKXDI
-         ssxw==
-X-Forwarded-Encrypted: i=1; AL+hErHMs0NRnFa5cNSsGqBhlbut8XHzxAgT3dBEbqmmqMJAahXRrxBxlxi7upWOkBFv6eSP5nHJlhZhMMrF@vger.kernel.org
-X-Gm-Message-State: AB4q+uHg8j3w9ibvE5kt6H9hrgTry911NKDviqYarloLc51GJDdkePnA
-	MiBgMOuybUdx1+97NZwC8WT/2NcQ3HjoyzNx9Q3zwVKEUqQq1Ok3MBPb
-X-Gm-Gg: AZFdTZdTakE0HCke11T9ziChjV2jD2od/P41mgRDySsHLZqDLfiOqg57dSsjxeUjO2z
-	GAzRrG600aEgthMdOSyk23xTFthl743H5KsslkkLQ7YCzGj4wajcfmIznTacScSbzQ3se8ePkCe
-	gcOKAadZ9SvM67RmDb+B8I/I+3sNj18XyrLN7msw8ePvrNvsk493oJhi81Z7Vs+w9HpZwMyPI7s
-	U+0+U1aMuAJLvVasWz0Kyn88NXbW1SZ9nwjTvgHfB8UgOf4kUQHH4gq1TI+Q8nOOmGvyRC0Khxo
-	ERCEmAjTMWPgtVGHz8e8RXA2SPBeCgHrXM9n+tVcZX28O5/yNMxdWAuLtsvysc5TJpHMv9bsRL3
-	olL4QFP+c++niiGEPTymjz+u59aVyi6IQwGnw7Mq8CgyuQNjPlknLNei+ONTe0f2UwuSCiiMr0a
-	7NS+saVlJvqyrudkGmvB/urTz/aP6H+ERe+V8cjlqSqynPzcRBFQEIhWtpA0OVkelh7lqgidM49
-	va/YPXXWEgzYS/aETPctxGPIs+M7eBV3baMamaGKVrYY1F0Kb36evmkWA3BtNe39oAluQxBKi1N
-	B5lWuRehOFg=
-X-Received: by 2002:a05:693c:2113:b0:386:a193:9afa with SMTP id 5a478bee46e88-387521540f3mr10510934eec.11.1796645430661;
-        Mon, 07 Dec 2026 04:10:30 -0800 (PST)
+        bh=GJsH3Loxqqo9k+DjZ8yzgJqIPH1Gc/CBmsx+KMbY/z4=;
+        b=tEzECNtvcMzK8h09MQIjz2ILSA2XxAt7W27QutRBqQvzE25qTRUrf2Vnd5rWF0CkAA
+         hD/luNAluNSWxH/14R0/qfB4h/iLuvk17Z4zi5836AqjOVgO8LrZJ/2MKNg3OLp1JlOK
+         lzaoH+iiUtsyIpkKCM5IU66FWmuN/TFtm5FQYDXv+cb6LOBdwY8Z1VR7buzpUL5BNwIL
+         awgs+lJgecVRiiKoZ7X2xCXpSjZUU2y0D5Ncc4fSwf1LVS2stzS22/bie1pvtu6dpNk4
+         BOOZZVRssWFkJb9HIJrhqM6ssikq3w+Vi/xu2fy/Ff/Qy4EGmSxQbbCFIn5i+2bdf9l3
+         9zaA==
+X-Forwarded-Encrypted: i=1; AL+hErGLLf5h0va/Yz5vB3ag3NekLcTxET3M2Kwz+Qw26QjoAbgszRP0CPNloqrU50sG/bLmpXj5jFCjuaZq@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9e4coKQZQXGzOfsvFShFsMomfdiEk1okPDgm3Z7jaWatEKH77
+	3w6kh7U5Mr5zjicFg8vAH0X8LszPjEY7NGzgCHSxr0qsto4kvC7tvn+H
+X-Gm-Gg: AZFdTZcPXq/J1SOiFSWYX/UyZ/g3jMm5QxUYmdR/KVFSMVHYcLjKAgnFLjVbCTo/fg8
+	ha4X/SORzVg9USY9U3k62URk6oE0i/Yn4LR8ieBlODcjqzWaR5+XdPuGacFIS0VfWiTe1FLEPgw
+	0Mj2SRWX/vw4+RLmuS9OGGyuVc0eTxDKZjdl9xh5ayAUvvfDLpnWI6DoAMyjBUc/Wp/VmIf5U+V
+	wPmUCuyyi/jqB4Vy2SYkRJm9478Pvgmf0vAKeT6vpQLR9/AqbU85xd4uvFFL8Io2s0Jhhs13k5t
+	kb0Yf6SQu6CTnZTkmBISECE/pVsh4O4/U+F+YetsC1foKv6gQeo/9fun3RZcES60QE6akzEHEiG
+	EMKEB2RN4AQCovgRSSHLkpi46a69HKFiPNXAEAs5iei8GyrR1Rko5WWH+m4EE2CZ3YzdEaNYrXK
+	/CD4tDCKxEnP75vwkdU6zdZzx+6pKvJkGrCoXFi7KYEQqI7L+hz9XjTUBGlV08aqmhkK+LfJDjF
+	tgxXRmso4HCazY7tBQYlgiIbr14pfRFQj8bJfBvKYe4fBEDo9mqwJmhK19vX2D6Ui5l/BySquRK
+	XeYhzRVkLojl
+X-Received: by 2002:a05:7300:8812:b0:385:5ea7:73f with SMTP id 5a478bee46e88-387520dc6demr11169169eec.7.1796645437841;
+        Mon, 07 Dec 2026 04:10:37 -0800 (PST)
 Received: from plex ([2406:6d00:a27c:4200::7be])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm38093781eec.16.2026.12.07.04.10.23
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm38093781eec.16.2026.12.07.04.10.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:10:30 -0800 (PST)
+        Mon, 07 Dec 2026 04:10:37 -0800 (PST)
 From: Chris Scott <gilroyscott1970@gmail.com>
 To: netdev@vger.kernel.org
 Cc: lorenzo@kernel.org,
@@ -98,9 +98,9 @@ Cc: lorenzo@kernel.org,
 	pawlik.dan@gmail.com,
 	zhengping.zhang@airoha.com,
 	Chris Scott <gilroyscott1970@gmail.com>
-Subject: [PATCH net-next 2/3] net: airoha: npu: attach a coherent pool in the NPU window
-Date: Mon,  7 Dec 2026 22:09:54 +1000
-Message-ID: <20261207120955.88611-3-gilroyscott1970@gmail.com>
+Subject: [PATCH net-next 3/3] net: airoha: npu: use coherent memory for mailbox messages
+Date: Mon,  7 Dec 2026 22:09:55 +1000
+Message-ID: <20261207120955.88611-4-gilroyscott1970@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261207120955.88611-1-gilroyscott1970@gmail.com>
 References: <20261207120955.88611-1-gilroyscott1970@gmail.com>
@@ -115,84 +115,184 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The EN7581 NPU can only address host DRAM at 0x80000000-0xbfffffff;
-higher addresses alias the lower 1 GiB. The coherent buffers allocated
-on the NPU device are all shared with the NPU: since mt76 uses the NPU
-device as dma_dev, these are the NPU TX/RX descriptor rings, the HW-RRO
-ba_bitmap/addr_elem/msdu_pg/session buffers and the NPU TXD buffers.
-On a 2 GiB board nothing keeps them below 0xc0000000; they normally
-land there only because of early-boot allocation order. With low DRAM
-reserved away on W1700K the SoC hangs right after mt7996 firmware load.
+From: Daniel Pawlik <pawlik.dan@gmail.com>
 
-If the NPU node has an optional "dma" reserved-memory region, attach it
-as the device coherent pool so all of these come from the window. The
-next patch moves the mailbox buffers to coherent memory as well.
+airoha_npu_send_msg() maps the caller's kzalloc() buffer with
+DMA_BIDIRECTIONAL. These buffers are small and not cacheline aligned,
+so on arm64 the mapping bounces through swiotlb. On a 2 GiB EN7581
+board the default swiotlb pool sits above 0xc0000000 (0xff6cf000 on
+W1700K), outside the 0x80000000-0xbfffffff window the NPU can address;
+higher addresses alias the lower 1 GiB. On W1700K + MT7996 this makes
+WLAN_FUNC_GET_WAIT_NPU_VERSION read back 0.0 and mt76 does not bind
+NPU offload.
 
-Unlike a restricted-dma-pool this leaves streaming mappings alone.
-Packet buffers are passed through to the WiFi DMA engine: on W1700K
-with 96% of TX skbs and ~20% of RX page_pool buffers above 0xc0000000,
-host-path traffic and sha256 file round-trips stay intact, at the same
-throughput as without a pool, whereas a restricted-dma-pool (swiotlb
-bouncing) costs ~22% of host-path TX.
+Allocate one coherent buffer per NPU core at probe and reuse it under
+the per-core mailbox lock. With the previous patch it comes from the
+NPU DMA pool, inside the window. airoha_npu_send_msg() is also called
+from PPE foe_commit under spin_lock_bh(), which rules out a per-message
+GFP_ATOMIC coherent allocation.
 
-A device coherent pool has no fallback once full; mt76 and the mailbox
-use ~10.7 MiB with MT7996, so the DT region should be 16 MiB.
+Add __airoha_npu_send_msg() with an optional reply buffer so only
+callers that consume the NPU response copy it back: GET callers copy
+the trailing response payload and airoha_npu_ppe_stats_setup() the
+whole message. SET-only callers, including the PPE foe_commit hot
+path, skip the copy.
 
-This patch was written with the help of Claude (Anthropic, claude-
-opus-5-5).
+The original version of this patch was written with Cursor (composer-2);
+it was rebased onto net-next and its commit message rewritten with
+Claude (Anthropic).
 
+Link: https://lore.kernel.org/r/20260809152813.585797-1-pawlik.dan@gmail.com
 Link: https://lore.kernel.org/r/atCRsquzA1UxSpCc@mediatek.com
-Tested-by: Daniel Pawlik <pawlik.dan@gmail.com>
+Signed-off-by: Daniel Pawlik <pawlik.dan@gmail.com>
+[chris: airoha_npu_send_msg() no longer copies the reply back;
+ airoha_npu_ppe_stats_setup() asks for it explicitly]
 Signed-off-by: Chris Scott <gilroyscott1970@gmail.com>
 ---
- drivers/net/ethernet/airoha/airoha_npu.c | 27 +++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/airoha/airoha_npu.c  | 70 +++++++++++++++++------
+ include/linux/soc/airoha/airoha_offload.h |  3 +
+ 2 files changed, 54 insertions(+), 19 deletions(-)
 
 diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
-index edec6b1118..00f4e30550 100644
+index 00f4e30550..93bd223775 100644
 --- a/drivers/net/ethernet/airoha/airoha_npu.c
 +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-@@ -693,6 +693,31 @@ static const struct regmap_config regmap_config = {
- 	.disable_locking	= true,
+@@ -24,6 +24,12 @@
+ #define NPU_EN7581_FIRMWARE_RV32_MAX_SIZE	0x200000
+ #define NPU_EN7581_FIRMWARE_DATA_MAX_SIZE	0x10000
+ #define NPU_DUMP_SIZE				512
++/*
++ * Mailbox DMA payload size. Covers sizeof(struct ppe_mbox_data) (28) and
++ * WLAN TLV messages (header + payload); largest in-tree WLAN payload today
++ * is 16 bytes (INODE_TXRX_REG_ADDR). Keep headroom for future commands.
++ */
++#define AIROHA_NPU_MBOX_SIZE			256
+ 
+ #define REG_NPU_LOCAL_SRAM		0x0
+ 
+@@ -161,23 +167,32 @@ struct wlan_mbox_data {
+ 	DECLARE_FLEX_ARRAY(u8, d);
  };
  
-+static void airoha_npu_rmem_release(void *data)
-+{
-+	of_reserved_mem_device_release(data);
-+}
-+
-+static int airoha_npu_reserve_mem_region(struct device *dev,
-+					 struct resource *res)
-+{
-+	int err;
-+
-+	err = of_reserved_mem_region_to_resource(dev->of_node, 0, res);
-+	if (err)
-+		return err;
-+
-+	if (of_property_match_string(dev->of_node, "memory-region-names",
-+				     "dma") < 0)
-+		return 0;
-+
-+	err = of_reserved_mem_device_init_by_name(dev, dev->of_node, "dma");
-+	if (err)
-+		return err;
-+
-+	return devm_add_action_or_reset(dev, airoha_npu_rmem_release, dev);
-+}
-+
- static int airoha_npu_probe(struct platform_device *pdev)
+-static int airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
+-			       void *p, int size)
++static int __airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
++				 const void *data, int len, void *reply,
++				 u16 reply_len)
  {
- 	struct device *dev = &pdev->dev;
-@@ -729,7 +754,7 @@ static int airoha_npu_probe(struct platform_device *pdev)
- 	if (IS_ERR(npu->regmap))
- 		return PTR_ERR(npu->regmap);
+-	u16 core = 0; /* FIXME */
+-	u32 val, offset = core << 4;
+-	dma_addr_t dma_addr;
++	struct airoha_npu_core *core = &npu->cores[0]; /* FIXME: core */
++	u32 val, offset = 0;
+ 	int ret;
  
--	err = of_reserved_mem_region_to_resource(dev->of_node, 0, &res);
-+	err = airoha_npu_reserve_mem_region(dev, &res);
+-	dma_addr = dma_map_single(npu->dev, p, size, DMA_BIDIRECTIONAL);
+-	ret = dma_mapping_error(npu->dev, dma_addr);
+-	if (ret)
+-		return ret;
++	if (len > AIROHA_NPU_MBOX_SIZE)
++		return -EINVAL;
+ 
+-	spin_lock_bh(&npu->cores[core].lock);
++	if (reply && reply_len > len)
++		return -EINVAL;
++
++	/*
++	 * The NPU only reaches DRAM at 0x80000000-0xbfffffff; a streaming
++	 * mapping of the caller buffer may bounce through swiotlb outside
++	 * that window. Use the probe-time coherent buffer, which comes from
++	 * the NPU DMA pool when one is declared.
++	 */
++	spin_lock_bh(&core->lock);
+ 
+-	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(0) + offset, dma_addr);
+-	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(1) + offset, size);
++	memcpy(core->buf, data, len);
++
++	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(0) + offset, core->addr);
++	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(1) + offset, len);
+ 	regmap_read(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, &val);
+ 	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, val + 1);
+ 	val = FIELD_PREP(MBOX_MSG_FUNC_ID, func_id) | MBOX_MSG_WAIT_RSP;
+@@ -190,13 +205,21 @@ static int airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
+ 	if (!ret && FIELD_GET(MBOX_MSG_STATUS, val) != NPU_MBOX_SUCCESS)
+ 		ret = -EINVAL;
+ 
+-	spin_unlock_bh(&npu->cores[core].lock);
++	/* Copy the trailing reply_len bytes of the response. */
++	if (!ret && reply)
++		memcpy(reply, core->buf + len - reply_len, reply_len);
+ 
+-	dma_unmap_single(npu->dev, dma_addr, size, DMA_BIDIRECTIONAL);
++	spin_unlock_bh(&core->lock);
+ 
+ 	return ret;
+ }
+ 
++static int airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
++			       void *data, int len)
++{
++	return __airoha_npu_send_msg(npu, func_id, data, len, NULL, 0);
++}
++
+ static int airoha_npu_load_firmware(struct device *dev, void __iomem *addr,
+ 				    const char *fw_name, int fw_max_size)
+ {
+@@ -445,8 +468,9 @@ static int airoha_npu_ppe_stats_setup(struct airoha_npu *npu,
+ 	ppe_data->func_id = PPE_FUNC_SET_WAIT_FLOW_STATS_SETUP;
+ 	ppe_data->stats_info.foe_stats_addr = foe_stats_addr;
+ 
+-	err = airoha_npu_send_msg(npu, NPU_FUNC_PPE, ppe_data,
+-				  sizeof(*ppe_data));
++	err = __airoha_npu_send_msg(npu, NPU_FUNC_PPE, ppe_data,
++				    sizeof(*ppe_data), ppe_data,
++				    sizeof(*ppe_data));
+ 	if (err)
+ 		goto out;
+ 
+@@ -500,9 +524,8 @@ static int airoha_npu_wlan_msg_get(struct airoha_npu *npu, int ifindex,
+ 	wlan_data->func_type = NPU_OP_GET;
+ 	wlan_data->func_id = func_id;
+ 
+-	err = airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len);
+-	if (!err)
+-		memcpy(data, wlan_data->d, data_len);
++	err = __airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len,
++				    data, data_len);
+ 	kfree(wlan_data);
+ 
+ 	return err;
+@@ -801,6 +824,15 @@ static int airoha_npu_probe(struct platform_device *pdev)
  	if (err)
  		return err;
  
++	for (i = 0; i < ARRAY_SIZE(npu->cores); i++) {
++		struct airoha_npu_core *core = &npu->cores[i];
++
++		core->buf = dmam_alloc_coherent(dev, AIROHA_NPU_MBOX_SIZE,
++						&core->addr, GFP_KERNEL);
++		if (!core->buf)
++			return -ENOMEM;
++	}
++
+ 	err = airoha_npu_run_firmware(dev, base, &res);
+ 	if (err)
+ 		return err;
+diff --git a/include/linux/soc/airoha/airoha_offload.h b/include/linux/soc/airoha/airoha_offload.h
+index 7589fccfee..16a988ad74 100644
+--- a/include/linux/soc/airoha/airoha_offload.h
++++ b/include/linux/soc/airoha/airoha_offload.h
+@@ -173,6 +173,9 @@ struct airoha_npu {
+ 		/* protect concurrent npu memory accesses */
+ 		spinlock_t lock;
+ 		struct work_struct wdt_work;
++		/* Coherent bounce buffer for mailbox cmd/rsp */
++		void *buf;
++		dma_addr_t addr;
+ 	} cores[NPU_NUM_CORES];
+ 
+ 	int irqs[NPU_NUM_IRQ];
 -- 
 2.53.0
 
