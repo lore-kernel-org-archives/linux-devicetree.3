@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669227;
-	b=BMVREpYhS/asfNQhxjcLHkRJCUx3CyrAeStwTQIVZtPcQyo9TglhgfFZtv/Ztt59EdsO
-	 dteJLKjU93Ppdl8cwCELGRRVS3HMC07buZpIJ0OVLSR5ct6mnG6SmQiekvmne8sD5Tdv1
-	 HAKJW6ma2JmO6YrGl6yZi6NxBArLK841/FdEr5dKvHn3WiW8E+pRfdVXMuHQFRz0j7Jxp
-	 YsUkGUYRfXSNRwFz7TJOZaz0RtV8tu/KILN4g4lvVwKPOp3My65cUcbhORqzEfvNxGwza
-	 zmJKHeU49qtGODbCDW+oCO0Igw+k1UTrlqK9hvp2tbKDJfErfcpI/DXnZnD338L6DXw==
+	t=1796669427;
+	b=MKqyTQZJTQik5B2kDVGfZSnv5WS4nAeI8GVr/w2YIfDtzCftXXEXM5M1X1OpXDhmgz9j
+	 wYho7SdukD0nwcm8+RPJhgh6ZxGmMTQfhJgwwehILRNZgIkCthVVio4JKedrTGetJMC85
+	 Z6nJ2/UfoHJSfzUsU0TauspvBXG0xbvqz3fDtJYIBZ/kIV5gHpFCSzYDIYwMA916ChDhg
+	 kDvIZpQXOFZWar+O7eDKHctG8dyAnVkxF/6vqQ/ogGBNnFI+Zy3ZHWxbC8EqevVoGWL/H
+	 Dx1Vno7dKTLt2173EWr+H/nGc2lw7bkBuKjslhDobiSZPuwp5U9ueomNCOPC42JW1fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669227;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RghcKpJmT4CYArhxCsDmX1vfsRnCFFDkDU1YRTOhd3o=;
-	b=AYVHeu3o2EvmO9iT070ILWkJB/KzpqH1bXh+cG88e1Z3APt7Hqu3we/g1iw47NrwGqWh
-	 064mRfwLkZ3sH1ccE/NJWgUCmiiS+OvMqLSkBctCqyyybB7Ua3/epcGZPKl3NZpGp/Kqp
-	 pMehNYN9/p8Ut/qtHeCRA8eSzG6R2vJKDFwIeuhA09xWtZLLwRi2WTUkr0eBbjXFunior
-	 Xdoaw7W/nGpUqNyEV9U42pSp+c4gGiIvrBoMsb9/0cIy2MSvPPrnjlNHDBVkor2mrwiB4
-	 D7KG8ma4LJPEhVlWV9XXjNx/hwpDth8HA7ihJOp/mhfZeWT+lGK9fmfsZZZy+97y0ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669427;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=kMzf7FlpMlYFLDn+ZZEn8ewIkhW4TIFDzWJCv688P7Q=;
+	b=EeOnrcXqvqsVCNV3OXNQdLEmsq1l9Jhf9FOua5Feoq/Odi9Iz3rspt2at3tqnfRP1IBd
+	 +iWl9bAnh+YA9NYk7jdvwNG2cdb2yji7intCnUhrsHMMdARCdgJxZoaobE7Z0y+C/pvyX
+	 c1T1usaigimsFlO+Zwym707F9gxzwZ2r/7BsbMgbRy/ENorJdElBbEDu2sMDzDDmuSWzg
+	 aHR47jTuE+DO4WMaPGE8CIT8poqTwZjnzr3T9MdeMDWbau3STATcW0bitK8MzHL+2c3ce
+	 IXRrPCJSgxJJvjhyPg2vhqQ2W+AIMQpRGhYPq1UGloBvUdjglbibOunntbdzSAp/sfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ifzj5EcI;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV7pfot6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C11D8606A31D;
-	Mon,  7 Dec 2026 18:47:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C11D8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8293F606A31D;
+	Mon,  7 Dec 2026 18:50:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ifzj5EcI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796669227; x=1828205227;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=RghcKpJmT4CYArhxCsDmX1vfsRnCFFDkDU1YRTOhd3o=;
-  b=Ifzj5EcI+vNoe1Zo6mrHhSTQbtC8ZoaBaETbycpI3uLarSJjfDOsTMcJ
-   hdcq+ykVqLJTsGNEIWfQd5Z5IvvoIipxm9YoU2JyiiIkWQZu8azX6NyZU
-   OWvj0XiDrJhSXIkL7BT9/ZrOvDZ8U3VGOZdLeztknhu7Rg8J7eq4jpur4
-   vVWmz3C0gqsFGhfzdvLZIINpUYcO0tB5PVu5rKsqTBmnYN1ZBeT7iCTqB
-   Lc//ptdEU/DDCSoAyo1HhzWLFW8Xa2AIWCoZcmYprBYPG4gqhr119JBQ9
-   jLizUbN8oISoYnI1Xj80M0smU4+oxUNW75+zeHvzkOAveiD7plx4pjbHQ
-   A==;
-X-CSE-ConnectionGUID: qXiFQGZGRdmlJBcygIA9Sg==
-X-CSE-MsgGUID: ispn64phRZ6mCRhJyIIsLw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5533178"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5533178"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:47:07 -0800
-X-CSE-ConnectionGUID: sy48NEFLS8m6uWhkwr0RHA==
-X-CSE-MsgGUID: FKSwrl8iRs+cL/rFTWpd0g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14632592"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.109]) ([10.125.108.109])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:47:06 -0800
-Message-ID: <b1f837c9-2c84-4a49-aded-8761772e1c49@intel.com>
-Date: Mon, 7 Dec 2026 10:47:05 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV7pfot6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE20B1F00936;
+	Mon,  7 Dec 2026 18:50:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796669427;
+	bh=kMzf7FlpMlYFLDn+ZZEn8ewIkhW4TIFDzWJCv688P7Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AV7pfot6P1wh/K6CAUf0YqLIst1I7tikPl7S4YCZpWMe28H2NjnBSsBPB7KzkOMR/
+	 CfJrdHfK1/NxmIPbpbnBMNb3AUaJ2ahDNKKzsDBbleBHm4cIg4/80jm24WkXcBT3cw
+	 EemWte4NjElVAkBsLxhO7eLgjdqWeZ/Llp8/uHz4ByTYBIudzzmUediJ37fvbcJgex
+	 QaEvGrDg7GqpGUL1SXu6cFLjPqM8hf5ClI1gY0vF1CmPBrlOp+1XNOFNC7sAZ1TRAk
+	 ZaHEgaUPIOka1t+4lWHFTQP+b26QMJgdvAi965FBd5EDRDagdsnF5LTdvgF+YjBiXO
+	 bZdemfyW3GPCw==
+Message-ID: <sashiko-outbox-254784@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 05/19] clk: mediatek: Add MT6895 apmixedsys clock
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexander Letuchiy" <asalde.le1@gmail.com>
+Cc: linux-clk@vger.kernel.org, mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261207-clk-mt6895-v1-5-50b3bea13c96@gmail.com>
+References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
+ <20261207-clk-mt6895-v1-5-50b3bea13c96@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 18:50:26 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,80 +60,92 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/5] x86/platform: Add MaxLinear Lightning Mountain SoC
- option
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Daniel Golle <daniel@makrotopia.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- John Crispin <john@phrozen.org>, Songjun Wu <songjun.wu@linux.intel.com>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
- devicetree@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
- Krzysztof Kozlowski <krzk@kernel.org>
-References: <cover.1796654085.git.daniel@makrotopia.org>
- <c99c951c1657d78188e25b099a8a48c0ff60a0ff.1796654085.git.daniel@makrotopia.org>
- <6baf3c27-3eb5-4554-88d3-e327710efe3f@intel.com>
- <axb9VfA-W4Z1RhK6@ashevche-desk.local>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <axb9VfA-W4Z1RhK6@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 12/7/26 10:39, Andy Shevchenko wrote:
-> Is the 2026 correct year there? I think we also need a double check on that.
-> The chip itself is like few years old already if I'm not mistaken.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] clk: mediatek: circular module dependency between clk-mtk and
+  clk-pll
+- [Low] clk: mediatek: COMMON_CLK_MT6895 selects MFD_SYSCON without
+  HAS_IOMEM
+--
 
-2026 is just an example from me who knows nothing about this hardware.
-I'm assuming the experts will fill in actual, real dates.
+commit 9662741e943cc700fff6ff431281d76d5ac10f64
+Author: Alexander Letuchiy <asalde.le1@gmail.com>
+
+clk: mediatek: Add MT6895 apmixedsys clock support
+
+This patch adds the MediaTek MT6895 apmixedsys PLL clock driver along with
+its Kconfig and Makefile entries, using the hardware voter ops for the four
+shared PLLs.
+
+> diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
+> index def289c1d8c16..8ea40f08a24fc 100644
+> --- a/drivers/clk/mediatek/Kconfig
+> +++ b/drivers/clk/mediatek/Kconfig
+> @@ -373,6 +373,16 @@ config COMMON_CLK_MT6797_VENCSYS
+>  	help
+>  	  This driver supports MediaTek MT6797 vencsys clocks.
+> =20
+> +config COMMON_CLK_MT6895
+> +	tristate "Clock driver for MediaTek MT6895"
+> +	depends on ARM64 || COMPILE_TEST
+> +	select COMMON_CLK_MEDIATEK
+> +	select MFD_SYSCON
+> +	select REGMAP_MMIO
+> +	default ARCH_MEDIATEK
+> +	help
+> +	  This driver supports MediaTek MT6895 basic clocks.
+
+[Severity: Low]
+Can COMMON_CLK_MT6895 select MFD_SYSCON when HAS_IOMEM is disabled?
+
+MFD_SYSCON sits inside "if HAS_IOMEM" in drivers/mfd/Kconfig, while neither
+COMMON_CLK_MT6895 nor the enclosing MediaTek clock menu depends on HAS_IOME=
+M.
+On architectures without IOMEM (such as ARCH=3Dum with COMPILE_TEST=3Dy), t=
+his
+triggers an unmet direct dependency warning and fails builds under
+KCONFIG_WERROR=3Dy.
+
+Adding "depends on HAS_IOMEM" avoids the invalid configuration.  MFD_SYSCON
+also already selects REGMAP_MMIO, so "select REGMAP_MMIO" here is redundant.
+
+[ ... ]
+
+> diff --git a/drivers/clk/mediatek/clk-mt6895-apmixedsys.c b/drivers/clk/m=
+ediatek/clk-mt6895-apmixedsys.c
+> new file mode 100644
+> index 0000000000000..753650e17fdac
+> --- /dev/null
+> +++ b/drivers/clk/mediatek/clk-mt6895-apmixedsys.c
+
+[ ... ]
+
+> +static struct platform_driver clk_mt6895_apmixed_drv =3D {
+> +	.probe =3D mtk_clk_simple_probe,
+> +	.remove =3D mtk_clk_simple_remove,
+> +	.driver =3D {
+> +		.name =3D "clk-mt6895-apmixed",
+> +		.of_match_table =3D of_match_clk_mt6895_apmixed,
+> +	},
+> +};
+
+[Severity: Medium]
+Does building this driver as a module hit a circular dependency between
+clk-mtk.ko and clk-pll.ko?
+
+Both COMMON_CLK_MT6895 and COMMON_CLK_MEDIATEK are tristate, and
+drivers/clk/mediatek/Makefile builds clk-mtk.o and clk-pll.o as separate
+modules.  __mtk_clk_simple_probe() in clk-mtk.c calls mtk_clk_register_plls=
+()
+from clk-pll.c, while commit "clk: mediatek: pll: Add ops for PLLs voted
+through HWV" added a call to mtk_clk_get_hwv_regmap() in clk-mtk.c from
+mtk_clk_register_plls().
+
+With CONFIG_COMMON_CLK_MT6895=3Dm and CONFIG_COMMON_CLK_MEDIATEK=3Dm, depmod
+reports a module dependency cycle between clk-mtk.ko and clk-pll.ko, which
+prevents clk-mt6895-apmixedsys.ko from loading.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-clk-mt6895=
+-v1-0-50b3bea13c96@gmail.com?part=3D5
