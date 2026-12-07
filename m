@@ -1,111 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796627628;
-	b=mrHc92b6McZePLnhKwrsuYDjNmhoAoQyy8ql7ssiuqRm1syOOQj736YCBuIlzD8YUUoX
-	 VIXJswuGuxCYAPiLhBLod9UNcQU+ieS/BBjBuVixfA5ZnFAcdZ3dh6LN3XdhZbCtDjd46
-	 aWkqKn+S31+aOguqackt6MBUskYYQruvcKg72EHbZN7QbfUfZbo95OArCK5NaUxdWxe5q
-	 6+ARelP3MCl6vS4PfGLvVVHVewa/UHfJFX68RApqNK40mVU2WK83Ll+DI6crtl/t3QrA6
-	 6haKsfTbPlYtRflIFZPfbDO3cwYAS8Tp6JOUDY75aPK3iNkJJSAIHuiJed1O38u+kew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796627628;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=8sMfVWIxhUXJH9Xy/C+5XTESJLC7SGpFD0mQdO/5iP0=;
-	b=BO7nCYwgiDi+al4mMQFwZw3kaSTTMm1BrxIyzsXRyjuc7qpgwIHwm+9aRCihH9U0c/6b
-	 HWVxFeb+3fAByTBGFvLjqiXdJ+//pBk5K2uCfm3/rKqTXkPbNfkQAg8Gxl9M/rflnv7eT
-	 6xwg3Uil3bFunFyFzdsEvTL7seQaP7W3MEYj57GRJGQJ/7VbOE+e3kw2sCBYqeSGsJ6XX
-	 HW9gu2821H8ylB2XkQxhbVxMj5w90kEmRPpLXdu1WfiSuYPbWFVEit886Oj9B5dgHPviT
-	 ISJvSYzcdpxFLn3n1PJyJT5j386L9knOHgpK4Avi3dcDJ+teklQ9SEmBnLkW6tC5t/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jmHXDlxt;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Xro8S8L9;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796627775;
+	b=qtX4zdplRTNBMcQdCXKM8vWa9Z9sxj0o/Hj1I1giB5jua9XDAQjwPZ1sRxgoQdsXmKQO
+	 SqRp8zAjA+OpouPkz1bUJrAUj7bOcjWs96FASx73dy+rhtlDO+hVdCJv2ftskEYQn1A+Z
+	 dzscl7oaYHXe+P+O/NrqQ6QCKaVSOTJLuqhITgtf/1LBIafaQm2WF79djuaa3XE1VeuhP
+	 T7wljb/Dvu+7XnU8lAXwX3LdlROsA3bI7mETnzmpOUicUFs/5teFiQjTXhI25COiacvFp
+	 TcpNgTL4fFZ83nskvFEv9mTEf9LiEX8CQgLRYXL0nBY7oLkzSuHOmke2oOOZjsFDp6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796627775;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=lPnJ/pP4YOwUwLpokG+D2RUQO/Q6mBH6tRNBsgCpU6A=;
+	b=k32vb6MP5JDABPQ8P5aQc9ql3AjpM243ov6Lyg65sFJBOgYYpQZlBDyxjwEXKJRDs4Ke
+	 aVOqvl8M+elDEM4J653MJcUXEdHukgkxiC5GmQ8dKrTGkXjfGy1TjUW8mcRHvCrqyUrZS
+	 38VJy844V3HLyDy/XYqsV8olvRpCbRZusU2bXx4kgt/cMpNpRJwqNM0WR3VWNzc3n6/NW
+	 q28V7jJzYn3xk+TFe4R6zFdAsh4qzBb9TjIUOJ9jr0p8G/Y3nVIarL8bueaWzi5ej9K90
+	 ksDrc41e5LIEVy1jy4oWk0rpmzrRPLq/JInX6HYid5SVhAFOMSXhPq0UnlDNsqHgEDw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=G2ylGTti;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.68
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011068.outbound.protection.outlook.com [40.93.194.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 538FF606A335
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 07:13:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 538FF606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DACE606A324;
+	Mon,  7 Dec 2026 07:16:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DACE606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jmHXDlxt;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Xro8S8L9
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76jsmf2839526
-	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 07:13:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	8sMfVWIxhUXJH9Xy/C+5XTESJLC7SGpFD0mQdO/5iP0=; b=jmHXDlxtM7YkyNRN
-	VW2/qR02ChOGaSZL7uNGpTyuYtwYeeQb4BlaGH6aD2m3xrO/zj43FCuqezQwQFQC
-	INMJHxTvAAWy2esmwGVEImtdULyGva0OOOraiu7a0f0xwyYS1ieQ/iPGQKSq3+ri
-	SCHzfY8Yf5OChgMMOIsWFLs62XJFyso2aGQ676kAOIT8nQ6ZRlnTPJN5DsCGQBqN
-	Q8egnudtUYvh+HEQKxok5Q4qaBoviz2T8BLKUMZ+I68CUmIrzMSFe1JIc+aYMXcs
-	yHFj4ZV6LTjmJGFaA9vC0fU9u54bE6XV/YzyGdDcyuyTMOBanoHhP21jHVterY7U
-	xrW0Ww==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbk564y7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 07:13:47 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0578f1d51so43784115ad.3
-        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 23:13:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796627627; x=1797232427; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8sMfVWIxhUXJH9Xy/C+5XTESJLC7SGpFD0mQdO/5iP0=;
-        b=Xro8S8L9SsGDQhxqTT0K8ENx5IEE3nDtqtg9Wyzhko8mCRjQbJJGXOzva3Oyjjisje
-         VfJOSa++GljRnnJLyOlByMEQNi0t6BExeLG0+jBnkvM5tq8ywuQFlUf2jgmRstIXPflY
-         BSDkoOOQzH+uUSFtDr7TllhfqXFL643rpBbsF15vgWqwhwpvMrF50qdvgBWQZ4gVAe3P
-         CSXdySrMLpgHR09MErciz7oPntvj0YXB/6WFRYwoFbH79wyGkjXAL8w2Do5CI8M3E+lY
-         vfUgYfvxiW4l9os07ML8pt/AlTDLU3xRGDXlpmm7XZ7yqVbUMb1ajJ4wR3AfYnV0Lb2y
-         GW9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796627627; x=1797232427;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8sMfVWIxhUXJH9Xy/C+5XTESJLC7SGpFD0mQdO/5iP0=;
-        b=WzMaf2U9J6sgulwwCSFhhuDVAdb7GS2lr3DbB52/ojbWIw2gHNfDreRZbSGu2ad/Ai
-         Eq3YzaATB8hBPmzTtUMU2pNThi0h54Fc3RzID4J47NgSWrVryBxZjKXtDMgUzJZ4Kqn/
-         9rbKxpgi9l29u1hM9iRp9/chL1Fmmy90ZFqP+VB8M1Ywe/RdiopMt65/H1Wu9K5/KI9l
-         wv3o3/NJpBcTfhU+Wm2nRRWjKjcXPHjVADOhGOLnpp5n5zR37XNU3/H/s8WMfOdgF4tz
-         wolAYfq1YlCSW07hmH6huATS1f9EHWNYjyhHqCkKoMv41eoiYYN7fFgtN43LOh+1/gz/
-         tQGw==
-X-Gm-Message-State: AB4q+uEJS/FogJMgzhVJ23iHwDG7pBIEfBCWp74uR243UGI7jSMQBTqg
-	i0fypmM1vWKZV7enI3XkxopE5+tjshUlYP4bpMd9mRYQkxAu+CLHePAxTJgvfY6DjNbCl+q8W+U
-	au+jzHOFGjmYUd2ZzZv2fLNUhqOKidPRlq6Va4AflvlSv2luDCrd+nCy0aF+tGia4
-X-Gm-Gg: AZFdTZcGSVfUGm0XDZ8QgAdynSwS1nQyzUhRVyFIWh5jkkwXgJuquGjDsCp1xJeAiyq
-	O1I66gd2wL4Y2mz/sM/i0Mwqtrb/1ZqyZn69KHlo80IY5pXK+wKy2nZIvVsltIWTZRMP5kIFddK
-	rcb/gKgy49N5BB7Iy8/yeliuABjmw5HMjnRq9PS8yJiVrir8V1dRBcYZTjXD1z+Y2UfgHqFbGVS
-	5fK6sFpDgF2nV5S5acijU9K5U2/Blnof2r81+YDFkUSGRu1PVs+Eq6RDhZWpoQDTLQk5LRG8TOk
-	4Rmu1hk5Mm1emYHtZ4g0cXhoJBeu5IDIsXHE8A7jZLJuqgprml5pw+dJU3Yu7R9GNAPxsL69Sj9
-	53wDWUMoSoobuFs0if+oC9cMZopThpf8Kyyd+FV2gZi7Ch4dKM2PKJuBEpmSzgRNeQA6eX5lrz3
-	AD7ouWb0xkOpdZcO4wZduLYgKudAPo4yZfpQcSzrDv/4Fi9sGn/RYjALlG7/lHaKaRlt13lu634
-	g==
-X-Received: by 2002:a17:902:dac9:b0:2ed:379:158d with SMTP id d9443c01a7336-2f1ba13a19dmr94324685ad.9.1796627626511;
-        Sun, 06 Dec 2026 23:13:46 -0800 (PST)
-X-Received: by 2002:a17:902:dac9:b0:2ed:379:158d with SMTP id d9443c01a7336-2f1ba13a19dmr94324545ad.9.1796627626047;
-        Sun, 06 Dec 2026 23:13:46 -0800 (PST)
-Received: from [10.149.81.110] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7960dc9sm45494395ad.58.2026.12.06.23.13.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 23:13:45 -0800 (PST)
-Message-ID: <51a965ea-7bfe-4a25-9aa6-e455d6728efa@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 12:43:42 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=G2ylGTti
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=q9lJVqiv5QTbAlCNdXlAOctHn671tGBnhXZDDtkT6MfnFtMZO3Ig/K8kWu8MpJVe0Fd11FF9JDHtyavCRg9ZotE3AIsXIK88J47hpm++AqWAvfwVLCD68kQza73PeaHIhW1jXwFP1QnaVUQh8YQYCyoxL2An1u4yVeI3CBiFB1UVRlxArD2x51tbmM6M9pRYMA6qTSCkft8HWtoEE/3jxg/EaHM4zDenno9fjxYyetwubEBbaKsGplJ1iiJJ3yEiKyNg7qsqb2SnodU193TWUo4/VFF09f+HT/rK48N7s1rffLZnJiNItvdbZANpL8oQmTUd25iDAWGQdLsK5SoZ7w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lPnJ/pP4YOwUwLpokG+D2RUQO/Q6mBH6tRNBsgCpU6A=;
+ b=qJ1k+SaYUiReyGfjFVjkM9cf1vehgOq8ZfQQWswz0d7TWRteDjQohLUYpZ1y63v9njWF6kRkUD0UQT+VzHTYmCgYsfQ7+qhUt2yKQUWiaa1OxbYFp+z5urhvjYrt3yl/sRU/KEykNRlOlKMZy9PBCoM/hOCBKKOIqGZf3CVzy3qf6CV4SjZIf1W2SJqmDXU/Ouu5egEpWH8lC7/cicayNXXcT5OTklwEIvJ34ApDu+NEfBX1+qANr9fVSWJqpw3SCkVEEOXeF41bp23Iiy0WC9MdcT1SLuen/aJXh91GhQuzUGj5o35bp70lbHht9z+iGPNeAyK6zAcplA2hcFGi9A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lPnJ/pP4YOwUwLpokG+D2RUQO/Q6mBH6tRNBsgCpU6A=;
+ b=G2ylGTtiqFY8+ELZFAeM1TT9KeWONnXP36Sh8cZf7FQ4d3DlLdhceHrDKknMp8ij2qmyEZCs3xOfJQEk0xTLoqkZNK+E85rO1A/9E7+hKOvYr8XVVtFGKUZEZSPmcHp1DmKe2BhF0eML20IT+1zOwZda8yksRQlmo828hDmVW3E=
+Received: from CH0PR13CA0039.namprd13.prod.outlook.com (2603:10b6:610:b2::14)
+ by SACPR12MB220062.namprd12.prod.outlook.com (2603:10b6:806:546::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Mon, 7 Dec
+ 2026 07:16:12 +0000
+Received: from BL2PEPF000352CF.namprd02.prod.outlook.com
+ (2603:10b6:610:b2:cafe::c) by CH0PR13CA0039.outlook.office365.com
+ (2603:10b6:610:b2::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Mon, 7
+ Dec 2026 07:16:12 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BL2PEPF000352CF.mail.protection.outlook.com (10.167.249.137) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 07:16:12 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 01:16:11 -0600
+Received: from xhdvtandra50x.amd.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 7 Dec 2026 01:16:08 -0600
+From: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
+Date: Mon, 7 Dec 2026 12:45:58 +0530
+Subject: [PATCH 1/3] dt-bindings: gpio: zynq: Add Versal Gen 2 GPIO
+ compatible
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,305 +103,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] arm64: dts: qcom: Add Microsoft Surface Laptop 8th
- Edition
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261129-mahua-surface-laptop-v4-1-b6ceb31303fd@oss.qualcomm.com>
- <sashiko-outbox-240571@kernel.org>
-Content-Language: en-US
-From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-In-Reply-To: <sashiko-outbox-240571@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxOCBTYWx0ZWRfX3PAXbt/f+lNL
- hfum585B+FOIY3aBolteeGk/2O3PBn2pnMIhWHQM6xqcHiVJdbcvQq1MVehTs/hByxfr0z959Tc
- 0zO7YbIZ5V9LSI1O8b5aiEFhKDrL1k4=
-X-Authority-Analysis: v=2.4 cv=S51MU4sP c=1 sm=1 tr=0 ts=6b165cab cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=zitRP-D0AAAA:8 a=tIWAzGrGmGkS0l6WECgA:9
- a=QEXdDO2ut3YA:10 a=324X-CrmTo6CU4MGRt3R:22 a=xwnAI6pc5liRhupp6brZ:22
-X-Proofpoint-GUID: j-rOXn9Rz5H_mrr-B-Yb0NrCgmvaCJ0V
-X-Proofpoint-ORIG-GUID: j-rOXn9Rz5H_mrr-B-Yb0NrCgmvaCJ0V
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxOCBTYWx0ZWRfX6Wk2OmTzKhWs
- gm6YgYu29N5v1iogMg2WsJMvDFM6VBbiLNDKVFk1J71JWywyC/mWUbjzXen93ORLtpTq6RDAYLs
- F63oF/25T9UvnIsxPkuNhfIj9A5iHS3iBcj/l3JoKs0h4B/d9plaLkoGGv0oWGhGQRf0NzzJgUH
- Ak8qVbqdMCTBZX8YNe9YkSSk027n/h98pO+OOH4GEBzJx/mYFThSq0ZnXqNzPtI4WKJyLhbMpbz
- wdFdVtqM7cDe7nBRwlWIpW2oTdskxM/AB7B7TlmnxDdw7RkFzdsA0uRBQqB+D6KLbflfpvXmlsD
- S8BkFdEIiamsc+774/JpG/Nq8Qj+WOopCK5O1cSdQzJqsjL+qgquOKcC/UEkMX9ktBRKFXFwfjx
- OggyFo6XTE79XpiiR56CjvIaA0DH1acpYCLaJMsw6v2vAxp0XyZYosWldgEE8K7Zb0fqr/9k3E1
- WHoN8Tu8R0laIWth1Uw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 phishscore=0 priorityscore=1501 suspectscore=0
- impostorscore=0 lowpriorityscore=0 clxscore=1015 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070018
+Message-ID: <20261207-gpio-versal2-v1-1-6339011e1fc5@amd.com>
+References: <20261207-gpio-versal2-v1-0-6339011e1fc5@amd.com>
+In-Reply-To: <20261207-gpio-versal2-v1-0-6339011e1fc5@amd.com>
+To: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>, Srinivas Neeli
+	<srinivas.neeli@amd.com>, Michal Simek <michal.simek@amd.com>, Linus Walleij
+	<linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>
+CC: <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <git@amd.com>, Vasantha Likitha T
+	<vasanthalikitha.tandra@amd.com>
+X-Mailer: b4 0.16.0
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL2PEPF000352CF:EE_|SACPR12MB220062:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0158efd4-7e8e-4c52-1b4f-08df5431f956
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|376014|1800799024|36860700016|11063799006|261009223027099003|261026121527099003|261028144727099003|10067099003|56012099006|261026140227099003|261021121427099003|261022105027099003|261102123227099003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	Dgb4yoDkFipZfAZDBhvg7mh2TxaQvye5Ac0ljF3ua0t0qJfmxIY27coPFJm4tfUIvos7pG86TFh9LYu9Dg3S/hJfiSgyuMqApoL7W7j7O8G5+nAR07WMnVwKbrXJrBXsHL+jjoub2yqEO2Ccm4XMSR6c7DBX/bMdyrK0UH0pd8RYVzz2cprYN4EOaDmMkhEWQ4IflyRHroR3zbFbm3Kxgtr18sZ2X1NxxMOhCUuMiXx092iNVQyTHcdEkEU1YsyqgZS6myGfGfRar6UyL8PSDlLSncUZquwONObdo4GkoGIPrY0bohfxNqOJC38yXNRTjqDOO1qVZXOjOWyF4yNwJWpiuNxeC4jIN2/Him0YgICSb1iQ/r3fHgiOo3QjZawcpP9wCwwE1RDI5RZvobJ+pz8Lyc7XeO3n9OLjBV5zmHZBjtjp1UxGRNvqm0F22dpFgyQGFNFpn30tgo5R+z10JEjs/J/YXtjGC7DlYmgvTyKMRrRgIiXF8+8tCeO6/BVauaE0T7ZNJo87ZNe/TpVRmmDTnfSzHuF/DZd+rTTzqyZEDe20eCMgT5aUh8c30yJ2L5AqJToqsBZetCE4B010w5YrL1CLUg9mFAq1U05Boee33BQSV5MCCdE/sMOEYgasNZerQF+WufTvUNGKg01aj1HammaA8OxKN7A2L2YVVsYs9YHjTkik3VM8W+o2NVY/r5fX4JT07NYevLRNtqpWRg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(1800799024)(36860700016)(11063799006)(261009223027099003)(261026121527099003)(261028144727099003)(10067099003)(56012099006)(261026140227099003)(261021121427099003)(261022105027099003)(261102123227099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	P/ZBy+lblkDpkqRQs9yGm1BTf6zuYzA7FZtHf5eXukfmrE7n8FeiazHyc2XYc3yvveySpvt1yiCXiCdigV5CGnlo/0XFQxaR130K956Wby1JXMl2+1mfLFoytHy2WzwiQ3PjwR9eQ0MTHk9St6Daeni4IaAb7IJZdbImavm0ezKt9D0FeNqaAAjd7NyhICKqtfbML0TB8FPuQsxvSgJVHRJOLGYr6OzTzg4HOljqnDTReiCs7V0FGSTf1UgyiVuYJUS29ea0VEwAtw5tEwCVadhKn1h9byqC+xsy/klKG3084jXhTyd/LR68OsfzAl812JmndDL53bZvBREfZXtRuztxXo4l1iudqHl7H2TOXlcWHI/CgNhBS4WDAk2A+pGlPabTSbCFeS0AF7zCzbSTLG4jF7UUZBGxvBqA48kG5f2hJCvspdSwBLx7i+ytuj3z
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 07:16:12.2759
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0158efd4-7e8e-4c52-1b4f-08df5431f956
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BL2PEPF000352CF.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SACPR12MB220062
 
-On 11/30/2026 12:46 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
+Add the amd,versal2-gpio-1.0 compatible string for the LPD GPIO
+controller. It has three hardware banks: bank 0 (26 MIO pins), bank 3
+(32 EMIO pins) and bank 4 (32 EMIO pins), so 90 GPIOs in total.
 
-Thanks, I'll fix these in v5:
+Signed-off-by: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
+---
+ Documentation/devicetree/bindings/gpio/gpio-zynq.yaml | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-> - [High] arm64: dts: qcom: root compatible mismatch breaks
->    ssam_platform_hub_probe()
+diff --git a/Documentation/devicetree/bindings/gpio/gpio-zynq.yaml b/Documentation/devicetree/bindings/gpio/gpio-zynq.yaml
+index fffeb5ec0645..707dd8ef9759 100644
+--- a/Documentation/devicetree/bindings/gpio/gpio-zynq.yaml
++++ b/Documentation/devicetree/bindings/gpio/gpio-zynq.yaml
+@@ -12,6 +12,7 @@ maintainers:
+ properties:
+   compatible:
+     enum:
++      - amd,versal2-gpio-1.0
+       - xlnx,eio-gpio-1.0
+       - xlnx,pmc-gpio-1.0
+       - xlnx,versal-gpio-1.0
+@@ -52,6 +53,17 @@ patternProperties:
+       - gpio-hog
+ 
+ allOf:
++  - if:
++      properties:
++        compatible:
++          enum:
++            - amd,versal2-gpio-1.0
++    then:
++      properties:
++        gpio-line-names:
++          minItems: 90
++          maxItems: 90
++
+   - if:
+       properties:
+         compatible:
 
-the driver match is fixed by a separate patch that is waiting for review 
-[1]. I'll list it as a dependency in the cover letter.
-
-https://lore.kernel.org/all/20261027-surface-laptop-8-sam-compatible-v1-1-022cc782b0f4@oss.qualcomm.com/
-
-> - [Medium] arm64: dts: qcom: re-added L4F0 regulator and stale CoB rail
->    overrides
-
-will use the schematic names from fbd35c7b770a.
-
-> - [Medium] arm64: dts: qcom: missing qcom,uefi-rtc-info property on
->    pmk8850_rtc
-
-https://lore.kernel.org/all/awfZQEs2PmbPtcHM@hovoldconsulting.com/
-
-> - [Low] arm64: dts: qcom: legacy RPMh regulator phandle and
->    regulator-name format
-
-will drop them. I checked on the board that the rails come up at the CoB 
-values.
-
-> --
-> 
-> commit 25f14792a9751d8f7285b0da2eaf22af4fd33acf
-> Author: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-> 
-> arm64: dts: qcom: Add Microsoft Surface Laptop 8th Edition
-> 
-> This commit adds the devicetree for the Mahua-based Microsoft Surface
-> Laptop 8th Edition (13.8 inch).
-> 
->> diff --git a/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13p8.dts b/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13p8.dts
->> new file mode 100644
->> index 0000000000000..8bb96cc73ebaa
->> --- /dev/null
->> +++ b/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13p8.dts
->> @@ -0,0 +1,965 @@
->> +// SPDX-License-Identifier: BSD-3-Clause
->> +/*
->> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
->> + */
->> +/dts-v1/;
->> +
->> +#include "mahua.dtsi"
->> +
->> +#include <dt-bindings/gpio/gpio.h>
->> +#include <dt-bindings/input/gpio-keys.h>
->> +#include <dt-bindings/input/input.h>
->> +#include <dt-bindings/interrupt-controller/irq.h>
->> +#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
->> +
->> +/ {
->> +	model = "Microsoft Surface Laptop 8th Edition (13.8 inch)";
->> +	compatible = "microsoft,surface-laptop-8-13p8", "qcom,mahua";
-> 
-> [Severity: High]
-> Does the root compatible string mismatch ssam_platform_hub_of_match in
-> drivers/platform/surface/surface_aggregator_registry.c?
-> 
-> Commit e93536b1fcf7 ("platform/surface: aggregator_registry: Add Surface
-> Laptop 8th Edition") added the match entry with the v1 compatible string
-> "microsoft,surface-laptop-8-13in".  When ssam_platform_hub_probe() calls
-> of_machine_get_match_data(ssam_platform_hub_of_match), it returns NULL
-> for "microsoft,surface-laptop-8-13p8" and fails with -ENODEV, leaving the
-> SAM keyboard, fan, and platform profile devices unregistered.
-> 
-> [ ... ]
-> 
->> +&rpmh_vregs_b_e0 {
->> +	vreg_bob1_e0: bob1 {
->> +		regulator-name = "vreg_bob1_e0";
->> +		regulator-min-microvolt = <2200000>;
->> +		regulator-max-microvolt = <4224000>;
->> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
->> +	};
->> +
->> +	vreg_bob2_e0: bob2 {
->> +		regulator-name = "vreg_bob2_e0";
->> +		regulator-min-microvolt = <2540000>;
->> +		regulator-max-microvolt = <3600000>;
->> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
->> +	};
->> +
->> +	vreg_l2b_e0_2p9: ldo2 {
->> +		regulator-name = "vreg_l2b_e0_2p9";
->> +		regulator-min-microvolt = <1804000>;
->> +		regulator-max-microvolt = <2904000>;
->> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
->> +	};
->> +
->> +	vreg_l8b_e0_3p3: ldo8 {
->> +		regulator-name = "vreg_l8b_e0_3p3";
->> +		regulator-min-microvolt = <3304000>;
->> +		regulator-max-microvolt = <3304000>;
->> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
->> +	};
->> +
->> +	vreg_l9b_e0_2p9: ldo9 {
->> +		regulator-name = "vreg_l9b_e0_2p9";
->> +		regulator-min-microvolt = <2960000>;
->> +		regulator-max-microvolt = <2960000>;
->> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
->> +	};
->> +
->> +	vreg_l12b_e0_1p14: ldo12 {
->> +		regulator-name = "vreg_l12b_e0_1p14";
->> +		regulator-min-microvolt = <1144000>;
->> +		regulator-max-microvolt = <1144000>;
->> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
->> +	};
->> +
->> +	vreg_l17b_e0_2p4: ldo17 {
->> +		regulator-name = "vreg_l17b_e0_2p4";
->> +		regulator-min-microvolt = <2400000>;
->> +		regulator-max-microvolt = <2700000>;
->> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
->> +	};
->> +};
->> +
->> +&rpmh_vregs_f_e0 {
->> +	vreg_s7f_e0_1p32: smps7 {
->> +		regulator-name = "vreg_s7f_e0_1p32";
->> +		regulator-min-microvolt = <1320000>;
->> +		regulator-max-microvolt = <1352000>;
->> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
->> +	};
->> +
->> +	vreg_s8f_e0_0p95: smps8 {
->> +		regulator-name = "vreg_s8f_e0_0p95";
->> +		regulator-min-microvolt = <952000>;
->> +		regulator-max-microvolt = <1200000>;
->> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
->> +	};
-> 
-> [Severity: Low]
-> This isn't a bug, but the board-level RPMh regulators under
-> rpmh_vregs_b_e0, rpmh_vregs_f_e0, and rpmh_vregs_f_e1 still use the old
-> vreg_<rail>_e<idx>_<voltage> naming format instead of the schematic
-> format (vreg_l2b0, vreg_l8b0, vreg_s7f0, etc.) unified in commit
-> fbd35c7b770a ("arm64: dts: qcom: Unify Glymur/Mahua regulator handles").
-> 
->> +	vreg_l4f_e0_0p3: ldo4 {
->> +		regulator-name = "vreg_l4f_e0_0p3";
->> +		regulator-min-microvolt = <1080000>;
->> +		regulator-max-microvolt = <1200000>;
->> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
->> +	};
->> +};
->> +
->> +&rpmh_vregs_f_e1 {
->> +	vreg_s7f_e1_0p3: smps7 {
->> +		regulator-name = "vreg_s7f_e1_0p3";
->> +		regulator-min-microvolt = <300000>;
->> +		regulator-max-microvolt = <1200000>;
->> +		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
->> +	};
->> +};
->> +
->> +&vreg_l7b0 {
->> +	regulator-min-microvolt = <2790000>;
->> +	regulator-max-microvolt = <2792000>;
->> +};
->> +
->> +&vreg_l1c1 {
->> +	regulator-min-microvolt = <832000>;
->> +	regulator-max-microvolt = <832000>;
->> +};
->> +
->> +&vreg_l2c1 {
->> +	regulator-min-microvolt = <1144000>;
->> +	regulator-max-microvolt = <1144000>;
->> +};
->> +
->> +&vreg_l3c1 {
->> +	regulator-min-microvolt = <890000>;
->> +	regulator-max-microvolt = <980000>;
->> +};
->> +
->> +&vreg_l4c1 {
->> +	regulator-min-microvolt = <720000>;
->> +	regulator-max-microvolt = <720000>;
->> +};
->> +
->> +&vreg_l2f0 {
->> +	regulator-min-microvolt = <832000>;
->> +	regulator-max-microvolt = <832000>;
->> +};
->> +
->> +&vreg_l3f0 {
->> +	regulator-min-microvolt = <720000>;
->> +	regulator-max-microvolt = <720000>;
->> +};
->> +
->> +&vreg_s9f0 {
->> +	regulator-min-microvolt = <1900000>;
->> +	regulator-max-microvolt = <2000000>;
->> +};
->> +
->> +&vreg_l1h0 {
->> +	regulator-min-microvolt = <832000>;
->> +	regulator-max-microvolt = <832000>;
->> +};
->> +
->> +&vreg_l2h0 {
->> +	regulator-min-microvolt = <832000>;
->> +	regulator-max-microvolt = <832000>;
->> +};
->> +
->> +&vreg_l3h0 {
->> +	regulator-min-microvolt = <320000>;
->> +	regulator-max-microvolt = <2000000>;
->> +};
->> +
->> +&vreg_l4h0 {
->> +	regulator-min-microvolt = <1080000>;
->> +	regulator-max-microvolt = <1320000>;
->> +};
-> 
-> [Severity: Medium]
-> Should ldo4 under rpmh_vregs_f_e0 and these 12 CoB rail overrides be
-> dropped?
-> 
-> L4F0 is VDD_LPI_MX, which is controlled by RPMh as an ARC/RPMHPD power
-> domain and was removed across Glymur/Mahua DTs in commit b7ff5f19bb27
-> ("arm64: dts: qcom: glymur: Drop L4F0"); exposing it here as an unused
-> VRM regulator allows regulator late cleanup to disable or misconfigure
-> it.
-> 
-> In addition, the 12 overrides from vreg_l7b0 through vreg_l4h0 revert the
-> consolidated on-SoC peripheral rail voltages in glymur-cob.dtsi back to
-> the stale glymur-crd.dtsi values that commit 6fdce1f4a17b ("arm64: dts:
-> qcom: Consolidate Glymur CoB power grid") replaced, causing
-> qcom-rpmh-regulator to program lower voltages on these on-SoC USB/PCIe
-> PHY, eUSB2 repeater, PLL, TCSR, and DDR/QFPROM rails at probe time.
-> 
-> [ ... ]
-> 
->> +&pmk8850_rtc {
->> +	qcom,no-alarm;
->> +};
-> 
-> [Severity: Medium]
-> Is qcom,uefi-rtc-info missing on pmk8850_rtc?
-> 
-> Commit d3daf22e99cd ("firmware: qcom: scm: Allow QSEECOM on Surface
-> Laptop 8th Edition") enabled QSEECOM on this board to access the RTC
-> offset stored in UEFI variables, and pmk8850.dtsi does not define an
-> offset nvmem cell or qcom,uefi-rtc-info.  Without qcom,uefi-rtc-info
-> here, pm8xxx_rtc_probe_offset() leaves rtc_dd->use_uefi unset, so RTC
-> reads return the raw unadjusted PMIC counter and pm8xxx_rtc_set_time()
-> fails with -ENODEV.
-> 
+-- 
+2.43.7
 
