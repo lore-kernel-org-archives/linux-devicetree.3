@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670093;
-	b=1eL37TLaFZqqqssurJR16tH9pkvrwvOxX1riOG+bN+/104J9rscKArwLJFkvAeXTK6e/
-	 Rf3/W2XmMEh0hEBuUnxTinETJfZP2QSao0jV7mrJ6tykFgElN7qdJCBl7RV1qVqP3iCep
-	 i1jmNfhMNmx5MF6ypi6Xs2r3aP26R75P05FiZTJD75jcz1avWS7wKwAJOSBKMsVrT7I0I
-	 Y/ZbjqWtvGHZb6TkmNwe8zpD9QW8XJsC+MxG0Avyisc6TOiwk4zHCuYsbCfhjMx9bOHtv
-	 1LdjAn88VP5Klw6OqLTEVLIiEan7nNpeYO0MXLyt867ljJ9Skw7NHHw2yTtcu/irfWw==
+	t=1796670117;
+	b=dpb5Pfb5eOr2K3qF8IwHQN0gHtifE0Y0j0/bNxJZxCpQS4Wbgoh9fzBQqyaSUR2MwlgO
+	 H/shwNdnFsakiaPvOV3DeJV00FiwZvM4aFyWqWb7hdia0poGtPV+c8AwuW8eRDwi3OGyX
+	 xrg2B6NuJ4yqsH6ocLYwckxbDDSlfm98Abq9gHpAC8ac64dJiLuLgZw8++J5J3c7YaTlL
+	 8yFuuFMqSkb39L1DE1qGS4M+nIMT3GD9mFUd3eufJlqXxUOPyoMNe/HO6cteoWtmgV0Di
+	 H0ijcjEssKoYO13C0l/YKcHPegr2SY0W/tpXQTR8dXa5hLovhF4gMga/br62HZSLumQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670117;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zX9L2E2wNfZMDUiORXLO4V/zYItgKaCXylILo2e15l8=;
-	b=ywcKLEatUuUrI/geyXEAX59lm9vesdvUZBWngMIqXTluFRRQmm3Rv5/ZuOi+zRZLuGzZ
-	 wqkeq4d+zf2P8JVBJYHga4e+a0psVDU5ZUFBq3qZdVOH3BcanIH1cDVrDl8TxZ+JGYSpM
-	 BqgNS6vHcOFcrKdlyGz0Nmi9lyodz7/HHtcSQbJLA8EK+g/kztiCGMs92NtkxNaxulIAv
-	 SjkdFZMt20gikhcMrDjyGzchX0G+nG0PaREP3t4o7N5CP7NwGenQ/hsUeO8nORdE2jJYh
-	 ERBZF1Ltjw7B+RP1PdPypdCLaZw/AEBbQxwlDdQw4DVmHdzPiVesbBNS3QmKVojXyyg==
+	bh=Kp8u2EHi7uFp4N+7Kwt528Jh8YOytfgV0Iqp6lS0e/g=;
+	b=dDS0/iZ5Vnu0R8EvHbK7hMlE6cZ6VfgOl/iHXPsl4Btmd8FCRzIVXJEwKjHTSqtWY3q0
+	 ev2RTLIKenioR+HPm0WTSi5sSAPg3jXY+XKe5AESirzfcKDO/lOHhlh7bNEhnWvR5nkHR
+	 tm3oca+OFtXLWufuXs74xbjc3GbE/YrKpxHcXaVijPFOpgJvnnS8YxCCPX8/Q6BO9EQ4F
+	 HOaGAg8VmSrs2Pqee6eO02W8eg/YPLG1Fh4uxLDmgLiIh0ctn84BQUJTKlSCdU8Cx3uTq
+	 RAvrYLmwRRaz7QsUSynreiaq+T+w+P4iIs1fKtUHHNezk2PmW5YvIkWDkLeN2RBFOzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nI9TYWEu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ch2fvoSf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC77606A339;
-	Mon,  7 Dec 2026 19:01:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 403F5606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 19:01:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nI9TYWEu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCBE71F00936;
-	Mon,  7 Dec 2026 19:01:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ch2fvoSf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6A81F00936;
+	Mon,  7 Dec 2026 19:01:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670093;
-	bh=zX9L2E2wNfZMDUiORXLO4V/zYItgKaCXylILo2e15l8=;
+	s=k20260515; t=1796670117;
+	bh=Kp8u2EHi7uFp4N+7Kwt528Jh8YOytfgV0Iqp6lS0e/g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nI9TYWEu4+m8xYXqtWfFa+WYjhfU1oWXZGRqu0mTw9r3xaPm8SavHyglhXqTypH34
-	 AAwHNc/b6S8+eLtklbsDSW0oAhJyxZz5hpdORL/g1CWFF4Lbt3Qxi5LjNhMi87LMxk
-	 KKQwDWw1R77jr5nYjTO7nYHFDcPo/T1lSgzv31eOJFdbpJRHf+NOkc1U9EnC/WNkjy
-	 wL5/mgC03QRV5P4aJDW3amrZ5Q4C1juFtGqTI+s6lvgQSZs/F0FhEQ/sulQe2i2kye
-	 pevolQ2Zphnj9DYapI+NzTyUOL9QBmguFm78fo1HWzGCFt26h4V8R4WSsULHZCizl3
-	 +2V94+qDfYkJw==
-Date: Mon, 7 Dec 2026 19:01:29 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Bruno Thomsen <bruno.thomsen@gmail.com>
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org,
-	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH v3 1/2] dt-bindings: hwmon: ti,tmp401: Add channel nodes
- with label property
-Message-ID: <20261207-unlocking-portfolio-96dc97ab074e@spud>
-References: <20261206163717.13924-1-bruno.thomsen@gmail.com>
+	b=ch2fvoSfeHqQ1m6nDtMVE8wmJpxqRw2xq5Hnel0uwZWTN3sczGvbKwbI5xGHBJy6G
+	 /YAk9npq/yuUtCZTGjgtq5hNIpmzQt1AwZhdIR9y8sjcH+trUrxO5OIY2yboEV1q16
+	 bEAVGbAIWU4skttiAAQdzH2NlxmV8xIWVBdIkKX1s19dyHB3ANGwnsezDu8byIMke2
+	 EeDbszMM/RAEjFO2toOI9qkgU6PNeliKKvYOQvykdHkZTDA3OHoirCg02UYulPBAFX
+	 pUZ9WBUHiT9RLBEUI43SM2T+LWCS8KFnFhRVLBoqPEZ9n5iDhhXHLtazH4S0GbpXkL
+	 0jaMKdJaQD6ZA==
+Date: Mon, 7 Dec 2026 13:01:55 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Jonas Karlman <jonas@kwiboo.se>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: arm: rockchip: Add ArmSoM Forge1
+Message-ID: <179667011465.2468424.11478378790216323991.robh@kernel.org>
+References: <20261126192746.1595707-1-jonas@kwiboo.se>
+ <20261126192746.1595707-2-jonas@kwiboo.se>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,27 +60,25 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="gTYRQj2JSpjY0tbz"
-Content-Disposition: inline
-In-Reply-To: <20261206163717.13924-1-bruno.thomsen@gmail.com>
-
---gTYRQj2JSpjY0tbz
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20261126192746.1595707-2-jonas@kwiboo.se>
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
 
---gTYRQj2JSpjY0tbz
-Content-Type: application/pgp-signature; name=signature.asc
+On Thu, 26 Nov 2026 19:27:44 +0000, Jonas Karlman wrote:
+> ArmSoM Forge1 is an industrial-grade product powered by the RK3506J
+> triple-core Cortex-A7 application processor. It is specifically designed
+> for industrial gateways, HMIs, PLCs, handheld POS devices, and home
+> appliance display/control applications.
+> 
+> Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
+> ---
+> Changes in v2:
+> - Remove unintended use of zero-width space in commit message
+> ---
+>  Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
 
------BEGIN PGP SIGNATURE-----
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcCiQAKCRB4tDGHoIJi
-0sGpAP9erTh/fiDReQKj/6fEzjszEsJ7+6k1JtPFgLMWSHWD6gD/V2EUKm4mhtx1
-NaVX9TIM09Efn0Gls7os18RmbTf5twY=
-=wkLg
------END PGP SIGNATURE-----
-
---gTYRQj2JSpjY0tbz--
