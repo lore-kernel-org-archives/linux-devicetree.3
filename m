@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796620348;
-	b=fcIOmkD0Vh929lsUFNGGCTI5DzKQ6B4Che+5NtR4zfxqDOy3u4nQytCKztabpZXQjVjz
-	 ELk0s0aIYNtOxA5TVYdFLy50eQHCw5WLo6GkVXFwRNvyXI+Y6YKakKnp99QVS4LhmEpDl
-	 f0nkrJHl9dm+P4THOook4SxxstE3g9Ms9o4sy1kPOEOYZ839q3yuhtDHLzkoA1WaeafA0
-	 arcN48wE0kbJRQOvmlgT355NvSBCbbbnLDA/n4D3s/YVkoVlH1G69ou2M7D/9Wl9R375o
-	 +gzzNBaCAYHIHHTexSveUYMa/2OYPR7N56UbkfPwIcrQKNH11BpWV342ultUC9MkGOg==
+	t=1796620353;
+	b=IHMacUDH5wK+DfbbVqZa3mUs0uU1h5HD4zJQNSlN/lYFYc+ry38Bl9OJngSzbJxnTbyI
+	 d9eVm6kybNLJ1AKW0pCMeEzRfUQBtoTQpnXeJ2zJc/X385Uf1W/kUGVAyLuhs01+7fAPx
+	 sYDcrE9KvFqC28cUHRfodOzxPCExdyziDFRL0fgS02X/5wlWzLGyTnj8B/ITetS+zpsCw
+	 YZWbzaXE2EVs4PQt7FkyNGl56JYnfHYDxD+PTtmCglGkSVdHicPI3x5KGGklytPlw2ebL
+	 sktn4Kwk8WGht11ofKVzGLik1cyVyvc8hAbgWCFg6+9nVl9u9jNlP4kpmTicxZ4reHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796620348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796620353;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5xFscXCw/AEN9OQ7UP400nphx5dt+oy93Ov8l6Dzw/I=;
-	b=a1OlM7nffWH2MVQW53l7Ck0zDzAJjFlVXyMLg8hv2/c6dVoS+ZzT0XzTJiTNpRORSAG5
-	 IGX/L95rLlIn0NbR+f4UYCzFmhKYHB3PU59lldyj95RfICm4bKgdblmMGYbzUu1dIb8K6
-	 lEa01ZbrB2gCcPVDM7kqPLoWv76sAyQZFcMIVJ2zTXndeDwDqjO98rGIPDWFZSr3KYTwb
-	 8NSWNgo4G4qERPnaVyttemRmVPhFWbPXyaXzXNDK3HWTKy+DkuatcCDk9Su8sr9JYyxp7
-	 ZYSh5vAa9T5HURzBqIBzGUoJ2WMI/5XxeBIs9Ps/u4dmHGIB9QdWgylhE0ykKMpeHJQ==
+	bh=lHtttvutLR3CzGtpbAOGsMAOZFENlpGaQ3/d4DQcPMI=;
+	b=flD5ExcYOlVI59FJljyFKqb9uvns5K2bLHLx18hBRNBfVnxel49ZnG2k/xMd+TlYQ9XU
+	 mFtGLfXjnHJl6j2uZj+cKL0MEAMgm7Oqtr9Vuj5Vkv4/Cz4yk5xGCma7XZA8CQ3Rx3tkB
+	 UCYQQQIkAJsYtXH78LNlXO+QcYj/wVQGbChG/c837m2zIZ6scu+DYlppodpttPBEQiAdY
+	 6PrLFNxeDnCFzpZHUMbALe8szj3OP9HrXw5ky9tk+qaHswUGF/xMv/Ff5vcUXSQj2wVVN
+	 e36CHEM3qnBMknAiLjYeTp0BGkmG6wnRp2iZ1ZJOOdzIaP9i83EBwFH5uMuouVo9/8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nxp.com;
 	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=AAOBIbA0;
-	arc=none smtp.remote-ip=92.121.32.55
-Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=LkK7713H;
+	arc=none smtp.remote-ip=92.121.32.54
+Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 313BF606A321;
-	Mon,  7 Dec 2026 05:12:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 313BF606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB782606A685;
+	Mon,  7 Dec 2026 05:12:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB782606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=AAOBIbA0
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=LkK7713H
 Received: from localhost (localhost [127.0.0.1])
-	by inva130.nxp.com (Postfix) with ESMTP id E4F3B60000B3;
-	Mon,  7 Dec 2026 06:12:20 +0100 (CET)
+	by inva129.nxp.com (Postfix) with ESMTP id 491A960000A3;
+	Mon,  7 Dec 2026 06:12:31 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
-Received: from inva130.nxp.com ([127.0.0.1])
- by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ZzOTl-IQ5DAe; Mon,  7 Dec 2026 06:12:20 +0100 (CET)
+Received: from inva129.nxp.com ([127.0.0.1])
+ by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Oh3Qt7Ujn5-u; Mon,  7 Dec 2026 06:12:29 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva130.nxp.com (Postfix) with ESMTP id C96BF60000AE;
-	Mon,  7 Dec 2026 06:12:19 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com C96BF60000AE
+	by inva129.nxp.com (Postfix) with ESMTP id C8AC46000099;
+	Mon,  7 Dec 2026 06:12:28 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com C8AC46000099
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1796620340;
-	bh=5xFscXCw/AEN9OQ7UP400nphx5dt+oy93Ov8l6Dzw/I=;
+	s=nselector2; t=1796620348;
+	bh=lHtttvutLR3CzGtpbAOGsMAOZFENlpGaQ3/d4DQcPMI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=AAOBIbA0nu9sooojKaS6NqSvIiyEFvjoA0q1K3NEXkVOoEsomcBdksixdgjTZ8VgP
-	 7IBbCa6nzjietEkEO1fMwKKi2f5n/Y3gMmFS5sZCRLdth4kxtgOzLwphkt1F4zmLxj
-	 QtnrVTqMMWayYUQg3y8pJb5v019iORiT9TETPc9uSgAGKrtO/UCvsZ8zigTqKeKERW
-	 OWg+2ryr5kwphU1aUEW7RlT3Uvpb6/afwHGKuot4+r4pkzR5Dk3w7B2099fI0FHfx9
-	 mILdcWAfvjBoj99yOx2wIZvysr3KvJnbCHg8qJBVjVSSkncxVx52rRz7WeWgr8+oFq
-	 y+H5qhtjRWjHw==
+	b=LkK7713H5I/U7f3lIaPdKSe5HfpL1lmyV8A6OnTqd+rFCfQA/QICD6fqfQ+8hGwLe
+	 /hFZzhKkTzt14cC0fbQLy/I3iDiSExhhruQGjD6AZ/VLfBkssTVABnPzmq4qiYFGaT
+	 WHYaqeb/rXb6MW9MD9eROiWCuvtqdD9heKj8qPzLeCv/0GAjMQpdpNOXPCy7Ibonwc
+	 6PD1eMKBWIAH/+mD2rZR+PelRGIGO1bs0+EL4cz7ltSooqnbhWFxbRFWk+QnGmW1fC
+	 l/ROxgklE4QU7dFYgYJocQrWLsrE5tYzvylS4bdIyDOBDoj0H/htMvviOhmh+BQlD+
+	 /eBgJCf72tIHA==
 Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 8B4D51800226;
-	Mon,  7 Dec 2026 13:12:16 +0800 (+08)
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 8D56B1800224;
+	Mon,  7 Dec 2026 13:12:25 +0800 (+08)
 From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
 To: linux-kernel@vger.kernel.org,
 	linux-rtc@vger.kernel.org,
@@ -73,9 +73,9 @@ Cc: vikash.bansal@nxp.com,
 	priyanka.jain@nxp.com,
 	lakshay.piplani@nxp.com,
 	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Subject: [PATCH v8 1/4] dt-bindings: rtc: Add NXP PCF8525 RTC
-Date: Mon,  7 Dec 2026 10:42:06 +0530
-Message-Id: <20261207051209.1600357-2-shivprakash.gupta@nxp.com>
+Subject: [PATCH v8 4/4] rtc: pcf8525: Add temperature sensor support via hwmon
+Date: Mon,  7 Dec 2026 10:42:09 +0530
+Message-Id: <20261207051209.1600357-5-shivprakash.gupta@nxp.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207051209.1600357-1-shivprakash.gupta@nxp.com>
 References: <20261207051209.1600357-1-shivprakash.gupta@nxp.com>
@@ -90,107 +90,238 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a Devicetree binding for the NXP PCF8525 I2C RTC. Describe the
-optional INTA interrupt used for RTC alarm and timestamp events, and
-the INTB interrupt used by the watchdog.
-
-Add a property to select the temperature-compensation crystal model.
+Expose the PCF8525 on-chip temperature sensor through the hwmon
+subsystem as an optional feature controlled by
+CONFIG_RTC_DRV_PCF8525_HWMON.
 
 Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
 Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
 ---
- .../devicetree/bindings/rtc/nxp,pcf8525.yaml  | 82 +++++++++++++++++++
- 1 file changed, 82 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
+ drivers/rtc/Kconfig       |  10 +++
+ drivers/rtc/rtc-pcf8525.c | 149 +++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 158 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml b/Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
-new file mode 100644
-index 000000000000..3c254d3ed74e
---- /dev/null
-+++ b/Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
-@@ -0,0 +1,82 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/rtc/nxp,pcf8525.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
+index 68b17ad29ed4..d5c3468e9867 100644
+--- a/drivers/rtc/Kconfig
++++ b/drivers/rtc/Kconfig
+@@ -537,6 +537,16 @@ config RTC_DRV_PCF8525
+ 	  This driver can also be built as a module. If so, the module
+ 	  will be called rtc-pcf8525.
+ 
++config RTC_DRV_PCF8525_HWMON
++	bool "HWMON support for NXP PCF8525"
++	depends on RTC_DRV_PCF8525 && HWMON && !(RTC_DRV_PCF8525=y && HWMON=m)
++	default y
++	help
++	  Say Y here to expose the PCF8525 on-chip temperature sensor
++	  through the hwmon interface (temp1_input in millidegrees Celsius).
++	  The sensor resolution is 1 degree C.  The measurement interval is
++	  programmable from 1 to 32 minutes via hwmon chip_update_interval.
 +
-+title: NXP PCF8525 Real Time Clock
+ config RTC_DRV_PCF85363
+ 	tristate "NXP PCF85363"
+ 	select REGMAP_I2C
+diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
+index f85103529c9c..48bb48c9e38f 100644
+--- a/drivers/rtc/rtc-pcf8525.c
++++ b/drivers/rtc/rtc-pcf8525.c
+@@ -1,10 +1,11 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /*
+- * NXP PCF8525 RTC driver with alarm, timestamp and watchdog support.
++ * NXP PCF8525 RTC driver with alarm, timestamp, watchdog and hwmon support.
+  *
+  * Datasheet: https://www.nxp.com/docs/en/data-sheet/PCF8525.pdf
+  */
+ 
++#include <linux/array_size.h>
+ #include <linux/bcd.h>
+ #include <linux/bitfield.h>
+ #include <linux/bitops.h>
+@@ -14,6 +15,7 @@
+ #include <linux/device.h>
+ #include <linux/err.h>
+ #include <linux/errno.h>
++#include <linux/hwmon.h>
+ #include <linux/i2c.h>
+ #include <linux/interrupt.h>
+ #include <linux/limits.h>
+@@ -30,6 +32,7 @@
+ #include <linux/sysfs.h>
+ #include <linux/types.h>
+ #include <linux/uaccess.h>
++#include <linux/util_macros.h>
+ #include <linux/watchdog.h>
+ 
+ #define PCF8525_REG_CTRL1		0x00
+@@ -82,8 +85,10 @@
+ #define PCF8525_CTRL4_TSF		BIT(7)
+ 
+ #define PCF8525_CTRL5_TSIE		BIT(7)
++#define PCF8525_CTRL5_TEMP_RD_EN	BIT(2)
+ #define PCF8525_CTRL5_XTL_TYP		BIT(0)
+ 
++#define PCF8525_CLKOUT_TCR_MASK		GENMASK(7, 5)
+ #define PCF8525_CLKOUT_OTPR		BIT(4)
+ #define PCF8525_CLKOUT_CLKOE		BIT(3)
+ 
+@@ -241,6 +246,146 @@ static int pcf8525_rtc_set_offset(struct device *dev, long offset)
+ 				 buf, sizeof(buf));
+ }
+ 
++static const int pcf8525_hwmon_interval_ms[] = {
++	32 * 60 * 1000,
++	16 * 60 * 1000,
++	8 * 60 * 1000,
++	4 * 60 * 1000,
++	2 * 60 * 1000,
++	60 * 1000,
++};
 +
-+description:
-+  The PCF8525 is an I2C real-time clock with alarm, timestamp, watchdog,
-+  backup battery switch-over, and temperature compensation for an external
-+  32.768 kHz crystal.
++static int pcf8525_hwmon_read_interval(struct pcf8525 *pcf8525, long *val)
++{
++	unsigned int regval;
++	unsigned int tcr;
++	int ret;
 +
-+maintainers:
-+  - Lakshay Piplani <lakshay.piplani@nxp.com>
-+  - Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
++	ret = regmap_read(pcf8525->regmap, PCF8525_REG_CLKOUT, &regval);
++	if (ret)
++		return ret;
 +
-+properties:
-+  compatible:
-+    enum:
-+      - nxp,pcf8525
++	/* TCR values 5 to 7 all select a period of one minute. */
++	tcr = min_t(unsigned int, FIELD_GET(PCF8525_CLKOUT_TCR_MASK, regval),
++		    ARRAY_SIZE(pcf8525_hwmon_interval_ms) - 1);
++	*val = pcf8525_hwmon_interval_ms[tcr];
 +
-+  reg:
-+    maxItems: 1
++	return 0;
++}
 +
-+  interrupts:
-+    minItems: 1
-+    maxItems: 2
-+    description:
-+      One interrupt may be INTA or INTB as identified by interrupt-names.
-+      When both outputs are connected, INTA is followed by INTB.
++static int pcf8525_hwmon_write_interval(struct pcf8525 *pcf8525, long val)
++{
++	unsigned int tcr;
 +
-+  interrupt-names:
-+    minItems: 1
-+    items:
-+      - enum: [inta, intb]
-+      - const: intb
++	tcr = find_closest_descending(val, pcf8525_hwmon_interval_ms,
++				      ARRAY_SIZE(pcf8525_hwmon_interval_ms));
 +
-+  nxp,xtal-type:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    description:
-+      Crystal model used by the temperature compensation engine.
-+      Value 1 selects -0.035 ppm/degC^2 and value 2 selects
-+      -0.04 ppm/degC^2.
-+    enum: [1, 2]
-+    default: 1
++	return regmap_update_bits(pcf8525->regmap, PCF8525_REG_CLKOUT,
++				  PCF8525_CLKOUT_TCR_MASK,
++				  FIELD_PREP(PCF8525_CLKOUT_TCR_MASK, tcr));
++}
 +
-+required:
-+  - compatible
-+  - reg
++static umode_t pcf8525_hwmon_is_visible(const void *data,
++					enum hwmon_sensor_types type,
++					u32 attr, int channel)
++{
++	switch (type) {
++	case hwmon_chip:
++		if (attr == hwmon_chip_update_interval)
++			return 0644;
++		break;
++	case hwmon_temp:
++		if (attr == hwmon_temp_input)
++			return 0444;
++		break;
++	default:
++		break;
++	}
 +
-+allOf:
-+  - $ref: rtc.yaml#
-+  - if:
-+      required:
-+        - wakeup-source
-+        - interrupt-names
-+    then:
-+      properties:
-+        interrupt-names:
-+          contains:
-+            const: inta
++	return 0;
++}
 +
-+unevaluatedProperties: false
++static int pcf8525_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
++			      u32 attr, int channel, long *val)
++{
++	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
++	unsigned int regval;
++	int ret;
 +
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
++	switch (type) {
++	case hwmon_chip:
++		if (attr == hwmon_chip_update_interval)
++			return pcf8525_hwmon_read_interval(pcf8525, val);
++		break;
++	case hwmon_temp:
++		if (attr != hwmon_temp_input)
++			break;
 +
-+        rtc@51 {
-+            compatible = "nxp,pcf8525";
-+            reg = <0x51>;
-+            interrupt-parent = <&gpio2>;
-+            interrupts = <2 IRQ_TYPE_LEVEL_LOW>,
-+                          <3 IRQ_TYPE_LEVEL_LOW>;
-+            interrupt-names = "inta", "intb";
-+            nxp,xtal-type = <2>;
-+        };
-+    };
++		ret = regmap_read(pcf8525->regmap, PCF8525_REG_TEMP, &regval);
++		if (ret)
++			return ret;
++
++		*val = (s8)regval * 1000L;
++		return 0;
++	default:
++		break;
++	}
++
++	return -EOPNOTSUPP;
++}
++
++static int pcf8525_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
++			       u32 attr, int channel, long val)
++{
++	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
++
++	if (type == hwmon_chip && attr == hwmon_chip_update_interval)
++		return pcf8525_hwmon_write_interval(pcf8525, val);
++
++	return -EOPNOTSUPP;
++}
++
++static const struct hwmon_channel_info * const pcf8525_hwmon_info[] = {
++	HWMON_CHANNEL_INFO(chip, HWMON_C_UPDATE_INTERVAL),
++	HWMON_CHANNEL_INFO(temp, HWMON_T_INPUT),
++	NULL
++};
++
++static const struct hwmon_ops pcf8525_hwmon_ops = {
++	.is_visible = pcf8525_hwmon_is_visible,
++	.read = pcf8525_hwmon_read,
++	.write = pcf8525_hwmon_write,
++};
++
++static const struct hwmon_chip_info pcf8525_hwmon_chip_info = {
++	.ops = &pcf8525_hwmon_ops,
++	.info = pcf8525_hwmon_info,
++};
++
++static void pcf8525_hwmon_register(struct device *dev, struct pcf8525 *pcf8525)
++{
++	struct device *hwmon_dev;
++	int ret;
++
++	if (!IS_ENABLED(CONFIG_RTC_DRV_PCF8525_HWMON))
++		return;
++
++	/* A cleared TEMP_RD_EN enables the digital readout in register 0x2e. */
++	ret = regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL5,
++				PCF8525_CTRL5_TEMP_RD_EN);
++	if (ret) {
++		dev_warn(dev, "failed to enable temperature readout: %d\n", ret);
++		return;
++	}
++
++	hwmon_dev = devm_hwmon_device_register_with_info(dev, "pcf8525", pcf8525,
++							 &pcf8525_hwmon_chip_info,
++							 NULL);
++	if (IS_ERR(hwmon_dev))
++		dev_warn(dev, "failed to register hwmon device: %ld\n",
++			 PTR_ERR(hwmon_dev));
++}
++
+ static int pcf8525_read_time(struct device *dev, struct rtc_time *tm)
+ {
+ 	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
+@@ -1240,6 +1385,8 @@ static int pcf8525_probe(struct i2c_client *client)
+ 	if (ret)
+ 		return ret;
+ 
++	pcf8525_hwmon_register(dev, pcf8525);
++
+ 	return 0;
+ }
+ 
 -- 
 2.34.1
 
