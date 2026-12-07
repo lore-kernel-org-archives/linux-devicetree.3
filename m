@@ -1,59 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648200;
-	b=Wdor6B9l2/CcQIgAjIjOU66i1GGbL4phWpATbI7cJw2uBHIdUYg4RIpntQj48T3FknEJ
-	 uqKVQ3yLxK7vj6sjwcqbqcks+hlEDEN5HuO0EfacaVl74SnHJHFZEwJjIfGHGU1uU/pvv
-	 1eobhaGp8pJugy+leJw/fRImXRpAJtn6nG5AY15MiFLxyu9eMh1e0Ed1LcWYwIFhAxOVi
-	 PNnv2VxlO1MgX7hLbX7H/lr8saz+XGVUL+6G1dACcjv2ox4oLn8nDhsLcewpS6SoGwsTD
-	 /4GgPrgKgr5V9K7p0Nw8QweKluNF/oEUtcb00AtTKL9sw16/EleNlcjKPRFNANtpc6A==
+	t=1796648218;
+	b=c43Sv7aKdic9SKEOY3JxmotHCUQ787ql3DeoYtb978k1eK3MA15bJOqZ0D99s4SmyOd2
+	 uDgJmbkjmjE+aHJ1sxpq5zqF4KK8VBqzzxg0Rr9/BwW37oDMGFs3++zHEqUSy4ZYwZJXX
+	 hvIUUYZOe3Xq7RxmTRCIwBs1p+mo3aZBeozzdCPRplWDHPtF+saOMQHAO7Zd9rfJQbavG
+	 3CZ1yd58mWpmL0L8utJysk/0fWIFzFDpQY9S9rgkcgaZ0a1MV+DcTUFBUMmDsBeqO8RD8
+	 RhheFR2UKIaxqQsXViKJ3Xjxwpov2IU33wjZ62IniTmKAf2UlbYlKn2EPkDwYGcEeNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648200;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mRF/kkGnx5VQdQSqOXJPk4ciILqXlhriQAjIztDeXWI=;
-	b=Gxz758H2DbUvgymoVXCLSL/9qmjvtdbgBCltz/P/MXWPS7gZvd9+rtbxWrE7RmFvr/Q5
-	 etSdt5UN50o9iMDWtwMXfWMjUOC6uLZibTWezHFC0VmJrWzzC7CBhhqR0FHviKXvE6SDF
-	 2nFLl44CKEs87oGYBUQp4fglVo1i9Rf76/AaCRBuZWbhxBBvmyoJvdM6tMyYQ0nr5NPXH
-	 quMqehvuCRjNDV/BHGgTogciGEDCWGqOC3w/8inZL7QalACBmv0ABx1dch7UEcovwu0OL
-	 Gd4Ddx7q1IB7j526Pq5nMUnVXShaJvZQfgGbjf+SgETeJim5gHhRX7VuGREvjSh8VEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648218;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=h6PSXIfflYVbShqmcGTEH2zpuc97WuWRCNSwzvaaAG4=;
+	b=EsMX2g2fTlmwW1OJWZuZAIgX7Tx2qClCiLX8I70j20MpoF4QNbQugg2yHN8NsotEGmvj
+	 Bugp7HuV+KsRQDDlizm7bI8oyA5r/9SQo+NK7v2n9aj6XuQyrErGzhw6E2vy2jZIY6ju1
+	 1vGc+w/GpvqF4Tk5b+tj1/3z9A/k7IlmBWz9KkDCOXjH9VOAV8BLTqaqHlwWOoIdc6WlC
+	 i+MMJYALeeY/CjCF3gHReXD/O7Y774jEJvm6B6jlaVPVXdnZfbVhE0DPJhZY49lMV1fWl
+	 mphzBg1sgZ+DF5osKr16jC8jdLwBhDvPE+7pxK9Bi+BdaJy+Fg9yVlc+Vo07PNs7/HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnt14LSg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BxgWVwRb;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="I/0etBOk";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10180606A322;
-	Mon,  7 Dec 2026 12:56:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41342606A33A
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 12:56:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41342606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnt14LSg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B472D1F00A22;
-	Mon,  7 Dec 2026 12:56:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648199;
-	bh=mRF/kkGnx5VQdQSqOXJPk4ciILqXlhriQAjIztDeXWI=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=hnt14LSgtfK/H2ChTkO9m6Bs1WHPDtMwJ/kJNLPg/ASMIA6T0HJtFAIDn/mVBBbti
-	 JB2uJttQv7crsDjRbhRhkSsxqrSErZAQSEqzqw/9oSrFqblgisNq61AK/ZM8OCcrSC
-	 BX8O+oa7Vb5xdBqk01Vw6zW1dxGwO7QR5LZy1zsyKGUwZktIEP0Te07QbjvVvtGq+Z
-	 OMXqskGU7bX8duPI7leztw8fVCq7TVr2ijJ+ZzNHW3+zaczS80FiJq1s8oI20t6As4
-	 uAflmhCCmVm8TfZo2T4SkDoY+/b3Tgs6/bKOu3Y81qSjKuqc5REmGBVqvuIey/Ox+9
-	 32QTlAacOkHGg==
-From: Mark Brown <broonie@kernel.org>
-To: Binbin Zhou <zhoubb.aaron@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Yinbo Zhu <zhuyinbo@loongson.cn>, 
- Huacai Chen <chenhuacai@kernel.org>, Binbin Zhou <zhoubinbin@loongson.cn>
-Cc: Huacai Chen <chenhuacai@kernel.org>, Xuerui Wang <kernel@xen0n.name>, 
- loongarch@lists.linux.dev, devicetree@vger.kernel.org, 
- linux-spi@vger.kernel.org, Bingxiong Li <libingxiong@loongson.cn>
-In-Reply-To: <cover.1796005812.git.zhoubinbin@loongson.cn>
-References: <cover.1796005812.git.zhoubinbin@loongson.cn>
-Subject: Re: [PATCH v2 0/5] spi: loongson: SPI-IO driver for
- Loongson-2K0300
-Message-Id: <179640966005.164407.8143107641004101651.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:41:00 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BxgWVwRb;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=I/0etBOk
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7B7uxZ3530223
+	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 12:56:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	h6PSXIfflYVbShqmcGTEH2zpuc97WuWRCNSwzvaaAG4=; b=BxgWVwRbxC8WZwl8
+	Thn1bYmT6YcNGqofpXDfmoS8aqlQK4SqueLJ7gYySgIpoI9gp7sRq3pKgt0z4ihz
+	TKkI5SIo0Rga6a05rO/MjcIYnLusGi+FTRbUudmU8S/26g+hd2dLghW+KWBJZGaH
+	Ir0celVKWbaqqDFUd2tJLeVjJM8vcqGrZnYUUF9M+VV/U3xvQb1ZSdXm+e/TQHyP
+	N0auEGgoMkXtuQ1+xtK6YoZJD89JiRrX7HvpoE/0vaUfFeVEX84gvLjjPWU+OjzC
+	j0fo7dJ2UeoD0Rik7Trq1lRkwzpI2axT1sgkpit46hVuK1UnRntc5nKHkCq/WVLE
+	f7angA==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdunh0fch-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 12:56:57 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386c3309469so5537641eec.0
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 04:56:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796648216; x=1797253016; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=h6PSXIfflYVbShqmcGTEH2zpuc97WuWRCNSwzvaaAG4=;
+        b=I/0etBOkZDskY3Y//SgWugNTmGIArNox5cre0yB4OQn2iIdvUld+woPKLcTt3cpGOQ
+         XDgRuVenO0BP+iFoDsiEgswVKkecyoXDC3SMvGhKtiKk7G16FmHLW/5553uYVhYZpuNy
+         oQcIIbdh+UVz07SzA2Pt9n8pqKlzVI7VU67E2xQCFgnsnNxOxFJNhYMGy0jQdsyzJU94
+         9UcqwObOex5NcLsUjefgFl5APP6R1qTUzOv5cjPM1dU+1fJfhqv4N6Mctg8wBAXnzFzh
+         pEMji+HY/G0w8zjS7LPG0OC8QCIKRn9oPG/Z5PDGdQ/XxBORcTZlFrJI1rui2I6sZ5+s
+         X3kQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796648216; x=1797253016;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=h6PSXIfflYVbShqmcGTEH2zpuc97WuWRCNSwzvaaAG4=;
+        b=vDA94M/0IalL1C/kMFvfh05q9EkAN2I4M0fYnioNYLbOQqs5nmfrN18SQxA//cB66H
+         q4uYhdJBSBtGaRBU4C5SVyI5tK3ttX4GDn0e2cudYLWSEjeRTDaR5HG+iuZ+zjpKCpFj
+         NFMylI1bmtlwQJz425uqt8FQDaNGN380vAn61PZKHJ3tRz0Lsv8Qy/zcZcDN5vfBcQr0
+         HarYwVsNUWMlqVDIKJovxZFnGCGh3oZuKoQvTPrMWO1GplkBNfyTpAPqdCZD9I+ExxxS
+         wcwYqkiloCtxh5GKXXbncP/prym6BxQenyI8mwkqCakRpxsY9nYLJwvpUwvDe3M2Q68G
+         GvSA==
+X-Forwarded-Encrypted: i=1; AL+hErGLeYX/TIYOVTr96MfGbyJBHJBSxE7v3IrAkucnoVziwu27RmPHc2rbLaun9POjQePkMV7gRP779hj0@vger.kernel.org
+X-Gm-Message-State: AB4q+uEjVvbyfTm7666iTvKGti2f6N6P5sWV9P04H/s34E/k4jxBQ7VN
+	rXVTkxZ1JJvp5K0Hjmkd+TDjGcu+Ewz/w2NENsHQjg0QiOE9TD8BCDb4DaPmo9If5NCM6ZXHKOs
+	v6Z44ptkX7otHqWCQtJdQNNItNU9wmyd2gT9XICq5OOHJho7yrtt2HdUvyQS5SA2E
+X-Gm-Gg: AZFdTZcYEQYPJ5JlUFlQsunfYmVPc/LShJBq1tWOzPO60y+jZ1QkY6gVRDt9D+r8qog
+	pakTQirfInlGYsO+/ziDLf5M+ai70elkmoeMDqssu5dPrqtShZlhxh9wwmNB1lMwLXgQSFPPI+H
+	iBC8ilPayUbYxnf6I8mYa2yvXpTiyC3KNnUYY/cWbRsNLPgs7tmv55EOSiVemH2fqqHd5zxTIV/
+	6ooVlnQ7/fbOO5WVgzo1AH+1BUVKnGQsSOrZRq66E6CWdcviKdIRlllmfH/DrgGq66J+Qvm5EZ5
+	1j4Nqc4XujvmRvWu0/j1tq27Alcr6HfNFVBIBgYTcgfXJzH7n8WByC/A9bUtlXMvolrnKVjqLWU
+	2giFDejYc8NaQXOm2by2aBOqLPKb8YUVY8YU8bBRpQcCFvZEBiUsMNaUCcV/PxPz/Lh+24Qu5c8
+	Rkc2OW
+X-Received: by 2002:a05:7300:a225:b0:381:a3bb:f945 with SMTP id 5a478bee46e88-3875210ab65mr10823925eec.22.1796648216040;
+        Mon, 07 Dec 2026 04:56:56 -0800 (PST)
+X-Received: by 2002:a05:7300:a225:b0:381:a3bb:f945 with SMTP id 5a478bee46e88-3875210ab65mr10823865eec.22.1796648215270;
+        Mon, 07 Dec 2026 04:56:55 -0800 (PST)
+Received: from [10.204.101.12] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5626sm37930926eec.17.2026.12.07.04.56.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 04:56:54 -0800 (PST)
+Message-ID: <13f6cdc4-5134-49b3-8093-1dfd649047e9@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 18:26:44 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,65 +116,242 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2053; i=broonie@kernel.org;
- h=from:subject:message-id; bh=iEXumyI80ASgf0ZhtVmzU/c0SV5sWgYHiq1goBSmupw=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1rJ4xd4yuL7t+aVbS+wZU2acsy5bnJyjcM1e/9XfF
- S5l37/ZdZSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAikQsYGVb8qnmS5C03OfDr
- 9YZHIkl3dPazWtkfnKH8amHe9+Bt3fyMDO/nmP5Ztl/IO9TIKeKbu5hgua3HpWfquzpDunewqv5
- TZwMA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 4/4] iommu/of: Add support for "iommu-ranges" on a
+ device node
+To: Will Deacon <will@kernel.org>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Vasant Hegde <vasant.hegde@amd.com>,
+        Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+        Robin Murphy <robin.murphy@arm.com>,
+        David Woodhouse <dwmw2@infradead.org>,
+        Lu Baolu <baolu.lu@linux.intel.com>,
+        Jean-Philippe Brucker <jpb@kernel.org>, Rob Herring <robh@kernel.org>,
+        Saravana Kannan <saravanak@kernel.org>,
+        Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
+        Eric Auger <eric.auger@redhat.com>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Joerg Roedel
+ <jroedel@suse.de>,
+        Srinath Mannam <srinath.mannam@broadcom.com>,
+        Oza Pawandeep <quic_poza@quicinc.com>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Bjorn Helgaas <bhelgaas@google.com>,
+        Alex Williamson <alex@shazbot.org>, iommu@lists.linux.dev,
+        linux-kernel@vger.kernel.org, virtualization@lists.linux.dev,
+        devicetree@vger.kernel.org, kvm@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzk@kernel.org>,
+        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+References: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
+ <20261120-add_iommu_ranges-v8-4-d90486973b73@oss.qualcomm.com>
+ <axLKw7wKrpuBUx4A@willie-the-truck>
+Content-Language: en-US
+From: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+In-Reply-To: <axLKw7wKrpuBUx4A@willie-the-truck>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: inL3ULh33Q7SUVFkcnRWqcOYY9ufW9Hy
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX7HXEYN6p/qh6
+ ZaGl7aA4NGNvmMFDu02fLQ1qAGECV3g+lNNopBZxor4ItO+Oo3cWfJNl1LM4M0RFoIRWg+7F9Ig
+ QBKwM55eJd2DFN0mViGSfQAwdBehwTA=
+X-Authority-Analysis: v=2.4 cv=QeTzLcbv c=1 sm=1 tr=0 ts=6b16ad19 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=2Jkhp5sGFY-Eil9ERPMA:9 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfXyi7AGZBoTm9h
+ GKJBRMICC3BcDmUMf3E+iqf/3pcfm/0mP44DbY0hOUeM4ziScqCOx+PyR0daoPw0bnbVHi5DV4D
+ OhsPYbvmWZfjKbJsqb38HDI6UTNDlGyCFRabNXXCQ5yf/rQnd9CNX0nuQvtKEMTMF2u3zDuLNbM
+ oOuJVaudkAfvb641lhOVvWAiNq3X8nnszNzJE9wBYTLi/gFtqgS68nq0dNK5UPt834w3EGDoX5Y
+ hXxQ4nW9RM8uOcRzV0RNVpysw5LE+CVzyrUGm2HroN8I3TPkkw3qzv4D3qlT20/678HorMJ4WzS
+ IEukZ4CaNUyegr+xBFk5QbSQ5UBWi6p25FMndQRumN7zl303En/hybZhb7EAF0ETIs9XKHSnYuY
+ rzpE282KWGpl2+x3PvbcE7M1JfzNPDDm3pjXs7W46bFb+mbUqGT1T8x/F0+nwTe5m9gfkJH5hgv
+ 5uo0/e339/0pdYVVFLg==
+X-Proofpoint-ORIG-GUID: inL3ULh33Q7SUVFkcnRWqcOYY9ufW9Hy
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 suspectscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
+ priorityscore=1501 impostorscore=0 phishscore=0 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070041
 
-On Mon, 30 Nov 2026 10:32:59 +0800, Binbin Zhou wrote:
-> spi: loongson: SPI-IO driver for Loongson-2K0300
+Hi Will,
+
+On 12/4/2026 7:44 PM, Will Deacon wrote:
+> On Fri, Nov 20, 2026 at 04:05:16PM +0530, Vikash Garodia wrote:
+>> Reserving an IOVA address using "iommu-addresses" requires it to be
+>> placed in the reserved-memory node. But when "iommu-addresses" is the
+>> only property being described and there is no backing "reg" (i.e. no
+>> actual reserved system memory), it does not really belong under
+>> /reserved-memory. A device IOVA range is specific to its own address
+>> space, and does not describe the system physical memory to make it
+>> qualify under reserved-memory. Given this, place "iommu-addresses"
+>> inside reserved-memory only when it is paired with a "reg", otherwise,
+>> define it within the device own node. It was discussed here:
+>> https://lore.kernel.org/all/662f7093-fb0a-4564-9ca0-98e03e68ba9a@kernel.org
 > 
-> Hi all:
+> nit: Move this to a Link: tag
 > 
-> This series adds a new SPI controller driver for the Loongson-2K0300
-> SPI-IO blocks (SPI2 / SPI3). On the Loongson-2K0300 these blocks reside
-> in the chip IO address space (0x1610,c000 – 0x1610,ffff) and only
-> support IO-space access; a separate QSPI controller handles the main
-> SPI pins on the same SoC, so this driver uses the dedicated
-> compatible "loongson,ls2k0300-spi-io".
+
+Sure
+
+>> Existing "iommu-addresses" property expects a phandle, which does
+>> not make sense when the property is defined within the device node.
+>> "iommu-ranges" was introduced to specify the device specific IOVA ranges
+>> when there is no backing "reg".
+>>
+>> Suggested-by: Rob Herring <robh@kernel.org>
+>> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+>> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
+>> Co-developed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+>> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+>> Signed-off-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+>> ---
+>>   drivers/iommu/of_iommu.c | 107 +++++++++++++++++++++++++++++++++++++++++++++++
+>>   1 file changed, 107 insertions(+)
+>>
+>> diff --git a/drivers/iommu/of_iommu.c b/drivers/iommu/of_iommu.c
+>> index 6675fc900e6c2d55b34c61dc9effaeb48e24f18f..2ee5490ba3572cd9f2d2b7655cbe93055ac87d03 100644
+>> --- a/drivers/iommu/of_iommu.c
+>> +++ b/drivers/iommu/of_iommu.c
+>> @@ -190,6 +190,111 @@ iommu_resv_region_get_type(struct device *dev,
+>>   	return IOMMU_RESV_RESERVED;
+>>   }
+>>   
+>> +/**
+>> + * of_iommu_derive_resv_regions - derive reserved regions which
+>> + *                                are outside of iommu-ranges
+>> + * @dev: device for which to get reserved regions
+>> + * @list: reserved region list
+>> + *
+>> + * A device can describe its own usable IOVA ranges directly on its node
+>> + * via "iommu-ranges". Everything not under those ranges is derived
+>> + * as a reserved region so the IOMMU allocator won't use it. Entries may
+>> + * appear in any order in the property.
+>> + */
+>> +static void of_iommu_derive_resv_regions(struct device *dev, struct list_head *list)
+>> +{
+>> +	struct of_iommu_range {
+>> +		struct list_head node;
+>> +		phys_addr_t start;
+>> +		phys_addr_t end;
+>> +	} *pos, *new, *next_range;
+>> +	int size, prot = IOMMU_READ | IOMMU_WRITE;
+>> +	struct iommu_resv_region *region;
+>> +	const __be32 *maps, *end;
+>> +	struct list_head *prev;
+>> +	phys_addr_t next = 0;
+>> +	LIST_HEAD(ranges);
+>> +
+>> +	maps = of_get_property(dev->of_node, "iommu-ranges", &size);
+>> +	if (!maps)
+>> +		return;
+>> +
+>> +	end = maps + size / sizeof(__be32);
+>> +
+>> +	while (maps < end) {
+>> +		phys_addr_t iova, iova_end;
 > 
-> [...]
+> I must say, the types and naming seem like a bit of a mess for the IOVA
+> stuff. I'll reply on the first patch, because that's really confusing
+> in this area.
+> 
+>> +		resource_size_t length;
+>> +
+>> +		maps = of_translate_dma_region(dev->of_node, maps, &iova, &length);
+>> +		if (!maps) {
+>> +			dev_err(dev, "%pOF: failed to parse iommu-ranges\n",
+>> +				dev->of_node);
+>> +			goto exit;
+>> +		}
+>> +
+>> +		if (!length)
+>> +			continue;
+>> +
+>> +		iova_end = iova + length - 1;
+>> +
+>> +		if (iova_end < iova) {
+>> +			dev_err(dev, "%pOF: iommu-ranges overflows address space\n",
+>> +				dev->of_node);
+>> +			goto exit;
+>> +		}
+>> +
+>> +		prev = &ranges;
+>> +		list_for_each_entry(pos, &ranges, node) {
+>> +			if (pos->start > iova)
+>> +				break;
+>> +			prev = &pos->node;
+>> +		}
+>> +
+>> +		new = kmalloc_obj(*new);
+>> +		if (!new)
+>> +			goto exit;
+>> +
+>> +		new->start = iova;
+>> +		new->end = iova_end;
+>> +		list_add(&new->node, prev);
+>> +	}
+>> +
+>> +	if (list_empty(&ranges))
+>> +		return;
+>> +
+>> +	if (of_dma_is_coherent(dev->of_node))
+>> +		prot |= IOMMU_CACHE;
+> 
+> Why do we care about 'prot' at all for IOMMU_RESV_RESERVED regions? This
+> is just about the IOVA allocation, so I think we should just pass 0 for
+> the prot.
+> 
 
-Applied to
+Ack, you're right that prot has no effect here, can be replaced with 0.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+>> +	list_for_each_entry_safe(pos, next_range, &ranges, node) {
+>> +		if (pos->start > next) {
+>> +			region = iommu_alloc_resv_region(next, pos->start - next, prot,
+>> +							 IOMMU_RESV_RESERVED, GFP_KERNEL);
+>> +			if (region)
+>> +				list_add_tail(&region->list, list);
+>> +		}
+>> +
+>> +		if (pos->end >= PHYS_ADDR_MAX - 1)
+>> +			goto exit;
+>> +
+>> +		if (pos->end >= next)
+>> +			next = pos->end + 1;
+>> +
+>> +		list_del(&pos->node);
+>> +		kfree(pos);
+>> +	}
+>> +
+>> +	region = iommu_alloc_resv_region(next, PHYS_ADDR_MAX - next,
+>> +					 prot, IOMMU_RESV_RESERVED, GFP_KERNEL);
+>> +	if (region)
+>> +		list_add_tail(&region->list, list);
+> 
+> Does the list of regions ever get checked for consistency? For example,
+> if we have overlapping regions, or if somebody tries to reserve the
+> MSI_IOVA_BASE etc?
+> 
 
-Thanks!
+There is no explicit validation of the per-device list, but overlaps
+are already handled safely. The "iommu-ranges" entries are sorted by 
+start address, and each reserved region is the gap between the end of 
+the ranges covered so far ("next") and the start of the next range. If 
+two "iommu-ranges" entries overlap or nest, the pos->end >= next check 
+just merges them, so no region is created for that gap.
 
-[1/5] spi: dt-bindings: loongson,ls2k-spi: Document loongson,ls2k0300-spi compatible
-      https://git.kernel.org/broonie/spi/c/95d4f0e78e12
-[2/5] spi: dt-bindings: loongson,ls2k-spi: Document loongson,ls2k0300-spi-io compatible
-      https://git.kernel.org/broonie/spi/c/ee9f90f47cd2
-[3/5] spi: loongson: Add spi-io interrupt-driven driver
-      https://git.kernel.org/broonie/spi/c/5f826b02881d
-[4/5] spi: loongson: Add DMA support to SPI-IO driver
-      https://git.kernel.org/broonie/spi/c/0ec25ae95f09
-[5/5] MAINTAINERS: Add myself as Loongson SPI maintainer
-      https://git.kernel.org/broonie/spi/c/5745abe3ffe0
+On MSI_IOVA_BASE: a derived IOMMU_RESV_RESERVED region that covers the
+SW_MSI window doesn't break MSI. The reservation only takes IOVA space
+away from the allocator. In every path, the MSI doorbell is mapped 
+directly with iommu_map(), not through that allocator.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Regards,
+Vikash
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+> Will
 
