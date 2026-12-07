@@ -1,71 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.92.40.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646117;
-	b=IrDx3s15EOBboi27hpHjdu9CyUyO6MnSvmlRdEP+BZGvrNqNUWJLy2Pr+Ap6PHVY7KFG
-	 doU9D4joer2258SG+VbfgR5OuercdUM64DCrn4tjbBT0l7O15OYINgpe+jXWpljMRs1Ll
-	 sMzDRvfnEFPLLW2ZlEvL/eUzp9Sbr2PmKiLZPnizn2GYJF8fm/TkUgFJG0LtugmMCJqoe
-	 VUtu0BJQ+CmQIyWRvPU1PsEdjoOkJBlp6QNCvL9YJ1MUe7pvUp0+qTpaW3dgtleXn1nHU
-	 FCdElNQx3o/4D4HV8tmfIbskdMbOR7jwOcLy2SZxbPdCRWl7VAeSMyLq3rMxMiFvI/w==
+	t=1796646131;
+	b=RjVZX3e6yjLZ9JZOIHbdJB4/S9Cf4Fb2AQajgY4NeTxygI2YXSwyxMxeZAuPDVtJ+ezd
+	 a1/rgoBNqI7bty473htTSIxTYUQg1BfRZ4RCjdwptoHSPsFQkETS65KsvNOgi/2y1wuuG
+	 zgB+g8dlEZgAgwStbtMWY2Ji7RhtBm/lkteCJz5qILMYTIG97fEqvoMlgVww8gIyyrS9S
+	 1sUWWRzSnDeHqxOe5U6rqXopClIOQ7ObU6Ml+QZD6IiU1AW7G1tz65xte234M4V51a9Tm
+	 nXM2bQJNjloL7B3VSyUQYnqal498u3prvjEjeX0VldVvKPt4GGx0c9wzJZK5ddVyrLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646117;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=hIOYWhc8LTb2RaXmYESgiQY2IAo/ol3iPh2G6z3/LC8=;
-	b=kk1/OMvsl35AqITxeKHBZZfvn3YD9o8s8VZ0Fa8C+kjrQ4pHFZpMuqOlqRB8v7XpwRXz
-	 Q+Eiolwfzr7gRZweWXsuN1gpUgTB7kFkyE8D6RsyH+S+XCliA3FuKNi4srvfriBJ8n6ym
-	 r3SEXJxuehVbEoxJvFJFWfFbDbZ8cAPxPULjMCzUBejj6hGEn1/jueqe4XNAxJfamOWDu
-	 UHcSEtNClSIW3x5JxYUubWq3H/FgpX7myHLSJikHqregzdzoM+82hfRD0krU0qXp3p0l8
-	 dTVIaXx6jQYhb1peAR6+vQ5t+KPf1H8lEVqFMtZHPnWReCmZUWU1hjLVe/BeTwJKP3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646131;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=WtpiQDRKF6u2sBv88x1Of45wnucR5H1FWNRB8i/gN3Y=;
+	b=zc9Sn9dvzB0mOvoI1Q3kKah9RAmXYAR8O0cvJHVctJ6wxwIK8QPbo0E3XOM1LdMDEyrU
+	 VoTAFYxQGxW8pFc5RPJnQyQvB2L1d9+Mi6BLLJw4hyULyfnAyYvXKQ/p4MiiqrwI6ULvu
+	 bjLYpW11QbZQY6LdyOcNM76WHM3IpVZpLLLITzHzp/7xnumWmbmQ/03DppxC9bm56n7uK
+	 tQTreT6Dr5QihLXhcUEr2YBNXqjGJw2GINYtq3J3skC6ES5mXtXQwWRBUuu/2omNmURvJ
+	 9aX/15wm8LlALFazVuNHdaEPfPfHuNyzpWM0zDxNC3aWz0EpnQh65DZbnbju2rS+sxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=thorsis.com;
-	spf=pass smtp.mailfrom=thorsis.com;
-	dkim=pass header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=gqe+ukyc;
-	arc=none smtp.remote-ip=217.92.40.78
-Received: from mail.thorsis.com (mail.thorsis.com [217.92.40.78])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFLD1726;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6064606A336;
-	Mon,  7 Dec 2026 12:21:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6064606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=thorsis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thorsis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB44606A31D;
+	Mon,  7 Dec 2026 12:22:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=gqe+ukyc
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 934491497C18;
-	Mon, 07 Dec 2026 13:21:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thorsis.com; s=dkim;
-	t=1796646121; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=hIOYWhc8LTb2RaXmYESgiQY2IAo/ol3iPh2G6z3/LC8=;
-	b=gqe+ukycTa6MsiM9kbz3zOX+YEr6FQwZbpf6nai98d812KMcAoBYV56DxZ6XO6hw4imsbK
-	uPekf6HPm76huGiJGh1epbQ19XInz455FHfDLm12E/osUCHlEZgA6Y2UhKNnMlIpgNGHcT
-	1WYskzTNQAOY2jXsdCqKGoDsKYWK1cWPcdk6Knog+SnG5ZPyf1jRBWQ4na3KQ4toV+bQPn
-	rSqFWT6pXdrOT36J5SP5zWfUtihYtK10e/Xmq7e5xe1mqeOS11a9iyIXt32ya7iikWGrQh
-	vsYTM8iy7aCZldblcLF5pvFN1MbLQOhPTBYJ+KRRiCXP16xDAYgx/rLmza7PIg==
-From: Alexander Dahl <ada@thorsis.com>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Ryan Wanner <ryan.wanner@microchip.com>,
-	"Rob Herring (Arm)" <robh@kernel.org>,
-	Claudiu Beznea <claudiu.beznea@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-clk@vger.kernel.org (open list:COMMON CLK FRAMEWORK),
-	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS),
-	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Microchip (AT91) SoC support),
-	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH v5 16/16] dt-bindings: clock: at91: Remove old PMC definitions
-Date: Mon,  7 Dec 2026 10:15:42 +0100
-Message-ID: <20261207091603.37152-17-ada@thorsis.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207091603.37152-1-ada@thorsis.com>
-References: <20261207091603.37152-1-ada@thorsis.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFLD1726
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DD531F0093B;
+	Mon,  7 Dec 2026 12:22:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796646130;
+	bh=WtpiQDRKF6u2sBv88x1Of45wnucR5H1FWNRB8i/gN3Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EFLD1726UwC/eVPXXXM9RCWYzSvvM0VandYlrkk9W2qlGFMFSKiOYbNizwtSj5OHg
+	 ZyaZ/SOW9zZrNmB3CpKlFt1mwWdaRjpBDNrSzIH6Ml5zD2RgmnuddKtXRAy/WIwmiZ
+	 wIwLCi6x/pU4/AjcCbxl2AUPx2RauzO/T0VyKnUVDQS17I3ryq+VgcEneH876DM7wb
+	 N98h+g8hc4WFnsCQLK4fMmAuJHBDPjT0mbFIuHNHFIY8S0vpgRDEF54O0B5BPsw8+j
+	 LjcealvhRo4pD9VcTE0R9wfHpa4kvsifPgl+93iSpLh0zhU4toWQ52+gA0SKgVnq7X
+	 0weviMMlWBjMQ==
+Date: Mon, 7 Dec 2026 17:51:58 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Kishon Vijay Abraham I <kishon@kernel.org>, 
+	Frank Li <Frank.Li@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Niklas Cassel <cassel@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, mhi@lists.linux.dev, 
+	linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-phy@lists.infradead.org, Anvita T <anvita.t@oss.qualcomm.com>
+Subject: Re: [PATCH 00/11] PCI: qcom-ep: Add Nord PCIe Endpoint controller
+ support
+Message-ID: <axakxQG3x94R_V6F@debian>
+References: <20261122-nord_ep-v1-0-6d8839ffa9aa@oss.qualcomm.com>
+ <axaiLjFR6a3bMrTo@debian>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,72 +67,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+In-Reply-To: <axaiLjFR6a3bMrTo@debian>
 
-Those were split up per SoC and are not used anymore.
+On Mon, Dec 07, 2026 at 05:42:22PM +0530, Manivannan Sadhasivam wrote:
+> On Sun, Nov 22, 2026 at 08:26:13AM +0530, Krishna Chaitanya Chundru wrote:
+> > The Qualcomm Nord platform has four PCIe controllers (A/B/C/D) that can
+> > operate either as root complex or as endpoint. The root-complex support
+> > was added earlier; this series enables endpoint mode on top of it.
+> > 
+> > Bringing up endpoint mode touches several subsystems, so the series is
+> > arranged as a set of generic, independently-useful changes followed by
+> > the Nord-specific enablement:
+> > 
+> > Generic (useful to any platform, can be reviewed/applied on their own):
+> > - PCI: epf-mhi: Pass the actual number of MSI vectors to pci_epc_set_msi()
+> >      Fix a pre-existing double-encoding of the MSI count; a prerequisite
+> >      for the MSI-X patch below to request the correct vector count.
+> > - PCI: qcom-ep: Add MSI-X support
+> >      Advertise an MSI-X-capable epc_features variant and route
+> >      PCI_IRQ_MSIX in ->raise_irq(). No change for existing SoCs.
+> > - PCI: dwc: Preserve glue-provided eDMA HDMA channel separation
+> >      dw_pcie_edma_init_data() hardcoded the HDMA channel register
+> >      separation (ch_space_sz) to 256 bytes, overwriting anything a glue
+> >      driver programmed. Only apply the default when it is unset, so a
+> >      glue driver can describe hardware that spaces the per-channel
+> >      register blocks further apart. Builds on the recently merged
+> >      Channel Separation support.
+> > - PCI: epf-mhi: Add MSI-X support
+> >      Let the MHI endpoint function raise MSI-X when the controller
+> >      supports it, using a dedicated MSI-X BAR from an optional "msix"
+> >      region. Falls back to MSI otherwise.
+> > - phy: qcom: qmp-pcie: Add PCIe endpoint mode support
+> >      Add a .set_mode() hook and an optional per-config EP-mode table
+> >      delta, applied as a second pass over the PLL/TXRXZ/PCS blocks when
+> >      the PHY is put into endpoint mode before power-on.
+> > 
+> > Nord-specific enablement:
+> >   - dt-bindings: PCI: qcom-ep: Add Nord PCIe Endpoint
+> >   - PCI: qcom-ep: Add Nord PCIe Endpoint controller support
+> >     (HDMA, NO_SNOOP override, MHI RAM parity-check disable, MSI-X, and
+> >      the 4K HDMA channel separation via edma.ch_space_sz)
+> >   - PCI: epf-mhi: Add Nord endpoint support
+> >   - bus: mhi: host: pci_generic: Add support for Qualcomm Nord
+> >     (lets a Linux host enumerate and drive the Nord endpoint over MHI)
+> >   - phy: qcom: qmp-pcie: Add Nord endpoint mode init sequences
+> >   - arm64: dts: qcom: nord: Add PCIe endpoint nodes (disabled by default)
+> > 
+> > Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+> 
+> This series is clearly not v1. Please revision the changes properly and add
+> changelogs.
+> 
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
-Reviewed-by: Claudiu Beznea <claudiu.beznea@kernel.org>
-Signed-off-by: Alexander Dahl <ada@thorsis.com>
----
+Apologies. This is still v1 and v2 is not sent yet. Ignore above comment.
 
-Notes:
-    v5:
-    - Add Reviewed-by (thanks Claudiu)
-    
-    v4:
-    - Added Acked-by tag (thanks Rob)
-    
-    v3:
-    - new patch, not present in v2
+- Mani
 
- include/dt-bindings/clock/at91.h | 32 --------------------------------
- 1 file changed, 32 deletions(-)
-
-diff --git a/include/dt-bindings/clock/at91.h b/include/dt-bindings/clock/at91.h
-index f2a7b7d39c0d0..ebc41cb4edb92 100644
---- a/include/dt-bindings/clock/at91.h
-+++ b/include/dt-bindings/clock/at91.h
-@@ -14,38 +14,6 @@
- #define PMC_TYPE_GCK		3
- #define PMC_TYPE_PROGRAMMABLE	4
- 
--#define PMC_SLOW		0
--#define PMC_MCK			1
--#define PMC_UTMI		2
--#define PMC_MAIN		3
--#define PMC_MCK2		4
--#define PMC_I2S0_MUX		5
--#define PMC_I2S1_MUX		6
--#define PMC_PLLACK		7
--#define PMC_PLLBCK		8
--#define PMC_AUDIOPLLCK		9
--#define PMC_AUDIOPINCK		10
--
--/* SAMA7G5 */
--#define PMC_CPUPLL		(PMC_MAIN + 1)
--#define PMC_SYSPLL		(PMC_MAIN + 2)
--#define PMC_DDRPLL		(PMC_MAIN + 3)
--#define PMC_IMGPLL		(PMC_MAIN + 4)
--#define PMC_BAUDPLL		(PMC_MAIN + 5)
--#define PMC_AUDIOPMCPLL		(PMC_MAIN + 6)
--#define PMC_AUDIOIOPLL		(PMC_MAIN + 7)
--#define PMC_ETHPLL		(PMC_MAIN + 8)
--#define PMC_CPU			(PMC_MAIN + 9)
--#define PMC_MCK1		(PMC_MAIN + 10)
--
--/* SAM9X7 */
--#define PMC_PLLADIV2		(PMC_MAIN + 11)
--#define PMC_LVDSPLL		(PMC_MAIN + 12)
--
--/* SAMA7D65 */
--#define PMC_MCK3		(PMC_MAIN + 13)
--#define PMC_MCK5		(PMC_MAIN + 14)
--
- #ifndef AT91_PMC_MOSCS
- #define AT91_PMC_MOSCS		0		/* MOSCS Flag */
- #define AT91_PMC_LOCKA		1		/* PLLA Lock */
 -- 
-2.47.3
-
+மணிவண்ணன் சதாசிவம்
