@@ -1,65 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673753;
-	b=rxyuVRi8IKfMnCQv5ZB/LH612yMphSDByA01hhfQGKxzSn9RCLwaKdPpknyWcAgQz8Cb
-	 ODwYifA/ZCOb0fZ50z4xTFgLZQ9uGkK5DjLgKZmrBecIQeoZXCLlZW6Z97tGzKMbEVm3v
-	 RLsxXBFI45+lURqJ44kxNGGqSrktzMLUjnwKeNRN+B94i0aLUjxrGsblGEdxm4HEZgHzw
-	 koJ7gGnEgRsBnAYH4lZjF8nW7vyQNwCpb1UVdsNSyigf5fm+qmsDF5Dijwpvbt2Oj1hp4
-	 1kedR1qp85ZD/bmal81zUKZq4wZWUbzjp7dew+yYNT+09iEsc7aIoHyvuiiaNWJ+Etg==
+	t=1796673788;
+	b=L8bMkz5QZkyUX67SkiaNzCDfkBHn9CUIvffLWevPPcfJ2nduFo2nhUivQyPVLS8cS9zq
+	 Qj3DZQOB0m/IBSrZCKt140+d/KW6qkI+BHC05rRXC2xF9B2GvA7WWShazzXudD6yG75z/
+	 245cRn6O7KuXQ1Z4IDoLYlOX6sudXaro+plF46NHwSIDTJqcEaPd79o1AVvuqt7pPTwbw
+	 OJw5kz06XFiX7DSO7FEeOPo6pGkKMcYg2/urrWuEEqrBOXmQMIQhZ+K3j4WYCDuavUDQ9
+	 l4SoF6EZt+jqLgHvWVVswtOjS4l0tlSQcMQKXieK6QaKcKNXLx8KnMfOhchGtFfkD2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673753;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3cp7DwySiJfI8+MkMvvnnR5jvWsvqCOXVDe161uWTII=;
-	b=0VYi6umBoQDsjUvMXZIYggG+pRHkGXW6KKlqa64NC2I/cuOZQTV42NRKMB718oaJR04U
-	 kED3xzmid/qf++u2WPbc0LtK51GT9TtTcz75cOnxd5nc2eo1GBOy0nV9qF2c+cMeYvLoZ
-	 E3Vl1iUri+EyJ0yKgFMEHiR7TD/MPSQLSQzy0p+UL87OHsslYIvYPdEkDCLuO8FC6puXw
-	 MoC+YQRx4TamzESQFxcj1CxAmxTTeWjtsQ/RgjX9mcGXp2n5pjM39xHvMoAq4Ru95jWhK
-	 YjuOo3qf1zahZO72CYLX3xmYQvCzmi3qiLAtJQgHCj67hZkrg90VH/+UzDk+ffZWjRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673788;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=+C/GjCewLVRiJXywIf/AN98yELs4OB+J4PJbjJIPm50=;
+	b=X8QsMoMrRLx2iYH+/6N4KOYrJLAxNlM4cRmtqtaHrGWDBtrdq44A4QN1vbLv6+vXUaL7
+	 xZVnrdHBTkGERTstTUZ6Ybt19jKIAA2o+V/Pxq1rkBEFd/KaA5PvVD6eLlmni1CMpQZn9
+	 Ya8zKCzULjINaYzInoxyVVUO9NRszfxgTVd2mZerHPzw9rN59yHVi66sMJ+fKD9JZw4Qi
+	 LlLLPDv+ImQCVBAchtVpKnIYZJFbg9il8tihERUj28NPzvghHzBChuNTtdMBrCNd7mU0W
+	 j+ynK4HQt+7uH8uxBzonhzMZ/lCWUD3mgvgEqF8vGQx/3A9c3mxpHRmYV+SzWutuQJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB8enDQ3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBxJNPGZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25E9B606A31C;
-	Mon,  7 Dec 2026 20:02:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 378BA606A31C;
+	Mon,  7 Dec 2026 20:03:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB8enDQ3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DA4A1F00936;
-	Mon,  7 Dec 2026 20:02:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBxJNPGZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5AE61F00936;
+	Mon,  7 Dec 2026 20:03:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673752;
-	bh=3cp7DwySiJfI8+MkMvvnnR5jvWsvqCOXVDe161uWTII=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KB8enDQ3JrMOhHFrEQq35889hJLQqnWANjDESJJITmFPrpZDlVrutZAB9AEWenUv4
-	 R6y4uTdjS/uBC+6B+uwpB58mGtvFKfxEspbP8Sje482wn8eWGTgcF6WJFFMoU/oPNq
-	 In5UPDLL1188je8kxxhqGNdEMCZ10DlFIKpSxGUIkZoV4imDLhDUtDKXQVadUdT55R
-	 xa/ISBVvMWb6dhraJwFpOVzRSSWC2pHO82KQuY6RwCk2R+f8BGKWZTt0/Fp4E4Psc0
-	 8jArPUR6MyFHeaY2v5C4u8qyTJzuI8FcRdUYzW979Ceq6zsvsxD4JZ+udhF5Zox2Pq
-	 3wduBlkyz1gMw==
-Date: Mon, 7 Dec 2026 14:02:30 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Lukas Timmermann <foss@timmermann.space>
-Cc: Conor Dooley <conor+dt@kernel.org>,
-	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	linux-kernel@vger.kernel.org,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	linux-samsung-soc@vger.kernel.org,
-	Peter Griffin <peter.griffin@linaro.org>,
-	linux-input@vger.kernel.org
-Subject: Re: [PATCH v2 1/7] dt-bindings: input: touchscreen: samsung,s6sy761:
- Add S6SY791 and reset GPIO
-Message-ID: <179667375043.2980846.2384391093001816765.robh@kernel.org>
-References: <20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
- <20261128-lat3st-google-raven-touch-upstream-v2-1-1be5c1029087@timmermann.space>
+	s=k20260515; t=1796673788;
+	bh=+C/GjCewLVRiJXywIf/AN98yELs4OB+J4PJbjJIPm50=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TBxJNPGZ3oHCmJuYdgOstdGDeQPte3ICgal2bDZH7HNizlwGSKWQq7a2wNrtWnz8H
+	 nUeOepEAonZSxm0PFE/X9jlAccJojiXm1He8sHKYJi2BNGn04hQ8WURa6M2H9LDK9m
+	 FG6R1jYukyo5krBa/KHefTzpekN/D42rggG9BlAf4B1x6CfGbL8G8NS/n1m9XP/vWp
+	 KDss2luh1OmuDyWpQ6/AyfPwXsgc3XCnQzibXzESch9IhSiK8kQquTsZ518HWAH4ol
+	 J7uaYdv17/FCMTHCpYisoQXqiYWYinU3kWPHGZ03e50V191qzhNTXUWxfoGtLYBPvp
+	 duEO0ZsCyoAxw==
+Message-ID: <sashiko-outbox-254964@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 05/13] ARM: dts: imx6ul: Add Variscite storage and
+ wireless options
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
+Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <27196af3d257b13f19d85c4b84dc14005f65bf20.1796660600.git.stefano.r@variscite.com>
+References: <cover.1796660600.git.stefano.r@variscite.com>
+ <27196af3d257b13f19d85c4b84dc14005f65bf20.1796660600.git.stefano.r@variscite.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 20:03:03 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,27 +60,82 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128-lat3st-google-raven-touch-upstream-v2-1-1be5c1029087@timmermann.space>
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ARM: dts: imx6ul: missing vmmc-supply for reg_sd1_vmmc on
+  usdhc1
+- [Medium] ARM: dts: imx6ul: iw61x wifi dtsi disables tsc without pin
+  conflict
+--
 
-On Sat, 28 Nov 2026 14:51:28 +0100, Lukas Timmermann wrote:
-> S6SY791 is the SPI-based counterpart of S6SY761. The register map and
-> commands are identical for the subset the kernel currently implements.
-> Therefore add S6SY791 as a related touch controller.
-> 
-> Optionally, the reset line can be controlled on some boards,
-> such as the Google Pixel 6 Pro (raven).
-> 
-> Also reference spi-peripheral-props for the SPI bus properties.
-> 
-> Signed-off-by: Lukas Timmermann <foss@timmermann.space>
-> ---
->  .../input/touchscreen/samsung,s6sy761.yaml         | 51 +++++++++++++++++++++-
->  1 file changed, 50 insertions(+), 1 deletion(-)
-> 
+commit fe75514f979c0c9e18db18c40d701ff043e448ef
+Author: Stefano Radaelli <stefano.r@variscite.com>
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+ARM: dts: imx6ul: Add Variscite storage and wireless options
 
+This commit extracts eMMC support from imx6ul-var-som-common.dtsi into
+imx6ul-imx6ull-var-emmc.dtsi, adds shared NAND and IW61x Wi-Fi/Bluetooth
+DTSI files, adds a fixed 3.3 V regulator to imx6ul-var-som-sd.dtsi, and
+renames the Broadcom Wi-Fi DTSI.
+
+[ ... ]
+
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wifi-iw61x.dtsi=
+ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wifi-iw61x.dtsi
+> new file mode 100644
+> index 0000000000000..d2f116bc8d70f
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wifi-iw61x.dtsi
+
+[ ... ]
+
+> +&tsc {
+> +	status =3D "disabled";
+> +};
+
+[Severity: Medium]
+Why does imx6ul-imx6ull-var-wifi-iw61x.dtsi disable tsc?
+
+In imx6ul-var-som-wifi-brcm.dtsi, tsc is disabled because pinctrl_32k_clk
+muxes GPIO1_IO03 for the 32 kHz clock, conflicting with tsc xnur-gpios.
+This file does not reference pinctrl_32k_clk or any GPIO1_IO01..04 pad.
+
+If IW61x does not share a touchscreen pin, this needlessly disables
+touchscreen support on DART-6UL IW61x boards; if it does, the conflicting
+pinctrl or a comment explaining the conflict is missing.
+
+[ ... ]
+
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-sd.dtsi b/arch/arm/=
+boot/dts/nxp/imx/imx6ul-var-som-sd.dtsi
+> index 0e6d9b945eb4a..bef0a60abfa94 100644
+> --- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-sd.dtsi
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-sd.dtsi
+> @@ -4,8 +4,18 @@
+>   *
+>   * Copyright 2019-2024 Variscite Ltd.
+>   * Copyright 2026 Dimonoff
+> + * Copyright (C) 2026 Variscite Ltd.
+>   */
+> =20
+> +/ {
+> +	reg_sd1_vmmc: regulator-sd1-vmmc {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "VSD_3V3";
+> +		regulator-min-microvolt =3D <3300000>;
+> +		regulator-max-microvolt =3D <3300000>;
+> +	};
+> +};
+
+[Severity: Medium]
+Should &usdhc1 in this file reference reg_sd1_vmmc via vmmc-supply?
+
+Nothing in imx6ul-var-som-sd.dtsi or the board files that include it binds
+reg_sd1_vmmc to &usdhc1, unlike the Broadcom and IW61x Wi-Fi DTSIs.  As a
+result, reg_sd1_vmmc has no consumers and usdhc1 on SD-card boards still
+lacks a vmmc-supply regulator.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796660600.gi=
+t.stefano.r@variscite.com?part=3D5
