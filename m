@@ -1,52 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.245.251.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644977;
-	b=cPoDJpic66DvAMzpyvmmqP/EVNGoKCy+Ga4GqVcbs72pMSppKuoanZNZ+MlNNc4MibfS
-	 173LQmuDO5cgslxcOPyMgAw2C8HomYmnEDRbw93XpJLFVjkamEDAxxP2nU447qcf3zSKB
-	 0sCnsIwz/OgJdYqQnaJ5gPdvdO4MpBti1wugyjouRsXr/5dGxlGnPq97oqj27NHMJIy5T
-	 mgiAW5bJ6w2U1wJvKAsiMLHrJopFSuNDV42hGwDyWg9LoTq4J15p1n04X5raZ0g08/g7G
-	 X0t9xq1sirq8cZZQGMyZXFsTrVlzGKytcxbQBC6S2K/mdeqFr9TYeIMhw2SSISJmf2w==
+	t=1796645099;
+	b=L8UD3Z/Ks1CPLo3jdsD0nhmIvMvzE99hFcNtCbIRLNOWu+ezkerqxXmD9Cghs1YO/j5Y
+	 4f/ROePFcDOfydXBR1AARfpTqv++LPl6nh8oP/OPJqTj5R/Wy/wMNUpFmtmCiyNIk6M5+
+	 WB4q9wmLFvbBHjg2MrAncXIIc0F/MBAtB4oc3B2Q75bFdW3ylVbRpAI7sp2BuH4ds2A71
+	 189iErStUbQo5AOk6L0ayuv8MkDPQjml8NQ9pvj9EVLBOT8fb8iUAVMFOlEWRU+Cbrzz9
+	 VugsUJp8vvdaAFKC1rUwL76BN7CVKpdFS/xZFAHrYFfxCu3/uUPSDA4zHG/2/NnZNtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644977;
-	h=DMARC-Filter:From:DKIM-Signature:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=vvQfNAGSDkPWWegtKXUpi1E4GVxZfPPIVf1C9NciDQ4=;
-	b=aMyiNLua5AaN2YkZCoY/fqdyZJbzM8LLBJ1dQzlskzNShuybFD4+Q7+q3l/YWyfv821S
-	 kjm7JZHz8jqFSOipjeGtjIVL0KGw4mq/obTmsZ5DKO535dpRspNocw1A8qEVoXu0DZY77
-	 heLG2xuEMcXl2Aw9ZhPFjbcvPVvafGAF28aQCvROQVEjBgbUQyNUKuNWTyw+/ooRLlcT3
-	 Eq1vc0U4gpNCfLeBEyYZvRh8PSpI+or4yZfTjguZF52PPuoiPeglvPiuHYHfgi9xgZaFa
-	 V1AnLwfZCUMaf6fyGMcbm/gvqIFHkQ78yFipd6ypxlr/kpkCW9pXKdwjaceO81PJ4UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645099;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=jeSxAKy/HsyGydwRHIBIMtvciH6gQPmF1z2+uVAhrWk=;
+	b=TQQuT+VmCVXKr5iHLf2sqDItPvXElGPnCfzmShetKvozikab3SN/yLmIYjNOHuZAMDXA
+	 5oaua9hmoGv8Gxv3bwFIxgxAcs7vB0yvqijaSDy96UYmtKSKzz0oqhPlhTHv43tn9ctgv
+	 2mJUDYrdf9CUe4zfoxChNRfk8KmbOQTFbC216YwsUJXKJh1EZnklS/e9P11f5TfGCOk/J
+	 Ql5ShcUKET31T7c2+soxu0T2I2MNjGxN0KGNVgf1PCljEzAmhMCb/Zz2OgL5DI1DFAnrR
+	 +t7IK39MFgaYeDxuPullEaW8hrCcqu6cNa/CAobc8JXmeNAkFMsUQWAvNwNS5AG3Qkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fhannenheim.net;
-	spf=pass smtp.mailfrom=fhannenheim.net;
-	dkim=pass header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=Bo01Tf6D;
-	arc=none smtp.remote-ip=188.245.251.181
-Received: from mail.fhannenheim.net (mail.fhannenheim.net [188.245.251.181])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oXWW17H9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7923B606A332;
-	Mon,  7 Dec 2026 12:02:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7923B606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fhannenheim.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fhannenheim.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF1E606A31F
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 12:04:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=Bo01Tf6D
-From: Frieder Hannenheim <git@fhannenheim.net>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fhannenheim.net;
-	s=mail; t=1796644968;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vvQfNAGSDkPWWegtKXUpi1E4GVxZfPPIVf1C9NciDQ4=;
-	b=Bo01Tf6DBnggCNvV+Myu2G5arDBWVu4n24Ipz6VDAtzjU1ZQCX9XPRUfL3tutJz+pzCu8H
-	LKdP8s/pIAqgHA6Aeal5fVdjvQBfvna8t6NpMRT1eS1mgb7w8xRnJ2PCni9nXrVTZ4O3UV
-	CyiKoPZtcQebC9D46lFSNc9h9B/rA64=
-Date: Mon, 07 Dec 2026 13:02:21 +0100
-Subject: [PATCH RESEND v6 2/3] arm64: dts: qcom: Add
- sm8250-oneplus-common.dtsi
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oXWW17H9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8809A1F0093B;
+	Mon,  7 Dec 2026 12:04:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796645098;
+	bh=jeSxAKy/HsyGydwRHIBIMtvciH6gQPmF1z2+uVAhrWk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oXWW17H9pDZ9aKXPXLGS8X50rMCII49yl9oB+/i5fheeI8WLUEsPtLodQeko2ekbG
+	 4V2MMterH3US8zo/dUSRd4J7nC0ckWwkuamPSuDWOr96wk1TKxqoWO7Q8aVHjZ4rl3
+	 KJ3HtuKTVd9b6GxdTGmPeGKeqKruf+cos5lz7zoFuZ0eawoJrBNZSqWyfgtAIfxx3I
+	 YLs8hrlLaDFSprDUp4pwZeXTIlXutf5P0xOFqsj7QdxUClqso88XSW37cVMZzeOzYy
+	 GoTCHSrVfDsC08x/GrmbqqDtcihP1A9S2V4g03qJ1EII8Bv2aeaf2f2i0V0yeccUHT
+	 rDr52xQnxOIIg==
+Message-ID: <sashiko-outbox-253974@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 5/5] arm64: dts: qcom: Add eFuse nvmem cells for
+ Ethernet MAC addresses
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-nvmem-byte-mask-for-split-macaddr-v6-5-a2598b14abbb@oss.qualcomm.com>
+References: <20261207-nvmem-byte-mask-for-split-macaddr-v6-0-a2598b14abbb@oss.qualcomm.com>
+ <20261207-nvmem-byte-mask-for-split-macaddr-v6-5-a2598b14abbb@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 12:04:58 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -55,575 +60,136 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-kebab_dts-v6-2-94aecc0b5bc5@fhannenheim.net>
-References: <20261207-kebab_dts-v6-0-94aecc0b5bc5@fhannenheim.net>
-In-Reply-To: <20261207-kebab_dts-v6-0-94aecc0b5bc5@fhannenheim.net>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Robert Oscilowski <drgitx@gmail.com>, 
- Casey Connonly <casey.connolly@linaro.org>, 
- =?utf-8?q?Jean-Fran=C3=A7ois_Bobier?= <jf.bobier@gmail.com>, 
- phone-devel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Frieder Hannenheim <git@fhannenheim.net>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14340; i=git@fhannenheim.net;
- h=from:subject:message-id; bh=cbv7B3/lk/wQde8jll27skJz/kZNn8p2hffgxyc+WJc=;
- b=owGbwMvMwCWWw1h8YvtkuWDG02pJDNliC6J3fTi4+xR3pHhxwmpHXbZGG+7UD3e+ZUSzZagfN
- Zpq9Ne1o5SFQYyLQVZMkcV5uuQP+0phHf3wf4owc1iZQIYwcHEKwEQMzRj+Sgm+l3l6ovES23+9
- A/r7vi4xK1kTrrD62Dst8crXOWnbIxgZ9ic4zuN28RQ4H6TCttet7tiuKVHCNcITnk5NLI1Z90i
- ODwA=
-X-Developer-Key: i=git@fhannenheim.net; a=openpgp;
- fpr=439719F83F79132C2F57FE216C0173C8B7931E53
 
-This file contains common properties shared by all OnePlus devices using
-the Qualcomm sm8250 chipset.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] arm64: dts: qcom: 8-byte QFPROM slice breaks DT modeling and
+  ABI
+- [Medium] nvmem: qcom-eth-mac: parent-devm priv leaked on errors and
+  rebind
+- [Medium] nvmem: qcom-eth-mac: premature
+  fw_devlink_purge_absent_suppliers() drops links
+- [Low] arm64: dts: qcom: eth-mac cell unit addresses mismatch reg
+  offset 0x0
+--
 
-Co-developed-by: Robert Oscilowski <drgitx@gmail.com>
-Signed-off-by: Robert Oscilowski <drgitx@gmail.com>
-Co-developed-by: Casey Connonly <casey.connolly@linaro.org>
-Signed-off-by: Casey Connonly <casey.connolly@linaro.org>
-Signed-off-by: Frieder Hannenheim <git@fhannenheim.net>
----
- .../arm64/boot/dts/qcom/sm8250-oneplus-common.dtsi | 525 +++++++++++++++++++++
- 1 file changed, 525 insertions(+)
+commit 45763e99cb994b3a5d46b12aed64edffa8a03866
+Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8250-oneplus-common.dtsi b/arch/arm64/boot/dts/qcom/sm8250-oneplus-common.dtsi
-new file mode 100644
-index 000000000000..5b81b7c9c354
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/sm8250-oneplus-common.dtsi
-@@ -0,0 +1,525 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/arm/qcom,ids.h>
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-+#include "sm8250.dtsi"
-+#include "pm8150.dtsi"
-+#include "pm8150b.dtsi"
-+#include "pm8150l.dtsi"
-+
-+/*
-+ * Delete following upstream (sm8250.dtsi) reserved
-+ * memory mappings which are different on this device.
-+ */
-+/delete-node/ &adsp_mem;
-+/delete-node/ &camera_mem;
-+/delete-node/ &cdsp_mem;
-+/delete-node/ &cdsp_secure_heap;
-+/delete-node/ &cvp_mem;
-+/delete-node/ &gpu_mem;
-+/delete-node/ &ipa_fw_mem;
-+/delete-node/ &ipa_gsi_mem;
-+/delete-node/ &npu_mem;
-+/delete-node/ &removed_mem;
-+/delete-node/ &slpi_mem;
-+/delete-node/ &spss_mem;
-+/delete-node/ &video_mem;
-+/delete-node/ &wlan_mem;
-+
-+/ {
-+	chassis-type = "handset";
-+	qcom,msm-id = <QCOM_ID_SM8250 0x20001>;
-+	qcom,board-id = <QCOM_BOARD_ID_MTP 0x0>;
-+
-+	aliases {
-+		serial0 = &uart12;
-+		serial1 = &uart6;
-+	};
-+
-+	battery: battery {
-+		compatible = "simple-battery";
-+	};
-+
-+	chosen {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		stdout-path = "serial0:115200n8";
-+
-+		framebuffer: framebuffer-0 {
-+			compatible = "simple-framebuffer";
-+			memory-region = <&framebuffer_mem>;
-+			format = "a8r8g8b8";
-+			clocks = <&dispcc DISP_CC_MDSS_AHB_CLK>,
-+				 <&gcc GCC_DISP_HF_AXI_CLK>,
-+				 <&gcc GCC_DISP_SF_AXI_CLK>,
-+				 <&dispcc DISP_CC_MDSS_VSYNC_CLK>,
-+				 <&dispcc DISP_CC_MDSS_MDP_CLK>,
-+				 <&dispcc DISP_CC_MDSS_BYTE0_CLK>,
-+				 <&dispcc DISP_CC_MDSS_BYTE0_INTF_CLK>,
-+				 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
-+				 <&dispcc DISP_CC_MDSS_ESC0_CLK>;
-+			power-domains = <&dispcc MDSS_GDSC>;
-+		};
-+	};
-+
-+	gpio_keys: gpio-keys {
-+		compatible = "gpio-keys";
-+		label = "Volume keys";
-+
-+		pinctrl-0 = <&vol_down_l &vol_up_n>;
-+		pinctrl-names = "default";
-+
-+		key-vol-down {
-+			label = "Volume Down";
-+			linux,code = <KEY_VOLUMEDOWN>;
-+			gpios = <&pm8150_gpios 7 GPIO_ACTIVE_LOW>;
-+			debounce-interval = <15>;
-+			linux,can-disable;
-+			wakeup-source;
-+		};
-+
-+		key-vol-up {
-+			label = "Volume Up";
-+			gpios = <&pm8150_gpios 6 GPIO_ACTIVE_LOW>;
-+			linux,code = <KEY_VOLUMEUP>;
-+			debounce-interval = <15>;
-+			linux,can-disable;
-+			wakeup-source;
-+		};
-+	};
-+
-+	reserved-memory {
-+		removed_mem: memory@80b00000 {
-+			reg = <0x0 0x80b00000 0x0 0xcd00000>;
-+			no-map;
-+		};
-+
-+		camera_mem: memory@8dc00000 {
-+			reg = <0x0 0x8dc00000 0x0 0x500000>;
-+			no-map;
-+		};
-+
-+		wlan_mem: memory@8e100000 {
-+			reg = <0x0 0x8e100000 0x0 0x100000>;
-+			no-map;
-+		};
-+
-+		ipa_fw_mem: memory@8e200000 {
-+			reg = <0x0 0x8e200000 0x0 0x10000>;
-+			no-map;
-+		};
-+
-+		ipa_gsi_mem: memory@8e210000 {
-+			reg = <0x0 0x8e210000 0x0 0xa000>;
-+			no-map;
-+		};
-+
-+		gpu_mem: memory@8e21a000 {
-+			reg = <0x0 0x8e21a000 0x0 0x2000>;
-+			no-map;
-+		};
-+
-+		npu_mem: memory@8e300000 {
-+			reg = <0x0 0x8e300000 0x0 0x500000>;
-+			no-map;
-+		};
-+
-+		video_mem: memory@8e800000 {
-+			reg = <0x0 0x8e800000 0x0 0x500000>;
-+			no-map;
-+		};
-+
-+		cvp_mem: memory@8ed00000 {
-+			reg = <0x0 0x8ed00000 0x0 0x500000>;
-+			no-map;
-+		};
-+
-+		cdsp_mem: memory@8f200000 {
-+			reg = <0x0 0x8f200000 0x0 0x1400000>;
-+			no-map;
-+		};
-+
-+		slpi_mem: memory@90600000 {
-+			reg = <0x0 0x90600000 0x0 0x1500000>;
-+			no-map;
-+		};
-+
-+		adsp_mem: memory@91b00000 {
-+			reg = <0x0 0x91b00000 0x0 0x2500000>;
-+			no-map;
-+		};
-+
-+		spss_mem: memory@94000000 {
-+			reg = <0x0 0x94000000 0x0 0x100000>;
-+			no-map;
-+		};
-+
-+		cdsp_secure_heap: memory@94100000 {
-+			reg = <0x0 0x94100000 0x0 0x4600000>;
-+			no-map;
-+		};
-+
-+		framebuffer_mem: memory@9c000000 {
-+			reg = <0 0x9c000000 0 0x2300000>;
-+			no-map;
-+		};
-+
-+		ramoops: ramoops@b0000000 {
-+			compatible = "ramoops";
-+			reg = <0x0 0xb0000000 0x0 0x400000>;
-+			record-size = <0x40000>;
-+			console-size = <0x40000>;
-+			ftrace-size =  <0x40000>;
-+			pmsg-size = <0x200000>;
-+		};
-+	};
-+
-+	vph_pwr: vph-pwr-regulator {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vph_pwr";
-+		regulator-min-microvolt = <3700000>;
-+		regulator-max-microvolt = <3700000>;
-+		regulator-always-on;
-+	};
-+
-+	vreg_s4a_1p8: vreg-s4a-1p8 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vreg_s4a_1p8";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		regulator-allow-set-load;
-+		regulator-always-on;
-+	};
-+};
-+
-+&apps_rsc {
-+	regulators-0 {
-+		compatible = "qcom,pm8150-rpmh-regulators";
-+		qcom,pmic-id = "a";
-+		vdd-s1-supply = <&vph_pwr>;
-+		vdd-s2-supply = <&vph_pwr>;
-+		vdd-s3-supply = <&vph_pwr>;
-+		vdd-s4-supply = <&vph_pwr>;
-+		vdd-s5-supply = <&vph_pwr>;
-+		vdd-s6-supply = <&vph_pwr>;
-+		vdd-s7-supply = <&vph_pwr>;
-+		vdd-s8-supply = <&vph_pwr>;
-+		vdd-s9-supply = <&vph_pwr>;
-+		vdd-s10-supply = <&vph_pwr>;
-+		vdd-l2-l10-supply = <&vreg_bob>;
-+		vdd-l3-l4-l5-l18-supply = <&vreg_s6a_0p95>;
-+		vdd-l6-l9-supply = <&vreg_s8c_1p3>;
-+		vdd-l7-l12-l14-l15-supply = <&vreg_s5a_1p9>;
-+		vdd-l13-l16-l17-supply = <&vreg_bob>;
-+
-+		vreg_s5a_1p9: smps5 {
-+			regulator-name = "vreg_s5a_1p9";
-+			regulator-min-microvolt = <1904000>;
-+			regulator-max-microvolt = <2000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_s6a_0p95: smps6 {
-+			regulator-name = "vreg_s6a_0p95";
-+			regulator-min-microvolt = <920000>;
-+			regulator-max-microvolt = <1128000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l2a_3p1: ldo2 {
-+			regulator-name = "vreg_l2a_3p1";
-+			regulator-min-microvolt = <3072000>;
-+			regulator-max-microvolt = <3072000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3a_0p9: ldo3 {
-+			regulator-name = "vreg_l3a_0p9";
-+			regulator-min-microvolt = <928000>;
-+			regulator-max-microvolt = <932000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l5a_0p88: ldo5 {
-+			regulator-name = "vreg_l5a_0p88";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6a_1p2: ldo6 {
-+			regulator-name = "vreg_l6a_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l7a_1p8: ldo7 {
-+			regulator-name = "vreg_l7a_1p8";
-+			regulator-min-microvolt = <1704000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_LPM>;
-+		};
-+
-+		vreg_l9a_1p2: ldo9 {
-+			regulator-name = "vreg_l9a_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l10a_1p8: ldo10 {
-+			regulator-name = "vreg_l10a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l12a_1p8: ldo12 {
-+			regulator-name = "vreg_l12a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l13a_ts_3p0: ldo13 {
-+			regulator-name = "vreg_l13a_ts_3p0";
-+			regulator-min-microvolt = <3008000>;
-+			regulator-max-microvolt = <3008000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l14a_1p8: ldo14 {
-+			regulator-name = "vreg_l14a_1p8";
-+			regulator-min-microvolt = <1650000>;
-+			regulator-max-microvolt = <1880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l15a_1p8: ldo15 {
-+			regulator-name = "vreg_l15a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l16a_2p7: ldo16 {
-+			regulator-name = "vreg_l16a_2p7";
-+			regulator-min-microvolt = <2704000>;
-+			regulator-max-microvolt = <2960000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l17a_3p0: ldo17 {
-+			regulator-name = "vreg_l17a_3p0";
-+			regulator-min-microvolt = <2856000>;
-+			regulator-max-microvolt = <3008000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l18a_0p92: ldo18 {
-+			regulator-name = "vreg_l18a_0p92";
-+			regulator-min-microvolt = <800000>;
-+			regulator-max-microvolt = <912000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-1 {
-+		compatible = "qcom,pm8150l-rpmh-regulators";
-+		qcom,pmic-id = "c";
-+		vdd-s1-supply = <&vph_pwr>;
-+		vdd-s2-supply = <&vph_pwr>;
-+		vdd-s3-supply = <&vph_pwr>;
-+		vdd-s4-supply = <&vph_pwr>;
-+		vdd-s5-supply = <&vph_pwr>;
-+		vdd-s6-supply = <&vph_pwr>;
-+		vdd-s7-supply = <&vph_pwr>;
-+		vdd-s8-supply = <&vph_pwr>;
-+		vdd-l1-l8-supply = <&vreg_s4a_1p8>;
-+		vdd-l2-l3-supply = <&vreg_s8c_1p3>;
-+		vdd-l4-l5-l6-supply = <&vreg_bob>;
-+		vdd-l7-l11-supply = <&vreg_bob>;
-+		vdd-l9-l10-supply = <&vreg_bob>;
-+		vdd-bob-supply = <&vph_pwr>;
-+
-+		vreg_s8c_1p3: smps8 {
-+			regulator-name = "vreg_s8c_1p3";
-+			regulator-min-microvolt = <1352000>;
-+			regulator-max-microvolt = <1352000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_bob: bob {
-+			regulator-name = "vreg_bob";
-+			regulator-min-microvolt = <3008000>;
-+			regulator-max-microvolt = <4000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l1c_1p8: ldo1 {
-+			regulator-name = "vreg_l1c_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l2c_1p2: ldo2 {
-+			regulator-name = "vreg_l2c_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3c_0p8: ldo3 {
-+			regulator-name = "vreg_l3c_0p8";
-+			regulator-min-microvolt = <800000>;
-+			regulator-max-microvolt = <800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l4c_1p7: ldo4 {
-+			regulator-name = "vreg_l4c_1p7";
-+			regulator-min-microvolt = <1704000>;
-+			regulator-max-microvolt = <2928000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l5c_1p8: ldo5 {
-+			regulator-name = "vreg_l5c_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <2928000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6c_2p96: ldo6 {
-+			regulator-name = "vreg_l6c_2p96";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <2960000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l7c_cam_vcm0_2p85: ldo7 {
-+			regulator-name = "vreg_l7c_cam_vcm0_2p85";
-+			regulator-min-microvolt = <2856000>;
-+			regulator-max-microvolt = <3104000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l8c_1p8: ldo8 {
-+			regulator-name = "vreg_l8c_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l9c_2p96: ldo9 {
-+			regulator-name = "vreg_l9c_2p96";
-+			regulator-min-microvolt = <2704000>;
-+			regulator-max-microvolt = <2960000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l10c_3p0: ldo10 {
-+			regulator-name = "vreg_l10c_3p0";
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l11c_3p0: ldo11 {
-+			regulator-name = "vreg_l11c_3p0";
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3304000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_LPM>;
-+		};
-+	};
-+};
-+
-+&pm8150_gpios {
-+	vol_up_n: vol-up-n-state {
-+		pins = "gpio6";
-+		function = "normal";
-+		power-source = <1>;
-+		input-enable;
-+		bias-pull-up;
-+	};
-+
-+	vol_down_l: vol-down-l-state {
-+		pins = "gpio7";
-+		function = "normal";
-+		power-source = <1>;
-+		input-enable;
-+		bias-pull-up;
-+	};
-+};
-+
-+&pon {
-+	mode-bootloader = <0x2>;
-+	mode-recovery = <0x1>;
-+};
-+
-+&pon_pwrkey {
-+	status = "okay";
-+};
-+
-+&qup_spi4_cs_gpio {
-+	drive-strength = <6>;
-+	bias-disable;
-+};
-+
-+&qup_spi4_data_clk {
-+	drive-strength = <6>;
-+	bias-disable;
-+};
-+
-+&qupv3_id_0 {
-+	status = "okay";
-+};
-+
-+&qupv3_id_1 {
-+	status = "okay";
-+};
-+
-+&qupv3_id_2 {
-+	status = "okay";
-+};
-+
-+&tlmm {
-+	gpio-reserved-ranges = <28 4>, /* SPI (NFC) */
-+			       <40 4>; /* SPI (fingerprint scanner) */
-+};
-+
-+&uart12 {
-+	status = "okay";
-+};
-+
-+&ufs_mem_hc {
-+	vcc-supply = <&vreg_l17a_3p0>;
-+	vcc-max-microamp = <800000>;
-+	vccq-supply = <&vreg_l6a_1p2>;
-+	vccq-max-microamp = <800000>;
-+	vccq2-supply = <&vreg_s4a_1p8>;
-+	vccq2-max-microamp = <800000>;
-+
-+	status = "okay";
-+};
-+
-+&ufs_mem_phy {
-+	vdda-phy-supply = <&vreg_l5a_0p88>;
-+	vdda-pll-supply = <&vreg_l9a_1p2>;
-+
-+	status = "okay";
-+};
-+
+arm64: dts: qcom: Add eFuse nvmem cells for Ethernet MAC addresses
 
--- 
-2.56.1
+This commit adds an 8-byte QFPROM eFuse node in nord.dtsi using the
+qcom,efuse-eth-mac nvmem-layout to expose the EMAC0 and EMAC1 Ethernet MAC
+addresses as nvmem cells.
 
+> diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qco=
+m/nord.dtsi
+> index fdbe290350ddd..8804629a99745 100644
+> --- a/arch/arm64/boot/dts/qcom/nord.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/nord.dtsi
+> @@ -2116,6 +2116,26 @@ llcc: system-cache-controller@21800000 {
+>  				    "llcc_broadcast_base",
+>  				    "llcc_broadcast_and_base";
+>  		};
+> +
+> +		efuse: efuse@360d4320 {
+> +			compatible =3D "qcom,nord-qfprom", "qcom,qfprom";
+> +			reg =3D <0x0 0x360d4320 0x0 0x8>;
+
+[Severity: Medium]
+Does mapping only an 8-byte slice at 0x360d4320 as a standalone qcom,qfprom
+device conflict with adding the full QFPROM corrected region later?
+
+qfprom_probe() claims reg entry 0 exclusively via
+devm_platform_get_and_ioremap_resource().  A future node for the enclosing
+QFPROM corrected region (such as TSENS calibration or speed bins) will fail
+probe with -EBUSY unless efuse@360d4320 is removed, breaking DT ABI.
+
+Widening this node later does not help either: of_nvmem_layout_get_containe=
+r()
+allows only one nvmem-layout child per NVMEM device, and
+qcom_eth_mac_add_cells() registers every child under qcom,efuse-eth-mac as a
+6-byte Ethernet MAC cell, preventing non-MAC fuses from sharing this node.
+
+> +
+> +			nvmem-layout {
+> +				compatible =3D "qcom,efuse-eth-mac";
+
+[Severity: Medium]
+Can qcom_eth_mac_add_cells() leak priv allocations on layout probe errors or
+sysfs rebinds?
+
+In commit "nvmem: layouts: add Qualcomm eFuse Ethernet MAC address layout
+driver", qcom_eth_mac_add_cells() allocates priv with
+devm_kzalloc(layout->dev.parent, ...), tying its lifetime to &nvmem->dev
+instead of &layout->dev:
+
+drivers/nvmem/layouts/qcom-eth-mac.c:qcom_eth_mac_add_cells() {
+    ...
+	priv =3D devm_kzalloc(layout->dev.parent, sizeof(*priv), GFP_KERNEL);
+    ...
+	ret =3D nvmem_add_one_cell(nvmem, &info);
+	if (ret) {
+		of_node_put(info.np);
+		dev_err(dev, "failed to add cell %s: %d\n", info.name, ret);
+		goto out;
+	}
+    ...
+}
+
+If nvmem_add_one_cell() fails, or a later cell fails after an earlier one
+was added, priv is not freed and leaks until the parent NVMEM device goes
+away, while earlier cells remain registered on nvmem->cells.
+
+Because nvmem_layout_unregister() is an empty stub, unbinding and rebinding
+the layout driver also leaks new priv allocations and appends duplicate
+cells on every cycle.
+
+[Severity: Medium]
+Should qcom_eth_mac_add_cells() avoid calling
+fw_devlink_purge_absent_suppliers() on child cell nodes?
+
+Calling it on each cell node during probe invokes
+fwnode_links_purge_consumers(), deleting consumer links before
+device_links_driver_bound(&layout->dev) runs.  Driver core then never
+migrates those links onto layout->dev as managed device links.
+
+As a result, supplier/consumer suspend, resume, shutdown, unbind, and
+sync_state ordering is lost for Ethernet consumers of eth0_mac and eth1_mac.
+If nvmem_populate_sysfs_cells() fails afterward in nvmem_layout_register(),
+the cells are removed while the consumer links stay purged.
+
+fixed-layout.c uses the same registration path without purging consumer
+links, letting fw_devlink_pickup_dangling_consumers() handle them on bind.
+
+> +				#address-cells =3D <1>;
+> +				#size-cells =3D <1>;
+> +
+> +				eth0_mac: eth0-mac@1 {
+> +					reg =3D <0x0 0x6>;
+> +				};
+> +
+> +				eth1_mac: eth1-mac@2 {
+> +					reg =3D <0x0 0x7>;
+> +					qcom,byte-mask =3D <0x5f>;
+> +				};
+
+[Severity: Low]
+Why do eth0-mac@1 and eth1-mac@2 use unit addresses @1 and @2 when both
+have reg starting at 0x0?
+
+A node's unit address should match the first address cell in reg, and
+eth0-mac / eth1-mac embed instance numbers instead of using generic node
+names.  The binding in qcom,efuse-eth-mac.yaml also restricts unit addresses
+to decimal [0-9]+ rather than lowercase hex [0-9a-f]+, rejecting hex offset=
+s.
+
+Since of_nvmem_cell_get() already supports #nvmem-cell-cells =3D <1>, a sin=
+gle
+generic cell node at @0 spanning the 7-byte region could serve both EMACs
+via cell index specifiers without overlapping reg properties or fabricated
+unit addresses.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-nvmem-byte=
+-mask-for-split-macaddr-v6-0-a2598b14abbb@oss.qualcomm.com?part=3D5
