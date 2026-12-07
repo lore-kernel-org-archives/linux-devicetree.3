@@ -1,111 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646993;
-	b=C4upc5zV3FC6nKVaVsEYIQR7lIa11QOpRCUNQE52sY6rCf1Zumhb8S3JqEWtIkmwqYa2
-	 CGU25pE5jHPBEMd6uu+kL/J16uqGEZ8qpcWfPPTjj9ujpYOPKPBhAlQCcDQ9QOUyNTbGf
-	 S/wDzqm4DE1OUnZBtoxY3oAluNzRH0DSNBfiF84sf8v14yHxH+KOih4dYmMK8PQprcHzF
-	 jLx9fYFuJsUGJYebPi8A5zjwtd8HBFZfQeE+Zw0YrDZfHWrwi9ZBljOxLFDRcQ3wwlP7e
-	 03ABk96LkM4iFRY9YhasFPN1Zpl5IzrRRWEizot0Q6Wu1Wi4LPTPwj1TppBBWZFjqCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646993;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=N1eKZPsjKmva+gNGQQfynJFyimSagPipYV+HwuZthzY=;
-	b=O2Coz0GOCRxv/4l0zc/JJq7WPBjDGRwQO5Ixerj45RxNcpqJXkypsV/a6Iqt7YoDCgWf
-	 es5q7S7M/QCJ+dvHLCJ1K9q2TVCdxjT+RvkwulQOzSvTcb0YJ//5MrxQJOlNKkvj5OW7D
-	 EeafDqxRBtiU4YLMBClHOhrty+Qu7cE+CBzEOWjLopc8Cy8FYhKqEmuctB/NVQlWyAyGf
-	 8y46HUjPaHYCbK7/dX+4yprtCl+9LvlNdFPmDj8lREHPxMd8mdMXSy73KPaHuhFtZLFsU
-	 mzlJ1nKP3fGzg9klOoGxjZiJEZ6D6bx7qidBjarGGtl3eReTLPGsYj22gT9vkYmkirg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dNcIfPfm;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=irAA9+GE;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796647164;
+	b=QHFsj1lUpin0Q0CSd4kqysc0zzXdJ3qBH9j10Fj/L+eiwMV9I5+hpA+PmlhoSbVf9XbB
+	 4pk8vKYImY15QvWec0mh7n6G9C0w9GzMWVJhLn05KNZNuw/ZinVovi/gKWi2vETZG4PD5
+	 7KU151teYLa7exjDfXp6D3+MyT+Ed/BvtIJaboV4g9CIZjWSqvOcOCMBEyFgESyNTafzT
+	 AunIyhpswfoq2bLtvNtITTMLpTWOBlN9otVnD5QGCCP9WKO/moC88GzKzJD7SEZLXr8au
+	 BnY+wTF7/wKiu2JKuiR5X67OlMQXvcwc37dArR6sycFerjji+ylXy/UtxrOwcFoV8Cg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647164;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=dqgOoiepG2ggpWBWVoDEx44yZNg4WmLYbkXzOWGG+UI=;
+	b=Rq0Dq6JzSSusQ7wbkPe1ClqBR2eTeLRetPZusp8TPNt1N/BcqWsa/f1U+eEvhF9s50Wq
+	 XbgHjn7JbcUz/y32fgj7585tK9XZdJlDyuHLp8bPr6+jVRhFPfV5hh6XpXGsfsB1fNnf4
+	 SB+71irCXNDaKyRMtyK0DCEEXrIVM3H+5ii5oloHi3sAsd150xIONLx9OmFYTJ4fWB0tg
+	 alrGZCyYUi7SjF/TnBEJayRZ7ijyFR/Zw8yNJRjr6EOaT+NmwXjJoWlwcnDOPGERj0Mrd
+	 U3xO+ALc1S+XOciClxrVhutF1Hhurox19BuRnrxS/e3uy8t69gEvlcHd1m4QB08QHvw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AgNtppa0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7930A606A31D;
+	Mon,  7 Dec 2026 12:39:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AgNtppa0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796647164;
+	b=d1GBce3Cvbr0k47dwZ8O8l+MHcEZ5BN0L8+cztewYmHZhmswX3c1dA7lp6TGaHfTcCNw
+	 OAP/9sbzA7xn/vBY0Op7tRrE5gVHH/N72ZQVB15h9PieL0ilpZThqqk11LfyNqRcGqoLD
+	 w54/0nVStxo6hOeUZ/izoA46sL1N8qjh0vZjVXa23xZ01dFKvpnPtTAec4HeFc2+w2d9w
+	 Cg3D2e5guvP+A+Cj+pLnEuSxXthdkcBntOhR8jo3Zz6Exc4ISZitpIuyJjA474c5CfOLu
+	 gFT+NHeDlVx93rlUrKLLPB39nXfZepbPNHpBe0un0mmdo2WqnqUu5+Ypjf+2aUMXiOg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796647164;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=dqgOoiepG2ggpWBWVoDEx44yZNg4WmLYbkXzOWGG+UI=;
+	b=yqZEJ4I/2CrHsCewCcERVx6oGw+P22aGgyVYuPhiAK5MJU2gzAPzwNx/Jde3AWYrORRa
+	 HM4fVr+jadBnIDMO/zS1zz3oLKGTGsYi7UNdWTdJZsPEoeZ2l1L/uZlNQQAu+hKINOdN4
+	 VTIwwvFL53QbnwIF4hT8FW5amNIIBQgsbIE+95+/GduTN8TVyTw+/qCJCnJa8r2AjGQvx
+	 Ac6wyeKBTZySt/JFL2Zz/bYi5ZzSAjDsdmMe2qsysE8qCZyMjLecUVGM+d/MDd1/Idf83
+	 D8ZR3VX6PPcJ1Bqq8gPXxCQjrWqdPTBRoOHA4A1JITJPXHF30UNKaMZpI+j4VXl2L+Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32DF3606A322
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 12:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32DF3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dNcIfPfm;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=irAA9+GE
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7APrdE069544
-	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 12:36:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	N1eKZPsjKmva+gNGQQfynJFyimSagPipYV+HwuZthzY=; b=dNcIfPfmPanSGh5c
-	If0eY0Y99/8OBGqTD13dZyhRn6P6NHzHrUZHRwxMUY1kjxMzBVr5VDnhLabDef0I
-	LaqqE5+P0/zZrB33AjU0ghpQQbqjTVnjDeFwl5a/IJHFz91GhhJTeRrbcg5cDGXg
-	ysLKnZxvcruYCeeqJ12wmdpBlKHA/zRbacPp3ecLoVHW/xXArJSBjbHhneBgFyIA
-	X/l8QZsf/UoFrqlXIDaM/cW1eawkxhZLXE5c3YoMlEiVy2uwYXvPP91U2BYnvggc
-	Ubgr+dOQ0BigX9oOwawN4SIOc0tUsU7mfaA0dPri2Qw2+gi6krmHrPTcrncyOSeR
-	6bguwQ==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdst8gtqu-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 12:36:31 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55d2d54356fso7308421cf.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 04:36:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796646990; x=1797251790; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=N1eKZPsjKmva+gNGQQfynJFyimSagPipYV+HwuZthzY=;
-        b=irAA9+GEhGpq3TweHdnrwUp7LihZJ9L8lHX3/qOBM0hLP6i5KHowiPTKnxyASIycbx
-         rNFfanimH5CunOfjk/1cEeGCQTZstCXoN58tHsGC5Gi6DB+0OEHGPGMsYckugPY2A9pF
-         uF+qxaDZizJg3H94/Rtns9tCkYCKBKq3/Wqp59FMGXFY8ZIZjrxhYKisatRerqKS/lGM
-         t5xhLICpBHS7p7f/XLVFLvhI6cuyGdx1WOKNMCSRmEZN38jbPV0TOQN7vy+E4TlL+uge
-         fXk1J8uMekTRsK8prReeozKkvKYi5/fXtvrKyTfcDCLHOWnWReDzPxgGhgrbpGp2riRB
-         wcOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796646990; x=1797251790;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=N1eKZPsjKmva+gNGQQfynJFyimSagPipYV+HwuZthzY=;
-        b=Rn4uNeKzFiUVe21W7M7KCg08WOFatUMs5N9yv7Y0VrdMPjUrmvuReXNujpaLu6vbko
-         ziNaUt8zVZJl2V67C297ekkZebdc9fZgfHXBrhYoFDmeYxtaTR/T6Ru1gUjRMam6DWDl
-         4Jw1W+6yXhs7b/lTnjHIHOPv8XpUL2S/wVOi9FVWtTsD2+PwvTBJhtcX/QwHyeJmsWCh
-         fMzS9F2Y1lppfwTJOYntHrlSKVprX4aVcF1LYzTmPb2H4E6dt6KWjBJ3FJ7DOzW0otrX
-         eT3FdhJe36QMNy+mmLGEEHns67gBw0f2DVFhGUdizUlG3HFoOYeyuvSzb4mT292bxVfQ
-         NIEQ==
-X-Forwarded-Encrypted: i=1; AL+hErEThsBN8IbXyA9YaqTqj35V+KdItmBxaMxEYdnhbDuDfgSdbCsPWVQUXUCqa+wzTKLk+ViQa2eu7UVL@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DZBP1rK8tNAJrsXkH/95iL4TKXFtp3KkglFupj1rM0aG+3tEC
-	BZpNoPSwTwMIxI3WsTnaN9Cxy1gjpYJxgRkFHjvcWmc5plwxFwSNuqMwIZPADEKhQxdijlstvLV
-	CJfyN6UW+1ZULRc2FYwqJaSr/j/n25g+TX+onWOtWmtZTEHpoa8iQPjEKZxnI9CaI
-X-Gm-Gg: AZFdTZcoCCHFsNfBiYyz6WWzQUH/iaWiLhhv8+tjDzOy7BHWJDD78UTAMtjQgCooHwd
-	a+9Ehig0X1HUHOP+SFqzKTSBGBefOQqstlx8t6CChVpMbdUcbhHwObekKKGPYPgQh7K/naR3L5S
-	nKnadp220K2fE2nc62zguKr9Cb9Ph01TD5mbNbvcTy/izlkAxXtZjuPfEqmNXWF1w+EMG7RqMRK
-	Wl7ymMDsjUmfZi1GN9aGQoXWUDPWwBZa7NVKl1dDTGrG4bQRKf8n83hvcUw6pmTWaVRw1R9mF4f
-	+INGSgTqq2GmR1VYv6TrXRJov3blzwlwhWE7Kgp4fUfTG6vK2tLQjt0tROce6Kms1Ozdm4l62Hk
-	Xxv+ZmlX8YvDdFi4i/bzq52Jv0oE5CuroYnKbUzI5vnYSEw/1q4sfDC9SUYu+kR7WGzLEiw==
-X-Received: by 2002:a05:622a:a8d3:10b0:54a:a0ae:795b with SMTP id d75a77b69052e-55e4b39da7emr84259021cf.3.1796646990359;
-        Mon, 07 Dec 2026 04:36:30 -0800 (PST)
-X-Received: by 2002:a05:622a:a8d3:10b0:54a:a0ae:795b with SMTP id d75a77b69052e-55e4b39da7emr84258681cf.3.1796646989888;
-        Mon, 07 Dec 2026 04:36:29 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa35a4sm2926043e87.69.2026.12.07.04.36.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 04:36:27 -0800 (PST)
-Message-ID: <caff243a-7d4b-48fa-9d72-9505697ff148@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 13:36:25 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id AFE501F00936;
+	Mon,  7 Dec 2026 12:39:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796647164;
+	bh=dqgOoiepG2ggpWBWVoDEx44yZNg4WmLYbkXzOWGG+UI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=AgNtppa0M//1ksXbv2aYIlN3NHZZgvthyedujHzpTN661W0X8jYTLzLZNNTpr8D1+
+	 kiG+utF0jHQ81bte/Hz/RZRagNC2O4CJqP6aZWZn8wsN5h7EPHyV765Bm7Gky1BKAy
+	 +vL9PNMqIBE/U5zpgefNH3Ttraoo+I71uqjV/kCASWpMbuWBcPvoxhsc7nUn1zLQSy
+	 DklPQFhFoO51A//S1rnQ00QtcdlHAKK0HNmynONZ1d+maDH0krIJUppOa/3bXrXIRA
+	 IPctrUdWKMMgCHWJeYKva5zeB0Zk8R+diMrtbTSZCE3dO/yjrbCbu6F5i4jCdMoiDr
+	 U0FzCAj+C3AGg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3C12C50CC7;
+	Mon,  7 Dec 2026 12:39:23 +0000 (UTC)
+From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9_via_B4_Relay?= <devnull+r4nd3l8888.gmail.com@kernel.org>
+Subject: [PATCH v8 00/10] Add the remaining AXP192 PMIC support
+Date: Mon, 07 Dec 2026 13:39:20 +0100
+Message-Id: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,69 +83,121 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v4 2/2] arm64: dts: qcom: nord: add CoreSight debug
- nodes
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Jie Gan <jie.gan@oss.qualcomm.com>, devicetree@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261130141919.105669-1-shengchao.guo@oss.qualcomm.com>
- <20261130141919.105669-3-shengchao.guo@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261130141919.105669-3-shengchao.guo@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfX1+5nMIuuCWZo
- 1VlhhXRj9umkVg2dEals9dOVbIi7wmHFVBUSr8OJKLygtJm2v2zVIBUX/+Jn7F/0w71E5whRkJs
- om82uVXohb2gBlqCGD72++BZdR4JvNw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfX+J1pHkjj6jla
- a8SXR5nzw3d1Gliox55nVoP4Zm1p9gX0Bl0Pi7oIEo6vcvgsXZ3JmtyKbBn0X5ayDao5SQ2+x6H
- xFI+oqyRxZ8DdK1YZjBsc9/X9XkVK2LNj408QR+WwbXHOE1FyOpiZl0NN35SRaZmOEnh5S2Sxlr
- HPN4yvU76UKX8gKH8O4yOnsTX+NijZLPeVFz7Z9vXjqK9924yEe8381pYZlyP1VRLLyUHtb7zM3
- S4LjaMVexTZvmxAoSgLVX+uGBwwc1m4S5SDB4dqrAHHND2uXvT4DwZhZJjN70LumiiIyxFhFNfQ
- v1Ec1w71ru2fGPAP5Zb2GOJqtPeNI9d2qsxqNK2AZfc9VEF+VvQZNtiUMSgIE/oCnun7xLvVmVx
- iCuVABFt47o4ccHD8Y7aGHT3aiX0Yhha3qP5fWqWQjsiNWzm6HDX0PFFsh1CUmcTmsE64mn3+Hd
- 8RWF3WGZyJZ0AtvbZxQ==
-X-Proofpoint-GUID: o-bPRZsYaQZualXF2UBtvKUjeemz4Zms
-X-Authority-Analysis: v=2.4 cv=Mt/HeGae c=1 sm=1 tr=0 ts=6b16a84f cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=lVO4ji1Jc26qvnnn42QA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-ORIG-GUID: o-bPRZsYaQZualXF2UBtvKUjeemz4Zms
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 impostorscore=0 adultscore=0 suspectscore=0
- bulkscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070040
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAPioFmsC/2WNQQ6CMBBFr0JmbU0ZYguuvIdhUdsBxgglLTYYw
+ t0FXLp8yfvvLxApMEW4ZgsEShzZDxuUpwxsZ4aWBLuNASWqHKUSZh7zCoVTCquSXFNQBZs8Bmp
+ 4PkL3+sfx/XiSnfb1bnQcJx8+x1PSu/cXTVpIIVHKxmrtzKW4tb3h19n6Hup1Xb9SUtU0rgAAA
+ A==
+X-Change-ID: 20261206-axp192-d66298edf3e9
+To: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Mark Brown <broonie@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Lee Jones <lee@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-pm@vger.kernel.org, linux-input@vger.kernel.org, mfd@lists.linux.dev, 
+ Aidan MacDonald <aidanmacdonald.0x0@gmail.com>, 
+ Alex Bee <knaerzche@gmail.com>, 
+ Andy Shevchenko <andriy.shevchenko@intel.com>, 
+ =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <r4nd3l8888@gmail.com>, 
+ Andy Shevchenko <andy.shevchenko@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796647162; l=4035;
+ i=r4nd3l8888@gmail.com; s=20261206; h=from:subject:message-id;
+ bh=WvSR3phQ0AMMz/9d8GPqE5wpXkKuY8gD6Kf3cibpLEc=;
+ b=XiFiIn4v+dOJgV0rJhChCATb0xhM7gDeKndEgmPx+BQFBecnKFgXnQDYqX2KXVGONzGi326BE
+ /LsnmC6zYZkBdSZXYZcl4bREym5YdAfI2igfFvDgF6fc5frn/7vupTh
+X-Developer-Key: i=r4nd3l8888@gmail.com; a=ed25519;
+ pk=o0eaP3d+Tu4uOuWOIB+3z9PU2PVp44IJx39jgd4q4F4=
+X-Endpoint-Received: by B4 Relay for r4nd3l8888@gmail.com/20261206 with
+ auth_id=1775
+X-Original-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <r4nd3l8888@gmail.com>
+Reply-To: r4nd3l8888@gmail.com
 
-On 11/30/26 3:19 PM, Shawn Guo wrote:
-> From: Jie Gan <jie.gan@oss.qualcomm.com>
-> 
-> Add the CoreSight trace topology for the Qualcomm Nord SoC: CTCU, STM,
-> TPDM/TPDA sources and aggregators, funnels, replicators, TMC ETR/ETF
-> sinks, TNoC/ITNoC nodes and per-subsystem CTIs. This wires up trace
-> sources for SOCCP, BCV/IMH/DPM, GCC, QM, DL_NOC, the CDSP NSP0-3
-> clusters, DLMM, EVA, MDSS0/1, LPASS and the AOSS SWAO priority TPDMs,
-> plus the DDR0-3 channel and LLCC TPDMs, all funneled through the
-> tn_ag aggregator into the main CoreSight funnel and out to the AOSS
-> sink.
-> 
-> Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
-> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-> ---
+This picks up Aidan MacDonald's AXP192 series [1]. The MFD core, ADC and
+USB power supply parts were merged back then, but the regulator, battery
+and binding patches were not, and Aidan has said he no longer works on
+it [2]. I'm resending them, rebased on next-20261201, and adding a
+capacity estimate and power key support on top.
 
-Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+TODO-BEFORE-SEND: retest v8 on the tablet, then delete this line.
 
-Konrad
+Tested on next-20261201 on a Denver TAQ-10162 tablet (RK3126 + AXP192):
+all regulators come up at their DT voltages, the battery, USB power
+supply and power key work, and with a simple-battery OCV table in the
+board DT the capacity tracks the battery voltage, so UPower no longer
+shuts the tablet down at what it took for 0%.
+
+I used an AI coding assistant (Claude) to rebase the series, draft the
+new patches and commit messages, and run the hardware tests; I have
+reviewed and tested every patch myself.
+
+Changes since v6:
+- dt-bindings and regulator patches: rebased only, tags kept.
+- axp20x_battery patches: the driver has gained per-variant descriptors
+  and callbacks (AXP717 support) since v6, so these were reworked to
+  fit; review tags dropped for that reason.
+- New: capacity estimate from the monitored battery's OCV table, since
+  the AXP192 has no fuel gauge.
+- New: axp20x-pek and mfd patches for the AXP192 power key, which only
+  has short/long press interrupts and no edge interrupts.
+
+[1] https://lore.kernel.org/all/20221016234335.904212-1-aidanmacdonald.0x0@gmail.com/
+[2] https://lkml.iu.edu/hypermail/linux/kernel/2501.0/00419.html
+
+---
+Changes in v8:
+- Drop the IIO ADC binding patch, Jonathan applied it.
+- New patch 1: MICROVOLT_PER_MILLIVOLT in units.h (Andy).
+- New patch 3: describe the AXP192 dcdc-freq range, ldoin-supply and
+  drive-vbus-en in the MFD binding, which AXP192 boards failed against.
+- regulator: LDO_IO0 starts at 1800 mV, 700 mV overflowed its 4-bit
+  field.
+- ccc table: reject currents above the last table entry.
+- status without fuel gauge: move it into a helper with its own
+  variables, report NOT_CHARGING when charging is disabled and UNKNOWN
+  without a battery, use MICROVOLT_PER_MILLIVOLT (Andy); set has_fg on
+  the AXP717.
+- OCV capacity: use the battery info the power supply core keeps instead
+  of a private copy, which also closes a race with probe; read the
+  current only when the internal resistance is known; use MICRO (Andy);
+  reuse the AXP20x property list.
+- axp20x-pek: AXP192 power-on times are 128/512/1000/2000 ms, add its
+  own table.
+- New address for me, v7 came from matemolnar88@gmail.com.
+- Link to v7: https://patch.msgid.link/20261206-axp192-v7-0-0200fc77da53@gmail.com
+
+---
+Aidan MacDonald (5):
+      dt-bindings: power: axp20x-battery: Add AXP192 compatible
+      regulator: axp20x: Add support for AXP192
+      power: axp20x_battery: Add constant charge current table
+      power: axp20x_battery: Support battery status without fuel gauge
+      power: axp20x_battery: Add support for AXP192
+
+Molnár Máté (5):
+      units: Add MICROVOLT_PER_MILLIVOLT
+      dt-bindings: mfd: x-powers,axp152: Describe AXP192 regulator properties
+      power: axp20x_battery: Estimate AXP192 capacity from the OCV table
+      Input: axp20x-pek: Add AXP192 support
+      mfd: axp20x: Add the AXP192 power key cell
+
+ .../devicetree/bindings/mfd/x-powers,axp152.yaml   |  35 +++-
+ .../x-powers,axp20x-battery-power-supply.yaml      |   1 +
+ drivers/input/misc/axp20x-pek.c                    |  36 +++-
+ drivers/mfd/axp20x.c                               |  10 ++
+ drivers/power/supply/axp20x_battery.c              | 196 +++++++++++++++++++--
+ drivers/regulator/axp20x-regulator.c               | 100 ++++++++++-
+ include/linux/units.h                              |   2 +
+ 7 files changed, 355 insertions(+), 25 deletions(-)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20261206-axp192-d66298edf3e9
+
+Best regards,
+--  
+Molnár Máté <r4nd3l8888@gmail.com>
+
+
