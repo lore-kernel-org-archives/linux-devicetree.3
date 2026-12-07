@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670218;
-	b=dSholQVc0puZI0WPc3wF3IbdTEZiOO9oR8BatuWp3xIXFPVe+t1j0kzvA9eSGrF7XuHt
-	 EtbiySKEdg0xzH3BglB2ygwpAaAb+vUbb9YZMZfshcDNQ5Wk8xWon3etGnVwvSTk0t5v2
-	 L++qv/mhcAPRaY0JfOChuZjtnffdBs42NDdERzxjZUTlkSwslJnurYC6uD4EXDOu2Shl/
-	 92fyiRm+xcGLe3GWcI1gN2BBJSOAqbcwyqaKyfF+s1N4jrRGo0U+btsMdgVNYzggBdWLo
-	 QBRXB+aEj+HYRLMjoLlqxzjzQPJ1wSH0WyVlNASDBNDdl76zaHusbDe8rOWTGgBFDnA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670218;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=77tZ7kTNvWg6yPRpDVBCdp63xOTKm9TheKCLZY6AN/M=;
-	b=UAQUG8fysDVDIM20JlbpLFtTzrSkAWu/tEu+WH5sB0Bt5bBbCeZRvo1sZQ6VEsMxXVgJ
-	 RdNTt1eSfKuzJ3tGnWz5MjBNUA9jf1JzZg9QsD93If1wEnBii78E+oeLE3S3f2EzOnCXa
-	 IflehseQkVIjLFMbD9TSk1RN5Wa4qKlDiRCVJh7wt73cc1qK3J+YPMqYsaaMYQJnJc4yY
-	 jc4eZGCXbv22VGiUOdWnGszPCDFC4l6MftNEzWhseNOBaULB/4wsXoJ/xZKIkUnPB1TcP
-	 /k8dG4wVfo/ueBTohSqoyc+DhQjIQT2lWoixV+vdnRtJmb7NqZGvemIZaTEh7gyV2/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/sUAlg8";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796670293;
+	b=t3kw4UGAPL04Cwlly5AYQzAoLtWrh05zUHWhlUDi+8cwEUHyoa19s+D9KTju2zc7gSrF
+	 zl2i4BRrGdkeDAEjlGgiyn1aBGAu0ek+v0KiLlBUUFqwDDwROos8Mc2y/cDA/D4GARj9b
+	 bO5UXZsOT2wIP1Mw3M2myKDSA4PL+bkjQppbe6bp4DmM+/i6F8128d6MBzbrSQv3d5ZeF
+	 9GImibO0bWKRCNuF33D6DLnDbFrOFQtn/VfbE0mrbcz3HC7VrTg9cBZgfPualv2gLO8YM
+	 nP14HUdeMXY9HIbV3jtJeFBhmD86MI+RPyUpGmrkhUdo7ABokkoAio7UgRT1MlLCUTQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670293;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ekeN1/CxxE5m+1IaMmB19K4WQss1DITQYp+9/R+YmyA=;
+	b=v0EjydTWBt4kw/1cgMm5pW85uVu4ODzpFCcXqiMWFHwY9+Nroo28E/fA8ccmf9EVrNn6
+	 HCVVlxo0zmHeQ4ZvvwK19Wc3vlLSH4/xkeyb5K/CbysUY7F4eCNavVkMVptUUkD6T2P6S
+	 sulWwE8t3/hR2EjKhVlU2nihO0Xc41UqpKgPYYZKOtuRA8ZWv8SCWZVpJjijAAoBuRJkR
+	 9kQf28NtdObZtfOVgrHELnEJK0hBiXwn484oZtbvNjO9WKKtwCBt/C9TL5FAnPZFxxIaF
+	 cUYV5u74I/TqQD+8deC8SMUgG70iGh2B5lpdCyeTYUAROtI4UR+DpNLVifzrFarWHqQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxsaFPij;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D9EE606A31D;
-	Mon,  7 Dec 2026 19:03:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE5D8606A335;
+	Mon,  7 Dec 2026 19:04:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/sUAlg8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 148DD1F00936;
-	Mon,  7 Dec 2026 19:03:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxsaFPij
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796670292;
+	b=m0OGu/TV2eFh5OLtINcM2YkePsZzPCxzst2elkNNo3m15l6HVdzNX9KI67wYplE9dde8
+	 qpzu9nw/bRkCx/USD+PlUVi7nwhdb1lOcwxm2pxxdut8vzpRetukO9o5/8cnzG1C7+SoH
+	 xE+Gq4aqyRAXpO7ubJSs6FXodlbovRyiPZNdBvdMKwyTJNJS+4hKRkEDK4HX90KtjSkTS
+	 BX/0XYawdQUODEG15TX23O4Xm9Ji26jtNy/nEktRh1EFDTg483d4QJ8XqhpdSJEfnObdL
+	 oMLB+U1lkJpK8iKTPLIcADOvcw+2W3GyMr3iU72udzwdvO4OH1BQGKd65rk9H0L+P6g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796670292;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ekeN1/CxxE5m+1IaMmB19K4WQss1DITQYp+9/R+YmyA=;
+	b=dHG7VKORvT6v2ySrbRtES1rmjOEHvGAIIQhQF7yHF2jb/GV+XJmYVP6VrdI/OIBzBlGk
+	 i9e+BI42DDlriZLyp4o0Oc+hd5h/aBq3Al6OuVDtJxuQWy/D4xXI8OjcjSOHbQ7WfS8Qu
+	 F5RfTkgGp9ih8rBIBcK7kIR/sX18COC0+D+B7mMLpexIjsMZHmoohqdHJkhqUU5Q6BhsL
+	 DUKHXenasndZl9eFuN0FG/qio/9Xo4fCYhSWIgBngXlm9xNd1QJM0rpWu2j6AVR2Xoxue
+	 ZzzdoCdNIkg+aiwCFS3mhoDCS5eoLAwdadjNWirnlW9l0WHfT42Cj8bFiPkWHa1K/OA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0F8BE1F00A11;
+	Mon,  7 Dec 2026 19:04:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670218;
-	bh=77tZ7kTNvWg6yPRpDVBCdp63xOTKm9TheKCLZY6AN/M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=a/sUAlg8+iprU46dxdXL9pbIwTzZFtIJ0YhkVlUNwcBzYALcU9JwC71Cz418CrMk1
-	 DuEKvv37f6DPMJOERQXM/7mBrioCeuxRJk/jcYr1Im1KDj2FUZI8u+nP7dOwMxJz/v
-	 2wBtP0FQfiZBshoHIrhZ1+9A0nKTX8UTXGJjizpKCwBB1Au42OiWRSem/tsZTUFxTR
-	 df/XggogCb9+nO7pVBISSljtSnbkZBGnLPiZjDXV68oCuLwl4vBw2xDZ2xzRYRnbH/
-	 kZx1eDmd5MkBoEIncSwI4g628s/k+TzG5kcVIQOpMmdTkUWUG/ecLFHibwFUzx8L4h
-	 uYYY80TDrE1kw==
-Date: Mon, 7 Dec 2026 19:03:32 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Biju Das <biju.das.au@gmail.com>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
-Subject: Re: [PATCH 3/8] dt-bindings: clock: renesas,cpg-mssr: Document
- RZ/T2N support
-Message-ID: <20261207-grip-gown-f1465dfaf883@spud>
-References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
- <20261207-t2n_bringup-v1-3-16d01baa330a@bp.renesas.com>
+	s=k20260515; t=1796670292;
+	bh=ekeN1/CxxE5m+1IaMmB19K4WQss1DITQYp+9/R+YmyA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TxsaFPijsXCJ7o9uTzXjUEsMbLTXUAmXqjy27VvrwghrbzvNtV4xD/qVu+yRU3y0T
+	 xoJFWpDXS3kYEEpJ2DBL8vrgiyImloLnKdOhbm2EAweYUNywAWTonEwPj3GWY9Wi4U
+	 W7zRY+O5CAtgaNTmL1QPwoMRlMDJN7Xu7e4P9IkB+1hWMSymdyZoBwhz+IOSSiSFDt
+	 rIJRPuowtwaF702zVhbnfw1ZEvVOPsm8dbSEiGbRNaV+rGWn4U6U4fLiGlQykPFujl
+	 Mp7dLR1PnnaggN8qE0fxYsWRAqhvlnypVhCxv8Tro2eY+NIuKNYP1/idweu+DAypO4
+	 4axrhb+w/yfPw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 809FC50EA0;
+	Mon,  7 Dec 2026 19:04:51 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 22:04:50 +0300
+Subject: [PATCH net-next v11 1/3] dt-bindings: net: Add Cortina CS7542
+ network engine
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,151 +83,218 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="OG96Usx4qW+2Alhk"
-Content-Disposition: inline
-In-Reply-To: <20261207-t2n_bringup-v1-3-16d01baa330a@bp.renesas.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-b4-cs7542-ethernet-v11-1-caef8eda49a3@gmail.com>
+References: <20261207-b4-cs7542-ethernet-v11-0-caef8eda49a3@gmail.com>
+In-Reply-To: <20261207-b4-cs7542-ethernet-v11-0-caef8eda49a3@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+ Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796670290; l=5951;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=/xcfgFnegJa2sVj605MP6dZ+AGl0Uu01I2Cojdx1Cag=;
+ b=UCVU2ADUZMT3OX9AY0Y4RCgRl1UPq5ZZm41GfPRSIreCDWXsCUXy83OCakSSFLkvvpLJYJ6/e
+ jQzH3fzB676BUbQ8mesZox3zZHaGvoE6kv0WUDbAaPyTYNhSSS4QhGt
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
---OG96Usx4qW+2Alhk
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-On Mon, Dec 07, 2026 at 06:31:58PM +0000, Biju Das wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
->=20
-> Document RZ/T2N (a.k.a. r9a07g076) cpg-mssr (Clock Pulse Generator)
-> binding.
->=20
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-> ---
->  .../bindings/clock/renesas,cpg-mssr.yaml           | 30 ++++++++++++++++=
-+++++-
->  .../dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h | 24 +++++++++++++++++
->  2 files changed, 53 insertions(+), 1 deletion(-)
->=20
-> diff --git a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yam=
-l b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> index 655154534c0f..1db1d1c70229 100644
-> --- a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> +++ b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> @@ -52,6 +52,7 @@ properties:
->        - renesas,r8a779f0-cpg-mssr # R-Car S4-8
->        - renesas,r8a779g0-cpg-mssr # R-Car V4H
->        - renesas,r8a779h0-cpg-mssr # R-Car V4M
-> +      - renesas,r9a07g076-cpg-mssr # RZ/T2N
->        - renesas,r9a09g077-cpg-mssr # RZ/T2H
->        - renesas,r9a09g087-cpg-mssr # RZ/N2H
-> =20
-> @@ -75,6 +76,7 @@ properties:
->          - extal     # All
->          - extalr    # Most R-Car Gen3 and RZ/G2
->          - usb_extal # Most R-Car Gen2 and RZ/G1
-> +        - sciextclk # RZ/T2N
-> =20
->    '#clock-cells':
->      description: |
-> @@ -108,6 +110,21 @@ required:
->    - '#power-domain-cells'
-> =20
->  allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: renesas,r9a07g076-cpg-mssr
-> +    then:
-> +      properties:
-> +        reg:
-> +          minItems: 2
-> +        clocks:
-> +          minItems: 2
-> +        clock-names:
-> +          items:
-> +            - const: extal
-> +            - const: sciextclk
->    - if:
->        properties:
->          compatible:
-> @@ -119,10 +136,21 @@ allOf:
->        properties:
->          reg:
->            minItems: 2
-> +        clocks:
-> +          maxItems: 1
+Describe the CS7542 network engine register windows, interrupts, GMACs
+and reserved queue-manager memory. Require exclusive ownership of the
+seven NI/FE/TM/SCH/QM/DMA/NI-XRAM reset controls from the global provider.
+The shared DMA line includes both LSO and SSP. Use rgmii-id for the
+example switch peer which inserts RX and TX clock delays.
 
-I think you should call this one out in the commit message at the very
-least. Otherwise,
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+---
+ .../bindings/net/cortina,cs7542-ethernet.yaml      | 162 +++++++++++++++++++++
+ 1 file changed, 162 insertions(+)
 
-Thanks,
-Conor.
+diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+new file mode 100644
+index 000000000000..c5ba9b30e215
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+@@ -0,0 +1,162 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/cortina,cs7542-ethernet.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 network engine
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description: |
++  The CS7542 network engine contains three GMACs, the network interface (NI),
++  forwarding engine (FE), queue manager (QM), traffic manager (TM), scheduler,
++  CPU XRAM interface and packet DMA. The CPU datapath uses the DMA-LSO TX
++  queue and QM-managed RX buffers. The complete DMA-LSO/SSP register block
++  and the combined reset domain must be exclusively owned by this device;
++  a separate SSP DMA consumer cannot operate concurrently. A NAND controller
++  using PIO does not consume that DMA block.
++  The three GMAC station addresses share their first five bytes in NI
++  registers; only the last byte is independent for each port.
++
++properties:
++  compatible:
++    const: cortina,cs7542-ethernet
++
++  reg:
++    items:
++      - description: NI registers
++      - description: Complete DMA-LSO and DMA-SSP registers
++      - description: FE registers and indirect table interfaces
++      - description: QM registers
++      - description: TM registers
++      - description: Scheduler registers
++      - description: CPU XRAM
++
++  reg-names:
++    items:
++      - const: ni
++      - const: dma
++      - const: fe
++      - const: qm
++      - const: tm
++      - const: sch
++      - const: xram
++
++  interrupts:
++    items:
++      - description: GMAC0 CPU receive queue interrupt
++      - description: GMAC1 CPU receive queue interrupt
++      - description: GMAC2 CPU receive queue interrupt
++
++  interrupt-names:
++    items:
++      - const: eth0
++      - const: eth1
++      - const: eth2
++
++  cortina,global-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: Global control syscon for network drive strength and status.
++
++  resets:
++    items:
++      - description: Network interface reset.
++      - description: Forwarding engine reset.
++      - description: Traffic manager reset.
++      - description: Scheduler reset.
++      - description: Queue manager reset.
++      - description: Shared DMA-LSO/SSP reset, exclusively owned by this consumer.
++      - description: Network interface XRAM reset.
++
++  reset-names:
++    items:
++      - const: ni
++      - const: fe
++      - const: tm
++      - const: sch
++      - const: qm
++      - const: dma
++      - const: xram
++
++  memory-region:
++    maxItems: 1
++    description: |
++      Reserved no-map DDR region used by the packet queue manager. Initial
++      support uses the upper 64 MiB of the 512 MiB DDR layout at 0x1c000000.
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 0
++
++patternProperties:
++  "^ethernet-port@[0-2]$":
++    type: object
++    $ref: ethernet-controller.yaml#
++    unevaluatedProperties: false
++    properties:
++      reg:
++        maxItems: 1
++      phy-mode:
++        enum: [rgmii, rgmii-id, rgmii-rxid, rgmii-txid]
++    required:
++      - reg
++      - phy-mode
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - interrupts
++  - interrupt-names
++  - cortina,global-syscon
++  - resets
++  - reset-names
++  - memory-region
++  - "#address-cells"
++  - "#size-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/reset/cortina,cs7542-reset.h>
++
++    ethernet@f0010000 {
++        compatible = "cortina,cs7542-ethernet";
++        reg = <0xf0010000 0x500>, <0xf0090000 0x800>,
++              <0xf0020000 0x4000>, <0xf0030000 0x400>,
++              <0xf0040000 0x800>, <0xf0060000 0x100>,
++              <0xf0400000 0x100000>;
++        reg-names = "ni", "dma", "fe", "qm", "tm", "sch", "xram";
++        interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "eth0", "eth1", "eth2";
++        cortina,global-syscon = <&global>;
++        resets = <&global CS7542_RESET_NI>,
++                 <&global CS7542_RESET_FE>,
++                 <&global CS7542_RESET_TM>,
++                 <&global CS7542_RESET_SCH>,
++                 <&global CS7542_RESET_QM>,
++                 <&global CS7542_RESET_DMA>,
++                 <&global CS7542_RESET_NI_XRAM>;
++        reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
++        memory-region = <&qm_reserved>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        ethernet-port@1 {
++            reg = <1>;
++            /* Fixed MAC-to-switch link; peer inserts RX/TX clock delays. */
++            phy-mode = "rgmii-id";
++            fixed-link {
++                speed = <1000>;
++                full-duplex;
++            };
++        };
++    };
 
-pw-bot: changes-requested
+-- 
+2.53.0
 
->          clock-names:
->            items:
->              - const: extal
-> -    else:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          not:
-> +            contains:
-> +              enum:
-> +                - renesas,r9a07g076-cpg-mssr
-> +                - renesas,r9a09g077-cpg-mssr
-> +                - renesas,r9a09g087-cpg-mssr
-> +    then:
->        properties:
->          reg:
->            maxItems: 1
-> diff --git a/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h b/inc=
-lude/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
-> new file mode 100644
-> index 000000000000..d554106dec23
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
-> @@ -0,0 +1,24 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> + *
-> + * Copyright (C) 2026 Renesas Electronics Corp.
-> + */
-> +
-> +#ifndef __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__
-> +#define __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__
-> +
-> +#include <dt-bindings/clock/renesas-cpg-mssr.h>
-> +
-> +/* R9A07G076 CPG Core Clocks */
-> +#define R9A07G076_CLK_CA55C0		0
-> +#define R9A07G076_CLK_CA55C1		1
-> +#define R9A07G076_CLK_CA55S		2
-> +#define R9A07G076_CLK_CR52_CPU0		3
-> +#define R9A07G076_CLK_CR52_CPU1		4
-> +#define R9A07G076_CLK_CKIO		5
-> +#define R9A07G076_CLK_PCLKAH		6
-> +#define R9A07G076_CLK_PCLKAM		7
-> +#define R9A07G076_CLK_PCLKAL		8
-> +#define R9A07G076_CLK_PCLKH		9
-> +#define R9A07G076_CLK_PCLKM		10
-> +
-> +#endif /* __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__ */
->=20
-> --=20
-> 2.43.0
->=20
->=20
 
---OG96Usx4qW+2Alhk
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcDBAAKCRB4tDGHoIJi
-0p+eAQCsNpKt0goZNxTtSVir3phEbPRNLDlde3AU9BskoJ5d8AEA3FX8hKeKq52p
-Oznqinj2T63ZgU8Wyhy1F92EBzujngY=
-=yede
------END PGP SIGNATURE-----
-
---OG96Usx4qW+2Alhk--
