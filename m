@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673896;
-	b=sowlPgvDacqjfKaZ/5TOkkPJAVpIObtvul/vIi1bCWLSHYTpQHTCt6HsQ7zOkdiludTx
-	 pTydGFdkDVhZgoAXt8Cl4NgyJzSjGf9fV93nay+2TaLEbrajWMUJ7RBNDDryE0fSmbPvh
-	 4H+cgGV+9RkpVqB2vWdjaZSC19PcDNNcPR81UzeVrSJ79A9ouERZClO+J8lAhC5XQZ8Kr
-	 jhHY28V/zvMXnmKfAsmaH90ofehe1zZER3jp7X74p15b8JWqwEZkRXPSkZ2s8G5enyTVu
-	 Z46IFrnPhhHmuTM9Cq/L7O6ki1T/nZk+pnOi27eX7jHkpIxlmy28fFori4akrVkgsmw==
+	t=1796673894;
+	b=OOm7I6Tf4TvamrI4KT9Un71lYXtlxeQAF2OMu1QxcN9JWOJJF6x6OMDOpJqqZ5McWsv3
+	 J3uLxNfL15lBk01sMnik3O4Oj70pRoZ/KyRhSftU3Iylq17rI/DiGONNJIoCWiZXiVjFU
+	 +IWcWBIK9Kjjq/acIetk/nxwYgiq+NcMcxAlyw6l8eOan84ra3yk/BhEwO+18CZPvuit3
+	 L1io6NPbCEy57+y0kkNQfoIx8/7DCGxI56XcCc0VMGydGlSRcW9HngkcJhiUvZvLJjy8w
+	 LDBF+lkfmTPTidDFwRYgjoATwoPvHY86NNbok5N6IULR5lPxsnzluEKcphpxstJLcTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673896;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=cjstS50iZH/nV1a/5jiikZGRLOLDq4l1+tpRcYoNNZ4=;
-	b=o48rGTNjYKfjRXI+L8+2MxY6kwyjfD/d0lL9fN80yF03lYbrFpm0bK/PH9k91Kikyrjd
-	 UqX4SXGusHgRMZAwZqmYFmnE+1mrNJF/I4gWGPApFyycQO2+RxHaOpreV7YsWD5YalZX8
-	 +OEicLqIYkfERJlKPccRkPX6wIRJtXh306K95WcKppg9ReM1IrOWG6HmFMX/3Xzyk4arV
-	 iNuYPUcE4880jEwdMG/riwMlB0PYJad5e53esSy0myPetoZ0fwc8zSVJubz8g6VAyBZNL
-	 zT9gcVVW+gqKnM2pTmFKDS5L6laQPR4d+/besYNQAoBTay4jCu+QW7PGb/1XLuDpguA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673894;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=z9nQx99w8fyFt1QbsVfxVaQlf+MUhMPV54GSlWS4HLA=;
+	b=NjsUaGmaAbIZCIq38eFdFN414WHQjfe3tNIwvkR1nKYaiKxBF53uLcKRCIsfrbjC+mxl
+	 dSQUAxps2oMmv9v/Zs8a79GJnvXV8RDY1Hq8wit8pTFVK0rtZxLW1T4VRmjl//e1WDZ23
+	 WZ5v7aE0T8OVtWTlfajXhXn+kFzxz7UIdxaTbCG4Z7KoaFuA7+u7RNn/xrn6vDLVtM/1S
+	 bFv0jP4sT/oguitx05z6v0YdHOh48XO9Zu+XizxfA7RELVv+ZcR3XTRpaSWjrMDydkFfJ
+	 /UeGmqm9BEXxWxFgaIkswpUYtZaQaMiTdq7w+segwFCvL7Mgs6Fgl1VM5x0By4YMgnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKy8pSiC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i1ytPZTF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 831EA606A685;
-	Mon,  7 Dec 2026 20:04:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F34A606A31C;
+	Mon,  7 Dec 2026 20:04:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKy8pSiC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4A621F00A06;
-	Mon,  7 Dec 2026 20:04:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i1ytPZTF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60EB61F00936;
+	Mon,  7 Dec 2026 20:04:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673896;
-	bh=cjstS50iZH/nV1a/5jiikZGRLOLDq4l1+tpRcYoNNZ4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XKy8pSiC/5LRf40WMgUBO3SYhRDxtVTMWLQ1QezR6fpFKjnx+VsIMO2YIYeKWs6vy
-	 Z3OorhfxDGnlcQL+8RTsi+5mxKDmfzkr4mLecyX+LqOTfVuIPcB3vwNrjor1UpJ124
-	 faRbUojezQuHZlJmWblXA6oG9OpsFv0CoG5JSCVdSbcYdwv2gfsph6IF+9gbefLlTv
-	 74TP0q/n0MOVqBifyQnLdDxsw3uReYFfv2pS8aOVxt3Hwp6A6EiRB8X2w/r5L7wzCl
-	 bxbuL+Se9vni0fRSojOi+B5EyWWV71G/nI2IRwkQpM5BDVwLeR7i95mnFLJoNC77DV
-	 /w54bNDNTMICA==
-Message-ID: <sashiko-outbox-254969@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/8] clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Biju Das" <biju.das.au@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261207-t2n_bringup-v1-6-16d01baa330a@bp.renesas.com>
-References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
- <20261207-t2n_bringup-v1-6-16d01baa330a@bp.renesas.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 20:04:55 +0000
+	s=k20260515; t=1796673893;
+	bh=z9nQx99w8fyFt1QbsVfxVaQlf+MUhMPV54GSlWS4HLA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=i1ytPZTFq4Az/pKN9In96Jqe3A98s1Qp9cTItJzTTBJd0cOPpgeNHu9kkg0icY+H2
+	 O008bZEzjQoKrMC6m+/zy4+NeqeM4en/osc91efwxyoQqjb0O+4sRnHaD1/ENLEVgs
+	 8ksKL73Di24UicdT9+AUlpSIGuqUEl2ZaGdfKCuiCNZx982yipU0FxvVpCeI0vSubB
+	 a6hKG2YCbf177ToQDrtQe5LPT0Sp8tQHvXaPBAYBTs4JT1/tOFQs4IIhOkEpiXw1Sn
+	 A1EJP036xIraC+7svB8++0pdRFoFpCYIyuVWnY6RGVETWOkXF74ve5k+fY40sgKRXf
+	 8okcyMhAeDw+A==
+Date: Mon, 7 Dec 2026 20:04:49 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+Cc: Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-spi@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
+	Nelson.Costa@synopsys.com, Jose.Abreu@synopsys.com
+Subject: Re: [PATCH v3 1/5] spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC SSI
+ v2.02a controller
+Message-ID: <20261207-unsealed-quiet-a168a1b1e045@spud>
+References: <20261207085728.190151-1-prakriti@synopsys.com>
+ <20261207085728.190151-2-prakriti@synopsys.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,93 +62,274 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="R7PbYjqCSnSkKzId"
+Content-Disposition: inline
+In-Reply-To: <20261207085728.190151-2-prakriti@synopsys.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] clk: renesas: r9a07g076 lacks optional 0 Hz sciextclk
-  fallback
-- [Medium] clk: renesas: r9a07g076: sci1async mux bypasses DT
-  clock-names for sciextclk
-- [Low] clk: renesas: r9a07g076_cpg_mssr_info missing __initconst
-  annotation
---
+--R7PbYjqCSnSkKzId
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit 8dd3473645aa760659e5b9da2a1041879739a699
-Author: Biju Das <biju.das.jz@bp.renesas.com>
-
-clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support
-
-This commit adds the r9a07g076-cgc-clma clock driver and wires up the
-RZ/T2N MSTP and MRCR register layout in renesas-cpg-mssr for the Renesas
-RZ/T2N (R9A07G076) SoC.
-
-> clocks and the SCI1 asynchronous clock mux. SCIEXTCLK is optional. If
-> the board doesn't provide it, a 0 Hz fixed clock is registered so the
-> mux still has all its parents.
-
-[Severity: Medium]
-Does the driver actually register a 0 Hz fallback clock when sciextclk is
-omitted?
-
-r9a07g076_core_clks[] only declares DEF_INPUT("sciextclk", CLK_SCIEXTCLK),
-and cpg_mssr_register_core_clk() handles CLK_TYPE_IN by calling
-of_clk_get_by_name() and logging an error on -ENOENT.  If a board DT omits
-sciextclk, parent 3 of .sci1async is left unresolved.
-
-Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml also requires
-both extal and sciextclk, so either the 0 Hz fallback is missing from the
-driver (and the binding) or the commit message needs to be updated.
-
-[ ... ]
-
-> diff --git a/drivers/clk/renesas/r9a07g076-cgc-clma.c b/drivers/clk/renes=
-as/r9a07g076-cgc-clma.c
+On Mon, Dec 07, 2026 at 02:27:24PM +0530, Prakriti Sharma wrote:
+> From: Siddhant Kumar <sidkumar@synopsys.com>
+>=20
+> Add the Device Tree binding for the Synopsys DesignWare SSI Gen2
+> (DWC_ssi v2.02a) SPI controller.
+>=20
+> The schema covers the MMIO register region, an optional second region
+> for memory-mapped flash access, interrupt topology, clocks, chip selects,
+> and DMA hooks.
+>=20
+> Signed-off-by: Prakriti Sharma <prakriti@synopsys.com>
+> Signed-off-by: Siddhant Kumar <sidkumar@synopsys.com>
+> ---
+>  .../bindings/spi/snps,dwc-ssi-2.02a.yaml      | 142 ++++++++++++++++++
+>  MAINTAINERS                                   |   7 +
+>  2 files changed, 149 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.=
+02a.yaml
+>=20
+> diff --git a/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yam=
+l b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
 > new file mode 100644
-> index 0000000000000..5ca732b199037
+> index 000000000000..2cc7d9f4b104
 > --- /dev/null
-> +++ b/drivers/clk/renesas/r9a07g076-cgc-clma.c
-
-[ ... ]
-
-> +/* 75 MHz, 80 MHz, 96 MHz or the external SCIEXTCLK (up to 20 MHz) */
-> +static const char * const sel_sciasync[] =3D {
-> +	".pll4d32", ".pll1d20", ".pll4d25", "sciextclk"
-> +};
+> +++ b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+> @@ -0,0 +1,142 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/spi/snps,dwc-ssi-2.02a.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +static const struct cpg_core_clk r9a07g076_core_clks[] __initconst =3D {
-> +	/* External Clock Inputs */
-> +	DEF_INPUT("extal", CLK_EXTAL),
-> +	DEF_INPUT("sciextclk", CLK_SCIEXTCLK),
+> +title: Synopsys DesignWare SSI Gen2 SPI Controller
+> +
+> +maintainers:
+> +  - Siddhant Kumar <sidkumar@synopsys.com>
+> +  - Prakriti Sharma <prakriti@synopsys.com>
+> +
+> +description:
+> +  The Synopsys DesignWare SSI Gen2 (DWC_ssi v2.02a) is an enhanced SPI
+> +  controller featuring per-chip-select register banks, dedicated CS cont=
+rol,
+> +  and support for Standard/Dual/Quad/Octal SPI modes with DDR capability.
+> +
+> +properties:
+> +  compatible:
+> +    oneOf:
+> +      - items:
+> +          - not: {}
+> +            description: SoC-specific compatible
+> +          - const: snps,dwc-ssi-2.02a
+> +      - items:
+> +          - const: snps,fpga-dwc-ssi-2.02a
+> +          - const: snps,dwc-ssi-2.02a
 
-[ ... ]
+Isn't this just
 
-> +	DEF_MUX(".sci1async", CLK_SCI1ASYNC, SELSCI1ASYNC,
-> +		sel_sciasync, ARRAY_SIZE(sel_sciasync), 0),
+items:
+  - enum:
+      - not: {}
+      - snps,fpga-dwc-ssi-2.02a
+  - const: snps,dwc-ssi-2.02a
 
-[Severity: Medium]
-Does .sci1async bypass the DT clock-names lookup for sciextclk?
+In which case it can just be
 
-DEF_INPUT("sciextclk", CLK_SCIEXTCLK) resolves the DT clock into
-pub->clks[CLK_SCIEXTCLK], which is never used.  rzt2h_mux_clk_register()
-passes sel_sciasync[] to devm_clk_hw_register_mux(), so CCF resolves
-"sciextclk" only by global clock name via clk_core_lookup().
+- items:
+    - const: snps,fpga-dwc-ssi-2.02a
+    - const: snps,dwc-ssi-2.02a
 
-If a board DT supplies sciextclk from a provider whose clock name is not
-literally "sciextclk", parent 3 of .sci1async will not resolve and
-.sci1async becomes orphaned when selected.  Using clk_parent_data with
-.fw_name =3D "sciextclk" or pub->clks[CLK_SCIEXTCLK] would fix this.
+?
 
-[ ... ]
+> +
+> +  reg:
+> +    minItems: 1
+> +    items:
+> +      - description: SSI controller register space
+> +      - description: XIP memory-mapped window for direct flash access
+> +
+> +  reg-names:
+> +    minItems: 1
+> +    items:
+> +      - const: ssi_base
+> +      - const: xip_mem
+> +
+> +  clocks:
+> +    minItems: 1
+> +    items:
+> +      - description: SSI controller reference clock
+> +      - description: APB interface clock
+> +
+> +  clock-names:
+> +    minItems: 1
+> +    items:
+> +      - const: ssi_clk
+> +      - const: pclk
 
-> +const struct cpg_mssr_info r9a07g076_cpg_mssr_info =3D {
+Just use "ssi" and "apb" here or similar, no need to say that clocks are
+clocks - of course they are..
 
-[Severity: Low]
-Should r9a07g076_cpg_mssr_info be marked __initconst?
+Does make me wonder why having one only is permitted, how does the
+device work if the apb interface is not clocked?
 
-All of its pointers reference __initconst or __init symbols, all consumers
-in renesas-cpg-mssr.c are __init, and the other *_cpg_mssr_info descriptors
-use __initconst so the descriptor can be discarded with initmem.
+> +
+> +  interrupts:
+> +    description:
+> +      The DWC SSI Gen2 IP exposes per-source interrupt outputs alongside=
+ a
+> +      combined ssi_intr. Provide either a single combined IRQ with no
+> +      interrupt-names, or all four named lines in the order below.
+> +    minItems: 1
+> +    maxItems: 4
+> +
+> +  interrupt-names:
+> +    items:
+> +      - const: rxf
+> +      - const: txe
+> +      - const: txaf
+> +      - const: wsf
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-t2n_bringu=
-p-v1-0-16d01baa330a@bp.renesas.com?part=3D6
+Would it not be better to introduce a name that represents the combined
+function, for example
+
+interrupt-names:
+  items:
+    - enum: [combined, rxf]
+    - const: txe
+    - const: txaf
+    - const: wsf
+
+?
+
+> +
+> +  resets:
+> +    maxItems: 1
+> +
+> +  num-cs:
+> +    minimum: 1
+> +    maximum: 4
+> +    description:
+> +      Number of chip selects supported by the controller.
+
+Property is not required, so you need a default.
+
+> +
+> +  dmas:
+> +    items:
+> +      - description: TX DMA Channel
+> +      - description: RX DMA Channel
+> +
+> +  dma-names:
+> +    items:
+> +      - const: tx
+> +      - const: rx
+> +
+> +unevaluatedProperties: false
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - interrupts
+> +  - "#address-cells"
+> +  - "#size-cells"
+> +
+
+
+> +allOf:
+> +  - $ref: spi-controller.yaml#
+> +  - if:
+> +      required:
+> +        - interrupt-names
+> +    then:
+> +      properties:
+> +        interrupts:
+> +          minItems: 4
+> +  - if:
+> +      required:
+> +        - reg-names
+> +    then:
+> +      properties:
+> +        reg:
+> +          minItems: 2
+> +    else:
+> +      properties:
+> +        reg:
+> +          maxItems: 1
+
+IMO, don't bother with this and just make the names properties required
+in general. Otherwise the driver can't really use them at all.
+
+Ditto I would make dma-names a requirement when dmas is set.
+
+> +
+> +examples:
+> +  - |
+> +    spi@20100000 {
+> +      compatible =3D "snps,fpga-dwc-ssi-2.02a", "snps,dwc-ssi-2.02a";
+> +      reg =3D <0x20100000 0x1000>, <0x60000000 0x10000000>;
+> +      reg-names =3D "ssi_base", "xip_mem";
+> +      clocks =3D <&spi_clk>;
+> +      clock-names =3D "ssi_clk";
+> +      interrupts =3D <0 42 4>;
+> +      #address-cells =3D <1>;
+> +      #size-cells =3D <0>;
+> +      num-cs =3D <2>;
+> +      dmas =3D <&dma0 10>, <&dma0 11>;
+> +      dma-names =3D "tx", "rx";
+> +
+> +      flash@0 {
+> +        compatible =3D "jedec,spi-nor";
+> +        reg =3D <0>;
+> +        spi-max-frequency =3D <50000000>;
+> +        spi-rx-bus-width =3D <4>;
+> +        spi-tx-bus-width =3D <4>;
+> +        rx-sample-delay-ns =3D <7>;
+> +      };
+
+No need to have a consumer in the example for this device.
+
+pw-bot: changes-requested
+
+Thanks,
+Conor.
+
+> +    };
+> +...
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index ce1b9e514e08..e68a4337a651 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -27304,6 +27304,13 @@ S:	Supported
+>  F:	Documentation/admin-guide/perf/dwc_pcie_pmu.rst
+>  F:	drivers/perf/dwc_pcie_pmu.c
+> =20
+> +SYNOPSYS DESIGNWARE SSI GEN2 SPI DRIVER
+> +M:	Prakriti Sharma <prakriti@synopsys.com>
+> +M:	Siddhant Kumar <sidkumar@synopsys.com>
+> +L:	linux-spi@vger.kernel.org
+
+IMO, drop the list from this the main spi entry will cover this.
+
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+> +
+>  SYNOPSYS HSDK RESET CONTROLLER DRIVER
+>  M:	Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>
+>  S:	Supported
+
+--R7PbYjqCSnSkKzId
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcRYQAKCRB4tDGHoIJi
+0l9ZAQDeT01SCZQC/TrhcuiSYhRBzIS43OO6qDWXB888ERZaUAD8DBwvKEv8wR8J
+Xs0UuBFW24XDhF2qRdBl5DasxCrF0gY=
+=IhYq
+-----END PGP SIGNATURE-----
+
+--R7PbYjqCSnSkKzId--
