@@ -1,90 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668327;
-	b=Cl3vJfXNDIlvAQxiCSaR1OWSv9mb9Eb5xKu1r+WasZzwIj3iMZv87jzpjYMgBrR5c3QY
-	 v7GlwXQRK8fL7OMIZu0IpVJcS04ghEERtahYwBAET8OynAMp+A3bm8t+CqB6EzpZa9TyD
-	 ltpf6f6E2xnoi6uezfu2XjYJVCeHhbzwXxI8pb0LbMY3tdE+zTUVjGduaCGQDTl1X7c+v
-	 t7OQu2i2Rq0O9g6reEefkklFb7x0wK/tUE3bRJnuLGVUXuQz4UA3iP1E2hcjYdddd3OU2
-	 fJRGr2DorLRn1VFBW9bRdg5xvgAzoGt+ZyM73sJGEhCxRwr48DLGsJxOJV1KmDog6wQ==
+	t=1796668346;
+	b=Md7phVVGvTHghH/g43yKHOACbnOE4CAVYcBBLXhK+0bTq1VHtlRiONjDoKvkkJQWps4a
+	 OGLjXWWC/sVLEk/i0k7GJQZXK9voSCEoUPpVaHKNlY+RYkJAcT87JRo9lVkRBHPCh5F+2
+	 gs+8MII+VcEUHBEunbm9kF5LIiFhYv0jKL3LkFSHwProdilL92UvI/YUzcCdiY+TolJqC
+	 zhofUjEM1pR9yXecDz3JPpk2W8fzbnrjI/nKZRqZfiS5x9mjhffqT54r9dLLEQ1mfdiQV
+	 P3cx0Ck1NHEkF13crGnboXyFw2t4UCHvPSovAPV3g4nGD/sowbympOTmvrYhAdY7sug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668346;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=CG35Vak6pt9H/C/b/3HaI/NFdBlP18NSGO4x/AdRpNw=;
-	b=wrcQOoqJh4Oe2GSN/dVcE/VpzC+G76JKQjmGWOo9oiI17bCRPcoIoL7lPbVwa/A0jNFg
-	 0no88hiooIl9H+GS9XVhl4gKUVGG1niarL/5UF/lOrRLWccm0UOiLymYps/+u/GCwWO87
-	 v9ZAUSSNWsbBSenzu0SZPGYVsQ1MS9+3ZfufUQR98XzvW9e8Tk0RUDyBfcZRWN7jADuT0
-	 04kvikwSQuE3fMnI8A2ISZNWZ/zDtCTSJXW2qyN3PCJnO4aquuYgMzbruHeguvVxDTJOp
-	 sjsyjJ96rEKCAJ9jNdappeyOlYVu+sgBZSeoHPx4uO+ikv9Nt29PYikDBJ8bZO7YT0Q==
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 To:Cc:Subject:From:X-Mailer:References:In-Reply-To;
+	bh=LfjNbRz+8/9ef/4EuOv534CdMurokmKqZsoFk9HXBmY=;
+	b=X3KbMA0/L9VyxA7/cQh5lDvnXB/p/wboyM+dY0Cb4vCyMkrn6drbhufWtzFP6uGyCMJL
+	 RU2KckWSQfPjNPMuDbPZZjV0/cUicgXqJmY8yvFjO7DXGSOzs9hKz+cG+BcC+N9ff17Fj
+	 lvsnDUlq23tfibCgHmcePApDkrOB6ia6VFle7EAJNnpe0stqHlzGFvLDgvLO59ACygcXK
+	 uSGthzk9qEFCk0+I49EqZg6lq+lf2Iwj87mAaHScG7FEySLx3RS8K1/UOJZx2QEy8lemD
+	 pejukgEvGZji2hCNiePQ8qZVeru40L7O6vfB8iRmI8QZolGQ8s8GR25EgdQbo5rYe3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dRlFDPDy;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ic62k89M;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82670606A6A2
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 18:32:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82670606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB09606A33A
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 18:32:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DB09606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dRlFDPDy
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48e47347279so2689382f8f.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 10:32:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ic62k89M
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so3060454f8f.3
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 10:32:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796668326; x=1797273126; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CG35Vak6pt9H/C/b/3HaI/NFdBlP18NSGO4x/AdRpNw=;
-        b=dRlFDPDy05BAStXGwfDRVLnZJwkJj+3lIF6tOhf5XGzBddiDJ8j2I2pi42HOlQmk3N
-         0/vSEj9/xhtK5/H9cr7zixYSU0FliuDCPWODJAvQhSfk5nHFx5bOpJa6aGqXFBvRKHDz
-         DN5oN3vfejbK+8w8dqCzThlMAr8fiSUK9beUVkkIS+/KWlngXfal4euK8wqYtAO7kq8J
-         ClnhqL9kdM6NhxfTr8C+t/vbh6PFse5fFgZUD7/1QbMdfo6P4RiteEeAZ17bGGASc/Zo
-         IQgP0gAk4LigpENm0aSOaervS3WBIc2Aw32mVkbHV17cOqAIh7rXT+JFkl2J1nTbZJoi
-         FElw==
+        d=gmail.com; s=20260707; t=1796668344; x=1797273144; darn=vger.kernel.org;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LfjNbRz+8/9ef/4EuOv534CdMurokmKqZsoFk9HXBmY=;
+        b=Ic62k89Ma7Vi0FoKSyqi3Y/y9Hu6sk8VGPmNjeVDxcoO5a8B57gF+H+KKPm7o3rFl5
+         J8CCVBbtTCM+Y+00mKNDM/tn4Akf1BR3+vUxZOmqmZ+F5aFjbQoYmPPCL1mbW59S6fVl
+         mpaCTqs66df/cgpshL0xDwhplILohm0wFkkwr7N7uqh5ITz6KhoplAlGhSzEEjAjirgj
+         hRoHG77CD0nHBkvIH/wle3zCWCMTtNKH9XKgsLdg1ojRe3kY0C7+a8bMyi9jP8EluhST
+         pB+7ZPrW00hxfZ1x+bGFuX6QsPHZVbMbuoAfZt63MHH5nWFEgiiGv0qS3NoJiHbnLTUh
+         XH+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796668326; x=1797273126;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796668344; x=1797273144;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CG35Vak6pt9H/C/b/3HaI/NFdBlP18NSGO4x/AdRpNw=;
-        b=zMtO1jrVGNb0Vx30dXhu+qs0HzsJ3n3vfJx4vPdkc6Y3+GkLhHSmdttv78ckLZGeSb
-         MYhXMnMcrdBiZnrPGUX+i05jVCgbYZo4sYGcAsH+yeVtFuBbJM7V2euNf5fEYwie0N8z
-         5dL5l59M6yUqimrDxtoHu7gRxKFN25bS26VhQC9DGtaMzeggSQvCswirkJvTF+hADjs3
-         VyX9LJWiOkMpsXiLEZRdEZV/++vnwG+Z8aLH+rwBkXcS35bxZQSB6emV2k2Syr+yod5D
-         kGxR9gWL55lUcj4jJKmcf7CHMO4w5outybtCEohPGbOkIkXjCSUgCPzOlVt4aGBSPObk
-         aicA==
-X-Forwarded-Encrypted: i=1; AL+hErE02ndTEzmX334iSNzMT/nd0fkOSZ777M7v1T82ZlI9zj/PC24nsm2nRHXryBbNV4SAbCne+e+ypbU4@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRJ2x5MbllAFPfWpY6Bs9EK9EQO1+CHQjbQjS9lrL9ADVE+jNm
-	Y4MIfYjIT6RCKp5Icwem4cn7lxpo7Tls7PD7RTkml6UbM3YlMkwpif2a
-X-Gm-Gg: AZFdTZdhzf9ykqNRGsOkD2TzCZ/5hbro4bTiFTpuBTv/qbUAoXn/CUSp2G+pYfJa5ge
-	F6fQ2I0HPnNRFX2CeeLKwJIJqcNgjL4jCwv5qxi3WquYz7EnG23C+OhHxbeeSys3RUM0yfo+BcA
-	ySLbLsVmSFbk713wXyavYZX3O4pRHmWcbiD/AgnQKJbl81UiUU23XE3UnVknCnyL20UVEe4wii8
-	x60kwQwcSwEqeppVMZ6PBg4AIxWYpwCfOxIWT34MG2gcNuBuDATRp0l09satiuPRwNHSrCvshO0
-	OX2U9ZSsqMuIAWIDdTSCj41/7EdYabnQySXkSLQO+c2Ebo7PH8MCwaFh1AWF3Gqf22QloeydsYr
-	K+oEjmt2jf+l3ToEmnZyMj8mkvVeKaEaiU3LPzzwc+84LovM3UEeeXvgqgTXFSWuRLzLvPUUMfT
-	7nkl9mvNySgdBq/N299DHpW0XZAQFC+zY8wD3shl5df47Bo+2eeccgtvA9/ZvL2MnAuLxyBIclZ
-	Q1tR48ZL3HnOVcTXJQUyNNWPChhlXyliRbkJkWgpwImOG6s8b+yb3AiGUYoNfVu8j9vK3tRdf2p
-	lQZEhMsd7yN14B83jUs6H7F/cox2KI23J2t1SEs6hn4642C5UE8N4SHKp91PhXQvnSCS+/fmtE2
-	2BFlUYOgYPA==
-X-Received: by 2002:a05:6000:4905:b0:4a6:e1ed:771 with SMTP id ffacd0b85a97d-4d1e909a822mr22945057f8f.34.1796668325889;
-        Mon, 07 Dec 2026 10:32:05 -0800 (PST)
-Received: from [127.0.1.1] ([2a00:23c4:a702:d301:69d8:d62:76d0:75a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm25744065f8f.22.2026.12.07.10.32.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:32:05 -0800 (PST)
-From: Biju Das <biju.das.au@gmail.com>
-Date: Mon, 07 Dec 2026 18:32:03 +0000
-Subject: [PATCH 8/8] arm64: dts: renesas: Add initial support for the
- Renesas RZ/T2N eval board
+        bh=LfjNbRz+8/9ef/4EuOv534CdMurokmKqZsoFk9HXBmY=;
+        b=EGGe8CiL32wWFQ3W4U++vrVD/M2E8VsddHWf/mcDPXAaN8ZGxw49xMN3FOW/fWLNnp
+         HR9tgGUOCBfukQofTHJRCfaEzAw3E2NDucry3b22LZDK3sIbZ2KqxmaHyYQ09ao9YsqU
+         CtYusXThHPa14gGmmnStNtZqsULMfitdqHD1ptjs66b1rvNDwgDAqy+Jvml2z3T3aSEc
+         r5wiiUZ2B1L7L/qx5N6G2srFacQqqrr/2jyDg/Kk2116idWORKA2cYLh5S5TP4g4ciW0
+         AodE44UteCPE7oDMHz9mAI/WmLY85zEMqjSLIlw2t3w71MnTAqIXhIP0rsZ88/j1ZdyL
+         wIcw==
+X-Forwarded-Encrypted: i=1; AL+hErE9DnzLv6OMIoOwUZdeEnXOxwVRKSwW3yDed9xJ/cLEnJZyA7y2P3CXX5XBarOhubEhp7mx71OcGBVo@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHLIVXNWW4mn0XRSI5GkYV+My/FNMUk6tXOuoGP52sRBfmmXMS
+	X1+DHvSr2xm5yhGg0VRQHd5f51wGyIHvJ2Ot6JrcqHAFu0EwG3krORcs
+X-Gm-Gg: AZFdTZdW71Ae8hH/kZhWR+bK7X+iXJfnZJtPR8iPK+MCl8JpZByh2qOxrx02rjS3CDr
+	xgmuKFqW3QZn0iw5b2ZDRJC05oZvRBIpdPgvMsycpwkm13GSSDvG2nfSJ8wkLTarD5VuXZfHx/w
+	4xxmxRQ72vsI8oEwpHoBdQr8U9hciJHtASKGRz4E5CBNgpVNroDrcseq0HUtV5hOck04kz5Blpb
+	+hPtpr04sE4HYML1jEJdMgaSLgI+xKCiz2I4cs4zN+XgG7TyoQ2c6KAkajppKBK+//WNlHE+nLE
+	F35mLnmlO5thfw5UbOFPwNHf1s0AkXNi0tRvUwp1oSc+wxVLADVldiTovXo1UvjhgECXtDAQaJL
+	5QeltQDv/dirTj8hVgnwsFGPm/eg5jIzMlW9sLOOVWavZsTRSw8HYQSbxNqDHoXBdtvilaVDBEo
+	hqlHXrkek145wZxhiTUwRfdVk0iZCto/3v/K87qS4cA6p86F0ClolO4YmMhcI7voikqHTBwLNvz
+	VfzCk2S9tD3AciwaPqinQTaOFidBgd0zzy1iMDfExSU+YMGcVcWoimdWhrouxBJzjEVlf3UnMMz
+	DKYuwOqsVb7vFKH+cLwQGG6raHh65H1dtkIbIgF1E1RzS6DoGeHJR4LJtc6w2BlX
+X-Received: by 2002:a05:6000:4383:b0:4a6:ed6f:7a6d with SMTP id ffacd0b85a97d-4d1ea1d5cf7mr25445188f8f.28.1796668344211;
+        Mon, 07 Dec 2026 10:32:24 -0800 (PST)
+Received: from localhost ([2a00:1370:81aa:2314:e157:3256:2dc2:48fd])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3c0sm26237361f8f.11.2026.12.07.10.32.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 10:32:23 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,104 +87,105 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-t2n_bringup-v1-8-16d01baa330a@bp.renesas.com>
-References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
-In-Reply-To: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-serial@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796668316; l=2205;
- i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=TuMJZhEK9hZMc8wNcgGme8ovQE6ZQUJzqNEZqpnYIrs=;
- b=HkpMD6iI9mQAl90xfRu4he868hP/nzH/2ZhvdLPC9hLDjJFi6/tFvqi7ery2w348QpX6C14O6
- 8wXNaUVwssxCQn4PKVF9jvW7v/Mrsedm3n7RCiN+uh2TN+XtQoi4Ir9
-X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
- pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 21:32:19 +0300
+Message-Id: <DNEPRSWHLCWU.2ZNRSNEG5D8R4@gmail.com>
+To: <sashiko-reviews@lists.linux.dev>, "Alexander Letuchiy"
+ <asalde.le1@gmail.com>
+Cc: <linux-clk@vger.kernel.org>, <mfd@lists.linux.dev>,
+ <devicetree@vger.kernel.org>, <robh@kernel.org>, <conor+dt@kernel.org>,
+ <lee@kernel.org>
+Subject: Re: [PATCH 02/19] clk: mediatek: clk-mux: Add ops for HWV muxes
+ without FENC
+From: "Alexander Letuchiy" <asalde.le1@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
+ <20261207-clk-mt6895-v1-2-50b3bea13c96@gmail.com>
+ <sashiko-outbox-254715@kernel.org>
+In-Reply-To: <sashiko-outbox-254715@kernel.org>
 
-From: Biju Das <biju.das.jz@bp.renesas.com>
+On Mon Dec 7, 2026 at 9:21 PM MSK, sashiko-bot wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] clk: mediatek: missing mux->reparent update in
+>   mtk_clk_mux_hwv_enable()
+> --
+>
+> commit f9cd3297ea865f8079caf6d9ed2844922a5c4bd5
+> Author: Alexander Letuchiy <asalde.le1@gmail.com>
+>
+> clk: mediatek: clk-mux: Add ops for HWV muxes without FENC
+>
+> This commit adds mtk_mux_gate_hwv_clr_set_upd_ops and helper macros for
+> hardware-voted muxes without FENC status bits, polling the mux register's
+> pdn bit after the hardware voter status bit on enable.
+>
+>> diff --git a/drivers/clk/mediatek/clk-mux.c b/drivers/clk/mediatek/clk-m=
+ux.c
+>> index 5f4b07e7c757b..5e322af4c000e 100644
+>> --- a/drivers/clk/mediatek/clk-mux.c
+>> +++ b/drivers/clk/mediatek/clk-mux.c
+>
+> [ ... ]
+>
+>> @@ -144,6 +145,28 @@ static int mtk_clk_mux_hwv_fenc_enable(struct clk_h=
+w *hw)
+>>  	return ret;
+>>  }
+>> =20
+>> +static int mtk_clk_mux_hwv_enable(struct clk_hw *hw)
+>> +{
+>> +	struct mtk_clk_mux *mux =3D to_mtk_clk_mux(hw);
+>> +	u32 val;
+>> +	int ret;
+>> +
+>> +	regmap_write(mux->regmap_hwv, mux->data->hwv_set_ofs,
+>> +		     BIT(mux->data->gate_shift));
+>> +
+>> +	ret =3D regmap_read_poll_timeout_atomic(mux->regmap_hwv,
+>> +					      mux->data->hwv_sta_ofs, val,
+>> +					      val & BIT(mux->data->gate_shift),
+>> +					      0, MTK_WAIT_HWV_DONE_US);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	return regmap_read_poll_timeout_atomic(mux->regmap,
+>> +					       mux->data->mux_ofs, val,
+>> +					       !(val & BIT(mux->data->gate_shift)),
+>> +					       1, MTK_WAIT_PDN_DONE_US);
+>> +}
+>
+> [Severity: Medium]
+> Should mtk_clk_mux_hwv_enable() check mux->reparent and write the update =
+bit
+> to mux->data->upd_ofs after the pdn bit clears?
+>
+> mtk_mux_gate_hwv_clr_set_upd_ops uses mtk_clk_mux_set_parent_setclr_lock(=
+),
+> which sets mux->reparent =3D true when mux->data->upd_shift >=3D 0.  As n=
+oted in
+> 31a42c2f3b5d ("clk: mediatek: mux: Update parent at enable time"), a pare=
+nt
+> change made while the mux is gated may not take effect until enabled.
+>
+> If clk_set_parent() runs while disabled, the mux can stay on its old pare=
+nt
+> after enable while the clock framework reports the new one, and mux->repa=
+rent
+> remains true.  Checking mux->reparent and pulsing mux->data->upd_ofs unde=
+r
+> mux->lock after polling, as in mtk_clk_mux_enable_setclr(), would fix thi=
+s.
 
-Add the initial device tree for the RZ/T2N evaluation board.
+The UPD write in mtk_clk_mux_set_parent_setclr_lock() already takes
+effect while the mux is gated on MT6895. Tested on hardware: with
+mdp1_sel gated, parent switched univpll_d4 -> mainpll_d4_d2, then
+enabled through the HW voter; the frequency meter reads 273 MHz, i.e.
+the new parent. Same result when switching from mainpll_d5_d2.
 
-Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
----
- arch/arm64/boot/dts/renesas/Makefile               |  2 ++
- .../boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts    | 42 ++++++++++++++++++++++
- 2 files changed, 44 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/renesas/Makefile b/arch/arm64/boot/dts/renesas/Makefile
-index 12efd427aa96..844ac8e96022 100644
---- a/arch/arm64/boot/dts/renesas/Makefile
-+++ b/arch/arm64/boot/dts/renesas/Makefile
-@@ -261,6 +261,8 @@ dtb-$(CONFIG_ARCH_R9A07G054) += r9a07g054l2-smarc-cru-csi-ov5645.dtbo
- r9a07g054l2-smarc-cru-csi-ov5645-dtbs := r9a07g054l2-smarc.dtb r9a07g054l2-smarc-cru-csi-ov5645.dtbo
- dtb-$(CONFIG_ARCH_R9A07G054) += r9a07g054l2-smarc-cru-csi-ov5645.dtb
- 
-+dtb-$(CONFIG_ARCH_R9A07G076) += r9a07g076m48-rzt2n-evk.dtb
-+
- dtb-$(CONFIG_ARCH_R9A08G045) += r9a08g045s33-smarc.dtb
- dtb-$(CONFIG_ARCH_R9A08G045) += r9a08g045s33-smarc-pmod1-type-3a.dtbo
- r9a08g045s33-smarc-pmod1-type-3a-dtbs := r9a08g045s33-smarc.dtb r9a08g045s33-smarc-pmod1-type-3a.dtbo
-diff --git a/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
-new file mode 100644
-index 000000000000..f786be88926f
---- /dev/null
-+++ b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
-@@ -0,0 +1,42 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/*
-+ * Device Tree Source for the RZ/T2N EVK board
-+ *
-+ * Copyright (C) 2026 Renesas Electronics Corp.
-+ */
-+
-+/dts-v1/;
-+
-+#include "r9a07g076.dtsi"
-+
-+/ {
-+	model = "Renesas RZ/T2N EVK Board based on r9a07g076m48";
-+	compatible = "renesas,rzt2n-evk", "renesas,r9a07g076m48", "renesas,r9a07g076";
-+
-+	aliases {
-+		serial0 = &sci1;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	memory@c8000000 {
-+		device_type = "memory";
-+		/* First 128MiB is reserved for secure area. */
-+		reg = <0x0 0xc8000000 0x0 0x38000000>;
-+	};
-+
-+	memory@240000000 {
-+		device_type = "memory";
-+		reg = <0x2 0x40000000 0x0 0x40000000>;
-+	};
-+};
-+
-+&extal {
-+	clock-frequency = <25000000>;
-+};
-+
-+&sci1 {
-+	status = "okay";
-+};
-
--- 
-2.43.0
-
+This matches the existing FENC and HWV+FENC mux ops
+(mtk_clk_mux_fenc_enable_setclr(), mtk_clk_mux_hwv_fenc_enable()),
+which don't re-pulse UPD on enable either. mux->reparent is only
+consumed by mtk_clk_mux_enable_setclr(), which these ops don't use.
