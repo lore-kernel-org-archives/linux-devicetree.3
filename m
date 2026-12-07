@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796615251;
-	b=CWTQrnOijVr4jOJ4jvIXZ1rCZp+15vDWZUjTuxyk4OtmUsY57Phudt4X1xXPEQfl68yU
-	 8RI87JTd6lDs4lGl93sd0HN9Myp3ilYEmJccOnAPXPZ38DwdbVVk8MVmHpx5XJ8e0vnbv
-	 DXAZr3+FcQG0OiZjC801fzqmqvP4eAiQ/WOgZW+ZiR1k1ezDxhEP3DTRmjMeedI0nJTzO
-	 C6j340jyIu2hHOm21ZZY3tDWJqk9zia6gdIpdLRIB8YFVCvR28EkQaN6RgG+ndp2pxMX8
-	 FJM6jRbWm2qOlr1UukiapeEAtbYGhnBDshzBShQfzQuPlXWmuajC9A+LfNrF7Qv6XQg==
+	t=1796615263;
+	b=eVvfalaraVjRZ86UF4tXr5wyHWgurW0Dja9TC55xuSSH6PVu7Ek5pGthUaCGb6r0a/jF
+	 5wBZaDInMfqRzGfga5e/WTiKC2TK9MBQRUlCcJuYdenddlGHXHfyfmyn5DYNbJyyvRFPz
+	 30ZHljDXjQukn40ov0NlpHSzqGmaurmZmPrItKvzgF0wQJNFm/W4csybmnQcWyy7VdJ98
+	 baYmGfO53tzboAvRvgmH4AH77pEjo07Xzu/NDUpmHTwhtd7CSq5Iucf+xmqIB1pd7MiJ/
+	 OW42BqHOeKGVnA47ud5mDwEROGJ8SoP2ZjLY49rEfUipXU1kmj8uMvEIiznoze/RBOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796615251;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/piGsG4YsjQ5WzEVjO/xNYtKwpXb+ddjDa7vbR6yxsU=;
-	b=W0+ysJDo1oOVBadTwH/8E9L6Hi58GWzeECzJD0IzW6K93FjvEYuvLlkqaZP3Ds7Xkq7J
-	 HmjxTSFHHSn0BLcMzXzjdgBiCu/6Chp/ZtQC3I3mVr8JHjOp6EMR9tuuaMwIotqXWv36m
-	 1QcmEKbkXwGPJM9SkXbhtuhZVuHH3vXTn1A1Ezfe7veSxkCCAsNU+Tkcjbaz7yiuCqYTV
-	 hJoOisOZ1K4j46UGKhwkqFvXyIK6xAt3KfooE8upyyfuMfm1TwzH3/A0e3zMOy+dlkwuJ
-	 gnPsl/kgds4KpoTWcxNf1cZfnZtTvxr2OE6uUsvvcrHblR37PQ8u7iPUdO8XcdQpB1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796615263;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KyQQtUkcF8QLjqCHBFTj+xdN+9aCAj/KZmF0+U5Epxk=;
+	b=41FmwSfHm2ofcbNjAzhED04xLmgmBPMK3h3F0/Jxgd4zSt1kcQACZBESupDJk8BeOpVX
+	 LCLxZkJt+cYJ1equ85Irq9h/uhFbY8HJh2PdNkAoH/jcv5lDziHI1ko/5vIVURWCVc/E6
+	 RwUjL7UBhISQabs3ibARPxPUea18h05uuUK/lQoY0FdJFx7nxU5V30GJURDIl+dWoq31v
+	 UVflSqxtCV4U58dxbXWMl9YWVLl1eyEjZkpzJvqAsEmRZbcdeFBpo/oODz4rsl+loRKFI
+	 bmyXGmPFJcjaxAyPPEdzD777Ix8h6zpToIB/2bAuW6PYLU2EBzV8V5wAjg9KL2NOUqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RNgj8GJy;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSAgdSGm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63D4606A332
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 03:47:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E63D4606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8661606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 03:47:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RNgj8GJy
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f07a960666so28428245ad.1
-        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 19:47:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796615250; x=1797220050; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/piGsG4YsjQ5WzEVjO/xNYtKwpXb+ddjDa7vbR6yxsU=;
-        b=RNgj8GJyajdJG+ZqbxRuALeLXC1MqdCUPRtxBfxYVECmrxeeEGsmk5o2z+/28MMDjS
-         XQfgr/bmnLUSJ8Y52Si9OX2VPniGNOqHIUwSlUaD0P1OMUSHWhINUyqFCSCkZisE1UvI
-         TwM5Psa1HY8cOCaYCD9xyUs6IVg7uq4BJZbEkIcVKBsM0jJEzrdD02Sdms3h5Ok1y6f7
-         yBxgoU49SKEmaAAhAvgcRLSeU361P0o/ET8KuUvcLlYwFt/Lo1u6mHpmt8NGzmwXyQFp
-         v+MqNqGgJP76lyTmc0NzVw73md8irWxRTva+CKffuDP6kjPPJhqaCk606TcZ6BUq8VAa
-         rSdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796615250; x=1797220050;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/piGsG4YsjQ5WzEVjO/xNYtKwpXb+ddjDa7vbR6yxsU=;
-        b=gVB1irDrKAr2IocCvZgdcrfOG5XGWg9MFB58kU8Ae1X8X5JzFG9TBbZ9GhPEMmV3Fr
-         RPR9awM6Dkt6WBXhx4qBete/8ZoVBTN1o0LqQkJClBwPcz2nA21d+pLcEOOMTZbS+DBA
-         eT0Uppm4UbRd5S5ObMYMjjc8NS6VO7hqdsr0YTKIfatfms7xHc2JvxQIvSDbnS7IGq5o
-         aclOdfCzPtop4ArGaA0UP2K0sf9B87U2pTnFhicC71WD0bIbocXVsO726LmZth81UAx5
-         angKOD/3pvgKucK4Aclr/+Z/qMy6XlfgXuwJBMrs3KQCkcykEENoZjgEA+YtgvHcRazS
-         gqcg==
-X-Forwarded-Encrypted: i=1; AL+hErE7btsoMtZJNpulH1L1RgQYz7KvkOTUKThdeG4QfuO7S1Omu3Zp3tcrDFBnPifqr+sDBrGnlZjcc5K+@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkjoXrzfNW2DcehBn9Y6YbbpO135P+9ZrhqMStE1AwpocuUkBe
-	A3mUOOB1K1MVobhOoZuO2u/gA4Dfdz68b4zM/MlkcgnZgyHuUfIEQd3E
-X-Gm-Gg: AZFdTZd+zsVhhurFVJaTW5nkUp2x+Xkk3GywtM7epo3yLgdedIdf/krEaoeOdLxHDPS
-	y5zlsI1sqxyEG/Ui+GKtgYFEQlaZd04OdiOIzHji5JHij7dOI5bSrCpj3ZiQ1ZJRc/NWzd9Xy+K
-	mmI1VqO3FOTu2tjqaNjJQUGK0LqnspF3sWx3O0z4ntncekZL12RFRSZVskHA+2vxzpMm8PTyUjY
-	I1N2rzeYu6nDqc2+MytXbFyvlvOYbW9RfIgyhHeBN7JLDTb492zHGHXKxnXQVQZFQyGH7oXydoG
-	a91FEs3T3BtHwFjofPsuErXkps/f0iqamq82JkDkRXd5TAwklzGxxBa0PhqIYI5KhaKxRXEQcGE
-	1SbyMkNhNTgTJJNJ9jhVxYEmIV2KliKsQCjTSy3jCl6zdj617iixLxJgBOKZWIGpNxsXWr/pPwx
-	U6ECuYFb5hqL2RybyQgU034jXEIYnfi/gulyjNdNAs4c9ZASCc7NEWhK/j4Sv2NI2JzW4HpS80x
-	2oEiSUV3VVvzLtpvt/xFUxOQiqcyYNX+LTyQWl6jJF86hnmDjMEc1yvyttR1e8KgRUtbjCGaTNO
-	GOIVbCEm+nDZuQElf9Cqd/4=
-X-Received: by 2002:a17:903:2f87:b0:2ef:d82a:e148 with SMTP id d9443c01a7336-2f1ba1aa4e5mr92177865ad.41.1796615250055;
-        Sun, 06 Dec 2026 19:47:30 -0800 (PST)
-Received: from m3pro ([192.227.246.212])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c0f1sm41950515ad.30.2026.12.06.19.47.26
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 19:47:29 -0800 (PST)
-From: Harry Bit <idleassetsd@gmail.com>
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: soc@kernel.org,
-	Olof Johansson <olof@lixom.net>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/9] arm64: phytium: add minimal PE2204 SoC and Phytium Pi V2.1 support
-Date: Mon,  7 Dec 2026 11:47:24 +0800
-Message-ID: <20261207034724.50646-1-idleassetsd@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261207023019.29732-1-idleassetsd@gmail.com>
-References: <20261204005905.29740-1-idleassetsd@gmail.com> <0791f7d3-67d7-4146-8f05-b70a7ece1a7f@app.fastmail.com> <20261204155938.29156-1-idleassetsd@gmail.com> <ad074052-c482-4dab-9fa8-fcbec73de1a5@app.fastmail.com> <20261207023019.29732-1-idleassetsd@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSAgdSGm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8523B1F0093B;
+	Mon,  7 Dec 2026 03:47:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796615262;
+	bh=KyQQtUkcF8QLjqCHBFTj+xdN+9aCAj/KZmF0+U5Epxk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nSAgdSGmLi88VCKKet+nQNnVKFcSeSegfh9TZUTkK8p3dxUG0uo02NWNaF6t+s9mh
+	 eK1dN4qX/guWWjfm0hxSTWRliDQZqozITURb0g6JeLIQzfvBZaLIIfaRajpXp87p3+
+	 CkLZjAEoTkJ343QGqUkmjizAfsgrOIZ8TBuDEgA3xr2jtJC/gMRn3nd3qQk3nEEeOh
+	 GJ1pEuqDZ3bS/JhGKg0a7LhNeOvUcAplwdAOeBz4228fcCb4BCG5ebYvXQ3c31VCqh
+	 CJOIEtyiYJjbAOFO3Kg4FMJKlxsFtNuqfa0Ft20wm1PHFnjhunAze9+vWurK5SPUau
+	 4Pi1g0r9ekKEQ==
+Date: Mon, 7 Dec 2026 04:47:38 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Paul Cercueil <paul.cercueil@bootlin.com>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Sunil Kovvuri Goutham <sgoutham@marvell.com>, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	gregory.clement@bootlin.com, maxime.chevallier@bootlin.com, thomas.richard@bootlin.com, 
+	George Cherian <gcherian@marvell.com>, Sujeet Baranwal <sbaranwal@marvell.com>
+Subject: Re: [PATCH v6 2/2] mailbox: marvell-mhu: add Marvell MHU driver
+Message-ID: <20261207-peach-penguin-of-triumph-0afcbf@quoll>
+References: <20261203161314.150563-1-paul.cercueil@bootlin.com>
+ <20261203161314.150563-2-paul.cercueil@bootlin.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,22 +61,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261203161314.150563-2-paul.cercueil@bootlin.com>
 
-Hi Arnd,
+On Thu, Dec 03, 2026 at 05:13:14PM +0100, Paul Cercueil wrote:
+> v2:
+>  - Add Kconfig dependency on PCI
+>  - Order includes properly
+>  - Remove duplicated macros
+>  - Pass a pointer to the "mhu" variable to mrvl_mhu_setup_irq(), instead
+>    of getting it from drvdata. Then we don't even need to set drvdata.
+>  - Use devm functions unconditionally. This fixes an issue where
+>    pci_free_irq_vectors() was called while IRQs were still in place.
+>    It also allows to drop mrvl_mhu_remove().
+>  - Use pcim_iomap_region() instead of pcim_request_region() +
+>    pcim_iomap().
+>  - Enable IRQ in .startup(), disable it in .shutdown().
+>  - ACK the IRQ after calling mbox_chan_received_data()
+>  - Fix register used for polling TX done
+>  - Clean up macros
+> ---
+>  MAINTAINERS                   |   1 +
+>  drivers/mailbox/Kconfig       |  11 ++
+>  drivers/mailbox/Makefile      |   2 +
+>  drivers/mailbox/marvell_mhu.c | 237 ++++++++++++++++++++++++++++++++++
+>  4 files changed, 251 insertions(+)
+>  create mode 100644 drivers/mailbox/marvell_mhu.c
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 8f6f98acc8fc..06c49bef8390 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -15830,6 +15830,7 @@ M:	Sujeet Baranwal <sbaranwal@marvell.com>
+>  M:	George Cherian <gcherian@marvell.com>
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+> +F:	drivers/mailbox/marvell_mhu.c
 
-Following up after Ms. Zhang spoke with her management in Phytium's
-Embedded Software Department today:
+You nominated other people as maintainers, so please get their Acks on
+this that they have capacity/time to maintain the driver.
 
-They confirmed that Phytium's embedded team focuses strictly on LTS
-kernel releases for industrial stability, and will not be participating
-in or officially endorsing mainline upstreaming for PE2204.
+>  
+>  MARVELL MV643XX ETHERNET DRIVER
+>  M:	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
+> diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
+> index ab869769e278..62744399cdb8 100644
+> --- a/drivers/mailbox/Kconfig
+> +++ b/drivers/mailbox/Kconfig
+> @@ -195,6 +195,17 @@ config MAILBOX_TEST
+>  	  Test client to help with testing new Controller driver
+>  	  implementations.
+>  
+> +config MARVELL_MHU
+> +	tristate "Marvell Message Handling Unit"
+> +	depends on (ARM64 || COMPILE_TEST) && 64BIT
 
-To keep expectations clear: this series is an independent community
-effort maintained by me personally, based solely on publicly available
-information, board testing, and Phytium's publicly released GPLv2
-sources (with original copyright notices preserved). I will continue
-driving and maintaining mainline PE2204 support independently.
+ARM64 || (COMPILE_TEST && 64BIT)
+
+The other way is confusing... but what exactly is needed here from
+64-bit for compile test?
+
 
 Best regards,
-Harry Bit
+Krzysztof
+
