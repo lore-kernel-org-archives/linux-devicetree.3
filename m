@@ -1,82 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633921;
-	b=BOj2qYwtfU8XAkXCWx/BBS/14n9b85y7nvSCld85TMyfAmX4dOcO3v1VcrcYqLyPNHOh
-	 HOo8mt+OsQh5qeem1NhAfAVKB2Fo1t1X1V7mKgPPzb2uglgl1G0Kxoa0ZeEL2AJUf4nFV
-	 4C1moCRZDzYdD/SaCWR7ZpkdoIH2ilWWzh9vDfrUNfNUBC0Wy9WVMk0fpQgshZArPYH47
-	 dZxCjb2OcuBVUfu3xcPZVgJ16Vb54oLSMz+ALbN5lYTi2bEVKibJFn2Xbc8VDEbScIFnM
-	 jIRcVIdZNhNpY8qYesIvP4jJhrGxqB/pXjNA9QWNnNXCm5ScDlzshn17Uqirg1vG/Yw==
+	t=1796633930;
+	b=ot1VO71XOdVcSigu/j7x5VTYSvCGEo+IPTXTO/PLkzCaEjuPE9q/s2saV+Gms9t+90uc
+	 /DtWLypMRIomfwOh+orZPv0w70lLji2xVO1hGXRf1INnBOSD6m3gWNhAVeu1bzK+1TwIY
+	 poV0fkvDIoNQBtdwuGAqx3ajn9SvUgdILHVuWm+l48xYZ2WvfLPuoASwyMQDDhiagLTa0
+	 0yWQdDZf9oxPqYXNyNinxSQf27qthzNIvOcYNnCsXS5BdpGAjcPwLiIMynW05Dk37ryq3
+	 NW8sh68Yi8rj8xp67takTqomVCH6ckMIc3aFfQkNUcH2ClcmJNTdS2U7G6WF32OZhlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633930;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-SNPS-Relay:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
 	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=EXrhAnvZZuNtdN3/f+pUo7dC06WsMEE4MIvyb4ZLVio=;
-	b=v6DfJwGYSDXlqBNyiZEp13FGRZXMOMxTHTra5K/SPcrbzBa21KPMYga1gyv2stklGzVs
-	 NyzHilKQ1xaAxYu0bBNQelYWC2i2SgxB027FKgE6IYs3A2QGDZ8l5GdpOBmtAe0TncmLk
-	 F4ZzV6L2o0z8gXTMZsZSmZZ04GJcg4tOFBroUoDZnrTK5QwBJDYeZwjIufXhrykI+s5Q1
-	 +KB9Ass3x/NR4gjOSi9XZibXXToEK9lppgyq+GhL+jxJF9h2R5zV4+T3JXGqduGjgPoJk
-	 rPfV67ONdU1UOWWkfw5oMqdXt8EyjhWQyIjJ9JnoI3XDvv/RdciSzx5npkmSQh6jXHg==
+	bh=spCL6CvrTOnYA25YX+oT1xZy+o1FHo6jVZWgthDFvzU=;
+	b=u7qpY/P7/rhJZBghc8NaXSnZ4i18BhyCCo9KCGsJsXfsztxejTkCGBqUxpgdYJn3eA07
+	 qPdTf7cebo2Y/0HBDknBsKXt9l/qC+jfKUDhOmlwm1M8SIWYT2RwwJbJPG4WPqJdA3L2f
+	 JJoDXzzegtHiYJ03h4MRYXYDAJOe9Bmn8pBGKNRgcjRlV93cLtA2MPF+J/2dUir2zY9KW
+	 dyAVyIqMTOjYRgUIljiNAlwgP1Z5Ap8Qr2PHelG5lXRj3DgWUNgETNRHpckomuRpcPdLx
+	 AkV2pKbfttisJCJWtkrSva+XMtQDkcaqu0aAvXUaX6EhVLjB/JMyMHi7mMDURIjmGXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=synopsys.com;
 	spf=pass smtp.mailfrom=synopsys.com;
-	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=CbUbo9EM;
-	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=koMHwrda;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=EzBJ8Xkc;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=h53jfhQk;
 	arc=none smtp.remote-ip=148.163.158.9
 Received: from mx0b-00230701.pphosted.com (mx0b-00230701.pphosted.com [148.163.158.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D07606A31D;
-	Mon,  7 Dec 2026 08:58:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62D07606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E7B606A31D;
+	Mon,  7 Dec 2026 08:58:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E7B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synopsys.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synopsys.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=CbUbo9EM;
-	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=koMHwrda
+	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=EzBJ8Xkc;
+	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=h53jfhQk
 Received: from pps.filterd (m0297265.ppops.net [127.0.0.1])
-	by mx0a-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76iHaV2401051;
-	Mon, 7 Dec 2026 00:58:35 -0800
+	by mx0a-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76iHTn2401054;
+	Mon, 7 Dec 2026 00:58:39 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pfptdkimsnps; bh=EXrhAnvZ
-	ZuNtdN3/f+pUo7dC06WsMEE4MIvyb4ZLVio=; b=CbUbo9EMjS3rO2jEuFtFAqw8
-	QlJd078DVWyyCFCsGPKyuCLyw2PwBYmrnv5coAT1da9mddHoomoX5RBzZTjdGjNJ
-	ufTkYeZwhAZZSoXHUDqYkZyee/+7WqnFtc9MyaUla6mNcrUJ+7XADetGXl7X/Qv7
-	q+b8Y2zvNlCMLK4/31c7eNfiSIuWYkecdXp6tbsI/mgejtTK9UIw/P3HlTye9irK
-	JLkQ5cZhrMWj/AB+ystZwNu6eqG5SkURIbDOBqq8lOAhabvyO0yg6Emr0Vfpc5Qt
-	uL6jLLRhmnrHAGFXC+014KDh/iF51jehQMKj6+/hKOQRb4QlQws70Irqd4I9GQ==
-Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.87.133])
-	by mx0a-00230701.pphosted.com (PPS) with ESMTPS id 4jcjdyqx21-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pfptdkimsnps;
+	 bh=spCL6CvrTOnYA25YX+oT1xZy+o1FHo6jVZWgthDFvzU=; b=EzBJ8XkcLqMA
+	+9pTmN1wyzToO7jgn/5eX6NsGm55Ak4nB+D31rtVgxT4WphAKnW0V8MELUqdli36
+	a3+ixatZNT8J2W6xK+Hc5c0pIaSXnJKQPkJQPphCuXUg2qlJ6DKlrHjhwiwtZRR1
+	7EuMG177MpPQrGxTl/rsg+veS1w7G2DFk0eRhcE62VkG/5QB+8zI9cppi1nyiysC
+	lKfXXNrKtSUA8ngEdvkORIJMicTMIG/S4UnYBEV4E5Ke7J4M1+HPQq1XqXvyVQKT
+	LzyvQUNpJ9G2+byTDLYrDy368crL7jLx4SstphAydPKAvn7ueOICDO4Do0uOtKwo
+	TtRhXnjsSA==
+Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.73.133])
+	by mx0a-00230701.pphosted.com (PPS) with ESMTPS id 4jcjdyqx2d-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 00:58:34 -0800 (PST)
+	Mon, 07 Dec 2026 00:58:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
-	t=1796633913; bh=uc3s2AZMq6I3r+Tkty0q+x2+2BBE5FXRtHc/6nOxEC4=;
+	t=1796633918; bh=VrsuMv2cg8RQg79waGnrJVhjnnmQOsB7IR+axwHskyI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=koMHwrdaGd9dRPsZW5O7/uc5wyu8I5gYsWBtLhlZ9SygzjQLzG91gxrABY7j1ZB7A
-	 CgQWZ/gMmXevm+k8OCVVjOdSB+PN2q+XRhGuhhZQQ+0klWkuCaBWklCyGdNglVCOfT
-	 jhX3uA9YAFRzSa5SenHgxDLhNSkycGoO3NYw19XdOQnnsScUax9l6Yqwf7iqcTn13o
-	 qn/wa61N6zpbrGG80an8HfE9tLNBqM4Gh7+wo1DaAeV9+IMTchUubgd5hnh3fDnfWI
-	 pLoI0F7DZjDUrAtyNaVjACqXWcKz21sL4tDxthqIzuLJUw6vB/xPae76ptOXQlHzP2
-	 zbTgGlY3UtmvQ==
+	b=h53jfhQk4Gc5Yaa29w4wjKUlBfiwomaLlvm3p6m3m2fQ74NJSZ2SD5W6ACcAkMSrg
+	 9FSDg2PyR/Q1zVqT7E07z+Dgs64bCSXtNG2h3zuzxL0s+xZWtWGmX/6Os1Jg+9e6vu
+	 r3Iu9GtYQcuCVuEA1OKaHNO+lsmIF1RmO6/7IjNlZj4BZ/qF3g/e9Jnup4MjKxRkBD
+	 g5uTwHmilpEC/3z8qjQrbIv8HhDAEjqLJPgCOHT4zDozSz+DFnQ/DITNUKFpWQCWn7
+	 E2Y9qiLVoNFw4w1Bhl4WxLRacirtf3QVvvY1pji69fzyhwRc5eSuo16UmIUgYvLHvd
+	 QUXwfhzxI+hpQ==
 Received: from mailhost.synopsys.com (eudc-mailhost1.synopsys.com [10.213.161.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
 	 client-signature RSA-PSS (2048 bits))
 	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
-	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id 3CA164015C;
-	Mon,  7 Dec 2026 08:58:33 +0000 (UTC)
+	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id F2719401AF;
+	Mon,  7 Dec 2026 08:58:37 +0000 (UTC)
 Received: from prakriti-VM.internal.synopsys.com (unknown [10.150.13.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(Client did not present a certificate)
-	by mailhost.synopsys.com (Postfix) with ESMTPSA id C839AC16E3;
-	Mon,  7 Dec 2026 08:57:42 +0000 (UTC)
+	by mailhost.synopsys.com (Postfix) with ESMTPSA id 4039FC17B2;
+	Mon,  7 Dec 2026 08:58:32 +0000 (UTC)
 X-SNPS-Relay: synopsys.com
 From: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
 To: Mark Brown <broonie@kernel.org>
@@ -87,9 +88,9 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
         Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
         Nelson.Costa@synopsys.com, Jose.Abreu@synopsys.com,
         Prakriti Sharma <Prakriti.Sharma@synopsys.com>
-Subject: [PATCH v3 1/5] spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC SSI v2.02a controller
-Date: Mon,  7 Dec 2026 14:27:24 +0530
-Message-Id: <20261207085728.190151-2-prakriti@synopsys.com>
+Subject: [PATCH v3 2/5] spi: dw-g2: Add support for Synopsys DWC SSI v2.02a controller
+Date: Mon,  7 Dec 2026 14:27:25 +0530
+Message-Id: <20261207085728.190151-3-prakriti@synopsys.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207085728.190151-1-prakriti@synopsys.com>
 References: <20261207085728.190151-1-prakriti@synopsys.com>
@@ -102,26 +103,27 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: paspjz_3CCjnon5R1akbuf6vPAFGwJcv
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfXw6iu3FiX9Lwk
- Epj5+vFZGPS9GVkYTLXJQo218uSt4ojKJjez1sSB+qP8GdGRMPgP5CripBOxpoj1W1SZcTq6kuj
- BY2VAuM6iamKpOwxR9FC3bv6kcgpOj0=
-X-Authority-Analysis: v=2.4 cv=d7VgWhjE c=1 sm=1 tr=0 ts=6b16753a cx=c_pps
- a=t4gDRyhI9k+KZ5gXRQysFQ==:117 a=t4gDRyhI9k+KZ5gXRQysFQ==:17
- a=pUM-KoujPXoA:10 a=qPHU084jO2kA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=tU_645BZ7FZt8VqRJtHG:22 a=-4-sGo8i1FcW4KD7_GeR:22 a=gEfo2CItAAAA:8
- a=jIQo8A4GAAAA:8 a=VwQbUJbxAAAA:8 a=lpjUae6zdquEEnu1D4EA:9
- a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfX8blh83dZVAFV
- DHzQjWIgyVU9jJ+tweXuiDwpIdG6vy1pgfKfoLqsmAtBcLPPwuCKjPT2YL2fgfuqJOWpnhPYBti
- d3IOHG+I3tAnna+1XtFMs6knoYu46qlTi3NIgXHbOrpxLgBMUKTdwF0mbXj1tSiR9iSRrvFclDm
- y6uJjc9FhY2zd4Dkl+uZec2QLwnQ08M26Vll6e7zEzeln7Kb4JkxtrKOsNJde3b4r234ihqP4kg
- TyAewspGdhkegb2aKiUjxcHJKi1o3sPfnU3GcW7UkqMI6H+D6Lv/1zWfuNwMUNGuPG4RwZKyRMm
- Fn825j+g2ZKLELJCG68/BlD6lvyzr+mI+DXbxrhOXwnUwAwq3U4ZBWXsHEXQIkJNjBZY9CsqTKX
- N+d5eooIgNJV05JsHfPmu5bC8l4M9usubrgCNa+3SgrvJgUVD1O+pVPoIahfavatjNwmnHN8DVx
- 84zpcDVCeZwixilhUcg==
-X-Proofpoint-ORIG-GUID: paspjz_3CCjnon5R1akbuf6vPAFGwJcv
+X-Proofpoint-GUID: X6PnxIW_54fSB7iZd0uZBAdpxlRXO9M7
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfX69VzjM99fHhZ
+ 5Qv6vjAAJVgbNOY2vPSp2o6uHh55Yh2C/wdb7dhZhc3s47I3s/gw6RhEEnmmgwY8oko4An29NPU
+ hdlT+keC05BNN3Jf1zEIMyp3LsQ3dgI=
+X-Authority-Analysis: v=2.4 cv=d7VgWhjE c=1 sm=1 tr=0 ts=6b16753f cx=c_pps
+ a=8EbXvwLXkpGsT4ql/pYRAw==:117 a=8EbXvwLXkpGsT4ql/pYRAw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=qPHU084jO2kA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=tU_645BZ7FZt8VqRJtHG:22 a=-4-sGo8i1FcW4KD7_GeR:22
+ a=jIQo8A4GAAAA:8 a=VwQbUJbxAAAA:8 a=s0Sj7VfJFvtsWpR_60sA:9
+ a=eAKp8MiNRks0SKpC:21 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfXxDtiiP+vWyj/
+ n2hPc9ifXivHWGvQ3IoePFdVcRbubh5GmT7tN0Le6WePHLzIwJ/Wf8NAXTM9K31FuYrnuTeBBFO
+ dVUM7WZ8Kd5y/GZ2KihxyU5iHHrUhM2+hP/S7J97ei/e+K74MXoH7s+tIH71uamWuktFXcSaiuU
+ p4XvkRTB0zfY14Eu/PqBazghJk89lYjElU0AvM+cjmp48K+3Xvh3fgwMjdwULDpPaDqtBQdEe1u
+ k1ZLvFXOxe6peYKc7PYacCp3xUHB3CElMZL+j1RlPUwq1FpAZ8HP86qIcevJOkbvRM0DOAArSSx
+ LPsPrVnoYb/28CRGxSAH4BGprZ6ZugjB2ao0SHmkPg6CvwChHZ4JHSw7UiBFkQN9w8iMXaOqlB+
+ ssgFiK+eX3NHLs5HWa83lzpIrvZ1r+OR49VYa0GMu3lxbJNiwvZPNLQvk/XvAT0P2TaplA+NSKS
+ tUvFlX/P422j+UI5TFg==
+X-Proofpoint-ORIG-GUID: X6PnxIW_54fSB7iZd0uZBAdpxlRXO9M7
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
@@ -132,186 +134,1645 @@ X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070025
 
-From: Siddhant Kumar <sidkumar@synopsys.com>
+Introduce a platform driver for the Synopsys DesignWare (DWC) SSI Gen2
+(v2.02a) MMIO SPI controller. This driver provides register access helpers,
+interrupt-driven transfer_one() support for standard SPI devices, and
+implements spi-mem command-only and short register (TR) operations.
 
-Add the Device Tree binding for the Synopsys DesignWare SSI Gen2
-(DWC_ssi v2.02a) SPI controller.
-
-The schema covers the MMIO register region, an optional second region
-for memory-mapped flash access, interrupt topology, clocks, chip selects,
-and DMA hooks.
+It enables standard and extended SPI and spi-mem functionality on modern
+platforms, allowing connection to SPI flash and other devices.
 
 Signed-off-by: Prakriti Sharma <prakriti@synopsys.com>
 Signed-off-by: Siddhant Kumar <sidkumar@synopsys.com>
 ---
- .../bindings/spi/snps,dwc-ssi-2.02a.yaml      | 142 ++++++++++++++++++
- MAINTAINERS                                   |   7 +
- 2 files changed, 149 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+ MAINTAINERS                  |   1 +
+ drivers/spi/Kconfig          |  21 +
+ drivers/spi/Makefile         |   3 +
+ drivers/spi/spi-dw-g2-core.c | 983 +++++++++++++++++++++++++++++++++++
+ drivers/spi/spi-dw-g2-mmio.c | 161 ++++++
+ drivers/spi/spi-dw-g2.h      | 400 ++++++++++++++
+ 6 files changed, 1569 insertions(+)
+ create mode 100644 drivers/spi/spi-dw-g2-core.c
+ create mode 100644 drivers/spi/spi-dw-g2-mmio.c
+ create mode 100644 drivers/spi/spi-dw-g2.h
 
-diff --git a/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
-new file mode 100644
-index 000000000000..2cc7d9f4b104
---- /dev/null
-+++ b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
-@@ -0,0 +1,142 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/spi/snps,dwc-ssi-2.02a.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Synopsys DesignWare SSI Gen2 SPI Controller
-+
-+maintainers:
-+  - Siddhant Kumar <sidkumar@synopsys.com>
-+  - Prakriti Sharma <prakriti@synopsys.com>
-+
-+description:
-+  The Synopsys DesignWare SSI Gen2 (DWC_ssi v2.02a) is an enhanced SPI
-+  controller featuring per-chip-select register banks, dedicated CS control,
-+  and support for Standard/Dual/Quad/Octal SPI modes with DDR capability.
-+
-+properties:
-+  compatible:
-+    oneOf:
-+      - items:
-+          - not: {}
-+            description: SoC-specific compatible
-+          - const: snps,dwc-ssi-2.02a
-+      - items:
-+          - const: snps,fpga-dwc-ssi-2.02a
-+          - const: snps,dwc-ssi-2.02a
-+
-+  reg:
-+    minItems: 1
-+    items:
-+      - description: SSI controller register space
-+      - description: XIP memory-mapped window for direct flash access
-+
-+  reg-names:
-+    minItems: 1
-+    items:
-+      - const: ssi_base
-+      - const: xip_mem
-+
-+  clocks:
-+    minItems: 1
-+    items:
-+      - description: SSI controller reference clock
-+      - description: APB interface clock
-+
-+  clock-names:
-+    minItems: 1
-+    items:
-+      - const: ssi_clk
-+      - const: pclk
-+
-+  interrupts:
-+    description:
-+      The DWC SSI Gen2 IP exposes per-source interrupt outputs alongside a
-+      combined ssi_intr. Provide either a single combined IRQ with no
-+      interrupt-names, or all four named lines in the order below.
-+    minItems: 1
-+    maxItems: 4
-+
-+  interrupt-names:
-+    items:
-+      - const: rxf
-+      - const: txe
-+      - const: txaf
-+      - const: wsf
-+
-+  resets:
-+    maxItems: 1
-+
-+  num-cs:
-+    minimum: 1
-+    maximum: 4
-+    description:
-+      Number of chip selects supported by the controller.
-+
-+  dmas:
-+    items:
-+      - description: TX DMA Channel
-+      - description: RX DMA Channel
-+
-+  dma-names:
-+    items:
-+      - const: tx
-+      - const: rx
-+
-+unevaluatedProperties: false
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - interrupts
-+  - "#address-cells"
-+  - "#size-cells"
-+
-+allOf:
-+  - $ref: spi-controller.yaml#
-+  - if:
-+      required:
-+        - interrupt-names
-+    then:
-+      properties:
-+        interrupts:
-+          minItems: 4
-+  - if:
-+      required:
-+        - reg-names
-+    then:
-+      properties:
-+        reg:
-+          minItems: 2
-+    else:
-+      properties:
-+        reg:
-+          maxItems: 1
-+
-+examples:
-+  - |
-+    spi@20100000 {
-+      compatible = "snps,fpga-dwc-ssi-2.02a", "snps,dwc-ssi-2.02a";
-+      reg = <0x20100000 0x1000>, <0x60000000 0x10000000>;
-+      reg-names = "ssi_base", "xip_mem";
-+      clocks = <&spi_clk>;
-+      clock-names = "ssi_clk";
-+      interrupts = <0 42 4>;
-+      #address-cells = <1>;
-+      #size-cells = <0>;
-+      num-cs = <2>;
-+      dmas = <&dma0 10>, <&dma0 11>;
-+      dma-names = "tx", "rx";
-+
-+      flash@0 {
-+        compatible = "jedec,spi-nor";
-+        reg = <0>;
-+        spi-max-frequency = <50000000>;
-+        spi-rx-bus-width = <4>;
-+        spi-tx-bus-width = <4>;
-+        rx-sample-delay-ns = <7>;
-+      };
-+    };
-+...
 diff --git a/MAINTAINERS b/MAINTAINERS
-index ce1b9e514e08..e68a4337a651 100644
+index e68a4337a651..90b358076e5c 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -27304,6 +27304,13 @@ S:	Supported
- F:	Documentation/admin-guide/perf/dwc_pcie_pmu.rst
- F:	drivers/perf/dwc_pcie_pmu.c
+@@ -27310,6 +27310,7 @@ M:	Siddhant Kumar <sidkumar@synopsys.com>
+ L:	linux-spi@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
++F:	drivers/spi/spi-dw-g2*
  
-+SYNOPSYS DESIGNWARE SSI GEN2 SPI DRIVER
-+M:	Prakriti Sharma <prakriti@synopsys.com>
-+M:	Siddhant Kumar <sidkumar@synopsys.com>
-+L:	linux-spi@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
-+
  SYNOPSYS HSDK RESET CONTROLLER DRIVER
  M:	Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>
- S:	Supported
+diff --git a/drivers/spi/Kconfig b/drivers/spi/Kconfig
+index a7b343d124a9..3c2a7ea543fd 100644
+--- a/drivers/spi/Kconfig
++++ b/drivers/spi/Kconfig
+@@ -381,6 +381,27 @@ config SPI_DESIGNWARE
+ 
+ if SPI_DESIGNWARE
+ 
++config SPI_DW_SSI_G2
++	tristate "Synopsys Designware SSI Gen2 controller"
++	depends on SPI_DESIGNWARE
++	help
++	  Synopsys DesignWare SSI Gen2 is a SPI controller that supports
++	  standard, dual, quad, and octal SPI modes. It provides high
++	  performance SPI communication using the spi-mem interface.
++	  Enable this option if you have a device with a DW SSI Gen2
++	  controller and want to access SPI flash memories.
++
++config SPI_DW_SSI_G2_MMIO
++	tristate "Memory-mapped io interface driver for DW SSI Gen2 core"
++	depends on HAS_IOMEM
++	depends on SPI_DW_SSI_G2
++	help
++	  Memory-mapped I/O interface driver for the Synopsys DesignWare
++	  SSI Gen2 SPI controller. Enable this for platforms that access
++	  the controller registers via memory-mapped I/O. This is the
++	  most common access method for SoC-integrated instances of the
++	  DW SSI Gen2 controller.
++
+ config SPI_DW_DMA
+ 	bool "DMA support for DW SPI controller"
+ 
+diff --git a/drivers/spi/Makefile b/drivers/spi/Makefile
+index b6ab37271555..f9c86827ebc2 100644
+--- a/drivers/spi/Makefile
++++ b/drivers/spi/Makefile
+@@ -57,6 +57,9 @@ spi-dw-y				:= spi-dw-core.o
+ spi-dw-$(CONFIG_SPI_DW_DMA)		+= spi-dw-dma.o
+ obj-$(CONFIG_SPI_DW_MMIO)		+= spi-dw-mmio.o
+ obj-$(CONFIG_SPI_DW_PCI)		+= spi-dw-pci.o
++obj-$(CONFIG_SPI_DW_SSI_G2)		+= spi-dw-g2.o
++spi-dw-g2-y				:= spi-dw-g2-core.o
++obj-$(CONFIG_SPI_DW_SSI_G2_MMIO)     	+= spi-dw-g2-mmio.o
+ obj-$(CONFIG_SPI_EP93XX)		+= spi-ep93xx.o
+ obj-$(CONFIG_SPI_FALCON)		+= spi-falcon.o
+ obj-$(CONFIG_SPI_FSI)			+= spi-fsi.o
+diff --git a/drivers/spi/spi-dw-g2-core.c b/drivers/spi/spi-dw-g2-core.c
+new file mode 100644
+index 000000000000..bda13e9c5e59
+--- /dev/null
++++ b/drivers/spi/spi-dw-g2-core.c
+@@ -0,0 +1,983 @@
++// SPDX-License-Identifier: GPL-2.0-only OR MIT
++
++#include <linux/ktime.h>
++#include <linux/module.h>
++#include <linux/kernel.h>
++#include <linux/platform_device.h>
++#include <linux/of.h>
++#include <linux/delay.h>
++#include <linux/bitfield.h>
++
++#include "spi-dw-g2.h"
++
++/**
++ * dw_spi_g2_baudr - Compute the BAUDR value for a target SCLK rate
++ * @dws: Driver state
++ * @speed: Target SPI clock frequency in Hz
++ *
++ * BAUDR is an even divisor of ssi_clk, except for 1 (passthrough).
++ *
++ * Return: BAUDR value, clamped to the hardware maximum
++ */
++static u32 dw_spi_g2_baudr(struct dw_spi_g2 *dws, u32 speed)
++{
++	u32 div;
++
++	if (!speed)
++		return DW_SPI_G2_MAX_BAUDR;
++
++	div = DIV_ROUND_UP(dws->clk_rate, speed);
++	if (div <= 1)
++		return 1;
++
++	return min(round_up(div, 2), DW_SPI_G2_MAX_BAUDR);
++}
++
++/**
++ * dw_spi_g2_setup - Configure baud rate for a specific SPI device
++ * @spi: SPI device being configured
++ *
++ * Called when a SPI device is added or its parameters change. Calculates
++ * and programs the baud rate divider for the device's requested speed.
++ *
++ * The baud rate register (BAUDR) uses an even divisor:
++ *   actual_speed = ssi_clk / BAUDR
++ *   BAUDR = 1 is a special case (passthrough, no division)
++ *   BAUDR must be even for values > 1
++ *
++ * Per-CS registers are written with the CS register block disabled
++ * (DEDICATED_CS_EN bit cleared) to ensure the write takes effect.
++ *
++ * Return: 0 on success, negative error code on failure
++ */
++int dw_spi_g2_setup(struct spi_device *spi)
++{
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(spi->controller);
++	u32 baud, speed, min_speed;
++
++	/* Get primary chip select (index 0 = first CS of this device) */
++	dws->cs = spi_get_chipselect(spi, 0);
++
++	/*
++	 * Calculate minimum achievable speed: slowest speed occurs at
++	 * maximum baud divisor (clk_rate / MAX_BAUDR).
++	 */
++	min_speed = DIV_ROUND_UP(dws->clk_rate, DW_SPI_G2_MAX_BAUDR);
++
++	/* Determine target speed (capped at controller maximum) */
++	speed = spi->max_speed_hz;
++	if (!speed || speed > dws->max_freq)
++		speed = dws->max_freq;
++
++	/*
++	 * Clamp speed to achievable range. If requested speed is below
++	 * hardware minimum, clamp to min_speed
++	 */
++	if (speed < min_speed) {
++		dev_warn_once(&spi->dev,
++			      "speed %u Hz below minimum %u Hz, clamping\n",
++			      speed, min_speed);
++		speed = min_speed;
++	}
++
++	baud = dw_spi_g2_baudr(dws, speed);
++
++	/* Write baud rate to per-CS register (with CS block disabled) */
++	dw_spi_g2_enable(dws, false);
++	dw_spi_g2_target_disable(dws, dws->cs);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_BAUDR(dws->cs), baud);
++
++	/* Configure RX sample delay for chip select */
++	if (dws->cs < DW_SPI_G2_MAX_CS) {
++		u32 rx_dly_ns;
++
++		if (device_property_read_u32(&spi->dev, "rx-sample-delay-ns",
++					     &rx_dly_ns))
++			rx_dly_ns = dws->def_rx_sample_dly_ns;
++
++		dws->rx_sample_dly[dws->cs] =
++			DIV_ROUND_CLOSEST(rx_dly_ns,
++					  NSEC_PER_SEC / dws->max_freq);
++
++		if (dws->rx_sample_dly[dws->cs] !=
++		    dws->cur_rx_sample_dly[dws->cs]) {
++			dw_spi_g2_writel(dws->regs,
++					 DW_SPI_G2_RX_SAMPLE_DELAY(dws->cs),
++					 dws->rx_sample_dly[dws->cs]);
++			dws->cur_rx_sample_dly[dws->cs] =
++				dws->rx_sample_dly[dws->cs];
++		}
++	}
++
++	dev_dbg(&spi->dev,
++		"setup: CS=%u mode=%u bpw=%u speed=%u baud=%u rx_dly=%u\n",
++		dws->cs, spi->mode, spi->bits_per_word, speed, baud,
++		dws->cs < DW_SPI_G2_MAX_CS ? dws->rx_sample_dly[dws->cs] : 0);
++
++	return 0;
++}
++
++/**
++ * dw_spi_g2_build_ctrlr0 - Build CTRLR0 register value
++ * @dws: Driver state
++ * @tmod: Transfer mode (TR=0, TO=1, RO=2, EEPROM=3)
++ * @frf: Frame format (Standard=0, Dual=1, Quad=2, Octal=3)
++ *
++ * Constructs the CTRLR0 register value with transfer mode, frame format,
++ * data frame size, and SPI mode (CPOL/CPHA) settings.
++ *
++ * Return: Constructed CTRLR0 register value
++ */
++static u32 dw_spi_g2_build_ctrlr0(struct dw_spi_g2 *dws, u8 tmod, u8 frf)
++{
++	u32 ctrlr0 = 0;
++	u8 dfs;
++
++	if (!dws->curr_spi) {
++		dev_err(dws->dev, "curr_spi not set\n");
++		return 0;
++	}
++
++	dfs = dws->curr_spi->bits_per_word ? dws->curr_spi->bits_per_word : 8;
++
++	/*
++	 * Validate data frame size (DFS).
++	 * Hardware supports 8, 16, and 32-bit transfers (DFS_ENCODE values 7, 15, 31).
++	 * Current spi-mem implementation uses 8-bit only (per Linux framework).
++	 * For 16/32-bit support via legacy transfer_one path, additional
++	 * FIFO handling logic would be required.
++	 */
++	if (dfs != (DW_SPI_G2_DFS_8BIT + 1) &&
++	    dfs != (DW_SPI_G2_DFS_16BIT + 1) &&
++	    dfs != (DW_SPI_G2_DFS_32BIT + 1)) {
++		dev_err(dws->dev, "Unsupported DFS: %u (must be 8, 16, or 32)\n",
++			dfs);
++		return 0;
++	}
++
++	/* Validate FRF compatibility with DFS */
++	if (frf != DW_SPI_G2_FRF_STANDARD && dfs != (DW_SPI_G2_DFS_8BIT + 1)) {
++		dev_err(dws->dev,
++			"Multi-line SPI modes require 8-bit transfers (dfs=%u frf=%u)\n",
++			dfs, frf);
++		return 0;
++	}
++
++	ctrlr0 |=
++	    FIELD_PREP(DW_SPI_G2_CTRLR0_DFS_MASK, DW_SPI_G2_DFS_ENCODE(dfs));
++	ctrlr0 |= FIELD_PREP(DW_SPI_G2_CTRLR0_TMOD_MASK, tmod);
++	ctrlr0 |= FIELD_PREP(DW_SPI_G2_CTRLR0_FRF_MASK, frf);
++
++	return ctrlr0;
++}
++
++static void dw_spi_g2_controller_reset(struct dw_spi_g2 *dws)
++{
++	int drain = 0;
++
++	dw_spi_g2_enable(dws, false);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SER, 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_IMR, 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_ICR, DW_SPI_G2_ICR_ALL);
++	dws->irq_xfer = false;
++
++	/* Drain any stale RX data left from previous transfers */
++	while (dw_spi_g2_readl(dws->regs, DW_SPI_G2_RXFLR) > 0 &&
++	       drain < dws->fifo_len) {
++		(void)dw_spi_g2_readl(dws->regs, DW_SPI_G2_DR0);
++		drain++;
++	}
++
++	/* Update RX sample delay for current CS if value differs. */
++	if (dws->cs < DW_SPI_G2_MAX_CS &&
++	    dws->rx_sample_dly[dws->cs] != dws->cur_rx_sample_dly[dws->cs]) {
++		dw_spi_g2_writel(dws->regs, DW_SPI_G2_RX_SAMPLE_DELAY(dws->cs),
++				 dws->rx_sample_dly[dws->cs]);
++		dws->cur_rx_sample_dly[dws->cs] = dws->rx_sample_dly[dws->cs];
++	}
++}
++
++/**
++ * dw_spi_g2_op_is_std_spi - True if @op is single-line SDR SPI
++ * @op: SPI memory operation
++ *
++ * reg_op() / cmd_only() program FRF_STANDARD and SPI_CTRLR0=0, so they
++ * must not claim Dual/Quad/Octal or DTR operations.
++ */
++static bool dw_spi_g2_op_is_std_spi(const struct spi_mem_op *op)
++{
++	if (op->cmd.dtr || op->addr.dtr || op->dummy.dtr || op->data.dtr)
++		return false;
++	if (op->cmd.buswidth > 1)
++		return false;
++	if (op->addr.nbytes && op->addr.buswidth > 1)
++		return false;
++	if (op->dummy.nbytes && op->dummy.buswidth > 1)
++		return false;
++	/* dirmap templates carry data.nbytes == 0, so key off the direction */
++	if (op->data.dir != SPI_MEM_NO_DATA && op->data.buswidth > 1)
++		return false;
++
++	return true;
++}
++
++/**
++ * dw_spi_g2_is_reg_op - Check if operation fits in TR (transmit-receive) mode
++ * @dws: Driver state (provides runtime fifo_len)
++ * @op: SPI memory operation
++ *
++ * Routes short standard-SPI ops through TR/TO FIFO mode when the total
++ * size fits the FIFO. Multi-wire / DTR ops must use the enhanced RO/TO
++ * paths so they are not mis-executed as 1-1-1.
++ *
++ * Limit is min(fifo_len, compile-time buffer size) to stay within both
++ * the hardware FIFO and the stack-allocated buffers in reg_op().
++ */
++static inline bool dw_spi_g2_is_reg_op(struct dw_spi_g2 *dws,
++				       const struct spi_mem_op *op)
++{
++	u32 total = op->cmd.nbytes + op->addr.nbytes +
++		    op->dummy.nbytes + op->data.nbytes;
++	u32 limit = min_t(u32, dws->fifo_len, DW_SPI_G2_REG_OP_BUF_SIZE);
++
++	return dw_spi_g2_op_is_std_spi(op) &&
++	       op->data.nbytes > 0 && total <= limit;
++}
++
++/**
++ * dw_spi_g2_xfer_timeout_us - Timeout for clocking a number of bytes
++ * @dws: Driver state
++ * @len: Number of bytes on the bus
++ *
++ * Twice the single-line bus time at the BAUDR programmed for the active
++ * chip select, plus a fixed slack for FIFO and scheduling latency.
++ *
++ * Return: Timeout in microseconds
++ */
++static u64 dw_spi_g2_xfer_timeout_us(struct dw_spi_g2 *dws, u32 len)
++{
++	u32 baud = dw_spi_g2_readl(dws->regs, DW_SPI_G2_BAUDR(dws->cs)) & 0xFFFF;
++	u32 hz = dws->clk_rate / max(baud, 1U);
++	u64 us;
++
++	if (!hz)
++		return DW_SPI_G2_TIMEOUT_US;
++
++	us = DIV_ROUND_UP_ULL((u64)len * BITS_PER_BYTE * USEC_PER_SEC, hz);
++
++	return 2 * us + DW_SPI_G2_XFER_SLACK_US;
++}
++
++/**
++ * dw_spi_g2_xfer_fifo - Polled FIFO transfer
++ * @dws: Driver state
++ * @tx_buf: TX buffer, or NULL to send zeros
++ * @tx_len: Number of bytes to transmit
++ * @rx_buf: RX buffer, or NULL to discard received bytes
++ * @rx_len: Number of bytes to receive
++ *
++ * Services the TX and RX FIFOs together so a full-duplex (TMOD=TR)
++ * transfer of any length works. When both directions are active, the
++ * number of frames in flight is bounded by the FIFO depth so the RX FIFO
++ * cannot overflow. The whole transfer has a single deadline derived from
++ * its length and the programmed bus speed.
++ *
++ * Return: 0 on success, -ETIMEDOUT on timeout
++ */
++static int dw_spi_g2_xfer_fifo(struct dw_spi_g2 *dws,
++			       const u8 *tx_buf, u32 tx_len,
++			       u8 *rx_buf, u32 rx_len)
++{
++	u32 tx_sent = 0;
++	u32 rx_got = 0;
++	ktime_t deadline;
++	u32 sr;
++
++	deadline = ktime_add_us(ktime_get(),
++				dw_spi_g2_xfer_timeout_us(dws,
++							  max(tx_len, rx_len)));
++
++	while (tx_sent < tx_len || rx_got < rx_len) {
++		sr = dw_spi_g2_readl(dws->regs, DW_SPI_G2_SR);
++
++		if (rx_got < rx_len && (sr & DW_SPI_G2_SR_RFNE)) {
++			u8 val = dw_spi_g2_readl(dws->regs, DW_SPI_G2_DR0);
++
++			if (rx_buf)
++				rx_buf[rx_got] = val;
++			rx_got++;
++			continue;
++		}
++
++		if (tx_sent < tx_len && (sr & DW_SPI_G2_SR_TFNF) &&
++		    (rx_got == rx_len || tx_sent - rx_got < dws->fifo_len)) {
++			dw_spi_g2_writel(dws->regs, DW_SPI_G2_DR0,
++					 tx_buf ? tx_buf[tx_sent] : 0);
++			tx_sent++;
++			continue;
++		}
++
++		if (ktime_after(ktime_get(), deadline)) {
++			dev_err(dws->dev,
++				"FIFO timeout: tx %u/%u rx %u/%u SR=0x%08x\n",
++				tx_sent, tx_len, rx_got, rx_len, sr);
++			return -ETIMEDOUT;
++		}
++		cpu_relax();
++	}
++
++	return dw_spi_g2_wait_idle(dws);
++}
++
++static u32 dw_spi_g2_irq_rx_max(struct dw_spi_g2 *dws)
++{
++	u32 rxflr = dw_spi_g2_readl(dws->regs, DW_SPI_G2_RXFLR);
++
++	return min(rxflr, dws->irq_rx_rem);
++}
++
++static u32 dw_spi_g2_irq_tx_max(struct dw_spi_g2 *dws)
++{
++	u32 txflr = dws->fifo_len - dw_spi_g2_readl(dws->regs, DW_SPI_G2_TXFLR);
++
++	return min(txflr, dws->irq_tx_rem);
++}
++
++static void dw_spi_g2_irq_reader(struct dw_spi_g2 *dws)
++{
++	u32 max = dw_spi_g2_irq_rx_max(dws);
++
++	while (max--) {
++		u32 idx = dws->irq_len - dws->irq_rx_rem;
++		u8 val = dw_spi_g2_readl(dws->regs, DW_SPI_G2_DR0);
++
++		if (dws->irq_rx)
++			dws->irq_rx[idx] = val;
++		dws->irq_rx_rem--;
++	}
++}
++
++static void dw_spi_g2_irq_writer(struct dw_spi_g2 *dws)
++{
++	u32 max = dw_spi_g2_irq_tx_max(dws);
++
++	while (max--) {
++		u32 tx_sent = dws->irq_len - dws->irq_tx_rem;
++		u32 rx_got = dws->irq_len - dws->irq_rx_rem;
++
++		if (dws->irq_rx_rem &&
++		    tx_sent - rx_got >= dws->fifo_len)
++			break;
++
++		dw_spi_g2_writel(dws->regs, DW_SPI_G2_DR0,
++				 dws->irq_tx ?
++				 dws->irq_tx[dws->irq_len - dws->irq_tx_rem] : 0);
++		dws->irq_tx_rem--;
++	}
++}
++
++static void dw_spi_g2_irq_finalize(struct dw_spi_g2 *dws, int status)
++{
++	struct spi_controller *ctlr = dws->ctlr;
++
++	dws->irq_xfer = false;
++	dw_spi_g2_mask_intr(dws, DW_SPI_G2_IMR_XFER_ERR);
++	dw_spi_g2_enable(dws, false);
++
++	if (status && ctlr->cur_msg)
++		ctlr->cur_msg->status = status;
++
++	spi_finalize_current_transfer(ctlr);
++}
++
++static void dw_spi_g2_irq_xfer_setup(struct dw_spi_g2 *dws)
++{
++	u32 level;
++
++	level = min_t(u32, dws->fifo_len / 2, dws->irq_len);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_TXFTLR, level);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_RXFTLR, level ? level - 1 : 0);
++}
++
++/**
++ * dw_spi_g2_fill_tx_buf - Serialize command/address/data into TX buffer
++ * @buf: Destination buffer
++ * @op: SPI memory operation
++ * @include_data: true to include data bytes, false for command+address only
++ *
++ * Builds a byte stream from a spi_mem_op structure:
++ *   [opcode bytes MSB..LSB] [address bytes MSB..LSB] [data bytes (optional)].
++ *
++ * Return: Total number of bytes written to buf
++ */
++static u32 dw_spi_g2_fill_tx_buf(u8 *buf, const struct spi_mem_op *op,
++				 bool include_data)
++{
++	u32 pos = 0;
++
++	/* Serialize multi-byte opcode (MSB first) */
++	for (u32 i = 0; i < op->cmd.nbytes; i++)
++		buf[pos++] =
++		    (op->cmd.opcode >> (8 * (op->cmd.nbytes - 1 - i))) & 0xff;
++
++	/* Serialize address (MSB first) */
++	for (u32 i = 0; i < op->addr.nbytes; i++)
++		buf[pos++] =
++		    (op->addr.val >> (8 * (op->addr.nbytes - 1 - i))) & 0xff;
++
++	/* Optionally append data bytes for write operations */
++	if (include_data && op->data.nbytes && op->data.dir == SPI_MEM_DATA_OUT) {
++		memcpy(&buf[pos], op->data.buf.out, op->data.nbytes);
++		pos += op->data.nbytes;
++	}
++
++	return pos;
++}
++
++/**
++ * dw_spi_g2_cmd_only_setup - Configure controller for command-only operation
++ * @dws: Driver state
++ * @op: SPI memory operation
++ *
++ * Configures TMOD=TO (transmit-only), standard SPI mode.
++ */
++static void dw_spi_g2_cmd_only_setup(struct dw_spi_g2 *dws,
++				     const struct spi_mem_op *op)
++{
++	u32 ctrlr0 = dw_spi_g2_build_ctrlr0(dws, DW_SPI_G2_CTRLR0_TMOD_TO,
++					    DW_SPI_G2_FRF_STANDARD);
++
++	dw_spi_g2_controller_reset(dws);
++	dw_spi_g2_target_disable(dws, dws->cs);
++
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR0(dws->cs), ctrlr0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR1(dws->cs), 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SPI_CTRLR0(dws->cs), 0);
++	dw_spi_g2_program_baudr(dws, dw_spi_g2_op_freq(dws, op));
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_TXFTLR, 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_RXFTLR, 0);
++}
++
++/**
++ * dw_spi_g2_cmd_only - Execute command-only operation
++ * @dws: Driver state
++ * @op: SPI memory operation
++ *
++ * Sends a command with optional address but no data payload.
++ *
++ * Return: 0 on success, negative error code on failure
++ */
++static int dw_spi_g2_cmd_only(struct dw_spi_g2 *dws,
++			      const struct spi_mem_op *op)
++{
++	u8 buf[16];
++	u32 len;
++	u32 i;
++	int ret;
++
++	dev_dbg(dws->dev, "cmd_only: cmd=0x%02x addr=0x%llx\n",
++		op->cmd.opcode, op->addr.val);
++
++	dw_spi_g2_cmd_only_setup(dws, op);
++
++	len = dw_spi_g2_fill_tx_buf(buf, op, false);
++
++	dw_spi_g2_target_enable(dws, dws->cs);
++	dw_spi_g2_enable(dws, true);
++
++	for (i = 0; i < len; i++)
++		dw_spi_g2_writel(dws->regs, DW_SPI_G2_DR0, buf[i]);
++
++	dw_spi_g2_cs_assert(dws, dws->cs);
++	ret = dw_spi_g2_wait_idle(dws);
++
++	dw_spi_g2_transfer_end(dws);
++	dw_spi_g2_controller_reset(dws);
++
++	return ret;
++}
++
++static void dw_spi_g2_reg_op_setup(struct dw_spi_g2 *dws,
++				   const struct spi_mem_op *op)
++{
++	u8 tmod;
++	u32 ctrlr0;
++
++	dw_spi_g2_controller_reset(dws);
++	dw_spi_g2_target_disable(dws, dws->cs);
++
++	if (op->data.dir == SPI_MEM_DATA_IN) {
++		tmod = DW_SPI_G2_CTRLR0_TMOD_TR;
++		dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR1(dws->cs), 0);
++	} else {
++		tmod = DW_SPI_G2_CTRLR0_TMOD_TO;
++		dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR1(dws->cs), 0);
++	}
++
++	ctrlr0 = dw_spi_g2_build_ctrlr0(dws, tmod, DW_SPI_G2_FRF_STANDARD);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR0(dws->cs), ctrlr0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SPI_CTRLR0(dws->cs), 0);
++	dw_spi_g2_program_baudr(dws, dw_spi_g2_op_freq(dws, op));
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_TXFTLR, 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_RXFTLR, 0);
++}
++
++static int dw_spi_g2_reg_op(struct dw_spi_g2 *dws, const struct spi_mem_op *op)
++{
++	u8 buf[DW_SPI_G2_REG_OP_BUF_SIZE];
++	u32 len = 0;
++	u32 echo_bytes;
++	u32 i;
++	int ret;
++
++	if (op->cmd.nbytes + op->addr.nbytes + op->dummy.nbytes +
++	    op->data.nbytes > sizeof(buf)) {
++		dev_err(dws->dev, "reg_op transfer too large: cmd=%u addr=%u dummy=%u data=%u\n",
++			op->cmd.nbytes, op->addr.nbytes, op->dummy.nbytes,
++			op->data.nbytes);
++		return -EINVAL;
++	}
++
++	dev_dbg(dws->dev, "reg_op: cmd=0x%02x dir=%d data_len=%u\n",
++		op->cmd.opcode, op->data.dir, op->data.nbytes);
++
++	/*
++	 * Standard-SPI byte stream only (gated by is_reg_op). Use
++	 * fill_tx_buf() so multi-byte opcodes are not truncated.
++	 */
++	if (op->data.dir == SPI_MEM_DATA_OUT) {
++		if (!op->data.buf.out) {
++			dev_err(dws->dev, "TX buffer is NULL\n");
++			return -EINVAL;
++		}
++		len = dw_spi_g2_fill_tx_buf(buf, op, false);
++		if (op->dummy.nbytes) {
++			memset(&buf[len], 0x00, op->dummy.nbytes);
++			len += op->dummy.nbytes;
++		}
++		memcpy(&buf[len], op->data.buf.out, op->data.nbytes);
++		len += op->data.nbytes;
++	} else {
++		if (!op->data.buf.in) {
++			dev_err(dws->dev, "RX buffer is NULL\n");
++			return -EINVAL;
++		}
++		len = dw_spi_g2_fill_tx_buf(buf, op, false);
++		memset(&buf[len], 0x00, op->dummy.nbytes + op->data.nbytes);
++		len += op->dummy.nbytes + op->data.nbytes;
++	}
++
++	echo_bytes = op->cmd.nbytes + op->addr.nbytes + op->dummy.nbytes;
++
++	dw_spi_g2_reg_op_setup(dws, op);
++
++	dw_spi_g2_target_enable(dws, dws->cs);
++	dw_spi_g2_enable(dws, true);
++
++	/* dw_spi_g2_is_reg_op() guarantees the whole stream fits the FIFO */
++	for (i = 0; i < len; i++)
++		dw_spi_g2_writel(dws->regs, DW_SPI_G2_DR0, buf[i]);
++
++	dw_spi_g2_cs_assert(dws, dws->cs);
++
++	if (op->data.dir == SPI_MEM_DATA_IN) {
++		/* TMOD=TR returns one byte per byte sent */
++		ret = dw_spi_g2_xfer_fifo(dws, NULL, 0, buf, len);
++		if (!ret)
++			memcpy(op->data.buf.in, &buf[echo_bytes],
++			       op->data.nbytes);
++	} else {
++		ret = dw_spi_g2_wait_idle(dws);
++	}
++
++	dw_spi_g2_transfer_end(dws);
++	dw_spi_g2_controller_reset(dws);
++
++	return ret;
++}
++
++/**
++ * dw_spi_g2_op_freq - Choose the SPI clock frequency for a given op
++ * @dws: Driver state
++ * @op: SPI memory operation
++ *
++ * Prefer op->max_freq. If unset, fall back to the target device's
++ * spi-max-frequency and clamp to that cap.
++ *
++ * Return: Frequency in Hz to program into BAUDR.
++ */
++u32 dw_spi_g2_op_freq(struct dw_spi_g2 *dws,
++		      const struct spi_mem_op *op)
++{
++	u32 f = op->max_freq;
++	u32 cap = dws->curr_spi ? dws->curr_spi->max_speed_hz : 0;
++
++	if (!f) {
++		if (cap)
++			f = cap;
++		else if (dws->max_freq)
++			f = dws->max_freq;
++	}
++
++	if (cap && f > cap)
++		f = cap;
++
++	return f;
++}
++
++/**
++ * dw_spi_g2_program_baudr - Program per-CS BAUDR for a given target freq
++ * @dws: Driver state
++ * @freq: Target SPI clock frequency in Hz
++ *
++ * SCKDV must be even (or 1 for passthrough). Must be called with SSI
++ * disabled. If @freq is 0, fall back to a conservative fraction of the
++ * controller clock. No-op if no valid frequency is available or the
++ * active CS is out of range.
++ */
++void dw_spi_g2_program_baudr(struct dw_spi_g2 *dws, u32 freq)
++{
++	if (dws->cs >= DW_SPI_G2_MAX_CS)
++		return;
++
++	if (!freq) {
++		if (dws->curr_spi && dws->curr_spi->max_speed_hz)
++			freq = dws->curr_spi->max_speed_hz;
++		else
++			freq = dws->max_freq;
++	}
++	if (!freq)
++		return;
++
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_BAUDR(dws->cs),
++			 dw_spi_g2_baudr(dws, freq));
++}
++
++static bool dw_spi_g2_supports_mem_ops(struct spi_mem *mem,
++				       const struct spi_mem_op *op)
++{
++	return spi_mem_default_supports_op(mem, op);
++}
++
++/*
++ * Controller capabilities advertised to the spi-mem core:
++ *   - .per_op_freq: BAUDR is reprogrammed at the start of every op, so
++ *     op->max_freq may differ from mem->spi->max_speed_hz.
++ *   - .no_cs_assertion: without clock stretching, the native chip select
++ *     de-asserts as soon as the TX FIFO drains, so CS cannot be held
++ *     across FIFO-sized chunks.
++ */
++static const struct spi_controller_mem_caps dw_spi_g2_mem_caps = {
++	.per_op_freq = true,
++	.no_cs_assertion = true,
++};
++
++int dw_spi_g2_adjust_mem_op_size(struct spi_mem *mem, struct spi_mem_op *op)
++{
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(mem->spi->controller);
++	u32 limit = DW_G2_MAX_CHUNK;
++
++	/*
++	 * Standard-SPI ops are sent by reg_op() as one TR/TO FIFO stream:
++	 * cmd + addr + dummy + data must fit the FIFO in a single fill.
++	 */
++	if (dw_spi_g2_op_is_std_spi(op)) {
++		u32 hdr = op->cmd.nbytes + op->addr.nbytes + op->dummy.nbytes;
++		u32 fifo = min_t(u32, dws->fifo_len, DW_SPI_G2_REG_OP_BUF_SIZE);
++
++		if (hdr >= fifo)
++			return -EINVAL;
++		limit = fifo - hdr;
++	}
++
++	if (op->data.nbytes)
++		op->data.nbytes = min_t(u32, op->data.nbytes, limit);
++
++	return 0;
++}
++
++static int dw_spi_g2_exec_mem_op(struct spi_mem *mem,
++				 const struct spi_mem_op *op)
++{
++	struct spi_device *spi = mem->spi;
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(spi->controller);
++
++	if (!op || !op->cmd.nbytes) {
++		dev_err(dws->dev, "Invalid operation: missing command\n");
++		return -EINVAL;
++	}
++
++	if (op->cmd.nbytes > 2) {
++		dev_err(dws->dev, "command length %u exceeds maximum 2 bytes\n",
++			op->cmd.nbytes);
++		return -EINVAL;
++	}
++
++	if (op->addr.nbytes &&
++	    op->addr.nbytes * 8U > DW_SPI_G2_ADDR_L_MAX_BITS) {
++		dev_err(dws->dev, "address length %u bytes (%u bits) exceeds max %u bits\n",
++			op->addr.nbytes, op->addr.nbytes * 8U, DW_SPI_G2_ADDR_L_MAX_BITS);
++		return -EINVAL;
++	}
++
++	if (op->data.nbytes > DW_G2_MAX_CHUNK) {
++		dev_err(dws->dev, "data length %u exceeds maximum %u\n",
++			op->data.nbytes, DW_G2_MAX_CHUNK);
++		return -EINVAL;
++	}
++
++	dws->cs = spi_get_chipselect(spi, 0);
++	dws->curr_spi = spi;
++
++	if (op->data.dir == SPI_MEM_NO_DATA) {
++		if (!dw_spi_g2_op_is_std_spi(op))
++			return -EOPNOTSUPP;
++		return dw_spi_g2_cmd_only(dws, op);
++	}
++
++	if (dw_spi_g2_is_reg_op(dws, op))
++		return dw_spi_g2_reg_op(dws, op);
++
++	/* Bulk transfers arrive in the indirect-read/write patch. */
++	return -EOPNOTSUPP;
++}
++
++static const struct spi_controller_mem_ops dw_spi_g2_mem_ops = {
++	.supports_op = dw_spi_g2_supports_mem_ops,
++	.adjust_op_size = dw_spi_g2_adjust_mem_op_size,
++	.exec_op = dw_spi_g2_exec_mem_op,
++};
++
++static u32 dw_spi_g2_detect_fifo_len(struct dw_spi_g2 *dws)
++{
++	u32 fifo;
++
++	for (fifo = 1; fifo < DW_SPI_G2_FIFO_LEN; fifo++) {
++		dw_spi_g2_writel(dws->regs, DW_SPI_G2_TXFTLR, fifo);
++		if (dw_spi_g2_readl(dws->regs, DW_SPI_G2_TXFTLR) != fifo)
++			break;
++	}
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_TXFTLR, 0);
++
++	return (fifo == 1) ? DW_SPI_G2_FIFO_LEN : fifo;
++}
++
++/**
++ * dw_spi_g2_set_cs - Drive the native chip select for a message
++ * @spi: SPI device
++ * @enable: Requested chip select line level
++ */
++static void dw_spi_g2_set_cs(struct spi_device *spi, bool enable)
++{
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(spi->controller);
++	bool cs_high = !!(spi->mode & SPI_CS_HIGH);
++
++	if (cs_high == enable)
++		dw_spi_g2_cs_assert(dws, spi_get_chipselect(spi, 0));
++	else
++		dw_spi_g2_cs_deassert(dws, spi_get_chipselect(spi, 0));
++}
++
++/**
++ * dw_spi_g2_transfer_one - Execute one transfer for a regular SPI device
++ * @ctlr: SPI controller
++ * @spi: SPI device
++ * @xfer: Transfer to execute
++ *
++ * IRQ-driven full-duplex (TMOD=TR) transfer in standard SPI mode, following
++ * the DesignWare Gen1 pattern (TXEI/RXFI, return 1, finalize from IRQ).
++ * spi-mem and indirect/XIP paths continue to use polled FIFO I/O.
++ *
++ * Return: 1 if the transfer is in progress, 0 if @xfer->len is zero,
++ * or a negative error code on setup failure
++ */
++static int dw_spi_g2_transfer_one(struct spi_controller *ctlr,
++				  struct spi_device *spi,
++				  struct spi_transfer *xfer)
++{
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(ctlr);
++	u32 ctrlr0;
++
++	if (!xfer->len)
++		return 0;
++
++	dws->cs = spi_get_chipselect(spi, 0);
++	dws->curr_spi = spi;
++
++	dws->irq_tx = xfer->tx_buf;
++	dws->irq_rx = xfer->rx_buf;
++	dws->irq_len = xfer->len;
++	dws->irq_tx_rem = xfer->len;
++	dws->irq_rx_rem = xfer->len;
++
++	ctrlr0 = dw_spi_g2_build_ctrlr0(dws, DW_SPI_G2_CTRLR0_TMOD_TR,
++					DW_SPI_G2_FRF_STANDARD);
++	if (spi->mode & SPI_CPOL)
++		ctrlr0 |= DW_SPI_G2_CTRLR0_SCPOL;
++	if (spi->mode & SPI_CPHA)
++		ctrlr0 |= DW_SPI_G2_CTRLR0_SCPHA;
++
++	dw_spi_g2_enable(dws, false);
++	dw_spi_g2_target_disable(dws, dws->cs);
++	dw_spi_g2_mask_intr(dws, DW_SPI_G2_IMR_XFER_ERR);
++
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR0(dws->cs), ctrlr0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR1(dws->cs), 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SPI_CTRLR0(dws->cs), 0);
++	/* BAUDR=1 is not allowed for standard SPI without INST_L/ADDR_L */
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_BAUDR(dws->cs),
++			 max(dw_spi_g2_baudr(dws, xfer->speed_hz), 2U));
++
++	dw_spi_g2_target_enable(dws, dws->cs);
++	dw_spi_g2_enable(dws, true);
++
++	dws->irq_xfer = true;
++
++	dw_spi_g2_irq_xfer_setup(dws);
++	dw_spi_g2_irq_writer(dws);
++	if (dws->irq_tx_rem)
++		dw_spi_g2_umask_intr(dws, DW_SPI_G2_IMR_XFER_ERR);
++	else
++		dw_spi_g2_umask_intr(dws, DW_SPI_G2_IMR_XFER_ERR &
++				     ~DW_SPI_G2_ISR_TXEI);
++
++	return 1;
++}
++
++/**
++ * dw_spi_g2_handle_err - Abort an in-flight transfer_one() transfer
++ * @ctlr: SPI controller
++ * @msg: Message that failed or timed out
++ *
++ * Masks the transfer interrupts and disables the controller so the IRQ
++ * handler no longer touches the caller's buffers.
++ */
++static void dw_spi_g2_handle_err(struct spi_controller *ctlr,
++				 struct spi_message *msg)
++{
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(ctlr);
++	unsigned long flags;
++
++	spin_lock_irqsave(&dws->irq_lock, flags);
++	dws->irq_xfer = false;
++	dw_spi_g2_mask_intr(dws, DW_SPI_G2_IMR_XFER_ERR);
++	dw_spi_g2_enable(dws, false);
++	spin_unlock_irqrestore(&dws->irq_lock, flags);
++}
++
++static irqreturn_t dw_spi_g2_irq_handle(struct dw_spi_g2 *dws)
++{
++	u32 isr, icr = 0;
++
++	isr = dw_spi_g2_readl(dws->regs, DW_SPI_G2_ISR);
++	if (!isr)
++		return IRQ_NONE;
++
++	if (isr & DW_SPI_G2_ISR_FIFO_ERR) {
++		if (dws->irq_xfer) {
++			icr = isr & DW_SPI_G2_ISR_FIFO_ERR;
++			dev_err_ratelimited(dws->dev,
++					    "FIFO error during transfer: ISR=0x%x\n",
++					    isr);
++			dw_spi_g2_writel(dws->regs, DW_SPI_G2_ICR, icr);
++			dw_spi_g2_irq_finalize(dws, -EIO);
++			return IRQ_HANDLED;
++		}
++
++		icr = isr & DW_SPI_G2_ISR_FIFO_ERR;
++		dev_warn_ratelimited(dws->dev,
++				     "FIFO error interrupt: ISR=0x%x\n", isr);
++		dw_spi_g2_writel(dws->regs, DW_SPI_G2_ICR, icr);
++		return IRQ_HANDLED;
++	}
++
++	if (!dws->irq_xfer)
++		return IRQ_NONE;
++
++	dw_spi_g2_irq_reader(dws);
++	if (!dws->irq_rx_rem) {
++		dw_spi_g2_irq_finalize(dws, 0);
++		return IRQ_HANDLED;
++	}
++
++	if (dws->irq_rx_rem <= dw_spi_g2_readl(dws->regs, DW_SPI_G2_RXFTLR))
++		dw_spi_g2_writel(dws->regs, DW_SPI_G2_RXFTLR, dws->irq_rx_rem - 1);
++
++	if (isr & DW_SPI_G2_ISR_TXEI) {
++		dw_spi_g2_irq_writer(dws);
++		if (!dws->irq_tx_rem)
++			dw_spi_g2_mask_intr(dws, DW_SPI_G2_ISR_TXEI);
++	}
++
++	return IRQ_HANDLED;
++}
++
++/**
++ * dw_spi_g2_irq - SPI controller interrupt handler
++ * @irq: IRQ number
++ * @dev_id: Driver state
++ *
++ * Services TXEI/RXFI while transfer_one() has a message in flight. When
++ * idle, only FIFO overflow/underflow sources are handled. Threshold events
++ * are cleared by FIFO service; error sources are acknowledged via ICR.
++ *
++ * Return: IRQ_HANDLED if an event was serviced, IRQ_NONE otherwise
++ */
++irqreturn_t dw_spi_g2_irq(int irq, void *dev_id)
++{
++	struct dw_spi_g2 *dws = dev_id;
++	irqreturn_t ret;
++
++	spin_lock(&dws->irq_lock);
++	ret = dw_spi_g2_irq_handle(dws);
++	spin_unlock(&dws->irq_lock);
++
++	return ret;
++}
++EXPORT_SYMBOL_NS_GPL(dw_spi_g2_irq, "SPI_DW_G2_CORE");
++
++int dw_spi_g2_init(struct dw_spi_g2 *dws)
++{
++	struct spi_controller *ctlr = dws->ctlr;
++	u8 cs;
++
++	dw_spi_g2_enable(dws, false);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SER, 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_DEDICATED_CS_EN, 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_IMR, 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_ICR, DW_SPI_G2_ICR_ALL);
++
++	for (cs = 0; cs < DW_SPI_G2_MAX_CS; cs++)
++		dw_spi_g2_writel(dws->regs, DW_SPI_G2_DDR_DRIVE_EDGE(cs), 1);
++
++	dws->fifo_len = dw_spi_g2_detect_fifo_len(dws);
++	spin_lock_init(&dws->irq_lock);
++
++	if (!dws->max_freq)
++		dws->max_freq = DW_SPI_G2_DEF_MAX_FREQ;
++
++	ctlr->max_speed_hz = dws->max_freq;
++	ctlr->min_speed_hz = DIV_ROUND_UP(dws->clk_rate, DW_SPI_G2_MAX_BAUDR);
++
++	ctlr->mode_bits = SPI_CPOL | SPI_CPHA |
++	    SPI_TX_DUAL | SPI_RX_DUAL |
++	    SPI_TX_QUAD | SPI_RX_QUAD | SPI_TX_OCTAL | SPI_RX_OCTAL;
++
++	ctlr->bits_per_word_mask = SPI_BPW_MASK(8);
++	ctlr->flags = 0;
++
++	ctlr->setup = dw_spi_g2_setup;
++	ctlr->set_cs = dw_spi_g2_set_cs;
++	ctlr->transfer_one = dw_spi_g2_transfer_one;
++	ctlr->handle_err = dw_spi_g2_handle_err;
++	ctlr->mem_ops = &dw_spi_g2_mem_ops;
++	ctlr->mem_caps = &dw_spi_g2_mem_caps;
++
++	dev_dbg(dws->dev, "fifo=%u max_freq=%u\n", dws->fifo_len, dws->max_freq);
++
++	return 0;
++}
++EXPORT_SYMBOL_NS_GPL(dw_spi_g2_init, "SPI_DW_G2_CORE");
++
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("DesignWare SPI Gen2 SSI Controller");
+diff --git a/drivers/spi/spi-dw-g2-mmio.c b/drivers/spi/spi-dw-g2-mmio.c
+new file mode 100644
+index 000000000000..194779d77aa8
+--- /dev/null
++++ b/drivers/spi/spi-dw-g2-mmio.c
+@@ -0,0 +1,161 @@
++// SPDX-License-Identifier: GPL-2.0-only OR MIT
++
++#include <linux/bits.h>
++#include <linux/clk.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/reset.h>
++
++#include "spi-dw-g2.h"
++
++struct dw_spi_g2_mmio {
++	struct dw_spi_g2	dws;
++	struct clk		*clk;
++	struct clk		*pclk;
++	struct reset_control	*rstc;
++};
++
++static int dw_spi_g2_mmio_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct dw_spi_g2_mmio *dwsmmio;
++	struct dw_spi_g2 *dws;
++	struct resource *mem;
++	struct spi_controller *ctlr;
++	u32 num_cs = DW_SPI_G2_MAX_CS;
++	int irq, i;
++	int ret;
++
++	ctlr = devm_spi_alloc_host(dev, sizeof(*dwsmmio));
++	if (!ctlr)
++		return -ENOMEM;
++
++	platform_set_drvdata(pdev, ctlr);
++
++	dwsmmio = spi_controller_get_devdata(ctlr);
++	dws = &dwsmmio->dws;
++
++	dws->dev = dev;
++	dws->ctlr = ctlr;
++
++	/* MMIO */
++	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
++	dws->regs = devm_ioremap_resource(dev, mem);
++	if (IS_ERR(dws->regs))
++		return PTR_ERR(dws->regs);
++
++	/* clocks */
++	dwsmmio->clk = devm_clk_get_enabled(dev, NULL);
++	if (IS_ERR(dwsmmio->clk))
++		return PTR_ERR(dwsmmio->clk);
++
++	dwsmmio->pclk = devm_clk_get_optional_enabled(dev, "pclk");
++	if (IS_ERR(dwsmmio->pclk))
++		return PTR_ERR(dwsmmio->pclk);
++
++	dws->clk_rate = clk_get_rate(dwsmmio->clk);
++	dev_dbg(dev, "SSI clock rate = %u Hz\n", dws->clk_rate);
++
++	/* Reset control (shared: multiple IPs may use same reset line) */
++	dwsmmio->rstc = devm_reset_control_get_optional_shared_deasserted(dev, NULL);
++	if (IS_ERR(dwsmmio->rstc))
++		return PTR_ERR(dwsmmio->rstc);
++
++	device_property_read_u32(dev, "num-cs", &num_cs);
++	if (num_cs < 1 || num_cs > DW_SPI_G2_MAX_CS)
++		return dev_err_probe(dev, -EINVAL, "invalid num-cs %u (1..%u)\n",
++				     num_cs, DW_SPI_G2_MAX_CS);
++	ctlr->num_chipselect = num_cs;
++
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SER, 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_DEDICATED_CS_EN,
++			 GENMASK(ctlr->num_chipselect - 1, 0));
++	dw_spi_g2_enable(dws, false);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_IMR, 0);
++	/* Clear all interrupts by writing 1s to defined ICR bits */
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_ICR, DW_SPI_G2_ICR_ALL);
++
++	/*
++	 * Latch the static controller identity once. VERSION_ID and
++	 * HW_CAPABILITIES are read-only and never change at runtime.
++	 */
++	dws->version_id = dw_spi_g2_readl(dws->regs, DW_SPI_G2_VERSION_ID);
++	dws->hw_caps = dw_spi_g2_readl(dws->regs, DW_SPI_G2_HW_CAPABILITIES);
++
++	dev_dbg(dws->dev, "VERSION_ID = 0x%08x\n", dws->version_id);
++	dev_dbg(dws->dev, "HW_CAPS = 0x%08x\n", dws->hw_caps);
++
++	dws->max_freq = clk_get_rate(dwsmmio->clk);
++
++	/* SPI Controller Setup */
++	ctlr->dev.of_node = pdev->dev.of_node;
++
++	spi_controller_set_devdata(ctlr, dws);
++
++	/* core init */
++	ret = dw_spi_g2_init(dws);
++	if (ret)
++		return ret;
++
++	/*
++	 * The IP has a combined interrupt output and four per-source
++	 * outputs (ssi_rxf_intr, ssi_txe_intr, ssi_txaf_intr,
++	 * spi_wr_status_fail_intr). DT either omits interrupt-names for
++	 * the combined line, or lists all four names in that fixed order.
++	 * The handler always decodes ISR centrally.
++	 */
++	if (device_property_present(dev, "interrupt-names")) {
++		static const char * const irq_names[] = {
++			"rxf", "txe", "txaf", "wsf",
++		};
++
++		for (i = 0; i < ARRAY_SIZE(irq_names); i++) {
++			irq = platform_get_irq_byname(pdev, irq_names[i]);
++			if (irq < 0)
++				return dev_err_probe(dev, irq,
++						     "failed to get IRQ %s\n",
++						     irq_names[i]);
++
++			ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
++					       dev_name(dev), dws);
++			if (ret)
++				return dev_err_probe(dev, ret,
++						     "failed to request IRQ %s\n",
++						     irq_names[i]);
++		}
++	} else {
++		irq = platform_get_irq(pdev, 0);
++		if (irq < 0)
++			return dev_err_probe(dev, irq,
++					     "no interrupt specified\n");
++
++		ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
++				       dev_name(dev), dws);
++		if (ret)
++			return dev_err_probe(dev, ret,
++					     "failed to request IRQ 0\n");
++	}
++
++	return devm_spi_register_controller(dev, ctlr);
++}
++
++static const struct of_device_id dw_spi_g2_of_match[] = {
++	{ .compatible = "snps,dwc-ssi-2.02a", .data = dw_spi_g2_init},
++	{ }
++};
++MODULE_DEVICE_TABLE(of, dw_spi_g2_of_match);
++
++static struct platform_driver dw_spi_g2_mmio_driver = {
++	.probe  = dw_spi_g2_mmio_probe,
++	.driver = {
++		.name = "dw-spi-g2-mmio",
++		.of_match_table = dw_spi_g2_of_match,
++	},
++};
++
++module_platform_driver(dw_spi_g2_mmio_driver);
++
++MODULE_IMPORT_NS("SPI_DW_G2_CORE");
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("DesignWare SSI G2 MMIO driver");
+diff --git a/drivers/spi/spi-dw-g2.h b/drivers/spi/spi-dw-g2.h
+new file mode 100644
+index 000000000000..97ca19a42600
+--- /dev/null
++++ b/drivers/spi/spi-dw-g2.h
+@@ -0,0 +1,400 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
++
++#ifndef _SPI_DW_G2_H
++#define _SPI_DW_G2_H
++
++#include <linux/spi/spi.h>
++#include <linux/io.h>
++#include <linux/device.h>
++#include <linux/irqreturn.h>
++#include <linux/iopoll.h>
++#include <linux/spinlock.h>
++#include <linux/spi/spi-mem.h>
++
++/* Identification */
++#define DW_SPI_G2_REG_MAP_VERSION       0x00
++#define DW_SPI_G2_HW_CAPABILITIES       0x04
++#define DW_SPI_G2_VERSION_ID            0x8C
++
++/* Dedicated CS Offset */
++#define DW_SPI_G2_DEDICATED_CS_BASE             0x1AC
++#define DW_SPI_G2_DEDICATED_CS_STRIDE           0x14
++#define DW_SPI_G2_DEDICATED_CS_EN               0x50
++#define DW_SPI_G2_CS_OFFSET(cs) \
++	(DW_SPI_G2_DEDICATED_CS_BASE + (cs) * DW_SPI_G2_DEDICATED_CS_STRIDE)
++
++/* Dedicated CS Blocks */
++#define DW_SPI_G2_CTRLR0(cs)            (DW_SPI_G2_CS_OFFSET(cs) + 0x04)
++#define DW_SPI_G2_SPI_CTRLR0(cs)        (DW_SPI_G2_CS_OFFSET(cs) + 0x08)
++#define DW_SPI_G2_BAUDR(cs)             (DW_SPI_G2_CS_OFFSET(cs) + 0x0C)
++#define DW_SPI_G2_CTRLR1(cs)            (DW_SPI_G2_CS_OFFSET(cs) + 0x10)
++#define DW_SPI_G2_SPI_CTRLR1(cs)        (DW_SPI_G2_CS_OFFSET(cs) + 0x14)
++
++#define DW_SPI_G2_SSIENR                0x4C
++#define DW_SPI_G2_SER                   0x54
++#define DW_SPI_G2_TXFTLR                0x58
++#define DW_SPI_G2_RXFTLR                0x5c
++#define DW_SPI_G2_TXFLR                 0x60
++#define DW_SPI_G2_RXFLR                 0x64
++#define DW_SPI_G2_SR                    0x6C
++#define DW_SPI_G2_DR0                   0x90
++#define DW_SPI_G2_DR1                   0x94
++#define DW_SPI_G2_DR(i)                 (DW_SPI_G2_DR0 + ((i) * 4))
++#define DW_SPI_G2_IMR                   0x70
++#define DW_SPI_G2_ISR                   0x74
++#define DW_SPI_G2_RISR                  0x78
++#define DW_SPI_G2_ICR                   0x7C
++#define DW_SPI_G2_IDR                   0x88
++
++/* ISR bit masks (interrupt status) */
++#define DW_SPI_G2_ISR_TXEI              BIT(0)  /* TX FIFO Empty */
++#define DW_SPI_G2_ISR_TXOI              BIT(1)  /* TX FIFO Overflow */
++#define DW_SPI_G2_ISR_RXUI              BIT(2)  /* RX FIFO Underflow */
++#define DW_SPI_G2_ISR_RXOI              BIT(3)  /* RX FIFO Overflow */
++#define DW_SPI_G2_ISR_RXFI              BIT(4)  /* RX FIFO Full */
++#define DW_SPI_G2_ISR_MSTI              BIT(5)  /* Multi-Master Error */
++#define DW_SPI_G2_ISR_XRXOI             BIT(6)  /* Extended RX Overflow */
++#define DW_SPI_G2_ISR_TXUI              BIT(7)  /* TX FIFO Underflow */
++#define DW_SPI_G2_ISR_FIFO_ERR		(DW_SPI_G2_ISR_TXOI | DW_SPI_G2_ISR_RXUI | \
++					 DW_SPI_G2_ISR_RXOI | DW_SPI_G2_ISR_TXUI)
++#define DW_SPI_G2_IMR_XFER		(DW_SPI_G2_ISR_TXEI | DW_SPI_G2_ISR_RXFI)
++#define DW_SPI_G2_IMR_XFER_ERR		(DW_SPI_G2_IMR_XFER | DW_SPI_G2_ISR_FIFO_ERR)
++
++/* ICR bit masks (write 1 to clear corresponding interrupt) */
++#define DW_SPI_G2_ICR_TXOICR            BIT(1)  /* TX FIFO Overflow Clear */
++#define DW_SPI_G2_ICR_RXUICR            BIT(2)  /* RX FIFO Underflow Clear */
++#define DW_SPI_G2_ICR_RXOICR            BIT(3)  /* RX FIFO Overflow Clear */
++#define DW_SPI_G2_ICR_MSTICR            BIT(5)  /* Multi-Master Clear */
++#define DW_SPI_G2_ICR_XRXOICR           BIT(6)  /* Extended RX Overflow Clear */
++#define DW_SPI_G2_ICR_TXUICR            BIT(7)  /* TX FIFO Underflow Clear */
++#define DW_SPI_G2_ICR_AXIEICR           BIT(8)  /* AXI Error Clear */
++#define DW_SPI_G2_ICR_SPITEICR          BIT(10) /* SPI Transmit Error Clear */
++#define DW_SPI_G2_ICR_DONEICR           BIT(11) /* SSI Done Clear */
++#define DW_SPI_G2_ICR_SPIWSFICR         BIT(13) /* SPI Write Status Fail Clear */
++#define DW_SPI_G2_ICR_ECCCEICR          BIT(15) /* ECC Correctable Error Clear */
++#define DW_SPI_G2_ICR_ECCUCEICR         BIT(16) /* ECC Uncorrectable Error Clear */
++#define DW_SPI_G2_ICR_PVTTICR           BIT(17) /* PVT Tracking Interrupt Clear */
++/* Clear all writable bits */
++#define DW_SPI_G2_ICR_ALL               0x0003AFFF
++
++/*
++ * Per-CS DDR drive edge registers.
++ * Controls which clock edge drives output data in DDR/DTR mode.
++ * CSL offsets: CS0=0x218, CS1=0x21C, CS2=0x220, CS3=0x224 (stride=4).
++ */
++#define DW_SPI_G2_DDR_DRIVE_EDGE_BASE   0x218
++#define DW_SPI_G2_DDR_DRIVE_EDGE(cs)   (DW_SPI_G2_DDR_DRIVE_EDGE_BASE + (cs) * 0x04)
++
++/*
++ * Per-CS RX sample delay registers.
++ * The register at 0x24 is DEDICATED_CS_RX_SAMPLE_DELAY_OFFSET (a pointer
++ * register, resetval = 0x200). The actual per-CS data registers start at
++ * 0x204 with a 4-byte stride.
++ */
++#define DW_SPI_G2_RX_SAMPLE_DLY_BASE    0x204
++#define DW_SPI_G2_RX_SAMPLE_DELAY(cs)  (DW_SPI_G2_RX_SAMPLE_DLY_BASE + (cs) * 0x04)
++
++/* CTRLR0 CLK_LOOP_EN (cleared for RX_SAMPLE_DELAY / RXDS modes) */
++#define DW_SPI_G2_CTRLR0_CLK_LOOP_EN    BIT(18)
++
++/* RX sampling modes (mutually exclusive) */
++
++/* CTRLR0 fields */
++#define DW_SPI_G2_CTRLR0_DFS_MASK     GENMASK(4, 0)
++#define DW_SPI_G2_CTRLR0_FRF_MASK     GENMASK(15, 14)
++#define DW_SPI_G2_CTRLR0_TMOD_MASK    GENMASK(11, 10)
++#define DW_SPI_G2_CTRLR0_SCPHA        BIT(8)
++#define DW_SPI_G2_CTRLR0_SCPOL        BIT(9)
++#define DW_SPI_G2_CTRLR0_SRL          BIT(12)
++
++/* SPI_CTRLR0 fields */
++#define DW_SPI_G2_SPI_CTRLR0_TRANS_TYPE_SHIFT        0
++#define DW_SPI_G2_SPI_CTRLR0_TRANS_TYPE_MASK         GENMASK(1, 0)
++#define DW_SPI_G2_SPI_CTRLR0_ADDR_L_SHIFT            2
++#define DW_SPI_G2_SPI_CTRLR0_ADDR_L_MASK             GENMASK(5, 2)
++#define DW_SPI_G2_SPI_CTRLR0_INST_L_SHIFT            8
++#define DW_SPI_G2_SPI_CTRLR0_INST_L_MASK             GENMASK(9, 8)
++#define DW_SPI_G2_SPI_CTRLR0_WAIT_CYCLE_SHIFT        11
++#define DW_SPI_G2_SPI_CTRLR0_WAIT_CYCLE_MASK         GENMASK(15, 11)
++#define DW_SPI_G2_SPI_CTRLR0_WAIT_CYCLES_MAX         0x1FU
++#define DW_SPI_G2_SPI_CTRLR0_DDR_EN_MASK             BIT(16)
++#define DW_SPI_G2_SPI_CTRLR0_INST_DDR_EN_MASK        BIT(17)
++#define DW_SPI_G2_SPI_CTRLR0_INST_RXDS_EN_MASK       BIT(18)
++
++#define DW_SPI_G2_SPI_CTRLR0_ADDR_L_MAX			0xFU
++#define DW_SPI_G2_SPI_CTRLR0_ADDR_L_BITS_PER_STEP	4U
++#define DW_SPI_G2_ADDR_L_MAX_BITS \
++	((unsigned int)(DW_SPI_G2_SPI_CTRLR0_ADDR_L_MAX * \
++			DW_SPI_G2_SPI_CTRLR0_ADDR_L_BITS_PER_STEP))
++
++/* TMOD values */
++#define DW_SPI_G2_CTRLR0_TMOD_TR		0x0     /* xmit & recv */
++#define DW_SPI_G2_CTRLR0_TMOD_TO		0x1	/* xmit only */
++#define DW_SPI_G2_CTRLR0_TMOD_RO		0x2	/* recv only */
++#define DW_SPI_G2_CTRLR0_TMOD_EEPROMREAD	0x3	/* eeprom read mode */
++
++/* FRF */
++#define DW_SPI_G2_FRF_STANDARD              0x0
++#define DW_SPI_G2_FRF_DUAL                  0x1
++#define DW_SPI_G2_FRF_QUAD                  0x2
++#define DW_SPI_G2_FRF_OCTAL                 0x3
++
++/* Transfer Type */
++#define DW_SPI_G2_TRANS_TYPE_TT0                0x0
++#define DW_SPI_G2_TRANS_TYPE_TT1                0x1
++#define DW_SPI_G2_TRANS_TYPE_TT2                0x2
++#define DW_SPI_G2_TRANS_TYPE_TT3                0x3
++
++/* SR bits */
++#define DW_SPI_G2_SR_BUSY               BIT(0)
++#define DW_SPI_G2_SR_TFNF               BIT(1)
++#define DW_SPI_G2_SR_TFE                BIT(2)
++#define DW_SPI_G2_SR_RFNE               BIT(3)
++#define DW_SPI_G2_SR_RFF                BIT(4)
++#define DW_SPI_G2_SR_WIP                BIT(7)
++
++/* DFS encoding */
++#define DW_SPI_G2_DFS_8BIT              7U
++#define DW_SPI_G2_DFS_16BIT             15U
++#define DW_SPI_G2_DFS_32BIT             31U
++#define DW_SPI_G2_DFS_ENCODE(bits)      ((bits) - 1)
++
++/* INST_L encoding */
++#define DW_SPI_G2_INST_L_0              0x0
++#define DW_SPI_G2_INST_L_4              0x1
++#define DW_SPI_G2_INST_L_8              0x2
++#define DW_SPI_G2_INST_L_16             0x3
++
++static inline u32 dw_spi_g2_inst_len(unsigned int n)
++{
++	switch (n) {
++	case 0:
++		return DW_SPI_G2_INST_L_0;
++	case 1:
++		return DW_SPI_G2_INST_L_8;
++	case 2:
++		return DW_SPI_G2_INST_L_16;
++	default:
++		return DW_SPI_G2_INST_L_8;
++	}
++}
++
++/* ADDR_L encoding */
++#define DW_SPI_G2_ADDR_L_0              0x0
++#define DW_SPI_G2_ADDR_L_4              0x1
++#define DW_SPI_G2_ADDR_L_8              0x2
++#define DW_SPI_G2_ADDR_L_16             0x4
++#define DW_SPI_G2_ADDR_L_24             0x6
++#define DW_SPI_G2_ADDR_L_32             0x8
++
++/*
++ * Map @addr_nbytes to ADDR_L register encoding.
++ *
++ * ADDR_L encoding: Each increment = 4 bits. ADDR_L=n means n×4 bits.
++ *   ADDR_L=0 == 0 bits,  ADDR_L=2 == 8 bits (1 byte),  ADDR_L=4 == 16 bits (2 bytes), etc.
++ *
++ * Formula: ADDR_L = (addr_bits / 4) = (addr_nbytes × 8) / 4 = addr_nbytes × 2
++ *
++ * Note: This function assumes byte-aligned addresses (multiple of 8 bits), which
++ * matches the Linux spi-mem framework's addr.nbytes field. The hardware supports
++ * non-byte-aligned lengths (4, 12, 20 bits, etc.) via other ADDR_L values (1, 3, 5),
++ * but the spi-mem framework does not expose bit-level addressing.
++ *
++ * Caller must ensure addr_nbytes * 8 <= DW_SPI_G2_ADDR_L_MAX_BITS (60 bits).
++ */
++static inline u32 dw_spi_g2_addr_len(unsigned int addr_nbytes)
++{
++	return addr_nbytes ? addr_nbytes * 2U : 0U;
++}
++
++/* Maximum data chunk per spi_mem_op. */
++#define DW_G2_MAX_CHUNK		(64 * 1024U)
++
++/* Timeout in microseconds for polling operations */
++#define DW_SPI_G2_TIMEOUT_US	200000U
++
++/* Slack added to the bus-time based FIFO transfer timeout */
++#define DW_SPI_G2_XFER_SLACK_US	10000U
++
++/* Default max frequency in Hz (100 MHz) */
++#define DW_SPI_G2_DEF_MAX_FREQ	100000000U
++
++/* Default FIFO depth */
++#define DW_SPI_G2_FIFO_LEN	256U
++
++/* Maximum chip selects supported */
++#define DW_SPI_G2_MAX_CS	4U
++
++/*
++ * Maximum baud rate divisor value for BAUDR register.
++ * BAUDR encoding: bit[0]=passthrough_en, bits[15:1]=SCKDV (divisor).
++ * Max SCKDV = 0x7FFF (32767), encoded as BAUDR = 0xFFFE (65534).
++ * Note: divisor must be even (BAUDR >= 2), except BAUDR=1 (passthrough).
++ */
++#define DW_SPI_G2_MAX_BAUDR	65534U
++
++/*
++ * Maximum total transfer size (cmd + addr + dummy + data) for reg_op
++ * (TR mode). Must fit within both the TX and RX FIFOs. Each FIFO has
++ * fifo_len entries (typically 256); we use a compile-time cap here and
++ * check against the runtime fifo_len in is_reg_op().
++ */
++#define DW_SPI_G2_REG_OP_BUF_SIZE	256U
++
++struct dw_spi_g2 {
++	struct device          *dev;
++	struct spi_controller  *ctlr;
++
++	void __iomem           *regs;
++
++	u32                     cs;
++	u32                     fifo_len;
++	/* Static controller identity, read once at probe */
++	u32                     version_id;
++	u32                     hw_caps;
++	u32                     max_freq;
++	u32                     clk_rate;
++
++	struct spi_device       *curr_spi;
++
++	/* Per-CS RX sample delay (in SSI clock cycles) */
++	u8			rx_sample_dly[DW_SPI_G2_MAX_CS];
++	u8			cur_rx_sample_dly[DW_SPI_G2_MAX_CS];
++	u32			def_rx_sample_dly_ns;
++
++	/*
++	 * IRQ-driven transfer_one() state (spi-mem stays on polled FIFO).
++	 * irq_lock serialises the handler when the SoC wires several
++	 * per-source interrupt lines.
++	 */
++	spinlock_t		irq_lock;
++	const u8		*irq_tx;
++	u8			*irq_rx;
++	u32			irq_len;
++	u32			irq_tx_rem;
++	u32			irq_rx_rem;
++	bool			irq_xfer;
++};
++
++/* Low-level register access */
++/*
++ * Use the barrier-embedding readl()/writel() accessors (not the *_relaxed
++ * variants) so every register access is ordered with respect to normal
++ * memory: writel()'s wmb drains prior stores before the MMIO write and
++ * readl()'s rmb completes the read before subsequent accesses. This
++ * guarantees, for example, that DR0 TX-FIFO fills reach the controller
++ * before the CS-asserting SER write triggers the transfer, without
++ * needing explicit wmb() barriers on the transfer paths.
++ */
++static inline u32 dw_spi_g2_readl(void __iomem *base, u32 off)
++{
++	return readl(base + off);
++}
++
++static inline void dw_spi_g2_writel(void __iomem *base, u32 off, u32 val)
++{
++	writel(val, base + off);
++}
++
++static inline void dw_spi_g2_mask_intr(struct dw_spi_g2 *dws, u32 mask)
++{
++	u32 new_mask = dw_spi_g2_readl(dws->regs, DW_SPI_G2_IMR) & ~mask;
++
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_IMR, new_mask);
++}
++
++static inline void dw_spi_g2_umask_intr(struct dw_spi_g2 *dws, u32 mask)
++{
++	u32 new_mask = dw_spi_g2_readl(dws->regs, DW_SPI_G2_IMR) | mask;
++
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_IMR, new_mask);
++}
++
++/* APIs */
++int dw_spi_g2_setup(struct spi_device *spi);
++
++int dw_spi_g2_init(struct dw_spi_g2 *dws);
++
++int dw_spi_g2_adjust_mem_op_size(struct spi_mem *mem, struct spi_mem_op *op);
++
++irqreturn_t dw_spi_g2_irq(int irq, void *dev_id);
++
++u32 dw_spi_g2_op_freq(struct dw_spi_g2 *dws,
++		      const struct spi_mem_op *op);
++void dw_spi_g2_program_baudr(struct dw_spi_g2 *dws, u32 freq);
++
++/* Helpers */
++static inline void dw_spi_g2_enable(struct dw_spi_g2 *dws, bool en)
++{
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SSIENR, en ? 1 : 0);
++}
++
++static inline void dw_spi_g2_target_disable(struct dw_spi_g2 *dws, u32 cs)
++{
++	u32 reg_val = dw_spi_g2_readl(dws->regs, DW_SPI_G2_DEDICATED_CS_EN);
++
++	reg_val &= ~BIT(cs);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_DEDICATED_CS_EN, reg_val);
++}
++
++static inline void dw_spi_g2_target_enable(struct dw_spi_g2 *dws, u32 cs)
++{
++	u32 reg_val = dw_spi_g2_readl(dws->regs, DW_SPI_G2_DEDICATED_CS_EN);
++
++	reg_val |= BIT(cs);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_DEDICATED_CS_EN, reg_val);
++}
++
++static inline void dw_spi_g2_cs_assert(struct dw_spi_g2 *dws, u32 cs)
++{
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SER, BIT(cs));
++}
++
++static inline void dw_spi_g2_cs_deassert(struct dw_spi_g2 *dws, u32 cs)
++{
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SER, 0);
++}
++
++static inline int dw_spi_g2_wait_tfnf(struct dw_spi_g2 *dws)
++{
++	u32 sr;
++
++	return readl_poll_timeout(dws->regs + DW_SPI_G2_SR, sr,
++				  sr & DW_SPI_G2_SR_TFNF, 1, DW_SPI_G2_TIMEOUT_US);
++}
++
++static inline int dw_spi_g2_wait_rfne(struct dw_spi_g2 *dws)
++{
++	u32 sr;
++
++	return readl_poll_timeout(dws->regs + DW_SPI_G2_SR, sr,
++				  sr & DW_SPI_G2_SR_RFNE, 1, DW_SPI_G2_TIMEOUT_US);
++}
++
++/*
++ * Wait for the TX FIFO to drain and the shifter to go idle. Polling only
++ * !BUSY can return early, before a SER write propagates into the ssi_clk
++ * domain and the queued frames start shifting out.
++ */
++static inline int dw_spi_g2_wait_idle(struct dw_spi_g2 *dws)
++{
++	u32 sr;
++
++	return readl_poll_timeout(dws->regs + DW_SPI_G2_SR, sr,
++				  (sr & DW_SPI_G2_SR_TFE) &&
++				  !(sr & DW_SPI_G2_SR_BUSY),
++				  1, DW_SPI_G2_TIMEOUT_US);
++}
++
++/*
++ * Transfer control: disable SSI, deassert CS line, disable CS register block.
++ * Ends the SPI transfer and cleanly releases the bus.
++ */
++static inline void dw_spi_g2_transfer_end(struct dw_spi_g2 *dws)
++{
++	dw_spi_g2_enable(dws, false);
++	dw_spi_g2_cs_deassert(dws, dws->cs);
++	dw_spi_g2_target_disable(dws, dws->cs);
++}
++
++#endif /* __SPI_DW_G2_H__ */
