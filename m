@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655204;
-	b=UQrlHB5eNRWouCujFyO/PAArz3CDLgzLvu1rtdskk/W5d1QOZQ/xQLBz1fssYh8GElCL
-	 98GyS2pYpVJtY6lPVgnhwknkFDuFWDr6VehWwZnmw1hi8+Dxpk5/9cB25I6sugEBYsEM3
-	 nlA5DkBOk4cz2+vuY/npo/Oiepa+BSlWWvSvlsHwTFQcWaKMXZ3c251JiOAoxFBwyTH28
-	 q+i9Udw5NJfi9+0Ab7CBOC5gaPu3AnRjZHygy5L0vhbDLM0KuNHOwE7UQv54HBhBdCxcu
-	 pj+cIpt1xwicl6TDvHFo+CC8f2JeKDPXUbgxrXT0Yx/BN1e/EpPYEk9/Z4Uq9IBdDLQ==
+	t=1796655200;
+	b=FR4t7D+EH8Nf8VOIZNyoL1CCt7VZ/HpN/HNYVQnUwqxQQArVSfIZFh5VXW822GyEaiII
+	 exlI4br1fw5WNseOgg6QpGQcArhzIhq3x8+IH/38I+TUhYMvV2xmKCXXhDadGHtec3BZd
+	 HPUSuOSC2rWpZom8VNNdkwzBe2BqjPuDQpMp5aWZ3ZxfHFDdxojMNH2l7yLZj43k3iZRm
+	 t5ejSuKAjEvjP9u1DvlS0htyozN1d5zOt/kFOruBOWTKfckhapLi1m+61JyfhBXQY05iL
+	 U5tDOnjAHkEhUCaK1bDarqNVmm3s98Kw/fFTA7mh5zMnD9E7VsJJmye5uEc6SAb3T/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655204;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2OQjgrYWcWUasyCtPWUMnZqGige7VkHDbmhLWCe6FSs=;
-	b=JOuGG9mMPvhs5PR6lK6WAgsIfPcyNiroBTo+9PJtknCcAq1Hun45a5vxc0buIYVjkCRE
-	 PVSHDU23e/0NvEX9RZgl9rsqB7OWHorpvlOmA4SrGulXJQ8g87eEarcJ3Z0YweK8Li/15
-	 CBOZAzW4OLuFyz2B/UsevZlu13Aerw7sZQgSvvpOXv9J7sNEl1LwamAoPsucFCgIVjktV
-	 GnvD1oInDbr0e5u7kRdlM8+MqFygDgs2BlnCA0Y3eY/j/Y5FK3FK8DVYklCvQvxuFMq9y
-	 CFOS8k125RZefgjK+5o0/0pJ6LN09cAMcayWOgHvdB2CdU7AG1TptDFCpyUVkQpEA6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655200;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qSdibyNK0Iip5cDa7X2t03qk79Ku6FHci9zQXkLRARk=;
+	b=RILBfDN41z+gmCop8mj3IA0BVODnV96pF88nK3uzlIoW7Jf0YqRxoJOXp04IqE9ZKD43
+	 Zb+4oKGDX/uS2It5lwQHKu7u6mq0/B8kNSF8JdA/AmlhiJYuO9QzohsRBPWzY5owv/Kry
+	 HcMdhKOqhYKBhmHGklFMdi6eWWW8qw6mXPiDiTILhT/qJFkqAUHgcSELiBw2/exDxM86L
+	 Wdm1HIyxFoRshXKjRSji833MIYaSWa/nUqAwfkGsGIJgFX7ViAy2cb21j0BgNx07ElBLs
+	 wlhOsEdiKF1Rxpec0fG3LoPuVFu8XHUn8B/v2NxJiI6Gy7Gl/cayJMFlQDFNRWNa7iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OneNLlU9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIJ8hvpV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B9F606A336
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 14:53:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6BE4606A31D;
+	Mon,  7 Dec 2026 14:53:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OneNLlU9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E2511F00A18;
-	Mon,  7 Dec 2026 14:53:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIJ8hvpV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FC0C1F00936;
+	Mon,  7 Dec 2026 14:53:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655204;
-	bh=2OQjgrYWcWUasyCtPWUMnZqGige7VkHDbmhLWCe6FSs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OneNLlU9b2aZyfMbiHSAweL1NwQ6t8F8Yvwan8ODB7cV9+wQoSH4pPyLjBF2UURiS
-	 ENbb9lFLYQlFZw4W9vInUOgY2+JTWe65fkH7YUPkZFHPzMgJpYjKJWhVRrEm6ylUVi
-	 cphgLeOoyiWIqLZUqbc/xkow3SPGnX7EkBEvczuK4VRaim6hHmicUJI2NZRDsRkYKw
-	 gEfyVNTT8PDYPIH1230ssoS8FnPaMMU78hNzPX6AtoraiP6k0IWb05bKk/RAThp1Jo
-	 IOP1E639HspkADAgbaGGi5fDjS8n0p6OcTdBj3J14VRsulUSsdlKtnu2nNw9+3sB7J
-	 Yv60b2+oaDyOA==
-Message-ID: <sashiko-outbox-254291@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/6] dt-bindings: iio: magnetometer: add TDK-Invensense
- ICT-1531x
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aurelie Fontaine" <aurelie.fontaine@tdk.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-iio-mag-ict1531x-v1-1-e64942d73e49@tdk.com>
-References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
- <20261207-iio-mag-ict1531x-v1-1-e64942d73e49@tdk.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 14:53:23 +0000
+	s=k20260515; t=1796655199;
+	bh=qSdibyNK0Iip5cDa7X2t03qk79Ku6FHci9zQXkLRARk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HIJ8hvpVd+8YCuWJxMxX8yuMeae4nDdb3fPD/6K48Zj9kcnZ7tEe1arkxJ3AbaZzm
+	 L4kxZxoBnu0/DhAQPLmvANw2CnI1EGGnArD2t8WKH7bwBYlWP85SsrVl7Bm04JaAPt
+	 xfSZFhv/v/lXrTydWMwRZOP5aEHxRmLAiLj/XqI4VYjZ39LZ/HnEybTPc7mMkSxQc3
+	 j5KD0TSywcQ91CXz3zMKzScK2SUkTlgBZSgHNrnkl6i10zt0tcgAKTFAS3zZlJjxrp
+	 fQ+Gq8FYbWpENvowjy3/kZ2mC0CQrcoj/NvP4OdzH3vjS59UocRCkSdcSESVymU0KU
+	 Hdl/cQmK+uDnw==
+Date: Mon, 7 Dec 2026 08:53:16 -0600
+From: Rob Herring <robh@kernel.org>
+To: David Yang <mmyangfl@gmail.com>
+Cc: linux-watchdog@vger.kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Wei Xu <xuwei5@hisilicon.com>,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 1/4] dt-bindings: watchdog: hisilicon,histb-wdt: Add
+ HiSilicon STB watchdog
+Message-ID: <20261207145316.GA4042281-robh@kernel.org>
+References: <20261124012755.328774-1-mmyangfl@gmail.com>
+ <20261124012755.328774-2-mmyangfl@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,117 +62,60 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124012755.328774-2-mmyangfl@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] dt-bindings: iio: magnetometer: wrong $id path in
-  invensense,ict15318.yaml
-- [Low] MAINTAINERS: mismatched DT binding and driver paths for
-  ICT-1531x
-- [Low] dt-bindings: iio: magnetometer: missing trailing newline in
-  ict15318.yaml
-- [Low] dt-bindings: iio: magnetometer: trailing blank line in DTS
-  example node
-- [Low] dt-bindings: iio: magnetometer: use generic magnetometer@1e
-  example node name
-- [Low] dt-bindings: iio: magnetometer: use additionalProperties: false
-  without $ref
---
-
-commit e4ba23b340dd98d20b3b824e1f4ca99974657c96
-Author: Aurelie Fontaine <aurelie.fontaine@tdk.com>
-
-dt-bindings: iio: magnetometer: add TDK-Invensense ICT-1531x
-
-This commit adds the Devicetree binding schema and MAINTAINERS entry for
-the TDK InvenSense ICT-15318 and ICT-15312 3-axis magnetometer sensors.
-
-> diff --git a/Documentation/devicetree/bindings/iio/magnetometer/invensens=
-e,ict15318.yaml b/Documentation/devicetree/bindings/iio/magnetometer/invens=
-ense,ict15318.yaml
+On Tue, Nov 24, 2026 at 09:27:35AM +0800, David Yang wrote:
+> Add Device Tree binding schema for the watchdog controller found on
+> HiSilicon STB SoCs.
+> 
+> Signed-off-by: David Yang <mmyangfl@gmail.com>
+> ---
+>  .../watchdog/hisilicon,histb-wdt.yaml         | 56 +++++++++++++++++++
+>  1 file changed, 56 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/watchdog/hisilicon,histb-wdt.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/watchdog/hisilicon,histb-wdt.yaml b/Documentation/devicetree/bindings/watchdog/hisilicon,histb-wdt.yaml
 > new file mode 100644
-> index 0000000000000..52bd75bd99219
+> index 000000000000..427225c9aa46
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/iio/magnetometer/invensense,ict15=
-318.yaml
-> @@ -0,0 +1,58 @@
+> +++ b/Documentation/devicetree/bindings/watchdog/hisilicon,histb-wdt.yaml
+> @@ -0,0 +1,56 @@
 > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 > +%YAML 1.2
 > +---
-> +$id: http://devicetree.org/schemas/iio/imu/invensense,ict15318.yaml#
-
-[Severity: Medium]
-Should the $id path use iio/magnetometer instead of iio/imu?  Because the
-file is placed under Documentation/devicetree/bindings/iio/magnetometer/,
-this mismatch causes dt-doc-validate to fail during make dt_binding_check.
-
-[ ... ]
-
-> +unevaluatedProperties: false
-
-[Severity: Low]
-Should this be additionalProperties: false instead?  No external schema is
-referenced via $ref or allOf, and writing-schema.rst recommends
-additionalProperties: false in that case.
-
-[ ... ]
-
-> +        ict15318@1e {
-
-[Severity: Low]
-Should this example node use the generic name magnetometer@1e instead of
-the part number?  Sibling magnetometer bindings and writing-bindings.rst
-use generic device class names for nodes.
-
-[ ... ]
-
-> +                           "0", "0", "1";
+> +$id: http://devicetree.org/schemas/watchdog/hisilicon,histb-wdt.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +        };
+> +title: HiSilicon STB SoC Watchdog
+> +
+> +maintainers:
+> +  - David Yang <mmyangfl@gmail.com>
+> +
+> +description:
+> +  HiSilicon STB SoCs (Hi3716, Hi3796, Hi3798, etc.) integrate a watchdog device,
 
-[Severity: Low]
-Can the blank line before the closing brace be removed?  It fails the
-strict-mode blank-lines check in scripts/dtc/dt-check-style.
+I think only Hi3798 is supported upstream, so drop the others. They can 
+be added if/when compatible strings for them are added.
 
-> +    };
-> \ No newline at end of file
+> +  which triggers an interrupt after a configurable time period. If that
+> +  interrupt has not been serviced when the next interrupt would be triggered,
+> +  the reset signal is asserted.
+> +
+> +allOf:
+> +  - $ref: watchdog.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    items:
+> +      - enum:
+> +          - hisilicon,hi3798cv200-wdt
+> +      - const: hisilicon,histb-wdt
 
-[Severity: Low]
-Does this file need a trailing newline?  The missing newline triggers a
-yamllint new-line-at-end-of-file error during make dt_binding_check as well
-as a checkpatch warning.
+Drop the 2nd compatible. I doubt we're going to see more chips here 
+given this one barely sees any activity and isn't really maintained. 
+Plus, "generic" fallbacks are not best practice regardless 
 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 02015eaec312d..cb392c312ec68 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -13995,6 +13995,15 @@ W:	https://invensense.tdk.com/
->  F:	Documentation/devicetree/bindings/iio/imu/invensense,icm45600.yaml
->  F:	drivers/iio/imu/inv_icm45600/
-> =20
-> +INVENSENSE ICT-1531x MAGNETOMETER DRIVER
-> +M:	Aurelie Fontaine <aurelie.fontaine@tdk.com>
-> +L:	linux-iio@vger.kernel.org
-> +S:	Maintained
-> +W:	https://invensense.tdk.com/
-> +F:	Documentation/ABI/testing/sysfs-bus-iio-ict1531x
-> +F:	Documentation/devicetree/bindings/iio/magnetometer/invensense,ict1531=
-x.yaml
-> +F:	drivers/iio/magnetometer/ict1531x/
-
-[Severity: Low]
-Do these F: entries match the files added by this series?  Because x is
-matched literally, invensense,ict1531x.yaml will not match
-invensense,ict15318.yaml in scripts/get_maintainer.pl.
-
-The drivers/iio/magnetometer/ict1531x/ pattern points to a directory,
-whereas the driver is added as drivers/iio/magnetometer/ict1531x.c.
-
-In addition, Documentation/ABI/testing/sysfs-bus-iio-ict1531x is only added
-in a later patch, so scripts/get_maintainer.pl --self-test=3Dpatterns repor=
-ts
-unmatched patterns on this commit.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-iio-mag-ic=
-t1531x-v1-0-e64942d73e49@tdk.com?part=3D1
+Rob
