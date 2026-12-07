@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660191;
-	b=rb4cUumxlJF/wM//06hzi5eGvcU3tuq7HKYEwFChuFlCKsHiJLWhhiiaGqSD57gzXKKP
-	 6MtnFMIkxgWfpUMzWyfq+LKPb84q/lAGnbFsZInPuE4vwor/U9TRLwXX7B5+UfPR4SzJo
-	 rruY1waz6IcET2THtWsyCWS07LqxF0gmkJwpUsrDqM5YjqSfSGZbWWSOWjjh/2EWvWoiH
-	 k90SSE4vNB8zNvgE0mgGWB5pFMdHfdYU2gKnXGdvOS+Bp+vBGhu2i8s5/ot/U1fTpF91a
-	 NVxzO/nToNwsCjGqwy9NzaZ2YHSe3MN86255ngHa/P/eerDKsylPYn5nYb3Cl99nLYw==
+	t=1796660253;
+	b=TrOGKCnSF0kdmg/bYVZFom6ZhIQYMMqpYgiCI1HCVpdjP7rve3+AhuCKlhHTQ++cGeZx
+	 SAchgiVJSoUFkGBtUhLNSObEheeNc6H6vhklmh8y6VgrjWvlxmRaIfOgJMplr0lFeeNkC
+	 GjqVA2vb0jrglZqjDZWFhKH/npEdgetFk7mUnleu01KeFnZNkypmwgGy6JMLwPFHZO2Fd
+	 DRwmX2tvxmNpdZ/Dkr7uELk/XYo/evCDG9oDYJzVnnCm6v0hEkXydvU4Bz12e5sotJTPA
+	 EcS+GMq8K30VxXEi1EHKdSSru8PD37NOzck0jgeZBgyv0XsKwPlFi7XLNBpdSsA3YAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660253;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=u37s/mWlseFcHyKUDBMFL/xASgY08GA91j8fCEgQMFM=;
-	b=n/culg60cQwjn8XXrdUxkOqo3urv78QoLjCY1yYyLzNXqvIGHX4Pj5md4QcdC35lpZGo
-	 koCQIKj5I/Kjxt3LrXLRpbUs7nR8BEIkq09F1m2slR3IgnlkjcfL73xtIN5TB4oeFDjLE
-	 icWfow6J9lNdPUYEglU1vTBQjWhhiUIZXSuUa+eVM/aHnWJeQXk7Yjy3SNFFaF8xgVDZQ
-	 XIMvVyengpPgJVKfGViE4eDh5AdTIHGSrxsPo4Yr9f57szkmoGnt5P56vd3drqXoW3bi8
-	 +JQtXaePH9T+UXqr6bKWoRAS+dSAPjEuZARU6A1tCCzcjj4a/xLrPrBPGnmcSA6sfIA==
+	bh=EfoDDNvne4iDox7lcifsPWIt7TJAbXCfsaAwe7mpDoQ=;
+	b=I+OI2pc+iSvhN4HVTpJZdsuGhTiaddwI25N6Eeiikm75TQZavlYx6NfOGKyCB9OQy5rC
+	 zFK9UU/cQTNV5rwzelJ1SKCvn7uGRzIssIEd1jsce38R9bpcmjm4wJam6lk3HxhwBGolj
+	 y+UBDI7K6NSyRzXkoa3sHFGBFqg9fflRW558nvw1gbiHEPrrEBbkcYIo0OMWUrKUhHqXl
+	 uVfOM8BcIsWnZLhhlod7Ih14j2P42MrD7ilP1e1KZzQxT2ZP1eZ4fDOMonOBOaZEvzU+x
+	 05jJiAWQb986PhV5mMDzvroEj2CotD49TrX8p4OGTGSIaZWCqDV332SWwLvKFvm5n5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LiIpSv8e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWluzLkP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C993D606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 16:16:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F42606A33E;
+	Mon,  7 Dec 2026 16:17:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LiIpSv8e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B85C61F0093B;
-	Mon,  7 Dec 2026 16:16:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWluzLkP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 575631F0093B;
+	Mon,  7 Dec 2026 16:17:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660190;
-	bh=u37s/mWlseFcHyKUDBMFL/xASgY08GA91j8fCEgQMFM=;
+	s=k20260515; t=1796660252;
+	bh=EfoDDNvne4iDox7lcifsPWIt7TJAbXCfsaAwe7mpDoQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LiIpSv8eOzqaw2k7UQBeDWaMLX//lBh5PEwpMg8FLSVc+pzpULpD27/9tpFbjF4to
-	 Snsj/2KTLYdVsJQpcmnabiUfg93xGGC8cxLN06EqxK5s+29TOZYKFaMRe2Dqj/pUlQ
-	 WwZYaAT8gMgyHI6rsvqfji5e+E0nzS0INWFB0pPN3H33ur45HE+7doD5F7Ju7OQd/7
-	 opOMTAKZR0U5RrYwqjFgIx2AXx04hS8efIM5gyUxqfoRh8xemIBnf/m5Mvd8pjH59Q
-	 6D05llVVmEZOppwa8dvd5eiPf7UOr8ixYjUGlw1VmtDK2Ojjq481zPKpIOmev5fdFe
-	 R4yc6ZPCKcHnw==
-Message-ID: <sashiko-outbox-254445@kernel.org>
+	b=DWluzLkPK1134RF7nXb6x6FH76enQDE0HwMTcyNURrNuokiSX4To6dtW8W2g58We9
+	 0YXus7vhiS6kTqgreayWFMIEiIfheG4XDB7+6blnX2NgvUgeoaPiuJuASlfWt3DeBG
+	 RSZoOLf1oE5tQ5d/OOo4lOiIY3EELoTcyLrfZnqao3V2MhClRq5gP3jcccGCQ7kQbv
+	 rFxm1njnJfocXFfyCA9zcwnaQiYTdBVVT3E4ZtjQm7ZqpR3+DjKArG2uj8HT/sOY6+
+	 lCTzKAtvfF1/oFz2lP+WT/TFVBe+Qexp+VgErooKWi6UpZgdFffOgORBjfgNTGwhGD
+	 sVvGnzbNmGAqA==
+Message-ID: <sashiko-outbox-254449@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/6] iio: magnetometer: ict1531x: add magnetic reset
+Subject: Re: [PATCH v2 5/5] x86/dts: Add MaxLinear MxL25641-HDK-6 board
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aurelie Fontaine" <aurelie.fontaine@tdk.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-iio-mag-ict1531x-v1-6-e64942d73e49@tdk.com>
-References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
- <20261207-iio-mag-ict1531x-v1-6-e64942d73e49@tdk.com>
+To: "Daniel Golle" <daniel@makrotopia.org>, linux-serial@vger.kernel.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <f917085e4c851b7dea272b4386697c25b648a117.1796654085.git.daniel@makrotopia.org>
+References: <cover.1796654085.git.daniel@makrotopia.org>
+ <f917085e4c851b7dea272b4386697c25b648a117.1796654085.git.daniel@makrotopia.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 16:16:30 +0000
+Date: Mon, 07 Dec 2026 16:17:32 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,246 +60,66 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] iio: ict1531x: UAF of hrtimer trigger drvdata during
-  ict1531x_remove()
-- [Medium] iio: ict1531x: unlocked iio_buffer_enabled() race in
-  magnetic_reset_store()
-- [Medium] iio: ict1531x: non-standard magnetic_reset sysfs ABI and doc
-  mismatch
-- [Medium] iio: ict1531x: missing sleep and odr rollback in
-  ict1531x_samp_freq_store()
-- [Medium] iio: ict1531x: unlocked iio_buffer_enabled() race in
-  ict1531x_samp_freq_store()
-- [Low] iio: ict1531x: commit message omits probe-time MRM in
-  ict1531x_init_chip()
-- [Low] iio: ict1531x: redundant ret check at end of
-  magnetic_reset_store()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] x86/dts: cgu node lacks syscon compatible required by
+  lgm_cgu_probe()
 --
 
-commit ff7866b915d4fa4ac6863ad4480e236557a9b5d1
-Author: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+commit 5a15880491c5ea59d7ad63f4ed40aca5339718d5
+Author: Daniel Golle <daniel@makrotopia.org>
 
-iio: magnetometer: ict1531x: add magnetic reset
+x86/dts: Add MaxLinear MxL25641-HDK-6 board
 
-This commit adds a write-only magnetic_reset sysfs attribute to trigger
-the ICT-1531x MRM mode and runs MRM during chip initialization in
-ict1531x_init_chip().
+This commit adds device tree sources and Makefile wiring under
+arch/x86/boot/dts/maxlinear/ for the Lightning Mountain SoC family,
+the URX641 SoC, and the MaxLinear MxL25641-HDK-6 reference board.
 
-> diff --git a/drivers/iio/magnetometer/ict1531x.c b/drivers/iio/magnetomet=
-er/ict1531x.c
-> index d51d99f3db6bb..19618d59e0118 100644
-> --- a/drivers/iio/magnetometer/ict1531x.c
-> +++ b/drivers/iio/magnetometer/ict1531x.c
-
-[ ... ]
-
-> @@ -313,13 +330,43 @@ static ssize_t ict1531x_samp_freq_store(struct devi=
-ce *dev,
->  	return count;
->  }
-
-[Severity: Medium]
-In ict1531x_samp_freq_store() (added in commit "iio: magnetometer:
-ict1531x: :add pulsed mode and sampling frequency attribute"), does
-writing 0 to sampling_frequency while buffered pulsed mode is active
-leave the sensor stuck in pulsed mode?
-
-drivers/iio/magnetometer/ict1531x.c:ict1531x_samp_freq_store() {
-	...
-	scoped_guard(mutex, &st->lock) {
-		st->odr =3D odr;
-		if (iio_buffer_enabled(indio_dev) && st->odr >=3D 0) {
-			ret =3D ict1531x_start_pulsed(st);
-			if (ret)
-				return ret;
-			/* init frame count for ignoring 1st value */
-			st->frame_cnt =3D -1;
-		}
-	}
-	...
-}
-
-Writing 0 sets st->odr to -1 without writing ICT1531X_MODE_CTRL_MODE_SLEEP.
-If the buffer is then disabled, ict1531x_disable_buffer() checks
-if (st->odr >=3D 0) and also skips entering sleep mode, leaving the chip
-continuously sampling in pulsed mode.
-
-Also, st->odr is overwritten before ict1531x_start_pulsed() succeeds, so
-an I2C write failure leaves st->odr out of sync with the hardware.
-
-[Severity: Medium]
-Can ict1531x_samp_freq_store() race with iio_disable_buffers() on
-iio_dev_opaque->currentmode because it calls iio_buffer_enabled() without
-holding the IIO mode lock?
-
-CPU0                                 CPU1
-iio_disable_buffers() [mlock held]
-  ict1531x_disable_buffer()
-    lock(&st->lock)
-    write SLEEP mode
-    unlock(&st->lock)
-                                     ict1531x_samp_freq_store()
-                                       lock(&st->lock)
-                                       st->odr =3D odr
-                                       iio_buffer_enabled() -> true
-                                       ict1531x_start_pulsed()
-                                       unlock(&st->lock)
-  currentmode =3D INDIO_DIRECT_MODE    <-- buffer off, chip still in pulsed
-
-Because iio_buffer_enabled() reads currentmode without locking, the buffer
-ends up disabled while the sensor stays in continuous pulsed mode, wasting
-power and persisting across suspend.  Acquiring
-IIO_DEV_GUARD_CURRENT_MODE(indio_dev) before st->lock closes the race and
-preserves the mlock -> st->lock lock order.
-
-> +static ssize_t magnetic_reset_store(struct device *dev, struct device_at=
-tribute *attr,
-> +				    const char *buf, size_t len)
-> +{
-> +	struct iio_dev *indio_dev =3D dev_to_iio_dev(dev);
-> +	struct ict1531x_state *st =3D iio_priv(indio_dev);
-> +	bool mag_reset;
-> +	int ret;
-> +
-> +	if (kstrtobool(buf, &mag_reset) || !mag_reset)
-> +		return -EINVAL;
-> +
-> +	guard(mutex)(&st->lock);
-> +
-> +	ret =3D ict1531x_do_mrm(st);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (iio_buffer_enabled(indio_dev) && st->odr >=3D 0) {
-> +		ret =3D ict1531x_start_pulsed(st);
-> +		if (ret)
-> +			return ret;
-> +		/* init frame count for ignoring 1st value */
-> +		st->frame_cnt =3D -1;
-> +	}
-
-[Severity: Medium]
-Can magnetic_reset_store() race with iio_disable_buffers() on
-iio_dev_opaque->currentmode because iio_buffer_enabled() is called
-without holding the IIO mode lock?
-
-CPU0                                 CPU1
-iio_disable_buffers() [mlock held]
-  ict1531x_disable_buffer()
-    lock(&st->lock)
-    write SLEEP mode
-    unlock(&st->lock)
-                                     magnetic_reset_store()
-                                       lock(&st->lock)
-                                       ict1531x_do_mrm()
-                                       iio_buffer_enabled() -> true
-                                       ict1531x_start_pulsed()
-                                       unlock(&st->lock)
-  currentmode =3D INDIO_DIRECT_MODE    <-- buffer off, chip still in pulsed
-
-Once iio_disable_buffers() finishes, the buffer is disabled while the chip
-remains stuck in continuous pulsed mode, wasting power and persisting
-across suspend.  The same race exists on iio_enable_buffers() error
-unwind paths.  Acquiring IIO_DEV_GUARD_CURRENT_MODE(indio_dev) (or
-rejecting resets during buffered capture with iio_device_claim_direct())
-before st->lock avoids the race.
-
-> +
-> +	return ret ? ret : len;
-> +}
-
-[Severity: Low]
-Both earlier calls that set ret already return early when ret is non-zero,
-so ret is always 0 here.  Can this just return len?
-
->  /* do not advertise 320Hz because it is not possible with single measure=
-ment */
->  static IIO_CONST_ATTR_SAMP_FREQ_AVAIL("0 5 10 20 50 100 200");
->  static IIO_DEV_ATTR_SAMP_FREQ(0644, ict1531x_samp_freq_show, ict1531x_sa=
-mp_freq_store);
-> +static IIO_DEVICE_ATTR_WO(magnetic_reset, 0);
-> =20
->  static struct attribute *ict1531x_attributes[] =3D {
->  	&iio_const_attr_sampling_frequency_available.dev_attr.attr,
->  	&iio_dev_attr_sampling_frequency.dev_attr.attr,
-> +	&iio_dev_attr_magnetic_reset.dev_attr.attr,
->  	NULL,
->  };
-
-[Severity: Medium]
-Should magnetic_reset be a channel-scoped IIO_MAGN extended attribute
-instead of a top-level device attribute, and does its behavior match the
-ABI documentation?
-
-This driver exposes both IIO_TEMP and IIO_MAGN channels, while MRM applies
-only to the magnetic TMR sensor element.  IIO convention attaches
-channel-type-specific attributes via iio_chan_spec_ext_info with
-IIO_SHARED_BY_TYPE (producing an in_magn_* attribute) rather than adding
-a custom top-level device attribute.
-
-In addition, magnetic_reset_store() is write-only (0200) and accepts only
-boolean true strings via kstrtobool(), whereas
-Documentation/ABI/testing/sysfs-bus-iio-ict1531x describes it as a
-magnetometer power mode without documenting write-only access or the
-accepted values, so userspace following the documentation will get
--EACCES on read or -EINVAL on writes.
+> diff --git a/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi b/arch/x=
+86/boot/dts/maxlinear/lightning-mountain.dtsi
+> new file mode 100644
+> index 0000000000000..c226dc99c28be
+> --- /dev/null
+> +++ b/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
+> @@ -0,0 +1,87 @@
 
 [ ... ]
 
-> @@ -460,7 +507,8 @@ static int ict1531x_init_chip(struct ict1531x_state *=
-st)
->  		return -ENODEV;
->  	}
-> =20
-> -	return ret;
-> +	/* launch MRM to finalize init */
-> +	return ict1531x_do_mrm(st);
->  }
-
-[Severity: Low]
-Should the commit message mention that ict1531x_init_chip() now
-unconditionally triggers MRM during probe?
-
-The changelog only describes adding the magnetic_reset sysfs attribute,
-while MRM actively pulses current through the TMR sensor element and
-Documentation/ABI/testing/sysfs-bus-iio-ict1531x notes it should not be
-run in an ambient magnetic field exceeding +/-1.2 mT.
+> +		cgu: clock-controller@e0200000 {
+> +			compatible =3D "intel,cgu-lgm";
+> +			reg =3D <0xe0200000 0x33c>;
+> +			#clock-cells =3D <1>;
+> +		};
+> +
+> +		asc0: serial@e0a00000 {
+> +			compatible =3D "intel,lgm-asc";
+> +			reg =3D <0xe0a00000 0x1000>;
+> +			clocks =3D <&cgu LGM_CLK_NOC4>, <&cgu LGM_GCLK_ASC0>;
+> +			clock-names =3D "freq", "asc";
+> +			interrupts =3D <128 1>;
+> +
+> +			status =3D "disabled";
+> +		};
 
 [Severity: High]
-In ict1531x_probe() and ict1531x_remove() (added in commit "iio:
-magnetometer: add ICT-1531x driver"), does destroying st->sw_trig in
-ict1531x_remove() cause a use-after-free of struct iio_hrtimer_info
-during device removal?
+Can lgm_cgu_probe() probe this cgu node without a "syscon" compatible?
 
-ict1531x_probe() creates st->sw_trig non-managed with
-iio_sw_trigger_create(), assigns indio_dev->trig via iio_trigger_get(),
-and registers indio_dev with devm_iio_device_register().  During unbind
-or removal, ict1531x_remove() runs before devres calls
-devm_iio_device_unreg():
+lgm_cgu_probe() in drivers/clk/x86/clk-lgm.c calls syscon_node_to_regmap(),
+which only creates a regmap when the node is compatible with "syscon".
+Since nothing registers a regmap for intel,cgu-lgm via
+of_syscon_register_regmap(), lgm_cgu_probe() fails with -EPROBE_DEFER.
 
-  ict1531x_remove()
-    -> iio_sw_trigger_destroy(st->sw_trig)
-      -> iio_trig_hrtimer_remove()
-        -> kfree(trig_info)
+Without the CGU clock provider, asc0 cannot obtain its freq clock in
+lqasc_probe(), breaking serial console bring-up on this board.
 
-  devres_release_all()
-    -> devm_iio_device_unreg()
-      -> iio_device_unregister()
-        -> iio_disable_all_buffers()
-          -> iio_disable_buffers()
-            -> iio_trigger_detach_poll_func()
-              -> iio_trig_hrtimer_set_state()
-                -> hrtimer_cancel(&trig_info->timer)
-
-Because indio_dev->trig still references the trigger whose drvdata points
-to the freed trig_info, removing the device while the triggered buffer is
-active causes a use-after-free.  Registering iio_sw_trigger_destroy()
-with devm_add_action_or_reset() before devm_iio_device_register() ensures
-indio_dev is unregistered and buffers are disabled before st->sw_trig is
-destroyed.
+Because Documentation/devicetree/bindings/clock/intel,cgu-lgm.yaml constrai=
+ns
+compatible to "intel,cgu-lgm", lgm_cgu_probe() will need to map the registe=
+rs
+directly (e.g. with devm_regmap_init_mmio()) unless "syscon" is added to bo=
+th
+the binding and this DTS.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-iio-mag-ic=
-t1531x-v1-0-e64942d73e49@tdk.com?part=3D6
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796654085.gi=
+t.daniel@makrotopia.org?part=3D5
