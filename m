@@ -1,101 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796675740;
-	b=IuCX2z2FyIgTY7EQO4hvy16AGlDFKs0zaxVuHDwZuxZImjjGTXLJxWgSvWqXE1eNYiyF
-	 JbdR01kohEB0PDocmppMhUjAmtqjXjHMJLSZoMr7Y32J86ZLgY4RlAmDPULPpc4ifDzM2
-	 MBhFpIDKwOXtQH7oBTsvjcX4KgAKMoVpK1IlhfGiTMddJUXcbi1FNsNZ5DUAWWy5OFGeZ
-	 IKwaCxYcj7sFvNClme1ySgYOZ7IbQ3XHh37cmIZaKWkn8vp+Eb0qxGuJwmbRtwQqrNc+R
-	 bbmD/ANcwQqO3qp7fNMITFz1zOg4/w4Mj+SfqrHP1oaQD0QP4pZE1Ewl610oI9xuZ2w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675740;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oI2WwIEdLWeUWvp/KsLkQlBAd0CarR8ze7oFnaNUIRQ=;
-	b=B4QyvvRMLNM20ADs3Jpgq843uJChsGCtI5361K0Oa5chDSDOXa9EQZPSREXSdKLS12aX
-	 G/3HqH7By4N4MbnLti8GaWzmzTqdg2lz16fq2sfX8//wAZUr20XVlbzV1/d1cn4mQPaTx
-	 eFIN2N/aO4mhBrCVekQTjKwhPNWtdyh4BW8K4VzRKU/bji1NI5dhbgMwhUrPLHphespIJ
-	 DPIZIlhlEqEwKeWJtpBlcMDOVx+oDRnoOu49kNrDvIvxotRjvAJADErnb+FwCN+CgfiDy
-	 7YU9cxfilPuZ+Gy9wUJAgwAiFA2ryewJaGI3+vz8Oigk+aURMzQKRhcX3rP4im0DOLg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmAFWHpo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
-Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796675893;
+	b=RuUhCWO9dXMyi8D9NBo3JL4qPBeAxTM8eQlQczUR/pC+R9iU80Y2O9fc/s1uU9wGmbAe
+	 SoGkNCtQJ/2TizJpyXD+OBy+/goJOuLjdN8X6BwysDYojLQzjuOBXo9ZX7RQPCplpFxaL
+	 wNwQ9F0gSyvqDC78uDMELy53IN6ASjMCBg7pcE6t6Ngf2842f9Jx7g7NRP+2Nq1eWF+Wl
+	 BXOiAlsfbBUQUfVu/ReSo7rpFl5PTNrIB7NjZhvUFW3DZ5vBBeNjIHCiqiHNE0tEyPGLg
+	 eBiDsr7VF+5EYZH6/QFOS0buHTr1GGz81qZL/d/OFlNEoLW2iRRLk9B6qo7myDfas8Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675893;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=j7qeTw34CYXx3HWNvBWb2VnHQN9HGSAckM4iNabo5B0=;
+	b=yhsGvx45LwSZqWNwnpXnM3AqXRdoLEvM0NQAYFimMmFdMg4hKpCDe3hAkJt65Qz15ToM
+	 +MCO3Kqb4A8du9O44PK0LLuERBwe6wOZQZ78R30YZUfNCXbvSWhrNl+/wYJXBlbPwLmc7
+	 coVspyt7SobNuvEer0P+CAN5Dgsq8wmBpU2OVmq95rsZj02klVUkY3AzlIgBBXiv/opES
+	 kgDCtIlegPGGUzR2hVwhoip1SPtwh/Ios3Mr/5QdshaPLgAhJ/on6l7TOo0Rc4m0xQxVN
+	 5phUeUMqj0M6kPuDGkn7fbT8mYs8ijirYMmRXiVj3Pb0yvXruTbIN2+/OvgFzMPu+0w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HifqFCqj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 665AD606A31C
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 20:35:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 665AD606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F666606A335;
+	Mon,  7 Dec 2026 20:38:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmAFWHpo
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c39c3bb0d3so1180125e87.2
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 12:35:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796675739; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gEGfrbHpo3M7m9hVh1S/bKcZmrJA9r7en/VtH4Q4owUTVltlSV6UThaMUtNPUPt85A
-         j8/qqIK/kF7iyIZtHfGt/PiM8uP0gaqPgBu3qupizwA20TagukAKFAEimSM9cXoYILoZ
-         l1p5lQ8NkJpEAHQSFNZyiqF6SAJCtxQBWheX6vkl5ZnjltaypPygaMcz+XHX6rdJX+Qp
-         pOdnsJjQ7ynrNdXg6RnunUKF7l3cudKEIzhKiAZKQAUzrxti2YDMiM3Z77vyaXw1SQ76
-         HXdovPqWgfSpKy6F88d9DfO+3oRaitQPfJrhmrwJzQ77n5pechqn8Pklve94oArvHLiL
-         583w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=oI2WwIEdLWeUWvp/KsLkQlBAd0CarR8ze7oFnaNUIRQ=;
-        fh=yQ2BMABZHoW+cHECR3b8ejizj09Wp1HbGnL1T3RKXUM=;
-        b=O2YIKPCjLt1UUiW1QSEP4/jV+Z2ErwI7x3iEVzbv5N2zowm+qrknRk7J0WlVpCF3sz
-         XoLAHmE4kGw0HLlYqpWr+pHPRDKp0WbcDJdBTnJ+jtx3ybnvbRxi+GZwvKrshryLDU0/
-         Ks54uncA9bqceEZV9kbCF8pLpFtsEzjRZIUFYFgWtRy/8kHdwED/zZLeh5PenG4pBm2l
-         lvmkYIwPqZe0/dxOom2PqRXxSDmdAfOz0w0vhrG0iNY2hfcruuXYSS24gMPm+eDFeHgM
-         HxHIiPierrh4yFOIExF3yhi1msETFpJz4TdRAE/s6D0HkPXSbPIaJJiH4m8ZP8xAwQw6
-         a6aA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796675739; x=1797280539; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oI2WwIEdLWeUWvp/KsLkQlBAd0CarR8ze7oFnaNUIRQ=;
-        b=BmAFWHpoMe5NyqAVaTdyHKOeAm74Zfs4wT/LVl3a2Yonqmhq+vB1e/kQ4LV23/pZob
-         lWXMTGEnuPY2XqmiF9pgWXYSk9UiSIcrQHasflYj7iLE9fdGykqjK+qUG/cXO2E8luSd
-         1FJ+Sh6hRp+xMPZLkeSyrYRhkzQHQDt3Nb49bDQ0IXaF8yOpDcq/dvNfBs4Z+F72mg47
-         FcbrowsC7YpvCIUtHbXf0UjEZuSxdhGpPsBDhTQiQzN3u1AGr67nuaZWHMAvmodjnl9k
-         +hnH3ENW+ovzvTU95oXEKiVLsxw4L4XsYscMkK2n6qGPHeQ2yzHcdYHMDUddNKIS7alg
-         w9QQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796675739; x=1797280539;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oI2WwIEdLWeUWvp/KsLkQlBAd0CarR8ze7oFnaNUIRQ=;
-        b=r35B6SYzNmvZlMbkZiDmRKN/4vse5KKaAMkMhcXE68mvVBmEpXmYcvjS24PvfDO6RC
-         CkbF4VHIIts98i5vy9STA0LmcqieUU8XDrMdlyP5y1XuFPQeJBJJI+VfM+MzniOxc5g1
-         pwCpHlygBChSV3DTFXe6Txc4PAvBXu8znGeoBZvvknm8WK6Kbl0XPRRQ6UlzSPCtu65b
-         2uGPsMvazwoHD3ttHKsmciWav39DJLAKSNc646aQdU+rzPEkfLNF3quD/NEmIsC9sjin
-         HC371jwaJmRuEfzECqwfJuNrMcPzzrvxl562koUPxonvtpfiro3OUzyG66M7QM51x3Vv
-         TgEw==
-X-Forwarded-Encrypted: i=1; AL+hErHkfKEXn10nnDyE+7YRknCDF0uuxDaXT5zybz4Vg+K/uGVoe5/dLj0jV6OtYyYlimZ8fjlDDJmroGo0@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1BUjTpiExLXig6I6b4jjuX5krro+r3UHObRN8BTyEHhAIS63z
-	tKVBqO85ZHDmDP20BUjZo4L1beYglX2J5YnDzO9N94myvBjXRulIPKWxtausMq2RY9b193MNDak
-	g93/w8woe3Tk9/PP6f93JF7j+DRTTrN8=
-X-Gm-Gg: AZFdTZdY42ZEmGvJcf3h76oPzkEQxzq4Up82a8N/1TnTpx9NWYW3oS/AcTSUsG/V3hh
-	z9kZu2c4ojJWkJBFNtJX0n+hl0IrBSSh9epI4ohSHf+flLLrOl8MyQbn/SQ3Ufa69PybK/3G1of
-	Tv3C3RnRcFYK9u1Qu0Ra0OIw7Usc6iKdMO2yK2HZWX89+8x+alKlogGgGeTAPiOHqJ0rYLy2+Yl
-	W9+pOEEGz9sbxyFmDfdjV+8OHMyMvxPg7fM2I8xQRic3i22rirm5qt5pGSYMnD93/IwWCrLRi1u
-	wY4y0SZMGIkv5ruTlW6sKZ7eEzNbDfqN4ysDrygvIU5LjfPU8WdCvfyQb6phFoDa418trckAI5z
-	Agm9J+wi52mdHE6bdhSdarjoSEZ4rlb4HsLkhnJDn2jy9dPqZ5qvQwi97+vH3EsTFuJtzRJM4p1
-	TgaQOkisbyGTxT8KyaLMOlpoMtOA==
-X-Received: by 2002:a05:6512:252a:b0:5c3:5fb0:8519 with SMTP id
- 2adb3069b0e04-5c386165aaamr2805039e87.27.1796675738535; Mon, 07 Dec 2026
- 12:35:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HifqFCqj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921011F00A14;
+	Mon,  7 Dec 2026 20:38:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796675892;
+	bh=j7qeTw34CYXx3HWNvBWb2VnHQN9HGSAckM4iNabo5B0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HifqFCqj1g9J2/2TydK9KynRKekygS346Ba0PXGs0lHZ77BnzyzS1ZbRviY2AAv0B
+	 XPrHMQiG+FPOt+996rnP8uvsxtVGlzVkY0OkBWrj+F32nMxwjw59cw33srmEZXbuJV
+	 0PvO12dsZryc40c5fCp2FjE/krFcefE+19GbBTvYPRJBNZOL0VpgjqxtELXY9LiZ/1
+	 0rHIo+xX7pKfP8PSEmQeDCAOtqYgSLo5Z/n3rfOvRYsncB45KxwxFvibuIchxYYuAw
+	 nW+/5U55PtdNXQkcKDf7/txVfUanzzqkW0PwVpeXtNRqh6FMVyVuJfZqUI4cC9yLlK
+	 vJYLBZwMRVOsQ==
+Date: Mon, 7 Dec 2026 14:38:10 -0600
+From: Rob Herring <robh@kernel.org>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun50i-a64-usb-phy:
+ Add Allwinner A733
+Message-ID: <20261207203810.GA3287559-robh@kernel.org>
+References: <20261130011623.3475209-1-alastair@d-silva.org>
+ <20261130011623.3475209-2-alastair@d-silva.org>
+ <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com>
+ <9b3dc660c6848fff732409000070a22643a5a593.camel@d-silva.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,62 +76,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207193010.158276-1-festevam@gmail.com> <axcRKv8CICV28Zgz@SMW015318>
-In-Reply-To: <axcRKv8CICV28Zgz@SMW015318>
-From: Fabio Estevam <festevam@gmail.com>
-Date: Mon, 7 Dec 2026 17:35:26 -0300
-X-Gm-Features: Aa3M54qaX5DUB7f-CnCB6-YFXLAY0X3jbp-e1t71tIgOdEtcc-u8MkvSBbXfOaY
-Message-ID: <CAOMZO5Bk1+kgr3Kfn=oeJMHC=QqLYRqvL9vq0yX0LLMd+zSBxg@mail.gmail.com>
-Subject: Re: [PATCH] ARM: dts: imx6qdl-sabrelite: Remove undocumented 'gp-gpios'
-To: Frank Li <Frank.li@oss.nxp.com>, Gary Bisson <bisson.gary@gmail.com>, 
-	Eric Nelson <eric@nelint.com>
-Cc: Frank.Li@nxp.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	devicetree@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9b3dc660c6848fff732409000070a22643a5a593.camel@d-silva.org>
 
-Hi Frank,
+On Tue, Dec 01, 2026 at 10:07:49AM +1100, Alastair D'Silva wrote:
+> 
+> On Mon, 2026-11-30 at 08:24 -0300, Vinicius Pedrosa wrote:
+> > Hi Alastair,
+> > 
+> > On Mon, 30 Nov 2026 12:16:15 +1100, Alastair D'Silva <alastair@d-silva.org> wrote:
+> > > The A733 USB PHY requires the OTG/PHY register bus clock (bus) in addition
+> > > to the two PHY reference clocks.
+> > 
+> > My A733 PHY binding v2 [1] already adds this compatible with the D1
+> > fallback, and Krzysztof acked it. Your patch adds the same compatible
+> > without the fallback and requires a third clock.
+> > 
+> > On my Cubie A7Z, USB1 enumerated at high speed with no bus clock
+> > specified in the PHY node. I haven't checked whether CLK_BUS_OTG was
+> > left enabled by firmware, so this doesn't establish that the clock
+> > is unnecessary.
+> > 
+> > Is there a manual reference or a test showing that the PHY needs
+> > this clock explicitly? Could we keep the D1 fallback when combining
+> > the binding changes, if it's still appropriate?
+> > 
+> > [1] https://lore.kernel.org/r/20261116105544.669029-2-vinicius.eduardo.pedrosa@gmail.com
+> > 
+> > Thanks,
+> > Vinicius
+> 
+> Hi Vinicius,
+> 
+> Thanks for pointing out your v2 series. I tested `CLK_BUS_OTG` gating on
+> an OrangePi 4 Pro via `/dev/mem` (`0x02003304 BIT(8)`):
+> 
+> - With `CLK_BUS_OTG = 0`: `phy_ctrl` (`0x04100400`) and `phy_ctl`
+>   (`0x04100410`) read `0x0` and writes are dropped. `pmu1` (`0x04200800`)
+>   is unaffected.
+> - With `CLK_BUS_OTG = 1` (even with `RST_BUS_OTG = 0`): `phy_ctrl` reads
+>   `0x40000000`, `phy_ctl` reads `0x00034818`, and writes succeed.
+> 
+> I also booted your v2 series on the OrangePi 4 Pro without
+> `clk_ignore_unused`: `bus-otg` stayed gated off (`enable_cnt = 0`) and
+> the onboard USB 2.0 hub on USB1 enumerated at 480 Mbps.
+> 
+> I will rebase v3 on your v2 binding and keep the `sun20i-d1-usb-phy`
+> fallback. Since none of the four A733 boards enable USB0, we can leave
+> `CLK_BUS_OTG` for when PHY0/USB0 is used.
 
-On Mon, Dec 7, 2026 at 5:04=E2=80=AFPM Frank Li <Frank.li@oss.nxp.com> wrot=
-e:
->
-> On Mon, Dec 07, 2026 at 04:30:10PM -0300, Fabio Estevam wrote:
-> > The 'gp-gpios' property is not document in ovti,ov5642.yaml.
-> >
-> > Remove it to avoid the following dt-schema warning:
-> >
-> > 'gp-gpios' does not match any of the regexes: '^pinctrl-[0-9]+$'
-> >
-> > Signed-off-by: Fabio Estevam <festevam@gmail.com>
-> > ---
-> >  arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi | 1 -
-> >  1 file changed, 1 deletion(-)
-> >
-> > diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi b/arch/ar=
-m/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
-> > index 308db8af7371..a94428e3c25f 100644
-> > --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
-> > +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
-> > @@ -366,7 +366,6 @@ ov5642: camera@42 {
-> >               reg =3D <0x42>;
-> >               reset-gpios =3D <&gpio1 8 GPIO_ACTIVE_LOW>;
-> >               powerdown-gpios =3D <&gpio1 6 GPIO_ACTIVE_HIGH>;
-> > -             gp-gpios =3D <&gpio1 16 GPIO_ACTIVE_HIGH>;
->
-> Actaully, I want to remove it long time ago. But I am not sure that
-> gpio1 16 control what. GPIO1_16 connect to PIN33 of J5. But I have not
-> found camera module's schemetic.
->
-> according to datasheet of ov5642
->
-> F9 GPIO0 I/O GPIO port 0 / AFC port 0
-> F10 GPIO1 I/O GPIO port 1 / AFC port 1
->
-> Most likely connect to F9.
->
-> So I think it'd better fix binding to allow control F9/F10, even through
-> driver have not used yet.
+No, Vinicius' series should be fixed. We don't want incomplete bindings 
+nor patches that don't apply because of dependencies.
 
-I'm adding Eric and Gary in case they could help clarify how GPIO1_16
-is connected to the OV5642.
+Or maybe this is another case of needing a bus/interconnect driver to 
+manage bus clocks?
+
+Rob
