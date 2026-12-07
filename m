@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677473;
-	b=5aH2zOL8seNMK5fvvwAreiTV8faXKQ3BU5iVS3U7CpcSHqXR1qR73jLyoOODxqp75wbZ
-	 T6O/1sUYDPRLh75XTRLXWidg8A077umJMSC9ISu70hWNn0XBWTBxdDKY1S8mwsNZ5keRl
-	 iTi6YoZ7lV03v/uTHwtDqozrSNN8e8u2VIdRVUfCodh45eg8SFQNRmCqAwutxHrbutxYl
-	 ygGMl+5fTAUn3bjA2wp0FwS7KuZerEI5o6EBcf6cW+9FOFxJREf7PX/tAloJA1DnOdyL2
-	 j3x23kHZKv0TbSabRWz+mRtrcocGOLa68CtG0tARP2KAezmm9Oi8IO4nJNk87WRRj5g==
+	t=1796677475;
+	b=xSRsDhlTuOd4088zfkRtE9ZoTBnqsXgRGuEJBJUiZa3zSs6Zn+Gdxs3ZiuJE0bDB/1jt
+	 +2OWyk54/KFrRlGuYPZqZakZg6xrp8S/OhXt/PntKaZ1nb5PROuFY6+mLQix/DrJhHoBB
+	 BrRjy3FK4EUpLqfftofJCM67vr7JqFV1i46NNaBBBC597MrJehrupTXBVwrzFNUtNEop4
+	 L8Hf3AHK4fdL+Czhj4limO+UAp5zjUNarMtGNh/k6CHBwFMHs9ZdlCKLiKGgtSM2wXGAn
+	 7v0S2Azgy+RSCjxfviej64l9biXAn8VkPlVSfJ/aF8eWp5jJJb6cIIK3ZPIJ+ji5YZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677475;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IGbgbZXH7uLLK9LonwdqrL6SjElt0BDTlzuaCWZiqTc=;
-	b=wIAhTjkGxFszM3SxsU6bf8b6u4EgDFyQy9zmT/CWgFpmrDzRggjGipfwThg9ydBOS1J9
-	 KdnYVfmb6cXlV1C9Xu5giSA8fZIZyIX+vWvU+hYLlFaAepxRtevIzvOU+/nPnQ0bgZGRk
-	 XORx9j0uw/Lj333/baYVrhCEoInO7YcFi0eSDqUva/nCjGEEquW3CiGYIAuroJTDQyQI3
-	 FA00GlSSebCZtCc2jzMcsCVI6aSyMiBIiwRdV9w+f5z2ViWjbMqMMIdzpr3mniKvfYFJK
-	 Neh82dmScEEWEJ10MR1nK43q2lb4oTJdVp+l2g4334eHxOkJfMP+KNMmvF8FGcaPPwQ==
+	bh=jdTiGTwglbfOqc/8amEFZh8pCtk9w6L03gA93pJ0ZyI=;
+	b=0tCUQUU5JWx47peDknH5W6/Jg3vA9kcSChEXBQlBEMuS1hV5owXJtFYwVo0oHvuXU1/I
+	 Ci+W1hECqOhywfk7oUkoyUKN0uoTGXZu/7ITFMg0gDr0pwTKAO5MfThGmS6kRHBNv1/0Q
+	 07KHS9Tdw+K7NXLJxOfrRDlmGdVQsR4eYZ7qPW0fnsPmVRN4Vr1i3cQauNBEQ+DccMJFM
+	 4N4oRmkweusFokM0pMwkViHnYogAXBF68/aybVu/vbEHZfnTX48BaX7p87UlJRONFDf77
+	 UkM8cqYgypzC00hMNR3LBVweyYmSh9cI8Irn8RdRGv7JWmG1M5ZgOu1LYKWUtgU0teQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VB5LC2iy;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hpY5ZT/N";
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 372A5606A32F
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 21:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 372A5606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B221606A32D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 21:04:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B221606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VB5LC2iy
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b567ae3c66so1731698a91.0
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 13:04:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hpY5ZT/N
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b83df6b9baso344053a91.3
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 13:04:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796677472; x=1797282272; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796677475; x=1797282275; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IGbgbZXH7uLLK9LonwdqrL6SjElt0BDTlzuaCWZiqTc=;
-        b=VB5LC2iycCJm6HHjgfB4MowkzofWneJCeRvrIzhSIT5TYuAxviiQQGbTy2sgwlyTHU
-         sfwqzhstnFZmeTbo5tDqVz02OAeC3+77ETneGsBSTkrxvvE2OqQP8OCdJGbgyIkXQZ/D
-         GfnPgK+CbMl1PAAct9LWhget3QfTM1Orp/FDQsDRcDMSlaRU4NTJ3GbOwSXtzh6+KPP6
-         e9enZtc0fIZQmnkQnVXD1n6mlxGwK3ufV6f0y7M93FVTaQZ+dQQq9nkSEhy11uRwcAsN
-         GACuyS0tS4xQEbBWOgM+A8DCGbI225BfNM5iOstoUwOdDUrbqb4W1FjljU1NHUIYoCiW
-         7uiA==
+        bh=jdTiGTwglbfOqc/8amEFZh8pCtk9w6L03gA93pJ0ZyI=;
+        b=hpY5ZT/N5EAXHEhw/03WI+IBqh/vRRSlgQ68fDy+4wTrjxnVUJrDJA9TJbkOQTpVSt
+         R1UQN3TNtLmhsGEJqcr9QpG8cOUQNuLwxc+NA4xa9UitZSuHHCtUSfQzwe6xHXKDE/i/
+         25sIBm/26TOC1OLo9IrDOCEind0Pf0BGQN4kf9ud0udf545tUF/+yK3EuVatQW9Bz1EO
+         dKXCVker/c+A8rH6GgWBaWB5cMss/nbPABnke7QSmrqIB3GfaLLRzjsqhHk4CsDNAXES
+         QtloGdfNg/coYELWFu9u+ssAnAzlPX6gY+08BYcgcKrCedOuGGd5EqJEid3/xo3B5Q6q
+         OtYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677472; x=1797282272;
+        d=1e100.net; s=20260707; t=1796677475; x=1797282275;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IGbgbZXH7uLLK9LonwdqrL6SjElt0BDTlzuaCWZiqTc=;
-        b=bnREN3/ByxRUzKEhdyAzqudcWC58chiv6aHgrvBFub7tS5WTDSonN4d5GKGcYAWxG5
-         CX3ZA9v2yWAJFgjcqjRJN1XjTcZhFBUYzFbYaD/TzvMlvcYkfSidXRTFIlyrWGv3N5v8
-         to9mLgTja2b15qIwXLraIECX2BlyOxWKwvl7LRvmesgSeTKN2SQUmaNhDgKreq0eu3AM
-         nc3c01wzm1n8bsoCVD6e5Saer/3nG6I43FXXd//wpzRX/ITOb2+Vhz+gEASDG/VIBBfE
-         8je+gLk1gWnzEG5xEDd9F4+Js+9py5BKXqikHdgqXJI5LbrrKxpsrFU/iF4mImMEzGC5
-         n4iA==
-X-Forwarded-Encrypted: i=1; AL+hErFyW7fQi9oqbQimTxXIoOQi0/3x97xg+M5RURRfJJtiSgf3I8WKJkbZEEiER1UN2jcgVovxiQnzUWCe@vger.kernel.org
-X-Gm-Message-State: AB4q+uGIxdE2M89V92BBJXLP/BUC1lBeoy5puPdh0U/5v+prXSDJMmjM
-	4LetFcTApTARy7PZAgRYIZBbFvI/77/UsjqtbV+CrkOk5UL1TVwG4JU2
-X-Gm-Gg: AZFdTZcIr+DO1JmRmeO6g5OLucg4Yady2EjNkHd0jqbNUuE8TaBG46+VTenA77NxG/f
-	a6KaW85unbkyxHEpQ+xIcYM4u1UXuLdXt/h4Imzwb5qNFCpnNioaCdvOyWbZv0oTS5Ij0U8gRGn
-	CzZCtQYa1YMaG1FpNNLQW9/ZtP26ibcTUe6dMpZQ8CUPFWXjbuhGrR2dTVBJZJfb7Et1ASXT0AD
-	3soP38rCt08xzE4EDEq5gDOkVtaRKj4hZMLf7FIDWbAXmCYGh00yWhljk9ijTcp7uU+6ID2CCTU
-	2kngEFA9J9Jd3usfyKuj1ZOxhRYemvbQJTTbL5S4op7hDKmA81AoNfdJRiqq4VqHcrj3v/Y+56D
-	yxby4oFNB6IkJPnt/TH/IBakbI3mjxAcE69KZAySGx1rUd97ojazLzrLAmPQd3rrX9cKvSjWXRF
-	f78RdOXdMIv/AJr/VABYD1W24fMpPeKnC5vDNdo1FEtw/WtS8Ll3wSm/t9Psot1E6Q2QBnFs8sL
-	6ZQLpgpCVKmrd+kN9CyTWBiO2cDy3oWnSSJogDYlR47vAO3vb5kZ5kzY5vs4q3Jd7R2Aj8JuP5B
-	s+xDTEc6xY0O2K3Zgfa9rpX8+nFpolQpJbBECMU04O1NAPw0D2KzdbErhk7r5r5JR7T0f7mx37C
-	w0x8YwrPuC/ClY5Tn0nX9+B0XPpoTLKGH0MBQZJPAR+Z6qHi+iDPlorKnnqeI1tvVBHB1f9/L2t
-	3Tzg==
-X-Received: by 2002:a17:90b:4e8f:b0:3b5:29e:11a1 with SMTP id 98e67ed59e1d1-3b5e06a6307mr11408664a91.53.1796677472397;
-        Mon, 07 Dec 2026 13:04:32 -0800 (PST)
+        bh=jdTiGTwglbfOqc/8amEFZh8pCtk9w6L03gA93pJ0ZyI=;
+        b=j6qPIfB1MgozQkmNaDeQ27x/MHwZBqTSNO3Vqbh6RQpc/7xApH6wOaVaiX48eLKcV6
+         gRKaFtzppnxWbrv3sQHZsK9Faysg3B1BuiHQuPHym9GzH6dfUXGgE2pfjZ4Di0qw7jZs
+         8lxdzR8iNHQYLIdLoFZAYkaMgkJ11+CLeB2Mb3tLPFCEOUqYAUN7e9hA1BdoVgdBJGXn
+         SA4uij6jWFGa+PPADplV451qc8prd9/ylI+rJ4MmpFxWhCsZ7YK7f+9YdflwYZ7gaYfq
+         rHyAwXEhx/gtxabmeSj0R02MjJrD7BW6Orgw361Oj2wx2OU17EfqUEl0mJbQwyyt0Kod
+         R8DQ==
+X-Forwarded-Encrypted: i=1; AL+hErGr9nsIKrqzRQ6QDnqZJal/HbT20rmn8rqCdNLeKof+CFgVmScleGcd/hybGYVvYDQjwWMFMzsjx9ct@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcGJ/s+NPjBW1p8fdCK8HTEjfV/nsNEiP/yx1gNHDrr01RqUQP
+	5EGmEktD0GbnZHE8//w3f0mo+gRW8oT2b+hBq5WUDlfgUk/YWxYMSPTi
+X-Gm-Gg: AZFdTZcyNMk60QO7GeOzaYhGbQP6qfA7/jeVNJmrFGoRtad/qwuIYQpe6t0Zdpnqhw8
+	F6U0s4brxgvlGjdAkuHIaLt3StrIoNUDncWgZhcF5zjmagI2yKYbLU+lnISMwWxY/lisu+PXA6I
+	wNGSPJX7QcWQWC7ijEmtApH2+bRv1CJ99L5GcZGD9hF5vtblqTZDmCSULYUQrtPwLQzIANzImEh
+	y/LkZ3+VLJBK4nsDQxFxpIPAUTrGCz4lbAWStWDic8Wru8OMyGKR2UwhQRT2KpyRAvynIy7JcW5
+	ZXaDAqs83ZNuurgOug5SBlIEpmXbxEulqPqLFnEPICIipvLXpC2Hpv9akOI0snOpkJqR9cU9ooT
+	7gpxEtfB3rKSABg7a1iT3xh7d+XYXykzeT4kw5ssjPlOZ12vCaPPNbA8mbyInrwjy2gP4Do9yD2
+	SSwYDm5+G0Xfh8iNwZ0/2nNrXUPWq1jskH7HSssbHS8xu2m8scWV4aOj9rBc099YXxYA721bUvb
+	KEMDZYSpnKbLRX9HSqp6rFnR4A8Kqd8/JamROiWj9b1GyOaJ1f14PP46bZ6wB//t3zw2o2XUPA2
+	g6jsnQnezG0INRjnYcXbl3QFJwh0I9vvyfW7K1u0Ory71Ax0AZpF7Nc3H+2iakF5DpVYT82hG2z
+	m3pngsE/b7tysSnrXFghRKvE3Es57CIc1t+Lz9H/VBqI4h+UnGJTJy6EWc+CnTUuxG/T/Hftp78
+	o+Ig==
+X-Received: by 2002:a17:90b:562c:b0:3ab:9c73:12f with SMTP id 98e67ed59e1d1-3b5e0635c9emr10625844a91.24.1796677474629;
+        Mon, 07 Dec 2026 13:04:34 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm111111a91.1.2026.12.07.13.04.31
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm111111a91.1.2026.12.07.13.04.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:04:31 -0800 (PST)
+        Mon, 07 Dec 2026 13:04:33 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Florian Fainelli <florian.fainelli@broadcom.com>,
 	Hauke Mehrtens <hauke@hauke-m.de>,
@@ -91,9 +91,9 @@ To: Florian Fainelli <florian.fainelli@broadcom.com>,
 Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
 	linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org
-Subject: [PATCH v1 1/3] ARM: dts: BCM5301X: drop label = "cpu" from CPU ports
-Date: Mon,  7 Dec 2026 13:04:10 -0800
-Message-ID: <20261207210426.70691-2-rosenp@gmail.com>
+Subject: [PATCH v1 2/3] ARM: dts: BCM5301X: Archer C9 v1: enable gmac2 alongside gmac0
+Date: Mon,  7 Dec 2026 13:04:11 -0800
+Message-ID: <20261207210426.70691-3-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207210426.70691-1-rosenp@gmail.com>
 References: <20261207210426.70691-1-rosenp@gmail.com>
@@ -108,483 +108,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The "cpu" label on DSA CPU ports has no meaning: the DSA core identifies
-the CPU port by its "ethernet" phandle and ignores the label. Remove it
-from all Northstar boards, along with port nodes that only existed to
-set it.
+Port 8 is the switch's IMP port and connects to gmac2, which is present
+on all Northstar SoCs. Port 8 supports all switch features, including
+those that rely on trapping frames to the CPU, so enable gmac2 and its
+CPU port in addition to the existing port 5/gmac0 link. Port 5 stays
+available for traffic that cannot be offloaded.
+
+Requires the addition of an nvram node to specify the correct MAC
+address for GMAC2.
+
+Also specify the WAN MAC to avoid having to do so in userspace.
 
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- .../dts/broadcom/bcm4708-buffalo-wzr-1166dhp-common.dtsi | 3 ---
- .../boot/dts/broadcom/bcm4708-buffalo-wzr-1750dhp.dts    | 3 ---
- arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts    | 4 ----
- arch/arm/boot/dts/broadcom/bcm4708-luxul-xwc-1000.dts    | 4 ----
- arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts     | 4 ----
- .../boot/dts/broadcom/bcm47081-buffalo-wzr-600dhp2.dts   | 3 ---
- .../boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts    | 3 ---
- arch/arm/boot/dts/broadcom/bcm47081-luxul-xap-1410.dts   | 4 ----
- arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts   | 4 ----
- .../boot/dts/broadcom/bcm47081-tplink-archer-c5-v2.dts   | 3 ---
- .../boot/dts/broadcom/bcm4709-buffalo-wxr-1900dhp.dts    | 3 ---
- arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts    | 4 ----
- arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts     | 4 ----
- .../boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts    | 4 ----
- arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac3100.dtsi  | 9 ---------
- arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts    | 1 -
- arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-885l.dts   | 4 ----
- arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts   | 1 -
- arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts | 7 -------
- arch/arm/boot/dts/broadcom/bcm47094-luxul-abr-4500.dts   | 5 -----
- arch/arm/boot/dts/broadcom/bcm47094-luxul-xap-1610.dts   | 4 ----
- arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts   | 5 -----
- arch/arm/boot/dts/broadcom/bcm47094-luxul-xwc-2000.dts   | 4 ----
- arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts   | 4 ----
- .../arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts | 4 ----
- arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts      | 4 ----
- arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts      | 4 ----
- arch/arm/boot/dts/broadcom/bcm953012er.dts               | 1 -
- 28 files changed, 107 deletions(-)
+ .../broadcom/bcm4709-tplink-archer-c9-v1.dts  | 24 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1166dhp-common.dtsi b/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1166dhp-common.dtsi
-index 698685b889e7..6704340a9c84 100644
---- a/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1166dhp-common.dtsi
-+++ b/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1166dhp-common.dtsi
-@@ -178,9 +178,6 @@ port@4 {
- 			label = "wan";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
- 
- 		port@7 {
- 			status = "disabled";
-diff --git a/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1750dhp.dts b/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1750dhp.dts
-index 25a5abb42b67..719631423600 100644
---- a/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1750dhp.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1750dhp.dts
-@@ -174,9 +174,6 @@ port@4 {
- 			label = "wan";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
- 
- 		port@7 {
- 			status = "disabled";
-diff --git a/arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts b/arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts
-index 4c3feb950d5e..eeda1a7a3ccb 100644
---- a/arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts
-@@ -91,9 +91,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm4708-luxul-xwc-1000.dts b/arch/arm/boot/dts/broadcom/bcm4708-luxul-xwc-1000.dts
-index 9f884f11f8fb..71164f47f354 100644
---- a/arch/arm/boot/dts/broadcom/bcm4708-luxul-xwc-1000.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm4708-luxul-xwc-1000.dts
-@@ -94,9 +94,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts b/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts
-index 7bbcb9e735ff..b1196522c6a7 100644
---- a/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts
-@@ -142,9 +142,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-600dhp2.dts b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-600dhp2.dts
-index 6f466a584ee8..c39fd4e9cb4a 100644
---- a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-600dhp2.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-600dhp2.dts
-@@ -142,9 +142,6 @@ port@4 {
- 			label = "wan";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
- 
- 		port@7 {
- 			status = "disabled";
-diff --git a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
-index 1f4b7bb1b29c..ca7d14278340 100644
---- a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
-@@ -132,9 +132,6 @@ port@4 {
- 			label = "wan";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
- 
- 		port@7 {
- 			status = "disabled";
-diff --git a/arch/arm/boot/dts/broadcom/bcm47081-luxul-xap-1410.dts b/arch/arm/boot/dts/broadcom/bcm47081-luxul-xap-1410.dts
-index 7eda4acc11b3..efe7788c1abd 100644
---- a/arch/arm/boot/dts/broadcom/bcm47081-luxul-xap-1410.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47081-luxul-xap-1410.dts
-@@ -87,9 +87,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts b/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts
-index 64f56a320099..717954be8032 100644
---- a/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts
-@@ -154,9 +154,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47081-tplink-archer-c5-v2.dts b/arch/arm/boot/dts/broadcom/bcm47081-tplink-archer-c5-v2.dts
-index b06a5935bea9..a4aa7544bf02 100644
---- a/arch/arm/boot/dts/broadcom/bcm47081-tplink-archer-c5-v2.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47081-tplink-archer-c5-v2.dts
-@@ -136,9 +136,6 @@ port@4 {
- 			label = "lan4";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
- 
- 		port@7 {
- 			status = "disabled";
-diff --git a/arch/arm/boot/dts/broadcom/bcm4709-buffalo-wxr-1900dhp.dts b/arch/arm/boot/dts/broadcom/bcm4709-buffalo-wxr-1900dhp.dts
-index c72c76015aaa..8a26fb2fa6dc 100644
---- a/arch/arm/boot/dts/broadcom/bcm4709-buffalo-wxr-1900dhp.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm4709-buffalo-wxr-1900dhp.dts
-@@ -155,9 +155,6 @@ port@4 {
- 			label = "wan";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
- 
- 		port@7 {
- 			status = "disabled";
-diff --git a/arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts b/arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts
-index df926ee77a1c..1fe3de996f40 100644
---- a/arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts
-@@ -203,10 +203,6 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
- 
-diff --git a/arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts b/arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts
-index 3d48b2a6d160..58da050aa20b 100644
---- a/arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts
-@@ -242,10 +242,6 @@ fixed-link {
- 				full-duplex;
- 			};
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
- 
 diff --git a/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts b/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts
-index 7a9b7895dc05..bedd0b2219d8 100644
+index bedd0b2219d8..71522b1c5e3d 100644
 --- a/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts
-@@ -145,10 +145,6 @@ port@4 {
- 			label = "lan4";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
--
- 		port@7 {
- 			status = "disabled";
- 		};
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac3100.dtsi b/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac3100.dtsi
-index 2d2e7e581291..0f563a3950d6 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac3100.dtsi
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac3100.dtsi
-@@ -152,17 +152,8 @@ port@4 {
- 			nvmem-cell-names = "mac-address";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
- 
--		port@7 {
--			label = "cpu";
--		};
- 
--		port@8 {
--			label = "cpu";
--		};
+@@ -20,6 +20,15 @@ memory@0 {
+ 		reg = <0x00000000 0x08000000>;
  	};
- };
  
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts b/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts
-index a4c8928646d1..284d1807c4d0 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts
-@@ -77,7 +77,6 @@ port@3 {
++	nvram@1eff0000 {
++		compatible = "brcm,nvram";
++		reg = <0x1eff0000 0x10000>;
++
++		et0macaddr: et0macaddr {
++			#nvmem-cell-cells = <1>;
++		};
++	};
++
+ 	leds {
+ 		compatible = "gpio-leds";
  
- 			port@6 {
- 				reg = <6>;
--				label = "cpu";
- 				ethernet = <&sw0_p5>;
- 				phy-mode = "rgmii";
- 				tx-internal-delay-ps = <2000>;
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-885l.dts b/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-885l.dts
-index 7137bf2452a7..d1595dbfa58d 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-885l.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-885l.dts
-@@ -169,9 +169,5 @@ port@5 {
+@@ -127,6 +136,9 @@ &srab {
+ 	ports {
+ 		port@0 {
+ 			label = "wan";
++
++			nvmem-cells = <&et0macaddr 1>;
++			nvmem-cell-names = "mac-address";
+ 		};
+ 
+ 		port@1 {
+@@ -148,13 +160,15 @@ port@4 {
  		port@7 {
  			status = "disabled";
  		};
 -
 -		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts b/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts
-index 9029257fe1f2..234fb73f2320 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts
-@@ -207,7 +207,6 @@ port@7 {
- 		};
- 
- 		port@8 {
--			label = "cpu";
- 			phy-mode = "rgmii";
- 		};
- 	};
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts b/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts
-index 1fc92eaf74ea..62b7c249f0bf 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts
-@@ -184,7 +184,6 @@ sw1_p8: port@8 {
- 						reg = <8>;
- 						ethernet = <&sw0_p0>;
- 						phy-mode = "rgmii";
--						label = "cpu";
- 
- 						fixed-link {
- 							speed = <1000>;
-@@ -240,7 +239,6 @@ port@4 {
- 		};
- 
- 		port@5 {
--			label = "cpu";
- 			status = "disabled";
- 
- 			fixed-link {
-@@ -250,7 +248,6 @@ fixed-link {
- 		};
- 
- 		port@7 {
--			label = "cpu";
- 			status = "disabled";
- 
- 			fixed-link {
-@@ -258,10 +255,6 @@ fixed-link {
- 				full-duplex;
- 			};
- 		};
--
--		port@8 {
--			label = "cpu";
+-			status = "disabled";
 -		};
  	};
  };
  
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-luxul-abr-4500.dts b/arch/arm/boot/dts/broadcom/bcm47094-luxul-abr-4500.dts
-index 393a3994c3f3..7ceb53582eb2 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-abr-4500.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-abr-4500.dts
-@@ -47,7 +47,6 @@ led-usb3 {
- 				<&xhci_port1>;
- 			linux,default-trigger = "usbport";
- 		};
--
- 	};
- 
- 	gpio-keys {
-@@ -113,9 +112,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
+ &gmac0 {
+-	status = "okay";
++	nvmem-cells = <&et0macaddr 0>;
++	nvmem-cell-names = "mac-address";
++};
++
++&gmac2 {
++	nvmem-cells = <&et0macaddr 1>;
++	nvmem-cell-names = "mac-address";
  };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xap-1610.dts b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xap-1610.dts
-index ff05766d5171..6f9c190bc730 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xap-1610.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xap-1610.dts
-@@ -106,9 +106,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts
-index 947424406bf2..f6b30cfe93fe 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts
-@@ -47,7 +47,6 @@ led-usb3 {
- 				<&xhci_port1>;
- 			linux,default-trigger = "usbport";
- 		};
--
- 	};
- 
- 	gpio-keys {
-@@ -113,9 +112,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwc-2000.dts b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwc-2000.dts
-index 59b6b03d9683..0fc6a46b2bee 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwc-2000.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwc-2000.dts
-@@ -81,9 +81,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts
-index f7f6d045b5f3..7c9852efe597 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts
-@@ -153,9 +153,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts
-index c83c063270e6..b2d4f9198460 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts
-@@ -144,9 +144,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts b/arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts
-index fba1074b7c9e..ddbaf5b7f362 100644
---- a/arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts
-@@ -133,10 +133,6 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
- 
-diff --git a/arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts b/arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts
-index 8c1d94a5b546..aa156b3b749b 100644
---- a/arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts
-@@ -176,10 +176,6 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
- 
-diff --git a/arch/arm/boot/dts/broadcom/bcm953012er.dts b/arch/arm/boot/dts/broadcom/bcm953012er.dts
-index 9819bc429c76..449d33e2eb82 100644
---- a/arch/arm/boot/dts/broadcom/bcm953012er.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm953012er.dts
-@@ -85,7 +85,6 @@ port@1 {
- 
- 		port@5 {
- 			reg = <5>;
--			label = "cpu";
- 			ethernet = <&gmac0>;
- 		};
- 
 -- 
 2.56.1
 
