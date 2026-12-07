@@ -1,69 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.245.196.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631053;
-	b=DA8wKGqqYZwLaUDUOtS/d2EXtqAaKoe6NsuWAFbpwMeiHqu5cbB8nFv/MkNmD+MHNgPU
-	 7Ub0/A89wi4NTaocVzm1De/yUhlUfgx08Vexp3nXyd8wzu9sZQeJ6VvwVFA4l/DgSS3iu
-	 y+cPmGyyjDgE3fwBB8ZuBSNlCMfX2Kc2oA1sa2W+VvMIhKeQcXreWUOsFTt1ptI5U1kjn
-	 Qqw/0QwMdggntzJUFXkhpYuShAp8QG3ge8sO4U+tlV8iMm5ef5DLfG8Ed6yPRlVahL/QN
-	 yZGaCtzISvtLsAjvet9SU+ZrgBDG63AJiEgVJXarFtHYrSEwH2bNpTpa5mOgU7W8kWg==
+	t=1796631132;
+	b=WwRVDbwwCxoHjR6CcVUtLEsnGAwwJN5fuImZ3p8OCts1lQ6HDK5LnwRQus+z2JKee60k
+	 FprIsIhxsOa0KHiwAnFA/e+mhAeF+PwWnRs4CH8vW+Kmec8UWXmuNpG6NgfQ0mxh/mqFP
+	 dN5bqcedAj8Fk/Zaqpkg2xEhF/6rf9xoMov6tx1wKPTbUsCk+fvVZEZVE9kJJ1pwZE7+A
+	 g5N3Sl8Zn2Q1YiwHKPnK1UmtA6Fkl0APnZf23P+lIjISulKDnDUcoeThBW/vhM7wsxXuI
+	 bA1GtMwBKjnO8iXYgonUnRi0UKYd2Xk7O755jEI/uPDVRVh++7yxwTfyFNRKk300QtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631053;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
-	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=XKFCPtY/rD04AVxy176GvxubYnbRzQdv/QT3Kn7AdXo=;
-	b=jYPffrgcA37Y8woHIhLfDACucLYAsV67dkTx40Vg3zA/Y08xt4aFhhln3q9/vF+Mt+2t
-	 IK7oRTvdRYxAkcPiS8YR0va6sfXGsOBVwNWyyNArztY6gC+m4BBKKVpTTX3vNWPR/1ZmD
-	 izYcLAZY4cMBuPTGsC57w8w205w2RkbbtqKDAbBStiMJ2DPbBHNkMsPEdCfikjF2b+dCQ
-	 SzymhmktZwNDguEtkOB4Y1RU5+43wK/f/RXVLKp12/Z1ek1FDzAV109Te/cYm1/s75fXJ
-	 /gUcxE4qBFn2wrBYDqwtg67aDzOgaHVIQDNk5KySsDkPxOj7TtZNoDno5zUsTF7Y8jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631132;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cUKHGy4o++mKiYUl1gZv+iCHwr9aXtc0zklHl7yW3fw=;
+	b=gulnE57VlygM2hMwekkEuctvlO8l7CX/nqKPJuYurm9pof8beB9AZwgEz4nQozl0EDtF
+	 e3Ah9ouBQtrzxgB1IwsGAaBXzCVYsY0rigyHBT+AFN2ctmpUAIBLfM8+P0PDfP/mc3LGD
+	 qVriYOE/4FfR3h7mHIBM4FE4CqKi5EDjHG8noTosNBKgDeLkMddk7xsP20SF4yON/kn5J
+	 XaxgQsMRXxAqJNburxmq7AIeGryzyLQol2YKgskbqAFpL+GM/SGieaevB4/vUfvbQ/wht
+	 yOzb2z8Ydf25OPv1PGoZ0E4E3wgMklf8llXmiLhxfU6qf96NkoM67BMjmRTTLytWNow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fqwqf.xyz;
-	spf=pass smtp.mailfrom=send.fqwqf.xyz;
-	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=HHXWp9l+;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=SdUZBGjT;
-	arc=none smtp.remote-ip=23.251.234.50
-Received: from e234-50.smtp-out.ap-northeast-1.amazonses.com (e234-50.smtp-out.ap-northeast-1.amazonses.com [23.251.234.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=nod.at;
+	spf=fail smtp.mailfrom=nod.at;
+	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=ccPo6ZmP;
+	dkim=pass header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=OrCx1t0p;
+	arc=none smtp.remote-ip=188.245.196.96
+Received: from calculus.sigma-star.at (calculus.sigma-star.at [188.245.196.96])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337FB606A31D;
-	Mon,  7 Dec 2026 08:10:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 337FB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82669606A31D;
+	Mon,  7 Dec 2026 08:12:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82669606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nod.at
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nod.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=HHXWp9l+;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=SdUZBGjT
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=fqwqf.xyz; t=1796631052;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=AiTAh8A0k5lDpV2258uJsOWAMPvsHfazIyRhu3z2Gn0=;
-	b=HHXWp9l+ion9S6+D4kpWYHXTFsL2NDldLSzBhhE9iocSM83eQeS/oGPPQDSgm/Ri
-	jQBvO1jk59mSjZbaEQfVZiA4DcjLMusvts+HdV8mb+cLabWkA5cQIA9tWwGVYwiGKOp
-	dUZgB7eIJ3J5ZsqG4C592dnetnfo7aELo64WIyms=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796631052;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=AiTAh8A0k5lDpV2258uJsOWAMPvsHfazIyRhu3z2Gn0=;
-	b=SdUZBGjT+NLhhC7YsMdbuyBBBV47sLdY1uax3KPFUW2x4uafqTJ7XzZ+VsS3oFev
-	+2Dgg2RgpnN6LyD8tzYNbgCxPj+JKLKZA5Qi9U4UEcGn9y1wfEMjnJtS2KWolKil61o
-	isNq42SNpW8SGAYqMadwNLWb4qheEPai7IUE2DOA=
-In-Reply-To:
- <010601a24f88001b-f0eb73dd-860d-4126-9f20-42ef26134a1f-000000@ap-northeast-1.amazonses.com>
-References:
- <010601a24f88001b-f0eb73dd-860d-4126-9f20-42ef26134a1f-000000@ap-northeast-1.amazonses.com>
-X-Mailer: git-send-email 2.53.0
-From: Jizhou Tong <fqwqf@fqwqf.xyz>
-To: andersson@kernel.org, konradybcio@kernel.org
-Cc: daleyo@gmail.com, abelvesa@kernel.org, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] arm64: dts: qcom: Add the ten-core Surface Laptop 7
-Message-ID: <010601a24f8e3e28-f3a76c20-7626-424a-a6c5-0cd96b017ae0-000000@ap-northeast-1.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 7 Dec 2026 08:10:51 +0000
+	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=ccPo6ZmP;
+	dkim=pass (2048-bit key, unprotected) header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=OrCx1t0p
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260901; d=nod.at; c=relaxed/relaxed; r=y;
+	h=Date:Message-ID:Subject:To:From; t=1796631104; bh=cUKHGy4o++mKiYUl1gZv+iC
+	Hwr9aXtc0zklHl7yW3fw=; b=ccPo6ZmPxbARE1LhQ+cRCICv7B/LbM3gFVttkZOgo0z0y8qOyf
+	b+NuCpJxjbTyoJjNLQxA6CD55bk+olXgsTAg==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260901; d=nod.at; c=relaxed/relaxed; r=y;
+	h=Date:Message-ID:Subject:To:From; t=1796631104; bh=cUKHGy4o++mKiYUl1gZv+iC
+	Hwr9aXtc0zklHl7yW3fw=; b=OrCx1t0p2d1AjW70KV59VIBxqa1V4Vu93vbzUndOkqo8uD90fX
+	HxF1s7u62loYyXcXmG2Bi1tF+Imt2abt540N0Oz+jAZjJwedXPabStoAWXxywy69Ekf9MYf5K4J
+	rfoCIpydzM3IkKnniG1C8eiy8pz/OUfhe9XrjNW30c5Q+Zi/v8wCzNm6zWIePsi/iIqWsbP1WyP
+	imGmCeQmh9tS3d3tDFlHgZThsHw5aF9fEfRb7aCBrbRqaJauv+QzCa07nW6saTEhrkffq+YKYmY
+	kXaUouob/wDWNsRUcSLefUPhyDGOgy0vsRF6qQhniSSJ+IzLlGjbgJwMQtJcIucMRDQ==;
+From: "Richard Weinberger" <richard@nod.at>
+To: "Markus Elfring" <Markus.Elfring@web.de>, "Fil Dunsky"
+ <filipp.dunsky@gmail.com>, <linux-mtd@lists.infradead.org>,
+ <devicetree@vger.kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Miquel Raynal"
+ <miquel.raynal@bootlin.com>, "Philipp Zabel" <p.zabel@pengutronix.de>,
+ "Rob Herring" <robh@kernel.org>, "Vignesh Raghavendra" <vigneshr@ti.com>
+Cc: "LKML" <linux-kernel@vger.kernel.org>
+Subject: AW: [PATCH v9 3/4] mtd: rawnand: Add Cortina CS7542 controller
+ support
+Message-ID: <mxczrsgc.6a6ea406-2766-4423-a05d-43b92e3f044b@nod.at>
+In-Reply-To: <82937e33-6051-48c7-8fdb-5a20c2549b96@web.de>
+References: <20261206-b4-cs7542-nand-v9-3-b79bd1478bec@gmail.com>
+ <82937e33-6051-48c7-8fdb-5a20c2549b96@web.de>
+Date: Mon, 7 Dec 2026 08:11:44 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,146 +70,41 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
-X-SES-Outgoing: 2026.12.07-23.251.234.50
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-The 13.8-inch Surface Laptop 7 ships with either an X Elite or an
-X Plus processor. On the X Plus unit the twelve-core tree causes
-PSCI CPU_ON to fail for MPIDRs 0x10300 and 0x20300. Linux leaves
-both CPUs present but offline.
+Fil Dunsky,
 
-Select the SoC description in the =
-individual board files and share
-the Romulus wiring. Build a regular and an=
- EL2 DTB for the Plus
-using the ten-core X1P64100 topology.
+Am Mon, Dec 7, 2026, 07:39 schrieb Markus Elfring <Markus.Elfring@web.de>:
+> I suggest to reduce the scope a bit for the local variable =E2=80=9Cflash=
+=E2=80=9D.
 
-Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
----
-Tested on the 13.8-inch X =
-Plus with the downstream Surface drivers
-and EL2 boot setup. All ten =
-expected MPIDRs are online, and a Linux
-KVM guest ran userspace on both =
-vCPUs. The regular and EL2 upstream
-DTBs build and pass the board schema =
-check. Both Elite models produce
-byte-identical DTBs before and after these=
- two patches.
+Feel free to ignore everything Markus Elfring says.
 
- arch/arm64/boot/dts/qcom/Makefile                 |  2 ++
- ...oft-romulus.dtsi =3D> x1-microsoft-romulus.dtsi} |  1 -
- .../dts/qcom/x1e80100-microsoft-romulus13.dts     |  3 ++-
- .../dts/qcom/x1e80100-microsoft-romulus15.dts     |  3 ++-
- .../dts/qcom/x1p64100-microsoft-romulus13.dts     | 15 +++++++++++++++
- 5 files changed, 21 insertions(+), 3 deletions(-)
- rename =
-arch/arm64/boot/dts/qcom/{x1e80100-microsoft-romulus.dtsi =3D> =
-x1-microsoft-romulus.dtsi} (99%)
- create mode 100644 =
-arch/arm64/boot/dts/qcom/x1p64100-microsoft-romulus13.dts
+To quote Google AI Overview on him:
+Markus Elfring is a prolific Linux kernel contributor whose patches and mai=
+ling list messages are widely ignored=E2=80=94and explicitly filtered out=
+=E2=80=94by maintainers like Greg Kroah-Hartman (Greg KH) due to repetitive=
+, low-value submissions and uncooperative communication.
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/M=
-akefile
-index 88230c4e00..14beea4b65 100644
---- a/arch/arm64/boot/dts/qcom/=
-Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -521,5 +521,7 @@ =
-x1p42100-lenovo-thinkbook-16-el2-dtbs	:=3D x1p42100-lenovo-thinkbook-16.dtb=
- x1-el2
- dtb-$(CONFIG_ARCH_QCOM)	+=3D x1p42100-lenovo-thinkbook-16.dtb =
-x1p42100-lenovo-thinkbook-16-el2.dtb
- x1p64100-microsoft-denali-el2-dtbs	=
-:=3D x1p64100-microsoft-denali.dtb x1-el2.dtbo
- dtb-$(CONFIG_ARCH_QCOM)	=
-+=3D x1p64100-microsoft-denali.dtb x1p64100-microsoft-denali-el2.dtb
-+x1p64100-microsoft-romulus13-el2-dtbs	:=3D x1p64100-microsoft-romulus13.=
-dtb x1-el2.dtbo
-+dtb-$(CONFIG_ARCH_QCOM)	+=3D x1p64100-microsoft-romulus13.=
-dtb x1p64100-microsoft-romulus13-el2.dtb
- x1p42100-microsoft-sp12in-el2-dtb=
-s	:=3D x1p42100-microsoft-sp12in.dtb x1-el2.dtbo
- dtb-$(CONFIG_ARCH_QCOM)	=
-+=3D x1p42100-microsoft-sp12in.dtb x1p42100-microsoft-sp12in-el2.dtb
-diff --git a/arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus.dtsi =
-b/arch/arm64/boot/dts/qcom/x1-microsoft-romulus.dtsi
-similarity index 99%
-rename from arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus.dtsi
-rename to arch/arm64/boot/dts/qcom/x1-microsoft-romulus.dtsi
-index 9f45ad9305..d364596fd8 100644
---- a/arch/arm64/boot/dts/qcom/x1e80100=
--microsoft-romulus.dtsi
-+++ b/arch/arm64/boot/dts/qcom/x1-microsoft-romulus=
-.dtsi
-@@ -9,7 +9,6 @@
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-=20
--#include "hamoa.dtsi"
- #include "hamoa-pmics.dtsi"
-=20
- / {
-diff --git a/arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus13.dts =
-b/arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus13.dts
-index eb7580dd96..78ca7048de 100644
---- a/arch/arm64/boot/dts/qcom/x1e80100=
--microsoft-romulus13.dts
-+++ b/arch/arm64/boot/dts/qcom/x1e80100-microsoft-=
-romulus13.dts
-@@ -5,7 +5,8 @@
-=20
- /dts-v1/;
-=20
--#include =
-"x1e80100-microsoft-romulus.dtsi"
-+#include "hamoa.dtsi"
-+#include "x1-microsoft-romulus.dtsi"
-=20
- / {
- 	model =3D "Microsoft =
-Surface Laptop 7 (13.8 inch)";
-diff --git a/arch/arm64/boot/dts/qcom/x1e801=
-00-microsoft-romulus15.dts b/arch/arm64/boot/dts/qcom/x1e80100-microsoft-ro=
-mulus15.dts
-index 4751ad9b51..48647c0645 100644
---- =
-a/arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus15.dts
-+++ b/arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus15.dts
-@@ -5,7 +5,8 @@
-=20
- /dts-v1/;
-=20
--#include "x1e80100-microsoft-romulus.=
-dtsi"
-+#include "hamoa.dtsi"
-+#include "x1-microsoft-romulus.dtsi"
-=20
- / {
- 	model =3D "Microsoft Surface Laptop 7 (15 inch)";
-diff --git a/arch/arm64/boot/dts/qcom/x1p64100-microsoft-romulus13.dts =
-b/arch/arm64/boot/dts/qcom/x1p64100-microsoft-romulus13.dts
-new file mode 100644
-index 0000000000..933f93d0b5
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/x1p64100-microsoft-romulus13.dts
-@@ -0,0 +1,15 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026 Jizhou Tong
-+ */
-+
-+/dts-v1/;
-+
-+#include "x1p64100.dtsi"
-+#include "x1-microsoft-romulus.dtsi"
-+
-+/ {
-+	model =3D "Microsoft Surface Laptop 7 (13.8 inch, Snapdragon X Plus)";
-+	compatible =3D "microsoft,romulus13-x1p64100", "microsoft,romulus13",
-+		     "qcom,x1p64100", "qcom,x1e80100";
-+};
---=20
-2.53.0
+Why Maintainers Ignore Him:
 
+- High-Volume, Low-Value Churn. Elfring frequently uses automated static an=
+alysis tools (such as Coccinelle) to generate thousands of trivial, stylist=
+ic, or micro-optimization patches across the kernel (e.g., removing redunda=
+nt return statements or tweaking error-handling goto labels). Maintainers o=
+ften view these as unnecessary code churn that introduces regression risks =
+without fixing real bugs.
+
+- Ignoring Maintainer Feedback. Over many years on the Linux Kernel Mailing=
+ List (LKML), Elfring has repeatedly ignored subsystem rules, formatting gu=
+idelines, and direct requests from maintainers to stop sending certain type=
+s of patches or to combine related changes.
+
+- Terse and Pedantic Arguments. When maintainers reject ("NACK") his patche=
+s or ask for revisions, threads frequently devolve into long, pedantic exch=
+anges where Elfring argues over phrasing, mailing list etiquette, or docume=
+ntation technicalities rather than addressing the technical feedback.
+
+Thanks,
+//richard
