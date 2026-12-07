@@ -1,109 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681654;
-	b=2vgOvDDmFMmqJ0XIz8UXYXoKf/fSMgfnFSFMhno5ykFNmWaK5cSPVu4jExs4B34l3LjM
-	 0qati57y/bHg0fYYkpezkfwHgdlE4BTDvadW93i5/p8erAmVZOkFkuiJQZekQ7TX6aiFN
-	 AJHfxzVIix1dBdTjg7L11yeO33LV8oQoM4rUhGB+ies0BJL9ThmNcOpo+dOQ17Zw6xG8+
-	 GuN++EEVjgiKbuzkIrVkJD92+Hdl6jJVaBqiX5+XEeASKsTKFrZtGS1bGDZ22l0jg+h4U
-	 PSXvvFM06swXmM5LwxPpxWLDrcu7Q2UCIa3x3oH4LG44Drjm6m16VNz69E4XuHkPG4Q==
+	t=1796681958;
+	b=RaPKiMQ2K/gpOfOBWIjqP1nyKm3AC7zRwSCcllnYKOHxSk1u1oM7CzZWiIXvYOzNlD+Z
+	 a5fz/zuYKRP4kxku5Z8a2q13TZn0xjqqz46zQtaDU48Ijqhrvi3FdE2XBAHuX5wfbIxMn
+	 6dt94f90Ffaoj48FznnBaEORuM0juJU9kh4SpNW3rj4hIT6A6ii+7ymTnUCCegpE/LwMB
+	 ypqA5wMxCvp89E3nnpuX/dv9T4BsP4OhMzE9fGEPb22o2YQMFoMrEzzgdSa8pTwUXwyYV
+	 awIuVgqBNXPF5yBjVXIXte6IqtfGeYbCA9Vd4OB3aVFfbOQFcqFdAz6yyAVZLZ6ylSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681654;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0AcqifibGPn2jCJRtIsEgTrfIRI796NWXLKrQXUGJSI=;
-	b=KulH3l0nCufxZ+W4V76WFPNwDKsq1SIXIGeSQ2fTbSLSYE5hMEZn1NR50ruNegO/S/5T
-	 6+o4wsq/MTIK+I8uWtr7JEebh8TRPsuIH8vGidS4kz/Dy+sBnG21Acw2hfnQJ+HCpZFxT
-	 9k1pbAtHodIkTkqVNs+sVFDFoimqPijhezNir3D9wdvGUI+b1jiTEKtrdFpP+CmJZKB7f
-	 /WpE9O4qvSpInv9IYV6NWE7a+Q1Srm3MOg80DdkzowAr6QCYAv/QI4WvnfwON0Rzh7cEf
-	 JsUD06hZXqHD55Pgd8DiB2HW5v9w4+LnMuHpeU1349AKwVy2J536HSV5s3dxHpW9cmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681958;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=70oV57oyESv4AUUQgn48SKXM0hCRA8eTZhENyGX1rg0=;
+	b=FBkFIwidCXgkUlSg1Tzg0rKRmyIj2orizc13Zc78Bydvajd56OUcsmWFkIVL4QZ+Kb9m
+	 OVVV/nImXSjRTPv3mYSaVLkskttK8V2MtJMzojIi4iWfXP6RvRariiOTRFxdEaHG78bnY
+	 izDLaLBHQev62C/aBgEaUZJwJ//5plZUV5NxErJmfXwhHUfbBlNxS6WOJWZuFxfnR6CqT
+	 qTSHxo9jKg9Zr4HACKAEimjO+pLqeezD/fJo7eg7b70O427WDDGJ283TbE4C46V8lbw0a
+	 2C5gSObZ3GknGXarvCpB0gakC6G/6RnvjN6MhGnikE1HN+CaDsaZcyJY67MmCmzzuYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rax1gqQm;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbhaqIgY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F26606A32F
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 22:14:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36F26606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2ED606A333
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 22:19:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rax1gqQm
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so29132085e9.0
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 14:14:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796681653; x=1797286453; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0AcqifibGPn2jCJRtIsEgTrfIRI796NWXLKrQXUGJSI=;
-        b=Rax1gqQmqeKQ33rd22wGTOnX2DQDVw005WjQ8p4kLdmSy3Fr0L/ytYjv0LKxdQImuC
-         Uk0u7hyWylMh5zvM7O7OF06KCRfuZmS4qtfprGEsFSObCw8i7YdVe2L6C9xlNbyZGZQS
-         s+U3VQg07LKZ+77EmdrIhH3cDeavNdJszafVb5zMseSKptnbvRRuyyDIavlpqdRKNXuN
-         fe8QzHOq0S9SKpmHed4qlOTu+k0GIpVLvYFhQbFBt6KPUBPjlNopRqJZd/LRA3U6gttR
-         aD6QPSsrXYw7P2vJ2i313VmRYK+J7SwrQizRLzSuOCOIA1Pq8YX3ptmDU6rdRDttb92p
-         HrdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681653; x=1797286453;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0AcqifibGPn2jCJRtIsEgTrfIRI796NWXLKrQXUGJSI=;
-        b=LAnfvTP9BMsFKSnyip6lmnR8dYr3eB8Aam8Uh3RsLYhBIIo+m6OvX2M/If6thXSAfI
-         rFN0Tg65mUY0QW9wOlICtAD38X9FPKO8x5Eu705JUgQV8spxpHevvquvoBGvKc66eXXa
-         f4lqk35Ej0gxALKJ/bXyHybhVr92wHa489N9aSc4s8qzJUKl9fit9SaO03cAdX1jeepM
-         NpP/sQjEzwyRpn6O8kX6tpBcJSt//S3lYOfiylTFPYAHoZpkIFlOOAS5pLZGytXWl8A3
-         uNRcPpJmTnXohB2g8L9XMGNm7hFxI3r8oMlSVUSNoaqA7HY/BNZyOgynnjPKgFPshb92
-         vVsw==
-X-Forwarded-Encrypted: i=1; AL+hErGHsF5m4y9RYaQJbVlkuuU5dL/tqiAuHFYr/Jkhj7nAIwxCr+1kpHbP6xngtDT7G4i3FBPe1sUllKPZ@vger.kernel.org
-X-Gm-Message-State: APuU4Z/yGsBpHrPS7uXn5kLONuBdViSAwiSbmtYEgjKUnrrVVjf0X7U+
-	wbtYwu7Y+ec4fRfX01kAnEgNCQ0FC+W3cVxJGXT00b6u+mEGCpjwSv4u
-X-Gm-Gg: AZFdTZfuAfO6uyl2DymDWQ3eFaA9KTI1RNjhD3VGKXcW2953D+T4gy1HTFYEy13R/Og
-	soQo6bZCV75yxyAH7ldHSS0tD0gZCpNv7DHySQOTJg+G9G6PH0k/DAm4zcwiGBMrtkMzm5aGpHz
-	UGBU/wdI87PbBCDfejd09b+WJk2x6WmQ0N3ipeHNh70NKzSkcF9fXmJjL/ULts/sk9C0sQF55qh
-	ZfuF4/swwGAw0zMtaWIfZfKt4W3Z3+zUw8KDwMgJazN1d4vzhGaBs+diwUjIvHGdWeIHjk4XNBG
-	q1pPyMidHzkM1m45yyE3dUp/VINBvOW5vpNu3B5P74FHp2+OGY2gfiZAHMtFGs2bvCC5s+2TGCN
-	Vpm8lmrENK5crvfZ58fSJzhMi4iECNDVa3lPlv9mCjzWf/Sy1T0d9hksqO2HZL4THd+vGSYuWLJ
-	H/QQ8dwtL5sQ6fYOb3RtS/UpsIztWQqNkCiLuGNG0O/nl5g1D9IIMXd/MWIPIZ8MCM7pVwHCpzC
-	GZ5yv1F8RfQClgbbNCA6y0bVsbyISgfjl3cZve9VswOkQYDKk3Mi7JTOoNn4+TZ+vbEHECRrKYn
-	CuTuVx0fqBMgy5hliKamSocMx7qUTZQG/5TvGQme/r3b+exSuQIfux416P1sq1QegPVgBvyJUNz
-	uUhLuZM4lbA6MUifoxQ==
-X-Received: by 2002:a05:600c:34cc:b0:4bc:8dd:dafc with SMTP id 5b1f17b1804b1-4bc08dddc4fmr18565e9.25.1796681652629;
-        Mon, 07 Dec 2026 14:14:12 -0800 (PST)
-Received: from localhost (ip-084-119-181-099.um24.pools.vodafone-ip.de. [84.119.181.99])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07bf39a0sm10819665e9.1.2026.12.07.14.14.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 14:14:12 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: netdev@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Wadim Mueller <wafgo01@gmail.com>
-Subject: [PATCH net-next 4/4] net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G
-Date: Mon,  7 Dec 2026 23:13:52 +0100
-Message-ID: <20261207221352.64396-5-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207221352.64396-1-wafgo01@gmail.com>
-References: <20261207221352.64396-1-wafgo01@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbhaqIgY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4CC11F00A07
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 22:19:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796681957;
+	bh=70oV57oyESv4AUUQgn48SKXM0hCRA8eTZhENyGX1rg0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=LbhaqIgYKGhqZPrw1YRJ4p37BdaS/3toc/IkhdVqeuB/OiGIP8iNWo3Tki+syGbiB
+	 ZQfphGCptwA+4UB34CdhmikSaxwKYS7wNG/Mol8gfcHOWQRPMLUliUw4+ZAO4wWcW5
+	 zk5orwOik8QW/V4YoeXAbgDcTjT5UktKBUpMvrmB4ACAKheqsFMOp22KLBwb8ipriY
+	 8twzToWyED0wJj29asw4+mT8Aomz5YdENj9M+aQ/zVXhEXJu6WXsXwx56+K4FcQBz9
+	 gU+B/uBfPJlPPOTADWZQR4KCXv5g5aHpcZeDKtHWP34cHQ61m5wcH6N99USKOvzekP
+	 uvEuSmw1NMLfg==
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5273da69b9so491745666b.0
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 14:19:17 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFV3TaJnXzsrEH7Y4xpppYTkC4v0DByTIPviTw32FwZ++Armw5Fd3vc182Slf+zpXhcTvDuOGtUZ/TN@vger.kernel.org
+X-Gm-Message-State: APuU4Z97CVpnum4bjV0+r00iyJjipweZOg7SEzZtQybOmNIW67KyM5tJ
+	KJP5OXDMItAzUyPuYSwCUAl6KvkIgPgcDREM7VuFZU/rGXa7XCHGWRjKSuSqMSOT535Q3Fc7sBt
+	CXLGvJjH0ZF3YxMGXE+c3vl5m8mSknw==
+X-Received: by 2002:a17:907:a894:b0:c2a:34fe:ea4d with SMTP id
+ a640c23a62f3a-c52622084famr722756366b.25.1796681956463; Mon, 07 Dec 2026
+ 14:19:16 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -113,86 +59,214 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261105212412.591931-1-elder@riscstar.com> <20261105212412.591931-2-elder@riscstar.com>
+ <179665171109.82809.12982423677725704055.b4-reply@b4> <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
+In-Reply-To: <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
+From: Rob Herring <robh@kernel.org>
+Date: Mon, 7 Dec 2026 16:19:04 -0600
+X-Gmail-Original-Message-ID: <CAL_JsqKXYDCDQpYu-uimOHpXhdprwW80fEQrU4gUjeS+tnMDpA@mail.gmail.com>
+X-Gm-Features: Aa3M54rghUxKfMU2Etq-YsFtQJlMzPSRFpv00V1qFXrazHl9UpDkTGbqbWtX_L0
+Message-ID: <CAL_JsqKXYDCDQpYu-uimOHpXhdprwW80fEQrU4gUjeS+tnMDpA@mail.gmail.com>
+Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
+To: Alex Elder <elder@riscstar.com>
+Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, bhelgaas@google.com, 
+	robh@google.com, krzk+dt@kernel.org, conor+dt@kernel.org, daniel@riscstar.com, 
+	mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com, 
+	linux-pci@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Andrea della Porta <andrea.porta@suse.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The IMP port of BCM53134 is a SerDes. Until now it worked only
-because CFE did set it up. After a switch reset it is in default
-mode and no traffic passes.
+On Mon, Dec 7, 2026 at 2:57=E2=80=AFPM Alex Elder <elder@riscstar.com> wrot=
+e:
+>
+> On 12/7/26 7:55 AM, Manivannan Sadhasivam wrote:
+> > On 2026-11-05 15:24 -0600, Alex Elder wrote:
+> >> Move the bulk of what happens inside of_pci_prop_ranges() into
+> >> a helper function that builds up the value to be passed to
+> >> of_changeset_add_prop_u32_array().
+> >>
+> >> This helper will be used in the next commit to build the ranges
+> >> property for a statically-defined PCI endpoint devicetree node
+> >> when it has a "pci-ep-bus" sub-node.
+> >>
+> >> Tested-by: Andrea della Porta <andrea.porta@suse.com>
+> >> Signed-off-by: Alex Elder <elder@riscstar.com>
+> >> ---
+> >>   drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-----------=
+--
+> >>   1 file changed, 83 insertions(+), 43 deletions(-)
+> >>
+> >> diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
+> >> index 702675672fbc5..b202f45b3660b 100644
+> >> --- a/drivers/pci/of_property.c
+> >> +++ b/drivers/pci/of_property.c
+> >> @@ -8,6 +8,10 @@
+> >>   #include <linux/of_irq.h>
+> >>   #include <linux/bitfield.h>
+> >>   #include <linux/bits.h>
+> >> +#include <linux/ioport.h>
+> >> +#include <linux/slab.h>
+> >> +#include <linux/wordpart.h>
+> >> +
+> >>   #include "pci.h"
+> >>
+> >>   #define OF_PCI_ADDRESS_CELLS               3
+> >> @@ -104,60 +108,96 @@ static int of_pci_prop_bus_range(struct pci_dev =
+*pdev,
+> >>                                             ARRAY_SIZE(bus_range));
+> >>   }
+> >>
+> >> -static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_changes=
+et *ocs,
+> >> -                          struct device_node *np)
+> >> +/*
+> >> + * Build a "ranges" property value that defines the mapping between
+> >> + * child and parent PCI address space for each of the given PCI
+> >> + * device's resources.
+> >> + *
+> >> + * Returns a dynamically allocated array of u32 devicetree cells, or
+> >> + * a null pointer if allocation fails.  The cell array is built as a
+> >> + * of_pci_prop_ranges structure consisting of 8 32-bit cells in host
+> >> + * byte order.  It is suitable for use as the value of a PCI device
+> >> + * node "ranges" property passed to of_changeset_add_prop_u32_array()=
+.
+> >> + * The total number of cells in the array is returned in *count.
+> >> + *
+> >> + * Caller is responsible for ensuring the returned pointer gets freed=
+.
+> >> + */
+> >> +static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count=
+)
+> >>   {
+> >> -    struct of_pci_range_entry *rp;
+> >> +    bool bridge_device =3D pci_is_bridge(pdev);
+> >> +    struct of_pci_range_entry *entries;
+> >> +    struct of_pci_range_entry *ep;
+> >> +    u32 resource_count =3D 0;
+> >>      struct resource *res;
+> >> -    int i, j, ret;
+> >>      u32 flags, num;
+> >> -    u64 val64;
+> >> +    u32 first;
+> >> +    u32 i;
+> >>
+> >> -    if (pci_is_bridge(pdev)) {
+> >> +    if (bridge_device) {
+> >> +            first =3D PCI_BRIDGE_RESOURCES;
+> >>              num =3D PCI_BRIDGE_RESOURCE_NUM;
+> >> -            res =3D &pdev->resource[PCI_BRIDGE_RESOURCES];
+> >>      } else {
+> >> +            first =3D PCI_STD_RESOURCES;
+> >>              num =3D PCI_STD_NUM_BARS;
+> >> -            res =3D &pdev->resource[PCI_STD_RESOURCES];
+> >>      }
+> >>
+> >> -    rp =3D kzalloc_objs(*rp, num);
+> >> -    if (!rp)
+> >> +    /* First count how many resources will get a range property */
+> >> +    res =3D pci_resource_n(pdev, first);
+> >> +    for (i =3D 0; i < num; i++, res++)
+> >> +            if (resource_size(res) && !of_pci_get_addr_flags(res, &fl=
+ags))
+> >> +                    resource_count++;
+> >> +
+> >> +    entries =3D kzalloc_objs(*entries, resource_count);
+> >> +    if (!entries)
+> >> +            return NULL;
+> >> +
+> >> +    ep =3D entries;
+> >> +    res =3D pci_resource_n(pdev, first);
+> >> +    for (i =3D 0; i < num; i++, res++) {
+> >> +            u64 size =3D resource_size(res);
+> >> +
+> >> +            if (!size || of_pci_get_addr_flags(res, &flags))
+> >> +                    continue;
+> >> +
+> >> +            /* Record the size in the range entry */
+> >> +            ep->size[0] =3D upper_32_bits(size);
+> >> +            ep->size[1] =3D lower_32_bits(size);
+> >> +
+> >> +            /* Record the parent bus address from the resource */
+> >> +            of_pci_set_address(pdev, ep->parent_addr,
+> >> +                               pci_bus_address(pdev, first + i),
+> >> +                               flags, false);
+> >> +
+> >> +            /*
+> >> +             * For a bridge device, the child address matches the
+> >> +             * parent address (including its flags cell).  For an
+> >> +             * endpoint device, the (flags) cell contains the BAR
+> >> +             * number, and the two address cells are zero.
+> >> +             */
+> >
+> > The encoding of the 'ranges' property for an Endpoint node is not prope=
+rly
+> > documented anywhere. Even in the pci-ep-bus.yaml binding, only the cons=
+traints
+> > of the property is documented, but not the actual encoding. So the driv=
+er is the
+> > only place where this property gets a proper definition, which is wrong=
+. This is
+> > present even before this series, but since this series touches the same=
+ code and
+> > tries to extend it, it is the high time the property gets a proper
+> > documentation.
+>
+> I agree with you.  The 3-cell "BAR addresses" are clearly different
+> from 3-cell PCI addresses, and I think it might have been helpful
+> to have had that better documented before I began.
+>
+> So I will take a shot at documenting this address type (and
+> the use of a PCI function's BAR number in its first cell) in
+> "pci-ep-bus.yaml".
+>
+> Is there anywhere else you think it should go?  I haven't really
+> reviewed this code for a month or so, but if it seems like the
+> code is lacking a good description of the format I'll try to
+> improve that as well.
+>
+> > Please update the 'ranges' property definition in pci-ep-bus.yaml to pr=
+operly
+> > define the encoding. Especially, how cell 0 should be defined and cells=
+ 1/2
+> > should be zero.
+>
+> I'm not sure the last two of three cells is required to be 0x0.
+> It makes sense to do that, but it seems to me *someone* might
+> have a reason to use a different BAR-relative offset.
+>
+> (Maybe I'm missing something though--please correct me if that's
+> wrong.)
 
-Do the same setup as the vendor driver: enable the IMP SerDes, put
-it in fiber mode and force 2.5G.
+I suppose we could also have more than 1 region defined within 1 BAR.
+I would tend to define that it is 0s though and we can relax it if
+someone needs that.
 
-Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
----
- drivers/net/dsa/b53/b53_common.c | 29 +++++++++++++++++++++++++++++
- drivers/net/dsa/b53/b53_regs.h   |  7 +++++++
- 2 files changed, 36 insertions(+)
+But wait! We do document that the cells are 0 already:
 
-diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index 2a18a6393103..3b2ea282d00e 100644
---- a/drivers/net/dsa/b53/b53_common.c
-+++ b/drivers/net/dsa/b53/b53_common.c
-@@ -1519,6 +1519,30 @@ static void b53_adjust_63xx_rgmii(struct dsa_switch *ds, int port,
- 		phy_modes(interface));
- }
- 
-+static void b53_53134_serdes_write(struct b53_device *dev, u16 reg, u16 val)
-+{
-+	b53_write16(dev, B53_53134_SERDES_PAGE, B53_53134_SERDES_BLKADDR,
-+		    reg & 0xfff0);
-+	b53_write16(dev, B53_53134_SERDES_PAGE, 0x20 + (reg & 0xf) * 2, val);
-+}
-+
-+/* Force the IMP SerDes to 2.5G, sequence from the vendor driver */
-+static void b53_adjust_53134_serdes(struct b53_device *dev)
-+{
-+	b53_write8(dev, B53_53134_SGMII_CTRL_PAGE, B53_53134_SGMII_CTRL,
-+		   B53_53134_SGMII_IMP_EN);
-+
-+	b53_53134_serdes_write(dev, 0x8000, 0x0c2f);	/* stop PLL sequencer */
-+	b53_53134_serdes_write(dev, 0x8300, 0x010d);	/* fiber mode */
-+	b53_53134_serdes_write(dev, 0x8308, 0xc010);	/* force 2.5G */
-+	b53_53134_serdes_write(dev, 0x834a, 0x0001);	/* os2 mode */
-+	b53_write16(dev, B53_53134_SERDES_PAGE, B53_53134_SERDES_BLKADDR,
-+		    0x8000);
-+	b53_write16(dev, B53_53134_SERDES_PAGE, MII_BMCR * 2,
-+		    BMCR_FULLDPLX | BMCR_SPEED1000);
-+	b53_53134_serdes_write(dev, 0x8000, 0x2c2f);	/* start PLL sequencer */
-+}
-+
- static void b53_adjust_531x5_rgmii(struct dsa_switch *ds, int port,
- 				   phy_interface_t interface)
- {
-@@ -1678,6 +1702,11 @@ static void b53_phylink_mac_config(struct phylink_config *config,
- 		if (is531x5(dev) && phy_interface_mode_is_rgmii(interface))
- 			b53_adjust_531x5_rgmii(ds, port, interface);
- 
-+		if (dev->chip_id == BCM53134_DEVICE_ID &&
-+		    port == B53_CPU_PORT &&
-+		    interface == PHY_INTERFACE_MODE_2500BASEX)
-+			b53_adjust_53134_serdes(dev);
-+
- 		/* configure MII port if necessary */
- 		if (is5325(dev))
- 			b53_adjust_5325_mii(ds, port);
-diff --git a/drivers/net/dsa/b53/b53_regs.h b/drivers/net/dsa/b53/b53_regs.h
-index ee049927a63a..33ffc5903083 100644
---- a/drivers/net/dsa/b53/b53_regs.h
-+++ b/drivers/net/dsa/b53/b53_regs.h
-@@ -60,6 +60,13 @@
- /* CFP Configuration Registers Page */
- #define B53_CFP_PAGE			0xa1
- 
-+/* BCM53134 IMP SerDes, MII registers at 2 * reg */
-+#define B53_53134_SERDES_PAGE		0x14
-+#define  B53_53134_SERDES_BLKADDR	0x3e
-+#define B53_53134_SGMII_CTRL_PAGE	0xe6
-+#define  B53_53134_SGMII_CTRL		0x00
-+#define   B53_53134_SGMII_IMP_EN	BIT(0)
-+
- /*************************************************************************
-  * Control Page registers
-  *************************************************************************/
--- 
-2.56.1
+  ranges:
+    minItems: 1
+    maxItems: 6
+    items:
+      maxItems: 8
+      additionalItems: true
+      items:
+        - maximum: 5  # The BAR number
+        - const: 0
+        - const: 0
 
+The schema defines the encoding constraints which is better than any
+freeform text. So what is the ask here?
+
+> > Nit: While respinning the series, please fix double spaces after full s=
+top in
+> > comments.
+>
+> These are very old habits and I doubt they'll ever change for me.
+> But it's no big deal and I'll do what you ask.
+
+We all had different English/writing teachers and what's 'correct' is
+not documented anywhere that I'm aware of. Can we worry about more
+important things?
+
+Rob
