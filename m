@@ -1,63 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660669;
-	b=1nVev/+0IxqB5nlw1jcAy30b5lpcvWjNi3vYcGcTuEiclD52oI5Y2FAT972eXctcv1il
-	 RiBuUG/SwxpIqGG8Q/kcxDxwsMRtv71k7Vc8Mm2IdFNIJ/9jgiRs2flfLM55omh8wt+18
-	 BXbZfyBDP1LbOCo/SLgc/7OnGifofkrefCBxLV7GJDvuqkFfltEJkaowz+0vBkBb3vWOz
-	 1UrzdPVirqUMn7L3CpgGjISPCK9+r4j/w2M+uuwP+usB0lHLX3lQE86D+fEAy3B34saEK
-	 8y3ZJeQiHBspF/6OU20Epta0ucpxU3pNCk26rHSaz67YZ25z0aIdBRAii5RebN9hyzA==
+	t=1796660940;
+	b=KV+nZRfTdSfgyBLYAX9ZLPEB0pqJi9uBEqPET4E2QX7M9RZkUqNWMlU7ZdvKJAOrtC4S
+	 /oZjemMYIXHvUshpWordLmpeefUSGp6ixdQ8a1JzoIsJzdipTNR/1WBK4RDFe0oFm1dHO
+	 B6FI4sB6yqQUhV4wRSuo3zPrgQta9IlC3M3oFkrJWff83an7aEF+VK+IgC5PyXmq2v0w0
+	 /o9YGZZuR0X6CVzG0Q4+DellNmMH6vN54ytDXQTugEn1ezzP2gZJZdBW9HwyZND7ub5fs
+	 UZkuOQuiJcqSUhHV3L41uks+JRVYWHJM0DX8T8SDzUrHdfcZSP7lW1UWielL0HYkFXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660669;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=zk/+fuzxDZllZWDdG3zK5fyHY5iWRR7QS3WxONgJbqU=;
-	b=WZfRMdfbh2LDXr2p2ERwdYfCIzWjuPztYqB71xeeYYhckIcoclHhOz59ssSqDo0uZHAS
-	 X9BTnHm3vWD8mtV5O6cpZ2FQ4nHlLXMtngl3LRvcWcDxDEwEF6LDjbIfmkdYplcsMHliY
-	 G1AYGKO8+U3B6xgzNTtDazhwJLXTJz+npiIx24pPQMgMwxCPqeR9i5EQWFrasu079HhH/
-	 RDf9PnlVOoS18EV2dZ7raTVR1CeXD97/Tn5lioM/Qtmfvaf/+XyEjZRgDGnBY7NeQt+rT
-	 UQP+wdMUrbNY26gmusMG/4bDHwlNCagaXWzUFkzXXsLBSlMxhqHUXnvQQQZ++61oN/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660940;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=WAimKS18Fau2nF64I9ichiBl2pka32nffjuDNelKZiU=;
+	b=Wv/iD7HiI8WEI8pZHIl32PIN12W4xPMX55m7wcK29pFl8orVxxIcj7f+yA9AdT3/Uqga
+	 5WFp93SrVEZ1uQ0mLVTVoO3LxUopO0wPfYK1CHlTP5eVK810tNiTYgJUD7IwRikQmp6c9
+	 Owv8ijyV+WWlciGvvzl/YUkaVdEqs9ufKTs5HjZwsgFwKmvShKJJZfIluWn05Cf0LQWPI
+	 EG1FGcvsxt0wSMBG3tIYgaFTZU0lOkqxMbP/wnyc+DFsgeLq5A7e0G07lWa26WleY8jJz
+	 izx7aK6q7Vc34s+JQRMHwDXpGc8u0ga+Qw0mShnOlN7Me8VJzdxgiJ9Ys4RH2jYFaTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=N9AgnqQu;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i1OwV6vl;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6369606A31F;
-	Mon,  7 Dec 2026 16:24:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6369606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45953606A31D;
+	Mon,  7 Dec 2026 16:28:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45953606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=N9AgnqQu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=zk/+fuzxDZllZWDdG3zK5fyHY5iWRR7QS3WxONgJbqU=; b=N9AgnqQuxBvakg4MeE8bCq4VA9
-	cBKMEPtdJmpmRpb+Ne85itF+/E3aPzECp9LNJ6VCkilP248qAp3co3vh2qouQGqX4U9hvbzHQfwTM
-	RwJ/nLTl1/InPo8TECGxY1QVbgRreh4i2YzpV2NnA7OhGsI7v8AIMJrB+RK/8hmR/lMPBWMiHbThd
-	2Bdclqt9q3Go7PmcR29TS7/WT0wwJjV7sprjWOEORasd4EoiaNm22Yiub9KxHZgwssRTlW99gYyZ8
-	L6mVOnMIHnCfqKUIYyt99oS5WrXu7oo0kipbGai9a2DqAxDb627irg5yF+ZIzllJW0nJIINcBCJIB
-	8MSgkbrA==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Shawn Lin <shawn.lin@rock-chips.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Ricardo Pardini <ricardo@pardini.net>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- Kevin Zhuang <kevin.zhuang@focalcrest.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-Subject: Re: [PATCH 3/4] arm64: dts: rockchip: Add Mixtile Blade 3
-Date: Mon, 07 Dec 2026 17:24:21 +0100
-Message-ID: <vaj6LVKdS1KOGcoThJeXKw@sntech.de>
-In-Reply-To: <8IeTV-QQQyyjx-y6fVOHOA@sntech.de>
-References:
- <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
- <0543a8a1-b303-4268-8545-5fb0494b7f12@pardini.net>
- <8IeTV-QQQyyjx-y6fVOHOA@sntech.de>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i1OwV6vl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796660939; x=1828196939;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=WAimKS18Fau2nF64I9ichiBl2pka32nffjuDNelKZiU=;
+  b=i1OwV6vl9v2OqlKY/VvKOdAjAXxNMQCNzMEvnEwDi0+/aLP2GXyllNK/
+   aZj1aEQb3uQdB8n3Tgsp3npWzB7spCirkz5nEtk+Fl4wK40X3vdRMEyw4
+   EPC4zt4mr9S7aHcJXLo9vQYuU3vqOw/cbegvTj76wuayFQ6jmffGqDjJx
+   MmOvpJS9huwyehOG8F4diHXEnpTfhuOaxz0RQsRwszIHgaqmHscRqDdc7
+   8uP+IEO+9rTYV6s6RaYtzMSBY/k4Po6e5RWg36/uFxoTN/JAyigeImJ5M
+   VXWWc4fIlWeI0zHz4+2BjF0eM9Y1KGQa0VETnf3EkSOlOQIwp0nhdPu3h
+   g==;
+X-CSE-ConnectionGUID: OR3xhSy5TEGVekrBOHWKEg==
+X-CSE-MsgGUID: EUqJ+/LaRS2k+au99sncDg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5583050"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5583050"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:28:58 -0800
+X-CSE-ConnectionGUID: 6tYvCy4vS8urLaNPgpN0lQ==
+X-CSE-MsgGUID: IEkY/h2kTjy0zSJU/mB0dA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="15049206"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:28:56 -0800
+Date: Mon, 7 Dec 2026 18:28:53 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux@analog.com,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Subject: Re: [PATCH v2 11/11] iio: adc: ad7793: add firmware support
+Message-ID: <axbexYpnbjs3hhGk@ashevche-desk.local>
+References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
+ <20261202-iio-adi-legacy-platdata-v2-11-0fd64abe73f4@analog.com>
+ <axKuGWDVqze8JLqq@ashevche-desk.local>
+ <20261207142129.4a743524a987353c@analog.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,70 +88,135 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261207142129.4a743524a987353c@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Am Montag, 7. Dezember 2026, 17:01:11 Mitteleurop=C3=A4ische Normalzeit sch=
-rieb Heiko St=C3=BCbner:
-> Hi Ricardo,
->=20
-> Am Montag, 7. Dezember 2026, 16:42:19 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Ricardo Pardini:
-> > Hi Shawn, thanks for the review.
-> >=20
-> > On 07/12/2026 10:41, Shawn Lin wrote:
-> > > =E5=9C=A8 2026/12/07 =E6=98=9F=E6=9C=9F=E4=B8=80 1:38, Ricardo Pardin=
-i via B4 Relay =E5=86=99=E9=81=93:
-> > >> From: Ricardo Pardini <ricardo@pardini.net>
-> > > ...
-> > >> +
-> > >> +&sdhci {
-> > >> +    bus-width =3D <8>;
-> > >> +    no-sd;
-> > >> +    no-sdio;
-> > >> +    non-removable;
-> > >> +    mmc-hs200-1_8v;
-> > >=20
-> > > This is redundant, as the sdhci driver already reads the supported bus
-> > > speeds from the capability register, except for HS400.
-> >=20
-> > Indeed; this was meant as a "HS400 doesn't work" marker from a while ag=
-o.=20
-> > I forgot about it until your review.
-> > The vendor kernel (6.1-rkr7.2) works with HS400.
-> >=20
-> > So I investigated a bit; in the vendor kernel, Yifeng Zhao (in ed08d01e=
-c6a94)=20
-> > changed the RK3588 HS400 TX DLL tap from 0xA to 0x9.=20
-> > That was only a few months before the mainline port, which has 0xA to t=
-his day.
-> >=20
-> > I've just tested, and on Blade 3, HS400 works fine with 0x9 in mainline.
-> > Unfortunately, the driver ignores rockchip,txclk-tapnum DT property for=
- HS400.
-> >=20
-> > Do you think I should submit a separate mmc series for those (0x9 by de=
-fault,
-> > allow for DT override)? I suspect it might help with other boards too, =
-eg,
-> > Armbian has downgrade-to-HS200 patches for Rock 5B and ITX, and I think
-> > Sebastian/Collabora has the same (added him to Cc: here).
->=20
-> The difficult part is, to not bleed controller internals into the DT.
-> Similar to the gmac's tx_delay+rx_delay values, the "tap" value seems to
-> denote "delay element number"s of some unspecified unit.
-> (and the gmac delays get flak for that exact reason)
->=20
-> So for the DT you'd need a value with some sort of unit that you then
-> could convert into that register value. Just having "random" settings
-> of "0xa" or "0x9" in the DT won't fly.
+On Mon, Dec 07, 2026 at 02:21:29PM +0000, Nuno Sá wrote:
+> On Fri, 4 Dec 2026 14:12:09 +0200, Andy Shevchenko wrote:
+> > On Wed, Dec 02, 2026 at 05:05:43PM +0000, Nuno Sá wrote:
 
-should've read the code before sending ;-) .
+...
 
-So 0xa is DLL_TXCLK_TAPNUM_90_DEGREES, so I guess the unit is rotation
-degrees ... though finding the degree -> register value might get
-interesting - i.e. what number of degrees is each value-step.
+> > > +#include <linux/clk.h>
+> > >  #include <linux/interrupt.h>
+> > >  #include <linux/device.h>
+> > >  #include <linux/kernel.h>
+> > > +#include <linux/property.h>
+> > >  #include <linux/slab.h>
+> > > +#include <linux/string.h>
+> > >  #include <linux/sysfs.h>
+> > >  #include <linux/spi/spi.h>
+> > >  #include <linux/regulator/consumer.h>
+> >
+> > >  #include <linux/sched.h>
+> > >  #include <linux/delay.h>
+> > >  #include <linux/module.h>
+> > > +#include <linux/units.h>
+> >
+> > No. With so many additions, please cleanup the mess first with two additional
+> > patches:
+> > - sort each group alphabetically
+> > - rework in accordance with IWYU
+> 
+> Well, I explicitly mentioned in the cover that I do not want for this to
+> become a complete refactor and keep adding patches to the series. I'll
+> do the above but I really don't intend to do more unrelated work on this
+> one.
 
+If you added a single header, I would keep my mouth shut, but there +4 inclusions!
+That's why it makes the difference.
 
+> > >  #include <linux/iio/iio.h>
+> > >  #include <linux/iio/sysfs.h>
+
+...
+
+> > > +	if (device_property_present(dev, "adi,excitation-pins")) {
+> > > +		ret = device_property_read_string_array(dev, "adi,excitation-pins",
+> > > +							names, ARRAY_SIZE(names));
+> > > +		if (ret != ARRAY_SIZE(names))
+> >
+> > > +			return dev_err_probe(dev, ret < 0 ? ret : -EINVAL,
+> > > +					     "Invalid adi,excitation-pins\n");
+> >
+> > Unroll this mess.
+> >
+> > 		ret = device_property_read_string_array(dev, "adi,excitation-pins",
+> > 							names, ARRAY_SIZE(names));
+> > 		if (ret < 0)
+> > 			return ret;
+> 
+> So I assume you mean:
+> 
+> ret = device_property_read_string_array(...);
+> if (ret < 0)
+> 	return ret;
+> if (ret != ARRAY_SIZE(names))
+> 	return dev_err_probe(...)
+> 
+> FWIW, I do find the above fairly readable (yes, I also don't love
+> ternary that much) that I went for the less LOC. I can agree with the not
+> so nice "catch all" error condition though.
+
+The problem still in your case is that the error message is the same for
+semantically different -EINVAL:s. You also need to rephrase error message for
+ret != ARRAY_SIZE(). I think the unrolled version will be much better at
+the end.
+
+...
+
+> > > +		/* IOUT pin number for IEXC1 and IEXC2 */
+> > > +		for (unsigned int i = 0; i < ARRAY_SIZE(names); i++) {
+> > > +			ret = match_string(iout_pins, ARRAY_SIZE(iout_pins),
+> > > +					   names[i]);
+> > > +			if (ret < 0)
+> > > +				return dev_err_probe(dev, ret,
+> > > +						     "Invalid adi,excitation-pins\n");
+> > > +
+> > > +			pins[i] = ret + 1;
+> > > +		}
+> >
+> > Hmm... Can device_property_match_property_string() be helpful here?
+> > Or maybe device_property_match_string() in a loop?
+> 
+> Not really. We can have the same string in the both entries of the
+> property.
+
+Ouch. This might need a comment.
+
+...
+
+> > > +	cfg->refsel = AD7793_REFSEL_INTERNAL;
+> > > +	for (unsigned int i = 0; i < ARRAY_SIZE(refin_names); i++) {
+> > > +		ret = devm_regulator_get_enable_read_voltage(dev, refin_names[i]);
+> > > +		if (ret < 0 && ret != -ENODEV)
+> > > +			return dev_err_probe(dev, ret, "Failed to get %s voltage\n",
+> > > +					     refin_names[i]);
+> > > +		if (ret == -ENODEV)
+> > > +			continue;
+> >
+> > Deduplicate ENODEV check, we do this with if-else-if chain.
+> 
+> If you mean:
+> 
+> if (ret == -ENODEV)
+> 	continue;
+> else if (ret < 0)
+> 	return dev_err_probe();
+> 
+> I really feel it's just style preference. You don't want the duplicated
+> ENODEV while I prefer to check for errors first. So I'll prefer not to
+> change the above unless Jonathan steps in and asks for it :)
+
+It's really harder to read when the same error code is checked twice or more
+(Why? — this is the Q reader may ask).
+
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
