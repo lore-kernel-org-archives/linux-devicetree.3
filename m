@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653420;
-	b=cJ4ITpDrLYxYMVjS4rYIp8jubMegLWMBJgEoiTdFa5fzq8QTwIU0eYoJbSu/uA4W45ip
-	 9Ig2xu3oSCw0KDw7A/I/iAlOsEtnH+wWpgO7DuICd9KObJgxERXne0dOl9QUeZ15rE1rA
-	 iyrsW91Sg6hKejYFhnxKX/DgtyJ0NGVShOgORB+68DkkK141GZuKhNFcUPVmeJPaWNxuV
-	 3ZW+Np7ZnjHphFApdy8VlNtJD5MzOAQ3izjDiRydPKIT0oqEsXL7XkrFIMF6V18TIQgW+
-	 CxJjFfzKA9C/riqXf8mrTUuEXMs5hR2v4/KVmywVGhutfHHGRQfKfvhhiGyc5T9XVZg==
+	t=1796653614;
+	b=Loz8Y5TNnv78ensgJ5zO5Ui4AhwwQ0W+RhPFrKRbeJaONnFW/bwLdiW3XSNovQgsRZwb
+	 cl0t9MJ7OJc7LTvjVo2nvhQhO2VxBwVUhLmTo3ovyaVp6xrGUnaFgAKlkS8gjJo9LiluX
+	 yUSoGdcDkr4dEKRxp8Nymmt3dpbv0yWYuXc/WnsQVNqiQI2XWkGqeolFLuDQ8XgOPynD9
+	 4lEiZWxiLrTSQA75RS2Hf3nEyksJbBaA8ORdpq9LX9iMhcJdSIefQUU3SSP3xgOmOtpl8
+	 Y8qJkszsLPLOrNCLFxRihdxYzveX/lb9OMRZ/8X+63UETjx7PIIIjaHxMAEb43ZdAHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653420;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=BYPOHz3cIdWrCtUc4YGhQuVXliOwzNghSsrU74y5Xrg=;
-	b=Ha+naviDtcdauJLGJVmCRySfKbl7ho9WKbgtdwKkHeDDV5+bTpMwgZqH1iNKWtTO6D3C
-	 M5OiYTUMewRzA1ZwvmKjbVbWyvGusAILG1RcnWtLCZInCK5IKMJmSiITb+Ka8EXGA4/TL
-	 sTA1Ltc5/l5gL+JmM76o2QWAh7ZJgMuatCc0f2wHVKziYETqaHLTy05Bumx/vHmRycspu
-	 d/EciGStMmJEjuxs134MQ9vwL5XWPnZ26gK7B/cK0EeDoZLdmwjNgBk2pjKQn0iTYBjdG
-	 AGYdQqRHP2x2GyhUjOBSinQCmA8m0sQK6/YDk/GydcSBC5uhTYO9yf4WGQiaEYm/Gow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653614;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UwXTT808ChLi8KYpoFd8SIZGJjbOJJwymZMg5JsgplU=;
+	b=Zv+d3vWyRZuotDQzRCYdqgj2ma0OZe8nDn/+w1ebcQdkbfdoxmkto1uQI/gqDPvHLme9
+	 hqvL015sqIRUkcjvYuZeR9n0vDU2hdfz5B8VQ2oNvSevWHHRrHtEZ3ucTWDioJYtiylFI
+	 UG/FZUdAhPRZqP8yrCA49lTlBh9TK+Q+wbjp7a1Y6PZ4pBTSgE2F8rzWjsigcjE0cIv0s
+	 AAKzRLARjwCLRE793XwpfjbwaWwQYu2sdQn6MDH/sKwgmLPHgdNhTZrz057IaOsRqHT1Y
+	 pqzBTHyBrfJXs1vQ9d1dj1XMRwVsbka38zw19QmYtXFGaX8A0iApY6QTD1o5ylReVdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpwAQiyW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="anG3F/c/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0A0606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 14:23:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 340D7606A31D;
+	Mon,  7 Dec 2026 14:26:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpwAQiyW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE6661F00936;
-	Mon,  7 Dec 2026 14:23:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anG3F/c/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73FEC1F00936;
+	Mon,  7 Dec 2026 14:26:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796653420;
-	bh=BYPOHz3cIdWrCtUc4YGhQuVXliOwzNghSsrU74y5Xrg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OpwAQiyWIzrCXFcOKfkQc8r1l4Ig5XEJrAco9SowdXEJ/7UvuQTKiBnnXCClp08g2
-	 sEXmZDc9I4Zo5M/5OFAbv9JJP3Q+/EknWqJ57gp/pRd8znQGGJNPYAcmhliNqQZFnV
-	 l3aREyjWEy4A4Wlx5Pt7n8JhNhtmdmab6UTk2aHcXe/KqsstD9W3ozEhJicrpNAs5C
-	 JEwD/+N5mhxy6T4UbZ4P/zD7IZEfkEFCr32sSXiSYDOnERpt1eRW2RO23t3WiM3XIL
-	 XVpQpcTSCr0l6fz2Scwom7G+TOlPqHn1F6FD+NwlgD845l0Aj5eT0+Ony3rs4iHmAW
-	 zZJy1PXlvKFIg==
-Message-ID: <sashiko-outbox-254230@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 1/5] arm: dts: st: add bootph properties for
- STM32MP13 boards
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Patrice Chotard" <patrice.chotard@foss.st.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-upstream_uboot_properties-v9-1-f5fc541a9629@foss.st.com>
-References: <20261207-upstream_uboot_properties-v9-0-f5fc541a9629@foss.st.com>
- <20261207-upstream_uboot_properties-v9-1-f5fc541a9629@foss.st.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 14:23:39 +0000
+	s=k20260515; t=1796653613;
+	bh=UwXTT808ChLi8KYpoFd8SIZGJjbOJJwymZMg5JsgplU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=anG3F/c/kyLnaK6rpYvAW0+wVA3POtKtQAZRxJ0rcGBMQawHvnFu2N7Z8yNmEjxOD
+	 E2wxLq1CMn13DDSlDZN94PelZCCc1n8/co0hnlEiRBGbUJYHYweBqAqAIaAkA1XQdk
+	 6G4fKBIhNHp9w5I/wTK/cgQ6GiNVKvKpW2CIcGWctxpIvNj+Qlg9B/wq9d3jNJan9u
+	 3Sb4yYoBsajM/ZgK4AVuKmT8wwOTNoSgtHdjyYCtR4MadM+yCRi+uuSrXvUJkLRqUA
+	 SIStsIh84F7gQBjPKAS0jG2R9KQ5QvZFg0shdNBOthSIuDeJNaTgt1pHIiPSNhKVvT
+	 kaITTWscXg+8g==
+Message-ID: <ba1dcafa-9675-4125-8692-2908effcdc57@kernel.org>
+Date: Mon, 7 Dec 2026 15:26:48 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,118 +50,47 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Subject: Re: [PATCH 5/6] Documentation: ABI: testing: add ICT-1531x sysfs
+ attribute for magnetic reset
+To: aurelie.fontaine@tdk.com, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
+ <20261207-iio-mag-ict1531x-v1-5-e64942d73e49@tdk.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261207-iio-mag-ict1531x-v1-5-e64942d73e49@tdk.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ARM: dts: stm32: missing bootph-all on i2c3/pmic ancestors in
-  dhcor-dhsbc
-- [Low] arm: dts: st: duplicate SoC and SoM bootph properties in
-  STM32MP13 board DTS
---
+On 07-Dec-26 15:17, Aurelie Fontaine via B4 Relay wrote:
+> From: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> 
+> Add file documenting the TDK Invensense ICT-1531x non-standard api
+> named magnetic_reset to trigger a magnetic reset of the sensor.
+> 
+> Signed-off-by: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> ---
+>  Documentation/ABI/testing/sysfs-bus-iio-ict1531x | 11 +++++++++++
+>  1 file changed, 11 insertions(+)
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-bus-iio-ict1531x b/Documentation/ABI/testing/sysfs-bus-iio-ict1531x
+> new file mode 100644
+> index 000000000000..d70d15d5e365
+> --- /dev/null
+> +++ b/Documentation/ABI/testing/sysfs-bus-iio-ict1531x
+> @@ -0,0 +1,11 @@
+> +What:		/sys/bus/iio/devices/iio:deviceX/magnetic_reset
+> +KernelVersion:	6.18
+Pretty old kernel version... this should probably be 7.6 given it's almost
+the end of the cycle.
 
-commit 4963d1afbc5558c3e6512610a182d8c0b47171f2
-Author: Patrice Chotard <patrice.chotard@foss.st.com>
+-- 
+Kind regards,
+Joshua Crofts
 
-arm: dts: st: add bootph properties for STM32MP13 boards
-
-This commit adds bootph-all and bootph-some-ram properties to
-stm32mp135f-dhcor-dhsbc.dts and stm32mp135f-dk.dts to mark nodes needed
-by early boot stages.
-
-> diff --git a/arch/arm/boot/dts/st/stm32mp135f-dhcor-dhsbc.dts b/arch/arm/=
-boot/dts/st/stm32mp135f-dhcor-dhsbc.dts
-> index 9b8baed6a022a..bb60e8ef673d6 100644
-> --- a/arch/arm/boot/dts/st/stm32mp135f-dhcor-dhsbc.dts
-> +++ b/arch/arm/boot/dts/st/stm32mp135f-dhcor-dhsbc.dts
-> @@ -31,6 +31,20 @@ aliases {
->  	chosen {
->  		stdout-path =3D "serial0:115200n8";
->  	};
-> +
-> +	firmware {
-> +		optee {
-> +			bootph-all;
-> +		};
-> +	};
-> +
-> +	psci {
-> +		bootph-some-ram;
-> +	};
-> +
-> +	soc {
-> +		bootph-all;
-> +	};
->  };
-
-[Severity: Low]
-Should the shared SoC and SoM bootph properties live in the common .dtsi
-files instead of being duplicated in board DTS files?
-
-Both stm32mp135f-dhcor-dhsbc.dts and stm32mp135f-dk.dts repeat identical
-bootph tags for 20 core nodes from stm32mp131.dtsi (optee, psci, soc, bsec,
-etzpc, gpioa..gpioi, pinctrl, rcc, scmi, scmi_clk, scmi_reset, syscfg).
-Moving them into stm32mp131.dtsi also covers stm32mp133c-prihmb.dts.
-
-Likewise, iwdg2, qspi, flash0, qspi_*_pins_a, uart4, uart4_pins_b, and the
-core STPMIC1 rails (vdd, vdd_ddr, vddcore, vddcpu, vref_ddr) are defined
-and enabled in stm32mp13xx-dhcor-som.dtsi, so moving their bootph-all tags
-there leaves only carrier-specific overrides in stm32mp135f-dhcor-dhsbc.dts.
-
-[ ... ]
-
-> @@ -434,12 +538,21 @@ connector {
->  	};
->  };
-> =20
-> +&vdd {
-> +	bootph-all;
-> +};
-> +
-> +&vdd_ddr {
-> +	bootph-all;
-> +};
-> +
->  /* LDO2 is expansion connector 3V3 supply on STM32MP13xx DHCOR DHSBC rev=
-.200 */
->  &vdd_ldo2 {
->  	regulator-always-on;
->  	regulator-boot-on;
->  	regulator-min-microvolt =3D <3300000>;
->  	regulator-max-microvolt =3D <3300000>;
-> +	bootph-all;
->  };
-> =20
->  /* LDO5 is carrier board 3V3 supply on STM32MP13xx DHCOR DHSBC rev.200 */
-> @@ -448,4 +561,17 @@ &vdd_sd {
->  	regulator-boot-on;
->  	regulator-min-microvolt =3D <3300000>;
->  	regulator-max-microvolt =3D <3300000>;
-> +	bootph-all;
-> +};
-> +
-> +&vddcore {
-> +	bootph-all;
-> +};
-> +
-> +&vddcpu {
-> +	bootph-all;
-> +};
-> +
-> +&vref_ddr {
-> +	bootph-all;
->  };
-
-[Severity: Medium]
-Do the ancestor i2c3, pmic, and regulators nodes also need bootph-all here?
-
-In stm32mp13xx-dhcor-som.dtsi, these seven regulators sit under i2c3 ->
-pmic -> regulators, none of which carry a bootph-* property.  Without it,
-U-Boot's fdtgrep strips their properties and skips pre-relocation binding,
-leaving these regulator tags ineffective once the U-Boot overlay is dropped.
-
-Adding bootph-all to &i2c3, &pmic, and its regulators child node would
-match the other hierarchies here (such as etzpc -> qspi -> flash0).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-upstream_u=
-boot_properties-v9-0-f5fc541a9629@foss.st.com?part=3D1
