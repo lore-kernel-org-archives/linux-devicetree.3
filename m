@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796629888;
-	b=HNnwBTSX30f/OSAH5fHHKjEWY5eIU79A0RzZExHoiJDHDiPvtETePoOg8HPD+U8bIwh9
-	 eD5+aOf66jOy7+4L8GeXobzGyoBHMMeHPdJBtbtIfKAUatxaXzefLLL4+P8O21/F42Tua
-	 7AKIzXDs0vHRfb8dgI0x2AUxFkHhH/f7uohRprNvr8TItzMtv/yAcm0MXt0KFaA/4ghBX
-	 5gH0O4iD8k54VaaUY2kWXMIrFnRn/nHB3TBJqHNUVGEZEi0aQDMK2/cC12je8J0CFlMkA
-	 pjyyiQ2zbY0lx/LCdAI47VUa+3p0hP44pVpKMNidFfwpff5CWZnRseB+dsUjJn5ypFw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629888;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8mFDfE/EIeLKTsF6v/nW9XWBsgBkEB9thV/oQ4rAW0Y=;
-	b=XgCXRgmiXqDw5reO4EPfQ208BqNo1SssgOl+Cp55vbOwEA1znwx0qLIzWS0i3JHfvOc7
-	 06FDBRB7T49DRWfdBl5efKOX9IY47hl+y+atZQy91a6B8a64t1Oqii8NxIz8DnGVooj6J
-	 FfRSlObf26xoXkb949tfT4ODrelU4gHyfawhmIMNKJ35LGjRzdBI7EkAvkAS7mDeHkbQq
-	 78PdiJ6xA/+ieSSqAv6ms67hirDTS9keI1yrXInFCp026DtyWjAKE/0IBJNXDYsBpMks3
-	 LHjR6yoHiBHXrasytmF8GbvZBgIuwhN8Od8khq1VIQVTxpZNrnyhNIIHc0ocd2RaO7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hN/BKPt2";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796630085;
+	b=zwr0XpJ/IYSgvjXtEBfq1YMNuM/jy1fTDv48l7U2jE/ElX7o2pbUTNC6MKjAcrrnzzdc
+	 /M6wMIeU+1MiQkcj3N6kMH/0I/vd8Xc6zgN7RK+w70vM3SKh7qC8GyP+/ibLE4qRZTAfD
+	 mf1CS35HVIO1CzccKhG8ilrLn4s4QrF+Sh6S3kjDvREjwpaUDKIMWQQBq5thPU4eFpc1C
+	 vYRNGrEbN+5wkcKu2qTrtosdVqHC75CMSzJAqKCfQMneyAGNGCjoxUqcN8T0OpDAd1943
+	 cmwgerEwOSzYFBQce8b2q/qEnYQy9k76IJq3sPGrWwWqAogcFuyE4d2UwmmtXSNswow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630085;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Q+HuIDr0I/sOtkq3LJmA7Bg5qSUru05baecWKYb0FPE=;
+	b=PToq+7lg/CwMIc7QMrvM6uIu3C3UzoBzX2MrY3QBf2XsM1H9c1G0iC0T1QZIHWenbZ2q
+	 xt1YhTTmeGXpGUIa/OiWkOEVGR3Wr4RmpIpZKa5Bv0yCR0Qqa32gOStNMac7ySLhsBToa
+	 uRvGsc8OzL+tRagKbnl6kVcI+/+/NxuwhMiJkEklpEY3Mk8k3A3KrFpj4CmWcFQ4EDw12
+	 KZo8x/RoSqo3t5m0OmY0uvN0YDXQ/VZ6k2wl3JTl2S/jUVrY3ryiRaDZgOyYqtqB7C/hX
+	 25pfTsAJ4qeScSrb3rOsELtgHjZ/3TR09jKPRCq4qKJ/rhs5QkWSHwJIGN31vRL4XgQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NU52DZ8A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F627606A333;
-	Mon,  7 Dec 2026 07:51:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318AC606A332;
+	Mon,  7 Dec 2026 07:54:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hN/BKPt2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23631F0093B;
-	Mon,  7 Dec 2026 07:51:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NU52DZ8A
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796630084;
+	b=rtCe8vnc5xlJ3VBrDiKs5GFyuZ2LIBE98SMnHGYoV3RRSHHqvHIW4ccN73RkmJbpZ2ai
+	 L50jmVZym/0dIcudWANY0cUf8F+3rDZ/EuPz5nI0qbPdFVZAA//41ngOtUhOmhLliXOhD
+	 dMarCo5tUtaOqm1uvf5XN0bWQPwMNsAiZIdF4MlmZqh3h9932ELQ5E3mb9C2Q9qmLUe9q
+	 BeFSZT8lEIXF9BbrC3bvD3P+0YGMWoEbP2v8WhtkCWnva/tPvfc2PULaiNHLes4ruT49j
+	 ORuF1AcwCPkYMJ+1SB1CYdZl9p5xegkKUW0X/ToqutBRDc7ZJZ6piRZA7VKfCB+4VZQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796630084;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Q+HuIDr0I/sOtkq3LJmA7Bg5qSUru05baecWKYb0FPE=;
+	b=rxECB7XcHASBXtIOxY5o803YhgdMabq6+AGf4e3GPWxK/YiLvZwpJB4WtgalPV8KXtJA
+	 Vt9WbK+kmnfrN1PY5aE+ffsC373K6GZSHs7i6AmjBb0B8MGPAbJBAWgaivrYQZRPohofd
+	 vyVBY8irXhqzuco4yITeQ9vHeQnMsPz9zx86qk0u5VXYfbIZMWXlQ/rGgDUEDluSHanwe
+	 gTyj7t8ELu6D9gVVu5p9Zf3SZRyufgV8nkgR3YFqfDlgo45R60MxekZ2WTojGdYfQCCjQ
+	 O5+uXgxkQdNRu8LvpLtzH41HON1OaHlmIwh4arjbW8YgaPrqFeXNH2bsZhQgGsDVmCQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9729D1F0093B;
+	Mon,  7 Dec 2026 07:54:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796629888;
-	bh=8mFDfE/EIeLKTsF6v/nW9XWBsgBkEB9thV/oQ4rAW0Y=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=hN/BKPt2xg5zD9DjOf4F1DIX1xzAtaiEWQr464C6Oe6aM2aSCzYPX/kCuUSWV+UHi
-	 A7scfm6ngJKlPJkFJTjM+zaDuAK34kFg+VqW69TneYKpPGzbxbYBjbhoA6ligxxMmS
-	 Jr8IGB7WNdSwRE554alrclG1RrXEV2ZtduW2sTtqs8ba0v0INCXJAkD5j596rMIM3F
-	 iDjdbHRF8x2S87NBDB6QhWBoLdHwu+JsZ62JsRK1PQVTDAn4BsWdqreCk2VVR8gS2M
-	 GQZMCOjFKdIQue4s9LPqpXsDpqZiBndjeQFDmcxIAFVFq0T1QVcgjJQv17nG3PUYy6
-	 DuCzAaOPiPRjw==
-Message-ID: <48af74e3-f8f0-411c-8e3a-f5311f5edb78@kernel.org>
-Date: Mon, 7 Dec 2026 08:51:21 +0100
+	s=k20260515; t=1796630084;
+	bh=Q+HuIDr0I/sOtkq3LJmA7Bg5qSUru05baecWKYb0FPE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=NU52DZ8AmwzuGCamKIk8JnXR83GevcTy1982OVEw+D3oW2u8961nvVpug338tM8kg
+	 Q71PrDq/DEkIAPefn5+RiU1Q+uBpO+j7JwtJoL0BQuOet7nSbKzL7HU5PX/UyJ7SqG
+	 fyY2N8pH6c9krfYIX++Z990tTxBsw91T7CPqc+LHlwAlJZWSxFWOdyiipHIY5ke6fp
+	 9Nvm+4onbieTXrbH/SnOR0twES2afL0lQKw9sa/x0HaA9KqDwpEAtu5QT66kRKSEYe
+	 jECidHKCsFSidLiyT+KFgQhprRzjf3R3OrqoTgrE+/TqJ+Rz1kKa14U8g0Q66wE+rM
+	 nKR7WPyFF9G3w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2270150B9B;
+	Mon,  7 Dec 2026 07:54:43 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 10:54:41 +0300
+Subject: [PATCH net-next v7 1/3] dt-bindings: net: Add Cortina CS7542 MDIO
+ controller
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,80 +83,107 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/5] dt-bindings: nvmem: layouts: add Qualcomm eFuse
- Ethernet MAC layout
-To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-b4-cs7542-mdio-v7-1-6c0301b27eaf@gmail.com>
+References: <20261207-b4-cs7542-mdio-v7-0-6c0301b27eaf@gmail.com>
+In-Reply-To: <20261207-b4-cs7542-mdio-v7-0-6c0301b27eaf@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
+ Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew+netdev@lunn.ch>
+Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com>
- <20261204-nvmem-byte-mask-for-split-macaddr-v5-1-13c12a99383f@oss.qualcomm.com>
- <ff0c4b91-9f49-4531-96e3-f032c9ea850f@kernel.org>
- <CAPTcHHQ41PZfM2J=zegZc6yDNqRX1KPhLKVzWHDncw6LxWhZvA@mail.gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <CAPTcHHQ41PZfM2J=zegZc6yDNqRX1KPhLKVzWHDncw6LxWhZvA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796630080; l=1854;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=/eogktrYnTsSQkJ5BSQjcNmsHGs5esqk9V8PrMeBRKY=;
+ b=oflzJHZgPnftL6J4bRaOswnUzpVsJ4REuAYNyKGNM54/tbOPN9n5qbQpItm5RxDAOVqxNorif
+ x3xR61NSQJ4BcWbfo/z2/hp3H1uA3fLjtvs007jNQfpp3MYv1tt6Bzw
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On 07/12/2026 08:45, Hongmei Xu wrote:
-> You are right. In v5, nvmem-layout.yaml was missing
->   - $ref: qcom,efuse-eth-mac.yaml
-> in its oneOf list. With select: false and no explicit $ref from
-> nvmem-layout.yaml, the schema was never selected by dt-validate and
-> the example was not actually exercised.
-> 
-> This these will be fixed in the revised series: nvmem-layout.yaml now
-> includes - $ref: qcom,efuse-eth-mac.yaml in its oneOf, following the
-> same pattern as fixed-layout.yaml and the other layout schemas. With
-> that in place, dt_binding_check now passes cleanly.
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-That's LLM output you pasted. Sorry, no time for such patches.
+Describe the Clause 22 controller, its MDC prescaler and the devices
+on its management bus. The driver preserves firmware-assigned MDC,
+so exclude the common clock-frequency property.
 
-Best regards,
-Krzysztof
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ .../bindings/net/cortina,cs7542-mdio.yaml          | 55 ++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
+new file mode 100644
+index 000000000000..9993c4585731
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
+@@ -0,0 +1,55 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/cortina,cs7542-mdio.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 MDIO controller
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description:
++  Clause 22 MDIO controller with a programmable 16-bit MDC prescaler.
++  The MDIO register interface does not provide a preamble suppression setting.
++
++allOf:
++  - $ref: mdio.yaml#
++
++properties:
++  compatible:
++    const: cortina,cs7542-mdio
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++    description: APB input clock
++
++  clock-frequency: false
++
++  suppress-preamble: false
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - "#address-cells"
++  - "#size-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    mdio@f00700a0 {
++        compatible = "cortina,cs7542-mdio";
++        reg = <0xf00700a0 0x14>;
++        clocks = <&apb_clk>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        ethernet-phy@0 {
++            reg = <0>;
++        };
++    };
+
+-- 
+2.53.0
+
+
