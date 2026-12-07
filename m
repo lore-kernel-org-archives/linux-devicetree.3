@@ -1,76 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.160
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636058;
-	b=gR9R3nWuCoMrce0opu/mCYBU3pTjbnqW7/G/L1Ro9PlOovJRaxB/1MYOVod7C332TE2A
-	 o5MHUbFVG5pcA5mI/g4DKeqE1tWSZB3UsgOnxv273HhfVSOR1vlZTjKSZ0X5Vutr0mkqe
-	 TEKXQW/79BpJm3QqvTWIyXHXhbzFDiVtwxAAEMOJn55Bh5rG5qgoBbR1f51hkT2xlI0Bd
-	 vXmbFDN4+AmijiMSsKubHqpS3wgYzrFnP1f2d84nrbcEKFtafun06qsDuwGtyPtyCeNev
-	 wKM/iF12+aMIBgAIicZevTnau+FWRzSkHRw01gUyCc0VumRqym2kcFvle7+u043dsvA==
+	t=1796636071;
+	b=2Xg15n4F2R1VWJIxQLpdjG96u0mcFb9MeknXIhRjFgdFi2dy6VwqKk1brvkGO2FopVyI
+	 rHHZXDJA67xUkIZNPAD8zMVL4xkz9VBivyDAN4EWUHBWcVWbwySFoQv8RiaL4M9cVAkjN
+	 FdqVZJ6eDbeZ20G4bQRMeiEGCf+QPjlbk4m9QjKXpj8wNYzd3BWyqns9pofDP4GfPJ+c5
+	 oMZkDFJovd5BWehC5XG6io2y5ndA3XGwOoIlf21iGDOf881/PweS0MfFWGlMki5/uHKOn
+	 OGMnbx536YunP/u5k2qNrSOUJMiFqGSLbG9X4AcdpJcf/XpbrQOdxQRO4uNWGNF9/Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636058;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=EL7hWHVkT/bV+LgljyzYP1z8KjwG1B/KCv1nxNDWHws=;
-	b=NsO5kObjaJN9uMkwOuJ+TUOYErIyFG/xx2dXKqn0HN7vYhqbSBy5B4lcgCnYSoA8HBko
-	 5MIZCzGUISFJFiOBV0tActFoEKAY8//6Plp0Upp9D22oCxoLo8RHwfpp+JOGraZPsg6FI
-	 lEHSLGpGQnWQLIG10Zf2Mr+zZC1BpXsZUYSIvkfN0lH3uwz/m/bbRAH3m3jR22anrMD3x
-	 LFMyRrze7n97X1KuM5Rnw5/0R39e7XowiyP+1AcqxWEZ+9dusjuZhZVN2rFfUAHWTukoV
-	 FY6gOSgcbMVqyVYJW7QJBIi1fU8Gf/s2n9SibU4kLcgsIdkc7cK3hmYh8T5FZn7boUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636071;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=5sxxKbhbpuGN9wVAjS6fayPFhpjkzxB1RbNY6HjZu40=;
+	b=5Lw4x+uFaJG9WW8OhbWrK6gdXS4/mW+n49dE48OzzJ9C3pvW8bg6y3GFLdgljKErOr5o
+	 4LEd9z8qMfCubZElQ6qWMEQE/lbPyK+yHybzzBSzz7NzlNuwP+0+letU32Ur3y+Bv91n5
+	 hOtrUJueLKmJHGnapKg6qk4oYU4YFK1NoVa5Utm4cxpJVk2LIC0RopF4/KQq+W/Rzj3Ll
+	 ycGuq1G+SMhpmi+ahRF3nklOfJ9GYo7RcmMkZE54M9p4062tD3DJ4RCbBxggllwo3v7zn
+	 hzyD1riTnsdzRo8LUf0cmUXQIn93QWldrQbvIoHDe0vL5kseHrDYRTor2kaMehyHVOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gXbIrGkl;
-	arc=none smtp.remote-ip=95.215.58.160
-Received: from mta1.migadu.com (out-160.mta1.migadu.com [95.215.58.160])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQ+ljsn+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AF0560A3839
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:34:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AF0560A3839
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FCF0606A324
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:34:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gXbIrGkl
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=GaGolV2ZKH70IqLUKxVZzKIbuhUQVPFrSKCHJm/hZaQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796636055; v=1; x=1797240855;
- b=gXbIrGklfU5abUbkLjjXloMXrp+l3EuzRpt6VFGMoB/dXP3dMM4hyFFUbfCmpPYH6Bka8QO5
- hbKPBZJzPUbHytY+ohhhdJM2uZ/q3w5C8cvw9/JEBwxSujcgJ5BOidumTeeQEp2VlIbIoMfNYW0
- uqVC3Mp16gdfFEEbc+Aedib8=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 061be29980fd4bc0;
-	Mon, 07 Dec 2026 09:34:15 +0000
-X-Mizu-Trace-ID: 061be29980fd4bc0
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 7 Dec 2026 11:34:10 +0200
-From: Matti Vaittinen <matti.vaittinen@linux.dev>
-To: Matti Vaittinen <mazziesaccount@gmail.com>,
-	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
-	Matti Vaittinen <matti.vaittinen@linux.dev>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	Kim Seer Paller <kimseer.paller@analog.com>,
-	Ariana Lazar <ariana.lazar@microchip.com>,
-	Rodrigo Alencar <rodrigo.alencar@analog.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Janani Sunil <janani.sunil@analog.com>,
-	Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 4/4] iio: dac: bd79703: Support ROHM BD7971x DACs
-Message-ID: <02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
-Reply-To: Matti Vaittinen <mazziesaccount@gmail.com>
-References: <cover.1796635514.git.mazziesaccount@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQ+ljsn+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E2E41F00A07;
+	Mon,  7 Dec 2026 09:34:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796636070;
+	bh=5sxxKbhbpuGN9wVAjS6fayPFhpjkzxB1RbNY6HjZu40=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cQ+ljsn+AGXkanEOW2RLttlPbUK2kFMFe/4NiKZ9abOeKKUSGJ8FdSPzivWYTXUSa
+	 zdjeMOJ04pbPG+zxL0CwvLeqw7bJXd2UD/1tuf8uilvCCDjRLmV6HgCcDjuVAN7onw
+	 l1Uvg6rf1klJuKGfLuvJ7bLGKNhJ8mK67Chh+pgc7qzSkGDL2shWoe3WwwZCJi52mn
+	 xrqQh6wIG9s+e/OPK4i1lRDPdQuUe+ZpP/oNZevcmGXqZ78ATusSCwEEfF0ftPoYRf
+	 8FVtwPGsVa07aJpLInyYaA7Wk331DEcFVn85cn2cA6KO7cx6s3chBPNzjtYjTbaKAK
+	 mq1UvnEFEUjog==
+Message-ID: <sashiko-outbox-253700@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/5] spi: dw-g2: Add support for Synopsys DWC SSI
+ v2.02a controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Prakriti Sharma" <Prakriti.Sharma@synopsys.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207085728.190151-3-prakriti@synopsys.com>
+References: <20261207085728.190151-1-prakriti@synopsys.com>
+ <20261207085728.190151-3-prakriti@synopsys.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 09:34:30 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -79,307 +60,478 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="3nx4zXhlaksqtoCL"
-Content-Disposition: inline
-In-Reply-To: <cover.1796635514.git.mazziesaccount@gmail.com>
 
---3nx4zXhlaksqtoCL
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 16 potential
+issues to consider:
+- [High] spi: dw-g2: spurious IRQ_NONE across per-source IRQs in
+  dw_spi_g2_irq()
+- [High] spi: dw-g2: missing linux/interrupt.h include in
+  spi-dw-g2-mmio.c
+- [Medium] spi: dw-g2: BAUDR=3D1 programmed in standard SPI mode without
+  INST_L/ADDR_L
+- [Medium] spi: dw-g2: missing SPI_CPOL and SPI_CPHA setup in
+  dw_spi_g2_build_ctrlr0()
+- [Medium] spi: dw-g2: stale ICR error bits not cleared in handle_err()
+  or transfer_one()
+- [Medium] spi: dw-g2: fixed 200 ms timeout in dw_spi_g2_wait_idle()
+  aborts slow writes
+- [Medium] spi: dw-g2: 1us sleep_us and fixed 200ms timeout in
+  dw_spi_g2_wait_idle()
+- [Medium] spi: dw-g2: dw_spi_g2_transfer_one() ignores multi-bit
+  tx_nbits/rx_nbits
+- [Medium] spi: dw-g2: transfer_one() drops native CS mid-message and
+  ignores cs-gpios
+- [Medium] spi: dw-g2: preemptible FIFO fill before IMR unmask in
+  dw_spi_g2_transfer_one()
+- [Medium] spi: dw-g2: busy-spin without cond_resched() in
+  dw_spi_g2_xfer_fifo()
+- [Medium] spi: dw-g2: dw_spi_g2_transfer_one() enables SSI and fills
+  FIFO with SER set
+- [Low] spi: dw-g2: unnecessary Kconfig dependency of SPI_DW_SSI_G2 on
+  SPI_DESIGNWARE
+- [Low] spi: dw-g2: undefined and non-W1C bits set in DW_SPI_G2_ICR_ALL
+- [Low] spi: dw-g2: file-local core functions declared non-static in
+  header
+- [Low] spi: dw-g2: missing zero clk_rate check in probe and
+  dw_spi_g2_init()
+--
 
-=46rom: Matti Vaittinen <mazziesaccount@gmail.com>
+commit 57805c5be9e18879d9c821a046d4981fd673a1b5
+Author: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
 
-The BD7971x are logically similar to BD7970x. Main difference is the
-amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
-BD7971x use 10-bit DAC word.
+spi: dw-g2: Add support for Synopsys DWC SSI v2.02a controller
 
-The SPI data format differs. The BD7971x requires two least significant
-bits to be zeroes, and carries the DAC word in following 10 bits. The
-channel number is in highest 4 bits.
+This commit adds the core and MMIO platform drivers for the Synopsys
+DesignWare SSI Gen2 (v2.02a) SPI controller.  It implements interrupt-driven
+transfer_one() support for standard SPI devices and polled spi-mem
+command-only and short register operations.
 
-Add support for the BD7971x family of DACs.
+> diff --git a/drivers/spi/Kconfig b/drivers/spi/Kconfig
+> index a7b343d124a9f..3c2a7ea543fde 100644
+> --- a/drivers/spi/Kconfig
+> +++ b/drivers/spi/Kconfig
+> @@ -381,6 +381,27 @@ config SPI_DESIGNWARE
+> =20
+>  if SPI_DESIGNWARE
+> =20
+> +config SPI_DW_SSI_G2
+> +	tristate "Synopsys Designware SSI Gen2 controller"
+> +	depends on SPI_DESIGNWARE
 
-Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
+[Severity: Low]
+Does SPI_DW_SSI_G2 need to live inside if SPI_DESIGNWARE and depend on
+SPI_DESIGNWARE?  The Gen2 modules do not reference any symbols or headers
+from spi-dw.o, so this dependency forces platforms with only the Gen2
+controller to build the Gen1 core driver as well (and blocks
+SPI_DW_SSI_G2=3Dy when SPI_DESIGNWARE=3Dm).  Making SPI_DW_SSI_G2 standalone
+with imply SPI_MEM would avoid that coupling.
 
----
-Revision history:
- v1 =3D> v2: (As suggested by Andy and Jonathan)
- - Fix the subject line (add missing iio: dac: -prefixes)
- - Improve comments
----
- drivers/iio/dac/Kconfig        |  12 +++-
- drivers/iio/dac/rohm-bd79703.c | 103 +++++++++++++++++++++++++++++++--
- 2 files changed, 106 insertions(+), 9 deletions(-)
+[ ... ]
 
-diff --git a/drivers/iio/dac/Kconfig b/drivers/iio/dac/Kconfig
-index e373885e7c7a..a31208b62abf 100644
---- a/drivers/iio/dac/Kconfig
-+++ b/drivers/iio/dac/Kconfig
-@@ -429,12 +429,18 @@ config AD8801
- 	  ad8801.
-=20
- config BD79703
--	tristate "ROHM Semiconductor BD79703 DAC driver"
-+	tristate "ROHM Semiconductor BD797xx DAC driver"
- 	depends on SPI
- 	select REGMAP_SPI
- 	help
--	  Say yes here to build support for ROHM Semiconductor BD79703 Digital
--	  to Analog Converter (DAC).
-+	  Say yes here to build support for a few ROHM Semiconductor Digital to
-+	  Analog Converters (DAC).
-+
-+	  | 8-bit   |  10-bit | channels | voltage ranges |
-+	  | BD79700 | BD79710 |    2     |  1 (VCC)       |
-+	  | BD79701 | BD79711 |    3     |  1 (VCC)       |
-+	  | BD79702 | BD79712 |    4     |  2 (VFS, VCC)  |
-+	  | BD79703 | BD79713 |    6     |  2 (VFS, VCC)  |
-=20
- config CIO_DAC
- 	tristate "Measurement Computing CIO-DAC IIO driver"
-diff --git a/drivers/iio/dac/rohm-bd79703.c b/drivers/iio/dac/rohm-bd79703.c
-index b6508e1e1c4f..35c80a46ea2d 100644
---- a/drivers/iio/dac/rohm-bd79703.c
-+++ b/drivers/iio/dac/rohm-bd79703.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-- * BD79703 ROHM Digital to Analog converter
-+ * Driver for the ROHM BD79703 and similar Digital to Analog converters.
-  *
-  * Copyright (c) 2024, ROHM Semiconductor.
-  */
-@@ -17,6 +17,8 @@
- #define BD79703_DAC_BITS 8
- #define BD79703_REG_OUT_ALL GENMASK(2, 0)
-=20
-+#define BD7971X_DAC_BITS 10
-+
- /*
-  * The BD79703 uses 12-bit SPI commands. First four bits (high bits) define
-  * channel(s) which are operated on, and also the mode. The mode can be to=
- set
-@@ -38,11 +40,28 @@ static const struct regmap_config bd79703_regmap_config=
- =3D {
- 	.cache_type =3D REGCACHE_MAPLE,
- };
-=20
-+/*
-+ * The BD7971X uses 16-bit data transfers. Four high bits define the chann=
-el
-+ * and following 10 bits define the DAC word. Two last bits must be zero.
-+ *
-+ * Let's try having the 4 channel-bits as an address and following bits as=
- data
-+ */
-+static const struct regmap_config bd7971x_regmap_config =3D {
-+	.reg_bits =3D 4,
-+	.val_bits =3D 12,
-+	.max_register =3D BD79703_MAX_REGISTER,
-+	.cache_type =3D REGCACHE_MAPLE,
-+};
-+
- /* Static, IC type specific data for different variants */
- struct bd7970x_chip_data {
- 	const char *name;
-+	const struct regmap_config *regmap_conf;
- 	const struct iio_chan_spec *channels;
- 	int num_channels;
-+	unsigned int num_bits;
-+	unsigned int l_shift; /* BD7971x have DAC word shifted by 2 */
-+
- 	/*
- 	 * Some ICs use VFS-pin for full-scale voltage for first N channels.
- 	 * We need to know these channels to get correct scale
-@@ -72,7 +91,7 @@ static int bd79703_read_raw(struct iio_dev *idev,
- 	else
- 		*val =3D data->vcc_mv;
-=20
--	*val2 =3D BD79703_DAC_BITS;
-+	*val2 =3D data->cd->num_bits;
-=20
- 	return IIO_VAL_FRACTIONAL_LOG2;
- }
-@@ -82,14 +101,24 @@ static int bd79703_write_raw(struct iio_dev *idev,
- 			     int val2, long mask)
- {
- 	struct bd79703_data *data =3D iio_priv(idev);
-+	/*
-+	 * The DAC word is unsigned, so we can do this assignment w/o worrying
-+	 * about the negative values. On BD7971x we shift this left. Even
-+	 * though we know the DAC word on BD7971x is only 10-bits, let's still
-+	 * avoid shifting signed values as it might cause problems if we
-+	 * one day support greater DAC words.
-+	 */
-+	unsigned int tmp =3D val;
-=20
- 	if (mask !=3D IIO_CHAN_INFO_RAW)
- 		return -EINVAL;
-=20
--	if (val < 0 || val >=3D 1 << BD79703_DAC_BITS)
-+	if (tmp >=3D 1 << data->cd->num_bits)
- 		return -EINVAL;
-=20
--	return regmap_write(data->regmap, chan->address, val);
-+	tmp <<=3D data->cd->l_shift;
-+
-+	return regmap_write(data->regmap, chan->address, tmp);
- };
-=20
- static const struct iio_info bd79703_info =3D {
-@@ -156,30 +185,84 @@ static const struct iio_chan_spec bd79703_channels[] =
-=3D {
-=20
- static const struct bd7970x_chip_data bd79700_chip_data =3D {
- 	.name =3D "bd79700",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79700_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79700_channels),
- 	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79701_chip_data =3D {
- 	.name =3D "bd79701",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79701_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79701_channels),
- 	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79702_chip_data =3D {
- 	.name =3D "bd79702",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79702_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79702_channels),
- 	.num_vfs_chan =3D 2,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79703_chip_data =3D {
- 	.name =3D "bd79703",
-+	.regmap_conf =3D &bd79703_regmap_config,
-+	.channels =3D bd79703_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79703_channels),
-+	.num_vfs_chan =3D 3,
-+	.num_bits =3D BD79703_DAC_BITS,
-+};
-+
-+/*
-+ * The BD7971[0,3] have same number of channels as BD7970[0,3]. Also the S=
-PI
-+ * command number for 'set DAC and output fir channel N' is same, although
-+ * bits where the value is placed differ. We can still use the same channel
-+ * config and only provide a different regmap config.
-+ */
-+static const struct bd7970x_chip_data bd79710_chip_data =3D {
-+	.name =3D "bd79710",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79700_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79700_channels),
-+	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79711_chip_data =3D {
-+	.name =3D "bd79711",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79701_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79701_channels),
-+	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79712_chip_data =3D {
-+	.name =3D "bd79712",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79702_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79702_channels),
-+	.num_vfs_chan =3D 2,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79713_chip_data =3D {
-+	.name =3D "bd79713",
-+	.regmap_conf =3D &bd7971x_regmap_config,
- 	.channels =3D bd79703_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79703_channels),
- 	.num_vfs_chan =3D 3,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
- };
-=20
- static int bd79703_probe(struct spi_device *spi)
-@@ -200,7 +283,7 @@ static int bd79703_probe(struct spi_device *spi)
-=20
- 	data =3D iio_priv(idev);
-=20
--	data->regmap =3D devm_regmap_init_spi(spi, &bd79703_regmap_config);
-+	data->regmap =3D devm_regmap_init_spi(spi, cd->regmap_conf);
- 	if (IS_ERR(data->regmap))
- 		return dev_err_probe(dev, PTR_ERR(data->regmap),
- 				     "Failed to initialize Regmap\n");
-@@ -247,6 +330,10 @@ static const struct spi_device_id bd79703_id[] =3D {
- 	{ .name =3D "bd79701", .driver_data =3D (kernel_ulong_t)&bd79701_chip_dat=
-a },
- 	{ .name =3D "bd79702", .driver_data =3D (kernel_ulong_t)&bd79702_chip_dat=
-a },
- 	{ .name =3D "bd79703", .driver_data =3D (kernel_ulong_t)&bd79703_chip_dat=
-a },
-+	{ .name =3D "bd79710", .driver_data =3D (kernel_ulong_t)&bd79710_chip_dat=
-a },
-+	{ .name =3D "bd79711", .driver_data =3D (kernel_ulong_t)&bd79711_chip_dat=
-a },
-+	{ .name =3D "bd79712", .driver_data =3D (kernel_ulong_t)&bd79712_chip_dat=
-a },
-+	{ .name =3D "bd79713", .driver_data =3D (kernel_ulong_t)&bd79713_chip_dat=
-a },
- 	{ }
- };
- MODULE_DEVICE_TABLE(spi, bd79703_id);
-@@ -256,6 +343,10 @@ static const struct of_device_id bd79703_of_match[] =
-=3D {
- 	{ .compatible =3D "rohm,bd79701", .data =3D &bd79701_chip_data },
- 	{ .compatible =3D "rohm,bd79702", .data =3D &bd79702_chip_data },
- 	{ .compatible =3D "rohm,bd79703", .data =3D &bd79703_chip_data },
-+	{ .compatible =3D "rohm,bd79710", .data =3D &bd79710_chip_data },
-+	{ .compatible =3D "rohm,bd79711", .data =3D &bd79711_chip_data },
-+	{ .compatible =3D "rohm,bd79712", .data =3D &bd79712_chip_data },
-+	{ .compatible =3D "rohm,bd79713", .data =3D &bd79713_chip_data },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, bd79703_of_match);
-@@ -271,5 +362,5 @@ static struct spi_driver bd79703_driver =3D {
- module_spi_driver(bd79703_driver);
-=20
- MODULE_AUTHOR("Matti Vaittinen <mazziesaccount@gmail.com>");
--MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
-+MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");
- MODULE_LICENSE("GPL");
+> diff --git a/drivers/spi/spi-dw-g2-core.c b/drivers/spi/spi-dw-g2-core.c
+> new file mode 100644
+> index 0000000000000..bda13e9c5e592
+> --- /dev/null
+> +++ b/drivers/spi/spi-dw-g2-core.c
+
+[ ... ]
+
+> +static u32 dw_spi_g2_build_ctrlr0(struct dw_spi_g2 *dws, u8 tmod, u8 frf)
+> +{
+
+[ ... ]
+
+> +	ctrlr0 |=3D
+> +	    FIELD_PREP(DW_SPI_G2_CTRLR0_DFS_MASK, DW_SPI_G2_DFS_ENCODE(dfs));
+> +	ctrlr0 |=3D FIELD_PREP(DW_SPI_G2_CTRLR0_TMOD_MASK, tmod);
+> +	ctrlr0 |=3D FIELD_PREP(DW_SPI_G2_CTRLR0_FRF_MASK, frf);
+> +
+> +	return ctrlr0;
+> +}
+
+[Severity: Medium]
+Should dw_spi_g2_build_ctrlr0() set DW_SPI_G2_CTRLR0_SCPOL and
+DW_SPI_G2_CTRLR0_SCPHA from dws->curr_spi->mode?
+
+dw_spi_g2_init() advertises SPI_CPOL | SPI_CPHA in ctlr->mode_bits and
+dw_spi_g2_supports_mem_ops() accepts those devices, but only
+dw_spi_g2_transfer_one() ORs in SCPOL and SCPHA.  All spi-mem paths
+(dw_spi_g2_cmd_only_setup() and dw_spi_g2_reg_op_setup()) write the
+returned ctrlr0 directly, silently forcing Mode 0 and breaking Mode 1/2/3
+SPI flash devices.
+
+[ ... ]
+
+> +static int dw_spi_g2_xfer_fifo(struct dw_spi_g2 *dws,
+> +			       const u8 *tx_buf, u32 tx_len,
+> +			       u8 *rx_buf, u32 rx_len)
+> +{
+
+[ ... ]
+
+> +	while (tx_sent < tx_len || rx_got < rx_len) {
+> +		sr =3D dw_spi_g2_readl(dws->regs, DW_SPI_G2_SR);
+> +
+> +		if (rx_got < rx_len && (sr & DW_SPI_G2_SR_RFNE)) {
+> +			u8 val =3D dw_spi_g2_readl(dws->regs, DW_SPI_G2_DR0);
+> +
+> +			if (rx_buf)
+> +				rx_buf[rx_got] =3D val;
+> +			rx_got++;
+> +			continue;
+> +		}
+> +
+> +		if (tx_sent < tx_len && (sr & DW_SPI_G2_SR_TFNF) &&
+> +		    (rx_got =3D=3D rx_len || tx_sent - rx_got < dws->fifo_len)) {
+> +			dw_spi_g2_writel(dws->regs, DW_SPI_G2_DR0,
+> +					 tx_buf ? tx_buf[tx_sent] : 0);
+> +			tx_sent++;
+> +			continue;
+> +		}
+> +
+> +		if (ktime_after(ktime_get(), deadline)) {
+> +			dev_err(dws->dev,
+> +				"FIFO timeout: tx %u/%u rx %u/%u SR=3D0x%08x\n",
+> +				tx_sent, tx_len, rx_got, rx_len, sr);
+> +			return -ETIMEDOUT;
+> +		}
+> +		cpu_relax();
+> +	}
+> +
+> +	return dw_spi_g2_wait_idle(dws);
+> +}
+
+[Severity: Medium]
+Can this busy-wait loop hog the CPU without rescheduling on
+CONFIG_PREEMPT_NONE kernels?
+
+All callers enter from sleepable spi-mem context, and a 256-byte read
+through dw_spi_g2_reg_op() at low valid bus clocks (down to min_speed_hz,
+around 1.5 kHz at 100 MHz ssi_clk) spins here for over a second.  Once all
+rx_len bytes are drained the shifter is already idle, so the trailing
+dw_spi_g2_wait_idle() returns on the first poll without sleeping.  Calling
+cond_resched() once tx_sent =3D=3D tx_len avoids long stalls without risking
+TX FIFO underrun.
+
+[ ... ]
+
+> +static int dw_spi_g2_reg_op(struct dw_spi_g2 *dws, const struct spi_mem_=
+op *op)
+> +{
+
+[ ... ]
+
+> +	if (op->data.dir =3D=3D SPI_MEM_DATA_IN) {
+> +		/* TMOD=3DTR returns one byte per byte sent */
+> +		ret =3D dw_spi_g2_xfer_fifo(dws, NULL, 0, buf, len);
+> +		if (!ret)
+> +			memcpy(op->data.buf.in, &buf[echo_bytes],
+> +			       op->data.nbytes);
+> +	} else {
+> +		ret =3D dw_spi_g2_wait_idle(dws);
+> +	}
+
+[Severity: Medium]
+Can SPI_MEM_DATA_OUT transfers time out prematurely here at slow SPI clock
+rates?
+
+dw_spi_g2_init() advertises min_speed_hz down to clk_rate / 65534 (~1.5 kHz
+at 100 MHz), where clocking 256 queued bytes takes ~1.34 s.  Unlike the
+SPI_MEM_DATA_IN branch, which scales its deadline with
+dw_spi_g2_xfer_timeout_us(), dw_spi_g2_wait_idle() hardcodes a 200 ms
+timeout (DW_SPI_G2_TIMEOUT_US) and aborts valid slow writes (and very slow
+dw_spi_g2_cmd_only() ops) with -ETIMEDOUT.
+
+[ ... ]
+
+> +void dw_spi_g2_program_baudr(struct dw_spi_g2 *dws, u32 freq)
+> +{
+
+[ ... ]
+
+> +	dw_spi_g2_writel(dws->regs, DW_SPI_G2_BAUDR(dws->cs),
+> +			 dw_spi_g2_baudr(dws, freq));
+> +}
+
+[Severity: Medium]
+Can dw_spi_g2_program_baudr() program BAUDR=3D1 in standard SPI mode without
+INST_L or ADDR_L?
+
+dw_spi_g2_transfer_one() notes that BAUDR=3D1 is disallowed for standard SPI
+without INST_L/ADDR_L and clamps to 2U, but dw_spi_g2_cmd_only_setup() and
+dw_spi_g2_reg_op_setup() write SPI_CTRLR0=3D0 and call
+dw_spi_g2_program_baudr() without that clamp (and dw_spi_g2_setup() does
+the same).  Because dw_spi_g2_mmio_probe() sets dws->max_freq equal to
+dws->clk_rate, any device that omits spi-max-frequency or sets it >=3D
+ssi_clk gets BAUDR=3D1 and breaks flash communication.
+
+[ ... ]
+
+> +static int dw_spi_g2_transfer_one(struct spi_controller *ctlr,
+> +				  struct spi_device *spi,
+> +				  struct spi_transfer *xfer)
+> +{
+
+[ ... ]
+
+> +	ctrlr0 =3D dw_spi_g2_build_ctrlr0(dws, DW_SPI_G2_CTRLR0_TMOD_TR,
+> +					DW_SPI_G2_FRF_STANDARD);
+
+[Severity: Medium]
+Should dw_spi_g2_transfer_one() reject transfers with xfer->tx_nbits or
+xfer->rx_nbits greater than SPI_NBITS_SINGLE?
+
+dw_spi_g2_init() advertises Dual, Quad, and Octal flags in ctlr->mode_bits,
+so __spi_validate() allows multi-bit transfers (for example from spidev)
+through to transfer_one().  Because this function unconditionally programs
+DW_SPI_G2_FRF_STANDARD, multi-bit requests silently run in 1-bit mode and
+corrupt the transfer instead of returning -EOPNOTSUPP or -EINVAL.
+
+[ ... ]
+
+> +	dw_spi_g2_target_enable(dws, dws->cs);
+> +	dw_spi_g2_enable(dws, true);
+
+[Severity: Medium]
+Can enabling SSI here while DW_SPI_G2_SER is already asserted and the TX
+FIFO is empty clock out a spurious 0x00 byte?
+
+spi_transfer_one_message() calls dw_spi_g2_set_cs() before
+dw_spi_g2_transfer_one(), leaving SER set when dw_spi_g2_enable(dws, true)
+runs.  In contrast, the spi-mem paths clear SER before enabling SSI,
+prefill DR0, and assert SER last.
+
+> +
+> +	dws->irq_xfer =3D true;
+> +
+> +	dw_spi_g2_irq_xfer_setup(dws);
+> +	dw_spi_g2_irq_writer(dws);
+> +	if (dws->irq_tx_rem)
+> +		dw_spi_g2_umask_intr(dws, DW_SPI_G2_IMR_XFER_ERR);
+> +	else
+> +		dw_spi_g2_umask_intr(dws, DW_SPI_G2_IMR_XFER_ERR &
+> +				     ~DW_SPI_G2_ISR_TXEI);
+
+[Severity: Medium]
+Can priming the TX FIFO here in preemptible context with IRQs enabled drop
+native CS mid-transfer?
+
+Because SER is already set and SSI is enabled, shifting starts on the
+first DR0 write while IMR is still masked.  If an interrupt or preemption
+hits during dw_spi_g2_irq_writer() or before dw_spi_g2_umask_intr(), the
+TX FIFO drains and the hardware automatically de-asserts native CS,
+splitting the SPI transaction.  Holding dws->irq_lock with
+spin_lock_irqsave() across enabling SSI, priming DR0, and unmasking IMR
+(or letting TXEI perform the initial fill) would close this window.
+
+[ ... ]
+
+> +static void dw_spi_g2_handle_err(struct spi_controller *ctlr,
+> +				 struct spi_message *msg)
+> +{
+> +	struct dw_spi_g2 *dws =3D spi_controller_get_devdata(ctlr);
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&dws->irq_lock, flags);
+> +	dws->irq_xfer =3D false;
+> +	dw_spi_g2_mask_intr(dws, DW_SPI_G2_IMR_XFER_ERR);
+> +	dw_spi_g2_enable(dws, false);
+> +	spin_unlock_irqrestore(&dws->irq_lock, flags);
+> +}
+
+[Severity: Medium]
+Should dw_spi_g2_handle_err() (or dw_spi_g2_transfer_one() before
+unmasking IMR) clear DW_SPI_G2_ICR and drain stale RX FIFO entries?
+
+Sticky FIFO error bits latched during an aborted or timed-out transfer
+stay set in hardware.  When the next healthy dw_spi_g2_transfer_one()
+unmasks DW_SPI_G2_IMR_XFER_ERR, dw_spi_g2_irq_handle() immediately sees
+DW_SPI_G2_ISR_FIFO_ERR and fails the new transfer with -EIO.
+
+> +
+> +static irqreturn_t dw_spi_g2_irq_handle(struct dw_spi_g2 *dws)
+> +{
+> +	u32 isr, icr =3D 0;
+> +
+> +	isr =3D dw_spi_g2_readl(dws->regs, DW_SPI_G2_ISR);
+> +	if (!isr)
+> +		return IRQ_NONE;
+
+[ ... ]
+
+> +	dw_spi_g2_irq_reader(dws);
+> +	if (!dws->irq_rx_rem) {
+> +		dw_spi_g2_irq_finalize(dws, 0);
+> +		return IRQ_HANDLED;
+> +	}
+> +
+> +	if (dws->irq_rx_rem <=3D dw_spi_g2_readl(dws->regs, DW_SPI_G2_RXFTLR))
+> +		dw_spi_g2_writel(dws->regs, DW_SPI_G2_RXFTLR, dws->irq_rx_rem - 1);
+> +
+> +	if (isr & DW_SPI_G2_ISR_TXEI) {
+> +		dw_spi_g2_irq_writer(dws);
+> +		if (!dws->irq_tx_rem)
+> +			dw_spi_g2_mask_intr(dws, DW_SPI_G2_ISR_TXEI);
+> +	}
+> +
+> +	return IRQ_HANDLED;
+> +}
+
+[Severity: High]
+Can servicing both RX and TX in dw_spi_g2_irq_handle() cause spurious
+IRQ_NONE returns when the four per-source IRQs are wired?
+
+In full-duplex transfers larger than dws->fifo_len, TXFTLR (level) and
+RXFTLR (level - 1) cause txe and rxf to fire together at every half-FIFO
+boundary:
+
+CPU0 (rxf IRQ)                    CPU1 (txe IRQ)
+dw_spi_g2_irq()                   dw_spi_g2_irq()
+  spin_lock(&dws->irq_lock)         spin_lock(&dws->irq_lock) (waits)
+  dw_spi_g2_irq_handle()
+    dw_spi_g2_irq_reader()
+    dw_spi_g2_irq_writer()
+  spin_unlock(&dws->irq_lock)
+                                    dw_spi_g2_irq_handle()
+                                      isr =3D readl(DW_SPI_G2_ISR) -> 0
+                                      return IRQ_NONE  <-- spurious
+
+Under sustained traffic where one line consistently wins the lock and
+clears both sources, note_interrupt() can disable the losing IRQ line,
+hanging subsequent transfers that depend on it to complete.
+
+[ ... ]
+
+> +int dw_spi_g2_init(struct dw_spi_g2 *dws)
+> +{
+
+[ ... ]
+
+> +	ctlr->bits_per_word_mask =3D SPI_BPW_MASK(8);
+> +	ctlr->flags =3D 0;
+> +
+> +	ctlr->setup =3D dw_spi_g2_setup;
+> +	ctlr->set_cs =3D dw_spi_g2_set_cs;
+> +	ctlr->transfer_one =3D dw_spi_g2_transfer_one;
+
+[Severity: Medium]
+Can multi-transfer spi_message transactions hold chip select across
+transfers with this setup?
+
+dw_spi_g2_mem_caps notes that native CS de-asserts as soon as the TX FIFO
+drains, and dw_spi_g2_irq_finalize() / dw_spi_g2_transfer_one() also
+toggle SSIENR and DEDICATED_CS_EN between transfers, breaking standard
+multi-segment messages such as spi_write_then_read().  Unlike
+spi-dw-core.c, dw_spi_g2_init() leaves ctlr->use_gpio_descriptors false
+and ctlr->flags =3D 0, so DT cs-gpios are silently ignored as well.
+
+[ ... ]
+
+> diff --git a/drivers/spi/spi-dw-g2-mmio.c b/drivers/spi/spi-dw-g2-mmio.c
+> new file mode 100644
+> index 0000000000000..194779d77aa88
+> --- /dev/null
+> +++ b/drivers/spi/spi-dw-g2-mmio.c
+> @@ -0,0 +1,161 @@
+> +// SPDX-License-Identifier: GPL-2.0-only OR MIT
+> +
+> +#include <linux/bits.h>
+> +#include <linux/clk.h>
+> +#include <linux/module.h>
+> +#include <linux/of.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/reset.h>
+> +
+> +#include "spi-dw-g2.h"
+
+[Severity: High]
+Is #include <linux/interrupt.h> missing here?
+
+dw_spi_g2_mmio_probe() calls devm_request_irq(), which is declared in
+linux/interrupt.h, while spi-dw-g2.h only includes linux/irqreturn.h.
+On DT-only builds with CONFIG_ACPI=3Dn this fails to compile with an
+implicit declaration of devm_request_irq().
+
+[ ... ]
+
+> +	dws->clk_rate =3D clk_get_rate(dwsmmio->clk);
+
+[Severity: Low]
+Should probe reject a zero clk_get_rate() here?
+
+If clk_get_rate() returns 0 (for example when CONFIG_HAVE_CLK is disabled
+or the clock provider reports 0), dw_spi_g2_init() falls back
+dws->max_freq to 100 MHz while leaving dws->clk_rate at 0.  That leaves
+ctlr->min_speed_hz at 0 and makes dw_spi_g2_baudr() return 1 (passthrough)
+for every requested speed.
+
+[ ... ]
+
+> diff --git a/drivers/spi/spi-dw-g2.h b/drivers/spi/spi-dw-g2.h
+> new file mode 100644
+> index 0000000000000..97ca19a42600f
+> --- /dev/null
+> +++ b/drivers/spi/spi-dw-g2.h
+
+[ ... ]
+
+> +/* Clear all writable bits */
+> +#define DW_SPI_G2_ICR_ALL               0x0003AFFF
+
+[Severity: Low]
+Does DW_SPI_G2_ICR_ALL set bits that are not defined W1C clear bits?
+
+The bitwise OR of the defined DW_SPI_G2_ICR_* macros above is 0x0003ADEE,
+whereas 0x0003AFFF also sets bits 0 (TXEI), 4 (RXFI), and undefined bit 9.
+Defining DW_SPI_G2_ICR_ALL by ORing the DW_SPI_G2_ICR_* macros would keep
+it consistent with the register definitions and the comment in
+dw_spi_g2_mmio_probe().
+
+[ ... ]
+
+> +/* APIs */
+> +int dw_spi_g2_setup(struct spi_device *spi);
+> +
+> +int dw_spi_g2_init(struct dw_spi_g2 *dws);
+> +
+> +int dw_spi_g2_adjust_mem_op_size(struct spi_mem *mem, struct spi_mem_op =
+*op);
+> +
+> +irqreturn_t dw_spi_g2_irq(int irq, void *dev_id);
+> +
+> +u32 dw_spi_g2_op_freq(struct dw_spi_g2 *dws,
+> +		      const struct spi_mem_op *op);
+> +void dw_spi_g2_program_baudr(struct dw_spi_g2 *dws, u32 freq);
+
+[Severity: Low]
+This isn't a bug, but dw_spi_g2_setup(), dw_spi_g2_adjust_mem_op_size(),
+dw_spi_g2_op_freq(), and dw_spi_g2_program_baudr() are only used inside
+spi-dw-g2-core.c and are not exported.  They can be marked static there
+and dropped from this header.
+
+[ ... ]
+
+> +static inline int dw_spi_g2_wait_idle(struct dw_spi_g2 *dws)
+> +{
+> +	u32 sr;
+> +
+> +	return readl_poll_timeout(dws->regs + DW_SPI_G2_SR, sr,
+> +				  (sr & DW_SPI_G2_SR_TFE) &&
+> +				  !(sr & DW_SPI_G2_SR_BUSY),
+> +				  1, DW_SPI_G2_TIMEOUT_US);
+> +}
+
+[Severity: Medium]
+Is sleep_us=3D1 intended in readl_poll_timeout() here?
+
+In poll_timeout_us(), sleep_us=3D1 expands to usleep_range(1, 1) with zero
+timer slack.  Because dw_spi_g2_cmd_only() and dw_spi_g2_reg_op() call
+dw_spi_g2_wait_idle() immediately after asserting CS, the first SR read
+misses and forces an hrtimer sleep/wakeup on every short command and write
+chunk; dw_spi_g2_wait_tfnf() and dw_spi_g2_wait_rfne() use the same 1 us
+interval.  The hardcoded 200 ms DW_SPI_G2_TIMEOUT_US also times out slow
+writes instead of scaling with bus speed.
+
 --=20
-2.56.1
-
-
---3nx4zXhlaksqtoCL
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsWfZIACgkQeFA3/03a
-ocWAogf+MOFiV80kE4LjGZTC5ZX8ua5EVI78WRLN9Un3Vy332hstcGR5xKJ/ucop
-eRmqoyPm+eina47s8Qxae0Cd+xZpcMWalEX5SssfqcRFazuiSEIvJ8EEzG/kUfWk
-0wq21nGD7rnhiYSfEmf3OwKljttljEB4xLTn+2QPBpJ+ER4lLiYAhJa6Pl8PaJs5
-7fWBaNexIBDYoQFSQhgjEEs+2kC8vS0wj3ZQFQoVefjaoA/eqNOX9VBiGtp+6IK0
-Q9i5TABio8IkiQsQKJOS8m9YOxhCGv4CWPE9J9lyGaFhfRJVv9Us6rpeANmSosHW
-9pu+ltGJmRy1nKPksesGIegTnzNrOw==
-=iLmP
------END PGP SIGNATURE-----
-
---3nx4zXhlaksqtoCL--
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207085728.1901=
+51-1-prakriti@synopsys.com?part=3D2
