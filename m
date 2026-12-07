@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677428;
-	b=fNMn76tXfb+eFzUUx1efqE0jDcSxJLRYp4muc9g3dwP5WnXd8YVa2wbS3ffAJg5r3KDY
-	 U1jCSRJvRpPBYeuxnnxP3pzvFncw71YxLUdLaUIcEipVts9cZ+rijrb1McNei+fbyxS1A
-	 7k2JCtATAGMZEM1rOxINpZd79WzN4znSBGrDdC216LL5ZUzOajT7mvm1Yb5K017N/Xmsm
-	 U7Sopq4/p7G8NJaMWV+p9pVDRpO/1lorDI2PTs4ugRKSya+OiZxTgufJKz7lY2rY8J9zU
-	 YOOlKneqp1MLesdDobzkv1vBop+CQjJrd5iCRdIZj0KNs9Is6bgHBQIfJzC+Y6mtzxg==
+	t=1796677472;
+	b=pUonOj0ezT0sFYO0WCKu2bXeEtc59MqYtuufojGaRBNXPQAHxJxkMFzvV8uQR6CFBb4v
+	 0s9C7NqNerpZDcm+roATBalesammaf9um6A/iiTtsQfNXESpLO3IrzdaIvJEtUKT22CAe
+	 wrOMz+pHXNJJkJeWsGNiimPZDZQbVb5wzfs73LZvuU9me4sbPVCbTTwT7uX5lSTfbgQn1
+	 vSa6GO+QeuoPcB9FmWR2o7H2uI3lJZWPIlgRuYS503ZUItWJPHgevXAusT3MKXE47ekiw
+	 ZXGhXeu7s4leutprEbDa6CvV+iN3fFnqJd/Ggx4+b9a4eDPMF6Nn2HV4vRPKUWw55xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677428;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=v+Ng2zTLq2R4dC2MZpue5aUgK9Lb5aCKqVF4M4LPQys=;
-	b=lr54SDjHNMwR4vnsd3vhVKEJWNThDeu38caiIThVX1g00edh2nPC2qLLGNnvL7artzZ1
-	 WUK8infmfKBRZtEYVZb5RFCOhXUkdpihSiHQE0xCprbuWAF7oo41Gt9ZOmBiFh6fYcxyN
-	 JsT4W5wSw1BUnaXO1FIc5aPxsLc9DsSAIRuT53cD2iSfU6vhIuHDMvBTZe8jJuIbSUh+U
-	 F4WQi/j7cfae0bD+UGi/QQj2KSKKU8/efDoJOhggYnsCPzooQAmVgssZIS+pGY96E7ufz
-	 v7katktv+cO0Ybttuk/CiVI34gYK3PQYbf9U5+tL7UvtDM7yf/XdLqSirAZSwRc0sWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677472;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PiV1LiTkl9AViCGuqyF+ed5s7uP/xO+stgtAW4+cCMY=;
+	b=u27ICEBR/1tPwiFAVZDZHkih6fZuE79VzaoBBlXoODuvYdHIEZ/5Q24iNTVGIVwfy30/
+	 m1wlfF7swl/T17ZSxkve5Vm4Mlpkg70uM5YvIRehY5apy+R6SxUnQPAQ32KqjFaem0ZLe
+	 7WHQNrvyWvsnCz3P03Bm72xcsjK8A4+vJ18qwxHTikyY1cEyvwiNowG7bzIEXaixS/m8j
+	 DOrMB7SLYmG/XRJrvTeTqh+aWoKNVIaOEw7D1jiMee6zSLrVSqLctB9rnLhOMhsK7ciMd
+	 Spb21N4nUMC937TzeD8ZnQooc6w16Exw3wDTxlCB33Cn6QWksABTAwFtrn+4uOY3aCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=HADCxobW;
-	arc=none smtp.remote-ip=185.125.188.123
-Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GFt0Ib/l";
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE83606A31C
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 21:03:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDE83606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6C0A606A32F
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 21:04:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6C0A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=HADCxobW
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 345F241157
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 21:03:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1796677419;
-	bh=v+Ng2zTLq2R4dC2MZpue5aUgK9Lb5aCKqVF4M4LPQys=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type;
-	b=HADCxobWYpJP+VaOQC3zJCJpy9XZyD+glQL/786eh/mtG7afFkorkrKfXQrA4JIk5
-	 tTFipeklFop4j9cW7lyk/XhPdOsdc4YDWtIkT0dCfzjS7AqnU8Ebl0Dg3Rbw29+vWD
-	 KN4cfOwwS4eYHHZTqnYvTZAOt+TkScIGoEdpFF2LY4TEoZ9LheI1xrMrgsWiT8U+hw
-	 3dKHZhkXNT30Dnpqk/z5kBXh+KuMMU6bkALkIuCxh9XH5XjdN6CwArQWe35vGDrTfN
-	 zUA+Jya6273iuhLTK5wDwxoTbt9GSJ6B86BXxyrswWc5KZ88c/px3thAxMWsi0KYUH
-	 pBCgDZ1S+4hV6Pf0kdz4FzjzG/Vmsd1HzG4LhhH+oSOcEtTOfONoSJbMW1wnd43u7M
-	 bJe8zO15y3j2Y2G6sXtSrvyswOzKterFp7N3EGk9pjRR5PnCpmJqS+TR1GqfeDWcrd
-	 +zQX9ckJRhkmZBnQYnC9ftQJjXayfkMG4jIaa/PTjmWrZ+31CJ1oiXSOPqYA35WHaR
-	 h8KAxbRp8Wy8ysusJqv1NNi2rRymDpczWaesz/TcMMxEXh0KByKkFMexP5+RghnYNN
-	 s4W+1swUEvXK0x3YvEQzJFBkaRmk92+OwaxVc409LOMO3UDq2ivktzf87SDxeF08df
-	 3crNGLl2m3NEHbpmh1h5eRWo=
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-48c6a1d4034so2650319f8f.0
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 13:03:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GFt0Ib/l
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8dff56e9033so55516b3a.0
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 13:04:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796677471; x=1797282271; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PiV1LiTkl9AViCGuqyF+ed5s7uP/xO+stgtAW4+cCMY=;
+        b=GFt0Ib/lnOBzJt5SIZWsZcPBBfQtYX1p0UKL2hg1BVz5uQQGja+uJQKwxuZXmsZFfA
+         E/pFPn9EDRvx3v3vdfCP6VdVFX7OPNysZLp33pX262Pgvl31V2BPntfqIQBQDPb/xmBl
+         aB8Y4okDcRhpaegOnbYwZvt7b1bBul1t9rs8nr2RgHnLnem6gwjKBWUcZZX4jiLYl0Jb
+         wdoiCmWx/9kvpBt4jE3tlroRtSpqA8fF3hqA+iFECBtAzWHR+yl4d8QnGlrG1B8Htfg7
+         zLo4OoJIcZsXjb/9wgRfcd4Hxs+/11Uvg7E1kGv8qOKOEJgH/XZfd3Rb461vrQO2vbOi
+         ni0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677419; x=1797282219;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=v+Ng2zTLq2R4dC2MZpue5aUgK9Lb5aCKqVF4M4LPQys=;
-        b=gqXjqo1FVY0dZ/7UeCxc5dgt8iJDIGiVrVlwD27FZbnEDGLOB4nBm9SQntZRUFMJE/
-         vXZsoAxR+rD/q6djSJ39d8OzC5tJuoRCyO/19GpDNi7gLn4n9zjbrE4N24Oyxe1IMzIA
-         In12N2fKOFcaZA9gcVV95FP1UbePgGDqkbMycMu1mabLrxhMA/oIaZEfH7i3+1DEVE9m
-         3xQlzbtsh9SriDbtywSgrKQn5xOyFgLQpW6FKOcL2TXCDMxuDIg7mdCvgNGSLBgSmIaN
-         oyUzteOMBWkjzCUbkdZcT7giwkDBwPRz2rqIzM/H6a/iACiwmPRGQ+tHbgVdijTmsSjE
-         GZpQ==
-X-Forwarded-Encrypted: i=1; AL+hErFhLn6dlaAF+yoDYvsrYSl/oTq78o8pCu5BEqRsYnNvJYzrj5H+WQZm8c4akP0bqSVmIp1rMgH8pkhE@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxYjMUnoUW11yGjLevs9ZLEc3f7VW6hxxcCRlOxOLkiRfiioxf
-	YtCHfHyFpL/0+Cn24KAC44h3uqqzPHIjxDLwAtZiimXfcKSzQCl8qREDAWkTqqqqYVJ9aGEK1U0
-	/GQqEhXs24s39K64c6YVMrYQp1T0CK6D3D45K3n8ELOnr1oIeRzhSSWeGnmr9FucAJj9cRMLwrU
-	hB3ko=
-X-Gm-Gg: AZFdTZfIqAudzv/pWnnAw2LJHiGOAU9/RChGhvmwqpOup9ZY6HDqqUPueYKgM/+nR45
-	upiX39XMQJxQ1TbzQAJYr5Yu6N7+gV3WqPYCdpMURIU5uhWbmM+9P+vcklsbhYEK8vJJwx13Tiy
-	XyTkC/IfBrtm17w6LueXrA5p7Sp3yKiHmhCTDW2GD+1U7/m2kcHUpkfKF3YnX0fWkQWbKj+QftC
-	Iby6HIL8RWnrPiHKoBtnUpVZ5LxSWT6OBUr0lPWCbUPBr5VWepE6kEKiA2zXsIVQAS+8F148UEq
-	YwCBMtVEXfZXTdrAtqT8AUJqX07Koo7M6+KpDRbE5WZ0j499s26j2aVhxSajnyA5uujVhp7ttoh
-	el8me554DoloxU864FbGQcY149tcSJq/Qogk7f7mAGoRs53S681SJYjoF9HtnKN6USkA6f9xsO4
-	I7KVkIb98rUVpJ/DZwFhYBqnhk067LTvp0RWCxjZh4Vmz2IluRe79X8j2ALA88o1LeTzTeMrBe
-X-Received: by 2002:a05:6000:43c5:10b0:491:68e2:bf2f with SMTP id ffacd0b85a97d-4d1ec44a40amr18662663f8f.52.1796677418481;
-        Mon, 07 Dec 2026 13:03:38 -0800 (PST)
-X-Received: by 2002:a05:6000:43c5:10b0:491:68e2:bf2f with SMTP id ffacd0b85a97d-4d1ec44a40amr18662603f8f.52.1796677418019;
-        Mon, 07 Dec 2026 13:03:38 -0800 (PST)
-Received: from ?IPV6:2a02:908:1242:30e0:9bd8:5a47:37cf:e4df? ([2a02:908:1242:30e0:9bd8:5a47:37cf:e4df])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm27168665f8f.35.2026.12.07.13.03.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 13:03:37 -0800 (PST)
-Message-ID: <b57c0048-ee09-488e-a918-fdaf9bc4aef3@canonical.com>
-Date: Mon, 7 Dec 2026 22:03:34 +0100
+        d=1e100.net; s=20260707; t=1796677471; x=1797282271;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PiV1LiTkl9AViCGuqyF+ed5s7uP/xO+stgtAW4+cCMY=;
+        b=Q8WQWBFPaUOYG1BmcQKITL5Yr23nI9f0whueKqHCB5dmLaMcS8tWsyc8PKjiHj/gx4
+         cWaKpWIFzOPW9SB4YCnNJFqtrIMoYIVxlkECDCqE4ntpGaMPOuxMDotrCcjdIsTcNSj8
+         byEn0SQTQt28154CN3X0sDG9DKINojY8X01s5iTmPWkZ2LVQaAN0gcsbT6JfCxJ/dzlR
+         sP59TjWXPaQRnKLRi9xM1hySwGjVXxCWIT6HVTCL/6pteEXfY+k0wlaioKoe/zznkNv/
+         m4ikiYClbVJbreBWD+doPDH2K62TZ8H/V2isPgTPwtMvfx+IYsXq6DtrnJdWQGGM60XS
+         DKpQ==
+X-Forwarded-Encrypted: i=1; AL+hErGYKri8h2cD42JLIm+v7/DiLHV6dwGTxctCE4NjhS6spQrA0TCMcgKSwtZ+vLor5a/fbDdGR+ODMIlw@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNHvmzm4acCNx8jhrc4CmUH0KOCpGH6lwlB2RYFCuoPCEPj084
+	w6hgISr0DW65aGPxjxpJA0zjWaSH4SBCOCMJyPycNqdCKmfmMdVJf2mE
+X-Gm-Gg: AZFdTZc98QNDHAFipk1nVvJR9tlE/y+PpuapW/FjNTVgy86I1PQuE/+Vd3U5G8vzDpE
+	qLCGxHH3CSsik3we1ppcL/7uhwFbVPRJ0/9cFDmMcu5GZK6tYnsUGVP1NUBRfFE3lDcNHGLZI8z
+	mjITEuSHsunYeq4HjedgrBSEoxflHK+zIR+c4vzDh+G4FCiN3YfkIj9yRbla0h3yzB6OqUTsftA
+	MWOc7ETL3h/3U5RokV9Xs4kcPdKF9zuRopTDu5oH15AZEB15MKR8codHmS1smX68Sbv926v4I6b
+	yh68rPi8gdnlMcStIsD/t5ZHa2lJbagWjq58NxZ8XQfCWMNHEVolKJhN66y+Nc9KtQrDGPO9rck
+	794gOhWXAp3J8aIqh/ijmqtse57/0lqPWb0MnH4G6XDACCwdVWstiw9WJxyx20j4N4fI2MmjVwV
+	zrj25LK0O1Pq6anxUmsAtodGTCC3USFguV985OGD3bNWo70iHgqA0aP43h09BKKSrVFlnS2HEBu
+	iXsdEiFAFrAdgsYqQU6UVgBX3koE3UxN6HNJ+hajHdcIrQTPKEXj4PwSYHYRfYEFH6RQHk10JiK
+	t5etNLoR346EfIlDE3A+N9mpLH4rY23wS7LdMFGpdP35YLQPGrFc/o0g2iS104ygrLIWjhypidX
+	zMdDJAJUh5l/j0wq0GczRIQ9IZfxf1IDlfKvXpI4MgMT+ol0TtXQ3UwIguBmkLyv1lY9XviFs8W
+	upmA==
+X-Received: by 2002:a17:90b:1c86:b0:3b0:934c:5e41 with SMTP id 98e67ed59e1d1-3b5e06a2337mr7786506a91.29.1796677470947;
+        Mon, 07 Dec 2026 13:04:30 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm111111a91.1.2026.12.07.13.04.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 13:04:30 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Florian Fainelli <florian.fainelli@broadcom.com>,
+	Hauke Mehrtens <hauke@hauke-m.de>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <zajec5@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Rosen Penev <rosenp@gmail.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH v1 0/3] ARM: dts: BCM5301X: CPU port cleanups and gmac0/gmac2 enablement
+Date: Mon,  7 Dec 2026 13:04:09 -0800
+Message-ID: <20261207210426.70691-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,317 +104,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 6/6] PCI: spacemit-k1: Add Spacemit K3 PCIe host
- controller support
-To: Inochi Amaoto <inochiama@gmail.com>
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev, Yixun Lan <dlan@gentoo.org>,
- Longbin Li <looong.bin@gmail.com>, Aurelien Jarno <aurelien@aurel32.net>,
- Jingoo Han <jingoohan1@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Frank Li <Frank.Li@nxp.com>, Sherry Sun <sherry.sun@nxp.com>,
- Niklas Cassel <cassel@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Marek Vasut <marek.vasut+renesas@mailbox.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- LECOINTRE Philippe <philippe.lecointre@thalesgroup.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Xincheng Zhang <zhangxincheng@ultrarisc.com>,
- Randolph Lin <randolph@andestech.com>,
- Senchuan Zhang <zhangsenchuan@eswincomputing.com>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
- Pengpeng Hou <pengpeng@iscas.ac.cn>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29?=
- <u.kleine-koenig@baylibre.com>,
- Gustavo Pimentel <gustavo.pimentel@synopsys.com>,
- Alex Elder <elder@riscstar.com>, Sarah Emery <sarah.emery@canonical.com>,
- Emil Renner Berthing <emil.renner.berthing@canonical.com>
-References: <20261125041523.242588-1-inochiama@gmail.com>
- <20261125041523.242588-7-inochiama@gmail.com>
-Content-Language: en-US
-From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-In-Reply-To: <20261125041523.242588-7-inochiama@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 11/25/26 05:15, Inochi Amaoto wrote:
-> The PCIe controller on Spacemit K3 is almost a standard Synopsys
-> DesignWare PCIe IP with extra link and reset control. Unlike
-> the PCIe controller on K1, this controller supports external MSI
-> interrupt controller and can use multiple PHYs at the same time.
-> 
-> For PCIe controller on Spacemit K3, each controller can have
-> multiple phys for many lanes in one port. Each phy can provide
-> 1/2 lanes, depends on the APMU configuration. This driver does
-> not care about the APMU configuration and only consume the phy
-> phandles in the device tree.
+These are fixups on top of the BCM5301X switch/GMAC series in
+devicetree/next, following Rafał's review of v3:
 
-Hello Inochi,
+  https://lore.kernel.org/linux-devicetree/35b78c18-a89b-4489-b69c-e1ffd8b96fdc@gmail.com/
 
-You leave the APMU configuration as a fixed value in the device tree
-(spacemit,apmu on the combo PHY). I think the best configuration can
-be inferred by reading a GPIO. SpacemiT's own software does that for
-the K3 generically: the vendor kernel has optional spacemit,bifurcation
-and spacemit,device-detect GPIO properties on the PCIe ports, EDK II
-has a DeviceDetectGpio per port, and U-Boot has spacemit,device-detect.
-A board only has to wire the GPIO.
+Patch 1 drops the meaningless label = "cpu" from DSA CPU ports, both
+the ones added by the series and older ones.
 
-The K3 Pico-ITX is an example. It has an M.2 M-key 2280 slot and an M.2
-B-key 2242/2230 slot. Two lane switches (U22, U26) route SoC phy1
-either to M-key lanes 2/3 or to the B-key socket. Their select is the
-net MUX_SEL33. It is pulled up by SR141 and goes to B-key pin 21, CFG0,
-so it changes when a B-key module is inserted. The table on the same
-sheet lists MUX_SEL 1 as M-key x4 and MUX_SEL 0 as M-key x2 plus B-key
-x2. MUX_SEL33 also drives the gate of Q1 (2N7002K), which inverts it.
-Its drain is the net MUX_CPU_M2B2, pulled up to MAIN_VCC1V8 by SR43,
-which goes to the SoC pad GPIO[4]_89 (gpiochip2 line 25). That pad
-reads high when a B-key module is present and low when the socket is
-empty. That single read tells which layout to use: low means
-spacemit,apmu = 0x11 (Port A x4, no Port B), high means 0x19
-(Port A x2 plus Port B x2).
+Patch 2 enables gmac2 and port 8 on the Archer C9 v1 alongside the
+existing port 5/gmac0 link, with an nvram node for the gmac2 and WAN
+MAC addresses.
 
-These are my results with Ubuntu's 7.3.0-10-generic kernel which is
-based on a prior version of this series.
+Patch 3 keeps port 5/gmac0 enabled on the boards that were converted to
+port 8/gmac2, since port 5 will be needed for traffic the flow
+accelerator cannot offload. gmac0 and gmac2 are enabled in bcm-ns.dtsi,
+and the NVRAM base MAC address is moved back to gmac0, where it belongs.
 
-   M-key   B-key   GPIO   apmu   result
-   ------  ------  -----  -----  ----------------------------------
-   970EVO  -       low    0x11   drive on Port A, link x4
-   970EVO  -       low    0x19   Port A "Device not found", drive
-                                 on Port B
-   -       SN520   high   0x11   drive on Port A, link x2
-   -       SN520   high   0x19   Port A "Device not found", drive
-                                 on Port B, link x2
-   970EVO  SN520   high   0x11   only the SN520 enumerates
-   970EVO  SN520   high   0x19   both enumerate, x2 each
+Based on stblinux devicetree/next.
 
-GPIO is the level of GPIO[4]_89 (net MUX_CPU_M2B2, gpiochip2 line 25).
-970EVO is a Samsung 970 EVO 2280, SN520 is a WD SN520 2242.
+Rosen Penev (3):
+  ARM: dts: BCM5301X: drop label = "cpu" from CPU ports
+  ARM: dts: BCM5301X: Archer C9 v1: enable gmac2 alongside gmac0
+  ARM: dts: BCM5301X: enable gmac0 alongside gmac2
 
-The firmware does not help to set the value. SpacemiT's EDK II and
-U-Boot both implement EFI_DT_FIXUP_PROTOCOL, but don't update
-PCIe nodes.
+ arch/arm/boot/dts/broadcom/bcm-ns.dtsi        |  4 ---
+ .../dts/broadcom/bcm4708-asus-rt-ac56u.dts    | 13 ++++-----
+ .../dts/broadcom/bcm4708-asus-rt-ac68u.dts    | 13 ++++-----
+ .../broadcom/bcm4708-buffalo-wxr-1750dhp.dts  |  8 ------
+ .../bcm4708-buffalo-wzr-1166dhp-common.dtsi   |  7 -----
+ .../broadcom/bcm4708-buffalo-wzr-1750dhp.dts  |  7 -----
+ .../broadcom/bcm4708-linksys-ea6300-v1.dts    | 13 ++++-----
+ .../broadcom/bcm4708-linksys-ea6500-v2.dts    | 13 ++++-----
+ .../dts/broadcom/bcm4708-luxul-xap-1510.dts   | 10 -------
+ .../dts/broadcom/bcm4708-luxul-xwc-1000.dts   | 10 -------
+ .../dts/broadcom/bcm4708-netgear-r6250.dts    | 17 ++++-------
+ .../dts/broadcom/bcm4708-netgear-r6300-v2.dts | 13 ++++-----
+ .../dts/broadcom/bcm4708-smartrg-sr400ac.dts  | 13 ++++-----
+ .../dts/broadcom/bcm47081-asus-rt-n18u.dts    | 13 ++++-----
+ .../broadcom/bcm47081-buffalo-wzr-600dhp2.dts |  7 -----
+ .../broadcom/bcm47081-buffalo-wzr-900dhp.dts  |  7 -----
+ .../dts/broadcom/bcm47081-luxul-xap-1410.dts  | 10 -------
+ .../dts/broadcom/bcm47081-luxul-xwr-1200.dts  | 17 ++++-------
+ .../broadcom/bcm47081-tplink-archer-c5-v2.dts |  7 -----
+ .../dts/broadcom/bcm4709-asus-rt-ac3200.dts   |  4 ---
+ .../dts/broadcom/bcm4709-asus-rt-ac87u.dts    | 11 ++++----
+ .../broadcom/bcm4709-buffalo-wxr-1900dhp.dts  |  7 -----
+ .../dts/broadcom/bcm4709-linksys-ea9200.dts   | 15 ++++------
+ .../dts/broadcom/bcm4709-netgear-r7000.dts    | 13 ++++-----
+ .../dts/broadcom/bcm4709-netgear-r8000.dts    | 11 ++------
+ .../broadcom/bcm4709-tplink-archer-c9-v1.dts  | 28 +++++++++++++------
+ .../dts/broadcom/bcm47094-asus-rt-ac3100.dts  |  4 ---
+ .../dts/broadcom/bcm47094-asus-rt-ac3100.dtsi |  9 ------
+ .../dts/broadcom/bcm47094-asus-rt-ac5300.dts  |  4 ---
+ .../dts/broadcom/bcm47094-asus-rt-ac88u.dts   |  3 --
+ .../dts/broadcom/bcm47094-dlink-dir-885l.dts  | 15 ++++------
+ .../dts/broadcom/bcm47094-dlink-dir-890l.dts  | 14 ++++------
+ .../broadcom/bcm47094-linksys-panamera.dts    | 14 ++--------
+ .../dts/broadcom/bcm47094-luxul-abr-4500.dts  | 18 ++++--------
+ .../dts/broadcom/bcm47094-luxul-xap-1610.dts  | 10 -------
+ .../dts/broadcom/bcm47094-luxul-xbr-4500.dts  | 18 ++++--------
+ .../dts/broadcom/bcm47094-luxul-xwc-2000.dts  | 10 -------
+ .../dts/broadcom/bcm47094-luxul-xwr-3100.dts  | 17 ++++-------
+ .../broadcom/bcm47094-luxul-xwr-3150-v1.dts   | 17 ++++-------
+ .../dts/broadcom/bcm47094-netgear-r8500.dts   | 11 ++++----
+ .../boot/dts/broadcom/bcm47094-phicomm-k3.dts | 13 ++++-----
+ .../dts/broadcom/bcm53015-meraki-mr26.dts     | 10 -------
+ .../broadcom/bcm53016-dlink-dwl-8610ap.dts    |  6 ----
+ .../dts/broadcom/bcm53016-meraki-mr32.dts     | 10 -------
+ arch/arm/boot/dts/broadcom/bcm94708.dts       |  8 ------
+ arch/arm/boot/dts/broadcom/bcm94709.dts       |  8 ------
+ arch/arm/boot/dts/broadcom/bcm953012er.dts    |  5 ----
+ arch/arm/boot/dts/broadcom/bcm953012hr.dts    |  8 ------
+ arch/arm/boot/dts/broadcom/bcm953012k.dts     |  8 ------
+ 49 files changed, 141 insertions(+), 390 deletions(-)
 
-I guess the bifurcation logic should be implemented in a follow up series.
 
-Best regards
-
-Heinrich
-
-> 
-> Add driver to support PCIe controller on Spacemit K3 PCIe.
-> 
-> Link: https://spacemit.com/community/document/info?lang=en&nodepath=hardware/key_stone/k3/k3_docs/k3_usermanual/14_connectivity/pcie.md
-> Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
-> Tested-by: Aurelien Jarno <aurelien@aurel32.net>
-> Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
-> ---
->   drivers/pci/controller/dwc/Kconfig            |   4 +-
->   drivers/pci/controller/dwc/pcie-spacemit-k1.c | 137 ++++++++++++++++++
->   2 files changed, 139 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/pci/controller/dwc/Kconfig b/drivers/pci/controller/dwc/Kconfig
-> index 0a0d56fcf0ac..b936672fa306 100644
-> --- a/drivers/pci/controller/dwc/Kconfig
-> +++ b/drivers/pci/controller/dwc/Kconfig
-> @@ -443,7 +443,7 @@ config PCIE_SOPHGO_DW
->   	  Sophgo SoCs.
->   
->   config PCIE_SPACEMIT_K1
-> -	tristate "SpacemiT K1 PCIe controller (host mode)"
-> +	tristate "SpacemiT PCIe controller (host mode)"
->   	depends on ARCH_SPACEMIT || COMPILE_TEST
->   	depends on HAS_IOMEM
->   	select PCIE_DW_HOST
-> @@ -451,7 +451,7 @@ config PCIE_SPACEMIT_K1
->   	default ARCH_SPACEMIT
->   	help
->   	  Enables support for the DesignWare based PCIe controller in
-> -	  the SpacemiT K1 SoC operating in host mode.  Three controllers
-> +	  the SpacemiT SoC operating in host mode. Three controllers
->   	  are available on the K1 SoC; the first of these shares a PHY
->   	  with a USB 3.0 host controller (one or the other can be used).
->   
-> diff --git a/drivers/pci/controller/dwc/pcie-spacemit-k1.c b/drivers/pci/controller/dwc/pcie-spacemit-k1.c
-> index f20c74eca73e..9fd0c946bc59 100644
-> --- a/drivers/pci/controller/dwc/pcie-spacemit-k1.c
-> +++ b/drivers/pci/controller/dwc/pcie-spacemit-k1.c
-> @@ -31,8 +31,18 @@
->   #define SMLH_LINK_UP			BIT(1)
->   #define RDLH_LINK_UP			BIT(12)
->   
-> +#define INTR_STATUS				0x0010
-> +
->   #define INTR_ENABLE				0x0014
->   #define MSI_CTRL_INT			BIT(11)
-> +#define RDLH_LINK_UP_INT		BIT(20)
-> +
-> +#define K3_PHY_AHB_IRQSTATUS_INTX		0x0008
-> +
-> +#define K3_ADDR_INTR_STATUS1			0x0018
-> +
-> +#define K3_CACHE_MSTR_AWCACHE_MODE	GENMASK(14, 11)
-> +#define K3_CACHE_MSTR_AWCACHE_BEHAVIOR	0xf
->   
->   /* Some controls require APMU regmap access */
->   #define SYSCON_APMU			"spacemit,apmu"
-> @@ -47,6 +57,9 @@
->   
->   #define PCIE_CONTROL_LOGIC			0x0004
->   #define PCIE_SOFT_RESET			BIT(0)
-> +#define PCIE_PERSTN_OE			BIT(24)
-> +#define PCIE_PERSTN_OUT			BIT(25)
-> +#define PCIE_IGNORE_PERSTN		BIT(31)
->   
->   struct k1_pcie;
->   
-> @@ -318,6 +331,121 @@ static int k1_pcie_parse_port(struct k1_pcie *k1)
->   	return ret;
->   }
->   
-> +static int k3_pcie_init(struct dw_pcie_rp *pp)
-> +{
-> +	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
-> +	struct k1_pcie *k1 = to_k1_pcie(pci);
-> +	u32 reset_ctrl = k1->pmu_off + PCIE_CLK_RESET_CONTROL;
-> +	u32 val;
-> +	int ret;
-> +
-> +	regmap_clear_bits(k1->pmu, reset_ctrl, LTSSM_EN);
-> +
-> +	k1_pcie_toggle_soft_reset(k1);
-> +
-> +	/* K3: Set IGNORE_PERSTN and drive PERSTN_OE high (assert reset) */
-> +	regmap_update_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
-> +			   PCIE_IGNORE_PERSTN | PCIE_PERSTN_OE |
-> +			   PCIE_PERSTN_OUT,
-> +			   PCIE_IGNORE_PERSTN | PCIE_PERSTN_OE);
-> +
-> +	ret = k1_pcie_enable_resources(k1);
-> +	if (ret)
-> +		goto failed_resources;
-> +
-> +	regmap_set_bits(k1->pmu, reset_ctrl, PCIE_AUX_PWR_DET);
-> +	regmap_clear_bits(k1->pmu, reset_ctrl, APP_HOLD_PHY_RST);
-> +
-> +	ret = phy_bulk_init(k1->phy_count, k1->phys);
-> +	if (ret)
-> +		goto failed_phy_init;
-> +
-> +	ret = phy_bulk_power_on(k1->phy_count, k1->phys);
-> +	if (ret)
-> +		goto failed_phy_power_on;
-> +
-> +	msleep(PCIE_T_PVPERL_MS);
-> +
-> +	regmap_set_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
-> +			PCIE_PERSTN_OUT | PCIE_PERSTN_OE);
-> +
-> +	val = dw_pcie_readl_dbi(pci, GEN3_EQ_CTRL);
-> +	val = u32_replace_bits(val, BIT(7), GEN3_EQ_CTRL_PSET_REQ_VEC);
-> +	dw_pcie_writel_dbi(pci, GEN3_EQ_CTRL, val);
-> +
-> +	k1_pcie_set_device_id(k1);
-> +
-> +	/* Finally, as a workaround, disable ASPM L1 */
-> +	k1_pcie_disable_aspm_l1(k1);
-> +
-> +	return 0;
-> +
-> +failed_phy_power_on:
-> +	phy_bulk_exit(k1->phy_count, k1->phys);
-> +failed_phy_init:
-> +	k1_pcie_disable_resources(k1);
-> +failed_resources:
-> +	regmap_update_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
-> +			   PCIE_PERSTN_OUT | PCIE_PERSTN_OE, PCIE_PERSTN_OE);
-> +
-> +	return ret;
-> +}
-> +
-> +static void k3_pcie_deinit(struct dw_pcie_rp *pp)
-> +{
-> +	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
-> +	struct k1_pcie *k1 = to_k1_pcie(pci);
-> +
-> +	/* Assert fundamental reset (drive PERST# low) */
-> +	regmap_update_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
-> +			   PCIE_PERSTN_OUT | PCIE_PERSTN_OE, PCIE_PERSTN_OE);
-> +
-> +	phy_bulk_power_off(k1->phy_count, k1->phys);
-> +	phy_bulk_exit(k1->phy_count, k1->phys);
-> +
-> +	k1_pcie_disable_resources(k1);
-> +}
-> +
-> +static int k3_pcie_msi_host_init(struct dw_pcie_rp *pp)
-> +{
-> +	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
-> +	u32 val;
-> +
-> +	dw_pcie_dbi_ro_wr_en(pci);
-> +
-> +	/* For IMSIC interrupt */
-> +	val = dw_pcie_readl_dbi(pci, COHERENCY_CTRL3);
-> +	val = u32_replace_bits(val, K3_CACHE_MSTR_AWCACHE_BEHAVIOR,
-> +			       K3_CACHE_MSTR_AWCACHE_MODE);
-> +	dw_pcie_writel_dbi(pci, COHERENCY_CTRL3, val);
-> +
-> +	dw_pcie_dbi_ro_wr_dis(pci);
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct dw_pcie_host_ops k3_pcie_host_ops = {
-> +	.init		= k3_pcie_init,
-> +	.deinit		= k3_pcie_deinit,
-> +	.msi_init	= k3_pcie_msi_host_init,
-> +};
-> +
-> +static int k3_pcie_parse_port(struct k1_pcie *k1)
-> +{
-> +	u32 status0, status1, status2;
-> +
-> +	/* Clear the status registers */
-> +	status0 = readl_relaxed(k1->link + K3_PHY_AHB_IRQSTATUS_INTX);
-> +	status1 = readl_relaxed(k1->link + INTR_STATUS);
-> +	status2 = readl_relaxed(k1->link + K3_ADDR_INTR_STATUS1);
-> +
-> +	writel_relaxed(status0, k1->link + K3_PHY_AHB_IRQSTATUS_INTX);
-> +	writel_relaxed(status1, k1->link + INTR_STATUS);
-> +	writel_relaxed(status2, k1->link + K3_ADDR_INTR_STATUS1);
-> +
-> +	return k1_pcie_parse_port(k1);
-> +}
-> +
->   static int k1_pcie_probe(struct platform_device *pdev)
->   {
->   	const struct k1_pcie_device_data *data;
-> @@ -395,8 +523,17 @@ static const struct k1_pcie_device_data k1_pcie_device_data = {
->   	.device_id	= PCI_DEVICE_ID_SPACEMIT_K1,
->   };
->   
-> +static const struct k1_pcie_device_data k3_pcie_device_data = {
-> +	.host_ops	= &k3_pcie_host_ops,
-> +	.ops		= &k1_pcie_ops,
-> +	.parse_port	= k3_pcie_parse_port,
-> +	.max_phy_count	= 6,
-> +	.device_id	= PCI_DEVICE_ID_SPACEMIT_K3,
-> +};
-> +
->   static const struct of_device_id k1_pcie_of_match_table[] = {
->   	{ .compatible = "spacemit,k1-pcie", .data = &k1_pcie_device_data },
-> +	{ .compatible = "spacemit,k3-pcie", .data = &k3_pcie_device_data },
->   	{ }
->   };
->   MODULE_DEVICE_TABLE(of, k1_pcie_of_match_table);
+base-commit: 161e31c21a5173b9e43e89a1d08e5f8cea9f633b
+-- 
+2.56.1
 
