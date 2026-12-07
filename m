@@ -1,100 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631212;
-	b=d6xoS0Sv/8PAdNWxg7xWS6z18yxRkFqFR7Gf9gH09r+9IkbB9+XkBwQ6BM3V5kmKlmtb
-	 2HuZCFc3cV6ZcUrmrg+DjzHVW4hJ3Hua6f+iTkzuie7rgXBcmEO/6GaD+L3QHfd5RZGal
-	 nYyydG1HBZocLshJ5+Hxrt40Eh04pXCx+MZTwhRR7C1fxgPTS2QsOSSz6aw37LyhFFZVQ
-	 pjG7zH1BeqqiPUfrLtkB0Unbl1JDbNhM7/Asf9KpbqUXE2Qu65EVAshQCcKzTUqHGJfyc
-	 vk3Pwzx5i+iQDdA3ObAU3Zn4ZuZAwrMJqj/Bt4/9c7OmduHh4d/7LcIcEKT3JRxBWlA==
+	t=1796631284;
+	b=kSkIJUqypkLX0S5Qx5pPYu/jvXqt6n3RktnxJfSdvLB6wucM8JcZQsy3uNRZT8ePS7nu
+	 auDEVwFDYFyrKlOo9CdVhhgsPrIOO3hn0IKPveD2QVos23Kp9DqkjB+Bnba2W7yK9MAmn
+	 aK/uhcAJd9HHwUivujcO60GfMdkW48NT/h+Mb4o//yzuaTZzFt0rSgg4sG86gsaSoGhZK
+	 gwhsiyLNhgkFgRdOMZCSgYvkX3JEWRd09D0ap4aLttvbZ1P5WtUpI4v/yvfzonuvEb3R9
+	 1hOMSbnureTRlLC+ad0NNW4Uy3udf8zQpxqmWfUKQOtyV21wIHI2POinssP+nPCEKpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631212;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 Content-Transfer-Encoding:MIME-Version:Content-Type;
-	bh=4Uz9hcAMeiFOEWLZQeQduHTtMTs0QDj8OOgLb7NrIpQ=;
-	b=EGKEBGluA1k0rTnuEy/28ariA7fx31e/MRD+Hoxks9Q5Xf90lEKgjSEbLO5v6reOquvn
-	 G2Yph1qSgN7jneUYP5K+p/+5Uc78INcpynhUGnSVFQ/1/7QNtF17yB3HebfrIzS5IQisB
-	 u4BNXRD8NBT7NrITi7CwUqLjRgzT79gAxd07m1tzBlzF1lckMT79wNlvtVASU6U7AY+p6
-	 9AB86AK7VCaZzvdt7EMCYpRIEoLT+xv28IqKicDy05jf5O+qkmVprRLzRbbJXiTizByGb
-	 7oruxq5rz0AAxHp+WdN9JMkTUqYhx9TIfX06VOm26VQFe9onlrDBYkmj9Z9VUGkmqgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631284;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=ogrWG3NXhZ375O4rQNoCH2AO/1jvkNBZAU7stUmkiQU=;
+	b=KTbDXSAOtrw8pm4fcOFfTs904Wo9+sWKRhRp3EDXsOVFVckd2+AhZ4tUC54x3f5f6FCd
+	 2THZeDVWMCPMatkijQxSXogjkHbJvNxgqelc5mzYRmNM6R8FmZszCALkS89c32GW8XVvu
+	 1P78gIYJ91uwam+67KuFJ22f3FiLTv9UdTU8B/JIohvbebHOc1A1JYJmYwqOxuzez7EFh
+	 1XUy3pTOscHB0czFUwwO29kpoC8GsbnWsmaRJOYZG7BMJE5dDyb8ZodhdGJgq9y6Ncdh5
+	 NmaC/eV2sGzatQQaHvhC5CajrmSuhNzgiDRjB8T/j60SMmgr0A3l6XNi1OC4/B24bmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Owmu/gAm";
-	arc=none smtp.remote-ip=209.85.208.177
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 538E6606A321
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 08:13:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 538E6606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Owmu/gAm
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so2447781fa.0
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 00:13:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796631210; x=1797236010; darn=vger.kernel.org;
-        h=content-type:mime-version:content-transfer-encoding:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4Uz9hcAMeiFOEWLZQeQduHTtMTs0QDj8OOgLb7NrIpQ=;
-        b=Owmu/gAmeTuL0R6uyf87eaLIZyzsroVwQ41cGYhQW8KBI/Y6inopG2c8xwJMTqHUm/
-         Q8V5z+KCpvw59uJHHO6/sElCuPps3QGB5VrEO0iQL+NQw1y95DNuj8GIbGhVoVE+Dtz3
-         +eXUOPT6nyduIV+/zId3zGIZ6cU/ChyBOutgP7uSGyP2HPAEtTIAqqWwWeuE4lnwHmhC
-         w4Qe0yqHdXJqG6X6LjPajTwB7Ah4kAo4CKk1Gi+0OUGfF/7ZYOZ65dA3sN5Wttoew23M
-         ZKGHVzxjEbBEAYfzz3deJrr3VPWj06lc5oiGiPKyfvlLSnxoXRLvbEQmt8usqyZ73oi9
-         FaMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796631210; x=1797236010;
-        h=content-type:mime-version:content-transfer-encoding:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4Uz9hcAMeiFOEWLZQeQduHTtMTs0QDj8OOgLb7NrIpQ=;
-        b=atc06XrnwvX5ZgKhuaX8wTttECqRySVuGAKB7ppyBf6mu8lgyH5PI3/GwIC9RBaAcu
-         41NhVZUzZQMvQRK54QK+xVAAV+4CKOUMY20T+6Gl1gl8QLmHXOW5mfKtAon+sS64kQEE
-         kTGYa9YawAzuNdmS6PMMKsc4EXOkXM8vJlXGL8BTYCdIrtKrvKp1L4DQEEz8A1GGwSJH
-         PzLmzJ0B8w0/30lXvUqJe+IIiZ4XMj8FpEeBU4Cg9RJZOhq9MSlYQ1VaP0cyHU7CtZFB
-         y3EaYE+chorSF295rF8sg6xXEegY2BLjq8tAnVegul9x0FFwbWKAxcdpWhDpvUT2Pe1O
-         N8Fw==
-X-Forwarded-Encrypted: i=1; AL+hErEDrB+/6MSB/3+zS1Cu8mFg2SuelE2P2HVgMLQ9YFo1Xn9aEw14kEWsqm5+TxaTEbShGmmXV6hwiRdD@vger.kernel.org
-X-Gm-Message-State: AB4q+uFg27Lp2h0qs+sRZVt1QeFNT9F5q5BEjzopjskJvBdLn632OwVc
-	93av4myeLfTykE9eVKNwiZV2omA4UbueiC4Z2a7ZXhz6XDl1duMkZmQj49pGmNz8HePRcA==
-X-Gm-Gg: AZFdTZeTnzhORbYQVUeuvyta8+ksYjEYo1OEe9XZQsY/qkzu6CphCsQrNzRhFCHryVa
-	zLmbjzWN+KyQI9W2uIIGDu0qCLKQGXe/ckQ4WRZSWFsfk+f7+sUm0C7T1lJjvgHnyoIXjusZ9OK
-	FwoxUAW3dR6h1rmoxb21oywnLdKr4MQ10iGyAW+qD5DJK4bsg4dxMR5Yd6xHkpkCSFShliMermN
-	31fnNdBZdof9hGL52M/T0APJaK+y/zAhvm7mIVBvYtbE3wWn3LtFVWcI2fdnKBJ8f8jw1o+4I3i
-	GQ86c5kTi2kQHPU8S1ywin4OGHK6/Y40L9MnZDjJHU8Bvxlnj/lR8M+NNuRduhwcU8Q/mt1Vt9K
-	5/jmST96fTd6gU2l78u+2BXgL3I6n2BpFwU+dxzdAEldL7Q8d2euxTN0N/J0qPNUAmwdoA1iAXm
-	vaBJQysHdF8RoRAMlmNjSQFhYMJBcb6mbrdq60LCq8HtYldH98gIHvv8ENQ09mhYaY5DEcQ1Rt1
-	v89nbvBwGZ12fsaCWQ+fjXBtJQ/IuYNg7+m0A7XXmyvqmJExXLheFwBnJ4Gg0KSV9YwakY9zZ//
-	ZNm1ueZ483ZCVg8ULI8Zu1TPLB6iDm/xAOcznQtPZ7Wyc90fB1B6lrM=
-X-Received: by 2002:a05:6512:3e09:b0:5b6:1a7c:59dc with SMTP id 2adb3069b0e04-5c3861d34e5mr2393010e87.54.1796631210330;
-        Mon, 07 Dec 2026 00:13:30 -0800 (PST)
-Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384a77737sm2745825e87.46.2026.12.07.00.13.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 00:13:30 -0800 (PST)
-From: Fil Dunsky <filipp.dunsky@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- linux-mtd@lists.infradead.org, devicetree@vger.kernel.org
-Subject:
- Re: [PATCH v9 2/4] dt-bindings: mtd: Add Cortina CS7542 NAND controller
-In-Reply-To: <sashiko-outbox-252486@kernel.org>
-References: <20261206-b4-cs7542-nand-v9-0-b79bd1478bec@gmail.com>
- <20261206-b4-cs7542-nand-v9-2-b79bd1478bec@gmail.com>
- <sashiko-outbox-252486@kernel.org>
-Date: Mon, 07 Dec 2026 11:12:59 +0300
-Message-ID: <179663117930.8.2852002563278913198@gmail.com>
-Content-Transfer-Encoding: 8bit
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A66C606A321;
+	Mon,  7 Dec 2026 08:14:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A66C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [223.64.69.66])
+	by gateway (Coremail) with SMTP id _____8CxvtLvahZrZVkmAA--.767S3;
+	Mon, 07 Dec 2026 16:14:39 +0800 (CST)
+Received: from kernelserver (unknown [223.64.69.66])
+	by front1 (Coremail) with SMTP id qMiowJAx3c7rahZrpCo6AA--.48740S3;
+	Mon, 07 Dec 2026 16:14:38 +0800 (CST)
+From: Binbin Zhou <zhoubinbin@loongson.cn>
+To: Binbin Zhou <zhoubb.aaron@gmail.com>,
+	Huacai Chen <chenhuacai@loongson.cn>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Yinbo Zhu <zhuyinbo@loongson.cn>,
+	zhanghongchen <zhanghongchen@loongson.cn>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>
+Cc: Huacai Chen <chenhuacai@kernel.org>,
+	Xuerui Wang <kernel@xen0n.name>,
+	loongarch@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	Binbin Zhou <zhoubinbin@loongson.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v10 1/7] thermal/drivers/loongson2: Fix negative trip conversion in set_trips
+Date: Mon,  7 Dec 2026 16:14:25 +0800
+Message-ID: <6483a594b15415aeb1a2c84575188e84b2fffa43.1796630519.git.zhoubinbin@loongson.cn>
+X-Mailer: git-send-email 2.52.0
+In-Reply-To: <cover.1796630519.git.zhoubinbin@loongson.cn>
+References: <cover.1796630519.git.zhoubinbin@loongson.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,26 +68,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"; format="fixed"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJAx3c7rahZrpCo6AA--.48740S3
+X-CM-SenderInfo: p2kr3uplqex0o6or00hjvr0hdfq/1tbiAQEOCGsWE-4IAgAAsc
+X-Coremail-Antispam: 1Uk129KBj93XoW7Cw4xuFy3XFWxGw17ZF18JFc_yoW8CF18pa
+	y3C34DArZrJr4qvw1DAayrXFZ8A343tFZrWF4xGw15Cws8J3yagryUtFyjv3yfCFy8XFyY
+	vr98trWDCF4DA3gCm3ZEXasCq-sJn29KB7ZKAUJUUUU7529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUBIb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r126r13M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
+	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
+	AVWUtwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7V
+	AKI48JMxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY
+	6r1j6r4UMxCIbckI1I0E14v26r1Y6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7
+	xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xII
+	jxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw2
+	0EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x02
+	67AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8lAp5UUUUU==
 
-Thanks for reviewing the binding. I made the register bank and banked
-data aperture mandatory in v10. The binding now describes the shared
-flash block when configured for NAND. The Almond+ has one instance of
-the block and one NAND device, and the block's registers, clock,
-interrupt and shared reset are described together.
+The `MILLI` is defined as an unsigned long constant. When the
+temperatures passed to loongson2_thermal_set_trips() are negative, the
+expression `low / MILLI` triggers implicit conversion of the signed
+operand to unsigned long, and the division is then carried out in
+unsigned arithmetic.
 
-I agree that the same resources should have one owner if a board uses
-multiple interfaces. The flash type is selected at the block level.
-I do not have a verified board configuration that uses multiple
-interfaces or enough information to define how they would share the
-registers. If a parent node is preferable for the NAND configuration
-too, I would appreciate guidance on the representation you expect.
+For example, with a low trip of -40000 (milli-degree Celsius):
 
-The vendor implementation uses SSP DMA queue 5 for NAND transfers.
-I have not verified the DMA controller binding and specifiers for
-both directions, so I have left those properties for when that
-interface can be described and validated.
+    -40000 / 1000UL = 18446744073709511   /* unsigned long */
 
-v10 is at:
-https://lore.kernel.org/all/20261207-b4-cs7542-nand-v10-0-cf1eeb051708@gmail.com/
+After truncation to the 32-bit register field this becomes
+1271310379, instead of the expected 60 (i.e. -40 + HECTO). Writing such
+bogus value into the trip register leaves most of the upper bits set,
+which may hit status/trigger bits and cause spurious thermal interrupts.
+
+Use MILLIDEGREE_PER_DEGREE instead of MILLI so that the division is
+performed in signed arithmetic.
+
+Cc: stable@vger.kernel.org
+Fixes: e7e3a7c35791 ("thermal/drivers/loongson-2: Add thermal management support")
+Reviewed-by: Huacai Chen <chenhuacai@loongson.cn>
+Signed-off-by: Binbin Zhou <zhoubinbin@loongson.cn>
+---
+ drivers/thermal/loongson2_thermal.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/thermal/loongson2_thermal.c b/drivers/thermal/loongson2_thermal.c
+index 197ed24d99e7..1da87cbb40ac 100644
+--- a/drivers/thermal/loongson2_thermal.c
++++ b/drivers/thermal/loongson2_thermal.c
+@@ -108,7 +108,8 @@ static int loongson2_thermal_set_trips(struct thermal_zone_device *tz, int low,
+ {
+ 	struct loongson2_thermal_data *data = thermal_zone_device_priv(tz);
+ 
+-	return loongson2_thermal_set(data, low/MILLI, high/MILLI, true);
++	return loongson2_thermal_set(data, low / MILLIDEGREE_PER_DEGREE,
++				     high / MILLIDEGREE_PER_DEGREE, true);
+ }
+ 
+ static const struct thermal_zone_device_ops loongson2_2k1000_of_thermal_ops = {
+-- 
+2.52.0
 
