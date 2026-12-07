@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674412;
-	b=b4cODwqLcZd5YuORNoRVf1WiA5JBTfsvbR0GaJj5rrBCS1TkwpZ46jdsOfL+V83ZYv5l
-	 4rtU8j2zIPqg5kG0DBMTCL5jgjwaHMiMcw7PNqM3889hNBnYXTlZR1+m6D+Jk+ZHqRFUk
-	 yqzO/fwJ/xbXzEbTEid8QnVmy3EzzVJL4rbCWoH8yS62ewmdqxQh0yj86sFNvc/xcfYvM
-	 yUQpthpGejn4YNqZPX+4O5m6r70akcOyewDPMFT+LfkFK+UoRpRvx8BzjjXFdFwfDkh3E
-	 p1TI3054ATukOx3zAa3hqtrdHjXG21hPWhqTWq+dW9YqJ8WeKe/NwWkrVMyc2hY906Q==
+	t=1796674461;
+	b=2uw9KSRfyIEvhqJK+bn2XBOBhla8szEPt7lqLbnVZVAJNGM6zF2A7THnEGPgUhpYfzAt
+	 tIpMJbwi20+UuHphbmmP6vGw65k9NifGIkLOo86kfah373FECzcABLmOW1cMmxgPktutW
+	 0w92HLWpN7xRV3WlZ9u9ozsH4XeTjKSL3yqVM3S508Cy8GTQxGMgqPJsnEvCLu5+QnfVj
+	 bg81AMnMhjy2UpM+LdhLm2YqAAGM90CSUgMcFfdxpVOGr3UuFzf7uBhDOL79LxNksJIvu
+	 /vtg1zjMQLfg/Ohq2FAm217Ghars73Vvh/DxazjhaT4y4AuN6mSl4Y4Bl0QgC2lhZZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674461;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=X9Mfc1DpvDEoknXEAj5TO3ZfI7UxQGEmduYUifktSdE=;
-	b=hBY3OJBAZfdOqyQBehVTXyhx4Bx1eBQqDYq3pZllNr5p+aCHOHaMaLBdwk0kpmHx929t
-	 tAsRNmB/qCBG5Uv2kCR7Nr6Q8q8pdQALl6Ojcj4sDZDL8WPlrduVBn6X9XpVKKJVngFZ0
-	 PoFZ6rSHEm15asPiiQhkub5tn31oZ9Yz8OM7l+cH+9VXBCeKIAqqZmAc5CPoImCtl54bW
-	 qaPQwExAXyLyq+hWoa3CCVkeZ/0gjDRwsth+pYth5nhdlOHxHdbSDkV8pQgJQFBEBs82T
-	 vk5nTYrBWyBIsp3tMccFJOO5FONjx7eS7VMqXI95Iaio25M1bmiVL3I6F4c7zjdtKxg==
+	bh=6MEPCwICDh47b8BKIgp+8T84xWXC6AAGCrMS2liT244=;
+	b=j9qGIeFVz0GtGNwlHohGWzUHKGt00fJ/sa7i7irSrUpjM6yiwTY2cmYgR/DZujwOKJFM
+	 oPCOziv3Sf/JeU1rErxuP5eURbWlil4AZ8eEd3vKvT7Wrhj4cxlLgyP8+bJzbA0Vt32WU
+	 2XwBONcokjflJstJbrH07CquXtzaPqXRx/n2cSDxgkKAjgB30mGky0sq45pW2dA5CjcOD
+	 0LD5AhOGSvdxClGahwfhs4bQg9/AlTipWlkKOjvFVZi49W8cYhn2o+s3umaJyoHxAV9Hx
+	 pZnn8hdpNv6RrSm3tpo5VL8qOWaHPfXRRuPi60BCh2/4b4FyU3xPvH8P9Mk52J6iFIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/37Dn+I";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mv+z6mef;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4988E606A31C;
-	Mon,  7 Dec 2026 20:13:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E2D606A31C;
+	Mon,  7 Dec 2026 20:14:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/37Dn+I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B9701F00936;
-	Mon,  7 Dec 2026 20:13:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mv+z6mef
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14D131F00A04;
+	Mon,  7 Dec 2026 20:14:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674411;
-	bh=X9Mfc1DpvDEoknXEAj5TO3ZfI7UxQGEmduYUifktSdE=;
+	s=k20260515; t=1796674461;
+	bh=6MEPCwICDh47b8BKIgp+8T84xWXC6AAGCrMS2liT244=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F/37Dn+IbaAlivdzHwqBOCB2xkMs2DUc7r5cq+3YbYaERJRlb5q25i8OJ6DMSo76f
-	 FkM7m/fHw2DZC5V644+Oht0wvJJQZsBoJFkSZGebdfnU+Qlt9Mjl/fHhCWVj1A38tp
-	 E1BH9vkuM34IuEt8szcsTTWbV8zm3X79D5TlVYW2iEQkPWlsmcAA4QE3KvaMtAupk2
-	 hGWdD/20Vbo8NSZkTGkteS8DZ5JPy5yPtaZL9QQb48ktfiboVChOsjerHqZeiqRF4n
-	 ayZeMq7GEgqW9j3MRgiTQr5up2ELE8fZoDqY7f5OFNnhQ2YhY6IMbwTRmd3UvqYvpi
-	 rCkfXER5xhr2w==
-Date: Mon, 7 Dec 2026 14:13:30 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Vladimir Bely <vlwwwwww@gmail.com>
-Cc: Abel Vesa <abelvesa@kernel.org>, devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Stephan Gerhold <stephan.gerhold@linaro.org>,
-	linux-kernel@vger.kernel.org,
+	b=Mv+z6mefCp+Iv2VqDrFtWsFm3LAW0V7y50pxgvbw9BGWgzzUx5voRHUGRmkO96qVT
+	 GIu/AOOFb5iOLuFeUZ/uKXji0FUQhR00Srkg2xs6qmPfFpv89YZo9TAsE8ccyYrg+n
+	 zEirtSyKPmViJzjFvlvNQtGz3jAsm0VQRO0QSZGqpiUcJX/rBU4xtEHTqSu/do97LZ
+	 b8pQ7joTrSSid8wNrnn2zmDeFe3CH5E4cCTaGswMXpYmjwxKcvGbL+a7k1LSCjU7kv
+	 nszEtUt3CjmHI/f9rEFiV7TVtIp8zS82LKI7SGjEfeTDnOLb2EmLyKI/qyEkogDOoD
+	 kri4NKP9EuUXQ==
+Date: Mon, 7 Dec 2026 20:14:17 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Binbin Zhou <zhoubinbin@loongson.cn>
+Cc: Binbin Zhou <zhoubb.aaron@gmail.com>,
+	Huacai Chen <chenhuacai@loongson.cn>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>
-Subject: Re: [PATCH 2/3] dt-bindings: arm: qcom: Document Samsung Galaxy A3
- (SM-A300F)
-Message-ID: <179667440969.3026742.820548829295526027.robh@kernel.org>
-References: <20261129001334.988276-1-vlwwwwww@gmail.com>
- <20261129001334.988276-3-vlwwwwww@gmail.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Yinbo Zhu <zhuyinbo@loongson.cn>, Mark Brown <broonie@kernel.org>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Xuerui Wang <kernel@xen0n.name>, loongarch@lists.linux.dev,
+	devicetree@vger.kernel.org, linux-spi@vger.kernel.org,
+	Bingxiong Li <libingxiong@loongson.cn>
+Subject: Re: [PATCH v3 1/5] spi: dt-bindings: loongson,ls2k-spi: Document
+ loongson,ls2k0300-spi compatible
+Message-ID: <20261207-lurch-wanting-e40b18234d67@spud>
+References: <cover.1796607746.git.zhoubinbin@loongson.cn>
+ <3e2a42f5b6c10dc9c7baa2e4742e323e3eae60e1.1796607746.git.zhoubinbin@loongson.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,22 +65,27 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="wNBYXqq4Hzcrlm10"
+Content-Disposition: inline
+In-Reply-To: <3e2a42f5b6c10dc9c7baa2e4742e323e3eae60e1.1796607746.git.zhoubinbin@loongson.cn>
+
+--wNBYXqq4Hzcrlm10
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129001334.988276-3-vlwwwwww@gmail.com>
 
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-On Sun, 29 Nov 2026 03:13:33 +0300, Vladimir Bely wrote:
-> Document the compatible for Samsung Galaxy A3 (2015) LTE variant
-> (SM-A300F, codename a3lte), which shares its hardware design with
-> Samsung Galaxy A3U (SM-A300FU, samsung,a3u-eur) except for the modem
-> firmware memory reservation size.
-> 
-> Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
-> ---
->  Documentation/devicetree/bindings/arm/qcom.yaml | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
+--wNBYXqq4Hzcrlm10
+Content-Type: application/pgp-signature; name=signature.asc
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+-----BEGIN PGP SIGNATURE-----
 
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcTmAAKCRB4tDGHoIJi
+0mb0AQDt+L1LmVjlseMKQAApoyB5Iy8HXowM7jJ/VSF8qaen7gEAwe6D2p9GfRMx
+NXeCC64yND5epA3x6bLPoBau6i6PiQE=
+=Bq6m
+-----END PGP SIGNATURE-----
+
+--wNBYXqq4Hzcrlm10--
