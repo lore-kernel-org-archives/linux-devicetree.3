@@ -1,70 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678903;
-	b=G1yv4ZturFcruNZhsLVQT649ivSeg3y+FI5q5hPYTcxVb/GKdktAkh9RndQLQeyw1zlG
-	 PAwZtjYeI1NYVjneinFQL+6Kvf+FsgHCEUm7r3aimR2WVpxlGunzeDhNDjo+TZa4Vh/dT
-	 7NReG39+7ch2H47/O8ojD1Pkl5A3HSfly9QAD+z80JMQyUQwMO6R2WFpav1XM54uqWD80
-	 2px3E74j6gwO+POO22i8+++LpIiqdhD3qg29pwfApL2HigeVl4DI0027Mws0adj/83unJ
-	 K2dqI6EIp9K4WEGlSzimtkNZDDS1rD/XTcu2LjMXSQQR7li0Wc7qQWjldT/X3KXcvfA==
+	t=1796678932;
+	b=RfNmyYJiAjw8AmbXF+Pb6BZtSMcHrhLaToiXFvqYU6XW/lL3yWYC/Rf8Mg+bO+sjaT9H
+	 DHWNrhMNXsrCC+NnVOY7OfJai1mOFRDReHUzt106LL/LtZVfiUqPCFbZZA4199GwXjKVh
+	 b/e6klDB6GeND82FX3REw4New1c9PtYjIsvvJJyyHaC9DQqScoYGwoUis9uOJM0ENxbWy
+	 90hXyeWg1P2co2k4tTHXyHSFXUWOrkip7To1jioIn2+I7dF6NMnicGr9GwuxBRtmRgE+a
+	 T8XuTFkCa0RiOW2hj7TSqpHxqN7GdJPB7WLrpHXpEfsqEnnfbc7GgR7jePRxHfsnqqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678903;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678932;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=i5xtZX29XNfmANOMuDKjRc/kAPu1jARkZ1zoAolzUaQ=;
-	b=o0ts2sdLcBe34xqJEug+e4aN74xO/AWUAfyGXf1BClmTY72euaLxQfcOSiTNkX4gCBsm
-	 XPepiGthdm3nBhp/nR3h8qiViRoU0lx60NRIfno0tslkGGcxGTzQ714PGCvBXkftwoeXX
-	 k0yqBDn5BZfAQxG4b8okQn60YMlOA/j71n9kJnPTvsrir48BLe++3bnWyBoR56B5/0c3F
-	 jBsKNHtH0NGbvCaS+ktbn3tucdsm8HrcTs0coVdXI5cOthMHLApilAOpaHI2RJeXRxgLt
-	 3jivd+4O8oPhRMBK5NPXWE8gGZ3zTuSaArzScW2Auo+9RbGwZOsI5FDZWCImmBbtnvQ==
+	bh=/pfDbkUxPM0ciXAFpcx+C9j6wKqwasJ4fzWACWmtc74=;
+	b=Ej3htg4CImVa+ZAt6iEpKyZcMB9gD/OZdauA6MJc+M2MFC8YWWuSZI1s2203FsWVb/7P
+	 sPykYcz+KnzGVUv4wyByTZd8QHZ/mJWqpD52ZG086w76FkyxTwyUimeHFqid52v0E+n7G
+	 jmJbgspJHkWgE8qdRrO834LwuwqaUQFTSUXwBjTVmEbnHOx+tdOopk7WSC/miShNaKmXC
+	 Qv0q9Rk4TRM44lczyDOYChFSkeKMPZW1vBSzxIubXDl493S7iL3LUFPie/ig+XxEwb96y
+	 OCjnFCzcwkZ+Dz70YesB7go977qlIDy8Xmh2ss+TcNzNn019mrewStzgouy0YNrSmzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ri8cpwYd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Atz4Y9ZN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03275606A31C;
-	Mon,  7 Dec 2026 21:28:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20693606A687;
+	Mon,  7 Dec 2026 21:28:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ri8cpwYd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED741F00936;
-	Mon,  7 Dec 2026 21:28:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Atz4Y9ZN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C18B1F00AC8;
+	Mon,  7 Dec 2026 21:28:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796678902;
-	bh=i5xtZX29XNfmANOMuDKjRc/kAPu1jARkZ1zoAolzUaQ=;
+	s=k20260515; t=1796678931;
+	bh=/pfDbkUxPM0ciXAFpcx+C9j6wKqwasJ4fzWACWmtc74=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ri8cpwYdu2jsJFxxQd3Ls4fnOzgzjfXH8cvxwzjxry4LuVUvVZwYHLa44a9JGl5wt
-	 GLdykyJbr1CQFajLaN9FJCmGOhjZyMOoW/TdcylgCdOmg74hJ2G7YuuDOBhXHh+jJQ
-	 AEe68zF8q9f2T8rLQQDcAbTH16fuwKRhTXxY0A8nVZgKwYRV5F49cWHkkNMT1v6Nx/
-	 WmjGRACxpkAuxSXZuwV5qdOYSgRR8RJf/LvpfQ2l9bYGdf5McpW93itKaIalccY3zc
-	 SpUrAwu77VM7N6k8cnXSsEHc+ggD1TQDWSAKMec2rV5GqpH2ZbyZqpTaER8TjxQcNJ
-	 EIeskHOx05rZQ==
-Date: Mon, 7 Dec 2026 15:28:20 -0600
-From: Rob Herring <robh@kernel.org>
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Alastair D'Silva <alastair@d-silva.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	b=Atz4Y9ZNfeekRnpunFdTt6pYMcpMDQr2wFEVMy6ZAMzf5fDH4Loq0vurwfu+E0ElG
+	 V6ZqFJWm/bzGF7sdSkayS0Gp0hjxL6doawT0hjeE0WPY9ecYkO1RUqLx1mZi6sTxow
+	 JDjDRpzsd2E5VoAU7tE7Ger82Jqd2IfcGDHF62DhY/42o96yqxMYMIayXPY6w7rzOF
+	 YDCMdVi9DulaVak0kXGTzyAw8GME1uIpNxxi8sJHujb2AvQaWePUW/URs1+qPKnKBV
+	 5ABJ8D/tAW/djbcke8WQH/uni6k2dh8f3MCG+RfTiydAHleoS3Hzvq43itt8cfrFuV
+	 34vXSdMaPMjEQ==
+Date: Mon, 7 Dec 2026 15:28:49 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Christopher Hoover <ch@murgatroid.com>
+Cc: Lukasz Luba <lukasz.luba@arm.com>, devicetree@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	linux-rockchip@lists.infradead.org, Zhang Rui <rui.zhang@intel.com>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, Vinod Koul <vkoul@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, Lee Jones <lee@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	devicetree@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-phy@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/9] dt-bindings: PCI: allwinner,sun60i-a733-pcie: Add
- binding
-Message-ID: <20261207212820.GA3369152-robh@kernel.org>
-References: <20261130052450.177136-4-alastair@d-silva.org>
- <20261130201816.GA347006@bhelgaas>
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH 1/4] dt-bindings: rockchip-thermal: Add RK3308 compatible
+Message-ID: <179667892941.3383528.10936235327451818338.robh@kernel.org>
+References: <20261130060147.4048953-1-ch@murgatroid.com>
+ <20261130060147.4048953-2-ch@murgatroid.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,25 +65,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130201816.GA347006@bhelgaas>
+In-Reply-To: <20261130060147.4048953-2-ch@murgatroid.com>
 
-On Mon, Nov 30, 2026 at 02:18:16PM -0600, Bjorn Helgaas wrote:
-> On Mon, Nov 30, 2026 at 04:24:44PM +1100, Alastair D'Silva wrote:
-> > Add Devicetree binding for the Allwinner A733 (sun60i) DesignWare PCIe
-> > Root Complex controller.
+
+On Sun, 29 Nov 2026 22:01:44 -0800, Christopher Hoover wrote:
+> The RK3308 has a TSADC with two channels, compatible with the RK3328
+> TSADC apart from the channel count.  It needs no GRF.
 > 
-> Please structure in a way that allows multiple Root Ports per
-> controller.  Even if no current devices will have multiple RPs, future
-> ones might, and it's helpful to use a similar structure across
-> drivers.  See
-> https://lore.kernel.org/linux-pci/20250625221653.GA1590146@bhelgaas/
-> for examples.
+> Add the rockchip,rk3308-tsadc compatible.
+> 
+> Signed-off-by: Christopher Hoover <ch@murgatroid.com>
+> ---
+>  Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
 
-I agree, but the only thing I see in this that should be moved is 
-'vpcie3v3-supply' being a somewhat standard PCI slot signal. 'phys' 
-might be, but really we don't know for controller specific things 
-what could be per RP until we have more than one RP. If there is more 
-than 1 in the future, then that's going to be a new compatible and 
-binding anyways.
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-Rob
