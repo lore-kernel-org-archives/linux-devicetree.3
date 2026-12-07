@@ -1,57 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634479;
-	b=sXn9AgPI+GKTF+wZDW35NK5ksB0KQG56Lzp7rSASY3yliyOIxCv70Xwbr5VJvLeI+sTp
-	 FxKxyLDn/MII96XhZlG09eU1aB4QxJVwzcoaOhUsYHEt7USrUH0in2C6kydo5RwxsFgIV
-	 n9Q21TueblhfBwoM2MYA/Qevoe3543G5XkkIZfZf7+8r2q318cJC3BFf8aVtD9b2BxRCQ
-	 Tvlp9w958JLj3PHN2j6897AWmrr3rHfz5QsUxTymtWf6AKZ5Yn5s14AqUGiF3bhn5aL04
-	 5fVrmPAILPFiAIykeR/slonn/7zNAhXeozpx7+JWhWLxfQw4RFH4rrI8YID4+k7Q/kw==
+	t=1796634482;
+	b=kCj1K96fMwJLNOPkj6P/UH3BMJpGRG1eI08LxeT1rrBK08hh8r+VJR8jdFeY23878/Kk
+	 D4XqcZh/8hPY2sYtZaH1R95/GTENxnmlm+o23aRh2IVP+jZPzTde1K345CnjaIhOS87Mb
+	 BhjMi0d09SN9XM2uIVyI+y9qX4cIUnECXh9bj6L6BxVlQGobhw30sp6iMIUj2ksucXAAi
+	 Zywhvw5luUgcoKMXK6FMNy1y7eGP9Gwg+sdcLhFN/+3aiHMHTfxDZQjMM6UX+YRcJcEXT
+	 SZahYVUUXC55iuh+T0vRMz7dUEMpBt8LVa/jfg2OyLGmVid1JvasE3Iru7XLofa2cwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634479;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=1h3MA2VFT3JdUIYoH7TWrV+Gr1Hl0BLQCnFffE9E4bk=;
-	b=mzD5jPBZXu6BuzdBDdi8s6hmtlLS+4m01qcKPAaQbKQrXNm8k/w4te/qH9OakYSlOI5U
-	 EhM9n6ER+BqWdN+k3/JgKND9kO5Qk0zejXyHb4CzdlwdDqPNz8xl2EylCl4hdUbXQQpZR
-	 bB9lCUjWQLoSrAe/NlRJAHxK/4R7crUgZIBPOR9vHe2lscFNzptm3S4/fgP+QKGxKdKeS
-	 UeMdpbF1ANtuZKsg4+SjPUgbQEAiudmeOx4yxWotWEbPVHjyeMfGbio7A92HIU1TZt/XV
-	 FixpBHsmpHULYlW8q0EfdRWIQdd1VwZ9TQ0H0DSGNC9gWbzFRFWJ+T5xPWQs0GrNAKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796634482;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dYPPAFJ/3ETCh61LHCN6WZUrUdhpGFs+OGlDS1ptMGQ=;
+	b=itBdSd1Iffw6Zi7oJ3CEa4eOSHLLw2f9iOq2Ug63XcfZr+Xd948+x8rvmZM1DPXUbsn/
+	 HdnCSRtw7PvN8WQnm80Ou7A5nUL3dL35T3iBjOOrzxI49XGGz8jDcI++xJkQeYdN+Zkur
+	 PyCONXwd6ieTi+f/XlZmkur9Sni/iK9FPaRMZg7yNiPlgQG0KhaJysN1oMMDdxSzzAkSO
+	 mtyxcaO4pmcBjaaiEjdfqp5s7N0oCCt8Bc5sZ0WXtAdgrtoV8n/XFbC8LHqVfJM9jjXZJ
+	 pVczF8bPEOifCJxXyD2LMpXfOUbYiIQhZY/O8KVAQ3iZaGLmG+pDjK7yJ5slUQiHqbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBZDLfxx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=packett.cool;
+	spf=pass smtp.mailfrom=packett.cool;
+	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Oe963Fvc;
+	arc=none smtp.remote-ip=91.218.175.235
+Received: from mta0.migadu.com (out-235.mta0.migadu.com [91.218.175.235])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925AA606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:07:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 497FF606A330
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:08:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 497FF606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=packett.cool
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=packett.cool
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBZDLfxx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04FFC1F00A07;
-	Mon,  7 Dec 2026 09:07:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796634479;
-	bh=1h3MA2VFT3JdUIYoH7TWrV+Gr1Hl0BLQCnFffE9E4bk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VBZDLfxxsVyLN5iAz9EksLCUo1ytVg2GASBawGyYVLekQpKj81tYqKQnuk/uNEf0U
-	 Klcp9I16Y5canCBG6t3Q1HZ3G2HrkBnpPexvFsJNX5uQ7sg+qRD01R1roHABb1P1ce
-	 j4BeAIwggsddoK5kNmZIbUzqphxnyaAqQFrpxGauG/kMVUfInkbg+xI25yrMySZCFj
-	 mPg+/fBD3QXXNSbn7LsVuVoNK38xeFi8xNbfKFXOXDqFh7JFJxd4qn9HSDPTqMTYI3
-	 kSGpqZ9Sqo1IvKfU5MBLDbuRJayM2K6wQhcRCmesMC8KPqTYTeQR8HGM+iklln6JIQ
-	 lqgnNZUJcXa1Q==
-Message-ID: <sashiko-outbox-253655@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/6] dt-bindings: arm: sunplus: add Tibbo LTPP3G2
- board compatible string
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrew Gaylard" <ag@ffroot.co.za>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207085848.397481-3-ag@ffroot.co.za>
-References: <20261207085848.397481-1-ag@ffroot.co.za>
- <20261207085848.397481-3-ag@ffroot.co.za>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 09:07:57 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Oe963Fvc
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=+4OeQt+OIAE6VlvWP9sNlD9QLmUb72jfhh6arsseYUQ=;
+ c=simple/simple; d=packett.cool;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796634479; v=1; x=1797239279;
+ b=Oe963FvcHDYFBC/2GPYqAa1OuaZeHO72kBl08jxygWN5rDJRvmwCix18SkHIHLm3IwmmJgl2
+ vRo8YnyNxeYeTi5Z6hUQetZrKTBUKqe+EZLmQRblOSn+ZsBSIMkQwvTyTAoWZZSVQek63TfbQHw
+ i0Wwjid4i77VV4AtETim86oWVpONkwKwG1R6bP+BSQr7vbbd7FH+t8UwMvofN+o4zZnkLP/kZ6w
+ VUgjHEOpmibcvXA5YgvV6WBJxacFkwAL8ItTH4w1iWE5XYOhwsDVcv4N+2w8q68ZunF7ck1l4yo
+ TjOXFu/DyFkxA6oNVJHkGeq577DhKlNqLtAjqR78MvrKA==
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 76b44e896c089ed8;
+	Mon, 07 Dec 2026 09:07:59 +0000
+X-Mizu-Trace-ID: 76b44e896c089ed8
+X-Migadu-Flow: FLOW_OUT
+From: Val Packett <val@packett.cool>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Val Packett <val@packett.cool>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH 2/3] arm64: dts: qcom: sm8150: Add BWMON nodes
+Date: Mon,  7 Dec 2026 06:06:51 -0300
+Message-ID: <20261207090656.158494-3-val@packett.cool>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207090656.158494-1-val@packett.cool>
+References: <20261207090656.158494-1-val@packett.cool>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,43 +76,136 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: unexplained maintainer addition in
-  sunplus,sp7021.yaml
---
+Add the CPU and LLC BWMONs (skip the NPU ones for now) on sm8150.
 
-commit d1515c491a254258b56a81cc61c93e520b06f96b
-Author: Andrew Gaylard <ag@ffroot.co.za>
+The OPP table is derived from downstream sm8150.dtsi/sdmshrike.dtsi.
 
-dt-bindings: arm: sunplus: add Tibbo LTPP3G2 board compatible string
+Signed-off-by: Val Packett <val@packett.cool>
+---
 
-This commit adds the tibbo,ltpp3g2 compatible string and a new entry to the
-maintainers list in the Sunplus SP7021 boards devicetree binding.
+Compile-tested only, Tested-by's appreciated.
 
-> diff --git a/Documentation/devicetree/bindings/arm/sunplus,sp7021.yaml b/=
-Documentation/devicetree/bindings/arm/sunplus,sp7021.yaml
-> index def7d0cfeb31f..8ec006576f74a 100644
-> --- a/Documentation/devicetree/bindings/arm/sunplus,sp7021.yaml
-> +++ b/Documentation/devicetree/bindings/arm/sunplus,sp7021.yaml
-> @@ -9,6 +9,7 @@ title: Sunplus SP7021 Boards
-> =20
->  maintainers:
->    - qinjian <qinjian@cqplus1.com>
-> +  - Andrew Gaylard <ag@ffroot.co.za>
+Though since this exact thing (sm8150's table) works on sc8180x, I
+wouldn't expect it to fail on the actual sm8150 :)
 
-[Severity: Low]
-Should this commit add a new entry to the maintainers list?  The commit
-message only describes adding the tibbo,ltpp3g2 board compatible string.
+---
+ arch/arm64/boot/dts/qcom/sm8150.dtsi | 100 +++++++++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
 
-scripts/get_maintainer.pl parses the maintainers list in devicetree binding
-schemas, so this changes patch routing for sunplus,sp7021.yaml while the
-SP7021 entry in MAINTAINERS still lists only Qin Jian.  If this was intende=
-d,
-the commit message should explain why a co-maintainer is being added;
-otherwise this line can be dropped.
+diff --git a/arch/arm64/boot/dts/qcom/sm8150.dtsi b/arch/arm64/boot/dts/qcom/sm8150.dtsi
+index cef84fc3da3e..78f428ce74ff 100644
+--- a/arch/arm64/boot/dts/qcom/sm8150.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8150.dtsi
+@@ -1831,6 +1831,106 @@ mmss_noc: interconnect@1740000 {
+ 			qcom,bcm-voters = <&apps_bcm_voter>;
+ 		};
+ 
++		pmu@90b6400 {
++			compatible = "qcom,sm8150-cpu-bwmon", "qcom,sdm845-bwmon";
++			reg = <0 0x090b6400 0 0x600>;
++
++			interrupts = <GIC_SPI 581 IRQ_TYPE_LEVEL_HIGH>;
++
++			interconnects = <&gem_noc MASTER_AMPSS_M0 QCOM_ICC_TAG_ACTIVE_ONLY
++					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>;
++
++			operating-points-v2 = <&cpu_bwmon_opp_table>;
++
++			cpu_bwmon_opp_table: opp-table {
++				compatible = "operating-points-v2";
++
++				opp-2400000 {
++					opp-peak-kBps = <(150 * 16 * 1000)>;
++				};
++
++				opp-3200000 {
++					opp-peak-kBps = <(200 * 16 * 1000)>;
++				};
++
++				opp-6448000 {
++					opp-peak-kBps = <(403 * 16 * 1000)>;
++				};
++
++				opp-8528000 {
++					opp-peak-kBps = <(533 * 16 * 1000)>;
++				};
++
++				opp-10656000 {
++					opp-peak-kBps = <(666 * 16 * 1000)>;
++				};
++
++				opp-12432000 {
++					opp-peak-kBps = <(777 * 16 * 1000)>;
++				};
++			};
++		};
++
++		pmu@90cd000 {
++			compatible = "qcom,sm8150-llcc-bwmon", "qcom,sc7280-llcc-bwmon";
++			reg = <0 0x090cd000 0 0x1000>;
++
++			interrupts = <GIC_SPI 81 IRQ_TYPE_LEVEL_HIGH>;
++
++			interconnects = <&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ACTIVE_ONLY>;
++
++			operating-points-v2 = <&llcc_bwmon_opp_table>;
++
++			llcc_bwmon_opp_table: opp-table {
++				compatible = "operating-points-v2";
++
++				opp-800000 {
++					opp-peak-kBps = <(200 * 4 * 1000)>;
++				};
++
++				opp-1200000 {
++					opp-peak-kBps = <(300 * 4 * 1000)>;
++				};
++
++				opp-1804000 {
++					opp-peak-kBps = <(451 * 4 * 1000)>;
++				};
++
++				opp-2188000 {
++					opp-peak-kBps = <(547 * 4 * 1000)>;
++				};
++
++				opp-2724000 {
++					opp-peak-kBps = <(681 * 4 * 1000)>;
++				};
++
++				opp-3072000 {
++					opp-peak-kBps = <(768 * 4 * 1000)>;
++				};
++
++				opp-4068000 {
++					opp-peak-kBps = <(1017 * 4 * 1000)>;
++				};
++
++				opp-5184000 {
++					opp-peak-kBps = <(1296 * 4 * 1000)>;
++				};
++
++				opp-6220000 {
++					opp-peak-kBps = <(1555 * 4 * 1000)>;
++				};
++
++				opp-7216000 {
++					opp-peak-kBps = <(1804 * 4 * 1000)>;
++				};
++
++				opp-8368000 {
++					opp-peak-kBps = <(2092 * 4 * 1000)>;
++				};
++			};
++		};
++
+ 		system-cache-controller@9200000 {
+ 			compatible = "qcom,sm8150-llcc";
+ 			reg = <0 0x09200000 0 0x50000>, <0 0x09280000 0 0x50000>,
+-- 
+2.56.1
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207085848.3974=
-81-1-ag@ffroot.co.za?part=3D2
