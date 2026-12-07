@@ -1,61 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674461;
-	b=2uw9KSRfyIEvhqJK+bn2XBOBhla8szEPt7lqLbnVZVAJNGM6zF2A7THnEGPgUhpYfzAt
-	 tIpMJbwi20+UuHphbmmP6vGw65k9NifGIkLOo86kfah373FECzcABLmOW1cMmxgPktutW
-	 0w92HLWpN7xRV3WlZ9u9ozsH4XeTjKSL3yqVM3S508Cy8GTQxGMgqPJsnEvCLu5+QnfVj
-	 bg81AMnMhjy2UpM+LdhLm2YqAAGM90CSUgMcFfdxpVOGr3UuFzf7uBhDOL79LxNksJIvu
-	 /vtg1zjMQLfg/Ohq2FAm217Ghars73Vvh/DxazjhaT4y4AuN6mSl4Y4Bl0QgC2lhZZw==
+	t=1796674499;
+	b=k0PrrbVZZQj5DHGaUm9J00L2fn/KyUG1Q3beMVoh388DMgeeB2y0H6rvkiuZq3vqZa6v
+	 nr3fiOR6TBHkU7aNLYFpDz7/2CGMNBL4HZn8TqCFNN5ESywxxszBTLdRoTCupFxusDPVu
+	 vrsSx2hReOQ+BI8Xh3ErfN0YS3evRRgY1MAQJHsmtr/J2J3PBTMkd6qXb2aTOmpvZZgFn
+	 ti+fPD4zRkAPz6N+U6+flpvKqbkkWLba4yq4wGP1uKieguZk8IsxWZKPoEC6aKV28pFQY
+	 nYHrYPBF1m1H2yXt+ke9rdQ0UBUZfU5AYP28q28GSW68Y7cFvrP7mDfcfLh9hGVuWDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674499;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6MEPCwICDh47b8BKIgp+8T84xWXC6AAGCrMS2liT244=;
-	b=j9qGIeFVz0GtGNwlHohGWzUHKGt00fJ/sa7i7irSrUpjM6yiwTY2cmYgR/DZujwOKJFM
-	 oPCOziv3Sf/JeU1rErxuP5eURbWlil4AZ8eEd3vKvT7Wrhj4cxlLgyP8+bJzbA0Vt32WU
-	 2XwBONcokjflJstJbrH07CquXtzaPqXRx/n2cSDxgkKAjgB30mGky0sq45pW2dA5CjcOD
-	 0LD5AhOGSvdxClGahwfhs4bQg9/AlTipWlkKOjvFVZi49W8cYhn2o+s3umaJyoHxAV9Hx
-	 pZnn8hdpNv6RrSm3tpo5VL8qOWaHPfXRRuPi60BCh2/4b4FyU3xPvH8P9Mk52J6iFIw==
+	bh=UmG70z7sYrrcFCy+5nfQ2lhLRlHWzZjztajEhd4s0UU=;
+	b=JqC3FB0ok4JD9fR+D78Bis+ogsKhupQClcXHp43eIpc4zwxAbUNwma0gof2hoOiwp5LE
+	 GVEFH29KZzFitcZipH2iVi9NwzwxgVHlvMWOaa42kNT5yr0vcGFCdhblvEB+qZwpR2LOX
+	 4zikVx9w4ETHv6gleNSAy4GsSEQGyELxfG/1m1PDy/cGN953+3S487E3PlvTTIWuNVgmx
+	 0NfgQLWjoFRTM1O0Ht2FoNV8Og7M1sAImswccl8/tD+kNq+QZlBoyw4r9Iv72dLVRIFLN
+	 qRwJMkgHEJTrhfrgN4rVV5of9k04LjxU/XKwSgAdffVf5XjOGnjmoFpNMtJCn1cHY4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mv+z6mef;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1SVIpem;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E2D606A31C;
-	Mon,  7 Dec 2026 20:14:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AFF7606A31C;
+	Mon,  7 Dec 2026 20:14:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mv+z6mef
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14D131F00A04;
-	Mon,  7 Dec 2026 20:14:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1SVIpem
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EFA01F00936;
+	Mon,  7 Dec 2026 20:14:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674461;
-	bh=6MEPCwICDh47b8BKIgp+8T84xWXC6AAGCrMS2liT244=;
+	s=k20260515; t=1796674498;
+	bh=UmG70z7sYrrcFCy+5nfQ2lhLRlHWzZjztajEhd4s0UU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Mv+z6mefCp+Iv2VqDrFtWsFm3LAW0V7y50pxgvbw9BGWgzzUx5voRHUGRmkO96qVT
-	 GIu/AOOFb5iOLuFeUZ/uKXji0FUQhR00Srkg2xs6qmPfFpv89YZo9TAsE8ccyYrg+n
-	 zEirtSyKPmViJzjFvlvNQtGz3jAsm0VQRO0QSZGqpiUcJX/rBU4xtEHTqSu/do97LZ
-	 b8pQ7joTrSSid8wNrnn2zmDeFe3CH5E4cCTaGswMXpYmjwxKcvGbL+a7k1LSCjU7kv
-	 nszEtUt3CjmHI/f9rEFiV7TVtIp8zS82LKI7SGjEfeTDnOLb2EmLyKI/qyEkogDOoD
-	 kri4NKP9EuUXQ==
-Date: Mon, 7 Dec 2026 20:14:17 +0000
+	b=Y1SVIpemTDu62UrndKQk7sZPfgDV8tQX4kTaforbTbYxdeS6Bb32+O9+Co9FzUL6f
+	 RMWQ7VDOCaVLIQOXthAhciKc8WRfbMoEZidPjay3YKgnTtKWx65+0kIr9cXqFi4sTi
+	 JWf3Bm4fYbVUbKIS8P/5qj2bJbuVDWncdvsFCnNGYJofmF+3Yml2RpMvTeCVwWTbLj
+	 XSJaRDCIkbiNXuYr2KeeBw7SfX4m/OefNocVNqUPCZet03J/di2imCcc6ZWqPdC2XC
+	 21Gtq/iBdySqkzcYuwPGQc89rM/wkPbcWfHg/kEP8MxUwYdzDJkQnNBzsPXlYp2vON
+	 OossX0eHGXouQ==
+Date: Mon, 7 Dec 2026 20:14:53 +0000
 From: Conor Dooley <conor@kernel.org>
-To: Binbin Zhou <zhoubinbin@loongson.cn>
-Cc: Binbin Zhou <zhoubb.aaron@gmail.com>,
-	Huacai Chen <chenhuacai@loongson.cn>, Rob Herring <robh@kernel.org>,
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	Linus Walleij <linusw@kernel.org>, Jie Feng <hjf3108@gmail.com>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Yinbo Zhu <zhuyinbo@loongson.cn>, Mark Brown <broonie@kernel.org>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Xuerui Wang <kernel@xen0n.name>, loongarch@lists.linux.dev,
-	devicetree@vger.kernel.org, linux-spi@vger.kernel.org,
-	Bingxiong Li <libingxiong@loongson.cn>
-Subject: Re: [PATCH v3 1/5] spi: dt-bindings: loongson,ls2k-spi: Document
- loongson,ls2k0300-spi compatible
-Message-ID: <20261207-lurch-wanting-e40b18234d67@spud>
-References: <cover.1796607746.git.zhoubinbin@loongson.cn>
- <3e2a42f5b6c10dc9c7baa2e4742e323e3eae60e1.1796607746.git.zhoubinbin@loongson.cn>
+	Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+	Ray Jui <ray.jui@broadcom.com>,
+	Scott Branden <scott.branden@broadcom.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
+	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/4] dt-bindings: arm: bcmbca: Add ASUS RT-AX56U
+Message-ID: <20261207-cavalier-dwelling-b30716cb98b2@spud>
+References: <20261206193528.136838-1-wafgo01@gmail.com>
+ <20261206193528.136838-4-wafgo01@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,26 +72,26 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="wNBYXqq4Hzcrlm10"
+	protocol="application/pgp-signature"; boundary="ePN9kbmJmuDgyaIA"
 Content-Disposition: inline
-In-Reply-To: <3e2a42f5b6c10dc9c7baa2e4742e323e3eae60e1.1796607746.git.zhoubinbin@loongson.cn>
+In-Reply-To: <20261206193528.136838-4-wafgo01@gmail.com>
 
---wNBYXqq4Hzcrlm10
+--ePN9kbmJmuDgyaIA
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 pw-bot: not-applicable
 
---wNBYXqq4Hzcrlm10
+--ePN9kbmJmuDgyaIA
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcTmAAKCRB4tDGHoIJi
-0mb0AQDt+L1LmVjlseMKQAApoyB5Iy8HXowM7jJ/VSF8qaen7gEAwe6D2p9GfRMx
-NXeCC64yND5epA3x6bLPoBau6i6PiQE=
-=Bq6m
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcTvQAKCRB4tDGHoIJi
+0hs4AP4uMwVlmWhAK3ZS91Dr8xd9PliGvGUp8BeTMdyaeOVqdQD9FXzMhg3+l9qB
+5LuVISxWoGycTlm2odwMCnablR7eDw0=
+=/r1k
 -----END PGP SIGNATURE-----
 
---wNBYXqq4Hzcrlm10--
+--ePN9kbmJmuDgyaIA--
