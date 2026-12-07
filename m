@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677808;
-	b=Ux62UwmkgsUaF+O61XVa6znQa7aPBOkHTCpHg5Sj8CkNX7iAbh8HPPFUyVlYrJdO5/Wk
-	 5yt/5rStMvvODIBA0nf7d7Oh4ajkwUIVhRKey82NwaU2VIKEgdX3O8FzjKoOKgMJ8LlPH
-	 IPrTMYgJpWR4nbPOI200VyXnZjxG9es9hbX91+0y0o9UFkperQrNxDvesX4TXTSlO5Byu
-	 ZevEH3Vycm4FvNpjjrEpko5eK040u9cppjbGc0OsarlA23MYqvxS5BwDNb/IgMJgGcGUu
-	 SF3nDdlRK4X1BX3CplxFTFZwP3FVqvmfyFia3zXgmqHWljyfNsaT4G0Fr4XfrC0y85A==
+	t=1796678269;
+	b=r4cUPx41KO+ENMpIEf46QrvEjYlVwA39CJDlb4ZCbLCX2GBGjHb1MAPKcOS+DLOkOOwt
+	 uzZBfudpCvxPVS3iQbc+iZWgTsKEkvi3S7q9ZqW10gBTei3JvNVMJB9mBrtTTRJa5t872
+	 lA+f4iCGUxxmSo0WYxeHQZvlAdsI6iYbRHv00BJDnyGv89yKqzWIdhMYSRO8O0vIiG0N2
+	 iuAvhF0rj0b6zFOq3ZOaoTfgeLeRUJT7ML8S8XTGByyyFMh+gVi545/bocSx2x55sHjZq
+	 gTgWJ74clTMJ69TO8LzKWLkE7g5tKMRvQrkkq1WkB+7QWUaCVVKecOcUtTlqCheNQhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677808;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+PgRwlEdKVCLIsHS2cVqO4DuE7x3QJiO2SwvwtP8pEE=;
-	b=5Nc3gTErlVJky7Qo1R1XYXB5oWNeTB4pTL6QY7dc2ygrAX4vhTmC2nACr5HkrGOU/tz9
-	 KT0b4OSman1p3Y0lE82FUVnYRB7+V5fw8QAQnbJ35pwvPf7mz+ASrZkjBjwAPQRlagiHu
-	 ZVvKph+0CPheqyZvb7W4vlT1mOGe41Ke88zPNe+obo8EfYiE28TgQlLJjyvkJL6YacRBC
-	 MdrUJGg0Ypr8J9D7fU9y2dc1o4RRBdOd/xZ3+3xnZNhwbNyNg+2D73QNoCMopcliVYlHw
-	 xVCf3Lk7gXT81Au3Ms7uV/mITq/7SbKFErHyPQnVwFMI0xOE73AopJnbGeYRKN7NK6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678269;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=gz2LSbo+z4W0944Zb1QOrhUsvrF51OcG2E4Jfvf0jXc=;
+	b=EPAJAtfA8I6mQWK2x/k1ZGKYemVnp1pWNll5QP/jOWV4qdBGfrNGB3S+qnaHc6NbU9I1
+	 7gxiV+WvTksZQ0rMAhejfahRjkI0hcsqfL2BlZXSBY7EX0dsXnmqCsTx5vPXdU8Kz54kp
+	 vFX0IXhJzTYtHujNrGGeQG0RK9ocalfCoAmuQU7Ql5neirreEPxpn5OohTJRN3MnsU0kx
+	 EjFiz7KfRa59TW892YOSV1h9xDCN4n2pOFktkpELIhy1XsjrNC1g38XIGBsStSduH7n0U
+	 yQvAp1Xr4kWEkdK9ONeHQkG+6VnZIMVzmahAdwRO+2SmUw7q4M8uAuM8VCpDIwxGCWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jw7ovT28;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2LUdBfK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C63F606A31C;
-	Mon,  7 Dec 2026 21:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A73606A31D;
+	Mon,  7 Dec 2026 21:17:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jw7ovT28
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7DD41F00936;
-	Mon,  7 Dec 2026 21:10:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2LUdBfK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1E821F00936;
+	Mon,  7 Dec 2026 21:17:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677808;
-	bh=+PgRwlEdKVCLIsHS2cVqO4DuE7x3QJiO2SwvwtP8pEE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Jw7ovT282hFNpQ/2Dshp3H7RnjWGCoR9sN1L4hm89YFNPEejFmVH247hkaFNB6Iec
-	 uTU1kaVB6sAIBJ5pOJUOm5EXL382oml6O+PRTMwk8BRzALRKECF1XhjNbRVelyEsEe
-	 8q9WznCHNnjThngf/TVK8LvDtAegA+Ab/XOjU9Wo8jpI2hO75lBtbyB6a5LvS6MCSH
-	 HiL2zTwmQHol01dYkKCjM4tIKGTKnpJmlLdWWqN8ZlvyGQMMGx5vuge4boNsVq6iBZ
-	 xVzE3WpfgDGxFe4zM8FHf1BHNztZkPt1n2MbPI9pxLAC5b7sW+LO4tMkOOVZWTPpVh
-	 fELIetfG3ECBA==
-Date: Mon, 7 Dec 2026 15:10:06 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Jernej Skrabec <jernej.skrabec@gmail.com>, linux-sunxi@lists.linux.dev,
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	devicetree@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-kernel@vger.kernel.org, Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>
-Subject: Re: [PATCH v3 1/2] dt-bindings: arm: sunxi: Add Xunlong OrangePi 4
- Pro
-Message-ID: <179667780580.3341785.15492933025642015062.robh@kernel.org>
-References: <20261130052956.216825-1-alastair@d-silva.org>
- <20261130052956.216825-2-alastair@d-silva.org>
+	s=k20260515; t=1796678268;
+	bh=gz2LSbo+z4W0944Zb1QOrhUsvrF51OcG2E4Jfvf0jXc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=h2LUdBfKhwwXpDI7LW2PTx/OyPj7/Yk20Yj5HAjYuO7DMpvSxPqVcIcjzfyjh7VJk
+	 +oIWU5Ci6/tAEUVyfpceOJb1tmzrlsnoLM6uAthowi5A7ajAs2gneI75Fsq1/+fAcw
+	 nHvsnGbOvrXNxLQ6LNTr8HJhHdwErVEpbD3fkkRSyAcZudNN7QLhDOI3Pjwrz9xFrc
+	 gEZta/i1Kdj4mANBC5c8MB7Gw7a9UYui0V0dXi92SbEIYzkgCdxmh5dQr46gZPWR5L
+	 dNn+R1rD1YmgrUuKNZOkisNXxPeaaNPlsm0BZMiD//TbXKj24Z/CVSkM6t4rgq/prW
+	 0wwJfmEroJKQA==
+Message-ID: <sashiko-outbox-255144@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 10/13] ARM: dts: imx6ul: Share Variscite PHY clock
+ and update PHY options
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
+Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <2ccb130e2c5d02760b46afbccd643508276ae401.1796660600.git.stefano.r@variscite.com>
+References: <cover.1796660600.git.stefano.r@variscite.com>
+ <2ccb130e2c5d02760b46afbccd643508276ae401.1796660600.git.stefano.r@variscite.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 21:17:48 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,20 +60,52 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130052956.216825-2-alastair@d-silva.org>
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ARM: dts: imx6ul: deprecated non-generic clock node name
+  rmii-ref-clk
+--
 
-On Mon, 30 Nov 2026 16:29:55 +1100, Alastair D'Silva wrote:
-> Document the Xunlong OrangePi 4 Pro board compatible.
-> 
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  Documentation/devicetree/bindings/arm/sunxi.yaml | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
+commit 7b2b6c52529518771b244a7e96f7c71f3b555dc6
+Author: Stefano Radaelli <stefano.r@variscite.com>
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+ARM: dts: imx6ul: Share Variscite PHY clock and update PHY options
 
+This commit moves the fixed 25 MHz Ethernet PHY reference clock from
+imx6ul-var-som-enet2.dtsi to imx6ul-var-som-common.dtsi, encodes
+micrel,rmii-reference-clock-select-25-mhz as <1>, and updates the PHY
+reset assertion and deassertion timings.
+
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi b/arch/=
+arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
+> index d2a9877344ceb..ef838ae072976 100644
+> --- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
+> @@ -20,6 +20,14 @@ memory@80000000 {
+>  		reg =3D <0x80000000 0x20000000>;
+>  	};
+> =20
+> +	/* ref_clk for micrel ethernet phy */
+> +	rmii_ref_clk: rmii-ref-clk {
+> +		compatible =3D "fixed-clock";
+> +		#clock-cells =3D <0>;
+> +		clock-frequency =3D <25000000>;
+> +		clock-output-names =3D "rmii-ref";
+> +	};
+
+[Severity: Low]
+Should this node be renamed to clock-rmii-ref (or clock-25000000) while
+moving it into imx6ul-var-som-common.dtsi?
+
+Documentation/devicetree/bindings/clock/fixed-clock.yaml marks node names
+not matching ^clock-([0-9]+|[a-z0-9-]+)$ as deprecated, so keeping
+rmii-ref-clk propagates a deprecated name to all VAR-SOM-6UL boards,
+including the new Symphony variants.
+
+Consumers only reference the &rmii_ref_clk phandle, and the sibling
+imx6ul-imx6ull-var-dart.dtsi already uses clock-rmii-ref.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796660600.gi=
+t.stefano.r@variscite.com?part=3D10
