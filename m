@@ -1,111 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636668;
-	b=NFvTH/cRoBPi5y5MGBk0yeKQLIXz4ueJxuq0ok6Y+X6xNg89eaN39WQRlep4Tl1itF81
-	 Fx9sL3SwnwTwPz9Uc42T6jsY9LCJFBf96z6lCA/8jlzXak5uVcUcG4r5KpEWif/3wCGx8
-	 tVc7/sEtSwE5SrXAzgNsneDDW6NMSx2dzvXN1tYTqx7yMu9wSpnM6vI5bWuEABAoUYDKR
-	 c6+SJ9jPhTvBM/lomi6VthLzGHKVWR9AnG7TREy4QAcjRpmTH1h7hJswjy+faanRr2fme
-	 pHOlT9p7mP9+EnFYf7QQis8L5KS19g962wRGCLttLLya7GRtZDJI5mBzbwMQZscSCFw==
+	t=1796636694;
+	b=AFAHcP6aIJO2Eo9IbMYEjRx7fsTXKUI/yNOd2oWyBhPODW+4TNUjXUqh0CDx18MI200x
+	 pGM/5qg/Lo2CdV0H/p1ZieTfZfUikNRgbOVtRlDC4vNMwIS0C6YpKvC9uK0cSvKNywQt/
+	 Xi4IB0dGMciuymPl4RlJr4uNt5TsZrWwcefAgjy3WpS63Mm56jF199ioPYIQ92k1rIDgP
+	 8f+PSNYxAXQkGH1xOAFhZ9tNBVQeC0IraNxRffIJgFKrsr9/bhDB1u5wHNLYSora08F+5
+	 /B8ptj4q0cYriCOWx4otYkX6Oyzt91wXhpNY6FNpWVesAIwDPDLRsd60exW1umkenqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636668;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=8POcUgfVlejX8FeCLcGmdXV/VgrAyoah26p3jbXs6Vw=;
-	b=OaciU7rgInLmwqlzGdXF0eF2J4YodKXOKvNRtbCxdWKib04Zr8F5p/MXMNo3i400IOY8
-	 sRv9IXeo61dOxQuScbyS6rLi7E8rJXithP4dA7w/jAQ1no1/ReYxD2l9XZ1yvghLViBRu
-	 OH1z5xUKyPixXUm+T684qe4Fr8jJRulbp/lXawO902OqttfJCJT8yabjtTdNJkIiVsLEl
-	 Le0tVbwg7dvOPSTzlXQeVCvYDra//jzVs37HGqJ/Uvt/qEZO2wjcs0TAETGHZa/NDY3lX
-	 mwCSE1HuBlYR5TourqWWoDipyMhg/+9KM6QQjPJeS9GGENykulKbKGotOQ2i1O8onxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636694;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=zwWxqsQZXbisskYXFnZ4ONQKzCN2XgXdJdBdgCyLtRU=;
+	b=te4HiJhE++crz/toODnna1UCg0lcd6+dRJm2wMpV/3IEWdXgPv7a4u3E+G/ubUyVnKvC
+	 g6NDTwy/AmB0qb1atRnphFKZVQivPJq4aXAu9wWMhAN1whNYtTcsgvV2Oq8jQ/RWpesVa
+	 RJDpebCqSEzXFs+Jp2ebY/zIW4i6hySByniTDz8qnKpah2+2nTvpzl1lVemMf+KTuf6a9
+	 xY3CTfY5hxcDOcJiBkP2qQq2SH2Ya2ShLf8U5UXv9YEAsQvk8LunfVmO1B0rFmqPXB6Lq
+	 YZHxUVuQS68EzTI2DfDE4fsYGNoFnb6+piY4SfGwMjtKvTh0CjHgH61Rexl4mr8p7NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jckb3NNB;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MNSXjYO1;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+FA1BvE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC02B606A332
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:44:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC02B606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215C9606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:44:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jckb3NNB;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MNSXjYO1
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76k5vU3655923
-	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 09:44:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	8POcUgfVlejX8FeCLcGmdXV/VgrAyoah26p3jbXs6Vw=; b=jckb3NNBldMEj7Io
-	UU0xVKxjzH49Uv2xBBF0kNTumqcXKMQYWA1JTlfveuTaRRzqILdKV7qkqxyGKEH7
-	MNhrHVkCS227xdJOdhH9vkQP/RkWioIw/Pfy0fGUJMGmsdniGz9uwB07+jOAB1OC
-	WMB5+zcYkueqa90NFxq74/M9ay2RZe61/A7ZBpg0Z3DHBLKf0c9Ofgvlg1wdnKl1
-	vM4W4e2a0b7JI5fWs6hqfkvybNXPQ/yRd96RbI21n4s5PSebvJZEZGbsC5cOJ4Du
-	0D+lOsW+rlelM75NcNaD6+M8US+5kGZqi+ZOPlQi0C0sRSrFFIlHpP55vax6Qzkc
-	Zq4VXw==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbmwxxsv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 09:44:26 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5360b8cf8f5so5684351cf.3
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 01:44:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796636664; x=1797241464; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8POcUgfVlejX8FeCLcGmdXV/VgrAyoah26p3jbXs6Vw=;
-        b=MNSXjYO1dupIfp0/lQ69p8PJTXQc0DKkD44YSFDs6VfW7KlEriZ40hB3S6PqC6TeJ5
-         TSUVB36aGJ1NX5ajlesQDB/13Fvw9jY+FwFXSv2IPpEvjH0gHmipxR5C29dLpdmTsf29
-         CqF/egOvTRoMtplohFWoBf5uxZtzspMyquvF2lpyRxkAo2c+QHAWXt4g7gVKdj6QocU3
-         X+/+xdNzRXKUGVvayXfK1olmxpnHUOzXYNnM9+IDfjwVJMnkBLZ+7Zg4M8oS42E4KykF
-         sQ9qC3A4u6BkNwfJLAYXlI/n/xsbn2RVPtmFqAorRzRSIqPQk4Q0u0Pi9gCSJVxRQFuw
-         tAvg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796636664; x=1797241464;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8POcUgfVlejX8FeCLcGmdXV/VgrAyoah26p3jbXs6Vw=;
-        b=n615GqvYCr9/vyiHlQAiEyzeZIw8/aIUjmQz/R5M2skogdr2YGIwc/L2ELiznBA9VE
-         aR3XHzsb5b8aLtW2+FGmAUFEi7UBgF/gYy1lTC0VrxBAPEdB+4Ze5SFtPdvSW2VRN17a
-         7WImF4Md+7Lb1Pdwod1LI5o591x0cYJwdvV/c3J/X6/IMyp4gwTM0EPqJ3YO2UIfXzYV
-         A5a4Iy13QtXIwvoYU87VQ7GRQPSmZWAMsXnmy0ILJ/WX0WxAZ/NHCkBWH5y8Jh3aA+Cm
-         cnvDO1zGtgCCQQC3t1wdbJx+bqdwuFmTwhUTkIjjzM+fDneyfLrvWJiY4f2pZBb3FmON
-         3g+A==
-X-Forwarded-Encrypted: i=1; AL+hErGLS7P6HF+V3kN1jsN+mBfy8ODnn7K0mtACw/8+i7nJE3exgVRPrql79StnbaiATWuyQ+6L5pLyFTvF@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ajYWWWuJNzG8oeCmtfWjpiMWkyq9RbSWnDCrq/oQZ88uiPU0E
-	MwNZ4qnDh3baZU6Otv0W8ermeuT3blTqH/afBRyklvpEJsESqmi0iase/Vu6l4BHXAXojUsZ+5L
-	trhB9+71KBV5Px2fIvC31SJkcVEtig4OHLMyqYnyJWglquuBpHTEznKKV4H9ZdSXM
-X-Gm-Gg: AZFdTZdKE5eQkDEK4lN4UH681NI5Yc0LNgSo9+y6ww+MjuirQTuARvqeXjxfL36qz2F
-	Jmdonhzt6lov1N/qx0Ptpl/XIE/nS5cK8/dF7WhUFCjRVj4Mba4IfmZzkax4fSs4qAFBEh4Ls60
-	P2UYYDFIoFZlEivTtuljZlMMq4e6YE0DvJgfzdZIUAR40Atac+hzoBrap6XXCHSo43j6vI4Avjh
-	kRpi9FiOBKtTAfkzmxaGHWcyE4aclaIGwrDrH5B6H9YVH9TY9I2QfHlxz/QCznrzq0jCA3GLe+R
-	GlYg3ffgxBMPUsfnU5SG28rojtNkgIsdpSSKX0yLvsagFQq1XkuYp5StQSUpVV7kj1d8K4gikWi
-	7QduB3rpU5HhNbMxQQ41Q1vmQA6WS+nUW4zdbnIDPFBNAefzFPKdOYjn+cR8o8axrH4YvtA==
-X-Received: by 2002:a05:620a:541a:10b0:949:436e:45f1 with SMTP id af79cd13be357-94a8e14639amr1195527185a.0.1796636664526;
-        Mon, 07 Dec 2026 01:44:24 -0800 (PST)
-X-Received: by 2002:a05:620a:541a:10b0:949:436e:45f1 with SMTP id af79cd13be357-94a8e14639amr1195524485a.0.1796636664050;
-        Mon, 07 Dec 2026 01:44:24 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3821basm411451866b.30.2026.12.07.01.44.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 01:44:23 -0800 (PST)
-Message-ID: <eda7ad25-9679-4833-aecf-af7ebb75b04a@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 10:44:18 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+FA1BvE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D26771F00936;
+	Mon,  7 Dec 2026 09:44:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796636694;
+	bh=zwWxqsQZXbisskYXFnZ4ONQKzCN2XgXdJdBdgCyLtRU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=h+FA1BvEUdaU86nFtJ/SzBY1MqucVBPTpe8H8GlTZNVohlsbrovRhUY5y8CkwToTe
+	 DwG8uDackl/Ut+ozZ+i+x8A3d8R1S+HgFdAWSq3Y+hKnBEO9TumXVkZWhewOvXdBrF
+	 n2Ld0QFQCmoZ7XhpkcwJhceZpixXfR1901hV8ghHQo/mlVDMRUeOo1B9aY227WEhZ8
+	 +/8w5djyHZ2XgNbtuWMQ3y2vfS0cbAuy+NIGxv21UMmsG9AeCJ7DBGG80XttN7PCBu
+	 58CntuHGFO69o/D5YMvXfEr8dMh1V4BGn7iwkm8zL59CQjipGg+UKyC4vxaE34vZYw
+	 N/UMkF0YyJOOA==
+Message-ID: <sashiko-outbox-253722@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/3] dt-bindings: power: supply: battery: Add a
+ charging temperature range
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexey Charkov" <alchark@flipper.net>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-battery-charge-temp-range-v2-1-63894c48af54@flipper.net>
+References: <20261207-battery-charge-temp-range-v2-0-63894c48af54@flipper.net>
+ <20261207-battery-charge-temp-range-v2-1-63894c48af54@flipper.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 09:44:53 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,65 +60,73 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/3] remoteproc: qcom_q6v5_mss: Publish socinfo for
- Pixel modems
-To: david@ixit.cz, Bjorn Andersson <andersson@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Miro Mraz <mraz.miro@seznam.cz>
-Cc: Richard Acayan <mailingradian@gmail.com>, linux-arm-msm@vger.kernel.org,
-        linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org
-References: <20261203-modemsmem-v4-0-49279fa61909@ixit.cz>
- <20261203-modemsmem-v4-2-49279fa61909@ixit.cz>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261203-modemsmem-v4-2-49279fa61909@ixit.cz>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: ilYR1d_lWXSY3f4sD6SKHqBkf-Q_G9GX
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyOCBTYWx0ZWRfX3cglbWooWi5a
- QLGx3bc1zVwOXg0KQLiDbSmGVsBXME5aeyqVr8xNlGYv3X50jlCDj6CyMhISLOjpKd+gqPOabE6
- ja7orgBZLSZk+UmpTbEGL9IwZysWVKc=
-X-Authority-Analysis: v=2.4 cv=ToJzFzXh c=1 sm=1 tr=0 ts=6b167ffa cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=5DQ7ndiF4k4S2Tq0LCEA:9 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyOCBTYWx0ZWRfX4OBMEI3RbnsE
- 35e6egJjAVXKQdy0LwfBVHqxcO2GsZE+ifMwXiZFlgJTWrcP6QAncBiira7NmwEb7tg8RjdFmLw
- OfwMguP0Rc9+4E16nkuiATqBLP9dssznRqOFdNhILv9Y+N4mGLtuICuMv1AyzF6u7TAkQEMkLnt
- XqMFtWVggHL08w32K9oGPMe+9oyqWBpRh4/UYqEMJ2ZmKjbaKRjcMsBQ0DXVROFL6PYbCa6ucVY
- NUeeCEjKjt9xYrT8nQ9j59uwGvDVOBY6FewO7XJNYSbcjeJtIN2/nUmj8BYbyKazEmW83tBSWUv
- VArkDmRhAeYn9GALd5dWXYqEXuZlC5yYjEjZMBcd7kB8WibJMwz9aXAWhnyOeasHymqRvEweXSt
- JBMknThNsS0WAD33WRM3oI+KcB+P657JLCFg9ntCGn0yWB3lQ7MmNme0ZAhtHD0gfVjZWr9zclV
- cCywJH1t1RggCXsw/SQ==
-X-Proofpoint-ORIG-GUID: ilYR1d_lWXSY3f4sD6SKHqBkf-Q_G9GX
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 spamscore=0 suspectscore=0 impostorscore=0
- priorityscore=1501 adultscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070028
 
-On 12/3/26 8:53 PM, David Heidelberg via B4 Relay wrote:
-> From: David Heidelberg <david@ixit.cz>
-> 
-> The modem firmware on Google Pixel boards (Pixel 3 through Pixel 5a)
-> reads the SoC platform type, subtype and revision from the first
-> vendor-reserved SMEM item (item 134) when it boots, and refuses to
-> come up unless the application processor has filled it in.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: power: supply: charge-range-celsius fails open
+  in chargers
+--
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+commit 82301d24d5262f5f4f7608844db81866ca924dbd
+Author: Alexey Charkov <alchark@flipper.net>
 
-Konrad
+dt-bindings: power: supply: battery: Add a charging temperature range
+
+This commit adds charge-range-celsius along with alert-temperature
+charging current and voltage properties to the battery binding, and
+redefines operating-range-celsius as the discharging temperature range.
+
+> diff --git a/Documentation/devicetree/bindings/power/supply/battery.yaml =
+b/Documentation/devicetree/bindings/power/supply/battery.yaml
+> index 9575ee1491bb2..6c034609621fe 100644
+> --- a/Documentation/devicetree/bindings/power/supply/battery.yaml
+> +++ b/Documentation/devicetree/bindings/power/supply/battery.yaml
+> @@ -111,11 +111,20 @@ properties:
+>        for each of the battery capacity lookup table.
+> =20
+>    operating-range-celsius:
+> -    description: operating temperature range of a battery
+> +    description: operating temperature range of a battery, in which it c=
+an be
+> +      discharged. Charging may be further restricted by charge-range-cel=
+sius.
+>      items:
+>        - description: minimum temperature at which battery can operate
+>        - description: maximum temperature at which battery can operate
+> =20
+> +  charge-range-celsius:
+> +    description: temperature range in which the battery can be charged, =
+within
+> +      operating-range-celsius. If absent, the battery can be charged in =
+all of
+> +      operating-range-celsius. Outside this range the battery is not cha=
+rged.
+> +    items:
+> +      - description: minimum temperature at which battery can be charged
+> +      - description: maximum temperature at which battery can be charged
+
+[Severity: Medium]
+Does redefining operating-range-celsius as the wider discharging range
+and restricting charging with an optional charge-range-celsius fail open
+on older kernels and existing charger drivers?
+
+If a devicetree widens operating-range-celsius to the discharging range
+(such as -30 to 50 C) and relies on charge-range-celsius (0 to 45 C) to
+bound charging, any kernel or driver that ignores charge-range-celsius
+will charge across the full discharging range.
+
+In the current tree, smb347_get_battery_info() and
+ab8500_chargalg_check_temp() still program hard charging cutoffs from
+info->temp_min and info->temp_max (operating-range-celsius).  Charging
+cells outside their rated range risks lithium plating or thermal damage.
+
+power_supply_battery_info_get_prop() also exposes info->temp_min and
+info->temp_max via sysfs temp_min and temp_max, which
+Documentation/ABI/testing/sysfs-class-power defines as charging limits.
+
+Adding a separate discharging range property while keeping
+operating-range-celsius as the charging limit would fail closed instead.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-battery-ch=
+arge-temp-range-v2-0-63894c48af54@flipper.net?part=3D1
