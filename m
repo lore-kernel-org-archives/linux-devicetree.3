@@ -1,72 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675893;
-	b=RuUhCWO9dXMyi8D9NBo3JL4qPBeAxTM8eQlQczUR/pC+R9iU80Y2O9fc/s1uU9wGmbAe
-	 SoGkNCtQJ/2TizJpyXD+OBy+/goJOuLjdN8X6BwysDYojLQzjuOBXo9ZX7RQPCplpFxaL
-	 wNwQ9F0gSyvqDC78uDMELy53IN6ASjMCBg7pcE6t6Ngf2842f9Jx7g7NRP+2Nq1eWF+Wl
-	 BXOiAlsfbBUQUfVu/ReSo7rpFl5PTNrIB7NjZhvUFW3DZ5vBBeNjIHCiqiHNE0tEyPGLg
-	 eBiDsr7VF+5EYZH6/QFOS0buHTr1GGz81qZL/d/OFlNEoLW2iRRLk9B6qo7myDfas8Q==
+	t=1796676050;
+	b=sA6SAOpsqtLhzBXFgFbfkn4HynMMd1BKmZmLao3fHgv+9l7kkIUSlK72YdRIpLARBrjh
+	 kmRUn1kj32QXAR1AD/CcPhcZJbK4dySI9DB5IMQf+yVIz+anFffjuZNVLkOKxIcdP2NE0
+	 5lOhh+KK/OVMdheTiI+IA2z7ZqfhpnTKBZ+z89Eurow5nx/fNeHt8GMFSQILKbFn9AEmd
+	 9/eM6HD1ApRK433yuRia9QJLK0SDZaHLIbEOWimat0mFChXEsR2Dt/ihumo+3K+orjZp+
+	 2adYYOAwzY3w0O4sJ+kr4Xpzj4Kb6zThNJC/e+OhRZBHe8hA5EIBNbdg1mK65UBQ97w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675893;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=j7qeTw34CYXx3HWNvBWb2VnHQN9HGSAckM4iNabo5B0=;
-	b=yhsGvx45LwSZqWNwnpXnM3AqXRdoLEvM0NQAYFimMmFdMg4hKpCDe3hAkJt65Qz15ToM
-	 +MCO3Kqb4A8du9O44PK0LLuERBwe6wOZQZ78R30YZUfNCXbvSWhrNl+/wYJXBlbPwLmc7
-	 coVspyt7SobNuvEer0P+CAN5Dgsq8wmBpU2OVmq95rsZj02klVUkY3AzlIgBBXiv/opES
-	 kgDCtIlegPGGUzR2hVwhoip1SPtwh/Ios3Mr/5QdshaPLgAhJ/on6l7TOo0Rc4m0xQxVN
-	 5phUeUMqj0M6kPuDGkn7fbT8mYs8ijirYMmRXiVj3Pb0yvXruTbIN2+/OvgFzMPu+0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676050;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=MCxAW8qi2uBjUJdcsSNc9P1wd9KTI0aHPV+Zei1i3Yk=;
+	b=qYiA6FO27EZjcpAYvpilOLDf//sgUzc+E5OHwVMjsBazYHy2h7lbeY3ClXID5cXAZzEM
+	 n7+fGsel1qbPM38yG2hpkc4piYYo3vFN3E0yQ1sFOEFTgDlYihb249XEVLyyTtglUcCwE
+	 CISPYFYH2ugG75z6v9OXGKlUS8dt0XDTmpYsyt2X5nJTW9mHGFk+EfbGA1mFNE+Wu/NEY
+	 r4mC0ZnkRCOLV9HrtuGNXSl1cROss3VSbYHWb/kCD/Vk28TUrx9b/BCPOdfHpwxFugoRR
+	 FBgFwc9lklEVplyPLcwKPgLPqRcIytB1n/plxFg1xWLRhpeL2UlMh9mPgsVuWoVnq8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HifqFCqj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tb8FMmdW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F666606A335;
-	Mon,  7 Dec 2026 20:38:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F84606A6A9;
+	Mon,  7 Dec 2026 20:40:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HifqFCqj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921011F00A14;
-	Mon,  7 Dec 2026 20:38:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tb8FMmdW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F32B11F00936;
+	Mon,  7 Dec 2026 20:40:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796675892;
-	bh=j7qeTw34CYXx3HWNvBWb2VnHQN9HGSAckM4iNabo5B0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HifqFCqj1g9J2/2TydK9KynRKekygS346Ba0PXGs0lHZ77BnzyzS1ZbRviY2AAv0B
-	 XPrHMQiG+FPOt+996rnP8uvsxtVGlzVkY0OkBWrj+F32nMxwjw59cw33srmEZXbuJV
-	 0PvO12dsZryc40c5fCp2FjE/krFcefE+19GbBTvYPRJBNZOL0VpgjqxtELXY9LiZ/1
-	 0rHIo+xX7pKfP8PSEmQeDCAOtqYgSLo5Z/n3rfOvRYsncB45KxwxFvibuIchxYYuAw
-	 nW+/5U55PtdNXQkcKDf7/txVfUanzzqkW0PwVpeXtNRqh6FMVyVuJfZqUI4cC9yLlK
-	 vJYLBZwMRVOsQ==
-Date: Mon, 7 Dec 2026 14:38:10 -0600
-From: Rob Herring <robh@kernel.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun50i-a64-usb-phy:
- Add Allwinner A733
-Message-ID: <20261207203810.GA3287559-robh@kernel.org>
-References: <20261130011623.3475209-1-alastair@d-silva.org>
- <20261130011623.3475209-2-alastair@d-silva.org>
- <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com>
- <9b3dc660c6848fff732409000070a22643a5a593.camel@d-silva.org>
+	s=k20260515; t=1796676050;
+	bh=MCxAW8qi2uBjUJdcsSNc9P1wd9KTI0aHPV+Zei1i3Yk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Tb8FMmdWnE5MMTi0W7x5LSC/nYWsZPZBcV7g4x7WwC9+RDDLKLKfvO9rKaupYFmGw
+	 wwXUQEU9Q0KqbLRxRevXeLSC/0qhh3VaOFUpwdyN+Jx+BnU2clGDoEMIa2PB6zZrzW
+	 Zn2joaKepN5lBEvNe4caPVzqCTbRj07lb8MO85dNvcolO9jvvjMoUCMg5EGiKhdop0
+	 BwXl1Iw6xD+RYnFd5bznmJLBPwpFeEwyeXXfvgfg3cr7MlC2+avJpvRalFMXwhZvUA
+	 shE69foCU5mz9sDMEux+YzNRyC3QwXSUpEtomBQlL/kRyydkWSe8NxEhjZIk5oWQiO
+	 oeSrLQN/gHU9Q==
+Message-ID: <sashiko-outbox-255049@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 07/13] ARM: dts: imx6ull: Extend Variscite support
+ and add a DART-6UL board
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
+Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <5458b5451db33f14f6e790a216bddc974af6a9bb.1796660600.git.stefano.r@variscite.com>
+References: <cover.1796660600.git.stefano.r@variscite.com>
+ <5458b5451db33f14f6e790a216bddc974af6a9bb.1796660600.git.stefano.r@variscite.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 20:40:49 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,61 +60,63 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9b3dc660c6848fff732409000070a22643a5a593.camel@d-silva.org>
 
-On Tue, Dec 01, 2026 at 10:07:49AM +1100, Alastair D'Silva wrote:
-> 
-> On Mon, 2026-11-30 at 08:24 -0300, Vinicius Pedrosa wrote:
-> > Hi Alastair,
-> > 
-> > On Mon, 30 Nov 2026 12:16:15 +1100, Alastair D'Silva <alastair@d-silva.org> wrote:
-> > > The A733 USB PHY requires the OTG/PHY register bus clock (bus) in addition
-> > > to the two PHY reference clocks.
-> > 
-> > My A733 PHY binding v2 [1] already adds this compatible with the D1
-> > fallback, and Krzysztof acked it. Your patch adds the same compatible
-> > without the fallback and requires a third clock.
-> > 
-> > On my Cubie A7Z, USB1 enumerated at high speed with no bus clock
-> > specified in the PHY node. I haven't checked whether CLK_BUS_OTG was
-> > left enabled by firmware, so this doesn't establish that the clock
-> > is unnecessary.
-> > 
-> > Is there a manual reference or a test showing that the PHY needs
-> > this clock explicitly? Could we keep the D1 fallback when combining
-> > the binding changes, if it's still appropriate?
-> > 
-> > [1] https://lore.kernel.org/r/20261116105544.669029-2-vinicius.eduardo.pedrosa@gmail.com
-> > 
-> > Thanks,
-> > Vinicius
-> 
-> Hi Vinicius,
-> 
-> Thanks for pointing out your v2 series. I tested `CLK_BUS_OTG` gating on
-> an OrangePi 4 Pro via `/dev/mem` (`0x02003304 BIT(8)`):
-> 
-> - With `CLK_BUS_OTG = 0`: `phy_ctrl` (`0x04100400`) and `phy_ctl`
->   (`0x04100410`) read `0x0` and writes are dropped. `pmu1` (`0x04200800`)
->   is unaffected.
-> - With `CLK_BUS_OTG = 1` (even with `RST_BUS_OTG = 0`): `phy_ctrl` reads
->   `0x40000000`, `phy_ctl` reads `0x00034818`, and writes succeed.
-> 
-> I also booted your v2 series on the OrangePi 4 Pro without
-> `clk_ignore_unused`: `bus-otg` stayed gated off (`enable_cnt = 0`) and
-> the onboard USB 2.0 hub on USB1 enumerated at 480 Mbps.
-> 
-> I will rebase v3 on your v2 binding and keep the `sun20i-d1-usb-phy`
-> fallback. Since none of the four A733 boards enable USB0, we can leave
-> `CLK_BUS_OTG` for when PHY0/USB0 is used.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ARM: dts: imx6ull: bundles iomuxc_snvs fix without splitting or
+  Fixes tags
+--
 
-No, Vinicius' series should be fixed. We don't want incomplete bindings 
-nor patches that don't apply because of dependencies.
+commit 8477f4c37775bb4b8b57ef5a23d3169b63a53d9b
+Author: Stefano Radaelli <stefano.r@variscite.com>
 
-Or maybe this is another case of needing a bus/interconnect driver to 
-manage bus clocks?
+ARM: dts: imx6ull: Extend Variscite support and add a DART-6UL board
 
-Rob
+This commit adds i.MX6ULL DART-6UL and Concerto carrier dtsi files,
+registers the eMMC VAR-6ULCustomBoard DTS, supplies the ADC reference on
+VAR-SOM, and moves existing VAR-SOM SNVS pin groups under iomuxc_snvs.
+
+[ ... ]
+
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi b/arch/arm/bo=
+ot/dts/nxp/imx/imx6ull-var-som.dtsi
+> index f120b1dca75ce..ac41ffd353f6a 100644
+> --- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi
+[ ... ]
+> @@ -14,7 +15,12 @@ / {
+>  	compatible =3D "variscite,var-som-imx6ull", "fsl,imx6ull";
+>  };
+> =20
+> -&iomuxc {
+> +&adc1 {
+> +	vref-supply =3D <&touch_3v3_regulator>;
+> +	status =3D "okay";
+> +};
+> +
+> +&iomuxc_snvs {
+>  	pinctrl_brcm_bt: brcm-bt-grp {
+>  		fsl,pins =3D <
+>  			MX6ULL_PAD_SNVS_TAMPER4__GPIO5_IO04	0x1b0b0	/* BT_REG_ON (BT_EN) */
+
+[Severity: Low]
+Should moving pinctrl_brcm_bt, pinctrl_brcm_wifi, and pinctrl_enet1_gpio
+from &iomuxc to &iomuxc_snvs be split into its own bug-fix patch?
+
+Those groups use MX6ULL_PAD_SNVS_TAMPER* offsets relative to iomuxc_snvs,
+so under &iomuxc they wrote to the wrong registers instead of configuring
+GPIO5_IO00/02/04/06 for ENET1 reset, Wi-Fi, and Bluetooth on existing
+imx6ull-var-som-concerto-full.dtb.
+
+Splitting this out with a changelog explaining the broken pinmuxing would
+let stable trees backport the fix without pulling in unrelated new board
+files, with:
+
+  Fixes: 235c070343eb ("ARM: dts: imx6ul-var-som: add proper Wifi and Bluet=
+ooth support")
+  Fixes: 38296261b071 ("ARM: dts: imx6ul-var-som: add support for EC config=
+uration option (ENET1)")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796660600.gi=
+t.stefano.r@variscite.com?part=3D7
