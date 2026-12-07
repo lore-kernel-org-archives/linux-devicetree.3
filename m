@@ -1,106 +1,106 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618496;
-	b=xYqfR9+jgp3WuKRxGOFNZbzisVqUcE+xhcO+1be5XCNpMBVGkDKmr52fFXsuEm4dJJ4/
-	 eULlcxagIouw/QB6xx+JkoCJ7RYe63uJgzCZI81IU3d71bsI5IG6QHpqvhgTx+wcEbIgh
-	 oKti3Z5T57j8G3b3JEyXvoO15dxYiVCnBtfnOooOvqTmOjuPXyyNnL/0EaArw+jHgchRG
-	 83FJ91aEXILFePjhfuzVVuRbyMcbbPdLP1QN1Cyn92aAKcXgctdxniRjPGpr0IctSVrzi
-	 wMFsKQtgxQbeGFJCJlM+wsrSrm6/4XPnXIMSvjjU7iwe6zMf2oq3VQHgFACS4DPjaRA==
+	t=1796618501;
+	b=WLbzzvLFrTzkxo2Oez4U5s/x3qcWWCX6XB1Z1ni9XH68W+KLAwTFYjfZTp2gqVx7gfhy
+	 wzYehVOA8bz+SKAboCYD9XRtE/j9JncSH4upsCbdWQj/KMnG62paB4o6myLz4ym1ThiVp
+	 GsiyagPluILkQdCO/v19jHcJHkd2t1u26eIPojEOn3nIUoFE7/Dj5vLPOW8Gt1IX2PF49
+	 wuthVEEp39wsdN4rU/Mhm3xJEYeHaiJJnWXmmjzEdTPuN5Vg6W2O0G2UVIhPVppq0u48Y
+	 TW0MFALkqSDTWC+d9rhRgnPu0HvnLhR5kx+EqoTpd7GEI/Kr2m2ES6vaPqetbV0ywlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618501;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=UkQeQHMxbZg8evQFlgQ/zPTQlSA3guW+jJTEX3ToI5A=;
-	b=HFwPeXHdq/cJZ3B1sk48irPwHGUKzvtnvE6wgSXnVLV6m7WJSda2k7Rw83gfyQQ+8k4r
-	 Jr0k9yLcLpvw/C1q8QLEzHMAPr+DmPcYnyRQjmqMy7kPgfZvXAHqnP89P3OQz8ZKTouD7
-	 jfKa8PiVdzyIh6m0XQ1lFuF/RSSmfzDA8JOWKxEHVbMqd4w8BZafoIcrqX/tROEzE0rSd
-	 NAU1Yd46ECIz8yKlNQbvVmSCS1vnWAAbh5RQ3tVf+TbDY9T5MzjafXpJC328apq9bXkw5
-	 f12HVkctqmFKAADA/EoG8HYuc3IMclU1Wy84LrIipgXZ+/b8EjL2HwIBk4G3KKEVDLQ==
+	bh=U2zlEKwytYHrled/40bx8IvfNmrKIAVRUVus09Sfyv8=;
+	b=jXpY3a+0tIF6Xoha1mtZIQbtR1epPtrm7bHELF0JaQjfTq8Jq3yPMLVhZSxzh5NCpotR
+	 iBTYLN9uXiLHGPx47ZuF8wbm9u9fod7+bL76ah4yNjZlUi3nHgvwsLd5E6p0JfB8lKcez
+	 3Py3TojEnqnfH4LMEuaR/dgquUGPSHLf4ebxAIoimG39anIons4P6R+Jx4qP0RgDOioND
+	 RgVtPC6YJQdaB4V+a1NS3X/NqYAsVya0+2a4bxsnWemnp39/a9Yzs6AuMrjBEjbpEyqM+
+	 9D486wlU766btl3LhktQaNKJ7hWKPpX8YrJn7NiKito60/NXBSdvRDU1/LYXIohBvtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ckbwsrkC;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Dv3fLJBy;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TzvgCUYp;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="UN0A//Nk";
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB26660A2617
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 04:41:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB26660A2617
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED2660A381A
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 04:41:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ED2660A381A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ckbwsrkC;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Dv3fLJBy
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B746T3V3297319
-	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 04:41:35 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TzvgCUYp;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UN0A//Nk
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B746O892185554
+	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 04:41:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=UkQeQHMxbZg8evQFlgQ/zP
-	TQlSA3guW+jJTEX3ToI5A=; b=ckbwsrkCS3M0oEeqD8nu7CVKxAHirkp+P/uLY0
-	6sx9TNIlh1g6bSbBDLWAoHSa9d0sHaTs6142oZhhOPjtcoBPegtOelOZiOdQx/I5
-	ds4inbDnHMYePAYQvHJVC1yDZiufaNg9Z4bvETG8siNUde2lb5mUgcdJflJaswZN
-	I78iZvWZ3r0iiFq4yq5aaHjLM3frkQ1ANVmt+4HiLRW4D6IjjkujihGq2baZByqd
-	C46MkjYrN4DXSr4bvpcLWhGOpxya84LqQAj7V2lFpSx6APfE3kkhcPPek/5isUmp
-	Ia46P7FSDJJ8nwJXk2K6V2JK2WSj9g2ibUkkVewWR2p/HNhA==
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbmwwjy5-1
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=U2zlEKwytYH
+	rled/40bx8IvfNmrKIAVRUVus09Sfyv8=; b=TzvgCUYpmC3iMMV1VCCxR+BP8ps
+	j4dFBB4QfuefTE6z4yGj5uEP1OD5DThD+ygEuzWw1bK1DK6v41pl7vcy/Lf7Y/5B
+	lUidepm8KAkAGNCfgrOKFWRJ1iWVQluQXYiquTWA8cy+pdON2/Ai791ftAuq55gz
+	S9YaR2t2Ux7/GlHTmNj565A6PGgfGSRVEKFcg7jUlcYYpGD02htSelr3Pk1dljO+
+	glqjqedEi1U9+Glp67UiIbL5cb6wUE0ldsgLCxMEUHZ4Ifp4NS7nqX7m4JgeMre1
+	8pYCu6qL4HKl9Y+ofMKKrR92BCPECwk5+rvwtiIe8+3+iOBFSqH7dLQs3lA==
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjtnje6-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 04:41:34 +0000 (GMT)
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-86303784a96so2942031a34.1
-        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 20:41:34 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 04:41:40 +0000 (GMT)
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86320da67fdso4254569a34.1
+        for <devicetree@vger.kernel.org>; Sun, 06 Dec 2026 20:41:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796618494; x=1797223294; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UkQeQHMxbZg8evQFlgQ/zPTQlSA3guW+jJTEX3ToI5A=;
-        b=Dv3fLJByMPWX04NZjkjlVmZQWi/nshH3c5zpve1t3tdClZdwbKekfvzCAx7E0uCkFW
-         nryTxfWcZbUClqk2/5UIcJVUr+s6uvuuZzVp+QIPrTqjASl60RM9j++CzertK6sCyEsk
-         gPk5XhjAxpkDxcPQ37WJJyYRsCVQbaKSkVtUkJ4q1G53WiUgw/oQIrLFfz2g8aUsHZfs
-         WwOdWBa2DzTZvB6qreuJTcC+ZFOMckwKS5BRCET+yQGw6vHHia9DWl3bg+tLa4fHZoBl
-         vR/Hca1oxgKin68mqYdJz3TDGPKU3eo3r72PEh9w6J6J9HDu6vGboSCpJs6yuth/jzxR
-         tQZw==
+        d=oss.qualcomm.com; s=google; t=1796618499; x=1797223299; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U2zlEKwytYHrled/40bx8IvfNmrKIAVRUVus09Sfyv8=;
+        b=UN0A//Nkq+txtyul9/fXDiOYRxxejVptIgjc1Qzr7DN04aW3RE7XEGAhlBEeKjPPzR
+         lERIx909xMVNqVobetrU1RGiJP+UJ2E+66A2o4GCkcJ6JUTVIb6a/flEYC1BjJxQBJAT
+         wOfUo1GoEYrvfJc3J7L310pVmgmFCZyQ2MgCSLGLXLQoCgksvGxQqM+cE4IIi0m34BeV
+         uRQiFbCBU5eDz7j2zKvGjqF32nlbGZF1zp/1wqRHnPZJtjlUpXAEpiNJFrWikKLixjK/
+         9248oSI7ovQK02IrklWwlt42cCuPrLpYG9Hgmpocq3PCNl0FQNxlTO+cWKSaQUfn3Ddr
+         NJtQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618494; x=1797223294;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UkQeQHMxbZg8evQFlgQ/zPTQlSA3guW+jJTEX3ToI5A=;
-        b=qTaUXsgJBK2tQmNUG8Vut0OtNu6EUr5B+CsQ5nbj7NhUEGf0c/+mPm7KcnrOALsA6+
-         EapJDB5Cqq6MYEn9qjH+EwfK7D50/w/0sS1onxDtmKX3TFX8WH07LaeB2IWNm0mx8AvC
-         ADgVblYSeIjGJM+dawEeIpTT7Nmzpd+Zt8cBdT72Cgjgn+AOpYjaJd5uKdEYntNk39R7
-         JtqNSZKshOW1gASORfEPzjT1SL1fOUZgC6WhPyZ64z/R8wTBByXoLhy84N3zs7TheHtB
-         R7Iym+MQ/4bIdTnq6jKq08khj7Hf72iufk6cfH5XcNiFcMd0I4B0rFpkZtIIM8FZdqxD
-         c/hg==
-X-Forwarded-Encrypted: i=1; AL+hErHeyjRmu4Lpe2zDmaLO0MQJ5hmh+IG7nL+UaI0JJBZpy9p7RmoAJy2vvFABR6eF2A6JTpTUeWRUKNjc@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/DhS6JYcwONPF2BoU44g5amh1epbtL3cKZ2oNDV3+S+TI9BQu
-	HVRkqDyw/XnOPuc21mBg2iKaDsQITQMcsnEF20cnjrKDFZvl6OVOCbJPmBhNf1VKot5Taj/Nan+
-	1fTo8/NA3glBwzwYDTzQQi2Cx63X03H6MEWGyQZKTnm/uY8me64nEXS2TIb5esyDT
-X-Gm-Gg: AZFdTZf4R9N7VX5hbNZMewmUYhBXzhZ1SyMKkn+gqQWepHKUzKcB47OM5sKmnztSvcN
-	9YLw2XoFFnA7qT+ca+KNRWd778/Juf5ZV5PoT10cruAq3Q/3nGe3KjCEwUffED7D1MNk2U0yb0I
-	9XURm3uQe6NoYALSDIMtpdcQBSI5uIQtnB2TgWRf5TjAN0A/dfJX2IymvnrRY75FKNc/MVvincK
-	u4u2DqhKQDNBllLA/oRt/vF1BeS/URZysQs9qxjrZFxm692I4PKQdcpCGwt/IBFYbkiCpYref6a
-	CD8iRkWhFqBP4gELCe7o05TNnPs+1nFAtYSg/ES7n2866DKT5wuIzOZLlOZWOHN7taXkcSRf2XV
-	B7bchWyPr1EK3FNLmGGHosZv52KDXSkKpkXs77aiEAh7FDQOpjDZVQu7x8rtIbPhVX0YlVRMuFL
-	svU4GHyjmTF14OdjTaG1Ov0bzeNRc=
-X-Received: by 2002:a05:6830:2b0f:b0:862:cfd7:747 with SMTP id 46e09a7af769-863f89105a9mr10133435a34.2.1796618493832;
-        Sun, 06 Dec 2026 20:41:33 -0800 (PST)
-X-Received: by 2002:a05:6830:2b0f:b0:862:cfd7:747 with SMTP id 46e09a7af769-863f89105a9mr10133426a34.2.1796618493357;
-        Sun, 06 Dec 2026 20:41:33 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796618499; x=1797223299;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U2zlEKwytYHrled/40bx8IvfNmrKIAVRUVus09Sfyv8=;
+        b=caWymwQs+F8iIH9uyLjvn1nHXNWodfm8iu1HmdyFNbaWUHpz5EQnJ5WANE7MG4kCSY
+         E9f5SUmw3A0rcvLL3vNka0s1bSeLHG67cAJLHdl6LU9DkFqnUvdKWWYlHBKS2bYnyEZJ
+         NYCrgfXVLOCBAido37hdiRe2WWSokA9eeYWoj1GkGMckRkPUPSYcpWZjIAFDQCfCv7zd
+         q1MX7GX7a2GHof8IaOtQuu86ut6MgatxxH7nZCibOCQQXa5FhDSwOFRm8nZB7FXNAgdU
+         ALGjgmTJlqaABkgqdtZkEuaWrFrGufKsA8+uy1GgPT8kML2cjHyzowzofxD3PtcPRNNo
+         wt5Q==
+X-Forwarded-Encrypted: i=1; AL+hErG01wJsW0ySBWWHH4Hg+fnrBtLgUpnHTEaaOochFUXdBuM+Awz5BInRHyAi9y8gHVBhs5v42B2/cRq1@vger.kernel.org
+X-Gm-Message-State: APuU4Z8sLy2I3zf0Go0V/yjDm/h1EGJIlORKiyfw9uNpV/Fp+PsedoXL
+	KB3zrctBrgx+nAGEpa/SZ+5ptCjLt1Hpeq5YW75dYjZy1Dg0JIYSyAdyKK/r9/Dnbm15jUtlrAR
+	J+ay3ZFAvOWj/NQ2KIDFqewwpOcUwUtea1c+6RLxl9Ytv071LfKev1sfP1BVFT1Vp
+X-Gm-Gg: AZFdTZfpVPztNEu4EtOUgCyfJ/unNirr8ZKGuqIioWQSrInvmPsQsSmbEZwrsXrqy5g
+	nTE1nv77b9klJ5Vc8csBBCU35woV0b9q5rteIjguUMbvPrSuxnT4UwfXUj34ypfNbVlec4F7DSC
+	JLmvmxkbtHAGOFjY7VWz54PyFb2rm4KiHBMtZNatR/mr6LG/XgNZpTXoI1bEd1Ndinw6NikA5+L
+	ARSfJfHj0K2L4Z/kvcg2GoIJpT6j/u7qLe73e+dNd7as/OkEVr6edyx99LVyT7EtGOo3zZ5/aPj
+	e5vNOm6bpH0QrxbhqBLfBHMfY7TXAT/smGrnrh/wkKSibMKSD8oQLOYjeO3OEQ2Uq82iovPIqZQ
+	kbe1nvXSr4DSu9y5swSUZ592dN8U94g/D6CBu3Fq+jVBoeLa9QMMnegqNj71YpGxHhZHl9iKRNe
+	2oT+jD9cjjMQu/WNVCJ0DM36N1YBE=
+X-Received: by 2002:a05:6830:640b:b0:862:cbe7:6659 with SMTP id 46e09a7af769-863f8914320mr8296196a34.3.1796618499323;
+        Sun, 06 Dec 2026 20:41:39 -0800 (PST)
+X-Received: by 2002:a05:6830:640b:b0:862:cbe7:6659 with SMTP id 46e09a7af769-863f8914320mr8296170a34.3.1796618498708;
+        Sun, 06 Dec 2026 20:41:38 -0800 (PST)
 Received: from hu-eserrao-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313082sm9673591a34.16.2026.12.06.20.41.31
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313082sm9673591a34.16.2026.12.06.20.41.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 20:41:32 -0800 (PST)
+        Sun, 06 Dec 2026 20:41:37 -0800 (PST)
 From: Elson Serrao <elson.serrao@oss.qualcomm.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
         Bjorn Andersson <andersson@kernel.org>,
@@ -110,11 +110,16 @@ To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
         Rob Herring <robh@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Elson Serrao <elson.serrao@oss.qualcomm.com>
-Subject: [PATCH v11 0/5] Improve Qualcomm EUD driver and platform support
-Date: Sun,  6 Dec 2026 20:41:24 -0800
-Message-Id: <20261207044129.1730979-1-elson.serrao@oss.qualcomm.com>
+        Elson Serrao <elson.serrao@oss.qualcomm.com>,
+        Peter Chen <peter.chen@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Subject: [PATCH v11 1/5] usb: misc: qcom_eud: add per-path High-Speed PHY control
+Date: Sun,  6 Dec 2026 20:41:25 -0800
+Message-Id: <20261207044129.1730979-2-elson.serrao@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261207044129.1730979-1-elson.serrao@oss.qualcomm.com>
+References: <20261207044129.1730979-1-elson.serrao@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -124,199 +129,284 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: Mggr-7DsLKoV06fWIC8bYG_u5mF-dQvH
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxMCBTYWx0ZWRfX00vZq1yUkMeq
- vbWfgxthaqkJGlnXC8G6VJ2F5jtw54roxotwz1Bz1n++clUeB4FbDH34X1epqO1GXvuew/MVCJ6
- M6w3aOx2IfvHSNpZOWMgwaWvWO/2LbQ=
-X-Authority-Analysis: v=2.4 cv=ToJzFzXh c=1 sm=1 tr=0 ts=6b1638fe cx=c_pps
- a=7uPEO8VhqeOX8vTJ3z8K6Q==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=ERjYtZ5AUgAkmTk4-g4A:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=EXS-LbY8YePsIyqnH6vw:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxMCBTYWx0ZWRfX0hgXlPOqjrU7
- XQOa1Xaw/peP2Lzwcmwk5CYqxBl76BGhaJcLZj+ORL/xolAYJS+9ZKYxXSH5WW8yQjsAmXFy7jM
- 2cOVG5vMk3fE5ZDvLx7qURQsmMhdtF1UHE7XJFCfzsBdTR7CllyGWD94fgmHq8fZzOnRgj6mzOz
- CwhMqE17TkAzKCjMDwt/es7CB6GkDYgM5kxNfVyOx0IU9sTiHYBnJ0WbcgjAhj5t557O4GkGy1D
- /Vq5QQs0Ylbn3/Gl13LxDKNn+ZJzx3kovj39O9Syulmx/X6xxKzvZ9aCccYfOnD8mzD7SyygJUO
- mDoDftNLrCo1IteG6MdDYB2SOk+0vk7crBhC1vKsawVvN2L81YdDoLczQR9xaEoJ1/VyrUubryF
- ZqCWBPRs91KsToittRrJvoX6S3Aw2iT6igPLzENo4MFq8rUUbT2/HEDkUCWX75BobQwAmxO+XVy
- L3uQ9djnXQwtMWs9snw==
-X-Proofpoint-ORIG-GUID: Mggr-7DsLKoV06fWIC8bYG_u5mF-dQvH
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxMCBTYWx0ZWRfX/WqWNaxcv277
+ HnpuW1jfRl67ch2efPHaozSyIlWQCXp+KajrX0WffhY+8UVS3Gkdp6hhpbyKCLo3Q33PUD7etAU
+ 2MueWZohL0Z+wp+mCSAximIgxALXRmpR0CwX/SZFwUtlEuSMUaRk0fEOW4ntokjeiAjzQQ5sz+n
+ 2taPZLT8gve8s4eA3d6qoddBreG6Vx77iar5C88vQIR1V47iDcCoBVi0ZTHSDirN2UYU4rOk1nG
+ r42G+5xVCdYS1nVTE5wwEx80x99DS5jDeksQa3bek0dLFQIRXFvntNj5IWW5gLlMYStBHc0xuff
+ m5ze54KKxCLG0be7koxD3sex8qNSwt5k6CZ1j1SVt6AJEHz0cCRuQqW4aRmR29TGsQaN7lTNDVa
+ u3Qn+S0O+XL6oETZYzKwAfM+YeL2cg0Vce6akVXE5k2SbQsSWPEGx84ysox3Y8Uy0+QWGAfh8jV
+ xvbfWyynxgrwrZJFC8Q==
+X-Proofpoint-GUID: C6N4gqLP_tuOFYU2FQxcHZoe6T3hxH9X
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxMCBTYWx0ZWRfX0AZWzRbnOjzx
+ ITMRDpH+8O9Sdeu6m/+ipHog/6WXsfPRQLuiuDozjarjiYQAd9Ut7Xo1NHL7Ifi2KdLzZCwIzaW
+ 0NFVZiRvI/7y62J9pLQ5ivjiwaLsVUA=
+X-Authority-Analysis: v=2.4 cv=c4U+0h9l c=1 sm=1 tr=0 ts=6b163904 cx=c_pps
+ a=z9lCQkyTxNhZyzAvolXo/A==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=Z6hguNbCQxlk4V3dROcA:9 a=EyFUmsFV_t8cxB2kMr4A:22
+X-Proofpoint-ORIG-GUID: C6N4gqLP_tuOFYU2FQxcHZoe6T3hxH9X
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 spamscore=0 suspectscore=0 impostorscore=0
- priorityscore=1501 adultscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0
+ priorityscore=1501 adultscore=0 phishscore=0 suspectscore=0 impostorscore=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 bulkscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070010
 
-The Embedded USB Debugger (EUD) is a High-Speed USB on-chip hub that
-provides debug and trace capabilities on Qualcomm platforms. The current
-EUD driver, however, lacks essential hardware resources such as PHY
-references and support for multi-port configurations. This series addresses
-those gaps and introduces the necessary changes to enable EUD support on
-Qualcomm targets.
+EUD hardware can support multiple High-Speed USB paths, each routed
+through its own PHY. The active path is selected in hardware via the
+EUD_PORT_SEL register. As a High-Speed hub, EUD requires access to
+the High-Speed PHY associated with the active path. To support this
+multi-path capability, the driver must manage PHY resources on a
+per-path basis, ensuring that the PHY for the currently selected
+path is properly initialized and powered.
 
-Below is a high-level block diagram showing the EUD and its connections.
+This patch restructures the driver to implement per-path PHY management.
+The driver now powers the appropriate PHY based on the selected and
+enabled UTMI path, ensuring correct operation when EUD is enabled.
 
+Historically, EUD appeared to work on single-path systems because the
+USB controller kept the PHY initialized. However, EUD is designed to
+operate independently of the USB controller and therefore requires
+explicit PHY control for proper operation.
 
-			              EUD Block
- 	                   +------------------------------+  
-			   |                              |
-[Conn-0]-->[USB2PHY-0]---->|-------- Path 0 --------------|-->[USBCtrl-0]
-			   |                              |  
-[Conn-1]-->[USB2PHY-1]---->|-------- Path 1 --------------|-->[USBCtrl-1]
-			   |                              |
-			   |      +------------------+    |
-			   |      |  EUD Debug Hub   |    |
-			   |      +------------------+    |
-			   +------------------------------+
-
-The series has been validated on the Qualcomm Dragonwing Q6 platform
-(RB3 Gen2 board), confirming successful OpenOCD connectivity to the EUD
-interface. For detailed usage instructions, refer to Qualcomm’s Linux
-kernel debugging guide:
-https://docs.qualcomm.com/bundle/publicresource/topics/80-70020-12/debugging_linux_kernel.html#debug-using-openocd
-
-Testing feedback:
- - Konrad Dybcio reported running a slightly modified version of this
-   series on Agatti with no obvious issues:
-   https://lore.kernel.org/all/8d4f10ef-602c-4e1e-9711-443a5f3fa7f3@oss.qualcomm.com/
-
-Regards,
-Elson
-
+Reviewed-by: Peter Chen <peter.chen@kernel.org>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Tested-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Signed-off-by: Elson Serrao <elson.serrao@oss.qualcomm.com>
 ---
-Changes in v11:
- - Rebased on top of usb-testing tip. Patches 1-2 of v10 are already
-   merged, so they are dropped from this series.
- - [Patch 0001] Power off the PHY if the tcsr_check write fails in
-   enable_eud().
- - No other functional changes. The remaining differences are rebase
-   context only.
- - Link to v10: https://lore.kernel.org/all/20261123182847.143892-1-elson.serrao@oss.qualcomm.com/
-
-Changes in v10:
-  - Separated the DT patch from the v9 series. This version contains
-    patches 1-7 only. Patch 8 (the DT patch) will be sent separately.
-  - Link to v9: https://lore.kernel.org/all/20260929213513.2401005-1-elson.serrao@oss.qualcomm.com/
-
-Changes in v9:
- - [Patch 0002] Initialize port_idx from the hardware EUD_REG_PORT_SEL
-   register in probe(sashiko bot).
- - [Patch 0003] Fall back to primary if the hardware-selected port has no
-   matching devicetree path.
- - [Patch 0004] Add missing of_node_get()/of_node_put() to keep the fwnode
-   valid for the lifetime of the registered role switch (sashiko bot).
- - [Patch 0006] Avoid mixing goto with guard(mutex) per convention (sashiko bot)
- - [Patch 0008] Reorder eud_con label references alphabetically(Konrad)
-   and extend this routing to newly added sm7325-xiaomi-lisa board file.
- - Link to v8: https://lore.kernel.org/all/20260912225301.3396556-1-elson.serrao@oss.qualcomm.com/
-
-Changes in v8:
- - [Patch 0001] Require '#address-cells' and '#size-cells' for eud-path
-   nodes to address Sashiko bot feedback. 
- - [Patch 0004] Set path->curr_role before forwarding the role request to
-   the controller, as it reflects EUD's view of the role rather than the
-   controller's outcome. This also addresses Sashiko feedback regarding
-   EUD hardware potentially remaining enabled when the controller fails
-   to complete the role switch. 
- - [Patch 0006] Acquire the lock in different execution paths to avoid
-   potential races.
- - Link to v7: https://lore.kernel.org/all/20260831030147.1500616-1-elson.serrao@oss.qualcomm.com/
-
-Changes in v7:
- - [Patch 0001] Explicitly disallow the legacy ports representation for
-   SM8350, as pointed out by sashiko bot.
- - [Patch 0004] Simplify fixed-role handling by relying on dr_mode directly
-   instead of an indirect USB_ROLE_NONE check (Konrad).
- - [Patch 0008] Squash the Kodiak EUD board endpoint remap into this patch,
-   as applying it separately leaves the OF graph bidirectionality broken.
- - Link to v6: https://lore.kernel.org/all/20260811213610.2956147-1-elson.serrao@oss.qualcomm.com/
-
-Changes in v6:
- - [Patch 0001] Fix oneOf schema to properly enforce mutual exclusivity
-   between 'ports' and 'eud-path@N' (sashiko-bot).
- - [Patch 0009] Extend the eud_con remote-endpoint fix to
-   sm7325-motorola-dubai-common.dtsi and sm7325-xiaomi-taoyao.dts to fix
-   "not bidirectional" DT graph warning.
- - Link to v5: https://lore.kernel.org/all/20260803031534.2942628-1-elson.serrao@oss.qualcomm.com/
-
-Changes in v5:
- - [Patch 0001] Add a compatible for a SoC that supports EUD over two
-   ports, restrict paths based on SoC hardware, and improve the commit
-   message [Krzysztof/Dmitry]
- - [Patch 0002/0003] Document error codes in ABI doc.
- - [Patch 0004] Zero-initialize the USB role switch descriptor [Peter].
-   Add a dr_mode check to handle cases where the USB controller
-   operates in a fixed role without role-switch support (based on
-   internal testing).
- - [Patch 0006] Drop eud_disabled_for_host flag and control EUD based on
-   device role entry/exit [Peter]. Allow EUD to be powered on only in
-   device role and defer enablement in other roles until the port
-   switches to device role.
- - Link to v4: https://lore.kernel.org/all/20260501170635.2641748-1-elson.serrao@oss.qualcomm.com/
-
-Changes in v4:
-- [Patch 0001] Restructure the flattened ports representation to a child-node
-  based model.
-  - Preserve the top-level 'ports' property and add per-path child nodes,
-    so that each role-switch path is described using its own OF graph.
-    (Dmitry).
-  - Link to the discussion leading to this design decision:
-    https://lore.kernel.org/all/20260324172916.804229-1-elson.serrao@oss.qualcomm.com/
-- [Patch 0002] Use explicit port names when selecting the active EUD
-  port (Greg)
-- [Patch 0003] Use a scoped iterator when looping over child nodes and
-  drop redundant EUD path validation checks (Konrad). Preserve support
-  for the legacy top-level ports description.
-- [Patch 0004] Register role switch per path and forward the role switch
-  notifications to the USB controller.
-- [Patch 0006]  Add host mode co-ordination based on the role changes as
-  per the new design and drop the custom API that was used to get role
-  notifications.
-- [Patch 0008] Described the UTMI path as a child node with role switch
-  capability.
-- Link to v3: https://lore.kernel.org/all/20260309203337.803986-1-elson.serrao@oss.qualcomm.com/
-
-Changes in RFC v3:
-- Replaced the per-path (eud-path@N) model with a flattened ports
-  representation based on the feedback.
-- Added port@2 and port@3 to support dual-port configurations.
-- Removed the EUD-local 'phys' and 'usb-role-switch' properties since PHY
-  and role-switch information is obtained from walking the OF graph.
-- Updated PHY discovery logic by fetching the PHY from the controller
-  node/fwnode, and exported a new API for the controller to report role
-  changes. The dwc3-qcom driver now uses this API to notify EUD on role
-  transitions.
-- Updated the DTS structure by moving the EUD-to-controller port mapping
-  into the base SoC DTSI, enabling EUD by default, and adjusting all board
-  DTS files accordingly, including adding the usb-role-switch provider
-  link on connector nodes.
-- Link to v2: https://lore.kernel.org/all/20260126233830.2193816-1-elson.serrao@oss.qualcomm.com/
-
-Changes in v2:
-- Improved commit message of patch 0001 and 0003 with historical context
-  on why EUD worked without PHY references on single-path systems.
-  Expanded the usb-role-switch property description in the bindings file.
-- Link to v1: https://lore.kernel.org/all/20260116232106.2234978-1-elson.serrao@oss.qualcomm.com/
----
-
-Elson Serrao (5):
-  usb: misc: qcom_eud: add per-path High-Speed PHY control
-  usb: misc: qcom_eud: add per-path role switch support
-  usb: misc: qcom_eud: improve enable_store API
-  usb: misc: qcom_eud: add role-based EUD control
-  usb: misc: qcom_eud: fix virtual attach/detach event handling
-
  Documentation/ABI/testing/sysfs-driver-eud |   3 +-
- drivers/usb/misc/qcom_eud.c                | 330 +++++++++++++++++++--
- 2 files changed, 304 insertions(+), 29 deletions(-)
+ drivers/usb/misc/qcom_eud.c                | 130 ++++++++++++++++++++-
+ 2 files changed, 131 insertions(+), 2 deletions(-)
 
+diff --git a/Documentation/ABI/testing/sysfs-driver-eud b/Documentation/ABI/testing/sysfs-driver-eud
+index fb927a003596..f20b82b5a38a 100644
+--- a/Documentation/ABI/testing/sysfs-driver-eud
++++ b/Documentation/ABI/testing/sysfs-driver-eud
+@@ -20,7 +20,8 @@ Description:
+ 		  primary   - Primary USB port
+ 		  secondary - Secondary USB port
+ 
+-		Writing any other value returns -EINVAL.
++		Writing any other value returns -EINVAL. Writing a port
++		not supported on the current platform returns -EOPNOTSUPP.
+ 
+ 		The attribute is writable only while EUD is disabled.
+ 		Writing it while EUD is enabled returns -EBUSY. Reading
+diff --git a/drivers/usb/misc/qcom_eud.c b/drivers/usb/misc/qcom_eud.c
+index fde2eeaf6664..ce7469aa21b3 100644
+--- a/drivers/usb/misc/qcom_eud.c
++++ b/drivers/usb/misc/qcom_eud.c
+@@ -12,6 +12,8 @@
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
++#include <linux/of_graph.h>
++#include <linux/phy/phy.h>
+ #include <linux/platform_device.h>
+ #include <linux/slab.h>
+ #include <linux/sysfs.h>
+@@ -41,31 +43,89 @@ static const char * const eud_port_names[] = {
+ 	"secondary",
+ };
+ 
++struct eud_path {
++	struct eud_chip		*chip;
++	struct phy		*phy;
++	u8			num;
++};
++
+ struct eud_chip {
+ 	struct device			*dev;
+ 	struct usb_role_switch		*role_sw;
+ 	void __iomem			*base;
++	struct eud_path			*paths[EUD_MAX_PORTS];
+ 	phys_addr_t			mode_mgr;
+ 	phys_addr_t			tcsr_check;
+ 	unsigned int			int_status;
+ 	int				irq;
+ 	bool				enabled;
+ 	bool				usb_attached;
++	bool				phy_enabled;
+ 	u8				port_idx;
+ };
+ 
++static int eud_phy_enable(struct eud_chip *chip)
++{
++	struct phy *phy;
++	int ret;
++
++	if (chip->phy_enabled)
++		return 0;
++
++	phy = chip->paths[chip->port_idx]->phy;
++
++	ret = phy_init(phy);
++	if (ret) {
++		dev_err(chip->dev, "Failed to initialize USB2 PHY for port %u: %d\n",
++			chip->port_idx, ret);
++		return ret;
++	}
++
++	ret = phy_power_on(phy);
++	if (ret) {
++		dev_err(chip->dev, "Failed to power on USB2 PHY for port %u: %d\n",
++			chip->port_idx, ret);
++		phy_exit(phy);
++		return ret;
++	}
++
++	chip->phy_enabled = true;
++
++	return 0;
++}
++
++static void eud_phy_disable(struct eud_chip *chip)
++{
++	struct phy *phy;
++
++	if (!chip->phy_enabled)
++		return;
++
++	phy = chip->paths[chip->port_idx]->phy;
++
++	phy_power_off(phy);
++	phy_exit(phy);
++	chip->phy_enabled = false;
++}
++
+ static int enable_eud(struct eud_chip *priv)
+ {
+ 	int ret;
+ 
++	ret = eud_phy_enable(priv);
++	if (ret)
++		return ret;
++
+ 	/*
+ 	 * On QCM2290 the boot firmware sets the TCSR check register before
+ 	 * EUD_EN2; without it the mode manager ignores the enable.
+ 	 */
+ 	if (priv->tcsr_check) {
+ 		ret = qcom_scm_io_writel(priv->tcsr_check, 1);
+-		if (ret)
++		if (ret) {
++			eud_phy_disable(priv);
+ 			return ret;
++		}
+ 	}
+ 
+ 	ret = qcom_scm_io_writel(priv->mode_mgr + EUD_REG_EUD_EN2, 1);
+@@ -73,6 +133,7 @@ static int enable_eud(struct eud_chip *priv)
+ 		/* The enable was refused: do not leave the check register set */
+ 		if (priv->tcsr_check)
+ 			qcom_scm_io_writel(priv->tcsr_check, 0);
++		eud_phy_disable(priv);
+ 		return ret;
+ 	}
+ 
+@@ -95,6 +156,8 @@ static int disable_eud(struct eud_chip *priv)
+ 		qcom_scm_io_writel(priv->tcsr_check, 0);
+ 
+ 	writel(0, priv->base + EUD_REG_CSR_EUD_EN);
++	eud_phy_disable(priv);
++
+ 	return 0;
+ }
+ 
+@@ -152,6 +215,10 @@ static ssize_t port_store(struct device *dev, struct device_attribute *attr,
+ 	if (port < 0)
+ 		return port;
+ 
++	/* Check if the corresponding path is available */
++	if (!chip->paths[port])
++		return -EOPNOTSUPP;
++
+ 	/* Port selection must be done before enabling EUD */
+ 	if (chip->enabled)
+ 		return -EBUSY;
+@@ -279,8 +346,54 @@ static int eud_find_tcsr_check(struct eud_chip *chip)
+ 	return 0;
+ }
+ 
++static int eud_init_path(struct eud_chip *chip, struct device_node *np)
++{
++	struct device_node *controller_node;
++	struct eud_path *path;
++	u32 path_num;
++	int ret;
++
++	ret = of_property_read_u32(np, "reg", &path_num);
++	if (ret) {
++		/* Legacy DT uses 'ports' node without 'reg' property; treat as path 0 */
++		if (of_node_name_eq(np, "ports"))
++			path_num = 0;
++		else
++			return dev_err_probe(chip->dev, ret, "unexpected child node '%s'\n",
++					     np->name);
++	}
++
++	if (path_num >= EUD_MAX_PORTS)
++		return dev_err_probe(chip->dev, -EINVAL, "invalid path number: %u (max %d)\n",
++				     path_num, EUD_MAX_PORTS - 1);
++
++	path = devm_kzalloc(chip->dev, sizeof(*path), GFP_KERNEL);
++	if (!path)
++		return -ENOMEM;
++
++	path->chip = chip;
++	path->num = path_num;
++
++	controller_node = of_graph_get_remote_node(np, 0, -1);
++	if (!controller_node)
++		return dev_err_probe(chip->dev, -ENODEV,
++				     "failed to get controller node for path %u\n", path_num);
++
++	path->phy = devm_of_phy_get_by_index(chip->dev, controller_node, 0);
++	of_node_put(controller_node);
++
++	if (IS_ERR(path->phy))
++		return dev_err_probe(chip->dev, PTR_ERR(path->phy),
++				     "failed to get PHY for path %d\n", path_num);
++
++	chip->paths[path_num] = path;
++
++	return 0;
++}
++
+ static int eud_probe(struct platform_device *pdev)
+ {
++	struct device_node *np = pdev->dev.of_node;
+ 	struct eud_chip *chip;
+ 	struct resource *res;
+ 	int ret;
+@@ -313,7 +426,22 @@ static int eud_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
++	for_each_child_of_node_scoped(np, child) {
++		ret = eud_init_path(chip, child);
++		if (ret)
++			return ret;
++	}
++
++	/* Primary path is mandatory. Secondary is optional */
++	if (!chip->paths[0])
++		return dev_err_probe(chip->dev, -ENODEV, "primary path not found\n");
++
+ 	chip->port_idx = readl(chip->base + EUD_REG_PORT_SEL) & EUD_PORT_SEL_MASK;
++	if (!chip->paths[chip->port_idx]) {
++		dev_info(chip->dev, "secondary path not available, falling back to primary\n");
++		chip->port_idx = 0;
++		writel(chip->port_idx, chip->base + EUD_REG_PORT_SEL);
++	}
+ 
+ 	chip->irq = platform_get_irq(pdev, 0);
+ 	if (chip->irq < 0)
 -- 
 2.34.1
 
