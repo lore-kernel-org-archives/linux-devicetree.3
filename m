@@ -1,46 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685191;
-	b=BzY0mhujU2tPaM9dfQNc+eZC0WmvkV+AZU3B7Kh1cQGYNeNf2mbZoeikuXoddzhTwOXG
-	 LHYtY35/5eqTjhdau8OlkjgxkIcItw29G6WtVvgWqUcrhti9GLhVvZ/sj/L7RMRh3lDKh
-	 2MEmsQADznIxWbvFBy/4aEhUwfeEKxmql3vd9h11MWy0TUmX9qCKVt+p1Bpxa6MnLEuFD
-	 kU9aYQh24v2VqFVXB7rFlGBhgHNietWIurbX+aOUW5zgTbOYCnEacf8vqwHg2YuULK3Gy
-	 e4/VMc5XCBpGQ+PiA0W7TQOaxOPVhqGuvSzRcnW4xuWywiUAevvkzWGH/hrq/CRBKvQ==
+	t=1796685546;
+	b=LPTFpezTVAWDHTqnbEQ8J99ds1XbVraRU6KWMbJBRpBe471/01Qxjo+tqvAyv3sd2lwB
+	 t1ze9K5bShW2/zV34LNCjmqignCs5irnuwukhVWwaq74LbitmE9/LmQgoi4GbqmKyZLtO
+	 5sTRjRVDBpu73Q6aGmHrucez+UVSwldrtvxIH2vdC9d/Bij3rE7pds7DlmgS4aPIjNlJr
+	 pycmiQfZiS92qWU9ryIoGH8tvJOBVusR5MNplEDsQlK+XVzSyLFK9bjLhuEK4x5Ag5sjZ
+	 uNRRjWljLsJ+HcwdUwtGAwZ7ePlvyZlH4d5bvnrA65WSadGTNLKor86fW8xWubdOspQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685191;
-	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=ksxkAL8T8fC6acXa/G7ZW7cs/TsvaOYX+ir1wyeSqxA=;
-	b=AGBg55ek7uwdM2OAbxRxd9XdX+CT+cV4XYPcWndXj9hVxhh3JqhFOQlM0A/KiaELsbdu
-	 o2Vsn5uSYlxjmb6w7iyJ3eYv19dexR4OcGshlSwSCcRAf/02sekLuFf/68j0s9TpoiKFL
-	 61MoPgPjVJRJM2WL0xJ+/xqjJJtZdNY+Z1PuSzZMJHpzUbNrKcGa2/W0VvRGRXE89HF1o
-	 Zp0KlKQ7nswUtmpFHh2Pw5pqR37G8xqGdQU9fKdTmlimP7sBuArIA3RrS4tyi82m7Sf0Y
-	 pqPGpZhPYwEVg39j+YeKMAfrGpVER0uRgNNbJJLI7NEI3HUaWzP+g1/dyhnnNmJnWow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685546;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UePeS4IexUoz2JaDhsgkQmLyN8MwCHHRkZkv7BJXink=;
+	b=jR45gHxmmzu1Q89Z/ozGSjpcfuo4KhvrOv2oPlAYfVQqxmP1Exwb0l6Vf2IW+L2uEX0c
+	 v3pX06zR3ixEn7vBXdMIIAAPbVX7cN1yyfHD4HCvzr7dbtdwEMfQHidUKHeQ6aNRWgtoM
+	 ID4yQgw5ttya1gZiS1jeH04GuBq4+83gZf/vViHAcITwmU0qMItRdM4BDdtAMZ+ccyy7Z
+	 DkzIIUu4SrJDe7c9AHlS/Q7yNLYrIAnk1Ri1fvnRoxF9Nw5AjHrxRcaE4Ti+8KRePCiXk
+	 xJRgxb1n+4naxuixKwnk5IZdLZcSigDCCTec5/DY/N1cYaMmjilz0wAcDmfmIsIgPiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CnqkOv63;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7040606A31D;
-	Mon,  7 Dec 2026 23:13:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B31F1F0093B;
-	Mon,  7 Dec 2026 23:13:11 +0000 (UTC)
-Received: by venus (Postfix, from userid 1000)
-	id 36603182201; Tue, 08 Dec 2026 00:13:09 +0100 (CET)
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: linux-rockchip@lists.infradead.org, 
- Chris Morgan <macroalpha82@gmail.com>
-Cc: devicetree@vger.kernel.org, shawn.lin@rock-chips.com, 
- linux-pm@vger.kernel.org, heiko@sntech.de, conor+dt@kernel.org, 
- krzk+dt@kernel.org, robh@kernel.org, sre@kernel.org, t.schramm@manjaro.org, 
- xsf@rock-chips.com, Chris Morgan <macromorgan@hotmail.com>
-In-Reply-To: <20261207175202.3423121-1-macroalpha82@gmail.com>
-References: <20261207175202.3423121-1-macroalpha82@gmail.com>
-Subject: Re: (subset) [PATCH V6 0/3] Add Cellwise CW2217
-Message-Id: <179668518919.12445.5000556108592317706.b4-ty@b4>
-Date: Tue, 08 Dec 2026 00:13:09 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA81606A333;
+	Mon,  7 Dec 2026 23:19:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CnqkOv63
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84F4B1F00A06;
+	Mon,  7 Dec 2026 23:19:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796685545;
+	bh=UePeS4IexUoz2JaDhsgkQmLyN8MwCHHRkZkv7BJXink=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=CnqkOv63hkOuDYwRkf6MXI3eteOtKDcDQeQ8dJu4gFktMwjKWsn5BOdUob/ScSp+3
+	 Op5RiP/tRwr9OjRRw51jpS0TzBh0c1NM4sbOgCciORYsfW9bNOIrGct1Xhm9hhk2Cp
+	 Tq6Ai0fB3vwsYbjRrIiug/Dx4saWowAkg4bkDpKLY7YELsXpkN3jz7Ls5PazZ/nX8o
+	 xKJOGKlcwUR5Vjq90SJPBXOdKyQErlzJ/0rwybdb+9wqI8HvdgxeFPeeeUAEE6fwsd
+	 Og0sePTmkb8KrD8U/m1QGdZL34CQAOcghTaOFYeLGdZu+ClNcWRM6p9x67HVKr2ErG
+	 nXa7F8jRqKiyA==
+From: Bjorn Andersson <andersson@kernel.org>
+To: konradybcio@kernel.org,
+	Joonhoe Kim <26rote@gmail.com>
+Cc: suzuki.poulose@arm.com,
+	mike.leach@arm.com,
+	james.clark@linaro.org,
+	leo.yan@arm.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	jinlong.mao@oss.qualcomm.com,
+	tao.zhang@oss.qualcomm.com,
+	jie.gan@oss.qualcomm.com,
+	jingyi.wang@oss.qualcomm.com,
+	abelvesa@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] arm64: dts: qcom: kaanapali: Mark the DCC TPDM as failed
+Date: Mon,  7 Dec 2026 17:18:41 -0600
+Message-ID: <179668553333.339392.17225658739919980028.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204202341.1456-1-26rote@gmail.com>
+References: <20261204202341.1456-1-26rote@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,29 +76,27 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
 
-On Mon, 07 Dec 2026 11:51:59 -0600, Chris Morgan wrote:
-> From: Chris Morgan <macromorgan@hotmail.com>
+On Sat, 05 Dec 2026 05:23:41 +0900, Joonhoe Kim wrote:
+> On the Lenovo Y700 Gen 5 (TB323FU) with recent firmware, reading the
+> CoreSight ID registers of the DCC TPDM at 0x10003000 hangs the bus. The
+> AMBA bus reads them to match a driver, so the boot stops there and the
+> watchdog resets the board. Older firmware on the same device allows the
+> read and returns 0x001f0e04.
 > 
-> Add the Cellwise CW2217 battery gauge driver. This driver is based on
-> the sources used for Rockchip's Board Support package [1] but has
-> been updated to use the regmap API and devm helpers.
-> 
-> [1] https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/power/supply/cw221x_battery.c
+> Set status = "fail", as shikra.dtsi does for its DCC TPDM, so no AMBA
+> device is created for it. Boards whose firmware allows the access can
+> set it to "okay".
 > 
 > [...]
 
 Applied, thanks!
 
-[1/3] dt-bindings: power: cw2015: add cw2215, cw2217, and cw2218
-      commit: c30ebaae5d05cbe7ff9ed7d0f3159220363fc2a8
-[2/3] power: supply: cw2217: Add support for Cellwise cw2217
-      commit: 0573359ca7a313cfe272982d817e128af914aac5
+[1/1] arm64: dts: qcom: kaanapali: Mark the DCC TPDM as failed
+      commit: 6e58db6893b4625ed360e79c9d05c69a40a5561f
 
 Best regards,
 -- 
-Sebastian Reichel <sebastian.reichel@collabora.com>
-
+Bjorn Andersson <andersson@kernel.org>
