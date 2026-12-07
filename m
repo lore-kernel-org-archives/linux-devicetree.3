@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796617189;
-	b=GebaqoAMFdrH01x6VuEQi77dygjG7CzjNtHODhO83MoGNxMVCjs5Ab4oAJS8ZggYj+MX
-	 SKfqGwgnF7doWcFb3iEz+UGb0RvY0HnTsv7TY9kXBI85kgx9ou5oxk10zNuLzicDUNp/H
-	 XnH1ltqaAAi1seuBxWsIA5rHrbCI61IJ4lzbNuV568GUhJDsazcYbCT4sQrQSrwCj/kXH
-	 HYs7Dafj9j8xUBnivMwi4SU1mvfHq/7f9v2L68s//Am4M1TR2WFQ6jZP7IiLV5j+NwaXQ
-	 FfoDVXFLTLhkhOjf7krdmP4aua1GjweZZSM9zLTL5YTuf91OwRXuzDLkwrKKij22UWg==
+	t=1796617226;
+	b=dN0iuzgSdULIsCQe4iUccWK/H62PLiqMHBWd9pC+cJJPdichW4OpXXXERgH3EkXlzFto
+	 JdSYtIKbKeJqKCFBxiS8FhoWw27xIncc9XygxM1rwxQYRysFeilLpG1PPeQl+V49xP/2T
+	 FHrI97R3/fcalbgk14bTYpQ1NliqqCgJbmbQlqLiGG7oP0yoMAHK8h3sWr2Xu/XLSBEpf
+	 CG5VCIp+oECHEj7EltMA8ZKhZwJVhiDxsjSAj0IUX2095F3Y2gX7H3FJZjZBByxoqonb4
+	 w18HeFaN4GE/vviawUa7r1hCky2byuXPKpoohBH9eGdzjo9RxW+wDFtfhlzCWtgIxlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617226;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=M8gOs3IGgEbdSd6sbt83p3ifNYHeNA36SWnjR46x7kE=;
-	b=cHkD2VH5IlIpsciq0rSqpCXIX4EN3JXjs6iC9Go6wlVUORfj2V/Rvo00myxSA6BAANBm
-	 bssSTfjbRHaedQ14sCFej4HusPRyTForZ7Xp2k+JatAHu5zQEZTMHxyT1Ft1DyPn/iu7p
-	 242i4f8zM6su3/G8pI8e311VxNaxQRKsumdY2VFcynAFJgh1/juSYE0/ms/vneJCCzZHI
-	 0oYtsGKt4dwRq9eelasE727o80IeVSsyTFKIMPuTxoli8Z6BfF0zPEGXTyLQKv7lT9ZAb
-	 n9Be9sod9jKjhEDAo3aTCEWgxaBpI61Bikff1oRGPkVIkEpnDoYiuayKs6O50SI2gwQ==
+	bh=TwImBMte2AwEnhcj7cpIIVap60/5f/golgKGIquFtlg=;
+	b=kzg8bluKTyZnMCe/jLt1dsyw7AqnObvtRbQADkdNqwV9tsIDpsbWOrB3xeXJ/PthqwzO
+	 LIbJpRNpmovdhJI5GAhPPjAZyETsWI95LiuZkfwMdK57MWwXwXWmDm0BXkJIGN5ts6rpf
+	 9Obkq3BLZMrI1DcYFhdcK5VwZ6ytrftlG6BT2ntzCEvNkXpTPbgFxNBn7RsuWOW40aowW
+	 Pa+cqF6o5sX/hAQxENEzHlXJNZZcNxtVvTO/CLYPb6le9BUaaIkM/x7Z16q4+M8M+BjoB
+	 pWWs8Y5ZPkZXBF/jNWfEKq2q++0++QqYcdZBuIoh6HynO5rUW/+umx2Zzz6h6g4phrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nCKDHY7/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="D/qfya4e";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 730E6606A31D;
-	Mon,  7 Dec 2026 04:19:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F57C606A31F;
+	Mon,  7 Dec 2026 04:20:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCKDHY7/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21E221F00936;
-	Mon,  7 Dec 2026 04:19:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D/qfya4e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2492C1F00A07;
+	Mon,  7 Dec 2026 04:20:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796617189;
-	bh=M8gOs3IGgEbdSd6sbt83p3ifNYHeNA36SWnjR46x7kE=;
+	s=k20260515; t=1796617226;
+	bh=TwImBMte2AwEnhcj7cpIIVap60/5f/golgKGIquFtlg=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=nCKDHY7/E7NiBSfud+Rm8huaiQslA/rzjaq+zWaBmuGvEfMbYQDwrP4WMTEdfxWg0
-	 QR5KnXc2U4dE6wXs6dHR36BtBqclwf4r/7hqHlMhcM9Qgx5xIk6jt3JHNE1o0a/a+V
-	 PtjSbW1o8veHjf6Gb7SUT/t0X1uNUV2J0IfvUP+C9MKvwQ4bhpQY+xx8hsvSZ9b565
-	 PhueD6TNRsXRhl5Ar8Dhl9whfoEx8HAXaGUNo0obLZtZ/xdBqUgzkqVmAX2blpkGID
-	 Y1oD4B2gnbQD/A/rqeREwnycWnf2AGwZ7lbSrbFGbm7li3l0fN/n67TLb65fVdvQbm
-	 2XEBnRyns9ndQ==
+	b=D/qfya4e2UhyumlTnJi/VeCx44L8jQ8KHFFSpYixdyBAVORJWDv0dCSWe1DU1OyaM
+	 YuQ6KEZdC4w2LwcVCtUAD+UoASOqccc2SosUxA6G7LRATNwH/9pcJZO5NPmbm2pUoc
+	 VOjoHWTWICmYhV53HNVtD1tKEQdavzjRMUOfJ/pJ1IqG/Lm85MpvXOzYLT1n96Wm04
+	 DUj1JjGI8YRIEeciJZkGEyi88Eg9w36EWEtl438hZSgUXljNFMpEeejQ5b+CMGeAVd
+	 BGkF72AgMmFWbwM/PFAmj49okprVM5DJwrDG9AHrITn137msbL9CJmHKS1wGEJst0V
+	 HCxJB3VNFfb7A==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,34 +51,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 1/3] dt-bindings: sram: document qcom,sc8180x-imem
+Subject: Re: [PATCH 1/3] dt-bindings: watchdog: samsung-wdt: Add Exynos7885
  compatible
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Robert Ijtsma <robertijtsma@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Abel Vesa <abelvesa@kernel.org>, Alex Elder <elder@kernel.org>, 
- devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261206-sc8180x-dts-ipa-v4-1-ec706490b5bc@gmail.com>
-References: <20261206-sc8180x-dts-ipa-v4-0-ec706490b5bc@gmail.com>
- <20261206-sc8180x-dts-ipa-v4-1-ec706490b5bc@gmail.com>
-Date: Mon, 07 Dec 2026 05:19:45 +0100
-Message-Id: <179661718527.531324.10227866275206483240.b4-reply@b4>
+To: Paul Menzel <pmenzel@molgen.mpg.de>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ David Virag <virag.david003@gmail.com>, 
+ Umer Uddin <umer.uddin@mentallysanemainliners.org>, 
+ linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
+In-Reply-To: <20261204174814.453359-2-pmenzel@molgen.mpg.de>
+References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+ <20261204174814.453359-2-pmenzel@molgen.mpg.de>
+Date: Mon, 07 Dec 2026 05:20:22 +0100
+Message-Id: <179661722233.531324.3663015382574465610.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-06 20:30 +0100, Robert Ijtsma wrote:
-> Document the compatible string for the on-chip SRAM (IMEM) region on
-> Qualcomm SC8180X SoCs under the generic mmio-sram binding.
+On 2026-12-04 18:48 +0100, Paul Menzel wrote:
+> Document the watchdog of the Exynos7885 SoC. It has a bus clock and a
+> separate source clock (OSCCLK) for the counter, and there is a single
+> instance, whose reset is masked through the PMU. So, like the
+> Exynos5515, it needs samsung,syscon-phandle but no samsung,cluster-index.
 > 
-> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+> It is not compatible with samsung,exynos7-wdt: the PMU bits differ (24
+> instead of 23), and it has the second clock.
+> 
+> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 > ---
->  Documentation/devicetree/bindings/sram/sram.yaml | 1 +
->  1 file changed, 1 insertion(+)
+> 
+> Notes:
+>     Prepared with Claude Code (claude-opus-5-5): vendor source lookup, the change, the commit message, the schema checks and the test runs on the SM-T510.
+> 
+>  Documentation/devicetree/bindings/watchdog/samsung-wdt.yaml | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+>
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Comments from Sashiko.
 
 Best regards,
 Krzysztof
