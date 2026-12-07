@@ -1,80 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661590;
-	b=tjmKRCWKacQ6HS3ZxxDv+0/H/AH/2E3/dfoCDvMxK+px0EMZX/F/z7IJeB2yKHS3Xot/
-	 o8ClvUESQvI2i+dfYz2X5+PIcY958uJ/G62kWMUM9R7ntaMx6d2OyaayZRiJXJNmWbG34
-	 FG42wsHfWcXgbQz7kkRYvPosFvzDp6wxbQhzS0cYtV1ji7a15h+X2qUfEWsWthHunJgI8
-	 Nc4o+5jL0rN1wWBhaMvyND/BZI1xSzILxFdF0LQhW6MTObe8ZTtg+V1bEjpttqrY6/JUL
-	 WT6F9UfMmmPW7JnyLJMQ+y9p0Dwanljs5eH5DGl693zbilqEKqlBKgujLnHvMgWJvVQ==
+	t=1796661685;
+	b=uCoOKK/+h0Yq5fXFeyaXubcBksMjBi097Nm7edB59UtrxAlZ1xJi6VLpm5NY115U7DQ8
+	 yOttf5a8u9S52DSSKRlUVVwYRf1XaUbgHiI6jOOzp/b5Y8HSnv3vtIbdx5YGgCs+ejybV
+	 LpULIRY6L4/zr59oNcagtf0MnFX1ups1UI0oj/JGm2uigOTlrIj7TBHj93jcX+KtQyYy+
+	 Aus8vbyTcbtN7ODIp8VzVoejhpbyQbJlC/1EdZULyC0lj22dlBTFHALTxkH/9ropXgquj
+	 f0SLAeOLdFfqny2SRmHzEA4lqMtNPPxj1XRhcB4MqyULkdbQ30vlSdfUZu2nMw1SgUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661590;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=v8eHrDDf5ovegopzCW/sYPBlOfa0azWm5gN0aBJRlpg=;
-	b=w5sM/clxpVF/eUv4FXz+RX0Jids55HWhnGMd5YsETON6e9Iye9bRQRUUcD1xDFdW2Byp
-	 RnbAiaoes7h2Me8C8Lv1768ijylalQjXap0wGmKMVm6fLRbBFOfs2E7a9A2VvpbaIB3RL
-	 kWe3wy3lfkYSo6pvku28cCBffoadLSZQB1mQfNS12Y2QpxQm9C/y4A6jExudpd2MQ5Di8
-	 tM9Wq2TB2yH3rS0EVbccI9WpTmu6eYIkAtLSXVnl14x6GwM85EU/NaD+DLnCCnN3ZE0FP
-	 4T7/czEeLWDNQt3X7NVIkQGLQSRJyPP9C1k+ySOmk5p9wkcpsPy7NnNLNyLGybbM0TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661685;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=RG1lD61q/ONbLpbBa9DwPh8qLS9kIWJm+NNafkj/UP4=;
+	b=tABMeZ3SE/PUZGpqXqC4VkKbUgf6LG7eZ60Qg2J6d/MA81xuZJQs51pxWcXjBtgr5ty0
+	 np2Ypc0i2UFa2L9E14QoGKTuOFUxikbPKor7fc37t/FaDw8H4vrCuZE22r7PLCeDiBflq
+	 4IjViuIsSRr7Lq8HOFEFFw791DPsbgFADtV7UdMLqp91t7PfhMO32flse2FJyHXREM1K7
+	 H63LEwPQCiql+F0wGEFWYjwv288bq4LwufPHXNik6tUmUFZ/2JzHUpVRdVlMQBeLzCzhu
+	 412+4GI+//fU7naG3owZtSnDjR/hRgYmozuPfaViTbrFmsUdPG3wblMYOCMlf4WOGHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wsi2+Xs8;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AXmDT8Q8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F23DB606A31D;
-	Mon,  7 Dec 2026 16:39:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F23DB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5675D606A31D;
+	Mon,  7 Dec 2026 16:41:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wsi2+Xs8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796661590; x=1828197590;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Wr+XsFweL8g9zhhj/BvA00F8hNADxiiyKaic+t/Bx1g=;
-  b=Wsi2+Xs8MMYm5GR6NIGSbDVh+eO+kTh3ES2FIr/N1vAkJ2leolsnp7kP
-   JD4fCRCmaCWYFXcNdTgt5E156PDIpZtHacDdoume82YLmJB7XJhIsR60G
-   AZ3lTTxdL/F38wsZOnr9zoYjzYy4VDv4/G6xW/Qma6Wd02I1ND8E+oEi5
-   5moHfrPoZicXf5ew+jjbM7nqjUFzdSUeTT53MEmS23u9ja5xhf6SAai0B
-   OIWssnT+P/GJHxu4USbPzWXaxF4FhCzUy5vuoe0N7dCBuULHdfJHhYzpj
-   CeX0YVRlwwh7hKhTlXKFMBXeVHbRUlAYtoPwYDWsUGjCm5wWpMcLb2Lml
-   w==;
-X-CSE-ConnectionGUID: ZAjg7USkRv2PnjQAMK6YGA==
-X-CSE-MsgGUID: 9jEHbNmKQsekcKJA0zmPjA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="332947"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="332947"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:39:50 -0800
-X-CSE-ConnectionGUID: yYjbwijpQDmraq7gPdWgHA==
-X-CSE-MsgGUID: oCErvP+2QY+hus+LoIVDWg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14629115"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:39:47 -0800
-Date: Mon, 7 Dec 2026 18:39:44 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: aurelie.fontaine@tdk.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AXmDT8Q8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CB6C1F00A11;
+	Mon,  7 Dec 2026 16:41:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796661684;
+	bh=RG1lD61q/ONbLpbBa9DwPh8qLS9kIWJm+NNafkj/UP4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AXmDT8Q8goUHMI+O5G3WquV2GBi+NOITVlibMvvBpnIDMQ8QyqXewxARNM1zYEykS
+	 UbWoZ3pRvUm6uctfcaSF3htoGZZCvPt7ENUpoFtlzn3CjA8OlKBM8EGA9TVqX2cptZ
+	 d7zStspSeBqSxoZhT7aXyN2tiD3XjdeSY4/ZOn4ol6lmPBcSV8YeRZI/wcPTeVgFQu
+	 dKTqisXSRwqjZXl020qixo3FxK73Y9FAxJLOYyGlZiApeeeRJGqAAKV25T57XXELf3
+	 GQ6suFaf1PP/wgfSAf0fMaWUfP6EDkAR20zcghqv/B8GmtJw4KPTSEgW17zAXHCwRe
+	 ldDOk+TtTV3ng==
+Date: Mon, 7 Dec 2026 16:41:19 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Andre Przywara <andre.przywara@arm.com>
+Cc: Lee Jones <lee@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+	linux-sunxi@lists.linux.dev, Sashiko <sashiko-bot@kernel.org>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Hans de Goede <hansg@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/6] iio: magnetometer: add ICT-1531x driver
-Message-ID: <axbhUEXpEiVKZxXW@ashevche-desk.local>
-References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
- <20261207-iio-mag-ict1531x-v1-2-e64942d73e49@tdk.com>
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>
+Subject: Re: [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC support
+Message-ID: <3b034607-4710-466f-8d38-de4c9068cfd1@sirena.org.uk>
+References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
+ <b3bdec98-95ab-47cb-a42a-c9850c41be81@arm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,33 +65,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="T29BdvynZcNi8NTM"
+Content-Disposition: inline
+In-Reply-To: <b3bdec98-95ab-47cb-a42a-c9850c41be81@arm.com>
+X-Cookie: Mother Earth is not flat!
+
+
+--T29BdvynZcNi8NTM
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207-iio-mag-ict1531x-v1-2-e64942d73e49@tdk.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 07, 2026 at 03:17:10PM +0100, Aurelie Fontaine via B4 Relay wrote:
-> 
-> Add support for the TDK Invensense ICT-15312 and ICT15318 3-axis
-> magnetometers, connected over I2C. The driver exposes the raw
-> magnetic field readings through the IIO sysfs interface.
+On Mon, Dec 07, 2026 at 05:20:23PM +0100, Andre Przywara wrote:
+> Hi Lee, broonie,
 
-...
+> On 11/27/26 11:37, Jerome Brunet wrote:
+> > This patch series adds support for the X-Powers AXP318W PMIC, which is
+> > used recently on new boards with Allwinner SoCs (the A733).
 
-> + * Copyright (C) 2024 InvenSense, Inc.
+> Is there any chance you could take this series and put it in next?
+> If I understand correctly, you were fine with it, there was just a conflict,
+> which Jerome fixed by rebasing on -rc2?
 
-Yeah, this driver should have 2027 most likely and hence it's obvious why it
-has tons of outdated style that we established for the last couple of years in
-IIO.
+It's a MFD series.
 
-I even *not* going to review details, just recommend you to summarize the issues
-that were pointed out for the last half a year in linux-iio@ mailing list and
-act accordingly. Even on a very shallow glance there are many that needs to be
-adjusted to the style we use.
+--T29BdvynZcNi8NTM
+Content-Type: application/pgp-signature; name="signature.asc"
 
--- 
-With Best Regards,
-Andy Shevchenko
+-----BEGIN PGP SIGNATURE-----
 
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsW4a4ACgkQJNaLcl1U
+h9DZ6wf/YIih5GPZBJeUz+1LAXh3eI14PT3NT5cC4twUgdhK8DUPQmfSAPy2BJQI
+Oi8Pjn2B2GuHg6rt/SbQElE79OMbEHVlUImngfaUcWI0q3plnoiO2sH46sNuo26O
+K7NrOzasenI6YTt5nAJ0NEZ+MwYI859yiXoyi0FNizTADcpIlmXMWGF10zzo4ggi
+7yoHNyds3Bijv7KczgBeWdY3+cmXnyx7BGZr7gecvL/Kj+IZ9YyJcDIbHyFzxd6R
+vbwcqg6K1yEDNl02xY2C3yL7rsEUc6o50Rx5hh5lLq1jVs8fLU34da+T134/Fbxq
+nImxDWUCIA64/9IX9vujcNZUUvPmwA==
+=cqni
+-----END PGP SIGNATURE-----
 
+--T29BdvynZcNi8NTM--
