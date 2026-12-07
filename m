@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648088;
-	b=qS+NngtBNDhDyPA9y4tsPYt0K8NM90kkp0D2ytCOhPQF0puB+EpOX2KwM7STsTmXjLsg
-	 /i2YTsimphHNcj5uglUFxED+dJsljNF/nFI2Ehn2yyLGJgDPvn2psCzrvLFTw4GCjIOBH
-	 MknjPb5mQcmuU0mF0UknhLt5jTvekiUYCKBCaSLVSHNov9K4+4YsmLRzni2HsiZaIZaQE
-	 RTM0iWAs/kdecJVl5Nk/BO7+XM8DlFjkD+vXs6W2XTyFCBbLReFeOXGnKkzkRcwxW4oDv
-	 ZJbGYowiCfXVK67HmmhSrNyDW2v+p6p2IADRgU8IuLsQsgLlxEJK07TjiF6G4k+R/bQ==
+	t=1796648102;
+	b=45lN2riK/H96USMEKH/rQyVcuRjrsTtIIVcqVNK30RlA4ukkpzdSOij+CcVDCxQ/IPI9
+	 iQyoTJKEBEeNzX0tGPXMnDn1L8U3lcY6FC0v/BpZZ2683yNEwZAQ+Eu57IEehdy/UGU4u
+	 3XQ5LG/8yyyicjM2KA/9AiT6FvvivcewOFCbj8EyHQaaejMWCNjmUiu6JQKGzLPWzp0jh
+	 1ddp42wHEuPA49925MMIFGiDtIjn/HD6he8dXP4N1dUs7vbK7wU4aAaytFB5G/50Ob1X4
+	 HbhVpsEE61NXsjd0jpDT8DMkqCxyBqyfiWMWBoAsw+Y6wYf6EtmaokNnoPGpZxbi4LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648088;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7I2pujMOtIMHp5HVvjZM6cYS/b5uv3C67Smd/CPA5jU=;
-	b=Up8OWqd6Iuv87uTEDN6wtEEjd0FhOvLpAGX/8V6LAgE8fOH71JdFpupCAaTh2wMYmH6q
-	 MG/humkeSZBEA1FvN9Jb0ii72Zpo6JFWScnS4tc0n0Tp+FmP1DTba6/mgNn95cf/4CUA4
-	 yGO0zFjZNi++od92d5080/Z5CoZ1efJ3jHbcGkX+pua55KiH3cE2Qa2tEOvhYtqcc1EdH
-	 OkPaJ4s2RZ/1c3Z1+QhELcqHGCG6WH9vvJ5KdEQlKFxWIltXz3lA5AUyl94e1xiG0BeUB
-	 mQaIYhpTllzdUKRGA8ogWQmUlbbhCU+eEOl1FdZIufQ6xtgVqyvVlraea5zsH7Cs0Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648102;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kRVcTTPsMnO1TYt3OzJJXDSPL7tk7Jies9z3Ti3kews=;
+	b=XQjsdpynsk8vfJZ1vjlaKGIEoBhjTSuQbJwDgRiQf7/tPO4LTU4daoXf78m4iwggbvYt
+	 n/cuuDRDK0xYTiiboF6sQ88ogQ8gS25AV8Nh4BPTg2Kf8CN8c6TRHnjMMyD+/I1HACEnQ
+	 x4CaJd5ppbNcwAINwesEMqgGgJJj5f+Hos/gzidGEeyikiljIsFXJMrLSokfx8s8gwal6
+	 3kcsdNC02GAceJUFdJpEqkGgX43AlsSEG44A7SEu8DvLD76zVnPkZm7GOonPsr84mVF6c
+	 zqCUc85XEqg7HKbmC50ci4XObSJrlLKJ/PvCgMMws0w9oFRDuND2gP7PzTec5igQ5DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Oy/tPrnc";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADdChsUq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AD89606A31D;
-	Mon,  7 Dec 2026 12:54:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57951606A31D;
+	Mon,  7 Dec 2026 12:55:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oy/tPrnc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80BB61F00A12;
-	Mon,  7 Dec 2026 12:54:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADdChsUq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2C0A1F00A10;
+	Mon,  7 Dec 2026 12:55:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648088;
-	bh=7I2pujMOtIMHp5HVvjZM6cYS/b5uv3C67Smd/CPA5jU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Oy/tPrncVBWbG7Y3WKbr7bu0b4XD57xzZekJwjjh1q1FUJBSldrCoYi2vFOC4AV5U
-	 rNySCO8L6t6/OpkHc+a0GbqBDix3/5QfSLFLf/GnMEY0AZogG5d5Ubg/FXGKO5BJKs
-	 J85iU5rrbpiVjHULWA1I3PukrUOBKIxYOmsz9SWRQae+CWLQ9MiSfK6ROsxV3wtuah
-	 vdMAuaBxbZ/iIoJSr1WrewWLCYD2Soa6YCZBR72cgAvtVrl9vsna12GHoTdMozSJfE
-	 jf4kR4oJ+Gs1BLkDBAc2JWBx1Wbvm3Kvv12wYZIkgtylHMvSCGcFGDuz6Igxl6ambl
-	 IMVIjUO3/iXag==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, 
- Vincenzo Frascino <vincenzo.frascino@arm.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Michal Simek <michal.simek@amd.com>, 
- Dhanunjanrao Katta <katta.dhanunjanrao@amd.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- naveen.gaddipati@amd.com, git@amd.com
-In-Reply-To: <20261130071020.2144873-1-katta.dhanunjanrao@amd.com>
-References: <20261130071020.2144873-1-katta.dhanunjanrao@amd.com>
-Subject: Re: [PATCH v2 0/6] ASoC: xlnx: update audio formatter support
-Message-Id: <179640923340.164407.15561516038239678505.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:33:53 +0000
+	s=k20260515; t=1796648102;
+	bh=kRVcTTPsMnO1TYt3OzJJXDSPL7tk7Jies9z3Ti3kews=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ADdChsUqiTTPWg24x/v4cAL5ka44SIHvIX7heA0BeOdmUATzs6YjFu2gbGDWdvF5t
+	 oxnKUumulIRzlwsjKvo0HsoPa+W4SOyH6p5SzvcjLeviauJEj8kY0jbgcWwu7JG9pZ
+	 M2C68O7Avd2jkhf6V1whi5lOdmyRm5yqQVhl1OliIKq0OhprLM47x4KNWpsGTK3ExG
+	 FHmbEd2lsGh09FXGSG6NaxNLzLJyV9CLz6N2BbFwkqzi5SgLd78XPEvVqLd3ThFaZS
+	 v8E44QtjdMWYREFPELojzaMlTfrAC6PbThz19Bi50Z29ns0whuEyDj7jNATrRJ1DAK
+	 ATKTx7Ge/efZw==
+Date: Mon, 7 Dec 2026 06:55:00 -0600
+From: Rob Herring <robh@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Binbin Zhou <zhoubinbin@loongson.cn>, devicetree@vger.kernel.org,
+	conor+dt@kernel.org
+Subject: Re: [PATCH v10 6/7] dt-bindings: thermal: loongson,ls2k-thermal: Add
+ compatible for Loongson-2K0300
+Message-ID: <20261207125500.GA3237704-robh@kernel.org>
+References: <cover.1796630519.git.zhoubinbin@loongson.cn>
+ <2bcffb888b90074b7202115a3aa078216f1388de.1796630519.git.zhoubinbin@loongson.cn>
+ <sashiko-outbox-253561@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,64 +59,19 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2027; i=broonie@kernel.org;
- h=from:subject:message-id; bh=oA2VrmgSrXcqJUhhwrZyIXJRT9PuXByMJIf9UXDw6Q0=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1ky2+JfxLaWgaKvnYcvf3MLibyvEk1t4d089Lxtc+
- 611xRHJjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEykz5SR4airdd1q01lhXYof
- 9119rxTBNfH9Dbl1ipenN37tCWdqXcnwP+UI//EnDawbLD6nxrrpRRtc8rE7t/na5zYRi2dKE+o
- fcwEA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-253561@kernel.org>
 
-On Mon, 30 Nov 2026 12:40:14 +0530, Dhanunjanrao Katta wrote:
-> ASoC: xlnx: update audio formatter support
-> 
-> This series updates the Xilinx audio formatter driver and bindings.
-> 
-> It adds the AXI4-Stream clocks, enables the required clocks in the
-> driver, takes the DMA address width from the device tree, and adds
-> support for up to eight channels.
-> 
-> [...]
+On Mon, Dec 07, 2026 at 08:25:44AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] dt-bindings: thermal: loongson,ls2k-thermal: 3-space indent in
+>   example
+> - [Low] dt-bindings: thermal: loongson,ls2k-thermal: wrong property
+>   order in example
+> --
 
-Applied to
+Please fix these.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
-
-Thanks!
-
-[1/6] ASoC: dt-bindings: xlnx,audio-formatter: move allOf to the bottom
-      https://git.kernel.org/broonie/sound/c/5cd76f2e304a
-[2/6] ASoC: dt-bindings: xlnx,audio-formatter: add the AXI4-Stream clocks
-      https://git.kernel.org/broonie/sound/c/6fd68981ecbc
-[3/6] ASoC: dt-bindings: xlnx,audio-formatter: add xlnx,addrwidth
-      https://git.kernel.org/broonie/sound/c/43ea69e5eb27
-[4/6] ASoC: xlnx: formatter: get the stream and audio clocks
-      https://git.kernel.org/broonie/sound/c/441913a93646
-[5/6] ASoC: xlnx: formatter: set the DMA mask from xlnx,addrwidth
-      https://git.kernel.org/broonie/sound/c/c08293505965
-[6/6] ASoC: xlnx: formatter: advertise up to eight channels
-      https://git.kernel.org/broonie/sound/c/6cfd4e521f07
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+Rob
