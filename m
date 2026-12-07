@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796617226;
-	b=dN0iuzgSdULIsCQe4iUccWK/H62PLiqMHBWd9pC+cJJPdichW4OpXXXERgH3EkXlzFto
-	 JdSYtIKbKeJqKCFBxiS8FhoWw27xIncc9XygxM1rwxQYRysFeilLpG1PPeQl+V49xP/2T
-	 FHrI97R3/fcalbgk14bTYpQ1NliqqCgJbmbQlqLiGG7oP0yoMAHK8h3sWr2Xu/XLSBEpf
-	 CG5VCIp+oECHEj7EltMA8ZKhZwJVhiDxsjSAj0IUX2095F3Y2gX7H3FJZjZBByxoqonb4
-	 w18HeFaN4GE/vviawUa7r1hCky2byuXPKpoohBH9eGdzjo9RxW+wDFtfhlzCWtgIxlQ==
+	t=1796617289;
+	b=ZRfRDhMyWAwIMO1J77VweWxx/jL7CiWZsfusL3UctXfzS41yk/SNrjc7Edn14l3RXEed
+	 hwtZPqjUwTXgMGrjHgtg43sRCM+22g+XFt44xZwVnEBy211VMu1scTLAp7++SiaeB/zMD
+	 JHCZkLqwkjp5sLfFfVWdxwA5pezOprfYODZRbfBv0xb0i6H+dhD7wXP/2ps5TgKyzH+6g
+	 QxyGIgnETuoOHk5E2D1Nm9m8VAhjexgoBLKS0Ku6D0XB1s53N/RCpdUH1Rwu+0y+5wvzo
+	 JZ/6CckSYfzBpEqEvPa0qBReah7u48J3ZWTpFdLka1uf4aLb+gpbV9OTVAIwedDKUUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617289;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=TwImBMte2AwEnhcj7cpIIVap60/5f/golgKGIquFtlg=;
-	b=kzg8bluKTyZnMCe/jLt1dsyw7AqnObvtRbQADkdNqwV9tsIDpsbWOrB3xeXJ/PthqwzO
-	 LIbJpRNpmovdhJI5GAhPPjAZyETsWI95LiuZkfwMdK57MWwXwXWmDm0BXkJIGN5ts6rpf
-	 9Obkq3BLZMrI1DcYFhdcK5VwZ6ytrftlG6BT2ntzCEvNkXpTPbgFxNBn7RsuWOW40aowW
-	 Pa+cqF6o5sX/hAQxENEzHlXJNZZcNxtVvTO/CLYPb6le9BUaaIkM/x7Z16q4+M8M+BjoB
-	 pWWs8Y5ZPkZXBF/jNWfEKq2q++0++QqYcdZBuIoh6HynO5rUW/+umx2Zzz6h6g4phrw==
+	bh=OR1NBEYY6cNC1UZDT9Y9Dt/mUcscXQRnqn+vb6cqyfs=;
+	b=kfFFIK/LtaQ5+zAPbdvJYM9u422K8vg1rWYSvCh27zOSy2vLxfV0NAvX+Hk9XsAP4C/M
+	 BtyVA0uM95h7pPdI92nMHvGnoKL0VhyemKIficfY4zXF3gTMV7yqoD0Umewr30c/Bnqg1
+	 2XuN57c66YoT+0ektCne7PIVL1isKwthX4q+pOcc3YoHUgykQGjsKc2ZUqEwtwOtJJTS6
+	 /ScNvjdDrqu03SY0nomJOhQI4MdSczBs227gK7zimT/1I9/sl0z1e1ZcDxeA3RwxvqN/q
+	 DkwpUAQBmJdl2VWLjaohqxiYFFN4pTsKtAKb9VseuXts5LLZfq63M2Zw6oqO6rMfHAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="D/qfya4e";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dG3MLD0A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F57C606A31F;
-	Mon,  7 Dec 2026 04:20:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E4E606A31D;
+	Mon,  7 Dec 2026 04:21:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D/qfya4e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2492C1F00A07;
-	Mon,  7 Dec 2026 04:20:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dG3MLD0A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F18741F0093B;
+	Mon,  7 Dec 2026 04:21:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796617226;
-	bh=TwImBMte2AwEnhcj7cpIIVap60/5f/golgKGIquFtlg=;
+	s=k20260515; t=1796617288;
+	bh=OR1NBEYY6cNC1UZDT9Y9Dt/mUcscXQRnqn+vb6cqyfs=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=D/qfya4e2UhyumlTnJi/VeCx44L8jQ8KHFFSpYixdyBAVORJWDv0dCSWe1DU1OyaM
-	 YuQ6KEZdC4w2LwcVCtUAD+UoASOqccc2SosUxA6G7LRATNwH/9pcJZO5NPmbm2pUoc
-	 VOjoHWTWICmYhV53HNVtD1tKEQdavzjRMUOfJ/pJ1IqG/Lm85MpvXOzYLT1n96Wm04
-	 DUj1JjGI8YRIEeciJZkGEyi88Eg9w36EWEtl438hZSgUXljNFMpEeejQ5b+CMGeAVd
-	 BGkF72AgMmFWbwM/PFAmj49okprVM5DJwrDG9AHrITn137msbL9CJmHKS1wGEJst0V
-	 HCxJB3VNFfb7A==
+	b=dG3MLD0A777JyNQ0J8YY5D68/4YIisIXMVUNYu9mLnkp+occfGjkZs4+uaff1yW7X
+	 fhK8tUWvygGiWeSDsTRORhThI9JMwcgZXswLIqNOoj/j2pvlLMGa3SuoyOs98MZ0KT
+	 YmCOvuM/s1O6BSnLSH3ISh5ryxIL51BdZensuvAbVjPjl7Wy/LHWM9IWQ5q1UAZKwb
+	 BzpmtbnHqHXKJ6T+F2avWNmxuM/wldRBpUNaavKHiJFXhHuk0WTnM8w3GfzdmGa0+U
+	 Dko2s0esvQ8pIbzrj29/jPKcdNZHYZBekDrztEzhbUIHtzuG8PITQv09l4FCFUN4v3
+	 EMoWI0glLed8Q==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,47 +51,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/3] dt-bindings: watchdog: samsung-wdt: Add Exynos7885
- compatible
+Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add Mekotronics
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, 
- Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- David Virag <virag.david003@gmail.com>, 
- Umer Uddin <umer.uddin@mentallysanemainliners.org>, 
- linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
-In-Reply-To: <20261204174814.453359-2-pmenzel@molgen.mpg.de>
-References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
- <20261204174814.453359-2-pmenzel@molgen.mpg.de>
-Date: Mon, 07 Dec 2026 05:20:22 +0100
-Message-Id: <179661722233.531324.3663015382574465610.b4-reply@b4>
+To: Ricardo Pardini <ricardo@pardini.net>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261205-rk3588-mekotronics-r58x-pro-v3-1-1cef1cdf1e13@pardini.net>
+References: <20261205-rk3588-mekotronics-r58x-pro-v3-0-1cef1cdf1e13@pardini.net>
+ <20261205-rk3588-mekotronics-r58x-pro-v3-1-1cef1cdf1e13@pardini.net>
+Date: Mon, 07 Dec 2026 05:21:25 +0100
+Message-Id: <179661728526.531324.2417971137323626573.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-04 18:48 +0100, Paul Menzel wrote:
-> Document the watchdog of the Exynos7885 SoC. It has a bus clock and a
-> separate source clock (OSCCLK) for the counter, and there is a single
-> instance, whose reset is masked through the PMU. So, like the
-> Exynos5515, it needs samsung,syscon-phandle but no samsung,cluster-index.
+On 2026-12-05 19:47 +0100, Ricardo Pardini wrote:
+> Mekotronics is a Chinese manufacturer of industrial mini PCs and
+> single board computers based on Rockchip SoCs.
 > 
-> It is not compatible with samsung,exynos7-wdt: the PMU bits differ (24
-> instead of 23), and it has the second clock.
-> 
-> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+> Link: https://www.mekotronics.com
+> Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
 > ---
-> 
-> Notes:
->     Prepared with Claude Code (claude-opus-5-5): vendor source lookup, the change, the commit message, the schema checks and the test runs on the SM-T510.
-> 
->  Documentation/devicetree/bindings/watchdog/samsung-wdt.yaml | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
 
-Comments from Sashiko.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
