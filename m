@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631934;
-	b=rpoHTg1MzQ7HTpvPekJffC7CMhI62YqyZE8fCgadEl9hgYFkuMv96dm6vrbVU0BYcKdv
-	 RfOpNfsQSdBKx5rbMTSPuCaXJ26eECFq2emtiaRxaQ6OvZLh6CRhQQTLB1VdyPGuCgDlP
-	 RtRZcY/rR9wRqa4V2FZK14gp5cvot3+u6fIAT8wnbXiigKXzgNCj2yWreP/ex/2pNih2l
-	 BYDsyxe3L2/Oh7l5Z92Jr28dliFDR05It9kfUBk9CeHR9D/X9IhzWwrJeWVUERpsmjzSL
-	 fOvSewuaK6sutMzCjVkq/d1IgnaINxkSzzJ1Qz6cFct1DvcERUEmM9VHnoR2VLBJQtQ==
+	t=1796631944;
+	b=oHC5VCR+7Q+jVROatWEzpW/RgKhR+bxIGBmsCraP2SSEQjnEEBrjWn/qYUdWzfASDhit
+	 wuHBEo/ym3k1yMAB0j69hb8RgoE/I50uR2dxTxdr/VJaXqLQq+phk1iio95lwVa/HzYPK
+	 xchKz1TH2ElYCl2tGV3KB5DBaYK3UMsRJs/smLb3C4yGk6XEw4yMLKMZ5v2RB2T7zsUlG
+	 WYmXiLC9TEPvySC1UNkzKoZODL8ej+gFq3mzZ6LlDNJfk2zuZSbAt8hOlbqpM8FGJ8tIu
+	 c9Ffap2GBat753k/xqs3BiqPoQSX6ANvUP1ejHQHLkZ+YIV/5m6deg0F63+PYi6vUkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631944;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xCm4Fy2VkZaMkFag8eGy2mkviewYG5GX5Nj7rU8UxOg=;
-	b=5muyZDlUXa63cE9aU4xZzc38gNiRWOUGrCdmnSquT98Rh/6DZJNps1oR1fJ0Kk5OdoBF
-	 0H7UOalhY+ewd1VwZC/Zk6WCnwXwEypIEK7nYUowVZSJVaMH+Q/VGK5NSdz4RUoP1piqT
-	 zuuk6bQYnGgteNrNCU0whcA1D0Cx4b+CL6QZIRoDynGwmi0Np+RIRr7H7GK8IsEnLRKJk
-	 wuIQnPFNls6/wqox++VG414VT3xUSVaMZ3K6UsJU1gMjmIz5jnlrEsL+WelGDfw5wYnHM
-	 cETHEqcnkgAoD1b3uUSs+7hNfcwpsRuXqQT7pvXMwrpQWOVh0gafWuRs3qElyZDmT/w==
+	bh=oj5yhoc6h9fy19pZbA55ewHZlAnwVDPXuejHUaj2HxQ=;
+	b=U/LumuINLB7V9jI74OjaoOwvvZl51vKu5DkqAfYc3hvaCpOztC2r0JzBIQWuPK9HrIiv
+	 ZlJ9DxFvTVrxihVtUPQM6TpV7Ik5smxm6G3Qst/JavnoUrrY2OlyAfYuCqFAMVPDxBIVp
+	 FTW/C2aNarc+15QI/XAGfHsIUYjVsaT1yZsrerMTl2TkfI7g3xotmYjtyhQIXSqyiKuMq
+	 OrrExc9h6zwx+7gYVszT28UXw0n47Ch9OPOCSXp+ZTacjYRh/dvGnJGkfXqr1iFntuL2C
+	 ayQ+H2eFOJEUHSBLEzlYQDhzWOEBQOo3QXeiSdGpb/dAZqEmP1SQKL14Y3rMLg7ks5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmmhKqjR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5zpxbem;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7809A606A31D
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 08:25:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B05606A31F
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 08:25:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmmhKqjR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B17C11F00936;
-	Mon,  7 Dec 2026 08:25:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5zpxbem
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CFC31F00936;
+	Mon,  7 Dec 2026 08:25:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796631934;
-	bh=xCm4Fy2VkZaMkFag8eGy2mkviewYG5GX5Nj7rU8UxOg=;
+	s=k20260515; t=1796631944;
+	bh=oj5yhoc6h9fy19pZbA55ewHZlAnwVDPXuejHUaj2HxQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bmmhKqjROnlCN7JMBaBw8X+ye1Riv9goI1am8+2HZ0kXWDPSSAIbOhK2Fn0Dsj/0F
-	 D5hoa3EAHAL1aKbTUUGLMTrcH9ZgombJXGroDGp0mHYzFstEiemJks52RQGpnU8Hai
-	 E97/WaRfYW+xLOo3rBTWUr+203bgBsZD0IUlZ1oGmEzHiUkKFY11uiU4IMlGF5WdHi
-	 u7xIdanlKG8WQFb53kY/RHPe3J2+ncqabWIbdoFThbn8yeFW40zv6X+J+BGWqTqqq2
-	 X4IZgUyiyYHQHI3DgaMF/0gSCLOBEiOuxbvB1LNDfyFWXf6lOApSX5bR5efB4w8XWp
-	 60d/6pUSB8ELw==
-Message-ID: <sashiko-outbox-253560@kernel.org>
+	b=X5zpxbemLE1fSoaT9XoiTio4F2/fF5S6gpuldwKsvO1g07Y0/CHrB337zY9DH7upP
+	 iDtkxF8cCeHMCzrawci11qPLeQGs6rRwSPiFK4mHvS13htmvs/zK8M0qb+NClJBmsk
+	 jKa30D91gSygXEcQqrZ2wk6Hb3VF2BZa2FuP8w2ibv7sELzxVdbKu5Mm3VKns4lKqj
+	 j3dCJsQlGOfJMRQMqpCJpxp5EINIyN8/Qzhaa+u5q3trSRd2+LBNKgl0FB7qoxp4ol
+	 LIFW8CB5Oj+RoQB2quUHLR3XIIc4ee7FVWrObZHu2cJu423OyTR1byMQW+GghOimnL
+	 CqeFp0F9B254Q==
+Message-ID: <sashiko-outbox-253561@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 2/4] dt-bindings: mtd: Add Cortina CS7542 NAND
- controller
+Subject: Re: [PATCH v10 6/7] dt-bindings: thermal: loongson,ls2k-thermal:
+ Add compatible for Loongson-2K0300
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
- Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Rob
- Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>
-Cc: linux-mtd@lists.infradead.org, "Markus Elfring" <Markus.Elfring@web.de>, devicetree@vger.kernel.org
-In-Reply-To: <20261207-b4-cs7542-nand-v10-2-cf1eeb051708@gmail.com>
-References: <20261207-b4-cs7542-nand-v10-0-cf1eeb051708@gmail.com>
- <20261207-b4-cs7542-nand-v10-2-cf1eeb051708@gmail.com>
+To: "Binbin Zhou" <zhoubinbin@loongson.cn>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <2bcffb888b90074b7202115a3aa078216f1388de.1796630519.git.zhoubinbin@loongson.cn>
+References: <cover.1796630519.git.zhoubinbin@loongson.cn>
+ <2bcffb888b90074b7202115a3aa078216f1388de.1796630519.git.zhoubinbin@loongson.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 08:25:33 +0000
+Date: Mon, 07 Dec 2026 08:25:44 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,111 +63,59 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dt-bindings: mtd: cs7542-nand claims shared multi-interface
-  flash controller
-- [Low] dt-bindings: mtd: cortina,cs7542-nand omits hardware DMA
-  properties
+- [Low] dt-bindings: thermal: loongson,ls2k-thermal: 3-space indent in
+  example
+- [Low] dt-bindings: thermal: loongson,ls2k-thermal: wrong property
+  order in example
 --
 
-commit 139458065f2b1f34a807d871295e0e0d089a8a86
-Author: Fil Dunsky <filipp.dunsky@gmail.com>
+commit 31bf223564205f7015d4c062c04497efd703fec4
+Author: Binbin Zhou <zhoubinbin@loongson.cn>
 
-dt-bindings: mtd: Add Cortina CS7542 NAND controller
+dt-bindings: thermal: loongson,ls2k-thermal: Add compatible for Loongson-2K=
+0300
 
-This commit adds a Devicetree binding schema for the Cortina Systems
-CS7542 flash controller configured in NAND mode.
+This commit adds the loongson,ls2k0300-thermal compatible string, the
+loongson,chipid syscon phandle property, and an example node to the
+Loongson-2K thermal binding.
 
-> diff --git a/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.ya=
-ml b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
-> new file mode 100644
-> index 0000000000000..552521c366440
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
-> @@ -0,0 +1,90 @@
+> diff --git a/Documentation/devicetree/bindings/thermal/loongson,ls2k-ther=
+mal.yaml b/Documentation/devicetree/bindings/thermal/loongson,ls2k-thermal.=
+yaml
+> index 79e691b08341c..d312e27737a20 100644
+> --- a/Documentation/devicetree/bindings/thermal/loongson,ls2k-thermal.yaml
+> +++ b/Documentation/devicetree/bindings/thermal/loongson,ls2k-thermal.yaml
 
 [ ... ]
 
-> +description:
-> +  The CS7542 flash controller on the AXI peripheral bus can be configured
-> +  for NAND, parallel NOR or serial flash. This binding describes the blo=
-ck
-> +  configured for NAND. In this mode it has two chip selects and supports
-> +  8-bit and 16-bit devices, programmed I/O, hardware Hamming ECC with
-> +  256-byte or 512-byte steps, and hardware BCH ECC. The controller regis=
-ters
-> +  select the bank exposed in the data aperture. The flash controller also
-> +  has access to the shared SSP DMA engine.
+> @@ -69,3 +95,14 @@ examples:
+>          interrupts =3D <7 IRQ_TYPE_LEVEL_LOW>;
+>          #thermal-sensor-cells =3D <1>;
+>      };
+> +
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +    thermal-sensor@16001500 {
+> +       compatible =3D "loongson,ls2k0300-thermal";
+> +       reg =3D <0x16001500 0x30>;
+> +       interrupt-parent =3D <&liointc1>;
+> +       interrupts =3D <20 IRQ_TYPE_LEVEL_HIGH>;
 
 [Severity: Low]
-As reported by Miquel Raynal on v2 [1], should this binding also describe
-the hardware connection to the shared SSP DMA engine, for example with
-optional dmas and dma-names properties?
+The properties inside thermal-sensor@16001500 are indented by 3 spaces
+relative to the node header instead of 4 spaces, which fails
+scripts/dtc/dt-check-style.
 
-Because unevaluatedProperties: false is set below, any device tree that
-describes the DMA connection will fail dtbs_check.  Bindings should
-describe all wired hardware resources even if a driver only uses programmed
-I/O, or explain why no DT property is needed for the SSP DMA engine.
+> +       loongson,chipid =3D <&chipid>;
+> +       #thermal-sensor-cells =3D <1>;
+> +    };
 
-> +
-> +allOf:
-> +  - $ref: nand-controller.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: cortina,cs7542-nand
-> +
-> +  reg:
-> +    items:
-> +      - description: Flash controller registers
-> +      - description: Banked NAND data aperture
-
-[ ... ]
-
-> +  interrupts:
-> +    maxItems: 1
-> +    description: Flash controller interrupt
-> +
-> +  resets:
-> +    maxItems: 1
-> +    description: Reset shared by the NAND, parallel NOR and serial flash
-> +      interfaces in the flash controller
-> +
-> +patternProperties:
-> +  "^nand@[2-9a-f]$": false
-> +  "^nand@[01]$":
-> +    type: object
-> +    $ref: raw-nand-chip.yaml#
-> +    properties:
-> +      reg:
-> +        minimum: 0
-> +        maximum: 1
-> +    unevaluatedProperties: false
-
-[ ... ]
-
-> +unevaluatedProperties: false
-
-[Severity: Medium]
-Should this binding model the shared multi-interface flash controller at a
-parent or controller-generic node rather than claiming the entire register
-block exclusively under cortina,cs7542-nand?
-
-The description and resets property note that NAND, parallel NOR and serial
-flash share the controller and its reset, yet this NAND-only schema claims
-the full register block and interrupt while limiting children to nand@0 and
-nand@1 with unevaluatedProperties: false.
-
-On a board using NAND alongside parallel NOR or serial flash, a sibling
-node cannot claim the same MMIO window without resource conflicts, forcing
-a binding hierarchy replacement later (as with st,stm32-fmc2-ebi.yaml and
-st,stm32-fmc2-nand.yaml).
-
-If hardware strapping strictly limits a board to one flash interface at a
-time, the binding should state that constraint and explain why resets is
-described as shared across all three interfaces.
-
-[1] https://lore.kernel.org/r/87pkvryiii.fsf@bootlin.com
+[Severity: Low]
+Should #thermal-sensor-cells come before loongson,chipid here?  DTS
+coding style places standard properties before vendor-specific ones, so
+this order triggers a property-order warning from
+scripts/dtc/dt-check-style.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-b4-cs7542-=
-nand-v10-0-cf1eeb051708@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796630519.gi=
+t.zhoubinbin@loongson.cn?part=3D6
