@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679404;
-	b=M9gJWVan/AjKgJKI5OL2jvfFdjTmziLv5iJiiJEpIJkYRrsLQPGSswge5jGRCBx9wCMx
-	 iuRhszIqCed93KzpN+JI+hz01Fz71RnV8FU7wskawt+62TC2UEVmUCaK0Tq3NSeEW5cuo
-	 pvxoM86rrk0zyHVl3cky1uQMJWFauAGKqZbAzz3S5tDH0/vs+x92XhQ/Mc3Qu1PTShSU0
-	 I8FjiEuVq8+vxmhIXmS5sXblJdfYB1tsd0AeIYaC/36LqedKHhzMl7qfR6q7rcXXgXzfx
-	 a1m8PKWAsK6XNH35T4jMnYNKRXrt6BkIEi/eoenxqjuqO92CgbxkHLZf9KU+9LkIlkQ==
+	t=1796679420;
+	b=JFEB1EfnE3m6mKr77aESTd8fGUNfyGkvOdQlb4exr5TIVX3zwI7PDZfRcKUfJmF2hYVq
+	 gMgeaMy+PcqWY6/umLV8MUvgM6iVPEVH4AgVflw3DEx7Wh9ch+voRUQGCExv7QGEfx8Nt
+	 ePf+dG5bKbt49PIt3oF4+p7EnjEKFiGOvuTPeYpfIx2RiI8IEkvDMznrx6/mBinOuUXot
+	 eg1LP0uFnY+Zzra9pJBvljVli6kYhpIwBNk0TARlI2Ys+lEcKSbpNXB9yqADqEZ6s67Ry
+	 6Rus/EllHDRDCMTP7OX8MtMlg8gmlDXA+BouK18Zo3nQ6EU5Z+xwtgnOwUMuun/WN7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679420;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NyUkjo1pFez4O8xp1G/ZeB+wk5ANSfKZBGo7Yt77yuE=;
-	b=gLyFCSW9UaON/l/9un4IscXZ1DHc3630R58Vpb2zdBIxb2UE47031beZaqIWjUDWcCtM
-	 1B/Wv1jFc3X+AWm5911ik7L8vMT2lyCXNhakqnpzl+hSu8uyn/1FzqhfkSXyVh3mGC6gy
-	 aLu5EOCwenk9yahiFVdYHrLgxDf5lS7ik1uqjrDmb9J9ByUmq4wab9BxLkXiMo69+cVl3
-	 GDzSO2TdP6kGJpXQC938xdIQM0sswl3dO8ueZ+tMMOGiuKbN7om5r/2wDEKrA/ScnS44u
-	 w1i+p+GtKSCd3Hdn2TcTIIBmhSJVIIUiWaDlMDuG/9Jt/enreaovK0krdTPmHFiC1+A==
+	bh=Kfal14iFgWI6UBMt5pSvV+QzN4Q2771VVdmRLsrdL/Y=;
+	b=sW+A6vYV2fJorRMV+p3Kr5rL89+Zk4tzqYnyikL6+m2RJLUQEk/xnHWZ+N+kBWIbWC6V
+	 CFpxjDxVXssRg7lQ1nd42W+C05bBeOi+Or1E19zttgt75YEjl+uaMoGi0IXzH/vS9Z9XN
+	 Bdd+riv+/KlM7kkBtWs13w39DoWxa3dScftM86II1rmIkeAhD0eIuuqUm6ElXMk9UdR72
+	 Nw+UxZxdyYbSOyZxa01nZcta4HRsohnQ4r8UCG1tUilo04h7FdKBMftiLwLZ4WXaj68LI
+	 7AGMiXqnR6DiWfibuhLkRQw3ePwdgXN+Cx9pPJYHYF4MO7kRQao09ugLUJJIlQaNS7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGdk7c5A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6y55x7Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2460B606A31C;
-	Mon,  7 Dec 2026 21:36:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA39606A69E;
+	Mon,  7 Dec 2026 21:37:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGdk7c5A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1F8E1F00936;
-	Mon,  7 Dec 2026 21:36:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6y55x7Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BD171F0093B;
+	Mon,  7 Dec 2026 21:37:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679404;
-	bh=NyUkjo1pFez4O8xp1G/ZeB+wk5ANSfKZBGo7Yt77yuE=;
+	s=k20260515; t=1796679420;
+	bh=Kfal14iFgWI6UBMt5pSvV+QzN4Q2771VVdmRLsrdL/Y=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oGdk7c5AkEIAbUMy9jDrgcp5rYHvl9ddFSMRZUuLz925bhT3HLe18Fpf/FNFCI4I+
-	 e94F5ErxlftaqouwGFzMaBLn9rGpiL6x8jVPHCOKXrOd+KubCVtXnK/l1xKNGlIdZU
-	 K2kOYJACF2wwtdqQXlHb/9MgDHC80VZtZkVqkHWfSZcALYVm4P4OhCRxcNLrN8m/4L
-	 ltknQORYNiq/5Sw+ic3gaJSZtzwD+9nhgZFOUVcPOiQnns0blSI/vxN1+zfPD8gPsS
-	 9TezBkWEtbxga9K1vw+2j0LwOFmySXvVLj9diZX92DVM1kBQheHxy098ZjEFJCcoBD
-	 6pJGFxka1qQFQ==
-Date: Mon, 7 Dec 2026 15:36:42 -0600
+	b=W6y55x7QFY8zZ4RYpHesv6sq1yS5pyuanp63BW+1lq1oqmSH6p+dBqavjJa9jpJq4
+	 A4AOHmvaigY+KUaeQ5wHs++97NPYNs77sztAcNAArMVWLEUPuc3RZTsDeOj3fYqt7x
+	 BzJgFoHIZfmSx8AOTZ4Tthgvow2v5BgBxR7QzC1srGy2wBfL98Eg2eW9eshgEm7jZX
+	 r+zRHXPFOmXtXq8sl4zgZCp6XJ7/gDHT+X2mlhG/c4rOTbNuyRM20kFOnsS01yrpTC
+	 2xTsmgYOkG/o9grmcuX/uoYQfGA2zb/w/LneX5ADdO/jcyAWmcGEqgfdauVgTSI6GR
+	 h8sPguHBipaHw==
+Date: Mon, 7 Dec 2026 15:36:58 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: Jeff Johnson <jjohnson@kernel.org>, linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	Rajendra Nayak <quic_rjendra@quicinc.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	Johannes Berg <johannes@sipsolutions.net>
-Subject: Re: [PATCH ath-next 5/9] dt-bindings: net: wireless: add QCA6006
- binding
-Message-ID: <179667940140.3396522.5099975770619107069.robh@kernel.org>
-References: <20261130095042.41330-1-pepe.schlehofer@gmail.com>
- <20261130095042.41330-6-pepe.schlehofer@gmail.com>
+	Conor Dooley <conor+dt@kernel.org>, linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: watchdog: qcom-wdt: document the Seca
+ watchdog
+Message-ID: <179667941809.3397075.9717749620816091542.robh@kernel.org>
+References: <20261130-seca-watchdog-v1-1-594de8ba2b95@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,27 +64,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130095042.41330-6-pepe.schlehofer@gmail.com>
+In-Reply-To: <20261130-seca-watchdog-v1-1-594de8ba2b95@oss.qualcomm.com>
 
 
-On Mon, 30 Nov 2026 10:50:38 +0100, Josef Schlehofer wrote:
-> Describe the QCA6006 (AR6006 hw1.1) USB wireless chip as a USB device
-> node, so a board can give it a MAC address and an ieee80211-freq-limit.
-> The Xiaomi AIoT AC2350 router needs both. Its QCA6006 has only a
-> 2.4 GHz front end, and its board data carries the Atheros default MAC
-> address.
+On Mon, 30 Nov 2026 10:47:35 +0100, Bartosz Golaszewski wrote:
+> Add the compatible for the APSS watchdog on Qualcomm Seca SoC.
 > 
-> The compatible follows usb-device.yaml, with VID and PID in lower case
-> and leading zeroes suppressed. The common wireless properties come
-> from wireless-controller.yaml.
-> 
-> Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 > ---
->  .../bindings/net/wireless/qcom,qca6006.yaml   | 56 +++++++++++++++++++
->  MAINTAINERS                                   |  1 +
->  2 files changed, 57 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/wireless/qcom,qca6006.yaml
+>  Documentation/devicetree/bindings/watchdog/qcom-wdt.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
