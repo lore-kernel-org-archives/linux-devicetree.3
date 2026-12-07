@@ -1,89 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662398;
-	b=JJ0UIZSSlLo23CaKt5zLCC0rDc/BcGDCaJ3k+u3ydwOPV9x/FKVHBr+4RcR7IGnqknY0
-	 G/ADLAytqtVszwFXYkGCa9bLYxH6feCbJ0pn1MQpi4QVh+nTKwaXym9FOAXUBGWyPakRa
-	 X1NZn70v9ORrXToLmqOA2SR26K2/HErJ5KSb5P0DK8KFISLD5x9Pq8h48SMtfdoUIwlie
-	 4SAbDi68zZvi/I1htRRzDPB5BaNQBGd9OircIqUiapLoaEj4+Uc3RWOfR4J2xPm458j0h
-	 hIBx9cdAdlEAdx5GLH0dMDEbbzS6UqKWOgZYpuJdeWRC6HMlV+XGXwRijnkLKw2GiMQ==
+	t=1796662450;
+	b=zM3+wGeDXAwt6DWa9SSf6KuPp3xC6pDqGNONQxVDxcjLV1fAmz9lp2C5+p+q7PGcvGxh
+	 GF5T25EzZcOCiiwz/P2hHYjTPxG+KZxlYdrHhHi3BODi/LwOweK9y4N7CL5Ea+cm8KGj7
+	 XXyJ5FcbtaHaYk0QY/JyICVQELmv8fD22qU9FwvsvVE3eGl+hXLL6LKGuEgPToLOBFQHz
+	 Yw5HR0AUt5xdKBjb3w8olOMPmKEvBrMHxXlCCWiVqvKmSTvhN7Ps8OjmHW3mpXNkgbCwe
+	 DU7tPKQ+KYoYvgnAQ5YAlCDLGTH/S7UY+qtxzMe0wENVmLsM83FT35ZSlCFO10t+E3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662398;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=1Hq1a44NOMvJJ8mmAm5HmTJZLROkfct3LrKLCLPuUks=;
-	b=r+Iy5gs3GDhg71JA18SCpAzwWSZNIaxiT3qbTlkLE4JA3W3kzP9b40bo8NaNEyOd7p19
-	 7ts4xF8+bxersBGNaQ3hMofMDuQmKuy2ySOZKYJfqzlBT7GtTbJI4F8h8OnCVhwdYK61m
-	 SSnDkE0CX0F1GWeC8cqDlKa6DaIfJb8eYaJrN1Aip8fnCcA+RPhXzVu04ON0JHZ60ONWA
-	 d70s78VNZEOw+DBRDHkJxIpQrKncAqFBYcecwPfiIgwzj8O5LG0fvzBfKaLKA7S1tro8F
-	 H96shCGDUuSnUVXj1Qx3ArU9ZVRucMFQRzbOWKv0XQWuvQoV0x8iUbEYWsfRv6cmSPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662450;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=;
+	b=f4deahOuXSgBYSSBNsQsThUlr6a3k+xP3P89dhY1CqV/76JpzRvCxCMkadLxQqswoyyf
+	 Y6P5qQhS5NjXkTZ5Ys5wmrlraSaxftz8LdjooHMh6nEQvnLnMTsOu6DZxVd0M7u82eFvs
+	 9bGXhXD5iAfsXLJIxo9fACiddESw4KkyBvFyX3JY6G4ltkgYT6NKlb/zpvx+3TkX3xcov
+	 OBDRINDcRm8wRpBmq7l/oznVFqmAfw9QrpbrGh1LjgSi0o4VFAS3rIB15PsUglGR3p88W
+	 YAgsVSDiahFwoT0w62z6/VLleWqSZRxgicv0Xam+ikf3sl4AMf6YiZeM4wQ46CLenwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bx9boGUF;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ATcxor9l;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gAy6RAYr;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9CE160A2613
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 16:53:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9CE160A2613
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6903606A32D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 16:54:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6903606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bx9boGUF
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so4597893a12.0
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 08:53:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ATcxor9l;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gAy6RAYr
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GVQOv3645062
+	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 16:54:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=; b=ATcxor9lwJGwZK9J
+	2nxzcyv+dP7beJkZ4gF2Zz98Nu/g9vYL8Dh9AgkEW9yt7393XBGk/CrvZsbo4ZDZ
+	UujqqL/AsF3Trr8w2x7qdNHVDHXrm8876Une3I5hZZoK+l7ezdp7c58kHTSVe7xk
+	oRn/Wm59Rgz5uj1WrcmeYCyLo+GOWR6o4wTbIG0OMof8wt78DKswb4qFKQ2/4Lbn
+	f34kD18nBzLRT7q5FNDyHyCtgRi1dAL7cY3R3RFtTzir6oYshDZq+MtSlitRjqS1
+	S0IJSisY9/zSVumS4xnE/MNwS3CR5AXi8F+SDck6WS/K0BAPwcLjYKTJxdY1Bxl9
+	YVipTw==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduf41d2t-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 16:54:09 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d2d54356fso8083741cf.1
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 08:54:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796662396; x=1797267196; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1Hq1a44NOMvJJ8mmAm5HmTJZLROkfct3LrKLCLPuUks=;
-        b=bx9boGUFBM1Xu3D513wBnkR+ND+gRNH56+zVQNe8+LA6CyBCz13I7yVVs53q80dQZt
-         OmRQVFXnjYTFa54GAM8BTbQwvv17f77zlHvJ3yDHEwliI57IFhcFXSPhPFX1YLfcHQiE
-         WWycjUW9AgvPUd1BIxzoKbHt0msGsGzHyzzQekx5Y6TO0YKIGK0cNq5FdrwZxKoIycfl
-         MaZ7v8NMAvJ5X/lO9b3REn9USQwOKCEPqe3gTRIKhOp2gRfCYAqf+1qZHMxOz+1EbDvp
-         6KKeF3mdUxghfVlP++STqp17zuUCR8yIc2w2Lz59HSI/3IUr4pbEwr0xuUHazTgVI/us
-         g4/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662396; x=1797267196;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796662448; x=1797267248; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1Hq1a44NOMvJJ8mmAm5HmTJZLROkfct3LrKLCLPuUks=;
-        b=cDZeobsgZg6HV0DHlA/3utVDBowCtfjLTK5vauYSjCvj5ywZWCr80v/FY/07rusz5o
-         QBfNHN0lajjy4J435QdYMTa553dca6c7Lz7uVwUAoo9Njn5DLwvPLZPIO/hmwEvEjk9B
-         AeykKoZmDrz+ZaZrue8VMp3OKxvQCTvv9WVrpRnoGFOCFkXhkSSjIjP5rCwCFLx/ICJG
-         Xnrn+3ahuMveaA45VzeKdpvDtI6kKTboBpcrPGYCp59INLyDyoR7HZCKyMaH2lhX/PkS
-         JYH6M3w8ESlyDqSEX222ObZbqw5FM6+gbYsbLMQ4BWenXZU6SKGJkZ6D94lQkF4UtWLc
-         FBzQ==
-X-Forwarded-Encrypted: i=1; AL+hErGTNl//YOlK15/zqhYMSjMcvwRxvvin99wZGoUghIrVLlt68a1ex9pIv/9GoAT9OxiJzD4NyWFE1ab8@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuuUy1wKGzePYT3QKkupIOH6gQ83ipFwmFqRreiYVR/RxutKXy
-	Rl7AXOnJeiandztqjLVC1AEQcnf4AcerqblPUzu72qwYKuZ/vDRDQE89pVsl4U7aK4InT7kcdrU
-	p/ezL5xA5Zw==
-X-Gm-Gg: AZFdTZfOrMAwu1++nYdHOKWWoFEGP4vyHkC1uaCLl03MKxqoRZjE7bCD+s/Wq71bh2G
-	vhfB/X6Eialr7SK6i5p5EKg/f8m5l+b7wQ6T0we6gZoF9clS3p/3p9/IF1sWZb5PiNEhcniC27S
-	AtwKV7EjYXtnFvmx8TvT2Yn0VOlyjugHxyA7NBJeEwWV6SE9mz4bmpQIiB3VVfVYWD84dms2WtO
-	xH9pHWDoNu+wrXbUBFDMh3ssZMNDHJqdHI1Z+j2D1y8Ua4fPkMlI0khxyA7vprr97lqS3gSxX7f
-	QCAs8edfiLuafO/NHH/XjlfUcPeZ6XH9FBsFIwHnW6Mamf491wgSSYW3GqxSc3hIMp16m8va+y/
-	K59SjXPrNyhVuo5es6nqih0oUfwAdOXgj+ByWRQRaomUXxPYYJtx2RyKmlws1D0EKN5qDxkMaUl
-	tSOba4O2um8zTE/Ive9eU/gEpI5czNKOPrzXrddem/O9Rjoq1cazKKD9hxCV7lHxnfQCvUahztJ
-	X/oTe7+XCQgJz+NnX6hj5NUGAJ7yUNuk7pc/2ml8ZYYKUvFLfLTO+/2Kvn58jmFKIkMVlMsXQFl
-	1dPwyxwDodqOiovGB9rZccwA9bQjvCItMj+OoFh5gkjSevtY8CutON9hU40ZxF0UgnCCFi8JWWq
-	K+ky9AbHS7pHeWD2whw==
-X-Received: by 2002:a05:6402:4515:b0:6b6:f5b0:88b3 with SMTP id 4fb4d7f45d1cf-6bcc04e3f0amr6369682a12.3.1796662396411;
-        Mon, 07 Dec 2026 08:53:16 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc00ed87sm3419771a12.34.2026.12.07.08.53.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:53:16 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Mon, 07 Dec 2026 16:53:07 +0000
-Subject: [PATCH v3 7/7] thermal/drivers/samsung: acpm-tmu: add .get_trend()
+        bh=EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=;
+        b=gAy6RAYrSUyq1BPhCaqegSAgSttD8/KQlXUTzBcDnwS6wRww1jHpNOJBbt4zpwGvl6
+         KIkHN30xPhUiQzXJtWRoIt4pbLaFwWIa+GjNyW+kdXpKwKspHyMWaj0Xwa3DXUcdjTqR
+         IYOrHSwQuwF3bD8ZaZBfK9dMg9HvoB+ea5/SfnOX3GbD+RjyaYnMSTCP3Eu+q5/TIdQH
+         c6P67VM7B6ny5aOGVSys3Bhqu6KZ74lmJNIEk07avE0gMQGasAk7JILc2jja4NYGadcP
+         Qao5oubgLncTbDANnuWt88WkaTSAEsmqnK5SSsvWtpCVzuiUeAK0+tacboPXPBn/mpsy
+         us6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796662448; x=1797267248;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=;
+        b=wEWD3EpUkFw96XCq5x+mGlD6eU7eGsHa/7Faj9BEqCijrySjay6cN4Vmfy72xWl955
+         +a5sk1OnXW/CYuyOy05WyRoHmph/LSwqUPSnXxVvopOqi7vsYfBuHNzNDBP31cxQ6f2N
+         AYdKtoPFDmebispV/qzmqo7XMFSXAgjLsRtw5nY8lPayRZPgQ/Y66CDpgOLnelMi9rLg
+         JYO/fXHXHAcSRSFT8qxPYeblYNGQZTwfotMRyvYCdcIcOk4wpMgEQ35J+dBJeIi51kUM
+         dizXrxxET4ZvWoj+IR9EytFWRosRKPCsSp0sRgbZbE90R2/exY/xaPfkOPeh0lt/ASuG
+         IqfA==
+X-Forwarded-Encrypted: i=1; AL+hErHJKFtWeaeQO1zZ44adlWr/XMig8P1M8qGQqYqt3XbSN/caMgS70yk76XvyCycWH9X3LIwqtTbYt5W4@vger.kernel.org
+X-Gm-Message-State: APuU4Z8P2sbKCsxbMGZS2PidWDlsRWc1zFRu4SOyixqBFkS97fW3pc5f
+	JnRENYOT/07BdG1s8k8AYw0MSOeIPj3jYLFUOMIKxODJZl0QlM2zuo1tytN6PBAciAUcjesIUVN
+	F3SHKySv9j9UDXj12t+0kDiycSCKVofXi7EDmXDzfjywlPYV1D2JEpcCGdrN21T6I
+X-Gm-Gg: AZFdTZcPLP9cQJY4/YSFnNAfxOHQGC18Fheuiua4An2LI8dILpiOT/i0vQkOIVQmXee
+	u8U6ZCg27ghBItKsoGV+JNdur69f/5PV0LTfENL4WO3GIIl8gMhsV0XrOQBeyIRP6G8kgRpehrT
+	91ZLD8U/amaD/BZXUc3N202+sx8Vxth7Uc5i1VHw6PiPpQhMi6d88nT27QQPfLOPA+W+Zdt0gqH
+	iCSrDpLAMuk86qxEa0XCCu4vntxwpx1wtTfzYY7IJd6mSESu+PUTVFJmZTACiK+2e+qx8/PoGP1
+	J/EU+1qQ7cycOip5QI1cAuT+ljXqv+0Q8ywFvnMBHvBi3nlXwqeb8Ah1w1cBCOnuGLm4hqC7IO2
+	A7zxqaw8jSHneANrnOUqtDEsdFXM3ELrtbuhlDpGETKlk7V+Ih7Hu3oGBHXhSlEuF28fP+A==
+X-Received: by 2002:a05:622a:a8d3:10b0:54a:a0ae:795b with SMTP id d75a77b69052e-55e4b39da7emr96206151cf.3.1796662448161;
+        Mon, 07 Dec 2026 08:54:08 -0800 (PST)
+X-Received: by 2002:a05:622a:a8d3:10b0:54a:a0ae:795b with SMTP id d75a77b69052e-55e4b39da7emr96205721cf.3.1796662447680;
+        Mon, 07 Dec 2026 08:54:07 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c526c34fe9asm387456466b.57.2026.12.07.08.54.04
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 08:54:06 -0800 (PST)
+Message-ID: <f2da193f-4dbc-4c22-964e-7855349537a3@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 17:54:03 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,126 +115,92 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-b4-acpm-tmu-irq-storm-v3-7-cf7a288d17cb@linaro.org>
-References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
-In-Reply-To: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
-To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>, 
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.14.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC DNM 09/15] thunderbolt: nhi: Resume the domain if the
+ NHI suspend op fails
+To: Mika Westerberg <mika.westerberg@linux.intel.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Andreas Noever <andreas.noever@gmail.com>,
+        Mika Westerberg <westeri@kernel.org>,
+        Yehezkel Bernat
+ <YehezkelShB@gmail.com>,
+        Mario Limonciello <mario.limonciello@amd.com>,
+        Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
+        linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+        devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
+References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
+ <20261124-topic-next-20261116-fsm-mvp-v1-9-a9b45c69cd38@oss.qualcomm.com>
+ <20261201074451.GT953667@black.igk.intel.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261201074451.GT953667@black.igk.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: pGlmkXCXi6QyNUaYI0DK1HiN798ZAR40
+X-Proofpoint-GUID: pGlmkXCXi6QyNUaYI0DK1HiN798ZAR40
+X-Authority-Analysis: v=2.4 cv=dJszC+Zb c=1 sm=1 tr=0 ts=6b16e4b1 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=zsFhGrHt0Tu_1ruGWhUA:9 a=QEXdDO2ut3YA:10 a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1NyBTYWx0ZWRfX2pemUQ+AOL3M
+ 9w2dYsC4HhpV1eqw+e1UhngewFw/N1OZMlw4sa/8v0XJFgBAUu34kpmzOMu6Dw9ecbbfdZUr1Ti
+ KKJUuWefUtbw/Ctq3s19Xi5FjtDkXZs=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1NyBTYWx0ZWRfX5aQUnLsIoe3u
+ CgFPBGmvzuAm+cZhxGB1lra9HP1bLYADUeDrAfDERoUEU8BG3ebEepZnfXozw/vLhhe8SJMcNBQ
+ surajl52oxCuS1IyaQDETlqiTQAH8SuLkaMy0XCpqgOa97ogV+yIql1cH/n60wCN+i4j22L7zej
+ JAb3aI5XVeDsXg3omzvGQdgU648V7V+rxQlCDuWK0+BwR+KLYUC/FELFo+cpk+UslOwxtpuwwhT
+ mj+2RU39i1Zoxu1Pf7R+XHaGzGahXYjjQcXZx+W/7e7HtuSG8zRUU/QHr7CHTuCjBqWKgPjtKcR
+ NUtvVTBMu1J9AhtEs/PhweEeNX8orWaSfbBNjXr1bZSSjaIlOLVr2Y+7wUF8JsciwIVNQJFftch
+ mq2enW3IbNMUGPIzN4aGxYgEigAUSSUhpBHs2z0lj82bd6TmTfHLUqkDk31AvbvuXmJjJGF1YDj
+ 4y5WGKGmPMpdycPqd4w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 impostorscore=0 adultscore=0 suspectscore=0 spamscore=0
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070057
 
-While a passive trip of a CPU zone is crossed, the falling comparator
-is parked and the thermal core only samples the zone at its passive
-polling period and when the zone reaches high. Because cluster
-temperatures swing by 15 K or more within 15 ms (heating under load or
-hardware-throttling at the hot trip), the core's two-sample trend lags
-the zone and step_wise lets the big cluster run into the hot trip,
-where the hardware throttles it.
+On 12/1/26 8:44 AM, Mika Westerberg wrote:
+> Hi,
+> 
+> On Tue, Nov 24, 2026 at 09:01:38PM +0100, Konrad Dybcio wrote:
+>> nhi_suspend_noirq() and nhi_runtime_suspend() suspend the domain first
+>> and then call the NHI specific suspend op. If that op fails, the error
+>> is returned with the domain still suspended. The control channel is
+>> stopped and the switches are marked as suspended, but the PM core
+> 
+> routers
+> 
+> Note once the domain sleep is started, there is no way going back until it
+> enters sleep.
+> 
+>> treats the device as active: it does not call resume_noirq for a device
+>> whose suspend_noirq failed, nor runtime_resume after a failed
+>> runtime_suspend. Nothing ever resumes the domain. Hotplug and config
+>> space accesses stop working, and the next runtime suspend attempt
+>> suspends an already suspended domain.
+>>
+>> This happens on Qualcomm USB4 routers whenever the router firmware does
+>> not acknowledge the sleep request in time. The op then returns -EBUSY
+>> with the router still up.
+> 
+> Is there a reason why the firmware does not ack it in time?
 
-Add .get_trend() to report rising at or above the trip and dropping
-below it, caching the last .get_temp() reading under tz->lock.
+Mostly PEBKAC. I think we can drop it.
 
-Pixel 6, non-debug kernel, 250 ms polling, one boot, 2 to 3 runs per
-cell, measured without
-"thermal/drivers/samsung: acpm-tmu: honour low if unpolled". That patch
-never arms the falling comparator with the trips used here, so it does
-not change these runs. Columns are TMU interrupts, peak temperature of
-the big cluster zone and the throughput of a busy loop on the two
-Cortex-X1 cores in million iterations per second.
-
-Both Cortex-X1 cores loaded for 8 s:
-
-          step_wise                    power_allocator
-  before  85-232 101-102 °C 0.87-1.10  28 82-83 °C 0.50-0.51
-  after   4-6    98-100 °C  1.03-1.06  28 83-85 °C 0.46-0.49
-
-All eight cores loaded for 60 s under step_wise:
-
-  before  3700-4450 104-105 °C 0.64-0.66
-  after   9-95      100-101 °C 0.72-0.77
-
-"arm64: dts: exynos: gs101: tune CPU thermal zones" tunes DT polling and
-sustainable-power for power_allocator.
-
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
----
- drivers/thermal/samsung/acpm-tmu.c | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/thermal/samsung/acpm-tmu.c b/drivers/thermal/samsung/acpm-tmu.c
-index 6331bec60b43..c6dd81d529cb 100644
---- a/drivers/thermal/samsung/acpm-tmu.c
-+++ b/drivers/thermal/samsung/acpm-tmu.c
-@@ -80,9 +80,10 @@ struct acpm_tmu_sensor {
- 	enum thermal_device_mode mode;
- 	bool enabled;
- 	int fall_low; /* -INT_MAX while FALL[0] is parked */
--	/* Last requested window, protected by the thermal zone lock */
-+	/* Protected by the thermal zone lock */
- 	int low;
- 	int high;
-+	int temp;
- };
- 
- struct acpm_tmu_priv {
-@@ -235,6 +236,26 @@ static int acpm_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
- 		return ret;
- 
- 	*temp = acpm_temp * MILLIDEGREE_PER_DEGREE;
-+	sensor->temp = *temp;
-+
-+	return 0;
-+}
-+
-+static int acpm_tmu_get_trend(struct thermal_zone_device *tz,
-+			      const struct thermal_trip *trip,
-+			      enum thermal_trend *trend)
-+{
-+	struct acpm_tmu_sensor *sensor = thermal_zone_device_priv(tz);
-+
-+	if (sensor->temp == THERMAL_TEMP_INVALID)
-+		return -EINVAL;
-+
-+	/*
-+	 * Cluster temperatures swing faster than polling can track, so a
-+	 * two-sample delta is unreliable.
-+	 */
-+	*trend = sensor->temp >= trip->temperature ? THERMAL_TREND_RAISING :
-+						      THERMAL_TREND_DROPPING;
- 
- 	return 0;
- }
-@@ -444,6 +465,7 @@ static int acpm_tmu_change_mode(struct thermal_zone_device *tz,
- static const struct thermal_zone_device_ops acpm_tmu_sensor_ops = {
- 	.change_mode = acpm_tmu_change_mode,
- 	.get_temp = acpm_tmu_get_temp,
-+	.get_trend = acpm_tmu_get_trend,
- 	.set_trips = acpm_tmu_set_trips,
- 	.set_trip_temp = acpm_tmu_set_trip_temp,
- };
-@@ -624,6 +646,7 @@ static int acpm_tmu_probe(struct platform_device *pdev)
- 		sensor->fall_low = -INT_MAX;
- 		sensor->low = -INT_MAX;
- 		sensor->high = INT_MAX;
-+		sensor->temp = THERMAL_TEMP_INVALID;
- 
- 		tzd = devm_thermal_of_zone_register(dev, i, sensor,
- 						    &acpm_tmu_sensor_ops);
-
--- 
-2.56.1.915.g69d5ec7298-goog
-
+Konrad
