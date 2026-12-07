@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673285;
-	b=DMHToWDMAoZi18kks+eqspdEWkknGhhUPU3gJelxbL2WoXTqPaGaUzugvWb+jV/F1RnJ
-	 hzFreCVbDy4j/jrX7ymQohiznqCVHAIiDElHXwaHK/XsJ0+kNJxm3bxiTPZSxCnUVBn1q
-	 HIuFBM8xql+DmZ1DP/ysg+1ByG0FvLc/+caTvGoyC0MljNaGSKyUgYdQPPnulhnSPN+ie
-	 3sHnJXV72cSZPdqmBHemcaqdDspELbt2LUjj4N+qe0bsKuIVIxdFq+kVGUc4GjelasJHa
-	 mcKWhee9v7W967Lu941jmBhjXKwOb4y4nvCKxIezb5UV3hbXjggqYL3r8RJYx0Qqt0w==
+	t=1796673302;
+	b=1Fm/33XRXf5PqyndMRrEHWpUQYbGjI6EuyHDwTvHuXEkJMKUUxLwVgLYXKwWcZobjSkJ
+	 4QYthMsZ++dIVDERNByo/FlBkIc4u0sfQZ7Y7gYGbK92sHIbiR+jQxzl3QpE9Jo3O/XSJ
+	 b0IfEL1u+Hi0j6u3Uf47mfSTPgGRfPlCy68wjfG4l70MOINr/1avfZjhXBjWdVeH46W1A
+	 OnvExdhw/DLZlp1X66v6Y0A7YReV8iAulpOjmIKAvCcrmDWF4CNGBE7uo7qJWm2bLvK9V
+	 tXlwgQOcYGxK0yTbaEZPE6ismQEXFTo1zkxcrbVSdliH6z1FSFfOOfK6vGEMGtBom4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673302;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uf49w+lzk2Af9gnSoNV/exTjzORWu/CJr9tzX0eVikU=;
-	b=Rt6pvCc+5g6gUA0TKdpoDK9+27t1NX9ntOUWOtHTeONfbzNtoheOjHqm40BldeAsk8Wc
-	 6JdYuhcLDLbkNNQKz/XlXVy5vfV6ux09o0Oh18CRn01/GoaMEFcdbgKo8xeTaTpwZpcxt
-	 P80pHj34wbnjNyzBr6V8PBwg+mTo1M4083pYnibvi/0HsuLl3Fg4FlXoYktfATEnKTPfo
-	 4Ts1zA8eP5K2AvOODRSr0slmg4J51XrPfFAPsblG/IguLQgqnmhC8lQn7hXM4apS+ggby
-	 1woyysXkPhSRLypz0qG9Efi0gq+kKUG2Ap4J5tP3ul3YSTAR4lqIu+ghTWlvkqTw8oA==
+	bh=HStc2At7aQxLvdh4AMwHZHrIzcKeRRgwib9bQ4B0s/k=;
+	b=oenL1LZG6WIRBokc/bLw9J0/IlM+XDK6N0WvLrNHllijhFBqjORjheWfRwCJuXGBrlLt
+	 bZRJG4QWuFIWFzLhXJReE3Lyi/0yrIYviyDcVZ/tceU+CMoppJjE50OECSOhCrnriZVJw
+	 s4y0R6h1XSbWAPBuAKDwAyadFoEYv4eDWBMUb41ejWJ7DehZ/j3+8w7w7WvLAmJ4dLYPy
+	 j6TByqJnhOZoax3bB/4OuFooXNx3H78SPzD3Mnm9UaTtPqyny7y7qBkhdi4le5I59P3k4
+	 XJE5YqXAOkpQiIg5DV/ERKkCJ/7Un0ENERdZLzOU3msSLjdM/NgH4hUaSaXkoWRAUEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mbe1fO9x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2+0HCea;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 453AC606A31C;
-	Mon,  7 Dec 2026 19:54:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A502606A31C
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 19:55:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mbe1fO9x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 696571F00936;
-	Mon,  7 Dec 2026 19:54:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2+0HCea
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CEC31F00936;
+	Mon,  7 Dec 2026 19:54:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673284;
-	bh=uf49w+lzk2Af9gnSoNV/exTjzORWu/CJr9tzX0eVikU=;
+	s=k20260515; t=1796673301;
+	bh=HStc2At7aQxLvdh4AMwHZHrIzcKeRRgwib9bQ4B0s/k=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Mbe1fO9x+/s4Bdw5HQaigfmqSst8MTN2lQ8fnVprLPW/DxdpAnBi8zohCJOWXhMSZ
-	 jRUhGipyMXZuvKjZEFl3N0otWMrdYP81gU6CRbxgtgTN/eX/R8ewU1Wl3BF/ZEE8og
-	 jWkQaTymu/n6AEzjhZfiubpH+4o8ZRixe8pw4mgxbtKLsyRJXSfeYsO8dMGD+9pvLV
-	 JRDmvlG41+Kb/BWqNYKXZdlzUlJoGfKIybw8VIufdNX+uv4JUarTripiDN/zJUpz9A
-	 lo3tN4pvhfBrzm1xWR8UKJ8/JR4E4zZUBRNh8Lj7mT9+xBoj1PX5blIShTs7hqG67K
-	 OuWdvtEyTWvxQ==
-Date: Mon, 7 Dec 2026 19:54:41 +0000
+	b=M2+0HCeaRUN3pOMOLTkxHRqOL2uXeNTSNJaAwZOuLqLyWEVomOkn2roivYe6vo/L6
+	 KSm+FxDNnFRSZXNXdwKEY7Ffp+hanMPh6hDt9dJiWSyOzGkNIMvHCBhkPfkOKtmKln
+	 TTBd2iOcPLmKhVJXXSg9emvS70fsawbvtDjwjiaDJuBtPq3B2sJ3KRgwg7qU6BUhmQ
+	 gOFf9U5jFYPg6FE3Oq18M+2wjGnHrDyHanoGHfF5MYlYt6k+Q34GfWlLG/ffUpgwZu
+	 ppSH7RrgQherFWcUMlfgIT+3lxDB5PoSbRSrkfdAfkj+VXkpRGXFC+FMEN3NLPnzVq
+	 YeMTdT71b4elg==
+Date: Mon, 7 Dec 2026 19:54:57 +0000
 From: Conor Dooley <conor@kernel.org>
-To: mazziesaccount@gmail.com
-Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org,
-	robh@kernel.org, conor+dt@kernel.org,
-	Jonathan Cameron <jic23@kernel.org>,
-	open list <linux-iio@vger.kernel.org>
-Subject: Re: [PATCH v2 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
-Message-ID: <20261207-wrath-debtless-83b6ccc7cfdb@spud>
-References: <cover.1796635514.git.mazziesaccount@gmail.com>
- <f1269fd5a90b6b826210cf2f05e62cbf3ac44da9.1796635514.git.mazziesaccount@gmail.com>
- <sashiko-outbox-253734@kernel.org>
- <2a4eee6a-7958-41f3-9299-a36074c4048a@linux.dev>
+To: Frank Obergfell <frank.obergfell@bytesatwork.ch>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: display: panel: Add youritech
+ ET050WV05 5" LVDS Panel
+Message-ID: <20261207-shivering-grumbling-73703234af2e@spud>
+References: <Message-ID-deines-v1-0/2-Cover-Letters>
+ <20261207092756.415080-1-frank.obergfell@bytesatwork.ch>
+ <20261207092756.415080-2-frank.obergfell@bytesatwork.ch>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,82 +68,26 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="vaOkaKtfD+/Wru72"
+	protocol="application/pgp-signature"; boundary="A/ATXL/eaY8SIvLk"
 Content-Disposition: inline
-In-Reply-To: <2a4eee6a-7958-41f3-9299-a36074c4048a@linux.dev>
+In-Reply-To: <20261207092756.415080-2-frank.obergfell@bytesatwork.ch>
 
---vaOkaKtfD+/Wru72
+--A/ATXL/eaY8SIvLk
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2026 at 12:44:59PM +0200, Matti Vaittinen wrote:
-> On 07/12/2026 11:48, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Low] dt-bindings: iio: dac: rohm,bd79703 allows vfs-supply on BD797x0
-> >    and BD797x1
-> > --
-> >=20
-> > commit 46a423f07bec1edbb1b22fa33bc3e8483542d330
-> > Author: Matti Vaittinen <mazziesaccount@gmail.com>
-> >=20
-> > dt-bindings: iio: dac: Add ROHM BD7971x
-> >=20
-> > This commit adds compatibles and documentation for the 10-bit ROHM
-> > BD79710, BD79711, BD79712, and BD79713 DACs to the rohm,bd79703
-> > Devicetree binding schema, and requires vfs-supply for the BD79712 and
-> > BD79713 variants.
-> >=20
-> > > diff --git a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.y=
-aml b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
-> > > index 1ec44e62f50bf..4a37c7c39789f 100644
-> > > --- a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
-> > > +++ b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
-> >=20
-> > [ ... ]
-> >=20
-> > > @@ -57,6 +67,8 @@ if:
-> > >           enum:
-> > >             - rohm,bd79702
-> > >             - rohm,bd79703
-> > > +          - rohm,bd79712
-> > > +          - rohm,bd79713
-> > >   then:
-> > >     required:
-> > >       - vfs-supply
-> >=20
-> > [Severity: Low]
-> > Should this conditional also have an else branch that disallows
-> > vfs-supply?
-> >=20
-> > Because vfs-supply is declared under top-level properties, dtbs_check
-> > still accepts it on rohm,bd79710 and rohm,bd79711 (as well as
-> > rohm,bd79700 and rohm,bd79701) even though those variants have no Vfs
-> > pin.  Adding an else branch with properties: vfs-supply: false would
-> > reject invalid nodes that specify it.
-> >=20
->=20
-> This comment seems valid to me. It is not directly related to adding the
-> support for bd7971x -family of DACs though. The comment is true even with=
-out
-> this patch.
->=20
-> OTOH, the patch 1/4 is already an unrelated [to adding the bd7971x family]
-> binding fix, so I will include also this fix if there is a need to respin.
-> Else I'll send it as an independent fix.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-SGTM
-
---vaOkaKtfD+/Wru72
+--A/ATXL/eaY8SIvLk
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcPAQAKCRB4tDGHoIJi
-0qiKAQCw4qU6lwoUZEtPDfTsai0cCNkectL97T8O1V2N+ihCmAEA/zJGLcS7ke1g
-9eUIR1YsF0SzNqL0e2Fvv2VFvpQ5wgs=
-=1wb5
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcPEAAKCRB4tDGHoIJi
+0v0TAQDwHHWPHyG5yXVFMCHWSRCmL+EcxJXpHKHKfNd4G49GhAD/brNgiKF4NVQt
+Esr20NjLgutYOxN2mQbYT4vA3PyIsgk=
+=8rJW
 -----END PGP SIGNATURE-----
 
---vaOkaKtfD+/Wru72--
+--A/ATXL/eaY8SIvLk--
