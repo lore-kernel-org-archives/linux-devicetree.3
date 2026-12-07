@@ -1,96 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634085;
-	b=VQBMnyoFEakDP8mwaY81AKKfpcxIJbR3yblOSFLQd93IvJzsmebEfoOQzCjP+kfhx/xx
-	 B+/aDUrxfEUMa6RtZlobiIpZmpox7l22FnPr/dcxlzrBTw50ipM4bl8wOIX3bUWN9wNiJ
-	 uLMLMlKSuzYEY5nmjJAW+vDsGWwL3favukM3SFpYOqdsKGmBbtsT+KFAWyPyUCu0wwhse
-	 /hLuBpZ/pm36EMYu3NRCv9W2CCigRfJv2pkOPG6v3O+3MlSCgujsMITY0zRLoI03VtO5Y
-	 4mA+NqHMJeZrp47rSvD6pR+FXLhcuPVEehS4vahmE/ozdvpBxjquo5qqCjT4hekBTPg==
+	t=1796634186;
+	b=i9ZDoPFwZvhR3fLqRTKYG6aZwTI5WFO80+4A6RAcAhvQyHug1OAOxEV266zEzh+8XK82
+	 RvyW7VYWA5B3vMLDNIc/7BBLjlh0brWx19OCl0p3LpmfeemfyHhRIKQcH/9TEcEZZwpFM
+	 slqwGGz1smhuBQFki1Mm1Hij8iuDknk4+0Y5bYbB/x50QkMG1JOz/vRift95EvfBtcKSf
+	 tRJK6cqbhw7UuaizxrZ12qQa5rosbJTZll5Qfe0mq4csFxU5n5I9fiUcWCUSn2wvKAUmN
+	 lif/3oexbiDSPWVBiS40Cy3o1UmzYmblIFSn7H7KJ0GVwsbwG+x4bzISPVy3SQJypWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634085;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=Zqk9kk7GxC/6Un9vIWzYphggGUUbq0kicmBZEWX5t2o=;
-	b=wLm5d93tbYDqMSGbpFnq6JU1tZAQsgBYSO7GxmSIvP5PGF7e/JSzQ9gzlwd6dWU7Casw
-	 lg4LMarySNlXlSQ1NkP4Kl0NktxxjpH1oiPkG82yZre/TuT46iMQyVjeh++IyLnJyn0jY
-	 cCOdC96H09ynoEhaGiwMVfMt91X1DtwpMWnLDmgukTfsqHRV7GsSw6K+plgXNo3ZszeMW
-	 nWddBVU80rEtSAIF8815Onokr4YF57ellI5ndOwgs1s2oJk/NrRhtrnEiuqRkc6KsJDt+
-	 FnJxEEeC6WDvMHDiIjukAM0S7QgZXxJ0AO4EVcP+gmr3GPTSVAqNm1q/b0qxAozQ1lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796634186;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xptdYMeehcHi3V8fZrTWJy772+ykfY8TN/h0jVWlrfM=;
+	b=3KT9o7fGnT77eGfH4ioxsegPwvtoxwo4n7tTIewM4jpgtS55RkC7+KsaXuUiitzSIODz
+	 sRYxwOinArSYo3EC+h/Z9AGzgVD60WgzWXvcw4/pVeHg0tuwhNKwwnq5KZhyrvZKDYpI/
+	 9PPN47Xx/HUEhyEyp3IWpqzDgEpaJ7Dgl/F3XBjLyookQdIojVAOtbIzqsLExkM5EWZBQ
+	 HfoH2i7qIawUwp9hLluGze1oEBim2kx/6iDOY+qfn9xR8G/sxMlZuz9wt1i30Ik5s9Ukn
+	 Po5KbxkJ7VvuaNI0Y1fMMh7tKfrrynz9lmLkfzoNTxXxm5ejW6nNlkiqw2i+P4I2nuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SK2I263K;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytesatwork.ch;
+	spf=pass smtp.mailfrom=bytesatwork.ch;
+	dkim=pass header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BWBB1hbu;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B2D4606A31D;
-	Mon,  7 Dec 2026 09:01:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B2D4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DF08606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 09:03:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DF08606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bytesatwork.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytesatwork.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SK2I263K
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id D9E0E1A19B6;
-	Mon,  7 Dec 2026 09:01:22 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A7C53602E2;
-	Mon,  7 Dec 2026 09:01:22 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 202C811EA1531;
-	Mon, 07 Dec 2026 10:01:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796634080; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Zqk9kk7GxC/6Un9vIWzYphggGUUbq0kicmBZEWX5t2o=;
-	b=SK2I263KwsymMIAABInP+Aa3uVCshggTCAsKHJiVIBShvkC18M1ki4DaVSNMjZAxGTsIo8
-	w+/vOrw02hefotw1hEqJhEKE/yf8FiTV62JWnmJizi5jfN3JE5gXwYGd3ytTHFtWiAHZWy
-	aIBL1A+L6UdokrdEysokgYNmD1AVARc+FiX5wN7S+QKM6oTAalwU00G6VGQgFlezDZB1J4
-	VNBL0PhxkRQCTIM9iYUF5F/OfEoqn5V49FVJ8CtxzBV75tMZAoextE7QWb+3Rz5Sw8I/Hm
-	UsS3QIvF6hjFTylnUiMixVSKF9PYRVZUxrwuFoDKdQnSmMC2jkc2++43Q5ZN1w==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: Swapnil Kashinath Jakhade <sjakhade@cadence.com>,
- Milind Parab <mparab@cadence.com>
-Cc: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- "thomas.petazzoni@bootlin.com" <thomas.petazzoni@bootlin.com>,
- Chintan Vankar <c-vankar@ti.com>, Abhash Kumar Jha <a-kumar2@ti.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "linux-phy@lists.infradead.org" <linux-phy@lists.infradead.org>,
- Dmitry Guzman <Dmitry.Guzman@mobileye.com>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject:
- Re: [PATCH v2 06/22] phy: torrent: fix `RX_DIAG_NQST_CTRL` register address
-Date: Mon, 07 Dec 2026 10:01:08 +0100
-Message-ID: <1Gxpa8K2QaG14Y43brM5XQ@bootlin.com>
-In-Reply-To: <h4JgwitLRBSdcLppi-K_Xw@bootlin.com>
-References:
- <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <DS0PR07MB11686704DF7F405A563D54C1FC54A2@DS0PR07MB11686.namprd07.prod.outlook.com>
- <h4JgwitLRBSdcLppi-K_Xw@bootlin.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BWBB1hbu
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so1690397f8f.3
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 01:03:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytesatwork-ch.20260707.gappssmtp.com; s=20260707; t=1796634183; x=1797238983; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xptdYMeehcHi3V8fZrTWJy772+ykfY8TN/h0jVWlrfM=;
+        b=BWBB1hbuT+rP1VZZjvH45xpBS1Frhev+aydBVQ8jAaZVT4DyzzW2EOssSoEuXjMXBS
+         z3Cr+td5cxBn5Nsr/niqOP6wqVoExkxI5ZOJXJnc5kk96hwCtqmbu/JFyd5EETzWev1z
+         K9tsmgPNPQIOe0xxU54oFs8thKIEFmxzKf/HIiLrfsJYNZe/Pk1d2a8eUszyh876dtys
+         S9PDOlT9sXqOAiPIfRiwj16Yaqpi4jUfk6osQcb2d3xCm4LGYfmd6HaNZkZ9z2AllcfJ
+         SptNXjl7IjNLjtCZ1PM/ltzR3iu9j2sDj4YWlBJHlFO7iXuryLhHSFF++NefNc6peBBq
+         dMzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796634183; x=1797238983;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xptdYMeehcHi3V8fZrTWJy772+ykfY8TN/h0jVWlrfM=;
+        b=aDG4sLt9E3tvUhKnC+LV7TvMuLRT3X4JbM0TkR7q2TPq1wjwDEDCBXAui36MY0z2Kd
+         KiokuW9IBpYjO6uvXOYpnNr5VU5Q24yYYigEInr6ou3qTMm/5gzvkXQwDl/0KVjydS7j
+         n2SuqkVmmWZfq/w2rxvgkEg+ZYexDTGd/Vo3zVWqtQhEkpzKcHm/1e/1LeNOyYjmVKuF
+         eULxdoogm6OYNXqYjFOugpfoOg4Rn6H9GHZExJhAX/fd1R3jrxgAMqNRz2APCCSTGXlN
+         LN9YOd6EsB2Zi8cz0p/SmMLR5ZPFuCjZEeZ4OetR3J03R1hauZe3oHnv/DkNkWBGovue
+         GnXA==
+X-Forwarded-Encrypted: i=1; AL+hErHmewIT88ZN3EavPWVHvg3J9mOM3Vn/DfdeLvAMR3GTuMOry94CWI/jhnQ5ML4o/vOtfrxR7McLUeAs@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuCGTGVT07d/jFTWx77Isjq30aqNaqHWnnr2UljPiSUiIZjss/
+	mUvHnf6zRR7qZdjiKnMPPUPFePHIRK7qHNnqGp6jyWRYnSaZnn9jMD0wXPR39RSDTa0=
+X-Gm-Gg: AZFdTZfj7oK3skJHMRqnhIhwHz/pqgl+oU30IYkkdgVRwqdjKd4z0Mkm5o6WLS7dHOq
+	yFpk80odpPCFSJtsJptjlzLp4GcxlztZsPUwzBD2L7+14er+iXEj69U3YUF2jqQea7h9d5uKmnY
+	9g2w8lK8oLfkIJTBMwSFe3zmYEqBydrfXXqFjtA9R6RaZhVPa89+0LjjZEkbLdRINAC/DEDKto8
+	Ri6QUa4bicfa32epyTyIWDk8WcYXyMMZtvA5+kJ/D3me7qexo2cCeRbci+eb4Ej6dAem4JvEI3V
+	VB6pp75KGNgPq10vh67RVtr6CTSCe6hypKCQEnpnINZZPWTpHDICF8ftXu6hkLWP7iITC4dHZSD
+	s7vVyr7mUCskP7Uv3vNKxhhGDXf+UEHyfiffq/oQy/9IPuxqjuqDBmSeAsV7XJj1/jsGX5x8ipl
+	klLRrSFlgX07GjFvxGfKhZZhLj9J5z0tLQm/f0BUFgtasffLNGBQjMwpu9C2KBVposeZpVkbGnD
+	tlZH0euwDboFFDHNB5amC0RrnT/Sg+9vEs6d/XBQQt0ZYR2hpSterdFXJtiYe9LDX2qzFjFf4bL
+	Wk2XZcOhQLZjiyrIU28JepVz3R6bd5HXxhgrHmCZ4sE1kEzmRMo4YrL/BiU5n12IRrDDwicfzf6
+	aiNCTzXY3tw==
+X-Received: by 2002:a05:6000:45c1:b0:4a7:518f:bec2 with SMTP id ffacd0b85a97d-4d1e909aff5mr10802107f8f.28.1796634183267;
+        Mon, 07 Dec 2026 01:03:03 -0800 (PST)
+Received: from frobdeb.bytesatwork.ch (162.40.150.83.ftth.as8758.net. [83.150.40.162])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41e06sm22654124f8f.24.2026.12.07.01.03.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 01:03:02 -0800 (PST)
+From: Frank Obergfell <frank.obergfell@bytesatwork.ch>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	Frank Obergfell <frank.obergfell@bytesatwork.ch>
+Subject: [PATCH 0/2] drm/panel: simple: Add Youritech ET050WV05 5" LVDS panel
+Date: Mon,  7 Dec 2026 10:02:40 +0100
+Message-ID: <20261207090242.410114-1-frank.obergfell@bytesatwork.ch>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -100,78 +106,26 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Friday, December 4, 2026 at 3:00=E2=80=AFPM, Benjamin Robin wrote:
-> On Friday, December 4, 2026 at 12:50=E2=80=AFPM, Swapnil Kashinath Jakhad=
-e wrote:
-> > > From: Dmitry Guzman <Dmitry.Guzman@mobileye.com>
-> > >=20
-> > > The address of register `RX_DIAG_NQST_CTRL` is defined as 0x01E5.
-> > > According to the datasheet, the correct address is 0x01E6.
-> > >=20
-> > > Fix the register address value by replacing `0x01E5` with `0x01E6`.
-> > >=20
-> >=20
-> > Could you please clarify which datasheet is being referenced here? The =
-earlier register
-> > offset is correct (as per cdn_sd0801_t16ffc_pmaspec_r130_v0.24.pdf) for=
- the Torrent (SD0801)
-> > PHY implemented on the T16FFC process node.
-> > Register offsets may differ slightly across implementations based on di=
-fferent process nodes,
-> > so, this may need a proper handling.
->=20
-> I have the following versions, provided by Mobileye:
->  - cdn_sd0801_t5g_intgrguide_r130_v2.9.pdf (IP Rev: R130 - Doc Rev: V0.11,
->    June 01, 2023)
->  - cdn_sd0801_t5g_pmaspec_r130_v0.14.pdf
->=20
-> I have not checked, yet, with Dmitry Guzman why this fix was made;
-> I'm going to ask him.
+This series adds Device Tree binding and panel-simple driver support for
+the Youritech ET050WV05 5" WVGA (800x480) LVDS TFT LCD panel, along with
+the Shenzhen Youritech vendor prefix.
 
-After verification with Mobileye, the Torrent PHY integrated in their SoC
-is an SD0801, TSMC-5, rev 100 (verified by reading the identification
-registers).
+The panel has been tested on bytesatwork hardware.
 
-In their SoC, both `block_offset` and `reg_offset` are equal to 1.
+Frank Obergfell (1):
+  dt-bindings: display: panel: Add youritech ET050WV05 5" LVDS Panel
 
-The value 0x0b98 is read at offset 0x103cc with this version of the
-Torrent PHY, which means that the correct address for `RX_DIAG_NQST_CTRL`
-is 0x01E6 for their SoC.
+Stephan Dünner (1):
+  drm/panel: simple: Add Youritech ET050WV05 panel
 
-Do you know when the register layout changed for at least these
-registers: `RX_DIAG_DFE_AMP_TUNE_4`, `RX_DIAG_REE_DAC_CTRL`, and
-`RX_DIAG_NQST_CTRL`?
+ .../bindings/display/panel/panel-simple.yaml  |  2 ++
+ .../devicetree/bindings/vendor-prefixes.yaml  |  2 ++
+ drivers/gpu/drm/panel/panel-simple.c          | 30 +++++++++++++++++++
+ 3 files changed, 34 insertions(+)
 
-In other words, what is the correct logic to follow for these
-three register addresses?
-
-Could you also confirm that the register address of
-`RX_DIAG_SIGDET_TUNE` has not changed?
-
-> Right after receiving your email, I checked on the J784S4XEVM
-> (TSMC-16, rev 130). The address 0x050783CA (register offset 0x01E5)
-> returns 0x0B98, which is the default value of RX_DIAG_NQST_CTRL.
->=20
-> So it looks like the previous address for RX_DIAG_NQST_CTRL was right
-> I will drop that patch (at least in its current form) in v3.
->=20
-> I tried to check the default values of the surrounding registers,
-> but most of the expected values do not match. Was the
-> RX_DIAG_DFE_AMP_TUNE_4 register dropped?
->=20
-> Do you know whether a more recent version of the user guide can be shared?
-> I will ask Mobileye (again), but they previously said that it is the late=
-st
-> version they have for integrating the Torrent PHY in their SoC.
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
+-- 
+2.47.3
 
