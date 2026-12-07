@@ -1,44 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.88.81.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636525;
-	b=epspzSI/WU45/4mcZV+Zr68aHS4Hkbhlbivxv4q3ieaD2hFE4FFwEhdI41ckCx9igWdF
-	 Q/GDMxERfRAT+/6HCRSbGVMkpAf0KcZm55k1IA2B6kNJ57jcdB57wSgVLyAo5u46kmD9S
-	 BNu++0c1fUj3/GuVQL59pVkdbv+ZhavMoIwUbHKLZ+TSkxvDdEjx/a+a1G8LJ5QI8OhAM
-	 5RQAJPS1W16zSTSS7jaUJ8vq0cz9H4RdndYUs0R9NFIaU8JDySPVExYGosQ69YmxoaqMY
-	 EoiQi4oUVWqw9JuuOUCHqfVEE5tVlqMLThyhzqqHMiSxJP8XsVH0kui5p16SEHqBc4Q==
+	t=1796636610;
+	b=N2nheeJe259ouPT6Y7hSIgWVHBaOTTjk7xkbvxwm9lA2SE2lna6MWwGqM+oaLodROePj
+	 2rzlKKBxJd5obpOG/HDeyfsspk5JDn54a6wfQ5OxyHRFvao1QNm15qPTj64VrrXQlmUbl
+	 MkE5RhITcIV7ip9tjzM82WiHAOpJdP1aLcXpyshcq5E2y8HdKF3ulLBV3fhCjlBBUjTC+
+	 tJ/KEWAyRE8eI3cv24NjHOw6nUfETBqxiRN512u1dtyiNBuiQLEej3XIWKOOw/1lurE0d
+	 MXxPs/C4fvs8IN2/x+954V/+OmKkFGH1gsPoDoc8avigKTcwsYQ/Yp8Pbc+uoyJlkmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636525;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=zN2oufsgdrjsK5crWuMl6b2cZDb2oarIEBrjcu1kXyU=;
-	b=m6usAAMvmEgc+MhgYqPvJvjUkPs5EBAmLUivMuUV8MCFlBcu3TDxlfBQX54baWMgT/Ac
-	 rqhDfDpMUOcWNt8v4nwDj+V5Qji5aQOMrrVEO8iIAeIQAJ2lL414X/CquFMEueS3adViF
-	 SWxLYFeOLx/fk4eYMY8veP2YNj59NNPRyYWMc0PNjCT/OlCQ7hLMm8Ye6UrA4gVhYNI8i
-	 QtfWDHvCCsnDTCpF+DPxbE3z2td0X3YotRgwS3idfWv/q1z72gSYHKinZUshDMl4CqaKR
-	 F3e8leAZpFJRrWZrM7TZboa2kL500REJfiOVe2GzO1A8Fh2eYvuWFsV7CigI2tZaH8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636610;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=tkZxm/01FKZQ6sy3BVb2TH2fCaBlOz23ae+I7b76cug=;
+	b=WyMIwA1ovyaU6wqK49avmMzKhrlR2gK6n18WjVAGla0eIxaCKGDHXzy8hsSx7hSEv1qT
+	 iRD5ZWT2qB1rM9QhH04TniSemAGkArI4KBvlHAawV/8BhcoLQPKrHKSSRkP4HzdGeAbR7
+	 6RgHi2inCHX7PsloYOFRFRqRPxQji3s4F+J/SUd1ytq8YAhFz26bsPk1RWjg+BuIppEo7
+	 /OCRg7/YVmcYn9d4rB+U+VbM6mpoXelUUmwQgWHQzFN+jVUQzdrsZqKsIc5mWcHDVz0ZD
+	 wUaeOrSW5t6E8vjRovi4U2l3OFWrfgPs225OSua4bkfXo49xv7u3N/lixCf+CAI8d9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=VdX7Bxba;
-	arc=none smtp.remote-ip=47.88.81.170
-Received: from mail-m81170.netease.com (mail-m81170.netease.com [47.88.81.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FEFTvNld;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A31606A33B;
-	Mon,  7 Dec 2026 09:42:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60A31606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15D1606A31D;
+	Mon,  7 Dec 2026 09:43:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A15D1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=VdX7Bxba
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6ffdbc955;
-	Mon, 7 Dec 2026 17:41:52 +0800 (GMT+08:00)
-Message-ID: <90471fd0-37eb-4d5f-ae81-297077ef5db5@rock-chips.com>
-Date: Mon, 7 Dec 2026 17:41:50 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FEFTvNld
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796636610; x=1828172610;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=tkZxm/01FKZQ6sy3BVb2TH2fCaBlOz23ae+I7b76cug=;
+  b=FEFTvNldf1KzjOm1RR/rQBBP3Mt+7a3OwWVTzL3txSzcogIcxv/CYA47
+   JgvmVvOKoUaGLPxhBJRLdikZG12vj51IF4gTh3nd0kkVLLpfvuav9clgz
+   J1GDiiSv6NRGZaH86gF2csaj2v57GNxwKfThqfnAgHrNG5Cukt9Xa6yXG
+   xVPoeFuQRXERQJz821kIbz4KhrzPHEpo/7R/VbaCHHJvpAUv4RaCGpXUr
+   0WcOT8KbPIPpejHZAAZ59NW9hG27B35JiRz7YUWdyfgW/h/AxVh9PLF2Q
+   xr5vu43BZ2Q+l9Bvn+lfldXOYhdxJrHBeOw+1KKD+0GkE4DwGEAja4yn/
+   Q==;
+X-CSE-ConnectionGUID: /O9LmWv5Tj2K+GJFsXoOgQ==
+X-CSE-MsgGUID: 32Sdb4YpTJC6YIG9csF8tQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5560247"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5560247"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:43:23 -0800
+X-CSE-ConnectionGUID: UihVR9efSS+Qcvuwd8yeIA==
+X-CSE-MsgGUID: QPX93K8USv6mA/pPcHkDEg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14872366"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:43:20 -0800
+Date: Mon, 7 Dec 2026 11:43:17 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Jonathan Cameron <jic23@kernel.org>,
+	David Laight <david.laight.linux@gmail.com>
+Cc: Janani Sunil <janani.sunil@analog.com>,
+	Marcelo Schmitt <marcelo.schmitt@analog.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Ana-Maria Cusco <ana-maria.cusco@analog.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux@analog.com, devicetree@vger.kernel.org,
+	Janani Sunil <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH 07/18] iio: adc: ad4170-4: Fix overflow in sample rate
+ fractional part
+Message-ID: <axZ_tQ6rH7UtdRm8@ashevche-desk.local>
+References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
+ <20261203-ad419x-release-v1-7-18578ab50524@analog.com>
+ <axGjK6SiqLf3lzKd@ashevche-desk.local>
+ <20261206201358.57b7a7c2@jic23-hlaptop>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -48,66 +94,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org,
- Kevin Zhuang <kevin.zhuang@focalcrest.com>
-Subject: Re: [PATCH 3/4] arm64: dts: rockchip: Add Mixtile Blade 3
-To: ricardo@pardini.net, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-References: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
- <20261206-rk3588-mixtile-blade3-v1-3-49e5e73f3968@pardini.net>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261206-rk3588-mixtile-blade3-v1-3-49e5e73f3968@pardini.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa24fe1912c03a4kunm161e01bb356df2
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSR1IVkkfGk8dHR1NQkJNGVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=VdX7Bxbax1Sh1hUC4vbDykHfmgAzOx0SDds6z4G9LTu+x3jstVJTiliZpqzEqsWVwvlD/PPNd/KbIQn8CHHmAVwMOmjRQvb9X8aC9NHLPq9eSSnGR9h7YGcXHjXjTpLcm5LpLm+CZPeXPiSMZ8Shs0XjJrUo/JNtCnUXtV/M8ac=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=zN2oufsgdrjsK5crWuMl6b2cZDb2oarIEBrjcu1kXyU=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206201358.57b7a7c2@jic23-hlaptop>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-在 2026/12/07 星期一 1:38, Ricardo Pardini via B4 Relay 写道:
-> From: Ricardo Pardini <ricardo@pardini.net>
-> 
+On Sun, Dec 06, 2026 at 08:13:58PM +0000, Jonathan Cameron wrote:
+> On Thu, 3 Dec 2026 19:13:15 +0200
+> Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+> > On Thu, Dec 03, 2026 at 04:19:47PM +0100, Janani Sunil wrote:
 
 ...
 
-> +
-> +&sdhci {
-> +	bus-width = <8>;
-> +	no-sd;
-> +	no-sdio;
-> +	non-removable;
-> +	mmc-hs200-1_8v;
+> > >  		tmp0 = div_u64_rem(st->mclk_hz, 32 * ad4170_sinc3_filt_fs_tbl[i],
+> > >  				   &tmp1);
+> > > -		tmp1 = mult_frac(tmp1, MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);
+> > > +		tmp1 = div_u64((u64)tmp1 * MICRO,
+> > > +			       32 * ad4170_sinc3_filt_fs_tbl[i]);  
+> > 
+> > A single line is okay in this case.
+> > 
+> > 		tmp1 = div_u64((u64)tmp1 * MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);
+> 
+> Sashiko calls out some issues with the patch description.
+> 
+> I also wonder if we can tweak mult_frac() to deal with 64 bit division?
+> Would be some fun __builtin_choose_expr stuff.
+> 
+> Not sure we need all the options, but some lazy LLM usage later
+> (this was more or less what I was thinking it might look like!)
+> 
+> /* n / d, using math64 helpers only when operands are wider than a long. */
+> #define __div_auto(n, d)						\
+> 	__builtin_choose_expr(						\
+> 		sizeof(n) <= sizeof(long) && sizeof(d) <= sizeof(long),	\
+> 		(n) / (d),						\
+> 	__builtin_choose_expr(is_signed_type(typeof(n)),		\
+> 		__builtin_choose_expr(sizeof(d) <= sizeof(u32),		\
+> 			div_s64((n), (d)),				\
+> 			div64_s64((n), (d))),				\
+> 		__builtin_choose_expr(sizeof(d) <= sizeof(u32),		\
+> 			div_u64((n), (d)),				\
+> 			div64_u64((n), (d)))))
+> 
+> /*
+>  * mult_frac(x, n, d) - compute x * n / d without overflowing x * n,
+>  * safe for 64-bit operands (including a u64 divisor) on 32-bit arches.
+>  * Requires (d - 1) * n to fit in the type of x * n.
+>  */
+> #define mult_frac(x, n, d)						\
+> ({									\
+> 	typeof(x) __mf_x = (x);						\
+> 	typeof(n) __mf_n = (n);						\
+> 	typeof(d) __mf_d = (d);						\
+> 									\
+> 	typeof(__mf_x) __mf_q = __div_auto(__mf_x, __mf_d);		\
+> 	typeof(__mf_x) __mf_r = __mf_x - __mf_q * __mf_d;		\
+> 	__mf_q * __mf_n + __div_auto(__mf_r * __mf_n, __mf_d);		\
+> })
 
-This is redundant, as the sdhci driver already reads the supported bus
-speeds from the capability register, except for HS400.
+We need David to take a look...
 
-> +	status = "okay";
-> +};
-> +
-> +&sdmmc {
-> +	broken-cd;
+-- 
+With Best Regards,
+Andy Shevchenko
 
-no detect pin?
 
-> +	bus-width = <4>;
-> +	cap-sd-highspeed;
-> +	disable-wp;
-> +	max-frequency = <150000000>;
-> +	no-mmc;
-> +	no-sdio;
-> +	sd-uhs-sdr104;
-> +	vmmc-supply = <&vcc_3v3_sd_s0>;
-> +	vqmmc-supply = <&vccio_sd_s0>;
-> +	status = "okay";
-> +};
-> +
