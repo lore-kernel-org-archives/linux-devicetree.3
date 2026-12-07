@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796687574;
-	b=P22PQ+W8bMv1+y5tt5ly9rXjqn2/0S17+Q0jyFV7N9Ig/zA6woQRF+kcV+8z9ksZ03ul
-	 C5w1qJwnI+y1k2FWXIr9DHVJa+lMsu/EfEBhNHUu+voCyHPvamM5hcDSlngH+LE3ylE85
-	 8AKAmDQNDjvuqN9JXryl3TqEAXwzb47/6AOJwORBFD7P5OTImIdhvUh0w+8JhTNbXU8iy
-	 5rhbuhjEljkqt87FUzVshhCr6NITX489EUcTFSzK+A5MCavuutnRqLKtxHSd/X0mibkqQ
-	 VlkykkV/X36XLmZ9OLdQUVaGqgf9qHPHMDAUyV+YQOP5RHTxkaRbaQp8w1OCQ9bMy5g==
+	t=1796688417;
+	b=hJBKktmz/pfzwGk34rsvSriFwclUrbl01HGwtzMlcreS39sN9aSC4+UsuU59unpo4ZXZ
+	 wjtWT4/uUXuiFy6jpDGL6Q4rS4xIzljL3NwLxAGDOkszhl9sO78y7Wk/JrHN6jJA1r5nl
+	 Q9r0Kxa0BLuXZkeuU11xlWuo3lAhUO3XF6ul7e4j02cH1EHiiSmI7/cmsULr3aIDzbylP
+	 VvUiCe7Q1ZDeqCcTfX4Jd/TZVbPe+r0AdXb7h2WohzUq+qotbafk9QNoEWZNDgFg8kMWp
+	 nsT2eZkh2hlxmX+GAR10QyI4G1aMtusijRMQBn35qR5YxVDVPE1b/yoBF6KYU6rxBeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796687574;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Ax8aQ8CnZj6KfNtujYvrhmx9+eYH9YjckX5gAAfiuj0=;
-	b=SP5BmlGTnlinLMbF4MlL8FRiTvM+TY6DGI79kUaMg4abAliYAh/Bnqr5c/I0EgbBCV3t
-	 08/E0W6NAuGBpdTZ7sU2WGsN3cq7+d3Y7Smknb52i3nH8HOIDxYqM9HTatwZTUu0eIxSg
-	 IRZLQYEele2zyioT9lFPYlwTIJQuvg8YZPzdyNMNgP1oCV3KP2wKWZ6g68u/kw4bbealS
-	 bp2dBtWw8tWivlhptac5SIaVb7aHFBQK8T3UQbjjCSX/G0j6/LP1fjvYFA7TPtLefjO3Z
-	 s6TfRpG//9aNjc6maD135LKgSBYrsa7SblFC5Q9w60+P2QhdjEsrf7gL3Z0gynvlEYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688417;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=e0KgQaQqau9ssIa/cRG7m+We/9rIzz3R17kfNUKLh8w=;
+	b=0UA1RzDLCIXIQXgcbRbcGyjo+TEWc3HsCgswEV6s6NUIcbcddHPbsS2gaelKfhN/WA00
+	 fhGYl1thAsu3eDHvHSGWXVq+c4hT+DkrVcG76Bu3yCAsEKD+jt+D4+Z7IRN+/aT3lO3gj
+	 8AEdSBSZn20bRY4B3zd8etbh/G0+ZHG94+oBjNa1xllZeSbAdhabkgvDjo3C0W1EPkcPT
+	 +ZZzelYgFUaSPhELbIBSMJJQGEVRkb7scYUHtEnygH0WyQBzIeD/CCFrfyFYDbaBxOlk5
+	 OvB1SqPXBLh0J9Zx8fKEDV5/9EN6BUct2acRy362fuZSFzvl1m/wLF+sQsR2/GpEY8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUFqHbIk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=FgrJ29DO;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB514606A33F
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 23:52:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C504A606A31D;
+	Tue,  8 Dec 2026 00:06:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C504A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUFqHbIk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45C291F02EF2;
-	Mon,  7 Dec 2026 23:52:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796687574;
-	bh=Ax8aQ8CnZj6KfNtujYvrhmx9+eYH9YjckX5gAAfiuj0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OUFqHbIkRykJp8FgY0nPSBkI7mbdRfFlFgCBrhXJnKUExiIuHcTQuycyWtFRqRivm
-	 0QGnQiqqIYbv7CwWBi8/h7aUmow3Gq1IPrVBwWMIupj12HANV7g55u/lKlSQh2OLpp
-	 bRWA78uDm8A8dBG19PfWKbfpB9Rvjfx4wXrNzBQf8TZdu3uZLgvl4nqP86kDSuVdLm
-	 ed8AnVwMQ7UcUz+jCpYgHAepm5P0o3RnG7Dw8GpyulzXnvAIM5CuFKpfZOAILt4oq5
-	 Hr0YziCY7lxzB4Q/StI1xtEVGPDAk7Mffhkx7W9ccdL4el3GfWkqgEESXsBo5XPVGZ
-	 hmNJI7w2+3rTg==
-Message-ID: <sashiko-outbox-255416@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] arm64: dts: qcom: Add Razer Edge 5G
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Demeter Barna" <me@fromdisposition.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-razer-edge-v2-3-f45990f9d4f9@fromdisposition.org>
-References: <20261207-razer-edge-v2-0-f45990f9d4f9@fromdisposition.org>
- <20261207-razer-edge-v2-3-f45990f9d4f9@fromdisposition.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:52:53 +0000
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=FgrJ29DO
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=e0KgQaQqau9ssIa/cRG7m+We/9rIzz3R17kfNUKLh8w=; b=FgrJ29DONuEx1LA2MtMHNMiPRQ
+	4aBwDXj3kG+w9w4c2y2p/6KcTEB7IgIgOhnhdNhTbY5MFJYSbdUjO08CXAFfPHp8/PRDhbngH6ze4
+	1v1h87kmrjV5XzAnmlPl5sDhp5JdBPD3s8+Ji21uirLnMa0b6x+9K5M71H6kteeVZ/VhgkZN6jccE
+	2UBqVFgSSgwc+HUQUTFI9JA2PmtULrr66WRIBMIr7CNFBUX5Or5WCioNhssP0FVvmwhTA3P0WA+OX
+	MEXN42zJaRbv0nlihYrO/KFp2yFPfuJFxlwMdBfIHxvvmA9cA/22w9vv+nlueLebmAIXEM7HVSYzx
+	fdOZiAhw==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Stefan Nagy <stefan.nagy@ixypsilon.net>,
+	Dragan Simic <dsimic@manjaro.org>,
+	Igor Velkov <iav@iav.lv>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: rockchip: Lower the SPI flash frequency on ROCK Pi 4A/B/C
+Date: Tue,  8 Dec 2026 00:41:27 +0100
+Message-ID: <179668688572.2247511.531007898140373486.b4-ty@b4>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202-rp4-spi-10mhz-v1-1-1aaeeee61442@iav.lv>
+References: <20261202-rp4-spi-10mhz-v1-1-1aaeeee61442@iav.lv>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,123 +69,30 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] arm64: dts: qcom: PM8350 vdd-l6-l9-l10-supply wired to 1.0V
-  smps11
-- [Medium] arm64: dts: qcom: unconsumed vreg_usb_vbus drives TLMM GPIO
-  48 low at boot
-- [Low] arm64: dts: qcom: unused pm8350_adc_default pinctrl on
-  pmk8350_vadc
---
 
-commit f0f6381d03d8ee37833d716c0fd83371fee3a776
-Author: Demeter Barna <me@fromdisposition.org>
+On Wed, 02 Dec 2026 07:30:37 +0000, Igor Velkov wrote:
+> On a ROCK Pi 4A (XTX XT25F32B flash) running v7.4-rc3, reads from the
+> SPI NOR flash come back corrupted from 16.5 MHz up. With clk_spi1 at
+> 198 MHz, three reads at each of 9.9, 12.4 and 14.1 MHz match a 4 MiB
+> test image written at 9.9 MHz byte for byte; at 16.5 MHz every read
+> differs from it in 90k to 450k bytes, and at 24.75 and 33 MHz the JEDEC
+> ID reads as ff, so the flash is not probed. spi-rockchip caps the bus
+> clock at 50 MHz and divides clk_spi1 by an even number, so the 108 MHz
+> now in the device tree becomes 49.5 MHz. Raising the drive strength of
+> the SPI pins to 12 mA, or setting rx-sample-delay-ns on the controller
+> (5 to 45 ns), does not make 16.5 MHz reliable.
+> 
+> [...]
 
-arm64: dts: qcom: Add Razer Edge 5G
+Applied, thanks!
 
-This commit adds devicetree support for the Razer Edge 5G handheld
-console (codename nicole), based on the Snapdragon G3x Gen 1 (SM8350).
+[1/1] arm64: dts: rockchip: Lower the SPI flash frequency on ROCK Pi 4A/B/C
+      commit: 4293115a530807c207cc9a771b2d70e45b13a6bb
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm8350-razer-nicole.dtsi b/arch/arm=
-64/boot/dts/qcom/sm8350-razer-nicole.dtsi
-> new file mode 100644
-> index 0000000000000..d72716f824ecd
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/sm8350-razer-nicole.dtsi
-> @@ -0,0 +1,911 @@
-
-[ ... ]
-
-> +	pmic-glink {
-> +		compatible =3D "qcom,sm8350-pmic-glink", "qcom,pmic-glink";
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <0>;
-> +		orientation-gpios =3D <&tlmm 81 GPIO_ACTIVE_HIGH>;
-> +
-> +		connector@0 {
-> +			compatible =3D "usb-c-connector";
-> +			reg =3D <0>;
-> +			power-role =3D "dual";
-> +			data-role =3D "dual";
-> +			vbus-supply =3D <&vreg_usb_vbus>;
-
-[ ... ]
-
-> +	vreg_usb_vbus: regulator-usb-vbus {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "vreg_usb_vbus";
-> +		regulator-min-microvolt =3D <5000000>;
-> +		regulator-max-microvolt =3D <5000000>;
-> +
-> +		gpio =3D <&tlmm 48 GPIO_ACTIVE_HIGH>;
-> +		enable-active-high;
-> +
-> +		pinctrl-0 =3D <&usb_vbus_en>;
-> +		pinctrl-names =3D "default";
-> +	};
-
-[Severity: Medium]
-Will vreg_usb_vbus ever be enabled?
-
-None of the pmic-glink, UCSI, or dwc3-qcom drivers parse vbus-supply on
-a pmic-glink connector node (pmic_glink_ucsi_probe() only reads reg and
-orientation GPIOs).
-
-Because regulator-usb-vbus omits regulator-boot-on and regulator-always-on,
-reg_fixed_voltage_probe() claims TLMM GPIO 48 and drives it low at boot.
-That leaves USB Type-C host-mode VBUS off, or interferes with firmware if
-ADSP firmware is expected to manage GPIO 48.
-
-[ ... ]
-
-> +&apps_rsc {
-> +	regulators-0 {
-> +		compatible =3D "qcom,pm8350-rpmh-regulators";
-> +		qcom,pmic-id =3D "b";
-
-[ ... ]
-
-> +		vdd-l6-l9-l10-supply =3D <&vreg_s11b_1p0>;
-
-[Severity: High]
-Should vdd-l6-l9-l10-supply point to vreg_s12b_1p35 instead of
-vreg_s11b_1p0?
-
-PM8350 ldo6 (vreg_l6b_1p2) and ldo9 (vreg_l9b_1p2) are 1.20V step-down
-NLDOs (pmic5_nldo in pm8350_vreg_data) and cannot regulate 1.20V from
-the 1.01V vreg_s11b_1p0 rail.  Other PM8350 boards such as sm8450-hdk.dts
-supply vdd-l6-l9-l10 from smps12.
-
-Because wcn6855-pmu is the only active consumer of vreg_s12b_1p35 and
-ldo6/ldo9 vote on vreg_s11b_1p0 instead, disabling Wi-Fi and Bluetooth
-sends an RPMh disable vote for smps12 while ldo6 and ldo9 are still
-powering UFS, DSI0, PCIe0 PHY, and USB1 QMP PHY.
-
-[ ... ]
-
-> +&pm8350_gpios {
-> +	pm8350_adc_default: adc-default-state {
-> +		pins =3D "gpio1";
-> +		function =3D "normal";
-> +		bias-high-impedance;
-> +	};
-
-[ ... ]
-
-> +&pmk8350_vadc {
-> +	pinctrl-0 =3D <&pm8350_adc_default>;
-> +	pinctrl-names =3D "default";
-
-[Severity: Low]
-Is pm8350_adc_default needed on pmk8350_vadc?
-
-All PM8350 channels under pmk8350_vadc use DIE_TEMP or AMUX_THM* inputs,
-with no PM8350_ADC7_GPIO* channel defined, yet this reconfigures PM8350
-gpio1 to bias-high-impedance at probe.  Either a GPIO1 ADC channel is
-missing, or pm8350_adc_default can be dropped until one is added.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-razer-edge=
--v2-0-f45990f9d4f9@fromdisposition.org?part=3D3
+Best regards,
+-- 
+Heiko Stuebner <heiko@sntech.de>
