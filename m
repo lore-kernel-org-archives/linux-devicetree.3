@@ -1,107 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744056;
-	b=U8eYlt9vOLLh/Z83n7WyyQsh69fMwgkN0mqt4PZg7D0CLbKtX2KCDNI4IIRmFULHCqZo
-	 Jt+CIv3yO6wYm7rjLYHQieavldleXNR12J+FYSeXkHL5M+YLYTq7OsIkKa4g+3oeO2zc1
-	 hFNSQqLbvOPz5umL5V+Fz5k/65PhzQRM0o01ukneuTPAA2CZoxL8H06zOACWOz9kv7OBK
-	 NV6wT5FX4HvhPjA4QhZi2OOVGEnjz70SevXSbpcpXGvkz5Q2hAi7xWuVbhToRhe7q3C9o
-	 TK8Y1sH4Vzvwcy2cun3xsZH1aR3n7USekGUTLzj2wZM0DTiBKdezp/jbjocwdZAFZjA==
+	t=1796744422;
+	b=WxjNoLGR6pVa0DWjuUHLew4NfRzL+TgMzMURM4rMyRl9VKIsKAZ0J0aGcliuIsPW5keH
+	 Esoior+R82g7YtBHpglf5fuN7SipKdtPTeP/EBZNuhUFcOsGHW+ULW3SwG7RFdkA5zWHe
+	 1K2XQyFjvvO5bhb1gN6uxNxbh2RDb5xMbHeZ+vsaFnVY2S5bfOkXb21XlcrBAioqn8PvL
+	 sLF0Dk7qw67fqSR97Yb1H3Ck5Xug+eky3r7Q7N1yqPAmanw46bSzh8vHIJE7X6aiX6LJ0
+	 MEItoUJNyv5ElLtGG1IIFhEnHrfuIib0+U9HU2V4ZJfN06okIag9fGHZM/5xfUYVZdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744056;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=/FFvcbrrNwFDplEoDpS8z7Aiq5ExO7OPIDP01VMz+Sw=;
-	b=cixAp7BUsvnC1aw3G5BQzbgWVXG6DuSR0C4boqKJc+PQ+guTRTlpoFnHp1jZtAAhXrky
-	 ysMqFWkHxOb6I+WLgTmF8Yv/vSShlY16la3qj6kKIPckVGrUrmmExN/293/iSAL6JXIsl
-	 OB/duTeq5kHstQrbxY079oB5jHXz+oxblE7oZpcfb+R5ZrpuS1HP+Mk10Y2gKq5bj2UUp
-	 txDudlLBhhmX0+k+tmn+b8Qm9OC33qKFKrVLcLBQwnK+jI/6xjoVSQ28BxwF6m6ZVv2R9
-	 1YSS+K7JXViziqB7nwP03GWhitqbhIXVwcyFk89BMkYt0gLzH+N9h5JeFAKpSfmgeEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744422;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=beswsmnURKoxQs3tSCBrmLU/EU9j+HgTRfI6AuqBWOQ=;
+	b=G72QCPOMj4KqScPJ/aG8oV77EquBdnHRu06Jvcr1LDVX2uNTcopT/R+sfYsOKftA6bOg
+	 ysEimmDZHwwycW/bGc2N7ZMEjkON5x6oxicR1q6qPL1BN5rKvYWeF40qyjehndT3cseJy
+	 pbk6aH6bvrrcHIuCCRvKwGG31ScvqDTzDnuCu75hUEIuHMfhko50lzrni6iX4eikTnZNa
+	 YTnRlu091xLIFOmB1qx7yWJI+FtlZN3hyve490xPI2A8fJxtTrY5PMnVxHLxGHKeOr/yp
+	 Fl5lTDMG0WDSAeIjZZecsWIXDOF+XGbFI7R+rYHHMYyr14NWxTr32X5C4+lAuHODEhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tCHz9cjK;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HIPuxaH/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED9E606A689
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 15:34:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED9E606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE6B606A68B
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 15:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tCHz9cjK
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so48111545e9.3
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 07:34:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796744054; x=1797348854; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=/FFvcbrrNwFDplEoDpS8z7Aiq5ExO7OPIDP01VMz+Sw=;
-        b=tCHz9cjKt76MOX8bLlk/mJDCukKAHXKtc4CLhbjISxtKE/H9A+MdeRzfl2Q0hdJLak
-         ZaNcuoQsfFqIhwuA0+bkxMZSTjBKREQvR/NDU5tFaDBf1GiYmRhIBzSeIhk/BcHJvXOq
-         N+hb4tLQFsVhFR6lT1KXnOgcSel3KFfJugCQrXi+AyhyO0Ldm1gFHhg00nzf7KO2fQf8
-         Gnl0B2JJ492NOHmx4Gdodm+TtEHXd9PTOY8CzGY23dA1PM3S2H3PbYjwS7NIBYzlSl9u
-         Kwd2n6u3zSgqaC2NN2oWfebK8ABs9G/1tlT1MtUpPWJYieAiJJB3QcldqncvdrWRpnRh
-         fhXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796744054; x=1797348854;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/FFvcbrrNwFDplEoDpS8z7Aiq5ExO7OPIDP01VMz+Sw=;
-        b=m3ZsZEROvv8Z2hzzkeF20sT/PcgAsnC55Rv/RF4kcoaSFLgZYUTlZ7+Ays/EM/8Z4G
-         dD9MOiB6f4Aahd6xvZhy/jI8w0rNBabFFMAKSAck6zUlB5EKuoMsEXssuwE1B8rCTBTI
-         GjsXPfhsBBIyLDB9kCdzssuO/K+fbTEWB5DfAhQDkC74hhw+LwZwxBflDFF+u1L9ZnM+
-         PW248uXSg+RdWnX/lkP4Yp6ApQ1a08pL7fHjPBSQ953kqERLxPNSZFmbmp4E++3oufMZ
-         WpOC6iGIgR1Cs08fkwf0Foifm7yxn629If7C8ZGRLH2z1mt/KHT+4rSJM3cZiU9OG9XK
-         zKvw==
-X-Forwarded-Encrypted: i=1; AL+hErFIdIJQSPhDp2GCTrtOgv0d/no4FQDMmGZzIpabwlkudPBAVaRp/uL6z+l82KJaRAW74hrKy4TFfCzc@vger.kernel.org
-X-Gm-Message-State: APuU4Z9UmVPFAzOyDowanHI0M+FL/SV44tHGER4VwcPShbKbjapkuACT
-	bjJRKa3uZ88cp+3bmiQhNUhlSzv8/lBtAHv3TAk6orhOrc/TKPHhqZDjQ5SVyvmlfIY=
-X-Gm-Gg: AZFdTZeKGZK/UAYRY3AAw3g/FwJm2zFyS/0Jyf4hXAG6NRJkyIsOeoXA5WOLYoZLvXv
-	/XPtZ5PJytwnDrFbo5AVRHoBbbVQc8fAqUbixlLZCdn9A+yVOYZ91vv8MvJXzi+KJJRiWvSpcVn
-	ajK7M2itMfO7adu+4WKJ+R3x8tXJq09VXtD6rsrA11iUyhFQ1INS4dTSURHA43TO51WqYdu8nMH
-	FkYeeYMx0UuHiNJv3E6tJGDFvKMFN2BZUkhlp4N9YcBBjJj0hNaS2eddX1WNEq1Ki8U9pg3f1Mx
-	vRaxj+OG8/0g5XLJ75eRRPdoEWi7YGubSbBol50hdf8RgJdeB3lXUocnPC/kN66D4S1nTPqJWSY
-	Df1llcpiA9/h/+tTNrN7givjnpAYTW36YWFtD8n/eUot39cmg9acwEHh2tz3myA4uSxKMSOP4vq
-	D1ajzePFmK4YChU9/ISesQc2JivFJVyg19/2H1eOor4K61SjSm+/a1uylpDwM3NEF1YJ13rV45a
-	tHgl3vGdsChvTseypieUfVhq5NmZ0NIJtJeaOQrGUmYLp00grfNys19iHZNIeth7f/5CenfevHq
-	t2AQXRO1rCTypFgaoTLHw2HopyfDi6tElTOsekhYyguQvfPTiWAlmWA=
-X-Received: by 2002:a05:600c:4f0f:b0:4bc:dc5:2d53 with SMTP id 5b1f17b1804b1-4bc0dc52dabmr18964355e9.13.1796744054211;
-        Tue, 08 Dec 2026 07:34:14 -0800 (PST)
-Received: from draszik.lan ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06ba19desm66819485e9.3.2026.12.08.07.34.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:34:13 -0800 (PST)
-Message-ID: <757e94397b394e69b12c3e541fa9e3d47dcbe427.camel@linaro.org>
-Subject: Re: [PATCH v3 5/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Alexey Klimov <alexey.klimov@linaro.org>, Tudor Ambarus	
- <tudor.ambarus@linaro.org>, Krzysztof Kozlowski <krzk@kernel.org>, Peter
- Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Daniel Lezcano	 <daniel.lezcano@kernel.org>, Zhang Rui
- <rui.zhang@intel.com>, Lukasz Luba	 <lukasz.luba@arm.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>, 
-	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Tue, 08 Dec 2026 15:34:38 +0000
-In-Reply-To: <DNEQHF7AJ4YJ.33UJRY0P7MJON@linaro.org>
-References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
-	 <20261207-b4-acpm-tmu-irq-storm-v3-5-cf7a288d17cb@linaro.org>
-	 <DNEQHF7AJ4YJ.33UJRY0P7MJON@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIPuxaH/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9400B1F00A12
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 15:40:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796744422;
+	bh=beswsmnURKoxQs3tSCBrmLU/EU9j+HgTRfI6AuqBWOQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=HIPuxaH/8NG29egO2Ood9ZxdJktbwLWnQaPcN4A4ngu+nTTQdMbruhSb8f3h0xs3+
+	 nibNEslVxbU5W+HUoFswjuiI8talWM9BmJyIfBb+A5yZKj30AHsXMuJxw5fXwNUsIX
+	 tHwHR3Cjq7YX9KlOayHQG+K1+4ctnzz16gSuQg7tRGnQZAVKB63RpytupqIyvWoX3b
+	 ISsQD/EF6Uz6M22ajW0OgOz3nJKTxRnXYhL86deYi9uz2eEvk8binEapTzHI50ngik
+	 7FZx23jvF+1FKEXiYyvxgY7n3mM9v7QU75SH9+UuWRzIKmkiTdYrLb7RJcGi8i2fpX
+	 VhCZqOBC1piQg==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c54f99933e8so457445766b.0
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 07:40:22 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGImhNMl5CLxPO8qcIf2hyUI648TLRPDeNqgHZMF2obpzazlk6Ck8Kkd5sUZ8jRUkVxn2BX1fyqVF73@vger.kernel.org
+X-Gm-Message-State: APuU4Z/IlY8wo9jRbERA/fu/9R1Hn8MHi0NPVwDUhn7no3ABz7b0mwgE
+	cSNXVYujFq0tBhrLbXhZMz/aXtWenOIhTMvbgMw06j7KBo9M9vxLlGNaEFNgkExvzgNabLq+STu
+	YP8VyO3fMNtr3P3tscj9WrKEd7eUgBQ==
+X-Received: by 2002:a17:907:d24:b0:c52:7560:ba91 with SMTP id
+ a640c23a62f3a-c527560beddmr903388266b.44.1796744421180; Tue, 08 Dec 2026
+ 07:40:21 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,142 +59,233 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261105212412.591931-1-elder@riscstar.com> <20261105212412.591931-2-elder@riscstar.com>
+ <179665171109.82809.12982423677725704055.b4-reply@b4> <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
+ <CAL_JsqKXYDCDQpYu-uimOHpXhdprwW80fEQrU4gUjeS+tnMDpA@mail.gmail.com> <axeNsj2UpTgSCjji@debian>
+In-Reply-To: <axeNsj2UpTgSCjji@debian>
+From: Rob Herring <robh@kernel.org>
+Date: Tue, 8 Dec 2026 09:40:09 -0600
+X-Gmail-Original-Message-ID: <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
+X-Gm-Features: Aa3M54oR1gQ9F46zV3fpZUaeOLipU4Kmmjubp6h10VoHJtxg7YRKv9ohQsVhdW0
+Message-ID: <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
+Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Alex Elder <elder@riscstar.com>, bhelgaas@google.com, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, 
+	lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Andrea della Porta <andrea.porta@suse.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Alexey,
-
-Thanks for the review!
-
-On Mon, 2026-12-07 at 19:05 +0000, Alexey Klimov wrote:
-> On Mon Dec 7, 2026 at 4:53 PM GMT, Andr=C3=A9 Draszik wrote:
->=20
-
-> > 2. All three GS101 CPU sensor groups consist of several probes (5, 2
-> >    and 2). In 3315 logged ACPM_TMU_READ_TEMP replies,
+On Mon, Dec 7, 2026 at 11:04=E2=80=AFPM Manivannan Sadhasivam <mani@kernel.=
+org> wrote:
 >
-> >    the firmware always returned the maximum across the group's probes,
+> On Mon, Dec 07, 2026 at 04:19:04PM -0600, Rob Herring wrote:
+> > On Mon, Dec 7, 2026 at 2:57=E2=80=AFPM Alex Elder <elder@riscstar.com> =
+wrote:
+> > >
+> > > On 12/7/26 7:55 AM, Manivannan Sadhasivam wrote:
+> > > > On 2026-11-05 15:24 -0600, Alex Elder wrote:
+> > > >> Move the bulk of what happens inside of_pci_prop_ranges() into
+> > > >> a helper function that builds up the value to be passed to
+> > > >> of_changeset_add_prop_u32_array().
+> > > >>
+> > > >> This helper will be used in the next commit to build the ranges
+> > > >> property for a statically-defined PCI endpoint devicetree node
+> > > >> when it has a "pci-ep-bus" sub-node.
+> > > >>
+> > > >> Tested-by: Andrea della Porta <andrea.porta@suse.com>
+> > > >> Signed-off-by: Alex Elder <elder@riscstar.com>
+> > > >> ---
+> > > >>   drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------=
+------
+> > > >>   1 file changed, 83 insertions(+), 43 deletions(-)
+> > > >>
+> > > >> diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
+> > > >> index 702675672fbc5..b202f45b3660b 100644
+> > > >> --- a/drivers/pci/of_property.c
+> > > >> +++ b/drivers/pci/of_property.c
+> > > >> @@ -8,6 +8,10 @@
+> > > >>   #include <linux/of_irq.h>
+> > > >>   #include <linux/bitfield.h>
+> > > >>   #include <linux/bits.h>
+> > > >> +#include <linux/ioport.h>
+> > > >> +#include <linux/slab.h>
+> > > >> +#include <linux/wordpart.h>
+> > > >> +
+> > > >>   #include "pci.h"
+> > > >>
+> > > >>   #define OF_PCI_ADDRESS_CELLS               3
+> > > >> @@ -104,60 +108,96 @@ static int of_pci_prop_bus_range(struct pci_=
+dev *pdev,
+> > > >>                                             ARRAY_SIZE(bus_range))=
+;
+> > > >>   }
+> > > >>
+> > > >> -static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_cha=
+ngeset *ocs,
+> > > >> -                          struct device_node *np)
+> > > >> +/*
+> > > >> + * Build a "ranges" property value that defines the mapping betwe=
+en
+> > > >> + * child and parent PCI address space for each of the given PCI
+> > > >> + * device's resources.
+> > > >> + *
+> > > >> + * Returns a dynamically allocated array of u32 devicetree cells,=
+ or
+> > > >> + * a null pointer if allocation fails.  The cell array is built a=
+s a
+> > > >> + * of_pci_prop_ranges structure consisting of 8 32-bit cells in h=
+ost
+> > > >> + * byte order.  It is suitable for use as the value of a PCI devi=
+ce
+> > > >> + * node "ranges" property passed to of_changeset_add_prop_u32_arr=
+ay().
+> > > >> + * The total number of cells in the array is returned in *count.
+> > > >> + *
+> > > >> + * Caller is responsible for ensuring the returned pointer gets f=
+reed.
+> > > >> + */
+> > > >> +static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *c=
+ount)
+> > > >>   {
+> > > >> -    struct of_pci_range_entry *rp;
+> > > >> +    bool bridge_device =3D pci_is_bridge(pdev);
+> > > >> +    struct of_pci_range_entry *entries;
+> > > >> +    struct of_pci_range_entry *ep;
+> > > >> +    u32 resource_count =3D 0;
+> > > >>      struct resource *res;
+> > > >> -    int i, j, ret;
+> > > >>      u32 flags, num;
+> > > >> -    u64 val64;
+> > > >> +    u32 first;
+> > > >> +    u32 i;
+> > > >>
+> > > >> -    if (pci_is_bridge(pdev)) {
+> > > >> +    if (bridge_device) {
+> > > >> +            first =3D PCI_BRIDGE_RESOURCES;
+> > > >>              num =3D PCI_BRIDGE_RESOURCE_NUM;
+> > > >> -            res =3D &pdev->resource[PCI_BRIDGE_RESOURCES];
+> > > >>      } else {
+> > > >> +            first =3D PCI_STD_RESOURCES;
+> > > >>              num =3D PCI_STD_NUM_BARS;
+> > > >> -            res =3D &pdev->resource[PCI_STD_RESOURCES];
+> > > >>      }
+> > > >>
+> > > >> -    rp =3D kzalloc_objs(*rp, num);
+> > > >> -    if (!rp)
+> > > >> +    /* First count how many resources will get a range property *=
+/
+> > > >> +    res =3D pci_resource_n(pdev, first);
+> > > >> +    for (i =3D 0; i < num; i++, res++)
+> > > >> +            if (resource_size(res) && !of_pci_get_addr_flags(res,=
+ &flags))
+> > > >> +                    resource_count++;
+> > > >> +
+> > > >> +    entries =3D kzalloc_objs(*entries, resource_count);
+> > > >> +    if (!entries)
+> > > >> +            return NULL;
+> > > >> +
+> > > >> +    ep =3D entries;
+> > > >> +    res =3D pci_resource_n(pdev, first);
+> > > >> +    for (i =3D 0; i < num; i++, res++) {
+> > > >> +            u64 size =3D resource_size(res);
+> > > >> +
+> > > >> +            if (!size || of_pci_get_addr_flags(res, &flags))
+> > > >> +                    continue;
+> > > >> +
+> > > >> +            /* Record the size in the range entry */
+> > > >> +            ep->size[0] =3D upper_32_bits(size);
+> > > >> +            ep->size[1] =3D lower_32_bits(size);
+> > > >> +
+> > > >> +            /* Record the parent bus address from the resource */
+> > > >> +            of_pci_set_address(pdev, ep->parent_addr,
+> > > >> +                               pci_bus_address(pdev, first + i),
+> > > >> +                               flags, false);
+> > > >> +
+> > > >> +            /*
+> > > >> +             * For a bridge device, the child address matches the
+> > > >> +             * parent address (including its flags cell).  For an
+> > > >> +             * endpoint device, the (flags) cell contains the BAR
+> > > >> +             * number, and the two address cells are zero.
+> > > >> +             */
+> > > >
+> > > > The encoding of the 'ranges' property for an Endpoint node is not p=
+roperly
+> > > > documented anywhere. Even in the pci-ep-bus.yaml binding, only the =
+constraints
+> > > > of the property is documented, but not the actual encoding. So the =
+driver is the
+> > > > only place where this property gets a proper definition, which is w=
+rong. This is
+> > > > present even before this series, but since this series touches the =
+same code and
+> > > > tries to extend it, it is the high time the property gets a proper
+> > > > documentation.
+> > >
+> > > I agree with you.  The 3-cell "BAR addresses" are clearly different
+> > > from 3-cell PCI addresses, and I think it might have been helpful
+> > > to have had that better documented before I began.
+> > >
+> > > So I will take a shot at documenting this address type (and
+> > > the use of a PCI function's BAR number in its first cell) in
+> > > "pci-ep-bus.yaml".
+> > >
+> > > Is there anywhere else you think it should go?  I haven't really
+> > > reviewed this code for a month or so, but if it seems like the
+> > > code is lacking a good description of the format I'll try to
+> > > improve that as well.
+> > >
+> > > > Please update the 'ranges' property definition in pci-ep-bus.yaml t=
+o properly
+> > > > define the encoding. Especially, how cell 0 should be defined and c=
+ells 1/2
+> > > > should be zero.
+> > >
+> > > I'm not sure the last two of three cells is required to be 0x0.
+> > > It makes sense to do that, but it seems to me *someone* might
+> > > have a reason to use a different BAR-relative offset.
+> > >
+> > > (Maybe I'm missing something though--please correct me if that's
+> > > wrong.)
+> >
+> > I suppose we could also have more than 1 region defined within 1 BAR.
+> > I would tend to define that it is 0s though and we can relax it if
+> > someone needs that.
+> >
+> > But wait! We do document that the cells are 0 already:
+> >
+> >   ranges:
+> >     minItems: 1
+> >     maxItems: 6
+> >     items:
+> >       maxItems: 8
+> >       additionalItems: true
+> >       items:
+> >         - maximum: 5  # The BAR number
+> >         - const: 0
+> >         - const: 0
+> >
+> > The schema defines the encoding constraints which is better than any
+> > freeform text. So what is the ask here?
+> >
 >
-> How did you find this information? Is it from ACPM spec?
-> Just wondering.
+> Maybe it is just me. Before reviewing this series, I went through the PCI=
+ Bus
+> Binding spec and found the comprehensive documentation for the 'ranges'
+> property for bridges and then I looked into the pci-ep-bus.yaml and saw o=
+nly
+> constraints. So I went with the assumption that each property should have=
+ the
+> freeform wording documentation apart from the constraints for human
+> interpretation.
+>
+> But if you feel it is not necessary, then my above comment can be ignored=
+.
 
-I observed by dumping the raw 16-byte ACPM_TMU_READ_TEMP replies
-on Pixel 6, not from a spec.
+Well, PCI bus is a bit more complicated with all the fields in the 1st
+cell. It's fine if you want to add some descriptions, just don't
+repeat everything that's a constraint already.
 
-In struct acpm_tmu_rx (drivers/firmware/samsung/exynos-acpm-tmu.c),
-byte 7 (rx.temp) is the reported zone temperature in =C2=B0C and
-rx.data[0..6] (starting at byte 9) carry the individual probe
-temperatures in =C2=B0C (as printed by the downstream driver's debug
-trace in exynos_acpm_tmu_set_read_temp()).
-
-Across 3315 unique replies logged on Pixel 6, the probes differed in
-3220 of them and rx.temp matched max(rx.data[0..n-1]) in all 3315
-(for example, on the 5-probe big cluster: rx.temp=3D76 with
-rx.data[0..4]=3D[60, 70, 71, 74, 76]).
-
-I will clarify this in the commit message for v4.
-
-> > Both Cortex-X1 cores loaded for 8 s:
-> >=20
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 step_wise=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 power_allocator
-> > =C2=A0 before=C2=A0 22-37=C2=A0 99-100 =C2=B0C=C2=A0 1.14-1.18=C2=A0 31=
-2-1471 83-84 =C2=B0C 0.51-0.69
-> > =C2=A0 after=C2=A0=C2=A0 85-232 101-102 =C2=B0C 0.87-1.10=C2=A0 28=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 82-83 =C2=B0C 0.50-0.51
->=20
-> This is confusing. The first column should show number of IRQs and commit
-> title says "fix IRQ storm". The "after" line shows higher number of IRQs,
-> so does it make situation worse than "IRQ storm"?
->=20
-> Apart from that, it seems that "after" line has higher or the same
-> temperatures and worse throughput. The 0.87 vs 1.18 and for
-> the power_allocator it is 0.50 vs 0.69 -- quite huge loss of
-> throughput.
-> Therefore, the patch more bad things rather that "good" things?
-> At least all of that is confusing, please clarify. Maybe there is some
-> unclear trade-off somewhere.
-
-Right, looking at that table in isolation is confusing, and for v4 I've
-swapped the order of the two driver patches. Both governors behave
-differently here:
-
-- power_allocator: this patch stops the storm, dropping IRQs from
-  312-1471 down to 28 in 8 s (IRQ-thread CPU time 112-695 ms -> 16 ms,
-  kworker CPU time 82-304 ms -> 42-43 ms).
-
-  These intermediate runs are on the un-tuned DT (250 ms polling, no
-  sustainable-power), so power_allocator throttles the big cluster hard
-  (851-984 MHz) whenever the zone crosses the 80 =C2=B0C switch-on trip.
-  The 0.69 M iter/s "before" outlier happened because the 1471 falling
-  interrupts kept unthrottling cpucl2 back to 2802 MHz immediately
-  between 250 ms poll ticks (2.78 s at 2802 MHz in the 1471-IRQ run,
-  1.37 s in the 312-IRQ run, vs 0.44-0.55 s once parked). With patch 2
-  adding sustainable-power and 10 ms polling, power_allocator settles at
-  4-6 IRQs and 1.03-1.14 M iter/s.
-
-- step_wise: as Sashiko also pointed out, applying this patch *without*
-  "add .get_trend()" genuinely regresses step_wise. With 250 ms polling
-  and the default two-sample trend, stopping the sub-poll IRQ chatter
-  removes the extra samples step_wise was accidentally relying on, so it
-  overshoots into the 100 =C2=B0C slot-7 hot trip. There, the hardware-forc=
-ed
-  BIT(8) interrupts fire (85-232 in 8 s) and hardware throttling cuts
-  throughput from 1.14-1.18 to 0.87-1.10 M iter/s.
-
-Putting the v3 split measurements (patches 4, 5 and 7 from the same
-250 ms boot) alongside the v3 cover letter's "patches 1-7" row shows
-the full picture (columns are TMU interrupts, peak big-cluster
-temperature and busy-loop throughput in M iter/s):
-
-Both Cortex-X1 cores loaded for 8 s:
-
-                step_wise                    power_allocator
-  patch 4       22-37  99-100 =C2=B0C  1.14-1.18  312-1471 83-84 =C2=B0C 0.=
-51-0.69
-  + patch 5     85-232 101-102 =C2=B0C 0.87-1.10  28       82-83 =C2=B0C 0.=
-50-0.51
-  + patch 7     4-6    98-100 =C2=B0C  1.03-1.06  28       83-85 =C2=B0C 0.=
-46-0.49
-  patches 1-7*  3-4    93-95 =C2=B0C   1.08-1.18  4-6      89-91 =C2=B0C 1.=
-03-1.14
-
-All eight cores loaded for 60 s, step_wise:
-
-  patch 4       (not collected in that run; see baseline aborts below)
-  + patch 5     3700-4450 104-105 =C2=B0C 0.64-0.66
-  + patch 7     9-95      100-101 =C2=B0C 0.72-0.77
-  patches 1-7*  5         91-93 =C2=B0C   0.70-0.79
-
-* Ranges from the v3 cover letter tables (next-20261123, 10 ms polling
-  and sustainable-power). On next-20261202 the full v3 series gave:
-  - dual-X1 8 s: 3 / 93-94 =C2=B0C / 1.13-1.19 (step_wise) and
-                 4-5 / 91 =C2=B0C / 1.02-1.03 (power_allocator)
-  - all-core 60 s: 5 / 92 =C2=B0C / 0.81 (step_wise) and
-                   5 / 91 =C2=B0C / 0.76 (power_allocator)
-
-In v4 I will reorder "thermal/drivers/samsung: acpm-tmu: add
-.get_trend()" before "fix IRQ storm" and mark it Cc: stable as well,
-so neither bisection nor a stable backport hits that step_wise
-regression, and refresh the single-boot before/after tables in the new
-patch order.
-
-> > All eight cores loaded for 60 s under step_wise,
-> > after: 3700-4450 interrupts, 104-105 =C2=B0C, 0.64-0.66 M iter/s.
->=20
-> And "before"?
-
-In the earlier baseline boots on the stock 105 =C2=B0C critical trip the
-tests can not run to completion because of overheating / emergency
-reboot. To avoid that, they abort at 101-102 =C2=B0C (after ~20 seconds
-at most):
-
-  boot 1  3372  101 =C2=B0C  0.82  (21.5 s)
-          69    101 =C2=B0C  0.94  (0.32 s warm retry)
-  boot 2  2030  101 =C2=B0C  0.87  (14.0 s)
-          147   102 =C2=B0C  0.87  (0.55 s warm retry)
-
-I will collect the full 60 s "before" cell on the 115 =C2=B0C critical trip
-for v4 and include it alongside the reordered patch tables.
-
-Best regards,
-Andr=C3=A9
+Rob
