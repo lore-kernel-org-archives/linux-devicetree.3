@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742081;
-	b=1/Wh8xM1CO5BKiEDPjbjQV9KvYP45CE18TlbfOJw5BAvc5UrigyECyo7fg0R72a0OsGN
-	 qo2H4AipfH+buLNr9wxEfTe9uDrxT/kZ0+Gq5Q66i9Q/6/ERk9MrBZNa1foUDuKNX9RZd
-	 YgUdcZblKwTYfN4n9y8C2nCSLrNjEZJbK+Kp85AV+dOyWYb70wvcp7RN0So+zlY2cX/4P
-	 UxesouCWX0qbsM1dzG1uUGf+nHuSU5vPwJ/vHTmLFDivVXt0dZ3sPDxV5gc56vGdbfySV
-	 SVuRfmXmnQysUK7EVH7LrZX9Gg7kM2WhO5vz/bIlhQYLjaawrTGvLt5UfDYeFtqcjAA==
+	t=1796742115;
+	b=e6Bb1p+RuZiQkqnnLjOG2LNQpMuj7oRCJwc++1B7Tk+sWYFcJGAmnIHCGdS/jjv3xvC1
+	 4of3dWWaKUSkcd+gtBkMpfkKnl7sOfoufeW377xZx3z/UJDoJtgvBKwDaM3WKFPaNm45S
+	 sILigueVqOQKCCLLPBTsk/kQrYfsFZm2b0VnZgPxSY4vr6ppH3zO5wRgt+RV5391C5+8C
+	 +x75xG5pGRsPF8wchRFxhjuMlOqkWt+bT4OqYz8WYitTbd0hpMA6SzEbyHlktXuXwuH6M
+	 62pVqcvenr900tyDoaZ5VNLoF28Vkorxjk3XPsB3L+YXNl6d6eXe41K/kJAr56upiHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742081;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742115;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=EVlX6Hizu3W1YD/ETDcc1HM6qK5Xk3RMHNyjuOWIcak=;
-	b=ezNct0kdaDluAN8WdLrYqpBcsbAAMdL/bnMEjKq0/ulty640LorC3dTlgMrd0sNDKvAt
-	 1TRxzEWR58LHXV56H9JzDU/O6S3rSkMGlEMGj0jcOs2AfBPCCVlgoTRtZhAtDPLnJ3dKO
-	 GsA11IVEKcd3oKSdQM5vgu/GZ6HeHyyNmMHC9/Igsj8/UMeRAgBgX7IslQa7M1ZBLAHRq
-	 MDkvORhsC6zCldmq02bDnS/pd2CDxW8eojo/FawqiIg/VbUbXScBcfuE+NZ+k5U/Hw2za
-	 LW0lrJ6rKJvxu81K9aHX8X+IfeShW24x+AXIKGMYIeYJ421ex6MmWGSATBYtJSikQTQ==
+	bh=GxOGZKM6H0I9Gn3uT09v9oY2EQZQmG96nKqaTM8yrdI=;
+	b=XM/tczxPRyZZM9D8w8nsiS9wECBJ4DPja3USBNlYQK5xocExGw+RJ0xb53Bdh9QaP7N6
+	 XNZD7dSrcEYY6M3ZmFgFXeoTCDU4Vf5N1Nse7/KZdjSY/i+BPXNotcPQ9ZeLu+VZIeE7b
+	 uoaHC6bwVdNub9g3gNs08zXKK6Yr/QWiDTjZlbcqECqXNRivWs7x9kPyO3CVZ9GTEv5HK
+	 jH87yAcW+G0KrSncEPjwOJjXxs2IA1jkGSq7MBzvF2s/7goV7qtd3qyvBI1UNZmaqVplg
+	 enzXkAK+vSgdwukCa3Fys1n4sSpVNZmzELBmaq7VSvuhd1gUN0ubs2JhP3FOHy8tRIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="goX/bHOO";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZP95jGQ;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7A8606A31D;
-	Tue,  8 Dec 2026 15:01:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B5A5606A32F
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 15:01:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B5A5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goX/bHOO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAF2A1F0092B;
-	Tue,  8 Dec 2026 15:01:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742081;
-	bh=EVlX6Hizu3W1YD/ETDcc1HM6qK5Xk3RMHNyjuOWIcak=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=goX/bHOO05dzO8TLeNd7a8zfFmc6mJQC8yLQQVyEy56nudJOgBXuZmcRf/fErMWP1
-	 vxrkYxHi2GcgsV9/xv21CKJnpqGHO/pNQRMiliQnbHygQhOXnI3/durZC2XscNGqiK
-	 T4eYX3Nzp4rpOdbQ5ZcxJCZJAveApRsi7VGTsYlX4G/V4cRyFeApvTf8kQHLY1JU89
-	 drOHAeFGkfQjYNqMVs7jBJDZ3g/jATAMKeLqRz1rUVfVz3e6CTtpFA6+v3HScVdcUn
-	 R9Q2iG03honHYTahSc2IM5beGTdeyp0+YwZEbU+6/wyad/yRXuFNtx8CmhgASHc596
-	 bgkSlpKYkACJQ==
-Message-ID: <ff9ab1b4-395b-4bc4-823d-5e0d98076fd5@kernel.org>
-Date: Tue, 8 Dec 2026 17:01:16 +0200
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZP95jGQ
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b2382bf051so2625057b3a.3
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 07:01:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796742115; x=1797346915; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GxOGZKM6H0I9Gn3uT09v9oY2EQZQmG96nKqaTM8yrdI=;
+        b=KZP95jGQCHnD2dRJi2lUXlA6dEc1Fsd8bPTXmwemMrfTqdtHyoy7jns+fe9xCrpFiL
+         aOhkb+xWXy1tx849gCFLgCoj+vhn9Idx+oRWaW2vDcGkZjEterY5L6x6gJs303bst+UT
+         jOlpUcNIm1UdlXi7WBd9fdk2c7OEgXuiMZM22Yqpb8Y+ghCqY3CLkTDbJmH4fk0GzPIy
+         UVY8LIecGqGIkk8NZ9TCL85iHnj8PMQoZIB0wQHVTiOtFC3rFEcas5WbszMSx8698RkG
+         v7tqI2y8f17bdP5XX0tF1LnxSwWINXcR3+VnKFFnxMm+Cj7FnF5mQX2+Jh4RiTLfwaRE
+         ZR2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796742115; x=1797346915;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GxOGZKM6H0I9Gn3uT09v9oY2EQZQmG96nKqaTM8yrdI=;
+        b=m1O93WzUAhsLyPvMH5nrGx09YbPRJ1cowYRDmLmk7mEa4WqkjhKFtqu0JHmwcpjacY
+         8+Z//jHWcnJIl0HkMMoF0Lkzu9YO0IHpLgjtWoxPtbHD24dz+xWiw2oWsRgIEBfOXzzM
+         rMSsm1u3EJrT/3zMI/Qsk/LlFZVP6bJqSs3G3Hk9pE0GT8uIDxuewdt3wFtsvfnbb+qm
+         xDuTPwB2IjzF98Rs69Mk/sviEWULy5Xf9NWh55Y0sLxTU2LeOPhr+b5tQMNTerICerJ/
+         Z88QDo4Og1JQ5Sar5ZGgdGvIdZoYuWpaR5ANhVPxm/6eBHtKGdQIQamFS8RqvsEP+i5D
+         fuSg==
+X-Forwarded-Encrypted: i=1; AL+hErEnCCZk9K3EurOyRBokHum86VEdc/6qhlBsd1KpoVWBjkcuePe2lBdkVHpDqV39K7yKNaAcMQlz6LtW@vger.kernel.org
+X-Gm-Message-State: APuU4Z/xywxB2R/FhE1IZHPGs9eSJAirdQF99FeNeBRpcTwpYsV+EfEB
+	TZw1QnyAOnJ3qWWfMlJkG/a+IlfGHg0wG+tsZA/V93RF6xoroqKBGVR3
+X-Gm-Gg: AZFdTZc5+gv4tPk59IoAsdBIibJ8a6X8u3qgMORR9iB7lByoKmq0sGpirAGlNsH8PHQ
+	9+POTFBD623/yoU7GdKvmDKAnL57EFFRtpVyU5uUZ8zqQi9a9NPrgMwFkaym3E0bQb0ezD9Mb7W
+	gOMOo1uwrPuEyzknxHBpw49tqyrYqfnOq0wKTl56sZTX1WcNUtteAcs+jq+3Ns8zyL9KzdyN8U+
+	U1n/AAcBvq5d7GkUXeCyAu61VKHrSnO27benAR1TqUntlmMSu1N/yMwzmmbLpID2iuXcbdXzSz1
+	agtbM1pzqwZquFKikiqsc2j0cFylO5rtkNHCfpfjyMB7LRAkgp5lLfDP3iR8zCCZ5+MTAZKAcDq
+	aXQiHLdxyPqx4s+/bAo60XM8Uj0sULq1ypb8HEKVmJJA0PR2J5mQ0WIHt6PzoqOkZ/tZnb2rJZU
+	X139mpKLUfcBJrCM6FkT44W4Mn1AH/nr0+zimyN15L0a4EACEEethig8XB+s29FSq4xjwo+bh8N
+	LveXBe9lx5MsLwSmQdOPP183cg1uXIz2C0R6Vs90n5XXMqKkr3uLK2xcR7kcX24MRdbSYrvoNPK
+	lpDtQ6lkJEvHnIFzspyDn8DVABB7Yvwe5BhIqZWy1nTpbxVXzasIrRaVWSNx8Xq0fcWXdgMfGA3
+	iSx7Kp0KcMmdoE2Q6nQ==
+X-Received: by 2002:a05:6a00:951c:b0:8e2:d40a:b3a5 with SMTP id d2e1a72fcca58-8e2d40ab45dmr4788195b3a.3.1796742114159;
+        Tue, 08 Dec 2026 07:01:54 -0800 (PST)
+Received: from arch.localdomain (ec2-18-167-237-78.ap-east-1.compute.amazonaws.com. [18.167.237.78])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0f10994asm8117784b3a.7.2026.12.08.07.01.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 07:01:53 -0800 (PST)
+From: Jun Yan <jerrysteve1101@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jun Yan <jerrysteve1101@gmail.com>
+Subject: [PATCH 0/8] mfd: bq257xx: Add support for the Southchip SC8886S
+Date: Tue,  8 Dec 2026 23:01:38 +0800
+Message-ID: <20261208150146.591931-1-jerrysteve1101@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,114 +104,37 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 03/10] drm/panel: novatek-nt36672e: Fix the reset GPIO
- polarity
-From: Vladimir Zapolskiy <vz@kernel.org>
-To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Ritesh Kumar <quic_riteshk@quicinc.com>,
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- Conor Dooley <conor+dt@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, devicetree@vger.kernel.org,
- Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org,
- linux-gpio@vger.kernel.org
-References: <20261126134508.320700-1-vz@kernel.org>
- <20261126134508.320700-4-vz@kernel.org>
-In-Reply-To: <20261126134508.320700-4-vz@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Linus, Bartosz,
+The SC8886S is register-compatible with the TI BQ25703A battery charger,
+though some registers differ. Its charge voltage DAC is 12 bits at 8 mV
+per LSB instead of 11 bits at 16 mV, and its OTG voltage DAC has a wider
+range with an extra range-select bit.
 
-On 11/26/26 15:45, Vladimir Zapolskiy wrote:
-> The RESET_N pin of NT36672E panels is an active low signal, however
-> the driver drives the reset GPIO with inverted logical values, thus
-> the reset GPIO has to be described as active high in device trees,
-> which contradicts the panel hardware as well as the panel-common.yaml
-> convention.
-> 
-> Fix the driver to assert the reset GPIO to put the panel into reset,
-> and to deassert it to release the panel from reset along with adding
-> a gpiolib-of quirk, which enforces the active low polarity of the
-> NT36672E panel reset GPIO. With the quirk the reset signal levels
-> remain unchanged for dtbs, which describe the reset GPIO as active
-> high, and device trees, which describe it as active low, start to work.
-> 
-> To: Linus Walleij <linusw@kernel.org>
-> To: Bartosz Golaszewski <brgl@kernel.org>
-> Cc: linux-gpio@vger.kernel.org
-> Signed-off-by: Vladimir Zapolskiy <vz@kernel.org>
-> ---
->   drivers/gpio/gpiolib-of.c                      | 9 +++++++++
->   drivers/gpu/drm/panel/panel-novatek-nt36672e.c | 8 ++++----
->   2 files changed, 13 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/gpio/gpiolib-of.c b/drivers/gpio/gpiolib-of.c
-> index 8bc4562608e1..2e14173196e9 100644
-> --- a/drivers/gpio/gpiolib-of.c
-> +++ b/drivers/gpio/gpiolib-of.c
-> @@ -248,6 +248,15 @@ static void of_gpio_try_fixup_polarity(const struct device_node *np,
->   		 * compatible.
->   		 */
->   		{ "sdw10217201000",	"powerdown-gpios", false },
-> +#endif
-> +#if IS_ENABLED(CONFIG_DRM_PANEL_NOVATEK_NT36672E)
-> +		/*
-> +		 * The RESET_N pin of Novatek NT36672E panels is an active low
-> +		 * signal, however the panel driver and the device trees used
-> +		 * the inverted polarity and described the reset GPIO as
-> +		 * active high.
-> +		 */
-> +		{ "novatek,nt36672e",	"reset-gpios",	false },
->   #endif
->   	};
->   	unsigned int i;
-> diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36672e.c b/drivers/gpu/drm/panel/panel-novatek-nt36672e.c
-> index 85902338f10d..364e0855280f 100644
-> --- a/drivers/gpu/drm/panel/panel-novatek-nt36672e.c
-> +++ b/drivers/gpu/drm/panel/panel-novatek-nt36672e.c
-> @@ -372,12 +372,12 @@ static int nt36672e_power_on(struct nt36672e_panel *ctx)
->   	 * Reset sequence of nt36672e panel requires the panel to be out of reset
->   	 * for 10ms, followed by being held in reset for 10ms and then out again.
->   	 */
-> -	gpiod_set_value(ctx->reset_gpio, 1);
-> -	usleep_range(10000, 20000);
->   	gpiod_set_value(ctx->reset_gpio, 0);
->   	usleep_range(10000, 20000);
->   	gpiod_set_value(ctx->reset_gpio, 1);
->   	usleep_range(10000, 20000);
-> +	gpiod_set_value(ctx->reset_gpio, 0);
-> +	usleep_range(10000, 20000);
->   
->   	return 0;
->   }
-> @@ -387,7 +387,7 @@ static int nt36672e_power_off(struct nt36672e_panel *ctx)
->   	struct mipi_dsi_device *dsi = ctx->dsi;
->   	int ret = 0;
->   
-> -	gpiod_set_value(ctx->reset_gpio, 0);
-> +	gpiod_set_value(ctx->reset_gpio, 1);
->   
->   	ret = regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
->   	if (ret)
-> @@ -544,7 +544,7 @@ static int nt36672e_panel_probe(struct mipi_dsi_device *dsi)
->   	if (ret < 0)
->   		return ret;
->   
-> -	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
-> +	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
->   	if (IS_ERR(ctx->reset_gpio))
->   		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio), "Failed to get reset-gpios\n");
->   
+The first two patches add the Southchip vendor prefix and the DT binding.
+Patch 3 adds the register and type definitions shared by the sub-drivers.
+Patches 4 and 5 add the part-specific charger and regulator selectors.
+Patch 6 adds the MFD support, including a manufacturer/device ID check so
+the SC8886S can be told apart from the BQ25703A. The last two patches add
+platform device ID tables so the sub-devices are auto-loaded.
 
-I kindly ask you to review/ack this change, which corrects the polarity
-of panel's reset GPIO.
+Link: https://www.southchip.com/next/tool-file/0b4d6e2e-4867-4dde-bba7-4eb980a4929f?filename=SC8886S_datasheet_v1.2.0_en.pdf
 
--- 
-Best wishes,
-Vladimir
+Jun Yan (8):
+  dt-bindings: vendor-prefixes: Add Southchip prefix
+  dt-bindings: mfd: bq25703a: Add Southchip SC8886S
+  mfd: bq257xx: Add SC8886S register and type definitions
+  power: supply: bq257xx: Add SC8886S support
+  regulator: bq257xx: Add SC8886S OTG voltage range support
+  mfd: bq257xx: Add support for Southchip SC8886S
+  power: supply: bq257xx: Add platform device ID table
+  regulator: bq257xx: Add platform device ID table
+
+ .../devicetree/bindings/mfd/ti,bq25703a.yaml  |  31 ++++-
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ drivers/mfd/bq257xx.c                         |  42 +++++++
+ drivers/power/supply/bq257xx_charger.c        |  74 +++++++++++-
+ drivers/regulator/bq257xx-regulator.c         | 114 +++++++++++++++++-
+ include/linux/mfd/bq257xx.h                   |  23 ++++
+ 6 files changed, 282 insertions(+), 4 deletions(-)
+
