@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796764776;
-	b=X7+D/T4u8ZFMGcrxgJqLOWOujas+Ckm2IdxOkY+Ndaje+pD0L/xuWLVEt27we2a50gnQ
-	 g+oM/bGmlUi92oN1ae1Y/eLlooakypJF5uKznWJLbdxFHtUEO4LR/qTZMvYE/WZPsMnGG
-	 SFlQ6ZZTfg2nwy6A53OgSp2+nJFcekApIMqcENdgq/kWzAfPz39bJyvndFXRZqM9mcpq8
-	 iW4bWkyRhU+E9ePch/rIbWDTVZhxih/NhdofF6iIWuwDvtgx8kBEDtXSqR97QNLSTfll0
-	 ENZj3JLG7kWo+gFfq+ZPw1RwpBw00cRVYY+qjQE8VcgRMHTJZJ4FFa5c0Uuo3xe2nCw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764776;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=cPft3V7apHBYjptAPdFoEZgLw09eadeeRP9FvE0RBT4=;
-	b=Bw3JMxh9DxarXZunBSz4DwiPDQvW/tSWta0tGheoH8hrq5SJTWL0AF04xvJYYuS9EaAC
-	 Ewbdw9S5vAvK347E1LUWhckLC/xEvranZwLQ3NAWDFXwEqza/NOMN8ec6U7RMLHts5hPV
-	 /9+PgurdLlmbXx9tXJMtNnmQzt8d9vbhwbF1zgWgDVv0KSEGKGTa4nQOoGb42XYeRIwh9
-	 uo3LUbJtFrYhfO4zoRmtxt6AqS1yHxo7GfSQQbASQnT7WqxL0eCQIJw9B8l64YsJfa9LC
-	 NGitZnRob0cX3YvvQODLEFd52do3JUraLurphwGr/YteMtbJ95Tbk3ZtUBMqTycf/cg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IYEwIsYh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796764938;
+	b=zJQIF+PgQ1ndwZ/OS9w4qdLa5qQMBrUM82SQdQ3n8qKpJ3t6acYvbA5ohccDNIludjlL
+	 juslb9xFqU/Rp9mF9Cnyq9jj9HkiDq3gJEyQrGKUGZhyc+D4g2Y+kAOEb5YwU34kTBR59
+	 a7jOsv7dpBElY0mshIr9pNnqRbwNTdhDtgUJnrivAc5cyQ798p79bpIxegaEHOt0v6Spn
+	 DozQwIA4+z5v4iVfqIswPj3ds7yRd/VRwlRDSqKIFQ4g9fNYHa6tW3L4DcvVNu6VvdDLl
+	 9Ma7LI/DNTgqH/8KjopAt8WffauxhjhYhMoTMF9jiryThVm9FJSfTZ6c554p0eM5fRg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764938;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=4IKkk91iwFznPjv1qqDoYYKMn2jYSfrrPxGLECEEcK4=;
+	b=qO1kg8AAo4twl+sJtU4Yt6V5sCBGmMRb0CMkbWsA0obyCOcToE0ppY/yyfEToLHuvgFt
+	 SlRQRNzcW2sEiD3wnT6cP5ubhJGYEgU7GdE/i3IgtwmIPU7dDLwxJbnwM2/yKOWMP4hKY
+	 BpzntRLUC9mpi5bWtOB4II8okBQ9Dk0m+9k2+0UhcJYDvmmITuVT40jX057832fp8IcJz
+	 7cyMrOJG4izVLkRgwfIykVb/XVt7Twn2YpdUOPmqBd0v950VujR2xs0GWMhRlnJseCbCQ
+	 Eo/L8aZ2NeUkEd1bitFVM5dtG18bCURQcAPfpdXdFESJbNMQG7duMbDHxsOauM7qq8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXYMPlRj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C876B606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 21:19:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C876B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3DF1606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 21:22:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IYEwIsYh
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so27939366b.1
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 13:19:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796764774; cv=none;
-        d=google.com; s=arc-20260327;
-        b=baEuQJ/BhBjEVKwvTnJEtTnNjzNnw0+tVKcG29Weiv1RTtcZfyb1FLiQMd0EMR33WX
-         ng5MsVtHKBuGHJptgYH0qWEzqtg+qqOhZN1aScxfqRPMYe1+Phj3odRlCLbS309s0mlo
-         JpewOIEJXJpSilWfSmr99af4gLtwGyUVtzJeLuTjfMsMJnaMPMvwWZ9a0GKdBgtNiIA3
-         O9CqI9Q/33XxdaWTvL2DbylP45zqoMjuicijX0sLneuYbdcrWjK7GIcfB87Dnai4aIkF
-         r4LbScusSW9AIqWyJa082ADmUsPMdAB9B4S/H88pn4tsAaxSaKr6wBDt9qrd848xEsA9
-         99wg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:from
-         :mime-version:dkim-signature;
-        bh=cPft3V7apHBYjptAPdFoEZgLw09eadeeRP9FvE0RBT4=;
-        fh=ZguUhIbDhidRaqJt0g0ptDdrrHwAJycmUH3uG12TWig=;
-        b=OdqYD9b+tFb3igewGEC4NSpi59rV5v5lk+8gjTH3lLml68cX4u0l9g5w8P6dO7+I2p
-         74eyipacf3xO+WFkt0JBHFVBmiCAb4dyf3Xcf/RVdvaJ9VroMpaw88/Q/uEnz/KoIbjN
-         kKUuobhzH4Bu/+ZjZ+1VUMZTLCxFlWscO2l1Ic30bvWx58WRCytTsGhqEnSjGB6gLuPL
-         QVWwlREGZz0iTRxlEWHgva2YkpG5kB+wYHnDtKBFS28cFH7gmn9i6F2bnguLPVi/Ci4I
-         r0myZqH3mIbbN4xMPAyt3l0YUTy96Sr5elXlz+MlEcI7/OATQ4bMS5XVMPaU0P65U3bf
-         P2rg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796764774; x=1797369574; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cPft3V7apHBYjptAPdFoEZgLw09eadeeRP9FvE0RBT4=;
-        b=IYEwIsYhmrfx15+83O2q3/SFRDxLBccJwE+FSaaZ2m5EVoSgH5Yd+TM2JWESmbivC1
-         4+dJlmHGHTqxYsfWGNlRUFVvqo+n5SVNag8GEK52hpKjt5bKqUk4PuG9lWHNodbxuPpL
-         dn5PPkoWCa6T5VYcep5aOSNT2tg3d7irXhJC3+TE3kyVOPQK+yVy1LKAbJJ65iSmwxe4
-         4zAIDZVxx3jUrEqMwnwasd/rkGdLZ6if4TjksdYmy5O6o5Jmm/kdU8tzZ4JrTQPH3aM/
-         Z6Ynyf35A/zScc95A6RlV8yt7vTRqiDtaxpr3Tgjbz7T0bpuC0NbouOcusxEmeSmaWoo
-         BNhw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796764774; x=1797369574;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cPft3V7apHBYjptAPdFoEZgLw09eadeeRP9FvE0RBT4=;
-        b=dEGPmirOICBaLgOo/smyfzjMMWJ079iXcrC6aZcLwu/Drayc/ZrL4522WdP7INkG0Y
-         c7OLH85HmsZTaeTxCes4tJPAM28181Nz+qicIf79DL+Q9F9DxwK4uq+lsUhHGY0Y9cb5
-         7KDlUaYAfhFSR1x6LeF/An5Y4zD9axfL03GWJp1XhwwpETp3BrfjErz1lVIE808kvQJy
-         H7VrZg2joVFDf8zgZqQSNMhkssKedmKhZ/xD35K+cazvXJYNCc7vC4S0cFiNhuCS4nY5
-         pXu4CWnIQy92K6Rk4FwvBEUh5fSjCTylvKhpVvU1/EdzoefrCtEAFVsMeNxubNitZcJ5
-         WkEA==
-X-Forwarded-Encrypted: i=1; AL+hErG8iFxcHjxGtYAWbdX8uLwzCYeie4up+ScqaP9IOPWsQEz6tp0puZgPcGfxtHOX1IXRcS0EbF4zrZVX@vger.kernel.org
-X-Gm-Message-State: APuU4Z85bIL9jiI8vbqjorFYaOn8ZCHOh5gC3009Loyhq+YSdnZkvBIe
-	lIX2RtwZcSRtVMgxz6xvNXOJHFdun5umNyS5IiZrps9T5/lTVcwwnv/FfoEubs8eZr5BXumr4ij
-	XuNLmiB7VN56BCjHq/7nu6PceMqKvrNE=
-X-Gm-Gg: AZFdTZd2dILiVouE/tRPq0Q911VkuquAXVDW59Wxs48o5o1kZRbI1CbWz2PHDZbe9YF
-	qVxdyf6gaS+rM9tk7ZDoUxbi83S4nhB5TtYjl2DU2heGFSo3Hy0hkj+4UChosJ464JaMnzIstxR
-	vn1lpsrd3GbkVwFsq0SI0Nwx4PA/oOuRaKSjtMR7wM0QKdx9DqyZeUs+krFg1C296Fj1hX1GIwq
-	9IIRW5wOKb+B319mm8i/hzEb8NW1WbUHjh0PHK9mcgaxWG3elv5Qjlyqi8m3xWu3xaO558EnD8b
-	yL9AVYcKfoxQNgl3Vd5USZGR5MfLmONaKZLHroxlOeDJPoP11YpWMf41pBY8uyaF7rL3GgGK66h
-	tqBkiZIjnVchQf7G2WxK8Eyalk+GwuzNFu4Wd
-X-Received: by 2002:a17:906:d288:b0:c40:9839:c892 with SMTP id
- a640c23a62f3a-c55960b65a8mr42940966b.19.1796764774048; Tue, 08 Dec 2026
- 13:19:34 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 8 Dec 2026 13:19:33 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXYMPlRj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DB781F00A07;
+	Tue,  8 Dec 2026 21:22:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796764938;
+	bh=4IKkk91iwFznPjv1qqDoYYKMn2jYSfrrPxGLECEEcK4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JXYMPlRjGF5HVorTL7gfWeN1+ND+ZySX9UN7sXMqF4Z2MoSUUJy/LN1oPB1Jn1b5D
+	 nWH5pKcmX65QQUF/IylFyspKkk6rYnU7tKWdrPmSRTfFUlxxGsUq0fz27FoNONVmI3
+	 3wSo+k2Jda2tsxwh+Jwmz2wEaoUbYUlZVovNdfnTgP945ag5ik1GEUSoLnlzFFdoKV
+	 ZMnj3gE3yqKOV0C8fyTiJHjuAzHa0yLZzuiDWt/y/CMIuzrDRVp3zklaM9vgFADFHe
+	 BhOBnkooOqp4Yg8pbm67b3hawtn2biCJkN1pBAcWtYEIApZcO0ilCt98jp5O8s14cw
+	 fFW8nUtdNLPWw==
+Message-ID: <sashiko-outbox-257498@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 14/27] media: mali-vpu: handle firmware RPC requests
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261208175752.2626037-15-charvi.mehta@arm.com>
+References: <20261208175752.2626037-1-charvi.mehta@arm.com>
+ <20261208175752.2626037-15-charvi.mehta@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,64 +60,275 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: geocausa@gmail.com
-In-Reply-To: <37ecd4c5-e768-486f-a7b3-2e8a46e4d4df@fairphone.com>
-References: <CA+7Hbh+=SOYBqqQN_z6869s54hE9QpKSr-mZ0+2EtdNG=DMPbw@mail.gmail.com>
- <37ecd4c5-e768-486f-a7b3-2e8a46e4d4df@fairphone.com>
-Date: Tue, 8 Dec 2026 13:19:33 -0800
-X-Gm-Features: Aa3M54qcK4Phkd4234IO-IJ_2RAYr8XsAnyoq19d8vodgKIuGRW_KDK_Hw2tTgg
-Message-ID: <CA+7Hbh+3h94JoEtSfdXxrgJeVrv06+WKQFpe0qhxfEUc39zNZQ@mail.gmail.com>
-Subject: Re: Surface Pro 11 OLED: tested optional vddio for DW9800K (re:
- [PATCH v4 0/3])
-To: griffin.kroah@fairphone.com
-Cc: sakari.ailus@linux.intel.com, git@apitzsch.eu, linux-media@vger.kernel.org, 
-	devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Tue, 08 Dec 2026 21:22:18 +0000
 
-Hi Griffin, Sakari and all,
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [High] media: mali-vpu: free pages and return RPC before MMU TLB flush
+- [Medium] media: mali-vpu: double-fetch TOCTOU on shared RPC DMA memory
+- [Medium] media: mali-vpu: retry VA search on fatal errors in
+  mali_vpu_rpc_mem_alloc()
+- [Medium] media: mali-vpu: use dma_mb() instead of dma_wmb() on RPC
+  return
+- [Low] media: mali-vpu: CPU read of RPC DMA buffer after
+  sync_for_device
+- [Low] media: mali-vpu: log2_alignment ignored in
+  mali_vpu_rpc_mem_alloc()
+- [Low] media: mali-vpu: speculative MMU map/rollback in
+  mali_vpu_rpc_mem_alloc()
+- [Low] media: mali-vpu: unratelimited dev_info() for firmware debug RPC
+--
 
-I have a follow-up on the runtime focus ramps in dw9719, separate
-from the optional vddio work.
+commit 2f3fa24ea77eb827ffdb801ba9f22a318ae0d5b8
+Author: Charvi Mehta <charvi.mehta@arm.com>
 
-I applied a small endpoint fix on top of your complete v4 series.
-It makes the park ramp reach its final step and the resume ramp
-reach the requested focus position. The ARM64 driver object built
-cleanly with W=1.
+media: mali-vpu: handle firmware RPC requests
 
-Separately, on my Snapdragon Surface Pro 11 OLED, I instrumented our
-existing board driver and checked the DW9800K register directly.
-In six runtime suspend/resume cycles it parked at 512 and restored
-479, 513 or 549 exactly, twice per position. That run used our
-board driver, not the standalone patch on v4.
+This commit adds firmware RPC handling for debug output and memory
+allocation, resizing, and release, tracking RPC allocations by firmware
+virtual address and freeing them during firmware cleanup.
 
-Would you prefer that I send the endpoint fix separately, preserving
-the current park position for each actuator, and leave any DW9800K
-midpoint parking change for separate review?
+> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c b/dr=
+ivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
+> index d74d2674e72be..adc79a7cff87c 100644
+> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
+> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
 
-Thanks,
-George
+[ ... ]
 
-On Thu, 26 Nov 2026 16:10:59 +0100, Griffin Kroah-Hartman
-<griffin.kroah@fairphone.com> wrote:
-> Hello George,
->
-> Re-sending in plaintext...
->
-> On 11/21/26 22:46, geoca wrote:
-> > Hi Griffin, Sakari and all,
->
-> > Would you prefer the vddio support as a separate series after the v4
-> > binding settles, or incorporated into a subsequent v4 revision?
->
-> I'll put out a new patchset version soon enough, a solution for this
-> could be you using a tool such as B4 to list my patch series as a
-> dependency, then you could just send it out as I churn out more
-> revisions until successfully mainlined.
-> Otherwise, I only work a day a week so waiting for me to finish might
-> take a while.
->
-> > Thanks,
-> > George
->
-> Thanks,
-> Griffin
+> @@ -768,3 +790,277 @@ int mali_vpu_fw_parse_msg(struct mali_vpu_fw *fw, s=
+truct mali_vpu_fw_msg *msg)
+
+[ ... ]
+
+> +static mali_vpu_mmu_va
+> +mali_vpu_rpc_mem_alloc(struct mali_vpu_fw *fw,
+> +		       const struct mve_rpc_communication_area *rpc_area)
+> +{
+> +	const union mve_rpc_params *p =3D &rpc_area->params;
+> +	enum mali_vpu_fw_region region;
+> +	struct mali_vpu_mmu_pages *pages;
+> +	size_t npages, max_pages;
+> +	mali_vpu_mmu_va end, begin =3D 0;
+> +	int ret;
+> +
+> +	if (!p->mem_alloc.size ||
+> +	    p->mem_alloc.size > p->mem_alloc.max_size) {
+> +		dev_warn(fw->dev,
+> +			 "invalid RPC allocation:size=3D%u max_size=3D%u alignment=3D%u\n",
+> +			 p->mem_alloc.size, p->mem_alloc.max_size,
+> +			 p->mem_alloc.log2_alignment);
+> +		goto err;
+> +	}
+
+[Severity: Low]
+Is p->mem_alloc.log2_alignment ever validated or applied when placing the
+allocation?
+
+union mve_rpc_params.mem_alloc specifies that newly allocated memory must be
+placed on at least a 2^(log2_alignment) boundary, yet
+mali_vpu_rpc_mem_alloc() only logs log2_alignment on invalid size and steps
+begin by a fixed MALI_VPU_RPC_VA_GRANULE (16 MiB).  If firmware requests
+log2_alignment > 24, an allocation at an odd 16 MiB multiple such as
+0x21000000 silently violates the requested alignment, and out-of-range valu=
+es
+(>=3D 32) are accepted without failing.
+
+Validating log2_alignment against the supported ceiling (returning VA 0 if
+unsupported) or aligning begin and the search stride to at least
+2^(log2_alignment) would enforce the protocol contract.
+
+[ ... ]
+
+> +	pages =3D mali_vpu_mmu_alloc_pages(fw->dev, npages, max_pages);
+> +	if (IS_ERR(pages)) {
+> +		begin =3D 0;
+> +		goto err;
+> +	}
+> +
+> +	ret =3D -EINVAL;
+> +	/*
+> +	 * Each retry moves the base closer to the region end. Check that
+> +	 * the full reservation, including slots for later growth, fits.
+> +	 */
+> +	while (begin < end &&
+> +	       pages->capacity <=3D (end - begin) / MALI_VPU_PAGE_SIZE) {
+> +		ret =3D mali_vpu_mmu_map_pages(fw->mmu, begin, pages,
+> +					     MALI_VPU_ATTR_SHARED_RW,
+> +					     MALI_VPU_ACCESS_READ_WRITE);
+> +		if (!ret)
+> +			break;
+> +
+> +		begin +=3D MALI_VPU_RPC_VA_GRANULE;
+> +	}
+
+[Severity: Medium]
+Should this retry loop break immediately when mali_vpu_mmu_map_pages() fails
+with an error other than -EAGAIN?
+
+In mali_vpu_map_page(), only -EAGAIN indicates an already-occupied PTE,
+whereas -ENOMEM (L2 page-table allocation failure) and -EFAULT are fatal
+errors that emit dev_err().  Continuing across every 16 MiB granule in the
+region on -ENOMEM spams dev_err() and allocates additional empty L2 page
+tables at later L1 indices that are not freed until session teardown,
+worsening memory pressure.
+
+[Severity: Low]
+Can mali_vpu_rpc_mem_alloc() check VA range availability before allocating
+backing pages and mapping PTEs speculatively?
+
+On a fragmented region where a 16 MiB-aligned hole is smaller than
+pages->capacity, mali_vpu_mmu_map_pages() walks with alloc=3Dtrue in
+mali_vpu_page_table_walk(), permanently allocating unused L2 tables and
+performing per-PTE DMA syncs while mapping and then rolling back on -EAGAIN.
+If no contiguous VA slot fits, all npages backing pages were also needlessly
+allocated, zeroed, DMA-mapped, and freed.
+
+Checking whether [begin, begin + pages->capacity * MALI_VPU_PAGE_SIZE) is
+free read-only first would avoid both premature page allocation and the
+map/rollback churn.
+
+[ ... ]
+
+> +		case MVE_RPC_FUNCTION_DEBUG_PRINTF: {
+> +			if (!rpc_area->size ||
+> +			    rpc_area->size > sizeof(rpc_area->params.debug_print.string)) {
+> +				ret =3D -EPROTO;
+> +				break;
+> +			}
+> +
+> +			const char *s =3D rpc_area->params.debug_print.string;
+> +			size_t len =3D strnlen(s, rpc_area->size);
+
+[Severity: Medium]
+Can concurrent firmware writes to rpc_area bypass these bounds checks via
+double-fetch?
+
+fw->rpc is mapped read-write in the VPU MMU, and rpc_area->size is validated
+against sizeof(rpc_area->params.debug_print.string) and then re-read from
+live DMA memory as maxlen in strnlen().  If buggy or compromised firmware
+increases rpc_area->size above 1012 bytes between the two reads, fortified
+strnlen() triggers fortify_panic() and non-fortified builds read past the
+RPC buffer.
+
+The same double-fetch occurs in mali_vpu_rpc_mem_alloc() for p->mem_alloc.s=
+ize
+and p->mem_alloc.max_size, where mutating them to 0 (or wrapping 32-bit
+DIV_ROUND_UP to 0) lets a 0-capacity mali_vpu_mmu_map_pages() succeed at an
+already-occupied VA and insert a duplicate VA into fw->rpc_mem.  Copying the
+RPC header and parameter payload into local variables once after dma_rmb()
+avoids these TOCTOU reads.
+
+> +
+> +			/* Strip trailing characters */
+> +			while (len && (s[len - 1] =3D=3D '\n' || s[len - 1] =3D=3D '\r'))
+> +				len--;
+> +
+> +			dev_info(fw->dev,
+> +				 "firmware DEBUG Print: %.*s\n", (int)len, s);
+> +			break;
+> +		}
+
+[Severity: Low]
+Should MVE_RPC_FUNCTION_DEBUG_PRINTF use dev_dbg() or a ratelimited logger
+instead of unratelimited dev_info()?
+
+Each debug RPC synchronously emits up to 1012 bytes at KERN_INFO before
+MVE_RPC_STATE_RETURN lets the firmware resume, whereas other runtime firmwa=
+re
+diagnostics in this file use dev_dbg() or dev_warn_ratelimited().  Verbose
+firmware output can flood dmesg and stall RPC handling on slow serial
+consoles.
+
+[ ... ]
+
+> +		case MVE_RPC_FUNCTION_MEM_RESIZE: {
+> +			rsp_size =3D sizeof(rsp);
+> +			if (rpc_area->size !=3D sizeof(rpc_area->params.mem_resize)) {
+> +				ret =3D -EPROTO;
+> +				break;
+> +			}
+> +
+> +			rsp =3D mali_vpu_rpc_mem_resize(fw, rpc_area);
+> +			if (flush_mmu)
+> +				*flush_mmu =3D true;
+> +			break;
+> +		}
+> +		case MVE_RPC_FUNCTION_MEM_FREE: {
+> +			if (rpc_area->size !=3D sizeof(rpc_area->params.mem_free)) {
+> +				ret =3D -EPROTO;
+> +				break;
+> +			}
+> +
+> +			mali_vpu_rpc_mem_free(fw, rpc_area);
+> +			if (flush_mmu)
+> +				*flush_mmu =3D true;
+> +			break;
+> +		}
+
+[Severity: High]
+Does freeing backing pages and returning MVE_RPC_STATE_RETURN before flushi=
+ng
+the VPU MMU TLB allow a DMA use-after-free?
+
+Both mali_vpu_rpc_mem_free() -> mali_vpu_mmu_free_pages() and a shrinking
+mali_vpu_rpc_mem_resize() -> mali_vpu_mmu_resize_pages() ->
+mali_vpu_mmu_shrink_pages() immediately call dma_unmap_page() and
+__free_page() after updating the in-memory PTEs, while
+mali_vpu_fw_handle_rpc() only sets *flush_mmu =3D true for the caller to fl=
+ush
+later.
+
+In addition, mali_vpu_fw_handle_rpc() writes MVE_RPC_STATE_RETURN and syncs
+rpc_area to the device before returning *flush_mmu =3D true.  On multi-core
+sessions sharing fw->mmu, or if firmware resumes before the caller
+invalidates the TLB, cached VPU TLB entries can still access pages already
+returned to the kernel page allocator.
+
+The sequence needs to update PTEs, flush the VPU hardware MMU TLB, and only
+afterwards DMA-unmap and free the removed pages and publish
+MVE_RPC_STATE_RETURN.
+
+[ ... ]
+
+> +		/*
+> +		 * Make sure the whole RPC message body has been written before
+> +		 * the RPC message area is returned to the firmware.
+> +		 */
+> +		dma_wmb();
+> +		WRITE_ONCE(rpc_area->state, MVE_RPC_STATE_RETURN);
+
+[Severity: Medium]
+Should this barrier be dma_mb() instead of dma_wmb()?
+
+rpc_area is a bidirectional shared buffer: mali_vpu_fw_handle_rpc() reads t=
+he
+request fields before unconditionally releasing ownership with
+WRITE_ONCE(rpc_area->state, MVE_RPC_STATE_RETURN).  On weakly ordered
+coherent ARM64 systems, dma_wmb() (dmb oshst) only orders stores and does n=
+ot
+prevent prior loads from rpc_area->params from being reordered past the sta=
+te
+store, unlike mali_vpu_fw_read_msg() which uses dma_mb().
+
+> +
+> +		dma_sync_single_for_device(fw->dev, fw->rpc.dma,
+> +					   sizeof(*rpc_area), DMA_TO_DEVICE);
+> +
+> +		/* Log RPC response. */
+> +		mali_vpu_fw_dbg_rpc(fw, "host->fw", rpc_area);
+
+[Severity: Low]
+Does calling mali_vpu_fw_dbg_rpc() after dma_sync_single_for_device() viola=
+te
+streaming DMA buffer ownership?
+
+mali_vpu_fw_dbg_rpc() reads rpc_area->state, rpc_area->call_id, and
+rpc_area->size from the CPU after ownership has been handed back to the
+device.  When dev_dbg() is enabled on non-coherent systems, those loads can
+pull device-owned cache lines back into the CPU cache; logging before
+dma_sync_single_for_device() avoids this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
+037-1-charvi.mehta@arm.com?part=3D14
