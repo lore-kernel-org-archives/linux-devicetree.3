@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740101;
-	b=GdsMdaexMRkN2CMndvt1mSNZCyoxR1yOzArvH/2w16TGK+mPur3rWIfpGM17k4Z3tKxh
-	 XhcZveZeL3mFKKgcJu5WQN20vEwlJ4XT31B913wfjq2BxAJM7lRYtNmlJo5jfy0uCPM4C
-	 1uweLbQ5d/cgy2rs0j4D549Qm+LuEcjEIhozGP+rKFLiZhsmR1x9T246ugcKZnT1T+wb4
-	 LWhfh5TyXEsCRFLC+jI/ULTx24sONe6MOczQ+J1eseT91EztUZLif/VNEx2+PMdNiLUgz
-	 QUG/qvyPexZyDGpgQoB4+GfmUWSo4yBtv9akm7UXxNPDiWSRgQW88g4SQA7HTQBEXiQ==
+	t=1796740207;
+	b=RkpW1Gne8Yl+5q3UsnS+c85zQNk7RTg+baXABdvxSNYRE1G9p6TUo2M2qrxBuSl8D3yz
+	 35bX1qKEOg26MEWK7Cz+C5/XF1pvL+XrcEJ1gC4EPpfxsPtYt/QhC8P5E9fGt28SzvvGj
+	 6hsW0v8Gf44Vr/Eez5iBnxeSbnzILKNuIVpU8aBhO+GnDoQ8X7KnI6BJcO8ivCNrRYRtI
+	 9OBDKaCKrlV9EqMPSmiO/Ri8G5eJZuUNEGNDIkqT6+xccHJpOHxrIkXQOfcjv4EmSK095
+	 ioay22AlZyuZKGmq1Hypg4Ip0KEZc9jFY3w7ZPa+ZjFAjq1M/oyx8IkYe/xkmq9H9pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740101;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=whDOsH2V1XYJ0L0tlNCU5vLf/JfFyYFJGtWsreWRIhs=;
-	b=vppk6IPig40+3qlE1uxWY0Rr3xRWYGN4J2s++6SpA2Ol++HO9p650RPbv1KLX907X0PL
-	 4dXijrQ8hme66o7FLUvUaGIFbGufZaoy6U+O5NUUn3IjLGKW8YUs8g/QT2E70LSMOnWk0
-	 GF+ZcU6b62D7aficeagET2J+KdLOxn0qNZeTjU6UuX7zcc4agZpXmGX2kXTnamZ1366iA
-	 KCFuMX7gtzlgD359P49QVn6s7Dju51WGiYxgfjFZBgEXH+jrJo9v+MahAs2SLmVB4q9JZ
-	 CM2DTtvqJy8RwA/sSrVQdYJYGjwOm2oWra1QsduKEIyQHfcGMC0sGX7AHicAPSX+m1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740207;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=ghQBOffrBFHVlQ9bGBDKu/+J7L9fIr8E0NMR9v+uz1w=;
+	b=bFSqezh2PbJ/74IDgzieBmZ8zdXEWay3rOGWY/wNxc7L0AunVzCVbRQ33codLmMFl2+7
+	 D2+urZINfglR5rC4sXuR/kz4SJq7Ao766rIdMQIRFcTrNw+J5N+aeyZoXrSvDiNNdN1mb
+	 PP/1cH+AnCkxRlf5wxofJgq8FUufsmGwG9imbQXEa62nk2CnhWVr+IlId0Tm8z/JIFAyV
+	 Mdx5hjJ4euuhEcKNdn3clwN8w1sxufqWa206C2hHEqEO9vemXnn4SejWb6dEAg8pcGQnZ
+	 JupIIKuWKTDA+voJTkeQFh6lEKy7w4SNJhjjStnBJloedGTHIy52FYZQ3bPFPZ0ty0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqJcZCAm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4udapGN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7595A606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 14:28:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61AE7606A335;
+	Tue,  8 Dec 2026 14:30:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqJcZCAm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BB421F00936;
-	Tue,  8 Dec 2026 14:28:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4udapGN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD73F1F00936;
+	Tue,  8 Dec 2026 14:30:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740101;
-	bh=whDOsH2V1XYJ0L0tlNCU5vLf/JfFyYFJGtWsreWRIhs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RqJcZCAmhI9lwCnRE2ZsFBZHxiaeyBJPuyszLL5WEHIFjHUMfKrGhAUyBhsR73RH3
-	 Qd2tGHd8K9vHFYrqOvoytNWhI/TE//XlyweDxqfgZVvS5qrgD0ng4O5hcmTJcn6WG5
-	 l4KFF0W5bbg7XwjAYz2tRfaqBgCDLgDNG5gvanFGhFJsnU9j4tdFIBWk10e8ibIMcn
-	 3T9iVWF/SVNLXdcpWVQqvFAwakfSy78Vr7qnKhTBDVf4hcHLIL1tQSDl69EkGR83f2
-	 F3xHgAnFoeypqgpGo0Km+iLAjoG2icc5UgXL6kbtLcBB8CZlcMLTOBp4BKJt8SQLa1
-	 WZ7uQ2+npQtbQ==
-Message-ID: <sashiko-outbox-256750@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 02/10] dt-bindings: arm: stm32: allow TAMP nvram
- child node for syscon
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Patrice Chotard" <patrice.chotard@foss.st.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208-upstream_nvram_reworked-v7-2-d525bdd0b66b@foss.st.com>
-References: <20261208-upstream_nvram_reworked-v7-0-d525bdd0b66b@foss.st.com>
- <20261208-upstream_nvram_reworked-v7-2-d525bdd0b66b@foss.st.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796740206;
+	bh=ghQBOffrBFHVlQ9bGBDKu/+J7L9fIr8E0NMR9v+uz1w=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=j4udapGNzjjwpaXej+eDTgu+d89qYAUsTJkhxerFAGZppKLwvnVMVMbJzU5r9XYiM
+	 oye4y2ev4fBoiOwZdu3u1VhKElIH1QZcqlgjrV+caobRIEbExqeF3p0W8RU1hxd01u
+	 zlij5eU4cjZo9185cO/XXAvf4hsmO+BM/qIIvaGY7a7/R8ohjTulWdZD1qWaXDW8Jm
+	 1PGCJelxUxUMW6NmfQazjVIf4Sb2xlEWpzRdpGdgrht5xofwa0+MLVmpicj1X2os9t
+	 aLI9051qht/w5qytLrbRT02vDR1YvOcmz6IUlUZ0/1FUYkX2YUj8zTk/Ps7r1pM5MC
+	 oyLmYtrI0d7Fg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BD53808236;
+	Tue,  8 Dec 2026 14:30:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,79 +53,51 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 14:28:20 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v3 0/3] net: ethernet: ti: am65-cpts: add
+ PTP_SYS_OFFSET_PRECISE support
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179674020565.747855.16280789310441125624.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 14:30:05 +0000
+References: <cover.1796179313.git.jjc@jclark.com>
+In-Reply-To: <cover.1796179313.git.jjc@jclark.com>
+To: James Clark <jjc@jclark.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, s-vadapalli@ti.com,
+ rogerq@kernel.org, bigeasy@linutronix.de, martin.kaistra@linutronix.de,
+ vadim.fedorenko@linux.dev, r-sharma3@ti.com, robertcnelson@gmail.com,
+ horms@kernel.org, nm@ti.com, vigneshr@ti.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: arm: stm32: TAMP nvram child allowed without
-  simple-mfd
---
+Hello:
 
-commit 94037da8280a19473f44bd5dc4d035f59f16f5d0
-Author: Patrice Chotard <patrice.chotard@foss.st.com>
+This series was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-dt-bindings: arm: stm32: allow TAMP nvram child node for syscon
+On Wed,  2 Dec 2026 09:42:55 +0700 you wrote:
+> This series adds PTP_SYS_OFFSET_PRECISE to the CPTS driver for TI K3
+> SoCs. This brings a similar hardware-supported level of precision to the
+> transfer of time from the PHC to the system clock as already exists for
+> the transfer of time into the PHC, whether over the network using
+> hardware timestamping of packets, or from a GNSS receiver using hardware
+> timestamping of its PPS signal.
+> 
+> [...]
 
-This commit updates st,stm32-syscon.yaml to allow #address-cells,
-#size-cells, ranges, and an nvram child node on STM32 TAMP syscon nodes
-while keeping them disallowed on other syscon variants.
+Here is the summary with links:
+  - [net-next,v3,1/3] dt-bindings: net: ti,k3-am654-cpts: add ti,gtc-push
+    https://git.kernel.org/netdev/net-next/c/9b7b0530b03b
+  - [net-next,v3,2/3] net: ethernet: ti: am65-cpts: wait after each event FIFO pop
+    https://git.kernel.org/netdev/net-next/c/c2a95c9fdb1f
+  - [net-next,v3,3/3] net: ethernet: ti: am65-cpts: implement PTP_SYS_OFFSET_PRECISE
+    https://git.kernel.org/netdev/net-next/c/e4af0e7b20a5
 
-> diff --git a/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.=
-yaml b/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml
-> index a559f8b03b842..b1fed82540f8c 100644
-> --- a/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml
-> +++ b/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[ ... ]
 
-> @@ -84,11 +93,33 @@ allOf:
->          - phy@2800
->      else:
->        properties:
-> -        '#address-cells': false
->          '#clock-cells': false
-> -        '#size-cells': false
->          phy@2400: false
->          phy@2800: false
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          not:
-> +            contains:
-> +              const: st,stm32-tamp
-> +    then:
-> +      properties:
-> +        ranges: false
-> +      patternProperties:
-> +        "^nvram@[0-9a-f]+$": false
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          not:
-> +            contains:
-> +              enum:
-> +                - st,stm32-tamp
-> +                - st,stm32mp23-syscfg
-> +                - st,stm32mp25-syscfg
-> +    then:
-> +      properties:
-> +        "#address-cells": false
-> +        "#size-cells": false
-
-[Severity: Low]
-Should these conditionals match simple-mfd instead of st,stm32-tamp?
-
-The compatible schema accepts both ["st,stm32-tamp", "syscon"] and
-["st,stm32-tamp", "syscon", "simple-mfd"].  Matching st,stm32-tamp lets a
-node omit simple-mfd while still declaring ranges, addressing properties, a=
-nd
-an nvram child.
-
-Without simple-mfd, of_platform_default_populate() will not populate the
-nvram child platform device, so dtbs_check would accept a broken node.
-Since simple-mfd only pairs with st,stm32-tamp in this schema, checking for
-simple-mfd in both rules would reject those properties when it is absent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-upstream_n=
-vram_reworked-v7-0-d525bdd0b66b@foss.st.com?part=3D2
