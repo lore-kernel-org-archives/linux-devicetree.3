@@ -1,78 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764687;
-	b=BOs2n/7aZkzeHNRBQxHZhS6bX0xb8+NTlIqH2TrRGhM1yHgm/V7XZOqWgLRwmgxapztb
-	 Zaye82ljGmw8JZB6iqvViRnxycpy/18uUTdV/ksb5tN4QrGNwx6er6KngxI1cdsYBml2u
-	 YEjv/YBpXpKvN4zwRYPGqeFFxil8wRyNRsewKFWBRjAwfdxQhSgHUd+oQEuGVg/2HEFFI
-	 g39f8DzE4FvMO09Wwc/AVW8PIadrr4i3xiELgBo6skPeRk2y9KILLaGqRxaVaB271RSq7
-	 MZhiTXXduG10SFDH+k8dP9O1pzREIw185TGxrTFMHcAGV4Bj54jlJ2Z+AAwIK4/ZC9w==
+	t=1796764741;
+	b=WfoEc3Aaa9rGe/YPVWieeV5LaFK8qxeSfyZFjDxQbeZALlOm6GqLrl3gCViJyAoVzxAM
+	 3d2l+rMYVnnKFfRvsH43Zg0hQGVF3+wvNTywsXldK9q3Vn6VRHWgcb5SlXgPpTd0Erqt7
+	 odDNddnX1bSn67GgLnJEMQrkbUFDpSMXPAcShZGXVddMJ+H+p80uYIQmVW8Ufn2i4EoPp
+	 Jo8lNg0CGPxNgpI8ba4tJm/Snvfh/N72L38p6CqKAjBm2WZn/wbPVRoOh7G9HqJ/eUhf9
+	 bD408GctUSPf/0SAGJM+bopmdOY3W8iDLZHhOsN1RUbf4pbI4JvxlUUF6tvbJ8yW8oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764687;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=bh27L4EE43ohx9MDqWvrmN4yCR6MWyOzU+MFVR/Q1pk=;
-	b=SeFHurw9cvOACaVkqV8zS0SCIcP1POKUryFqlkYflBjCbKawODpbwtcFi3Jj0etRUaXS
-	 NTsI3+l3naY/LUlCV8PJfA/gGfNd+BNV6DZynnG0eq24HsXKJ6IZ+RVwSpv/c72KZOnUS
-	 x4bU52jFNbANzjWjp7qJKrveDI2mvH5iCHDzqS/6AIoErwK8ISKYqxjYFddQLdZx/kftW
-	 0uQnYjRvIHEYdKeUWRy07Lsa2RICGjynJHkaJKqOKizJVw+pgwZOHecOAPdlQrEifmU9t
-	 6ORhu6JMKRBz5Lk29Od9WarVaQH+WedLrsNMqHNfwSy/YYvjjtw7rEc01dFQKWW+xUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764741;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=t/wOGjMbtMPJKBfeUL/gVQaNL1U00TQsasfIR+3sDEA=;
+	b=vMACY3CMhdELWxCL3yyYwvny/XvLn3h/zOVBj02biYn7LKyb5iPNF+eX5DckqMzr+fsX
+	 8l55SIVW3uT2/GqJkHADuIM+K0hFFndHT0xKLO7LY+RfqHgduVDnARfx4rQ3eYrwRursg
+	 TOcxk/KpaAtc+T4VgrC4yXpmvNFAMN1kFX+8YLFEAcsbXFgAiiqA/6qTco+k0fmagiVrE
+	 hsolFNPEG9EEKk0UQpQPvleCWFaMjmtRsb8Wghn0BZZjc3zvcXaa1V9IEmaxZw4vS3+r8
+	 ggSEzyRhSAEupEyBL6f7DIbWcUHKA4iFCCtuCHgSEfx0Hz5kTnI5nO2+TH7G8CeiOAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=OS0ek5Jd;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocmIKpWM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5D4E606A32D;
-	Tue,  8 Dec 2026 21:18:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5D4E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFACF606A31D;
+	Tue,  8 Dec 2026 21:19:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=OS0ek5Jd
-Received: from turing.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id C00B740175;
-	Wed,  9 Dec 2026 08:17:54 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796764675;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bh27L4EE43ohx9MDqWvrmN4yCR6MWyOzU+MFVR/Q1pk=;
-	b=OS0ek5JdRvjqqXQeWVZNlZZdLkZQZdqg78gZQJu5nhvZ8hcUFEkmRreSf65opi1s8VdPN/
-	4cqfK/VWIMaHVAGeO3kt4VmMhRyBaWm6A75Ir8bm4Pbnw0GyLac5zT9acZimKUmboB6/em
-	LZXW5R6BJEfdgf446AZTulbWdz4yPNOOpHrj/JF3gLiZajalKiNEHBR2RM2IA2/YkQA/wk
-	WL3iMgcxLQfNxIELFwNyyf42xF50mpJjx8lLMkGwmLCj5CEnLbkgOjYv5PVcJ7aHeMp0ru
-	ifx1bLAW7Jqlx9QBRLH+YkU+q5r2xq5+w5lYCgUZEfXsLp73jHrZjI/GkrdleQ==
-Message-ID: <632bd6e9e0945284abf2868c14853baf6c6928c5.camel@d-silva.org>
-Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0
- host nodes
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman	
- <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland	 <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
- Andre Przywara	 <andre.przywara@arm.com>, Daniel Golle
- <daniel@makrotopia.org>, Enzo Adriano	 <enzo.adriano.code@gmail.com>,
- linux-phy@lists.infradead.org, 	devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, 	linux-sunxi@lists.linux.dev,
- linux-usb@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 08:17:54 +1100
-In-Reply-To: <20261208104234.386491-1-vinicius.eduardo.pedrosa@gmail.com>
-References: <20261130011623.3475209-1-alastair@d-silva.org>
-	 <20261130011623.3475209-6-alastair@d-silva.org>
-	 <20261208104234.386491-1-vinicius.eduardo.pedrosa@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocmIKpWM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A7AC1F00936;
+	Tue,  8 Dec 2026 21:19:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796764741;
+	bh=t/wOGjMbtMPJKBfeUL/gVQaNL1U00TQsasfIR+3sDEA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ocmIKpWM50XgdiVEVtJ06/XQ1wNopJVEvMJHUvy+3T1tKjguGA7uVNLwpKUD8nEy3
+	 H4IjsPbw5C0q+BtS4zNHy0US3/ZKt7yI0/nG5zl6bpLHn8sEUkVz30Ovp8d2w8zTAt
+	 A7UWm/TUvKVMGRqEpeBMLEoYZpvbGaRTZxwSrJZE9IKbUFh6+P49aoVYtOXvWXJ7IO
+	 GQZMjIw8mktcaHc7qT1P7pyelBmv/GDlURJjE6LvIKkQdrFxPlddHUsfBHYPbKPgk9
+	 gNwazNlY3Dt3g+1jEp+SK3AfBt/XWFw/D4EsZCLLlLxrLBIf+y+hCLiqOXIilttgPw
+	 dznXNGuIDzFfg==
+Date: Tue, 8 Dec 2026 15:18:59 -0600
+From: Rob Herring <robh@kernel.org>
+To: Michal Simek <michal.simek@amd.com>
+Cc: linux-kernel@vger.kernel.org, monstr@monstr.eu, git@amd.com,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>,
+	"moderated list:ARM/ZYNQ ARCHITECTURE" <linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH] arm64: zynqmp: Disable DP for Kria SOM
+Message-ID: <20261208211859.GA2561624-robh@kernel.org>
+References: <ef31d389e963485d19ea5837d442ab0b1ac39b6a.1794574131.git.michal.simek@amd.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,51 +59,15 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ef31d389e963485d19ea5837d442ab0b1ac39b6a.1794574131.git.michal.simek@amd.com>
 
-On Tue, 2026-12-08 at 07:42 -0300, Vinicius Pedrosa wrote:
-> Hi Alastair,
->=20
-> On Mon, Nov 30, 2026 at 12:16:19PM +1100, Alastair D'Silva wrote:
-> > + usbphy: phy@4100400 {
-> > + compatible =3D "allwinner,sun60i-a733-usb-phy";
->=20
-> Following Rob's comment on 1/9, I've prepared a revised binding
-> (not posted yet) that requires CLK_BUS_OTG for A733 and keeps the D1
-> fallback.
->=20
-> Your DTSI already provides the bus clock. You mentioned in your reply
-> to 1/9 that you would keep the D1 fallback. The compatible in 5/9
-> doesn't have it yet, so could you add it in your next revision?
->=20
-> =C2=A0=C2=A0=C2=A0 compatible =3D "allwinner,sun60i-a733-usb-phy",
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 "allwinner,sun20i-d1-usb-phy";
->=20
-> I checked the A7Z and A7S DTBs against the revised binding on top of
-> Enzo's A733 tree and your 5/9. Both pass dtbs_check with the fallback
-> added, and both fail without it. This was a host check only.
->=20
-> The bus clock part of the revised binding follows your 1/9. Would you
-> be happy to be credited with Co-developed-by for it? If so, could you
-> also confirm your Signed-off-by?
->=20
-> Thanks,
-> Vinicius
+On Fri, Nov 13, 2026 at 01:48:53PM +0100, Michal Simek wrote:
+> DP is enabled via DT overlays and there is no need to have it enabled for
+> SOM only. Schema validation also reports that phys/phy-names are required
+> property which is not valid for SOM only DTs.
 
-Hi Vinicius,
+What about the ZC1751 DC4 which has the same warning?
 
-Yes, I will include both the `allwinner,sun20i-d1-usb-phy` fallback and
-the `bus` (`CLK_BUS_OTG`) clock in v3 of the DTSI patch.
-
-I am happy with `Co-developed-by:` for the bus clock binding change:
-
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-
-Once you post v3, I can test it on the OrangePi 4 Pro and send a
-Tested-by.
-
-Cheers,
-
---=C2=A0
-Alastair D'Silva
-
+Rob
