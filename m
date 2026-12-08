@@ -1,64 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749110;
-	b=Q3DogoP3PjPq657hWZNFHlZ+Ni3BQDQhqe0imZqt6euUYleND9e6+0bjLWO2PEKAswiL
-	 ytBiCKLKtovuHg4Cymo1HRMLzk3nBt2WqMwAfAZZFcCHeOKlroDlwe/2Y+kbg4Z2Kp9s9
-	 w4VzB+frSY7S6eLTMHNLlEYtbKlxTVzwCMnhc5rtYilG6CTCsT5GtQ7Bb2BwxIy242eqb
-	 4NGJSI/4IS4ufE5SrufC4H+EtxxXM++R2VnVX9s0otvgCI/lBrE3tWSY/vsSs0Guqr4UA
-	 3vfKSw2drTqRcQDkWTlt8R4fqlFMXGBcN3CrYTm6/cU+ZpJjry6lCIcVcPGSloFPrLQ==
+	t=1796749157;
+	b=QDEvKFtxB/it6B6fwmuVg+ObMtapD7pr86t+5JFY9iBSY+2RPRTiUtIvEaH/d7dhyuLP
+	 1gWhf8yBaDDDBjzx2QGlEBYnE/D2VuLDMYeGH1S5CqLUiul6UjF0sysBHtW8SGVLpfn6V
+	 8Xf5b+75RYCC0fQKqUDZN69UFRdo3z3mY//8ApiXF2XLrv4j0LY05CmPEN+YLn/6Q+4d0
+	 8405IEyjVWGRBS6m3lWtTZdZ7b+iBHv5ABqH0cjitmqEkJo2UttYjd/LFLVQ7T3eU21Tt
+	 HyUCtmx4mw6DMrntgT/vSpglNF3gpjPP+jENvs2F/gZJn33LfTIrtVMtqr0iJ7q6zsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749157;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YGXDlFbOQVN4bX4Q0B/0dK8kv2yW4M3c4EbrfTX0yJc=;
-	b=zILBrT7tr8Qz5JX2O8XLgUx+LSSfrBh19XJ0VoLirupKjrZRSyXTo0aQBcL6igFB+vyN
-	 Co7gJ51DbmjUpGVB7UpfMo9i/se+lngwYSr2CdNX6VKca3LJ0xnzMu40I1ruKQAtsA6c1
-	 su0qL/5ovsUTn4aMa/eNoH2TEHvTkxTgsNvbI08CsoQRXUVbt+bzYjTVAUsbwRFS15Lq8
-	 JTSiEhAawwxO+iCrlYHGK+ROCSrFmkP2dZrl6qXQhOadjImrejImt1wvIFBO9cWuAywol
-	 BLE+mPHi25SJaE9MlttUgAhs8XCRXvZP2Sg8CcPhgUJ2Nc9uDqs30Uh+P6F5TW2lhfw==
+	bh=i9waOIxXvwpFwCYB6ScG26SeZp/hYoBQhvgBRl9eLkA=;
+	b=XS7qdwmKkvayKEp4HGCadrBfI5cZeIR08kMr5qrgJBEklZIXHeGcrP6yC/4lkbLj11/W
+	 u6DEBoAZOe7pL2MNT8PDRbh1Y7vbJ9I7KnFCcbproOfI6bAyHEu+R/pSonHVxAGQNVmNJ
+	 pD8/qrUYOthz9Np/roeR3vwYARhOneR1MGhO9bZsaqq3KrlSHodNzKqMag9HveNE7/zb2
+	 iiZOHB8hYpKqM6+ApaO2NaxIePtJGH8FKBVz4Tf06UJAJjl2QnVVKtbL4rOvLQrpPTtIK
+	 qn64Xh/E8Dd7P62WvyzEbX5PtIpFA2XcubkkA0zzf8zbBiKlpThN0SJVnjo7dAi159Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kV82qXhU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adUs8ueJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06B0606A685;
-	Tue,  8 Dec 2026 16:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E04606A31D;
+	Tue,  8 Dec 2026 16:59:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kV82qXhU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56FD81F00A04;
-	Tue,  8 Dec 2026 16:58:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adUs8ueJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50E051F00936;
+	Tue,  8 Dec 2026 16:59:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749110;
-	bh=YGXDlFbOQVN4bX4Q0B/0dK8kv2yW4M3c4EbrfTX0yJc=;
+	s=k20260515; t=1796749157;
+	bh=i9waOIxXvwpFwCYB6ScG26SeZp/hYoBQhvgBRl9eLkA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kV82qXhU2zsEgvU5sLK8nxy5e4bGts3QfKMAJCs736WPErMM792+xYYjgHNvSc0Kf
-	 UK8VHTJK16scdXdcYBHDoxljzNdw6DygEs+hL9bwecOSit+l8dG+TEhdx186Q0xxiS
-	 UtM2wkED7E1CZqdGvUdT8DU7gOL1gVUc7PrIpDoEvPyfz6Uld96ninfv20fMaFjQTn
-	 MjYHv3nLcdpigTFABb4XxWfz/5I3shub+yv932RneFGkVAcV3Ms1fRiy7VBz5P3ouo
-	 /fMDy4hjRX/Hb/cMZ+SKlqEGjym/86+9B0YU3f65rSK7sxInnxmypQm85iFJTCgTda
-	 +bI66LpnqwsZg==
-Date: Tue, 8 Dec 2026 10:58:28 -0600
+	b=adUs8ueJsc1vqEza1eNItlMwZ3dEZykdPGLbN+1nnI9M2M8mLXKEYL59n01d39v0l
+	 2fG6rkT8XrSaaps4r48azGPbUH2k2YgxZEqhZV58tldymQmWJqA+a1sXN0FKo3GCFA
+	 QsWCOTUO7SJ5CTuAzbt1eO6OepuBlKv/lFjw7Jf+88DEVN24KrP8ghoNu81naHfKd5
+	 uygYvEWhmSVs1tZlsZmJ8Kuovc8YelK7KjDxTnKLfYUg4Z7IhaPl4HMrwa7O3Q37DI
+	 Aw6WTiFpIX5FP0xshLv7ifnQvwgIOG4UyZH73lrDe5yePsO7EPa5gUgAU6WhEbVGsy
+	 aAzv+JPXpawPw==
+Date: Tue, 8 Dec 2026 10:59:15 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: zhengping.zhang@airoha.com, Brian Masney <bmasney+clk@redhat.com>,
-	Linqi.zhang@airoha.com, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Vitaliy Sochnev <sochnev.v.74@gmail.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>, Weifeng.xu@airoha.com,
-	Felix Fietkau <nbd@nbd.name>, lei.dong@airoha.com,
+To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Cc: linux-phy@lists.infradead.org, Vinod Koul <vkoul@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-clk@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	upstream@airoha.com, Rajeev.kumar@airoha.com
-Subject: Re: [PATCH v2 1/5] dt-bindings: arm: airoha: add AN7589 chip SCU
-Message-ID: <179674910831.952011.17773865354905047441.robh@kernel.org>
-References: <20261201193657.3072138-1-john@phrozen.org>
- <20261201193657.3072138-2-john@phrozen.org>
+	linux-arm-msm@vger.kernel.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>, devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 1/5] dt-bindings: phy: qcom,sa8775p-dwmac-sgmii-phy:
+ add Nord compatible
+Message-ID: <179674915520.953309.18261661747726773100.robh@kernel.org>
+References: <20261202-nord_ethernet_serdes-v2-0-95bb41a719c7@oss.qualcomm.com>
+ <20261202-nord_ethernet_serdes-v2-1-95bb41a719c7@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,21 +67,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201193657.3072138-2-john@phrozen.org>
+In-Reply-To: <20261202-nord_ethernet_serdes-v2-1-95bb41a719c7@oss.qualcomm.com>
 
 
-On Tue, 01 Dec 2026 20:36:53 +0100, John Crispin wrote:
-> Add the compatible for the AN7589 chip SCU. As on the EN7581 and AN7583
-> it carries the clock source and divider registers used by the SCU clock
-> controller.
+On Wed, 02 Dec 2026 01:29:11 +0530, Mohd Ayaan Anwar wrote:
+> Add the Qualcomm Nord Ethernet SerDes PHY. Its QMP v7 register offsets
+> differ from the QMP v5 offsets used by SA8775P, so it cannot use the
+> SA8775P fallback compatible.
 > 
-> Signed-off-by: John Crispin <john@phrozen.org>
+> Group the standalone compatibles into an alphabetically sorted enum.
+> 
+> Acked-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 > ---
-> v2: fixed the commit message, the chip SCU has the clock source and
->     divider registers, not the PCIe ones
-> 
->  .../devicetree/bindings/arm/airoha,en7581-chip-scu.yaml          | 1 +
->  1 file changed, 1 insertion(+)
+> I have picked up the review tags from v1. Please let me know if you'd
+> like for me to drop them.
+> ---
+>  .../devicetree/bindings/phy/qcom,sa8775p-dwmac-sgmii-phy.yaml         | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
 > 
 
 Acked-by: Rob Herring (Arm) <robh@kernel.org>
