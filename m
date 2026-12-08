@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710893;
-	b=ZSyCC3sycGSbvHmkKgFKUu+7V75yKusl8nME/dYmzANTP5XU0dce1Pw+EY2oyZ0p6j7Y
-	 hAG4/hq9i9V6QyR9rVTAK1kirgbZ3H4CdhC2SMNuVmRn2t525/QL1lCD07EKp/xvy0LJg
-	 Cz0esMIHQEBtY4Nj0Z5BR148YQYEY3MiOiQa7+8E6N/xHNoRJGiOly5TaUFweUJN0Hfjs
-	 PIEMMsTQkc3jSaVSwMzPNNvbmRAXzm2mRpYWwtdkwkhADEQ5sAUoV2nN61UZ1VvZatWTQ
-	 bQM29acrciZDrqhZWpUXa095+h/APRGHx2SRndCGiYIiqeW6pPheMPFQPYALfl+Pmgw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710893;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=rHTpKVtaQSJJ+6j5l7EbahRrOv0vREqUxbfsijRI/i0=;
-	b=0QynF7FkwcfKJyqY76c22VJTOPeTM8w7dvGGgOy7jxYoKFIGSxAYKCFu77Pse0WPQFyX
-	 SjVm/Rbso/BTfzZ+pnxyWpOEH0EJJ8TWgE3kalHmgRl23tZrFMPSUJmnzt6M+u1M/htHY
-	 /yj2IlB3GWiOLAEs28JbsIEQykC7huto39uNKm8q6GNo4j3sd+3vG6tjrF7oH+2Z41tnn
-	 C0biFQ3Fc1Nmx9tzqYnEe/miLPPC3jNnajWlpcJr+upPm2nlZGI3456Qxzy/PDyIT9n9A
-	 M9xL5ZjhVqL1JA09JUhHJTy+pifaWe/0jK3Nj2CdG7qaxn7v/t61kRh/60OCzxpFgSw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDipFKCl;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796711102;
+	b=UQULptEava2+kuOteWHEwSya/uvGZaSyQFXUQd1/m3/5A1XyPu0V44TtQBoK742K7vNv
+	 HWotIyLrWuSDsBnUa9D44yw2Iz9q66OXMVs9X5gzPucyCuJ8OVLwtgL5Z7iYK6WV0TYvm
+	 7DKBP4Mj4pqbMqo3aW+XFmnniEHlI8jwAiA15eEmW+9R0wZwCDAN636j17FYwW5LYotNd
+	 EOm4ZRTFcV854aDP6PA2iRaxYdPSza4t/zmDpmrvncU7V+KTazZGojZo2OlS8iJTm4mBi
+	 koRrI6VluoVUIrxAKKDmGhNtqfyu7uy/1h5cfKWaCqVVQ0qcFpU+AtpSkW/GRxMBxrQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711102;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ctBIAL/6r16O+4OL5fxVx17ZySGXgUZsIRSJ8TTdfh8=;
+	b=EZDV/XTCndCLgJsP7XotyYXarFLxxQ1PF9dU5dUhNP0CJGkxfMF75hWXFG6OYiVxZUR3
+	 rR6UEnTBZ71UMGugGjuCjB1Oa8PmForCY/s5JXeBsKnM1803hBSbpeByqsmWefUcAN2M+
+	 JjwaW42vsIPOfprghlvyrt6IJwNrYgEE4iLp5cU+acPghsRo+tNNd7F0c197vzqhZgkag
+	 /7FntPNeyBkFtjKkonUmxq/AsEuKvDOGte65U3crQCefH4dzkNmh9LQA5IM8hp3ob8kQk
+	 XyaEtwO7GU4vgtHXBTv1mSRfd0YKB+TiJp0w+slSWyWLo5nzTVtIIxX+lPs8m2eGv9w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMH9UcPV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 461FD606A31D;
-	Tue,  8 Dec 2026 06:21:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC14D606A31D;
+	Tue,  8 Dec 2026 06:25:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDipFKCl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E7DF1F0092B;
-	Tue,  8 Dec 2026 06:21:32 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMH9UcPV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796711102;
+	b=kx55GV6uE60ZfVx4SzyC85wJjF4QF6bUNTJ99zVmxAVMN7WLH/9nhY+nUA6yNHZn+pOq
+	 Lk5ksZSeCzvXZsrFfyai/sioo9lf87X03m7KKlgZsNCcefMQ+k37bGRDufeAwx09RBHiN
+	 W4DFiLuVk20gV9doZGUcZT+x2uuVdt6cojh8c2QEgJh5uKo48Bep++hxx+Ymyp3w8/QLp
+	 PbHdsqn5EYCVUJU+S2/7QbOAb6QpxGMOAOujumXus9bFWFasWNJTE+J2gU84YPNFCkxgL
+	 a4AoeKY/fRQ2PqFtZdyG9mO1gX2lBvtgsZFbLX1dTSBgLEdY/16iE/Vis+2IR8PzGjg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796711102;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ctBIAL/6r16O+4OL5fxVx17ZySGXgUZsIRSJ8TTdfh8=;
+	b=GGfDqE1jLN+EffnJVsfWSmdQ4EPQhMVrQm3ce5iNkoDjN86Hx0TmTUyvr3dkeQQhGfRn
+	 ER6xpq+08TO7qT52b4Dz+hJB52BtRzGI+TvNHLK6oYRIdxBmArAIV3Qn7gMgaS/klCAdX
+	 3tiDU4c8y6qtZvKpK2BhYmn+lzpeDkeqd8JlpldTR+VtMMFHJELoa7Z5ETdycYXRumdQ+
+	 8r6MUWA63spmNM/EO+BiFZsti+Z72xnVf2cjqcgN5LcI6vPlTrK8b4Q9lWG0wBvonJFli
+	 U53F+nVurt1ISMGDlHyO5y0zGRQx4weZUWR2RezG/inJhrAEx58BBQeOgU0jR8+kHsw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B7C7C1F00A04;
+	Tue,  8 Dec 2026 06:25:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796710892;
-	bh=rHTpKVtaQSJJ+6j5l7EbahRrOv0vREqUxbfsijRI/i0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PDipFKClsjLBCmFv44B+N5hunyE9vpNCFPldaVsyYnebmbwN6vzf5AIb4CSVyISY6
-	 o2pjJJ8EyTDUjfuGmHm9BWC+8d+8Y8qJ8QIRO7k79sncbLyjQSRTr5CLH4ssF+E/te
-	 W50NO3VUM9imogOf7/vCwAzIg5ISMppmE0eBouRtbDheDPY0J0JsWyY/3G4FpwX+U0
-	 AGqrOKxF7vsWm59wwoJbjjlwDsaYahygLV46JkN3NHqgISOy5gpSUuu1RiSeQSGAuy
-	 aMFzZAOSyKoNruRr0BxIr0BDYdfrZVy8+wxycnov2YJm6kKPwJ/LhyFGQT964w3Lni
-	 T88OFlYi9d8bQ==
-Message-ID: <sashiko-outbox-255864@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/3] usb: dwc3: starfive: Add JHB100 USB device
- adapter port enable quirk
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Minda Chen" <minda.chen@starfivetech.com>, linux-usb@vger.kernel.org
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208060048.53286-4-minda.chen@starfivetech.com>
-References: <20261208060048.53286-1-minda.chen@starfivetech.com>
- <20261208060048.53286-4-minda.chen@starfivetech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796711102;
+	bh=ctBIAL/6r16O+4OL5fxVx17ZySGXgUZsIRSJ8TTdfh8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=lMH9UcPVUsTiV1m9ZdL35IKTLoVv3YdLozPrr6DuAaaAM3R2PYlFjMmHZGblNShP9
+	 /2+hcIx6TsE9Sy776W1Xw3fAwEqbxBNq4t7VBJxmF4ZYcPUzsvJ4qU001LimGnwT7O
+	 Iq/XQVShJ9XMavFXLa8nM0UuRaMi1Hn6ICiJUDIkmKu2gN895/DyLNmtZS7vX3LwUi
+	 2crt0liR33NThO2V725bDp308tqaFQfb53wJFD5jfeBMOgHFV9Mbos6krhtiQgqiMZ
+	 KVEfBGJB30QrbwThB7ygPLnUL9FT83qAQC2yeSfnn7gXIsT4jTFWdzVIbPWZltHpQu
+	 UG9CzGMr1uRQw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3FCA65118D;
+	Tue,  8 Dec 2026 06:25:01 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 09:25:00 +0300
+Subject: [PATCH v12 1/4] mtd: rawnand: Honor controller raw page callbacks
+ in ECC_NONE
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,115 +83,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 06:21:32 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-b4-cs7542-nand-v12-1-b28d2a8032e0@gmail.com>
+References: <20261208-b4-cs7542-nand-v12-0-b28d2a8032e0@gmail.com>
+In-Reply-To: <20261208-b4-cs7542-nand-v12-0-b28d2a8032e0@gmail.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-mtd@lists.infradead.org, Markus Elfring <Markus.Elfring@web.de>, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796711099; l=1613;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=ujzNaiOc03GF0sH3XPLUZLV0ShOIeQ64mxRHiIuT67Y=;
+ b=lJKQHx6uef0zVEyTX4f7jXh8yrbpFHTQRZBKHRtUeDm6CMx8ur48lHwruqQHxAytTj9aRaop1
+ E697VrMfoBiCxVFoWJ6tc5nDnudd14B5JYTUo4SBnsP1nOJRSwUDfZw
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: dwc3: starfive: adapter port enable bit not cleared on
-  probe/shutdown
-- [Medium] usb: dwc3: dwc3_gadget_run_stop() omits pre_run_stop rollback
-  on timeout
---
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-commit 29eef584c132c358309ac1e5cea0741d4c2cc5e1
-Author: Minda Chen <minda.chen@starfivetech.com>
+The ECC_NONE path installs the generic raw page helpers unconditionally.
+These helpers split main and OOB accesses and split the program
+transaction. Controllers which require a single transaction provide
+monolithic raw callbacks, but the ECC_NONE path discards them.
 
-usb: dwc3: starfive: Add JHB100 USB device adapter port enable quirk
+Keep the controller callbacks when supplied and install the normal
+generic fallbacks otherwise. Use those same raw callbacks for page I/O
+when ECC is disabled. Preserve the existing OOB helpers and geometry.
 
-This commit maps the optional adapter register region on StarFive JHB100
-and toggles the USB 2.0 adapter port enable bit from the DWC3
-pre_run_stop glue callback.
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ drivers/mtd/nand/raw/nand_base.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-> diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3=
--generic-plat.c
-> index ca69ac0eb07ce..ebcd43442fc4c 100644
-> --- a/drivers/usb/dwc3/dwc3-generic-plat.c
-> +++ b/drivers/usb/dwc3/dwc3-generic-plat.c
+diff --git a/drivers/mtd/nand/raw/nand_base.c b/drivers/mtd/nand/raw/nand_base.c
+index fe8c6dcc9..200d507b6 100644
+--- a/drivers/mtd/nand/raw/nand_base.c
++++ b/drivers/mtd/nand/raw/nand_base.c
+@@ -6301,11 +6301,13 @@ static int nand_scan_tail(struct nand_chip *chip)
+ 
+ 	case NAND_ECC_ENGINE_TYPE_NONE:
+ 		pr_warn("NAND_ECC_ENGINE_TYPE_NONE selected by board driver. This is not recommended!\n");
+-		ecc->read_page = nand_read_page_raw;
+-		ecc->write_page = nand_write_page_raw;
++		if (!ecc->read_page_raw)
++			ecc->read_page_raw = nand_read_page_raw;
++		if (!ecc->write_page_raw)
++			ecc->write_page_raw = nand_write_page_raw;
++		ecc->read_page = ecc->read_page_raw;
++		ecc->write_page = ecc->write_page_raw;
+ 		ecc->read_oob = nand_read_oob_std;
+-		ecc->read_page_raw = nand_read_page_raw;
+-		ecc->write_page_raw = nand_write_page_raw;
+ 		ecc->write_oob = nand_write_oob_std;
+ 		ecc->size = mtd->writesize;
+ 		ecc->bytes = 0;
 
-[ ... ]
+-- 
+2.53.0
 
-> @@ -42,6 +45,44 @@ static void dwc3_generic_reset_control_assert(void *da=
-ta)
->  	reset_control_assert(data);
->  }
-> =20
-> +static void dwc3_starfive_jhb100_pre_run_stop(struct dwc3 *dwc3, bool st=
-art)
-> +{
-> +	struct dwc3_generic *data =3D to_dwc3_generic(dwc3);
-> +	u32	val;
-> +
-> +	val =3D readl(data->regs);
-> +
-> +	if (start)
-> +		val |=3D STARFIVE_JHB100_ADAPTER_PORT_EN;
-> +	else
-> +		val &=3D ~STARFIVE_JHB100_ADAPTER_PORT_EN;
-> +
-> +	writel(val, data->regs);
-> +}
 
-[Severity: Medium]
-Can STARFIVE_JHB100_ADAPTER_PORT_EN get stuck asserted if
-dwc3_gadget_run_stop() times out waiting for DWC3_DSTS_DEVCTRLHLT to
-clear?
-
-dwc3_gadget_run_stop() calls dwc3_pre_run_stop(dwc, true) before polling
-DWC3_DSTS_DEVCTRLHLT, and returns -ETIMEDOUT without calling
-dwc3_pre_run_stop(dwc, false) or clearing DWC3_DCTL_RUN_STOP and
-dwc->pullups_connected.
-
-Because usb_gadget_connect_locked() leaves gadget->connected at 0 on
-error, later disconnect paths skip pullup(0) and never clear the bit.
-The host then sees a connected port on a halted controller, and a later
-connect retry returns 0 early in dwc3_gadget_pullup().
-
-Rolling back dwc3_pre_run_stop(dwc, false), DWC3_DCTL_RUN_STOP, and
-dwc->pullups_connected on the timeout path in dwc3_gadget_run_stop()
-would avoid this.
-
-> +
-> +static const struct dwc3_glue_ops starfive_jhb100_glue_ops =3D {
-> +	.pre_run_stop =3D dwc3_starfive_jhb100_pre_run_stop,
-> +};
-> +
-> +static int starfive_dwc3_jhb100_init(struct dwc3_generic *dwc3g)
-> +{
-> +	struct platform_device *pdev =3D to_platform_device(dwc3g->dev);
-> +	struct resource *res;
-> +
-> +	res =3D platform_get_resource_byname(pdev, IORESOURCE_MEM, "adapter");
-> +	if (res) {
-> +		/* usb device controller with adapter */
-> +		dwc3g->regs =3D devm_ioremap_resource(&pdev->dev, res);
-> +		if (IS_ERR(dwc3g->regs))
-> +			return dev_err_probe(&pdev->dev, PTR_ERR(dwc3g->regs),
-> +					     "failed to get adapter regs\n");
-> +
-> +		dwc3g->dwc.glue_ops =3D &starfive_jhb100_glue_ops;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can STARFIVE_JHB100_ADAPTER_PORT_EN remain asserted across a BMC reboot
-or kexec and break host enumeration?
-
-Neither dwc3_generic_driver nor gadget_bus_type implements a .shutdown
-callback, so the adapter port enable bit is left set on reboot or kexec.
-On the next probe, the resets property is optional and separate from the
-adapter block, and starfive_dwc3_jhb100_init() does not clear the bit.
-
-Inside dwc3_core_probe(), dwc3_core_soft_reset() clears
-DWC3_DCTL_RUN_STOP without calling dwc3_pre_run_stop(dwc, false), and
-dwc3_gadget_soft_disconnect() returns early while dwc->pullups_connected
-is false, leaving the port asserted on a halted controller until bind.
-
-Clearing STARFIVE_JHB100_ADAPTER_PORT_EN in starfive_dwc3_jhb100_init()
-and adding a .shutdown handler to dwc3_generic_driver would handle both
-transitions.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208060048.5328=
-6-1-minda.chen@starfivetech.com?part=3D3
