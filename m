@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722068;
-	b=huCmZIlce+bj/488kMieUpJCD6YoaKx8J6P1Z/RBmU9cfW/lD8nwhC/wzAYNUTrPLX/Q
-	 PQF25en5EfKXkMmqNLevXc/c+rbDnYeQ45X8WPb/wE10AbENOGJlXnG2l3TyW9A5UseO0
-	 oSr4TycvnaBSgznrkU/HgjeqFfVf/tNrfvJbsL1Zw8UBIJX5RNPRFeQXaw62slK+T34oB
-	 8cc5X3GsAbuiTBmDgf8BblWyQkcWO7U9ZkmAUfZmKUyVVQFMdYy1j4/ODEhOCZ50ZHIp/
-	 ol2Puui7dk8xOWxVj7T+/FuTsOt08qUdW0Gl9cy4Y4s7dW0EZOHfyVlssNtyC1HgsJw==
+	t=1796722224;
+	b=Fhu78k2VOtqEPPXUY1bYSv0dv3rWTBa5KncJ+VhcE5Z/DMXNr7WovAKqRQHiCMIlIYty
+	 77CXjzlQiMAe2lsTdoMOqhO5zuo3AoDEOLJdWLuUFhSUzwf3Ymhg4sR+GzCqw9WoTBEIL
+	 RVv3GCZwht7M701fWrkVacZJS4UDJPrZGfdwPOZuD/WbjOkIS2jcUrDRExIAeNpeL00of
+	 iLmh3/C1VWre44IvO9KeYBZ5wHe9a9YEaky/hDi3sq7Z7YBgBcBLd9vm82P/5p5ewy5y6
+	 8dSiqsDeu9pd8VhSQAUqypj0k1RIQMQfNAhYhMOiLtja+UWpFN5Z/GqiAnuwqEmggNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722224;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mrkmqQfdIFh1Q2clRFFhyAf+hHlZQRTO7Ytt6m/q+zc=;
-	b=HyQ+1WlvwSDPEYYRiqMhRQ07di3evz0WVaJB6styMeLIk1YjNm3fR+5sVGg32VhwMfYP
-	 yuI7CnK4SK89s3gb0vdrKK2TPKwPPXfSZW7tRoTeKkZv9Dkii9fqmjkYXvhKYPXbwWaCa
-	 BAxF5rGAIvQsPxNEx/XOIAYvPhpgH1xgZamh7hW5Dkw7zzegDlU/3jQyU/Sz38DDv+v6Q
-	 HfGkhGcNI6uQWIPeoV+O+HGbRhYm/T9Lgoommb2hhuy9EiEKzEswYPQ92BFp/truZ+PU8
-	 LHRfSsxvMvAyCTZYyEwmu55YRO1vMkMFdWRFVtvGUNo+cOHaxg9NnntWiQxKO9DZPhg==
+	bh=zeGAJSH9xO3BMobris+JIi7RACQmFSnq9DH7G4mqyE8=;
+	b=HE+ZIr3avMbzzOnNtrPI5cNDIJ8efY76u3ER0tNlK3Rh6dW1hM2sAvCixzs6+Y5t0hSN
+	 mI18Ho2g/cvmraszQowcgwZGjlAkYoQqZzemGuy3wPpR4n/zZsxa8S2UkdcVjjFrAbNIj
+	 8bmjXHJhF+YKPqTi5UzUPCJuhYgmwUda7LkYEDYL6VUnDAmpxBLrAvnJ+nhi6aOQFHKPr
+	 2BDpsmskLMpLCto+WOh890NP67+q/pxb2D1qGgMX0h1v5kQyEZlHnPuZyCQfFbFnkEg+4
+	 UuOF0kR6CH/5kqREnolcsgJStPP43Nn3bzuitRZes7fw7qhfKTEWAaGEJacjyTRViFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlPReO8h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FNXZyEZH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8904F606A31D;
-	Tue,  8 Dec 2026 09:27:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3AA3606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 09:30:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlPReO8h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFDB01F0092B;
-	Tue,  8 Dec 2026 09:27:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FNXZyEZH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2E71F0092B;
+	Tue,  8 Dec 2026 09:30:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796722068;
-	bh=mrkmqQfdIFh1Q2clRFFhyAf+hHlZQRTO7Ytt6m/q+zc=;
+	s=k20260515; t=1796722224;
+	bh=zeGAJSH9xO3BMobris+JIi7RACQmFSnq9DH7G4mqyE8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nlPReO8hVs/4Wogfua53bok3VebgWdl0my4sS+ZG1GE7gOt+e7v1YVNYR82XDk2Sw
-	 qKeOXs5bd5nhq/DNhdT9eaXgZVOCoLxqwYO4URokXu/03Q/u/43VaQ0NU8ar6KAIfz
-	 1CPNEhih5EjNHbWlsl7qDkSeLRkieQnaMUJmAL5unIta8yeDw4tyWkeziTAGZrz9G9
-	 GrGjGYylowmgyc2bs6GXgNMB+4/VcC1OSUq2tsuhhroMpP6B6uyNdF6Ftj7VFrG0FA
-	 XUlOdEc9UzS7Ov4PT0mDl47ty1XbjpYWBQXrE0G6YS6+ulnRugcCFdHKU25iz/irbf
-	 zj/j9PKmhOXhA==
-Message-ID: <sashiko-outbox-256079@kernel.org>
+	b=FNXZyEZHpF3z7CFUB9HCoYJduQbsD8STLIpVh/qahESHXrtHQeL+pYRlW57iiTYjZ
+	 bvE5XsEOdIzg3010bZCdQHVoAV0XshYIzTyqVET0SrIcWcMTv4pl6DfvZVM5N/gtKS
+	 +KVwbo1imtfKMye+/SdA4goXkAEQnYfv5pgxcU6PY/ctjQFjCfUPo/c93SD+Yf3o/P
+	 qdi6RdEG2/5l33ZqrdcK0vblPjqHoNEbJnOo047oBwrcuxJQBwqXlD+dcJC4C5JrKD
+	 W3KLBVrwjTZVfiroaMDSLToxHAkQs9iooHtWSyijNxzA5k8bgE8a9bO8jXjDtf9KLq
+	 93eLjvoBhYfGw==
+Message-ID: <sashiko-outbox-256082@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] usb: misc: onboard_usb_dev: Add support for
- Microchip USB5734
+Subject: Re: [PATCH 1/2] dt-bindings: spi: add ambarella,cv75-spi
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexander Stein" <alexander.stein@ew.tq-group.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208091821.1454137-3-alexander.stein@ew.tq-group.com>
-References: <20261208091821.1454137-1-alexander.stein@ew.tq-group.com>
- <20261208091821.1454137-3-alexander.stein@ew.tq-group.com>
+To: "Long Zhao" <longzhao@ambarella.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208-cv75-spi-v1-1-f445f8090c65@ambarella.com>
+References: <20261208-cv75-spi-v1-0-f445f8090c65@ambarella.com>
+ <20261208-cv75-spi-v1-1-f445f8090c65@ambarella.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,75 +60,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 09:27:47 +0000
+Date: Tue, 08 Dec 2026 09:30:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] usb: onboard_usb_dev: missing USB5734 IDs in
-  onboard_dev_id_table
-- [High] usb: onboard_usb_dev: skipped SMBus init for USB5734 in
-  onboard_dev_probe()
-- [Medium] dt-bindings: usb: microchip,usb5744: microchip,usb5734
-  omitted from allOf
+- [Medium] dt-bindings: spi: missing ambarella vendor prefix in
+  vendor-prefixes.yaml
+- [Medium] dt-bindings: spi: invalid snps,dw-apb-ssi fallback for
+  ambarella,cv75-spi
 --
 
-commit e5bfa8e23aae3bd2d135b061b0555c7b76138024
-Author: Markus Niebel <Markus.Niebel@ew.tq-group.com>
+commit 92e4997de01a0f92a7c7f540ea3eb6b3f18ead8e
+Author: Long Zhao <longzhao@ambarella.com>
 
-usb: misc: onboard_usb_dev: Add support for Microchip USB5734
+dt-bindings: spi: add ambarella,cv75-spi
 
-This commit adds the Microchip USB5734 USB 2.0 and USB 3.0 hub compatible
-strings to onboard_dev_match, reusing microchip_usb5744_data.
+This commit adds the ambarella,cv75-spi compatible string to the
+snps,dw-apb-ssi fallback list in the Synopsys DW APB SSI Devicetree
+binding.
 
-> diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onboar=
-d_usb_dev.h
-> index ab99bf28649e0..e34a8955c8897 100644
-> --- a/drivers/usb/misc/onboard_usb_dev.h
-> +++ b/drivers/usb/misc/onboard_usb_dev.h
-> @@ -176,8 +176,10 @@ static const struct of_device_id onboard_dev_match[]=
- =3D {
->  	{ .compatible =3D "usb424,2422", .data =3D &microchip_usb424_data, },
->  	{ .compatible =3D "usb424,2514", .data =3D &microchip_usb2514_data, },
->  	{ .compatible =3D "usb424,2517", .data =3D &microchip_usb424_data, },
-> +	{ .compatible =3D "usb424,2734", .data =3D &microchip_usb5744_data, },
->  	{ .compatible =3D "usb424,2744", .data =3D &microchip_usb5744_data, },
->  	{ .compatible =3D "usb424,4604", .data =3D &microchip_usb4604_data, },
-> +	{ .compatible =3D "usb424,5734", .data =3D &microchip_usb5744_data, },
->  	{ .compatible =3D "usb424,5744", .data =3D &microchip_usb5744_data, },
->  	{ .compatible =3D "usb451,8025", .data =3D &ti_tusb8020b_data, },
->  	{ .compatible =3D "usb451,8027", .data =3D &ti_tusb8020b_data, },
-
-[Severity: High]
-Should onboard_dev_id_table in drivers/usb/misc/onboard_usb_dev.c also list
-USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2734) and
-USB_DEVICE(VENDOR_ID_MICROCHIP, 0x5734)?
-
-onboard_dev_usbdev_driver sets both .id_table and .match, so
-usb_driver_applicable() requires an id_table match to bind.  Without those
-IDs, onboard_dev->udev_list stays empty and onboard_dev_suspend() powers off
-and resets the hub even when downstream devices have remote wakeup enabled.
-
-[Severity: High]
-Does onboard_dev_probe() in drivers/usb/misc/onboard_usb_dev.c also need to
-match usb424,2734 and usb424,5734 when an i2c-bus phandle is present?
-
-onboard_dev_probe() currently checks only usb424,2744 and usb424,5744 before
-calling onboard_dev_5744_i2c_init() and setting always_powered_in_suspend.
-On a USB5734 strapped for SMBus configuration, probe returns 0 without
-sending the SMBus attach command, leaving the hub unable to enumerate.
+> diff --git a/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml b=
+/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml
+> index 95a5bd894e93d..d4f4a7b9c8c93 100644
+> --- a/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml
+> +++ b/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml
+> @@ -48,6 +48,7 @@ properties:
+>        - description: Vendor controllers which use snps,dw-apb-ssi as fal=
+lback
+>          items:
+>            - enum:
+> +              - ambarella,cv75-spi
 
 [Severity: Medium]
-In commit "dt-bindings: usb: microchip,usb5744: add support for USB5734 hub=
-",
-does the allOf conditional in
-Documentation/devicetree/bindings/usb/microchip,usb5744.yaml also need to
-match microchip,usb5734?
+Is the ambarella vendor prefix missing from
+Documentation/devicetree/bindings/vendor-prefixes.yaml?
 
-It currently matches only const: microchip,usb5744, so any I2C node with
-compatible =3D "microchip,usb5734" falls into the else branch referencing
-usb-device.yaml.  That schema requires the usbVID,PID pattern, which makes
-dtbs_check fail for microchip,usb5734 nodes.
+There is no ^ambarella,.* entry in vendor-prefixes.yaml yet, so
+dt-doc-validate fails during make dt_binding_check.  Adding the vendor
+prefix entry in vendor-prefixes.yaml before or alongside this change
+would avoid breaking binding validation.
+
+[Severity: Medium]
+Should ambarella,cv75-spi require snps,dw-apb-ssi as a fallback
+compatible?
+
+Commit "spi: dw: add Ambarella CV75 quirks" shows that generic
+snps,dw-apb-ssi probing via dw_spi_pssi_init() cannot operate CV75:
+dw_spi_hw_init() over-detects fifo_len from the 7-bit TXFTLR, IMR[10:8]
+stay unmasked, CTRLR0 bit 17 is not set, and DMA offsets 0x50/0x54 differ.
+
+A kernel or bootloader binding only to the snps,dw-apb-ssi fallback would
+misoperate the hardware, which writing-bindings.rst forbids.  Defining
+ambarella,cv75-spi as a standalone compatible without the snps,dw-apb-ssi
+fallback would avoid encoding an invalid ABI.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208091821.1454=
-137-1-alexander.stein@ew.tq-group.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-cv75-spi-v=
+1-0-f445f8090c65@ambarella.com?part=3D1
