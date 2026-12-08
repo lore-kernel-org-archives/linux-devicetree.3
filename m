@@ -1,57 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755879;
-	b=tkHOtGm2sbDCI/tj+1iB2FAqzsiIR3ESdWaZHp6SE7MVS/qAGtrBXtjzzr6zICf02amy
-	 krfCjbw02L5O+58UlaDSfpgqDsBLjW+YNCB3nuRhyKZ0hNWSwWbG+Wdyw5HVrVQZx/rAZ
-	 8fPBa0Gc9xFoYqo62xlbShjLzagQRCCbcaw/oXjvXJeSh2u6gy0kkiuGzz037t2Sf16JK
-	 yZTbbOQBoQMrOzC8PKqOfEma4FiL+DsIthJDcA6TrFlNiJqHIxgyQHP5pAnq2MvJnuySB
-	 vsznDHkINAo4wPSYiUS7GdrirNEGoEEiamYl1Qq2xKrhLBaIaS990/evNbocOyFB+Yw==
+	t=1796756103;
+	b=YZE8ZJ9ZznE8UDwPu5hEYyzb2OKebLCUDbyRwX6Yv+yiLrTKuzAb3qEvtwpV5B/j45/S
+	 6rJTGz5XT04CeQRcdZdKIqcy7OnjGjJFAQfr+oGS0WbR4muLI0x0hpJ3KBJHPgRIVPDfQ
+	 Jich146PxSZ05d1cQ7DDzsSfynqzMCUObqdh8ZOw/5/e++hUaxXtgw/5RiuSPU5zsva4s
+	 F7jaw+Ovp1YOFgdCGtweSDebFubRR/zvyLDR5GFS3G0e1VpxxQfH/OGLF4dVO0E+5aPF0
+	 EOEjr3vTul8U/7DoYhia1r9liCqSpl8LFtSVt1rEoPh2jd7iMmfL/ZcW3gk4j62eBlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755879;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0XpTJqOARxI60k5utjVpoPiTAOIdEiN2kNZ9wZxs1zc=;
-	b=Vd8+pn/BmHeAufvUyX+3F7YTjbd8cEyZlwTsPQM1/utcTsP6nmFVZbH9GFSy+USbUp2G
-	 10uJ6TOvBSHfHgj6d3Nt+xxHBN4ClQwwywGAxn0N42Qu22CkBox5NwtjlzNXVFRdOf3St
-	 U2CUOQOqf6ZJUdSLeKxccEkxab44tIPATFp2FaiHrZkeeOysp/y8ijfVxU1zNe8wMcmO4
-	 oBNmPUjzFVEFvzJ1NiUBAKYjlDxQK5o7XP32/D3rR8lQuIk9ntHcsYg4GUSyvsSkzA6sP
-	 fMLbdtf9Z5F4SeZwR3BAhAllxOt+qYc3B4G4lmiAzblilVKAqyrJZs3ZAmQuDr4O6KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756103;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dFkq4oly4K2WaaE2Xz9abuUSmoVS5zulv/K5MGC2azc=;
+	b=qT11nOQ7nDChgBH6hVUYsorFjVpfzEjxmSKkmdAcudri5pLGZrmvuNN7F4YN500I3J7C
+	 MlmmYd/iLmYKlDKNmFl5HtHs7gVB12CBvjY5QkabNKi6j3hlZoFTO9lH3KMZkm5uwvLnQ
+	 mJs0nUI+73Wayj6EXG2vf/fhP9+Ilw50d1J+v4/Yh65CPk0CXINqD6bbn2zxiLEuU7RUd
+	 vEL5u6sdzr2Owsbg/snTGF2kubqofeVG+GT7gtLXy6XnGPQUIp+Tv+p5iwuTQisOPP5BV
+	 a0FUuEGgEPrkPlwgQPAVc4SoEs61Gy/o+yG8Ehj/yDif9Gpj66qzt7vtJVNwPpusNMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K2KqUSDE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nivSjdSj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A098B606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 18:51:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7CA606A31D;
+	Tue,  8 Dec 2026 18:55:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K2KqUSDE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BE9A1F00936;
-	Tue,  8 Dec 2026 18:51:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nivSjdSj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7860F1F00936;
+	Tue,  8 Dec 2026 18:55:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796755879;
-	bh=0XpTJqOARxI60k5utjVpoPiTAOIdEiN2kNZ9wZxs1zc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K2KqUSDEj8l3NXZarZBjiBggz+nrQ8HoyRUazHXhlaDlUJYC98gC4rBOYrXDWqvFT
-	 SVl3GWMVyiVph+OFda+efU4oCD7cDPvD13Yr0nnoP1AultOwTOgiGdRCivax9uTfTm
-	 V1T4ub7lwDg6j6eUU6hOR5ljKAGj8kGDu7wLC82+vmmJm4zrIES3CMX7mjIMzIytLA
-	 CAX9fA6WS5HH58ExyYOP5GB/Yhp08r7mYbmI5xMcFGQSr4gPOiJHyezbqK9EmNnA5F
-	 bQATFSKo+5OGMWM1X+jBq3kUQvUk+B9zXbehYNG3Bzc19F1mP5lS9SRFS9e2Rjpvxh
-	 4brT5oRL9QFqA==
-Message-ID: <sashiko-outbox-257273@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 05/27] media: mali-vpu: add V4L2 mem2mem and VB2
- queue support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261208175752.2626037-6-charvi.mehta@arm.com>
-References: <20261208175752.2626037-1-charvi.mehta@arm.com>
- <20261208175752.2626037-6-charvi.mehta@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796756102;
+	bh=dFkq4oly4K2WaaE2Xz9abuUSmoVS5zulv/K5MGC2azc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nivSjdSj8T+s0W0qUqZ2P83ECZzK+z7dyuTYjvFsf7BwRDofPXvTNfT0zn6XGXdZd
+	 YZ9yTEW2jEx0zFbLYiejWYYSFp/MTtuwDjdX8oypZvJUaFI115oMNik39/GpK6+ox+
+	 t1zeWK7mvDqpCk86tUUB+I4Zu5/vuKjFsrPbJFu0AIASJ0HA5CcjI6oiMpYYLkySkx
+	 d0I362cgZXTQnPV4K+Rp+qYi4CV5zmCodsn36MUiRQKwKGgfdE6LnvAtTILFXVYyjH
+	 qphKac/LWYBdJhR6+1BpuAGsVtJIHi5kAAwVENEe8Mb1wqIpYNKIbRxUFD6MDM6YM5
+	 m/tAlKOCcd3Ww==
+Date: Tue, 8 Dec 2026 12:55:01 -0600
+From: Rob Herring <robh@kernel.org>
+To: Benjamin Robin <benjamin.robin@bootlin.com>
+Cc: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
+	Tero Kristo <kristo@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Vinod Koul <vkoul@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Swapnil Jakhade <sjakhade@cadence.com>,
+	Yuti Amonkar <yamonkar@cadence.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>,
+	Abhash Kumar Jha <a-kumar2@ti.com>,
+	Thomas Richard <thomas.richard@bootlin.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	=?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	linux-phy@lists.infradead.org
+Subject: Re: [PATCH v2 04/22] dt-bindings: phy: cadence-torrent: add phy-mode
+ constants
+Message-ID: <20261208185500.GA1019618-robh@kernel.org>
+References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+ <20261202-phy-cadence-torrent-ng-v2-4-0b493387347b@bootlin.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,103 +87,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 18:51:18 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-4-0b493387347b@bootlin.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] media: mali-vpu: UAF of m2m_dev in mali_vpu_remove() while fds
-  are open
-- [High] media: mali-vpu: UAF of devm-allocated vpu_dev on unbind with
-  open fds
---
+On Wed, Dec 02, 2026 at 04:08:49PM +0100, Benjamin Robin wrote:
+> Add the CDNS_TORRENT_MODE_* constants to
+> `include/dt-bindings/phy/phy-cadence.h`. They are used by the Cadence
+> Torrent PHY driver and referenced by the "cdns,phy-mode" property to
+> select an optional configuration for a given PHY standard.
+> 
+> The Torrent PHY supports multiple standards (PCIe, USB, SATA, XAUI,
+> SGMII, ...). Some of them expose additional configuration options,
+> each encoded as a bit in "cdns,phy-mode":
+> 
+> - USB:
+>   CDNS_TORRENT_MODE_USB_IO_11V selects the 1.1 V I/O supply voltage
+>   (instead of 1.2 V), which affects the TX full-swing magnitude
+>   multiplier configuration for the USB TX/RX pad supply.
+> 
+>   CDNS_TORRENT_MODE_USB_G1 limits the link to SuperSpeed Gen 1 (5 Gb/s)
+>   instead of Gen 2 (10 Gb/s, SuperSpeed+) to reduce power.
+> 
+> - SATA:
+>   CDNS_TORRENT_MODE_SATA_LP limits the link to SATA Gen 2 (3 Gb/s)
+>   instead of allowing Gen 3 (6 Gb/s), to reduce power.
+> 
+> - XAUI:
+>   CDNS_TORRENT_MODE_XAUI_LP restricts the link to 1X operation
+>   (3.125 Gb/s lane rate), dropping the 2X rate (6.25 Gb/s), again to
+>   reduce power.
 
-commit db5ce375eb0420d252755c2f7b6d81144a4d7fbc
-Author: Charvi Mehta <charvi.mehta@arm.com>
+Limiting the link speed for power is policy which I don't think should 
+be in DT. But you may need to limit because a board can't support a 
+higher speed. We already have 'max-link-speed' for PCIe for example. 
+It could be reused for other cases possibly. In any case, the need for 
+this is not Cadence specific.
 
-media: mali-vpu: add V4L2 mem2mem and VB2 queue support
+> 
+> - SGMII:
+>   CDNS_TORRENT_MODE_2500_BASEX overclocks the link to 2500BASE-X
+>   (called "SGMII+" in the user guide) instead of 1 Gb/s.
 
-This commit initializes a V4L2 mem2mem device and per-session mem2mem
-contexts, adds VB2 queue and buffer operations using the DMA scatter-gather
-allocator, and wires up the standard mem2mem buffer ioctls along with poll
-and mmap.
+Wouldn't 'phy-connection-type = "2500base-x"' cover this case? That 
+property goes in the ethernet controller though. I think generally the 
+controller needs to know about the speed, so I think that's the right 
+place for such a property. We just need a way to communicate that to the 
+phy, but that's a Linux problem, not DT.
 
-[ ... ]
-
-> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c b/driv=
-ers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
-> new file mode 100644
-> index 0000000000000..52491c0721d2c
-> --- /dev/null
-> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
-> @@ -0,0 +1,54 @@
-
-[ ... ]
-
-> +int mali_vpu_vb2_buffer_init(struct vb2_buffer *vb2_buf)
-> +{
-> +	struct mali_vpu_session *sess =3D vb2_get_drv_priv(vb2_buf->vb2_queue);
-> +
-> +	if (vb2_buf->num_planes > MALI_VPU_BUFFER_MAX_PLANES) {
-> +		dev_err(sess->vpu_dev->dev,
-> +			"buffer has too many planes: %u\n",
-> +			vb2_buf->num_planes);
-> +		return -EINVAL;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: High]
-Can sess->vpu_dev be used after free if the platform device is unbound while
-a video file descriptor is open?
-
-mali_vpu_probe() allocates vpu_dev (which embeds v4l2_dev) with
-devm_kzalloc() and leaves v4l2_dev.release unset.  When the device is unbou=
-nd
-while an fd is still open, mali_vpu_remove() calls video_unregister_device()
-and returns without waiting for open file handles to close, so devres frees
-vpu_dev immediately.
-
-In-flight callbacks such as mali_vpu_vb2_buffer_init() can then dereference
-the freed sess->vpu_dev, and when the fd later closes, v4l2_release() and
-v4l2_device_release() dereference vdev->v4l2_dev inside the freed vpu_dev.
-Allocating vpu_dev with kzalloc() and freeing it from a v4l2_dev.release
-callback, paired with v4l2_device_put() in mali_vpu_remove(), would keep it
-alive until the last V4L2 reference is dropped.
-
-[ ... ]
-
-> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c b/drive=
-rs/media/platform/arm/mali-vpu/mali-vpu-probe.c
-> index 0914bbc677355..01d30f31c0301 100644
-> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
-> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
-
-[ ... ]
-
-> @@ -230,6 +239,7 @@ static void mali_vpu_remove(struct platform_device *p=
-dev)
->  	struct mali_vpu_dev *vpu_dev =3D platform_get_drvdata(pdev);
-> =20
->  	video_unregister_device(vpu_dev->vdev_dec);
-> +	v4l2_m2m_release(vpu_dev->m2m_dev);
->  	v4l2_device_unregister(&vpu_dev->v4l2_dev);
-
-[Severity: High]
-Does this free vpu_dev->m2m_dev while open sessions still reference it?
-
-video_unregister_device() does not wait for open file descriptors to close,
-and v4l2_m2m_release() unconditionally calls kfree(m2m_dev).  Because
-v4l2_m2m_ctx_init() stores a raw pointer to m2m_dev without taking a
-reference, closing an open fd after unbind runs mali_vpu_release() ->
-mali_vpu_session_cleanup() -> v4l2_m2m_ctx_release() -> v4l2_m2m_cancel_job=
-(),
-which locks m2m_dev->job_spinlock in freed memory.
-
-Taking a reference per session with v4l2_m2m_get() and releasing it with
-v4l2_m2m_put() (using v4l2_m2m_put() here instead of v4l2_m2m_release())
-would prevent this use-after-free.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
-037-1-charvi.mehta@arm.com?part=3D5
+Rob
