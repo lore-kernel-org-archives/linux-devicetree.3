@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754450;
-	b=yIFuKN9qM77Etgh/EBFKlmFmodhrcIgvuxG9Ef7/ZjMdlZpMOMTR1xOnqq1eOMTuq88/
-	 cLd6b/mLDVAR6WRlfVZ14TZYOqBvCUib7aSDC4UQ1k7vJHDzJAaf9MeAE1cYYfIiQ5Ou6
-	 G3ZqIMJQ/aQq+v3CjhFiQigT6HAs61gFACNhYDPe4cuXGOhzJ4sVDBjp2ttMcGKGDcDSe
-	 yjfmZtUJQf3fWr3LhyLuViYAc4GhqviC5qe4YyiH6pKeyQE6oPQM7uS5VEeNk6l3JcxjQ
-	 U8pD/gQlZd5+jBoJHnbGRXRR6nK4Ksb1HJY6V6Ok7V8KwUrWu80mMENYc2Z9TK2cEow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754450;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iuVCYpXBpw8jvlv10nEOq4/nw6HPrvmKXqeC0Wq1U4A=;
-	b=JoYHWjMpL/ykC27Q+daIpL/5337odL4Kx3v/wIgR16e304ERQK/QI1eM1GXSFUN28r5z
-	 vvWRwx+B5vu6/dFEweG8mlD/dd8iJWMBCX6v4a6M/Gf0l8af+nwi7A3P77zrs4gA2HBNP
-	 n1d+Q6zieO6CcJ1sXcyFhbOD8zyORDVVSkntLeqm2xQREPiVuFb/kcbXE6kYG4lKF1yUb
-	 UxaSbb4OsxLiG+btCnZuweGjCUNvDgf8VFJRRCyql8xGYY7EBEjVNOVafksSpOhOCVxwo
-	 RvCTj/K1IIIzhvtO2BIXCa9ptoUa88TEdTSd0b76GZyRTdxbC25fPnpdT4t5OlpGtjw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMCvBXnX;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796754792;
+	b=Qt764FD1SgUaWgCV5GyKt6b7uTimAxRoCGJOho/dwr1XD4fdxcCAy8uSU0GkjPRBdLON
+	 BxARx1ZkQqWr3m02jlKb1PZSAiuV3LguMfpvAmYx5e+361twBTTnrA5Pa3py5/yQ0UkUw
+	 zz2ifdXRX3ozArJpp3wHwaVSsJr+XZgGixfFgF5is4jtH0sixDTj4JqShDXU/bh2bvf2U
+	 uPcn7B4XF/SKywVy6bLUn9YqeUf4NxNrK3hYhGPeRtVGVRyKvdyL61l5QNDfwG7eFilfP
+	 v2iSFrRh0P1otk0siAZtFQDvXSN0qZXibhofJ5QZp0bKPAKFBlBhC5lieM0tXGSL3VA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754792;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=17hualXYgk5FPcX0pYEnoPHI+7gVzfK2Ht2z3Em2C2U=;
+	b=J7xIJ5sBaYHVUf/rOdOm1lGG+HrPh+XliEN5eXW4QJd/weGU9CmaR1CcTL6JiRIq31DH
+	 1GPBXJAM5en5CRjMiCsMTIPaVnW7lTOzyQiOo7H/cMVFzdkRVBQQ0zHpc3ysPocC3ZzxZ
+	 Vd0bDqK9v9PJaRPgXyXa+gfAgJro+1RBI+dnmEyh1XoKM/Jib2VcEimrDbVHK+TwumFq/
+	 H/aTUCTIgpqa+Nf+xYI7CvYdb8t4/kA45T9STFEqxZrPP4tId43JZrPjlr/YFhSRUJS65
+	 AEcECHG3kAKhs+5bUfAgcYGf03zfKa9O31ve/7ZZ8b6eWJT9Yi1a6prBO/Yh06QdwPg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGyB+Nnr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D01FC606A684
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 18:27:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90696606A33E;
+	Tue,  8 Dec 2026 18:33:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMCvBXnX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4547F1F0092B;
-	Tue,  8 Dec 2026 18:27:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGyB+Nnr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796754792;
+	b=qdqvNpWA+vMLWa/LFai7NwY2KAE5JI41aNrTADhLc5eWZ1ZzznD9Hohjgd2sFphkAH3z
+	 f5ssrch+tXlRsRtTclPaD2JuWPe4mUj6k3PA2MwyTb70+4HerOKzKYGYpFjdaQAEJS0ex
+	 IRn5gLV86Hm0IH+RgGaNzl3c2fEZHqxcv9KjzQrYTJE3I7jJGjJQb+bh2NRdrixtkRgOC
+	 hHw7IhtLWExiSfUqVxRRtsEFuo64jT3l5BXsK+cmxEE52JzeEVaa3oiOkjC3VvPIPoQOl
+	 X4sg3ZHGRUqSpIpyqx/VfE8zqgbBznPfEE7jaRsLI+ExMpEtweiZ3mu95MqRhPbq24w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796754792;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=17hualXYgk5FPcX0pYEnoPHI+7gVzfK2Ht2z3Em2C2U=;
+	b=pU3ooLUAbzT8mS4bhfklOGBACvGPcOf5sPipUyH0RD6gbSIZaef7tcbsmzhskcGhJ9hf
+	 vKFwxftkj5qxIZFTpkVIjoo/z2p0jOGkTOoWfVyLgnJcwtrBnSbOspuzJ9asvjzE38ufT
+	 TeNOSO39QeJTKIBuoSN8992PQq6rpgQIj3l0d/lcALK0/ufigMNVaxQ74Ggs7rMG9zmLY
+	 KsJ0LkAHXtSEPPU8nbCLiQMVe63GWc6qB5IPtnPpSTDnJVmdzKvRZG2v73x+5oE4P7ebn
+	 LlFP2weppv4hCHASPcU0bTK0svItAaNjlsn3Ng2XGiEHiu17DvG8anOM8Uuh9GnqCxQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6FEE91F00A04;
+	Tue,  8 Dec 2026 18:33:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796754450;
-	bh=iuVCYpXBpw8jvlv10nEOq4/nw6HPrvmKXqeC0Wq1U4A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FMCvBXnXy2fQeFMuDpt/YTRbN/k/7z1OkjdtvdO/kTdJVGSSFy5UFUl3y317Drny8
-	 dBX71EBg8H3mnbZsOAq0VpTjQtbYmaf9usCVUEDP1fL4cpJYsMqVh+dxOqHBt+4TZ0
-	 TVky0jEO9OWsYqhgkW9JBVPrkPpiEe3eOgyx9Cz0dWNzqWMan2sjdEnu9VaGFu2/7n
-	 gclpkA87rQCqNfyhzy/5YNddtrC/DZX6kNzuyYGpnhvW4wyrNKf1mVqTi1LccCcoE4
-	 QMTt4TNlAAO2EqoL70hufPTrZbwbiDTH8Y5sgOwIzL/iRvyNLXwBAUw9ePFM37KIU4
-	 aYyY4m5MkopxA==
-Message-ID: <sashiko-outbox-257251@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 03/27] media: mali-vpu: register V4L2 decoder device
- and add querycap ioctl
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261208175752.2626037-4-charvi.mehta@arm.com>
-References: <20261208175752.2626037-1-charvi.mehta@arm.com>
- <20261208175752.2626037-4-charvi.mehta@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796754792;
+	bh=17hualXYgk5FPcX0pYEnoPHI+7gVzfK2Ht2z3Em2C2U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=AGyB+NnrMtSYv2hJ6funfhNAQadmf7RDa9HOXFbuQ2AVTMvzRZSH3/iSboSPTbwu2
+	 Z1zWOUJx+o/PcuNlkdxKwpDGWaJlthPxB0gpuaAeqZQiOwiRKSYLYM1JLdUQVKZq08
+	 5lh8rfAK8vAKAwTaagOaIzrUIXjAmE7M8UwJQGxKNZA0zdtJKYHwD32GRgM/ILcUHy
+	 0phPg1Nt6j9xYMwDxaBu0n+InkI2fAbr1vUHv27MAO5AJvJYWS+yM6dBtw4BnVrpCH
+	 1yRFLVDxfYFHhxLjlaoj21Sxn5L2vg2Yqi6unYdwY7bykdMb5hz3zFnoo3PjpwVx98
+	 qHXJ1+4mL74jA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EB9115148D;
+	Tue,  8 Dec 2026 18:33:10 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 21:33:10 +0300
+Subject: [PATCH v7 2/6] dt-bindings: soc: Add Cortina Systems CS7542 global
+ controls
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,61 +83,210 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 18:27:29 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-cs7542-syscon-v7-2-94bc3b586968@gmail.com>
+References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
+In-Reply-To: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <masneyb@kernel.org>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-gpio@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796754789; l=5532;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=MebfV+/Ah85dVDf7O6KTu8AAiXPU6/GsAQ4eDe8/S+Y=;
+ b=PLtMWaKjAZEnTbWG3EEb4szqiD5tLNkDRKb3ReQIrqd3c+qE3YyVX2179+Gs9ihT42cTH7sgy
+ id4RQY2CgSlBYK2C79A1D5rkIhXPNichL3FB0bzIREDj5/pAMEy/VfF
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] media: mali-vpu: use-after-free of devm-allocated mali_vpu_dev
-  on unbind
---
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-commit 76a7cf03f0277a7851ffc03d74509b81d249f0b8
-Author: Charvi Mehta <charvi.mehta@arm.com>
+Describe the CS7542 syscon, its clock and pinctrl children and the
+individual reset lines. The clock child exposes the three rates
+selected by the boot straps.
 
-media: mali-vpu: register V4L2 decoder device and add querycap ioctl
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ .../bindings/clock/cortina,cs7542-clock.yaml       | 32 +++++++++
+ .../soc/cortina/cortina,cs7542-syscon.yaml         | 79 ++++++++++++++++++++++
+ include/dt-bindings/clock/cortina,cs7542-clock.h   |  9 +++
+ include/dt-bindings/reset/cortina,cs7542-reset.h   | 18 +++++
+ 4 files changed, 138 insertions(+)
 
-This commit registers a V4L2 M2M decoder video device for the Mali VPU,
-adds open and release file operations for per-file sessions, and
-implements VIDIOC_QUERYCAP.
+diff --git a/Documentation/devicetree/bindings/clock/cortina,cs7542-clock.yaml b/Documentation/devicetree/bindings/clock/cortina,cs7542-clock.yaml
+new file mode 100644
+index 000000000000..49ac9ec7f7fe
+--- /dev/null
++++ b/Documentation/devicetree/bindings/clock/cortina,cs7542-clock.yaml
+@@ -0,0 +1,32 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/clock/cortina,cs7542-clock.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 clocks
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description:
++  The clock controller is part of the CS7542 global control block. It
++  provides the APB, CPU and AXI rates selected by the boot straps.
++  The output identifiers are defined in
++  dt-bindings/clock/cortina,cs7542-clock.h.
++
++properties:
++  $nodename:
++    const: clock-controller
++
++  compatible:
++    const: cortina,cs7542-clock
++
++  "#clock-cells":
++    const: 1
++
++required:
++  - compatible
++  - "#clock-cells"
++
++additionalProperties: false
+diff --git a/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml b/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml
+new file mode 100644
+index 000000000000..427c0311974a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml
+@@ -0,0 +1,79 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/soc/cortina/cortina,cs7542-syscon.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 global control block
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description:
++  The global control block contains the boot strap status, GPIO/peripheral
++  mux registers, reset controls and the secondary CPU release register.
++  It also contains controller reset lines. Individual
++  reset lines control NI, FE, TM, scheduler, QM, NI XRAM and the entire DMA
++  block (LSO and SSP). The network engine consumer must acquire all seven
++  lines exclusively; it cannot run concurrently with a separate SSP DMA
++  user. The flash controller has a separate reset. SDRAM is excluded.
++  Reset specifiers are defined in dt-bindings/reset/cortina,cs7542-reset.h.
++  The pin controller uses the same register map through its parent syscon.
++
++properties:
++  compatible:
++    items:
++      - const: cortina,cs7542-syscon
++      - const: syscon
++      - const: simple-mfd
++
++  reg:
++    maxItems: 1
++
++  "#reset-cells":
++    const: 1
++
++  clock-controller:
++    type: object
++    $ref: /schemas/clock/cortina,cs7542-clock.yaml#
++
++  pinctrl:
++    type: object
++    $ref: /schemas/pinctrl/cortina,cs7542-pinctrl.yaml#
++
++required:
++  - compatible
++  - reg
++  - clock-controller
++  - "#reset-cells"
++  - pinctrl
++
++additionalProperties: false
++
++examples:
++  - |
++    syscon@f0000000 {
++        compatible = "cortina,cs7542-syscon", "syscon", "simple-mfd";
++        reg = <0xf0000000 0x100>;
++        #reset-cells = <1>;
++
++        clock-controller {
++            compatible = "cortina,cs7542-clock";
++            #clock-cells = <1>;
++        };
++
++        pinctrl {
++            compatible = "cortina,cs7542-pinctrl";
++
++            reset-pins {
++                function = "gpio";
++                pins = "gpio37";
++            };
++
++            aux-uarts-pins {
++                function = "uart";
++                pins = "gpio72", "gpio73", "gpio74", "gpio75",
++                       "gpio76", "gpio77";
++            };
++        };
++    };
+diff --git a/include/dt-bindings/clock/cortina,cs7542-clock.h b/include/dt-bindings/clock/cortina,cs7542-clock.h
+new file mode 100644
+index 000000000000..34d54423892b
+--- /dev/null
++++ b/include/dt-bindings/clock/cortina,cs7542-clock.h
+@@ -0,0 +1,9 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++#ifndef _DT_BINDINGS_CLOCK_CORTINA_CS7542_H
++#define _DT_BINDINGS_CLOCK_CORTINA_CS7542_H
++
++#define CS7542_CLK_APB	0
++#define CS7542_CLK_CPU	1
++#define CS7542_CLK_AXI	2
++
++#endif
+diff --git a/include/dt-bindings/reset/cortina,cs7542-reset.h b/include/dt-bindings/reset/cortina,cs7542-reset.h
+new file mode 100644
+index 000000000000..e27cea906c33
+--- /dev/null
++++ b/include/dt-bindings/reset/cortina,cs7542-reset.h
+@@ -0,0 +1,18 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++#ifndef _DT_BINDINGS_RESET_CORTINA_CS7542_H
++#define _DT_BINDINGS_RESET_CORTINA_CS7542_H
++
++#define CS7542_RESET_PCIE0	0
++#define CS7542_RESET_PCIE1	1
++#define CS7542_RESET_PCIE2	2
++
++#define CS7542_RESET_NI		3
++#define CS7542_RESET_FE		4
++#define CS7542_RESET_TM		5
++#define CS7542_RESET_SCH		6
++#define CS7542_RESET_QM		7
++#define CS7542_RESET_DMA		8
++#define CS7542_RESET_NI_XRAM	9
++#define CS7542_RESET_FLASH	10
++
++#endif
 
-> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c b/drive=
-rs/media/platform/arm/mali-vpu/mali-vpu-probe.c
-> index 940011c773c7f..0914bbc677355 100644
-> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
-> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
+-- 
+2.53.0
 
-[ ... ]
 
-> @@ -175,6 +229,9 @@ static void mali_vpu_remove(struct platform_device *p=
-dev)
->  {
->  	struct mali_vpu_dev *vpu_dev =3D platform_get_drvdata(pdev);
-> =20
-> +	video_unregister_device(vpu_dev->vdev_dec);
-> +	v4l2_device_unregister(&vpu_dev->v4l2_dev);
-> +
->  	mali_vpu_assert_reset(vpu_dev);
->  	clk_bulk_disable_unprepare(vpu_dev->clk_count, vpu_dev->clk_list);
-
-[Severity: High]
-Can this trigger a use-after-free of vpu_dev if the platform device is
-unbound while a video device file descriptor is open?
-
-mali_vpu_probe() allocates vpu_dev with devm_kzalloc() and embeds v4l2_dev
-in it without a release callback.  When unbound with an open fd,
-video_unregister_device() keeps vdev_dec alive until close, while devres
-frees vpu_dev as soon as mali_vpu_remove() returns.
-
-When userspace later closes that fd, mali_vpu_release() -> v4l2_fh_del()
--> v4l2_prio_close() writes to the freed vpu_dev->v4l2_dev.prio via
-atomic_dec(), and v4l2_release() -> v4l2_device_release() reads freed
-v4l2_dev fields.
-
-Allocating vpu_dev with kzalloc_obj(), freeing it from a v4l2_dev.release
-callback, and calling v4l2_device_put() in mali_vpu_remove() and on
-post-registration probe error paths would keep vpu_dev alive until the
-last reference drops.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
-037-1-charvi.mehta@arm.com?part=3D3
