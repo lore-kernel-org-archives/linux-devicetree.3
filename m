@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720189;
-	b=PVldoA7+wMnLQGGhIWwRabiTPFNZIeeKQbwsDoa3B/VSWMe78viRZ0nb6fXOpqU4eWPx
-	 PwBmUHwAyToUoYtv7JxF+ElKQPj7LHdtc6gq4P4/OQP2lUl2zlkV4bIqBVLfkQcKqUdi5
-	 Zon1LWdkDgwpn2qle7qOfNbt0ApWiV1wvPMoPsRnzmmI5h5htZL8ChW9Xu/rL5ClOozow
-	 V5XHaQFVX1oc10jKL/ReScATxx1b6JrJ5+F9RiN66+lB3rcLtgpjK5ME0wonsMFl/hjIC
-	 iaccXST5Fxv7RN94xq9RFBphSABnjI2Ekb2J5j/p1e+Qo5mt4k8+rJZz+cJKcD5lMxg==
+	t=1796720296;
+	b=yaSNvhOurq5iPK1sHD9WWB0MaAwjgm2t7B7sf2RidkCurv+bGy1G1cvr94W2vyqYyOLb
+	 p7tla6ZSdpaZ3Z0WsUnKipnn6ps17vFB3xsuGNE95w31J3EuULf+jv0m49aj/doZby4Vk
+	 5iOcPCRDQ2PE3SPZEqLaJ8u8SHbj2+su51vtRoHprDiswHaw0otbVPA8LYvY7D1QpX4RP
+	 gLTMzEwk0GoNYf8MlPUS2bDbVunNg81ikdd6m/nMsIFmL/DLOC9q1uf/o5iXeDKhJQ5tL
+	 uvhHnlUHciyvepyoh9nnBIrqIzqWmKqFFpU+5j+h+gk45LSR3xD86C/GWI8T4xCNW4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720189;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BuWCtrRYiX1BjoEXx5rRr0jto/U02HTlOeFQCdChYtE=;
-	b=LXLRMAA+Yqz1qUBlqwKby4a/kWF3V7N85b/bzDYkDDP9FVrG1l9W9iFHaJmHT5nx/aZx
-	 Src9hXzDifJkjtlKADI33jOYvVYGv1NvnE56DmKW0RVqwlxEU/qm2p4+zNTMqDtX5xjbM
-	 NE3w77e+Rrjnx5tRD+NqJ+F1CE546dgP0Uu0myGbV77fRuqyif9nGOZ3N2lrMiE6GYMwT
-	 wughEqLsO//49sevbUYqOCGNXGCyNUL6sGYxPf/A+9R0X3jdpQ4IW4u9VXjNLL/S6JwEo
-	 1Qo1EeCUj7CFkDkpQPXVQM0i7yMuTuRyc867wGhkmKIIVEHNbktkk5ImKn+9UENKjPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720296;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=FCie8gBYNFbuELIOLihJmjMARRc/0w4lZLwv5x7lGgw=;
+	b=D8KhQ7z2czpAi+hpqxi3X/7YoQGVYi4i5Fe1jwKTxtpnwY2U5AdwR74NiGfGxktNKtRD
+	 u58Cb4VwbVTSmdBuqHdfK/46dkgDMqzWPpPtolcROFV1Ms+lo11hXfB7lzo6vLIC2OfpD
+	 QQO9w07dh6YV3waipg3gpxF+lC+RXuFMoMUNvnKjrFfRbwq3f4Q9y7QxCrvs1HjQNIt4c
+	 f/7b5Z0f+5CvVMLhEieAdkbzjWYI5nZt+wJzgP/W0gJYzUJ5hORLcHLrjI2huBvcN2CeU
+	 Nz3SY2oVLa5Y9UVr61fZlNV+9VC+XM0UjcROQJ1KNQzHL3G0a6DHdHiENfMspgRVIdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqkbg4JL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyFyViOG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6778606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 08:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F04606A31D;
+	Tue,  8 Dec 2026 08:58:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqkbg4JL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95CBE1F00A07;
-	Tue,  8 Dec 2026 08:56:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyFyViOG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604B21F0092B;
+	Tue,  8 Dec 2026 08:58:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796720188;
-	bh=BuWCtrRYiX1BjoEXx5rRr0jto/U02HTlOeFQCdChYtE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cqkbg4JLcxPHdkWVMixuHDX+n/bYe82Qtsb6Nfz2vlGrHE4zLn9oQOuPsrTT2pR0V
-	 tj3HZwxXA92n0RKhvBOREv7dCtrRnB6hu7WWYtwSdeQNH9JZv+WX9nvbsJ4hnCH/1D
-	 UCIAC9XMIUxSgU5UGW72/Cz00TJxUNSh48c+aPX1WPk/UzRJfJb7rNO84YAQ5UZHzP
-	 kekoBJ8ajHLQqDf9SByp6G0pGrM9E623tmvAIRN668FmW0Guzz7qAjfUA3RYnYqcac
-	 lFf7fSsrb0ooJU3kQrvnRv7mlY0S0srntsW5WG7iSO/vv0h1sZv2q6MfZypovgcGpp
-	 FA7pCIp3ySMhQ==
-Message-ID: <sashiko-outbox-256027@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] EDAC/starfive-reri: Add JHB100 RERI driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: lianfeng.ouyang <lianfeng.ouyang@starfivetech.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208083558.2658-3-lianfeng.ouyang@starfivetech.com>
-References: <20261208083558.2658-1-lianfeng.ouyang@starfivetech.com>
- <20261208083558.2658-3-lianfeng.ouyang@starfivetech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796720296;
+	bh=FCie8gBYNFbuELIOLihJmjMARRc/0w4lZLwv5x7lGgw=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=kyFyViOG78HiXW0H3LMYQTM6z+CXD10saKdWm3qb0PiwqSdfKuIbcE33jVZLYhf77
+	 C//dppUQTOCp8aGzdQ+72WPqlejkdASqIDNxgQ+3wMI4KgUcdC7iTKkyhygLRHAWCP
+	 p+Jb0CnyTZDyvjzcsqnuasZtQdQoheD4Is7piEPog4RhmCT/VQQ5IwevpUPCMkuRsJ
+	 G6UNDG3tmpWvffxrVSeSS7Ec6I/itHPBtUiVPNrqKmOokqRkzi9dh8PYPIjQe092iV
+	 i9kfaCWNUaNaNNPhKZE9y/n+Gveq5eZOIXJXOax8Ob4k8grdq5mXrPDUfyRl1LiCYg
+	 IVRTgFR02ct3Q==
+From: Thomas Gleixner <tglx@kernel.org>
+To: =?utf-8?Q?V=C3=ADtor?= Hugo Silva <vitorhg20080@gmail.com>,
+ linux-riscv@lists.infradead.org
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Radu Rendec <radu@rendec.net>
+Subject: Re: [PATCH RFC 06/19] irqchip: Add Espressif ESP32-P4 interrupt
+ matrix support
+In-Reply-To: <20261125233020.1380594-7-vitorhg20080@gmail.com>
+References: <20261125233020.1380594-1-vitorhg20080@gmail.com>
+ <20261125233020.1380594-7-vitorhg20080@gmail.com>
+Date: Tue, 08 Dec 2026 09:58:12 +0100
+Message-ID: <871p7sjgij.ffs@fw13>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,215 +61,136 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 08:56:28 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] EDAC/starfive-reri: invalid kfree and double free of reri via
-  pvt_info
-- [Medium] EDAC/starfive-reri: CE overflow drops 65536 errors when cec
-  exceeds last_cec
-- [Medium] EDAC/starfive-reri: invalidated error lost if new error
-  arrives before readq
-- [Medium] EDAC/starfive-reri: rebind re-reports previously counted CE
-  errors
-- [Low] EDAC/starfive-reri: undercounted UE when UEC and UED are both
-  set
-- [Low] EDAC/starfive-reri: stale RERI_CONTROL_EID writeback races error
-  injection
---
+On Wed, Nov 25 2026 at 23:30, V=C3=ADtor Hugo Silva wrote:
+> Register a child IRQ domain for the ESP32-P4 interrupt matrix.
 
-commit 8c5d2bc6e0134d14debca2c679a61c182d863c8a
-Author: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+I'm not seing much of a matrix here. That thing is an interrupt router,
+no?
 
-EDAC/starfive-reri: Add JHB100 RERI driver
+> Allocate a CLIC external interrupt input for each peripheral interrupt
+> and program the route when the interrupt is activated. Support
+> active-high level interrupts for source numbers 0 through 127.
 
-This patch adds an EDAC device driver for the StarFive JHB100 SoC's
-RISC-V RERI error banks, reporting SRAM ECC and datapath parity errors
-with optional debugfs error injection.
+See previous reply. Explain what this matrix thing is about and not
+which implementation details to used.
 
-> diff --git a/drivers/edac/starfive_reri_edac.c b/drivers/edac/starfive_re=
-ri_edac.c
-> new file mode 100644
-> index 0000000000000..308e307e8121b
-> --- /dev/null
-> +++ b/drivers/edac/starfive_reri_edac.c
-> @@ -0,0 +1,654 @@
+> +#define CLIC_FIRST_EXT_IRQ	16
 
-[ ... ]
+I've seen this define in the other driver already.=20
 
-> +		/*
-> +		 * Flag the read as being in progress. Hardware clears rdip
-> +		 * again when it overwrites the record with a new error.
-> +		 */
-> +		writeq(control | RERI_CONTROL_SRDP, control_reg);
-> +		starfive_reri_read_error(reri, idx, &err);
+> +#define CLIC_LAST_EXT_IRQ	47
+
+which defines CLIC_NR_IRQS 48=20
+
+Oh well.
+
+> +static const struct irq_chip esp32p4_intmtx_chip =3D {
+> +	.name		=3D "ESP32-P4 interrupt matrix",
+
+No spaces in the chip name. That confuses parsers.
+
+> +	.irq_mask	=3D irq_chip_mask_parent,
+> +	.irq_unmask	=3D irq_chip_unmask_parent,
+> +	.irq_set_type	=3D irq_chip_set_type_parent,
+> +};
 > +
-> +		/* The record is only invalidated while rdip is still set */
-> +		writeq(control | RERI_CONTROL_SINV, control_reg);
-> +		status =3D readq(status_reg);
-> +
-> +		/* Overwritten while it was read, read the new error instead */
-> +		if ((status & RERI_STATUS_V) && !(status & RERI_STATUS_RDIP))
-> +			continue;
-
-[Severity: Medium]
-Can this loop drop an already-invalidated error if a new error arrives
-between the SINV write and the status read?
-
-If the record was not overwritten during starfive_reri_read_error(),
-writing RERI_CONTROL_SINV invalidates the logged error (for example an
-uncorrectable error) in hardware.  If a new error then arrives before
-readq(status_reg), status has RERI_STATUS_V set and RERI_STATUS_RDIP
-clear, so the continue discards err even though hardware already cleared
-it.
-
-Checking RERI_STATUS_RDIP after starfive_reri_read_error() and before
-writing RERI_CONTROL_SINV distinguishes an overwrite during the read from
-a new error logged after invalidation.
-
-[ ... ]
-
-> +		/* ec describes the most severe error class that is logged */
-> +		msg =3D starfive_reri_error_encoding(FIELD_GET(RERI_STATUS_EC,
-> +							     err.status));
-> +		if (err.status & (RERI_STATUS_UEC | RERI_STATUS_UED)) {
-> +			/* mo: at least one more error of this class occurred */
-> +			ue_count =3D err.status & RERI_STATUS_MO ? 2 : 1;
-> +			edac_device_handle_ue_count(edac_dev, ue_count, 0, idx,
-> +						    msg);
-> +		} else if (err.status & RERI_STATUS_CE) {
-
-[Severity: Low]
-Does ue_count undercount when both RERI_STATUS_UEC and RERI_STATUS_UED
-are set in err.status?
-
-Since UEDS is left disabled in starfive_reri_enable_signals(), a deferred
-uncorrected error can sit in a record until a higher-priority UEC arrives
-before the next poll.  In that case both bits are set while
-RERI_STATUS_MO stays clear, so ue_count is reported as 1 instead of 2
-(or 2 instead of 3 when RERI_STATUS_MO is also set).
-
-[ ... ]
-
-> +	/* cec keeps counting no matter what the record holds, it wraps around =
-*/
-> +	cec =3D FIELD_GET(RERI_STATUS_CEC, status);
-> +	ce_count =3D (u16)(cec - record->last_cec);
-> +	record->last_cec =3D cec;
-> +
-> +	if (!(status & RERI_STATUS_CECO)) {
-> +		record->ceco_counted =3D false;
-> +	} else {
-> +		/* The counter went all the way around */
-> +		if (!ce_count && !record->ceco_counted)
-> +			ce_count =3D RERI_CEC_OVERFLOW;
-
-[Severity: Medium]
-Will this drop 65,536 corrected errors when the CE counter overflows and
-advances past record->last_cec before the record is checked?
-
-On the first overflow after probe (when record->last_cec is 0), if even
-one more CE occurs before status_reg is read, cec is 1 and ce_count is 1.
-Because !ce_count is false, RERI_CEC_OVERFLOW is not added and
-RERI_STATUS_CECO is cleared below, permanently losing 65,536 errors.
-
-Adding RERI_CEC_OVERFLOW whenever !record->ceco_counted and
-cec >=3D old_last_cec accounts for both exact wraparound and wraparound
-past the previous count.
-
-[ ... ]
-
-> +	/* Keep hardware from logging into the record while it is written */
-> +	control =3D readq(control_reg);
-> +	writeq(control & ~RERI_CONTROL_ELSE, control_reg);
-> +
-> +	status =3D readq(status_reg);
-> +	if (status & RERI_STATUS_V) {
-> +		writeq(control, control_reg);
-> +		return -EBUSY;
-> +	}
-
-[Severity: Low]
-Can writing back an unmasked RERI_CONTROL_EID field here and in
-starfive_reri_check_record() race with an active error injection
-countdown?
-
-In starfive_reri_inject(), clearing RERI_CONTROL_ELSE without masking
-RERI_CONTROL_EID leaves an in-flight countdown running, so it can expire
-before status_reg is written and cause hardware to drop the new status
-write (and the -EBUSY path writes back the stale EID).  Similarly,
-starfive_reri_check_record() caches control without masking
-RERI_CONTROL_EID, so its SRDP and SINV writes can reload or re-arm an
-expired countdown and inject a second error.
-
-[ ... ]
-
-> +/* Errors are still logged and are reported when the driver is bound aga=
-in */
-> +static void starfive_reri_disable_signals(void *data)
+> +static int esp32p4_intmtx_domain_alloc(struct irq_domain *domain,
+> +				       unsigned int virq, unsigned int nr_irqs,
+> +				       void *arg)
 > +{
-> +	struct starfive_reri_device *reri =3D data;
-> +	unsigned int i;
-> +	u64 control;
+> +	struct irq_fwspec *fwspec =3D arg;
+> +	struct irq_fwspec parent_fwspec =3D {
+> +		.fwnode =3D domain->parent->fwnode,
+> +		.param_count =3D 2,
+> +		.param[1] =3D IRQ_TYPE_LEVEL_HIGH,
+> +	};
+> +	unsigned int clic_irq;
+> +	int ret;
 > +
-> +	guard(spinlock_irqsave)(&reri->lock);
+> +	if (nr_irqs !=3D 1 || !fwspec || fwspec->param_count !=3D 2)
+> +		return -EINVAL;
+> +	if (fwspec->param[0] >=3D INTMTX_NR_MAP_REGS ||
+> +	    fwspec->param[1] !=3D IRQ_TYPE_LEVEL_HIGH)
+> +		return -EINVAL;
 > +
-> +	for (i =3D 0; i < reri->total_record; i++) {
-> +		control =3D readq(reri->base + RERI_RECORD_CONTROL(i));
-> +		control &=3D ~(RERI_CONTROL_UECS | RERI_CONTROL_UEDS |
-> +			     RERI_CONTROL_CES | RERI_CONTROL_EID);
-> +		writeq(control, reri->base + RERI_RECORD_CONTROL(i));
+> +	/* The IRQ domain core serializes allocation across the hierarchy. */
+> +	for (clic_irq =3D CLIC_FIRST_EXT_IRQ; clic_irq <=3D CLIC_LAST_EXT_IRQ;
+> +	     clic_irq++) {
+> +		if (!irq_find_mapping(domain->parent, clic_irq))
+> +			break;
 > +	}
-> +}
+> +	if (clic_irq > CLIC_LAST_EXT_IRQ)
+> +		return -ENOSPC;
 
-[Severity: Medium]
-Does unbinding and rebinding the driver re-report all previously counted
-corrected errors?
+You get creativity points here, but seriously?
 
-starfive_reri_check_record() tracks CE deltas using software
-record->last_cec without clearing hardware RERI_STATUS_CEC, and
-starfive_reri_disable_signals() leaves the hardware counter intact while
-devres frees reri->records.  When the driver is bound again,
-starfive_reri_parse_dt() zero-initializes record->last_cec, so the first
-check reports the entire pre-unbind hardware CEC count again as fresh
-errors.
+The whole point of hierarchical domains is that the child lets the
+parent domain(s) deal with an allocation request and let that fail when
+it can't be granted.
 
-[ ... ]
+Your overall design is flawed because you make the CLIC domain a mix of
+handling the fixed per CPU interrupts (0 .. CLIC_FIRST_EXT_IRQ - 1)
+directly and at the same time handle dynamic allocations for the
+external interrupts which come through the router.
 
-> +	reri =3D devm_kzalloc(dev, sizeof(*reri), GFP_KERNEL);
-> +	if (!reri)
-> +		return -ENOMEM;
+Instead of doing this all in one magic, which requires you to do these
+workarounds, seperate the per CPU interrupts out into their own domain
+which sits on top of the CLIC root domain.
 
-[ ... ]
+              | -- [PERCPU]
+      [CLIC]--|
+              | -- [EXTINT]
 
-> +	/* Everything the interrupt handlers use must be set up from here on */
-> +	reri->edac_dev =3D edac_dev;
-> +	edac_dev->pvt_info =3D reri;
+The PERCPU and the EXTINT domains are those which are exposed via OF for
+mappings.
 
-[Severity: High]
-Does assigning the devm_kzalloc() pointer to edac_dev->pvt_info cause an
-invalid kfree() and double free on unbind or late probe failure?
+Then allocations become:
 
-devm_kzalloc() returns an interior pointer (dr->data inside struct
-devres) and registers it for devres cleanup, while
-starfive_reri_free_ctl_info() -> edac_device_free_ctl_info() frees
-ci->pvt_info directly:
+percpu_alloc()
+        if (fwspec->param[0] >=3D FIRST_EXT_IRQ)
+        	return -EINVAL;
 
-drivers/edac/edac_device.h:__edac_device_free_ctl_info() {
-	if (ci) {
-		kfree(ci->pvt_info);
-		kfree(ci->blocks);
-		kfree(ci->instances);
-		kfree(ci);
-	}
-}
+        set_percpu();
+        set_hwirq_and_chip();
 
-Passing dr->data to kfree() corrupts the slab and devres_release_all()
-then frees the enclosing struct devres a second time.  Allocating reri
-through edac_device_alloc_ctl_info(sizeof(*reri), ...) or clearing
-edac_dev->pvt_info in starfive_reri_free_ctl_info() would avoid this.
+	alloc.param[0] =3D fwspec->param[0];
+        alloc.param_count =3D 1;
+	return irq_domain_alloc_irqs_parent(..., &alloc);
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208083558.2658=
--1-lianfeng.ouyang@starfivetech.com?part=3D2
+extint_alloc()
+        if (fwspec->param[0] ...)
+        	return -EINVAL;
+
+        set_hwirq_and_chip();
+
+	alloc.param[0] =3D CLIC_ALLOC_DYN;
+        alloc.param_count =3D 1;
+	return irq_domain_alloc_irqs_parent(..., &alloc);
+
+clic_alloc()
+        if (fwspec->param[0] < FIRST_EXT_IRQ) {
+                set_domain_info();
+                return 0;
+        }
+        if (fwspec->param[0] !=3D DYN)
+        	return -EINVAL;
+
+	cld =3D domain->host_data;
+        hwirq =3D find_first_zero_bit(cld->exints, NUM_EXT);
+        if (hwirq >=3D NUM_EXT)
+        	return -ENOSPC;
+        set_bit(hwirq, cld->extints);
+        set_domain_info(...);
+        return 0;
+
+Or whatever fwspec param protocol you define here to communicate between
+percpu/exint and clic domains and all these hacks go magically away.
+
+No?
+
+Thanks,
+
+        tglx
