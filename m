@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796748279;
-	b=H23jUhMUyhstgwTN2fSlQ8elFhcZ2IQ8Iy/vgU4vkhLEH5GBnq4wZCTWNAS2DWvQ4pQ4
-	 MiL2eZwSeC8XdC0eUPxi0nC6FXDtEPaCqS1ZDmD5yvrdT3ZsJTJkfF19aDE0Ae6phbExe
-	 Okhyc8z08Ywngsl/BX0/NBED8UFg0LcCVGvXBwt7JeprWT2vKNA/e/UR+mJQbnhBZ0Jph
-	 xQdcuNFbsuATYP/pPsPbt/WJkKc8d0/olkR0ykJFsUJvOpKVrxgkPwRu7nE2DfAeaNs2s
-	 ODFTTBk+FzN5xW0QXT1NNbKxRa+SDAZp+g8E2vkl9Um/23VO6kUG+wRJLXWe16kIIaw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=nhLrxhZBix6tiZoHPNz5VUGU0z/xkjnTfRNedlptM7C9Tg37LehQ4t/g5SR0/7NbfjqN
+	 iVGAP2hxyNxoTB2KC1fCJQLkphea2tYCuxJnGB9Z+2xMbLBfzxdNOgB170A0Olp34m0Zk
+	 r6QfpcHndpy22474qUeULceu4IgAJwnOFSVpaqnvhsz0CQwRkQZOSoNcEE6fA6QcqbdB4
+	 s2TlGHaTafNC79azRQp1kkLtET4khVdZ3JHmjyHwRAXfBhdrChqFvKJT4zcSkBqSIx44k
+	 1WBANWwb+4oFE+Oj1zhuiE3UtzMRiflJlsQ91U0OvZV/3P3FpsaC5wfLj9+SP4ATzfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796748279;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nP8bWgVlznalckJWJyDLr3sL3d8D1NZIPPzOh2G3m8M=;
-	b=BVRNz3z0XhFvmom9TooX7ZkxdVhEKzaDUds78U3EtpG2anJnsLIZWdlvEWrv2TXfVuRD
-	 1mZ1mlxD9YZ3/cYtb7F84IqJUDaTE5NPTgC3cEAEYbVCuOPLa0fNN+N3JBElafkTBTL91
-	 PtxvfhEmCSvohaJMuu25TA09zideHbIlttD+6A52n//wX42VauUrhhgfmj3wvG3W8YyU5
-	 9tNQsRntvab46Epq80E74EUgQVYxpGDvU3VBeyqz40vehmHNHwLoYPgLbKJ86OcC67/YG
-	 aFxl5wVmHsUAbjuyut9ekiNSV9r+5MbDHwraznhRXLasRr7e54D7n7FKyAXBC4ybfQw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZcQ6AbK;
-	arc=none smtp.remote-ip=100.103.45.18
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=ceCt7ca+RBymgHIKlzQ9iBqHu7KJ590iVkFzT9DkNzg=;
+	b=sy07Gj3m5HQ32foSNKvp1ai/1cMYyRNU01c+ehqTPIdcuHBegWYU/3556tZ6MbzXCgzG
+	 nJWr6/pLckwPdwFqmZ3Q/5wEp6E0AzK8nc7f3H1yk3bd2VQ1OUE77TcAmiQHGFWlSVj4r
+	 BzCpG6NORmjM7otdH+atGEKLrOnt4wRFHkRtm6oUH8uG9fFBL1yv1b8E86ZCPkL3XxQgA
+	 7JvkJXdvj6KPgWXUF7u2weVEKkvpLC5RTdUap3z4u0mEJeC05PRkSmoYvFY+jhlVSAKqy
+	 G36UtpV6mhpbmoOC3jRJsb38R/QP6tKS2ANhMF96KJhA+afQT4iw6vRoy7WN9RwQsvA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMP92PCG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4E51606A32D;
-	Tue,  8 Dec 2026 16:44:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5DA606A33F;
+	Tue,  8 Dec 2026 16:44:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZcQ6AbK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54F621F0092B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMP92PCG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796748279;
+	b=x5aNemLoIdragpWUYZbbLS57ijBMJsrNTqRGMBIjpBj6yfvqGCOTqrQd6+Hr7/L+nu2f
+	 bUfRh0CsQ8K0yoiLA1e9Vkl/zNymoRvO5MahuFtMUd83F3vxVH6OcXWdtrhvqJ4vypPSc
+	 ut3km/xOPqHzH69DT364Wk46JH1f8pCEgUqmlXmtT9LOMQ1p8pGd3/rSMS3JZ7SZNq2BF
+	 kG+Zu9kkgtOBjTHIoUmolkxWPttbzN/b1ArOS2ahWdQcmSpQxq8sSThwcxlfN3Jo8aHec
+	 qCDSML5lpmymcS3il0H17pS5D9OPKNKW/G0rkPeDAAO9s7afBgZP+QnV8Hl8gv6SZRQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796748279;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ceCt7ca+RBymgHIKlzQ9iBqHu7KJ590iVkFzT9DkNzg=;
+	b=u9qmKTa2hmPBVtl/rnD/FBtu0iHLP3J4hE5PGS9qryReLpmKUM3pv+z0TT+N9wbd+LvW
+	 h9JnJNjisyTGwFxH+xw2OTJAV9Y0vkUwKygnE9nnxzGB45Du9Wsei5OBKZtvc7M14rXIA
+	 f08A4wAPiy506+M7gNns5FDlnygT2oeKnAsoZGNGpbqYWocLWAwP2sYvCFIgOwfXw5vsH
+	 T9cuqFVfUp3fue6nS+yKnVZnugF7nXdP9cE3ex9a1U4OshEBdBWUXXJ8WPT3S0lJHkVJF
+	 CJ0DuJpCwIRtVPUzYabXHZ4zO4iOjZsx3rMQ7vXy9A5+0ICopR5C/NfO/8Dfg8ZbEUQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id ED1321F00936;
 	Tue,  8 Dec 2026 16:44:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796748278;
-	bh=nP8bWgVlznalckJWJyDLr3sL3d8D1NZIPPzOh2G3m8M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VZcQ6AbKdEjD+o+MYPPYIMUxEXIL3Bu6KHeUKY14K+nt6l0Mjh83Y0jZmH3xDiV+R
-	 7x3843bUvpaGTFJUloauSYotkRYYFnj2akqOzGCw6864mfZoLGimshTQzP6HBeY8km
-	 7z25IBiZDU2OW5QOvIXvjJtAi03//V6fU4hiFgiCCLeMOkgVIM3A3qrs8mxIs3gb+e
-	 RyTV86fbTsHCFxdIHYeauRQ29Y1Ia2E/0DcCC3m0nURbJXaCOev3+TXSTyDlLjTd5A
-	 qWcdvql5F1sYM/vqvGcW2uwDw/ghWFR5hvqh5xW8JQvFrYmsm1/vK/gklVP+mgFRF8
-	 tqDNGNAZsf9SQ==
-Date: Tue, 8 Dec 2026 10:44:36 -0600
-From: Rob Herring <robh@kernel.org>
-To: Christophe Kerello <christophe.kerello@foss.st.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Russell King <linux@armlinux.org.uk>, linux-mmc@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH 2/6] dt-bindings: mmc: mmci: Add STM32MP21 compatible
-Message-ID: <20261208164436.GA927644-robh@kernel.org>
-References: <20261201-stm32mp21-sdmmc-remap-v1-0-950e0f9abb43@foss.st.com>
- <20261201-stm32mp21-sdmmc-remap-v1-2-950e0f9abb43@foss.st.com>
+	s=k20260515; t=1796748279;
+	bh=ceCt7ca+RBymgHIKlzQ9iBqHu7KJ590iVkFzT9DkNzg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=VMP92PCGrn6i8HZAA5vZG6xi4hdG9JyIRTHIuupcYwM+FDzsRqmvK3/XU1o/aoP4p
+	 R95U9SW0d/H3SR3zEfrLISY+6Q3Uy95zqfFy/vYd4+/+ZOUj/vhjJRfwhsYJyNchDv
+	 CxLgB52o/Omvqk0B/AGnKmSn2E++RopaZ2gzunwPpi+xRs46aXTkxynhj1dgCOSHoE
+	 +Ufg2UXaZQ5oX8dUP8vQJgRTdxEJ8xVTvpTd1n78qMd4cSTCDKE8N69kk49AgKMNMC
+	 thLCU/a0jn5LiQgenU1U8Cioj8IB+uWYpTLpptM2Yk/IRwrB+sznZdStDWtx1+LZ82
+	 1v20C9ZUU368A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 69B1C5140E;
+	Tue,  8 Dec 2026 16:44:38 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Subject: [PATCH 0/2] power: Enable MAX17201 fuel gauge for Pixel 3 / 3 XL
+Date: Tue, 08 Dec 2026 17:44:32 +0100
+Message-Id: <20261208-pixel3-max1720x-v1-0-827edcc51ca5@ixit.cz>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,94 +83,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-stm32mp21-sdmmc-remap-v1-2-950e0f9abb43@foss.st.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqAIBCF4VeJWSeoSbdXiRZZY010QysE6d0zW
+ n5wzh/AoSV0UCcBLN7kaN8iRJpAP3XbiIyGaJBc5kLykh3kccnY2nlRSO4ZlloZrXRWcQXxdVg
+ 0cfIVm/a3u/SM/fll4HleuOvO+nMAAAA=
+X-Change-ID: 20261208-pixel3-max1720x-e8b4fb4b3904
+To: Sebastian Reichel <sre@kernel.org>, 
+ Dimitri Fedrau <dimitri.fedrau@liebherr.com>, 
+ Dimitri Fedrau <dima.fedrau@gmail.com>, 
+ Thomas Antoine <t.antoine@uclouvain.be>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=619; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=MmqcCHz3/bi4cch4Z/w93VwhsM9IfVT/vRSZNOeZQJo=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGDP1p3DzDMDap5EpBgH1lLUvRcNrwythZUD7q
+ +zZR5DGyiGJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxgz9QAKCRBgAj/E00kg
+ cqttD/9E24F8A2+KftrSzJ+514JAOM8e8mKj77n+fyI/4tgNKrJVuvvIq0cAbhMGpxtu6OAWcxB
+ 5KlJa83paLCMWc43V4cI3Jdt2xdDWhlMA3sNM2WxfiVqvy1m4Rzrrcy2iiLBqayQrcOLFNAdaIp
+ rlYd4IGvTLdraflDVhaPDmF+1iXMDw76KYuBd7ouadCe3vl8AGjM2nWbEAraUUASuLt/UccDGtO
+ C6hbFiSTWHH/Xf5T6hbroMaztTg6YRajkOwU0SOSRmghtbFxq2PrVEhmsEbNWCcPwUVWUxTpM06
+ bMIUec25q64PRCJd5KX6vozCuOLhEbyTxq2at5JwcSbHPrtbep6Ku0JLnj3FTGLfYqDmjB03l7T
+ h21cFw1k+rVrNvP4Ag0SXMMUCOYT4Atzmtz4CrzQlX9FcyXSyy6xVwZmVnc8vQEg0V2ocTQuMcr
+ vgAYji0xQPOF4m1pjclmtz9Jzr5HneFGYqTTAMCQ0h8itWGA6vTG4qrPFCdEhbTFtjPNnHHwJWF
+ hvQXsHLcny77zErTf3wfo26puhfyQZqaldRf+nI/SFK/1u9nb+0HDyU9Gs3HUoseRLnjd3Hdcbh
+ XAlOgdhhav/J8Q74upUK0XhJhKprqE3pfUu0xKo1BYB1OWu+J+jpzoKhk2iKUMSjdXS6HxlkCy3
+ p9MWa5nOWKQaByQ==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
 
-On Tue, Dec 01, 2026 at 05:18:41PM +0100, Christophe Kerello wrote:
-> The SDMMC block found on STM32MP21 is the same as the STM32MP25 one, but
-> its SYSCFG area additionally embeds an address remapping register (ARCR).
-> 
-> On STM32MP21, the DDR starts at 0x80000000 while the SDMMC only issues
-> 32-bit addresses. With ARCR enabled, the SDMMC addresses are relative to
-> the beginning of the DDR, so that the whole 4 GB of the DDR can be
-> reached. That offset is described by the dma-ranges of the STM32MP21 SoC
-> bus.
-> 
-> Add a dedicated st,stm32mp21-sdmmc2 compatible to identify the presence
-> of ARCR, falling back on st,stm32mp25-sdmmc2 as the rest of the IP is
-> the same.
-> 
-> ARCR is part of the second "reg" range, along with the delay block
-> registers, at offset 0xc. As ARCR is always present on STM32MP21, that
-> range is required there, whether or not the remapping is used, and must
-> be at least 0x10 bytes long to cover ARCR.
-> 
-> Also describe the two "reg" entries.
-> 
-> Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
-> ---
->  .../devicetree/bindings/mmc/arm,pl18x.yaml         | 29 ++++++++++++++++++----
->  1 file changed, 24 insertions(+), 5 deletions(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml b/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
-> index 8f2db8f0d3e4..055fa97d2d39 100644
-> --- a/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
-> +++ b/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
-> @@ -19,6 +19,15 @@ description:
->  allOf:
->    - $ref: /schemas/arm/primecell.yaml#
->    - $ref: mmc-controller.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: st,stm32mp21-sdmmc2
-> +    then:
-> +      properties:
-> +        reg:
-> +          minItems: 2
->  
->  # We need a select here so we don't match all nodes with 'arm,primecell'
->  select:
-> @@ -60,6 +69,12 @@ properties:
->                - st,stm32mp25-sdmmc2
->            - const: arm,pl18x
->            - const: arm,primecell
-> +      - description: Entries for STMicroelectronics STM32MP21 variant of PL18x.
-> +        items:
-> +          - const: st,stm32mp21-sdmmc2
-> +          - const: st,stm32mp25-sdmmc2
-> +          - const: arm,pl18x
-> +          - const: arm,primecell
->  
->    clocks:
->      description: One or two clocks, the "apb_pclk" and the "MCLK"
-> @@ -89,11 +104,15 @@ properties:
->      maxItems: 1
->  
->    reg:
-> -    description: the MMIO memory window. Unless arm,primecell-periphid is
-> -      set, it must be exactly 4KB (0x1000) and provide the PrimeCell ID
-> -      registers so that the device can be discovered. On ST Micro variants, a
-> -      second register window may be defined if a delay block is present and
-> -      used for tuning.
-> +    items:
-> +      - description: the MMIO memory window. Unless arm,primecell-periphid
+Pixel has two fuel gauge drivers, this one is used as the primary one.
 
-Same formatting comments here.
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+David Heidelberg (2):
+      arm64: dts: qcom: sdm845-google: Add MAX17201 fuel gauge
+      arm64: defconfig: Enable Maxim MAX1720x fuel gauge
 
-> +          is set, it must be exactly 4KB (0x1000) and provide the PrimeCell
-> +          ID registers so that the device can be discovered.
-> +      - description: Delay block registers, or SYSCFG area dedicated to the
-> +          instance embedding them and, on STM32MP21, the address remapping
-> +          register. On STM32MP21, it must be at least 0x10 bytes long to
-> +          cover the address remapping register. ST Micro variants only.
-> +    minItems: 1
->  
->    interrupts:
->      description: The first interrupt is the command interrupt and corresponds
-> 
-> -- 
-> 2.43.0
-> 
+ arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi | 30 ++++++++++++++++++++++
+ arch/arm64/configs/defconfig                       |  1 +
+ 2 files changed, 31 insertions(+)
+---
+base-commit: 6596e9f6d420bacc107f1a9f1951242cf494066a
+change-id: 20261208-pixel3-max1720x-e8b4fb4b3904
+
+Best regards,
+--  
+David Heidelberg <david@ixit.cz>
+
+
