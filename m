@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740827;
-	b=pKV6qaLR8+/CyTmDwxiEHKZ3TCldgylBG6g/ESB7LcyGbfQPJomySj+/JWOoigSDoCnX
-	 8VoGb1IKUXFa8TSduYpEP9jLRYlIoTwhl1dw2CKhzoraDTSKhGGA9kMcXdSfzShI3j/rP
-	 XaX97sdWbdgA2SCaf9H3IHv/zgt+BLou3gUnfI+vG439o7XCgcmFG6HmuFh3tCFx+Yx7V
-	 ItUiTQg7FfAD0M2kVzqqRiXOUy5bSlnIdg+/FWJ5HcUdWQQgtPe7f+ifjQO0eFdlDHJJ4
-	 1NCCHnYZyIjWeMVaym1YrXlNLpYpTrvuo1LV1R4V6Ag6kToOEd0Wxon3z+EkNaRQk0g==
+	t=1796740873;
+	b=dqUBmqYpnFJ+keu5u74t6nZ7+ppwodpK6IfnrjP7Kbu/25uouCAHGXyidiOPBuDsSz3O
+	 xvQ1G8lT33dD0y2mNSsnOjBFase27az/ubbPlskKKpxUlAp9FZoxA2TEzdOg+geeyiGJB
+	 YTkmAQeHcEWOVuCGorkcvTowyNzeX5WsNRDdEvI7Ko9jcTRPoUAF99H+GRqOXo0az8KRl
+	 +7AaqHtRRTxEf7yPvd+NtdQ4CYKaNPZ9IJVfG7N7Xml57p64to66jTQTZmZ087ph4laP+
+	 pQBGqm+WMj95sYFL6fA3RR80Y3yggpGu3OusdKrYDMHH+psj7tZvHPPuxvV8wNKHPjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740827;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=tEx1L2g5A3EO2QOVNay05lG1+ysLia3z5ml12i25Nwc=;
-	b=WQsxSw2uGloX+mmOKmi3AymqcCPQk22NfhU0a6zthidwAIMPLoGY7jgfHKT0NJGObnf2
-	 YAm1o9Raw5G0P7djKcNmiJkzPsifooLVPYSeCfO1P8XSA1B5Asu8MuAI9YiKAyBfuhvFf
-	 3OlIFc/TOE8aD6tP5hKC1pds3QoJpozdTjR+OqIEBC1mt0Q1+/u3/YoGEVk3Qq6X5tpqW
-	 7KiPC0khRgbIBmYLYrXk+OleAsqGVquNgZYjgWSTDSNCi5FHK1DumI7PYx7uTJPxLQfIe
-	 0IaL9VOJzuODat6RbdeLo/RBztH230IyGLJTEPDx3UJJiCos5wp/QD7enheGk62WdwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740873;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=D3U0QhriQU0cU98wFbm1ASaewbry3ts47U32lFh/In4=;
+	b=d4N11bCkC67v+5blmR5MVSntaXgza7pNM17+GkbCXwbPGPjQ4mjKBkiIs81YsT+wAIDr
+	 YoPJcLqjIuOAV+LONXAnloLQdcWnacRCxka/6vMM08eytPq0xgWDUKXDfxxBImP4t3BpO
+	 Asvq8ss/ziSqUGKTtYnr5eI9vHELZNF5KfI0++l6M4on5vQEQHbXouNcxHdh4xOPRD+/z
+	 80TtrIKuNklnxbnSgZhywPrQ+BPHKtfIC4cuQ9tB7nQtfTWnNCaBxw7cOmsdc3nczLix/
+	 lHVR7Iu5HmbT+uAmZX8cTPEQ0Hf/2Mdd+U9vrIK1l1rinPxIBbFVhZ8zg3JVMtenZzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Xx5nyOkQ;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Cx/MVVZb";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B695606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 14:40:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B695606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D325606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 14:41:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Xx5nyOkQ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 9ED1E1A1918;
-	Tue,  8 Dec 2026 14:40:25 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 655A960259;
-	Tue,  8 Dec 2026 14:40:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A2B1511EA1618;
-	Tue, 08 Dec 2026 15:40:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796740823; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=tEx1L2g5A3EO2QOVNay05lG1+ysLia3z5ml12i25Nwc=;
-	b=Xx5nyOkQ45VQeuVEgKjwtbbpq5yrGEY7Su75oEYknp/FRjz7HGVDji8pyDsh40cH/ADVDN
-	eF+C7NINZS+g9He7wAM/vr1OOqItaF+E6ZO1c4IffpAGthMWWqkPzYMHU89yjxs/+zVQ32
-	3/2YYiS2LY4OV3Fk2Bh0v4zuiyT55T/P1ImX5cqaJfE03qMgkYTXEprBBdgce9pZdokaDt
-	iL/1JnMnzzMKaxK1EPYVOEAJs8mVLyTKkfwY8n3yUjWdwtr+HJF96POekkg3MNYgwzomP5
-	jRrhhl2fTFeFg9YIfpn/4NOiYSAdw1DQnpD2IuA2kzMNz1YrQFlTOggXDCidQQ==
-Message-ID: <3f4048a6-6a54-4f97-be54-2b7e225cc9ec@bootlin.com>
-Date: Tue, 8 Dec 2026 15:40:08 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cx/MVVZb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E63A61F0092B;
+	Tue,  8 Dec 2026 14:41:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796740873;
+	bh=D3U0QhriQU0cU98wFbm1ASaewbry3ts47U32lFh/In4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Cx/MVVZb++SXani9Ei6l8HAgDUyoRR6OadqOvaCzhwntbmLYE6YpOMSgApaQV3zRM
+	 U+rpGI+VwR/Dcvltm8bJkvDDt7bqCaj4IC04kp1CN23DUsFMPePSGIYY2embXsdYzb
+	 4CwC/xdl1qcNHIf0ZcF1GoCM0N18tGgDhl71ExJRVxIrjHLT4GKESm/Qkys5/nCiNL
+	 AwqbDjchlPk+Si1Qh/27ZOD64i55dOz3z3+p0PQF6vtS5tZLc1uQfjh0ASD05VC0HV
+	 KDi2A4ik8ci3BYXYFgh7oruZNhrJs/eekR9iKMd/m+yp0ioRMsjPa7F5QfTH+ANQFY
+	 9ykazV4bpolpw==
+Message-ID: <sashiko-outbox-256772@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: sm8250: make the ADSP remote heap
+ no-map
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vladislav Poplavskiy" <vladislav.poplavskiy2004@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <6b18147a.0b417f4e.2cb6bc.e17f@mx.google.com>
+References: <6b18147a.0b417f4e.2cb6bc.e17f@mx.google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,126 +60,99 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 06/12] net: phy: phy_mux: Support SFP cage ports
-To: =?UTF-8?Q?Nicol=C3=B2_Veronese?= <nicveronese@gmail.com>
-Cc: davem@davemloft.net, Andrew Lunn <andrew+netdev@lunn.ch>,
- Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
- Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>,
- Russell King <linux@armlinux.org.uk>, =?UTF-8?Q?Marek_Beh=C3=BAn?=
- <kabel@kernel.org>, Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
- Gregory Clement <gregory.clement@bootlin.com>,
- Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
- Christophe Leroy <christophe.leroy@csgroup.eu>,
- Herve Codina <herve.codina@bootlin.com>,
- Florian Fainelli <f.fainelli@gmail.com>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- =?UTF-8?Q?K=C3=B6ry_Maincent?= <kory.maincent@bootlin.com>,
- Oleksij Rempel <o.rempel@pengutronix.de>, Simon Horman <horms@kernel.org>,
- marcin.s.wojtas@gmail.com, Daniel Golle <daniel@makrotopia.org>,
- Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
- Frank Wunderlich <frank.wunderlich@linux.dev>,
- Pietro Ameruoso <p.ameruoso@live.it>, Aleksei Sviridkin <f@lex.la>
-References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
- <20261204110622.1106492-7-maxime.chevallier@bootlin.com>
- <CAC8rN+ApTHr4wGCVZy1i4xxtk_FrKuyV_9VSO7qbrEVOa6yt3A@mail.gmail.com>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <CAC8rN+ApTHr4wGCVZy1i4xxtk_FrKuyV_9VSO7qbrEVOa6yt3A@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Tue, 08 Dec 2026 14:41:12 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: qcom: sm8250: no-map remote heap breaks DT ABI
+  and binding
+- [Low] arm64: dts: qcom: sm8250: Fixes tag cites 531ce288b6dd instead
+  of 9e47ad9c562e
+--
 
-On 12/8/26 15:06, Nicolò Veronese wrote:
-> Hi Maxime,
-> 
-> Thanks for the series. I have a design question on this patch.
-> 
->> +static struct phy_mux_port *phy_mux_choose_port(struct phy_mux *mux)
->> +{
->> + struct phy_mux_port *port;
->> + unsigned long id;
->> +
->> + xa_for_each(&mux->ports, id, port)
->> + if (port->has_precedence && port->available)
->> + return port;
->> +
->> + xa_for_each(&mux->ports, id, port)
->> + if (port->available)
->> + return port;
->> +
->> + return NULL;
->> +}
-> 
-> I understand that the userspace API and active port selection will come
-> in a later series, and I'm not asking for them here. My concern is that
-> phy_mux_choose_port() and the workqueue state machine put the selection
-> policy in the core now, and that policy is specific to the hardware-
-> switched case. Software-controlled muxes will need different policies, so
-> hardcoding this logic and planning to correct it later seems like the
-> wrong direction. Changing the core's structure later would be harder than
-> settling the structure now.
-> 
-> The example below is only meant to show the structure: the core keeps the
-> port list, availability and activation, and each mux driver provides its
-> policy and private state through a void *drvdata pointer. The
-> hardware-switched mii-mux-auto driver would be the first user, and the
-> later active-mux series would fill in the optional callbacks.
-> 
-> Here's a rough sketch of the interface, signatures only:
-> 
-> struct phy_mux_driver_ops {
-> /* Called under RTNL when availability or mux state changes. */
-> void (*update)(void *drvdata);
-> 
-> /* Optional: called before the netdev is attached. */
-> int (*prepare_attach)(void *drvdata);
-> 
-> /* Optional, for active muxes: userspace asks for a port.
-> * Return 0 to accept, or a negative error (e.g. -EOPNOTSUPP). */
-> int (*request_port)(void *drvdata, struct phy_mux_port *port);
-> 
-> /* Optional, for active muxes: report whether the driver can
-> * switch to this port. */
-> bool (*can_select)(void *drvdata, struct phy_mux_port *port);
-> };
-> 
-> struct phy_mux *phy_mux_register(struct device *dev, int max_n_ports,
-> const struct phy_mux_driver_ops *ops,
-> void *drvdata);
-> int phy_mux_activate(struct phy_mux *mux, struct phy_mux_port *port);
-> struct net_device *phy_mux_netdev(struct phy_mux *mux);
-> 
-> Would this structure fit your plans for the complex port MUX work? If you'd
-> prefer to keep the current structure, I'd be happy to understand why.
+commit 49c1e3fb01f040ed9dc73a736087d25c49a041ae
+Author: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
 
-This is more or less what I have in mind for the rest. The choose port
-is really for hard muxes, and will be replaced with a real iteration
-and more callbacks afterwards.
+> arm64: dts: qcom: sm8250: make the ADSP remote heap no-map
+>
+> The ADSP FastRPC remote heap is described as a reusable shared-dma-pool,
+> but fastrpc_rpmsg_probe() hands the whole region to the DSP VMs
+> (qcom,vmids =3D LPASS, ADSP_HEAP) with qcom_scm_assign_mem() right at
+> probe, without allocating it from the pool first. The CMA pages stay
+> available to the page allocator for movable allocations after the
+> hypervisor has already revoked HLOS access to them.
+>
+> Once memory pressure makes the allocator dip into the pool, the first
+> CPU access to such a page (e.g. folio_zero_user() on an anonymous
+> fault) stalls the core for good: it stops taking interrupts, including
+> pseudo-NMI, and the other cores pile up behind it (RCU stalls, "SMP:
+> failed to stop secondary CPUs"). Nothing reaches pstore.
+>
+> On a Xiaomi Pad 6 (sm8250) this reproduced in 1-3 minutes with a few
+> browser windows open. Bisecting by disabling DT nodes: all DSPs off ->
+> stable; ADSP only -> hangs; ADSP with its fastrpc node disabled ->
+> stable. With this change the same load ran for 2+ hours, including a
+> stress-ng vm/mmap/madvise/fault/futex run at load ~55 with CmaFree
+> down to ~2 MiB, without a single hang.
+>
+> Make the region no-map so it is carved out of the linear map and never
+> reaches the page allocator.
+>
+> Fixes: 531ce288b6dd ("arm64: dts: qcom: sm8250: Add memory-region for aud=
+io PD")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
 
-I didn't want to add unused ops at first.
+[Severity: Low]
+Should the Fixes tag cite 9e47ad9c562e ("misc: fastrpc: Allocate entire
+reserved memory for Audio PD in probe") instead of 531ce288b6dd ("arm64:
+dts: qcom: sm8250: Add memory-region for audio PD")?
 
-The mux ops I'm planning are :
+When the memory-region was added, fastrpc attached the shared-dma-pool via
+of_reserved_mem_device_init_by_idx() and allocated CMA pages via
+dma_alloc_coherent() before calling qcom_scm_assign_mem().  Revoking HLOS
+access to the whole region at probe came later in the fastrpc commit.
 
-struct phy_mux_parent_ops {                                              
-        void (*attach)(struct phy_mux *mux, void *priv);                 
-        int (*select)(struct phy_mux *mux, struct phy_mux_port *port,    
-                      void *priv);                                       
-        void (*deselect)(struct phy_mux *mux, struct phy_mux_port *port, 
-                         void *priv);                                    
-        void (*detach)(struct phy_mux *mux, void *priv);                 
-};                                                                       
+Citing the earlier DTS commit with Cc: stable@vger.kernel.org risks
+backporting this change to stable kernels without the driver change, where
+dropping shared-dma-pool breaks reserved-pool allocation for Audio PD.
 
-The ports report their state to the mux core, which can then select/deselect.
+> diff --git a/arch/arm64/boot/dts/qcom/sm8250.dtsi b/arch/arm64/boot/dts/q=
+com/sm8250.dtsi
+> index f975c2183269a..9b4180377c706 100644
+> --- a/arch/arm64/boot/dts/qcom/sm8250.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sm8250.dtsi
+> @@ -865,9 +865,8 @@ cdsp_secure_heap: memory@8bf00000 {
+>  		};
+> =20
+>  		adsp_rpc_remote_heap_mem: adsp-rpc-remote-heap {
+> -			compatible =3D "shared-dma-pool";
+>  			alloc-ranges =3D <0x0 0x80000000 0x0 0x80000000>;
+> -			reusable;
+> +			no-map;
+>  			alignment =3D <0x0 0x400000>;
+>  			size =3D <0x0 0x800000>;
+>  		};
 
-it made no sense wiring that into this V1 though
+[Severity: Medium]
+Does dropping compatible =3D "shared-dma-pool" and reusable break DT
+backwards compatibility with kernels predating 9e47ad9c562e ("misc:
+fastrpc: Allocate entire reserved memory for Audio PD in probe")?
 
-Thanks a lot for taking a deep look,
+On older kernels, of_reserved_mem_device_init_by_idx() returns -EINVAL
+when rmem->ops is NULL.  That wastes the 8 MiB no-map carveout while
+fastrpc_remote_heap_alloc() falls back to default DMA memory without
+honoring alloc-ranges or the 4 MiB alignment.
 
-Maxime
+This also contradicts the binding in
+Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml, which defines
+memory-region as a remote heap CMA pool, and leaves existing deployed
+SM8250 DTBs broken on newer kernels.
+
+Fixing drivers/misc/fastrpc.c to allocate reusable CMA regions before
+calling qcom_scm_assign_mem(), or rejecting reusable regions alongside a
+binding update, would avoid breaking the DT ABI.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/6b18147a.0b417f4e.2=
+cb6bc.e17f@mx.google.com?part=3D1
