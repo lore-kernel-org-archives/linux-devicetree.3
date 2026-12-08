@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796693602;
-	b=HPKE+mmOvFGVbpTbqaLOVlMrKsy/RBcIfrAvPk+hUNp21GAnvrVrr76aOm9dDLAh9AWN
-	 a5WDZdVFA2KLo0Nbqcv+d3rnajxgFC7EwEi4fBSab4mTtMQBiT/2+4kGrOtlS6gw9zkLh
-	 +WiWlOnnO6BNTOG5Amtty0PSa7vTjG2FD+5WdDNpofpojn3mAzKE9fNOykkORal6teW6I
-	 /WYqo3bGpiYKTArFIoSr7ZNA4vqVQIQR6BOl7aTPgRSfgk7hICwGpCMs0g8ToeMZMXbee
-	 uqGpP0c0FXIAy6+mGw80KSg721sVg0q13JvzMlAjdhYwVD87KZ40EKh0OETH7PQg4RA==
+	t=1796693603;
+	b=tK22DefDpirGBoyVRHp+JHo//268ZasxO3cC2AXyiUOvpJCWnAr+Vq5rIS+GbcBEMY7r
+	 QpJWNHj1UDpmRYRz5Xw8DyX1pk79kPxx40INK42/gu5XkyLqMUBY1Lj0OBywQ3gubKo/X
+	 EHhaVxImo7y6+DDmAYuyK8bHwZzrYNw13JI/tOYw3ZrfGQyNo/tQ/DMPFBH1IL6lIMleh
+	 M17vYfUQK6qSu5vrVsN/fob1x2ijeoh11XjQixnyz9h297D6o5CCEGhMlpuAkQCckHkw1
+	 Lgjj/7XcO7UK1EVlpYMkTGNeu/zzGrjVf5UTWwkPG9ZcFaeoD8pVeV5fbn1CpRuFzIA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693602;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=AYNhSiFy4IrOs47bs1k89+jOn8v20cCkdWruhjAvccY=;
-	b=nJEiLhKT+DaGJPxyI1+tzqs3dJyryXErd9zxiCbydc+4kX+sYtJoysJbHljxlAmJ6MrO
-	 M57qYL+fC6KdzywX+pEKpAYLMZ6KhtDbHdu86Q8dwPlwzybbYuv7iCu/Nk/k9vndXyygu
-	 Iiqcns3hQqomkSd+Wseyj9RGbsQsm7fevU7Yq5UndHkKJfyBrhTV4WmtzOcKsN5epkK3i
-	 ADpOQO1rYUcnAl2c0DRueDY1BinXZ/okyVKw8bjQKBiL1S9xcuUMBR6GkJpxtqCOzXIfk
-	 giVtuDqRwjyXx4+o7P/6A47wJTuD21nTaJ+Tm/BR9/AJPCt7cXs5J62Q+1ZdKeENCWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693603;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OcvK70HTxDAYwRsU7NI4lWdG2/7MHW1GN4xhcIo8BXg=;
+	b=D1ko4QoGZH38q0h7qxPfacIWcH4X00HgTTuk59kJnPPzPdw7nsyiK8o5g2dcMWWeoBRU
+	 Sv2mnZhPDH33uF6rGT0TnAdMBaS8f+1myxGEpVhaga02TQS66bEhauJ9FzJmAyQogMLZM
+	 8wnlvjiUVoj9yAQui2fNQC5992U12SOjmWauJ35EynBnStiHVzKWK3tBOMnHsLlVnqupl
+	 te+hAENbxpBBeR8rh7lO4sDHwXJqJmvbsQpWaoSjjiYeqoB9Xw+QrtKU5fc+kxZIM4WhR
+	 DOuZkdnuU8Y6X06VdUVNULuxmAElMoTMy/yskvplG0SUbpb36ccqg7im3VRI/nTySTQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH4qJDhl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKz0v5Lu;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D508F606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B8E606A334;
 	Tue,  8 Dec 2026 01:33:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH4qJDhl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKz0v5Lu
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796693602;
-	b=QPxQJ2F9C98kgUYEfPP4CXRFBvWkSNUG8Df1WcmfViZloxIChcLvboxK7fT/wFhfIyNN
-	 MWUO9WTkdSi9XL7PdPKsPP0TEEmQDT4R5BIwbNZN5Fl6S66S6pyn93ue25NtZP9wEVZx4
-	 Gin8Tyb70T+UlDCKE1SCo+easYWUZCdSBGMAIiVmtCvKoVctYyiKEhi3oGfvaSbse3aM4
-	 0IwwKAilYuXWTMggeUNnuhFPvmAWnbUrfW0kTb5H1WRaElJ7/pgA7hXGK89w2DOLcpTlH
-	 JUkMUw+iG905pUIiUBunOXfTH00EuA6bt56ddAjnMoN6amQx9bsuuEXvCjuIWKyjehA==
+	b=Deua+FFfG44FFJBxDzXu8L8jRblEs7DhWSxhml49fNyZZwQWXc8NCxnRBbksxfb0VN8w
+	 RDignYiUOqoeyqdo1krm9KcBwKXIE/LH1jE8R3is6in5sYp4/eoyvyqswNBDv23krOVLH
+	 4rilt+N+bExJjt5QhM7l4kl7cXQHLBFe00YldGJgYp08B1wYzqFHP2CXE2ARTHiR1kVHN
+	 hKiYntNpEceRRmz2QZSWATeLdTdp2serUNv9+8CRRN+UVTBCGxHECbrZlHEqg12cJGm/m
+	 5kChLtkNcB5+wDYZB3R4NTsE/RHbxu0XP0LqTYdqkt5igVlUkwqI7/uZDWLcDkalEJQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796693602;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=AYNhSiFy4IrOs47bs1k89+jOn8v20cCkdWruhjAvccY=;
-	b=a+uB3QLNLjALWseQUDkpe6X+9g7WyC5i3/1c2vkOTs/zDQVC6Svz8LjnqbsXKE1W8ny1
-	 Fj05Fz3XElZNQPoJhb8Nk4bG07V+ijcOGj5huRWcDo6XtRpdin/ZCIslG4jI5xAWmXVPX
-	 UttLFHQ1VTiqSlvjRFdNPFzv6ZExgHw+EGioSegDVwsIKso9bLT4Hov/yzU6ckFhiYWmd
-	 a2fL70vqu9B9Eoyo5cAj3n1hov5I/ealyvw6XsxD/outfXXXuMANDKUgam5uIUY+uYivY
-	 dnNxZbSZNsEAePu//3IcwPcXxLMQz/jwsnCDLA9wnfNXcTYE4pa4ElcFxKFD8vB8h8w==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OcvK70HTxDAYwRsU7NI4lWdG2/7MHW1GN4xhcIo8BXg=;
+	b=LXioCmP5eyckJcjEAuEO/qp4jcVYe1jKH7FAfC8eEKg6pSEopCY5BfMtGVqrlYflBv+/
+	 7/+A8Rteo3ocbTWpmuAM+c1N82Zlo7OWfYDS7Fh9TsxLrxEUKc6++SBsdLvkl0ML2PgZ0
+	 XVob81wfpRCDygvzxxj4+STXfNwYZFwn4VECIB81tkMPyrTG/UwCrI4jAlBCK04oQOTrV
+	 6sSO0kn4fU/MYIusjQw0o7QgFok/CemWcfdYEaAnuA4PJ0dFA+JNk7FIa7NaSJATqY7pN
+	 pT717n7nJPa+xF6D6+5Uno9gTFk1M/Cy5s95B2hndOOc2oGiMZ9mqvAxNGLMXbPugCg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 23AB31F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3434C1F00936;
 	Tue,  8 Dec 2026 01:33:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796693602;
-	bh=AYNhSiFy4IrOs47bs1k89+jOn8v20cCkdWruhjAvccY=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=DH4qJDhliRL+pOx+A2tuJEeYUgOb0DwR2x+fftdUjURHr5I/7VmOaaWjMRZmTkBVP
-	 IjZEzQpiFPDEz0LgO3+jQgVEpJjlXzKW68+rA7Sf9j+kKcz+oUpwTvKbVGY4o5qKl4
-	 fcdOZ4lEeYBXsZ5DRKlso2KkYa0snk1GI0GW8ED3yMZ0GT5LIj3aI5dUN09fob5Lpr
-	 9wx2T5KgdWH3yEfrS/6TNFd0uYY6dDnVgef5MfRaERO/Sb2UDTTTtVwzSmvR1+UiNN
-	 +tfDthfDRD35HSG6v4woeajSYiC1ScFVFV2rprRQiFSquTbiUuqbAtzoEU6+v3CSaE
-	 lMJn28Rw9vVjg==
+	bh=OcvK70HTxDAYwRsU7NI4lWdG2/7MHW1GN4xhcIo8BXg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=OKz0v5LujayShBUpeA4TtChgh26giref+Jwtoky9N3S+jnghzKp08+6rrMF+MZaZw
+	 ntMYtDy+cMP2QtBN3+vI6Fcrha6rzgbPAC6Nw5TDLbK3+o3uNefDE2oRyYFnX3kmui
+	 1pxQMjgkHeTe0rRsdIpagaPUsQDmuRe3KIh2mw14cNTyQ1RrlrTHhK71jfeowGwheL
+	 xLA7LpvkS2bRaQwAyGFCVpsoHQHUpMeeL+3cmziCMVpUSHHSL1muxqHFQUYoNQpF0z
+	 6eKUa7/7PQTklRddy2r7mssps5sORLfRamJIDkLmgBCNGrZcf7d9a+z9PSCrgMMbON
+	 vo9IBHt4Hw0Jw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7E4445105A;
+	by lkml.kernel.org (Postfix) with ESMTP id B96CB5106A;
 	Tue,  8 Dec 2026 01:33:21 +0000 (UTC)
 From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
-Subject: [PATCH 0/2] arm64: dts: qcom: Add Surface Pro 11 5G variants
-Date: Mon, 07 Dec 2026 20:32:59 -0500
-Message-Id: <20261207-sp11-5g-dt-v1-0-d42a76be08b5@gmail.com>
+Date: Mon, 07 Dec 2026 20:33:00 -0500
+Subject: [PATCH 1/2] dt-bindings: arm: qcom: Document Surface Pro 11 5G
+ variants
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,11 +84,9 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNz3eICQ0Nd03TdlBJdS4MU41Qjc5PUxERLJaCGgqLUtMwKsGHRsbW
- 1AMc7fkBcAAAA
-X-Change-ID: 20261207-sp11-5g-dt-90d3e274eaa9
+Message-Id: <20261207-sp11-5g-dt-v1-1-d42a76be08b5@gmail.com>
+References: <20261207-sp11-5g-dt-v1-0-d42a76be08b5@gmail.com>
+In-Reply-To: <20261207-sp11-5g-dt-v1-0-d42a76be08b5@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -97,61 +95,66 @@ Cc: Dale Whinham <daleyo@gmail.com>, linux-arm-msm@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Haipeng Lin <jimmie.lin@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796693601; l=1805;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796693601; l=1476;
  i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
- bh=J/fAjYgRCPlxiNWT/HSfyQnFSzmeRkZp/NedztCgAb8=;
- b=M3jOnILHDOfazTyM/kWAkbjxYnlQr32iWNFV16k/AywKLpt/JH7yO82PE41eTSEFdBhAfsk6y
- tsNEENK3hp1BrIk5vyEA85EmPaqBzoFb6Ak6cQcyLEHRpsHdgqU4Erd
+ bh=lE4HqOFtSyBHZYJaSEnafJlUurp3rCmMkG59J26x8NU=;
+ b=XQPt/8VlvXFt7/+WLoSTtiEDFdpb79xJX9tR6b/lbJP5gqPajMj/Ya6D+GJoBEyr1Xy/NC60I
+ p0VpDfMBBHEAolLYIeA4MBfC1qSLn93S3ENJp7T3kkYpU8ZfeOHh9QN
 X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
  pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
 X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
  auth_id=1164
 X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
 Reply-To: jimmie.lin@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Add device trees for the 5G variants of the Surface Pro 11 Snapdragon,
-both LCD with X1P-64-100 and OLED with X1E-80-100, which have a SDX65
-modem on pcie5.
+From: Haipeng Lin <jimmie.lin@gmail.com>
 
-Both 5G board files include the existing non-5G board file plus a
-common 5G fragment so that only 5G units enable pcie5 and the modem
-power rail. Separate compatibles also allow bootloaders that select a
-DTB by hardware ID to distinguish between the 5G and non-5G variants.
+Document compatibles for the 5G variants of the Microsoft Surface Pro
+11 (LCD X1P-64-100 and OLED X1E-80-100) with a Snapdragon X65 modem on
+pcie5.
 
-The modem runs MBIM-mode firmware but use Qualcomm's generic PCI IDs.
-The matching MHI configuration has been applied to mhi-next:
-https://lore.kernel.org/all/20261204-mhi-sdx65-mbim-rfc-v5-1-d98d85fa2d7d@gmail.com
-These device trees do not depend on it for building or booting but will
-require the patch for the modem to operate MBIM and data channels,
-otherwise it only enumerates on PCIe.
+Use separate compatibles so only the 5G variants enable pcie5 and the
+modem power rail.
 
-Feature tested on the Surface Pro 11 5G LCD model on qcom/for-next with
-mhi patch above applied.
-
-Tested-by from OLED 5G hardware are welcome, it uses the same Qualcomm
-reference pins but is untested.
-
-LLM assisted with patch drafting and testing on device.
-
-Thanks,
-
+Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
 ---
-Haipeng Lin (2):
-      dt-bindings: arm: qcom: Document Surface Pro 11 5G variants
-      arm64: dts: qcom: Add Surface Pro 11 5G (LCD and OLED)
+ Documentation/devicetree/bindings/arm/qcom.yaml | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
- Documentation/devicetree/bindings/arm/qcom.yaml    | 13 ++++
- arch/arm64/boot/dts/qcom/Makefile                  |  4 ++
- .../boot/dts/qcom/x1-microsoft-denali-5g.dtsi      | 83 ++++++++++++++++++++++
- .../dts/qcom/x1e80100-microsoft-denali-oled-5g.dts | 13 ++++
- .../boot/dts/qcom/x1p64100-microsoft-denali-5g.dts | 13 ++++
- 5 files changed, 126 insertions(+)
----
-base-commit: 3aacab7e565ecdd591d174b67a33e07d5da23ed5
-change-id: 20261207-sp11-5g-dt-90d3e274eaa9
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index 23d12e07e20f..ed33560a3b0b 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -1304,6 +1304,13 @@ properties:
+           - const: qcom,x1p64100
+           - const: qcom,x1e80100
+ 
++      - items:
++          - const: microsoft,denali-lcd-5g
++          - const: microsoft,denali-lcd
++          - const: microsoft,denali
++          - const: qcom,x1p64100
++          - const: qcom,x1e80100
++
+       - items:
+           - enum:
+               - asus,vivobook-s15
+@@ -1347,6 +1354,12 @@ properties:
+           - const: microsoft,denali
+           - const: qcom,x1e80100
+ 
++      - items:
++          - const: microsoft,denali-oled-5g
++          - const: microsoft,denali-oled
++          - const: microsoft,denali
++          - const: qcom,x1e80100
++
+       - items:
+           - const: microsoft,surface-pro-12in
+           - const: qcom,x1p42100
 
-Best regards,
 -- 
-Haipeng Lin <jimmie.lin@gmail.com>
+2.56.1
 
 
