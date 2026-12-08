@@ -1,45 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753210;
-	b=x1K17dc7aag+rhTzHMTzTnUiv6mmS8cSTipI2R4egQTjzGZIuwjnXkyLWUMAmq6GIiGR
-	 gv8JjDcu+GI4CEA6z2YPwKJ2pMJcgEilstsZxt9+cAGgnN1tebsCUGHEFbTDP63/AdQlZ
-	 IR1QLA0WGFTRZEG1T8KV3HndALSN+sBf75qh+aLPDC5OOkNjfKF9I7+DTe3wORNnCBo66
-	 fNN9UrBwpDrWoz5CVaG4hRV2zVAKl+mN2XXoIsaUbUNViJVbZvX6//wd4OxuRfRkq1Tpc
-	 1gvXQ1KI415rS602byACPd5ii0tvkkxmr7/j0aZEDdKnK4k9un7MgD54z7RPxXK6GOg==
+	t=1796753307;
+	b=fzOa7DLawS7S6bbo1b2ESv+A73tTSmhu10mlPQE9pbpY+noZn8WADtOghm1eC8TunbY+
+	 DA5XSu1FYaXL8Q/goNUcXlvDueFEe4CRtg3p29wvYmz1m+PAvYE7PHz1cMl4AAIqNFAkY
+	 BLskDWhjcbhyWhDMUROCGKMTFOm57pYE87Cy9ylj2BIrdueVed64RhMHnydOfOWepfi0p
+	 8sbDYmyuzu7RCDkZZAyAfIvLsuf8lALGvzt5qCzTmyBn8qnzUDWMs0RmNEVGSw9WjJJy9
+	 IITZSWXJiCy09JFc8fsHbsaGIbNzlV6/YquOTddNm1rS0/tt5r3DPH/AtWqof9jMMTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753210;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Gy+aNyr6JWwjuFM2O8jG49NSTmMR4QkNdt9ZuS57+Lw=;
-	b=Qn6MbGwgeP7nYe4U+hr3dVA60/s5t+oJnKOZ8T+U1vceSsTeuGTWuT/QssS1CxUUw+/T
-	 On7Ty5t3K9eYtgE8R8wmWiNOCv3uhGAo9kbhZn9VY+aB9Us9b4RtufxU9iOgjwvgKf9RF
-	 doYt+0OS0gkenGwcV9yPXVaw82y67JFJAAymO1huGeBCb+cSTBbEzJLtdUAEumaX5zwAc
-	 eVeXlvB2YD9Q+mzjl9OsbgEZ3pUdn3hgDyaHtGGZs76owKb5MzDGLU+Z1139oNzVRjDRa
-	 i5TwceDEeLNrT5uPGKz/5VB0iaiH1ntfxnAfDn/Bd+tkkURjxVBHVB4kfXiyAJtC/HA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753307;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=IMUK06959Lwm3zJNSsp/fDstDjMZ4xViCteNTJ9A5kE=;
+	b=rQycFAmfJB/P5x+GIP7FHUrUoH1rGfEpibS5yFOpc5SrrzA8ZLx7GTxgdibf2EdDtbLh
+	 lX8vNGb4xOUbzBNDxnqBSlkYhk2KKsfLupFxRVo6qZIDr/kO9E5zaMwhf+u4D6z8WEvQY
+	 QXBUldE5xiwFg048PCXrO/klQzs4HiiB3plvr6S8iQkswA9ACbAibXoHg3F3xr8cUUN0G
+	 H0l4LYhFI4mUt4U8w23L4IMkhzjHCxfJxsXskIFYR42PcQlFnMoKYH8I4K5zwu3rXWIPX
+	 CmaHM9nfzqNDMdh+U/JiT8GuCPpfW1sPrMBk1NkKuPqxvcheD2R540rGrZL/EzkxRXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNxPF53c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIhFN440;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAD1606A699;
-	Tue,  8 Dec 2026 18:06:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7088606A333
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 18:08:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNxPF53c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FB071F00A15;
-	Tue,  8 Dec 2026 18:06:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIhFN440
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E1A91F0092B;
+	Tue,  8 Dec 2026 18:08:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796753210;
-	bh=Gy+aNyr6JWwjuFM2O8jG49NSTmMR4QkNdt9ZuS57+Lw=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=NNxPF53c11a3V620+F3nnE86AvNxln58GBZlhmHw3qkgNSV+OOvTNUuvZClU0LySm
-	 dGYfVkErULJzAiTZk/IuEuwEvkX/+/AhFSozrF5pOh1TZCJp1YWKWAUL0Ac3ZO31VJ
-	 nuaLeFzr7rkWdS0qFP3nLzM76cdEhNMZD5bST9pyTVieNiBF39ss+A+5+3wPSTY3m4
-	 IFm9grZ2NAazRc3UDkgZKgdZ0lc13h/R6mBg7uglp/4hMjgen8qfC4E7gfqtsm8w0i
-	 /gTMs4p7zwJXaorXsdeHQvl2Txhq3tiyoOXwC0u7/uW/884UdJ6txtV/YONJs4vwx9
-	 pHBRAXVe9PLEg==
+	s=k20260515; t=1796753307;
+	bh=IMUK06959Lwm3zJNSsp/fDstDjMZ4xViCteNTJ9A5kE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PIhFN440SxKfvNZtN7JBkeOAHA+3+0ZPvEYKMrc0qCh67F6CCIZRVxNOFS0lIWJd/
+	 u2Tq+kQk/5Pb6s1pHUXlgAiSlKm3LbLIi756KC2nafyfIQgj9X3e+lhhIIGkIQvLsu
+	 Su6VEYSjS8u7xPKwoOgxB3yhzxih7XKkiy4xjHJ0dvhq3ZfJNYjZstnzyYJAyG6er1
+	 oPVHt36sMuRpwDNlRgpipg07AoizIIpXlx4SNiAud3IBdBm0qw4e58RaRmm9sPs2CU
+	 JsXggHJFexMRcHDT/m9PIMAiWt0aM2QkSc8YroKaHzJM48+1XMBUxEqXb0vro8PKFc
+	 1xj9Cc4izeaaA==
+Message-ID: <sashiko-outbox-257223@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 01/27] dt-bindings: media: add Arm Mali-V76 VPU
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261208175752.2626037-2-charvi.mehta@arm.com>
+References: <20261208175752.2626037-1-charvi.mehta@arm.com>
+ <20261208175752.2626037-2-charvi.mehta@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -49,79 +60,84 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 4/5] dt-bindings: clock: airoha: allow MDIO
- controllers under the SCU
-From: Brian Masney <masneyb@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Christian Marangi <ansuelsmth@gmail.com>, 
- Vitaliy Sochnev <sochnev.v.74@gmail.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
- devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
- Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com, 
- zhengping.zhang@airoha.com, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261201193657.3072138-5-john@phrozen.org>
-References: <20261201193657.3072138-1-john@phrozen.org>
- <20261201193657.3072138-5-john@phrozen.org>
-Date: Tue, 08 Dec 2026 13:06:39 -0500
-Message-Id: <179675319990.188821.1604502413799295277.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1406; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=O9iyIeGpPoh66HCbae2l34/Z8Y0+XhVuQHToUZrhb4E=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIl3I0nhzxdvGu2zAwXK3WjsHedp+dftVFKWMfa2M9VI
- KFtU6HSUcrCIMbFICumyLIk16ggInWV7b07miwwc1iZQIYwcHEKwET6uxn+V65+dly3VPrvq0xl
- yVbf1S1v7xooir+qO+h2U9rAevZuW4b/7tUxP+Vaakzu7PnF//u9f/iZSw9XHdlk9e9IdM8MgSv
- avAA=
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Date: Tue, 08 Dec 2026 18:08:26 +0000
 
-Hi John,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] dt-bindings: media: arm,mali-v76: interrupts listed before
+  clocks
+- [Low] dt-bindings: media: arm,mali-v76: resets description refers to
+  driver behavior
+- [Low] dt-bindings: media: arm,mali-v76: unused label mali_v76 in
+  example
+--
 
-> The AN7583 and AN7589 MDIO controllers live in the SCU register space
-> and take their registers as offsets into the SCU node. Allow them as
-> children of the clock controller.
-> 
-> Signed-off-by: John Crispin <john@phrozen.org>
-> ---
-> v2: rebased, no other change
-> 
->  .../devicetree/bindings/clock/airoha,en7523-scu.yaml | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
->
-> diff --git a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
-> index 7dc929f8586a..5fa885e02544 100644
-> --- a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
-> +++ b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
-> @@ -65,6 +65,18 @@ properties:
->        for configuring and read the base clock sources, dividers  and
->        clock gates.
->  
-> +  '#address-cells':
-> +    const: 1
+commit 681769325308ecf69ad53a6e37ffd02e24ca1b9f
+Author: Charvi Mehta <charvi.mehta@arm.com>
+
+dt-bindings: media: add Arm Mali-V76 VPU
+
+This commit adds a devicetree binding schema for the Arm Mali-V76 video
+processing unit.
+
+> diff --git a/Documentation/devicetree/bindings/media/arm,mali-v76.yaml b/=
+Documentation/devicetree/bindings/media/arm,mali-v76.yaml
+> new file mode 100644
+> index 0000000000000..2ac4934ddaf4d
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/media/arm,mali-v76.yaml
+
+[ ... ]
+
+> +  interrupts:
+> +    maxItems: 1
 > +
-> +  '#size-cells':
-> +    const: 0
+> +  clocks:
+> +    items:
+> +      - description: VPU core clock
 > +
-> +patternProperties:
-> +  '^mdio-bus@[0-9a-f]+$':
-> +    type: object
-> +    $ref: /schemas/net/airoha,an7583-mdio.yaml#
-> +    description: MDIO controller living in the SCU register space.
+> +  clock-names:
+> +    items:
+> +      - const: core
 
-Is it expected that this will apply to all the existing compatibles in
-this file? The commit message mentions AN7583 and AN7589, and I'm
-thinking of airoha,en7581-scu and econet,en751221-scu.
+[Severity: Low]
+Should clocks and clock-names be listed before interrupts here, as well
+as in required and the example node?  Devicetree binding conventions in
+Documentation/devicetree/bindings/writing-schema.rst and
+dts-coding-style.rst place clocks and clock-names ahead of interrupts.
 
-Brian
+> +  resets:
+> +    description:
+> +      Optional VPU warm reset control. Platforms without this control mu=
+st
+> +      ensure that the VPU is released from external reset before the dri=
+ver
+> +      accesses it. The driver performs initialization and recovery resets
+> +      through the VPU's software reset register.
+> +    items:
+> +      - description: VPU warm reset
 
--- 
-Brian Masney <masneyb@kernel.org>
+[Severity: Low]
+Can this description be rephrased in hardware terms without referencing
+the driver?  Bindings should describe hardware rather than device driver
+behavior per Documentation/devicetree/bindings/writing-bindings.rst.
+
+Stating that the reset control is optional is also redundant because
+resets is already omitted from required.
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    mali_v76: video-codec@6f030000 {
+
+[Severity: Low]
+Is the mali_v76 label needed in this example?  It is never referenced,
+and scripts/dtc/dt-check-style in strict mode flags unused labels in
+binding examples.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
+037-1-charvi.mehta@arm.com?part=3D1
