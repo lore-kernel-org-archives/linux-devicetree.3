@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796695074;
-	b=0pMsI6tJrTWfsmreAhw7k2uDjGhjCW4H6G/C4wlFUbh4lSn57O4cyLqzo/YhpcmF5r0z
-	 rttYbXMjwToibB6OdOQc+xbEyGpjp+XMS8lsOVnZviujS1FA/KsQPvoJ0c2+sI+I3XjrO
-	 LTvfZ2aMlvT33l0FiFvnpC1s9fcRe8LB2MvvzR1cpsv/glu1yIDbwaNmqHVgc5yqkBeuc
-	 olXZdETFzRF35nw02SDiQwds12mXK7ABsJ7aGBC/d8dMWorlJHl7qB0VhTAANzv+sUBra
-	 a2kYgPbJD0BaS+uPZPWFwIqWjZAg659zfTyrT4porDYKpr1NhKxDpU1biZMdOdVIJog==
+	t=1796695076;
+	b=kShmiOjzUWfOZ7nifG9wcMm5uRyFaElJZMPsa56gwK7lRDCDKpRBsUAqeeXzhQRH/oXg
+	 wTRL8gJix4cOYbPZDjnnxZn/eaQDsYbdhYG+2i2+9VX+92kEBaaB37nFhSijhYcLbnyYB
+	 sDe3nJvEEfv6I3S8xIgtcaC8/cZyoN1gsVA0EUjGHvbvbdv0PqlKHGYjdBtUqBRAFB/mc
+	 fDOe6Y1U6GQBFNl3PDWW/7qFm2vMVPzBkL+R/JYBfijPXhMn/Bcc3yclK3nl0thOOD6dK
+	 yA1wt+i4sPz+IwnnjQJG4GDbbHj5zoQH1+Kx13KBXWaGWbFj1Gc9VDciP2r+l82LRPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796695074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695076;
 	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
 	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=wrP4vz3B+dQ/LVpPXlagkEppDDhP38RY/qTzYw4Y+h0=;
-	b=Yxu2qEoCzu1sAtFlnaogfgxHEJowspmU7XPUrH9+2gFkLpitXm13xFePlKU0YVq8aDgP
-	 gdaAB1pFZEGIXl1UjnoMdmRKC59bcHvJdVbs099YdD9NHzOF3fEGGw6mPpOAcWdcp/xbK
-	 +gFrcBgic0DshliZrO5FODIUQm3EOiZn5KPRKGPzEDqiWBa4VtmL9BclOWDocev5j8ILi
-	 cob9iwzknWCYbG96XNX4tvxbgXBuJyHPC+UF+koX0Rw37NXAg+iF5NxDpEdVjqrykPBnL
-	 CqFoM9/ush0gHSYbmp/zJ6CfzJunUbDoAMhL2i1vSvMi+dVy9nSIHKQjvBKGu8Kc0Dw==
+	bh=LyXFiOgSd/gS7t17gC6C4jnHNJdK0hrmfTDD2nscfFE=;
+	b=Zfyyq4JC4M8rIMJUg7zCvq2wHFJgiORk18lxm4Pt0kKGooXo4Xo2aYkmkJwjp5YDr3DM
+	 km0mbjX2SuXAGdgHCfA3rN4+G4h3QCr4R+VRldtcNtufxO/Vu24H/6SpvquARuJqisnPP
+	 +V4euIMGHMWxHhdNqZ+2Q34+lKz++tnc/AYtrj4Ie6izt36CFFXSNOxAJsKGzZShcJp7b
+	 NhHKauDjSX80jvyQI7M20sa391NMxJ0j0F2qrP7Y+NN7OlpIMQyJcecphnlDi6/o5ay5s
+	 nyC2KgeItPXsl0Tkye9TePW58zzqA+fC9Fo2z2U24cpqXNxKUold7WDCEIWpycJnowQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aspeedtech.com;
 	spf=pass smtp.mailfrom=aspeedtech.com;
@@ -24,9 +24,9 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 358DD606A334;
-	Tue,  8 Dec 2026 01:57:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 358DD606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66AF606A697;
+	Tue,  8 Dec 2026 01:57:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D66AF606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
@@ -37,9 +37,9 @@ Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
  Transport; Tue, 8 Dec 2026 09:57:44 +0800
 From: Jacky Chou <jacky_chou@aspeedtech.com>
-Date: Tue, 8 Dec 2026 09:57:44 +0800
-Subject: [PATCH RESEND net-next v7 1/7] dt-bindings: net: ftgmac100: Make
- Aspeed compatibles standalone
+Date: Tue, 8 Dec 2026 09:57:46 +0800
+Subject: [PATCH RESEND net-next v7 3/7] net: ftgmac100: Add AST2700
+ compatible support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261208-support_ast2700-v7-1-02c08cf464e5@aspeedtech.com>
+Message-ID: <20261208-support_ast2700-v7-3-02c08cf464e5@aspeedtech.com>
 References: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
 In-Reply-To: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
@@ -63,157 +63,70 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
  Dumazet" <edumazet@kernel.org>
 CC: <netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, Jacky Chou <jacky_chou@aspeedtech.com>,
-	"Conor Dooley" <conor.dooley@microchip.com>
+	Andrew Lunn <andrew@lunn.ch>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695064; l=4688;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695064; l=2037;
  i=jacky_chou@aspeedtech.com; s=20251031; h=from:subject:message-id;
- bh=K5W2mQHx5jCP/N+qAmNuca+A8h1CazpOKRjpttK+X+E=;
- b=uAucxpod7hO2Lz6q0CRIEcMG0ToIAKggLi2piA09+d32J8UCPP9AebC4+/fu8BIjOMq1YZlwV
- LvpMAsk46nHDo64nSjYLrgdwufAar2P/QOjjiWrtI+gfgYlxv4gERSi
+ bh=Fhi2QQE0gYXCC0ZbXJOZaqvp8cju90o459tkZDIGBG4=;
+ b=eU7Drf1lBV3xGLoud14Dj8vsD/e9P+UlQNvpv4/vBxgfbp9RdGVqxKVm+mmPpxQr+TkJNuAwi
+ hmgI/3eH3JeCnTTrG3lEU83QfxBLaOuK9nlXRuM9Lq5F/hcVw8a6KWc
 X-Developer-Key: i=jacky_chou@aspeedtech.com; a=ed25519;
  pk=8XBx7KFM1drEsfCXTH9QC2lbMlGU4XwJTA6Jt9Mabdo=
 
-The aspeed,ast2400-mac, aspeed,ast2500-mac, and aspeed,ast2600-mac
-compatibles are currently only valid when paired with the generic
-"faraday,ftgmac100" fallback: if a node ever bound through the
-generic entry alone, ftgmac100_probe() would set
-rxdes0_edorr_mask/txdes0_edotr_mask to BIT(15) instead of the Aspeed
-BIT(30), skip Aspeed clock setup, and leave the DMA mask too narrow.
+Add match data for the Aspeed AST2700 FTGMAC100 controller and wire
+its compatible string into the OF match table. This lets AST2700 device
+tree nodes bind to the ftgmac100 driver.
 
-Make each of them a standalone compatible instead, so none of the
-Aspeed compatibles require the generic fallback alongside them.
-
-Now that the Aspeed compatibles no longer need the generic fallback,
-also constrain the clocks and clock-names properties per compatible
-instead of leaving them generically optional: aspeed,ast2400-mac takes
-exactly one clock, aspeed,ast2500-mac and aspeed,ast2600-mac take one
-or two, and the plain faraday,ftgmac100 compatible takes none. Require
-clock-names whenever two clocks are listed.
-
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Jacky Chou <jacky_chou@aspeedtech.com>
 ---
-ftgmac100_of_match[] has had dedicated entries for AST2400, AST2500,
-and AST2600 since commit 03a2aba50b2c ("net: ftgmac100: List all
-compatibles"), so there is no known kernel + devicetree combination
-where a node has actually bound through the generic entry and gotten
-the wrong EDORR bit. This part is a binding correctness fix, not a fix
-for an observed failure.
+ drivers/net/ethernet/faraday/ftgmac100.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-Note that arch/arm/boot/dts/aspeed/aspeed-g4.dtsi, aspeed-g5.dtsi, and
-aspeed-g6.dtsi still declare their MAC nodes with the two-string
-"aspeed,astXXXX-mac", "faraday,ftgmac100" compatible, so this will make
-dtbs_check warn against those files until the redundant fallback
-compatible is dropped there as well. That .dtsi change will be sent as
-a separate series through the Aspeed/arm-soc tree, since dt-bindings
-changes don't go through that tree.
----
- .../devicetree/bindings/net/faraday,ftgmac100.yaml | 71 +++++++++++++++++++---
- 1 file changed, 61 insertions(+), 10 deletions(-)
-
-diff --git a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-index d14410018bcf..9d352e3686aa 100644
---- a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-+++ b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-@@ -11,14 +11,11 @@ maintainers:
+diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
+index 6d2fe5c2f390..67b1fa464a42 100644
+--- a/drivers/net/ethernet/faraday/ftgmac100.c
++++ b/drivers/net/ethernet/faraday/ftgmac100.c
+@@ -37,7 +37,8 @@ enum ftgmac100_mac_id {
+ 	FTGMAC100_FARADAY = 1,
+ 	FTGMAC100_AST2400,
+ 	FTGMAC100_AST2500,
+-	FTGMAC100_AST2600
++	FTGMAC100_AST2600,
++	FTGMAC100_AST2700
+ };
  
- properties:
-   compatible:
--    oneOf:
--      - const: faraday,ftgmac100
--      - items:
--          - enum:
--              - aspeed,ast2400-mac
--              - aspeed,ast2500-mac
--              - aspeed,ast2600-mac
--          - const: faraday,ftgmac100
-+    enum:
-+      - faraday,ftgmac100
-+      - aspeed,ast2400-mac
-+      - aspeed,ast2500-mac
-+      - aspeed,ast2600-mac
+ struct ftgmac100_match_data {
+@@ -2017,7 +2018,8 @@ static int ftgmac100_probe(struct platform_device *pdev)
  
-   reg:
-     maxItems: 1
-@@ -88,22 +85,76 @@ allOf:
-     else:
-       properties:
-         resets: false
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: aspeed,ast2400-mac
-+    then:
-+      properties:
-+        clocks:
-+          maxItems: 1
-+        clock-names:
-+          maxItems: 1
-+      required:
-+        - clocks
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - aspeed,ast2500-mac
-+              - aspeed,ast2600-mac
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 1
-+          maxItems: 2
-+        clock-names:
-+          minItems: 1
-+          maxItems: 2
-+      required:
-+        - clocks
-+  - if:
-+      not:
-+        properties:
-+          compatible:
-+            contains:
-+              enum:
-+                - aspeed,ast2400-mac
-+                - aspeed,ast2500-mac
-+                - aspeed,ast2600-mac
-+    then:
-+      properties:
-+        clocks: false
-+        clock-names: false
-+  - if:
-+      properties:
-+        clocks:
-+          minItems: 2
-+    then:
-+      required:
-+        - clock-names
+ 	if (priv->mac_id == FTGMAC100_AST2400 ||
+ 	    priv->mac_id == FTGMAC100_AST2500 ||
+-	    priv->mac_id == FTGMAC100_AST2600) {
++	    priv->mac_id == FTGMAC100_AST2600 ||
++	    priv->mac_id == FTGMAC100_AST2700) {
+ 		priv->rxdes0_edorr_mask = BIT(30);
+ 		priv->txdes0_edotr_mask = BIT(30);
+ 		priv->is_aspeed = true;
+@@ -2131,6 +2133,10 @@ static const struct ftgmac100_match_data ftgmac100_match_data_ast2600 = {
+ 	.mac_id = FTGMAC100_AST2600
+ };
  
- unevaluatedProperties: false
- 
- examples:
-   - |
-+    #include <dt-bindings/clock/aspeed-clock.h>
++static const struct ftgmac100_match_data ftgmac100_match_data_ast2700 = {
++	.mac_id = FTGMAC100_AST2700
++};
 +
-     ethernet@1e660000 {
--        compatible = "aspeed,ast2500-mac", "faraday,ftgmac100";
-+        compatible = "aspeed,ast2500-mac";
-         reg = <0x1e660000 0x180>;
-         interrupts = <2>;
-+        clocks = <&syscon ASPEED_CLK_GATE_MAC1CLK>;
-         use-ncsi;
-     };
- 
-     ethernet@1e680000 {
--        compatible = "aspeed,ast2500-mac", "faraday,ftgmac100";
-+        compatible = "aspeed,ast2500-mac";
-         reg = <0x1e680000 0x180>;
-         interrupts = <2>;
-+        clocks = <&syscon ASPEED_CLK_GATE_MAC2CLK>;
- 
-         phy-handle = <&phy>;
-         phy-mode = "rgmii";
+ static const struct ftgmac100_match_data ftgmac100_match_data_faraday = {
+ 	.mac_id = FTGMAC100_FARADAY
+ };
+@@ -2142,6 +2148,8 @@ static const struct of_device_id ftgmac100_of_match[] = {
+ 	  .data = &ftgmac100_match_data_ast2500 },
+ 	{ .compatible = "aspeed,ast2600-mac",
+ 	  .data = &ftgmac100_match_data_ast2600 },
++	{ .compatible = "aspeed,ast2700-mac",
++	  .data = &ftgmac100_match_data_ast2700 },
+ 	{ .compatible = "faraday,ftgmac100",
+ 	  .data = &ftgmac100_match_data_faraday },
+ 	{ }
 
 -- 
 2.34.1
