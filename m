@@ -1,99 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796692684;
-	b=KPtMa5dOtrMR5Z8+xiBathuOMiaFin7/9CYaKA4P9+8y4eTGA12OOe5Kp1viLAocgJpL
-	 JVaqVWL2nuET05IlWoyKFSbZ3LRdmDxSP0gC4gS4xob4xOHs4HpB2Sep+971Fo0OYOSrX
-	 CuucsXhs5QDqsfDGuJSlgRjHBVpbFyxBa1YZUIxW03q9pNWRQ8BOI1oHUj0bWi7Jj4bek
-	 XX2dtj4BLCmVLDVOcHBEqEi6WA/JADf0sWvds29/iHw8iPFovNeGLOVBDkybzCuRIJx2R
-	 N/Jbl0y2wu3TAnUWyBMoA8ZMQql2x6KEuyH7K2jTfuHGt6NLKRC4sE4ycNnyGJZnCCQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692684;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=NeuorQILAVPgosWQU6W+4T3J4ODsxNw/f+pM7mT+z2s=;
-	b=BBDN0SJdHkPV7lvQHZ3o0vuQSTMokHWycJu0bq6dmdwNG/YCTySJTL6Bbg/tgAdOFJaj
-	 5Gq22UUT1EjqCXCXM1exqhLaQ2XGodJbgwziRLkLoH85UwiK8XuCAg60LXgvM7Q9HP9i4
-	 4VEDfwA640USDCeWbrIVf6WwU87jIFMvBTzBT0lQb56Hj0Sf1S/1DPXsKXlWvYl7qwmS4
-	 flenIqceUW2jKKuVlYH9zsN5SSFKVlMlADNv0I7bOBsA15santMYhq/SchClgEpeHvKFU
-	 GRkTALxJVwhvp+uCS3IqU7H7YraCFu43c7SEuUYyf6jzvkPar2hnG37fHslDC8MZtnw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JGeasXj6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796692946;
+	b=zH42k47xqQZoIMFpWxb9Nd/B2YhAoolMZmxA+FBzvf7HT3rypb810Vz6KVD+o55HSI5T
+	 n32e8lnEDRg+IsKpk23sDdGSCJnXFUj1tDBHwp1aczs8+5MORYmCMalS/2VwEf/jK/zt9
+	 jgGSW6lW1rwCo35LmfjE9L05ApNFYBrvMCGkDBIwp/xO0cSJ1p/0aJdjZ2vjKuulHt9U0
+	 6AxlFhNlg67MiF/Qv7dwS1+aZAaN7brGMtQkkgqrGrg8lKosPOIjFykNEDzvvJW5huZi/
+	 dqlOt4j3HokZALvLUGIF1JJMhhrMg8/CXQTuk/ULBFFdBPsLp7X21DqTXiD2BtgCwVg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692946;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CWesdIK/jHkrfA52UqsWvg8H1u+pgVvdFZI+SEAhcc0=;
+	b=vR+2Ga/OqJyJb48cvdp+CAn24kBcEgG9jnfcPhR6Gt5OmDXh+nSiFzARyV/vaWSrzIts
+	 ZWxT4Fb1b7jb8riGG8dYUBWlluN4NiDoJXkIOvs2K/ZyHjkolx/lZH2/iEVCy8U1ZTXec
+	 irERWHSdJjbe1eQKMJaokI64+1WnMu1FpWcXSnYN4W8rsuONEaohuuEBYGgq2A+8TiqtK
+	 qYJvJTnmfHVG5I2Te89yKrNGShWu8ztE1QjSQzT1OaaKqNFlkmss5YjFJ53CO6BZ3VAjH
+	 zJsplN9aTzbbCnivJou45laySwDWt3iydLUWDK/wbsh2kp/pZpB3Ikg3/O5kxY8rwdw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRolzWjm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DCE3606A335
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 01:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DCE3606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB7BC606A31D;
+	Tue,  8 Dec 2026 01:22:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JGeasXj6
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b5e346b658so33053227b3.3
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 17:18:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796692683; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aXT2t5gkYGg8C3+4PhElOe23aNO1yr0CfYXKekZAyhLU1HetJtQxmJSS3Mb0EDvP2T
-         Cwy2afhp9hZhpZxzggKEpPNABnjRMmuw7tchIxb48cAj5mSncgOxm6Z9eLVyd0AzBRtl
-         6fV3OK+XJAwdswy36LqW+PUAm0uuqGB3Nd7jnnY/G4JJX2zlWjpqZl7p3pOwat+khv47
-         yLGNP0eHTRqE/TtTIhkiyvuDIPpyc83gz8slNHnoNdK2t2fkWN3oSAB4WESOOaaejvqc
-         onbT7OaCp+2jGHaPdSBpKfvD/5Xj2WO0HcDswk48ZxORToyAoU7qd/aXoHEBA7bZp19R
-         iJrQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=NeuorQILAVPgosWQU6W+4T3J4ODsxNw/f+pM7mT+z2s=;
-        fh=wL8yl68v2L876JELqGN3gC8iHOTmOctLbUqdfRLGtRQ=;
-        b=BqzjJmQ8d2XENQo4zu1oNvluFQ/OAGhz/cBeBLQ+pyoETMFUadEWz6Dt4Z3YXOYv9M
-         9L9dgTemXAe/LzkxDzLKxpcozZpCesm7wAze/AwpRp9P1fD3HrBDPvPyaD/fyzjKEYhJ
-         HmhsU594XyU8oG5ts5bgeM2rIiIYRYVLo7RWiC83l11P5Oxp9y6FPKbjnQIx+YcoZofi
-         tOSMBEY1pp+vbC2LYd5eQs5MpNnNdBGEyDvge4S15cL7pgqd2iONUXGTpTzTJ7pKqfXE
-         Kc0zZdqUcamZDGnC2OLlKH7dvk7uVHEZolY6A1EhwXNOlSZTW6cvVJXrQqY+u6rlZcP8
-         aSSw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796692683; x=1797297483; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NeuorQILAVPgosWQU6W+4T3J4ODsxNw/f+pM7mT+z2s=;
-        b=JGeasXj6eU5V2xbjC0z2ZdTDqeJ0p/4Nk7WomMiXiG/F+CN3uM5Z2NiC1SZkzqc5Bo
-         XrAo3NHdq552OvtKNh8MaI5yZ5CbXGMg6yay5s9SeWcecDaTVJx/AuIALYWcuK0Cfrpu
-         i0IbMIkGa87Skjol/lcTlUbxUtrZ7GCSBw8sY7I5CaSxcuiELvSFRlFNN1uZ0Dhea8Ro
-         NQm5W+tOdbNXEpKilV48MvntWQv+eREta1dB1P+yxjRHI96OsrnRj0va6hA2Ta6jL4F7
-         bqa4Vc7LORCjqmnB8cCgzLsL77PyxfEMA/1BAQ2Ydnxok/wFAgHt8YJ3EtocwQItjco1
-         kB4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796692683; x=1797297483;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=NeuorQILAVPgosWQU6W+4T3J4ODsxNw/f+pM7mT+z2s=;
-        b=Yh6RS2O3B6LDk0ip26LEzI7zj6/KHfp9vB2aicFmnpQ1bE8YtxuiqSd2oT750zPQ8m
-         o5IPUGhW3k0Bj9eK778jgO/g9Ab6LGBpE+0iWuZeaCnjdSFH/4pz4Pm7RBDGVHuaOVkm
-         9oXK/Kvl4BTwchxvbQjjZ0zE5TRhg/1rLw10lTGs5oH9Yi4KrW0C7rgrs+J3KTTepAcZ
-         g/93Q6y4NmkYGow6OrAn5OwcuC51m1/GeBrT2P2PHPqs2e191mIGZMsuNMLPGiPNu0w0
-         kkvApP6ArTuSlrc3vULOTIlPBoCn5vxQoC3GtNK0SmKotuwSOOSAzP/t0TmV8P+mjeeE
-         IBCw==
-X-Forwarded-Encrypted: i=1; AL+hErG/XB9aTUIVGq8hPLUSptEzrCoNYojk2fIUvQE2aT+V6/vlv15Y3k5RLSpJHcJ3kT2lzEmqAWBDZJul@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0jr1dMKSYCrzhBUu/tK0ZSYO7ShP4i3ULCPNI/TtMRBlNWvIR
-	xP8yhWQcZnOnGL1ikI2vyWJCjJxR5gOQ63wPbySucGkdlrCXgoZNNuIQSn8GCcovt30vos6YBIF
-	+evhsark90zZDQtNukZWADuSVQPAnkRI=
-X-Gm-Gg: AZFdTZeZt4FHZANPE1VSebERcGFBh4ktZXHJRS0U/fo0PjHoWh4jxPC+itR+CKoZKdP
-	hI220AqOdFB3Kpr37EdexnCgzc4ClGCaeo/vujsY75mbafCmfvON4yDa1dIS7YU4yrVFgTx/WlK
-	mUFI9ujES7bkVzzrwIqP92eIA0T3r+aRqVhChU1cLPYOcsasUSRcI6UURhTGr1dVeCtT0I1PTuo
-	LZJsiXbiFFq7SzwLjTPa197Mk/pMCBAkz7Z+hS3fGB5xszenZYv1Ou+vzPtSLgGelEb+83Uiv00
-	CaOp9xkaSgKeaKnuyuReUgp21AD+kDGs99k/glanUMeuA/F7o0ZT4V+IS1g3z194i+VOHPQmhsH
-	AN54UnzqxwSDMfkGPuI7/6G3FUqn9/0WBRo9+OwM=
-X-Received: by 2002:a05:690c:6383:b0:8b4:c9b1:ba6b with SMTP id
- 00721157ae682-8b660d4a910mr57487027b3.23.1796692683531; Mon, 07 Dec 2026
- 17:18:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRolzWjm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 677E91F0092B;
+	Tue,  8 Dec 2026 01:22:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796692946;
+	bh=CWesdIK/jHkrfA52UqsWvg8H1u+pgVvdFZI+SEAhcc0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=nRolzWjmBYCdXxZ8ho7fKflckkS1wSq+O5rN3dPDTYnhJI7jIZ3XDAte8xWDS9pVt
+	 GDhcWpg6oyhnzFHAusMp+IuVhlZZ6hbwDr3IL8eKGG6mgasqQE6/H60WiCbHDgC1Lj
+	 3ur+MJtmlRcwGBy9rHrWe2N8IojT0uexUf/n5aetps9pY7GNTI26xgHGH1LZEftUES
+	 mzitXvMfMqPmqOyY4XriX4Ug9PlbTXCFVsKbPlzRF6Iqj6xZozGdRofh4R1KSgyjM1
+	 YOCCcOMuB05YJpcBik2Mztf2GUb6DooX3pGYHcWUROxcIdkFWytDgxcA/ycI944XZq
+	 t53NxzuZ6152Q==
+Date: Tue, 8 Dec 2026 01:22:18 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Conor Dooley <conor@kernel.org>
+Cc: aurelie.fontaine@tdk.com, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/6] dt-bindings: iio: magnetometer: add TDK-Invensense
+ ICT-1531x
+Message-ID: <20261208012218.34a25de8@jic23-hlaptop>
+In-Reply-To: <20261207-wistful-richly-31ec85587ae5@spud>
+References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
+	<20261207-iio-mag-ict1531x-v1-1-e64942d73e49@tdk.com>
+	<20261207-wistful-richly-31ec85587ae5@spud>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,29 +65,146 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261029231339.9497-1-prasanth.padarthi10@gmail.com>
- <20261029231339.9497-3-prasanth.padarthi10@gmail.com> <333503127ea31e23726731aebaf4f06540c835a3.camel@codeconstruct.com.au>
-In-Reply-To: <333503127ea31e23726731aebaf4f06540c835a3.camel@codeconstruct.com.au>
-From: Prasanth <prasanth.padarthi10@gmail.com>
-Date: Tue, 8 Dec 2026 06:47:52 +0530
-X-Gm-Features: Aa3M54qujuW_liqPN9XFEt2evc1lbuJIFrR7ANW0LNCrUweTxMkBVP_berQZOYI
-Message-ID: <CAMFFDGjtaDjE2bTMBomcbAue_djGg9RKDz2T1BDqW47CiVh8YQ@mail.gmail.com>
-Subject: Re: [PATCH v10 2/2] ARM: dts: aspeed: Add ASRock Rack B650D4U BMC
-To: Andrew Jeffery <andrew@codeconstruct.com.au>
-Cc: joel@jms.id.au, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	ryan_chen@aspeedtech.com, billy_tsai@aspeedtech.com, 
-	tan.siewert@9elements.com, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
-	linux-kernel@vger.kernel.org, openbmc@lists.ozlabs.org, andrew@lunn.ch
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Andrew,
+On Mon, 7 Dec 2026 19:25:13 +0000
+Conor Dooley <conor@kernel.org> wrote:
 
-Thanks for the review, and no need to apologise. You're right that the
-cover letter and the patch 2/2 commit message describe the devicetree
-in prose. For v11 I'll lead with the platform overview, the use cases,
-and what's motivating the upstream work, and keep the technical
-description short. I'll add any public product links as Link: tags.
+> On Mon, Dec 07, 2026 at 03:17:09PM +0100, Aurelie Fontaine via B4 Relay wrote:
+> > From: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> > 
+> > Add the device tree bindings for TDK Invensense ICT-15318 and ICT-15312
+> > 3-axis magnetometer sensors.
+> > 
+> > Signed-off-by: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> > ---
+> >  .../iio/magnetometer/invensense,ict15318.yaml      | 58 ++++++++++++++++++++++
+> >  MAINTAINERS                                        |  9 ++++
+> >  2 files changed, 67 insertions(+)
+> > 
+> > diff --git a/Documentation/devicetree/bindings/iio/magnetometer/invensense,ict15318.yaml b/Documentation/devicetree/bindings/iio/magnetometer/invensense,ict15318.yaml
+> > new file mode 100644
+> > index 000000000000..52bd75bd9921
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/iio/magnetometer/invensense,ict15318.yaml
+> > @@ -0,0 +1,58 @@
+> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > +%YAML 1.2
+> > +---
+> > +$id: http://devicetree.org/schemas/iio/imu/invensense,ict15318.yaml#
+> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > +
+> > +title: InvenSense ICT-1531x Magnetometer Unit
 
-Best regards,
-Prasanth
+Avoid wild cards.  Sensor manufacturers love to use those 'missing numbers'
+for something unrelated.  Normal trick is either to list it when there
+are only two supported parts, or jump to
+
+title: Invensense ICT-15312 and similar Magnetometers
+
+which covers anything that might show up!
+
+> > +
+> > +maintainers:
+> > +  - Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> > +
+> > +description: |
+> > +  High Precision 3-axis TMR magnetometer sensor.
+> > +
+> > +  It has a configurable host interface that supports I3C and I2C serial
+> > +  communication.
+> > +
+> > +  Hardware-based reset coil mechanism reduces and stabilizes offset shift
+> > +  in challenging external magnetic environments, while maintaining the lowest
+> > +  power consumption.
+> > +
+> > +properties:
+> > +  compatible:
+> > +    enum:
+> > +      - invensense,ict15312
+> > +      - invensense,ict15318  
+> 
+> Please note what differs about these devices that prevents using a
+> fallback compatible.
+> 
+> > +
+> > +  reg:
+> > +    maxItems: 1
+> > +
+> > +  vdd-supply:
+> > +    description: Regulator that provides power to the sensor
+> > +
+> > +  mount-matrix:
+> > +    description: 3x3 mounting rotation matrix.  
+> 
+> Does this not require a ref to iio.yaml?
+> 
+> And probably also a default of some kind (or is that always assumed to
+> be identity for mount matrices?), or else made required.
+
+It's assumed to be identity as not much else we can do if it is missing.
+
+
+> 
+> > +
+> > +required:
+> > +  - compatible
+> > +  - reg  
+> 
+> Surely the supply is required?
+> 
+> 
+> > +
+> > +unevaluatedProperties: false
+> > +
+> > +examples:
+> > +  - |
+> > +    i2c {
+> > +        #address-cells = <1>;
+> > +        #size-cells = <0>;
+> > +
+> > +        ict15318@1e {  
+> 
+> magnetometer@1e
+> 
+> pw-bot: changes-requested
+> 
+> Cheers,
+> Conor.
+> > +            compatible = "invensense,ict15318";
+> > +            reg = <0x1e>;
+> > +            vdd-supply = <&vdd>;
+> > +            mount-matrix = "1", "0", "0",
+> > +                           "0", "1", "0",
+> > +                           "0", "0", "1";
+> > +
+> > +        };
+> > +    };
+> > \ No newline at end of file
+> > diff --git a/MAINTAINERS b/MAINTAINERS
+> > index 02015eaec312..cb392c312ec6 100644
+> > --- a/MAINTAINERS
+> > +++ b/MAINTAINERS
+> > @@ -13995,6 +13995,15 @@ W:	https://invensense.tdk.com/
+> >  F:	Documentation/devicetree/bindings/iio/imu/invensense,icm45600.yaml
+> >  F:	drivers/iio/imu/inv_icm45600/
+> >  
+> > +INVENSENSE ICT-1531x MAGNETOMETER DRIVER
+> > +M:	Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> > +L:	linux-iio@vger.kernel.org
+> > +S:	Maintained
+> > +W:	https://invensense.tdk.com/
+> > +F:	Documentation/ABI/testing/sysfs-bus-iio-ict1531x
+> > +F:	Documentation/devicetree/bindings/iio/magnetometer/invensense,ict1531x.yaml
+> > +F:	drivers/iio/magnetometer/ict1531x/
+> > +
+> >  INVENSENSE MPU-3050 GYROSCOPE DRIVER
+> >  M:	Linus Walleij <linusw@kernel.org>
+> >  L:	linux-iio@vger.kernel.org
+> > 
+> > -- 
+> > 2.34.1
+> > 
+> >   
+
