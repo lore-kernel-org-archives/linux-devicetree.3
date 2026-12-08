@@ -1,60 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751466;
-	b=gm88BO0Ye/5QjSWiSrj/1jXBXtWNoc/1hA+rKEuUrCKJaJPSugqM9vHDU0GO7apqqBAr
-	 x101x7rzbtD/Qn/IpNYcwERa91zFnGNL3AIqZXwOs21zjRFBsIY1W60AMrnXLzmhRrpJJ
-	 ZKzdrUdBnImvvvEJrs84bYpkFKwe+1s3nPF5kHAhU+cNynMYNqFFPw2/L1ZlwPwc+URhe
-	 VIs44qkNMDrlKfxYTqpQstwLvt3XKDnkROiz03wtLcF73cL592ULHW0xW7kku1e+dhoOK
-	 mBXZlNwlzsjKJgfs6T01L0hQonEHXOm7IpW891bnY4KGEqARopjn7wo+SXaoCkO1L3g==
+	t=1796751731;
+	b=J0kOtHtPVBSPHcqos/HvN4/UZSsTik3DymZ1kLw5HhSX5eJ8kqHc8rU8LDQtxMRw2LMN
+	 UVYLsEsw+O3QfV8UaqqVwxF9/RY1L8wTKNzAngQB61v7eMacyK45IBOUd1m8USs/b2mgd
+	 0KtBtsE40MIKJSPalPUNwFAUe6v6QgoDeb1VNdAzO6jKf2t3LfBDVj7xuiQktIiuBoILN
+	 jl7DfvYHA0Uu3zPMGQrAUy7MMHxafs3y2kCq4+VXNACUAtYzvIAyG6LqUlV/fiNHTEyTZ
+	 nEyDxt5cECwzm7/siBacQZW60nhjYOp6j6k58nAv0UjjAvUTVugYItOwFSyZOygjC5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751466;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=xKLP7gcUp2vE1Q18glogmCgSpDOWLtkXGbWeFCtWGAk=;
-	b=SUHpm2pmB6slp4kO6RxCwy2T2lWWwv7lgpA1NG+h13/WtFFUSZdTc7NvlIjR5UwXk6+W
-	 btUmJi1s0n2rNRHo+MzrmXnnPePqyKDPMwGUdkoJjuexC4+1xkEBSVBa4JJm1ijye1bnU
-	 CghDLEeXyAl/rQE1oNU55XR2QqnXpZtQUNwBGBUEgwRmV9CnVwjr43tI6j1Zl0PKmFei1
-	 B7TQtCo4OLhoqhbaMNjKC+8XDsbVK5hrzI5mLUeWLcwI8pB6Y2iqlqsfERPU45PSQbmKo
-	 UG3Jmg/KVANi288XTW5bpEoGCf26sOIboy8gYjRwTXyssUuwBZMXbTJY46y1KUmQc/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751731;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=ovWTXAHErPMJnGZuJi7uVkYpzI9/gDHWAn4NwusFNOc=;
+	b=35fWHoaXPoSUXE+KtNmSJnDfpqbH8O53jCATxM/MbnNQtyh2l7VwJz35/FitmXYc1o2O
+	 j72HmzMNsd5TwzGqv7BCH/r2JUYJrCc46wZbdnsYICyBdkcQDGcc5BalbfPMQd/S3zYf0
+	 A/os5LWPBFGq3eqG5vIya7vxeHT4s4jr2hpeDlhi0+gs8z4PODklzTRkMv2pbA/ydmNgp
+	 m4oe0Pc0morPeBoR3ssF2/aSYWKhdLQ2AFCtlXrqB/VTANi4BoUXPZLyoL7nq2oJ6V25q
+	 ZFLNb/EMQBhcYmezqqre4t1uturN21fvwSlT9OmMCGFdQYhx6lFwNADJPikwLL+1Kag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ADIvGl7S;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmx.net;
+	spf=pass smtp.mailfrom=gmx.net;
+	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=Me2Sd5jo;
+	arc=none smtp.remote-ip=212.227.15.15
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6138B606A330
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 17:37:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6138B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A381606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 17:42:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A381606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ADIvGl7S
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261208173743euoutp0161b921f312f169f2aa7354ae923961c3~vV__5NlHm0456004560euoutp01A
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 17:37:43 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261208173743euoutp0161b921f312f169f2aa7354ae923961c3~vV__5NlHm0456004560euoutp01A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796751463;
-	bh=xKLP7gcUp2vE1Q18glogmCgSpDOWLtkXGbWeFCtWGAk=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=ADIvGl7Sh8vl73cKXNGEhemAptBkQRTpAiaEKsNwNlSRHlExh+5ddg+bYZDYOZiBf
-	 LLFqATCwWJFI2bINkYFLzXrgaxY/FVaGSBfqocvDHzJpTIlm4wta4pY3SPjufjscVI
-	 L37J5+PKwLj9WGO3UniX5z622FLuYiTr2fX8+w28=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261208173742eucas1p22c451723cb77d198af195b12804b8a15~vV__Xyhy71326013260eucas1p2w;
-	Tue,  8 Dec 2026 17:37:42 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261208173741eusmtip273a34a44af1b84b9bc16ad4ab4afa4c4~vV_9f8oDT2437224372eusmtip2R;
-	Tue,  8 Dec 2026 17:37:41 +0000 (GMT)
-Message-ID: <adb42737-8b59-498f-858a-604663dbb10a@samsung.com>
-Date: Tue, 8 Dec 2026 18:37:41 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=Me2Sd5jo
+DKIM2-Signature:  i=1; m=1; t=1796751728;
+ mf=PHdhaHJlbnN0QGdteC5uZXQ+;
+ rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+ d=gmx.net;
+ s=s31663417:rsa-sha256:Z4v9UFT415VGPOFLyTyf72TMEKAq
+   CU+2NA44tUbwISInAFP3Qjdg0qRwsyMA/+Sban2eX2uz8iJ0MZhARFMzWgIFOGkP+6jUo31dfQs
+   kSAc/cQY6s4R1fadGUzZEmhe+5l1w8HCC7nRkf79LIxR8NCZb4kCuq1LPcm/LRuDhvYQ9R3I4AC
+   wdPdYZGJ8gzXMIjZafE9apU91jz6mQsApTvwc+dhi1oBQKz02LdvV3H0SOjYI0tp365jpvsW7O7
+   ORfIRbLMYMyxWQMpcYPas1vfVesbgFCssa9OUF92tVTwFIzYZRYlllh4+k0BcuT7S9XDh/tlxvw
+   bcC+dChcBn4i5g==;
+Message-Instance:  m=1;
+ h=sha256:
+   JkTC+WwGgpLlFmHZ8zllA2m9Nky7gDNOPjhmkHIAwSU=:
+   ovWTXAHErPMJnGZuJi7uVkYpzI9/gDHWAn4NwusFNOc=,
+  sha512:
+   1gzvF5XVLeeMQV03PP8D8zFsiqI4IlhVUgPmAmQUtehaMZXwICNl1UCTIHg7KOKEUCHE7PvVQTySuw1hCjVBog==:
+   tev+Asi9xrEP7X1ayraU8p0B6dJCO1lOcKWBpW735ftNImWwTRmTob7cGc0Q1XSwsMHIEh9Dg960t7r9iIyabg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
+	s=s31663417; t=1796751710; x=1797356510; i=wahrenst@gmx.net;
+	bh=ovWTXAHErPMJnGZuJi7uVkYpzI9/gDHWAn4NwusFNOc=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=Me2Sd5jo5sJcvA/ie6IXfrzQ5pBkEBh51hBkOq2DpLy7h4lVq0B1eefQGAq+zVXn
+	 kmkXqh7nXZdKJ22vOgHu1UUjD7U9Ftru2iQLasG0uHPIoT7wC0vka4MGQl4dOb4cI
+	 dpdLiP/Vli2tKneVWeNIQQObHpm05EgOqz6hDrebPY2QVh/hs9UPq3EKDqUhBuL24
+	 WCMACeFb1T7WvI6UvIW5WqsHFj+B1MyXIgmoyysT+MrN0zUC6BZczM/jjHMqzm8LT
+	 1EfJJnLFGLZG3sXC7p8h5JFWWjy+C5GAZ+XfqVIqSR24u2xg9tRpHoP2MEEYkDmiS
+	 +yBhpglGIEu+MlinLA==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1M2f5Z-1xaj0j230J-009Ow0; Tue, 08
+ Dec 2026 18:41:50 +0100
+Message-ID: <6adde11d-1521-4733-9a7d-90a187fe8fe7@gmx.net>
+Date: Tue, 8 Dec 2026 18:41:48 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,148 +82,240 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 0/5] phy: Add the StarFive JH7110 Innosilicon HDMI
- PHY
-To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
-	<neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob
-	Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
-	Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, Emil Renner
-	Berthing <kernel@esmil.dk>, Hal Feng <hal.feng@starfivetech.com>, Dominique
-	Belhachemi <db@domibel.de>, Andy Yan <andyshrk@163.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org, Marek
-	Szyprowski <m.szyprowski@samsung.com>, Icenowy Zheng
-	<zhengxingda@iscas.ac.cn>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, Joshua
-	Peisach <jpeisach@ubuntu.com>, Byron Stanoszek <gandalf@winds.org>, OOHehir
-	<oo.hehir@gmail.com>
+Subject: Re: [PATCH 2/4] ARM: dts: broadcom: bcm2711: Add DMA to spi0
+To: Florian Fainelli <florian.fainelli@broadcom.com>,
+ =?UTF-8?B?S3J5xaF0b2YgxIxlcm7DvQ==?= <cleverline1mc@gmail.com>,
+ Andrea della Porta <andrea.porta@suse.com>
+Cc: Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Ray Jui <ray.jui@broadcom.com>,
+ Scott Branden <scott.branden@broadcom.com>,
+ Kanak Shilledar <kanakshilledar111@protonmail.com>,
+ Florian Fanelli <f.fainelli@gmail.com>,
+ Conor Dooley <conor.dooley@microchip.com>, linux-spi@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, Miroslav Ondra <ondra@faster.cz>,
+ =?UTF-8?B?TWF0b3XFoSBIw71ibA==?= <hyblmatous@gmail.com>
+References: <20261127-bcm2835-spi-dma-v1-0-8b134991ba2e@gmail.com>
+ <20261127-bcm2835-spi-dma-v1-2-8b134991ba2e@gmail.com>
+ <bb3deda6-372b-47d5-a43e-da3fc71bcdb4@gmx.net> <axbID6J0CGYS3urz@apocalypse>
+ <30618e5c-4f6e-4f0e-a68a-46a4d786fad0@gmx.net>
+ <8433c9b8-2631-40e4-8184-8dd3cdaa48f1@gmail.com>
+ <1df0a0c8-4495-4b99-a699-7d4d31c25195@broadcom.com>
 Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261208173742eucas1p22c451723cb77d198af195b12804b8a15
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261124095554eucas1p15e201436f33ffd2920ab65afc1a44e71
-X-EPHeader: CA
-X-CMS-RootMailID: 20261124095554eucas1p15e201436f33ffd2920ab65afc1a44e71
-References: <CGME20261124095554eucas1p15e201436f33ffd2920ab65afc1a44e71@eucas1p1.samsung.com>
-	<20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
+From: Stefan Wahren <wahrenst@gmx.net>
+Autocrypt: addr=wahrenst@gmx.net; keydata=
+ xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
+ IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
+ NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
+ JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
+ TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
+ f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
+ V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
+ aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
+In-Reply-To: <1df0a0c8-4495-4b99-a699-7d4d31c25195@broadcom.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:zp6Lzy5HVWEJEm9b9442DicE0LvpjJAlsx+3+2a4KNaWZdkD0ZC
+ eidl7eIEgxwdxedS1fEW0SiTLbevZn8fYt2z4nuxC4fw24AOHcP4hZ1RYdiorixHRsn+HQB
+ fbR7O4gAzKYe7G430bPAhcWu9c7imIDvXTEp62fG2VdzVY07dPK7m9RVFlj7yUD4Y0c2zj6
+ KCIaQv+SwPazN/Y+Rz7lA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:uDv3vwXZORs=;DcCshu5SULs2Jhus3FMzKMjDLrI
+ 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
 
+Hi,
 
+Am 08.12.26 um 18:13 schrieb Florian Fainelli:
+> On 12/7/26 23:55, Kry=C5=A1tof =C4=8Cern=C3=BD wrote:
+>> Hi,
+>>
+>> Dne 07.12.2026 v 15:55 Stefan Wahren napsal(a):
+>>> Am 07.12.26 um 15:51 schrieb Andrea della Porta:
+>>>> Hi Kry=C5=A1tof, Stefan,
+>>>>
+>>>> On 20:43 Sun 29 Nov=C2=A0=C2=A0=C2=A0=C2=A0 , Stefan Wahren wrote:
+>>>>> Am 27.11.26 um 16:21 schrieb Kry=C5=A1tof =C4=8Cern=C3=BD via B4 Rel=
+ay:
+>>>>>> From: Kry=C5=A1tof =C4=8Cern=C3=BD <cleverline1mc@gmail.com>
+>>>>>>
+>>>>>> On BCM2835/6/7, spi0 gets its DMA channels from bcm2835-common.dtsi=
+,
+>>>>>> where commit 3ce82be9ae3d ("ARM: dts: bcm283x: Move BCM2835/6/7=20
+>>>>>> specific
+>>>>>> to bcm2835-common.dtsi") moved them together with the DMA=20
+>>>>>> controller.
+>>>>>> Commit 7dbe8c62ceeb ("ARM: dts: Add minimal Raspberry Pi 4 support"=
+)
+>>>>>> then added the BCM2711 DMA controller without any of its users,=20
+>>>>>> so on
+>>>>>> BCM2711 spi0 falls back to PIO and logs an error:
+>>>>>>
+>>>>>> =C2=A0=C2=A0=C2=A0 spi-bcm2835 fe204000.spi: error -ENODEV: no tx-d=
+ma=20
+>>>>>> configuration found - not using dma mode
+>>>>>>
+>>>>>> The BCM2711 has the same legacy DMA engine and DREQ numbers, and th=
+e
+>>>>>> /soc dma-ranges already limit spi0 to the lower 1 GiB that the=20
+>>>>>> engine
+>>>>>> can address. Add the same dmas as on BCM2835/6/7.
+>>>>> Andrea della Porta is working on 40 bit DMA support [1], so I=20
+>>>>> doubt this
+>>>>> paragraph is correct from hardware perspective.
+>>>> I think this is correct, we have two buses on BCM2711. SPI is on=20
+>>>> the legacy
+>>>> bus (/soc) where you can only use legacy DMA. Other high speed=20
+>>>> peripherals
+>>>> are on AXI4 bus (/scb) and can therefore uses DMA40.
+>>>> Since this patch is only concerned with the SPI, everything is fine.
+>>>>
+>>>>>> On a Raspberry Pi 4 B, 64 KiB transfers at 31.25 MHz go from 26.8=
+=20
+>>>>>> Mbit/s
+>>>>>> with 11% of CPU0 left in PIO mode to 32.5 Mbit/s with CPU0 nearly=
+=20
+>>>>>> idle.
+>>>>>>
+>>>>>> Fixes: 7dbe8c62ceeb ("ARM: dts: Add minimal Raspberry Pi 4 support"=
+)
+>>>>> I don't think this is a bugfix.
+>>>>>
+>>>>> Full DMA support wasn't intended by this commit:
+>>>>> "This adds minimal support for the new Raspberry Pi 4 without the=20
+>>>>> fancy
+>>>>> stuff like GENET, PCIe, xHCI, 40 bit DMA and V3D." [2]
+>>>> Agreed, fixes tag shoudl be dropped, this patch is just addressing=20
+>>>> a performance
+>>>> bottleneck, not a functional one.
+>>>>
+>>>>> In general I think this change okay, even there is no 40 bit DMA=20
+>>>>> support in
+>>>>> Mainline yet.
+>>>> Correct, this patch has nothing to do with DMA40, so:
+>>>>
+>>>> Acked-by: Andrea della Porta <andrea.porta@suse.com>
+>>> Thanks for clarification, I agree with Andrea. Sorry I was confused=20
+>>> by "BCM2711 has the same legacy DMA engine and DREQ numbers ..."
+>>>
+>>> Best regards
+>>
+>> Thanks both of you for the feedback. Unfortunately, I did not manage=20
+>> to send a new version before Florian merged it into their tree.
+>>
+>> Is there anything I can do now or just keep it as is?
+>
+> You can send me an incremental patch and let me know whether you want=20
+> me to squash, fixup or replace the commit. Please try to do that in a=20
+> day or so since I need to submit the pull request very soon.
+I'm fine with current state with of the devicetree/next branch since the=
+=20
+fixes tag has been dropped for this patch.
 
-On 11/24/26 10:53, Michal Wilczynski wrote:
-> This series adds the HDMI PHY driver for the StarFive JH7110 and shares
-> the pre-PLL code it has in common with the Rockchip RK3328 Innosilicon
-> HDMI PHY.
-> 
-> Up to v5 it was part of the JH7110 display series [1]. It is split out
-> as Vinod suggested, so it can go through linux-phy on its own; the rest
-> continues as v6 of "drm: starfive: jh7110: Enable display subsystem".
-> Nothing here depends on the display series. The display series depends
-> on this one: its HDMI subsystem binding references the PHY binding from
-> patch 1, and it needs the PHY driver at runtime.
-> 
-> [1] https://lore.kernel.org/all/20260929-jh7110-clean-send-v5-0-82b4d8e3c6c7@samsung.com/
-> 
-> The JH7110 has the same Innosilicon PHY as the RK3328, offset by 0x100
-> because it sits behind the HDMI controller in a shared register block.
-> Patch 2 factors out the pre-PLL config format, table lookup,
-> determine_rate, recalc_rate and the pre-PLL programming; patch 3 moves
-> Rockchip onto it; patch 4 adds the JH7110 driver. Pixel clock tables,
-> post-PLL and analog config stay SoC specific.
-> 
-> Patch 3 should be a no-op for Rockchip - same writes, same order, same
-> values - and RK3228, whose pre-PLL is at different addresses, keeps its
-> own register code and shares only the lookup. I have no Rockchip
-> hardware, so it is build tested only (arm and riscv). A Tested-by would
-> help.
-> 
-> Patch 5 adds MAINTAINERS entries for the common Innosilicon HDMI PHY
-> library and for the JH7110 binding and driver.
-> 
-> Testing
-> =======
-> 
-> Tested on a VisionFive 2 v1.3B together with the display series, using
-> modetest: all 42 modes the sink advertises work, with pixel clocks from
-> 25.175 MHz up to 297 MHz. Display off/on at an unchanged pixel clock
-> and unbinding/rebinding the PHY driver work too.
-> 
-> Every commit builds for riscv and arm.
-> 
-> Changes in v8:
-> - Address the Sashiko review findings (Vinod):
->   - Fix the fractional dividers of eight JH7110 pre-PLL table entries
->     (25.175 MHz, 25.2 MHz and the six *.75 MHz rates) so that each
->     entry produces the rate it describes; the 25.2 MHz entry
->     (640x480@60) came out at 25 MHz and the others did not read back
->     as a table rate
->   - Avoid 32-bit overflows in inno_hdmi_phy_pre_pll_recalc_rate() and
->     log the actual VCO rate
->   - Make the JH7110 bias and RX enables follow the pixel clock prepare
->     state, keep the cached rate across disable, and wait for the pre-PLL
->     to lock when .set_rate runs on a prepared clock, so re-enabling at
->     an unchanged rate works
->   - Power the post-PLL down while its dividers are written
->   - Drop the unused inno_read() and register macros, and use the
->     macros instead of raw values
->   - Get the reference clock and register the clock provider through
->     devres so teardown runs in reverse probe order; drop .remove
-> - Add a MAINTAINERS entry for the common Innosilicon HDMI PHY library
-> - Link to v7: https://lore.kernel.org/r/20261106-jh7110-inno-hdmi-phy-v7-0-d49368303800@samsung.com
-> 
-> Changes in v7:
-> - Point the binding example comment at the hdmi-subsystem binding's new
->   location in bindings/display/starfive/, where the display series moved
->   it
-> - Rebased onto v7.4-rc1
-> - Link to v6: https://lore.kernel.org/r/20261028-jh7110-inno-hdmi-phy-v6-0-f3379684d97e@samsung.com
-> 
-> Changes in v6:
-> - Split out of the JH7110 display series (Vinod)
-> - inno_read() returns the regmap_read() error and recalc_rate checks it,
->   instead of a failed read turning into a zero divisor (Vinod)
-> - Bound the pre-PLL and post-PLL table walks with the table size instead
->   of relying on a sentinel (Vinod)
-> - Lowercase hex in the JH7110 pixel clock table (Vinod)
-> - New patch 5: a MAINTAINERS entry for the JH7110 HDMI PHY, moved out of
->   the display series' entry
-> - Rebased onto v7.3, collected tags
-> - Link to v5: https://lore.kernel.org/all/20260929-jh7110-clean-send-v5-0-82b4d8e3c6c7@samsung.com/
-> 
-> ---
-> Michal Wilczynski (5):
->       dt-bindings: phy: Add starfive,jh7110-inno-hdmi-phy
->       phy: Add common Innosilicon HDMI PHY helpers
->       phy: rockchip: inno-hdmi: Use the common Innosilicon PHY helpers
->       phy: starfive: Add jh7110-inno-hdmi-phy driver
->       MAINTAINERS: Add entries for the Innosilicon and JH7110 HDMI PHYs
-> 
->  .../phy/starfive,jh7110-inno-hdmi-phy.yaml         |  49 ++
->  MAINTAINERS                                        |  13 +
->  drivers/phy/Kconfig                                |   8 +
->  drivers/phy/Makefile                               |   1 +
->  drivers/phy/phy-inno-hdmi.c                        | 359 +++++++++++++
->  drivers/phy/rockchip/Kconfig                       |   1 +
->  drivers/phy/rockchip/phy-rockchip-inno-hdmi.c      | 169 +------
->  drivers/phy/starfive/Kconfig                       |  20 +
->  drivers/phy/starfive/Makefile                      |   1 +
->  drivers/phy/starfive/phy-jh7110-inno-hdmi.c        | 561 +++++++++++++++++++++
->  include/linux/phy/inno-hdmi-phy.h                  |  88 ++++
->  11 files changed, 1126 insertions(+), 144 deletions(-)
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20261028-jh7110-inno-hdmi-phy-83e5cfa643e3
-> 
-> Best regards,
+Thanks
+>
+> Thanks!
 
-Hi Vinod
-
-Gentle ping on this series. v8 addresses all the Sashiko findings you
-pointed to in v7. Is there anything else needed from my side for it to
-be picked up?
-
-Best regards,
--- 
-Michal Wilczynski <m.wilczynski@samsung.com>
