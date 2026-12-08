@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.104.109.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721674;
-	b=LfnIoL8oKX73+WZKUQesVZh14+X2afFVgpq/sTIRk1UhttUrPhNKGyNK9uklDKAU7ktx
-	 VcjpSuMHsG7/kjxMAGDbi7RR7n1NTghc7rkpY+PO0ceO5JXvGMQ45gZmNO5bTprbIUTUU
-	 B3mlawupjtCofU1s8oQsQL53Mqm97sEywoh/SPvydN/tTcjqJkz9PNS5jmb8A0ptvivrx
-	 yQfjxzPP3kdGPRm/v8IMwxAqBKLm6nqyzj/4Ke5x1K4SyJH7CcbkKVtUmM+MyauhcK38B
-	 s9VR7Vqh9dMob/GKJSrJJizLIywX0wrFucnlc/LpT52sPtX8pwxnR7591LCI4KGG66A==
+	t=1796721696;
+	b=gLhcSyEoV3sACl5ktt2joPmH0NfzM6QCdwnUkiDBn1KSAPXa4rwxKIzWjX+ntYSDfzX5
+	 CaUCjv23mHqlwGQ5/ZYJM/TOLCD1BkiYaiHNW6hg02nu2JD8yukA7vSw7KlaoVLIX3F1D
+	 XkWb5FJ8H6+ff8pYodrGcQyhpFrABJyqBghYgks4gD8LYTGdyJdHi35ENbDTSKaQE/5oj
+	 uOIdCr7NShbqFafLZJK46HwGadr/3w5ERqvLFXqQ3YUSTfPdC3FK2u1vxxvIW/lNAnNh3
+	 7cZ3DApAf2Wra14curRoyQZTTLAKImyEp0o2emns2KNt3Oz08Lrg1a+WLiAvjbD2znQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721674;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=2CJqo6Pp2utRSHBAmmPYk+/a5v399h+S1oGcgpGjDY8=;
-	b=WbntGHGYbZf4z8tytDw8+glaWroMD3dTWJn4eSn+HwjpQbpSOC5mLLHWTYFmkJB60hqM
-	 IME3qHFb+BHwxPTz3NEMMfOYEuXjcHiVNeNxlfp5S5PnMyQuqnU4MnwHG0LbyklRmEh+5
-	 o7faAZPVax/YCD87R9+SeSd9udDgvzem6I+vWdkmSIYo7dmr9FrGQff5adSmNhf7GAuLs
-	 eKEnyAY0hmHZs9axKkCa6fV143h/8sejr/vZDWGdyYmgCcpeSmfN1n72YOazg7b+TCjYk
-	 4I7tAxsknrBjlELiFb9bMdThQsFzn5i1ilZyZP9KpgGjnEe8arc3D8EsCIf4ZpWQX3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721696;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=kx3JbPu2LKLQklcd/Wu2YK36o7MO5FOmxL04l7Yq3gk=;
+	b=uAc0UUVMbVUs9FbOT38chQkUul5KBfnV4yF3/B3OwLr+RscDlOLqvQdjQXFn7hGMyZVH
+	 1dtwu1HhPE6iIlFDnwjaYAGPCBMZHeE1XGOzNEFqc1e4jKOBj0IIL3E22sWiDgtoSeEFE
+	 h6V5rLArFyue/BVRZAYEBLM+VIAwTNS6wbINh8TZUqXUy2EjQTXeR+s5HMu7P4BKXdP5u
+	 Q0p+ueY/GMu6nLq4dNKs6xeOebNCiRAxUB8qT9zvVBh5Id+dm+GsyyVuHztxnd6OQSIa/
+	 ZZRFJyfP6xGZHDv1BCzjAf/yULJyKmG2L0Aa1y25eMeckRda4LyKfi57qAWQzV0Hnqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=toradex.com;
-	spf=pass smtp.mailfrom=toradex.com;
-	dkim=pass header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=bMHYnHRu;
-	arc=none smtp.remote-ip=194.104.109.113
-Received: from de-smtp-delivery-113.mimecast.com (de-smtp-delivery-113.mimecast.com [194.104.109.113])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knqcbCha;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C68606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 09:21:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46C68606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=toradex.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toradex.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E73606A330
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 09:21:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=bMHYnHRu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=toradex.com; s=toradex-com;
-	t=1796721665;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2CJqo6Pp2utRSHBAmmPYk+/a5v399h+S1oGcgpGjDY8=;
-	b=bMHYnHRuCPfSbAwLNg4LYjd6+7+XMAbkd3f0Y/59uIvnrbmWmxf1f1b5MraqOftLoi5u/6
-	ktmPLbo7leGR9WsEhGcw9JbXUzQPxkquV3ZMdTJXKB7krUrV6VynOn7gEKzMhZe6VdFkpd
-	G6WrJNKK2gTpJDgEnpSpZmOGBSnuglo=
-X-MC-Rep: binary re single
-Received: from GVAP278CU002.outbound.protection.outlook.com
- (mail-switzerlandwestazon11020083.outbound.protection.outlook.com
- [52.101.188.83]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- de-mta-37-5hsG66fSOO2fWuTG_7KVyw-1; Tue, 8 Dec 2026 09:21:02 +0000
-X-MC-Unique: 5hsG66fSOO2fWuTG_7KVyw-1
-X-Mimecast-MFC-AGG-ID: 5hsG66fSOO2fWuTG_7KVyw_1796721662
-Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:2e::8) by
- ZR0P278MB0058.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:19::16) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.9; Tue, 8 Dec 2026 09:20:45 +0000
-Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
- ([fe80::88:6821:13f5:a5b2]) by ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
- ([fe80::88:6821:13f5:a5b2%3]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 09:20:45 +0000
-Date: Tue, 8 Dec 2026 10:20:41 +0100
-From: Francesco Dolcini <francesco.dolcini@toradex.com>
-To: Alexander Stein <alexander.stein@ew.tq-group.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Michal Simek <michal.simek@amd.com>,
-	Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Matthias Kaehlcke <mka@chromium.org>,
-	Stefan Eichenberger <stefan.eichenberger@toradex.com>,
-	Markus Niebel <Markus.Niebel@ew.tq-group.com>,
-	linux-usb@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] usb: misc: onboard_usb_dev: USB5734/USB5744:
- increase reset-us time
-Message-ID: <axfL6fn9Y61Rc42-@francesco-nb>
-References: <20261208091821.1454137-1-alexander.stein@ew.tq-group.com>
- <20261208091821.1454137-4-alexander.stein@ew.tq-group.com>
-In-Reply-To: <20261208091821.1454137-4-alexander.stein@ew.tq-group.com>
-X-ClientProxiedBy: ZR1PEPF000077CC.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:918::473) To ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:910:2e::8)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knqcbCha
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E35E11F0092B;
+	Tue,  8 Dec 2026 09:21:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796721696;
+	bh=kx3JbPu2LKLQklcd/Wu2YK36o7MO5FOmxL04l7Yq3gk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=knqcbChaIhpPYikoHWpd1ziJO/AYiEhLmGNAhyAcV8sz1o+rTDA2zZtfinb38kGIZ
+	 wR7JF6cKKtOUE0CTsbUZBK9vdj6SUH9qyZdQrSiX0gDvyq1n6pYHaHzGnErAGWlN/g
+	 W33EkuPwf0XJxh1FUEVVfJ7kg7a58/Y5U4VCtJbDaTzJh2N55IIpjUersUYqVs0Fn2
+	 bj380QEeA9kL0f6xXcNR7sru9X1i7OqhKpcP1xyZigIMUMW3z2DynUQs8e1GWn+D+1
+	 3UdFZ0XwapHa4sNBvPm/b/sUcxdIrW8mnUPwgiQ5pXJolk8SP/kTfFlcLkZyRPLtNk
+	 2b11yuc7KGvMw==
+Message-ID: <sashiko-outbox-256068@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 4/6] arm64: dts: qcom: glymur-crd: Add PM8010 camera
+ PMIC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nihal Kumar Gupta" <nihal.gupta@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208-glymur_camss_dts-v3-4-29cfeb218683@oss.qualcomm.com>
+References: <20261208-glymur_camss_dts-v3-0-29cfeb218683@oss.qualcomm.com>
+ <20261208-glymur_camss_dts-v3-4-29cfeb218683@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,91 +61,88 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZRAP278MB0495:EE_|ZR0P278MB0058:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2c3c1dfa-58c1-491b-e119-08df550c8a1f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|10067099003|56012099006|261009223027099003|261102123227099003|261021123027099003|261021121427099003|261022075727099003|261026121527099003|18002099003|22082099003|4143699003|6133799003
-X-Microsoft-Antispam-Message-Info: o1oSE+MVOBruAzfBz1WpT4PXjhdCKhAuSmjUGxtzi1un3LZiyBgY607yPL1igE+b4OnABkMpzRE8c0PiLGNeJB/58c+SFFCyykttC6hUBjPqo2Hne8oV0LsE7dlx6FoGHYFlXJRn+SCFHylkykXK5hO+hgo69phipXQOUuWr8glr862c98+doTGXx9YtgjmS0KBnVhz7nTe3u34YGygW1rw9EPlAhqYSz28bFlrwIwZddLxu3uWwYEpB9J8w8xeWib4IwO8pPmBDt/66ewu2fGlVrtLNJ5cNCfxxWXkluA+vs7DRMcUd5hoq3AqwnTTtyP2asqLZ9haLi9O9Ga1vTqqz7LoHZDzqsCmC4Gts4fuIuBedgLgbWRE8NETKuZO+P71DPP20Snhgm4zEKnEN07DoQXxTtjP2buqJWg9qsG4i7eB2sCIqk7mA/oRx81K2G0hzt1spw2ANY580+oKmyt/dNtMDxQn/A699pRMV5WpT7EHdLNkarNag2UT8LmTZRptznAXYkXvbWXH7rEYZE1JfUoQgV2UdxFP6n5S1ROwOqECpEkBfozVrYkIrefDfOi4BW/a7elBb40ouxFJSDlHNC3IT1lKCCzvMlnyHXIahxbCNHkgNmIdPbPiPuP9N
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(10067099003)(56012099006)(261009223027099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022075727099003)(261026121527099003)(18002099003)(22082099003)(4143699003)(6133799003);DIR:OUT;SFP:1102
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?az4xnIySdi1BblhhNJCPiCi4+6rpd8D3oRx9cwxOIyTAsuIXEe0LXXMln0Ah?=
- =?us-ascii?Q?PhsFxcO+XbdByRtiNHSVG57bpk/gcC9qClSLUvZEokN/BMdcOSKiRgKdkC5m?=
- =?us-ascii?Q?aqlR3GvdArgUKblCzTWfYVdd+f1DAnHlOuOKzvVLdXi4evVpdi4EEGVS1Fij?=
- =?us-ascii?Q?uMzuuGIDPBWwgs0GXC4d241/Bd0d59uYOjul/6KdOagG5cyzZKg2BLH5GJra?=
- =?us-ascii?Q?st7qiT+962pQyaKgoJiHPnSCK1lJCfQ7HYwGRBSIeFSWSBn5/D1sbfgdcVIk?=
- =?us-ascii?Q?nGsuczkKLS/uwFsGts9n2U3YWBJirLrZjqAqxBYXE1131BWLD1AcEqTdD5nY?=
- =?us-ascii?Q?exkCJ+e7mCKBhxJQtdHDSQWq3F8MU1DszD0c5fpmg/AgvN7as6slzstl0arT?=
- =?us-ascii?Q?KYiapbAY4FSiEjvDSfHBGW5Q0QwMRHkpBzxzQTbHHiSPhqPL5kyk84vOAvMF?=
- =?us-ascii?Q?bXb+uP2EpjKniTQeGx8X+90xSMwKQOqF+ULxIwScCRBili8SCZ/y4oejWtx/?=
- =?us-ascii?Q?YltVWHPGBp6IRsNP2t68pAil9JaULD96h8jY6FZWTIQ7Po5+qp45HnJtjvfg?=
- =?us-ascii?Q?4Ov3V2wOQecE3Yuu6EuKjO6SI0iCT5dUONOXMcSx0KxnUZDuYwK23MFOrlsN?=
- =?us-ascii?Q?FONEfZ0QzBR6l1OeNpYChFRh/kIsglT5MbmfJ8uRwkJfN12LejyjLgVj8c26?=
- =?us-ascii?Q?Bpvlgmm+C9npc3HyVmK2OZpUY3Knr9/XDdUeIRgt9Dxwl7AnFF0SVgIdeBeF?=
- =?us-ascii?Q?jaIjpeBMpcFLA4rhiALtOACaZ/wBBKIIhnct3UXDXfiN2B+I4udLhe1m03BL?=
- =?us-ascii?Q?Fvp5vSao0pDuRn8Ti9cFn/Cr7kK+b9uulYO60P2IRNttLLzRBEh5horVjGAF?=
- =?us-ascii?Q?8j4uzL2e5Yxk/qCAB4cWAz3eDGy/JSKqyQfAUb+1ma8sQumV8kXefDuuPMjS?=
- =?us-ascii?Q?kh1rAKacKhR9HW+Sp/Kgb17UzzQ5fqYQH1rSRYcJFwD2iq0SVYOzdnsrbJ7R?=
- =?us-ascii?Q?PKzHuTeT5WPkbKa1mo9U6KfnBnXy+xLIOQ2SvSrYV5pMyT3mWXOdYVolCJPu?=
- =?us-ascii?Q?eTcr0w3KQ3DsAW4FJiT9HgSnI+cLlPgjQ2YyxFvIi9KpP7WCaoGMId11WCuA?=
- =?us-ascii?Q?wyu44z1BcZisL5tpkWJIcFZvxySv0/XEyDYgcmkfIOtqsBL6cP9YmakbE6pA?=
- =?us-ascii?Q?xjhNyWq2AGgtuVm+K4OWSUyRBWUoDM/2IsNFv8Qffvsrkegth84xNEinVm6x?=
- =?us-ascii?Q?kPci72PquarzecWLzcJJHIhmwUEH56mZjbY6Wgjhp87Yq85kh1lTbo5NdH41?=
- =?us-ascii?Q?JyN3r64xtWykSBcBpI2mw1BiHp8vOZC0Z6sXxUpeAg7+7lc129QlVvIKbDCO?=
- =?us-ascii?Q?dN60mowMCZTtaM3V5V6kZq2r2AloBdKFvpr9UfgQa8jEo9Hs8iDe/14Fcp8j?=
- =?us-ascii?Q?RTVAIluWkOm9dg5IGwQc+rSpYtYXBoGvWmjwebtnFpEyUEqHi7ov1+gxnbQh?=
- =?us-ascii?Q?OrcADl72i9TfYc+cfWt3UXKdvVwiw00BllgUkWleb8IxXcQyUrV+tQuRn1Up?=
- =?us-ascii?Q?YSxgzYkjHU70OU54u2SCis5xhcd4Y3AgRGbJg8x1j3jYGSTw01BSWc9Kmm2G?=
- =?us-ascii?Q?jzCnQ4EVlRUNc75AlVeeFE53HvvoMxyeLpZrRtH7MwO8XpXgrJOVNY/PWyFu?=
- =?us-ascii?Q?Zrpw1VjgA7ALj8eonBBTE59eXfBgvIPHi+YWI6za3nFxRk4RXvMOwxVyXTDT?=
- =?us-ascii?Q?3/HUdsZg8q0FsdweA6KEUsxdLMG9KlI=3D?=
-X-Exchange-RoutingPolicyChecked: VKx2pJJPcLE6ZKIau6hXwxE6Fs8lUPlj47RNpt9Atc0PKsZdM23GTqvwMBPhy1WFO/QV86MzAJp82ThMBoF0qJ7eypZ+qGpbpIjhxitgGT/uGmqUGN7b1ZMG+95tbvaYhLlYYh3FVJm73zd8+n1QCfewDn0Xf23fSFLramPIGrAxLuFbKrZO0lQA3gbo4/B8a/g4gRkA9dudeIUJrEc13Ho4em633j9TZzqeN1AG71N0iyn91GJDVK45x1Cn0F0EymnTBmYCeFKSRuBvwcJk43jOLVyacjyk3w8/wJM1P5JwuswjyFrQXNHr39eZoxdOkT0dYhtfT6iOHvsA+dYVGg==
-X-OriginatorOrg: toradex.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2c3c1dfa-58c1-491b-e119-08df550c8a1f
-X-MS-Exchange-CrossTenant-AuthSource: ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 09:20:45.6284
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: d9995866-0d9b-4251-8315-093f062abab4
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yyXpfCnJqHwFIsNITHEYMoVWUd7Ttf1H6kJExTrUptss8gii+1jmQTGfXYCffwfUg04+svsThwlFFDYX+tmS+/VMktY521IOvniIwiH6ATQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR0P278MB0058
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: Fxc4BBGyem7-jrkmtQCO04QKxKxCxfjNiKtzmF4LRw8_1796721662
-X-Mimecast-Originator: toradex.com
-Content-Type: text/plain; charset=WINDOWS-1252
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 09:21:35 +0000
 
-Hello,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] arm64: dts: qcom: undocumented qcom,pm8010-i2c compatible has
+  no driver
+- [Medium] arm64: dts: qcom: wrong PM8010 L1P/L2P voltage and omitted v2
+  review fixes
+- [Low] arm64: dts: qcom: pmic@8 placed out of unit-address order under
+  i2c5
+--
 
-On Tue, Dec 08, 2026 at 10:18:19AM +0100, Alexander Stein wrote:
-> From: Markus Niebel <Markus.Niebel@ew.tq-group.com>
->=20
-> While there is no requirement for a delay between
-> power on and reset the reset pulse shall be at least 5 usec per RM
-> if handled after powering up. Increase the reset-us time to
-> 10 usec.
->=20
-> The value is documented in the RM for both types:
->=20
-> https://ww1.microchip.com/downloads/en/DeviceDoc/USB5744-Data-Sheet-DS000=
-01855G.pdf
-> Section 10.6.3 RESET AND CONFIGURATION STRAP TIMING
-> https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDoc=
-uments/DataSheets/USB5734-Data-Sheet-DS00001854H.pdf
-> Section 10.6.3 RESET AND CONFIGURATION STRAP TIMING
->=20
-> Fixes: 6972b38ca052 ("usb: misc: onboard-hub: add support for Microchip U=
-SB5744")
->=20
+commit dbab30ed2712ffa67f6b1d7854292cc598d3eec4
+Author: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 
-No empty line in-betweens the tags.
+arm64: dts: qcom: glymur-crd: Add PM8010 camera PMIC
 
-> Signed-off-by: Markus Niebel <Markus.Niebel@ew.tq-group.com>
-> Signed-off-by: Alexander Stein <alexander.stein@ew.tq-group.com>
+This commit adds the PM8010 camera PMIC node with seven LDO regulators
+and a reset pin pinctrl state to glymur-crd.dtsi.
 
-Francesco
+> diff --git a/arch/arm64/boot/dts/qcom/glymur-crd.dtsi b/arch/arm64/boot/d=
+ts/qcom/glymur-crd.dtsi
+> index cdc24b273877e..9df4fba130e75 100644
+> --- a/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
+> @@ -565,6 +565,72 @@ ptn3222_1: redriver@47 {
+> =20
+>  		#phy-cells =3D <0>;
+>  	};
+> +
+> +	pm8010: pmic@8 {
+> +		compatible =3D "qcom,pm8010-i2c";
+> +		reg =3D <0x8>;
 
+[Severity: High]
+Does "qcom,pm8010-i2c" have a Devicetree binding or matching driver in
+the tree?
+
+No schema or driver matches this compatible, so dtbs_check fails on
+boards including glymur-crd.dtsi and pm8010 never probes, leaving its
+seven LDO regulators unavailable to camera consumers such as ov08x40.
+
+[Severity: Low]
+Should pmic@8 (reg =3D <0x8>) be placed before redriver@43 and redriver@47
+under &i2c5?  Documentation/devicetree/bindings/dts-coding-style.rst
+requires child nodes with unit addresses to be ordered in ascending
+unit-address order.
+
+[ ... ]
+
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&pm8010_default>;
+
+[ ... ]
+
+> +		regulators {
+> +			vreg_l1p: ldo1 {
+> +				regulator-name =3D "vreg_l1p";
+> +				regulator-min-microvolt =3D <1200000>;
+> +				regulator-max-microvolt =3D <1200000>;
+> +			};
+> +
+> +			vreg_l2p: ldo2 {
+> +				regulator-name =3D "vreg_l2p";
+> +				regulator-min-microvolt =3D <1200000>;
+> +				regulator-max-microvolt =3D <1200000>;
+> +			};
+
+[Severity: Medium]
+As reported by Konrad Dybcio on v2 [1], should vreg_l1p and vreg_l2p be
+set to 1104000 uV instead of 1200000 uV?  Keeping both min and max at
+1200000 uV causes the regulator core to apply +96 mV overvoltage onto
+those camera rails once pm8010 probes.
+
+Two other v2 review items also remain unaddressed: pinctrl-0 should come
+before pinctrl-names to match the other nodes in glymur-crd.dtsi, and the
+single-pin reset-n-pins wrapper under pm8010_default should be dropped so
+its properties sit directly in pm8010_default.
+
+[1] https://lore.kernel.org/r/f9de345f-ae9a-450c-bd49-3598fcfe3137@oss.qual=
+comm.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-glymur_cam=
+ss_dts-v3-0-29cfeb218683@oss.qualcomm.com?part=3D4
