@@ -1,49 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746318;
-	b=oegNNKWHe2CeMXRybccu4bv+F43p4cEZZefcI+P2wIbqxikmCiDg5W6oJIc4mHPyYbWe
-	 59WlnGCTJHFR7Xzz7KO0sCmhQ9ziYXxBjtiPnBhxoTpLihxeeCraQdeWxUm7Uc5w8ZF+m
-	 s/i2rCOl2KVRVH2IqsWql0NuJW/Zuc/yhWp9Zo9yyw4Dj0hb2vlb5oizAfDQzs5UHNBLq
-	 xxCL5qfZxckI5z4maiCEWTnUJeaXgO+kSiheH3+tCa7ahrD8KAu+zRwCutFX0U2N7LQpC
-	 AojCm9DekVtNHTBmzdvMThVUntyticx+QX9rhL+1fJf8fuubmzrZQIsRdHpm0lRzpIg==
+	t=1796746410;
+	b=D6fIG02jjpCD6pdme6tcfyKlX8nxPPHUHudTmqkfEhFd2Mi27j6ofsjnf4PekmaEIfTB
+	 Iv/mQFYz6ICvozwCowy5q8kpK7P2L9ZAo4EbuO0nQuyBY/LI1MuOaKLGtjeb7X94AenTG
+	 7hSzJ1T9e91csvBhDaC1szJn0La3U5cCddu9BGZPgMnAm/b3acq5r7GQCBv8GRKKpqS+R
+	 quNLTIeEi1fLoE3V6fObtM1JdWDwGen7MT2p4Kz9yoyHm6IMb7H2xus0MZftHm9jI4OeZ
+	 ay+WEv+DG4drqTIRfNDs9cT87G2kOpQ7ppEJmQXjnkMMh5OmT4HeEwBP0hE8IFhB2uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746318;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=3AVshb/as4/Owci9KIAyrWIfC/LSuXklFBPvmnUf0Y4=;
-	b=FYQcjAO4aStZH8FbzxBsYf1M6S4DZcxQys8dvSgzVo2t0ZSsJuu3h71F/YcpTikirE3h
-	 69JAOiswV9y4SVcNxblvZz+mXrFkKsnlZfASNWTXBJ+aVSRcsPQ9OGhEQZCxFoavY3CZp
-	 OfvLXaPy4wQipRqAYpyRt7a5xRpaTxb2L7/8kgNm2qGjqknzzqRLBEADJNoVYvFBHCQVf
-	 72KfP1DpM+IduGYi/3/Q0OWElL5TFSMxaEy+hu5WMZdWI+DoFy4Rzn2GN98AvkSMs3hUk
-	 Ez5xR7DrD1oQlYmKM0Q/wfgGGZExdSLFt6ZO3OX2g8DTY1hZ3q+91sCKUqdl07i0bEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746410;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=me4MlKXVCsD7Cq37DZEAm+7mHjrWBmgxtXkqSnT8ceI=;
+	b=WR4A9CTcb7hqTvWZ/RFllLSuAblvidTHhgXsWBytc69kwCCt+yr5BiJARsDz72E0YEJF
+	 bCQ7AVfE/3yurKUPgWB5p7Q7cuMlt0iSAv0+rxl4U+h+1LZ0X34XPRR7j0J//lfITR4yk
+	 GQP1I4JYJG1addS+W8IxOBlL5k3J/2XCazpej+dvcD0Bx6moxxY0wo3ab0YCi4ipOKL+p
+	 vagT6aI/0UoeHy4OqbUP87NXS3Ii0XZ3bHG95xp5hecZjzWIqyy/P/KD9vX/j0CDXVsDU
+	 hf2mWyNcus9LNRbPgWLzy2Rb9dAHhCAI0q0Fniuj5tsqCm0rZwNaI1bTJZr+tUzhgVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oWRfPALu;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C325A606A33F;
-	Tue,  8 Dec 2026 16:11:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C325A606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsI7Ok3D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99642606A31D;
+	Tue,  8 Dec 2026 16:13:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oWRfPALu
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3F9181476;
-	Tue,  8 Dec 2026 08:11:49 -0800 (PST)
-Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C92A13F86F;
-	Tue,  8 Dec 2026 08:11:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796746312; bh=O93JQ0+gh5jY/8vfQFPP7IYsV1uWS1r+bpIMpToEH2I=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=oWRfPALuT/YnhpHqY3Sb37RoU4B+EbdtMaDFYnExsPzzV5MyThiissztmHi0XGcKG
-	 61/5DXLeEWluhfC2LQ1auDM6L7gPoU1NGTi4FUXzFN/FIlb365aAbQTVzuuLASiwIj
-	 So1iCSee6GRtG+nV0lBTfgEEuKxMJKj6hXsJL7HY=
-Message-ID: <fca7f532-4792-4f06-891a-89bf6d7745b3@arm.com>
-Date: Tue, 8 Dec 2026 17:11:46 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsI7Ok3D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 052F91F0092B;
+	Tue,  8 Dec 2026 16:13:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796746410;
+	bh=me4MlKXVCsD7Cq37DZEAm+7mHjrWBmgxtXkqSnT8ceI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DsI7Ok3Dpt75Qsps32Cwmkx4H1GkjPoS3Sw8eF0C7pFu9/b/7z5dPDmi6RWNKuwVQ
+	 SECy7ZCl4RQt2uPMly9bpMQzRGmoh5wUFYLLI76DbNS3Fs+sHn9t7+/V2cFmVOE7Fm
+	 VyVpyaY+naGApGwVDAmQUS0J/pp8xbeiAo3A4HpsGKN/GUsIeMLCVl8fBEHprQEe8i
+	 e0jBGPqQj8QS3ZFObc+ziVqV5eS+Ne5Uu6tuScLqtwUzyOlLUiPdDSI5LTLuDsSOVc
+	 2bvXKwnR3OM3vvgj48e0UHluIdQxvJiJVcgUJ8xijn0JE01+gMI2p+2qVdR8EEL1hT
+	 pHUsQV6qk49Rw==
+Date: Tue, 8 Dec 2026 10:13:28 -0600
+From: Rob Herring <robh@kernel.org>
+To: Riccardo Mereu <r.mereu.kernel@arduino.cc>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Xin Ji <xji@analogixsemi.com>,
+	linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Riccardo Mereu <r.mereu@arduino.cc>
+Subject: Re: [PATCH 4/6] dt-bindings: display: bridge: analogix,anx7625: add
+ #sound-dai-cells
+Message-ID: <20261208161328.GA444086-robh@kernel.org>
+References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+ <20261201131212.161224-5-r.mereu.kernel@arduino.cc>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,62 +70,66 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC support
-To: Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev, linux-sunxi@lists.linux.dev,
- Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>,
- Jerome Brunet <jbrunet@baylibre.com>, Hans de Goede <hansg@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>
-References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
- <b3bdec98-95ab-47cb-a42a-c9850c41be81@arm.com>
- <3b034607-4710-466f-8d38-de4c9068cfd1@sirena.org.uk>
- <5467354b-4403-4b60-bb8d-024dda9a5ece@arm.com>
- <2f6d2498-4b02-4d13-8d72-50af4db75f9f@sirena.org.uk>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <2f6d2498-4b02-4d13-8d72-50af4db75f9f@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201131212.161224-5-r.mereu.kernel@arduino.cc>
 
-Hi,
-
-On 12/8/26 15:49, Mark Brown wrote:
-> On Tue, Dec 08, 2026 at 03:36:37PM +0100, Andre Przywara wrote:
->> On 12/7/26 17:41, Mark Brown wrote:
+On Tue, Dec 01, 2026 at 02:12:07PM +0100, Riccardo Mereu wrote:
+> From: Riccardo Mereu <r.mereu@arduino.cc>
 > 
->>> It's a MFD series.
+> The ANX7625 driver registers an hdmi-codec device when
+> analogix,audio-enable is set, so boards wire the bridge into a sound
+> card as a DAI provider. The binding does not allow #sound-dai-cells,
+> and with additionalProperties: false any DT doing this fails
+> dtbs_check.
 > 
->> So you mean it's purely Lee's decision then?
+> Allow #sound-dai-cells with a value of 1. The cell selects the
+> hdmi-codec DAI; 0 is the I2S input, the only one the driver exposes
+> today. This matches other hdmi-codec bridges such as lontium,lt9611.
 > 
-> The first four out of five patches are MFD patches so we need him to do
-> something with them.  Jerome only posted these on 27th November, just
-> over a week ago, so we're well within the usual responsiveness levels
-> for MFD here.
-
-Fair enough, I was just worried that we miss the merge window with this 
-and the DT patches, which would be a shame, because I think everything 
-looks ready. Lee was already happy with v8, and was asking for a 
-"rebased resend", so I was hoping this would go quicker.
-
->> Would it be fine if Chen-Yu takes just the binding patch from this series
->> through the sunxi tree, so that he can merge the DTs already? Or would that
->> create more headaches because that might collide at some point?
+> Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
+> ---
+>  .../devicetree/bindings/display/bridge/analogix,anx7625.yaml  | 4 ++++
+>  1 file changed, 4 insertions(+)
 > 
-> The binding patch is also a MFD patch so I'd expect if it's going to
-> conflict with anything it'll be other changes in the MFD tree, and that
-> does absolutely nothing to get the regulator patch applied since that
-> has a build dependency on the MFD code changes.
+> diff --git a/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml b/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml
+> index 6ad466952c02..e9eff7b43806 100644
+> --- a/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml
+> +++ b/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml
+> @@ -21,6 +21,9 @@ properties:
+>    reg:
+>      maxItems: 1
+>  
+> +  "#sound-dai-cells":
+> +    const: 1
+> +
+>    interrupts:
+>      description: used for interrupt pin B8.
+>      maxItems: 1
+> @@ -226,6 +229,7 @@ examples:
+>              vdd10-supply = <&pp1000_mipibrdg>;
+>              vdd18-supply = <&pp1800_mipibrdg>;
+>              vdd33-supply = <&pp3300_mipibrdg>;
+> +            #sound-dai-cells = <1>;
+>              analogix,audio-enable;
+>              analogix,lane0-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
+>              analogix,lane1-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
+> -- 
+> 2.56.1
+> 
+> 
+> -- 
+> 
+> 
+> 
+> 
+> 
+> Privacy and Confidentiality Notice: This email and all attachments are 
+> confidential and for the designated recipient(s) only. They may also be 
+> privileged. If you are not the intended recipient or among the intended 
+> recipients, you may not use, read, retransmit, disseminate, store/copy the 
+> information in any medium or take any action in reliance upon it. Please 
+> notify the sender that you have received it in error and immediately delete 
+> the entire communication, including any attachments.
 
-Yes, I am well aware that this wouldn't help with the regulator code and 
-thus the functionality of the platform in mainline, but keeping the DTs 
-out of tree for now creates a lot of prerequisites for future patches 
-(and there are already a lot, blame AI), which is getting somewhat 
-painful. Extending this state for another whole cycle doesn't sound very 
-tempting.
-
-Cheers,
-Andre
+Deleted.
