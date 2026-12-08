@@ -1,56 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740873;
-	b=dqUBmqYpnFJ+keu5u74t6nZ7+ppwodpK6IfnrjP7Kbu/25uouCAHGXyidiOPBuDsSz3O
-	 xvQ1G8lT33dD0y2mNSsnOjBFase27az/ubbPlskKKpxUlAp9FZoxA2TEzdOg+geeyiGJB
-	 YTkmAQeHcEWOVuCGorkcvTowyNzeX5WsNRDdEvI7Ko9jcTRPoUAF99H+GRqOXo0az8KRl
-	 +7AaqHtRRTxEf7yPvd+NtdQ4CYKaNPZ9IJVfG7N7Xml57p64to66jTQTZmZ087ph4laP+
-	 pQBGqm+WMj95sYFL6fA3RR80Y3yggpGu3OusdKrYDMHH+psj7tZvHPPuxvV8wNKHPjA==
+	t=1796740976;
+	b=QQP9BtnGJp9DyVpMaDWADAzjnC7dnAJ7x8oFHgs38v1wg26HUqwM4/er0nUfRn6Lij7U
+	 irLNvncwd3VVBdX0AH7OeKo6IeWIXBJFvTIQQt5qzQ1Ok//VbRSe4CRJTUjLWS/z/0fhR
+	 kXciI1DwGzhlqqxz3VeAPaA1GAbem4PIVI3UXfl9d0/yrWvV9mxvwxyXoA+MBIrZPzZej
+	 rntCPF2MFI01FpX/Ofq1t7vAuIaNcDC8jWMbf8wUr7KvCXcsJKtNxp9yGY8WE9GKKOn0R
+	 zxex9A9fRmkrD2dqdi4/EcYN0U0qq1kDefT27YSIdoZ59t52rnkEFI87RDqlF/6dWtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740873;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=D3U0QhriQU0cU98wFbm1ASaewbry3ts47U32lFh/In4=;
-	b=d4N11bCkC67v+5blmR5MVSntaXgza7pNM17+GkbCXwbPGPjQ4mjKBkiIs81YsT+wAIDr
-	 YoPJcLqjIuOAV+LONXAnloLQdcWnacRCxka/6vMM08eytPq0xgWDUKXDfxxBImP4t3BpO
-	 Asvq8ss/ziSqUGKTtYnr5eI9vHELZNF5KfI0++l6M4on5vQEQHbXouNcxHdh4xOPRD+/z
-	 80TtrIKuNklnxbnSgZhywPrQ+BPHKtfIC4cuQ9tB7nQtfTWnNCaBxw7cOmsdc3nczLix/
-	 lHVR7Iu5HmbT+uAmZX8cTPEQ0Hf/2Mdd+U9vrIK1l1rinPxIBbFVhZ8zg3JVMtenZzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740976;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=2GZCQpFakJcajN3xeKcQugfPDfOAmw0zxlpUKXR3k30=;
+	b=k0eh2WMfnrrQadlDN2KqVRQDLZ/gj/GZ7mZoF5BPaI6hctnmkSOaP7oIctzsdoZSHoi7
+	 Kn+ax0XE4wlIpqEbrvgtAEXEJrvD4JABV9Ijz1VwO5/W3wTIyMXk158EC0BFkreDfmr+B
+	 rjaS2p3W9a4jT9ktFdAKB9goL5NoRJFA5mfJq08eFcz2v3IGHR84ScRIMQXzwzt4d/oYg
+	 G78yns6LhSgEKXn4Cl43lyDxeLhLZvqH44BYeCF9GK5aMS7Qla9LsYS64eW4glZ5SUhLE
+	 eIigoC+N4WjKV9iyZeKu6wGEsdXxTDVfJPEDg8Hi4nDgU+37clyJaaqsgEXmFdSgqEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Cx/MVVZb";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pi5ovCFj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UjnCSw9T;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D325606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 14:41:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 455C4606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 14:42:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 455C4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cx/MVVZb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E63A61F0092B;
-	Tue,  8 Dec 2026 14:41:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740873;
-	bh=D3U0QhriQU0cU98wFbm1ASaewbry3ts47U32lFh/In4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Cx/MVVZb++SXani9Ei6l8HAgDUyoRR6OadqOvaCzhwntbmLYE6YpOMSgApaQV3zRM
-	 U+rpGI+VwR/Dcvltm8bJkvDDt7bqCaj4IC04kp1CN23DUsFMPePSGIYY2embXsdYzb
-	 4CwC/xdl1qcNHIf0ZcF1GoCM0N18tGgDhl71ExJRVxIrjHLT4GKESm/Qkys5/nCiNL
-	 AwqbDjchlPk+Si1Qh/27ZOD64i55dOz3z3+p0PQF6vtS5tZLc1uQfjh0ASD05VC0HV
-	 KDi2A4ik8ci3BYXYFgh7oruZNhrJs/eekR9iKMd/m+yp0ioRMsjPa7F5QfTH+ANQFY
-	 9ykazV4bpolpw==
-Message-ID: <sashiko-outbox-256772@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: sm8250: make the ADSP remote heap
- no-map
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vladislav Poplavskiy" <vladislav.poplavskiy2004@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <6b18147a.0b417f4e.2cb6bc.e17f@mx.google.com>
-References: <6b18147a.0b417f4e.2cb6bc.e17f@mx.google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pi5ovCFj;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UjnCSw9T
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8DB4Wm884381
+	for <devicetree@vger.kernel.org>; Tue, 8 Dec 2026 14:42:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	2GZCQpFakJcajN3xeKcQugfPDfOAmw0zxlpUKXR3k30=; b=pi5ovCFjUsHQVLJ1
+	lNuzuOMlV1KSN0dA2usWUkTS8Ygs+PKrJ2JVJKTTU4TYvVF5kEpmFEWQAQrJbat3
+	NBegCDkz7sVRHJ2cOtYp7aplQ97rWntPt8/GWbVHrrS5p/3MvKmsp3Ix0Mr5Gcbn
+	SA9q14wFPRN4/i5yqjvLWts4QPX9tvewUmZ79U93fswFoAQmR/DC9G6dwCvKM1xt
+	TCX1DGV1f4tbnJvwpR7QTNuFhhsdSPW9m5QoWkSxBatrRy7Effi4Vi6IAhr0hfpi
+	C49r2a5+Lg6Ww1B9qMHqXQc+3qhnEhG7+4SZ1Vpxll5+KlSJJKmJsrPj+a5N9mU2
+	TfDdsQ==
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee7yha3c-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 14:42:55 +0000 (GMT)
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-9210ad74fdeso423186d6.0
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 06:42:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796740974; x=1797345774; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2GZCQpFakJcajN3xeKcQugfPDfOAmw0zxlpUKXR3k30=;
+        b=UjnCSw9TEVUHXyvVlP7Ogboj7GfvMCNZ9eWVKeIwn4GpvcBLD7Ztu+i4kv+wC++oeL
+         /7f6qqOWnbq8N/WcI/UubBcXrUdB71/i7bUMTiA2wgkzfQ38qjqlNQGuLVeKbmql+5G/
+         TYLIqVvbBQGrua2lKrcXiQn/Dm8gTP5Cl6zPrnoTu3LZaqgdD9gYHFGm9DH5k0eimwcL
+         4qdEv0OWpSNEoElXRcn95hS9gFSmezfwIAFB9t/ugIuldpqMW33dK/+Z7WGd/GUAGaV0
+         SpZDM8QeUs+BrtAMzVRGaCgG/EeuXODM7J/x9qMN9xE9leHGKa5DeG21AH+QYjQg9Su8
+         V+YQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796740974; x=1797345774;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2GZCQpFakJcajN3xeKcQugfPDfOAmw0zxlpUKXR3k30=;
+        b=YTBorVKV3T5v7sXpD6VXhi2UROdVPvdI6gtrPGIDMmhlDsr0ZZ5I+OvX/9gGyKHPhM
+         uuHpWG7u+bvbbLWSrhpLSsgVpydYXyvCY+hJ8Qo+nxKSOh5rrsYOCr1sbGzWLeQs/hWK
+         vE5iu4o7HHTQg/O0JHHZOyVSJaKLB30B7XwXNF9n1b0D/mIXoOyIBA8U9S54sy80++9c
+         f2TzljsAkInNhl59kBicC7oukYKLC+UsAnstFG4OQCnUiQk/9JMCeqasBs2DACuqsPm/
+         bszyIio/WfNJ2+uPFqZLj0npdyZxlTKHaFy9PmyoFMNZm+A8+OCeHTnXctlPqmkHu9q/
+         7mbQ==
+X-Forwarded-Encrypted: i=1; AL+hErFVlfmB+6ovUEN7lnm3wQ93p4f993PA4MiAMusFeLNR2DaLcrFj2GbHW7aSGU8vQYZvay3iabX+TUxN@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Kf/hB8XTmRH6o/HzMYgfH1fEuyhWWq7HnmJtMZd0ECFniEIT5
+	LXEDG7Xj3j/hYQwqp6z+bYf+B26OgWAcbIujBywIav87XRdaSKarZnnqEmwso90kPDu1PUxlhc8
+	MlWWj+tZsAYoC+HcBJKET0YCGEyarrgl2mJGFJH9B5GsqTSHmbVFO44DJm3rx45mu7IJ8dh3B
+X-Gm-Gg: AZFdTZcRNB4U8CH15KBpPHiTgtqO0dQ6HzOIGPe9yPhRZw3lt/PukXet1frhEjtWed9
+	jxR2gh6hlNX/mj9HP2Qtlijgk8mmTC1BelvbTjWBtd8MIO9GBz8Cl4tGV9rYVXpUTiMBD4Vd0Js
+	SzFyvTqU8rIrKH405noM0NjW+iTrUg/Y4ZAiRZnwWjSKDhnzx9mDLY7duVEw52jyiH1TTveODBw
+	q3J+4TnCUdGGheiH9AI8ruaLP/wpTJjGxpU+Wb6KrplGvIRyl6dkoEK2W+ZjWHdeGcVyVJV1VOh
+	os577cap97/ksB+c1rFFyubTYs7roJm08NeiAWy6rtc++j7XjCJ2aUJ+DMjCgTlObw15FkCjzI9
+	W3pPB9X2DctdKurDt9bF60VwFXewuFWOVcknJk57MPg4sNX6ewVOxnf2RkktuYhqVluTDhWDsG5
+	F4QI8SHT2EPFgWyTTXepp8E5eoM792zq1zhisXt2nvC5cJb3p9Us1XC2/tCi1BoQ==
+X-Received: by 2002:a05:620a:4889:b0:93c:a191:88fe with SMTP id af79cd13be357-94a82690380mr1944583985a.8.1796740974194;
+        Tue, 08 Dec 2026 06:42:54 -0800 (PST)
+X-Received: by 2002:a05:6122:431a:b0:5e9:731b:84f3 with SMTP id 71dfb90a1353d-5f01cfae391mr11411232e0c.12.1796740590599;
+        Tue, 08 Dec 2026 06:36:30 -0800 (PST)
+Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b07dsm30975287f8f.30.2026.12.08.06.36.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 06:36:28 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+To: Bartosz Golaszewski <brgl@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Linus Walleij <linusw@kernel.org>,
+        Julius Bairaktaris <julius@bairaktaris.de>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: pinctrl: qcom,ipq6018: correct the function list
+Date: Tue,  8 Dec 2026 15:36:27 +0100
+Message-ID: <179674058505.49565.12927739842944283045.b4-ty@oss.qualcomm.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261129175957.2591505-1-julius@bairaktaris.de>
+References: <20261129175957.2591505-1-julius@bairaktaris.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,99 +129,54 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 14:41:12 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1MSBTYWx0ZWRfX3SNuYkyVSkgX
+ enq5luGXZYrRw7We/38MEPMemohGtyKVkrFHdfvle+Ahp1NZbrxYnSljb19GvwuNPaYfZRnYqaW
+ yEqxkuZT0sRWBTCK8kA1SnZHjuaSzS3GknUCnMn0asJqpKBSYOduau6ZIVYwWuG9VyRDYlDZkKY
+ Ui4TVwkLfH9pbeqoE3H5sWsG3O3DIA0e4F+30YRwxxkLwbv2r23i4zjV7XgzjVCYU6AoJhQNP3o
+ yue23AvpjjZNecoDnTAYDljcjSExJOa7Of/8yEQhlRNpU3h2B3HWwBihMvfgj0Q3icgFDFvzdBe
+ lUkEriEa2QCHVFeIgDX6sPIlXbSVJkfgC1MxA7GTlipLxPqylV7c37FuA6q746ySewQqmT41wSN
+ gpnE9UR3a8f17CpcjjowUocat2g9hYYgXz47U8zp76pA6X2oybLLZAZ/v28+uuupRhHHDMWl+zb
+ fRTTZMk4KSu+1JmhfXQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1MSBTYWx0ZWRfX2Ui/I/TruiO3
+ Q7k8K6WS9gtncIrz1QBmJ5RUXBpaVDrNtamehWeKIkeVtUFhRBzmVYpXjBCXaDn9QyK+JK2qMgX
+ zuw5dmKmx80MEqX0xwzpzTMj5zt2UU0=
+X-Proofpoint-GUID: U5xbeoTuHCjsAUetgp8hm3PBylPvZoSY
+X-Proofpoint-ORIG-GUID: U5xbeoTuHCjsAUetgp8hm3PBylPvZoSY
+X-Authority-Analysis: v=2.4 cv=OdcNnRTY c=1 sm=1 tr=0 ts=6b18176f cx=c_pps
+ a=wEM5vcRIz55oU/E2lInRtA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=RKUSohFmc1ruLMJGSaIA:9 a=QEXdDO2ut3YA:10
+ a=OIgjcC2v60KrkQgK7BGD:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 bulkscore=0 malwarescore=0 priorityscore=1501 suspectscore=0
+ adultscore=0 spamscore=0 impostorscore=0 lowpriorityscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080051
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: sm8250: no-map remote heap breaks DT ABI
-  and binding
-- [Low] arm64: dts: qcom: sm8250: Fixes tag cites 531ce288b6dd instead
-  of 9e47ad9c562e
---
 
-commit 49c1e3fb01f040ed9dc73a736087d25c49a041ae
-Author: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+On Sun, 29 Nov 2026 18:59:57 +0100, Julius Bairaktaris wrote:
+> The function enum of the IPQ6018 TLMM does not match the functions of
+> pinctrl-ipq6018.c, which have not changed since the driver was added.
+> 83 of the driver's 122 functions are missing, among them mdc, mdio, the
+> pwm, mac, pcie0 and audio functions and blsp3_uart to blsp5_uart, the
+> eight qdss_cti_trig_* functions are spelled qdss_ctitrig_*, and 91 of
+> the listed names, such as cam_mclk0 and gsm0_tx0, are not functions of
+> the driver. A board that muxes its MDIO, PWM or PCIe wake pins fails
+> dtbs_check although the driver accepts the node.
+> 
+> [...]
 
-> arm64: dts: qcom: sm8250: make the ADSP remote heap no-map
->
-> The ADSP FastRPC remote heap is described as a reusable shared-dma-pool,
-> but fastrpc_rpmsg_probe() hands the whole region to the DSP VMs
-> (qcom,vmids =3D LPASS, ADSP_HEAP) with qcom_scm_assign_mem() right at
-> probe, without allocating it from the pool first. The CMA pages stay
-> available to the page allocator for movable allocations after the
-> hypervisor has already revoked HLOS access to them.
->
-> Once memory pressure makes the allocator dip into the pool, the first
-> CPU access to such a page (e.g. folio_zero_user() on an anonymous
-> fault) stalls the core for good: it stops taking interrupts, including
-> pseudo-NMI, and the other cores pile up behind it (RCU stalls, "SMP:
-> failed to stop secondary CPUs"). Nothing reaches pstore.
->
-> On a Xiaomi Pad 6 (sm8250) this reproduced in 1-3 minutes with a few
-> browser windows open. Bisecting by disabling DT nodes: all DSPs off ->
-> stable; ADSP only -> hangs; ADSP with its fastrpc node disabled ->
-> stable. With this change the same load ran for 2+ hours, including a
-> stress-ng vm/mmap/madvise/fault/futex run at load ~55 with CmaFree
-> down to ~2 MiB, without a single hang.
->
-> Make the region no-map so it is carved out of the linear map and never
-> reaches the page allocator.
->
-> Fixes: 531ce288b6dd ("arm64: dts: qcom: sm8250: Add memory-region for aud=
-io PD")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+Applied, thanks!
 
-[Severity: Low]
-Should the Fixes tag cite 9e47ad9c562e ("misc: fastrpc: Allocate entire
-reserved memory for Audio PD in probe") instead of 531ce288b6dd ("arm64:
-dts: qcom: sm8250: Add memory-region for audio PD")?
+[1/1] dt-bindings: pinctrl: qcom,ipq6018: correct the function list
+      https://git.kernel.org/brgl/c/fc34af9c3fe33985169ef7ee6cc46b6c2e6a5c7a
 
-When the memory-region was added, fastrpc attached the shared-dma-pool via
-of_reserved_mem_device_init_by_idx() and allocated CMA pages via
-dma_alloc_coherent() before calling qcom_scm_assign_mem().  Revoking HLOS
-access to the whole region at probe came later in the fastrpc commit.
-
-Citing the earlier DTS commit with Cc: stable@vger.kernel.org risks
-backporting this change to stable kernels without the driver change, where
-dropping shared-dma-pool breaks reserved-pool allocation for Audio PD.
-
-> diff --git a/arch/arm64/boot/dts/qcom/sm8250.dtsi b/arch/arm64/boot/dts/q=
-com/sm8250.dtsi
-> index f975c2183269a..9b4180377c706 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8250.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sm8250.dtsi
-> @@ -865,9 +865,8 @@ cdsp_secure_heap: memory@8bf00000 {
->  		};
-> =20
->  		adsp_rpc_remote_heap_mem: adsp-rpc-remote-heap {
-> -			compatible =3D "shared-dma-pool";
->  			alloc-ranges =3D <0x0 0x80000000 0x0 0x80000000>;
-> -			reusable;
-> +			no-map;
->  			alignment =3D <0x0 0x400000>;
->  			size =3D <0x0 0x800000>;
->  		};
-
-[Severity: Medium]
-Does dropping compatible =3D "shared-dma-pool" and reusable break DT
-backwards compatibility with kernels predating 9e47ad9c562e ("misc:
-fastrpc: Allocate entire reserved memory for Audio PD in probe")?
-
-On older kernels, of_reserved_mem_device_init_by_idx() returns -EINVAL
-when rmem->ops is NULL.  That wastes the 8 MiB no-map carveout while
-fastrpc_remote_heap_alloc() falls back to default DMA memory without
-honoring alloc-ranges or the 4 MiB alignment.
-
-This also contradicts the binding in
-Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml, which defines
-memory-region as a remote heap CMA pool, and leaves existing deployed
-SM8250 DTBs broken on newer kernels.
-
-Fixing drivers/misc/fastrpc.c to allocate reusable CMA regions before
-calling qcom_scm_assign_mem(), or rejecting reusable regions alongside a
-binding update, would avoid breaking the DT ABI.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/6b18147a.0b417f4e.2=
-cb6bc.e17f@mx.google.com?part=3D1
+Best regards,
+-- 
+Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
