@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754336;
-	b=wuo9YMlUrGXhaJTVsI2QZTpge/XgIUZl7mHl7atEXaI7ka5CXbuIzULu5bJ/BxD6G/ab
-	 cIdLIlNAGnPwWvU1Ouk7OITHAq0B56xAtQzlnnuoNVYpR1jiA2uV09jVvUAJ85IQrIacc
-	 6zxhxUZyX26aA23pXxvDokuGN2FIcUPWl1SSZ0ZmxU4VyzJwXRHX3t4XjJbSH+LoQMqI3
-	 42K1tuAThf1QqLOXw7KpTYcHn0vyXWEMK3GMeMzt/Fa5m+Ky80jAAfZ2ET+08YWWQ6nl2
-	 VMZLzXk2iSfNwJY+R7RHj3rBlUJrsnqF1D3VLVtXpDQyyrnEbElaJmSWdbaG4YJp6ug==
+	t=1796754450;
+	b=yIFuKN9qM77Etgh/EBFKlmFmodhrcIgvuxG9Ef7/ZjMdlZpMOMTR1xOnqq1eOMTuq88/
+	 cLd6b/mLDVAR6WRlfVZ14TZYOqBvCUib7aSDC4UQ1k7vJHDzJAaf9MeAE1cYYfIiQ5Ou6
+	 G3ZqIMJQ/aQq+v3CjhFiQigT6HAs61gFACNhYDPe4cuXGOhzJ4sVDBjp2ttMcGKGDcDSe
+	 yjfmZtUJQf3fWr3LhyLuViYAc4GhqviC5qe4YyiH6pKeyQE6oPQM7uS5VEeNk6l3JcxjQ
+	 U8pD/gQlZd5+jBoJHnbGRXRR6nK4Ksb1HJY6V6Ok7V8KwUrWu80mMENYc2Z9TK2cEow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754336;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=k5CABXuF4a2t2gLap5zTU/PAWjEeb+DX+zE7bccjB+c=;
-	b=T90UkoikMfZ0sBRxnRLYz12sPlU9qzfBzlw2pGg2OQAV3cBFmmWzFgYZ4oZq//2df5Nq
-	 3KQVsSjGB3lHjS01ICisMkYvmoMpRBp1z4aiIJL6Oi5dMCMU9SboSwReuNdqI9cfXU9+8
-	 Qql15OMDZj1LV3iNhqjFfOCN+ndK+Szn1q85+n3ovywjnUaIL/xcnlxvZg3Fu/w5xxcAh
-	 YUsBcyp6wd6ap/3pZ+knc7NSq2VRJHA/68QaHEmelesG+0gnUTZ0ePm8Zx7BtOLFlIJQl
-	 CuB0JOHiyVOykPaNOQusqbiKz9XLsGtQJxATSOdmfEPa4uIOFnW7kuB4p9swDdBci/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754450;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=iuVCYpXBpw8jvlv10nEOq4/nw6HPrvmKXqeC0Wq1U4A=;
+	b=JoYHWjMpL/ykC27Q+daIpL/5337odL4Kx3v/wIgR16e304ERQK/QI1eM1GXSFUN28r5z
+	 vvWRwx+B5vu6/dFEweG8mlD/dd8iJWMBCX6v4a6M/Gf0l8af+nwi7A3P77zrs4gA2HBNP
+	 n1d+Q6zieO6CcJ1sXcyFhbOD8zyORDVVSkntLeqm2xQREPiVuFb/kcbXE6kYG4lKF1yUb
+	 UxaSbb4OsxLiG+btCnZuweGjCUNvDgf8VFJRRCyql8xGYY7EBEjVNOVafksSpOhOCVxwo
+	 RvCTj/K1IIIzhvtO2BIXCa9ptoUa88TEdTSd0b76GZyRTdxbC25fPnpdT4t5OlpGtjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b="y8ep2Ff/";
-	arc=none smtp.remote-ip=209.85.210.48
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMCvBXnX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA7B5606A687
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 18:25:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA7B5606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D01FC606A684
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 18:27:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=y8ep2Ff/
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-862b98b2e47so68655a34.2
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 10:25:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796754335; x=1797359135; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k5CABXuF4a2t2gLap5zTU/PAWjEeb+DX+zE7bccjB+c=;
-        b=y8ep2Ff/agz0DrBk/HJe6QnrahX8qBap7g7su2m1bRuwvQtvvckpMIlqXZ2FCV9qVE
-         nepDGbLkqp0wZNIQ8U28IZkR6iVKNTHJ/42OsJ6hsSqya/IDXr3oEJElmQW+4C3u+fGB
-         ryWURrwxE1J0DH+egkVhd3QZk0MeFJBasIEy5kWPw2zZogLOUplnEdfZjHNSAVpw8Dmk
-         UYzBiKtA8FrhNCZtYFTidcuqMalxjKPluhEhzrjlHC0xzRO4LMBU1bJIp98TFRChvjwE
-         j+U7hWcVnfpCnrOBItMpn8FWh/u4TEnFj4LxiB2+OaSMeIsyeRX1/sy0YZD/4jpwpEu8
-         0rFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796754335; x=1797359135;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k5CABXuF4a2t2gLap5zTU/PAWjEeb+DX+zE7bccjB+c=;
-        b=yMK0FgRf7QeBEZOGTPwMUNorVFy4w/p1rqyl+twVt2+5jLgw9PDtH7n89q+Sh2w5Cx
-         9imfBfO++PLJJ+tVd/A9P8VyvJyV8LV9XvRmIk2yKNq90thDTLALCYIgEkL+Tc8jQVYl
-         IRAIQDDYvsyMvKtHbmbprD2qwaC/2yxbA6jXVuugg3V9JmAmrC5e/bEymzf0I+VGueW0
-         PEbPRrAfUUg53f+5HzIjLJbVCkUdUIOyriAoPalk/+96t8LUypkVpg6MaEGuoMZ4NYy4
-         ih46WQszqDKYZIRgORRRPXhUYnEh9yOoVKozUBKPdw2xAnr3vJOeGDtfIqUSThvbaEWu
-         2cPw==
-X-Forwarded-Encrypted: i=1; AL+hErFLq2Pe15LYmyb5TjWdq3PJV8iT43u86fceV1xGEX2O5SrtGJcu9k6m/wB30PAQJYYEW8JPsITiWP7j@vger.kernel.org
-X-Gm-Message-State: APuU4Z/j0h8DlnYgZooragOIm2p8TXKlh43RpQzAnAVYLdmfZl5GQjAL
-	0srLOoClJVEmHLMRHDYzMPVE5DAyl+FqAdxDP7AEpppx4WBUwjlZqJhvQzSjL8DEO6s=
-X-Gm-Gg: AZFdTZcOtbi1ar+iffFCLjLqjtejlJ6WUP2Co2v8ypDb64PkmgyIfRpewRSY0oEE6NH
-	fWT43mBTTcgsBsmFLXsOU2TEFNjGWoZIB1PgLujqP+IeHaPbwYepL6L18sy90hcirm+cd+zSXdH
-	mKeGAF19pODuxIN1tpwJIP3g2pJK8XgnLNw9/De+9JdC4e7vazhJxZuq7Soc+P9u3Nsp+TOcpAv
-	lNUmNO3PUEvwwJ7BsFK1kzf80u2+r/FwFQSu8pDWX//71xvFTWMq0DBjP1BuVPzuFDZv8lSHCoE
-	Y/rVNKnZxpUbgODGNzJfCby73BrTxpfXjvu3wtsK95EYEVbZsxVjJ1NhHg9md7pDi3Qqenkq6of
-	yh/0z6lXGcY8l/84/0kkZyZ9jMLrM8LZ0iEhSz5OM/XXrEE+84CEiEeDd48dE8XlEBASZr88wYH
-	q2naxCdIpe/nuUkPH4nM6VX4EEfT/HLL5yuENzSdKQKsqxTpGGrJKzyEfN3eedzwu6eRr7hB/zC
-	qH3KLNS9dVu+xOpdlS13hJhbujIEA7F+ZqkBeASaIS2lF8XczJ5rFUhOx43xIOiwAcsbo4WWKLS
-	mlMvo3d69yZyspn+d1QbPu73PKhv4Zg=
-X-Received: by 2002:a05:6830:4125:b0:862:a0ce:f55b with SMTP id 46e09a7af769-8643c3f5cf7mr121644a34.20.1796754334674;
-        Tue, 08 Dec 2026 10:25:34 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f82f1efcsm14989033a34.13.2026.12.08.10.25.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 10:25:33 -0800 (PST)
-Message-ID: <171e4865-4907-4472-a048-f07c700474ac@riscstar.com>
-Date: Tue, 8 Dec 2026 12:25:32 -0600
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMCvBXnX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4547F1F0092B;
+	Tue,  8 Dec 2026 18:27:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796754450;
+	bh=iuVCYpXBpw8jvlv10nEOq4/nw6HPrvmKXqeC0Wq1U4A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FMCvBXnXy2fQeFMuDpt/YTRbN/k/7z1OkjdtvdO/kTdJVGSSFy5UFUl3y317Drny8
+	 dBX71EBg8H3mnbZsOAq0VpTjQtbYmaf9usCVUEDP1fL4cpJYsMqVh+dxOqHBt+4TZ0
+	 TVky0jEO9OWsYqhgkW9JBVPrkPpiEe3eOgyx9Cz0dWNzqWMan2sjdEnu9VaGFu2/7n
+	 gclpkA87rQCqNfyhzy/5YNddtrC/DZX6kNzuyYGpnhvW4wyrNKf1mVqTi1LccCcoE4
+	 QMTt4TNlAAO2EqoL70hufPTrZbwbiDTH8Y5sgOwIzL/iRvyNLXwBAUw9ePFM37KIU4
+	 aYyY4m5MkopxA==
+Message-ID: <sashiko-outbox-257251@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 03/27] media: mali-vpu: register V4L2 decoder device
+ and add querycap ioctl
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261208175752.2626037-4-charvi.mehta@arm.com>
+References: <20261208175752.2626037-1-charvi.mehta@arm.com>
+ <20261208175752.2626037-4-charvi.mehta@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,200 +61,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] irqchip: introduce TC9564 SoC MSIGEN support
-To: Thomas Gleixner <tglx@kernel.org>, radu@rendec.net, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: Daniel Thompson <daniel@riscstar.com>, p.zabel@pengutronix.de,
- mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
- danielt@kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261012190245.3988619-1-elder@riscstar.com>
- <20261012190245.3988619-3-elder@riscstar.com> <871p8vvx8x.ffs@fw13>
- <6c3c21e0-e499-4b6b-83b9-b4f63e6c9b7e@riscstar.com>
- <e6d494d7-e557-484e-8b0c-848539e28239@riscstar.com> <87tskrlebl.ffs@fw13>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <87tskrlebl.ffs@fw13>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 18:27:29 +0000
 
-On 12/5/26 1:25 PM, Thomas Gleixner wrote:
-> On Fri, Dec 04 2026 at 17:46, Alex Elder wrote:
->> On 11/9/26 4:37 PM, Alex Elder wrote:
->>>> You want to use generic_handle_demux_domain_irq(), which allows you to
->>>> actually implement affinity settings for individual interrupts.
->>>
->>> That sounds better, thanks for pointing it out.
->>
->> Implementing affinity for individual interrupts would be great.
->> We have a bunch TX and RX queues with independent DMA channels
->> so it might be beneficial.
->>
->> However I don't think it will work, and if what I'm saying
->> is correct, maybe you can guide me toward a way we can still
->> use something like this.
->>
->> I'm going to reproduce the core of the function, with
->> line numbers, so it's less split up and easier to refer to.
->>
->>    1  chained_irq_enter(chip, desc);
-> 
-> Missed to point out that you should use
-> 
->         guard_chained_irq(chip, desc);
-> 
-> instead.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] media: mali-vpu: use-after-free of devm-allocated mali_vpu_dev
+  on unbind
+--
 
-OK, I see that available in linux-next.
+commit 76a7cf03f0277a7851ffc03d74509b81d249f0b8
+Author: Charvi Mehta <charvi.mehta@arm.com>
 
->>    3  status = irq_reg_readl(gc, INT_STS_OFFSET);
->>    4  for_each_set_bit(hwirq, &status, HWIRQ_COUNT)
->>    5      generic_handle_domain_irq(irq_domain, hwirq);
->>    6
->>    7  /*
->>    8   * Clear the MSI flag. Most interrupts within TC9564 are
->>    9   * leveh-high type. If any interrupts are still asserted
-> 
-> Most? Better all of them are or you are in trouble with handling those
-> which are edge type via handle_level_irq() independent of redirect.
+media: mali-vpu: register V4L2 decoder device and add querycap ioctl
 
-Each interrupt/event that "feeds" the MSIGEN unit is a level
-interrupt.  I'm not sure why it was worded that way.
+This commit registers a V4L2 M2M decoder video device for the Mali VPU,
+adds open and release file operations for per-file sessions, and
+implements VIDIOC_QUERYCAP.
 
-> 
->> 10   * then clearing this flag will cause the (edge-triggered)
->> 11   * MSI to be regenerated.
->> 12   */
->> 13  irq_reg_writel(gc, MSI_MASK_VALUE, MSI_MASK_CLR_OFFSET);
->> 14
->> 15  chained_irq_exit(chip, desc);
->>
->> The key parts are the loop on lines 4 and 5, and the write
->> on line 13.
->>
->> Your suggestion is to replace generic_handle_domain_irq()
->> on line 5 with generic_handle_demux_domain_irq().
->>
->> The two functions differ in that the "demux" one calls
->> demux_redirect_remote(), which is able to ship handling
->> of sn IRQ over to another CPU, via a call to
->> irq_work_queue_on().  If that happens, the redirected
->> handler completes asynchronously (right?).
-> 
-> Correct.
+> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c b/drive=
+rs/media/platform/arm/mali-vpu/mali-vpu-probe.c
+> index 940011c773c7f..0914bbc677355 100644
+> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
+> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
 
-Thanks for confirming.
+[ ... ]
 
->> The bits in the INT_STS_OFFSET register represent 17
->> possible interrupt conditions--8 RX + 8 TX DMA interrupts
->> plus a general MAC interrupt.  I suspect it won't be
->> unusual to have more than one condition pending when
->> a single MSI interrupt fires.
->>
->> The problem I see is that the final irq_reg_writel()
->> call is telling the MSIGEN hardware that we have
->> finished handling *this* MSI interrupt, which implies
->> we have handled some number of underlying conditions.
->>
->> But if demux_redirect_remote() queued an interrupt
->> condition to be handled on a different CPU, its
->> handler might not have completed yet.  And in that
->> case, we should not issue that irq_reg_writel().
-> 
-> As your input interrupts to the MSIGEN IP are level type according to
-> the generic chip initializer in your patch, the obvious solution here is
-> to implement the irq_chip::irq_pre_redirect() callback, which is invoked
-> _before_ the redirect.
+> @@ -175,6 +229,9 @@ static void mali_vpu_remove(struct platform_device *p=
+dev)
+>  {
+>  	struct mali_vpu_dev *vpu_dev =3D platform_get_drvdata(pdev);
+> =20
+> +	video_unregister_device(vpu_dev->vdev_dec);
+> +	v4l2_device_unregister(&vpu_dev->v4l2_dev);
+> +
+>  	mali_vpu_assert_reset(vpu_dev);
+>  	clk_bulk_disable_unprepare(vpu_dev->clk_count, vpu_dev->clk_list);
 
-Yes, I see that's called by demux_redirect_remote(), which
-allows us to do something before checking the CPU affinity
-and (possibly) forwarding the handling to another CPU.
+[Severity: High]
+Can this trigger a use-after-free of vpu_dev if the platform device is
+unbound while a video device file descriptor is open?
 
-> static void tc_irq_pre_redirect(struct irq_data *data)
-> {
->          struct irq_chip_generic *gc = irq_data_get_irq_chip_data(data);
+mali_vpu_probe() allocates vpu_dev with devm_kzalloc() and embeds v4l2_dev
+in it without a release callback.  When unbound with an open fd,
+video_unregister_device() keeps vdev_dec alive until close, while devres
+frees vpu_dev as soon as mali_vpu_remove() returns.
 
-Looks like you don't use gc.
+When userspace later closes that fd, mali_vpu_release() -> v4l2_fh_del()
+-> v4l2_prio_close() writes to the freed vpu_dev->v4l2_dev.prio via
+atomic_dec(), and v4l2_release() -> v4l2_device_release() reads freed
+v4l2_dev fields.
 
-> 
-> 	irq_gc_mask_set_bit(data);
+Allocating vpu_dev with kzalloc_obj(), freeing it from a v4l2_dev.release
+callback, and calling v4l2_device_put() in mali_vpu_remove() and on
+post-registration probe error paths would keep vpu_dev alive until the
+last reference drops.
 
-On this chip, each IRQ is masked (disabled) using
-irq_gc_mask_clr_bit() (that's what chip->irq_mask
-is assigned to).  So we'd do that instead here.
-
-> }
-
-I'm going to restate what you said to make sure I've got it.
-
-> That's unfortunately a redundant operation as handle_level_irq() masks
-> anyway, but that's harmless. This can be optimized and probably replaced
-> by a generic implementation. We'll do that once we have a couple of
-> users and can see their requirements. So far they are straight forward
-> and very much the same. Let's see.
-
-I think this is the key point:
-
-The reason we want to mask it (redundantly) *before* a
-possible redirect is to ensure there is no window in which
-the individual level interrupt is not yet masked (before
-we unmask the MSI interrupt).
-
-
-handle_level_irq() masks and acks the specific level
-interrupt.  But if that interrupt gets redirected to
-another CPU, masking it could happen *after* the "unmask
-MSI" write performed on the original (looping) CPU.  In
-that case we will have neither acknowledged nor handled
-(nor masked) the redirected IRQ type, so another MSI
-would be generated.
-
-> So if the interrupt is not yet handled, the input line is still active,
-> but the masking excludes it from the re-trigger condition of the MSI
-> output block.
-> 
-> After handle_level_irq() completes (either local or remote) the
-> interrupt is unmasked again (if appropriate) and everything works as
-> before. If the interrupt input line is still or again active, then the
-> retrigger logic will send another MSI message.
-
-Masking is not a (reference) counted operation, so the
-existing unmask does the job even with the redundant
-mask operation.
-
-> That's not different from how temporarily disabled level or threaded
-> level type interrupts are handled.
-> 
-> Hint: You could have looked at the two in tree users of this mechanism :)
-
-I see irq_pre_redirect assigned in *four* places in linux-next
-(including the two in "pcie-designware-host.c").
-
-In any case, your explanation was *way* better and more concise
-than me concluding these things from reading that code, and was
-extremely helpful.
-
-
-A few last comments/questions:
-- In both "pcie-designware-host.c" and "irq-al-fic.c", a no-op
-   function is assigned to irq_chip->irq_ack.  They both use
-   the irq_ack callback for non-SMP builds.  We don't, so I think
-   I can simply leave the irq_ack pointer NULL.  Correct?
-- Is it *necessary* to define an irq_set_affinity callback?
-   If so, is irq_chip_redirect_set_affinity() fine to use?
-- Despite what those other two do, it doesn't seem necessary
-   to surround this code in #ifdef SMP (but I guess I will).
-
-
-This is not an involved change (it's all about understanding
-and testing) so I hope to turn it around with a new version
-in the next day or two.
-
-Thank you very much.
-
-					-Alex
-> 
-> Thanks,
-> 
->          tglx
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
+037-1-charvi.mehta@arm.com?part=3D3
