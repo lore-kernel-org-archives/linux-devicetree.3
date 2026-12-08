@@ -1,44 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712888;
-	b=bPfYRzNXLLD90cHvqtK+NFtjjjIfq4TBb1fGRZDZqaopiuZ4QeFjv8oY2jK5VKdqWle4
-	 xwkCM0X0AMLPksyaiNM/ZKbzvoAhNXOe4PKEOibacAA6WowhvvE6tJ5hXdocHbYB57n91
-	 iPWFInfWz7AWLOyjD1+8Bg4srdNfF4k7d4UCI2Kw0wRP8Snwj97nHByEtgRFM0XGbDLtI
-	 68K9zHzyKDpjKab6eDQfW2ZqPU65QWBzYfJMASjpT08uf4r009YRTuaPabNHL8YFuCRQ0
-	 zI8foDX4u0jtbTU4RoRe95TzOCdcfDd1OKPgimJOOkvlGGo/rNY9kFjZUgUXcD+9lDQ==
+	t=1796713028;
+	b=oZWGcoygfDp+ic4XdcI0OCSNWFgDy5ndMtQDknFBOLBLqRcYvQbOMP0ZwuCTaTJndJEW
+	 lUNwG8J24/jNYsNbJsQ9utqDKxRXwJBawVYdpl5Q+M9J5ATk80VTGfVAhIm8W9jqKz3Ga
+	 hhborjLYVAl3q6h8Lnja+oJ2sjlEqTj5cGaHeyVKEh4FAtewNUBX4MeviWJJLY/Oq5T0l
+	 d89Onfph6SYU0LDOERuJdCRDHY94Cbfq/r2L+A1QpH5+XhtKq+mKEuny4armQmbGKoT5M
+	 gME91WywgI54ETawPjYQfZH2V/hO/mEhRsedgVdSazjN+tIZPC7ELwZKNT+3dC6mk+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712888;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=zi9ijM33aBJ6n4m0fZrjGIpw1k3krRJgs9wuFPIdYD0=;
-	b=h3WDJvtajG//NV7Lr7223S/t5GGBOFIL+rCXs53Z2v5ue8Bsw3Ey3X9KbszkTlsza0pX
-	 DSdazXMh8/pWJ0QZ0fcKJF6hHJNlBHOePe9JvLKX5fNOyV3GpFxTYNlZjMvTtU9x7jnY4
-	 sJiQ34Vmg/eSrUBIldspZF6Zmr7zmmrF4NBMTxWsxgLcGjQ3BmjOUk3NspnoVCjgLjw08
-	 7hGBpJZBnA4fnCMhFSaIBuZ+eHQ+/tfAYfunAcE9I66blg8J/XRbl/p8bFROVs9wokXi+
-	 0FcIIPhZQwjPTSbwdUNPVZiuNe8Lckcl/Pe0op5Hnvh+Cs+FiYqHytVTQ5VQGZccjDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713028;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0fBVkOr2i6cUytUJEym2x/7i11dRgv6cukB31tvagO0=;
+	b=gMMON1U0YmrMzWE/sWH8sF1H5HaafmmpuxR//dn02GzElFpw8OOIqulLKzk0UebFTX2y
+	 cQfTALk1c4s3DPP/ER8YvjnB0TGWbiz+BOQ1Ye7lxeugqLACwHPLB7kI5ZDTQUvcNKKRz
+	 A1K8ij3Idt3YQOUSYTDwggDhlwkiVBtAecybz7/r0bAR7hzJnXiiQRr9ZtMts34BpQPHl
+	 LXeMb2tMgh2sOZfqGkDlbdHoDSXVO06JH5hCW1NYy4jU/uDg14EWKoN7Tjmz78GKyuBT1
+	 ULLVS+XMvJx1MJRowHZe4rBIdyRIDxiY2/AUfnANLKNZoHYwiOBWMZFVeZ/OQ/N60zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=gJ3LA8YU;
-	arc=none smtp.remote-ip=103.209.128.145
-Received: from mail-m128145.netease.com (mail-m128145.netease.com [103.209.128.145])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcdXaNM0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F015606A31D;
-	Tue,  8 Dec 2026 06:54:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F015606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D256606A31D;
+	Tue,  8 Dec 2026 06:57:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=gJ3LA8YU
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 701e07b93;
-	Tue, 8 Dec 2026 14:54:36 +0800 (GMT+08:00)
-Message-ID: <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
-Date: Tue, 8 Dec 2026 14:54:37 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcdXaNM0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13E71F0092B;
+	Tue,  8 Dec 2026 06:57:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796713028;
+	bh=0fBVkOr2i6cUytUJEym2x/7i11dRgv6cukB31tvagO0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IcdXaNM0n35OZw/OpbXgzKiuNZ7Qa/A3r2zPtY6ZaBMYW0BTxevjNEVOS/wWMjsnb
+	 IFeX2BRViTNn7ZGi/zEd77X96fPoZC125IBK3DTz8GsFVwwH26gAyn70yemuwYGF6x
+	 b9DwajnmAHhCSLLNhVA8Mh1OyIDhLyZ8bIjmVvnrwPzUlha1wlkqSM8it9XsF/oKor
+	 GCu1eYcwmOBMufcc4XsvcKBpnZLPKmBAI/9gFXa11kVvZa9TiI1wg8MDlv48iAXk1T
+	 PN4dtkLsPlfwiH1kJ8MNFyKC7TjN9HDyLr93yE3OqdiewvH6paqCYWxNkocF+h2a1h
+	 keeeNFpNKSwDQ==
+Message-ID: <sashiko-outbox-255896@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "zelong dong" <zelong.dong@amlogic.com>
+Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, linux-can@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, "Marc
+ Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
+ Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
+In-Reply-To: <20261208064513.857997-3-zelong.dong@amlogic.com>
+References: <20261208064513.857997-1-zelong.dong@amlogic.com>
+ <20261208064513.857997-3-zelong.dong@amlogic.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -48,318 +62,133 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Damon Ding <damon.ding@rock-chips.com>
-Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
- rockchip,rk3576-pwm
-To: Conor Dooley <conor@kernel.org>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
- Amin Gattout <amin.gattout@gmail.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Michael Riesch <michael.riesch@collabora.com>,
- Alexey Charkov <alchark@flipper.net>,
- Detlev Casanova <detlev.casanova@collabora.com>,
- Shawn Lin <shawn.lin@rock-chips.com>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207123026.2491912-2-damon.ding@rock-chips.com>
- <20261207-reenter-headwear-dfdcc44f6ab3@spud>
-Content-Language: en-US
-In-Reply-To: <20261207-reenter-headwear-dfdcc44f6ab3@spud>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa2546ec9f203a8kunm2aacf3342ca708
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHktDVk8ZQx9NGU0YHx5KTFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5KVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=gJ3LA8YU4uZh4rDG3GU29Hc4EhBhTVL0MyQ/YNAxFGqz9i5Kwi/XkvVY9TQLra4kuvBWDfOGqbakJZX4u0LgXvssO7JWS5rsAoTEBI3CukKJXeSMY3MVPViSIqmaa03GJfP2CbsQYN1aD4Eeeux/rvBudFpvsTL4p1JxNEaDu9o=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=zi9ijM33aBJ6n4m0fZrjGIpw1k3krRJgs9wuFPIdYD0=;
-	h=date:mime-version:subject:message-id:from;
+Date: Tue, 08 Dec 2026 06:57:07 +0000
 
-Hi Conor,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] can: flexcan: top-level registers lost after power-off or
+  suspend/resume
+- [Medium] can: flexcan: unconditional ioremap of resource 1 logs errors
+  on other SoCs
+- [Medium] can: flexcan: flexcan_probe() swallows core clock errors and
+  EPROBE_DEFER
+- [Low] can: flexcan: unreachable -ENODEV check after
+  devm_phy_optional_get()
+--
 
-On 12/8/2026 3:48 AM, Conor Dooley wrote:
-> On Mon, Dec 07, 2026 at 08:30:22PM +0800, Damon Ding wrote:
->> From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
->>
->> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
->> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
->> several new features, and consequently differs in its bindings.
->>
->> Instead of expanding the ever-growing rockchip-pwm binding that already
->> has an if-condition, add an entirely new binding to handle this.
->>
->> The PWMv4 hardware is a multi-function block: PWM generation, capture
->> and other functions share the same register range, clocks and
->> interrupt. Model the shared resources in the controller node and
->> describe the individual functions as child nodes, whose drivers live in
->> their respective subsystems. Only one function may be enabled per
->> channel at a time, so the function is selected statically by enabling
->> the matching child node.
->>
->> The controller can use the "pwm", "osc" or "rc" clock as its working
->> clock. And the interrupt is used to signal events of the individual
->> functions, such as the end of a capture.
->>
->> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
->> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
->>
->> ---
->>
->> Changes in v6:
->> - Model the PWMv4 block as a multi-function controller node with
->>    function child nodes instead of a single PWM controller node.
->> - Add child bindings for the PWM generation and capture functions.
->> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
->>    "ROCKCHIP PWM".
->> - Describe the clocks as controller working clocks, and select the
->>    source statically via "rockchip,clk-src".
->> - Drop the Reviewed-by tags, as the binding was substantially reworked.
->> ---
->>   .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 140 ++++++++++++++++++
->>   MAINTAINERS                                   |  13 ++
->>   2 files changed, 153 insertions(+)
->>   create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
->>
->> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
->> new file mode 100644
->> index 000000000000..b9ab894c9485
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
->> @@ -0,0 +1,140 @@
->> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
->> +%YAML 1.2
->> +---
->> +$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
->> +$schema: http://devicetree.org/meta-schemas/core.yaml#
->> +
->> +title: Rockchip PWMv4 controller
->> +
->> +maintainers:
->> +  - Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
->> +  - Damon Ding <damon.ding@rock-chips.com>
->> +
->> +description: |
->> +  The Rockchip PWMv4 controller is a multi-function hardware block found on
->> +  several Rockchip SoCs, such as the RK3576. It supports generating PWM
->> +  signals, capturing PWM signals and several other functions that share the
->> +  same register range, clocks and interrupt.
-> 
->> +  The node describes the shared resources of a single channel. The individual
->> +  functions are described by child nodes, whose drivers live in their
->> +  respective subsystems. Only one function may be enabled per channel at a
-> 
-> Driver subsystems have nothing to do with a binding.
-> 
+commit 09483ed02f34852ba5bf8d7794e689010ff8a560
+Author: Zelong Dong <zelong.dong@amlogic.com>
 
-Got it. The binding should describe the hardware instead.
+can: flexcan: add support for Amlogic A9 SoC
 
-Will drop the driver-related comments in v7.
+This commit adds FlexCAN support for the Amlogic A9 SoC, introducing a new
+devtype, a core clock, and initialization for an additional top-level
+register block during probe.
 
->> +  time, as they share the mode bits in the control register; the function is
->> +  selected statically by enabling the matching child node.
->> +
->> +  The controller can use the "pwm", "osc" or "rc" clock as its working clock.
->> +  And the interrupt is used to signal events of the individual functions, such
->> +  as the end of a capture.
->> +
->> +properties:
->> +  compatible:
->> +    const: rockchip,rk3576-pwm
->> +
->> +  reg:
->> +    maxItems: 1
->> +
->> +  clocks:
->> +    items:
->> +      - description: Working clock of the controller, from a configurable PLL.
->> +      - description: APB bus clock used for register accesses.
->> +      - description: 24 MHz crystal oscillator clock, fixed alternative source.
->> +      - description: 400 kHz RC oscillator clock, fixed alternative source.
->> +
->> +  clock-names:
->> +    items:
->> +      - const: pwm
->> +      - const: pclk
->> +      - const: osc
->> +      - const: rc
->> +
->> +  rockchip,clk-src:
->> +    description: |
->> +      Select the clock source of the PWM controller. The "pwm" clock comes
->> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the internal
->> +      RC oscillator.
->> +    $ref: /schemas/types.yaml#/definitions/string
->> +    enum: [pwm, osc, rc]
->> +    default: pwm
-> 
-> Why is this a fixed property of the hardware?
-> 
-> Should this not be a runtime decision, selecting that which best matches
-> the current request?
-> 
+> diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/fle=
+xcan/flexcan-core.c
+> index e9b8226782135..ec910f75ed053 100644
+> --- a/drivers/net/can/flexcan/flexcan-core.c
+> +++ b/drivers/net/can/flexcan/flexcan-core.c
 
-The clock source is fixed at board design time rather than chosen at
-runtime. The CRU clock provides the highest precision, while OSC and RC
-keep the PWM running in deeper suspend states. The required sleep level
-of the PWM consumer is therefore decided when the board is designed. For
-example, a breathing LED may use RC to stay active in deep suspend,
-while a regulator may use OSC to work in shallow suspend.
+[ ... ]
 
-I also considered keeping the CRU clock at runtime and switching to
-OSC/RC on suspend, but PWM is commonly used for regulators and LEDs, and
-switching the clock source would break the continuous PWM output. That
-makes a runtime switch undesirable.
+> @@ -1879,6 +1933,9 @@ static int register_flexcandev(struct net_device *d=
+ev)
+>  	if (err)
+>  		return err;
+> =20
+> +	if (priv->top_regs)
+> +		flexcan_top_level_init(priv);
+> +
+>  	/* select "bus clock", chip must be disabled */
 
->> +
->> +  interrupts:
->> +    maxItems: 1
->> +    description: Used by the individual functions to signal events.
->> +
->> +  "#address-cells":
->> +    const: 0
->> +
->> +  "#size-cells":
->> +    const: 0
->> +
->> +  pwm:
->> +    type: object
->> +    allOf:
->> +      - $ref: /schemas/pwm/pwm.yaml#
->> +    additionalProperties: false
->> +    description: PWM generation function.
->> +
->> +    properties:
->> +      compatible:
->> +        const: rockchip,rk3576-pwm-output
->> +
->> +      "#pwm-cells":
->> +        const: 3
->> +
->> +    required:
->> +      - compatible
->> +      - "#pwm-cells"
-> 
-> Why is this not just part of the parent node?
-> There's no conflict of resources, it looks like a convince to probe a
-> driver rather than some actual property of the hardware.
-> 
->> +  capture:
->> +    type: object
->> +    additionalProperties: false
->> +    description: PWM capture function, exposed through the counter framework.
->> +
->> +    properties:
->> +      compatible:
->> +        const: rockchip,rk3576-pwm-capture
->> +
->> +    required:
->> +      - compatible
-> 
-> Same here, no properties at all so this looks like it exists just to
-> probe a driver conveniently.
-> 
-> Why can't you drop the child nodes entirely and do your pwm v
-> tach/counter decision based on whether or not there is a #pwm-cells
-> property in the node?
+[Severity: High]
+Are the top-level registers lost when the CAN power domain powers off?
 
-Agreed. Will follow your suggestion in v7.
+register_flexcandev() is the only caller of flexcan_top_level_init(), and
+it calls pm_runtime_put() before returning.  In meson-secure-pwrc.c,
+A9_CAN0 and A9_CAN1 are not GENPD_FLAG_ALWAYS_ON, so runtime or system
+suspend powers the domain off.
 
-I think the boards can use /delete-property/ to make that choice, since
-there are only two functions now.
+Neither flexcan_runtime_resume() nor flexcan_chip_start() restores
+top_regs, leaving timestamps (needed for FLEXCAN_QUIRK_USE_RX_MAILBOX) and
+the glitch filter disabled.  Calling flexcan_top_level_init() in
+flexcan_chip_start() or flexcan_runtime_resume() would restore them.
 
-For the future: when we add more functions (say an A/B phase counter or
-IR transmit), would a "rockchip,pwm-mode" property selecting the
-function be acceptable, similar to "atmel,usart-mode" in
-drivers/mfd/at91-usart.c and "atmel,flexcom-mode" in
-drivers/mfd/atmel-flexcom.c, where the MFD core probes the matching
-function driver based on the mode?
+[ ... ]
 
-Best regards,
-Damon
+> @@ -2106,7 +2165,9 @@ static int flexcan_probe(struct platform_device *pd=
+ev)
+>  		return PTR_ERR(reg_xceiver);
+> =20
+>  	transceiver =3D devm_phy_optional_get(&pdev->dev, NULL);
+> -	if (IS_ERR(transceiver))
+> +	if (PTR_ERR(transceiver) =3D=3D -ENODEV)
+> +		transceiver =3D NULL;
+> +	else if (IS_ERR(transceiver))
+>  		return dev_err_probe(&pdev->dev, PTR_ERR(transceiver),
+>  				     "failed to get phy\n");
 
-> 
->> +
->> +required:
->> +  - compatible
->> +  - reg
->> +  - clocks
->> +  - clock-names
->> +  - interrupts
->> +  - "#address-cells"
->> +  - "#size-cells"
->> +
->> +additionalProperties: false
->> +
->> +examples:
->> +  - |
->> +    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
->> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
->> +    #include <dt-bindings/interrupt-controller/irq.h>
->> +
->> +    soc {
->> +        #address-cells = <2>;
->> +        #size-cells = <2>;
->> +
->> +        pwm@2add0000 {
->> +            compatible = "rockchip,rk3576-pwm";
->> +            reg = <0x0 0x2add0000 0x0 0x1000>;
->> +            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_PWM1>,
->> +                     <&cru CLK_RC_PWM1>;
->> +            clock-names = "pwm", "pclk", "osc", "rc";
->> +            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
->> +            #address-cells = <0>;
->> +            #size-cells = <0>;
->> +
->> +            pwm {
->> +                compatible = "rockchip,rk3576-pwm-output";
->> +                #pwm-cells = <3>;
->> +            };
->> +
->> +            capture {
->> +                compatible = "rockchip,rk3576-pwm-capture";
->> +                status = "disabled";
->> +            };
->> +        };
->> +    };
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index 84cb98ef4c49..e98092b8eafe 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -24349,6 +24349,19 @@ F:	Documentation/userspace-api/media/v4l/metafmt-rkisp1.rst
->>   F:	drivers/media/platform/rockchip/rkisp1
->>   F:	include/uapi/linux/rkisp1-config.h
->>   
->> +ROCKCHIP PWM
->> +M:	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
->> +M:	Damon Ding <damon.ding@rock-chips.com>
->> +L:	linux-rockchip@lists.infradead.org
->> +L:	linux-pwm@vger.kernel.org
->> +L:	linux-iio@vger.kernel.org
->> +S:	Maintained
->> +F:	Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
->> +F:	drivers/counter/rockchip-pwm-capture.c
->> +F:	drivers/mfd/rockchip-pwm-v4.c
->> +F:	drivers/pwm/pwm-rockchip.c
->> +F:	include/linux/mfd/rockchip-pwm-v4.h
->> +
->>   ROCKCHIP RK3568 RANDOM NUMBER GENERATOR SUPPORT
->>   M:	Daniel Golle <daniel@makrotopia.org>
->>   M:	Aurelien Jarno <aurelien@aurel32.net>
->> -- 
->> 2.34.1
->>
->>
+[Severity: Low]
+Can devm_phy_optional_get() ever return -ENODEV?
 
+devm_phy_optional_get() already converts -ENODEV to NULL internally (and
+its !CONFIG_GENERIC_PHY stub returns NULL), so this branch is unreachable
+and the commit message description of it is inaccurate.
+
+[ ... ]
+
+> @@ -2124,6 +2185,10 @@ static int flexcan_probe(struct platform_device *p=
+dev)
+>  	}
+> =20
+>  	if (!clock_freq) {
+> +		clk_core =3D devm_clk_get(&pdev->dev, "core");
+> +		if (IS_ERR(clk_core))
+> +			clk_core =3D NULL;
+> +
+>  		clk_ipg =3D devm_clk_get(&pdev->dev, "ipg");
+
+[Severity: Medium]
+Does clearing clk_core on any error swallow -EPROBE_DEFER and other clock
+failures?
+
+If the core clock defers or fails to resolve on Amlogic A9, probe continues
+with priv->clk_core =3D=3D NULL and register_flexcandev() accesses top_regs=
+ and
+regs without enabling the required core clock.
+
+Using devm_clk_get_optional() and propagating IS_ERR(clk_core), or
+requiring devm_clk_get() after resolving devtype_data, would preserve
+deferred probe and lookup errors.
+
+[ ... ]
+
+> @@ -2145,6 +2210,12 @@ static int flexcan_probe(struct platform_device *p=
+dev)
+>  	regs =3D devm_platform_ioremap_resource(pdev, 0);
+>  	if (IS_ERR(regs))
+>  		return PTR_ERR(regs);
+> +	top_regs =3D devm_platform_ioremap_resource(pdev, 1);
+> +	if (IS_ERR(top_regs)) {
+> +		if (PTR_ERR(top_regs) !=3D -EINVAL)
+> +			return PTR_ERR(top_regs);
+> +		top_regs =3D NULL;
+> +	}
+
+[Severity: Medium]
+Will calling devm_platform_ioremap_resource(pdev, 1) unconditionally log
+an error on every non-Amlogic FlexCAN platform?
+
+All other FlexCAN bindings define only one reg entry, so
+platform_get_resource() returns NULL and __devm_ioremap_resource() logs a
+dev_err_probe() error on every probe.  Ignoring -EINVAL also silently skips
+flexcan_top_level_init() on Amlogic A9 if its second reg entry is missing.
+
+Resolving devtype_data earlier and mapping resource 1 only for devtypes
+with top-level registers would avoid both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208064513.8579=
+97-1-zelong.dong@amlogic.com?part=3D2
