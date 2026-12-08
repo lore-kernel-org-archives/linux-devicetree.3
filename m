@@ -1,70 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738395;
-	b=w3n5sIeP6Evob50MtfpHDS/+n6BGETNQGfgTn/u3dRB1pg2qOU8pM888j/Mkv1pjepmo
-	 +NULpFHpy63qtn3WYrvs+ijEVBKaPp7MYiX32N3CibRsgDRrjANH3cWWGDJXCR7VFhvv1
-	 oVZ1i6K88PtANKHCWyqVRKvyCYKSQ8pxpRQBeRzdYSgsW+R0FzCMcYFnURohHA+aCsP6J
-	 XqG+7srOaDFSgxJWtT+gfOE9oEaxMW9fx9bFNPBl6KzUbJwcHzXB6G/PXWkOnFaKI9wJQ
-	 aZ7EKjZvjBJdPlLL8A7/Ez4WNvkl0R9naom7y/ZIssdJuda8CUnIsJAGHA1EZdSJYiQ==
+	t=1796738456;
+	b=Llp7cgFDCYBHmRJZu1IKqcO/L+Uj95zvosocluutKfN4HnSYr2slHYXNNvYaM0IiT282
+	 a03/Np53aZUl+NyEALCK+F0i069/1nrgTOb65Fz3iCH+4mD+HoQWiJ6+tGi6mCZH9NnCW
+	 X/KRVepqfYaIYpXi4xi+LMhFHuCmZZYuyw5AQx65i0R4zB6R4nq/gVOsV/cer6BD0k1Lv
+	 ucHgINzE/Wy41uxegmwGWfOkgQqGi9VaQqFiiF3egxTkbKKW/n5c+r/Fk6pDCCgH+oDdN
+	 5JpFDQGrbuo4pF02vY78k0FLGI6MkPXm9LcAtkpXJhrNNHhZdC2h8xDZoWRurIf4hoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738395;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=5ZTqpyp51C6StdQ5suKO/EYoZtMvO8jJlQ052Xo+2P0=;
-	b=jfCrTyrr8Qpu2x9smPxgGyhNtf8UvukVfm0GpZM5TIi0azhCFt/u2ieR7pZBiWHLE89n
-	 1R1AnZOBV8WQZNCtJQUlpY4VeZR97FbTsrQsRjBUXbD92YCSs4rqbLvFuWnE3e8r9SfU5
-	 oV/zS9UbjEPOrTUL+wN4R3Z/aqaPw5IzcfRYEul3R1Lb6tAcoUUD88DnH3WCQVEtEuKPC
-	 4pbKShQ12W/32Uv/P+Wy21Y1tjSfl72xFzi5GgilZ6XOx5VlmJiRIotAoSH4ylfAQri8v
-	 KxRWq3EoAZ5gFpa0RN3c3I7imfJ5eFJFEODju2a0OMVatiy8Z9s2q3sa+fbSpVKxznA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738456;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ubzp7ATXVDtIXnCtrueEvXOkwj/XD5FcAFzEnwanmNo=;
+	b=BSBmyiMwj6+pq5S1MzrjB2qLKVzk93QTcMRiRlhQ8jQFYqNk0QaEt6sxIRNMWZoCIp1g
+	 l50Eg7207XTBIxRSYqw31WyuA8u0FPQjIuEKyDMegN8EYQrgPkKg6EkujFPuGMG6avfGo
+	 OqfGZNrbYG/36cse2mldKkAb32QWinsas0WjXF+TIX+jTbZPBwTSt/OqV466yqHCJI1aY
+	 ETlq6snEbKpC5ejB3KpZIQ7DMG7DhaVYMP3nzt1ntKoc96Y6z0wbe4mQBCsV2WU6nQ/07
+	 tBhYapzo4zRiER7GMLIvnMLHpY1QiWsRvpv8xkmMqWD2eSwLUuLx/izK0Tf8W9XxDqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=wVOMpwCZ;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JiRbxB4F;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F290F606A31D;
-	Tue,  8 Dec 2026 13:59:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F290F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 789D9606A335;
+	Tue,  8 Dec 2026 14:00:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=wVOMpwCZ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=5ZTqpyp51C6StdQ5suKO/EYoZtMvO8jJlQ052Xo+2P0=; b=wVOMpwCZtVzoyYxMuCZ5IHe3yB
-	EIZXdjy6fB7byyZJcm3UmMiHc8LmVKcmh+J3sb2ca6TgxE7mb6jM1YreMFFRD33/M5O7nN+e6sa/0
-	MeZHQ3VH0YVip4eMihFFl5ci9DWinwKw8D3WTaBT6W2DASA5tR1jqR1NV0ZZb5wvFb6ZHk7yJ4qRC
-	PoIJjj8zpO5cEAzQrhq5W6VcyrymvLCgEK2AEfntildqedh+lyeVBY1P1LFE8D4m2rZ5N3DoLvd3U
-	1SttbE/MyFfb63N9FRy/qqlif48DllBwg02OHFn6LPTQyp2g7Vz1ACt8KW7HHwJUUjKvVwqgV5+43
-	/HDS9hhw==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: tomeu@tomeuvizoso.net, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, joro@8bytes.org, will@kernel.org, robin.murphy@arm.com,
- p.zabel@pengutronix.de, ogabbay@kernel.org, zhangqing@rock-chips.com,
- Jiaxing Hu <gahing@gahingwoo.com>
-Cc: ddrake@baylibre.com, royalnet026@gmail.com, sidong.yang@furiosa.ai,
- ulf.hansson@oss.qualcomm.com, abel.vesa@oss.qualcomm.com,
- sebastian.reichel@collabora.com, chaoyi.chen@rock-chips.com,
- shawn.lin@rock-chips.com, finley.xiao@rock-chips.com,
- diederik@cknow-tech.com, alchark@flipper.net, leonard@lausen.nl,
- vlwwwwww@gmail.com, jeff.hugo@oss.qualcomm.com,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- iommu@lists.linux.dev, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH v18 3/8] dt-bindings: iommu: rockchip: describe the RK3576 NPU MMU
-Date: Tue, 08 Dec 2026 14:59:25 +0100
-Message-ID: <aR3EEzopQRWU_vwFSHrqIg@sntech.de>
-In-Reply-To:
- <f44a5cb03bf1ac543d35ff30a8411d1ee95525c3.1795478392.git.gahing@gahingwoo.com>
-References:
- <cover.1795478392.git.gahing@gahingwoo.com>
- <f44a5cb03bf1ac543d35ff30a8411d1ee95525c3.1795478392.git.gahing@gahingwoo.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JiRbxB4F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD58A1F00A04;
+	Tue,  8 Dec 2026 14:00:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796738456;
+	bh=ubzp7ATXVDtIXnCtrueEvXOkwj/XD5FcAFzEnwanmNo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JiRbxB4FcRXRm67sl2ZGJftNaQh1DlfbVqp1f2D+6rqGD9tbdO5bBLvhdYUjxWnz9
+	 Q+RP/fNNF2itkcMjM5rtzqSenLmBjoUR547yOH0lwHxRjg9rT21FRS+cBg/KW2oh1U
+	 O+LqGv2pGyvxSPZOHX/RuatzGjgW2D7r4mC6OsDj2dcT1aYLaZvcySWWbVQof4HN5X
+	 ZR9BU3zXTrgDv7lE1TDWZvggAIOcpXenzOHI6/4KrSo8tDDk2l1F+vyFzsmvsoOyhN
+	 LASFRhSMKnU2r4PJAc9nN+TonNH2uUCihtvbEnjXovzRraKg4y7UEzRsl4x2BgALeK
+	 GcaSxskfI28qw==
+Message-ID: <sashiko-outbox-256700@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 01/11] dt-bindings: usb: tegra234-xusb: Add required
+ properties
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jon Hunter" <jonathanh@nvidia.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208-tegra-usb-v3-1-64bea49895d1@nvidia.com>
+References: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
+ <20261208-tegra-usb-v3-1-64bea49895d1@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,25 +61,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Date: Tue, 08 Dec 2026 14:00:55 +0000
 
-Am Dienstag, 24. November 2026, 01:01:38 Mitteleurop=C3=A4ische Normalzeit =
-schrieb Jiaxing Hu:
-> The RK3576 NPU IOMMU is compatible with rk3568-iommu but needs four
-> clocks: aclk, iface and the two CBUF clocks. Without any one of them the
-> IOMMU reset fails and the NPU does not probe.
->=20
-> Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
-> Acked-by: Conor Dooley <conor.dooley@microchip.com>
-> ---
->  .../bindings/iommu/rockchip,iommu.yaml        | 26 +++++++++++++++++++
->  1 file changed, 26 insertions(+)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: usb: non-canonical property order in tegra234-xusb
+  required list
+--
 
-I think you might want to send this separately to the iommu maintainers,
-because I don't think they'll find this one patch easily in the big series.
+commit 88d6a7c202d035e8b1b52b6949b3ca2e3405e5db
+Author: Jon Hunter <jonathanh@nvidia.com>
 
+dt-bindings: usb: tegra234-xusb: Add required properties
 
-Heiko
+This commit adds a required property list to the Tegra234 XUSB DT
+binding schema for the registers, interrupts, clocks, pad controller,
+PHYs, and power domains.
 
+> diff --git a/Documentation/devicetree/bindings/usb/nvidia,tegra234-xusb.y=
+aml b/Documentation/devicetree/bindings/usb/nvidia,tegra234-xusb.yaml
+> index 3f56110be9154..4e4d7fc352f15 100644
+> --- a/Documentation/devicetree/bindings/usb/nvidia,tegra234-xusb.yaml
+> +++ b/Documentation/devicetree/bindings/usb/nvidia,tegra234-xusb.yaml
+> @@ -152,6 +152,19 @@ properties:
+> =20
+>    dma-coherent: true
+> =20
+> +required:
+> +  - compatible
+> +  - reg
+> +  - reg-names
+> +  - interrupts
+> +  - clocks
+> +  - clock-names
+> +  - nvidia,xusb-padctl
+> +  - phys
+> +  - phy-names
+> +  - power-domains
+> +  - power-domain-names
 
+[Severity: Low]
+Should this required list follow the canonical DT binding property order?
+
+interrupts is placed before clocks and clock-names, and the vendor
+property nvidia,xusb-padctl appears before phys, phy-names,
+power-domains, and power-domain-names.
+
+DT binding conventions put clocks and clock-names before interrupts,
+power-domains and power-domain-names after interrupts, and vendor
+properties last.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-tegra-usb-=
+v3-0-64bea49895d1@nvidia.com?part=3D1
