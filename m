@@ -1,88 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744669;
-	b=uZHK5PzUZ5NBgjmNzQI5hwhMR3jfv6lRSZHJS2uGWBXR8GtrjaRpV4Vnlv3dX8ZMeb7l
-	 +vsIOoBXmJJLFGfr3Lct2HT3xFTVa0NYKgdqNSysiTy3roe7FycJFBl/6e1IINYwCcEqT
-	 ZdxcF8o46kb2S8NB2fUcWzJtNfucWVCm3behGldV2uLc/HEKXLT4wq24yaWhYBksPhXiv
-	 2iquQd+GIl1bgPwfqsjD+nriSSbn4GCX8pzJCljCfdp9XzxoAQC2S+lir4LHSgZfLIA+o
-	 raDluRQivqlADe4nRHSYv9D/PmogJdsm5L3k0HRxbhlir6M12vD2XGQNgEM+HEeQqsg==
+	t=1796744688;
+	b=5rTq+uB+BT0DkfUYe/7m4vkHf9uHDmdGHfz878LmL8+9kur85iH9Uov4KOU0c6UoFLM2
+	 F90PWKsPmqZ4QrJaNErqrCzPBsOjhdzc5EHr8m82OO0BvsrVJhQTs+mVn9uQQwyU9zY05
+	 g/1bB/D7VuiNXo6e/WSU//BkLBBj1GzI0+OgZF9BnuOvnbo6WuLAu7+HP/YbZPt8dv4F4
+	 LhOGwm7PFTShJdWBShs1MlSxp2gC2jDQIBpbLf+djJZck5Y+6mCZSlh65HxQDdUHP74W7
+	 CFHaMvkl+khm/u8B+wsgcx8JJzn1i32N4O2mkWtAYB97NECqRcmlFaz4Mz6FsijVE1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744669;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=fWIo26ImMPDm+quwG8uT1QKqWyeYfnqJBr+O5P7idKE=;
-	b=tgkAvoC6I1IqzbhK2Ub5Ku64wdtVQY/EXNBF5+ljtyrl1PUQcooUpiDma52QSP6AAR21
-	 uULuUouiqZlCPoYDtcn8tooApCCH+NiOTzw2LUQe3DfoIaFjLJ0m8qPPBu4pqaEuzGnXV
-	 300lIb/r1RaUWMcMuXY0sA9pcmnICLU8dZwr3PaX7vo8HsLz7D/rufEvwrJEDFL+3h8TD
-	 Y4A9zWrI2KRSFFzqER0B0zcx2lY+sUNviUsExM9BeiQMC7N+/DX+cUJZojjUsSo75zM6i
-	 NoJ9Z3a7gKvnFzUdlh80xgTbGQhgUlEaI5cnlMZAwoMmwEyro2pgQmQbuwRdWoZUgig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744688;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=VdMHXxBogqed0wyB1z0UN/saW7OawX07avNNXa4INLY=;
+	b=DjOle/frKOq2VUu6aPNExGIeJ8H8hd5b5hdyVWXiZbRgDOIyfoIeq0JiAhfUZNqbRqpN
+	 mAoxCGF5HAMqN6SegDynpPc5RWeRhPq1PpCalqsgN8hCk5MMe7rKynvwTM36R7r+8ZC8T
+	 fZN6neFaNIYlOPbw8aVVL8BLgJOHvKbdFN2kg68RDIEjDTImBlUFc0xgcDerLKWycrleG
+	 3zMzsVpqu8d6dUHb9OsK8LiGH1tylB6Ga7wCxmwoAzLuTj0LvKo3lvNUK13/y73Wfl60D
+	 CMjrWUGmPiji37bywm2DxklDhvHq9MlyMoqOIhQ+tYoswAkfL0QbC1Ka8Ozahf1Jhnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZyIdaTKr;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=minlexx.ru;
+	spf=none smtp.mailfrom=minlexx.ru;
+	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=qprrzv14;
+	arc=none smtp.remote-ip=31.31.198.150
+Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A92E7606A685
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 15:44:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A92E7606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37307606A333;
+	Tue,  8 Dec 2026 15:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37307606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZyIdaTKr
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
-	by cmsmtp with ESMTPS
-	id av5MxUhmKyb4YaxMixur0s; Tue, 08 Dec 2026 15:44:28 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id axMgxbDsrdTimaxMhxm83f; Tue, 08 Dec 2026 15:44:27 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b1825dc
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pcl_BSsBmK9Co3tdVogA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=fWIo26ImMPDm+quwG8uT1QKqWyeYfnqJBr+O5P7idKE=; b=ZyIdaTKrFieYMjsgIrCuTRUBJm
-	XWLHI1FYhdpD8k3UvCD/2nIhBCOgp0M2Rii6uNXF5QOXt8jog6bBpFko3yhCjEipbUDwp1PeFPmoO
-	RO4B2ce9pONzNF6NUDR7hjf2GLytuAmfa7lSVKUG/o3Gl2y6Kf6SJRLmyLKrj53TV2NxW0yQEHr10
-	k9kybGeD9SYLfBqmT1FE6SvplidJgn0vevWCk9xGpWJH25r8EpAwTDH68lFe8G1dMGzN1BEK6VbEx
-	yrusgsAp9cglLvX7MpcXJBqz7JqKtGFKx2gYd6AZNTH+tZ+bzALE4eQOjskq9cIx6jMK6Hvq253Wy
-	Jam6E34g==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33122 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xaxMg-000000004Kw-1tK6;
-	Tue, 08 Dec 2026 21:14:26 +0530
-Date: Tue, 8 Dec 2026 07:44:25 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	linux-watchdog@vger.kernel.org, Maxime Ripard <mripard@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Andre Przywara <andre.przywara@arm.com>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>
-Subject: Re: [PATCH] dt-bindings: watchdog: sunxi: add Allwinner A733
- compatible string
-Message-ID: <11fe4660-d453-45af-8530-45c0b3b09189@roeck-us.net>
-References: <20261129162118.4157045-1-tien.nguyenminh@embeddedlinux.blog>
+	dkim=pass (1024-bit key, unprotected) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=qprrzv14
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
+	s=dkim; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:
+	Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=VdMHXxBogqed0wyB1z0UN/saW7OawX07avNNXa4INLY=; b=qprrzv14ku30tlsMTvq0Wqf4e3
+	QwrZO8ykx4VCA0Ve+RcGuh6iCVGRRawEjg/NqBu86xYogUl80Jwk7sajsJ/dgBsFtr64RVSZvc/nv
+	4KgC2IB1FUAZQjIoygY6NL6THzAmtST7Akr8HTr11biyan15eCxn6ZyPtK7bghR/02ek=;
+Received: 
+	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(envelope-from <alexeymin@minlexx.ru>)
+	id 1xaxMo-0000000Es5Q-0ZWs;
+	Tue, 08 Dec 2026 18:44:34 +0300
+Message-ID: <c614b508-07e5-44dd-8cbb-67cd21aa53a8@minlexx.ru>
+Date: Tue, 8 Dec 2026 18:44:33 +0300
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,45 +58,50 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129162118.4157045-1-tien.nguyenminh@embeddedlinux.blog>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xaxMg-000000004Kw-1tK6
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:33122
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 48
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfDklfbf8/f0yE9HjuLn1hRIfhB1HwYXRRdwW3vlZUGMJC9VhIig8WZW1sQrJjR1xEQCVaNcjuEMj/J09mRnCiQ0bxtMTkVwn3tDz6Ll0f7P8InUnntbP
- LGm5DYEjiQ10k8PviKLwhDroBJgSVwgPMctFuZsZOaR3cVceyJZRLcYMzAF9RoG/ifGzWdLiJA3jelLtuExbuFNrSfm6Mg6J0fIk9cSVBhkS5sUkq9st0Xy5
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] arm64: dts: qcom: sdm630-sony-nile: Fix touchscreen
+ interrupt flags
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ phone-devel@vger.kernel.org
+References: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
+ <20261207-sdm630-sony-nile-some-fixes-v1-2-14a00d0dba79@minlexx.ru>
+ <4100c849-7533-4885-a9e1-12360e132dab@oss.qualcomm.com>
+Content-Language: en-US
+From: Alexey Minnekhanov <alexeymin@minlexx.ru>
+In-Reply-To: <4100c849-7533-4885-a9e1-12360e132dab@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, Nov 29, 2026 at 11:21:18PM +0700, Nguyen Minh Tien wrote:
-> The Allwinner A733 SoC has a watchdog compatible with the one in the
-> A523: the control, configuration and mode registers sit at the same
-> offsets, with the same key fields and timeout encoding, and the same
-> choice between a clock derived from the high-frequency oscillator and
-> the 32 kHz one.
+On 07.12.2026 15:18, Konrad Dybcio wrote:
+> On 12/7/26 8:08 AM, Alexey Minnekhanov wrote:
+>> Interrupt flags 0x2008 looks like some downstream copy-paste, because
+>> generic GPIOLIB code, used by Qualcomm pin controller drivers, ignores
+>> flags outside of IRQ_TYPE_SENSE_MASK.  Probably the intention was to
+>> pass just 0x8, so IRQ_TYPE_LEVEL_LOW.
+>>
+>> Signed-off-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
+>> ---
 > 
-> Add the A733 compatible string, with the A523 one as a fallback. The
-> A523 entry is already in the list of IPs with two clock inputs, which
-> the A733 watchdog has as well.
+> Hm, other DTs generally set EDGE_FALLING
 > 
-> Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-> Acked-by: Rob Herring (Arm) <robh@kernel.org>
+> Konrad
 
-Applied.
+Hmm, I was getting inspiration from 05d84f973d84d ("arm64: dts: qcom:
+sm8450-sony-xperia: correct touchscreen interrupt flags") [1] which used
+IRQ_TYPE_LEVEL_LOW, and it made sense, because its value is 8, so you
+can see how 0x2008 becomes 0x8. If you trust downstream, that is..
 
-Thanks,
-Guenter
+Never the less, I've tested IRQ_TYPE_EDGE_FALLING and it works as well.
+Which of the two do you prefer?
+
+[1] 
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=05d84f973d84d23e0a249ae5b3f6d7572fdc5e1e
+
+--
+Regards,
+Alexey Minnekhanov
