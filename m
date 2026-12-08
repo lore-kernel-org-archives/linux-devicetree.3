@@ -1,85 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796714256;
-	b=B5UATm71ufSKeYAm5E2/d/LEbuX851L1yhT4YJGucSz1IFO8SDsS+aZt5sBHwTqJF3W+
-	 H3VOug65ZaINxYsGvvhBeEThCVXsXAP8LIFQfSie9UrqwBz+pInocziEeuNzq5Fg2wpHA
-	 SPD7A1oucF1B+MrzLtJph+fdKoWXYjL5v+5Bg14ASqAYIuvTaQ9DpZYv2PEJJejdJTHUt
-	 M5khcNFdF5TMRHB6UP9DM+ttx+QPCN819GPHv8pUyGLImmjHFxd1rq99P1kELsciHe0QR
-	 eeW0Og8R+ZNf+tjv9wiBqSpn5nlVSd5IdXfUCMlFJi8I7E9WB1DDzI3hxqeVJutn3oQ==
+	t=1796714659;
+	b=hkOraF47j5+eeBW4a026s5IaW0//bJuPAJeF+PA2uiDB6KSy+CRf1zTGt2HBfBd4FLaz
+	 IKk9eLwhyeJ3U2lJYk8f/amJsOnf0esscjbV8JnGim6/TpYF+l8Vrhnyw1EAio/thE6mo
+	 msMwsLFrIx7OjC23fkEIDjhKT5NEjKbn71rj4wZdFRJ7tB07WRz4p03evJbG+wsu1Kk9b
+	 /t16pdIuD88OgDqT5jAFd0lJGvneDHPrpn9Bk0dHzsSPZA5eKAhDpqcviX2dgogBTL8sN
+	 PNhTDUDD+cY8J4bsa203SZg14YSd0dHzCNoigE3C3JyBKf10fYEX5gOe4mWeWXvtC/Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796714256;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=oCPVyrxk7kseKgmCocOsJvDDypLDBIINZ5t8anHnuB4=;
-	b=CNoZygx+D4tFgEB8I/nUzGwTy6sa9LSLGa6LVrdWfHIwVWOS1r1Bls5FAi6hpNgVUN8Z
-	 INoDCzFhRGcQkkN3ni0D2Zl25KPW2+mRBURIpkkMfQEextrDIZTW5ednwV8IsQFYWNcM/
-	 J9r0O6M3uLpZvBW6GWvkkkaATSS4GOoqTGlDgPUOdq35zXXaZwb7GN/bPwV5drlxSPQS9
-	 Ek+LNXBAWrGY8UG4SCS5EttPE3E2z5FQsVe5zMCDRfcMcX4c2K3LfWYUNvepkKsnDzNyH
-	 AOHbcVuG4djMEkrhVeB7k43Qwkp4vgzLG8okaqudKi/HjeVOyYcWdmWqyRFWO9RjFlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796714659;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+	b=aWVtGjNqmnTvBdh3okreY4hQ4TlxWx5a0BoGIcHgKZ1yuM19nbEa8O/+jtBtZuH0Kama
+	 jckwvTGm9fS4N8/jY4nJVpNYWxRnvIHl64FxrNEjUz51vYe125HYZhguQ0sYwbRIF1y7F
+	 3DPEP4IMCyUbdJxvWqta9m1MhbYExu23VaJ4uRxR68cVfQKXVBmFu88HXY4BOdlWXAYYD
+	 Tr0ay56IQFuROboASUBfVKsLAlI/atXjQackSEP/1YI0mKA8Lg7WNjKVuS+BHTIISCViF
+	 Y5ItdppXsYCmxz8soCzRYBeUMoYJzz2slzR0/vzKwISt+/pOcm55JF4Vs7qk2Ojwzqg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=I1WbGQ+B;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFpsmkos;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
+Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1786F606A31D;
-	Tue,  8 Dec 2026 07:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1786F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58712606A32F
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 07:24:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58712606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=I1WbGQ+B
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6A76D205BD6;
-	Tue, 08 Dec 2026 08:17:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796714252;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oCPVyrxk7kseKgmCocOsJvDDypLDBIINZ5t8anHnuB4=;
-	b=I1WbGQ+BhveOhPx99XNNUZc1dXZi/URaEN9xhTcqSilKqPHHKGravwkvqGaSetCfidOh9S
-	zXpnv8s9Vcf2PK3A5izWMJI9xmWMtUUn0M0ylQLAenYPmcVkGI1AzAkqXp8XZV99Kldj1g
-	vqB61Mmb3R0k7JtfikAFOCfkXfCVUlq9jcDL4pc3gJJc58gzIqR4MQiR64Dn7f5YTOK+c9
-	zW5zfbwBT6Jv3Np/WVqhBjRYyY391P+PyJZBPIbEsNc7Be0xUFQxHonVgh0c0w/9a34Rhr
-	Q6kYDZn6bWt3l7Oeg5mSnNPomfBFk5V93jWiOlYC8vW/KuQgzz632YxUFvtMrg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796714252;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oCPVyrxk7kseKgmCocOsJvDDypLDBIINZ5t8anHnuB4=;
-	b=O7AwGSINdww08rPzn2HhKqMSrfPSkysBFm/1B/7mLBhv8DdTjunLeEcsUda1sRIn8Vcz34
-	78ATQZDG9CvpHYX4n4JcH5f1RQrKjfZzl0adKFdKLcbGiBDN79YheoIQv7lRWdHdon7ZAf
-	klY3JD6abONQXg99CKWIqcj9IDVbn+oVMmE9FsWLVWW8UyNJFejSVRf1W/JVJTX4/vctQB
-	3REaOC4GG83Fsk7sEpzkRCkX/TqIRPCP99c1xuLtUkHKpHmOPEQ5F+oQh4Tyg1trG8v6+0
-	bcSaRIOuBrmBjFXwUPqO1Loptk/YSsd1qe8k6Jn+dS1l58TPtZ6CA5eyZXWGLw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796714252; a=rsa-sha256;
-	cv=none;
-	b=c+D88kmeOAq8oeRvbr80bxNP5Snnkju6SwI0smyzEumr1WdiUKlMW/3u6ct46NyADMsi9J
-	xhSfIyuiUiX7Jc+zqjsSeWlBQxx09NLfGb425qeNQfdnHYMDaROnEj/1uI8HNSEcsuj91q
-	OjtK/Juu11YjE6ZQTfYeLUrLPI5S0v2LERg21T9Y/I2K8K+c63rw6P4emvvdcmr3MLJ/yQ
-	QWP3McWd5vqZ6fxJH2U89EWcZB/xqwDDyWMzP2QmbhKr0+TWCo+8zUGOKx9LK2u1h9xpwa
-	Cv+/qGT/7XNVy3fhpXbdViqIGrzipE5cGXC4tm9a4WdjYGjDTyU7adoO+me0/Q==
-Date: Tue, 8 Dec 2026 08:17:32 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: zelong dong <zelong.dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vincent Mailhol <mailhol@kernel.org>, linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, linux-can@vger.kernel.org
-Subject: Re: [PATCH v1 0/3] can: flexcan: add support for Amlogic A9 SoC
-Message-ID: <20261208-solid-adamant-panda-13e51f-mkl@pengutronix.de>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFpsmkos
+Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b0ca1ebc8bso33825167b3.2
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 23:24:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796714658; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gSyk5/3bB4tuw2Z8K6aSYRX3XbQqzD0tOiGVo2+L032aSGrLo6lUmX0j+5XDrlrW4r
+         CTmTT9tKcL2CD1417qKqIKHasiGHNkHU84YrkOwMTwB+u5uMscicR4dn76CEIYLwGIao
+         8nkNmwAV3mOD2x2OQYyLmIJ3eOLJt9Ao5iO+JuSDndohJD8Th5E0Ajf6GQGqcY9V2zoX
+         eZBHHjDA/E32HbHDybBsA8+NaUlk2u2F/mm1MrAq5hjOhcqzCMFksJArBaoKSA+SRsg4
+         QNK7uOGe7ecUR3qDSV+NPYosbxiHhCEog9rbrukefn3POyg9yD2i31ztIomvzqze8JY4
+         Zv2g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+        fh=SfM/BTCnV5SfxP1eLAqNPPxBnSdyiQYIIQR0o9m87mI=;
+        b=Y1u0B1ORwEpgjYzCPki04B9mqRuKYFOevCkK6TquaMhn1hDgrJ+M6jsylkbuZP4F0x
+         XYbw89XrEZVIUz4MGsVIuyxapd/EohIItqb+yXUuJFnzF5apmnUw2Ccz5IqWi6WC/1EE
+         4FvtPc6Ts/Bne7xyk0kBT1GXPM2xMF/VC24CZ/h8T8OuvjpPd/h+cgacc6pimGtWzyHv
+         BQm5gcDhrpLwLR/2OOZl++tuVWGb1u354SAF4m40gEZbhb3jmenA1eF3TWeh+tVLkC9l
+         2YUAbr8sWBJw+syemaoHEpjxot/n0wfsxPzENVIN5PR5SjLz/gpB/L8syL5AeF+a2O+W
+         1kBg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796714658; x=1797319458; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+        b=aFpsmkos2Q7t6QgLKIF7SfMMGO9kH1U42er6MLHRR1XAr1C0zB5iv3+zytE/TuIH4o
+         ntiuScZEQ0uppVsX/SnsukcQue6Wy5y+Z8xh2grLAbJa7KxAVP8vaag5eAm95izdV0qC
+         Zu9LcICUxKN8daE8hkuc4O5HYHz+io4e0daG9emSc+Xp/pm7y0STX9EWmW3rXzNn8G5J
+         gdcTgoNqkQW2KI46TdxEtXXJQLz+xwR62c61YPw68LGtH3B9lHYAO13VduOt1LSHQyY0
+         QHqSOhoUMBzj6iWX+Qy/zQRmVQS7qOvHoNzl1eZ16EqJ9B7Yv6bZ6AP2X6qu76r1meYS
+         ArFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796714658; x=1797319458;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+        b=ni0qptZ/JomtLgGXpSpTXSIB9YEVsWGGp8FG0EqDR5g50xYFTUdHEm3OIr3yUTILnP
+         XAlqWS1ODr6Qoz5+zkb5cdI/JjDjO/yV+NjjOZ3mYrh9SPDfq7Zq85M0XaflAm/oJMhI
+         qtwUQlQXIsv2oEnl5akrh2tkSLI8fxBi26uWluUHteOJjM9/iuX8FokAyMFT/QnbZOk/
+         wFF7dNKVNdFlZai9o3zidpDpnCQf6LKNQYdhWshs+ym3jGy6V0c5ZtZmMpC+c9+sXR+c
+         RL8mKmjk8YMJwxxxSJ0eS5xLYFVjEP1XZvr3k8MlVrhbeTi5TFCSyF/bkORIOFoA17+N
+         zpMA==
+X-Forwarded-Encrypted: i=1; AL+hErEssL9pSQdKBZEteecsaVcFlthqNNYMjEj1jV6w/WG4bhAoVW9OQA3BrnCHLOeUciSlN6/OQKpCXyxm@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4uwkikL4rkPu98tp314ZU3yyGf5rBaqku9h9hb/3bJDh/M+A1
+	FIQMixRugPf2FVgoAVQbr3kBZjZu2Qs7nt/p+njcYKcDFG9jWmfuV81mP04d5R9ywamVx33NQAo
+	RyS+DkptShFOCD5gShgzRJFGHTgvw794=
+X-Gm-Gg: AZFdTZdGXbFm68tFsAj97BKf8WdxalEqdl/ns6OkHVg0XDgqCFHWFiYK2XJyPdpmwVZ
+	ipqg33IEmnbYpMv+E1tcjByGNM/26mJ6UtyejNoSYsfg2IZ+7KkF19yi5SRIqija6BNfZhjcXl5
+	rfNxvqTHBxRMRU9AFfEZSpwte/aZ/+RZOgPr5UyCaJ664J4Pv6pRECqgfKOGH0fWZtGu3NYfKAf
+	F4a39woxhV55h1kSkotWEuIJ/UumxpJETxScG0NjxgVTSirDjusbEJUg4+/bLTqeefoarmDWPtW
+	19m+oP8r24NCS0hdIofZda2lhQhQy4VxFgu2T+1VpwCYoidkG4X7E2LKXHaa6GLGL9ZX2rWrdMn
+	mVVU5wGlPXNnDlPi697JgOxWGWl8EEOoNtuDpo4kJSGUN//yuu5J8NYPYMUgEfV4ZevFDeMgKY6
+	86fmYBw31V9mpczUTW2LI4kkFnv49EQS/rSWY31H+S+Mm7+Xs=
+X-Received: by 2002:a05:690c:79c:b0:8b4:e2dc:3f18 with SMTP id
+ 00721157ae682-8b659db80c2mr67438557b3.3.1796714658190; Mon, 07 Dec 2026
+ 23:24:18 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,49 +105,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ya4j6r3mrnx5ms3a"
-Content-Disposition: inline
-In-Reply-To: <20261208064513.857997-1-zelong.dong@amlogic.com>
-
-
---ya4j6r3mrnx5ms3a
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-2-5981a5a9700d@gmail.com> <20261207-haven-arrive-8f07b1223590@spud>
+In-Reply-To: <20261207-haven-arrive-8f07b1223590@spud>
+From: Michael Reeves <michael.reeves077@gmail.com>
+Date: Tue, 8 Dec 2026 18:24:07 +1100
+X-Gm-Features: Aa3M54rR0n5lgsnfDyARISqrTQN3UdKFnIgfo7JCxX3TwBw6WLy0WJdeoLNV5Jg
+Message-ID: <CANpmGNtJeWGsoBi6C581Dug7PDz5nbJDeSg9jn71ezsET+xrVg@mail.gmail.com>
+Subject: Re: [PATCH v6 2/8] dt-bindings: input: Add common HID properties schema
+To: Conor Dooley <conor@kernel.org>
+Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
+	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-input@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 0/3] can: flexcan: add support for Amlogic A9 SoC
-MIME-Version: 1.0
 
-On 08.12.2026 14:45:10, zelong dong wrote:
-> From: Zelong Dong <zelong.dong@amlogic.com>
->
-> The Amlogic A9 SoC integrates a FlexCAN controller. Besides the standard
-> FlexCAN register set it has a second register block holding the top-level
-> controls (version, DMA configuration, timestamp and glitch filter), and it
-> needs a dedicated "core" clock in addition to the "ipg" and "per" clocks.
+Hi Conor,
 
-Thanks for the patches! They look quite good. Please fix the sashiko
-feedback.
+On Tue, Dec 8, 2026 at 6:32=E2=80=AFAM Conor Dooley <conor@kernel.org> wrot=
+e:
+> What does "non-localised" mean? That whatever the device reports is
+> accurate, and the populating this means the device does not report
+> accurately?
 
-pw-bot: cr
+No, the device here does not report anything at all. This property is
+filled by the bootloader.
 
-Marc
+0 is the default value to mean that the HID device has no specific
+localization ("Not Supported" in the spec [1]), i.e. that the specific
+localization is either unknown or irrelevant.
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+In the specific case of Apple hardware, it means that the bootloader
+hasn't been able to determine the localization of the specified
+device, or that the device is not localized.
 
---ya4j6r3mrnx5ms3a
-Content-Type: application/pgp-signature; name="signature.asc"
+> I dunno enough about USB HID to know why this is needed, but it is odd
+> to me that something like this has only become required now.
 
------BEGIN PGP SIGNATURE-----
+This isn't for USB HID (which can report it at runtime). It is just
+the HID country code according to the USB mapping table [1], which non
+USB HID transports (here Apple DockChannel) use but can't necessarily
+query from the hardware.
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxevCQAKCRDMOmT6rpmt
-0v95AQDlz724qOHQg9wRx0cbyu9gQY1sGUbZZPGm2oy8Z8S9agD+LXlDQosEOQee
-9go2qHoKtW24I8A+qW9uhdGNqGznXQ4=
-=LHVq
------END PGP SIGNATURE-----
+It is needed now, because for Apple DockChannel HID devices, there's
+no way to find out the localization at runtime, and it must be filled
+in the DT by the bootloader (which Apple does for macOS, too).
 
---ya4j6r3mrnx5ms3a--
+It's unprefixed in a common hid.yaml schema per Rob and Krzysztof's
+feedback on earlier versions. [2] [3] (in [3], Rob is referring to
+[4]).
+
+[1] Section 6.2.1 of
+https://www.usb.org/sites/default/files/documents/hid1_11.pdf
+[2] https://lore.kernel.org/all/3b5ac166-17aa-4418-bdb8-c7b9de22b991@kernel=
+.org/
+[3] https://lore.kernel.org/all/20261006160049.GA2406717-robh@kernel.org/
+[4] https://lore.kernel.org/all/20260925121638.9F4B51F000FF@smtp.kernel.org=
+/
+
+Thanks,
+Michael
