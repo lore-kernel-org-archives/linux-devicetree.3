@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726294;
-	b=FRAJAJ4lbFlZ29oE+pbJYHGdJkx1dfMpDG4hOUzEV65LJLdNfV96x1P3LfGMYuzDrSrF
-	 RK0bjBNVl2nZ5+wqMUVQSq8UjyGQ5GaP50x3SnYdj4O1c9EM/zqraUQNTmSI9/uJS0+nu
-	 Q/dF3G66lF2djzFHXxoogXjyeEVgBkFSpjrL81zz0iZje7QVmTyieHT2w9NnnmR7BTR4r
-	 vmZaeRsdInClZXdqcx3neIVs3H020uNXfpmufpmN0mOtVNYkpHXjW7DdOOAhsWtj100U9
-	 s1axZgKvKVkUY5m/nQN9bO53QAD2CjE9QHprVWcWBr5+uHIF0X42X2RpDlVcqYp9i0A==
+	t=1796726315;
+	b=WIeCr2etWI/U6c9gZyQhMKBq1XK5+NHqlVGoeq+YJPlHnm7hlILc/Zqe4G9dK0chE633
+	 3WASCVHHyBpQOt+UpkJUqD/+/tsem61pFyBkndnZJNb0wUjFSBjlo3pS3CQw8ol0tLtlG
+	 WJ4sHE2g4nlytcx3I/dcZKrMtRJ9PhOfP2U1cvL7+ZgXqiddCr24PXe58rClaAWmTkYv0
+	 /oNhYh9v04n9FSt3KkLn3wsgdhOULfZH8PirqL6+P2g+IAvYoUUVstlKa6gopd3fw9C7e
+	 gnTtyhGtPsX9IGRb9p08+iJEjiCaGUzDTSXpQgcbPkWQu6umuOD8/E3O7p9GJZ79U8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726294;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=AceylFuez4B18TmA4TJdSO7wETP+3M3tDbuVx5euHbU=;
-	b=I8XLrjVPonp58VtmNIyW3+UkghR5sRceX+rVvXOrnFvtmza6VIpHv8UJre5qem58WsoC
-	 bQSF0Y0P9VIZ8aP1Rq7rDURhVG1t6bbNm4v1Rob77lmGmUnLgFHHd+R46cr+ueroJnICF
-	 LOiNn/mG797wi31+tiqwrqJydtJmyna2ujeB6pGDZLLzxTkE5N58zmsfolXlcNQZurZ84
-	 e3MeAmLM+VlndXfgjsShAfTE9mLl2vjsGGm+zVB6qc+2UnuIIKLgHmxUxjyypje8F9HA4
-	 S4E3Xtkc0d5iAWTQiuiRwofJ1KkOKxaqd2lRJcJ+waU/ZeWzz+LAiCbjpbzp68KjUvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726315;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=FN/Dp9Zq2NbmcaJmSJn1g+WeHX1akCohqMTH9vaLyn8=;
+	b=j+z3PPdGFGa1wxYOSOF+7NKeAhK9NNeDxrmLRpZqTJqOe2PvW75WQcJuL4N0YjQiM1WY
+	 2dEKTZdmJeOA5+QyniSjav5KymBjoYylZJPwyjlcJPtSrGa/n1hzUxJrMRCh1XQ7d+xoP
+	 q4bOr4mgKUcWEjF3vNiI/B7+3SNdS7SpmpX4tezEg0KFIzIlKtBwHqzGMMzxblXrS1COB
+	 kA9cGx7Ui5uRDmsJm56Jpnp/eUU9frsV4WwKhe/65nco5C5ZMojrMPzi/4UlYMmOxQCDq
+	 McXmQfoiE7PriVuty+KtHl++Hpv6kjj8lzcLls+pXtqLWhpCCdeyxY5JoCr+wMWr8hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="GhK/WwDs";
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEtIFKM2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A5EA606A31D;
-	Tue,  8 Dec 2026 10:38:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A5EA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589F3606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 10:38:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=GhK/WwDs
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261208103805euoutp024986b5e94e9f5a7bfc8f0c0a73956ef7~vQQl3wKZe2534025340euoutp02S;
-	Tue,  8 Dec 2026 10:38:05 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261208103805euoutp024986b5e94e9f5a7bfc8f0c0a73956ef7~vQQl3wKZe2534025340euoutp02S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796726285;
-	bh=AceylFuez4B18TmA4TJdSO7wETP+3M3tDbuVx5euHbU=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=GhK/WwDs7KLC51wDe6mtDNcNxAHnlvBadzAc43PNIEHMkzs36SRn2ZbS1lYM/MTpa
-	 SwiZExndDVCgpkSn+jdOmMAH7AtTM65LpdyeSj104Tcu5mS/FgAEM8fZzQsQuIhlec
-	 GKkkQAGAJmTvsgBTKEU9uNAfqky8IJjZlCkAddVQ=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261208103804eucas1p1fc011014526369da246585c4adb8b522~vQQlhefIK2523425234eucas1p1-;
-	Tue,  8 Dec 2026 10:38:04 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261208103803eusmtip236c0da9d43ae7d910faa4e726168d50e~vQQjz8SJ82613026130eusmtip2c;
-	Tue,  8 Dec 2026 10:38:02 +0000 (GMT)
-Message-ID: <397762e6-7cb9-4aa7-bc7b-62274c757376@samsung.com>
-Date: Tue, 8 Dec 2026 11:38:02 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEtIFKM2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FF1D1F00936;
+	Tue,  8 Dec 2026 10:38:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796726315;
+	bh=FN/Dp9Zq2NbmcaJmSJn1g+WeHX1akCohqMTH9vaLyn8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kEtIFKM2J8M8NELfwx7BFhSAUB6BArxmLvWb8TH2SsQZWDpbLfg+ZEJ0KajDEhWmG
+	 x0uHnAH4KejBB/B9XEAYfhvU8rx3vSQ8LUkSMxZ+n1/jMxU1P3rC+QMJ+3Z8dR3dBI
+	 GB4StrYCI1tX7be7Akp38v/9e7Lf0ERAtDUymUy6NmqK4pUqXjF6Vl6VNtx8vXU91T
+	 KsgVcj48+yjSmb9/ZeGQYbq6DM6CSLK2UI5aNl0UpF9G3o2Atx92IshN0v5F5lTM2j
+	 rRj9wBYBKN1XmjR736d4ECWXPvq/+B043vbOCGUOU/UOmj1+iX572MPyH1nEnvwdE/
+	 c/owTi2ErcqEA==
+Message-ID: <sashiko-outbox-256210@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 07/10] arm64: dts: qcom: purwa: Add camss node
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Wenmeng Liu" <wenmeng.liu@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208-hamoa_evk-v4-7-dd77cb623734@oss.qualcomm.com>
+References: <20261208-hamoa_evk-v4-0-dd77cb623734@oss.qualcomm.com>
+ <20261208-hamoa_evk-v4-7-dd77cb623734@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,70 +60,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH v11 7/8] of: reserved_mem: mark /reserved-memory entries
- with MEMBLOCK_NODUMP
-To: Wandun <chenwandun1@gmail.com>, robh@kernel.org
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-	chenhuacai@kernel.org, kernel@xen0n.name, tglx@kernel.org, mingo@redhat.com,
-	bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
-	saravanak@kernel.org, akpm@linux-foundation.org, pasha.tatashin@soleen.com,
-	pratyush@kernel.org, ruirui.yang@linux.dev, robin.murphy@arm.com,
-	ruanjinjie@huawei.com, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, devicetree@vger.kernel.org,
-	kexec@lists.infradead.org, linux-mm@kvack.org, iommu@lists.linux.dev,
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-	baoquan.he@linux.dev, rppt@kernel.org
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <06f1d27a-3565-4a23-8178-febb0ad7ae98@gmail.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261208103804eucas1p1fc011014526369da246585c4adb8b522
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0
-X-EPHeader: CA
-X-CMS-RootMailID: 20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0
-References: <20261208024932.2843062-1-chenwandun1@gmail.com>
-	<20261208024932.2843062-8-chenwandun1@gmail.com>
-	<CGME20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0@eucas1p1.samsung.com>
-	<06f1d27a-3565-4a23-8178-febb0ad7ae98@gmail.com>
+Date: Tue, 08 Dec 2026 10:38:34 +0000
 
-On 08.12.2026 03:59, Wandun wrote:
-> On 12/8/26 10:49, Wandun Chen wrote:
->> From: Wandun Chen <chenwandun@lixiang.com>
->>
->> Mark non-dumpable reserved-memory regions with MEMBLOCK_NODUMP so
->> kdump can omit them from the vmcore.
->>
->> The marking is guarded by CONFIG_CRASH_DUMP and either CONFIG_KEXEC_FILE
->> or CONFIG_CRASH_HOTPLUG, so kernels that do not build or update crash
->> ELF headers do not pay the cost of splitting memblock.memory entries
->> at NODUMP boundaries.
->>
->> Mark the regions from an early initcall, after iomem resource
->> registration, KASAN initialization, and arm64 pKVM setup have
->> completed. This addresses the boot-time issues reported in [1].
->>
->> The main reason to use early_initcall() instead of any other initcalls
->> is that some drivers' initcalls (e.g. virtio_mem's) can trigger updates
->> to memblock.memory that may race with fdt_mark_reserve_mem_nodump(),
->> which does not take a lock. Therefore, run fdt_mark_reserve_mem_nodump()
->> as early as possible in the initcall sequence.
-> Hi Rob, Marek,
->
-> This patch was reworked since the version you reviewed: the marking
-> now runs from an early_initcall instead of unflatten_device_tree().
-> I dropped your Reviewed-by and Acked-by accordingly, could you take
-> another look when you get a chance?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: qcom: purwa: inherited 300 MHz CSIPHY OPP
+  mismatches camcc
+--
 
-It's fine from of_reserved_mem perspective.
+commit 86cd75cd705454b52ae95e7530ea83c18b0fa89d
+Author: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
 
-Acked-by: Marek Szyprowski <m.szyprowski@samsung.com>
+arm64: dts: qcom: purwa: Add camss node
 
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+This commit configures the camera subsystem node for X1P42100 (Purwa) by
+overriding camss from hamoa.dtsi and deleting the unused csiphy1, csiphy2,
+and port nodes.
 
+> diff --git a/arch/arm64/boot/dts/qcom/purwa.dtsi b/arch/arm64/boot/dts/qc=
+om/purwa.dtsi
+> index 4348dd3d1dc59..1f37512cef5ce 100644
+> --- a/arch/arm64/boot/dts/qcom/purwa.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/purwa.dtsi
+
+[ ... ]
+
+> @@ -19,6 +22,8 @@
+>  /delete-node/ &cpu_pd9;
+>  /delete-node/ &cpu_pd10;
+>  /delete-node/ &cpu_pd11;
+> +/delete-node/ &csiphy1;
+> +/delete-node/ &csiphy2;
+>  /delete-node/ &gpu_opp_table;
+>  /delete-node/ &gpu_speed_bin;
+>  /delete-node/ &iris_opp_table;
+
+[Severity: Medium]
+Should csiphy0 and csiphy4 drop the inherited 300 MHz OPP from
+csiphy_mxc_opp_table and csiphy_mxa_opp_table on X1P42100?
+
+Both tables in hamoa.dtsi include opp-300000000 with
+rpmhpd_opp_low_svs_d1, but drivers/clk/qcom/camcc-x1p42100.c has no
+300 MHz step in ftbl_cam_cc_cphy_rx_clk_src (only 19.2, 400, and 480 MHz)
+or ftbl_cam_cc_csi0phytimer_clk_src (19.2 and 400 MHz).
+
+When a sensor with a link frequency of 1.2 GHz or less streams on csiphy0
+or csiphy4, phy_qcom_mipi_csi2_set_clock_rates() picks opp-300000000 and
+votes rpmhpd_opp_low_svs_d1 via dev_pm_genpd_set_performance_state().
+
+dev_pm_opp_set_rate() then rounds the clock up to 400 MHz, while the
+power-domain votes stay at rpmhpd_opp_low_svs_d1 instead of
+rpmhpd_opp_low_svs because the PHY attaches power domains without
+PD_FLAG_REQUIRED_OPP.
+
+Deleting opp-300000000 from csiphy_mxc_opp_table and csiphy_mxa_opp_table
+(or replacing them with X1P42100-specific tables like gpu_opp_table)
+would keep the power-domain votes aligned with the actual clock rates.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-hamoa_evk-=
+v4-0-dd77cb623734@oss.qualcomm.com?part=3D7
