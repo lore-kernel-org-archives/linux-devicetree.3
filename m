@@ -1,57 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719786;
-	b=mKeW+0RIEP9sH7s9Ghxq+d8A0sAAs+htH6Ix1NQVUGCS834v243V5gH44Cr64l7zrEp2
-	 99JugY+bndR9dDK6OYaS1Hwg+r4PK3nB3crMcQ68q5+jshoAwb4Bb6x9ol40XbtYFE0Hr
-	 0jYdCTEYFYpTPWgpnA9mC6vRRXBQ4whm4RsN+oa545a/3hV2QuvncZx9NTlmGPfRCW+16
-	 q+TnRfT8glM+os32CbQ35/Qdd5pT+xni0fF8k0mnicF1Xn0o2W8lrDTnqv6hvGr9FUFEk
-	 4RR/rzuN07eEYHTu1+cGTT0oIEecFESA9EExTCFiCTnWc7kICfCNwHbuDzJqhRL6WMw==
+	t=1796719803;
+	b=T+FKRmgYUZFLwH2bi9x+w+FHUP+1E8Oe7onHTxXyxmoBegIZGwn5fX4M7fvMXkZCOulh
+	 b55e+77U5RWq4/atMDxAja2i3Y3dy2LR5E2pXftInIpq6DQBoAw7PQsrQe7sfIQT9ovM+
+	 WirkxGOA392mTMR4W73qT6gdwVuEEvTdZEGXAEod2151dFelXGXEPH2CnQTwVvvepwGMi
+	 XZ83mbBuDEZY3juv1x2UoiQQ1ThHvcmxjwxvJ5J9l5WB8ZTNIQ1wi8H/XFQh/XkLQ1RNg
+	 /a1vdSwklXqpCt5YoQrWsnSP+WZEWUyEGovCLRD/+HZfYvhwDlXyvLU84p9Gozt/O0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719786;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=eQeEjpabwf3H4rW96hGdBQd+wrrLrW7AZ5h3MZPrttQ=;
-	b=xszaufj3zuLahoFLrYEqS9qVzzIlOb2r+hlLZnPqTk7v7DvH+uQCurFsHEGKgkHWR3XO
-	 6EAofeeVfqiVOT0tV4o/E/GK9gzb8YOJGeGpDED/JkSBPVVVZHQLEIg8hJ6bzuysFOGmZ
-	 hOI9DFIFhJAnWqonuGCp9LO6z64qM5JzNAVlGzKEVJzw1I7Z5VAjku6PvR+qgqTRDZSOC
-	 WSOckek14qBX7UOxDLkgjhna40GLixNVgWtTLapjPdeqEjOJD238dt868iWED3QHqe2KC
-	 R4FSVQwmTKdJODZHV+4NoxNnmkyK4E2baKgl5fGVhygpDVMgfp6/puBmwBf0oI9CiKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719803;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=KkLzHWnen5xkmpzpVx4P46OTFzOeqzu4v7uZ/WgueoY=;
+	b=tvnmrVFIIttqr2q0CBDAcR/SO22CDiPPS6P0nL1hVVQgYHbtKlqWwRqj+KdiFYkrhr2d
+	 XFDsrFX7SbeYq5uuaoZGV9z8HrQq7mpWpmV9ZlcXFj7mHzM+CSUlLjMNx7+7tl3KoZkUa
+	 awN0KP033opAoCY87kaDeeJdzTIQpXHeoAqJcqjhzFF+CerzLrDD97UY29qCDPFhsKgDB
+	 ryRT7ogr2tXPWlJcD/feO9Y0eVHkZSypOUUz4zpS8ltZFFIYcLUdYQ204Llm/gG9/Apre
+	 OwbaqK4vdbyjx4bkE1jCIGDuD3aKStp7XIRdxccAvS8aBhJNdw3qgz/nUKv9jGLqkWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAu14WZI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MAhrYyRO;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 677BD606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 08:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7917606A31D;
+	Tue,  8 Dec 2026 08:50:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7917606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAu14WZI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFD261F00A04;
-	Tue,  8 Dec 2026 08:49:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796719786;
-	bh=eQeEjpabwf3H4rW96hGdBQd+wrrLrW7AZ5h3MZPrttQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IAu14WZI9LbdTU7b8COdgbGlP1/Q10bFCF+0ychu1WX34qW+twU8q1+3X+QPftLNk
-	 XQfB3Yot2nHDw4sNMJrQFe0YWY1pjRDQIrP9UUP1MIs98mDU+zrYGJUdAe2aeYKU63
-	 zsWPu+hJD8jieCQeI1WaC6HKH5lGJrP4yYzaHua1KYj2Nbe0+R06u0i4cc6DUtcfGt
-	 OjZDyjJXDJq/JJq5hzml5aIZhz15ho3r4MDCPCsDb3LK4XaI8dZ7FQTEQ1WhNudu6h
-	 08FbCuiLj6qVu5VtflpYHdRTNVlhnhmQ/2vbfWysl6QeFO0gaFNLNqCplhN8AwX/Zv
-	 9+TAJp3QYHVBQ==
-Message-ID: <sashiko-outbox-256016@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: edac: Add StarFive JHB100 RERI error
- bank
-Reply-To: sashiko-reviews@lists.linux.dev
-To: lianfeng.ouyang <lianfeng.ouyang@starfivetech.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208083558.2658-2-lianfeng.ouyang@starfivetech.com>
-References: <20261208083558.2658-1-lianfeng.ouyang@starfivetech.com>
- <20261208083558.2658-2-lianfeng.ouyang@starfivetech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MAhrYyRO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796719803; x=1828255803;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=KkLzHWnen5xkmpzpVx4P46OTFzOeqzu4v7uZ/WgueoY=;
+  b=MAhrYyROGmB4iD/zAft98h/SVKvr2uAEpVlMv/sKarKX9yxYgbbd9zNb
+   5t52gytlk0UdgOgUchsYiE1fDAZUo1F4WobE+6UZL6ZwKs9fAmGsyfQ2Q
+   6lNaBKcQgzFos/n7XKD5tdMF6XvpT02b2ty20n5E4XEo2b3bhovLPQJl8
+   gL2NqNKtrqj6HsatKWOctl1h7bHNKfzF96chCFZRYvHo8hwwQ72JYhEpE
+   GR8ETdh+/w/NMR0W3c9c+AmvIE+746a/2oYoA9NK4o6qsPSzIotvpIHhy
+   tS/hD0uu5rudGSihwkOWqu5BQ6SZ3uPluKzFP44hCNcH3oYjomoKnp93i
+   Q==;
+X-CSE-ConnectionGUID: TfZXKjC1Q/6ICMPSrsTcTA==
+X-CSE-MsgGUID: AyRsdIBtRq2hJ/giF7qXaw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5557647"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5557647"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:50:02 -0800
+X-CSE-ConnectionGUID: QmGKCFqWTYS/8DYiFstEMQ==
+X-CSE-MsgGUID: t8dWYHyKRuGmcIhI3I77DQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14785745"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:49:59 -0800
+Date: Tue, 8 Dec 2026 10:49:57 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Jakkapong Saksrisuwan <me@jakkapong.dev>
+Cc: linux-iio@vger.kernel.org, jic23@kernel.org, andy@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] iio: adc: mcp320x: List supported parts one per
+ line in Kconfig
+Message-ID: <axfEtSLUP2E0Hi23@ashevche-desk.local>
+References: <20261208040902.66513-1-me@jakkapong.dev>
+ <20261208040902.66513-3-me@jakkapong.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,62 +81,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 08:49:44 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208040902.66513-3-me@jakkapong.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: edac: starfive,jhb100-reri omits clocks and resets
-  properties
---
+On Tue, Dec 08, 2026 at 11:09:01AM +0700, Jakkapong Saksrisuwan wrote:
+> Turn the list of supported parts in help text into one part per line.
+> No functional change.
 
-commit db2694c40ecf6f9de8dcfea8d4f7973b7290190e
-Author: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+...
 
-dt-bindings: edac: Add StarFive JHB100 RERI error bank
+>  	tristate "Microchip Technology MCP3x01/02/04/08 and MCP3550/1/3"
+>  	depends on SPI
+>  	help
+> -	  Say yes here to build support for Microchip Technology's
+> -	  MCP3001, MCP3002, MCP3004, MCP3008, MCP3201, MCP3202, MCP3204,
+> -	  MCP3208, MCP3301, MCP3550, MCP3551 and MCP3553 analog to digital
+> -	  converters.
+> +	  Say yes here to build support for Microchip Technology's analog to
+> +	  digital converters:
+> +	  - MCP3001
+> +	  - MCP3002
+> +	  - MCP3004
+> +	  - MCP3008
+> +	  - MCP3201
+> +	  - MCP3202
+> +	  - MCP3204
+> +	  - MCP3208
+> +	  - MCP3301
+> +	  - MCP3550
+> +	  - MCP3551
+> +	  - MCP3553
 
-This commit adds the Device Tree binding schema for the StarFive JHB100
-RISC-V RAS Error-record Register Interface (RERI) error banks.
+While this is scalable, it gives less info than it can. For instance, I would
+describe them in a groups by a common parameter (say resolution) and maybe put
+more details on what the differences are. Something like below (example only!):
 
-> diff --git a/Documentation/devicetree/bindings/edac/starfive,jhb100-reri.=
-yaml b/Documentation/devicetree/bindings/edac/starfive,jhb100-reri.yaml
-> new file mode 100644
-> index 0000000000000..1f73cf1d03385
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/edac/starfive,jhb100-reri.yaml
+	  - MCP3001, MCP3002, MCP3004, MCP3008 (1-, 2-, 4-, and 8-channel ...)
+	  - MCP3201, MCP3202, MCP3204, MCP3208 (1-, 2-, 4-, and 8-channel ...)
 
-[ ... ]
+or (another example, I haven't checked with datasheets!)
 
-> +properties:
-> +  compatible:
-> +    const: starfive,jhb100-reri
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
+	  - MCP3001, MCP3201 (1-channel, ...)
+	  - MCP3002, MCP3202 (2-channel, ...)
+	  - MCP3004, MCP3204 (4-channel, ...)
+	  - MCP3008, MCP3208 (8-channel, ...)
 
-[ ... ]
+Find the best combinations.
 
-> +additionalProperties: false
+TL;DR: Give users more useful information while trying to keep it scalable.
 
-[Severity: Low]
-Should this binding declare optional clocks and resets properties?
+>  	  This driver can also be built as a module. If so, the module will be
+>  	  called mcp320x.
 
-The in-tree JHB100 CRG headers export JHB100_PER1CLK_MAIN_ICG_EN_RAS in
-include/dt-bindings/clock/starfive,jhb100-crg.h and
-JHB100_PER1RST_MAIN_RSTN_PERIPH1_RAS in
-include/dt-bindings/reset/starfive,jhb100-crg.h.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-With additionalProperties: false, dtbs_check will reject any DTS node for a
-CRG-gated RERI bank that specifies clocks or resets, while omitting them
-leaves the RAS clock and reset unmanaged (for example, risking
-clk_disable_unused gating the clock once the CRG driver is added).
 
-If CRG-gated partitions instantiate starfive,jhb100-reri, optional clocks a=
-nd
-resets properties should be added before interrupts; otherwise, clarifying
-that RERI banks have no software-controlled clocks or resets would help.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208083558.2658=
--1-lianfeng.ouyang@starfivetech.com?part=3D1
