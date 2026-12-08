@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796739227;
-	b=UFRTPgf5fH2Xdg6W9JOBM5tWuQ6xBBmXunpIM/Tu4WtHpfQyN9JM7tdXkk14/e4l5PK9
-	 ebc1caaa3cl0CFOrMuOXcsIZiHcGgug3tDQCi2+v592Qg5HjZNOgVQ5Ye/aP5pvO0ie0b
-	 ejZVbjHEyiO67kkk3Ys104FFTPrKixTGCGa+mQtMBm43vPH0iJSzAjJGF/NJWaZr/t68m
-	 KL1/nnh64Mv9Tq5RaJYtbKA2j0DXPVY5F9Fla2aaRR7x66NQe1CNWBauO2nZ3GA5cBCoC
-	 9cXFbPKoVvIMdCiGw5SB7+c+Or3SefjtimM9r2LXDJdnzdIneE34KeWMsI0I6AMpAcA==
+	t=1796739219;
+	b=UkchXAOt/VXkdj5sUlc+n359pxgkrXbD2Dgd1ZKWrUy4ZhZ3WAoopSQNAScSaE5YRzH3
+	 Ve7SJyWrm6lmj0I1gOIXyvUGuk/6ETLdJoVv6dDW2CzT3zs3AHY2P7gqSbJd55i6x/QqW
+	 QShY0L6R/gl+hpmuCAqpZhRTIfbGfTDwBL+WIBelErDtyPsovFPntQFy15Bix9BXfYF1c
+	 dEykUIfnSag9eCAjlmS9RFhGAv2UYfaS9YLiD+ktAEM+rxoR17iLxAZyHhjL/pC0qEnnW
+	 8Nc6+cn8jDUWt03KMX1UNpa1N+Pz9mnAIP85T097jAYQWmECbwgyQyToL5Mo5iVzK2Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739219;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
@@ -26,76 +26,75 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=RvfpobJLqPxP8+OSP0sL8/VtaHPGJQNFwDAQtUC+4uw=;
-	b=lszQqSwKH4W4WWC6WNZYB4bW5GMwfUuz8VHxG8mZhJTKH1KFPTLWFRqcjXwwnnoeYqoJ
-	 qYzJYnv4g4crrMbRXIZFxStxAJ4gu2Vpq6YexCBNmOjWmE07EfqVT/ZN8Yh/9QYRmeSeK
-	 9EzHqS/Gagb+pZLs7omiT5ACie4VVUzyfiMoA21ou60UnmnGGL9RMHf+hUR89naiuON8E
-	 qERBsQT5DkIkTx7iYdY1oSSN0b9j6thMNqWqv+WEDV9tH0ze5WkWZGZWoNplBSJUZoKUa
-	 9GoG+yuxbLUtQLWvTuSTAfeFeXp4V3xYCVoVp5+Ge6DGZHVlsW3EDKWJ9uliYFiAcIQ==
+	bh=w2m/CEID/jkuLtwZtpA44vaX2HXs+N3FwCrcUJQVfmQ=;
+	b=R8xgy62ELVU7KhpI6sekA4Hr+NKmr9FrIn5Yp3jIdeY3O3gUvLW7T5ZiZ2y+EMy0lIiI
+	 uqKNWYalQUFnsKIghxLLVi1bUOwStxG7OuB0KnG6g0L9rabOG7AooL6w4z7Ej7c2FRqjq
+	 SnFYXOroxtdHXLlhJ4IXh8nafDmQ8gJxtuhgNIth4F590/1TPVq7M5TX5yMWPpiEiXyYT
+	 S5w2Lzqx5BhVVoWUy3f/bTFVKKSXpQ5fJNUAmEKFlk3K/pRmErBTR/EJDrF56iUe8X3zp
+	 t/sf1XHUeYWbTSZa1x/y9LKSjvV34hkQ5+oDmikyv+BzRP0ezHK3YDXtoaPAc7Wm6hw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foss.st.com;
 	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=emwdKtPE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.41
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011041.outbound.protection.outlook.com [52.101.65.41])
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=YuCpMO+1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.47
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011047.outbound.protection.outlook.com [52.101.70.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51289606A68F;
-	Tue,  8 Dec 2026 14:13:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51289606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF79606A690;
+	Tue,  8 Dec 2026 14:13:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF79606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=emwdKtPE
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=YuCpMO+1
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=INXypmAxdTPt9kZ1lbzbJglEHbF7/BbnwCnWKP336xjqyL+jYTHrAWpDkFhxauWqYUvjAIm0n3NqPIh8GP2VI1TvM8Eo0zOM/szrmV0QRA0iVrZ19o55PlMw9c47PCmbED+24C1JpzJob7qdimsC+Kg0UaPXJZrGvrE5X1sVGteZSqfL1RKQqlkSXnABdIWFrllxbRbNnWyvq02N73sIOb3pmcyJGjY8i9v6gwUxLSFUu9YP17PT4lB5scKtoTdya6q1r3raNuIvEEM9LFhhl/TOpL13OXwrFxfAQ2zXJmtaqEWYrftfKEFzekBla7KO+/KTSKdmd4bYUp+BjYJmbA==
+ b=kwK8W6bq/qooT1YcQ+bzAntmMPw9a+z5jDrNwXAAMxanY4QSfRnE0L2TURPkmObqTqDcdSZkZI8hfnYKzahQdxbOw2sUEdseEBdfXEpQOgTogV4FnWr2rn05xCJcmwhnqNVXJYdTFfBAeTVnpFi4XP9HeFol5BHUFFIpqF2osHU4deuMpkxZu+54taddlkove+R7F7yLED4tvWF1cKjcAqOo/gylA8uQbN20njdyrWAE0ChjBYeTOtGfixWQaQbWqK7+mSoUJfOVMGcz8ORVo1fJ3adfGb0RNAbB0mjaGgMLa8rfOko9AqmcYUf3xfFOjZ1DHAcxAcjLFOHq1Gsp2Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RvfpobJLqPxP8+OSP0sL8/VtaHPGJQNFwDAQtUC+4uw=;
- b=hK3j0Fto2Rs1qEAzMlIwX1H5eKSvRdD3vtHJrjsYSXJLjR2MPgQheZlz+evvJ74cGQt2D4I5sXlBzDCHDIuQ//stMAzaSMtC+QKdMP174f/wJcrxGrI++bb6ooVaPvx4yh/kJzeevc45oaUIa9z2k4HWMs/SrYKirLo35UNurbtKU6WNeceMaWOX3BBi/8p2Nyryf51MwvX8apTfAchjZZyRpSvm6p90hsYzgBxUt2x0tM18Tv+PrjY6eYqsg+X5rsuGpVsxgc+gukubRuMBd+vneoMKbqsADg747bjkkAO9z+wy/bBMOg0TV75Spgb3wfqNx1lY5sICUy8X4cMQYg==
+ bh=w2m/CEID/jkuLtwZtpA44vaX2HXs+N3FwCrcUJQVfmQ=;
+ b=QZa6hlWmNlFNRR3iq4Y0wVWGHLIipM28X5t96f4WQQ9HuRKR983G/kNY2x/KGzgo/rLYN3ACDvRjs+wl4z5+FKfjd4veOvvOiPJJvZtNuJRpXN71YSKo/iCi2ENZDq2ZbQgdBldVzR8Yi/Zs2yjhLPQZk83KpW+T68Za5dR0iea+WnWw8J1+1T/L/wBnYtOTi/qH9uRFpMhwPrRzUyrUvxAjt1pHtBjEPfWaDiJuFZcZTc2T9XxLcFnjp0Xql0CbP5/zRIURzhroC6tob9TOriTR0012V+lhGehQlhXFGqUxis1ltJfb8Icy30gyx+gvJD1Q5xZWPSwdi993JjpZTQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RvfpobJLqPxP8+OSP0sL8/VtaHPGJQNFwDAQtUC+4uw=;
- b=emwdKtPEVD64D3CLVcPVRT4A8axRTwvJ7wSSNbnoduoBBJy2cvl1YMNJJWOm45D0rIcJxvLVhlxGp+fpsMwaoCrSZ4U59R1kH5ECYWWMZ7D6Xle11Sgz/ui3aRJ9gU/d7PldjIsZ4oRhND9vRutpH5BXe5mZA+qk0oFbnPUzCMmbg6B/ZSXlYnDiheiqAuZnwbEceSg1hso3ZZn6176N6ocITt/AhqgnR8kkbg9WTLQBt69ZpLQCnBK3zoBCkm7LrclZPsUh/azckp3N2O38pRJyg/+A91EzTVCj8HPgWkaO/WY+HyEOaC6TXBAmIS3DxJ6JAx1wEYpOsq4OZCJXkw==
-Received: from PAZP264CA0173.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:236::16)
- by AS8PR10MB6651.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:563::7) with
+ bh=w2m/CEID/jkuLtwZtpA44vaX2HXs+N3FwCrcUJQVfmQ=;
+ b=YuCpMO+1i+trsi4YwrGbN+NmO3FJSi15/3dSKlJrcRF6/z2uZ3nuq2336FCV2ld1EdZj6NppAkBTKBhgSH6nWKLjaqfbT7uUUD1yQSeT41gYpQbJ2Ypn4Pfpoddd5lW3/cjWRVo2rRDbCeLozf82irpQZAf2SoBExmIVNIox8W1hIjuqJ+IQfyRyHTAl1pcBk6zKI5uJ92+QvvzxTqIGMPdOUrV0KVg2zFXj5bcdJ6Zc/R40uV8SnlsZCKn5OBa4gzYjm2rGBg2LZMtS3xdO5WBjzmShRqJMXPsMLi+HsI/mqb5X9NDxMrWMetIj60lCrJT21V+hWqRCWW1K4mHDDQ==
+Received: from AS4P195CA0003.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:5e2::9)
+ by PAVPR10MB7257.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:310::19) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 14:13:33 +0000
-Received: from MI3PEPF00008488.eurprd02.prod.outlook.com
- (2603:10a6:102:236:cafe::7c) by PAZP264CA0173.outlook.office365.com
- (2603:10a6:102:236::16) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Tue, 8
- Dec 2026 14:13:33 +0000
+ 14:13:30 +0000
+Received: from AMS1EPF00000097.eurprd02.prod.outlook.com
+ (2603:10a6:20b:5e2:cafe::93) by AS4P195CA0003.outlook.office365.com
+ (2603:10a6:20b:5e2::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
+ Dec 2026 14:13:30 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
 Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- MI3PEPF00008488.mail.protection.outlook.com (10.167.240.135) with Microsoft
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ AMS1EPF00000097.mail.protection.outlook.com (10.167.242.68) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 14:13:33 +0000
-Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 14:13:29 +0000
+Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 8 Dec
- 2026 15:14:53 +0100
+ 2026 15:14:39 +0100
 Received: from localhost (10.48.87.93) by STKDAG1NODE1.st.com (10.75.128.132)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 8 Dec
  2026 15:13:29 +0100
 From: Patrice Chotard <patrice.chotard@foss.st.com>
-Date: Tue, 8 Dec 2026 15:13:22 +0100
-Subject: [PATCH v7 04/10] ARM: dts: stm32: add TAMP backup register in
- stm32mp131.dtsi
+Date: Tue, 8 Dec 2026 15:13:21 +0100
+Subject: [PATCH v7 03/10] nvmem: stm32: add TAMP nvmem driver
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,7 +106,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261208-upstream_nvram_reworked-v7-4-d525bdd0b66b@foss.st.com>
+Message-ID: <20261208-upstream_nvram_reworked-v7-3-d525bdd0b66b@foss.st.com>
 References: <20261208-upstream_nvram_reworked-v7-0-d525bdd0b66b@foss.st.com>
 In-Reply-To: <20261208-upstream_nvram_reworked-v7-0-d525bdd0b66b@foss.st.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -118,93 +117,804 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 CC: Simeon Marijon <simeon.marijon@foss.st.com>,
 	<linux-stm32@st-md-mailman.stormreply.com>, <devicetree@vger.kernel.org>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	Patrice Chotard <patrice.chotard@foss.st.com>
+	Patrice Chotard <patrice.chotard@foss.st.com>, Gatien Chevallier
+	<gatien.chevallier@foss.st.com>
 X-Mailer: b4 0.16.0
 X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
  (10.75.128.132)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PEPF00008488:EE_|AS8PR10MB6651:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9f9a187c-9c8e-43b1-27d5-08df55357191
+X-MS-TrafficTypeDiagnostic: AMS1EPF00000097:EE_|PAVPR10MB7257:EE_
+X-MS-Office365-Filtering-Correlation-Id: 43075a16-4423-4e4e-a158-08df55356f48
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|7416014|82310400026|22082099003|18002099003|10067099003|261021121427099003|261022075727099003|261102123227099003|261009223027099003|56012099006|11063799006;
+	BCL:0;ARA:13230040|36860700016|7416014|1800799024|376014|82310400026|23010399003|10067099003|261009223027099003|56012099006|261021135927099003|261021121427099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261102123227099003|22082099003|18002099003|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	rGFQiE3PNwKRTp0vO89antgUdvaYOuQ7+4Mtpm9cnfFJyKJqeciD2rMg02WCkMnQz1puqYfnvWVupkC1uQh/8Pt9C4rHK2iZQ6Q7ob7oxOFMaZ6Pw8d6hPecGmYK6w8IEjGu92b7kNnbVyroaV7QYYAmJV3w0yHU7J+QL2XMdtY0zB7mDZGhCzDdpb9WlRfCdQMA6lcDb+ds280IzRvavW0UYiX9I2i822QNxyOoWlv0LG3Rr6TLE16DvbWttfdBuLmFN5VQsJhfuZJbAtNySoaGmNksguvPkoUBVQBsSqZDn0XIRQoVh0DKmIgQFhE8wZ/hEMb7bB4Tf19YOE5wUeIQ+aFArtY9vYPNadhdzIS3C1lcA1LltIg81NpFaSaJxuR8HO2T9mOTVNn/QQyZy3imD7Ur7h8ZAGCEdigF+rCDYV+O0XsWnYC3irzqtHDqXoP9AMOHH4KLkv4wXgSwDVoQU1toFJmXIV0nyyFoSkeWpLhFg1LrNhSU3nuO8CeZT7mHtMnMs5T5vX3lxRbGyMkWHITl3DJtxnIOdFbA0A0T+QYMzPGC37YTTa/J3nThxLgbsjDHjNqRiDt3YN4kEwR+rX2ybacG+IlzpUEujy6BC8La9mIYPqpv2OG0TW6CP9E4P1/3Gucmgz/RLDqC4PYKoyhHRW/MPto73OZ1mOsjqdAKyFxujOTWHg0eGcKarzBvA6DZMHIfMP0bXPpiWQ==
+	lkJ7qIdlz4tbND1Ytq3Go0C23Tqx+qxXRCtEJkgr7iaLnP2vPhTBPHyfHglmAEGhYnjTUvtY6yq42pQUze1bRzs0MLNcmorAhrDoMCpz3a0WHpsKS+exq7OMh/7FiKhPIzc+alqYlJMAp510UUAuv22/r6yOO4Bte7U8FiOS7LDa3/F5TxJKdmcsTDmedfpVe7uKU1YLegBBsioAah+RTorQdZAmBgEuzpo5mxbaX9UEzvWKRxgROHmkXzdqb7Yxf3xt+M7q+sqsepWJzD6m9rLAEsHusrazSdXXmtr1t0QV6AdWTVv8oi3xQMuvm4TWgNHE+DWaeNamuAjnYauzR1avIwsanx2CNEnPDBAgKd4WDhs88PbPq+/n4SKv7Xod0GZ8NHKFzM17GOJCiIVf5jc4HchBkjJ5x5FlDrJt8v8xHzuk9j1nt4CiPgUIb/1Vbz/ZLbNktF9yPGXarkxdnbEtgpfqLMD2p//7euMvyP8c3rz1rcVqhEHxAA6y0qGSCkeRwidIqnQYF+TuaEfOlwJc00VoFmk6wIc8MY5dkZ1u47HwB0hsuo2fbS/ALkQZBjdkjyBCVTtt6EU8DvlNoxa2SG650xZYsJDFYWIT/AaiKJ6VbtARYxL+LbALFyXYw4v5S+VTei/WQ1phnnOt5QRneam3QHwWSREI/Go7f/IIt0TwKqrUjP/yPMe/iB9VICTkZaV7LbZviVMFuj6vlA==
 X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(7416014)(82310400026)(22082099003)(18002099003)(10067099003)(261021121427099003)(261022075727099003)(261102123227099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(7416014)(1800799024)(376014)(82310400026)(23010399003)(10067099003)(261009223027099003)(56012099006)(261021135927099003)(261021121427099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261102123227099003)(22082099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	M+1DTs4C8N+FyurOVwuPzMK1/rbJIO4aQP9gbhkdcSfVdVZgxfCm6M85JH5c98Zq5hQfH8gykvy+bcwU7r4C3nFIim48o2GL9fZcSZ89NmIsJvDqbGn+lOOGWm/pVIF1JyjipOVj3r1ykjT5K3ZeYdy3Uo5HxPZH6wItLjQbtBkN+F6PJtzBDAgUN72w6j6hY6Mzr1wfkmh4rpfVKfPP72Tu7pbFLC9wM9Ykg55cWAB+7gtO9LDj8alkh8bb9nzqbrvWd7pFihzzDPM8y4LD0UbH+mBXrr3v7wyZdY9geGZqSCHRBFHzITUYhsGlLyw/UZCtw6H0PYsDEliRTOh3fl3UkT6L0f0TIhnaoz4Xz4xa2pZ4hKVSjhoAARghVJVz3LmqtwXUq8PrgCbSlSEDxGSTJo5Qt5+6OIAUeVGZkgeZjRafDLEzitlLhAyDQwqm
+	I5imxjg+XA1nPWZhl4q8gP1C9ilwLF/N+J2fjR3HcH32zmy25Yn13tgCSrNtZ+2d8J5MZO+uJGewagXghGRf085+pR1RwlUG77JKmFYLTCfud1gVX38bMEyjQP07VfTFEYkB78OixfhkKVBVpydV40ZSIGApXejbfaaqGXhJdjvWz27+Jmz7268GkzT3i/o4bS0y8jjJ3wisrqysKDCBDwyTg36au81kvWJieJ2h0cvZ5YkkWunCRdcLDvN2PeX1EyOcSaRh/WsvEPFludJGEBVu+IKSiUX9jDilYT2B2BZI6OGKrWQdZTzkiNXdv42zfatkwG6LFmh+TCxRkcI9vikELZ1yPAJpOQxq+5qURC/GB7LxCAP1EljFspJOolek8RXsHQ/q9bpHuLsCQXEWYu3Tcqg2/Fq+jDD25Pedmn0qFvJlE5Z5yrzwZ6PfNuhV
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 14:13:33.6417
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 14:13:29.7706
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9f9a187c-9c8e-43b1-27d5-08df55357191
+X-MS-Exchange-CrossTenant-Network-Message-Id: 43075a16-4423-4e4e-a158-08df55356f48
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF00008488.eurprd02.prod.outlook.com
+	AMS1EPF00000097.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR10MB6651
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR10MB7257
 
 From: Simeon Marijon <simeon.marijon@foss.st.com>
 
-TAMP backup registers allow information sharing between different
-software components/execution levels.
-They are described individually as nvmem cells.
+TAMP backup registers will be exposed as nvmem cells.
+
+Each registers ([0..127] for STM32MP2, [0..31] for STM32MP1) could be
+exposed as nvmem cells under the nvram node in device tree.
 
 Signed-off-by: Simeon Marijon <simeon.marijon@foss.st.com>
+Signed-off-by: Gatien Chevallier <gatien.chevallier@foss.st.com>
 Signed-off-by: Patrice Chotard <patrice.chotard@foss.st.com>
 ---
- arch/arm/boot/dts/st/stm32mp131.dtsi | 34 ++++++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
+ MAINTAINERS                      |   1 +
+ drivers/nvmem/Kconfig            |  12 +
+ drivers/nvmem/Makefile           |   2 +
+ drivers/nvmem/stm32-tamp-nvram.c | 695 +++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 710 insertions(+)
 
-diff --git a/arch/arm/boot/dts/st/stm32mp131.dtsi b/arch/arm/boot/dts/st/stm32mp131.dtsi
-index ae45c2023afe..e1e943e9d5a6 100644
---- a/arch/arm/boot/dts/st/stm32mp131.dtsi
-+++ b/arch/arm/boot/dts/st/stm32mp131.dtsi
-@@ -1942,5 +1942,39 @@ gpioi: gpio@5000a000 {
- 				gpio-ranges = <&pinctrl 0 128 8>;
- 			};
- 		};
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 13f5c94b0bf8..eb7b9f746be6 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -26924,6 +26924,7 @@ M:	Patrice Chotard <patrice.chotard@foss.st.com>
+ L:	linux-stm32@st-md-mailman.stormreply.com (moderated for non-subscribers)
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/nvmem/st,stm32-tamp-nvram.yaml
++F:	drivers/nvmem/stm32-tamp-nvram.c
+ 
+ STM32 TIMER/LPTIMER DRIVERS
+ M:	Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+diff --git a/drivers/nvmem/Kconfig b/drivers/nvmem/Kconfig
+index d2f5bb236663..c77634853ee7 100644
+--- a/drivers/nvmem/Kconfig
++++ b/drivers/nvmem/Kconfig
+@@ -516,6 +516,18 @@ config NVMEM_STM32_ROMEM
+ 	  This driver can also be built as a module. If so, the module
+ 	  will be called nvmem-stm32-romem.
+ 
++config NVMEM_STM32_TAMP
++	tristate "STMicroelectronics STM32 TAMP backup registers support"
++	depends on ARCH_STM32 || COMPILE_TEST
++	depends on HAS_IOMEM
++	select MFD_SYSCON
++	help
++	  Say y here to enable access for STMicroelectronics STM32
++	  TAMP backup registers.
 +
-+		tamp: tamp@5c00a000 {
-+			compatible = "st,stm32-tamp", "syscon", "simple-mfd";
-+			#address-cells = <1>;
-+			#size-cells = <1>;
-+			reg = <0x5c00a000 0x400>;
-+			ranges;
++	  This driver can also be built as a module. If so, the module
++	  will be called nvmem_stm32_tamp_nvram.
 +
-+			nvram: nvram@5c00a100 {
-+				compatible = "st,stm32mp15-tamp-nvram";
-+				reg = <0x5c00a100 0x80>;
+ config NVMEM_SUNPLUS_OCOTP
+ 	tristate "Sunplus SoC OTP support"
+ 	depends on SOC_SP7021 || COMPILE_TEST
+diff --git a/drivers/nvmem/Makefile b/drivers/nvmem/Makefile
+index 5e70bad9f0f9..73ec68e53556 100644
+--- a/drivers/nvmem/Makefile
++++ b/drivers/nvmem/Makefile
+@@ -88,6 +88,8 @@ nvmem_sprd_efuse-y			:= sprd-efuse.o
+ obj-$(CONFIG_NVMEM_STM32_ROMEM)		+= nvmem_stm32_romem.o
+ nvmem_stm32_romem-y 			:= stm32-romem.o
+ nvmem_stm32_romem-$(CONFIG_NVMEM_STM32_BSEC_OPTEE_TA) += stm32-bsec-optee-ta.o
++obj-$(CONFIG_NVMEM_STM32_TAMP)		+= nvmem_stm32_tamp_nvram.o
++nvmem_stm32_tamp_nvram-y 		:= stm32-tamp-nvram.o
+ obj-$(CONFIG_NVMEM_SUNPLUS_OCOTP)	+= nvmem_sunplus_ocotp.o
+ nvmem_sunplus_ocotp-y			:= sunplus-ocotp.o
+ obj-$(CONFIG_NVMEM_SUNXI_SID)		+= nvmem_sunxi_sid.o
+diff --git a/drivers/nvmem/stm32-tamp-nvram.c b/drivers/nvmem/stm32-tamp-nvram.c
+new file mode 100644
+index 000000000000..c2ee753fe7ad
+--- /dev/null
++++ b/drivers/nvmem/stm32-tamp-nvram.c
+@@ -0,0 +1,695 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * STM32 Tamp backup registers access driver
++ *
++ * Copyright (C) 2026, STMicroelectronics - All Rights Reserved
++ * Author: Simeon Marijon <simeon.marijon@foss.st.com> for STMicroelectronics.
++ */
 +
-+				nvmem-layout {
-+					compatible = "fixed-layout";
-+					#address-cells = <1>;
-+					#size-cells = <1>;
++#include <linux/align.h>
++#include <linux/bits.h>
++#include <linux/module.h>
++#include <linux/mfd/syscon.h>
++#include <linux/nvmem-provider.h>
++#include <linux/of_address.h>
++#include <linux/platform_device.h>
++#include <linux/property.h>
++#include <linux/regmap.h>
++#include <linux/slab.h>
++#include <linux/types.h>
++#include <linux/unaligned.h>
 +
-+					saes_secret_key: tamp-bkp@0 {
-+						/* see saes secret key feature */
-+						reg = <0x0 0x20>;
-+					};
++#define RIF_CID1			0x1
++#define CURRENT_CID			RIF_CID1
++#define NB_ZONES_STM32MP1		3
++#define NB_ZONES_STM32MP2		7
++#define NB_REGS_STM32MP1		32
++#define NB_REGS_STM32MP2		128
 +
-+					boot_mode: tamp-bkp@78 {
-+						/* see boot mode selection feature */
-+						reg = <0x78 0x4>;
-+					};
++#define _TAMP_SECCFGR			0x20U
++#define _TAMP_BKPRIFR(x)		(0x70U + 0x4U * ((x) - 1))
++#define _TAMP_RXCIDCFGR(x)		(0x80U + 0x4U * ((x)))
++#define _TAMP_BKP0R			0x100U
 +
-+					boot_counter: tamp-bkp@7c {
-+						/* see boot counter feature */
-+						reg = <0x7c 0x4>;
-+					};
-+				};
-+			};
-+		};
- 	};
- };
++#define BKPREG_PROTECTION_ZONE_1	0
++#define BKPREG_PROTECTION_ZONE_2	1
++#define BKPREG_PROTECTION_ZONE_3	2
++
++#define BKPREG_PROTECTION_ZONE_1_RIF1	0
++#define BKPREG_PROTECTION_ZONE_1_RIF2	1
++#define BKPREG_PROTECTION_ZONE_2_RIF1	2
++#define BKPREG_PROTECTION_ZONE_2_RIF2	3
++#define BKPREG_PROTECTION_ZONE_3_RIF1	4
++#define BKPREG_PROTECTION_ZONE_3_RIF0	5
++#define BKPREG_PROTECTION_ZONE_3_RIF2	6
++#define NB_COMPARTMENT_STM32MP2		3
++
++enum stm32_tamp_bkpreg_access {
++	BKP_READ_WRITE,
++	BKP_READ,
++	BKP_NO
++};
++
++struct stm32_tamp_nvram_priv {
++	struct nvmem_config cfg;
++	const struct stm32_tamp_nvram_plat *data;
++	int *idx_bkpreg_zones_end;
++	struct device *dev;
++	struct regmap *config_regmap;
++	struct regmap *bkpregs_regmap;
++	unsigned int bkpregs_offset;
++	enum stm32_tamp_bkpreg_access *bkpreg_access;
++};
++
++struct stm32_tamp_nvram_plat {
++	const unsigned int nb_zones;
++	const unsigned int nb_regs;
++	const struct reg_field *config_reg_fields;
++};
++
++static const struct reg_field stm32mp1_tamp_nvram_zone_cfg_fields[NB_ZONES_STM32MP1 - 1] = {
++	[BKPREG_PROTECTION_ZONE_1] = REG_FIELD(_TAMP_SECCFGR, 0, 7),
++	[BKPREG_PROTECTION_ZONE_2] = REG_FIELD(_TAMP_SECCFGR, 16, 23),
++};
++
++static const struct reg_field stm32mp25_tamp_nvram_zone_cfg_fields[NB_ZONES_STM32MP2 - 1] = {
++	[BKPREG_PROTECTION_ZONE_1_RIF1] = REG_FIELD(_TAMP_BKPRIFR(1), 0,  7),
++	[BKPREG_PROTECTION_ZONE_1_RIF2] = REG_FIELD(_TAMP_SECCFGR,    0,  7),
++	[BKPREG_PROTECTION_ZONE_2_RIF1] = REG_FIELD(_TAMP_BKPRIFR(2), 0,  7),
++	[BKPREG_PROTECTION_ZONE_2_RIF2] = REG_FIELD(_TAMP_SECCFGR,   16, 23),
++	[BKPREG_PROTECTION_ZONE_3_RIF1] = REG_FIELD(_TAMP_BKPRIFR(3), 0,  7),
++	[BKPREG_PROTECTION_ZONE_3_RIF0] = REG_FIELD(_TAMP_BKPRIFR(3), 16, 23),
++};
++
++static const struct reg_field stm32mp25_tamp_nvram_rxcidcfg_cfen_fields[NB_COMPARTMENT_STM32MP2] = {
++	REG_FIELD(_TAMP_RXCIDCFGR(0), 0, 0),
++	REG_FIELD(_TAMP_RXCIDCFGR(1), 0, 0),
++	REG_FIELD(_TAMP_RXCIDCFGR(2), 0, 0),
++};
++
++static const struct reg_field stm32mp25_tamp_nvram_rxcidcfg_fields[NB_COMPARTMENT_STM32MP2] = {
++	REG_FIELD(_TAMP_RXCIDCFGR(0), 4, 6),
++	REG_FIELD(_TAMP_RXCIDCFGR(1), 4, 6),
++	REG_FIELD(_TAMP_RXCIDCFGR(2), 4, 6),
++};
++
++static enum stm32_tamp_bkpreg_access stm32mp1_tamp_bkpreg_access[NB_ZONES_STM32MP1] = {
++	[BKPREG_PROTECTION_ZONE_1] = BKP_NO,
++	[BKPREG_PROTECTION_ZONE_2] = BKP_READ,
++	[BKPREG_PROTECTION_ZONE_3] = BKP_READ_WRITE,
++};
++
++static int stm32_tamp_is_compartment_isolation_enabled_mp2x(struct stm32_tamp_nvram_priv *priv)
++{
++	int nb_compartment_enabled = 0;
++	struct device *dev = priv->dev;
++	u32 cfen;
++	struct regmap_field *cfen_field;
++
++	for (int i = 0; i < NB_COMPARTMENT_STM32MP2; i++) {
++		cfen_field = devm_regmap_field_alloc(dev,
++						     priv->config_regmap,
++						     stm32mp25_tamp_nvram_rxcidcfg_cfen_fields[i]);
++		if (IS_ERR(cfen_field)) {
++			dev_err(dev, "Can't allocate field for reading configuration\n");
++			return PTR_ERR(cfen_field);
++		}
++
++		if (regmap_field_read(cfen_field, &cfen)) {
++			dev_err(dev, "Can't read field for registers zones\n");
++			devm_regmap_field_free(dev, cfen_field);
++			return -EINVAL;
++		}
++
++		nb_compartment_enabled += cfen;
++		devm_regmap_field_free(dev, cfen_field);
++	}
++
++	if (!nb_compartment_enabled)
++		return 0;
++	else if (nb_compartment_enabled == NB_COMPARTMENT_STM32MP2)
++		return 1;
++	else
++		return -EINVAL;
++}
++
++static bool *stm32_tamp_get_compartment_owner_mp2x(struct stm32_tamp_nvram_priv *priv)
++{
++	struct device *dev = priv->dev;
++	struct regmap_field *cid_field;
++	u32 cid_per_zone;
++	int isolation_enabled;
++	bool *compartment_owner;
++
++	isolation_enabled = stm32_tamp_is_compartment_isolation_enabled_mp2x(priv);
++	if (isolation_enabled < 0)
++		return ERR_PTR(isolation_enabled);
++
++	compartment_owner = kcalloc(NB_COMPARTMENT_STM32MP2,
++				    sizeof(*compartment_owner),
++				    GFP_KERNEL);
++
++	if (!compartment_owner)
++		return ERR_PTR(-ENOMEM);
++
++	for (int i = 0; i < NB_COMPARTMENT_STM32MP2; i++) {
++		if (isolation_enabled) {
++			cid_field = devm_regmap_field_alloc(dev,
++							    priv->config_regmap,
++							    stm32mp25_tamp_nvram_rxcidcfg_fields[i]
++							    );
++			if (IS_ERR(cid_field)) {
++				kfree(compartment_owner);
++				return ERR_CAST(cid_field);
++			}
++
++			if (regmap_field_read(cid_field, &cid_per_zone)) {
++				dev_err(dev, "Can't read field for registers zones\n");
++				devm_regmap_field_free(dev, cid_field);
++				kfree(compartment_owner);
++				return ERR_PTR(-EINVAL);
++			}
++
++			if (cid_per_zone == CURRENT_CID)
++				compartment_owner[i] = true;
++			else
++				compartment_owner[i] = false;
++
++			devm_regmap_field_free(dev, cid_field);
++		} else {
++			compartment_owner[i] = true;
++		}
++	}
++
++	return compartment_owner;
++}
++
++static enum stm32_tamp_bkpreg_access *stm32_tamp_get_access_rights_mp2x(struct stm32_tamp_nvram_priv
++									*priv)
++{
++	struct device *dev = priv->dev;
++	unsigned int nb_zones = priv->data->nb_zones;
++	bool *compartment_owner;
++	enum stm32_tamp_bkpreg_access *bkpreg_access;
++
++	compartment_owner = stm32_tamp_get_compartment_owner_mp2x(priv);
++	if (IS_ERR(compartment_owner))
++		return ERR_CAST(compartment_owner);
++
++	bkpreg_access = devm_kcalloc(dev,
++				     NB_ZONES_STM32MP2,
++				     sizeof(*bkpreg_access),
++				     GFP_KERNEL);
++
++	if (!bkpreg_access) {
++		kfree(compartment_owner);
++		return ERR_PTR(-ENOMEM);
++	}
++
++	for (int protection_zone_idx = 0; protection_zone_idx < nb_zones;
++	     protection_zone_idx++) {
++		switch (protection_zone_idx) {
++		case BKPREG_PROTECTION_ZONE_1_RIF1:
++			bkpreg_access[protection_zone_idx] = BKP_NO;
++			break;
++		case BKPREG_PROTECTION_ZONE_1_RIF2:
++			bkpreg_access[protection_zone_idx] = BKP_NO;
++			break;
++		case BKPREG_PROTECTION_ZONE_2_RIF1:
++			if (compartment_owner[1] || compartment_owner[2])
++				bkpreg_access[protection_zone_idx] = BKP_READ;
++			else
++				bkpreg_access[protection_zone_idx] = BKP_NO;
++			break;
++		case BKPREG_PROTECTION_ZONE_2_RIF2:
++			if (compartment_owner[1] || compartment_owner[2])
++				bkpreg_access[protection_zone_idx] = BKP_READ;
++			else
++				bkpreg_access[protection_zone_idx] = BKP_NO;
++			break;
++		case BKPREG_PROTECTION_ZONE_3_RIF1:
++			if (compartment_owner[1])
++				bkpreg_access[protection_zone_idx] = BKP_READ_WRITE;
++			else if (compartment_owner[0] || compartment_owner[2])
++				bkpreg_access[protection_zone_idx] = BKP_READ;
++			else
++				bkpreg_access[protection_zone_idx] = BKP_NO;
++			break;
++		case BKPREG_PROTECTION_ZONE_3_RIF0:
++			if (compartment_owner[0])
++				bkpreg_access[protection_zone_idx] = BKP_READ_WRITE;
++			else if (compartment_owner[1] || compartment_owner[2])
++				bkpreg_access[protection_zone_idx] = BKP_READ;
++			else
++				bkpreg_access[protection_zone_idx] = BKP_NO;
++			break;
++		case BKPREG_PROTECTION_ZONE_3_RIF2:
++			if (compartment_owner[2])
++				bkpreg_access[protection_zone_idx] = BKP_READ_WRITE;
++			else if (compartment_owner[0] || compartment_owner[1])
++				bkpreg_access[protection_zone_idx] = BKP_READ;
++			else
++				bkpreg_access[protection_zone_idx] = BKP_NO;
++			break;
++		default:
++			devm_kfree(dev, bkpreg_access);
++			kfree(compartment_owner);
++			return ERR_PTR(-ENODEV);
++		}
++	}
++
++	kfree(compartment_owner);
++
++	return bkpreg_access;
++}
++
++static int stm32_tamp_nvram_bkpreg_get_zone(struct stm32_tamp_nvram_priv *priv, int reg)
++{
++	int *idx_bkpreg_zones_end = priv->idx_bkpreg_zones_end;
++	int nb_zones = priv->data->nb_zones;
++	int protection_zone_idx;
++
++	if (reg < 0)
++		return -1; /* negative reg is the boundary of an empty zone */
++
++	for (protection_zone_idx = 0; protection_zone_idx < nb_zones; protection_zone_idx++) {
++		if (reg <= idx_bkpreg_zones_end[protection_zone_idx])
++			break;
++	}
++
++	if (protection_zone_idx >= nb_zones)
++		return -1; /* the reg is not a part of any zone */
++
++	return protection_zone_idx;
++}
++
++static bool stm32_tamp_nvram_rights(struct stm32_tamp_nvram_priv *priv, int reg, bool read_only)
++{
++	struct device *dev = priv->dev;
++	int protection_zone_idx = stm32_tamp_nvram_bkpreg_get_zone(priv, reg);
++
++	if (protection_zone_idx < 0)
++		return false;
++
++	switch (priv->bkpreg_access[protection_zone_idx]) {
++	case BKP_READ_WRITE:
++		return true;
++	case BKP_READ:
++		return read_only;
++	case BKP_NO:
++		return false;
++	default:
++		dev_err(dev, "Can't get access rights for the zone\n");
++		return false;
++	}
++
++	return false;
++}
++
++static const struct stm32_tamp_nvram_plat stm32mp1_tamp_nvram = {
++	.nb_zones = NB_ZONES_STM32MP1,
++	.nb_regs = NB_REGS_STM32MP1,
++	.config_reg_fields = stm32mp1_tamp_nvram_zone_cfg_fields,
++};
++
++static const struct stm32_tamp_nvram_plat stm32mp25_tamp_nvram = {
++	.nb_zones = NB_ZONES_STM32MP2,
++	.nb_regs = NB_REGS_STM32MP2,
++	.config_reg_fields = stm32mp25_tamp_nvram_zone_cfg_fields,
++};
++
++static int stm32_tamp_nvram_write_byte(struct stm32_tamp_nvram_priv *priv, u32 offset, u8 byte)
++{
++	u32 offset_aligned = ALIGN_DOWN(offset, sizeof(u32));
++	unsigned int shift = (offset - offset_aligned) * 8;
++	u32 reg_idx = offset_aligned / sizeof(u32);
++
++	if (!stm32_tamp_nvram_rights(priv, reg_idx, false))
++		return -EACCES;
++
++	return regmap_update_bits(priv->bkpregs_regmap, priv->bkpregs_offset + offset_aligned,
++				  0xFFUL << shift, (u32)byte << shift);
++}
++
++static int stm32_tamp_nvram_read_byte(struct stm32_tamp_nvram_priv *priv, u32 offset, u8 *byte)
++{
++	u32 offset_aligned = ALIGN_DOWN(offset, sizeof(u32));
++	unsigned int byte_in_word = offset - offset_aligned;
++	u32 read_value;
++	u32 reg_idx = offset_aligned / sizeof(u32);
++	int ret;
++
++	if (!stm32_tamp_nvram_rights(priv, reg_idx, true))
++		return -EACCES;
++
++	ret = regmap_read(priv->bkpregs_regmap, priv->bkpregs_offset + offset_aligned,
++			  &read_value);
++	if (ret)
++		return ret;
++
++	*byte = (read_value >> (byte_in_word * 8)) & 0xFF;
++
++	return 0;
++}
++
++static int stm32_tamp_nvram_read(void *context, unsigned int offset, void *buf, size_t bytes)
++{
++	struct stm32_tamp_nvram_priv *priv = context;
++	struct device *dev = priv->dev;
++	u32 temp_u32;
++	u32 reg_idx;
++	unsigned int i;
++	int ret;
++	size_t total = offset + bytes;
++	u8 byte;
++	u8 *buf_u8 = buf;
++
++	/*
++	 * Registers of a protection zone that is not readable are returned as
++	 * zero, so that a read spanning several zones (e.g. the whole nvmem
++	 * sysfs file) still succeeds.
++	 */
++	i = offset;
++	while (i < total)  {
++		reg_idx = i / sizeof(u32);
++		if (i + sizeof(u32) <= total && IS_ALIGNED(i, sizeof(u32))) {
++			if (!stm32_tamp_nvram_rights(priv, reg_idx, true)) {
++				dev_dbg(dev, "Backup register %u is not allowed to be read\n",
++					reg_idx);
++				temp_u32 = 0;
++			} else {
++				ret = regmap_read(priv->bkpregs_regmap,
++						  priv->bkpregs_offset + i, &temp_u32);
++				if (ret)
++					return ret;
++			}
++			put_unaligned_le32(temp_u32, buf_u8);
++			buf_u8 += sizeof(u32);
++			i += sizeof(u32);
++		} else {
++			ret = stm32_tamp_nvram_read_byte(priv, i, &byte);
++			if (ret == -EACCES) {
++				dev_dbg(dev, "Backup register %u is not allowed to be read\n",
++					reg_idx);
++				byte = 0;
++			} else if (ret) {
++				return ret;
++			}
++
++			*buf_u8 = byte;
++			i++;
++			buf_u8++;
++		}
++	}
++
++	return 0;
++}
++
++static int stm32_tamp_nvram_write(void *context, unsigned int offset, void *buf, size_t bytes)
++{
++	struct stm32_tamp_nvram_priv *priv = context;
++	struct device *dev = priv->dev;
++	u32 temp_u32;
++	u32 reg_idx;
++	unsigned int i;
++	int ret;
++	size_t total = offset + bytes;
++	u8 *buf_u8 = (u8 *)buf;
++
++	/* Writes to registers of a non-writable protection zone are skipped */
++	i = offset;
++	while (i < total)  {
++		reg_idx = i / sizeof(u32);
++		if (i + sizeof(u32) <= total && IS_ALIGNED(i, sizeof(u32))) {
++			if (stm32_tamp_nvram_rights(priv, reg_idx, false)) {
++				temp_u32 = get_unaligned_le32(buf_u8);
++				ret = regmap_write(priv->bkpregs_regmap,
++						   priv->bkpregs_offset + i, temp_u32);
++				if (ret)
++					return ret;
++			} else {
++				dev_dbg(dev, "Backup register %u is not allowed to be written\n",
++					reg_idx);
++			}
++			buf_u8 += sizeof(u32);
++			i += sizeof(u32);
++		} else {
++			ret = stm32_tamp_nvram_write_byte(priv, i, *buf_u8);
++			if (ret == -EACCES) {
++				dev_dbg(dev, "Backup register %u is not allowed to be written\n",
++					reg_idx);
++			} else if (ret) {
++				return ret;
++			}
++
++			i++;
++			buf_u8++;
++		}
++	}
++
++	return 0;
++}
++
++static int *stm32_tamp_nvram_get_backup_zones(struct stm32_tamp_nvram_priv *priv)
++{
++	struct device *dev = priv->dev;
++	struct regmap *tamp_regmap = priv->config_regmap;
++	u32 offset_field;
++	int nb_zones = priv->data->nb_zones;
++	int zone_idx;
++	int *idx_bkpreg_zones_end;
++
++	idx_bkpreg_zones_end = devm_kcalloc(dev,
++					    nb_zones,
++					    sizeof(*idx_bkpreg_zones_end),
++					    GFP_KERNEL);
++	if (!idx_bkpreg_zones_end) {
++		dev_err(dev, "Can't allocate registers zones\n");
++		return ERR_PTR(-ENOMEM);
++	}
++
++	/* Get the n-1 frontiers of zone within the tamp configuration registers */
++	for (zone_idx = 0; zone_idx < nb_zones - 1; zone_idx++) {
++		const struct reg_field reg_field = priv->data->config_reg_fields[zone_idx];
++		struct regmap_field *field;
++		int ret;
++
++		field = devm_regmap_field_alloc(dev, tamp_regmap, reg_field);
++		if (IS_ERR(field)) {
++			dev_err(dev, "Can't allocate registers zones\n");
++			devm_kfree(dev, idx_bkpreg_zones_end);
++			return ERR_CAST(field);
++		}
++
++		ret = regmap_field_read(field, &offset_field);
++		devm_regmap_field_free(dev, field);
++		if (ret) {
++			dev_err(dev, "Can't read field for registers zones\n");
++			devm_kfree(dev, idx_bkpreg_zones_end);
++			return ERR_PTR(ret);
++		}
++
++		idx_bkpreg_zones_end[zone_idx] = offset_field - 1;
++	}
++
++	/* The last zone end is defined by the number of registers in TAMP */
++	idx_bkpreg_zones_end[zone_idx] = priv->data->nb_regs - 1;
++
++	return idx_bkpreg_zones_end;
++}
++
++static const struct of_device_id stm32_tamp_nvram_of_match[] = {
++	{ .compatible = "st,stm32mp15-tamp-nvram",
++	  .data = &stm32mp1_tamp_nvram },
++	{ .compatible = "st,stm32mp25-tamp-nvram",
++	  .data = &stm32mp25_tamp_nvram },
++	{},
++};
++
++static int stm32_tamp_nvram_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct stm32_tamp_nvram_priv *priv;
++	struct resource *res, parent_res;
++	int *zones_end;
++
++	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
++	if (!priv)
++		return -ENOMEM;
++
++	priv->dev = &pdev->dev;
++	priv->data = of_device_get_match_data(dev);
++	if (!priv->data) {
++		dev_err(dev, "Can't get platform data of the node\n");
++		return -ENODEV;
++	}
++
++	priv->config_regmap = syscon_node_to_regmap(dev->parent->of_node);
++	if (IS_ERR(priv->config_regmap))
++		return dev_err_probe(dev, PTR_ERR(priv->config_regmap),
++				     "Can't get TAMP syscon regmap\n");
++
++	priv->idx_bkpreg_zones_end = stm32_tamp_nvram_get_backup_zones(priv);
++	if (IS_ERR(priv->idx_bkpreg_zones_end))
++		return dev_err_probe(dev, PTR_ERR(priv->idx_bkpreg_zones_end),
++				     "Can't determine protection zone\n");
++
++	zones_end = priv->idx_bkpreg_zones_end;
++	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
++
++	if (!res) {
++		dev_err(dev, "Can't get resource\n");
++		return -ENODEV;
++	}
++
++	/*
++	 * The backup registers belong to the parent TAMP syscon, which other
++	 * drivers (e.g. remoteproc) also access: go through the syscon regmap
++	 * so that all accesses are serialized by the same lock.
++	 */
++	if (of_address_to_resource(dev->parent->of_node, 0, &parent_res) ||
++	    !resource_contains(&parent_res, res))
++		return dev_err_probe(dev, -EINVAL,
++				     "Backup registers not within TAMP parent range\n");
++
++	priv->bkpregs_regmap = priv->config_regmap;
++	priv->bkpregs_offset = res->start - parent_res.start;
++
++	/* Only the backup registers bank may be exposed, not TAMP control registers */
++	if (priv->bkpregs_offset != _TAMP_BKP0R ||
++	    resource_size(res) > priv->data->nb_regs * sizeof(u32))
++		return dev_err_probe(dev, -EINVAL,
++				     "Invalid backup registers range %pR\n", res);
++
++	priv->cfg.name = "stm32-tamp-nvram";
++	priv->cfg.word_size = 1;
++	priv->cfg.stride = 1;
++	priv->cfg.dev = dev;
++	priv->cfg.priv = priv;
++	priv->cfg.owner = THIS_MODULE;
++	priv->cfg.type = NVMEM_TYPE_BATTERY_BACKED;
++	priv->cfg.size = resource_size(res);
++	priv->cfg.reg_read = stm32_tamp_nvram_read;
++	priv->cfg.reg_write = stm32_tamp_nvram_write;
++
++	if (priv->data->nb_zones == NB_ZONES_STM32MP2) {
++		priv->bkpreg_access = stm32_tamp_get_access_rights_mp2x(priv);
++
++		if (IS_ERR(priv->bkpreg_access))
++			return PTR_ERR(priv->bkpreg_access);
++
++		dev_dbg(dev, "\n"
++			"Zone 1-RIF1 %3d - %3d %c%c\n"
++			"Zone 1-RIF2 %3d - %3d %c%c\n"
++			"Zone 2-RIF1 %3d - %3d %c%c\n"
++			"Zone 2-RIF2 %3d - %3d %c%c\n"
++			"Zone 3-RIF1 %3d - %3d %c%c\n"
++			"Zone 3-RIF0 %3d - %3d %c%c\n"
++			"Zone 3-RIF2 %3d - %3d %c%c\n",
++			0,
++			zones_end[BKPREG_PROTECTION_ZONE_1_RIF1],
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_1_RIF1],
++						true) ? 'R' : '-',
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_1_RIF1],
++						false) ? 'W' : '-',
++			zones_end[BKPREG_PROTECTION_ZONE_1_RIF1] + 1,
++			zones_end[BKPREG_PROTECTION_ZONE_1_RIF2],
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_1_RIF2],
++						true) ? 'R' : '-',
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_1_RIF2],
++						false) ? 'W' : '-',
++			zones_end[BKPREG_PROTECTION_ZONE_1_RIF2] + 1,
++			zones_end[BKPREG_PROTECTION_ZONE_2_RIF1],
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_2_RIF1],
++						true) ? 'R' : '-',
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_2_RIF1],
++						false) ? 'W' : '-',
++			zones_end[BKPREG_PROTECTION_ZONE_2_RIF1] + 1,
++			zones_end[BKPREG_PROTECTION_ZONE_2_RIF2],
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_2_RIF2],
++						true) ? 'R' : '-',
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_2_RIF2],
++						false) ? 'W' : '-',
++			zones_end[BKPREG_PROTECTION_ZONE_2_RIF2] + 1,
++			zones_end[BKPREG_PROTECTION_ZONE_3_RIF1],
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_3_RIF1],
++						true) ? 'R' : '-',
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_3_RIF1],
++						false) ? 'W' : '-',
++			zones_end[BKPREG_PROTECTION_ZONE_3_RIF1] + 1,
++			zones_end[BKPREG_PROTECTION_ZONE_3_RIF0],
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_3_RIF0],
++						true) ? 'R' : '-',
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_3_RIF0],
++						false) ? 'W' : '-',
++			zones_end[BKPREG_PROTECTION_ZONE_3_RIF0] + 1,
++			zones_end[BKPREG_PROTECTION_ZONE_3_RIF2],
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_3_RIF2],
++						true) ? 'R' : '-',
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_3_RIF2],
++						false) ? 'W' : '-'
++				);
++	} else if (priv->data->nb_zones == NB_ZONES_STM32MP1) {
++		priv->bkpreg_access = stm32mp1_tamp_bkpreg_access;
++
++		dev_dbg(dev, "\n"
++			"Zone 1 %3d - %3d %c%c\n"
++			"Zone 2 %3d - %3d %c%c\n"
++			"Zone 3 %3d - %3d %c%c\n",
++			0,
++			zones_end[BKPREG_PROTECTION_ZONE_1],
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_1],
++						true) ? 'R' : '-',
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_1],
++						false) ? 'W' : '-',
++			zones_end[BKPREG_PROTECTION_ZONE_1] + 1,
++			zones_end[BKPREG_PROTECTION_ZONE_2],
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_2],
++						true) ? 'R' : '-',
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_2],
++						false) ? 'W' : '-',
++			zones_end[BKPREG_PROTECTION_ZONE_2] + 1,
++			zones_end[BKPREG_PROTECTION_ZONE_3],
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_3],
++						true) ? 'R' : '-',
++			stm32_tamp_nvram_rights(priv,
++						zones_end[BKPREG_PROTECTION_ZONE_3],
++						false) ? 'W' : '-');
++	}
++
++	return PTR_ERR_OR_ZERO(devm_nvmem_register(dev, &priv->cfg));
++}
++
++MODULE_DEVICE_TABLE(of, stm32_tamp_nvram_of_match);
++
++static struct platform_driver stm32_tamp_nvram_driver = {
++	.probe = stm32_tamp_nvram_probe,
++	.driver = {
++		.name = "stm32-tamp-nvram",
++		.of_match_table = stm32_tamp_nvram_of_match,
++	},
++};
++
++module_platform_driver(stm32_tamp_nvram_driver)
++MODULE_AUTHOR("Simeon Marijon <simeon.marijon@foss.st.com>");
++MODULE_DESCRIPTION("STMicroelectronics STM32 NVMEM TAMP Backup registers");
++MODULE_LICENSE("GPL");
 
 -- 
 2.43.0
