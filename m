@@ -1,121 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725434;
-	b=lhjaru7QeGb6mAC683m3Axba95Svt4zCPIEvTwurQ4ffOtEg8TByXl5Tj2BRE/Xb1y3N
-	 w6vbETU8T8Azl4ey3phaSvXsdG59bUhwtaNJ9iccOb9zjhhx4ifJaelgS1wYdmeuWkweF
-	 sMU6DQnS9cofGE0I4dyR+zdubDVVbZedidy6KJ0Td9/HtTYSmw43sIJZCTgd9bJhgdm6b
-	 bSsRsPdYtrVeXpU5R/0SUxucVkkLugc5ciYEacmJyfuPlGgSccBpU+UZ2HjXySRdO1SUa
-	 ARt1g8JQUHQK+06eNq/hkPo3mC9vOW/nfHAB5kvGD1dl/MEG9FP1HJZPmGAz0jwN4ag==
+	t=1796725450;
+	b=RBmxZyjpCq3bZlkDU9ZieLWH+6ab2YpoCmb0QPeUcwMtEHFf6ng/oNbfTWw07c2gTEWC
+	 hh8Bj/NTPa7Kr/KbRwsFGzwILuFYnOxN+ZhVEFN0KFAqTFguFi2KMMrqHd8PYod+dsd9f
+	 BqSHDQW0v1y7ECRK7pzKnQ297Xmo02/Mm19AkxLXNvCWzaPz2QgQjcujgqL1KTkMaRfun
+	 nGBodE0HMIy8Zls37bBAp2FsEFXQFbsLfq/GovrrdfUL0R/qwBQGMp4C080SxcP6N/jqt
+	 7kL+YAnOyGdCb1iqEseMr5EbNucM0WuOk0Lsz4iD+R6yogN+0mPwH4S6VPrVL299Z4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725434;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ivZd2e2TbWfCqOM9hkLB9bXl2SBTFef0X7NHcULFYZU=;
-	b=NgtD5Dsz4kg0Ko5ntHsAF4EN3pi8oFJHnuWISGQpdCNJ3PZfX/KEifAQFW7aCDHrTmu6
-	 RQZ9NA1uYbFPbErrXqOryiR+6Ui920kP5uX4GbBHL+ydELGqOibDHcyED9z5M59yq4xxL
-	 ndQfPOJN13JgXVNTxOj7Ojqp8UJRFOYbBhcx1uZhyxi4bccSa0Z1bIsl4HSAW2k7qQybI
-	 RkREKIwpEdN5TLEu/PYJSdqTF/4oyP+pFR46RDJdCBCTmBRF6KHiZaUHKFQxAdEp02Jse
-	 FbeT7oJBywZiVhDntNoHDfVnaxnfWis9Fn0io6uyEYJZJdTsyaRTO6mN439yDxMa6xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725450;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=YUre/q9JiNI1uOFJySBppluqqb45W/HcSSzw9/TCZso=;
+	b=TOorlxtGOd1LwidXDXRX6hoC+gJlh4CSV8CXGVvzvUqbhry+Qe/Yda2GcpQMYOBnyBpF
+	 DLvoZLp779VRusI1u7tkb4YN+6KQSQHrp75hPDF5+6bhv82AeTdX+KrSPItzRBUUVHcDE
+	 4GPL9zkIcCXRBLr8YOTYAmENxFkiM3l2byXm2lyeOntA0I0Jl+qReVxHbmSZi6KkK/Yzp
+	 tkGrhcsPZ9r0s91BehLm4BMCQHsBQDCdSofS1mRExFl7orX816tkghiA4ISpp/NUQKOfO
+	 e/j7YzucYYqq+5RdNCsUxrSQo9Ec73/Hqm+IRL/1uS+gBDfek2VZ6UjVO6bQyh6GY4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Mrk2FCeP;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DeO0vo1G;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azueXmCk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43CBE606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 10:23:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43CBE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF0D606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 10:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Mrk2FCeP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DeO0vo1G
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B87ovwJ2448699
-	for <devicetree@vger.kernel.org>; Tue, 8 Dec 2026 10:23:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=ivZd2e2TbWfCqOM9hkLB9bXl
-	2SBTFef0X7NHcULFYZU=; b=Mrk2FCePW5cHKIksE6FG54jY7UixIUWAnqM/MWP/
-	F2lYYEb48Ye7BwrFcUQFdK3V96FSnqsNOQMBZToqehCqAYHQPAdWSbvw7RIooP36
-	fiTIw9Zb/+RiporaLtpFWoF6cug2jCMi5F6EDLshXQFqLK6NwC0oVPuA9jfFMMiP
-	68ZGftWo7ilqjdliLqIPVapMURfP76QiJgZx3n5+IoApDkV9okA799hlhLng78DK
-	TnW3izRwrTvpqZKGfX4UT0OvxiDoNAenBXC2hv2IJepAzRQbeqTG8u2ZYAGPgk/O
-	NbjceqTuHW/5202B/8EaXBzmrAOvP1PK8B9geAvRIilwzA==
-Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com [209.85.222.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jedv68jp9-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 10:23:53 +0000 (GMT)
-Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-99e0a55e4b4so786779241.0
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 02:23:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796725432; x=1797330232; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ivZd2e2TbWfCqOM9hkLB9bXl2SBTFef0X7NHcULFYZU=;
-        b=DeO0vo1GfBjw8u8h7xeTMkuNGdz0BlUwUDntSzgh9PNKmxhOaoYr+7u7E7sW2SxSvE
-         8GeBV0IqyFuXn5Hu/bJ5q0gx3GGuuzJx15IJ7l35cZnBTXKvzrIg6pB7Cj8Il47qYamh
-         m7KHqvUCoMiiI4OZ10yanHTLffbbm9ioyHLx8eOjxPpQtlB/+2ZXkeDFhrLFF6kptvoX
-         g1moEhRwiqImCee/OFk3pKqUESI1NHVC/EKhW7FatyE8CzCL4U/66ZFSHeE1pah2poLz
-         6wTB/4BT3T1G5a2Ws0KYSUQotBG8+7LmnJZbE2TF6vIkOV5MGMwuYg4JrCIYRy0Wos/H
-         7kwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796725432; x=1797330232;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ivZd2e2TbWfCqOM9hkLB9bXl2SBTFef0X7NHcULFYZU=;
-        b=uy4LJKx4Ojm7Fre1ifBYyudEC+1rs8ddJNxAWiLllsMY+uvd6dU33JTLaMPmr8MWgu
-         lDvO/N++/MGzVPND4xYmNhTcfxRFbnIYHl6sZQhXxrhYgI5Zf899h0CXsbs+Pxv8AuJt
-         ZjlAoJab1hNgv3ebY4cj5Cud5Ei/j/rbcZRP7sz4XIBiQI/UTgfQeBGeChczypgmIYE/
-         lDVtuuPAq5hz014EC8VxV62ZbAYSlcLpinNr4RwKwcA5qtMbLS6ZoeOj/VK8y8STxLZ9
-         4G6LOHKj5ZTTQRq3nIxFdUdwnUd3t2ydmhTHkc/AGY80odn5BRzWF9As6UCsU6VJmyyT
-         TOBg==
-X-Forwarded-Encrypted: i=1; AL+hErGEBFVpVL8QM+eWqEi9m5xpIe8BA9AqO6MVmmcN2btaPo1a+ULIrIeCvE1ajzNxwFqyMxbPgfKsxJ22@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8kTfBO/XX+4ri4/qH7LQQAdyqwmlvext6iR92/Kc//FvBLe2w
-	NFum8nYz9AmeFBPKhXN4UYt+/AbkXeGbc4nE9eoHqu3mhDEXmdcwvY86FWqtLTLeHNMCTrsi1gN
-	NRP7WrIiSgEQllLZqstvbpSuK3v33HRxZRz6QvPltbk/FibUsWUoS9KxgZ4g6lyFZ
-X-Gm-Gg: AZFdTZenaiSUnBtnc/XjbGdgq+9TyeP2lXDz5ic4uVNNR18muv6UjpyPnOkeOEnjcGv
-	Sx4hIyDx/Mr3StfR4Bfa+duX2oMYXAd2IhwMfPeq10pAA98Wmkn0l3TmxrAcMqndcRL85ysjwtd
-	XxqMgJG+JxheXG+9W2+VPT/nHan+dOpUVR9NDsR5nVZGiGgdpZFuvvCR+FLIFRnJMjr/CaJ7W7e
-	/Undv7CH851OUUCf453e8ilihMygn2eH0kGat3WdVfSjxF+cXuXm9qNXsL+RrqJJNt6v18g5BMs
-	sMQrVmYqQaD5z7yz5LcfFbBPYDtcalYaE+txeBcrvcyuMmdlsx6y+Xnq0r1ue5MXU6jc6XIpaEl
-	kYRiGmF4AwVyhGtIHEfq3OFBTUyOgipwjhRVjQUHN9X8tfj8oO9Qv89/FRXlP
-X-Received: by 2002:a05:6102:2921:b0:7cc:118e:7bfe with SMTP id ada2fe7eead31-7daec7a7c66mr10110945137.19.1796725431939;
-        Tue, 08 Dec 2026 02:23:51 -0800 (PST)
-X-Received: by 2002:a05:6102:2921:b0:7cc:118e:7bfe with SMTP id ada2fe7eead31-7daec7a7c66mr10110922137.19.1796725431254;
-        Tue, 08 Dec 2026 02:23:51 -0800 (PST)
-Received: from oss.qualcomm.com ([82.77.161.26])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435d9e6sm28980929f8f.48.2026.12.08.02.23.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 02:23:50 -0800 (PST)
-Date: Tue, 8 Dec 2026 12:23:49 +0200
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        linux-clk@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 3/4] arm64: dts: qcom: sm8750: Add interconnects to
- camcc
-Message-ID: <4kx6jfyrzyqr2fn4igmdw5yvwgq2phj5qcp7bvc44ignovhyv3@flozrx7y7six>
-References: <20261203-camcc-fix-v2-0-9c7616480ce9@oss.qualcomm.com>
- <20261203-camcc-fix-v2-3-9c7616480ce9@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azueXmCk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BCCE1F0092B;
+	Tue,  8 Dec 2026 10:24:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796725450;
+	bh=YUre/q9JiNI1uOFJySBppluqqb45W/HcSSzw9/TCZso=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=azueXmCkvWbnflLwatCw8xlXuzsvapXY0t9dZ+QUHwohvEYJUzKSvbnO3xnfbfMug
+	 zfMD8qQ7xYCtDKdvnSHmzc5vJRIb/n2qSd+O9aQ4H2SeJ9FJI70lWXq9g+2GwWPGvy
+	 9jdR3rwR71SdyYS30drR0hbupm+in4Wqq/UPz92zwD38DuBuHX9uv9oxa7gGh/bgFD
+	 dEjQECkSkuFDRT6ICSUSx8Bxkni2W55c24vjQ279K5z+fT3VwE1IgEcuWewaS9N0XW
+	 3ISfDzR7BtK/MZCAPsy+wf/MEjzgOWV2QPx91EPA/LSRMYVpkMTZy51oMYH3U4N4wT
+	 XxDtWSWTVqqUg==
+Message-ID: <sashiko-outbox-256182@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 3/4] arm64: dts: qcom: kaanapali: Add CoreSight nodes
+ for APSS debug block
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jie Gan" <jie.gan@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208-add-etm-devices-for-multiple-qcom-platforms-v4-3-4e3f42b072e4@oss.qualcomm.com>
+References: <20261208-add-etm-devices-for-multiple-qcom-platforms-v4-0-4e3f42b072e4@oss.qualcomm.com>
+ <20261208-add-etm-devices-for-multiple-qcom-platforms-v4-3-4e3f42b072e4@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -125,42 +61,130 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-camcc-fix-v2-3-9c7616480ce9@oss.qualcomm.com>
-X-Proofpoint-ORIG-GUID: 406LArpbDgOccLYP9_Pzkv25G_oTp4ra
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNCBTYWx0ZWRfX4LTByj9gXny5
- MrdusfyED3yT9qyZacxfOTqZDqyf1KN7v5UDTrX7+//tDB/wXeJbIDgs73Qr8sLOPbGckFKoRCR
- flshrWuvK0ES774j/UrxWkxvwLw7RLU=
-X-Authority-Analysis: v=2.4 cv=afP0Dhot c=1 sm=1 tr=0 ts=6b17dab9 cx=c_pps
- a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=SpMlU7X97J/MInrigadoqw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=e_6ESMNieJVN7PYDpIEA:9 a=CjuIK1q_8ugA:10
- a=TD8TdBvy0hsOASGTdmB-:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNCBTYWx0ZWRfXx2GkANx8ksu7
- tgE0ErrKSsQp78wy25nnJoe/1fv5AvPs8RbQcGMiLbTTM2A0pTl8lmxscLC54Lej4A9QcTBGIfg
- lTWjuwCvGghT5d602e0Gb+52/7Apf30IDouqkG2aAfL7QyFb1eR/u/+zECiaqZB8foY1VpI1qkc
- WAuoxB8BtTrbQBMl/TrogsjvQ/Tb7WFAuZ/p/Ca6NjSiCV4hsZ8ai4gUcb2ho3zm+DAIufXSwfZ
- SC+xFSqlie6/sKJfEulUYunJEbk8gOBBnIzaB4BI7MvYR4L87asbXoInDXlj5rvE/2f9N9vuDqy
- JzjUj+UExOtEJuq+PdeZRVqFe6IT8wCZi+VLueqp/BFDQ3XBhlG2TjDG/t5FaGBIvAZFpuMM7e2
- Kwp3JV1UsT0CR8A/ruHWNGsV7cVD+KZuzT9jULB5bwjn7CLK0mO3oflJh8GXxlETg+ZxOTKP4mX
- exGtHtpzy25cSMdHnyw==
-X-Proofpoint-GUID: 406LArpbDgOccLYP9_Pzkv25G_oTp4ra
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 malwarescore=0 suspectscore=0 adultscore=0
- lowpriorityscore=0 impostorscore=0 spamscore=0 clxscore=1015 bulkscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080034
+Date: Tue, 08 Dec 2026 10:24:09 +0000
 
-On 26-12-03 17:03:37, Wenmeng Liu wrote:
-> Add the interconnect path for the camera clock controller, which is
-> needed to keep MMNOC voted for while the TITAN_TOP GDSC is on.
-> 
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] arm64: dts: qcom: cross-cluster genpd_power_off() corrupts
+  psci_domain_state
+- [High] arm64: dts: qcom: CoreSight cluster PD links block sync_state()
+  and CPU idle
+- [Low] arm64: dts: qcom: commit message references removed cluster_pd
+  domain
+- [Low] arm64: dts: qcom: kaanapali: cluster replicators may lose filter
+  context
+--
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+commit 0d0a5db79a840bac9489d34959546b2933b5b94f
+Author: Jie Gan <jie.gan@oss.qualcomm.com>
+
+arm64: dts: qcom: kaanapali: Add CoreSight nodes for APSS debug block
+
+This commit adds CoreSight ETE, replicator, funnel, and TMC ETF nodes for
+the APSS debug block on Kaanapali and attaches the cluster-powered
+replicator, funnel, and TMC nodes to the CPU cluster power domains.
+
+> Add a power-domains property referencing the cluster_pd domain to
+> each of these nodes, so their power state is tied to the CPU cluster
+> domain and the runtime PM core can power the domain on before the
+> devices are accessed and let it be powered off otherwise.
+
+[Severity: Low]
+The commit message references cluster_pd, whereas the diff attaches these
+nodes to cluster0_pd and cluster1_pd, and cluster_pd does not exist in
+kaanapali.dtsi.
+
+> diff --git a/arch/arm64/boot/dts/qcom/kaanapali.dtsi b/arch/arm64/boot/dt=
+s/qcom/kaanapali.dtsi
+> index 9717660c465ca..917e42e059f69 100644
+> --- a/arch/arm64/boot/dts/qcom/kaanapali.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
+
+[ ... ]
+
+> @@ -7188,6 +7337,424 @@ rpmhpd_opp_super_turbo_no_cpr: opp-480 {
+>  			};
+>  		};
+> =20
+> +		funnel@1d021000 {
+> +			compatible =3D "arm,coresight-dynamic-funnel", "arm,primecell";
+> +			reg =3D <0x0 0x1d021000 0x0 0x1000>;
+> +
+> +			clocks =3D <&aoss_qmp>;
+> +			clock-names =3D "apb_pclk";
+> +			power-domains =3D <&cluster0_pd>;
+
+[Severity: High]
+Does attaching these always-enabled CoreSight AMBA nodes to cluster0_pd
+and cluster1_pd permanently block cluster and SoC deep idle whenever the
+CoreSight drivers are disabled or not loaded?
+
+On arm64, of_amba_device_create() instantiates all 14 nodes regardless of
+CONFIG_CORESIGHT and creates managed fw_devlink consumer links to
+cluster0_pd and cluster1_pd.  In PSCI OSI mode, psci_pd_init() sets
+GENPD_FLAG_POWER_UNKNOWN, leaving genpd->stay_on set until sync_state().
+
+With CONFIG_FW_DEVLINK_SYNC_STATE_TIMEOUT unset in defconfig, any unbound
+CoreSight consumer blocks fw_devlink_dev_sync_state() from running
+sync_state().  genpd_power_off() then returns early on genpd->stay_on,
+disabling cluster_cl5 and domain_ss3 deep idle for the system's uptime.
+
+[ ... ]
+
+> +		replicator@1d090000 {
+> +			compatible =3D "arm,coresight-dynamic-replicator", "arm,primecell";
+> +			reg =3D <0x0 0x1d090000 0x0 0x1000>;
+> +
+> +			clocks =3D <&aoss_qmp>;
+> +			clock-names =3D "apb_pclk";
+> +			power-domains =3D <&cluster0_pd>;
+
+[Severity: Low]
+This question rests on a hardware detail that could not be confirmed from
+the kernel source: when cluster0_pd or cluster1_pd powers off via
+cluster_cl5, do these eight dynamic replicators lose register context and
+reset REPLICATOR_IDFILTER0 and REPLICATOR_IDFILTER1 to 0x0?
+
+If so, replicator_runtime_resume() does not reset the filters, and
+dynamic_replicator_enable() only recovers from 0x0/0x0 when
+qcom,replicator-loses-context is set.  Without it, port 1 stays unmasked,
+which can route ATB traffic to an unused branch and stall ETE tracing.
+
+If the replicators lose context across cluster power-off, adding
+qcom,replicator-loses-context to these nodes would let the driver restore
+the filter registers.
+
+[ ... ]
+
+> +		funnel@1d121000 {
+> +			compatible =3D "arm,coresight-dynamic-funnel", "arm,primecell";
+> +			reg =3D <0x0 0x1d121000 0x0 0x1000>;
+> +
+> +			clocks =3D <&aoss_qmp>;
+> +			clock-names =3D "apb_pclk";
+> +			power-domains =3D <&cluster1_pd>;
+
+[Severity: High]
+Can attaching non-CPU CoreSight AMBA devices directly to cluster0_pd and
+cluster1_pd allow a CPU in one cluster to run genpd_power_off() on the
+other cluster's PSCI domain and corrupt its own per-CPU psci_domain_state?
+
+When all CPUs in cluster 1 are idle in CPU retention while a cluster 1
+CoreSight device is active, CPU0 can runtime-suspend that device via
+genpd_runtime_suspend() -> genpd_power_off().  genpd_power_off() does not
+verify that smp_processor_id() belongs to genpd->cpus.
+
+As a result, psci_pd_power_off() runs on CPU0 and writes cluster_cl5 into
+CPU0's per-CPU psci_domain_state, while falsely marking cluster1_pd off
+and decrementing system_pd->sd_count.  Because CPU0 is not inside
+__psci_enter_domain_idle_state(), psci_clear_domain_state() does not run.
+
+On CPU0's next idle entry, psci_pd_power_off(cpu_pd0) returns early since
+state->data is NULL, leaving the stale state intact.  If cluster0_pd stays
+on, __psci_enter_domain_idle_state() submits cluster_cl5 to
+psci_cpu_suspend_enter(), risking cluster power-down during active MMIO.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-add-etm-de=
+vices-for-multiple-qcom-platforms-v4-0-4e3f42b072e4@oss.qualcomm.com?part=
+=3D3
