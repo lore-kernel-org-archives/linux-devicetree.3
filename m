@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796699814;
-	b=GFgaJ9dzvmyKTm+/XMDsyjKrDYlbSuqkXwPgHbQ7+Dkr5z0U0hjlemc/t/Wx56frzaUa
-	 2KZODZVEv8gmmTSbDwEXPwPHATxw4oKahRCr16424ne402p7vdir9jbXwIpx+UgKqP8sl
-	 m8SxQnvukwFOVRyISS9RPGYRrFjGf5szwFHrbOhGh1j0GaMjDMq2s0mls6hWs5RzUzodF
-	 twDWPspu8ilTfoAF+JnCn0pCNjbhuPxaC1pqzQFikYfXIE78/gvUZzHMVP0ipoAHdlJUv
-	 Gkic7oX7rWSSucpLTv1piGw2YSLT55/EbfW4K7VuS7PRpSmipHfM9r+zMqTdgip96QA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796699814;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9+wAsdTItK1Vn/7eufzdBfMdkeZcQsLmkazA7hxBl9o=;
-	b=TQHbnFU/QLzu/YuwuzHibJSa0CSZOfrFld/EbGPLl7aUXVVkDhf4AFnNhFSAyuWPlpJ9
-	 n6MptHVxWOs3aESk4zz2uqAdgNolCyLsMKNduz4mNVEflH05+ErriBmSvtYdLptKabZDs
-	 H99UgN2V8dCHZ18fFNt4UigHWGkfqEYxJWHXn/KClKHEaO+v95nWJqZmfhCi3iKRHAXzY
-	 btJzCn/3E2uaUpuMiwSoSb0AHKI/LlWrfMHh4LolhYFVuUoXParCioQRBFt5mW40p50ru
-	 qExJ/lTGl/7ISovol5K+fRvERM/zbyUXohrc31qA3kwsUYz/yTn4ajVHzLYk0p6M2Nw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQ4Lfbxd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.72
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796699828;
+	b=HQA+Lr59F3qE0HCwmlhT41Ar/fCT9DMoqdR/o/eYum4YTxMH8aM8QBsA9MyphsLUlg2n
+	 MHeIHT2yNQSaYlpXNrS7T2cyo5hj+ejgF7p4JsElUzIZOZWRtdt+YVx9PeD8kyWnfIt3U
+	 v2dU2IlcsJi6iKdMx24V0Wta/QitChv/hYTAVdIHBDcDkzHyy5G08tNvwyb40xeYwp3Ek
+	 vAjHZgFU+aZrrena3VryWEEb9nBcaP223UdOV74HazmyB/GQR+xeN13Yzkbz677xBiXCb
+	 i5tAR16KnUlimLGuMjHbQfPCLMivuW/jusSflckQc7ZVdntH65kdlw7JG7wLhtkL1aw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796699828;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=lOemlCVNw9H0aD2C7/Pz+5OU+RXXmW8mkbL8tzPbQ8A=;
+	b=h9p7L+TlAYqDPyZJqOznobIxeErliEB1Z6Lhu8deIALC6n+GwyOeuZO3ENEqGTF/O25k
+	 f/EX1XaXpOtssR2kRqaGNmmt1Ffx5UsKt0c0gVm4Uszn0T6ZURrqgrLcQM55r3G15GX0S
+	 Whunn3cnkANeJ7mYuSSGn10GrTvvae8zhDXt+STZ0DuNLBfUyn/GA/HbawQdgO+XV1aL2
+	 OBzUwE/xDenHOheawKF7C7tHhDr70n3Sm9JUTwCTbsu8IYmROtUxJLlpqA8DwRtXCstPu
+	 ggTQN6LtCAmOUo32Xfntp244w3mGI24d4LZcSrcRQ1FIH36dyZ8xHiUpNj3JWbn7Beg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=cNfj0dg4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.72
+Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023072.outbound.protection.outlook.com [40.107.44.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61A6F606A31D;
-	Tue,  8 Dec 2026 03:16:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB0D6606A31D;
+	Tue,  8 Dec 2026 03:17:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB0D6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQ4Lfbxd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C71721F0092B;
-	Tue,  8 Dec 2026 03:16:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796699813;
-	bh=9+wAsdTItK1Vn/7eufzdBfMdkeZcQsLmkazA7hxBl9o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RQ4LfbxdFOHEm+3lpzqabDdeVX7KiybdpXrC0H1GWGiuXQKGsYvcYRbia3hyFx9TV
-	 Z1cYZQAXli1Ne04mHw6D3Rrq/Qsk7vefl5bWwepbyRXLWX0HEHBUMZJZnPUJRGIZBw
-	 OADHsE9MhNCDZ5LLdHp2hyirENNhhdQr4VsQ6BHH8BWSoUuM78JNwJIFiQX/ahmdnF
-	 7nLg50k7ywPSOehihv0NhEv6a1CpA7LIJ9Vx/A8s1rziNeB5QY8ctPDm54sbCujma1
-	 oTSmV0UJwV9HV9YgVU1XJg3RX8A0gbaf3WV2OA7wCmYbdARNJJA9CYJrlVCMw/QDke
-	 cfITpN/8T38ag==
-Message-ID: <sashiko-outbox-255688@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 08/11] media: chips-media: wave6: Add trace and
- debugfs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nas Chung" <nas.chung@chipsnmedia.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <7b852aa799f4cf0d42f83029f8762147a3556788.1796632836.git.nas.chung@chipsnmedia.com>
-References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
- <7b852aa799f4cf0d42f83029f8762147a3556788.1796632836.git.nas.chung@chipsnmedia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=cNfj0dg4
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nnbjoMAbYQbYF0plfLjnLcagSjdXIUCJLLVSeBXYhr1Px6XqGCLADASx9A6chBg1Li5tFKHvVHfRmickql/w59msEUL8qbfeDdqYDyYw8cYIrhv/FF59s18b713Dr5ef246kdtbGlbXqfNRO4HTDs3fkzODY3+siocwRpRtui5r9mfBwdblcBO6MgATpr5rWpBC0ww1mT9CGBsJk63b5SqJuDlLqNVsWbdt8JEOMPBDuRHURy8N3ZQEUjAyNdDdbj+9Wn+23OtQJaNg/2bGghaTnZJzAIgFB0TsBHsY0fma/u6/CwqOD5yws+1i9zURuueVgHa4+fvzV3cJauUFl6w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lOemlCVNw9H0aD2C7/Pz+5OU+RXXmW8mkbL8tzPbQ8A=;
+ b=N8GK/NP5MUZoWA8YUcuzuqmFMA0V5c3/5zj24e5bXfVS7n03oMp8vb2XvTqh7ct4vIQCgRdf2LhZbAleMPuS1Jb7pKAkSBR11bsq+cO/bvgCiPO5LKIZtoJNhymioh0hpz2PIhVLOEKbZFcyO8IAb7eY+6ZJN4ogO5Ug2bMaznJTmKkOCc2yN0+/LW77uYYUoweuvB45Ek8AQT0T45MG1ir4KVnNHSmemGW6Fj0MW4X0VFZ2KRyZd9Y7jDeiRQ8zJR3Flh9ypa02ObTCCalAVJsoJdLEHFbobt4LXQyua4LdSuT/yhqIqeyOqLWH/n1Q18VvkqSYhC0lOB9SCFJRBw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lOemlCVNw9H0aD2C7/Pz+5OU+RXXmW8mkbL8tzPbQ8A=;
+ b=cNfj0dg4aT+HZRYbW3vzwjboamqABrQyFN8ENiowVGKnXL1dZ11HlRRujJgJRE7Es+1k2eKmCS24GVvZ+0rU6fjgU7FBGCnKqGe+/e3bNBbCtE8FZGI3gHoOe1LqKStMRvv7K6KRXUKbuU1Q8M3mrnVUi78AjnZY0LA+sWJjnDpxyL8KTfbgrovFMt9oHrADNpe0H8Pda7jcoUgE00RXy4rzZYpgJH3y97dTDdoXcOmbFf1XUvWVE54HFLCIy55dXZTQOn4DfGbuKUg4EFB/y2qTfdX4RpVGCrNiz37QWf5U83gthwnmUciRGzfjEsm4bhu4X4C2yTmIkIhBwJl9mQ==
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
+ by TYZPR03MB8243.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 03:17:03 +0000
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506%3]) with mapi id 15.21.0662.012; Tue, 8 Dec 2026
+ 03:17:03 +0000
+Message-ID: <20344ad5-0b06-4cb7-bb82-240ec14d04b2@amlogic.com>
+Date: Tue, 8 Dec 2026 11:17:01 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC RFT v3 06/13] clk: meson: c3: Model the PLL
+ pre-divider as a divider clock
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org
+References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-6-f85a4460fd80@amlogic.com>
+ <179631186463.3767986.6102748928711133805.b4-review@b4>
+From: Jian Hu <jian.hu@amlogic.com>
+In-Reply-To: <179631186463.3767986.6102748928711133805.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SG2P153CA0034.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c7::21)
+ To KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,388 +102,121 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 03:16:50 +0000
+X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|TYZPR03MB8243:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: fddc292a-974f-4ffd-ab04-11c37a088a9b
+request-id: b469d95a-ff82-4c2e-047d-08df54d9baf0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|4143699003|11063799006|261009223027099003|18002099003|22082099003|56012099006|261102123227099003|261026140227099003|261021123027099003|261028144727099003|261021121427099003|261026121527099003|261022075727099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	fUrTS3wsURvExyBh1Nt7veSVLEcem6Es86vyI1B+scy4EqAOIcadYvRg63xFGyqn/JBwWiiW87uvmfo00meDHP1/fNZhwzjrE1Wus3O/AIf1zRdO3OSRsWuOTsVOT6HuVS5RCpDFkdYh+8usNJXY6nBNvzK5gBUAOlLd/Dt/9tHm0G6vq+KjAD+zdoZ0p9cejOPhFY8nFVjUg+bt7CUGW8zIm90q49+3DjUvVI2RmDaKt5hsxBPkXDzlpwvJK+rDgrbGNQHssjQO68kqLKzXbYZQgjbhfRtsRhmBkKWCFlTSK1OtPO0AWGL5E6HlUjJDMiut9HhnDSEMhsPd/AIkOR+6D1aIyNai69G3AwB4isj6USLA5wqYsAuR0K24qYQpIgMaGVYvYn97eXiOsPLVZ6h98H2Vt6YmLcYJWoU/1ohoZZR2a8B4NI8It7PfXZcKnYs3SJkEeBKgjn/0P8u1XM7Gv9511rSweJ1xnMYXpkS1TsPAht+i4OmxNVzp4btzO0gnn12iXIXU50S3ybbtz5ZPfiz8+FuEgRI7SK2sI8G2INmdeTy3NCQpLVg9Ny4ghJvYbtmnpLWgOtVMI5QwSQ+WGuQ0n/HwhPGVTCypAFE3jJJtZw2U4tfuWH1v/D3Y3Y52RFCz+LBXa2Qm0dxuqyOZslOkkovddmFsm6Lsmig=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(4143699003)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026140227099003)(261021123027099003)(261028144727099003)(261021121427099003)(261026121527099003)(261022075727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TVlsU1ptby9KNS9kakVTdlBMazRlRkluY0FLZWFlYi9DT280UjUvVkxrMGYz?=
+ =?utf-8?B?VFFZd2FVei9RS0RVMDM5U2M1NDJFemc0OXlUZ0UwSVExMFRvR295WkJiVndY?=
+ =?utf-8?B?V0czekEwMW9kOTBPd3hkSHBacFd2SnJmSUZRTHdTU1g5MnJrQUdoaWR2U2Yy?=
+ =?utf-8?B?NlVlVDYzam9mNmIveDN4eWhmTjlOZ25FZ1hZbmpVSVFibGJ1eVUvd3lhMWRQ?=
+ =?utf-8?B?aHNqVzFXd2RiYUZZVngrMElTeG5VNFpLOUx2UGdwRUlKMnFVL0Vob082cWVm?=
+ =?utf-8?B?bjlkMXByV3dPY3piWU9IY1l0NDNVbjgrdzM0anl6K1hyaGxrbmszQU5NMWND?=
+ =?utf-8?B?YjlnQnJsRVBDcnFXU0x3TGZ6b2VnNUZ6MVB4SkVURzB6SVhnWnJUYVIrN01a?=
+ =?utf-8?B?YTBGN21KSWVwWVB6WjducnpFTXprdm5MREVaditHclVLaWUyU2oxK3ZIL0Zn?=
+ =?utf-8?B?Nm9JR0o4SmlZREVMb0trbXh1amwvT1k2bHk3QXo5WWFxZG1YMDJ0NjZUdDlQ?=
+ =?utf-8?B?ZWJMVUI2c1JPY1REYmtBdFdCRDdWTnRCUG5yRWNvazUxSGlOUE5uSXJCOFNu?=
+ =?utf-8?B?WjB6NEs3UW5kN0pXNXVCYXVpYTB4L3plS3lCYjQzQ1Z5NTh1MWFoaDBBWEpM?=
+ =?utf-8?B?bEFQT1VNNUEvK2xRK0N5ckxEOEpmdGoydHVLS0tXUVZ5TUNPcHNFeFRJTzBS?=
+ =?utf-8?B?a21vRStQdllLNWg1SG9FTVBwTEhZRFV1OC8vM2xlVkNqWGNKWmNqZGhZYlEw?=
+ =?utf-8?B?OW54L3ZBUFV5b0IycUlhODRBV1dCQTROcWFHZmlBWW9mN2ZpZTJXMzM4WGh6?=
+ =?utf-8?B?VVpqQzcxWTFGOHo3eHh2b1EwclZ2VzdwRkZEUVFyNGdCbTJSbkdGY0dxVWdU?=
+ =?utf-8?B?Z25URm1HR0s2bGlPRS9YdElpWjRIdXJsRTl2ZDZQWWlvMzhwa1ZGMER5dFZp?=
+ =?utf-8?B?WHZjdnd1REM3ak9Pb29TNG9CNUZKZ0UwSW9Lc0R2K29Kak0zRk5ZZkdFdG4y?=
+ =?utf-8?B?cXBsTTlJTUxCSXd2UnhOK0R4OWhZazdOakdKcHFpaUJoSytoSzlmZSt5ZHl0?=
+ =?utf-8?B?ZnR0NGpKU1llUzl0TDlLVVpUTDQzdElyOUdxeE40dTN0TnY5TjJtdXE1Vnh6?=
+ =?utf-8?B?UDdKVWJBTzcxcXU4WlExd3o1SmF1QkZsdlZWWHZqUHRYRzc5M0RrVzdNWUlT?=
+ =?utf-8?B?NzBjR1dqMUJ6T1o1ZHk1V3IrV0kvOU9LMEp1QjZIeDNCbkZROXJ1MENqdWV3?=
+ =?utf-8?B?Q0I0Vk9mM1o0bVRub2xHekxXL2FIa09wMUdPdVU4Q2taRFZSMGczZ09tNmlQ?=
+ =?utf-8?B?YURoenpmc0F2TGh2dnRsTHg3UCtFdG9VWkRwWDhGQzF2ZGFhZFdWVUdRamRs?=
+ =?utf-8?B?OHFOWms3S1hLdnVjR2lxVTMxTDhZSGR4TGZhQzNqR1dtOStDWEp6MGdrdjl5?=
+ =?utf-8?B?SGNaSGhmdmYrcVBOc1R5bHErMm9UeXpjZ0NmRDc4dkVldUVoLy9JRTlsaVhF?=
+ =?utf-8?B?OTYrVG5sY2VvWHIrRjlXdGZxdHd2KytSQzBCVU1sekM5RlJ5NElIVmdOUzJt?=
+ =?utf-8?B?VTdwemdSeHkzSTg4YWkwR3JJMElLcVZBVERiMU5taGNMTUxVemVBWllGaEVJ?=
+ =?utf-8?B?ZzdvZVJBTkhVemlkcEZ4dTFTT0E0UStmVVAwK2UwaDRtSFUwYzdOa3FKWVRu?=
+ =?utf-8?B?REgxRzg0NXBQSlp3ZDV2TXZqaTArdVlES2J2S2YrWis2cUhlRFBFVkw3WU9w?=
+ =?utf-8?B?UXQxYjg0UHY4c2lrL1NPL011SFlnTFIxU3Yzb2laS3ZyTDA2cFlJcmZEdHdm?=
+ =?utf-8?B?YjVmZEZrWW1oQzZ4eHFxZnpFMnZ6bXhxamFsbnkzczRvQUtYNGZkTGRreFpY?=
+ =?utf-8?B?TGx5d0JFK2pjM1g2Um5iYjMyRTBlTzV1a1RhUUpTSm5iUmhaZ05NSVBsdStB?=
+ =?utf-8?B?M3dPVGJ6dWFkeGJYNkhyN0FvRjVMMzlnSXMxZ2xKaHpwT0V5dTZ0aXI1eTR0?=
+ =?utf-8?B?MktuZHpPR1N3bldhTE5GcFZwaUNFM04vK0FjL1dWbnJGZng0V3JDL2FmeW9j?=
+ =?utf-8?B?UnJFSnJDcVRBRXJjODNadVVuTmlqcnVWN1lHaXJVbml3YmJNdDlVbHQ1TE1t?=
+ =?utf-8?B?Zk9tMmRsL0xueGFGYXphZEtkbVY1dEEzZ1M1T2x2Y3Vsc0hlbytDNkdvdWsv?=
+ =?utf-8?B?OTJoWXgxY3dvVEpmUFJ5UzVMeEJXM200UVlUZUJPM0Fmd3h1bWpTRkpFRzRD?=
+ =?utf-8?B?Z3p0d3QzUWVBQ2tHN090MjQ5MmhVSE5xTkhRNE9VMlRkMlFMeWYrMmFTZWpT?=
+ =?utf-8?B?RUhFNjFBTmNUZDFoOXJ5ZHB2WTFuM0w4RTNHQTJJUUxWeXlQUWdzdz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b469d95a-ff82-4c2e-047d-08df54d9baf0
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 03:17:03.2582
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Rhs9a0zh+39ySB2Za2bl82CWM+ESO9IrQP4FfaJXPq1SYY0gjKOeKXo130ajERI9++HxsL74Cd54ISesehOzUQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR03MB8243
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] media: wave6: unprotected V4L2 M2M ready queue traversal
-  without rdy_spinlock
-- [High] media: wave6: race between device_run_timeout() and
-  wave6_vpu_finish_job()
-- [Medium] media: wave6: debugfs root dir leak and probe race in
-  wave6_vpu_core_probe()
-- [Medium] media: wave6: unlocked vb2_get_num_buffers() UAF in
-  wave6_vpu_dbg_instance()
-- [Medium] media: wave6: unlocked format and crop updates in source
-  change handler
-- [Medium] media: wave6: wave6_update_pix_fmt() skips compressed
-  sizeimage update
-- [Medium] media: wave6: encoder start error path pops queue heads
-  instead of failed bufs
-- [Medium] media: wave6: decoder g_selection() returns crop for
-  CROP_BOUNDS target
-- [Medium] media: wave6: stale completion in wave6_vpu_wait_interrupt()
-  after timeout
-- [Low] media: wave6: signed tracepoint fields declared as u32 in
-  wave6-trace.h
-- [Low] media: wave6: start_streaming trace logs uninitialized or stale
-  inst->id
+
+On 12/3/2026 11:31 PM, Jerome Brunet wrote:
+>> The pre-divider is currently described by a dedicated n parameter,
+>> although it is a plain divider between the input clock and the DCO.
+>>
+>> Model it as a regular divider clock and make it the parent of the DCO.
+>>
+>> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+>> ---
+>>   drivers/clk/meson/c3-pll.c | 97 ++++++++++++++++++++++++++++++++++++----------
+>>   1 file changed, 76 insertions(+), 21 deletions(-)
+>>
+>> diff --git a/drivers/clk/meson/c3-pll.c b/drivers/clk/meson/c3-pll.c
+>> index dd047d17488c..984f43f1c76c 100644
+>> --- a/drivers/clk/meson/c3-pll.c
+>> +++ b/drivers/clk/meson/c3-pll.c
+>> @@ -230,6 +230,34 @@ static struct clk_regmap c3_fclk_div7 = {
+>>        },
+>>   };
+>>
+>> +/* Force the pre-divider at 1 to minimize PLL jitter */
+>> +static const struct clk_div_table c3_pll_prediv_div_table[] = {
+>> +     { .val = 1, .div = 1 },
+>> +     { /* sentinel */ }
+>> +};
+>> +
+>> +static struct clk_regmap c3_gp0_prediv = {
+>> +     .data = &(struct clk_regmap_div_data) {
+>> +             .offset = ANACTRL_GP0PLL_CTRL0,
+>> +             .shift  = 10,
+>> +             .width  = 5,
+>> +             .table  = c3_pll_prediv_div_table,
+>> +             /*
+>> +              * CLK_DIVIDER_INVALID_ZERO to report 0 Hz during registration.
+>> +              * The same applies below.
+>> +              */
+> Paraphrasing the flag doc. useless
+
+
+Ok, I will drop the comments for 'CLK_DIVIDER_INVALID_ZERO'.
+
+And the same applies to the other SoCs.
+
+>
+> Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
+>
+> --
+> Jerome
+
 --
 
-commit d39481548008568bb253f286f055bd2d2bf52d4e
-Author: Nas Chung <nas.chung@chipsnmedia.com>
+Jian
 
-media: chips-media: wave6: Add trace and debugfs
-
-This commit adds ftrace events and per-instance debugfs status files for
-the Wave6 codec driver, along with readable error strings for known
-firmware system errors.
-
-[ ... ]
-
-> diff --git a/drivers/media/platform/chips-media/wave6/wave6-trace.h b/dri=
-vers/media/platform/chips-media/wave6/wave6-trace.h
-> new file mode 100644
-> index 0000000000000..430f0847310d4
-> --- /dev/null
-> +++ b/drivers/media/platform/chips-media/wave6/wave6-trace.h
-> @@ -0,0 +1,284 @@
-
-[ ... ]
-
-> +TRACE_EVENT(wave6_vpu_dec_pic,
-> +	    TP_PROTO(struct vpu_instance *inst, u32 srcidx, u32 size),
-> +	    TP_ARGS(inst, srcidx, size),
-> +	    TP_STRUCT__entry(__string(name, dev_name(inst->dev->dev))
-> +			     __field(u32, id)
-> +			     __field(u32, srcidx)
-> +			     __field(u32, start)
-> +			     __field(u32, size)),
-
-[ ... ]
-
-[Severity: Low]
-Should signed fields that carry negative values in wave6-trace.h be
-declared as s32 (or int) instead of u32?
-
-wave6_handle_bitstream_buffer() passes -1 for srcidx when src_buf is NULL,
-wave6_vpu_dec_done's dec_poc is -1 when no frame is decoded,
-wave6_vpu_enc_done's srcidx and frmidx hold negative RECON_IDX_FLAG_*
-sentinels, and wave6_vpu_s_ctrl's val comes from s32 ctrl->val where
-encoder controls allow negative ranges.  Declaring them u32 makes ftrace
-export signed:0, so filter expressions like val < 0 use unsigned math and
-binary trace readers decode negative values as large unsigned integers.
-
-> diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-core.c b/=
-drivers/media/platform/chips-media/wave6/wave6-vpu-core.c
-> index 023d1485524fa..9bb72afab9296 100644
-> --- a/drivers/media/platform/chips-media/wave6/wave6-vpu-core.c
-> +++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-core.c
-
-[ ... ]
-
-> @@ -272,6 +280,12 @@ static int wave6_vpu_core_probe(struct platform_devi=
-ce *pdev)
->  	if (ret)
->  		return ret;
-> =20
-> +	core->debugfs =3D debugfs_lookup(WAVE6_VPU_DEBUGFS_DIR, NULL);
-> +	if (!IS_ERR_OR_NULL(core->debugfs))
-> +		dput(core->debugfs);
-> +	else
-> +		core->debugfs =3D debugfs_create_dir(WAVE6_VPU_DEBUGFS_DIR, NULL);
-> +
->  	ret =3D devm_pm_runtime_enable(&pdev->dev);
->  	if (ret)
->  		return ret;
-
-[Severity: Medium]
-Does this leak the /sys/kernel/debug/wave6 directory on probe failure,
-device removal, or module unload?  No devm action, .remove callback, or
-wave6_vpu_exit() call ever invokes debugfs_remove() on core->debugfs, and
-debugfs does not clean up directories automatically on module unload.
-
-Two concurrent core probes (for example with driver_async_probe enabled)
-can also race between debugfs_lookup() and debugfs_create_dir(), leaving
-the losing core with ERR_PTR(-EEXIST) in core->debugfs so
-wave6_vpu_create_dbgfs_file() silently skips all debugfs files for it.
-
-In addition, calling dput() immediately after debugfs_lookup() leaves
-sibling cores holding an unreferenced dentry pointer, and flat
-instance.<id> names under one global directory collide with -EEXIST across
-independent Wave6 VPU devices.  Creating the top-level directory once in
-wave6_vpu_init() and removing it with debugfs_remove_recursive() in
-wave6_vpu_exit(), with per-core subdirectories cleaned up via devm, would
-avoid both the leak and the race.
-
-> diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-dbg.c b/d=
-rivers/media/platform/chips-media/wave6/wave6-vpu-dbg.c
-> new file mode 100644
-> index 0000000000000..2d894d94c4269
-> --- /dev/null
-> +++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-dbg.c
-> @@ -0,0 +1,147 @@
-
-[ ... ]
-
-> +	vq =3D v4l2_m2m_get_src_vq(inst->v4l2_fh.m2m_ctx);
-> +	seq_printf(s, "output (%2d, %2d): fmt =3D %c%c%c%c %d x %d, %d;\n",
-> +		   vb2_is_streaming(vq),
-> +		   vb2_get_num_buffers(vq),
-
-[ ... ]
-
-> +	vq =3D v4l2_m2m_get_dst_vq(inst->v4l2_fh.m2m_ctx);
-> +	seq_printf(s, "capture(%2d, %2d): fmt =3D %c%c%c%c %d x %d, %d;\n",
-> +		   vb2_is_streaming(vq),
-> +		   vb2_get_num_buffers(vq),
-
-[ ... ]
-
-[Severity: Medium]
-Can calling vb2_get_num_buffers() without holding core->dev_lock cause a
-use-after-free or NULL pointer dereference?
-
-vb2_get_num_buffers() checks q->bufs_bitmap and passes it to
-bitmap_weight() without locking, expecting the caller to hold vq->lock
-(core->dev_lock).  While the debugfs file is active, a failing
-VIDIOC_REQBUFS on a non-streaming queue frees q->bufs_bitmap:
-
-CPU0                                CPU1
-wave6_vpu_dbg_instance()            vb2_core_reqbufs() [holds dev_lock]
-  vb2_get_num_buffers(vq)             vb2_core_allocated_buffers_storage()
-    if (q->bufs_bitmap)               __vb2_queue_alloc() fails
-                                      vb2_core_free_buffers_storage()
-                                        bitmap_free(q->bufs_bitmap)
-                                        q->bufs_bitmap =3D NULL
-    bitmap_weight(q->bufs_bitmap, ...)  <-- use-after-free
-
-Note that simply taking inst->dev->dev_lock in wave6_vpu_dbg_instance()
-would cause an ABBA deadlock because wave6_vpu_enc_stop_streaming(),
-wave6_vpu_dec_queue_setup(), and wave6_vpu_enc_start_streaming() call
-debugfs_remove() while holding core->dev_lock, and debugfs_remove() waits
-for active debugfs readers to finish.  Removing the debugfs file outside
-core->dev_lock or using a non-deadlocking synchronization mechanism avoids
-both issues.
-
-> diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-dec.c b/d=
-rivers/media/platform/chips-media/wave6/wave6-vpu-dec.c
-> index 87372bce47496..3b8562feba3e1 100644
-> --- a/drivers/media/platform/chips-media/wave6/wave6-vpu-dec.c
-> +++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-dec.c
-
-[ ... ]
-
-> @@ -769,6 +776,8 @@ static void wave6_vpu_dec_handle_source_change(struct=
- vpu_instance *inst)
->  				 info->pic_width, info->pic_height,
->  				 true);
-> =20
-> +	trace_wave6_vpu_source_change(inst, info);
-> +
->  	v4l2_event_queue_fh(&inst->v4l2_fh, &vpu_event_src_ch);
->  }
-
-[Severity: Medium]
-Can wave6_vpu_dec_handle_source_change() race with userspace ioctls when
-updating inst->src_fmt, inst->dst_fmt, inst->crop, inst->scaler_info, and
-colorimetry fields?
-
-This function runs from wave6_vpu_core_irq_thread() and M2M device_run()
-without holding inst->dev->dev_lock, while ioctls such as
-wave6_vpu_dec_g_fmt_cap(), wave6_vpu_dec_s_fmt_cap(), and
-wave6_vpu_dec_g_selection() access those fields serialized only by
-core->dev_lock.  Concurrent format or selection ioctls during sequence
-header parsing or dynamic resolution change can observe torn reads or
-clobbered updates.
-
-[ ... ]
-
-[Severity: Medium]
-Should V4L2_SEL_TGT_CROP_BOUNDS in wave6_vpu_dec_g_selection() return the
-full coded frame dimensions instead of inst->crop?
-
-drivers/media/platform/chips-media/wave6/wave6-vpu-dec.c:wave6_vpu_dec_g_se=
-lection() {
-	...
-	case V4L2_SEL_TGT_CROP:
-	case V4L2_SEL_TGT_CROP_DEFAULT:
-	case V4L2_SEL_TGT_CROP_BOUNDS:
-	case V4L2_SEL_TGT_COMPOSE_DEFAULT:
-		s->r.left =3D 0;
-		s->r.top =3D 0;
-		s->r.width =3D inst->src_fmt.width;
-		s->r.height =3D inst->src_fmt.height;
-		if (inst->crop.width && inst->crop.height)
-			s->r =3D inst->crop;
-		break;
-	...
-}
-
-Per Documentation/userspace-api/media/v4l/dev-decoder.rst,
-V4L2_SEL_TGT_CROP_BOUNDS on CAPTURE must report the coded resolution
-(0, 0, src_fmt.width, src_fmt.height).  Overwriting s->r with inst->crop
-breaks V4L2 stateful decoder UAPI compliance for any stream with a
-conformance crop window, such as 1920x1080 coded as 1920x1088.
-
-[ ... ]
-
-> @@ -1604,6 +1618,8 @@ static int wave6_vpu_dec_start_streaming(struct vb2=
-_queue *q, unsigned int count
->  	struct v4l2_pix_format_mplane *fmt;
->  	int ret =3D 0;
-> =20
-> +	trace_wave6_vpu_start_streaming(inst, V4L2_TYPE_IS_OUTPUT(q->type));
-> +
->  	if (V4L2_TYPE_IS_OUTPUT(q->type)) {
->  		fmt =3D &inst->src_fmt;
->  		if (inst->state =3D=3D VPU_INST_STATE_NONE) {
-
-[Severity: Low]
-Does trace_wave6_vpu_start_streaming() record an uninitialized or stale
-inst->id here and in wave6_vpu_enc_start_streaming()?
-
-inst->id is only populated from W6_RET_INSTANCE_ID inside
-wave6_vpu_dec_create_instance() and wave6_vpu_enc_create_instance(), and
-is not cleared on destroy.  Emitting the event at function entry logs
-inst[0] on the first STREAMON or a stale previous ID on restart,
-misattributing events to another active instance.
-
-> diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-enc.c b/d=
-rivers/media/platform/chips-media/wave6/wave6-vpu-enc.c
-> index f27bed2a20658..9f7a573d03afc 100644
-> --- a/drivers/media/platform/chips-media/wave6/wave6-vpu-enc.c
-> +++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-enc.c
-
-[ ... ]
-
-> @@ -817,6 +822,8 @@ static int wave6_vpu_enc_start_encode(struct vpu_inst=
-ance *inst)
->  	}
->  	wave6_set_csc(inst, &pic_param);
-> =20
-> +	trace_wave6_vpu_enc_pic(inst, &pic_param);
-> +
->  	ret =3D wave6_vpu_enc_start_one_frame(inst, &pic_param, &fail_res);
->  	if (ret) {
->  		dev_err(inst->dev->dev, "[%d] %s: fail %d\n", inst->id, __func__, ret);
-
-[Severity: Medium]
-When wave6_vpu_enc_start_one_frame() fails in wave6_vpu_enc_start_encode(),
-does the error path pop the wrong buffers from the ready queues?
-
-src_buf and dst_buf are chosen via wave6_get_valid_src_buf() and
-wave6_get_valid_dst_buf(), which skip earlier consumed buffers still
-queued for reordering in firmware.  Calling v4l2_m2m_dst_buf_remove() and
-v4l2_m2m_src_buf_remove() pops the queue heads instead of removing the
-failed dst_buf and src_buf with v4l2_m2m_*_buf_remove_by_buf(), stranding
-the failed buffers while prematurely returning an in-flight buffer that
-firmware may still reference for DMA.
-
-> diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-v4l2.c b/=
-drivers/media/platform/chips-media/wave6/wave6-vpu-v4l2.c
-> index 81bc79891bae1..7f6b017e2786a 100644
-> --- a/drivers/media/platform/chips-media/wave6/wave6-vpu-v4l2.c
-> +++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-v4l2.c
-> @@ -7,6 +7,7 @@
-> =20
->  #include "wave6-vpu.h"
->  #include "wave6-vpu-core.h"
-> +#include "wave6-trace.h"
-> =20
->  void wave6_update_pix_fmt(struct v4l2_pix_format_mplane *pix_mp,
->  			  unsigned int width,
-
-[Severity: Medium]
-Does wave6_update_pix_fmt() leave compressed CAPTURE buffers undersized
-after an encoder OUTPUT resolution increase?
-
-For compressed formats where v4l2_format_info() returns NULL,
-wave6_update_pix_fmt() only computes sizeimage =3D width * height when
-sizeimage is 0.  Because wave6_vpu_open_enc() initializes inst->dst_fmt
-to 416x240 (99840 bytes), a later VIDIOC_S_FMT on OUTPUT for a larger
-resolution such as 3840x2160 leaves dst_fmt sizeimage stuck at 99840 bytes,
-causing W6_INT_BIT_BSBUF_ERROR failures during encoding.
-wave6_vpu_enc_try_fmt_cap() also accepts arbitrarily small non-zero
-sizeimage values without minimum clamping.
-
-> @@ -217,6 +218,8 @@ void wave6_vpu_set_instance_state(struct vpu_instance=
- *inst,
->  	if (!wave6_vpu_valid_instance_transition(inst, state))
->  		return;
-> =20
-> +	trace_wave6_vpu_set_state(inst, state);
-> +
->  	dev_dbg(inst->dev->dev, "[%d] %s -> %s\n",
->  		inst->id,
->  		wave6_vpu_instance_state_name(inst->state),
-
-[Severity: High]
-Can the unlocked v4l2_m2m_for_each_dst_buf() and
-v4l2_m2m_for_each_src_buf() loops traverse a ready queue while VIDIOC_QBUF
-modifies it?
-
-Those macros expand directly to list_for_each_entry() without taking
-rdy_spinlock, whereas v4l2_m2m_buf_queue() appends entries under
-rdy_spinlock.  wave6_get_dst_buf_by_addr() (from the IRQ thread),
-wave6_vpu_check_fb_available() (from job_ready()),
-wave6_vpu_get_consumed_fb_num(), wave6_vpu_dec_handle_dst_buffer() (which
-also sleeps on hardware registration inside the loop),
-wave6_get_valid_src_buf(), and wave6_get_valid_dst_buf() all traverse
-rdy_queue without holding rdy_spinlock or dev_lock, which can observe torn
-list pointers and cause list corruption or a kernel oops.
-
-[Severity: Medium]
-Can a late interrupt after a timeout in wave6_vpu_wait_interrupt() leave a
-stale completion in inst->irq_done?
-
-wave6_vpu_wait_interrupt() only calls reinit_completion(&inst->irq_done)
-on the success path, and none of its callers (wave6_update_seq_param(),
-wave6_vpu_dec_seek_header(), or wave6_vpu_enc_initialize_instance())
-reinitialize inst->irq_done before issuing a command:
-
-CPU0                                CPU1 (irq_thread)
-wave6_update_seq_param()
-  wave6_vpu_enc_issue_seq_change()
-  wave6_vpu_wait_interrupt()
-    wait_for_completion_timeout()
-    returns -ETIMEDOUT
-                                    wave6_vpu_core_irq_thread()
-                                      complete(&inst->irq_done)
-wave6_update_seq_param() [next job]
-  wave6_vpu_enc_issue_seq_change()
-  wave6_vpu_wait_interrupt()
-    consumes stale completion       <-- reads stale HW registers
-
-The next wait returns immediately before the new command completes,
-causing wave6_vpu_dec_complete_seq_init() or
-wave6_vpu_enc_complete_seq_init() to read stale or inconsistent hardware
-result registers.  Calling reinit_completion(&inst->irq_done) before
-issuing each command avoids stale completions.
-
-[Severity: High]
-Can wave6_vpu_device_run_timeout() race with wave6_vpu_finish_job() and
-call v4l2_m2m_job_finish() twice?
-
-wave6_vpu_finish_job() uses asynchronous cancel_delayed_work() without
-checking whether wave6_vpu_device_run_timeout() is already running, and
-the timeout worker finishes the job without aborting hardware or
-synchronizing with the IRQ completion path:
-
-CPU0 (irq_thread)                   CPU1 (kworker)
-finish_process()                    wave6_vpu_device_run_timeout()
-  wave6_vpu_finish_job()              removes src/dst bufs (ERROR)
-    cancel_delayed_work()             vb2_queue_error()
-    v4l2_m2m_job_finish()
-    [next M2M job starts]
-                                      v4l2_m2m_job_finish()  <-- duplicate
-
-The second v4l2_m2m_job_finish() can prematurely finish a newly started
-job while hardware is still executing it; conversely, if the timeout runs
-first, buffers are returned while hardware is still active and a late
-interrupt later runs finish_process(), risking M2M state corruption or DMA
-use-after-free.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796632836.gi=
-t.nas.chung@chipsnmedia.com?part=3D8
