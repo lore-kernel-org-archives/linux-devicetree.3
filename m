@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796767663;
-	b=nlqHjvkKF40zSWKRFx6kxehG1Qs6zNqrPC0UjvEMNC9MFDbmHzk8G9LoyETurIbZ64Ua
-	 9VWOnfSHL0w2nArthjR+FeT0VJN89t0gb/LAX8Q2GAWmgc47yw6TjrBSexj37gQ2rhixs
-	 3Enx5MbaPaIjgM4vdXAyBSzj3bCTNxoRKF3OW6lVNgVuiyB2ZpZFqkoAAbClHjfQ78ld6
-	 luS+uTZCgkAxuckOwHG4lAKXgdPIzwlaIMqtozUh3AR48vIByeo55N1uCi8YZ3I5c0C10
-	 FwKwcTC7R/968bWpkHxyuiePswsZ+2WzzrEwCU7jlAhkcPTj3hAfPo3bHUkOeTnRODQ==
+	t=1796768074;
+	b=4jbrVFbpyIaRvZwAeskPDd+C41bxLptStOSbPRiekb4Q3dGmm9PXJYbrfU5nSUH+7/qn
+	 eBQBZaAA6tI2HIplCm5Dzd1RHwXbxv7kHNeRgrVyCYXXYhEHRB2VFR53h/r2vyUX8uzhC
+	 ZoJc+rWXa64Eok9YwDEsIPWWWy2FHpNFhCHD93eKEbM7pwVjf3zDN5Xvk1/ZwxvKwmKbA
+	 mXS6TVmszASNfERmrXyXMuCC6SSGHfC8cots+nrfnLsiDmIZMoUIDX9eXpr6L5gNXv7uy
+	 Nw86J9RYJHoM5JGVxKLM8HidqD64RZPTVMMirqfy/BB/IX7YgGIehG2PtFpVQroH0Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796767663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768074;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=JVHgjPUJ/AB098+///d/5ajWikp613nQGK1Uz53spEc=;
-	b=3G/4mZmIo0wbc5jI1pRHcQIg8ml3S40iDyc7gLID1Kj3QcptvdJSM6AaE6hxYyXFmTMd
-	 ji9Q33GViTQdr9rKNKlneOGFZdkXE2GtrccMAmj+JZ7omhRkjw+J/bYn5hVS4VOzBs3L5
-	 lq/afExHGZ7vFVXkegshKGy+/kFQ5BoDT/SEtYuXuBYtdqUF4wtynx/BkZm5FnWhCxKLS
-	 KKy3ZnpWQPWd0MQY3Y+cOwmogHtm5PvhLvxPSD1dB/ZCwQENJI/FCq/OoCnF//K7EBQxX
-	 452NomQYiczwKCDDZmnAMhi2b1nCQCJ7i5prSSa4O6YZm0eMsC1TVZ7GamsQmzmGF8g==
+	bh=sT/ubL9fmE/IGJsFzGcWMZ5U2Mrlzxm/+oF/72quhtk=;
+	b=yzoknJmAqJkwOBdZq6YWvGI4zGogwdRDE1iTkKOaNs11fh1ahrM2dtbHB4qR+DxdCPXw
+	 Lns6Ay1o1GxNnEQy6nClhSAlcb2Trw2cvsN9HrnJu1xJ1AS5RYeXHdUyU/DCSZvdq/lrU
+	 A8zMqmb5Du7cYRURZyE37pdL0WIaM5vwr0UiSDXCaONHz0fbc6FxHEwCjJ1NrMcCWMHSC
+	 YonF7cLeru3rQLrzfUBYuDFSW2uaxNN4pY4Ti8J9VmPOurBUfWW5nlxmo6Kaaz6o8aApe
+	 7/AxTK8FP6vuLTwa3UmTH3pYbCKHG2pH4vdWpORsvVkOpZJI+NLwLVSCnaILUI72z9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V66Iqc+P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZdTSzsf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3738606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 22:07:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F433606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 22:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V66Iqc+P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C7DC1F0092B;
-	Tue,  8 Dec 2026 22:07:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZdTSzsf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9C971F0092B;
+	Tue,  8 Dec 2026 22:14:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796767662;
-	bh=JVHgjPUJ/AB098+///d/5ajWikp613nQGK1Uz53spEc=;
+	s=k20260515; t=1796768074;
+	bh=sT/ubL9fmE/IGJsFzGcWMZ5U2Mrlzxm/+oF/72quhtk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V66Iqc+PoJub1xVG2mGqHBV6cvXuCSGJybqD8WNflFjTtcnA00B56Gut9lTJg/Zj3
-	 oxSdw5FkC3+ZpMevgMK7y4IJGlQh3nZTDlo9P2H/sMwScrjj4q1RFO4Yo5A7oT4/p2
-	 zPb423ynnY23KHNN9HZF4D0BW0UyZnselH1bajiy6dFtxnNNf2jiOKSA2QYhChuSrN
-	 bY8ve81/vXhoU8KFlmpzS2/b3/xbUMZEP76Wj80qbUQudD9pOsLGuYn/O+YBkxQxLh
-	 PgU32i7AJNDrM1ozwsibDOhlx3jSvnjRwD3VlBOZvs8aTWn+csRtRSoLCcGK5dJwQx
-	 0nY8hfRovO2oQ==
-Message-ID: <sashiko-outbox-257589@kernel.org>
+	b=FZdTSzsfBL0ZvEO+yOgDmc/s6IUfHLgo0S3dbmXvFJWwIwWF8/Imwu3LmBF29bZyl
+	 3PvjXI1euEp7HronO6cxwslhhsCIjwQKmfGutA1uLiT1vWTqd398JgYH6MSchysO1T
+	 4a4pRZkrODUPLRA8qIqZas7yh0rVcp0QZ97gAUMvwuPS19jey/ND8Q4+Cum9+k7b3C
+	 QRx2d9JO/WOjKw+igqn1CoOp1IIjNHJ/YunVHO6VwDV+zAFVH+Qa4mjQFeaPNgKKrA
+	 JxI83YdK+qPUoAKMYqSJCVPLaEJaABnq85c7fLAPEIsJL/ajnjiqOKYKB67uUfGeuO
+	 zxLkUBPeTWIOA==
+Message-ID: <sashiko-outbox-257610@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 17/27] media: mali-vpu: handle firmware interrupts
+Subject: Re: [PATCH net-next 2/4] net: dsa: b53: Get reset GPIO from device
+ tree
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261208175752.2626037-18-charvi.mehta@arm.com>
-References: <20261208175752.2626037-1-charvi.mehta@arm.com>
- <20261208175752.2626037-18-charvi.mehta@arm.com>
+To: "Wadim Mueller" <wafgo01@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207221352.64396-3-wafgo01@gmail.com>
+References: <20261207221352.64396-1-wafgo01@gmail.com>
+ <20261207221352.64396-3-wafgo01@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,127 +61,120 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 22:07:42 +0000
+Date: Tue, 08 Dec 2026 22:14:33 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] media: mali-vpu: flush VPU MMU too late in
-  mali_vpu_session_irq()
-- [High] media: mali-vpu: UAF on open fds after mali_vpu_remove()
-- [Medium] media: mali-vpu: DMA double-fetch in mali_vpu_fw_handle_rpc()
+- [Medium] net: dsa: b53: reset-gpios requested after probe/detect
+  register reads
+- [Medium] net: dsa: b53: non-sleeping gpiod_set_value() in
+  b53_switch_reset_gpio()
+- [Medium] net: dsa: b53: b53_switch_init() ignores
+  devm_gpiod_get_optional() errors
 --
 
-commit 429979f20a2e2737fb754d3503fac114adf17221
-Author: Charvi Mehta <charvi.mehta@arm.com>
+commit f02a397cd0329cf6dea589e43c330eb97ac21905
+Author: Wadim Mueller <wafgo01@gmail.com>
 
-media: mali-vpu: handle firmware interrupts
+net: dsa: b53: Get reset GPIO from device tree
 
-This commit registers the Mali VPU interrupt handler and dispatches
-per-LSID firmware interrupts to a workqueue that services RPC requests
-and firmware response messages for the active session.
+This commit obtains the optional "reset" GPIO from device tree on
+non-BCM47XX platforms and updates b53_switch_reset_gpio() to use logical
+GPIO values while marking the BCM47XX GPIO active low.
 
-> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c b/drive=
-rs/media/platform/arm/mali-vpu/mali-vpu-probe.c
-> index c7ac84e403048..0f8fed6d9f8cc 100644
-> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
-> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
-
-[ ... ]
-
-> @@ -259,7 +337,11 @@ static void mali_vpu_remove(struct platform_device *=
-pdev)
->  	struct mali_vpu_dev *vpu_dev =3D platform_get_drvdata(pdev);
+> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_c=
+ommon.c
+> index ee2d27732c0c8..8db0251952187 100644
+> --- a/drivers/net/dsa/b53/b53_common.c
+> +++ b/drivers/net/dsa/b53/b53_common.c
+> @@ -1020,15 +1020,15 @@ static void b53_switch_reset_gpio(struct b53_devi=
+ce *dev)
+>  {
+>  	struct gpio_desc *gpio =3D dev->reset_gpio;
 > =20
->  	video_unregister_device(vpu_dev->vdev_dec);
-> +
->  	mali_vpu_fw_cache_cleanup(vpu_dev->fw_cache);
-> +	devm_free_irq(vpu_dev->dev, vpu_dev->irq, vpu_dev);
-> +	mali_vpu_irq_work_cleanup(vpu_dev);
-> +
->  	v4l2_m2m_release(vpu_dev->m2m_dev);
->  	v4l2_device_unregister(&vpu_dev->v4l2_dev);
-
-[Severity: High]
-Can this leave open /dev/videoX file descriptors with dangling pointers
-to vpu_dev and m2m_dev?
-
-video_unregister_device() blocks new opens, but does not wait for
-already open file descriptors to close.  mali_vpu_remove() then destroys
-irq_wq, frees m2m_dev via v4l2_m2m_release(), destroys sched.lock, and
-lets devres free vpu_dev and fw_cache when remove() returns.
-
-When userspace later closes that file descriptor, mali_vpu_release() ->
-mali_vpu_session_cleanup() dereferences the freed vpu_dev and calls
-v4l2_m2m_ctx_release() -> v4l2_m2m_cancel_job(), which locks
-m2m_dev->job_spinlock on freed memory.  Tying device teardown to
-v4l2_device.release() would keep these structures alive until the last
-open handle is released.
-
-[ ... ]
-
-> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c b/dri=
-vers/media/platform/arm/mali-vpu/mali-vpu-session.c
-> index 3608adc188e68..20da0db556624 100644
-> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
-> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
-
-[ ... ]
-
-> @@ -339,3 +378,38 @@ int mali_vpu_session_request_fw_load(struct mali_vpu=
-_session *sess)
+> -	if (IS_ERR(gpio))
+> +	if (IS_ERR_OR_NULL(gpio))
+>  		return;
 > =20
->  	return 0;
->  }
-> +
-> +void mali_vpu_session_irq(struct mali_vpu_session *sess)
-> +{
-> +	struct mali_vpu_fw_msg msg;
-> +	bool flush_mmu =3D false;
-> +	int ret;
-> +
-> +	mutex_lock(&sess->lock);
-> +
-> +	ret =3D mali_vpu_fw_handle_rpc(&sess->fw, &flush_mmu);
+>  	/* Reset sequence: RESET low(50ms)->high(20ms)
+>  	 */
+> -	gpiod_set_value(gpio, 0);
+> +	gpiod_set_value(gpio, 1);
+>  	mdelay(50);
+> =20
+> -	gpiod_set_value(gpio, 1);
+> +	gpiod_set_value(gpio, 0);
 
 [Severity: Medium]
-Does activating mali_vpu_fw_handle_rpc() here expose a double-fetch on
-the shared DMA RPC page?
+Should these calls use gpiod_set_value_cansleep() instead of
+gpiod_set_value()?
 
-Unlike mali_vpu_fw_read_msg(), which snapshots messages into local
-variables, mali_vpu_fw_handle_rpc() validates and re-reads fields
-directly from firmware-writable fw->rpc.cpu.  In
-MVE_RPC_FUNCTION_DEBUG_PRINTF, rpc_area->size is checked against
-sizeof(rpc_area->params.debug_print.string) and then re-fetched in
-strnlen(s, rpc_area->size), which can read past the RPC page if firmware
-mutates it in between.
+Now that dev->reset_gpio can come from device tree, it may be backed by a
+sleeping GPIO controller such as an I2C or SPI expander.  Calling
+gpiod_set_value() on a sleeping chip triggers WARN_ON(desc->gdev->can_sleep)
+in gpiolib, while b53_switch_reset_gpio() already runs in sleepable context
+via b53_setup() -> b53_reset_switch() -> b53_switch_reset().
 
-Similarly, mali_vpu_rpc_mem_alloc() re-fetches p->mem_alloc.size and
-p->mem_alloc.max_size in DIV_ROUND_UP() after validating them, allowing
-bounds bypass or 32-bit wrap-around.  Copying the RPC header and params
-once into a local buffer before validation and use avoids both.
+[ ... ]
 
-> +	if (ret) {
-> +		if (flush_mmu)
-> +			mali_vpu_sched_flush_mmu(&sess->sched_sess, &sess->vpu_dev->sched);
-> +		mali_vpu_sched_send_irq(&sess->sched_sess, &sess->vpu_dev->sched);
+> diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_pri=
+v.h
+> index df00a5ae46c9d..c407f1ce5f878 100644
+> --- a/drivers/net/dsa/b53/b53_priv.h
+> +++ b/drivers/net/dsa/b53/b53_priv.h
 
-[Severity: High]
-Is mali_vpu_sched_flush_mmu() called too late here, causing a DMA
-use-after-free?
+[ ... ]
 
-Inside mali_vpu_fw_handle_rpc(), MVE_RPC_FUNCTION_MEM_FREE calls
-mali_vpu_rpc_mem_free() -> mali_vpu_mmu_free_pages(), which clears the
-PTEs and immediately calls dma_unmap_page() and __free_page().
-Shrinking in MVE_RPC_FUNCTION_MEM_RESIZE does the same through
-mali_vpu_mmu_shrink_pages(), returning physical pages to the allocator
-while active VPU MMU TLBs can still cache translations to them.
+> @@ -495,12 +496,15 @@ static inline struct gpio_desc *b53_switch_get_rese=
+t_gpio(struct b53_device *dev
 
-mali_vpu_fw_handle_rpc() also publishes MVE_RPC_STATE_RETURN to device
-memory before returning, so firmware observing it prior to the flush can
-hit stale TLB entries.  The VPU MMU TLB needs to be flushed after
-updating the PTEs and strictly before unmapping/freeing the backing
-pages or publishing MVE_RPC_STATE_RETURN.
+[ ... ]
+
+>  #else
+>  static inline struct gpio_desc *b53_switch_get_reset_gpio(struct b53_dev=
+ice *dev)
+>  {
+> -	return ERR_PTR(-ENODEV);
+> +	return devm_gpiod_get_optional(dev->dev, "reset", GPIOD_OUT_LOW);
+
+[Severity: Medium]
+Is b53_switch_get_reset_gpio() called too late for switches held in reset at
+probe time?
+
+b53_switch_init() only requests reset-gpios at the end, after earlier probe
+paths have already read switch registers.  b53_mdio_probe() reads the PHY ID
+registers and aborts with -ENODEV before b53_switch_register(), and
+b53_switch_register() runs b53_switch_detect() before b53_switch_init().
+
+On a board where reset is asserted at probe time, probing fails with -ENODEV
+or -EINVAL (or misdetects an SPI switch returning 0x00 as BCM5365_DEVICE_ID=
+),
+and a deferred GPIO controller fails permanently instead of returning
+-EPROBE_DEFER.  Deasserting via GPIOD_OUT_LOW also leaves no settle delay.
+
+[Severity: Medium]
+Does b53_switch_init() silently discard non-EPROBE_DEFER errors from
+devm_gpiod_get_optional()?
+
+drivers/net/dsa/b53/b53_common.c:b53_switch_init() {
+	...
+	dev->reset_gpio =3D b53_switch_get_reset_gpio(dev);
+
+	if (PTR_ERR(dev->reset_gpio) =3D=3D -EPROBE_DEFER)
+		return -EPROBE_DEFER;
+
+	return 0;
+}
+
+Unlike the previous ERR_PTR(-ENODEV) stub, devm_gpiod_get_optional() returns
+NULL when absent and an ERR_PTR only on real failures such as -EBUSY or
+-EINVAL.  Ignoring those leaves an error pointer in dev->reset_gpio, causing
+b53_switch_reset_gpio() to skip the reset silently.
+
+Returning NULL instead of ERR_PTR(-EINVAL) in the CONFIG_BCM47XX branch when
+!gpio_is_valid(gpio) would let b53_switch_init() propagate all IS_ERR()
+returns.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
-037-1-charvi.mehta@arm.com?part=3D17
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207221352.6439=
+6-1-wafgo01@gmail.com?part=3D2
