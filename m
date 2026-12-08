@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796774166;
-	b=3qIW5OB66KE4S0q2wPWaJ8RCSAVwhMJZIx9grr1a+UzZjozEIwwU4jkEY6pVI+Kz9o7/
-	 AaaxObh7myCot+rYttyNqzmJNsJyAsp54Xu327Xg+U9WFDnN0AiBQxTLPH7ygCNUeGoYF
-	 NLXW9rcwTl44A/uF2UeEfbyA446nNJUDz/yDnzntINBDJ67fqQ519VApQboQCVv/+JIAq
-	 DhQPVAQz3PzRNZa31VwsDyJGLUrp4Lsny0IYelOyorwJOtX1z1rmRDqMqiosb/eZJ6YiC
-	 MpmsarwZUNJUKkFdMU4Iyuf1RtGVUDEjWOSX6icsNcVnFQRbts4xgzRkwuooa1oEDjw==
+	t=1796774222;
+	b=TDEntACyMaeiYhC1djXxlGVC/g6yc5mJm41vQsebj6iusZFHFRIzBKPoZ6Hpr4cJXgJt
+	 gxTxYS1JHi9hNiKHaP6+D6/G3fmtJ+qydGUNIg79WjpxLGdhg1dB9WKwznkeNlidxEYJn
+	 vo7yJY7uOYCJDMPmn5LNSLcVj5FXYUT12ELbt6cGXy2LiFQxAWKfwC3INnrM4H9L5KI6F
+	 NuS+hWZ5V89CkEDgONdn5tm5ln0ju/gA9z8p8kv//Idw9sH5Mgddlp0ux6NxmjLhYu+Bc
+	 l3KIVDsvhuQ3CQ6A6nIS0UpWBFOQBvb8JZdxZsEzL29ng6BJTjPlTwIf2F+XkK5aHkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796774166;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=dqN3o3sI7BOI0iRwvDV9ylD5xarulR8pLjoGNTNrVyk=;
-	b=Ms2K+AVoUtBEAxmPqc/KMxzw7C/DmL67waHtpO0TKKhUmsxbQj+pSY1h/v30763VGIUG
-	 vcovYF+ddzyB7c24EnNFxcAikbZ3LMw2lRZUahzDKyaCHocMs3/ck4sQeKjwkq70nLlFM
-	 FauscsVu1Xxq40SVNE71Bd/WN3m9F16TJqjmIcmAWCkBmp8QTuNtW4ZU08nl+u68GgPkC
-	 kE907BYGf+QIFim6rQVZNnhjxndy3uB5hxkCwuIfDh0v6nCc9Wbz++YaxLYZK8YDw0zi0
-	 bgMa2ctGiCv+gFNN5+7WuEUtVIy8iW432VspmXc1PLrLEU76wrA5OralRookBCYx77w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796774222;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Ia9UzVtb9GhSR8WV3fEX3hVrz/nlYhWTGj+VM14Hh3g=;
+	b=ER/KG1J9LpNPDSDraxFUaXcVYSN2f3DbJB3S5AC2rMDpTWIkhRPPCDmpTJoq3O5qErEN
+	 4dacwFqtoDH35gYyp1iSOzfPVTaOFNhdWer0C+XdVoPdMrhDLMQrIOhZIbo9EYcSBRQ8B
+	 J7pWxvGY1LEWFthW+pRN3MA8ZGzPFEZTrwaq+XXmTVLA1eKNR7Ob/auDcE+TyJfRIl6Yp
+	 KGMst9jFHcc8ZtdDc84X+vOCXSKPSXQIDvBbzRZNFI0dlksYncMBZk6RTCQkws7CGo40G
+	 UEQuNtVQi/czUHSvgF0cpxeHNv3Pw6TpX+SjbLNvl4oA2cnkiprWDaUjLkboaCS6hJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kRux1d7x;
-	arc=none smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oekWqWjE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 985BB606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 23:56:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 985BB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01CDC606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 23:57:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kRux1d7x
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-55b8cd4e2abso2814911cf.1
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 15:56:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796774164; x=1797378964; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dqN3o3sI7BOI0iRwvDV9ylD5xarulR8pLjoGNTNrVyk=;
-        b=kRux1d7xpaplw2WqOzCu4itnttV3WCwNtmssszz739o7Y6XiwC8tSOww0e/fWiUMUX
-         F4rNOi52Z96QgGphIBJN1sTU2bnL+IgQlG7JiyQMB4MYOSsN3elgiWr75K45Q/mXcSkA
-         Vb+/JUksy09cPZI9wj3D3WOlAVGRkt/0UwHyhkKEXCJ5wVsyHeTTsv9aEK0/l7QrpzrQ
-         9EX33CF6Jij1JcmJzgblAc8XMGfyofqySllFQqFZk1lsr8YNlAEebt4YzDI5HBGM6Lhd
-         5Ogq/bzZVoY7/HhCZp6V6YbjCfVnA5Z5GfAUB6BEmv4I3pBx/W9OOc/gqufTFwzrriRC
-         kLdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796774164; x=1797378964;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dqN3o3sI7BOI0iRwvDV9ylD5xarulR8pLjoGNTNrVyk=;
-        b=ySp6G7Gb3/mHNdP5k7b2AMenxLIoVPsMMoZe4w+7pFg/FRzcNzIb0Jzi55LlC9+dzA
-         BbKcjb2KOcET8qTq5PuO5jd1pOHIxmFCy1KkqYUw8N3DToJpEagPhPal/6C7N0Gor9ZA
-         qNozxiD/jW/d/j6BhznSxCggmrBsYH2ZikTjsCJjzuBfSbZjmH7QVz5kZpjUqlsmHxxL
-         DQkPnJawbBsf1xQlcXeDxa59iF4Hm6/8ncnAtyBQ45Psrdil8DzcXMbBJ89ZVvMZ3Llu
-         vPgUPwLp/fqmBeeHED1yZCl/xsQyl2SxUU//IAaofJ/BNjkycXKcswgGmjMCNccUDlWU
-         IPPg==
-X-Forwarded-Encrypted: i=1; AL+hErEabCSMno1ZCCcjxfPYyEofNWyakOk7WeFpFjxtIOOxptVqauobxNG0leOi7uDXas6V1eJGMfnR0vDb@vger.kernel.org
-X-Gm-Message-State: APuU4Z+CzNj31LDAU/C3nWJ/vVMEY8rgihWi9cr6s5r5itaRah8OOI5z
-	66vKI8uQlE6PO0o8+wEZqh8qwx0AcVe6V2TqtJeC8Ip+BkMdbPkkxQril028XVe+JYQ=
-X-Gm-Gg: AZFdTZcXYteF/3DQfMsnPuKwpCRRQaJDlAz5HAOzP05UfjVNIt/LhVhKG6dYDWhXKa0
-	cS9ANqM0qf68TaRgCFBm6twIE1VUsYNVjPpzl8US85AtDE2GKDpUeFFTzb9qnp3ydXtb3IElQET
-	szrKj2Q+eCjMRNgkVgoEaCURF/7Qi2iqAcrqDVnsddO0RDgHKPI0vUrdwlmDE1dmnmIKdUX4Wqq
-	Db/TJEIG7nEHnOxSkPudXJvAmh4RZRxm40iLx4BLeFprzMn/dun4DKc7M3o1Siy+d6tU+zg1mlp
-	NV2Cn5Pq+/f8gAsnycLpPI7wrA9G6MKBVSYztl0bNvhctcV5MXztlR1tugwHVraWjVLN1+jLTDT
-	MJeFNSjhAo9jlra/Ob/JJcjLiIYp3casv7ikm6pxlYGp5bUX+Bslx4MPFnafBm76CSGQmSMkUt1
-	vd9T6bLJqUOAyLcCY4UMo8EMebbuYfgaS0XmBLDQinYeL71qF+B7aEq6dFyFvI6jngButHrq9JZ
-	Z/B3z3QlPDmYRTn+k3VukFDqLHi6jgTU+s7iFYjThsG1Ea0NeDuvVi5iBA/BIIx1uPZFiDn9TGT
-	kiexLzX/xHbHBBB34khHFs5sUQLg5LT+PBHpG78n7xqknehhlIImSmGCgJ3KB4jDc8TpbzR/0oY
-	Z28ayFMmrGzQ+5WE5xj93WznSomUBC2Bn5RUP6mqwt9xR71BvWRA=
-X-Received: by 2002:a05:622a:14c6:b0:536:92a8:aa99 with SMTP id d75a77b69052e-55e7da6b184mr10751421cf.71.1796774164179;
-        Tue, 08 Dec 2026 15:56:04 -0800 (PST)
-Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c3157656sm5932586d6.24.2026.12.08.15.56.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 15:56:03 -0800 (PST)
-Message-ID: <7c8bb877-a0db-4d7f-a5cf-14dc1dbaeb67@gmail.com>
-Date: Tue, 8 Dec 2026 18:56:02 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oekWqWjE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DA5C1F00936;
+	Tue,  8 Dec 2026 23:57:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796774221;
+	bh=Ia9UzVtb9GhSR8WV3fEX3hVrz/nlYhWTGj+VM14Hh3g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oekWqWjEJYnRAy7+iJ2bVWlOEbaMVXxsfyfaKDLvgGSWCLKeceF+LPpRk2OyNe2Sy
+	 F5iGe+kJFbGXulxAvCZPlW+QjmlqbDtqWofQqSxZqmmYGrRkFb4TlTy3P2zm9cqxRL
+	 0zyv96TDrL0AHzDHm4yGJi7x8igRKhC3/sVuQebUst6+NdUNZMKC2LMNkhvpNxjhAc
+	 BWbd5TjmR0Wm/0DlSRTvsD9n/4PwuDBfeJawZdPGrhIGph1vbUm1DtNKc0a11Ibr6f
+	 y+LSH9JN7d6sKGkBr/aTXPx+7AXNqsun4U3IJevlWmXpBqpTuDXGuCen4xTI99tns5
+	 mUyEzEmqhGMPg==
+Message-ID: <sashiko-outbox-257695@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 22/27] media: mali-vpu: propagate buffer metadata
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261208175752.2626037-23-charvi.mehta@arm.com>
+References: <20261208175752.2626037-1-charvi.mehta@arm.com>
+ <20261208175752.2626037-23-charvi.mehta@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,109 +60,251 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 02/13] drm/mediatek: Implement Display Stream
- Compression support
-To: sashiko-reviews@lists.linux.dev,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: robh@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org
-References: <20260916110825.102631-1-angelogioacchino.delregno@collabora.com>
- <20260916110825.102631-3-angelogioacchino.delregno@collabora.com>
- <20260916112209.15D5A1F00893@smtp.kernel.org>
-Content-Language: en-US
-From: Haipeng Lin <jimmie.lin@gmail.com>
-In-Reply-To: <20260916112209.15D5A1F00893@smtp.kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 23:57:01 +0000
 
-Hi Angelo,
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] media: mali-vpu: vb2_buf state race in
+  mali_vpu_session_buffer_done()
+- [Medium] media: mali-vpu: stale ts_metadata entries shadow newer
+  OUTPUT metadata
+- [Medium] media: mali-vpu: fixed 32-slot ts_metadata ring drops
+  in-flight metadata
+- [Low] media: mali-vpu: deferred OUTPUT buffers pollute ts_metadata
+  before queuing
+- [Low] media: mali-vpu: duplicate port and stream-state helpers in
+  session and vb2
+--
 
-On 9/16/26 7:22 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential issue(s) to consider:
-> - [High] drm/mediatek: dsc: Hardware enabled before configuration causing mid-flight reconfiguration
-> - [High] drm/mediatek: dsc: Stale dsc_config_done flag breaks non-DSC display modes
-> - [Medium] drm/mediatek: mtk_dsi: Uninitialized DSC slice_chunk_size used in early PS control write
-> --
-> 
-> commit 28d40a7882b85945a98abc9cb60efffdd694dc30
-> Author: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-> 
-> drm/mediatek: Implement Display Stream Compression support
-> 
-> This commit introduces a new driver for the Display Stream Compression (DSC)
-> IP and adds DSC parameter handling to the mtk_dsi driver to compute and
-> configure the required compression parameters.
-> 
->> diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
->> --- a/drivers/gpu/drm/mediatek/mtk_crtc.c
->> +++ b/drivers/gpu/drm/mediatek/mtk_crtc.c
-> [ ... ]
->> @@ -406,6 +409,17 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
->>  	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
->>  		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[i];
-> [ ... ]
->>  		mtk_ddp_comp_config(comp, width, height, vrefresh, bpc, NULL);
->>  		mtk_ddp_comp_start(comp);
->>  	}
->>  
->> +	/* Setup the DSC if present, with the config coming from DSI */
->> +	if (comp_dsc && comp_dsi) {
->> +		dsc_cfg = mtk_dsi_get_dsc_config(comp_dsi->dev);
->> +		if (dsc_cfg)
->> +			mtk_ddp_comp_dsc_setup(comp_dsc, dsc_cfg);
->> +	}
-> 
-> [Severity: High]
-> In the loop above, mtk_ddp_comp_start() is called for all components, which
-> would execute mtk_dsc_start() and set the DSC_EN bit. Since
-> mtk_ddp_comp_dsc_setup() is only called after this loop finishes, does this
-> enable the DSC IP hardware before its configuration registers are initialized?
-> 
->> diff --git a/drivers/gpu/drm/mediatek/mtk_disp_dsc.c b/drivers/gpu/drm/mediatek/mtk_disp_dsc.c
->> --- /dev/null
->> +++ b/drivers/gpu/drm/mediatek/mtk_disp_dsc.c
-> [ ... ]
->> +void mtk_dsc_stop(struct device *dev)
->> +{
->> +	struct mtk_dsc *disp_dsc = dev_get_drvdata(dev);
->> +
->> +	writel(0, disp_dsc->reg + DISP_REG_DSC_CON);
->> +}
-> 
-> [Severity: High]
-> When the hardware is stopped here, the disp_dsc->dsc_config_done flag isn't
-> cleared. If the display pipeline is later restarted in a non-DSC mode, will
-> this stale flag cause mtk_dsc_start() to skip the bypass mode setup and
-> incorrectly enable the compression hardware?
-> 
->> diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
->> --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
->> +++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
-[...]
+commit 631269f5d1feccef29f2b0548ee93ff12ce61fd3
+Author: Charvi Mehta <charvi.mehta@arm.com>
 
-Thanks for this patchset, I'm using it to bring up mainline on a Moto
-Pad 2026 (MT6835). I ran into sashiko's flagged first issue on real
-hardware and saw a consequence of the stale dsc_config_done flag
-(second issue) when re-enabling the display in DSC mode without 
-switching to non-DSC (needed to get touch working...)
+media: mali-vpu: propagate buffer metadata
 
-First enable: mtk_dsc_start() sees !dsc_config_done and starts DSC in
-bypass.
-Later enables: mtk_dsc_stop() wrote CON = 0 without clearing
-dsc_config_done, so mtk_dsc_start() sets EN on a cleared control 
-register.
+This commit caches OUTPUT timestamp-source flags and timecodes across
+firmware processing to restore them on matching CAPTURE buffers, reports
+the returned field layout on CAPTURE buffers, and tracks independent
+sequence counters for the OUTPUT and CAPTURE queues.
 
-In both cases mtk_dsc_setup() then disables and re-enables DSC_EN mid-
--stream after the loop. The panel receives a malformed stream for a 
-moment at every enable, on this hardware the panel can't recover from
-that unless it is reinitialized, showing some snow/static patterns.
-Manually toggling DSC_EN off and back on mid-stream reproduces the same
-garbled state until the panel is reinitialized. 
+> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c b/dri=
+vers/media/platform/arm/mali-vpu/mali-vpu-session.c
+> index 986f5300b8e85..71e560af88a52 100644
+> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
+> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
 
-Moving mtk_ddp_comp_dsc_setup() before the config/start loop fixes this
-on my hardware (clearing dsc_config_done in mtk_dsc_stop() would still be
-needed for switching back to non-DSC.)
+[ ... ]
 
-Thanks,
-Haipeng
+> @@ -277,12 +281,65 @@ static int mali_vpu_session_sched_activate(struct m=
+ali_vpu_session *sess)
+>  	return mali_vpu_sched_switch_in(&sess->sched_sess, &sess->vpu_dev->sche=
+d);
+>  }
+> =20
+> +static void mali_vpu_session_store_ts_metadata(struct mali_vpu_session *=
+sess,
+> +					       const struct vb2_v4l2_buffer *vbuf)
+> +{
+> +	struct mali_vpu_ts_metadata *metadata;
+> +
+> +	if (sess->ts_metadata_idx >=3D ARRAY_SIZE(sess->ts_metadata))
+> +		sess->ts_metadata_idx =3D 0;
+> +
+> +	metadata =3D &sess->ts_metadata[sess->ts_metadata_idx++];
+> +	metadata->timestamp =3D vbuf->vb2_buf.timestamp;
+> +	metadata->flags =3D vbuf->flags & MALI_VPU_TS_METADATA_FLAGS;
+> +	metadata->valid =3D true;
+> +	metadata->timecode =3D vbuf->timecode;
+> +}
+> +
+> +static void mali_vpu_session_restore_ts_metadata(struct mali_vpu_session=
+ *sess,
+> +						 struct vb2_v4l2_buffer *vbuf)
+> +{
+> +	u64 timestamp =3D vbuf->vb2_buf.timestamp;
+> +	u32 i;
+> +
+> +	/*
+> +	 * Matching the auxiliary metadata by timestamp is ambiguous when
+> +	 * OUTPUT buffers have duplicate timestamps: timecode and timestamp-
+> +	 * source flags may be restored from a different OUTPUT buffer.
+> +	 *
+> +	 * The timestamp itself is returned independently through firmware.
+> +	 * Unique association tags require reliable metadata lifetime tracking.
+> +	 */
+> +
+> +	vbuf->flags &=3D ~MALI_VPU_TS_METADATA_FLAGS;
+> +
+> +	for (i =3D 0; i < ARRAY_SIZE(sess->ts_metadata); i++) {
+> +		struct mali_vpu_ts_metadata *metadata =3D &sess->ts_metadata[i];
+> +
+> +		if (!metadata->valid || metadata->timestamp !=3D timestamp)
+> +			continue;
+> +
+> +		vbuf->flags |=3D metadata->flags;
+> +		if (metadata->flags & V4L2_BUF_FLAG_TIMECODE)
+> +			vbuf->timecode =3D metadata->timecode;
+> +
+> +		return;
+> +	}
+> +}
+
+[Severity: Medium]
+Can stale entries in ts_metadata shadow newer OUTPUT metadata?
+
+mali_vpu_session_store_ts_metadata() always appends to the next slot without
+updating an existing entry for the same timestamp, and
+mali_vpu_session_restore_ts_metadata() scans from index 0 without
+invalidating consumed entries.  During a decoder seek (OUTPUT streamoff and
+streamon while CAPTURE stays streaming), mali_vpu_vb2_unprepare_streaming()
+does not reset ts_metadata because dst_port.stream_requested is still true.
+Post-seek OUTPUT buffers that reuse timestamps with new timecode or
+timestamp-source flags are written to higher indices, so lookups keep
+returning the stale pre-seek entry until ts_metadata_idx wraps around.
+
+Lookup precedence also flips between oldest-first and newest-first once
+ts_metadata_idx wraps past 0, and multi-slice OUTPUT buffers sharing a
+timestamp consume multiple cache slots instead of updating in place.
+
+[ ... ]
+
+>  static void mali_vpu_session_buffer_done(struct mali_vpu_session *sess,
+>  					 struct mali_vpu_buffer *vpu_buf,
+>  					 enum vb2_buffer_state state)
+>  {
+>  	struct vb2_v4l2_buffer *vbuf =3D &vpu_buf->m2m_buf.vb;
+>  	struct vb2_buffer *vb2_buf =3D &vbuf->vb2_buf;
+> +	struct mali_vpu_port *port;
+> =20
+>  	if (vb2_buf->state !=3D VB2_BUF_STATE_ACTIVE) {
+>  		dev_dbg(sess->vpu_dev->dev,
+> @@ -291,6 +348,14 @@ static void mali_vpu_session_buffer_done(struct mali=
+_vpu_session *sess,
+>  		return;
+>  	}
+> =20
+> +	port =3D V4L2_TYPE_IS_OUTPUT(vpu_buf->type) ? &sess->src_port : &sess->=
+dst_port;
+> +
+> +	vbuf->sequence =3D port->sequence++;
+> +	if (V4L2_TYPE_IS_CAPTURE(vpu_buf->type)) {
+> +		vbuf->field =3D vpu_buf->field;
+> +		mali_vpu_session_restore_ts_metadata(sess, vbuf);
+> +	}
+> +
+>  	if (V4L2_TYPE_IS_OUTPUT(vpu_buf->type))
+>  		v4l2_m2m_src_buf_remove_by_buf(sess->m2m_ctx, vbuf);
+>  	else
+
+[Severity: High]
+Can mali_vpu_session_buffer_done() race with a buffer being requeued after
+CAPTURE streamoff?
+
+mali_vpu_session_streamoff() returns without stopping or flushing firmware
+for the CAPTURE queue, while mali_vpu_vb2_stop_streaming() removes the
+buffers from sess->m2m_ctx and completes them.  When userspace requeues one
+of those buffers and restarts CAPTURE streaming, __enqueue_in_driver() sets
+vb->state to VB2_BUF_STATE_ACTIVE under sess->vq_lock before
+mali_vpu_vb2_buffer_queue() acquires sess->lock and re-adds it to m2m_ctx:
+
+CPU0 (VIDIOC_STREAMON)            CPU1 (IRQ worker)
+----------------------            -----------------
+__enqueue_in_driver()             mali_vpu_session_irq()
+  /* holds sess->vq_lock */         mutex_lock(&sess->lock)
+  vb->state =3D VB2_BUF_STATE_ACTIVE
+  mali_vpu_vb2_buffer_queue()
+    mutex_lock(&sess->lock)         mali_vpu_session_handle_fw_msg()
+      /* blocks */                    mali_vpu_buffer_update_info_to_v4l2()
+                                      mali_vpu_session_buffer_done()
+                                        /* sees VB2_BUF_STATE_ACTIVE */
+                                        v4l2_m2m_dst_buf_remove_by_buf()
+                                          list_del(&b->list) <-- LIST_POISON
+
+Because mali_vpu_session_irq() never holds sess->vq_lock, the check against
+VB2_BUF_STATE_ACTIVE observes the requeued buffer before it is on m2m_ctx,
+writes the new sequence/field/timestamp metadata, and calls list_del() on
+the entry already removed in stop_streaming(), crashing on LIST_POISON and
+underflowing q_ctx->num_rdy.  mali_vpu_buffer_update_info_to_v4l2() also
+mutates vb2_buf timestamp, plane payload info, and flags before the state
+check.
+
+[ ... ]
+
+> @@ -580,6 +645,10 @@ int mali_vpu_session_qbuf(struct mali_vpu_session *s=
+ess, struct vb2_buffer *vb2_
+>  	    !mali_vpu_session_can_stream(sess) ||
+>  	    sess->fw_state !=3D MALI_VPU_FW_STATE_RUNNING) {
+>  		vpu_buf->attr =3D MALI_VPU_BUF_ATTR_DEFERRED;
+> +
+> +		if (V4L2_TYPE_IS_OUTPUT(vb2_buf->type))
+> +			mali_vpu_session_store_ts_metadata(sess, v4l2_buf);
+> +
+>  		return 0;
+>  	}
+
+[Severity: Low]
+Should deferred OUTPUT buffers store ts_metadata before
+mali_vpu_queue_buffer() succeeds?
+
+If mali_vpu_submit_deferred_bufs_for_queue() later fails to queue the buffer
+and completes it with VB2_BUF_STATE_ERROR, its unused metadata remains in
+sess->ts_metadata and advances ts_metadata_idx, which can evict live entries
+or shadow future buffers with the same timestamp.  Storing metadata only
+after mali_vpu_queue_buffer() succeeds would handle both the immediate and
+deferred paths and remove the duplicate call here.
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h b/dri=
+vers/media/platform/arm/mali-vpu/mali-vpu-session.h
+> index 2392f26837191..7cb59c3a61cae 100644
+> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
+> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
+
+[ ... ]
+
+> @@ -116,6 +134,8 @@ struct mali_vpu_session {
+>  	struct mutex			vq_lock;	/* Serialise queue ioctls */
+>  	struct mutex			lock;		/* Protects session state */
+>  	u32				min_buffers_required;
+> +	struct mali_vpu_ts_metadata	ts_metadata[VIDEO_MAX_FRAME];
+> +	u32				ts_metadata_idx;
+
+[Severity: Medium]
+Can a fixed VIDEO_MAX_FRAME ring overwrite metadata for frames still in
+flight?
+
+Because firmware returns OUTPUT buffers before producing decoded CAPTURE
+frames and mali_vpu_session_can_stream() allows decoder OUTPUT streaming
+before CAPTURE starts, userspace can dequeue and recycle more than 32 OUTPUT
+buffers while earlier frames remain buffered in firmware.  When those
+CAPTURE frames eventually complete, mali_vpu_session_restore_ts_metadata()
+clears MALI_VPU_TS_METADATA_FLAGS, finds no match, and silently drops the
+timecode and timestamp-source flags.
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c b/drivers=
+/media/platform/arm/mali-vpu/mali-vpu-vb2.c
+> index 610da79f4ff45..935493e095170 100644
+> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c
+> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c
+> @@ -152,6 +152,9 @@ static void mali_vpu_vb2_unprepare_streaming(struct v=
+b2_queue *q)
+> =20
+>  	if (!vb2_start_streaming_called(q))
+>  		v4l2_m2m_update_stop_streaming_state(sess->m2m_ctx, q);
+> +
+> +	if (!sess->src_port.stream_requested && !sess->dst_port.stream_requeste=
+d)
+> +		mali_vpu_session_reset_ts_metadata(sess);
+>  }
+
+[Severity: Low]
+Could this reset live inside mali-vpu-session.c using
+mali_vpu_both_ports_unrequested() instead of checking port state here and
+exporting mali_vpu_session_reset_ts_metadata()?  Similarly,
+mali_vpu_session_buffer_done() open-codes mali_vpu_session_get_port().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
+037-1-charvi.mehta@arm.com?part=3D22
