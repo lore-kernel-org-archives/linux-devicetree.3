@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733727;
-	b=Nhlu/073ucSTtm2frN43xQuLyHPlnLbONHusi7XfPeDtHpMBQqbneAWa3DD+DNNLDR/o
-	 tnXJ/mteQylApBAXlJFGEfDdDwOEAFFv7XSCmoohHnm3Cu05Ncc9cvs99zkBdHR6GNs3e
-	 IB9Wgn54Zo9bgst5RewKwB/JW65RVIaHgB90a0zPuk6Ah7cbSUroyROQgLflUUUgFJcA+
-	 V/K7ht+a4VXSZlNG9iQio7t0Yr3cIY+3HoXoM0LKaCJPPtzzbiKgslf/yyBU+ZSvEVKxL
-	 /gvzgR1Dxw4QRDlAKQ/ImUWVjuJhVr7asiC+/nBxLMHVVCGfV8+ZIYhhM/a5V16kSMg==
+	t=1796733729;
+	b=amIRKZvT8wzvj7qltR4Zgb83X7fLwumu01G8IHCkBFecxCio1IRx8kcBmjmXj0l/LVp8
+	 kj7h0mEfRAZ8gTPRjBhOymgOj4F75wTDQ7hxDAJTgIxGw5NNyuATuKK6gDzmu9ZzPi3oK
+	 TlFY4d4NI8K7ppUcO9gFB4xlu9Iqw6xfnpt5l8ABrbFjEGnuRl+bAhlr8bgqfNm4shT4S
+	 Y9i9e/6nVRG3G4h928VHRLSb8dE+GP95mAsmA55LgJl8rVWGwA2rKWWVhbwJBPe2//MtE
+	 UFbbcuV7nv2hgrPhpZ3KYkFS4Pq+ZDWJNhyeEtp9Td4sLcqgTM4ed6MzcAVFGaoW0pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733729;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UTWj6XFP9mjOuyS06F5IXi53TyAmQSBkpodGbfD1JWA=;
-	b=OA8sg257ZjE1mx0El+lbMeJEe8oU4tYf4xegAPVxDlj/NeCjGI+gUfrW5wl58Jt0jot6
-	 u0IbRyhpVtnb4427jkwuW62S6/Edk9Ce0CjaxMg6ITs+jMxcs9qn3NbDwwak8zTsaaXNH
-	 gpjOAz3J3SP8BB9l4n546TdvWL18zsXVwNJDvzqTk0wf4HEC1pdWKDopJOQFf/8Nm+Lvc
-	 88MWBQgB/ChZ/TgIXGWMTGTrru7VZuBIdMpU9Iefo8qTk0AegPu4Roo1zS5csMt3go3TJ
-	 6UuRFanLz9aOvC/IYFMvcGfJgehB34zH/mTFf1Jy5tqj2xJtFS9cRMXmPd0+Zp+s51g==
+	bh=1z7RmYK1NjDMEO9+xJDI+w73bgLEkLKZ4jmIOyAvUDw=;
+	b=QTZTLh36DCgrstkliNw7AswYCJGOLIqyqDmRW0vAylgaKEtv/mn04oxgp1r1znRDUojy
+	 yobnC3NjaPLBMwUthDS1v5UeLUwJOzIoCOV+xXoT6PM5jX5FGMGtu/ftgmTfwxtk/ZY11
+	 /kjxxD7eAzNnIn+reedwYTZofUoULxDy6WVi/1VPjtZCi8ZGpgh5SuSfL+2I8aogPIkfK
+	 3YOTlt726h0rvDa/fD+BryhQGGeFzTuTXSclcDNVSkdQ1QCQ0nnw293eOe2Xq3BaQXhCR
+	 ElYfpx6GCTSX+5IyRaRvpwSRePKv3Fv80K6FWZzOGnvcp91C1Uw+ToY14wf1I9tWfjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EvUZ+4v9;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ltoKRnry;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 681A5606A335
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 12:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 681A5606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCC660A2606
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 12:42:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FCC660A2606
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EvUZ+4v9
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5578d07096so120055366b.1
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 04:42:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ltoKRnry
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5572edd73cso148771266b.1
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 04:42:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796733726; x=1797338526; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796733727; x=1797338527; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UTWj6XFP9mjOuyS06F5IXi53TyAmQSBkpodGbfD1JWA=;
-        b=EvUZ+4v9bW3Jq1bc6Ww1d0/OH4OViluF03E+I6RLW27zih/OMQdoCURSEATEywxdRG
-         Iz52em7GcnpZQ+kWSTrGYxXLNzNIcjhYrrXFlLC/INtGfVsQMqaAlPat7dYC/8uEKwch
-         UFiiIQH0WxkuJvjXQ9VsUZgjUUKqj2clsu3WKC8O/z47oszztk30YANmPLoYnhvj7C/W
-         AK5zuUM7WSfzuqqpi8XYfTF7OgL95owGCfnG7nTFfbGgPrnl/11A51TFqCw+i6j+ml8n
-         gUnc21dZCg5QopjrkjRNNqeqL7KRBHkOMP0LahTirPRVMQYJFktPQJC8yhWFMFkaK7pq
-         q4Hg==
+        bh=1z7RmYK1NjDMEO9+xJDI+w73bgLEkLKZ4jmIOyAvUDw=;
+        b=ltoKRnryFy8JqH8y6ZNCx6KVZmAxtZzjmKndykiPSzRusmVC7jDI6mytst44rvIlfH
+         woAaUbCayX24x/0rcTisYifWqTJOhK9Loony1tAtWzi3hCe3uvcCH5PMQ0YPClCNPV7z
+         awHjxHD8QbbX+f/Ap/QrF6blhBHTTE7bCi7p9TGBeWSf0222nM2SUE81tBSHHhi10gwz
+         CbCWNS1cNGV0H9F/D/h9w0gEFYkm374YISsMO0DGfRDBkhiZnJGFE4ZaDEpsrHNDGKzE
+         IFtI3Lul1Y5lyhUNXC/oUi8ADHXnZ0hL3xqzaUYgE49kLLVzQew/pQ2Fhkcon5W6yWeB
+         QuPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796733726; x=1797338526;
+        d=1e100.net; s=20260707; t=1796733727; x=1797338527;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UTWj6XFP9mjOuyS06F5IXi53TyAmQSBkpodGbfD1JWA=;
-        b=SKfBK7Qhk8R84slrvfEUVCvu/xbF/EaQtFdJDIN6GGhyrd66mXHAq2Bj5b11AEHM/T
-         ztkpmCo/L74SrA3ExMkqqKOSmL0nRJclyAavYB4SWq3XfZnWJ/sRIJ7AF+H7BozpxW65
-         ccf021XdkSRbfHOJST7l/1PNrexVb8gVEUyKPXB9roPs6/lnSNkAPYyJEQSE3AePkZsN
-         MbwC6RJctiQL2fFvyYh1PBWYClUB4J3Ycwgn+q7axTcbNAFEtQF7XPN1v2eN5k2iceAL
-         IuVo02faVPMinGS7ekks1yS6JeGDHbu+4hNUaHVZ8vSTKHl6sFp18MiMQMbOhVrGGZCz
-         j+mQ==
-X-Forwarded-Encrypted: i=1; AL+hErGpdj29gCfOWeLsiQTbeYvyLfdA+d4F4qkQHPwqq0xdFsJ8RZy9csIWa36erwXbbD4iOkh1ZfjGOkh4@vger.kernel.org
-X-Gm-Message-State: APuU4Z8aPODTevL9AbUpzbrm/5YZeZ0IVjCMWQBM5uz/NOi4YBl2fmuv
-	pe0hbTpmsC9nq4PN9AkJtmUMVJ0OYh5NrbOPLBGJ7rdtjEgvE0HO5KIW
-X-Gm-Gg: AZFdTZd5ETe1ar/C5rZ9c+6ucZM2kMVsx8CV+ZnQvJ/ibdOxVzuBX8rygCm0zw3YD2e
-	ZL5bWwhf7lTxlGPIO7ZlT5MmRZEIBfULX2+sbchC1Peq+CSrI2kdqTXLPBKU50d/MPOvC6f+J1Z
-	qFmnds2tHt6VPXSrixUDl/1Lp3ZdMHYty0P3hfhcJW/kv9dSlXvJWkcw3/YazpHg4UDUUR1Yiyz
-	7aZBuj1qi6NFUwOLwvC2WoZnU4/G0tKpFd+20coFQxViNKlRvnKQjJ9jbqX2rbEM331hBx7TO4+
-	QWYI0QD2i7CahYIrDv1qSm6hj11Y6goFPjczT5XNpz+xM40XJPKRnDa6A3D2wnTyx7rJuFUlJBD
-	qSB4TaYZAEV13L4VfauYkcIZ2LHbD4W2gVBf5i+CLFZvGFgCHW9xVgIwuoS7zQ+eXB0wlNIs58u
-	xDcqxnISgBk7mB7VdXQt71O9zchT+9Mk0whAK5GEdTWqS7bpxctDZscW3MGtIiMwc43X3+IiHKr
-	nNP/6Rfxn7h4B7B0kDdkVbh9HvNmRZkQNabei1v9mPdVRYTjc+AfVsOjDspMSpZNroqHejDfph5
-	9BDyUiY7pxyz9qJY7nRhhEbZuLj1je5ep2KuNWERXYTbOnt1bqUsQuXaXl68zXM8z2PCWpuih/A
-	VznUHQOomhg==
-X-Received: by 2002:a17:907:944e:b0:c51:369a:4263 with SMTP id a640c23a62f3a-c5576f7b4f7mr185740766b.10.1796733725413;
-        Tue, 08 Dec 2026 04:42:05 -0800 (PST)
+        bh=1z7RmYK1NjDMEO9+xJDI+w73bgLEkLKZ4jmIOyAvUDw=;
+        b=QbVBUqDtTSwKeqkDGxSvFo0vw524U9HmPY9jO6BbMsXbcAVgv4GokTQbeLchv/0Mau
+         9/gMkxuXlMLvDOpquDfBON97GpzkyQT7GPQJwtWNP+cNarea8apYistN/RUhLv5ShNcA
+         cggDBIxq36z0WVg6+/pLKBjpfNNUh9SrWeUQrsPB/oWvOtQIrXjkg52DxWxXpuTzGHvP
+         Xi02JyV7wvhGpO6jU0ShkZhN6SiTCin5OOSTW3H5qx4CZ20IR4AWkhHZSReFFOKykl/o
+         gEEBTcUEHUShhWKJNPsa8wqKYQ9MRBU646yUZROzP8LAlZi/zc1rR0NeJeLI33JSfjnI
+         WtVA==
+X-Forwarded-Encrypted: i=1; AL+hErEaVAbg7ktTvzQbHXX6fS5mDNBLh8+BeHj7sUjom1axZxCecVjcYQwVuoIpd7nnFLSLx8M0j+s717zA@vger.kernel.org
+X-Gm-Message-State: APuU4Z+UxboxvHLexFjNB/48xSfQ7ZR/BgMQgZsH35CpqwoTHClavEQJ
+	pRN5N+60HnOZCJARxsA4nZ7Pn1oSBbJgmzpix2bvoWvkU0FT5y5aYNL2
+X-Gm-Gg: AZFdTZcu06wvR5EKYz6mlxHKLxdJakXj1E3M+P+A9sWh0ac97LUYd3vTcFoUMnsPPpL
+	T/koG9inmFSciEIEhYUOBheHmBTkRtUDePFhkvIniAbRtWr9Q6LiiD0wozDrRApoCs7Qy78vGgn
+	H3Emkt4IP+agdGfgvVpkPebVmvFY/RPfAYCt/EALyqYhRbK2v6oZAC0ySpf6Bn9C7P6TzQzNkG5
+	xYAaUYtH1rIOuOUoVoQz/AD+ABCXfGb9Z5XYglrivc8ymiEC08IwfnKYycQN2SAqFEHLnovwUZe
+	AsHtqJ/YGZI8FX9Sz585ai2LJ5ErLKXwTHKuWDw6Dm71CR2ZMppSsQQfmhowyKPV+3OOFvBWTkf
+	kXIvp8JV9M30cPbWoO0yfBHRdnMMZIyHCAUZvKz9qj/xM7mSiqa7xY7EH1wc//UnyxlAckbfuc0
+	8WKZLVf0DL/t3N1kyg78nYlsME0gyhOyMxebamwOCplqE8zxRUnZruE6extwY4yJlDzM5Asmw0Z
+	Pb2zJe1zhpByGOhnNj53KI5nKBis9Cb7j6Dfqk3ZnR3I+f5l5eDWGRlK4rKn2Ym+xUHuJuUDLbS
+	gCI9lL764reeTJHy71O4XE4MaH7WRnB6Q7jTg7r7MT/QmIOFd6Z/hVF39GcbVlJldh2ZU5ZLvSI
+	kP6jCLg3yPw==
+X-Received: by 2002:a17:906:8305:b0:c52:75bb:c86e with SMTP id a640c23a62f3a-c5275bbd3e9mr547675566b.26.1796733726941;
+        Tue, 08 Dec 2026 04:42:06 -0800 (PST)
 Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b7624sm513146866b.5.2026.12.08.04.42.04
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b7624sm513146866b.5.2026.12.08.04.42.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 04:42:04 -0800 (PST)
+        Tue, 08 Dec 2026 04:42:06 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Maxime Ripard <mripard@kernel.org>,
@@ -98,9 +98,9 @@ Cc: dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v10 10/12] drm/tegra: rgb: Parameterize configuration based on bus flags
-Date: Tue,  8 Dec 2026 14:41:39 +0200
-Message-ID: <20261208124141.181932-11-clamor95@gmail.com>
+Subject: [PATCH v10 11/12] dt-bindings: display: tegra: Document 8-bit CPU parallel interface
+Date: Tue,  8 Dec 2026 14:41:40 +0200
+Message-ID: <20261208124141.181932-12-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208124141.181932-1-clamor95@gmail.com>
 References: <20261208124141.181932-1-clamor95@gmail.com>
@@ -115,122 +115,164 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Parameterize configuration based on bus flags passed from the bridge or
-panel. The supported flags now include pixel clock polarity and display
-enable (DE) polarity. In addition, add bus-flag state checks and
-fallbacks if the next bridge does not provide any.
+Document 8-bit CPU parallel MIPI DBI Type B interface provided by
+Tegra20/30 SoCs display controller.
 
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- drivers/gpu/drm/tegra/rgb.c | 49 ++++++++++++++++++++++++++++++++++++-
- 1 file changed, 48 insertions(+), 1 deletion(-)
+ .../display/tegra/nvidia,tegra20-dbi.yaml     | 108 ++++++++++++++++++
+ .../display/tegra/nvidia,tegra20-dc.yaml      |  15 +++
+ 2 files changed, 123 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
 
-diff --git a/drivers/gpu/drm/tegra/rgb.c b/drivers/gpu/drm/tegra/rgb.c
-index d48d498068ac8..c6babfcf640ff 100644
---- a/drivers/gpu/drm/tegra/rgb.c
-+++ b/drivers/gpu/drm/tegra/rgb.c
-@@ -5,6 +5,7 @@
-  */
- 
- #include <linux/clk.h>
-+#include <linux/media-bus-format.h>
- #include <linux/of.h>
- 
- #include <drm/drm_atomic_helper.h>
-@@ -106,6 +107,7 @@ static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
- 	struct tegra_output *output = encoder_to_output(encoder);
- 	struct tegra_rgb *rgb = to_rgb(output);
- 	struct drm_connector_state *conn_state;
-+	struct drm_bridge_state *bridge_state;
- 	struct drm_crtc_state *crtc_state;
- 	struct drm_connector *connector;
- 	struct drm_display_mode *mode;
-@@ -117,12 +119,20 @@ static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
- 	crtc_state = drm_atomic_get_new_crtc_state(state, conn_state->crtc);
- 	mode = &crtc_state->adjusted_mode;
- 
-+	/* Get but flags from the bridge state. */
-+	bridge_state = drm_atomic_get_new_bridge_state(state, output->bridge);
-+	if (bridge_state)
-+		bus_flags = bridge_state->input_bus_cfg.flags;
-+	else
-+		bus_flags = DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
-+			    DRM_BUS_FLAG_DE_HIGH;
+diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
+new file mode 100644
+index 0000000000000..6a34202f80765
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
+@@ -0,0 +1,108 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/tegra/nvidia,tegra20-dbi.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- 	tegra_dc_write_regs(rgb->dc, rgb_enable, ARRAY_SIZE(rgb_enable));
++title: Nvidia Tegra Display Controller based MIPI DBI Type B interface
++
++maintainers:
++  - Svyatoslav Ryhel <clamor95@gmail.com>
++
++description: The display controller in Tegra20/30 SoCs features an
++  8-bit SPI interface that closely resembles the MIPI DBI Type B
++  protocol and is referred to as '8-bit CPU'. Each display controller
++  provides two such interfaces, which can be used to send MIPI DCS
++  commands to initialize and control the panel while image data is
++  transmitted via 16/18/24-line RGB.
++
++properties:
++  nvidia,interface:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description:
++      Number of DBI interface used, 0 - primary, 1 - secondary. If
++      property is not set, primary will be used.
++    enum: [ 0, 1 ]
++
++  panel:
++    type: object
++    description: Node of supported panel driven by the bridge.
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/$defs/port-base
++        unevaluatedProperties: false
++        description: Video port for RGB input.
++
++        properties:
++          endpoint:
++            $ref: /schemas/graph.yaml#/$defs/endpoint-base
++            unevaluatedProperties: false
++
++            properties:
++              bus-width:
++                enum: [ 16, 18, 24 ]
++
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Video port for DBI output (panel or connector).
++
++    required:
++      - port@0
++      - port@1
++
++required:
++  - panel
++  - ports
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    dbi {
++        nvidia,interface = <0>;
++
++        panel {
++            compatible = "hit,tx10d07vm0baa";
++
++            reset-gpios = <&gpio 175 GPIO_ACTIVE_LOW>;
++
++            avci-supply = <&vcc_2v8_lcd>;
++            iovcc-supply = <&iovcc_1v8_lcd>;
++
++            backlight = <&backlight>;
++
++            port {
++                panel_input: endpoint {
++                    remote-endpoint = <&bridge_output>;
++                };
++            };
++        };
++
++        ports {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            port@0 {
++                reg = <0>;
++
++                bridge_input: endpoint {
++                    remote-endpoint = <&dpi_output>;
++                    bus-width = <24>;
++                };
++            };
++
++            port@1 {
++                reg = <1>;
++
++                bridge_output: endpoint {
++                    remote-endpoint = <&panel_input>;
++                };
++            };
++        };
++    };
+diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
+index 69be95afd5627..a014bf0dd508d 100644
+--- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
++++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
+@@ -76,6 +76,9 @@ properties:
+     $ref: /schemas/types.yaml#/definitions/phandle-array
+     description: A list of phandles of outputs that this display controller can drive.
  
- 	value = DE_SELECT_ACTIVE | DE_CONTROL_NORMAL;
- 	tegra_dc_writel(rgb->dc, value, DC_DISP_DATA_ENABLE_OPTIONS);
++  dbi:
++    $ref: /schemas/display/tegra/nvidia,tegra20-dbi.yaml#
++
+   rgb:
+     type: object
  
--	/* configure H- and V-sync signal polarities */
-+	/* configure H- and V-sync and pixel clock signal polarities */
- 	value = tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(1));
+@@ -155,6 +158,18 @@ allOf:
+             - const: wind
+             - const: wint
  
- 	if (mode->flags & DRM_MODE_FLAG_NHSYNC)
-@@ -135,8 +145,23 @@ static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
- 	else
- 		value &= ~LVS_OUTPUT_POLARITY_LOW;
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - nvidia,tegra114-dc
++              - nvidia,tegra124-dc
++              - nvidia,tegra210-dc
++    then:
++      properties:
++        dbi: false
++
+ additionalProperties: false
  
-+	if (bus_flags & DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE)
-+		value |= PIN_VALUE_BIT(PIN_LSC0);
-+	else
-+		value &= ~PIN_VALUE_BIT(PIN_LSC0);
-+
- 	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(1));
- 
-+	/* configure DE signal polarities */
-+	value = tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(3));
-+
-+	if (bus_flags & DRM_BUS_FLAG_DE_LOW)
-+		value |= PIN_VALUE_BIT(PIN_LSPI);
-+	else
-+		value &= ~PIN_VALUE_BIT(PIN_LSPI);
-+
-+	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(3));
-+
- 	/* XXX: parameterize? */
- 	value = DISP_DATA_FORMAT_DF1P1C | DISP_ALIGNMENT_MSB |
- 		DISP_ORDER_RED_BLUE;
-@@ -163,10 +188,13 @@ tegra_rgb_encoder_atomic_check(struct drm_encoder *encoder,
- 			       struct drm_connector_state *conn_state)
- {
- 	struct tegra_output *output = encoder_to_output(encoder);
-+	struct drm_atomic_commit *state = conn_state->state;
- 	struct tegra_dc *dc = to_tegra_dc(conn_state->crtc);
- 	unsigned long pclk = crtc_state->mode.clock * 1000;
- 	struct tegra_rgb *rgb = to_rgb(output);
-+	struct drm_bridge_state *bridge_state;
- 	unsigned int div;
-+	u32 bus_flags;
- 	int err;
- 
- 	/*
-@@ -204,6 +232,25 @@ tegra_rgb_encoder_atomic_check(struct drm_encoder *encoder,
- 		return err;
- 	}
- 
-+	bridge_state = drm_atomic_get_new_bridge_state(state, output->bridge);
-+
-+	bus_flags = bridge_state->input_bus_cfg.flags;
-+	if (!bus_flags)
-+		/* Set safe default bus flags if bridge does not specify any */
-+		bus_flags = DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
-+			    DRM_BUS_FLAG_DE_HIGH;
-+
-+	/* Default to DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE if nothing is set */
-+	if (!(bus_flags & (DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
-+			   DRM_BUS_FLAG_PIXDATA_SAMPLE_NEGEDGE)))
-+		bus_flags |= DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE;
-+
-+	/* Default to DRM_BUS_FLAG_DE_HIGH if nothing is set */
-+	if (!(bus_flags & (DRM_BUS_FLAG_DE_HIGH | DRM_BUS_FLAG_DE_LOW)))
-+		bus_flags |= DRM_BUS_FLAG_DE_HIGH;
-+
-+	bridge_state->input_bus_cfg.flags = bus_flags;
-+
- 	return err;
- }
- 
+ required:
 -- 
 2.53.0
 
