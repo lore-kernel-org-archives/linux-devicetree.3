@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765896;
-	b=lV79KJoT7+v6LJiqg0Y/senalj3rlKVS+YV4cS2i9tnakiO+C0cs0wdT/zKZi1+YG0yc
-	 Ecja7AdIMAXeU2/fcy7qG2IitiyF2s1C6jn7qjyo8afhwGwfri38DRCxL2DZc/751bV3P
-	 NxQP0fp6Ip0VfL2XD2Fj8RE+2TpL8ukZEvC7ut44j1ibx/mmSSORoDVlyaIwY7Ootod0z
-	 QKvjuVLqfWFPNd4QNQsU9S3azNAZtHMUaFPM8+sfKhpcwujoq1r46epb+RBMyelRo5w0e
-	 I+8mHHWskfK8YDerRvPrYn7QJRXuqX2BDGNQIE1w0LVZYPIRbHjIw0jwH+9nSjDcOnA==
+	t=1796766505;
+	b=fcyk48sn16dtgxCu6N+8JmWT7rsrgNpmmwEDvypc3naUfDtSPuJFAjPqPU/jiUxkEzLO
+	 q1fqXgl8St8TlBmcvRXFu/5mDBOTEMrNi/Yao6SXIbJAVK7Ozcu/61aE2jfE3/tCqWONW
+	 pFiAf0z/bIbzyU9pO/9+zVaQnWtZSewHbk3sXxEQZwANTLh1gE6MCDJYhOBy4TGPQ7vu3
+	 2/McM/bh6DPWgtVkxgWqUPZcjQu/sSXK5cNEN75uWJmaIbuGhhaAoYOY4GHC5BblsF8T7
+	 o2SBkMOE8SNncoS9m9Ym3DTo/YDxIy5kKwJbyT99ER/rkNQ3VrX8ykpuf1R1gb/9TxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765896;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cg2z+HcuDFJd0HeaobR80wcmsvwOeInwt4tc4rWcSt8=;
-	b=vWq6R008Ljsus6xI2G1OtAHjEdnM6cWld4SfWXULBMTVhx7d5Q8NSe7J3HDbH1sKfSfb
-	 j3fS7nnSIIV2jDlAx3glx7SL7C8PpydmewA8Oh8SZH8Co2bKZbVwqZyKxEf9ydsAWRfFg
-	 VRF1CJ4tA0iuuoKEzU/cJ0M/G4NHZLZ8MZEXOLKtsHQ/575CmSqvt5NeyJQDlwGMwqssf
-	 YzH7Rkr4cYQy1//CmjGUX6e0karCfjCYFLfC534PFGGORXrTgL6aPx/avalnIdev0+KbD
-	 dLDAQclScSbKPwWOXpa3uahGghBQh84Rlpc1vyjhMuXFHuQhft7dINMnRHooLO17APg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766505;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=g2DQpmfp2QQH3ZoCA1HnnDH86R4eSifBYFwcgngdWbQ=;
+	b=TMZNdXMSBWRJFVnlPItW5ihevWXKQplwRwKbiWyPbPfmbdU0NJ1qOgWBL0vjB4KLIGAT
+	 9atZvuHmEFgY7FPTg8AA7VEVB0GchJSZ/pzSpKDZ0NXso65ClcNZWEjW/7KRwcgDzAXKH
+	 YEB1yd6tRut5nwr81MY4TW5CbZfKh8hajKzHWqLe8piEtZPOyhgOoHzJNjtxwhHQJ5eAV
+	 rOK1Um/FRyJ1VTzq6O2aj3G5EFnTb844tVuykvGfxy/P7rALFlduj1lwB2LVCqRC0PAwf
+	 VaVYAbBYirHf/UsTwP5LqThVQPtSWlVLXJoNTUL0tpbzlRrPzsuiZzv091AIJvl28PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=N8CVhkxe;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RMyJPTgz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC65A606A32F;
-	Tue,  8 Dec 2026 21:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC65A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9459A606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 21:48:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=N8CVhkxe
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=cg2z+HcuDFJd0HeaobR80wcmsvwOeInwt4tc4rWcSt8=; b=N8CVhkxe5q75oCYlu7tK9c0LmN
-	3PRuGyRRYsVECpjnpr1d3iQn2ka/274rduSmj+qM2nOU0cguahPtjr0gLjcsW73o5rWRlQC3eAQZm
-	oPOQCDqBFrBuXMhfXw446Y7kNOO4SZ75unGBt934MIS47guX953Bh6lF8z5cwd22zKjv+EtLSkrJ1
-	6bOJdL8614tuMhqXo+hMgJBho4gXaV1AhVCaspi3keKf6bGoZKIgj5joFQRDt30aI0sju75pw8mTE
-	1Ae1+tHHPcwqKBZRGTgHaqbJQNCBkiCOuszFJp/T4QzphjM0/kyZ4pIE9oJ2xtwjP/SttF61Tu76f
-	t4tyZKxg==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Arun Iyengar <aiyengar1990@gmail.com>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] arm64: dts: rockchip: Orange Pi 5/5B ethernet, SPI NOR supply and USB-C DP
-Date: Tue,  8 Dec 2026 22:37:57 +0100
-Message-ID: <179676587327.2470885.4121775995722439201.b4-ty@b4>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261111-opi5-dts-v2-0-821f666418a6@gmail.com>
-References: <20261111-opi5-dts-v2-0-821f666418a6@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RMyJPTgz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06AA51F0092B;
+	Tue,  8 Dec 2026 21:48:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796766505;
+	bh=g2DQpmfp2QQH3ZoCA1HnnDH86R4eSifBYFwcgngdWbQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RMyJPTgzmfETEtC6+21EroB8NTEzy1cos95o47ou8lpiknR07JVq34TVhUgne7dvX
+	 OOHNzr28DwHvC44QOaDQKEwLWAOHNBRSP1/p9GPIeqyl0Tk15tNjrGiov9aSL5g5no
+	 5Su0rh5/12OMklxSAuxiOcA05x1wc/yC0rXRqItABR519Fklpqf7jW8Qn4s5+dAgR7
+	 BvmxYNIUg9KCAc5tWjKHJeumHOp8Nx1mCr9/mNmJtM5RSTDFBSQzW507ld4IXr7Fve
+	 JWocDqQjxmTqAMuG0xIV2sl6o7a7XGSHp1iaS3L+TX2GVlrNpiQkReDTY24S3kFE1g
+	 TnU5qaYljVD9A==
+Message-ID: <sashiko-outbox-257551@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 16/27] media: mali-vpu: add single session scheduler
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261208175752.2626037-17-charvi.mehta@arm.com>
+References: <20261208175752.2626037-1-charvi.mehta@arm.com>
+ <20261208175752.2626037-17-charvi.mehta@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,35 +60,108 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 21:48:24 +0000
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] media: mali-vpu: use-after-free in mali_vpu_remove() with open
+  video fds
+- [Medium] media: mali-vpu: hw_ncores check overflows
+  MALI_VPU_CTRL_MAXCORES
+--
 
-On Wed, 11 Nov 2026 07:19:48 +0000, Arun Iyengar wrote:
-> Three device tree changes for the Orange Pi 5 and 5B:
-> 
-> 1. The YT8531C PHY on gmac1 is described as "rgmii-rxid" with a MAC TX
->    delay copied from the vendor kernel; the PCB adds no delay, so the
->    correct description is "rgmii-id" (as the Orange Pi CM5 already
->    uses), with both delays in the PHY.
-> 2. The SPI NOR flash gets its real 1.8 V supply instead of a dummy
->    regulator.
-> 3. The USB-C port gets DP Alt Mode: the FUSB302 connector advertises
->    the DisplayPort alternate mode and the graph links the connector,
->    the USBDP PHY and the DP0 controller. It uses only bindings already
->    in mainline.
-> 
-> [...]
+commit 2c72ff654c66ae13698ca8c607c757cfb984392c
+Author: Charvi Mehta <charvi.mehta@arm.com>
 
-Applied, thanks!
+media: mali-vpu: add single session scheduler
 
-[1/3] arm64: dts: rockchip: use rgmii-id for the Orange Pi 5/5B ethernet PHY
-      commit: 1d7fd33c469f5ac4d428e0caf996c596b5da2c05
-[2/3] arm64: dts: rockchip: add the SPI NOR flash supply on Orange Pi 5
-      commit: 31b24143c5fece7097117be7f91cff6deaa47495
-[3/3] arm64: dts: rockchip: Add USB-C DP AltMode for Orange Pi 5/5B
-      commit: a261983746bf90b8be01a18605862b2ecb23ea4f
+This commit adds a single-session hardware scheduler for Mali VPU that maps=
+ a
+session to LSID 0 with all available cores and provides operations to switch
+it in, signal firmware, flush its MMU, and terminate execution.
 
-Best regards,
--- 
-Heiko Stuebner <heiko@sntech.de>
+> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c b/drive=
+rs/media/platform/arm/mali-vpu/mali-vpu-probe.c
+> index f5766de68e2ff..c7ac84e403048 100644
+> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
+> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
+
+[ ... ]
+
+> @@ -257,6 +263,7 @@ static void mali_vpu_remove(struct platform_device *p=
+dev)
+>  	v4l2_m2m_release(vpu_dev->m2m_dev);
+>  	v4l2_device_unregister(&vpu_dev->v4l2_dev);
+> =20
+> +	mali_vpu_sched_cleanup(&vpu_dev->sched);
+>  	mali_vpu_assert_reset(vpu_dev);
+>  	clk_bulk_disable_unprepare(vpu_dev->clk_count, vpu_dev->clk_list);
+
+[Severity: High]
+Can this cause a use-after-free on m2m_dev and vpu_dev if a /dev/video* file
+descriptor stays open across device removal?
+
+video_unregister_device() returns immediately without waiting for open file
+handles to close, so mali_vpu_remove() frees m2m_dev, cleans up fw_cache and
+sched, and allows devres to free vpu_dev while sessions are still open.
+
+When an open file handle is later closed, mali_vpu_release() ->
+mali_vpu_session_cleanup() -> v4l2_m2m_ctx_release() -> v4l2_m2m_cancel_job=
+()
+dereferences the freed m2m_ctx->m2m_dev and accesses torn-down vpu_dev stat=
+e.
+
+Deferring resource teardown until the last V4L2 file handle closes (for
+example via v4l2_device::release) would keep these objects alive until all
+sessions have closed.
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-scheduler.c b/d=
+rivers/media/platform/arm/mali-vpu/mali-vpu-scheduler.c
+> new file mode 100644
+> index 0000000000000..4f6edb9977b41
+> --- /dev/null
+> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-scheduler.c
+
+[ ... ]
+
+> +int mali_vpu_sched_session_prepare(struct mali_vpu_sched_session *sched_=
+sess,
+> +				   struct mali_vpu_session *sess)
+> +{
+> +	u32 hw_ncores, ctrl =3D 0;
+> +
+> +	if (sched_sess->lsid)
+> +		return -EBUSY;
+> +
+> +	if (!sess->mmu.root.cpu)
+> +		return -EINVAL;
+> +
+> +	/* Simple scheduling policy - all cores for all sessions */
+> +	hw_ncores =3D mali_vpu_read_reg(sess->vpu_dev, MALI_VPU_REG_NCORES);
+> +	if (!hw_ncores ||
+> +	    hw_ncores > BIT(MALI_VPU_JOBQUEUE_NCORES_BITS))
+> +		return -EINVAL;
+> +
+> +	ctrl |=3D FIELD_PREP(MALI_VPU_CTRL_MAXCORES, hw_ncores);
+
+[Severity: Medium]
+Can hw_ncores overflow MALI_VPU_CTRL_MAXCORES here?
+
+BIT(MALI_VPU_JOBQUEUE_NCORES_BITS) is 16, whereas MALI_VPU_CTRL_MAXCORES is
+GENMASK(11, 8), a 4-bit field with maximum value 15.  If MALI_VPU_REG_NCORES
+reports 16, FIELD_PREP(MALI_VPU_CTRL_MAXCORES, hw_ncores) silently truncates
+it to 0 in sched_sess->pcb.ctrl.
+
+In addition, mali_vpu_fw_construct() rejects ncores > MALI_VPU_FW_MAX_CORES
+(8), so values in 9..16 pass this check and populate sess->sched_sess and
+sess->ncores before firmware construction immediately fails with -EINVAL.
+
+Bounding hw_ncores against MALI_VPU_FW_MAX_CORES and
+FIELD_MAX(MALI_VPU_CTRL_MAXCORES) would avoid both the truncation and the
+mismatch.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
+037-1-charvi.mehta@arm.com?part=3D16
