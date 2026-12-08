@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.79.107
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697302;
-	b=Tdxm7LaP1yjRgGV9VX3EcHbRKjpKWEBW3xYaiuHHo5rh518Icl2CNB5MBfYfSpY3RDCA
-	 24h+HhJKxd8k8px315yjFYcv1KN9WPz9F8be+TmlgQzgxqht5aDR9qu0hs0rh3mdUSIXQ
-	 o1d/byxRJwRiLrMjzRg6Ryo8zZBfl7yG7q98ECPg0LYjXLKmBx65BM1DeIHNUZxK3qBwD
-	 Q7ENxb9mTASrmF6OhmbjVwBskmZBdEC7p90A8YbSF376AykKH7fC3XYH5ofiiklor2oeS
-	 0wtaj0nDpsICaPn14JIzMlm2+gSPtdSrRrMLg19Nu9mnbCTyOqGQOeYYVxdndTzWBJA==
+	t=1796697416;
+	b=SPCKVEBvxuUsHBfm66Siv8VkMc02TMeMQ4VvTEw+FlWTCH2LWk88qBk81kPXKwkcgnIU
+	 yL+cseQaaucC9W1jMmNAdJpYRxnShCZHFzMxc9wC9AqQXtXsYu+Qrs+cpkrgZyCoJLHY5
+	 ELYmhM21NV7LeQ7PdMCjNr6MwPYgyvxtaFp+TmUgyvf14eGvTNcrcQfJTSJpO1XkvtWEC
+	 gnXGmlN/tI0bo0uifSllhcCuHrksH6LZfGo6g22STL56on6b2mPf3xwRwEk0zISr33Vq+
+	 ckWfzw1hBvxr1nT2L6F3Qq4g+70p27bqS++GpH/m71u7WLAexnTjxA6ibXHF/a6MYWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697302;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Info-Out:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=AhIuQwUvXK1QUlpr4IbWUMhDO8EpbtlqgKmzeQG1jq8=;
-	b=WFbG0KTtONM2LbFx/vzMcWdqLoqGh1+7qRSkQutmQ32WScrGX/4/D+Or0FGdUn620crU
-	 O2AGZwR2E5zVyxZzk888p0k6qh2IzPhcJYni+J3869Uq2be0nIkw5k0EkqNXVoO4XXwhs
-	 j5KejsZDFnWRh9laVmovC0DxXG+rdopZ7uAxZ/NlP4IA0Tl8jj7PaakI3T2yvBjL521qP
-	 v2x8RUWGu1BH9mhzzt7Gaa/bnYkKy6gCKw1Adjx5WaE339HUKn9UmE2E2TvZH3KyAUHWH
-	 kgUhlKKMgBn0Sgz/NAyhpQ83gjvQmeITwfomyKNptyiA5jLih6FyXZAruc1SPZc5XeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697416;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=RoTb9lnx4Cct1VcYpLTl8Ob7oUkrp7ABxax9F24elBo=;
+	b=xyiJhLQdcYMvX+mASpMXwD5kr5qmJ+2hoWjrM2Img13sU5nPfOfF+5RYSmbWmgGT4LU7
+	 oOUmZf5dTTuESwAzylCOKu8n6MsxNr4wNetPsV/PhS25EHBd+jOGSP5VdbD7wpXZJfOmv
+	 rZkjnqxnPBck9Op3YaKVMyxgGBjkqTas1ojj+dBvQeCZo3J8pjPhKYymOHM8yq8jMbPfO
+	 sByXlyASYfbe0cG7fy12LiGjVLx6F4XLIuguRwAA3lYSSaF6T2nJ8XhbaleG+TFxeh1UR
+	 BMy4tw1wn//sg8tumolxs2v/FFhOBw0Kn3bly2FHpx6BaOq7kfUOa+6EOV7sw1XlIHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tawheed.cc;
-	spf=pass smtp.mailfrom=tawheed.cc;
-	dkim=pass header.d=tawheed.cc header.i=@tawheed.cc header.a=rsa-sha256 header.s=sig1 header.b=cZpk0bUX;
-	arc=none smtp.remote-ip=57.103.79.107
-Received: from outbound.st.icloud.com (st-2005i-snip4-4.eps.apple.com [57.103.79.107])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YifelCDW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3246606A32F
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 02:35:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3246606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tawheed.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tawheed.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1007A606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 02:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tawheed.cc header.i=@tawheed.cc header.a=rsa-sha256 header.s=sig1 header.b=cZpk0bUX
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-20-percent-0 (Postfix) with ESMTPS id 2172D18001DB;
-	Tue, 08 Dec 2026 02:34:56 +0000 (UTC)
-X-ICL-RepId: 01a25381-1041-7e80-9f6c-31c8f73557d8
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tawheed.cc; s=sig1; t=1796697300; x=1828233300; bh=AhIuQwUvXK1QUlpr4IbWUMhDO8EpbtlqgKmzeQG1jq8=; h=Message-ID:Date:MIME-Version:From:Subject:To:Content-Type:x-icloud-hme; b=cZpk0bUXdYr9ObAIiEbcE4drSVddisW41wMVOwJLQ3p0HTHp7U+g1nFcWBLp7k/FQvrt6qXxUPaDgaCYH1QORzxm3y7HKsSPC8AlwxDlRC4mat6qq68uAiEmraIMa8gLSKQ8KkmIXDnxakojwyPiclP1iaOUVX1o5MCBl7ZprTxpKMrUsJQTPXKGqjqnJwrbw4McdM0Ed9xexeoFkMkgKgsKZI0U+P4574Bxs/Xs2RYppkhelq6piuei/ji5e7KBLycG/EpnkCPxjIxMpxQLLMZRNdFh7LCkmp4pssoBRGJyiUtRWFtQ4gMH8VC9AJDrPIWxlwPI8SYwlKAtO0FE5A==
-mail-alias-created-date: 1711150425226
-Received: from [10.0.0.97] (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-20-percent-0 (Postfix) with ESMTPSA id 85D1E1800128;
-	Tue, 08 Dec 2026 02:34:55 +0000 (UTC)
-Message-ID: <d72cff38-cb07-4998-9592-0c4c8c3a5db4@tawheed.cc>
-Date: Mon, 7 Dec 2026 21:34:54 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YifelCDW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92CFB1F00936;
+	Tue,  8 Dec 2026 02:36:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796697415;
+	bh=RoTb9lnx4Cct1VcYpLTl8Ob7oUkrp7ABxax9F24elBo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YifelCDWCD9Ols8gOXpGIgckKMiPwypLdrkoMxwmWGZlZFbzM6/x6+E6XeFGpdCCS
+	 9GBAJgeq2STtode85L3nU3ZhtaFg4yMkuv5PEo6z2fbsNsVCniUVcUnI92XaOtBb5r
+	 r3tR9EK0F62SSkpPLoLZKqWWQjN2F067M39+/0cUZTnU2dnQelFNYMlAycv+ezlUEL
+	 2e0CH/nx0BVpu8lraZsDdh5k27s1Sa98EAcXTIXjiDmBGbpnh0EDC1RUXUbUQY/tYO
+	 tdmndEsay4EsfwS3XZp6/dO9LUU8Mb23E0/xhTrZ+AGkaTc3kBAOzgL+crMH8YwdU0
+	 fwPaRajtdQFwg==
+Message-ID: <sashiko-outbox-255647@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 2/2] phy: cix: add Sky1 USB/DP combo PHY driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gary Yang" <gary.yang@cixtech.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261208021548.1408492-3-gary.yang@cixtech.com>
+References: <20261208021548.1408492-1-gary.yang@cixtech.com>
+ <20261208021548.1408492-3-gary.yang@cixtech.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -56,78 +60,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Tawheed Makhdoomi <_@tawheed.cc>
-Subject: Re: [RFC PATCH 1/3] dt-bindings: input: hid-over-spi: add the Surface
- Pro X touch digitizer
-To: Jiri Kosina <jikos@kernel.org>
-Cc: Benjamin Tissoires <bentiss@kernel.org>,
- Jingyuan Liang <jingyliang@chromium.org>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-input@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261112172641.407-1-_@tawheed.cc>
- <20261112172641.407-2-_@tawheed.cc>
- <2r51n495-9r07-po31-r450-20320713697n@xreary.bet>
-Content-Language: en-US
-In-Reply-To: <2r51n495-9r07-po31-r450-20320713697n@xreary.bet>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAxMCBTYWx0ZWRfX/OHBW0qUsXu7
- I6DomuKNlVhbRa+I2YYoT4vla+y7Sdcd5JfwZ0prsn0qn0BgVboF5VOavMph5YAfp9f7RaqAHtS
- 6PJOT/4bD8rK2VUH1+ctG9vayf5L31pXuySNNVeBNwjceOY8jAZuMF/UWny2KhNtDtNmhQhgfo9
- 7BNm77pFbjbSWf9tCX9XcEZjleQ2cyRAuWohOP0uNUdgd38BHFLk1e3iFhFf7LsuKHANDbOgvqK
- 4M3MXorvDSGPeiRIEDMy7GYjhQMGqPSuo1MrOv3enZECKz0pwxGcvLVM73fco9EhrHHDexJsd0G
- muWbWH0T89ROgpUvP/RZSmkjqBGtntMQhE0rslct4BzofEPlnQrBChdfcGNdPQ=
-X-Authority-Info-Out: v=2.4 cv=cuwOAF4i c=1 sm=1 tr=0 ts=6b176cd2
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
- a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=EYaFdmsEC1CjpenOt5ir:22 a=j0SCq3Ki0iMu3RwR6s3d:22 a=VwQbUJbxAAAA:8
- a=cm27Pg_UAAAA:8 a=jVy5K4fpK5ogUULgQw0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: xSV_HezgSSwh6FrYnVS5sIiJoVvMVTEx
-X-Proofpoint-ORIG-GUID: xSV_HezgSSwh6FrYnVS5sIiJoVvMVTEx
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAxMCBTYWx0ZWRfX8g0rzh1PKfTu
- NJ01hH+4eI2aIvdXj5tFt+wM3HuLUfOAxziKzH8x6ztVCFN/dBUedIgh2NPrJVlEwapBYdJTYMb
- Vu0Iu1b/cpXn82JRNzyHVI9MQHJDh9o=
-X-JNJ: AAAAAAABKjp7Vt5ov/12LDICIwTqSsgGcjMHoTAKaL6VcQYCPepbGsbTL8lN2r/d96SdJu
- Jgy5LeCpfZUExYDIf1eYbPkGvwKoWcynX4bvdJW00F6CYwdt+720bkPjYnWSoOijv1FkCS
- dAYoNUt/n2kRoFOL0jtFjzRQqcRp9OSQ/kQCdazt6hujOGruQtM7zVjSqb4rhp07L31mHN
- SlTBPpuPQH5SbOd4lHGdjE1CN2Jyp9EyoSpaiKDsKONPWH5U/EiM5j1LsCsVniCoTvqKs5
- 9fosPAjhN+o1V/tAbMywdmq4/12i/XvVvWtjuOcBmDSCNkZwmT6j0c7rNVd84fSlESIkE7
- WuTpeu0StA96C1B5x6ye2vbZiE97QXHFUI0uz1PU0QCjl4wQy1eIT5NEJQanWSbmWzvwUf
- PInW+FA1s8qMy9NVqwnTPHg/bAWGCFE3bXAQElO1OjNI2NqCmjqhIzHvxUxBwuhKWwfhnZ
- c4x8UEsdDl88tt/8379Se7z4DWd98TjPvInJ11f0eJBdh4ci6ZjE3LaLyU/8IOvkHQ6BEs
- jLDC1w67Qd7JkdalJZrDoG+9q9Kmk4fe0ga8IPp9sQ9bwp4kf0xQGjtHOHwZHwcHSPr4w4
- +sjCFhrg+7wDoyV4/IrTOAB3PFVGbqfJDG0hTkKia+pgRNmN3LORjixeQ3AHoYYZJJ8/83
- ji6SNMh1ElszIYRiWCWQm6tPELmCGj1shc2fhaZOYJsm3bF+NiabNTrW8LZA4HjJ7kWjzb
- hsptEV3afMvWzdwxMj9Kjg4fOevHKQvJrB2xr7NFjT6wQXsfjPTFrxrdWnrWxqVDjHHyyp
- 23IpP/MuSDy5pQfyoGPxq69vxrOnBziiEno5H4SZQJld5Ea6tKZsRo9kxQiU8kCRBWPrIt
- 79JpgXBrTFEica79HAjVfFto9nTkU6yNrkZ/gk6pjjTF2FTgULU81Y7VezA/oH8OIwDktF
- Pw7+fjHjExruIw21+s67mVj3ndtoyJIuSO9chMpzGCrvfkbKWpA66z9O1CNHo+djOZjZca
- h3DLc92eyKsnimx9Hidzzznrddc9OAkL1AF0+mcYLlGK9Ub5ORt9tHrlvn4I6ylRVdl0e1
- T5pIERMTPCGFrsNC/hhtSby9uiA5sOhH38VeXCQQ//5HE9IRkSe0DlGZEZjmcz1ZN+Alcc
- eDvhthB2BHCU2X3AFTTwFh3Q8EJZOLaQult0piHYy9qJK/K4FXymq7/y0fe9CG9kLoxDEG
- MS8SbEwSIlL1tUPkbHogLNmAnjMTc2KqBKbW4IbgZSeMb/Lb/ytNYyzRCke1fAzuLZL/3I
- fMGrKNRPjU7nXj3qBI3cM1XWfcqqAIjK8sz6ZyJK0=
+Date: Tue, 08 Dec 2026 02:36:54 +0000
 
-On Fri, 27 Nov 2026, Jiri Kosina wrote:
-> Which tree is this patch based on, please? I don't have this file in my
-> tree.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] phy: cix: duplicate common and PLL register entries across mode
+  tables
+--
 
-Hi Jiri,
+commit 6e50f80405b4d1805c1c2d8c29868291fc8be90e
+Author: Gary Yang <gary.yang@cixtech.com>
 
-Sorry, I should have said this in each patch, not only in the cover
-letter: the series is based on the spi-hid series by Jingyuan Liang,
-"[PATCH v7 00/11] Add spi-hid transport driver" [1], which adds
-hid-over-spi.yaml. The base-commit in the cover letter (04fd628c5c27)
-is v7 11/11.
+phy: cix: add Sky1 USB/DP combo PHY driver
 
-So this can only go in after that series. I will rebase onto whichever
-version of it you take and resend then.
+This commit adds the USB3/DP combo PHY driver for the CIX Sky1 SoC,
+exposing separate USB3 and DisplayPort PHYs with Type-C orientation
+switch and mux support.
 
-[1] https://lore.kernel.org/r/20261024-send-upstream-v7-0-abad13174b43@chromium.org
+> diff --git a/drivers/phy/cix/phy-cix-usbdp.c b/drivers/phy/cix/phy-cix-us=
+bdp.c
+> new file mode 100644
+> index 0000000000000..257310ea2380c
+> --- /dev/null
+> +++ b/drivers/phy/cix/phy-cix-usbdp.c
 
-Thanks,
-Tawheed
+[ ... ]
+
+> +/*
+> + * USB 3.0/3.1 Type C Alt Mode
+> + *   port 0: USB_TCAM; port 1, DP, 8.1 Gbps by default
+> + */
+> +static const struct reg_sequence sky1_udphy_usbdp_conf_normal[] =3D {
+> +	{CMN_SSM_BIAS_TMR,              0x0018},
+> +	{CMN_PLLSM0_PLLPRE_TMR,         0x0030},
+> +	{CMN_PLLSM0_PLLLOCK_TMR,        0x00f0},
+
+[ ... ]
+
+> +static const struct reg_sequence sky1_udphy_dp_conf[] =3D {
+> +	{CMN_SSM_BIAS_TMR,              0x0018},
+> +	{CMN_PLLSM0_PLLPRE_TMR,         0x0030},
+> +	{CMN_PLLSM0_PLLLOCK_TMR,        0x00f0},
+
+[ ... ]
+
+> +static const struct reg_sequence sky1_udphy_usbdp_conf_flip[] =3D {
+> +	/* common_part */
+> +	{CMN_SSM_BIAS_TMR,             0x0018},
+> +	{CMN_PLLSM0_PLLPRE_TMR,        0x0030},
+> +	{CMN_PLLSM0_PLLLOCK_TMR,       0x00f0},
+
+[Severity: Low]
+Can the register writes shared across sky1_udphy_usbdp_conf_normal,
+sky1_udphy_dp_conf, and sky1_udphy_usbdp_conf_flip be factored into a
+common table with smaller mode and orientation delta tables?
+
+All three tables repeat 85 identical common timer, PLL0/PLL1, PIPE, and
+PMA entries verbatim, and the two USB/DP tables also mirror each other
+across lane indices.
+
+Identical per-lane timer, PSC, and REE writes are also manually expanded
+four times even though PHY_LANE_STRIDE is already defined, whereas
+drivers/phy/cix/phy-cix-dp.c avoids this repetition with a per_lane flag
+in struct cix_dp_reg.
+
+Factoring out the shared entries and per-lane writes would cut down the
+duplication and reduce the risk of the tables drifting out of sync on
+future updates.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208021548.1408=
+492-1-gary.yang@cixtech.com?part=3D2
