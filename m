@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.32
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.40
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796739214;
-	b=BtjSgYI5jYetRHKqG4Y4r9E/3/x52KllPy7vPXaqiuMtALIeDGFlxle3eI7Mmu+xgjTH
-	 KQ2WlXbTgpimS4nuNZ3a+ro4lHnW7IIcU2i5GxFB2bErDBxGwTZIvg2aovKwDH3dS9ZFI
-	 Iq+c8j8oyZ0Z/xr55OqTWOP8solwDbMqam1X+vtRpKbI9jZuXfrCCI46CYuB2KDq7V4/r
-	 NgoEr3Sd6UsAUC1oLR6T/PnX67skZslwpPVJwnw/YiZaHMBLyFQB3+JuheQ/9l4ptusvC
-	 xYKr3T6Krcq4b2D2DFKfUeORCa9i6mw7uVUMCn1F0PYA4NmqagI/hs1yX++fcjbLghQ==
+	t=1796739217;
+	b=UIW3h1O+k5QKDdVkthI0SUQrCLi5z9rpQEgaKgYAOSVhwnE1di36nmZhFGshYVux1VAP
+	 ya7NpvjBoseb7x7sxBkKYO+H8+FkuV2R896AmARdn8ZrzZ+YC7RS4E9lbL7oVqkWQZn6E
+	 2SL+y84pBtAAb0sssxq5AqGOVdKYrbEULomQ9JfntHevqKnvYjhkahRFVJDqobofYjemd
+	 DWQBbn1tN6taGD2Gf/mwAijrifN6NinpPc+aAhHmySGNYu50bKQ2UfTb37AbU5l6+KFK8
+	 1Ow1TGWF7iUX2T1t6+o4KBcHrynph9KbvmxCpENnn+30lSuzmKgcGnLP0GKn+e9RmcQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739217;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kgrvYO0ioCyvCXfaQw2CfkbdsyA7t94H7a4znljlMx0=;
-	b=Q8GsZFKvOMxQb8/g4LeCu1lzQZgyn4lbgJbkNjzHEZt73IPtkQ/Q7eTX0Nxrk4VSREz8
-	 s8ISXojYGLuGHbQb1oeMuEtzvlnesYEBmHR3GzDdR+Wmv9JOzho+qNzUBAFFHKkMjqBsi
-	 teOIoHefCoDe5pkBQlWYz4wZZ7QtOkhlAzjAh2G5ytz6FOBZPTu0ujg1OXQlRPQdQ4h6V
-	 msvTuG/ZCdh/C78INpFbKb1lGjgddBnu0lMRYQLBpQ+FdoCxd1ClyY95yrJSfeHQKTqGM
-	 WpdPCZ0V8XKtG7aj7zBeJoHvzEBYQ7T2sK08tSsjpTW17iya6C9liiPCDtm1ipzjlYw==
+	bh=FR0QvdtaC9dmgh3wIUU5cAMRTBkJfDCReJjI8Jmg8KE=;
+	b=OWZwj4j65rO2K1YmfeQ0bRdDYQOcZl7YVBXjLOTB+JMqi0iYEhL746Zw0amlbw5b2Hlm
+	 J6orWcHXinWc6cayQoJxKYd19cb2f+JKWvwceMDEzM6szMLw34uL21gjUX/qU58DEYzLz
+	 7bJZHCOLIhvotFmlJ8w5HjErjX0tGYvwLiX0hDJkl+3frDYAkOtbj+zcC+uPT/wrtkck+
+	 Axmg+dbL9Dk5wIVq/hdNzCQm4Us/u7g5DPHv/7Yxx6shM8WuFzVKzqYBocZ0+Ilenrbla
+	 Lq7DTIWcyE128D+YxBc5n1cl0nXHOMU+hHZpY7gaCcAh9hnEqZmo4y2UnJPGsrGlqfg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foss.st.com;
 	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=DwOihDNZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.32
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010032.outbound.protection.outlook.com [52.101.84.32])
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=JyL4qzs0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.40
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010040.outbound.protection.outlook.com [52.101.69.40])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37185606A33C;
-	Tue,  8 Dec 2026 14:13:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37185606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF52A606A6A6;
+	Tue,  8 Dec 2026 14:13:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF52A606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=DwOihDNZ
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=JyL4qzs0
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RZPvPjNX3p4eHOvana+NjgQUxfBvU/benjQ37Pr3cDTqYca0P+P7Nq9iKYXTHM8CXP+az+zaD30zCXwMszBVku9/VBKW6tzTvgl9nmUONe1W4JL3zUs2C6ru590wRYYiI389R8t26/Pojp3TbMc9DXCPlvPjsNDxAZbbnmzrOxbUKJQtSH0ApA6meytimtwXqKuiFLgd8lEDfbFdsg5VfsYA/s1pKDcxCDN/I7mOasyHICIMTN+9yHwsx+Y5sYbZmM5VlDrOl43Vz7I/YTdRREMLbE+MjjRNns1TeGr9d979Aql4yG9TFFhc+yvo/ICY33702HHHh6oXRKJRAHYgOQ==
+ b=vPonHXYwAQdoOY67IayxYLnKsFJGGw69CqmoZ+CgItLjIVpVKCHSSaVXFw3FvAK4pybcB+fFvb7DMjjHP0ujNMAM8WqY8PweEzsbGuqr8l1lOOB9Q7H1cSBpvNHn9fjYR/Mj8H3mMPU5yATpROQN5mHfpFjztw3y9M/C7cD8Om+afjswq+BlVfnlJyBDl+7YUxd8V95NbXlMXXulrIw1NVx4fkuonbErQSeuUG5iillSaow1/gvEQNQmNVWJbiKb+GTzEemMI2fYV6Ha+ER5JSQQ1441dpWLsWFU5i72gENTUfJDXxVYcuMeyZm4NF1EYmOVKMHfd5f0X2kFP5HEHA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kgrvYO0ioCyvCXfaQw2CfkbdsyA7t94H7a4znljlMx0=;
- b=WGYRpVU7ZoGWGWq6TOOsItlfL7gT1AmmfxwSA5jVm8jXSz43/4qMtjV8m5N9evgKRWJMqw28n+HE/b5R/498+Bajn0CuGHuw3YbeLBbnSNpMia5zkgp4bPa0Nv6xkicYCUfv8dlP1VgHgMU5031JczsMIbrUkO5NS3rIDfjN7Pl6sBm7MqKg9ZUVVLIY30oL/LeIGZWY0ccJ/2xkEX//DMUJtle2p/mKLTIerIvxQpnuSl9u59oiVOrYz+d49BZMmSAUs0vrVGt0g+pvBAvjEucZDI6Rfj0IWUC3T3+SP2Exsm7lgLHMpuUo/GJybFyXLYNyrG1Po4AK8vaYgtaH8g==
+ bh=FR0QvdtaC9dmgh3wIUU5cAMRTBkJfDCReJjI8Jmg8KE=;
+ b=qpNPrM0WxubmrhZYjY3ZjRHCqZ0QrmAB/EV9XcKZgHpMAzEUuv3su8+rVgOxKREagvKP0M4MJQb3//Yn7E2cjfrOUB39ZW83LKvXHOK4jka0V6aG4tCmv88BHQAJRzHWXFGUAlOYMJHQ+VhE2SF5m7K5fP/apq9nXg8n8JheMPYqnVn6RrGedWV1D6xiVirGxdoyqYeQkisPZF7/OwzRGNouw1G+aPQT7dIjf9kGrA6oXupOFZu/4x3QqcXrmsYtv5fRmd92z3R382qpiA51qN4p7QUABp9Nc0SCLaSUIGJyhRrOCf4icFs8ANvFgtSPb6HfsqiufX9W+I41lwiDhg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
  164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kgrvYO0ioCyvCXfaQw2CfkbdsyA7t94H7a4znljlMx0=;
- b=DwOihDNZx88CusYcgZmMei13kvUbJ+o2baF8ArT1OFfO8Q/t9RM7C/CbRzMqJx+KmFhNQrvrXZFHVjmpXTFf9wfyvexkGIIscBavz9LCCG7UUbwUFuxyRZ3iZ4XhYpf+D5mbBxY3TKBbgdjheA5fi/UnDKSoUeWfharu9uOb7RiApzehE2h3c1eSYi1S1zeChHX07B3bk5flsAhD1F+/0hfPsqwB8B2gsuu/ZEaL3DbkypFnL620iZNYvrtMTvwwNejzNFnsh7XiLd+w929L0rr3+b85gKUUpuAMAxnAkdtmPJX4KDCQvVIbPNOPwnnyGGWvNWFZGCk03QeKHVTnnw==
-Received: from AM5PR03CA0006.eurprd03.prod.outlook.com (2603:10a6:206:15::18)
- by PA1PR10MB9411.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:4fc::9) with
+ bh=FR0QvdtaC9dmgh3wIUU5cAMRTBkJfDCReJjI8Jmg8KE=;
+ b=JyL4qzs0IoVUSQGUi0T6+UD4NzbE+LywqAzmdGNuDaAHGmFlCNGZkSRXscMlllPJid7niUEU9Nh88OEzfR0lAHZD7xQd5jCOJsXk+x+P0I/QY2bzWkiRyodw6Pb+WId6N/RANwEsJkFXpdPDTSzjECTLtwhb6+FIR3v5J0wdQSqWjsjmscZfmmSDouayvbb6kS1Zw5VHY+Sg/U2Rfd/cUd+8dU56dgIK2EvtVz49Yuzo+bBpkir9E5/C8oPAkIQHplRZSe7uG5ko2+hNO5tcoDCfS5kYHYAjWzqqWIBzAAK4FL+r8ti2vS+mmqGw+fTiQV6AcpWdLqELNP3xNOD9bg==
+Received: from AS4P192CA0031.EURP192.PROD.OUTLOOK.COM (2603:10a6:20b:658::24)
+ by PA4PR10MB5636.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:265::21) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 14:13:28 +0000
-Received: from AMS1EPF0000009C.eurprd02.prod.outlook.com
- (2603:10a6:206:15:cafe::33) by AM5PR03CA0006.outlook.office365.com
- (2603:10a6:206:15::18) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Tue, 8 Dec 2026
+ 14:13:32 +0000
+Received: from AMS1EPF00000099.eurprd02.prod.outlook.com
+ (2603:10a6:20b:658:cafe::50) by AS4P192CA0031.outlook.office365.com
+ (2603:10a6:20b:658::24) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
- Dec 2026 14:13:28 +0000
+ Dec 2026 14:13:32 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
@@ -81,21 +81,21 @@ Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
  designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
  client-ip=164.130.1.59; helo=smtpO365.st.com;
 Received: from smtpO365.st.com (164.130.1.59) by
- AMS1EPF0000009C.mail.protection.outlook.com (10.167.242.73) with Microsoft
+ AMS1EPF00000099.mail.protection.outlook.com (10.167.242.70) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 14:13:28 +0000
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 14:13:32 +0000
 Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
  (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 8 Dec
- 2026 15:14:37 +0100
+ 2026 15:14:42 +0100
 Received: from localhost (10.48.87.93) by STKDAG1NODE1.st.com (10.75.128.132)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 8 Dec
- 2026 15:13:27 +0100
+ 2026 15:13:31 +0100
 From: Patrice Chotard <patrice.chotard@foss.st.com>
-Date: Tue, 8 Dec 2026 15:13:19 +0100
-Subject: [PATCH v7 01/10] dt-bindings: nvmem: add STM32MPX TAMP backup
- registers
+Date: Tue, 8 Dec 2026 15:13:25 +0100
+Subject: [PATCH v7 07/10] arm64: dts: st: add TAMP backup register in
+ stm32mp231.dtsi
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,7 +107,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261208-upstream_nvram_reworked-v7-1-d525bdd0b66b@foss.st.com>
+Message-ID: <20261208-upstream_nvram_reworked-v7-7-d525bdd0b66b@foss.st.com>
 References: <20261208-upstream_nvram_reworked-v7-0-d525bdd0b66b@foss.st.com>
 In-Reply-To: <20261208-upstream_nvram_reworked-v7-0-d525bdd0b66b@foss.st.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -124,126 +124,82 @@ X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
  (10.75.128.132)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMS1EPF0000009C:EE_|PA1PR10MB9411:EE_
-X-MS-Office365-Filtering-Correlation-Id: bd35fa70-04d0-4984-ddb0-08df55356e6f
+X-MS-TrafficTypeDiagnostic: AMS1EPF00000099:EE_|PA4PR10MB5636:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0a3fab82-fcb3-431d-fc8b-08df553570f0
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|7416014|376014|23010399003|82310400026|10067099003|261021121427099003|56012099006|261026140227099003|261022105027099003|261026121527099003|261021135927099003|261009223027099003|261028144727099003|261102123227099003|22082099003|18002099003|11063799006|13003099007|3023799007;
+	BCL:0;ARA:13230040|82310400026|1800799024|36860700016|23010399003|376014|7416014|22082099003|18002099003|11063799006|261102123227099003|261021121427099003|261009223027099003|56012099006|10067099003|261022075727099003;
 X-Microsoft-Antispam-Message-Info:
-	Y9+E3tSGWJJOqlcTQamfAp9WEZ1KA+sKf7I84RbGeYsN07a50/0rQBdcETSkJBpFS+0xU4l2+j98oeeU67oNjSApf130fXutT4i0cXyGGOhE5ASXkXr8QV3izVQq6Vne5f3O646PH8KmPrxaW9ZDoqK5xfv4vN8l1CnTweZVBlrhedaekF4euCL5nSzvk7Bs2aNUY7gHSzgHEogIbtZ8rvLxddHiPsk+MpNz7EOTTQ9Nah71Z9swU9EBZ/dHjiNUWvwO/xR/pmB6TVrRwPN0QvkQSjAv4xL8abQAl36RAjZfRapdU1MxEFS7IwxEqyVTD+GMWngvK60IsFsZZfQ4keDcXvY5N0xD3c7HEMEgxQANC/1IshxgUVkvinOd1aoIDlvxv+ZQi+adYMJMwRbiw1FNStVbqB+5MBFhG0oZ0KXitBQ6id7E5ZGEkA5KKf8eCrl6acNmKwpqyqw5LPRRFzrO+6gyOP/qNgvuiWY5AtDTecf6TIjcSHWFveyjisJ6jiFzcWsJiK2Qa3wHrOZDe4ppWo1sLLaV2cIW04PdAvgLPYvqwxSDZJvFK6gemP0TY7yj+o/Cu2EunLfn5v9NyfjkDaI8pKu/kIoXeSk+bi0mIg38l+KCtVTce2dhb8GdY2PIkxdSZ4HZcIDCr/NaBw==
+	AVwxdFWB0f0EZ7w4vNwYEUPal/kzVI0mQpbF91GzIO8lfJZFPGNU9K5ZH6sfBEruIUI3q6nMlpk4NKGwVlbwp6OX3d2oBVmiGK+Yjtxj8u8SB9+nUC9Hsm7uL50RnX0S4gWKlRzXsWb5PjUI/e5dScIrNS2QFLsImEtP8aIHU4aM11rvwTmFGR8kVTHtXp1Kdw04gA0jwxx0TxRVHum18731Oe/vYGCT6zLT6iHDB+DNOsDLJ0H3EJyKEFL+8sR6/nRE8nignRvqXtazy/gStDs3WtyT2bYbs25r1LCbg5uFGuCw/SqOjWNoD/IEleesHS21ZEclWXVDav/9Ej/+PHfYMRBjEgi1FTz7FzERWkRcz8uMPQhCGFOsS1Gt5Y9kVmOH6mF/1I83mXeeTEGpVMO3B/POPoslDyOBfnDsYUAkxoMPG37iLeAY9wEDqB4/v0Am0wCSNOhcsO8gZRbs5GZk/8GAEVYRCCX7b+MJmWIknkJT65EVHqK1+6Xq0RHPOBO0autTWOTLuwaTTIO8fHRK1gBJFzZf4Rdeya8W/drKAKCQYQRUiCC8Gx2Um6JEs7cPNT6FykC41w1ymS3mEyemciiCdq5TauncWKplZ6gswFUmf/BYE1m8Rf3jw0JihDHOgd5bRpgHaGFpZcL+A9YXXEOuFJg2VlJqgHbASlGOB4V3Yb/z1Ak9Rv8CoXSfeFlHLGkCNh3+lYBPw4zItw==
 X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(7416014)(376014)(23010399003)(82310400026)(10067099003)(261021121427099003)(56012099006)(261026140227099003)(261022105027099003)(261026121527099003)(261021135927099003)(261009223027099003)(261028144727099003)(261102123227099003)(22082099003)(18002099003)(11063799006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(23010399003)(376014)(7416014)(22082099003)(18002099003)(11063799006)(261102123227099003)(261021121427099003)(261009223027099003)(56012099006)(10067099003)(261022075727099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	Fz1PJDuBD94AQXAfATlpDrLAqflHypOUTnpmh9kwbLyOvov/FgzqEKTV/GYBoyI7vk7Uc6CewS/mOrZwvgI2joJCuEESLZBP33NusFjDP5Ecoj1M097caCguu/eSykIKyiVr/5FF+do+iPcUWmoOBhFLtkTga76oq7JnbIt69+GhlHC+qH+injIkBtWek4Hcl43P7DMSMWnkGYaxrn5N525mbdBTPeEqiEPKAvaJw/WHl0ArrwwsTjzHjJRbgkz++eaNwHkrxEsDi3U7rvpw5w9od+EZGAE7lPc1ZZACcioPl/g3R26GsMC2Udr1dF1co/VYx8VY6eVuHZpTS8Y/JZMFdQSvisPPWENWtsOiy8AlOe2Ba/lFVM7CBJbNMD4PfYkIuv39RkuM1zkK7iXaHYZXmqpebnLdck6wEMmcK+ydSw23wCaqynuGnVGMuWxw
+	Jo05aJo4NtMqzYdXhXZTrCW6X6Qtf92aVM+nifs5s4grkZXS5L6ecMhDyW40vu194W2BRgahqLrsfDfAG2JEi1aW1nFZ0Rq64QqxCUbu188XY058eRLn1CBAsJgd2XMRwrTgohhPUs0TDgwXibaDPBCeU4P66OXPa5gahyfPKzsyOSxGmBuVT5dtqF3e2lvbjwV6z2ZTa1b+9ygmUBTFnK4ZRbitVoa2aXNwXJFOMzkwbctjn3ZULLI53mX6fok63XwIyqOHy/uBxHMFkEdhr7b/KT3I2rnIr9K2YJ+6x/PRI9fV40yqvlceipBEEWItnTsu11wF37JmKKXttP8YbLG38xiryLxrCIRLCD2yW9URDOayuUFtwHaKTbXw00Gze+/KDTtTgLCGC5wzgBIpCtqf9BkoGW2dUE+7sYUEIX+QUIdrpJVgNiVNM/wgkzeZ
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 14:13:28.3476
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 14:13:32.5466
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: bd35fa70-04d0-4984-ddb0-08df55356e6f
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0a3fab82-fcb3-431d-fc8b-08df553570f0
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	AMS1EPF0000009C.eurprd02.prod.outlook.com
+	AMS1EPF00000099.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR10MB9411
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR10MB5636
 
-From: Simeon Marijon <simeon.marijon@foss.st.com>
+TAMP backup registers allow information sharing between different
+software components/execution levels.
+They are described individually as nvmem cells.
 
-Adds the binding documentation for TAMP backup registers.
-The backup registers is a part of the TAMP device of STM32 MPU.
-
-Signed-off-by: Simeon Marijon <simeon.marijon@foss.st.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Patrice Chotard <patrice.chotard@foss.st.com>
 ---
- .../bindings/nvmem/st,stm32-tamp-nvram.yaml        | 58 ++++++++++++++++++++++
- MAINTAINERS                                        |  7 +++
- 2 files changed, 65 insertions(+)
+ arch/arm64/boot/dts/st/stm32mp231.dtsi | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/nvmem/st,stm32-tamp-nvram.yaml b/Documentation/devicetree/bindings/nvmem/st,stm32-tamp-nvram.yaml
-new file mode 100644
-index 000000000000..ae0027c77ce8
---- /dev/null
-+++ b/Documentation/devicetree/bindings/nvmem/st,stm32-tamp-nvram.yaml
-@@ -0,0 +1,58 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/nvmem/st,stm32-tamp-nvram.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: STMicroelectronics STM32 backup registers as NVMEM
-+
-+description: |
-+  This represents STM32 backup registers area presented as nvmem cells.
-+  This contains various information (e.g. boot mode passed to bootloaders).
-+
-+maintainers:
-+  - Simeon Marijon <simeon.marijon@foss.st.com>
-+  - Patrice Chotard <patrice.chotard@foss.st.com>
-+
-+allOf:
-+  - $ref: nvmem.yaml#
-+
-+properties:
-+  compatible:
-+    enum:
-+      - st,stm32mp15-tamp-nvram
-+      - st,stm32mp25-tamp-nvram
-+
-+  reg:
-+    description:
-+      TAMP Registers bank location and size.
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - reg
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    nvram: nvram@5c00a100 {
-+        compatible = "st,stm32mp15-tamp-nvram";
-+        reg = <0x5c00a100 0x80>;
-+
-+        nvmem-layout {
-+            compatible = "fixed-layout";
-+            #address-cells = <1>;
-+            #size-cells = <1>;
-+
-+            /* Data cells */
-+            wakeup_sec: tamp-bkp@0 {
-+                reg = <0x0 0x4>;
-+            };
-+
-+            boot_mode: tamp-bkp@50 {
-+                /*see boot mode selection feature*/
-+                reg = <0x50 0x4>;
-+            };
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065..13f5c94b0bf8 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -26918,6 +26918,13 @@ F:	Documentation/arch/arm/stm32/stm32-dma-mdma-chaining.rst
- F:	Documentation/devicetree/bindings/dma/stm32/
- F:	drivers/dma/stm32/
+diff --git a/arch/arm64/boot/dts/st/stm32mp231.dtsi b/arch/arm64/boot/dts/st/stm32mp231.dtsi
+index fefbf6f4f153..a1392aa9cab6 100644
+--- a/arch/arm64/boot/dts/st/stm32mp231.dtsi
++++ b/arch/arm64/boot/dts/st/stm32mp231.dtsi
+@@ -1265,6 +1265,37 @@ rtc: rtc@46000000 {
+ 			status = "disabled";
+ 		};
  
-+STM32 TAMP DRIVERS
-+M:	Simeon Marijon <simeon.marijon@foss.st.com>
-+M:	Patrice Chotard <patrice.chotard@foss.st.com>
-+L:	linux-stm32@st-md-mailman.stormreply.com (moderated for non-subscribers)
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/nvmem/st,stm32-tamp-nvram.yaml
++		tamp: tamp@46010000 {
++			compatible = "st,stm32-tamp", "syscon", "simple-mfd";
++			#address-cells = <1>;
++			#size-cells = <1>;
++			reg = <0x46010000 0x400>;
++			ranges;
 +
- STM32 TIMER/LPTIMER DRIVERS
- M:	Fabrice Gasnier <fabrice.gasnier@foss.st.com>
- S:	Maintained
++			nvram: nvram@46010100 {
++				compatible = "st,stm32mp25-tamp-nvram";
++				reg = <0x46010100 0x200>;
++
++				nvmem-layout {
++					compatible = "fixed-layout";
++					#address-cells = <1>;
++					#size-cells = <1>;
++
++					boot_mode: tamp-bkp@180 {
++						reg = <0x180 0x4>;
++					};
++
++					rsc_tbl_addr: tamp-bkp@184 {
++						reg = <0x184 0x4>;
++					};
++
++					rsc_tbl_size: tamp-bkp@188 {
++						reg = <0x188 0x4>;
++					};
++				};
++			};
++		};
++
+ 		pinctrl_z: pinctrl@46200000 {
+ 			compatible = "st,stm32mp257-z-pinctrl";
+ 			ranges = <0 0x46200000 0x400>;
 
 -- 
 2.43.0
