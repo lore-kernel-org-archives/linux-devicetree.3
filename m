@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796721525;
-	b=QzIv683lJAkNIOWheLOHPL/oNRNzlnqskfxNLN35VytoSw97/1VjxHTLtKeQ1QSiDDuj
-	 KaCNHfbGTqUfNz7jf1vzL2aQ/uskhCB3tGq0XxPtDbIK6SgX+7lBoRu5L8TTiare0rQVO
-	 q4oOsznNBcdDwKDkW86yegKdfLZDxP3rGly2yQJ2cs6EbAPM1xy5RAGFRPWuJyN2SH7ls
-	 +AZyd/j9ZavN78NXo4FVryuCXjXTmcfoBenZdypXB1h4lsDNrbbby+gD//LeTX8x7TNE2
-	 EudlcTKRMlqsbQksqOC19Q5HTT2zuN7xMg0KKghWtmgJiRk/2CwJ/RxodSvepwHa7Bw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721525;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=lTXwEi9ab3/vMnT2EDLbox6JkNlmuoDQQmC2MKRc1U4=;
-	b=snNo4P66HjK54yrqVX2SJW3RwBvvwCcNsi1t47LmhUMNI05EWJlIMV6UAs9Skasaa3Gn
-	 4HCMb3h2B5jay1STXTYLMsM3ibYJL7N3XQpKuwjQQDMLqRLAPoPbmwV6rwMM1tZR7XTX4
-	 VHActDBogc1AXnbSxfUanVfaHOIAps2bXRjLRr65+4VPyzFe2Ry6STQmejeI8p/EWKdfu
-	 mgnvZkLtjaLHRwOZQ+FQultbcT+5XE050RUkUw8JZZ9Xs10hOnHri0nfhRXP0DBUknR54
-	 94xSQq7c0Iv7Uk5k8f7fQ4iEGuGvIzUkYMXBbcU6ExWH9li8H2TVYk4JDsYeDHof1nA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVdPJxQ4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDCB606A32D;
-	Tue,  8 Dec 2026 09:18:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVdPJxQ4
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796721525;
-	b=YTuM9MBxh21ncXBl1YZN+vElknF3zhWFxtMN1IZJMEu6hTcFZ7ACcm4PZOYX2AR2PWZr
-	 KQAzprLAnVDdYI/mQC/TepT5c3BJRIOnwlpMFF2Ke5J7BSjF6uS2wNIjxrzfuJU8PLHLh
-	 gnVW4mM4bhBLT2yVy91neMHB9AKmLvLQvJc9wTgaHCm2qVFQ96SVP1AoevBG49tSxgXXC
-	 +mwePf+3+R4Ef3b4g4sI//2QFjXrMa6Kb4piA22bFweTrP2TZgBy37gOAPXPsiVK1PUg1
-	 V66Yhkrlnq4+uLGt5N6HaqLYeqja1IKuIgHnLyCybUjTV8uW9cMQK7Lf9f7Xar/AlyQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796721525;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=lTXwEi9ab3/vMnT2EDLbox6JkNlmuoDQQmC2MKRc1U4=;
-	b=Evz/57SRlRvitpdAcWpv0oazrrSGBH6bLCQHvLkFMJ8mT7Dj6CkhBFZiUWsGyhJ6KUt4
-	 ebN2I5rgQxil5MsWMtyN/Qqz3OQfpywx3qTGdDiKYK3Gi2znNLCDgtAXZgz98pSw/d5ec
-	 yQ/WYAvDdDpFcfhyEys7jHiVRGus8CcDy9W/Viswk2+X+Gw64nwW6JoZxAu8oiREKyZ0R
-	 0s3hJ2LlwPKwIAYkHJpgGyV16qjbYfAhlFvl1Nodz1DZYWzrJaBTVilzU2KjejVzT8r4k
-	 j8VVNLvTh6J+3d0RfOk7MWeewZ8Q72L6msw6/7NIGZBGSa2Fwohlk0qsAx+vmNBAquw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.104.109.113
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796721674;
+	b=LfnIoL8oKX73+WZKUQesVZh14+X2afFVgpq/sTIRk1UhttUrPhNKGyNK9uklDKAU7ktx
+	 VcjpSuMHsG7/kjxMAGDbi7RR7n1NTghc7rkpY+PO0ceO5JXvGMQ45gZmNO5bTprbIUTUU
+	 B3mlawupjtCofU1s8oQsQL53Mqm97sEywoh/SPvydN/tTcjqJkz9PNS5jmb8A0ptvivrx
+	 yQfjxzPP3kdGPRm/v8IMwxAqBKLm6nqyzj/4Ke5x1K4SyJH7CcbkKVtUmM+MyauhcK38B
+	 s9VR7Vqh9dMob/GKJSrJJizLIywX0wrFucnlc/LpT52sPtX8pwxnR7591LCI4KGG66A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721674;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
+	bh=2CJqo6Pp2utRSHBAmmPYk+/a5v399h+S1oGcgpGjDY8=;
+	b=WbntGHGYbZf4z8tytDw8+glaWroMD3dTWJn4eSn+HwjpQbpSOC5mLLHWTYFmkJB60hqM
+	 IME3qHFb+BHwxPTz3NEMMfOYEuXjcHiVNeNxlfp5S5PnMyQuqnU4MnwHG0LbyklRmEh+5
+	 o7faAZPVax/YCD87R9+SeSd9udDgvzem6I+vWdkmSIYo7dmr9FrGQff5adSmNhf7GAuLs
+	 eKEnyAY0hmHZs9axKkCa6fV143h/8sejr/vZDWGdyYmgCcpeSmfN1n72YOazg7b+TCjYk
+	 4I7tAxsknrBjlELiFb9bMdThQsFzn5i1ilZyZP9KpgGjnEe8arc3D8EsCIf4ZpWQX3Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=toradex.com;
+	spf=pass smtp.mailfrom=toradex.com;
+	dkim=pass header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=bMHYnHRu;
+	arc=none smtp.remote-ip=194.104.109.113
+Received: from de-smtp-delivery-113.mimecast.com (de-smtp-delivery-113.mimecast.com [194.104.109.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 542121F0092B;
-	Tue,  8 Dec 2026 09:18:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796721524;
-	bh=lTXwEi9ab3/vMnT2EDLbox6JkNlmuoDQQmC2MKRc1U4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=QVdPJxQ4l8XtiPlU/6ZehmTaCE8MPL5vgMj1cLUwRYI1DxHLjC6P/u9Kr2nD7lIlx
-	 r/6+FurzEta5nTXioEGGeiLob3v6LZctl8tir1acaMNsGC2da5EnHUv5WCgPu7kZQM
-	 IppRQ5tjdWGerG74NTR1DZPwssTLzAH3Q7BikXOmgzERpynZjpiSmHDNndGrp6po4A
-	 QgXGyzm3HESbqJ7ZHXutWEbcpB35PYDTc+QHVTL7+/Hdlvs/JLKVdu+Q41pK4rr7nS
-	 4Bm3Be2a+TzMSfH+PsBq5/U1G6h5jmPZNDkaJo6ZIPlueh3PTtChDtOJsdkc+pCL3h
-	 s7qHjSWJFXv2w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C32DE51249;
-	Tue,  8 Dec 2026 09:18:43 +0000 (UTC)
-From: Long Zhao via B4 Relay <devnull+longzhao.ambarella.com@kernel.org>
-Subject: [PATCH 0/2] spi: dw: add Ambarella CV75 quirks
-Date: Tue, 08 Dec 2026 17:18:24 +0800
-Message-Id: <20261208-cv75-spi-v1-0-f445f8090c65@ambarella.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C68606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 09:21:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46C68606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=toradex.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toradex.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=bMHYnHRu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=toradex.com; s=toradex-com;
+	t=1796721665;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2CJqo6Pp2utRSHBAmmPYk+/a5v399h+S1oGcgpGjDY8=;
+	b=bMHYnHRuCPfSbAwLNg4LYjd6+7+XMAbkd3f0Y/59uIvnrbmWmxf1f1b5MraqOftLoi5u/6
+	ktmPLbo7leGR9WsEhGcw9JbXUzQPxkquV3ZMdTJXKB7krUrV6VynOn7gEKzMhZe6VdFkpd
+	G6WrJNKK2gTpJDgEnpSpZmOGBSnuglo=
+X-MC-Rep: binary re single
+Received: from GVAP278CU002.outbound.protection.outlook.com
+ (mail-switzerlandwestazon11020083.outbound.protection.outlook.com
+ [52.101.188.83]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ de-mta-37-5hsG66fSOO2fWuTG_7KVyw-1; Tue, 8 Dec 2026 09:21:02 +0000
+X-MC-Unique: 5hsG66fSOO2fWuTG_7KVyw-1
+X-Mimecast-MFC-AGG-ID: 5hsG66fSOO2fWuTG_7KVyw_1796721662
+Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:2e::8) by
+ ZR0P278MB0058.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:19::16) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.9; Tue, 8 Dec 2026 09:20:45 +0000
+Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::88:6821:13f5:a5b2]) by ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::88:6821:13f5:a5b2%3]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 09:20:45 +0000
+Date: Tue, 8 Dec 2026 10:20:41 +0100
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
+To: Alexander Stein <alexander.stein@ew.tq-group.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Michal Simek <michal.simek@amd.com>,
+	Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Stefan Eichenberger <stefan.eichenberger@toradex.com>,
+	Markus Niebel <Markus.Niebel@ew.tq-group.com>,
+	linux-usb@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 3/3] usb: misc: onboard_usb_dev: USB5734/USB5744:
+ increase reset-us time
+Message-ID: <axfL6fn9Y61Rc42-@francesco-nb>
+References: <20261208091821.1454137-1-alexander.stein@ew.tq-group.com>
+ <20261208091821.1454137-4-alexander.stein@ew.tq-group.com>
+In-Reply-To: <20261208091821.1454137-4-alexander.stein@ew.tq-group.com>
+X-ClientProxiedBy: ZR1PEPF000077CC.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:918::473) To ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:910:2e::8)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,76 +105,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAGDLF2sC/yWNQQ5AMBBFryKz1kSrJXEVsaAGY4F0ECK9u5blS
- 95//wFGR8hQJQ84PIlpXQLINAE7tcuIgvrAoDJVSKm0sGdpBG8khgJNr23eqVZC0DeHA11fqm5
- +5qOb0e5xH42JeF/dHb+89y+Dy5HCewAAAA==
-X-Change-ID: 20261124-cv75-spi-f6e5d4c3b2a1
-To: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
-Cc: Serge Semin <fancer.lancer@gmail.com>, Long Zhao <zl020895@163.com>, 
- linux-kernel@vger.kernel.org, Long Zhao <longzhao@ambarella.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796721522; l=1805;
- i=longzhao@ambarella.com; s=20260730; h=from:subject:message-id;
- bh=eX6glKDgzH3Q5hWouwY4Tp5sv9ZQCisDTendXHft5Xo=;
- b=XuHS58Chj6HupKLBnynypQ0Ncj/5Uc8LhfQMHBoyK7WsND21NcXxg9nGjGS3L7wZbt2xSt9CY
- OoujKZfoq/0ABA3GGwZtztSAVkqYQxw/xu03+OVrzPW6enLKKtKTOBU
-X-Developer-Key: i=longzhao@ambarella.com; a=ed25519;
- pk=/xGhPTOX0/eYsyTWzyjjgAIW1Z/YD+IlnOnvcdRozow=
-X-Endpoint-Received: by B4 Relay for longzhao@ambarella.com/20260730 with
- auth_id=903
-X-Original-From: Long Zhao <longzhao@ambarella.com>
-Reply-To: longzhao@ambarella.com
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZRAP278MB0495:EE_|ZR0P278MB0058:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2c3c1dfa-58c1-491b-e119-08df550c8a1f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|10067099003|56012099006|261009223027099003|261102123227099003|261021123027099003|261021121427099003|261022075727099003|261026121527099003|18002099003|22082099003|4143699003|6133799003
+X-Microsoft-Antispam-Message-Info: o1oSE+MVOBruAzfBz1WpT4PXjhdCKhAuSmjUGxtzi1un3LZiyBgY607yPL1igE+b4OnABkMpzRE8c0PiLGNeJB/58c+SFFCyykttC6hUBjPqo2Hne8oV0LsE7dlx6FoGHYFlXJRn+SCFHylkykXK5hO+hgo69phipXQOUuWr8glr862c98+doTGXx9YtgjmS0KBnVhz7nTe3u34YGygW1rw9EPlAhqYSz28bFlrwIwZddLxu3uWwYEpB9J8w8xeWib4IwO8pPmBDt/66ewu2fGlVrtLNJ5cNCfxxWXkluA+vs7DRMcUd5hoq3AqwnTTtyP2asqLZ9haLi9O9Ga1vTqqz7LoHZDzqsCmC4Gts4fuIuBedgLgbWRE8NETKuZO+P71DPP20Snhgm4zEKnEN07DoQXxTtjP2buqJWg9qsG4i7eB2sCIqk7mA/oRx81K2G0hzt1spw2ANY580+oKmyt/dNtMDxQn/A699pRMV5WpT7EHdLNkarNag2UT8LmTZRptznAXYkXvbWXH7rEYZE1JfUoQgV2UdxFP6n5S1ROwOqECpEkBfozVrYkIrefDfOi4BW/a7elBb40ouxFJSDlHNC3IT1lKCCzvMlnyHXIahxbCNHkgNmIdPbPiPuP9N
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(10067099003)(56012099006)(261009223027099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022075727099003)(261026121527099003)(18002099003)(22082099003)(4143699003)(6133799003);DIR:OUT;SFP:1102
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?az4xnIySdi1BblhhNJCPiCi4+6rpd8D3oRx9cwxOIyTAsuIXEe0LXXMln0Ah?=
+ =?us-ascii?Q?PhsFxcO+XbdByRtiNHSVG57bpk/gcC9qClSLUvZEokN/BMdcOSKiRgKdkC5m?=
+ =?us-ascii?Q?aqlR3GvdArgUKblCzTWfYVdd+f1DAnHlOuOKzvVLdXi4evVpdi4EEGVS1Fij?=
+ =?us-ascii?Q?uMzuuGIDPBWwgs0GXC4d241/Bd0d59uYOjul/6KdOagG5cyzZKg2BLH5GJra?=
+ =?us-ascii?Q?st7qiT+962pQyaKgoJiHPnSCK1lJCfQ7HYwGRBSIeFSWSBn5/D1sbfgdcVIk?=
+ =?us-ascii?Q?nGsuczkKLS/uwFsGts9n2U3YWBJirLrZjqAqxBYXE1131BWLD1AcEqTdD5nY?=
+ =?us-ascii?Q?exkCJ+e7mCKBhxJQtdHDSQWq3F8MU1DszD0c5fpmg/AgvN7as6slzstl0arT?=
+ =?us-ascii?Q?KYiapbAY4FSiEjvDSfHBGW5Q0QwMRHkpBzxzQTbHHiSPhqPL5kyk84vOAvMF?=
+ =?us-ascii?Q?bXb+uP2EpjKniTQeGx8X+90xSMwKQOqF+ULxIwScCRBili8SCZ/y4oejWtx/?=
+ =?us-ascii?Q?YltVWHPGBp6IRsNP2t68pAil9JaULD96h8jY6FZWTIQ7Po5+qp45HnJtjvfg?=
+ =?us-ascii?Q?4Ov3V2wOQecE3Yuu6EuKjO6SI0iCT5dUONOXMcSx0KxnUZDuYwK23MFOrlsN?=
+ =?us-ascii?Q?FONEfZ0QzBR6l1OeNpYChFRh/kIsglT5MbmfJ8uRwkJfN12LejyjLgVj8c26?=
+ =?us-ascii?Q?Bpvlgmm+C9npc3HyVmK2OZpUY3Knr9/XDdUeIRgt9Dxwl7AnFF0SVgIdeBeF?=
+ =?us-ascii?Q?jaIjpeBMpcFLA4rhiALtOACaZ/wBBKIIhnct3UXDXfiN2B+I4udLhe1m03BL?=
+ =?us-ascii?Q?Fvp5vSao0pDuRn8Ti9cFn/Cr7kK+b9uulYO60P2IRNttLLzRBEh5horVjGAF?=
+ =?us-ascii?Q?8j4uzL2e5Yxk/qCAB4cWAz3eDGy/JSKqyQfAUb+1ma8sQumV8kXefDuuPMjS?=
+ =?us-ascii?Q?kh1rAKacKhR9HW+Sp/Kgb17UzzQ5fqYQH1rSRYcJFwD2iq0SVYOzdnsrbJ7R?=
+ =?us-ascii?Q?PKzHuTeT5WPkbKa1mo9U6KfnBnXy+xLIOQ2SvSrYV5pMyT3mWXOdYVolCJPu?=
+ =?us-ascii?Q?eTcr0w3KQ3DsAW4FJiT9HgSnI+cLlPgjQ2YyxFvIi9KpP7WCaoGMId11WCuA?=
+ =?us-ascii?Q?wyu44z1BcZisL5tpkWJIcFZvxySv0/XEyDYgcmkfIOtqsBL6cP9YmakbE6pA?=
+ =?us-ascii?Q?xjhNyWq2AGgtuVm+K4OWSUyRBWUoDM/2IsNFv8Qffvsrkegth84xNEinVm6x?=
+ =?us-ascii?Q?kPci72PquarzecWLzcJJHIhmwUEH56mZjbY6Wgjhp87Yq85kh1lTbo5NdH41?=
+ =?us-ascii?Q?JyN3r64xtWykSBcBpI2mw1BiHp8vOZC0Z6sXxUpeAg7+7lc129QlVvIKbDCO?=
+ =?us-ascii?Q?dN60mowMCZTtaM3V5V6kZq2r2AloBdKFvpr9UfgQa8jEo9Hs8iDe/14Fcp8j?=
+ =?us-ascii?Q?RTVAIluWkOm9dg5IGwQc+rSpYtYXBoGvWmjwebtnFpEyUEqHi7ov1+gxnbQh?=
+ =?us-ascii?Q?OrcADl72i9TfYc+cfWt3UXKdvVwiw00BllgUkWleb8IxXcQyUrV+tQuRn1Up?=
+ =?us-ascii?Q?YSxgzYkjHU70OU54u2SCis5xhcd4Y3AgRGbJg8x1j3jYGSTw01BSWc9Kmm2G?=
+ =?us-ascii?Q?jzCnQ4EVlRUNc75AlVeeFE53HvvoMxyeLpZrRtH7MwO8XpXgrJOVNY/PWyFu?=
+ =?us-ascii?Q?Zrpw1VjgA7ALj8eonBBTE59eXfBgvIPHi+YWI6za3nFxRk4RXvMOwxVyXTDT?=
+ =?us-ascii?Q?3/HUdsZg8q0FsdweA6KEUsxdLMG9KlI=3D?=
+X-Exchange-RoutingPolicyChecked: VKx2pJJPcLE6ZKIau6hXwxE6Fs8lUPlj47RNpt9Atc0PKsZdM23GTqvwMBPhy1WFO/QV86MzAJp82ThMBoF0qJ7eypZ+qGpbpIjhxitgGT/uGmqUGN7b1ZMG+95tbvaYhLlYYh3FVJm73zd8+n1QCfewDn0Xf23fSFLramPIGrAxLuFbKrZO0lQA3gbo4/B8a/g4gRkA9dudeIUJrEc13Ho4em633j9TZzqeN1AG71N0iyn91GJDVK45x1Cn0F0EymnTBmYCeFKSRuBvwcJk43jOLVyacjyk3w8/wJM1P5JwuswjyFrQXNHr39eZoxdOkT0dYhtfT6iOHvsA+dYVGg==
+X-OriginatorOrg: toradex.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2c3c1dfa-58c1-491b-e119-08df550c8a1f
+X-MS-Exchange-CrossTenant-AuthSource: ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 09:20:45.6284
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d9995866-0d9b-4251-8315-093f062abab4
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: yyXpfCnJqHwFIsNITHEYMoVWUd7Ttf1H6kJExTrUptss8gii+1jmQTGfXYCffwfUg04+svsThwlFFDYX+tmS+/VMktY521IOvniIwiH6ATQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR0P278MB0058
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: Fxc4BBGyem7-jrkmtQCO04QKxKxCxfjNiKtzmF4LRw8_1796721662
+X-Mimecast-Originator: toradex.com
+Content-Type: text/plain; charset=WINDOWS-1252
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-The Ambarella CV75 SPI controller is Ambarella IP, not a Synopsys
-DesignWare licensed block. At the register level it is close enough
-to DW APB SSI that a full custom SPI driver is unnecessary: reuse
-spi-dw with small platform quirks.
+Hello,
 
-Quirks:
-- CTRLR0 bit 17 residue flush
-- IMR[10:8] reset-unmasked; write IMR=0 (mask_intr(0xff) is not enough)
-- TXFTLR is 7-bit while FIFO depth is 32; hard-code fifo_len
+On Tue, Dec 08, 2026 at 10:18:19AM +0100, Alexander Stein wrote:
+> From: Markus Niebel <Markus.Niebel@ew.tq-group.com>
+>=20
+> While there is no requirement for a delay between
+> power on and reset the reset pulse shall be at least 5 usec per RM
+> if handled after powering up. Increase the reset-us time to
+> 10 usec.
+>=20
+> The value is documented in the RM for both types:
+>=20
+> https://ww1.microchip.com/downloads/en/DeviceDoc/USB5744-Data-Sheet-DS000=
+01855G.pdf
+> Section 10.6.3 RESET AND CONFIGURATION STRAP TIMING
+> https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDoc=
+uments/DataSheets/USB5734-Data-Sheet-DS00001854H.pdf
+> Section 10.6.3 RESET AND CONFIGURATION STRAP TIMING
+>=20
+> Fixes: 6972b38ca052 ("usb: misc: onboard-hub: add support for Microchip U=
+SB5744")
+>=20
 
-DMA support is left for a later change once an Ambarella DMA engine
-is available (0x50/0x54 are not DMATDLR/DMARDLR on this IP).
+No empty line in-betweens the tags.
 
-Please take this series through the SPI tree. The CV75 SoC is already
-in linux-next; this series documents ambarella,cv75-spi and adds the
-matching spi-dw quirks. The spi0 DT node and CV75_GCLK_SSI clock stay
-out of this series.
+> Signed-off-by: Markus Niebel <Markus.Niebel@ew.tq-group.com>
+> Signed-off-by: Alexander Stein <alexander.stein@ew.tq-group.com>
 
-The ambarella vendor prefix is already in linux-next.
-
-Tested on the CV75 EVK via the local cv75-mix branch with
-CONFIG_SPI_DESIGNWARE=y, CONFIG_SPI_DW_MMIO=y and spidev.
-
-To: Mark Brown <broonie@kernel.org>
-To: linux-spi@vger.kernel.org
-Cc: Serge Semin <fancer.lancer@gmail.com>
-Cc: Long Zhao <zl020895@163.com>
-Cc: linux-kernel@vger.kernel.org
-
-Signed-off-by: Long Zhao <longzhao@ambarella.com>
----
-Long Zhao (2):
-      dt-bindings: spi: add ambarella,cv75-spi
-      spi: dw: add Ambarella CV75 quirks
-
- .../devicetree/bindings/spi/snps,dw-apb-ssi.yaml     |  1 +
- drivers/spi/spi-dw-core.c                            | 20 +++++++++++++++++++-
- drivers/spi/spi-dw-mmio.c                            | 16 ++++++++++++++++
- drivers/spi/spi-dw.h                                 |  3 +++
- 4 files changed, 39 insertions(+), 1 deletion(-)
----
-base-commit: 34cf6dafc47441dfb6b356a095b89c3585a93714
-change-id: 20261124-cv75-spi-f6e5d4c3b2a1
-
-Best regards,
---  
-Long Zhao <longzhao@ambarella.com>
-
+Francesco
 
