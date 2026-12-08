@@ -1,75 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796689417;
-	b=k0/xqTe6fTflFNSG0d5XWXTISczGQhHRXVdsHpArJZG2/cSpLdq0X7cch2NtPXKreVgb
-	 ZbZlNMIuabWfNJVB0kIQiy6TpQWLs3a0/t8DFEunzHT1hUdES3rKbhzsE/AiDFt77KyiS
-	 4CerfDiZ0ae3chk4aUcbzLsTqcOUjyZ8VL7AdTq+F3w/xUeB9lCjqTCie5VMLcCsAOXAC
-	 2bxmeC/+GxQygcHHycCRI0RhJxlzX1Ox2EWoL1svbEg9UnMpQHP9wIaBoxu0eIEDIF3k1
-	 TPtbPPel6v0ihUJrM/O9+s6W6EE/+aMYpM1dNTCdNTL0jJaLwZa+AHyx1x924qI/Cug==
+	t=1796689858;
+	b=mPBdWyJxNZY4lS7JjT5bqZlv51EznNG22yKIdcDKfG9tb6rq3E1k5Alx9I/682dKbRnl
+	 dw3tTPlgIWAXYXmJyVRMotiwNfxHgvdb1vPjFvFBezZXS8okNN5/uxURXIq7KzgY0lsYi
+	 ubGpk9XgKHJzMrLxRKcWmH62AxNwoSPaeKesXmDGbqqKbcmkELr7rvPkrTPcoCw6+LKuL
+	 2Ma/P0nh04QfqjCSLRQeBTIv88WyEFbza7UJvTcPOzsdxUCBgzwzYZ5ujsMvL3mHxxVJJ
+	 MYJJDrFKDF3MWNnzWAM9flTJjvA/hT5tEqcnh51NOCQNMaSVR5qJ1cS1ZEekJRbfR/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689417;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=bhnlXi91bBU1C4AjhOhN9Mt0gIivyaJH6qMKVBB6EJc=;
-	b=EldV1EsycutV49TqHNOEB6KpS63wA4kK6d9ZiJfcHdFzMHsxPsOUD9I9+0h+SnwtLmAE
-	 dFeX0fPvK135Lo6CI7fl8EycnBSVH1VVKxTipsAP/hEUoZRJXkS6F19AVjeTqZffIU3Dy
-	 0jfAtiTefM80Pf5kwSWnR6BWejvTfN5YNxIeBM3JnqXVAe/j2tSW9S52pvGYS+zeu3eOP
-	 COoytJIZ/ma4KJM+0qxYmHjSE+U8zAz9LWySHnDeKuK9fpKlheJDM94m6h6eN7hXZxW0C
-	 B70wJUg2ABFCQK18glZvfM3T4uKtaDkzaCZd9CRmmVzpMEwEgINeCgsEv2c0rAbFBhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689858;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sZVeL6QNHvTsXLftYH42XoiTjvKuQgLnfnOXHWXH9ps=;
+	b=N+05Mb9eKnnuqC0jTmoOaTJsgTzR7cfnyev2bNRWF4Z8MnKGnGEFCZ8QcrJ6NakXJCg1
+	 F93G7gjUpq5QWl/kQ+kJh4KUvxxFW4I6mu8/wi0O/F0/+kfyHtmSmppo7lMnsrjiBTugT
+	 32mq/KSZPPHKq+HFBsHVQCd/IwZf+Ld44ydyMYAUVRdHG+6gw80IBzKFmFjPtgbJuVxAc
+	 maK85rqhcedI/4KKMcBulcK8XXSMYYF4fPQ97s01FJMm6zXrhUPUUX5cM21Q/ZDqQ1+Zt
+	 9rq+3m9Fyoxc1f3qahZlYmdIIzMOrNkXueLz7qY19ZEgLKKMdzIIwGMxYfhxpVi8Rzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I45bqyId;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29166606A6AC
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 00:23:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29166606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-949b0d32315so306497685a.1
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 16:23:37 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796689416; x=1797294216;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bhnlXi91bBU1C4AjhOhN9Mt0gIivyaJH6qMKVBB6EJc=;
-        b=x4bM4PDZHZgcStSAvOlObposgwlvvtumJQTUdZwdcMmMZQyWm4ZYxwOZX+W2SRqlSO
-         n99KY01wjmnRiybvExhdltFqpnTg+jOWxeSlvunFsMGTCJpQOT+D3xWyXtcm1QVt1OVf
-         qk469z/NvoLuH4+Zy9J5siJSkJXmPP9HLVQ/4pC5vTLVgldaJVBu1DCdre8a6g6r0fxg
-         y8+9BcFdHHTmOzDyPMAxDoQpldJTR8WQ1GOp/XpSYiQzvkcWnPiv8eLcg7NKgTuumh2J
-         Zl9iDDFaOk6FwgDTB6wYUBodT7o+aRvqblyORvkI1wEm/EeM1CA5l5sEtfKm818H4d4s
-         up8g==
-X-Forwarded-Encrypted: i=1; AL+hErEbuHVlRbD6McZi/HXORiv23kWBsA8UziSSMbaSp9PbUHJPpjiz4nNUKGUbhKuzwZKTQVcHLyeDXNwn@vger.kernel.org
-X-Gm-Message-State: APuU4Z90uvtoF0vsHywJ2mLuyVzrrwzojhYcyteHeYf9S4WiF+9FMMXl
-	CC4OPNRP7+ELdBM/sfeJQg/ILiwTJBKzTVmk3/dlJ0BMFnaIn18InAMf
-X-Gm-Gg: AZFdTZcrfzg5KhnSRfVpc8DY5n0cZQTHk5zun7x1J5vUI+4SJ2bLTkb5gszzxMswy7s
-	+H0Pw9uvzBoUmSOhf0TLA98WnRqeABO0AU88aY3g2DIHyUPgsb5DfoR1ev0nZHBaA3iPAVTxuRU
-	AgdIqzlNht0JPclsW+sLHQugUGScob183PXSHezXiAbaHOWogM0W1TlTKIl6EBwlL9gfrC4Hanh
-	bHlR50V8P/ZX14iWkP882pWPxhMicl0Xb1bzz+BQI9fb/6Wot63t18sU/CKppYL693wjvD6eaic
-	Ea3THW98HPV19OeYoatvrIYFE0gHI+cil5ZXHjyN6akxxkbzKpjIoqU6OVTfFivFad/UEIrsG4z
-	LuUHaNQrK2T6kKOj+bQM9hRzNva44EnxVPM2COAPJPPyeJ80PkBwWBpiSVEFKv4q0AubjkDaWBR
-	Oo3ZjTzs4wgNdiO9zMRw+9o92M2wHwI0kVYb1yM7R6BsYaroE93vTfyZ+6Kpy+bXU99qRBEulnY
-	YKKq1mZeDctaEs/FVjTsHKZ9uG5BqOhQNCuf/q+V6cq8bPMV6Ke8KazpSD6WwiCOHiS85fy8cdn
-	XCKIKJLI/BAp99tXgMqJxINVhgdQX2bPaoSvdo+RiwFZaA52YKsjM2p6MAAoLEYm6QY3gHiXhdd
-	UJWBBiiRhd56twZCAdynR3OxQ3t3Fx5dLl+hF/Cg4zCDlT7ZI0nSJMOqjkVFk2WN+wEc5JCqXq9
-	A8mQddWc1ZpmxiMT2QEnvTsj/8ML+kv8pULRVrvQjurnYh
-X-Received: by 2002:a05:620a:46a1:b0:94a:70bf:23a4 with SMTP id af79cd13be357-94a82807145mr1801123485a.50.1796689416216;
-        Mon, 07 Dec 2026 16:23:36 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4b93efsm1046287685a.20.2026.12.07.16.23.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 16:23:35 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Mon, 07 Dec 2026 19:23:23 -0500
-Subject: [PATCH iwl-next v3 4/4] e1000: disable EEE on a CE4100 PHY under
- phylink
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20CAF606A31D;
+	Tue,  8 Dec 2026 00:30:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I45bqyId
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE71E1F0092B;
+	Tue,  8 Dec 2026 00:30:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796689857;
+	bh=sZVeL6QNHvTsXLftYH42XoiTjvKuQgLnfnOXHWXH9ps=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=I45bqyIds/dNWNbbI6AG6xozwjqM/zt7RogFUUqMTJ7j7dS7e8s7UHCBoiTNwYd5T
+	 TLo5UxBzUDiH9UvrRq1emjW1z45q+mMYUJEoCMP6iaSi5I1ZHfuj6viRmOOWgrSOq7
+	 ZM765xscoldPCqRvazbDq5PnGIrSutU//pDPo+jnr1agSvGBod/36hv8xodhffiimC
+	 D74baU8WClUhGXIePxOHDDD25aEmxpygV6UmrWH3AiP0s8dmDOfryONE6rEqzA+d1N
+	 51hDMbXZxIZmgNI/cQFi4QgqKcm/sRJtxicoX+fPDY91OCdqr2eLNS4EiPufV8Km8R
+	 JjUO89OyR7IWw==
+Date: Tue, 8 Dec 2026 00:30:49 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Matti Vaittinen <mazziesaccount@gmail.com>, Robert IJtsma
+ <robertijtsma@gmail.com>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/2] iio: light: add ams OSRAM TCS3430 XYZ and
+ ambient light sensor driver
+Message-ID: <20261208003049.64c21036@jic23-hlaptop>
+In-Reply-To: <axbbpqhi7GNlwPtV@ashevche-desk.local>
+References: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
+	<20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com>
+	<axafvRaD8vIEnxzP@ashevche-desk.local>
+	<CAPcTEm_dZjWEw_Eroc4sZBNR-869EEyi5TvQe_65otrZv2pX=g@mail.gmail.com>
+	<3f531a2a-2a8d-401c-9bc2-a277bdac6da2@gmail.com>
+	<axbbpqhi7GNlwPtV@ashevche-desk.local>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -79,73 +69,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-e1000-phylink-v3-4-c9976c2047b7@telaak.dev>
-References: <20261207-e1000-phylink-v3-0-c9976c2047b7@telaak.dev>
-In-Reply-To: <20261207-e1000-phylink-v3-0-c9976c2047b7@telaak.dev>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
- Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Joseph Telaak <joseph@telaak.dev>
-X-Mailer: b4 0.16.0
 
-The MAC has no LPI support. phylink only disables EEE in a PHY when the
-MAC implements the LPI operations, so the PHY keeps its default EEE
-advertisement. With EEE negotiated, an RTL8211E blinks its link LED about
-once a second while the link idles, and a link LED offloaded to the PHY
-no longer shows the link state.
+On Mon, 7 Dec 2026 18:15:34 +0200
+Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 
-Implement the LPI operations with no LPI capabilities, so that phylink
-disables EEE in the PHY. With them, phylink also tells the PHY when it
-attaches to keep its receive clock running in LPI, as
-eee_rx_clk_stop_enable stays false.
+> On Mon, Dec 07, 2026 at 03:32:08PM +0200, Matti Vaittinen wrote:
+> > On 07/12/2026 15:18, Robert IJtsma wrote:  
+> > > On Mon, Dec 07, 2026 at 01:59:57PM +0200, Andy Shevchenko wrote:  
+> 
+> ...
+> 
+> > > > > +	ret = iio_gts_find_new_gain_by_gain_time_min(gts, prev_gain,
+> > > > > +						     prev_time, val2,
+> > > > > +						     &new_gain, &gain_in_range);
+> > > > > +	if (ret)
+> > > > > +		return ret;
+> > > > > +	if (!gain_in_range)
+> > > > > +		dev_dbg(dev, "optimal gain out of range for integration time %d\n", val2);  
+> > > > 
+> > > > Why is it not a problem? new_gain is still supplied below...  
+> > > 
+> > > When the ideal gain needed to keep the scale constant at a longer
+> > > integration time falls below 1x, iio_gts_find_new_gain_by_gain_time_min()
+> > > sets gain_in_range = false and clamps new_gain to the minimum supported
+> > > hardware gain (1x) so the integration-time change still succeeds without
+> > > saturating. I'll add a brief comment and clarify the dev_dbg() message in
+> > > v6 (and move 'i' into the for-loop header in probe).  
+> > 
+> > I think you're using this API for the exact purpose it was written for. I
+> > see this exactly same usage pattern in all drivers using it. I don't think
+> > there is anything exceptional here. Hence, I am not sure it warrants a
+> > comment. (Not against one though, assuming people see it worthy. It's just a
+> > bit 'meh' to me, if we end up replicating the same comment in all drivers
+> > using this API. Especially so, because it seems to me this is the sole
+> > purpose it exists.)  
+> 
+> Means that API is not ideal. Or this debug message is confusing and should not
+> be put in the first place.
+> 
+> Taking your comment, Matti, I tend to suggest dropping the debug message
+> altogether. If we ever need that, the GTS APIs should do that for all users
+> (if it's considered helpful).
+> 
+Dropping the message works for me.  Longer term could indeed move it into
+the call so everyone gets the 'unsolveable maths problem' message.
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
----
- drivers/net/ethernet/intel/e1000/e1000_main.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Robert feel free on this occasion to turn around a v6 responding to this
+after perhaps 24 hours so Matti has time to come back.  It might just sneak
+in this cycle but cut off will be somewhere in the middle of this week and
+I don't guarantee to get back to any specific series before then!
 
-diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/ethernet/intel/e1000/e1000_main.c
-index 7a23cc77e230..6c8b47f04a32 100644
---- a/drivers/net/ethernet/intel/e1000/e1000_main.c
-+++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
-@@ -1076,10 +1076,26 @@ static void e1000_mac_link_up(struct phylink_config *config,
- 	mutex_unlock(&adapter->phylink_lock);
- }
- 
-+/* The MAC has no LPI. LPI operations with no LPI capabilities tell
-+ * phylink so, and it disables EEE in the PHY.
-+ */
-+static void e1000_mac_disable_tx_lpi(struct phylink_config *config)
-+{
-+}
-+
-+static int e1000_mac_enable_tx_lpi(struct phylink_config *config, u32 timer,
-+				   bool tx_clk_stop)
-+{
-+	/* Never called: no LPI capabilities */
-+	return 0;
-+}
-+
- static const struct phylink_mac_ops e1000_phylink_mac_ops = {
- 	.mac_config = e1000_mac_config,
- 	.mac_link_down = e1000_mac_link_down,
- 	.mac_link_up = e1000_mac_link_up,
-+	.mac_disable_tx_lpi = e1000_mac_disable_tx_lpi,
-+	.mac_enable_tx_lpi = e1000_mac_enable_tx_lpi,
- };
- 
- /**
+Jonathan
 
--- 
-Git-155)
 
