@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749297;
-	b=0WFdExarWvf8mXlu9/CDnisdBxvCx99mfQ3g7h2IXvMLq+QBAr/Jx1AqgZv9gvi/GZrI
-	 VhDTXA/kn9ggGO9XLW7JLEkM85k5KBPMMZUFMg6ZWkQIT+93NWURJuIsppj1MTwoUOG7p
-	 z9Wowe5yVQOaGTWPA5LPpHBqEdPPMn0tkNd4Vf70/yKN+qxLEf2ExX0ApOUZjE9VsyTlg
-	 w0K1qZ2lVUIgLxzF+SNZNkETV/BMlGe2smOdjPIF3vv1zCz88Og+S8RXvcqB5N33bBJ+1
-	 ocRkeM2qjnf8PngX8u7Aos3q/BJd6oCQmb1i2ntkU7b6zhY6Y/WXL4xOqNJKuNGbKkQ==
+	t=1796749329;
+	b=CcasFe8jLiO8q3KhQCIA0WHR1MDanaPmWZzyZ1IZiRGFOh+rNyQrUwcBFIO55Ti0RBkp
+	 7XB844DsKS75F8nioquQsNI+Jyq2a7rCBBzoivJxbH2u7ayeHwy6pbiKPwt5CY6H2MGA7
+	 VBpdTR4xv+lvy7BKtZ7eDa5okIvEL/JJZYq7xtT95IP4xpR8Jo/d9CO3CgzqdSSMHqqaq
+	 QnuOK0fjgzOUrs3e3XZ78XrxSD6zFWV3QvM9dXjcD7L2ug2Bthl8DwNUnXOMl6oAqXnky
+	 YOZN9bcc/5egEXhEAOxPgvn38NotXVbi/yiMzlVz4v/HXIfx6xQyzJKVo0bHCiN0yWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749329;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=a0S1Xy+sDa+k4TvDvy55jL88XSDRyqe06KBPpn7Hgjc=;
-	b=3HC64eqga0u3fF3Ob/yrhw9FOrReQKpC8EfROEjcn6ZmnrWExLD5x9NoGv/wJBnSNLQR
-	 cIxV0FjfFayOI5Hk83Ba664Ei1pxOlUDWF3Kyfq8oEgm8eSOmwdvo85fCIjUg+FPxzi/z
-	 7lhln2TxHutL4Z/g0MVpCMdWTBH/gue6qSd5w/uLGNqUqkH8+q5/AlvkXHadcpMHOiY+7
-	 31hcXnpKS2udYvsJQ+JUI3yDWF/bqswPQPjGSc2rv+eXlStyzi3om16mIn+jIoYR0E5hL
-	 rYxHKW5oYYO3U9ZHz3QnhDucjEbDyYrcxP72xQSQI6ENdbeN2xU5ats2MBTWoKQFJLg==
+	bh=l/8wnkUiJTpasSmJZbpjqrWiCO9DRG8VhBbx3fvGt/8=;
+	b=5gtezS8ykj9LF8QL2LRcO5GMDxetYKw1WM62UhinNmmNcYoww9/7Y9rHBogsrtjmg+8n
+	 lKiFhgg0bK/WvhDyr8+onjnRGBiywQUr6EZlzp64DIMATPB3ZjYMFyCrtqkESQun3HnX2
+	 FNItwkpeHH1b/Tbt9wdFegSNZW4B7R5EN6c5AATiApJW7DBRYYJdyyxtkNQ5L8Owj5Ie1
+	 1XTZIcCtov2nldPNz+lKjco2vGSlmGczD1Z7gKxvTzhynSrAQOHOT5/pPd8Y2mSNRb5eM
+	 m78JJ5g9qaOaoMyxU9/pDcP0VL66vBooYuxHhPhHOQDCXdt50cPxCEuyBSbP2MpoMgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3I42dSL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXDxemJa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F343606A334;
-	Tue,  8 Dec 2026 17:01:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFDC606A687;
+	Tue,  8 Dec 2026 17:02:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3I42dSL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAB4D1F00A07;
-	Tue,  8 Dec 2026 17:01:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXDxemJa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E239D1F00A10;
+	Tue,  8 Dec 2026 17:02:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749297;
-	bh=a0S1Xy+sDa+k4TvDvy55jL88XSDRyqe06KBPpn7Hgjc=;
+	s=k20260515; t=1796749329;
+	bh=l/8wnkUiJTpasSmJZbpjqrWiCO9DRG8VhBbx3fvGt/8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b3I42dSLYze5DAs8uyp1L7hC9MTzJSbwGR9SZMkgW/xKSUH5TmK1jyZJCcMtcEyeC
-	 Z4au1e4SklecrSUMCrLDA3Kb+uRnAQ6eM4xBImqjwlJ/Ib5fqlDu/ol4zq3FooHwbq
-	 Ty5kHCbhkyWXiyJka3IsIIaoOSAdjcKPcbembs3Gb01RXK3/URR3L2K8OAUsJHnUcW
-	 sX4vML8Reiu9sSZqcB+c/rxCbW8WP5SjM5ftmOEC1I2NTM7bo4TXdorovRZF3NYSen
-	 vxjYswpA8JFl4hp4SNjpw64KiBxz4XTIrrfZiqmFU5vxKFSfuk89HKlpChTm5eBTs3
-	 z6IpmT7I2k/dw==
-Date: Tue, 8 Dec 2026 11:01:35 -0600
+	b=TXDxemJaqszoJf7HfhaSp+Sl3RDe9xpxeiKxXiHNnOyRpQeqAdDzu7S+Brr1rJt72
+	 Aq0Ql1I06YwHWUbMqbLOP7BML2KBndOc3XUD2RkpwiBpSWsGJeOOnUMTRESBK9yXgs
+	 euGMfFbBIut2EdNOxqaTe9mwNTlV7s9Id5q6Htl3Ved9nGXgmpRDDBkYpdF7i44tIE
+	 9tIYB2EFLcZujkNbKUAdQ+pWRB5dBWMdoc/U7iX2LRcFAzDNC+SuN/WgaqNf8XtDHA
+	 NyCBQXp4biRn+rPvQo/4ho1nS4Dx8KjqNOBmAJKwyeLZuP9omRjSS4Dnxhb7Qos5Yo
+	 CTsSzCb2PX1PQ==
+Date: Tue, 8 Dec 2026 11:02:07 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: CL Wang <cl634@andestech.com>
-Cc: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, tim609@andestech.com,
-	Bartosz Golaszewski <brgl@kernel.org>, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, Linus Walleij <linusw@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] dt-bindings: gpio: Add support for ATCGPIO100
- GPIO controller
-Message-ID: <179674929502.957158.11770852563960024238.robh@kernel.org>
-References: <20261202004636.1969718-1-cl634@andestech.com>
- <20261202004636.1969718-2-cl634@andestech.com>
+To: Debjit Ghosh <dghosh@juniper.net>
+Cc: rdunlap@infradead.org, devicetree@vger.kernel.org, conor+dt@kernel.org,
+	linux@roeck-us.net, linux-hwmon@vger.kernel.org,
+	debjit.ghosh@hpe.com, linux-doc@vger.kernel.org, corbet@lwn.net,
+	krzk+dt@kernel.org, skhan@linuxfoundation.org
+Subject: Re: [PATCH v3 3/3] dt-bindings: trivial-devices: add maxim,max20754
+ compatible
+Message-ID: <179674932710.958054.14533641359789758638.robh@kernel.org>
+References: <20261202012744.2802478-1-dghosh@juniper.net>
+ <20261202012744.2802478-4-dghosh@juniper.net>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,28 +62,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202004636.1969718-2-cl634@andestech.com>
+In-Reply-To: <20261202012744.2802478-4-dghosh@juniper.net>
 
 
-On Wed, 02 Dec 2026 08:46:34 +0800, CL Wang wrote:
-> Document devicetree bindings for the Andes ATCGPIO100 GPIO controller.
+On Tue, 01 Dec 2026 17:27:44 -0800, Debjit Ghosh wrote:
+> From: Debjit Ghosh <debjit.ghosh@hpe.com>
 > 
-> ATCGPIO100 is the IP name, which is embedded in AndesCore-based
-> platforms such as AE350.
+> Add maxim,max20754 compatible to documentation.
 > 
-> Signed-off-by: CL Wang <cl634@andestech.com>
+> Signed-off-by: Debjit Ghosh <debjit.ghosh@hpe.com>
 > ---
+> Changes in v3:
+> - no changes to this patch
 > Changes in v2:
->   - Dropped "andestech,qilai-gpio" from compatible property.
->   - Dropped property ngpios.
->   - Made "pclk, extclk, interrupts, interrupt-controller and
->     #interrupt-cells" required.
+> - changed subject to reflect trivial-devices instead of hwmon patch
 > 
-> ---
->  .../bindings/gpio/andestech,ae350-gpio.yaml   | 80 +++++++++++++++++++
->  1 file changed, 80 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/gpio/andestech,ae350-gpio.yaml
+>  Documentation/devicetree/bindings/trivial-devices.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
