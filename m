@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796765325;
-	b=ooHifKB/96D+gD+0mdiUaLyc/GhOw8Sdx9D43hDvmyPK84fuqbj9aEOz5ZPZPyEe2qEz
-	 6QodWir3G1HF4t6JoyyTfy+XTNlSxYuYmxtTV8yHbvKkbBVsEQwJPHDLkCzybllcgfV+U
-	 Dod5yvHWkyvkx7ZJiN2lrO6zXj0X0ezYQFSzfU++wxjHzpL3LZ61DIt5uJw1bGn6q5nT/
-	 BY1QHtjYI9N5HqfPfXQtp572ttgQkZS71PI1obOSmV0F4j8xHEUocOUSh6HU0Kl759xu0
-	 V77CitFnc7CA4m2KPhuKp2B8X75Aid7mg+IRRKrVSQ73AF9c6W6Lb60CLQesMICMK2w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765325;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=sngdQphpNJIYyRvuNrRFuc8zklR1/PJzhskjcQ9jDYE=;
-	b=bgWCk+63qcTx2l9Eh8o5/ipA8lov7iEG/GcWdUj1344kVFNZ8vZFTt1NGoY6NnlpD0MC
-	 UaeOpla0dPOC+x3LjLT49qoZ5f07o+9bmTmiV6140uQY8b5/erbFx7aDNKaSPm/ZEwtwP
-	 4rEfZwleQF9UiJ83xGDECd3awKeZC06CYoZd0UmCJCS8pklv5IKeC/JD6KfmtvO6cOYOk
-	 P6gemcmV/Ib50D7kInFWJSi52jlpYWcX6nCD8dFXocDJwwudSJMOSFgPi/fgAT7110RA9
-	 aBYD0bOPPCwI8S8DhuvEaJ8Ee7cty9KI6tUP2Okdkgt8u03lBxvxu7DLXWuMtgeTIsw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tg7BjF0M;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796765636;
+	b=LqFSBajZzRmCsTQyPfDhHTtY22cWHaaSYx6MuTvVo8+/jIV+sGwX9qndY6P+CJE3r7td
+	 1hfb5UK8RR5m4fZHvj5JaTBb8bSq01l3jMDhU7AFA8JXlEzuFxF9EKU9slcl9NiYep6Vw
+	 Zj9oP0QcpPQlXDybt3osYCNcN7X1HiIhHfaqgCCZmkPT8Ce0riQk7HxiY6FTWnp3uwLq5
+	 rjKQOL0k9rCOBAJaLWmXO05QKdWRDGdQCylsg3WY/hIOso4wT+bYzrdpDelYcVQhgETwo
+	 eKW5gOgQvsDCwr4qJMavwiI6lpf3KkAa7BCVrQtJM9Bdpk6uXdPzzceW3TmJCFUI36Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765636;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=UhqJ43Fn0V9a8gmaeUoDVw71xHtudRDHJRbkwvHYPsw=;
+	b=jQqTEdcToMQyaM6quGm9f/iH1yoE4cU41cgrdy7RAe14d9m2xBXkvnmRQBp6QsDzlwMH
+	 IMeoDv94I2z5h/Nl5vFl2fr7wCyZ8a45aA6aRP0TU6N/H0vNTlI4rZnfQlEmRGP+J1HWC
+	 1ZxsQafP7Eyac66jPWQKU9a97Qvi+IZe2zNgDWNOH8Il2PJRovsi2MDaAdnPSoHFf40sa
+	 EZ0NBGa/ki6Uy8og4dThDVmqGilGe1VveiNy6OqDddz+CR2n3P2vbLeuuL68F/OluXXIj
+	 uClBWkmeE6uKVVYjEsNmwe+3AVdryYEudauGlfcCbN8N7ncnSypL0Xe0MrrrlUpMCdA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Llyzvddm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A3A606A33A
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 21:28:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7A3A606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA151606A688
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 21:33:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tg7BjF0M
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c516a574bffso13735966b.3
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 13:28:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796765323; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MmBQX1HEEoyFXeKAHNyMlYmGJh5AjeJqynaU3K3qe9MiIK5b9wKH+wEVeQ9Mo9y0qP
-         dO2P/KlqCwVK+aB3UTS0CFZ6HvbQIK/PpI+MXJ4UuXEsosrDbLbSeV4Ur26Y+4u9nqSY
-         Q5ixm/T1yf+4ach1Pay7JbFl2W8WLVdvZl9p9vHTDzXzJVsABgklFIH9N7O9jyLvTAPP
-         mqf7ap+E6xPri6fyeTxTmVRc2neI5DAlJCnqNKTRjxVf1W1nCRU/6DbFQ7WnAhJDYnuw
-         rvM2Hw/hpi00pnPDvVorUFnuWnolqs+B6ikLOfJeI+VQ2XEezEB//podzG6Sw2W2FKSn
-         c9vQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:from
-         :mime-version:dkim-signature;
-        bh=sngdQphpNJIYyRvuNrRFuc8zklR1/PJzhskjcQ9jDYE=;
-        fh=tTPRcVYIdKPeXdst900x2J7x/baQr6FctW1UJcsuqO0=;
-        b=H8QemBEGA5i/yYpG2VKj+Vma4JxC7HvPvR98D6ofLbtZAaL6KeAulsIA5zUD5Uh0Dk
-         6E6yDgabcn6KBCrLa8hjYSsYtUmEZpLBG3PQSMwfyP91xXUYYK6kAlTsKk17yExl3RsE
-         fcwdV+0HTmo2LWECGfMBgTgL8X5FC5aFrQm3NiNA+s582EWUk9yxL+XMVp9tUQX7h4uE
-         lNyF5+0rQ0RoO/RlHnEs44P3Nnd/N+VzMXto1VuBtpQVOYv5rSo69PBHOl7mumAylIop
-         dlK+7bnyKqyUhgQn53jplk8pa2aswnTLTQB5PtwQttn+03jYOF8uiMIpk3SGEiFWV3/u
-         F2NQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796765323; x=1797370123; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sngdQphpNJIYyRvuNrRFuc8zklR1/PJzhskjcQ9jDYE=;
-        b=Tg7BjF0MpkiE5gHkYBt9dpBAEhyLJ5KnrYN5ir72chQhjPaftgtVnDquGeiEkJqqCs
-         0Gn9BnL5QXRzNedsQjXB00O29Ms6Elu/muMB3cBQmK8bT/9FWStn/AwA2s+mDIEcKrEI
-         ANa4zPmnY4dND6Ub5jn+51OXCijT9IYjbrtqW11QahVdUrUU3JRKW5Jr9zvZ0v88kZHM
-         2S+tVJU9G7ft1kUeLtg944DoNFS7DsLUyz7KJRPRyjDn9+4u2quh6BdeO7JGKf/N/mwY
-         F9gYHXarEINHhbPMSPsMe2gZRter1XfHAkWjxL2MzWEikhUqmJwJ5QsAJvY98U+xV0pM
-         tefw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796765323; x=1797370123;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sngdQphpNJIYyRvuNrRFuc8zklR1/PJzhskjcQ9jDYE=;
-        b=Y7G+TwpP3vgaiMDQGoRsRwN2MzaHmU9N9IoxgYR1JHhMTnZArglxWYuP2wAVnd9GSQ
-         t+Ik0pQMc/QymUjWZTQiE9NZraZER0eWBDwmtHru30/FwHAlve0GbjaO7Qe9BHgR9EUb
-         uZUOwLjDdIj2lhPiaaV8UkuIWFMvTpIp/R4IPUgXLhA5q1IvgP2/ejwuoh8EBg+IU747
-         X4PHSVfBzOyqqoJljYdz7o5Sm7ChNFSGw17TaK1ec8L0AnDeqD4gjJwxU/xFZVnK4OR5
-         lzQZ3bUEtTFHXnD5MrUubXoVyWHO5frulSK7z9637pcgwa1QKmE0kizKJ72LgH9ecwIp
-         Xheg==
-X-Forwarded-Encrypted: i=1; AL+hErFG+PK7Q3S/WVIt4/A8ZDbI6mJqWHWw+u8M6CmaBkBYU7V/hTIvzpCU+0WK2iwIeWIwROWfXK0CY30y@vger.kernel.org
-X-Gm-Message-State: APuU4Z+buL2Z09yLG2L2Vvo32NAsigLjUw/B5nvNAi1dKBuXcjsDvs2v
-	MQ790X/sUQt+c8zk7XA5SC5h18EM3MHM13lFyRcCSW5wiw+UHjzz+eEjC1H7VJLJjuUlrOwAXdy
-	SVgtWPtpZ40ydJ4BZRrflQvwzA2qzAmQ=
-X-Gm-Gg: AZFdTZeDdOeNh5/fTq9cuKu4CUVYxoqRaoT+Cr4yPv/oYwlm1mqwU0YKDQoKkxg5rJ0
-	ff+AL9bfiw/PTix3MNVMBjxoSfV+OTS7DBcP0iETmeqOLXrY5zpRT3YyHX9KllXrUnJTdQPdqaE
-	LyuWzN7Meu4Orvv7gNBP1TtlUgAMgOOeMPuL/W1CEHv3tQdLRuZasod38ywVq1NcW0NxPNK9BPG
-	4z+oAUCj+9lzW//pv50wMOrYkyQlbhTnbjjS/qTyoFkypaAsx8aNfxYhZSr36FmHCqYBbwYhDsN
-	X+VgV4IPDK2krFZLM5elPKAI7nS/bqmas2l9TpcKP+r6REh0mQpH9juzW/GZGcUiiuBuP+XvQUI
-	Fz3MJmDHkIB+RB6eVYpoaE6g6GtYu/FRib9T8EGH3QTJHPdNB3YKp4kRtRA==
-X-Received: by 2002:a17:906:d54f:b0:c53:c75d:762f with SMTP id
- a640c23a62f3a-c55966f0823mr49311966b.43.1796765322958; Tue, 08 Dec 2026
- 13:28:42 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 8 Dec 2026 13:28:40 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Llyzvddm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CD7F1F00A06;
+	Tue,  8 Dec 2026 21:33:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796765636;
+	bh=UhqJ43Fn0V9a8gmaeUoDVw71xHtudRDHJRbkwvHYPsw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LlyzvddmvpZDukwUU+1nWIQKXiO9IPc9vq0Z2Y5uSe1GFA54kcsYsi/xE3rfXqaQa
+	 BWOBgfzKX96IOEJCNCN05Kj8LTBaU8J/R+w/bFcAsXR1iolt0oUwKwZh4EBVjYytY0
+	 vxIPcRIi+eji9qCKoozdhPAAEBYJ1xV4ZHveSq19azPh5qshrAkloQpeHM1p9SsZlG
+	 /ostj+fGjT5fW4bFtdmpGfvey/1t2KlXG8qCzXGMB09AExkR4gywRzRbBnxB49Ox3y
+	 OAK2/PhJVBM05N3DX2ibq3QjAoqAUh3ffFOlL1iFcUnbV7XTtI+uMY+OTg307g/F9i
+	 SYvi8jfFWm6vA==
+Message-ID: <sashiko-outbox-257518@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 15/27] media: mali-vpu: add LSID hardware support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261208175752.2626037-16-charvi.mehta@arm.com>
+References: <20261208175752.2626037-1-charvi.mehta@arm.com>
+ <20261208175752.2626037-16-charvi.mehta@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,84 +60,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: geocausa@gmail.com
-In-Reply-To: <101a2b35-5bcf-48c3-b862-6cd703c67d76@oss.qualcomm.com>
-References: <20261017040529.3832120-1-anusha.nandi@oss.qualcomm.com>
- <20261017104853.148839-1-geocausa@gmail.com> <101a2b35-5bcf-48c3-b862-6cd703c67d76@oss.qualcomm.com>
-Date: Tue, 8 Dec 2026 13:28:40 -0800
-X-Gm-Features: Aa3M54oHd67J5rvSW47qCYoS9wZDgceqTi6id0eLmWC4alCjjNQd9mWBK9MghnM
-Message-ID: <CA+7HbhLVV6J4nyU=uLAXG3H_OC_3n4Q4sXvZnqmDk=Cd_J7dhw@mail.gmail.com>
-Subject: Re: [PATCH] media: qcom: camss: configure C-PHY in the new csiphy_stream_on()
-To: anusha.nandi@oss.qualcomm.com
-Cc: david@ixit.cz, andersson@kernel.org, konradybcio@kernel.org, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, bod@kernel.org, 
-	vladimir.zapolskiy@linaro.org, loic.poulain@oss.qualcomm.com, 
-	mchehab@kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, gjorgji.rosikopulos@oss.qualcomm.com, 
-	jigarkumar.zala@oss.qualcomm.com, hariram.purushothaman@oss.qualcomm.com, 
-	akapatra@quicinc.com, bryan.odonoghue@linaro.org, linux-media@vger.kernel.org, 
-	krzysztof.kozlowski@oss.qualcomm.com, daniel@quora.org, 
-	konrad.dybcio@oss.qualcomm.com, alex.vinarskis@gmail.com
-Content-Type: text/plain; charset="UTF-8"
+Date: Tue, 08 Dec 2026 21:33:56 +0000
 
-Hi Anusha,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] media: mali-vpu: 10 us hrtimer poll for 10 s in
+  mali_vpu_lsid_terminate()
+--
 
-Thanks for taking a look at the C-PHY fixes in October. Is there a
-current revision of the series you'd like me to test on the Snapdragon
-Surface Pro 11 (X1E80100)?
+commit d173c04a96965fbca2d845f0a102738be7b214b0
+Author: Charvi Mehta <charvi.mehta@arm.com>
 
-In my earlier tests the front IMX681 captured 3844x2640 RAW10 once
-CSID-680 selected C-PHY, and the rear OV13858 still captured over
-D-PHY. I also verified that the 1.2 GHz V4L2 link frequency corresponds
-to 2.4 Gsym/s on this sensor. The Windows sensor configuration and
-live register trace agreed on that rate, and capture worked with
-those values on Linux.
+media: mali-vpu: add LSID hardware support
 
-If you point me at the revision and its base, I can retest the front
-camera and check that rear capture still works.
+This commit adds low-level hardware support for managing Mali VPU local
+session IDs (LSIDs), including per-LSID and job queue register
+definitions and helpers to map, unmap, schedule, flush, and terminate
+sessions.
 
-Thanks,
-George
+> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.c b/driver=
+s/media/platform/arm/mali-vpu/mali-vpu-lsid.c
+> new file mode 100644
+> index 0000000000000..2bf7ab2ee30a1
+> --- /dev/null
+> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.c
+> @@ -0,0 +1,275 @@
 
-On Thu, 22 Oct 2026 17:52:53 -0700, Anusha Arun Nandi
-<anusha.nandi@oss.qualcomm.com> wrote:
-> Hi George,
->
-> Thank you for bringing this up. This will be rectified in the next series.
-> Overlooked this.
->
-> Regards,
-> Anusha
->
-> On 10/17/2026 3:48 AM, George Neacsu wrote:
-> > Hi Anusha,
-> >
-> > One units issue showed up while testing this on X1E80100.
-> >
-> > camss_get_link_freq(..., cphy=true) returns the V4L2 C-PHY link
-> > frequency. The media documentation defines link frequency as the bus
-> > frequency, explicitly not the symbol rate; its C-PHY pixel-rate formula
-> > also has the factor of two that makes the C-PHY symbol rate twice the
-> > V4L2 link frequency.
-> >
-> > For the SP11 IMX681, the exact Windows/QTI sensor mode programs PLL2
-> > for a 2.400 Gsym/s C-PHY rate (19.2 MHz * 375 / 3). The same 68-write
-> > mode programming was also observed live under KD on this machine.
-> > camss_get_link_freq() returns the corresponding 1.200 GHz V4L2 link
-> > frequency.
-> >
-> > phy_mipi_cphy_get_default_config_for_hsclk() takes the high-speed symbol
-> > rate, so passing link_freq directly here fills hs_clk_rate with
-> > 1.2 Gsym/s rather than 2.4 Gsym/s. I think this wants:
-> >
-> >     phy_mipi_cphy_get_default_config_for_hsclk((u64)link_freq * 2,
-> >                                                 num_lanes, cphy_cfg);
-> >
-> > I instrumented that path on X1E and get link=1200000000 Hz and
-> > symbol=2400000000 sym/s. Capture succeeds with those values.
-> >
-> > The qcom provider then needs to keep those units distinct too; I have a
-> > separate comment on that patch.
-> >
-> > Thanks,
-> > George
+[ ... ]
+
+> +#define MALI_VPU_TERMINATE_READ_TIMEOUT_US  10000000
+> +#define MALI_VPU_TERMINATE_POLL_INTERVAL_US 10
+
+[ ... ]
+
+> +int mali_vpu_lsid_terminate(struct mali_vpu_lsid *lsid)
+> +{
+> +	struct mali_vpu_dev *vpu_dev =3D lsid->vpu_dev;
+> +	u32 val;
+> +
+> +	mali_vpu_write_lsid(vpu_dev, lsid->id, MALI_VPU_REG_LSID_TERMINATE, 1);
+> +
+> +	return read_poll_timeout(mali_vpu_read_lsid, val, val =3D=3D 0,
+> +				MALI_VPU_TERMINATE_POLL_INTERVAL_US,
+> +				MALI_VPU_TERMINATE_READ_TIMEOUT_US, false,
+> +				vpu_dev, lsid->id,
+> +				MALI_VPU_REG_LSID_TERMINATE);
+> +}
+
+[Severity: Low]
+Is a 10 us polling interval too aggressive for a 10 second timeout in
+mali_vpu_lsid_terminate()?
+
+read_poll_timeout() translates sleep_us =3D 10 into usleep_range(3, 10) on
+each iteration, which is at the threshold where hrtimer overhead is
+excessive (as noted for fsleep() in include/linux/delay.h).
+
+When termination does not clear on the first read, such as during a slow
+hardware drain or a hang timeout, this generates 100,000 to 333,333
+hrtimer wakeups per second (over a million across 10 seconds), burning
+CPU and timer interrupts.
+
+Because sleep_before_read is false, a coarser interval (for example,
+100 us to 1 ms) still completes without sleeping on the fast path while
+avoiding the wakeup storm on slow or hung terminations.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
+037-1-charvi.mehta@arm.com?part=3D15
