@@ -1,87 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.133
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796709670;
-	b=0lLJ81jvkYxQ1q9G+oG5nHCQHB/ftEF5SlHUxqtUF3PT4yLe+tbN6bmreF505onTWtW6
-	 IfpC6rX86BcTzVUn9zRIR+D0KV6nmZLuuuDmvVH8nJlEqnwzVD7nN6Povswy74L1Cx4zO
-	 YDkMvY1Wh2W1OL7uL0fa+7jtISbIkfamjJiLz8PklLbTeQQwK2bwUV2MMlHghf9qa7KYj
-	 8TgfyLtVLSB1j5iAgL9pu4xWyASC/aP/Ws7HNfAldfc9VJaLeHl/RqMFpA5SDWe7cHowG
-	 AYNG5uMsQ2Q/6n27hWOqvjADen31G8Q96Ohe+QsluawhG73kG8vIwFGXmRyHUaD6WjA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796709670;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:Content-Type:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=R/DtwLGRgqtGfSkHKspC9FnPo0URCjmhOCndkM0j4mA=;
-	b=bESkji+wpf1Nk/p/07tCSOavsf/PJyRl28tZ9MMWS3xEOVPcwU9mUDyr9KZQV7FKOUGN
-	 svukWmQEckv5aTPrqvh1qo4YD4X8GoKIKxIojM3TZA38xvfLOL19YngrelzszT7TdPyVK
-	 lkWJp3Cg/Aj8nfjpLJy4vfNttvB1HlAGLZ9I8K90gdBE8zHhmP0hnbeymKaJyFGXG2gae
-	 EyG93yrCHpWGHgkIRmbpnAnGL2WJU8Mq7DMSwH76isIN/6OzkFnWj3aStrMaU0XcnSGU4
-	 jHz/5prmsQEGMgde91lNyPeol7A5AmUUk07c+LyHuzFkww6+mk1rt4EmW7TApqEg0pQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.133
-Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2133.outbound.protection.partner.outlook.cn [139.219.17.133])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796709816;
+	b=apDN8uvwcR9hai14XgSvOz173050oYFbQv+mM/ONstz9bes8ZJvWV/gAEJRT/WiSC+Jh
+	 70BrKMo1pPTDgW/R25RJLt58hNSeyKPnIG5A0PkTmGiD6+bqN/kLOIKFF3YZbXCyfND3W
+	 R+swg+sTb0ZvorOCzTEa0Z82+bFt11WoTurHGeVNMepp0QfC464NNhda+PaL6guWpXluN
+	 4eikUAPH8LriA0kSz+/66eWOvS98s/kdcPnNE2UjS3KBdHInV6oulULCezmckQIuRvcYg
+	 fvp+soz2iCU+uM+d8K+TZSqSHj2nUTTA/7p3ZyqueBYoDczSjBsvU6Ns4LQQ2LNE4+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796709816;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=cyEPzjRkRqZNuK8cY8GKJH3BnR18uWQlXy/eJ7sX2yo=;
+	b=SzTNerHDwnE9DZHb4VCEFN5PqnOZrIm9bWY9SD08st7/93jZdj1kvSYTZ3SWS4njCkuJ
+	 YjVSv+kNq2fXciek3MGsLwm1O1H9kmWRBySjtUOS/CiGYOdjuGhCe9ra+nS8mz7x/K0zL
+	 MF1qOk49ATuZMBqfs45Jz0AKQrXUo2E0u5cloK71PsVAKf85PYiAlGh65iDvuu9sKWyr9
+	 4MDuvFEfPPh44woeS9yeDHloJCfZ5pwmm0hVNduyQyqgXdaSTdpx7Hp4LadMfV7VHRLob
+	 AD+3Xq/gpa6HcmeQmoSee2iWmYw0mrkYF0DcQ5Eb1TAHSdrIhIqm8l5LYREPDopUiJA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Xz8VzBK+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=URO17UwO;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5663606A336;
-	Tue,  8 Dec 2026 06:01:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5663606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=AKSWuXumWBjJprZzApSol5S/2Y7aJ+SgKMLW8n/VRtWmumL+BY3LB0ueDl4vrQpfWNXFCDu1WIloprsJjUD/6M/8vo413JojWee0PX1l7c4KTOmgGxfZmPWN30jmWuhix9Yrj6YoUOCd2u6kHORzmM4f8/R716SuggxyESZ8tc+3FF7ZcSmYTNk3woaWnyeMI0OUHCYwgxsJ1rnOowe3m4OW9rC4ZdtZ1cG0/vaMnZS/BiHr0OWmYwkjWTFzHuYWldTX5m9utDGlLklTtDqOEz/TyxVNawmEmknvhABvP1RkgbJwTSpnYSpeKybQwDhednWlI6KJufgGplr5fNmbvg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=R/DtwLGRgqtGfSkHKspC9FnPo0URCjmhOCndkM0j4mA=;
- b=i22u64VtOG7thva4mjUf77Dqkt7gSikpqoAaMUJ4juK1QsoD1QZqEsxY/VVu2QG7kGbj6kLDtdxcV0YV5g4s5DBVWz2j+jOU6xwgRT9fS3Fh5FnjwG9eGsw3TVpNVIKD5PeHyRDSLoSfcVb7ixvCa8eUQ6SYdpvxWdxFgCurmAg1YssbRbCVkyAW19oDOzgDwYETei9dfUiHOa82VfCpkjgaO503TiX22HSYduWgzCvNdtb7UqpewmyU8T0njXbonQRiIOr5XJrYR7JXz3nvhG3qegvmgR8Fi/o10jzgxH0+MDSoPIssrkBLtSWk9Ma1CSu5YTrSbWHfdA02otJ/Lg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:e::7) by ZQ0PR01MB1286.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:1b::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.19; Tue, 8 Dec
- 2026 06:00:56 +0000
-Received: from ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
- ([fe80::d777:e23a:d111:5fa1]) by
- ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn ([fe80::d777:e23a:d111:5fa1%4])
- with mapi id 15.21.0688.013; Tue, 8 Dec 2026 06:00:56 +0000
-From: Minda Chen <minda.chen@starfivetech.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Rob Herring <robh+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor@kernel.org>,
-	linux-usb@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Minda Chen <minda.chen@starfivetech.com>
-Subject: [PATCH v4 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add adapter register region
-Date: Tue,  8 Dec 2026 14:00:46 +0800
-Message-Id: <20261208060048.53286-2-minda.chen@starfivetech.com>
-X-Mailer: git-send-email 2.17.1
-In-Reply-To: <20261208060048.53286-1-minda.chen@starfivetech.com>
-References: <20261208060048.53286-1-minda.chen@starfivetech.com>
-Content-Type: text/plain
-X-ClientProxiedBy: ZQ0PR01CA0029.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:2::10) To ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:e::7)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80FCA606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 06:03:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80FCA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Xz8VzBK+;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=URO17UwO
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7NDRlX3223184
+	for <devicetree@vger.kernel.org>; Tue, 8 Dec 2026 06:03:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	cyEPzjRkRqZNuK8cY8GKJH3BnR18uWQlXy/eJ7sX2yo=; b=Xz8VzBK+3TZ00NEE
+	Xr5KjdUmDbXaYsC0Cpfr50aR9zZ4MJ4S46i6pJP0atF7Yjtpf8h8qlORcg9OoMuD
+	bwpi1p3+LquZccF6u4DV2EHy8kdNFco+/7o0fINfY+L9TyK0fVpV9ex806AcF8ru
+	FJZglci+h96mEMPzrrBZIPAiPGlz86lgR9brKa0GF/fP/E91124KFHdSHXuSAR3i
+	+8ycduImpx/OtBI+O4MBnyoJ58OSmrm+HVBqJwKlxyA0BhmwUKqYH4LbVsUmbqkD
+	shihq+ER5LUFn26sgXifWVOgTxo/np510UFWfSh9VWjpbVMuvzBagDMNLFnL+ZAZ
+	b1a5Rg==
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdtqsmg0m-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 06:03:34 +0000 (GMT)
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce1405fb451so1370249a12.3
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 22:03:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796709814; x=1797314614; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cyEPzjRkRqZNuK8cY8GKJH3BnR18uWQlXy/eJ7sX2yo=;
+        b=URO17UwO5Ji6s3SY2Xi7mJqvMUPYqQ1llSI3m5GEKFWdN0hYgbjbGAFGrds0fll2lS
+         zq9rI46CrsUzb4pBt58lMvsirjQQBlnQjfWB+3cuArkzF/m2PEceLBC0N7NwPWlN1Nl/
+         JVJ2OLLSYj1NQcljsGMOB/q0fSSxgTbIqlqbXGOjtReEuyWyx5YeTNsBfov/03PnF/c/
+         rovIZJ6q9dFEty6Zes4e9TK2R3SvfUcvqTzQQDr0B6TSYG+pfC4IdA1JU/d1UgyZJT7q
+         4TU6+RjZ80os0pL/2cmkTGSJ4TM9v3KWQQ9h+hQlVEuES9ee8T/QA9jyfQGSaIGUdX69
+         WYzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796709814; x=1797314614;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cyEPzjRkRqZNuK8cY8GKJH3BnR18uWQlXy/eJ7sX2yo=;
+        b=N5Sk1chUbiiYdDYxSOHVNadOcPBDBX4DrV7hdCkbdpo/m3aqePpxYFAyJA5TR+VwcF
+         qIlX3hH4KFeenFAFsIsQts/WX78UZ1DMYGzgQiY5cP4NJMkZwBwyc+6HuoJbWhfdUWcl
+         mS+8CWuokZli+3NxNF9r1UAEQl7BSuR0Dbqi+sRFpnObCNxrcK2mwJ7GGcnPXRLbs0WN
+         dMer43DoZ/IPdmzqXSOGthd1RVQX28zurNmRIpHd70XD2fz7jNkdgB5zvWCxhKGwZxzW
+         eCfl0cnn39l0itVOr0tp1B3+8w1Ay+HtVw1mje7gnT7PVK9g2eDExlXkWZ8rxGJzLLkN
+         6Etw==
+X-Forwarded-Encrypted: i=1; AL+hErFhFpxYi62naI0fM6HgVwJHYhzoi+etA1QRM6jRlp7xywwQydvTfJJJ4DI7ZJn7MKTQOrI3Bvx2eIr4@vger.kernel.org
+X-Gm-Message-State: APuU4Z/nVklG2unBN2Bv8n9lOj3E3wfSvxhgUBWj2V8GHWEIjik3duuc
+	O/msIrSqzs7OWlmv4GTkAZ/DWAMVNJGU0HGj3DFN867uuP1lMyNO9ov0pl85iCN5Yy+dhAsutW1
+	MVCbX9kd075Uof1HikSdM2DfnmO23uLBLFDm9oRUfpArhG7sCmxZR2mXqVsCx892u
+X-Gm-Gg: AZFdTZd85T2TMZAVPCsh1MiCKMyDb3t0iq5MlMOx3SdWOocySTd5C6IBIelnXu6g3jp
+	pqX/7aZ8i6J12T8ZMH4sOPxydbyxWoG2dBhLtWpyZPbVRaG84YKWQC6x8cZBvkYkZmRE5Z2PQEs
+	PAFrqoeDcJ+kg+1bRnvkjaNdvl/kO0Nm3LDICOO5C6W9vJDH7Xdfja+Tiy6YicfB4wAsEfF2Rnb
+	UAjJpDkLYzxtusiDRHgnQWCah7TMFGpV8NMX3zw3bUyAU8zRSOnUlGCIZ85ILyIGI/EkScvKgB0
+	L12ym8MI22ikNJm3hmZzR/xuJc/dXuiSXWj/0Rh4Lk4sdjpImTcS/Wmy4PX0FIhB1GGbqujHMOr
+	kx7QJ8BO5vbj+W724hcfsyaIKv89eHpKAuJgqE6HLF7NK/sXEJCC382J80z+/x+Idr2sSLEsw81
+	5QjiXNiKKRILN4JXUEZNlLlJXS/VR7Zq0M0Q==
+X-Received: by 2002:a05:6a21:6111:b0:3e2:aaf9:3a17 with SMTP id adf61e73a8af0-4156173ffc5mr12376495637.25.1796709813811;
+        Mon, 07 Dec 2026 22:03:33 -0800 (PST)
+X-Received: by 2002:a05:6a21:6111:b0:3e2:aaf9:3a17 with SMTP id adf61e73a8af0-4156173ffc5mr12376470637.25.1796709813345;
+        Mon, 07 Dec 2026 22:03:33 -0800 (PST)
+Received: from [10.133.33.74] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1235643e6sm6432647a12.5.2026.12.07.22.03.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 22:03:32 -0800 (PST)
+Message-ID: <911c4c79-2b93-4a1e-85cc-ff2a6dc558bf@oss.qualcomm.com>
+Date: Tue, 8 Dec 2026 14:03:20 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,125 +116,241 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZQ0PR01MB1111:EE_|ZQ0PR01MB1286:EE_
-X-MS-Office365-Filtering-Correlation-Id: 744202c7-eb20-4d6f-2872-08df54f0a034
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|52116014|22082099003|18002099003|38350700014|10067099003|56012099006|261028144727099003|261026121527099003|261102123227099003|261021121427099003|261021123027099003|261102130727099003|261026140227099003|261022105027099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	LmSKiX3Wjna8uwGdXq2niOsOoPqs2iEIboMepbgJtX8WV0Ss/XW6+XLbahPitPcS5m5nnh5M3TGYnBpMqG1TX29m/q4psbvOTZJogfXRWelsSvoyis5RANDChhI8+q0bB4Q2borUVf1vtZIgpYSOQtHBS8ztH8HTH8eRqznsVX468DiRdc2k+iW2BaR7KzQUeIUAoSQgLHHIWONctguncy0IEnmwGJLOuGO3ZRU9UcWkwB47q7Al68lu6oABsweZQRh0And8yll5rjIE7q5ATXFmPMrrTcNIoG3GSKT5HJoroHhLAaQf3QPiYp0xm2tS1Uqi2M32h62wjUgW9psPpWf8ELGPBTzHTHzcoX8b5pgxbEJgkzB0hXb1GP1GgcF9ahiDatvkrQ2O//VCtGIWOZ4Di112j+liIcHq0DBMDm1IakEIUVIoyg9cgJpoIQ6d+Rw1/w8WVvBesF6GpI2hk494Cp3FiBpy0As6t/Z/85K9v53Xw5e8NR8mq+QG9pgIuf2r6vcmJIjDCo6Uo9n1IAaZ+lqRuwBVMe2TrE8EBUx4yCzVJ/joZt9tfL3Ud7ly
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(52116014)(22082099003)(18002099003)(38350700014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261102123227099003)(261021121427099003)(261021123027099003)(261102130727099003)(261026140227099003)(261022105027099003)(261009223027099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?CWZIdclOZyP9lqPqclx7SB5ajZotf4Ux1WgQsotR4RHuuYoRTOwGKA8yiB6m?=
- =?us-ascii?Q?rFt8ln/WCmh8qqZdI0Vcx995WDK4DDVfAb9t0pS1SENYT/Lwn/yB+n/ZELik?=
- =?us-ascii?Q?zsp+f+E8aLz9EkQvsBUwR59gWA3Di40a7j++uQoBQTniKi2LU8Byx9iguMtA?=
- =?us-ascii?Q?/B+heM+sFt1iC1vFTU1V+FupB8V8aKWyiqg1KrJNWFM/KjOkJQHYicy228N6?=
- =?us-ascii?Q?IcMSueFcKC97RqszGMQ+o6XjYYkNHKJJYh2pLhaVVE8dXFdlu1kRnYUcTtTf?=
- =?us-ascii?Q?ow2dzNLwQ8NW3uOGfgxeGXw3pHQSe4hD7DvyX25gikcTg/VtjDU/eJR6OJwe?=
- =?us-ascii?Q?Hf2r/J4e7yDLvoS22yvBZfxz3SoZr2nG7OrOkpEjkAa46Xx24VBT0HrAlvZJ?=
- =?us-ascii?Q?b6P9DWwsJYRrzSLaMYSuoQcz2VZAccQqHPmbwnHhSAx7f8woBPHNthaAUMma?=
- =?us-ascii?Q?htF56xHJnZXlBnIXZjxnP914uUvkox9URH2/4nN3ajuBJNiozj8gDFm77w8t?=
- =?us-ascii?Q?M90I5VAn/zgCHeJnAlQKcaFE84Oy6hUlmOHZdkiA6AMHd3A3UK3J/TTqEDp6?=
- =?us-ascii?Q?3+Sj+uy5XFXu/K6mPlB2D2QHhGxq6AKRAob77Il/Q2d7Wn3vWNDd8TutmZgH?=
- =?us-ascii?Q?L/oVGV+44bqGtKVbRYaCq4O1SlX17lrEyz1n8BlsbkXjiDJBpk480tXnlVAm?=
- =?us-ascii?Q?fBvpVWidKNiAS2QLfZbAkMcGWRXtD4lT5BhI9Q1jFe3a2kiOnjm1f5oukTpP?=
- =?us-ascii?Q?cD3qvnhB5Wzm+zAXUZuBLwMNWxgWhiRgFZbUTrGr3sejykKooQ4b0Brb9ZOJ?=
- =?us-ascii?Q?zFpgKa8QWg3PfkKRPZo/TzefIjM5tzuU8X7YYkSQ+knQK/xrziCnww6L18ng?=
- =?us-ascii?Q?RKYKNkzKZ2Y1B/XMJpW1sgpY8TcL2lTJq+3zhxCQE8uqwvaoaL3B84k5wDRj?=
- =?us-ascii?Q?acxuS8XGq5lbetDJeSKacTkjuPaT/ArZ6Qs0KPFKmemTLO7oOrXN+M94+X6u?=
- =?us-ascii?Q?/OmBvfXUbW1jnMejvZ1nPhyHcOfhH+Sw4vVhoqWEvbM/pxtYMajLbLICjABy?=
- =?us-ascii?Q?7WBkK1AuTJXhp3FHih43m0m2MTDAWcdhN15Pr7dESnfwQEz9bQskU3HkJw/V?=
- =?us-ascii?Q?n/qZFmzelERW51DUK5yleD+MjY81vchwesYEx/0I92a18TqgKZ4rcm0MjlhA?=
- =?us-ascii?Q?I4VaFEagHVkoc6ohwtmfIGyrJUhoc0k8x7GHnqaHedUXnVUd16Y/dxOu5MNb?=
- =?us-ascii?Q?6CZpimzJyXJCKn/dQR6wDUj4jhutYYaXpcVnwG07lP8lefgkm+VpfAS7bSgp?=
- =?us-ascii?Q?IqWQ97JBWGKUzZEsxwd253FKVoejlQ7VYI+dEV2XK+/5SnwdFAgrIr5JzNjc?=
- =?us-ascii?Q?yCUoCa1yuN59n+qd2NrA0ybj6DBZ6iIBowUAnzkTKrY4rI/RKZU8LFcoGm3e?=
- =?us-ascii?Q?6KueZ60ujAkbuxemowjiq8AKwSCtNO7v2zHrfxCIb5RoFvGLtqiN68vo2jo0?=
- =?us-ascii?Q?LTndNcaLMq/pJKNeIXPgcAZYGepKSTiu1SKxTBzR/qbMmfbvl2ABWc+N6oTH?=
- =?us-ascii?Q?pZ1KD7y1JhNiW7Oque7OUlRqrU22yEq65/aCGk7MYJblH17moyHtTh4n6HjD?=
- =?us-ascii?Q?7vrYsCxFFLW3fGprV3zhVQ+jUwJ4oMxT0fIjRr6fTIsVnPLbwWhxu+xD6oXm?=
- =?us-ascii?Q?4ouDLLtOEKisdG91Mh9vlxDLznu/i08eSVfn4EaZKutA99UoiBZBDgwBM0Ui?=
- =?us-ascii?Q?+3CW4hxxfqVzxululgOFPGRUiw76VZY=3D?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 744202c7-eb20-4d6f-2872-08df54f0a034
-X-MS-Exchange-CrossTenant-AuthSource: ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 06:00:56.7522
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yi1pKE5PmMYx/JcoEpbBDY2OTymgOKxYE4KGq5QbweyUcD7bPMnrT8/IbeockpPubZuUYBzE0cHUfz8rSuTqOCdIFmq9wfdEielNdslFirk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ0PR01MB1286
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/7] arm-mpam: Add basic device tree support for
+ resctrl
+To: James Morse <james.morse@arm.com>, Rob Herring <robh@kernel.org>,
+        Shanker Donthineni <sdonthineni@nvidia.com>,
+        Ben Horgan
+ <ben.horgan@arm.com>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Catalin Marinas
+ <catalin.marinas@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Reinette Chatre <reinette.chatre@intel.com>,
+        Fenghua Yu
+ <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>
+Cc: Andre Przywara <andre.przywara@arm.com>,
+        Drew Fustini
+ <fustini@kernel.org>,
+        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>,
+        Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
+        trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
+        ganapatrao.kulkarni@oss.qualcomm.com,
+        Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
+        Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
+        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+        devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>,
+        stable@vger.kernel.org, kernel test robot <lkp@intel.com>,
+        Jinjie Ruan <ruanjinjie@huawei.com>
+References: <20261109-mpam-resctrl-dt-knp-support-v5-0-150335a79381@oss.qualcomm.com>
+Content-Language: en-US
+From: Yin Li <yin.li@oss.qualcomm.com>
+In-Reply-To: <20261109-mpam-resctrl-dt-knp-support-v5-0-150335a79381@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyMiBTYWx0ZWRfXyVzEbM9iaCAL
+ XythEbWg0hfW+69Oe2CSMDXtlvxpGgtkOy/L2OhYGriD4kgKcJo0tl6+D32uzIfN2pQyyn/pJnb
+ 5ITcbRvFtEqA5jYBKkzEZxnRlHtaock=
+X-Authority-Analysis: v=2.4 cv=SJfXx+vH c=1 sm=1 tr=0 ts=6b179db6 cx=c_pps
+ a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8
+ a=Ikd4Dj_1AAAA:8 a=ag1SF4gXAAAA:8 a=QyXUC8HyAAAA:8 a=20KFwNOVAAAA:8
+ a=omOdbC7AAAAA:8 a=JfrnYn6hAAAA:8 a=pGLkceISAAAA:8 a=481S4MkAFhPkSz4oLCcA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=3WC7DwWrALyhR5TkjVHa:22
+ a=FO4_E8m0qiDe52t0p3_H:22 a=a-qgeE7W1pNrGK8U0ZQC:22 a=Yupwre4RP9_Eg_Bd0iYG:22
+ a=1CNFftbPRP8L7MoqJWF3:22
+X-Proofpoint-ORIG-GUID: FVLcn2oaVgWWr4zUzbWeH7pVKRxSiLBZ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyMiBTYWx0ZWRfX5Q6gG6F0xE4r
+ Sd8BrA7u7+PUkp2QSI3JjNpFqvAUhCV16IxBfZN7/DREZxdJGuNq4s+dNOY9gJtgoHeD4+V8Fju
+ RsbBmCz8U4oDbWRFHe6S/7Wmx3D0idIUHMAgols2/IPMBZJktI3rys+iKlXhglRRlTClli2kl9+
+ cZsU2wyeVa8hR9ciWcndO9VaEW1DBid/ypYes8XDzkzlbl/rmegJdS8ImKpByx5rIrtAVJGZKJA
+ iH6FE8RbYPqX3saywBcTzWn2KItO8h0Q4QMmExz8xOhxjvvDztmrz8rmN8nNLwsu5duZMA7O9Xv
+ KMc8wgbzlZBPLIWOoNLW4+kEhA3F/jannUJ+9dX9br3JIUkk8daGkTphc9OnZYkgKVroOxBWzVW
+ emzV7aNFbFSVBJmo2XaE+Ingi4krytym63H2pQcNVdfE2kHO0pOYzchQqeVy/4zishGue+SaVI0
+ x5mfLAFLO+6TVD1AlMg==
+X-Proofpoint-GUID: FVLcn2oaVgWWr4zUzbWeH7pVKRxSiLBZ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0
+ adultscore=0 malwarescore=0 lowpriorityscore=0 phishscore=0
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080022
 
-Besides the DRD controllers, the JHB100 BMC SoC has DWC3 device-only
-controllers which are not connected to a USB PHY. Each of them is
-connected through a PHY adapter to a port of an xHCI controller that
-is exported to the server host over PCIe. The adapter has its own
-register region that software has to program.
 
-Describe the adapter register region as an optional second "reg"
-entry and add "reg-names". The DRD controllers keep a single
-register region.
+Hi Rob, Ben,
 
-The adapter is only present on the device-only controllers, so
-restrict dr_mode to "peripheral" when the adapter region is described.
+Gentle reminder for this change.
+Please let us know if you have any concerns or need additional information.
 
-Signed-off-by: Minda Chen <minda.chen@starfivetech.com>
----
- .../bindings/usb/starfive,jhb100-dwc3.yaml    | 27 +++++++++++++++++--
- 1 file changed, 25 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
-index fbabe99e9d5c..d9c492271271 100644
---- a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
-+++ b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
-@@ -10,17 +10,40 @@ maintainers:
-   - Minda Chen <minda.chen@starfivetech.com>
- 
- description:
--  The USB DRD controller on JHB100 BMC SoC.
-+  The USB DRD controllers and the USB device-only controllers on the
-+  JHB100 BMC SoC. The device-only controllers are not connected to a USB
-+  PHY. Each one is connected through a PHY adapter to an xHCI port that
-+  is exported to the server host.
- 
- allOf:
-   - $ref: snps,dwc3-common.yaml#
-+  - if:
-+      required:
-+        - reg-names
-+      properties:
-+        reg-names:
-+          contains:
-+            const: adapter
-+    then:
-+      properties:
-+        dr_mode:
-+          const: peripheral
- 
- properties:
-   compatible:
-     const: starfive,jhb100-dwc3
- 
-   reg:
--    maxItems: 1
-+    minItems: 1
-+    items:
-+      - description: DWC3 core registers
-+      - description: DWC3 device controller PHY adapter registers
-+
-+  reg-names:
-+    minItems: 1
-+    items:
-+      - const: core
-+      - const: adapter
- 
-   interrupts:
-     maxItems: 1
+On 11/9/2026 6:05 PM, Yin Li wrote:
+> Arm Memory System Resource Partitioning and Monitoring (MPAM) with
+> resctrl requires device tree (DT) support before it can be enabled on
+> DT-based platforms. This series provides the foundational DT binding and
+> parsing support for MPAM.
+> 
+> The verification platform has been updated from Kaanapali to Nord.
+> 
+> The patches are based on earlier work by James Morse, Shanker Donthineni
+> and Rob Herring, with fixes and additions on top.
+> 
+> Standalone fixes to existing mainline code (placed first, independent
+> of the DT work):
+> - arm_mpam: fix the RIS index range check
+> - arm_mpam: fix the MSC MMIO window size (off-by-one)
+> 
+> Inherited (authorship preserved, with fixes noted in each patch):
+> - dt-bindings: MPAM MSC binding [1]
+> - cacheinfo: expose cache-id generation from a device_node [2]
+> - arm_mpam: device tree support for MSC probing [3]
+> - arm_mpam: memory controller MSC support on DT platforms [4]
+> 
+> [1] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=b38bed339681
+> [2] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=2af39084438c
+> [3] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=a6ab8b6c77cb
+> [4] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=c1be40782ace
+> 
+> The verification platform has been updated from Kaanapali to Nord. The
+> Nord DTS patch adds MSC nodes for the L2 caches as a local verification
+> example. The MSC register size is 0x2000, as the Nord platform implements
+> MPAM registers up to offset 0x1FFF (permitted when MPAMCFG_MBW_PBM is
+> not implemented).
+> 
+> Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
+> ---
+> Changes in v5:
+>    - Restore memory controller MSC support: a concrete platform user
+>      (DDR egress MSC) has been confirmed and verified on hardware.
+>    - Update binding: restore 'arm,mpam-memory-controller-msc' compatible
+>      and add a top-level memory controller MSC example.
+>    - Switch platform DTS from Kaanapali to Nord.
+>    - Rebase onto next-20261014.
+>    - Link to v4: https://patch.msgid.link/20261028-mpam-resctrl-dt-knp-support-v4-0-bdda1e445cba@oss.qualcomm.com
+> 
+> Changes in v4:
+>    - Reduce binding to minimal set covering only properties in current
+>      use: remove RIS child node support, memory controller support,
+>      arm,mpam-device, cpus and interrupt-names.
+>    - Drop memory controller MSC patch (no concrete platform user).
+>    - Drop RIS accessibility patch (no concrete platform user).
+>    - Update DNM Kaanapali DTS: fix node names, compatible, ranges/reg
+>      format; use 0x2000 register size reflecting platform implementation.
+>    - Rebase onto next-20261014.
+>    - Link to v3: https://patch.msgid.link/20261008-mpam-resctrl-dt-knp-support-v3-0-35196c2b43bf@oss.qualcomm.com
+> 
+> Changes since RFC v2:
+>    - Fold the binding schema/example fixes into the binding patch.
+>    - Fold the foundling MSC fix into the DT support patch; remove the
+>      unnecessary parent cache availability check from
+>      mpam_dt_create_foundling_msc() to keep it consistent with
+>      mpam_dt_count_msc().
+>    - Remove the #ifdef CONFIG_OF guard around the cache_of_calculate_id()
+>      prototype in cacheinfo.h.
+>    - Remove the [Yin Li:] annotation from the cacheinfo patch.
+>    - Rebase onto next-20260918.
+> 
+> Changes since RFC v1:
+>    - Fold fixes to inherited patches into their respective patches with
+>      [Yin Li: ...] annotations, as requested by Ben and Andre.
+>    - Move the RIS index range-check and MSC MMIO window size fixes to the
+>      front as standalone fixes with Fixes: tags.
+>    - MSC MMIO window size: genuine off-by-one fix; the ">" bounds checks
+>      include the access width and are kept as-is.
+>    - ris_idx: validate range after of_property_read_reg() and keep u8
+>      downstream, instead of widening the call chain to u64.
+>    - cache-id sentinel: keep ~0U notation, leave cacheinfo.c unchanged,
+>      replace unsigned long with u32.
+>    - Convert mpam_get_cpumask_from_cache_id() and the cache/component-id
+>      variables from unsigned long to u32.
+>    - Fold the device_node refcount fix (of_node_get()), reviewed by Andre
+>      Przywara in RFC v1, into the DT support and memory-controller MSC
+>      patches.
+>    - Drop the "clear mask on error" patch.
+> 
+> Previous versions:
+>    v4: https://lore.kernel.org/all/20261028-mpam-resctrl-dt-knp-support-v4-0-bdda1e445cba@oss.qualcomm.com/
+>    v3: https://lore.kernel.org/all/20261008-mpam-resctrl-dt-knp-support-v3-0-35196c2b43bf@oss.qualcomm.com/
+>    RFC v2: https://lore.kernel.org/all/20260914-mpam-resctrl-dt-knp-support-v2-0-bf6645bb2f65@oss.qualcomm.com/
+>    RFC v1: https://lore.kernel.org/all/20260811-mpam-resctrl-dt-knp-support-v1-0-ea6397bead59@oss.qualcomm.com/
+> 
+> To: James Morse <james.morse@arm.com>
+> To: Rob Herring <robh@kernel.org>
+> To: Shanker Donthineni <sdonthineni@nvidia.com>
+> To: Ben Horgan <ben.horgan@arm.com>
+> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+> To: Conor Dooley <conor+dt@kernel.org>
+> To: Catalin Marinas <catalin.marinas@arm.com>
+> To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+> To: "Rafael J. Wysocki" <rafael@kernel.org>
+> To: Danilo Krummrich <dakr@kernel.org>
+> To: Reinette Chatre <reinette.chatre@intel.com>
+> To: Fenghua Yu <fenghuay@nvidia.com>
+> To: Jonathan Cameron <jic23@kernel.org>
+> To: Bjorn Andersson <andersson@kernel.org>
+> To: Konrad Dybcio <konradybcio@kernel.org>
+> To: Gavin Shan <gshan@redhat.com>
+> Cc: Andre Przywara <andre.przywara@arm.com>
+> Cc: Drew Fustini <fustini@kernel.org>
+> Cc: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+> Cc: Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>
+> Cc: trilok.soni@oss.qualcomm.com
+> Cc: aiqun.yu@oss.qualcomm.com
+> Cc: ganapatrao.kulkarni@oss.qualcomm.com
+> Cc: Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>
+> Cc: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
+> Cc: linux-arm-kernel@lists.infradead.org
+> Cc: linux-arm-msm@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: driver-core@lists.linux.dev
+> Cc: devicetree@vger.kernel.org
+> Cc: Ping Li <leeonion.muyu@gmail.com>
+> 
+> ---
+> James Morse (2):
+>        cacheinfo: Expose the code to generate a cache-id from a device_node
+>        arm_mpam: Add device tree support for MSC probing
+> 
+> Rob Herring (1):
+>        dt-bindings: arm: Add MPAM MSC binding
+> 
+> Shanker Donthineni (1):
+>        arm_mpam: Add support for memory controller MSC on DT platforms
+> 
+> Yin Li (3):
+>        arm_mpam: Fix the RIS index range check in mpam_ris_create_locked
+>        arm_mpam: Fix MSC MMIO window size off-by-one with resource_size()
+>        arm64: dts: qcom: nord: Add MPAM MSC nodes for the L2 caches
+> 
+>   .../devicetree/bindings/arm/arm,mpam-msc.yaml      |  62 +++++
+>   arch/arm64/boot/dts/qcom/nord.dtsi                 |  72 ++++--
+>   drivers/base/cacheinfo.c                           |  17 +-
+>   drivers/resctrl/mpam_devices.c                     | 278 +++++++++++++++++++--
+>   drivers/resctrl/mpam_internal.h                    |   2 +-
+>   include/linux/cacheinfo.h                          |   1 +
+>   6 files changed, 389 insertions(+), 43 deletions(-)
+> ---
+> base-commit: ddfe51b0a0f5dc9e415cc2c8ad8db17532dd426b
+> change-id: 20260731-mpam-resctrl-dt-knp-support-c15dcc3a4a98
+> 
+> Best regards,
+> --
+> Yin Li <yin.li@oss.qualcomm.com>
+> 
+
 -- 
-2.17.1
+Thx and BRs,
+Yin
 
