@@ -1,77 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.19.12.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733333;
-	b=IjZ4Up2DxpVlq4R8yHux2AdRQLfJPJ+o4BfBnHtpnXt9HZvJ+yKUHpKZhv+7GPZRnNi7
-	 cqPaUPDBZprtg9u+Tuf20uFtDz4oLRxjiXb7N27lmrueLcJRTvGg9H9FSZWifE75LYgR0
-	 cECJeTbEamBr87uFNxUsyX15rDSRTV/XERMFldmTcwdy6Q46tOKwEvMwj9Lc+lQJ2LUjb
-	 J2l8GxdIdXgvPsKmplmjjNuiICGSGGTtB1TrvCbrk/h/o56quaKtdqpBgp6mN5M5m2Pmu
-	 b/gJM6xj9PIS/B616Xw4ARsAYgMEosBfvmVwCNELHNyG9GeoMA2nkhs/H5H35TS+oUQ==
+	t=1796733710;
+	b=0QUW6PcqfflLGGIMd1VMBwUgRUlb+zV0d7i9or4BCapMmrR0F+7S/HsfvKKEIvtAbzcf
+	 aS7mUfr76qv1BkXO8IBO9KMFslAi5ZTpALDhCIg+jX65f1mQjlOeLxSYEvS3cPLTPju9V
+	 wKa0aZNWQAtSv2SEFhdHvXiyvj8t2wW2oViVCeOB+AVhLz9UrVj+EMIUzuoZlOA5/QS5J
+	 0i6HV6DaoPzo0XkKzQfvDsfFybtHuOwuFrPnjFz1DxvVSAbx6gAa8yxH5GvMiDq5TI/I6
+	 iod/87WBKB+mBHiHGbDvzxmr0zMfeG6pLM59VEUWHlN3x14s/qYpiTE2kfrcUyGLAYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733333;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
-	 X-Source-Args:X-Source-Dir;
-	bh=d6Rhtw/S6ea/xRx3zJ/1+HhUf2RH/MfsH6hDmpDoBO8=;
-	b=AWEW/JNyc3tzXSXeJSouxi6eHBFJlzqqWFLtrcUcZ0yJVBognQyIgFVADcs40lW8mXP3
-	 vh++MVIdWICpGfhfAgF/MTqS31VYhcRFgJc2vCP+zpa+r+O0Qdp3EWeOlwG4TsDxbHY7B
-	 2fKZrfSywt4H4bKims1KFVa2rfl8pupsMIwnInq40FWwZTz6N2obn3NzwXKuxhObV2wZg
-	 jffxEdx1FkswlKUThLGaOT1bhSZyfEc1pLrQfsNrr/cNgUHmM/L/i4n33JDaZF+wL04ln
-	 1ZAEOf3JDbW/uNl0OkdC6PFzUcUtWIAzQB3UFxU5/TFIsntp9Zz6oYtwRwOUstC2/ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733710;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eC/Wu63LEHoOrR1rhl2nwv/hq7CZhKJUG+jufkpztU4=;
+	b=e2v5O8QBrSBXWhjLO2xOBcobMtONq824KHEcNr6FRiqV4LkcTAd+S4B9gvC8siTsVQ3e
+	 hgPVMOhYc9vKxk2+9DpJwI7e9SyrN/81UG5/IGbFICcBqhBwQzNvvWlwcfCJqnM6Zzn5V
+	 D/YrT22Fj+QTvp7MbX1tbP1Pr5bSKiu59bc7UII8MVsjVdgoqc3sI0dG1sZuxXYURRPnF
+	 Luf+T7GFYdF8AATs6pqMRYCvGHt9AUE4MLkqoWMIST8Sfj5EWqQvoiktjhi1SDT1ydHaY
+	 0/TWx2LO3V1qJIN3qsPI9elorJbh8OkRwacj93qvnLlMVdG3L6qoS+cDjVMMb7ysBDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=norik.com;
-	spf=pass smtp.mailfrom=norik.com;
-	dkim=pass header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=CTeWd48u;
-	arc=none smtp.remote-ip=46.19.12.180
-Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VfpCyZhc;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B1AD606A33B;
-	Tue,  8 Dec 2026 12:35:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B1AD606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=norik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=norik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41DFE606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 12:41:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41DFE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=CTeWd48u
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
-	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:
-	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=d6Rhtw/S6ea/xRx3zJ/1+HhUf2RH/MfsH6hDmpDoBO8=; b=CTeWd48unuwigeuh7I8YLfi8vM
-	LF+7X2ymQxVIiSXVQGfMieiqPyVNsMOe4ZCpoKPNJVdmfokaGw2fCnaNAunIuMkEZjI+PD3yO6XHi
-	qeRZbWdugJ9f6TgA0GEM8FCD51L0FAUpa7hJndyEa/2eaZvzqJ89JUsM3hbwbtwnan6nOg9WutALJ
-	iI6CG3h4FWk46s6gdWhpl+6nidOOLGm87wJRRsseKzAMopVwv5d2LpI+MOTlczGYnTuq8VIba2VR/
-	t086J8FgUvUJ+SPuC4vXiP06srknj3HVd4dea3Ja665zNRQqjOmqdiHYuA99obybmUKYGmSonnWLX
-	2mkoNJ9Q==;
-Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:46796 helo=and-HP-Z4..)
-	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <andrej.picej@norik.com>)
-	id 1xauPs-0000000H8YP-3x3F;
-	Tue, 08 Dec 2026 13:35:30 +0100
-From: Andrej Picej <andrej.picej@norik.com>
-To: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VfpCyZhc
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c530a7692bcso430953366b.2
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 04:41:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796733709; x=1797338509; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eC/Wu63LEHoOrR1rhl2nwv/hq7CZhKJUG+jufkpztU4=;
+        b=VfpCyZhc3Kjyi7liDNb4wFda6WXFEHZg4bEp4kcPUQN4SKVruQiHNtjDocEYG1tGxu
+         u/26eLqtcWGQfUlgd1Rpd0ZkI9k0RRFp7gZVjBi33JCENiwp1zroofbszbi+P8s6qu3a
+         01n+h6GRG097pUXE1XmKkPRb2E3kRM5kfZje6ePXKnhJ/o2RVavzNb/3LTRPFvN5YLWY
+         nwmOkthBWx8hQNYRKPFluOIF9Fc7HV7anoTWdRCZrzLeG5i2qfSTwLoJsgWV0BtXtLt9
+         0nEqk743KxE7Q+R6VHeYdNbmHi9oS4qbww1JwQi4DO7sdW1/+XAUeVlP/S75dMP1AdK4
+         4ofA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796733709; x=1797338509;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eC/Wu63LEHoOrR1rhl2nwv/hq7CZhKJUG+jufkpztU4=;
+        b=J0b99ShIY1XT+hNtlRtwI5RcwUBdQnu8PqN3JsmatrUp+Zmk4mL33g6/UqzgIoaOYA
+         j/rhR6VmhOyyWLKpYTGxKWMeroGhvIbdO1ngL6jqvDSvqK+UslNnn1JG1NCMgO5PEkTm
+         qkY9X/3zsq6OfaunIa55K2YSNJWL7p/Vye40svqqdJ89DLDcPaCmitmq+JT7vcwV87FY
+         PPCIjwhViCPLK+R9YtFx5w2XTcI4CkLu/aE0rzqWxRGZE1d4IEjKFj6gp3UGRIc6jxN8
+         k9Q1fbx/rrujbQ+ORfMfPGn/CJ2elAcR/u+6dvJ+NMPHkjCmCnOUInheHXJpqNz+9EzO
+         bYWQ==
+X-Forwarded-Encrypted: i=1; AL+hErF6gdbhhCvD19SYrG/v+mIHQqyOPbnlkYadjNdvBMfrP//hntO5wW/eDVMmm6m0KqO2X47VTiPX0qNZ@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Ll0TpggoZUZ0owNeNmSieA2E7Ph8HzjyTi5viTvByVqYsz0Ea
+	JmL+MjrwW3vwMfEKBCB3fOANQtA5qryRuA9KB/JgsFQ+VHwpqKWRLjYb
+X-Gm-Gg: AZFdTZc77B3i7H/h1PeLoVQMDNgDmGFFu9AjvjkCtOEg9nABFCM6izWVqu4LwJocwsa
+	5inzOog04bkPqpMr9trhMJXRoo9W/477oP7nc2VTL3t/Slst00CVKuh8L7kKYiw4MSM1khGlSbx
+	njH2zAWZul9wXGKRWuE/ADoG5Gv3HmCPLXPxH0U6FdWfLKD+DrroeLaBbZduWGFp7ZwbRqwpod7
+	6YSU82h5xKAaV2tkxEdfCQIDandzTx10k0ZWnqatE+y4hkr3p6BV8mwAcwC9PxiF78uiBW1ZfL+
+	/BDVS+XKLD0IGg+KtEvswCyfvwMfl2RK9BYiMLtVhvO+0Bdi9rdtkgmmS9MgeHJ1PlCxZ0kMHnP
+	IXeneCYLxNv2CenUwQsVTxm5gAgvlaFCxG8/krZXOIC1BIaC6m9EEsT1Kc4qsGghgFDbCVKMSp0
+	Lcs4fTpDbqCszLCCUnu4avorNuY7Q1RWd97dDwvYpCms4iowyisCa4dHC3LKF/GuSjAPAr9/MuP
+	tQ9d3RIKqO4j0HXHKgSf9gnM/g/f44eewp3i8jBnIsPzKd9fj8GaDCtLifapVO+jf8iCn9U7RWW
+	QZwP41/Y85V1hiC/nCeeAgJbNEaU9ABDX8lwKfIc223UfV2XCnNRDzImrpAifsDghMxyTh3u9sW
+	E/uxmwz81oQ==
+X-Received: by 2002:a17:907:2d24:b0:c55:699c:f193 with SMTP id a640c23a62f3a-c55699cf69bmr380510166b.48.1796733708497;
+        Tue, 08 Dec 2026 04:41:48 -0800 (PST)
+Received: from xeon ([188.163.112.54])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b7624sm513146866b.5.2026.12.08.04.41.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 04:41:47 -0800 (PST)
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: kernel@pengutronix.de,
-	Fabio Estevam <festevam@gmail.com>,
-	Teresa Remmet <t.remmet@phytec.de>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Mikko Perttunen <mperttunen@nvidia.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	upstream@lists.phytec.de,
-	Andrej Picej <andrej.picej@norik.com>
-Subject: [PATCH v2] arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered in suspend
-Date: Tue,  8 Dec 2026 13:35:14 +0100
-Message-Id: <20261208123514.1960035-1-andrej.picej@norik.com>
-X-Mailer: git-send-email 2.34.1
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v10 00/12] drm/tegra: Add support for Tegra20/Tegra30 8-bit CPU interface
+Date: Tue,  8 Dec 2026 14:41:29 +0200
+Message-ID: <20261208124141.181932-1-clamor95@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,61 +111,186 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - cp2.siel.si
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - norik.com
-X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
-X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
 
-Without cap-power-off-card, brcmfmac keeps the WLAN card powered during
-suspend and requests MMC_PM_KEEP_POWER. usdhc1 does not advertise it, so
-mmc_sdio_suspend() warns and the card stops responding (-110).
+The display controller in Tegra20/30 SoCs features an 8-bit SPI interface
+that closely resembles the MIPI DBI Type B protocol and is referred to as
+'8-bit CPU'.
 
-Add keep-power-in-suspend to usdhc1. As the card stays powered, also keep
-NVCC_SD1, the I/O supply of the usdhc1 pins and WL_REG_ON, on in suspend.
+Add MIPI DBI bus support along with 2 DBI Type B panels used in
+LG Optimus 2X which work with the 8-bit CPU interface.
 
-Signed-off-by: Andrej Picej <andrej.picej@norik.com>
+Convert rgb, dsi, hdmi and sor to use atomic versions of
+drm_encoder_helper_funcs needed for bridge state requesting.
+Refactor and expand DC header. Add DC parametrization options
+needed for fine tuning by bridges. Make panel parsing by
+tegra_output_probe() optional and document optional DSI port. 
+Add 8-bit CPU interface in form of a bridge linking to RGB port.
+
 ---
 Changes in v2:
-- Also keep NVCC_SD1 (reg_nvcc_sd1) on in suspend, it supplies the usdhc1
-  pins and WL_REG_ON of the powered card (Sashiko review)
-- Link to v1: https://lore.kernel.org/all/20261203130049.2041041-1-andrej.picej@norik.com/
+- convert enums in the dc header into definitions list
+- add check in RGB if bridge_state is not NULL, if yes, use default flags
+- inverted FLAG_PIXDATA_SAMPLE flag setup logic since default value is set to
+  be on NEGEDGE while v1 set default to be on POSEDGE
+- 8bit-cpu schema renamed to dbi, removed compaible and set as DC child
+- expanded list of required properties
+- 8bit-cpu bridge remodelled into dbi interface as DC child
+- improve gpio handling
+- rework attach to get drvdata from parent
+- add panel supplies description
+- split panel driver into per-panel drivers
+- get DBI interface from the patent directly
+
+I have deliberately left GPIO parsing from device tree since it seems to
+be the most convenient and mainstream method of working with GPIOs.
+
+Changes in v3:
+- rgb: fix default bus_flags to match original behavior
+- dbi-schema: remove compatible from required props
+  remove dc@54200000 wrapper from example
+  restrict dbi nodes for tegra20/tegra30 only
+- dbi: remove unused idx from tegra_dbi_priv
+  wrap dbi registration in dc with devm_add_action_or_reset()
+  separate dbi into separate object
+  export tegra_dc_commit() and trace_dc_readl()/dc_readl()
+
+Changes in v4:
+- reorder patches to avoid errors on checking dbi schema
+- dbi schema renamed to nvidia,tegra20-dbi for consistency
+- fix DC_DISP_V_PULSE0_POSITION_* > DC_DISP_V_PULSE1_POSITION_*
+- add MODULE_ALIAS
+- swap width and height in panels
+- dropped use of init-sequence and gpios
+- dbi driver reworked to use only DC to operate pins
+
+Changes in v5:
+- added commit modelling DBI bus (suggested by Mikko Perttunen)
+- hitachi and lg panels converted to mipi_dbi_driver
+- dc header refactored and completed
+- added commit documenting DSI controller port
+- added commit which converts drm_encoder_helper_funcs to use atomic
+  enable/disable
+- added commit which makes panel parsing in tegra_output_probe() optional
+- dbi command/data converted to enum
+- dc com pins are now backed up into drivers private structure
+- magic numbers replaced with pin defines
+- dropped tegra_dc_readl() from tegra_dbi_pin_set
+- tegra_dbi_pin_set() accepts boolean third argument
+- tegra_dbi_write() second argument converted to use tegra_dbi_dc_signal enum
+- used field_get() to extract pin value
+- extended comment regarding init sequence
+- nvidia,index > generic reg property
+- adjusted tegra_dbi_atomic_enable() to properly handle shadowed registers
+- switched to use of_drm_get_bridge_by_endpoint() since panels are auto-wrapped
+  into bridge now
+- added support for mipi_dbi_host_ops
+- added resource managed helper to register DBI device and provided to DC via
+  header
+- dbi.o built with all other tegra drm files
+
+Changes in v6:
+- improved descriptions of new framework
+- mipi dbi bus commit authorship was changed with Mikko's permission
+- panel commits swapped with mipi dbi panel conversion commits
+- fixed tegra_output_probe() for hdmi
+- added CONFIG_DRM_MIPI_DBI select into CONFIG_DRM_TEGRA
+- devm_drm_bridge_add() moved into bridge probe to avoid possible issues with
+  deferred panel probing
+- setting LDC pin to V Pulse 1 moved before GPIO pin reconfiguration
+- DC_CMD_STATE_ACCESS is set to read and write in tegra_dbi_atomic_disable()
+- platform_driver_register() does not error out if driver is registered
+
+Changes in v7:
+- reduce changes in the panels when converting to mipi dbi
+- dropped of_node_get() in devm_mipi_dbi_device_register
+- remove enable()/disable() operations and add prep prev bridge flag
+- drop add DC header changes, add only strictly needed by the dbi
+- dropped tegra_dbi_iface and reg_entry enums
+- dropped reg from struct tegra_dbi_priv, com_pin_backup converted to u32
+- interface dropped from struct tegra_dbi_interface and init call added
+- BIT macro converted to PIN_UNMASK in the tegra_dbi_pin_set()
+- init functions and tegra_dbi_interface structure moved before probe
+- tegra_dbi_atomic_enable() split into pre_enable() and enable() phases
+  to squeeze interface into existing framework
+- DC_CMD_STATE_ACCESS and setting active true moved into init functions
+- reg reading moved before bridge allocation
+- reg renamed to nvidia,interface
+
+Changes in v8:
+- return of_node_get() in devm_mipi_dbi_device_register
+- add mipi_dbi_write_buffer_multi() and mipi_dbi_write_seq_multi()
+- remove return doc from void function
+- replace disable() removal in panel with mipi_dbi_write_seq_multi() conversion
+- removed of_node_get() in tegra_dc_dbi_probe() for dbi node
+- switch to drm_bridge_clear_and_put() in tegra_dbi_host_detach()
+- add check if DC is idle before reconfiguring pins
+- restored original tegra_dbi_atomic_disable() operation from v5
+
+Changes in v9:
+- store dbi node pointed in the driver's private structure
+- add tegra_dbi_stop_dc() helper
+- clarify "Set LDC pin to V Pulse 1" comment
+- add check for next_bridge != NULL in enable and disable 
+- add probe, remove and shutdown directly into mipi_dbi_device_pm_ops
+- removed match and uevent wrappers
+- fixed function documentation
+- switched to imroved PIN macros (suggested by Mikko Perttunen)
+- switched encoder->crtc into conn_state->crtc
+- switched struct tegra_dbi_pin to plain u32
+- added unified tegra_dbi_init_interface()
+- added and documented nvidia,contiguous-rgb-pins property
+
+Changes in v10:
+- added driver check into mipi_dbi_bus_shutdown()
+- switched to PIN_VALUE_BIT and PIN_UNMASK_BIT macros
+- fixed drm helpers in encoder_disable calls of dsi, hdmi and sor
+- DISP_ALIGNMENT configuration moved into DBI bridge
+- added bus flag checks into rgb atomic_check()
+- in dbi base_color_size and disp_data_alignment are determined in
+  the attach callback based on bus_width
+- dropped nvidia,contiguous-rgb-pins property
 ---
 
- .../boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts      | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Svyatoslav Ryhel (12):
+  drm: Add MIPI DBI bus support for MIPI DBI Type A and B
+  drm/panel: panel-hitachi-tx10d07vm0baa: Convert to use MIPI DBI bus
+  drm/panel: panel-hitachi-tx10d07vm0baa: Convert to
+    mipi_dbi_write_seq_multi()
+  drm/panel: panel-lg-lh400wv3: Convert to use MIPI DBI bus
+  drm/panel: panel-lg-lh400wv3: Convert to mipi_dbi_write_seq_multi()
+  drm/tegra: dc: Add elements required by Tegra MIPI DBI
+  dt-bindings: display: tegra: Document Tegra20 DSI port
+  drm/tegra: output: Make panel parsing configurable
+  drm/tegra: Convert to use atomic versions of drm_encoder_helper_funcs
+  drm/tegra: rgb: Parameterize configuration based on bus flags
+  dt-bindings: display: tegra: Document 8-bit CPU parallel interface
+  drm/tegra: Add support for 8-bit CPU interface
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
-index 6043e7d16306..c010585862a7 100644
---- a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
-+++ b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
-@@ -218,6 +218,13 @@ &pcie_phy {
- 	status = "okay";
- };
- 
-+&reg_nvcc_sd1 {
-+	regulator-state-mem {
-+		/delete-property/ regulator-off-in-suspend;
-+		regulator-on-in-suspend;
-+	};
-+};
-+
- /* RTC */
- &rv3028 {
- 	interrupt-parent = <&gpio1>;
-@@ -304,6 +311,7 @@ &usdhc1 {
- 	assigned-clocks = <&clk IMX8MM_CLK_USDHC1>;
- 	assigned-clock-rates = <200000000>;
- 	bus-width = <4>;
-+	keep-power-in-suspend;
- 	mmc-pwrseq = <&usdhc1_pwrseq>;
- 	non-removable;
- 	no-1-8-v;
+ .../display/tegra/nvidia,tegra20-dbi.yaml     | 108 ++++
+ .../display/tegra/nvidia,tegra20-dc.yaml      |  15 +
+ .../display/tegra/nvidia,tegra20-dsi.yaml     |   6 +
+ drivers/gpu/drm/Makefile                      |   2 +-
+ drivers/gpu/drm/drm_mipi_dbi_bus.c            | 270 +++++++++
+ .../drm/panel/panel-hitachi-tx10d07vm0baa.c   | 241 ++++----
+ drivers/gpu/drm/panel/panel-lg-lh400wv3.c     | 121 ++--
+ drivers/gpu/drm/tegra/Kconfig                 |   1 +
+ drivers/gpu/drm/tegra/Makefile                |   1 +
+ drivers/gpu/drm/tegra/dbi.c                   | 569 ++++++++++++++++++
+ drivers/gpu/drm/tegra/dc.c                    |   4 +
+ drivers/gpu/drm/tegra/dc.h                    | 129 +++-
+ drivers/gpu/drm/tegra/drm.h                   |   2 +-
+ drivers/gpu/drm/tegra/dsi.c                   |  57 +-
+ drivers/gpu/drm/tegra/hdmi.c                  |  33 +-
+ drivers/gpu/drm/tegra/output.c                |  52 +-
+ drivers/gpu/drm/tegra/rgb.c                   |  74 ++-
+ drivers/gpu/drm/tegra/sor.c                   |  64 +-
+ include/drm/drm_mipi_dbi_bus.h                | 148 +++++
+ 19 files changed, 1614 insertions(+), 283 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
+ create mode 100644 drivers/gpu/drm/drm_mipi_dbi_bus.c
+ create mode 100644 drivers/gpu/drm/tegra/dbi.c
+ create mode 100644 include/drm/drm_mipi_dbi_bus.h
+
 -- 
-2.34.1
+2.53.0
 
