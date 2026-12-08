@@ -1,57 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717693;
-	b=I11/vZXfFsgUgSKmwbeG5s2ocrOiix3Sq+bWI69oiv3adYZAYyi0DkAalrceZvWpr5GU
-	 pMK+6FRIzL6p2PHCg+N2dGNvg3hmi61fuA+vuaW9C9BvzsMd4RLdnbAo1lPnMbbR4aL0F
-	 JUhTl+SAg67BO21HNfZhTm4kajyAvyyZro8MwmaRMaKhvnxEu5ouiq7rYFwNdDC8uyu5b
-	 Dqr+Q0EzFGg3EBDRXrGW0SkU3eR79cEMS7dYhWRCcFSlt0/f5odoNuOy2jm2ggUAIdMkK
-	 2FsgyiExX0J6I3Pthl0KRlC77gkY41hTHj142bXeGNbhNXcRGv+Z1DlVwXCxIY+g0Kw==
+	t=1796718315;
+	b=KrZ8CpZMR7OVm21wrML/yRFPzJRy+U2B2E9ygkvdOap5Et0lHm3trlokdPz4iDRwt3IS
+	 OPzQ1WV3BA2k64USAQrOKl5L/FJKemOZZuxGsDnwwgY2m9B0OypETubHEOpEUDEVG6vSF
+	 qceQwT1NXLDIuq+0UmC2EU/lxn8QnqkleJu/Gq1Hy31BXKtCyQdRJ4XhZ1DafcltTIkqK
+	 7/MobAXk4O7AuZHM/jzS/WHGaIGm5f7yNQ+9R9q53B1sa0YNHZDSFDf1ohH7d9DAZLneT
+	 M5PZHwG2FtJ3O/17YpZe5E2qXFeLxMy9yas8AB66PD1pQG8y5E6EfR/mmYlNVRlo8OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717693;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mS1tpNfUHtuTaR7q3MXk5k0Qua5Y9ZvlczIwJtcAj04=;
-	b=ILz5xZABHM9qe8DTmbdWnDM8fFLQ/0QIeq5g37CYkNgKi4WhT6O/TvjnSjJTweImBlih
-	 vKNcfFy5+R7BT5nqEaDCVQ9FJJrtijCFpbN/Qa4cvgcuWSDRr+GI2+ZOwIfDfhmxdAtq4
-	 IhNB6Ej7N2Yv6U+nBPwXKRxGXxIP3uqu4Xhu9ZSztgp8QKZlEYe0HupsvE156148ks6XS
-	 /WQqm9OqICc9t6xOIekEaDilZGH106hhAseZMUnG34eHsRV2DbUNyXYEBODpptJ8Z+bGl
-	 qODJBTh6MFGQdeWK1fDaPnz0Ge1rEwxti03VY5FMZ52cO3/1f2owQ8pqZriJQqzU7SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718315;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=4Cna1RHGA1vc5JW97cqUH12X6+vp/KXfuxFFWZHc5Bk=;
+	b=veBRTnhoFMS4JTndt0ltJlPUJxDarAMlAva5fmt5UKZcPRs+s8tpt//o62rzYZg8s0QS
+	 rD+x7cBBKKDKa+g3xcbxqFkp02WIV8CuT0A5SUs6+JKHFD9EAPcO1rkkqt+EONStYBbJq
+	 CIJRrLgktYHzx/SZWM3Pc4zwGU24z5I2mf0CowL4cEzeLWR4lcSfYxRDPSSlnP5dRMPLw
+	 uAcs/CKdRAiB/7GmHyim+Qn8s9SKKGfln3kBEpkGWKGxohL5iQm4J1uJghbNBcQrShaQe
+	 xo8MI9HC22mpNFR2kRFd34hHgQZy0Pzvvovz6bb23nPp4QGCIz3f0PB7St+PGXOTJDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgW9IO2b;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gU9LClaS;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96EE4606A32D;
-	Tue,  8 Dec 2026 08:14:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962EF606A334;
+	Tue,  8 Dec 2026 08:25:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 962EF606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgW9IO2b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1A691F00936;
-	Tue,  8 Dec 2026 08:14:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796717693;
-	bh=mS1tpNfUHtuTaR7q3MXk5k0Qua5Y9ZvlczIwJtcAj04=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JgW9IO2b1pFt/LmNlxq9mzo3EHQvYftSQvme9XA4fAjN5HbHjowUNI75KGm6hno/F
-	 cLMuJ8i8l0WX8ABVAl5kK3qd+hz8iUeOI/AAstcL6pvTzjPtVVyfzmr1Fkd/fmN8uB
-	 BCncVVie1tsXn0FjyiK8VSsi3g5N3ocivX1JgJ450nJv92K1reAPY7UR7Qj/GkPO3v
-	 bMtv32xouIAGyQXPcMPbdqjqgwNl7HaGAtjTGE+c9HywbCA7sEaXhXQP3NpiLKVrsz
-	 WDPpFLLbebcFtsQ8QOOb95hJO0m1hvFb96vYwDV1JCS99c4gVK2vEulRHEw9V4mami
-	 AN189aqyZB51w==
-Message-ID: <sashiko-outbox-255968@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] drm/panel: simple: Use datasheet timings for
- POWERTIP PH128800T006-ZHC01
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrej Picej" <andrej.picej@norik.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261208075341.1718159-2-andrej.picej@norik.com>
-References: <20261208075341.1718159-1-andrej.picej@norik.com>
- <20261208075341.1718159-2-andrej.picej@norik.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gU9LClaS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796718315; x=1828254315;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=dcrDL5jToVbIUJVXNhBAN+3lVVlxuLA9FTnJB2L+JsI=;
+  b=gU9LClaSuqBNqv5QG1fIUwD2MuaJ8iEGTzb0E6wtz/SaxGQTL8khzt7X
+   UCdVj+zda59xwtPUmqg9NTptOFpxrxEv2c7qm3cZN1tv+iEqjTzEXsuAd
+   Fq2RQ6DD3jcjZxNjD2upVpDA56DHjZmaQpJem/q6YBjTdE5BS6xOcw8vW
+   B9sIfAqUI8tIPUrpxmSo+ZduqqyEz9R7GpvA05t7LwPdrszxEZBcxdD8e
+   GV6UqYcW3gUQSZlpBz1v4bXxMQUFaz92H3Z7FM5W4QKgc02vlbV2OROmX
+   1SqdQVTM/W69j0bUd7+mb+a5f8kuF3+40E0zqiLmIZUf0n4L8AexQ8rcU
+   A==;
+X-CSE-ConnectionGUID: HTZ0zfFbS72dOG9VrcKQEw==
+X-CSE-MsgGUID: QnA3PQYfT0GlKjVSeTUwSw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="233769"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="233769"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:25:14 -0800
+X-CSE-ConnectionGUID: WbvKs7IAQa6aHfvwdgm46A==
+X-CSE-MsgGUID: 1Q8T5mi5S2eNZ87m6C/1DA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14858960"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:25:09 -0800
+Date: Tue, 8 Dec 2026 10:25:07 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: rodrigo.alencar@analog.com
+Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org,
+	linux@analog.com, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 00/11] iio: frequency: add support for the ADMV1355
+ upconverter
+Message-ID: <axe-4wL5EUjIg81y@ashevche-desk.local>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,89 +90,66 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 08:14:52 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/panel: simple: pixel clock change breaks i.MX8MP LVDS DT
-  compatibility
-- [Low] drm/panel: simple: missing Fixes trailer for PH128800T006-ZHC01
-  timing fix
---
+On Mon, Dec 07, 2026 at 08:07:12PM -0600, Rodrigo Alencar via B4 Relay wrote:
+> The ADMV1355 is a 17.7 GHz to 55 GHz wideband microwave upconverter,
+> with baseband I/Q, complex IF and IF hybrid mixer inputs, an LO chain
+> with tunable filters and I/Q phase/offset trims, low and high band RF
+> chains with filters and attenuators, a temperature sensor, and two
+> lookup tables (LUTs) for fast switching of its settings.
 
-commit 672f50aa7fc37b17109cca2fc21ad2e0e545c2cd
-Author: Andrej Picej <andrej.picej@norik.com>
+Why a brand new driver?
 
-> drm/panel: simple: Use datasheet timings for POWERTIP PH128800T006-ZHC01
->
-> The PH128800T006-ZHC01 mode runs at 66.5 MHz with 1368x824 total, which
-> is below the minimum values of the panel datasheet [1] (Ed.003):
-> 70.0/72.4/76.6 MHz pixel clock, 1410/1440/1470 horizontal and
-> 828/838/868 vertical total.
->
-> Describe the panel with a display_timing using the datasheet values. The
-> datasheet gives only the totals, so the porch and sync lengths are the
-> ones of the EDT ETML1010G3DRA, which has the same totals. With a
-> display_timing, panel-simple also accepts a panel-timing node in the
-> device tree.
->
-> [1] https://www.tme.eu/Document/cc3eeaa0c96a5ed98ea714eb7a1bab84/PH128800=
-T006-ZHC01+%281%29.pdf
->
-> Signed-off-by: Andrej Picej <andrej.picej@norik.com>
+> The channels follow the signal chain: the RF output (out_altvoltage0),
+> the LO input (in_altvoltage0) with I/Q children for the phase trims and
+> nulling offsets, the temperature sensor (in_temp0), and the complex IF
+> input (in_altvoltage1) with I/Q children for the IF attenuators. The
+> input is selected by the adi,input-mode property, and the IF channels
+> are left out with the baseband input. Existing ABI is used where it
+> fits: hardwaregain for the attenuators, calibphase and calibbias for
+> the LO trims, and filter_type, extended with "narrowband", for the LO
+> filters.
+> 
+> What is left custom, documented in generic terms in
+> sysfs-bus-iio-frequency-admv1355:
+> 
+> - band (low/high), on the RF output and the complex IF input: the
+>   chains overlap in frequency, so the selection cannot be derived from
+>   a frequency attribute.
+> - sideband (lower/upper), on the LO input: it depends on the IF
+>   frequency plan, unknown to the driver.
+> - calibbias_calibration, on the LO input: runs the automatic LO
+>   nulling. The temperature sensor shares its ADC, so the nulling runs
+>   again after a temperature read.
+> - filter_low_pass_raw and filter_high_pass_raw, on the RF output: the
+>   datasheet gives no cutoff frequencies for the RF filters.
+> - filter_preset and hardwaregain_preset, for the LUT entries.
+> 
+> The LUT contents and configuration are loaded through the firmware
+> upload framework, as iio:deviceX:filter_lut and
+> iio:deviceX:hardwaregain_lut. Each LUT entry is a preset: writing
+> filter_preset (0 to 63) or hardwaregain_preset (0 to 66) applies it and
+> enables the LUT, and writing -1 disables it. While a LUT is enabled,
+> the settings it controls read back the applied values, and writing them
+> returns -EBUSY, except for the RF filters, whose bypass overrides the
+> LUT until the next filter preset.
+> 
+> The LO input clock is optional, as the LO source is not always a clock
+> provider. Without it, userspace writes the LO frequency, used to set the
+> LO filters. On 32-bit platforms, the LO rate does not fit an unsigned
+> long clock rate, so the LO frequency has to be written there.
+> 
+> Documentation/iio/admv1355.rst describes all the attributes and the LUT
+> blob format. Feedback on the ABI is welcome, as I am not entirely happy
+> with it!
 
-[Severity: Low]
-This fixes the out-of-spec timings introduced with the panel entry.
-Should it include:
+-- 
+With Best Regards,
+Andy Shevchenko
 
-  Fixes: fd6aa8f2dcb7 ("drm/panel: simple: Add POWERTIP PH128800T006-ZHC01 =
-panel entry")
 
-> diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel=
-/panel-simple.c
-> index a944c34642dcc..3447c63f54c5a 100644
-> --- a/drivers/gpu/drm/panel/panel-simple.c
-> +++ b/drivers/gpu/drm/panel/panel-simple.c
-> @@ -4189,22 +4189,23 @@ static const struct panel_desc powertip_ph128800t=
-004_zza01 =3D {
->  	.connector_type =3D DRM_MODE_CONNECTOR_LVDS,
->  };
-> =20
-> -static const struct drm_display_mode powertip_ph128800t006_zhc01_mode =
-=3D {
-> -	.clock =3D 66500,
-> -	.hdisplay =3D 1280,
-> -	.hsync_start =3D 1280 + 12,
-> -	.hsync_end =3D 1280 + 12 + 20,
-> -	.htotal =3D 1280 + 12 + 20 + 56,
-> -	.vdisplay =3D 800,
-> -	.vsync_start =3D 800 + 1,
-> -	.vsync_end =3D 800 + 1 + 3,
-> -	.vtotal =3D 800 + 1 + 3 + 20,
-> -	.flags =3D DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC,
-> +static const struct display_timing powertip_ph128800t006_zhc01_timing =
-=3D {
-> +	.pixelclock =3D { 70000000, 72400000, 76600000 },
-
-[Severity: Medium]
-Does changing the typical pixel clock from 66.5 MHz to 72.4 MHz break LVDS
-output on i.MX8MP boards with existing DTBs?
-
-Existing i.MX8MP overlays for this panel (phyBOARD-Pollux and Libra RDK
-FPSC) assign IMX8MP_VIDEO_PLL1 to 465.5 MHz (66.5 MHz * 7).  During
-modeset, lcdif_crtc_atomic_enable() requests 72.4 MHz on
-IMX8MP_CLK_MEDIA_DISP2_PIX, which has CLK_SET_RATE_PARENT.
-
-Because 465.5 MHz is not an integer multiple of 72.4 MHz,
-clk_divider_bestdiv() reprograms IMX8MP_VIDEO_PLL1 down to 72.4 MHz.
-fsl_ldb_atomic_enable() then requests 506.8 MHz on IMX8MP_CLK_MEDIA_LDB,
-which lacks CLK_SET_RATE_PARENT, leaving the LVDS serializer 7x too slow.
-
-Commit "arm64: dts: imx8mp: phytec: Set VIDEO_PLL1 for PH128800T006 panel"
-updates the in-tree overlays to 506.8 MHz, but deployed DTBs will still
-break on kernel upgrade.  Applying this DRM patch separately from the
-arm64 DTS patch, or bisecting between them, also breaks those boards.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208075341.1718=
-159-1-andrej.picej@norik.com?part=3D1
