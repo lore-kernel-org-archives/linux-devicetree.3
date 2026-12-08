@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756919;
-	b=Alc5XOW3B2rsJb1ZsW4cPBGJpknxHlDCOHeXPPMFHDgF5UdlH1bskTmrZzAsTxDm5W+b
-	 pjD4hYfi35eKqdg1pEQsR0XUXmAf2gd8aOrgO2medx93p5t8iqWajNeZsKQmpTg9Ic/Qm
-	 6Efk8Sl0W+iiaqZVraHQZXO25ILfxRdVUWFVxeFLsPSKIvolF3MXyBr1dd5rAYJGKN6WW
-	 G/DAAbH3oqL+ip0Dk7uF9DIQXTQJixAeJIxaLL6sZVm+sHPrgCUFBmrOrXm8rjdm7bI2p
-	 U8kCQpF00zMwZPiJGf1E+4X2Zna8wUMewB/H4fDCu8RYoyckBGnOsTqiOPjSBqy7JrA==
+	t=1796756915;
+	b=GLTfpNoTZqomUv6Ta6DGHbZB1a44hSupTZnOZDQmBh+b/5eHWobNHC7s0gOxFF829nM5
+	 ITIepEksLZswVYAuCsfkq0lArfc9x4H8cFY0uShGYtdSJf+W7Vm59zrEQ/6x7KU7gdjXs
+	 lJ5mL3s+xo1555uf1bySUNdG78S917QgDCbLJH5+7UIvjz49LPO/my1DphuTQo0bAnnZ6
+	 xDJ5tmyz8+5aZhaXyBacCiioggtKowkDFJgZ1Lap49xI8uVanqonAAQsuufKVojhZ7rjl
+	 O8do3KoBn76FjQRuzpy4CDNFysYrswBnbwUS+cd/EjKBdhaeWW81dc6W+Efo4ZuxLdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756919;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=PTlivMxowdjnLbw+/wpKil5wnMGatzONiubA/b+TMpo=;
-	b=ksgdSwlMcP7PpRMKvGUy2Hh7kmTXK8lwlF8JciOBl1fIyqqBwXhx6atp0poMV3d68vfx
-	 udLbhRd/X324gPskLSFP+tnegRMiW0i/Q/BbZCSOS6zV4XlrcCic4y7HhOuPEnPg9BTdZ
-	 adXG7xqWMhIc6Z3W4YfIqIS8HZceGuXhLscLiTuFJt3hEMzZn56AhNb/0EU2qBP21+dTG
-	 4XR7bluk+Hb/ae5sxcFvBlJgpXngWS0tlxhxCubkFtIqZ2WhBd2OgfQgIjXjwUzYJdec9
-	 XsejQRC06d+xb/sM6erV/ePkgQ5NmiPuYwnzScel3h4uB/fMIMHcyhnTItj3h2pq7CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756915;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zgnTL28eiiRN9or/2g56Qg+ctk9D4+zbzxKCryl8Sks=;
+	b=s0L+OofZ4imZahstAucUnzS5BQYwRRPBnY211eRQ18bTvCsczHHOtVFCTbRmg8xDVK/o
+	 MNdFVBLDdndmoyIfFdHiEat1Lb3/l0A/kCnP3KXzZ26m0SSNSvcMWCYbHP/axudv/aGYx
+	 wDHbxjM7lCh9GkzXXJE++TzKaih2T+Ax4HPXkHMfg8k0c5trQBqEGRo2lMln415fuMZzO
+	 8Z96zQl3MR4eqvA3625CwzmnL7JmjcAy9XbmCyMu7dw7xqRLbOLiwvXC3c9yIF4C++HhP
+	 mejDC5yRubQ3qUnyl/uXKI+J1BO2Nxg7wltCrg290JDnw6uADGRfWiea1jO3WcTgEAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HnLE7zkw;
-	arc=none smtp.remote-ip=95.215.58.31
-Received: from mta1.migadu.com (out-31.mta1.migadu.com [95.215.58.31])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4benA5a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11251606A6A5
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 19:08:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11251606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E480B60A260D;
+	Tue,  8 Dec 2026 19:08:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HnLE7zkw
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7F6m0wqSUfeATbCUzzPaNLbcKO/VCHY5Ia+ayb1IeHo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796756916; v=1; x=1797361716;
- b=HnLE7zkwjxE6BS3E14snJHIiKzVpfMjAPYEawZlNnSQav2hXxn+2DrwlkWCmJi+gOZWwfU0n
- boLU+PaT/tgBNMNqriU4RqiKkDSDIxTXyf1203xKIs3WjTCrlBr8I7rQHW22KvoZH/qz3Ad2dl7
- upgIA8sBYyPM3mO0r0TmZuU8=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 62373a41448d70ff;
-	Tue, 08 Dec 2026 19:08:36 +0000
-X-Mizu-Trace-ID: 62373a41448d70ff
-X-Migadu-Flow: FLOW_OUT
-From: Ze Huang <huang.ze@linux.dev>
-Date: Wed, 09 Dec 2026 03:07:40 +0800
-Subject: [PATCH 3/3] riscv: dts: canaan: Enable gpio for CanMV-K230 board
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4benA5a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 405121F00A07;
+	Tue,  8 Dec 2026 19:08:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796756914;
+	bh=zgnTL28eiiRN9or/2g56Qg+ctk9D4+zbzxKCryl8Sks=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=f4benA5aXJsMg/mDm56mShb8atN7dlcaThsA9MaGd8aVm765+bozWeMjSjUWd0ZEi
+	 oaAhABd4YXBQtTr7eFfICCgAJR3Wm7ehmZdAL40l8y4XdPnn2h8HjUvZJ1hwzbfq72
+	 6MKl/FYSR4bd1VWBQ4b+LlORLYwaQMvf4qwS9e1Gw/5DZp+TJRelPm+tmTF8OAGtI8
+	 PCoLMMkZOKGz8yV3LWchEAtpB6mYEMlRUzFF+/wSWn4GlBg1kUNGM5YTpsMpy/jo5h
+	 cG105IbQyXZH+6yghLGxA+NG6Qu+OALKUw+ViHUtxX0xZaeswQuoXGy0rk+sM7d5LX
+	 gtFJjKqN5mydQ==
+Date: Tue, 8 Dec 2026 13:08:32 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: Sam Ravnborg <sam@ravnborg.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	David Airlie <airlied@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Thierry Reding <thierry.reding@gmail.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+	Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH] dt-bindings: display: Split out simple dual-link DSI
+ panels
+Message-ID: <179675691019.1900351.10573760467011832256.robh@kernel.org>
+References: <20261202193541.499280-1-robh@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,55 +67,23 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-zehuang-k230-b4-gpio-v1-3-f9689c56d2f2@linux.dev>
-References: <20261209-zehuang-k230-b4-gpio-v1-0-f9689c56d2f2@linux.dev>
-In-Reply-To: <20261209-zehuang-k230-b4-gpio-v1-0-f9689c56d2f2@linux.dev>
-To: Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, Conor Dooley <conor@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-riscv@lists.infradead.org, devicetree@vger.kernel.org, 
- Ze Huang <huang.ze@linux.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796756879; l=633;
- i=huang.ze@linux.dev; s=20260704; h=from:subject:message-id;
- bh=7F6m0wqSUfeATbCUzzPaNLbcKO/VCHY5Ia+ayb1IeHo=;
- b=IDK+8aFkvTWAIX+6ksjokv/sbM+k+SXPDfOW0qz7Fz1Mdlk/u1mz+YCN39XvWBy9VyRysuay+
- T8KXV46TzwLAIJek6WiWLrOseAH6uAujj50a6FCnW7U2rawHOkPEdzJ
-X-Developer-Key: i=huang.ze@linux.dev; a=ed25519;
- pk=pSsISLZF2ubEjJRmslsa6Ps4W3yAuPY7yaircQTlQQU=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202193541.499280-1-robh@kernel.org>
 
-Enable both GPIO controllers on CanMV K230 board.
 
-Signed-off-by: Ze Huang <huang.ze@linux.dev>
----
- arch/riscv/boot/dts/canaan/k230-canmv.dts | 8 ++++++++
- 1 file changed, 8 insertions(+)
+On Wed, 02 Dec 2026 13:35:32 -0600, Rob Herring (Arm) wrote:
+> The Kingdisplay KD097D04 uses two DSI links on RK3399 Scarlet. Move it
+> to a simple dual-link DSI panel binding that supports 2 graph input
+> ports.
+> 
+> Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
+> ---
+>  .../display/panel/panel-simple-dsi-dual.yaml  | 72 +++++++++++++++++++
+>  .../display/panel/panel-simple-dsi.yaml       |  2 -
+>  2 files changed, 72 insertions(+), 2 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/display/panel/panel-simple-dsi-dual.yaml
+> 
 
-diff --git a/arch/riscv/boot/dts/canaan/k230-canmv.dts b/arch/riscv/boot/dts/canaan/k230-canmv.dts
-index 2ba555f6de13..8b9c30ca2846 100644
---- a/arch/riscv/boot/dts/canaan/k230-canmv.dts
-+++ b/arch/riscv/boot/dts/canaan/k230-canmv.dts
-@@ -29,6 +29,14 @@ timerx_pulse_in: clock-50000000 {
- 	};
- };
- 
-+&gpio0 {
-+	status = "okay";
-+};
-+
-+&gpio1 {
-+	status = "okay";
-+};
-+
- &uart0 {
- 	status = "okay";
- };
-
--- 
-2.56.1
+Applied, thanks!
 
