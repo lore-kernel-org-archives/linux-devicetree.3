@@ -1,88 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796727955;
-	b=uEG9OW4E5WWgwWedibH+Cz1EPY9T6mXlkx0hkxzc+YHrG8ER9Q6muQ9Rprwri9ly+uAj
-	 fRwEHlZepY0IZ4rkA4fS/S44g0LrbaJKfmKFVHBUTm/fgs0BkEZTOfVuYtPLjetplKI7/
-	 tqEToAbHgKu4I4DRK4w297fJVaSsYJoRSbf3bvKwCN6OqsBcq/awdLaYTac3kxJXv7oC3
-	 3Bv6xzWMdElMlOAi1Fz0BEI4JOSlLigUV3QC/n2NlQYExPWWL9EKJtsM167/v2DmeeyLj
-	 kBoQZxJ3yED2/d8Y1PrwW/xa/nd5cUIi7tbZISEDUUgpkYzV1UYL3z/Y3AkRxeNuLrA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796727955;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qJhq2c5LgPw6aVm5xdB9sZLeaZV28bLGJtilVHposxw=;
-	b=A7Al3EPnk9UC13ZfzPEXxOVCSFDfeq7OFtySUPLdldKRQkeppLaK0l8TJsGBbsuu8OxK
-	 NulosCf7XX39pQsGHxuWPZE1Gh13wxNoJPfbctExnKHVfl8Z3O3VELji8vm9o2YO2huEh
-	 q2b0jzD+FCxjnnaGWlrsIODljBgG58CNAmRP4pTXdz2t+UVzck3zrWIxvjLS052Ay+aqz
-	 ddXerLZocRKAae1a2/ToxAHldt4kJAmL1V/SES13fsyJ5xdSpf1hgNJfxU9Lejgrgt6nc
-	 4c+oJ1ubCdOn65Uvq5W9s6N00Im5yqGSjHXr+IvyVVRwMt7toBcJ48ZEmc8IrVyeghw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VVQvSSvs;
-	arc=none smtp.remote-ip=209.85.167.44
-Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796728054;
+	b=lhkoS8yIUjXB47/NDgBRWtg+etRxd8JFBnWyFbDC8SPX/zmSDSPkh71yzl2QRiHdSEjZ
+	 pGDdxooH8QtsDzbV5dDAn5UomgMXbn+n6kIhZ3K7WkZ3rdyJ9vtYSHds8hoOh0loisMhg
+	 WJw4SPiimgP27kY/p546Gzg80w/k9FfvwAnoXuSlmJXEGTUA51mnht6bd70zy5NMP2uXJ
+	 6GcED1CrmOZcajZrucOty9TJsQ3V7ER71Om2f6bLd8nvCpl3GAOrfANrEhl2Am4hWpLhd
+	 F2n+7HyySQ4uvE3r4iV3qZYU5OhawFsYsp7DZC8bDzSHOvVN94kAT0aP4TqYV81zMvw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796728054;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=L2aAmd2IUnhs+W/4nzVaHlzHUZ8sUqLXnPhPJR2QCtw=;
+	b=JABRlWai6A1TGTWN8r+jh9JbnwE0lOfzSkB/tby9XERlcbuUZed3OSzfHfVwWMmVQQlp
+	 /OlU9NmXD2TPtKmrsjMZ72Jg8g1Ozqu10/9Mmok783zcl4mgEb7eA3CguUaV4T0mi7eXz
+	 wyGrwsc7Tnp05zXEKHN75C/qVlL8y3bLuqcuwT5wKDuxRlZduWAZLYaiSsU5JqtulsfZT
+	 WAJJ+UeEiCDj0E8pmVVBCUilfpyINRrmG5GDlimerNWqda8mqgmxU3GLrTgB+SVQRd9jw
+	 avIqIZzq+kPpCaU/Hwr30e0pv6RdMC9Ke6h+1lQs+hhQfnIR8hEPs6DwZKlG0evAlag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mNjmYfzz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ce39vjw2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8EBF606A33B
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 11:05:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8EBF606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA1C606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 11:07:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAA1C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VVQvSSvs
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c39b3be1feso190300e87.0
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 03:05:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mNjmYfzz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ce39vjw2
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8B5xSY4098349
+	for <devicetree@vger.kernel.org>; Tue, 8 Dec 2026 11:07:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	L2aAmd2IUnhs+W/4nzVaHlzHUZ8sUqLXnPhPJR2QCtw=; b=mNjmYfzz7GRMzOHX
+	xgXaB4+zVdXNkOKl5lWJCi/j6uOt+MuvDDp2FA3MPb8I64TWFNoXvE+bi53FHoYX
+	Efu2r2kSv2VB7hXTdV0cnWdXY/zETuI4Mt1oGEnRmG8HtC4bmTs+5jSGjPp4JPCs
+	AKj0VtO+rMAmt93conz+QH13xRbFI3MemD5NV4qVgY3uLAw7r6pONDZqg9N+j0vI
+	IlljtNsnYT7kiGaPK43vmKOqCwPC7K66Pm8fiHbMsg+kNKPH1QpkD9UJe3fFHZNf
+	ozkm5WcgviLy+gHGUggKKBNF1bOno+FrvltrSjXNsx2YLNrJf9CHLXkq+9qOoXsn
+	tYeVDA==
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com [209.85.128.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je58fjm6r-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 11:07:33 +0000 (GMT)
+Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b0cfe694c3so63685227b3.2
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 03:07:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796728052; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lQYOWOWU7RDf3UGrW79+/+GTxdaLI1B+/8iKD+nQ5ZrTAcK+r0SuDImtz5N8qnlQSD
+         EjLk+LlRLh/yJpijzRCljKjIQxs00pDhodwxI0LpxKXWSWVoZnyXNpl4XLIGbMJblfnB
+         EKmrzuoddKR8gu04a0I7IEI0ZnbDQ9y7anUMehi4Odp+JrjWgh9aNfhkFxPDBEqcMBRj
+         aZMriVdLGvF8TWRovacS7H9D6KqV3sB8Uiv7MrlyZEhevHI8sYeTW6KtDR+3wse9YE8V
+         9YS1EVIWHbTXNCJ5L056hNm+ldxOD6EvWn8UgSYu3zuiPHtQiJiywhGJOMxAWlyHhsaA
+         fiRw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=L2aAmd2IUnhs+W/4nzVaHlzHUZ8sUqLXnPhPJR2QCtw=;
+        fh=+Kn94FVzl6rE7mDhn4pFvEHlRshbQ57dQ5o19v04Oyg=;
+        b=Xt1f1l4a6z5gW4gYx5RGNMIWUKClYkdVDxOkJOal0tovUF4NUbw1w9ff0LVfutuZ5F
+         IGRZ7jF1KhBbUVb+JHltelHDDY7PMFkxSrCCCoG3N4pQNs7Q95N6xvksGoOMRTcxUluo
+         hU54o8HJdm+234W2b3yt9+OghXofqbZXAj6zxQQPv1zbM/iTSSe5UdesdMMQQ1bpnYHm
+         I6ZiVY8+g1aVZrYyHe7mvROoCgl5RdNz1TAufFEFXFX4AusJNMZspAvBWLdxeWHBr/Gt
+         lp2HRw6FmO7OedGHmW0U4yicKcF/iCvlRJz1dS3Dj+frdY56e5BaNvpKDFPbpoNfp2bk
+         u4AA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796727953; x=1797332753; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qJhq2c5LgPw6aVm5xdB9sZLeaZV28bLGJtilVHposxw=;
-        b=VVQvSSvsf8PENNGewUh5YSeUC3mJajnSIRBe+EvPX/wF2ROouAD3sPMZqFWr83aaNs
-         FjSAejWS+u1xIEsoO6/fU5UP90519wWv1nzNMJmoLU9qKo6jgNSQp05Pd/dJFILCx0lR
-         Iprq6whuBm14Bwo26BTG908pIg92YaFksPBZl/3pNzvvX7W8GMBXGKbKsof1ePXh8JFY
-         rArNRS8pkL0iAdbEcDs+11ED7SYylkU+nkxWL3X57QMC7h+nhfJ/jPjfjgNIMgN8cReV
-         XKmluxuybv1a3mpRAjqLVeyge/CNL+8KXVJKgqh4iCTUk9itEjiLRFU521gxzk5TOxdt
-         xJDQ==
+        d=oss.qualcomm.com; s=google; t=1796728052; x=1797332852; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=L2aAmd2IUnhs+W/4nzVaHlzHUZ8sUqLXnPhPJR2QCtw=;
+        b=Ce39vjw2nkWKNxKvUNaisLSnNBsowMM5X3fEBMCwZ0qldN7bA8tDvkRxmQ2a+fTdf1
+         2gcbKb8FGt5cWiLMiOii81dDI+f3ksTXuEn988Oe1WcYgMqxsIY6x8VMtNHBa6QhhPA5
+         v4/cAW39rC6jbVB2yvA1/4ir87a2/jW85Cz5ehoOIT1kOQWkDhUUvKFrbkinEdFqQwPu
+         bL3axj8SxvOLwPHKKFS8zopfewo0LYkn4VIetThMoMLJHA9UawtVNLmUTnHtR141E/Yw
+         F4PrpZGQW5iTsuiQGvN0oLLypLDlFEffjG5H+5HyWjL0ecHTDOPW98mPGKiRJlRkHaJt
+         dDww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796727953; x=1797332753;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1796728052; x=1797332852;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qJhq2c5LgPw6aVm5xdB9sZLeaZV28bLGJtilVHposxw=;
-        b=bJ8QZ80nAiUKuubORBihmYEZ97PrGnXS6F/E77gh3NbZKYTuOVg/uSNNfaeWn3DSZR
-         Y36xCzO+G2wo3ZaUeD3BQ+TC/ZwkDfHRJ0Cx8dU9laKIpAcF2SSCcXmr3dHD2XPIlRJI
-         KtDQWLc0mCgXeDixlbD3A/zZFL2CvpP6lpbP/VCsRadrDKk3I52UDdBW6O6bmA1foIVQ
-         0UKyjjT3fsJdCMPx+PtPtNrIL2mg++ES1x9O46S7OVpM9dr2uHvxKkUzWpy60SZKTidc
-         sNKa3dCt6HDVfLTZQd+8GZ94fZRHjll6AY8hpL9tcOmbBiwO+ae033C7JMpJpcmVgZKO
-         GsEA==
-X-Forwarded-Encrypted: i=1; AL+hErHyyxjnVBMttvWJ1dhILF/wjrkIoj0NicrW6Zjdr2v8iAUTRARSWjnvaw9Xn76XGd8x3hCdQ19V5FH2@vger.kernel.org
-X-Gm-Message-State: AB4q+uFoVq9//+chLf3h8KpOR3ViH3+Zi3beBJXe9Okz0kTtiolQXqLp
-	UJY/Lu6kfvgX9JrxlvK80DVgbvjN+QsKPPPv93013JgA5dec+qzhrkk+RAkEEtbt4HHIM1b3u0V
-	4GeAP3I8=
-X-Gm-Gg: AZFdTZe9xWWb/Cm4uQv6ShPmKO2lKFdBpCd9gF2O8gJoUQZYFLLdbmNS0jWj2JC91b3
-	my9dBxAVDbAzQiIPBFhjP7RKX3QGMoQE6Z4PoTmQHgjDrZnnfGHFY+VACLD/UU7AUSK9Cb1FUYC
-	TYGI+drnuS9r/v5QtSL/j3nh7EtD70knbPtwn+PsWxrBav9Hi0rUvy8dQZ1EUbxGodY+tvGbsm7
-	SWJHA8GJgNFKONj80k5W/UgjnRDGOPHdPAz5sYEXimtcROLHAsW03yYkPo7sdPBkOtUY2ENUgzL
-	EMhGWSgz3wV7CZ7tsZxemw1izwAhkMreB8MYcbKMnd3A4tIqC5TyImwbumNSm5Goh0X3Ff0EZnH
-	ma7X9fxYF0XcFRhSVyuKKZ4xf/zK/c4WBj7Xm6tr3yHf5qEIq2RShwLzZdwIt3oUgCh3KFBhu7t
-	JvpGUeH+9c9pNz9Z7HrYmrIMjnAnpWdaI+hxjpuqGC8vXSSRQcrrd0fk5r92vEQpAZrQQfhCbOy
-	A+XtCG2NvIiXJhE5KIfDQaPo0YL7xGRNRo4T3MgiLn6HwJrStPxTZsdiHOnBqvpWNxEhdRYujL1
-	OFBu86zF+BNQ7T7LeoqfF8JxCjibve0MHB139VcaYhOlehx8udh9oLcpwlKTI85PvveM2uTHNz6
-	aXCSjqWIno4cfWHLbVffG+rMXsNE=
-X-Received: by 2002:a05:6512:61a4:b0:5bf:a48b:7827 with SMTP id 2adb3069b0e04-5c38ba42bd6mr3265234e87.2.1796727953026;
-        Tue, 08 Dec 2026 03:05:53 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384a721f4sm3562163e87.37.2026.12.08.03.05.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 03:05:52 -0800 (PST)
-Message-ID: <b2e324ed-60ee-4376-9391-1538edf5eb26@linaro.org>
-Date: Tue, 8 Dec 2026 13:05:52 +0200
+        bh=L2aAmd2IUnhs+W/4nzVaHlzHUZ8sUqLXnPhPJR2QCtw=;
+        b=xYPZvKv7tgM0rQBq8e4mYgb7wH1YER3Dp8bZYEpPPkU0YMwU3BKK9pRIULhO489TBW
+         nNz1vnlNUqChx6Znuzfi6X+o2UQtf5BTLikMvOocG5sLA8lhSbAOJeErW7V+jrx/eSiq
+         WDrnShL3M+stsa4JH5BmVVHMzvcjOrnHlxFTNy7Rp3RrVX1/fDWWU4Un5q7FBUK4XCxB
+         9foEDuiPxLMEClNg6Rb43FQexFQjeq2tv7MWqLFoc4/m0nq2Z8GTunSta+hsyoXmY0Tq
+         t9NtG6bf9eulznjBZlzGyWMh/FBUsSysZuPur/ohs3eve1wr9R7mC2PuOhSlA/JN6pi9
+         udOg==
+X-Gm-Message-State: AB4q+uGxWPL9DEGNxnqAGRE6o/OLs8tWv/VsndD3sTJjBW7XjATtviL4
+	W1CLA4mmdMnu+/ys0USmIg22KckOaDeljyEBDg9+3QxFpXXgIzueibUYsoik5kouzz9d8KCueeK
+	bm/mw5cMknaCIGdYQrOtaIWClZFMZb3NtHDvT+jWPFOME6fWgsI8kh8+od9V3o/uOWFNAdyz2xA
+	/iVDSZSJrzMtTsBzINMqgSc7Pir02A23xEeB2w+5AIep0O/CIX8g==
+X-Gm-Gg: AZFdTZeikFwJoxF35o6vxK9IaqUiX0RTrtysFhocFI0bMSgQ8gVCeXV03Qi2BlDLGqx
+	/LlOYz7LUeYkZAqnVOAPS5WafcNmXkq766z4iM6/Gv/RCkC9s7d7w42jlyOR7LTjJIFP0zaehUW
+	fg9LEjdd4eX662ySMdM0h0EwuWjvjcNtv43wQVhZVkJ7Woaseg98xJalwVKA==
+X-Received: by 2002:a05:690e:120e:b0:67f:e7b4:5716 with SMTP id 956f58d0204a3-67fe7b45868mr6019915d50.90.1796728051869;
+        Tue, 08 Dec 2026 03:07:31 -0800 (PST)
+X-Received: by 2002:a05:690e:120e:b0:67f:e7b4:5716 with SMTP id
+ 956f58d0204a3-67fe7b45868mr6019900d50.90.1796728051099; Tue, 08 Dec 2026
+ 03:07:31 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,31 +126,393 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 03/10] arm64: dts: qcom: x1e80100: Add camera MCLK
- pinctrl
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261208-hamoa_evk-v4-0-dd77cb623734@oss.qualcomm.com>
- <20261208-hamoa_evk-v4-3-dd77cb623734@oss.qualcomm.com>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261208-hamoa_evk-v4-3-dd77cb623734@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261207-nvmem-byte-mask-for-split-macaddr-v6-0-a2598b14abbb@oss.qualcomm.com>
+ <20261207-nvmem-byte-mask-for-split-macaddr-v6-2-a2598b14abbb@oss.qualcomm.com>
+ <sashiko-outbox-253918@kernel.org>
+In-Reply-To: <sashiko-outbox-253918@kernel.org>
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Date: Tue, 8 Dec 2026 19:07:19 +0800
+X-Gm-Features: Aa3M54on94CRM-ff-P4CvYokjqJ535SsnIINEE0Z_OabZ93eBptCwYqxfhV6SpI
+Message-ID: <CAPTcHHSq7f-NOC4dvHsrijyS1+fdBP5ZJJPkOBDE1r36mRhbjA@mail.gmail.com>
+Subject: Re: [PATCH v6 2/5] nvmem: layouts: add Qualcomm eFuse Ethernet MAC
+ address layout driver
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-GUID: jlLFjEGN9o3aGZaVJZHhC2r_UJECxeMQ
+X-Authority-Analysis: v=2.4 cv=bKyDs/+Z c=1 sm=1 tr=0 ts=6b17e4f5 cx=c_pps
+ a=72HoHk1woDtn7btP4rdmlg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=YMgV9FUhrdKAYTUUvYB2:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=rvHFxZIZ6k1vOEDfZ7IA:9 a=QEXdDO2ut3YA:10 a=kA6IBgd4cpdPkAWqgNAz:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfX2RqspeZIMG0+
+ fepQDES+7Udjwi1jyqwAnrGDowGfRIkBWIU7KuH4towuvC6FYU05+2heMrVsjZWF4mDnN7qcrDS
+ Q5Se28QRZNDeG9a6DKc1MqVWT+admJ0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfX1paAmLvBrIAH
+ H0R4S/KbK6SCnnRIO/Sbv9dpL/JFdia3JwCGTYTiQ+VKTXX0TObHoYkt37Tu+B3LPTyNebXtAfv
+ U+Y8Iqv6WaLd6W+O5pTZQfttkSPoglKJ6p9bdiDa6v9+YJZC8wrO0ZgquJ/mwuITuMb2i7LEWSU
+ CpZUNJHwaUHwnyYKVyHmxSwnSeTWRc+Mzc0NVORt8xYdkB8Wr1zM2l7n/uTRkHLapNmmpETOeFb
+ FDW5oWIXsCkhXOJXUaW2fGrJDB6qr7cc9s/9iqfHGbmf6V5uefnFCxPIqMjYJWxADJTl9sLnyJG
+ 15t9QXLIO2Dno/Pr//lfprFL68J7t9CNgcyfrsOqAQ2Y6Uu8sWoWvVEMToIdb1je8YeKQ9DlRkp
+ EahW8aTRjdCzN/IFEO8S6um+gdlTlTANtcqI9dQDmaoFY4P0XCqVPWWbA7ZNIX44ENV5BRvhzPc
+ p2zk54GCsXC+W057EEg==
+X-Proofpoint-ORIG-GUID: jlLFjEGN9o3aGZaVJZHhC2r_UJECxeMQ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ malwarescore=0 clxscore=1015 suspectscore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080037
 
-On 12/8/26 12:23, Wenmeng Liu wrote:
-> Add TLMM pinctrl states for the camera master clock GPIOs so camera
-> sensor nodes can select the proper MCLK pin functions.
-> 
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+On Mon, Dec 7, 2026 at 7:39=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 10 potential
+> issues to consider:
+> - [High] nvmem: qcom-eth-mac: dangling read_post_process callback on
+>   unload or failure
+> - [Medium] nvmem: qcom-eth-mac: fw_devlink_purge_absent_suppliers()
+>   breaks device links
+> - [Medium] nvmem: qcom-eth-mac: 32-bit size_t overflow in eFuse bounds
+>   check
+> - [Medium] nvmem: qcom-eth-mac: use-after-free of priv during
+>   nvmem_unregister()
+> - [Medium] nvmem: qcom-eth-mac: priv on parent device leaks on error and
+>   rebind
+> - [Medium] nvmem: qcom-eth-mac: mid-loop failure leaves dangling cells
+>   in nvmem
+> - [Medium] nvmem: qcom-eth-mac: qcom_eth_mac_add_cells() rejects
+>   unaligned cell offsets
+> - [Low] nvmem: qcom-eth-mac: malformed qcom,byte-mask errors silently
+>   ignored
+> - [Low] nvmem: qcom-eth-mac: contiguous cells omit reg size validation
+> - [Low] nvmem: qcom-eth-mac: header comment documents byte-mask not
+>   qcom,byte-mask
+> --
+>
+> commit 85ceb3e276917b05b5052d017949f2547a0c5a76
+> Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+>
+> nvmem: layouts: add Qualcomm eFuse Ethernet MAC address layout driver
+>
+> This commit adds an NVMEM layout driver for reading contiguous and
+> non-contiguous Ethernet MAC addresses from Qualcomm QFPROM eFuse cells,
+> using an optional byte-mask property to compact selected bytes into a
+> 6-byte MAC address.
+>
+> > diff --git a/drivers/nvmem/layouts/qcom-eth-mac.c b/drivers/nvmem/layou=
+ts/qcom-eth-mac.c
+> > new file mode 100644
+> > index 0000000000000..91ec5b513a521
+> > --- /dev/null
+> > +++ b/drivers/nvmem/layouts/qcom-eth-mac.c
+> > @@ -0,0 +1,205 @@
+> > +// SPDX-License-Identifier: GPL-2.0-only
+> > +// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> > +/*
+> > + * Qualcomm Ethernet MAC address nvmem layout driver
+> > + *
+> > + * Each cell node carries an optional "byte-mask" =E2=80=94 a bitmask =
+where bit i
+> > + * means physical byte i in the eFuse span contributes to the output M=
+AC.
+> > + * Valid bytes are compacted in ascending bit-index order into output
+> > + * positions 0..hweight(byte-mask)-1; remaining output bytes are zeroe=
+d.
+> > + * Without "byte-mask" the cell is read as a plain contiguous ETH_ALEN=
+ block.
+> > + *
+> > + * Example (SA8797P eth1 =E2=80=94 physical bytes 0-4,6 are the MAC, b=
+yte 5 belongs
+> > + * to eth0 and must be skipped):
+> > + *   reg       =3D <0x0 0x7>;   // physical span: bytes 0-6
+> > + *   byte-mask =3D <0x5f>;      // bits 0,1,2,3,4,6 =E2=86=92 output[0=
+..5]
+>
+> [Severity: Low]
+> This header comment and example refer to "byte-mask", whereas
+> qcom_eth_mac_add_cells() and the DT binding use the vendor-prefixed
+> "qcom,byte-mask" property.  Copying the example into a DTS causes the
+> driver to ignore the property and fall back to contiguous mode.
+>
+This is a regression from v5-v6 since v6 changed the property from
+byte-mask to qcom,byte-mask. Need to update.
 
-Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+> [ ... ]
+>
+> > +             if (reg[0] % QCOM_QFPROM_WORD_SIZE) {
+> > +                     dev_err(dev, "%pOF: offset 0x%x is not %u-byte al=
+igned\n",
+> > +                             child, reg[0], QCOM_QFPROM_WORD_SIZE);
+> > +                     of_node_put(info.np);
+> > +                     ret =3D -EINVAL;
+> > +                     goto out;
+> > +             }
+> > +
+> > +             info.offset =3D reg[0];
+>
+> [Severity: Medium]
+> Should qcom_eth_mac_add_cells() reject non-4-byte-aligned reg offsets
+> instead of aligning the read down and shifting byte_mask?
+>
+> The DT binding in qcom,efuse-eth-mac.yaml does not require 4-byte
+> alignment on reg, so valid layouts such as two back-to-back 6-byte
+> contiguous MAC cells at offsets 0x0 and 0x6 fail probe with -EINVAL.
+> qfprom_fixup_dt_cell_info() normally handles unaligned offsets for DT
+> cells, but calling nvmem_add_one_cell() directly bypasses that hook.
+>
+This is a valid concern. Although it doesn't affect the nord MAC
+config feature, from extension point of view, it should be more
+flexible, if two MACs share overlapping QFPROM words at
+non-word-aligned offsets, the driver must handle it.
 
--- 
-Best wishes,
-Vladimir
+> > +             mask_ret =3D of_property_read_u32(child, "qcom,byte-mask"=
+, &byte_mask);
+> > +             if (!mask_ret && byte_mask =3D=3D 0) {
+> > +                     dev_err(dev, "%pOF: byte-mask must not be zero\n"=
+, child);
+> > +                     of_node_put(info.np);
+> > +                     ret =3D -EINVAL;
+> > +                     goto out;
+> > +             }
+> > +
+> > +             if (byte_mask) {
+>
+> [Severity: Low]
+> Can a malformed qcom,byte-mask property silently fall back to the
+> contiguous MAC layout here?
+>
+> of_property_read_u32() returns -EINVAL when the property is absent,
+> but returns -ENODATA or -EOVERFLOW when the property is present with
+> no value or fewer than 4 bytes, leaving byte_mask at 0.  Rejecting any
+> mask_ret other than 0 or -EINVAL avoids silently reading unintended
+> contiguous eFuse bytes.
+>
+This is worth fixing, it helps to reject any malformed byte-mask
+property in the dtsi.
+
+> [ ... ]
+>
+> > +             } else {
+> > +                     /* contiguous: use a full consecutive mask */
+> > +                     byte_mask =3D (1U << ETH_ALEN) - 1U;
+> > +                     raw_len =3D ALIGN(ETH_ALEN, QCOM_QFPROM_WORD_SIZE=
+);
+> > +             }
+>
+> [Severity: Low]
+> Should this contiguous branch validate that reg[1] is at least
+> ETH_ALEN?  Without that check, an undersized DT cell span such as
+> reg =3D <0x0 0x4> is accepted and reads beyond its declared span into
+> adjacent eFuse bytes.
+>
+I think the more proper design should be make contiguous branch
+flexible as well, reg[1] contiguous bytes are read and the remaining
+output bytes are zero-filled, make reg[1] as the byte-mask.
+But reg[1] should be limited to [1, 6].
+
+> [ ... ]
+>
+> > +             if ((size_t)info.offset + (size_t)raw_len > nvmem_dev_siz=
+e(nvmem)) {
+> > +                     dev_err(dev, "%pOF: offset %u + raw_len %u exceed=
+s device size %zu\n",
+> > +                             child, info.offset, raw_len, nvmem_dev_si=
+ze(nvmem));
+> > +                     of_node_put(info.np);
+> > +                     ret =3D -EINVAL;
+> > +                     goto out;
+> > +             }
+>
+> [Severity: Medium]
+> Can (size_t)info.offset + (size_t)raw_len wrap around on 32-bit
+> architectures and bypass the device-size check?
+>
+> NVMEM_LAYOUT_QCOM_ETH_MAC only depends on OF, so it can be built on
+> 32-bit platforms where size_t is 32 bits.  With info.offset =3D
+> 0xfffffffc and raw_len =3D 8, the addition wraps to 4, passes the bounds
+> check, and leads to out-of-bounds MMIO reads in qfprom_reg_read().
+> Using check_add_overflow() or size_add() avoids the wraparound.
+>
+Make sense, will fix this.
+
+> > +             /* allocate against nvmem parent so priv outlives layout =
+unbind */
+> > +             priv =3D devm_kzalloc(layout->dev.parent, sizeof(*priv), =
+GFP_KERNEL);
+> > +             if (!priv) {
+> > +                     of_node_put(info.np);
+> > +                     ret =3D -ENOMEM;
+> > +                     goto out;
+> > +             }
+>
+> [Severity: Medium]
+> Can qcom_eth_mac_post_process() suffer a use-after-free of priv if
+> nvmem_unregister() races with an active nvmem_cell_read()?
+>
+> layout->dev.parent is &nvmem->dev.  In __nvmem_cell_read(),
+> nvmem->srcu is released before nvmem_reg_read() returns, leaving
+> cell->read_post_process(cell->priv, ...) unsynchronized with
+> nvmem_unregister().  Meanwhile, device_del(&nvmem->dev) calls
+> devres_release_all() even while a consumer still holds a reference
+> from of_nvmem_cell_get():
+>
+> CPU0                              CPU1
+> nvmem_cell_read()
+>   __nvmem_cell_read()
+>     nvmem_reg_read()
+>       srcu_read_unlock(&nvmem->srcu)
+>                                   nvmem_unregister()
+>                                     synchronize_srcu(&nvmem->srcu)
+>                                     device_unregister(&nvmem->dev)
+>                                       device_del(&nvmem->dev)
+>                                         devres_release_all()
+>                                           kfree(priv)
+>     qcom_eth_mac_post_process(priv, ...)
+>       p->raw_len / p->byte_mask  <-- use-after-free
+>
+> Because raw_len is already passed as the bytes parameter and byte_mask
+> fits in a u32, a heap-allocated priv struct may not be needed at all.
+>
+user-after-free is possible theoretically, hte most straightforward
+way to avoid this issue is to store the byte-mask info to the pointer
+itself, no heap-allocate at all.
+
+> > +             priv->byte_mask        =3D byte_mask;
+> > +             priv->raw_len          =3D raw_len;
+> > +             priv->dev              =3D layout->dev.parent;
+> > +             info.raw_len           =3D raw_len;
+> > +             info.read_post_process =3D qcom_eth_mac_post_process;
+> > +             info.priv              =3D priv;
+> > +
+> > +             ret =3D nvmem_add_one_cell(nvmem, &info);
+> > +             if (ret) {
+> > +                     of_node_put(info.np);
+> > +                     dev_err(dev, "failed to add cell %s: %d\n", info.=
+name, ret);
+> > +                     goto out;
+> > +             }
+>
+> [Severity: Medium]
+> Does allocating priv on layout->dev.parent leak those allocations on
+> probe failure or layout unbind/rebind?
+>
+> Because priv is attached to &nvmem->dev rather than &layout->dev,
+> driver core does not release it when qcom_eth_mac_probe() fails or
+> when the layout driver is unbound.  If nvmem_add_one_cell() fails, a
+> later child fails validation, or the layout is unbound and rebound,
+> the priv allocations remain attached to &nvmem->dev until the parent
+> NVMEM device is unregistered.
+>
+With the above change, this issue will not exist anymore as there is
+no heap-allocation anymore.
+
+> [Severity: Medium]
+> Does a mid-loop failure here leave earlier cells registered in
+> nvmem->cells?
+>
+> nvmem_layout_register() returns directly when layout->add_cells()
+> fails without removing already-added cells, and nvmem_register()
+> still calls nvmem_populate_sysfs_cells() even if layout probe fails.
+> Those leftover cells then remain exposed in sysfs with
+> read_post_process pointing into qcom-eth-mac even though the layout
+> device is unbound and the module can be unloaded.  Validating all
+> child nodes before registering cells avoids partial registration on
+> DT errors.
+>
+Agree, this need to be fixed to strictly avoid malformed DT defines.
+
+> [ ... ]
+>
+> > +     if (!ret) {
+> > +             for_each_child_of_node(layout_node, child)
+> > +                     fw_devlink_purge_absent_suppliers(of_fwnode_handl=
+e(child));
+> > +     }
+>
+> [Severity: Medium]
+> Does calling fw_devlink_purge_absent_suppliers() on each child cell
+> node break managed device links between layout->dev and its Ethernet
+> consumers?
+>
+> When qcom_eth_mac_probe() returns 0, driver_bound(&layout->dev) calls
+> device_links_driver_bound() -> fw_devlink_pickup_dangling_consumers(),
+> which already adopts child cell fwnode consumers onto layout->dev as
+> managed device_links and triggers deferred probe retry.  Purging
+> those links inside add_cells() deletes them before driver core can
+> adopt them, breaking unbind, suspend/resume, shutdown, and
+> sync_state() ordering, and leaves the links permanently purged if
+> nvmem_populate_sysfs_cells() later fails and rolls back the cells.
+>
+This call fixes a rare but permanent probe failure caused by a race
+between fw_devlink's supplier evaluation and the layout driver's
+add_cells().
+Probe ordering:
+  efuse device probes
+    -> nvmem_register() creates nvmem device
+      -> layout bus schedules layout driver probe (async)
+          -> add_cells() -> nvmem_add_one_cell() per cell
+ethernet driver may probe at any point in parallel.
+Normal path (999/1000): by the time fw_devlink evaluates the eth0-mac
+fwnode as a supplier, nvmem has already claimed it, so fw_devlink sees
+it as satisfied and does not block.
+
+Rare path (1/1000): fw_devlink evaluates the cell DT fwnode *before*
+layout probe completes.  The fwnode has no associated struct device
+yet, so fw_devlink classifies it as an absent supplier and permanently
+blocks the ethernet driver.  Unlike -EPROBE_DEFER this does not
+self-heal; the ethernet driver never probes.
+
+Calling fw_devlink_purge_absent_suppliers() after nvmem_add_one_cell()
+closes the race: it marks the cell fwnode FWNODE_FLAG_NOT_DEVICE and
+purges its consumer links, telling fw_devlink "this fwnode will never
+become a device, stop waiting."  Whenever fw_devlink evaluates it
+after this point it sees no pending supplier link and does not block.
+
+Regarding the concern about breaking managed device_links: nvmem cells
+are struct nvmem_cell, not struct device, so their DT fwnodes always
+have fwnode->dev =3D=3D NULL.  fw_devlink_purge_absent_suppliers() guards
+against the other case with:
+    if (fwnode->dev)
+        return;
+so it is a no-op for any fwnode that has a real device behind it.
+
+> [ ... ]
+>
+> > +static void qcom_eth_mac_remove(struct nvmem_layout *layout)
+> > +{
+> > +     nvmem_layout_unregister(layout);
+> > +}
+>
+> [Severity: High]
+> Can unloading the qcom-eth-mac module leave dangling
+> qcom_eth_mac_post_process pointers in nvmem->cells and sysfs?
+>
+> NVMEM_LAYOUT_QCOM_ETH_MAC is tristate, and nvmem_layout_unregister()
+> is currently an empty stub.  Once boot-time consumers such as
+> of_get_mac_address_nvmem() call nvmem_cell_put(), the module refcount
+> drops to 0 and rmmod succeeds while the cells remain registered in
+> nvmem->cells and exposed in sysfs.  Any subsequent read of the 0444
+> sysfs cell file calls cell->read_post_process() in unmapped module
+> text, causing a kernel crash.
+>
+> Reloading the module via modprobe also appends duplicate cell entries
+> to nvmem->cells while sysfs and nvmem_find_cell_entry_by_node() keep
+> hitting the stale first-load entry.
+>
+This is a pre-existing nvmem framework limitation, not something
+introduced by this driver.  nvmem_layout_unregister() is intentionally
+a stub in the current kernel (drivers/nvmem/core.c):
+    void nvmem_layout_unregister(struct nvmem_layout *layout)
+    {
+        /* Keep the API even with an empty stub in case we need it later */
+    }
+nvmem_device_remove_all_cells() is a static function and is not
+exported, so layout drivers cannot call it directly.
+
+pw-bot: cr
+
+Best Regards,
+Hongmei Xu
