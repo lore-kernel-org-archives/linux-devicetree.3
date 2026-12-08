@@ -1,109 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733731;
-	b=VeCnH+Y5+w1VMKd54bodMFvTXNJ9mOecVBu7UwPPDo/aYkHWGjZLENIRB9Y1OiOkfb8t
-	 WuqsjhaWth7cQEGCfK9CAtEsWtVMsoU6hTMo3309wZYarfxMrXeouaYHt7fvzcYeKKXZF
-	 C9oWDClSjjzvHLw6O+EsL6sF8GrXjj2HT4w0i5E9e/6ct0EuEQJBuDDLRXem5jtckq0pe
-	 7kyePEap3gEDrv+FyrRtXP9ypGyku0Jp8KLFR5lTF/BxBUsbW9QgtadhKc5oqZfeZ51Ky
-	 z7BEPkoRucc0TXBP/4t44xZbNcuCIS0/JBYUynkFA0j6ZbZQdJ4xsSN9URkwn4LSU9g==
+	t=1796734019;
+	b=TETuwwSaN9C5QGASSHB+uIJjxoYNwgfzW2S5x8ooVXh2mxeiLinKkdsufCCbjL1foUxi
+	 Q8bkPnfPPECr2B5LTpGqhAaMoi3QfBYYxsAjrB9T4DzXicUE6l5ylygUfP6UvvjEqRKoK
+	 Ix4hPMkfNqyvGrzZDyQ0T0IetjITCxwTCLCbGMcWFq98ylu9zwzhV1Oh7vA/XzbJpjRd+
+	 WNKqE+FRuYhupwa+vokIdFxQPT38FBvzY2FWvc0QqrZ3BUQ91+uvBJozYyeUEGPKNLCsX
+	 yeIkat5lyN9kcT40MMRATqykaicFpDi4j26qm2uWNaSX7XhkaQGdOzxAtSY6bQjANKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733731;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iM86Pv2SRLDlRk5syl4Ls4Eo44+9hyX2DqCNrHfsN3I=;
-	b=YVaKgeg+Y6nGAaYQJHvwDjtXOhDYEMAGlL4MoI882L/DUuR2sixeGL98ETPXPFk/Lq/E
-	 0Ag1fVB0upeQIrOQRIzvlOOWlNS82lJypb8achSmVifh12P4rahBytSg4Um2rSZdPQb2u
-	 jrEQ02h79AbCYzq1J9pT12X8fwN709nKOCq/mfAfsEGkIbzaDgfZdRDPX/Sr1GxtHfQld
-	 Hh3L19iSi/yULOrFahjKiOZPctVRD6DN/UvgN+VLCGwwHUtGFZvFmoii1qmT0QztEmFd3
-	 YtGl6rw5Ie8/pa0bNENkXrOt5+17PkcKXZUT6lOEcd6olI6MxD3SbTx2sVK91cXyBjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734019;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=hUVkqpUf+ny4grwyF0TcM203bWKkmTe16R9PvO5ZYfU=;
+	b=qxNzLVVkGV/1kVM7VTw9XAH2Str9TeuOIqhk247V2zGaiNRmC+3F+k5C9EePsRXioKoC
+	 0JGRK/bajMIhNx66yVkNPOhRmNTomGkCQYz/yQSE7gySj23sy8fECiNugf/KlRUFw2ShQ
+	 32VCkIFNW3elgy0vHzZIFajQ/IxH3ENPSecZY4Iw7XLKAST72YlQAuVr8XC+eD6f9TVat
+	 iTAcgF/TnjvTJo+PbQr/iCh7U2zjQk4Kuug161NQVaxFmqgSH76E0wHvJEfFAdYaN+XTu
+	 rgx2KO0lbn4ep7YTVo7IDdjm0g6axHNRLsy5DnPBsEmrgSSuOF9Iw6K7DYK4Ea+w0+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="a/HUCdo2";
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nm3QuNFP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A4B6606A330
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 12:42:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A4B6606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1126F606A6B9;
+	Tue,  8 Dec 2026 12:46:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a/HUCdo2
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5273da69b9so590982966b.0
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 04:42:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796733729; x=1797338529; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iM86Pv2SRLDlRk5syl4Ls4Eo44+9hyX2DqCNrHfsN3I=;
-        b=a/HUCdo2YJrTygUHSvts9hrGbGj/yDJLMBqZ6j4S1XWKZ521VNZ5OwimEndPLgVJkU
-         i40CY4SARTbhP8hxuqX5QYxD1lUUfmQBNoKiGlA49utZ6QDYS9cH43Mz9GhBG+K5Be83
-         1jn8Vz6/uymLcEm+//oon2aiMROYg5l+dHRWPCEyVB574BHKA3gJfi5GpnrkVR1X5E00
-         yLoU7cRHn3WT/xZPJDbGP0O4JwGwl43mnFNpnz0xaInU0rLCnaUui92xm0lafuyZTwd+
-         JydSE3OThCguLFQQII/imr4A07F4/rksGY4/lT7lNirv/RWPJcyZIOWCr6fKBYkJ5DyD
-         yiow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796733729; x=1797338529;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iM86Pv2SRLDlRk5syl4Ls4Eo44+9hyX2DqCNrHfsN3I=;
-        b=SunWB97LvOVv6EI53E/scbjTpIbPilq+t/DSdUhyN1xV8fxHbnWQrC6wuYamM8+fEa
-         rH1MD33YccuV3ENkXK08cY+o8P+EIDPN1D2l6tl7MaSZHBQwROlVCnGkpi5Op7t3j3cD
-         v8GMAZena67pRTHGVsoXSOFm0Qwv/Ghu7wMh2IJye43aYMw2NBXTaLPzx7JaAfoVaPTM
-         0FLF2xd/EPH+/AEUSYmIOgavMkGDpdlQZJxKP/B4ONvCklHsyqrS+xr/bRfCVF3/fX0J
-         XbE26AIEdvixp8mIroQTc3sXOlCLOqoLLpL5MnFHC9dQwJ/Y6L0td8LLrXlX7yeRoaxM
-         Y5OA==
-X-Forwarded-Encrypted: i=1; AL+hErHHg/Y+T9RBob7f5ejZQi5hyLiOmiSPX3GRRR8YvGAFHQS/WpGWwOqO2M2cb41f44MOP6tQpiSOGzk+@vger.kernel.org
-X-Gm-Message-State: APuU4Z9n895GyTJVFS5OVUqcXWuulAeuWYsbBdHSDUVZT3kw2u8hIRZ1
-	kyETq5MPcVqTGyd5v+eZOzwQKpJB1EmQ59StFn12sCVusSz9wrU+a+XG
-X-Gm-Gg: AZFdTZfNrhnwuO5dkqmge5gkvITJuCGqPVyT+oLadTRm7p5PusCtcKxp8gdzQlRzVMM
-	dDkq4TsH+zt53b5qc0qcSeqR3l1pfHQLcakn/dFoP+sO5WIlhaBnwAIGD+FA1EOxT1Z5KvG79XU
-	E0ybfKiY0EmYEgNz2SoAvy9zIPK9Ud9NJSWTZPkWTW1fuxqA8DviTX8oMsysnS7vNN4Zb+ibBZ7
-	sYEowWfr9qRy7rgynP3ncMHjSiX8l4G5qJdgqVB8sbnPQNIEfdaX3XNmZEN9Ry9XNA64fYtO9Dl
-	sNW7eBwSKDbmqycKJuNpzTD4rKcu5ni8f4HOmMEt1wjOn5RsBdpC5I7dCTmFVPxjX3XQdcV01GK
-	J3taElrfjMISCZQaL0Dn85Mk7WD9vXerDjzI/ZNDBZn2pIyPEvx/CNqiYK0a+dcZ5u1fLh6cH9L
-	NvMGflj2jSfLzqaGxFUBI2RFVZq21yn8sMLfyEIDI4DuEGHT+z7WPLddD4lwFDm8mWSuCdhLWlo
-	HQDWXQDMkcp1/aIVV5Tsulwy03mDlw/7vZpNBXbtpFIZm4KoI7Xw/tkdbCdNxSWXMeuzOPag5cE
-	lR35UwwOjHwnMyC7zFQbE0b8d4MpMdjjPkj1ZybNCiI/HM9uKfzVu+qY6r5+zWE7p6ZtZO5s6RY
-	vbdPN0Issmg==
-X-Received: by 2002:a17:906:c3c7:b0:c55:88b:8081 with SMTP id a640c23a62f3a-c55088b9764mr420362066b.44.1796733728609;
-        Tue, 08 Dec 2026 04:42:08 -0800 (PST)
-Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b7624sm513146866b.5.2026.12.08.04.42.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 04:42:08 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v10 12/12] drm/tegra: Add support for 8-bit CPU interface
-Date: Tue,  8 Dec 2026 14:41:41 +0200
-Message-ID: <20261208124141.181932-13-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208124141.181932-1-clamor95@gmail.com>
-References: <20261208124141.181932-1-clamor95@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nm3QuNFP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D0C51F00936;
+	Tue,  8 Dec 2026 12:46:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796734018;
+	bh=hUVkqpUf+ny4grwyF0TcM203bWKkmTe16R9PvO5ZYfU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Nm3QuNFPV6ZuSihQQasCVTOyaHTUY0ZHEgbffi7fOj/o4RALkcJt8pm94vm2dmTPv
+	 Uox/kXcR6IRdK0DPwym//YAik9ENP+8H2KQu8B7L/QTSUdEQnSyWZsa70jq03eAsnK
+	 wJsxiv4+ChJj+A7f4MY8yxzYAazuBZgPAy6ObWOF187o+1KFd+hA6YhHEOBCNLYngi
+	 4NF6CYd2tctu4DVNfUM82Dp+wR4kklN4AC1CyWRnPhVVfvtyRUon7BFp2REuljdCYX
+	 iN3DYgfhTqNhHHPoKuVpIlha21pCL6KlVRvtBMwBE+A3CllYkEz7tuFbmd+Rd6J3le
+	 65i9P5hcTlLcA==
+Message-ID: <sashiko-outbox-256503@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 02/16] net: ipa: refactor GSI code
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nickolay Goppen" <setotau@mainlining.org>
+Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261207-qcom-ipa2-support-v1-2-b8c03d7f69d2@mainlining.org>
+References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
+ <20261207-qcom-ipa2-support-v1-2-b8c03d7f69d2@mainlining.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -113,657 +60,184 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 12:46:58 +0000
 
-The display controller in Tegra20/30 SoCs features an 8-bit SPI interface
-that closely resembles the MIPI DBI Type B protocol and is referred to as
-'8-bit CPU'. Each display controller provides two such interfaces, which
-can be used to send MIPI DCS commands to initialize and control the panel
-while image data is transmitted via 16/18/24-line RGB.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] net: ipa: NULL dereference of channel_tre_max in gsi_init()
+  before ops setup
+- [Medium] net: ipa: ipa_trans_commit_wait() swallows 100 ms command
+  timeouts
+- [Low] net: ipa: empty commit body and duplicate
+  ipa_trans_move_pending() prototype
+- [Low] net: ipa: mutable ops pointers in struct ipa_dma and header
+  hygiene issues
+--
 
-The '8-bit CPU', although being the DC interface, is modeled using a
-bridge framework for flexibility and convenience. This implementation does
-not change the existing codebase besides registering the bus.
+commit da3b3ef5cf83f8a015c2da18f89bdb2b9e3d695f
+Author: Nickolay Goppen <setotau@mainlining.org>
 
-Suggested-by: Mikko Perttunen <mperttunen@nvidia.com> # DC command transfer
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
----
- drivers/gpu/drm/tegra/Kconfig  |   1 +
- drivers/gpu/drm/tegra/Makefile |   1 +
- drivers/gpu/drm/tegra/dbi.c    | 569 +++++++++++++++++++++++++++++++++
- drivers/gpu/drm/tegra/dc.c     |   4 +
- drivers/gpu/drm/tegra/dc.h     |   3 +
- 5 files changed, 578 insertions(+)
- create mode 100644 drivers/gpu/drm/tegra/dbi.c
+> net: ipa: refactor GSI code
+>
+> Co-developed-by: Vladimir Lypak <vladimir.lypak@gmail.com>
+> Signed-off-by: Vladimir Lypak <vladimir.lypak@gmail.com>
+> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 
-diff --git a/drivers/gpu/drm/tegra/Kconfig b/drivers/gpu/drm/tegra/Kconfig
-index 8a3b16aac5d68..6f57fd3985edc 100644
---- a/drivers/gpu/drm/tegra/Kconfig
-+++ b/drivers/gpu/drm/tegra/Kconfig
-@@ -12,6 +12,7 @@ config DRM_TEGRA
- 	select DRM_BRIDGE_CONNECTOR
- 	select DRM_DISPLAY_DP_AUX_BUS
- 	select DRM_KMS_HELPER
-+	select DRM_MIPI_DBI
- 	select DRM_MIPI_DSI
- 	select DRM_PANEL
- 	select FB_DMAMEM_HELPERS if DRM_FBDEV_EMULATION
-diff --git a/drivers/gpu/drm/tegra/Makefile b/drivers/gpu/drm/tegra/Makefile
-index e399b40d64a1d..ae7fccb3d6421 100644
---- a/drivers/gpu/drm/tegra/Makefile
-+++ b/drivers/gpu/drm/tegra/Makefile
-@@ -18,6 +18,7 @@ tegra-drm-y := \
- 	hdmi.o \
- 	mipi-phy.o \
- 	dsi.o \
-+	dbi.o \
- 	sor.o \
- 	dpaux.o \
- 	gr2d.o \
-diff --git a/drivers/gpu/drm/tegra/dbi.c b/drivers/gpu/drm/tegra/dbi.c
-new file mode 100644
-index 0000000000000..0f13505cdf0d0
---- /dev/null
-+++ b/drivers/gpu/drm/tegra/dbi.c
-@@ -0,0 +1,569 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Nvidia Tegra20/30 MIPI-DBI Type B host driver
-+ *
-+ * Copyright (C) 2026 Svyatoslav Ryhel <clamor95@gmail.com>
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/cleanup.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/iopoll.h>
-+#include <linux/kernel.h>
-+#include <linux/media-bus-format.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/of_platform.h>
-+#include <linux/property.h>
-+#include <linux/platform_device.h>
-+#include <linux/string.h>
-+
-+#include <drm/drm_atomic_helper.h>
-+#include <drm/drm_bridge.h>
-+#include <drm/drm_drv.h>
-+#include <drm/drm_mipi_dbi.h>
-+#include <drm/drm_mipi_dbi_bus.h>
-+#include <drm/drm_of.h>
-+
-+#include <video/mipi_display.h>
-+
-+#include "dc.h"
-+
-+enum tegra_dbi_dc_signal {
-+	TEGRA_DBI_COMMAND,
-+	TEGRA_DBI_DATA
-+};
-+
-+#define TEGRA_DBI_DATA_PINS_MAX			8
-+#define TEGRA_DBI_DEFAULT_BUS_WIDTH		24
-+
-+static const u32 tegra_dbi_pin_regs[] = {
-+	DC_COM_PIN_OUTPUT_ENABLE(0),
-+	DC_COM_PIN_OUTPUT_ENABLE(1),
-+	DC_COM_PIN_OUTPUT_ENABLE(2),
-+	DC_COM_PIN_OUTPUT_ENABLE(3),
-+	DC_COM_PIN_OUTPUT_POLARITY(0),
-+	DC_COM_PIN_OUTPUT_POLARITY(1),
-+	DC_COM_PIN_OUTPUT_POLARITY(2),
-+	DC_COM_PIN_OUTPUT_POLARITY(3),
-+	DC_COM_PIN_OUTPUT_DATA(0),
-+	DC_COM_PIN_OUTPUT_DATA(1),
-+	DC_COM_PIN_OUTPUT_DATA(2),
-+	DC_COM_PIN_OUTPUT_DATA(3),
-+	DC_COM_PIN_OUTPUT_SELECT(0),
-+	DC_COM_PIN_OUTPUT_SELECT(1),
-+	DC_COM_PIN_OUTPUT_SELECT(2),
-+	DC_COM_PIN_OUTPUT_SELECT(3),
-+	DC_COM_PIN_OUTPUT_SELECT(4),
-+	DC_COM_PIN_OUTPUT_SELECT(5),
-+	DC_COM_PIN_OUTPUT_SELECT(6),
-+};
-+
-+struct tegra_dbi_priv {
-+	struct device *dev;
-+	struct tegra_dc *dc;
-+	struct device_node *dbi_np;
-+
-+	struct mipi_dbi dbi;
-+	struct mipi_dbi_host dbi_host;
-+
-+	struct drm_bridge bridge;
-+	struct drm_bridge *next_bridge;
-+
-+	const struct tegra_dbi_interface *interface;
-+	u32 com_pin_backup[ARRAY_SIZE(tegra_dbi_pin_regs)];
-+
-+	u32 base_color_size;
-+	u32 disp_data_alignment;
-+	bool active;
-+};
-+
-+struct tegra_dbi_interface {
-+	u32 dc_pin;
-+	u32 rw_pin;
-+	u32 cs_pin;
-+	u32 data_pins[TEGRA_DBI_DATA_PINS_MAX];
-+};
-+
-+static inline struct tegra_dbi_priv *mipi_dbi_to_tegra_dbi(struct mipi_dbi *dbi)
-+{
-+	return container_of(dbi, struct tegra_dbi_priv, dbi);
-+}
-+
-+static inline struct tegra_dbi_priv *dbi_host_to_tegra_dbi(struct mipi_dbi_host *host)
-+{
-+	return container_of(host, struct tegra_dbi_priv, dbi_host);
-+}
-+
-+static inline struct tegra_dbi_priv *bridge_to_tegra_dbi(struct drm_bridge *bridge)
-+{
-+	return container_of(bridge, struct tegra_dbi_priv, bridge);
-+}
-+
-+static void tegra_dbi_pin_configure(struct tegra_dc *dc, u32 pin)
-+{
-+	u32 reg_idx, value;
-+
-+	reg_idx = PIN_REGISTER_INDEX(pin);
-+
-+	value = tegra_dc_readl(dc, DC_COM_PIN_OUTPUT_ENABLE(reg_idx));
-+	value &= ~PIN_VALUE_BIT(pin);
-+	tegra_dc_writel(dc, value, DC_COM_PIN_OUTPUT_ENABLE(reg_idx));
-+
-+	value = tegra_dc_readl(dc, DC_COM_PIN_OUTPUT_POLARITY(reg_idx));
-+	value &= ~PIN_VALUE_BIT(pin);
-+	tegra_dc_writel(dc, value, DC_COM_PIN_OUTPUT_POLARITY(reg_idx));
-+
-+	reg_idx = PIN_SELECT_REGISTER_INDEX(pin);
-+
-+	value = tegra_dc_readl(dc, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
-+	value &= ~PIN_OUTPUT_SELECT_MASK(PIN_SELECT_SHIFT(pin));
-+	value |= PIN_OUTPUT_SELECT_OUT(PIN_SELECT_SHIFT(pin));
-+	tegra_dc_writel(dc, value, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
-+}
-+
-+static void tegra_dbi_pin_set(struct tegra_dc *dc, u32 pin, bool value)
-+{
-+	u32 val = PIN_UNMASK_BIT(pin);
-+	u32 pin_reg = PIN_REGISTER_INDEX(pin);
-+
-+	if (value)
-+		val |= PIN_VALUE_BIT(pin);
-+
-+	tegra_dc_writel(dc, val, DC_COM_PIN_OUTPUT_DATA(pin_reg));
-+}
-+
-+static void tegra_dbi_write(struct tegra_dbi_priv *priv,
-+			    enum tegra_dbi_dc_signal signal, u8 value)
-+{
-+	struct tegra_dc *dc = priv->dc;
-+	const struct tegra_dbi_interface *interface = priv->interface;
-+
-+	tegra_dbi_pin_set(dc, interface->dc_pin, signal);
-+
-+	tegra_dbi_pin_set(dc, interface->cs_pin, 0);
-+	tegra_dbi_pin_set(dc, interface->rw_pin, 0);
-+
-+	for (int i = 0; i < TEGRA_DBI_DATA_PINS_MAX; i++)
-+		tegra_dbi_pin_set(dc, interface->data_pins[i], field_get(BIT(i), value));
-+
-+	tegra_dbi_pin_set(dc, interface->cs_pin, 1);
-+	tegra_dbi_pin_set(dc, interface->rw_pin, 1);
-+}
-+
-+static int tegra_dbi_dbi_command(struct mipi_dbi *dbi, u8 *cmd, u8 *param, size_t num)
-+{
-+	struct tegra_dbi_priv *priv = mipi_dbi_to_tegra_dbi(dbi);
-+	u8 command = *cmd;
-+
-+	/* Blocks all commands when interface is not active */
-+	if (!priv->active)
-+		return -ENODEV;
-+
-+	tegra_dbi_write(priv, TEGRA_DBI_COMMAND, command);
-+
-+	for (int i = 0; i < num; i++)
-+		tegra_dbi_write(priv, TEGRA_DBI_DATA, param[i]);
-+
-+	return 0;
-+}
-+
-+static int tegra_dbi_host_attach(struct mipi_dbi_host *host, struct mipi_dbi_device *dbidev)
-+{
-+	struct tegra_dbi_priv *priv = dbi_host_to_tegra_dbi(host);
-+	struct drm_bridge *bridge;
-+	struct device_node *ep;
-+	u32 bus_width = TEGRA_DBI_DEFAULT_BUS_WIDTH;
-+
-+	bridge = of_drm_get_bridge_by_endpoint(priv->bridge.of_node, 1, -1);
-+	if (IS_ERR(bridge))
-+		return PTR_ERR(bridge);
-+
-+	bridge->type = DRM_MODE_CONNECTOR_DPI;
-+	priv->next_bridge = bridge;
-+
-+	/* get input ep (port0/endpoint0) */
-+	ep = of_graph_get_endpoint_by_regs(priv->bridge.of_node, 0, 0);
-+	if (ep) {
-+		of_property_read_u32(ep, "bus-width", &bus_width);
-+		of_node_put(ep);
-+	}
-+
-+	switch (bus_width) {
-+	case 16:
-+		priv->base_color_size = BASE_COLOR_SIZE_565;
-+		priv->disp_data_alignment = DISP_ALIGNMENT_MSB;
-+		break;
-+	case 18:
-+		priv->base_color_size = BASE_COLOR_SIZE_666;
-+		priv->disp_data_alignment = DISP_ALIGNMENT_MSB;
-+		break;
-+	case 24:
-+		priv->base_color_size = BASE_COLOR_SIZE_888;
-+		priv->disp_data_alignment = DISP_ALIGNMENT_LSB;
-+		break;
-+	default:
-+		WARN(1, "%u bus width not supported\n", bus_width);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+static void tegra_dbi_host_detach(struct mipi_dbi_host *host, struct mipi_dbi_device *dbidev)
-+{
-+	struct tegra_dbi_priv *priv = dbi_host_to_tegra_dbi(host);
-+
-+	drm_bridge_clear_and_put(&priv->next_bridge);
-+}
-+
-+static const struct mipi_dbi_host_ops tegra_dbi_host_ops = {
-+	.attach = tegra_dbi_host_attach,
-+	.detach = tegra_dbi_host_detach,
-+};
-+
-+static int tegra_dbi_stop_dc(struct tegra_dbi_priv *priv)
-+{
-+	struct tegra_dc *dc = priv->dc;
-+	void __iomem *disp_cmd = dc->regs + (DC_CMD_DISPLAY_COMMAND << 2);
-+	u32 value;
-+	int ret;
-+
-+	value = tegra_dc_readl(dc, DC_CMD_DISPLAY_COMMAND);
-+	value &= ~DISP_CTRL_MODE_MASK;
-+	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_COMMAND);
-+
-+	/* Disable all options except cursor if enabled */
-+	value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
-+	value &= CURSOR_ENABLE;
-+	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
-+
-+	tegra_dc_commit(dc);
-+
-+	/* Ensure the DC is fully idle before reconfiguring pins */
-+	tegra_dc_writel(dc, READ_MUX, DC_CMD_STATE_ACCESS);
-+
-+	ret = readl_relaxed_poll_timeout(disp_cmd, value,
-+					 !(value & DISP_CTRL_MODE_MASK), 1000,
-+					 100000);
-+
-+	tegra_dc_writel(dc, 0, DC_CMD_STATE_ACCESS);
-+	if (ret) {
-+		dev_err(priv->dev, "timeout waiting for DC to become idle\n");
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static void tegra_dbi_init_interface(struct tegra_dbi_priv *priv)
-+{
-+	const struct tegra_dbi_interface *interface = priv->interface;
-+	struct tegra_dc *dc = priv->dc;
-+
-+	tegra_dbi_pin_configure(dc, interface->dc_pin);
-+	tegra_dbi_pin_configure(dc, interface->rw_pin);
-+	tegra_dbi_pin_configure(dc, interface->cs_pin);
-+
-+	for (int i = 0; i < TEGRA_DBI_DATA_PINS_MAX; i++)
-+		tegra_dbi_pin_configure(dc, interface->data_pins[i]);
-+}
-+
-+static void tegra_dbi_atomic_enable(struct drm_bridge *bridge,
-+				    struct drm_atomic_commit *state)
-+{
-+	struct tegra_dbi_priv *priv = bridge_to_tegra_dbi(bridge);
-+	struct drm_bridge *next_bridge = priv->next_bridge;
-+	struct tegra_dc *dc = priv->dc;
-+	u32 value, reg_idx;
-+	int ret;
-+
-+	ret = tegra_dbi_stop_dc(priv);
-+	if (ret)
-+		return;
-+
-+	tegra_dc_writel(dc, V_PULSE1_ENABLE, DC_DISP_DISP_SIGNAL_OPTIONS0);
-+	tegra_dc_writel(dc, PULSE_POLARITY_LOW, DC_DISP_V_PULSE1_CONTROL);
-+
-+	tegra_dc_writel(dc, PULSE_END(1), DC_DISP_V_PULSE1_POSITION_A);
-+	tegra_dc_writel(dc, 0, DC_DISP_V_PULSE1_POSITION_B);
-+	tegra_dc_writel(dc, 0, DC_DISP_V_PULSE1_POSITION_C);
-+
-+	value = 1 << FRAME_INIT_SEQ_CYCLES_SHIFT |
-+		DC_SIGNAL_VPULSE1 << INIT_SEQ_DC_SIGNAL_SHIFT |
-+		INIT_SEQUENCE_MODE_PLCD | SEND_INIT_SEQUENCE;
-+	tegra_dc_writel(dc, value, DC_DISP_INIT_SEQ_CONTROL);
-+
-+	/* Init cycle 1: WRITE_MEMORY_START, set LCD_PCLK and COMMAND */
-+	tegra_dc_writel(dc, MIPI_DCS_WRITE_MEMORY_START, DC_DISP_SPI_INIT_SEQ_DATA_A);
-+	tegra_dc_writel(dc, 0x0, DC_DISP_SPI_INIT_SEQ_DATA_B);
-+	tegra_dc_writel(dc, 0x0, DC_DISP_SPI_INIT_SEQ_DATA_C);
-+	tegra_dc_writel(dc, BIT(12) | BIT(14), DC_DISP_SPI_INIT_SEQ_DATA_D);
-+
-+	/*
-+	 * Set the LDC pin to V Pulse 1. The secondary interface may require
-+	 * LVP0 to be set to function 6 (V Pulse 1), but this is not confirmed.
-+	 * TODO: parameterize this if needed.
-+	 */
-+	reg_idx = PIN_SELECT_REGISTER_INDEX(PIN_LDC);
-+	value = tegra_dc_readl(dc, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
-+	value &= ~PIN_OUTPUT_SELECT_MASK(PIN_SELECT_SHIFT(PIN_LDC));
-+	value |= PIN_OUTPUT_SELECT_F4(PIN_SELECT_SHIFT(PIN_LDC));
-+	tegra_dc_writel(dc, value, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
-+
-+	value = tegra_dc_readl(dc, DC_DISP_DISP_INTERFACE_CONTROL);
-+	value &= ~BIT(8);
-+	value |= priv->disp_data_alignment;
-+	tegra_dc_writel(dc, value, DC_DISP_DISP_INTERFACE_CONTROL);
-+
-+	value = SC1_H_QUALIFIER(SC_H_QUALIFIER_NONE) |
-+		SC0_V_QUALIFIER(SC_V_QUALIFIER_VACTIVE) |
-+		SC0_H_QUALIFIER(SC_H_QUALIFIER_HACTIVE);
-+	tegra_dc_writel(dc, value, DC_DISP_SHIFT_CLOCK_OPTIONS);
-+
-+	value = tegra_dc_readl(dc, DC_DISP_DISP_COLOR_CONTROL);
-+	value &= ~BASE_COLOR_SIZE_MASK;
-+	value |= priv->base_color_size;
-+	tegra_dc_writel(dc, value, DC_DISP_DISP_COLOR_CONTROL);
-+
-+	/*
-+	 * Backup registers before unshadowing since actual register values
-+	 * may differ and their state backed up now is the correct one.
-+	 */
-+	for (int i = 0; i < ARRAY_SIZE(tegra_dbi_pin_regs); i++)
-+		priv->com_pin_backup[i] = tegra_dc_readl(dc, tegra_dbi_pin_regs[i]);
-+
-+	/* Unshadow to set up command and data pins */
-+	tegra_dc_writel(dc, WRITE_MUX | READ_MUX, DC_CMD_STATE_ACCESS);
-+
-+	tegra_dbi_init_interface(priv);
-+	priv->active = true;
-+
-+	/*
-+	 * DBI requires that the next bridge be enabled here in order to
-+	 * send DCS commands, since the interface pins will subsequently be
-+	 * reconfigured for video data.
-+	 *
-+	 * Using the prepare_prev_first flag in the panel will not work,
-+	 * because the DBI bridge requires the panel to be enabled beforehand
-+	 * for proper configuration.
-+	 */
-+	if (next_bridge && next_bridge->funcs && next_bridge->funcs->atomic_enable)
-+		next_bridge->funcs->atomic_enable(next_bridge, state);
-+
-+	tegra_dbi_pin_set(dc, priv->interface->cs_pin, 0);
-+
-+	priv->active = false;
-+
-+	tegra_dc_writel(dc, 0, DC_CMD_STATE_ACCESS);
-+
-+	for (int i = 0; i <  ARRAY_SIZE(tegra_dbi_pin_regs); i++)
-+		tegra_dc_writel(dc, priv->com_pin_backup[i],
-+				tegra_dbi_pin_regs[i]);
-+
-+	tegra_dc_commit(dc);
-+
-+	value = tegra_dc_readl(dc, DC_CMD_DISPLAY_COMMAND);
-+	value &= ~DISP_CTRL_MODE_MASK;
-+	value |= DISP_CTRL_MODE_C_DISPLAY;
-+	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_COMMAND);
-+}
-+
-+static void tegra_dbi_atomic_disable(struct drm_bridge *bridge,
-+				     struct drm_atomic_commit *state)
-+{
-+	struct tegra_dbi_priv *priv = bridge_to_tegra_dbi(bridge);
-+	struct drm_bridge *next_bridge = priv->next_bridge;
-+	struct tegra_dc *dc = priv->dc;
-+	int ret;
-+
-+	for (int i = 0; i < ARRAY_SIZE(tegra_dbi_pin_regs); i++)
-+		priv->com_pin_backup[i] = tegra_dc_readl(dc, tegra_dbi_pin_regs[i]);
-+
-+	ret = tegra_dbi_stop_dc(priv);
-+	if (ret)
-+		return;
-+
-+	tegra_dc_writel(dc, WRITE_MUX | READ_MUX, DC_CMD_STATE_ACCESS);
-+
-+	tegra_dbi_init_interface(priv);
-+	priv->active = true;
-+
-+	/*
-+	 * DBI requires that the next bridge be disabled here in order to
-+	 * send DCS commands, since the interface pins will subsequently be
-+	 * reconfigured for video data and tegra_rgb_encoder_disable() will
-+	 * be called before drm_panel_unprepare() runs in post_disable.
-+	 */
-+	if (next_bridge && next_bridge->funcs && next_bridge->funcs->atomic_disable)
-+		next_bridge->funcs->atomic_disable(next_bridge, state);
-+
-+	priv->active = false;
-+
-+	tegra_dc_writel(dc, 0, DC_CMD_STATE_ACCESS);
-+
-+	for (int i = 0; i <  ARRAY_SIZE(tegra_dbi_pin_regs); i++)
-+		tegra_dc_writel(dc, priv->com_pin_backup[i],
-+				tegra_dbi_pin_regs[i]);
-+
-+	tegra_dc_commit(dc);
-+}
-+
-+static int tegra_dbi_atomic_check(struct drm_bridge *bridge,
-+				  struct drm_bridge_state *bridge_state,
-+				  struct drm_crtc_state *crtc_state,
-+				  struct drm_connector_state *conn_state)
-+{
-+	struct drm_display_mode *adjusted_mode = &crtc_state->adjusted_mode;
-+
-+	/* Set safe default bus flags if panel does not specify them */
-+	if (!bridge_state->input_bus_cfg.flags)
-+		bridge_state->input_bus_cfg.flags = bridge->timings->input_bus_flags;
-+
-+	/* Default to positive sync */
-+	if (!(adjusted_mode->flags &
-+	      (DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_NHSYNC)))
-+		adjusted_mode->flags |= DRM_MODE_FLAG_PHSYNC;
-+
-+	if (!(adjusted_mode->flags &
-+	      (DRM_MODE_FLAG_PVSYNC | DRM_MODE_FLAG_NVSYNC)))
-+		adjusted_mode->flags |= DRM_MODE_FLAG_PVSYNC;
-+
-+	return 0;
-+}
-+
-+static int tegra_dbi_attach(struct drm_bridge *bridge,
-+			    struct drm_encoder *encoder,
-+			    enum drm_bridge_attach_flags flags)
-+{
-+	struct tegra_dbi_priv *priv = bridge_to_tegra_dbi(bridge);
-+
-+	if (!priv->next_bridge)
-+		return -EPROBE_DEFER;
-+
-+	return drm_bridge_attach(bridge->encoder, priv->next_bridge, bridge,
-+				 flags);
-+}
-+
-+static enum drm_mode_status tegra_dbi_mode_valid(struct drm_bridge *bridge,
-+						 const struct drm_display_info *info,
-+						 const struct drm_display_mode *mode)
-+{
-+	if (mode->hdisplay > 800)
-+		return MODE_H_ILLEGAL;
-+
-+	if (mode->vdisplay > 800)
-+		return MODE_V_ILLEGAL;
-+
-+	return MODE_OK;
-+}
-+
-+static const struct drm_bridge_funcs tegra_dbi_funcs = {
-+	.attach = tegra_dbi_attach,
-+	.mode_valid = tegra_dbi_mode_valid,
-+
-+	.atomic_enable = tegra_dbi_atomic_enable,
-+	.atomic_disable = tegra_dbi_atomic_disable,
-+	.atomic_check = tegra_dbi_atomic_check,
-+
-+	.atomic_create_state = drm_atomic_helper_bridge_create_state,
-+	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
-+	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
-+};
-+
-+static const struct tegra_dbi_interface tegra_dbi_idx[] = {
-+	/* Nvidia Primary 8-bit CPU interface configuration */
-+	{
-+		.dc_pin = PIN_LDC,
-+		.rw_pin = PIN_LSC0,
-+		.cs_pin = PIN_LCSN,
-+		.data_pins = {
-+			PIN_LD0, PIN_LD1, PIN_LD2, PIN_LD3,
-+			PIN_LD4, PIN_LD5, PIN_LD6, PIN_LD7,
-+		},
-+	},
-+	/* Nvidia Secondary 8-bit CPU interface configuration */
-+	{
-+		.dc_pin = PIN_LVP0,
-+		.rw_pin = PIN_LSC1,
-+		.cs_pin = PIN_LM0,
-+		.data_pins = {
-+			PIN_LHP1, PIN_LM1, PIN_LDI, PIN_LPP,
-+			PIN_LPW0, PIN_LPW2, PIN_LVP1, PIN_LHP0,
-+		},
-+	},
-+};
-+
-+static const struct drm_bridge_timings default_tegra_dbi_timings = {
-+	.input_bus_flags = DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
-+			   DRM_BUS_FLAG_SYNC_SAMPLE_NEGEDGE |
-+			   DRM_BUS_FLAG_DE_HIGH,
-+};
-+
-+static void tegra_dbi_node_put(void *dbi_np)
-+{
-+	of_node_put(dbi_np);
-+}
-+
-+int tegra_dc_dbi_probe(struct tegra_dc *dc)
-+{
-+	struct device *dev = dc->dev;
-+	struct device_node *dbi_np __free(device_node) =
-+		of_get_available_child_by_name(dev_of_node(dev), "dbi");
-+	struct mipi_dbi_device *dbidev;
-+	struct tegra_dbi_priv *priv;
-+	struct device_node *np;
-+	u32 interface = 0;
-+	int ret;
-+
-+	/* Missing node means that DBI is not used, continue DC probe */
-+	if (!dbi_np)
-+		return 0;
-+
-+	of_property_read_u32(dbi_np, "nvidia,interface", &interface);
-+	if (interface != 0 && interface != 1)
-+		return dev_err_probe(dev, -EINVAL, "Wrong interface value: %d\n", interface);
-+
-+	priv = devm_drm_bridge_alloc(dev, struct tegra_dbi_priv, bridge,
-+				     &tegra_dbi_funcs);
-+	if (IS_ERR(priv))
-+		return PTR_ERR(priv);
-+
-+	priv->dc = dc;
-+	priv->dev = dev;
-+	priv->interface = &tegra_dbi_idx[interface];
-+	priv->dbi_np = of_node_get(dbi_np);
-+
-+	ret = devm_add_action_or_reset(dev, tegra_dbi_node_put, priv->dbi_np);
-+	if (ret)
-+		return ret;
-+
-+	/* Initialize MIPI DBI interface */
-+	mutex_init(&priv->dbi.cmdlock);
-+	priv->dbi.command = tegra_dbi_dbi_command;
-+
-+	priv->dbi_host.dev = dev;
-+	priv->dbi_host.dbi = &priv->dbi;
-+	priv->dbi_host.ops = &tegra_dbi_host_ops;
-+
-+	priv->bridge.of_node = priv->dbi_np;
-+	priv->bridge.timings = &default_tegra_dbi_timings;
-+
-+	ret = devm_drm_bridge_add(dev, &priv->bridge);
-+	if (ret)
-+		return ret;
-+
-+	np = of_graph_get_remote_node(dbi_np, 1, -1);
-+	if (!np)
-+		return -EINVAL;
-+
-+	dbidev = devm_mipi_dbi_device_register(dev, &priv->dbi_host, np);
-+	of_node_put(np);
-+	if (IS_ERR(dbidev))
-+		return dev_err_probe(dev, PTR_ERR(dbidev),
-+				     "Failed to register DBI device\n");
-+
-+	return 0;
-+}
-diff --git a/drivers/gpu/drm/tegra/dc.c b/drivers/gpu/drm/tegra/dc.c
-index c9df14544ced0..b491aa00bd101 100644
---- a/drivers/gpu/drm/tegra/dc.c
-+++ b/drivers/gpu/drm/tegra/dc.c
-@@ -3381,6 +3381,10 @@ static int tegra_dc_probe(struct platform_device *pdev)
- 		}
- 	}
- 
-+	err = tegra_dc_dbi_probe(dc);
-+	if (err)
-+		return dev_err_probe(&pdev->dev, err, "failed to probe DBI\n");
-+
- 	err = tegra_dc_rgb_probe(dc);
- 	if (err < 0 && err != -ENODEV)
- 		return dev_err_probe(&pdev->dev, err,
-diff --git a/drivers/gpu/drm/tegra/dc.h b/drivers/gpu/drm/tegra/dc.h
-index f6afa48e31b0b..8497ba845b601 100644
---- a/drivers/gpu/drm/tegra/dc.h
-+++ b/drivers/gpu/drm/tegra/dc.h
-@@ -177,6 +177,9 @@ void tegra_dc_rgb_remove(struct tegra_dc *dc);
- int tegra_dc_rgb_init(struct drm_device *drm, struct tegra_dc *dc);
- int tegra_dc_rgb_exit(struct tegra_dc *dc);
- 
-+/* from dbi.c */
-+int tegra_dc_dbi_probe(struct tegra_dc *dc);
-+
- #define DC_CMD_GENERAL_INCR_SYNCPT		0x000
- #define DC_CMD_GENERAL_INCR_SYNCPT_CNTRL	0x001
- #define  SYNCPT_CNTRL_NO_STALL   (1 << 8)
--- 
-2.53.0
+[Severity: Low]
+The commit message body is empty.  It should explain why GSI is being
+abstracted behind struct ipa_dma callbacks, summarize the renames and
+BAM-oriented additions, and justify the behavioral change in
+ipa_trans_commit_wait() (switching from an unbounded wait to a 100 ms
+timeout).
 
+Also, ipa_trans_move_pending() is declared identically in both
+drivers/net/ipa/ipa_dma_private.h and drivers/net/ipa/ipa_trans.h.
+
+> diff --git a/drivers/net/ipa/gsi.c b/drivers/net/ipa/gsi.c
+> index 624649484d627..cf6a1881ec837 100644
+> --- a/drivers/net/ipa/gsi.c
+> +++ b/drivers/net/ipa/gsi.c
+
+[ ... ]
+
+> @@ -2387,6 +2390,20 @@ int gsi_init(struct gsi *gsi, struct platform_devi=
+ce *pdev,
+> =20
+>  	mutex_init(&gsi->mutex);
+> =20
+> +	gsi->setup =3D gsi_setup;
+> +	gsi->teardown =3D gsi_teardown;
+> +	gsi->exit =3D gsi_exit;
+> +	gsi->suspend =3D gsi_suspend;
+> +	gsi->resume =3D gsi_resume;
+> +	gsi->channel_tre_max =3D gsi_channel_tre_max;
+> +	gsi->channel_start =3D gsi_channel_start;
+> +	gsi->channel_stop =3D gsi_channel_stop;
+> +	gsi->channel_reset =3D gsi_channel_reset;
+> +	gsi->channel_suspend =3D gsi_channel_suspend;
+> +	gsi->channel_resume =3D gsi_channel_resume;
+> +	gsi->channel_update =3D gsi_channel_update;
+> +	gsi->trans_commit =3D gsi_trans_commit;
+> +
+>  	return 0;
+
+[Severity: High]
+Does gsi_channel_init() dereference a NULL gsi->channel_tre_max pointer
+here?
+
+ipa_probe() zero-allocates struct ipa with kzalloc_obj(*ipa), and
+gsi_init() calls gsi_channel_init() before assigning the callbacks above.
+gsi_channel_init() -> gsi_channel_init_one() -> ipa_channel_trans_init()
+calls ipa_channel_tre_max(), which now invokes
+dma_subsys->channel_tre_max(), causing a NULL pointer dereference on every
+GSI probe.  The callbacks need to be assigned before gsi_channel_init().
+
+> diff --git a/drivers/net/ipa/gsi.h b/drivers/net/ipa/ipa_dma.h
+> similarity index 55%
+> rename from drivers/net/ipa/gsi.h
+> rename to drivers/net/ipa/ipa_dma.h
+> index 9d8e05d950e34..1d56e61c22b5d 100644
+> --- a/drivers/net/ipa/gsi.h
+> +++ b/drivers/net/ipa/ipa_dma.h
+
+[ ... ]
+
+> @@ -149,67 +153,102 @@ struct gsi {
+>  	int result;			/* Negative errno (generic commands) */
+>  	struct completion completion;	/* Signals GSI command completion */
+>  	struct mutex mutex;		/* protects commands, programming */
+> -	struct gsi_channel channel[GSI_CHANNEL_COUNT_MAX];
+> +
+> +	int (*setup)(struct ipa_dma *dma_subsys);
+> +	void (*teardown)(struct ipa_dma *dma_subsys);
+> +	void (*exit)(struct ipa_dma *dma_subsys);
+> +	void (*suspend)(struct ipa_dma *dma_subsys);
+> +	void (*resume)(struct ipa_dma *dma_subsys);
+> +	u32 (*channel_tre_max)(struct ipa_dma *dma_subsys, u32 channel_id);
+> +	int (*channel_start)(struct ipa_dma *dma_subsys, u32 channel_id);
+> +	int (*channel_stop)(struct ipa_dma *dma_subsys, u32 channel_id);
+> +	void (*channel_reset)(struct ipa_dma *dma_subsys, u32 channel_id,
+> +			      bool doorbell);
+> +	int (*channel_suspend)(struct ipa_dma *dma_subsys, u32 channel_id);
+> +	int (*channel_resume)(struct ipa_dma *dma_subsys, u32 channel_id);
+> +	void (*channel_update)(struct ipa_channel *channel);
+> +	void (*trans_commit)(struct ipa_trans *trans, bool ring_db);
+> +
+> +	struct ipa_channel channel[GSI_CHANNEL_COUNT_MAX];
+
+[Severity: Low]
+This isn't a bug, but embedding 13 writable function pointers directly in
+the heap-allocated struct ipa_dma increases writable function-pointer
+surface and duplicates the assignments per backend.  A single pointer to a
+static const struct ipa_dma_ops table would keep the ops in read-only
+memory.
+
+A few minor header hygiene items as well: ipa_trans_move_pending() is
+declared in both ipa_dma_private.h and ipa_trans.h; gsi_channel_update()
+is only referenced inside gsi.c and can be made static (dropping its
+prototype from ipa_dma_private.h); and the renamed headers ipa_dma.h,
+ipa_dma_private.h, and ipa_trans.h still use the old _GSI_H_,
+_GSI_PRIVATE_H_, and _GSI_TRANS_H_ include guards.
+
+> diff --git a/drivers/net/ipa/gsi_trans.c b/drivers/net/ipa/ipa_trans.c
+> similarity index 79%
+> rename from drivers/net/ipa/gsi_trans.c
+> rename to drivers/net/ipa/ipa_trans.c
+> index ecd9a3b8754f6..ee4e611f5c341 100644
+> --- a/drivers/net/ipa/gsi_trans.c
+> +++ b/drivers/net/ipa/ipa_trans.c
+
+[ ... ]
+
+> @@ -595,58 +596,64 @@ static void __gsi_trans_commit(struct gsi_trans *tr=
+ans, bool ring_db)
+
+[ ... ]
+
+>  /* Commit a GSI transaction and wait for it to complete */
+> -void gsi_trans_commit_wait(struct gsi_trans *trans)
+> +void ipa_trans_commit_wait(struct ipa_trans *trans)
+>  {
+> +	struct device *dev =3D trans->dma_subsys->dev;
+> +
+>  	if (!trans->used_count)
+>  		goto out_trans_free;
+> =20
+>  	refcount_inc(&trans->refcount);
+> =20
+> -	__gsi_trans_commit(trans, true);
+> +	trans->dma_subsys->trans_commit(trans, true);
+> =20
+> -	wait_for_completion(&trans->completion);
+> +	if (!wait_for_completion_timeout(&trans->completion,
+> +					 msecs_to_jiffies(100)))
+> +		dev_err(dev, "transaction timeout (ch%u, %u TREs)\n",
+> +			trans->channel_id, trans->used_count);
+> =20
+>  out_trans_free:
+> -	gsi_trans_free(trans);
+> +	ipa_trans_free(trans);
+>  }
+
+[Severity: Medium]
+Can ipa_trans_commit_wait() return silently after 100 ms while the command
+transaction is still in flight?
+
+On timeout, ipa_trans_commit_wait() logs an error, drops only the caller's
+extra reference via ipa_trans_free(), and returns void without cancelling
+the transaction or propagating an error.  Callers assume synchronous
+completion: for example, ipa_mem_setup() immediately writes
+LOCAL_PKT_PROC_CNTXT and returns 0 while header initialization and memory
+zeroing commands may still be pending, and
+ipa_endpoint_modem_exception_reset_all() proceeds straight into an
+unbounded ipa_cmd_pipeline_clear_wait().
+
+If a command genuinely stalls, its TRE reservation stays pinned at
+refcount 1 and gsi_channel_trans_quiesce() will still block indefinitely
+in wait_for_completion() when the channel is stopped.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-qcom-ipa2-=
+support-v1-0-b8c03d7f69d2@mainlining.org?part=3D2
