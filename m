@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723230;
-	b=kpiDEOu3xyA0wj0NXYNntB8kNwR0MYgbPLyeblypsPV2WGdzVeQhbw0dbyLMdmXvH1XS
-	 DpuXeb95Et4PQHKPZJh1vh5ZK4Sg7foyhwH17d/P9AVAmPZAYwqX23x/T4UElJfKTKtKG
-	 Zl63GNTMFdJr/lDYfw60KXi/Z5L8oiZf9S7Npn+MTb0Jk7SSodCz819JJED5oupWMyqN1
-	 uUPPviU3qyES+7pf+UOLpVg2Pv1r+PjkaX4aYvttzyXB0KJ9V3Vq5O/hhxBY+23128XVn
-	 kwaQesNB3KjMZn3MCYE6vSYxaVdiAjYjdKw2l6kkB90Z275eSRBHeAKmJ2ODJqkllYw==
+	t=1796723228;
+	b=ygawZH+uSmU1MyA3GKHIo76Ffq0lEA9pzM+HJxM6WKTtjUkafU2yiL+MXIJqqeJTFtn9
+	 PO7eFtxdVXGHgy0sQbxZoo5iLuJLaTb9PP8s/wUGlrYT5FX3i//mwKNAzSi7TzugfhdZg
+	 QqFs7B/lPq+qaGM2vnK5a5YqbBztG1HYh32gSnH2tIxAVMLD9ETOlKXxY3MfQMqdSxrXo
+	 To4YouoOR/KLN3fCinB0QP8p0u0oZf48hBtguIvrIbaq0gGrT1aOx5iIRo+fbLj7MJ1x7
+	 11Jk9bL9h7hxje+MyiFBaBth/c+DjzwOT+grG3rq/QIgEpRSs8BfJPfg2rjtzFv92qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723230;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723228;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZTjMKAaOKzPXy9OCAMFmAkbSoTixk1ZU7kpyfdiz4Xk=;
-	b=kERIBU2q5Abr+nGuGhInI5zfG1rAbthqKUU4PdxwVjzr/sB1nE3eAAdukmj5LQeyZAwl
-	 JnkXMAYf/gNCffI/EJ6EccOj6Lsa7pyHdW22KzFc3Fp6zSz1/6MSERWSxFf6u7usw4fhv
-	 mr3zJpO+pjO7WgVpxPXKkrd5CHfb4gQyqA1jQkAkafTwkqjPPa/900u6FIhD5dFqK7iKH
-	 7kIzhZu3MVYmpcDzPkCXuejEiYgxa2/MDha+vYrsjhmiql9OsxXXVdFk2iAmARdQmwUq/
-	 yaAkiVhBSeBlAVGF+mrGKoeN+8wR4CcrU8OhUjZTm1wEWspS7XCuYjedSUOzqsWzQQA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+YV6tTTJy9gk9CqNAvS3DSaBMRH1VzM/wzQbUX958C8=;
+	b=4Ia/XghvrgUddl+q2AdJi+Nt/AHvwOKLZxlVPoEYQd96BZTsHu5mJoXETvNDh4N/GfHF
+	 KKDnPiZSRzdDVrmMueobRhd95U/1ulxRBgQYwLt77L/KMp+jNTI85+bvVWKAkDhXMiga3
+	 z6e50Y6NOKTTPaQTKOrbOtyxlwJUSMzCxqaJ/hzL7vffQHja8CIMijXLyZkjQUGSalOuV
+	 QHQjjjVyhdjYN8x8P7eua02wdfjwugiL9SWak6ATxmSd8EJpCT+9NOw/O2lcbmaYlifDe
+	 6i0D1apSNfnkHdoRQlGa4Miz+tJLLxC4V70OadJjnmDf3sxeYSVhGJ7ldgsLquKVi0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytesatwork.ch;
 	spf=pass smtp.mailfrom=bytesatwork.ch;
-	dkim=pass header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bAV3xWZ3;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=m+zHTNKu;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5442606A32F
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 09:47:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5442606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0701606A32D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 09:47:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0701606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bytesatwork.ch
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytesatwork.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bAV3xWZ3
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc0b0c5eefso2046615e9.1
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 01:47:09 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=m+zHTNKu
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so7466865e9.1
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 01:47:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytesatwork-ch.20260707.gappssmtp.com; s=20260707; t=1796723228; x=1797328028; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZTjMKAaOKzPXy9OCAMFmAkbSoTixk1ZU7kpyfdiz4Xk=;
-        b=bAV3xWZ34Yl1pE5njaT/NZUBIcHdoAKjlTRqsoMJzQSZ6rUtj9yjf3nem0mYIRMos8
-         8TFhvG7WTuuoWoEzO4raSNNuZvH+0p3PcTgFh6sZDqEJYNNo2abtN+dRYh+A9W+Fbhm9
-         FlIFahTf1IIofH4GoLTOHkwz0T2PGNPz7UnAgPkjho1c0AJULBeDKNMsAReNiW0NvuG5
-         ym4IccXHUdy9sV5ig5ST5Swny5Sj1Ha+o9CFodaeOBmeJaG/A69lsHUmbmzACpDNdV5S
-         2CIaUxbLaeJfy+SN6e+VJyCY97Fu+Ccunz5rrPzRE/mMLcDZPSEkQh9g8hRUVICMCMV0
-         cMPA==
+        d=bytesatwork-ch.20260707.gappssmtp.com; s=20260707; t=1796723225; x=1797328025; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+YV6tTTJy9gk9CqNAvS3DSaBMRH1VzM/wzQbUX958C8=;
+        b=m+zHTNKuhTB0hC5nRoyEW5de4JSlNIWHk1NPNYY8KeL6IhmzvN4vbq8IAeRuqSLpWY
+         Ja462InbMvEQIGhyeYo1E1GtuDQJL+8rCe+1I8NFVxwZtE3AZy2u9xw8BbKETut9iMcs
+         +/7lHpATEEXnpjYgLowI++AiWT8JrQW4NmHn0ANrHlz9lRY2d8MHfVXXkTYvp6CN91S7
+         jvgqetSd+xW0Dj92g1AnMhDO43NNAAJ3IoIDhQo+jNMACjPGxOHnLmGwKC9wdyLpt+V7
+         SVHgDiR1Nre5fJ+uSFJB1JNH/FC9mgs8dOkYqL8r6mRBU47s36ajkPqhEpaf4PgHXz6P
+         3vow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796723228; x=1797328028;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZTjMKAaOKzPXy9OCAMFmAkbSoTixk1ZU7kpyfdiz4Xk=;
-        b=LvtHidomSAu+jEQcl+SPlzNXYTUbBUWAbY/nQ5O86dQJ5UmyFwS9AnOgJSi4p7vnHR
-         QV4VZuz+FztCstslEsakjUyVnhl5K1CN44+WUZXi7643kkkOIBig1RitSYwvkFi94w+F
-         Vc8mV9kEiwN5n10iaJJklgBFTcJiX9fT2qIfmAhWe6LModwvDmz/mrXexjfIY6SipmEY
-         pIVsWDeyCSVJ5NR9m2z2bBLdtJ+9CkBEjV68RDOksDsal0BonlBRZGDhA1yPVs8dRnlY
-         Wj6sgXoyWpOD9l7u3liEy18U7N742eAvZvst49aowEeABDJx2xbCM9D8FFKbYwyJv9DT
-         u5Sg==
-X-Forwarded-Encrypted: i=1; AL+hErE+YTOuP1z9h7/T8VB1HQPsSWenSlIZ1kn8mcIVSzVui2Wu/ksKD6ooydIwHLdzF8h2HRKvbh/ODnBx@vger.kernel.org
-X-Gm-Message-State: APuU4Z82MMD37XYmqsTX7skYQHsxpbDu0UCPew+N6CwojeaYMRgM+xRz
-	2SGEukyRgeFPx2wcR3Lkdc7ga4XX+zWdxldT74pVc4tIT3YABoHAI7IWpKLx7AuPP/A=
-X-Gm-Gg: AZFdTZdKz8knLzoeelAgZ72gSyUnhxBNj33fqA3By1fv1b7bEjOE5TZj28xjdmfMgzq
-	GBofJWwkdWpyXRi0+WJ+/VcMUVUpeka2Mf8/up0bMwc1lmiSE2EbrBoFU0KzVV4W33kl96WC6DY
-	VoLGwA8cfoWT/Pkrg54/bsvRwFYDRpSttDf+Lu9EvIXueyQGEGIY9T/HssLXdK9FmlokqRc4OmB
-	//frSzs1+taVCKzQg0q7V/JljVXnoPXylYrmBhjGwPwsKYph75SjIbZPnfU324cRYa0kl82faf+
-	kP1jo4CzHlTr75S4Xs9Y+5abKTA+bQDEGKPED8ZlH+5++bFQqknY+rs0ZdrJacpzKv50J/exIFe
-	e75BIhzfk6fVPpcU8rNpW7PllcZa5Sxuc0Of+f3v+LdtSQ8MyqKN2CmGAxcIucjpSqtlNaOkXzw
-	DIOYsOT0qUqhGzR9gbktlKtF3N4pd6JNAmCTVx/1dhun+ijrijcHf/T2Sp+8F43sk8bxqcqy6vr
-	IYQJNvXubuJH/p6Jazwp/QvwHS5UqC7iVdH3gmmFRwDdxMqK7jOFxI11EVhDXLbEJAd/qK0jOpY
-	1EjnYZ37LXggpNdJx89+JBiegMw9V0PjKOS6jjkwAzmORWOInEtEls4t3ttqSpZOFpKmxzxOF0P
-	746Csn2Z7iMTyu60feRqkEvrEmKc88/M=
-X-Received: by 2002:a05:600c:4f04:b0:4a2:677:ad8e with SMTP id 5b1f17b1804b1-4bbeb90c4famr275043205e9.34.1796723228273;
-        Tue, 08 Dec 2026 01:47:08 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796723225; x=1797328025;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+YV6tTTJy9gk9CqNAvS3DSaBMRH1VzM/wzQbUX958C8=;
+        b=q6vOREzrrzUWJSXOgfFxR01mPle1i8/1SWnlGMq8iTD0aA2vVx88zb1woahWVC2kwb
+         OJo6lTO9f38pL8UynMeTa2Fk7azCHzW70M6RvgMiCIRbXigzH2kCfu0N77qUL9IQyndo
+         XFyeOnJlB8jYvvO4M7xQFlAM1EswYmnDNl5B0ZbtIlsxHLbBleOVw0bjZ6DAp/hshFTW
+         hErb95DhXz4HeFC0nvF4WEET9Xv6bksLnpg4i4rEgv9sWkUV9LLd5G+abV7COEyRwVzA
+         BtA9snuv7YV2rDLg8VwcviWlsw489jp8dOihKJS4IqvKMrnRjCk16ZgY/VXkzRxGUzrB
+         shUQ==
+X-Forwarded-Encrypted: i=1; AL+hErGt0CW4VmXMC2v9dB6Kt3HWGl8wQyk06aHGreVEfdHRoIneAX4HrMY6tjBZPNloxkvVl3YwQNU4+Wr5@vger.kernel.org
+X-Gm-Message-State: APuU4Z9R2Ptn73+6JJOImZWH2cdyC/o+KSooGqdq5MtYMscg8aEIgDrK
+	vVS9A6ClbAhFDAYzvb1c8fm6BTJa2RRCJs2O4gBbEQkIkkwqp1R1n0JAvmJ1yXfr3E0=
+X-Gm-Gg: AZFdTZcfLpEH1/2rQ61TDz3g45cLkI2ILPyUok7Rb/o3WkZO3MqmMl4zitzP3sxPIUg
+	XJdnTTcAagy58r32voatKn72BzWv5jutl7LCLLMClyByu6NOKhkXEY7FavBLCZQCipqtUaH6Wfq
+	e4DWFsKzkWybP3rwIRcHveq/oRn8+XkEafurfyaLFDj/C8C+s6pf+Mp6Z15MIaf8gf5O4MX/Kjm
+	GI7YD5aj7S49+ryOo8heWZIu1+mIfpbklGW/1DzON5/hmqgo+Yoxek9WpMuKZCx3FJUtliUtt+G
+	CSqawgUS78oaj7ELMKCN7+Cdisx+6A1iTE9gkBa/rboXYC76X9XhPNLdtSrI5u6sR5z3WQrWMNl
+	Nvki/fU+LPlDmWyKV6uc5jgWmURO0lTBypIfMH/gL+dx1lcvmPpghYDeeMnH0XyF5BNHG/qRsgl
+	ju7GfMtZd+eILdEDtY/UClSM5QrUYyG/ZXgFTsTDNsDyzKKnpiWdM2eywv4lXIw2iZjFOQHb7qv
+	dC19w6jfgvSXbUP5ANIYybd06GqLvEkLxyZ5Cqp5eJO244kgxv9rs6regZvLLYR5DFZUODPnDts
+	NyBhw6bcfVOLsrxka+Loth6SIZpEGhtdBQid1fNGsK/e2lDPHTFrsPPQ5n/qIiO0+6gr+IB1ca3
+	TbLp3Vhvurw==
+X-Received: by 2002:a05:600c:8b56:b0:4bb:6a78:7c42 with SMTP id 5b1f17b1804b1-4bc06ba0276mr44843265e9.1.1796723225053;
+        Tue, 08 Dec 2026 01:47:05 -0800 (PST)
 Received: from frobdeb.bytesatwork.ch (162.40.150.83.ftth.as8758.net. [83.150.40.162])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07bf4d26sm22726205e9.1.2026.12.08.01.47.06
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07bf4d26sm22726205e9.1.2026.12.08.01.47.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 01:47:07 -0800 (PST)
+        Tue, 08 Dec 2026 01:47:04 -0800 (PST)
 From: Frank Obergfell <frank.obergfell@bytesatwork.ch>
 To: Vignesh Raghavendra <vigneshr@ti.com>,
 	Nishanth Menon <nm@ti.com>,
@@ -90,12 +89,10 @@ Cc: linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Alexander Forsch <alexander.forsch@bytesatwork.ch>,
 	Frank Obergfell <frank.obergfell@bytesatwork.ch>
-Subject: [PATCH 2/2] arm64: dts: ti: Add support for K3-am625 byteENGINE on byteDEVKIT
-Date: Tue,  8 Dec 2026 10:46:52 +0100
-Message-ID: <20261208094652.524712-3-frank.obergfell@bytesatwork.ch>
+Subject: [PATCH 0/2] arm64: dts: ti: Add support for bytesatwork byteENGINE AM625
+Date: Tue,  8 Dec 2026 10:46:50 +0100
+Message-ID: <20261208094652.524712-1-frank.obergfell@bytesatwork.ch>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261208094652.524712-1-frank.obergfell@bytesatwork.ch>
-References: <20261208094652.524712-1-frank.obergfell@bytesatwork.ch>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,715 +104,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add support for the bytesatwork K3-am625 byteENGINE SOC module
-placed on the byteDEVKIT.
+This series adds Device Tree bindings and board support for the
+bytesatwork byteENGINE AM625 System-on-Module (SoM) and the
+byteDEVKIT carrier board.
 
-Signed-off-by: Frank Obergfell <frank.obergfell@bytesatwork.ch>
----
+The byteENGINE AM625 SoM is based on the TI AM6254 SoC and features
+LPDDR4 RAM, eMMC, SPI NOR flash, and RGMII Ethernet PHYs. The
+byteDEVKIT carrier board exposes interfaces such as Ethernet, USB,
+CAN, UART, I2C, and an OLDI/LVDS display interface.
+
+Note: The display node references the "youritech,et050wv05" panel
+compatible, whose binding patch has already been acked by Conor Dooley
+and is queued via drm-misc.
+
+Frank Obergfell (2):
+  dt-bindings: arm: ti: Add byteENGINE K3 am625
+  arm64: dts: ti: Add support for K3-am625 byteENGINE on byteDEVKIT
+
+ .../devicetree/bindings/arm/ti/k3.yaml        |   7 +
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
  arch/arm64/boot/dts/ti/Makefile               |   1 +
  .../arm64/boot/dts/ti/k3-am625-bytedevkit.dts | 351 ++++++++++++++++++
  .../boot/dts/ti/k3-am625-byteengine.dtsi      | 322 ++++++++++++++++
- 3 files changed, 674 insertions(+)
+ 5 files changed, 683 insertions(+)
  create mode 100644 arch/arm64/boot/dts/ti/k3-am625-bytedevkit.dts
  create mode 100644 arch/arm64/boot/dts/ti/k3-am625-byteengine.dtsi
 
-diff --git a/arch/arm64/boot/dts/ti/Makefile b/arch/arm64/boot/dts/ti/Makefile
-index da654153a35b..9e0023c24808 100644
---- a/arch/arm64/boot/dts/ti/Makefile
-+++ b/arch/arm64/boot/dts/ti/Makefile
-@@ -27,6 +27,7 @@ dtb-$(CONFIG_ARCH_K3) += k3-am625-beagleplay.dtb
- dtb-$(CONFIG_ARCH_K3) += k3-am625-beagleplay-csi2-ov5640.dtbo
- dtb-$(CONFIG_ARCH_K3) += k3-am625-beagleplay-csi2-tevi-ov5640.dtbo
- dtb-$(CONFIG_ARCH_K3) += k3-am625-beagleplay-lincolntech-lcd185-panel.dtbo
-+dtb-$(CONFIG_ARCH_K3) += k3-am625-bytedevkit.dtb
- dtb-$(CONFIG_ARCH_K3) += k3-am625-phyboard-lyra-rdk.dtb
- dtb-$(CONFIG_ARCH_K3) += k3-am625-sk.dtb
- dtb-$(CONFIG_ARCH_K3) += k3-am625-sk-microtips-mf101hie-panel.dtbo
-diff --git a/arch/arm64/boot/dts/ti/k3-am625-bytedevkit.dts b/arch/arm64/boot/dts/ti/k3-am625-bytedevkit.dts
-new file mode 100644
-index 000000000000..e2b6bbe3af3e
---- /dev/null
-+++ b/arch/arm64/boot/dts/ti/k3-am625-bytedevkit.dts
-@@ -0,0 +1,351 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 bytesatwork AG - https://www.bytesatwork.io
-+ *
-+ * based on k3-am625-sk.dts:
-+ *
-+ * Copyright (C) 2021-2022 Texas Instruments Incorporated - https://www.ti.com/
-+ */
-+
-+/dts-v1/;
-+#include <dt-bindings/net/ti-dp83867.h>
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include "k3-am625-byteengine.dtsi"
-+
-+/ {
-+	compatible = "bytesatwork,bytedevkit-am625", "bytesatwork,byteengine-am625", "ti,am625";
-+	model = "bytesatwork byteDEVKIT byteENGINE AM625";
-+
-+	aliases {
-+		serial2 = &main_uart0;
-+		mmc1 = &sdhci1;
-+		usb0 = &usb0;
-+		usb1 = &usb1;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial2:115200n8";
-+	};
-+
-+	extcon_usb0: extcon-usb0 {
-+		compatible = "linux,extcon-usb-gpio";
-+		id-gpios = <&main_gpio1 8 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&main_usb0_gpio_id_pins>;
-+		status = "okay";
-+	};
-+
-+	display0: display {
-+		compatible = "youritech,et050wv05";
-+		backlight = <&lcd_bl>;
-+		status = "okay";
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+				lcd_in0: endpoint {
-+					remote-endpoint = <&oldi_0_out>;
-+				};
-+			};
-+			port@1 {
-+				reg = <1>;
-+				lcd_in1: endpoint {
-+					remote-endpoint = <&oldi_1_out>;
-+				};
-+			};
-+		};
-+	};
-+
-+	lcd_bl: backlight {
-+		compatible = "gpio-backlight";
-+		gpios = <&main_gpio1 13 GPIO_ACTIVE_HIGH>;
-+		default-on;
-+	};
-+};
-+
-+&main_pmx0 {
-+	main_uart0_pins: main-uart0-pins {
-+		pinctrl-single,pins = <
-+			AM62X_IOPAD(0x1c8, PIN_INPUT, 0) /* (D14) UART0_RXD */
-+			AM62X_IOPAD(0x1cc, PIN_OUTPUT, 0) /* (E14) UART0_TXD */
-+		>;
-+	};
-+
-+	main_i2c1_pins: main-i2c1-pins {
-+		pinctrl-single,pins = <
-+			AM62X_IOPAD(0x1e8, PIN_INPUT, 0) /* (B17) I2C1_SCL */
-+			AM62X_IOPAD(0x1ec, PIN_INPUT, 0) /* (A17) I2C1_SDA */
-+		>;
-+	};
-+
-+	main_mmc1_pins: main-mmc1-pins {
-+		pinctrl-single,pins = <
-+			AM62X_IOPAD(0x23c, PIN_INPUT, 0) /* (A21) MMC1_CMD */
-+			AM62X_IOPAD(0x234, PIN_INPUT, 0) /* (B22) MMC1_CLK */
-+			AM62X_IOPAD(0x230, PIN_INPUT, 0) /* (A22) MMC1_DAT0 */
-+			AM62X_IOPAD(0x22c, PIN_INPUT, 0) /* (B21) MMC1_DAT1 */
-+			AM62X_IOPAD(0x228, PIN_INPUT, 0) /* (C21) MMC1_DAT2 */
-+			AM62X_IOPAD(0x224, PIN_INPUT, 0) /* (D22) MMC1_DAT3 */
-+			AM62X_IOPAD(0x240, PIN_INPUT, 0) /* (D17) MMC1_SDCD */
-+		>;
-+	};
-+
-+	main_mdio1_pins: main-mdio1-pins {
-+		pinctrl-single,pins = <
-+			AM62X_IOPAD(0x160, PIN_OUTPUT, 0) /* (AD24) MDIO0_MDC */
-+			AM62X_IOPAD(0x15c, PIN_INPUT, 0) /* (AB22) MDIO0_MDIO */
-+		>;
-+	};
-+
-+	main_rgmii1_pins: main-rgmii1-pins {
-+		pinctrl-single,pins = <
-+
-+			AM62X_IOPAD(0x014c, PIN_INPUT, 0) /* (AB17) RGMII1_RD0 */
-+			AM62X_IOPAD(0x0150, PIN_INPUT, 0) /* (AC17) RGMII1_RD1 */
-+			AM62X_IOPAD(0x0154, PIN_INPUT, 0) /* (AB16) RGMII1_RD2 */
-+			AM62X_IOPAD(0x0158, PIN_INPUT, 0) /* (AA15) RGMII1_RD3 */
-+			AM62X_IOPAD(0x0148, PIN_INPUT, 0) /* (AD17) RGMII1_RXC */
-+			AM62X_IOPAD(0x0144, PIN_INPUT, 0) /* (AE17) RGMII1_RX_CTL */
-+			AM62X_IOPAD(0x0134, PIN_OUTPUT, 0) /* (AE20) RGMII1_TD0 */
-+			AM62X_IOPAD(0x0138, PIN_OUTPUT, 0) /* (AD20) RGMII1_TD1 */
-+			AM62X_IOPAD(0x013c, PIN_OUTPUT, 0) /* (AE18) RGMII1_TD2 */
-+			AM62X_IOPAD(0x0140, PIN_OUTPUT, 0) /* (AD18) RGMII1_TD3 */
-+			AM62X_IOPAD(0x0130, PIN_OUTPUT, 0) /* (AE19) RGMII1_TXC */
-+			AM62X_IOPAD(0x012c, PIN_OUTPUT, 0) /* (AD19) RGMII1_TX_CTL */
-+		>;
-+	};
-+
-+	main_rgmii2_pins: main-rgmii2-pins {
-+		pinctrl-single,pins = <
-+			AM62X_IOPAD(0x0184, PIN_INPUT, 0) /* (AE23) RGMII2_RD0 */
-+			AM62X_IOPAD(0x0188, PIN_INPUT, 0) /* (AB20) RGMII2_RD1 */
-+			AM62X_IOPAD(0x018c, PIN_INPUT, 0) /* (AC21) RGMII2_RD2 */
-+			AM62X_IOPAD(0x0190, PIN_INPUT, 0) /* (AE22) RGMII2_RD3 */
-+			AM62X_IOPAD(0x0180, PIN_INPUT, 0) /* (AD23) RGMII2_RXC */
-+			AM62X_IOPAD(0x017c, PIN_INPUT, 0) /* (AD22) RGMII2_RX_CTL */
-+			AM62X_IOPAD(0x016c, PIN_OUTPUT, 0) /* (Y18) RGMII2_TD0 */
-+			AM62X_IOPAD(0x0170, PIN_OUTPUT, 0) /* (AA18) RGMII2_TD1 */
-+			AM62X_IOPAD(0x0174, PIN_OUTPUT, 0) /* (AD21) RGMII2_TD2 */
-+			AM62X_IOPAD(0x0178, PIN_OUTPUT, 0) /* (AC20) RGMII2_TD3 */
-+			AM62X_IOPAD(0x0168, PIN_OUTPUT, 0) /* (AE21) RGMII2_TXC */
-+			AM62X_IOPAD(0x0164, PIN_OUTPUT, 0) /* (AA19) RGMII2_TX_CTL */
-+		>;
-+	};
-+
-+	main_usb0_pins: main-usb0-pins {
-+		pinctrl-single,pins = <
-+			AM62X_IOPAD(0x0254, PIN_OUTPUT, 0) /* (C20) USB0_DRVVBUS */
-+		>;
-+	};
-+
-+	main_usb1_pins: main-usb1-pins {
-+		pinctrl-single,pins = <
-+			AM62X_IOPAD(0x0258, PIN_OUTPUT, 0) /* (F18) USB1_DRVVBUS */
-+		>;
-+	};
-+
-+	main_usb0_gpio_id_pins: main-usb0-gpio-id-pins {
-+		pinctrl-single,pins = <
-+			AM62X_IOPAD(0x0198, PIN_INPUT, 7) /* (A19) MCASP0_AXR2 GPIO1_8*/
-+		>;
-+	};
-+
-+	oldi0_pins: oldi0-pins {
-+		pinctrl-single,pins = <
-+			AM62X_IOPAD(0x260, PIN_OUTPUT, 0) /* (AA5) OLDI0_A0N */
-+			AM62X_IOPAD(0x25c, PIN_OUTPUT, 0) /* (Y6) OLDI0_A0P */
-+			AM62X_IOPAD(0x268, PIN_OUTPUT, 0) /* (AD3) OLDI0_A1N */
-+			AM62X_IOPAD(0x264, PIN_OUTPUT, 0) /* (AB4) OLDI0_A1P */
-+			AM62X_IOPAD(0x270, PIN_OUTPUT, 0) /* (Y8) OLDI0_A2N */
-+			AM62X_IOPAD(0x26c, PIN_OUTPUT, 0) /* (AA8) OLDI0_A2P */
-+			AM62X_IOPAD(0x278, PIN_OUTPUT, 0) /* (AB6) OLDI0_A3N */
-+			AM62X_IOPAD(0x274, PIN_OUTPUT, 0) /* (AA7) OLDI0_A3P */
-+			AM62X_IOPAD(0x2a0, PIN_OUTPUT, 0) /* (AD4) OLDI0_CLK0N */
-+			AM62X_IOPAD(0x29c, PIN_OUTPUT, 0) /* (AE3) OLDI0_CLK0P */
-+			AM62X_IOPAD(0x1ac, PIN_OUTPUT, 7) /* (E19) MCASP0_AFSR.GPIO1_13, PWM pin */
-+		>;
-+	};
-+
-+	touch_pins: touch-pins {
-+		pinctrl-single,pins = <
-+			AM62X_IOPAD(0x1d0, PIN_OUTPUT, 7) /* (A15) GPIO1_22 UART0_CTSN Touch Rst */
-+			AM62X_IOPAD(0x1d4, PIN_INPUT, 7) /* (B15) GPIO1_23 UART0_RTSN Touch Int */
-+		>;
-+	};
-+};
-+
-+&main_uart0 {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_uart0_pins>;
-+};
-+
-+/* SD/MMC */
-+&sdhci1 {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_mmc1_pins>;
-+	ti,driver-strength-ohm = <50>;
-+	disable-wp;
-+	no-1-8-v;
-+};
-+
-+&usb0 {
-+	dr_mode = "otg";
-+	extcon = <&extcon_usb0>;
-+	usb-role-switch;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_usb0_pins>;
-+	status = "okay";
-+};
-+
-+&usb1 {
-+	dr_mode = "host";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_usb1_pins>;
-+	status = "okay";
-+};
-+
-+&cpsw3g {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_mdio1_pins
-+		     &main_rgmii1_pins
-+		     &main_rgmii2_pins>;
-+};
-+
-+&cpsw_port1 {
-+	phy-mode = "rgmii-rxid"; /* TX delay */
-+	phy-handle = <&cpsw3g_phy0>;
-+	status = "okay";
-+};
-+
-+&cpsw_port2 {
-+	phy-mode = "rgmii-rxid"; /* TX delay */
-+	phy-handle = <&cpsw3g_phy1>;
-+	status = "okay";
-+};
-+
-+&cpsw3g_mdio {
-+	status = "okay";
-+
-+	cpsw3g_phy0: ethernet-phy@0 {
-+		reg = <0>;
-+		ti,rx-internal-delay = <DP83867_RGMIIDCTL_2_00_NS>;
-+		ti,fifo-depth = <DP83867_PHYCR_FIFO_DEPTH_4_B_NIB>;
-+		ti,min-output-impedance;
-+	};
-+
-+	cpsw3g_phy1: ethernet-phy@1 {
-+		reg = <1>;
-+		ti,rx-internal-delay = <DP83867_RGMIIDCTL_2_00_NS>;
-+		ti,fifo-depth = <DP83867_PHYCR_FIFO_DEPTH_4_B_NIB>;
-+		ti,min-output-impedance;
-+	};
-+};
-+
-+&dss {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&oldi0_pins>;
-+	status = "okay";
-+};
-+
-+&oldi0 {
-+	status = "okay";
-+};
-+
-+&oldi1 {
-+	status = "okay";
-+};
-+
-+&oldi0_port0 {
-+	oldi_0_in: endpoint {
-+		remote-endpoint = <&dpi0_out0>;
-+	};
-+};
-+
-+&oldi0_port1 {
-+	oldi_0_out: endpoint {
-+		remote-endpoint = <&lcd_in0>;
-+	};
-+};
-+
-+&oldi1_port0 {
-+	oldi_1_in: endpoint {
-+		remote-endpoint = <&dpi0_out1>;
-+	};
-+};
-+
-+&oldi1_port1 {
-+	oldi_1_out: endpoint {
-+		remote-endpoint = <&lcd_in1>;
-+	};
-+};
-+
-+&dss_ports {
-+	#address-cells = <1>;
-+	#size-cells = <0>;
-+	status = "okay";
-+
-+	port@0 {
-+		reg = <0>;
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		dpi0_out0: endpoint@0 {
-+			reg = <0>;
-+			remote-endpoint = <&oldi_0_in>;
-+		};
-+		dpi0_out1: endpoint@1 {
-+			reg = <1>;
-+			remote-endpoint = <&oldi_1_in>;
-+		};
-+	};
-+};
-+
-+&main_i2c1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_i2c1_pins
-+		     &touch_pins>;
-+	clock-frequency = <400000>;
-+	status = "okay";
-+
-+	touchscreen@5d {
-+		compatible = "goodix,gt911";
-+		reg = <0x5d>;
-+		interrupt-parent = <&main_gpio1>;
-+		interrupts = <23 IRQ_TYPE_LEVEL_LOW>;
-+		irq-gpios = <&main_gpio1 23 GPIO_ACTIVE_HIGH>;
-+		reset-gpios = <&ioexpander 7 GPIO_ACTIVE_HIGH>;
-+	};
-+
-+	eeprom: eeprom@57 {
-+		compatible = "atmel,24c256";
-+		reg = <0x57>;
-+	};
-+
-+	ioexpander: gpio@70 {
-+		compatible = "ti,tca9538";
-+		reg = <0x70>;
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		gpio-line-names = "CAMERA_nPWDN", "CAMERA_nRESET", "PHY1_RESET", "PHY2_RESET",
-+			"DISPLAY1_ENABLE", "DISPLAY1_RESET", "DISPLAY2_ENABLE", "TOUCH_RESET";
-+
-+		display1_enable: display1-enable-hog {
-+			gpio-hog;
-+			gpios = <4 GPIO_ACTIVE_HIGH>;
-+			output-high;
-+		};
-+
-+		display1_reset: display1-reset-hog {
-+			gpio-hog;
-+			gpios = <5 GPIO_ACTIVE_HIGH>;
-+			output-high;
-+		};
-+	};
-+};
-diff --git a/arch/arm64/boot/dts/ti/k3-am625-byteengine.dtsi b/arch/arm64/boot/dts/ti/k3-am625-byteengine.dtsi
-new file mode 100644
-index 000000000000..ad3ef82f767a
---- /dev/null
-+++ b/arch/arm64/boot/dts/ti/k3-am625-byteengine.dtsi
-@@ -0,0 +1,322 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2024 bytesatwork AG - https://www.bytesatwork.io
-+ *
-+ * based on k3-am625-sk.dts:
-+ *
-+ * Copyright (C) 2021-2022 Texas Instruments Incorporated - https://www.ti.com/
-+ */
-+
-+#include "k3-am625.dtsi"
-+
-+/ {
-+	compatible = "bytesatwork,byteengine-am625", "ti,am625";
-+
-+	aliases {
-+		mmc0 = &sdhci0;
-+		spi0 = &ospi0;
-+	};
-+
-+	memory@80000000 {
-+		device_type = "memory";
-+		/* 2G RAM */
-+		reg = <0x00000000 0x80000000 0x00000000 0x80000000>;
-+	};
-+
-+	reserved-memory {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		ramoops@9c700000 {
-+			compatible = "ramoops";
-+			reg = <0x00 0x9c700000 0x00 0x00100000>;
-+			record-size = <0x8000>;
-+			console-size = <0x8000>;
-+			ftrace-size = <0x00>;
-+			pmsg-size = <0x8000>;
-+		};
-+
-+		/* global cma region */
-+		linux,cma {
-+			compatible = "shared-dma-pool";
-+			reusable;
-+			size = <0x00 0x8000000>;
-+			linux,cma-default;
-+		};
-+
-+		rtos_ipc_memory_region: ipc-memories@9c800000 {
-+			compatible = "shared-dma-pool";
-+			reg = <0x00 0x9c800000 0x00 0x00300000>;
-+			no-map;
-+		};
-+
-+		mcu_m4fss_dma_memory_region: m4f-dma-memory@9cb00000 {
-+			compatible = "shared-dma-pool";
-+			reg = <0x00 0x9cb00000 0x00 0x100000>;
-+			no-map;
-+		};
-+
-+		mcu_m4fss_memory_region: m4f-memory@9cc00000 {
-+			compatible = "shared-dma-pool";
-+			reg = <0x00 0x9cc00000 0x00 0xe00000>;
-+			no-map;
-+		};
-+
-+		wkup_r5fss0_core0_dma_memory_region: r5f-dma-memory@9da00000 {
-+			compatible = "shared-dma-pool";
-+			reg = <0x00 0x9da00000 0x00 0x00100000>;
-+			no-map;
-+		};
-+
-+		wkup_r5fss0_core0_memory_region: r5f-memory@9db00000 {
-+			compatible = "shared-dma-pool";
-+			reg = <0x00 0x9db00000 0x00 0x00c00000>;
-+			no-map;
-+		};
-+
-+		lpm_ctx_ddr: lpm-memory@9e700000 {
-+			reg = <0x00 0x9e700000 0x00 0x80000>;
-+			alignment = <0x1000>;
-+		};
-+
-+		secure_tfa_ddr: tfa@9e780000 {
-+			reg = <0x00 0x9e780000 0x00 0x80000>;
-+			alignment = <0x1000>;
-+			no-map;
-+		};
-+
-+		secure_ddr: optee@9e800000 {
-+			reg = <0x00 0x9e800000 0x00 0x01800000>; /* for OP-TEE */
-+			alignment = <0x1000>;
-+			no-map;
-+		};
-+	};
-+
-+	vsys: main-supply {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vsys";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+};
-+
-+&main_pmx0 {
-+	main_i2c0_pins: main-i2c0-pins {
-+		pinctrl-single,pins = <
-+			AM62X_IOPAD(0x1e0, PIN_INPUT_PULLUP, 0) /* (B16) I2C0_SCL */
-+			AM62X_IOPAD(0x1e4, PIN_INPUT_PULLUP, 0) /* (A16) I2C0_SDA */
-+		>;
-+	};
-+
-+	main_mmc0_pins: main-mmc0-pins {
-+		pinctrl-single,pins = <
-+			AM62X_IOPAD(0x220, PIN_INPUT, 0) /* (Y3) MMC0_CMD */
-+			AM62X_IOPAD(0x218, PIN_INPUT, 0) /* (AB1) MMC0_CLK */
-+			AM62X_IOPAD(0x214, PIN_INPUT, 0) /* (AA2) MMC0_DAT0 */
-+			AM62X_IOPAD(0x210, PIN_INPUT, 0) /* (AA1) MMC0_DAT1 */
-+			AM62X_IOPAD(0x20c, PIN_INPUT, 0) /* (AA3) MMC0_DAT2 */
-+			AM62X_IOPAD(0x208, PIN_INPUT, 0) /* (Y4) MMC0_DAT3 */
-+			AM62X_IOPAD(0x204, PIN_INPUT, 0) /* (AB2) MMC0_DAT4 */
-+			AM62X_IOPAD(0x200, PIN_INPUT, 0) /* (AC1) MMC0_DAT5 */
-+			AM62X_IOPAD(0x1fc, PIN_INPUT, 0) /* (AD2) MMC0_DAT6 */
-+			AM62X_IOPAD(0x1f8, PIN_INPUT, 0) /* (AC2) MMC0_DAT7 */
-+		>;
-+	};
-+};
-+
-+&wkup_uart0 {
-+	status = "disabled";
-+};
-+
-+&mcu_uart0 {
-+	status = "disabled";
-+};
-+
-+&main_uart1 {
-+	status = "disabled";
-+};
-+
-+&main_uart2 {
-+	status = "disabled";
-+};
-+
-+&main_uart3 {
-+	status = "disabled";
-+};
-+
-+&main_uart4 {
-+	status = "disabled";
-+};
-+
-+&main_uart5 {
-+	status = "disabled";
-+};
-+
-+&main_uart6 {
-+	status = "disabled";
-+};
-+
-+&mcu_i2c0 {
-+	status = "disabled";
-+};
-+
-+&wkup_i2c0 {
-+	status = "disabled";
-+};
-+
-+&main_i2c0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_i2c0_pins>;
-+	clock-frequency = <400000>;
-+	status = "okay";
-+
-+	tps65219: pmic@30 {
-+		compatible = "ti,tps65219";
-+		reg = <0x30>;
-+		interrupt-parent = <&gic500>;
-+		interrupts = <GIC_SPI 224 IRQ_TYPE_LEVEL_HIGH>;
-+		buck1-supply = <&vsys>;
-+		buck2-supply = <&vsys>;
-+		buck3-supply = <&vsys>;
-+		ldo1-supply = <&buck2_reg>;
-+		ldo2-supply = <&buck2_reg>;
-+		ldo3-supply = <&buck2_reg>;
-+		ldo4-supply = <&buck2_reg>;
-+
-+		system-power-controller;
-+		ti,power-button;
-+
-+		regulators {
-+			buck1_reg: buck1 {
-+				regulator-name = "VDD_CORE";
-+				regulator-min-microvolt = <750000>;
-+				regulator-max-microvolt = <750000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			buck2_reg: buck2 {
-+				regulator-name = "VDD_3V3";
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			buck3_reg: buck3 {
-+				regulator-name = "VDD_DDR";
-+				regulator-min-microvolt = <1100000>;
-+				regulator-max-microvolt = <1100000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			ldo1_reg: ldo1 {
-+				regulator-name = "VDDSHV_SD_IO_PMIC";
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+			};
-+
-+			ldo2_reg: ldo2 {
-+				regulator-name = "VDDR_CORE";
-+				regulator-min-microvolt = <850000>;
-+				regulator-max-microvolt = <850000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			ldo3_reg: ldo3 {
-+				regulator-name = "VDDA_1V8";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			ldo4_reg: ldo4 {
-+				regulator-name = "VDD_1V8";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+		};
-+	};
-+};
-+
-+&main_i2c2 {
-+	status = "disabled";
-+};
-+
-+&main_i2c3 {
-+	status = "disabled";
-+};
-+
-+&sdhci0 {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_mmc0_pins>;
-+	ti,driver-strength-ohm = <50>;
-+	disable-wp;
-+	no-1-8-v;
-+	non-removable;
-+};
-+
-+&mailbox0_cluster0 {
-+	mbox_m4_0: mbox-m4-0 {
-+		ti,mbox-rx = <0 0 0>;
-+		ti,mbox-tx = <1 0 0>;
-+	};
-+
-+	mbox_r5_0: mbox-r5-0 {
-+		ti,mbox-rx = <2 0 0>;
-+		ti,mbox-tx = <3 0 0>;
-+	};
-+};
-+
-+&mcu_m4fss {
-+	mboxes = <&mailbox0_cluster0 &mbox_m4_0>;
-+	memory-region = <&mcu_m4fss_dma_memory_region>,
-+			<&mcu_m4fss_memory_region>;
-+};
-+
-+&wkup_r5fss0_core0 {
-+	mboxes = <&mailbox0_cluster0 &mbox_r5_0>;
-+	memory-region = <&wkup_r5fss0_core0_dma_memory_region>,
-+			<&wkup_r5fss0_core0_memory_region>;
-+};
-+
-+&mcu_rti0 {
-+	/* MCU RTI0 is used by M4F firmware */
-+	status = "reserved";
-+};
-+
-+&wkup_rti0 {
-+	/* WKUP RTI0 is used by DM firmware */
-+	status = "reserved";
-+};
-+
-+&usbss0 {
-+	ti,vbus-divider;
-+	status = "okay";
-+};
-+
-+&usbss1 {
-+	ti,vbus-divider;
-+	status = "okay";
-+};
-+
-+&mcasp0 {
-+	status = "disabled";
-+};
-+
-+&mcasp1 {
-+	status = "disabled";
-+};
-+
-+&mcasp2 {
-+	status = "disabled";
-+};
 -- 
 2.47.3
 
