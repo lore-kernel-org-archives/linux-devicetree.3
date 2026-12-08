@@ -1,83 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756103;
-	b=YZE8ZJ9ZznE8UDwPu5hEYyzb2OKebLCUDbyRwX6Yv+yiLrTKuzAb3qEvtwpV5B/j45/S
-	 6rJTGz5XT04CeQRcdZdKIqcy7OnjGjJFAQfr+oGS0WbR4muLI0x0hpJ3KBJHPgRIVPDfQ
-	 Jich146PxSZ05d1cQ7DDzsSfynqzMCUObqdh8ZOw/5/e++hUaxXtgw/5RiuSPU5zsva4s
-	 F7jaw+Ovp1YOFgdCGtweSDebFubRR/zvyLDR5GFS3G0e1VpxxQfH/OGLF4dVO0E+5aPF0
-	 EOEjr3vTul8U/7DoYhia1r9liCqSpl8LFtSVt1rEoPh2jd7iMmfL/ZcW3gk4j62eBlQ==
+	t=1796756177;
+	b=v/2KTcmqd0IwBYKa5RITXg//wUE3ifUYepGw78Zt6zg9NKNHlzycScWy5GQQnn9NPp46
+	 9SH4Tb+abSEaXPmt/Hj3QYldsytKW8USYT6pYx9ri30HdneuMmM+21FIUeNvybwdnXvtc
+	 TVHFtg87A6YZP+N84gZLH7kuQ47whZvBLaVwhIwNBzZgnR6qmmE/OKcXOLvpit40ibKiI
+	 fJ85aE4U72eGblE1+iwVlCi0VtHvaes9LyV/DclIihSRtbCtT0uRrinkL08Mi8RGoC+lM
+	 PzVp2fIUHKQLbWibKGFClndvMdBRhuvTPBrVQW9MkZW9g0JFotKn9M27EUS2WnbsXxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756177;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dFkq4oly4K2WaaE2Xz9abuUSmoVS5zulv/K5MGC2azc=;
-	b=qT11nOQ7nDChgBH6hVUYsorFjVpfzEjxmSKkmdAcudri5pLGZrmvuNN7F4YN500I3J7C
-	 MlmmYd/iLmYKlDKNmFl5HtHs7gVB12CBvjY5QkabNKi6j3hlZoFTO9lH3KMZkm5uwvLnQ
-	 mJs0nUI+73Wayj6EXG2vf/fhP9+Ilw50d1J+v4/Yh65CPk0CXINqD6bbn2zxiLEuU7RUd
-	 vEL5u6sdzr2Owsbg/snTGF2kubqofeVG+GT7gtLXy6XnGPQUIp+Tv+p5iwuTQisOPP5BV
-	 a0FUuEGgEPrkPlwgQPAVc4SoEs61Gy/o+yG8Ehj/yDif9Gpj66qzt7vtJVNwPpusNMA==
+	bh=MRsCODCwk5oReaV42PmAo68P1vHI5jbHLP9PHDm6k78=;
+	b=Ww+DX2rEcEaLKuddfuGrDpdnxlXWQwg2JzWu7N4ZPae6XwBfdHq3Kk4Gq0N33i1DejJz
+	 oIIjVevteLeUUCXqqDP1rID+iJtBf5BdYDVQfdD78w0SgVy2IZbzhBkH7E8ThGJom/pCZ
+	 pFOjnBq/5oESF7myqQVVtHr2jUAqjwM4Ykw9/DdKWmQ4hG5YNg21+cWlkCsocrP9USNGa
+	 DCucUApVyzWWuRQy+YqsQ53Wjk/xYZ/vnpwKZizYuMzTn8/k9OYPcqz8C+DjQTyPcejJS
+	 c91j7UgXTBxFFsdLw8Fq1TvbmQ7jrnS6WXK7Puqbs+9phLPYNHy/g2ZUmDs81xcbNVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nivSjdSj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMCkz6zP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7CA606A31D;
-	Tue,  8 Dec 2026 18:55:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE5A606A32F;
+	Tue,  8 Dec 2026 18:56:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nivSjdSj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7860F1F00936;
-	Tue,  8 Dec 2026 18:55:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMCkz6zP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C41C41F00A06;
+	Tue,  8 Dec 2026 18:56:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756102;
-	bh=dFkq4oly4K2WaaE2Xz9abuUSmoVS5zulv/K5MGC2azc=;
+	s=k20260515; t=1796756177;
+	bh=MRsCODCwk5oReaV42PmAo68P1vHI5jbHLP9PHDm6k78=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nivSjdSj8T+s0W0qUqZ2P83ECZzK+z7dyuTYjvFsf7BwRDofPXvTNfT0zn6XGXdZd
-	 YZ9yTEW2jEx0zFbLYiejWYYSFp/MTtuwDjdX8oypZvJUaFI115oMNik39/GpK6+ox+
-	 t1zeWK7mvDqpCk86tUUB+I4Zu5/vuKjFsrPbJFu0AIASJ0HA5CcjI6oiMpYYLkySkx
-	 d0I362cgZXTQnPV4K+Rp+qYi4CV5zmCodsn36MUiRQKwKGgfdE6LnvAtTILFXVYyjH
-	 qphKac/LWYBdJhR6+1BpuAGsVtJIHi5kAAwVENEe8Mb1wqIpYNKIbRxUFD6MDM6YM5
-	 m/tAlKOCcd3Ww==
-Date: Tue, 8 Dec 2026 12:55:01 -0600
-From: Rob Herring <robh@kernel.org>
-To: Benjamin Robin <benjamin.robin@bootlin.com>
-Cc: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
-	Tero Kristo <kristo@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
+	b=lMCkz6zPhSR6HxLqUX/Jnf7eRVqmHMX4ASx/6TWgpU+kgoA6oistDKRZ0G9ZJb/2b
+	 cT84XctW6WZThm+dcfPF6PRrkdmpUvriCU6SpzrgccBhjybjy4882sMqD4rrKsEnoj
+	 ljS+gmCDvIoOJT3Pvl0ojEuGivH/AIaEFynu3w5ALppiOY86fy/KYdNQye0VT5DcnR
+	 tkWTqvtGXnOzoA0ih+A5Ny9zMauyxsTpoBsSaqnj2Ozk6y7+llaZlXKpesoDrLKRHv
+	 se2u3Z/gM2zGyA9ZljVvc27CTGvKUcEJtHEPLjEGgxn9LG5Aw8HPsfuNOTHGAtsOfk
+	 Ic1Otn7PqxxSg==
+Date: Tue, 8 Dec 2026 12:56:15 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+Cc: Conor Dooley <conor+dt@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org,
+	linux-sunxi@lists.linux.dev, linux-media@vger.kernel.org,
+	Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Vinod Koul <vkoul@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Swapnil Jakhade <sjakhade@cadence.com>,
-	Yuti Amonkar <yamonkar@cadence.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>,
-	Abhash Kumar Jha <a-kumar2@ti.com>,
-	Thomas Richard <thomas.richard@bootlin.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
-	=?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	linux-phy@lists.infradead.org
-Subject: Re: [PATCH v2 04/22] dt-bindings: phy: cadence-torrent: add phy-mode
- constants
-Message-ID: <20261208185500.GA1019618-robh@kernel.org>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-4-0b493387347b@bootlin.com>
+	linux-arm-kernel@lists.infradead.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Samuel Holland <samuel@sholland.org>
+Subject: Re: [PATCH] dt-bindings: media: sunxi-ir: Add Allwinner A733
+ compatible
+Message-ID: <179675617481.1876482.2095701160691536813.robh@kernel.org>
+References: <20261202150438.174717-1-tien.nguyenminh@embeddedlinux.blog>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,50 +66,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-4-0b493387347b@bootlin.com>
+In-Reply-To: <20261202150438.174717-1-tien.nguyenminh@embeddedlinux.blog>
 
-On Wed, Dec 02, 2026 at 04:08:49PM +0100, Benjamin Robin wrote:
-> Add the CDNS_TORRENT_MODE_* constants to
-> `include/dt-bindings/phy/phy-cadence.h`. They are used by the Cadence
-> Torrent PHY driver and referenced by the "cdns,phy-mode" property to
-> select an optional configuration for a given PHY standard.
-> 
-> The Torrent PHY supports multiple standards (PCIe, USB, SATA, XAUI,
-> SGMII, ...). Some of them expose additional configuration options,
-> each encoded as a bit in "cdns,phy-mode":
-> 
-> - USB:
->   CDNS_TORRENT_MODE_USB_IO_11V selects the 1.1 V I/O supply voltage
->   (instead of 1.2 V), which affects the TX full-swing magnitude
->   multiplier configuration for the USB TX/RX pad supply.
-> 
->   CDNS_TORRENT_MODE_USB_G1 limits the link to SuperSpeed Gen 1 (5 Gb/s)
->   instead of Gen 2 (10 Gb/s, SuperSpeed+) to reduce power.
-> 
-> - SATA:
->   CDNS_TORRENT_MODE_SATA_LP limits the link to SATA Gen 2 (3 Gb/s)
->   instead of allowing Gen 3 (6 Gb/s), to reduce power.
-> 
-> - XAUI:
->   CDNS_TORRENT_MODE_XAUI_LP restricts the link to 1X operation
->   (3.125 Gb/s lane rate), dropping the 2X rate (6.25 Gb/s), again to
->   reduce power.
 
-Limiting the link speed for power is policy which I don't think should 
-be in DT. But you may need to limit because a board can't support a 
-higher speed. We already have 'max-link-speed' for PCIe for example. 
-It could be reused for other cases possibly. In any case, the need for 
-this is not Cadence specific.
-
+On Wed, 02 Dec 2026 22:04:38 +0700, Nguyen Minh Tien wrote:
+> The A733 main and always-on IR receivers use the register interface
+> already supported by the A31 driver. Add the A733 identifier with the
+> A31 fallback so future SoC nodes can describe these receivers.
 > 
-> - SGMII:
->   CDNS_TORRENT_MODE_2500_BASEX overclocks the link to 2500BASE-X
->   (called "SGMII+" in the user guide) instead of 1 Gb/s.
+> Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+> ---
+>  .../devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml        | 1 +
+>  1 file changed, 1 insertion(+)
+> 
 
-Wouldn't 'phy-connection-type = "2500base-x"' cover this case? That 
-property goes in the ethernet controller though. I think generally the 
-controller needs to know about the speed, so I think that's the right 
-place for such a property. We just need a way to communicate that to the 
-phy, but that's a Linux problem, not DT.
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-Rob
