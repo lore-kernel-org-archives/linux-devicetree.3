@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749197;
-	b=uAP4JUpcIUHChAuKqWzCbHt9olNRu532icqRiGNAq1WDk8QPHxg9VyD+drF6oPeX7qKt
-	 7lIxD+FdrzEgEwOG2Y29lKURjkxJ/bNPx7ZivC+/Jkz9BhCfqh+R/WkXbNGa42ayYPNRQ
-	 L/Q5VgAdrph9XVi8L0cIfBQ7e0j9KAsvKT+Gafb0yYgCvFoHw409TNWSQCLihzS/EJMbh
-	 Aj+HXT8SoAXB+YtgluZLv9CPn1Rl82xSzszWTEVUiTNkvgaQWR2OfyPal92iPSl9sBKKb
-	 oc+JQ3wQBkQ972yqoHJoadp5dBAMc+Fuz9+AR1Sz9SnZm25KjAZvlz3pPZ9LqhX7zkw==
+	t=1796749198;
+	b=2/sdBpxJh4545Hp1lNvA2sIpICHtg0OlsxfJaElf9pFuUg5xhMnv3W8PHrZebh5ofp3D
+	 VCBVOP6OM57ek9OZi5Xbhd+JRhwsvaha9Ygkv8K7b4r7WB7eN0cqswg3Mfta+ok/w4r14
+	 LeP1TrM+uhWYXU7VHf+y499Hq3YxoZnodWiPLhpDvdxOFzbF2OyEffDoZwZ4W0agp2A1O
+	 HN16wJbtmk2/cVSQEBfvucIVl+NG3weFOkVDpmA84pBwGUWE+nBnDFLbAWAngt35GcvUB
+	 HOWdXZUHxOhczrvKeTGnAOOiTUlIE0L7V5VmCwlhYKRJfeAiT27YIC+ylwslfF4a5vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749198;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lxHcU+mi/xCwYqdlguC15bHr1L+n4isOdyn3LJ5c460=;
-	b=GPyswIm9FG74i5+1rTQwawyQhF/tlEKvdCb8uLJkJzgUCCVopOKPS8nqe0smeIIGJ1jU
-	 jtjvYecAK+VgLOO5BPPo33to/d4uJ7TkvaxtXcDWpx4QugJ/KwMD/wNj2Yq3aM4wMsKVA
-	 z0UUtvBSm+1STV066esDzBrOWsLTJ5E0kjZ7QnWLhSyavcRJugC2ObFGnWycejfn39fml
-	 Ly75lr1N2f9vNXR86H6SsslQ6BiagMp9X3mrSl794D2zhh7oUVvzz8zeA2hqUWUK7D99g
-	 tSJLKKVstKC8LWGKOgCPa0BZXmvdSV1NxU+39eBCqMRD6e8WyRv/5QWW0LSCg+stEBQ==
+	bh=CBlXNYrX4I94SMmWJ1cUTijbGZMbJ/6AQaNvkaDY0wg=;
+	b=clJmnRoKLFBXxaPEo7Er1WDnNCp9Jr17F9uixnMbM96VOGK8adGOjrmkziJ/Cu/9wGyy
+	 wLaM81C8qJ0W5ZMpvEFi31K184ASebRVfbe4HyYYRO2VP8x3MyCr6E/OXlHBU6Fy2w8dd
+	 fTlk4VMxcaDpeHGyb4iMdt1Y20pXrooypjR/s0q92QyepGUGIURNOqHG2qzG6S/+Dgf/+
+	 vqLq2coadtdKaUxNl34rs2Rf7TYBhUBPId/s4wheMv8MeBYXPOmQq9mqs6abM/OzZ5/Lo
+	 2R3+wOukvauszUx+XPt1U1BGGmmQlS0zQ3FUN3QNgsRm5ExZVDo13yWfTm9polTkvpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g32N9WE+;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZOErcM2I;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0BED606A686
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 16:59:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0BED606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 414B8606A686
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 16:59:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 414B8606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g32N9WE+
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38190551625so6601729eec.1
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 08:59:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZOErcM2I
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so7772001c88.1
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 08:59:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796749196; x=1797353996; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796749197; x=1797353997; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lxHcU+mi/xCwYqdlguC15bHr1L+n4isOdyn3LJ5c460=;
-        b=g32N9WE+7qvmQD+Qa7f48zqHo7pTBjmtN+f6FG03e1Y1+yp4VjoIoLVId71LkVKDXf
-         N9U0AMFUSeL+4Hj8Mx8GIMWJHPMarcTdJBRNiUwDhNNtSKYGKpPolqhrcm4r9f8OGCAo
-         FLJJMq385vXjzn3GluCavpd79K/ozpBj8tNAmS2W/yUZpuFdbRCosSq+js23WvvN1vdx
-         a2U0rzkW2OxCVCot86hWtfVAAqLZ6yHYNYTBLnHdvCwC9NVJS5mneWI/TXSKVfspEVmX
-         9EgftX+7KiyuQIpuP49TmKGAxcm6/nWJfkqtvP3oT1+1vyhR3FzujwutP1xlXzYi/RmV
-         ggBA==
+        bh=CBlXNYrX4I94SMmWJ1cUTijbGZMbJ/6AQaNvkaDY0wg=;
+        b=ZOErcM2If4zh6vq5tK6NbdtEOpwSr9EmnztiIx+hNQV2aR3owTjvzYwSegdLi+WX6E
+         CsnoGhKhZyhRPXZk46tSDUUSr4B5fqAiMfBMJ7nPE79paBcY+CpRxiGqmgjx/pUdl4IN
+         54m//opTwCKSc/33hxtcYcFYvMzeMQlsMla8/wwZKLmx5KCdjsp63mG4oWAOEvvalY31
+         z4r/UYANAxxZwYowJxynVTBKma0jy6ldeSspTbEoRg4OUVX9f2qOXvLWXa8eQnyJwaDk
+         s1qjEBzFzsKektJe0mlNE+A95BaDmsWHVA/uaY1LBho7AP5n7rXCzHL1AaS4EZndlXUB
+         t+Rw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796749196; x=1797353996;
+        d=1e100.net; s=20260707; t=1796749197; x=1797353997;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lxHcU+mi/xCwYqdlguC15bHr1L+n4isOdyn3LJ5c460=;
-        b=D3XT5uH2alVYaM8BFqCIwUCu+5DwL+hMjR8wIRePtrzQxBC9ac3pPaNBqz+FH6as/y
-         pLBb0VNZYpfrefP2D9hbuJp5xApihW3PsN3PJjC7PDl3NjycmfKNWmchs62S2WcSCEX+
-         u8JNDwn7coG6MebbSXXiZv762r38XDrgA2N8nQcfiGbJqNeqgI5iv4+s12muaQtLg57D
-         GlGWx8O6fregcRVC1CxVfy6r7lLLt0+nIPZQO4iV7iMaxyGkGdRrJqcMS984/KLPfsOB
-         2ucYZCK5ojBjjdq6apFLi8KkinYZbOLAVy7to3aWuSQZREuvuri+GT4Hze+sTvGR0vLP
-         pycA==
-X-Forwarded-Encrypted: i=1; AL+hErEVCOggsP8MiWGbi7Jpb7u5JnrXyFJOo2qG3ZTe5DuJXJKWsdVDuJJ4L2eX5GLOZ/25k7q0fCxHDXIN@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfjd6I3SPaZ3RJBHCkI9kcEVvxT+xjOBoCwzUi75KTYmWHkzXp
-	L56NrRJYsdsqxnQHLX42kgZJt8scnQvLZQQRumeUANKg8fVrIS5ml2mG
-X-Gm-Gg: AZFdTZfTyp/vcbX0RiTAEi1MJOHFhZSGbjPPMcVNRia+CwHpZ7t/3+/Lal6oGIoXZX8
-	7/UkH8Z6U+G4ZHwBViaGqtRCqMUTnTEkYJVoAtYI+6ElTAfvfHbeSt5uIvjedW6ePG6VXeaZCC3
-	P0LrkJ0rpzYvygEZ6j5q8wtSsT/C+Ub8y3Mel7cSWhTx5pKFvRM4Of+c2PWy6UfLY052dzdTsrC
-	Ymu9hCf43Gk08x656QuNaqF7uIqA/yz8xbdgIY4eRUKmOG8tPOhFVKPOLVjDG3n0Bw1G8D3+dWX
-	HkKwruJoGd7T3T9VH9ibwP65gkucLEpb13pfxJ5ijY7BXNh+sDZCBWCikTUBHsvc2FBO7CV0BwB
-	zan7RdMkrTMYcx7DL99eHP9feLfjqAMZjZXbCVFLPKjGIYBG1sRAaijDxb+CEEiI1OWLmmRpGIe
-	X98z0lK0aL2UqdDVb3JCmEiRauo7yA7bpbsAfiBDGZaSSK4SJ2Wlq7qseyF1N39rdx7Ztn9cGKZ
-	pao7PVpE0xJjdSoYAm4BpX4sBrI2+4fRT3TIFh5Alu/JOIEtzryZuYJvr7ul7uuzsAU5/qxXD/c
-	xOexgNeaoAxqjYBHFnaPlAv7ve4VA/GUMU/QRzliSbHv4MndUW+y75P7S6PHI5CNLFe2SG5P/bk
-	=
-X-Received: by 2002:a05:7300:e9d9:10b0:386:b54a:7f6e with SMTP id 5a478bee46e88-389bc5627dcmr83096eec.6.1796749195872;
-        Tue, 08 Dec 2026 08:59:55 -0800 (PST)
+        bh=CBlXNYrX4I94SMmWJ1cUTijbGZMbJ/6AQaNvkaDY0wg=;
+        b=PosuDNLzJyRN+MGKxrLYNF55TSWc3Da294lFD3NhvTOIxdPkIKxnUqLrI8mdaiRFHY
+         qaiV+9A70xgx7fL+elXDwxSxgbYLS2MG5B+qYCtAbqqXAokvbtC5ZPtDdgFi6Eyny8Va
+         nMbO0mv9lLKOQmW6N5gVJl8OKk/o/H+J8CERGxN+SDvahpack41YWnlpjJXtqVGlnFSp
+         Bb/nAA4Kg8gyP+z9rOjCpb/4SWkd6ucjhfT1LUkePdrjwjYWhi858BLrHhUgHVuya8uC
+         Z0X3y60m8wk7kl2gDi2ua3TCo22cK6EzB8W2EAIZHAN678ER1co9cTeMjbNeSxVpkcKt
+         t6/w==
+X-Forwarded-Encrypted: i=1; AL+hErG8jv5gvHkv/dCJS68izMQFufsP848FnMY1s7478zKzBbtrulcsF6bwfwycatvwqAa54Y9JLeGhoaz7@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpGBQ+Enn61YN7x4Edvt3Aw5kioqtPoP/iJSKsQnYid44Cf3ma
+	Pg4FXRTM0QWxrKRsG+Ax7CDTUvp9iWvO384bMNDFiscL/graD4bUODBu
+X-Gm-Gg: AZFdTZf/S2faEFAltBRHPIo/l0I+p6MeRU6PE1IBmOkTOBjEVQyMky7Mf+DlcTw9gJW
+	SlGY4TqN4NRei3idqIkG60rVnCFJkjETTp+/3ydnnXxLakNQiYWSl2ygDeqyuUhJbxFR0UKiy+E
+	1zGHMDBA7p2/ZQeeN1YmhTv2d0RAmyrRcyHERNac4ksY0C/ZNcsR8VmpepbxZrOgEpzXWOGle2t
+	GOE6iaStKaxMUGjFtqvbSKG9NRE6OIu595E2mO4qd3cqfnjIGSb0nJ1n7uLU85ksU1kPP0k12dT
+	yj0/uV9711Kt58scxMpz3iWEyDnE6KGa9lEOC/A5lCkR3pxnawZCbim/ZwxC21CYI30Hgeqbhyf
+	gBe/qmM5WMWES+AKr6Mq4lx9TDNfKodxQl4M/H+eJaToJyg/z7Vf7Xx/kPxpTelpKhgEDVwKxUr
+	iEmfGpZqkdCGztTNpEhYqF+6VIdQ7s5dlis08e3ujH9+cMPQQ8xSplgMKwCe0LvThQBymQSKLCW
+	tknu1ojiTDEfG/5q4WjGCe16N5nggmUaBWsCZdfKfoxfIlRb3j9vnu5g3fVC9olTL7M2tMbbxYh
+	bf8BG34bGbh/BIImGHGJ7irjVALcFIgAF9VPbmGoGapPUDQAAzFIzR68F/Vo5VBZBh/gAcwwC3H
+	X2VfbmH1P3KK7nHgTv0WE
+X-Received: by 2002:a05:693c:20ce:10b0:36e:b05e:9a74 with SMTP id 5a478bee46e88-389bc5c857amr69323eec.30.1796749196953;
+        Tue, 08 Dec 2026 08:59:56 -0800 (PST)
 Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm51987381eec.6.2026.12.08.08.59.54
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm51987381eec.6.2026.12.08.08.59.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:59:55 -0800 (PST)
+        Tue, 08 Dec 2026 08:59:56 -0800 (PST)
 From: Weihong Guan <weihong.guan@gmail.com>
 To: Heiko Stuebner <heiko@sntech.de>
 Cc: Rob Herring <robh@kernel.org>,
@@ -91,11 +91,10 @@ Cc: Rob Herring <robh@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v4 3/4] dt-bindings: arm: rockchip: Add Luckfox Pico Mini B
-Date: Tue,  8 Dec 2026 16:59:47 +0000
-Message-ID: <20261208165948.1280063-4-weihong.guan@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 4/4] ARM: dts: rockchip: Add Luckfox Pico Mini B
+Date: Tue,  8 Dec 2026 16:59:48 +0000
+Message-ID: <20261208165948.1280063-5-weihong.guan@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208165948.1280063-1-weihong.guan@gmail.com>
 References: <20261208165948.1280063-1-weihong.guan@gmail.com>
@@ -112,37 +111,128 @@ Content-Transfer-Encoding: 8bit
 
 From: Simon Glass <sjg@chromium.org>
 
-Add the compatible for the Luckfox Pico Mini B, a small board using
-the Rockchip RV1103 with 64MB of in-package DDR2 and a 128MB SPI NAND.
+Add the devicetree for the Luckfox Pico Mini B, a small board using
+the Rockchip RV1103 with 64MB of in-package DDR2, a 128MB Winbond SPI
+NAND and a microSD slot. The console is on UART2.
 
 Signed-off-by: Simon Glass <sjg@chromium.org>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Assisted-by: Claude:claude-opus-5.5
 Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
 ---
-(no changes since v3)
+Changes in v4:
+- Drop the SD card and SFC pinctrl, now the dtsi's defaults
 
-Changes in v3:
-- Place the entry with the other Luckfox boards, in alphabetical order
+ arch/arm/boot/dts/rockchip/Makefile           |  1 +
+ .../rockchip/rv1103-luckfox-pico-mini-b.dts   | 89 +++++++++++++++++++
+ 2 files changed, 90 insertions(+)
+ create mode 100644 arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-b.dts
 
- Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
-index a24949b16..2f7217051 100644
---- a/Documentation/devicetree/bindings/arm/rockchip.yaml
-+++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
-@@ -852,6 +852,11 @@ properties:
-           - const: luckfox,core3576
-           - const: rockchip,rk3576
- 
-+      - description: Luckfox Pico Mini B
-+        items:
-+          - const: luckfox,pico-mini-b
-+          - const: rockchip,rv1103
+diff --git a/arch/arm/boot/dts/rockchip/Makefile b/arch/arm/boot/dts/rockchip/Makefile
+index e9f9e0ac3..f1cd927e6 100644
+--- a/arch/arm/boot/dts/rockchip/Makefile
++++ b/arch/arm/boot/dts/rockchip/Makefile
+@@ -1,5 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += \
++	rv1103-luckfox-pico-mini-b.dtb \
+ 	rv1103b-omega4-evb.dtb \
+ 	rv1108-elgin-r1.dtb \
+ 	rv1108-evb.dtb \
+diff --git a/arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-b.dts b/arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-b.dts
+new file mode 100644
+index 000000000..9f377d865
+--- /dev/null
++++ b/arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-b.dts
+@@ -0,0 +1,89 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright (c) 2023 Luckfox Electronics Co., Ltd
++ */
 +
-       - description: Lunzn FastRhino R66S / R68S
-         items:
-           - enum:
++/dts-v1/;
++
++#include "rv1103.dtsi"
++
++/ {
++	model = "Luckfox Pico Mini B";
++	compatible = "luckfox,pico-mini-b", "rockchip,rv1103";
++
++	aliases {
++		mmc0 = &sdmmc;
++		serial2 = &uart2;
++	};
++
++	chosen {
++		stdout-path = "serial2:115200n8";
++	};
++
++	memory@0 {
++		device_type = "memory";
++		reg = <0x00000000 0x04000000>;
++	};
++};
++
++&sdmmc {
++	bus-width = <4>;
++	cap-sd-highspeed;
++	disable-wp;
++	status = "okay";
++};
++
++&sfc {
++	status = "okay";
++
++	spi_nand: flash@0 {
++		compatible = "spi-nand";
++		reg = <0>;
++		spi-max-frequency = <75000000>;
++		spi-rx-bus-width = <4>;
++		spi-tx-bus-width = <1>;
++
++		partitions {
++			compatible = "fixed-partitions";
++			#address-cells = <1>;
++			#size-cells = <1>;
++
++			partition@0 {
++				label = "env";
++				reg = <0x00000000 0x00040000>;
++			};
++
++			partition@40000 {
++				label = "idblock";
++				reg = <0x00040000 0x00100000>;
++				read-only;
++			};
++
++			partition@140000 {
++				label = "uboot";
++				reg = <0x00140000 0x00100000>;
++				read-only;
++			};
++
++			partition@240000 {
++				label = "boot";
++				reg = <0x00240000 0x00800000>;
++			};
++
++			partition@a40000 {
++				label = "ubi";
++				reg = <0x00a40000 0x075c0000>;
++			};
++		};
++	};
++};
++
++&uart2 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&uart2m1_xfer>;
++	status = "okay";
++};
++
++&wdt {
++	status = "okay";
++};
 -- 
 2.56.1
 
