@@ -1,60 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743387;
-	b=PbrRNM6E/VSeBfdD/cEw23ZTM9Jmfk0O1aMyBpA+He7O97IbhDMJhAcQoEjyg4jbsAx+
-	 HwkzdvhK6xtLEoUMjceNBupmmh9qJWxD8SefG49NV9ykIgfsZAUi3sIhOBughvFu2+0qx
-	 S5ApeCX+RcztrkXIIA9Z/DLG656uJ4ZjJYcS1k+k8QKRQ25ewKsenYl3nnrUna1lLBTRW
-	 a64N4xOBuX3nQFhVbCRMD9PRMX+tkbIYZi2gCmsHJS/uDwuPYhEUIEBFNqdIGIl8zR5YX
-	 x3y7xMfoJXhj+dOrrdNXfrcLhRdztG+OmLYo4yuvQ1uVMce/k4/KDB1pT4ZDjCQo9tg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743387;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=o9CAq/CZsg3iI433meVVHzSo2EJSUJufnHpfjrA4zjs=;
-	b=QESDG7YG9vCLhrvhBcvNz7pY0tAB+wNpjPgPVqlyqK2v8fH7n5fyvTT/BiZR9kvEZuql
-	 imbnL3gIzwPA610LbKG/eCyloAWINQDDmm9iuWnV+9OAoV1FSWrZE5LiyWazKQ3nLFQ76
-	 Zs8SST7dRClZvFhhUtUxhmC1gfwZUnHrW4y9cadYVWY2XdNN9HiHqZcWfhFrhT87kfh91
-	 N42mDcBANdyIM9A17atOi372D3OS/9rOmsRRxcLQ0cF2C9urQzqATapPXAEhsWD4aaxnU
-	 hQA5u+X4GK6Oq2g3BOY+YD14mVcxmPj5YvflvgbEjfrTuekum7R/uEwa1x6/USOavjg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=15EGwJde;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796743572;
+	b=5inrFUG4EzQFXsZL5a0p74RR/gXGhiaspySbLHdPJybK8K1DE9DEKHPYgIPlcGeanBZm
+	 RMnwpvN7lheYw3K3Vkwr0Vf+sODvMK5vLLU0/6LR/QKPsAM5WC1s+cO1Lar8LOkcOMd+d
+	 al+is247zw7Lc+yABp8JaJ109CJbnUx2F3uzjKdvivu8JlRqRZhlwy8M/9srlTOFhQmiR
+	 4BYDtTFFotlyuQDcySThjgsGOfASeOT3VndpuDVyHThQoGklJXPinoim1hLvjHJim5QBr
+	 VmDPBoHW51ZG0U2Vr9q4iUQipluZh4BnUEcfawkvZLMel6xyCudScUbfbiM1CzI8DJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743572;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7cpVz/F2W2LjPVu/4sKmALcqxhM2wLgGQp+zzyn4KYg=;
+	b=xziZxZ0hGKT2MohQoo0wqYu8KHYVQu+J1E/yjYQSXTUTaAGci5k6zMLzIy/AWFQP4iaj
+	 LWGe1lUfxMS2CYRrj3V77YXOGPACRBzThE5hHIC6P4cK4Lpd6r8eUvQYViPDJjoCBWWAu
+	 l7b+K0hnrkHp3GeZhjAAXCDs0xltbSenQfR5rJs5RVkiFxo3aZAHy7v04JQBUfQVZN4jj
+	 1hUy2tOXSg+IvyGcii5qcem1sArw4YrZWkN6CCJYolz9EIKyeR2ZwGAArOlH7n0wrLeMd
+	 i6QXyTTFeKdxqVNtRTu3uKCcViQJMUbX+J5zGc7GMGl/igRruDo9oAeLIeo/7bdupNA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AMkFQbMR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.38
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013038.outbound.protection.outlook.com [40.107.159.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4AEF60A5BCA
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 15:23:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4AEF60A5BCA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F5D606A32D;
+	Tue,  8 Dec 2026 15:26:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51F5D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=15EGwJde
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 6C8CE1A19D0;
-	Tue,  8 Dec 2026 15:23:05 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3AF7960259;
-	Tue,  8 Dec 2026 15:23:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4A88B11EA0861;
-	Tue, 08 Dec 2026 16:23:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796743384; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=o9CAq/CZsg3iI433meVVHzSo2EJSUJufnHpfjrA4zjs=;
-	b=15EGwJdeRG032UcttxFWjj6ZibtUoeqRgEfC7btLLSiL0n2V6OXUHJWN+IL9F1nxs4OapC
-	GVUEB1/xX5NWtZRBf7W9PgBHcUqyQgz6ea5igaHzJ235F9282HMVOIupOTdK9AUh8Klnf3
-	Yq5LBQP9GVSSJkKANv1SeLNZ1LLt6cdYMTDJtBP1OCCDjof73AUnIHMfi/oVncE0UUbSWb
-	eHbLr/chKZsaSg+oql/tmESydzWsUgXwmEgOKB21OoMu6lxoqw9CHRIVoUbAYbpJTuK00N
-	eOFKGT2rM508MPfbWj7il5ZTgAP0+VRLzcGSVuKMSGqBmjxvQZAtdCYe2rhGcQ==
-From: Kory Maincent <kory.maincent@bootlin.com>
-Date: Tue, 08 Dec 2026 16:22:42 +0100
-Subject: [PATCH v4 3/3] drm/panel: ilitek-ili9881c: Add Saef SFTO340XC LCD
- panel
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AMkFQbMR
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=iw/X8X2yJKu9x92TBjx1uGLrUBGgfEcLDp62ZyX7mEj3uJRq7MlamZ6syKkBN/5sI7PfBypwqPxe4V+da5aldHoRzitRLM7fSfUR5o3JPXaYPhmnynCfzcUktAFYsd0mQYhIHggC2REsCd9EFBf7+n8iJ2rKcBgNoF/mJIAG7GCdPybzKwz11buH+2KyK9MNIpmEwrPOb1T8jCxQGxYcfnUgBkhR6C/cH9GllvvJCDiKu5B7+iPVQdEpIkc/I6VTidLAEm1qjKXtpsWJmp6L7zKTNhdMJ4K3Rdv9iBKG0tQeriY31GIclgYR9UUxxGn6RLg9A6ojZx6nOtyn9qRosA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7cpVz/F2W2LjPVu/4sKmALcqxhM2wLgGQp+zzyn4KYg=;
+ b=ApQxT7KkWgPVdLSlx9G/lIhEzDxbOfXguFPc56OmlkEmOLv3lJwByBl49CkLMLlF9MEtVXgi9Qp+lnlXMs/0soC4VG0KW3I2SSQpjQel69IAVisGB0BJMN6owCIWltRks0VSrJ+9r2MM2LkXMj3h8VpPnkYY2XL0kUiKC5hQriQX93ygmjLBK/3UiaVE0er0hzRDUaFb54xFJUek1svmpohU6npFmPB2Tnve8VsBvDZLz2YwTQph74IZjgPWdhfY0VS+hpcNOlEoCBeAasbuIPMVFWveoQISbRDm9wge1OJqE2xDxmoRtKJfT1aXGVg/hqWNM6HmFU91h1OFw3QrkA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7cpVz/F2W2LjPVu/4sKmALcqxhM2wLgGQp+zzyn4KYg=;
+ b=AMkFQbMR42x9AAR7An36qWPWLI40UzlhnBVb/HkAdtWds/3WOrvmxwbFprmQIfqRw5K2SoTCan1LQ2RF7qalk1UOjQ0LvKXOCThsxa6Tos++lncXPTaHjdS1Q/ETSYDDN/jHnCjwthCFiBRtHQt4aBZnYgrtQ8I1HmKJarWXiFMzfOJHyTDQtjpz7jd97Xka7foP4pjrw3SjfSUOqyHM+/37zq7p1gfQAYxzvXGlgYKYWJGhuHBe7azpJmHMFu5XAAl5Mx9xP+FeQ4qMsF6UC04TrOK83PLCDedylGcG5i8ED17iOocKrA8x8aP7O3f7TDvyutx5RC1oeGQTBVFiyA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AS4PR04MB9549.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 15:26:06 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 15:26:06 +0000
+Date: Tue, 8 Dec 2026 09:25:57 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Baineng Shou <shoubaineng@gmail.com>
+Cc: vkoul@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, Eugeniy.Paltsev@synopsys.com,
+	Frank.Li@kernel.org, dmaengine@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dmaengine: dw-axi-dmac: configure memcpy outstanding
+ requests via DT
+Message-ID: <axghhcAXWHp69YkC@SMW015318>
+References: <20261208035416.771349-1-shoubaineng@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208035416.771349-1-shoubaineng@gmail.com>
+X-ClientProxiedBy: CPCP307CA0005.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::14)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,319 +95,173 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-feature_sfto340xc-v4-3-f1d2d843788f@bootlin.com>
-References: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
-In-Reply-To: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Kory Maincent <kory.maincent@bootlin.com>, luca.ceresoli@bootlin.com, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org
-X-Mailer: b4 0.16.1-dev-17221
-X-Last-TLS-Session-Version: TLSv1.3
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS4PR04MB9549:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: f256a213-993a-40fb-8f22-cd59120ef4ae
+request-id: 62e70481-c6c4-494d-724a-08df553f93ae
+X-MS-Office365-Filtering-Correlation-Id: 62e70481-c6c4-494d-724a-08df553f93ae
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|7416014|19092799006|366016|23010399003|10067099003|261028144727099003|261026135527099003|261102123227099003|261026140227099003|261021133027099003|261021123027099003|261021130227099003|261009223027099003|261022115727099003|261022075727099003|261021121427099003|261021135927099003|261022113327099003|261026121527099003|261022105027099003|261026130827099003|56012099006|22082099003|18002099003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	sk20cd7cdfN2ol6SokB3ZNWobUm9CgNVEpSrfl9Wlqu9Jdq01Sr+HXJq2NSiUi4mZMS/BOXja6vS+JTjxSosgnMas5m1tP2hyhCa5sHxS6yDa+1g06MlHxaBp1X1+h11g9TpDgWhEdO6MbVhMnqUTozR5LYk3EY/OfBG0SXkZK1qxo3B68oLGM2bPfkCkMYHUktaacUh6Eu7WETJbTGkU7vF9rYdDFkXdngYBnmMTvR3DOhfh/sWShJvfIDlZ+ty9CisMkx4k8ghsWSjXX6AuqsejTUbnna35iH13hY9DgFaS8VHEbeZ00bbgC+Irx/QtDdH33Jw5R0+x7VfKGns4l0VosBiS4cAcG5d76f0iesHNJAC5TOjmuezWp4VTwep1Qa2Pa3Cmpl+2bVbxmgoOtNEUcGbR9DfU6pm5ENZhdQh3BBRWCFarhjkRRax+hgqh57+i4sXPilNet2NaLfpGpesj0qb/6sCJE8r0LBfXro+y+GoEBbzF+zFtFKzpjLyki6RJ32Wa8jsLU9O9mjqLdzTV3l537ynubBHAqx8E3YvIe4aPG8fpkUVqSjOLjZ6l8VXWXoTlQC67XahK/tFPMf3CsgHtFOB6P+SgplTDaqh4fxLPlLZku1C+F6ySzlLUhEZWD733K1SoIT9ZG+dJ3HBKZTclIenoh1SQGW9xUs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(7416014)(19092799006)(366016)(23010399003)(10067099003)(261028144727099003)(261026135527099003)(261102123227099003)(261026140227099003)(261021133027099003)(261021123027099003)(261021130227099003)(261009223027099003)(261022115727099003)(261022075727099003)(261021121427099003)(261021135927099003)(261022113327099003)(261026121527099003)(261022105027099003)(261026130827099003)(56012099006)(22082099003)(18002099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?RsmHix6DB6HuUc7IoxG1cX4tKfx3fAUwaeh0vpP/Q+N5fS+MbJRQjFNU0qHb?=
+ =?us-ascii?Q?14y0Br24ect4yAHX5SQNLX4Dz2NDACnuKBHJALWDZ2l7hkZiBdPsPRuYGPMx?=
+ =?us-ascii?Q?FQVGkAeMqb/EKyoWtdGTbfLuUkQME+BBKwhcnfPQEqfFRgb8fyOnM5WUgsPd?=
+ =?us-ascii?Q?zf9KQ6Z8aDmPlCPZJ0zSL4LJvjZ88pP/00Rx8ufJ+dnV3wKjDqsPadlgtEJP?=
+ =?us-ascii?Q?2d7ySrTzeve7RyKtLxEemHvSVoW2Gds6DEjDAFjhNKVpyvFovPi89kmAfRYs?=
+ =?us-ascii?Q?0L0Gitfj9U6Zx4tLDXgS4UuRA8EGlId3bCcXfYgJ/qr5h8Ay2ibGNU76bdk+?=
+ =?us-ascii?Q?PzULNIpBrRZqQp1Emxvkj6YF4qOPImokIstE4Gbp7JhvbA0pOdgVXWyjeeUq?=
+ =?us-ascii?Q?q9Z4TLOU7TboVTgQlrgQk4TvdPujeAtks4Cyg+XsolPDN4JMsRG1R7HzhQ5P?=
+ =?us-ascii?Q?rGOV8ukolptMqcH+jUPBFZqXyYVtnvAMrHX8uulMd0/NE8XY/XUWFTkamD4W?=
+ =?us-ascii?Q?05PvRa6GARRf6UJLXRJmbRQraYYKnV0ZaCEc/HLWslYHIugGGCuTyL3B4yAV?=
+ =?us-ascii?Q?9xkLzU9R9x4cPo8sOvEjRJBPLT47xDOlW8uWh3FKh6BdfoHPyo0tVFmoU4Su?=
+ =?us-ascii?Q?H+Nr8YFlQeHjBRM4PtPFUQl1D0doI3C3Z0ghSby3F5jV8C62uZdpMUi0nUm8?=
+ =?us-ascii?Q?ZJpQnhWrppUqQ9QOBDbKrwaJNAkTsVUjqNdM4SrLKhKWvuYCWLi26tElyLi0?=
+ =?us-ascii?Q?UMNbnICe5H/1IKDsPfFTDqHBb9r2b2UfE2ZIorULjXLT4KoqHuk14qmc8lYs?=
+ =?us-ascii?Q?NSeXSKoAnGRC93Ql7uIzXaT7cEDDLe/ns4LDEMgMUoMO8/1UQG2eJpVZk2vg?=
+ =?us-ascii?Q?JlEKI2JH/ho2N4nUEcNp54xhH+SoGZ5lqsQwiMExpKELHGgap7XOxiKyrKz7?=
+ =?us-ascii?Q?03feQGbApo1lPUWbjLTaratwmWchPvl4HYKvrEDOEEBKn5E5dW0rznK6ZIq4?=
+ =?us-ascii?Q?vfCQDO5RlRVx68GKAkm34Ms4saugJqZzvVi2lCbGApY8qYzXic4wkW36Sjk9?=
+ =?us-ascii?Q?T4hKKLPNEHkOL5WVrb4vOsAUGV/FIJyXCmbLy58lWNjf79Ikj6l3pTSOwrK1?=
+ =?us-ascii?Q?41Xmwwli4zD2Jc0XWpF7Pzl/lZB9ViGQFtZ2C7EAU9f5CvFN3pz8aJJGSuK1?=
+ =?us-ascii?Q?p0uq46KvULVaXHOPYKD22xgZrSJIXTtiStu/teBL4wDKuAj13uBISc0zxD77?=
+ =?us-ascii?Q?5nbL2+C82yxYu5M8fpPa6hqR+71bpHKq8Alw2RSf6YoTRGMSuDdWE2bWOzqL?=
+ =?us-ascii?Q?d4ag+EyHUt+sBpud7zXuE2vF0xyQoI/cddPOWDNWvhqcc0vOLpnBxROixl0Y?=
+ =?us-ascii?Q?uEvFL2x1O0pILimOAzPrGoLHjGYCWs2A2lW9xYekpE5kKqH1zOJ42xpPw9BZ?=
+ =?us-ascii?Q?nz3KRLipnBJBuXZCuEKuRoZnSELE4z6xiejAQAtkIfh+wlJ/kUEU4FtKWrbr?=
+ =?us-ascii?Q?3+SQiDyzm4B+8LR/rIGFJswWBDHz0s/OjBQYkqCM829Tyuql1nXMeHhsMLrO?=
+ =?us-ascii?Q?mhdmyvet0gbFQ2T49se4Zi/dCj0r/6QIMmuCNAPudTHCzxSeusbKs2vOE8nd?=
+ =?us-ascii?Q?qERz5/zZCoLytQkm51UZgU/sJjIyjsGyqKtii4BXwfVKx+y9pgpU7YHrQFR7?=
+ =?us-ascii?Q?7Kd+tmabC7DHdlOcaYr0MGXSkv7OqMgKGQI2umL6gbI2DhLltmIF4LSYrrCx?=
+ =?us-ascii?Q?RPCW8nk/ltcEFnxWuFf0w9lL+amoMmUk5fY92dtK6rDgfEpxvtEr?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 62e70481-c6c4-494d-724a-08df553f93ae
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 15:26:06.1051
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7KX9kgzShLS4lZDMt5IXU+K9291q/NFQM3cXWs0O0K2M62SFgty9ngXUDGSR1wETD9y/W4p6+Oa2czeLM1NuiR4mvaAyZVXjrCW9WhzLqviv52Gy3Zxy0mlhNPrzQrZv
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR04MB9549
 
-Add support for the Saef Technology Limited SFTO340XC LCD panel.
+On Tue, Dec 08, 2026 at 11:54:16AM +0800, Baineng Shou wrote:
+> Add snps,axi-max-outstanding-requests (1..16, default 1) to set both
+> read and write limits for memcpy. Leave peripheral transfers unchanged.
+>
+> X5 DSP DMA (405 MHz, 128-bit), 4,096,000-byte copies on channel 1:
+>   Outstanding 1: 1175.693 MB/s
+>   Outstanding 8: 2960.436 MB/s (+151.8%, 2.52x)
+> These are X5 BSP measurements with equivalent OSR settings.
+>
+> Signed-off-by: Baineng Shou <shoubaineng@gmail.com>
+> ---
+>  .../bindings/dma/snps,dw-axi-dmac.yaml           | 11 +++++++++++
 
-The initialization sequence of this panel requires a delay after
-programming, so add a per-panel delay field and apply it in the
-prepare path.
 
-Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
----
-Change in v2:
-- Rename the delay variable.
----
- drivers/gpu/drm/panel/panel-ilitek-ili9881c.c | 233 ++++++++++++++++++++++++++
- 1 file changed, 233 insertions(+)
+binding need seprate path.
 
-diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-index f0fa2f995bbdc..7e71accd7cbb0 100644
---- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-+++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-@@ -45,6 +45,7 @@ struct ili9881c_desc {
- 	const unsigned long mode_flags;
- 	u8 default_address_mode;
- 	unsigned int lanes;
-+	const unsigned int post_display_on_delay_ms;
- };
- 
- struct ili9881c {
-@@ -460,6 +461,207 @@ static const struct ili9881c_instr k101_im2byl02_init[] = {
- 	ILI9881C_COMMAND_INSTR(0xd3, 0x3f), /* VN0 */
- };
- 
-+static const struct ili9881c_instr sfto340xc_init[] = {
-+	ILI9881C_SWITCH_PAGE_INSTR(3),
-+	ILI9881C_COMMAND_INSTR(0x01, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x02, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x03, 0x73),
-+	ILI9881C_COMMAND_INSTR(0x04, 0x03),
-+	ILI9881C_COMMAND_INSTR(0x05, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x06, 0x0A),
-+	ILI9881C_COMMAND_INSTR(0x07, 0x05),
-+	ILI9881C_COMMAND_INSTR(0x08, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x09, 0x40),
-+	ILI9881C_COMMAND_INSTR(0x0a, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x0B, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x0C, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x0D, 0x40),
-+	ILI9881C_COMMAND_INSTR(0x0E, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x0f, 0x3c),
-+	ILI9881C_COMMAND_INSTR(0x10, 0x3c),
-+	ILI9881C_COMMAND_INSTR(0x11, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x12, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x13, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x14, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x15, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x16, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x17, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x18, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x19, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x1A, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x1B, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x1C, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x1D, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x1E, 0xC0),
-+	ILI9881C_COMMAND_INSTR(0x1F, 0x80),
-+	ILI9881C_COMMAND_INSTR(0x20, 0x06),
-+	ILI9881C_COMMAND_INSTR(0x21, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x22, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x23, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x24, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x25, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x26, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x27, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x28, 0xB3),
-+	ILI9881C_COMMAND_INSTR(0x29, 0x03),
-+	ILI9881C_COMMAND_INSTR(0x2A, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x2B, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x2C, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x2D, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x2E, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x2F, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x30, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x31, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x32, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x33, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x34, 0x23),
-+	ILI9881C_COMMAND_INSTR(0x35, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x36, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x37, 0x08),
-+	ILI9881C_COMMAND_INSTR(0x38, 0x3C),
-+	ILI9881C_COMMAND_INSTR(0x39, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3A, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3B, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3C, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3D, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3E, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x3F, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x40, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x41, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x42, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x43, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x44, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x50, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x51, 0x23),
-+	ILI9881C_COMMAND_INSTR(0x52, 0x44),
-+	ILI9881C_COMMAND_INSTR(0x53, 0x67),
-+	ILI9881C_COMMAND_INSTR(0x54, 0x89),
-+	ILI9881C_COMMAND_INSTR(0x55, 0xAB),
-+	ILI9881C_COMMAND_INSTR(0x56, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x57, 0x23),
-+	ILI9881C_COMMAND_INSTR(0x58, 0x45),
-+	ILI9881C_COMMAND_INSTR(0x59, 0x67),
-+	ILI9881C_COMMAND_INSTR(0x5A, 0x89),
-+	ILI9881C_COMMAND_INSTR(0x5B, 0xAB),
-+	ILI9881C_COMMAND_INSTR(0x5C, 0xCD),
-+	ILI9881C_COMMAND_INSTR(0x5D, 0xEF),
-+	ILI9881C_COMMAND_INSTR(0x5E, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x5F, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x60, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x61, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x62, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x63, 0x08),
-+	ILI9881C_COMMAND_INSTR(0x64, 0x0E),
-+	ILI9881C_COMMAND_INSTR(0x65, 0x0E),
-+	ILI9881C_COMMAND_INSTR(0x66, 0x0F),
-+	ILI9881C_COMMAND_INSTR(0x67, 0x0F),
-+	ILI9881C_COMMAND_INSTR(0x68, 0x0C),
-+	ILI9881C_COMMAND_INSTR(0x69, 0x0C),
-+	ILI9881C_COMMAND_INSTR(0x6A, 0x0D),
-+	ILI9881C_COMMAND_INSTR(0x6B, 0x0D),
-+	ILI9881C_COMMAND_INSTR(0x6C, 0x02),
-+	ILI9881C_COMMAND_INSTR(0x6D, 0x02),
-+	ILI9881C_COMMAND_INSTR(0x6E, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x6F, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x70, 0x15),
-+	ILI9881C_COMMAND_INSTR(0x71, 0x15),
-+	ILI9881C_COMMAND_INSTR(0x72, 0x06),
-+	ILI9881C_COMMAND_INSTR(0x73, 0x07),
-+	ILI9881C_COMMAND_INSTR(0x74, 0x02),
-+	ILI9881C_COMMAND_INSTR(0x75, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x76, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x77, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x78, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x79, 0x08),
-+	ILI9881C_COMMAND_INSTR(0x7A, 0x0D),
-+	ILI9881C_COMMAND_INSTR(0x7B, 0x0D),
-+	ILI9881C_COMMAND_INSTR(0x7C, 0x0C),
-+	ILI9881C_COMMAND_INSTR(0x7D, 0x0C),
-+	ILI9881C_COMMAND_INSTR(0x7E, 0x0F),
-+	ILI9881C_COMMAND_INSTR(0x7F, 0x0F),
-+	ILI9881C_COMMAND_INSTR(0x80, 0x0E),
-+	ILI9881C_COMMAND_INSTR(0x81, 0x0E),
-+	ILI9881C_COMMAND_INSTR(0x82, 0x02),
-+	ILI9881C_COMMAND_INSTR(0x83, 0x02),
-+	ILI9881C_COMMAND_INSTR(0x84, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x85, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x86, 0x15),
-+	ILI9881C_COMMAND_INSTR(0x87, 0x15),
-+	ILI9881C_COMMAND_INSTR(0x88, 0x07),
-+	ILI9881C_COMMAND_INSTR(0x89, 0x06),
-+	ILI9881C_COMMAND_INSTR(0x8A, 0x02),
-+	ILI9881C_SWITCH_PAGE_INSTR(4),
-+	ILI9881C_COMMAND_INSTR(0x6C, 0x15),
-+	ILI9881C_COMMAND_INSTR(0x6E, 0x1a),
-+	ILI9881C_COMMAND_INSTR(0x6F, 0x35),
-+	ILI9881C_COMMAND_INSTR(0x8D, 0x1f),
-+	ILI9881C_COMMAND_INSTR(0x87, 0xBA),
-+	ILI9881C_COMMAND_INSTR(0x26, 0x76),
-+	ILI9881C_COMMAND_INSTR(0xB2, 0xD1),
-+	ILI9881C_COMMAND_INSTR(0x3B, 0x98),
-+	ILI9881C_COMMAND_INSTR(0x3A, 0x24),
-+	ILI9881C_COMMAND_INSTR(0x35, 0x1F),
-+	ILI9881C_COMMAND_INSTR(0xB5, 0x27),
-+	ILI9881C_COMMAND_INSTR(0x31, 0x75),
-+	ILI9881C_COMMAND_INSTR(0x30, 0x03),
-+	ILI9881C_COMMAND_INSTR(0x33, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x38, 0x01),
-+	ILI9881C_COMMAND_INSTR(0x39, 0x00),
-+	ILI9881C_SWITCH_PAGE_INSTR(1),
-+	ILI9881C_COMMAND_INSTR(0x22, 0x0a),
-+	ILI9881C_COMMAND_INSTR(0x2E, 0x50),
-+	ILI9881C_COMMAND_INSTR(0x2F, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x31, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x53, 0x4a),
-+	ILI9881C_COMMAND_INSTR(0x55, 0x65),
-+	ILI9881C_COMMAND_INSTR(0x50, 0xbf),
-+	ILI9881C_COMMAND_INSTR(0x51, 0xbf),
-+	ILI9881C_COMMAND_INSTR(0x60, 0x14),
-+	ILI9881C_COMMAND_INSTR(0x61, 0x00),
-+	ILI9881C_COMMAND_INSTR(0x62, 0x20),
-+	ILI9881C_COMMAND_INSTR(0x63, 0x10),
-+	ILI9881C_COMMAND_INSTR(0xA0, 0x04),
-+	ILI9881C_COMMAND_INSTR(0xA1, 0x39),
-+	ILI9881C_COMMAND_INSTR(0xA2, 0x48),
-+	ILI9881C_COMMAND_INSTR(0xA3, 0x13),
-+	ILI9881C_COMMAND_INSTR(0xA4, 0x17),
-+	ILI9881C_COMMAND_INSTR(0xA5, 0x29),
-+	ILI9881C_COMMAND_INSTR(0xA6, 0x1c),
-+	ILI9881C_COMMAND_INSTR(0xA7, 0x1d),
-+	ILI9881C_COMMAND_INSTR(0xA8, 0xbb),
-+	ILI9881C_COMMAND_INSTR(0xA9, 0x16),
-+	ILI9881C_COMMAND_INSTR(0xAA, 0x24),
-+	ILI9881C_COMMAND_INSTR(0xAB, 0x9e),
-+	ILI9881C_COMMAND_INSTR(0xAC, 0x16),
-+	ILI9881C_COMMAND_INSTR(0xAD, 0x14),
-+	ILI9881C_COMMAND_INSTR(0xAE, 0x48),
-+	ILI9881C_COMMAND_INSTR(0xAF, 0x1c),
-+	ILI9881C_COMMAND_INSTR(0xB0, 0x22),
-+	ILI9881C_COMMAND_INSTR(0xB1, 0x51),
-+	ILI9881C_COMMAND_INSTR(0xB2, 0x60),
-+	ILI9881C_COMMAND_INSTR(0xB3, 0x32),
-+	ILI9881C_COMMAND_INSTR(0xC0, 0x04),
-+	ILI9881C_COMMAND_INSTR(0xC1, 0x39),
-+	ILI9881C_COMMAND_INSTR(0xC2, 0x48),
-+	ILI9881C_COMMAND_INSTR(0xC3, 0x13),
-+	ILI9881C_COMMAND_INSTR(0xC4, 0x17),
-+	ILI9881C_COMMAND_INSTR(0xC5, 0x29),
-+	ILI9881C_COMMAND_INSTR(0xC6, 0x1c),
-+	ILI9881C_COMMAND_INSTR(0xC7, 0x1d),
-+	ILI9881C_COMMAND_INSTR(0xC8, 0xbb),
-+	ILI9881C_COMMAND_INSTR(0xC9, 0x16),
-+	ILI9881C_COMMAND_INSTR(0xCA, 0x24),
-+	ILI9881C_COMMAND_INSTR(0xCB, 0x9e),
-+	ILI9881C_COMMAND_INSTR(0xCC, 0x16),
-+	ILI9881C_COMMAND_INSTR(0xCD, 0x14),
-+	ILI9881C_COMMAND_INSTR(0xCE, 0x48),
-+	ILI9881C_COMMAND_INSTR(0xCF, 0x1c),
-+	ILI9881C_COMMAND_INSTR(0xD0, 0x22),
-+	ILI9881C_COMMAND_INSTR(0xD1, 0x51),
-+	ILI9881C_COMMAND_INSTR(0xD2, 0x60),
-+	ILI9881C_COMMAND_INSTR(0xD3, 0x32),
-+};
-+
- static const struct ili9881c_instr kd050hdfia020_init[] = {
- 	ILI9881C_SWITCH_PAGE_INSTR(3),
- 	ILI9881C_COMMAND_INSTR(0x01, 0x00),
-@@ -2677,6 +2879,9 @@ static int ili9881c_prepare(struct drm_panel *panel)
- 	if (mctx.accum_err)
- 		goto disable_power;
- 
-+	if (ctx->desc->post_display_on_delay_ms)
-+		msleep(ctx->desc->post_display_on_delay_ms);
-+
- 	return 0;
- 
- disable_power:
-@@ -2736,6 +2941,23 @@ static const struct drm_display_mode k101_im2byl02_default_mode = {
- 	.height_mm	= 217,
- };
- 
-+static const struct drm_display_mode sfto340xc_default_mode = {
-+	.clock		= 34000,
-+
-+	.hdisplay	= 800,
-+	.hsync_start	= 800 + 10,
-+	.hsync_end	= 800 + 10 + 5,
-+	.htotal		= 800 + 10 + 5 + 10,
-+
-+	.vdisplay	= 800,
-+	.vsync_start	= 800 + 10,
-+	.vsync_end	= 800 + 10 + 5,
-+	.vtotal		= 800 + 10 + 5 + 10,
-+
-+	.width_mm	= 87,
-+	.height_mm	= 87,
-+};
-+
- static const struct drm_display_mode kd050hdfia020_default_mode = {
- 	.clock		= 62000,
- 
-@@ -3057,6 +3279,16 @@ static const struct ili9881c_desc k101_im2byl02_desc = {
- 	.lanes = 4,
- };
- 
-+static const struct ili9881c_desc sfto340xc_desc = {
-+	.init = sfto340xc_init,
-+	.init_length = ARRAY_SIZE(sfto340xc_init),
-+	.mode = &sfto340xc_default_mode,
-+	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
-+		      MIPI_DSI_MODE_LPM | MIPI_DSI_CLOCK_NON_CONTINUOUS,
-+	.post_display_on_delay_ms = 100,
-+	.lanes = 4,
-+};
-+
- static const struct ili9881c_desc kd050hdfia020_desc = {
- 	.init = kd050hdfia020_init,
- 	.init_length = ARRAY_SIZE(kd050hdfia020_init),
-@@ -3157,6 +3389,7 @@ static const struct of_device_id ili9881c_of_match[] = {
- 	{ .compatible = "bestar,bsd1218-a101kl68", .data = &bsd1218_a101kl68_desc },
- 	{ .compatible = "dcltek,dt300249", .data = &dt300249_desc },
- 	{ .compatible = "feixin,k101-im2byl02", .data = &k101_im2byl02_desc },
-+	{ .compatible = "saef,sfto340xc", .data = &sfto340xc_desc },
- 	{ .compatible = "startek,kd050hdfia020", .data = &kd050hdfia020_desc },
- 	{ .compatible = "tdo,tl050hdv35", .data = &tl050hdv35_desc },
- 	{ .compatible = "wanchanglong,w552946aaa", .data = &w552946aaa_desc },
+>  drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c   | 16 ++++++++++++++++
+>  drivers/dma/dw-axi-dmac/dw-axi-dmac.h            |  5 +++++
+>  3 files changed, 32 insertions(+)
+>
+> diff --git a/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml b/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
+> index bfd6d67a98e6..2bfe7f3041d3 100644
+> --- a/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
+> +++ b/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
+> @@ -134,6 +134,16 @@ properties:
+>      minimum: 1
+>      maximum: 256
+>
+> +  snps,axi-max-outstanding-requests:
 
--- 
-2.43.0
+Does it adjust for difference instances of the same SoC? Most likely it
+should fix value for difference compatible string.
 
+Frank
+
+> +    description:
+> +      Maximum number of outstanding AXI read requests and write requests per
+> +      channel for memory-to-memory transfers. The same limit applies to both
+> +      directions and all channels. Peripheral transfers retain a limit of one.
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    minimum: 1
+> +    maximum: 16
+> +    default: 1
+> +
+>  required:
+>    - compatible
+>    - reg
+> @@ -187,4 +197,5 @@ examples:
+>          snps,block-size = <4096 4096 4096 4096>;
+>          snps,priority = <0 1 2 3>;
+>          snps,axi-max-burst-len = <16>;
+> +        snps,axi-max-outstanding-requests = <8>;
+>      };
+> diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+> index 940b196b69d1..04d50ebf2203 100644
+> --- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+> +++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+> @@ -122,6 +122,12 @@ static inline void axi_chan_config_write(struct axi_dma_chan *chan,
+>  			 FIELD_PREP(CH_CFG2_H_HS_SEL_DST, config->hs_sel_dst) |
+>  			 FIELD_PREP(CH_CFG2_H_PRIORITY, config->prior);
+>  	}
+> +	if (chan->direction == DMA_MEM_TO_MEM) {
+> +		u32 osr = chan->chip->dw->hdata->axi_rw_osr_lmt;
+> +
+> +		cfg_hi |= FIELD_PREP(CH_CFG_H_SRC_OSR_LMT, osr) |
+> +			  FIELD_PREP(CH_CFG_H_DST_OSR_LMT, osr);
+> +	}
+>  	axi_chan_iowrite32(chan, CH_CFG_L, cfg_lo);
+>  	axi_chan_iowrite32(chan, CH_CFG_H, cfg_hi);
+>  }
+> @@ -1446,6 +1452,16 @@ static int parse_device_properties(struct axi_dma_chip *chip)
+>  		chip->dw->hdata->axi_rw_burst_len = tmp;
+>  	}
+>
+> +	if (device_property_present(dev, "snps,axi-max-outstanding-requests")) {
+> +		ret = device_property_read_u32(dev, "snps,axi-max-outstanding-requests", &tmp);
+> +		if (ret)
+> +			return ret;
+> +		if (!tmp || tmp > FIELD_MAX(CH_CFG_H_SRC_OSR_LMT) + 1)
+> +			return -EINVAL;
+> +
+> +		chip->dw->hdata->axi_rw_osr_lmt = tmp - 1;
+> +	}
+> +
+>  	return 0;
+>  }
+>
+> diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
+> index d8dd07efe60f..518016f96e86 100644
+> --- a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
+> +++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
+> @@ -30,6 +30,8 @@ struct dw_axi_dma_hcfg {
+>  	u32	priority[DMAC_MAX_CHANNELS];
+>  	/* maximum supported axi burst length */
+>  	u32	axi_rw_burst_len;
+> +	/* Memcpy outstanding request limit, encoded as count minus one. */
+> +	u32	axi_rw_osr_lmt;
+>  	/* Register map for DMAX_NUM_CHANNELS <= 8 */
+>  	bool	reg_map_8_channels;
+>  	bool	restrict_axi_burst_len;
+> @@ -287,6 +289,9 @@ enum {
+>  	DWAXIDMAC_HS_SEL_SW
+>  };
+>
+> +/* Outstanding limit fields are shared by CH_CFG and CH_CFG2. */
+> +#define CH_CFG_H_SRC_OSR_LMT		GENMASK(26, 23)
+> +#define CH_CFG_H_DST_OSR_LMT		GENMASK(30, 27)
+>  #define CH_CFG_H_TT_FC			GENMASK(2, 0)
+>  enum {
+>  	DWAXIDMAC_TT_FC_MEM_TO_MEM_DMAC	= 0,
+> --
+> 2.34.1
+>
