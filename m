@@ -1,65 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755617;
-	b=vo+Jypg34cOKNp5edw2aDmA7MGvaDBHyUjI6kj/htYOKSHeb4UMCQGPGotYFZEfIVx85
-	 18i6b5dYgtg8EA+Mnq3LIxZZk3W4fZz8U3rChEkjHX/9IN2S/2pzja86umGIEttCDAkrM
-	 FbK04GYnQgr9wC6CxNRqJlIg6mdLzBf3maUkppCnejMU0ctMgeWCccukC4zAjh2TpaFcQ
-	 JoTdJHROUdExi2tG8/btm5Bym/EJMQPLZbrMc5O605jJnACpEboD7Fm57uPijjmwpwYT5
-	 Rjajryu13BJqEw59Zl/0tbUsD+EYdgEQnjF2ejdA1OGSaGH/AIBi0ztoemzN8597Gcg==
+	t=1796755725;
+	b=QmYGDCBhVF8RpnnZh3CI9iHN1QfnAQaqYHRrLKxv0dNPegmGc5Cis0KBhVYv0UvEUt2Y
+	 1z/2v3CyYi1yebH4LyBugaIr1VGt9qCPuFocZb3KiM6WHVc97JPFb0ijP+OeWbKpKPTjd
+	 T9S8bAUw5yf+Mv2JvNdYIZ4Hb8ZffBWLnJHh9sFY0zblJ3rDSrAgVVX2eAF5TJ8kMi/9O
+	 NeiPFcU7uYm+/xIRXPh0x/TbmOBS4Puei+JtkwGTo7EtYKG4iH7KlkJ+HcBtM3h97imRS
+	 AbXgMcoqQeFlyhnuHIdS1WKxAI81Fn8kn0YnsJZ5MgnkbQ62jUJpuYGaAKOL8fxXQAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755617;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vatgslWWyFdvPrN60HnaS/AYyO5wU4jEAOiCw/l7raw=;
-	b=K7GdoQ6ercAnz3Y1xFHHiFixMXmPdNl9yWWVsLZnYoaZiygyKtd9WcbmutWeaKkSfwEe
-	 ltbeHjdVAnvNyZv3J03ZvRrjTy5xfc8U0KZyAkWWQHj7w5kZorIPj8MimIOk3jcHiD/8n
-	 X0RNlqOv7LCy61h9wSFeIFarUJMSUcbJS6/3UXY6h+XJufO+51T2Yjyr46jAu7KMKUXFo
-	 rLnxi5TGAral5EdoT2fgdmnDvsIjMJy6KZUrpaFOUxn7Z3Klbp5bDl3mUX7YM/wvA5nN8
-	 D8BZw1I6W7HHU3+h4KBqIGKHHgGfzeELvw9ZnkpmXDxSujahWDmIe8hKC/csyKEaxCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755725;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ewNts9Z13pS9T6/enpoSi9eSC9POuCSuq2zoe9ozhts=;
+	b=jyC+MQYjVGteD7EjblQaHGfGTaoYPcVjG3PUwitY30MhWU4pd1NVmd3w2YYVGG6DRsBe
+	 /+Yibgg3O0hWyeyaWPsCWUMSMwJTA1EwzE2O6Sd1ZnMbHycxI4EZkbu1BUe8egdku0ki+
+	 hPM8yVIY6aCjkM/gzeMQH5caNx+vyRYnvQmKPQbX/+Vxuu2qCnTQzblIKRCy3KQZcELou
+	 +21cAGHoL8MyLo8wTXwglSP1d9GxhibsWAeLDqIfrX0vae1C2TunYh5SM+qNJADdLc319
+	 tx0YTNhf4rEJOlZXuJvky+XruK1QegWWxQlRX4PN+h5PmxWUzyNq0bTS5TI2z5llppA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzIBr0UZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkxbNMXQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDEC606A31D;
-	Tue,  8 Dec 2026 18:46:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59884606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 18:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzIBr0UZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88B6B1F0092B;
-	Tue,  8 Dec 2026 18:46:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkxbNMXQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC95B1F0092B;
+	Tue,  8 Dec 2026 18:48:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796755616;
-	bh=vatgslWWyFdvPrN60HnaS/AYyO5wU4jEAOiCw/l7raw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mzIBr0UZgImOOOw1hoRtTgjPh37voPGucZSDA4utItx7gtQAHK0sRssruBXL1dQe+
-	 TX3FskE/tDQr81sUzSzTX98Gg37S6osHQxUXpDi9KRP4oWoBi/ndpU4pAREA86sEJy
-	 +GoASYULC9JW/1cqwAk8szihC0yQyKn6WXU2qG752eUG4eIXm/v7MdaOc/xJpA5S+m
-	 Mgu3s6mJ5d9Pl12iDO994JP8FU91yH4WBpG1pFNjeeuO/+Dr9AplsUwLPdYxixyTMH
-	 G3slMbrRaH3ixuOnMe64z5Jfir7uHTwDfScuubM2XXCh/po1WgJri+MadDLYd4ORKx
-	 Ef7ly8Rb421rg==
-Date: Tue, 8 Dec 2026 18:46:51 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>
-Subject: Re: [PATCH iwl-next v3 1/4] dt-bindings: net: add the Intel CE4100
- GbE
-Message-ID: <20261208-lustily-shortly-7d296a51a600@spud>
-References: <20261207-e1000-phylink-v3-0-c9976c2047b7@telaak.dev>
- <20261207-e1000-phylink-v3-1-c9976c2047b7@telaak.dev>
+	s=k20260515; t=1796755725;
+	bh=ewNts9Z13pS9T6/enpoSi9eSC9POuCSuq2zoe9ozhts=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VkxbNMXQOfTEeqIh7Qmslgn2d+bGB4fcyfHFaajuM8ihsoDtF6xd6KpD4Oz9kRe3t
+	 zc5zkaXqNRGvStGpSby0Bv1anN7wcEp1ThzY3jUDQ5lUnbszMaz9YUL7+oQwytyCl1
+	 IxDXJUW8v3LIAY0Sr0a2X/dis0KRkn+wQkYkRR/XCOIpI2ZLUqmDcKah7En+MdCkY9
+	 /NJaiAliOauawJM3iHIQivB846+CCmL30yvqtZJlzFvSxOPB07IoKGuq/HlpOYAgug
+	 92ZnTjmrJ+ICvygLskAgpWAi7+a9lV4zZX6fpg07jcsD2cnRVX2AY8ZV3Yiz+id2ST
+	 CcwpsgNSBu8zQ==
+Message-ID: <sashiko-outbox-257271@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: arm: qcom: Add Maili SoC compatible
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Prasad Kumpatla" <prasad.kumpatla@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208184155.3615314-2-prasad.kumpatla@oss.qualcomm.com>
+References: <20261208184155.3615314-1-prasad.kumpatla@oss.qualcomm.com>
+ <20261208184155.3615314-2-prasad.kumpatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,27 +60,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="c8PW1OuD7wz+wQ08"
-Content-Disposition: inline
-In-Reply-To: <20261207-e1000-phylink-v3-1-c9976c2047b7@telaak.dev>
+Date: Tue, 08 Dec 2026 18:48:44 +0000
 
---c8PW1OuD7wz+wQ08
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: arm: qcom: bare qcom,maili SoC compatible lacks
+  board compatible
+- [Low] dt-bindings: arm: qcom: qcom,maili entry inserted out of
+  alphabetical order
+--
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+commit 71db929e7fd6c5510bacccba67bdc6677fa45b0e
+Author: Yijie Yang <yijie.yang@oss.qualcomm.com>
 
---c8PW1OuD7wz+wQ08
-Content-Type: application/pgp-signature; name=signature.asc
+dt-bindings: arm: qcom: Add Maili SoC compatible
 
------BEGIN PGP SIGNATURE-----
+This commit adds the qcom,maili SoC compatible string to the Qualcomm ARM
+Devicetree root node binding schema.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhQmwAKCRB4tDGHoIJi
-0usWAP41LM6n3xxJ82gJH9HSOkN5cYtkjE05oAOyU87w7zxbpwEAtPpnAevHyAFu
-EwnVlCnTNDYg1FudBV/oWxXon6m7tg4=
-=I6+x
------END PGP SIGNATURE-----
+> diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentat=
+ion/devicetree/bindings/arm/qcom.yaml
+> index 121ca557ce1ef..33d1796e644bc 100644
+> --- a/Documentation/devicetree/bindings/arm/qcom.yaml
+> +++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+> @@ -179,6 +179,9 @@ properties:
+>                - qcom,kaanapali-qrd
+>            - const: qcom,kaanapali
+>=20
+> +      - items:
+> +          - const: qcom,maili
+> +
+>        - items:
+>            - enum:
+>                - qcom,kalambo-crd
 
---c8PW1OuD7wz+wQ08--
+[Severity: Medium]
+Should this entry pair qcom,maili with at least one board compatible?
+
+qcom.yaml validates the root node ("/"), where every entry pairs a board
+compatible before the SoC compatible.  Because dtschema enforces exact leng=
+th
+on an items list, a single const: qcom,maili allows a boardless root node
+while causing dtbs_check to reject any board-plus-SoC compatible list.
+
+[Severity: Low]
+Should this entry be placed between qcom,mahua and qcom,mdm9615?
+
+Commit ea2f58d9ebb0 ("dt-bindings: arm: qcom: sort compatibles alphabetical=
+ly
+by base SoC") sorted the entries in qcom.yaml by base SoC compatible, where=
+as
+this inserts qcom,maili between qcom,kaanapali and qcom,kalambo.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208184155.3615=
+314-1-prasad.kumpatla@oss.qualcomm.com?part=3D1
