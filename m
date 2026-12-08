@@ -1,151 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.6
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796712383;
-	b=ZIg0pdorxiis80eZ24Zrj/ZyXcFPTv58zk73PFHyfGDeEPNXhd/Ogt9gATgtSZcljPdN
-	 bNQMVo8C+2OZa9KJhrart9lJNkRk+cYathqiudyc2io5liWRNpVg/SbZJzcCdr9qvr8MT
-	 Rer8rfgNUtJ/83LFS8BOczh5q3HXf2snEUVWM9CiZ2pr+B/r3OI6SgKxUHpoyTdZFBPHf
-	 hWDRznVmxdXf2MOTg28TLFc8rlQX74bWOEwWRte7aWxuFOYPNqnNmACBtScSj3TsUrvmw
-	 AOK1Er9gES/+Z8OeTaTx+MAuZcU40jx0XK4LBJa+SSfIJ181y0Q4mhUEZPn9PxhTzng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712383;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=QJmvfC18a9+cnMc/bmcvjQN9LoRstzAMo/NYqdPOR1g=;
-	b=krwCmHMxvfw7z0Ts60VlhDCX2/+kp3fZmxftIO71rl1MO75WHkXQLML0NfKYy/AQnPvf
-	 +05FQ+rkEroG7U3QgXwzBuv4aFQQY3/JHFsFXWHdE7rK2mEM25QPD869cg9HqHIl8ozjX
-	 0G17CWrMMXP5UdsxIYoMiwkkY1lT+Y6h+WXz1vwjALDl9LrQVnpjp4OZ/kRAUM0SiFK10
-	 4eHSDC3IF5tGNtHABhzSClM83B0YkY6PdQi6CtrO87xGvZAzEOT0Ole7pLrsexxoF44+O
-	 ixsEiDwr2WRDZwJUzXKzekwwaCWZTw2N0k2ipFCos9uh8iXJ/zIwJV37aTKbirQjCBA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=V9zfUww9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.6
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013006.outbound.protection.outlook.com [40.107.159.6])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796712671;
+	b=UDybM852PeHkHH1fe02USE/uP+za2DuETCC/pnMFBGnf+SPlJvbmputseAQvX4dWvTc1
+	 p9GPFZAJhQtD8FlG49Zj5si/ZwCePTvU42TPnYGcigBnnmTexJW9iHuceb3Rhnq252eHX
+	 K2fj8OIcE2eZD1o5vCCSnOfhKk6V/4xH3puSPwPtkWU3fCQLJzgaMBtLBX7IRW1qrPOln
+	 /qaFMX7yrr3c/147o39j9g7pDjSwFayCYEeVuj4sSrhzZaQ0EFdEIvaQ8FVGoECNukid0
+	 d7VmloSO4/lM6ecwFbz528cpok1nxCJOrH6tqhj6LT3kZ6lXyxkNDwQsJcMS1JbE9XA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712671;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9+uSNYqGOKDOs/AdJQpiIH3kqx8E1gaQrnETghBYXMk=;
+	b=ZmqT8RV+rN2k0yVD1ezA3Lp6OaujqGj9ge7ypJJOQiUhVYUDQCwvX/8TG/2+Rjx3pbOO
+	 lP+pKx33krUqYfNgKkuf3h81jYp0PQufydQO545gmFRekRnbQSpa1Lu3kdAQWy34U/qzD
+	 icOtqoy8+1w4czA6xcz9Eo3XlCawZ/Yk3M7f18B4xcFur47veK0+mboqvoKvmSEAYKGaZ
+	 NXpROrZqiOZr6uK7r+Hfvv9Kvofb/7rbsgVATn2eujbTI1AAx0ZdwBFPAPFF3PBlyRoQ4
+	 NiG4TOTStqh1RlqqsuS+PFB4Aldm9A9UKjlPtnvtFL4iHxcrI3enN2W+v0jPJWeGlaw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwoWk3q6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B24606A31D;
-	Tue,  8 Dec 2026 06:46:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B24606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C84606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 06:51:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=V9zfUww9
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=v9T1BHziBUFqWZ65RI8rs7+royXze0WouHLDnkrFpviAj9noq1H86wwVBKiQpUTw3gjQniAP1CChGd2mIWPOocDwsQZrJk2gaTMahlJZFtSGOb0+9y9wftXTDkgh6yNNbf0RK3JdKcQhCPvm68Jp0m8TKpHx/ly/BGVrFfKhWl79bqFAiMQZZYnkp6GCjc9SB4aPX/k75LtC58c8OlI3rpxEWEpOIaCQH9iqiaiYNht4vghjvVUT4BecKPJzyzKeOuMeVJ5orBbGE+v94yCiZVCm1axWt2LXAaneZfycHsMXP1JYtFeN/giKN9raMbQ8xJN/C5tg9Y6Fcv+WougIcA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QJmvfC18a9+cnMc/bmcvjQN9LoRstzAMo/NYqdPOR1g=;
- b=QpTJQL/8eeu2PvZjhtXl8BrDow7eWGGpTGBD7ya6NrtbsgB9iYEHZqVpqHyjqqg0PMggq01+9Q3s4f6m1jGNJzwSepse+TKT3sI3OPdY/177TykvqyV3M3786m+hlrXB63jX7eVB7Em+hGb0Yj2FQP6R4bD/hWgXel7JSXXuv27mZoT3I8FT6FHrN1BMcVOIt3sp+4t/9OwmZsPDvHT9sm5AVf4uBJtMC7WsVBpkgbXbMtve3KBAso05C8Vl3jpWJukSLgMi9mFWXfE1OdeKmw3YBmBpci7slMbm+RdD+YLC3wcA1ePtQeaBwWPsGSvya5qoYLH9dC7nB5gwt3Cv3Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QJmvfC18a9+cnMc/bmcvjQN9LoRstzAMo/NYqdPOR1g=;
- b=V9zfUww9xXdyIV4iwQHw3fL4OLFLJcw52nMxISECCeuLtA5t9OJZepebk48BvQb6TZKhsRXdrtTMJsJ2cK5mckQ0WXn9KXI24VDTl3FHQewlOItZSXrr63L7ONejPDK4rPNR7DOhyXxUTheeSE8UEQXiJt72yQLn5ccJJkJbSk0NBWI8FbSLbcwpndi6OfaZrFjdeWIR3RiXOQvYiWX258iwAbZvDgTajiAhb62DwCFJqIdPt08NoCP9YL8ekAqnfk1ldzHbxKcxQ5hKd7BE4OIZQEt/1OPBcjD2ICY9vsVJ5mjet5qhpYJtcu2viqHKn0uTK4HM0Cb131yHgUyJHw==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by DB8PR04MB6939.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 06:46:17 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 06:46:17 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: "Clark Wang (OSS)" <xiaoning.wang@oss.nxp.com>
-CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Vladimir Oltean
-	<vladimir.oltean@nxp.com>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, Clark Wang <xiaoning.wang@nxp.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "Daniel Baluta (OSS)" <daniel.baluta@oss.nxp.com>,
-	"frieder.schrempf@kontron.de" <frieder.schrempf@kontron.de>, Rob Herring
-	<robh@kernel.org>
-Subject: RE: [PATCH net-next V3 3/7] net: enetc: netc-blk-ctrl: share ENETC
- port MDIO PHY address config
-Thread-Topic: [PATCH net-next V3 3/7] net: enetc: netc-blk-ctrl: share ENETC
- port MDIO PHY address config
-Thread-Index: AQHdhi1MsXOt3AaKwUSwjy45rSEtUbdSsbGw
-Date: Tue, 8 Dec 2026 06:46:17 +0000
-Message-ID:
- <AS4PR04MB93389DC81C488F9D37EA682388562@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
- <20261207092735.3028324-4-xiaoning.wang@oss.nxp.com>
-In-Reply-To: <20261207092735.3028324-4-xiaoning.wang@oss.nxp.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|DB8PR04MB6939:EE_
-x-ms-publictraffictype: Email
-client-request-id: 7b78ec9e-74c4-4fa4-b125-7075d5ea9fe1
-request-id: 3f0be4ae-64ef-4733-95bf-08df54f6f5b6
-x-ms-office365-filtering-correlation-id: 3f0be4ae-64ef-4733-95bf-08df54f6f5b6
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|19092799006|7416014|23010399003|366016|376014|1800799024|11063799006|4143699003|261009223027099003|3023799007|38070700021|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003;
-x-microsoft-antispam-message-info:
- nfy3f/jdEHDgxwP2/d8K3uhCKtDdXhs3mMii0UvGwugjRDDiTxgET7GPxvoXEVC+f2+GPXSkV6bLP8s/r6eiPdKPu5UKDPRopJj+1BcdNwvrNfzNFyWMqIzmF4si6KyecdR724vE9PDl+l26woHjXCvoXcfkpoL79RRwbgd4ormdsM/IQw3dZlx3ACXVuT6LWxo/+JqBalODJSKzGSxX1GPtMUsIXBipoEz5qoa+zczXNsNGFrId3fM1yWmbyZOvyP6SKBF140S9DZJ1De9gk0O/eWgOZsnbhP9/Pjmz6E/1iwslU/y7dJ8dCOrdISWVxelNUgSP9r3iHkKegTNvSDEwgGRmQrhanbKA4iZl97BjEyOxgUmNmdKDstWaUK3xBelsJyeqI7Yk+usDSQa6bfkXHhTNlNXyJvIygwNI92ThCUF5VN+C5ToGoRpMoh1nhbgOMnK4csFaRnk5WRu+LsSLec5SKTm6K20SF/lv57QheBW4CF24QkORMf9uIVG1jRs+rhBe3cLw/PFggrt2Mzn3i1aQdfzoxlo0UZmtT4ioiYe5LYnDyGg7ddTYbFcGI1X/gCO2t8At8Ibe+RbQ7b5ohhIOyfuzSl3kpGuJtf7hZx9L37hWe7T50kGsZvX6e0dOaAuvDwq5B1ykhWAvoKN7PwJIS1ERRCOxXNGelfkwm+SK3XshNuJSWPSSAyFLHU1uJ80Cz2b2ZtfVA/kGyEFlB5AD6/rFzQkewCiHkfs=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(23010399003)(366016)(376014)(1800799024)(11063799006)(4143699003)(261009223027099003)(3023799007)(38070700021)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?YdNJXMsmzNVSt8ChYas5tdsYGiC+m1t0vlXo8u+asU3Z5gTxcu4JLOt75fjI?=
- =?us-ascii?Q?bVz1zM/AF7RryRUVnKthnpVkQVYH+dxavJRrHqkzhLOUU/ZLRicgSlxxg2le?=
- =?us-ascii?Q?k4ognr14hhB3ZHqc0ya8zSPOSccxldlOobHpwuYbCWfNUO+u4+MO3pEQ4taL?=
- =?us-ascii?Q?Szw7w8XUvIUQRYXZH2qBMi9u5a3OeVz33MNAm0XtYhwp8YxFBxJL7YBmkXr2?=
- =?us-ascii?Q?lywmFs+BBf4pAQv6Frtd4yFkg2oUcLKAiUCfBw/7sA2cQ2ZI+W2WsStcEa3i?=
- =?us-ascii?Q?2qrrhhFPAvQOKphvyBlBmNNRg8SCedr3Hur34eFaC8XwL52Q8njuP0GgEQzK?=
- =?us-ascii?Q?qLaIdqLc7TE5H7SDCGum854ThIhX7aldIlDPZuVBHbi+P/HQ6lAGdyg2bnMd?=
- =?us-ascii?Q?NX7RIvqJ36Xf33gXxZwBNhUhmAs4zqik/UstCiAtQ4RydkGCBxGdZgIBxslI?=
- =?us-ascii?Q?aPd13UoCZXcQ53U2dk7KQFnfHfybGi4PRPJEckxqG9AIXWo0wviEI+5Qp3XQ?=
- =?us-ascii?Q?FaIHg/mqrj+Q0QV5L8OOxWfgaaqH0umHSBYMqN3ONMClXaZQkKdA8BfbKyFj?=
- =?us-ascii?Q?SD06Q+10VvEvZrYp4mQN5ALwVZfhSbEKeDDNqGITJZkrXW8rcsvPv6c3uJl7?=
- =?us-ascii?Q?BTlAvpPHD0nQ/ZrVOYrb+jyBtmdhCP1biDaESSFC+Oci48MztYblHYqX+TPB?=
- =?us-ascii?Q?RpUvZYefysyvhazp9I+UVDKK8Cb/cyxWW9E6+i8USFow7R39oQDyg56PbaI7?=
- =?us-ascii?Q?cLsSb2zmCsAJOQftjbsDBN9zREA8rmrAu2cCEg/4ULzM5sFmap6OPWN2Q9hA?=
- =?us-ascii?Q?3Q27AxKFUSkIBWsiCGnRX3A/SSM+FQVbrh2znnqHavVMYkM8YsIrZppldA4S?=
- =?us-ascii?Q?BlFRrjWnY1M2sUj8sihXd32s14ShY4ZQ2dhjBc58dJqhs1oYVt/EJXULfqTN?=
- =?us-ascii?Q?MpXpasUisjNw6X8D2uh6u5SYofBhrbtQwVzltkgpCE4Zy2O6Wgqg9/ngPnvh?=
- =?us-ascii?Q?V2aBaBX0WcaFdLn3nIIEYNWYF1F7vrp8kwHOdenO9k8wzNWMuA4mBVQ3/Sha?=
- =?us-ascii?Q?iqgixXhNCLygF7TuM6xlvvPudXdYyjmJ6PufZM0Z2PO/1QeAfJsKv18GxUwc?=
- =?us-ascii?Q?W8nxIWGL3D+HZIjNpSIA2iFU237habUy2QMJk4xINONrOfhFvypZvfT5wA3x?=
- =?us-ascii?Q?spHI+3WVsgtTA20umhaU5QyImIgBoFMfNNLbpoJtj4GO6lPXM+Gw7o/vdfdo?=
- =?us-ascii?Q?IRS6b29vEwatoydCCQf+lpuPMsg2WdVqwd5VncR4QBOZw5HRhm7n8pSmZEKF?=
- =?us-ascii?Q?uQvU2xTeEtl8Nu5zZYIJhj4jcSp91XNb5eQ/fQaliWI/Gat+6rORWSC3VeNF?=
- =?us-ascii?Q?jQAulO1Cjel6QGGhskWMbK6mlmjat994p0lQQYr2K3tw6Mvpxrsz9ZtPxgHW?=
- =?us-ascii?Q?yI1z1sI2bQPaHcwMU4TQi9KT23eerBZ4G07d2cXujQPZ9xNHMRysVIWdhR3f?=
- =?us-ascii?Q?gSvrVGLJtEvNbCgmaA4YdLdja8bcA7bcxlmV9ktvt3W5/uec0Fw4QVmwuj+s?=
- =?us-ascii?Q?UPcP9iwqkkWK5yQme7AhGUO76bBxx2UHjEdIUMlnpP8F4+y+8qbfgDipE1Fy?=
- =?us-ascii?Q?Vn1A549hqGrqTFftZZa0boUfihBSQm6Rhkaasiwr4+lTCrU4gtqjDZ5cCD7Z?=
- =?us-ascii?Q?3ea7lk5HVi1qnu/4yonpH84JXk/hzKwkLjYL3YYwJS/rzrNy?=
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwoWk3q6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042ED1F0092B;
+	Tue,  8 Dec 2026 06:51:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796712671;
+	bh=9+uSNYqGOKDOs/AdJQpiIH3kqx8E1gaQrnETghBYXMk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TwoWk3q6Z1V1uh0VJzKgvVEsJrHR76DMCz/hwvSSTVJhTXD7914WgqXHut5w18EDV
+	 ihR57RBqpmDprMKdnQdmiiuL1seaQtBIks//U3fWabJNIooo5dhEHinnKJkb5AMoJv
+	 bVB18/4XrjxcV0NcQ4u0RJjw551prlXYPgUg4S1+6RCTg4Ca4UmsCATfumBiA0EMqj
+	 oBTydfAg3ZR8l1IMeHB5dRJJSFI1fVjEavnIt5hLrGJw7jiLKDvoBMD8R9miQVJh/n
+	 U3Aph9Vm5BPOHNndk80OBlSkGgfOZ4U2/g48zziJ73IZ0SNpDBYljiPFE9LavE4VPL
+	 qD+ofQMkIk72A==
+Message-ID: <sashiko-outbox-255888@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 3/4] mtd: rawnand: Add Cortina CS7542 controller
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fil Dunsky" <filipp.dunsky@gmail.com>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
+ Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Rob
+ Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>
+Cc: linux-mtd@lists.infradead.org, "Markus Elfring" <Markus.Elfring@web.de>, devicetree@vger.kernel.org
+In-Reply-To: <20261208-b4-cs7542-nand-v12-3-b28d2a8032e0@gmail.com>
+References: <20261208-b4-cs7542-nand-v12-0-b28d2a8032e0@gmail.com>
+ <20261208-b4-cs7542-nand-v12-3-b28d2a8032e0@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -156,58 +64,89 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3f0be4ae-64ef-4733-95bf-08df54f6f5b6
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 06:46:17.0381
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ZZSyS55gOUwPXnF3ks5V9Ou6QWDaloU4ykTo7QJEP7vP2flPm6NLQrxyVRSgTEmF37SgOaUG0chyjEHlLlH9mA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR04MB6939
+Date: Tue, 08 Dec 2026 06:51:10 +0000
 
-> -static int imx95_enetc_mdio_phyaddr_config(struct platform_device *pdev)
-> +static int netc_enetc_mdio_phyaddr_config(struct netc_blk_ctrl *priv,
-> +					  struct device_node *np,
-> +					  u32 phy_mask)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mtd: rawnand: cs752x_nand: missing cond_resched() in PIO
+  polling loops
+--
+
+commit 485bcc4a81a9199dda96fc974ac172c16e0dcaa3
+Author: Fil Dunsky <filipp.dunsky@gmail.com>
+
+mtd: rawnand: Add Cortina CS7542 controller support
+
+This commit adds a raw NAND controller driver for the Cortina CS7542
+supporting programmed I/O, software ECC, and 256-byte hardware Hamming
+ECC.
+
+> diff --git a/drivers/mtd/nand/raw/cs752x_nand.c b/drivers/mtd/nand/raw/cs=
+752x_nand.c
+> new file mode 100644
+> index 0000000000000..e82e254818e9f
+> --- /dev/null
+> +++ b/drivers/mtd/nand/raw/cs752x_nand.c
+
+[ ... ]
+
+> +static int cs752x_nand_pio(struct cs752x_nand_host *h,
+> +			   const struct cs752x_nand_op *p, u8 *buf,
+> +			   unsigned int len, bool write)
 > +{
-> +	struct device *dev =3D &priv->pdev->dev;
-> +	int link_id, addr;
+
+[ ... ]
+
+> +	/* The PIO transfer has one budget, independent of the NAND R/B wait. */
+> +	deadline =3D ktime_get_ns() + CS75XX_PIO_TIMEOUT_MS * (u64)NSEC_PER_MSE=
+C;
+> +	for (i =3D 0; i < max(len, 1U); i +=3D step) {
+> +		u64 now =3D ktime_get_ns();
 > +
-> +	link_id =3D netc_of_get_link_id(priv, np);
-> +	if (link_id < 0) {
-> +		dev_err(dev, "Failed to get link ID\n");
-> +		return link_id;
+> +		if (now >=3D deadline) {
+> +			ret =3D -ETIMEDOUT;
+> +			goto out;
+> +		}
+> +		if (write && len)
+> +			fl_writel(h, FLASH_NF_DATA, get_unaligned_le32(buf + i));
+> +		fl_writel(h, FLASH_FLASH_ACCESS_START,
+> +			  FLASH_START_REGREQ | FLASH_START_CMD(write ? FLASH_WT : FLASH_RD));
+> +		/* Poll without sleeping and measure the remaining wall-clock time. */
+> +		ret =3D readl_poll_timeout(h->iobase_fl + FLASH_FLASH_ACCESS_START,
+> +					 value, !(value & FLASH_START_REGREQ), 0,
+> +					 DIV_ROUND_UP_ULL(deadline - now, NSEC_PER_USEC));
+> +		if (ret)
+> +			goto out;
+> +		if (!write && len)
+> +			buf[i] =3D fl_readl(h, FLASH_NF_DATA) >> ((i % 4) * 8);
 > +	}
-> +
+> +	ret =3D p->wait_ready ? cs752x_nand_wait_ready(h, p->waitrdy_timeout_ms=
+) : 0;
 
-From=20
-> +	addr =3D netc_get_phy_addr(np);
-> +	if (addr < 0) {
-> +		if (addr =3D=3D -ENODEV)
-> +			return 0;
-> +
-> +		dev_err(dev, "Failed to get PHY address\n");
-> +		return addr;
-> +	}
-> +
-> +	if (phy_mask & BIT(addr)) {
-> +		dev_err(dev,
-> +			"Find same PHY address in EMDIO and ENETC
-> node\n");
-> +		return -EINVAL;
-> +	}
+[Severity: Medium]
+Can cs752x_nand_pio() and cs752x_nand_words() cause long scheduling
+stalls on multi-page reads or stalled PIO cycles?
 
-to here, there is a same code block in imx94_switch_mdio_phyaddr_config(),
-add another common helper would be great.
+Both loops pass sleep_us =3D 0 to readl_poll_timeout(), which busy-spins
+without sleeping or calling cond_resched().  During a large read
+(mtdchar_read() -> mtd_read() -> nand_do_read_ops()), the NAND core
+reads pages back-to-back across up to KMALLOC_MAX_SIZE bytes without
+calling cond_resched().
 
-> +
-> +	netc_reg_write(priv->ierb, IERB_LBCR(link_id),
-> +		       LBCR_MDIO_PHYAD_PRTAD(addr));
-> +
-> +	return 0;
-> +}
-> +
+Under CONFIG_PREEMPT_NONE, might_resched() is a no-op, and
+check_flash_ctrl_status(), wait_reg(), and the post-transfer
+cs752x_nand_wait_ready() normally succeed on the first poll without
+sleeping.  A multi-page read can thus monopolize the CPU for seconds.
 
+Unlike cs752x_nand_words(), cs752x_nand_pio() does not cap each poll to
+CS75XX_PIO_WORD_TIMEOUT_US and passes the remaining 100 ms budget to
+readl_poll_timeout().  A stalled cycle therefore spins unpreemptibly for
+up to 100 ms under both CONFIG_PREEMPT_NONE and CONFIG_PREEMPT_VOLUNTARY.
+
+Calling cond_resched() between sub-operations or pages and capping the
+per-iteration poll timeout in cs752x_nand_pio() would avoid these
+stalls.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-b4-cs7542-=
+nand-v12-0-b28d2a8032e0@gmail.com?part=3D3
