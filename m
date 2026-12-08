@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752703;
-	b=4Xv0tpAZ/k8vnWHeIgp4TJd19+0rE0repJigwLYqppCLASdRhWxWf4jC2XBSLfpG3RTm
-	 Z4FMWKJcvEdf4wqnfHAQi0RU8EbFGTJ0Xm3Jr5U2c4/H0ZIIDpb3A8bpB/vYvIvHh76jP
-	 h5yJJ48/Ba4IaAeE6InOO6LXu3czTiMlJp93lzO1cGqofRASt2Igxnpx6Bx+wMf97TJsv
-	 yLng0yoHTye35sd9Dis+/bxke1y/FRyj/tDjp6urUkXRfrj5QqKbZCWExsXPELvpFhNAN
-	 PxBztMFrQWHho5V8+cdEQE0/QMo4xXDOdLXDxewIhl+iyYJaWhXD/h3dGmSa7tqdFtw==
+	t=1796752699;
+	b=VJa6qMWTUUndtFpuhAoh36iF+wkrQI1vro5mpUqMuByAZdpLa+GsbgLpxGxKDI771EIt
+	 K6rqhmKoa/i/onI4xSeBHHi4s5fxiyDxD4QRonAgMn2vPLTrb7poEbzMCGAFeDfhVisrp
+	 rAfGBwq2ierwQJ7OxzL50Sl4HRBjilJeywh6vupwaboC99ComnSUwfgBqtnCBqxl+righ
+	 vGBHcWdtHb+KTOPGKEZWECqZokVdM7WRrQ/YDnwKnx+OXVXvCJoEr0rJqiTPCSYezeugE
+	 djngXdzyLV9R/4DC6S0gwD6Dm+BIjUuRiEdXrXXvjhYX1KU9mV4Ja2J1HBGAk9YQUNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752699;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qDSHARRRUYirVYCOiwoAqXF1LgO9pnwyfEuzvPck4DE=;
-	b=IhR470SPbSVqcI0J+KeGrAc8sen/+49eeJejQh2oPGADkr0lUi3rM9EvCAB/8lx7WIFk
-	 LwYrSQQJrkvr8L0lbb2XGj1Ncn81N2K3nFg81FhOpO7TnUGD3CGnh+tgQrzuyrjvTqEq7
-	 KeAnLvCEjzHlyqSnFMNAdyh7bbqcfU3jc8lHoTsPpAg6lpH31zvJiVqMebJQZmOaXSfOa
-	 1S+JnheaCnq1GYjqCbMPIcsDzrSdu7RqEjyX8UixAX90B17SwsomLXqPmgkISPO2lOk6p
-	 NYJJg3Q0GIXRn0yO/ZsYYz9sRT1XZXIkCrVM9zpVs+hiof276lDn8lc1Y7b92MtpHsg==
+	bh=W1ElqhU7T+GQcg14yfMXH8AnvBfmmXkpQR6VfQy2UTE=;
+	b=z7qaQaBMf6LwYeBODxZCSgmQD2Eid0BzPIUwpP2hWIXqxKYbhSg1UMl7TC55CM1MHwLC
+	 Q8gASsnKzwIHTeexUNxW2+2McMEKU/87Z45+5w2uuhhHhnTfnzBtPnuSP1nmZLBv2FzAg
+	 9L9hCWpFfKIdRdYX5TwTacmidilYzsgXw1TZRAfXh9kVtoWIlDlXtExp8IMDWDgWKGEAr
+	 1fNEUkRfEMZ73BkyANgZ2bqNKGibYjX62pvXyX1bRvmRvE0sAbPmnrBTaVgrLiJvhu45I
+	 TbKKe4P+urZ7H9xMTwXTVzjEMfrGBCby6a7cPRd13kySS4h7LoCIeXCFjqXRxiD5Byg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Nvwa6Cv4;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="QD1w1/GE";
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 455F3606A6B0;
-	Tue,  8 Dec 2026 17:58:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 455F3606A6B0
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 487FC606A680;
+	Tue,  8 Dec 2026 17:58:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 487FC606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Nvwa6Cv4
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QD1w1/GE
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F1B2D1476;
-	Tue,  8 Dec 2026 09:58:19 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E835A1575;
+	Tue,  8 Dec 2026 09:58:15 -0800 (PST)
 Received: from e140322.cambridge.arm.com (e140322.arm.com [10.2.201.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0487F3F86F;
-	Tue,  8 Dec 2026 09:58:20 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EEB103F871;
+	Tue,  8 Dec 2026 09:58:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796752702; bh=mwuXYVtQTfde4w6MN3usEFmrMkn0YM8Ez+hJ1a8AUug=;
+	t=1796752698; bh=hCQvb6fhD27WSgg+zSLVOyLFiKedm4Vqoawkxpi22No=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Nvwa6Cv4O6bwNu+Npo/HQOnnwujue9thbzgGPssnBiW6snIVxQp6YGvi1klBc2N1z
-	 G6z2Ims3pydD5qiyd1ERuwInXtv/45Bz90O7E6tEEoi4Q/O2xV2qlOdICgfI5BcoWy
-	 OMmYtinu9NrziVhuTZ1i0a+32kcqLg02s8Dmnzjs=
+	b=QD1w1/GEIuMpDit63b7TQ7yj87RP3EKQpWFIxEVImt+UWJYFhQdKuEEAZHMmc9xCd
+	 Fl7szw4QdvfgQaDFhsAbkszZ+2lWxWtqGKCM0Qn3U/XFHqyDx6s8PevBuxytNY66IC
+	 UAw8I3WC6ONtfHDH53jNsHxZDNqP+ymMjSVwVy2Y=
 From: Charvi Mehta <charvi.mehta@arm.com>
 To: linux-media@vger.kernel.org,
 	devicetree@vger.kernel.org,
@@ -56,9 +56,9 @@ Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Vincenzo Frascino <vincenzo.frascino@arm.com>,
 	Rathinavel Sankaralingam <rath.sankaralingam@arm.com>,
 	Shobhit Pandey <shobhit.pandey@arm.com>
-Subject: [PATCH v2 07/27] media: mali-vpu: implement TRY_FMT and S_FMT ioctls
-Date: Tue,  8 Dec 2026 17:57:20 +0000
-Message-ID: <20261208175752.2626037-8-charvi.mehta@arm.com>
+Subject: [PATCH v2 05/27] media: mali-vpu: add V4L2 mem2mem and VB2 queue support
+Date: Tue,  8 Dec 2026 17:57:18 +0000
+Message-ID: <20261208175752.2626037-6-charvi.mehta@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208175752.2626037-1-charvi.mehta@arm.com>
 References: <20261208175752.2626037-1-charvi.mehta@arm.com>
@@ -73,429 +73,559 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Implement format negotiation for the decoder OUTPUT and CAPTURE queues.
-Share format lookup and buffer layout calculation with session setup.
-Fall back to the current port's format descriptor for an unknown FourCC
-and continue validating the requested dimensions.
+Initialize the V4L2 mem2mem device and create a mem2mem context for each
+session.
 
-Use firmware-parsed CAPTURE dimensions once available. Reset that state
-when setting the OUTPUT format, and reject OUTPUT S_FMT while either
-queue has allocated buffers because it can also change CAPTURE geometry.
+Add VB2 operations for queue setup, buffer initialization, validation,
+preparation and queueing using the DMA scatter-gather allocator. Wire
+up the standard mem2mem buffer ioctls together with mmap and poll support.
 
-Return OUTPUT colorimetry in CAPTURE TRY_FMT and S_FMT, and update the
-stored CAPTURE colorimetry when setting the OUTPUT format.
+Use one mutex to serialize operations on both VB2 queues and a separate
+mutex to protect session state.
 
 Signed-off-by: Charvi Mehta <charvi.mehta@arm.com>
 ---
- drivers/media/platform/arm/mali-vpu/Makefile  |   3 +-
- .../platform/arm/mali-vpu/mali-vpu-formats.c  |  72 +++++++++
- .../platform/arm/mali-vpu/mali-vpu-formats.h  |  10 ++
- .../platform/arm/mali-vpu/mali-vpu-session.c  |  25 +--
- .../platform/arm/mali-vpu/mali-vpu-session.h  |   8 +-
- .../platform/arm/mali-vpu/mali-vpu-v4l2.c     | 151 +++++++++++++++---
- .../platform/arm/mali-vpu/mali-vpu-variant.h  |   4 +-
- 7 files changed, 227 insertions(+), 46 deletions(-)
- create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-formats.c
+ drivers/media/platform/arm/mali-vpu/Kconfig   |   2 +
+ drivers/media/platform/arm/mali-vpu/Makefile  |   4 +-
+ .../platform/arm/mali-vpu/mali-vpu-buffer.c   |  54 +++++++++
+ .../platform/arm/mali-vpu/mali-vpu-buffer.h   |  21 ++++
+ .../platform/arm/mali-vpu/mali-vpu-device.h   |   3 +
+ .../platform/arm/mali-vpu/mali-vpu-probe.c    |  12 +-
+ .../platform/arm/mali-vpu/mali-vpu-session.c  |  41 ++++++-
+ .../platform/arm/mali-vpu/mali-vpu-session.h  |  14 +++
+ .../platform/arm/mali-vpu/mali-vpu-v4l2.c     |  35 +++++-
+ .../platform/arm/mali-vpu/mali-vpu-v4l2.h     |   2 +
+ .../platform/arm/mali-vpu/mali-vpu-vb2.c      | 103 ++++++++++++++++++
+ .../platform/arm/mali-vpu/mali-vpu-vb2.h      |  13 +++
+ 12 files changed, 298 insertions(+), 6 deletions(-)
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.h
 
+diff --git a/drivers/media/platform/arm/mali-vpu/Kconfig b/drivers/media/platform/arm/mali-vpu/Kconfig
+index d98872f2b7ec0..2728830f11a4a 100644
+--- a/drivers/media/platform/arm/mali-vpu/Kconfig
++++ b/drivers/media/platform/arm/mali-vpu/Kconfig
+@@ -4,6 +4,8 @@ config VIDEO_MALI_VPU
+ 	depends on V4L_MEM2MEM_DRIVERS
+ 	depends on VIDEO_DEV
+ 	depends on !CPU_BIG_ENDIAN
++	select V4L2_MEM2MEM_DEV
++	select VIDEOBUF2_DMA_SG
+ 	help
+ 	  Enable this to support Arm's Mali Video hardware accelerator.
+ 	  This is a V4L2 driver.
 diff --git a/drivers/media/platform/arm/mali-vpu/Makefile b/drivers/media/platform/arm/mali-vpu/Makefile
-index 8d43f0eefe70a..37e3764ba6826 100644
+index 2498553ba5ce4..8d43f0eefe70a 100644
 --- a/drivers/media/platform/arm/mali-vpu/Makefile
 +++ b/drivers/media/platform/arm/mali-vpu/Makefile
-@@ -6,6 +6,7 @@ mali-vpu-objs := mali-vpu-probe.o \
+@@ -4,6 +4,8 @@ mali-vpu-objs := mali-vpu-probe.o \
+ 		mali-vpu-variant-v76.o \
+ 		mali-vpu-v4l2.o \
  		mali-vpu-session.o \
- 		mali-vpu-dec.o \
- 		mali-vpu-buffer.o \
--		mali-vpu-vb2.o
-+		mali-vpu-vb2.o \
-+		mali-vpu-formats.o
+-		mali-vpu-dec.o
++		mali-vpu-dec.o \
++		mali-vpu-buffer.o \
++		mali-vpu-vb2.o
  
  obj-$(CONFIG_VIDEO_MALI_VPU) += mali-vpu.o
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.c
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
 new file mode 100644
-index 0000000000000..d20a8768c00d4
+index 0000000000000..52491c0721d2c
 --- /dev/null
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.c
-@@ -0,0 +1,72 @@
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
+@@ -0,0 +1,54 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Copyright (C) 2026 ARM Limited.
 + */
 +
-+#include <linux/minmax.h>
-+#include <linux/mm.h>
-+#include <linux/string.h>
-+#include <media/v4l2-common.h>
++#include <linux/errno.h>
++#include <linux/mutex.h>
 +
-+#include "mali-vpu-formats.h"
++#include "mali-vpu-buffer.h"
 +#include "mali-vpu-session.h"
 +
-+const struct mali_vpu_format_desc *
-+mali_vpu_find_format(struct mali_vpu_session *sess, u32 pixfmt,
-+		     enum v4l2_buf_type type)
++int mali_vpu_vb2_buffer_init(struct vb2_buffer *vb2_buf)
 +{
-+	const struct mali_vpu_format_list *fmt_list;
-+	u32 i;
++	struct mali_vpu_session *sess = vb2_get_drv_priv(vb2_buf->vb2_queue);
 +
-+	switch (type) {
-+	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
-+		fmt_list = sess->src_port.supported_fmts;
-+		break;
-+	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
-+		fmt_list = sess->dst_port.supported_fmts;
-+		break;
-+	default:
-+		return NULL;
-+	}
-+
-+	for (i = 0; i < fmt_list->num_fmts; i++) {
-+		if (fmt_list->fmts[i].fourcc == pixfmt)
-+			return &fmt_list->fmts[i];
-+	}
-+
-+	return NULL;
-+}
-+
-+int mali_vpu_fill_pixmp_fmt(const struct mali_vpu_format_desc *fmt,
-+			    u32 width, u32 height,
-+			    struct v4l2_pix_format_mplane *pix_mp)
-+{
-+	int ret;
-+
-+	memset(pix_mp->reserved, 0, sizeof(pix_mp->reserved));
-+	memset(pix_mp->plane_fmt, 0, sizeof(pix_mp->plane_fmt));
-+	pix_mp->flags = 0;
-+
-+	if (fmt->flags & V4L2_FMT_FLAG_COMPRESSED) {
-+		pix_mp->width = width;
-+		pix_mp->height = height;
-+		pix_mp->pixelformat = fmt->fourcc;
-+		pix_mp->num_planes = 1;
-+		pix_mp->plane_fmt[0].bytesperline = 0;
-+
-+		/*
-+		 * Use one byte per pixel as the default compressed sizeimage,
-+		 * with a minimum of one page, aligned to a page boundary.
-+		 */
-+		pix_mp->plane_fmt[0].sizeimage =
-+					PAGE_ALIGN(max_t(u32, PAGE_SIZE,
-+							 width * height));
-+
-+	} else {
-+		ret = v4l2_fill_pixfmt_mp(pix_mp, fmt->fourcc, width, height);
-+		if (ret)
-+			return ret;
++	if (vb2_buf->num_planes > MALI_VPU_BUFFER_MAX_PLANES) {
++		dev_err(sess->vpu_dev->dev,
++			"buffer has too many planes: %u\n",
++			vb2_buf->num_planes);
++		return -EINVAL;
 +	}
 +
 +	return 0;
 +}
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.h
-index 13031809fdb4d..5703142b93b46 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.h
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-formats.h
-@@ -7,6 +7,9 @@
- #define __MALI_VPU_FORMATS_H__
- 
- #include <linux/types.h>
-+#include <linux/videodev2.h>
 +
-+struct mali_vpu_session;
++int mali_vpu_vb2_buffer_prepare(struct vb2_buffer *vb2_buf)
++{
++	struct mali_vpu_session *sess = vb2_get_drv_priv(vb2_buf->vb2_queue);
++	struct mali_vpu_port *port;
++	struct v4l2_pix_format_mplane *pix_mp;
++	u32 i;
++
++	guard(mutex)(&sess->lock);
++
++	port = V4L2_TYPE_IS_OUTPUT(vb2_buf->vb2_queue->type) ? &sess->src_port :
++							       &sess->dst_port;
++	pix_mp = &port->curr_fmt.fmt.pix_mp;
++
++	for (i = 0; i < pix_mp->num_planes; i++) {
++		if (vb2_plane_size(vb2_buf, i) < pix_mp->plane_fmt[i].sizeimage)
++			return -EINVAL;
++	}
++
++	return 0;
++}
++
++int mali_vpu_vb2_buffer_out_validate(struct vb2_buffer *vb2_buf)
++{
++	struct vb2_v4l2_buffer *v4l2_buf = to_vb2_v4l2_buffer(vb2_buf);
++
++	v4l2_buf->field = V4L2_FIELD_NONE;
++
++	return 0;
++}
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.h
+new file mode 100644
+index 0000000000000..f5d67d48e5921
+--- /dev/null
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.h
+@@ -0,0 +1,21 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2026 ARM Limited.
++ */
++
++#ifndef __MALI_VPU_BUFFER_H__
++#define __MALI_VPU_BUFFER_H__
++
++#include <media/v4l2-mem2mem.h>
++
++#define MALI_VPU_BUFFER_MAX_PLANES 3
++
++struct mali_vpu_buffer {
++	struct v4l2_m2m_buffer m2m_buf;
++};
++
++int mali_vpu_vb2_buffer_init(struct vb2_buffer *vb2_buf);
++int mali_vpu_vb2_buffer_prepare(struct vb2_buffer *vb2_buf);
++int mali_vpu_vb2_buffer_out_validate(struct vb2_buffer *vb2_buf);
++
++#endif /* __MALI_VPU_BUFFER_H__ */
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h
+index d9b0801cbb520..26b2bf9e1588e 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-device.h
+@@ -12,6 +12,7 @@
+ #define MALI_VPU_DRV_NAME "mali-vpu"
  
- enum mali_vpu_codec_fmt {
- 	MALI_VPU_FORMAT_CODEC_H264,
-@@ -24,4 +27,11 @@ struct mali_vpu_format_list {
- 	u32 num_fmts;
+ struct clk_bulk_data;
++struct v4l2_m2m_dev;
+ struct mali_vpu_variant;
+ struct reset_control_bulk_data;
+ 
+@@ -35,6 +36,7 @@ enum mali_vpu_session_role {
+  * @variant: Structure describing variant-specific features and capabilities.
+  * @v4l2_dev: V4L2 device structure for mali vpu.
+  * @vdev_dec: Video device structure for decoder.
++ * @m2m_dev: V4L2 mem2mem device structure for mali vpu.
+  */
+ struct mali_vpu_dev {
+ 	struct device			*dev;
+@@ -48,6 +50,7 @@ struct mali_vpu_dev {
+ 	const struct mali_vpu_variant	*variant;
+ 	struct v4l2_device		v4l2_dev;
+ 	struct video_device		*vdev_dec;
++	struct v4l2_m2m_dev		*m2m_dev;
  };
  
-+const struct mali_vpu_format_desc *mali_vpu_find_format(struct mali_vpu_session *sess,
-+							u32 pixfmt,
-+							enum v4l2_buf_type type);
-+int mali_vpu_fill_pixmp_fmt(const struct mali_vpu_format_desc *fmt,
-+			    u32 width, u32 height,
-+			    struct v4l2_pix_format_mplane *pix_mp);
+ #endif /* __MALI_VPU_DEVICE_H__ */
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
+index 0914bbc677355..01d30f31c0301 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
+@@ -17,6 +17,7 @@
+ #include <linux/string.h>
+ #include <media/v4l2-dev.h>
+ #include <media/v4l2-device.h>
++#include <media/v4l2-mem2mem.h>
+ 
+ #include "mali-vpu-device.h"
+ #include "mali-vpu-registers.h"
+@@ -207,14 +208,22 @@ static int mali_vpu_probe(struct platform_device *pdev)
+ 		goto err_rst_clk;
+ 	}
+ 
++	vpu_dev->m2m_dev = v4l2_m2m_init(&mali_vpu_m2m_ops);
++	if (IS_ERR(vpu_dev->m2m_dev)) {
++		ret = PTR_ERR(vpu_dev->m2m_dev);
++		goto err_unreg_v4l2;
++	}
 +
- #endif /* __MALI_VPU_FORMATS_H__ */
+ 	ret = mali_vpu_register_video_device(vpu_dev, MALI_VPU_DECODER);
+ 	if (ret)
+-		goto err_unreg_v4l2;
++		goto err_release_m2m;
+ 
+ 	platform_set_drvdata(pdev, vpu_dev);
+ 
+ 	return 0;
+ 
++err_release_m2m:
++	v4l2_m2m_release(vpu_dev->m2m_dev);
+ err_unreg_v4l2:
+ 	v4l2_device_unregister(&vpu_dev->v4l2_dev);
+ err_rst_clk:
+@@ -230,6 +239,7 @@ static void mali_vpu_remove(struct platform_device *pdev)
+ 	struct mali_vpu_dev *vpu_dev = platform_get_drvdata(pdev);
+ 
+ 	video_unregister_device(vpu_dev->vdev_dec);
++	v4l2_m2m_release(vpu_dev->m2m_dev);
+ 	v4l2_device_unregister(&vpu_dev->v4l2_dev);
+ 
+ 	mali_vpu_assert_reset(vpu_dev);
 diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
-index fc4445467fdc6..1880c6f2d6f78 100644
+index 140b882bcb351..fc4445467fdc6 100644
 --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
 +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
-@@ -5,14 +5,12 @@
+@@ -3,15 +3,18 @@
+  * Copyright (C) 2026 ARM Limited.
+  */
  
- #include <linux/err.h>
++#include <linux/err.h>
  #include <linux/errno.h>
--#include <linux/minmax.h>
--#include <linux/mm.h>
+ #include <linux/minmax.h>
+ #include <linux/mm.h>
  #include <linux/string.h>
--#include <media/v4l2-common.h>
- #include <media/v4l2-mem2mem.h>
+ #include <media/v4l2-common.h>
++#include <media/v4l2-mem2mem.h>
  
  #include "mali-vpu-session.h"
  #include "mali-vpu-dec.h"
-+#include "mali-vpu-formats.h"
  #include "mali-vpu-variant.h"
- #include "mali-vpu-vb2.h"
++#include "mali-vpu-vb2.h"
  
-@@ -33,23 +31,9 @@ static int mali_vpu_set_default_port_fmt(struct mali_vpu_port *port,
- 	memset(&port->curr_fmt, 0, sizeof(port->curr_fmt));
- 	port->curr_fmt.type = type;
+ static int mali_vpu_set_default_port_fmt(struct mali_vpu_port *port,
+ 					 enum v4l2_buf_type type,
+@@ -75,14 +78,46 @@ int mali_vpu_session_init(struct mali_vpu_session *sess)
+ {
+ 	int ret;
  
--	if (fmt_default->flags & V4L2_FMT_FLAG_COMPRESSED) {
--		pix_mp->pixelformat = fmt_default->fourcc;
--		pix_mp->num_planes = 1;
--		pix_mp->width = width;
--		pix_mp->height = height;
--		pix_mp->plane_fmt[0].bytesperline = 0;
--
--		/*
--		 * Use one byte per pixel as the default compressed sizeimage,
--		 * with a minimum of one page, aligned to a page boundary.
--		 */
--		pix_mp->plane_fmt[0].sizeimage = PAGE_ALIGN(max_t(u32, PAGE_SIZE, width * height));
--	} else {
--		ret = v4l2_fill_pixfmt_mp(pix_mp, fmt_default->fourcc, width, height);
--		if (ret)
--			return ret;
--	}
-+	ret = mali_vpu_fill_pixmp_fmt(fmt_default, width, height, pix_mp);
-+	if (ret)
-+		return ret;
+-	if (sess->role != MALI_VPU_DECODER)
+-		return -EINVAL;
++	mutex_init(&sess->vq_lock);
++	mutex_init(&sess->lock);
++
++	if (sess->role != MALI_VPU_DECODER) {
++		ret = -EINVAL;
++		goto err_mutex_destroy;
++	}
  
- 	pix_mp->field = V4L2_FIELD_NONE;
+ 	mali_vpu_session_init_dec(sess);
  
-@@ -80,6 +64,7 @@ int mali_vpu_session_init(struct mali_vpu_session *sess)
+ 	ret = mali_vpu_set_port_defaults(sess);
+ 	if (ret)
+-		return ret;
++		goto err_mutex_destroy;
++
++	sess->m2m_ctx = v4l2_m2m_ctx_init(sess->vpu_dev->m2m_dev, sess,
++					  mali_vpu_queue_init);
++	if (IS_ERR(sess->m2m_ctx)) {
++		ret = PTR_ERR(sess->m2m_ctx);
++		goto err_mutex_destroy;
++	}
  
- 	mutex_init(&sess->vq_lock);
- 	mutex_init(&sess->lock);
-+	sess->capture_dims_parsed = false;
- 
- 	if (sess->role != MALI_VPU_DECODER) {
- 		ret = -EINVAL;
+ 	return 0;
++
++err_mutex_destroy:
++	mutex_destroy(&sess->lock);
++	mutex_destroy(&sess->vq_lock);
++	return ret;
++}
++
++void mali_vpu_session_cleanup(struct mali_vpu_session *sess)
++{
++	mutex_lock(&sess->vq_lock);
++
++	if (sess->m2m_ctx) {
++		v4l2_m2m_ctx_release(sess->m2m_ctx);
++		sess->m2m_ctx = NULL;
++		sess->fh.m2m_ctx = NULL;
++	}
++
++	mutex_unlock(&sess->vq_lock);
++	mutex_destroy(&sess->lock);
++	mutex_destroy(&sess->vq_lock);
+ }
 diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
-index 2cd9c9326585a..b7bf7bf7928bf 100644
+index a4578a7f67a39..439dfb0c215e5 100644
 --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
 +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
-@@ -31,13 +31,14 @@ struct mali_vpu_port {
+@@ -6,12 +6,15 @@
+ #ifndef __MALI_VPU_SESSION_H__
+ #define __MALI_VPU_SESSION_H__
+ 
++#include <linux/mutex.h>
+ #include <linux/videodev2.h>
+ #include <media/v4l2-fh.h>
+ 
+ #include "mali-vpu-device.h"
+ #include "mali-vpu-formats.h"
+ 
++struct v4l2_m2m_ctx;
++
+ /**
+  * struct mali_vpu_port - format state of a src/dst queue in a session.
+  * @curr_fmt: V4L2 format currently configured for the port
+@@ -28,17 +31,28 @@ struct mali_vpu_port {
   * @role: Role of this session.
   * @src_port: Source (OUTPUT) port for this session.
   * @dst_port: Destination (CAPTURE) port for this session.
-+ * @capture_dims_parsed: Firmware has supplied the parsed CAPTURE dimensions.
-  * @vq_lock: Serializes per-session queue operations. Shared by both vb2
-  *           queues. video_device::lock is unset so sessions can run
-  *           independently. Queue ioctls acquire this mutex through the
-- *           V4L2 core. Acquire this mutex before @lock when both are
-- *           needed.
-+ *           V4L2 core. S_FMT acquires it explicitly. Acquire this mutex
-+ *           before @lock when both are needed.
-  * @lock: Protects session state, including formats.
-- *        G_FMT acquires it explicitly.
-+ *        G_FMT and TRY_FMT acquire it explicitly.
++ * @vq_lock: Serializes per-session queue operations. Shared by both vb2
++ *           queues. video_device::lock is unset so sessions can run
++ *           independently. Queue ioctls acquire this mutex through the
++ *           V4L2 core. Acquire this mutex before @lock when both are
++ *           needed.
++ * @lock: Protects session state, including formats.
   * @fh: V4L2 file handle for this session.
-  * @m2m_ctx: V4L2 mem2mem context for this session.
++ * @m2m_ctx: V4L2 mem2mem context for this session.
   */
-@@ -46,6 +47,7 @@ struct mali_vpu_session {
+ struct mali_vpu_session {
+ 	struct mali_vpu_dev		*vpu_dev;
  	enum mali_vpu_session_role	role;
  	struct mali_vpu_port		src_port;
  	struct mali_vpu_port		dst_port;
-+	bool				capture_dims_parsed;
- 	struct mutex			vq_lock;	/* Serialise queue ioctls */
- 	struct mutex			lock;		/* Protects session state */
++	struct mutex			vq_lock;	/* Serialise queue ioctls */
++	struct mutex			lock;		/* Protects session state */
  
+ 	struct v4l2_fh		fh;
++	struct v4l2_m2m_ctx	*m2m_ctx;
+ };
+ 
+ int mali_vpu_session_init(struct mali_vpu_session *sess);
++void mali_vpu_session_cleanup(struct mali_vpu_session *sess);
+ 
+ #endif /* __MALI_VPU_SESSION_H__ */
 diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
-index fff975381d45d..5cc44890c9528 100644
+index a5e5ff030eab7..b315c56638369 100644
 --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
 +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
-@@ -7,6 +7,7 @@
- #include <linux/module.h>
- #include <linux/slab.h>
- #include <linux/string.h>
-+#include <media/v4l2-common.h>
+@@ -10,6 +10,7 @@
  #include <media/v4l2-dev.h>
  #include <media/v4l2-fh.h>
  #include <media/v4l2-ioctl.h>
-@@ -168,32 +169,138 @@ static int mali_vpu_g_fmt(struct file *filp, void *fh, struct v4l2_format *fmt)
- 	return ret;
++#include <media/v4l2-mem2mem.h>
+ 
+ #include "mali-vpu-session.h"
+ #include "mali-vpu-v4l2.h"
+@@ -41,6 +42,8 @@ static int mali_vpu_open(struct file *filp)
+ 	if (ret)
+ 		goto err_v4l2_fh_deinit;
+ 
++	sess->fh.m2m_ctx = sess->m2m_ctx;
++
+ 	return 0;
+ 
+ err_v4l2_fh_deinit:
+@@ -56,6 +59,7 @@ static int mali_vpu_release(struct file *filp)
+ 	struct mali_vpu_session *sess = container_of(file_to_v4l2_fh(filp),
+ 						     struct mali_vpu_session, fh);
+ 
++	mali_vpu_session_cleanup(sess);
+ 	v4l2_fh_del(&sess->fh, filp);
+ 	v4l2_fh_exit(&sess->fh);
+ 	kfree(sess);
+@@ -67,6 +71,27 @@ const struct v4l2_file_operations mali_vpu_fops = {
+ 	.open		= mali_vpu_open,
+ 	.release	= mali_vpu_release,
+ 	.unlocked_ioctl = video_ioctl2,
++	.poll		= v4l2_m2m_fop_poll,
++	.mmap		= v4l2_m2m_fop_mmap,
++};
++
++static int mali_vpu_m2m_job_ready(void *priv)
++{
++	/*
++	 * The Mali scheduler/LSID path owns hardware dispatch.
++	 * v4l2-mem2mem is used only for vb2 queue bookkeeping.
++	 */
++	return 0;
++}
++
++static void mali_vpu_m2m_device_run(void *priv)
++{
++	WARN_ON_ONCE(1);
++}
++
++const struct v4l2_m2m_ops mali_vpu_m2m_ops = {
++	.job_ready = mali_vpu_m2m_job_ready,
++	.device_run = mali_vpu_m2m_device_run,
+ };
+ 
+ static int mali_vpu_querycap(struct file *filp, void *fh,
+@@ -81,5 +106,13 @@ static int mali_vpu_querycap(struct file *filp, void *fh,
  }
  
--static const struct mali_vpu_format_desc *mali_vpu_find_format(struct mali_vpu_session *sess,
--							       u32 pixfmt, u32 type)
-+static void mali_vpu_copy_colorimetry(struct v4l2_pix_format_mplane *dst,
-+				      const struct v4l2_pix_format_mplane *src)
- {
--	const struct mali_vpu_format_desc *fmt_list;
--	u32 num_fmts;
--	u32 i;
-+	dst->colorspace   = src->colorspace;
-+	dst->ycbcr_enc	  = src->ycbcr_enc;
-+	dst->quantization = src->quantization;
-+	dst->xfer_func	  = src->xfer_func;
-+}
+ const struct v4l2_ioctl_ops mali_vpu_ioctl_ops_dec = {
+-	.vidioc_querycap = mali_vpu_querycap,
++	.vidioc_querycap	= mali_vpu_querycap,
++	.vidioc_reqbufs		= v4l2_m2m_ioctl_reqbufs,
++	.vidioc_querybuf	= v4l2_m2m_ioctl_querybuf,
++	.vidioc_create_bufs	= v4l2_m2m_ioctl_create_bufs,
++	.vidioc_prepare_buf	= v4l2_m2m_ioctl_prepare_buf,
++	.vidioc_expbuf		= v4l2_m2m_ioctl_expbuf,
++	.vidioc_qbuf		= v4l2_m2m_ioctl_qbuf,
++	.vidioc_dqbuf		= v4l2_m2m_ioctl_dqbuf,
++	.vidioc_remove_bufs	= v4l2_m2m_ioctl_remove_bufs,
+ };
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.h
+index c1f095685673d..b677928cbdb79 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.h
+@@ -8,8 +8,10 @@
  
--	switch (type) {
--	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
--		fmt_list = sess->src_port.supported_fmts->fmts;
--		num_fmts = sess->src_port.supported_fmts->num_fmts;
--		break;
--	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
--		fmt_list = sess->dst_port.supported_fmts->fmts;
--		num_fmts = sess->dst_port.supported_fmts->num_fmts;
--		break;
--	default:
--		return NULL;
-+static int mali_vpu_try_format_common(struct mali_vpu_session *sess, struct v4l2_format *fmt)
+ struct v4l2_file_operations;
+ struct v4l2_ioctl_ops;
++struct v4l2_m2m_ops;
+ 
+ extern const struct v4l2_file_operations mali_vpu_fops;
++extern const struct v4l2_m2m_ops mali_vpu_m2m_ops;
+ extern const struct v4l2_ioctl_ops mali_vpu_ioctl_ops_dec;
+ 
+ #endif /* __MALI_VPU_V4L2_H__ */
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c
+new file mode 100644
+index 0000000000000..1f44a2d73c97f
+--- /dev/null
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c
+@@ -0,0 +1,103 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2026 ARM Limited.
++ */
++
++#include <linux/errno.h>
++#include <linux/mutex.h>
++#include <media/v4l2-mem2mem.h>
++#include <media/videobuf2-dma-sg.h>
++
++#include "mali-vpu-buffer.h"
++#include "mali-vpu-session.h"
++#include "mali-vpu-vb2.h"
++
++#define MALI_VPU_MIN_BUFFERS 1
++
++static int mali_vpu_vb2_queue_setup(struct vb2_queue *q,
++				    unsigned int *num_buffers __always_unused,
++				    unsigned int *num_planes,
++				    unsigned int sizes[],
++				    struct device *alloc_devs[] __always_unused)
 +{
-+	const struct mali_vpu_framesize_caps *fmsz = &sess->vpu_dev->variant->frmsz_caps;
-+	struct v4l2_pix_format_mplane *pix_mp = &fmt->fmt.pix_mp;
-+	const struct mali_vpu_format_desc *vpu_fmt;
-+	const struct v4l2_format *port_fmt;
-+	u32 w, h;
-+	int ret = 0;
++	struct mali_vpu_session *sess = vb2_get_drv_priv(q);
++	struct mali_vpu_port *port = V4L2_TYPE_IS_OUTPUT(q->type) ?
++					&sess->src_port :
++					&sess->dst_port;
++	struct v4l2_pix_format_mplane *pix_mp = &port->curr_fmt.fmt.pix_mp;
++	u32 i;
 +
-+	vpu_fmt = mali_vpu_find_format(sess, pix_mp->pixelformat, fmt->type);
-+	if (!vpu_fmt) {
-+		port_fmt = mali_vpu_get_current_port_fmt(sess, fmt->type);
-+		if (!port_fmt)
-+			return -EINVAL;
++	lockdep_assert_held(&sess->vq_lock);
++	guard(mutex)(&sess->lock);
 +
-+		vpu_fmt = mali_vpu_find_format(sess,
-+					       port_fmt->fmt.pix_mp.pixelformat,
-+					       fmt->type);
-+		if (!vpu_fmt)
++	if (!pix_mp->num_planes || pix_mp->num_planes > MALI_VPU_BUFFER_MAX_PLANES)
++		return -EINVAL;
++
++	for (i = 0; i < pix_mp->num_planes; i++) {
++		if (!pix_mp->plane_fmt[i].sizeimage)
 +			return -EINVAL;
 +	}
 +
-+	/* Requested format found, validate other fields */
-+	w = pix_mp->width;
-+	h = pix_mp->height;
++	if (*num_planes) {
++		if (*num_planes != pix_mp->num_planes)
++			return -EINVAL;
 +
-+	v4l2_apply_frmsize_constraints(&w, &h, &fmsz->stepwise);
-+
-+	/* Firmware parameters determine CAPTURE geometry once available. */
-+	if (sess->role == MALI_VPU_DECODER &&
-+	    fmt->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE &&
-+	    sess->capture_dims_parsed) {
-+		port_fmt = &sess->dst_port.curr_fmt;
-+		w = port_fmt->fmt.pix_mp.width;
-+		h = port_fmt->fmt.pix_mp.height;
++		for (i = 0; i < pix_mp->num_planes; i++) {
++			if (sizes[i] < pix_mp->plane_fmt[i].sizeimage)
++				return -EINVAL;
++		}
++	} else {
++		*num_planes = pix_mp->num_planes;
++		for (i = 0; i < pix_mp->num_planes; i++)
++			sizes[i] = pix_mp->plane_fmt[i].sizeimage;
 +	}
-+
-+	ret = mali_vpu_fill_pixmp_fmt(vpu_fmt, w, h, pix_mp);
-+	if (ret)
-+		return ret;
-+
-+	/* The bitstream determines the decoder's CAPTURE field layout. */
-+	pix_mp->field = V4L2_FIELD_NONE;
-+	if (sess->role == MALI_VPU_DECODER && V4L2_TYPE_IS_CAPTURE(fmt->type))
-+		pix_mp->field = sess->dst_port.curr_fmt.fmt.pix_mp.field;
-+
-+	if (V4L2_TYPE_IS_CAPTURE(fmt->type))
-+		mali_vpu_copy_colorimetry(pix_mp,
-+					  &sess->src_port.curr_fmt.fmt.pix_mp);
 +
 +	return 0;
 +}
 +
-+static int mali_vpu_try_fmt(struct file *filp, void *fh, struct v4l2_format *fmt)
++static void mali_vpu_vb2_buffer_queue(struct vb2_buffer *vb2_buf)
 +{
-+	struct mali_vpu_session *sess = mali_vpu_get_session(filp);
-+	int ret;
++	struct mali_vpu_session *sess = vb2_get_drv_priv(vb2_buf->vb2_queue);
++	struct vb2_v4l2_buffer *v4l2_buf = to_vb2_v4l2_buffer(vb2_buf);
 +
-+	mutex_lock(&sess->lock);
-+
-+	ret = mali_vpu_try_format_common(sess, fmt);
-+
-+	mutex_unlock(&sess->lock);
-+	return ret;
++	v4l2_m2m_buf_queue(sess->m2m_ctx, v4l2_buf);
 +}
 +
-+static int mali_vpu_s_fmt(struct file *filp, void *fh, struct v4l2_format *fmt)
++static const struct vb2_ops mali_vpu_vb2_ops = {
++	.queue_setup		= mali_vpu_vb2_queue_setup,
++	.buf_out_validate	= mali_vpu_vb2_buffer_out_validate,
++	.buf_init		= mali_vpu_vb2_buffer_init,
++	.buf_prepare		= mali_vpu_vb2_buffer_prepare,
++	.buf_queue		= mali_vpu_vb2_buffer_queue,
++};
++
++static void mali_vpu_queue_init_type(struct mali_vpu_session *sess,
++				     struct vb2_queue *vq,
++				     enum v4l2_buf_type type)
 +{
-+	struct mali_vpu_session *sess = mali_vpu_get_session(filp);
-+	struct vb2_queue *vq;
-+	struct v4l2_pix_format_mplane *src_pixmp = &sess->src_port.curr_fmt.fmt.pix_mp;
-+	struct v4l2_pix_format_mplane *dst_pixmp = &sess->dst_port.curr_fmt.fmt.pix_mp;
-+	int ret = 0;
++	vq->type = type;
++	vq->io_modes = VB2_MMAP | VB2_DMABUF;
++	vq->dev = sess->vpu_dev->dev;
++	vq->lock = &sess->vq_lock;
++	vq->ops = &mali_vpu_vb2_ops;
++	vq->mem_ops = &vb2_dma_sg_memops;
++	vq->drv_priv = sess;
++	vq->buf_struct_size = sizeof(struct mali_vpu_buffer);
++	vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
++	vq->min_queued_buffers = MALI_VPU_MIN_BUFFERS;
++}
 +
-+	mutex_lock(&sess->vq_lock);
-+	mutex_lock(&sess->lock);
++int mali_vpu_queue_init(void *priv, struct vb2_queue *src_vq,
++			struct vb2_queue *dst_vq)
++{
++	struct mali_vpu_session *sess = priv;
++	int ret;
 +
-+	vq = v4l2_m2m_get_vq(sess->m2m_ctx, fmt->type);
-+
-+	/* Changing the OUTPUT format can also change the CAPTURE format. */
-+	if (vb2_is_busy(vq) ||
-+	    (V4L2_TYPE_IS_OUTPUT(fmt->type) &&
-+	     vb2_is_busy(v4l2_m2m_get_dst_vq(sess->m2m_ctx)))) {
-+		ret = -EBUSY;
-+		goto mutex_unlock_return;
- 	}
- 
--	for (i = 0; i < num_fmts; i++) {
--		if (fmt_list[i].fourcc == pixfmt)
--			return &fmt_list[i];
-+	ret = mali_vpu_try_format_common(sess, fmt);
++	mali_vpu_queue_init_type(sess, src_vq, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
++	ret = vb2_queue_init(src_vq);
 +	if (ret)
-+		goto mutex_unlock_return;
++		return ret;
 +
-+	/* OUTPUT provides initial CAPTURE geometry */
-+	if (V4L2_TYPE_IS_OUTPUT(fmt->type)) {
-+		const struct mali_vpu_format_desc *cap_fmt;
-+		struct v4l2_pix_format_mplane *cap;
-+		struct v4l2_pix_format_mplane *fmt_mp = &fmt->fmt.pix_mp;
++	mali_vpu_queue_init_type(sess, dst_vq, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
++	return vb2_queue_init(dst_vq);
++}
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.h
+new file mode 100644
+index 0000000000000..4aa80d2136c2f
+--- /dev/null
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.h
+@@ -0,0 +1,13 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2026 ARM Limited.
++ */
 +
-+		cap = &sess->dst_port.curr_fmt.fmt.pix_mp;
-+		cap_fmt = mali_vpu_find_format(sess, cap->pixelformat,
-+					       V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
-+		if (!cap_fmt) {
-+			ret = -EINVAL;
-+			goto mutex_unlock_return;
-+		}
++#ifndef __MALI_VPU_VB2_H__
++#define __MALI_VPU_VB2_H__
 +
-+		ret = mali_vpu_fill_pixmp_fmt(cap_fmt, fmt_mp->width, fmt_mp->height, cap);
-+		if (ret)
-+			goto mutex_unlock_return;
-+		cap->field = V4L2_FIELD_NONE;
-+	}
++struct vb2_queue;
 +
-+	if (V4L2_TYPE_IS_OUTPUT(fmt->type)) {
-+		sess->src_port.curr_fmt = *fmt;
-+		sess->capture_dims_parsed = false;
-+		mali_vpu_copy_colorimetry(dst_pixmp, src_pixmp);
-+	} else {
-+		sess->dst_port.curr_fmt = *fmt;
- 	}
- 
--	return NULL;
-+mutex_unlock_return:
-+	mutex_unlock(&sess->lock);
-+	mutex_unlock(&sess->vq_lock);
-+	return ret;
- }
- 
- static int mali_vpu_validate_format(struct mali_vpu_session *sess, u32 pixfmt)
-@@ -236,6 +343,10 @@ const struct v4l2_ioctl_ops mali_vpu_ioctl_ops_dec = {
- 	.vidioc_enum_fmt_vid_cap	= mali_vpu_enum_fmt,
- 	.vidioc_g_fmt_vid_out_mplane	= mali_vpu_g_fmt,
- 	.vidioc_g_fmt_vid_cap_mplane	= mali_vpu_g_fmt,
-+	.vidioc_s_fmt_vid_out_mplane	= mali_vpu_s_fmt,
-+	.vidioc_s_fmt_vid_cap_mplane	= mali_vpu_s_fmt,
-+	.vidioc_try_fmt_vid_out_mplane	= mali_vpu_try_fmt,
-+	.vidioc_try_fmt_vid_cap_mplane	= mali_vpu_try_fmt,
- 	.vidioc_reqbufs			= v4l2_m2m_ioctl_reqbufs,
- 	.vidioc_querybuf		= v4l2_m2m_ioctl_querybuf,
- 	.vidioc_create_bufs		= v4l2_m2m_ioctl_create_bufs,
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-variant.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-variant.h
-index a5c4eb0019e6e..a3b19996c69cb 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-variant.h
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-variant.h
-@@ -14,8 +14,8 @@
- /**
-  * struct mali_vpu_framesize_caps - Variant-specific frame size capability.
-  * @stepwise: Stepwise frame size limits and increments supported by the hardware.
-- * @width_default: Default width used when userspace does not request one.
-- * @height_default: Default height used when userspace does not request one.
-+ * @width_default: Default width for session initialisation.
-+ * @height_default: Default height for session initialisation.
-  */
- struct mali_vpu_framesize_caps {
- 	struct v4l2_frmsize_stepwise stepwise;
++int mali_vpu_queue_init(void *priv, struct vb2_queue *src_vq, struct vb2_queue *dst_vq);
++
++#endif /* __MALI_VPU_VB2_H__ */
 -- 
 2.43.0
 
