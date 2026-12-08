@@ -1,56 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748842;
-	b=T8JoV+YRPgfvq+H21Pf06RrRsZsMsrH7EsV3r7ABC9gQoUvs/FyFqnmtgK5q43YI0N0N
-	 okMXD+XsnQEJR++UDAGMjv2Fnk5deiMnyFdNe9ARp7pryWw7SA/bdVIXXcPEZnE7lgrxG
-	 XggBExV/qWwSvXx3L7vVeqhcV+zPsm8m97TOJpGnpT49GO8rSCfi2/OiTMdAVDeNOL1iL
-	 wgF89YiWwPK8nCBzLxw86JzahCSvnaJZegE1CKQwZ2Ue1UzRSwUzlu3j+c2SnLK94P3aE
-	 hdRS254s4TuUkhvKaPGTwWoBoEKtkRJfy+q/Fh6D4Fd5x/A8yTLi2v+ERPg8luQr9iA==
+	t=1796748920;
+	b=FJX3Q0v2QvmSDR0cTOVTeffBFkgOqEeWcpFTYvAnxmufgOZo3GjdZpBaPhj2RkrbV+6Y
+	 KNIVIofevKceqFPqTotUoF6Z6tyIFSgp2SFTdRd16BT9fPsJx+9M9uOvfYd8YXtBmggK2
+	 Nupl9u/ltEz93RYbvjfGRoO9u6YqwJiKt3DXTYKegeTFmxbS55AhL+qEyViJ6DjU81Rol
+	 LlP+5mhgUS+dfWP6CxYq5VC4xPjyX334oN53S1J+lJIvppG40TjnfWV2u9dM/1jggIryh
+	 BJqqrfIn3cy8oQeA4oXgu3s1fYQUFiiTR+R9BlC+rolLrms2Y7wZ9ONS5R7K+nXVltw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748920;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ege7UTMAEtKXBaGJ1u/PTp5pPfPI4t3sgpaVOoZFVNM=;
-	b=d5DMBoOx5b/QTum+AXAFGHARU9EKXdwA9HgtHOzrB18Q8sOTHd1JrIfeUXP3jyg3tCQD
-	 8YO9i2CVyTjlNTI+f6ZHGfpmGiq0oBOhwErWnsbKW9WpmxqNRSHcIhWN/F1pDILZdcJI+
-	 7SIuZ6gRkUy17eSOR6jimVZxdsS3PCGHSmZxAa87TAqLgk3enaFZgFa1xW9prOQAX+EQw
-	 vdjmi+DMbwxv0zPjsy9e3mW6DI/QIk0+p9NNpo14XNsOXNN1NsfWZqHkVGJ/+ZvlKEw8x
-	 OWr/keO0CDX0ojJ7R5S+EuxjTLPjb2/K3qexXk4n7MgpsLV3fvfNGyC0TKArp7xI9uw==
+	bh=EUDnEZlO7Oy/lcCWqw4zlZEh8pPky2z4r4v5Zr9M83E=;
+	b=MpTVpEW9g7PaIAmRqno6Up/f7Vd57NAYnAJgyfeXXhQ7TPG0vQl+r9BKSekYNymsypLQ
+	 yU6dVbTds9HCtTXnk8lZTEorvd0cEZJZdtSOu6fPbO+pKKb9zpBuFl1gLd5n+jMDYPoBq
+	 ujWBrSwrPQvk//sww1lc66cufHwNfCHMstbs3kqabO+FI25tCJ/PijisWh6ifSOXdMigJ
+	 t3b9ICcajucAuJt33rae0XP0I3aC/JbNpo7ByBDeyVs26GcPoj4y58W92dP7fHkRliiUM
+	 KphUwT7sUFprZvvSGsqRTxnlIUiGlIYgL5INJQ2DNP3gA3Kz6vb8s9wCBvuzZiASJFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fj6s+Nn4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZwQjaMm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43B6606A31D;
-	Tue,  8 Dec 2026 16:54:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E13606A31D;
+	Tue,  8 Dec 2026 16:55:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fj6s+Nn4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 302BB1F00A04;
-	Tue,  8 Dec 2026 16:54:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZwQjaMm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904C31F00936;
+	Tue,  8 Dec 2026 16:55:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796748842;
-	bh=Ege7UTMAEtKXBaGJ1u/PTp5pPfPI4t3sgpaVOoZFVNM=;
+	s=k20260515; t=1796748919;
+	bh=EUDnEZlO7Oy/lcCWqw4zlZEh8pPky2z4r4v5Zr9M83E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fj6s+Nn4d5D/GHfXttFt+83Dt53LXtKtZ2YRW/oMHlUgqOB1UJc4gRZUzacSYJJtA
-	 T5FW937RagLGjUOGYbBTYXuVlueQsojR7BQSYHGcj1EqN9idMuUcDNj0QBIUor0A7x
-	 mYksm3VKHBUwm0YTciJM3IFcafXBNY0XypGuX5uXXynaELosLDA4PSBO48TrBbASn4
-	 p7RizFu0EaDY+mDTiSLlKBGXTEWlV7KkhRuygeUmln4G3kv8zn5CUGJTlapOTTgeIe
-	 7rid1D7pDu6tOHIkk/VFV58ri3DuatKOhUbCQ78IWQYwIYZWlJ+CCwVnNkjufZ1Dv8
-	 VT8UR/7twwK2w==
-Date: Tue, 8 Dec 2026 10:54:00 -0600
-From: Rob Herring <robh@kernel.org>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, conor+dt@kernel.org,
-	davem@davemloft.net, devicetree@vger.kernel.org,
-	edumazet@kernel.org, krzk+dt@kernel.org, kuba@kernel.org,
-	linux-kernel@vger.kernel.org, pabeni@redhat.com
-Subject: Re: [PATCH net-next v2 1/6] dt-bindings: net: describe the Northstar
- flow accelerator
-Message-ID: <20261208165400.GA934221-robh@kernel.org>
-References: <20261201182227.3990791-1-florian.fainelli@broadcom.com>
- <20261201182227.3990791-2-florian.fainelli@broadcom.com>
+	b=VZwQjaMmw6pZgxOPxr9Rd/FCS/CcVxPgMTXeqKllAwfGJiRkS8lbzwsoXz0HuEbUj
+	 stZkrlfN/wI+DLAu+eoeNnO5+OKsa0c7vh4S4gZzb01gu+fzyKguQrQTyYnjIwd6gb
+	 ejfSaCaeoF/UEb894+byVPCafO2ob/dZKXHsQ7e0pGKiyqaOrNZanGDJWSso0XPmsf
+	 nqeYkuQhU7m4xFR6wraVQ8Rw2fFreOcwzK92Zu0Zs/R5WJp6s4tfa9SAhOCPRPi4MO
+	 o0rSOZm217/1dsc3mS9/PdRDhe+aPHJ9yXRpIPT2/mJ1HbD9VsvdElc4ezx9dXUNVE
+	 C5Hx7g4iWW3ug==
+Date: Tue, 8 Dec 2026 10:55:17 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: John Crispin <john@phrozen.org>
+Cc: Rajeev.kumar@airoha.com, upstream@airoha.com,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Felix Fietkau <nbd@nbd.name>, lei.dong@airoha.com,
+	devicetree@vger.kernel.org, Brian Masney <bmasney+clk@redhat.com>,
+	zhengping.zhang@airoha.com,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Vitaliy Sochnev <sochnev.v.74@gmail.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Stephen Boyd <sboyd@kernel.org>, Linqi.zhang@airoha.com,
+	linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Weifeng.xu@airoha.com, linux-kernel@vger.kernel.org,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH v2 2/5] dt-bindings: clock: airoha: add AN7589
+Message-ID: <179674891698.946710.4740091548985241039.robh@kernel.org>
+References: <20261201193657.3072138-1-john@phrozen.org>
+ <20261201193657.3072138-3-john@phrozen.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,143 +71,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201182227.3990791-2-florian.fainelli@broadcom.com>
+In-Reply-To: <20261201193657.3072138-3-john@phrozen.org>
 
-On Tue, Dec 01, 2026 at 10:22:22AM -0800, Florian Fainelli wrote:
-> Describe the BCM4708/BCM53011/BCM53012 accelerator register resource and
-> the GMAC2 consumer phandle. The accelerator is inline on switch CPU port
-> 8 (IMP0); GMAC0 and GMAC1 bypass it. Document the additional port 5
-> (IMP1)/GMAC0 CPU connection for exceptions that cannot safely traverse
-> the inline lookup. Keep existing boards unchanged unless their topology
-> explicitly opts in.
+
+On Tue, 01 Dec 2026 20:36:54 +0100, John Crispin wrote:
+> Add the AN7589 SCU. Like the AN7583 it has a single register range and
+> needs the chip SCU phandle, but it has no serdes PHY. So only require
+> '#phy-cells' on the AN7583 and forbid it on the AN7589.
 > 
-> The accelerator registers belong to the AXI MAC + flow accelerator block
-> and sit in the 4 KiB BCMA window of the GMAC3 core, outside of the range
-> described for the GMAC3 node. BCMA GMAC nodes have no compatible string,
-> so the consumer schema is selected by the property and restricted to the
-> GMAC2 node name.
+> Add the eight new clock IDs after the AN7583 MDIO clocks and a reset
+> header for reset control registers 2, 1 and 3. The layout is close to
+> the EN7581 one but not identical. Most notably bits 3 to 5 of register
+> 2 are UART3, HSUART and HSUART2 on this SoC. Reserved bits get no ID.
 > 
-> Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+> The PERST outputs in PCIC are left out for now, nothing uses them.
+> 
+> Signed-off-by: John Crispin <john@phrozen.org>
 > ---
-> Changes in v2:
->   - Describe the AXI MAC/FA block and the register placement within the
->     GMAC3 4 KiB BCMA window; clarify that FA has no separate DT clock or
->     reset input and correct port 5 to IMP1.
->   - Explain property-based schema selection for BCMA GMAC nodes and
->     restrict the consumer to GMAC2 (ethernet@26000).
+> v2:
+> - rebased on the applied AN7583 series
+> - reworked the reset header, a few names and bits changed
+> - the AN7589 gets its own rule forbidding #phy-cells
 > 
->  .../bindings/net/brcm,bcm4708-fa.yaml         | 52 +++++++++++++++++++
->  .../bindings/net/brcm,bcm5301x-gmac.yaml      | 33 ++++++++++++
->  MAINTAINERS                                   |  2 +
->  3 files changed, 87 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
+>  .../bindings/clock/airoha,en7523-scu.yaml     | 22 ++++-
+>  include/dt-bindings/clock/en7523-clk.h        |  9 ++
+>  .../dt-bindings/reset/airoha,an7589-reset.h   | 88 +++++++++++++++++++
+>  3 files changed, 117 insertions(+), 2 deletions(-)
+>  create mode 100644 include/dt-bindings/reset/airoha,an7589-reset.h
 > 
-> diff --git a/Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml b/Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
-> new file mode 100644
-> index 0000000000000..69dcfd060589b
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
-> @@ -0,0 +1,52 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/brcm,bcm4708-fa.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Broadcom Northstar BCM4708 and BCM5301X flow accelerator
-> +
-> +maintainers:
-> +  - Florian Fainelli <f.fainelli@gmail.com>
-> +
-> +description: |
-> +  The flow accelerator is part of the AXI MAC + flow accelerator block, which
-> +  also contains the four GMAC cores enumerated by BCMA. It is inline between
-> +  GMAC2 and switch port 8 (IMP0); GMAC0 and GMAC1 bypass it. The GMAC2 BCMA
-> +  Ethernet node references this register block through a
-> +  brcm,flow-accelerator phandle. Miss packets carry a prepended accelerator
-> +  descriptor in place of the embedded switch tag.
-> +
-> +  The registers are in the same 4 KiB BCMA window as the GMAC3 core (the
-> +  loopback port of the block), above the 0x800 bytes that the GMAC3 node
-> +  describes. The accelerator is part of that block and has no clock or reset
-> +  input of its own in the device tree.
-> +
-> +  Switch port 5 (IMP1), connected to GMAC0, provides a second CPU path for
-> +  exceptions that must bypass the accelerator, including TCP control,
-> +  low-TTL and oversized packets. Describe that CPU port with an ethernet
-> +  phandle to GMAC0 and an internal, 1 Gbps full-duplex fixed link in the
-> +  switch's ports node. Port 8 remains the data connection to GMAC2.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - brcm,bcm4708-fa
-> +      - brcm,bcm53011-fa
-> +      - brcm,bcm53012-fa
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    flow-accelerator@18027c00 {
-> +        compatible = "brcm,bcm53011-fa";
-> +        reg = <0x18027c00 0xc0>;
-> +    };
-> diff --git a/Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml b/Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
-> new file mode 100644
-> index 0000000000000..c560731987bed
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
-> @@ -0,0 +1,33 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/brcm,bcm5301x-gmac.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Broadcom Northstar BCMA GMAC flow accelerator connection
-> +
-> +maintainers:
-> +  - Florian Fainelli <f.fainelli@gmail.com>
-> +
-> +description: |
 
-Don't need '|' here.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-> +  BCMA enumerates the Northstar GMACs, and their nodes have no compatible
-> +  string. This schema is therefore selected by the brcm,flow-accelerator
-> +  property and describes the optional inline flow accelerator connection on
-> +  GMAC2, connected to switch IMP0.
-> +
-> +select:
-> +  required:
-> +    - brcm,flow-accelerator
-> +
-> +properties:
-> +  $nodename:
-> +    pattern: "^ethernet@26000$"
-
-That's very specific...
-
-> +
-> +  brcm,flow-accelerator:
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description: |
-> +      Phandle to the BCM4708, BCM53011 or BCM53012 inline flow accelerator.
-> +      Only GMAC2 (BCMA Ethernet core unit 2, ethernet@26000) has this
-> +      connection.
-> +
-> +additionalProperties: true
-
-This doesn't work. Whatever nodes have this property need to have a 
-complete schema (i.e. one that defines what properties are allowed).
-
-Rob
