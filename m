@@ -1,56 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756369;
-	b=4C1Gfrr2CkYADvBuqPmcwH47S7U/xlp9VyBS4Ch9O87zO51+KVkzsBj6O5wMHSU9x4Yd
-	 ZO/PrNGvUhWayGiU+55CP8tJXgwSRhIq0o17ZZDqLtaBROhLoJyWRnjY1E4RBATXJlWW6
-	 wchvGLjsKUiYcZHMMVWeJCnAAOuElaFAlEttcFKqAzoziT5SFsSdxF+P5C8FqKYY2PYoo
-	 MdaAEfPT/UEQpuByAdKf9g824a2j7C4wwk5KnDx8+Hz8zE1HOKGb/mLE+KN4SMmQ6D5Ze
-	 zxm2pqeR7t+fiH6rT4BLH0BuILT1aJ824TVLnjwDVSllM4mATCq5izNe6/eniUUsCgQ==
+	t=1796756399;
+	b=KZ7B+k5Gk8WIjzrzd1PgS4GK/V/M9N9342nTPchMv32zEdn+xRt+bkod6elWCU7D0Q+s
+	 33ccDPNvm5HzVxhsilJMSyv/wtTdWhB+2/lyonAli5c9Plkc5Xh/ZiFpOhZJxFs8I6iTi
+	 xQb8xPTZTtSGhCK5krZnlBIVtYxskdAm2TfIINyTBq0F21PKKUJYZwspu6clt128QeP8f
+	 zo4OxAf58nB8GYO9eGijFRcqqpdZPjMQs7Xx4+0bjizL1Sas2v74yj4ls9sO7zRCRlD2o
+	 XZnrkuXjKXLne0F4LOJjFxe4XnSkfCeLSIyMk75hnQxU7g6IUq7Dul36rEMNcWenEIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756369;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=m5g+KZNYrduCG7UfTEX86axLIdIcpxBVWCEkU/N4pOY=;
-	b=qp8Hd3KRANQoBqDCKZshWWE/FXzet1EgGMhub9p0sW32K521dsN4ba/E69tHhbAQctIh
-	 Yb5OAwzh6A1so5Fak1qp9d8zQiHGmfrVE85iEcSf0dFEtmkXrulX93VOLXColx3l40i3Q
-	 JLiK7c3/Trrre2M0Gu6QncFtfKWYZIDkNHWLdAl+AGcgeTtwx2NFIYq3DcSp3w/unH+0f
-	 d0aPZjVhYHY7+B8UtXajV3P9fNgQfKmsbsnkf5An+N9Z7uMw34dVDYbi8+V4AHYErB7aQ
-	 RVnVp+KLv7S4lIvxDFgpO7Wu6IAk7/k9ua6I44zXxz3cru/aXGUWRwsq2SNVl9P575g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756399;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gRZdVmtWDQmjtCxQamoIc1H3uxwFvb654GMiK1JwxCQ=;
+	b=2Dn3Rgth7YQp67ARPWM9maWc204sWFtCjD869hcFnJoZ+CfON9JDbUk487869UIkbeOf
+	 AtmiREB7g6gAt6OF5US6faHfP4wMIbJVSZI9e+3qMV5BGw/IbqYr0CLs+JnbleAvQDPyt
+	 lzKBIG3jkVa6XGN+bPGLlRgwZZnsa7pYG2IDzeEslQ2GV34EwzS7QTW/o6u37HuE+pkgj
+	 FhBkqhvtIXOVeuRl4MW8Q2n6/jOPLQIH64m4D3Ytbk6RZqXOnUA50PKP1PaneVpVivhBD
+	 CVzN8AXD1iyLipnIXScqZbtQCznto0LWCm+L/hkelm07gv+BYRLBW+RoDuKzEi0EWuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crMH76yG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNufq16w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6308C606A32F
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 18:59:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF9E606A31D;
+	Tue,  8 Dec 2026 18:59:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crMH76yG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFBD61F0092B;
-	Tue,  8 Dec 2026 18:59:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNufq16w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ACE21F0092B;
+	Tue,  8 Dec 2026 18:59:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756368;
-	bh=m5g+KZNYrduCG7UfTEX86axLIdIcpxBVWCEkU/N4pOY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=crMH76yGzpPqLJ5OxwOdLHFNw+ifMkN2GgWgp/I9wYbN7OiuzHX3YbxyORHKesxr6
-	 t1WdlZgSB5d+nSkeQj54BtpovdJYk93qjIv2K0XXJkI4YlIOHJwGES6rmbjX8KSJ4x
-	 abtAUHMoawV//x4YofrfUfRyzlC/gOZgbjfidqRZIY0uZVpAKXSQU87FtcAahObBL4
-	 irFA092H/e4IHsZYuLm7qyhgyvKQ2lG3BVu8KA6GY8yNA1moVZMZCpshgPmV1LUCeA
-	 2wFXcTwXQCib9yoBZ/JvwhWbcLrdedwEPaeHekIA21nEo/wHNvhe9Xw0wPjIbhXCr2
-	 kpyuv5zIuH0Zw==
-Message-ID: <sashiko-outbox-257284@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 06/27] media: mali-vpu: implement format query ioctls
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261208175752.2626037-7-charvi.mehta@arm.com>
-References: <20261208175752.2626037-1-charvi.mehta@arm.com>
- <20261208175752.2626037-7-charvi.mehta@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796756398;
+	bh=gRZdVmtWDQmjtCxQamoIc1H3uxwFvb654GMiK1JwxCQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cNufq16wD11HEghw4t7X9W5wV2UqAsibibh7I2CJlXOFhLlLAhNMZeSXzI1XbxwHD
+	 WOBTQH+R6S6n/enzzGTQO2okLCNLc2btakBSHwuFXcnYPmBvcKDESrxG7tWrPRp4os
+	 xAklsNA2kj4A37nIovlBlNSh2e2jCF+KTvKXxKTJ/cmv2fJc0VCvK7qLk3Vh4aZPM6
+	 v5DEp6nMIyrabY/RWJ0rP75dvc5fCz/gQhcwtkUK3Qrq5ePAezWc+ZaPxwsnqY/sJ1
+	 hZS15ZB7o/KqqoR7abvJimSu9RAyL3Ul0DRRp7k4GKxlgVh/A+vspalcOnMd51Nndt
+	 +ecJM9IdI/4wA==
+Date: Tue, 8 Dec 2026 12:59:56 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Ben Grisdale <bengris32@protonmail.ch>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Sean Wang <sean.wang@kernel.org>,
+	Andy Teng <andy.teng@mediatek.com>,
+	Linus Walleij <linusw@kernel.org>, linux-kernel@vger.kernel.org,
+	Yassine Oudjana <y.oudjana@protonmail.com>,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/4] dt-bindings: pinctrl: mediatek,mt6779-pinctrl: Fix
+ MT6797 drive strengths
+Message-ID: <179675639594.1882796.12503321839063163865.robh@kernel.org>
+References: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch>
+ <20261202-mt6797-pinctrl-improvements-v1-1-86e87235fcb8@protonmail.ch>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,71 +67,20 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 18:59:28 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202-mt6797-pinctrl-improvements-v1-1-86e87235fcb8@protonmail.ch>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] media: mali-vpu: UAF of vpu_dev and m2m_dev on unbind with open
-  fd
---
 
-commit a771dac19feef28fdb8af8138ab223b116e89317
-Author: Charvi Mehta <charvi.mehta@arm.com>
+On Wed, 02 Dec 2026 16:46:59 +0000, Ben Grisdale wrote:
+> MT6797 pins support 2/4/6/8mA, 4/8/12/16mA or 2-16mA (in 2mA steps) drive
+> strength, depending on the pin. Allow 6, 10 and 14mA.
+> 
+> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+> ---
+>  Documentation/devicetree/bindings/pinctrl/mediatek,mt6779-pinctrl.yaml | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
 
-media: mali-vpu: implement format query ioctls
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-This commit adds VIDIOC_ENUM_FMT, VIDIOC_G_FMT, and VIDIOC_ENUM_FRAMESIZES
-ioctl handlers for the Mali VPU decoder.
-
-> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c b/driver=
-s/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
-> index b315c56638369..fff975381d45d 100644
-> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
-> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
-
-[ ... ]
-
-> +static int mali_vpu_enum_framesizes(struct file *filp, void *fh,
-> +				    struct v4l2_frmsizeenum *fsize)
-> +{
-> +	struct mali_vpu_session *sess =3D mali_vpu_get_session(filp);
-> +	const struct mali_vpu_framesize_caps *fmsz =3D &sess->vpu_dev->variant-=
->frmsz_caps;
-> +	int ret;
-
-[Severity: High]
-Can this dereference a freed vpu_dev if the platform device is unbound while
-an ioctl is in flight?
-
-mali_vpu_probe() allocates vpu_dev with devm_kzalloc() and leaves
-v4l2_dev.release unset, so mali_vpu_remove() frees m2m_dev and lets devres
-free vpu_dev while file descriptors are still open.  Because vdev->lock is
-NULL, mali_vpu_enum_framesizes() runs unlocked and can race with unbind:
-
-CPU0                            CPU1
-                                v4l2_ioctl()
-                                  video_is_registered(vdev) (true)
-mali_vpu_remove()
-  video_unregister_device(...)
-  v4l2_m2m_release(...)
-  v4l2_device_unregister(...)
-devres_release_all()
-  kfree(vpu_dev)
-                                  mali_vpu_enum_framesizes()
-                                    sess->vpu_dev->variant
-                                      <-- use-after-free
-
-Closing an open file descriptor after unbind also triggers a deterministic
-use-after-free on m2m_dev in mali_vpu_release() -> mali_vpu_session_cleanup=
-()
--> v4l2_m2m_ctx_release() -> v4l2_m2m_cancel_job() and on vpu_dev in
-v4l2_device_release().
-
-Allocating vpu_dev with kzalloc(), moving v4l2_m2m_release() and
-kfree(vpu_dev) into vpu_dev->v4l2_dev.release, and calling v4l2_device_put()
-in mali_vpu_remove() would keep both alive until the last open file handle
-closes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
-037-1-charvi.mehta@arm.com?part=3D6
