@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759231;
-	b=RDXBfPe3dSx/4rPbW/Vo2Ki4nQ2L/CYWRpFaGACaLJpoQbzpaWG6EkOA1jeBy1HXdi+z
-	 Rd2zWGCFRnihFyVlrgnBk2OxuVoJ9Z6SoxOFTeYeU4K2ZVhT9KEwnZQA4cdLhudoYttb1
-	 oAbP9dQf9mbCaau2TPrtj3j1Erdpb5JYSqM+B1FWelZAZM8TqkXDLUmsD4+Jpsuurppuf
-	 GRfR5YjRiqGgpg6dkRHV3T/zO4Ke+L6TB6FDOTAA+/EMdpHtnHuvcJ2oDacbpXqz4WKHr
-	 KMv/IHSrLiFSRv1e8O7vRGCKn1+8wFfSTa64RNgygQ7ehLvk4HbEUwXLzs8Wq5C7eog==
+	t=1796759616;
+	b=lOo24lvzrLDXU0GW2v2b8zCtyOqwKXtv9oM4nBtNihXIqy6QC3/qI3FoOM3JShcT+mk8
+	 n2AwPwakSahKByy+1fehbXZtBUFCTfguOqsjts8v8oi3E4ZC+8POSgEJ3he4yjAlHIKHp
+	 iBt0JyXEiReXj38HyIZazmA5eLNpkVo9bIP4bsoSDC3XJ8HdJAvwepcTPh1AwpVCk6mzr
+	 SSE+AFnD7zcKc3VN2j9zSwHaktEZfoYy2xWorZGz7HpxD9VXILmW8xKjx38O6h+XizIeF
+	 +R222vdUEjFwwTLY/40kYT7QJuoNPkTPMoBReJYgSgUJzIDi1LOe1zdfjzFxsRVZj0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759231;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759616;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=3UnjGQUo1/KHD6qnkGATSnTgWXx2Rt6hNz24AOLENA4=;
-	b=S39/v0oDOItnz0uvlxJQRC6EN6zag0c+es+XKzi0/kc7kz44IW1G0fk/L/2vBEbFcU1u
-	 9exqZeo+ctSP0jAg3dRwtIX9W6iTX739SE8ay8LVzER1SPRSWjHZea9FI75YjFnndmRPx
-	 07WM+FUVW6qxP7mNPpRuHG9plXn/4QDzeGWd6778Ol6eDDibRO+LVt+s53P0YbSz6ilq9
-	 7Qcr/Ll47J3ioYaJdM2RoAP4YSSQJlWj3pkIXerCA2E6HHEA7i6HdGWlXgkZX3KlZZlKr
-	 h1xBeQZXDYGTGgCEcSZ9jEMpD6+qsmjs7FRX+0DyFuyvVY4jngvOr0h0IHMVo5cvgeQ==
+	bh=Olbv+cP5DEgvJxzXHbsvpSYRctbRo/zqThawgbVR9sQ=;
+	b=yejroaMuHViINRiIh7/K+OGOcYOeu1IYB0vNmnDTnffkwezUBFN/pBqZb3BnJSXm6dS5
+	 iksyxJDEjQEptmQrcsovmZCy9D8uDnDWlXaBCx+BOP3Et/ZlKPDkr06P1XeRnKlrjICg/
+	 0+4Fb8p9nvhYHRNuzln9NJwXApCl81flsKLtygJGOT4A92pPnZR0CQuw8CIfErsVFJXOA
+	 27T9dyVd0PGomf8nl8t7MUQOtfWkK0+m3vqcH5Mituext49umJ4d2sHerrUQnDtqbx44M
+	 7Uf7oLOzhaLxKLhAbJvQ2PbwSYP8+lE2L/jgpeSlStd3EPZltK1ygDsIii1IV2BU9qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9XJwnKl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPzv8k6H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B07606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 19:47:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29045606A685
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 19:53:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9XJwnKl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77C231F0092B;
-	Tue,  8 Dec 2026 19:47:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPzv8k6H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 670E01F0092B;
+	Tue,  8 Dec 2026 19:53:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796759230;
-	bh=3UnjGQUo1/KHD6qnkGATSnTgWXx2Rt6hNz24AOLENA4=;
+	s=k20260515; t=1796759615;
+	bh=Olbv+cP5DEgvJxzXHbsvpSYRctbRo/zqThawgbVR9sQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i9XJwnKl1CIO3EGW0OXTdXNNWC8o0m0hlLpJtGqwDyuVJkP/TTd7XeMQWaHOgtOuf
-	 FWnJjo3sSavVy6Wbm0IphY6E+dD4tiyVxoBYPX10+agpbFamdFCDquv6/HPic+mpSR
-	 XIu+Lgg+Obnq8GWrq9ln1l/fnUTjNOQzb/O3kKS0z/ISIBBS18uF1gsPlyCh9hzVEG
-	 tZVL6B+Oqk4QTyON69peOx/anIWw4laeT5+kQUXDFBPG3ruDurxASGRZVFMJx9jO4J
-	 OffOHLBLx/CNolK+8O01Rt6gTVHGgVWMXFEArPVjPn2lzn2f6AVc8+E2Ag+ZOT0gQE
-	 ZlcjUhyB9t5tQ==
-Message-ID: <sashiko-outbox-257355@kernel.org>
+	b=FPzv8k6Huaf0eFLY3nxd1mAp92odaJBbgQwrOdQop5BIdoOH38RdbOlx7pgyvpZqc
+	 I+Lholt4hj4a1QLSTE12m+hLnqFB8DXnJbYD7PUhAahX/lBypnl+z1q+707ITzsIG7
+	 mhnxU4NAa1JmkcPFGaicUbGYD52Geenpj9Ob0Hxx4NEacSqDTJaPCNPhsxS0xZPTPc
+	 FLFUyHXYXnBq9s/x1CpAVxJomWaThGQUCp8lpTPL7BUYDeKr84cTmwRNphPPqoS5yn
+	 I6LTelmR60kjHVNPB62yOyoGRqQ3/3jbn17GrJpLPjGDDTkasL12B8h5gNiry3CHdB
+	 Do/j9clL2N2mQ==
+Message-ID: <sashiko-outbox-257365@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/4] platform: arm64: lenovo-thinkpad-t14s: Add Gen 7
- EC support
+Subject: Re: [PATCH v2 09/27] media: mali-vpu: add MMU software page table
+ manager
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Abel Vesa" <abel.vesa@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208-t14s-gen7-ec-v3-2-1cd317a26c74@oss.qualcomm.com>
-References: <20261208-t14s-gen7-ec-v3-0-1cd317a26c74@oss.qualcomm.com>
- <20261208-t14s-gen7-ec-v3-2-1cd317a26c74@oss.qualcomm.com>
+To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261208175752.2626037-10-charvi.mehta@arm.com>
+References: <20261208175752.2626037-1-charvi.mehta@arm.com>
+ <20261208175752.2626037-10-charvi.mehta@arm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,252 +61,171 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 19:47:10 +0000
+Date: Tue, 08 Dec 2026 19:53:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] platform/arm64: Gen 7 suspend/resume clobbers power and lid
-  LED state
-- [Medium] platform/arm64: Gen 7 PM hooks race with unsuspended leds_wq
-  work
-- [Medium] platform/arm64: data race on ec->mic_mute_cache in Gen 7 mic
-  mute LED callbacks
-- [Low] platform/arm64: missing I2C short-transfer checks in Gen 7 EC
-  helpers
-- [Low] platform/arm64: unused linux/mutex.h include in
-  lenovo-thinkpad-t14s.c
+- [Medium] media: mali-vpu: per-PTE DMA sync amplification in bulk MMU
+  map/unmap/remap
+- [Medium] media: mali-vpu: missing dma_wmb() in
+  mali_vpu_page_table_walk()
+- [Low] media: mali-vpu: redundant DMA sync in mali_vpu_mmu_alloc_page()
+- [Low] media: mali-vpu: misleading multi-VA comment in
+  mali_vpu_mmu_map_pages()
 --
 
-commit 9b20df5061b60e7cad4a1b28a8aba49b320bb3d7
-Author: Abel Vesa <abel.vesa@oss.qualcomm.com>
+commit b266eff9c738f6cf73f34c51ce5f816bade0a983
+Author: Rath Sankaralingam <rath.sankaralingam@arm.com>
 
-platform: arm64: lenovo-thinkpad-t14s: Add Gen 7 EC support
+media: mali-vpu: add MMU software page table manager
 
-This commit adds support for the ThinkPad T14s Gen 7 embedded controller,
-introducing its I2C register/event protocol and handling Gen 7 differences
-in keyboard backlight, mic mute LED, hotkey events, and suspend/resume.
+This commit adds the Mali VPU two-level MMU page table manager for
+allocating, mapping, unmapping, resizing, and writing firmware-visible
+virtual address ranges, and configures the V76 40-bit DMA mask and
+maximum DMA segment size.
 
-> diff --git a/drivers/platform/arm64/lenovo-thinkpad-t14s.c b/drivers/plat=
-form/arm64/lenovo-thinkpad-t14s.c
-> index a291daba05773..8dca04a4e2c61 100644
-> --- a/drivers/platform/arm64/lenovo-thinkpad-t14s.c
-> +++ b/drivers/platform/arm64/lenovo-thinkpad-t14s.c
-> @@ -17,7 +17,9 @@
->  #include <linux/interrupt.h>
->  #include <linux/leds.h>
->  #include <linux/lockdep.h>
-> +#include <linux/minmax.h>
->  #include <linux/module.h>
-> +#include <linux/mutex.h>
->  #include <linux/regmap.h>
-
-[Severity: Low]
-Is <linux/mutex.h> still needed here?  The driver does not use struct
-mutex and serializes Gen 7 transfers with i2c_lock_bus() instead.
+> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.c b/drivers=
+/media/platform/arm/mali-vpu/mali-vpu-mmu.c
+> new file mode 100644
+> index 0000000000000..0723b0a31034f
+> --- /dev/null
+> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.c
 
 [ ... ]
 
-> @@ -206,6 +243,85 @@ static int t14s_ec_read_evt(struct t14s_ec *ec, u8 *=
-val)
->  	return ret;
->  }
-> =20
-> +static int t14s_gen7_ec_cmd_read(struct t14s_ec *ec, u8 cmd, u8 arg, u8 =
-*val)
-> +{
-> +	struct i2c_client *client =3D to_i2c_client(ec->dev);
-> +	u8 req[2] =3D { cmd, arg };
-> +	struct i2c_msg msgs[2] =3D {
-> +		{ .addr =3D client->addr, .flags =3D 0, .len =3D 2, .buf =3D &req[0] },
-> +		{ .addr =3D client->addr, .flags =3D I2C_M_RD, .len =3D 1, .buf =3D va=
-l },
-> +	};
-> +	int ret;
+> +	/* Map in L2 page if it is missing. */
+> +	if (!l2->linux_page) {
+> +		if (!alloc)
+> +			return ERR_PTR(-ENOENT);
 > +
-> +	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
+> +		l2->dma =3D mali_vpu_mmu_alloc_page(mmu->dev, &l2->linux_page, DMA_TO_=
+DEVICE);
+> +		if (!l2->linux_page) {
+> +			dev_err(mmu->dev, "failed to allocate L2 page. va=3D0x%x", va);
+> +			return ERR_PTR(-ENOMEM);
+> +		}
 > +
-> +	/* Send cmd + arg */
-> +	ret =3D __i2c_transfer(client->adapter, msgs, 1);
-> +	if (ret < 0)
-> +		goto out;
+> +		l2->cpu =3D page_address(l2->linux_page);
 > +
-> +	/* Resend the cmd byte + read the value */
-> +	msgs[0].len =3D 1;
-> +	ret =3D __i2c_transfer(client->adapter, msgs, 2);
-> +	if (ret < 0)
-> +		goto out;
-> +
-> +	ret =3D ret =3D=3D 2 ? 0 : -EIO;
-> +out:
-> +	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
-> +	return ret;
-> +}
-> +
-> +static int t14s_gen7_ec_write(void *context, unsigned int reg,
-> +			      unsigned int val)
-> +{
-> +	struct t14s_ec *ec =3D context;
-> +	struct i2c_client *client =3D to_i2c_client(ec->dev);
-> +	u8 buf[3] =3D { T14S_GEN7_EC_CMD_WR, reg, val };
-> +	int ret;
-> +
-> +	ret =3D i2c_master_send(client, buf, sizeof(buf));
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should both helpers also reject non-negative short transfers?
-
-If the first __i2c_transfer() returns 0, t14s_gen7_ec_cmd_read() continues
-to the read phase without having sent cmd and arg, unlike the second
-transfer which checks ret =3D=3D 2.  Similarly, i2c_master_send() returns 0
-when zero messages are transferred, so t14s_gen7_ec_write() would report
-success instead of -EIO unless it checks ret !=3D sizeof(buf).
-
-[ ... ]
-
-> @@ -383,7 +506,10 @@ static enum led_brightness t14s_mic_mute_led_get(str=
-uct led_classdev *led_cdev)
->  	struct t14s_ec *ec =3D container_of(led_cdev, struct t14s_ec,
->  					  led_mic_mute);
-> =20
-> -	return t14s_audio_led_get(ec, T14S_EC_MIC_MUTE_LED);
-> +	if (ec->variant =3D=3D &t14s_ec_variant)
-> +		return t14s_audio_led_get(ec, T14S_EC_MIC_MUTE_LED);
-> +
-> +	return ec->mic_mute_cache;
->  }
-> =20
->  static int t14s_mic_mute_led_set(struct led_classdev *led_cdev,
-> @@ -391,8 +517,19 @@ static int t14s_mic_mute_led_set(struct led_classdev=
- *led_cdev,
->  {
->  	struct t14s_ec *ec =3D container_of(led_cdev, struct t14s_ec,
->  					  led_mic_mute);
-> +	int ret;
-> +
-> +	if (ec->variant =3D=3D &t14s_ec_variant)
-> +		return t14s_audio_led_set(ec, T14S_EC_MIC_MUTE_LED, brightness);
-> +
-> +	ret =3D regmap_write(ec->regmap, T14S_EC_REG_LED,
-> +			   T14S_GEN7_EC_LED_MIC_MUTE |
-> +			   (brightness ? T14S_EC_LED_ON : T14S_EC_LED_OFF));
-> +	if (ret < 0)
-> +		return ret;
-> =20
-> -	return t14s_audio_led_set(ec, T14S_EC_MIC_MUTE_LED, brightness);
-> +	ec->mic_mute_cache =3D brightness ? LED_ON : LED_OFF;
-> +	return 0;
->  }
-
-[Severity: Medium]
-Can t14s_mic_mute_led_get() race with t14s_mic_mute_led_set() on
-ec->mic_mute_cache?
-
-set_brightness_delayed() runs t14s_mic_mute_led_set() on leds_wq without
-holding led_cdev->led_access, while brightness_show() holds only
-led_access when calling led_update_brightness() -> t14s_mic_mute_led_get():
-
-CPU0 (sysfs read)                 kworker (leds_wq)
-                                  set_brightness_delayed()
-                                    t14s_mic_mute_led_set()
-                                      regmap_write(...)
-brightness_show()
-  lock(&led_cdev->led_access)
-  led_update_brightness()
-    t14s_mic_mute_led_get()
-      return ec->mic_mute_cache;  <-- data race / stale value
-    led_cdev->brightness =3D ret;
-                                      ec->mic_mute_cache =3D ...;
-
-Besides the unsynchronized access to ec->mic_mute_cache, a read while the
-queued write is in flight causes led_update_brightness() to overwrite
-led_cdev->brightness back to the stale cached value.  Leaving
-brightness_get unset on Gen 7, like the other write-only LEDs registered
-by t14s_init_led(), avoids mic_mute_cache altogether.
-
-[ ... ]
-
-> @@ -624,8 +784,15 @@ static int t14s_ec_suspend(struct device *dev)
-> =20
->  	led_classdev_suspend(&ec->kbd_backlight);
-> =20
-> -	t14s_ec_write_sequence(ec, T14S_EC_REG_MODERN_STANDBY,
-> -			       T14S_EC_MODERN_STANDBY_ENTRY, 3);
-> +	if (ec->variant =3D=3D &t14s_ec_variant) {
-> +		t14s_ec_write_sequence(ec, T14S_EC_REG_MODERN_STANDBY,
-> +				       T14S_EC_MODERN_STANDBY_ENTRY, 3);
-> +	} else {
-> +		regmap_assign_bits(ec->regmap, T14S_EC_REG_MODERN_STANDBY_GEN7,
-> +				   T14S_EC_MODERN_STANDBY_GEN7_ESLS, 1);
-> +		t14s_led_set_status(ec, &ec->led_pwr_btn, T14S_EC_LED_GLOW);
-> +		t14s_led_set_status(ec, &ec->led_lid_logo_dot, T14S_EC_LED_GLOW);
-> +	}
-> =20
->  	return 0;
->  }
-
-[Severity: Medium]
-Can t14s_ec_suspend() and t14s_ec_resume() race with leds_wq work on
-led_pwr_btn and led_lid_logo_dot?
-
-t14s_init_led() does not set LED_CORE_SUSPENDRESUME, and t14s_ec_suspend()
-only suspends kbd_backlight.  Because leds_wq is not WQ_FREEZABLE, an
-active LED trigger or pending brightness update can run
-set_brightness_delayed() during suspend or resume, and
-t14s_led_set_status() drops the regmap lock before updating led->cache:
-
-CPU0 (suspend)                    kworker (leds_wq)
-t14s_ec_suspend()
-  t14s_led_set_status(...)
-    regmap_write(...)
-                                  set_brightness_delayed()
-                                    t14s_led_brightness_set()
-                                      t14s_led_set_status(...)
-                                        regmap_write(...)
-                                        led->cache =3D T14S_EC_LED_ON;
-    led->cache =3D T14S_EC_LED_GLOW;  <-- cache diverges from hardware
-
-This can overwrite the suspend glow or resume state, leave led->cache out
-of sync with the EC, or issue I2C transfers after the adapter suspends.
-Suspending these LED class devices (or flushing their set_brightness_work)
-before touching them in PM hooks would prevent the race.
-
-> @@ -634,8 +801,15 @@ static int t14s_ec_resume(struct device *dev)
->  {
->  	struct t14s_ec *ec =3D dev_get_drvdata(dev);
-> =20
-> -	t14s_ec_write_sequence(ec, T14S_EC_REG_MODERN_STANDBY,
-> -			       T14S_EC_MODERN_STANDBY_EXIT, 3);
-> +	if (ec->variant =3D=3D &t14s_ec_variant) {
-> +		t14s_ec_write_sequence(ec, T14S_EC_REG_MODERN_STANDBY,
-> +				       T14S_EC_MODERN_STANDBY_EXIT, 3);
-> +	} else {
-> +		regmap_assign_bits(ec->regmap, T14S_EC_REG_MODERN_STANDBY_GEN7,
-> +				   T14S_EC_MODERN_STANDBY_GEN7_ESLS, 0);
-> +		t14s_led_set_status(ec, &ec->led_pwr_btn, T14S_EC_LED_ON);
-> +		t14s_led_set_status(ec, &ec->led_lid_logo_dot, T14S_EC_LED_ON);
+> +		/* L1 entries require read/write access. */
+> +		pte[index] =3D mali_vpu_mmu_set_pte(MALI_VPU_ATTR_PRIVATE, l2->dma,
+> +						  MALI_VPU_ACCESS_READ_WRITE);
+> +		dma_sync_single_for_device(mmu->dev, mmu->root.dma + index * sizeof(*p=
+te),
+> +					   sizeof(*pte), DMA_TO_DEVICE);
 > +	}
 
 [Severity: Medium]
-Does Gen 7 suspend/resume clobber user-configured off or blink state on
-led_pwr_btn and led_lid_logo_dot?
+Does installing a new L2 table into the live L1 table need a dma_wmb()
+and WRITE_ONCE() here?
 
-t14s_led_set_status() unconditionally overwrites led->cache, so writing
-T14S_EC_LED_GLOW in t14s_ec_suspend() discards any prior T14S_EC_LED_OFF
-or T14S_EC_LED_BLINK state, and t14s_ec_resume() unconditionally forces
-both LEDs to T14S_EC_LED_ON.  An LED turned off via sysfs comes back
-physically lit while sysfs brightness still reports 0, and a
-hardware-blinking LED loses its cached blink mode.
+On DMA-coherent ARM64 systems without SWIOTLB, dma_map_page() and
+dma_sync_single_for_device() emit no memory barrier.  Without a
+dma_wmb() before writing pte[index], the L1 PTE store can become visible
+to the VPU before the __GFP_ZERO stores to the L2 page complete.
 
-Writing T14S_EC_REG_LED directly for the suspend glow and restoring
-led->cache on resume would preserve the pre-suspend state.  Also, the
-commit message says the firmware makes these LEDs glow while suspended,
-whereas the driver writes T14S_EC_LED_GLOW and T14S_EC_LED_ON itself.
+If a running VPU speculatively walks that L1 slot during the window, it
+can read stale memory as valid L2 PTEs and cache bogus translations,
+causing DMA faults or memory corruption.
+
+[ ... ]
+
+> +	/* Map in DMA address and flush data. */
+> +	*pte =3D mali_vpu_mmu_set_pte(attr, dma, access);
+> +	l2 =3D &mmu->l2_tables[mali_vpu_get_index(va, 0)];
+> +	dma_sync_single_for_device(mmu->dev,
+> +				   l2->dma + mali_vpu_get_index(va, 1) * sizeof(*pte),
+> +				   sizeof(*pte), DMA_TO_DEVICE);
+> +
+> +	return 0;
+> +}
+> +
+> +static void mali_vpu_unmap_page(struct mali_vpu_mmu *mmu, mali_vpu_mmu_v=
+a va)
+> +{
+> +	struct mali_vpu_mmu_pt_page *l2;
+> +	mali_vpu_mmu_pte *pte;
+> +
+> +	pte =3D mali_vpu_page_table_walk(mmu, va, false);
+> +	if (IS_ERR(pte))
+> +		return;
+> +
+> +	/* Unmap virtual address and flush data. */
+> +	*pte =3D 0;
+> +	l2 =3D &mmu->l2_tables[mali_vpu_get_index(va, 0)];
+> +	dma_sync_single_for_device(mmu->dev,
+> +				   l2->dma + mali_vpu_get_index(va, 1) * sizeof(*pte),
+> +				   sizeof(*pte), DMA_TO_DEVICE);
+> +}
+> +
+> +static int mali_vpu_remap_page(struct mali_vpu_mmu *mmu,
+> +			       mali_vpu_mmu_va va,
+> +			       dma_addr_t dma,
+> +			       enum mali_vpu_mmu_attr attr,
+> +			       enum mali_vpu_mmu_access access)
+> +{
+> +	mali_vpu_unmap_page(mmu, va);
+> +	return mali_vpu_map_page(mmu, va, dma, attr, access);
+> +}
+
+[Severity: Medium]
+Can the bulk paths batch dma_sync_single_for_device() per L2 table range
+instead of syncing each 4-byte PTE individually?
+
+mali_vpu_mmu_map_pages(), mali_vpu_mmu_unmap_pages(), and
+mali_vpu_remap_pages() invoke these helpers in a loop, and
+mali_vpu_remap_page() syncs twice per PTE.
+
+On non-coherent ARM64 systems, 16 PTEs share a 64-byte cacheline, so
+per-PTE syncing repeats cache cleans, barriers, and IOMMU page-table
+walks 16x per cacheline (32x during remap).  For 4K to 8K video buffers,
+this turns one map or unmap into thousands of 4-byte DMA syncs.
+
+[ ... ]
+
+> +	dma_handle =3D dma_map_page(dev, page, 0, PAGE_SIZE, dir);
+> +	if (dma_mapping_error(dev, dma_handle) !=3D 0) {
+> +		dev_err(dev, "cannot map page to DMA address space. page=3D%p", page);
+> +		goto free_page;
+> +	}
+> +
+> +	dma_sync_single_for_device(dev, dma_handle, PAGE_SIZE, dir);
+
+[Severity: Low]
+Is this dma_sync_single_for_device() redundant?
+
+dma_map_page() omits DMA_ATTR_SKIP_CPU_SYNC and already syncs the
+freshly zeroed page to the device.  Syncing again with no intervening
+CPU writes doubles full-page cache maintenance, barriers, IOMMU lookups,
+or SWIOTLB bounce copies on non-coherent or SWIOTLB systems.
+
+[ ... ]
+
+> +	/*
+> +	 * A pages object may be mapped at multiple virtual addresses. For exam=
+ple,
+> +	 * each core maps the same physical firmware text pages into its own vi=
+rtual
+> +	 * address region.
+> +	 */
+
+[ ... ]
+
+> +	pages->mmu =3D mmu;
+> +	pages->va =3D va;
+> +	pages->attr =3D attr;
+> +	pages->access =3D access;
+
+[Severity: Low]
+Should this comment be updated or removed?
+
+struct mali_vpu_mmu_pages only tracks one (mmu, va, attr, access)
+mapping, which mali_vpu_mmu_map_pages() overwrites.  Calling it twice on
+the same pages object would cause mali_vpu_mmu_unmap_pages() and
+mali_vpu_mmu_resize_pages() to miss the earlier mapping.
+
+Multi-VA mappings need to use mali_vpu_map_page() directly instead.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-t14s-gen7-=
-ec-v3-0-1cd317a26c74@oss.qualcomm.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
+037-1-charvi.mehta@arm.com?part=3D9
