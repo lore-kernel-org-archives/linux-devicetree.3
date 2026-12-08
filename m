@@ -1,105 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772202;
-	b=1MN7KhOnBrv5CH4e2VGGs9kW0zduBPeAr6l6ylKTPPEBtOcsRHBHZnB8fQl7Ytt92HDe
-	 n5qwGvFm3ZZGnX51TAHr2pXHKqo07wx6aUq51LHYyF53BafFBmm4LY5V4CgxH3YiHC8d5
-	 h+kmHVwO2JqKVHPf2NMgKE9IPX98IM42XjZQ4n1ln2ijj3WQdNgnspk419WIq0zGSAHaU
-	 qlMta4KPVUJd9YyZvmnB9D2YSATxvF+nV/VzvoLrRvE25wsJViVMoHnmtjxqe0eO0gmP/
-	 GmxguruBsq04dMDyF/q0p6ghMxtUjYmxcX/7XkyETtoumYL1+ZkZ2rt8EHimaUG1j5g==
+	t=1796772698;
+	b=CAQUneqrIcNNR3NSpC2Tfrt25S+XMXNR/t67JH/XILSLlEIAd6b//zIdjAdoyQXA9kyD
+	 TUChuJI0KINggxfZywSBFxCb0M6hdJGgEqA+zWvkAjxf35TD4v6WBwwTeuixZVwhIKunf
+	 jFh4XBZxRBvxY8BAYM++kqqb9iion0rep6qFNIbmug4bJpUX0nhH5mGbrm2olRIqwH5rF
+	 YaUMaR/p11ElObSnm6XBT0FE0V+LEcuwYp8vhNGrz/Dx9bZMWtsIfq0A2uveLiudSGIb8
+	 CmvFCpxySE0XUoAEPnaj4QknBSsUY8oNvMGOYQ/AjjsZ3C932xLNpvjCAJenAT44VZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772202;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LnbbGN6Rzsvq72Abuvfq2ahyRlP6ggz0K+TE+MxVe3o=;
-	b=hg1CtJhLTSFut5PdzM/BERji70d1CZ9Nxwf5bscgWP6A9eZM1lMxjQvxIdkZaLIM06/L
-	 XiWuZdlGAFnRm1wSAWjZ2WwDWceveQlBrvkZYt4wzigq7TFMOp+dnJIqiUNOVnRcFSTLB
-	 aLDr0dvXS4rCH7MBfWqdi8fQdMYnED5iALkbshMVdlNvcra2KsXNn9GOdUlyvhFBsVPHt
-	 XPi4DPm3skArhBW8UHLmLG7vVm3FncHefFd1XhIUv3z/zKQ4utZ4U4nMPyAXKZ1sKlJQ1
-	 0t2HsuMrxzMQ0lVEeVun6dOGUXMktwNRmOaVYyzouzqNsPfj1G3bEBWXTg1cxztx8NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772698;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vXccMsG8wESfsGbtTtOZWUlwegHVXw1fj9xCCIutAR4=;
+	b=nrHlIm08Yhge2LEVR1JD6xmjI4djFKDxdLaWEknJxKfMzTmrwK4hFAh5N1UQdlPXxcn1
+	 6Y4RRwEJUI1TIuZNs/VIj8sVEFu800ZAxgN8QghA/ev4emgqoWhnXfTjznTThjx6STmik
+	 mI6aJqTFd3/bphZh3LCLOKTd02WdZp6dtumur0YAXix4ZX0KPeGIGk46uBNQ9WVf/zjYt
+	 Ig2xTEwLDmHRKxvraws2/p2YwutM5l44pD93QtatCtUFVNXf9s331NXRSDzWCsHuX7c/h
+	 7KQgDkaEQMaeucN1GqyyEwrgmwtkYdPQtjFUTI+HcTlLtlknyO3XT0h1Bsnzf7aWg3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wb+7FNOt;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdHW4y+M;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F69C606A69F
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 23:23:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F69C606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8629606A31D;
+	Tue,  8 Dec 2026 23:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wb+7FNOt
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8b2382bf051so156005b3a.3
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 15:23:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796772202; x=1797377002; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LnbbGN6Rzsvq72Abuvfq2ahyRlP6ggz0K+TE+MxVe3o=;
-        b=wb+7FNOt6uewMAPCeuTIFQVoVuVZor4MzzA3gzyXRNwokcx06pRAF8c2FJmtUVDmq3
-         KqgDGJpr8ejkZvMbUvY/W+XobJB8w1r77VpwnV3Q4lJp2thy+VmfsJRsBBZx7CpcFLWP
-         e0Gjw8ZmExm9gQwEIiJqTPUyBOFz7Z20BvknLvXYctjzhgiKiS3SQFQSXaC3HqJg1LoO
-         js3jnCdH8In0Kr3iDpktrhWXBQAz2xGdFPrnedLQFZErkPm12zdk+tEX2Aw1h61sjysK
-         RqsClZvUaLigvLkGxH6RrYZ71e+jcirayYbNptkPbr1aGNlfToO0gVf+HfWvlXCbsl07
-         9IXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796772202; x=1797377002;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LnbbGN6Rzsvq72Abuvfq2ahyRlP6ggz0K+TE+MxVe3o=;
-        b=yVBxDL93zbCVgHfdSrUC1mYHWZYlb0UaL/CtGvp5HsQ6V2rAwUOFe9jVmyrZp4AlFY
-         XOCupnekUjOWDo9a4hT6j/esbYP0PGwx+zg3onsyjf1UjxwODX26vnL36KsGeW4b/OWt
-         5tBglhFiWXJ1CezwjgFcfWTINGMN+IxLUynyY3B2OKYmMn1fMjc+zcwpFdTD7eZXQ18b
-         cO4XEDBCdapzQXVexLbAHgYPTMgVK+lgIGWdMxYhqG7IgZxmZVW1vksqvtGFFQDmm37w
-         5ht/XUkjP2wsd6qKIOUXskAFU2v+i1Dhyt74uB2JSjyBlITRSYm845O1dsQ1WGn3ds3y
-         4ghg==
-X-Forwarded-Encrypted: i=1; AL+hErEnmM+KNgeevzVdXFRcDtVrGXF9hJx9ZK0OVhFh4T4mmaR6RK9bpjEVzzxR7zZfyLd8++CaEmGZt14h@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjr4mhiqRKxTqAGfuUTo0b8aryoynZDW1GJUeugqzXTuw8lTz7
-	oKIU5IvMxIaHb8NZZWI9fGcfwOHvKd3UxGMHK1KQb7wInjV0f/HEktRF
-X-Gm-Gg: AZFdTZcCkGyC3ch+BpWP2hq13AlbulXZBmBmkFc9Wyqk/4MvaYj0OJd3nKLqY5ZqlaY
-	pum1IDV4cQZo6Ful+r973yqSkTZ0eiww02cTlhMQOyozxjDa+FBACXgtF4VTuD3TnGAqyn8UZhz
-	U2ft03hiJK7dSgIeEjX8b84gHuoUegSyH4mKrWnRuDe2qs0L97ALMV0hq/HqsAS07own8JypuM2
-	gBvVkI6m9xZz0Rocbr3uyXdp46dJJDtJUiJZQiSs1kSiG4d7R+fDxehKssXTd93afGTYuEdCvvm
-	svfIHNYUoLKpHSPhECPU+7+mLvvsePB28A3Z1UJWVPhXQUpQtXMu2Uw1aJQ3Lw0sVRYL/iTqqT1
-	xN2SyAuUnlddpWBygVozwAfGlbFFGKR+NqyIGt2G1eA1Tw1subTSRjkJwAhghCQjmtEuFDlZjfn
-	yAGuyYRo7P60O5+SKEtgogTb1zKYsL38Bdf5mBoymkIMfzo+f6HkuvXJfb/PYZhI50ABwSIThx0
-	XEAwKHY+RkisQSOSwkP4hBTchFfV5Wwf+NkKPoysOuiJTjLd+0EON1fz9em/NoWNFJ2bB7Fok7W
-	bmpTDUR68tBMGQ9ILbTVrCknjTdaGvxn//dTq4jyZU6Cl1uHusg2aNvVuTZI02VFs7nir2QMohr
-	Y4J8vnfTWokPxsld6dMLK2195L9AS/8wkZNRJOmAEIOaXHeStuTSVsB2TdzrM9osRatB5JY6GMY
-	337Q==
-X-Received: by 2002:a17:90b:5868:b0:3ac:83c1:2c0 with SMTP id 98e67ed59e1d1-3b86f8612b7mr1098872a91.64.1796772201988;
-        Tue, 08 Dec 2026 15:23:21 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e52b0325fcsm218265b3a.5.2026.12.08.15.23.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 15:23:21 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Alban Bedel <albeu@free.fr>,
-	Antony Pavlov <antonynpavlov@gmail.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdHW4y+M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D69E1F00936;
+	Tue,  8 Dec 2026 23:31:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796772697;
+	bh=vXccMsG8wESfsGbtTtOZWUlwegHVXw1fj9xCCIutAR4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=GdHW4y+MCSAPWnfuI1epBin0+4KxoxuHMx3G2sEq5tbXRFER3pFEMpMqHfpoysB8h
+	 4HgWq29sXdiPEatRa/lsGbHHg82dT2tw1qzz6/M9fyGxsYbay8ynRfDOGkYfCFTl2G
+	 RuwDqNdf8u2jgqNNZtOy2rwXsMvY8C9oACiDO5pSthhVppy5clLZi6LQkS7DVOWqfg
+	 QiYOBBVBxXgT/Agg9Fu1tD6yCr5trzdMA/q2BLB8y+NqhHZnw5TQtl6d8c5qad7tfO
+	 ZSjiguGIQR5mAw+w5PMj5K9p19S0Q4FsCruHeaM0q9DTA8Gxc4uff+WwRepDMtz4RO
+	 TD81+A/fwpxXg==
+Date: Tue, 8 Dec 2026 17:31:36 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Mikko Perttunen <mperttunen@nvidia.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
 	Rob Herring <robh@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	linux-mips@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH v6 5/7] dt-bindings: clock: ath79: add the UART1 and PCIe PLL clocks
-Date: Tue,  8 Dec 2026 15:23:07 -0800
-Message-ID: <20261208232309.156415-6-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208232309.156415-1-rosenp@gmail.com>
-References: <20261208232309.156415-1-rosenp@gmail.com>
+	Conor Dooley <conor+dt@kernel.org>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: Re: [PATCH v2 1/5] PCI/pwrctrl: Enable pwrctrl for devices powered
+ by a power domain
+Message-ID: <20261208233136.GA1610699@bhelgaas>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,34 +67,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-b4-t264-igpu-pci-v2-1-e36cd85f4778@nvidia.com>
 
-Add IDs for two more clocks:
+On Fri, Dec 04, 2026 at 12:05:13PM +0900, Mikko Perttunen wrote:
+> Update pci_pwrctrl_is_required to return true for devices that require a
+> power domain specified by the power-domains property, such as the
+> integrated GPU on Tegra264.
 
-The second, high speed UART of AR934x, which is compatible with the
-qca,ar9330-uart one, can run from a 100 MHz clock instead of the
-reference clock.
+Add () on pci_pwrctrl_is_required() above.
 
-AR724x, AR934x, QCA953x, QCA955x and QCA956x have a PCIe PLL, which the
-PCIe host controller nodes need to reference.
+> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
 
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- include/dt-bindings/clock/ath79-clk.h | 2 ++
- 1 file changed, 2 insertions(+)
+Acked-by: Bjorn Helgaas <bhelgaas@google.com>
 
-diff --git a/include/dt-bindings/clock/ath79-clk.h b/include/dt-bindings/clock/ath79-clk.h
-index 27e31452544d..57d966ae9722 100644
---- a/include/dt-bindings/clock/ath79-clk.h
-+++ b/include/dt-bindings/clock/ath79-clk.h
-@@ -11,5 +11,7 @@
- #define ATH79_CLK_AHB		2
- #define ATH79_CLK_REF		3
- #define ATH79_CLK_MDIO		4
-+#define ATH79_CLK_UART1		5
-+#define ATH79_CLK_PCIE		6
- 
- #endif /* __DT_BINDINGS_ATH79_CLK_H */
--- 
-2.56.1
+Most of this series is pcie-tegra264.c stuff, so I assume Mani will
+handle it.
 
+> ---
+>  drivers/pci/pwrctrl/core.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/pci/pwrctrl/core.c b/drivers/pci/pwrctrl/core.c
+> index 0e2387cf4657..437507699beb 100644
+> --- a/drivers/pci/pwrctrl/core.c
+> +++ b/drivers/pci/pwrctrl/core.c
+> @@ -146,8 +146,8 @@ EXPORT_SYMBOL_GPL(devm_pci_pwrctrl_device_set_ready);
+>   * 1. Presence of compatible property with "pci" prefix to match against the
+>   *    pwrctrl driver (AND)
+>   * 2. At least one of the power supplies defined in the devicetree node of the
+> - *    device (OR) in the remote endpoint parent node to indicate pwrctrl
+> - *    requirement.
+> + *    device (OR) in the remote endpoint parent node (OR) a power-domains
+> + *    property in the device node to indicate pwrctrl requirement.
+>   */
+>  static bool pci_pwrctrl_is_required(struct device_node *np)
+>  {
+> @@ -165,6 +165,9 @@ static bool pci_pwrctrl_is_required(struct device_node *np)
+>  	if (of_pci_supply_present(np))
+>  		return true;
+>  
+> +	if (of_property_present(np, "power-domains"))
+> +		return true;
+> +
+>  	if (of_graph_is_present(np)) {
+>  		for_each_endpoint_of_node(np, endpoint) {
+>  			struct device_node *remote __free(device_node) =
+> 
+> -- 
+> 2.56.1
+> 
