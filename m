@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734024;
-	b=fqMnPcs5yhCnyaLIpQjdYVkRe2ZMa5I1uJh7kLIFP/+T3GTCPERoNUtQIOJqqisDplWR
-	 uPc5u9M+/St5yHKwszg1aOkeA3Cf2hTBqgwVdWYwDeqpOJPt4XdrRcPoikACJEKgsTn4j
-	 Ij6dvuWu/6950OFQu0eIZGuA2mbt22kYtwfPk8oOflRP8hMD+hYlehOMZeVCQfCUa9oss
-	 ZNFZRQNdjNPNgM2HD1Z1qF3hr66yx1Vik5YUAu1mC48q1qySD52BhLSHTA/Y+qVfFbXIy
-	 Lu8bb4kNzWIIVepfYOXsY28oVJw3vWGTCBJQHXnx1FtkBz6i85FBDwQEjO+NQ6wkvrQ==
+	t=1796734026;
+	b=GgMP+r7akpBd0sNluzs1Y9LS8T0Ob/iTkpydJPyzoAIyK7DRpe4LoL+k0q7Dx5XVJsIk
+	 ocnXapRYCmJRQJAUDiaomC40QtM2njyAdBPRromk1h13cKC4U8LQTiOol2+8iCZ31tFa9
+	 3GQvsC8TqrLRdnD41neJGxvObU8gOADpV6fdZ6bNckY5G8x0PzJul1OO8MsCVbsyeqSNu
+	 q1yHsKAvlr7/ifPcsEOybX5MkA0nyvzNQsjYNhGRSmPCIjqGh48NkgJz010fBr3o+bFCn
+	 0LOVjHq5fF8N56KKe614YqDZ8q2cSy5hDrN8ahGwRXQUgQ5CJnDJH1wWINFNZdUU4/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734024;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734026;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Q7BjsV7JkzxATdEmoIipnlj3LEyHpmJ/9nqQwbyKFQE=;
-	b=GejkopX+lijE4kWgawOFxREJ0p3UqXGRb0HwQLLFYdvtfQ7ZEYtWeOBQP9V1rm0nubpt
-	 NNTD36RbMZFCCXBPVeoUjUswWpsVSGwOoGewvwRmqlfHBdpyaoHnJvcJrLzQMCYZka1Fb
-	 XqbVBIrfjZ6QboOSfIcfKkTOBoDINGDj9hdNYsIHPJeS+3jXgibFVh95//ejzKNYJTFUP
-	 o7evoak+2poHNt9hOTdxQupYnGgDEo5w1ObEelzpY4mNe5RhDGbCRPuQAEArO6j3fgaNi
-	 F8atA2d5gijFueN65YqTQ91ivkzN90pweAjS8G5z9Z3JRRM5ELKw80b9xeP/pF/GNCg==
+	bh=UlYKoPTqMY3Huk7WIENY7IZPLGzJ6LIMHGIYsndh0/A=;
+	b=FH6VNmMv9yNteSxyKWogsoliRwElWJDtjQBnR0mGf4neioLpLROYkchbbPIyl9k/Cju9
+	 DRXulHxe+yHGd9hqLwwYBa9+Yb6hks+iSaR8zbeSTCGX2y55xsjrelNaLle2GsbYqrro9
+	 YOax2aG/0GnR0UJ6MehKUJKtqJvXrviZUyAEtk3rLc/zIpbz48P7el7Km5wZIPBZvZ2mZ
+	 TXF3EqD7SILtM+HVmEO/m259mWqUtdJhUQAlVk3M3Xx5SlgJYNIuar7h+cCAZnPz9LIzD
+	 hNXqcsTydgaz6dwjEnKBbP5xFcxvTn9pMs3tL/AijYa0ElMUd/luNrTpi3iQEsRfDzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PXGxgGo/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AT7MHARj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D2B606A69E;
-	Tue,  8 Dec 2026 12:47:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ABD5606A687;
+	Tue,  8 Dec 2026 12:47:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PXGxgGo/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 483ED1F00A20;
-	Tue,  8 Dec 2026 12:47:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AT7MHARj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E02731F00A10;
+	Tue,  8 Dec 2026 12:47:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796734024;
-	bh=Q7BjsV7JkzxATdEmoIipnlj3LEyHpmJ/9nqQwbyKFQE=;
+	s=k20260515; t=1796734026;
+	bh=UlYKoPTqMY3Huk7WIENY7IZPLGzJ6LIMHGIYsndh0/A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PXGxgGo/EcbNzCxVI05ijdSEuSkWnxeSQjHO510RLzW/yFct4LrJhPPTeS0tliwvS
-	 LDbf7IUk/bvoGYsZ2q9VRA6Mz0Akbn0/++rwbZSwF8+RT1Esb5n8L21xGK1KwoR4fM
-	 gRZD4/vVzVSy32X1ItCHHcG5uQ4D69PcPo3Dzr4YdWpybCQhgWTSaGjondlBAZIgRt
-	 0tnWBndI+YRwWi4DFxB0GMHBFTvlJy565wh7oxCuq9IX5JD+nWiABBFB52Flfvmlv9
-	 NVamt6ftllefYdYUDILzuGY0XT7Va5ISVLjZlSK0Nzz5EuKJ89PKAVzZpnTkxfcwUt
-	 z8jFMNxjdNUtw==
-Message-ID: <sashiko-outbox-256508@kernel.org>
+	b=AT7MHARjWJ6Fly9HmSbOizd2w4UP1XFM34Sk36EguJz+ohaYG+ciciR1whr9W1YNg
+	 mjsSnh/FhJ9ly56WVjHD7hSNXNZ7jDLldHa338tf8lG1tr/SgKoir+eEEGdnOGKfVl
+	 cHwLFe/h7HxmSupQ6SCu16tmcy4Z47twmQo/Gtt8PE/7eZNHZdIukpzZU+6yle10Wy
+	 CWpCAQOvXNMaHEhXppR9AEYPMmO/UGGVmt3WraY0B7al47XjACDurPfB9Mzs0RNSLA
+	 9mnhmzBg0XewOZThd81dPmI3/ZPEFU5KwO+xIkmIkreTheP7jxo4X0XG9CbBlGMX5b
+	 wSQygbcJeSYtA==
+Message-ID: <sashiko-outbox-256510@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 07/16] net: ipa: add support for IPA v2.x commands and
- table init
+Subject: Re: [PATCH 09/16] net: ipa: add support for IPA v2.x memory map
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261207-qcom-ipa2-support-v1-7-b8c03d7f69d2@mainlining.org>
+In-Reply-To: <20261207-qcom-ipa2-support-v1-9-b8c03d7f69d2@mainlining.org>
 References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
- <20261207-qcom-ipa2-support-v1-7-b8c03d7f69d2@mainlining.org>
+ <20261207-qcom-ipa2-support-v1-9-b8c03d7f69d2@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,335 +60,278 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 12:47:03 +0000
+Date: Tue, 08 Dec 2026 12:47:05 +0000
 
-Thank you for your contribution! Sashiko AI review found 13 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [High] net: ipa: build failure in ipa_table.c from undefined QMI
-  filter types
-- [High] net: ipa: DMA UAF of dl_flt_rule_virt on OOM in
-  ipa_table_install_filter_rules()
-- [High] net: ipa: missing command-channel lock in
-  ipa_table_install_filter_rules()
-- [Medium] net: ipa: ipa_table_install_filter_rules() returns 0 or 1 on
-  OOM
-- [Medium] net: ipa: DMA leak in ipa_table_install_filter_rules() on
-  route trans failure
-- [Medium] net: ipa: inconsistent IPA_OFFSET_MEQ32 layout in
-  ipa_flt_eq_meq32()
-- [Medium] net: ipa: ipa_ap_route_setup() swallows ipa_cmd_trans_alloc()
-  failure
-- [Medium] net: ipa: DMA UAF freeing old rules after void
-  ipa_trans_commit_wait()
-- [Medium] net: ipa: wrong count in ipa_table_exit() causes DMA free
-  size mismatch
-- [Low] net: ipa: empty commit message body omitting rationale for major
-  changes
-- [Low] net: ipa: ipa_ap_route_setup() strips __iomem qualifier in
-  iowrite32()
-- [Low] net: ipa: host-endian DMA writes in ipa_hdr_proc_ctx_setup()
-- [Low] net: ipa: ipa_ap_route_setup() strips __iomem qualifier via (u8
-  *) cast
+- [High] net: ipa: missing cache maintenance for IPA_V2_SYSTEM_WINDOW
+  mapping
+- [High] net: ipa: unsafe unreserved IOVA mapping for
+  IPA_V2_SYSTEM_WINDOW
+- [Medium] net: ipa: costly order-8 DMA32 allocation in ipa_mem_init()
+- [Medium] net: ipa: leak of system_window_page and IOMMU map on
+  ipa_mem_init() error
+- [Medium] net: ipa: leak of system_hdr_virt on err_dma_free path in
+  ipa_mem_config()
+- [Low] net: ipa: empty commit message body omits rationale for v2.x
+  memory map
+- [Low] net: ipa: asymmetric teardown in ipa_smem_exit() on IOMMU-less
+  IPA v2.x
+- [Low] net: ipa: relaxed modem offset alignment on v3.0+ in
+  ipa_mem_valid_one()
+- [Low] net: ipa: new IPA_MEM_V4/V6_FILTER_AP IDs rejected by
+  ipa_mem_id_valid()
 --
 
-commit b5f05384b6bb9fb052db77a7eeff8926518f91c7
+commit dd4043a17fdccfa02283c425697629eaaae628be
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-> net: ipa: add support for IPA v2.x commands and table init
+> net: ipa: add support for IPA v2.x memory map
 >
 > Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 > Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-> Co-developed-by: Vladimir Lypak <vladimir.lypak@gmail.com>
-> Signed-off-by: Vladimir Lypak <vladimir.lypak@gmail.com>
 > Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 
 [Severity: Low]
-The commit message has no body explaining the changes in this patch, includ=
-ing
-why ipa_cmd_pipeline_clear_wait() is changed from wait_for_completion() to a
-1000 ms wait_for_completion_timeout() for all IPA versions rather than only
-IPA v2.x.
+The commit message body is empty.  This patch introduces several
+hardware-specific changes for IPA v2.x, including the hardcoded 1 MiB IOMMU
+mapping at IPA_V2_SYSTEM_WINDOW (0xfd900000), the 2048-byte coherent system
+header table, byte-unit decoding of SHARED_MEM_SIZE, 4-byte region alignmen=
+t,
+32-bit DMA mask selection, IOMMU-less SMEM handling, and v2.x region
+differences (omitting hashed tables and non-v2.5 PROC_CTX regions, adding
+IPA_MEM_ZIP and IPA_MEM_V4/V6_FILTER_AP).  A changelog explaining the
+hardware requirements behind these changes would help reviewers evaluate
+them.
 
-> diff --git a/drivers/net/ipa/ipa_table.c b/drivers/net/ipa/ipa_table.c
-> index 8b40210268fbd..b2d17202f2139 100644
-> --- a/drivers/net/ipa/ipa_table.c
-> +++ b/drivers/net/ipa/ipa_table.c
+> diff --git a/drivers/net/ipa/ipa_mem.c b/drivers/net/ipa/ipa_mem.c
+> index 887e7d5a94b4c..c36e2da29940b 100644
+> --- a/drivers/net/ipa/ipa_mem.c
+> +++ b/drivers/net/ipa/ipa_mem.c
 
 [ ... ]
 
-> @@ -712,14 +742,663 @@ bool ipa_table_mem_valid(struct ipa *ipa, bool fil=
-ter)
-
-[ ... ]
-
-> +static void ipa_ap_route_setup(struct ipa *ipa)
-> +{
-> +	const struct ipa_mem *mem;
-> +
-> +	if (ipa->version > IPA_VERSION_2_6L)
-> +		return;
-> +	struct ipa_trans *trans;
-> +	u32 endpoint_id;
-> +	u32 first;
-> +	u32 count;
-> +	u32 offset;
-> +	u32 i;
+> @@ -235,13 +257,17 @@ static bool ipa_mem_valid_one(struct ipa *ipa, cons=
+t struct ipa_mem *mem)
+>  		return false;
+>  	}
+> =20
+> -	/* Other than modem memory, sizes must be a multiple of 8 */
+> -	size_multiple =3D mem_id =3D=3D IPA_MEM_MODEM ? 4 : 8;
+> +	/* Other than modem memory, sizes must be a multiple of 8 (or 4 on
+> +	 * IPA v2.x, whose table entries are 32 bits wide).
+> +	 */
+> +	size_multiple =3D mem_id =3D=3D IPA_MEM_MODEM ||
+> +			ipa->version <=3D IPA_VERSION_2_6L ? 4 : 8;
+>  	if (mem->size % size_multiple)
+>  		dev_err(dev, "region %u size not a multiple of %u bytes\n",
+>  			mem_id, size_multiple);
+> -	else if (mem->offset % 8)
+> -		dev_err(dev, "region %u offset not 8-byte aligned\n", mem_id);
+> +	else if (mem->offset % size_multiple)
+> +		dev_err(dev, "region %u offset not %u-byte aligned\n",
+> +			mem_id, size_multiple);
 
 [Severity: Low]
-This isn't a bug, but local variable declarations appear after an executable
-return statement here, which violates kernel C style.  The (u8 *) cast on
-ipa->reg_virt later in this function also drops the __iomem annotation.
+Does reusing size_multiple for mem->offset unintentionally relax
+IPA_MEM_MODEM offset alignment on IPA v3.0+ from 8 bytes to 4 bytes?
+
+Previously mem->offset was checked against 8 bytes unconditionally, while
+only IPA_MEM_MODEM size allowed a 4-byte multiple.  Using a separate offset
+alignment (4 on IPA v2.x, 8 on v3.0+) would preserve the 8-byte offset check
+on v3.0+.
 
 [ ... ]
 
-> +	trans =3D ipa_cmd_trans_alloc(ipa, 2);
-> +	if (!trans) {
-> +		dev_err(ipa->dev, "no transaction for AP route table\n");
-> +		return;
-> +	}
-
-[Severity: Medium]
-Should ipa_ap_route_setup() return an error instead of void when
-ipa_cmd_trans_alloc() fails?  As written, ipa_table_setup() returns 0 even
-though the AP route tables and ENDP_INIT_ROUTE were never programmed, leavi=
-ng
-AP uplink routing silently broken.
-
-[ ... ]
-
-> +	endpoint_id =3D ipa->name_map[IPA_ENDPOINT_AP_MODEM_TX]->endpoint_id;
-> +	offset =3D IPA_V2_ENDP_INIT_ROUTE_OFFSET + endpoint_id * sizeof(u32);
-> +	iowrite32(first, (u8 *)ipa->reg_virt + offset);
-> +}
-
-[Severity: Low]
-Why cast ipa->reg_virt to (u8 *) here?  That strips the __iomem qualifier a=
-nd
-triggers sparse address-space warnings; the other MMIO accesses in this file
-pass ipa->reg_virt + offset directly.
-
-[ ... ]
-
-> +static u8 *ipa_flt_eq_meq32(u8 *ptr,
-> +			    const struct ipa_ipfltr_mask_eq_32 *eq)
-> +{
-> +	*ptr++ =3D eq->offset;
-> +	put_unaligned_le32(eq->mask, ptr);
-> +	ptr +=3D sizeof(u32);
-> +	put_unaligned_le32(eq->value, ptr);
-> +	ptr +=3D sizeof(u32);
+> @@ -357,10 +387,32 @@ int ipa_mem_config(struct ipa *ipa)
+>  	virt =3D dma_alloc_coherent(dev, IPA_MEM_MAX, &addr, GFP_KERNEL);
+>  	if (!virt)
+>  		return -ENOMEM;
 > +
-> +	return ipa_rule_pad(ptr);
-> +}
-
-[Severity: High]
-Does this patch compile on its own with CONFIG_QCOM_IPA enabled?
-ipa_flt_eq_meq32(), ipa_flt_rule_write(), and ipa_table_install_filter_rule=
-s()
-dereference struct ipa_ipfltr_mask_eq_32, struct ipa_filter_spec, struct
-ipa_filter_rule, struct ipa_ipfltr_range_eq_16, struct ipa_ipfltr_mask_eq_1=
-28,
-and struct ipa_install_fltr_rule_req, and use IPA_QMI_MAX_FILTERS,
-IPA_QMI_IP_TYPE_V4, and IPA_QMI_IP_TYPE_V6.  None of those definitions exist
-yet at this commit; they are only added later in commit "net: ipa: add WAN
-filter rule handling", breaking git bisect across the intermediate commits.
-
-[ ... ]
-
-> +/* Match-all rule: a masked comparison with a zero mask matches anything=
- */
-> +static u8 *ipa_flt_rule_write_match_all(u8 *buf, u32 rt_index)
-> +{
-> +	u8 *ptr =3D buf;
-> +	u32 hdr;
+>  	ipa->zero_addr =3D addr;
+>  	ipa->zero_virt =3D virt;
+>  	ipa->zero_size =3D IPA_MEM_MAX;
+> =20
+> +	/* IPA v2.x also keeps a header table in system (DRAM) memory; the
+> +	 * IPA needs to know where it is.  Allocate it now so the address is
+> +	 * stable before it is programmed during setup.
+> +	 */
+> +	if (ipa->version <=3D IPA_VERSION_2_6L) {
+> +		size_t size =3D IPA_SYSTEM_HDR_SIZE;
 > +
-> +	hdr =3D 4;			/* one offset_meq_32 equation */
-> +	hdr |=3D (rt_index & 0x1f) << 21;
-> +	put_unaligned_le32(hdr, ptr);
-> +	ptr +=3D sizeof(u32);
-> +
-> +	*ptr++ =3D 16;			/* offset (zero mask matches any) */
-> +	ptr =3D ipa_rule_pad(ptr);
-> +	put_unaligned_le32(0, ptr);	/* mask */
-> +	ptr +=3D sizeof(u32);
-> +	put_unaligned_le32(0, ptr);	/* value */
-> +	ptr +=3D sizeof(u32);
-> +
-> +	return ptr;
-> +}
-
-[Severity: Medium]
-Which binary layout does IPA v2.x hardware expect for the IPA_OFFSET_MEQ32_0
-equation?  ipa_flt_rule_write_match_all(), ipa_rt_rule_write_match_all(), a=
-nd
-ipa_table_init() pad immediately after the 1-byte offset so mask and value
-sit at +4 and +8, whereas ipa_flt_eq_meq32() writes mask and value unaligned
-at +1 and +5 and pads only at the end.
-
-If hardware expects the word-aligned layout, real modem filter rules with
-non-zero masks encoded by ipa_flt_eq_meq32() will have mask and value shift=
-ed
-by 3 bytes and will be misparsed.  Also, ipa_table_init() writes only a sin=
-gle
-byte (((u8 *)filter_rule_virt)[16] =3D 0) for the 32-bit rule terminator,
-relying implicitly on dma_alloc_coherent() zeroing.
-
-[ ... ]
-
-> +	ctx =3D ipa->proc_ctx_virt;
-> +	ctx[0] =3D 1 | (1 << 8) | (IPA_QMAP_HDR_LEN << 16);	/* HDR_ADD */
-> +	ctx[1] =3D (u32)ipa->hdr_table_addr;
-> +	ctx[2] =3D 0;						/* END */
-
-[Severity: Low]
-Should ctx be __le32 * and use cpu_to_le32() here?  Writing host-endian u32
-values into coherent DMA memory read by little-endian IPA hardware will bre=
-ak
-QMAP header insertion on big-endian kernels.
-
-[ ... ]
-
-> +	for (i =3D 0; i < 2; i++) {
-> +		size_t size;
-> +
-> +		if (!count[i])
-> +			continue;
-> +		size =3D (count[i] + 1) * IPA_V2_FLT_RULE_MAX_SIZE +
-> +		       sizeof(u32);
-> +		ipa->modem_flt_rule_virt[i] =3D
-> +			dma_alloc_coherent(ipa->dev, size,
-> +					   &ipa->modem_flt_rule_addr[i],
-> +					   GFP_KERNEL);
-> +		if (!ipa->modem_flt_rule_virt[i]) {
-> +			ipa->modem_flt_rule_virt[i] =3D old_virt[i];
-> +			ipa->modem_flt_rule_addr[i] =3D old_addr[i];
-> +			ipa->modem_flt_rule_size[i] =3D old_size[i];
-> +			goto err_free;
+> +		virt =3D dma_alloc_coherent(dev, size, &addr, GFP_KERNEL);
+> +		if (!virt) {
+> +			dma_free_coherent(dev, ipa->zero_size, ipa->zero_virt,
+> +					  ipa->zero_addr);
+> +			ipa->zero_size =3D 0;
+> +			return -ENOMEM;
 > +		}
-> +		ipa->modem_flt_rule_size[i] =3D size;
-> +		memset(ipa->modem_flt_rule_virt[i], 0, size);
-> +	}
-
-[Severity: Medium]
-Does ipa_table_install_filter_rules() return 0 or 1 instead of -ENOMEM when
-dma_alloc_coherent() fails here, or on the subsequent dl_flt_rule_virt and
-pipe5_base allocations?  None of those three error paths assign ret =3D -EN=
-OMEM
-before jumping to err_free, so the function returns the stale non-negative
-value from pm_runtime_get_sync() and hides the allocation failure from call=
-ers.
-
-> +	dl_old_virt =3D ipa->dl_flt_rule_virt;
-> +	dl_old_addr =3D ipa->dl_flt_rule_addr;
-> +	dl_old_size =3D ipa->dl_flt_rule_size;
-
-[Severity: High]
-Can an allocation failure in the modem_flt_rule_virt loop above cause a DMA
-use-after-free of ipa->dl_flt_rule_virt?
-
-Because dl_old_virt is initialized to NULL and not saved from
-ipa->dl_flt_rule_virt until here, jumping to err_free from the
-modem_flt_rule_virt loop leaves dl_old_virt as NULL.  When
-ipa->dl_flt_rule_virt already holds a live rule buffer, the check
-(ipa->dl_flt_rule_virt !=3D dl_old_virt) at err_free evaluates true and fre=
-es
-the active DMA buffer while the IPA IPv4 and IPv6 filter tables in SRAM sti=
-ll
-point to its DMA address.
-
-[ ... ]
-
-> +	trans =3D ipa_cmd_trans_alloc(ipa, 8);
-> +	if (!trans) {
-> +		dev_err(ipa->dev, "no transaction for filter table update\n");
-> +		ret =3D -EBUSY;
-> +		goto err_free;
-> +	}
-
-[Severity: High]
-What serializes ipa_table_install_filter_rules() against other runtime users
-of the AP command TX channel?
-
-When a modem crash or shutdown triggers the remoteproc SSR notifier while a
-QMI INSTALL_FILTER_RULE request is running on the QMI server workqueue, both
-paths allocate transactions on IPA_ENDPOINT_AP_COMMAND_TX without a lock:
-
-CPU0 (QMI server wq)              CPU1 (remoteproc SSR notifier)
-ipa_table_install_filter_rules()  ipa_modem_crashed()
-  ipa_cmd_trans_alloc()             ipa_table_reset()
-    ipa_channel_trans_alloc()         ipa_channel_trans_alloc()
-      read trans_info->free_id          read same trans_info->free_id
-      memset(trans, 0, ...)             memset(trans, 0, ...)  <-- corrupts
-
-Because ipa_channel_trans_alloc(), ipa_trans_pool_alloc_common(), and
-ipa_cmd_payload_alloc() update trans_info->free_id, sg_pool.free, and
-cmd_pool.free without locking, concurrent callers can overwrite an active
-struct ipa_trans and hand out overlapping SGLs and DMA command payloads.
-Adding a mutex to serialize runtime command-channel users and table updates
-would prevent this.
-
-[ ... ]
-
-> +	ipa_trans_commit_wait(trans);
-
-[Severity: Medium]
-Can freeing old_virt[i] and dl_old_virt after ipa_trans_commit_wait() cause=
- a
-DMA use-after-free?
-
-ipa_trans_commit_wait() returns void and only logs an error if its 100 ms w=
-ait
-times out, which also happens if bam_trans_commit() returns early on a
-descriptor preparation or submission failure.  When that occurs, the hardwa=
-re
-SRAM filter tables still point to old_addr[i] and dl_old_addr, but this
-function still calls dma_free_coherent() on the old buffers.
-
-[ ... ]
-
-> +		trans =3D ipa_cmd_trans_alloc(ipa, 2 * n);
-> +		if (!trans) {
-> +			dev_err(ipa->dev,
-> +				"no transaction for route table update\n");
-> +			ret =3D -EBUSY;
-> +			goto out_power_put;
-> +		}
-
-[Severity: Medium]
-Does jumping directly to out_power_put here leak old_virt[] and dl_old_virt?
-By this point struct ipa has already been updated to point to the new buffe=
-rs
-and the filter table update has been committed, so skipping the
-dma_free_coherent() cleanup below permanently leaks the replaced DMA buffer=
-s.
-
-[ ... ]
-
-> @@ -766,8 +1583,88 @@ void ipa_table_exit(struct ipa *ipa)
->  	u32 count =3D max_t(u32, 1 + ipa->filter_count, ipa->route_count);
->  	struct device *dev =3D ipa->dev;
->  	size_t size;
-> +	u32 i;
 > +
-> +	size =3D IPA_ZERO_RULE_SIZE(ipa->version) +
-> +	       (1 + count) * IPA_TABLE_ENTRY_SIZE(ipa->version);
+> +		memset(virt, 0, size);
+> +		ipa->system_hdr_addr =3D addr;
+> +		ipa->system_hdr_virt =3D virt;
+> +		ipa->system_hdr_size =3D size;
+> +	}
 
 [Severity: Medium]
-Does ipa_table_exit() pass the wrong size to dma_free_coherent() for
-ipa->table_virt on IPA v2.5 and v2.6L?
+Does the err_dma_free path in ipa_mem_config() leak ipa->system_hdr_virt?
 
-ipa_table_init() computes count =3D max_t(u32, ipa->filter_count,
-ipa->route_count), so (1 + count) already includes the filter bitmap slot.
-ipa_table_exit() uses max_t(u32, 1 + ipa->filter_count, ipa->route_count)
-before adding 1 again, double-counting the bitmap slot whenever
-filter_count >=3D route_count.  With the IPA v2.5 and v2.6L memory maps in
-commit "net: ipa: add hw config describing IPA v2.x hardware"
-(filter_count =3D 21, route_count =3D 15), ipa_table_init() allocates 92 by=
-tes
-while ipa_table_exit() frees 96 bytes, triggering CONFIG_DMA_API_DEBUG
-warnings.  Using max_t(u32, ipa->filter_count, ipa->route_count) here (or
-storing ipa->table_size) would keep them in sync.
+If IPA_MEM_UC_EVENT_RING fails the 1024-byte alignment check later in
+ipa_mem_config(), err_dma_free only frees ipa->zero_virt, and ipa_config()
+does not call ipa_mem_deconfig() when ipa_mem_config() returns an error.
+Calling ipa_mem_deconfig(ipa) at err_dma_free would free both buffers and
+clear their fields.
+
+[ ... ]
+
+> @@ -571,8 +631,14 @@ static int ipa_smem_init(struct ipa *ipa, size_t siz=
+e)
+> =20
+>  	domain =3D iommu_get_domain_for_dev(dev);
+>  	if (!domain) {
+> -		dev_err(dev, "no IOMMU domain found for SMEM\n");
+> -		return -EINVAL;
+> +		/* IPA v2.x has no IOMMU: access SMEM by physical address */
+> +		if (ipa->version > IPA_VERSION_2_6L) {
+> +			dev_err(dev, "no IOMMU domain found for SMEM\n");
+> +			return -EINVAL;
+> +		}
+> +		ipa->smem_iova =3D qcom_smem_virt_to_phys(virt);
+> +		ipa->smem_size =3D size;
+> +		return 0;
+>  	}
+
+[Severity: Low]
+Should ipa_smem_exit() also handle a NULL IOMMU domain on IPA v2.x?
+
+When ipa_smem_init() succeeds without an IOMMU domain, ipa_smem_exit() still
+logs dev_err(dev, "couldn't get IPA IOMMU domain for SMEM\n") on teardown,
+and unlike ipa_imem_exit() it does not return early when !ipa->smem_size.
+Also, ipa->smem_iova is not read anywhere outside ipa_smem_exit().
+
+[ ... ]
+
+> @@ -637,12 +703,43 @@ int ipa_mem_init(struct ipa *ipa, struct platform_d=
+evice *pdev,
+>  	if (!ipa_table_mem_valid(ipa, true))
+>  		return -EINVAL;
+> =20
+> -	ret =3D dma_set_mask_and_coherent(dev, DMA_BIT_MASK(64));
+> +	ret =3D dma_set_mask_and_coherent(dev, IPA_IS_64BIT(ipa->version) ?
+> +					 DMA_BIT_MASK(64) : DMA_BIT_MASK(32));
+>  	if (ret) {
+>  		dev_err(dev, "error %d setting DMA mask\n", ret);
+>  		return ret;
+>  	}
+> =20
+> +	/* IPA v2.x keeps its system route/filter/header tables in DRAM at
+> +	 * a fixed, firmware-reserved address range.  The hardware walks
+> +	 * them during setup and at run time, so the range must be mapped
+> +	 * even though the driver does not own its contents.  Map a zeroed
+> +	 * window covering it.
+> +	 */
+> +	if (ipa->version <=3D IPA_VERSION_2_6L) {
+> +		struct iommu_domain *domain =3D iommu_get_domain_for_dev(dev);
+> +		struct page *page;
+> +
+> +		if (domain) {
+> +			size_t size =3D SZ_1M;
+> +			phys_addr_t phys;
+> +
+> +			page =3D alloc_pages(GFP_KERNEL | __GFP_ZERO |
+> +					   __GFP_DMA32, get_order(size));
+> +			if (!page)
+> +				return -ENOMEM;
+
+[Severity: Medium]
+Does alloc_pages() need a 1 MiB physically contiguous ZONE_DMA32 allocation
+here?
+
+On 4 KiB pages, get_order(SZ_1M) is order 8, well above
+PAGE_ALLOC_COSTLY_ORDER, which can stall in direct compaction or fail with
+-ENOMEM on fragmented systems.  Because this path only runs behind an IOMMU
+domain, neither physical contiguity nor __GFP_DMA32 is needed; mapping
+non-contiguous order-0 pages would avoid high-order allocation failures.
+
+> +
+> +			phys =3D page_to_phys(page);
+> +			if (iommu_map(domain, IPA_V2_SYSTEM_WINDOW, phys, size,
+> +				      IOMMU_READ | IOMMU_WRITE, GFP_KERNEL)) {
+> +				__free_pages(page, get_order(size));
+> +				return -ENOMEM;
+> +			}
+
+[Severity: High]
+Are CPU caches missing maintenance before IPA hardware accesses the
+IPA_V2_SYSTEM_WINDOW pages?
+
+alloc_pages(..., __GFP_ZERO) zeroes the 1 MiB buffer through the CPU's
+cacheable linear mapping, and iommu_map() maps it without IOMMU_CACHE or any
+cache clean/invalidate.  On non-coherent IPA v2.x platforms behind an SMMU
+(such as SDM630), the hardware can read stale pre-allocation DRAM instead of
+zeroes and later dirty cache evictions can overwrite hardware writes into
+the window.
+
+[Severity: High]
+Can mapping the unreserved IOVA IPA_V2_SYSTEM_WINDOW directly into the
+device's DMA IOMMU domain collide with DMA-API allocations?
+
+With a 32-bit DMA mask, iommu_dma_alloc_iova() allocates IOVAs top-down from
+0xffffffff without knowing that [0xfd900000, 0xfda00000) is in use, so norm=
+al
+DMA mappings can overlap it and fail with -EEXIST or unmap the window.  Als=
+o,
+if the device is on an IOMMU_DOMAIN_IDENTITY domain (such as with
+iommu.passthrough=3D1), iommu_map() hits WARN_ON_ONCE and returns -EINVAL,
+which this check masks as -ENOMEM.  Finally, hardcoding IPA_V2_SYSTEM_WINDOW
+to 0xfd900000 for all IPA v2.x versions is SoC-specific rather than coming
+from reserved-memory or per-SoC data.
+
+> +
+> +			ipa->system_window_page =3D page;
+> +		}
+> +	}
+> +
+>  	res =3D platform_get_resource_byname(pdev, IORESOURCE_MEM, "ipa-shared"=
+);
+>  	if (!res) {
+>  		dev_err(dev,
+
+[Severity: Medium]
+Does ipa_mem_init() leak ipa->system_window_page and its IOMMU mapping on
+later error paths?
+
+If platform_get_resource_byname(), memremap(), of_address_to_resource(),
+ipa_imem_init(), or ipa_smem_init() fails (for example, -EPROBE_DEFER from
+SMEM), ipa_mem_init() returns without unmapping IPA_V2_SYSTEM_WINDOW or
+freeing ipa->system_window_page, and ipa_probe() does not call
+ipa_mem_exit() on error.  The stale IOMMU mapping at IPA_V2_SYSTEM_WINDOW
+also causes any subsequent probe retry to fail in iommu_map().
+
+> diff --git a/drivers/net/ipa/ipa_mem.h b/drivers/net/ipa/ipa_mem.h
+> index b25babade787e..b2e78d8b6ab03 100644
+> --- a/drivers/net/ipa/ipa_mem.h
+> +++ b/drivers/net/ipa/ipa_mem.h
+> @@ -45,14 +45,22 @@ struct ipa_mem_data;
+
+[ ... ]
+
+>  	IPA_MEM_V4_FILTER_HASHED,	/* 2 canaries */
+>  	IPA_MEM_V4_FILTER,		/* 2 canaries */
+> +	IPA_MEM_V4_FILTER_AP,		/* 2 canaries (IPA v2.0) */
+>  	IPA_MEM_V6_FILTER_HASHED,	/* 2 canaries */
+>  	IPA_MEM_V6_FILTER,		/* 2 canaries */
+> +	IPA_MEM_V6_FILTER_AP,		/* 0 canaries (IPA v2.0) */
+
+[Severity: Low]
+Should IPA_MEM_V4_FILTER_AP and IPA_MEM_V6_FILTER_AP be handled in
+ipa_mem_id_valid() or dropped?
+
+Neither ID has a case in ipa_mem_id_valid(), so any configuration using them
+is rejected with -EINVAL in ipa_mem_valid_one().  They are also unused in
+this series and appear to overlap with the existing IPA_MEM_AP_V4_FILTER and
+IPA_MEM_AP_V6_FILTER IDs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-qcom-ipa2-=
-support-v1-0-b8c03d7f69d2@mainlining.org?part=3D7
+support-v1-0-b8c03d7f69d2@mainlining.org?part=3D9
