@@ -1,113 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737576;
-	b=vDNTMySmGoCGEOIPJkKHoTOLEfxsBJG7nSXWOY38BRlIoQA9X+9d8ZmF4oo1cpOPrKFV
-	 qTVk01Tv/uYfXnvDZXVHff1etE3LoaIEC7pkd8qOh8vz13ZCTmhqU/dHt0iOHJSE7f/ai
-	 wUtGKw71HkJmQIBEfxRM7zm3FJa/d8H44RZzU8NMvou/SIRwQceO4moT3vnpyM7AqV9Kv
-	 IQS7sAQ9TQJu0IICXxaFXUoGmkeB7Q6NRjVZNKP6SSGDesXpEf7pETjo8mDD3ZOlLVQAu
-	 mffuUTa7u2dCbY9symxGffQQGoM8mnWx0sX+8BEsoEpbruVdnJoLjmSEAndJv0qYihw==
+	t=1796737775;
+	b=X+PAJuHbcmjF8IzvTOqbVlIPZd10UTOoPQ6ydumflVTqIAkZmYj5eicx+Gc1/Hptg7Z/
+	 09GZ8dAdF/OXKJ6hv/W43T7cK+YKEfdTicS6s07NtArFEV20+usAqIyhp+rlluT42FxuQ
+	 XUR3H/q4MA+SeZJC1LLoBqHVs1bw42uJ4PsygXBWyquqKp9k5tPiY560jv1y/GMn0T6gH
+	 hAOgkqqAWROxyPzgF4is3nvpWpviw8JcAQuwzd39nrjQ10nQtir/niResSYIBZZFKis9K
+	 1EKFj6DB4SrgzTYsPikyMoFVI9JDhWnWg7oE/DLP/P387ox672eGLeyWy0YnMsQgx7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737576;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=YM15UszL2+9b/t3gSGAoVT+BEuiTywFDzNrvpNnXEW0=;
-	b=JZ80M6bd4pzMdBLalXlxlySvMqO9AzQmEPsFl2bWLJZ7EyfhooAOUqu9CLeDVnMUwH2p
-	 KA3PoidUOL8d9cVE9tX4tK3ri7DkHSXUFilWpABTWBmWZfRCZvkNhYLCiWnAfca5xAym3
-	 rt//GjV3YDsTCeKkOSgjPLfuYvXcc1jtyJjwQ6BEfk/Wggsa2TC/ECCWbuQ72hzcq124C
-	 KdMBfhjCiZTH3xYzDoHjXKTZtcxLZHq8fiRaNNfjVDljWd/+lOmdhLRmOp9heIz4O8cHE
-	 PqqCYwb8ZzF85LHhryiweyLPJxklngQtYCdZvEJLflDj2jHNbqxmNb85/+QOxZfXITw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737775;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ATvdhOe75J1Z59hc0shW5J7FcUAwr11WOQHMNTo55Gc=;
+	b=K+Gln+S2FYvltc3d+ZilhCeuD7xscdG4gTvjhD8iVLMzn5lfMDHWebLGq3Qxn6vq+4en
+	 fMqfDupn7gpOewdzoRyuu5XIvv0P6sSBhh9wh7sgoJwCPyRRykMQZU0p/Id2bqW3YZ5I5
+	 38aIsnD9seG0FPLzN5YNcztg4/706hW6OuCIiHJb3Z3iPagQqGjnwIFZXJ1Ck/KQhsTqY
+	 E+fy2ZIykrZ+gM2HH1Xsbkr528DDhjRjNsQBxKYrTWu3p8TCc/jKcRQ6Fu5XwEubWqc7B
+	 qVBWyJprup32XmiQ7rJpJTJPl7A7FBJxhlYheHfYV9UVZbx8O/fala/cIcazhqqW1JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gmmFxDuG;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GS23YqHt;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YqSp/wtt";
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E22D606A336
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 13:46:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E22D606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB6E606A330
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 13:49:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EB6E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gmmFxDuG;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GS23YqHt
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8DBnsb228968
-	for <devicetree@vger.kernel.org>; Tue, 8 Dec 2026 13:46:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	YM15UszL2+9b/t3gSGAoVT+BEuiTywFDzNrvpNnXEW0=; b=gmmFxDuGN/G965EL
-	BI8GUeNpLzhEq6k9cN5IJ5qHuYYY8VOExtwI9E/h/8NkM6SzAe0VzDGY4wp0WaA0
-	8Ve7kgoAgr2SwmlFZIF7ahztTQXgl2oq6zm93tHgq9kuRy/f7icjESfGG5uaA/BZ
-	6yYTkkkst5RfTEfJE5lqibGrPUStU9gabFuCJD813W1yxd4FIfpaLGokrIQ52bR7
-	/r4k0XQLdyHHDcOvyvEhjMuwGWkQgQLMD59azmM1JvwumGTOB9m9dmwOP53ao3si
-	2C9kTtf16TxGHUELOXfDXNR1mT4KMxHKsVGd3eG6XEINMpQbTJb+ptjZSCoK5SH9
-	4RUwcQ==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je2j3btvw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 13:46:14 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f09a37f41dso43877155ad.3
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 05:46:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YqSp/wtt
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso40883475e9.1
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 05:49:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796737574; x=1797342374; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YM15UszL2+9b/t3gSGAoVT+BEuiTywFDzNrvpNnXEW0=;
-        b=GS23YqHtsFhUHjgTNnDnfmxd/yPm4kVSSmyqvp4WoCCCpdy+8z5uXbuPJ0E/BvkbNm
-         XPI5NG8r6R2oQFCadSjlO+bWvzOcWXKsBve87GciVmrmB2MR0g+L6DY19XptKWeswv3t
-         Amgw/aZibipbOQ3PlnkvNsk46G7SyGkwNYde9CfeUY7Z+8z0HKamefMwslnzJxf/Fo5r
-         6xAwo5kOB6MilX2L9WXb77/u1PEG1B8uPTYLA9oVJCYoHxL/YLeL2nuUqhbBrWVq+j4C
-         wPLm/iLDOcASZOam0MqJEka99l1jxYXbGDdRLTT5B5WIKo2pKUDoSdyM7PdGJttdfFaF
-         fEdw==
+        d=gmail.com; s=20260707; t=1796737772; x=1797342572; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ATvdhOe75J1Z59hc0shW5J7FcUAwr11WOQHMNTo55Gc=;
+        b=YqSp/wttZtwZ8L12k/3tsmGAsfUwCDbZWqUuCnfn9U/A/i4uKRvdcyUbq6Owz0J7y1
+         LvTcPaiWk6xPSaLyypfiPHF8iUNTRanhDKWN9fjCs1ASRnkqqXa/WlC7vpELFixrRB+L
+         ZVEs6yxRU+tnXmOFS+Y1KWzLOmjFwnbq8kklRebUjlkan/nkY/nhuWQHbdQ2gmGbK/4U
+         nDGVq2QKmkWD9Aarwhn1vIcbiVLdNnkxJwupyPkrOadRrxPDf4rP4MB3dpPFYu296q8y
+         rP4v4ng/d2Kcuemb7WQvE0Vt05QFTyuZl9JijOkatmz5YQILNMpOVat4AlHagwDjW4Tp
+         DNOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796737574; x=1797342374;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YM15UszL2+9b/t3gSGAoVT+BEuiTywFDzNrvpNnXEW0=;
-        b=RMIGHg76o5vDGSARp7PB/uD/FyPv/HZ2KVoL+JkrglSod7GQI2Mp4VTIXcVo372LCA
-         BxjnABC2Xr4DrhJTrRTGU+dox8a7xn40imu4oWB043+x/iZEuc97Wemz2u+HVLrep4FM
-         Fgg2NZ+KsGar6rgAxjrIJ1SBjz/9XOEXNKOFGE/SPzwGgbUMJZCdspIONbzgMJDgykl9
-         uA24JK/MbsixDDflKt7Fv5K1AAo0QskAwuvLFKcEwd7KtbhI9kSJvtPqjjovKOmsEWJb
-         egnb3Sje6wdE/oEcStKFirnBJYMw3fkkmEgh5ehUjIaO/knvLyuD8WJemUq0BiroPxB5
-         9tjA==
-X-Forwarded-Encrypted: i=1; AL+hErG6zFXlEZLiPcKBVGE0AJ7zudUIhLPh+EYa0dht7j96qni/wnJjd88ZLeeApVTnfoAWVLxfqc0ytn7J@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUdJt7Cd5Oot0GJa9rwYUnljZ5yyQDsa9+eHHHVCnKPLM0u9fa
-	z0pK8t9ymjcgRv7OM9Hr8J6t5avvIxIHZ54x2ChGY6S3r7RWwEGM/fFWieYxfcwGZpQuLIqMuy2
-	cUUXC+kz4DWJuFF6LtHfEV19blfDJuB7DWAZTVg5Pn5QNl7H32BQVyQZOLxoE1hLP
-X-Gm-Gg: AZFdTZcbjxL6QdSujYbHpMmiuI7Mktqds33KDI923hrtFt3yp5WBlqamvLiDvaEhvjD
-	VKnmmzqj6YX/eaVYML9+fVROHQ4lTiKf/R8Nzo1Sd7hPNZ5wx0mLCIYQzE1kRYmVUnDNNwEXSuX
-	w/28ZdvWNKiz6q7npJvuSh3jgj6eyQIkeKoQtPsJoHo7AvIEARZbOcSf2zRBf6UqRFTIshaYGgr
-	mh1fep3nN82/A/YhdFvHHL4K0/E4DJYKEug9FrBaJ7KMRQYMoBJOdWpDsqOoz8wdfjTHYwl1Jg2
-	e9012KrPJoNvCq4qbV/8D4rAhzJ61vcw125pSAqPLp/zJmEKNJwKwqp7vilVPtm5IlI51M0AOVc
-	4NTAk12ZIM1VSFZjas/Jn221Q33nq7DeqTcG6wzaP2xKDwYVyATHgIUVlxILxc8frP3Sb4xBWXu
-	eyfmO4Zuo=
-X-Received: by 2002:a17:90b:3d88:b0:3b4:1c0c:6863 with SMTP id 98e67ed59e1d1-3b5e046a36cmr12298820a91.0.1796737573737;
-        Tue, 08 Dec 2026 05:46:13 -0800 (PST)
-X-Received: by 2002:a17:90b:3d88:b0:3b4:1c0c:6863 with SMTP id 98e67ed59e1d1-3b5e046a36cmr12298786a91.0.1796737573046;
-        Tue, 08 Dec 2026 05:46:13 -0800 (PST)
-Received: from hu-msarkar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd406afsm4692217a91.12.2026.12.08.05.46.08
+        d=1e100.net; s=20260707; t=1796737772; x=1797342572;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ATvdhOe75J1Z59hc0shW5J7FcUAwr11WOQHMNTo55Gc=;
+        b=EoED5mVW1bUIjMywzKyPG+Xvbx4Kqt4bqaLEbhAtImq50qg+zZSO0IdqtsUHxJJZ0m
+         KAbOkptIpFZupRgEh84OX7uSy1S9fPTiJ8NxPl2T8eMXlcJIXMupDmKYl4u9j3HIIXvt
+         /nEVvhKX470p/et4tjDCxoRAe9K6fb8bNhkKvD7518hH9Nc/Fw/cRbip+rQFULANKk9c
+         biZBIb9WV+YHjmOdnV7KKtq8eGZZ0g3/vGhkUkRBWMrNf4Kaq5IiXghXOWZbalHqG6hf
+         nDfms82xM144z1CLXQWDOFjuSPvun4Dboq2V9kwXCj/jPUHL3Yobecs1tfnIRs7mRpgq
+         o1pQ==
+X-Forwarded-Encrypted: i=1; AL+hErGOyCO+xPMQcy7fn6/2FztVCJbKVhmUHVKNlO9mZXn8LI9dFKXRtzgSjvIEUxWYx7wgsKJIrIzF4K6r@vger.kernel.org
+X-Gm-Message-State: APuU4Z8okvxc/iA1Ei+EgEdtfAc4krqPmhychWedW7xq5axpRSipTW8n
+	YbVy2bfjBzWEDKly7M76Rl20H9ctvERjoeCV+1mOG+8UPNAaola+bHDl
+X-Gm-Gg: AZFdTZdcA1nLaOx9b88mIu0fltaaesGqzkd9BXq9CXWXhQABsm1KE7dfIQ7Enpe6vsD
+	fbxcGd6lGCynWL2HNt7jt0eYoRcDgnhzGEs9CEvQI5zvahk0LjcvmzB1FhH0B7koPJqslqyNL7w
+	QYm0IAaHUvedIIKBNtf+ENzNlBwML5Ocb5LD6G4GDCjHwTAwtcG1eJumRMgyp0z0h1D/Qd8MUOD
+	UTmnboyWJWTAt4100GLHdof59O9IVmckYXSkA8h8a08GjGourjS0ZBQFX8dHqfab5thhCNJE4cK
+	albihmQ5gKHwg0vy9jN6cTe5HbYaJ1KvpSgcycgUFg/vfxzfJfJEFmmN+bdSFuXAkL/6U4VJ6Px
+	3vrYdHSisqYm8ujt80OS4tOxpZk52tb7dQbVtU5RVkZgn6saQHbYNeCmOtoLku9bGziZf0S2/pK
+	DRyJ1UBWTqwdKPTqNy4OSxN7K2M+J8jGcE01xFIEOPMBGGDcNDUIGJq825DnHzcqJ+nZYlkxV45
+	SHSDl6TJXLfaBQg5d+Mpa4sytD6RLc6B5MQD0qLjOlFSrJexMRYSz/eYnkXzw6a+5CkqWzGnWRH
+	lrAF5fvdDAm/YYzIdtzITcIX42wvNKseogHb3mBEXwP8J88GWEHDyXklf5PS/4cL5GxaNYcRqK1
+	6ATAPbYZIbKugCQZECqBMilzwPgUxFFMnREc1RQ4=
+X-Received: by 2002:a05:600c:8b64:b0:4a3:5991:718 with SMTP id 5b1f17b1804b1-4bbeb89563bmr279493455e9.16.1796737772153;
+        Tue, 08 Dec 2026 05:49:32 -0800 (PST)
+Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc078c209asm65540335e9.1.2026.12.08.05.49.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:46:12 -0800 (PST)
-From: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
-Date: Tue, 08 Dec 2026 19:15:56 +0530
-Subject: [PATCH v3 2/2] arm64: dts: qcom: nord: Enable PCIe controllers for
- GearVM variant
+        Tue, 08 Dec 2026 05:49:31 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	llvm@lists.linux.dev
+Subject: [PATCH net-next v24 00/15] net: pcs: Introduce support for fwnode PCS
+Date: Tue,  8 Dec 2026 14:48:54 +0100
+Message-ID: <20261208134922.236684-1-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -117,211 +123,397 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-nord-pcie-fw-dt-v3-2-b77d42b85550@oss.qualcomm.com>
-References: <20261208-nord-pcie-fw-dt-v3-0-b77d42b85550@oss.qualcomm.com>
-In-Reply-To: <20261208-nord-pcie-fw-dt-v3-0-b77d42b85550@oss.qualcomm.com>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-        Bjorn Helgaas <bhelgaas@google.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: linux-pci@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org,
-        Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>,
-        Rama Krishna <rama.krishna@oss.qualcomm.com>,
-        Nitesh Gupta <nitesh.gupta@oss.qualcomm.com>,
-        Ayiluri Naga Rashmi <ayiluri.rashmi@oss.qualcomm.com>,
-        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-        Shazad Hussain <shazad.hussain@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796737557; l=4633;
- i=mrinmay.sarkar@oss.qualcomm.com; s=20250423; h=from:subject:message-id;
- bh=nYRP/A/etQJAGAZHNDAVxaXETVt5uupRqZRPBYk/+gE=;
- b=HVlon4Phx7Kx8StEduVqN9kXteVrXVQ/7FPAONg5eBDu4bbsuNUd30vS4XiSIF8sEqw5Ro6SN
- fpPOw5BdukCAqQJU2DvdgeL9plL7ZttHAdY3FOSR5EzB185IHcn4vgk
-X-Developer-Key: i=mrinmay.sarkar@oss.qualcomm.com; a=ed25519;
- pk=5D8s0BEkJAotPyAnJ6/qmJBFhCjti/zUi2OMYoferv4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0NyBTYWx0ZWRfX/dZwy1a+Zj4i
- Pyiv0fk4+RyGsjycBWi3Ndw5v8pgnlYgt7L9QfuHXQXoabFyEVMV7EisxhCDZQg2MQXLZhxHnW2
- m8MtYhRGpXBcpVPRo4Y5dRnGJcHSCSb2ZihMcFPDUInjKhbDHtNin3yA7SsmyRwNJTCnZJ98NSp
- owjExvVhZ1+lSjNcwYZBYRs7SZR6Grx42aor59suVzQniMBu1DLAbP5zoMcQ7KHmEN63V3yXI6l
- q4MLxrn+oh17l/Bi18grrUAKpVLLeiwY7v7TKdiy0Bcf0WRsgXnHeFq/MkIQpawpmPYHASc5NZ9
- BD4yo4Vczh4gIe17Z2QQ28WdC8OxMMUWALSpPlGpkMXTVazbPsaOx7LDgEgP8WBMBgvUFoWVPg2
- Rs/tTmixWinU3jSYaCbyPvVb5k7VdmeJaimSSZU2Q+rRf6+wUAFWU3KOLoOwxZON6WSS2BIri9t
- EuN3Uzrh5nuFB0nF/cw==
-X-Authority-Analysis: v=2.4 cv=JdspPkKV c=1 sm=1 tr=0 ts=6b180a26 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=Wd-8EyyIrDQTUaMwSw8A:9 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-ORIG-GUID: 6RLYwEuAvsidD01NoL9RcqQfhW53kIt7
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0NyBTYWx0ZWRfX2p6lEDeykDTp
- ODEPjdaaEiGxK3f1qe44S0ES+TkPcutd6g0xoalGa+dLGTrvNGcZTQ1qMoXvSSH4Y+a+jhnEOF4
- a5pN0PIPV9ipcpkr+9L8n+pLOXP6H0M=
-X-Proofpoint-GUID: 6RLYwEuAvsidD01NoL9RcqQfhW53kIt7
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 suspectscore=0 adultscore=0 malwarescore=0 impostorscore=0
- priorityscore=1501 spamscore=0 bulkscore=0 phishscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080047
+Content-Transfer-Encoding: 8bit
 
-Add GearVM-specific overrides for the Nord PCIe controllers and enable
-the required SCMI power-domain providers to support PCIe controller
-enablement on GearVM platforms.
+This series introduce a most awaited feature that is correctly
+provide PCS with fwnode without having to use specific export symbol
+and additional handling of PCS in phylink.
 
-Add a 64-bit prefetchable memory window to the PCIe ranges in
-nord.dtsi, shared by both the embedded and GearVM variants.
+At times there were 2 different implementation (this and the one
+from Sean) but Sean agreed that this can be picked and used in favor
+of his implementation as long as his case with race condition is
+correctly handled.
 
-Enable PCIe0 and PCIe1 on the Nord RIDE platform.
-
-Signed-off-by: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
 ---
-Note: The GearVM PCIe nodes override the nord.dtsi nodes in place. The
-node names keep the unit address of the PARF register base from
-nord.dtsi, while "reg" is replaced with the firmware-managed ECAM base,
-so they no longer match. This triggers W=1 dtc simple_bus_reg warnings,
-which are known and acknowledged.
----
- arch/arm64/boot/dts/qcom/nord-gearvm.dtsi | 36 +++++++++++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/nord-ride.dts    | 16 ++++++++++++++
- arch/arm64/boot/dts/qcom/nord.dtsi        | 12 +++++++----
- 3 files changed, 60 insertions(+), 4 deletions(-)
+First the PCS fwnode:
 
-diff --git a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi b/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-index 5514f9a6f49f..3115913927ce 100644
---- a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-+++ b/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-@@ -2098,6 +2098,42 @@ &i2c20 {
- 			     "perf";
- };
- 
-+&pcie0 {
-+	/delete-property/ num-lanes;
-+	/delete-property/ reg-names;
-+
-+	compatible = "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-+	reg = <0x50 0x00000000 0x0 0x10000000>;
-+	power-domains = <&scmi5_pd 0>;
-+};
-+
-+&pcie1 {
-+	/delete-property/ num-lanes;
-+	/delete-property/ reg-names;
-+
-+	compatible = "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-+	reg = <0x48 0x00000000 0x0 0x10000000>;
-+	power-domains = <&scmi6_pd 0>;
-+};
-+
-+&pcie2 {
-+	/delete-property/ num-lanes;
-+	/delete-property/ reg-names;
-+
-+	compatible = "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-+	reg = <0x40 0x00000000 0x0 0x10000000>;
-+	power-domains = <&scmi32_pd 0>;
-+};
-+
-+&pcie3 {
-+	/delete-property/ num-lanes;
-+	/delete-property/ reg-names;
-+
-+	compatible = "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-+	reg = <0x4 0x00000000 0x0 0x10000000>;
-+	power-domains = <&scmi33_pd 0>;
-+};
-+
- &qupv3_0 {
- 	compatible = "qcom,sa8797p-geni-se-qup",
- 		     "qcom,sa8255p-geni-se-qup";
-diff --git a/arch/arm64/boot/dts/qcom/nord-ride.dts b/arch/arm64/boot/dts/qcom/nord-ride.dts
-index 1af4117d24d7..3892830cc58a 100644
---- a/arch/arm64/boot/dts/qcom/nord-ride.dts
-+++ b/arch/arm64/boot/dts/qcom/nord-ride.dts
-@@ -45,6 +45,14 @@ &scmi3 {
- 	status = "okay";
- };
- 
-+&scmi5 {
-+	status = "okay";
-+};
-+
-+&scmi6 {
-+	status = "okay";
-+};
-+
- &scmi9 {
- 	status = "okay";
- };
-@@ -241,6 +249,14 @@ trip1 {
- 	};
- };
- 
-+&pcie0 {
-+	status = "okay";
-+};
-+
-+&pcie1 {
-+	status = "okay";
-+};
-+
- &uart4 {
- 	status = "okay";
- };
-diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
-index ed6ef7bdc496..a877b388faa8 100644
---- a/arch/arm64/boot/dts/qcom/nord.dtsi
-+++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-@@ -1894,7 +1894,8 @@ pcie0: pci@1b80000 {
- 				    "mhi";
- 
- 			ranges = <0x01000000 0x0 0x00000000 0x0 0x40200000 0x0 0x100000>,
--				 <0x02000000 0x0 0x40300000 0x0 0x40300000 0x0 0xfd00000>;
-+				 <0x02000000 0x0 0x40300000 0x0 0x40300000 0x0 0xfd00000>,
-+				 <0x43000000 0x50 0x10100000 0x50 0x10100000 0x8 0x00000000>;
- 
- 			bus-range = <0x00 0xff>;
- 			device_type = "pci";
-@@ -1965,7 +1966,8 @@ pcie1: pci@1b88000 {
- 				    "mhi";
- 
- 			ranges = <0x01000000 0x0 0x00000000 0x0 0x50200000 0x0 0x100000>,
--				 <0x02000000 0x0 0x50300000 0x0 0x50300000 0x0 0xfd00000>;
-+				 <0x02000000 0x0 0x50300000 0x0 0x50300000 0x0 0xfd00000>,
-+				 <0x43000000 0x48 0x10100000 0x48 0x10100000 0x4 0x00000000>;
- 
- 			bus-range = <0x00 0xff>;
- 			device_type = "pci";
-@@ -2036,7 +2038,8 @@ pcie2: pci@1b90000 {
- 				    "mhi";
- 
- 			ranges = <0x01000000 0x0 0x00000000 0x0 0x60200000 0x0 0x100000>,
--				 <0x02000000 0x0 0x60300000 0x0 0x60300000 0x0 0xfd00000>;
-+				 <0x02000000 0x0 0x60300000 0x0 0x60300000 0x0 0xfd00000>,
-+				 <0x43000000 0x40 0x10100000 0x40 0x10100000 0x4 0x00000000>;
- 
- 			bus-range = <0x00 0xff>;
- 			device_type = "pci";
-@@ -2107,7 +2110,8 @@ pcie3: pci@1b98000 {
- 				    "mhi";
- 
- 			ranges = <0x01000000 0x0 0x00000000 0x0 0x70200000 0x0 0x100000>,
--				 <0x02000000 0x0 0x70300000 0x0 0x70300000 0x0 0xfd00000>;
-+				 <0x02000000 0x0 0x70300000 0x0 0x70300000 0x0 0xfd00000>,
-+				 <0x43000000 0x4 0x10100000 0x4 0x10100000 0x0 0x80000000>;
- 
- 			bus-range = <0x00 0xff>;
- 			device_type = "pci";
+The concept is to implement a producer-consumer API similar to other
+subsystem like clock or PHY.
+
+That seems to be the best solution to the problem as PCS driver needs
+to be detached from phylink and implement a simple way to provide a
+PCS while maintaining support for probe defer or driver removal.
+
+To keep the implementation simple, the PCS driver devs needs some
+collaboration to correctly implement this. This is O.K. as helper
+to correctly implement this are provided hence it's really a matter
+of following a pattern to correct follow removal of a PCS driver.
+
+A PCS provider have to implement and call fwnode_pcs_add_provider() in
+probe function and define an xlate function to define how the PCS
+should be provided based on the requested interface and phandle spec
+defined in fwnode (based on the #pcs-cells)
+
+fwnode_pcs_get() is provided to provide a specific PCS declared in
+fwnode at index.
+
+A simple xlate function is provided for simple single PCS
+implementation, fwnode_pcs_simple_xlate.
+
+A PCS provider on driver removal must call fwnode_pcs_del_provider()
+to delete itself as a provider.
+
+---
+Second PCS handling in phylink:
+
+We have the PCS problem for the only reason that in initial
+implementation, we permitted way too much flexibility to MAC driver
+and things started to deviate. At times we couldn't think SoC
+would start to put PCS outside the MAC hence it was OK to assume
+they would live in the same driver. With the introduction of
+10g in more consumer devices, we are observing a rapid growth
+of this pattern with multiple PCS external to MAC.
+
+To put a stop on this, the only solution is to give back to phylink
+control on PCS handling and enforce more robust supported interface
+definition from both MAC and PCS side.
+
+This series introduce handling of PCS in phylink and try to deprecate
+.mac_select_pcs.
+
+Phylink now might contain a linked list of available PCS and
+those will be used for PCS selection on phylink_major_config.
+
+MAC driver needs to define pcs_interfaces mask in phylink_config
+for every interface that needs a dedicated PCS.
+
+These PCS needs to be provided to phylink at phylink_create time
+by setting the .fill_available_pcs and .num_possible_pcs in phylink_config.
+Helpers to parse PCS from fwnode are provided
+fwnode_phylink_pcs_count() that will return the count of PCS entries
+described in the firmware node and fwnode_phylink_pcs_parse() that will
+fill a preallocated array of PCS pointer with the actual available PCS
+(ignoring the one that still needs to be probed).
+
+phylink_create() will fill the internal PCS list with the passed
+array of PCS. phylink_major_config and other user of .mac_select_pcs
+are adapted to make use of this new PCS list.
+
+The supported interface value is also moved internally to phylink
+struct. This is to handle late removal and addition of PCS.
+(the bonus effect to this is giving phylink a clear idea of what
+is actually supported by the MAC and his constraint with PCS)
+
+Phylink starts with the MAC interface modes that do not require a
+dedicated PCS. It then adds the modes listed in pcs_interfaces that
+are supported by an attached PCS.
+
+PCS removal is supported by forcing a mac_config, refresh the
+supported interfaces and run a phy_resolve().
+
+PCS late addition is supported by introducing a global notifier
+for PCS provider. If a phylink have the pcs_interfaces mask not
+zero, it's registered to this notifier.
+
+PCS provider will emit a global PCS add event to signal any
+interface that a new PCS might be available.
+
+The function will then check if the PCS is related to the MAC
+fwnode and add it accordingly.
+
+A user for this new implementation is provided as an Airoha PCS
+driver. This was also tested downstream with the IPQ95xx QCOM SoC
+and with the help of Daniel also on the various Mediatek MT7988
+SoC with both SFP cage implementation and DSA attached.
+
+Lots of tests were done with driver unbind/bind and with interface
+up/down also by adding print to make sure major_config_fail gets
+correctly triggered and reset once the PCS comes back.
+
+The dedicated commits have longer description on the implementation
+so it's suggested to also check there for additional info.
+
+It's worth to mention that OpenWrt is currently using this on
+Mediatek SoC and QCOM ipq807x/ipq60xx/ipq50xx and Airoha are
+already ported in staging tree for testing.
+
+Also realtek is using this and proved to correctly work.
+
+---
+Due to the introduction of Sashiko and the introduction of
+the notifier, a major reorg of the different scenario and capabilities
+parsing was needed. This is to make the bot happy (in theory, but
+it never is) and try to improve the state of the code by
+moving the capabilitis parsing to a centralized place trying to
+address all the scenario in one place.
+
+---
+
+Changes v24:
+- Rebase onto net-next
+- Share PCS selection between validation, in-band capability queries
+  and major configuration. Exclude modes that require a PCS from the
+  supported interface mask until a matching PCS is attached, while
+  allowing in-band ports to be created before their PCS is available.
+- Use the common capability update path during creation and refresh.
+  Preserve existing Base-T reporting for fixed links where possible,
+  and fall back to other validated modes with the exact speed and duplex.
+  Clear stale capabilities when validation fails.
+- Refresh SFP cage capabilities on PCS list changes. Publish optical
+  module capabilities only after successful configuration, preserve
+  alternate usable interfaces when the active one disappears, and
+  defer insertion only while a required PCS may still become available.
+- Preserve explicit ethtool requests to re-enable advertisements for
+  temporarily unavailable modes. Apply interface changes and retry
+  failed configurations through resolve, and use the PHY's current
+  interface during forced reconfiguration even while its link is down.
+- Make the PCS provider header self-contained and clarify the consumer
+  setup, PCS ownership and teardown rules in the documentation.
+- On AN7581, run SerDes bring-up only when the interface changes and
+  cache the new interface after successful bring-up. Force writes to
+  clear pending USXGMII interrupt status, report link down for unknown
+  10GBASE-R speed encodings, and correct the TXPLL SSC delta fields
+  and the two-lane JCPLL LDO field mask.
+v23: https://lore.kernel.org/r/20261129230558.612526-1-ansuelsmth@gmail.com/
+
+Changes v23:
+- Rebase onto net-next at 8b5aba6d328e.
+- Wait for RCU readers on teardown even if the active PCS
+  was already cleared. Share PCS attachment and teardown helpers and
+  serialize ownership changes across phylink instances.
+- Validate pcs_interfaces, num_possible_pcs and fill_available_pcs
+  together in phylink_create(). Limit PCS additions to the supported
+  interface mask to modes selected by pcs_interfaces.
+- Track provider ownership on first lookup, require stable PCS instances
+  from the xlate callback, use unsigned reference indexes and document
+  lookup errors, RTNL requirements and provider resource lifetime.
+- Drop the saved phylink firmware node and fwnode_pcs_get_from_provider().
+  Rescan with fill_available_pcs() on provider add and remove. Serialize
+  list updates with initialization and teardown, and detach departing
+  PCS synchronously even when a rescan fails.
+- Move PCS list and interface helpers into the initial PCS patch. Put
+  in-band capability queries and initial major configuration under the
+  state mutex, and validate an attached PHY with its mutex taken first.
+- Add deferred SFP insertion and retry optical module insertion when a
+  PCS becomes available.
+- Retain raw SFP capabilities and EEPROM limits during recalculation.
+  Clear cached capabilities after failed insertion, invalidate stale
+  modes after PCS removal and check a replacement PCS's in-band
+  autonegotiation mode. Reconfigure when the SFP signal returns after
+  losing the PCS while the signal was down.
+- Track user pause restrictions on links without a PHY. With a PHY,
+  revalidate phylib's current advertisement, retain pause changes across
+  PHY speed down and speed up, and complete EEE clock setup before
+  publishing PHY-derived state.
+- Update the PCS documentation for rescans, deferred insertion and
+  advertisement ownership. Update commit descriptions, local variable
+  ordering and networking comment formatting.
+v22: https://lore.kernel.org/r/20261117123956.11981-1-ansuelsmth@gmail.com/
+
+Changes v22:
+- Rebase on top of net-next (no idea why patchwork reported failed to apply...)
+Changes v21:
+- Add fixes tag for the RCU patch
+- Preserve user-disabled ethtool advertising during capability
+  updates and SFP interface selection.
+- Add additional kconfig select for Airoha PCS and Airoha Ethernet
+- Fix wrong rcu_assign_pointer NULL in RCU patch
+- Use "pcs-handle-names" as already defined (instead of "pcs-names")
+- Skip phylink_pcs_disable if already disabled
+- Skip phylink_major_config if phylink disabled
+- Better handle capabilites from phylink_parse_mode and phylink_parse_fixedlink
+- Set link_failed on late attach so that resolve is triggered 2 times
+- Improve description of fwnode_pcs_get_from_provider()
+- Improve capabilities tracking for PHY and SFP scenario
+- Add variant for __phy_get_rate_matching
+Changes v20:
+- Fix double declaration error in Documentation
+- Drop mutex from patch 8 for validate_mac_and_pcs
+- Correctly use non lock version in __phylink_validate
+Changes v19:
+- Rebase on top of net-next
+- RCU protect phylink from pcs struct
+- Fix dead-lock on phylink_validate
+- Handle possible PCS provider returning NULL (protective coding)
+- Improve capabilities handling refresh
+Changes v18:
+- Improve handling on late PCS addition
+- Fix wrong comment on airoha PCS driver
+- Rebase on top of net-next
+Changes v17:
+- Rebase on top of net-next
+- Add Review tag for DT patch
+- Recalculate capabilities on late removal/attach
+Changes v16:
+- Rebase on top of net-next
+- Add Tested-by tag
+- Add ACK for airoha ethernet patch + nit fix
+Changes v15:
+- Rebase on top of net-next
+- Fix Coccicheck  warning
+Changes v14:
+- Fix deadlock when fill_available_pcs fails
+- Move notifier and fill down after resolve disable bit is set
+- Fix kconfig description
+Changes v13:
+- Fix regression in fwnode_pcs_get_from_pcsspec from v12
+- Fix reverse lock for phy_lock and state_mutex
+- Better handle lock in phylink_validate_mac_and_pcs and inband
+- Fix wrong pointer to fwnode_pcs_add_provider notifier
+- Fix compilation error for new C type in pcs_provider_notify
+Changes v12:
+- Fix kdoc for function
+- Rework PCS provider add and delete to be provider driven (instead of
+  relaying on scan of fwnode every time) (this also handle
+  multi PCS scenario)
+- Even further rework state mutex locking for concurrent pcs list
+- Restore MAC supported_interfaces validation in phylink_create()
+  wrongly dropped.
+- Use get/put for fwnode reference
+- Fix possible unment depndency for FWNODE_PCS
+- Fix almost impossible problem for PCS calibration
+- Hold rtnl with PCS deletion
+Changes v11:
+- Rework PCS release to notifier way (fix race as pointed out by bot)
+- Add Ack from Lorenzo for Airoha Ethernet driver
+- Introduce devm variant for pcs_provider_add
+- Better support firmware node reference for PCS late attach
+- Better protect list iteration with state mutex
+- Minor fixup to airoha pcs driver (flow control fixup)
+- Rebase on top of net-next
+Changes v10:
+- Minor code cleanup and fixes as suggested by bot
+- Drop devlink patch
+- Add reviewed by tag
+- Configure old_link_state on PCS release
+- Unlink PCS on error in phylink_create()
+- Use list_add_tail
+- Fix typo in Airoha PCS driver
+- Update phylink migration guide
+- Better handle late PCS attach (idempotent function and
+  add unser state_mutex)
+- Use dedicated lock in Airoha ethernet driver
+Changes v9:
+- Rebase on top of net-next/main
+- Drop early verification of supported_interface
+  (it can also be provided by get_capabilites MAC OP)
+Changes v8:
+- Back to RFC (net-next closed)
+- Address additional bug reported by Sashiko bot
+  - Better handle priv interface for Airoha PCS driver
+  - Better handle locking for modifying the PCS list in
+    phylink code
+  - Improve fwnode_phylink_pcs_parse() parsing on -ENOENT
+  - Better handle error condition in phylink_create()
+  - Turn down the link when current PCS is released
+- Fix compilation warning caused by copy paste error
+Changes v7:
+- Address all the bug from the Sashiko bot
+- Rename .num_available_pcs to .num_possible_pcs
+- Link PCS in phylink_create()
+- Correctly unregister the notifier on phylink_destroy()
+- Introduce fwnode_phylink_pcs_count()
+- Better handle locking in phylink for PCS handling
+- Better handle unavailable PCS at phylink_create() time
+- Improve Documentation file
+- Other minor fixes to address suggestion from bot
+- Rebase on top of net-next
+Changes v6:
+- Rebase on top of net-next
+- Add Documentation files
+- Add fw_devlink patch
+- Fix some comments typo
+- Rework the airoha_eth.c implementation with new multi serdes code
+- Extend PCS code with PCIe and USB support
+- Align schema to new property
+Changes v5:
+- Rebase on top of net-next
+- Use the new force_major_config
+- Reword some comments and commit description
+- Return -ENODEV instead of -EPROBE_DEFER to perevent race condition
+- Drop phy_interface_copy patch (Russell pushed an equivalent version)
+Changes v4:
+- Move patch 0002 phy_interface_copy to 0002 (fix bisectability
+  problem)
+- Address review from Lorenzo for Airoha ethernet driver
+- Fix kdoc error with missing Return (actually missing : before Return)
+- Fix UNMET dependency reported error for CONFIG_FWNODE_PCS
+- Revert to pcs.c instead of core.c (due to name conflict with other kmod)
+- Fix clang compilation error for Airoha PCS driver
+- Add missing inline function to pcs.h function
+Changes v3:
+- Out of RFC
+- Fix various spelling mistake
+- Drop circular dependency patch
+- Complete Airoha Ethernet phylink integration
+- Introduce .pcs_link_down PCS OP
+Changes v2:
+- Switch to fwnode
+- Implement PCS provider notifier
+- Better split changes
+- Move supported_interfaces to phylink
+- Add circular dependency patch
+- Rework handling with indirect addition/removal and
+  trigger of phylink_resolve()
+
+Christian Marangi (15):
+  net: phylink: make PCS phylink instance access RCU protected
+  net: phylink: keep and use MAC supported_interfaces in phylink struct
+  net: phylink: introduce internal phylink PCS handling
+  net: pcs: implement Firmware node support for PCS driver
+  net: phylink: make phylink_validate state locked
+  net: phylink: add capabilities helpers and track modified advertising
+  net: sfp: support deferred module insertion
+  net: phylink: support PCS provider release
+  net: phylink: support late PCS provider attach
+  net: Document PCS subsystem
+  MAINTAINERS: add myself as PCS subsystem maintainer
+  net: phylink: add .pcs_link_down PCS OP
+  dt-bindings: net: pcs: Document support for Airoha Ethernet PCS
+  net: pcs: airoha: add PCS driver for Airoha AN7581 SoC
+  net: airoha: add phylink support
+
+ .../bindings/net/pcs/airoha,pcs.yaml          |  261 ++
+ Documentation/networking/index.rst            |    1 +
+ Documentation/networking/pcs.rst              |  263 ++
+ Documentation/networking/sfp-phylink.rst      |   44 +-
+ MAINTAINERS                                   |    9 +
+ drivers/net/ethernet/airoha/Kconfig           |    2 +
+ drivers/net/ethernet/airoha/airoha_eth.c      |  197 +-
+ drivers/net/ethernet/airoha/airoha_eth.h      |    5 +
+ drivers/net/ethernet/airoha/airoha_regs.h     |   12 +
+ drivers/net/pcs/Kconfig                       |    8 +
+ drivers/net/pcs/Makefile                      |    3 +
+ drivers/net/pcs/airoha/Kconfig                |   17 +
+ drivers/net/pcs/airoha/Makefile               |    7 +
+ drivers/net/pcs/airoha/pcs-airoha-common.c    | 1323 +++++++++++
+ drivers/net/pcs/airoha/pcs-airoha.h           | 1311 ++++++++++
+ drivers/net/pcs/airoha/pcs-an7581.c           | 2115 +++++++++++++++++
+ drivers/net/pcs/pcs.c                         |  314 +++
+ drivers/net/phy/phy-internal.h                |   22 +
+ drivers/net/phy/phy.c                         |   11 +-
+ drivers/net/phy/phy_device.c                  |    8 +-
+ drivers/net/phy/phylink.c                     | 1758 ++++++++++----
+ drivers/net/phy/sfp-bus.c                     |   16 +
+ drivers/net/phy/sfp.c                         |   17 +
+ drivers/net/phy/sfp.h                         |    1 +
+ include/linux/pcs/pcs-provider.h              |   92 +
+ include/linux/pcs/pcs.h                       |  142 ++
+ include/linux/phylink.h                       |   33 +-
+ include/linux/sfp.h                           |   10 +-
+ 28 files changed, 7531 insertions(+), 471 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
+ create mode 100644 Documentation/networking/pcs.rst
+ create mode 100644 drivers/net/pcs/airoha/Kconfig
+ create mode 100644 drivers/net/pcs/airoha/Makefile
+ create mode 100644 drivers/net/pcs/airoha/pcs-airoha-common.c
+ create mode 100644 drivers/net/pcs/airoha/pcs-airoha.h
+ create mode 100644 drivers/net/pcs/airoha/pcs-an7581.c
+ create mode 100644 drivers/net/pcs/pcs.c
+ create mode 100644 drivers/net/phy/phy-internal.h
+ create mode 100644 include/linux/pcs/pcs-provider.h
+ create mode 100644 include/linux/pcs/pcs.h
 
 -- 
-2.43.0
+2.55.0
 
