@@ -1,63 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741387;
-	b=A54RlKwXMLBWEhZBTxZ2VY4hVRc72scjOnL5b+rCZzvDF0fBfy8thQ4zpZnjsYP5BFvP
-	 /++CcKvqF85yRvpKxpvQgvcgkDOD4JkPCDP1iENTIiEpZnFADdTZx8C+pcaD7Qb0ckogt
-	 seQS309w7z2Czi6RkZjwAfGIAK5LODNJOd1Mz5tJYfHVY0MpvOLeH3LnIkS0MAVw8t3CP
-	 FgeLON1X4evN0/rsqOGtsgZ5SMzKdskg4JidiOaHzgVTs34d9MikYUG470ddNbBdosukn
-	 yXR8K21Me/cfgT3Ur4/KjbKXycbSRCQ7Hx+srURBGTp9kWIW43OUydT8v/HP0b8/xfg==
+	t=1796741470;
+	b=WE+ftoZ3dr3sODG6oM9xMgFvFllNppE48tKTuuAoZhSiofxHRlCrLCg0B5PgIIOgz+lb
+	 7x0WjGpNLxqZHoWJgVCoELg0CrraeK6BbDO1UVXTLABt7Yr9E8BXBDxj2+ovl1iddaMYU
+	 rkE+9GyEHUXPAeyHq2CSaip0gPNfO/0aAacc7s+U1OwxBBuO6CNEz+PeV1y26Y6L1Ktpb
+	 e7lT43S5Dac6IW/n5R7jXKdiUWxVD6KCSwmFVJJG6yZoVa7Z8hUTeXyDrHvzUSIz39VLt
+	 8VWoZ18xlrSt7nNZeV80vBX9KLNXr5azxUYgN3BqFtgh7D9ecavqooLCUC6b9r+gVFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741387;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=h2JqOEh8XLo9nDngKvbE8/lBvOeOUtXHWRyyaSqMjTY=;
-	b=e5yYhxUnC7qbDlVGaw0I6FsSRmiO/1fnf9ICXRlmvomxmDOoZCFr9j2gtJ4/xYJFcMez
-	 aXy92Fi51Zg+kTjoD7f7179Wd5xC131Z/B2Co8iegIBqeYDJY6Lf2ckgjNzzPukcCL8O9
-	 rehUqxn2+qB+a7k7l4fBXGw3/AF5p62kmlmi4a74AT/X0J2bcjpZ5vnr1dUoPwbciMiv4
-	 0HhrCt01k1+TwnuF5iEZCEHUsaXIwVqknaWFS1gC3KOi6aYBgpR7Qd62MHgYRrHCQHXi+
-	 k5mAzqx1L8ZBMs8iypjkOunO0BHcGGDt5YtyGSuQDTpR55e1glJ8ark+5eRyK4WbvYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741470;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=XIEHhv782HsS9EUgTBQkob+5Kbq6dn/PRhTXuKaJ36g=;
+	b=y7jkNpR33Oiw4fYUiHEXctlVSNw6jShbYgHnJlA5b5iIFb+wKbPSPN0UF5CKixuZnpSd
+	 qJoLvOMelAHlRbVU/8xA7j8A2SSSZoJr3JFk69gYeX2rXOFX6N8ORtO+cxnFgmwgUWTPu
+	 rkmDn6in+IoZW/3/ED5cDe0bJN3sRvlkvw+qHzRKLANZUIIQIgHRuf/z7TQvgJkrWX4lf
+	 BPSRHnhrq9guyiRftL8wj/F7ikEDsIdlrnxPxKi4CbSiwM/XFCgWNBjEsaxYNMr3DB+TM
+	 IGwk5cJ20eHFB3X53uU8f3hVFeRz5C2jkPgwmmLtS9JMo0xxTf9P2IDd7ezO/oEFmBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a73xxPpf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cTwgGLRK;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95EB6606A334;
-	Tue,  8 Dec 2026 14:49:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 665EA606A330;
+	Tue,  8 Dec 2026 14:51:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 665EA606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a73xxPpf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBF831F0092B;
-	Tue,  8 Dec 2026 14:49:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741387;
-	bh=h2JqOEh8XLo9nDngKvbE8/lBvOeOUtXHWRyyaSqMjTY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=a73xxPpf7KSJuEQwvKoLayDsk2DsTvI452ZYXZGPOHQQE4GodDWcBIn3J6AYzn+N8
-	 MudJFRl4iT6QTItslQICDtq6/9vv0mxY+mTybAB7cGKlAADhnTwMLyLX0s4v0rqBmI
-	 OSmT5t0Y0Bmp131OmzvcN7DLIEtOH8IExwUDoU8fzk15z8K00bXoQd6j4Kn7y2tEJN
-	 /zYK+FkTEkKcqGvNWFyFe0HPx9BEwuReyAmzrc68a4EBWc0UZKkqOYwizdkNSp9niz
-	 5i1szd5vpMWyiwBb3hQYrqP9zLvwgTR1881XtPxv4Nq6DUcCppx1oUp5E2U2RwCibt
-	 upJvW0+VsIiwQ==
-Date: Tue, 8 Dec 2026 14:49:40 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Andre Przywara <andre.przywara@arm.com>
-Cc: Lee Jones <lee@kernel.org>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
-	linux-sunxi@lists.linux.dev, Sashiko <sashiko-bot@kernel.org>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Hans de Goede <hansg@kernel.org>, Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cTwgGLRK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796741470; x=1828277470;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=XIEHhv782HsS9EUgTBQkob+5Kbq6dn/PRhTXuKaJ36g=;
+  b=cTwgGLRK6nDDzjHec7ctt3ZCUQ3n86GZAb99mkzajYGek8zP2u/tBcEW
+   jW/3WYTXCpSPhViyCNoECbTwcgao2NL5VyplMhYJaBTQzZ9kCCwYy9SNf
+   /61JexA5H3XkzyBYyNgqXf1t+NQ6c/YUToYSntg+ZPFpIfCo3NXqG5Wa+
+   joZYMhUf+Z1x8xsrxinnishlnwjcpOTEaLCuvyEacbcWV9tUR2GzC3U2L
+   YqSJCs4t8dZVXp1zjprvbOG8C2YOKGM65nH7C7xal1H8C6M6M78E0ecx2
+   WODTBg7Gx0mJ34A+SR3nQUgDv5mq8TOy/UM+wCkw9FfYtYlgh+Bj1bvP0
+   Q==;
+X-CSE-ConnectionGUID: xacEBsTIRT2z6+SJFa0UYw==
+X-CSE-MsgGUID: bQjW9pd8Tj6IQkrOTW70zw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5706550"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5706550"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 06:50:53 -0800
+X-CSE-ConnectionGUID: 88p8h6GPSPCNPgH8vQSROg==
+X-CSE-MsgGUID: AxsNYOZQRf2ueV5CIyvCqw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15609061"
+Received: from gklab-103a-129.igk.intel.com ([10.91.103.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 06:50:50 -0800
+From: Dawid Glazik <dawid.glazik@linux.intel.com>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Cosmo Chou <chou.cosmo@gmail.com>
+Cc: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>
-Subject: Re: [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC support
-Message-ID: <2f6d2498-4b02-4d13-8d72-50af4db75f9f@sirena.org.uk>
-References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
- <b3bdec98-95ab-47cb-a42a-c9850c41be81@arm.com>
- <3b034607-4710-466f-8d38-de4c9068cfd1@sirena.org.uk>
- <5467354b-4403-4b60-bb8d-024dda9a5ece@arm.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-hwmon@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Dawid Glazik <dawid.glazik@linux.intel.com>
+Subject: [PATCH 0/2] hwmon: (pmbus/mp9945) Add support for MP9946
+Date: Tue,  8 Dec 2026 16:42:12 +0100
+Message-ID: <20261208154214.4116969-1-dawid.glazik@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,51 +87,21 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="KQl5gzAWOfuWPDAk"
-Content-Disposition: inline
-In-Reply-To: <5467354b-4403-4b60-bb8d-024dda9a5ece@arm.com>
-X-Cookie: Vax Vobiscum
+Content-Transfer-Encoding: 8bit
 
+The MP9946 is the 20A variant of the MP9945 with the same PMBus
+register map. Add a compatible for it and let the mp9945 driver handle it.
 
---KQl5gzAWOfuWPDAk
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Dawid Glazik (2):
+  dt-bindings: trivial-devices: Add MPS MP9946
+  hwmon: (pmbus/mp9945) Add support for MP9946
 
-On Tue, Dec 08, 2026 at 03:36:37PM +0100, Andre Przywara wrote:
-> On 12/7/26 17:41, Mark Brown wrote:
+ Documentation/devicetree/bindings/trivial-devices.yaml | 2 ++
+ Documentation/hwmon/mp9945.rst                         | 6 +++++-
+ drivers/hwmon/pmbus/Kconfig                            | 4 ++--
+ drivers/hwmon/pmbus/mp9945.c                           | 7 +++++--
+ 4 files changed, 14 insertions(+), 5 deletions(-)
 
-> > It's a MFD series.
+-- 
+2.43.0
 
-> So you mean it's purely Lee's decision then?
-
-The first four out of five patches are MFD patches so we need him to do
-something with them.  Jerome only posted these on 27th November, just
-over a week ago, so we're well within the usual responsiveness levels
-for MFD here.
-
-> Would it be fine if Chen-Yu takes just the binding patch from this series
-> through the sunxi tree, so that he can merge the DTs already? Or would that
-> create more headaches because that might collide at some point?
-
-The binding patch is also a MFD patch so I'd expect if it's going to
-conflict with anything it'll be other changes in the MFD tree, and that
-does absolutely nothing to get the regulator patch applied since that
-has a build dependency on the MFD code changes.
-
---KQl5gzAWOfuWPDAk
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYGQQACgkQJNaLcl1U
-h9A8lQf+OkzZa/z/oH9yT957DxYTb4Jq4/v93ZOLkp9acntriytSevR3pNO92ajp
-HAuo0irl0KaeqNpygpnA6eAGure9UDpnslgkw2B07PGyvj+oHm8uq5JeIryYnOzS
-DcRiKDzykuDQaq5atM2/BKZmNgGbg9WBNrilOIpjTy1tXVjoc5kaTWxb8x4Pan7h
-MPl9Q3hQGWmdWVXETmOcHHnsOJd6aXkp4vr3cXohGawwOkpS7ojJlXlANWBLpL1s
-cyKgbb9FYaYDnXzKs2Evmt306tT88Fg6ekvq8XAJH9CotjxSEdjSs8gMHGE5/ogV
-xhBnsm/QJJt+L/nwd9LFOcgl97rqgg==
-=pEVi
------END PGP SIGNATURE-----
-
---KQl5gzAWOfuWPDAk--
