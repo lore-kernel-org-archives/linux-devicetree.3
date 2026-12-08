@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796760702;
-	b=Ekem39otMXwsj29z/6X9Z0WBF+A8ALTUVTzQxCzvMHglMTUWlfGK10BrUxYVf3jrE0M3
-	 BqUPsfwko6EL+nRqLbErHg9iHmBamods5QnwPqZBmLZzxhqE9i80uv1OqXy0nzZEkdORg
-	 9nLv4sWSuXvdfWdqrn64S2Yl/aPvRRMUBq6Ezi8YRoSLQt6NG68zzL0aT3g5MJBRpmExt
-	 JDbfZXS7/rVf+ZabWyRBNR3XaXnUf7rkcBi+85M2e98CXyRjqXPEuxvXAdX5mTwxo4Gpe
-	 sPqfoiQSUMXAs/kmoqNqLTSc2vgzfz3m4Gu3vwAEcw14RNTuyXH2CEe34WEvFc00jyg==
+	t=1796761161;
+	b=X46CLpitz8diVhRpzOlTFzxtEkIvsP4oitlyyLx2LggzzYFdPF8AR2Ql7vBYa0BGtC4O
+	 21JFL2sPYptH6lq+acxPv10SF021QYQWlk0gYbhgHRa3i0Rajs/440B8leT5SV2xHEH4n
+	 Vw6Pxn0Eh7OHoeMkfm7N0QXg5gESIM1YSSyoqVI1IKerFGa1FuX0zOf1YCy/VjohCFbyk
+	 qInfP/mk5sXHuSk8JNHJAK/0J3BsovtiCLaLiWn+B5Oj4ozYV5WpWACmLkVJ2JKyKOimJ
+	 1Ityk++GVX8A0YofNb238Zd5xSsCQziTqF8vsitI6ZogsApKLFI69WsgoQ+5u2PMY+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761161;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uARdzskLABbJ7QUlfIUJgqqXneiy2HoUcS7eZ6Sc3ng=;
-	b=n0isgtDNRJ4mXAJW6LMTjB49MYglZwiBLmC7UQKonuxZtZVROM0VJDh4KoUuB5cf+c6D
-	 PzsK6hlQWDNmJ20XtzP/cLLEl+VnQYuYKmuvbPXVqo+jNfk33eSnF35PNYQHhqM6i7lft
-	 gDUxiIvVYAFYEvVDYtRmEfd40lA4Q1GbewonH9vK+8ME4Uq3LoVE7Lh1bBxjMVDZZxlYo
-	 Jsgaar+Tr5dVA/7rYEX2jCk8fY/qbeoq1u0RGOgOtHocXHMJfb07bds0P0j3CRrwfRM+G
-	 3nm5F6FYbxJN0q4sr2WpyBs10no14BC/TASrGtlSuSN9RDVDRU00X1CnDbp0xo4NxcQ==
+	bh=dxJPhrDo8bOgaxB1qd6XJT4STfWGOCcUbeshANRx+6k=;
+	b=hUSmxiBXHilS8QDeEOJIdkifV3fesmviSKw3NZhMvFazld8We3AkwM+CMigEopH24oAK
+	 BaAMJQvYeulJi4LxVMRVItCyYMK6drRbBJKQ31zjWel2d0Vw+lOQDnNLcLlLzFiKT9Qy6
+	 ZKatyFr8Q/K35fKsgY+rj6XX84M1Su1slZjE7t8znd19BBVl1CQr2LR82HEpijHUQywKF
+	 7qc4Z1MSs5AddnN1WP/+QFrMMhHyOY1GdRrbN3prQg1LigrdPuDBJxvEQf56TnH61Ektj
+	 PzLX7gWSeB7F3Fq4oHLHml808vJl1AKgCPF860eprJ6UTpTutqVc3eWx8yRWurzlhUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTL2ymOB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4TM2yb8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9FC606A31D;
-	Tue,  8 Dec 2026 20:11:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465BE606A32D;
+	Tue,  8 Dec 2026 20:19:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTL2ymOB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 477D41F0092B;
-	Tue,  8 Dec 2026 20:11:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4TM2yb8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE23F1F00A06;
+	Tue,  8 Dec 2026 20:19:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796760702;
-	bh=uARdzskLABbJ7QUlfIUJgqqXneiy2HoUcS7eZ6Sc3ng=;
+	s=k20260515; t=1796761161;
+	bh=dxJPhrDo8bOgaxB1qd6XJT4STfWGOCcUbeshANRx+6k=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iTL2ymOBHESsuf76yNMBq9CWDpUj0C3pPE6s2V/a3r9kvOLSjWyTCMkrQ9D4HPJeQ
-	 90gNJDfpOPwc+qUcyFWU2MMj7Ziyu6V8d6UaN87dHb88VZg9559trx6udqa8Sij8OE
-	 Tfp0+pHFRGKnn52qyHiUclwVgwRKbGDHPne6Y8Og61VS5axZ388J3cXUBQQg3yIEh5
-	 GLILwvsqFJsN8qSYCNXGDGi3e/LM6PW+6RPNr3p/AQeEjRuIihJpSALuFpb5IZOlSS
-	 seqaf1hPDzq0bVpH/qfIWGWcjuYJoaDCAivkP1oJU/c7AGi+/FCPnj8BVFzVonpnDl
-	 BZosIk0MvFpMg==
-Date: Tue, 8 Dec 2026 14:11:40 -0600
+	b=c4TM2yb8F/X47OeSNLpW6PlEpzN7g5eIPUaKZa5Ba1nTMeKvTlKoJVfMIg19t82u/
+	 or+v3E+r/zY8o4O2OhC8U6gS/qKSo7WFwSd8ZgxrjpaOK13FKGYfoj4Rpm6BzGhihX
+	 drOP6tqiwULkREsOeUDL7rZSEzeCNO7cbsZNikIHsTn4tAAgxG8aJekHQnWgq45Env
+	 B7J283KoMHyvy8alm0RZsHnpd0KWg8tsHXsXn/BalWsCtinWDLVYFXVLXaFZIEWbTv
+	 8HrC7LQ3L/uJDJ8vXDREfFU8+lHsMXOzKS3qEAXSar1XcOGnbZsjPaBosShATqfqSf
+	 apDahqTxdwMfg==
+Date: Tue, 8 Dec 2026 14:19:19 -0600
 From: Rob Herring <robh@kernel.org>
-To: Andrew Davis <afd@ti.com>
-Cc: Ahmad Fatoum <a.fatoum@pengutronix.de>, Nishanth Menon <nm@ti.com>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Tero Kristo <kristo@kernel.org>,
+To: longzhao@ambarella.com, Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-gpio@vger.kernel.org, Linus Walleij <linusw@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
 	Conor Dooley <conor+dt@kernel.org>,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	kernel@pengutronix.de, f.diener@pengutronix.de,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: soc: ti: add AM62 DEVSTAT syscon
-Message-ID: <20261208201140.GA2241606-robh@kernel.org>
-References: <20261201-am62x-devstat-v1-0-f4ad99454fa2@pengutronix.de>
- <20261201-am62x-devstat-v1-1-f4ad99454fa2@pengutronix.de>
- <20261208163534.GA449882-robh@kernel.org>
- <7fc2010b-b2c5-42e7-981a-5525705d44a2@ti.com>
+	Mika Westerberg <westeri@kernel.org>, devicetree@vger.kernel.org,
+	Long Zhao <zl020895@163.com>, linux-kernel@vger.kernel.org,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Chanho Min <chanho.min@lge.com>, linux-acpi@vger.kernel.org,
+	Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org
+Subject: Re: [PATCH v15 00/14] gpio: add Ambarella CV75 PL061 support
+Message-ID: <20261208201919.GA2397577-robh@kernel.org>
+References: <20261118-cv75-gpio-v15-0-e3c563673fe1@ambarella.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,119 +68,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <7fc2010b-b2c5-42e7-981a-5525705d44a2@ti.com>
+In-Reply-To: <20261118-cv75-gpio-v15-0-e3c563673fe1@ambarella.com>
 
-On Tue, Dec 08, 2026 at 11:12:01AM -0600, Andrew Davis wrote:
-> On 12/8/26 10:35 AM, Rob Herring wrote:
-> > On Tue, Dec 01, 2026 at 03:45:18PM +0100, Ahmad Fatoum wrote:
-> > > The DEVSTAT register in the WKUP_CTRL_MMR0 module, at 0x43000030 on
-> > > the AM62x [1] and at 0x43010030 on the AM62L [2], holds the boot mode
-> > > configuration that the mask ROM evaluates to select the boot medium.
-> > > Software can rewrite it prior to a warm reset to boot from a
-> > > different medium next time, e.g. SD or USB DFU.
-> > > 
-> > > This readily matches syscon-reboot-mode, but lacks a binding for
-> > > its parent syscon.
-> > > 
-> > > Add a dedicated binding for the register with an optional reboot-mode
-> > > child. syscon.yaml isn't extended instead, because it allows neither
-> > > simple-mfd nor child nodes. The AM62L gets its own compatible, because
-> > > its ROM supports a different set of boot devices.
-> > > 
-> > > [1] https://www.ti.com/lit/pdf/spruiv7
-> > > [2] https://www.ti.com/lit/pdf/sprujb4
-> > > 
-> > > Signed-off-by: Ahmad Fatoum <a.fatoum@pengutronix.de>
-> > > ---
-> > >   .../bindings/soc/ti/ti,am62-devstat.yaml           | 54 ++++++++++++++++++++++
-> > >   1 file changed, 54 insertions(+)
-> > > 
-> > > diff --git a/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml b/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml
-> > > new file mode 100644
-> > > index 000000000000..1a9b5d2fc68e
-> > > --- /dev/null
-> > > +++ b/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml
-> > > @@ -0,0 +1,54 @@
-> > > +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-> > > +%YAML 1.2
-> > > +---
-> > > +$id: http://devicetree.org/schemas/soc/ti/ti,am62-devstat.yaml#
-> > > +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> > > +
-> > > +title: Texas Instruments AM62 DEVSTAT Syscon
-> > > +
-> > > +maintainers:
-> > > +  - Ahmad Fatoum <a.fatoum@pengutronix.de>
-> > > +
-> > > +description:
-> > > +  The DEVSTAT register in the AM62x and AM62L WKUP_CTRL_MMR0 holds the
-> > > +  boot mode configuration that the mask ROM evaluates to select the boot
-> > > +  medium. Software can rewrite it prior to a warm reset to boot from a
-> > > +  different medium next time.
-> > > +
-> > > +properties:
-> > > +  compatible:
-> > > +    items:
-> > > +      - enum:
-> > > +          - ti,am62-devstat
-> > > +          - ti,am62l-devstat
-> > > +      - const: syscon
-> > > +      - const: simple-mfd
-> > > +
-> > > +  reg:
-> > > +    maxItems: 1
-> > > +
-> > > +  reboot-mode:
-> > > +    $ref: /schemas/power/reset/syscon-reboot-mode.yaml#
-> > > +    description:
-> > > +      Reboot modes selecting the boot medium for the next warm boot
-> > > +
-> > > +required:
-> > > +  - compatible
-> > > +  - reg
-> > > +
-> > > +additionalProperties: false
-> > > +
-> > > +examples:
-> > > +  - |
-> > > +    syscon@30 {
-> > > +        compatible = "ti,am62-devstat", "syscon", "simple-mfd";
-> > > +        reg = <0x30 0x4>;
-> > 
-> > Looks to me like the parent of this is already some form of
-> > syscon/simple-mfd. And with a single function defined, this is not a
-> > *multi* function device.
-> > 
+On Wed, Nov 18, 2026 at 03:42:17PM +0800, Long Zhao via B4 Relay wrote:
+> Please take this series through the GPIO tree. The quirk, the PL061
+> conversion and the Ambarella layout belong together.
 > 
-> Agree on this not being a "simple-mfd", but the parent region is not
-> a "syscon". It is a "simple-bus" as it contains a mix of syscon like
-> register spaces in addition to normal device nodes (like "ti,am654-chipid").
+> These patches convert the ARM PL061 data path to regmap, then add
+> the CV75 layout. They also request ACPI GPIO events for an external
+> irq domain, and remove the gpiochip before tearing down its irqchip.
 > 
-> There is some debate on if the parent *should* have just been a
-> "syscon", and going forward our new devices will be treating this
-> region as one big syscon, but for existing devices it feels a bit
-> late to go redo this.
-
-Well, you have to modify the DT to add this anyways, so if it could all 
-be changed in a compatible way it wouldn't matter.
-
-> > So get rid of this intermediate node. If "syscon-reboot-mode" doesn't
-> > accept "reg" instead of "offset", then make it accept that.
-> > 
+> The data path uses gpio-regmap with two layouts, ARM PrimeCell and
+> Ambarella. ARM PL061 sets GPIO_REGMAP_QUIRK_SET_AFTER_DIR. IRQ stays
+> a custom PL061 irqchip, attached through gpio-regmap. regmap-irq is
+> not used.
 > 
-> That feels like it defeats the point of "*syscon*-reboot-mode"..
+> Tested with lockdep enabled on the CV75 EVK. The board boots.
+> gpio-hammer toggles gpiochip0 line 26 ten times, and gpio-event-mon
+> on line 27 records alternating rising and falling edges. unbind and
+> bind work; the chip re-registers and both tools work again after
+> the rebind. Holding line 27 as an edge IRQ and unbinding, without
+> blocking in read, no longer warns from remove_proc_entry().
+> 
+> The registration error-path leak fix is already applied in the GPIO
+> tree as 80415a6ff295 ("gpio: regmap: free the irqchip if adding the
+> irq domain fails"). Apply this series on top of that commit.
+> 
+> Changes in v15:
+> - gpio: pl061: call gpiolib irq helpers on the immutable chip. (Sashiko)
+> - lib/string_choices: collect Andy's Reviewed-by on the helper. (Andy)
+> - gpio: pl061: collect Andy's Reviewed-by on the string_choices use. (Andy)
+> - Link to v14: https://patch.msgid.link/20261110-cv75-gpio-v14-0-e586aad0467a@ambarella.com
+> 
+> Changes in v14:
+> - lib/string_choices: add str_rising_falling() and use it in pl061. (Andy)
+> - gpio: regmap: keep removing the gpiochip before the irqchip. (Sashiko)
+> - gpio: regmap: rename the SET_AFTER_DIR subject from gpiolib:. (Michael)
+> - gpiolib: collect Mika's Acked-by and move linux-acpi below ---. (Mika)
+> - gpio: pl061: collect Andy's Reviewed-by on the IRQ logging patch. (Andy)
+> - gpio: pl061: collect Linus's Reviewed-by on the parent local. (Linus)
+> - Link to v13: https://patch.msgid.link/20261102-cv75-gpio-v13-0-4f93114ea204@ambarella.com
+> 
+> To: Bartosz Golaszewski <brgl@kernel.org>
+> To: linux-gpio@vger.kernel.org
+> Cc: Linus Walleij <linusw@kernel.org>
+> Cc: Michael Walle <mwalle@kernel.org>
+> Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> Cc: Rob Herring <robh@kernel.org>
+> Cc: Krzysztof Kozlowski <krzk@kernel.org>
+> Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+> Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Cc: Conor Dooley <conor+dt@kernel.org>
+> Cc: Mika Westerberg <westeri@kernel.org>
+> Cc: devicetree@vger.kernel.org
+> Cc: Long Zhao <longzhao@ambarella.com>
+> Cc: Long Zhao <zl020895@163.com>
+> Cc: linux-kernel@vger.kernel.org
+> 
+> Signed-off-by: Long Zhao <longzhao@ambarella.com>
+> ---
+> Long Zhao (14):
+>       dt-bindings: gpio: pl061: add Ambarella CV75 variant
 
-Having a "reg" entry does not preclude using a regmap. All "syscon" 
-means is provide a regmap. If a node has a MMIO address range, then it 
-should have "reg" (even if Linux doesn't currently use it).
+Can at least this be applied. It is now warning in linux-next as the 
+.dts was applied.
 
-> Maybe this devstat region being so simple could just be added to
-> the trivial syscons list in bindings/mfd/syscon.yaml?
-
-How? Those can't have child nodes.
-
-I suppose you could make the syscon-reboot-mode driver handle the case 
-that the parent node is not a syscon. It could create a regmap from its 
-own node (using reg).
-
-Rob
+>       gpio: regmap: add GPIO_REGMAP_QUIRK_SET_AFTER_DIR
+>       gpio: regmap: remove gpiochip before tearing down irqchip
+>       gpio: pl061: drop redundant pending check in the IRQ handler
+>       gpio: pl061: convert register access to regmap
+>       gpio: pl061: use IRQ_TYPE_LEVEL_MASK and IRQ_TYPE_EDGE_BOTH
+>       gpio: pl061: use cleanup helpers for locks
+>       gpio: pl061: keep the parent device in a local
+>       gpiolib: request ACPI GPIO events for external IRQ domains
+>       gpio: pl061: switch data path to gpio-regmap
+>       gpio: pl061: add Ambarella register-layout variant
+>       gpio: pl061: tidy up IRQ trigger logging
+>       lib/string_choices: add str_rising_falling()
+>       gpio: pl061: use string_choices helpers for IRQ trigger logging
