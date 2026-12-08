@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.66
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796738036;
-	b=H8Hwr/g4noLVPNhMraN37vtPldFyOE880Y6oeyVaFhPvvYS5zJCPEbU8LZmqsiwsU/2K
-	 MUkiOaiYZ6Iq4QN2WzgIu+ZuXg2oebiPivaEzKlAR17cvOXVqcv4r1kvqq3Uk8rEChSmZ
-	 w/7+KwubnaXT7BpGzkv+YQq/ehzgf/hStWUr5J2OwXittvrLqXhgrukjaHdDiJGuW3mE8
-	 2OPnYlySpJ6xVpe4A5xaGxbBJHD8Y7MfYwNQLFbAv8ONBcrS3mYUT5psY1sBXRObiwmT8
-	 f+2Ixz9bfctWEQx8F7uPoBWZTzhO1Fk4Oz/QTNbxNkXJSBrBEiSvODzTyS+DPKrDr4Q==
+	t=1796738042;
+	b=2No/LnFpNq81VOwUlOJgcyZQv56KGHjUhuH3NasJXYJyHeC2jrRMVwTMt0rZ+D/Xo8Iy
+	 uFjMid6cJFwQpDLNTF7G5MqhcQPQq09YvQTKwaBiQReaHHy5P8/v97egYQFI1ccbAopuq
+	 troMjT8FIr0fxL7FJ1lhp3G3OrTCEsEnU2bAuJymSe7p3dg/oQzz7GVYbzWNSnUhH/Gns
+	 YGbs5+UpxGv8NYHwV6RMDIRtXEBxpUlW+HwEhdKhKt1+Cuyjpq301TolkUNdF88GIbJ4q
+	 L9j2QtXFAxWPB4izps5uHRd0CGxT3K6AKlUn/ULp4evG4AMEg18iDb1mnrS74kHD0wQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738042;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
@@ -26,75 +26,75 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=GFH2ikErp7ZOXh6peep0HDsORDv/gX5mPxhgSSucy38=;
-	b=gp1s/b8rRUI7zahxH7+xXN0hssEcgvcz3nRetUGqdjiaToR0wxaqNYzToJtY49sGUkRs
-	 33VvoGExHJQu6/KBOsBbMqlCEzRhqhke/iGgLWIXgYKhe6MaT5wtPFxeq4ExijQ+mkVLJ
-	 Prwpd81xn0UQnxz3wetr2iFA0oPRwsOWo8WC5lIkOS0az3w1189/bTH3D0i1tgwNJrzCf
-	 cuN6a6qEEbaRX68+QPA5hJ6+sh1jhPL8/rgnlURazjSNu340HDjwGkz2VpfkrpHrITeoR
-	 qLpRLshW8gHl4YrK2lDaPBJen+nzH1VPtH/31KlCt1l5HoT+m9iQYair2jKY8ECYP1g==
+	bh=BIsIqarkS9lcR9ZVhs6uFdOoQnXwrgtHFgfvYssGytU=;
+	b=ifE4KEZ+V0VkTjFYn3BH12H80SPs2uBpG4knqmAA0BDNAIvtl+Wy5M9r6BYSIZKIeUv2
+	 0ekfyRVnaV/Lhp4KYMFPLa+wBnSt+GJlV0IHeZ7yuviWSlT53QwEzEUqlDM8Iten9htfM
+	 6s9MLrwyQ0aNmJAa+nLefcoOVkirV2EqzCUDYrgYJoB+17NSqZdIIUU0yRiGb45J0l3JE
+	 qSGfwEjjXh2q30puf0gMRnS2P2/baFtsZIt3pEgYLkmt/U6ZpzFONl1izsKkXayRuV/Rd
+	 IatIDnHBp2FNrPCUYWaeQS3P9snhcDAaugJmH8FmCkU4XxlhG5hNbRfLduiiwmgTgIQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jBYidZZN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.66
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010066.outbound.protection.outlook.com [52.101.56.66])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jmbhoR6i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.48
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013048.outbound.protection.outlook.com [40.93.201.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E83E606A33F;
-	Tue,  8 Dec 2026 13:53:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E83E606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11CB9606A33A;
+	Tue,  8 Dec 2026 13:54:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11CB9606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jBYidZZN
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jmbhoR6i
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pdblfvJiRWZMznZso9xkglVG0nIqz98UYNDffS5REOaRCdO+8BYDBhdDVGqF6KzPROzc2aDfn0zswN8s/GT4UPq/IKhhL6ZvAIz/rwB2XBLL59mZQ9hiYLbamsrYEBaz0/ov67NmZKadx2FzbLTfuDd7GVSRWvGqLrtOrpkL9l0CZEgVEFQNpaefVHDchubc0vuySb9suo1XP0UTNI2oFlsC/7+nB3pMd+egi8NaYkAuZI3E4C+HRBIevK92jblSNWCzKq0JgOnDi6Vwdlt4iQVPRHn2e48W0ezVlbzebzBoVGSJEQflwbxRrlpn5PRN3umHSdDa4lUieZPmZ9QdoQ==
+ b=IzBiG6Tjc2QNoJvRtrDFiJ+2QK0y2o/1UWg+9w4h0UMIBOflBQ9pXX0O+M8ghh3cXTYdE1p5w6wlIdhp2tBngy6iWu5oxJbrXBplXSCYNf/zLJgDRKyKZV2Yxn3g4EV1jkfAuZexXrUaopxJyIhpRuJkmOrj8oHU5B69uwl6+avoPlC4J2frhWg1u6jZwCTeKl6UX7hcTUU5aMkzjB7hrRt4RB/rkKfMzxNdQ+gpf68uNTGtop6to7hQCKRnippO+Bb4ZtzhMCTHbYp8ZyXgofcq8mjxqA1n5rfXZt7rJhTW6d7RN8VNHtLLsiFwEjwRyCZuthfPLMlSQtYYtcWdcw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GFH2ikErp7ZOXh6peep0HDsORDv/gX5mPxhgSSucy38=;
- b=Y1kOsdDOsYUya8oNxVBRpfzSM7Mx5ymJz6rwlcWR3Z2Bm872Om5BCqZKV4DXy+jDGx48rhpzq9Dd2cVOAB14nvJld8gnCLm7UWPXFeVnRj+2LGJCVWmAfAjB+MZY0QIZrzNbl8SFyVWmGtxsipoE1jApdixhdpVKH9Tx7PfBVMk1FhCzQukRTtyBGaIVKFg58yhavFbusLmcI+Ah5n2NkYgrc9vHu2FQiIm1w02vj3OBTaL+oHmv836nTraUpy4mYLalcaRD9LfJVuzAyOKfwnkTMMk/0rIFt8T/J2vWX1ZfM+pfv2ru8oLifjT1XOeW6FaSgk8PKfFfAexL8dEZdA==
+ bh=BIsIqarkS9lcR9ZVhs6uFdOoQnXwrgtHFgfvYssGytU=;
+ b=Wn6HvVYLEw28qMScWJ4wHN8gEDcsOJpCswkmY364uOPiAwVoCI5gksNqU6EaM2Yye73qEgOtv0hKQ3UZnhsB4qyhfWY2GhKuPV6fvQTYOXcZQa1fV7FXNDMepPQZ+2uVVEWm58U09ixbjTxPNEjHykwtiajEvcW1OmlVyQOhG+UEVuKrtiNk07HBi6lDadRmSCgJuUhMpM9C6azUoMhiWZkh5rT6pYXF2LChqHfcB4scZEgUkv8qEmgbAZGeFpjXm37vHN2uv+e21jyhb1EriFjkFtH4+2FpqYxIJDtuab3jGYsEFsdGemepwfHsmofYLGPsanLDcb3PIpCSYedJ3Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GFH2ikErp7ZOXh6peep0HDsORDv/gX5mPxhgSSucy38=;
- b=jBYidZZNZjPTSHy7N40/kRbLKcAMsncJF6kedVRdORIfzaTYsBad8qNWCNC4MqEjcclDdXpsIc/uy4Lg+/U3gPf9bPm7/XTgVqPIodNsvw7Bjkmp8Y1sKoJM2nTf0TSxL1iwYixVYVh64O2Oq/FTwyssX4hrriF3fAAgqfBcrXTqYen2A1AtFnEKYrIuzf5qUjPbmhF3BFpdTFLjMSGx13jTOBAigB6EoSlc1/3nbtFRiKQ8r24/RdS+ScLh4R+mI+TS7/1PACFVokViBbz4KipF6foI2sf61E/jGRbFEhc4uP/o58ZIT/N4P02L/4OH609lucA1X+viwzb7tLQfEQ==
-Received: from MW4PR04CA0129.namprd04.prod.outlook.com (2603:10b6:303:84::14)
- by DS0PR12MB7680.namprd12.prod.outlook.com (2603:10b6:8:11c::13) with
+ bh=BIsIqarkS9lcR9ZVhs6uFdOoQnXwrgtHFgfvYssGytU=;
+ b=jmbhoR6iYPA6V6im3whWpe5Y2glcIK6ku29t0ujJl/MhD9vQtSv55eUM9szyyztXvbChbAjSW4OVefwpKH2d4DLeaZzcgKBQ1PZyXkdFXyn3OxwDNxp17ue0HZW4zZ1WZ4Xjh05LYQQGNsem9IA8cS/hB4lkU1YKN6HkHlAacDTjmKBuDDnP/PzzA8JhSQzZOGQlIh1N4VjdccICfxTZpxhrYXOMvZnhVEaumEX+YbBQ2zHeAIhLVaqZBbwIFfnYOKJ0ahD4228Sf0ie/MZjaH4MzzpV8pnSBMHb2313Web3+Of21KUZVfPbucZy+iDfwZUiwKk59JZSwlMe72i7Yw==
+Received: from BY5PR04CA0002.namprd04.prod.outlook.com (2603:10b6:a03:1d0::12)
+ by SA1PR12MB999085.namprd12.prod.outlook.com (2603:10b6:806:4a2::7) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 13:53:48 +0000
-Received: from SJ5PEPF000001D0.namprd05.prod.outlook.com
- (2603:10b6:303:84:cafe::65) by MW4PR04CA0129.outlook.office365.com
- (2603:10b6:303:84::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Tue, 8
- Dec 2026 13:53:48 +0000
+ 2026 13:53:57 +0000
+Received: from SJ1PEPF00002326.namprd03.prod.outlook.com
+ (2603:10b6:a03:1d0:cafe::42) by BY5PR04CA0002.outlook.office365.com
+ (2603:10b6:a03:1d0::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
+ Dec 2026 13:53:57 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
 Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- SJ5PEPF000001D0.mail.protection.outlook.com (10.167.242.52) with Microsoft
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ SJ1PEPF00002326.mail.protection.outlook.com (10.167.242.89) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 13:53:48 +0000
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 13:53:57 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 05:53:26 -0800
+ 2026 05:53:36 -0800
 Received: from [127.0.1.1] (10.126.231.37) by rnnvmail201.nvidia.com
  (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 05:53:22 -0800
+ 2026 05:53:33 -0800
 From: Jon Hunter <jonathanh@nvidia.com>
-Date: Tue, 8 Dec 2026 13:52:43 +0000
-Subject: [PATCH v3 08/11] usb: gadget: tegra-xudc: Add support for Tegra238
+Date: Tue, 8 Dec 2026 13:52:46 +0000
+Subject: [PATCH v3 11/11] usb: gadget: tegra-xudc: Add support for Tegra264
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,7 +106,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261208-tegra-usb-v3-8-64bea49895d1@nvidia.com>
+Message-ID: <20261208-tegra-usb-v3-11-64bea49895d1@nvidia.com>
 References: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
 In-Reply-To: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Rob Herring
@@ -123,121 +123,159 @@ X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001D0:EE_|DS0PR12MB7680:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4ceecc3f-e33f-4144-fa60-08df5532af23
+X-MS-TrafficTypeDiagnostic: SJ1PEPF00002326:EE_|SA1PR12MB999085:EE_
+X-MS-Office365-Filtering-Correlation-Id: dd6c506c-8b2a-4e6d-b1bb-08df5532b44b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|82310400026|23010399003|1800799024|36860700016|11063799006|261009223027099003|18002099003|22082099003|261028144727099003|10067099003|56012099006|261021121427099003|261102123227099003|261026140227099003|261026121527099003|261021123027099003|261022075727099003|261022105027099003;
+	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|7416014|23010399003|376014|18002099003|22082099003|10067099003|56012099006|261022075727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	LktyqO5wcmLBx8Gl1TN4X5GI45b9ygqXPiMq8Nz5v8lPZZN4oUDM7fZrSziD1+EA78I22loJ+c5QgQd1jHuQGPaFT9QxlvLr8IfBb55GEblNqMPeo9I6JNc57124RoRnoVkebyz2sp7yKT600eWJPEzAUW7e6I9t8nrX1pbMb0MkoLrWewVebyp4MUOiWCkmQs0DWKalwjSVqp4T5KCHZywiLDgE5/Av4ZSx5wQRJ7FKJ9WF31Oa0Cky03mWGT1tNQgQRDbeYF0BRv6sownSihoxyuZ4zquC+JseQLSCtcAQsmmzfqWhUKQqmiTwWCxC/Jrj4DvHUDipfofxD/iMuo8mHyE0d2wQ63OqSmd5j0leHHZeuKqJ7GbR+D3irqRQ7az02f3Ze8FQ249cNNcTSYW9D8T7KRiaRAtAgG8jU2kIJuYEfvSV0geJquTAn0pwP5PFmqWYOSf+1o5HYLwTUyg2ED4HbonXwGGDhwMbU8uLaNe5B0GEQ3ftUEnLRdTGRjXrc42XwByhfr+U1ocSxK86guD92kC6Vom4rMHT/COkxRi0YADAdzg2dI4MyyPdPR6IhUocgBjezzVceDCA77+MO5T1llReCGlh1NgucAePnZ4UJwzzxK6buO/0EEqtHMNmf03PQlT59jMptH2IwvjSPaspBsekLdQ5zHX74uPYj6HRyUjGMe0iehTftaYpmzxLQ5xFfARlnQqbGIJAPA==
+	LMbtf7238nWWNIOUCdTV7ISzNCAx1Ut5xObIU8tXMZxlmrQXd/x+/q6mg7vnYGllQWVJsedzc0KwfWoDFUPqFKgnmsZZVRvf69XLVJjsk6MOqlXLT6LjctYjEqzU1eSyE+/qSMwHA7qiRdvGU8c57qTjL+8KV2Id2Y1HpObC6gRvQVKuCBRwoL8toDeKeE6hQYQcVBHoD7SawMzPU38HvBamEuDJqPZJVQu4xAutbz61bdv0uoaH24iYy3gOzB54Quw4h9ol28r1xL5+rZ5ByA03WSjo+6bGNqxG2nsXwfIYEBetvM7bVKBYThlwlEbtKyATTfqEXIhqR6av+Xf6blVw97snlHgEuwhJIt1RIB7ViCYSBaEkE8TpQRdoFfReyOwQo9aBiHCcUxpHmsFYo6i5lEySgt8dAlaJb2DfAWlwMsELKtrlAcPodgzbYKUDGaN7ApQSxU9MqYMm7CsnRJurjnmJfOXO4snWStVDwt0Cshdv51M+CJJjMqtrSMz8mGymNEej/M9UVLPkqEMI4IHjROpHTdTTyRrM1PT8ddlAIcBkjCsZxvKfLNSEh9vowLLCjCOlJXBBOfhWC1t5HMg5trU1rYyx7BZ1I23LwSzZlJtLZfyGpvoEGUZ1F79aWoeCPT4QVFB+3Yy5ONZ42YGmEw2zTgpAJbwqr1Gucd94eAo8WpIxVJpwawDxg2V4a73iD3r1re6vIRR/w5fkng==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(23010399003)(1800799024)(36860700016)(11063799006)(261009223027099003)(18002099003)(22082099003)(261028144727099003)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261026140227099003)(261026121527099003)(261021123027099003)(261022075727099003)(261022105027099003);DIR:OUT;SFP:1101;
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(7416014)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261022075727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	0m/JpzRc8pzCtZvfvr3m8dUJGCH2XzxEQJJJRO57i0rTpODhaSYkNCW1RuTWzSB57/s4t24r2RR6LwRNxeiK141OhKL3gPxZnnrr2w243lIFCWWm7rKNqYGek3S7poadnVKpDrClPvRdcJ84xriyAOQuCz9w35z9+D8htWEkB8BxPOyafb20JLD6tb1rnoZ7dOiRLNkKGFVnXjhsLVLFV9v+K97R0xbObA20osBUu3/9YZimLBNilC1FYuE6Lxdkf3Ih22xnzYfOHAB7kEcK/BEF3L3yWTKhhVLLHpIaCJWvP4/mHLwN1iZzTiUSLFg2GRs0zQRr/hxNlyvLc/v/InY2eRn9SI3hyDarmza1t1m9Xlu5uJA+8nvYE2xbDSqHTvye7mXctFHfnDTEF747IB7ttTlo9HTjQtxpyFvI8To8HIIAb99+Y6jGKFO53Uwl
+	udxqMqn7TBLv11wyeJB1pYOim40eNYQIhrTCpEvBaGHxbdng6kdeF82uNzbE/danZZweyhB8n+NV1JPFPl5iXxlJoAT1hdpHWYgYdagVyZpZVAoBvx22ehHCxrtYRKUJFSR4gsmZ4/ozMfLXF3HGkzacDwH3fYYV1p6FmU3WYuPWoJ+Bj5Of0+HvfbSnVeGLBvRPqGWw6eWHV5Ft+UxmUeLE/xwwp53YljEYl2kh3Hry8/MpwwZ0+QkXhG1DGtlmHlFg5KvOw8muGfAgkcum1F4e2WNLZpMgh00zbWdclCnKAXz/krc2HIzMe986QpLhMEMSHLGaNdjxPn0Z4d1QWPVW8hRCcnCfKI1mwG+alvOIQdE9ag3eytSu+YZIhtpgnnR8lGqUbIb89HbZoILdkt2XQ2sFWpRztnYerSDpEEggS3mzH1f4mX5RaR/9MdrI
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:53:48.4719
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:53:57.1130
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ceecc3f-e33f-4144-fa60-08df5532af23
+X-MS-Exchange-CrossTenant-Network-Message-Id: dd6c506c-8b2a-4e6d-b1bb-08df5532b44b
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	SJ5PEPF000001D0.namprd05.prod.outlook.com
+	SJ1PEPF00002326.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7680
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB999085
 
-Add XUDC support for the Tegra238 SoC which is similar to Tegra234 XUDC
-but only supports 3 PHYs compared to the 4 PHYs on the Tegra234.
-
-Unlike other Tegra devices, Tegra238 does not have powergates for the
-USB device and Superspeed controllers, so it only needs reset management
-for these controllers. Add a 'has_powergates' variable to the SoC data
-to select between power domains and reset controls. Acquire xusb_dev
-exclusively and xusb_ss shared because the latter is also used by the
-host controller.
-
-Handle the resets independently. During suspend and removal, assert DEV
-before SS and attempt both assertions without rollback. Always release
-the shared SS vote even if DEV assertion fails, so subsequent activation
-does not accumulate unmatched deassert votes. Log assertion failures and
-retain best-effort teardown behavior.
-
-During activation, deassert DEV before SS and unwind failed deassertions.
-Shared reset deassertion increments its count even on provider failure,
-so balance a failed SS deassertion before reasserting DEV and disabling
-clocks and regulators. A 'ss_reset_deasserted' flag has been added to
-ensure that the superspeed shared reset is only asserted on driver
-removal if it has been previously deasserted.
-
-Rename tegra_xudc_powergate and tegra_xudc_unpowergate to
-tegra_xudc_deactivate and tegra_xudc_activate because Tegra238 does not
-use powergates.
+Add support for the Tegra264 XUDC by adding the device-tree compatible
+string, SoC data and additional registers that need to be configured for
+Tegra264. The LMP ITP timer mask in the SSPX_CORE_CNT30 register is
+different for Tegra264 and so move the mask into the SoC data.
 
 Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
 ---
- drivers/usb/gadget/udc/tegra-xudc.c | 127 +++++++++++++++++++++++++++++++-----
- 1 file changed, 112 insertions(+), 15 deletions(-)
+ drivers/usb/gadget/udc/tegra-xudc.c | 61 ++++++++++++++++++++++++++++++++++---
+ 1 file changed, 56 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/usb/gadget/udc/tegra-xudc.c b/drivers/usb/gadget/udc/tegra-xudc.c
-index 475020f850e2d866a866dde4a1dc7b7d323750f6..dd196c20a8d1a160980f10a0714d84f68a45ef07 100644
+index 8ec49b25c349b03c47c95915c0c5c71771d9d70d..e24450bf9550e1fdc21ba1c73ef47bf7be4e92c7 100644
 --- a/drivers/usb/gadget/udc/tegra-xudc.c
 +++ b/drivers/usb/gadget/udc/tegra-xudc.c
-@@ -501,6 +501,10 @@ struct tegra_xudc {
+@@ -146,10 +146,15 @@
+ #define SSPX_CORE_CNT0 0x10
+ #define  SSPX_CORE_CNT0_PING_TBURST_MASK GENMASK(7, 0)
+ #define  SSPX_CORE_CNT0_PING_TBURST(x) ((x) & SSPX_CORE_CNT0_PING_TBURST_MASK)
++#define SSPX_CORE_CNT13 0x44
++#define  SSPX_CORE_CNT13_CRDTHP_TIMER_MASK GENMASK(11, 0)
++#define  SSPX_CORE_CNT13_CRDTHP_TIMER(x) ((x) & \
++				SSPX_CORE_CNT13_CRDTHP_TIMER_MASK)
++#define SSPX_CORE_CNT27 0x7c
++#define  SSPX_CORE_CNT27_PING_LFPS_TRPT_MASK GENMASK(29, 0)
++#define  SSPX_CORE_CNT27_PING_LFPS_TRPT(x) ((x) & \
++				SSPX_CORE_CNT27_PING_LFPS_TRPT_MASK)
+ #define SSPX_CORE_CNT30 0x88
+-#define  SSPX_CORE_CNT30_LMPITP_TIMER_MASK GENMASK(19, 0)
+-#define  SSPX_CORE_CNT30_LMPITP_TIMER(x) ((x) & \
+-					SSPX_CORE_CNT30_LMPITP_TIMER_MASK)
+ #define SSPX_CORE_CNT32 0x90
+ #define  SSPX_CORE_CNT32_POLL_TBURST_MAX_MASK GENMASK(7, 0)
+ #define  SSPX_CORE_CNT32_POLL_TBURST_MAX(x) ((x) & \
+@@ -553,9 +558,12 @@ struct tegra_xudc_soc {
+ 	unsigned int num_clks;
+ 	unsigned int num_phys;
+ 	unsigned int sspx_offset;
++	unsigned int crdthp_timer;
+ 	unsigned int lfps_ping;
++	unsigned int lfps_ping_trpt;
+ 	unsigned int lfps_poll;
+ 	unsigned int lmpitp_timer;
++	unsigned int lmpitp_timer_mask;
+ 	unsigned int u3_timeout;
+ 	bool u1_enable;
+ 	bool u2_enable;
+@@ -3434,11 +3442,25 @@ static void tegra_xudc_device_params_init(struct tegra_xudc *xudc)
+ 		xudc_writel(xudc, val, offset + SSPX_CORE_CNT0);
+ 	}
  
- 	struct clk_bulk_data *clks;
- 
-+	struct reset_control *dev_rst;
-+	struct reset_control *ss_rst;
-+	bool ss_reset_deasserted;
++	if (xudc->soc->crdthp_timer) {
++		val = xudc_readl(xudc, offset + SSPX_CORE_CNT13);
++		val &= ~(SSPX_CORE_CNT13_CRDTHP_TIMER_MASK);
++		val |= SSPX_CORE_CNT13_CRDTHP_TIMER(xudc->soc->crdthp_timer);
++		xudc_writel(xudc, val, offset + SSPX_CORE_CNT13);
++	}
 +
- 	bool device_mode;
- 	bool current_device_mode;
- 	struct work_struct usb_role_sw_work;
-@@ -556,6 +560,7 @@ struct tegra_xudc_soc {
- 	bool port_reset_quirk;
- 	bool port_speed_quirk;
- 	bool has_ipfs;
-+	bool has_powergates;
- };
- 
- static inline u32 fpci_readl(struct tegra_xudc *xudc, unsigned int offset)
-@@ -3670,6 +3675,7 @@ static struct tegra_xudc_soc tegra210_xudc_soc_data = {
- 	.port_reset_quirk = true,
- 	.port_speed_quirk = false,
- 	.has_ipfs = true,
-+	.has_powergates = true,
- };
- 
- static struct tegra_xudc_soc tegra186_xudc_soc_data = {
-@@ -3684,6 +3690,7 @@ static struct tegra_xudc_soc tegra186_xudc_soc_data = {
- 	.port_reset_quirk = false,
- 	.port_speed_quirk = false,
- 	.has_ipfs = false,
-+	.has_powergates = true,
- };
- 
- static struct tegra_xudc_soc tegra194_xudc_soc_data = {
-@@ -3698,6 +3705,7 @@ static struct tegra_xudc_soc tegra194_xudc_soc_data = {
- 	.port_reset_quirk = false,
- 	.port_speed_quirk = true,
- 	.has_ipfs = false,
-+	.has_powergates = true,
- };
- 
- static struct tegra_xudc_soc tegra234_xudc_soc_data = {
-@@ -3711,6 +3719,21 @@ static struct tegra_xudc_soc tegra234_xudc_soc_data = {
- 	.pls_quirk = false,
- 	.port_reset_quirk = false,
- 	.has_ipfs = false,
-+	.has_powergates = true,
-+};
++	if (xudc->soc->lfps_ping_trpt) {
++		val = xudc_readl(xudc, offset + SSPX_CORE_CNT27);
++		val &= ~(SSPX_CORE_CNT27_PING_LFPS_TRPT_MASK);
++		val |= SSPX_CORE_CNT27_PING_LFPS_TRPT(xudc->soc->lfps_ping_trpt);
++		xudc_writel(xudc, val, offset + SSPX_CORE_CNT27);
++	}
 +
-+static struct tegra_xudc_soc tegra238_xudc_soc_data = {
+ 	if (xudc->soc->lmpitp_timer) {
+ 		/* Default tPortConfiguration timeout is too small. */
+ 		val = xudc_readl(xudc, offset + SSPX_CORE_CNT30);
+-		val &= ~(SSPX_CORE_CNT30_LMPITP_TIMER_MASK);
+-		val |= SSPX_CORE_CNT30_LMPITP_TIMER(xudc->soc->lmpitp_timer);
++		val &= ~(xudc->soc->lmpitp_timer_mask);
++		val |= xudc->soc->lmpitp_timer & xudc->soc->lmpitp_timer_mask;
+ 		xudc_writel(xudc, val, offset + SSPX_CORE_CNT30);
+ 	}
+ 
+@@ -3684,6 +3706,7 @@ static struct tegra_xudc_soc tegra210_xudc_soc_data = {
+ 	.lfps_ping = 0xa,
+ 	.lfps_poll = 0xb0, /* 1.45us */
+ 	.lmpitp_timer = 0x978,
++	.lmpitp_timer_mask = GENMASK(19, 0),
+ 	.u3_timeout = 0x5dc0,
+ 	.u1_enable = false,
+ 	.u2_enable = true,
+@@ -3704,6 +3727,7 @@ static struct tegra_xudc_soc tegra186_xudc_soc_data = {
+ 	.lfps_ping = 0xa,
+ 	.lfps_poll = 0xb0, /* 1.45us */
+ 	.lmpitp_timer = 0x978,
++	.lmpitp_timer_mask = GENMASK(19, 0),
+ 	.u3_timeout = 0x5dc0,
+ 	.u1_enable = true,
+ 	.u2_enable = true,
+@@ -3724,6 +3748,7 @@ static struct tegra_xudc_soc tegra194_xudc_soc_data = {
+ 	.lfps_ping = 0xa,
+ 	.lfps_poll = 0xb0, /* 1.45us */
+ 	.lmpitp_timer = 0x978,
++	.lmpitp_timer_mask = GENMASK(19, 0),
+ 	.u3_timeout = 0x5dc0,
+ 	.u1_enable = true,
+ 	.u2_enable = true,
+@@ -3744,6 +3769,7 @@ static struct tegra_xudc_soc tegra234_xudc_soc_data = {
+ 	.lfps_ping = 0xa,
+ 	.lfps_poll = 0xb0, /* 1.45us */
+ 	.lmpitp_timer = 0x978,
++	.lmpitp_timer_mask = GENMASK(19, 0),
+ 	.u3_timeout = 0x5dc0,
+ 	.u1_enable = true,
+ 	.u2_enable = true,
+@@ -3763,6 +3789,7 @@ static struct tegra_xudc_soc tegra238_xudc_soc_data = {
+ 	.lfps_ping = 0xa,
+ 	.lfps_poll = 0xb0, /* 1.45us */
+ 	.lmpitp_timer = 0x978,
++	.lmpitp_timer_mask = GENMASK(19, 0),
+ 	.u3_timeout = 0x5dc0,
+ 	.u1_enable = true,
+ 	.u2_enable = true,
+@@ -3774,6 +3801,26 @@ static struct tegra_xudc_soc tegra238_xudc_soc_data = {
+ 	.has_powergates = false,
+ };
+ 
++static struct tegra_xudc_soc tegra264_xudc_soc_data = {
 +	.clock_names = tegra186_xudc_clock_names,
 +	.num_clks = ARRAY_SIZE(tegra186_xudc_clock_names),
-+	.num_phys = 3,
++	.num_phys = 4,
++	.sspx_offset = 0x4000,
++	.crdthp_timer = 0x33,
++	.lfps_ping_trpt = 0x7a1200,
++	.lfps_poll = 0x3b, /* 1.466us */
++	.lmpitp_timer = 0xc9,
++	.lmpitp_timer_mask = GENMASK(11, 0),
 +	.u1_enable = true,
 +	.u2_enable = true,
 +	.lpm_enable = true,
@@ -245,209 +283,23 @@ index 475020f850e2d866a866dde4a1dc7b7d323750f6..dd196c20a8d1a160980f10a0714d84f6
 +	.pls_quirk = false,
 +	.port_reset_quirk = false,
 +	.has_ipfs = false,
-+	.has_powergates = false,
- };
- 
++	.has_powergates = true,
++};
++
  static const struct of_device_id tegra_xudc_of_match[] = {
-@@ -3730,6 +3753,10 @@ static const struct of_device_id tegra_xudc_of_match[] = {
- 		.compatible = "nvidia,tegra234-xudc",
- 		.data = &tegra234_xudc_soc_data
+ 	{
+ 		.compatible = "nvidia,tegra210-xudc",
+@@ -3795,6 +3842,10 @@ static const struct of_device_id tegra_xudc_of_match[] = {
+ 		.compatible = "nvidia,tegra238-xudc",
+ 		.data = &tegra238_xudc_soc_data
  	},
 +	{
-+		.compatible = "nvidia,tegra238-xudc",
-+		.data = &tegra238_xudc_soc_data
++		.compatible = "nvidia,tegra264-xudc",
++		.data = &tegra264_xudc_soc_data
 +	},
  	{ }
  };
  MODULE_DEVICE_TABLE(of, tegra_xudc_of_match);
-@@ -3870,9 +3897,25 @@ static int tegra_xudc_probe(struct platform_device *pdev)
- 	if (err)
- 		goto disable_regulator;
- 
--	err = tegra_xudc_powerdomain_init(xudc);
--	if (err)
--		goto put_powerdomains;
-+	if (xudc->soc->has_powergates) {
-+		err = tegra_xudc_powerdomain_init(xudc);
-+		if (err)
-+			goto put_powerdomains;
-+	} else {
-+		xudc->dev_rst = devm_reset_control_get_exclusive(xudc->dev, "dev");
-+		if (IS_ERR(xudc->dev_rst)) {
-+			err = PTR_ERR(xudc->dev_rst);
-+			dev_err(xudc->dev, "failed to get device reset: %d\n", err);
-+			goto disable_regulator;
-+		}
-+
-+		xudc->ss_rst = devm_reset_control_get_shared(xudc->dev, "ss");
-+		if (IS_ERR(xudc->ss_rst)) {
-+			err = PTR_ERR(xudc->ss_rst);
-+			dev_err(xudc->dev, "failed to get SS reset: %d\n", err);
-+			goto disable_regulator;
-+		}
-+	}
- 
- 	err = tegra_xudc_phy_init(xudc);
- 	if (err)
-@@ -3937,6 +3980,29 @@ static int tegra_xudc_probe(struct platform_device *pdev)
- 	return err;
- }
- 
-+static void tegra_xudc_assert_resets(struct tegra_xudc *xudc)
-+{
-+	int err;
-+
-+	err = reset_control_assert(xudc->dev_rst);
-+	if (err)
-+		dev_err(xudc->dev, "failed to assert device reset: %d\n", err);
-+
-+	if (!xudc->ss_reset_deasserted)
-+		return;
-+
-+	/* The shared reset count is decremented even if assertion fails. */
-+	xudc->ss_reset_deasserted = false;
-+
-+	/*
-+	 * Release the shared SS reset vote even if the device reset fails,
-+	 * otherwise the next activation adds an unbalanced deassert vote.
-+	 */
-+	err = reset_control_assert(xudc->ss_rst);
-+	if (err)
-+		dev_err(xudc->dev, "failed to assert SS reset: %d\n", err);
-+}
-+
- static void tegra_xudc_remove(struct platform_device *pdev)
- {
- 	struct tegra_xudc *xudc = platform_get_drvdata(pdev);
-@@ -3959,7 +4025,10 @@ static void tegra_xudc_remove(struct platform_device *pdev)
- 	tegra_xudc_free_eps(xudc);
- 	tegra_xudc_free_event_ring(xudc);
- 
--	tegra_xudc_powerdomain_remove(xudc);
-+	if (xudc->soc->has_powergates)
-+		tegra_xudc_powerdomain_remove(xudc);
-+	else
-+		tegra_xudc_assert_resets(xudc);
- 
- 	regulator_bulk_disable(xudc->soc->num_supplies, xudc->supplies);
- 
-@@ -3976,12 +4045,12 @@ static void tegra_xudc_remove(struct platform_device *pdev)
- 	tegra_xusb_padctl_put(xudc->padctl);
- }
- 
--static int __maybe_unused tegra_xudc_powergate(struct tegra_xudc *xudc)
-+static int __maybe_unused tegra_xudc_deactivate(struct tegra_xudc *xudc)
- {
- 	unsigned long flags;
- 	u32 val;
- 
--	dev_dbg(xudc->dev, "entering ELPG\n");
-+	dev_dbg(xudc->dev, "entering %s\n", __func__);
- 
- 	spin_lock_irqsave(&xudc->lock, flags);
- 
-@@ -4000,16 +4069,19 @@ static int __maybe_unused tegra_xudc_powergate(struct tegra_xudc *xudc)
- 
- 	regulator_bulk_disable(xudc->soc->num_supplies, xudc->supplies);
- 
--	dev_dbg(xudc->dev, "entering ELPG done\n");
-+	if (!xudc->soc->has_powergates)
-+		tegra_xudc_assert_resets(xudc);
-+
-+	dev_dbg(xudc->dev, "exiting %s\n", __func__);
- 	return 0;
- }
- 
--static int __maybe_unused tegra_xudc_unpowergate(struct tegra_xudc *xudc)
-+static int __maybe_unused tegra_xudc_activate(struct tegra_xudc *xudc)
- {
- 	unsigned long flags;
- 	int err;
- 
--	dev_dbg(xudc->dev, "exiting ELPG\n");
-+	dev_dbg(xudc->dev, "entering %s\n", __func__);
- 
- 	err = regulator_bulk_enable(xudc->soc->num_supplies,
- 			xudc->supplies);
-@@ -4018,7 +4090,23 @@ static int __maybe_unused tegra_xudc_unpowergate(struct tegra_xudc *xudc)
- 
- 	err = clk_bulk_prepare_enable(xudc->soc->num_clks, xudc->clks);
- 	if (err < 0)
--		return err;
-+		goto err_clocks;
-+
-+	if (!xudc->soc->has_powergates) {
-+		err = reset_control_deassert(xudc->dev_rst);
-+		if (err) {
-+			dev_err(xudc->dev, "failed to deassert device reset: %d\n", err);
-+			goto assert_dev;
-+		}
-+
-+		err = reset_control_deassert(xudc->ss_rst);
-+		if (err) {
-+			dev_err(xudc->dev, "failed to deassert SS reset: %d\n", err);
-+			goto assert_ss;
-+		}
-+
-+		xudc->ss_reset_deasserted = true;
-+	}
- 
- 	tegra_xudc_fpci_ipfs_init(xudc);
- 
-@@ -4035,8 +4123,17 @@ static int __maybe_unused tegra_xudc_unpowergate(struct tegra_xudc *xudc)
- 	xudc->powergated = false;
- 	spin_unlock_irqrestore(&xudc->lock, flags);
- 
--	dev_dbg(xudc->dev, "exiting ELPG done\n");
-+	dev_dbg(xudc->dev, "exiting %s\n", __func__);
- 	return 0;
-+
-+assert_ss:
-+	reset_control_assert(xudc->ss_rst);
-+assert_dev:
-+	reset_control_assert(xudc->dev_rst);
-+	clk_bulk_disable_unprepare(xudc->soc->num_clks, xudc->clks);
-+err_clocks:
-+	regulator_bulk_disable(xudc->soc->num_supplies, xudc->supplies);
-+	return err;
- }
- 
- static int __maybe_unused tegra_xudc_suspend(struct device *dev)
-@@ -4053,7 +4150,7 @@ static int __maybe_unused tegra_xudc_suspend(struct device *dev)
- 	if (!pm_runtime_status_suspended(dev)) {
- 		/* Forcibly disconnect before powergating. */
- 		tegra_xudc_device_mode_off(xudc);
--		tegra_xudc_powergate(xudc);
-+		tegra_xudc_deactivate(xudc);
- 	}
- 
- 	pm_runtime_disable(dev);
-@@ -4068,7 +4165,7 @@ static int __maybe_unused tegra_xudc_resume(struct device *dev)
- 	int err;
- 
- 	if (!pm_runtime_status_suspended(dev)) {
--		err = tegra_xudc_unpowergate(xudc);
-+		err = tegra_xudc_activate(xudc);
- 		if (err < 0)
- 			return err;
- 	}
-@@ -4088,14 +4185,14 @@ static int __maybe_unused tegra_xudc_runtime_suspend(struct device *dev)
- {
- 	struct tegra_xudc *xudc = dev_get_drvdata(dev);
- 
--	return tegra_xudc_powergate(xudc);
-+	return tegra_xudc_deactivate(xudc);
- }
- 
- static int __maybe_unused tegra_xudc_runtime_resume(struct device *dev)
- {
- 	struct tegra_xudc *xudc = dev_get_drvdata(dev);
- 
--	return tegra_xudc_unpowergate(xudc);
-+	return tegra_xudc_activate(xudc);
- }
- 
- static const struct dev_pm_ops tegra_xudc_pm_ops = {
 
 -- 
 2.43.0
