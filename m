@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758305;
-	b=PHtvd6cdS6XeumN9o/0MUNXE0WsJ5O2MfCTT+8Pbi4OC8Tggyj/yrPiaWHS27OsqAkhv
-	 zc+N3KqPID97lglezEwYFr1UsO2gv7djIw20XADywqb2scjSWFyNyaPfEJX7rAFrqnYh4
-	 tgKq9+XmzmQntBSrcSUGgRc+e3CDqnesBM3KypG58qBMJBNqqdyLuqAA5ehL60mVZNtyD
-	 o8eb1BrC4EuJNRo/tOJtXfCxZduen0PLkMexRKdc1uPWfWj0SB3+R1OV5BRO8q+nO0+Me
-	 /1X1y1bQQIPeTb1gmwm7LCBe8fTMzYUdRtkkm4x6dZIz4NEjTZWVpwJghC7fmX9oSmg==
+	t=1796758832;
+	b=D9OnVjZZoBhyL37Nhu3jPh1HDgZPZhItAYiUQ2gwwYaYo5JbcvSr52SCjvG7aEcZoRWn
+	 cFSE5Xfkp+ZWxpWGN3VwJnb6Bx/bAL5RaO120aZewVGv1AcER7xym9dyGowzpFadLvuMF
+	 f+NyZqTTOWz3Lrv6BD+holuuKhj0DC2H6pKPmfAZhcNE2MNwq9X0/m5B0jWyqDWz99Aut
+	 9gEv+tcq9pAWY0GPFDmmVv8Py3MdEsTuqnRgrv3OT38B5Qtyr5hSKmy/VivhthTWbXBMM
+	 48o2e2MqiY3sdK5aoBsP/kwnKfrzFclqB+eDT3dPQpm17TmoAZ4GiUoe4tqFyiq5eQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758832;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wiogHTePqFIuaHL3WHlgc7EMOJwLUjFsQaV35MBfp3g=;
-	b=XFCB12fNYBlzLQlBCdW4cWrh9LOXIYgR+yg+t+HlxOkJ17zKnOJYlV24pI1xodMnNUnQ
-	 GeICBbFv0mMmPCFxoEj8cuPuzeZubrbJQL/2Ms/B1aNITrP04HyX/1cWyIKPkosPyO89R
-	 4NT14cyaMCSnqiJ4j0ETaPvV5cYWQOQLjd1cyszOUaAA9C+FZ/daixVnK+WcvgRh62U6g
-	 /bamgr5goBndXEkH3yBk+txkBTeOD1Un0fw3jfTwB0cageSe59p9gbb2gZ2GDh/J46Mpo
-	 NaJEuiot6fngPTHVclTIPPce2JMILvcP+w9bYc2f05KOLD+Lp4QEdkHgJCus2IR6/Vg==
+	bh=mdKyuHHbdM+4xC0PV5dw+6+jzVlmQjVuie7dcCtFd/s=;
+	b=r7NpQUg+ldmaFfgonRdubJdohRMwTAcoVVzLlYVNOPGDAfmlkqhxYT8QieNXnOOvVi/R
+	 4bmqPSDbA40hF4qur42moTH6I2Iox93BGnTQgrJwg/+qJGmjm8TyUUUH+Rfz+AHc6HeJ7
+	 acONGXKrjvWvStKTduILR1ZcvTqkT5l/oi9oZo0NA35PD4recZ+pPILhUQ0oCnxxSNDVE
+	 hWukXwmMrjPmFvLsnozSUpQZXm+3wDd/wrLv5jR9jPg24bhQh5ReYW/FCCiEpSY0lo6OJ
+	 osD5qB3oIeDDPdF2x3L7RseuM8QsdcmhQUg1IO3OR4I04roAjYQfOwPD0oS+sLNbPfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy7Aa+RT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dSeYZK/Z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1750606A32D;
-	Tue,  8 Dec 2026 19:31:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37AB606A31D;
+	Tue,  8 Dec 2026 19:40:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy7Aa+RT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A94531F00A13;
-	Tue,  8 Dec 2026 19:31:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dSeYZK/Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E00F1F0092B;
+	Tue,  8 Dec 2026 19:40:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796758304;
-	bh=wiogHTePqFIuaHL3WHlgc7EMOJwLUjFsQaV35MBfp3g=;
+	s=k20260515; t=1796758832;
+	bh=mdKyuHHbdM+4xC0PV5dw+6+jzVlmQjVuie7dcCtFd/s=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cy7Aa+RTt8X0evKlsXHmBE3eGGgXu4cjrrsWc6klephztJ5dJBCOFvSRcmfv+c1Vx
-	 MWqCUjHo/S6/xCyQQ3kwDWypMipE4XlzCERIa2vxEG/avco43dSdACjPKCJGZlqTzv
-	 ACYfPssv1bW9SUxdAJ5Kye1yvvv4yIPKP72lJDk5yA5XrllsQ4W3w8Hlce6f/Ji6yF
-	 8zySFRSkvg+uB2ycxZIgletrd8vCDFHJ3ShY137+vzPxVk9iJdOXKrb/fvh84bPXQ8
-	 mVodRh82v9fr8hOhAkl6+3jhze4Mu3kav71/7WVcwP+oANEryp8tob6999GdJqYRxL
-	 Omelhbvnf/7Lg==
-Date: Tue, 8 Dec 2026 19:31:40 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Emfox Zhou <emfox@debian.org>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, arnd@arndb.de, daniel@thingy.jp,
-	romain.perier@gmail.com
-Subject: Re: [PATCH 2/4] dt-bindings: arm: mstar: add the M7642 and the
- FFALCON 65S535D Pro
-Message-ID: <20261208-caress-richness-4338e41b2615@spud>
-References: <20261208073144.2257688-1-emfox@debian.org>
- <20261208073144.2257688-3-emfox@debian.org>
+	b=dSeYZK/ZvKMvHVTUh/aANw6jm3nB1IOIO6gIWd7WiuRHvh5I6xqM2sis5K2FWmQ21
+	 jgqaltjJTXN6mfZNpvNYhsgy4RNNgPrVNqXoN6IkbFEvtB8JUjV5FrQhEhmUCGPNMJ
+	 +3QVVvrztEkd+viYgu5GcqpV4clLJGMrbgAaJnZX2vgPmXOq/GIoMBzIkT/9wPf2x+
+	 I0uyPc8HlO8MUfVdtdT3Tu0AG9ebMG7TtJThU+2aLtSwXqzIMZOYywqutMdT4pFzMb
+	 mGXyiQIz2HCRpv1KL7rGk/d0wxHHD1gDqLMUGe1zqCD7MohY+yGEh2GW84cGQTv+yG
+	 JeWm/ynPI1sNA==
+Date: Tue, 8 Dec 2026 13:40:30 -0600
+From: Rob Herring <robh@kernel.org>
+To: Maxim Storetvedt <mstoretv@cern.ch>
+Cc: andersson@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	lkml@antheas.dev, marcus@nazgul.ch, marijn.suijten@somainline.org,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, abel.vesa@oss.qualcomm.com,
+	johan@kernel.org, konradybcio@kernel.org, kirill@korins.ky
+Subject: Re: [PATCH v9 3/3] arm64: dts: qcom: Add hamoa Samsung Galaxy Book4
+ Edge devicetrees
+Message-ID: <20261208194030.GA2206218-robh@kernel.org>
+References: <20261122184337.6551-1-mstoretv@cern.ch>
+ <20261122184337.6551-4-mstoretv@cern.ch>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,27 +61,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="DBgXFzadGn0bWQ8r"
-Content-Disposition: inline
-In-Reply-To: <20261208073144.2257688-3-emfox@debian.org>
-
---DBgXFzadGn0bWQ8r
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20261122184337.6551-4-mstoretv@cern.ch>
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+On Sun, Nov 22, 2026 at 07:43:20PM +0100, Maxim Storetvedt wrote:
+> Adds devicetrees for the 14-inch and 16-inch hamoa SKUs of the
+> Samsung Galaxy Book4 Edge.
+> 
+> These use a common dtsi derived from nodes that were able to work on
+> Linux from the initial Galaxy Book4 Edge DTS by Marcus [1], combined
+> with the patch series for the Honor Magicbook Art 14, which shares
+> device similarities [2], together with a few more adjustments on top
+> of that again to get additional features working. Special thanks to
+> Jesse Ahn for helping expand on what would eventually become this
+> dtsi.
+> 
+> [1] https://lore.kernel.org/all/p3mhtj2rp6y2ezuwpd2gu7dwx5cbckfu4s4pazcudi4j2wogtr@4yecb2bkeyms/
+> [2] https://lore.kernel.org/all/20260629154812.9066-1-mail@etehtsea.me/
+> 
+> Co-developed-by: Marcus Glocker <marcus@nazgul.ch>
+> Signed-off-by: Marcus Glocker <marcus@nazgul.ch>
+> Co-developed-by: Kirill A. Korinsky <kirill@korins.ky>
+> Signed-off-by: Kirill A. Korinsky <kirill@korins.ky>
+> Signed-off-by: Maxim Storetvedt <mstoretv@cern.ch>
+> ---
 
---DBgXFzadGn0bWQ8r
-Content-Type: application/pgp-signature; name=signature.asc
+> +&panel {
+> +	compatible = "samsung,atna40cu07", "samsung,atna33xc20";
+> +};
 
------BEGIN PGP SIGNATURE-----
+> +&panel {
+> +	compatible = "samsung,atna60cl07", "samsung,atna33xc20";
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhbHAAKCRB4tDGHoIJi
-0m+JAQDFKWCC81cBfsDNKSK0TE9AaBEjKjNqsn9bu8g1QbwzNgEA3DE/ctusXRBs
-tCG5vw6P2uRzWxS1OZjDMo8BKtzOrg0=
-=FAkl
------END PGP SIGNATURE-----
+Not documented. Now warnings in linux-next. Drop or fix.
 
---DBgXFzadGn0bWQ8r--
+Rob
