@@ -1,60 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712184;
-	b=uiCBi31na4h60CpmrL7NhHec1GW3oDFMWo9uqp0t2IJ7Cd40VMdx5tJhXtcaMADutGyS
-	 IpAEEVYZS1Gas5WEQarXh/G5O88z8gD7FuvQUBhOHUX2AY6rYRzXFjkT2BfL+LyL1pMgY
-	 uiI3ir3BA9040oEGHZ+K6fkjtHS2VmAKCmMUarIZFlMCBpV7DGZ5bZGMpzxbApAyplZ1o
-	 HNXXDwB6bU6h5BVdgOHI0TC/ybaLVBAMP7pjPFI/BS+5YDaegFYcaK4DB5lZRVwKy/6Am
-	 5Vr/uKb7s6zG2RakvpIktYTHAhi0orM0Y1sxz5eOWKyozs62ndIK3DsDCsef7PWs2xg==
+	t=1796712337;
+	b=qiSzo1i3aMfOWq7suITM5qDIvlff2q6YQDx8lwuQLvxGbDQOVWLwV1LFBjpMR/EDhEMN
+	 j5yQQyhrhHH1oa561SSBFBXTi4imaQdia9IA/n/4Qp8OSbWLreJVLHJqyJzrfnqLcjMlc
+	 wEKiekg2ebGIg6EroALD0QwR0bK8t2DeEtvU9AIkcUsJ3y79dmJAyh6nyqm+YYWHCi/oV
+	 kfU+4NDoQKHgHUSkaZiBxfsaFoleVba9sCYkCH7yFg8u+zAVNkYSzIYhZC+qMkhKkMD4x
+	 O7pirRWOHCf9DeeafQ+qBUVbDlnJ0M9OTbYmB8JcKr7Kr9L4Xz+ynJo3Whj6WqjmIlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712184;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=NU+cXX1iEIgrXp7N5nh1U9xAEKAiNHv5kG1ZGu3BBm0=;
-	b=cI03EFkTYmLPhpSEHbLg/7Ihn5wvQRuDKRlhF1/n3zjlzhpIXSP4PGAUV6OFNbWDllfA
-	 IsGVnQntIivQEJrlqLZ810X1hdDPErmFYQ4XPnwHBTaPlZ5Ndk3vuHZ08aReG3vIu1Uoc
-	 Y9tn2a8Q9wqhUdPzlOUeSHFSnUap9m1fdBeM4JItiJKM5MqAEeK7e+BQdiSs6Tim1nQzE
-	 0TmRi00ClDl0ssFSSW2qSGkB4ygFhEsd/J1i5CUisze6L5h1TI+iw9fYnRqUG9elHESwK
-	 1dEJktYptzodY5tqCCM+QvqQBXhXDmitqXSnBlG6fJWmO/DemlPjhc9b2o88lDXvYOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712337;
+	h=DMARC-Filter:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=GkWt0hOMP2SlSLetg6XpYgWPjxdNss59j69HpphjPpY=;
+	b=FgoobbikmAPdmREg3oD8tg2K3BYtR5ux/mTT9GipTBMmjsNj+ADJjq2uTvVYHQMoDfG4
+	 iLSfKgaQa2Bx/EJUeRf0fYDbWexPWVHkWoWuP18rONSwQHjoI4oMkYkYNSrjmRP/CkVCe
+	 MrHemqicvFSc1REnq+YqCrZ6rKarD/8cxlvCWgPbsm5i6cLD68TnX1xSoq6BjPrprPpnt
+	 odCoTv3xumJjxLWpOc0+xqPaCK+CstQJ8cwVgSTE0z7w2J/C6nrF2ninmNHafZlV2aAts
+	 XpJiBJbPvMnZGu5MIZBRI2UmgXjXEAzLNaY4GR+LKGwIch242msvgv3oAdLWkLPj7qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXawgpsq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	arc=none smtp.remote-ip=64.106.246.77
+Received: from mailsc.amlogic.com (unknown [64.106.246.77])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 002D5606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 06:43:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXawgpsq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DC441F0092B;
-	Tue,  8 Dec 2026 06:43:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796712183;
-	bh=NU+cXX1iEIgrXp7N5nh1U9xAEKAiNHv5kG1ZGu3BBm0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GXawgpsqCB6MxeguQNJW5LH8Jokc+8hJJjswn5An/ZwlqfN3rSav0D5b/CmFOe6em
-	 HPjhwJIgKiPgEzHKoYYI2VdTUCU1ve7hM635pYD8WCGZwYIY51R0aqYKZZCmI2X8ew
-	 bzqgCQEc0AoaqIi8YAiZagkQgOyb4h+VoeM6yBMqfGJPc248hF4cTI/uirUAG2AzeR
-	 xiIBKVKIbsqOAlfRL+FWEAnDYRqLb4eeBeEp8gxK4jCDuaaboS/kNGYpuxuobwQMvN
-	 3f7LTrlBHp1UkO49nFW/IAUIs+AT1nsRbyLa70lp2+fthCdzMiSZh9nxxDVzOfzPcW
-	 ZNOPbrLQlpFQQ==
-Message-ID: <sashiko-outbox-255881@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 2/4] dt-bindings: mtd: Describe the Cortina CS7542
- flash controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
- Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Rob
- Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>
-Cc: linux-mtd@lists.infradead.org, "Markus Elfring" <Markus.Elfring@web.de>, devicetree@vger.kernel.org
-In-Reply-To: <20261208-b4-cs7542-nand-v12-2-b28d2a8032e0@gmail.com>
-References: <20261208-b4-cs7542-nand-v12-0-b28d2a8032e0@gmail.com>
- <20261208-b4-cs7542-nand-v12-2-b28d2a8032e0@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 957A5606A31D;
+	Tue,  8 Dec 2026 06:45:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 957A5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+Received: from rd03-sz.software.amlogic (10.28.11.121) by mailsc.amlogic.com
+ (10.8.11.35) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 7 Dec
+ 2026 22:45:27 -0800
+From: zelong dong <zelong.dong@amlogic.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman
+	<khilman@baylibre.com>, Rob Herring <robh@kernel.org>, Martin Blumenstingl
+	<martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>,
+	Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol <mailhol@kernel.org>
+CC: <linux-kernel@vger.kernel.org>, <linux-amlogic@lists.infradead.org>,
+	<linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
+	<linux-can@vger.kernel.org>, Zelong Dong <zelong.dong@amlogic.com>
+Subject: [PATCH v1 0/3] can: flexcan: add support for Amlogic A9 SoC
+Date: Tue, 8 Dec 2026 14:45:10 +0800
+Message-ID: <20261208064513.857997-1-zelong.dong@amlogic.com>
+X-Mailer: git-send-email 2.47.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,66 +54,33 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 06:43:02 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: mtd: cs7542 nand-controller fails to constrain
-  nand@2..f
---
+From: Zelong Dong <zelong.dong@amlogic.com>
 
-commit 02467e7de394de34224e1c2d99e201fd4966fe7b
-Author: Fil Dunsky <filipp.dunsky@gmail.com>
+The Amlogic A9 SoC integrates a FlexCAN controller. Besides the standard
+FlexCAN register set it has a second register block holding the top-level
+controls (version, DMA configuration, timestamp and glitch filter), and it
+needs a dedicated "core" clock in addition to the "ipg" and "per" clocks.
 
-dt-bindings: mtd: Describe the Cortina CS7542 flash controller
+Changes in v1:
+- update FlexCAN driver rather than a new driver
 
-This patch adds the Device Tree binding schema for the Cortina Systems
-CS7542 flash controller, covering its shared registers, banked data
-aperture, and NAND, parallel NOR, and SPI flash child interfaces.
+Zelong Dong (3):
+  dt-bindings: net: can: flexcan: add amlogic a9 support
+  can: flexcan: add support for Amlogic A9 SoC
+  arm64: dts: amlogic: a9: add CAN controller
 
-> diff --git a/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.y=
-aml b/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml
-> new file mode 100644
-> index 0000000000000..8e3a08a81cdf8
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml
+ .../bindings/net/can/fsl,flexcan.yaml         | 55 +++++++++++--
+ .../dts/amlogic/amlogic-a9-a311y3-by401.dts   |  7 ++
+ arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi   | 31 +++++++
+ drivers/net/can/flexcan/flexcan-core.c        | 81 ++++++++++++++++++-
+ drivers/net/can/flexcan/flexcan.h             |  2 +
+ 5 files changed, 167 insertions(+), 9 deletions(-)
 
-[ ... ]
+-- 
+2.47.1
 
-> +  nand-controller:
-> +    type: object
-> +    $ref: /schemas/mtd/nand-controller.yaml#
-
-[ ... ]
-
-> +    patternProperties:
-> +      "^nand@[01]$":
-> +        type: object
-> +        $ref: /schemas/mtd/raw-nand-chip.yaml#
-> +        properties:
-> +          reg:
-> +            minimum: 0
-> +            maximum: 1
-> +        unevaluatedProperties: false
-> +
-> +    unevaluatedProperties: false
-
-[Severity: Low]
-Can nand@2 through nand@f child nodes bypass both the reg maximum and the
-chip-level unevaluatedProperties: false here?
-
-nand-controller.yaml matches ^nand@[a-f0-9]$ against raw-nand-chip.yaml,
-which has no upper bound on reg and sets additionalProperties: true.
-
-As a result, a node such as nand@2 with reg =3D <2> skips the local
-^nand@[01]$ subschema, yet is still marked evaluated by
-nand-controller.yaml.  The parent unevaluatedProperties: false then
-accepts it along with any unrecognized properties inside it.
-
-Matching ^nand@[a-f0-9]$ here (and rejecting ^nand@[2-9a-f]$ with false)
-would enforce the reg limit and chip-level unevaluatedProperties: false
-across all NAND child nodes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-b4-cs7542-=
-nand-v12-0-b28d2a8032e0@gmail.com?part=3D2
