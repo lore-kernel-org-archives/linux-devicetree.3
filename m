@@ -1,121 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796760194;
-	b=OEnYc8lsb+ng8TkZJxRgxPhoh8tAwAB1r1jeKIBWQqP5stSRXcxRA/B7Z2BCjSI7IO4W
-	 7RHMQaZtoGntHi1C1kmZiMyqxp8IyqAxmDJ6XD6YdvJzVwTQbOrGZSP/kCJvyHYQdu3Kf
-	 4hNXdSz9TBgfiN21PxNbdTB4MUBSfYb9tp9fOiTcL6UDY8gz/HgRuujV58kToJtq389o1
-	 iyPIwWdvl5/JUpWxvr5dSBsqvilD0RRYIO9O5nIFQCzIN9X7nQIYj7XujiN1lXAF3sqkF
-	 wS/AY3vz0XmmOoLFZaH/CpqbkBe6oErNjKQ7HVxYxSUu+bUbyv+d4xOC3k2PFguzhCQ==
+	t=1796760472;
+	b=nIABK7Hs7433bYJOH2ixDvh0QWS7NThPZEh1wZmmLhq9XOTptN75Ytzt/kZ//l4tXfes
+	 jxszIliLXPcDFwp2IRxAS9nMTSGPyiViJK9q8cj4IbD3zjGlVhNhsvL6YXRJZCj0BXHZO
+	 ZwVAtvBJ7KmJmGWw8X+pKdSwnY9B0o/tMG+0BJx2MCdNyQljE/3orua1fh3pTg4d8JY2k
+	 1oIqpDof+BYA3+RWYPXwsA4WBylYbN13xZe8a+F0liHhPr7Zj+29WuztyGNiRj61UntbU
+	 KgN9GdCUSjEBk3JQGTUoSdJbQK97QrXwGj2kryjJKN+fjnrZjnYiSWe8GsbK4yDyoAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760194;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=yOg0zTXZn3z5BjwuhDH0DFipL7YCDyST1iKoqzqn8+Y=;
-	b=ZUi26N49o5rdDjqiDiQBMw+4POxQPa3tS3BPgajcmT0amoIzoMgnrQlbEsh+csTYf5pR
-	 OwzBViR0Yc3WdhgXnWlyotV0b94VjFDH4yTgZYD0hwYHXiCtDhr30vE+V2kMAkFzN28JO
-	 AYqI38L19toiysRDlte6cnTjr6pt9667KhovdjxqK2kv1wUwB79KD/RMQCzhV62M4S5BY
-	 6taJa6xlZ0gkc68F4kX846UfJKwsMfjWxYxbXp2eCK9vMjLTKJvFM87OSLzqna1qgChov
-	 tkbZ6vK/APsCN+DPzTLc4Zaxf36tAeROnpfqmE//YfRxWulqd3lTNKuk1M2+aueKejQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760472;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lXXbMMmD/nK5AKSYP5TwR8t6pU19nvzRrOtNuX1kplc=;
+	b=pxJEcKtHm2HltQGvJgMxDHe50TrnjQYLVE2jJBRkW10I0scoybdAOWU3Wnn9rumZJ2pr
+	 BcFNWYRIcf74rY6ohD5Ie3tNTM0xISDqk5j1SuUUDCjNnjlUS4ZT+W4PUpQNjPrtVqveh
+	 bBvPD59Qz1lVozpTL0oO1i7P5msOGK0qbUnpHFU3pKlCIdWZWLbzxhasrEeCCPJa3F0EP
+	 UBX/6J9GVkeVomAw5UU9dxbEDSqGMK4+GAsSJJqDqYfWLqfr1DSa7TL/52HBp555PSKwc
+	 nFYYAM6FFCoap/evdxg94Qr3zCkN/B6F3xIOFZPehkVYOgF9qcpXasPBGchZDLsyMqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LIa85zIS;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bQlK5hvF;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KXOuLgFs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F014606A335
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 20:03:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F014606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63ED4606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 20:07:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LIa85zIS;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bQlK5hvF
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8Jwfvk3363614
-	for <devicetree@vger.kernel.org>; Tue, 8 Dec 2026 20:03:13 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=yOg0zTXZn3z
-	5BjwuhDH0DFipL7YCDyST1iKoqzqn8+Y=; b=LIa85zISa681w12jbz717GjF6mZ
-	sqzPcp1fIIRiWm0cGKSm8jI8VBDliwlYXvp4RWTrKPO2sssRPld2Zha380ov/hDZ
-	oq1OrSS3MVkOmoaADc4VjhBWQiG3WZIxkANjWBYbFN5dz9vqEBnHKcub7xtU6UPO
-	mqxhNNcD9VNobhAC9sAj1yKpBfeW8fwG8S2rP7bqG7Lxk6hJNMjDZ1kXLEqGswBf
-	eOVj+39cVjot8rWYJ54Xy7JXVEnzL/cOmP0ZXqW7fEsSkkfQLlli/1M0akNTVUBG
-	2Hupt3Kh35IkAAIOKdeID/CAhbS69aySR+VEh8BdwGa5kEjnuhwDopNaLAw==
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerh900nw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 20:03:13 +0000 (GMT)
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cc73895c7d5so106308a12.1
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 12:03:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796760192; x=1797364992; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yOg0zTXZn3z5BjwuhDH0DFipL7YCDyST1iKoqzqn8+Y=;
-        b=bQlK5hvF78OMkrXEoM2BhavhZCQqrfMJT4+jL6Jg05CgosZ4YtuA19fURlHQv5lhek
-         FyqIZSSQocvIsT3nx3bUmoIdzL1K4gBixyVxGycvh5sgI3stUNuvWqddkcBAUfeiYyb/
-         youyIacrGkarpyEGI4J0+sl5nS79/EBNki6GHlb0rDMKm445RS8aOWMind8bII4p3Ts+
-         VvlAtFpEZr560oObiLLZwBhUHqxx0mp6Kqul2wZwKT1EgXi/3Jv6f3ePl/bZ9EXF2Twi
-         eP3Zd02bbRujQ4gBG5O+27gk2Wo1uC93u1nwIgk70SZlPqycS90tq+e81k+7blUJtfth
-         4bxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796760192; x=1797364992;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yOg0zTXZn3z5BjwuhDH0DFipL7YCDyST1iKoqzqn8+Y=;
-        b=F1YfG2lSscoZfz848cVWvK6d97Mz68YCFdJ/K7hkQ2GH4zQzdRGENZjWJwwb6jnkAX
-         vLXBBCzCJ4K7g+LYiwggxPZqmFIrt9WwvjOIguPzIMp2d/SEFBeqr9ahSZgU6y/vufMP
-         GISCY9GynDAhQEQIc0Up1hGw23OCGJvUNMkwsvs/O9nTI7i7UhoazauT4ABIemvE5lC4
-         5ImVIa2X176azzXkiijtyHwuh5TUcoquVlQMtda7J35IPGrcY8ZctkLsDW+WeRn0VGGn
-         1gAj6vTUVnwHz9muw1UH6fbWtvhprNgvSC0KPYNaoC1fz51Jcl7U8PAT8RVMdSs3ynjd
-         EV8A==
-X-Forwarded-Encrypted: i=1; AL+hErGHo7FulsISVQZqcWAiK1FBQ4ARqIK/9+93ojSxj9x/6m22l0PBZnWiQ50Hh3yViLCszEgbUbU1aTlP@vger.kernel.org
-X-Gm-Message-State: APuU4Z8lUsiQpu2KC3AZZ0yjCV/0imk14WJt/MZBz1Jwzj7h6ENUvKPV
-	pwU1+YXcF7sEfQ0jjq5m27TLlN9nJw2W+3v+lq3a7GccGXSks8hniaBtYcgK4inosO4l4zImpGV
-	cWiXsksPdusJn6baJujJCelcQ4xCa2uAL0+xP5sLHPxwK9p5Q17b+N6rezb+rkvh8
-X-Gm-Gg: AZFdTZc8kwbRxbR7D6l9CqxJYG5FE5ql6rdQDOhXZMsE2bCOZHIUTksHtSRvgYAVXoY
-	45wQB/zXsSlZiAs5Y+jOzJg+H0ElFE7go0Zll1/c4hwoYB/x6jz/cboXbWCtH2fC45sfAkTgjRJ
-	Jf0GhiUinGmxX+YSRcf+sohtBejX42ewpxmPgANNZL6lFj5mfRubv1yhJSaeJ2xcMzITE0Ip4Fu
-	jZzyv0SPLq+xird3FW4HH4a88NEiPe/NkhLZEPF4W8XIfPiZGVdo9O0S2DQjmcTSpDUtNEqf5Sb
-	6a0I/ZdOuUohcZv9QEM9YaOwRALbSMu0Yk8c2sSXO/NHwhegyFpNFLuRxA9WcLHZj6DqLpP97dX
-	ocSi5EZI8138kRlyAhErq6rvk42wip2XnDUs5+jItpucnOFHZj5azrGfSsvtahgJTvKI3TxmLEr
-	qkZ9dcTsjacYG8JcrRHH8w/yb4bj5qBCuUGe1ZSfQSeWneDwTa5yewccA=
-X-Received: by 2002:a05:6a21:103:b0:3f0:9b9f:f29a with SMTP id adf61e73a8af0-41c56ca4c45mr391985637.2.1796760192287;
-        Tue, 08 Dec 2026 12:03:12 -0800 (PST)
-X-Received: by 2002:a05:6a21:103:b0:3f0:9b9f:f29a with SMTP id adf61e73a8af0-41c56ca4c45mr391949637.2.1796760191816;
-        Tue, 08 Dec 2026 12:03:11 -0800 (PST)
-Received: from hu-ymg-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17474d865sm108749a12.24.2026.12.08.12.03.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 12:03:11 -0800 (PST)
-From: Yadu M G <yadu.mg@oss.qualcomm.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2] dt-bindings: interrupt-controller: qcom,pdc: Document Seca PDC
-Date: Wed,  9 Dec 2026 01:33:01 +0530
-Message-ID: <20261208200301.937195-1-yadu.mg@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179630527077.127483.6572019673222177957.b4-reply@b4>
-References: <c0abcd9333f66bc8a61126bf450f808e69354fb3.1796214124.git.yadu.mg@oss.qualcomm.com> <179630527077.127483.6572019673222177957.b4-reply@b4>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KXOuLgFs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFC4B1F00A04;
+	Tue,  8 Dec 2026 20:07:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796760472;
+	bh=lXXbMMmD/nK5AKSYP5TwR8t6pU19nvzRrOtNuX1kplc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KXOuLgFs95CCz449BSXpc08MUVDRcCbmNwVtJhj5V0ApXsFtscmJi17Mhp80Rjv5G
+	 QLe2RmRJl9Oo6WTYWaS9QC26LOaIOkO8LrLeDcFFTTmyCyfWqP0tQCrnSmfGXf0hSq
+	 07kQk4XPILnWLcS0Y4PawF01dK+Agfx+fdgZWHamEjZod+ByiYhSfZWGzH4wDLClnF
+	 NdguGHYzminlN9+2vf39//1T8qS5D9sQP6dFWAMwshIfPxLGX288AguP0/WLxt4N/O
+	 0+v3vWhStupbPCJELqtHfzT+XgkPS5jcFv85ZVPlbFbNe2hrsPTazMhxJWoZrpWIsr
+	 CQfarS3thHtfw==
+Message-ID: <sashiko-outbox-257385@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 10/27] media: mali-vpu: add firmware cache
+ infrastructure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261208175752.2626037-11-charvi.mehta@arm.com>
+References: <20261208175752.2626037-1-charvi.mehta@arm.com>
+ <20261208175752.2626037-11-charvi.mehta@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -125,47 +61,218 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=U5sHnuru c=1 sm=1 tr=0 ts=6b186281 cx=c_pps
- a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=TL66iaURr4ayr_qNRisA:9 a=_Vgx9l1VpLgwpw_dHYaR:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA3MiBTYWx0ZWRfX+mWRWzGRuhj2
- SYt35hi84xQKNdHbSeyz1gdSeqadf5/XaiLeLxNmPni3zUMvBa+raqlgBZWiaS2CMajTH9I2UNI
- BNYcJcjKU9KTFUaxgSx3AN67lTdAMXNk5GOtdRko45yZ/106LM/QdMjaTrpwMbhi/FttjygUZAl
- f2b1EMFIH/z2lyUG9zhs2KJuNUJ7s70z2mu/iET2ATtRIyeqZ8HXynXqjMR3qn0k8OV4NwzBX3d
- U524vLLqCI2K+BHFSDLPLU7TYmMW7ctVgZ5nO9z2ZXLGa6m7JU2Nqu26dwCjai5L0bYnTdbk5xF
- KgC56e4XuquRa8P1t7EvSHQ/Z/W/GPwMlUNEgW8retRRu5LoxKvAsvEAP/8roZHOOCnCxGQYS+s
- WlRF9hVJKn7gvjUdvH1CP7vHMaH4uFKiCAnoO2AI7w3sWv3hzQE2NDwDNAbiEEiEUHeP9ev/mBw
- cYho6irhpq4mYKGVunw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA3MiBTYWx0ZWRfXyv5tT2ecz6KT
- jpUD79TFB9iOj4SV4NtA+dia0rvNQaQcJtBDp3iBdz1iNHcMoWgkIrcaApKxwDbSZFvDrEBpxfs
- WDc0zUBprkVuA8bSk9kPfRNObEl6cfk=
-X-Proofpoint-ORIG-GUID: povwS41eToqoK5VnNP6sUbKCe1FQGGc_
-X-Proofpoint-GUID: povwS41eToqoK5VnNP6sUbKCe1FQGGc_
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_03,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 suspectscore=0 bulkscore=0 malwarescore=0
- priorityscore=1501 impostorscore=0 adultscore=0 spamscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080072
+Date: Tue, 08 Dec 2026 20:07:51 +0000
 
-On Thu, Dec 03, 2026 at 02:41:10PM +0100, Krzysztof Kozlowski wrote:
-> On 2026-12-02 17:52 +0530, Yadu M G wrote:
-> > Seca is a Qualcomm automotive SoC.
-> >
-> > The Seca SoC device tree using this compatible will be posted
-> > separately, once the bindings are in place.
->
-> Same questions.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] media: mali-vpu: UAF on vpu_dev and m2m_dev after unbind with
+  open fds
+- [Medium] media: mali-vpu: UAF on devm-freed fw_cache during unbind
+  with open fds
+- [Low] media: mali-vpu: unconditional kthread wakes idle CPUs every 30s
+  when empty
+- [Low] media: mali-vpu: redundant bin->lock and unreachable branch in
+  fw cache
+- [Low] media: mali-vpu: missing mutex_destroy() for cache->lock and
+  bin->lock
+--
 
-The SoC and board DTS using this compatible was posted the same day:
-https://lore.kernel.org/r/20261202-seca-base-dts-v2-0-43d1951f68e7@oss.qualcomm.com
+commit 26af65818983622a9b2c131371038d6df302b36e
+Author: Charvi Mehta <charvi.mehta@arm.com>
 
-Sorry, my note made it look like it would only come later.
+media: mali-vpu: add firmware cache infrastructure
 
-Yadu
+This commit adds a per-device firmware cache for Mali VPU that loads
+firmware binaries asynchronously, parses their headers, notifies waiting
+callers, and periodically prunes unused entries from a background thread.
+
+> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.=
+c b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.c
+> new file mode 100644
+> index 0000000000000..d8c1ba168a6a4
+> --- /dev/null
+> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.c
+> @@ -0,0 +1,475 @@
+
+[ ... ]
+
+> +static void mali_vpu_fw_bin_release(struct kref *ref)
+> +{
+> +	struct mali_vpu_fw_bin *bin =3D container_of(ref, struct mali_vpu_fw_bi=
+n, refcount);
+> +
+> +	/* cache_link must already be detached before final put */
+> +	WARN_ON_ONCE(!list_empty(&bin->cache_link));
+> +
+> +	if (bin->fw)
+> +		release_firmware(bin->fw);
+> +
+> +	kfree(bin);
+> +}
+
+[Severity: Low]
+Should mali_vpu_fw_bin_release() call mutex_destroy(&bin->lock) before
+freeing bin (if bin->lock is kept)?
+
+Similarly, mutex_init(&cache->lock) in mali_vpu_fw_cache_init() is not
+paired with mutex_destroy(&cache->lock) on the kthread_run() error path or
+in mali_vpu_fw_cache_cleanup().  Without mutex_destroy(),
+CONFIG_DEBUG_MUTEXES skips its locked-at-destroy check and poisoning.
+
+[ ... ]
+
+> +	/*
+> +	 * Serialise adding event to the event_list and firmware load completio=
+n.
+> +	 * For fast callback where firmware load is completed before this threa=
+d can
+> +	 * queue the event to the event_list for notification.
+> +	 */
+> +	mutex_lock(&vpu_fw_bin->lock);
+> +	if (vpu_fw_bin->state =3D=3D MALI_VPU_FW_BIN_LOADING)
+> +		list_add(&event->link, &vpu_fw_bin->event_list);
+> +	else
+> +		*call_now =3D true;
+> +	mutex_unlock(&vpu_fw_bin->lock);
+
+[Severity: Low]
+Is vpu_fw_bin->lock redundant here, making the else branch unreachable?
+
+Every acquisition of bin->lock in mali_vpu_fw_request_done(),
+mali_vpu_fw_bin_create(), and mali_vpu_fw_cache_get() occurs while
+cache->lock is already held.
+
+Because cache->lock is held across request_firmware_nowait(),
+mali_vpu_fw_request_done() cannot update state before this check.  The
+else branch is unreachable dead code and the comment above it is
+inaccurate.
+
+Either drop vpu_fw_bin->lock and queue the event before calling
+request_firmware_nowait(), or release cache->lock before
+request_firmware_nowait() and header parsing if per-binary locking was
+intended.
+
+[ ... ]
+
+> +static int mali_vpu_fw_cache_thread_fn(void *data)
+> +{
+> +	struct mali_vpu_fw_cache *cache =3D data;
+> +
+> +	while (!kthread_should_stop()) {
+> +		mali_vpu_fw_cache_prune(cache);
+> +		msleep_interruptible(MALI_VPU_FW_CACHE_CLEANUP_INTERVAL_MS);
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +int mali_vpu_fw_cache_init(struct mali_vpu_fw_cache *cache, struct mali_=
+vpu_dev *vpu_dev)
+> +{
+> +	int ret;
+> +
+> +	cache->dev =3D vpu_dev->dev;
+> +	cache->fw_subdir =3D vpu_dev->variant->fw_subdir;
+> +	mutex_init(&cache->lock);
+> +	INIT_LIST_HEAD(&cache->fw_bins);
+> +	cache->shutting_down =3D false;
+> +	refcount_set(&cache->pending_loads, 1);
+> +	init_completion(&cache->all_loads_done);
+> +
+> +	cache->cache_thread =3D kthread_run(mali_vpu_fw_cache_thread_fn, cache,=
+ "mali_vpu_fw_cache");
+
+[Severity: Low]
+Can this use a deferrable delayed_work instead of a permanent kthread?
+
+mali_vpu_fw_cache_init() spawns a per-device kthread during probe even if
+no V4L2 session is ever opened.  msleep_interruptible() uses a
+non-deferrable timer, so each probed device wakes an idle CPU every 30
+seconds even when cache->fw_bins is empty, hurting idle power residency.
+
+Using INIT_DEFERRABLE_WORK() on system_power_efficient_wq, armed only
+while cache->fw_bins is non-empty and cancelled via
+cancel_delayed_work_sync() in mali_vpu_fw_cache_cleanup(), keeps the same
+eviction policy without the dedicated kthread stack or idle wakeups.
+
+> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c b/drive=
+rs/media/platform/arm/mali-vpu/mali-vpu-probe.c
+> index 5c61edebd69fc..3a9db89ffe1c2 100644
+> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
+> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
+> @@ -221,14 +222,26 @@ static int mali_vpu_probe(struct platform_device *p=
+dev)
+>  		goto err_unreg_v4l2;
+>  	}
+> =20
+> -	ret =3D mali_vpu_register_video_device(vpu_dev, MALI_VPU_DECODER);
+> +	vpu_dev->fw_cache =3D devm_kzalloc(&pdev->dev, sizeof(*vpu_dev->fw_cach=
+e), GFP_KERNEL);
+> +	if (!vpu_dev->fw_cache) {
+> +		ret =3D -ENOMEM;
+> +		goto err_release_m2m;
+> +	}
+> +
+> +	ret =3D mali_vpu_fw_cache_init(vpu_dev->fw_cache, vpu_dev);
+>  	if (ret)
+>  		goto err_release_m2m;
+> =20
+> +	ret =3D mali_vpu_register_video_device(vpu_dev, MALI_VPU_DECODER);
+> +	if (ret)
+> +		goto err_cleanup_fw_cache;
+
+[Severity: Medium]
+Can allocating fw_cache with devm_kzalloc() cause a use-after-free when
+the device is unbound while a V4L2 file handle is open?
+
+video_unregister_device() in mali_vpu_remove() does not wait for open file
+handles or in-flight ioctls to finish.  Once mali_vpu_remove() returns,
+devres frees vpu_dev->fw_cache even though an active session may still
+call mali_vpu_fw_cache_get():
+
+CPU0                              CPU1
+                                  v4l2_ioctl()
+                                    video_is_registered(vdev) /* true */
+mali_vpu_remove()
+  video_unregister_device(...)
+  mali_vpu_fw_cache_cleanup(...)
+devres_release_all()
+  kfree(vpu_dev->fw_cache)
+                                    mali_vpu_fw_cache_get(cache, ...)
+                                      mutex_lock(&cache->lock)
+                                        <-- use-after-free
+
+This defeats the cache->shutting_down guard and also leaves any retained
+mali_vpu_fw_bin with a dangling bin->cache pointer.
+
+[ ... ]
+
+> @@ -246,6 +259,7 @@ static void mali_vpu_remove(struct platform_device *p=
+dev)
+>  	struct mali_vpu_dev *vpu_dev =3D platform_get_drvdata(pdev);
+> =20
+>  	video_unregister_device(vpu_dev->vdev_dec);
+> +	mali_vpu_fw_cache_cleanup(vpu_dev->fw_cache);
+>  	v4l2_m2m_release(vpu_dev->m2m_dev);
+>  	v4l2_device_unregister(&vpu_dev->v4l2_dev);
+
+[Severity: High]
+Does mali_vpu_remove() cause a deterministic use-after-free on vpu_dev and
+m2m_dev when an open /dev/videoN file descriptor is closed after unbind?
+
+mali_vpu_probe() allocates vpu_dev with devm_kzalloc() and sets no
+v4l2_device.release callback.  Since video_unregister_device() does not
+wait for open fds, mali_vpu_remove() immediately frees m2m_dev via
+v4l2_m2m_release() and devres frees vpu_dev while an fd is still open.
+
+When that fd is later closed, v4l2_release() dereferences the freed
+vdev->v4l2_dev, and mali_vpu_release() -> mali_vpu_session_cleanup() ->
+v4l2_m2m_ctx_release() -> v4l2_m2m_cancel_job() locks job_spinlock on the
+already-freed m2m_dev.
+
+Tie the lifetime of vpu_dev, m2m_dev, and fw_cache to v4l2_device.release
+so they are freed only after the last video_device reference is dropped.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
+037-1-charvi.mehta@arm.com?part=3D10
