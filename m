@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736400;
-	b=xcxS/R1m0czmsX0ihA5jdEtGDnYbMepEbrc0b0/PDskhZWi3w3AD3XojAWv96Z1znIcs
-	 FPjmknn7MxA+b3VxkD/P6/qjI+rHN9UQPmumevVyIRsY2yQq2XImHWBiXOecp0BN8KM8k
-	 dV0TMwJvGRv3hhHq9v2DzRKwI3wyhaVReWBPZcAz8lJVGWd7sfA2fqJvl6NQuwcMooFqI
-	 /Tloyf6TqZMc8FAJx8ccxy4HjpS3oN8B2mJl5jr8Ux6+wBU0arSw/FUeNprzWDVpYNzyJ
-	 vXgfTR5YnlP9g6SLP+b/16QfSbPrakTDRxNCmO9yS1HSc1+DbC9EIzTZSW7YcG6fqhg==
+	t=1796736554;
+	b=OFAfGuGNmZAkrdM9tgzXEdyxzsPn7Ds6Hpojx4z3c4suEvBRKN/htcJcW9mE8CIDrYHU
+	 u2qwCdoQCwQ5FBnggZkPXq2jBn33hWbYzHKiQd+NWDh7iFJhb3OlZLlPcql2tfjYPrwHO
+	 iKNBfGmo7k0YtI10eQ4nO1g6KnA4GkZ3DLPiWn8bXDogJxca+8fVuWkBXUSB/J6tQo7ZV
+	 W03qeN6s8p8/yqNs4TOr84JHH3zO+/agA9QQDxOA2a22EE9qHTquI5z1lkoKsyyoici8T
+	 bWmvBJe2lLDnNiXXBY2tJr/1KhWlPHiOSDunrUdU77zateWyX7JTsQ4lCNY+3IN0lxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736400;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HNP3n3hC+8UsnUzdvB8Gs7HBnQK9UU2flpBsnyrHWf8=;
-	b=I/BfXAcLJYAdNIt+ppzFtq5iWlhCw5/Fe6VCLA5w/ivD1g1RJYKLvRzK59pQvX+N7qV8
-	 2RS5x9PXdrCjwDi988pQBn555n9ksKFB0l7/EP0ruLXf3UQYRIiE79+RCu++lq5i75cho
-	 dFFdnsdMHFHqNKjLHEUTsm0+QobeBpR1TrQZAmWxph9bxlOR2U7mLPf38y/v4DDBRyjOR
-	 O/8W9PYXkNbmLhLfTWwIjwxuiES6uzK7ef92EHV1dVghXNeuCeaRZy+8ZB5Uon07/mphf
-	 4gNesuEfyGMdzxXFcvVH1flbJEQ3/fIOOU4DmbZB89Wxk5HzIfPs3g0yd4ca3B6LWvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736554;
+	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
+	bh=j15oV9v0CNHmAlwa8K9lwhuGi9JPaFpz2rlo1Gna28g=;
+	b=ReJs+5y700uu1/xIZiOQyNAZ7flddMss1XfFf2SsUVAfed/9qb6pkMGKbcx5SeJYwkw5
+	 fwZjzsp5U0Qn5996wUuHZZnQR0JGicxm8aWx9SyTJY41IFRGwm0TZQ1RFpR3gAOSPmFry
+	 wgFKx3tsAo1t2Or9uQuwaDTeB/OdLcmUmquq2snGlE9k9KCSOLLtJOH7uAUPSqnUfGRQC
+	 eUeIxCZzVlY7UMcdt9Vz6Fmn1xd5CsoDFfAQSNAVTqWuHyMqWAPe8ZmuSzeMFt3y3W/Mp
+	 haoYLxI3bOj969yXBQ6x/TMuxLEExoc47N9TZnekiI2YVllqznyI8hzoCrLamDVlP+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9HefzKs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF8aBoiG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 267EF606A32F
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 13:26:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6453606A31D;
+	Tue,  8 Dec 2026 13:29:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9HefzKs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10AB81F0092B;
-	Tue,  8 Dec 2026 13:26:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF8aBoiG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 598D51F0092B;
+	Tue,  8 Dec 2026 13:29:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796736399;
-	bh=HNP3n3hC+8UsnUzdvB8Gs7HBnQK9UU2flpBsnyrHWf8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=T9HefzKsw+8zOO7IAi+0htW8HieWo1fbIV3qgyWd5LTPK/n2Zr0HiOg4uJ0jFUItm
-	 L0qLyAGUibPhx6sUbYnMqPjvquDlnH4P4OmrbGiebgeAOBKUGn0U9HrNVscldcedor
-	 nAmKXqZtUHiAZY+q4dptPoPLYbI7gFXGiNUoiAZ2YNJ2/gHhaf5IZ23qdS/d1rLmJ0
-	 yGLtOjI2y1KUbcDfYGLUpzW/RCrKBr0o9ZeV+La1QDdZql+asI0fbj52XKLfTxKFXj
-	 Lq09kZEhzF9LY/ImchJo2ZC7RbSNP2XB01B68PYpFRVCXxEGd9rxSYzoUStww2A+5D
-	 2dlvmFtNcuUzw==
-Message-ID: <sashiko-outbox-256624@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] arm64: dts: ti: Add support for K3-am625
- byteENGINE on byteDEVKIT
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Frank Obergfell" <frank.obergfell@bytesatwork.ch>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208130757.559408-3-frank.obergfell@bytesatwork.ch>
-References: <20261208130757.559408-1-frank.obergfell@bytesatwork.ch>
- <20261208130757.559408-3-frank.obergfell@bytesatwork.ch>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796736553;
+	bh=j15oV9v0CNHmAlwa8K9lwhuGi9JPaFpz2rlo1Gna28g=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=KF8aBoiGeD9mzBbvRTxD7pYpJLzVgCYmkrUyhyPOHoYsdxOWiJ8lfheSN0oLa6agw
+	 1RMF5/nYJD0QCFcjoOVxnCAJjk/eX7c2xSmgqf3LPCLog9UNzIawsYYjwdH1V8eLpL
+	 VCAtK+FMz/ouxV1rekKszKz6YxcIUBIzirfEOrT3jB1YkHNHJxCbK5Ci2/rlEMI9I1
+	 WvOfovoYQDpebkozYHD3iZmeaTeyiT6mEDTxub4oU+I/2STGLZSx2/uZ7qYM0qZFfk
+	 x/lHqry31uMr3YGsz4rlag5r49xd60IGgntuX7h0sJdpcnCk3z6IPeoO4TteagpiP/
+	 y4ynY8QPKodvw==
+Date: Tue, 08 Dec 2026 07:29:11 -0600
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,158 +51,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 13:26:38 +0000
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Andy Gross <agross@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ Bjorn Andersson <andersson@kernel.org>, linux-kernel@vger.kernel.org, 
+ Frank Li <Frank.Li@kernel.org>, devicetree@vger.kernel.org, 
+ Sireesh Kodali <sireeshkodali1@gmail.com>, Paolo Abeni <pabeni@redhat.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ Alex Elder <elder@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ netdev@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, dmaengine@vger.kernel.org, 
+ Eric Dumazet <edumazet@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+To: Nickolay Goppen <setotau@mainlining.org>
+In-Reply-To: <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
+References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
+ <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
+Message-Id: <179673530542.3526487.10568862583682388397.robh@kernel.org>
+Subject: Re: [PATCH 15/16] dt-bindings: net: qcom,ipa: add support for
+ MSM8953 and MSM8996 IPA
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] arm64: dts: ti: undocumented panel compatible
-  youritech,et050wv05 on display0
-- [Medium] arm64: dts: ti: missing interrupts property on goodix
-  touchscreen@5d
-- [Medium] arm64: dts: ti: lpm_ctx_ddr omits no-map in
-  k3-am625-byteengine.dtsi
-- [Low] arm64: dts: ti: non-generic reserved-memory node names in
-  byteengine dtsi
-- [Low] arm64: dts: ti: disable-wp set on eMMC sdhci0 node in byteengine
-  dtsi
---
 
-commit 51da796a539320499d2f6064b3f79b8b70aef1bb
-Author: Frank Obergfell <frank.obergfell@bytesatwork.ch>
+On Mon, 07 Dec 2026 15:46:45 +0300, Nickolay Goppen wrote:
+> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+> ---
+>  .../devicetree/bindings/net/qcom,ipa.yaml          | 41 +++++++++++++++++++---
+>  1 file changed, 37 insertions(+), 4 deletions(-)
+> 
 
-arm64: dts: ti: Add support for K3-am625 byteENGINE on byteDEVKIT
+My bot found errors running 'make dt_binding_check' on your patch:
 
-This commit adds devicetree files for the bytesatwork K3-am625 byteENGINE
-SoC module and the byteDEVKIT carrier board, and registers the board DTB
-in the TI Makefile.
+yamllint warnings/errors:
 
-> diff --git a/arch/arm64/boot/dts/ti/k3-am625-bytedevkit.dts b/arch/arm64/=
-boot/dts/ti/k3-am625-bytedevkit.dts
-> new file mode 100644
-> index 0000000000000..09fe2efa2cf9b
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/ti/k3-am625-bytedevkit.dts
+dtschema/dtc warnings/errors:
+/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:interrupt-names: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":4,"items":[{"const":"ipa"},{"enum":["gsi","dma"]},{"const":"ipa-clock-query"},{"const":"ipa-setup-ready"}]}
+	hint: "maxItems" is not needed with an "items" list
+/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:interrupts: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":4,"items":[{"description":"IPA interrupt (hardware IRQ)"},{"description":"GSI or BAM DMA interrupt (hardware IRQ)"},{"description":"Modem clock query interrupt (smp2p interrupt)"},{"description":"Modem setup ready interrupt (smp2p interrupt)"}]}
+	hint: "maxItems" is not needed with an "items" list
+/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:reg-names: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":3,"items":[{"const":"ipa-reg"},{"const":"ipa-shared"},{"const":"gsi"}]}
+	hint: "maxItems" is not needed with an "items" list
+/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:reg: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":3,"items":[{"description":"IPA registers"},{"description":"IPA shared memory"},{"description":"GSI registers (not present on IPA v2.x)"}]}
+	hint: "maxItems" is not needed with an "items" list
 
-[ ... ]
+doc reference errors (make refcheckdocs):
 
-> +	display0: display {
-> +		compatible =3D "youritech,et050wv05";
-> +		backlight =3D <&lcd_bl>;
-> +		status =3D "okay";
-> +
-> +		ports {
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <0>;
-> +
-> +			port@0 {
-> +				reg =3D <0>;
-> +				lcd_in0: endpoint {
-> +					remote-endpoint =3D <&oldi_0_out>;
-> +				};
-> +			};
-> +		};
-> +	};
+See https://patchwork.kernel.org/project/devicetree/patch/20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org
 
-[Severity: High]
-Is "youritech,et050wv05" missing its devicetree binding and panel driver?
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
 
-Neither the "youritech" vendor prefix nor this compatible string exists
-in-tree, so dtbs_check fails schema validation.
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
 
-At runtime, tidss_probe() calls tidss_oldi_init() ->
-devm_drm_of_get_bridge() for the enabled oldi0 output wired to lcd_in0.
-Because no panel or bridge driver binds to display0, it returns
--EPROBE_DEFER indefinitely and leaves the TI DSS subsystem unprobed.
+pip3 install dtschema --upgrade
 
-[ ... ]
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
 
-> +	touchscreen@5d {
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&touch_pins>;
-> +		compatible =3D "goodix,gt911";
-> +		reg =3D <0x5d>;
-> +		irq-gpios =3D <&main_gpio1 23 GPIO_ACTIVE_HIGH>;
-> +		reset-gpios =3D <&ioexpander 7 GPIO_ACTIVE_HIGH>;
-> +	};
-
-[Severity: Medium]
-Should touchscreen@5d also specify interrupt-parent and interrupts for
-main_gpio1 line 23?
-
-i2c_device_probe() populates client->irq on OF systems only from DT
-interrupt properties, and drivers/input/touchscreen/goodix.c uses
-irq-gpios only for reset address selection and sleep/wake control.
-
-Without an interrupts property, client->irq remains 0 and
-goodix_configure_dev() falls back to 17ms I2C polling via
-goodix_ts_work_i2c_poll(), generating continuous traffic on main_i2c1 and
-periodic CPU wakeups instead of using the wired interrupt line.
-
-[ ... ]
-
-> diff --git a/arch/arm64/boot/dts/ti/k3-am625-byteengine.dtsi b/arch/arm64=
-/boot/dts/ti/k3-am625-byteengine.dtsi
-> new file mode 100644
-> index 0000000000000..d5dbb747dbab4
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/ti/k3-am625-byteengine.dtsi
-
-[ ... ]
-
-> +		wkup_r5fss0_core0_dma_memory_region: r5f-dma-memory@9da00000 {
-> +			compatible =3D "shared-dma-pool";
-> +			reg =3D <0x00 0x9da00000 0x00 0x00100000>;
-> +			no-map;
-> +		};
-> +
-> +		wkup_r5fss0_core0_memory_region: r5f-memory@9db00000 {
-> +			compatible =3D "shared-dma-pool";
-> +			reg =3D <0x00 0x9db00000 0x00 0x00c00000>;
-> +			no-map;
-> +		};
-
-[Severity: Low]
-Can these reserved-memory nodes (and lpm-memory@9e700000 below) use the
-generic memory@<addr> node name instead of r5f-dma-memory, r5f-memory, and
-lpm-memory?  Devicetree conventions call for generic node names since the
-label carries the specific role, matching k3-am62-ti-ipc-firmware.dtsi.
-
-> +		lpm_ctx_ddr: lpm-memory@9e700000 {
-> +			reg =3D <0x00 0x9e700000 0x00 0x80000>;
-> +			alignment =3D <0x1000>;
-> +		};
-
-[Severity: Medium]
-Does lpm_ctx_ddr need a no-map property like the sibling firmware and
-secure carveouts?
-
-Without no-map, early_init_dt_reserve_memory() calls memblock_reserve()
-instead of memblock_mark_nomap(), and map_mem() only skips MEMBLOCK_NOMAP
-regions.  That leaves 0x9e700000..0x9e780000 mapped as cacheable Normal
-memory in the arm64 linear map even though Linux has no consumer for it.
-
-If board firmware firewalls this range or accesses it non-coherently across
-suspend/resume, Linux accesses or cache lines covering this region could
-corrupt saved LPM context or trigger an external abort.
-
-[ ... ]
-
-> +&sdhci0 {
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&main_mmc0_pins>;
-> +	ti,driver-strength-ohm =3D <50>;
-> +	disable-wp;
-> +	no-1-8-v;
-> +	non-removable;
-> +	status =3D "okay";
-> +};
-
-[Severity: Low]
-Why is disable-wp set on sdhci0?  This is a non-removable 8-bit eMMC
-interface, and the MMC controller binding
-(Documentation/devicetree/bindings/mmc/mmc-controller-common.yaml)
-specifies that disable-wp is not used with eMMC or SDIO.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208130757.5594=
-08-1-frank.obergfell@bytesatwork.ch?part=3D2
