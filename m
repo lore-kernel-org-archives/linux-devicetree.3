@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744422;
-	b=WxjNoLGR6pVa0DWjuUHLew4NfRzL+TgMzMURM4rMyRl9VKIsKAZ0J0aGcliuIsPW5keH
-	 Esoior+R82g7YtBHpglf5fuN7SipKdtPTeP/EBZNuhUFcOsGHW+ULW3SwG7RFdkA5zWHe
-	 1K2XQyFjvvO5bhb1gN6uxNxbh2RDb5xMbHeZ+vsaFnVY2S5bfOkXb21XlcrBAioqn8PvL
-	 sLF0Dk7qw67fqSR97Yb1H3Ck5Xug+eky3r7Q7N1yqPAmanw46bSzh8vHIJE7X6aiX6LJ0
-	 MEItoUJNyv5ElLtGG1IIFhEnHrfuIib0+U9HU2V4ZJfN06okIag9fGHZM/5xfUYVZdg==
+	t=1796744447;
+	b=r0YjIZdR6rQ967yToZvXO49SbzTGniAqU50CxZY5cT3gg6Of6r5yc63tKxGTlQ5yAjWk
+	 Z4Da+iOPv370jOq11E2uyLNmemjMviwiGhSRhX2z/0IVkC6Dl2I7++dNMRg86GoWaml9g
+	 dDEjecG3dP9OluOe4GgBJ84uxsO8sDWXidqVkcs5UhW0o+cQiHEaWd1oQbLRi+5ey3SCP
+	 DpTD/h2sVp8hh+pmL8F5OLxmHCPD84+DPjuM9S4blEoIZPwoSiGUM3hk/mCTyhlQAdf/B
+	 LKpMjVOE5IdZNcblsIqD4mQ9B1+vvgRs4piHXxAOay3KSXInP1vScKOtshioBTs53Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744422;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=beswsmnURKoxQs3tSCBrmLU/EU9j+HgTRfI6AuqBWOQ=;
-	b=G72QCPOMj4KqScPJ/aG8oV77EquBdnHRu06Jvcr1LDVX2uNTcopT/R+sfYsOKftA6bOg
-	 ysEimmDZHwwycW/bGc2N7ZMEjkON5x6oxicR1q6qPL1BN5rKvYWeF40qyjehndT3cseJy
-	 pbk6aH6bvrrcHIuCCRvKwGG31ScvqDTzDnuCu75hUEIuHMfhko50lzrni6iX4eikTnZNa
-	 YTnRlu091xLIFOmB1qx7yWJI+FtlZN3hyve490xPI2A8fJxtTrY5PMnVxHLxGHKeOr/yp
-	 Fl5lTDMG0WDSAeIjZZecsWIXDOF+XGbFI7R+rYHHMYyr14NWxTr32X5C4+lAuHODEhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744447;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=m/jgoxbhPEjIeLnMsxmiu8eiJYYGs387EQWc9rwfYHM=;
+	b=vFeeaJ1Gy9+SOI/WYnLHiB12satYXn2NNPMNS1a/aaC6jW+vpMpaNTdthpU25ndJsqwk
+	 SED0RiiZqqoyCSQDEr1BLOTuDy7FldJ7eTtNOkGei0KyxJgXBgjE0PWZbSGD52m9HlMjZ
+	 jDXjTOaX9O5rGJ+qFoBpI6s4Vh2PU87Gj9P8imzOn1ab2KPxvQcICvXQchOpwz7E1TazY
+	 Xvofw4KvaK6hdINsVOb8rLzXL1BOy7Ga9VAREhIXIXWDIS26eZa6mAPY8vDUDe/PHpUlW
+	 q9havdrDbj5RgLsnLOX4fazhZbCeuW3paA3iaMtDyXtoxAtEb/Av2Quq3OtZnCgaClw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HIPuxaH/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFrlnac2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE6B606A68B
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 15:40:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C345606A6B4
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 15:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIPuxaH/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9400B1F00A12
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 15:40:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFrlnac2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94A4A1F00A07;
+	Tue,  8 Dec 2026 15:40:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744422;
-	bh=beswsmnURKoxQs3tSCBrmLU/EU9j+HgTRfI6AuqBWOQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=HIPuxaH/8NG29egO2Ood9ZxdJktbwLWnQaPcN4A4ngu+nTTQdMbruhSb8f3h0xs3+
-	 nibNEslVxbU5W+HUoFswjuiI8talWM9BmJyIfBb+A5yZKj30AHsXMuJxw5fXwNUsIX
-	 tHwHR3Cjq7YX9KlOayHQG+K1+4ctnzz16gSuQg7tRGnQZAVKB63RpytupqIyvWoX3b
-	 ISsQD/EF6Uz6M22ajW0OgOz3nJKTxRnXYhL86deYi9uz2eEvk8binEapTzHI50ngik
-	 7FZx23jvF+1FKEXiYyvxgY7n3mM9v7QU75SH9+UuWRzIKmkiTdYrLb7RJcGi8i2fpX
-	 VhCZqOBC1piQg==
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c54f99933e8so457445766b.0
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 07:40:22 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGImhNMl5CLxPO8qcIf2hyUI648TLRPDeNqgHZMF2obpzazlk6Ck8Kkd5sUZ8jRUkVxn2BX1fyqVF73@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IlY8wo9jRbERA/fu/9R1Hn8MHi0NPVwDUhn7no3ABz7b0mwgE
-	cSNXVYujFq0tBhrLbXhZMz/aXtWenOIhTMvbgMw06j7KBo9M9vxLlGNaEFNgkExvzgNabLq+STu
-	YP8VyO3fMNtr3P3tscj9WrKEd7eUgBQ==
-X-Received: by 2002:a17:907:d24:b0:c52:7560:ba91 with SMTP id
- a640c23a62f3a-c527560beddmr903388266b.44.1796744421180; Tue, 08 Dec 2026
- 07:40:21 -0800 (PST)
+	s=k20260515; t=1796744446;
+	bh=m/jgoxbhPEjIeLnMsxmiu8eiJYYGs387EQWc9rwfYHM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BFrlnac2scBOeEdEx3YNcl2fAx+FEIyl7j4usylNQ7JOPqCyUECKCqBgnSmoT595l
+	 kKW3BjDfnIyc+5dmqbxYfQdoI4tJETiMx7ZpVYpjJi0eZ8iiFF6FLBRa6r9UQNY+LL
+	 f3X1qt6xVscLLtsOv737GwobQb2gKK2D9OlnOdtDVLxZPR7ZXUYGkTcxEVylSi/p7/
+	 8ttMayneZeBHQtHlIBhPNhAbrQJa0O5QVFuaYfta2tfWJ6enMowokpz1jXoyhESE6P
+	 iF0K/DYdM9ccCOO+44v35khwO+Xy9zPXWogNjrshwfRSpy8rr0T4gAoeiZAgCIpPkx
+	 D+bw3zDmBNlNQ==
+Message-ID: <sashiko-outbox-256926@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/3] drm/panel: ilitek-ili9881c: Add support for
+ two-lane configuration
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kory Maincent" <kory.maincent@bootlin.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208-feature_sfto340xc-v4-2-f1d2d843788f@bootlin.com>
+References: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
+ <20261208-feature_sfto340xc-v4-2-f1d2d843788f@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,233 +61,79 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261105212412.591931-1-elder@riscstar.com> <20261105212412.591931-2-elder@riscstar.com>
- <179665171109.82809.12982423677725704055.b4-reply@b4> <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
- <CAL_JsqKXYDCDQpYu-uimOHpXhdprwW80fEQrU4gUjeS+tnMDpA@mail.gmail.com> <axeNsj2UpTgSCjji@debian>
-In-Reply-To: <axeNsj2UpTgSCjji@debian>
-From: Rob Herring <robh@kernel.org>
-Date: Tue, 8 Dec 2026 09:40:09 -0600
-X-Gmail-Original-Message-ID: <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
-X-Gm-Features: Aa3M54oR1gQ9F46zV3fpZUaeOLipU4Kmmjubp6h10VoHJtxg7YRKv9ohQsVhdW0
-Message-ID: <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Alex Elder <elder@riscstar.com>, bhelgaas@google.com, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, 
-	lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Andrea della Porta <andrea.porta@suse.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 15:40:46 +0000
 
-On Mon, Dec 7, 2026 at 11:04=E2=80=AFPM Manivannan Sadhasivam <mani@kernel.=
-org> wrote:
->
-> On Mon, Dec 07, 2026 at 04:19:04PM -0600, Rob Herring wrote:
-> > On Mon, Dec 7, 2026 at 2:57=E2=80=AFPM Alex Elder <elder@riscstar.com> =
-wrote:
-> > >
-> > > On 12/7/26 7:55 AM, Manivannan Sadhasivam wrote:
-> > > > On 2026-11-05 15:24 -0600, Alex Elder wrote:
-> > > >> Move the bulk of what happens inside of_pci_prop_ranges() into
-> > > >> a helper function that builds up the value to be passed to
-> > > >> of_changeset_add_prop_u32_array().
-> > > >>
-> > > >> This helper will be used in the next commit to build the ranges
-> > > >> property for a statically-defined PCI endpoint devicetree node
-> > > >> when it has a "pci-ep-bus" sub-node.
-> > > >>
-> > > >> Tested-by: Andrea della Porta <andrea.porta@suse.com>
-> > > >> Signed-off-by: Alex Elder <elder@riscstar.com>
-> > > >> ---
-> > > >>   drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------=
-------
-> > > >>   1 file changed, 83 insertions(+), 43 deletions(-)
-> > > >>
-> > > >> diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
-> > > >> index 702675672fbc5..b202f45b3660b 100644
-> > > >> --- a/drivers/pci/of_property.c
-> > > >> +++ b/drivers/pci/of_property.c
-> > > >> @@ -8,6 +8,10 @@
-> > > >>   #include <linux/of_irq.h>
-> > > >>   #include <linux/bitfield.h>
-> > > >>   #include <linux/bits.h>
-> > > >> +#include <linux/ioport.h>
-> > > >> +#include <linux/slab.h>
-> > > >> +#include <linux/wordpart.h>
-> > > >> +
-> > > >>   #include "pci.h"
-> > > >>
-> > > >>   #define OF_PCI_ADDRESS_CELLS               3
-> > > >> @@ -104,60 +108,96 @@ static int of_pci_prop_bus_range(struct pci_=
-dev *pdev,
-> > > >>                                             ARRAY_SIZE(bus_range))=
-;
-> > > >>   }
-> > > >>
-> > > >> -static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_cha=
-ngeset *ocs,
-> > > >> -                          struct device_node *np)
-> > > >> +/*
-> > > >> + * Build a "ranges" property value that defines the mapping betwe=
-en
-> > > >> + * child and parent PCI address space for each of the given PCI
-> > > >> + * device's resources.
-> > > >> + *
-> > > >> + * Returns a dynamically allocated array of u32 devicetree cells,=
- or
-> > > >> + * a null pointer if allocation fails.  The cell array is built a=
-s a
-> > > >> + * of_pci_prop_ranges structure consisting of 8 32-bit cells in h=
-ost
-> > > >> + * byte order.  It is suitable for use as the value of a PCI devi=
-ce
-> > > >> + * node "ranges" property passed to of_changeset_add_prop_u32_arr=
-ay().
-> > > >> + * The total number of cells in the array is returned in *count.
-> > > >> + *
-> > > >> + * Caller is responsible for ensuring the returned pointer gets f=
-reed.
-> > > >> + */
-> > > >> +static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *c=
-ount)
-> > > >>   {
-> > > >> -    struct of_pci_range_entry *rp;
-> > > >> +    bool bridge_device =3D pci_is_bridge(pdev);
-> > > >> +    struct of_pci_range_entry *entries;
-> > > >> +    struct of_pci_range_entry *ep;
-> > > >> +    u32 resource_count =3D 0;
-> > > >>      struct resource *res;
-> > > >> -    int i, j, ret;
-> > > >>      u32 flags, num;
-> > > >> -    u64 val64;
-> > > >> +    u32 first;
-> > > >> +    u32 i;
-> > > >>
-> > > >> -    if (pci_is_bridge(pdev)) {
-> > > >> +    if (bridge_device) {
-> > > >> +            first =3D PCI_BRIDGE_RESOURCES;
-> > > >>              num =3D PCI_BRIDGE_RESOURCE_NUM;
-> > > >> -            res =3D &pdev->resource[PCI_BRIDGE_RESOURCES];
-> > > >>      } else {
-> > > >> +            first =3D PCI_STD_RESOURCES;
-> > > >>              num =3D PCI_STD_NUM_BARS;
-> > > >> -            res =3D &pdev->resource[PCI_STD_RESOURCES];
-> > > >>      }
-> > > >>
-> > > >> -    rp =3D kzalloc_objs(*rp, num);
-> > > >> -    if (!rp)
-> > > >> +    /* First count how many resources will get a range property *=
-/
-> > > >> +    res =3D pci_resource_n(pdev, first);
-> > > >> +    for (i =3D 0; i < num; i++, res++)
-> > > >> +            if (resource_size(res) && !of_pci_get_addr_flags(res,=
- &flags))
-> > > >> +                    resource_count++;
-> > > >> +
-> > > >> +    entries =3D kzalloc_objs(*entries, resource_count);
-> > > >> +    if (!entries)
-> > > >> +            return NULL;
-> > > >> +
-> > > >> +    ep =3D entries;
-> > > >> +    res =3D pci_resource_n(pdev, first);
-> > > >> +    for (i =3D 0; i < num; i++, res++) {
-> > > >> +            u64 size =3D resource_size(res);
-> > > >> +
-> > > >> +            if (!size || of_pci_get_addr_flags(res, &flags))
-> > > >> +                    continue;
-> > > >> +
-> > > >> +            /* Record the size in the range entry */
-> > > >> +            ep->size[0] =3D upper_32_bits(size);
-> > > >> +            ep->size[1] =3D lower_32_bits(size);
-> > > >> +
-> > > >> +            /* Record the parent bus address from the resource */
-> > > >> +            of_pci_set_address(pdev, ep->parent_addr,
-> > > >> +                               pci_bus_address(pdev, first + i),
-> > > >> +                               flags, false);
-> > > >> +
-> > > >> +            /*
-> > > >> +             * For a bridge device, the child address matches the
-> > > >> +             * parent address (including its flags cell).  For an
-> > > >> +             * endpoint device, the (flags) cell contains the BAR
-> > > >> +             * number, and the two address cells are zero.
-> > > >> +             */
-> > > >
-> > > > The encoding of the 'ranges' property for an Endpoint node is not p=
-roperly
-> > > > documented anywhere. Even in the pci-ep-bus.yaml binding, only the =
-constraints
-> > > > of the property is documented, but not the actual encoding. So the =
-driver is the
-> > > > only place where this property gets a proper definition, which is w=
-rong. This is
-> > > > present even before this series, but since this series touches the =
-same code and
-> > > > tries to extend it, it is the high time the property gets a proper
-> > > > documentation.
-> > >
-> > > I agree with you.  The 3-cell "BAR addresses" are clearly different
-> > > from 3-cell PCI addresses, and I think it might have been helpful
-> > > to have had that better documented before I began.
-> > >
-> > > So I will take a shot at documenting this address type (and
-> > > the use of a PCI function's BAR number in its first cell) in
-> > > "pci-ep-bus.yaml".
-> > >
-> > > Is there anywhere else you think it should go?  I haven't really
-> > > reviewed this code for a month or so, but if it seems like the
-> > > code is lacking a good description of the format I'll try to
-> > > improve that as well.
-> > >
-> > > > Please update the 'ranges' property definition in pci-ep-bus.yaml t=
-o properly
-> > > > define the encoding. Especially, how cell 0 should be defined and c=
-ells 1/2
-> > > > should be zero.
-> > >
-> > > I'm not sure the last two of three cells is required to be 0x0.
-> > > It makes sense to do that, but it seems to me *someone* might
-> > > have a reason to use a different BAR-relative offset.
-> > >
-> > > (Maybe I'm missing something though--please correct me if that's
-> > > wrong.)
-> >
-> > I suppose we could also have more than 1 region defined within 1 BAR.
-> > I would tend to define that it is 0s though and we can relax it if
-> > someone needs that.
-> >
-> > But wait! We do document that the cells are 0 already:
-> >
-> >   ranges:
-> >     minItems: 1
-> >     maxItems: 6
-> >     items:
-> >       maxItems: 8
-> >       additionalItems: true
-> >       items:
-> >         - maximum: 5  # The BAR number
-> >         - const: 0
-> >         - const: 0
-> >
-> > The schema defines the encoding constraints which is better than any
-> > freeform text. So what is the ask here?
-> >
->
-> Maybe it is just me. Before reviewing this series, I went through the PCI=
- Bus
-> Binding spec and found the comprehensive documentation for the 'ranges'
-> property for bridges and then I looked into the pci-ep-bus.yaml and saw o=
-nly
-> constraints. So I went with the assumption that each property should have=
- the
-> freeform wording documentation apart from the constraints for human
-> interpretation.
->
-> But if you feel it is not necessary, then my above comment can be ignored=
-.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/panel: ilitek-ili9881c: remote data-lanes overrides
+  2-lane panels to 4
+- [Medium] drm/panel: ilitek-ili9881c: 3-lane DT falls back to 4 lanes
+  in probe
+--
 
-Well, PCI bus is a bit more complicated with all the fields in the 1st
-cell. It's fine if you want to add some descriptions, just don't
-repeat everything that's a constraint already.
+commit bbe12662b2a8e83d6d9ed6ebb47fce8eec47887c
+Author: Kory Maincent <kory.maincent@bootlin.com>
 
-Rob
+drm/panel: ilitek-ili9881c: Add support for two-lane configuration
+
+This commit adds two-lane DSI support to the ILI9881C panel driver by
+programming page 1 register 0xB7 when configured for two lanes, and reads
+the lane count from the remote endpoint's data-lanes property with the
+panel descriptor as a fallback.
+
+> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/=
+drm/panel/panel-ilitek-ili9881c.c
+> index 0854c4cf7ebd7..f0fa2f995bbdc 100644
+> --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+
+[ ... ]
+
+> @@ -3012,14 +3024,20 @@ static int ili9881c_dsi_probe(struct mipi_dsi_dev=
+ice *dsi)
+>  	if (ret)
+>  		return ret;
+> =20
+> +	dsi->mode_flags =3D ctx->desc->mode_flags;
+> +	dsi->format =3D MIPI_DSI_FMT_RGB888;
+> +	ret =3D drm_of_get_data_lanes_count_remote(dsi->dev.of_node, 0, -1, 2, =
+4);
+> +	if (ret < 0 || ret =3D=3D 3) {
+> +		dev_info(&dsi->dev, "No or wrong devicetree lanes number\n");
+> +		dsi->lanes =3D ctx->desc->lanes;
+
+[Severity: Medium]
+Should an explicit 3-lane remote endpoint fall back to ctx->desc->lanes?
+
+drm_of_get_data_lanes_count_remote() only returns 3 when the remote
+endpoint specifies three data-lanes.  On a 4-lane panel descriptor, falling
+back sets dsi->lanes to 4 on a 3-lane host, either failing attach with
+-EINVAL or driving an unwired lane instead of rejecting it or using 2 lanes.
+
+Also, since port and data-lanes are optional in the binding, valid device
+trees that omit them will log "No or wrong devicetree lanes number" on
+every boot.
+
+> +	} else {
+> +		dsi->lanes =3D ret;
+> +	}
+
+[Severity: Medium]
+Can this overwrite dsi->lanes to 4 on panels that only support 2 lanes?
+
+Four descriptors in this driver declare .lanes =3D 2 (w552946aaa_desc,
+rpi_5inch_desc, rpi_7inch_desc, and waveshare_7inch_a_desc).  When one is
+connected to a 4-lane DSI host whose remote endpoint lists 4 data-lanes,
+dsi->lanes is forced to 4 instead of staying at 2, breaking display output.
+
+On w552946aaa this also leaves a controller mismatch: w552946aaa_init sets
+page 1 register 0xb7 to 0x03 (2-lane mode), and ili9881c_set_lanes_cfg()
+returns early when lanes !=3D 2, so the host drives 4 lanes while the panel
+stays in 2-lane mode.
+
+Clamping the remote lane count to ctx->desc->lanes (or only allowing a
+4-lane panel to narrow to 2) would avoid this regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-feature_sf=
+to340xc-v4-0-f1d2d843788f@bootlin.com?part=3D2
