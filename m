@@ -1,47 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741874;
-	b=w7dMaTD2q3JdpJNz9rshSMXZszeueo2xKrKzvAymSqQ3h+b53naojl9iq44zoQOzYMRt
-	 wzCiM9dgvUMTw/m5FyoAc8/Mb87dzYED71NwVR0i3K7bCAkIwH3cJqu3NKEUNkUmmXfwB
-	 bUJM0eH3Eazamr7r7rj8BqF1Fi/eQdCuKdv2OsOPZ5N9rTBrEEakLTYRG4hDEW4lhJGQS
-	 KudcaTnueOmMFRywAzGY7B/1AZQ2YO+gt4Z3Np6EYgQX3OrASvABysDecTrRbJ3xsmQa4
-	 njhclAyZQ9yhG/thWbAd6by/zph0yi/mT+GnWd3ub/VGLGwrA+fYwK5fWGflYI8AsoA==
+	t=1796741889;
+	b=icxdNcgSTxXrJ8AwiU0PFjQB3WwUAgdvwpVwwzMyMat+/MPGeo4PCm8PkwbzzlDh+M5c
+	 OdaNbXZIjtN1F4terqIHaCqlf78Q7bSOPQGYIannvpzUnTZhdQ/ek7s5ILPG/MfH6BmPM
+	 UEpqW4BeaA15abzfFCln/HTVSg7GEjnRuKvCjoLU7U/yL9nyY+C5TQd24vQ/Z46hwc1Tj
+	 LzDT3NKtZ9IUxI04W1MTt+O72vPTJpThB5JfpORhJSiTSHdQTpZqde79BpCIIeMTq4Hq+
+	 I70Qt5IveyLccl6NbsMTk6tw8h4Vj83Z9UG/fz8v8PQLxL56wb27eppxe4bDPCGFsSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741874;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741889;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=XP2kqV2jjun3Wj/21HO31eqWPJaJAz5R7Qvdw4dCTC8=;
-	b=dSDUIMKbszqp+aWJZAW/0u8gceIWnDDKgHUtf4jjtgB0XBV6C26Zyl+z25gvApQmORLv
-	 oXu9t3kiHG3FH4y43DmFgzR6H8acHX5Oounrl393UMrOWR4KvZ9Voo6pLCnMeawdoN9/O
-	 cGOI0Bh1ohvGiD+ZCgEnXDtnqkxDn9Miyq4HCvNCQ1V5YmpAxFyKjahJdfrV3hfoidFnS
-	 1hW5fe7bzdJo+ckoh7yGcvaIoJO8uOCRN96Os9z/LPAf+dBa3XiDgkORCcnMfOgXhyRBc
-	 53gzGKktwfrJ1omxBsCTXTDqv7YLL7RgoUtTRI7YNNxJVwiiRyezl9FXbmzE8CgzP1w==
+	bh=RXjAyl+rknj8U6eBqBYFDK/IYG6qMc/35SxaoLKJ/aA=;
+	b=pJc5L8QAcplujk79KzLBF3Dlmt7dQ4ZnybXPmPwSk3fQvdez3DVWX0ogg7KCduyqCcZK
+	 /hfT1K9LrBY1dyFlFzcPgoir6nsPBPpogFEOvPV3Ehjqz/toxoy5TcYOVarrUCu+u87Vv
+	 /6wkS3zegW7qJ2Jg6XBD4A08oVqNXnK9J+YfQoP1GEBxckHuZOVyvna74FXBBCddHc/jO
+	 ZC3APdrI2pUh20fPP7q3JxmENa2ZC0tt5JCuKREAtXsISEF3ezCM3W0seQDtO52F+cM9w
+	 xkHNC9BGZr0/aEwWgbogxI9NKSCc/jtXaA6ZLJZ40KPzzwTN6SaB6FdKqXkZ3D/rjEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8fGSFj9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=AP4MYpEa;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A2B60A2610;
-	Tue,  8 Dec 2026 14:57:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F09606A32D;
+	Tue,  8 Dec 2026 14:58:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93F09606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8fGSFj9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BEC71F00A04;
-	Tue,  8 Dec 2026 14:57:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741873;
-	bh=XP2kqV2jjun3Wj/21HO31eqWPJaJAz5R7Qvdw4dCTC8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=V8fGSFj9k8C5aMUW5ag3/YttcgF4WP4KKE2VG/knDFgn3EdnQOaw6ueHJc2fMmC95
-	 1YSeK9BTl6EvZYMSUJCjVtO7SaGeroSceSCtlQ5n14750YXLBWKBLjgicEd9gZNXHf
-	 +FIWpVHBN/AZj37RZvgifaxu1YksU8Ce7gsUjGLwMXfLHnsk1z5dVQUFbzrjXRdWBR
-	 X+Mia1y2N1RruJI8yG03thcRaXwAAwrutE57k4gzsMHVKqQHLeMmyH4ukbTsdf16F9
-	 zypEcCfXSAnz9U1mELNmy3ATaPdzbt+stQTg7EXqWT+55MbOExNknuNUNk23+r14Lp
-	 0tGtKYIGoOAJg==
-Message-ID: <375d7068-7ef8-42d2-8c6f-2893ecce143f@kernel.org>
-Date: Tue, 8 Dec 2026 16:57:44 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=AP4MYpEa
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jkMXV3Y8nz1XMYJV;
+	Tue,  8 Dec 2026 14:58:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796741877; x=1799333878; bh=RXjAyl+rknj8U6eBqBYFDK/I
+	YG6qMc/35SxaoLKJ/aA=; b=AP4MYpEaCPr/b82cwHfUBj298ThXJS43/ubGY8Sg
+	2vfWSUSIZP7l9w8rmEJuyTXVNoJACyDzVc4cQ6wOLddn+3AIrXolsnGNb1MgVA5i
+	+mNkFJp8HsGPZSkHAmTDp/Y14YIUCGoAc3Crj05vFAbFQgBonfDBC2iRDWXeM/Ea
+	k1xB+z+d/V3VYNXBlu+TmsPs15Xlfu9H41h0PX6s8HsbfcC1AN9G7S9Qa90hS87i
+	fEgbrWltSlqTSDrc1Aa1N1WD+NyslVZgBlm/R/ynToo99p1jxpnyNKiNiiCqBihV
+	2Z991AoUhwEBV/dRpWuHi8ajieMQC9lx68Z9vDlw6ME1PA==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id YcR4p3MWqnnT; Tue,  8 Dec 2026 14:57:57 +0000 (UTC)
+Received: from [192.168.0.215] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jkMXN6tXpz1XLwXP;
+	Tue,  8 Dec 2026 14:57:56 +0000 (UTC)
+Message-ID: <33aa4195-4b10-4c1f-949e-4b2041940618@acm.org>
+Date: Tue, 8 Dec 2026 06:57:53 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,92 +71,65 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/10] drm/panel: novatek-nt36672e: Add SM8450 HDK
- display card
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>
-Cc: Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Ritesh Kumar <quic_riteshk@quicinc.com>, dri-devel@lists.freedesktop.org,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, devicetree@vger.kernel.org,
- Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org
-References: <20261126134508.320700-1-vz@kernel.org>
- <d3ac41f2-ff6d-4c37-9af7-72429a70182a@linaro.org>
-From: Vladimir Zapolskiy <vz@kernel.org>
-In-Reply-To: <d3ac41f2-ff6d-4c37-9af7-72429a70182a@linaro.org>
+Subject: Re: [PATCH v4 1/2] scsi: ufs: core: Support "ref" clock name
+To: Ajay Neeli <ajay.neeli@amd.com>, mkp@kernel.org,
+ James.Bottomley@HansenPartnership.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+Cc: alim.akhtar@samsung.com, beanhuo@micron.com, stanleyjhu@google.com,
+ peter.wang@mediatek.com, can.guo@oss.qualcomm.com,
+ sai.krishna.potthuri@amd.com, linux-scsi@vger.kernel.org,
+ devicetree@vger.kernel.org, git@amd.com, michal.simek@amd.com,
+ srinivas.goud@amd.com, radhey.shyam.pandey@amd.com
+References: <20261208092123.740245-1-ajay.neeli@amd.com>
+ <20261208092123.740245-2-ajay.neeli@amd.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261208092123.740245-2-ajay.neeli@amd.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/8/26 09:34, Neil Armstrong wrote:
-> On 11/26/26 14:44, Vladimir Zapolskiy wrote:
->> The series extends the NT36672E binding and driver to support the panel
->> module, and adds a device tree overlay for the SM8450 HDK display card.
->>
->> The display card for the Qualcomm SM8450 HDK board carries an LCD panel
->> module based on the Novatek NT36672E display driver IC. Unlike the panel
->> module, which is supported by the NT36672E panel driver on the QCM6490
->> IDP board, the display card panel is connected over 3 MIPI C-PHY lanes,
->> has a resolution of 1080x2400, and it runs at 144Hz with Display Stream
->> Compression, therefore a new panel configuration sequence is needed.
->>
->> The initialization sequence, the display timings and the DSC parameters
->> of the display card panel are taken from the Qualcomm display device
->> tree source for the panel:
->>
->>     https://git.codelinaro.org/clo/la/platform/vendor/opensource/display-devicetree
->>     tag DISPLAY.LA.6.0.r12-02500-WAIPIO.QSSI17.0
->>     display/dsi-panel-nt36672e-fhd-plus-144hz-video-cphy.dtsi
->>
->> The integrated touchscreen controller of the display card is not
->> described, since there is no binding or driver support for it yet.
->>
->> Changes from v1 to v2:
->> - updated the dt example instead of adding reset-gpios documentation,
->>     and the GPIO polarity is now corrected by added gpiolib-of quirk,
->> - moved allOf to the end of the binding (Krzysztof),
->> - reworded the C-PHY link description in the overlay commit (Konrad),
->> - rebased on next-20261125, and collected the gained tags.
->>
->> Link to v1:
->> - https://lore.kernel.org/all/20261028095151.1682096-1-vz@kernel.org/
->>
->> Vladimir Zapolskiy (10):
->>     dt-bindings: display: panel: novatek,nt36672e: Describe the reset GPIO as active low
->>     dt-bindings: display: panel: novatek,nt36672e: Add bias enable GPIO
->>     drm/panel: novatek-nt36672e: Fix the reset GPIO polarity
->>     drm/panel: novatek-nt36672e: Make the AVDD and AVEE supplies optional
->>     drm/panel: novatek-nt36672e: Support the bias enable GPIO
->>     drm/panel: novatek-nt36672e: Verify the number of D-PHY data lanes
->>     drm/panel: novatek-nt36672e: Add support of the C-PHY panel module
->>     arm64: dts: qcom: sm8450-hdk: Add display card overlay
->>     arm64: dts: qcom: qcm6490-idp: Fix the panel reset GPIO polarity
->>     arm64: dts: qcom: qcm6490-idp: Describe the panel bias enable GPIO
->>
->>    .../display/panel/novatek,nt36672e.yaml       |  40 +-
->>    arch/arm64/boot/dts/qcom/Makefile             |   4 +
->>    arch/arm64/boot/dts/qcom/qcm6490-idp.dts      |  19 +-
->>    .../dts/qcom/sm8450-hdk-display-card.dtso     | 144 +++++
->>    drivers/gpio/gpiolib-of.c                     |   9 +
->>    drivers/gpu/drm/panel/Kconfig                 |   8 +-
->>    .../gpu/drm/panel/panel-novatek-nt36672e.c    | 604 +++++++++++++++++-
->>    7 files changed, 772 insertions(+), 56 deletions(-)
->>    create mode 100644 arch/arm64/boot/dts/qcom/sm8450-hdk-display-card.dtso
->>
-> 
-> I can pick patches 2,4,5,6,7 and leave patches 1&3 for the gpio tree and
-> the reste for Bjorn.
+On Tue, 8 Dec 2026 14:51:22 +0530, Ajay Neeli wrote:
+ > Allow "ref" to identify the device reference clock in both the
+ > freq-table-hz and operating-points-v2 paths, and when determining the
+ > device reference clock frequency. Add a helper for this check and retain
+ > support for "ref_clk" for existing devicetree bindings.
 
-It might be a route to move forward, but if 3/10 is removed, then I believe
-the rebase is unavoidable, because there will be more or less trivial merge
-conflicts, and dts changes shall not be applied as is.
+Please also update section 5 ("UFS Reference Clock Frequency
+configuration") of Documentation/scsi/ufs.rst, which currently only
+mentions "ref_clk".
 
-Perphaps I have to ask Bartosz and Linus again and be more explicit to get
-their ack to the reset GPIO polarity fix.
+ > diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+ > index ee643830a57a..fcc65e30cfc7 100644
+ > --- a/drivers/ufs/core/ufshcd.c
+ > +++ b/drivers/ufs/core/ufshcd.c
+ > @@ -9992,11 +9992,11 @@ static int ufshcd_init_clocks(struct ufs_hba 
+*hba)
+ >  		}
+ >
+ >  		/*
+ > -		 * Parse device ref clk freq as per device tree "ref_clk".
+ > +		 * Parse device ref clk freq as per device tree "ref" or "ref_clk".
+ >  		 * Default dev_ref_clk_freq is set to REF_CLK_FREQ_INVAL
+ >  		 * in ufshcd_alloc_host().
+ >  		 */
+ > -		if (!strcmp(clki->name, "ref_clk"))
+ > +		if (ufshcd_is_ref_clk_name(clki->name))
+ >  			ufshcd_parse_dev_ref_clk_freq(hba, clki->clk);
+ >
+ >  		if (clki->max_freq) {
 
--- 
-Best wishes,
-Vladimir
+While looking at this: ufshcd_parse_dev_ref_clk_freq() calls
+clk_get_rate() before clk_set_rate(clki->clk, clki->max_freq) (and
+before ufshcd_opp_set_rate() in the OPP path). This is pre-existing,
+but if a platform relies on freq-table-hz (such as the
+<26000000 26000000> entry in patch 2/2) or operating-points-v2 to set
+the reference clock rate, ufshcd_parse_dev_ref_clk_freq() will read the
+unconfigured rate instead of the configured one.
+
+Should ufshcd_parse_dev_ref_clk_freq() be called after clk_set_rate()
+(and after ufshcd_opp_set_rate() when using OPP), or is ufs_ref_clk on
+Versal2 already a fixed or pre-configured 26 MHz clock?
+
+Thanks,
+
+Bart.
