@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758147;
-	b=C5rsEj4Cy/wn/LBYkObRisjbF3qw+oCXG5i5YxCQZhVRzZDs/BPC0GW53U8P8+8gYQ2A
-	 Z1i8CXJYXOde1txzO/XL3aRLEv/RNVoqhaKXfx6c0vcfymzc9RYYT4sjbAI9H1Seaw1rC
-	 8ocdhJXwndMQmmO8Ro5tOiTioSlC1/1pD21trFuwDib0/KpfO4ESb8iDLnKBR5akCimXZ
-	 G+WVfWA1+PuOJDL3PGcsJweiEOojUvoNg1kAYGdPNPoxa9fK3o2jpSD6RGxvSoZ2Yk3ki
-	 Ce6Y89uoIpkUVcxWQV5cwwp1kUWSkGtgNgbf/BQVMwVujiv9/Ww9iAIZkf03N+CVMmw==
+	t=1796758184;
+	b=mW85DZt8JTGvVbYfydTHn1E5xeHJnCE0G+O21RG28436A4sVgXCiaaUZwD3QqUbF+qpH
+	 r/JiKK02XyBm1OPpBHpuGOo0K0mv0GOJY0XUFFX8Ty/dgJKO2rN2u0QJLPsYBbD5/ASfM
+	 pbPNclNy6Qu9uxDmQVK44UsHap5tzfPNrlRGW5ZdiAsKsK1B/3bvsQjwQqE0fsxV5C4z7
+	 4T1ETzgViV9ca0K6Kx3axVCx9TvvN1Ioaf8YjPe84hIY/2hT/TTeJLnnhnkVKYcyqrYb/
+	 mG6uUow/LfQcm4l4InQDMe2vlP2/n0nUE9hIbI3Ws8zQeo67fOC9kEDKWhqU9qefSuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758184;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Q9BxX/vJCeGSr7aNf4ymqU949QmJrLO2Aixfvp9UVX0=;
-	b=DSsNG+OC+jkls41f/X5BjF4aZ1DSubYstIwBax6pYvI2B38Obi3rAqMgiaEkPTUndCSe
-	 3JbGVxGub/lMPN/vAwncJcxSnNbiciafGuzjcPaEZzGyzH7E/DUrMjvVvUYkngQD1rUs5
-	 BzGlf7cp5VjXnohlTDKvT9y0kVtX3DVBecWTHpKwCOPqM7sBEsY8WRlTvcHyuMKtYxMS/
-	 kcDpDUpH2pe5ZY/uMkAyE24o4icyF+FuLY8zgkf0Ahdxc043iNtTNd/C3FzSGrLTLxBuZ
-	 wQ45NjXY0YOjaB8F+BSOJXpghVteltuJIwBbkflM7hUq9vMEQm1YHIEKdLxraqfECEw==
+	bh=VBtY9OZr1RfhDcnYkH1tSJ0q/jIH+ZWXsGYtceydtw4=;
+	b=yt4LkBBkB7yzLYWZCCH6DdnyAqagz8hp8n34ewZzZqq+d6bNfcBJW3CwgtMTmFpgo/NT
+	 f329936DwTBQqcOLCzI+hFNjLqwMT6HywoFUwGPVM/uXPW5biHZ8TnSNLrStU7SrjkvHI
+	 ZNA+neO78vjlYJS2VVp6jaf8UwwaFLawMfqDo4WLszEDegqHF7MViGIFIGcOfOnf4tyCu
+	 LFZ00vtl3t4TQbKzDy27r4QQ6yVtqEL029d4S2voF8GYo8d4HtSMJoMk5x8bwe9sSuM10
+	 NqMC/9zbYirKYpiS3OxYQMqU1EPtr1dGWvpGYVsBcGTz8i0wgq6JTdFXdPQoQ+k9UgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8Zq60fM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTksM6Y+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A8C606A31D;
-	Tue,  8 Dec 2026 19:29:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5A5606A333
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 19:29:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8Zq60fM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0941F0092B;
-	Tue,  8 Dec 2026 19:29:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTksM6Y+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 594361F00A04;
+	Tue,  8 Dec 2026 19:29:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796758147;
-	bh=Q9BxX/vJCeGSr7aNf4ymqU949QmJrLO2Aixfvp9UVX0=;
+	s=k20260515; t=1796758184;
+	bh=VBtY9OZr1RfhDcnYkH1tSJ0q/jIH+ZWXsGYtceydtw4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F8Zq60fMS4mo4ebyyrv7p155b9TA7hqmyuMTqIX22rkblF+18o+o2XCgB3cFjGmUN
-	 8OMcgOXz+zFpp9y6FalwVHZwlLgYId4KsGTM6Q9hjmdVp96Ulq96o/hO2/WHbf5QoW
-	 SneF4pp54eSH0/1ATYzx8mmoJalu3UXgAlMqkw6kMw7TZFq8IaXx9JuvmDfYuyKJaN
-	 BjVde3DOOIn+SzZV8qQ5K9Qei1FJan1sH1RCEFPN9KSFAYEiJLH67+4haU0MIEcJHn
-	 ijA53Vh3ycPXp4bGyrLgrPv17dE5IfjE/L9obHPZNIYujPlG4/bMqI8twcwQuLj1VD
-	 PA8vWkM/pl+kA==
-Message-ID: <sashiko-outbox-257329@kernel.org>
+	b=HTksM6Y+IoYBtSh8vKTYa8RqCpK8cpqwJWXajW7K/C9e4LTVtvhRSZSOlq0WZ64PP
+	 65sf6ozEKKEUmxC3VteL8oeSQCfoCu6cEvRNI+6jFbzKa3Md9GujGvpvvJNvP6/HAQ
+	 Bjf7DBuBaqG3YI2S3c0ZpClYUbWBD3oYQzhbkHN4r5J2uAi0saCMmvGIz9+usp/CZY
+	 NSnYE2kQpC2e4Q4cqs9qvSQ8kVPjLJt7VwEI6Ul5FKrS/yuhmsprHjEPOJ2ARq1rqP
+	 mWozqUpIKCjcV2FvD1eMrVT3uEzTZBrXsEd2oDjUjLVgb2pqCJEjZniXcmqVaVmNbd
+	 tZAMhxVdFlKSg==
+Message-ID: <sashiko-outbox-257330@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] riscv: dts: canaan: add GPIO controllers for K230
+Subject: Re: [PATCH v2 08/27] media: mali-vpu: register decoder
+ minimum-buffer control
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ze Huang" <huang.ze@linux.dev>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-zehuang-k230-b4-gpio-v1-2-f9689c56d2f2@linux.dev>
-References: <20261209-zehuang-k230-b4-gpio-v1-0-f9689c56d2f2@linux.dev>
- <20261209-zehuang-k230-b4-gpio-v1-2-f9689c56d2f2@linux.dev>
+To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261208175752.2626037-9-charvi.mehta@arm.com>
+References: <20261208175752.2626037-1-charvi.mehta@arm.com>
+ <20261208175752.2626037-9-charvi.mehta@arm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,73 +61,125 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 19:29:06 +0000
+Date: Tue, 08 Dec 2026 19:29:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] riscv: dts: canaan: gpio db clock uses upstream gate instead
-  of leaf rate
-- [Medium] riscv: dts: canaan: gpio0 and gpio1 omit debounce reset
-  RST_GPIO_DB
+- [Medium] media: mali-vpu: volatile V4L2_CID_MIN_BUFFERS_FOR_CAPTURE
+  default mismatch
+- [Medium] media: mali-vpu: raw v4l2_event_subscribe() used for
+  V4L2_EVENT_SOURCE_CHANGE
+- [Medium] media: mali-vpu: unvalidated sub->id in
+  mali_vpu_subscribe_event()
 --
 
-commit cfaa5265e08bbc9d20fe1dc44e675d9394442e30
-Author: Ze Huang <huang.ze@linux.dev>
+commit ddbdd882f054f764dd0164194d58e2b07a216ef7
+Author: Charvi Mehta <charvi.mehta@arm.com>
 
-riscv: dts: canaan: add GPIO controllers for K230
+media: mali-vpu: register decoder minimum-buffer control
 
-This commit adds the gpio0 and gpio1 Synopsys DesignWare APB GPIO controller
-nodes to k230.dtsi, each with 32 lines, interrupt mappings, and gpio-ranges
-referencing pinctrl.
+This commit registers a per-session V4L2 control handler for Mali VPU
+decoder sessions to expose V4L2_CID_MIN_BUFFERS_FOR_CAPTURE as a volatile
+read-only control, and adds event subscription handling for control,
+end-of-stream, and source-change events.
 
-> diff --git a/arch/riscv/boot/dts/canaan/k230.dtsi b/arch/riscv/boot/dts/c=
-anaan/k230.dtsi
-> index 6dcb628a960b0..d797f3a90921b 100644
-> --- a/arch/riscv/boot/dts/canaan/k230.dtsi
-> +++ b/arch/riscv/boot/dts/canaan/k230.dtsi
-> @@ -109,6 +109,116 @@ sysclk: clock-controller@91102000 {
->  			#clock-cells =3D <1>;
->  		};
+[ ... ]
+
+> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-controls.c b/dr=
+ivers/media/platform/arm/mali-vpu/mali-vpu-controls.c
+> new file mode 100644
+> index 0000000000000..4aaa6b523c27b
+> --- /dev/null
+> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-controls.c
+> @@ -0,0 +1,67 @@
+
+[ ... ]
+
+> +int mali_vpu_ctrls_init(struct mali_vpu_session *sess)
+> +{
+> +	struct v4l2_ctrl *ctrl;
+> +	int ret;
+> +
+> +	if (sess->role !=3D MALI_VPU_DECODER)
+> +		return -EINVAL;
+> +
+> +	ret =3D v4l2_ctrl_handler_init(&sess->ctrl_handler, 1);
+> +	if (ret)
+> +		return ret;
+> +
+> +	sess->ctrl_handler.lock =3D &sess->lock;
+> +
+> +	ctrl =3D v4l2_ctrl_new_std(&sess->ctrl_handler, &mali_vpu_ctrl_ops,
+> +				 V4L2_CID_MIN_BUFFERS_FOR_CAPTURE, 1, 32, 1, 1);
+> +	if (!ctrl || sess->ctrl_handler.error) {
+> +		ret =3D sess->ctrl_handler.error ? sess->ctrl_handler.error : -EINVAL;
+> +		v4l2_ctrl_handler_free(&sess->ctrl_handler);
+> +		return ret;
+> +	}
+> +
+> +	ctrl->flags |=3D V4L2_CTRL_FLAG_VOLATILE | V4L2_CTRL_FLAG_READ_ONLY;
+
+[Severity: Medium]
+Does initializing V4L2_CID_MIN_BUFFERS_FOR_CAPTURE with default 1 and
+V4L2_CTRL_FLAG_VOLATILE create a mismatch with sess->min_buffers_required?
+
+mali_vpu_session_init_dec() sets sess->min_buffers_required to 3 before
+mali_vpu_ctrls_init() runs.  VIDIOC_G_CTRL returns 3, whereas
+VIDIOC_QUERYCTRL and V4L2_EVENT_SUB_FL_SEND_INITIAL (which reads
+ctrl->p_cur in fill_event()) report 1.
+
+V4L2_CTRL_FLAG_VOLATILE also makes cluster_changed() suppress
+V4L2_EVENT_CTRL_CH_VALUE notifications.  Passing
+sess->min_buffers_required as the default, or dropping the volatile flag
+and updating via __v4l2_ctrl_s_ctrl(), would keep them consistent.
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c b/driver=
+s/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
+> index 5cc44890c9528..2f3f39c500218 100644
+> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
+> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
+
+[ ... ]
+
+> @@ -337,6 +339,21 @@ static int mali_vpu_enum_framesizes(struct file *fil=
+p, void *fh,
+>  	return 0;
+>  }
 > =20
-> +		gpio0: gpio@9140b000 {
-> +			compatible =3D "snps,dw-apb-gpio";
-> +			reg =3D <0x0 0x9140b000 0x0 0x1000>;
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <0>;
-> +			clocks =3D <&sysclk K230_LS_GPIO_APB_GATE>,
-> +				 <&sysclk K230_LS_GPIO_DEBOUNCE_GATE>;
-> +			clock-names =3D "bus", "db";
+> +static int mali_vpu_subscribe_event(struct v4l2_fh *fh, const struct v4l=
+2_event_subscription *sub)
+> +{
+> +	switch (sub->type) {
+> +	case V4L2_EVENT_CTRL:
+> +		return v4l2_ctrl_subscribe_event(fh, sub);
+> +	case V4L2_EVENT_EOS:
+> +		return v4l2_event_subscribe(fh, sub, 2, NULL);
+> +	case V4L2_EVENT_SOURCE_CHANGE:
+> +		return v4l2_event_subscribe(fh, sub, 2, NULL);
 
 [Severity: Medium]
-Should the db clock on gpio0 (and gpio1 below) reference
-K230_LS_GPIO_DEBOUNCE_RATE instead of K230_LS_GPIO_DEBOUNCE_GATE?
+Should V4L2_EVENT_SOURCE_CHANGE use v4l2_src_change_event_subscribe()
+instead of v4l2_event_subscribe(fh, sub, 2, NULL)?
 
-In drivers/clk/clk-k230.c, ls_gpio_debounce_gate is the upstream gate feedi=
-ng
-the ls_gpio_debounce_rate divider.  Binding to the gate causes clk_get_rate=
-()
-to report the undivided 24 MHz osc24m clock and prevents clk_set_rate() or
-assigned-clock-rates from configuring the debounce divider.
-
-Using K230_LS_GPIO_DEBOUNCE_RATE still enables its parent gate through the
-clock framework while matching how the sibling UART nodes reference their
-leaf _RATE clocks.
-
-> +			resets =3D <&rst RST_GPIO_APB>;
+With NULL ops, __v4l2_event_queue_fh() drops the oldest event on queue
+overflow instead of merging its u.src_change.changes bitmask through
+v4l2_event_src_ch_ops, so change flags can be lost if userspace falls
+behind.
 
 [Severity: Medium]
-Should gpio0 (and gpio1 below) also describe the RST_GPIO_DB reset line?
+Can a local user exhaust kernel memory by calling VIDIOC_SUBSCRIBE_EVENT
+with arbitrary non-zero sub->id values for V4L2_EVENT_EOS or
+V4L2_EVENT_SOURCE_CHANGE?
 
-drivers/reset/reset-k230.c defines a separate RST_GPIO_DB reset for the GPIO
-debounce domain alongside RST_GPIO_APB, and nothing else in the tree
-deasserts it.  If firmware or reset defaults leave RST_GPIO_DB asserted,
-hardware debounce configured through dwapb_gpio_set_debounce() will not wor=
-k.
+Neither case rejects non-zero sub->id values, so each distinct id
+allocates an unaccounted GFP_KERNEL subscription via kvzalloc_flex() and
+appends it to fh->subscribed.  Until close, this allows unbounded memory
+growth and O(N) scans under spin_lock_irqsave(&fh->vdev->fh_lock).
 
-Note that wiring both resets will also require relaxing resets maxItems in
-Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml and switching
-dwapb_get_reset() in drivers/gpio/gpio-dwapb.c to a shared reset array.
+Rejecting sub->id !=3D 0 with -EINVAL for both events would prevent this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-zehuang-k2=
-30-b4-gpio-v1-0-f9689c56d2f2@linux.dev?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
+037-1-charvi.mehta@arm.com?part=3D8
