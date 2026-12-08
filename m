@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734020;
-	b=naECDTRmczPvx+6R9eMyiOrM9k15my4DxChLz9Y2btmziBsPJIvn2Dfw5hpuTWQr8Kx5
-	 2egDcXJ9BD2go3sPN96tc7DSyCfyC78EYBMdnVWjChxkHq6+KnbWXyIgenlhPQ6WoS71B
-	 32HlDuo38GKZmNoqOfMiaC5TZ7KjSaRZwmLbkng2P2SVjZnVkLU3LdP4u8QSzoJVLl22F
-	 JCo5itgQIAfC/gZykwVfIuY4El+wNNfNyTO6n5He5lFeJAHq93qhzR8nz56u1jbRfnPwW
-	 2627GhndMDoT3QaQVI6HgI6YGlNZbmpzQCdW3J9LnviHYOxsxIp7A3JB/DwlkOpyZsw==
+	t=1796734021;
+	b=E7DHzoxwynoxTJkNelbau/6OR7vD/gcvvbqmMKvkBPFYPcxwvy33cNTA5SyKCqluZj+w
+	 jwGoeSnZnRruM/R1TSdOPa3CNrANQ98GiEtUAmg2PvLN62E6c1FSXt9HB7gjvlLSOtPec
+	 OStPjfDNXbu2gQT8IKaW/0qtirgnDL8UIRC8kOeiMD3DBXzPgxhemZLm866PUwRU99DHi
+	 fW9risaOvn41zgT7BFBmOtX1BpuH9OqSgT/tUMNb5tLy8Mjer/BVUc5WbI4DmVXqg8Odj
+	 egNhm/jJI5gUnC/tlJACkzqvz403fXl2rIMo5+Di/wnOgzIaU9Gl40RAV3ylBzlcQCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734021;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qdab+JF2GemwnbLoLCBBu6YbQL8hlktMMUk4SS5zIAE=;
-	b=dzS8O/FDeyoA203ZHRRx/oo6oyLv/WDRIIO4QvZY89YVmFnNnFyZao8rfiH6P3btl3Cz
-	 5QC/mXgrnzPI4IriALAZ4DFkH/aRw+slB8MIAQa3THE5ZIRyVijyTO05tNqqRMruCOi2K
-	 xDyCYgcPFbldWrL65CAEPJj0NmkDKF0p9K7Pd913Q6j62vDmarZZgKEVOoQhA0Ni0SnZ5
-	 lk/O4NQ0DWxn5VSUKf7n2gucCGM8dHDFs3fWhIdq6o5GgaCEQAXNzR4M09ES5dIM8sun+
-	 dGhmLFQ0/mW6S3tnNxc65RML53wVC7iAEmXPAaPuJY6uq7znY7OYbbLX1C6cAB+05CA==
+	bh=/a02Dt0XTZ5pnenZ4nVRLCCAwWXW1cigmnZ0nTzTFVY=;
+	b=bDENMI2FBV0+hMnDepam3d8O9/rzutCqdTNBJ6VcHI/lbjY+JZGdoHDE1hf0USpSMxjv
+	 SstTb6Fjw+KHiV5pHCjjg4fec1wBxZKLl3g422j6ptcpTfsxge7glX2G7WkW644Ksc/rk
+	 VK4+ncFrbhAeUuG6RVNVa4A8Nvhf4PiVgAIz4NzX4ab6VUUBo8xOCVVxH/z9P8TUhGfRr
+	 Nz+qLkCVjyiIGQ4y7r8Y+SNx57f6joFZP9jOVbY5eRLvXM1AKtpeHwJiTxZBy+hNRJqUJ
+	 /1biG/F6RiijH8vuA7WteIUmxATYO+rD4fV/Tp2nJYPG5o3kFfAp0h7SRG75Ju8wMYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2c4BC9u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfKCUMmg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C23606A6AC;
-	Tue,  8 Dec 2026 12:46:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB98D606A696;
+	Tue,  8 Dec 2026 12:47:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2c4BC9u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64FC91F00A10;
-	Tue,  8 Dec 2026 12:46:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfKCUMmg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CD71F0092B;
+	Tue,  8 Dec 2026 12:47:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796734019;
-	bh=qdab+JF2GemwnbLoLCBBu6YbQL8hlktMMUk4SS5zIAE=;
+	s=k20260515; t=1796734020;
+	bh=/a02Dt0XTZ5pnenZ4nVRLCCAwWXW1cigmnZ0nTzTFVY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=h2c4BC9uxI1uahuWzShhB53iNB59LcIua0d4kzYFziRj4kso6dXyIghNc6C6M/Qdn
-	 6jABuY7GHxembX4qD1dY8obfy3V2t8cI0z+TJ6CM21wTy4f1rOiB1BmLzig9T4MzFz
-	 N4vlzUW4fiZqsp0efwAue2yTpGEFaIXn4EL43cjBTk7C1+bB7wv79FLhO9Ez1uOTd0
-	 W8TzooUBqYVLskpNTAJijX8N7TZqZ1fpPdL5GHO5uSvh+hgu1uBRwrMYuvtHuDT65a
-	 qX/utZqHL8pwmRts6Lxcel5RejEqrmHrFdMFB6kQiuUqEkFpetGYAdeXu6TTwtAgWh
-	 L4ZCzqNOVgO5g==
-Message-ID: <sashiko-outbox-256504@kernel.org>
+	b=LfKCUMmgSzK+OQfPVBIXvIOMfO+RY5u3ufVuG+e0GMRH3hPsJXjJYLf1FGdxbXWyW
+	 bdXNbO/EdamFrh0vR9hTdKH0lz1oSq53Y/m5UC9FP1FRnAbSc4IgoaA4Mwj/1hZazM
+	 GcD275usNoaks0jn8L+3Ytkb0jt4vznbQh7+HCe87d8vkSqDOVH5kcKaBJytAfYywP
+	 Aw/1XeB9k6oMR3mBye1lUbsuhNjmy54U5dZysxxmbmftOI39yL4p52pZtb1WFBMIBK
+	 DqFpTIdGmcBqhcvM+u9sgTxhqsgUZRJ91wV9AYf1M6rUERKTm/C/bpCSh59/TTrr8Z
+	 smqNwrD+3ev9Q==
+Message-ID: <sashiko-outbox-256505@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/16] net: ipa: add IPA v2.x register definitions
+Subject: Re: [PATCH 04/16] dmaengine: qcom: bam_dma: add the IPA BAM
+ configuration
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261207-qcom-ipa2-support-v1-3-b8c03d7f69d2@mainlining.org>
+In-Reply-To: <20261207-qcom-ipa2-support-v1-4-b8c03d7f69d2@mainlining.org>
 References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
- <20261207-qcom-ipa2-support-v1-3-b8c03d7f69d2@mainlining.org>
+ <20261207-qcom-ipa2-support-v1-4-b8c03d7f69d2@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -64,240 +65,225 @@ Date: Tue, 08 Dec 2026 12:46:59 +0000
 
 Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] net: ipa: Makefile references nonexistent bam.o and
-  ipa_data-v2.5.o
-- [High] net: ipa: v2.x STATE_AGGR_ACTIVE/AGGR_FORCE_CLOSE collide with
-  ENDP_INIT regs
-- [Medium] net: ipa: ipa_reg_id_valid() accepts undefined v3.0+ regs on
-  IPA v2.x
-- [Low] net: ipa: undocumented channel_name in struct
-  ipa_gsi_endpoint_data
-- [Low] net: ipa: empty commit log and unrelated Makefile/ipa_data.h
-  edits
-- [Low] net: ipa: duplicate v2.5/v2.6L reg tables and dead v2.5
-  V2_ENABLED_PIPES
+- [High] dmaengine: qcom: bam_dma: bam_dma_poll() stalls queued or split
+  transfers
+- [Medium] dmaengine: qcom: bam_dma: runtime PM leak on error in
+  bam_dma_poll()
+- [Medium] dmaengine: qcom: bam_dma: unlocked init check and MMIO in
+  bam_dma_poll()
+- [Medium] dmaengine: qcom: bam_dma: bam_dma_poll() defeats autosuspend
+  on idle pipes
+- [Medium] dmaengine: qcom: bam_dma: missing IS_REACHABLE stub for
+  bam_dma_poll()
+- [Low] dmaengine: bam_apply_new_config() clobbers DT desc-threshold on
+  non-IPA BAM
 --
 
-commit 1902262abe59bd8cc5bbbefe57ae50b95b34ad16
+commit f61d0479594aae81c12edb1692397bbb0c9402db
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-> net: ipa: add IPA v2.x register definitions
->
-> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+dmaengine: qcom: bam_dma: add the IPA BAM configuration
 
-[Severity: Low]
-The commit message has no body explaining the IPA v2.x register layout or
-why COMP_SW_RESET, V2_ENABLED_PIPES, and the IPA v3.0+ checks are added to
-ipa_reg_id_valid().  The diff also bundles Makefile and ipa_data.h changes
-for BAM and hardware data that do not match the subject line.
+This commit adds IPA v2.x BAM configuration options via device tree
+properties and exports bam_dma_poll() so clients on BAM instances without
+completion interrupts can poll for finished descriptors.
 
-> diff --git a/drivers/net/ipa/Makefile b/drivers/net/ipa/Makefile
-> index 7bfab02b27b9b..4e64dd9170f92 100644
-> --- a/drivers/net/ipa/Makefile
-> +++ b/drivers/net/ipa/Makefile
-> @@ -2,19 +2,19 @@
->  #
->  # Makefile for the Qualcomm IPA driver.
-> =20
-> -IPA_REG_VERSIONS	:=3D	3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
-> +IPA_REG_VERSIONS	:=3D	2.5 2.6L 3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
-> =20
->  # Some IPA versions can reuse another set of GSI register definitions.
->  GSI_REG_VERSIONS	:=3D	3.1 3.5.1 4.0 4.5 4.9 4.11 5.0
-> =20
-> -IPA_DATA_VERSIONS	:=3D	3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.2 5.5
-> +IPA_DATA_VERSIONS	:=3D	2.5 3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.2 5.5
-> =20
->  obj-$(CONFIG_QCOM_IPA)	+=3D	ipa.o
-> =20
->  ipa-y			:=3D	ipa_main.o ipa_power.o ipa_reg.o ipa_mem.o \
->  				ipa_table.o ipa_interrupt.o gsi.o gsi_reg.o \
->  				ipa_trans.o ipa_gsi.o ipa_smp2p.o ipa_uc.o \
-> -				ipa_endpoint.o ipa_cmd.o ipa_modem.o \
-> +				ipa_endpoint.o ipa_cmd.o ipa_modem.o bam.o \
->  				ipa_resource.o ipa_qmi.o ipa_qmi_msg.o \
->  				ipa_sysfs.o
+> diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+> index b273808864a7e..77bc657c22ccb 100644
+> --- a/drivers/dma/qcom/bam_dma.c
+> +++ b/drivers/dma/qcom/bam_dma.c
 
-[Severity: High]
-Does this break compilation whenever CONFIG_QCOM_IPA is enabled?
+[ ... ]
 
-Adding 2.5 to IPA_DATA_VERSIONS causes ipa-y to require
-data/ipa_data-v2.5.o, and bam.o is added directly to ipa-y, while neither
-drivers/net/ipa/bam.c nor drivers/net/ipa/data/ipa_data-v2.5.c exists at
-this commit.  Those source files are added later in commit "net: ipa: add
-support for using BAM as a DMA transport" and commit "net: ipa: add hw
-config describing IPA v2.x hardware", so adding them here breaks
-bisectability.
-
-> diff --git a/drivers/net/ipa/ipa_data.h b/drivers/net/ipa/ipa_data.h
-> index 3eb9dc2ce3398..15121d07e2c37 100644
-> --- a/drivers/net/ipa/ipa_data.h
-> +++ b/drivers/net/ipa/ipa_data.h
-> @@ -128,6 +128,7 @@ struct ipa_gsi_endpoint_data {
->  	u8 channel_id;
->  	u8 endpoint_id;
->  	bool toward_ipa;
-> +	const char *channel_name;	/* used only for BAM DMA channels */
+> @@ -890,75 +925,106 @@ static void bam_update_rx_result(struct bam_chan *=
+bchan,
+>  }
 > =20
->  	struct gsi_channel_data channel;
->  	struct ipa_endpoint_data endpoint;
-> @@ -245,6 +246,8 @@ struct ipa_data {
->  	const struct ipa_power_data *power_data;
->  };
+>  /**
+> - * process_channel_irqs - processes the channel interrupts
+> - * @bdev: bam controller
+> - *
+> - * This function processes the channel interrupts
+> - *
+> + * bam_chan_process_done - retire descriptors the hardware has finished =
+with
+> + * @bchan: BAM channel to process
+>   */
+> -static u32 process_channel_irqs(struct bam_device *bdev)
+> +static void bam_chan_process_done(struct bam_chan *bchan)
+>  {
+> -	u32 i, srcs, pipe_stts, offset, avail;
+> +	struct bam_device *bdev =3D bchan->bdev;
+> +	u32 pipe_stts, offset, avail;
+>  	struct bam_async_desc *async_desc, *tmp;
+> +	u32 i =3D bchan->id;
 > =20
-> +extern const struct ipa_data ipa_data_v2_5;
-> +extern const struct ipa_data ipa_data_v2_6L;
->  extern const struct ipa_data ipa_data_v3_1;
-
-[Severity: Low]
-Is @channel_name missing from the kernel-doc comment for struct
-ipa_gsi_endpoint_data?  Building with W=3D1 will warn about the undocumented
-struct member, and both channel_name and the ipa_data_v2_5 /
-ipa_data_v2_6L declarations belong in the commits that introduce BAM
-support and v2.x hardware data.
-
-> diff --git a/drivers/net/ipa/ipa_reg.c b/drivers/net/ipa/ipa_reg.c
-> index 30bd69f4c147c..ef937fd09f02e 100644
-> --- a/drivers/net/ipa/ipa_reg.c
-> +++ b/drivers/net/ipa/ipa_reg.c
-> @@ -16,6 +16,25 @@ static bool ipa_reg_id_valid(struct ipa *ipa, enum ipa=
-_reg_id reg_id)
->  	enum ipa_version version =3D ipa->version;
+> -	srcs =3D readl_relaxed(bam_addr(bdev, 0, BAM_IRQ_SRCS_EE));
+> +	/* clear pipe irq */
+> +	pipe_stts =3D readl_relaxed(bam_addr(bdev, i, BAM_P_IRQ_STTS));
 > =20
->  	switch (reg_id) {
-> +	case COMP_SW_RESET:
-> +		return version <=3D IPA_VERSION_2_6L;
+> -	/* return early if no pipe/channel interrupts are present */
+> -	if (!(srcs & P_IRQ))
+> -		return srcs;
+> +	writel_relaxed(pipe_stts, bam_addr(bdev, i, BAM_P_IRQ_CLR));
+> =20
+> -	for (i =3D 0; i < bdev->num_channels; i++) {
+> -		struct bam_chan *bchan =3D &bdev->channels[i];
+> +	guard(spinlock_irqsave)(&bchan->vc.lock);
+
+[ ... ]
+
+> +void bam_dma_poll(struct dma_chan *chan)
+> +{
+> +	struct bam_chan *bchan =3D to_bam_chan(chan);
+> +	struct bam_device *bdev =3D bchan->bdev;
+> +	int ret;
 > +
-> +	/* The vendor register header lists this under 2.6/2.6L only */
-> +	case V2_ENABLED_PIPES:
-> +		return version =3D=3D IPA_VERSION_2_6L;
-> +
-> +	case CLKON_CFG:
-> +	case QSB_MAX_WRITES:
-> +	case QSB_MAX_READS:
-> +	case SRC_RSRC_GRP_01_RSRC_TYPE:
-> +	case SRC_RSRC_GRP_23_RSRC_TYPE:
-> +	case DST_RSRC_GRP_01_RSRC_TYPE:
-> +	case DST_RSRC_GRP_23_RSRC_TYPE:
-> +	case ENDP_INIT_NAT:
-> +	case ENDP_INIT_RSRC_GRP:
-> +	case ENDP_INIT_SEQ:
-> +		return version >=3D IPA_VERSION_3_0;
-> +
->  	case FILT_ROUT_HASH_EN:
->  		return version =3D=3D IPA_VERSION_4_2;
+> +	if (!bchan->initialized)
+> +		return;
 
 [Severity: Medium]
-Does ipa_reg_id_valid() still return true on IPA v2.x for six v3.0+
-registers that are absent from ipa_regs_v2_5 and ipa_regs_v2_6L?
+Can bam_dma_poll() race with pipe reset and initialization on
+bchan->initialized and the per-pipe IRQ registers?
 
-FILT_ROUT_HASH_FLUSH, SRC_RSRC_GRP_45_RSRC_TYPE,
-DST_RSRC_GRP_45_RSRC_TYPE, SRC_RSRC_GRP_67_RSRC_TYPE,
-DST_RSRC_GRP_67_RSRC_TYPE, and ENDP_FILTER_ROUTER_HSH_CFG all lack a
-version >=3D IPA_VERSION_3_0 lower bound:
+Every other access to bchan->initialized is serialized by bchan->vc.lock
+(including bam_reset_channel() and bam_chan_init_hw()).  Here
+bchan->initialized is read without the lock, and bam_chan_process_done()
+accesses BAM_P_IRQ_STTS and BAM_P_IRQ_CLR before taking bchan->vc.lock
+and never rechecks bchan->initialized under it:
 
-drivers/net/ipa/ipa_reg.c:ipa_reg_id_valid() {
+CPU0                              CPU1
+bam_dma_poll()
+  if (!bchan->initialized) // 1
+                                  bam_dma_terminate_all()
+                                    lock(&bchan->vc.lock)
+                                    bam_reset_channel()
+                                      writel_relaxed(1, ...BAM_P_RST)
+  bam_chan_process_done()
+    readl_relaxed(...IRQ_STTS)    <-- races with pipe reset
+    writel_relaxed(...IRQ_CLR)
+                                      bchan->initialized =3D 0
+                                    unlock(&bchan->vc.lock)
+    lock(&bchan->vc.lock)
+    readl_relaxed(...SW_OFSTS)    <-- bchan->initialized not rechecked
+
+Taking bchan->vc.lock before checking bchan->initialized and accessing
+the pipe IRQ registers would serialize polling with pipe reset and
+reinitialization.
+
+> +
+> +	/* Register access requires the BAM clock, held via runtime PM */
+> +	ret =3D pm_runtime_get_sync(bdev->dev);
+> +	if (ret < 0)
+> +		return;
+
+[Severity: Medium]
+Does returning directly on a pm_runtime_get_sync() error leak the runtime
+PM usage count on bdev->dev?
+
+pm_runtime_get_sync() leaves dev->power.usage_count incremented even when
+it returns an error, so a failed call (for example during system suspend)
+permanently prevents BAM from runtime-autosuspending and keeps
+bdev->bamclk enabled.  Using pm_runtime_resume_and_get() instead avoids
+the leak.
+
+> +
+> +	bam_chan_process_done(bchan);
+
+[Severity: High]
+Can bam_dma_poll() stall queued or split transfers on bchan->vc.desc_issued?
+
+When a transfer is split across FIFO batches, bam_chan_process_done()
+pushes the remaining descriptors back onto bchan->vc.desc_issued, and
+subsequent transfers issued while the channel is busy also wait there.
+In the interrupt path, bam_dma_irq() schedules bdev->task so
+dma_tasklet() calls bam_start_dma() to submit them:
+
+drivers/dma/qcom/bam_dma.c:bam_dma_irq() {
 	...
-	case FILT_ROUT_HASH_FLUSH:
-		return version < IPA_VERSION_5_0 && version !=3D IPA_VERSION_4_2;
-	...
-	case SRC_RSRC_GRP_45_RSRC_TYPE:
-	case DST_RSRC_GRP_45_RSRC_TYPE:
-		return version <=3D IPA_VERSION_3_1 ||
-		       version =3D=3D IPA_VERSION_4_5 ||
-		       version >=3D IPA_VERSION_5_0;
-
-	case SRC_RSRC_GRP_67_RSRC_TYPE:
-	case DST_RSRC_GRP_67_RSRC_TYPE:
-		return version <=3D IPA_VERSION_3_1 ||
-		       version >=3D IPA_VERSION_5_0;
-
-	case ENDP_FILTER_ROUTER_HSH_CFG:
-		return version < IPA_VERSION_5_0 &&
-			version !=3D IPA_VERSION_4_2;
+	/* kick off tasklet to start next dma transfer */
+	if (srcs & P_IRQ)
+		tasklet_schedule(&bdev->task);
 	...
 }
 
-Because reg_array[] in the v2.x tables extends up to IRQ_SUSPEND_INFO,
-ipa_reg() passes both validity checks without warning and silently returns
-NULL for these IDs, which reg_offset() turns into MMIO accesses at offset
-0x0.  In addition, V2_ENABLED_PIPES is restricted to IPA_VERSION_2_6L here
-even though ipa_reg-v2.5.c still defines it.
+Because bam_dma_poll() returns without scheduling bdev->task or calling
+bam_start_dma(), those descriptors stay stranded on bchan->vc.desc_issued
+on polled channels that never raise completion interrupts.
+
+> +
+> +	pm_runtime_mark_last_busy(bdev->dev);
+> +	pm_runtime_put_autosuspend(bdev->dev);
+> +}
+
+[Severity: Medium]
+Does bam_dma_poll() prevent BAM from runtime-autosuspending whenever an
+initialized channel is idle?
+
+Even when bchan->desc_list is empty, every poll resumes bdev->dev,
+performs pipe MMIO, and re-arms the 100 ms autosuspend timer.  If a
+client polls more often than BAM_DMA_AUTOSUSPEND_DELAY, any initialized
+idle channel keeps bdev->bamclk enabled continuously.  Returning early
+when bchan->desc_list is empty before acquiring runtime PM would avoid
+waking the device for idle channels.
+
+Also, pm_runtime_put_autosuspend() already calls
+pm_runtime_mark_last_busy(), so the explicit call right before it is
+redundant.
 
 [ ... ]
 
-> diff --git a/drivers/net/ipa/reg/ipa_reg-v2.5.c b/drivers/net/ipa/reg/ipa=
-_reg-v2.5.c
-> new file mode 100644
-> index 0000000000000..2f5518766d77d
-> --- /dev/null
-> +++ b/drivers/net/ipa/reg/ipa_reg-v2.5.c
-
-[ ... ]
-
-> +/* Valid bits defined by ipa->available */
-> +REG_STRIDE(STATE_AGGR_ACTIVE, state_aggr_active, 0x0000010c, 0x0004);
-
-[ ... ]
-
-> +/* Valid bits defined by ipa->available */
-> +REG_STRIDE(AGGR_FORCE_CLOSE, aggr_force_close, 0x000001ec, 0x0004);
-
-[ ... ]
-
-> +REG_STRIDE_FIELDS(ENDP_INIT_CFG, endp_init_cfg, 0x000000c0, 0x0004);
-
-[ ... ]
-
-> +REG_STRIDE_FIELDS(ENDP_INIT_HDR_EXT, endp_init_hdr_ext, 0x000001c0, 0x00=
-04);
-
-[Severity: High]
-Do the STATE_AGGR_ACTIVE and AGGR_FORCE_CLOSE offsets in both
-ipa_reg-v2.5.c and ipa_reg-v2.6L.c collide with the per-endpoint ENDP_INIT
-register ranges?
-
-These two offsets appear to be carried over from ipa_reg-v3.1.c, where
-per-endpoint registers start at 0x0800.  On IPA v2.x, per-endpoint
-registers sit in 0x0070..0x050c with stride 0x0004 across 20 endpoints:
-ENDP_INIT_CFG[19] is at 0x00c0 + 19 * 0x04 =3D 0x010c (STATE_AGGR_ACTIVE)
-and ENDP_INIT_HDR_EXT[11] is at 0x01c0 + 11 * 0x04 =3D 0x01ec
-(AGGR_FORCE_CLOSE).
-
-During suspend of an aggregated RX endpoint (ipa_runtime_suspend() ->
-ipa_endpoint_suspend_one() -> ipa_endpoint_suspend_aggr()),
-ipa_endpoint_aggr_active() reads ENDP_INIT_CFG[19] instead of aggregation
-state, and ipa_endpoint_force_close() writes to ENDP_INIT_HDR_EXT[11],
-corrupting that endpoint's header configuration.
-
-[ ... ]
-
-> diff --git a/drivers/net/ipa/reg/ipa_reg-v2.6L.c b/drivers/net/ipa/reg/ip=
-a_reg-v2.6L.c
-> new file mode 100644
-> index 0000000000000..f3635acdf1c7b
-> --- /dev/null
-> +++ b/drivers/net/ipa/reg/ipa_reg-v2.6L.c
-
-[ ... ]
-
-> +const struct regs ipa_regs_v2_6L =3D {
-> +	.reg_count	=3D ARRAY_SIZE(reg_array),
-> +	.reg		=3D reg_array,
-> +};
+> @@ -1065,7 +1131,12 @@ static void bam_apply_new_config(struct bam_chan *=
+bchan,
+>  	struct bam_device *bdev =3D bchan->bdev;
+>  	u32 maxburst;
+> =20
+> -	if (!bdev->controlled_remotely) {
+> +	/*
+> +	 * The descriptor-count threshold is a global BAM setting.  The IPA
+> +	 * BAM has a fixed value from its device tree configuration, so do
+> +	 * not let the per-channel slave maxburst overwrite it.
+> +	 */
+> +	if (!bdev->controlled_remotely && !bdev->ipa_bam) {
 
 [Severity: Low]
-Can IPA v2.5 and v2.6L share a single register table, the way
-IPA_VERSION_5_0 and IPA_VERSION_5_2 share ipa_regs_v5_0?
+Can bam_apply_new_config() clobber a device tree qcom,desc-threshold on a
+non-IPA BAM instance?
 
-ipa_reg-v2.5.c and ipa_reg-v2.6L.c are identical except for the exported
-struct name.  Sharing one table avoids duplicating the file and removes
-the dead V2_ENABLED_PIPES entry from a v2.5-specific table (where
-ipa_reg_id_valid() rejects it, though the comment in ipa_reg.h also says
-IPA v2.x instead of IPA v2.6L).
+bam_dma_probe() parses qcom,desc-threshold unconditionally and bam_reset()
+writes it to BAM_DESC_CNT_TRSHLD, but bam_apply_new_config() still
+overwrites BAM_DESC_CNT_TRSHLD with per-channel slave maxburst whenever
+bdev->ipa_bam is false.  Tracking whether qcom,desc-threshold was set in
+device tree (or restricting it to qcom,ipa-bam nodes) would keep the
+driver consistent with the property.
+
+[ ... ]
+
+> diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_ba=
+m_dma.h
+> index 0f76b04c75846..0d99c2e436f1d 100644
+> --- a/include/linux/dma/qcom_bam_dma.h
+> +++ b/include/linux/dma/qcom_bam_dma.h
+> @@ -9,6 +9,10 @@
+>  #include <asm/byteorder.h>
+>  #include <linux/bits.h>
+> =20
+> +struct dma_chan;
+> +
+> +void bam_dma_poll(struct dma_chan *chan);
+> +
+
+[Severity: Medium]
+Can an unconditional declaration of bam_dma_poll() break builds when
+CONFIG_QCOM_BAM_DMA is disabled or built as a module?
+
+CONFIG_QCOM_BAM_DMA is tristate and depends on ARCH_QCOM || (COMPILE_TEST
+&& OF && ARM), whereas clients like CONFIG_QCOM_IPA can be built-in with
+QCOM_BAM_DMA=3Dm or built under non-ARM COMPILE_TEST where QCOM_BAM_DMA is
+unavailable, resulting in an undefined reference to bam_dma_poll.
+Guarding this declaration with IS_REACHABLE(CONFIG_QCOM_BAM_DMA) and
+providing a static inline no-op stub would prevent those link failures.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-qcom-ipa2-=
-support-v1-0-b8c03d7f69d2@mainlining.org?part=3D3
+support-v1-0-b8c03d7f69d2@mainlining.org?part=3D4
