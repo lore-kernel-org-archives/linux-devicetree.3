@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796762956;
-	b=eXRh97byh8kAW2oxi2zbUMvwCgFf6PNPovZCs7/BS4rpBME4WQfVi6qz19nQCkFA9e4q
-	 t/txbtY3R0a3CXlR7qPbk5xAFE2Q9Q8re8MeS5c72KLR68TavOTz/w1UN37EbprGWx8Bc
-	 vEwIxk5kaxpo5SN3tTi6RhyNVXS53j5XGtHKduc2mOwjiq4JXVmjVhhc8ZU2/mYviVxIM
-	 wFSgJiwfrXkNIjtRgeOSCOsY7yyxZJi/tHuZIXAUg3QhW7/ReSPgNR0pxF8BuH46ilh+D
-	 agabmpUi0HmuMCXy0yS5M3xNXMVX1M5h4UV4mqvk9DpcyGzAk/IU7eojaavnbDUwEng==
+	t=1796763506;
+	b=yYm80IFQZ/Ih7oPc9o5H0QLsgKDUjtXz4SKkDYaUcgVYFI/vX8JvGrTidXSqikiKf4C3
+	 4PdcIuvBNtK2BPJntvSh21rWTvgjuIp0qEuMLgjlBR5iTDIdXCm/rHLdfXYDyiorvWlIB
+	 1HNYCezHrp2sEJOLvWqLs5nXvcwcomkPrdJ0bbZ8Y13j/LKqz5/Dlf7r4kKy4G0Bsbhxk
+	 SRBfb7cXZ3/v6KK5nhQuhv4t6ar3/4MmP094PCAaE1U4q1ebnI7LimTnT1BCE0Aehe7Ma
+	 RuLH6QGsmTGIlQcmru6LcVygwpY1FEoRsqGJ88S8NJ+zD/K5Jt8i1wsfkci+zVw2bvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763506;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yt1bk5y52B4DxOcSVqylDbQvjQtHnbfZfhEC6DdsVoY=;
-	b=2BsSpVg19QJLJm3F8cJzqsR2adx481SVglaRvHQHX4oCmXE7jY/0d0xD/uQdgewpuFSy
-	 y2+DCOMHG5d5kCEbvJoE2sS7SnaODQlg1rQb3cQfYwdlFaD++WgiyZfR8DG3C51gsuXas
-	 3KElaY/qr6SJsif/QS+PK7PjRviVkk8lC5eorOPTOlceP/pEmMcteTcV/QF5jUCHmYJWo
-	 lnePfUJuWqYaHvjfZ8FTk0fiPIzqi9Oa+q1vzxDLxhln9h5O46BjsNBh9c2GgPIrHybw1
-	 q473u4tlxolmMofya0Jj5Vb0dYZYc8u5+MGrqzgqlo38IeJeGoT64L4EQmt65WYn0pA==
+	bh=kTEIiuB/DWSveUPYfH+KhhL9qRC03K6kvLKDN/NSpSI=;
+	b=U1Kkw7gf/AhytgOLIbwTAQyjIi41CeuV6iwyIyXxruO6bfIYCJrvsoVvTJi5ZQwFaytf
+	 SFuLAvl9hfXX05aNUOa6fr92UeSD55Q5eJmQYjLd54l/hbAofkbUXW08QNLwcBK5v1psb
+	 5Oj8nK8xCWzxt5XKiUJEOFq5t0VrzZl6iLD3HFmJrQIHi/n9tu08fsZNJOuw2BMe7tknJ
+	 /LQs6Qbp9NRQ5pfzbxHzbAORybzAsrJSg/uy5QwBD5HNX1myiFKFeHFZ2Mx0QN4wEypx6
+	 olu4tJYUH+FjU/d8QilFNKhYfTmFN1cw+JN1NvbgDAVfCQJO1unCjcCgIGgg5Gx9xzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+Lo7tlv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCmcMpmK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C87606A334;
-	Tue,  8 Dec 2026 20:49:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B08D8606A31D;
+	Tue,  8 Dec 2026 20:58:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+Lo7tlv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 585AE1F0092B;
-	Tue,  8 Dec 2026 20:49:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCmcMpmK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 007F01F00936;
+	Tue,  8 Dec 2026 20:58:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796762956;
-	bh=yt1bk5y52B4DxOcSVqylDbQvjQtHnbfZfhEC6DdsVoY=;
+	s=k20260515; t=1796763506;
+	bh=kTEIiuB/DWSveUPYfH+KhhL9qRC03K6kvLKDN/NSpSI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=L+Lo7tlvL9AUC1pkxkJhJW28/vU3X3+4dNZHf7Am2+bKNDS0NAjxoctTO5UUcjlU7
-	 rIhDjjbqk07/CBwYLSNKBxtDt+7a1MrcREpr2cGPH0UKdJiNpJomHM1jyp2uHgk58D
-	 I+rAJi+Pw4mRTp7Mhwhnr/QfqUl7hkmFGm8J5x0gNcBbh52pG/t6ISnN97/OuF2Yud
-	 EHoeZKWBeZYkFdvgirpwNt5ZJ/G5GksNaFQM/4xF50Y0JuMk0hXS0RXVzEv3zrzHge
-	 V86efkWSfOfGCwi6esyb1k24GVkeZzzNnrD+ZR+2BF+yt5RhRIYD227oL6Iw2KzAxl
-	 wIbJ6DvN49dsQ==
-Date: Tue, 8 Dec 2026 14:49:14 -0600
+	b=DCmcMpmKTprLfSu8dA3Z7p5Snj96VOBotMv9r7VqtX5MpdK8AtYezuq6K1aE0OULb
+	 jkQXHftaNm+P/P1/cBKbxJqwsGuOdW6obDHn7Ri/m1W7z6EcuvTnWNWT1slKQslg0e
+	 Re433js36CxwHksQXxg85IDwz4sQYDsbE7iBi+Ag6d4ZvrVyE+NJcQOl0rSr99pOXW
+	 CUlbRO3/RZUonbfJlccstVVzm+IsBH98dI2z8pDpD97Hyvp7VmPxjD9f4/PpgzoT+R
+	 +TWqghwCGwDqUmmwaSqIS/BhmW0Vs3ocLqZJltW9/Ui9J90VyRuXZfvmsakrS2KNni
+	 fkNRsImvWL4sQ==
+Date: Tue, 8 Dec 2026 14:58:24 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Shaunak Datar <shaunakkdatar@gmail.com>
-Cc: lee@kernel.org, conor+dt@kernel.org, krzk+dt@kernel.org,
-	mfd@lists.linux.dev, devicetree@vger.kernel.org,
-	aaro.koskinen@iki.fi
-Subject: Re: [PATCH] dt-bindings: mfd: nokia,retu: Convert to DT Schema
-Message-ID: <179676295400.2452266.15607248588844377987.robh@kernel.org>
-References: <20261207221902.425000-1-shaunakkdatar@gmail.com>
+To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Cc: pantelis.antoniou@konsulko.com, devicetree@vger.kernel.org,
+	saravanak@kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] of: unittest: Remove populated child devices on driver
+ unbind
+Message-ID: <179676299933.2453583.13162087770702135172.robh@kernel.org>
+References: <20261208111734.2421614-1-202300460064@mail.sdu.edu.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,20 +59,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207221902.425000-1-shaunakkdatar@gmail.com>
+In-Reply-To: <20261208111734.2421614-1-202300460064@mail.sdu.edu.cn>
 
 
-On Tue, 08 Dec 2026 03:49:02 +0530, Shaunak Datar wrote:
-> Convert the Nokia Retu/Tahvo binding to DT Schema format.
+On Tue, 08 Dec 2026 19:17:34 +0800, Tian Xuechen wrote:
+> The unittest driver can populate child devices for a nested test bus.
+> Unbinding the driver while the bus node remains in the tree leaves
+> those children registered. Use managed population to release them on
+> unbind and propagate a population error from probe.
 > 
-> Signed-off-by: Shaunak Datar <shaunakkdatar@gmail.com>
+> This issue was found by our static analysis tool under development.
+> 
+> Fixes: 6b1271de3723 ("of/unittest: Overlays with sub-devices tests")
+> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 > ---
->  .../devicetree/bindings/mfd/nokia,retu.yaml   | 52 +++++++++++++++++++
->  .../devicetree/bindings/mfd/retu.txt          | 24 ---------
->  2 files changed, 52 insertions(+), 24 deletions(-)
->  create mode 100644 Documentation/devicetree/bindings/mfd/nokia,retu.yaml
->  delete mode 100644 Documentation/devicetree/bindings/mfd/retu.txt
+>  drivers/of/unittest.c | 4 +---
+>  1 file changed, 1 insertion(+), 3 deletions(-)
 > 
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Applied, thanks!
 
