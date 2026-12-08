@@ -1,57 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758184;
-	b=mW85DZt8JTGvVbYfydTHn1E5xeHJnCE0G+O21RG28436A4sVgXCiaaUZwD3QqUbF+qpH
-	 r/JiKK02XyBm1OPpBHpuGOo0K0mv0GOJY0XUFFX8Ty/dgJKO2rN2u0QJLPsYBbD5/ASfM
-	 pbPNclNy6Qu9uxDmQVK44UsHap5tzfPNrlRGW5ZdiAsKsK1B/3bvsQjwQqE0fsxV5C4z7
-	 4T1ETzgViV9ca0K6Kx3axVCx9TvvN1Ioaf8YjPe84hIY/2hT/TTeJLnnhnkVKYcyqrYb/
-	 mG6uUow/LfQcm4l4InQDMe2vlP2/n0nUE9hIbI3Ws8zQeo67fOC9kEDKWhqU9qefSuw==
+	t=1796758180;
+	b=vzoVe9yfRB4EnNt87qSTiSyNlaLpAuNJeXq8lFI0CW6yFJFErUTTSRqAkl7+QSIeKx50
+	 foki5w47lvQ8gx0Ok51a56j/Bkx+89ynwzEQOt7iqEpYMc3OY+K9s2q2CIuRjqOEIT/ZS
+	 UmajL2Z0nrjXd62UbdaWX0pM1zKr6m/ikxDuw3PnDo4/9G4lLdV0nA1TbIbpNObfsMljZ
+	 f3en+4ZSHx9o11pD7mzuaiC8bVeW3S0VdW1nXJpjdVtYmuu+JwhnXZih5EYGyqnYS2Vzb
+	 cmjNIVRUwIRzDvPRmhCv9bOLwBvzixH63hCnv1xa0cs2PiR46dNDxTP3Ap4BHWlT4iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758184;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=VBtY9OZr1RfhDcnYkH1tSJ0q/jIH+ZWXsGYtceydtw4=;
-	b=yt4LkBBkB7yzLYWZCCH6DdnyAqagz8hp8n34ewZzZqq+d6bNfcBJW3CwgtMTmFpgo/NT
-	 f329936DwTBQqcOLCzI+hFNjLqwMT6HywoFUwGPVM/uXPW5biHZ8TnSNLrStU7SrjkvHI
-	 ZNA+neO78vjlYJS2VVp6jaf8UwwaFLawMfqDo4WLszEDegqHF7MViGIFIGcOfOnf4tyCu
-	 LFZ00vtl3t4TQbKzDy27r4QQ6yVtqEL029d4S2voF8GYo8d4HtSMJoMk5x8bwe9sSuM10
-	 NqMC/9zbYirKYpiS3OxYQMqU1EPtr1dGWvpGYVsBcGTz8i0wgq6JTdFXdPQoQ+k9UgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758180;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=kAEL0pg3krpuarwNIDHS85bmuSRwuQrz/PrVQIYK1us=;
+	b=bbOUHZNdH2Jv/3aIgpDzehuu4MPNrP+rVoZROR7/o8wMzk6GM1PRW9jZFoEMql8L0B8t
+	 85svUk9+Muu1dFS+2VU4o73w4FgYag29/fmXcY3B935Bm1nXj0PCwRqmckHjI4tdpBhe6
+	 QOIOuVOLRnqAEgIZigewSKoIKToQrwvElPIZkzswgIjaLNQaA+JOnr7Fp47U2CWJIZcJe
+	 X0az5Nq0kazvyTszTvQoMnATtElbDgHbbx3Cw34lYBVeUkeSkv3bJPkrykwaJXPPCTopo
+	 jyNIXPvmV0+wHZIeLIDXfRQ7xr3HQ8KOliG6D/Gi2vwwFtb5C/QUloSb29ha7Evt8UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTksM6Y+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5A5606A333
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 19:29:44 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=B38BujJG;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C6ED606A31D;
+	Tue,  8 Dec 2026 19:29:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C6ED606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTksM6Y+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 594361F00A04;
-	Tue,  8 Dec 2026 19:29:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796758184;
-	bh=VBtY9OZr1RfhDcnYkH1tSJ0q/jIH+ZWXsGYtceydtw4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HTksM6Y+IoYBtSh8vKTYa8RqCpK8cpqwJWXajW7K/C9e4LTVtvhRSZSOlq0WZ64PP
-	 65sf6ozEKKEUmxC3VteL8oeSQCfoCu6cEvRNI+6jFbzKa3Md9GujGvpvvJNvP6/HAQ
-	 Bjf7DBuBaqG3YI2S3c0ZpClYUbWBD3oYQzhbkHN4r5J2uAi0saCMmvGIz9+usp/CZY
-	 NSnYE2kQpC2e4Q4cqs9qvSQ8kVPjLJt7VwEI6Ul5FKrS/yuhmsprHjEPOJ2ARq1rqP
-	 mWozqUpIKCjcV2FvD1eMrVT3uEzTZBrXsEd2oDjUjLVgb2pqCJEjZniXcmqVaVmNbd
-	 tZAMhxVdFlKSg==
-Message-ID: <sashiko-outbox-257330@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 08/27] media: mali-vpu: register decoder
- minimum-buffer control
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261208175752.2626037-9-charvi.mehta@arm.com>
-References: <20261208175752.2626037-1-charvi.mehta@arm.com>
- <20261208175752.2626037-9-charvi.mehta@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=B38BujJG
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 370851476;
+	Tue,  8 Dec 2026 11:29:36 -0800 (PST)
+Received: from [10.57.32.231] (unknown [10.57.32.231])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3AE273F632;
+	Tue,  8 Dec 2026 11:29:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796758178; bh=dv7pIe4YqL1BAvYrylB3M7kbOjIKTMfEAU4zCL3aF9I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=B38BujJGiMAEzovsORj63IysZR8pcV3l3fHEbeXfaIvvWienH2pRtXb2KbrhnsJL6
+	 dW3Gk0xakzR6f3Q8FFPfXj3VKi45CFbKBXImpkKnTdIyd6buZ/i4txZYXurtmCr7e7
+	 0EFnWfzd2YQfvhcnPe9euEnIPb1uCWBSNEDJhQnA=
+Message-ID: <5ac3adf8-0120-4eda-beed-5c1b74e114c4@arm.com>
+Date: Tue, 8 Dec 2026 19:29:34 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,125 +53,217 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 19:29:43 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v19 6/8] qcom-tgu: Add support to configure next action
+Content-Language: en-GB
+To: Songwei Chai <songwei.chai@oss.qualcomm.com>, andersson@kernel.org,
+ alexander.shishkin@linux.intel.com, mike.leach@linaro.org,
+ konrad.dybcio@oss.qualcomm.com, james.clark@arm.com, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-arm-msm@vger.kernel.org, coresight@lists.linaro.org,
+ devicetree@vger.kernel.org, gregkh@linuxfoundation.org,
+ songchai@qti.qualcomm.com, Jie Gan <jie.gan@oss.qualcomm.com>
+References: <20261117073305.3854951-1-songwei.chai@oss.qualcomm.com>
+ <20261117073305.3854951-7-songwei.chai@oss.qualcomm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261117073305.3854951-7-songwei.chai@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] media: mali-vpu: volatile V4L2_CID_MIN_BUFFERS_FOR_CAPTURE
-  default mismatch
-- [Medium] media: mali-vpu: raw v4l2_event_subscribe() used for
-  V4L2_EVENT_SOURCE_CHANGE
-- [Medium] media: mali-vpu: unvalidated sub->id in
-  mali_vpu_subscribe_event()
---
-
-commit ddbdd882f054f764dd0164194d58e2b07a216ef7
-Author: Charvi Mehta <charvi.mehta@arm.com>
-
-media: mali-vpu: register decoder minimum-buffer control
-
-This commit registers a per-session V4L2 control handler for Mali VPU
-decoder sessions to expose V4L2_CID_MIN_BUFFERS_FOR_CAPTURE as a volatile
-read-only control, and adds event subscription handling for control,
-end-of-stream, and source-change events.
-
-[ ... ]
-
-> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-controls.c b/dr=
-ivers/media/platform/arm/mali-vpu/mali-vpu-controls.c
-> new file mode 100644
-> index 0000000000000..4aaa6b523c27b
-> --- /dev/null
-> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-controls.c
-> @@ -0,0 +1,67 @@
-
-[ ... ]
-
-> +int mali_vpu_ctrls_init(struct mali_vpu_session *sess)
-> +{
-> +	struct v4l2_ctrl *ctrl;
-> +	int ret;
+On 17/11/2026 07:33, Songwei Chai wrote:
+> Add "select" node for each step to determine if another step is taken,
+> trigger(s) are generated, counters/timers incremented/decremented, etc.
+> 
+> Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
+> Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
+> ---
+>   .../ABI/testing/sysfs-bus-amba-devices-tgu    | 16 +++
+>   drivers/hwtracing/qcom/tgu.c                  | 97 ++++++++++++++++++-
+>   drivers/hwtracing/qcom/tgu.h                  | 21 +++-
+>   3 files changed, 132 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> index c7e6f13da83d..c30b58166a0f 100644
+> --- a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> +++ b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> @@ -21,3 +21,19 @@ KernelVersion:	7.5
+>   Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
+>   Description:
+>   		(RW) Set/Get the decode mode with specific step for TGU.
 > +
-> +	if (sess->role !=3D MALI_VPU_DECODER)
-> +		return -EINVAL;
+> +What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_condition_select/reg[0:3]
+> +Date:		November 2026
+> +KernelVersion:	7.5
+> +Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
+> +Description:
+> +		(RW) Set/Get the next action with specific step for TGU.
 > +
-> +	ret =3D v4l2_ctrl_handler_init(&sess->ctrl_handler, 1);
-> +	if (ret)
-> +		return ret;
+> +What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_condition_select/default
+> +Date:		November 2026
+> +KernelVersion:	7.5
+> +Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
+> +Description:
+> +		(RW) Set/Get the default next action for a specific step of the
+> +		TGU. This is the last register of the condition select region
+> +		and is applied when none of the numbered select registers match.
+> diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
+> index 5562b3d83ff9..dc4e60380565 100644
+> --- a/drivers/hwtracing/qcom/tgu.c
+> +++ b/drivers/hwtracing/qcom/tgu.c
+> @@ -23,6 +23,18 @@ struct tgu_attribute {
+>   	u8 reg_num;
+>   };
+>   
+> +/*
+> + * The last register of the 'condition select' region is the next-action
+> + * ('default') register. Its position depends on the runtime value of
+> + * num_condition_select, so it is exposed as a dedicated statically named
+> + * "default" attribute carrying a sentinel reg number, rather than renaming
+> + * a shared static attribute at runtime.
+> + *
+> + * Must fit in struct tgu_attribute.reg_num (u8) while staying outside every
+> + * legitimate reg_num range (0..23 across priority/decode/select).
+> + */
+> +#define TGU_SELECT_DEFAULT_REG 0xff
 > +
-> +	sess->ctrl_handler.lock =3D &sess->lock;
+>   /*
+>    * drvdata->priority is a flat [priority][step][reg] array.
+>    */
+> @@ -41,6 +53,16 @@ static int calculate_array_location(struct tgu_drvdata *drvdata,
+>   	case TGU_CONDITION_DECODE:
+>   		return step_index * (drvdata->num_condition_decode) +
+>   			reg_index;
+> +	case TGU_CONDITION_SELECT:
+> +		/*
+> +		 * The 'default' register is the last one in the select region;
+> +		 * it is exposed with a sentinel reg number, translated here to
+> +		 * its actual position.
+> +		 */
+> +		if (reg_index == TGU_SELECT_DEFAULT_REG)
+> +			reg_index = drvdata->num_condition_select - 1;
+> +		return step_index * (drvdata->num_condition_select) +
+> +			reg_index;
+>   	default:
+>   		break;
+>   	}
+> @@ -80,6 +102,9 @@ static ssize_t tgu_dataset_show(struct device *dev,
+>   	case TGU_CONDITION_DECODE:
+>   		return sysfs_emit(buf, "0x%x\n",
+>   				drvdata->condition_decode[index]);
+> +	case TGU_CONDITION_SELECT:
+> +		return sysfs_emit(buf, "0x%x\n",
+> +				drvdata->condition_select[index]);
+>   	default:
+>   		break;
+>   	}
+> @@ -121,6 +146,10 @@ static ssize_t tgu_dataset_store(struct device *dev,
+>   		tgu_drvdata->condition_decode[index] = val;
+>   		ret = size;
+>   		break;
+> +	case TGU_CONDITION_SELECT:
+> +		tgu_drvdata->condition_select[index] = val;
+> +		ret = size;
+> +		break;
+>   	default:
+>   		ret = -EINVAL;
+>   		break;
+> @@ -159,6 +188,17 @@ static umode_t tgu_node_visible(struct kobject *kobject,
+>   		if (tgu_attr->reg_num < drvdata->num_condition_decode)
+>   			return attr->mode;
+>   		break;
+> +	case TGU_CONDITION_SELECT:
+> +		/*
+> +		 * The next-action ('default') register is exposed as its own
+> +		 * statically named attribute and is always present. The numbered
+> +		 * data registers occupy the positions before it.
+> +		 */
+> +		if (tgu_attr->reg_num == TGU_SELECT_DEFAULT_REG)
+> +			return attr->mode;
+> +		if (tgu_attr->reg_num < drvdata->num_condition_select - 1)
+> +			return attr->mode;
+> +		break;
+>   	default:
+>   		break;
+>   	}
+> @@ -197,6 +237,18 @@ static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
+>   				drvdata->base + CONDITION_DECODE_OFFSET(i, j));
+>   		}
+>   	}
 > +
-> +	ctrl =3D v4l2_ctrl_new_std(&sess->ctrl_handler, &mali_vpu_ctrl_ops,
-> +				 V4L2_CID_MIN_BUFFERS_FOR_CAPTURE, 1, 32, 1, 1);
-> +	if (!ctrl || sess->ctrl_handler.error) {
-> +		ret =3D sess->ctrl_handler.error ? sess->ctrl_handler.error : -EINVAL;
-> +		v4l2_ctrl_handler_free(&sess->ctrl_handler);
-> +		return ret;
+> +	for (i = 0; i < drvdata->num_step; i++) {
+> +		for (j = 0; j < drvdata->num_condition_select; j++) {
+> +			index = calculate_array_location(drvdata, i,
+> +						TGU_CONDITION_SELECT, j);
+> +			if (index == -EINVAL)
+> +				goto exit;
+> +
+> +			writel(drvdata->condition_select[index],
+> +				drvdata->base + CONDITION_SELECT_OFFSET(i, j));
+> +		}
+> +	}
+>   	/* Enable TGU to program the triggers */
+>   	writel(1, drvdata->base + TGU_CONTROL);
+>   exit:
+> @@ -206,7 +258,8 @@ static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
+>   
+>   static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
+>   {
+> -	int num_sense_input, num_prio_regs, num_step, num_condition_decode;
+> +	int num_sense_input, num_prio_regs, num_step;
+> +	int num_condition_decode, num_condition_select;
+>   	u32 devid;
+>   
+>   	devid = readl(drvdata->base + CORESIGHT_DEVID);
+> @@ -244,6 +297,17 @@ static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
+>   		num_condition_decode = TGU_MAX_CONDITION_DECODE;
+>   	}
+>   	drvdata->num_condition_decode = num_condition_decode;
+> +
+> +	/* The select region has an additional 'default' register. */
+> +	num_condition_select = TGU_DEVID_CONDITIONS(devid) + 1;
+> +
+> +	if (num_condition_select > TGU_MAX_CONDITION_SELECT) {
+> +		dev_warn(drvdata->dev,
+> +			"DEVID reports %d condition select regs, clamping to %d\n",
+> +			num_condition_select, TGU_MAX_CONDITION_SELECT);
+> +		num_condition_select = TGU_MAX_CONDITION_SELECT;
+> +	}
+> +	drvdata->num_condition_select = num_condition_select;
+>   }
+>   
+>   static int tgu_enable(struct tgu_drvdata *drvdata)
+> @@ -400,6 +464,29 @@ static const struct attribute_group tgu_common_grp = {
+>   		.name = "step" #step "_condition_decode" \
+>   	})
+>   
+> +#define STEP_SELECT(step_index, reg_num) \
+> +	tgu_dataset_rw(reg##reg_num, step_index, TGU_CONDITION_SELECT, reg_num)
+> +
+> +#define STEP_SELECT_DEFAULT(step_index) \
+> +	tgu_dataset_rw(default, step_index, TGU_CONDITION_SELECT, \
+> +			TGU_SELECT_DEFAULT_REG)
+> +
+> +#define STEP_SELECT_LIST(step_index) \
+> +	{STEP_SELECT(step_index, 0), \
+
+Similar to the others.
+
+> +	 STEP_SELECT(step_index, 1), \
+> +	 STEP_SELECT(step_index, 2), \
+> +	 STEP_SELECT(step_index, 3), \
+> +	 STEP_SELECT_DEFAULT(step_index), \
+> +	 NULL                             \
 > +	}
 > +
-> +	ctrl->flags |=3D V4L2_CTRL_FLAG_VOLATILE | V4L2_CTRL_FLAG_READ_ONLY;
+> +#define CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(step)\
+> +	(&(const struct attribute_group){\
+> +		.attrs = (struct attribute*[])STEP_SELECT_LIST(step),\
 
-[Severity: Medium]
-Does initializing V4L2_CID_MIN_BUFFERS_FOR_CAPTURE with default 1 and
-V4L2_CTRL_FLAG_VOLATILE create a mismatch with sess->min_buffers_required?
+^^^
 
-mali_vpu_session_init_dec() sets sess->min_buffers_required to 3 before
-mali_vpu_ctrls_init() runs.  VIDIOC_G_CTRL returns 3, whereas
-VIDIOC_QUERYCTRL and V4L2_EVENT_SUB_FL_SEND_INITIAL (which reads
-ctrl->p_cur in fill_event()) report 1.
+With the above addressed:
 
-V4L2_CTRL_FLAG_VOLATILE also makes cluster_changed() suppress
-V4L2_EVENT_CTRL_CH_VALUE notifications.  Passing
-sess->min_buffers_required as the default, or dropping the volatile flag
-and updating via __v4l2_ctrl_s_ctrl(), would keep them consistent.
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 
-[ ... ]
 
-> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c b/driver=
-s/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
-> index 5cc44890c9528..2f3f39c500218 100644
-> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
-> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
-
-[ ... ]
-
-> @@ -337,6 +339,21 @@ static int mali_vpu_enum_framesizes(struct file *fil=
-p, void *fh,
->  	return 0;
->  }
-> =20
-> +static int mali_vpu_subscribe_event(struct v4l2_fh *fh, const struct v4l=
-2_event_subscription *sub)
-> +{
-> +	switch (sub->type) {
-> +	case V4L2_EVENT_CTRL:
-> +		return v4l2_ctrl_subscribe_event(fh, sub);
-> +	case V4L2_EVENT_EOS:
-> +		return v4l2_event_subscribe(fh, sub, 2, NULL);
-> +	case V4L2_EVENT_SOURCE_CHANGE:
-> +		return v4l2_event_subscribe(fh, sub, 2, NULL);
-
-[Severity: Medium]
-Should V4L2_EVENT_SOURCE_CHANGE use v4l2_src_change_event_subscribe()
-instead of v4l2_event_subscribe(fh, sub, 2, NULL)?
-
-With NULL ops, __v4l2_event_queue_fh() drops the oldest event on queue
-overflow instead of merging its u.src_change.changes bitmask through
-v4l2_event_src_ch_ops, so change flags can be lost if userspace falls
-behind.
-
-[Severity: Medium]
-Can a local user exhaust kernel memory by calling VIDIOC_SUBSCRIBE_EVENT
-with arbitrary non-zero sub->id values for V4L2_EVENT_EOS or
-V4L2_EVENT_SOURCE_CHANGE?
-
-Neither case rejects non-zero sub->id values, so each distinct id
-allocates an unaccounted GFP_KERNEL subscription via kvzalloc_flex() and
-appends it to fh->subscribed.  Until close, this allows unbounded memory
-growth and O(N) scans under spin_lock_irqsave(&fh->vdev->fh_lock).
-
-Rejecting sub->id !=3D 0 with -EINVAL for both events would prevent this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
-037-1-charvi.mehta@arm.com?part=3D8
