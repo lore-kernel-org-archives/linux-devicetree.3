@@ -1,88 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750366;
-	b=jOTxpgfZZPK7mQpjtjiKrMiKvcGb5xUo3TCVc2C/WA3ZJQnk6VKGDwMS/yiHBtAoo84s
-	 rrGdYb3Gf6KeSvSFtWpJXk8XhkvLvZBjEef5BBYu+yWI77VDFaFx3IdSKIhuzaXC/WtVk
-	 7d7P/7wK4j8jcLzSalMHj15JpH3nktp9FDGkF8CUmuDcFhyOhUhl2+JnF0fupJkv9eRCD
-	 KRhosfs/R3UnPySQMP7fpTwLX8EOHEmyKSogrHcKmKCxGZUIHuMlaYGvIkXHhRJbzN61l
-	 TgXL1FwL52PCDlQnlZ4sFGfI3a9YM0tHKxgFbjHc0asFKTsTx2rSmpfOizvz64DwDFw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750366;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=9q1QU2iW7qMTVmkaPw9Cc9xMcvHcTu3fnoe082Xabcg=;
-	b=fU6HnZ1AWZyh36YsFiygRnoKbvGbzAO5wmR33T8DRZPxI1x/J3XzrcQRc+6bgWCBDOk0
-	 JWCTzfUfrqCFID4nhwcj03BEVgXvnmdGguG5IpFbjKtHruAd529G3zAMIjbtEA1GrKtHB
-	 hTLohcNiSZb43iJo4ojPOjORIYFzk+uxczR0gG+/cz6svZR/ZbCTgz5XdsaxvcOGHnDUi
-	 X3wfhUb3BU1rGj1hz4E2kG7A1Gu7LMROdSCXgedurLhGhSfNrrhKQpgq4gUyrdyrwKF0Q
-	 8fT/P5/UVwI5LHClHx6wzpZg74nVtb+V8SVun97gw0CExWSy1A+NKNPyHNGkLNFompQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UDevH7w3;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.168
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796750509;
+	b=KXOkXsomAK6nwG+eTSHm74IYmozy0rruVHqBKYzaw9maeWr2tOCbdn099yhwbAXgelTv
+	 jmIG0hZAWxMU4r8LGNao3PzD7JYHHrhMAlUCkMRlKERz9gy6+zdDmBT1oB4WkQ+2jKzwI
+	 4BaadYSq0G/mkVRa3ccbr+BYeRrFOYT+MUn1a/PnueGBDQwoW7n1lo8lGXjRHVOfaM3Fl
+	 HjvWwMwqY3LsqYBpJh9MUQjTD7SRMF6OrK2Tg7rSv9GG+fq0Z5Vbl/4pBtZl/OD41SHQz
+	 jVA7wbEgs6FyaHII3a2P+NFkTD8lbJVjnWZRczIzaroQPXJRf5gwZOrxBhua2C8MdBA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750509;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=8bV2R/OOW8BUPWBk5m3X/PynLCTU/vfPZmuppxnKEC8=;
+	b=Obc9rCzBFDDftrkGj6yIXtg7cadFgESW6EN+iYMKZX/Tc+3ga8ole02eetZQsdM/gwe0
+	 cSqhaczcgUdINJkGfQDaxgNzaD0CNIJouDMusewdwptbqf6eqiKKT8CtyB0cDNzM576Pl
+	 lHd0/7FedKWNWilzDsGgdS0ykKmWzhyv8/VeV6pewObqbpKcNWKpa/FYo74qi8tC01O3q
+	 29TIgteSRQXKQHLCfWkkfuIworEWMVt62Zs+DuRWDbVS34AN8SGPxavg6R4aO/Ucb04w0
+	 Gbdk4MXNNvswNM3MYm5h6vBpEuDfrkXwsm2bC4nH4KvrZCBvY9ZTcN/pa1oyzuK2ZmQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goldelico.com;
+	spf=pass smtp.mailfrom=goldelico.com;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=HKa11HU5;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=qbozkE7y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.168
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [81.169.146.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E34606A31D;
-	Tue,  8 Dec 2026 17:19:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42E34606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41039606A31D;
+	Tue,  8 Dec 2026 17:21:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41039606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UDevH7w3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796750366; x=1828286366;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=9q1QU2iW7qMTVmkaPw9Cc9xMcvHcTu3fnoe082Xabcg=;
-  b=UDevH7w3lRms5eUwaf3Exfx+QVnr6s9wFkHMmo0n+ufpj0ZTNRnsiI83
-   SbrbeN44lVr+bMJpdIcalnjm750eyTI+3mMyWNBBE7cF66XdntAtGrKmm
-   tWeXKQuuixeiLsRWFwSNVEImr5ZREQPu0bbrs2M2+Ld0OmRpXdR+CkmdW
-   jViIwE8Z1y+0t8lPuKHFffHTgCvPK7Xg6NlDhfQDzJjPAQyEGbiVo5JLc
-   HKCQNpEOXFh0qG8EN4o4TtsTcDyDxXZXwtZznPifQzzt/qZt7M8S/tHN3
-   ivlLxb2eZR7xd60WZtX2HAnasoClO2N7Z9F8cTBJpHsL5ms9XTyNRarrf
-   Q==;
-X-CSE-ConnectionGUID: RsvQSp/sTiGWEHAnO0TgBQ==
-X-CSE-MsgGUID: XjVyS/KSRs6seajfI585Lg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5746982"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5746982"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:19:25 -0800
-X-CSE-ConnectionGUID: wMxlipFaTjK1q2bUGsr7Bw==
-X-CSE-MsgGUID: 6M2FtHYWQxaGzGOnatzmpw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="6534028"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.199])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:19:21 -0800
-Date: Tue, 8 Dec 2026 19:19:18 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>
-Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org,
-	linux@analog.com, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=HKa11HU5;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=qbozkE7y
+ARC-Seal: i=1; a=rsa-sha256; t=1796750497; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=PzkQmVYgcdVuDOSw0TWWQbBFIijI3T6gF379SJ8OZ0bC+UZE8FH9eKmyDkisFK/COE
+    RppCuYKbOXZGnntCWn3Z+hbEbaPyZw5mXw2q6xK6FiRbFwNMYySFnU7j0SQ0xSGbShYU
+    r4XP22urfKJ7GW3RPZy2Sci6LKxSJrGQknLtZO9TjUNKUYPRBlAx6FqMSiv516ZEQ6o/
+    0mrQhCvajA4fN2udaFqzo3T1d2L6MDtbSm+t0RwZdJhYLuNfSBdNZUCo+8ueuoViG5xh
+    nfCpk8BxsAlC39hxonlUsyzk/RIceQcaOfLH8e5X9d0P8GZfIAUbtlXLczok4/eZvXxY
+    TgiQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796750497;
+    s=strato-dkim-0002; d=strato.com;
+    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
+    From:Subject:Sender;
+    bh=8bV2R/OOW8BUPWBk5m3X/PynLCTU/vfPZmuppxnKEC8=;
+    b=Tub/0vM/rN/YZHWp1XhiR4oQQeYfNv+E9KRap4wGx1uq0r3oz2MwADMm5zJbtR2bLa
+    c2ED58vPZVo5wdVBlwfikiMnuyoXJRUKWd+yNQXiD66APg9PNO4OYsfOJkurgj8YlExT
+    I0eHXCfPWqIKNI2CrGGR7XGSz9aAffrebwdGGZ1l5K0nDIuvQZ7UNCIgZVtb4UErPt1+
+    Ws9efMx3outEiFerjIzttSyozvmJHu2SxjHEcEdNlPMs/t+c3bF591tQq0pGth/bM6Op
+    0+n5a9tdNVvHcw7LrI5f7Uif6W2nwnJ43eHJWHBrdIXlFoWHXBKsos7roiiHocCftpws
+    po3g==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo02
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796750497;
+    s=strato-dkim-0002; d=goldelico.com;
+    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
+    From:Subject:Sender;
+    bh=8bV2R/OOW8BUPWBk5m3X/PynLCTU/vfPZmuppxnKEC8=;
+    b=HKa11HU53OFqr/TmYYBZfK+zqfrgUmivupmAUHpZorNTdsEM/eNgSz2LHX5lM9m+MH
+    RTqAsvScn+D7RKv3W0ClszEeTGvdGry4GuPymJhPCYytb+iFz2JMbKLynpSslzDPBXZ1
+    RDEP7rYl/COVElr2NHgTIMXL71BOAcD86adXjB3aZW8Jf82Ae96THY+oCqeVhEMRlqDm
+    dM3auqaFNCUL39b6k14x2y/5tBfrYHP5B+D6iYe7PZM7ZbC6fhdA2F4f4GFKv8fekzbn
+    LvGmN26VBfQpUV4d5EOIdnRZUeEXIZBXUqocOmDPCLA+MsH7XGUv/D9mHNNWyOxII1Da
+    GhjA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796750497;
+    s=strato-dkim-0003; d=goldelico.com;
+    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
+    From:Subject:Sender;
+    bh=8bV2R/OOW8BUPWBk5m3X/PynLCTU/vfPZmuppxnKEC8=;
+    b=qbozkE7yhPfddSyNVIxJ1ARK2FxLxvU7kX5SbeP35F+sVAWgv4aPoidj06JtzgZB5A
+    g9XjXwpXaPWiyDTWfeCw==
+X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrT0JpZy8iNhzIDQiLvrZQQRMqiU3GIDqhyrsPf"
+Received: from iMac.fritz.box
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Qb56a22B8HLa4Dy
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Tue, 8 Dec 2026 18:21:36 +0100 (CET)
+From: "H. Nikolaus Schaller" <hns@goldelico.com>
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH 00/11] iio: frequency: add support for the ADMV1355
- upconverter
-Message-ID: <axg8FrNw-wU2Z9Dp@ashevche-desk.local>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
- <axe-4wL5EUjIg81y@ashevche-desk.local>
- <nt3vmbqlwm7hp6ojhxnvpl7nycdn7obdyqbbosfcqweynfdxqb@mt3yckprtt4j>
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	letux-kernel@openphoenux.org,
+	"H. Nikolaus Schaller" <hns@goldelico.com>
+Subject: [PATCH 4/4] dt-bindings: clock: Add JZ4730 CGU support
+Date: Tue,  8 Dec 2026 18:21:32 +0100
+Message-ID: <38c7edd955371b63018a2797135c1bd4232c466a.1796750490.git.hns@goldelico.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <cover.1796750490.git.hns@goldelico.com>
+References: <cover.1796750490.git.hns@goldelico.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,78 +110,133 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <nt3vmbqlwm7hp6ojhxnvpl7nycdn7obdyqbbosfcqweynfdxqb@mt3yckprtt4j>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
 
-On Tue, Dec 08, 2026 at 11:12:28AM -0600, Rodrigo Alencar wrote:
-> On 08/12/26 10:25, Andy Shevchenko wrote:
-> > On Mon, Dec 07, 2026 at 08:07:12PM -0600, Rodrigo Alencar via B4 Relay wrote:
-> > > The ADMV1355 is a 17.7 GHz to 55 GHz wideband microwave upconverter,
-> > > with baseband I/Q, complex IF and IF hybrid mixer inputs, an LO chain
-> > > with tunable filters and I/Q phase/offset trims, low and high band RF
-> > > chains with filters and attenuators, a temperature sensor, and two
-> > > lookup tables (LUTs) for fast switching of its settings.
-> > 
-> > Why a brand new driver?
-> 
-> I assume that you refer to the existing ADMV1013 driver. They don't really share
-> anything in common (except that they are microwave upconverters).
-> - SPI interface: the ADMV1013 uses 24-bit frames with a 6-bit address and 16-bit data.
-> The ADMV1355 uses the standard ADI SPI interface: 16-bit addresses, 8-bit registers.
-> - Register map: the ADMV1013 has about 10 registers. The ADMV1355 has a different map,
-> with NVM, LUTs, an ADC and temperature sensor, automatic LO nulling, dual RF chains,
-> RF filters.
+Document the Ingenic JZ4730 Clock Generation Unit, its input clock
+requirements and clock identifiers.
 
-Thanks, please keep this summary in the cover letter next versions.
+The device tree bindings and clock identifiers have been developed
+and reviewed against the JZ4730 Ingenic SoC programming manual.
 
-> > > The channels follow the signal chain: the RF output (out_altvoltage0),
-> > > the LO input (in_altvoltage0) with I/Q children for the phase trims and
-> > > nulling offsets, the temperature sensor (in_temp0), and the complex IF
-> > > input (in_altvoltage1) with I/Q children for the IF attenuators. The
-> > > input is selected by the adi,input-mode property, and the IF channels
-> > > are left out with the baseband input. Existing ABI is used where it
-> > > fits: hardwaregain for the attenuators, calibphase and calibbias for
-> > > the LO trims, and filter_type, extended with "narrowband", for the LO
-> > > filters.
-> > > 
-> > > What is left custom, documented in generic terms in
-> > > sysfs-bus-iio-frequency-admv1355:
-> > > 
-> > > - band (low/high), on the RF output and the complex IF input: the
-> > >   chains overlap in frequency, so the selection cannot be derived from
-> > >   a frequency attribute.
-> > > - sideband (lower/upper), on the LO input: it depends on the IF
-> > >   frequency plan, unknown to the driver.
-> > > - calibbias_calibration, on the LO input: runs the automatic LO
-> > >   nulling. The temperature sensor shares its ADC, so the nulling runs
-> > >   again after a temperature read.
-> > > - filter_low_pass_raw and filter_high_pass_raw, on the RF output: the
-> > >   datasheet gives no cutoff frequencies for the RF filters.
-> > > - filter_preset and hardwaregain_preset, for the LUT entries.
-> > > 
-> > > The LUT contents and configuration are loaded through the firmware
-> > > upload framework, as iio:deviceX:filter_lut and
-> > > iio:deviceX:hardwaregain_lut. Each LUT entry is a preset: writing
-> > > filter_preset (0 to 63) or hardwaregain_preset (0 to 66) applies it and
-> > > enables the LUT, and writing -1 disables it. While a LUT is enabled,
-> > > the settings it controls read back the applied values, and writing them
-> > > returns -EBUSY, except for the RF filters, whose bypass overrides the
-> > > LUT until the next filter preset.
-> > > 
-> > > The LO input clock is optional, as the LO source is not always a clock
-> > > provider. Without it, userspace writes the LO frequency, used to set the
-> > > LO filters. On 32-bit platforms, the LO rate does not fit an unsigned
-> > > long clock rate, so the LO frequency has to be written there.
-> > > 
-> > > Documentation/iio/admv1355.rst describes all the attributes and the LUT
-> > > blob format. Feedback on the ABI is welcome, as I am not entirely happy
-> > > with it!
+Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
+---
+ .../bindings/clock/ingenic,cgu.yaml           | 24 +++++++++
+ .../dt-bindings/clock/ingenic,jz4730-cgu.h    | 49 +++++++++++++++++++
+ 2 files changed, 73 insertions(+)
+ create mode 100644 include/dt-bindings/clock/ingenic,jz4730-cgu.h
 
+diff --git a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
+index 76acc1d3c378c..e939e155782a8 100644
+--- a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
++++ b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
+@@ -20,6 +20,7 @@ select:
+     compatible:
+       contains:
+         enum:
++          - ingenic,jz4730-cgu
+           - ingenic,jz4740-cgu
+           - ingenic,jz4725b-cgu
+           - ingenic,jz4755-cgu
+@@ -67,6 +68,27 @@ allOf:
+         clock-names:
+           items:
+             - const: ext
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: ingenic,jz4730-cgu
++    then:
++      properties:
++        clocks:
++          items:
++            - description: External oscillator clock
++            - description: 32 kHz RTC clock
++            - description: 16 MHz MSC clock
++            - description: 24 MHz MSC clock
++            - description: 48 MHz USB clock
++        clock-names:
++          items:
++            - const: ext
++            - const: rtc
++            - const: msc16m
++            - const: msc24m
++            - const: usb48m
+   - if:
+       properties:
+         compatible:
+@@ -76,6 +98,7 @@ allOf:
+                 - ingenic,x1600-cgu
+                 - ingenic,x2000-cgu
+                 - ingenic,x2600-cgu
++                - ingenic,jz4730-cgu
+     then:
+       properties:
+         clocks:
+@@ -107,6 +130,7 @@ properties:
+   compatible:
+     items:
+       - enum:
++          - ingenic,jz4730-cgu
+           - ingenic,jz4740-cgu
+           - ingenic,jz4725b-cgu
+           - ingenic,jz4755-cgu
+diff --git a/include/dt-bindings/clock/ingenic,jz4730-cgu.h b/include/dt-bindings/clock/ingenic,jz4730-cgu.h
+new file mode 100644
+index 0000000000000..06f24ded08eb0
+--- /dev/null
++++ b/include/dt-bindings/clock/ingenic,jz4730-cgu.h
+@@ -0,0 +1,49 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * This header provides clock numbers for the ingenic,jz4730-cgu DT binding.
++ *
++ * They are roughly ordered as:
++ *   - external clocks
++ *   - PLLs
++ *   - muxes/dividers
++ *   - gates in order of their bit in the MSCR* registers
++ */
++
++#ifndef __DT_BINDINGS_CLOCK_JZ4730_CGU_H__
++#define __DT_BINDINGS_CLOCK_JZ4730_CGU_H__
++
++#define JZ4730_CLK_EXT		0
++#define JZ4730_CLK_RTC		1
++#define JZ4730_CLK_MSC16M	2
++#define JZ4730_CLK_MSC24M	3
++#define JZ4730_CLK_USB48M	4
++#define JZ4730_CLK_PLL		5
++#define JZ4730_CLK_PLL_HALF	6
++#define JZ4730_CLK_CCLK_PLL	7
++#define JZ4730_CLK_CCLK		8
++#define JZ4730_CLK_HCLK_PLL	9
++#define JZ4730_CLK_HCLK		10
++#define JZ4730_CLK_PCLK_PLL	11
++#define JZ4730_CLK_PCLK		12
++#define JZ4730_CLK_MCLK_PLL	13
++#define JZ4730_CLK_MCLK		14
++#define JZ4730_CLK_LCD_PLL	15
++#define JZ4730_CLK_LCD		16
++#define JZ4730_CLK_LCD_PCLK	17
++#define JZ4730_CLK_I2S		18
++#define JZ4730_CLK_SPI		19
++#define JZ4730_CLK_DMA		20
++#define JZ4730_CLK_MMC		21
++#define JZ4730_CLK_UHC_IN	22
++#define JZ4730_CLK_UHC		23
++#define JZ4730_CLK_UART0	24
++#define JZ4730_CLK_UART1	25
++#define JZ4730_CLK_UART2	26
++#define JZ4730_CLK_UART3	27
++#define JZ4730_CLK_I2C		28
++#define JZ4730_CLK_TCU		29
++#define JZ4730_CLK_EXT_128	30
++#define JZ4730_CLK_WDT		31
++#define JZ4730_CLK_AIC		32
++
++#endif /* __DT_BINDINGS_CLOCK_JZ4730_CGU_H__ */
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.0
 
