@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796730632;
-	b=HXqWdqOe8WgLjcmMdbMVcjd61/oFQkvR8JM4OfpjpRJJrAxnNwR1La81QsP2WTjeIXrM
-	 lyVtqcAfeQrR5Ng4OPT96qAhZBf40ZTLIVmCNIAhtJaGgS5Xes8uK55Ke/MPGOgI4ranu
-	 wMiotY5JTgtChO/HaV37w5jz3A0Ra9ES744aQpQnCLJD+a2JYNksaNG4FGa2R2KevAVNy
-	 XawiqJNzqwT//Ne8SDv3A0NaHQgZ9BFPpfp6dI9DNFq0u8LVCj/H+sEoPdGq+kF3DR3QJ
-	 vyydduCdOKUuQ3jAh8SKMBoeM5YBP7xXxRrPqtzweYGQVdTvhr6O7/OtW7X7Ij2U90g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730632;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kl8G63k7RbMkMYJ2H974PGmavJRs+7n2MCPFB1N/BAk=;
-	b=dA6OMZucYfQpNz/StZ3il+jLZok5qrvFf9givyAfCG8YQviCAeiUJL/7JcUqivmL/TpV
-	 ImuS5C8wCAGM2Om148J06iHLIA4+XTeWx6a8zjj14YFQYA9UP6pHeFaI0+9LC9nyb4LPy
-	 fAHMuB+SXXDVDeCuKVObAO+jjwwtQ01ByJH7Ifuv7yF02LJzY9sPUkZY4QU+X1rl1yf8d
-	 LY4bAWL/Ps0lZ9SRR4WbJ9IEAoL0mxQDAjlmGlPzT1TlO7inoUbR08eBAeU/AkDYroawg
-	 1ylegiCgKjcAnsTDOzirkov9K8k4xPC6eEI5aAKxcxZH/YEMtRQEBEp4yqxyounyJ0g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1wCgW+A;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796730714;
+	b=yN4DSAB+lHcRiNf7L+eV6zfMlRAESKxUGcOXayVMvENjanu1DmsAcPoytEMgEdoKRG9g
+	 3kMmZWgvKGHR1BuJNRANDCOC1cW4x1lbjTpZOgZb0DiIsr/hObQgVZAmu9mJgduDucrNq
+	 FUR2GDnwRPLhJrNC1KmNMbI0L5x2E6aM992brW3BSVZ/ycycb9gF1bEWjzy+XWByvk6g4
+	 xYB30lblMHIR6KYeP6Ka+DiKvxVvSGNSIlC9aiI2KHlUno6vTJoQlwRBArvf8xjRsZEeL
+	 4SKTN9eGeOEEcTW4oDL2o3sZFvTmLOnHRyuTtn/b1kkDzyk7fHuu3ISdluID7OOea5A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796730714;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OrtL1Z6+XvRTfSMWyaBMep1seFyYBTZ39ugu6DDFxhI=;
+	b=O17XghahjShH6eSePoWCGSkNvdikskzLGMJ3etGZBSrL8lp7Fd0jj22rBwvwUz/g+8SX
+	 zp8Y0Sz5qvGBMTzj5SDCA3AAYbeH8MhlVCp7C/BebLvrKODAwL2/8/9t/JKqj45LgrmWr
+	 1VnidBJNqt2O09LmdKvqlVDip0OrJGkMBnweHdflGI1wRiQQQK9FOQMXq9n+QAw59eyk3
+	 IFwxnzP/bzGJFZqAvvzCXzuoB6WjWZKW7qAweyW/RgExjUrQtHPgUAMtOEJTnMseg8FVF
+	 2qHaYnwuTrLz267uZXUfnAyj1Qv101hkP22goUbGMLTNQ18ZKTcEP4knC3+T1SWk9YQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7yUH+33;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F31E0606A338;
-	Tue,  8 Dec 2026 11:50:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2818D606A31D;
+	Tue,  8 Dec 2026 11:51:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1wCgW+A
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796730631;
-	b=LGapvgU1dj0T/SPB1gHGAVPllnETfUMkhb7IIbNnA6yljUxZNz8u8RHl9RL0n4Jp8Uph
-	 9jNwqU7RWqYZtvQKONYM440RgdiVndbClH5iPA16DKxhPryo1Eaalu7wCIHWVEsaxje/m
-	 /MihToAeveSXNcV62E5l3i/VM3xyYBkW2zVqd0ePQVnRvCrXaFrrpMUqFN2Q1SS213wln
-	 /Ir/7RoPc8nZTMSowSBNOaVBxVRRPOKAVA41vMj3HoLvyamnOxzANBlT6TUPJ6wvMSZU+
-	 Ia1HZmoHSSu/tv+8vlSAxzvQ0BOdaMhVbzj6jJ4E/q1utZJTpgLiPcff82RWxDLoxXA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796730631;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kl8G63k7RbMkMYJ2H974PGmavJRs+7n2MCPFB1N/BAk=;
-	b=gESVU6hFINTMZ2nZpQM+m8yLj5FutmTzBdghiWraXuJs5TCmbLoBvnj86U/Dh5CLPd9k
-	 iSxbKw67gYqNHwKcM9+N4NH2HlBmJkX6UpjlsHdCubwYsQVOLLSCG8Ph5Jsu9oEWDkpM1
-	 h2cvmmA3/erHzKGXzF/zwNvbSkpQu5YzsUuiLraKyiuXuRD5KMhxIwkukWrvQkrHybwmJ
-	 Qi9pOeUvyBqni7g9U0V0P/hpvAEQRwPMv1zYyu0thyrdpgmyG4jEErD+gZ+RKquKkOFVL
-	 lPniLbWXoD132xe93q13ZQW7BcTYg7nQI4gvW31rNSAz6gOYsfpG1oSVJEGKQLmM8Sg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4ED571F00A06;
-	Tue,  8 Dec 2026 11:50:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7yUH+33
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DB641F0092B;
+	Tue,  8 Dec 2026 11:51:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796730631;
-	bh=kl8G63k7RbMkMYJ2H974PGmavJRs+7n2MCPFB1N/BAk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=T1wCgW+AOZPL0xVfad5aX0gIzSRgyY5rmCZLoKPMp/IV0RkH+ZQEj/JFmDHYAgcfk
-	 +NbAHydlzAm6X08HGFN3J6WHm76RYYHXwUBZMPD54Hykt1uCQUBm3EoKIhM/OxIQ9R
-	 RFRPr/RJCyzXrYddi4ZbTy86rtzs0YvQQQ7X9/mGvHxeHtZLClu9R3Kc/Nx+BxoYNI
-	 QwHR3/m6QqumHFaqpBT/2Xrpmmtb6A71J4jiNZfX29HTk348qjWgPyQBvLuqwAHr91
-	 tzCftSGFYNs3fUC8NvljRr21EmlBWyjx52fByP5oyl5TSkgcQJt8A/sxNIxEVyguzV
-	 zyq1GxIZxQDqQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CBFCC512FD;
-	Tue,  8 Dec 2026 11:50:30 +0000 (UTC)
-From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Tue, 08 Dec 2026 12:50:29 +0100
-Subject: [PATCH 2/2] arm64: dts: qcom: sdm845-shift-axolotl: Fix battery
- minimum design voltage
+	s=k20260515; t=1796730713;
+	bh=OrtL1Z6+XvRTfSMWyaBMep1seFyYBTZ39ugu6DDFxhI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=f7yUH+33zUl8I/8ZSmr3Zy3gjjcE6R5FUoAVEZUUoFXp67qu73sRVZ2GEOpdn2SQl
+	 af0k4uTA9WumlbF/hZMb6/dsG14Az0sTy02Y/jtLHsD6jD8mpeoyxd6Dub9JAihXEy
+	 bWlEvNHNYyfaU6tgl+x9fCv50f05R3kT3dwG4VDIXd7mfENDmm2hOTLGmIFS+ThCuO
+	 zMElE3HuZPbDPQpzKl7GGwVF6DphmasPliAZHIN4YR9QajeWgN13lDEHzW83SnOVXp
+	 xIjiPjJVOtZrR8TAZkwseji1YGa4AiXl8egCkKG1/0A2yP7o5KgMIPhj3AezDwOnpa
+	 SYnLIQ4NqnpaA==
+Message-ID: <sashiko-outbox-256347@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: clock: qcom: add SM8650 LPASS core
+ & audio clock controllers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208-topic-sm8650-el2-clks-v3-1-04b203eaaed8@linaro.org>
+References: <20261208-topic-sm8650-el2-clks-v3-0-04b203eaaed8@linaro.org>
+ <20261208-topic-sm8650-el2-clks-v3-1-04b203eaaed8@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,92 +61,135 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-sdm845-battery-min-voltage-fixes-v1-2-5146981795fd@ixit.cz>
-References: <20261208-sdm845-battery-min-voltage-fixes-v1-0-5146981795fd@ixit.cz>
-In-Reply-To: <20261208-sdm845-battery-min-voltage-fixes-v1-0-5146981795fd@ixit.cz>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Joel Selvaraj <foss@joelselvaraj.com>, 
- Vinod Koul <vkoul@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, 
- Amit Pundir <amit.pundir@linaro.org>, 
- Casey Connolly <casey.connolly@linaro.org>, 
- Casey Tunturi <casey@samaritansolutions.net>, 
- Alexander Martinz <amartinz@shiftphones.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- phone-devel@vger.kernel.org, stable@vger.kernel.org, 
- David Heidelberg <david@ixit.cz>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1685; i=david@ixit.cz;
- h=from:subject:message-id;
- bh=bQ5sQaXsDhDZ6AmTC3oOCsA4vtPtYkQoFHPWiRNQgXk=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrF+8EcJCxuD2a0zfHPgJn9wUlFcWv/7gOYYrAy
- JlrWjQ9l2yJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxfvBAAKCRBgAj/E00kg
- cnfdEACk/qDr6jvHADlRFqLYyRrs3jGchYmyoWnJBxZy1EudkIbUoJFLjiMG0Ao1rndGY9ksbiI
- R7OVRmjWZEwdrdo61Eeu4f/eIcA350bFbK9A3yPz53ts7hm0F+hBj6vscKiZxNI2tCs95MMYKu5
- GH7rW/dmIg7reywaUvb1r/zqDh0tT7ZpA/rof5oARhDvp0KLKTTvB7rfikr17uF5f7A2iF3RnFv
- 3mJJX5i/y3jga2zESykd4q3ts6LOtH+84Gw9T/mnvPZqqWBnGHSGxi0qMJJi5WcNfpgzcjSLcFI
- y4dJYt4LAf6WtEX2BhreOufkO0FC2HdMpOQrTq95XrgDP1oJebZ2PAJ0X75l0RXxhWyglSfZgfK
- RQUjJnKghV4uTRas2V0uaQ3Rg+QrZGHTxp1AXgXgzr+SdSW9YJo1EHf2e9GUMVwWUuRPtR9lMg8
- gTaDVDXOknWVTxBFr5I6LMixrnn5PFNVpsAOg9MuIsYMiMLaiW+wHyQ1g6u4kQn/JVe7DF1LoSm
- l+/YZRru2Px05xsjs3HZ8Lr/25QXaRwZoAcwSRMuEGhcZa79GQ4ayTZDKFN92zl/RVzDxxRTFT3
- p0dokPK1cwq919nzEl8m5DLGyK4hZvkHWKDGEsPGgjlbP9v1ISTMBUAkO95bLY0Zoa4vC5R0QFY
- Jnas5msKjS2xUiQ==
-X-Developer-Key: i=david@ixit.cz; a=openpgp;
- fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
-X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
-X-Original-From: David Heidelberg <david@ixit.cz>
-Reply-To: david@ixit.cz
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 11:51:53 +0000
 
-From: David Heidelberg <david@ixit.cz>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] dt-bindings: clock: qcom: allow #power-domain-cells on non-GDSC
+  controllers
+- [Low] dt-bindings: clock: qcom: non-zero start and gaps in
+  lpassaudiocc-sm8650.h
+- [Low] dt-bindings: clock: clocks item descriptions not hoisted to
+  top-level
+--
 
-The SHIFT6mq (axolotl) downstream battery configuration uses the
-PMI8998 fuel gauge default cutoff voltage of 3.2 V. Setting
-voltage-min-design-microvolt to 3.6 V causes fuel gauge drivers that
-program cutoff thresholds from simple-battery to prematurely report 0%
-capacity and trigger low-battery shutdown while substantial charge
-remains.
+commit af5ade37f7a73995d71531793d21021595ce0561
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-Update voltage-min-design-microvolt to 3200000 uV to match Android
-values. In the future, after careful testing and verification, we could
-potentionally go even lower to 3.0 V, but let's play safe to not
-accidentally shorten the battery life.
+dt-bindings: clock: qcom: add SM8650 LPASS core & audio clock controllers
 
-Fixes: 45882459159d ("arm64: dts: qcom: sdm845: add device tree for SHIFT6mq")
-Cc: stable@vger.kernel.org
-Signed-off-by: David Heidelberg <david@ixit.cz>
----
- arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This commit adds the Devicetree binding schema and clock/power-domain ID
+headers for the Qualcomm SM8650 LPASS HM, core, audio, and AON clock
+controllers.
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts b/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
-index 7d3a81fb35a03..174830dfda2c4 100644
---- a/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
-+++ b/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
-@@ -80,17 +80,17 @@ ramoops: ramoops@b0000000 {
- 			ecc-size = <0x0>;
- 		};
- 	};
- 
- 	battery: battery {
- 		compatible = "simple-battery";
- 
- 		charge-full-design-microamp-hours = <3850000>;
--		voltage-min-design-microvolt = <3600000>;
-+		voltage-min-design-microvolt = <3200000>;
- 		voltage-max-design-microvolt = <4400000>;
- 	};
- 
- 	vph_pwr: vph-pwr-regulator {
- 		compatible = "regulator-fixed";
- 		regulator-name = "vph_pwr";
- 		regulator-min-microvolt = <3700000>;
- 		regulator-max-microvolt = <3700000>;
+> diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscor=
+ecc.yaml b/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.=
+yaml
+> new file mode 100644
+> index 0000000000000..87178c4f29f22
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.yaml
 
--- 
-2.55.0
+[ ... ]
 
+> +  clocks:
+> +    minItems: 1
+> +    maxItems: 2
+> +
+> +  clock-names:
+> +    minItems: 1
+> +    items:
+> +      - const: bi_tcxo
+> +      - const: iface
 
+[Severity: Low]
+As reported by Rob Herring on v2 [1], should the clocks item descriptions
+also be hoisted to the top-level property alongside clock-names?  The four
+allOf branches each repeat clocks items (including "Board XO source" four
+times) instead of narrowing with maxItems: 1 or minItems: 2 like
+clock-names does.
+
+[ ... ]
+
+> +  '#power-domain-cells':
+> +    const: 1
+
+[ ... ]
+
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,sm8650-lpasscorecc
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: Board XO source
+> +        clock-names:
+> +          maxItems: 1
+> +        required-opps: false
+> +      required:
+> +        - power-domains
+
+[ ... ]
+
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,sm8650-lpassaudiocc
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: Board XO source
+> +            - description: LPASS_AON_CC_MAIN_RCG_CLK_SRC
+> +        clock-names:
+> +          minItems: 2
+> +        required-opps: false
+> +      required:
+> +        - power-domains
+
+[Severity: Low]
+Should these two branches disallow '#power-domain-cells': false?  Neither
+qcom,sm8650-lpasscorecc nor qcom,sm8650-lpassaudiocc exposes any GDSC power
+domains, so leaving '#power-domain-cells' allowed at the top level lets
+invalid DTS nodes pass dtbs_check.
+
+> diff --git a/include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h b/inclu=
+de/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h
+> new file mode 100644
+> index 0000000000000..c10e2a2639f1b
+> --- /dev/null
+> +++ b/include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h
+
+[ ... ]
+
+> +/* LPASS_AUDIO_CC clocks */
+> +#define LPASS_AUDIO_CC_CODEC_MEM_CLK			1
+
+[ ... ]
+
+> +#define LPASS_AUDIO_CC_TX_MCLK_WSA2_CLK			13
+> +#define LPASS_AUDIO_CC_CDIV_RX_MCLK_DIV_CLK_SRC		16
+
+[ ... ]
+
+> +/* LPASS_AON_CC clocks */
+> +#define LPASS_AON_CC_MAIN_RCG_CLK_SRC			1
+
+[Severity: Low]
+Can the LPASS_AUDIO_CC and LPASS_AON_CC clock IDs start at 0 without gaps?
+Right now both namespaces skip 0 and LPASS_AUDIO_CC jumps from 13 to 16.
+
+Because this header is DT ABI and cannot be renumbered later, those holes
+permanently leave NULL entries in the driver clock arrays, causing
+qcom_cc_clk_hw_get() to return NULL instead of ERR_PTR(-EINVAL) if an
+unassigned index is referenced.
+
+[1] https://lore.kernel.org/r/20261207151122.GA4062722-robh@kernel.org
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-topic-sm86=
+50-el2-clks-v3-0-04b203eaaed8@linaro.org?part=3D1
