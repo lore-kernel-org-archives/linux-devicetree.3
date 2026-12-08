@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720012;
-	b=1jLIx9NOPMR8+zjSsidiDnNCfanJ4EXEq6IjqBfjdsbLc2pupXUl5sPN9mRo1QntQuZm
-	 j/1ZNCyThH3N05Yh0bvK0/+hpkJgqq6wZJc67RafzYT2EikKFMm4uJSY4X4Ashengy4iP
-	 qPAvjLx2U8pAG7Y/8xQnUIU+KpWqIHetpCzObsCAFsG338ZSX8NjGDMedmpxy5pAUHgi0
-	 aGdJqtnD+H+SbTQbZ1foSORH9XAAkWCzVuk1u0LFHpwwHChnLeFC/Kxx8Uiu/W4Gb+VwJ
-	 +Z6yiWrII4kKiriiTxUflSpkXWlPaFP0F01y/E52F5Fe/Cg8U5w5QRRaLQd/XkmOSQg==
+	t=1796720089;
+	b=OwQb2L6KI/KFlcJOs1listyNdwxmiuQWnNA63xwKzpe1wk2JiZzKnTiQTXElThVb2BCb
+	 /WW1UtExPEpRrg5JFn8/Land4NAfBTEEDL9adH4V890tJdSPjezICeqh79TOccPEccCba
+	 p/dWuufE1dT4coJ6G4WaSOLrucOgJfsvfOnsmU01Y9L/K1YvGi0rYswj+cirnZzgqL07/
+	 C01G0Jq6I6gim1Y10ZUgW+czQgYynYcrV4vx7Psbyisp0iFpwGKZ0Av5FLslZLdFMjCW6
+	 9g3AgPQnB0aIMYC85pEfT+IvxMlMxVbeHNiwco8syc+D/mAQeA8DVTNwM7EL6whapWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720012;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=idz/OvGXOi9XF+AhsgZ17CPY0mUM29dPbxwnEyo4NXo=;
-	b=HUBiP77OwV4OLSsldWMcJIzPGgvzgn7sqieIZ13Iq+xSsygB87MGCi4+Z4MHjCpGTLw5
-	 60HPmCom4BgqGDq6EwoftAw5erLjUoznPFgZLqgwQodNfP/Jmh5Wnt2SzHHm/6q18GLLw
-	 8YmMOYpc4Fb8IXznHVE/ApNjxTYBgJNxfDu6pempmKx1cD7a9wE49fWF4gBBe049IDOoc
-	 QD6DDYI/uq5Mqj2ExtbkcWxz+DvzMIOaJUkmYY/OkpKlNfcz4BYwvAkSd1tv8eiABdDqk
-	 b7JK5yDA0V9Z940x0zimOT6E3vB99BJSMsXnEueKTd3ljIuz04WW9+F0g0YKu+hBHOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720089;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mlYzlPeaPU9OnNbjXpU/3QM+vIKM6Q1ome4m0+r+2mI=;
+	b=YnuXRNuD5+QvSiOCS3JslfJt8H7v18wyX8axx+UM8dp+iEGphmMMQpdD+grPXpPjFTAn
+	 xRkdv0e9bzbCbhGNDAjIj2W5CgTHMgcB3JAsBwntWhfnbnkpZXs4ZvqD8XVkgC35ilXf7
+	 5RCIj/aRD71+5o22vV+cM3cMzj4sfagS4Kxw2SEmq0c5xaFPLnZwSzzxMPiS+CX8g5JpM
+	 OLjJkAjkatRKok8123GKofh9ir1lg8w6aLvmOm08FD4Dk9VDs+rFl3Hnbr0AwKOEo9HxH
+	 0GDVifXJNto4Aja3YHGATD6eJrd2x5sWShuxiupiDJxfR4yNwFDsc/E/H+phGaGof+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="z+/igB/a";
-	arc=none smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lk/M9AcX";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAE52606A32F
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 08:53:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAE52606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3525606A32D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 08:54:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z+/igB/a
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c3a0d969c4so1215665e87.0
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 00:53:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796720010; x=1797324810; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=idz/OvGXOi9XF+AhsgZ17CPY0mUM29dPbxwnEyo4NXo=;
-        b=z+/igB/aI8mfg7VhPC33EilMX0cKhUvxHjcgU5hZwHQPsJoS/s7hD0NeaEhmcQ2Bkk
-         TNF0MibVbx+TbmVijXkgNsg+8UL+tM2LlwDSiDw43mG4biCR9qS89OcThgtbBE+ysPcQ
-         5TwgP41EKgSUe1c8aCJShjvdoRUY5WNArvNIwT4vLfY3xyMqMslKKKAHT4Am7zjexOhJ
-         bVOa/zc/aiJofpJCl4Eii0juoWkxxfK5w2X4b5P35U7S//m9IOG2eCLEAotZJBFr+YUG
-         5svkBt9/NV3LNyiN82EUWF+58/c/9UcPI/0cwkWTJOilh4QGuEdpdWoh2OSKkKL5fdJP
-         TvCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796720010; x=1797324810;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=idz/OvGXOi9XF+AhsgZ17CPY0mUM29dPbxwnEyo4NXo=;
-        b=I4fbBM1WSloZHJl29zKs/Ux4AIx/J0cm+aPlZ6rCI6zsSbpKsv3RKOAzrfs0EB3mJg
-         4YaP7wUZLKjbxCFh/jR+cyjMGGH59hMVg4mM1f/f0Fv15thm1SUUEruS/BGET2qtzdv0
-         hsioF06tW9fzybqWLN9RJksr1xc8omfR1nZzwCF4xGQTIdzsdGTGD/2UN0/ZfHOQWmt6
-         2wwpAnLmykjppgxdrGIHlTwF3NflCeErdJD2uXtvoT0noSnDd5e0MNCeKfMKuaBkcwHQ
-         YKQHLwFyEov8gCWAIt/jGI6VOp/6HQEaO+XeZTE11bULNyML0j9lV8iMbWATLyYEC5cD
-         heiw==
-X-Forwarded-Encrypted: i=1; AL+hErGuuzEjkI82eI68UicyxUAIciUx4BcIpVuv1dkq3y7u3+sIlaF68u5QA5BzmpAEIzW2YKYwlxbi9ilO@vger.kernel.org
-X-Gm-Message-State: AB4q+uE78TSmAZCKUt+YGMUZRXHb/Kw3twCDdFnpL+qlfczq/Oe3937F
-	8rcgOFu8y8MBDCzZP/XcrnupJfGz6OKqQqAC3n0q0c7QtEiYjbZ82BJzka8ztgIs0FaLCg==
-X-Gm-Gg: AZFdTZen5od7EHL4cgcIMgEdZcZA08hb+p93h1C8HEyRPkD+ro++mBgXpJUWZKnYYO+
-	6bkvuLyfAlT+tefD76ci/GwXpMn9sKSGLKRumiCE9WZpiVmZZ8x2inmRa9LK3/wiJMgKoYCboW/
-	rxKW80/TKdeW7xqel3wVh6huMV+niDFFW0R62x/P5pZxMVbsC5dTXhdqmsNVwZXtGU614L96iy3
-	bCOxGQUoVWJTjWTZNhz76UNXjEfLzSQ1+CjdZXDUe+XNdpzUZVwk2CuTlJzGTjGCE4mUpcCAjcl
-	GaVeeT8dGmmVIiyqSHx0yaRa/AqCiOU32xEBawhqg9S9SW8jvi0cpNBxug4WHE0iU/Mkiz+NUdr
-	91ZlbfjzZb8BoDqo26qogrXANgRyMMgdRnivei6O1TjF4Y2n6lP5nuEeiZPmQNPJC6om5z8aCHd
-	nEC6imFkPgnqpC9O1gonHLoI53BxERs6BnT4AXycQ9KAO8qFC+ejThnsSxuDjkgkKsgk14LDkQC
-	Zk+KIEq2zYU4aCirpwPJKhXnd/Fh0mTGD4XEBA/2mLZphqXiNNTyTGIwZ1imCx4hQ28RBCaoMZ0
-	FDPH7AMvQqV7Cm+i+cQtdKz2wExVaTaS3LdJC0w2YmpE+rdAxnFORdc=
-X-Received: by 2002:a05:6512:12cb:b0:5c3:9cdc:eddc with SMTP id 2adb3069b0e04-5c39cdcefdfmr1653853e87.43.1796720009651;
-        Tue, 08 Dec 2026 00:53:29 -0800 (PST)
-Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c39b76554bsm1614288e87.83.2026.12.08.00.53.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 00:53:29 -0800 (PST)
-From: Fil Dunsky <filipp.dunsky@gmail.com>
-To: Rob Herring <robh@kernel.org>
-Cc: Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
- sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH net-next v7 1/3] dt-bindings: net: Add Cortina CS7542 MDIO
- controller
-In-Reply-To: <sashiko-outbox-255959@kernel.org>
-References: <20261207-b4-cs7542-mdio-v7-0-6c0301b27eaf@gmail.com>
- <20261207-b4-cs7542-mdio-v7-1-6c0301b27eaf@gmail.com>
- <sashiko-outbox-255959@kernel.org>
-Date: Tue, 08 Dec 2026 11:53:18 +0300
-Message-ID: <179671999871.4.17637984059549984625.cs7542-mdio-clock-frequency-question@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lk/M9AcX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8878D1F0092B;
+	Tue,  8 Dec 2026 08:54:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796720088;
+	bh=mlYzlPeaPU9OnNbjXpU/3QM+vIKM6Q1ome4m0+r+2mI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lk/M9AcXp3HZIJWq48TOqx/Y9r9ywVCK985A5m/HFZUkC+TqS95LKNEUFY8ophCwl
+	 KZQIl5AJ4UFweuxpHUZcHmED1JIMraMxoKLCRlcoK8DLwp0Uw4WFVHeCc9b375Ifdl
+	 TfAuY94DQd8vwSLuAChH9UTJduw55IHZ/VQhG6yYijXwOyyPvx5WonWzf+CfQkNLY1
+	 e/vs5GbkfCE/Sr/GNq4eP5UuVelgWfQMxIMYU9JlhSW+rm7ijg15PSGwoc4ynfJNmS
+	 oUDzvz2gVRMPAFHWOGusTk8jtjCWgS3JujgImE8KgeJPYOT+42lecVUhl73PuUnJdG
+	 pRw0Pj0qnixMg==
+Message-ID: <sashiko-outbox-256025@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/4] ARM: dts: omap: am335x-mba335x: Add LVDS display
+ overlay
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexander Stein" <alexander.stein@ew.tq-group.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208084351.1402365-5-alexander.stein@ew.tq-group.com>
+References: <20261208084351.1402365-1-alexander.stein@ew.tq-group.com>
+ <20261208084351.1402365-5-alexander.stein@ew.tq-group.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,17 +61,85 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Tue, 08 Dec 2026 08:54:48 +0000
 
-Hi Rob,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ARM: dts: omap: undocumented and unused ti,pr-count-*
+  properties on emif
+- [Low] ARM: dts: omap: mismatched vcc5v5 label on 5.0V regulator-vcc5v0
+  node
+--
 
-> Should clock-frequency really be forbidden here?
+commit 3d1d8be40b8b570d5d3c43cf93db7b29ec497d37
+Author: Alexander Stein <alexander.stein@ew.tq-group.com>
 
-Would you prefer the binding to allow the optional clock-frequency
-property now, or should we add it alongside driver support?
+ARM: dts: omap: am335x-mba335x: Add LVDS display overlay
 
-The controller has a programmable MDC prescaler. The driver preserves
-the firmware setting, and we haven't verified the divider formula yet.
-The Almond+ DT leaves the property unset.
+This commit adds a Devicetree overlay for the Tianma TM070JVHG33 LVDS
+display on the MBa335x carrier board, along with a 5.0V fixed regulator in
+the base board DTS and the corresponding Makefile target.
 
-Thanks,
-Fil
+> diff --git a/arch/arm/boot/dts/ti/omap/am335x-mba335x-lvds-tm070jvhg33.dt=
+so b/arch/arm/boot/dts/ti/omap/am335x-mba335x-lvds-tm070jvhg33.dtso
+> new file mode 100644
+> index 0000000000000..0ec4e303ec80c
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/ti/omap/am335x-mba335x-lvds-tm070jvhg33.dtso
+
+[ ... ]
+
+> +/*
+> + * See also:
+> + * https://git.u-boot-project.org//u-boot/u-boot/-/commit/8c17cbdf8a8023=
+abdd0009af4dc9dbc0541b4a0f
+> + */
+> +&emif {
+> +	ti,pr-count-cos1 =3D <0x3d>;
+> +	ti,pr-count-cos2 =3D <0x3d>;
+> +	ti,pr-count-old =3D <0x3d>;
+> +};
+
+[Severity: Medium]
+Are ti,pr-count-cos1, ti,pr-count-cos2, and ti,pr-count-old defined in any
+Devicetree binding?
+
+They are absent from
+Documentation/devicetree/bindings/memory-controllers/ti/emif.txt, and
+drivers/memory/ti-emif-pm.c never reads them.  Linux silently ignores them,
+and they will fail schema validation once the binding is converted to YAML.
+
+[ ... ]
+
+> diff --git a/arch/arm/boot/dts/ti/omap/am335x-mba335x.dts b/arch/arm/boot=
+/dts/ti/omap/am335x-mba335x.dts
+> index c2bf44e4c4a79..768ae9214d491 100644
+> --- a/arch/arm/boot/dts/ti/omap/am335x-mba335x.dts
+> +++ b/arch/arm/boot/dts/ti/omap/am335x-mba335x.dts
+> @@ -79,6 +79,14 @@ vcc3v3: regulator-vcc3v3 {
+>  		regulator-always-on;
+>  	};
+> =20
+> +	vcc5v5: regulator-vcc5v0 {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "VCC5V0";
+> +		regulator-min-microvolt =3D <5000000>;
+> +		regulator-max-microvolt =3D <5000000>;
+> +		regulator-always-on;
+> +	};
+> +
+>  	sound {
+>  		compatible =3D "simple-audio-card";
+>  		simple-audio-card,name =3D "tqm-tlv320aic32";
+
+[Severity: Low]
+Should this label be vcc5v0 to match regulator-vcc5v0, VCC5V0, and the
+5.0V constraints (along with the power-supply reference in the overlay)?
+
+Because am335x-mba335x.dtb is now compiled with -@ for overlays, vcc5v5 is
+exported in /__symbols__ and becomes part of the overlay symbol ABI, where
+renaming it later would break external overlays.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208084351.1402=
+365-1-alexander.stein@ew.tq-group.com?part=3D4
