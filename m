@@ -1,78 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729128;
-	b=IZUHo/Dsu2S3HucmFTj4M1HmujmF05Xd9O0ZdAnfF/VzrvI102lFO1RQ98Bzj5fTD0Jk
-	 5twhH1dJVqgYnURUoxtdOmCs60RnemZKo55VymaWxqI0anGO3vt50/8DCfBFrbGZHR8f3
-	 RvIOgpw4EJwi7EK2+WGG2r5Bun50qBMQtgAfjl7/qs8pOjUbrVVvoaCtuH+z3CIapc0l9
-	 iwtDnSakuXjhjuzsTeLHZ9sINeFK5T2bm/rAFr5qy8slV6v+aqysA6xtJOSQG+UjPh8Yg
-	 rO9ypLaarzUiRB/gMt5GVyvjnEAdenJdVHwIVfdj+4u23GZEA4K2PwTf5PWyn2Nq31A==
+	t=1796729140;
+	b=0npOpZ4gilHO7xWjSNdb3pEmbZz5IBHYOOWtH4eqd2J5YRrCk1gUh8/Dzkk2oyN+uovL
+	 bpue5zGAwee+nxy3F0h1zl2dPdMTuSDNvz4KTCcIJZrJK+HysUZnjrHP+diDgUq0hyRXi
+	 Q1nDjVtjF8ok4rlECWjwWbIjuVH8ElX6Fn3CLPE4oyuAKCwmyuDEil89haHNeOuAIgF9Q
+	 EU37onPZ75giuskQ9DZT4/M181YTf0taV8Kkl3pLCHUZQ+6mBF6ClCJx5XCDNE/6AvfVw
+	 GzK6gVSMxzBduf5/DZnbQEIMhBSgitzf9H+ZJ18V48PnhwpAInjPsiagadc0N6JFOPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729128;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lunCEiaZ6dbxMqnCHjsdxAeLNPXU5MzaXHFcRMF92HY=;
-	b=fWm0NWeZoFICYraI6qdblL+1v1k64F23UD1qJakUBdKtAYsvM4rGhtRpHfp18WajuQXM
-	 rynhMv7PrtVRLM9WLSEjn4H9NdHNozl0mYkrf95N8ODZm4j84sDckWCqt4/aYdhdA9yy1
-	 ALIwDAx+AUihqfROH7O7dT3kAlfmUYxQpV9PvJafhde+A4o7FQ1jB3YV7+JXCC6EHs//m
-	 l4JjGYWiCzSfmgphd8S8OzxkAWEW8zLCxsm8d95y3f29XVNj/M7fdjlc+LAeDaU2VdPKs
-	 2NEGZsDSij+Nmvg9j67MCFa35/g+Z8F0L3mdPdJ4AdkopeooJky8RlwRm93gK8X0YJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729140;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=H6BPZ+IYwBXM4WPRH07YHxraD/H3l6LdnkHiKYUgVdk=;
+	b=uUyUV17VREQdHhIQFfY7r6VFDn3Su8tEIqxD5ds8aon1E5fi105aD5dR5dVMQs/Cih+z
+	 nyxwfYiaj4uvnhQpHkI1WTcR3cerL0m7y9iSLp8MBxjbK6BIlUQXdmQ723MEtb05oIF85
+	 0TRJF9G8wSU8Tqhqo4VyKC/eOuRz6TgiMDxCVK4L6TDiEhTWP9Noqdz5JWWSE0OjVQ7Zg
+	 LR1hTOc7CTyy9Ljz4aR6cwgGL/o6GKZTsvYC1erQvW7bTbjzQg8fp2wX75sQJWlE1DJze
+	 nf/5CYUlbEDh5v4T1YHRKR4ZY8mcIGdouhKluDWKOTQ8PwxWOdGg26uESzWAjv7lwKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=BsRYXBlM;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yvy1Oe3w;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5403606A33A
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 11:25:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5403606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97F53606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 11:25:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97F53606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=BsRYXBlM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=lunC
-	EiaZ6dbxMqnCHjsdxAeLNPXU5MzaXHFcRMF92HY=; b=BsRYXBlMaj3KS1Cpi3SG
-	0SSmdrcl1AXN9M9x4BX7t7ygLCn21bKcQ76A8N7LjDrj6Ud8Lm9xYtCDRaMUeu48
-	AjRqsU9l0Rf9WHRUfUnQZvXKIBPVkQMJn0F8YJnylXFcf5X0rHc13C4JGZQAOKaF
-	giXNY3tfUJFCjRg14D6Eut2bH9tY9Q+7ztplZTUfptvmk1PC7w6x4ddop+K4kQfa
-	VzRpXWPgAEpeCHiIZtHlAGuLWODD5tCu6MSE0ODRBO7Mux8x00mP/B7cx0L6kp61
-	TYMpDAdz8k/3V5DXDsLjl1qtDa3HQ5RwrQIVq2irDxMEZcM6lRFMw25qEG+IkMKO
-	Ig==
-Received: (qmail 2282270 invoked from network); 8 Dec 2026 12:25:24 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 8 Dec 2026 12:25:24 +0100
-X-UD-Smtp-Session: l3s3148p1@+0k3mR1iTOEujnsb
-Date: Tue, 8 Dec 2026 12:25:24 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Koichiro Den <den@valinux.co.jp>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	Shawn Lin <Shawn.lin@rock-chips.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Jingoo Han <jingoohan1@gmail.com>,
-	Qiang Yu <qiang.yu@oss.qualcomm.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>, Frank Li <Frank.Li@nxp.com>,
-	Niklas Cassel <cassel@kernel.org>,
-	Wilfred Mallawa <wilfred.mallawa@wdc.com>,
-	Serge Semin <fancer.lancer@gmail.com>, linux-pci@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 00/17] PCI: rcar-gen4: Recover from link down and
- route Root Port interrupts
-Message-ID: <axfpJCkd6CaN_fKd@shikoro>
-References: <20261127031145.2521228-1-den@valinux.co.jp>
- <axazKhC9lYV5VUeI@z790sl>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yvy1Oe3w
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-49d05d51553so30380845e9.2
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 03:25:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796729138; x=1797333938; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=H6BPZ+IYwBXM4WPRH07YHxraD/H3l6LdnkHiKYUgVdk=;
+        b=yvy1Oe3wvXqgQpemhsF4joNKyg91YvYV/P/ni3eAaWiBadaYdtF6nHolAZ7ArbjHCi
+         PyI/14FFGirXbObpajuP/sI6wL24DLjYIV/+oc3DQoZKpTZQET/6C5XwA+tPROSablz5
+         c/I8ElGIcmmNL/f1zPj0lQLBJhF7CExPkQjswLesKSVnUyZSX0Ss4wBCo7H/V5+tKEke
+         X+FI8Mc/uT7qlPyhJRpy2AIqUGqnA6TJZSsluhR66OSxa6vKZYRREy6vqFKBXduSUq2m
+         joOgASt03AX9iaooO25AeaziWWCE8R9oPCLP9Qjo/qgFOCVkIk6SdT9uQjVv2Wfoxe6o
+         WCyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796729138; x=1797333938;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=H6BPZ+IYwBXM4WPRH07YHxraD/H3l6LdnkHiKYUgVdk=;
+        b=fDZNywz3LeCUII6m+O8I3+fDb+uoBKgiWak/GsRWJxzn0HewbIYMb9KRdgjEdmtBX1
+         Qx0c7YaOcJeGy9k+Y2SfJJLQE+6a0SS/Lc6JnXQ4T4Vwg7ycmVPJPRnFFR6wZq3kqde3
+         xfQr2zbhTm/ya+H8tUgr8sh4QeWQwE3X+Kzugy3w6rqG3sVRGuQ33jfT5zomE2Yct24i
+         8kYdvCLWvZ/H8Yf1IHpO2iFEroutskRfDvv0LyLA6vsI4fPLa/GZhHsdOIczJcE/ZPuF
+         Ygb5nrH4L2pJnxR41TXAjD8qLwIYFKAqJcF6uZxBqCT+BfZMOFmoslxiTXrcvj3abTlL
+         ODsQ==
+X-Forwarded-Encrypted: i=1; AL+hErH2lxJK4j6MkZ297ziFDA1LwFVj7Jufl6wlniyC8wTbEbjm7+UjqjDl+wo9N5zT/gFDGm5qIKIT06ms@vger.kernel.org
+X-Gm-Message-State: APuU4Z8sqyonXnmNkX4DAMgmEidrUJsRNIwACpw8DcuQ0A45vfvSDSPm
+	uwCOTVtmowsWUgTamdq6oP8bQsbwEEpoEcXxqN+LLV25utpVkKeDxsFQ
+X-Gm-Gg: AZFdTZf9eihMP7M1CN5atUquqeCCFUct+RgelnLzNyN45lyiEOcIp2JEQDgv9LfasQU
+	pKq5wQ3ZcvEaJa7BgNDQQVnKfAlPwrryw5OEO+WXUU0LSMhT+FIqRv1LFQDCiPDf6qfZBLlFps7
+	SVbEm/wnW4faTs2Bkv8NDG+pQYJFJyRTzzqU+yPnxZuF2wAVsDbpYP30Lcl3+3KhipCVfOgmRHZ
+	PKBiE/c+hZ5WsFukTYy5Nv+/GM3F6wBjPo6piEuDpgnWAWX9rRfHH2ASwVdFks7oNhYyCSQNbuD
+	9NNYHgq8vooWM9FSOIYgBLtt76PQHYLfBXbkfircNk5SAuNcL7gFPAI/No6Om1Sk/6fYSn6XxSe
+	p5glAHwiaF/N6BpLNQX/flTizPxi5oLEE0wUJCJamVgtUoRp48PbBmSMDSqRpzPkP4xEiqY5tyX
+	+GcQNCtQrElzRJxmcAfk4BJ1l+EBhGwF7WX7+hzMmhLT2CES/srVnOOtPvrCSE/jU0+Du6Ov0W0
+	+zWMHCkmD5gOzNsl5aguNIAw8wx6oMzHisl7JvOVmt75EGAQClqfUyWW+RBu9/HOqglNt7pVJ8G
+	1CH+m3HC4/FYVAAOHcG7uju69Sl+9VDvm3I8qXHfxWTyAXn5hNM=
+X-Received: by 2002:a05:600c:19ca:b0:4bc:4a5:e2de with SMTP id 5b1f17b1804b1-4bc04a5e404mr74978155e9.1.1796729137706;
+        Tue, 08 Dec 2026 03:25:37 -0800 (PST)
+Received: from [10.176.237.11] ([137.201.254.45])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0c9sm29258209f8f.28.2026.12.08.03.25.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:25:37 -0800 (PST)
+Message-ID: <26c32e9601cfd72f9fc8ded97961d1fe99fdd41f.camel@gmail.com>
+Subject: Re: [PATCH v4 2/2] dt-bindings: ufs: amd,versal2-ufs: Add reference
+ clock
+From: Bean Huo <huobean@gmail.com>
+To: Ajay Neeli <ajay.neeli@amd.com>, mkp@kernel.org, 
+ James.Bottomley@HansenPartnership.com, robh@kernel.org, krzk+dt@kernel.org,
+  conor+dt@kernel.org
+Cc: alim.akhtar@samsung.com, bvanassche@acm.org, beanhuo@micron.com, 
+	stanleyjhu@google.com, peter.wang@mediatek.com, can.guo@oss.qualcomm.com, 
+	sai.krishna.potthuri@amd.com, linux-scsi@vger.kernel.org, 
+	devicetree@vger.kernel.org, git@amd.com, michal.simek@amd.com, 
+	srinivas.goud@amd.com, radhey.shyam.pandey@amd.com
+Date: Tue, 08 Dec 2026 12:25:34 +0100
+In-Reply-To: <20261208092123.740245-3-ajay.neeli@amd.com>
+References: <20261208092123.740245-1-ajay.neeli@amd.com>
+	 <20261208092123.740245-3-ajay.neeli@amd.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.44.4-0ubuntu2.1 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,40 +107,24 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="sLPwbqWZVg9R8JK+"
-Content-Disposition: inline
-In-Reply-To: <axazKhC9lYV5VUeI@z790sl>
 
---sLPwbqWZVg9R8JK+
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On Tue, 2026-12-08 at 14:51 +0530, Ajay Neeli wrote:
+> Add the reference clock supplied to the UFS device.
+>=20
+> The AMD Versal2 UFS controller supplies a 26 MHz reference clock to the
+> UFS device. The device bRefClkFreq attribute must match this frequency.
+> UFS 3.x devices default to 26 MHz, but UFS 4.0 and later devices default
+> to 52 MHz. A mismatch causes timing violations and link instability.
+>=20
+> Describe the reference clock in devicetree so that the UFS driver can
+> obtain its frequency and program the device bRefClkFreq attribute
+> accordingly during initialization.
+>=20
+> The reference clock is optional, as the binding previously described
+> only the core clock.
+>=20
+> Signed-off-by: Ajay Neeli <ajay.neeli@amd.com>
+> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
 
-> I'll rebase this series onto pci/next, which also has 2fcb7513361b,
-> and send v7 in a few days if no objections.
-
-Please do. The earlier, the better, I'd think (still hoping for 7.5).
-
-
---sLPwbqWZVg9R8JK+
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsX6SQACgkQFA3kzBSg
-KbZ8Lw/+Lgniq7oeH4QawQEd4PLLa5fkUNI/JD6F76jh/T0lh7qYov5rdTNV82I9
-RZaKoMU3B5/Y6rZmoNMGIIehdv8v83aJytW9TXK6aHP0tyO9FECm/5YIO5DS3aN8
-3+/jOdcLzepCbUHDW/cakZYWmO4dFmbGBlNuj4EFbquHu8rGbyLC1QGE1LdOUNzM
-0UvoB241SK6A30BLH320gCDMXlu1XU3l46kuHg/eblaWwS+0M0t1W4lZLowNBRGQ
-CO1nXPPw6vxQVKC060mWepjUe6KOpdVyh8uCWIzLYqiWyFcZg7vE3sytVO4w2MLV
-cqyHsDycQDBij4UZQFaQ6NCrAcR0hPhNk1eoZ3dduh+tQnu0wakKIYOEjlWyHfHT
-HuCUwbq3TgTXXIpLrIo7XkvPc3lYw13PNnVWeklzbNj+0avV7/iw5jCx8zE1q7OQ
-soBwU7Uf6+v6gbwhW9A3ZRPoEjra3jnvgn4bpEzHD96IF05xZ8QVUkThPW1TQS4j
-Vv3unccQfBYzI8cfLkC0ohvcd+mSsb6zqZaOXgDYL4O8UK7hovpJIj9kJ5s9UUAC
-SDYYg5aTwJyJFUVtHQzOWsWryP9o6DY6hcI9S/67aoD0zqAW06Ask+Zq1JaTERYi
-LouUa0B7Xld74hXt96w3ULX5AiHm2cT9+M62jl2KwNmnob52IZE=
-=Ubb6
------END PGP SIGNATURE-----
-
---sLPwbqWZVg9R8JK+--
+Reviewed-by: Bean Huo <beanhuo@micron.com>
