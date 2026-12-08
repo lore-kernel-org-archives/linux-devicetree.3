@@ -1,64 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765897;
-	b=CVo8KYjIlbAl1Ca9JZjvZWB4vTKublqd+GTtt/z5RoNiYZo3l6A6ZIfbBSZAYcOx80Eb
-	 XJMdobEGlIjYKRb6aOlIMQUK1F17FproqrErfQuGS5RQJkOFJEdz05XaooZjq79+Qund4
-	 RE0YbSRCyJCwmh4XBmiYicdy7nKgETuAw/y5tfhphRBB4+gcKnxZgcgPViNEAG6nU4O1g
-	 kS00rr5tYtYfwx+Q9Nt8pjSn/hbgrtSqlryoiZ69NCrM6F7xNErDj0AzzJFVXFnV8b6pf
-	 EqOQVLAdaxLSXJoPUMvrve6bYXqK4P1Hg1vxAHqt6yvPRYnlZc77DvZ9lZEcx+mtASw==
+	t=1796765896;
+	b=lV79KJoT7+v6LJiqg0Y/senalj3rlKVS+YV4cS2i9tnakiO+C0cs0wdT/zKZi1+YG0yc
+	 Ecja7AdIMAXeU2/fcy7qG2IitiyF2s1C6jn7qjyo8afhwGwfri38DRCxL2DZc/751bV3P
+	 NxQP0fp6Ip0VfL2XD2Fj8RE+2TpL8ukZEvC7ut44j1ibx/mmSSORoDVlyaIwY7Ootod0z
+	 QKvjuVLqfWFPNd4QNQsU9S3azNAZtHMUaFPM8+sfKhpcwujoq1r46epb+RBMyelRo5w0e
+	 I+8mHHWskfK8YDerRvPrYn7QJRXuqX2BDGNQIE1w0LVZYPIRbHjIw0jwH+9nSjDcOnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765896;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=yngg83nRb/iQ34sx3qPR2L0Fs2OlZN+I8d+nZFTNHRU=;
-	b=kzUN8e5YOlvnDDelx7IRzlZKg3Icr1B1jbfUYiXASXaZZYzhinaAjM43YueJEvxDPSae
-	 9KbirsYqgrzcXPxTCRFZ7zxfTmdDb/9YpbvMHKjGyzLl9zmY3S5Z3oh7N2eJzHLCG+DaC
-	 PWjRJBqtt8ivpd0gNcrVMN9G1KH65Yuk7nf2ZDEBODrQ4TTY7tcBfn24UHmJ7BqGtRfVg
-	 xHyD7D9upGXITsuUYwAmPSinZ3wZp+TZXTAintyxm6wIKgP2/UVOE5XnbLoDxQhi+LNEA
-	 gGimr3sulTC5V80N79rqIx8lzgGYfrTiRfHpD05/rMGPaATdvoxYCX1HBHD0OC8FrpA==
+	bh=cg2z+HcuDFJd0HeaobR80wcmsvwOeInwt4tc4rWcSt8=;
+	b=vWq6R008Ljsus6xI2G1OtAHjEdnM6cWld4SfWXULBMTVhx7d5Q8NSe7J3HDbH1sKfSfb
+	 j3fS7nnSIIV2jDlAx3glx7SL7C8PpydmewA8Oh8SZH8Co2bKZbVwqZyKxEf9ydsAWRfFg
+	 VRF1CJ4tA0iuuoKEzU/cJ0M/G4NHZLZ8MZEXOLKtsHQ/575CmSqvt5NeyJQDlwGMwqssf
+	 YzH7Rkr4cYQy1//CmjGUX6e0karCfjCYFLfC534PFGGORXrTgL6aPx/avalnIdev0+KbD
+	 dLDAQclScSbKPwWOXpa3uahGghBQh84Rlpc1vyjhMuXFHuQhft7dINMnRHooLO17APg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sntech.de;
 	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=GKsuPcp8;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=N8CVhkxe;
 	arc=none smtp.remote-ip=185.11.138.130
 Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9552D606A697;
-	Tue,  8 Dec 2026 21:38:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9552D606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC65A606A32F;
+	Tue,  8 Dec 2026 21:38:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC65A606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=GKsuPcp8
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=N8CVhkxe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=yngg83nRb/iQ34sx3qPR2L0Fs2OlZN+I8d+nZFTNHRU=; b=GKsuPcp8nZiCH6eM0KNYdzqv+v
-	rGiURAkxXvW0If3kbBMPuUdH2RljecKEXJIf1gHwtNkee3dXunmwM57aadm6aMfjFIYw5q+2NlaiX
-	r8isablukAX1aQu+dkb5lbMaVuEhrZGcbIOwuI5Qjg0I41KQFNXUrhPzcBCwVDysVSpl2cWJszGLd
-	nI8hZKxRq51nDcovnKt78SeIOh02m5Uz71up4NPUzdWUp2Pd65fwcDPEEKx48iR8zBMD2wFMStdPJ
-	KAEWcppYsKdZ9d1pkCeLup2dO6VLY9RiHKqJaEikrlmwNUJNGMB6PM3mJuAL5+wQRLe+Ho/K+3k7x
-	m8TXclig==;
+	bh=cg2z+HcuDFJd0HeaobR80wcmsvwOeInwt4tc4rWcSt8=; b=N8CVhkxe5q75oCYlu7tK9c0LmN
+	3PRuGyRRYsVECpjnpr1d3iQn2ka/274rduSmj+qM2nOU0cguahPtjr0gLjcsW73o5rWRlQC3eAQZm
+	oPOQCDqBFrBuXMhfXw446Y7kNOO4SZ75unGBt934MIS47guX953Bh6lF8z5cwd22zKjv+EtLSkrJ1
+	6bOJdL8614tuMhqXo+hMgJBho4gXaV1AhVCaspi3keKf6bGoZKIgj5joFQRDt30aI0sju75pw8mTE
+	1Ae1+tHHPcwqKBZRGTgHaqbJQNCBkiCOuszFJp/T4QzphjM0/kyZ4pIE9oJ2xtwjP/SttF61Tu76f
+	t4tyZKxg==;
 From: Heiko Stuebner <heiko@sntech.de>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Ricardo Pardini <ricardo@pardini.net>
+	Arun Iyengar <aiyengar1990@gmail.com>
 Cc: Heiko Stuebner <heiko@sntech.de>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Zhangqun Ming <north_sea@qq.com>
-Subject: Re: [PATCH v3 0/2] arm64: dts: rockchip: Add Seeed Studio reComputer RK3576 Dev Kit
-Date: Tue,  8 Dec 2026 22:37:59 +0100
-Message-ID: <179676587329.2470885.15699957467255258804.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] arm64: dts: rockchip: Orange Pi 5/5B ethernet, SPI NOR supply and USB-C DP
+Date: Tue,  8 Dec 2026 22:37:57 +0100
+Message-ID: <179676587327.2470885.4121775995722439201.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205-rk3576-recomputer-devkit-v3-0-eafd1788c36c@pardini.net>
-References: <20261205-rk3576-recomputer-devkit-v3-0-eafd1788c36c@pardini.net>
+In-Reply-To: <20261111-opi5-dts-v2-0-821f666418a6@gmail.com>
+References: <20261111-opi5-dts-v2-0-821f666418a6@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,29 +71,30 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sat, 05 Dec 2026 18:44:39 +0100, Ricardo Pardini wrote:
-> The Seeed Studio reComputer RK3576 Dev Kit is a single board computer
-> built around the Rockchip RK3576.
+On Wed, 11 Nov 2026 07:19:48 +0000, Arun Iyengar wrote:
+> Three device tree changes for the Orange Pi 5 and 5B:
 > 
-> The DT follows Seeed's public schematic [1].
-> 
-> The USB-C CC controller is an Awinic AW35615, a FUSB302-compatible part,
-> described as fcs,fusb302 (as in the vendor DT). The port is source only.
-> The USB-C port uses the same graph as the RK3576 EVB1: usbdp_phy with
-> mode-switch/orientation-switch, DP0 on VP1. DP alt mode was tested with
-> an Apple USB-C to HDMI adapter in both orientations, including hot
-> flips, with USB 3.0 on the adapter at the same time, and together with
-> HDMI. That needs Sebastian's pending dwc3 glue [2], usbdp part3 [3] and
-> dw-dp [4] series.
+> 1. The YT8531C PHY on gmac1 is described as "rgmii-rxid" with a MAC TX
+>    delay copied from the vendor kernel; the PCB adds no delay, so the
+>    correct description is "rgmii-id" (as the Orange Pi CM5 already
+>    uses), with both delays in the PHY.
+> 2. The SPI NOR flash gets its real 1.8 V supply instead of a dummy
+>    regulator.
+> 3. The USB-C port gets DP Alt Mode: the FUSB302 connector advertises
+>    the DisplayPort alternate mode and the graph links the connector,
+>    the USBDP PHY and the DP0 controller. It uses only bindings already
+>    in mainline.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] dt-bindings: arm: rockchip: Add Seeed Studio reComputer RK3576 Dev Kit
-      commit: c23ef4026e1d2b27fd275d7d3469cac1d1039df6
-[2/2] arm64: dts: rockchip: Add Seeed Studio reComputer RK3576 Dev Kit
-      commit: 3130811628a9e030116ea98c9802da48f3a0ba19
+[1/3] arm64: dts: rockchip: use rgmii-id for the Orange Pi 5/5B ethernet PHY
+      commit: 1d7fd33c469f5ac4d428e0caf996c596b5da2c05
+[2/3] arm64: dts: rockchip: add the SPI NOR flash supply on Orange Pi 5
+      commit: 31b24143c5fece7097117be7f91cff6deaa47495
+[3/3] arm64: dts: rockchip: Add USB-C DP AltMode for Orange Pi 5/5B
+      commit: a261983746bf90b8be01a18605862b2ecb23ea4f
 
 Best regards,
 -- 
