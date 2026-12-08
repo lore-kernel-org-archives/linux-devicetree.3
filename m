@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716001;
-	b=2lyRYpjReZnTcVSE13CVGxxR5Kzs8yfPUqkA5XbFMTTeTzHFOtLo8XDJtqXIkmJdoXGJ
-	 Zmux9xUkkBjIVnEWTxJzvjy+z1O7A1++zTt2adjlRwg9PHPzxw3Y7d4ye1QScEvZaIo52
-	 vqd8ws9bnrl8P1s7avJLt+YjIRp7agaJ0xGj2WXX2/io/rkfVAk9/myi2Vk5eebCA7Jb2
-	 hCInmuMwJyw9KQa+VEVLDWINzODE6w7NeOnuYk8xoyqXeEloHfpB9snSZhhl2TOz9VM5a
-	 ulW5GHKtdR7XmN40cWnxz+wpQSxWHlecMIu4awoUvS7nMv1er6hC08cIAgXIgJ0EtMA==
+	t=1796716118;
+	b=UA0uBZyLl5lBBfN1m65eO5cDWSq8EGOpNl0Ez7quHajVYvne2fIuM+lFYCgYowV6pu86
+	 P4+HghX9Qh1qjwsr5i8ANLyEIIs4C9JPYNXMTlTfQIxfC7SC8knJw+CpnVHoOYjjSYwH8
+	 sUoansXkfeQLe6QUVChIgCoVOnwET7Fn58oX3IPkzX7sM0ElDSDMAotky04eVDIipR7YW
+	 1NNbTkzBUvYgt/A3nT1lT3h4jFScqvM0QHS9oFIxbxa1IVblVwhwS9h/ED51aeP9bQ/oN
+	 a+4ojMkXFVHygj9PbULdAD6/oikU8JDoIq6m4QoMSvicNZ2oK+F/A8OsnFohl/D3WMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716001;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=b5/yG63yW5f3xn7P4lUFWHG4hMNqVLWUEDm/5KSJB4Q=;
-	b=oQ7z/5/1nIRlbeXQ4INheDM6xmm2qywpA+v8hUfpVukNLaqzzxch2dD+v0quPOSZcVqS
-	 uwmedKMrXP0N02vdqz4o9ezPYQ4E9+7htz4uMd5iany69ck+aXDWXbdfQjtmG3iDhhw+a
-	 Lx5azkDT+sY9PTWiI0vcpHVFG94KxVX02xCqb2bihZyl9eYyOXjJImWT5Ruq+DJZ2a8HH
-	 uJrT18NnVrC5V0KXYQ9EPXjuuWrUEO/FI21TbEXj58a8u7Cg4talBNBjZ2gbLdPu5aYkv
-	 8igaeUHWMjJpH8Y09/en2399BLP6B9I+Tr8B1IlNJejOXaj+c3+b1S7CffW2BdLOY7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716118;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=j/r4mZmyaGfKxWOuc15Jh70R+nFXMJS05IN9NMPYFNw=;
+	b=SSWfrHDiB/0Pn/UpGs6Se1YzvY47BRixLqgcOH7Dbkr9+/3hiYZ0XcLGYR6UvBKSJtuq
+	 FRBwSRKefxi0UHSk19aszS/CZomUWIM0k+hDMRx6XbPUV9L+ZyiN1K1tlNn4ucBEhJ075
+	 lGhy0ZR67WdMYCf0ZS1kigCjGBz1AxSZ/TOdMoy2hSeS+slTLqcgEcXxE+bAmCYS6oFwD
+	 GJpZ+xMmm7ByjW/uqASEE669f8oBkFpUsW8ym7wCgVEvDLoc2YxF5ZWov2YgTonkgKbZS
+	 P0Qaf639tCDm1nYF7yYxP6ZRoQbgEf6EZ96w2m6w2KVrNtoyQPcnoWEZBxmQPNFVtLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8MKS0z8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtTdpwrb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76D2D606A31D;
-	Tue,  8 Dec 2026 07:46:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F62606A686
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 07:48:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8MKS0z8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40BE21F00936;
-	Tue,  8 Dec 2026 07:46:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtTdpwrb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE11E1F00936;
+	Tue,  8 Dec 2026 07:48:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796716001;
-	bh=b5/yG63yW5f3xn7P4lUFWHG4hMNqVLWUEDm/5KSJB4Q=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=l8MKS0z85PBLV0g62P78i33fJZivLxcZXdlD49T9qxrUS/2MmF+CdXNb6VRR0rty5
-	 hlIWJLaSylMM5ZTa+WgVgZeFYACSjW6Gs+qTu6ZkZmkwgF6qfhro34ro46qU1yG7im
-	 CvA4+GUc7I2eqIBZ3n3Zi305XnMY7Ma0+u4e0y0KHx1e4Vi/umV5Xb581nThY/lMiT
-	 NQj9z9LBYrqnhyH5EuzzQFJW3c+8msMc8hnkq9ggtw/WryAczzocBm1QXzONn6yDEg
-	 N+INN0jZajrzvy4Wk5Rvaj+1g6x4XtsugQNqnnWJBCHtI08Kp/a7DRJwPRoNoDbCcz
-	 INaMbBOyGWXWw==
-From: Thomas Gleixner <tglx@kernel.org>
-To: =?utf-8?Q?V=C3=ADtor?= Hugo Silva <vitorhg20080@gmail.com>,
- linux-riscv@lists.infradead.org
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Radu Rendec <radu@rendec.net>
-Subject: Re: [PATCH RFC 04/19] irqchip: Add Espressif ESP32-P4 CLIC support
-In-Reply-To: <20261125233020.1380594-5-vitorhg20080@gmail.com>
-References: <20261125233020.1380594-1-vitorhg20080@gmail.com>
- <20261125233020.1380594-5-vitorhg20080@gmail.com>
-Date: Tue, 08 Dec 2026 08:46:37 +0100
-Message-ID: <874icojjtu.ffs@fw13>
+	s=k20260515; t=1796716118;
+	bh=j/r4mZmyaGfKxWOuc15Jh70R+nFXMJS05IN9NMPYFNw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JtTdpwrbmwGnRruNhOssr+OkfPEk32azmM48Y9ExsH7EQvRWB6Rs3j/UZxiSpKWtK
+	 G/aM+MjxrqUyqLPfHVjm3vzEKZmPi29lVPdY3ShDwLUPHWzanPmKOCRUNQS3vM4x7S
+	 EmnylA5VTCv2/bfLtP70dGtg0646Kj9IlXC6hS7mY3iVdFR8uTUNumm/91KPa9VXTj
+	 0Nbk3cH/rjKtTiSqLh45sgbiMcRpwEAANlnxPfPGbvoO2tWfJW3GwOKBcCnyEvTKay
+	 F1Wc3AIo4nMDoIe680jBhOBV0DhdlkxeVN91kYn2QVnDzQVGoZ8jo+DhrVPIS/c08e
+	 cKou8fDKMq0UQ==
+Message-ID: <sashiko-outbox-255953@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/4] arm64: dts: mstar: add the M7642 SoC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Emfox Zhou" <emfox@debian.org>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208073144.2257688-4-emfox@debian.org>
+References: <20261208073144.2257688-1-emfox@debian.org>
+ <20261208073144.2257688-4-emfox@debian.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,100 +60,128 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 07:48:37 +0000
 
-On Wed, Nov 25 2026 at 23:30, V=C3=ADtor Hugo Silva wrote:
-> Register a hierarchical IRQ domain for the ESP32-P4 CLIC. Handle
-> per-CPU software and timer interrupts and support active-high level
-> triggering on the 32 external interrupt inputs.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] arm64: dts: mstar: Makefile lists missing board DTB, breaking
+  bisect
+- [Low] arm64: mstar: ARCH_MSTAR selects undefined HAVE_ARM_ARCH_TIMER
+  and ARM_GIC
+- [Low] arm64: dts: mstar: uart0 in m7642.dtsi omits status disabled
+- [Low] arm64: dts: mstar: missing GICv2 PPI CPU mask in m7642 timer
+  interrupts
+--
 
-This tells _what_ the patch is doing, which can be seen from the
-code. It should tell something about the chip and potential oddities to
-look for.
+commit 2dd6b29bd918bbd1c44b17624b321ae6602cea99
+Author: Emfox Zhou <emfox@debian.org>
 
-> Tested on the Waveshare ESP32-P4-Module-DEV-KIT hardware.
-> Verified that the CLIC handled local timer interrupts from the
-> CLINT and external interrupts routed through the interrupt matrix.
+arm64: dts: mstar: add the M7642 SoC
 
-We assume that this tested when you submit new code. Nobody cares which
-board you used and what you verified.
+This commit adds platform Kconfig, MAINTAINERS, and initial devicetree
+support for the MStar M7642 (MediaTek MT9652) arm64 SoC.
 
-Also this is mumbling about an interrupt matrix, but I can't find even
-the word matrix anywhere in the code.
+> diff --git a/arch/arm64/Kconfig.platforms b/arch/arm64/Kconfig.platforms
+> index 49dcd7be82cef..65eb05f5702c2 100644
+> --- a/arch/arm64/Kconfig.platforms
+> +++ b/arch/arm64/Kconfig.platforms
+> @@ -308,6 +308,20 @@ config ARCH_MA35
+>  	help
+>  	  This enables support for the ARMv8 based Nuvoton MA35 series SoCs.
+> =20
+> +config ARCH_MSTAR
+> +	bool "MStar TV SoCs"
+> +	select ARM_GIC
+> +	select HAVE_ARM_ARCH_TIMER
 
-> AI assisted with driver development, validation and testing.
+[Severity: Low]
+Does ARCH_MSTAR need select ARM_GIC or select HAVE_ARM_ARCH_TIMER?
 
-Put that below the '---' seperator=20
+HAVE_ARM_ARCH_TIMER is only defined in arch/arm/Kconfig and does not exist =
+on
+arm64, leaving an undefined Kconfig symbol reference.  Top-level config ARM=
+64
+in arch/arm64/Kconfig already selects both ARM_ARCH_TIMER and ARM_GIC, so
+both select lines can be dropped.
 
+[ ... ]
+
+> diff --git a/arch/arm64/boot/dts/mstar/Makefile b/arch/arm64/boot/dts/mst=
+ar/Makefile
+> new file mode 100644
+> index 0000000000000..ecf49c66a45c6
 > --- /dev/null
-> +++ b/drivers/irqchip/irq-esp32p4-clic.c
-> @@ -0,0 +1,178 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Espressif ESP32-P4 Core-Local Interrupt Controller
-> + *
-> + * Author: V=C3=ADtor Hugo Silva <vitorhg20080@gmail.com>
-> + * ESP32-P4 Technical Reference Manual, section 2.9.2 (CLIC)
-> + * https://documentation.espressif.com/esp32-p4_technical_reference_manu=
-al_en.pdf
+> +++ b/arch/arm64/boot/dts/mstar/Makefile
+> @@ -0,0 +1,2 @@
+> +# SPDX-License-Identifier: GPL-2.0
+> +dtb-$(CONFIG_ARCH_MSTAR) +=3D m7642-ffalcon-65s535d-pro.dtb
 
-This link is stale by the time the patches hit mainline.=20
+[Severity: Medium]
+Can this commit build without m7642-ffalcon-65s535d-pro.dts?
 
-> +static struct irq_domain *esp32p4_clic_domain __ro_after_init;
+With subdir-y +=3D mstar in arch/arm64/boot/dts/Makefile, make dtbs and
+make all fail at this commit when CONFIG_ARCH_MSTAR=3Dy or
+CONFIG_OF_ALL_DTBS=3Dy, breaking git bisect.
 
-What's this pointer for? It's assigned in probe() and nothing uses it.
+The missing .dts file is added later in commit "arm64: dts: mstar: add the
+FFALCON 65S535D Pro", so this dtb entry should be moved into that commit.
 
-> +static int esp32p4_clic_domain_alloc(struct irq_domain *domain,
-> +				     unsigned int virq, unsigned int nr_irqs,
-> +				     void *arg)
+> diff --git a/arch/arm64/boot/dts/mstar/m7642.dtsi b/arch/arm64/boot/dts/m=
+star/m7642.dtsi
+> new file mode 100644
+> index 0000000000000..10cf8eb530a06
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/mstar/m7642.dtsi
 
-You have 100 characters. Get rid of the line breaks as far as possible.
+[ ... ]
 
-> +static void esp32p4_clic_handle_irq(struct pt_regs *regs)
-> +{
-> +	unsigned long hwirq =3D regs->cause & ~CAUSE_IRQ_FLAG;
+> +	gic: interrupt-controller@16001000 {
+> +		compatible =3D "arm,gic-400";
+> +		reg =3D <0x0 0x16001000 0x0 0x1000>,	/* GICD */
+> +		      <0x0 0x16002000 0x0 0x2000>;	/* GICC */
+> +		interrupt-controller;
+> +		#interrupt-cells =3D <3>;
+> +	};
 > +
-> +	if (generic_handle_domain_irq(esp32p4_clic_domain, hwirq))
-> +		pr_warn_ratelimited("ESP32-P4 CLIC: unhandled IRQ %lu\n", hwirq);
+> +	timer {
+> +		compatible =3D "arm,armv8-timer";
+> +		clock-frequency =3D <12000000>;
+> +		interrupts =3D <GIC_PPI 13 IRQ_TYPE_LEVEL_LOW>,
+> +			     <GIC_PPI 14 IRQ_TYPE_LEVEL_LOW>,
+> +			     <GIC_PPI 11 IRQ_TYPE_LEVEL_LOW>,
+> +			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW>;
+> +	};
 
-The interrupt is not handled because it is not mapped. So the pr_warn()
-is fine, but shouldn't you mask it as it might come back forever if unmaske=
-d.
+[Severity: Low]
+Should these timer PPI specifiers include GIC_CPU_MASK_SIMPLE(4)?
 
-> +static int __init esp32p4_clic_init(struct device_node *node,
-> +				    struct device_node *parent)
-> +{
-> +	struct irq_domain *domain;
-> +	void __iomem *base;
-> +	unsigned int hwirq;
-> +	int ret;
-> +
-> +	base =3D of_iomap(node, 0);
-> +	if (!base)
-> +		return -ENOMEM;
-> +
-> +	domain =3D irq_domain_create_hierarchy(NULL, 0, CLIC_NR_IRQS,
-> +					     of_fwnode_handle(node),
-> +					     &esp32p4_clic_domain_ops, base);
-> +	if (!domain) {
-> +		ret =3D -ENOMEM;
-> +		goto err_unmap;
-> +	}
-> +
-> +	ret =3D set_handle_irq(esp32p4_clic_handle_irq);
-> +	if (ret)
-> +		goto err_remove_domain;
-> +
-> +	esp32p4_clic_init_irq(base, IRQ_M_SOFT);
-> +	esp32p4_clic_init_irq(base, IRQ_M_TIMER);
-> +	for (hwirq =3D CLIC_FIRST_EXT_IRQ; hwirq < CLIC_NR_IRQS; hwirq++)
+For arm,gic-400, arm,gic.yaml defines bits[15:8] of the third interrupt cell
+as the PPI CPU mask.  Using bare IRQ_TYPE_LEVEL_LOW leaves those bits zero,
+describing the timer PPIs as wired to no CPUs.
 
-  for (unsigned int hwirq ....)
-=20=20
-> +		esp32p4_clic_init_irq(base, hwirq);
-> +
+While Linux ignores bits[15:8] in gic_irq_domain_translate(), non-Linux DT
+consumers that follow the binding can misinterpret the mask.  Using
+(GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW) matches the four Cortex-A73
+cores.
 
-Thanks,
+> +	uart0: serial@1f201300 {
+> +		compatible =3D "ns16550a";
+> +		reg =3D <0x0 0x1f201300 0x0 0x100>;
+> +		clock-frequency =3D <123000000>;
+> +		reg-shift =3D <3>;
+> +		reg-io-width =3D <4>;
+> +		interrupts =3D <GIC_SPI 0 IRQ_TYPE_LEVEL_HIGH>;
+> +	};
 
-        tglx
+[Severity: Low]
+Should uart0 have status =3D "disabled" in m7642.dtsi?
+
+Without it, uart0 is enabled by default for every board including this SoC
+file, so boards that do not route UART0 will still probe it and claim GIC
+SPI 0.  The follow-up commit "arm64: dts: mstar: add the FFALCON 65S535D Pr=
+o"
+already enables &uart0 with status =3D "okay".
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208073144.2257=
+688-1-emfox@debian.org?part=3D3
