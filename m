@@ -1,87 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796770033;
-	b=xd4gZF8L4B85EkjgxmqQ/7P2jsjkifrPpWuxw/NbdMl4w2OK/jtcm0d8zykRulqOg06Q
-	 PoHsT1IDhCCo/lKbWYLzLU5IBbz6yboQdcRtQi4VeOiwLBpNPWApqdP6QkkwtjK+4m+B9
-	 6CMrDF+MFcOqZpCBHgen1lETf6z+2ltfhzkfrPrgn+EH9bBvhYpda8wRI9gyIU3wujsYV
-	 nRZl7yhK/4OE4RVJOtGJ7u/+DCg4THAoEYU8NDHOrpBqL1EPOhIR/TOieG1Cr+qanSK8r
-	 FjjADYqT5RsDOdmCrV75mnBg6SdfsLlWA9pMNCNVgRLCaDn+yLLXs3FlVzUQbZF6WAQ==
+	t=1796770268;
+	b=x6CBqPjn4mFRM1qt3V57do0uCqbHM9Rc3eJDgIGfzQgbWYy6gXYCa20lBLnjz3mayCcq
+	 hBCFsG1mxqulSp6ULCwXeAOpdcGpMzW6OtHpjdDUBOen4Gw6MXc9mJp1vdQfNX8w6rAcB
+	 0tGOrKBBkXbW5vk27TWylGzkFQNlyc9RRlXEuieT8ogwO59GSgZ7QVUACmLEp3RLSFcw4
+	 z4JkPJvGGLS5zvGJ2A6E+NlUeEV6tJ9JMdIuvw2LYtOFRDD+nNqSvV7/ey1uBTQxnTwFe
+	 iFsNV1Gxgtw4h7m6mPpRJpyTs0FOUCO6Qh/DvS9Mk6DuAPk5q+akw9f/xZPF4NJRK5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796770033;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=LYryCcs5TOvbUNuFeGIGFMwFiEKB1dwVNNittKpwnbE=;
-	b=pcLTPUJtfNOtZdDtOxKKAub8O54nIBAIyR4Bpxu8yzF3gnsCeKJWlttZlqiOXlRubqv6
-	 hgkGlLJ26TukwSk4e+ko+qlWaa6VHWqYUKXZCsuVTsGmNZxEbldkzYWt1yfUZrY3l0HJe
-	 Z0o/X69WQm9REicWvuk7Gb34dEk9pSANRXG4Y6+YuSVKx+CoCx7mOhO2hbJtKll7hEjFq
-	 /MzAOqFyGOoh01y/vaEtuz5wuE26OVkmloSh1t5bGa4wnW00QBRIyoJku+r4TEvGfDtNY
-	 7anTYcqMtxy03f9/xAN/U00NswPzHKuvV2WFh0NQUor0SmY/GPj33knnOpzSjjJbVWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796770268;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=UTnlif4eBizgWsWHSJhh8bNHIQEuGyDkkNaflAaij3c=;
+	b=GRzuSVN7Zf7eY28fX/dzT1C4bwH1D9powE5R6WdyEOS8nzlRDGYSfSYN9a2DXl+Fm4s/
+	 hslgreVEQthgOJRmkyPCfl0c0E/9WcQxWA8kV6wyS+bRz8Dgi2bZXZIqPSVgOVvZt6tS6
+	 KbYSIeVcD6hr9VzDjqjWQGRqhur95lURt9Tsn3vfU23AfUsOBMlKscBsu3ibq2WTO/1tP
+	 eNN8Bm4l9t4O4YBWnzDhIxtARgfd8vEKb9cpuutjjbTA86Xb2+FLooOJySculDXK5y0lo
+	 1Np+kUEiscGF42cyksmPnF0WSAO9xT5wnkECw77aBfplnp2NMp/DwJ7h3nUCoQu283w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="SyD6H/6b";
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6SdNW8n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1102D606A32F
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 22:47:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1102D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC46E606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 22:51:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=SyD6H/6b
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b02bf2d335so203001fa.0
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 14:47:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796770031; x=1797374831; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LYryCcs5TOvbUNuFeGIGFMwFiEKB1dwVNNittKpwnbE=;
-        b=SyD6H/6b3M12dkmXR+J4dIy+EdSnC78Ocq+wGshj/PaLjFc3dEpp9TpYeHhUjjs2ro
-         3awoXcqrJggqqOqtcnEfngyo9bN+N+b5yUeysmkE89ltYHPSW+s3uBTxKKtzKKS5WENH
-         XFCXXt7sa2ukPun8AbGMQ5X73NzfFditoVdVIQGkEijTToXrjflzc2/L3nY53CAor4ja
-         VwAOrvE6mUZNBUKno/c50Aoja1vWIFsKaENMKkFjXh80PxHSBd2Yg8tI9iti+02mrLhc
-         9iDnDES9ZbfN5ZRBDQx3lJea5EfuK8tBDKjBnIzE173Q70rp6fV/NNGBFjRQRGPzKHHo
-         igjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796770031; x=1797374831;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LYryCcs5TOvbUNuFeGIGFMwFiEKB1dwVNNittKpwnbE=;
-        b=dhZxsvnP6DlSoNqteQb926n1XLoq7ZRolrcgLIQRVUe6l/RXBk89mtWDuaL5+M/8dr
-         47Ii53Pyl7Z8w2r5QoPMOnWaiHraoD5zYwr3sXp67xPUMH1YOuOMGZPqGQJ7iDzifXgb
-         eQXSxeKRhAq4KIhCRlsRamv79OT1J1HOaP4jh/W16Bw5Rmcso/Hp7FgFl8o6ntNkk5MK
-         MrHajAH4jWl3QWG2DEttTDc5MbjNqB7rHX6chIRhsNAs/+4P61O+ZTRUbbGL+o4QQUC/
-         1lRW2mjTuPIpxGXc03/260kdBcZx0zdkKfDG4CAXG39bbG3iFM49zt9LtVPHlt8+U7Qr
-         2n5Q==
-X-Forwarded-Encrypted: i=1; AL+hErFeeGStTUQfMnrTpTFcZ5FAOjbP/8pFGGF8LaNwYjxdkTnwrhdqGSRWTFz+KAfsuKRV0zR8xRjQYk4f@vger.kernel.org
-X-Gm-Message-State: AB4q+uGitLWn5Zy2n2AtWPL+BiSqaMeRJbqZiZjVHOvnHAeI+ShXufKi
-	KISU+r4M3SXU8RreseyrIcuIeJdH25JWCUYWhw3akn7zddbP2okRKpyRK5llF6zRy0o=
-X-Gm-Gg: AZFdTZcTuQKPoI+7GRJ92aqcQxrqFXCW9YCbIGdfePmwUmCpd9vvPOXvoQwVhdbVHxs
-	sIK+2TZ22KO9S3756e62RIdFuR6GzH42UP1f1cg9CUfkfS2v9rnE/lz92N9iEIjsOMEY/G6/kj/
-	Z9xWmh25kW+1A5Ht3QuLHlx2vE33C8Lby8kom21BiGB+ZQhKBMvtBRfkFZ6qC7RBdbrNVRetbrU
-	UjTn1CRB1Vu1xTXzJ7h16GC0PueMoHGMGBCd3tCxRLDU+Nu7YfqXUiwcC5WSLlH39ysaFn4aQn2
-	i6J/Zi76LOrhDB//Vp5zhFvzY9C8muNxQIObK8s31bzB50CXUp00z4UaQQUQKLl5Jc1R2iO1821
-	UMSRwRX/yrr09fpd/kZ2OBRFNpDkYR9449uhN0yy8roqxVaXl6lo9SkIdnv94eqIJUw9TNeWM1H
-	kqkbh+L/l1xE8fXILDY1VhTih7Vf/9EuQPymZNG1xnI86FmGgT2rofvkJFOmPFDniU6Dj3hwmxX
-	qp7ZYuzsKhlvedwAbKop1Nxu67Ci8TwMrGNHLdhSlUVnwZKIzOunPNBZE4zFUWZ10inZABESqs3
-	ojxy4YLpZgM3H7eo54orq7Z0OU7ai/80AjWAT4nQDqNHwJ2QiClwlV10XjRGF+SIfgAbhO9zohX
-	+xoDA8Q==
-X-Received: by 2002:a05:651c:c08c:10b0:3b0:3c4c:4808 with SMTP id 38308e7fff4ca-3b0447ec69fmr1475181fa.2.1796770031238;
-        Tue, 08 Dec 2026 14:47:11 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b045743736sm952631fa.2.2026.12.08.14.47.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 14:47:10 -0800 (PST)
-Message-ID: <393df700-9db7-4d4c-9c9e-e79948becdb5@linaro.org>
-Date: Wed, 9 Dec 2026 00:47:09 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6SdNW8n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34AE41F0092B;
+	Tue,  8 Dec 2026 22:51:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796770268;
+	bh=UTnlif4eBizgWsWHSJhh8bNHIQEuGyDkkNaflAaij3c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=P6SdNW8nd8Ce8KgsE/hj99XG5TVMKPE/WzOv7+xNk/1c1DcCdG17dFsYtAcAG2ABh
+	 PnNYuq4akHT32Im0Qr9YHZXsagYkGnTX+E0lJrP9t5kglmceQlMgMOGm9yTbnttkaC
+	 xBFvw/zcgWkNG0ntGICgKNvPWgfCU48eu5+ZOosNoyhZPgIaQyCXSgRSX37hdcR8ss
+	 1S5jS6dk6/cgbxA0bAaTsEBM6zs8EnJEeNpf6GqQFwVaBF8SOyV951HoXL6d5SO9d5
+	 rN1OkQYrzSVQVsHimftn6CHNRkMjIphmQa4YL4uIpac3HOT3Zhz+CCxEnyIDZ33HLo
+	 08jopuQf2IZug==
+Message-ID: <sashiko-outbox-257646@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 19/27] media: mali-vpu: implement vb2 buffer queue
+ handling
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261208175752.2626037-20-charvi.mehta@arm.com>
+References: <20261208175752.2626037-1-charvi.mehta@arm.com>
+ <20261208175752.2626037-20-charvi.mehta@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,35 +61,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 06/10] arm64: dts: qcom: hamoa-iot-evk-camera-imx577:
- Add DT overlay
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261208-hamoa_evk-v4-0-dd77cb623734@oss.qualcomm.com>
- <20261208-hamoa_evk-v4-6-dd77cb623734@oss.qualcomm.com>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261208-hamoa_evk-v4-6-dd77cb623734@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 22:51:07 +0000
 
-On 12/8/26 12:23, Wenmeng Liu wrote:
-> Enable IMX577 via CCI0 on Hamoa IoT EVK.
-> 
-> The Hamoa IoT EVK board does not include a camera sensor by default.
-> Add a DT overlay for the optional Arducam 12.3MP IMX577 Mini Camera
-> Module, connected to CSIPHY1 over a 4-lane MIPI CSI-2 D-PHY link,
-> clocked from MCLK1 and powered from the CAM1 3.3V supply.
-> 
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] media: mali-vpu: quadratic VA probe thrash in
+  mali_vpu_buffer_plane_map()
+--
 
-Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+commit 9d843278b44fc73bf9dd401dc01e8459bc5b7b3b
+Author: Rath Sankaralingam <rath.sankaralingam@arm.com>
 
--- 
-Best wishes,
-Vladimir
+media: mali-vpu: implement vb2 buffer queue handling
+
+This commit implements the vb2 buffer init, queue, and cleanup callbacks
+for the Mali VPU driver, mapping buffer planes into the firmware virtual
+address space and deferring submission until the firmware is running.
+
+> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c b/driv=
+ers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
+> index 52491c0721d2c..be5cb438e6713 100644
+> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
+> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
+
+[ ... ]
+
+> @@ -52,3 +143,168 @@ int mali_vpu_vb2_buffer_out_validate(struct vb2_buff=
+er *vb2_buf)
+> =20
+>  	return 0;
+>  }
+> +
+> +static int mali_vpu_buffer_plane_map(struct mali_vpu_buffer *vpu_buf, ma=
+li_vpu_mmu_va begin,
+> +				     mali_vpu_mmu_va end, u32 plane)
+> +{
+> +	while (begin < end) {
+> +		struct mali_vpu_buffer_plane *p =3D &vpu_buf->planes[plane];
+> +		int ret;
+> +
+> +		if (p->pages->capacity > ((end - begin) / MALI_VPU_PAGE_SIZE))
+> +			break;
+> +
+> +		ret =3D mali_vpu_mmu_map_pages(vpu_buf->mmu, begin, p->pages,
+> +					     MALI_VPU_ATTR_SHARED_RW, MALI_VPU_ACCESS_READ_WRITE);
+> +		if (!ret) {
+> +			dev_dbg(vpu_buf->dev,
+> +				"memory map buffer. buf=3D%p, plane=3D%u, va=3D0x%x, size=3D%zu.",
+> +				vpu_buf, plane, p->pages->va,
+> +				mali_vpu_mmu_size_pages(p->pages));
+> +			return 0;
+> +		}
+> +
+> +		if (ret !=3D -EAGAIN)
+> +			return ret;
+> +
+> +		begin +=3D SZ_1M;
+> +	}
+> +
+> +	return -ENOMEM;
+> +}
+> +
+> +int mali_vpu_buffer_map(struct mali_vpu_buffer *vpu_buf, mali_vpu_mmu_va=
+ begin, mali_vpu_mmu_va end)
+> +{
+> +	u32 i;
+> +	int ret;
+> +
+> +	for (i =3D 0; i < vpu_buf->nplanes; i++) {
+> +		struct mali_vpu_buffer_plane *plane =3D &vpu_buf->planes[i];
+> +
+> +		if (plane->pages) {
+> +			ret =3D mali_vpu_buffer_plane_map(vpu_buf, begin, end, i);
+> +			if (ret) {
+> +				mali_vpu_buffer_unmap(vpu_buf);
+> +				return ret;
+> +			}
+> +		}
+> +	}
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can this 1 MiB speculative probe loop cause quadratic PTE and DMA-sync
+thrashing in mali_vpu_mmu_map_pages()?
+
+mali_vpu_buffer_map() restarts from the region base for each plane without
+checking if the VA range is free.  On -EAGAIN, mali_vpu_mmu_map_pages()
+rolls back every 4 KiB page mapped so far (two dma_sync_single_for_device()
+calls per PTE), and the loop advances begin by only 1 MiB.
+
+Because mali_vpu_rpc_mem_alloc() shares the same regions with a 16 MiB
+granule (MALI_VPU_RPC_VA_GRANULE), RPC allocations can leave multi-megabyte
+gaps that larger 4K/8K luma planes cannot fit into, repeating the map and
+rollback cycle at every 1 MiB step.
+
+Since mali_vpu_submit_deferred_bufs() maps deferred buffers under
+sess->lock on the single-threaded vpu_dev->irq_wq, this stalls firmware
+IRQ/RPC handling and session ioctls on non-coherent ARM SoCs.  Tracking
+allocated VA ranges or checking availability first would avoid the thrash.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
+037-1-charvi.mehta@arm.com?part=3D19
