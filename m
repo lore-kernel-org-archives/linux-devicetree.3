@@ -1,83 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796738015;
-	b=FUKGiSSOttUlHM0EQfNjRlTF0YzhRB2W+X8TmMQwrAOoYOzQWciFt/88hBS+vgjToDAh
-	 8TBYK9AC4VOjxIYWexKLBsDHK/EOBuwMK5uvDolhCbUOveAnrMmM2ygzikSzmVv2W8hCh
-	 uo+9UnTXUr10CGjPJo+70w0s4HcpWfED36ttqh1FrXa7+ZOqdwzDOepJaXOEE5vZzWyGC
-	 N/WNzFV2v7oSUncqJ4Jfv2ILA2QjFcW71We7LDfPzXdIuBC+Hn9dBxxVoeXAQSiYBqRxL
-	 6fTGA3QpuLwvmKGIRvgxfsloWHgZe2NewV655vNX/lGG7P0jDy6y6WdHI7zHzzKLNGw==
+	b=E6lk/VLlql17GdNcJbn6HwLVQQDjWJ8oOi1lFkpoHFfyDCdRGnnu6tAaMh+2NxpGsd8K
+	 j0u/ydLJ2QEB0o87t2uPyitMLcDk231jrib7hZLzyuk2rrdymPx9tG9AtIXr1gdU/vPqg
+	 oEiU0x7zpeigzzdYrQtfPPF3Rqtehzb8fP0B0NlD7pC1Yld9QJkTakXntpkcMDFWgBW2P
+	 s9lERrFc8aJIC+NssCMpN0NiJm9MBLLpg7NwXAx3GS/yuwLs8Lc/6BjZ3uJlSF1qytRf7
+	 WpKXYKcmS8aBgn4W12kPL6pVyFy+DVchcxfOJKSmTodnp9XJQOFnHSMdPjWh0K6rJ4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796738015;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Mi6IfmgR+Jy1Ds9PitqH11rbpZckqaR+o7P807DvZb4=;
-	b=4cp2FuZvkXjQu+G/GG5Bag8JlE0AYqAe9CEHsVIUduROn9lD6wbIelvrzhVpbfvUbfTH
-	 HZ0f3136AIdw64ZnzU+Wwz07FWFNfK87PqTy5qJAt2YTglg//UF4mr7OsqtIUZtV6oaRM
-	 cSMif5x+x1HO0efyIRi+MY8BdtpEvAxDNQISU7gnW11w5fjfMF+aP2ZVPEplS4bsMdLs6
-	 9p+ypo2+/+HdJzZLiqMxgxDN2l8IHGp9XJtAy1CdBKYNkr/kOvxDXVmDDAtSVoa5su+6H
-	 nXxT/eMerrDQ7kbHKC5mkdZ0+joVdPZ2D8pjF2jWU0G1HgOmtkHu3rCc8zK0r8f2jzA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IX9gP+J/Qgq/b5/dfGki5zRPkEejnVECK8v48yYCkKk=;
+	b=QC0APeL5JtzM58rLFj5J1kPsX711S765Hc9nK8iiMXtu8Ka5YL2yLd/+W+bFTZtKPK61
+	 YyExGlJF+rL6zRJqVqxQS69ZLl19vqaSmRuZOCwiky8TFVdvPJ/SOGjnjSZtX7mO7JbY9
+	 LjzQwBQ+604pfceGNI5sJYoWM4Ive2lv/Z9cVknsldB2MiR/7Lj3xgGxrf6Wn7+07Qumh
+	 OQcmtDf9Mn2xkRFnVYCNmjgEBh4g9rZYAqV720XP1ftTBhvtqce+C38uUZxQf2yAtMLhu
+	 SPkkReTnn7jw/sssIDXh77Jc9ZLkPotC8/QQxV8P+P964ReFP++Xbkn8vVM4geEP4vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytesatwork.ch;
 	spf=pass smtp.mailfrom=bytesatwork.ch;
-	dkim=pass header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="bV/aVAFb";
+	dkim=pass header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ru8AukLc;
 	arc=none smtp.remote-ip=209.85.128.48
 Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E31606A33A
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 13:53:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18E31606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E129606A689
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 13:53:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E129606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bytesatwork.ch
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytesatwork.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bV/aVAFb
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so35935465e9.0
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 05:53:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ru8AukLc
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso46282125e9.0
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 05:53:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytesatwork-ch.20260707.gappssmtp.com; s=20260707; t=1796738012; x=1797342812; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Mi6IfmgR+Jy1Ds9PitqH11rbpZckqaR+o7P807DvZb4=;
-        b=bV/aVAFbt13ByZ9Zlfww2ZAujZMtmPX9K09DyOgSHKHZFkD+VCHJ1+UXv1pl5YN+7o
-         hS+T2dZHLsUka5JdIWUDiecB32kkGxu+baFkMTMqZO9ASc7ARgNOgkBpkkamjeWRuCPA
-         2uQvoZVyI0xkSrrWx7+c/MinZmxbOLHiBHD8r/AaybR6v3URFfoxjRV/tB/uDqDf5a9c
-         6hCzByZMaw0ccLj4PpZ78mqYTno5LGl8mFyXzJULJ2zuf8Aan7dUNAWuh2RaA5i324zf
-         sHt56D0jxG9AH1/7rU2v4fZoePT9XE2MDOJ4E+t4lM+Xy0v03fX5uAGYAtx5L+YawL+A
-         QfUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796738012; x=1797342812;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bytesatwork-ch.20260707.gappssmtp.com; s=20260707; t=1796738014; x=1797342814; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Mi6IfmgR+Jy1Ds9PitqH11rbpZckqaR+o7P807DvZb4=;
-        b=1nm4r4kXBBuOjSZ6ktswXwAm7AiWZD0YTP4Xi/Di0T0QE3dIPTdIEUT2mEDvrqBvO0
-         zF+gZvckoNJUVGSA6IRMzIMSVsBaQqncyNaMg+vUWopeaNgwSIUrgbzZ8Knfs5KlaNrt
-         uYg2Z+gBNH+fNTdiXcqwNBEi9X0nNfKSeBzaKQ5L6kL+KJHn0/3lScCv0STFkUl+77xv
-         yMU8FPzX+ipso5YKWpsapYvRHboWgCTmkTtX5KyQxrBtWdcd0LweSMVGs/6ESJHacwMd
-         WG+Y+cQvE+VkIuhjzFznG39YGiLQC/h/wc2t8kcO/Thijcy95fiGHDr4STZ4nJVAB4Lp
-         c6RQ==
-X-Forwarded-Encrypted: i=1; AL+hErFsB7xRdFYrmzr41q/Oj5kXIkjWzAe1qnTYwQi0l4iQSGnBf/fvewzEhVJe4CiJoAmT33S1zxSb22HW@vger.kernel.org
-X-Gm-Message-State: APuU4Z+AFxza8FrJMbdFcAbZvR5vTNicyBoTA9/0fM/ENoQBiEVBFu6y
-	yGxJ+opR5tT0XT8cy+wCAiSM/DK7JaPfiGJtLfRFHdDLRSeEqMD0NRWl8fqELwVJtc0=
-X-Gm-Gg: AZFdTZdgKMxql5iJequgDiLzdMMl/fRuH4uy7pYEY7wY2ohJz/upgxMiht1Rposc6+X
-	KUwxpM5f6I7HnhBYuXuBKwp4MdbaNUS5pcoymR34/2gGV/YPybPpjFolAH2xwI6JwqAXij4Ix2J
-	NUJ7QCq4O7D3tqOvcgm3sFSIQeT/HWHb/qBxpGxCq/puZdgtt66bZlWqguSe/nMSmYU54m4myna
-	XEzDS98jpd/E6gW9jpkFHfoYqYj2wmTItV1SSwzrY+xONsmLa3NqRmtwwhlk9yUVW1F9D8GDrxR
-	n2JElPkvytIGClXc0AeM5bcG4cYFzb6lsBc5Dqe4b6prnORe64kOFve05cOrs/ccIH+GwTimv5A
-	JAnqYYH+tTOtJBWOOhK9y/Q9paTspsDBItHKw7ucRQMqYIfoNstFxEwaHziCAY1Um3E45JHGbds
-	3Bx8BhBtSJh2AsfJ8HHbzHLAmoTH/MlQD46LttsbLydH5Q5QViCEXE+V+9qzpvA1LAWUsbtDANf
-	QiVmJfVMbsibWONuY+5fMAicWxRo69DDhEB0cZd1TJ9Cpx6jdIrYD4P+dpwaVzmoPWTxtJmUDks
-	Hxhr5HgeM2yZzfZ6oEaZPLlRkx7EN3ahPsIe4Cwcc3BIU0mFTgBZWKJ1fMQ4L0Kv4uVux2ZW3zJ
-	RfzcOKYlErw==
-X-Received: by 2002:a05:600c:c8c:b0:4bb:e7e2:ad1b with SMTP id 5b1f17b1804b1-4bbeb8bda06mr292685155e9.6.1796738012574;
-        Tue, 08 Dec 2026 05:53:32 -0800 (PST)
+        bh=IX9gP+J/Qgq/b5/dfGki5zRPkEejnVECK8v48yYCkKk=;
+        b=ru8AukLcfMqtSj486Bk15PQaOV0KBkRZioH0c4G9yKytvIi5QRPBKyCnQRD6NFmv0h
+         G4V1uzHg8ZdS+iMRgrFBCGFFw0T0WKhD3n/tdzOQxFl5ujtLKlrDz5cihBbRkkrDd3ec
+         PnnvWoUQl5tFhs2QFWfWtP9P1TaWUQ/qWC+ilztMXyLxW3pMYX5Sh4NFilBMoy60neFf
+         JZyXZdzM1Rhie3P/825HsJf7x1HmC6JJnMeYYCK/MvLerz1RlpnPFJzMntkqwySt1TEg
+         NKT2bdkQA8cVBWALyPZsZPT+1l0OZNQitUBfZgVpaxnIGrGzp6A05YdlTgVjOvDyrWl3
+         Ra6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796738014; x=1797342814;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IX9gP+J/Qgq/b5/dfGki5zRPkEejnVECK8v48yYCkKk=;
+        b=iTw9+QatQMfxjLMjNX6WIhWuAZn0KFdBYfaAEPww2K3FaPigc4vcxtGjtQWxTXKFFq
+         QZ6dGobOp3b9JY609d4fVEUI1PcNFWRW0ovHhELYNmB0D3UdU9hq99Rj3S1Sz327DFbr
+         buQWP9qmr2QkI5bMw9cuM6QUC34UCzUOugbXdunXjMCaG+3A4FJUY/It8A5cU2DHYqoR
+         wZJ4bpaUAFXeZv1o2xCQj4RYA2OVVEjbs2e9APSmqfS+F9N7i61zxdOZbY4qXRtDMd05
+         0FwTlhDYUQG7txx+e1HgpXSHwllwoPwYiwQQyM1a8dxZGQw/dyOgm9Bw9/83Fq7XyRob
+         t8oA==
+X-Forwarded-Encrypted: i=1; AL+hErHYGMOV7HKKvRGkWoCE9wCC58nKVCeResh2U0MVjy+lv3/YuHnz84L9Jiqq/ruuxW2EwjKbIo+gqH8h@vger.kernel.org
+X-Gm-Message-State: APuU4Z//5Jv2/ZALIAkctSttZ/eO75XK4lND4BdlEzLvz9IQi92HCsLi
+	L/+k+fPdtXw1V4uN+uLPz16sbbCg0BjAKn0Fy7EqhnDtPvmICR6F/CXQDcqwOlEh1Xg=
+X-Gm-Gg: AZFdTZd3WjGnCqqWxmfQvuC7TLIiKvDx4XPvx5GvAvVjSJJ4VJf2FkE0mlEu4kyWOCB
+	DLQwhCBorNTmaFzacgprej001oQyggTAC6A9eVYOxO0foc/ls4z0F+Tc0NUUI7Z5dbnbAOfXtd6
+	WgfzsBt16zxPVnip03lYSE55yGD3BUGALtAtwYX6Mk+4WFzthwZCPXbg7eFACh4c9nBi5cGKWTA
+	QsEkh65vew0OeyArr+ung7clddYLhs2jaDs/DUjjtwTC7xXjQQfakdkEMxbuqd7oGOtdtt5LInC
+	afnjQfRN9M+Sp2FBltgyjpy+eXXoxVxYX/vKEaZrC0uQGOdqaJGJdtnIGXOJz14rAgQrAQuroJA
+	d7qUEsZiFwTnmjbRcHw7qLcD0hTT3UZz7wK3QwEbV+VC9OiwW2YrrNLRMWUvvrCM47NS96qjhaL
+	m/b2YirxwbMUMxB8pH2MqvkO8x5qsIvoyjQ/vtjLnviJqg214qiRrsGN0rSE1ysAOYlg1Ms1JmG
+	vVc4jbWbF/PO6LAuV+wjXfl20842dfW6HATE/ILxvj+NmoQulfyF4MgAb9XhZwJ3n9t8OqqzaZh
+	S/dX2ERd3XBheu483tbdTaXqTB+UEVXwD9BBkVrheNRWJIdFX7lwnk18ZBM2Px5EBgMyndx0Eaq
+	uoGlU8fVxfw==
+X-Received: by 2002:a05:600c:4505:b0:4a6:eca1:7d5c with SMTP id 5b1f17b1804b1-4bbeb8d54b0mr298537365e9.32.1796738014027;
+        Tue, 08 Dec 2026 05:53:34 -0800 (PST)
 Received: from frobdeb.bytesatwork.ch (162.40.150.83.ftth.as8758.net. [83.150.40.162])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c3b1easm82158535e9.10.2026.12.08.05.53.31
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c3b1easm82158535e9.10.2026.12.08.05.53.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:53:32 -0800 (PST)
+        Tue, 08 Dec 2026 05:53:33 -0800 (PST)
 From: Frank Obergfell <frank.obergfell@bytesatwork.ch>
 To: Vignesh Raghavendra <vigneshr@ti.com>,
 	Nishanth Menon <nm@ti.com>,
@@ -89,10 +90,12 @@ Cc: linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Alexander Forsch <alexander.forsch@bytesatwork.ch>,
 	Frank Obergfell <frank.obergfell@bytesatwork.ch>
-Subject: [PATCH v3 0/2] arm64: dts: ti: Add support for bytesatwork byteENGINE AM625
-Date: Tue,  8 Dec 2026 14:53:05 +0100
-Message-ID: <20261208135307.595603-1-frank.obergfell@bytesatwork.ch>
+Subject: [PATCH v3 1/2] dt-bindings: arm: ti: Add byteENGINE K3-am625
+Date: Tue,  8 Dec 2026 14:53:06 +0100
+Message-ID: <20261208135307.595603-2-frank.obergfell@bytesatwork.ch>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261208135307.595603-1-frank.obergfell@bytesatwork.ch>
+References: <20261208135307.595603-1-frank.obergfell@bytesatwork.ch>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,58 +107,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds Device Tree bindings and board support for the
-bytesatwork byteENGINE AM625 System-on-Module (SoM) and the
-byteDEVKIT carrier board.
+Document the vendor prefix for bytesatwork AG and add the compatible
+strings for the byteENGINE-am625 System on Module (SoM) on the
+byteDEVKIT-am625 carrier board.
 
-The byteENGINE AM625 SoM is based on the TI AM6254 SoC and features
-LPDDR4 RAM, eMMC, SPI NOR flash, and RGMII Ethernet PHYs. The
-byteDEVKIT carrier board exposes interfaces such as Ethernet, USB,
-CAN, UART, I2C, and an OLDI/LVDS display interface.
+Signed-off-by: Frank Obergfell <frank.obergfell@bytesatwork.ch>
+---
+ Documentation/devicetree/bindings/arm/ti/k3.yaml       | 7 +++++++
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 2 files changed, 9 insertions(+)
 
-Note: The display node references the "youritech,et050wv05" panel
-compatible, whose binding patch has already been acked by Conor Dooley
-and is queued via drm-misc.
-
-Changes in v3:
-- Addressed Sashiko AI review comments:
-  - Added interrupt-parent and interrupts properties to goodix
-    touchscreen@5d to avoid polling fallback.
-  - Added no-map property to lpm_ctx_ddr reserved-memory region.
-  - Renamed R5F reserved-memory nodes to generic memory@<addr> names.
-  - Removed disable-wp property from non-removable eMMC sdhci0 node.
-
-Changes in v2:
-- Addressed Sashiko AI review comments:
-  - Replaced conflicting extcon/usb-role-switch setup on usb0 with a
-    gpio-usb-b-connector node.
-  - Switched OLDI configuration to single-link (removed unused oldi1
-    and secondary graph endpoints).
-  - Kept PMIC ldo1_reg (VDDSHV_SD_IO_PMIC) enabled with
-    regulator-always-on.
-  - Switched CPSW ports to phy-mode = "rgmii-id", replaced deprecated
-    ti,fifo-depth with tx-fifo-depth/rx-fifo-depth, and moved MDIO
-    pinctrl to cpsw3g_mdio.
-  - Set MMC0_CLK and MMC1_CLK pinmux to PIN_OUTPUT.
-  - Added EXTINTn pinctrl for tps65219 PMIC, moved backlight pinctrl to
-    lcd_bl, and moved touchscreen pinctrl to touchscreen@5d.
-  - Switched remoteproc/mailbox setup to k3-am62-ti-ipc-firmware.dtsi.
-  - Renamed main-supply to regulator-vsys, removed status property from
-    dss_ports, and dropped custom/unused aliases.
-
-Frank Obergfell (2):
-  dt-bindings: arm: ti: Add byteENGINE K3-am625
-  arm64: dts: ti: Add support for K3-am625 byteENGINE on byteDEVKIT
-
- .../devicetree/bindings/arm/ti/k3.yaml        |   7 +
- .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
- arch/arm64/boot/dts/ti/Makefile               |   1 +
- .../arm64/boot/dts/ti/k3-am625-bytedevkit.dts | 329 ++++++++++++++++++
- .../boot/dts/ti/k3-am625-byteengine.dtsi      | 290 +++++++++++++++
- 5 files changed, 629 insertions(+)
- create mode 100644 arch/arm64/boot/dts/ti/k3-am625-bytedevkit.dts
- create mode 100644 arch/arm64/boot/dts/ti/k3-am625-byteengine.dtsi
-
+diff --git a/Documentation/devicetree/bindings/arm/ti/k3.yaml b/Documentation/devicetree/bindings/arm/ti/k3.yaml
+index 9a0d62234058..1ad83660225e 100644
+--- a/Documentation/devicetree/bindings/arm/ti/k3.yaml
++++ b/Documentation/devicetree/bindings/arm/ti/k3.yaml
+@@ -50,6 +50,13 @@ properties:
+               - ti,am62p5-sk
+           - const: ti,am62p5
+ 
++      - description: K3 boards with bytesatwork byteENGINE and byteDEVKIT
++        items:
++          - enum:
++              - bytesatwork,bytedevkit-am625
++          - const: bytesatwork,byteengine-am625
++          - const: ti,am625
++
+       - description: K3 AM625 SoC PHYTEC phyBOARD-Lyra
+         items:
+           - const: phytec,am625-phyboard-lyra-rdk
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06f93f1..b88083c1b0ad 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -285,6 +285,8 @@ patternProperties:
+     description: B&R Industrial Automation GmbH
+   "^bytedance,.*":
+     description: ByteDance Ltd.
++  "^bytesatwork,.*":
++    description: bytesatwork AG
+   "^calamp,.*":
+     description: CalAmp Corp.
+   "^calao,.*":
 -- 
 2.47.3
 
