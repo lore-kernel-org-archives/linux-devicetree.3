@@ -1,54 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796771633;
-	b=Cmt+UtCggUDIVINu7b8c2ohJURMq0OnZUXiIeYItwz2KAtP/HmvQSwpM9fkbnN2tO/8z
-	 +q0H3wc8zPCHT9Y7EMiPh+JVcWj4/fAGeozz3ra+PeTgKNWZuz15SpSFuwsT0iUK1pmr3
-	 0ONOD1yfoJDmoDtzELN+Ep8wkg7tAt3n9lX1Yxc5ONCIf7Ks0/c7bMn55T075af6YojPK
-	 6SRloJsOZtjX0P1CT634ZqwvBxT6Jdnmkn8jTm5Qb6Q47GnFvselGy0n89ZtrsBY8nyYU
-	 EJZp4SWQwYn/0xA4s40TZwpXy/gxZgOUZ0xtN5IU5S5LH2Dft9VAI5BzDGJIINRcDZg==
+	t=1796771764;
+	b=TxvO4PEz3mfZJYcf0x3SRqljtPfullstqtplS0KDC4TXwnI+WaqtDYPNpXu+s0aGElcC
+	 je68dqO0QICQ4mZVvRsjbqeHuYxCUaW5+cdksRwSpaPV8496NcBnxQl6LIlAW026GXRFw
+	 MeIGsS3UdOT95Zj5tK8v5SLYinaoC+XbXJ8pcn5USGfZIJdOj32pGjunZpNekt/6vjpcv
+	 uxVl5ODCpkDPgAQPPpx5sgDy5yrrgpPqrhZs7L0CTQrVJE1zEtFcdKNfEyIBAALYfHsVU
+	 tcw5aNufkr+cb8GcGLidW9AE+KWO/0zeRGb80fAT1wo3iJfDkw6rjohP4/BX0ltj72w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771633;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ggdgUn4RnsXq75xP8dqRJFXNr3Hor6vd5jmSjXU375c=;
-	b=40OI8HuUBIMnuZ6kxKTy7jO56DsibNME8BVFCVF8nqgQX/WuEFhTrriXRR9aozerjxSt
-	 M5hKlginUND71Leq7iAoE/yZHZvj84EYFKCQkaamLJeZFhXaf7dUrVLkcOCt9k4OR26MF
-	 pCT/kbSTSrOQWjIwvPex+gPBCmk55f87RmxBQR/Nqunkwt8de9DfgvmbpqpQZIHewtOxJ
-	 MQtHEG4G0JpS9u6cTsiVSZ0kHUmFZAMEX8XMjEE3fj/YrTftPdv0k01YcY6AhA0KV1DbM
-	 aCDR7U08CWbqonRdr+8o7ZyHnVjoGaMkfRGGlnSzEnZvOBS+7rZ95iY8+Jg82FgwRfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771764;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=B4/M5o5aiKZ2A+JUUwD40reUsqocl+zKuNspSiDfbmM=;
+	b=fFpfmkMzOd10tkbLWmCg2QfVziX5ortvrkwBlqcTfBi9k7Iy3c69BJao4jY+qdRIXsOU
+	 SYAg6sDm5vG85RuF1NkxXdxoOOqg284kr1mJpCa11w7bF15CUWYsRyDYpT2obUsiyUOWh
+	 2unPc6JXqgBQhk9hfxgL3/ls8v46Ga8oerZ5NxMRi2PpsJ5MRMYhBNRG623WfycbibnzT
+	 Ww9mdN0SlbipzeyxEUFvJwhu9gzysNMJKPG7RJMK76l1kALYBUksAD6ZZMPupye4JQoEF
+	 6cKizf2u6GjXx/5EkYjgVgx4bFaw0e1gW7itPG9g4sra/SKJmciWk/GgXhsE2B/hmyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=minlexx.ru;
-	spf=none smtp.mailfrom=minlexx.ru;
-	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=yFavfwb0;
-	arc=none smtp.remote-ip=31.31.198.150
-Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KGPGZh9x;
+	arc=none smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E877606A31D;
-	Tue,  8 Dec 2026 23:13:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E877606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6FA5606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 23:16:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6FA5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=yFavfwb0
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
-	s=dkim; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:
-	Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=ggdgUn4RnsXq75xP8dqRJFXNr3Hor6vd5jmSjXU375c=; b=yFavfwb0JzmSygvNAkUeP+zIcl
-	GBpBT6Q1WF8OMBcRt5spJcTSLNYYKvjWMP/4qucWYwhlNlYD1KXsUxRkEV+oieuqb/V4nhFZ1fpWs
-	Jh5DfEPO+SyIdJD/agWeRsiqqoi9npy6bPol/b81l5M+Nhe83Q6hP88118vP7uB56Txc=;
-Received: 
-	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(envelope-from <alexeymin@minlexx.ru>)
-	id 1xb4NV-000000002x2-1afV;
-	Wed, 09 Dec 2026 02:13:46 +0300
-Message-ID: <ad95ce60-b06d-4e2d-8bf8-e1ce173a20ba@minlexx.ru>
-Date: Wed, 9 Dec 2026 02:13:43 +0300
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KGPGZh9x
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3aff61583c8so291411fa.2
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 15:16:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796771762; x=1797376562; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=B4/M5o5aiKZ2A+JUUwD40reUsqocl+zKuNspSiDfbmM=;
+        b=KGPGZh9x3h1cnQp/B+/w6vfXUcZu1b5yfCEHsp/keifM4XxBKlqdgoJYmUdL3IWSRu
+         CCXRsEbfsP8utURdA1+Yj40L9FtLpUcxMX2iht+Qo2rZ2kgZznaGAUOkNlAiwrzAOcAi
+         ARWAy1OnbWAXC7rmtl3qPlgaa7eTvDwzMMO30o2BHx3lWj3l1Gpb4HFGmksUaiwPSElJ
+         3iPbRiL/IXX5JHhD38/vIAHuIhvQoplouhKwBj1dBkQtRnvvVBsjmXqFlumJQAxiHkoe
+         In89PsQbvVGatX2CLh4QH4emCSGBamOT/WSzhNBrwT9uBNdWuH7gW73hvQGlhbTVMTBT
+         PBcw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796771762; x=1797376562;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=B4/M5o5aiKZ2A+JUUwD40reUsqocl+zKuNspSiDfbmM=;
+        b=Yec8POtD1RQAZqPHVwS3nHAkTtSuJ08VVGhL+YF6mAJMIyQ4i56UzmUGfxFZ2sMWTs
+         H6GiRqySyJWta+5Vc34Ve87iyBA8AM5nD4kBY3KJTXkFLeGDaxGm+k41k4jsDMctgoq8
+         kqCSql+dgSBk59WIyoKq9nd/z7TUSnrqb/EbnDzw+5nHzA5jjhK9BaZGOnZPmAs/2CTU
+         QjlqOTqhD5cs0DqscS8DNRTOMWZQgNsWj4R586g06yPu1tU3nSsIWtgOmEX2VkfvGAsd
+         lNfkDyub1p2o+5hTgApfCoYqQAdy1ocDf6xKNEghj+uZVixgQAso29amTsYsAWYoCbi7
+         lksA==
+X-Forwarded-Encrypted: i=1; AL+hErGud6P9vIn6GC2SbQac8EtI0tGODzvrTkmNM5t+uCz6DORhsSyqhqWCISo7JGNDIIdct7NIoTHbkKfd@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmMpdQ+mtIilxvA/31jC+0tu7YgVeAoGStbcrxDJPcO3LUyFH6
+	qqF2HdR5PAVEqTDp5zFB8hYjCOc0B8nuCGoZV/UZAqMiNMG5BmjHHMHeY5Qm88Hx11c=
+X-Gm-Gg: AZFdTZdul0o4VrD5WuYd6yF92HcrtWUZZFGdzU7I3cbnJSWOFwqvw8IF3r1IkGqT0Wf
+	Z+4RgtBZEK91Q0XhgiN3UyD2KLKgSseP4snrxCbQH3epyu0U/VNfuRzd6jhiTEpeE7R1F4+RG/s
+	RR0yGhPfsAwUWiPY2LGUEk5Zz7htU8jYPDjzC9S9xe0O8FpqTwKE4M1Zq3tRnW/PwGAHoiCbJk+
+	QfTuTjYO906GsgKxjd9UK0B3MKTUtVhY2ptVKmSszeCEmMERe0iB4MM1xj+Sb0jhJyIk8aXlDiS
+	LzrUHobY05Mc162hDJP0Vj7QQhNqWPp52HGmosgfNaNfjFZRORRHoYdMB4wyPl49GlqPcgAFOjM
+	8hx6Qg/69jHLZ3UzzPwhtoWjptgqyO9uV9D1+gJaMxqG/AjsZ7D0jPUX74XMw6veHC2YdFmf83F
+	RWo3X6RKap8z0o6JeMWTYEUH8QaXqXfWff3hV8FvVy3qaP6AwIir7hvWon0vfHM3daPAbRFc2Rh
+	nvhDi4o8BfmYiXVT+KGDfewom9jvRR1FR81VsJm/lor2SM42wlIdCelyh9v3zQL3JSprsLoq2TP
+	M7+ewzEgeTxthqHKrdN8VahiJWvtbno78N+JALI0vGPY0CX8vft8k1x2D3lGwQ6Rms6X7GfDXId
+	3sGJQWQ==
+X-Received: by 2002:a05:6512:b9b:b0:5c1:7a17:6f69 with SMTP id 2adb3069b0e04-5c3b4bec044mr251136e87.6.1796771762029;
+        Tue, 08 Dec 2026 15:16:02 -0800 (PST)
+Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b45964c3sm204140e87.29.2026.12.08.15.16.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 15:16:01 -0800 (PST)
+Message-ID: <063dcfe3-3dd6-427c-8754-78c7aece3e8a@linaro.org>
+Date: Wed, 9 Dec 2026 01:16:01 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,108 +92,188 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] remoteproc: qcom: pas: Vote the SDM660 ADSP's power
- domain while it boots
-To: fabricioakio@gmail.com, Bjorn Andersson <andersson@kernel.org>,
- Mathieu Poirier <mathieu.poirier@linaro.org>,
+Subject: Re: [PATCH v4 07/10] arm64: dts: qcom: purwa: Add camss node
+To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Dmitry Baryshkov <lumag@kernel.org>, Martin Botka <martin.botka1@gmail.com>
-References: <20261125-sdm660-adsp-proxy-rail-v1-0-b91784c69623@gmail.com>
- <20261125-sdm660-adsp-proxy-rail-v1-1-b91784c69623@gmail.com>
-Content-Language: en-US
-From: Alexey Minnekhanov <alexeymin@minlexx.ru>
-In-Reply-To: <20261125-sdm660-adsp-proxy-rail-v1-1-b91784c69623@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261208-hamoa_evk-v4-0-dd77cb623734@oss.qualcomm.com>
+ <20261208-hamoa_evk-v4-7-dd77cb623734@oss.qualcomm.com>
+From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+In-Reply-To: <20261208-hamoa_evk-v4-7-dd77cb623734@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 26.11.2026 05:20, Fabricio Akio via B4 Relay wrote:
-> From: Fabricio Akio <fabricioakio@gmail.com>
+On 12/8/26 12:23, Wenmeng Liu wrote:
+> Add node for the X1P42100 camera subsystem.
 > 
-> The SDM660 ADSP uses adsp_resource_init, which names no proxy power
-> domain, so the driver votes no rail for the DSP while it boots. On an
-> SDM630 phone the first start after boot succeeds without one; after a
-> stop, every later start times out waiting for the DSP.
+> The X1P42100 CAMSS is a cut-down variant of the X1E80100 (Hamoa)
+> CAMSS. Compared to X1E80100 it has:
+> - 2 x CSIPHY (CSIPHY0 and CSIPHY4) instead of 4
+
+CSIPHYs 0-5 clocks are found in the camcc-x1p42100.c driver,
+please confirm that there is just two CSIPHYs on the Purwa SoC.
+
+However X1E80100 CAMCC also provides 6 CSIPHY clocks...
+
+> - 1 x IFE instead of 2
 > 
-> Use msm8996_adsp_resource, which differs only in voting the "cx" power
-> domain until the DSP signals handover.
-> 
-> Fixes: a0a77028c85a ("remoteproc: q6v5_pas: Add sdm660 ADSP PIL compatible")
-> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
 > ---
->   drivers/remoteproc/qcom_q6v5_pas.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
+>   arch/arm64/boot/dts/qcom/purwa.dtsi | 103 ++++++++++++++++++++++++++++++++++++
+>   1 file changed, 103 insertions(+)
 > 
-> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
-> index ff2483529d73..d5b03a433a6d 100644
-> --- a/drivers/remoteproc/qcom_q6v5_pas.c
-> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
-> @@ -2050,7 +2050,7 @@ static const struct of_device_id qcom_pas_of_match[] = {
->   	{ .compatible = "qcom,sc8280xp-adsp-pas", .data = &sm8250_adsp_resource },
->   	{ .compatible = "qcom,sc8280xp-nsp0-pas", .data = &sc8280xp_nsp0_resource },
->   	{ .compatible = "qcom,sc8280xp-nsp1-pas", .data = &sc8280xp_nsp1_resource },
-> -	{ .compatible = "qcom,sdm660-adsp-pas", .data = &adsp_resource_init },
-> +	{ .compatible = "qcom,sdm660-adsp-pas", .data = &msm8996_adsp_resource },
->   	{ .compatible = "qcom,sdm660-cdsp-pas", .data = &cdsp_resource_init },
->   	{ .compatible = "qcom,sdm670-adsp-pas", .data = &sdm670_adsp_resource_init },
->   	{ .compatible = "qcom,sdm845-adsp-pas", .data = &sdm845_adsp_resource_init },
+> diff --git a/arch/arm64/boot/dts/qcom/purwa.dtsi b/arch/arm64/boot/dts/qcom/purwa.dtsi
+> index 4348dd3d1dc5909ed16fc8963c2ecdf90f9f05a3..1f37512cef5cef0b1dd94350a42a11481e40cc89 100644
+> --- a/arch/arm64/boot/dts/qcom/purwa.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/purwa.dtsi
+> @@ -9,6 +9,9 @@
+>   #include <dt-bindings/clock/qcom,x1p42100-videocc.h>
+>   
+>   /delete-node/ &bwmon_cluster0;
+> +/delete-node/ &camss_csiphy1_in_port;
+> +/delete-node/ &camss_csiphy2_in_port;
+> +/delete-node/ &camss_csiphy4_in_port;
+>   /delete-node/ &cluster_pd2;
+>   /delete-node/ &cpu_map_cluster2;
+>   /delete-node/ &cpu8;
+> @@ -19,6 +22,8 @@
+>   /delete-node/ &cpu_pd9;
+>   /delete-node/ &cpu_pd10;
+>   /delete-node/ &cpu_pd11;
+> +/delete-node/ &csiphy1;
+> +/delete-node/ &csiphy2;
+>   /delete-node/ &gpu_opp_table;
+>   /delete-node/ &gpu_speed_bin;
+>   /delete-node/ &iris_opp_table;
+> @@ -39,6 +44,104 @@
+>   /delete-node/ &thermal_gpuss_6;
+>   /delete-node/ &thermal_gpuss_7;
+>   
+> +&camss {
+
+There is no good reason to keep the Hamoa CAMSS device tree node and
+then completely rewrite it.
+
+Basically the single inherited property is status = "disabled";
+
+Please delete &camss node and write the new one for Purwa, also it
+will give much better description of camss_csiphyX_in_port nodes.
+
+> +	compatible = "qcom,x1p42100-camss";
+> +
+> +	reg = <0 0x0acb7000 0 0x2000>,
+> +	      <0 0x0acb9000 0 0x2000>,
+> +	      <0 0x0acbb000 0 0x2000>,
+> +	      <0 0x0acc6000 0 0x1000>,
+> +	      <0 0x0acca000 0 0x1000>,
+> +	      <0 0x0acb6000 0 0x1000>,
+> +	      <0 0x0acf6000 0 0x1000>,
+> +	      <0 0x0acf7000 0 0x1000>,
+> +	      <0 0x0acf8000 0 0x1000>,
+> +	      <0 0x0ac62000 0 0xf000>,
+> +	      <0 0x0acc7000 0 0x1000>,
+> +	      <0 0x0accb000 0 0x1000>;
+> +	reg-names = "csid0",
+> +		    "csid1",
+> +		    "csid2",
+> +		    "csid_lite0",
+> +		    "csid_lite1",
+> +		    "csid_wrapper",
+> +		    "csitpg0",
+> +		    "csitpg1",
+> +		    "csitpg2",
+> +		    "vfe0",
+
+One IFE, but 3 CSID I/O regions, that's odd...
+
+Does it make sense to remove the unused (and never tested?) CSIDs
+from the scheme?
+
+> +		    "vfe_lite0",
+> +		    "vfe_lite1";
+> +
+> +	interrupts = <GIC_SPI 464 IRQ_TYPE_EDGE_RISING>,
+> +		     <GIC_SPI 466 IRQ_TYPE_EDGE_RISING>,
+> +		     <GIC_SPI 431 IRQ_TYPE_EDGE_RISING>,
+> +		     <GIC_SPI 468 IRQ_TYPE_EDGE_RISING>,
+> +		     <GIC_SPI 359 IRQ_TYPE_EDGE_RISING>,
+> +		     <GIC_SPI 465 IRQ_TYPE_EDGE_RISING>,
+> +		     <GIC_SPI 469 IRQ_TYPE_EDGE_RISING>,
+> +		     <GIC_SPI 360 IRQ_TYPE_EDGE_RISING>;
+> +	interrupt-names = "csid0",
+> +			  "csid1",
+> +			  "csid2",
+
+Same comment as above.
+
+> +			  "csid_lite0",
+> +			  "csid_lite1",
+> +			  "vfe0",
+> +			  "vfe_lite0",
+> +			  "vfe_lite1";
+> +
+> +	clocks = <&camcc CAM_CC_CAMNOC_AXI_RT_CLK>,
+> +		 <&camcc CAM_CC_CPAS_AHB_CLK>,
+> +		 <&camcc CAM_CC_CPAS_FAST_AHB_CLK>,
+> +		 <&camcc CAM_CC_CPAS_IFE_0_CLK>,
+> +		 <&camcc CAM_CC_CPAS_IFE_LITE_CLK>,
+> +		 <&camcc CAM_CC_CSID_CLK>,
+> +		 <&camcc CAM_CC_CSID_CSIPHY_RX_CLK>,
+> +		 <&gcc GCC_CAMERA_HF_AXI_CLK>,
+> +		 <&camcc CAM_CC_IFE_0_CLK>,
+> +		 <&camcc CAM_CC_IFE_0_FAST_AHB_CLK>,
+> +		 <&camcc CAM_CC_IFE_LITE_CLK>,
+> +		 <&camcc CAM_CC_IFE_LITE_AHB_CLK>,
+> +		 <&camcc CAM_CC_IFE_LITE_CPHY_RX_CLK>,
+> +		 <&camcc CAM_CC_IFE_LITE_CSID_CLK>;
+> +	clock-names = "camnoc_rt_axi",
+> +		      "cpas_ahb",
+> +		      "cpas_fast_ahb",
+> +		      "cpas_vfe0",
+> +		      "cpas_vfe_lite",
+> +		      "csid",
+> +		      "csid_csiphy_rx",
+> +		      "gcc_axi_hf",
+> +		      "vfe0",
+> +		      "vfe0_fast_ahb",
+> +		      "vfe_lite",
+> +		      "vfe_lite_ahb",
+> +		      "vfe_lite_cphy_rx",
+> +		      "vfe_lite_csid";
+> +
+> +	interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
+> +			 &config_noc SLAVE_CAMERA_CFG QCOM_ICC_TAG_ACTIVE_ONLY>,
+> +			<&mmss_noc MASTER_CAMNOC_HF QCOM_ICC_TAG_ALWAYS
+> +			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
+> +	interconnect-names = "ahb",
+> +			     "hf_mnoc";
+> +
+> +	iommus = <&apps_smmu 0x800 0x60>,
+> +		 <&apps_smmu 0x820 0x60>;
+> +
+> +	power-domains = <&camcc CAM_CC_IFE_0_GDSC>,
+> +			<&camcc CAM_CC_TITAN_TOP_GDSC>;
+> +	power-domain-names = "ife0",
+> +			     "top";
+> +
+> +	status = "disabled";
+> +
+> +	ports {
+> +		camss_csiphy4_in_port: port@1 {
+> +			reg = <1>;
+> +		};
+> +	};
+> +};
+> +
+>   &camcc {
+>   	compatible = "qcom,x1p42100-camcc";
+>   };
 > 
 
-Hi!
-
-You seem to be correct, according to vendor tree msm-4.4 tag
-LA.UM.7.2.c25-11600-sdm660.0 both sdm630 [1] and sdm660 [2] dtsi files
-specify vdd_cx-supply = <&pm660l_l9_level>; and according to [3]
-rpm-regulator-ldob9 uses qcom,resource-name = "rwlc", which checks out
-with what you wrote in cover letter.
-
-I've verified it on sdm630-sony-nile-pioneer by executing
-
-   # echo stop > /sys/class/remoteproc/remoteproc1/state
-   # echo start > /sys/class/remoteproc/remoteproc1/state
-
-while monitoring dmesg in second terminal.
-
-Before this patch:
-
-   remoteproc remoteproc1: stopped remote processor adsp
-   remoteproc remoteproc1: powering up adsp
-   remoteproc remoteproc1: Booting fw image 
-qcom/sdm630/Sony/nile/adsp.mbn, size 7964
-   qcom_q6v5_pas 15700000.remoteproc: start timed out
-   remoteproc remoteproc1: can't start rproc adsp: -110
-   remoteproc remoteproc1: Boot failed: -110
-
-With this patch:
-
-   remoteproc remoteproc1: stopped remote processor adsp
-   remoteproc remoteproc1: powering up adsp
-   remoteproc remoteproc1: Booting fw image 
-qcom/sdm630/Sony/nile/adsp.mbn, size 7964
-   remoteproc remoteproc1: remote processor adsp is now up
-   qcom,apr 15700000.remoteproc:glink-edge.apr_audio_svc.-1.-1: Adding 
-APR/GPR dev: aprsvc:service:4:3
-   qcom,fastrpc 
-15700000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned 
-reserved memory node adsp-region
-   ...
-   PDR: Indication received from msm/adsp/audio_pd, state: 0x1fffffff, 
-trans-id: 1
-
-So now we can actually restart ADSP! Thanks!
-
-Tested-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
-
-[1] 
-https://git.codelinaro.org/clo/la/kernel/msm-4.4/-/blob/LA.UM.7.2.c25-11600-sdm660.0/arch/arm/boot/dts/qcom/sdm630.dtsi#L1709
-[2] 
-https://git.codelinaro.org/clo/la/kernel/msm-4.4/-/blob/LA.UM.7.2.c25-11600-sdm660.0/arch/arm/boot/dts/qcom/sdm660.dtsi#L2007
-[3] 
-https://git.codelinaro.org/clo/la/kernel/msm-4.4/-/blob/LA.UM.7.2.c25-11600-sdm660.0/arch/arm/boot/dts/qcom/msm-pm660l-rpm-regulator.dtsi#L196
-
---
-Regards,
-Alexey Minnekhanov
+-- 
+Best wishes,
+Vladimir
