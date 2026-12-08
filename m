@@ -1,64 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764488;
-	b=GCAzNXu/YSmHfFkrnY65Bw7r6YEOBlonNXBK7YSvsdsk5+oSmuOZxZD/JGiz4BA5Q+Lb
-	 yd9G9ijn9uOvelS/bZTJoT/diIKa9N8beDG5sQwXqvQvHe1zIGkG5ekKIVMuV2hcLzfsS
-	 lTUHYCbN1nD1GZ9vB2/v+mQWC+1gvrTH6SjgWndbPizhSEighjCbl4+B7+4SEZr4MBqiK
-	 6cOwNWmwjXi/5jprs0YTV1ADlq4JL87qZQdBMHAcpQ5NKrHBx7qsSTHgeJ4PmYt5EQVf+
-	 qu3jMCPD7ozm5djEgvO6/gjY+yFOEBJVPXvAqg0mBZWauOWV0YYkfZofyZP8FDfABkg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764488;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=+d77q7Q9LO0eeUtnc1mlTA1OQa1OC2fH72Gh2r4IfJE=;
-	b=DtVzMq4ZqJr0VsGmAzvDHhQG9p+/MIXzCwOD3NpnjBsvJxd8j9maRxZ71GL6kt8Z4j2D
-	 ct5TZjy2WW/2mCiLkI+zUfQr+JxeAXBhOe9YjNKu4+vDMKJ36Zt4i5DsEsRjK2c8DlHBc
-	 Yr4GRNkmvSv9lYPlwl7wFdia0lsg4lvyeeQgIuUqQCnrfzLeYNmGa8Fe7o1BMVrlRa3Jv
-	 n/Ko8ff97tDvBA5CC+dsW4xDYi4cgE5jZSx4MYsZzWe0q290PdfQX19HL2Cib6rPYdTe3
-	 hT7FDbugUiYFdBXf2tX60CcIVq6ZhkJCMw3IE8jJja2UJ0+7TduGW7I6GuzCFP4v7Pg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=BLDzrzaj;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.185.170.37
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796764499;
+	b=1CjcO6p7laTIQj9Kbvqj90Ut1isM+/mZCvcUmBybXFGMYzClOGXD/jBzXzCFLoR6SwPl
+	 HmgEecZZLGFeeW746f/ypc6Z5ouo5+wwC8eu0RQ5Yz8CrTyQqMXC4cmSYQSwqbC7unpY/
+	 iOof53vBZzcIQycchjFrKnCwGb0eSJM5D14a02dMhZ9JPeHJ/m2IZtA4lFLWpMfuCCdvo
+	 ALmx1f4fDQrvt2c0lAJ+8XKZ54Lbz0ybYjs0sFtWU0/S7vvW1Azg46uhNxgsDtOh+wlNX
+	 qEBXk0774ecJgPoOm/Qnz8Eai6NYyl6UhHz84wrP/YNSbceEg3vyCq7lRqXUENp4j2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764499;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=s06+/wZxfMBn5BRsV8yYOfoq/jTQld41KAT2eChjZ08=;
+	b=GtV9vD6AST4pTYak7PMpsoiIRCip2GSSi/C4Nzaas/YwUty0BJb4LxqJRrbyJ0gAK5SW
+	 PizHH/EEqtzU/hn3ltgUHLfnYmMlvPCkb179bQuMeS53OJe27WK5JYgtK37IJ7d/I6mUr
+	 tPM4LPdTztxMiatawzPapolZvMS0ZJg0XSnSvZqfhtLVr+rcOQ+dAG/9dVFE4va0lodQe
+	 5FhQ4AifqQAkeeeJOoi+hA6Rc4We5btrpmm7VatGa7VPGChQtdt02Fes59LcFAmRf+7HZ
+	 TpznjHxLIJvCLXmnqlcQClrvWhM+YhzXJ09hB5sm1OtFLDuj0T1tBTffI9Y2QMgGO1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=iki.fi;
+	spf=pass smtp.mailfrom=iki.fi;
+	dkim=pass header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=lahtoruutu header.b=E2On7SYA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.185.170.37
+Received: from lahtoruutu.iki.fi (lahtoruutu.iki.fi [185.185.170.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F159B606A31D;
-	Tue,  8 Dec 2026 21:14:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F159B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8042606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 21:14:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8042606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=iki.fi
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iki.fi
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=BLDzrzaj
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=+d77q7Q9LO0eeUtnc1mlTA1OQa1OC2fH72Gh2r4IfJE=; b=BLDzrzajK6SzbJ4E+6XBU4fzFc
-	xHvIdKNsmexS6UNGUGTQdWO6h9XDml61mC8IAZlP15wXyWcXRhfPL2LgC/c3sDINAtHRhNRJT08SZ
-	9ls8UzbgAEquOwSNI03mH1LcUyDVWHYfKMi/OrqACb2DNzB+hO4WW2jrWvvS9ooFllupUIArpu0Vq
-	ALl9Z58S8hGW47Pyb0CW+mgSt3/MqycE4dX9PbzfypwAL49W0PbNt3eHe+NFxb8FpblklclzCmlF1
-	noRz3+/Pe7+CO2h2lljL8QCPi5JwN5Libp30BpK9c8X5d3FzRWusCf0LPqn5ebMN3AiAngNaJxTJl
-	cNdESEYw==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Arun Iyengar <aiyengar1990@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH v2] arm64: dts: rockchip: Mark the Orange Pi 5/5B Type-C port
- self-powered
-Date: Tue, 08 Dec 2026 22:14:29 +0100
-Message-ID: <yzPOIsQWQ6itBhxOQ6fCWA@sntech.de>
-In-Reply-To:
- <CAEy9hNXiBRaj-JtjOAy4de_BQV1jAKUjUCkYzSpksu605HTNZw@mail.gmail.com>
-References:
- <20261112-opi5-typec-self-powered-v2-1-751906d65b70@gmail.com>
- <lAAxUnzGTXWSlQTm8PmFcg@sntech.de>
- <CAEy9hNXiBRaj-JtjOAy4de_BQV1jAKUjUCkYzSpksu605HTNZw@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=lahtoruutu header.b=E2On7SYA
+Received: from darkstar.musicnaut.iki.fi (84-230-207-251.elisa-mobile.fi [84.230.207.251])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: aaro.koskinen)
+	by lahtoruutu.iki.fi (Postfix) with ESMTPSA id 4jkWvB2fbDz49Q33;
+	Tue, 08 Dec 2026 23:14:46 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi; s=lahtoruutu;
+	t=1796764487;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=s06+/wZxfMBn5BRsV8yYOfoq/jTQld41KAT2eChjZ08=;
+	b=E2On7SYAYvS+sRu27rNvadXi2VztrKX7YRPUN0u5P5nUsPhMkDsg9OyQkNSvlEotuQKUeL
+	5+trY3fWaS9/n84tBo2yNh+sONLeWQXXhMdHkQbFacTIjOxviABkXJ+yV6WrzxBT9EDwDR
+	Z18qn8htSLVaXOMBw1jv+nYp+go58MmOUjeL/nCss2Vo/UZtNVJTrJU1qAEMmzSFCSB5aI
+	5KEa49tAtlT7P8Fv2c/9GFQTbk7UrIJIT5ypSZePyZLgUV00UQjYHgw+XgcNhDXdm5zByG
+	zAFftu2QNjfYVbKwXp0TZ7s2xMnywAUe5uAvhlyWpvYeq8AuigVjUSxlOiXtOw==
+ARC-Seal: i=1; a=rsa-sha256; d=iki.fi; s=lahtoruutu; cv=none; t=1796764487;
+	b=JE8iSe3Gnx+jw3Oq3u0kLHSxMgX4HJkjWNmlDL1+NSarYnvc8tAxbI329BXq2ZlDX09D+y
+	3IEjX2DywZ7ARybESooDTjXLRQukPx7sglVTn6jUNMrKOFA3yTjSDl9uvJJtyekrOzcaVW
+	NQWJpS9A0UR9R1m3yPhlX2VaRgnbh8F6KXNUvz/HiHUwQJUdSV/1RTSnKsyVYT3yRPqnk9
+	QfENkQ7cZh7u5FoJJBtFqhGqvpJmZ9Ugl7W/wxkq/TDP6H2fQ9M4C+2Z167DGajHbM4TuU
+	eocuA255BCZoRytNQKWDP/3iLv3NTyCJ1iELaqZ/iW+sIbSvjBcuYlY0g1NHmA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi;
+	s=lahtoruutu; t=1796764487;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=s06+/wZxfMBn5BRsV8yYOfoq/jTQld41KAT2eChjZ08=;
+	b=gb0v/SQIcqXxGeOa3pfi401Bl6wmqnFdUy4qplHk2MK+GnHoCAvUyUVhejidLeznGSBKoQ
+	e7Ltp41d5dqMCjN+HnSzy2T9J3z9aE1Bv4+F3Iw2c0VmWEngXMyZAbpapOw6Fzpmrwo7VG
+	1+y3Lgs/CRNP4Xd2uyc5OjmOS057waTYJEVrnrm273okXrgLoO78rVSKE3QbcPrCGAgTgn
+	h8KeSFvopj03uTw24EvwdQp9AN7ubUTjz4B687Trpd0UELQRa7y1elFvQ7ZGx8C2xJOjJ+
+	R9rQyETmaI9hLuiEG6Qo1Q0HJD4nzYG3tLEP7GLYEFb4BBnjlb/n8DSS1ef86Q==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=aaro.koskinen smtp.mailfrom=aaro.koskinen@iki.fi
+Date: Tue, 8 Dec 2026 23:14:44 +0200
+From: Aaro Koskinen <aaro.koskinen@iki.fi>
+To: Shaunak Datar <shaunakkdatar@gmail.com>
+Cc: lee@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, devicetree@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: Re: [PATCH] dt-bindings: mfd: nokia,retu: Convert to DT Schema
+Message-ID: <axhzRCKTODvw80YF@darkstar.musicnaut.iki.fi>
+References: <20261207221902.425000-1-shaunakkdatar@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,32 +89,112 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207221902.425000-1-shaunakkdatar@gmail.com>
 
-Hi,
+On Tue, Dec 08, 2026 at 03:49:02AM +0530, Shaunak Datar wrote:
+> Convert the Nokia Retu/Tahvo binding to DT Schema format.
+> 
+> Signed-off-by: Shaunak Datar <shaunakkdatar@gmail.com>
 
-Am Freitag, 13. November 2026, 08:44:56 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Arun Iyengar:
-> > As you describe this as fixing a stale state accross reboots, does
-> > applying this before the tcpm patch degrade current functionality of
-> > the device?
->=20
-> I don't expect it to, but I have not run this patch on its own, only
-> together with the tcpm series.
->=20
-> Without the tcpm patch the tErrorRecovery wait at boot ends after a few
-> microseconds, so CC is only open for a moment and boot should behave as
-> it does today. A later error recovery opens CC for tErrorRecovery,
-> which is what a self-powered port is supposed to do. The warm reboot
-> with a DP cable attached often fails today, and I expect that to stay
-> so until the tcpm series is in.
->=20
-> If you prefer, hold this one until the tcpm patch is applied.
+Acked-by: Aaro Koskinen <aaro.koskinen@iki.fi>
 
-yes, that is preferrable,
-
-
-Heiko
-
-
+> ---
+>  .../devicetree/bindings/mfd/nokia,retu.yaml   | 52 +++++++++++++++++++
+>  .../devicetree/bindings/mfd/retu.txt          | 24 ---------
+>  2 files changed, 52 insertions(+), 24 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/mfd/nokia,retu.yaml
+>  delete mode 100644 Documentation/devicetree/bindings/mfd/retu.txt
+> 
+> diff --git a/Documentation/devicetree/bindings/mfd/nokia,retu.yaml b/Documentation/devicetree/bindings/mfd/nokia,retu.yaml
+> new file mode 100644
+> index 000000000000..f3570cae4ff3
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/mfd/nokia,retu.yaml
+> @@ -0,0 +1,52 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/mfd/nokia,retu.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Nokia Retu and Tahvo multi-function device
+> +
+> +maintainers:
+> +  - Aaro Koskinen <aaro.koskinen@iki.fi>
+> +
+> +description:
+> +  Retu and Tahvo are multi-function devices found on Nokia Internet
+> +  Tablets (770, N800 and N810). The Retu chip provides watchdog timer
+> +  and power button control functionalities while Tahvo chip provides
+> +  USB transceiver functionality.
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - nokia,retu
+> +      - nokia,tahvo
+> +
+> +  reg:
+> +    maxItems: 1
+> +    description: CBUS slave address of the ASIC chip
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    cbus {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        retu: retu@1 {
+> +            compatible = "nokia,retu";
+> +            interrupt-parent = <&gpio4>;
+> +            interrupts = <12 IRQ_TYPE_EDGE_RISING>;
+> +            reg = <0x1>;
+> +        };
+> +    };
+> diff --git a/Documentation/devicetree/bindings/mfd/retu.txt b/Documentation/devicetree/bindings/mfd/retu.txt
+> deleted file mode 100644
+> index df3005dd3e3c..000000000000
+> --- a/Documentation/devicetree/bindings/mfd/retu.txt
+> +++ /dev/null
+> @@ -1,24 +0,0 @@
+> -* Device tree bindings for Nokia Retu and Tahvo multi-function device
+> -
+> -Retu and Tahvo are a multi-function devices found on Nokia Internet
+> -Tablets (770, N800 and N810). The Retu chip provides watchdog timer
+> -and power button control functionalities while Tahvo chip provides
+> -USB transceiver functionality.
+> -
+> -Required properties:
+> -- compatible:		"nokia,retu" or "nokia,tahvo"
+> -- reg:			Specifies the CBUS slave address of the ASIC chip
+> -- interrupts: 		The interrupt line the device is connected to
+> -
+> -Example:
+> -
+> -cbus0 {
+> -	compatible = "i2c-cbus-gpio";
+> -	...
+> -	retu: retu@1 {
+> -		compatible = "nokia,retu";
+> -		interrupt-parent = <&gpio4>;
+> -		interrupts = <12 IRQ_TYPE_EDGE_RISING>;
+> -		reg = <0x1>;
+> -	};
+> -};
+> -- 
+> 2.53.0
+> 
