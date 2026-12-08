@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734025;
-	b=rCaFrCS2kwL/am5isJkkmjCkg11BQnQD7LnW2QX9dbsB2225xheF+POiMqt3AQQB5yDq
-	 LXnqEHDBLfJoncahy9kXSI898lq+fnJFz60yQDryadqajSgfvdTbP4FyzEfLTIwLW+dqb
-	 AV/kBNF5zz5htsgCsSaBslckSB6YG2PWhNwmHgIr4wx9TwA1BWf+An+4qOnHTS5/VRxC7
-	 yqsJLwieJrv3JMCjozqrEHyX4Z995fiPVYrq8tIevHeThpYGMlE0hJOuAQ8dBsiucnBZs
-	 WveRsBeH3JdtobqLLyIjl17TEPXPoXbZ1Bi+PTdvvi7jx8x1MZ59ZKMRdWK1J6YybDw==
+	t=1796734030;
+	b=lnH7p+KiCLYZnRiPXY1bTJ7yCQ0cUN3IbCr5fhaxPlpcvG1jpvLahGgEKnEQD4B5OCiQ
+	 8gHUnuHrs+sojqQV/ull45lW3p9et2rlpvJxAR8WPwaBHRxtsQ9UYytHpXL86A/iL/eMw
+	 AxM8WTsIsuIxUwApJjPy3XNEWw2otuNIlG0zE5VhUXdha+Ly/9YBiM5XgRD7Jref5z6Xo
+	 8W5MibI963NGn/NikUlyRUXPbBoZlKgMVaNToR/Ol4FC0GwcfivucIJ1TymoNeTJvnr46
+	 vqUsxEEBQ0PNGLFWmGNUdgFUXYpLXiiQwWbRz6SHoRLEnpsAbyebRRRTTcW9deNZn8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734030;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=RrMh3yjTRKllXg8ccJ7h09Qwpgwiz0JNYcATz+gm4oo=;
-	b=4zqzTBvEABu4RpEmTNSbWqp3gjrETm0ZUup/SMy1bcf6qThAAdhPVgw+e3fWvuE83zOf
-	 vcaCSE9XpGN7uq4zaJ7sDpN44yAqpNpbFVnqW47Da42nq/uA6KpzQ/WPaH1H/YVTwsLCM
-	 O4xhMsjAyC50pg4/lndwHFSykDhLZznffGJHC9l/WqQ6UOGuqGQODLkp+e8NXq/I2VWbI
-	 CYcv2YWjmkao+X89PCHpNd8iY8fF8Ns141CsJlRRfaPmDkOtx74IXGcXZ3JCzy0Lf9vvz
-	 Ekux8b7Xdph537nVwqgGLJGvYLZ5xqrVk4jHg6KEmGsyKEqlzvX8isCvwnxBhuG4Org==
+	bh=qbDcppt07ZAPI25Soyb7bDuEfup+ebaCOlGLGGdwUmE=;
+	b=A0VXra0CxVoO74GEJpWdsuCcYP9SDnfzsfGsIs+ztds0JO1xGClJ5NSmGLbiyocHaF/t
+	 UIwR2iJ0mNvQUuEDI+JJ+jhC5ppnKEmC1f0QBjtxX4R+I4SXldyeX5fHWZCf32nRRyPps
+	 gxnKSNpmV8B2wCVTq5aFCZXjwkt8rshFzaWeaLB2GQGjbKSw3sdgbaRvE2h/xLrAwdigj
+	 NSHtxEUVuKYkZxUmp786Ty6nV8u4VCQnNKcLvC8CN6+I5FPo50A6o59HjSAXOLkH5LvSR
+	 uuYlTL8WiEJgUMlZ24hmZLMmp1BaXdQPio28Ydb23Orz9D+Cuo29uyu5lEWuUbh9/fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsOHuQs9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QoDna9GU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8489606A69F;
-	Tue,  8 Dec 2026 12:47:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4ED5606A6AA;
+	Tue,  8 Dec 2026 12:47:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsOHuQs9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FF8F1F00A12;
-	Tue,  8 Dec 2026 12:47:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QoDna9GU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64F661F00A04;
+	Tue,  8 Dec 2026 12:47:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796734025;
-	bh=RrMh3yjTRKllXg8ccJ7h09Qwpgwiz0JNYcATz+gm4oo=;
+	s=k20260515; t=1796734030;
+	bh=qbDcppt07ZAPI25Soyb7bDuEfup+ebaCOlGLGGdwUmE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AsOHuQs9o//fqG9bFFpb2DZQNOcNAgvjtMoOAD2A1y2NXaRtFqQWO2ckEXXhHuEPF
-	 F8jJeMtz8lLb2EQqrES4uHDGHyVIKPauj5PHKu0obKAnUcOCTLZeWD0XELxvtEIagR
-	 /8yfTxhGOuMBfKOKIJ/cOFlYTLSW2EgwKxd3a+cfbWVqkbZQlqGpElchG7ER+15TsR
-	 JW61LLQCV8qPoTuABysRBWyYs5gSl7hO9+TRwJEEYRCfxtz9+sjbEg/QQ33l3FWnw/
-	 AyWxBQ1egUlo/ua7ClrFEJUavaDpxo0Vh62uOqP8uyV9tq49PAWHKnLvHaPtjYoYjU
-	 0r2R1KCaxKJQQ==
-Message-ID: <sashiko-outbox-256509@kernel.org>
+	b=QoDna9GU6FOJsCe+1/1mSNxbEtJtPhZ6zfsfVc8yNQjH3Zp7H4YnVUCD064AcYcCN
+	 r6BmlaIULLMVeePunkcKzok86GdBLArTLkCBvSh9SYOZfnmUEdfq9+q5OO9JFMQMEd
+	 2R3bV9kkoqxximqd7solKejs3ANbpWvv7kctoxeLqYRyiMIw9FNJMw3iww03OkRJsm
+	 6TwtdJHt1WcqG023IqmQHm0N5syblaQNi1Mo8XJ3zHEuBEbDHeG9LMdg8rNI59kfbE
+	 MvpsEzhZFTJ2L0FuXpQhWd1zlNQZctS8lPRoBTEaDarAp2s36ZIPEArYrUgoLPZudo
+	 b2HpwoAYaIhyw==
+Message-ID: <sashiko-outbox-256514@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 08/16] net: ipa: add support for IPA v2.x endpoints
+Subject: Re: [PATCH 13/16] net: ipa: add IPA v2.6L initialization sequence
+ support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261207-qcom-ipa2-support-v1-8-b8c03d7f69d2@mainlining.org>
+In-Reply-To: <20261207-qcom-ipa2-support-v1-13-b8c03d7f69d2@mainlining.org>
 References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
- <20261207-qcom-ipa2-support-v1-8-b8c03d7f69d2@mainlining.org>
+ <20261207-qcom-ipa2-support-v1-13-b8c03d7f69d2@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,181 +61,271 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 12:47:04 +0000
+Date: Tue, 08 Dec 2026 12:47:10 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [High] net: ipa: missing v2.x tag decoding in ipa_status_extract()
-- [Medium] net: ipa: wrong ENDP_STATUS write in
-  ipa_endpoint_modem_exception_reset_all()
-- [Medium] net: ipa: unscoped DEST_PIPE_INDEX write in
-  ipa_endpoint_init_mode()
-- [Medium] net: ipa: hardcoded ROUTE_FRAG_DEF_PIPE in
-  ipa_endpoint_default_route_set()
-- [Low] net: ipa: empty commit message body for IPA v2.x endpoint
-  changes
+- [High] net: ipa: bam_suspend() fails to cancel poll_work, causing
+  races and PM leak
+- [High] net: ipa: unconditional 2 ms bam_poll_work() blocks BAM runtime
+  autosuspend
+- [Medium] net: ipa: ipa_probe() runs GSI loader logic on IPA v2.x
+- [Medium] net: ipa: ipa_hardware_config() skips COUNTER_CFG setup on
+  IPA v2.x
+- [Medium] net: ipa: ipa_mem_init() leaks system_window_page and IOMMU
+  map on error
+- [Medium] net: ipa: ipa_smp2p_init() skips panic notifier registration
+  on IPA v2.x
+- [Medium] net: ipa: ipa_table_exit() passes wrong size to
+  dma_free_coherent() on v2.x
+- [Medium] net: ipa: unsynchronized uc_loaded/uc_powered access leaks PM
+  runtime ref
+- [Low] net: ipa: bam_channel_init_one() passes uninitialized
+  dma_slave_config
+- [Low] net: ipa: empty commit message body for IPA v2.6L init changes
 --
 
-commit 2025f3db8d2939a350d31756526d7501bb115f43
+commit 8874225043e4fb8bf05633b4e1ecac8b67737939
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-> net: ipa: add support for IPA v2.x endpoints
+> net: ipa: add IPA v2.6L initialization sequence support
 >
 > Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 > Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 > Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 
 [Severity: Low]
-The commit message body is empty for a patch that makes substantial
-changes across drivers/net/ipa/ipa_endpoint.c, including IPA v2.x status
-decoding, tag filtering, and register programming differences.
+The commit message has no body explaining the changes.  This patch adds
+several distinct IPA v2.x initialization paths across ipa_main.c,
+ipa_resource.c, and ipa_smp2p.c (software reset and COMP_CFG setup,
+selecting bam_init(), skipping GSI firmware load, resource group config,
+and SMP2P); a short changelog summarizing what changes and why would help
+reviewers and future readers.
 
-It also bundles an unrelated fix in ipa_endpoint_init() for when
-ipa_endpoint_max() returns 0.  Could a changelog be added explaining why
-these changes are needed, and should the ipa_endpoint_init() fix be
-split into its own patch?
+> diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
+> index 3c05fadbd4522..5cee1b2bf4d4a 100644
+> --- a/drivers/net/ipa/ipa_main.c
+> +++ b/drivers/net/ipa/ipa_main.c
+> @@ -509,6 +509,22 @@ static void ipa_hardware_dcd_deconfig(struct ipa *ip=
+a)
+>   */
+>  static void ipa_hardware_config(struct ipa *ipa, const struct ipa_data *=
+data)
+>  {
+> +	const struct reg *reg;
+> +
+> +	/* IPA v2.x requires a software reset and the core clock enabled */
+> +	if (ipa->version <=3D IPA_VERSION_2_6L) {
+> +		reg =3D ipa_reg(ipa, COMP_SW_RESET);
+> +		iowrite32(1, ipa->reg_virt + reg_offset(reg));
+> +		iowrite32(0, ipa->reg_virt + reg_offset(reg));
+> +
+> +		reg =3D ipa_reg(ipa, COMP_CFG);
+> +		iowrite32(1, ipa->reg_virt + reg_offset(reg));
+> +
+> +		ipa_hardware_config_bcr(ipa, data);
+> +
+> +		return;
+> +	}
+> +
+>  	ipa_hardware_config_bcr(ipa, data);
+>  	ipa_hardware_config_tx(ipa);
+>  	ipa_hardware_config_clkon(ipa);
 
-> diff --git a/drivers/net/ipa/ipa_endpoint.c b/drivers/net/ipa/ipa_endpoin=
-t.c
-> index c07dbbc60366f..8b7c0707792cf 100644
-> --- a/drivers/net/ipa/ipa_endpoint.c
-> +++ b/drivers/net/ipa/ipa_endpoint.c
+[Severity: Medium]
+Should this early return call ipa_hardware_config_timing(ipa) before
+returning?
+
+COUNTER_CFG is defined and valid for IPA v2.5 and v2.6L, and
+aggr_time_limit_encode() computes TIME_LIMIT assuming
+ipa_hardware_config() programmed COUNTER_CFG.AGGR_GRANULARITY to
+IPA_AGGR_GRANULARITY (500 us).  Leaving it at its post-reset value of 0
+makes RX aggregation timers run at ~31.25 us per tick instead of 500 us,
+closing aggregation windows 16x early.
 
 [ ... ]
 
-> @@ -194,8 +225,12 @@ static u32 ipa_status_extract(struct ipa *ipa, const=
- void *data,
->  	case STATUS_TAG_HIGH16:
->  		return le32_get_bits(word[5], GENMASK(31, 16));
->  	case STATUS_SEQUENCE:
-> +		if (version <=3D IPA_VERSION_2_6L)
-> +			return 0;	/* Not present on IPA v2.x */
->  		return le32_get_bits(word[6], GENMASK(7, 0));
->  	case STATUS_TIME_OF_DAY:
-> +		if (version <=3D IPA_VERSION_2_6L)
-> +			return le32_to_cpu(word[5]);
->  		return le32_get_bits(word[6], GENMASK(31, 8));
+> @@ -878,8 +895,12 @@ static int ipa_probe(struct platform_device *pdev)
+>  	if (ret)
+>  		goto err_mem_exit;
+> =20
+> -	ret =3D gsi_init(&ipa->dma_subsys, pdev, ipa->version, data->endpoint_c=
+ount,
+> -		       data->endpoint_data);
+> +	if (IPA_HAS_GSI(ipa->version))
+> +		ret =3D gsi_init(&ipa->dma_subsys, pdev, ipa->version,
+> +			       data->endpoint_count, data->endpoint_data);
+> +	else
+> +		ret =3D bam_init(&ipa->dma_subsys, pdev, ipa->version,
+> +			       data->endpoint_count, data->endpoint_data);
+>  	if (ret)
+>  		goto err_mem_exit;
 
 [Severity: High]
-Are STATUS_TAG_LOW32 and STATUS_TAG_HIGH16 missing IPA v2.x branches?
+Does wiring up bam_init() leave bam->poll_work running across runtime and
+system suspend?
 
-On IPA v2.x, STATUS_TIME_OF_DAY occupies all 32 bits of word[5], leaving
-word[3][31:16] and word[4][31:0] for the 48-bit tag.  Without v2.x
-branches, STATUS_TAG_LOW32 and STATUS_TAG_HIGH16 still read word[5].
+bam_setup() schedules bam->poll_work every BAM_POLL_MS (2 ms) on the
+non-freezable system_wq, and bam_suspend() is a no-op that never calls
+cancel_delayed_work_sync(&bam->poll_work).
 
-In ipa_endpoint_status_tag_valid(), the IPA_COOKIE check on tag_high16
-and tag_low32 >> 16 then compares STATUS_TIME_OF_DAY instead of word[4].
-Pipeline sync markers will fail the check and be delivered to the modem
-netdev as corrupt RX data, and matching timestamps will drop real data.
+CPU0 (suspend)                  CPU1 (kworker)
+ipa_runtime_suspend()
+  ipa_endpoint_suspend()
+  ipa_dma_suspend() -> no-op
+  ipa_power_disable()
+                                bam_poll_work()
+                                  bam_dma_poll()
+                                    bam_trans_callback() <-- unclocked IPA
+
+During runtime suspend, DMA completion callbacks can run against paused
+endpoints while IPA clocks and interconnects are disabled.  During system
+suspend, bam_poll_work() also races with bam_dma_suspend() and calls
+pm_runtime_get_sync(bdev->dev) in bam_dma_poll(), which returns on error
+without pm_runtime_put_noidle(), leaking the BAM runtime PM usage count
+on every 2 ms poll and breaking BAM runtime PM after resume.
+
+[Severity: High]
+Can the unconditional 2 ms bam_poll_work() timer prevent BAM DMA from
+ever entering runtime autosuspend?
+
+Once bam_setup() starts bam->poll_work, it iterates over every BAM
+channel every 2 ms and calls bam_dma_poll() without checking for pending
+transactions or suspend state.  Each call acquires BAM runtime PM, calls
+pm_runtime_mark_last_busy(), and puts with autosuspend; because
+BAM_DMA_AUTOSUSPEND_DELAY is 100 ms, the autosuspend timer is reset every
+2 ms and never expires, keeping bamclk enabled and waking a CPU 250-500
+times per second even when IPA is completely idle.
+
+[Severity: Low]
+Does bam_channel_init_one() pass an uninitialized struct dma_slave_config
+to dmaengine_slave_config()?
+
+Now that ipa_probe() calls bam_init(), bam_channel_init_one() declares
+bam_config on the stack without zero-initializing it and sets only
+direction and one of dst_maxburst or src_maxburst before calling
+dmaengine_slave_config().  bam_slave_config() copies the entire struct
+into bchan->slave with memcpy(), copying uninitialized stack bytes and
+triggering KMSAN diagnostics.  Initializing bam_config =3D {} avoids this.
+
+[Severity: Medium]
+Can ipa_mem_init() leak ipa->system_window_page and its IOMMU mapping on
+error paths during IPA v2.x probe?
+
+After allocating 1 MiB of GFP_DMA32 pages and mapping them at
+IPA_V2_SYSTEM_WINDOW, neither the early returns (if ipa-shared lookup or
+memremap() fails) nor the err_unmap label unmap IPA_V2_SYSTEM_WINDOW or
+free ipa->system_window_page, and ipa_probe() jumps to err_reg_exit
+without calling ipa_mem_exit().  The leaked fixed IOVA mapping will also
+cause subsequent probe retries to fail iommu_map().
+
+[Severity: Medium]
+Does ipa_table_exit() pass the wrong size to dma_free_coherent() on IPA
+v2.x?
+
+ipa_table_init() allocates space for (1 + max(filter_count, route_count))
+entries, whereas ipa_table_exit() computes:
+
+drivers/net/ipa/ipa_table.c:ipa_table_exit() {
+    ...
+	u32 count =3D max_t(u32, 1 + ipa->filter_count, ipa->route_count);
+    ...
+	size =3D IPA_ZERO_RULE_SIZE(ipa->version) +
+	       (1 + count) * IPA_TABLE_ENTRY_SIZE(ipa->version);
+    ...
+}
+
+Because IPA v2.5 and v2.6L have filter_count (21) > route_count (15),
+ipa_table_init() allocates 92 bytes while ipa_table_exit() frees 96
+bytes, triggering a CONFIG_DMA_API_DEBUG size-mismatch warning on driver
+removal or probe unwind.
 
 [ ... ]
 
-> @@ -614,6 +655,14 @@ int ipa_endpoint_modem_exception_reset_all(struct ip=
-a *ipa)
->  		return -EBUSY;
->  	}
+> @@ -914,8 +935,11 @@ static int ipa_probe(struct platform_device *pdev)
+>  		goto done;
 > =20
-> +	/* On IPA v2.x, the endpoint status register's low-order bit forces
-> +	 * aggregation closed rather than enabling status.
-> +	 */
-> +	if (ipa->version <=3D IPA_VERSION_2_6L) {
-> +		value =3D 1;
-> +		value_mask =3D 1;
-> +	}
-> +
->  	for_each_set_bit(endpoint_id, ipa->defined, ipa->endpoint_count) {
->  		struct ipa_endpoint *endpoint;
->  		const struct reg *reg;
-> @@ -627,11 +676,12 @@ int ipa_endpoint_modem_exception_reset_all(struct i=
-pa *ipa)
->  		reg =3D ipa_reg(ipa, ENDP_STATUS);
->  		offset =3D reg_n_offset(reg, endpoint_id);
+>  	if (loader =3D=3D IPA_LOADER_SELF) {
+> -		/* The AP is loading GSI firmware; do so now */
+> -		ret =3D ipa_firmware_load(dev);
+> +		/* The AP is loading GSI firmware; do so now.  IPA v2.x
+> +		 * (BAM) has no GSI firmware to load.
+> +		 */
+> +		if (ipa->version > IPA_VERSION_2_6L)
+> +			ret =3D ipa_firmware_load(dev);
+>  		if (ret)
+>  			goto err_deconfig;
+>  	} /* Otherwise loader =3D=3D IPA_LOADER_SKIP */
+
+[Severity: Medium]
+Should ipa_probe() bypass ipa_firmware_loader() altogether when
+!IPA_HAS_GSI(data->version) instead of only guarding ipa_firmware_load()?
+
+Because ipa_firmware_loader() still runs unconditionally on IPA v2.x, two
+broken paths remain depending on the Device Tree: if modem-init or
+qcom,gsi-loader =3D "modem" is set, ipa_probe() jumps to done and returns 0
+without calling ipa_setup(), while ipa_smp2p_init() skipped registering
+the ipa-setup-ready IRQ, leaving IPA permanently uninitialized.  If
+qcom,gsi-loader is omitted or "self" and qcom_pas_is_available() is
+false, ipa_firmware_loader() returns IPA_LOADER_DEFER even though IPA
+v2.x has no GSI firmware to load.  Treating non-GSI versions as
+IPA_LOADER_SKIP avoids both.
+
+[Severity: Medium]
+Can unsynchronized access to ipa->uc_loaded and ipa->uc_powered between
+ipa_uc_check_ready(), ipa_uc_response_hdlr(), and ipa_uc_power() leak the
+proxy PM runtime reference?
+
+ipa_setup() (called right after the loader check) runs
+ipa_uc_check_ready() after ipa_config() has already enabled the uC IRQs
+and registered the modem SSR notifier:
+
+CPU0 (probe / SSR)              CPU1 (uC IRQ thread)
+ipa_uc_power()
+  pm_runtime_get_sync()
+  ipa->uc_powered =3D true
+ipa_uc_check_ready()
+  !ipa->uc_loaded -> true
+  ipa->uc_loaded =3D true
+                                ipa_uc_response_hdlr()
+                                  if (ipa->uc_loaded)
+                                    break;  <-- PM ref never put
+
+Because ipa_uc_check_ready() does not check ipa->uc_powered or call
+pm_runtime_put_autosuspend(), the proxy PM runtime reference stays leaked
+until driver removal.  Concurrent execution of ipa_uc_check_ready() and
+ipa_uc_response_hdlr() can also both observe !ipa->uc_loaded and invoke
+ipa_power_retention() and ipa_qmi_signal_uc_loaded() twice.
+
+> diff --git a/drivers/net/ipa/ipa_smp2p.c b/drivers/net/ipa/ipa_smp2p.c
+> index 331c00ad02c05..ebec1ef6cf73c 100644
+> --- a/drivers/net/ipa/ipa_smp2p.c
+> +++ b/drivers/net/ipa/ipa_smp2p.c
+> @@ -228,6 +228,10 @@ ipa_smp2p_init(struct ipa *ipa, struct platform_devi=
+ce *pdev, bool modem_init)
+>  	u32 valid_bit;
+>  	int ret;
 > =20
-> -		/* Value written is 0, and all bits are updated.  That
-> -		 * means status is disabled on the endpoint, and as a
-> -		 * result all other fields in the register are ignored.
-> +		/* Value written is 0 (force close on IPA v2.x), and all bits
-> +		 * are updated.  That means status is disabled on the endpoint,
-> +		 * and as a result all other fields in the register are ignored.
->  		 */
-> -		ipa_cmd_register_write_add(trans, offset, 0, ~0, false);
-> +		ipa_cmd_register_write_add(trans, offset, value, value_mask,
-> +					   false);
->  	}
-
-[Severity: Medium]
-Does this write enable STATUS_EN instead of disabling status on IPA v2.x?
-
-Both reg_endp_status_fmask tables in drivers/net/ipa/reg/ipa_reg-v2.5.c
-and ipa_reg-v2.6L.c define ENDP_STATUS bit 0 as STATUS_EN (matching
-ipa_endpoint_status()), while aggregation force-close is in separate
-registers.
-
-During modem crash recovery, writing value =3D 1 with value_mask =3D 1 sets
-STATUS_EN and leaves stale STATUS_ENDP and STATUS_LOCATION bits intact
-on modem TX endpoints, the opposite of resetting exception routing.  The
-comment above ipa_cmd_register_write_add() also contradicts value_mask.
-
-[ ... ]
-
-> @@ -917,7 +967,15 @@ static void ipa_endpoint_init_mode(struct ipa_endpoi=
-nt *endpoint)
->  		val =3D reg_encode(reg, ENDP_MODE, IPA_DMA);
->  		val |=3D reg_encode(reg, DEST_PIPE_INDEX, dma_endpoint_id);
->  	} else {
-> +		/* In BASIC mode DEST_PIPE_INDEX is the fallback destination
-> +		 * used when no filter or routing rule matches.  Stock routes
-> +		 * these to the AP LAN consumer (endpoint 2); see ipa2-lite's
-> +		 * REG_IPA_EP_MODE and downstream ipa2_cfg_ep_mode().
-> +		 */
-> +		u32 lan_rx_id =3D ipa->name_map[IPA_ENDPOINT_AP_LAN_RX]->endpoint_id;
+> +	/* IPA v2.x uses plain IPA interrupts instead of SMP2P */
+> +	if (ipa->version <=3D IPA_VERSION_2_6L)
+> +		return 0;
 > +
->  		val =3D reg_encode(reg, ENDP_MODE, IPA_BASIC);
-> +		val |=3D reg_encode(reg, DEST_PIPE_INDEX, lan_rx_id);
->  	}
+>  	valid_state =3D qcom_smem_state_get(dev, "ipa-clock-enabled-valid",
+>  					  &valid_bit);
+>  	if (IS_ERR(valid_state))
 
 [Severity: Medium]
-Should programming DEST_PIPE_INDEX in IPA_BASIC mode be gated on
-ipa->version <=3D IPA_VERSION_2_6L?
+Does returning early here leave IPA v2.x without any panic notifier for
+the microcontroller?
 
-All IPA v3.1 through v5.5 register tables define DEST_PIPE_INDEX in
-ENDP_INIT_MODE, so this unconditionally changes ENDP_INIT_MODE for
-IPA_BASIC TX endpoints (such as IPA_ENDPOINT_AP_MODEM_TX) from 0 to
-AP_LAN_RX on all existing IPA v3.1+ platforms.
-
-[ ... ]
-
-> @@ -1646,8 +1773,15 @@ void ipa_endpoint_default_route_set(struct ipa *ip=
-a, u32 endpoint_id)
->  	val =3D reg_encode(reg, ROUTE_DEF_PIPE, endpoint_id);
->  	val |=3D reg_bit(reg, ROUTE_DEF_HDR_TABLE);
->  	/* ROUTE_DEF_HDR_OFST is 0 */
-> -	val |=3D reg_encode(reg, ROUTE_FRAG_DEF_PIPE, endpoint_id);
-> -	val |=3D reg_bit(reg, ROUTE_DEF_RETAIN_HDR);
-> +	if (ipa->version <=3D IPA_VERSION_2_6L) {
-> +		/* Stock v2.5/2.6L: fragments go to the AP's modem TX pipe
-> +		 * (4) and the default route does not retain the header.
-> +		 */
-> +		val |=3D reg_encode(reg, ROUTE_FRAG_DEF_PIPE, 4);
-> +	} else {
-> +		val |=3D reg_encode(reg, ROUTE_FRAG_DEF_PIPE, endpoint_id);
-> +		val |=3D reg_bit(reg, ROUTE_DEF_RETAIN_HDR);
-> +	}
-
-[Severity: Medium]
-Does hardcoding 4 for ROUTE_FRAG_DEF_PIPE break
-ipa_endpoint_default_route_clear() and route fragments to a TX pipe?
-
-ipa_endpoint_default_route_clear() calls
-ipa_endpoint_default_route_set(ipa, 0) during teardown and ipa_setup()
-error unwind, so ignoring endpoint_id leaves ROUTE_FRAG_DEF_PIPE set to
-4 instead of clearing it to 0.
-
-In ipa_data-v2.5.c and ipa_data-v2.6L.c, endpoint 4 is
-IPA_ENDPOINT_AP_MODEM_TX (toward_ipa =3D true), which is a producer pipe
-rather than an RX consumer pipe, and hardcoding a literal pipe ID
-bypasses ipa->name_map across IPA v2.x SoCs.
+ipa_smp2p_panic_notifier() is the sole caller of ipa_uc_panic_notifier(),
+so skipping ipa_smp2p_panic_notifier_register() prevents IPA v2.x from
+sending IPA_UC_COMMAND_ERR_FATAL on AP panic and leaves the v2.x
+send_uc_command() support added in commit "net: ipa: add support for IPA
+v2 microcontroller" unreachable.  Decoupling the microcontroller panic
+notifier from SMP2P (checking pm_runtime_get_if_active() before touching
+IPA registers) would allow v2.x to notify the microcontroller on panic.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-qcom-ipa2-=
-support-v1-0-b8c03d7f69d2@mainlining.org?part=3D8
+support-v1-0-b8c03d7f69d2@mainlining.org?part=3D13
