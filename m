@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731023;
-	b=pDhDfoUhR3pq3b2sC3eZ2aRtA4GKx7S0pIKbLSm/PgtJxC5a5XllGVAeqCA9p+sfGATw
-	 VlO+rMpC+b0dRz7tAd+0qxoXNlNPgbdzA08OkuJOskCihfLREiUCd8JknwLH0fFUTv2Jk
-	 Qy3oVvtCYwBkPEPYYpUU/d/XtG/fU7VgZQ887piShz39B3FuaTEf4HvRgtqDbhaH/wP/o
-	 hgAQFO8X1V4A59xCdK5R8WTP9hYBkbe5jQQCfMbe2Q0jUKWH9rNsitthi5PuBtwpT5LUx
-	 qpXNevJJoCdfKgLZmE6HAeuYx+E/UQFoS08C4okbVvtOCyA6zOadlosVbyw1kLIiM1A==
+	t=1796731905;
+	b=0skD5xNLE35Dmf7F/37+qaN/ey8f5KxfNbDcL5pFUp7ttuxuc+/xupMxPeKysD4xzl5e
+	 zRbPd/YvticsAos3QP0LXZWdJURTJDG+PF8fNjvk7zJUYohYmYuNLaIIG/HmGptjfOysQ
+	 j0xUzV29SHGcIfhyEEsaY/Sx5iXH9ImwkyIFcwFPnG8/4D6VFdkwcgUoS6puk4aW0zCPh
+	 AOvsOyzjnahAjgLa+uwRso+Xqeds9x4+zl6wucLF8iJlRrNzy998RQQex5DKp6pON1++0
+	 14h1mD4ClwC/eyNGwXNCRxA/IcuWVc4VBdD70YvDVrx0c6pKOng/1dK2enpWeROZ8JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731023;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OATHcSrJHWiyGTBQ9bGt1iUD3vD3PbnYUYWhSTG+bjE=;
-	b=bBfsFEJknh4HsGOYf0G6RBc+uXm6S2wFWxsE8GPQt+q2xTPbDJGHlUbMqt5S4Gf7VXgg
-	 JSt7myMskBU3YRXmRlgKxZKJlqu+rP8dssO1Q5Qs0r/bsDvWD7jBmFpFQAafECXpW7pls
-	 t4UMHhlMbAFsy+4Mq1yy+h+OmcDNCc/EhafKyd0mvquatM1EDtHlMqlaZLnH2Ib4wUDG/
-	 i0KXt6j78foffl4qBwoc3t4gUIthbZjRdYsTNWJghryPQ3G5+BAcRcZUEYGunp3YZA2jF
-	 C67dRfvSQwlZfSrxURpD6erg8eTWnFBVFcAr8L78M8CglWpWa/qM0KT8S+evPrH5Zzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731905;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bjB8UvUeSleWq3u4Ic88v0KVdr/pMEZzFba4e5Dcqzk=;
+	b=IC/sQugfR+fJnTg+jn5mzsgsINERoNAZwGISeVpuLXz4Hy79FAJPK1m77CMl300/5066
+	 eWY8i9klCb1TcbdBW+zm5dKasVyyD4xdiMuQXksGGTH0A6rcaIRmibSka7P5qXZ+UIKob
+	 Ye3vu6M1kMb0xt8ukCEX1R/w3voMBtGPA152+ICZvR+p7gSrwEd3ZQFvZ/rKR10pctBaC
+	 tMijRlNtb9yGGMX9ElXkHD96cvmHbgfWyLBogsQfMXykFcCCo31lxG0Ixl7QyAqTMfav/
+	 yye4/F9xOWXDLtwRDpxbBy9cCNmjebCBrtp0LSpnbhfujHEXqbYURyjkQHH4en8EmEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OH4zl0ap;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A6c53l/9";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD82606A31D;
-	Tue,  8 Dec 2026 11:57:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 947D2606A333
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 12:11:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OH4zl0ap
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 637571F0092B;
-	Tue,  8 Dec 2026 11:57:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6c53l/9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2660D1F00A04;
+	Tue,  8 Dec 2026 12:11:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731023;
-	bh=OATHcSrJHWiyGTBQ9bGt1iUD3vD3PbnYUYWhSTG+bjE=;
-	h=From:To:Cc:Subject:Date;
-	b=OH4zl0apA5+M2zqmYub5y5gLOPVzfadZkbnN9cWMjroByBOKbgJLyU8RLa8mVdZMu
-	 N8+Td0/K+n24WuhwFr7YyVGiIo0ddVxMe2ViQ/k/OLc1BRxu2lYH7KxaaRALPuA6mB
-	 +f5fAbw2oLzKC1IA7u1AD6ugue/q9Uxf56L7uwKY7EXLdzW9Vwu36nFNvKPBHNw325
-	 shryvo7jHUpkz+svPfD0l2QP0Sd2fhn+PaJ9Tq9PgZassqvkmRjluQRS/vOnE6Zx7d
-	 XRiHzOwpJ0UfYsNIFvHAqBwOb3hbhZh9aFZdBeh6vlFBjW692Ki+rW0rI9WU9kkaHO
-	 WK3IitvVr+9ZQ==
-From: Geert Uytterhoeven <geert@kernel.org>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH] dt-bindings: gpio: renesas,rcar-gpio: Mark gpio-ranges not required
-Date: Tue,  8 Dec 2026 12:56:58 +0100
-Message-ID: <82760d1d522636f24cf48c451cc29acabf7a59b9.1796730892.git.geert+renesas@glider.be>
-X-Mailer: git-send-email 2.43.0
+	s=k20260515; t=1796731905;
+	bh=bjB8UvUeSleWq3u4Ic88v0KVdr/pMEZzFba4e5Dcqzk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=A6c53l/9QLg9OmqRBK8yDZkUANiaixvjjrpz1jFPmc0RIIUAm5e0qULt3LiPQ+DvF
+	 TpJFbvaxRCY7Rn2R8xvYa4hnHHf1n0cBYoXp1vIvAb9YKhRv3Pi0y3smOxleFQLCNc
+	 F5X4fWDQcclrXnbISwm4WRn2/NIMIoHpCFi/d0izSyQvIXkEHEfNJ8xdGPZhtG796p
+	 HAzAYRRarrEMnc32JRt83MvExnuGEcaq/bXR8AEq/nq2hsifOjvQ7AS2v4kWEimBph
+	 CRXDAGUnuNET1bPzLqA2DclX8WTPbDjhxJNHhOZlDLWM8RyOChiA4FnZPy/qddBdZW
+	 zI7f718vQx+PA==
+Message-ID: <sashiko-outbox-256412@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next 1/3] dt-bindings: net: airoha: npu: add DMA
+ pool memory region
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Chris Scott" <gilroyscott1970@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207120955.88611-2-gilroyscott1970@gmail.com>
+References: <20261207120955.88611-1-gilroyscott1970@gmail.com>
+ <20261207120955.88611-2-gilroyscott1970@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,42 +61,94 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 12:11:44 +0000
 
-From: Geert Uytterhoeven <geert+renesas@glider.be>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: airoha: npu: memory-region-names optional for
+  multi-region nodes
+--
 
-R-Car GPIO controllers are usable before pin control support is added,
-iff the pins used are still configured for GPIO operation, which is the
-power-on default for many pins.  However, without a pin control node to
-refer to, the "gpio-ranges" property cannot be added, causing "make
-dtbs_check" warnings like:
+commit a8f326396d0bc2b0eb737ca81c8b7cd07ac63ae2
+Author: Daniel Pawlik <pawlik.dan@gmail.com>
 
-    arch/arm64/boot/dts/renesas/r8a78000-ironhide.dtb: gpio@c1080110 (renesas,gpio-r8a78000): 'gpio-ranges' is a required property
+dt-bindings: net: airoha: npu: add DMA pool memory region
 
-Fix this by making "gpio-ranges" optional.
+This commit adds an optional coherent DMA pool entry to memory-region and
+memory-region-names in the Airoha EN7581 NPU binding so buffers shared
+with the NPU can be kept in the lower 1 GiB DRAM window.
 
-See also commit 8d447982585eacdd ("gpio: rcar: Convert to
-gpiochip_generic_{request,free}()").
+Link: https://lore.kernel.org/r/atCRsquzA1UxSpCc@mediatek.com
 
-Reported-by: Rob Herring <robh@kernel.org>
-Closes: https://lore.kernel.org/20261207180339.GA1439594-robh@kernel.org
-Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
----
- Documentation/devicetree/bindings/gpio/renesas,rcar-gpio.yaml | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml=
+ b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
+> index aefa19c5b4246..85d1b2b58d6df 100644
+> --- a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
+> +++ b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
+> @@ -42,22 +42,35 @@ properties:
+>        - description: wlan irq line5
+> =20
+>    memory-region:
+> -    items:
+> -      - description: NPU firmware binary region
+> -      - description: NPU wlan offload RX buffers region
+> -      - description: NPU wlan offload TX buffers region
+> -      - description: NPU wlan offload TX packet identifiers region
+> -      - description: NPU wlan Block Ack buffers region
+> -    minItems: 1
+> +    oneOf:
+> +      - items:
+> +          - description: NPU firmware binary region
+> +          - description: Coherent DMA pool for buffers shared with the N=
+PU
+> +        minItems: 1
+> +      - items:
+> +          - description: NPU firmware binary region
+> +          - description: NPU wlan offload RX buffers region
+> +          - description: NPU wlan offload TX buffers region
+> +          - description: NPU wlan offload TX packet identifiers region
+> +          - description: NPU wlan Block Ack buffers region or coherent D=
+MA
+> +              pool for buffers shared with the NPU
+> +          - description: Coherent DMA pool for buffers shared with the N=
+PU
+> +        minItems: 4
+> =20
+>    memory-region-names:
+> -    items:
+> -      - const: firmware
+> -      - const: pkt
+> -      - const: tx-pkt
+> -      - const: tx-bufid
+> -      - const: ba
+> -    minItems: 1
+> +    oneOf:
+> +      - items:
+> +          - const: firmware
+> +          - const: dma
+> +        minItems: 1
+> +      - items:
+> +          - const: firmware
+> +          - const: pkt
+> +          - const: tx-pkt
+> +          - const: tx-bufid
+> +          - enum: [ ba, dma ]
+> +          - const: dma
+> +        minItems: 4
 
-diff --git a/Documentation/devicetree/bindings/gpio/renesas,rcar-gpio.yaml b/Documentation/devicetree/bindings/gpio/renesas,rcar-gpio.yaml
-index 95f5175c7a9da097..a0d1fa66fee8aa9a 100644
---- a/Documentation/devicetree/bindings/gpio/renesas,rcar-gpio.yaml
-+++ b/Documentation/devicetree/bindings/gpio/renesas,rcar-gpio.yaml
-@@ -118,7 +118,6 @@ required:
-   - interrupts
-   - gpio-controller
-   - '#gpio-cells'
--  - gpio-ranges
-   - interrupt-controller
-   - '#interrupt-cells'
- 
--- 
-2.43.0
+[Severity: Low]
+Should this schema require memory-region-names when memory-region has
+more than one entry?
 
+The fifth memory-region entry can now be either the Block Ack region
+(ba) or the coherent DMA pool (dma), and required: only lists
+memory-region.  A multi-region node without memory-region-names passes
+validation even though the driver looks up non-firmware regions by name.
+
+An allOf conditional requiring memory-region-names whenever
+memory-region has minItems: 2 would reject ambiguous multi-region nodes
+while keeping single-entry firmware-only nodes valid.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207120955.8861=
+1-1-gilroyscott1970@gmail.com?part=3D1
