@@ -1,64 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747910;
-	b=ejt3tjXpmvU46c/hLZ+mOtmXs1vTUW0lUfwyGWJkoEEi5N4KVImmEwwm07yqFmO4Ja5x
-	 j1HbwiS0QV3NXCjsyJuSHxQYsYPCrgAQB+psk4HI0U9j1uACOXW+AL8AygQLqKhK5UX58
-	 2BWRwdHO2dWRiVY/QmzOO9wQUKqy5Ze5Ym4KZ5puDmLDk+6f6Dn7t6S44rLcAhreurG2p
-	 fPwJs1xtXWDVUK7oRQiOAP144peiQc4N9NB369tnNkRSdSTLgN8xjTspS/0BBWQKF7Gtu
-	 /0Fj0igbNVHwlrZpU62dzxN06HA7e0vQSm1K5Ee3KGiMb1C5/o0xJOgtRsFvnD8YP9Q==
+	t=1796747955;
+	b=OVyZcfru9ByotsCSoctM7sDTHVip47d7oxfuUSpay+rwjeawDHM93SBTRJmxwMoQClRu
+	 XK+yLPt24rVadkr8iBNynU0f8Q4eKo0pNdzY3BI2oabXXrHcLozXAx5BQaoIG9BRvT/NX
+	 cPGd3X59jyWKusKzXJCDHISkTnR7i0U6ke5qw97b2p5wJCSqzeO7J/985ueOFeNjqdRWF
+	 VmUHMzs8QZmgXUTh4bcI6GFQmF1R6pks0CULFOmUAB1pA/Nq/UQzWWiP35OF0hiS6b8D8
+	 LLzVfng0C9Oz6pOSLsNTn6bJjd5bfobJREf9JU+rxcZUCNwZyiUkHwYhJTTaLmww1VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747910;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=R+ncu0oLgzOE3Oa1PfVokYP140sWiTkaX6y6b8BEFHc=;
-	b=FMBLpxrvoTg7HidF195WroZIq16chpoaVu0+b9exuRl1+BJXtTsWcrceCxLMlliavOyo
-	 wiJTDsILY7NPeDa4KexqcirOyVb1K6jlu+/GJ/LefqDDp8re9aeJTcwbtErYHd0KKhrgj
-	 eABZY9X6ExCmfPOcVAfw+U0rU3BJB8YKVHmBv8SQLPez/CNaZTD23PvjwojuNSxAvITMs
-	 LJztD4Hpfnn3p0SdGY2KeBQbzYbkXo43Y2X59R/kqZ7mXhH3Bb7yTys+/oqcS4NYrKhlD
-	 Zd3N4dxpruFW8dZ7D46Ys+wfdh5xOcCJo6/fPgPpl1Ij0h7uJF3OOs86dpJL7xmF79Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747955;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2aW5ot/Yzw+ORTCQmS+Cl0goYwmLVGg7CV5UHyPZGJY=;
+	b=fBC/RGNYR1SkIkygoyFBK2TSWrQ6EzjBNAKIbxJtUThrKfZmlr5vKQ9s1Q3wKjlhZ4Be
+	 kxEkqQdyvsLnbKgCJdmw+QyQGzEEkEaZf9IH1a3jl1VX/EKQBeEmz2qTDwBWID+4OEGmQ
+	 SXIGZy4ECilbU+xEHB+0f5XmvdTMlLzopuG98JAzaH7sU35uOkNoxoGtIgvjEXN759CLk
+	 ufB67VmUjbV7xAgoJ4h/Oj0NrhT0I0IkrqZTSE8DB8pko+kMhUUk+DOGjBSAGYmg3LVTz
+	 hP5kIUQbI6pAmcWBsqWwLOXVzeeZh/fe6KPXStcQ7t9cFOqlY4HG8tHGTYYP8gUQLlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leS+Kh5m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6261F606A33B;
-	Tue,  8 Dec 2026 16:38:30 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=r8vVenuu;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D557B606A33B;
+	Tue,  8 Dec 2026 16:39:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D557B606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leS+Kh5m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01F241F00A11;
-	Tue,  8 Dec 2026 16:38:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747910;
-	bh=R+ncu0oLgzOE3Oa1PfVokYP140sWiTkaX6y6b8BEFHc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=leS+Kh5mHobG1iU1hpFzgYJmQ/0F/3D2ulh5q/JzFx58pxr6KzHsyAs+Tq3MqNqFx
-	 4s0oiJsGjOp2z+fp6Yj0T3gfrmZyphGKeBo5fhqqEUtbF2lr0k2+VFU4vAFUABxUb/
-	 VYlxaSTW4Zj1qPSpW8V9kZoxtO9t3PyIq3jgGhT35NdH5ya45/Wx0j6V4rl7zuRpiT
-	 B2a6v1J2rzowZzsWmTtkDn8RnnsUfLRpiUbzXZIU+TB6q4gDRtQpt54QJrq0N4u0go
-	 s1yT5dMlpz0VF0rFrjdjrEGLsstg/p/D9+1SGmjIG7txo6DZrwLBwzMRtoLOu0y83A
-	 M7zXvtOFaH0eQ==
-Date: Tue, 8 Dec 2026 10:38:28 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Luca Weiss <luca.weiss@fairphone.com>
-Cc: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-	linux-media@vger.kernel.org, Bryan O'Donoghue <bod@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>, phone-devel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	~postmarketos/upstreaming@lists.sr.ht,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Subject: Re: [PATCH v2 1/2] dt-bindings: media: qcom,sm8650-camss: Fix
- swapped clocks in example
-Message-ID: <179674790807.920286.10955713875391015912.robh@kernel.org>
-References: <20261201-sm8650-camss-clocks-v2-0-aa78a823751b@fairphone.com>
- <20261201-sm8650-camss-clocks-v2-1-aa78a823751b@fairphone.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=r8vVenuu
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 675021476;
+	Tue,  8 Dec 2026 08:39:11 -0800 (PST)
+Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A42A13F86F;
+	Tue,  8 Dec 2026 08:39:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796747954; bh=SaPVM2Ia8v9jN+gHzknHmB/snFX4XDVVZDangL3jGng=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=r8vVenuucLKaBRDVRGr19tJoRz+d1T4mLV9h3Y62AD1syr1QClp/onE4xtCnUnlMI
+	 THm/IoDZVgVAPHbWm0EByzeJsfptDDRh3WDwz/5wPKv0Sq9jQrzeQMDE0ZX9nfRFeS
+	 527U33piNrwVBO7lrR+avT0RBW1TCTmo9sw9590Q=
+Message-ID: <1b7cbefe-9b93-465d-a116-ea91649747ca@arm.com>
+Date: Tue, 8 Dec 2026 16:39:08 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,22 +53,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-sm8650-camss-clocks-v2-1-aa78a823751b@fairphone.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 1/7] arm_mpam: Fix the RIS index range check in
+ mpam_ris_create_locked
+To: Yin Li <yin.li@oss.qualcomm.com>, James Morse <james.morse@arm.com>,
+ Rob Herring <robh@kernel.org>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu
+ <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>
+Cc: Andre Przywara <andre.przywara@arm.com>, Drew Fustini
+ <fustini@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>, Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
+ trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
+ ganapatrao.kulkarni@oss.qualcomm.com,
+ Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
+ Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
+ linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+ devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>,
+ stable@vger.kernel.org
+References: <20261109-mpam-resctrl-dt-knp-support-v5-0-150335a79381@oss.qualcomm.com>
+ <20261109-mpam-resctrl-dt-knp-support-v5-1-150335a79381@oss.qualcomm.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261109-mpam-resctrl-dt-knp-support-v5-1-150335a79381@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+Hi Yin,
 
-On Tue, 01 Dec 2026 17:01:18 +0100, Luca Weiss wrote:
-> While CSI PHY 0 uses CSIPHY0_CLK for "csiphy0" and CSI0PHYTIMER_CLK for
-> "csiphy0_timer", the CSI PHYs 1-5 have those swapped around.
+On 09/11/2026 10:05, Yin Li wrote:
+> The RIS selector field is defined as MPAMCFG_PART_SEL_RIS (bits 27:24),
+> which is 4 bits wide and gives valid indices 0..15. MPAM_MSC_MAX_NUM_RIS
+> is defined as 16, so the check should use >= to reject index 16 and
+> above. The previous > check incorrectly accepted index 16 as valid.
 > 
-> Fix this situation by swapping the clocks around to match.
-> 
-> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
-> ---
->  Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
-> 
+> Fixes: 01fb4b822472 ("arm_mpam: Add the class and component structures for firmware described ris")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
+> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+> Reviewed-by: Ben Horgan <ben.horgan@arm.com>
+> Reviewed-by: Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1]
+
+[1] https://lore.kernel.org/linux-arm-kernel/20261208163130.1840164-1-ben.horgan@arm.com/
+
+Thanks,
+
+Ben
 
