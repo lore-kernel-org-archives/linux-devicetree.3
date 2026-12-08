@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752508;
-	b=GACfW0fA5gZpyCfpwIxjJiPAG5eUnzvmJR9B6NdPFBZv1muKpANXG2rzk0tddAhnCi6k
-	 NJionFftSpKrF4dx7FVx0idHI/fQN3hN3jHOCNxd8zjeQYvsgdNKmPo5kLEsfTy83LM7M
-	 G/iOaTpdakLQIhyvc6WM/jD2A7ZuqIsi7/hMdWtIf5iGDo4sOwVhfUpVFUvw9kIfbQFkr
-	 ALQ1XKdN5F0sfDKkOHpo7L6dZYRh8DZsvynHST+VByExnv4VentagnlMRM9oxsSdTuCL3
-	 xEmoHc9VUTFymAjKsRqycFUufOXJP62fpCCCFQ6QXfXlFJLGQiSw96YDTAO0M7it+lg==
+	t=1796752551;
+	b=vKISoejnyzSuLZyIJoAD8dgRTfbYoVJC4vSNQhXTJTEQ6Op4h0MA+w7C/YgRC+WewD8P
+	 VJUMYI7ajoJ95mNfdHJsCVF+rOhvPGiKjHVmn+hhA1ZwylPJE3A1d2J/4cR3o0kMJr1/n
+	 q4EI+NSjMEHffPT0mFdlxVptojmPs5z2fTHlESPDGKvfoWNusDOr3cHiJ5xOL53V+ovkZ
+	 ePS8W2+YX6yIalJ4aHKhtYXS8Xn8THPrXjf/Sq1Jc266ay3I8hrYFiwT1J929kYp+S6VZ
+	 RiLlQlhUJmyOHJXsAWv7T/qey71d+slFuc+LAsn8TOJZmJmpTHN00DWKqG958f8huoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752551;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
@@ -15,37 +15,37 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
 	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
 	 X-Local-Domain:X-CMAE-Envelope;
-	bh=pREi9WVcJnDDPpx5ZPuhMpNRLZTrWiHzS+cT5be+QVY=;
-	b=YkxEDLfDc9ejuCIxcAvRourkfF1BktcdjlQycoBmrlrzAPn7ajYpPQgx1rcfAVcn0DBQ
-	 pQdxWAmshLd+i51Yqac6jXO2jHVf4i0AokcXDND586cjvKTuxO6yO51teTbA0Q8zGQavT
-	 hOBGLCp+GFSXqalTSAg/naazAiegYLuK/ETJ1xq945tg/jEUPblbNmBNF96DerI0PalZZ
-	 TgM8THr6qdhAZuShv6qvnsUb/MIMK6lhREne4RHikd5hlXJLopiJ6mS3PU2udE6J5eKkm
-	 troz/8arkjahgJd99fBS9mOkiRzPGRWHWJl1NpKeFfWjGjlRiEyx8CwRfdzBQkUiecg==
+	bh=PV9qclBovqfGQIJzoVmLbCS9HspYd2a8LDLG5GHsSBA=;
+	b=GTGEBKOTTc6BZQlsGxtIxRaoDwQPxZPEKSuwnZfsppZvCq3LaNzOEZOnv0japIH/mfE9
+	 bW7vy00ReD996f7B6Ahz7B+uUOYyCMzt7DBtHJFqiDqVEmdUF+tdvhTKlvLXmXXNJNOoD
+	 LfxtjvAtmlziyXHfXjIucmmLCybTXSIfQ5tD1VvT7m17wXGCWASZqhI10/Wmgq209KRtF
+	 +Keauj2UkhRQsCgBoiIgdbI9JFDzv2LYrDTUmvsI5QRjAIqzVnFlpIrNn9Jp+DrsiuCvF
+	 Pwf93nqxET3xYe7s7rV9Zj1OemOH6A4pP3S1fuK8jK1sGm5Wl6MkLaQ0QBCbAL/D2vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZQWLVgS4;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=lGX7dudC;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99BA606A32D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 17:55:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E99BA606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DF1606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 17:55:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12DF1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZQWLVgS4
-Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=lGX7dudC
+Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
 	by cmsmtp with ESMTPS
-	id ayaVxC3NjV16IazP9xuw0P; Tue, 08 Dec 2026 17:55:07 +0000
+	id aq7IxTdKkyb4YazPqxwAn7; Tue, 08 Dec 2026 17:55:51 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id azP8xFB6ouGcDazP9xd8tw; Tue, 08 Dec 2026 17:55:07 +0000
-X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b18447b
+	id azPqxGE1kkya2azPqx3WFS; Tue, 08 Dec 2026 17:55:50 +0000
+X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b1844a6
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=Q-fNiiVtAAAA:8
- a=cLnqpbAJoEb431QjH4gA:9 a=CjuIK1q_8ugA:10 a=VCH6RX_xyMsh1vI9b2MT:22
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=MvuuwTCpAAAA:8
+ a=VwQbUJbxAAAA:8 a=pYUB3rPNxVkG2UVf4jEA:9 a=CjuIK1q_8ugA:10 a=rJZlOtsc8RcA:10
  a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
@@ -53,32 +53,30 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
 	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=pREi9WVcJnDDPpx5ZPuhMpNRLZTrWiHzS+cT5be+QVY=; b=ZQWLVgS4nbN9f3KguUJtwgmkHO
-	aRRBjnyS2DrLcrUjQ9j+iYOReEphtI6xRmXZqmY/yMQyRK9/evnWqvmFNgfGG8mRcgrcOpXdeKsGd
-	BI2muMXfajxjFqyYhKUGJVeNuTPq5cCM75qoRGW5mXNuGBRQ7OqBLkpOvQnzYe7JJ2jtYxRcFz1yT
-	g7hiY2FlWFb2Pl96R04/mgjlb+VyUC9HjnowUsSVLlN2++jWBm9wzX4wUpupcY5qrmQktYglw/w2a
-	cFw+ew54mkjVS6KFfU+dll0Ey52viXkVExmALvUdMfepKZYmjnNU0+K2aVmBAnqjIikNALQ9xuHDK
-	SjR1klvA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:45122 helo=server.roeck-us.net)
+	bh=PV9qclBovqfGQIJzoVmLbCS9HspYd2a8LDLG5GHsSBA=; b=lGX7dudCVGMwT4fzMm9011LsOx
+	pH7jzd2yV0vDGiq1XkM2CLFPT54mg4NWOzXeMmTcoJgw2/8Tb8Q1yUDObCeGcn9latpnkwoCWunsF
+	3y5t+3ChbJw1z2IdIZ664N8u3NGxfqXgx8phUkjIWx42yTWsysLp7DfUhDgRKdDAiq+uxH1Ms9X/G
+	kz+8Vz7cfJvTvTDuH1GNjyn6Onfo0uLkIoi7CtsTQyLX30Omikmtuek5ogw/6GVYMKb87eiwCNGmq
+	VASX+coG5kXCopIVWSkadkMuq4FBVOQUXkEx9Q4DvdtJxbTlu7zCvVME3DlVOh/l1F4ZmrsaOp3EN
+	qZ7e+wqQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:40884 helo=server.roeck-us.net)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xazP8-000000019I3-1uhR;
-	Tue, 08 Dec 2026 23:25:06 +0530
-Date: Tue, 8 Dec 2026 09:55:05 -0800
+	id 1xazPp-000000019cU-3M4t;
+	Tue, 08 Dec 2026 23:25:49 +0530
+Date: Tue, 8 Dec 2026 09:55:48 -0800
 From: Guenter Roeck <linux@roeck-us.net>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: linux-hwmon@vger.kernel.org, Yuval Raviv <yuval.raviv@broadcom.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>,
-	bcm-kernel-feedback-list@broadcom.com
-Subject: Re: [PATCH v2 3/3] hwmon: ina2xx: add support for TI INA236 power
- monitor
-Message-ID: <48271d11-51b6-4a91-a643-cab9657d8103@roeck-us.net>
-References: <20261201174532.3114634-1-florian.fainelli@broadcom.com>
- <20261201174532.3114634-4-florian.fainelli@broadcom.com>
+To: Debjit Ghosh <dghosh@juniper.net>
+Cc: linux-hwmon@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+	rdunlap@infradead.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, linux-doc@vger.kernel.org,
+	devicetree@vger.kernel.org, debjit.ghosh@hpe.com
+Subject: Re: [PATCH v3 3/3] dt-bindings: trivial-devices: add maxim,max20754
+ compatible
+Message-ID: <454495ba-f75d-48ba-90e2-a68162fddd4d@roeck-us.net>
+References: <20261202012744.2802478-1-dghosh@juniper.net>
+ <20261202012744.2802478-4-dghosh@juniper.net>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,7 +88,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201174532.3114634-4-florian.fainelli@broadcom.com>
+In-Reply-To: <20261202012744.2802478-4-dghosh@juniper.net>
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - vger.kernel.org
@@ -99,32 +97,26 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xazP8-000000019I3-1uhR
+X-Exim-ID: 1xazPp-000000019cU-3M4t
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:45122
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:40884
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 17
+X-Email-Count: 25
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfOxFzi/RlWpCzNhI0zSKrQ/AeNyssZkLerUWHCnBLmRZaB3MmrpZHAiuxSfHgcmeAS5SuX/R0DsJ9LN+tY+gcTOV+elqVJgVmaIUqke1BgkGnAoaIM+M
- X8GgqY9qsV0Xjox8EX9Od+tkTXM4pIrdNiS9y0YUj95ckBkI5pNR6YQRAUCll8Nm7QUUwnnXQYx2GiADM8Plu7wMmDFj+o6R02s91sqGZN0e32FPriiyAnDO
+X-CMAE-Envelope: MS4xfFRI2FBB5nFMubajNLF5Wqs0I3oUgRtskVub0i4QKWy6bon1BRmv2sPq8trAmlb8YLUzKWK9+Kn8XlatHI8UUMKSv2vHFlgQ+2in34Q2E2qOoLMPKW+I
+ S5v9qneiIi3m8whFO5NtCkyvbqWUekIXr6+KoPWEAnS5sZvnzb6IaSlWGWuhcvKGqqdI2OPHXAFpTNJRwXqXCbAECwPu4xmw70WboyvNm358lheAWkVXMODA
 
-On Tue, Dec 01, 2026 at 09:45:32AM -0800, Florian Fainelli wrote:
-> From: Yuval Raviv <yuval.raviv@broadcom.com>
+On Tue, Dec 01, 2026 at 05:27:44PM -0800, Debjit Ghosh wrote:
+> From: Debjit Ghosh <debjit.ghosh@hpe.com>
 > 
-> The INA236 shares the same electrical characteristics as the already
-> supported INA232 (calibration value, shunt/bus-voltage/power LSBs,
-> alert support, update interval), and no code path in the driver needs
-> to tell the two apart. Add it to the I2C device ID table and OF match
-> table using the existing ina232 configuration, and list it in the Kconfig
-> help text and in the driver documentation.
+> Add maxim,max20754 compatible to documentation.
 > 
-> Signed-off-by: Yuval Raviv <yuval.raviv@broadcom.com>
-> [florian: forward porting, commit message]
-> Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+> Signed-off-by: Debjit Ghosh <debjit.ghosh@hpe.com>
+> Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
 Applied.
 
