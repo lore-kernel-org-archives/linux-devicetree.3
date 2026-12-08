@@ -1,44 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691026;
-	b=J2ui7fj150aHvuMQ8d5uERFY1IBXbdJMLgZMifcK/lqyXFtLSwWRfY5GZHv86ZGlVk5W
-	 vGlvtSF0UfK3lUoePtrUzMshjLW7DZArj6AN9bPQjXtWPKEdog0oNrzg1+xuGofNhSBmk
-	 2TPBK0HN4x/uWoYfy9HWm47wpzd1tKC/Pbe6bhe9mPYwJSM23lemKIJSPxJPbnI5zqFol
-	 AtTaaJYbkrnDCq72r5of2BI1jdwftUgAayT/p5TG+Mt+I4Y6LxcgO4dxO3why9ncpRd7i
-	 tZ7O9q8/MF4zd4BQzgG4bOxiC8vEXto3z413Vq6fD8C7g07oESt1gcF+MgnQhyTMPNQ==
+	t=1796691214;
+	b=X+MN3swQdRhroJJ/h90YKoitPJm6Bjwo8S4U4FOB8IIk9iVSZsqULD5B6PQdlOkyhSxY
+	 +v2suzgDHrOEdE4Q9KLrIvyhExRczNt/V9iJ9njyPyO7C4TyqdvTQ3MLh7tip1n9OwtLN
+	 wi7q8/I+1wrJrE0+EfyxAb+fUX8XtUcqUVLCUGazrwR0OuoaHzoth5Pyd59M2TEqfhKWt
+	 aHrW7jgU/DFuk81/17tG2MFJGuqWyXCQ6HXMmExCWpivp++fsbkZYLFdI8ET2esz/GEkH
+	 C+hyjjtjU3ZeOK2h5KuSnO81KxgbsLGmBQugL53bWi6cjBrpy1kFkoNwSY2k9a6chiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691026;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=vbxoSb2y/VSZEnfKRDJoM5h9pQU43K0x+a/Ebtn/i3A=;
-	b=GkM3oQLBaHqE7iRBkJFEmq5P0+nGSHgeb3vunzp/VpUaZdWCodeaLwWb0zykAH3maLQV
-	 xIR0On8xdl2SwtFFs0LrPEqdk2rK6tuHsuYdmHGGqDgAnMde7/NjON/pYNAPTiXRZP22Y
-	 yf/Ab8J2bw8J5N3NKZDqTArRT1bdHSU5TOCIW5dHt84ox6pkp5sMU5eNKvGEMzNhE2OtF
-	 Wii9KfeK9sKadSJhSOE2BifMjrQWQ6bhqWHGWGmjoNMf17pcjTDv1Zh3fJmQrnT6atb4Z
-	 6143O4NX3TuBJiEukMEjAptLy/yuqv8wtdoHfb4vyOMrtimtfyrPKVyVlnPzt7mZPmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691214;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=F6P0VpRTwo5oospJCvvb6vlgO/pR7VhAM4kOgNV0Wt0=;
+	b=Sfy67eUt9FvVQwXObtzb7bUBkZNe+qafNGz0ghe9mYIyRuE+On0AcYwQ+bhZ4b10InBO
+	 pXpzklpUK8nq+Qa8r8sGBZpI98+1K7BNOQYiXb7P56Sc7xTGIsDfN1PEZ+d0zqm1kIMJ/
+	 SSSmOgS+pzX1D0Mxb4Ao0CyYD+SfVLWiW3yh/fOoZkfBRC2KLDm73I/lXXLDmApemvsKv
+	 WcCz/pSpKYB+LHRP5tAnXx1emlTUtldu1y7J3vckwaahJim/QDsREvU9m1jdS+Zt62wVW
+	 Am1V7sswfQKKGQBoIWcr0Y/o4TdE1Pw7TZhqAHW6bigMnhU8L+mhMn2YoRoNk9T3y8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Cy0LeQgM;
-	arc=none smtp.remote-ip=156.224.83.164
-Received: from mail-m83164.xmail.ntesmail.com (mail-m83164.xmail.ntesmail.com [156.224.83.164])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYbzU1pO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E4E2606A31D;
-	Tue,  8 Dec 2026 00:50:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E4E2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72004606A31D;
+	Tue,  8 Dec 2026 00:53:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Cy0LeQgM
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7010d416e;
-	Tue, 8 Dec 2026 08:50:13 +0800 (GMT+08:00)
-Message-ID: <c94f689d-64ec-4d01-964d-ec30f883d819@rock-chips.com>
-Date: Tue, 8 Dec 2026 08:50:10 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYbzU1pO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15DCB1F0092B;
+	Tue,  8 Dec 2026 00:53:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796691214;
+	bh=F6P0VpRTwo5oospJCvvb6vlgO/pR7VhAM4kOgNV0Wt0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LYbzU1pOkc3o/L4lTvwaAFyXPFakI/Rt4npOud+VttwmpH74mnZBNWGFguRvd6LL0
+	 1NJdests5O3szgiKif96v5lxhcx4pK8fvXdpbLj1hpR97BtdjKqq5cKP9tpSrbzBTo
+	 I50Jyk3lXLr4Kh97fjwew7UFjAEQMY5X2XrDH/XL1gyxQsjSbuKhAE59vA56uBe0Jv
+	 u2kv3abuSDzT7DP6k08gNLbFz2s4igRcON4OJSMkioty3wmmGWms3E3MDoOGagJf7z
+	 IuntfPgCFqR04KH6cQWzbhEEP9D9DxHeGXxNy1MkBj1bWJBRrtTKbRuHw8WJe/GA9n
+	 3BThyTNbQpa4g==
+Message-ID: <sashiko-outbox-255496@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 5/6] Input: aw86927 - handle the AW8693X play and
+ boost register layout
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
+Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261208003938.641444-6-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261208003938.641444-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261208003938.641444-6-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 00:53:33 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -47,111 +60,101 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, devicetree@vger.kernel.org,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- Kevin Zhuang <kevin.zhuang@focalcrest.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH 3/4] arm64: dts: rockchip: Add Mixtile Blade 3
-To: Ricardo Pardini <ricardo@pardini.net>, Heiko Stuebner <heiko@sntech.de>
-References: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
- <20261206-rk3588-mixtile-blade3-v1-3-49e5e73f3968@pardini.net>
- <90471fd0-37eb-4d5f-ae81-297077ef5db5@rock-chips.com>
- <0543a8a1-b303-4268-8545-5fb0494b7f12@pardini.net>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <0543a8a1-b303-4268-8545-5fb0494b7f12@pardini.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25321306b03a4kunm3f983aff5c9dc
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTktDVhgdT0hOS0lOTRhIH1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=Cy0LeQgMraOjn7DtleqiYKMFLD8QcOvO5Zg/0PTo2h8mPTYtv9cv7bHzjrzHHB6EqUhxMQ5TQMudAusutqy7qXjKo7CfmqDypod74TsruYpF4wI988gn2iJghFaP+XqAQAOL44Ig7EycszjHLd7j0f1C/4TWqePQITlDLCuRUHs=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=vbxoSb2y/VSZEnfKRDJoM5h9pQU43K0x+a/Ebtn/i3A=;
-	h=date:mime-version:subject:message-id:from;
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] Input: aw86927: missing Fixes trailer for commit df53055c540f
+- [Low] Input: aw86927: commit message inaccurately describes per-model
+  bits
+- [Low] Input: aw86927: direct return in aw86927_stop() breaks input
+  style
+--
 
+commit 7b7a70e747f2d319a0ea529576e01391612e223f
+Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-在 2026/12/07 星期一 23:42, Ricardo Pardini 写道:
-> Hi Shawn, thanks for the review.
-> 
-> On 07/12/2026 10:41, Shawn Lin wrote:
->> 在 2026/12/07 星期一 1:38, Ricardo Pardini via B4 Relay 写道:
->>> From: Ricardo Pardini <ricardo@pardini.net>
->> ...
->>> +
->>> +&sdhci {
->>> +    bus-width = <8>;
->>> +    no-sd;
->>> +    no-sdio;
->>> +    non-removable;
->>> +    mmc-hs200-1_8v;
->>
->> This is redundant, as the sdhci driver already reads the supported bus
->> speeds from the capability register, except for HS400.
-> 
-> Indeed; this was meant as a "HS400 doesn't work" marker from a while ago.
-> I forgot about it until your review.
-> The vendor kernel (6.1-rkr7.2) works with HS400.
-> 
-> So I investigated a bit; in the vendor kernel, Yifeng Zhao (in ed08d01ec6a94)
-> changed the RK3588 HS400 TX DLL tap from 0xA to 0x9.
-> That was only a few months before the mainline port, which has 0xA to this day.
-> 
-> I've just tested, and on Blade 3, HS400 works fine with 0x9 in mainline.
-> Unfortunately, the driver ignores rockchip,txclk-tapnum DT property for HS400.
-> 
-> Do you think I should submit a separate mmc series for those (0x9 by default,
-> allow for DT override)? I suspect it might help with other boards too, eg,
-> Armbian has downgrade-to-HS200 patches for Rock 5B and ITX, and I think
-> Sebastian/Collabora has the same (added him to Cc: here).
-> 
+> Input: aw86927 - handle the AW8693X play and boost register layout
+>
+> AW86937 and AW86938 share the AW86927 register map with two differences
+> that matter for playback:
+>
+>   - the boost mode in PLAYCFG1 is a two-bit field at bit 5 instead of
+>     bit 7;
+>   - stopping is a two-step sequence: select PLAY_MODE_STOP in PLAYCFG3
+>     and then issue GO in PLAYCFG4, as the dedicated STOP bit does not
+>     exist for these parts.  A standby timeout after that is a real
+>     failure, so return it instead of forcing the state machine.
+>
+> AUTO_BST is at bit 4 of PLAYCFG3 on all three parts; on AW86937/AW86938
+> bit 2 is BRK_BST_MD, which selects the brake-boost mode and has to stay
+> clear during RAM playback.  VBATCTRL bit 6 keeps the same meaning as
+> well: 0 selects the software tracked VBAT value, 1 the RAM/hardware
+> compensation.  Program both bits per model instead of assuming the
+> AW8693X layout differs.
 
-I think the upstream sdhci-of-dwmshc driver for Rockchip part
-is missing quite a lot of SI configuatation which is Soc
-related instead of the boards. IMO, no DT for them is needed currently
-but it's worth porting struct rk_timing_priv support to upstream[1]
-for each pdata of Soc.
+[Severity: Low]
+Is this last sentence accurate?  AW86927_VBATCTRL_REG in
+aw86927_play_mode() is untouched by this patch, and
+AW86927_PLAYCFG3_AUTO_BST_MASK is still programmed identically across all
+models; only AW8693X_PLAYCFG3_BRK_BST_MD_MASK is gated on the model.
 
-[1] 
-https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/mmc/host/sdhci-of-dwcmshc.c#L223
+> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+> Tested-by: Joonhoe Kim <26rote@gmail.com> # Lenovo Y700 Gen 5 (TB323FU)
 
-> Either way, I'll drop the mmc-hs200-1_8v from v2.
-> 
->>
->>> +    status = "okay";
->>> +};
->>> +
->>> +&sdmmc {
->>> +    broken-cd;
->>
->> no detect pin?
->>
-> Me and Kevin Zhuang spent some time on it, as I knew you'd ask.
-> I tried to explain it on the cover page:
-> 
->    The microSD slot uses broken-cd (polling) and no cd-gpios. The
->    socket's card detect is a separate mechanical spring contact, and it's
->    unreliable. The SDMMC_DET_L wiring itself is fine (GPIO0_A4, external
->    100K pull-up, [1] page 24).
-> 
-> Would you rather I added a comment to the DT, or to the DT commit message?
-> 
+[Severity: Low]
+This fixes AW86938 boost-mode selection, BRK_BST_MD clearing, and the
+stop sequence that were broken when AW86938 support was added.  Should
+this include:
 
-No need for that now, I was just curious about it.
+  Fixes: df53055c540f ("Input: aw86927 - add support for Awinic AW86938")
 
-> We've also considered including the cd-gpios + pinctrl _together_ with
-> broken-cd, but that seemed strange (and the driver would ignore cd-gpios
-> if broken-cd is set).
-> 
-> Thanks again for the review,
-> Ricardo
-> 
-> 
+> diff --git a/drivers/input/misc/aw86927.c b/drivers/input/misc/aw86927.c
+> index 699c92a1ce8ce..bd5bd6313c1b8 100644
+> --- a/drivers/input/misc/aw86927.c
+> +++ b/drivers/input/misc/aw86927.c
 
+[ ... ]
+
+> @@ -312,23 +324,38 @@ static int aw86927_play_mode(struct aw86927_data *h=
+aptics, u8 play_mode)
+> =20
+>  static int aw86927_stop(struct aw86927_data *haptics)
+>  {
+> +	bool aw8693x =3D haptics->model !=3D AW86927;
+>  	int err;
+
+[ ... ]
+
+>  	err =3D aw86927_wait_enter_standby(haptics);
+> -	if (err) {
+> -		dev_err(haptics->dev, "Failed to enter standby, trying to force it\n");
+> -		err =3D aw86927_play_mode(haptics, AW86927_STANDBY_MODE);
+> -		if (err)
+> -			return err;
+> -	}
+> +	if (!err)
+> +		return 0;
+> =20
+> -	return 0;
+> +	/*
+> +	 * The AW8693x reliably reaches standby through the stop mode above, so=
+ a
+> +	 * timeout there is fatal; the AW86927 sometimes needs the nudge.
+> +	 */
+> +	if (aw8693x)
+> +		return err;
+> +
+> +	dev_err(haptics->dev, "Failed to enter standby, trying to force it\n");
+> +
+> +	return aw86927_play_mode(haptics, AW86927_STANDBY_MODE);
+>  }
+
+[Severity: Low]
+This isn't a bug, but input subsystem style prefers avoiding a direct
+return of an error-returning helper in functions with multiple failure
+points, keeping the expanded check (err =3D aw86927_play_mode(...);
+if (err) return err;) followed by an explicit return 0.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208003938.6414=
+44-1-xiaqinghuan@mail.ustc.edu.cn?part=3D5
