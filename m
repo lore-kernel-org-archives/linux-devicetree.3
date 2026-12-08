@@ -1,86 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718315;
-	b=KrZ8CpZMR7OVm21wrML/yRFPzJRy+U2B2E9ygkvdOap5Et0lHm3trlokdPz4iDRwt3IS
-	 OPzQ1WV3BA2k64USAQrOKl5L/FJKemOZZuxGsDnwwgY2m9B0OypETubHEOpEUDEVG6vSF
-	 qceQwT1NXLDIuq+0UmC2EU/lxn8QnqkleJu/Gq1Hy31BXKtCyQdRJ4XhZ1DafcltTIkqK
-	 7/MobAXk4O7AuZHM/jzS/WHGaIGm5f7yNQ+9R9q53B1sa0YNHZDSFDf1ohH7d9DAZLneT
-	 M5PZHwG2FtJ3O/17YpZe5E2qXFeLxMy9yas8AB66PD1pQG8y5E6EfR/mmYlNVRlo8OA==
+	t=1796718712;
+	b=IxuMjZfBzvAneAgxmNbKJq65iX1O+1vpgw6xfcmw/KX3mw6FNjeabyduBE7T66X2ev4F
+	 X0tO6FIiVfJxVq5wBcSKrbDMGHtDXjNYEbUBuwV0HX970kXl+OP3XEN62A33+r4qDdxmy
+	 bcH8hFraawD4qqeCK0xoe3sMHC/iX2vW7jcX6TG9WducwQQOp9Qn6AitL0m4+zFo+7KU7
+	 C9+zQMghd8w7Dq+AxxNRk5Bt/P3/VJprCbh16QxjdxG8zOQroBmPZqLbxhBqUqNXDE0tN
+	 vtxLfaTaeKVAesl7bjpGAq9AgaD+bThT2axzcM3V55Bk0sSMcmHlJ8BPv43yMEFp/xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718315;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=4Cna1RHGA1vc5JW97cqUH12X6+vp/KXfuxFFWZHc5Bk=;
-	b=veBRTnhoFMS4JTndt0ltJlPUJxDarAMlAva5fmt5UKZcPRs+s8tpt//o62rzYZg8s0QS
-	 rD+x7cBBKKDKa+g3xcbxqFkp02WIV8CuT0A5SUs6+JKHFD9EAPcO1rkkqt+EONStYBbJq
-	 CIJRrLgktYHzx/SZWM3Pc4zwGU24z5I2mf0CowL4cEzeLWR4lcSfYxRDPSSlnP5dRMPLw
-	 uAcs/CKdRAiB/7GmHyim+Qn8s9SKKGfln3kBEpkGWKGxohL5iQm4J1uJghbNBcQrShaQe
-	 xo8MI9HC22mpNFR2kRFd34hHgQZy0Pzvvovz6bb23nPp4QGCIz3f0PB7St+PGXOTJDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718712;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=U8VrnEJdMszywmtjTEAlw8bAbxBTxJDCX36qnGcMIAU=;
+	b=0YmWTo8Genxsho2Svryi5mxAoZVK3x27zySlYMbZICNG1luPlz1EynAsgjHZnvaWStnF
+	 HbE9SsStm5DTrZ1obRF5NJRFuN2mbrWiQ74C2RdII5cvKEZizq0q+7hdwo0Bo2wITdkRx
+	 KJKa0lh+TJ4IrM2GXC6FNVqH8bUtfPeTfwxshiwVOXNupygsZtJmk5v0pQWj+bc3eetMf
+	 iIjMFBrH3b22cxd+N49dn6ABDVpABPFYn8Vtb1tsCKAMHnLvN+WPz8YSOZpm25eRJ0AJ1
+	 FjQaOZ4u3WzRsaChfHRYWoB7n8fQsZanZ8iZrxaTcMwJ1gL7lcwCWhK/NJz+VFXa2Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gU9LClaS;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IdNNK6m4;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=higVeHVl;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962EF606A334;
-	Tue,  8 Dec 2026 08:25:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 962EF606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 463E6606A699
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 08:31:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 463E6606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gU9LClaS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796718315; x=1828254315;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=dcrDL5jToVbIUJVXNhBAN+3lVVlxuLA9FTnJB2L+JsI=;
-  b=gU9LClaSuqBNqv5QG1fIUwD2MuaJ8iEGTzb0E6wtz/SaxGQTL8khzt7X
-   UCdVj+zda59xwtPUmqg9NTptOFpxrxEv2c7qm3cZN1tv+iEqjTzEXsuAd
-   Fq2RQ6DD3jcjZxNjD2upVpDA56DHjZmaQpJem/q6YBjTdE5BS6xOcw8vW
-   B9sIfAqUI8tIPUrpxmSo+ZduqqyEz9R7GpvA05t7LwPdrszxEZBcxdD8e
-   GV6UqYcW3gUQSZlpBz1v4bXxMQUFaz92H3Z7FM5W4QKgc02vlbV2OROmX
-   1SqdQVTM/W69j0bUd7+mb+a5f8kuF3+40E0zqiLmIZUf0n4L8AexQ8rcU
-   A==;
-X-CSE-ConnectionGUID: HTZ0zfFbS72dOG9VrcKQEw==
-X-CSE-MsgGUID: QnA3PQYfT0GlKjVSeTUwSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="233769"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="233769"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:25:14 -0800
-X-CSE-ConnectionGUID: WbvKs7IAQa6aHfvwdgm46A==
-X-CSE-MsgGUID: 1Q8T5mi5S2eNZ87m6C/1DA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14858960"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:25:09 -0800
-Date: Tue, 8 Dec 2026 10:25:07 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: rodrigo.alencar@analog.com
-Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org,
-	linux@analog.com, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH 00/11] iio: frequency: add support for the ADMV1355
- upconverter
-Message-ID: <axe-4wL5EUjIg81y@ashevche-desk.local>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IdNNK6m4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=higVeHVl
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B87op1s2448564
+	for <devicetree@vger.kernel.org>; Tue, 8 Dec 2026 08:31:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	U8VrnEJdMszywmtjTEAlw8bAbxBTxJDCX36qnGcMIAU=; b=IdNNK6m4yXH9CF1D
+	viX5VV+CKqM0Alxkcj9/gFU749WpWoQvqH6j8nyGixJYeM/CHxoSvM492ldF4U7m
+	Yth3c37pO076Q4QRfG8DHHk2yfxrvyQAsVDY6ZMMqtbfzLgrcNcXfc5bT9HMXOtX
+	sjEQ7mt9rkw/WOILps2VRt6AkgdrDqmnXmIepVyti59/HrsYlEOlJ8d8AmJ6PVxc
+	EQMkRdfgPVtoAtNJ86zyFIsP17upqyt39ZBSQKL+RYu+EZnPMWX5zd0pFXSHOBsn
+	2Yi5fS59Br3xRs2iICHIhnUydtFzg28cZjiQTmT4bWqnyq3MpIc7X3TNkUEjuuo5
+	dCdkWQ==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jedv685j9-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 08:31:51 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4139b7abcso723867a91.3
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 00:31:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796718711; x=1797323511; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U8VrnEJdMszywmtjTEAlw8bAbxBTxJDCX36qnGcMIAU=;
+        b=higVeHVltslJi+B6hFSkvpczxesCuqObURwWY4PphqHNFT5Lz5rhyStFDi7F15/poI
+         f1crdlxrNH8q4ZR7HHaSGSIyAWYOeDWruca5RMao3Qus84PZlQFcSayonsjoxZoqA4/m
+         6rDFvxdivw2rn5kgAXYbGtfF6HrfO/pR9EKtLVUFVQWAhV6bq6+O0K1FYiRaf3bRTD90
+         vFTy426Kq7yhyZDfb99s2gz5RYG2aHME17E6kiWPXJBzRtvns9xP/bG8y60Jz3+2iiIP
+         Ktz9Or2+i/HrC2YauUo3J8ya3kdntvbbHE38CYJXRnMym6JMcP2MYPCgUlcKyeanXZda
+         9JLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796718711; x=1797323511;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U8VrnEJdMszywmtjTEAlw8bAbxBTxJDCX36qnGcMIAU=;
+        b=BpkPHFvTeIREOWoUy8r4pwFHaGlbxmV7mp59qtqyvais2NteB7OolhhO9fntgzxUUr
+         BE+B4PYMR1URp66FkzTifDdGMH4Z4xuAAw8p4rIJ14vlnFhGfaIUKMK0jfAVCz3m6A8C
+         Jhc9jy6EaXLJyWJtp4FfCaOOvRZPErw0nMwXvxu8fqM69lmYdF6kYaLdaWnHKy0LScHF
+         8tGSGk0fhz6rYOFhLmvTZiQ5/Wi/4QCqj4+pV2+PmR2Msh3stqDtRBWy2aQt1EYtkWNA
+         kxR8XgbSVcTY7NTU+36KyOoHUK7eAprdJ+BIHd1cx/9jU+7/XnbMyNc5BYbyRcEAXCSy
+         ExPg==
+X-Forwarded-Encrypted: i=1; AL+hErElpSHuYbwl+kaYVh/69bLGPUoEOmcsd2oVYOcSlwCU4tpNWCtZIElb0PERcd4lQWFwCU0S6o37b+Dc@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+wsqvhoepY2u1dd/p2hKVAwj1BbaFtNcq3BBvIiGrDoPg3JD5
+	Qlc97bH+vmFisLRAVcbIYlYztk2H//G7BNrGDGfRrnLCtQdy7rObmRS/TR5Gq42iTpUBB7jdUHz
+	u8qNlgEOH1koaoNpeZASjShpzhgcrrDJ/xayKUGya+4V5/EtMIgpdY7hYxb9awN1o
+X-Gm-Gg: AZFdTZfnXX9H7GfP6GgzCUjmkJaMYb+Ab7rwlXI3blQzUjtuJwCc2c+a7Eym5qHjgqz
+	F/TDucb0wDz+UVhnUPnCkI9ti8X6V84btE30ul9CoiDdd63O+VL6ik1NqpX8G8qM1OK8/FJNuNr
+	wvWRaqxCK65J3SXqZhft3dZRIb4Cz2PfOEkcdHPrUlGQPSru3v9HKbpqWAwOfEql4KCbZS5kf2n
+	ZCCkdPYcD2C9uCxHBcHFPVu1uS6bcjza3PpIDR1CN8dTTKGyHbR2Ar0x2AL3fvgJZrEkVizg7Ek
+	R4aywhzLMktaT5udxCi21GDMoPadjoTjEm3nL7ZGlgURq7rog9UgVLpiJRMoVbmiPZuYQSMxQ9r
+	08VfHgev8+rvq7CtymcDhpnD1b4j/XBxvTRh9/lSlGm8Bs/xO0L+1pNVyODn11csIPwPr
+X-Received: by 2002:a17:90b:248f:b0:3b7:e5f4:2321 with SMTP id 98e67ed59e1d1-3b7e5f4241amr4145113a91.19.1796718710699;
+        Tue, 08 Dec 2026 00:31:50 -0800 (PST)
+X-Received: by 2002:a17:90b:248f:b0:3b7:e5f4:2321 with SMTP id 98e67ed59e1d1-3b7e5f4241amr4145097a91.19.1796718710133;
+        Tue, 08 Dec 2026 00:31:50 -0800 (PST)
+Received: from [10.64.68.243] ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bdf4e21sm3055114a91.17.2026.12.08.00.31.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 00:31:49 -0800 (PST)
+Message-ID: <bbf03ee0-356c-472b-b439-7f3a472a0f04@oss.qualcomm.com>
+Date: Tue, 8 Dec 2026 16:31:44 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,66 +115,114 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/4] Add ETM devices for multiple QCOM platforms
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261127-add-etm-devices-for-multiple-qcom-platforms-v3-0-0037736dfbc1@qti.qualcomm.com>
+Content-Language: en-US
+From: Jie Gan <jie.gan@oss.qualcomm.com>
+In-Reply-To: <20261127-add-etm-devices-for-multiple-qcom-platforms-v3-0-0037736dfbc1@qti.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: eS5sUMX-EvwbyqZxzpkbtviJsfrU8BYK
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyOSBTYWx0ZWRfX/OK3EHLNpRZw
+ xyZn4BntstMB7+E3sAWwRZN4WypsRbKhpCL4qTlqWG1/noyC3OmoD4MlVbGI3XIX+jodkASEYHB
+ CML6I/5gcG7KGNN3QNrruVZ3Go5O/hc=
+X-Authority-Analysis: v=2.4 cv=afP0Dhot c=1 sm=1 tr=0 ts=6b17c077 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=feMje1RGGvs939tdko8A:9 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyOSBTYWx0ZWRfX/3xJ5Wh+rcws
+ w87xkUtlrfiOTfNsGnaTeAa96NAGkzSsNjw12+VOSMhR510mSZ9TsKZ64YCACi34sEeoo6aswe1
+ D1SwcOTVaJXsKJCLC18mzmLNMUOWKP30wifXlbd6WxSYrfQu27C4YaE2KexN2e6XN/gM4JGc/NA
+ ekWPb7cxqEPKX+0qYpe1U9xV5gkXXuNu2hWkaGZ+6WjKmje6oM8tAHx+HVTEgUrzGus6TyoSMa9
+ R/TajOhqq/e2SJxAhCxi5wQjn53PhKJXx0DXrVF6fQ5pnUX7fsjzMG3RXeRy1PZLWkZbP/jXOH2
+ /c7v6Q2WvbgZeVz8ryx9Pf/ecOS6nmhRx2bYC8RtZlC7R/TTo6JbpPBpBMsRJXa2chlwmdu66dG
+ pQ9V5Xsjy926HOzjnrQaCM1M9dfSX5qBZJYl+lneIphaY1omQXusSN3jyteUNBcX0BOPNsVXpdJ
+ 5idk+6/s/xHHKPZYaYw==
+X-Proofpoint-GUID: eS5sUMX-EvwbyqZxzpkbtviJsfrU8BYK
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 malwarescore=0 suspectscore=0 adultscore=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 clxscore=1015 bulkscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080029
 
-On Mon, Dec 07, 2026 at 08:07:12PM -0600, Rodrigo Alencar via B4 Relay wrote:
-> The ADMV1355 is a 17.7 GHz to 55 GHz wideband microwave upconverter,
-> with baseband I/Q, complex IF and IF hybrid mixer inputs, an LO chain
-> with tunable filters and I/Q phase/offset trims, low and high band RF
-> chains with filters and attenuators, a temperature sensor, and two
-> lookup tables (LUTs) for fast switching of its settings.
 
-Why a brand new driver?
 
-> The channels follow the signal chain: the RF output (out_altvoltage0),
-> the LO input (in_altvoltage0) with I/Q children for the phase trims and
-> nulling offsets, the temperature sensor (in_temp0), and the complex IF
-> input (in_altvoltage1) with I/Q children for the IF attenuators. The
-> input is selected by the adi,input-mode property, and the IF channels
-> are left out with the baseband input. Existing ABI is used where it
-> fits: hardwaregain for the attenuators, calibphase and calibbias for
-> the LO trims, and filter_type, extended with "narrowband", for the LO
-> filters.
+On 11/27/2026 12:37 PM, Jie Gan wrote:
+> This series adds CoreSight nodes for the APSS debug block on multiple
+> QCOM platform, covering ETM, replicator, funnel and TMC ETF devices,
+> to enable ETM trace on the CPU cores.
 > 
-> What is left custom, documented in generic terms in
-> sysfs-bus-iio-frequency-admv1355:
+> The replicator, funnel and TMC ETF nodes in this block sit on the CPU
+> cluster power rail rather than on a dedicated always-on rail, so they
+> need a power-domains property pointing at the corresponding CPU cluster
+> genpd. Exercising this property correctly depends on one related fix
+> that is in flight:
 > 
-> - band (low/high), on the RF output and the complex IF input: the
->   chains overlap in frequency, so the selection cannot be derived from
->   a frequency attribute.
-> - sideband (lower/upper), on the LO input: it depends on the IF
->   frequency plan, unknown to the driver.
-> - calibbias_calibration, on the LO input: runs the automatic LO
->   nulling. The temperature sensor shares its ADC, so the nulling runs
->   again after a temperature read.
-> - filter_low_pass_raw and filter_high_pass_raw, on the RF output: the
->   datasheet gives no cutoff frequencies for the RF filters.
-> - filter_preset and hardwaregain_preset, for the LUT entries.
-> 
-> The LUT contents and configuration are loaded through the firmware
-> upload framework, as iio:deviceX:filter_lut and
-> iio:deviceX:hardwaregain_lut. Each LUT entry is a preset: writing
-> filter_preset (0 to 63) or hardwaregain_preset (0 to 66) applies it and
-> enables the LUT, and writing -1 disables it. While a LUT is enabled,
-> the settings it controls read back the applied values, and writing them
-> returns -EBUSY, except for the RF filters, whose bypass overrides the
-> LUT until the next filter preset.
-> 
-> The LO input clock is optional, as the LO source is not always a clock
-> provider. Without it, userspace writes the LO frequency, used to set the
-> LO filters. On 32-bit platforms, the LO rate does not fit an unsigned
-> long clock rate, so the LO frequency has to be written there.
-> 
-> Documentation/iio/admv1355.rst describes all the attributes and the LUT
-> blob format. Feedback on the ABI is welcome, as I am not entirely happy
-> with it!
+> - coresight: handle runtime PM resume failures
+>    https://lore.kernel.org/all/20261116-b4-coresight-runtime-pm-failures-v2-1-cc437170e24e@qti.qualcomm.com/
+>    Without this fix, CoreSight ignores runtime PM resume errors and
+>    continues to access registers on an unpowered device, which is
+>    exactly what can happen while a CPU PM domain is being woken up.
 
--- 
-With Best Regards,
-Andy Shevchenko
+The dependency patch already applied on linux-next git.
 
+Thanks,
+Jie
+
+
+> 
+> Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
+> ---
+> Changes in v3:
+> - glymur: fix the order of the node funnel@12080000
+> - Link to v2: https://lore.kernel.org/r/20261127-add-etm-devices-for-multiple-qcom-platforms-v2-0-42d47474a67a@qti.qualcomm.com
+> 
+> Changes in v2:
+> - Rebased on next-20261126.
+> - kaanapali: use cluster0_pd/cluster1_pd following the cluster power
+>    domain split (Konrad).
+> - kaanapali: drop the planned qcom,skip-power-up for ETE nodes; the ETE
+>    binding does not allow it and the driver already skips the power-up
+>    check for system-register based trace units.
+> - purwa/mahua: delete the whole APSS funnel port@2 rather than only its
+>    endpoint, avoiding an empty port node.
+> - glymur: also delete the cluster0 ETM/CoreSight nodes on Kalambo, which
+>    is derived from Mahua without the first CPU cluster.
+> - Link to v1: https://lore.kernel.org/r/20260922-add-etm-devices-for-multiple-qcom-platforms-v1-0-c2a8c3225a2e@oss.qualcomm.com
+> 
+> ---
+> Jie Gan (4):
+>        arm64: dts: qcom: hamoa: Add CoreSight nodes for APSS debug block
+>        arm64: dts: qcom: sm8750: Add CoreSight nodes for APSS debug block
+>        arm64: dts: qcom: kaanapali: Add CoreSight nodes for APSS debug block
+>        arm64: dts: qcom: glymur: Add CoreSight nodes for APSS debug block
+> 
+>   arch/arm64/boot/dts/qcom/glymur.dtsi    | 1184 +++++++++++++++++++++++++++++++
+>   arch/arm64/boot/dts/qcom/hamoa.dtsi     |  884 +++++++++++++++++++++++
+>   arch/arm64/boot/dts/qcom/kaanapali.dtsi |  567 +++++++++++++++
+>   arch/arm64/boot/dts/qcom/kalambo.dtsi   |   16 +
+>   arch/arm64/boot/dts/qcom/mahua.dtsi     |   16 +
+>   arch/arm64/boot/dts/qcom/purwa.dtsi     |   12 +
+>   arch/arm64/boot/dts/qcom/sm8750.dtsi    |  599 ++++++++++++++++
+>   7 files changed, 3278 insertions(+)
+> ---
+> base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
+> change-id: 20260922-add-etm-devices-for-multiple-qcom-platforms-c165b1c4480f
+> 
+> Best regards,
 
