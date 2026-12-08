@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796762370;
-	b=QhJomvSb4jRa3SaxFWvHK4ekOdg1hJUIo5ilHJiQifYMbi5y+Wt33138JyclrgxpW1sN
-	 LCfWsedGcOIJy/cwHCvoH/X1ayQK6yWys9DpEPKWTHkzdsb2e4r50qGrty1Wex0GSfOQy
-	 00ubs9aItk4lGdyTl8rHuefoIfLJY2N7K+/TTGuKfGjF2fK6m1DMphmp5zPvDs1AR1BsZ
-	 3bvLITcj7A59MegOqolhGZ9WjjoWJ71SnLxT0mXL5VMz/gGa+CvLI/YOVXXOWa/59bSwK
-	 suONnM+cV3+HPBiTO7Ai+7AxaHE6QRfNhaGi6/B1ZAKATgGqY2hpxBMhfsn+GlVzZ/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762370;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BWcttV8nt/3t/c/PdrNw5l4NP5svsiqUaAzDhF9lGxc=;
-	b=B/xxUvggFc7c/WIzoLS4UXNiIxyBx84Kq4XOvroVYzTp1WYr+0NceNXWqE/KIR0CL5Jm
-	 Y47v8k6tqK+PO+znBzti35QOm6ziKjYpB3qQ3vtG5glA6TU9oS5nx8PF+NAslHoCrOtVN
-	 aKG9FqtsMXilzq78B9ZKyX/8SmV+MQFXYDs0NiwkqPdVMJCIwQwZrelg9TYeCCV1mIFeJ
-	 Ahlat9ql8k1xTwt3jPG31CCS2/QsIg6NdJmvEeZiTwQiXzOehWrLNW7rx9r6CeOU/+K09
-	 4TuxM/tptjVurpS0+gQ91k7cEVCV/R6VFXg+fcsqomrlzgCBjC6q0PS/t+DbDp/K2sw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6vexxCg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796762670;
+	b=KULfEq5GYc325jHCJbn8deCFQOiJp+Wc6wzg/Mz2EnbkV+M9FiF4hMTJU1hJeOeTIKJp
+	 G0snuRarSFAOqa3LV8/HsLDFC/PIEugeKAR2NBbYIpE7R8/XpXSla5trpNliWEclu3Y8o
+	 I9m4Lm+9qcMz3+KsQaSfUJNpB5Y2COuMihTX0ugsBzvk4kVg935XPCQVN523b8zlzvQIo
+	 IC4AJgupUnrHR5IEFUPJtFt9mTPK7bSArjjePSQ0RxtTADffwaqc5PnQ9K4aW3pnpiRJm
+	 uoB4BoJsgaNxELB0kkEyLROUzf1W9/vA6Sr5Kty8nViScHRcL9s+tmv2oOnzpN5XOMw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762670;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=M+0Ly3hRY0Yhhj1L2pUNqqC4oozrz4U6JuRB97BcSlU=;
+	b=kGDVsZLwccbpddeBSs/ftpsuUEEliI9BS/3LKJD+/1gxWOftX4mAbVkIMNzPUYvysS6O
+	 oOmOTIeBDFtFcsQfUu85C7PCV+yV4yEdFwYDJZ+XgHDj+y3do99o6/5Q3QMQ7TzEwL7yM
+	 HNmKc2EYB3oT4FkJwpFOApd17HDoeXZj4m1Rr02erzYYCXgnd0lvaoRNdFeRBwar80Iws
+	 UUom4leJtECtkyydiyFmZnfQXo4bFtBfRg/2QUa5I+jCWhFM5xjMzCl9ZTubbUEznF5Es
+	 jKTqhkcfvf7LeDibqU62Np7TH7xW/d5f6Xud5/I+wf+l/ytzH1grx8Br/0MTXpDtd/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SRbMEdgY;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC35460A2614;
-	Tue,  8 Dec 2026 20:39:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AFCE606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 20:44:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6vexxCg
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796762369;
-	b=2O91+0cXsMpqwocecdwqspTG3CnVbFUygXH319N9CpzkELXOvHeUGUpU8lIREXQdJgRi
-	 P1TaP6fGf9Xkp3dBeVfXkSh01tAeER2It5rM9GMu5Unced12IjgbA8vazCDNwtDF50lkI
-	 mF6auQjaXN7YbFNG9MHoTjWSV+OQA9vKEZKImnZu1oIKobXuK3Vrzr3hX9sNj0fTRTdxo
-	 Usl5SFXSw8rGIOw2xnE8gjGgOAJXyNXat6w8bPxsp1g37OPaRUvPx2hbr7Lm9ylX5KXGu
-	 HD1x8iFSYHVNXKmyK8cn8GyPinAQKB+8GH0abNa4t5s/4AF0r1ZI/BAmjN0dG//DtdQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796762369;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BWcttV8nt/3t/c/PdrNw5l4NP5svsiqUaAzDhF9lGxc=;
-	b=aS9Tj4QhCZ8v4LcT1ZjaAp0/j7XbWY5kwT6+5ckU496fLFM/xc0aA98e/6T2umjNCuvF
-	 8F/cxvI4yQZQB+ttyo6i2mp3hDQoJGUUQI4rq8dAVz9Tu/ECuWxpFrsBxOxMCusfFxdy+
-	 I3CC4Cyj0FQn8Klp5MntbwwxZyELVX5ifih4enQLvimvRfWqIRQvd1DWPqgsKcyOhj2zc
-	 2gVmXn5t06KA2JS4jZnABfBETo3Hl1SuxOKEhKzAKIsUSPUnSZ86Z7s+HgWRVa64ilisS
-	 kXuhK7h9gWLvWCFmi0J9ugmAc5ODqC/zWL6KzNDW/Ld5nhQcebrmaSrOPDD/oWKs9Tw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1ED601F00A15;
-	Tue,  8 Dec 2026 20:39:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SRbMEdgY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4490C1F00936;
+	Tue,  8 Dec 2026 20:44:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796762369;
-	bh=BWcttV8nt/3t/c/PdrNw5l4NP5svsiqUaAzDhF9lGxc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=H6vexxCgR2ddEw0q/9pHyrr0jCWMxVwSA8XILTUtJfHrHZjN7I+8wzhorhygKStyq
-	 SUUZwFPrqO8IYVUeqSeg7A1EOWDHTfo9kbgXce4zZgNI7FWPe1ME9LSeP3YN7fTBh+
-	 fxkUvSeA9LR2WTwzMEm0vOqZECjMtx5nMInuPnL8qnS2lXuh+Yg0J5Q+hsZwOTgh2B
-	 THAWgyOsuKEWVWDcUfctyBcmrfyvda7zcJncAh2qKffpIxCXL+qFbrRqoP41Sel6cB
-	 O6+1LRSpiQ0NY59wcR/H/N/CZHJfnJWYTV4FlRCBo5eEIDtLIFYMI+Jp4Yi7JjHuwx
-	 mgp5mr0JhQ7vw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CE82C515B0;
-	Tue,  8 Dec 2026 20:39:26 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 20:33:32 +0000
-Subject: [PATCH RFC net-next 7/8] net: dsa: mt7530: separate counter
- layouts through statistics operations
+	s=k20260515; t=1796762670;
+	bh=M+0Ly3hRY0Yhhj1L2pUNqqC4oozrz4U6JuRB97BcSlU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SRbMEdgYEYTHhRpk7QYJb+xerpR2ACRIEwNEtQBRSrCPKHlAIH4VAwAp5j5zxOMhJ
+	 Ryk7vZB0WP1yoj0NkJwx70XJVxSaPAecNTRWP0wQsVf10htm0szcEMwtu6Ha0vd35H
+	 LQK0nZ7/0P3GkjX/nkERe0sIgtlCA/78nO8SWZupTHojrvjGr4Xog1Z+AGrGlcAMWM
+	 9dD5RDtzaU/zBMrhPD+gjXvE30SYRdggYIO5UQzbT43CV5HUV2uay7pxxy9Nerez+S
+	 XvFyHk6fRaivWle1Ji8Zb15q9LrKMohNFoi40ZWCczB2So0TEVVdPa6y2AouYysZSi
+	 QqK60gO673/Hg==
+Message-ID: <sashiko-outbox-257446@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 12/27] media: mali-vpu: prepare firmware address
+ space
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261208175752.2626037-13-charvi.mehta@arm.com>
+References: <20261208175752.2626037-1-charvi.mehta@arm.com>
+ <20261208175752.2626037-13-charvi.mehta@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,304 +61,94 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-mt7620-dsa-rfc-draft-20261208-v1-7-e0ae0c27901b@gmail.com>
-References: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
-In-Reply-To: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
- SkyLake Huang <SkyLake.Huang@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, 
- "Chester A. Unal" <chester.a.unal@arinc9.com>, Felix Fietkau <nbd@nbd.name>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
- Landen Chao <Landen.Chao@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796762364; l=9523;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=9K/Ul742YBLaQj0nS4qZSBUWRBiT2UZfddgWH2qZ4vc=;
- b=2qE0sW8K13GUJVE5N2tmi26bcyfH3vpKFTu7AGA8W9nrs2SyTg+DslPboCIXv6AiCD3RcbR+l
- 8uZAd+h0l9SAh3Fo5UtyFUxEHAckc7knlKTMvVW19Ee6ln6ycrKvMj1
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 20:44:29 +0000
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] media: mali-vpu: UAF and unmapped MMIO access on unbind in
+  mali_vpu_remove()
+--
 
-The statistics callbacks assume the MT7530 MIB layout and a one second
-polling interval. Collect them in a set of operations referenced from
-the chip data, and dispatch the DSA callbacks and the polling worker
-through it. All existing switches use the current implementation.
+commit 6ac282d3443255f3a5ada57436501663df0c3a9a
+Author: Charvi Mehta <charvi.mehta@arm.com>
 
-No functional change intended.
+media: mali-vpu: prepare firmware address space
 
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- drivers/net/dsa/mt7530.c | 123 ++++++++++++++++++++++++++++++++++++++++++-----
- drivers/net/dsa/mt7530.h |   2 +
- 2 files changed, 113 insertions(+), 12 deletions(-)
+This commit adds per-session firmware address space construction, mapping
+the communication pages and per-core text and BSS segments when the
+firmware binary finishes loading.
 
-diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-index c175e00326f3..4fab10e89f0f 100644
---- a/drivers/net/dsa/mt7530.c
-+++ b/drivers/net/dsa/mt7530.c
-@@ -26,9 +26,27 @@
- 
- #include "mt7530.h"
- 
--#define MT7530_STATS_POLL_INTERVAL	(1 * HZ)
-+#define MT7530_STATS_POLL_INTERVAL_MS	1000
- #define MT7530_STATS_RATE_LIMIT		(HZ / 10)
- 
-+struct mt7530_stats_ops {
-+	void (*get_strings)(struct dsa_switch *ds, int port, u32 stringset,
-+			    u8 *data);
-+	void (*get_ethtool_stats)(struct dsa_switch *ds, int port, u64 *data);
-+	int (*get_sset_count)(struct dsa_switch *ds, int port, int sset);
-+	void (*get_stats64)(struct dsa_switch *ds, int port,
-+			    struct rtnl_link_stats64 *stats);
-+	void (*get_eth_mac_stats)(struct dsa_switch *ds, int port,
-+				  struct ethtool_eth_mac_stats *stats);
-+	void (*get_eth_ctrl_stats)(struct dsa_switch *ds, int port,
-+				   struct ethtool_eth_ctrl_stats *stats);
-+	void (*get_rmon_stats)(struct dsa_switch *ds, int port,
-+			       struct ethtool_rmon_stats *stats,
-+			       const struct ethtool_rmon_hist_range **ranges);
-+	void (*update)(struct mt7530_priv *priv);
-+	unsigned int poll_interval_ms;
-+};
-+
- static struct mt753x_pcs *pcs_to_mt753x_pcs(struct phylink_pcs *pcs)
- {
- 	return container_of(pcs, struct mt753x_pcs, pcs);
-@@ -918,10 +936,11 @@ static void mt7530_stats_poll(struct work_struct *work)
- {
- 	struct mt7530_priv *priv = container_of(work, struct mt7530_priv,
- 						stats_work.work);
-+	const struct mt7530_stats_ops *ops = priv->info->stats_ops;
- 
--	mt7530_stats_refresh(priv);
-+	ops->update(priv);
- 	schedule_delayed_work(&priv->stats_work,
--			      MT7530_STATS_POLL_INTERVAL);
-+			      msecs_to_jiffies(ops->poll_interval_ms));
- }
- 
- static void mt7530_get_stats64(struct dsa_switch *ds, int port,
-@@ -956,6 +975,78 @@ static void mt7530_get_eth_ctrl_stats(struct dsa_switch *ds, int port,
- 			       &ctrl_stats->MACControlFramesReceived);
- }
- 
-+static const struct mt7530_stats_ops mt7530_stats_ops = {
-+	.get_strings = mt7530_get_strings,
-+	.get_ethtool_stats = mt7530_get_ethtool_stats,
-+	.get_sset_count = mt7530_get_sset_count,
-+	.get_stats64 = mt7530_get_stats64,
-+	.get_eth_mac_stats = mt7530_get_eth_mac_stats,
-+	.get_eth_ctrl_stats = mt7530_get_eth_ctrl_stats,
-+	.get_rmon_stats = mt7530_get_rmon_stats,
-+	.update = mt7530_stats_refresh,
-+	.poll_interval_ms = MT7530_STATS_POLL_INTERVAL_MS,
-+};
-+
-+static void mt753x_get_strings(struct dsa_switch *ds, int port,
-+			       u32 stringset, u8 *data)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	priv->info->stats_ops->get_strings(ds, port, stringset, data);
-+}
-+
-+static void mt753x_get_ethtool_stats(struct dsa_switch *ds, int port,
-+				     u64 *data)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	priv->info->stats_ops->get_ethtool_stats(ds, port, data);
-+}
-+
-+static int mt753x_get_sset_count(struct dsa_switch *ds, int port,
-+				 int sset)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	return priv->info->stats_ops->get_sset_count(ds, port, sset);
-+}
-+
-+static void mt753x_get_stats64(struct dsa_switch *ds, int port,
-+			       struct rtnl_link_stats64 *stats)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	priv->info->stats_ops->get_stats64(ds, port, stats);
-+}
-+
-+static void mt753x_get_eth_mac_stats(struct dsa_switch *ds, int port,
-+				     struct ethtool_eth_mac_stats *stats)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	if (priv->info->stats_ops->get_eth_mac_stats)
-+		priv->info->stats_ops->get_eth_mac_stats(ds, port, stats);
-+}
-+
-+static void mt753x_get_eth_ctrl_stats(struct dsa_switch *ds, int port,
-+				      struct ethtool_eth_ctrl_stats *stats)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	if (priv->info->stats_ops->get_eth_ctrl_stats)
-+		priv->info->stats_ops->get_eth_ctrl_stats(ds, port, stats);
-+}
-+
-+static void mt753x_get_rmon_stats(struct dsa_switch *ds, int port,
-+				  struct ethtool_rmon_stats *stats,
-+				  const struct ethtool_rmon_hist_range **ranges)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	if (priv->info->stats_ops->get_rmon_stats)
-+		priv->info->stats_ops->get_rmon_stats(ds, port, stats, ranges);
-+}
-+
- static int
- mt7530_set_ageing_time(struct dsa_switch *ds, unsigned int msecs)
- {
-@@ -3209,6 +3300,7 @@ static int
- mt753x_setup(struct dsa_switch *ds)
- {
- 	struct mt7530_priv *priv = ds->priv;
-+	const struct mt7530_stats_ops *ops = priv->info->stats_ops;
- 	int ret = priv->info->sw_setup(ds);
- 	int i;
- 
-@@ -3233,9 +3325,9 @@ mt753x_setup(struct dsa_switch *ds)
- 		mt7530_free_mdio_irq(priv);
- 
- 	if (!ret && priv->bus) {
--		mt7530_stats_refresh(priv);
-+		ops->update(priv);
- 		schedule_delayed_work(&priv->stats_work,
--				      MT7530_STATS_POLL_INTERVAL);
-+				      msecs_to_jiffies(ops->poll_interval_ms));
- 	}
- 
- 	return ret;
-@@ -3420,13 +3512,13 @@ static const struct dsa_switch_ops mt7530_switch_ops = {
- 	.teardown		= mt753x_teardown,
- 	.preferred_default_local_cpu_port = mt753x_preferred_default_local_cpu_port,
- 	.port_change_conduit	= mt753x_port_change_conduit,
--	.get_strings		= mt7530_get_strings,
--	.get_ethtool_stats	= mt7530_get_ethtool_stats,
--	.get_sset_count		= mt7530_get_sset_count,
--	.get_eth_mac_stats	= mt7530_get_eth_mac_stats,
--	.get_rmon_stats		= mt7530_get_rmon_stats,
--	.get_eth_ctrl_stats	= mt7530_get_eth_ctrl_stats,
--	.get_stats64		= mt7530_get_stats64,
-+	.get_strings		= mt753x_get_strings,
-+	.get_ethtool_stats	= mt753x_get_ethtool_stats,
-+	.get_sset_count		= mt753x_get_sset_count,
-+	.get_eth_mac_stats	= mt753x_get_eth_mac_stats,
-+	.get_rmon_stats		= mt753x_get_rmon_stats,
-+	.get_eth_ctrl_stats	= mt753x_get_eth_ctrl_stats,
-+	.get_stats64		= mt753x_get_stats64,
- 	.set_ageing_time	= mt7530_set_ageing_time,
- 	.port_enable		= mt7530_port_enable,
- 	.port_disable		= mt7530_port_disable,
-@@ -3470,6 +3562,7 @@ const struct mt753x_info mt753x_table[] = {
- 	[ID_MT7621] = {
- 		.id = ID_MT7621,
- 		.setup_tc = mt7530_setup_tc,
-+		.stats_ops = &mt7530_stats_ops,
- 		.setup_mdio = mt7530_setup_mdio,
- 		.phylink_mac_ops = &mt753x_phylink_mac_ops,
- 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-@@ -3491,6 +3584,7 @@ const struct mt753x_info mt753x_table[] = {
- 	[ID_MT7530] = {
- 		.id = ID_MT7530,
- 		.setup_tc = mt7530_setup_tc,
-+		.stats_ops = &mt7530_stats_ops,
- 		.setup_mdio = mt7530_setup_mdio,
- 		.phylink_mac_ops = &mt753x_phylink_mac_ops,
- 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-@@ -3512,6 +3606,7 @@ const struct mt753x_info mt753x_table[] = {
- 	[ID_MT7531] = {
- 		.id = ID_MT7531,
- 		.setup_tc = mt7530_setup_tc,
-+		.stats_ops = &mt7530_stats_ops,
- 		.setup_mdio = mt7530_setup_mdio,
- 		.phylink_mac_ops = &mt753x_phylink_mac_ops,
- 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-@@ -3534,6 +3629,7 @@ const struct mt753x_info mt753x_table[] = {
- 	[ID_MT7988] = {
- 		.id = ID_MT7988,
- 		.setup_tc = mt7530_setup_tc,
-+		.stats_ops = &mt7530_stats_ops,
- 		.setup_mdio = mt7530_setup_mdio,
- 		.phylink_mac_ops = &mt753x_phylink_mac_ops,
- 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-@@ -3555,6 +3651,7 @@ const struct mt753x_info mt753x_table[] = {
- 	[ID_EN7581] = {
- 		.id = ID_EN7581,
- 		.setup_tc = mt7530_setup_tc,
-+		.stats_ops = &mt7530_stats_ops,
- 		.setup_mdio = mt7530_setup_mdio,
- 		.phylink_mac_ops = &mt753x_phylink_mac_ops,
- 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-@@ -3576,6 +3673,7 @@ const struct mt753x_info mt753x_table[] = {
- 	[ID_AN7583] = {
- 		.id = ID_AN7583,
- 		.setup_tc = mt7530_setup_tc,
-+		.stats_ops = &mt7530_stats_ops,
- 		.setup_mdio = mt7530_setup_mdio,
- 		.phylink_mac_ops = &mt753x_phylink_mac_ops,
- 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-@@ -3597,6 +3695,7 @@ const struct mt753x_info mt753x_table[] = {
- 	[ID_EN7528] = {
- 		.id = ID_EN7528,
- 		.setup_tc = mt7530_setup_tc,
-+		.stats_ops = &mt7530_stats_ops,
- 		.setup_mdio = mt7530_setup_mdio,
- 		.phylink_mac_ops = &mt753x_phylink_mac_ops,
- 		.phy_iac = MT7531_PHY_IAC,
-diff --git a/drivers/net/dsa/mt7530.h b/drivers/net/dsa/mt7530.h
-index 2c7fe588ebb6..d3329ee60134 100644
---- a/drivers/net/dsa/mt7530.h
-+++ b/drivers/net/dsa/mt7530.h
-@@ -862,6 +862,7 @@ struct mt753x_pcs {
-  * @lpi_capabilities:	Speeds with supported transmit LPI
-  * @pcs_ops:		Holding the pointer to the MAC PCS operations structure
-  * @setup_tc:		Optional hardware traffic control operations
-+ * @stats_ops:		Counter layout, readout and polling operations
-  * @setup_mdio:		Register the internal MDIO bus and its interrupt source
-  * @sw_setup:		Holding the handler to a device initialization
-  * @phy_read_c22:	Holding the way reading PHY port using C22
-@@ -882,6 +883,7 @@ struct mt753x_info {
- 	u8 tag_len;
- 	u8 cpu_vlan_egress;
- 
-+	const struct mt7530_stats_ops *stats_ops;
- 	const struct phylink_mac_ops *phylink_mac_ops;
- 	unsigned long lpi_capabilities;
- 	const struct phylink_pcs_ops *pcs_ops;
+> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c b/dri=
+vers/media/platform/arm/mali-vpu/mali-vpu-session.c
+> index 7676723f22f93..451f2232dbcdb 100644
+> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
+> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
 
--- 
-2.53.0
+[ ... ]
 
+> @@ -250,6 +255,21 @@ static void mali_vpu_session_fw_bin_ready(struct mal=
+i_vpu_fw_bin *vpu_fw_bin,
+> =20
+>  	sess->fw_bin =3D vpu_fw_bin;
+> =20
+> +	/*
+> +	 * Get total number of cores on VPU element.
+> +	 * This will be scheduler decision in subsequent patches.
+> +	 */
+> +	ncores =3D mali_vpu_read_reg(sess->vpu_dev, MALI_VPU_REG_NCORES);
+> +
+> +	ret =3D mali_vpu_fw_construct(&sess->fw, sess->fw_bin, sess->vpu_dev->d=
+ev,
+> +				    &sess->mmu, ncores);
+> +	if (ret) {
+> +		dev_err(sess->vpu_dev->dev,
+> +			"failed to initialise firmware: %d\n", ret);
+> +		sess->fw_bin_state =3D MALI_VPU_SESSION_FW_BIN_FAILED;
+> +		goto err_cache_put;
+> +	}
+> +
+>  	sess->fw_bin_state =3D MALI_VPU_SESSION_FW_BIN_READY;
+> =20
+>  	goto out_complete;
 
+[Severity: High]
+Can this read MALI_VPU_REG_NCORES and construct the firmware address space
+after mali_vpu_remove() has torn down the device?
+
+video_unregister_device() does not wait for open file handles or in-flight
+ioctls, and mali_vpu_fw_cache_cleanup() only drains asynchronous loads
+tracked by cache->pending_loads.  On a synchronous cache hit in
+mali_vpu_fw_cache_get(), event->fw_bin_ready() runs after cache->lock is
+unlocked without holding a pending_loads reference.
+
+CPU0                              CPU1
+mali_vpu_fw_cache_get()
+  mutex_unlock(&cache->lock)
+                                  mali_vpu_remove()
+                                    video_unregister_device(...)
+                                    mali_vpu_fw_cache_cleanup(...)
+                                    v4l2_m2m_release(...)
+                                    mali_vpu_assert_reset(...)
+                                    clk_bulk_disable_unprepare(...)
+                                    /* devres unmaps regs_base,
+                                     * frees vpu_dev */
+  mali_vpu_session_fw_bin_ready()
+    mali_vpu_read_reg(...)  <-- use-after-free / unmapped MMIO
+
+Unbinding the platform device during an active stream request therefore
+races with this path, causing a use-after-free of vpu_dev and a live MMIO
+read while the VPU is in reset, clocks are gated, and regs_base is
+unmapped.
+
+Separately, closing any open /dev/videoX handle after unbind hits a
+deterministic use-after-free in mali_vpu_session_cleanup(), which
+dereferences freed sess->vpu_dev and calls v4l2_m2m_ctx_release() on the
+already freed m2m_dev.
+
+Tying vpu_dev and m2m_dev teardown to a v4l2_device.release callback, and
+synchronizing MMIO access against device removal, would keep these
+resources valid until all open sessions close.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
+037-1-charvi.mehta@arm.com?part=3D12
