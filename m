@@ -1,122 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796728267;
-	b=5hcyzrshoCKulLowpo+TisPrl4BpcLoTY6Ajtk2/x6heJWHoIqZp148tN4n8rn/v4m3G
-	 GUGNq9Kln9Z1iu27KwyWMhLakWrzKZDL5eZ9PtSjrLBI8jXHnJn+nsrvj+ayw9X8pk2Wc
-	 rr7W3mXmEY8F4FPOK/mp61ujn+wca22Cas1JWmCL/paeq9pK9mbHmEsqq/gwyfGExrRlK
-	 8Kn62hmylrq2hS0u7eQw+xy1PHVDuOnGbghGksmppmd2t4+RvV9DltK4rBP4IiuZ5nhvt
-	 WSHJyQnEL3BNBqaGXP7ICALm8AfiM0YIa5VjrKPPbLv8ot9rwkWDJDxjNcnjRSQuFmQ==
+	t=1796728342;
+	b=CMGLsCB5OLW3gC6GVE0TpbTcJFXeLjX3ypwwd2pzFlu9e6YnHr63KTJqn7NcpRB/BZSQ
+	 mI9w+6ECdei93ZG+1yNd3YvLpyJGKBWpgCsDUckr30roHCGQNckqO/rG1tlUtGCa6A5BI
+	 1fnrKpRr0M+QpBDPe6ws3uexErg9WIGpArLpEx7xLFdvxPXY4cxzksksz0ZyiJsgewcp5
+	 lXgn0AShuOT50jSywB+bNZyO0gWjJbSdHCpt6uhQuneYvmtpcbfpVhLUvfKC0eAAzLzw8
+	 zKeGCjbMyiIPH7XV2x7ihI5oqwq5wd6huRVSiQ4Psck1L4SxNdnb0RRWHjMqmzZ5+KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728267;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ts7gVeRE06ZMWHm62y1cTuQv9p43h5K7HWuebNyBDwQ=;
-	b=cGJKOMumVQ5NgOqQjhtJAY1I9FvIk2zq8t2+oy1UV32hb+KfKtRi4KXv9HvrVP0h7c64
-	 GDjWTNlX8XYMDApAposAdVd/xZ+eSJVDQiBgiayzCifsHRQxxqiEBIC/AIIKMOaN9IFTD
-	 vBd6spIQI5vGjlLIu9eCTxi1zro/EB1YrMy5nt/Hqd78ukLWmhXIBYRG+PDTW6EGM7j1y
-	 7yo+wuevuNlhnQrqCwI3bzQOymv8DwKudBcx5wv0qpTY8tvOsYAZVWWjBStx1tniqgQEo
-	 Dao5SqsacLKE+xCbOQ2NB125pe4QZtUrI+r5mlrkH7/x62K4iZh+bmz5mjKw42mrilg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796728342;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hk63PoaCcvxXg+nlRp/LWBjf80TmZ6IHYHOUbkrwItg=;
+	b=ZU1N5wLa3JAJKYMSFmatPpHBIea3pzMEMigYlw4yy9iD0c75uD5l6fGxcn87Wm3MuViv
+	 ex4uwIApPzvIWT6jxGXf2f0v3RJyYA/T8V/H7vXgWShxpEnDs6I6GxlO//MgAzDEqBWJ+
+	 Pmdz+TL1A6UaE0HIhDVCEcy5WYRenzZbemmy2/nxD+RcnAiyBQcVV/5X9XiZu5AJ317ey
+	 r3CAqMGiQ7bClwZEAHxo1LL83n0BVUEJCaqMKcLNehy4vAnnCMoxxvsraUNdMOQj+mlVa
+	 jgCfrSHgxWwX3BGr7/mU8B9JiQuUAn28Q1vLyLH+CyBt+oWmTxI5WHvmrpZKlraiDCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fj7XrTFK;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IJI4M6+7;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=tgIZHvbI;
+	arc=none smtp.remote-ip=92.121.32.55
+Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DDE0606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 11:11:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DDE0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECDA5606A33B;
+	Tue,  8 Dec 2026 11:12:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECDA5606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fj7XrTFK;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IJI4M6+7
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B865sjR1776074
-	for <devicetree@vger.kernel.org>; Tue, 8 Dec 2026 11:11:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=ts7gVeRE06ZMWHm62y1cTuQv
-	9p43h5K7HWuebNyBDwQ=; b=fj7XrTFKsSkjcBeWi9S3QaIzo+DWTfUOREVSzPgO
-	McMCyIWmJpg4E3NF3Lcb49hrHcug+rASiWFqwqmfhgZYv3knny2Q+6lgW1l9uX3c
-	9KPFVFGavDoC7we3vnPcfHI6jlv4yllEGS5pWYQBW9A/GSMzJ5lbonE+WxXdRDhF
-	Qb+bnIPhBZ12cCY4sOZWY8c/l3DfceqOUjp95Wznqf5mkiPuHiqnFUISz70TgHFP
-	VSTp2EheIRjBe1+7bhVFDkV+7XvqNgbeZNEbFHnpwBNsRUy0DWfohunuBj/K7C59
-	KkSK8+uP05/h6lB4j4aO+Nl4XptgufioA6iuasvA90ICrA==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hmatec-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 11:11:06 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-934963b2bc0so793097285a.3
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 03:11:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796728266; x=1797333066; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ts7gVeRE06ZMWHm62y1cTuQv9p43h5K7HWuebNyBDwQ=;
-        b=IJI4M6+7sequ8U3i0YSfPyKV7q2iNHAR6B11x0ojGSkHKj8Z1v462x5QY6dSFwJLU6
-         8A9YufzT7orxa03ojTxw3UloRg0V0RqbluqF9vlGIjDsdiTSUg6yashqrln1IiRjMAdy
-         2VlB/KSwDWGOBno83dmJa6g+yzprkeEI+jUni/UFLQ/eah5/pfTwHZYP8vPfDGme8PRd
-         lb+XL3/7gE10mtLuyFHQlGEx8JnIbR50PUq4wDAqT6Il/cht1SClYnB83Hw4wUlW/8Za
-         rMmmgEFkqvH/CpYbwzWV+Zk+MP2Y1ZfaeuWgxHn1RdCll1/+7RS6bqbtt0Lg6hYMjv6X
-         ozyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796728266; x=1797333066;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ts7gVeRE06ZMWHm62y1cTuQv9p43h5K7HWuebNyBDwQ=;
-        b=xUT1Qa8AmuBaqOFxi/9Tq7y4UHIJEo2exazjeOUEAr0037+Ej/OO13JiK9gCjcM/Hs
-         ZsZ/k5mxu4E734cY/meXreMKXKn2ge4DqEmW7ETL9fY1eTVmXC5jVUHdq46oZKIUiBse
-         fEUL73OhPsUU7DAco3yKp0z+WyU9Z9ERj6+CY3F2FUrZZMLlmlKoeTQhffWp71G6ywhV
-         w5kyxFm0CbaMMGk6XoeX9f2u+iZ5B0flIOaDpPGEeo3CItofH/MIn8RuPrtyvS85sxDD
-         3cc/o9J/Aw0jU+9J17KP7SEnNZWiPWV2j8HF2H0TwbSxAax8m49G7ZjPhIHKnld7xtLe
-         s+Lw==
-X-Forwarded-Encrypted: i=1; AL+hErHFkemdeDLsY3AY9neugUC+Ome86AzeNuwX1hYNU0BEOlblLWFbBjiqiJc6wHZNHBACFRSA6njSQPdP@vger.kernel.org
-X-Gm-Message-State: APuU4Z/dK20Prt1OW4qUL6vJuV+eM+SBIWBbuZBFe0N/hY+Q3f1fgGqM
-	9hr4nugC8HrCfdVmSnTm1dyNDQrmoOYhZbsWXAGgpEwqy9iBlWsXRBCfyn3BkkfGhgr0a/KZGkr
-	s7rCJZwszY5WXcKcf9TRMVJ5PSiUNcjlAQ/gGY3+m59ZEu/AYnjL1lJSXXZQ9yyAc
-X-Gm-Gg: AZFdTZf/+/0b7ORiy4Hv2B6tPCVQErBMqlzuia6oWB1bJ1XdsdEwtffgkTi07ncVV6a
-	F18Z34/PjUk5mZU1uKCfXROBVyjZZoyRrm9XRuU1ZGeIcsRnXTo/32YP/QULasGmM2QNXiKkhQu
-	S6/EIrY837MSqY61SsMrL584wNle/YgAqy7qAow+OzGJ8VHj2kE08RyRwVwlcpO/4xIMhVc0pTc
-	gsCcW1sCHdiBQtubKhBbqMei3xx/66XPC1a+1i8QPPpD4Tx+6cqaqEWiNDbBF/HaHxAzA4k/sTT
-	aEmQoq0KaxUV3C0DR6GZx4X5QIhDSL07hCxPKBhFaq/q1+i3/nYXY86UgbDAH2KcpVVpI4q2G6a
-	eZHy0qrKEy6ExBSE1/rNZ/RsYq6kcbdO1j1XX7tGJyK7VczQUnnJM2/Vgkvmfrw==
-X-Received: by 2002:a05:620a:6842:b0:93e:fc4e:c490 with SMTP id af79cd13be357-94a827e2bb9mr1946384685a.15.1796728265399;
-        Tue, 08 Dec 2026 03:11:05 -0800 (PST)
-X-Received: by 2002:a05:620a:6842:b0:93e:fc4e:c490 with SMTP id af79cd13be357-94a827e2bb9mr1946380185a.15.1796728264803;
-        Tue, 08 Dec 2026 03:11:04 -0800 (PST)
-Received: from oss.qualcomm.com ([82.77.161.26])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bb884fsm59389355e9.6.2026.12.08.03.11.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:11:04 -0800 (PST)
-Date: Tue, 8 Dec 2026 13:11:02 +0200
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-To: Jie Gan <jie.gan@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 1/4] arm64: dts: qcom: hamoa: Add CoreSight nodes for
- APSS debug block
-Message-ID: <pei2n2zc54nw6nso4ecuhccn3twdgw4mkamtiisrjxp4sbdx73@evg7ezjzycua>
-References: <20261208-add-etm-devices-for-multiple-qcom-platforms-v4-0-4e3f42b072e4@oss.qualcomm.com>
- <20261208-add-etm-devices-for-multiple-qcom-platforms-v4-1-4e3f42b072e4@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=tgIZHvbI
+Received: from localhost (localhost [127.0.0.1])
+	by inva130.nxp.com (Postfix) with ESMTP id 915AC6000491;
+	Tue,  8 Dec 2026 12:12:14 +0100 (CET)
+X-Virus-Scanned: amavis at nxp.com
+Received: from inva130.nxp.com ([127.0.0.1])
+ by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id cPDiuzE-SDt9; Tue,  8 Dec 2026 12:12:13 +0100 (CET)
+Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
+	by inva130.nxp.com (Postfix) with ESMTP id 858526000098;
+	Tue,  8 Dec 2026 12:12:13 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 858526000098
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
+	s=nselector2; t=1796728333;
+	bh=hk63PoaCcvxXg+nlRp/LWBjf80TmZ6IHYHOUbkrwItg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=tgIZHvbIpER0Hs2njjqgGjsoMcIC6uPM9HsMwGsjmIRBw8KS6znIQOT/yOSEg4dVA
+	 2Ank/3LxIumSMtYv9shhY7Wz69h6p5R2R8aIMOpUWSI+c2FDi8gXf/OOP4qouV4eYy
+	 s/Ctkjba3GnMjzapl5UehIOMlSuVwO4QpgLYqRuuchwdVOrS3JnvEDHM9n7Edh82Kt
+	 xYUsWScAP2l4VFaxBeVCcJbtlDEB9efV6aZtzXOOgyHsQFgjFmk2cx2Qvb8dL9YCdA
+	 DIYWA2zyCX1blllPR7EmeR9hMnCFJ0flmnyNz/K3y5q/3MRj/p/FJDTLGfuP07Bffy
+	 upI3LDaM6VFBg==
+Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 4AFCB1800226;
+	Tue,  8 Dec 2026 19:12:12 +0800 (+08)
+From: Lakshay Piplani <lakshay.piplani@nxp.com>
+To: alexandre.belloni@bootlin.com,
+	linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	potin.lai.pt@gmail.com,
+	changhuang.liang@starfivetech.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org
+Cc: pankit.garg@nxp.com,
+	vikash.bansal@nxp.com,
+	priyanka.jain@nxp.com,
+	Lakshay Piplani <lakshay.piplani@nxp.com>
+Subject: [PATCH v14 1/2] dt-bindings: rtc: Add pcf85053 support
+Date: Tue,  8 Dec 2026 16:42:08 +0530
+Message-Id: <20261208111209.681606-1-lakshay.piplani@nxp.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -126,50 +84,158 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-add-etm-devices-for-multiple-qcom-platforms-v4-1-4e3f42b072e4@oss.qualcomm.com>
-X-Authority-Analysis: v=2.4 cv=GdSCDgXL c=1 sm=1 tr=0 ts=6b17e5ca cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=SpMlU7X97J/MInrigadoqw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=Y4ElfvY1W1FPfAZC0MEA:9 a=CjuIK1q_8ugA:10
- a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfXx48Xv/79SUHh
- jM2oXk0H0UQyxVG7xNLEo/juyql2IGXoq70tycu388tadCn894gx+5plPKWoXsT8ZF/kainHiVD
- /mK9J4mf61zVrBEiETGuemKxCXdyXIw=
-X-Proofpoint-GUID: 9r9S7FDq6xrksNS_CbILXmI52dpU8lKy
-X-Proofpoint-ORIG-GUID: 9r9S7FDq6xrksNS_CbILXmI52dpU8lKy
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfX/w+5A/lBvm2i
- j2OXDR/i/ipFsPe8qSwhvizwhnH9yAk/naiU4Rg6y8k/g9OxBGnjHlm5IOVF64/4JGIooK0m9q4
- VAKDEcMLa9SAP3byoUiZCKgFiAiY5WtoRlsi3G7Pkv3TUDqpDfQ/J/y3fzXe12/SKHoUMyAvPxn
- gY4itT6zbRdZL+Hcc81HaHhKFKKZ6/gl6P/SGv0yumFVAp1bmz4rqHEMM5LR/4+NsJ/7Z9D1mMo
- ycrQqkpRxMtiY/zOhFFrt17LbcYMMdwZkBFB2J7Zi40NbIhrRmAOFEm/0D8U8pIzVc1uxv9Xw/f
- KWx19koYCqyZuEFomWpIQauEW0OJK2nQSDPSpe9QF7OTutDG8opSAieTkuXXKa29izrcqdvtmGg
- PAVs+gNu8ZBXcggTxea7F2obb6fjfCrNRrqxEYLEQz8zDyfNeNgadDYdZ9Bh+uCVw1j0UjjUBZi
- +CGnS2xPcOYUGeb0oxw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0 clxscore=1015
- suspectscore=0 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080037
+Content-Transfer-Encoding: 8bit
 
-On 26-12-08 17:57:03, Jie Gan wrote:
-> The APSS debug block is built with CoreSight devices like ETM,
-> replicator, funnel and TMC ETF. Add dt nodes for these devices to enable
-> ETM trace.
-> 
-> The replicator, funnel and TMC ETF nodes in this block are physically
-> powered by the CPU cluster power rail rather than by a dedicated always-on
-> rail. Add a power-domains property referencing the corresponding
-> cluster_pdN domain to each of these nodes, so their power state is
-> tied to the CPU cluster domain and the runtime PM core can power the
-> domain on before the devices are accessed and let it be powered off
-> otherwise.
-> 
-> Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
+Add device tree bindings for NXP PCF85053 RTC chip.
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Signed-off-by: Pankit Garg <pankit.garg@nxp.com>
+Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+---
+V13 -> V14: - Drop unnecessary literal block scalar indicators from the
+              interrupts and "#clock-cells" descriptions.
+	    - Add Reviewed-by from Rob Herring.
+V12 -> V13: - Split primary and secondary interface examples into separate
+              examples using standard I2C node names.
+            - Place vendor-specific properties after standard properties in
+              the examples.
+            - Drop Reviewed-by from Conor Dooley due to binding changes.
+V11 -> V12: - Drop the nxp,write-access property as write ownership
+              is no longer configured statically.
+	    - Describe nxp,interface in terms of the two hardware
+	      I2C interfaces.
+	    - Update the single-host and dual-host examples.
+V10 -> V11: - no changes
+V9 -> V10: - Add description for the active-low level alarm interrupt.
+           - Move the PCF85053 MAINTAINERS entry to the driver patch.
+V8 -> V9: - Document optional CLKOUT clock provider and add it to the example.
+          - Disallow interrupts and nxp,write-access on the secondary interface.
+          - Describe the alarm interrupt as active-low level triggered.
+          - Use 'const' for the single compatible string.
+V7 -> V8: - Use 'unevaluatedProperties: false' instead of 'additionalProperties:
+            false'.
+          - Fix typo in 'nxp,interface' description ("ready only" -> "read only").
+V6 -> V7: - no changes
+          - Added Reviewed-by: Conor Dooley <conor.dooley@microchip.com>
+V5 -> V6: - Dropped driver-specific commentary from property descriptions.
+          - Simplified and clarified descriptions for better readability.
+V4 -> V5: - Updated schema validation logic to enforce correct combinations of
+            'nxp,interface' and 'nxp,write-access' using oneOf clauses.
+          - Refined property descriptions for clarity and hardware alignment.
+V3 -> V4: - Add dedicated nxp,pcf85053.yaml.
+          - Remove entry from trivial-rtc.yaml.
+V2 -> V3: - Moved MAINTAINERS file changes to the driver patch
+V1 -> V2: - Handled dt-bindings by trivial-rtc.yaml
+ .../devicetree/bindings/rtc/nxp,pcf85053.yaml | 100 ++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
+
+diff --git a/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml b/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
+new file mode 100644
+index 000000000000..f32f11653b34
+--- /dev/null
++++ b/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
+@@ -0,0 +1,100 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++# Copyright 2025-2026 NXP
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/rtc/nxp,pcf85053.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: NXP PCF85053 Real Time Clock
++
++maintainers:
++  - Pankit Garg <pankit.garg@nxp.com>
++  - Lakshay Piplani <lakshay.piplani@nxp.com>
++
++properties:
++  compatible:
++    const: nxp,pcf85053
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++    description:
++      Alarm interrupt output. The ALRT pin is active-low and should be
++      configured as a level-low interrupt.
++
++  "#clock-cells":
++    const: 0
++    description:
++      Present when the CLKOUT pin is exposed as a clock provider. In a
++      dual-host configuration, only one PCF85053 interface node should
++      expose CLKOUT as a clock provider.
++
++  clock-output-names:
++    maxItems: 1
++
++  nxp,interface:
++    $ref: /schemas/types.yaml#/definitions/string
++    enum: [ primary, secondary ]
++    description: |
++      Identifies which of the two I2C interfaces of the PCF85053 this node is
++      connected to.
++        - "primary": SCL1/SDA1. Has write access to the control and status
++          registers, including the TWO bit that selects which interface may
++          write the time registers.
++        - "secondary": SCL2/SDA2. Has read-only access to the control, status
++          and alarm registers, and may write the time registers only while
++          TWO is cleared.
++
++required:
++  - compatible
++  - reg
++  - nxp,interface
++
++unevaluatedProperties: false
++
++allOf:
++  - $ref: rtc.yaml#
++  - if:
++      properties:
++        nxp,interface:
++          const: secondary
++    then:
++      properties:
++        # The secondary interface has read-only access to the control and
++        # status registers, so it cannot service or clear the alarm IRQ.
++        interrupts: false
++
++examples:
++  # Host connected to the primary interface. This covers the single-host
++  # case as well as the first host of a dual-host setup.
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++    i2c {
++      #address-cells = <1>;
++      #size-cells = <0>;
++
++      rtc@6f {
++        compatible = "nxp,pcf85053";
++        reg = <0x6f>;
++        #clock-cells = <0>;
++        clock-output-names = "pcf85053-clkout";
++        interrupt-parent = <&gpio2>;
++        interrupts = <3 IRQ_TYPE_LEVEL_LOW>;
++        nxp,interface = "primary";
++      };
++    };
++
++  # Second host of a dual-host setup, connected to the secondary interface.
++  - |
++    i2c {
++      #address-cells = <1>;
++      #size-cells = <0>;
++
++      rtc@6f {
++        compatible = "nxp,pcf85053";
++        reg = <0x6f>;
++        nxp,interface = "secondary";
++      };
++    };
+-- 
+2.25.1
+
