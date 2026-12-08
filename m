@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765243;
-	b=b1TkTaJCcd6riexAzl7mkZsHl+OOz3RTvam3Rvfqkg8DzZFpCWyR3Tlu/4NxYP2HkuI7
-	 W1b3vwsliZ8+oluyMri8EPwlp5t7CHV7npRvMJHHPhBHFdz6Bb6eYqzKY/69HMbCXnyPD
-	 zkoNNwrsdE7FBHeNxEfcer3UOQV//9/dO+CN3t7HRq+XlI6bOcQpXOBxU39YHyLuA9T8L
-	 irEJqzLb7aAG0UT/y7be7WDu+0QEJMjSwOX9+Sbfzm7hfaLJbpOfSFy1G2WLnsvc79eOd
-	 xFA3XrWp7naXK88sZMvMI7C1DrPcOIq/0/ckVnocv1ve4kF4Y6x7NLU6UTkAp4s4GPw==
+	t=1796765256;
+	b=GO8Rthh6zbSle8FjX7zVo445ikvkZf3yRBWAAH792SIxwlLQ4L4XpF4PPoUHMS7YG+gp
+	 AqqWChy3OPda8SwYQdYCgdBYK026NVSW/f64kv2UNfVfmlGlbxq1FqTiXyx1b0U6ebFxx
+	 53r3UgZ5sotZQIY4yP13IWZIcXztviBgKhbqz+Og3fOBSwVkunw1M+T8bqbuX/wiEdzNw
+	 rbgpiD/0FINbbjGvObkO8uwkFUhBmoAlQV1b/nQWbb/xYiiGPGPbBjbBBOE6AdaM/1TUd
+	 EtQe7plbDmZt2iOFeNdNG1EmhrGrrHei4sTUoxliL51XHvPqgOb1DCYwWcbta60ZLuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765256;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Xfn+PWC+KRcPDJAoUiLLplRiNFGqHVM6EudUzYIBfG4=;
-	b=ITNKf4YGWNy2J47L8i87fhEAvy1aJ70Yk+2/mIdhSGyPz+AFjjV2W6AW29nQ4ITWXazl
-	 SdErmwBf/L4kuQUBsUsRI96kBkkt/mZJ/M2wLMuSJQ5sCLbhGhjYXyBbKm7/g/QInVggR
-	 PAn5MCx9o0EgW4jg5w3npFbW0JS74zXeYbRX7oHsp7q+oUxDex2c7Tl918SF/fKDuGUGx
-	 MRwCcKr7Hyed3imj4bhupH3OLWRJZ8PWaRWf9NwpwY+4DvYT+Bmy8WX7Rxlg6JGlojQsf
-	 fpQ7UURdgKfo/GYTexIIG1wIX8xMcaicCDsrx1LHrSp/QLGuLsyTxP9iiN3eJD5kD2A==
+	bh=1mvoKRXy5LMrjLQXXhB53JGouSKP8p/DWLTmgO2c+Qw=;
+	b=wjJBmfT0zVE+b8ixSfJ+Pa3T3mTJUHg4R0fzwGocg8DtLJWRafrWj3zdDCBu/Xt0SHOG
+	 BO7biJJfiWUM3euPisjbKmXaOSDlNSpEVKmmhpOaz2PKz1PVQdiFXU2STVTG8uLkDlpSf
+	 D+XFHQCaa/LI4UWXjd+AExI7HG5Nbfk/LDjawVcS12+zbVjl5gp+cFB1ewO9h/75AS8Wq
+	 YuV2Pu9ANNsteUPNupzqaTJz9HX5n3LlEVibi/cYksBHmpJZZswdNP2NEdhPeCYkUeZAX
+	 0szQT498/bbbmERT/WwxT5UbWJak3XVvSTRCzDXTAHaqYVLJFeUx+V6+KUI9t3JKRhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XEI+lncy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMhu0mTI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989FA606A32D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 21:27:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F573606A32D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 21:27:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XEI+lncy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1DBE1F0092B;
-	Tue,  8 Dec 2026 21:27:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMhu0mTI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC2071F00936;
+	Tue,  8 Dec 2026 21:27:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796765243;
-	bh=Xfn+PWC+KRcPDJAoUiLLplRiNFGqHVM6EudUzYIBfG4=;
+	s=k20260515; t=1796765256;
+	bh=1mvoKRXy5LMrjLQXXhB53JGouSKP8p/DWLTmgO2c+Qw=;
 	h=From:To:Cc:Subject:Date;
-	b=XEI+lncys7LL5iWPcY4QWtmaGlSXHO4wjFEKT5vtYqQ5Y9Y4o53UYd4XVzDHpDg8H
-	 4pETyf389JAOgSpt7TuE3F7vqff4upZd5ld4i0jNZ3yv3v1elmu0biXAGY2EG3W8Mg
-	 WHcrOzoSquuwvvOv+e0pNBdUvPzdaniEjHZ2DPPvoCtfQxAyPhrsSOyj1xITe4N5OM
-	 nekoTU0UWceDCqIfSbG3+4GrZokHoAk2Q8vauoHJVma1HT5C4AbvQycKvPRzVRI0WL
-	 W/6jt7YR/MIbYrSZUhpKEhjWIra9wk4gnpm9LY58dQ1W1pXRv4erBio5Nz+vvs/yYJ
-	 bPJ08qcbC1yXw==
+	b=ZMhu0mTIRo7ttHBwoL233wUtG5z6u9Vi9S5e2rzb+SReQ45ZQUtclTo5xb84128P8
+	 EtLoo2uIZCSDuLarTD5riEooQ/poT8gElj+c5vW1z0nUP4x/tWScKPcWwCewWpmJqW
+	 hxMwm+j9+E4eLRvzm3H0UL9PesWAg/lzq1GlpMs9B89Lzn2LFF7lJs6E7kYfmHimvK
+	 sYBBzXmMlhZVW0lMuw/deHO1ycRSW5iOQIegQ2sOrn7ofzYbE4HOcQ1wh9RTVcaJnC
+	 WD5vRay5kL0p/hlKOI0zSk+YNHjl8KfE9CJgS4jWhoLKmm/1xNM9SUGTX7cOoKlAs9
+	 hadqCc+EZUzeA==
 From: "Rob Herring (Arm)" <robh@kernel.org>
 To: Conor Dooley <conor@kernel.org>,
 	Nicolas Ferre <nicolas.ferre@microchip.com>,
@@ -49,9 +49,9 @@ To: Conor Dooley <conor@kernel.org>,
 	UNGLinuxDriver@microchip.com
 Cc: linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org
-Subject: [PATCH] arm64: dts: microchip: sparx5: Fix spi-mux mux control
-Date: Tue,  8 Dec 2026 15:27:14 -0600
-Message-ID: <20261208212715.2577794-1-robh@kernel.org>
+Subject: [PATCH] arm64: dts: microchip: sparx5: Drop SPI "reg-shift"
+Date: Tue,  8 Dec 2026 15:27:26 -0600
+Message-ID: <20261208212726.2578180-1-robh@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -64,27 +64,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The "mux" provider for spi-mux mux-controls has 0 arg cells, so drop the
-erroneous 0 cell.
+Remove "reg-shift" from the Sparx5 DesignWare SPI controller node. The
+controller uses reg-io-width and num-cs, but reg-shift is not part
+of the binding.
 
 Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 ---
- arch/arm64/boot/dts/microchip/sparx5_pcb125.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm64/boot/dts/microchip/sparx5.dtsi | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/microchip/sparx5_pcb125.dts b/arch/arm64/boot/dts/microchip/sparx5_pcb125.dts
-index dbf8c1d48a02..7919b41b020a 100644
---- a/arch/arm64/boot/dts/microchip/sparx5_pcb125.dts
-+++ b/arch/arm64/boot/dts/microchip/sparx5_pcb125.dts
-@@ -55,7 +55,7 @@ flash@9 {
- 	};
- 	spi@1 {
- 		compatible = "spi-mux";
--		mux-controls = <&mux 0>;
-+		mux-controls = <&mux>;
- 		#address-cells = <1>;
- 		#size-cells = <0>;
- 		reg = <1>; /* CS1 */
+diff --git a/arch/arm64/boot/dts/microchip/sparx5.dtsi b/arch/arm64/boot/dts/microchip/sparx5.dtsi
+index fd3311b22ebc..f4c4a6c13dcb 100644
+--- a/arch/arm64/boot/dts/microchip/sparx5.dtsi
++++ b/arch/arm64/boot/dts/microchip/sparx5.dtsi
+@@ -178,7 +178,6 @@ spi0: spi@600104000 {
+ 			reg = <0x6 0x00104000 0x40>;
+ 			num-cs = <16>;
+ 			reg-io-width = <4>;
+-			reg-shift = <2>;
+ 			clocks = <&ahb_clk>;
+ 			interrupts = <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH>;
+ 			status = "disabled";
 -- 
 2.53.0
 
