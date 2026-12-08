@@ -1,113 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726583;
-	b=YJLrTttPMtAqEXBQxmXUg+T+U66piDsaVmh67bTPfIpi8qyWwYwq9ffoqkwTIloCZJYS
-	 V8IOLa+jlG6bZX/v7cBbZl56YgrzoUSRUkIWq8nAyC6BnVjeREQszPfpyiQJvWlXDRa9H
-	 3o6v73qP7zWBDshe8hW7wjp9IknezOdDXgsNtVQ1FV9B+jz5CJns6Q4AxajlCUVAgS5qt
-	 wmmaOiSlByvV2dz5cLzzFsUj+nEs9IsmHbR7PvMzz2g+I5hurB+xb257dLF8HMDat/tGb
-	 x2LiqLmGVsSJkxGOhMG3KtDN01n2FXqy7yf0JzTtq/OxwBmxbO+LH48Qrkf4GGL9zMQ==
+	t=1796726652;
+	b=FDRzxWPjhP4PhtrBKzscgRpWrtYkkEC+XF+LBAQp7rNy/U5vm2ONf8FcnU8gzEO+CNF3
+	 0TSG06jX5lMCMR1dY5LGg3h8LEmQYE3lFx0xAQuZaz+SEH7y3mj9WC2mnYNECpaWCLKYe
+	 MDd2ahBaFMPUuZlZcM+FtahxPDh02CII6H54BL4vPqCvUhiyGR293XTkHqqoizPZAG5b6
+	 8slXtJV+foKjzRc/Bk28oR5EEA5FN7iN/hm5Yro/aHMl9dHNxHvJwjwVA+hpZMYC4YEt0
+	 v8NGvhFC4vRiWkYmfuc+JcLSuVeF3PYJa5lSPF9fIroahUGj1ptldA9srgHiNMYr15w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726583;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3VkMz9tV9DuBAmJHJoeOTeP+tQH2UkhHPmaSVn3kDx8=;
-	b=q8eM9YB54VxTmerfqnr/Y6JDtKkkhAbWFO0qqkqR3oYkTXEgf8d73+Cu+N5U9t2PecWe
-	 NIMhyNhFTnyCC4mdb7QTKI6ZOmneUSZwC2KKLx6EnKEVVXiYIvRM8eFcjsIqfaGdHecNy
-	 ZohpoFWisfOzY9L8Y1+kCYgGkQ3yrThhAFcxeg3Ack25+DIUjo/eK/9QACAnWaVTcf4DG
-	 jqwnKn4Jk3sjn4zNCwHAzoIO6x4limzo5TmFF2Ru42OEOMZY91p89k1wSi4xyX7PzHgAJ
-	 ce16F7CbJYDeoOSigAn+9ciKs53qOCkwNcILU2xnn7NYMiZxxL9BaUPgpcnIDHbbwPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726652;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=KnNvXwCAxq/Kvo8mzQHeYUmxasBT7NuVxaBo5u6VbQA=;
+	b=4gsXinH7RUVVHC6S0XTRN1GRUiL30jbqyYqtfg3e4HJpEm5s0RYCzWrTpgW4FTxAnBKM
+	 Z4/tKklq2Z2e9qg5uKvfHLXE/5Wy1bEfUiFTPcz/pUYQUBoLxCWUIA15QOl+xyqLeKHix
+	 aAkN1KZc30uVlkikklVCF1YqduCi5nGbFAU+WPeqZZXod8nH0TcEwQv+1fEnxFmf/OrXh
+	 lMKe/YKFkL7yOzGl6BWIoRVsieAWgx9L25Oj6b5BAjILTGoVpFoXCNm9vfcPor+kaI0It
+	 z4rO1+fXODqXFTW7z9Nurz1MCk7Hv8JjWSerG0WZvZKseuLMT7DWgRLzFVmuConk66A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P3VmBrv6;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2GnSebj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36423606A32F
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 10:43:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36423606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D5B5606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 10:44:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P3VmBrv6
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-389b2887035so469327eec.1
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 02:43:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796726582; x=1797331382; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3VkMz9tV9DuBAmJHJoeOTeP+tQH2UkhHPmaSVn3kDx8=;
-        b=P3VmBrv6RFamFopBrQIjIM5hnUodHOjOBkH0r6Z7tAE6nUMHe26P2iO5XJ3BdQbDEY
-         LYrDQ/HfJWEkOIGom0vlkW1RHsvXkzrz6vewt2rmx0X1LZqoXt4D5A7LurJDFZKsx6Xo
-         zVPiydTvaaAAnG+to/nVUDkRXUS1AWj5PibMLwevAb7n3WM58koEZfbNFX2MqnhKbsil
-         0rxHnDdbB30tJxEeNzbf4J1fmEobWm/xf2KD2YvpGCR0QzcXEMTysd49N5qce38SRGLj
-         renY0Tbp/OFepez1SiFPbEGF36libAhWEPfKgKuEw5CsB3i//r0rync1c2V7L9O5IXMi
-         zYUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796726582; x=1797331382;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3VkMz9tV9DuBAmJHJoeOTeP+tQH2UkhHPmaSVn3kDx8=;
-        b=lE1xEf/eezH1XuoIplW3TdMnBBvIXfSQRf/arX/d2+gIAIE2+93RfO9m78hSajs3zD
-         dT831xW3KE36BUuShtYx95/nq5hRZH+z+/8ztvyRnEIxe2GPR5iD2nan3eHhS7c5XYi3
-         IdeNRV1Yb9NpHVesixZujAuwRfxQ3GYhvT/44AKp7WZJB57SjsNE5RyvFZUjmHpsSjeN
-         51iobM+iulPnLVjNdgrNlYjF+dchUNKhPcGTbMTMmITFOcXcC2dAxDab9T8z2qcmxoOm
-         osKZ0B/pXobk7pXRFRH+2hi7ir5FiAtOJwTLKggZdnUwlIw8rHjhGdxqO+ARD21E2dYo
-         Vfuw==
-X-Forwarded-Encrypted: i=1; AL+hErFmbhBcEiJpt3lI8g3bB81U1uKMg381pyjFAXSeSUjQWrXfxNRvcr2bpiS7bAfyoysz3Tbzc4P67tAH@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNBJFYQLWXqh7AgrtUTpgKi/cXzGVh7IQ12nPhyQozchfNq8CQ
-	W/gg/k3eo52sTOQ21CU6JQfhC9vjg2QMHZxNfGzkFaF8N//YTtpWYUD8
-X-Gm-Gg: AZFdTZctZOalcNf5dgutVFxDhnChsB//FXHHLq5OTz4f1g3YwPOWo3xi57R9+PzMgnk
-	7KydDsbk6XpWNtVQ+Vim2/UHKpqi7I6ry7D68SHfNKCy54gurBFfWtskEmC7s+IKhNRq0AtB1Nv
-	3xmIkOxl24G7UMc5n+1FwUf8Mk3b26lLBnJVdAEtgiT2vD+cz7YXM/bVY7b7EqAMaHUMy/f3OdZ
-	iYsnGQ/+WQpc5YRBBZ0URu4faZ9G0OxtZtD5PCcqeOotEgIV01QJisfMnKUMoJd1jmRPgMfUT62
-	O2OLAd96bxac63b6K5//67AnBYDkgmiNWIao7NNJLbE/PDQZqd/nU9QEBb2Wk4jWEvE9dO+8VMZ
-	KqRDwe/IiAWYKUsXZb/MhM6HnIqt8EBH/pR2mrdgdtt0a+Ivj03c7uBTmMhrIIqJE3a9RAnRzAp
-	YZLp6zCHAys2txr9ZDNdGgBg4MwcjNss76JmNrmhGcFscA+ivX0/eD0yL2RlD7gThpi2x2/6Rek
-	o7LOqqC9HUBaKXF7zR9ZbuQjU3aft6ENXWFgYbN8VFTVgNaMaYUQ+UFtUmcKJ2uDSlMcXJGKP7h
-	9+lADArnAk067tWYGvcb0NqLCRv+7d2Z59r0JH53Eew9lvMfU4eM90/qY+dThi8fLH0ys8qtCrx
-	YbnrdZ2irI0mCE49ChRXZrYDVlqlcr0yR07zi9CWTIyrZ8EFU
-X-Received: by 2002:a05:7301:d18a:b0:36a:270:ce76 with SMTP id 5a478bee46e88-387521b6831mr13664355eec.33.1796726582247;
-        Tue, 08 Dec 2026 02:43:02 -0800 (PST)
-Received: from localhost.localdomain ([2804:1b2:aa43:7765:414c:837c:494c:f447])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521f1360sm51227157eec.20.2026.12.08.02.42.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 02:43:01 -0800 (PST)
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
-Date: Tue,  8 Dec 2026 07:42:32 -0300
-Message-ID: <20261208104234.386491-1-vinicius.eduardo.pedrosa@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130011623.3475209-6-alastair@d-silva.org>
-References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-6-alastair@d-silva.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2GnSebj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 090191F0092B;
+	Tue,  8 Dec 2026 10:44:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796726652;
+	bh=KnNvXwCAxq/Kvo8mzQHeYUmxasBT7NuVxaBo5u6VbQA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=B2GnSebjHO9iGIV3dDksLKIIpQOw5yi8zHs6Ox88uDhkAJ3OwzvvTrbLrpcDe7Fbd
+	 McmQczERSUTKLei1MI+KL/Jewa399R5Y4b//3i/LGuIjayHX7leEV+Kr7xPa77xXJQ
+	 nGwY7yCAm22VkKapgnFDNLe6va/vclsMirNhJ/l6h+ZmHuUxWusCIbR6BS+X9hznE+
+	 ecSj1ObZa1hhnVM86i+C9lX2jXoLADzbUjbapsxlLKHVcQy9DrjbaooZjibhiqCnJP
+	 SJ9GDQeIvQaE8pBcU3BHVsyQYMRzFYicEVjW/7K+tIbRpoITaD5J5dF6uexu67d6wN
+	 vpytv52Qrxctg==
+Message-ID: <sashiko-outbox-256224@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 02/10] arm64: dts: qcom: x1e80100: Add CAMSS block
+ definition
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Wenmeng Liu" <wenmeng.liu@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208-hamoa_evk-v4-2-dd77cb623734@oss.qualcomm.com>
+References: <20261208-hamoa_evk-v4-0-dd77cb623734@oss.qualcomm.com>
+ <20261208-hamoa_evk-v4-2-dd77cb623734@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -117,32 +61,84 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 10:44:11 +0000
 
-Hi Alastair,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] arm64: dts: qcom: x1e80100: commit message lists 2 x CSID
+  instead of 3
+- [Low] arm64: dts: qcom: purwa inherits unsupported 300 MHz CSIPHY OPP
+  from hamoa
+--
 
-On Mon, Nov 30, 2026 at 12:16:19PM +1100, Alastair D'Silva wrote:
-> +		usbphy: phy@4100400 {
-> +			compatible = "allwinner,sun60i-a733-usb-phy";
+commit 3cad14b3c752954994c287d420de66ae1bfae055
+Author: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 
-Following Rob's comment on 1/9, I've prepared a revised binding
-(not posted yet) that requires CLK_BUS_OTG for A733 and keeps the D1
-fallback.
+arm64: dts: qcom: x1e80100: Add CAMSS block definition
 
-Your DTSI already provides the bus clock. You mentioned in your reply
-to 1/9 that you would keep the D1 fallback. The compatible in 5/9
-doesn't have it yet, so could you add it in your next revision?
+This commit adds the CAMSS, CSIPHY, and CSIPHY OPP table nodes for
+X1E80100 in hamoa.dtsi.
 
-    compatible = "allwinner,sun60i-a733-usb-phy",
-                 "allwinner,sun20i-d1-usb-phy";
+> 4 x CSIPHY
+> 3 x TPG
+> 2 x CSID
+> 2 x CSID Lite
+> 2 x IFE
+> 2 x IFE Lite
 
-I checked the A7Z and A7S DTBs against the revised binding on top of
-Enzo's A733 tree and your 5/9. Both pass dtbs_check with the fallback
-added, and both fail without it. This was a host check only.
+[Severity: Low]
+Should this say 3 x CSID?  The camss node in hamoa.dtsi defines three
+full CSID blocks (csid0, csid1, and csid2) in both reg-names and
+interrupt-names.
 
-The bus clock part of the revised binding follows your 1/9. Would you
-be happy to be credited with Co-developed-by for it? If so, could you
-also confirm your Signed-off-by?
+> diff --git a/arch/arm64/boot/dts/qcom/hamoa.dtsi b/arch/arm64/boot/dts/qc=
+om/hamoa.dtsi
+> index bccc5781a76a5..d941c1086c47b 100644
+> --- a/arch/arm64/boot/dts/qcom/hamoa.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/hamoa.dtsi
+> @@ -668,6 +668,50 @@ smem_mem: smem@ffe00000 {
+>  		};
+>  	};
+> =20
+> +	csiphy_mxc_opp_table: opp-table-mxc {
+> +		compatible =3D "operating-points-v2";
+> +
+> +		opp-300000000 {
+> +			opp-hz =3D /bits/ 64 <300000000>;
+> +			required-opps =3D <&rpmhpd_opp_low_svs_d1>,
+> +					<&rpmhpd_opp_low_svs_d1>;
+> +		};
 
-Thanks,
-Vinicius
+[ ... ]
+
+> +	csiphy_mxa_opp_table: opp-table-mxa {
+> +		compatible =3D "operating-points-v2";
+> +
+> +		opp-300000000 {
+> +			opp-hz =3D /bits/ 64 <300000000>;
+> +			required-opps =3D <&rpmhpd_opp_low_svs_d1>,
+> +					<&rpmhpd_opp_low_svs_d1>;
+> +		};
+
+[Severity: Low]
+Does purwa.dtsi inherit an unsupported 300 MHz OPP from
+csiphy_mxc_opp_table and csiphy_mxa_opp_table?
+
+purwa.dtsi includes hamoa.dtsi directly, and commit "arm64: dts: qcom:
+purwa: Add camss node" leaves opp-300000000 in place.  Unlike
+camcc-x1e80100, ftbl_cam_cc_cphy_rx_clk_src in camcc-x1p42100.c only
+supports 19.2 MHz, 400 MHz, and 480 MHz.
+
+With a sensor link frequency at or below 1200 MHz (such as 480 MHz in
+commit "arm64: dts: qcom: purwa-iot-evk-camera-og0va1b: Add DT overlay"),
+phy_qcom_mipi_csi2_set_clock_rates() selects opp-300000000 and votes
+rpmhpd_opp_low_svs_d1 on mmcx and mx.
+
+dev_pm_opp_set_rate() then rounds CAM_CC_CSIPHY0_CLK up to 400 MHz
+without updating those performance states, leaving the rails reliant on
+camcc's own low_svs floor.  purwa.dtsi could delete opp-300000000 from
+both tables to match the X1P42100 clock table.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-hamoa_evk-=
+v4-0-dd77cb623734@oss.qualcomm.com?part=3D2
