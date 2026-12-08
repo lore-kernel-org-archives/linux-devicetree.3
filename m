@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747433;
-	b=DYsLemMQ536kw8KIXJWvVd5LSm3QfRzEPddLEOC+KdG0h9u8gUMZjZExzA+tnJVs/amI
-	 2nmONHAccJ3DOH8gljIT7dXk0QR9wMw6eEmmtKN2XaDei8uHlCggcxfYElqIYLWeds0GI
-	 0LnkZiBWTUlyRvwGDB67YnKoQG/wlO7rll64jDKQfUmB/P+X7aTlDUJ4/PxL0NO+jUhQy
-	 ip97b+9dz2UxqF6NNqbBpkDQdmWUTlg3tyxos0qAu9GwtCOVtXSEo4xxWnoc8o9Zy/1kG
-	 Kz9LIhX4rzVjTSUnWJA16hcVYmr3+cz4n5gGxqyfl9I+aGXhQCJIruWa+DBC/zH5Opg==
+	t=1796747736;
+	b=jkWY67cgUDkA4kBSJkOYVNTlfMGg/twAwrgrAMLe1/c5aQ4x7b0mdPOMeQnnRF4OJbK/
+	 uyMl+5FBApWtsMrHq5pEPbx9TGywu6RvEdEGjulapa45QZPgAqDrT72gOoR76K8NZD92R
+	 T6lhBO8gvLTe/kT7Kgl4cflPqrujspwwHCMw9Zewo3bAxcc5csBY9i5evqWFfkpZYlO6C
+	 0lhqXk1QizB/u8Crv3H+RXQauJlmEscjL8g2PF8RWdHZ0c4frjkN8ZhXJOkxydGSBz1On
+	 e3qDZ9+F97pz6cJ2u4Ol81l8HtF6x7nnSaQg2hL7x4T3HyhBG40RFqxYDhcN1U1meyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747433;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 Content-Transfer-Encoding;
-	bh=MH6KunfFwJpBl25wOy/ElyGqt7f2NRy8eQl9LHCxYqE=;
-	b=CBEGxvXEIcGkjzLcXToEAA1/YuouQXfoMCo92rRIEVucqBA4xchp7oCk9kEbgDv0MnEE
-	 IMwd7gonC6W0C+nvJ/ENCX1AdwGh6g2RJAqOuqN9HeFKBehZeVkknBukuLcCcImZBnTx4
-	 6G5e/eJve3E0DT/OuKYyqN/3f2uuekqLuvqfvm0eHEDEi0PardHd2kkoT7ZVRcxFJ/pT2
-	 BXWz3Bio7BLXvi1pD7rU9ad83xQyGHJA+BQ8WCFyZ3GxM1NWs+NPMNTVZQ3PEWbetHTSf
-	 nC269aiJsRCW3zSzDfzhfl9kzTjgoeBnjOxQCbYyhodLiXhYPf2JMDzhBt+0Yh4n1bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747736;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=k/Kz5bxZAOT4KTqtT+GhKE5WqdsOI09C2tHZa1/uVKo=;
+	b=TWD1q8IaluEIjti/wQBAhzqIqOdmdw1GvPzQm1WYGXfS7gUoEDoqRPW4vVYZ5kKSflyV
+	 CvB+LbI6louWj8Zrw5FOlJYsqt4F3+0iUiJxq8jHQHWCgwDK1KMT0GKiI1QS5ekdMKioF
+	 nUsilCFfyWN9sEXShBhPsZJPHVnZK3/nWDaqZwbhr+KvgADYkMNXc743tO2DO/vbBBlJG
+	 8BMPIMfVLsgPPKERlkpk3k1Vj0S0PT15ak4xU/FRdYaQlPjlJEleFR0420iBgtCfNwT7e
+	 ZDHI4W179LPHU6BF9zMsMRQZRvqkYQ7ztLdrPthn/3fyhsL2ZLgiUWjiGJ5inLABy2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6QTdOJp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APQ36gDg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E084606A31D;
-	Tue,  8 Dec 2026 16:30:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E93606A31D;
+	Tue,  8 Dec 2026 16:35:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6QTdOJp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 379831F00A14;
-	Tue,  8 Dec 2026 16:30:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APQ36gDg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45E2C1F00936;
+	Tue,  8 Dec 2026 16:35:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747433;
-	bh=MH6KunfFwJpBl25wOy/ElyGqt7f2NRy8eQl9LHCxYqE=;
-	h=From:To:Cc:Subject:Date;
-	b=B6QTdOJpYrxrC5b1bPWGTfw5F9Y5PgyeF9RJ+6njact6exVDulskA7b1xD+MnLWlx
-	 V49DMjMEQHy2LSd3pqp5hucQZdlh4BNqYhulqY8MLYBO/+8sbp+EDvGjxLps23rBuU
-	 BeNea2L8HT2xTOKN6OHu17tgd0Oa9l8sEkOmb8NSeAQEL1VcVKzqlTP1taO4JSNjsx
-	 EupQ7amrjAvrEP1VFLhkcC8cM+0AfeYjrxIxeACIPkOj6IC6W0Lt8wXIMgIg3QkF7r
-	 HSi63nfeFLLTvh9vUj/PP+LHZ90yae33lR6ZwVunCaRP38RBrjSFtcVrpTe6eryEpb
-	 WG0uo8PZETaWw==
-From: Conor Dooley <conor@kernel.org>
-To: linux-riscv@lists.infradead.org
-Cc: conor@kernel.org,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Jamie Gibbons <jamie.gibbons@microchip.com>,
-	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
-	Daire McNamara <daire.mcnamara@microchip.com>,
-	Rob Herring <robh@kernel.org>,
+	s=k20260515; t=1796747736;
+	bh=k/Kz5bxZAOT4KTqtT+GhKE5WqdsOI09C2tHZa1/uVKo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=APQ36gDgzbJ0DLe8s2VHvAmH12zg0tQf76perjxaOsHH7mir8Vo49b66FhVeZlY+V
+	 KTR/Jp1+FIMb8jWJHhsZaO8LAYMUyH8LQddMlSv6IY+mEHneBhWTbLtRusLQT0ZBh6
+	 q6FZ9HDqj0cLMv4BEZDaTlmfvY7rtdMY5qorOIvHVYy3N+hDSUQNkH4Dg+hZFxcOIL
+	 QKDROieDwRYj8B5ISBv/ZtiVb93Y015uzsMF6ZZ7IBm70Dvmd5KS7ftQ+LXgUbIlw2
+	 aI9iKBQO5lwiM7/gToyOvrYRvNY2E4QXmVlIIlWPr7bG/d0G/GJ1ZW69cqV7DRuK26
+	 Z0ukVnTYd6gcQ==
+Date: Tue, 8 Dec 2026 10:35:34 -0600
+From: Rob Herring <robh@kernel.org>
+To: Ahmad Fatoum <a.fatoum@pengutronix.de>
+Cc: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
+	Tero Kristo <kristo@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	devicetree@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	kernel@pengutronix.de, f.diener@pengutronix.de,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v1] riscv: dts: microchip: add beagle qspi pinctrl configuration
-Date: Tue,  8 Dec 2026 16:30:18 +0000
-Message-ID: <20261208163018.3221072-2-conor@kernel.org>
-X-Mailer: git-send-email 2.53.0
+Subject: Re: [PATCH 1/3] dt-bindings: soc: ti: add AM62 DEVSTAT syscon
+Message-ID: <20261208163534.GA449882-robh@kernel.org>
+References: <20261201-am62x-devstat-v1-0-f4ad99454fa2@pengutronix.de>
+ <20261201-am62x-devstat-v1-1-f4ad99454fa2@pengutronix.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,99 +62,103 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2987; i=conor.dooley@microchip.com; h=from:subject; bh=ja32RovheN5aUyUb+DMK3JVFDMZioI73wSu7ROC07+U=; b=owGbwMvMwCVWscWwfUFT0iXG02pJDNkSBrOqa7lsdP8c/v/Qf5Xw0SJFmag1te/XJs/Pq0mf9 dbTgnVKRykLgxgXg6yYIkvi7b4WqfV/XHY497yFmcPKBDKEgYtTACZS/46R4cav1RannbribjPG R7960skyY8q/jFKxfQnixvuaLPbl7WH4K+fs8jUk6+3+TT9mJ0+dHHtuwVRORkltnc0SO+ojPmf eZQUA
-X-Developer-Key: i=conor.dooley@microchip.com; a=openpgp; fpr=F9ECA03CF54F12CD01F1655722E2C55B37CF380C
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-am62x-devstat-v1-1-f4ad99454fa2@pengutronix.de>
 
-From: Conor Dooley <conor.dooley@microchip.com>
+On Tue, Dec 01, 2026 at 03:45:18PM +0100, Ahmad Fatoum wrote:
+> The DEVSTAT register in the WKUP_CTRL_MMR0 module, at 0x43000030 on
+> the AM62x [1] and at 0x43010030 on the AM62L [2], holds the boot mode
+> configuration that the mask ROM evaluates to select the boot medium.
+> Software can rewrite it prior to a warm reset to boot from a
+> different medium next time, e.g. SD or USB DFU.
+> 
+> This readily matches syscon-reboot-mode, but lacks a binding for
+> its parent syscon.
+> 
+> Add a dedicated binding for the register with an optional reboot-mode
+> child. syscon.yaml isn't extended instead, because it allows neither
+> simple-mfd nor child nodes. The AM62L gets its own compatible, because
+> its ROM supports a different set of boot devices.
+> 
+> [1] https://www.ti.com/lit/pdf/spruiv7
+> [2] https://www.ti.com/lit/pdf/sprujb4
+> 
+> Signed-off-by: Ahmad Fatoum <a.fatoum@pengutronix.de>
+> ---
+>  .../bindings/soc/ti/ti,am62-devstat.yaml           | 54 ++++++++++++++++++++++
+>  1 file changed, 54 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml b/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml
+> new file mode 100644
+> index 000000000000..1a9b5d2fc68e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml
+> @@ -0,0 +1,54 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/soc/ti/ti,am62-devstat.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Texas Instruments AM62 DEVSTAT Syscon
+> +
+> +maintainers:
+> +  - Ahmad Fatoum <a.fatoum@pengutronix.de>
+> +
+> +description:
+> +  The DEVSTAT register in the AM62x and AM62L WKUP_CTRL_MMR0 holds the
+> +  boot mode configuration that the mask ROM evaluates to select the boot
+> +  medium. Software can rewrite it prior to a warm reset to boot from a
+> +  different medium next time.
+> +
+> +properties:
+> +  compatible:
+> +    items:
+> +      - enum:
+> +          - ti,am62-devstat
+> +          - ti,am62l-devstat
+> +      - const: syscon
+> +      - const: simple-mfd
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  reboot-mode:
+> +    $ref: /schemas/power/reset/syscon-reboot-mode.yaml#
+> +    description:
+> +      Reboot modes selecting the boot medium for the next warm boot
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    syscon@30 {
+> +        compatible = "ti,am62-devstat", "syscon", "simple-mfd";
+> +        reg = <0x30 0x4>;
 
-The original beaglev-fire design used QSPI for the ADC and sdcard
-support. Subsequently, the folks at beagle swapped it to SPI to avoid a
-warning during boot about the inability to lower the bus clock rate
-sufficiently to satisfy the worst sdcards. There is however no U-Boot
-driver for the SPI controller, so use pinctrl make new designs behave
-like the old ones, rather than vice versa.
+Looks to me like the parent of this is already some form of 
+syscon/simple-mfd. And with a single function defined, this is not a 
+*multi* function device. 
 
-Disable spi1 as part of this operation, since on new designs it was
-routed to MSSIOs but has been replaced there by QSPI. Old designs will
-lose spi1 without dts modifications - but nothing is connected by
-default anyway so using it would require dts modifications to begin
-with.
+So get rid of this intermediate node. If "syscon-reboot-mode" doesn't 
+accept "reg" instead of "offset", then make it accept that.
 
-Tested-by: Jamie Gibbons <jamie.gibbons@microchip.com>
-Signed-off-by: Conor Dooley <conor.dooley@microchip.com>
----
-CC: Conor Dooley <conor.dooley@microchip.com>
-CC: Valentina Fernandez <valentina.fernandezalanis@microchip.com>
-CC: Daire McNamara <daire.mcnamara@microchip.com>
-CC: Rob Herring <robh@kernel.org>
-CC: Krzysztof Kozlowski <krzk+dt@kernel.org>
-CC: linux-riscv@lists.infradead.org
-CC: devicetree@vger.kernel.org
-CC: linux-kernel@vger.kernel.org
----
- .../boot/dts/microchip/mpfs-beaglev-fire.dts  |  7 +++----
- .../boot/dts/microchip/mpfs-pinctrl.dtsi      | 20 +++++++++++++++++++
- 2 files changed, 23 insertions(+), 4 deletions(-)
-
-diff --git a/arch/riscv/boot/dts/microchip/mpfs-beaglev-fire.dts b/arch/riscv/boot/dts/microchip/mpfs-beaglev-fire.dts
-index a09371d9d064..41b6e476c5ab 100644
---- a/arch/riscv/boot/dts/microchip/mpfs-beaglev-fire.dts
-+++ b/arch/riscv/boot/dts/microchip/mpfs-beaglev-fire.dts
-@@ -6,6 +6,7 @@
- #include <dt-bindings/gpio/gpio.h>
- #include <dt-bindings/interrupt-controller/irq.h>
- #include "mpfs.dtsi"
-+#include "mpfs-pinctrl.dtsi"
- #include "mpfs-beaglev-fire-fabric.dtsi"
- 
- /* Clock frequency (in Hz) of MTIMER */
-@@ -227,14 +228,12 @@ &spi0 {
- 	status = "okay";
- };
- 
--&spi1 {
--	status = "okay";
--};
--
- &qspi {
- 	status = "okay";
- 	cs-gpios = <&gpio1 17 GPIO_ACTIVE_LOW>, <&gpio0 12 GPIO_ACTIVE_LOW>;
- 	num-cs = <2>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&qspi_mssio>, <&bfv_qspi_cfg>;
- 
- 	adc@0 {
- 		compatible = "microchip,mcp3464r";
-diff --git a/arch/riscv/boot/dts/microchip/mpfs-pinctrl.dtsi b/arch/riscv/boot/dts/microchip/mpfs-pinctrl.dtsi
-index d37cabc6438a..0fd5acafbd47 100644
---- a/arch/riscv/boot/dts/microchip/mpfs-pinctrl.dtsi
-+++ b/arch/riscv/boot/dts/microchip/mpfs-pinctrl.dtsi
-@@ -164,4 +164,24 @@ spi1-pins {
- 			microchip,ibufmd = <0x1>;
- 		};
- 	};
-+
-+	bfv_qspi_cfg: bfv-qspi-cfg {
-+		 qspi-pins {
-+			pins = <30>, <32>, <33>;
-+			function = "qspi";
-+			bias-pull-up;
-+			drive-strength = <8>;
-+			power-source = <3300000>;
-+			microchip,ibufmd = <0x1>;
-+		};
-+
-+		 qspi-gpiocs-pins {
-+			pins = <31>;
-+			function = "gpio";
-+			bias-pull-up;
-+			drive-strength = <8>;
-+			power-source = <3300000>;
-+			microchip,ibufmd = <0x1>;
-+		};
-+	};
- };
--- 
-2.53.0
-
+> +
+> +        reboot-mode {
+> +            compatible = "syscon-reboot-mode";
+> +            offset = <0x0>;
+> +            mask = <0x3f8>;
+> +            mode-emmc = <0x48>;
+> +            mode-usbdfu = <0x250>;
+> +        };
+> +    };
+> 
+> -- 
+> 2.47.3
+> 
+> 
