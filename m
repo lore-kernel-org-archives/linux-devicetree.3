@@ -1,57 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759616;
-	b=lOo24lvzrLDXU0GW2v2b8zCtyOqwKXtv9oM4nBtNihXIqy6QC3/qI3FoOM3JShcT+mk8
-	 n2AwPwakSahKByy+1fehbXZtBUFCTfguOqsjts8v8oi3E4ZC+8POSgEJ3he4yjAlHIKHp
-	 iBt0JyXEiReXj38HyIZazmA5eLNpkVo9bIP4bsoSDC3XJ8HdJAvwepcTPh1AwpVCk6mzr
-	 SSE+AFnD7zcKc3VN2j9zSwHaktEZfoYy2xWorZGz7HpxD9VXILmW8xKjx38O6h+XizIeF
-	 +R222vdUEjFwwTLY/40kYT7QJuoNPkTPMoBReJYgSgUJzIDi1LOe1zdfjzFxsRVZj0Q==
+	t=1796759672;
+	b=vblziF60EvG6irsgH6P+u4mIXPZof1ItXFxboYqPjQJ0DnlwRDnu7g43LuPUs6TpzY8m
+	 2qB4v+w2yQq8lbRHo71EtQx3a+Gg87uNP174bEl1dsVMmeB2m1KN5Ac6aTy6rv3Nk2ayc
+	 m6Gd2wJ80/9eOLUZzrUH1s6ZIXVQNe46OeqNrBvXuen5YN7f5HB71no96dH0JwjtygVnw
+	 73QIFq0/Y+kVoRE2sWkp510udPwZLw4UyL2lQACPChhPUEfhXAfe6GTE2TcF6K5gwAXOW
+	 ccHe63R0dTTtOypttkPemd7pzC992m58crfSdqRU+BgCmq4zsaXRdCqfW940nofTe5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759616;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Olbv+cP5DEgvJxzXHbsvpSYRctbRo/zqThawgbVR9sQ=;
-	b=yejroaMuHViINRiIh7/K+OGOcYOeu1IYB0vNmnDTnffkwezUBFN/pBqZb3BnJSXm6dS5
-	 iksyxJDEjQEptmQrcsovmZCy9D8uDnDWlXaBCx+BOP3Et/ZlKPDkr06P1XeRnKlrjICg/
-	 0+4Fb8p9nvhYHRNuzln9NJwXApCl81flsKLtygJGOT4A92pPnZR0CQuw8CIfErsVFJXOA
-	 27T9dyVd0PGomf8nl8t7MUQOtfWkK0+m3vqcH5Mituext49umJ4d2sHerrUQnDtqbx44M
-	 7Uf7oLOzhaLxKLhAbJvQ2PbwSYP8+lE2L/jgpeSlStd3EPZltK1ygDsIii1IV2BU9qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759672;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/fTbhvyPqveQp6rWxtcseKhPn4oqwzU0eKPIpySzIVM=;
+	b=HQ/MPhqoNIHJi5an2DVNnOssEf5x3QZNLehiNhRc5AvdNmE8YycfN3OYizjEhVB1ufdj
+	 bW3+PRzng5Mk/Z15kGtAFPffwqgSOAMbhGPhodL3Mv1neVBW/Kt3SYeAQiPyq5/aVpdph
+	 kqsLiUUMNbkPtCNIqAb/Jv9ygvSDInHD7TJS7rFecOVsc+ClSb78E0EBFJ875DjC13WAQ
+	 iaWWcKwexNqT0S6vxsEMKYP4/MrpGSnWGzxo797fXZ8ScSMIQp2TVY/Yq8h6Q+sXKkqk0
+	 XXJJDcwQ5NhkFxdDJmAiMUK/Fxz4JLcmwnEdh0J4ifhhLQURBVjNFHmWD8HcK30B3GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPzv8k6H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lh3pO1OO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29045606A685
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 19:53:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D25A606A338;
+	Tue,  8 Dec 2026 19:54:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPzv8k6H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 670E01F0092B;
-	Tue,  8 Dec 2026 19:53:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lh3pO1OO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A01411F00936;
+	Tue,  8 Dec 2026 19:54:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796759615;
-	bh=Olbv+cP5DEgvJxzXHbsvpSYRctbRo/zqThawgbVR9sQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FPzv8k6Huaf0eFLY3nxd1mAp92odaJBbgQwrOdQop5BIdoOH38RdbOlx7pgyvpZqc
-	 I+Lholt4hj4a1QLSTE12m+hLnqFB8DXnJbYD7PUhAahX/lBypnl+z1q+707ITzsIG7
-	 mhnxU4NAa1JmkcPFGaicUbGYD52Geenpj9Ob0Hxx4NEacSqDTJaPCNPhsxS0xZPTPc
-	 FLFUyHXYXnBq9s/x1CpAVxJomWaThGQUCp8lpTPL7BUYDeKr84cTmwRNphPPqoS5yn
-	 I6LTelmR60kjHVNPB62yOyoGRqQ3/3jbn17GrJpLPjGDDTkasL12B8h5gNiry3CHdB
-	 Do/j9clL2N2mQ==
-Message-ID: <sashiko-outbox-257365@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 09/27] media: mali-vpu: add MMU software page table
- manager
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261208175752.2626037-10-charvi.mehta@arm.com>
-References: <20261208175752.2626037-1-charvi.mehta@arm.com>
- <20261208175752.2626037-10-charvi.mehta@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796759671;
+	bh=/fTbhvyPqveQp6rWxtcseKhPn4oqwzU0eKPIpySzIVM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lh3pO1OOmJPn6NIzsncTQ1mAcjCEsdLo0MP4uf8we9oQu1CVuxZkx9uKg76flfbor
+	 8s3/AbPT2XQnL08GY/jIp7cxTs6vCRSnJm4TMJHFHvUgXm5zaQOymrGBfMf6IWSOCI
+	 A3cUZYH0pkPSYVupke9vSTXVWOxDcjc1PssSJGnIeOkINt5iJZMz0p6fF4C/SlEXDN
+	 ZQ5jmzVbfU15kkZLAgpJjdk9JO5wHInIiQs216MhCDEG03EH9IgNUQv6pe5fqQZtl8
+	 eaBqmKOp4atI01HsiYLllAKVUa7PDbgqClakMkEcoF9GcZLJsZ9X7ubxX43CbWT0tu
+	 4uCMDdEw/ZF1g==
+Date: Tue, 8 Dec 2026 19:54:25 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>
+Cc: Damon Ding <damon.ding@rock-chips.com>,
+	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
+	Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
+ rockchip,rk3576-pwm
+Message-ID: <20261208-sharpener-shorter-987c41b2b587@spud>
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <20261207-reenter-headwear-dfdcc44f6ab3@spud>
+ <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
+ <Ts7gRT1FR8WjMu8wwO-syA@sntech.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,171 +77,206 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 19:53:34 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="bhM+FFOSSJmVtQt+"
+Content-Disposition: inline
+In-Reply-To: <Ts7gRT1FR8WjMu8wwO-syA@sntech.de>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] media: mali-vpu: per-PTE DMA sync amplification in bulk MMU
-  map/unmap/remap
-- [Medium] media: mali-vpu: missing dma_wmb() in
-  mali_vpu_page_table_walk()
-- [Low] media: mali-vpu: redundant DMA sync in mali_vpu_mmu_alloc_page()
-- [Low] media: mali-vpu: misleading multi-VA comment in
-  mali_vpu_mmu_map_pages()
---
+--bhM+FFOSSJmVtQt+
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit b266eff9c738f6cf73f34c51ce5f816bade0a983
-Author: Rath Sankaralingam <rath.sankaralingam@arm.com>
+On Tue, Dec 08, 2026 at 01:28:28PM +0100, Heiko St=FCbner wrote:
+> Am Dienstag, 8. Dezember 2026, 07:54:37 Mitteleurop=E4ische Normalzeit sc=
+hrieb Damon Ding:
+> > Hi Conor,
+> >=20
+> > On 12/8/2026 3:48 AM, Conor Dooley wrote:
+> > > On Mon, Dec 07, 2026 at 08:30:22PM +0800, Damon Ding wrote:
+> > >> From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> > >>
+> > >> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
+> > >> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introdu=
+ces
+> > >> several new features, and consequently differs in its bindings.
+> > >>
+> > >> Instead of expanding the ever-growing rockchip-pwm binding that alre=
+ady
+> > >> has an if-condition, add an entirely new binding to handle this.
+> > >>
+> > >> The PWMv4 hardware is a multi-function block: PWM generation, capture
+> > >> and other functions share the same register range, clocks and
+> > >> interrupt. Model the shared resources in the controller node and
+> > >> describe the individual functions as child nodes, whose drivers live=
+ in
+> > >> their respective subsystems. Only one function may be enabled per
+> > >> channel at a time, so the function is selected statically by enabling
+> > >> the matching child node.
+> > >>
+> > >> The controller can use the "pwm", "osc" or "rc" clock as its working
+> > >> clock. And the interrupt is used to signal events of the individual
+> > >> functions, such as the end of a capture.
+> > >>
+> > >> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> > >> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+> > >>
+> > >> ---
+> > >>
+> > >> Changes in v6:
+> > >> - Model the PWMv4 block as a multi-function controller node with
+> > >>    function child nodes instead of a single PWM controller node.
+> > >> - Add child bindings for the PWM generation and capture functions.
+> > >> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
+> > >>    "ROCKCHIP PWM".
+> > >> - Describe the clocks as controller working clocks, and select the
+> > >>    source statically via "rockchip,clk-src".
+> > >> - Drop the Reviewed-by tags, as the binding was substantially rework=
+ed.
+> > >> ---
+> > >>   .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 140 ++++++++++++++=
+++++
+> > >>   MAINTAINERS                                   |  13 ++
+> > >>   2 files changed, 153 insertions(+)
+> > >>   create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,=
+rk3576-pwm.yaml
+> > >>
+> > >> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-p=
+wm.yaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+> > >> new file mode 100644
+> > >> index 000000000000..b9ab894c9485
+> > >> --- /dev/null
+> > >> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+> > >> @@ -0,0 +1,140 @@
+> > >> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > >> +%YAML 1.2
+> > >> +---
+> > >> +$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
+> > >> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > >> +
+> > >> +title: Rockchip PWMv4 controller
+> > >> +
+> > >> +maintainers:
+> > >> +  - Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> > >> +  - Damon Ding <damon.ding@rock-chips.com>
+> > >> +
+> > >> +description: |
+> > >> +  The Rockchip PWMv4 controller is a multi-function hardware block =
+found on
+> > >> +  several Rockchip SoCs, such as the RK3576. It supports generating=
+ PWM
+> > >> +  signals, capturing PWM signals and several other functions that s=
+hare the
+> > >> +  same register range, clocks and interrupt.
+> > >=20
+> > >> +  The node describes the shared resources of a single channel. The =
+individual
+> > >> +  functions are described by child nodes, whose drivers live in the=
+ir
+> > >> +  respective subsystems. Only one function may be enabled per chann=
+el at a
+> > >=20
+> > > Driver subsystems have nothing to do with a binding.
+> > >=20
+> >=20
+> > Got it. The binding should describe the hardware instead.
+> >=20
+> > Will drop the driver-related comments in v7.
+> >=20
+> > >> +  time, as they share the mode bits in the control register; the fu=
+nction is
+> > >> +  selected statically by enabling the matching child node.
+> > >> +
+> > >> +  The controller can use the "pwm", "osc" or "rc" clock as its work=
+ing clock.
+> > >> +  And the interrupt is used to signal events of the individual func=
+tions, such
+> > >> +  as the end of a capture.
+> > >> +
+> > >> +properties:
+> > >> +  compatible:
+> > >> +    const: rockchip,rk3576-pwm
+> > >> +
+> > >> +  reg:
+> > >> +    maxItems: 1
+> > >> +
+> > >> +  clocks:
+> > >> +    items:
+> > >> +      - description: Working clock of the controller, from a config=
+urable PLL.
+> > >> +      - description: APB bus clock used for register accesses.
+> > >> +      - description: 24 MHz crystal oscillator clock, fixed alterna=
+tive source.
+> > >> +      - description: 400 kHz RC oscillator clock, fixed alternative=
+ source.
+> > >> +
+> > >> +  clock-names:
+> > >> +    items:
+> > >> +      - const: pwm
+> > >> +      - const: pclk
+> > >> +      - const: osc
+> > >> +      - const: rc
+> > >> +
+> > >> +  rockchip,clk-src:
+> > >> +    description: |
+> > >> +      Select the clock source of the PWM controller. The "pwm" cloc=
+k comes
+> > >> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the=
+ internal
+> > >> +      RC oscillator.
+> > >> +    $ref: /schemas/types.yaml#/definitions/string
+> > >> +    enum: [pwm, osc, rc]
+> > >> +    default: pwm
+> > >=20
+> > > Why is this a fixed property of the hardware?
+> > >=20
+> > > Should this not be a runtime decision, selecting that which best matc=
+hes
+> > > the current request?
+> > >=20
+> >=20
+> > The clock source is fixed at board design time rather than chosen at
+> > runtime. The CRU clock provides the highest precision, while OSC and RC
+> > keep the PWM running in deeper suspend states. The required sleep level
+> > of the PWM consumer is therefore decided when the board is designed. For
+> > example, a breathing LED may use RC to stay active in deep suspend,
+> > while a regulator may use OSC to work in shallow suspend.
+> >=20
+> > I also considered keeping the CRU clock at runtime and switching to
+> > OSC/RC on suspend, but PWM is commonly used for regulators and LEDs, and
+> > switching the clock source would break the continuous PWM output. That
+> > makes a runtime switch undesirable.
+>=20
+> Hmm, the firefly-rk3576-pc is the only schematics I have for a rk3576,
+> so this might be inaccurate. But I'm wondering where the board-level
+> design choice for the clock source should be visible.
+>=20
+> I do understand that a pwm driving a regulator should not change it's
+> clock-rate/-parent while running, but where does that affect you while
+> the pwm _is_ running?
+>=20
+> As far as I know both the regulator and pwm frameworks go to great
+> lengths to not touch running settings when creating regulator instances?
+>=20
+> So the only thing touching the clock-rate is rockchip_pwm_v4_write_wf()
+> the pwm write waveform callback, and this should be called just when new
+> pwm settings are written anyway?
+>=20
+> Am I missing something?
 
-media: mali-vpu: add MMU software page table manager
+I assume the case where linux is the one turning on the regulator on and
+then wants it to stay on during suspend, so needs to pick !pwm or
+similar?
 
-This commit adds the Mali VPU two-level MMU page table manager for
-allocating, mapping, unmapping, resizing, and writing firmware-visible
-virtual address ranges, and configures the V76 40-bit DMA mask and
-maximum DMA segment size.
+--bhM+FFOSSJmVtQt+
+Content-Type: application/pgp-signature; name=signature.asc
 
-> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.c b/drivers=
-/media/platform/arm/mali-vpu/mali-vpu-mmu.c
-> new file mode 100644
-> index 0000000000000..0723b0a31034f
-> --- /dev/null
-> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.c
+-----BEGIN PGP SIGNATURE-----
 
-[ ... ]
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhgcQAKCRB4tDGHoIJi
+0sXyAP0X5kRnE1DGEmYAiEN0bA1g6v3xqG6fJYWnF6UfyhAHsgD/Znq1lk6el10w
+NVkLmN80b0UIkAlsISR7v3h31zDTdAU=
+=pyLP
+-----END PGP SIGNATURE-----
 
-> +	/* Map in L2 page if it is missing. */
-> +	if (!l2->linux_page) {
-> +		if (!alloc)
-> +			return ERR_PTR(-ENOENT);
-> +
-> +		l2->dma =3D mali_vpu_mmu_alloc_page(mmu->dev, &l2->linux_page, DMA_TO_=
-DEVICE);
-> +		if (!l2->linux_page) {
-> +			dev_err(mmu->dev, "failed to allocate L2 page. va=3D0x%x", va);
-> +			return ERR_PTR(-ENOMEM);
-> +		}
-> +
-> +		l2->cpu =3D page_address(l2->linux_page);
-> +
-> +		/* L1 entries require read/write access. */
-> +		pte[index] =3D mali_vpu_mmu_set_pte(MALI_VPU_ATTR_PRIVATE, l2->dma,
-> +						  MALI_VPU_ACCESS_READ_WRITE);
-> +		dma_sync_single_for_device(mmu->dev, mmu->root.dma + index * sizeof(*p=
-te),
-> +					   sizeof(*pte), DMA_TO_DEVICE);
-> +	}
-
-[Severity: Medium]
-Does installing a new L2 table into the live L1 table need a dma_wmb()
-and WRITE_ONCE() here?
-
-On DMA-coherent ARM64 systems without SWIOTLB, dma_map_page() and
-dma_sync_single_for_device() emit no memory barrier.  Without a
-dma_wmb() before writing pte[index], the L1 PTE store can become visible
-to the VPU before the __GFP_ZERO stores to the L2 page complete.
-
-If a running VPU speculatively walks that L1 slot during the window, it
-can read stale memory as valid L2 PTEs and cache bogus translations,
-causing DMA faults or memory corruption.
-
-[ ... ]
-
-> +	/* Map in DMA address and flush data. */
-> +	*pte =3D mali_vpu_mmu_set_pte(attr, dma, access);
-> +	l2 =3D &mmu->l2_tables[mali_vpu_get_index(va, 0)];
-> +	dma_sync_single_for_device(mmu->dev,
-> +				   l2->dma + mali_vpu_get_index(va, 1) * sizeof(*pte),
-> +				   sizeof(*pte), DMA_TO_DEVICE);
-> +
-> +	return 0;
-> +}
-> +
-> +static void mali_vpu_unmap_page(struct mali_vpu_mmu *mmu, mali_vpu_mmu_v=
-a va)
-> +{
-> +	struct mali_vpu_mmu_pt_page *l2;
-> +	mali_vpu_mmu_pte *pte;
-> +
-> +	pte =3D mali_vpu_page_table_walk(mmu, va, false);
-> +	if (IS_ERR(pte))
-> +		return;
-> +
-> +	/* Unmap virtual address and flush data. */
-> +	*pte =3D 0;
-> +	l2 =3D &mmu->l2_tables[mali_vpu_get_index(va, 0)];
-> +	dma_sync_single_for_device(mmu->dev,
-> +				   l2->dma + mali_vpu_get_index(va, 1) * sizeof(*pte),
-> +				   sizeof(*pte), DMA_TO_DEVICE);
-> +}
-> +
-> +static int mali_vpu_remap_page(struct mali_vpu_mmu *mmu,
-> +			       mali_vpu_mmu_va va,
-> +			       dma_addr_t dma,
-> +			       enum mali_vpu_mmu_attr attr,
-> +			       enum mali_vpu_mmu_access access)
-> +{
-> +	mali_vpu_unmap_page(mmu, va);
-> +	return mali_vpu_map_page(mmu, va, dma, attr, access);
-> +}
-
-[Severity: Medium]
-Can the bulk paths batch dma_sync_single_for_device() per L2 table range
-instead of syncing each 4-byte PTE individually?
-
-mali_vpu_mmu_map_pages(), mali_vpu_mmu_unmap_pages(), and
-mali_vpu_remap_pages() invoke these helpers in a loop, and
-mali_vpu_remap_page() syncs twice per PTE.
-
-On non-coherent ARM64 systems, 16 PTEs share a 64-byte cacheline, so
-per-PTE syncing repeats cache cleans, barriers, and IOMMU page-table
-walks 16x per cacheline (32x during remap).  For 4K to 8K video buffers,
-this turns one map or unmap into thousands of 4-byte DMA syncs.
-
-[ ... ]
-
-> +	dma_handle =3D dma_map_page(dev, page, 0, PAGE_SIZE, dir);
-> +	if (dma_mapping_error(dev, dma_handle) !=3D 0) {
-> +		dev_err(dev, "cannot map page to DMA address space. page=3D%p", page);
-> +		goto free_page;
-> +	}
-> +
-> +	dma_sync_single_for_device(dev, dma_handle, PAGE_SIZE, dir);
-
-[Severity: Low]
-Is this dma_sync_single_for_device() redundant?
-
-dma_map_page() omits DMA_ATTR_SKIP_CPU_SYNC and already syncs the
-freshly zeroed page to the device.  Syncing again with no intervening
-CPU writes doubles full-page cache maintenance, barriers, IOMMU lookups,
-or SWIOTLB bounce copies on non-coherent or SWIOTLB systems.
-
-[ ... ]
-
-> +	/*
-> +	 * A pages object may be mapped at multiple virtual addresses. For exam=
-ple,
-> +	 * each core maps the same physical firmware text pages into its own vi=
-rtual
-> +	 * address region.
-> +	 */
-
-[ ... ]
-
-> +	pages->mmu =3D mmu;
-> +	pages->va =3D va;
-> +	pages->attr =3D attr;
-> +	pages->access =3D access;
-
-[Severity: Low]
-Should this comment be updated or removed?
-
-struct mali_vpu_mmu_pages only tracks one (mmu, va, attr, access)
-mapping, which mali_vpu_mmu_map_pages() overwrites.  Calling it twice on
-the same pages object would cause mali_vpu_mmu_unmap_pages() and
-mali_vpu_mmu_resize_pages() to miss the earlier mapping.
-
-Multi-VA mappings need to use mali_vpu_map_page() directly instead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
-037-1-charvi.mehta@arm.com?part=3D9
+--bhM+FFOSSJmVtQt+--
