@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722376;
-	b=R68Bdm5tHvogNpvU8YMvUQ2/Il1xg10k/K5Y41Qmmx335kodW+zIcHTqul0r41CChQmX
-	 60gF1jVsZbPAuL7nzPsSG3o+/SzTkLjPLTbfVUUpvPjiukau8zHBFV3I4eA3yVr1C8Sdo
-	 OzmQvLK4OTu6Iv2lC51+d1v1NT+qt8G+gdNAB/ZhGSFUEnCdUfQ51uSigWJq1xF4fBhC0
-	 ANQZ4TSrjYWPMozG8QfknIr8R6NCs3CGSxrJc+1sL8H7S+bba13tynwIp5SX5pTInEwj6
-	 Goh64mWOA5bklTmRqBbES/UQGbXCELRq1s2XfsWcE41abERVzvqm2If1gmEFkVuOEvQ==
+	t=1796723090;
+	b=c/zlmZdlBxOlNSCz6XsgrfxpNEpwDBIzmzH+lutiXuAcPX26sQM5udJ6JTEA/4jbY2WV
+	 8GYGispy2WuJIT+O2MjxfJKhilLF/MYWb5d/6liOBwpzXinHZMsK/zq1PE2m5xGisUCGY
+	 lEmmORxouOHuugzbzWfFnHFaouqFu6x3JuvTTdsG85SoVMrMcbS8pU6ivNz0G3DiNO3Au
+	 zhhjdP91Rf1Zc9cUC6/3TQ/tHu8Hw08oYNeUfGgv+bg5ShX5y2gYqLJkhyxot/+e90GME
+	 m268wcGsKarJinSPS/DYhb1UPRiJrcD7B17RtDm6X2P+cO5i9UruQcub6mOrdFZ5zAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722376;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=y7+YFaM3/XAHthunMocSMv+oeG5azSQjFkjJG0v2ABs=;
-	b=vTmPePLgBBf7MD6xedHaTH1gkKL5R/wugrt+0BZ7ZVkw2fZCR9iYbkTjrTPLgGE1P5oX
-	 alU74yKn1GAh+dQQSewb6kBqA+Qncb/mn+Z41Q3XQ6o6B1f/OCCwQ+U3XQqeIY9bnZfZo
-	 FgFyGbmljZOldLzdlq7cS9m16DGIe68cxb10nbs9v3KGq0iofoqi2JWPdSd89tkAvDCdL
-	 v8CfM7tr3HSgOIiZOlY87YsT0Xj/WpkZ7do1NypDbdeuBI9+6tcNfaVJMSLAZCq1uZ7vF
-	 QQSGUBT82P3hWe9kQe0TvC1VEUMe68bf6T6SnfOXhp4DBWLG5MOuTC5/Kg+9Sre5shg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723090;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=c361/oLMwHOwpanxvd5n/2YdXMM1RwzY+dEs/dExQ6w=;
+	b=FH/fd+7lIA83yu2x8oIWF4cdwl+tlUA5puBtfSWYWbrfoPrAS+6pKpMD+2FAIGZQqRUy
+	 7mlth02f6sdB5Ior/1uVq/XZELR8le2iwJMrJBS9652xal+bJ5PHZ/nNCrtCj03itRt8U
+	 jLPV1/uMc8AxztNw2RCpYAKij2meSM9jzyw8rWWHnVdNzloGpx3RqF6S8tYKtOeylfyZm
+	 qcsjOPBovEX81sj+Sooz7bY0arBcPJULLM43sQ1CCcLKBg8sMW420rrdfj/JoHAvFGFJC
+	 4ELghNwdSDWecggsSAQ9XsoxtCYl3n3SNdmHC7Jzo+NBa7Ujuza9BgkhqKJ0AZ+YvhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+mUfzaj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=iBUjs4g+;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2CBB606A687;
-	Tue,  8 Dec 2026 09:32:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10201606A32D;
+	Tue,  8 Dec 2026 09:44:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10201606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+mUfzaj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26F341F0092B;
-	Tue,  8 Dec 2026 09:32:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796722376;
-	bh=y7+YFaM3/XAHthunMocSMv+oeG5azSQjFkjJG0v2ABs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=D+mUfzajqc9DF/L0fPyemkqUlG+iNl4t9H42lYbr0PqDKp0wjldrh3UzflaKqQyIi
-	 aKssh+eQfmvcIAA1EMrmxnjvv6EbMEpxbAHiNE6sZEADNCTZ9BE1JB5Rxx0Rebz2eD
-	 sKwm6UqgsxePVwTfrjlRG8pbrf05o3io86QoQg7OP7Y5hZb/Jrs5IDep6grA2HLXys
-	 LFGgZPwZxLS1ZRKsVH+ZrSdDEcxOGi4LyH2s/r2kpGAeJd3mVME5wDm4P/G/Tk5Y/a
-	 0imQycU7K2hlfXw7+I+BOLlfNAb3ksavGtQqS4dR0sIBjszlBM5FuaXDp5llzVAApg
-	 Nb9fnh5Cc5FUQ==
-Message-ID: <sashiko-outbox-256088@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] usb: misc: onboard_usb_dev: USB5734/USB5744:
- increase reset-us time
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexander Stein" <alexander.stein@ew.tq-group.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208091821.1454137-4-alexander.stein@ew.tq-group.com>
-References: <20261208091821.1454137-1-alexander.stein@ew.tq-group.com>
- <20261208091821.1454137-4-alexander.stein@ew.tq-group.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=iBUjs4g+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1796723181;
+	bh=c361/oLMwHOwpanxvd5n/2YdXMM1RwzY+dEs/dExQ6w=;
+	h=From:To:Cc:Subject:Date:From;
+	b=iBUjs4g+uRoAnmNqC5znAUDhm9xkVzMbNbxpe1EiRSKHidWaIzdOaOgZyBvaano2+
+	 8tlWrJ9lXkKsA4lH9ZEImaE85ymXTRU5triJCVtJxlvrGOMHdMWWr6CYnpuBSdF8+P
+	 0UoCWBfY8zFwJcdAzmstbCRX9ezsiLIDo15Edv/9mQvDyb8vVpk45IQvMqWxEwEnYm
+	 rBQOirnKLZEuEsuN+ALREvalTxVkPoHaFIbIU5tw7wMMQy2Vy3/xdoovmztavw1cVQ
+	 KrAjNOOUIbRP2bOkhHhSCEZUmzEJz5Hnrpisf2fUevEDWDmcYjdtQmRXXrCqA1fMoF
+	 OXWoZ1Ri7JL5w==
+From: Cunyuan Liu <cunyuan.liu@cixtech.com>
+To: boris.brezillon@collabora.com,
+	steven.price@arm.com,
+	liviu.dudau@arm.com,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	joro@8bytes.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	gary.yang@cixtech.com,
+	fugang.duan@cixtech.com,
+	daniel.almeida@collabora.com,
+	aliceryhl@google.com,
+	p.zabel@pengutronix.de,
+	daniel@fooishbar.org
+Cc: akash.goel@arm.com,
+	karunika.choo@arm.com,
+	lukas.zapolskas@arm.com,
+	chris.diamand@arm.com,
+	dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com,
+	robin.wang@cixtech.com,
+	cunyuan.liu@cixtech.com
+Subject: [PATCH v4 0/6] Add initial Mali GPU support for CIX Sky1
+Date: Tue,  8 Dec 2026 17:44:14 +0800
+Message-ID: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,96 +84,113 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 09:32:55 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] usb: onboard_usb_dev: missing USB5734 IDs in
-  onboard_dev_id_table
-- [Medium] usb: onboard_usb_dev: onboard_dev_probe() skips SMBus init
-  for USB5734
-- [Low] dt-bindings: usb: microchip,usb5744: missing usb5734 in allOf
-  check
---
+This series adds initial support for the Mali GPU on CIX Sky1 and
+enables it on the Radxa Orion O6 board.
 
-commit ed2d4aa8adc5f3fc22464885630ff919cc4b2be9
-Author: Markus Niebel <Markus.Niebel@ew.tq-group.com>
+The series is based on drm-misc-next (commit 215a33db8347).
 
-usb: misc: onboard_usb_dev: USB5734/USB5744: increase reset-us time
+The GPU requires an external reset before the driver first accesses
+the hardware. Add optional reset support to Panthor to perform this
+reset during initialization.
 
-This series adds Microchip USB5734 support to the microchip,usb5744
-binding and onboard_usb_dev driver, and increases the USB5734/USB5744
-reset pulse width to 10 us.
+This initial version keeps the PM firmware default clock settings and
+disables devfreq via struct panthor_soc_data. It does not read firmware
+OPPs or request a performance level. The clocks remain provided by
+SCMI. On the tested board, the core clock is 1000 MHz. No devfreq
+governor or GPU cooling device is registered in this configuration.
 
-> diff --git a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml=
- b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> index c68c04da33998..6991bf5c540fd 100644
-> --- a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> +++ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+On Sky1, devices on the MMHUB bus (such as the display controller)
+cannot access the system-level cache (SLC). Without special handling,
+GPU display output is corrupted. Following review feedback on v3, drop
+the DT-based SYSC_ALLOC configuration and use Page-Based Hardware
+Attributes (PBHA) instead:
+  - Extend ARM_64_LPAE_S1 in io-pgtable-arm to support 4-bit PBHA in
+    PTE bits [62:59].
+  - When imported_bo_no_sysc is set in struct panthor_soc_data,
+    configure SYSC_PBHA_OVERRIDE3 before L2 power-on so PBHA=15 uses
+    the NEVER_ALLOC policy.
+  - On user VMs (excluding the firmware MCU VM), set PBHA=15 only for
+    imported dma-bufs (drm_gem_is_imported()), so they bypass the SLC
+    while keeping GPU L2 caching. Normal GPU buffers keep PBHA=0 and
+    continue to use the SLC as usual.
 
-[ ... ]
+With the arm,sysc-alloc property removed from DT, the Sky1 binding
+patch matches v2 again and Conor Dooley's Acked-by is restored.
 
-> @@ -22,6 +22,9 @@ maintainers:
->  properties:
->    compatible:
->      enum:
-> +      - usb424,2734
-> +      - usb424,5734
-> +      - microchip,usb5734
->        - usb424,2744
->        - usb424,5744
->        - microchip,usb5744
+The series contains six patches:
+[1/6] iommu/io-pgtable-arm: Support PBHA bits for AArch64 stage-1 PTEs
+[2/6] drm/panthor: Add optional external reset support
+[3/6] drm/panthor: Support disabling system cache for imported BOs
+[4/6] dt-bindings: gpu: Add CIX Sky1 Mali support
+[5/6] drm/panthor: Add CIX Sky1 compatible
+[6/6] arm64: dts: cix: Add GPU support for Sky1 Orion O6
 
-[Severity: Low]
-Does the allOf conditional in microchip,usb5744.yaml also need to match
-microchip,usb5734?
+Tested on Radxa Orion O6:
+  - Driver probe and offscreen rendering with pixel readback
+  - SYSC_PBHA_OVERRIDE3 register readback and PTE PBHA check
+  - kmscube and glmark2 at 1080p (using local Komeda display support)
+  - Runtime suspend and resume
 
-It currently checks only "const: microchip,usb5744", so an I2C node with
-compatible =3D "microchip,usb5734" falls into the else branch referencing
-usb-device.yaml and fails dtbs_check, while also allowing USB-only
-properties like reset-gpios and i2c-bus.
+Changes in v4:
+  - Rebase onto drm-misc-next and use devfreq_disabled in
+    panthor_soc_data instead of the v3 no-OPP fallback patch.
+  - Drop the arm,sysc-alloc DT binding and SYSC_ALLOC policy register
+    support.
+  - Add PBHA support to io-pgtable-arm and bypass the SLC for imported
+    dma-bufs on Sky1 via SYSC_PBHA_OVERRIDE3 and PBHA=15.
+  - Restore the v2 Sky1 dt-bindings patch and Conor Dooley's Acked-by.
 
-> diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onboar=
-d_usb_dev.h
-> index ab99bf28649e0..695a60a1f37ef 100644
-> --- a/drivers/usb/misc/onboard_usb_dev.h
-> +++ b/drivers/usb/misc/onboard_usb_dev.h
+Changes in v3:
+  - Split optional reset, no-OPP operation and system-cache support into
+    separate patches, as suggested by Liviu Dudau.
+  - Move system-cache policies to DT and use separate read/write values,
+    as suggested by Liviu Dudau and Daniel Stone.
+  - Drop Conor Dooley's Acked-by because the Sky1 binding added
+    arm,sysc-alloc.
 
-[ ... ]
+Changes in v2:
+  - Use devm_reset_control_get_optional_exclusive() unconditionally,
+    remove the redundant NULL check before reset_control_reset(), and
+    drop needs_external_reset, as suggested by Philipp Zabel.
+  - Add Conor Dooley's Acked-by to the then-unchanged binding patch.
 
-> @@ -176,8 +176,10 @@ static const struct of_device_id onboard_dev_match[]=
- =3D {
->  	{ .compatible =3D "usb424,2422", .data =3D &microchip_usb424_data, },
->  	{ .compatible =3D "usb424,2514", .data =3D &microchip_usb2514_data, },
->  	{ .compatible =3D "usb424,2517", .data =3D &microchip_usb424_data, },
-> +	{ .compatible =3D "usb424,2734", .data =3D &microchip_usb5744_data, },
->  	{ .compatible =3D "usb424,2744", .data =3D &microchip_usb5744_data, },
->  	{ .compatible =3D "usb424,4604", .data =3D &microchip_usb4604_data, },
-> +	{ .compatible =3D "usb424,5734", .data =3D &microchip_usb5744_data, },
->  	{ .compatible =3D "usb424,5744", .data =3D &microchip_usb5744_data, },
->  	{ .compatible =3D "usb451,8025", .data =3D &ti_tusb8020b_data, },
->  	{ .compatible =3D "usb451,8027", .data =3D &ti_tusb8020b_data, },
+Link to v3:
+https://lore.kernel.org/all/20261119123850.2994625-1-cunyuan.liu@cixtech.com/
+Link to v2:
+https://lore.kernel.org/all/20261109120902.125242-1-cunyuan.liu@cixtech.com/
+Link to v1:
+https://lore.kernel.org/all/20261106104735.1651267-1-cunyuan.liu@cixtech.com/
 
-[Severity: Medium]
-Are product IDs 0x2734 and 0x5734 missing from onboard_dev_id_table in
-drivers/usb/misc/onboard_usb_dev.c?
 
-Because onboard_dev_usbdev_driver sets both id_table and match,
-usb_driver_applicable() requires an id_table match before binding.
-Without those entries, onboard_dev->udev_list stays empty for USB5734
-hubs, so onboard_dev_suspend() powers off and resets the hub even when
-downstream devices have remote wakeup enabled.
+Best regards,
+Cunyuan
 
-[Severity: Medium]
-Should the i2c-bus compatible check in onboard_dev_probe() also match
-usb424,2734 and usb424,5734?
+Cunyuan Liu (6):
+  iommu/io-pgtable-arm: Support PBHA bits for AArch64 stage-1 PTEs
+  drm/panthor: Add optional external reset support
+  drm/panthor: Support disabling system cache for imported BOs
+  dt-bindings: gpu: Add CIX Sky1 Mali support
+  drm/panthor: Add CIX Sky1 compatible
+  arm64: dts: cix: Add GPU support for Sky1 Orion O6
 
-In drivers/usb/misc/onboard_usb_dev.c, onboard_dev_probe() only calls
-onboard_dev_5744_i2c_init() and sets always_powered_in_suspend for
-usb424,2744 and usb424,5744.  On USB5734 boards using SMBus
-configuration via i2c-bus, initialization is silently skipped and the
-hub never receives the USB attach command to enumerate.
+ .../bindings/gpu/arm,mali-valhall-csf.yaml    | 51 +++++++++++++++++++
+ arch/arm64/boot/dts/cix/sky1-orion-o6.dts     |  4 ++
+ arch/arm64/boot/dts/cix/sky1.dtsi             | 16 ++++++
+ drivers/gpu/drm/panthor/panthor_device.c      | 13 +++++
+ drivers/gpu/drm/panthor/panthor_device.h      | 11 ++++
+ drivers/gpu/drm/panthor/panthor_drv.c         |  6 +++
+ drivers/gpu/drm/panthor/panthor_gpu.c         | 17 +++++++
+ drivers/gpu/drm/panthor/panthor_gpu_regs.h    | 14 +++++
+ drivers/gpu/drm/panthor/panthor_hw.h          | 33 ++++++++++++
+ drivers/gpu/drm/panthor/panthor_mmu.c         |  7 +++
+ drivers/iommu/io-pgtable-arm.c                | 21 +++++++-
+ include/linux/io-pgtable.h                    | 13 +++++
+ 12 files changed, 205 insertions(+), 1 deletion(-)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208091821.1454=
-137-1-alexander.stein@ew.tq-group.com?part=3D3
+
+base-commit: 215a33db83473a5e9826301b7648084d1568092d
+-- 
+2.53.0
+
