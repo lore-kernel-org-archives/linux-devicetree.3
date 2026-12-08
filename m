@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796770268;
-	b=x6CBqPjn4mFRM1qt3V57do0uCqbHM9Rc3eJDgIGfzQgbWYy6gXYCa20lBLnjz3mayCcq
-	 hBCFsG1mxqulSp6ULCwXeAOpdcGpMzW6OtHpjdDUBOen4Gw6MXc9mJp1vdQfNX8w6rAcB
-	 0tGOrKBBkXbW5vk27TWylGzkFQNlyc9RRlXEuieT8ogwO59GSgZ7QVUACmLEp3RLSFcw4
-	 z4JkPJvGGLS5zvGJ2A6E+NlUeEV6tJ9JMdIuvw2LYtOFRDD+nNqSvV7/ey1uBTQxnTwFe
-	 iFsNV1Gxgtw4h7m6mPpRJpyTs0FOUCO6Qh/DvS9Mk6DuAPk5q+akw9f/xZPF4NJRK5w==
+	t=1796771633;
+	b=Cmt+UtCggUDIVINu7b8c2ohJURMq0OnZUXiIeYItwz2KAtP/HmvQSwpM9fkbnN2tO/8z
+	 +q0H3wc8zPCHT9Y7EMiPh+JVcWj4/fAGeozz3ra+PeTgKNWZuz15SpSFuwsT0iUK1pmr3
+	 0ONOD1yfoJDmoDtzELN+Ep8wkg7tAt3n9lX1Yxc5ONCIf7Ks0/c7bMn55T075af6YojPK
+	 6SRloJsOZtjX0P1CT634ZqwvBxT6Jdnmkn8jTm5Qb6Q47GnFvselGy0n89ZtrsBY8nyYU
+	 EJZp4SWQwYn/0xA4s40TZwpXy/gxZgOUZ0xtN5IU5S5LH2Dft9VAI5BzDGJIINRcDZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796770268;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=UTnlif4eBizgWsWHSJhh8bNHIQEuGyDkkNaflAaij3c=;
-	b=GRzuSVN7Zf7eY28fX/dzT1C4bwH1D9powE5R6WdyEOS8nzlRDGYSfSYN9a2DXl+Fm4s/
-	 hslgreVEQthgOJRmkyPCfl0c0E/9WcQxWA8kV6wyS+bRz8Dgi2bZXZIqPSVgOVvZt6tS6
-	 KbYSIeVcD6hr9VzDjqjWQGRqhur95lURt9Tsn3vfU23AfUsOBMlKscBsu3ibq2WTO/1tP
-	 eNN8Bm4l9t4O4YBWnzDhIxtARgfd8vEKb9cpuutjjbTA86Xb2+FLooOJySculDXK5y0lo
-	 1Np+kUEiscGF42cyksmPnF0WSAO9xT5wnkECw77aBfplnp2NMp/DwJ7h3nUCoQu283w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771633;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ggdgUn4RnsXq75xP8dqRJFXNr3Hor6vd5jmSjXU375c=;
+	b=40OI8HuUBIMnuZ6kxKTy7jO56DsibNME8BVFCVF8nqgQX/WuEFhTrriXRR9aozerjxSt
+	 M5hKlginUND71Leq7iAoE/yZHZvj84EYFKCQkaamLJeZFhXaf7dUrVLkcOCt9k4OR26MF
+	 pCT/kbSTSrOQWjIwvPex+gPBCmk55f87RmxBQR/Nqunkwt8de9DfgvmbpqpQZIHewtOxJ
+	 MQtHEG4G0JpS9u6cTsiVSZ0kHUmFZAMEX8XMjEE3fj/YrTftPdv0k01YcY6AhA0KV1DbM
+	 aCDR7U08CWbqonRdr+8o7ZyHnVjoGaMkfRGGlnSzEnZvOBS+7rZ95iY8+Jg82FgwRfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6SdNW8n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=minlexx.ru;
+	spf=none smtp.mailfrom=minlexx.ru;
+	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=yFavfwb0;
+	arc=none smtp.remote-ip=31.31.198.150
+Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC46E606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 22:51:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E877606A31D;
+	Tue,  8 Dec 2026 23:13:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E877606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6SdNW8n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34AE41F0092B;
-	Tue,  8 Dec 2026 22:51:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796770268;
-	bh=UTnlif4eBizgWsWHSJhh8bNHIQEuGyDkkNaflAaij3c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P6SdNW8nd8Ce8KgsE/hj99XG5TVMKPE/WzOv7+xNk/1c1DcCdG17dFsYtAcAG2ABh
-	 PnNYuq4akHT32Im0Qr9YHZXsagYkGnTX+E0lJrP9t5kglmceQlMgMOGm9yTbnttkaC
-	 xBFvw/zcgWkNG0ntGICgKNvPWgfCU48eu5+ZOosNoyhZPgIaQyCXSgRSX37hdcR8ss
-	 1S5jS6dk6/cgbxA0bAaTsEBM6zs8EnJEeNpf6GqQFwVaBF8SOyV951HoXL6d5SO9d5
-	 rN1OkQYrzSVQVsHimftn6CHNRkMjIphmQa4YL4uIpac3HOT3Zhz+CCxEnyIDZ33HLo
-	 08jopuQf2IZug==
-Message-ID: <sashiko-outbox-257646@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 19/27] media: mali-vpu: implement vb2 buffer queue
- handling
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261208175752.2626037-20-charvi.mehta@arm.com>
-References: <20261208175752.2626037-1-charvi.mehta@arm.com>
- <20261208175752.2626037-20-charvi.mehta@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=yFavfwb0
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
+	s=dkim; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:
+	Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=ggdgUn4RnsXq75xP8dqRJFXNr3Hor6vd5jmSjXU375c=; b=yFavfwb0JzmSygvNAkUeP+zIcl
+	GBpBT6Q1WF8OMBcRt5spJcTSLNYYKvjWMP/4qucWYwhlNlYD1KXsUxRkEV+oieuqb/V4nhFZ1fpWs
+	Jh5DfEPO+SyIdJD/agWeRsiqqoi9npy6bPol/b81l5M+Nhe83Q6hP88118vP7uB56Txc=;
+Received: 
+	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(envelope-from <alexeymin@minlexx.ru>)
+	id 1xb4NV-000000002x2-1afV;
+	Wed, 09 Dec 2026 02:13:46 +0300
+Message-ID: <ad95ce60-b06d-4e2d-8bf8-e1ce173a20ba@minlexx.ru>
+Date: Wed, 9 Dec 2026 02:13:43 +0300
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,106 +58,109 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 22:51:07 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] remoteproc: qcom: pas: Vote the SDM660 ADSP's power
+ domain while it boots
+To: fabricioakio@gmail.com, Bjorn Andersson <andersson@kernel.org>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Dmitry Baryshkov <lumag@kernel.org>, Martin Botka <martin.botka1@gmail.com>
+References: <20261125-sdm660-adsp-proxy-rail-v1-0-b91784c69623@gmail.com>
+ <20261125-sdm660-adsp-proxy-rail-v1-1-b91784c69623@gmail.com>
+Content-Language: en-US
+From: Alexey Minnekhanov <alexeymin@minlexx.ru>
+In-Reply-To: <20261125-sdm660-adsp-proxy-rail-v1-1-b91784c69623@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] media: mali-vpu: quadratic VA probe thrash in
-  mali_vpu_buffer_plane_map()
+On 26.11.2026 05:20, Fabricio Akio via B4 Relay wrote:
+> From: Fabricio Akio <fabricioakio@gmail.com>
+> 
+> The SDM660 ADSP uses adsp_resource_init, which names no proxy power
+> domain, so the driver votes no rail for the DSP while it boots. On an
+> SDM630 phone the first start after boot succeeds without one; after a
+> stop, every later start times out waiting for the DSP.
+> 
+> Use msm8996_adsp_resource, which differs only in voting the "cx" power
+> domain until the DSP signals handover.
+> 
+> Fixes: a0a77028c85a ("remoteproc: q6v5_pas: Add sdm660 ADSP PIL compatible")
+> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+> ---
+>   drivers/remoteproc/qcom_q6v5_pas.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
+> index ff2483529d73..d5b03a433a6d 100644
+> --- a/drivers/remoteproc/qcom_q6v5_pas.c
+> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
+> @@ -2050,7 +2050,7 @@ static const struct of_device_id qcom_pas_of_match[] = {
+>   	{ .compatible = "qcom,sc8280xp-adsp-pas", .data = &sm8250_adsp_resource },
+>   	{ .compatible = "qcom,sc8280xp-nsp0-pas", .data = &sc8280xp_nsp0_resource },
+>   	{ .compatible = "qcom,sc8280xp-nsp1-pas", .data = &sc8280xp_nsp1_resource },
+> -	{ .compatible = "qcom,sdm660-adsp-pas", .data = &adsp_resource_init },
+> +	{ .compatible = "qcom,sdm660-adsp-pas", .data = &msm8996_adsp_resource },
+>   	{ .compatible = "qcom,sdm660-cdsp-pas", .data = &cdsp_resource_init },
+>   	{ .compatible = "qcom,sdm670-adsp-pas", .data = &sdm670_adsp_resource_init },
+>   	{ .compatible = "qcom,sdm845-adsp-pas", .data = &sdm845_adsp_resource_init },
+> 
+
+Hi!
+
+You seem to be correct, according to vendor tree msm-4.4 tag
+LA.UM.7.2.c25-11600-sdm660.0 both sdm630 [1] and sdm660 [2] dtsi files
+specify vdd_cx-supply = <&pm660l_l9_level>; and according to [3]
+rpm-regulator-ldob9 uses qcom,resource-name = "rwlc", which checks out
+with what you wrote in cover letter.
+
+I've verified it on sdm630-sony-nile-pioneer by executing
+
+   # echo stop > /sys/class/remoteproc/remoteproc1/state
+   # echo start > /sys/class/remoteproc/remoteproc1/state
+
+while monitoring dmesg in second terminal.
+
+Before this patch:
+
+   remoteproc remoteproc1: stopped remote processor adsp
+   remoteproc remoteproc1: powering up adsp
+   remoteproc remoteproc1: Booting fw image 
+qcom/sdm630/Sony/nile/adsp.mbn, size 7964
+   qcom_q6v5_pas 15700000.remoteproc: start timed out
+   remoteproc remoteproc1: can't start rproc adsp: -110
+   remoteproc remoteproc1: Boot failed: -110
+
+With this patch:
+
+   remoteproc remoteproc1: stopped remote processor adsp
+   remoteproc remoteproc1: powering up adsp
+   remoteproc remoteproc1: Booting fw image 
+qcom/sdm630/Sony/nile/adsp.mbn, size 7964
+   remoteproc remoteproc1: remote processor adsp is now up
+   qcom,apr 15700000.remoteproc:glink-edge.apr_audio_svc.-1.-1: Adding 
+APR/GPR dev: aprsvc:service:4:3
+   qcom,fastrpc 
+15700000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned 
+reserved memory node adsp-region
+   ...
+   PDR: Indication received from msm/adsp/audio_pd, state: 0x1fffffff, 
+trans-id: 1
+
+So now we can actually restart ADSP! Thanks!
+
+Tested-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
+
+[1] 
+https://git.codelinaro.org/clo/la/kernel/msm-4.4/-/blob/LA.UM.7.2.c25-11600-sdm660.0/arch/arm/boot/dts/qcom/sdm630.dtsi#L1709
+[2] 
+https://git.codelinaro.org/clo/la/kernel/msm-4.4/-/blob/LA.UM.7.2.c25-11600-sdm660.0/arch/arm/boot/dts/qcom/sdm660.dtsi#L2007
+[3] 
+https://git.codelinaro.org/clo/la/kernel/msm-4.4/-/blob/LA.UM.7.2.c25-11600-sdm660.0/arch/arm/boot/dts/qcom/msm-pm660l-rpm-regulator.dtsi#L196
+
 --
-
-commit 9d843278b44fc73bf9dd401dc01e8459bc5b7b3b
-Author: Rath Sankaralingam <rath.sankaralingam@arm.com>
-
-media: mali-vpu: implement vb2 buffer queue handling
-
-This commit implements the vb2 buffer init, queue, and cleanup callbacks
-for the Mali VPU driver, mapping buffer planes into the firmware virtual
-address space and deferring submission until the firmware is running.
-
-> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c b/driv=
-ers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
-> index 52491c0721d2c..be5cb438e6713 100644
-> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
-> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
-
-[ ... ]
-
-> @@ -52,3 +143,168 @@ int mali_vpu_vb2_buffer_out_validate(struct vb2_buff=
-er *vb2_buf)
-> =20
->  	return 0;
->  }
-> +
-> +static int mali_vpu_buffer_plane_map(struct mali_vpu_buffer *vpu_buf, ma=
-li_vpu_mmu_va begin,
-> +				     mali_vpu_mmu_va end, u32 plane)
-> +{
-> +	while (begin < end) {
-> +		struct mali_vpu_buffer_plane *p =3D &vpu_buf->planes[plane];
-> +		int ret;
-> +
-> +		if (p->pages->capacity > ((end - begin) / MALI_VPU_PAGE_SIZE))
-> +			break;
-> +
-> +		ret =3D mali_vpu_mmu_map_pages(vpu_buf->mmu, begin, p->pages,
-> +					     MALI_VPU_ATTR_SHARED_RW, MALI_VPU_ACCESS_READ_WRITE);
-> +		if (!ret) {
-> +			dev_dbg(vpu_buf->dev,
-> +				"memory map buffer. buf=3D%p, plane=3D%u, va=3D0x%x, size=3D%zu.",
-> +				vpu_buf, plane, p->pages->va,
-> +				mali_vpu_mmu_size_pages(p->pages));
-> +			return 0;
-> +		}
-> +
-> +		if (ret !=3D -EAGAIN)
-> +			return ret;
-> +
-> +		begin +=3D SZ_1M;
-> +	}
-> +
-> +	return -ENOMEM;
-> +}
-> +
-> +int mali_vpu_buffer_map(struct mali_vpu_buffer *vpu_buf, mali_vpu_mmu_va=
- begin, mali_vpu_mmu_va end)
-> +{
-> +	u32 i;
-> +	int ret;
-> +
-> +	for (i =3D 0; i < vpu_buf->nplanes; i++) {
-> +		struct mali_vpu_buffer_plane *plane =3D &vpu_buf->planes[i];
-> +
-> +		if (plane->pages) {
-> +			ret =3D mali_vpu_buffer_plane_map(vpu_buf, begin, end, i);
-> +			if (ret) {
-> +				mali_vpu_buffer_unmap(vpu_buf);
-> +				return ret;
-> +			}
-> +		}
-> +	}
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can this 1 MiB speculative probe loop cause quadratic PTE and DMA-sync
-thrashing in mali_vpu_mmu_map_pages()?
-
-mali_vpu_buffer_map() restarts from the region base for each plane without
-checking if the VA range is free.  On -EAGAIN, mali_vpu_mmu_map_pages()
-rolls back every 4 KiB page mapped so far (two dma_sync_single_for_device()
-calls per PTE), and the loop advances begin by only 1 MiB.
-
-Because mali_vpu_rpc_mem_alloc() shares the same regions with a 16 MiB
-granule (MALI_VPU_RPC_VA_GRANULE), RPC allocations can leave multi-megabyte
-gaps that larger 4K/8K luma planes cannot fit into, repeating the map and
-rollback cycle at every 1 MiB step.
-
-Since mali_vpu_submit_deferred_bufs() maps deferred buffers under
-sess->lock on the single-threaded vpu_dev->irq_wq, this stalls firmware
-IRQ/RPC handling and session ioctls on non-coherent ARM SoCs.  Tracking
-allocated VA ranges or checking availability first would avoid the thrash.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
-037-1-charvi.mehta@arm.com?part=3D19
+Regards,
+Alexey Minnekhanov
