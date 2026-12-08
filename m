@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796695688;
-	b=lNCyHaMuT6TFRhImwJz/gnPbeNLKZB0Gp6bqa0fVttq3t6gKrU9yvwFOl+UJcg9ZrYpJ
-	 hLeHTOqzvBdHrJfvAeN68awAN/U1czZyxTjfsBLA7QUOJfmzTAnadHlETjOmq/zjhCNQw
-	 hACcaCgblm+z8EpE7C6QRwhTpyz9MWh9HeDikjJdk41TXQ8smwCj8p3dTDxuYrLm3oSCv
-	 HFKK/mBABkXRFSl9owrHPtpN4oZeSLNO4KjqsKDRMTDgFyBDiuyNjThyzC+7g0ZcFe4JO
-	 Xf16g+OTfXT8NRlwihvro0iFURQU3HB1l/RRTkIQNHSqH1T6Kv1jRPXFjHyD1LShImQ==
+	t=1796695690;
+	b=QH9b7dClemWyujMajRvUzsvpWsue+CnN63yGV7saFncF9ivM63EpUi9VHA0obyiat7OD
+	 RUiYNXu0XRqfnTQHVn67UMl5OmqfjqDnGRiwcX0TvhStUIiHhzNzbI2KThJj1nV70q8vU
+	 Az6Km1KSFYE32xfyhBejtVKQ/reIhcSPhl1qMbRFn+wcG95Dcg3N4fFYl0i4zUNbBnf9r
+	 5KdXZHb+4srWSnjnVjL/WSRiLq0+XObqr0b1whAfdHi2/r78qmvwyFIA/Kki/q3cdVPTp
+	 0C4OhAPLbQuJBXqDPgQ1CEWyp18RZH3wx4ESlhQxzomUPGsn70eItbHJXB1wwP4Kuew==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796695688;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=mq+dH4GOogaCsX5y+/fgq6fixDy0AnTPoyCFknu1A0o=;
-	b=EDb/2TFNMG1WVNKQ9XwlBgcMbjJfbtH56cmLXig0GUMM3DaLZWJH8FImks+s/cBf4Tpo
-	 cQ+Wji1kXbwOeqierRucs05OD1EnPFVYu5+PjfXScrrLIdsKGgmn/q21Khpu0TaUY6zOo
-	 CPfJkadFMohPiMvCb9xHqTtn6ml54sMj0Ghb9kKs/iPXpe152WzR/IRrROHVtLGo+mxPx
-	 TBP22AvLKAfsh67Wk5rRCviizBTRmHhgCxekOCbHr5q9qOcH6of0Gm16hoVDRkWep3VBx
-	 nZtPtnmtl1VP4aY8+nDUEqaPtq9ytZ1vnjoWFgSxMKrarNCoGusNXZceEPz40Ax1uZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695690;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Sf8KB0tTWUzTyjnYKS+aBA7o1Np4USzg18WIl7hW1JA=;
+	b=OG6IEbrH828Qy+2fXRzLJPgstlaukM2hHjGicHnsHcHUC+ZZuTF9fACFNRL1nmsPwBZ+
+	 zAXxoXCOK4kdFPBhn62fMNhz7g4otqYmwkrwNjx42qZ2gOFR0UQvFlcH7DYDoNzHe097S
+	 YcBIQ+fYT2upA8yYmM4o7zI2f3rCB8fp0OrzA5nX643U4FkcN0XI/ui3NC7YF6BJMyYYJ
+	 fpvvRHla8cwBeY7waKQsOdcFqyQ29MZxm5EuBORwChrWJ1ULfdmYcA/kp/lPW4GbNrjqW
+	 pwXnzi0Hah0z+KmunYcCqHbdGxFDr9ynavkLnJlNTHqsMdEHhBxntOc2rQ1s6Pau1fg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnhi9qre;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+Fvq8qn;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFBE606A31D;
-	Tue,  8 Dec 2026 02:08:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF5C606A690;
+	Tue,  8 Dec 2026 02:08:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnhi9qre
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+Fvq8qn
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796695688;
-	b=jWFuSQu3kB+rtBe/ZH7J9MRXBAtHyc0JiQsgMOHFGSOnkgg0uqJ2xKagTfik5FURqsGK
-	 YYTNW2gRrya1GND2NhJDWIESEH1fcYQusP323J6HuhN1VaoY1ZmF+5AKf91l3ArDoiHZ5
-	 EbK5Svzs6jLOFufzxlRECcySGl7C0Xs5opU6oDyq2wbvqRAq53EFzFowS5GlJELQByAzf
-	 2FP4gWiB0c42Mc31egS5yY10VGOikOqHgyLfdr4+53c/uC9FDTELGyLKkhzGcCU17JAr4
-	 GbVSP4UdCEycEa5Ro7iEmR3ZUG+Gqfouz7B401k4mk0eMyIgh3uKxthFGaw2zmNu+FQ==
+	t=1796695689;
+	b=vHmxHkcSdE9Dn7VrjNiSG80mOK4Ig5hHnRlUWda6hZr5R47DoLMQKsmCc5I9ifESLhek
+	 mm0CHJZX2TxSdbQG5s5NQKNZEaxkkEpq/QgAl0sdLjisxVUOf25SYouXaLy8v9SIUb+KC
+	 wGM7ykRrz9tZNsCBut8gRZ1d9dlZMuvekoCVkBADSdkvHoXdNo/shZ/6XvipIrCHLwpSr
+	 4emoexx7ck+prqORO+GnEucnrkdo1SUgjT79fn7wk3j8Fzdx/UizAmHvF1oYlJpmriixo
+	 KtWYqeRwbSDlVgHI21CV+2DnQ3L8FXlxAeCKPeg5uEWPugWOoSVReuYyzngGDxXKdWw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796695688;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=mq+dH4GOogaCsX5y+/fgq6fixDy0AnTPoyCFknu1A0o=;
-	b=A6SwjQfLq3+ZR6NLnSWDMzXfy04ZOspHg+j6pM+TBuXoQt49eDZVkMfP6SYXQ1mTTkqf
-	 q5QwFSVgp+Oy3jNKFnErtoq7MEiXFlm3yBLBHMm4TenQVFHuu0/DCNIS3/fU779mDXtj2
-	 fIawBaAA3TiP6BkKqNnf+V3rgRTFoyk8CR4i2Zl3KXsv6VgGN/bAaNJWK4OoygQtplkIy
-	 3dhxq0q1B+nVcLqmMOpj7t/7PEzfGMyXKByARuxrnanOYY03Xy0iOqCtSRR6o5JZsnxYw
-	 1rFryzEVueTCepQsV9DcxhlEv9hSGWqPbyIrU0dcK5yDb09o820v4pWouDSDKwow30g==
+	c=relaxed/relaxed; t=1796695689;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Sf8KB0tTWUzTyjnYKS+aBA7o1Np4USzg18WIl7hW1JA=;
+	b=V1PzwQc+Ejoh6XrKItfzBeV7onlwv0CbB8pSR+2+Aj/8uiZKUgiFofVnVrJr09HGPMo+
+	 6NLL/4/8WtrT/aDhkOROgsCZMVvpDHBN6XZEDLNQR0LLlJxNLOd63xCbt9jAzrgqBqibE
+	 koE4VbbOX0Ama4f70SH5W+3Tc6JrSZXN/P94nw5w52Mimowp7l8IFw/NUhk5xByUzcavh
+	 VKX7ISCQGkOWJjbmS3PaN0OeXA3zH9dnYNeKhp0yYAtorv64yYw5e8Pug2SZkjiVq0VAK
+	 MZOUhNodw98r3clOHP/NOo7rvKMaj7AukL4E+jyO4EkOS/TuLqLZU9yUJXPnW6hZlbQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8EC231F00936;
-	Tue,  8 Dec 2026 02:08:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C8FEF1F00936;
+	Tue,  8 Dec 2026 02:08:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796695688;
-	bh=mq+dH4GOogaCsX5y+/fgq6fixDy0AnTPoyCFknu1A0o=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=lnhi9qrePZb6d5sAoofyN6AgwO4R03KMfa6KmM/7J+ymuaDb7YD3GT6ZK43z7GXX+
-	 O4wy2nhioztxwxHjhaJSw+YCtg68wqtdpNp4tU5SUusWJOinMRoUf1FKrhFw8o2eHK
-	 ZMvYOTsx5RaInqL9yjNXyB0fXB/TZoTcEf7Z8KOrqemJCF4/QLKvq4yKxjKYFAZ4Tm
-	 yIW4W3zOyp+TtcC8O8CS3DKg6GggtK3o8ITAu9Mq+Q4jTCNhSlU/IqNX+4DKjIXbf3
-	 U9kJj4rDZ+DExvaQtETDUgI98T9oMr//1JvRYNsIfxDBkFmTR+L5VC9tKlhUNx3Kc9
-	 FsSoMEc4uec4Q==
+	s=k20260515; t=1796695689;
+	bh=Sf8KB0tTWUzTyjnYKS+aBA7o1Np4USzg18WIl7hW1JA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=I+Fvq8qn95vj7uMJy61rOCg2P4CNp2gPvIIVWInbNUuiSvI5ie2IAzLak0rXeJ79j
+	 BdYEWfZd2dTSeVHiI1HIcfV/odxtgeXeBRdrtj11gIDkN93CCX7+Oj+stB6mglT4Tj
+	 Ez1v1DvivUc3sd0hL7pvyzR7uoasxiLZI/4rSj7lH7H6PYMWS/9C7Vt3hCxBehdPbC
+	 r1OTjQ0fguxH03dTZQa42mbryIHe2sJqccYnNNjuJpcIISkXNgXjNfl5lT1DUHvE3E
+	 AGeLTEXe3lBKTE3VWPhUA6rj2cTGrYNeh5WaqZ9wYYaTZWB6AAcfwWYabQK1ChP9o5
+	 ByMKxI3TkCmxg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E1B745108D;
-	Tue,  8 Dec 2026 02:08:06 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D06635109D;
+	Tue,  8 Dec 2026 02:08:07 +0000 (UTC)
 From: Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>
-Subject: [PATCH 00/11] iio: frequency: add support for the ADMV1355
- upconverter
-Date: Mon, 07 Dec 2026 20:07:12 -0600
-Message-Id: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+Date: Mon, 07 Dec 2026 20:07:17 -0600
+Subject: [PATCH 05/11] iio: frequency: admv1355: add suspend and resume
+ support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAE9mF2sC/yXMQQrCMBBA0auUWRtwUqPBq4iLdDLVEYwyqaEQe
- vfGdvkW/1fIrMIZrl0F5SJZPqkBDx3QM6QHG4nNYI/2jGhPJsR3wd45E1UKqwmBLoTkRu89tOq
- rPMq8HW/33fk3vJim/waWZQWW2ANWcwAAAA==
-X-Change-ID: 20261124-admv1355-driver-aac7c1c5f888
+Message-Id: <20261207-admv1355-driver-v1-5-4d025b50725c@analog.com>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+In-Reply-To: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
 To: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
  linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-doc@vger.kernel.org
@@ -102,101 +99,114 @@ Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
  Shuah Khan <skhan@linuxfoundation.org>, 
  Randy Dunlap <rdunlap@infradead.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695686; l=4264;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695686; l=2865;
  i=rodrigo.alencar@analog.com; s=default; h=from:subject:message-id;
- bh=MBNowkeBV+857Fy+PgYyQ0bSxdNmOGT3UbrCoECjK5k=;
- b=EXmUs816yj5BZ+/8FOI3wLv3GAlGPaC+75wmTT6Nj8WDTQFv9A0ZxZORAXVNnyYfY+RkXDGyI
- tashjDa+3W1AS3GhAKrCIu/rx5XZDt3tYWgWIyh+VMYXtNXEsDUAjsk
+ bh=NNwuDclQeT0dReUK09QGjpl4fgc9xQJfZzm5xdYnmxg=;
+ b=Ge2mr/A/ModDt0auO11RapE+BK+bHKvUt8N1SirYqd2Kemz+2y7grX/KpzgYopwe5o5FOWWJ/
+ SzxGsuz1t7rAIeHe/YGgtn3mhv5I4czC4WOHNAglh0zywRGd5R3IoSs
 X-Developer-Key: i=rodrigo.alencar@analog.com; a=ed25519;
  pk=ULeHbgU/OYh/PG/4anHDfLgldFItQHAhOktYRVLMFRo=
 X-Endpoint-Received: by B4 Relay for rodrigo.alencar@analog.com/default
  with auth_id=561
 X-Original-From: Rodrigo Alencar <rodrigo.alencar@analog.com>
 Reply-To: rodrigo.alencar@analog.com
+Content-Transfer-Encoding: 7bit
 
-The ADMV1355 is a 17.7 GHz to 55 GHz wideband microwave upconverter,
-with baseband I/Q, complex IF and IF hybrid mixer inputs, an LO chain
-with tunable filters and I/Q phase/offset trims, low and high band RF
-chains with filters and attenuators, a temperature sensor, and two
-lookup tables (LUTs) for fast switching of its settings.
+From: Rodrigo Alencar <rodrigo.alencar@analog.com>
 
-The channels follow the signal chain: the RF output (out_altvoltage0),
-the LO input (in_altvoltage0) with I/Q children for the phase trims and
-nulling offsets, the temperature sensor (in_temp0), and the complex IF
-input (in_altvoltage1) with I/Q children for the IF attenuators. The
-input is selected by the adi,input-mode property, and the IF channels
-are left out with the baseband input. Existing ABI is used where it
-fits: hardwaregain for the attenuators, calibphase and calibbias for
-the LO trims, and filter_type, extended with "narrowband", for the LO
-filters.
+Disable the chip on system suspend, by setting CEN low and the CHIP_PD
+power-down bit, and enable it again on resume. The supplies stay on, so
+the register contents are retained and nothing needs to be restored.
 
-What is left custom, documented in generic terms in
-sysfs-bus-iio-frequency-admv1355:
-
-- band (low/high), on the RF output and the complex IF input: the
-  chains overlap in frequency, so the selection cannot be derived from
-  a frequency attribute.
-- sideband (lower/upper), on the LO input: it depends on the IF
-  frequency plan, unknown to the driver.
-- calibbias_calibration, on the LO input: runs the automatic LO
-  nulling. The temperature sensor shares its ADC, so the nulling runs
-  again after a temperature read.
-- filter_low_pass_raw and filter_high_pass_raw, on the RF output: the
-  datasheet gives no cutoff frequencies for the RF filters.
-- filter_preset and hardwaregain_preset, for the LUT entries.
-
-The LUT contents and configuration are loaded through the firmware
-upload framework, as iio:deviceX:filter_lut and
-iio:deviceX:hardwaregain_lut. Each LUT entry is a preset: writing
-filter_preset (0 to 63) or hardwaregain_preset (0 to 66) applies it and
-enables the LUT, and writing -1 disables it. While a LUT is enabled,
-the settings it controls read back the applied values, and writing them
-returns -EBUSY, except for the RF filters, whose bypass overrides the
-LUT until the next filter preset.
-
-The LO input clock is optional, as the LO source is not always a clock
-provider. Without it, userspace writes the LO frequency, used to set the
-LO filters. On 32-bit platforms, the LO rate does not fit an unsigned
-long clock rate, so the LO frequency has to be written there.
-
-Documentation/iio/admv1355.rst describes all the attributes and the LUT
-blob format. Feedback on the ABI is welcome, as I am not entirely happy
-with it!
-
-This patch series was created with AI assistance, using Claude Code with
-the Claude Opus 5.5 model.
+The SPI power-down bit is used in addition to CEN, so the chip is also
+disabled on boards where CEN is not driven by a GPIO.
 
 Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
 ---
-Rodrigo Alencar (11):
-      dt-bindings: iio: frequency: add adi,admv1355
-      iio: frequency: admv1355: add driver
-      iio: frequency: admv1355: add temperature sensor support
-      iio: frequency: admv1355: support low baseband common-mode voltages
-      iio: frequency: admv1355: add suspend and resume support
-      iio: frequency: admv1355: add automatic LO nulling
-      iio: frequency: admv1355: add filter and gain LUT support
-      iio: frequency: admv1355: add wideband LO filter settings
-      iio: frequency: admv1355: add RF filter control
-      iio: ABI: add docs for admv1355 sysfs entries
-      docs: iio: add documentation for the admv1355 driver
+ drivers/iio/frequency/admv1355.c | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
- Documentation/ABI/testing/sysfs-bus-iio            |   32 +-
- .../ABI/testing/sysfs-bus-iio-frequency-admv1355   |  102 +
- .../bindings/iio/frequency/adi,admv1355.yaml       |  160 ++
- Documentation/iio/admv1355.rst                     |  547 ++++
- Documentation/iio/index.rst                        |    1 +
- MAINTAINERS                                        |   10 +
- drivers/iio/frequency/Kconfig                      |   18 +
- drivers/iio/frequency/Makefile                     |    1 +
- drivers/iio/frequency/admv1355.c                   | 2791 ++++++++++++++++++++
- 9 files changed, 3659 insertions(+), 3 deletions(-)
----
-base-commit: 27bae9cc834c13108eb5f362da8f3fa5904a4955
-change-id: 20261124-admv1355-driver-aac7c1c5f888
+diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/admv1355.c
+index 4e579077a428..5393bee27768 100644
+--- a/drivers/iio/frequency/admv1355.c
++++ b/drivers/iio/frequency/admv1355.c
+@@ -25,6 +25,7 @@
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/notifier.h>
++#include <linux/pm.h>
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/spi/spi.h>
+@@ -87,6 +88,7 @@
+ #define ADMV1355_TEMP_SENSOR_PD_MSK	BIT(7)
+ #define ADMV1355_ADC_REF_PD_MSK		BIT(3)
+ #define ADMV1355_RF_HS_PD_MSK		BIT(1)
++#define ADMV1355_CHIP_PD_MSK		BIT(0)
+ 
+ /* ADMV1355_REG_GAIN_LUT_BYPASS */
+ #define ADMV1355_GAIN_LUT_BYPASS_EN_MSK	BIT(0)
+@@ -1415,6 +1417,7 @@ static int admv1355_probe(struct spi_device *spi)
+ 
+ 	st = iio_priv(indio_dev);
+ 	st->spi = spi;
++	spi_set_drvdata(spi, indio_dev);
+ 	st->half_duplex = spi->mode & SPI_3WIRE ||
+ 			  spi->controller->flags & SPI_CONTROLLER_HALF_DUPLEX;
+ 
+@@ -1512,6 +1515,42 @@ static int admv1355_probe(struct spi_device *spi)
+ 	return devm_iio_device_register(dev, indio_dev);
+ }
+ 
++/*
++ * Disable the chip while keeping the supplies on, so the register contents
++ * are retained across suspend.
++ */
++static int admv1355_suspend(struct device *dev)
++{
++	struct admv1355_state *st = iio_priv(dev_get_drvdata(dev));
++
++	guard(mutex)(&st->lock);
++
++	gpiod_set_value_cansleep(st->enable_gpio, 0);
++
++	return regmap_set_bits(st->regmap, ADMV1355_REG_POWER_DOWN,
++			       ADMV1355_CHIP_PD_MSK);
++}
++
++static int admv1355_resume(struct device *dev)
++{
++	struct admv1355_state *st = iio_priv(dev_get_drvdata(dev));
++	int ret;
++
++	guard(mutex)(&st->lock);
++
++	ret = regmap_clear_bits(st->regmap, ADMV1355_REG_POWER_DOWN,
++				ADMV1355_CHIP_PD_MSK);
++	if (ret)
++		return ret;
++
++	gpiod_set_value_cansleep(st->enable_gpio, 1);
++
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(admv1355_pm_ops, admv1355_suspend,
++				admv1355_resume);
++
+ static const struct spi_device_id admv1355_id[] = {
+ 	{ "admv1355" },
+ 	{ }
+@@ -1528,6 +1567,7 @@ static struct spi_driver admv1355_driver = {
+ 	.driver = {
+ 		.name = "admv1355",
+ 		.of_match_table = admv1355_of_match,
++		.pm = pm_sleep_ptr(&admv1355_pm_ops),
+ 	},
+ 	.probe = admv1355_probe,
+ 	.id_table = admv1355_id,
 
-Best regards,
---  
-Rodrigo Alencar <rodrigo.alencar@analog.com>
+-- 
+2.43.0
 
 
