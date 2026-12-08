@@ -1,19 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.2
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.125
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796713536;
-	b=1Lcp4jmuJzHabuRmD3vMCHKwRU2RPLal8TKIXMOcs2dP9HvFzIzjWpTzJD/FTy2N0dki
-	 UrBYAGBoUy9QUX4T1aKvW8hy+jguOzIfljVASnJHPdg5HZvrZBAX9aPcopMNU0w/ik5Av
-	 2vHhWY5HdjFAgJNalOXr2Mk1hi7mEhqNqqKfykgyNC4ZdwE4h8cKFNmSR5BmYJL47qjGq
-	 n29BVuV3rCnelaeFNbOG6YKu3bjSOxSZw8Qq3g7KS1nBYQH0oryyFFW2KXI7BddpobKDS
-	 e5OMnHll8X9qik0ZzV6eqkhE+wKmczQxCt3Z3D3S+Crlfo0NF6X78E/UPuWQmvICqiw==
+	t=1796713999;
+	b=mwas89Gx1FS+n2qktqOC8c3jEdrJvFeYy2fqTNK0GYbInW1Oq6eglRXNXTeDUJw4bQTc
+	 4VoadNX91yASnzwnvdpUx3BPb8tUFzjUSp3MIr94UeY9emSX+daCzlHhvsDMvPBiKnI0y
+	 GdX0d5oKfzrhQrGk+AqXC7Uiiy2QqjuENyYjnB7+XnygbUbCMayHwhsYmkl852da/H5+u
+	 XfUkX7MrxB0aZJLZX9h7Iz/m8TDDD9i723VhhOYyOLw+0WWX/mJ1XjY8gI5Zi7TRpOFR/
+	 Hx/3ZqiqCwPy2YEHI1cFQf9qBeZGIw8qGNDd5u+EakdGts5/6PoNxAZf8oUa8/FXVBg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713536;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713999;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
 	 x-microsoft-antispam:x-microsoft-antispam-message-info:
 	 x-forefront-antispam-report:
 	 x-ms-exchange-antispam-messagedata-chunkcount:
@@ -26,124 +25,111 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
 	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=riOdu2NJepOgJcelC0rik919pz4/qhdeQu0tc2flWy8=;
-	b=Y3hdoCJDUnGgjtPWuxmMB9bY8Y+y7fdHqcJqrstp9Pq45FIJpYE7sXyE1G19ohQmucdO
-	 eCQETpm/vDu8+WlHoE4BOzrC8Mb8GtlRYYDQu99YyD5fF555NUfVHHmeuTMfdD/vkXZl6
-	 fggy/qFAg/GVbcRwnGYeq/H3wLlpGoPM3WDDB+zzXRGgboVgduokWgkzzkMmHphkxAaft
-	 +V2BtC0hUXYSIvjoIbjByOtz6CVwQ1PD4PoHQKj2N6+droxR6380Fv+CTYLi8/rX662Aa
-	 2RKd60eZEwTVVzNcUmAyLQ4q3aB3myLpxXp9TNvSj5zGSXEqkZrAEgxCidMPNZYxDJg==
+	bh=nIUjgxrG2qrdF+RfDhPtFNmyL2cmWDuQq+kRSAlTz7A=;
+	b=RBhl0iIOfTJErpzhTYqTk7l0sRHT9PBVaAEBv1F8OJJSwkn2q3FPTfXJVhL39BitUVTd
+	 wO+V6n/MtJ0tcJ1Ls5ivrVcivtNjYTmipimv0+1H/SE9ZSKpQ2/NLNqogiZ21azpaXKqp
+	 uinDXwwwpjcXo82ZkjKaIp+gWecvRdcpxREdKTWuOICOFd/gpHNUpmHDjswk2v2hId1jx
+	 4Q+Vg6HcKwRoNNb3fvCcDVU6yWedoba44+VX6Vvnk1IbY8xAxScCZ7QWiU14kq4nX6EqW
+	 wnZMscd2MVCI5JyLyj3/BDJQGKvIGwr521rmRkXuLFZxev47ec3sSO5kce3WfjIL8wQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=bhT77WQh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.2
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011002.outbound.protection.outlook.com [52.101.65.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.125
+Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2125.outbound.protection.partner.outlook.cn [139.219.17.125])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A751B606A31D;
-	Tue,  8 Dec 2026 07:05:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A751B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=bhT77WQh
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=zFlhccecuKspJszm478S4JOoFfUAVnq2IfsKRXbO/nKghV2uqzJ3yrHQSfZbx9S3WVVVa4gTG8y38lA37sLUxJgATT6bNrYwv6GjNeM/c10wlispVGFpQkpSwxJl+E/N6wCBOMi3ArrPEH8aGWTlz8p1sbCwp4vfsW2KKiQCpNyik1lFHcr5So7saci0+LUz2HdDHtHkje9Zeh3291MFPtslT2dD8FkeDTfRv2vgQb2x6JHDyP3alH/dJ0mgJ5Qm2E9lnmfdzTmnk5xoaZ75XNBMN4EycnVb2zTQj5AWbT+hitRh9bGS9w408OMMZBLc4nxo31AFOAAKFd5QtiI3DA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF050606A334;
+	Tue,  8 Dec 2026 07:13:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF050606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=I1+lG3TYLlysOifZ1NXS/y6O5ZzRhl+6zsMEWl7pCmTeX6jldaenqmvCyPzFyN80e3NQJimZpqe3JIGp38bzfuX+vPDClAx+mU9PEbe+1ND13SzCXQyQLCZYSICo6UDkPXsDW9ML5hqHfJaLnwcrPzeIMNOeFVA4Sy36YHgcHQ4MCpvkajrh5npubazlAFmeZwu2kAsiQJAJthgHTSFkvw3CQZDbaAYa7qk2ruXLkjt1kAjRaONe1Lt0REmrpywaZ3u+nPwduZ96h5b6KkLlqxapmgtp4jXA7tsUKIncDVvTrmK8U0UBlawucnkNbvvHUGykoB0p+KFhgsyLYYDJ2Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
+ s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=riOdu2NJepOgJcelC0rik919pz4/qhdeQu0tc2flWy8=;
- b=h4kvObfaqN3vkX1wVeFNt++yswX8wPtxvbCTyRCpUcK5Ne6UMrRSktoEP3g96R90OqZOrKK5Y2ZlFCWUQ8litcC8qlM1i0Wbk/Uyj0yHaKe8bLrKFE4X9Aif5Ek5E3yqnTxQKIx5H0fiB3aMQSwS9leWDHHVDvCfXfsoPyQT/5aNIQZMfMdW7eg8+FG2RU5NB/tdEtt8SS4/Ls5Ckn01MAg3SghjzlYVCIfQm7b7oq0gzn8tGaE03zJ+ktghH5PYr4LQFaeRXV0wE3te+CWT1rPlLN+Qzb3XcNdNdqiwoSAm0ndZocmgWYARtcKqpRViiTEWwRaOViG4UQF7AFNt/w==
+ bh=nIUjgxrG2qrdF+RfDhPtFNmyL2cmWDuQq+kRSAlTz7A=;
+ b=n1PLz3eZi9IVpwUAPJBkR60GrYERscIo2C7h2+bgm/Ra9u2Q+ZxvutmjLHQYoCZrCo7n74pZoEQjPGGfkYZO3Mv4C0FyAkC4wWknRb/Fh/4rtbaevVOSIpZHleJmrDmHudMw6bvj6+klr3j/MN5oBwiR/V58u+8GaGgKu32gnSCvRjvSa9VwYhWt9pX+c8qMeMcnEgdWLvE8eAvfELnd3lLrKO/RAHgG0ps8DOjfI9QzMe7lptfmQd5Z2DKrqHYezzKHtZMdvqKtcyLvnkmWFIlTV0D6V2sKMLH6eieR2CPX0L/xPP3fRoOdltjGVy8YcQPyWdDGLYgiYyZeYeIjGQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=riOdu2NJepOgJcelC0rik919pz4/qhdeQu0tc2flWy8=;
- b=bhT77WQhoQvibn/mBDNNtzTuxoeNSLByfolnTUqYoWgZkT+ag8R+xdVj+xQ6AOo9/7ArVBEvXAKtbkFdPy0EekJetOEzr/8plAGflnc/Y1S91GevfNfCGYO9r0s9jwH1VvlTLZnRrGK9eMpnPjIbTZVhdZa1Qy2uPncRey5oGnS/elIHVumINyavclkZ4kH8DhvIB+YZdWXUYCh8JqzM+/YwY5/5qfcnACgfvkf40wlyiYFPBG9VUfjy3gJEPYAHIbilrx0/5uY1I1wc3E+Bidae7IhgFp5ahJ6t95HmBrckKXXFCUiFdZTYXEXaPGpdU0I6uk/4XYZRY5EDIPADhQ==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by PAXPR04MB9021.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 07:05:32 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 07:05:32 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: "Clark Wang (OSS)" <xiaoning.wang@oss.nxp.com>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "Daniel Baluta
- (OSS)" <daniel.baluta@oss.nxp.com>, "frieder.schrempf@kontron.de"
-	<frieder.schrempf@kontron.de>, Rob Herring <robh@kernel.org>
-CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Vladimir Oltean
-	<vladimir.oltean@nxp.com>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, "devicetree@vger.kernel.org"
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c510:7::10) by NT0PR01MB1039.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c510:2::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.19; Tue, 8 Dec
+ 2026 07:13:06 +0000
+Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
+ ([fe80::be4a:d29e:5188:b37e]) by
+ NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn ([fe80::be4a:d29e:5188:b37e%6])
+ with mapi id 15.21.0639.018; Tue, 8 Dec 2026 07:13:06 +0000
+From: Hal Feng <hal.feng@starfivetech.com>
+To: Zhiqi Zhang <zhiqizhangg@gmail.com>, Linus Walleij <linusw@kernel.org>,
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+CC: Emil Renner Berthing <kernel@esmil.dk>, Drew Fustini
+	<drew@beagleboard.org>, "linux-gpio@vger.kernel.org"
+	<linux-gpio@vger.kernel.org>, "devicetree@vger.kernel.org"
 	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, Clark Wang <xiaoning.wang@nxp.com>
-Subject: RE: [PATCH net-next V3 7/7] ptp: netc: use 133MHz as the default
- reference clock rate for i.MX952
-Thread-Topic: [PATCH net-next V3 7/7] ptp: netc: use 133MHz as the default
- reference clock rate for i.MX952
-Thread-Index: AQHdhi1ZPpcNkmeRzkO7yLS1t9sGxrdSuJ0Q
-Date: Tue, 8 Dec 2026 07:05:31 +0000
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v3 2/2] pinctrl: starfive: jh7100: Reject malformed pin
+ properties
+Thread-Topic: [PATCH v3 2/2] pinctrl: starfive: jh7100: Reject malformed pin
+ properties
+Thread-Index: AQHdhSnVmz2mo+VaIUS/ll1qeoKTWLdSuvqw
+Date: Tue, 8 Dec 2026 07:13:06 +0000
 Message-ID:
- <AS4PR04MB933881B44445D0CB6AFD20FE88562@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
- <20261207092735.3028324-8-xiaoning.wang@oss.nxp.com>
-In-Reply-To: <20261207092735.3028324-8-xiaoning.wang@oss.nxp.com>
-Accept-Language: en-US
+ <NT0PR01MB11027F770F7D61A460887624E6562@NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn>
+References: <20261206023035.36598-1-zhiqizhangg@gmail.com>
+ <20261206023035.36598-3-zhiqizhangg@gmail.com>
+In-Reply-To: <20261206023035.36598-3-zhiqizhangg@gmail.com>
+Accept-Language: zh-CN, en-US
 Content-Language: en-US
 X-MS-Has-Attach:
 X-MS-TNEF-Correlator:
-msip_labels:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|PAXPR04MB9021:EE_
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
 x-ms-publictraffictype: Email
-client-request-id: 0e4daac9-8125-4f4d-92f7-3a8ed981130b
-request-id: af85fccd-b03d-496b-8f93-08df54f9a61b
-x-ms-office365-filtering-correlation-id: af85fccd-b03d-496b-8f93-08df54f9a61b
+x-ms-traffictypediagnostic: NT0PR01MB1102:EE_|NT0PR01MB1039:EE_
+x-ms-office365-filtering-correlation-id: b1b7d7b8-3ffd-40cd-b664-08df54fab52a
 x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|19092799006|366016|23010399003|376014|7416014|22082099003|18002099003|38070700021|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261009223027099003|4143699003|11063799006;
+ BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|22082099003|18002099003|38070700021|10067099003|56012099006|261028144727099003|261021123027099003|261021121427099003|261102123227099003|261022105027099003|261026140227099003|261009223027099003|4143699003;
 x-microsoft-antispam-message-info:
- uUGxNXynU525qw1/efvH/d3QTe0ygIcp16y42kkwKWJHf1eIuZ8XZmmiHUd6RZgk4sOl8/jk/qDbCXBCzsrSLxyYrrQWc5fIQ9AKZhTOwFbQxLEXbo2qF4x6czscrBqrl+b35kVV24DoSjCzkfz3sgUzIAk2RSHTNckivTiP35UpVSAPqzx2Ljst7irb93t8kMR2CYopLlqt9E5wZpbmelKenEsCjh9KMBV48HteL23fu2NVpLX1HNPA0zJ2P4eLDpAbJ1CdLW0dLqUaYpBeB/NF5zk4njvofqQSs+f+1UBCv14Q5sCvlayEnIvePcC69Wze5IKnsTxaiZeZTWJ1/q1agZIUvYYiSUpOtSHlF4oU5+EETLHtEMS6SEBSQ9e4n+xmAQ6Y9BzdpeSvMT4KO1nPRjD4ZWL8U6sbW7JF6uKy+iIpb1SAvNyucwAw8iwTNitJiFW4byGOO7hngBjnEwfiLUQp9B2+wImbVbrEnF/420JY9SjC/EWgCkxeerPs9aLsCyYWtK+hxVykixaqZ3nWfQUC654FnLeI+Rh5YKcOJ2mTULqyifGAfHtk0YMpw2n0MALjx4JHU4qosWHuAdlYyRvDUGPtjJ3WdmXiRJPyzdAxw4+05bhKKANMQCMJTgcSWxfvzQTVcaudZlnk33/VtVlT3KDVZ55S3fQE8GDBR7JaKIE/IWclYDuWwIxxlSNRZe3PRsXfKU1mu8J+L6ZsueDph3sPgVZ7kKaWNCI=
+ TwkiIj4ef20gsf2tax8OhTgsfbFEJjYzxBkw5c4M25iDo+8ghtvCniJ5vgf2/acPPZjnG0Q4av511G0PHnY4xAxcaBjQJXOUWDBRXleUgzGn0NOf40JS7CcFW1zajuBmupwqUE3UKD4Fp6EmwfdwZ59mRLqhIGHiYDqRuN/EKnU5Ps36ySplBW7gvu9wry+2zQW6DEOZUXmxFdi4S1XPG0Y3+zpilsHJEPTfUTP05Y3zxF+PQeAkLPatGBajRXxYv6p9gXAkX/RGWDovkO/l4dTNQzaqIHOqE8EPi26VGZVtz4xpTsoBtINsOLwxh5IvkJex03p35Ea3qtaxuWSILUJpo3UkQYOUcUVR9xfT1yeVKf26/MOt4Ey6v9GfJFostKsPbjkYmKykq+mXhmUb6kP5Ows4iWJ6zZIAYlV6QU6uF76JEIVjAizWaaGvDTwAeKPs9onPDyHY0NlldLfEKvWo4zgfOK8NA6PKXwhZnZo9ZYPkCB5guG8fBGgJMeevkwxkK2R/BPxY5g0SFyrjVZ6ED4dKjhGXUOYZYrzp1rkx3owbPEJkQGwlqm/MFb2u
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(366016)(23010399003)(376014)(7416014)(22082099003)(18002099003)(38070700021)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(56012099006)(261028144727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022105027099003)(261026140227099003)(261009223027099003)(4143699003);DIR:OUT;SFP:1102;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?cmRZrZhOx3I6onTAdRNMRxtG24GmJD12ttRAu1T7/WKMnAo1ai/WWBkPdFSm?=
- =?us-ascii?Q?rJk0oipERQe/B7ppovsBFpdQ/ouhcUqOWxxgX1SxCgBbldVjfR+dw1a/l+qM?=
- =?us-ascii?Q?sFT14rLUxg5wU36sm3lzONmoYAExNvhDkRmHscKf2iVnF1ayw8MYGWbrq8cq?=
- =?us-ascii?Q?OoFNmTKlgGoSuttDDSlyIpcszHOe+fhf2/rbAttbR74MGtd2IoIoO9FG7b9K?=
- =?us-ascii?Q?7TpFuOSv+2Gjd3WtGk2sCcdU35CmowkfbIsIaBpAyrd5fGanGhsiMR4VHlCQ?=
- =?us-ascii?Q?YyfvxmBc+jDLI5+mzeCpeWCg6KQ7cvN8XY/WSysik8GfVHyFvcLvPFl09uWf?=
- =?us-ascii?Q?wzAj9e08Xke2QNGnLmnwAP15Rry0PALMRF9D8aIPpO0kJlBlKgJeT5j52oMN?=
- =?us-ascii?Q?/ciVos0OObjIKfRk5vVSYy0369mlTa/AjM9DLscaoufUpxSM6nWINgDZqcf+?=
- =?us-ascii?Q?IypELtq8M42h5a9P2g1YX9EHo6T5sGxSfbm6aLO94QZu50OT5QF1MhHIaag+?=
- =?us-ascii?Q?qmiwqTyTxvpW3TGkB6IiR71EPjHvIvcqsEZyekhILVOFMyc9ua7jBcW0mw0E?=
- =?us-ascii?Q?SgOnss1q60gzxysu3JbhOOLD+J9Goy/OTJt3YQognmittzBPBMObSQuqZFBA?=
- =?us-ascii?Q?C9ytxALPSeaynjtMJJoyeoBXSuCI1Z4B8vn5IMpuMuEP0BrmPoIDZoydZwGJ?=
- =?us-ascii?Q?nLGeEFvP6gQyCVtoaGYX5azBpBjvIAjHh3Tuc8BPmQcPvGcfKP7N34N45loO?=
- =?us-ascii?Q?Ts538y+E3+iO7+dOWT/WNbM4jkh8yOeBRPmuJm3dvvlo/6/XG/2L29agzIrW?=
- =?us-ascii?Q?spv1TN/1Llj7sWbaDpjQIkWiMO35CmAJSfTsLXw87/jJFY0o1hWCuRptAJH+?=
- =?us-ascii?Q?pP6+WQOGDOdu9Uye7cFDir2LyjXhio8cLRh0q6o0oDfuY9xlDaiRaVlsSKNK?=
- =?us-ascii?Q?Cspmi1nMf5N+MdZkev+2HdH5wNS4bUDr1iO3fvxrYQ0jQ7kBxjcNe/BPyPAJ?=
- =?us-ascii?Q?N8SIdpuTdvsN+5vd0AC5rGtdcAhL+DVFwA9KS8H9urMmMhVAPBJagzBUfJlA?=
- =?us-ascii?Q?b9Ki1hNPcX41Q9UA4hHcZGoYI8+jMVwJrLqOMY5lbcF89/BKuwrQns1l+rWp?=
- =?us-ascii?Q?aYSFYX1x8gfPa0xys6AXOdSzCJw0debRgLxYuyp8TpRAnhXu7AxItYvSm223?=
- =?us-ascii?Q?+ehi4/+AB/t1JQIZF8dgGOP+Cf+USrJpj5gKkz0DItEG0m5dtbCIqp4t2+lH?=
- =?us-ascii?Q?6pXShOKv4XZp8Wq71PxiaFm3sFTygQF9oqgUOUGbzfNcJoWkvIx1Mr8cYNjz?=
- =?us-ascii?Q?vqvvrAApIaZmnGq8aFjlWFcGyCfT8FvmdeZKkf717MvWQ8+xV5CPkHXcV6kn?=
- =?us-ascii?Q?5DP/ImaIrjbeqbssVKw/jgeSXcAEeY2iMUDEPgOKo0IQg6C0Si80MgwMjn/h?=
- =?us-ascii?Q?3JJhYwHXNcV6HojDUUvQWnp1Kxg9sbMPk+Jd+ao4fa9SCYUOQGBtx/uHeP/b?=
- =?us-ascii?Q?SQb9PBcITHKJqZEM06QmFXXrjWOPaiLuU+NpMaTtvClWG+eCQ9/ZRpHefVVC?=
- =?us-ascii?Q?0u5pgDjA7QZi0uTQkV6jQP0kDuf6SLTcYenAjxOJc7ev3PibYUbaaedG4ArL?=
- =?us-ascii?Q?ludOpzhkb/LLSflaIZyI44ElTNQoiVJ+VvAlEhspLGMXZxj2UslkZS9j6nq/?=
- =?us-ascii?Q?k7DPzJCBRcK6oTb0w6jmuwOUTua3mkGKLFI9tQjGICR+KTnU?=
+ =?us-ascii?Q?xWN6zSS3WZSgUbtGQDaqrDHvYDDsDfNJW223qKPpgONNu7wPWT4U+HUy3Xaw?=
+ =?us-ascii?Q?g+NuDLO1MiUBXx6QqN9tTXUJlmZ1JQlksG57rH8UIh8bEB8a5ADu7WEfEXY9?=
+ =?us-ascii?Q?4WdmXVM6tNpTc4rwbAxA7q3ZnDuDyXdWgqo+MzcV/CIKrU5FkPKbduLCxYb0?=
+ =?us-ascii?Q?Bv3zWWDLWrxyRsOwNP6XFWcd8fu46ppSP1KeI98yR5aVa8qUCbNGGroObl0m?=
+ =?us-ascii?Q?fZYiTombGtnKTsP7gMUcKP9bor/QiQV8exiSu4p6bTfiQt2qZeao6A1iNEeZ?=
+ =?us-ascii?Q?gzeeeS+EErVu/gEmtrWA1COfG8Ul7Rhli5RGtzpUdAnNPDz2chS+WwoYWEz6?=
+ =?us-ascii?Q?DcVADsTBP4AdgCXB+DWDrXGtIfxntYhmBmC+ryeqAeByMnjMzw4HQZUO2vps?=
+ =?us-ascii?Q?NJ2zbVwr3/beuiQptFir6OT8ZCxY6GaIx3EZQBZbuDytH/WBy3JaTqPJL5rb?=
+ =?us-ascii?Q?Omr6b8mhT3StO64w3NFXochT/ZwmgTN00kVY7ehb9nnS4tEB4SbWWYp3eNnY?=
+ =?us-ascii?Q?VPDIcaHMgyr/wMMi2jBDhrOsI20MrSwrAiRnONBDVOkFebK5qN8Ut/4+jdPy?=
+ =?us-ascii?Q?GQpmWlLaEo/XHG61CNXq0c33iJGlhlEijFUSXCVH6jePieZy0Mm6ly21ImxP?=
+ =?us-ascii?Q?nSlO/bCs9y616QS5SVaveoB6oRxtN1Nw3oeTBPP11yS6gqzAWaMlmElJehe0?=
+ =?us-ascii?Q?N95ZNXFqzEAifCx/9l6+ORDDUCoAGki86CxHTrj5nZs/5c1MR2D1ZYD9Ax6l?=
+ =?us-ascii?Q?OsUxRGOZnCdiLBg8scbM10eCkvJwnp7vG784V+UdmhEvo1fXu0C+yZW7TXI7?=
+ =?us-ascii?Q?3v6UuYJZvOhIpcivYBN0Xy/uvqOIL1aeok5lUs1NKy8e3pCzMdJC8S2kzZk/?=
+ =?us-ascii?Q?XT8S7HsnEmc6HPrHh+V6zBZA5WMEnyV15dSxKgk3fjhLlu5nDYwUBshWcn/s?=
+ =?us-ascii?Q?vOflv5K8LJ7QYRn1KW9+zt2Mq6UyjMyEq666hYmbJpMNzrvfUDLI+PHSn1qo?=
+ =?us-ascii?Q?AbeIORUhBJt1+A5EH06e62ET9BT2a1sospZjHYRryhlDr/5efjAYOeXwh95k?=
+ =?us-ascii?Q?6f0quLc0qEmIymT7ppbG9S6Oz6Xy4Lq5c0GCMnfLvGefZBPgpvoMiDd/nU56?=
+ =?us-ascii?Q?2sKJ5Pl9SN8SiSdohv3IrNO4Rn3h40Ihr7t1+FXiqXFZu6UhyQCqsmR88/AF?=
+ =?us-ascii?Q?RKH1QAS9NIV3HKsLv73Fu35tycrRP2uhWSg120gxicxOgfnfImDnpqcPhhv/?=
+ =?us-ascii?Q?tyzdCIKro5Vpit9eXcvSyxilLKvvp0bdwKesGYjzTa2p/Ig06C5VknkLUgw/?=
+ =?us-ascii?Q?ZTXNPtioMm/UBrHbBoyLgJXwAZUoO2yY5zChrMY+LnDzunJ+DFsLcCNs27Ba?=
+ =?us-ascii?Q?ONOA4ULjfTBPowhJIP5H5NXPQKb+NBxrM85KB9M9XtNNc3P79kKiTAMeDeqv?=
+ =?us-ascii?Q?SMdD/zOUgGOQWTGnuXvN4uz422xZpPxMkIoujwUXmXHOYrCi4pzervenjeHh?=
+ =?us-ascii?Q?s9mJIZRTfPrqrkfZ9pO4+yC+x/kI8eJ+xyASfBJz2odVupAm4L9JAtwqVPAQ?=
+ =?us-ascii?Q?TEZ8+t5QjyoweH1UH5Wq3MroE1dO/J9G28oDFpU1EjmWp6rsKTto2UTBfAtX?=
+ =?us-ascii?Q?765dUWt20NnHCmVxany6cR1i0h0u+dq+K3OTwpcBwBVSVB0YhH1i+EMt44fO?=
+ =?us-ascii?Q?MzoVbNbKx1eymkz/OTRoC3B66pWGHUtbvqZOFZninllMeQC0HNZgZslgoMLf?=
+ =?us-ascii?Q?LSceGkp0AA=3D=3D?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -155,66 +141,175 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
+X-OriginatorOrg: starfivetech.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: af85fccd-b03d-496b-8f93-08df54f9a61b
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 07:05:31.9874
+X-MS-Exchange-CrossTenant-AuthSource: NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-Network-Message-Id: b1b7d7b8-3ffd-40cd-b664-08df54fab52a
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 07:13:06.7848
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 6KnSyy0lflPU9VeEyxo7LgCACpNLahCN9UW2uHAYLI3rALGtyzggN49kBs8XS0fMUgJx/O2eYz4e/2SAHQAAsg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB9021
+X-MS-Exchange-CrossTenant-userprincipalname: 6B0eFAjPrJsKl+UA/bNN4WtOs2DMd9n4VQSa5xZ0wXs7KGe54r+evqaqrKkD71v8kKTQNWQhWf4Sr4efmBkNwOqUYrAmph29ZjD29N+88Xc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: NT0PR01MB1039
 
-> If the 'clocks' property is not present in the DT node, the NETC system
-> clock is selected as the reference clock of the NETC Timer, and the
-> driver assumes that its rate is 333MHz. However, the NETC system clock
-> of i.MX952 (NETC v4.6) is 133MHz. Therefore, use 133MHz as the default
-> reference clock rate for i.MX952.
+> On 26.12.06 10:31, Zhiqi Zhang wrote:
+> The JH7100 binding allows each pin group to specify either "pinmux"
+> or "pins", but not both. starfive_dt_node_to_map() used
+> of_property_count_u32_elems() to decide which property is present, so a
+> negative parser error was handled the same way as an absent property.
 >=20
-> Signed-off-by: Clark Wang <xiaoning.wang@nxp.com>
+> A group that contains a malformed "pinmux" property and a valid "pins"
+> property is therefore accepted as a "pins" group. Similarly, a malformed
+> "pins" property can be ignored when a valid "pinmux" property is present.
+>=20
+> Use a helper to check property presence separately from array length.
+> Reject groups that specify both or neither property, and require the sele=
+cted
+> u32 array to contain at least one element before sizing and filling the m=
+aps.
+>=20
+> I found this issue. OpenAI Codex helped draft the fix, and I reviewed the
+> result.
+>=20
+> Fixes: ec648f6b7686 ("pinctrl: starfive: Add pinctrl driver for StarFive =
+SoCs")
+> Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
 > ---
->  drivers/ptp/ptp_netc.c | 7 ++++++-
->  1 file changed, 6 insertions(+), 1 deletion(-)
+>  .../starfive/pinctrl-starfive-jh7100.c        | 61 +++++++++++++------
+>  1 file changed, 43 insertions(+), 18 deletions(-)
 >=20
-> diff --git a/drivers/ptp/ptp_netc.c b/drivers/ptp/ptp_netc.c
-> index 1a327a7561e3..1c542cab4a7d 100644
-> --- a/drivers/ptp/ptp_netc.c
-> +++ b/drivers/ptp/ptp_netc.c
-> @@ -72,6 +72,7 @@
->  #define NETC_GLOBAL_IPBRR0		0xbf8
->  #define  IPBRR0_IP_REV			GENMASK(15, 0)
->  #define NETC_REV_4_1			0x0401
-> +#define NETC_REV_4_6			0x0406
+> diff --git a/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c
+> b/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c
+> index d89f6a4722..eea9e8cad9 100644
+> --- a/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c
+> +++ b/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c
+> @@ -472,6 +472,34 @@ static void starfive_pin_dbg_show(struct pinctrl_dev
+> *pctldev,  #define starfive_pin_dbg_show NULL  #endif
 >=20
->  #define NETC_TMR_FIPER_NUM		3
->  #define NETC_TMR_INVALID_CHANNEL	NETC_TMR_FIPER_NUM
-> @@ -87,6 +88,7 @@
->  #define NETC_TMR_SYSTEM_CLK		1 /* enet_clk_root/2, from
-> CCM */
->  #define NETC_TMR_EXT_OSC		2 /* tmr_1588_clk, from IO pins */
+> +static int starfive_dt_count_pins(struct device *dev, struct device_node=
+ *np,
+> +				  struct device_node *child, bool *is_pinmux) {
+> +	bool has_pinmux =3D of_property_present(child, "pinmux");
+> +	bool has_pins =3D of_property_present(child, "pins");
+> +	const char *propname;
+> +	int npins;
+> +
+> +	if (has_pinmux && has_pins) {
+> +		dev_err(dev, "invalid pinctrl group %pOFn.%pOFn: both pinmux and
+> pins set\n",
+> +			np, child);
+> +		return -EINVAL;
+> +	}
+> +	if (!has_pinmux && !has_pins) {
+> +		dev_err(dev, "invalid pinctrl group %pOFn.%pOFn: neither pinmux
+> nor pins set\n",
+> +			np, child);
+> +		return -EINVAL;
+> +	}
+> +
+> +	*is_pinmux =3D has_pinmux;
+> +	propname =3D has_pinmux ? "pinmux" : "pins";
+> +	npins =3D of_property_count_u32_elems(child, propname);
+> +	if (npins < 1)
+> +		return npins ?: -EINVAL;
+> +
+> +	return npins;
+> +}
+> +
+>  static int starfive_dt_node_to_map(struct pinctrl_dev *pctldev,
+>  				   struct device_node *np,
+>  				   struct pinctrl_map **maps,
+> @@ -491,21 +519,14 @@ static int starfive_dt_node_to_map(struct
+> pinctrl_dev *pctldev,
+>  	nmaps =3D 0;
+>  	ngroups =3D 0;
+>  	for_each_available_child_of_node_scoped(np, child) {
+> -		int npinmux =3D of_property_count_u32_elems(child, "pinmux");
+> -		int npins   =3D of_property_count_u32_elems(child, "pins");
+> +		bool is_pinmux;
+> +		int npins;
 >=20
-> +#define NETC_TMR_SYSCLK_133M		133333333U
->  #define NETC_TMR_SYSCLK_333M		333333333U
+> -		if (npinmux > 0 && npins > 0) {
+> -			dev_err(dev, "invalid pinctrl group %pOFn.%pOFn: both
+> pinmux and pins set\n",
+> -				np, child);
+> -			return -EINVAL;
+> -		}
+> -		if (npinmux =3D=3D 0 && npins =3D=3D 0) {
+> -			dev_err(dev, "invalid pinctrl group %pOFn.%pOFn: neither
+> pinmux nor pins set\n",
+> -				np, child);
+> -			return -EINVAL;
+> -		}
+> +		npins =3D starfive_dt_count_pins(dev, np, child, &is_pinmux);
+> +		if (npins < 0)
+> +			return npins;
 >=20
->  enum netc_pp_type {
-> @@ -858,7 +860,10 @@ static int
-> netc_timer_get_reference_clk_source(struct netc_timer *priv)
+> -		if (npinmux > 0)
+> +		if (is_pinmux)
+>  			nmaps +=3D 2;
+>  		else
+>  			nmaps +=3D 1;
+> @@ -524,9 +545,16 @@ static int starfive_dt_node_to_map(struct
+> pinctrl_dev *pctldev,
+>  	ngroups =3D 0;
+>  	mutex_lock(&sfp->mutex);
+>  	for_each_available_child_of_node_scoped(np, child) {
+> +		bool is_pinmux;
+>  		int npins;
+>  		int i;
 >=20
->  	/* Select NETC system clock as the reference clock by default */
->  	priv->clk_select =3D NETC_TMR_SYSTEM_CLK;
-> -	priv->clk_freq =3D NETC_TMR_SYSCLK_333M;
-> +	if (priv->revision =3D=3D NETC_REV_4_6)
-> +		priv->clk_freq =3D NETC_TMR_SYSCLK_133M;
-> +	else
-> +		priv->clk_freq =3D NETC_TMR_SYSCLK_333M;
+> +		npins =3D starfive_dt_count_pins(dev, np, child, &is_pinmux);
+> +		if (npins < 0) {
+> +			ret =3D npins;
+> +			goto free_map;
+> +		}
+> +
+>  		grpname =3D devm_kasprintf(dev, GFP_KERNEL, "%pOFn.%pOFn", np,
+> child);
+>  		if (!grpname) {
+>  			ret =3D -ENOMEM;
+> @@ -535,7 +563,7 @@ static int starfive_dt_node_to_map(struct pinctrl_dev
+> *pctldev,
 >=20
->  	/* Update the clock source of the reference clock if the clock
->  	 * is specified in DT node.
+>  		pgnames[ngroups++] =3D grpname;
+>=20
+> -		if ((npins =3D of_property_count_u32_elems(child, "pinmux")) > 0) {
+> +		if (is_pinmux) {
+>  			pins =3D devm_kzalloc_objs(dev, *pins, npins);
+>  			if (!pins) {
+>  				ret =3D -ENOMEM;
+> @@ -562,7 +590,7 @@ static int starfive_dt_node_to_map(struct pinctrl_dev
+> *pctldev,
+>  			map[nmaps].data.mux.function =3D np->name;
+>  			map[nmaps].data.mux.group =3D grpname;
+>  			nmaps +=3D 1;
+> -		} else if ((npins =3D of_property_count_u32_elems(child, "pins")) > 0)=
+ {
+> +		} else {
+>  			pins =3D devm_kzalloc_objs(dev, *pins, npins);
+>  			if (!pins) {
+>  				ret =3D -ENOMEM;
+> @@ -579,9 +607,6 @@ static int starfive_dt_node_to_map(struct pinctrl_dev
+> *pctldev,
+>  					goto free_map;
+>  				pins[i] =3D v;
+>  			}
+> -		} else {
+> -			ret =3D -EINVAL;
+> -			goto free_map;
+>  		}
+>=20
+>  		ret =3D pinctrl_generic_add_group(pctldev, grpname, pins, npins,
+> pinmux);
 > --
-> 2.43.0
+> 2.54.0 (Apple Git-157)
 
-Reviewed-by: Wei Fang <wei.fang@nxp.com>
+Improve property checks. No functional changes.
+Looks good to me.
 
+Acked-by: Hal Feng <hal.feng@starfivetech.com>
 
+Best regards,
+Hal
