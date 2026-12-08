@@ -1,62 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744947;
-	b=KMxMbHOTg6MIzKafz1C2P8DerFRQtSR7dCCFit3hEFe75DIHvyI07kGV3VY3c7bnJJLO
-	 DHP+PRd4yMeIkD1FlPpFT0aeO3ELIeW6j42GUw0sJ9Vb5qggncnNixGXOBoVRnSAZV6Di
-	 21NOyuexrHv28Ps5F4lWj8+MoO8hNd8uGZOtjVFnAmx7vOPuUoXLaERQMV1Adj1wQurni
-	 nnzwBTGieB9Je3drtAONBqrOKFm0iKLoMnGRwLix2eVKQIMs/7fenPiGy16VBpBdoMEGf
-	 ZfDDf4GKR//mX0KM3kxToNlYkEu7mJhywrsYDYGDTdCipjPuISzcKyXbg7/OcpWrhBA==
+	t=1796745166;
+	b=hJTbXWF8hb2n3gBVSjmJFQHvPWM18g6FCvT4t/36Be2wjNnKh75VcXwVI5IcebWl559R
+	 Dq77CeIG6W+AsW8g42JNYqxcerxjW9bc5OJk5C8RVr7yeXtA5RO7djIKKRqVG6MuogQXY
+	 JVLYsoUZBQg8jfz7/QfTicXfdVuaKoj4tnx0TNSlZrnAF51WNZ6EgAPQImicURGrvyINo
+	 XhgAmMTwOcXzHWfW1ZIZCLIzMsvZsEfYZPx2rCkaKJTavjsjHegJaCjc3voj3rCzzeeWD
+	 V7/Q3lpcten+vBoQg5K5ucLfibMYwU8tlK/sHJcN4R0voPpRpQg62hF+g736ZiW3c/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744947;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CUVPzlx8ANeGahr8r5uk4IIVhlhD35ZTpOkk0+k3bn8=;
-	b=dlb/2V+foPNiLESlpzpef5X0bT5Nt0m+jKs2X2eJ9RDythynGSyrS0+S73YDemi9y7pN
-	 QyKWEOg4ITqem9plZW7TfuIUgbaWwHU0GXvIHFE0pg6V0nJBSO8pyTYNn5P74jhvNnxqV
-	 ewmpnTRDFcVZEd9t9wvLrUttsbOIayBkWCHM+G/PsZr+MeRjH1B7az0ktbCWGK+bEQxFi
-	 4Cqrh0cpS750kfv6Cv468QsM+Nixp/PhD0Zfnku3kV/R29qvszoSEMPbQU9bNWoFSHedM
-	 zWU+EOdDzELJiSw6+1SaV2k7WNnUa8JDZwGhojdgO5shaMbdA/4osT7+fCsSYxRdJ9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745166;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=Emr5RcAbvzzpzvq2ODvEIta/XdvlQibZkDU1Q94ScFQ=;
+	b=vR6Mf7aOPLhDEf3KMcOfHDgcesgp2h5Ott/CmdlzwWTw6HWHtbyfPeWG0VNAguUVrd46
+	 IryLKBHofpVGSOBP6QVMmfxC/h18QH7mSqR/eEOjpfWbhmOsb/v69MUlhwqhpXcAWCCvC
+	 MRcm45r00iYlWV4zkjOCoV+iILGNAGmSxzjmLlzyDR4PLwix0O40qXdQ8JLsW4aBppvnf
+	 Z1yNVODD5p6TWFWXCjnLI0GBXLu4a9bUVXywGWCdQxcv7w1hlKN1Im0uWZyn98Z8qg0hU
+	 5Tp8hDcKwVaTkIRMBXDg8rJYaCrBNoJCpgcDuH0qCac0eUF9Z91DVN+qBW0NqIeZOUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksiat8Z3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NCX7YBGj;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC4F606A31D;
-	Tue,  8 Dec 2026 15:49:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18699606A32D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 15:52:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18699606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksiat8Z3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EEF71F0092B;
-	Tue,  8 Dec 2026 15:49:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744946;
-	bh=CUVPzlx8ANeGahr8r5uk4IIVhlhD35ZTpOkk0+k3bn8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ksiat8Z3ChZRaTop93ZLjKBIpd+OEhmYhGks4MkTIwL6HH3l7SbAx/KpCJRYe8vMg
-	 Bq0NuM3IBjezKeraZG5EQyuRBhzF7Abbeyon7/VxWrNT/X/jnFmwBF96DzJMOT5G6m
-	 Jh+eGnabk+dk/5aoR+CtldFaL+pE0LFeQkzEA1lAq3GVukZA2vyXUKO77dEl9d80kn
-	 fFkIaiGNrWMjVPRkVEsWe8xqFI8HTfMiUlwMObmk40XjpBFPz5rOnmVh0pEZQ8Sbof
-	 I4XEzN82OggkQs/ttBXVEPOdl9hQK57FxmNaYtd6kb0za1h7umlKT/g86GPUNRjTEg
-	 7sQvYBRjgGhiQ==
-Date: Tue, 8 Dec 2026 09:49:05 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>,
-	devicetree@vger.kernel.org,
-	Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
-	linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH v2 1/8] dt-bindings: remoteproc: qcom,nord-pas: Add
- ADSP1/2 compatibles
-Message-ID: <179674494463.407747.11395939042170519685.robh@kernel.org>
-References: <20261201070137.360878-1-shengchao.guo@oss.qualcomm.com>
- <20261201070137.360878-2-shengchao.guo@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NCX7YBGj
+Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
+	by cmsmtp with ESMTPS
+	id ab1nxKHKDX1kwaxUjxpZU4; Tue, 08 Dec 2026 15:52:45 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id axUixqi7Fl0cZaxUix0hGn; Tue, 08 Dec 2026 15:52:45 +0000
+X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b1827cd
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=pOf9DWLzLWCF3OWzunwA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=Emr5RcAbvzzpzvq2ODvEIta/XdvlQibZkDU1Q94ScFQ=; b=NCX7YBGj/vIk
+	lAqgB0THMIsHCqd0z94RANuCdgveOvrbMhKJsbO/L4dua3wc/KM7PAt2/tpqYSi79LCuSSQme8du4
+	fEXUhfA9FZ5AGt/hUhqQp1P+LNp03NEUJ7XqEoKZZiSBmmQh85DmlbZvfymMRvzIGeSf2VaKEpxjd
+	l7RZjpMahnA+ZpDg7gFwkECyYaX2d7otHDmb7d2WCybcN7iZOb+sypdYGb6COrRJjvzDAiE0FpLjb
+	nu1GdAuvTz4Xjf/aXP/Z0pJ2NtBz1ks39Id4V3VDHwA9a/mEycN9EmXbzmrnnv4voVXA/b28oh2r0
+	sFDzP9+EG080ywlyTflI9g==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:55138)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xaxUi-000000007pQ-1JW7;
+	Tue, 08 Dec 2026 21:22:44 +0530
+Message-ID: <f01f8166-00d5-4fe7-b89d-902a0fddc680@roeck-us.net>
+Date: Tue, 8 Dec 2026 07:52:43 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,28 +75,94 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201070137.360878-2-shengchao.guo@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] watchdog: starfive: Add jhb100 support
+To: sashiko-reviews@lists.linux.dev, Henry Qin <henry.qin@starfivetech.com>
+Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+References: <20261204135336.632-1-henry.qin@starfivetech.com>
+ <20261204135336.632-4-henry.qin@starfivetech.com>
+ <sashiko-outbox-249987@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-249987@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xaxUi-000000007pQ-1JW7
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:55138
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 134
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfJwhfSFrmd1P9yv9FvtUZFvUwY5h/fK6/M2/E8m8zYh1hWw+r+KrOvzBAQkX7IzZfEteIGAJ50uDb5q0wJlDZCUbif5n0JYyUWieDeH+zkZ6Aj1Ok8Lg
+ BG+q8mMUB2KP8odHbg3wtmmgxROX5TrmTZQ6Pg1RKSbUmG9zxf6bfiWfy/jyRTg1FrmHoV6qdbGLgP16BntyX1whMl+tp9fc4UQN5haOQm6hespfvkUYRc99
 
+On 12/4/26 06:35, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] watchdog: starfive: starfive_wdt_start() discards wdt->reload
+>    on JHB100 resume
+> - [Low] watchdog: starfive: starfive_wdt_int_clr() writes RESTART before
+>    LOAD
+> --
 
-On Tue, 01 Dec 2026 15:01:30 +0800, Shawn Guo wrote:
-> Nord's HPASS audio subsystem has three QDSP6 instances, ADSP0/1/2, each
-> with its own independent QDSP6SS block and its own Peripheral
-> Authentication Service image. Add the compatible strings for the two
-> that are not yet described.
-> 
-> The instances are not interchangeable: the shared HPASS resources
-> (CRM_COMMON clock/reset and the AG_NOC bridge) are owned by ADSP0, which
-> initializes them before ADSP1/ADSP2 can boot. That asymmetry is inherent
-> to each instance rather than to the board, so it is expressed by the
-> compatible alone and needs no additional property.
-> 
-> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-> ---
->  .../devicetree/bindings/remoteproc/qcom,nord-pas.yaml         | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
+Those look like valid concerns to me. Please take a look.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Thanks,
+Guenter
 
