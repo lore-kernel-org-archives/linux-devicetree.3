@@ -1,57 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688743;
-	b=BWbOZMUrrdxuP7gS+Xdl+95K50VCcG4mbf1zXqRrkycbuCCyr7CWaqkp3HOss7Cm9QUv
-	 i241vCDYsNyBImV2g98gWbE/+yH8GA+oDLHkp5AgphacDcXhtNWwlo1aSiml5LYTY8pXq
-	 XtecwyStqENVRG00RwvUarUjwU9u+zwYO3P6g4FrcMpYdvehvqO1P//zqgDQcz5ApZpz4
-	 VUItVWHcwU4MYtXiY/ClAbeJRcanXHO6NQTu1teMWmwY4zxUxfgBd3hoB17HmMw102zci
-	 xci4oLWzrsd5S3AkNFsPURz1+g2eK+oC/EJQNfNxMDGr1hSA0CLZFJJ9yax9YwMGCdA==
+	t=1796689410;
+	b=wbYW+1KNGxki7hv0sagJ4QBgSklsvTVxOMt4qxsINhyeL7HuAoVBrZgfb6vGy4MIXfMc
+	 ZTmHspXxpFQ1QIykaDSq8g3IFpaEyvf4opQZXWTRCpfOyj3KsIyKxiG/3wmlzh63KMhGC
+	 zRrE65dy9DJwtYK3cQFM04o7ehOi8iel0gnZVY/LcD9itwgLI2oDwBk69LgRaIXNSyNID
+	 SxZTJwDraEhSWce0xC/MgOuFjuN8JVo39qSosMB9l0jjXAM4PFNuC2gW3pKWjSr68QIlE
+	 Jem5hn0nKkmkLI91DCouuCWfaUyQpmBHVe+wLCqwiIzV6xX4NEmBPv0hQQ5sJW7soNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688743;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7uA+MLIQTghmFqLO63Yn1P0O2EMjaklfHGByPMjDB3Q=;
-	b=jYncmXCPZf97P/PblZWjhrcFIGn9JMhaktfUXhPY8JjC5uNBHJoguVDadcQzffHoHRo3
-	 QT068xeC9mJ6CCGyhxFzdNnP4vCai6aMlcDnYIE/jqt7SMcRU4tTwVR9BDkDjKm56ufxx
-	 0AwFhhPmI1drQJq4DGrn4aUxPaZpRfTh/R0YcX2hBlxWOkT+DTsfOodZy9wjY7MueD459
-	 xllOfXLWjXff0SCgcrtvf922SzBvs+/MSMo/HLC4sXTXG1M89hf64TE7LHixX6JVBReWr
-	 lAE07VyhtVBaW+XS7ATTp2gV6FqoUhQqmbre72pZKDTBOcZKyFxdt+AUpH53zrFJ0AQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689410;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=ydVveT/QE5E15AuZHenYtPeL7ppfl5GILLUHUmxM4gA=;
+	b=CF9tpnJRevYHgJi3OT+TX+knMzfuq6cekSk3LioDccWkk0OZgL4k+6/pIrMPLx2Am5Iz
+	 6lFvnKPzNlRNey+KpwjTfHwjMxFkDLSVThcbRh2XZOWPSSrHtPTWvft6tQ5i4ZeWnUcBt
+	 8jg+FgFEzywqlUS51vQ4wQ8wf3S5iOoqV/yDZJZ8J4SVZBrakq+KClPEo9ncVJ20jpDeQ
+	 mfkVsxvtUShsqxtdg342B7/iR88OvZVUMVJiLHzEfVDVpAKCJrNynATV0VeJzU15DcEMT
+	 BGhoLKy+NmCj9Y5xAx6UNoQ7JdmLmQO93UpkRK4QxfD4LycjPjpDH+n6WC7+lWV2bSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vxp+K0v1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=telaak.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8C2606A682;
-	Tue,  8 Dec 2026 00:12:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vxp+K0v1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9339D1F0092B;
-	Tue,  8 Dec 2026 00:12:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796688742;
-	bh=7uA+MLIQTghmFqLO63Yn1P0O2EMjaklfHGByPMjDB3Q=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=Vxp+K0v1/ZxLxCGZdOP76lsQHxag6li+NtwxTT98Fn7OP0InKjZhBpdUO9fJHpHue
-	 IJ5jLbK9WJbwBAT+mEHHYstRI6g4OJHPMQcRx3oosCxzFGoEXULAS8yv71RXhJYRJA
-	 P/IThcjV/fkm2bi52qw2bMr2YOV98wBWQxeTC7oSV3PvuMvHy3qwR4AubnitRFmysL
-	 YcBTkHSG5fUgs7kacRNFNTnn2rAAo8Liq1FwucgwTguM6kG4bpy7Wn085omb4L2zUp
-	 h8odj/WbT1F5FHweRkHEje921NPzkneAfvCOyshg0TIh1hvShfQn9WABrpRZo86sQL
-	 +B8B7lraIT3Jw==
-Date: Mon, 7 Dec 2026 18:12:21 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Alex Elder <elder@riscstar.com>
-Cc: bhelgaas@google.com, krzk+dt@kernel.org, conor+dt@kernel.org,
-	daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Andrea della Porta <andrea.porta@suse.com>,
-	Rob Herring <robh@kernel.org>,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>
-Subject: Re: [PATCH v4 2/2] PCI: of: introduce
- of_pci_update_endpoint_node_ranges()
-Message-ID: <20261208001221.GA1519947@bhelgaas>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00424606A32F
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 00:23:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00424606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94958650b09so312136885a.1
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 16:23:29 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796689409; x=1797294209;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ydVveT/QE5E15AuZHenYtPeL7ppfl5GILLUHUmxM4gA=;
+        b=C8sNwASZWlJqMN3k9ypbrntKXn7G6JpGaVQGYPpZZTpXtMPn6uo3l7VX/Xqoftzj5t
+         IBCGdtxJMR8N7BDs24yulwoKbnr8S/S/qJzZl3fYF7OFIC/WXvBrt7kmxTrVIp5p55dd
+         sZ3pTVlTc8iaa7R5YIz5xWg0iCo3DFIoli7wsUpOQUVrwjH3LTuq+pC7kChvnqISC57h
+         tnDstua9/Pw1f5HtymDmaw3Etgvkfgzalug22mDdpbV9UPsOkHMRyLWV+/3UC68Bp7eD
+         EqRlDVsS2PIyT2MXax3mZS7mUkp7a6hhtWRmlYUf2bMNS0Qhx5/61SVljea3Y7KNhARr
+         +KVg==
+X-Forwarded-Encrypted: i=1; AL+hErHHDkvwnqtn5pVEx9dTypDihaBzDqf+GSv76hbBsGjCDcoUDS73fdaFJcdTIVvdzxGYEy0vEUUVSd9F@vger.kernel.org
+X-Gm-Message-State: APuU4Z/xaTyvaPt3SO7LBPMnvBGfPxbmAQz6McIzZqolCMB1RRfIlSrm
+	LkGMUjqBdHzutoyEzbukSoZDWaYkP4L6mDamkbfCll9QHZRJr/Yb/k47
+X-Gm-Gg: AZFdTZcSU552LANb0qdNGEmVAHmGpN3g9sMJ0beiHRu/kuF/t5QB8XFsBiPIz6V4m0R
+	vdYEESvVkmAei7oW2qvqBHkPYWLpOAFiMLoZsQTZuvIlOzOLHVorpBedZi1n7n5ZrqdfmCGrMb+
+	H8PYWAzJlSWLx9azS2NuE1NE00ac0aU5RBFnM1DXfEfnENlvAcmjiS7fyDAAfqOzok0NK3qzKNy
+	liAv5bYeJq4mR6o2bFUWkrRQ2zAYdMT7O2Ua8bu/EcoOLNT0aHh4IgFF67FgvVfLAL5ZqjfYtqD
+	OEvtfZXdKjCRT0BqYkZg4IIycKtjXBENIAehmuD0QDCBrV9t5RNOtRXJNnipboGyJx2z6WXq8a5
+	SnS8253SlWEk4IxM9a3B4LMEuhtt47yUSlqI73nyLqEw1S7KKc1BEX5p8M5lbnuLnlUUyc1d+15
+	lj+L5UuD7SwrcHjPs25RD5iJQWeOucMDkJPTmN7+Ewfy+itvVJAcYxsyehnJ1r903GErOxGUQvd
+	ynzO8SccLiB9VJXR+AeVGU6B0WjOiJvffW0MqSVr4cFCNYMkXzCBpLvy8LIsUxLv9/ElXUBV9d1
+	6Goxl9xrvtU19clnzrA1Y+ck9Fb+C+EH7W2HYNaPqTo/6Zm2paYAuT0vr0eqrjkjlctsILGDrhB
+	5A1dAczNDuZYaM9jk0ckbZ3UCZUBOw3Iw5PVtPntIQ6lgFxG6tBwE9v1rp3DA8FIPWW5STYadqj
+	DB6UC5n72oCSdIVQBKvbPbIUk=
+X-Received: by 2002:a05:620a:4606:b0:949:a254:706a with SMTP id af79cd13be357-94a827d7337mr2046744685a.14.1796689408709;
+        Mon, 07 Dec 2026 16:23:28 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4b93efsm1046287685a.20.2026.12.07.16.23.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 16:23:28 -0800 (PST)
+From: Joseph Telaak <joseph@telaak.dev>
+Subject: [PATCH iwl-next v3 0/4] e1000: phylink for the Intel CE4100 GbE
+Date: Mon, 07 Dec 2026 19:23:19 -0500
+Message-Id: <20261207-e1000-phylink-v3-0-c9976c2047b7@telaak.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,261 +78,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <465a7126-ecd8-4bf7-ac8e-acdc068176aa@riscstar.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/12NQQ6CMBBFr0K6tmamhKa48h7GRSlTqRAgFCuEc
+ HehbpTlz8x7b2GeBkeeXZKFDRScd127jfSUMFPp9kHcldtmAoRERMkJAYD31dy4tuZ5mRljclV
+ om7ON6Qeyboq+G3Pvhrc0jez+vfhX8SQz7rr9t3J+7IY5pgNGIlYE4KESkAMXSNKiUSg1XEdqt
+ K7PJYUoD+IXT4+42HDQyirIMEtl+oev6/oBvR2TFAYBAAA=
+X-Change-ID: 20261116-e1000-phylink-9d5ccc98baf9
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.16.0
 
-[+cc Ilpo, resource assignment expert; thread at
-https://lore.kernel.org/all/20261105212412.591931-1-elder@riscstar.com]
+The GbE of the Intel CE4100 family (PCI 8086:2e6e) has an RGMII
+interface, which can also run as RMII, and its own MDIO controller.
+e1000 only handles a PHY it drives itself, so a MAC wired straight to a
+switch port fails to probe, and a PHY on the bus never gets its own
+driver.
 
-On Mon, Dec 07, 2026 at 02:56:51PM -0600, Alex Elder wrote:
-> On 12/5/26 5:34 PM, Bjorn Helgaas wrote:
-> > On Thu, Nov 05, 2026 at 03:24:12PM -0600, Alex Elder wrote:
-> > > Commit 407d1a51921e9 ("PCI: Create device tree node for bridge")
-> > > introduced the PCI_DYNAMIC_OF_NODES Kconfig option, which creates
-> > > a devicetree node for a PCI bridge as part of pci_bus_add_device().
-> > > Its successor commit ae9813db1dc5a ("PCI: Add quirks to generate
-> > > device tree node for Xilinx Alveo U50") shows how to use a PCI final
-> > > fixup quirk to also create a devicetree node for a non-bridge PCI
-> > > device.  In both cases, of_pci_make_dev_node() uses an OF changeset
-> > > to dynamically create a node populated with appropriate properties
-> > > and apply it to the live devicetree.
-> > > 
-> > > The dynamic devicetree node for a PCI device will include a "ranges"
-> > > property, and a new type of 3-cell address is introduced for use
-> > > within an endpoint.  The endpoint's ranges property will contain a
-> > > range entry for each of the endpoint's BARs.  The "child address"
-> > > portion of each range will use the BAR number in the "flags" (first)
-> > > cell in the address.  This allows addresses within the endpoint to
-> > > be expressed relative to whatever address gets assigned to each BAR.
-> > > 
-> > > Unfortunately, if a PCI endpoint device had a devicetree node set
-> > > up statically, its "ranges" property (if present) will be static,
-> > > and it cannot contain the addresses assigned to the endpoint's BARs
-> > > during enumeration.
-> > 
-> > It looks like this can update the DT "ranges" at the time of
-> > pci_bus_add_device(), but what about BARs assigned by
-> > pci_assign_unassigned_resources() and other later changes like ReBAR?
-> 
-> This is something maybe you can help me with.  I was quite a lot
-> for me just to track down why things weren't working for the
-> system we were using.  I don't really have knowledge about when
-> BARs have been assigned at different times than this, and if
-> they are, whether this issue would arise.  The code I wrote
-> makes this apply *only* to PCIe endpoints, and *only* if they
-> have a "pci-ep-bus" sub-node.
+This series lets the device tree describe the link. Patch 1 documents
+the node, patch 2 hands a fixed link to phylink, patch 3 registers the
+MAC's MDIO bus and attaches a PHY through phylink, and patch 4 disables
+EEE, which the MAC cannot do. Without these properties the link is
+handled as before; E1000 now selects PHYLINK.
 
-The pci_bus_address() in of_pci_build_prop_ranges() (previous patch)
-computes the bus address, i.e., the value in a BAR, from the CPU
-address in pdev->resource[n].  pci_update_resource() is where I would
-start looking -- if we change BAR values, I think that's where we
-eventually end up.
+Tested on two CE5300 boards, on a backport to 7.3: one with an RTL8211E
+(1G and 100M, MTU changes, ifdown/ifup, VLAN filter and offload changes,
+pause, autoneg restart, PHY LEDs offloaded to the netdev trigger), and
+one wired to a BCM53125 switch with a fixed link (1G through the switch,
+STP). v3 ran again on both with lockdep and CONFIG_DEBUG_ATOMIC_SLEEP,
+without warnings: the same tests (VLAN changes on the switch board
+only), MTU changes while the PHY was read over MDIO or renegotiated the
+link, and three suspend/resume cycles through pm_test (devices), after
+each of which the link came back. SIOCGMIIREG for register 32 now fails
+with -EINVAL. Wake-on-LAN can't be enabled on these boards, as the PCI
+function can't wake the system, so suspend with WoL and PCI error
+recovery were not tested.
 
-> What I do know is that for the particular hardware we are working
-> with, the code I implemented runs and causes address mapping to
-> work correctly.  Previously it would simply skip doing anything
-> dynamic if the devicetree node was already found to exist on the
-> PCI device in of_pci_make_dev_node().
-> 
-> This is exactly the function that otherwise creates and applies
-> the new devicetree node for the Xilinx Alveo PCI card, and I'm
-> pretty sure for the Microchip LAN966x device.  Testing by
-> Andrea della Porta shows it works for the Raspberry Pi RP1,
-> and Alexander Stein now reports that it creates a working
-> ranges property for an FPGA atttached to an imx8mp.
-> 
-> I have no knowledge of whether similar actions should be taken
-> after pci_assign_unassigned_resources() is called, or for ReBAR
-> (something I'm not familiar with).  I could work on that, but
-> I am currently not up to speed on when those things happen.  I
-> also don't think I have hardware where I could test the result.
-> 
-> > Can we also update the subject lines of both these patches to say
-> > something about the purpose and/or what the benefit is?
-> 
-> Yes.  When I first figured all this out, I gave a lot of detail
-> because I wasn't sure how much was critical to convey.  It now
-> reads as pretty wordy even to me.  So yes, I'll do a new iteration
-> and will try to simplify both the subject lines and the descriptions.
-> 
-> 					-Alex
-> 
-> > > This means that the "BAR number" based addressing scheme doesn't
-> > > work for PCI endpoints whose devicetree nodes are created statically.
-> > > 
-> > > To remedy this, modify of_pci_make_dev_node() to dynamically create
-> > > a "ranges" property even if the device already has a devicetree
-> > > node--just as is done when the endpoint has none.  A few conditions:
-> > >    - A PCI bridge node's ranges property is never updated
-> > >    - If a PCI endpoint node defines a ranges property with a
-> > >      non-empty value (i.e., it's not just "ranges;"), that
-> > >      ranges property is preserved
-> > > 
-> > > Otherwise a new ranges property is created using assigned addresses,
-> > > and it replaces (or adds) that property to the PCI endpoint node.
-> > > 
-> > > As a result, "BAR number" addresses work correctly even when the
-> > > endpoint's devicetree node is created statically.  This has been
-> > > verified by Andrea della Porta (with both static and dynamic ranges
-> > > properties) on the Raspberry Pi 5 RP1.
-> > > 
-> > > Tested-by: Andrea della Porta <andrea.porta@suse.com>
-> > > Signed-off-by: Alex Elder <elder@riscstar.com>
-> > > ---
-> > >   drivers/pci/of.c          | 97 +++++++++++++++++++++++++++++++++++----
-> > >   drivers/pci/of_property.c |  2 +-
-> > >   drivers/pci/pci.h         |  1 +
-> > >   3 files changed, 91 insertions(+), 9 deletions(-)
-> > > 
-> > > diff --git a/drivers/pci/of.c b/drivers/pci/of.c
-> > > index 5a040ed836744..fa9e9377c3eb9 100644
-> > > --- a/drivers/pci/of.c
-> > > +++ b/drivers/pci/of.c
-> > > @@ -17,6 +17,9 @@
-> > >   #include <linux/of_pci.h>
-> > >   #include <linux/platform_device.h>
-> > >   #include <linux/pm_wakeirq.h>
-> > > +
-> > > +#include <asm/byteorder.h>
-> > > +
-> > >   #include "pci.h"
-> > >   #ifdef CONFIG_PCI
-> > > @@ -742,20 +745,98 @@ void of_pci_remove_node(struct pci_dev *pdev)
-> > >   	of_node_put(np);
-> > >   }
-> > > +/* Returns true if the ranges property was added or updated successfully */
-> > > +static bool of_pci_update_endpoint_node_ranges(struct pci_dev *pdev)
-> > > +{
-> > > +	struct device_node *np = pci_device_to_OF_node(pdev);
-> > > +	struct property *prop;
-> > > +	u32 *value;
-> > > +	u32 size;
-> > > +
-> > > +	prop = kzalloc_obj(*prop);
-> > > +	if (!prop)
-> > > +		return false;
-> > > +
-> > > +	value = of_pci_build_prop_ranges(pdev, &size);
-> > > +	if (!value) {
-> > > +		kfree(prop);
-> > > +		return false;
-> > > +	}
-> > > +
-> > > +	prop->name = "ranges";
-> > > +	prop->length = size * sizeof(u32);
-> > > +	prop->value = value;
-> > > +
-> > > +	/* The property value needs to be in big-endian byte order */
-> > > +	while (size--)
-> > > +		cpu_to_be32s(value++);
-> > > +
-> > > +	/* of_update_property() consumes the allocated property */
-> > > +	of_update_property(np, prop);
-> > > +
-> > > +	return true;
-> > > +}
-> > > +
-> > > +/*
-> > > + * Create a devicetree node for a PCI device.  If the device is a bridge
-> > > + * and it already has a devicetree node, there's nothing further to do.
-> > > + * If it is a bridge without an existing devicetree node, one is created
-> > > + * dynamically.
-> > > + *
-> > > + * This function can also be called (via PCI quirk) for a PCI endpoint
-> > > + * (function) that implements a PCI endpoint bus.  As with a PCI bridge,
-> > > + * if the endpoint has no existing devicetree node, one is created
-> > > + * dynamically.  The node will include a ranges property that maps
-> > > + * BAR-relative addresses in the child to the PCI address ranges
-> > > + * assigned to the PCI endpoint BARs.
-> > > + *
-> > > + * If an endpoint already has a devicetree node, and it includes a
-> > > + * "pci-ep-bus" sub-node, its ranges property must still be dynamically
-> > > + * populated so that it can take into account the BAR ranges assigned
-> > > + * during PCI enumeration.
-> > > + */
-> > >   void of_pci_make_dev_node(struct pci_dev *pdev)
-> > >   {
-> > > -	struct device_node *ppnode, *np = NULL;
-> > > +	struct device_node *np = pci_device_to_OF_node(pdev);
-> > > +	struct device *dev = &pdev->dev;
-> > > +	struct device_node *ppnode;
-> > > +	struct of_changeset *cset;
-> > >   	const char *pci_type;
-> > > -	struct of_changeset *cset;
-> > >   	const char *name;
-> > >   	int ret;
-> > > -	/*
-> > > -	 * If there is already a device tree node linked to this device,
-> > > -	 * return immediately.
-> > > -	 */
-> > > -	if (pci_device_to_OF_node(pdev))
-> > > +	/* See if the PCI device already has a devicetree node */
-> > > +	if (np) {
-> > > +		struct device_node *child;
-> > > +		unsigned int rlen = 0;
-> > > +
-> > > +		/* Nothing further needed for a bridge */
-> > > +		if (pci_is_bridge(pdev))
-> > > +			return;
-> > > +
-> > > +		/*
-> > > +		 * A ranges property is only needed if the endpoint's
-> > > +		 * devicetree node includes a "pci-ep-bus" sub-node.
-> > > +		 */
-> > > +		child = of_get_child_by_name(np, "pci-ep-bus");
-> > > +		if (!child)
-> > > +			return;
-> > > +		of_node_put(child);
-> > > +
-> > > +		/* If the ranges property is non-empty, just keep it.*/
-> > > +		if (of_get_property(np, "ranges", &rlen) && rlen)
-> > > +			return;
-> > > +
-> > > +		/*
-> > > +		 * Otherwise create a ranges property, defining an entry for
-> > > +		 * each BAR, and map BAR offsets to the PCI bus address based
-> > > +		 * on the BAR's assigned range.
-> > > +		 */
-> > > +		if (!of_pci_update_endpoint_node_ranges(pdev))
-> > > +			dev_err(dev, "failed to update ranges property\n");
-> > > +
-> > >   		return;
-> > > +	}
-> > >   	/* Check if there is device tree node for parent device */
-> > >   	if (!pdev->bus->self)
-> > > @@ -794,7 +875,7 @@ void of_pci_make_dev_node(struct pci_dev *pdev)
-> > >   	np->data = cset;
-> > > -	ret = device_add_of_node(&pdev->dev, np);
-> > > +	ret = device_add_of_node(dev, np);
-> > >   	if (ret)
-> > >   		goto out_revert_cset;
-> > > diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
-> > > index b202f45b3660b..44e169f4fbf4d 100644
-> > > --- a/drivers/pci/of_property.c
-> > > +++ b/drivers/pci/of_property.c
-> > > @@ -122,7 +122,7 @@ static int of_pci_prop_bus_range(struct pci_dev *pdev,
-> > >    *
-> > >    * Caller is responsible for ensuring the returned pointer gets freed.
-> > >    */
-> > > -static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
-> > > +u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
-> > >   {
-> > >   	bool bridge_device = pci_is_bridge(pdev);
-> > >   	struct of_pci_range_entry *entries;
-> > > diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-> > > index e93f602b9ca48..af21a46cfdb3c 100644
-> > > --- a/drivers/pci/pci.h
-> > > +++ b/drivers/pci/pci.h
-> > > @@ -1324,6 +1324,7 @@ struct of_changeset;
-> > >   #ifdef CONFIG_PCI_DYNAMIC_OF_NODES
-> > >   void of_pci_make_dev_node(struct pci_dev *pdev);
-> > >   void of_pci_remove_node(struct pci_dev *pdev);
-> > > +u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count);
-> > >   int of_pci_add_properties(struct pci_dev *pdev, struct of_changeset *ocs,
-> > >   			  struct device_node *np);
-> > >   void of_pci_make_host_bridge_node(struct pci_host_bridge *bridge);
-> > > -- 
-> > > 2.53.0
-> > > 
-> 
+---
+Changes in v3:
+- 1/4: dropped "managed: false" (Krzysztof).
+- 2/4: suspend, resume and PCI error resume check netif_running() and
+  call phylink under one rtnl_lock() (Sashiko). phylink is stopped on
+  suspend whatever the WoL setting, so a PHY's state machine doesn't
+  poll MDIO in D3hot (Sashiko). phylink_up uses READ_ONCE() and
+  WRITE_ONCE() (Sashiko). A failed phylink setup no longer pulses the
+  PHY reset (Sashiko). open() leaves the carrier to phylink_start()
+  (Maxime).
+- 3/4: the MDIO accessors refuse register numbers above 31 (Sashiko). A
+  failed MDIO bus registration doesn't pulse the PHY reset either.
+  Resume initializes the PHY again before phylink resumes. An mdio node
+  without phylink is still refused: e1000's own PHY code scans and
+  resets the PHY, so the bus would have two owners.
+- Link to v2: https://patch.msgid.link/20261203-e1000-phylink-v2-0-0a8f80515363@telaak.dev
+
+Changes in v2:
+- 1/4: phy-handle and mdio no longer depend on each other, and phy-mode
+  also lists rmii, which the MAC has. The driver still refuses rmii with
+  a phy-handle or a fixed-link, and an mdio node without either. The
+  fixed-link example says the switch adds the RGMII delays (Andrew).
+- 2/4: dropped the bool in struct e1000_hw that duplicated the phylink
+  pointer (Maxime). phylink is destroyed after the PHY reset in remove()
+  and the probe error path. The phy-mode error no longer names phylink
+  (Maxime). Probe drops the carrier before registering the netdev.
+  e1000_down() clears TCTL_EN under phylink_lock, and a link-up during
+  a reset no longer enables TX again (Sashiko).
+- 3/4: the MDIO bus is registered for an mdio node with a fixed-link
+  too, and the phy-handle can point to any bus (Maxime, Andrew). An mdio
+  node with neither is refused, since e1000's own PHY code would drive
+  the bus too. phylink is set up before the bus.
+- Link to v1: https://patch.msgid.link/20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev
+
+---
+Joseph Telaak (4):
+      dt-bindings: net: add the Intel CE4100 GbE
+      e1000: use phylink for a CE4100 fixed link
+      e1000: attach a CE4100 PHY through phylink
+      e1000: disable EEE on a CE4100 PHY under phylink
+
+ .../devicetree/bindings/net/intel,ce4100-gbe.yaml  |  90 +++++
+ MAINTAINERS                                        |   1 +
+ drivers/net/ethernet/intel/Kconfig                 |   1 +
+ drivers/net/ethernet/intel/e1000/e1000.h           |  17 +
+ drivers/net/ethernet/intel/e1000/e1000_ethtool.c   |  36 ++
+ drivers/net/ethernet/intel/e1000/e1000_hw.c        | 141 +++++++-
+ drivers/net/ethernet/intel/e1000/e1000_hw.h        |   6 +
+ drivers/net/ethernet/intel/e1000/e1000_main.c      | 369 ++++++++++++++++++++-
+ 8 files changed, 641 insertions(+), 20 deletions(-)
+---
+base-commit: 2c78a44e7cc8b2a45634d0979d8472d55fc8dc3f
+change-id: 20261116-e1000-phylink-9d5ccc98baf9
+
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
+
