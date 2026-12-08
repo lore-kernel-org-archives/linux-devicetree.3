@@ -1,63 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756915;
-	b=GLTfpNoTZqomUv6Ta6DGHbZB1a44hSupTZnOZDQmBh+b/5eHWobNHC7s0gOxFF829nM5
-	 ITIepEksLZswVYAuCsfkq0lArfc9x4H8cFY0uShGYtdSJf+W7Vm59zrEQ/6x7KU7gdjXs
-	 lJ5mL3s+xo1555uf1bySUNdG78S917QgDCbLJH5+7UIvjz49LPO/my1DphuTQo0bAnnZ6
-	 xDJ5tmyz8+5aZhaXyBacCiioggtKowkDFJgZ1Lap49xI8uVanqonAAQsuufKVojhZ7rjl
-	 O8do3KoBn76FjQRuzpy4CDNFysYrswBnbwUS+cd/EjKBdhaeWW81dc6W+Efo4ZuxLdQ==
+	t=1796756963;
+	b=FDvA1HyNRjvHH2KL+dG1Yr3XXpPQohcbdrAVZliNPTYT9sLz1Xs6qbJMb9ElK8th7Kax
+	 CTa3SzbFhjgXtjH5NPpwruHMigRKS2I7z7BfmcxHBxu9BdtYv7DylUyZtpxyjdgcOirbr
+	 FjjXQSwxyImV1iqnWy+CtEdH8BYUc50LQaFk5iLli3zwGCf+WYI3mNbiUayGWOvBG+5GW
+	 3Wx9oAqNRJ0SX/b1dcAcuRewPe7ZaZxYxYe9+K1ApG1EaqR67MT+yZGP+O7UsPOJCDHAd
+	 G/dD8pdDLD9C9orphhv4hojqzg8KqnCdFPhuI4Oh9BLVzdubs0kdG3EMl52fAt0oNDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756963;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zgnTL28eiiRN9or/2g56Qg+ctk9D4+zbzxKCryl8Sks=;
-	b=s0L+OofZ4imZahstAucUnzS5BQYwRRPBnY211eRQ18bTvCsczHHOtVFCTbRmg8xDVK/o
-	 MNdFVBLDdndmoyIfFdHiEat1Lb3/l0A/kCnP3KXzZ26m0SSNSvcMWCYbHP/axudv/aGYx
-	 wDHbxjM7lCh9GkzXXJE++TzKaih2T+Ax4HPXkHMfg8k0c5trQBqEGRo2lMln415fuMZzO
-	 8Z96zQl3MR4eqvA3625CwzmnL7JmjcAy9XbmCyMu7dw7xqRLbOLiwvXC3c9yIF4C++HhP
-	 mejDC5yRubQ3qUnyl/uXKI+J1BO2Nxg7wltCrg290JDnw6uADGRfWiea1jO3WcTgEAA==
+	bh=UapNcUejj1hvWQArHQE138kOI5EnLqIiQiL37Biz8DE=;
+	b=1ApBMO/+VR2ExAfIuN9SHpP6RTmBqyC0qrugbnehiSLgAmoIoxqWa62ZHdk7V7azOiVH
+	 yDigLZ8Cxu5887Dnj95uFa8GeJcuYyq99V7H18YLDUv+EK7JsNAnQ6aoV50jKCdwvlSy/
+	 bm4ML9CscIk9ayVJPpMX0hbSzDFHEQTg6QXLiZCzo4cfSKtYDl88YaNgoMGaDyKon16Rd
+	 ezrb9wHyDusgSI674R/B4CdeDQR3NHNMYGZZnWjxUNduddN1U7pJBaTQywhtyCyFpidTa
+	 iVrBDbRdT3lr2Bbb2Sj0UCKZIMAJWEI45stJsZ1D4TIO2BxPuWv0/3XQVSlVwcqwtvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4benA5a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+N0OC5c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E480B60A260D;
-	Tue,  8 Dec 2026 19:08:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BD5606A336;
+	Tue,  8 Dec 2026 19:09:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4benA5a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 405121F00A07;
-	Tue,  8 Dec 2026 19:08:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+N0OC5c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D77B41F00936;
+	Tue,  8 Dec 2026 19:09:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756914;
-	bh=zgnTL28eiiRN9or/2g56Qg+ctk9D4+zbzxKCryl8Sks=;
+	s=k20260515; t=1796756963;
+	bh=UapNcUejj1hvWQArHQE138kOI5EnLqIiQiL37Biz8DE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=f4benA5aXJsMg/mDm56mShb8atN7dlcaThsA9MaGd8aVm765+bozWeMjSjUWd0ZEi
-	 oaAhABd4YXBQtTr7eFfICCgAJR3Wm7ehmZdAL40l8y4XdPnn2h8HjUvZJ1hwzbfq72
-	 6MKl/FYSR4bd1VWBQ4b+LlORLYwaQMvf4qwS9e1Gw/5DZp+TJRelPm+tmTF8OAGtI8
-	 PCoLMMkZOKGz8yV3LWchEAtpB6mYEMlRUzFF+/wSWn4GlBg1kUNGM5YTpsMpy/jo5h
-	 cG105IbQyXZH+6yghLGxA+NG6Qu+OALKUw+ViHUtxX0xZaeswQuoXGy0rk+sM7d5LX
-	 gtFJjKqN5mydQ==
-Date: Tue, 8 Dec 2026 13:08:32 -0600
+	b=O+N0OC5cx0nMx4iCV/pBVEkAIh1XSQ49l7Rp7KyYUKR8Hlg6uvFiVC/Ze08HuQxcz
+	 1RDdGd7wjbuRpiToTFg/MAtPXSy31UaR+S3wVa7FBLBcc4A9REDN1/AWj6ws/aAkdC
+	 kjxX/5SDRuubQShMazjhyuznugkNARENv8mUhJA5MbW+3eZILbsB8b+BSPExjXGIf9
+	 0ow8qdfn8/tFy8m/Dq3s+dlO+TfM+/C21E2Phmqc29EFIslCLX+dt6CFZg4E421qwZ
+	 4dHX70VO5gYr4j21qZlHNw6xQRjEEEJ/+E+QG3zVbZW7C9SbCetA/wxqB3FFKXoyE0
+	 31M1dvEwZ5j8w==
+Date: Tue, 8 Dec 2026 13:09:21 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Sam Ravnborg <sam@ravnborg.org>,
+To: Romain TISSERAND <romain.tisserand@gmail.com>
+Cc: Maxime Ripard <mripard@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
 	Jessica Zhang <jesszhan0024@gmail.com>,
-	David Airlie <airlied@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Thierry Reding <thierry.reding@gmail.com>,
 	Conor Dooley <conor+dt@kernel.org>,
+	Icenowy Zheng <zhengxingda@iscas.ac.cn>,
+	linux-kernel@vger.kernel.org,
 	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+	sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org, Thomas Zimmermann <tzimmermann@suse.de>,
+	Pierre-Hugues Husson <phh@phh.me>,
 	Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH] dt-bindings: display: Split out simple dual-link DSI
- panels
-Message-ID: <179675691019.1900351.10573760467011832256.robh@kernel.org>
-References: <20261202193541.499280-1-robh@kernel.org>
+Subject: Re: [PATCH 1/3] dt-bindings: vendor-prefixes: Add Shenzhen GPD
+ Technology
+Message-ID: <179675696080.1904195.7758553535832726994.robh@kernel.org>
+References: <20261202211233.3024959-1-romain.tisserand@gmail.com>
+ <20261202211233.3024959-2-romain.tisserand@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,21 +70,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202193541.499280-1-robh@kernel.org>
+In-Reply-To: <20261202211233.3024959-2-romain.tisserand@gmail.com>
 
 
-On Wed, 02 Dec 2026 13:35:32 -0600, Rob Herring (Arm) wrote:
-> The Kingdisplay KD097D04 uses two DSI links on RK3399 Scarlet. Move it
-> to a simple dual-link DSI panel binding that supports 2 graph input
-> ports.
+On Wed, 02 Dec 2026 22:12:31 +0100, Romain TISSERAND wrote:
+> GPD (Shenzhen GPD Technology Co., Ltd.) makes handheld game consoles and
+> small laptops, such as the RK3288-based GPD XD.
 > 
-> Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
+> Signed-off-by: Romain TISSERAND <romain.tisserand@gmail.com>
 > ---
->  .../display/panel/panel-simple-dsi-dual.yaml  | 72 +++++++++++++++++++
->  .../display/panel/panel-simple-dsi.yaml       |  2 -
->  2 files changed, 72 insertions(+), 2 deletions(-)
->  create mode 100644 Documentation/devicetree/bindings/display/panel/panel-simple-dsi-dual.yaml
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
 
-Applied, thanks!
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
