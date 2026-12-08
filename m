@@ -1,98 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736638;
-	b=s4PZpVwNBJ+5KVgOhIxe6L7OVhI6Go9RJG7GPu9AXdqzbFCeK/s2AVgxs1w9A7nSupBa
-	 QnlYplieVh4iyp51pUz59JAKkxwtoqOKriiRE2vNaFyIAQoQsy89FCY1ZtsHcB0JJELGw
-	 MFkyG797zNQg9ueOeYkYFlJ4s+GDMpiGDO53VkR7HMpVoIgedWK5HNXqICZ2aBvXqmj2/
-	 ahiAGpgrSU63FkSGEoHbiRY3St8w6vGFfqAuE06r4YieJF+WaEkdvh3RCKed5eXzV/XLy
-	 rhX8e9unpjFt/4/G5l5twqXbs+K2ODo4hoef74ErIWqXH6MtNkb0E+F6AbMCJmesybQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736638;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UZ5x2jklMxCqpowp8cUMo+e5y+5QrNdwu111aPXE3ho=;
-	b=z2h5/kDwlhcK0sEYJtx31lGdWF96mdexmUF2BlWWcDiFkXS3m1oi64Ch364pKwry1Ew4
-	 GwamVETPaHAuwVEArbMb9SIpwOQoAlLm7JlTN7Vxsud8afemKobvMxApk843L1DHc3tbd
-	 vE3CS2Eck5LYsUpIP72glHuYgG7pVYxCLBvTFqKgYdUbHQ3BSM8Zm/c/LV3x/kac/Fjcl
-	 I+e73f398Kmo4lGCf4qu/evLY8/w0rZqjlGCAgJGd/ZbRaQ5nd4XrEp1ILd2JRKCl1FoE
-	 o1Ns1kw8ljhnH60NuzoTrtGv/q+AHjvYp666zDpzIuMuqZJBd9i4jOHFZq2/RHhswNA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pMlhylj2;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796736898;
+	b=bgbMFosm+7TUGqJqQvR9Q8yyFPt0NkuU0ds8NeUs0/yl3aB+icsxudlaXmoFSAjtsuCO
+	 fASFEmQNupkX17qOEdynP1pE+02d89UATC4G5V0AN5VLdC+tT/FWTnz9hMZXlSYkts4K0
+	 eM8JwiachgObEVxN9pj/82jTNVnaY2VhMiYQ1JsS31k+reGyhImJBwN1AaF1iVx3NxMB0
+	 txbF2PumVFWDQzZWLEmcPGSXqTsqlSUwhw/MD102avS7f+yqhtrAl9wFeLu85OsLwyJUv
+	 xmcSSYUMDcQ8ba3PYRRxFtiH0NzZlQc9ro4cJwHF1yLmeU5PmSpThjTS9NlNWtWVV6g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736898;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=Qn7ce+fCHPbIUzZVse+8UfgO83t1sQsKALCn60NxK2w=;
+	b=xtAVCSj9be59PdPbmcu0eWdQpgb8xnUu1g7FQEYff1/jPp8KFtYTZ7CGO6A4FOHSSxqV
+	 OocHUA66f+lnq4v9Ebx9hhJYpEyUNL13ydcoO+0i5AZzIdRUnA0qL+BGXBpZ6vetZO2oa
+	 TTLK/1ueKH94Cn36AzL2mcrIdZSXDxT905mOhfnR0EigMhSRovIkpIdc3cnGRmqPsCh0B
+	 tXFwnFLff/k4xCUD9Spf6znly09GWDd7PcDqkCuDEnbafq9pC7xN/FuprXkwqS1D7rLJo
+	 Y79d0L2HDkgchprArj01ZivNmHJBKEbtq/CmC7f7S/LA4HjJNVVw90YaeYoDLfyPezQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MxnubO3n;
+	arc=fail smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FCE606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 13:30:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9FCE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4284606A338;
+	Tue,  8 Dec 2026 13:34:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4284606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pMlhylj2
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso44008965e9.1
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 05:30:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796736636; x=1797341436; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UZ5x2jklMxCqpowp8cUMo+e5y+5QrNdwu111aPXE3ho=;
-        b=pMlhylj2HPIs4Iw76qg2FdX7gqcRR4z94DmRlxfgCXiCSGu1FOQLg8Yqy1/duB1Qpk
-         neFiEkzgZShG0/OzisXIytTTRZrdaUwVvIrUsNgESnrrk/Q8XJT+CrRDIXtm4XXK54Bx
-         CpRsiWoViWKHLNduh+6fUhh4wKmck+19CQbG+z0hrrGPXeHsfiVdvl0cIhbC2ZGZtEK7
-         b1r3Q8ut86PH2d6xqvg9l2uMDoLCRvgNpCnE6d74YOnFdJ5JYdakdgEIC0LnkCAs/j4t
-         r8cr/x4hbycCs9Jd6i/8TvGoQdywoaWVBnjL32SyQLfGywrXbXCm+M+8itHDNl5B+n3v
-         /G7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796736636; x=1797341436;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UZ5x2jklMxCqpowp8cUMo+e5y+5QrNdwu111aPXE3ho=;
-        b=chZ9cOq2LZPxBD5/wTb0e5ZYKnFloAcc4yyJrvb0u45qG7yhQ7XryOBsXev/tU8+m0
-         GFtRlczLuQn3Ja+iPcwTLItbHhl4K9fPqhY6Snn6EfnosTXvY3o7Ua5pnlthX9NqdUny
-         ctL8Q07d3V/nEwarX4fs7VOhGfeal7TrcRsnQjoYcgjEohFf2FQmzVCigL8ZlK3rGo0A
-         SZhex3mY9CXglUYYq6VJDNT5kagOeTeSfmE0XQoqFGOpIF8P4QxmP2jeRkjgwlWJJEI2
-         d8D2shSQjZfpvkSsXJPJ32XYKKX8pTUJDidCR0KtY3HlM4qBY+9FQVuyn4WYIhRI1cV6
-         qWZA==
-X-Forwarded-Encrypted: i=1; AL+hErEYgNAjd95FFtiwnjESqKj6uFwjfGYDRGTAC1eR7UBLddlQYyig7rvi5fNwLloFwG5cfjcBqFzg9FZx@vger.kernel.org
-X-Gm-Message-State: APuU4Z8aRiOci9zGCiAYySCDXt44geTMS2X0+iKECUzp6yDyI2I3w/K4
-	VgYKEsIaXErK/8ChA6PvrzJHIBrUmoWiDhFhjSei1uLJ4wHZ63kKCish
-X-Gm-Gg: AZFdTZcoQ/GzUE3OpcZuRXeoOkW3MTa2jz7dW7XvtQ0+XTPRZtSBqOha9aCQhDCyN1j
-	RC3XXyx3ILEb6TZBBZ9hHKdHzRp/9Rs46UN6StLWjqgyjsD2x5iGziYebDv6ehDmO53SWeTg2yL
-	p5glV3NxeH/WqDu+XqidC1KzcY00aZXP4bev3ejs8707R3bj31k8f5giia2cJpf9SWgsijLOgU6
-	y3CZzxaZ8uhGJLVVDw7xoMwP2X69CJF6X24WqmcaW+HJGgZ1V9+a/tqeqzxM3YChoovSlzBQccX
-	WII58jNi86p9prZr6SX0LS6c5PF6n45Fd+sxeiO+Gd2599MzLqro7BhZ5m483csX+CEdvJGuxp2
-	9b18U6F5jJmbqTyoVA8Ero1d1ZCskbDSr3sOoyVC+XZ2IQ9F2piiDh3YhVqVN+1RqCskQs91pWy
-	v7v6hejQossSIhPVMeIIIl6uiT6YXpY4F5aS3/acqbbhryEjT2iXXGQjiDl6KyFzkPj6VhWKd42
-	9iK0DTNfvAQE5QkJm3QoWXSOquqjEEGO53T1etLfHWEyRaeoyWWWQdosFudv6trPjNxqj3aK3R+
-	5zOmEpzjcgH6WKHrBhds51vHx8MzwAtzT7zcJ3raiJabxMzrgINgdqZCslfr05BjR/4wGHBd
-X-Received: by 2002:a05:600c:34cc:b0:4bc:8dd:dafc with SMTP id 5b1f17b1804b1-4bc08dddc4fmr36808795e9.25.1796736636206;
-        Tue, 08 Dec 2026 05:30:36 -0800 (PST)
-Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07bf5325sm48626485e9.1.2026.12.08.05.30.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:30:35 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Weihong Guan <weihong.guan@gmail.com>
-Cc: Angelo Compagnucci <angelo.compagnucci@gmail.com>,
-	Simon Glass <sjg@chromium.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 0/6] Add support for the Rockchip RV1106 and RV1103
-Date: Tue,  8 Dec 2026 14:30:33 +0100
-Message-ID: <20261208133033.2212023-1-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203145959.700574-1-weihong.guan@gmail.com>
-References: <20260729133609.3465563-1-sjg@chromium.org> <20261203145959.700574-1-weihong.guan@gmail.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MxnubO3n
+Received: from drehscheibe.grey.stw.pengutronix.de (drehscheibe.grey.stw.pengutronix.de [IPv6:2a0a:edc0:0:c01:1d::a2])
+	(Authenticated sender: relay-from-drehscheibe.grey.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 56A41205C6E;
+	Tue, 08 Dec 2026 14:34:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796736896;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Qn7ce+fCHPbIUzZVse+8UfgO83t1sQsKALCn60NxK2w=;
+	b=MxnubO3n/6H+f6vMSofGxywH7Dej7vJMrDIME/DoJvwIfl42CPp4Lbj2bu80uZMp1mH1XD
+	PB9dwj2pfUaxZqAhQb8f7TDgfXgp2WbvNckxwHZasYp6nOYfplQLQFBFVvID76CaSAm5D2
+	pazukfvfsF/JFOeGq+vQqyk56ftgH5Trme6vQEIgltrEY9fHGrI/aVH0YG8EtBRRs9HRJz
+	jpOBGVZnrneJ7++kITEcfWl71rLU7kxv83dJdlJFFTpV2SHNazG/VCGd1PeD/7fr/Jk0h2
+	YkqZZD64bK0ZqA8dbIDsETrch+yD71BHxwBiLCkN/mtgx+YdnI6jvuUkv1qpNQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796736896;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Qn7ce+fCHPbIUzZVse+8UfgO83t1sQsKALCn60NxK2w=;
+	b=CrmCs1WqkTniVbrYas1hBxyEt/oD/QqKZF+zLKUjG7IteeQbRHjBxnhU6oVpY2nz0hSnFr
+	JwcGIe6F0cjW5Dcvl0jEsfoxdag67LRFEOJxgWHN1jQ/5lT46zMh7O61WqYVp6rSqsb7n6
+	XmoOIu3nuDftyd3lYMBL45muu5P6+UgrnVP4203nnW+nV15TRMQtRvSJ0Y2Xe1TVTdOGHi
+	ji/M1HOfwamVqxaGLetkPEy1NwnKJBBj1mDH7wmP/YlSIVlSbEbsyJhlPODKMN1V88e+QH
+	v3NFRMp+XHiPuKNKC49l+Tasd3Jv9+QhWM5kMfEJq38yaJVEuSjI1Np+Whtyfw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-drehscheibe.grey.stw.pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796736896; a=rsa-sha256;
+	cv=none;
+	b=Qpg+wa3OvCTqUtUtNwJnDj9Vu8AfAoC57TPeEKVkPOM3+HodUGUdEZ10HnpzMcWi+N6kbW
+	LrG+Myw/SZW50RTCY67bgg7Z5qMF730zEya34QZ+rQ/ZE0sftzZyNvbKCaf8kspjDK93rn
+	3QklLqr7s81IKHPCNBRR1HcQJwYIiyUFeaCIZOeMSRAk13Gmcn3AQiKTbgQl7aKYq5SW5R
+	PqV4D50Ahrs3xdQjD88Umz2zQV1X4a1bNQgiXYdDbqCuJkHFGQXPFW2J9Tkg70modiSb/N
+	RAhkC1x44mJ/ns8qYieAMaFPyVHkqVtHTP1pCmH/kBPpBUzIhW+fTF1lLTN8iA==
+Received: from ptz.office.stw.pengutronix.de ([2a0a:edc0:0:900:1d::77] helo=[127.0.0.2])
+	by drehscheibe.grey.stw.pengutronix.de with esmtp (Exim 4.96)
+	(envelope-from <f.diener@pengutronix.de>)
+	id 1xavLM-003QPd-0r;
+	Tue, 08 Dec 2026 14:34:56 +0100
+From: Freimut Diener <f.diener@pengutronix.de>
+Date: Tue, 08 Dec 2026 14:34:40 +0100
+Subject: [PATCH v3 3/3] arm64: dts: freescale: imx93-11x11-frdm-common:
+ Describe USB2 VBUS supply
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,25 +89,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-imx93-frdm-fixes-v3-3-5e42fe477166@pengutronix.de>
+References: <20261208-imx93-frdm-fixes-v3-0-5e42fe477166@pengutronix.de>
+In-Reply-To: <20261208-imx93-frdm-fixes-v3-0-5e42fe477166@pengutronix.de>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>, 
+ Francesco Valla <francesco@valla.it>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ kernel@pengutronix.de, Freimut Diener <f.diener@pengutronix.de>
+X-Mailer: b4 0.15.2
 
-Hi Weihong,
+The FRDM-i.MX93 USB2 Type-A host port receives its 5 V VBUS supply
+through an SGM2526 load switch. The switch's enable input is tied to
+the always-on VDD_3V3 rail, keeping VBUS enabled whenever the board
+is powered.
 
-On Thu, Dec 3, 2026 at 14:59, Weihong Guan wrote:
-> If you don't have time for a v4, would you mind if I carried the
-> remaining patches on, keeping your authorship, with Jonas's review and
-> the timer addressed? Either way I'm happy to test and review.
+Describe the switch output as an always-on fixed regulator and
+reference it from the USB2 PHY's vbus-supply property.
 
-I'd be glad to see a v4, from you or from Simon.
+This provides the PHY with its actual VBUS supply instead of
+falling back to a dummy regulator, which else triggers a warning:
 
-I have a Luckfox Pico Mini B on my bench. It runs this series on 7.3,
-with U-Boot from Simon's U-Boot series, booting from the SPI NAND. I
-also use it as a Pico Mini A: with the SPI NAND erased, it boots from
-the microSD card.
+        usb_phy_generic usbphynop2: dummy supplies not allowed for exclusive requests (id=vbus)
 
-I can test your v4 on the Mini B, from the SPI NAND and from the
-microSD card, and give my Tested-by. I'll check the timer issue on my
-board too.
+Signed-off-by: Freimut Diener <f.diener@pengutronix.de>
+---
+ arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-The Pico Mini A only differs from the B by the SPI NAND. I have its
-binding and devicetree ready, and I'll send them on top of your v4.
+diff --git a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
+index b3dfe516b1d55..53bca5363f087 100644
+--- a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
+@@ -49,6 +49,14 @@ button-k3 {
+ 		};
+ 	};
+ 
++	reg_usb2_vbus: regulator-usb2-vbus {
++		compatible = "regulator-fixed";
++		regulator-name = "usb2-vbus";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		regulator-always-on;
++	};
++
+ 	reg_usdhc2_vmmc: regulator-usdhc2 {
+ 		compatible = "regulator-fixed";
+ 		off-on-delay-us = <12000>;
+@@ -387,6 +395,10 @@ &usbotg2 {
+ 	status = "okay";
+ };
+ 
++&usbphynop2 {
++	vbus-supply = <&reg_usb2_vbus>;
++};
++
+ &usdhc1 {
+ 	bus-width = <8>;
+ 	non-removable;
+
+-- 
+2.56.1
+
