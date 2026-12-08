@@ -1,112 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735149;
-	b=sI7xK0iezyIUx9BTyFojMMJMEdC/YN/AJ1TUJMpoU7ND8jLujlnjSRkxwTMCL6vbLoTA
-	 BBe+xyNnZK6jbDAcUYxaYbAkoweYUgZTLVCNzLIaIDtDFflxIUhSn4VyHy5+nonP38SMc
-	 ZKc03kwWxtNdt1RUZp557CcoWQbQlqjUtLcCbXrPb8cd6XaYYGDo4a48nbRbD6Y+qgrJL
-	 e+bhlzo2QU5p3HjCZMGM4/pOP469epKe4409uI8yupEkDHE5fiEE6yMKfbFCe9GU8/HF9
-	 jymM/lmDCeFFym29rlnqsZw7VoXQam2I8TxqCLkqCUJohYGwSBYkamA1Q+xNjNhK7aw==
+	t=1796735307;
+	b=DZBRmaAd08lOxI+LPJGV6XpgcM6tRpjsfcgdgd18KE5F9VzQuKnPTbQCw5NwfjhQl6Sa
+	 5a0rFCWI28aJu9nEELwsGocP+Yy4KK9D9PQQKoqjavWo8bf3n3nFZx8OhF9zmiwWdPfEK
+	 JUaZUhxUXgXjIT23qmCVc8RAiWke745JGU1EUAq/ErjRXV7eat1KDElWkWFlJV2RU/eMY
+	 H6M6ks5jae4Wp5Nkn2CsleGNPc933GKTSLLMbJU3LGJWWFkYZ/PsBXjL9IiChXLjXwpIj
+	 TCYJ/QBDuyOgaAoMF12G1i+4Jb+u8CSSW587o33Z/aA1+vHton33wtG7ZLXxUFmp1xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735149;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=4pY1d/u3rvvWa54+WCws0pyZmIESXdAFOOYIYOrf67Y=;
-	b=BOOFMMBSuwaFWbWm3HHR/rzxkbw5Rw/omTlstEkPx/O0iNvfCA23cOIPW7cXUNlcywV6
-	 6aE/+GBJH8kGtOVcFQn3+e3BKaY7clKldHgMq+lCAGGy/onEgftsWFo333rMGKwfHa2+x
-	 9Hp2XgdSOfsReYz5EXoisChLEoqdsB7d/pjiy9d7tHP+FRZTwm0KUUy6aDkRR7LV9+mO4
-	 Wte+pD+9b/GXHdSWakMwprwjqkm58KLph7WRjmpRJea7xHyg8v5jAnmjUaSzb9tjZbb9E
-	 hQno5HUR+OV6EqDRRTpx+mC2zb/pcSUBr5V4yogAM/JLD/XJiDX8HAb5r+hLN89t6zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735307;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zTdT0j68S7S5gzAW4BRzAnt5VNEgkak+pJhvbds0v48=;
+	b=vvK6Mfz6eRa7NPpJ2/6lOaVHM9QO5TFzrCR80hjwofTpb0C9hGr5231YHOU0BFA6EOyI
+	 9KyaqAduxjgzVzHEHp1r1AriFmSOSIH0p/2HHsfL9nYg2puAknFJ7DZfTD7uVGWV4mYjb
+	 ZXjSFK5hRBkWJypgrIoJykbIpNQudmK7/ivHz1y6qcVL3mf96+dywsYOWG7mWt9RIOXeg
+	 wUFlDs+fjoWwy/rW/jysjS4X3XY82H9DOKv6gwIsC9HVlSNbU2EcwLjQzRODRnaX9D+1j
+	 tEyntGsEZBVBucHr9nwlAdiaGfcLd59OKZJqysHFlTRYf/oKTd/jBHQGI8bwk7OyI5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LtBwOf2F;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Oe6rXO7E;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytesatwork.ch;
+	spf=pass smtp.mailfrom=bytesatwork.ch;
+	dkim=pass header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=uOqRkSw2;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98EA4606A330
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 13:05:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98EA4606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1902606A336
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 13:08:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1902606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bytesatwork.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytesatwork.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LtBwOf2F;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Oe6rXO7E
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CQLBl2188610
-	for <devicetree@vger.kernel.org>; Tue, 8 Dec 2026 13:05:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	4pY1d/u3rvvWa54+WCws0pyZmIESXdAFOOYIYOrf67Y=; b=LtBwOf2FXoYh7Oof
-	oOk4TyfEeIg1eCVvF1lDbX2EN+RS6ammq3CaeLHYHMZFQ+VJlHUEOypxqn1Boj81
-	D7K5cfwjBrZAyt1EAT241gfrW2vnYDrCrkx2bt43KvdnTrBh6daq8zFEH1S6kogN
-	BoqsMNF/vqsWSB1XAz1DT0tkL2p+1NI+0kDEdKf9MGcZV+JDvIGsZA4gl2ONtzdk
-	p57AMApyywOiHTSXP+4pe0gJKMQ4JECYMHhHNlhxBePTWYvnlhoqArkiCA4IHSdg
-	ocf5gkkgxeHuIuMAcxyI4tNz0JJzuOoMVK/9yiKrWLKDYTj62hUq46/osDfx8m4r
-	x2G5FA==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jebea9pac-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 13:05:47 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e3b16ae735so599110b3a.3
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 05:05:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytesatwork-ch.20260707.gappssmtp.com header.i=@bytesatwork-ch.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=uOqRkSw2
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so28339195e9.0
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 05:08:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796735146; x=1797339946; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4pY1d/u3rvvWa54+WCws0pyZmIESXdAFOOYIYOrf67Y=;
-        b=Oe6rXO7ExOtkULOn2fbHmTVyIPKXsmHNMwcNnVmCW7DEp6ttk0FFdPKsgE7I9X9s30
-         1ilbTu8YknJs9xWJgX7eM4QJMj/+rsmOxA0JrTYgUrQbD9OGwSFNH6+ZjMFrbGKDEduJ
-         nounV2kYfQcB/6jD5Le0NPZcV+qmylQuBPTNP8WhRhJU0rMZz8yucpkdQmrPfNjcy4oH
-         73euKyx5Zg3B3TQfSD4ut3D+H3TLSUlS/EWWf0N9QuP3pbMbYfxsAs69GmXnTGeR77Oo
-         C5Xl4FL2iQqrnLgwlxTgUwUKX2nykqm+pg3xuE+St69bQyeZQjlOI6+P3y19wU4yIwwC
-         mlxA==
+        d=bytesatwork-ch.20260707.gappssmtp.com; s=20260707; t=1796735304; x=1797340104; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zTdT0j68S7S5gzAW4BRzAnt5VNEgkak+pJhvbds0v48=;
+        b=uOqRkSw2AgbTbs4+0EA8eGTQ2wQ29Pc0oqJS+qNU3SFnicKf7I0fziKu7B199Hgd0u
+         Rl6SQsmUheXYFv2Vh9h8OmXOtohu5VyiYnvKQM4kI6dqTM8DKl4NQ8G2Yk6XuWlu5+90
+         JNazrGtYX0+49MYA6N+rvkBdvJDV4aKALqT6ZeJv7nEL3dkGqaJpH9TVxnJ4qnZdl9gp
+         o4bF59RMf1nLptg/Qa/p2DhHUDujDQFWEpl2R88CgdywPFetpbsdVfou+ZPou39hyI88
+         DABV6j//RE0lrE6PNdTGNVlnA4y1OLzyq4hfBMI2i8iVZlNBUtNY3br3DUhHst6jiuU2
+         VlSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796735146; x=1797339946;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796735304; x=1797340104;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4pY1d/u3rvvWa54+WCws0pyZmIESXdAFOOYIYOrf67Y=;
-        b=S3v9RYiedJoMnXNV/8mi44duaUM/P2EtXzSmzfu240unFRpyjEd0E54eiE7IFwmm1D
-         Wp8O3ErnbKQimxksKlpIZEi+zvIjAWPFXmJIe8uLNynIo0YE0SJS9qXhKiP7HFccJCHa
-         ewcAKDkQ00VoA4XCP9M7vVfegew27KHhz1t5RSKk5F72WL2QgnZlN75eEbUkvaMPjdkM
-         IpEu3FG5mX8d4zbWXThswmU5iGYBS+LmSolvTSV5Gegv/ARTUzKncr+8FA/LLtacxi25
-         JQRm55MD7O/VPZ5DJHTQmNwy2QwSUc4ZSYVwyn2TfTNfF7nYVGtycCTtx0d7R7zs0pO6
-         JuJQ==
-X-Forwarded-Encrypted: i=1; AL+hErE5lzGC2lAnbaY1TOpCF31Li2SkP4SRz/kXo6DV62E5xaiO2vYEcjbjJQwiDEEybejFGxDdPMXzxDeS@vger.kernel.org
-X-Gm-Message-State: APuU4Z8qq8KVQ0trXmAYUg01rb2bKspN5/zywiznfvUCjKmnh+9mlrGP
-	2WBtjnxL1cfPSgqghCzUeuuidQ8uNeZHYseH/PaxVEJhhkTk/XtaogiBHXaIVvwQ7ehziY1MoPs
-	cnCbOy0JaErTXY0xOgEKg3I6PjQuclKMdAy4YklRk9IGqcpp4IL/XYaIJrDuGERI8
-X-Gm-Gg: AZFdTZdPeYGBU6fad+kNfM5z29iy2NgTP4guCkSeLHHjDro3AoRIQ6xwcVRA3I+Rzf/
-	g9kQvnt5klrsItWx+dwIAxRvlAAA3fVUbS1rxJtzxqBc/N2VUAta/Xv7RRDsHe0i5Pmbtyy7Cru
-	ZmKfmAh1GrDJbcPFT/LOiH6KFx/rdMt9VOt4f1Fim0IDZTkHH6feyEMwAysXhDo6rW4zCJ1gfAh
-	xFXU8J3tBTdpJICCAlQmXyyXLb/ZsWAiOHJvr2NFs17RbVWGf77AQLp1MWhVW7zr6kJK6ueaRoi
-	yxkee/YtNU5xfWN8TfSrUody+lujNvAlcchd50ipTKqOb2BGXBA/TlPaAeEwYedcFfGDVXkvIiO
-	2dAoJlJwVN7ZEpWkXPS+AiOdvDFaW5qmb3EL1jlVzKZ/eX1saVMZGXfZm6oJZ+yr564Hki5pzFi
-	b0iEJK
-X-Received: by 2002:a05:6a00:301f:b0:8e0:6731:e686 with SMTP id d2e1a72fcca58-8e06731e7dcmr7610602b3a.38.1796735146005;
-        Tue, 08 Dec 2026 05:05:46 -0800 (PST)
-X-Received: by 2002:a05:6a00:301f:b0:8e0:6731:e686 with SMTP id d2e1a72fcca58-8e06731e7dcmr7610516b3a.38.1796735144783;
-        Tue, 08 Dec 2026 05:05:44 -0800 (PST)
-Received: from [192.168.1.9] ([106.222.232.26])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e0d48f9ddcsm4359375b3a.53.2026.12.08.05.05.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 05:05:44 -0800 (PST)
-Message-ID: <f90923b1-4e61-4dd6-9069-5f7bcdfb0904@oss.qualcomm.com>
-Date: Tue, 8 Dec 2026 18:35:39 +0530
+        bh=zTdT0j68S7S5gzAW4BRzAnt5VNEgkak+pJhvbds0v48=;
+        b=k4ABr/guANhwLYSwz4wKYHlnX236UoisFbvpWjsb31UIEvJv12PKmJfr+OXj05OcwR
+         D/Mh4WfHjMhYbR/VnKQrjEOFhHhFsiDbrUh9cQlCA+HqjuVVWB757x3bXrHQM7WoIQ4k
+         oA6p9md5YLNcB5AhSCHwbYPw8S1A7NbvwzzV6Csjh5Uyx6LzCmjK0uBkmrEYzG4Raddf
+         9sg+E89NRln6XNNil3E+8fTBH5d2kRDPEJaGSYNHCnZJG1zXOy2pdb8WFibkkiVAEBh0
+         1dc+aVy6IMJ5XNl6MWPoznraeVeTmmM/VFTbVqlprcTIPLx99z/u/7Ke1H8bNldJcGOb
+         VL8Q==
+X-Forwarded-Encrypted: i=1; AL+hErEJeQ6DnLUuGIXls458Tpkb6oU+a/YUvfWFoc1vgb6PHtmoRzTIaq88upPsOYLPNEimDvhsIxRAtnfF@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9sg9jht8pHvMo4BCxTDu1jOfigY6MUMAE8ubY3p1BYMWbTxHc
+	m64CCeRo0DF2tQMmNm81UTwcRcLYSFjtBeB04iSMWpc+zJBGe+b26Pj2POGwjP7IF06Pn5pOi0c
+	YGn44
+X-Gm-Gg: AZFdTZen+SRMl5/ggHujmozFkvW8ekJ1TRGiEkhDFxOSaLrkQTBDF+/vG2w8TITOtYA
+	uIISDbcCU1jOU1uaaTeAFdYPtjSbLdwM8AYqdJroIlNVTpOLYfM6ri1Lhv7gTtyi1yht3wf6B8s
+	sfdumyvYj6b7vHsx7jcfoaSST+j0YbqXj0X0yinL7V2lHQVavZKm1eMUn8ru3CKcqVeI2DvHws+
+	exEsiDbSTZV/9sXb5/vhR7giUxloJthv8VMS3i/hLtT0jfbZBdXX7ETteyXS7P6AJtNJbFU+M+i
+	x6EKkiDX+d6jXlWIiw9nqwNSR6Hd3H/0eWu2cQDypyQuDfXtyYWb/WHfE4NEWyJ88sA7QQdSPl9
+	n2voTKrMebbrfF+/INNQwdvHzLuP6c79jVnI2qzBeKh+5TrfS9DGQI6fNE3nIwNQR4hYeWPbwA7
+	4x/ir9UpozYGwEBf9HD5e1jzdy1W0KkacXK39Z70V8irhB1No6MuNmTOvnE4NXCP3WgCf5aC2gW
+	ZVoOYy/oQXCSxh7yPHpdiqPaMy542AorIhsNAknEXWJP5MJs3oyTQsWMADqw7+mCCpJNOZZIHw6
+	/iNyVOlO1fe9mJTZt680/Q4kQhvBwHp4xQoJQZkqHwiS9S9+rivY4UJgPDCNB4+ZQim0R3HJv7M
+	gWPeJ6Jb8Sw==
+X-Received: by 2002:a05:600d:82f2:b0:4bb:6a5a:7834 with SMTP id 5b1f17b1804b1-4bbeb8ae149mr279540735e9.20.1796735304196;
+        Tue, 08 Dec 2026 05:08:24 -0800 (PST)
+Received: from frobdeb.bytesatwork.ch (162.40.150.83.ftth.as8758.net. [83.150.40.162])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc078a155csm45182975e9.0.2026.12.08.05.08.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:08:23 -0800 (PST)
+From: Frank Obergfell <frank.obergfell@bytesatwork.ch>
+To: Vignesh Raghavendra <vigneshr@ti.com>,
+	Nishanth Menon <nm@ti.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Alexander Forsch <alexander.forsch@bytesatwork.ch>,
+	Frank Obergfell <frank.obergfell@bytesatwork.ch>
+Subject: [PATCH v2 0/2] arm64: dts: ti: Add support for bytesatwork byteENGINE AM625
+Date: Tue,  8 Dec 2026 14:07:55 +0100
+Message-ID: <20261208130757.559408-1-frank.obergfell@bytesatwork.ch>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,117 +103,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: qcs6490-rb3gen2: Add SPI3 QUP core
- bandwidth OPP
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, mukesh.savaliya@oss.qualcomm.com,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261025-qcs6490-spi3-opp-table-v1-1-d0e0be6ed1b7@oss.qualcomm.com>
- <2e928aaf-0659-4bc2-b6f7-e2a0a5e8d3f1@oss.qualcomm.com>
- <b1097812-c7e8-4c02-9fbe-f95890425917@oss.qualcomm.com>
- <axMQPgprfD2-xKIT@zenbook>
-Content-Language: en-US
-From: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
-In-Reply-To: <axMQPgprfD2-xKIT@zenbook>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0NSBTYWx0ZWRfX1sHk2SM+fSlp
- XKbuZb4QHG0LJjxvF0eA3BremyGiwTxYSKYMwwTViTxa/m3RYL98SylhjnRkhTMZeNWAhvSXo7J
- W1jpZDQ23xtAttjok8XB9UMLD0qkXEHaLoWryTHj4kGlG7ovxJOCQLfGXBujNXv6LIUyCQdTnmh
- g1YuTUyizUBPDjsxJMfMDLCjNeSSmGJvXae7Eac4Wl97x5C46ME37crfpplxizqtXCnBm7vyb8W
- zlUaq8HINw7jmwwMAZYwm0OKhvnZGuvYuTRm91PoCPred7/h1N9SqDQKJ9I+MaE8+cEQM37EZzV
- iyaWwBLAVCkDsPOPm/jqten+UaN3cDdu5qSw2RIEOoUeXvV8hQslmH52UHF4O4czl0HnC3wHiFj
- DHj9osEkNjaNl6WFvtvQ9654nmUG1mVNsdWlZvsSKZWEAiGiKaYF2SJEz86YSq80Wh0M3CB3ooW
- oICRztiQ93kc6Inh4jw==
-X-Authority-Analysis: v=2.4 cv=UePE26SN c=1 sm=1 tr=0 ts=6b1800ab cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=NxfvnvK+/v+XDMYcam+ZmA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=iAxe8i1dHaof_JN7agMA:9 a=QEXdDO2ut3YA:10 a=IoOABgeZipijB_acs4fv:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0NSBTYWx0ZWRfX1x28Djd1wjx8
- VccM040sCY5r8JkV/yP61oVLZrpt4C1pODBCd1m9bFxfQiMponZyceSL8bhSkK440Q3y0L8/Lww
- boBsFBfbt6pYe8veZE8vC9Xdgq29yS0=
-X-Proofpoint-ORIG-GUID: ZELnaZjiMW5CFyakJC9YB2jZ0nLuUxT7
-X-Proofpoint-GUID: ZELnaZjiMW5CFyakJC9YB2jZ0nLuUxT7
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 bulkscore=0 adultscore=0 spamscore=0 malwarescore=0
- priorityscore=1501 phishscore=0 impostorscore=0 suspectscore=0 clxscore=1011
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080045
+Content-Transfer-Encoding: 8bit
 
+This series adds Device Tree bindings and board support for the
+bytesatwork byteENGINE AM625 System-on-Module (SoM) and the
+byteDEVKIT carrier board.
 
+The byteENGINE AM625 SoM is based on the TI AM6254 SoC and features
+LPDDR4 RAM, eMMC, SPI NOR flash, and RGMII Ethernet PHYs. The
+byteDEVKIT carrier board exposes interfaces such as Ethernet, USB,
+CAN, UART, I2C, and an OLDI/LVDS display interface.
 
-On 12/5/2026 12:42 AM, Bjorn Andersson wrote:
-> On Tue, Oct 27, 2026 at 06:18:50PM +0530, Viken Dadhaniya wrote:
->>
->>
->> On 10/26/2026 6:19 PM, Konrad Dybcio wrote:
->>> On 10/25/26 2:43 PM, Viken Dadhaniya wrote:
->>>> Short SPI transfers are sensitive to the bandwidth available on the QUP
->>>> core interconnect path. An insufficient vote delays Serial Engine
->>>> register and FIFO accesses, increasing command-dispatch latency.
->>>>
->>>> Add a dedicated SPI3 OPP table with the valid 75 MHz and 100 MHz
->>>> source-clock and RPMh power-domain OPPs. Add a 100000 kBps average and
->>>> peak vote for the QUP core interconnect path. This improves MCP2518FD CAN
->>>> payload throughput by approximately 38%.
->>>>
->>>> Limit the vote to SPI3 on RB3Gen2, where it serves the MCP2518FD CAN
->>>> controller and its frequent short SPI transfers. Other QUP/SPI instances
->>>> do not require this vote, so avoid raising their interconnect bandwidth
->>>> unnecessarily.
->>>
->>> You can solve the general problem OR you can do what this and
->>> create more work down the line. What if I connect a MCP2518FD
->>> on SPI4? SPI5? SPI6?
->>>
->>> Konrad
->>
->> I understand the concern about supporting this on other SPI instances.
->> Moving the MCP2518FD would require a board wiring change and corresponding
->> DT updates, which could include its bandwidth requirement. On RB3Gen2,
->> it is connected to SPI3, so this patch scopes the vote to that instance.
->> Other tested SPI clients do not have KPI issues, which is why I kept
->> this change specific to the current board configuration.
-> 
-> But the opp-table defines the acceptable frequencies on the bus and map
-> these to bandwidth and rail requirements.
-> 
-> Is this really a property of the particular PCB? Isn't this a property
-> of kodiak itself - while the selection of which frequency to operate on
-> is board specific.
-> 
-> Regards,
-> Bjorn
+Note: The display node references the "youritech,et050wv05" panel
+compatible, whose binding patch has already been acked by Conor Dooley
+and is queued via drm-misc.
 
-Thanks for the question. The common Kodiak QUP OPP table already
-describes the supported source-clock frequencies and their rail
-requirements.
+Changes in v2:
+- Addressed Sashiko AI review comments:
+  - Replaced conflicting extcon/usb-role-switch setup on usb0 with a
+    gpio-usb-b-connector node.
+  - Switched OLDI configuration to single-link (removed unused oldi1
+    and secondary graph endpoints).
+  - Kept PMIC ldo1_reg (VDDSHV_SD_IO_PMIC) enabled with
+    regulator-always-on.
+  - Switched CPSW ports to phy-mode = "rgmii-id", replaced deprecated
+    ti,fifo-depth with tx-fifo-depth/rx-fifo-depth, and moved MDIO
+    pinctrl to cpsw3g_mdio.
+  - Set MMC0_CLK and MMC1_CLK pinmux to PIN_OUTPUT.
+  - Added EXTINTn pinctrl for tps65219 PMIC, moved backlight pinctrl to
+    lcd_bl, and moved touchscreen pinctrl to touchscreen@5d.
+  - Switched remoteproc/mailbox setup to k3-am62-ti-ipc-firmware.dtsi.
+  - Renamed main-supply to regulator-vsys, removed status property from
+    dss_ports, and dropped custom/unused aliases.
 
-This change adds a QUP-core interconnect bandwidth vote specifically for
-the RB3Gen2 SPI3 MCP2518FD use case. We observed a CAN throughput KPI
-issue with its frequent short SPI transfers; the 100000 kBps vote reduces
-Serial Engine command-dispatch latency and improves payload throughput by
-approximately 38%.
+Frank Obergfell (2):
+  dt-bindings: arm: ti: Add byteENGINE K3 am625
+  arm64: dts: ti: Add support for K3-am625 byteENGINE on byteDEVKIT
 
-We have not observed an equivalent KPI requirement for the other Kodiak
-SPI instances or their currently connected peripherals. Therefore, adding
-this vote to the common Kodiak QUP OPP table would raise bandwidth for all
-QUP clients without a demonstrated need.
+ .../devicetree/bindings/arm/ti/k3.yaml        |   7 +
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ arch/arm64/boot/dts/ti/Makefile               |   1 +
+ .../arm64/boot/dts/ti/k3-am625-bytedevkit.dts | 327 ++++++++++++++++++
+ .../boot/dts/ti/k3-am625-byteengine.dtsi      | 289 ++++++++++++++++
+ 5 files changed, 626 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/ti/k3-am625-bytedevkit.dts
+ create mode 100644 arch/arm64/boot/dts/ti/k3-am625-byteengine.dtsi
 
-Since MCP2518FD is connected to SPI3 on RB3Gen2, the board-local SPI3 OPP
-table scopes this workload-specific bandwidth requirement to that
-instance.
-
-Regards,
-Viken
+-- 
+2.47.3
 
