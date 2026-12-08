@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756824;
-	b=Hec0DN+9rXLpM9mfcTI+YSJ+x08oa9r97kbXesT1l5zRoZ4XXzKCqxxSvnUzohvKTU2e
-	 ms7uqtQXnNZvO0jV6T5F/36BpeY2LPQYvLEtWKC0H0hkrbLEmyJ46m0KtGHfcoI4B53b/
-	 aOro3EYbQHgAozSi4vagArya58zWeamKKxBZHdHyEuNVuHPHqa5d+FOb68iFf+WzHDbbM
-	 SZUPc2yKe5dlyz4NUkqUBzQFbZCrc5qr/nRa/TE6554N9o6P28QBIt7uCR43dQYOp7Yi6
-	 rJeYHViHqXmVSFdLju+gWErfvV/EJpUpgPfuKwqOGW8c61YtW/aQoiOYf2Vp8XXF9mw==
+	t=1796756863;
+	b=btkssoyTw8hjBz2daNNBKbYBccQF37v58HkJQV68uDTJdxXbMghgkYyASuqU4IB7Zfdr
+	 XlZQwz/3tB8UY8RAPisqg6hfUzOSa3e5KXBPWsG6hby+cb42MM4XrMLLFGq/dka5BAs/s
+	 NUIDv3BK05kCfLxIMlxP7pHHwidooBhWhsytoXcNZdRWb2sNIdpaqf+R7FiBPoODOlwDc
+	 yuWNjU6mg3HmOriPhzHiJKY340l+s1t5SM/GV2O9/u1lK9fxMXE5sWoo5tPINjhnQ9AQg
+	 PFjoJ24QjhmTC1f7tUphp9q37nlAZy9FvfxJPDOZOnPTj+P+8jnprLv8zsYOlB3Ktjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756863;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2sys9lTIlXa+he7+9IBOh7VPksa7e83pPgSDBISZFnQ=;
-	b=nNwvD8WhEw7LSUPRpYJYzimfb5AHFNr2GdSRNFWk+kWs1qAkp1rqVUKDFo6+rAIUluCs
-	 yXiE7S/Kwpk+nGZ5jSJQgk771ntdoWO6PU77ert65sPcY9qOXu8OxtM4GCi4Tkl91oGH8
-	 ov4Xw/tdiCouW7xDszCf7cJ1fQ+SW/I031I73lO167j5PXaiPVtIoENrE85DU7acefj18
-	 nMyw5qjqbPOTX37dfPzEJmeySDziujgY2RmJ0Gob1tCE043uRXN4cqEsbuR9q1vdtUFbA
-	 OjDqR36EaSJyj4r1Zst9Z2k1xATh08UJgyZ4IGHrOQIsGjUQCyovp31INtZ141p1dCw==
+	bh=XS3vgCSgYWcQ8Puvm2Cq6LbZxsx7/mR41Js4jnwJzLU=;
+	b=cUwt/ZkTJAQl36CVRXQj0C4xT6sbZLBf0kF2O3A4hd518i9PtW0MgxMfDi0HrX95t9TM
+	 B9F3JSd+U5pyK5hDPV4TdXAqAgL1566Zi8WHZFQI4iTXn6RbNx8an0N2MfmOH8vfHiQO6
+	 gTLgYwmzjcPpyLIi4SRPp2EclrXE+MYzg2RV66kB+kM9SZBigCoZcg/+gNhZqeQkfGH8W
+	 19ONHKywc4vE8ACkHrjdTGCJVZr+prmWvOGoCwp5YpD+fzuBp2prx81/0co1RelUZObVB
+	 zJcvVcgnjulOGtdYKLUTkI//PhcWXi8y2tT09InDx6UbxDXnSK0WIOLZebe4lX4PIAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0zfugli;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d34VjTyt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47223606A32D;
-	Tue,  8 Dec 2026 19:07:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F75606A688;
+	Tue,  8 Dec 2026 19:07:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0zfugli
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F9051F0092B;
-	Tue,  8 Dec 2026 19:07:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d34VjTyt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AB8C1F00A2C;
+	Tue,  8 Dec 2026 19:07:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756823;
-	bh=2sys9lTIlXa+he7+9IBOh7VPksa7e83pPgSDBISZFnQ=;
+	s=k20260515; t=1796756862;
+	bh=XS3vgCSgYWcQ8Puvm2Cq6LbZxsx7/mR41Js4jnwJzLU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=j0zfugli6kvuKTVthK66ah2M1cLS9kI/wwtEBL+UETf6B3oMdu1Nnqqymm91X+8fA
-	 XSUAVWAC88DP2xVOyy6EPAAJOM5JDUbRGELZZqEnd53/UrXHwtdIbpqsjPlMlK+n3w
-	 vSrfObi5wfB8tM/7qPma3UoQyYdzAmJH2+XfN40p2TaY/skgAdsatRPP6BUvrwSaEZ
-	 vS5nrkuIXjqyCTjQdC1Oou7jv9KFXqGRcWnz1XHHq9c1/cfnP/s+MNV/LmZTrxRcY6
-	 m9HYQKd0T4y5OHelVNuhrFvdSp7BLkF3UZVuWYeZM8RMst7b6nvKmW/dIOts/FKHhr
-	 8/jSDtEWw/tyQ==
-Date: Tue, 8 Dec 2026 13:07:01 -0600
+	b=d34VjTytSc6lWNXnqAlDtGxnoYihtWElG4tsFq3CUc6dT2Y4pwy9bubmnEhXOfi+o
+	 9bdC5NnAIm71wwHAk4ZIlVu2hXCx6v0pujlR5wA2yqYivHg4HykXGsMBlZCdCJIhKU
+	 ycUZGe5fHnUf/FclJCL8YMhV9zm+/eI5xeKrDy3fOvjJpUj5fICBohkqhabOWQjWK6
+	 EE/JZ1KA71AVcCaB4kit/xjWXZnyViZV8oCSZphUGPdBGegbCoctKfHns8tOgN4w95
+	 3Pe39TNdYldjtJBbmORhaPwWtf3sFlYkF6l7Ez/6gjzespphNjdkNNOqq9TKoLsCPO
+	 4zl12lnYBhzsg==
+Date: Tue, 8 Dec 2026 13:07:39 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
 To: Roman Vivchar <rva333@protonmail.com>
-Cc: linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org,
-	Yong Wu <yong.wu@mediatek.com>, Conor Dooley <conor+dt@kernel.org>,
-	linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+Cc: Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Yong Wu <yong.wu@mediatek.com>, linux-mediatek@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	Matthias Brugger <matthias.bgg@gmail.com>,
 	linux-arm-kernel@lists.infradead.org,
-	Matthias Brugger <matthias.bgg@gmail.com>
-Subject: Re: [PATCH 1/3] dt-bindings: memory-controllers: mediatek,smi-larb:
- add mt6797
-Message-ID: <179675682139.1894995.4265323508076647237.robh@kernel.org>
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Subject: Re: [PATCH 2/3] dt-bindings: memory-controllers:
+ mediatek,smi-common: add mt6797
+Message-ID: <179675685879.1896040.4106936685844138382.robh@kernel.org>
 References: <20261202-6797-smi-v1-0-993ac3c36b8e@protonmail.com>
- <20261202-6797-smi-v1-1-993ac3c36b8e@protonmail.com>
+ <20261202-6797-smi-v1-2-993ac3c36b8e@protonmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,17 +65,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202-6797-smi-v1-1-993ac3c36b8e@protonmail.com>
+In-Reply-To: <20261202-6797-smi-v1-2-993ac3c36b8e@protonmail.com>
 
 
-On Wed, 02 Dec 2026 20:11:46 +0200, Roman Vivchar wrote:
-> Add compatible string for the mt6797 SMI LARB that is compatible with
-> the mt8167.
+On Wed, 02 Dec 2026 20:11:47 +0200, Roman Vivchar wrote:
+> Add compatible string for mt6797 SMI common.
+> 
+> While here, also wrap 'generation 2' list to 80 characters.
 > 
 > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
 > ---
->  .../devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml     | 4 ++++
->  1 file changed, 4 insertions(+)
+>  .../devicetree/bindings/memory-controllers/mediatek,smi-common.yaml  | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
 > 
 
 Acked-by: Rob Herring (Arm) <robh@kernel.org>
