@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710586;
-	b=LmWVGsouFOjhz33r+ST3Y6r8yNjBMyyYiF/54EZnwgjS9wYTZPgRHvH/FOeYMb0Lj4pI
-	 AeW21wzmy787xtzIKRH/TVuj7FPJg1XojslYVr/oA0czrDj6xpKF9SXXJyU5DTYesd1dV
-	 87ovmrunkc1tR/w/qdZATbKOYbFkQ/IoqxJqEzi3gWpGuDEEb0wBuJmytp6xZNAZpp0gm
-	 tbCGIVzX5/KXcknyJ3rbF5hQCWPRK6g2TTatJrYJlLca2rxX0f/u2wVEbh+q9KqLVliy5
-	 Rl9vnynJhVO55FXhZtE5I4MO5gkqlToGIw/gRlbjnPiunOQg/zb9qX/MMXLxf77zrKA==
+	t=1796710722;
+	b=lnsa0thyc7QQ3KalDKwdPgfKFOC8TPP8bir/gNP3X03KKH2LCAkSb7oov5kG0wnn9/XK
+	 C0ynypBdF0T8F50IOGL79H7rZqAuN1Rp4AlG7J+wt3O/Y16O0bLhtoyXSWQoCHkDxoE+X
+	 wfp5sKOJwMUifl/Y3zoaGtUIYOenQ5xCytybVcqIWla6l0829Cx0xkVFSlYHgdEpiYYpN
+	 r/PxgClca6rYVaW9zRjGdOu1YadGRDVLQhfgiP+gLo9nd0xy8HiDoEetTaLS0WGNGYaAT
+	 YgitwXxtyXo/82N8q0DlWx+zKMleKAcRcirJQ0xC33yNLNif9UWTLjrS33AiaFI994g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710586;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FC0B+UxsFZ7Z99F8XoHbuip5Dznp4WnU5xtwruqE5n0=;
-	b=xiYCwmX1Ln1VBGTHQ7FsdnJl5Bx37VRstWWJm/EpoEjTVI/f4QkmqTMWvILX1M/qleWF
-	 IiwLyvmLVhB5iIg+z1L3Mi7Zvwr4W5dj3rYLnuYqTS8BQmNeJTuqxQqHSjDmGF98XOP7d
-	 49Y36wusWo9B3zFt/rSzIMiPLwfKrIf/qTLmNgOy9Pe5w0ModCN0vijBgcCmGRxyxg+nV
-	 FfzjYuAHQwrNn4ztInQ6WWgKFgVkh3CtOrGBCUj2p20ZuXhSgmQW4UiliTNhx6Qiye+lN
-	 dYmp0SXIDpv6p/gFZBWUwiIr61Eo9ivW9TYa9JGlm2PvqzmgN0dtce3uiEhLkxaa+Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710722;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=LDDtJ30iQvj9UwnfVApXp2WjCdJu7E6AOuNhfxkISww=;
+	b=dRvVqGtStbHY+B/VT373tfNj/g++7ROuz/iy6lBjRSpW3+CADE0Xd4a7PaFJFPylZbTI
+	 ioF0Ematj4xkoP3QaLrGmeyrT25OaPUyziec4mbAGaEWp55bcQgkm5qSs5DDybOshhteO
+	 83w20Vy/jb0VhXj6iRp/PfZQwnGDG/yvOj+M9zQ/o3/npL4ycJ4ZKZdO0p5eVManluW5v
+	 oGfpcaAsL4KQqzTFKlr97/k134kvwuxTOFNeU5FZctD5DPIu2ofhACyiY5R4d66bI7GpK
+	 VCA9oZvyavYeqF3zjn8zxqeHzY0e2qEmrnZ7hjyeHOyiO/7VlNGJKsTZOcwSFz4wiJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P/PPgq0O";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=do2s4UwF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13AEF606A334;
-	Tue,  8 Dec 2026 06:16:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CBD606A31D;
+	Tue,  8 Dec 2026 06:18:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/PPgq0O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75E571F0092B;
-	Tue,  8 Dec 2026 06:16:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=do2s4UwF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 746971F0092B;
+	Tue,  8 Dec 2026 06:18:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796710585;
-	bh=FC0B+UxsFZ7Z99F8XoHbuip5Dznp4WnU5xtwruqE5n0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P/PPgq0OjLLla+fJlPALPsh+yBb0eOXxb0VHxvjADIKkmobMq7lpjuVzlg4VS4mTj
-	 +mVbKCcKFTmftfSbKHMPTbbM5/Lsxt5JNE5aotnsDtlJXe+pwk08iwnqvuishxcKay
-	 HYRijRn4x57Ocl5xkKj2uceARwb5O0RdGfHa2KXR0IMDQorcHnpu875h29dBarnPsr
-	 V+zYqcjj5TAboIioy7oaVw3G+qEzRTeqBh5cZyABzZU28m9ipHSSsSsHsksfAPS1Vu
-	 oYYUMEPmLwxYCsmZ8gRyxuaJytQo0k/ZPbwmRR+vikeU4JmH4vMqSxQCnSVXopzQjf
-	 f6D3XiOcdVtFw==
-Message-ID: <sashiko-outbox-255863@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
- adapter register region
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Minda Chen" <minda.chen@starfivetech.com>, linux-usb@vger.kernel.org
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208060048.53286-2-minda.chen@starfivetech.com>
-References: <20261208060048.53286-1-minda.chen@starfivetech.com>
- <20261208060048.53286-2-minda.chen@starfivetech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796710722;
+	bh=LDDtJ30iQvj9UwnfVApXp2WjCdJu7E6AOuNhfxkISww=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=do2s4UwFJKCk4VRvQ0usJPYW0rphY2aEK/gfJT6Y2cHDnpYNxQhHVqCULj540gzZv
+	 Cz/BjbE2gzI+nvgoTpAY8Fl89nX2qSthvbZCIKLs/FBbgborKTgmwI7Ryzrwoizjws
+	 PT9OREjOLLqeLUAcyd9PrqttIx9GjC1Chg7z5sOH0m+aUSgdlpmskUZpYIzYBhivfV
+	 IlZd2s8qv0DjfnGHGhakeVspZaPWCFF2hgq6UJqVAHyn7PlitHnIHicedQ3Udf/7PJ
+	 DO8Sy3gpIGpJ3n7HqQh/qCtx1kiXU/wfL2Z/abjqvG6e4HgqJ4GfLg+0V/BVeRJwAX
+	 a4f6Z74Ef0hOg==
+Date: Tue, 8 Dec 2026 11:48:34 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Alex Elder <elder@riscstar.com>
+Cc: bhelgaas@google.com, robh@google.com, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, 
+	lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 0/2] PCI: of: update endpoint ranges dynamically
+Message-ID: <axehCAXfsI3j_eNP@debian>
+References: <20261105212412.591931-1-elder@riscstar.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,53 +59,29 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 06:16:25 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261105212412.591931-1-elder@riscstar.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: usb: adapter then-block omits required dr_mode
---
+On Thu, Nov 05, 2026 at 03:24:10PM -0600, Alex Elder wrote:
+> This series fixes a bug in PCI devicetree handling code.
+> 
+> If a PCI endpoint function is represented in devicetree, and it
+> implements a PCI endpoint bus, its ranges property must be created
+> dynamically.  This is because the PCI function's BAR addresses are
+> assigned during PCI enumeration, and a static ranges property cannot
+> assume a particular static BAR address matches what was assigned.
+> 
+> The solution is to dynamically generate a ranges property for PCI
+> functions defined in devicetree that implement a PCI endpoint bus.
 
-commit 66bc4fb07fe53eebab5483d261aaa4362ebd5024
-Author: Minda Chen <minda.chen@starfivetech.com>
+Irrespective of the binding comment I made, this series looks good to me.
+So FWIW,
 
-dt-bindings: usb: starfive,jhb100-dwc3: Add adapter register region
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-This commit adds an optional second register region and reg-names for the
-PHY adapter on JHB100 device-only DWC3 controllers, and restricts dr_mode
-to peripheral when the adapter region is present.
+- Mani
 
-> diff --git a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.y=
-aml b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
-> index fbabe99e9d5cb..d9c492271271b 100644
-> --- a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
-> +++ b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
-> @@ -10,17 +10,40 @@ maintainers:
-
-[ ... ]
-
->  allOf:
->    - $ref: snps,dwc3-common.yaml#
-> +  - if:
-> +      required:
-> +        - reg-names
-> +      properties:
-> +        reg-names:
-> +          contains:
-> +            const: adapter
-> +    then:
-> +      properties:
-> +        dr_mode:
-> +          const: peripheral
-
-[Severity: Low]
-Should this then block also list dr_mode under required?
-
-Since dr_mode is not required at the top level, a properties constraint
-alone lets an adapter node omit it.  Without dr_mode, snps,dwc3-common.yaml
-falls back to usb-xhci.yaml# instead of usb.yaml#, and dwc3_get_dr_mode()
-defaults the controller to USB_DR_MODE_OTG.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208060048.5328=
-6-1-minda.chen@starfivetech.com?part=3D1
+-- 
+மணிவண்ணன் சதாசிவம்
