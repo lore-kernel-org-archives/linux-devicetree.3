@@ -1,83 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724497;
-	b=OnmdkcqSGgNQA/p5dU/TMEudUkA58Pvmeq34SRVZHJmL6BaVRb6f6a7N8E+M/I+6jtG4
-	 w5gg9dimac3wZ892oDBrhgss3m631J0EbkO1M89TwM5RC1HbCNnG11RgR3pOHA2zOaQT4
-	 UNoFkXUmnRDOuhLQfg1oPG4g8P71/5cAkag104LosoATmiL0KStvlGQxGBUUxRUDpGkWS
-	 LiPslXo8ZEb6Xh3FemJnkKNpUhMZjbefsWmNZGAvjDUSxUAz6dlGSYCVtwphXkUByzFSQ
-	 5ZeiT7JRZKVs+3ArDqG9r+WobSX9OFD6M5/Gtyzv5alqCl4lAClP94K7zP4jeC5dD/g==
+	t=1796724536;
+	b=rOBfc0BEjf08E8olvfvR2IA07KC8WO2Qfz29eayelZZ38efaI5oJ2uI55czEvS4ck0WK
+	 WUTaS+adIsVt3MECeGRtUEIWdmtEmloX1aUnjE56RaqJe/wC+3dResQHFJUqXkUCN5ZsI
+	 w3KyLWyZlJ+5Wtu5vf1Q7RfaGRlAh4Up4BTvcc+TKVuE0QZ7lwXT6gEujO0ta81HNBnzB
+	 xgw8UsMGTufQCYA/gJGnnF+DCnjuXA2e/IaeZy2DkUZ2ve65iuNne7RaKKWuiM99Inh9h
+	 G9B6l7B/lo4S5TcamJYIuO+UX3a/fAG1u4HxOqIKVC/YHO6JePWx1JtWhSK84tuSOug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724497;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NOYicY5EM8Qig5HCutwyCuW/fA/emXoNeIhb0NmC2TE=;
-	b=CTxY3mc05l5rFkYPhjiy6HG+EFVkyki+2wFNBcdkF4W55ZDgS2fuEQEL4Zwf3nxB8fub
-	 qySUsgHRB85N46Y1C8r1lAFo/kv+se78uc+LyjbES4LZTXC+jjGlbOkwFme90sDA4YUR4
-	 aSrHydsuTerVKyqn0M7ApgokHAt69eVT5VzqaQ9CgXshjKCYP2MAQMZRnRLIMvRE7pl1D
-	 TCE//hS3wCpdrbKTz5jCFqXfuJx8hy78kN+rLQwx2IhRqz48/tlsr0NC8Wgw27e05WBth
-	 Pst2mn3JoPWQzIFIXvDlD92dpaQQE7A578B/OP3Wi/19O57z8OlzbkNJwtwA3PMJkZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724536;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=d/pOW7knZAOz82mpnpWiE25PgL80UyUazJG8l4aiwlc=;
+	b=SoGQOZYZkowVQ0ZP/G+dFPPmN4TvKhyvKDRr5jC0MJ02A8zPYoUqrCLUy7nj0vIH/hHQ
+	 691dCEI2bbV586vM2HDFP9LoL8aV+qTPB19d9laaqh/xq85ON11dAgfgNzhbIV3kpvNTu
+	 /eUV8NaV88DW5qb3GFopB8/gVhNT5OmGBnUHTPLHWvsgXVxZjIGaHFL/sPuxnFMmYk6oB
+	 E26PYeG/AuZQYaIPiqtYBFIH6OBXI0XpzzvQSAfNvuhKhjR6gfm2GCv1fldzpKuC0kFHR
+	 dcxz/LkYr0Md7OYJ+LQ71ntuXmQo1HxXFJ/EaFcqqor/b/ZEfpCfIln3m8My8U2qVNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=Mhzm5bPF;
-	arc=none smtp.remote-ip=140.207.15.114
-Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0TDf8MU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A17D606A339;
-	Tue,  8 Dec 2026 10:08:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A17D606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B2D7606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 10:08:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=Mhzm5bPF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1796724161;
-	bh=NOYicY5EM8Qig5HCutwyCuW/fA/emXoNeIhb0NmC2TE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Mhzm5bPFEmZBHsTC7n4MbU0qj8STbd/t/yyPKfV1PzqKaHfqpW4TX441wN7yJnnY5
-	 6mzUHYwrPWWtGbjGj1/0pp4Ny8o48fbZSWSU+s086InDMgUz54bIk7VfpI+tObWLvO
-	 wyFOGzbnmW4xQbq5yOCG3/ruOMlsgiybiqmq0WSWxtOcPbEWhrHHg1NZ0GiojuCCNY
-	 ctAISjF4tJdY9XqS0J4JJdBBZsmdXWN9qTD6OsurXcEFTHwlTdVPPJO4kmQKdUB2xB
-	 +seZjtcvfrdllb1dgmwQzXeS07E6M05Hatsu27GwrlLpgDbVQ9kCgq/2Zg5LcJUw87
-	 hi7T5afCSIdVQ==
-From: Cunyuan Liu <cunyuan.liu@cixtech.com>
-To: boris.brezillon@collabora.com,
-	steven.price@arm.com,
-	liviu.dudau@arm.com,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	joro@8bytes.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	gary.yang@cixtech.com,
-	fugang.duan@cixtech.com,
-	daniel.almeida@collabora.com,
-	aliceryhl@google.com,
-	p.zabel@pengutronix.de,
-	daniel@fooishbar.org
-Cc: akash.goel@arm.com,
-	karunika.choo@arm.com,
-	lukas.zapolskas@arm.com,
-	chris.diamand@arm.com,
-	dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com,
-	robin.wang@cixtech.com,
-	cunyuan.liu@cixtech.com
-Subject: [PATCH v4 5/6] drm/panthor: Add CIX Sky1 compatible
-Date: Tue,  8 Dec 2026 17:58:57 +0800
-Message-ID: <20261208095858.1370000-3-cunyuan.liu@cixtech.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0TDf8MU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 960251F00936;
+	Tue,  8 Dec 2026 10:08:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796724535;
+	bh=d/pOW7knZAOz82mpnpWiE25PgL80UyUazJG8l4aiwlc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=B0TDf8MU1AN3eYQiSR2sAL4j9smupBBrbLMFieUvcaCw9X3eZ21gG8aAtJOXkdCld
+	 bmGw2xY2awLlfqoXJ8aHHIB86DVtroiyRZmkHpAcSYMHPNpzc0I7vquSCAPUHhFngA
+	 B0fz//MEcsnPqqh4lIXff6EBrxugBU8N31SiIMYl4W8utDRcyEP6QVbnye6+tdju3n
+	 V+Q3tgqRes2QyGHjdUCN8N64xQBvVcU9g9/BGogUUy0imoQhGgVK3gUZm+mdSLP+WR
+	 ex3ecQNUUTET0RPyj4r7mzGRioiytgYDGZKJ7qkCDouEu6DRn8pOQQf5t5FAPkaf7k
+	 mUsAszSjd1oxw==
+Message-ID: <sashiko-outbox-256140@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 4/6] dt-bindings: gpu: Add CIX Sky1 Mali support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Cunyuan Liu" <cunyuan.liu@cixtech.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261208095858.1370000-2-cunyuan.liu@cixtech.com>
 References: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
+ <20261208095858.1370000-2-cunyuan.liu@cixtech.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,47 +60,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 10:08:55 +0000
 
-Add a match entry and SoC data for the Mali GPU on CIX Sky1 using the
-cix,sky1-mali compatible string.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: gpu: non-canonical property order in CIX Sky1
+  example
+--
 
-Set devfreq_disabled because Sky1 SCMI firmware performance levels also
-encode shader-core counts and are not mapped to Panthor OPPs yet.
+commit af3fcd2d374ae28c9076fe2c12ea747e7117517d
+Author: Cunyuan Liu <cunyuan.liu@cixtech.com>
 
-Set imported_bo_no_sysc because devices on the Sky1 MMHUB bus cannot
-access the system-level cache, so imported dma-buf buffers must bypass
-the system-level cache while keeping GPU L2 caching.
+dt-bindings: gpu: Add CIX Sky1 Mali support
 
-Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
----
- drivers/gpu/drm/panthor/panthor_drv.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+This commit adds the CIX Sky1 Mali CSF GPU compatible, resource
+constraints, and example node to the Arm Mali Valhall CSF DT binding.
 
-diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
-index 94320799d5d7..64ce795af6ab 100644
---- a/drivers/gpu/drm/panthor/panthor_drv.c
-+++ b/drivers/gpu/drm/panthor/panthor_drv.c
-@@ -1877,6 +1877,11 @@ static struct attribute *panthor_attrs[] = {
- 
- ATTRIBUTE_GROUPS(panthor);
- 
-+static const struct panthor_soc_data soc_data_cix_sky1 = {
-+	.devfreq_disabled = true,
-+	.imported_bo_no_sysc = true,
-+};
-+
- static const struct panthor_soc_data soc_data_mediatek_mt8196 = {
- 	.asn_hash_enable = true,
- 	.asn_hash = { 0xb, 0xe, 0x0, },
-@@ -1887,6 +1892,7 @@ static const struct panthor_soc_data soc_data_gen5_am = {
- };
- 
- static const struct of_device_id dt_match[] = {
-+	{ .compatible = "cix,sky1-mali", .data = &soc_data_cix_sky1, },
- 	{ .compatible = "mediatek,mt8196-mali", .data = &soc_data_mediatek_mt8196, },
- 	{ .compatible = "rockchip,rk3588-mali" },
- 	{ .compatible = "arm,mali-valhall-csf" },
--- 
-2.53.0
+> diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.y=
+aml b/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
+> index 8eccd4338a2b2..a93acc6d91ec8 100644
+> --- a/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
+> +++ b/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
 
+[ ... ]
+
+> @@ -196,4 +228,23 @@ examples:
+>          power-domains =3D <&gpufreq>;
+>      };
+> =20
+> +  - |
+> +    #include <dt-bindings/clock/cix,sky1.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/reset/cix,sky1-s5-system-control.h>
+> +
+> +    gpu@15010000 {
+> +        compatible =3D "cix,sky1-mali", "arm,mali-valhall-csf";
+> +        reg =3D <0x15010000 0x480000>;
+> +        interrupts =3D <GIC_SPI 237 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 238 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH>;
+> +        interrupt-names =3D "job", "mmu", "gpu";
+> +        clocks =3D <&scmi_clk CLK_TREE_GPU_CLK_CORE>,
+> +                 <&scmi_clk CLK_TREE_GPU_CLK_STACKS>;
+> +        clock-names =3D "core", "stacks";
+
+[Severity: Low]
+Should clocks and clock-names be placed before interrupts and
+interrupt-names here?  Canonical DT binding property order puts clocks
+before interrupts, matching the preceding mediatek,mt8196-mali example.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208094420.1363=
+742-1-cunyuan.liu@cixtech.com?part=3D4
