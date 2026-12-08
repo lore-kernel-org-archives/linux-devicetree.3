@@ -1,62 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738888;
-	b=3kjX22hsbbQ/vKMZRPBc1mj7Kl07dPUPtg/8SlAb2O/81vD7OBZYfpn0Tzddiwmf50J/
-	 1DkOpSKdwJVHhB1jDfPGLq1DtC2d6UGZFp5dWVgZL3chWpAGjz7SBnpPxLvjNk1Mpfhp5
-	 Vz+tS2ZQ/zSDPI1M5HhSSCvkgTUkXIzc9T9ZnVfAxLGur1HJKgFgp0eGvwmw+SXsHKrl9
-	 CUJh5slfM0EzdajiS2nvP1+6cj6ObVKSB15NYMTgwFG1OJ5Fw3EDE4S9ZHMnwBMwyUHGw
-	 vbyHRNADC1Iyknr2KzvnlZc2JDT3+/YBIvc/kRDqKtLhiKWhh+EE2x8vOGVK2mRBjRA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738888;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jurecaVaIxBdLN5WqYTRcK1ETv/CMElEH1TxvHHG/R0=;
-	b=l+4YOM5OqlRfiwfPQX7xDGCgx5ej59HDNaDfTP5SPIhoqyMkgpDzey8jeT8qhbgsztgN
-	 olE7HaYHEECm8PnlvInn1I/ALXPM7Az+cOmLyLcJlRu8JboTigKWvToaaA9uXZobpglyQ
-	 G1Y2DQpAf5KhZfYu8J+RmAqZPapKkXKZNQilBzMKC1fB4HgMEKUtLGwrKdMgxWzcGndyt
-	 P/JKAesR7F6C53p5Eg+y2bhdCfYb2OlZR7vzhXh6KTrp2fa6tDbJn3N0t26YIBusglw6k
-	 Pig7QpKNc8mwhdnxw13aBZRu0x49fZFE0jH0WK3WmP8gV3dzsm5S898vI8QeJ98OJCg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9YAb3jx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796739063;
+	b=wLZsCUgmPYMAVL3X5aCGYd8K3mzuqnKLBBKnPgRwIFs31lxwS9LCAwJ7pOGa8pbxiXye
+	 7KqAQKOFbbIwRLF6hNFNE6iEOkMs4xYE9QrUgAIdDcrv7knabnzQ2utaAHEOjQIXzn6Zy
+	 yYXwjmrNyGZAjVcNZR5F1FZ3ozYhpR4PwZtTQaMpniCdzIfOlTqs3U3/ItSltNhyqpb8F
+	 KOkjaEtdyFd2aYUKxFFO/6hCPkyCHh61jNCCoUunTTU0tPmBAFErdx+Xc+3L6knplcuxR
+	 awjXlgEHPws/xpMDtqDGk2V/NgEcSeFELJoTPN/LMowqxLka2Dr81//UfXE4h6FKkEA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739063;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=oF51os5FX5WJtZWr4+t7/gnuf1EcI1DMLIC5kkKcKSc=;
+	b=ovL/v0V4rwM0xDEi7RagOlso3gOBY2V7gJRK6pjJnB8VFyurj90yWB+xMBqyRca/kDtl
+	 yIBQBEpWbanEWvbXKPuJnOI7HhXSD8n85AlEIseYV2jJ4pIWp6qNhN+nepjEwA0yIOANh
+	 Qa+2oRekTA5h14MFFa8onioFENibMaGscg3t52Sz63idUkpMcQOL9YqKOzScxL9LbK7xK
+	 S6ukBi7GUI1nu0A2xNeXJWa18SV9pLCGGSgIk9zBAG3ikNtytG7wYXHqSbSUYrTRWuqHh
+	 X8nMr/Y8Nhl28GTENrnEGQ4iEFNkAIK9FmyxHImrhVhFyUcVdDw6Dv3MAtFruJtrrFA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mW2BWxCK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B96A060A382B;
-	Tue,  8 Dec 2026 14:08:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B96606A686
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 14:10:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63B96606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9YAb3jx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20D861F0092B;
-	Tue,  8 Dec 2026 14:08:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796738888;
-	bh=jurecaVaIxBdLN5WqYTRcK1ETv/CMElEH1TxvHHG/R0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=P9YAb3jxUdvHY3daf6vjJv8ZbjHD/czYn50dPeHfymbDIF3hAr/93E4qbmDfrZRQy
-	 WdMIQ8bpHBdlkBVYic8yS+oQo9ObeQE/F5utosdoqqF1KP1nIpvKDtYDdI1iQGvvY7
-	 HHoOlwPbrxog5MlX6iq7HgrZKXr9BdH8TyAyXPesBGK3xBN+PyUXbfRC3BoAj0Hfb0
-	 ptM7xSj9uVucOqahS5qGMxr4Nkn4OXnhcdgLPruQwCNlPxsRPERHp1abqu0vyDvo0i
-	 Z74VfVkopwoLcrhKELHUnpwTDzpdo1QgA57VGRSgIoWd/JaP9aGcWqACFl6u/OimO4
-	 ieqJXOAqViRSw==
-Date: Tue, 8 Dec 2026 08:08:06 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>, linux-pm@vger.kernel.org,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: interconnect: qcom: Add Molokai RPMh
- NoC
-Message-ID: <179673888562.3785027.13112859490414263241.robh@kernel.org>
-References: <20261128-molokai-icc-v2-0-7806842d166b@yahoo.com>
- <20261128-molokai-icc-v2-1-7806842d166b@yahoo.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mW2BWxCK
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3a343c47bso1402319e87.1
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 06:10:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796739053; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FlPFJ76ZmR+gk2IrZtbHoxnDdmYH2sl1f8lisec2Ps5W+l+aPWErl/qIk4I3UT0Mdx
+         go4mdmRSupLYMgqrG938Gf4t/zv20vGseZ9DhR5VhAHz/lM8VVO7r8tZCLReXi7LUyIY
+         vDGY7pLl92+T3uuYL5T1r2QUXVPOUeTIK6uiC+f5+bED5KlWX2fEWl+UMxAR3ZN8Gfz1
+         zcUZNxe0LnW4eQyUY2SXbcdPkikuQAoYCOW9RJabFAwtfPkZFGHr5v8ttsNoTF9iAxcD
+         OxXPtHDGcTOW42sO55qNHCPJInO1EmA+uSq4xqaBTxyd8LlhU5a4m4jih9uwBxBv7l6F
+         fVtA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=oF51os5FX5WJtZWr4+t7/gnuf1EcI1DMLIC5kkKcKSc=;
+        fh=Ba1o9BCAkyL2V86/eEnmsX+/4ilswecPXZSZCLynPKg=;
+        b=ZAjPdhMUqwRT0JON3tFTqV0ieG82eUxvIOh3bze/oMZkVDskbrqWdHuGTcpWHsFcJw
+         XEgPhpQuYrbzb5BZq87mAwG2daOvVxGcRMOCILyX0q/J2Cp+7SZLv2xn7JIEXpdIgd6w
+         DXZ22GFQedImbqlyf14b7JHw/alz+d2Acp/yxYwqdOAQqxjTRxh3TtZiaB+EOZLmiiPh
+         GBeVf+sb6qKOqSIYAJmjQ1AC2NmUazCRzscm2ot4p5E3sO5JG4xszydoTEH7UV7NHIrY
+         yNXwC+sks8EnYdDY/adUHR2UU7fy5NvFM5VSir8uHf6aBl2Z2dqKpydatihlXPgKuidr
+         6sZw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796739053; x=1797343853; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oF51os5FX5WJtZWr4+t7/gnuf1EcI1DMLIC5kkKcKSc=;
+        b=mW2BWxCKpHBsBnOvLA3et4ZTVPM8YWGk70bWNosYe0MaH6e1YxbWpAChV2CMPnsCZP
+         SyAIEUOQ7IpdbQ50xBw2CZ9H+jiqc4PB0H7jCAoYHfE5MeYMSy4pYgm7WvGbCdRGU1fs
+         EuH4Z9Jk93lEpf8y9lgOApy8wuWtcQMta0vaonVozKzyTg/JgJjLFa96AvrxVFW7FTCT
+         cF0iGGQErZ0GkJWTLEmXeh2NKzn9CeVdWUD/ZMdsN+IGtIT5wKTkh9z7e/MVc5S7HwVy
+         HgRmGEAJqihLYmI5vU7tAA3uDSNvJ+03IrHEUtoIcvn8m7D5j2Dq5bFNGsFH30u3gKUX
+         VShg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796739053; x=1797343853;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oF51os5FX5WJtZWr4+t7/gnuf1EcI1DMLIC5kkKcKSc=;
+        b=zx8b39BNBN2TTFxF3yXtEUSuhi2UU4Cd9tGN9hqsvS9229d1P8RFj7hp0tJRgPpV8j
+         5s9uZt1xnlMWNFrC41f0pLybN10llnuEJlUvLU2uviI34kUhe5TroAlTfSysdcf+OtuV
+         Gm4nJG9Tm1Gtigji4srdpQhAOJBzsclv+3Fpu1V1bvLI6E5uR5iTS9A328nH0Y/oPX+K
+         h6UU1momfc04uiP60xsGXqgcaOxhfFziTGgyj+LuYno4pvwfxynvhYbRuaFeTsrmyIlB
+         dbrJP98FB82yQ+ReBtK9rQg1W2sMVmegEjxbj1Bve9aN7rgdzMMW9O+kDGTHypRYCok4
+         2gbQ==
+X-Forwarded-Encrypted: i=1; AL+hErHJCavHn794rXuIicSV3v3rTLYuT5jXROPEQm93Er9LWfG3t73/npdvQkzxF0Bi5J8CzFy6ILwc5KAa@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvDZolzf0uPsrRJxT6/XDTuh/3lgZWTBWf8/agnt7b0z9pgcgv
+	87cDyr5oQTnmLDJlUaSdB//B5xLcuBXMgdvtGZb+nGh3gWaVxlyPmKVqndOk9RoggXGsJtzJ8k+
+	Wf+etzuj1N4OlBqLdW1ke35BsCWCeLW8=
+X-Gm-Gg: AZFdTZcGgS37j/RRKbgll5Z7yl/5+EQ/JGW3Jwh14F2ddX9dfsb8AyGRCycEljGgpJn
+	G80hRWPwSXSO1orAcbwOGZKKsWuJYluVNdlwv7fQOdlzxCq09Gub2tjM4dnZM5aEq06KY1Rn3gZ
+	Ko1DK84aHactlKHV9GIrpAQTkYln4ZgQwTcGYbnx+bVS54vhPaLDAWb1c4isUoqLBAAzziQkVdx
+	xgFE4mCnTZY60fMhRE3bsTfGXJHS+87oFYwhBJ4d5/o1hiMwPvLon61N2RtSihP1RMKwYaO2EGM
+	iV0R2Q6blf1KkPRV7XKwfhSj/h3RAxdg6gKhdwVIpUhLyU0nf0Z+xqaZIvQDRNLZgiPX/iXi5NZ
+	4V57LWr+k1ze6KckeBNWGzHqtvpzYAV0B8q/1pvuZezY3IzTaRWV47jXLLsCZ/R5tHs7q+ZxHrT
+	iiFg26wxHQqwLmw68p
+X-Received: by 2002:a05:6512:3e0f:b0:5c3:97ea:4dc9 with SMTP id
+ 2adb3069b0e04-5c397ea4e57mr2040174e87.2.1796739053275; Tue, 08 Dec 2026
+ 06:10:53 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,31 +104,42 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128-molokai-icc-v2-1-7806842d166b@yahoo.com>
+References: <20261207-sc8180x-cci-v1-0-ecab520a9597@gmail.com>
+ <20261207-sc8180x-cci-v1-2-ecab520a9597@gmail.com> <a22cb762-3898-46a4-ad70-d7545a74ea6f@packett.cool>
+In-Reply-To: <a22cb762-3898-46a4-ad70-d7545a74ea6f@packett.cool>
+From: Robert IJtsma <robertijtsma@gmail.com>
+Date: Tue, 8 Dec 2026 15:10:41 +0100
+X-Gm-Features: Aa3M54pGqBgB6Ep-2CeM2aj-Bqq7IiBdFLQWCbcQ5wh6sL15wBxA_zaIfd47zC4
+Message-ID: <CAPcTEm-mYjc1C+R00x5_a7KOSADxVKo1o=ARbaO8vQSmZRRinQ@mail.gmail.com>
+Subject: Re: [PATCH 2/2] arm64: dts: qcom: sc8180x: add CCI nodes
+To: Val Packett <val@packett.cool>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, Robert Foss <rfoss@kernel.org>, 
+	Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, linux-i2c@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+On 12/7/26 6:18 AM, Val Packett wrote:
+> In general, this is correct, but what's the rush?
 
-On Sat, 28 Nov 2026 00:35:53 +0530, Venkat Yadlapati wrote:
-> Document the RPMh Network-On-Chip interconnect providers of the Qualcomm
-> Molokai (SM8845) SoC.
-> 
-> Molokai is close to Kaanapali, but its NoCs differ: the aggregate NoC is
-> split into aggre1 (0x16e0000) and aggre2 (0x1700000), the MMSS NoC config
-> and service ports are split into HF and SF halves, and some masters and
-> slaves are missing. aggre1 needs the UFS and USB3 AXI clocks for QoS
-> programming, aggre2 the IPA clock.
-> 
-> The header keeps the Kaanapali IDs for every node the two SoCs share and
-> adds only the new MMSS config nodes, so molokai.dtsi can keep the
-> interconnect paths it inherits from kaanapali.dtsi.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  .../bindings/interconnect/qcom,molokai-rpmh.yaml   | 144 +++++++++++++++++++++
->  .../dt-bindings/interconnect/qcom,molokai-rpmh.h   |  26 ++++
->  2 files changed, 170 insertions(+)
-> 
+Hi Val,
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Fair question, and sorry for sending v2 without answering you first.
+There's no rush on my side. I didn't know you were planning a single
+sc8180x camera series, and I don't want to cut across it the way I
+did with SLPI.
 
+I'll hold these two patches and resend them once the SM8150 camcc
+patches have landed, unless you'd rather carry them in your series as
+they are (v2 has the bias-disable change and Reviewed-by tags from
+Vladimir and Loic). Whatever suits you best.
+
+All three cameras work on my Surface Pro X SQ2 LTE with a downstream
+tree, so I'd be glad to test your camera series on it when it's ready.
+
+Thanks,
+Robert
