@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796696798;
-	b=Yrpeh83Dz3O+XRA5kM8ihHv0GJdJdGfNfIoU9h7BrqNfDmDqH0DrSpZCMN8N0aJOjfBP
-	 3OECANXyFSK1wnesfReD0Cn2rnYKs4bu3UsSIN9BeOFXLyZ1bBRKda2/PlFQ5druPuOvk
-	 FweETmb21C8tVRDhlAS47CwLwMafnOZfQwgjcia0em/7bQWERjXi9IEySgrbQMBLhgV2U
-	 YzN6dgM9MorSKWunX3qj6fM5L72GNctS8QwibOmpr3np7VRRbmNy1IlYR+7tPqAy7Usxh
-	 zcSXFElckMj8uPe4hAXsGWwCK2iG96zMP1qL/hsl1RF7MrTg/OTqy2n/R+n06owVH+A==
+	t=1796696804;
+	b=FXFLbkalhYtKVZo3AyKy7GjwNAFP/h5EPo1xkWABsE6NOFTwVIBLOMEibdzGA5yZAwH9
+	 nHANDrpN40OV614PzDg2jAP1v4YvyGtU0b2HtGXbviKJJsVFjvRFHYFOppcabCSZf8MX1
+	 i4tgTYL5waDB3hdXjTaiXtyKqohhGeuAAaIxHP0E4yGrxpU81U4JMnt3FZrTU8miUorfm
+	 x4SvAMYTwgZOIF4GjBw6/KAaWbA9iHkf1yCFk1rxARaSE4wkBdrBzVMa7Q6W6Dp2oqcg/
+	 b4d740INVK6CjoP1r1MJQ3J49UrV/A25s1rN2b2bjcBVZGB/ttsh/qhkcvI6LAGpODw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696804;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jOtx3Y4l5z99rMBEuCd8pMOL9L/lCWbRF2nkjjL0KVE=;
-	b=dRWIOj2eiCy9qlhZLUJZoodILJV9QBzgwaiwAAPelqDI6vHSWQU3suua/K/UXSEN00W2
-	 AQwmL/E71aZ0EDqVycf058qcJSYn2kTVtq20MGcrR6tCX4KA6MQQYUug7uDYrxeuHo0UM
-	 TrxF40eBuG1CZe412WsfRKV/2mmKG0jnYJ7CNzCFwSAEak6tQEWGRRArlh8VZct2o/6s7
-	 Bh1ODypfuBNLs6K8MiF/JfqY9oOCWuXCxUeVpTXJbGNciITLuzoWGFvkckcZdpVcNtPnJ
-	 ZoFYIntyvlNvpcI9rCMvIvXw0tUmci9kfAOmgRZL+bYSn1puFckaxYQQeSA9mvNuC3Q==
+	bh=rNOnG99TmcSlI3RkYo9PQN/Rr8JyJmcbEPogZ8J7j0c=;
+	b=sGhULlnwxecslLLRtdymP78Yp21yYANeBEtw6cGraKzd5jLV++Kje99a/qVHClYEF42C
+	 pdeVgtHDP27uGBjaIY/coNrgF+kAsAehsrhshlPFeuYLD0Do01ISEQnG1O6FRwq/+rhv0
+	 I8Vzy8ulV3Ez17URRoEBnEaj3/6xJ6qeTyh9Pt44zdbHxsnmXId7bfYkkmXCB7F319IDv
+	 oQMIsF7svNNA63luGZETC20DRs+P2hlCNb6QiEgOnRpaZp+sGnyyc+LReTGE9Di0VgdHa
+	 G60A9kcGH555UhdPa2+8AzKi9jZ4E3Tr+4heFYkkTm0uQ98dF6lEPxL19ny7Sz0Ou0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mK/Pk9n2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7EM6rmh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E5F3606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 02:26:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3645A606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 02:26:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mK/Pk9n2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A389E1F00A04;
-	Tue,  8 Dec 2026 02:26:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7EM6rmh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C9731F00936;
+	Tue,  8 Dec 2026 02:26:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796696797;
-	bh=jOtx3Y4l5z99rMBEuCd8pMOL9L/lCWbRF2nkjjL0KVE=;
+	s=k20260515; t=1796696803;
+	bh=rNOnG99TmcSlI3RkYo9PQN/Rr8JyJmcbEPogZ8J7j0c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mK/Pk9n2WvAMTaKPb0r/Uz+ztJpACJ0/MVO22WjEJESQgd2z7o1vNs/YA6YVjSBt1
-	 +hwYlNJQN2zq/niBURMV7AgSRHhtj1wwnc99TahaKqY/1MLrQseOL0X/LQmmP9HmrA
-	 8HdyoOirDi0HbK1kEjLfcY72antTO0OXU9UfzcybTpSQoSCPI8IdCyAudqJNDtZ7Vw
-	 qLz+e+7lNAlrjNtYO4uQT1e9GK7/nPKIwV/hjClwZXGxbSsE0R8SRycfvzTNahHqem
-	 IvSsvakMAZ8JKnFBYTB+c/VzrWwod9PPUDWmkM8uigLPEhhRyJZtIX2dZRGZN56sLQ
-	 ej750CDOiGx5w==
-Message-ID: <sashiko-outbox-255631@kernel.org>
+	b=F7EM6rmhW9z4eGqBT8wI6SnuLggsboFl0G5UcRlJoq0ZLTLqHAEq0MSOUsSHjQDU0
+	 V6BbXMDY8qWXij87K+J0UMUkcpM93X9RBdOGYmfi+DCnFhHaahkFN8bfsHzsybCQ4l
+	 bNuFDaeBialUFlLfUVe4m4B1E4SNI8De8G9fWXRKa6hInGtT3Bg1fLG196O6IjedsF
+	 +Byt7n0x7FImC+7Wf5gxW9/I5Jk4Pmh/M9iruDFnBaaTRlS8pt1iocPwHjwrdrvPee
+	 r6Jum0t5Xvpb0rl3mYjEW8vyF1XjXZPuIseWDIgLnM+ktP5u42fdSLPhuxmck4SJ1y
+	 84mwpGbBGbk3A==
+Message-ID: <sashiko-outbox-255632@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/11] iio: frequency: admv1355: add temperature sensor
- support
+Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Rodrigo Alencar" <rodrigo.alencar@analog.com>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-admv1355-driver-v1-3-4d025b50725c@analog.com>
+In-Reply-To: <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
 References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
- <20261207-admv1355-driver-v1-3-4d025b50725c@analog.com>
+ <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,114 +60,143 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 02:26:37 +0000
+Date: Tue, 08 Dec 2026 02:26:42 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] iio: admv1355: AB-BA lock inversion between prepare_lock and
-  st->lock
-- [Medium] iio: admv1355: admv1355_read_temp() clears RF_HS_PD in
-  POWER_DOWN
+- [High] iio: frequency: admv1355: deadlock from SPI I/O in
+  admv1355_lo_clk_notifier()
+- [Low] iio: frequency: admv1355: TOCTOU window in admv1355_probe() LO
+  clock setup
 --
 
-commit 583b84600f703cb10ac371abb48e7449e65e80c5
+commit ef1aaa9cdcbeac262888880e75212f5be93e9223
 Author: Rodrigo Alencar <rodrigo.alencar@analog.com>
 
-iio: frequency: admv1355: add temperature sensor support
+iio: frequency: admv1355: add driver
 
-This commit adds support for reading the ADMV1355 on-chip temperature sensor
-through the in_temp0_input channel, keeping the sensor and ADC reference
-powered down outside conversions.
+This commit adds an IIO driver for the Analog Devices ADMV1355 wideband
+microwave upconverter, supporting RF and IF gain, band and sideband
+selection, LO nulling, and LO tunable filter configuration via a clock
+notifier or sysfs.
 
 > diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/adm=
 v1355.c
-> index bd2f4ceeed0dd..6ef86a72b427f 100644
-> --- a/drivers/iio/frequency/admv1355.c
+> new file mode 100644
+> index 0000000000000..bd2f4ceeed0dd
+> --- /dev/null
 > +++ b/drivers/iio/frequency/admv1355.c
+> @@ -0,0 +1,1335 @@
 
 [ ... ]
 
-> @@ -791,6 +826,71 @@ static int admv1355_read_calibbias(struct admv1355_s=
-tate *st,
->  	return admv1355_filter_readback(st, reg, val);
->  }
-> =20
-> +/* ADC configuration for the temperature sensor, see datasheet Rev. A p.=
- 76 */
-> +static const struct reg_sequence admv1355_temp_start_seq[] =3D {
-> +	{ ADMV1355_REG_ADC_LON_CTRL, ADMV1355_ADC_RESET_MSK },
-> +	{ ADMV1355_REG_ADC_CTRL, ADMV1355_ADC_EN_MSK | ADMV1355_ADC_CLK_EN_MSK =
-},
-> +	{ ADMV1355_REG_LON_TAP, ADMV1355_LON_RESET_MSK },
-> +	{ ADMV1355_REG_POWER_DOWN, 0x00 },
-> +	{ ADMV1355_REG_ADC_MUX, ADMV1355_ADC_MUX_TEMP },
-> +	{ ADMV1355_REG_ADC_LON_CTRL,
-> +	  ADMV1355_LON_AUTO_EN_MSK | ADMV1355_ADC_RESET_MSK, 1000 },
-> +};
-
-[Severity: Medium]
-Should this clear only ADMV1355_TEMP_SENSOR_PD_MSK and
-ADMV1355_ADC_REF_PD_MSK instead of writing 0x00 to
-ADMV1355_REG_POWER_DOWN?
-
-admv1355_init_seq keeps ADMV1355_RF_HS_PD_MSK set in
-ADMV1355_REG_POWER_DOWN, so writing 0x00 transiently powers up the RF_HS
-block for at least the 1 ms conversion delay on every in_temp0_input read.
-
-Clearing only those two bits (for example with regmap_clear_bits() or by
-masking the already-saved register value) would preserve the other
-power-down bits.
-
-[ ... ]
-
-> +static int admv1355_read_temp(struct admv1355_state *st, int *val)
+> +static int admv1355_lo_clk_notifier(struct notifier_block *nb,
+> +				    unsigned long action, void *data)
 > +{
-> +	unsigned int saved[ARRAY_SIZE(admv1355_temp_saved_regs)];
-> +	unsigned int code, i;
-> +	int ret, ret2;
+> +	struct admv1355_state *st =3D container_of(nb, struct admv1355_state, n=
+b);
+> +	struct clk_notifier_data *cnd =3D data;
 > +
-> +	guard(mutex)(&st->lock);
+> +	switch (action) {
+> +	case PRE_RATE_CHANGE:
+> +		return admv1355_lo_rate_valid(cnd->new_rate) ? NOTIFY_OK :
+> +							       NOTIFY_BAD;
+> +	case POST_RATE_CHANGE: {
+> +		guard(mutex)(&st->lock);
 > +
-> +	for (i =3D 0; i < ARRAY_SIZE(admv1355_temp_saved_regs); i++) {
-> +		ret =3D regmap_read(st->regmap, admv1355_temp_saved_regs[i],
-> +				  &saved[i]);
-> +		if (ret)
-> +			return ret;
+> +		st->lo_rate =3D cnd->new_rate;
+> +		return notifier_from_errno(admv1355_set_lo_filters(st,
+> +								   cnd->new_rate));
 > +	}
-> +
-> +	ret =3D regmap_multi_reg_write(st->regmap, admv1355_temp_start_seq,
-> +				     ARRAY_SIZE(admv1355_temp_start_seq));
+> +	default:
+> +		return NOTIFY_DONE;
+> +	}
+> +}
 
 [Severity: High]
-Can holding st->lock across SPI transfers here cause an ABBA deadlock with
-the Common Clock Framework's prepare_lock?
-
-admv1355_lo_clk_notifier() takes st->lock on POST_RATE_CHANGE under
-prepare_lock.  Conversely, admv1355_read_temp() holds st->lock across
-synchronous SPI transfers, which on an auto_runtime_pm controller (such as
-spi-cadence) can resume the controller and call clk_prepare_enable():
+Can performing synchronous SPI I/O in admv1355_lo_clk_notifier() cause an
+ABBA deadlock on the clock framework prepare_lock?
 
 CPU0                              CPU1
 ----                              ----
 lock(&prepare_lock)
-                                  lock(&st->lock)
-lock(&st->lock)
+                                  lock(&ctlr->io_mutex)
+lock(&ctlr->io_mutex)
                                   lock(&prepare_lock)
 
  *** DEADLOCK ***
 
-CPU0: clk_set_rate() -> clk_prepare_lock() -> ... ->
-      admv1355_lo_clk_notifier() -> guard(mutex)(&st->lock)
-CPU1: admv1355_read_temp() -> regmap_read() -> __spi_sync() ->
-      __spi_pump_transfer_message() -> pm_runtime_get_sync() ->
-      cdns_spi_runtime_resume() -> clk_prepare_enable() ->
-      clk_prepare_lock()
+CPU0: clk_set_rate() -> __clk_notify() -> admv1355_lo_clk_notifier() ->
+      admv1355_set_lo_filters() -> __spi_transfer_message_noqueue()
+CPU1: __spi_transfer_message_noqueue() -> __spi_pump_transfer_message() ->
+      pm_runtime_get_sync() -> clk_prepare_enable()
 
-Because prepare_lock is global, this deadlock stalls all clock operations
-system-wide along with the SPI bus and the ADMV1355, and in_temp0_input is
-world-readable.  Deferring the SPI register updates out of
-admv1355_lo_clk_notifier() to a workqueue would break the lock cycle.
+POST_RATE_CHANGE runs with the global prepare_lock held and calls
+admv1355_set_lo_filters(), which performs synchronous regmap/SPI transfers
+under ctlr->io_mutex.  A concurrent SPI transfer on the same controller
+(for example from an admv1355 sysfs read) holds ctlr->io_mutex while
+invoking SPI controller callbacks that take prepare_lock, such as
+cdns_spi_runtime_resume() calling clk_prepare_enable() via auto_runtime_pm
+or sun6i_spi_transfer_one() calling clk_get_rate() and clk_set_rate(),
+which hangs all subsequent clock operations system-wide.
+
+Even without a second thread, if __spi_sync() queues the message to
+ctlr->kworker and waits for completion, the kworker blocks forever on
+prepare_lock because prepare_lock is only reentrant for the owning task.
+
+Deferring the filter update out of the clock notifier to a work item
+cancelled on teardown would avoid performing SPI I/O under prepare_lock.
+
+[ ... ]
+
+> +	if (clk) {
+> +		/* The LO input rates do not fit in an unsigned long */
+> +		if (!IS_ENABLED(CONFIG_64BIT))
+> +			return dev_err_probe(dev, -EOPNOTSUPP,
+> +					     "LO input clock not supported on 32-bit platforms\n");
+> +
+> +		rate =3D clk_get_rate(clk);
+> +		if (!admv1355_lo_rate_valid(rate))
+> +			return dev_err_probe(dev, -EINVAL,
+> +					     "LO input rate %lu Hz out of range\n",
+> +					     rate);
+> +
+> +		st->lo_rate =3D rate;
+> +		st->lo_clk =3D true;
+> +	}
+> +
+> +	/* Release reset, then wait for the digital logic to settle (t3) */
+> +	gpiod_set_value_cansleep(st->reset_gpio, 0);
+> +	fsleep(1);
+> +
+> +	ret =3D admv1355_setup(st);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to set up device\n");
+> +
+> +	/* The RF circuits are enabled only after the initialization (t16) */
+> +	gpiod_set_value_cansleep(st->enable_gpio, 1);
+> +
+> +	if (clk) {
+> +		st->nb.notifier_call =3D admv1355_lo_clk_notifier;
+> +		ret =3D devm_clk_notifier_register(dev, clk, &st->nb);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret,
+> +					     "failed to register clock notifier\n");
+> +	}
+
+[Severity: Low]
+Can st->lo_rate and the LO filter registers end up out of sync with the
+lo-input clock if its rate changes during admv1355_probe()?
+
+clk_get_rate() is sampled before admv1355_setup() runs its soft-reset and
+optional NVM reload delays, while the clock notifier is only registered
+afterward.  If the clock rate changes in that window, st->lo_rate and the
+programmed LO filters stay stale (or an out-of-range rate is missed) until
+a subsequent rate change.
+
+Re-checking clk_get_rate() after registering the notifier and updating the
+filters if the rate changed would close this window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-admv1355-d=
-river-v1-0-4d025b50725c@analog.com?part=3D3
+river-v1-0-4d025b50725c@analog.com?part=3D2
