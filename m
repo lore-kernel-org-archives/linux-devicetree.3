@@ -1,83 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724081;
-	b=wo7XpdOeiYyALxRk8D1ivSY/RfvmrKe+uZRsGMeJbordwAskYcawhakfm6JBlqdWvkoh
-	 RyesB9QjqwvBOuax2vUBeZh7g/Quhq4phRuUYjfRQkm2eVxc0bTNRfTs/KEZmyEz5+4v+
-	 qmhzvLluxb723PfBaoUBal0HrMype/cgMu+uO5CGLa387EXM364mhf/itceBAe9qgRx21
-	 6MoPt4AcO82horyeB0pHA+Vikmjx9NVEqfBvn16jBnlWQvVOPAYq59N64qUI2BxdJmTOG
-	 xkYl4GhbUfPpqD/E3BmBWOb8yr2Tku1vBLZFFYrKoFkpNC2DxK0st4Ql75vI+JhUjrQ==
+	t=1796724327;
+	b=ZGbsgWIVrcGvUn0AP3rwLS5cLicJjJ12rTE3QQCnkTz0V7m7HgJvcF7zUYDfHtiHDYuy
+	 FCr5lwXvFleXbfkgb7Qkkaob09/Js2tU/UBdhT2bbhahlBkEBEpKaCDXjriOKgOlVfmlW
+	 Le5gUkGfiIoP3xMTfnuscBKaVdH+nRX3CNzXtfmFAjqtN2uX7QEsRkJU0hW0Ffbifgcwn
+	 CIKYzvdQJtZPt5bwr1xz9ztHDMTlw/crL5k0KnFpYvmV5iqKzRThk827xFkYQ2qnF46UO
+	 4Mxkhpc+f6aSbavRuv8SYoJxnymKJenE6zPBdw3K9iRdDjFjYEqnNAh3g62jt8u2uvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724081;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pGHjZZb01s//+FHZsg85wITdJCCurRihxWUJSHBj4ag=;
-	b=vkubNo5W/O655YIhd/GobyXAmsNWAx970XNjIGftp4pNFQ13BIPOKpTIUarEPsSQZe6Y
-	 R3BQvD+Jfqw+MgR1pXa8Ce1RAvwi6Gw+zzd4D7BHDtvuUgFIKgkyNCHUqo/BNCg0BRaJJ
-	 6vZW4r+AzJ4n+NF59cpk34533G44JKtTvlujkIYLNeDb0ajbJafZA7q0QyIdhMq6HAIMb
-	 N4+3qpBc5D20CZgLAoZW/7mJ+4i2pTNX65LNaqcKMLiBQTNykq66IG0Z+3fGVXXG+5rVq
-	 J2YXAygABKMfzVCulV9MeI9LXBErBLs19K6PNkSpgOE0hExrF8JdxMTwLMxaRmyAO+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724327;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=JzSjFw0/E3rljhu37+HtKOBtcGlPJ8DlSzOE0DReWws=;
+	b=r8cLV1Ws3FrrrGT8KFTloRwiANMZIXbed8x9NKpzA3aNseefHdeIvfMVKqJ41sl/x+3P
+	 6oIw8Y2tVkoj7Dg2bT0uja2pdpqM2rscg2y3MhGVUMGvylNClrMVlvaKcrXNYDKCCZZOr
+	 9Mygjr9SgjlZdL+jb3ghV6I88F7l4Sgh754HTRCDjgFNx4uPHVUOtgoZJYDiaT4YYPZth
+	 FBuFZSsVO/W+KHKwEXbAyWngE4U+hAziAb0nF9GahXub5/HT0rn6t70EtZ522l1P4Zqt4
+	 hbtYFCED5jf9EiqC3djG28DeAGBmjNY5qUqhrVTgL79xS6sDNnQMDBzw251pVPCS/RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=EHU6GXyH;
-	arc=none smtp.remote-ip=140.207.15.114
-Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbvaI32J;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E3F3606A32D;
-	Tue,  8 Dec 2026 10:01:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E3F3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0945606A31D;
+	Tue,  8 Dec 2026 10:05:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=EHU6GXyH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1796724185;
-	bh=pGHjZZb01s//+FHZsg85wITdJCCurRihxWUJSHBj4ag=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=EHU6GXyHAHs44c36121QR8I7JQ3aMV+RkGnxeFkUkidKE/bZcsErA9tANZVP4Kyaz
-	 XR3gwyy4vvRVRX97sf8qFCHlELzLKZ4laq1lcEnA8CfsL5T1eUWY7qtFUgvVpYjNIe
-	 SBcD3TODQcnvY5HZiRuLPl0w9KD+h7OWod+X9GlAtBODnzPtHkk4ELO5cv3dRSyIwE
-	 mJO/yYaGkPBt9R+GSD0P7pM7MBx1ZYWWmpIPEcB5PgpMoeD/8IrWgoIFPpYS7/ZY1/
-	 JwjOprSuYoodddgByy9Hqt2AecBDQwLOuvNwQNH5C2blnbTqWxzykiIiCyPPRBL6/K
-	 Yb8oye0jZjtkg==
-From: Cunyuan Liu <cunyuan.liu@cixtech.com>
-To: boris.brezillon@collabora.com,
-	steven.price@arm.com,
-	liviu.dudau@arm.com,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	joro@8bytes.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	gary.yang@cixtech.com,
-	fugang.duan@cixtech.com,
-	daniel.almeida@collabora.com,
-	aliceryhl@google.com,
-	p.zabel@pengutronix.de,
-	daniel@fooishbar.org
-Cc: akash.goel@arm.com,
-	karunika.choo@arm.com,
-	lukas.zapolskas@arm.com,
-	chris.diamand@arm.com,
-	dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com,
-	robin.wang@cixtech.com,
-	cunyuan.liu@cixtech.com
-Subject: [PATCH v4 6/6] arm64: dts: cix: Add GPU support for Sky1 Orion O6
-Date: Tue,  8 Dec 2026 17:58:58 +0800
-Message-ID: <20261208095858.1370000-4-cunyuan.liu@cixtech.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
-References: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbvaI32J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFDE51F0092B;
+	Tue,  8 Dec 2026 10:05:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796724327;
+	bh=JzSjFw0/E3rljhu37+HtKOBtcGlPJ8DlSzOE0DReWws=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gbvaI32JDg8j+LeQP2IUYozBwMMuWz141ntnMtGWSKKset1P10jtzsLr83QqjpT9F
+	 QJIo9BRlG9SagzSIioRFdj7peFb/YSYq69+i5Arc+bF5YwOWSthwcAeFeZayYVoOE6
+	 8ns6YY4FzFlXP257HMT2r0n4XRy8euOZFTpDJe/TNqzDrtVwJdMjkuNb3Xa9TbyztF
+	 OweWxwqdKGQwPM00X1d7QnAM9+1gEpsdgZdXQ/IC7LAXie/HNyc/3sgka9prIKyYTU
+	 vY3+gRwdo9lIv4L9h2CjEY9ZKM2S9tixFX4gSmNoCwNsy83UsJmrm4Ar1wHhfXlHyp
+	 hTEBxrUhig2yg==
+Date: Tue, 8 Dec 2026 10:05:23 +0000
+From: Sudeep Holla <sudeep.holla@kernel.org>
+To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 0/5] firmware/irqchip: Add FF-A DT interrupt support for
+ donated NS SGIs
+Message-ID: <20261208-tested-amorphous-lemur-bbef60@sudeepholla>
+References: <20260412-b4-ffa_ns_sgi_gicv3-v1-0-af61243eb405@kernel.org>
+ <86cxzr1coz.wl-maz@kernel.org>
+ <fee6a6d9-1d28-4531-ab1a-94a95ac8b065@oss.qualcomm.com>
+ <20261208-premium-faithful-dog-13ecbb@sudeepholla>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,61 +63,79 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261208-premium-faithful-dog-13ecbb@sudeepholla>
 
-Add the Sky1 Mali GPU node with its registers, interrupts, clocks,
-external reset and GPU power domain.
+On Tue, Dec 08, 2026 at 09:53:38AM +0000, Sudeep Holla wrote:
+> On Tue, Dec 08, 2026 at 02:02:19AM +0530, Kuldeep Singh wrote:
+> > On 22-04-2026 16:31, Marc Zyngier wrote:
+> > > On Sun, 12 Apr 2026 18:04:36 +0100,
+> > > Sudeep Holla <sudeep.holla@kernel.org> wrote:
+> > >>
+> > >> Hi all,
+> > >>
+> > >> This series wires FF-A notification interrupts up through DT using the
+> > >> standard interrupts property on the arm,ffa node and adds the
+> > >> required GICv3 and binding support for secure-donated non-secure SGIs.
+> > >>
+> > >> This has been long pending after the discussions here[1][2]. I have been
+> > >> waiting for some ACPI story to shape up for almost an year now, but no
+> > >> progress there. So posting this for now to start discussion on the approach
+> > >> taken here instead of waiting for another year to sort out ACPI 😉.
+> > >>
+> > >> It:
+> > >>
+> > >> - documents secure-donated NS SGIs in the GIC DT binding
+> > >> - teaches the GICv3 driver to accept and map those SGIs
+> > >> - adds a DT binding for the arm,ffa firmware node
+> > >> - updates the FF-A driver to use the arm,ffa node interrupt instead of
+> > >>   synthesizing its own GIC mapping
+> > >> - adds an FVP DT node using SGI 8 as the FF-A notification interrupt
+> > >>
+> > >> The FF-A DT lookup expects a single interrupt entry, verifies that it is
+> > >> a per-CPU interrupt via the reported affinity mask, and cross-checks the
+> > >> resolved Linux IRQ hwirq against the interrupt ID returned by
+> > >> FFA_FEATURES.
+> > 
+> > I would like to reinitiate this discussion on supporting FFA
+> > notification atleast on the Qualcomm platforms where this feature is
+> > prerequisite for multiple upcoming features like qcomtee doorbell etc.
+> > 
+> > > 
+> > > I haven't looked at this in any detail, but these are the additional
+> > > issues someone needs to address:
+> > > 
+> > > - The GIC(v3) is dead, long live the GIC(v5)! SGIs don't exist in the
+> > >   brave new world, so FFA needs to find new ways to signal interrupts.
+> > 
+> > There are atleast few Qualcomm platforms which are implementing GIC v3.
+> > 
+> > > 
+> > > - FFA doesn't necessarily live in secure world, and could be
+> > >   implemented by a hypervisor. In the context of a single security
+> > >   domain machine (that's what a VM is), the guest *owns* all SGIs. So
+> > >   there is absolutely nothing to donate, and this doesn't work. FFA
+> > >   also needs fixing here.
+> > > 
+> > > - All of the above should work with the other firmware description
+> > >   (Avoid Critical Periodic Interrupts). But maybe FFA is not a thing
+> > >   on these machines? If not, it should be made explicit.
+> > > 
+> > > Overall, it only indicates that FFA should behave as a device, and
+> > > use interrupts that are valid for a device.
+> > Any recommendation to proceed?
+> > I am willing to pursue this effort further.
+> > 
+> 
+> I did post GICv3 DT part[1] and ACPI needs to be addressed as well which is
+> in progress.
+> 
 
-Keep the node disabled in the SoC file and enable it on Orion O6.
+Sorry, my bad I pointed back to the same thread, I assumed it was much older
+thread.
 
-Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
----
- arch/arm64/boot/dts/cix/sky1-orion-o6.dts |  4 ++++
- arch/arm64/boot/dts/cix/sky1.dtsi         | 16 ++++++++++++++++
- 2 files changed, 20 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
-index e39c87774c12..853c9c6f202c 100644
---- a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
-+++ b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
-@@ -52,6 +52,10 @@ &fch_gpio3 {
- 	status = "okay";
- };
- 
-+&gpu {
-+	status = "okay";
-+};
-+
- &iomuxc {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&pinctrl_hog>;
-diff --git a/arch/arm64/boot/dts/cix/sky1.dtsi b/arch/arm64/boot/dts/cix/sky1.dtsi
-index 0a820f45feb9..d5d347964ad7 100644
---- a/arch/arm64/boot/dts/cix/sky1.dtsi
-+++ b/arch/arm64/boot/dts/cix/sky1.dtsi
-@@ -762,6 +762,22 @@ ppi_partition1: interrupt-partition-1 {
- 			};
- 		};
- 
-+		gpu: gpu@15010000 {
-+			compatible = "cix,sky1-mali", "arm,mali-valhall-csf";
-+			reg = <0x0 0x15010000 0x0 0x480000>;
-+			interrupts = <GIC_SPI 237 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 238 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
-+			interrupt-names = "job", "mmu", "gpu";
-+			clocks = <&scmi_clk CLK_TREE_GPU_CLK_CORE>,
-+				 <&scmi_clk CLK_TREE_GPU_CLK_STACKS>;
-+			clock-names = "core", "stacks";
-+			resets = <&s5_syscon SKY1_GPU_RESET_N>;
-+			power-domains = <&smc_devpd SKY1_PD_GPU>;
-+
-+			status = "disabled";
-+		};
-+
- 		s5_syscon: syscon@16000000 {
- 			compatible = "cix,sky1-s5-system-control", "syscon";
- 			reg = <0x0 0x16000000 0x0 0x1000>;
 -- 
-2.53.0
-
+Regards,
+Sudeep
