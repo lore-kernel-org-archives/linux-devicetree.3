@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717499;
-	b=csY3/8QlipMBcSSRcw22tijXR0kKnHi01tpJLJwHgf5lGj0vAGrgFoLkNf/zVZjkOuB/
-	 NDIaG2wxsyHJCL/H6AJZwyuEarYqwdxYaCAG7LbjYyfL9ECUzxKdfdV8kcZYoGSZscuRv
-	 IjgdxRH11J/xkResTpPReELFGM/itJL95vz7JoRMZoak9q2+geec0joVzBCn6XQB/BS7d
-	 ZyT2rJu07sHIgN+wiP4+ORWQu3IjiREOHdsZWS3df503blrs+vXJiSQzkkiY2tNmS/ISQ
-	 XWwVXaZW20IZwetAb6O3OsfB2J2ZV7HYg8kI8/+sNWyUCjCoSkVCST/M2oEvqWnhcPw==
+	t=1796717693;
+	b=I11/vZXfFsgUgSKmwbeG5s2ocrOiix3Sq+bWI69oiv3adYZAYyi0DkAalrceZvWpr5GU
+	 pMK+6FRIzL6p2PHCg+N2dGNvg3hmi61fuA+vuaW9C9BvzsMd4RLdnbAo1lPnMbbR4aL0F
+	 JUhTl+SAg67BO21HNfZhTm4kajyAvyyZro8MwmaRMaKhvnxEu5ouiq7rYFwNdDC8uyu5b
+	 Dqr+Q0EzFGg3EBDRXrGW0SkU3eR79cEMS7dYhWRCcFSlt0/f5odoNuOy2jm2ggUAIdMkK
+	 2FsgyiExX0J6I3Pthl0KRlC77gkY41hTHj142bXeGNbhNXcRGv+Z1DlVwXCxIY+g0Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717499;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=G4gVLnPCyJ0a9z3OQIZSX5VYbHMP1fHcGuH4VHUNmUY=;
-	b=He98GaNJQpBR7kk52gWBiizLXC1IaRzdfMCKTPV2NhxfZnRF+yzoNZJ5xUTMT5Bxl1ns
-	 dHNnw4yWvTKAwox2fBxhmDSQe2aIltzSSTgesrlYWRhNq0fPbuVzsJBO3ukhnvKDFvIdT
-	 d3bvYIgZCoBnTL0fVvzZ/1lGIdVpScdievwA0OWraeplR4h201SbRXKLS1Nj9dJchtUhP
-	 pyxKxGN+Driob7Tp225FY91R3GsIeUJ588L3bqarioNh71m89IAAalxtN8atDANDQf1u8
-	 iqNLOyGfBf5yNwttZmuBQjzPMpGE8lotpMCkSlwjg4/N7uEY9quV5e2BrC5wsgvJ76A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717693;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mS1tpNfUHtuTaR7q3MXk5k0Qua5Y9ZvlczIwJtcAj04=;
+	b=ILz5xZABHM9qe8DTmbdWnDM8fFLQ/0QIeq5g37CYkNgKi4WhT6O/TvjnSjJTweImBlih
+	 vKNcfFy5+R7BT5nqEaDCVQ9FJJrtijCFpbN/Qa4cvgcuWSDRr+GI2+ZOwIfDfhmxdAtq4
+	 IhNB6Ej7N2Yv6U+nBPwXKRxGXxIP3uqu4Xhu9ZSztgp8QKZlEYe0HupsvE156148ks6XS
+	 /WQqm9OqICc9t6xOIekEaDilZGH106hhAseZMUnG34eHsRV2DbUNyXYEBODpptJ8Z+bGl
+	 qODJBTh6MFGQdeWK1fDaPnz0Ge1rEwxti03VY5FMZ52cO3/1f2owQ8pqZriJQqzU7SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="cYhh/XSC";
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgW9IO2b;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47D9606A31D;
-	Tue,  8 Dec 2026 08:11:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C47D9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96EE4606A32D;
+	Tue,  8 Dec 2026 08:14:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cYhh/XSC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796717497; x=1828253497;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=G4gVLnPCyJ0a9z3OQIZSX5VYbHMP1fHcGuH4VHUNmUY=;
-  b=cYhh/XSC0wmsbaZsGb1fgDFx29PlxkdNPkymHOVI1IdjEwNnQ43PcHci
-   98dJe82KZ+nrSQWchzFj4KMP5PHod0he4RsHPc1760ke70RUdhwn0GWyo
-   kOvnaIbVFkK3K++hggf8+qbbJkhfTHGO/LpHlGroi1UgkZ846ZbtMVWuF
-   itEWkLpZtfbOu4mxW3TySNe0KpcCaXAYGbDge+V2lfBMj0MGZTnC07J8B
-   iJppbXfGifOVMYqh1IYlterSkWebocRU/g2j9rsZO9hHgSWeHESY/7C/k
-   ci5eRuL5uJ1ibfmsfUQQgADXdNl+46epZcJdrpcQko6w4j66PQgjIoWxy
-   A==;
-X-CSE-ConnectionGUID: eJa0qr78S/uJuDiC54UUHA==
-X-CSE-MsgGUID: xNhFcbgrSdyPbd8ejZ79Fw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5660077"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5660077"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:11:37 -0800
-X-CSE-ConnectionGUID: Brh3GdRhSUCqDErfN1Pqpg==
-X-CSE-MsgGUID: XgNG8MfWQzWT/FIueQBSJQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15045028"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:11:33 -0800
-Date: Tue, 8 Dec 2026 10:11:31 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Matti Vaittinen <mazziesaccount@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Robert IJtsma <robertijtsma@gmail.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 2/2] iio: light: add ams OSRAM TCS3430 XYZ and ambient
- light sensor driver
-Message-ID: <axe7sxWsmakxtMqg@ashevche-desk.local>
-References: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
- <20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com>
- <axafvRaD8vIEnxzP@ashevche-desk.local>
- <CAPcTEm_dZjWEw_Eroc4sZBNR-869EEyi5TvQe_65otrZv2pX=g@mail.gmail.com>
- <3f531a2a-2a8d-401c-9bc2-a277bdac6da2@gmail.com>
- <axbbpqhi7GNlwPtV@ashevche-desk.local>
- <20261208003049.64c21036@jic23-hlaptop>
- <0be23e40-2141-41dc-99f2-53919edfc1b0@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgW9IO2b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1A691F00936;
+	Tue,  8 Dec 2026 08:14:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796717693;
+	bh=mS1tpNfUHtuTaR7q3MXk5k0Qua5Y9ZvlczIwJtcAj04=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JgW9IO2b1pFt/LmNlxq9mzo3EHQvYftSQvme9XA4fAjN5HbHjowUNI75KGm6hno/F
+	 cLMuJ8i8l0WX8ABVAl5kK3qd+hz8iUeOI/AAstcL6pvTzjPtVVyfzmr1Fkd/fmN8uB
+	 BCncVVie1tsXn0FjyiK8VSsi3g5N3ocivX1JgJ450nJv92K1reAPY7UR7Qj/GkPO3v
+	 bMtv32xouIAGyQXPcMPbdqjqgwNl7HaGAtjTGE+c9HywbCA7sEaXhXQP3NpiLKVrsz
+	 WDPpFLLbebcFtsQ8QOOb95hJO0m1hvFb96vYwDV1JCS99c4gVK2vEulRHEw9V4mami
+	 AN189aqyZB51w==
+Message-ID: <sashiko-outbox-255968@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] drm/panel: simple: Use datasheet timings for
+ POWERTIP PH128800T006-ZHC01
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrej Picej" <andrej.picej@norik.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261208075341.1718159-2-andrej.picej@norik.com>
+References: <20261208075341.1718159-1-andrej.picej@norik.com>
+ <20261208075341.1718159-2-andrej.picej@norik.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,36 +61,89 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0be23e40-2141-41dc-99f2-53919edfc1b0@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Date: Tue, 08 Dec 2026 08:14:52 +0000
 
-On Tue, Dec 08, 2026 at 09:52:39AM +0200, Matti Vaittinen wrote:
-> On 08/12/2026 02:30, Jonathan Cameron wrote:
-> > On Mon, 7 Dec 2026 18:15:34 +0200
-> > Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
-> > > On Mon, Dec 07, 2026 at 03:32:08PM +0200, Matti Vaittinen wrote:
-> > > > On 07/12/2026 15:18, Robert IJtsma wrote:
-> > > > > On Mon, Dec 07, 2026 at 01:59:57PM +0200, Andy Shevchenko wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/panel: simple: pixel clock change breaks i.MX8MP LVDS DT
+  compatibility
+- [Low] drm/panel: simple: missing Fixes trailer for PH128800T006-ZHC01
+  timing fix
+--
 
-...
+commit 672f50aa7fc37b17109cca2fc21ad2e0e545c2cd
+Author: Andrej Picej <andrej.picej@norik.com>
 
-> TLDR;
-> - I'd like to have a comment saying why it is Ok to compensate time-change
-> for light channel only.
-> - I don't object the print removal. (Although, I don't advice doing it.
-> Also, print is what 100% of drivers using this API do now, so why breaking
-> the habit here and making this driver the odd one?)
-> - I don't like the idea of adding the prints in gts.
+> drm/panel: simple: Use datasheet timings for POWERTIP PH128800T006-ZHC01
+>
+> The PH128800T006-ZHC01 mode runs at 66.5 MHz with 1368x824 total, which
+> is below the minimum values of the panel datasheet [1] (Ed.003):
+> 70.0/72.4/76.6 MHz pixel clock, 1410/1440/1470 horizontal and
+> 828/838/868 vertical total.
+>
+> Describe the panel with a display_timing using the datasheet values. The
+> datasheet gives only the totals, so the porch and sync lengths are the
+> ones of the EDT ETML1010G3DRA, which has the same totals. With a
+> display_timing, panel-simple also accepts a panel-timing node in the
+> device tree.
+>
+> [1] https://www.tme.eu/Document/cc3eeaa0c96a5ed98ea714eb7a1bab84/PH128800=
+T006-ZHC01+%281%29.pdf
+>
+> Signed-off-by: Andrej Picej <andrej.picej@norik.com>
 
-The usual solution for core debugging is trace points. This way nobody will
-complain for anything, including performance, as this won't be much reduction
-on this rather low speed devices and slow paths.
+[Severity: Low]
+This fixes the out-of-spec timings introduced with the panel entry.
+Should it include:
 
--- 
-With Best Regards,
-Andy Shevchenko
+  Fixes: fd6aa8f2dcb7 ("drm/panel: simple: Add POWERTIP PH128800T006-ZHC01 =
+panel entry")
 
+> diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel=
+/panel-simple.c
+> index a944c34642dcc..3447c63f54c5a 100644
+> --- a/drivers/gpu/drm/panel/panel-simple.c
+> +++ b/drivers/gpu/drm/panel/panel-simple.c
+> @@ -4189,22 +4189,23 @@ static const struct panel_desc powertip_ph128800t=
+004_zza01 =3D {
+>  	.connector_type =3D DRM_MODE_CONNECTOR_LVDS,
+>  };
+> =20
+> -static const struct drm_display_mode powertip_ph128800t006_zhc01_mode =
+=3D {
+> -	.clock =3D 66500,
+> -	.hdisplay =3D 1280,
+> -	.hsync_start =3D 1280 + 12,
+> -	.hsync_end =3D 1280 + 12 + 20,
+> -	.htotal =3D 1280 + 12 + 20 + 56,
+> -	.vdisplay =3D 800,
+> -	.vsync_start =3D 800 + 1,
+> -	.vsync_end =3D 800 + 1 + 3,
+> -	.vtotal =3D 800 + 1 + 3 + 20,
+> -	.flags =3D DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC,
+> +static const struct display_timing powertip_ph128800t006_zhc01_timing =
+=3D {
+> +	.pixelclock =3D { 70000000, 72400000, 76600000 },
 
+[Severity: Medium]
+Does changing the typical pixel clock from 66.5 MHz to 72.4 MHz break LVDS
+output on i.MX8MP boards with existing DTBs?
+
+Existing i.MX8MP overlays for this panel (phyBOARD-Pollux and Libra RDK
+FPSC) assign IMX8MP_VIDEO_PLL1 to 465.5 MHz (66.5 MHz * 7).  During
+modeset, lcdif_crtc_atomic_enable() requests 72.4 MHz on
+IMX8MP_CLK_MEDIA_DISP2_PIX, which has CLK_SET_RATE_PARENT.
+
+Because 465.5 MHz is not an integer multiple of 72.4 MHz,
+clk_divider_bestdiv() reprograms IMX8MP_VIDEO_PLL1 down to 72.4 MHz.
+fsl_ldb_atomic_enable() then requests 506.8 MHz on IMX8MP_CLK_MEDIA_LDB,
+which lacks CLK_SET_RATE_PARENT, leaving the LVDS serializer 7x too slow.
+
+Commit "arm64: dts: imx8mp: phytec: Set VIDEO_PLL1 for PH128800T006 panel"
+updates the in-tree overlays to 506.8 MHz, but deployed DTBs will still
+break on kernel upgrade.  Applying this DRM patch separately from the
+arm64 DTS patch, or bisecting between them, also breaks those boards.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208075341.1718=
+159-1-andrej.picej@norik.com?part=3D1
