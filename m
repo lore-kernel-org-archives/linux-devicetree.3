@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726315;
-	b=WIeCr2etWI/U6c9gZyQhMKBq1XK5+NHqlVGoeq+YJPlHnm7hlILc/Zqe4G9dK0chE633
-	 3WASCVHHyBpQOt+UpkJUqD/+/tsem61pFyBkndnZJNb0wUjFSBjlo3pS3CQw8ol0tLtlG
-	 WJ4sHE2g4nlytcx3I/dcZKrMtRJ9PhOfP2U1cvL7+ZgXqiddCr24PXe58rClaAWmTkYv0
-	 /oNhYh9v04n9FSt3KkLn3wsgdhOULfZH8PirqL6+P2g+IAvYoUUVstlKa6gopd3fw9C7e
-	 gnTtyhGtPsX9IGRb9p08+iJEjiCaGUzDTSXpQgcbPkWQu6umuOD8/E3O7p9GJZ79U8g==
+	t=1796726357;
+	b=Q8aB8BBO219NF8kQSZP2he29xfb3bE5gF59Se5OluZiFXcmBhnQuqer0zrRZuKkYWhj1
+	 qmSQIiZenho08R8mS/7tW1UDfHnuHCXupia2KxG70ucvsgEWgYOADoV4z3G9YkL1rvkAh
+	 JNt7mJM3oMw7Vrfkm0dV2Qji6gP+R7ZfscyfZyjlWnJtQ3yUHqfPyojNqNwHPAu8uwhQi
+	 ABR8qnlSz2NzIlHqPlcXe/vNiTQdqtuBWxIpfMUpybE3cwzUN7nfCsI1GP4q20VEAIYqX
+	 AgowMrPZp+hWSnwWYWxIDt8YYQ6ROirCOCJD9f2QQ0J+KGHQENQPOxwSo+IGhJ/zzfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726357;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=FN/Dp9Zq2NbmcaJmSJn1g+WeHX1akCohqMTH9vaLyn8=;
-	b=j+z3PPdGFGa1wxYOSOF+7NKeAhK9NNeDxrmLRpZqTJqOe2PvW75WQcJuL4N0YjQiM1WY
-	 2dEKTZdmJeOA5+QyniSjav5KymBjoYylZJPwyjlcJPtSrGa/n1hzUxJrMRCh1XQ7d+xoP
-	 q4bOr4mgKUcWEjF3vNiI/B7+3SNdS7SpmpX4tezEg0KFIzIlKtBwHqzGMMzxblXrS1COB
-	 kA9cGx7Ui5uRDmsJm56Jpnp/eUU9frsV4WwKhe/65nco5C5ZMojrMPzi/4UlYMmOxQCDq
-	 McXmQfoiE7PriVuty+KtHl++Hpv6kjj8lzcLls+pXtqLWhpCCdeyxY5JoCr+wMWr8hQ==
+	bh=c1Vh/jvi2B2QjKQbPQBHKHYfcTrIXPlbt7n8w+y77/M=;
+	b=rj2ZPDuKYwF4L53i61az5+J2bhdbMOSZntceiOW9m4cv/1Yl0ccVMSPj1pkzFJYL4O9e
+	 dnzFqRdnRfTy9LSqP6TO90MMg1jWXOnvNkcMSh88q3fZsg37fFi7TfcYyUVWT9bH6fNI0
+	 e6OmYq282OBBMHp0YmiMgtQKH6M3XzgALhNaqh4zYeRZ7r3L2c66RT3oxVJRz3w0Und6y
+	 PycbJgWkoQxSlb4RqpGf2jc+lC+6rM9Kztpl2lWE4rUmoWD5IaTRRTeW/jqMS9a/diRtx
+	 xMU17PS7eZMezPcUeiIvWT+eDhRTJbDa/u37rjm+WM4DP/R05CQiZubA2oqxY5Pp15A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEtIFKM2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LKwEC/Eu";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589F3606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 10:38:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BB30606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 10:39:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEtIFKM2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FF1D1F00936;
-	Tue,  8 Dec 2026 10:38:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKwEC/Eu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7D5C1F0092B;
+	Tue,  8 Dec 2026 10:39:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796726315;
-	bh=FN/Dp9Zq2NbmcaJmSJn1g+WeHX1akCohqMTH9vaLyn8=;
+	s=k20260515; t=1796726357;
+	bh=c1Vh/jvi2B2QjKQbPQBHKHYfcTrIXPlbt7n8w+y77/M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kEtIFKM2J8M8NELfwx7BFhSAUB6BArxmLvWb8TH2SsQZWDpbLfg+ZEJ0KajDEhWmG
-	 x0uHnAH4KejBB/B9XEAYfhvU8rx3vSQ8LUkSMxZ+n1/jMxU1P3rC+QMJ+3Z8dR3dBI
-	 GB4StrYCI1tX7be7Akp38v/9e7Lf0ERAtDUymUy6NmqK4pUqXjF6Vl6VNtx8vXU91T
-	 KsgVcj48+yjSmb9/ZeGQYbq6DM6CSLK2UI5aNl0UpF9G3o2Atx92IshN0v5F5lTM2j
-	 rRj9wBYBKN1XmjR736d4ECWXPvq/+B043vbOCGUOU/UOmj1+iX572MPyH1nEnvwdE/
-	 c/owTi2ErcqEA==
-Message-ID: <sashiko-outbox-256210@kernel.org>
+	b=LKwEC/Eu+B3QF7xDrv29drfENS9ChaswYse3cEAO3n3Frql1Gma7u4/Fc42UFnOo6
+	 DtcTn8m+4Eq74CtVFFVFGxxEVWy4YRrC710cdBkVTq5Fe2cqkSXqxX/iUjGgMhKMEu
+	 xPqYMrIT8vmX5LpOKwXoOq328qHOMT1UEh8F+dxdigdYTecxSJzRSQq/cyFiJjBXtK
+	 Zy+tfrD7pNkzvsrKUjra+a/LEk9QIdLwR4ONuSltfXqxzvaoYf5AyKQUi8iXux6C71
+	 FztxP1Wa1YN8DrANxhTltnCVJDLCpMwb3qNWfcrrfFXtCP6zYssBcSXVCnfB094gtq
+	 v8NpgXCtLodnA==
+Message-ID: <sashiko-outbox-256211@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 07/10] arm64: dts: qcom: purwa: Add camss node
+Subject: Re: [PATCH v4 01/10] arm64: dts: qcom: x1e80100: Add CCI
+ definitions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Wenmeng Liu" <wenmeng.liu@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208-hamoa_evk-v4-7-dd77cb623734@oss.qualcomm.com>
+In-Reply-To: <20261208-hamoa_evk-v4-1-dd77cb623734@oss.qualcomm.com>
 References: <20261208-hamoa_evk-v4-0-dd77cb623734@oss.qualcomm.com>
- <20261208-hamoa_evk-v4-7-dd77cb623734@oss.qualcomm.com>
+ <20261208-hamoa_evk-v4-1-dd77cb623734@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,63 +61,120 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 10:38:34 +0000
+Date: Tue, 08 Dec 2026 10:39:16 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] arm64: dts: qcom: purwa: inherited 300 MHz CSIPHY OPP
-  mismatches camcc
+- [Low] arm64: dts: qcom: hamoa: identical no-op cci0_sleep and
+  cci1_sleep states
 --
 
-commit 86cd75cd705454b52ae95e7530ea83c18b0fa89d
-Author: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+commit 162ce07d65cb8b15eb35b9fb9abb2994cb91e0fe
+Author: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 
-arm64: dts: qcom: purwa: Add camss node
+arm64: dts: qcom: x1e80100: Add CCI definitions
 
-This commit configures the camera subsystem node for X1P42100 (Purwa) by
-overriding camss from hamoa.dtsi and deleting the unused csiphy1, csiphy2,
-and port nodes.
+This commit adds the cci0 and cci1 Camera Control Interface bus nodes and
+their default and sleep pinctrl states to hamoa.dtsi.
 
-> diff --git a/arch/arm64/boot/dts/qcom/purwa.dtsi b/arch/arm64/boot/dts/qc=
-om/purwa.dtsi
-> index 4348dd3d1dc59..1f37512cef5ce 100644
-> --- a/arch/arm64/boot/dts/qcom/purwa.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/purwa.dtsi
+> diff --git a/arch/arm64/boot/dts/qcom/hamoa.dtsi b/arch/arm64/boot/dts/qc=
+om/hamoa.dtsi
+> index 7d540e8394522..bccc5781a76a5 100644
+> --- a/arch/arm64/boot/dts/qcom/hamoa.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/hamoa.dtsi
 
 [ ... ]
 
-> @@ -19,6 +22,8 @@
->  /delete-node/ &cpu_pd9;
->  /delete-node/ &cpu_pd10;
->  /delete-node/ &cpu_pd11;
-> +/delete-node/ &csiphy1;
-> +/delete-node/ &csiphy2;
->  /delete-node/ &gpu_opp_table;
->  /delete-node/ &gpu_speed_bin;
->  /delete-node/ &iris_opp_table;
+> @@ -6342,6 +6420,78 @@ tlmm: pinctrl@f100000 {
+>  			gpio-ranges =3D <&tlmm 0 0 239>;
+>  			wakeup-parent =3D <&pdc>;
+> =20
+> +			cci0_default: cci0-default-state {
+> +				cci0_i2c0_default: cci0-i2c0-default-pins {
+> +					/* cci_i2c_sda0, cci_i2c_scl0 */
+> +					pins =3D "gpio101", "gpio102";
+> +					function =3D "cci_i2c";
+> +					drive-strength =3D <2>;
+> +					bias-disable;
+> +				};
+> +
+> +				cci0_i2c1_default: cci0-i2c1-default-pins {
+> +					/* cci_i2c_sda1, cci_i2c_scl1 */
+> +					pins =3D "gpio103", "gpio104";
+> +					function =3D "cci_i2c";
+> +					drive-strength =3D <2>;
+> +					bias-disable;
+> +				};
+> +			};
+> +
+> +			cci0_sleep: cci0-sleep-state {
+> +				cci0_i2c0_sleep: cci0-i2c0-sleep-pins {
+> +					/* cci_i2c_sda0, cci_i2c_scl0 */
+> +					pins =3D "gpio101", "gpio102";
+> +					function =3D "cci_i2c";
+> +					drive-strength =3D <2>;
+> +					bias-disable;
+> +				};
+> +
+> +				cci0_i2c1_sleep: cci0-i2c1-sleep-pins {
+> +					/* cci_i2c_sda1, cci_i2c_scl1 */
+> +					pins =3D "gpio103", "gpio104";
+> +					function =3D "cci_i2c";
+> +					drive-strength =3D <2>;
+> +					bias-disable;
+> +				};
+> +			};
+> +
+> +			cci1_default: cci1-default-state {
+> +				cci1_i2c0_default: cci1-i2c0-default-pins {
+> +					/* cci_i2c_sda2, cci_i2c_scl2 */
+> +					pins =3D "gpio105", "gpio106";
+> +					function =3D "cci_i2c";
+> +					drive-strength =3D <2>;
+> +					bias-disable;
+> +				};
+> +
+> +				cci1_i2c1_default: cci1-i2c1-default-pins {
+> +					/* aon_cci_i2c_sda3, aon_cci_i2c_scl3 */
+> +					pins =3D "gpio235", "gpio236";
+> +					function =3D "aon_cci";
+> +					drive-strength =3D <2>;
+> +					bias-disable;
+> +				};
+> +			};
+> +
+> +			cci1_sleep: cci1-sleep-state {
+> +				cci1_i2c0_sleep: cci1-i2c0-sleep-pins {
+> +					/* cci_i2c_sda2, cci_i2c_scl2 */
+> +					pins =3D "gpio105", "gpio106";
+> +					function =3D "cci_i2c";
+> +					drive-strength =3D <2>;
+> +					bias-disable;
+> +				};
+> +
+> +				cci1_i2c1_sleep: cci1-i2c1-sleep-pins {
+> +					/* aon_cci_i2c_sda3, aon_cci_i2c_scl3 */
+> +					pins =3D "gpio235", "gpio236";
+> +					function =3D "aon_cci";
+> +					drive-strength =3D <2>;
+> +					bias-disable;
+> +				};
+> +			};
 
-[Severity: Medium]
-Should csiphy0 and csiphy4 drop the inherited 300 MHz OPP from
-csiphy_mxc_opp_table and csiphy_mxa_opp_table on X1P42100?
+[Severity: Low]
+Should cci0_sleep and cci1_sleep differ from cci0_default and cci1_default,
+or be dropped?
 
-Both tables in hamoa.dtsi include opp-300000000 with
-rpmhpd_opp_low_svs_d1, but drivers/clk/qcom/camcc-x1p42100.c has no
-300 MHz step in ftbl_cam_cc_cphy_rx_clk_src (only 19.2, 400, and 480 MHz)
-or ftbl_cam_cc_csi0phytimer_clk_src (19.2 and 400 MHz).
+Both sleep states duplicate their default counterparts verbatim, keeping
+function set to cci_i2c and aon_cci with drive-strength =3D <2> and
+bias-disable.  Selecting the sleep state is therefore a no-op and leaves the
+pins muxed to the CCI block when CAM_CC_TITAN_TOP_GDSC powers off.
 
-When a sensor with a link frequency of 1.2 GHz or less streams on csiphy0
-or csiphy4, phy_qcom_mipi_csi2_set_clock_rates() picks opp-300000000 and
-votes rpmhpd_opp_low_svs_d1 via dev_pm_genpd_set_performance_state().
-
-dev_pm_opp_set_rate() then rounds the clock up to 400 MHz, while the
-power-domain votes stay at rpmhpd_opp_low_svs_d1 instead of
-rpmhpd_opp_low_svs because the PHY attaches power domains without
-PD_FLAG_REQUIRED_OPP.
-
-Deleting opp-300000000 from csiphy_mxc_opp_table and csiphy_mxa_opp_table
-(or replacing them with X1P42100-specific tables like gpu_opp_table)
-would keep the power-domain votes aligned with the actual clock rates.
+Either switch the sleep states to function =3D "gpio" (as kaanapali.dtsi do=
+es
+when using bias-disable) or remove cci0_sleep, cci1_sleep, and the pinctrl-1
+references from cci0 and cci1.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-hamoa_evk-=
-v4-0-dd77cb623734@oss.qualcomm.com?part=3D7
+v4-0-dd77cb623734@oss.qualcomm.com?part=3D1
