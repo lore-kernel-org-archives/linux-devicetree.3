@@ -1,129 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796753559;
-	b=lG5I1u0fbQ5J0DVRmuCbzlr42K7nVoul0nUPz2MdKGsa43zUjpPmfUF/wWlKEYu/iokv
-	 YHIHhC4MZlqjtb7FfAL5AjfKP3Hn/olakmRzGJVdtuEOUiHGYU3jDJUwXqMhUwbqqFL9Y
-	 Rs57zRbht9Ya/IDJebeQRQAeZMOnIejWuy5ftkNrysnjfEC24R4HYEZiysOYmrHuxPNsU
-	 GIqsLQlYpZsJCw64bgg6oYAOvwuywkIN76erwGifHdFUzoiudIbVznTjdrnpOKbJtNFTl
-	 J43HzjNPORPGklWqpUP3rw9IsbHaurdP+A8t1ef3jAFEghemi2LW7r+5OVTkw752frw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753559;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=FI1cqK4icino8NQaYwfpEhVrFiMldJBn5VjFRZ7FfS0=;
-	b=AJ8RW9M69kUxy1OSan4k/8trAWbwM7H7p8TZuW70SRznujGh2pQ3mm/zm8Yns9jIWwSU
-	 0zLmYOFd1+FmS0EVly1blCFWkdmzq+K5yboFjfPYUQHYdrL2JercQ2a7ZWjK6w3fuTbw7
-	 7YzlInIUQ69Skf1b3RfR1XXtfoqIo7/LydZmoVuSuIaCi3EaaI/hVkCRxFH1WBs/pX7Tt
-	 frbGmhca/N0PVQk9UYihKLnHPoS1vQXfiPJ/LVyra9voDZOISUsBfXJg5w/WSo4KYkolg
-	 qHvdS1Fcj62bvEsLzMdOBtiZerdTwxcy1s29hdY9zDQJO0zeJrXdPYUULfNXPvl4vew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=Fqi7rba6;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=SFP28K77;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
-Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796754336;
+	b=wuo9YMlUrGXhaJTVsI2QZTpge/XgIUZl7mHl7atEXaI7ka5CXbuIzULu5bJ/BxD6G/ab
+	 cIdLIlNAGnPwWvU1Ouk7OITHAq0B56xAtQzlnnuoNVYpR1jiA2uV09jVvUAJ85IQrIacc
+	 6zxhxUZyX26aA23pXxvDokuGN2FIcUPWl1SSZ0ZmxU4VyzJwXRHX3t4XjJbSH+LoQMqI3
+	 42K1tuAThf1QqLOXw7KpTYcHn0vyXWEMK3GMeMzt/Fa5m+Ky80jAAfZ2ET+08YWWQ6nl2
+	 VMZLzXk2iSfNwJY+R7RHj3rBlUJrsnqF1D3VLVtXpDQyyrnEbElaJmSWdbaG4YJp6ug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754336;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=k5CABXuF4a2t2gLap5zTU/PAWjEeb+DX+zE7bccjB+c=;
+	b=T90UkoikMfZ0sBRxnRLYz12sPlU9qzfBzlw2pGg2OQAV3cBFmmWzFgYZ4oZq//2df5Nq
+	 3KQVsSjGB3lHjS01ICisMkYvmoMpRBp1z4aiIJL6Oi5dMCMU9SboSwReuNdqI9cfXU9+8
+	 Qql15OMDZj1LV3iNhqjFfOCN+ndK+Szn1q85+n3ovywjnUaIL/xcnlxvZg3Fu/w5xxcAh
+	 YUsBcyp6wd6ap/3pZ+knc7NSq2VRJHA/68QaHEmelesG+0gnUTZ0ePm8Zx7BtOLFlIJQl
+	 CuB0JOHiyVOykPaNOQusqbiKz9XLsGtQJxATSOdmfEPa4uIOFnW7kuB4p9swDdBci/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b="y8ep2Ff/";
+	arc=none smtp.remote-ip=209.85.210.48
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5838B606A31D;
-	Tue,  8 Dec 2026 18:12:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5838B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA7B5606A687
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 18:25:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA7B5606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=Fqi7rba6;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=SFP28K77
-Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
-	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B8I6pJk2500457;
-	Tue, 8 Dec 2026 12:11:52 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=FI1cqK4icino8NQaYwfpEhVrFiMldJBn5VjFRZ7Ff
-	S0=; b=Fqi7rba6Yax5GeRwmiO9QEa3TymLDWqQJLIMhAWU2UXIQGy0rd4yemZlj
-	bPUaZnDfyr2g4IBdV+41EWbPSsHZL+m6yPai8CDVrrJQLYC1270fBzxrC1IdYcNa
-	CtZy53Rt3u1Mc6jnP2IXcjIUffK9gZbac/Rw61jp/5h6Nb7xsjkBMNyDSJVUKt1U
-	f2UqnMwD74M35TRDEIpzEuiA0vmWcUL06EEf8xtkx4EtkcrrHAYctf7Kfhi3Ojnf
-	Tk5CaOY1hFE4cg4/nHIOVCLd3doeM8fuBaLlA+hn0QLATF3TLcvn8B108aV6AKUq
-	glchcgIqgT4LdqbQ92vaG2WjBlpTw==
-Received: from ch4pr04cu002.outbound.protection.outlook.com (mail-northcentralusazon11013042.outbound.protection.outlook.com [40.107.201.42])
-	by m0384305.ppops.net (PPS) with ESMTPS id 4je8cwckvq-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 12:11:51 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=O7HfOp9IO3kawh6pIFQco6NYuWOj8l6Sdi12B+6wGajAh6F9095DHc3lQhqQKGUcBxB8uq25exkUjvfdliex3+mVnelyos9/zPhr/gabqfzrMmv1oonfyhCwm+t67hE4yZ+OJ00Rgr+xKG12ahGdERCTleQKHsXEjM/CZF1R3PQSMP9yyj794XAMhudhBf4hzpT94+8cFDD349gwLjeW/ioSoCShXQNwggMqeBi8l8SEg9Z/83BSLblDmFDLaUhEcM3shwy57lRwjNxb7JVeE5udHvn4R8lf9T8lWwnzYDdd66lWCkY9quxA7R2Sq8IvK5PEDAQxotJgrO5wc1S0Ow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FI1cqK4icino8NQaYwfpEhVrFiMldJBn5VjFRZ7FfS0=;
- b=jgLkL8D7IchDLu5FEZyfY24asbdehRllAASMGQLLYSFUSvwsCEfwCDmq2K1rda58jtpUYBTVeW0cPEcNTSUAao6kcKiJ3Dg/GuIaMhn0RQSovlsaZ3nT/oTbtBN33s7EXlguw8h1sZVXZ15OXruVZuDjS5T1vJqpEAzcgPAKQHF+CEdF/XWxRV7/EwdjqWpyEIhWddScpUtWRREONaeUbmqEfkEUPigfysX7usgvbSATLGYTpWA00uPMoWnlp4GLzAhvz2ZQ6YEJftBG5nbc0yY0ZsU3xNBciyxq7dAuzKdm9c2tNTsVTGj7MRlHBTvkXdt55j1vA8k5e39T9TpTGw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.194) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
+	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=y8ep2Ff/
+Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-862b98b2e47so68655a34.2
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 10:25:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FI1cqK4icino8NQaYwfpEhVrFiMldJBn5VjFRZ7FfS0=;
- b=SFP28K77yEowRUDnKLKp2HxR4M+d6yUNPEG1Xus2OBCOASnftMBZxAcTRcsVCh3oEGvc0f7RGE5/KS4R89nE4PsdeStzOeA9nCwpEKiB30LJkQxqXGPVH0/cgkJg62sKbdaF9IdSzvDZu8+DmCGt4tbJZWk4a6Paf2R0Ghp5pLg=
-Received: from MN2PR06CA0029.namprd06.prod.outlook.com (2603:10b6:208:23d::34)
- by SJ1PR10MB5977.namprd10.prod.outlook.com (2603:10b6:a03:488::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 18:11:42 +0000
-Received: from BL4PEPF000003F1.namprd04.prod.outlook.com
- (2603:10b6:208:23d:cafe::ad) by MN2PR06CA0029.outlook.office365.com
- (2603:10b6:208:23d::34) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Tue, 8
- Dec 2026 18:11:37 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
-Received: from lewvzet200.ext.ti.com (198.47.23.194) by
- BL4PEPF000003F1.mail.protection.outlook.com (10.167.249.5) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 18:11:36 +0000
-Received: from DLEE212.ent.ti.com (157.170.170.114) by lewvzet200.ext.ti.com
- (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
- 2026 12:11:04 -0600
-Received: from DLEE210.ent.ti.com (157.170.170.112) by DLEE212.ent.ti.com
- (157.170.170.114) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
- 2026 12:11:04 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE210.ent.ti.com
- (157.170.170.112) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Tue, 8 Dec 2026 12:11:04 -0600
-Received: from [10.249.35.225] ([10.249.35.225])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B8IB3iG731491;
-	Tue, 8 Dec 2026 12:11:03 -0600
-Message-ID: <919e5c25-2075-4f42-8796-18eb0807dfa2@ti.com>
-Date: Tue, 8 Dec 2026 12:11:02 -0600
+        d=riscstar.com; s=google; t=1796754335; x=1797359135; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=k5CABXuF4a2t2gLap5zTU/PAWjEeb+DX+zE7bccjB+c=;
+        b=y8ep2Ff/agz0DrBk/HJe6QnrahX8qBap7g7su2m1bRuwvQtvvckpMIlqXZ2FCV9qVE
+         nepDGbLkqp0wZNIQ8U28IZkR6iVKNTHJ/42OsJ6hsSqya/IDXr3oEJElmQW+4C3u+fGB
+         ryWURrwxE1J0DH+egkVhd3QZk0MeFJBasIEy5kWPw2zZogLOUplnEdfZjHNSAVpw8Dmk
+         UYzBiKtA8FrhNCZtYFTidcuqMalxjKPluhEhzrjlHC0xzRO4LMBU1bJIp98TFRChvjwE
+         j+U7hWcVnfpCnrOBItMpn8FWh/u4TEnFj4LxiB2+OaSMeIsyeRX1/sy0YZD/4jpwpEu8
+         0rFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796754335; x=1797359135;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=k5CABXuF4a2t2gLap5zTU/PAWjEeb+DX+zE7bccjB+c=;
+        b=yMK0FgRf7QeBEZOGTPwMUNorVFy4w/p1rqyl+twVt2+5jLgw9PDtH7n89q+Sh2w5Cx
+         9imfBfO++PLJJ+tVd/A9P8VyvJyV8LV9XvRmIk2yKNq90thDTLALCYIgEkL+Tc8jQVYl
+         IRAIQDDYvsyMvKtHbmbprD2qwaC/2yxbA6jXVuugg3V9JmAmrC5e/bEymzf0I+VGueW0
+         PEbPRrAfUUg53f+5HzIjLJbVCkUdUIOyriAoPalk/+96t8LUypkVpg6MaEGuoMZ4NYy4
+         ih46WQszqDKYZIRgORRRPXhUYnEh9yOoVKozUBKPdw2xAnr3vJOeGDtfIqUSThvbaEWu
+         2cPw==
+X-Forwarded-Encrypted: i=1; AL+hErFLq2Pe15LYmyb5TjWdq3PJV8iT43u86fceV1xGEX2O5SrtGJcu9k6m/wB30PAQJYYEW8JPsITiWP7j@vger.kernel.org
+X-Gm-Message-State: APuU4Z/j0h8DlnYgZooragOIm2p8TXKlh43RpQzAnAVYLdmfZl5GQjAL
+	0srLOoClJVEmHLMRHDYzMPVE5DAyl+FqAdxDP7AEpppx4WBUwjlZqJhvQzSjL8DEO6s=
+X-Gm-Gg: AZFdTZcOtbi1ar+iffFCLjLqjtejlJ6WUP2Co2v8ypDb64PkmgyIfRpewRSY0oEE6NH
+	fWT43mBTTcgsBsmFLXsOU2TEFNjGWoZIB1PgLujqP+IeHaPbwYepL6L18sy90hcirm+cd+zSXdH
+	mKeGAF19pODuxIN1tpwJIP3g2pJK8XgnLNw9/De+9JdC4e7vazhJxZuq7Soc+P9u3Nsp+TOcpAv
+	lNUmNO3PUEvwwJ7BsFK1kzf80u2+r/FwFQSu8pDWX//71xvFTWMq0DBjP1BuVPzuFDZv8lSHCoE
+	Y/rVNKnZxpUbgODGNzJfCby73BrTxpfXjvu3wtsK95EYEVbZsxVjJ1NhHg9md7pDi3Qqenkq6of
+	yh/0z6lXGcY8l/84/0kkZyZ9jMLrM8LZ0iEhSz5OM/XXrEE+84CEiEeDd48dE8XlEBASZr88wYH
+	q2naxCdIpe/nuUkPH4nM6VX4EEfT/HLL5yuENzSdKQKsqxTpGGrJKzyEfN3eedzwu6eRr7hB/zC
+	qH3KLNS9dVu+xOpdlS13hJhbujIEA7F+ZqkBeASaIS2lF8XczJ5rFUhOx43xIOiwAcsbo4WWKLS
+	mlMvo3d69yZyspn+d1QbPu73PKhv4Zg=
+X-Received: by 2002:a05:6830:4125:b0:862:a0ce:f55b with SMTP id 46e09a7af769-8643c3f5cf7mr121644a34.20.1796754334674;
+        Tue, 08 Dec 2026 10:25:34 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f82f1efcsm14989033a34.13.2026.12.08.10.25.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 10:25:33 -0800 (PST)
+Message-ID: <171e4865-4907-4472-a048-f07c700474ac@riscstar.com>
+Date: Tue, 8 Dec 2026 12:25:32 -0600
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -134,158 +93,199 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 08/22] phy: cadence-torrent: replace regmap with
- readw/writew
-To: Benjamin Robin <benjamin.robin@bootlin.com>, Nishanth Menon <nm@ti.com>,
-        Vignesh Raghavendra <vigneshr@ti.com>, Tero Kristo <kristo@kernel.org>,
-        "Rob
- Herring" <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        "Conor
- Dooley" <conor+dt@kernel.org>,
-        Siddharth Vadapalli <s-vadapalli@ti.com>,
-        Andrzej Hajda <andrzej.hajda@intel.com>,
-        Neil Armstrong
-	<neil.armstrong@linaro.org>,
-        Robert Foss <rfoss@kernel.org>,
-        Laurent Pinchart
-	<Laurent.pinchart@ideasonboard.com>,
-        Jonas Karlman <jonas@kwiboo.se>,
-        "Jernej
- Skrabec" <jernej.skrabec@gmail.com>,
-        Luca Ceresoli
-	<luca.ceresoli@bootlin.com>,
-        Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Vinod Koul <vkoul@kernel.org>,
-        "Manivannan
- Sadhasivam" <mani@kernel.org>,
-        Swapnil Jakhade <sjakhade@cadence.com>,
-        "Yuti
- Amonkar" <yamonkar@cadence.com>,
-        Philipp Zabel <p.zabel@pengutronix.de>
-CC: <thomas.petazzoni@bootlin.com>, Chintan Vankar <c-vankar@ti.com>,
-        "Abhash
- Kumar Jha" <a-kumar2@ti.com>,
-        Thomas Richard <thomas.richard@bootlin.com>,
-        Gregory CLEMENT <gregory.clement@bootlin.com>,
-        =?UTF-8?Q?Th=C3=A9o_Lebrun?=
-	<theo.lebrun@bootlin.com>,
-        Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
-        Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-        <linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
-        <linux-phy@lists.infradead.org>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-8-0b493387347b@bootlin.com>
+Subject: Re: [PATCH 2/2] irqchip: introduce TC9564 SoC MSIGEN support
+To: Thomas Gleixner <tglx@kernel.org>, radu@rendec.net, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: Daniel Thompson <daniel@riscstar.com>, p.zabel@pengutronix.de,
+ mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ danielt@kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261012190245.3988619-1-elder@riscstar.com>
+ <20261012190245.3988619-3-elder@riscstar.com> <871p8vvx8x.ffs@fw13>
+ <6c3c21e0-e499-4b6b-83b9-b4f63e6c9b7e@riscstar.com>
+ <e6d494d7-e557-484e-8b0c-848539e28239@riscstar.com> <87tskrlebl.ffs@fw13>
 Content-Language: en-US
-From: Andrew Davis <afd@ti.com>
-In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-8-0b493387347b@bootlin.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <87tskrlebl.ffs@fw13>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL4PEPF000003F1:EE_|SJ1PR10MB5977:EE_
-X-MS-Office365-Filtering-Correlation-Id: 028b7398-8605-4bf5-7293-08df5556b31c
-X-LD-Processed: e5b49634-450b-4709-8abb-1e2b19b982b7,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|23010399003|1800799024|4143699003|6133799003|261009223027099003|18002099003|921020|22082099003|261028144727099003|10067099003|56012099006|261026140227099003|261102123227099003|261021121427099003|261026121527099003|261022105027099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	xyKF7yfaim9EdtttqQH++Q6QUq0wCnb5uSVYO1MOeqc7x3UxPYCbpGsHOK3tMQoE1zRrqBnQand8uawKOIUiDoynD3fE8o2RmPIkeo9d4D6m5N5sEOSl79NwzQKKC/qlS6mgU9wngR/EOzRCBkTZYc77thg3zLPNtrPfw0BaSQprqHB07PsVSQCxu7fRuMmMsQ+Cw6xfDw9nkQYWTQ1Y7zkPjAXl4wHLnlLOxQxqytl4tQ5nqbl/D5v3NJsW6heS8BA4ZRBVEmCaUvMFIOHxKXXiNZYlvx0mk0QxXltHTsScsUo6ruMqnAl5vp9YqfCYJj+1PqvYev0SFciY7jJhZalxdmRz1SLxlIHF2jNkFNvSczJn9dHWlnzryvduXFPsEgQXRaoKud2mWV8Gadsh9A7StYbB8W4J4qDkGTdlWK/WNALShrJgTuUm2z2iKAPfIrGvjULB45NvxcE+NVrcKKfjGH4E8fqjrHDdx6kGjHGzV/KvCEGX0I6ZxBwuRhx/zCHflAd3yW4NAXUs+AGinDJCp+bjq6JS+4HA3lvmV7Z08ZVrD/NkNiktnscRlMV0a2XqS2uI6giq+AQLKFps6FZmTxOMNtUtgUfCm+ElGKL7/hA/X7yNVPSYbeJJtcC5KpXyMthsRLhRZCP2Qr/zNpYLBTU+dpTRIl+cznASP8LAIHWaH2TDkvFU0EgBfhpLh0yoMNiEWVH+2yL2uiOVfLL/F4ebYYMQvhNXkTiZCaLG8Y9V6e77Y9tbRd7gOeir
-X-Forefront-Antispam-Report:
-	CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(23010399003)(1800799024)(4143699003)(6133799003)(261009223027099003)(18002099003)(921020)(22082099003)(261028144727099003)(10067099003)(56012099006)(261026140227099003)(261102123227099003)(261021121427099003)(261026121527099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	5k33rFg4NnBYK67AOdqG869T9UVGtadCDbwTptUWtGlMMu64gjtSKJ8CnVtqqDP0q0spU59I894ZWAz65PVz7KF5VIFMkuwGSUPwzzC+NrforeAqxVHGb/wzOY6nwumQMkkIa7P3PlYn3u16w1OXWOWTJTU2GVu1OU8XBMmpWb9zGu4gEB/O6Du6F5U7n10v0NsR5Ws+XrG8YNMu+iO21sS2+1P5HwEOkbj+FwwAPqduNrpiod6btIrzr3znwd/B1GRgzAgZN/hHVLwMb5OcwGEvcogXlwiZJD4642d8O/qoBOq63eZTlWld34NEUj4vOStsYqHXtQXBu3eV5vkFclA3LHPeL5j/2bsmaKUlUaMcNBqu59iMOQzBLXKRg/qpjZwiVf7AdDr++Ul8uYqtdCId3f8VYKexwQ7oWb6ZWhugqthqvNm4gv6annOH+es5
-X-Exchange-RoutingPolicyChecked:
-	WMELFLc3e7MCafb2NpA2d+Qvac6mf2Mgiz23sp7zb4Qe3RZkEV1B1LxM++U+H8MLVnn2EfLQQLeJA43vv1fLT8u6CKGKKISeoLarn4T+jhEs77XwYkhjVpO43mSHgjb8KaGMVizTRDsOjPTNMFIok6A4EgU03a+wGvdd5wuCExGF+iavB19C84bNrS9ztj56utDL7Ozc2RLxLdBfhAKW1iicpDV5WRSWfCMmnrWL7CzEsxjIndbkWVSHZUGgm8rG0GxUCpyH9U3uN5bYrBxGEy51sicw6ODnLev4l/y1y3BHZ+vHOxqLTefm7zEaFn3WiFuvakLYYjfagblYHmq0wg==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 18:11:36.9589
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 028b7398-8605-4bf5-7293-08df5556b31c
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BL4PEPF000003F1.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR10MB5977
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2NSBTYWx0ZWRfXw+igSn7qvEbJ
- 5Yxm6D3CeBDl5JJFhd09NTeOZ/xEQp15aNdfqmbX13mb2YoSLlWEFJ+ImXAf9sZx2eaS4Bh9upa
- dPAyGBUIvaRbjTdJXVXm3jHsPF2i+MI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2NSBTYWx0ZWRfX6DvgxtuX8lZh
- 64eNCkNnjNiB+UvkfygMNGqHZM/BRpnylGBwFoaQv32mcR9igzbCZzfl2Th6gO256XR1GqQdTyh
- 5oi654xi71sTczWPWV0y+GjmyRZ8Z1/XrGePOad13uGMj4Tx/6KIryXlPTywLj97wbmjp6uAUUp
- V+p3fHXnqFzj2pPXm3jT3MNz2q5wL6LyYPG5QStlZrf8pZ9d7Pyp9mCoTs/znORYnXxKQcUcnZR
- zQaKNuD18iB7t66On4U74xbrBwh85SN/ScFaNV0U1/RBgAgg3NV77RsV7r/zcN1GwqV75yK7mIC
- 68nTpDMYsM1sn73AiW1BPHUFKrBwY8wqZTUJCuIuj2no3qbFmShentJH7TdGFCD9l8uQDgCLpTr
- 9HR/XhlnYfBJWoaqeLncRJ/EEwAAEgOBvKihIRsJTipM8ndBYeiYXJPqp7kmsvPP8npRfgmOEmU
- PUDCfzqH8dAgwaC4KxQ==
-X-Proofpoint-ORIG-GUID: OTWywW1wOYFME2kj380dFox19C3y5Pxm
-X-Authority-Analysis: v=2.4 cv=AZIkjHXG c=1 sm=1 tr=0 ts=6b184867 cx=c_pps
- a=MKhdtnkEmnO/r5iZxkZDBQ==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22 a=P-IC7800AAAA:8
- a=58Gngjauyl4Owbwzio8A:9 a=QEXdDO2ut3YA:10 a=d3PnA9EDa4IxuAV0gXij:22
-X-Proofpoint-GUID: OTWywW1wOYFME2kj380dFox19C3y5Pxm
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_03,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 impostorscore=0 spamscore=0
- lowpriorityscore=0 adultscore=0 suspectscore=0 bulkscore=0 malwarescore=0
- clxscore=1011 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080065
 
-On 12/2/26 9:08 AM, Benjamin Robin wrote:
-> Drop the regmap and regmap_field abstractions in favour of direct
-> memory-mapped access to the PHY registers. The 16-bit CDB register
-> blocks and the 32-bit DisplayPort PHY registers are all placed at fixed
-> offsets (initialized from compatible configuration), so the regmap layer,
-> its configuration tables and the custom read/write callbacks only add
-> unnecessary indirection.
+On 12/5/26 1:25 PM, Thomas Gleixner wrote:
+> On Fri, Dec 04 2026 at 17:46, Alex Elder wrote:
+>> On 11/9/26 4:37 PM, Alex Elder wrote:
+>>>> You want to use generic_handle_demux_domain_irq(), which allows you to
+>>>> actually implement affinity settings for individual interrupts.
+>>>
+>>> That sounds better, thanks for pointing it out.
+>>
+>> Implementing affinity for individual interrupts would be great.
+>> We have a bunch TX and RX queues with independent DMA channels
+>> so it might be beneficial.
+>>
+>> However I don't think it will work, and if what I'm saying
+>> is correct, maybe you can guide me toward a way we can still
+>> use something like this.
+>>
+>> I'm going to reproduce the core of the function, with
+>> line numbers, so it's less split up and easier to refer to.
+>>
+>>    1  chained_irq_enter(chip, desc);
 > 
+> Missed to point out that you should use
+> 
+>         guard_chained_irq(chip, desc);
+> 
+> instead.
 
-While I welcome a good philosophical debate on the line between
-"useful abstraction" and "unnecessary indirection", regmap is well
-established to be in the former.
+OK, I see that available in linux-next.
 
-You may save a few lines by re-implementing all the same helpers
-and doing raw read/writes directly, but you lose standardization.
-Regmap can handle the fixed offsets you mention just the same.
+>>    3  status = irq_reg_readl(gc, INT_STS_OFFSET);
+>>    4  for_each_set_bit(hwirq, &status, HWIRQ_COUNT)
+>>    5      generic_handle_domain_irq(irq_domain, hwirq);
+>>    6
+>>    7  /*
+>>    8   * Clear the MSI flag. Most interrupts within TC9564 are
+>>    9   * leveh-high type. If any interrupts are still asserted
+> 
+> Most? Better all of them are or you are in trouble with handling those
+> which are edge type via handle_level_irq() independent of redirect.
 
-Andrew
+Each interrupt/event that "feeds" the MSIGEN unit is a level
+interrupt.  I'm not sure why it was worded that way.
 
-> Introduce two helpers to describe the register map:
 > 
-> - struct tp_reg_base, describing a register block (its __iomem base,
->    the register-offset shift and the block offset), used for whole
->    register accesses;
-> - struct tp_reg_field, describing a single register bit-field (its
->    address and mask), used for the read-modify-write field accesses.
+>> 10   * then clearing this flag will cause the (edge-triggered)
+>> 11   * MSI to be regenerated.
+>> 12   */
+>> 13  irq_reg_writel(gc, MSI_MASK_VALUE, MSI_MASK_CLR_OFFSET);
+>> 14
+>> 15  chained_irq_exit(chip, desc);
+>>
+>> The key parts are the loop on lines 4 and 5, and the write
+>> on line 13.
+>>
+>> Your suggestion is to replace generic_handle_domain_irq()
+>> on line 5 with generic_handle_demux_domain_irq().
+>>
+>> The two functions differ in that the "demux" one calls
+>> demux_redirect_remote(), which is able to ship handling
+>> of sn IRQ over to another CPU, via a call to
+>> irq_work_queue_on().  If that happens, the redirected
+>> handler completes asynchronously (right?).
 > 
-> Add the matching low-level helpers tp_reg_read()/tp_reg_write(),
-> tp_reg_set_bits()/tp_reg_clear_bits(), tp_reg_field_read()/
-> tp_reg_field_write() and tp_reg_dptx_read()/tp_reg_dptx_write(), which
-> use readl()/writel() for the 32-bit DisplayPort registers. Regmap-based
-> polling (regmap_field_read_poll_timeout) is replaced by
-> readl_poll_timeout().
+> Correct.
+
+Thanks for confirming.
+
+>> The bits in the INT_STS_OFFSET register represent 17
+>> possible interrupt conditions--8 RX + 8 TX DMA interrupts
+>> plus a general MAC interrupt.  I suspect it won't be
+>> unusual to have more than one condition pending when
+>> a single MSI interrupt fires.
+>>
+>> The problem I see is that the final irq_reg_writel()
+>> call is telling the MSIGEN hardware that we have
+>> finished handling *this* MSI interrupt, which implies
+>> we have handled some number of underlying conditions.
+>>
+>> But if demux_redirect_remote() queued an interrupt
+>> condition to be handled on a different CPU, its
+>> handler might not have completed yet.  And in that
+>> case, we should not issue that irq_reg_writel().
 > 
-> Each access is traced with dev_dbg to aid validation of the driver.
+> As your input interrupts to the MSIGEN IP are level type according to
+> the generic chip initializer in your patch, the obvious solution here is
+> to implement the irq_chip::irq_pre_redirect() callback, which is invoked
+> _before_ the redirect.
+
+Yes, I see that's called by demux_redirect_remote(), which
+allows us to do something before checking the CPU affinity
+and (possibly) forwarding the handling to another CPU.
+
+> static void tc_irq_pre_redirect(struct irq_data *data)
+> {
+>          struct irq_chip_generic *gc = irq_data_get_irq_chip_data(data);
+
+Looks like you don't use gc.
+
 > 
-> Set up the blocks and fields in tp_reg_bases_init() and
-> tp_reg_fields_init(), replacing the previous devm_regmap_* and
-> regmap_field_alloc() calls. The refclk clock structures are now embedded
-> in struct tp_data, removing the need to allocate regmap structures.
+> 	irq_gc_mask_set_bit(data);
+
+On this chip, each IRQ is masked (disabled) using
+irq_gc_mask_clr_bit() (that's what chip->irq_mask
+is assigned to).  So we'd do that instead here.
+
+> }
+
+I'm going to restate what you said to make sure I've got it.
+
+> That's unfortunately a redundant operation as handle_level_irq() masks
+> anyway, but that's harmless. This can be optimized and probably replaced
+> by a generic implementation. We'll do that once we have a couple of
+> users and can see their requirements. So far they are straight forward
+> and very much the same. Let's see.
+
+I think this is the key point:
+
+The reason we want to mask it (redundantly) *before* a
+possible redirect is to ensure there is no window in which
+the individual level interrupt is not yet masked (before
+we unmask the MSI interrupt).
+
+
+handle_level_irq() masks and acks the specific level
+interrupt.  But if that interrupt gets redirected to
+another CPU, masking it could happen *after* the "unmask
+MSI" write performed on the original (looping) CPU.  In
+that case we will have neither acknowledged nor handled
+(nor masked) the redirected IRQ type, so another MSI
+would be generated.
+
+> So if the interrupt is not yet handled, the input line is still active,
+> but the masking excludes it from the re-trigger condition of the MSI
+> output block.
 > 
-> No functional change intended.
+> After handle_level_irq() completes (either local or remote) the
+> interrupt is unmasked again (if appropriate) and everything works as
+> before. If the interrupt input line is still or again active, then the
+> retrigger logic will send another MSI message.
+
+Masking is not a (reference) counted operation, so the
+existing unmask does the job even with the redundant
+mask operation.
+
+> That's not different from how temporarily disabled level or threaded
+> level type interrupts are handled.
 > 
-> Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
-> ---
+> Hint: You could have looked at the two in tree users of this mechanism :)
+
+I see irq_pre_redirect assigned in *four* places in linux-next
+(including the two in "pcie-designware-host.c").
+
+In any case, your explanation was *way* better and more concise
+than me concluding these things from reading that code, and was
+extremely helpful.
+
+
+A few last comments/questions:
+- In both "pcie-designware-host.c" and "irq-al-fic.c", a no-op
+   function is assigned to irq_chip->irq_ack.  They both use
+   the irq_ack callback for non-SMP builds.  We don't, so I think
+   I can simply leave the irq_ack pointer NULL.  Correct?
+- Is it *necessary* to define an irq_set_affinity callback?
+   If so, is irq_chip_redirect_set_affinity() fine to use?
+- Despite what those other two do, it doesn't seem necessary
+   to surround this code in #ifdef SMP (but I guess I will).
+
+
+This is not an involved change (it's all about understanding
+and testing) so I hope to turn it around with a new version
+in the next day or two.
+
+Thank you very much.
+
+					-Alex
+> 
+> Thanks,
+> 
+>          tglx
+
