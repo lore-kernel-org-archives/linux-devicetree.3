@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749742;
-	b=NmOmOkN/aJsZJlvw2PNNM5E4Et3FHPzhVjUHTv5lhXYySSl0iBWxIJGhJHGl09+pAz5D
-	 NmXlIvwS1cfodqR5bslq0HGhspd6rS8xanzZQ3zhsa0351JZam6uWC4Ld0x0qgFjTAde8
-	 DUdMgSMX6WDZwoHxYVmcFi4LUUZ9nTPYN+PxhN3G7wuJP/UzBnfYzB0A71oJ3MOTWEV1h
-	 W//kHI8hxNScuMCJCotiAuDP2iJVb+P6kPVUqbE/aFFGrSDUbjBWDr36ZRvSQ/IMQO5K5
-	 hzTP30tj0taeWGRK39qy0cUSihB6kkEw2a4BnWCx39XxFdc7BJIF46qVgsCfVE+UIkw==
+	t=1796749740;
+	b=0hfR/XvLIxOyD828wk2jSgHyNIpda8GwkP4CjPxr255hCTVb0LWqbuFbtpshnXUG5y5x
+	 DXYBjTTqo0IpzL4cTwUuOSi7Rtic6pIn2iEDv6BBEjPHqxyRb2PLHtYLqVZRiiZvnNWh2
+	 A/OmsFb7qfURT3L4WHahQdEJOVQc2MbDOvZOQQzMgc0x/+uhdFpfAhtNTOEtZ3x7wWbgo
+	 5FFOj+iaWmlPUlYf3MN9P5s235YjNUFvsow3p8snOD2ZlODCGfX+1uSg/KbSEuti2E/Ls
+	 0Z0vYmKNetDxlx1U74Gn57po09JGYnq17M8QzJrtBSCNtSINSNbvIXQFzoik/SKhRRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749742;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PghPa6Wl8qyQnuu1ZAd/GOsb6SgdtL11MmxVjv3u6Ug=;
-	b=twUvi8uIJ8+MgNz5lJ2g6so62kmCx/vRnZa8/79xlHY581q5s3SYfQYygVnPFdPXrdPO
-	 5718h0J+i1NPze8dsrBoQL1ZtM+miPqFNJPxaPYiqQaGPldaRUNj8rwg/LqRIL3yyIxPn
-	 UkQ3lwibcaU4WOyP/VXYOIRgO3iFWRlXZ2TA3DYzLgKTCQbAjFpbLVg+ZlTN5jvcHQdW8
-	 iYoajhjTuEi41lAaS3zTs7ow14EMS+hbzbf+dNVcPQbQxmVrx7WsZKWfwmrbwj57mBCbe
-	 xxKhQPju1NkfKO/B6h1O/fT3Ax6IAjDTuoMtgBRBeko7feOW0y3cRC33BCjnRMpQaXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749740;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EJnGlOkgMMWC9S1YpB8EzWr8FOPeitfmUDTUZxgXYWY=;
+	b=fk+NT4I+EUWfAq7qLDoqkS4j781/fuJhZ8JsrorT6KisGk+MmgvHej6cydJWgu0ZnPw9
+	 EDKkFZFR70HPKmC9HWC0JIS4Mh7+KCXfNstFHqwuOUskXnvyShSBpPnE9fwmGiQGDO2VN
+	 2A0gkR4OHh7uaW0Yi5ADDc9ZY9Xx/c7GKmEW3AKAM1Qy4YUPNltCdZp1AnnD88quFIbbr
+	 yWkZyUQH4Ctk9aOKDV1RbBVN2+TI24OxIktlIPmBWwJVC5FvXo/UdyJ5M9owUDklQIOZc
+	 6ypsDmMv5R7l9XI5BUlt6TYUpRanxh2jt6TYS0NeTPEw3b8S+iKgYZhSMIheFcThCOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJU2vYj1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dY7sm0wo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37756606A681
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 17:09:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B8A606A31D;
+	Tue,  8 Dec 2026 17:09:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJU2vYj1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9CD1F00936;
-	Tue,  8 Dec 2026 17:09:01 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dY7sm0wo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B07201F0092B;
+	Tue,  8 Dec 2026 17:08:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749742;
-	bh=PghPa6Wl8qyQnuu1ZAd/GOsb6SgdtL11MmxVjv3u6Ug=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RJU2vYj1w0MZiawIM1HppB3PZ2l50aOOb+CzRamRMjuikN+G5j6kF3/d1ym5TQPyR
-	 zKzwlBPCplZMKuGqQhy0xQk/126OfD09U7T4KKbDZgh/sj40J6Cwuo2C0fDX1c0OOA
-	 kceGw57dIA6n0GkhzRNEsFQTVULpBTXzqi+40EmRmW2f7hdzwRrqQQhfr0UPE108Nh
-	 lg+q7m8PGNo0xa8UlvGqEYl7RdS6MlLpsVG7yRUpdjVd7tHGTKOx85rZ6ooKtJCKB+
-	 /0Iw4s2EytdiZ1+Axh+DMMkDjeuDIxviGtqUhjAfKVck9kyTyL61HBKulY4J6qt1O4
-	 wVvO7jZ8WhNrg==
-Message-ID: <sashiko-outbox-257141@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/4] ARM: dts: rockchip: Add support for RV1106 and
- RV1103
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Weihong Guan" <weihong.guan@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208165948.1280063-3-weihong.guan@gmail.com>
-References: <20261208165948.1280063-1-weihong.guan@gmail.com>
- <20261208165948.1280063-3-weihong.guan@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796749740;
+	bh=EJnGlOkgMMWC9S1YpB8EzWr8FOPeitfmUDTUZxgXYWY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dY7sm0wo5lB2mcQ1dRo83AQw64hluXhH37lynlgTKo5/4/eXrkpx9bSkmr4nwslWO
+	 b7tdKQzemUYPSZ+UvvReYKjqrVvD4EloBBb8GyiJIRV0tzw0iIWSWWm6LDGDqP6oQp
+	 dF/Yn+Om/88Gzh/Ij9RYr4UtIvGdAysNRd535G3ppkAkmjt7sxlR5l4HZ/C+QnT4OG
+	 n4HTcgOImgjHARb0jgQbaNHWfAjkzV44YrRrwM+D6TueO7wteMYrJ9dOhVTyXGQqJu
+	 BWz3MLgUsXGpiaSiyYP3RK7YZh/bpGUfbYM92w8lO+yu2l0lfximAbL11T/3xfpVnJ
+	 oNu1jpxlxRMIQ==
+Date: Tue, 8 Dec 2026 11:08:57 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Liu Changjie <liucj1228@outlook.com>
+Cc: linux-riscv@lists.infradead.org,
+	=?iso-8859-1?Q?Fr=E9d=E9ric_Mah=E9?= <frederic.mahe@cirad.fr>,
+	Yixun Lan <dlan@kernel.org>, devicetree@vger.kernel.org,
+	linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Vincent Mailhol <mailhol@kernel.org>, spacemit@lists.linux.dev,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH can-next v2 1/4] dt-bindings: can: flexcan: document the
+ SpacemiT K1 controller
+Message-ID: <179674973739.971613.4625315173391793960.robh@kernel.org>
+References: <CH5PR19MB997156F41FAD95AC9CE2D38588AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
+ <CH5PR19MB9971564E2459E076181DE69D95AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,55 +64,23 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 17:09:01 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CH5PR19MB9971564E2459E076181DE69D95AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ARM: dts: rockchip: rv1106 saradc reg size 0x100 truncates v2
-  registers
---
 
-commit 1ded8b7bafc004f35b0676b382a319c31b7ddcd6
-Author: Simon Glass <sjg@chromium.org>
+On Wed, 02 Dec 2026 22:57:19 +0800, Liu Changjie wrote:
+> The APB clock controller on K1 gates the CAN0 register and protocol clocks
+> independently. A nonzero clock-frequency makes flexcan_probe() skip both
+> clock lookups, leaving the driver unable to enable either clock.
+> 
+> Require both clocks and the reset line for the K1 controller.
+> 
+> Signed-off-by: Liu Changjie <liucj1228@outlook.com>
+> ---
+>  .../devicetree/bindings/net/can/fsl,flexcan.yaml    | 21 ++++++++++++++++++++-
+>  1 file changed, 20 insertions(+), 1 deletion(-)
+> 
 
-ARM: dts: rockchip: Add support for RV1106 and RV1103
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-This commit adds the base devicetree files and pinctrl definitions for
-the Rockchip RV1106 SoC and its RV1103 variant.
-
-> diff --git a/arch/arm/boot/dts/rockchip/rv1106.dtsi b/arch/arm/boot/dts/r=
-ockchip/rv1106.dtsi
-> new file mode 100644
-> index 0000000000000..5c164f1cf1fd7
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/rockchip/rv1106.dtsi
-
-[ ... ]
-
-> +		saradc: adc@ff3c0000 {
-> +			compatible =3D "rockchip,rv1106-saradc";
-> +			reg =3D <0xff3c0000 0x100>;
-> +			interrupts =3D <GIC_SPI 62 IRQ_TYPE_LEVEL_HIGH>;
-> +			clocks =3D <&cru CLK_SARADC>, <&cru PCLK_SARADC>;
-> +			clock-names =3D "saradc", "apb_pclk";
-> +			#io-channel-cells =3D <1>;
-> +			status =3D "disabled";
-> +		};
-
-[Severity: Low]
-Is the 0x100-byte reg size for saradc too small for the v2 register
-layout?
-
-In drivers/iio/adc/rockchip_saradc.c, rv1106_saradc_data uses
-rockchip_saradc_start_v2() and rockchip_saradc_read_v2().  On every
-conversion, they access the v2 interrupt and data registers at offsets
-0x104 through 0x127, past the 0x100-byte aperture declared here.
-
-While bare-metal Linux currently masks this because ioremap rounds up to
-a page, it leaves the driver accessing outside its claimed resource range
-and breaks bounds-checked consumers.  Other Rockchip v2 saradc nodes use
-a 0x1000 or 0x10000 register size instead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208165948.1280=
-063-1-weihong.guan@gmail.com?part=3D2
