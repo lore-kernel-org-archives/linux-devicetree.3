@@ -1,151 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.38
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796713241;
-	b=uyPa6cy76/FfZ4N4l4yCZCY8YH3mwgwbsMe6RD+N9Fd8bm23WaSvtCDZiN61yYMHTBbf
-	 IQzgCMo1s8NY/W7CJKCj1DR3QpZOzfStxHMJW379AtlesE7r2ot6dPHRFkujIC97t0H/J
-	 UvTUwk6hWZ6IWNi5fvg5VZQQS1AK/1WGpCsvt/7cwDB3g17/zw53pz5112UAhdGxCtEax
-	 tdrPPRkMbhlL0H84OBXDPE1vwOj0wx2osUPhhwJnbBV6CbICYYrCCQcSkCQSRBVOAElzX
-	 C18YrxpPdPFZqAVwvEhY/0l8TokTFH9w+xd5Kl15jZuGbhDAPaZ5jGJ8XX2oVXm+AKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713241;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5+BZay01v6gkRueG0wlu1lYJIsdkxG1/Dy/7HFyBy5U=;
-	b=cxzEa79tYmpNdLIZVVw3dCSYVTjm/u3RoxTVrPMm/if5nIj0k/uRmuUkzcAMDM0zcgfE
-	 VwWmDAgkSksVwb3pqG0newqzM03fF2nQf3ljMVJ8O1qbBMCUYKdhMXnkbnV1HHZZ7AomV
-	 jBdTf0x3r/3Swh4XoNwhzpjKa8nXtU5+d2H9+1MrA1mOGPtthky6ppR94XI6ZdSBBUhtG
-	 ZNAnQA3kr/9mG06kUjPqDHkhVLd/cAEmI+gIJaXUozy4di4rVeqvotVLwZs9ucP3StDdb
-	 gk8kigdhfOQalRMJPpqBN3hZssHfyIIBdbQ+7IvCA5rKfCR49ZKrCeEHAdp4YrAF+qQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=AnRwcg0C;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.38
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011038.outbound.protection.outlook.com [40.107.130.38])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796713315;
+	b=MtlB1WhUqqsZOD2yuar8j+b6Up4i5d8hKByu9pG5V96gkJ8VV29oHgT08MVsrC85SGMi
+	 /nVzgPliTdNaQNHC5o87a5jnIJfyiXVsxEI4DXrU3Fi3GeXH99LIVg04dj/W4rAJbCG3p
+	 os9DPMCR4O+yhkT7QwpRn4h/EJFhpYz132HqhIrBkQ6KbKALfLaMEOUwv8Yp+QOkWrEhP
+	 eegC/QORgftI298drEcyMPyZCRVPL1GeSLMY1/4AsRd71MsJK8uByqHd7Ub7B4aM/41WB
+	 TDeS/QIXvtIVA5RrIb/j9B/i4Wn3AGKwrPISoJDbn8QOGj3C10aBo4CSvMAETBFXAhA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713315;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=LHKEoLVZafMc65Z6cVmG+2AYn7UVF2HnF/E/sRR0nfs=;
+	b=mir3XDYBssWVz/9Llzpkc1D5UGcIdMEKNNMywSV52FxBeRnMiD3uxglL1XKmD2PXLFls
+	 MOCmN6lt+TP8zd+/RJpq7W7jZbwnuc0Rg3w7dMvt6OSqa/zorPWru2qL4dh0Ww0WNVoEn
+	 74io0wn9QGFaDnhlfFXa3hOWbzGNKFGZkPOL1KBix1CXjBqs21+r8Hyv9hgc+Ikt9tlk1
+	 z9OwiUeR2KD6k8s97gAs8YCXpQPvVsgPhCFW86UxOC6eCoSvb1gwHjJVImyQmcUvVo7qA
+	 aaYVf3HaHHgU2w5T/uq71kZrBFAcPiQ4kDF6JEbzaO5P+FVnuISsMc65t9F4z1HurNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoIghSQL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE819606A689;
-	Tue,  8 Dec 2026 07:00:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE819606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08570606A31D;
+	Tue,  8 Dec 2026 07:01:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=AnRwcg0C
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qk9YZwuVM2cqx/pBiQrUfJnEKIOb+zfKzoTprUz8j+F75jb/s7pV//dKu6k9dhbh5OJHRLkRWgU2QMf7frhz/8lx1aQ9qCAGP7FX0PSEotdjHyfyx2vy+RH/jVc89Etmq006HX7miq1ooEbRJTSG44obTqPszS3buUN/w/3tp/GmauBVKQ2D/4NmhxL6bD/99OFK4JKkkJg55pD+obTcEU2VWaOxH17QOrxxqq0ZNDNyp5nkw+ThL28fNmRWXmjoYsd6InM91AKOXQyJjp74A26R5Q7nG8wQi8Idjd2x5dsj0e0N4M9lY1ROrv/+XeNHNd/cXsDLvLy5f6uHmkI+/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5+BZay01v6gkRueG0wlu1lYJIsdkxG1/Dy/7HFyBy5U=;
- b=bOAFzo7AHy9z3GgX376RRW5NFVwn0FwiS92DL012VTqmHOnc36bqdNly+1CMGdpmwVlCWusNSQsqDJXV1ulQxRMU+8J+A4TsCdDF+XmXQg7uHnlcVxi2Kyz1czbSkKA9cdXLguRSNhmB+28NytLWfPmO9/8Kn4W4Hfjcx/bvwpOrXuLRsJozwcsA/KsXOjwdyAJmT9QXGESATgDmfQetUKgARjBVpPeM4AS6PEaCJAPDDf1N+rfzAAR4o7Qdbaplo8mx5aLx+E8rOnhGgxg7iheqRVLqRXJHDD+WTJvDjJwqbNYqP1y83x3w3o3Pp1RpNjQOhHhZKai///TSDzgy6Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5+BZay01v6gkRueG0wlu1lYJIsdkxG1/Dy/7HFyBy5U=;
- b=AnRwcg0CVtZ5Qr7zj+gV1n9lt7gNX4RzkbQjboPJJk7tw1dpfsdB4PLLYfFH3satWs5RY1q1yUKf4zpfRNFkI/HMIU/O5lZ1iOqM3FPUY0urEiluOP6X3kUZv4uKfxrU+mCvmHMOYjjsQe8wDB3k+57CBjzKXBldI1EmnrZ5Ni+aSXAfEU6OLr6cU0TTW5idqBFRgs7Enp2r+/MeOL/ManfS0AVEyeJIcfx7RfqAMAPITbUa9y1VcU99C6e4eMHphjHrGlEnoXCxjleqbCyPXT+XDH9nEFKBEUu2BeDPNb7mj7WIxH+/IoubAWz/4J7+/0+lWwGQjW8t5U5Ro6dNjQ==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by AM8PR04MB7220.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 07:00:37 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 07:00:37 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: "Clark Wang (OSS)" <xiaoning.wang@oss.nxp.com>
-CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Vladimir Oltean
-	<vladimir.oltean@nxp.com>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, Clark Wang <xiaoning.wang@nxp.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "Daniel Baluta (OSS)" <daniel.baluta@oss.nxp.com>,
-	"frieder.schrempf@kontron.de" <frieder.schrempf@kontron.de>, Rob Herring
-	<robh@kernel.org>
-Subject: RE: [PATCH net-next V3 4/7] net: enetc: add i.MX952 NETC blocks
- control support
-Thread-Topic: [PATCH net-next V3 4/7] net: enetc: add i.MX952 NETC blocks
- control support
-Thread-Index: AQHdhi1Q3AWpV6EcwEe1aQjFAzzANbdStVfg
-Date: Tue, 8 Dec 2026 07:00:37 +0000
-Message-ID:
- <AS4PR04MB9338A41A6341D87CDDE3DA0A88562@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
- <20261207092735.3028324-5-xiaoning.wang@oss.nxp.com>
-In-Reply-To: <20261207092735.3028324-5-xiaoning.wang@oss.nxp.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|AM8PR04MB7220:EE_
-x-ms-publictraffictype: Email
-client-request-id: 53534e02-ea2b-4bda-aef5-db4b30c207b5
-request-id: 0722eddd-4b8a-4a55-65e7-08df54f8f6af
-x-ms-office365-filtering-correlation-id: 0722eddd-4b8a-4a55-65e7-08df54f8f6af
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|19092799006|376014|7416014|23010399003|1800799024|4143699003|11063799006|261009223027099003|18002099003|22082099003|3023799007|56012099006|10067099003|38070700021;
-x-microsoft-antispam-message-info:
- yZLVj6v/P3gQ/F/75A1exVAwo0ZsNQNn3K2f6TrDDq3N2GQfyRyeLgtobPVHtvVjpLv5vsNkoU2oaavHQsJ0seWQhTpe3CYlR+Jkid73hLemvtGIDY0nSEJy2er+bdjGREnPMhmhdwI+W+3P0CuJx//zv+f74UqY5VxWLCVyqQDQf+xauaEVBWegMkWFq1WRM/xW8Dfr1jEOEfSzjeJozTRULELpLo2tmbxWpIsURf8b0TuFnoZ1m/K7iARBMqZmRocFVso8haU+OUOFe0I4/U8bSqD53jbGSql9ZJ6IglI1/hWTEtXvXfH//SEYeCZHVSLSx5Kp13h3wvchLW2gLownOTmfJ0moYbivVtOYkkM1eEzAjIRsAUpgzbAS8F7mOXPo/5g8JocP91H+8jxDfxbZJQjNls9KBQksC1nMuRkFAXEuBVfzF7/NnHvEkS6O1IWUTvf2fBgzXFORaypsTjvGqdHmIkKZnmBFBRnv+degh66pAsKryA3Vs83VLI7h3GKXhBPsz9cfkMVLG+bQzSmyjrt+1olYinYv/rm6MUBL9M/UWLL1bo2LWuBtYcki4HTvbSFD/POyTDnFeuF2gR4lGpZsZrhKuHxw9gOhWh7L3obWV+Yp3ROQMd7PsTVf6DQOaOCdMYssJ5R2Dk/fFipLyCtmy62lBoqS2/pSxgNcwVwGdRu5ZsIVQeLuOgYfJO8+PnZ8bm3jgY3hCIhrqI5fAsp9auU6cigrIrQygRI=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(19092799006)(376014)(7416014)(23010399003)(1800799024)(4143699003)(11063799006)(261009223027099003)(18002099003)(22082099003)(3023799007)(56012099006)(10067099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?d6tEe3Y7OD8W8/Pf8IzSheKROPN+6GphIAsBo1o2PRNaMOv8wEgwZHSDVPLN?=
- =?us-ascii?Q?nNxNRJRL9rCCL/UtADoldXCY48hHfQJ4SjRAefpcnAjjzL9F9B6Gmug0kvXS?=
- =?us-ascii?Q?L/ELgR11AwUTfEeai5JNsNSq/SBKHDI2ULtvJgtXxeeziBR0YlvQcusXJCIG?=
- =?us-ascii?Q?Gj86Uyi4srDMwZKkNRqlLxEP7nc9zbVbuxdaNpEaJB4Tr+xvl8gFu8epcZmy?=
- =?us-ascii?Q?aaWGSM4N1OpBRuER/XeofYspVkuEK42GmfC1nADF22Cu+LFhinuN3e2gN8J2?=
- =?us-ascii?Q?z6KacSCqLpyAFgJ5DX5KVCWkkSkG4n3Nmkc2BoMOVnDqacwOk47kxATO7BAe?=
- =?us-ascii?Q?6N/ntrq0JjciN9EMORB1jk1LrF+xoigXN/UTBzl8JISiLsURt+PqT9qYronu?=
- =?us-ascii?Q?u5HDyycCMxV9cL27ni7rq7tr2ZEGBlHtqIuJZjDcSe59Bx0tKwFBzDbWdbdj?=
- =?us-ascii?Q?Sf978eurmSPB1Qr29eM2BJJmP0wCixhnpYamupbsMbnPS/2L0ShW6tsTHxrc?=
- =?us-ascii?Q?Q8s2uYcD3ihKfno3yORLCa0GPxn7lq3VudDei4kJOrFfCaBoZzVu2fGw1ep9?=
- =?us-ascii?Q?Ndb8ucbIaVKskMhG/rvZFB0tfa8pEndzS2nHa0dVbcr/roRvsIyhk67aJjYl?=
- =?us-ascii?Q?DQR+O/nPldfzaUKSZagRuqIgxC/fdXlOhzXSp361dTSUGPihvbrKNXaOY/wU?=
- =?us-ascii?Q?18fB6fmDXBI5wtoS4uZfeDtjMIDaP/g2MK9FNPb3XgkbZ/wilb9nl5rReYUA?=
- =?us-ascii?Q?zabkLEFT1QNGX511J+Q2dp1HwSIsW2H1QfX/Msct6pD4O7Ci5VRzSEsDFgPK?=
- =?us-ascii?Q?SkLLsHT8YPtq4DPb7ZBRPosjeiVB78iG/NibvzA7OCTEmwe+y1494a+HDl5W?=
- =?us-ascii?Q?fe2iyHJcB4TSAzmWJheXhBuetP7dsAFRKC6KuGSoqaR9GSU4xypFHjTcki0v?=
- =?us-ascii?Q?rqFo9RCAw1SrxiuqGt+n77B+OsodKKWFSbvLqo1oZVQZpNq0DPoYbJMYg15K?=
- =?us-ascii?Q?q82ZmKx5YKvEeNOLc19prjW5QZ9aqyXrdtIWJhGKrnKrIDwxPVDieikCxRJk?=
- =?us-ascii?Q?cRnRDyLGiwhbzGsT9yyqpVHU8y4IktxWHakXDtFD1RRaYPy4hR1v9dWFy1wZ?=
- =?us-ascii?Q?NERkApQv+DmmaAmzpCkqw73E91Myav12bx0sv4aJP7gztYxzG5gar5rqI5zn?=
- =?us-ascii?Q?qvgopkl8gq1+ZPsz0KVzkSYOFNDdPsozsKiKYpJtwsKMpi6ax/6eV81DwXPY?=
- =?us-ascii?Q?/VVIaRNQT5HkVdcTlBo8zdTFqa4teZC31Yc5g3pvMBhN/u53CI1BBeOrk66a?=
- =?us-ascii?Q?KLcBle/onfX83mYD4zYf+jxbuA92jM3rTs28R3W+tP4niL9F2s9V+rLmRm18?=
- =?us-ascii?Q?PQLXm/mEba/udbwQoJT6E7g2YPAxucs+NtVD4vLoMyMunTQfXG5/gYHKLKeb?=
- =?us-ascii?Q?CpM944OcE5XMC49dQL60YVdrXlX26DMasgIZ402lbLmD0EbWGhnMOIVuP1xw?=
- =?us-ascii?Q?+jdgLI51lO89VNiByimhynULljSWqVOyoPOWiCBsxIgDZ7gBDE3ANAJXCLDc?=
- =?us-ascii?Q?L9cVfn8Ka5plQCKnkQSd84QqZhvH/SxV9K5Ks3tMTGxwtdsClXF3+FW/jwm0?=
- =?us-ascii?Q?yZjh6c3jGKpHyOEbP8qLIFfY/NzvwtjVmt8Bkyu4QZZK7Djcsup0SzokAE5k?=
- =?us-ascii?Q?HdSpxciAUqy/XksQM0MrsIyx7WweKBA/EP5c7XFZyD7IJSIg?=
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoIghSQL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21F001F0092B;
+	Tue,  8 Dec 2026 07:01:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796713314;
+	bh=LHKEoLVZafMc65Z6cVmG+2AYn7UVF2HnF/E/sRR0nfs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eoIghSQL3LL9FYVHljRlmpBBUjApbbPAbD0992SOG3kMwqdL6DZOSxtL2z/nFQ/tg
+	 Qarqv3G/Kes3hJIJUjl2HEURRILaK68fx/WEm9qdlXxfkLl/ZPqF566GUnlKO92osx
+	 P0zBOryAYvmIO27lbUAWGPISQvgBDqpBq8Xn9jmS5Q02oxAzVNVPHwUsHovO7ZJQgj
+	 a43KvTaDmg+4lspKgYBDl5YPbQL6RRSf4DKVNXgw0JIGeMJpP0Y+jNfuR3SjFfFg1o
+	 idp9X4T59NKvatBhFvqZYy6R1LtWC5N5Kw7w9wmRa+IJ1JWi7MCTsbOWRO1/qIlm4X
+	 BF6n+zrenBBpQ==
+Message-ID: <sashiko-outbox-255901@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 3/3] arm64: dts: amlogic: a9: add CAN controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "zelong dong" <zelong.dong@amlogic.com>
+Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, linux-can@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, "Marc
+ Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
+ Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
+In-Reply-To: <20261208064513.857997-4-zelong.dong@amlogic.com>
+References: <20261208064513.857997-1-zelong.dong@amlogic.com>
+ <20261208064513.857997-4-zelong.dong@amlogic.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -156,41 +62,103 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0722eddd-4b8a-4a55-65e7-08df54f8f6af
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 07:00:37.6907
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 2moEZIiwnDd+8SGZVGgP01hbcufcW5LmqjfJjIZdu4fhRWfg810F5ETU7k5hWwmUwt+b94gn8mfTDnrm/zD9zw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7220
+Date: Tue, 08 Dec 2026 07:01:53 +0000
 
-> +static int imx952_netcmix_init(struct platform_device *pdev)
-> +{
-> +	struct netc_blk_ctrl *priv =3D platform_get_drvdata(pdev);
-> +	u32 val;
-> +	int err;
-> +
-> +	/* Default setting of MII protocol */
-> +	val =3D MII_PROT(0, MII_PROT_RGMII) | MII_PROT(1,
-> MII_PROT_RGMII);
-> +
-> +	err =3D imx95_netcmix_get_mii_prot(priv, &val, 0);
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] arm64: dts: amlogic: a9: flexcan0 breaks DTB build with missing
+  headers/labels
+- [Medium] arm64: dts: amlogic: a9: flexcan0 maps filter clock to per
+  instead of PE clock
+- [Medium] arm64: dts: amlogic: a9: CAN0 power domain off drops
+  top-level register setup
+- [Medium] arm64: dts: amlogic: a9: flexcan0 configures edge-triggered
+  GIC SPI
+--
 
-I see imx95_netcmix_get_mii_prot() is also used for i.MX952. Now
-fixed_links_mask makes sense. But after further reflection, I think
-checking fixed_links_mask in imx95_netcmix_get_mii_prot() is
-unnecessary. Because the mii_proto can be parsed by
-netc_of_get_link_mii_protocol().
+commit 23750599227def11020dc721fbebea0cfd615df2
+Author: Zelong Dong <zelong.dong@amlogic.com>
 
-> +	if (err)
-> +		return err;
-> +
-> +	netc_reg_write(priv->netcmix, IMX95_CFG_LINK_MII_PROT, val);
-> +
-> +	return 0;
-> +}
+arm64: dts: amlogic: a9: add CAN controller
 
+This commit adds the FlexCAN controller node and CAN pinctrl groups to
+the Amlogic A9 SoC devicetree, and enables the controller on the BY401
+board.
+
+> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi b/arch/arm64/boo=
+t/dts/amlogic/amlogic-a9.dtsi
+> index 91f4cf319b0d8..7f25f6c8c6a63 100644
+> --- a/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
+> +++ b/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
+
+[ ... ]
+
+> @@ -190,6 +204,23 @@ clk_msr: clock-measure@48000 {
+>  				compatible =3D "amlogic,a9-clk-measure";
+>  				reg =3D <0x0 0x48000 0x0 0x1c>;
+>  			};
+> +
+> +			flexcan0: can@3a8000 {
+> +				compatible =3D "amlogic,a9-flexcan";
+> +				reg =3D <0x0 0x3a8000 0x0 0x3200>,
+> +				      <0x0 0x3ab800 0x0 0x3c>;
+> +				interrupts =3D <GIC_SPI 82 IRQ_TYPE_EDGE_RISING>;
+
+[Severity: Medium]
+Should this interrupt be IRQ_TYPE_LEVEL_HIGH rather than
+IRQ_TYPE_EDGE_RISING?
+
+flexcan_irq() checks RX, TX, and error status in a single pass and exits
+its RX loop when can_rx_offload_irq_offload_timestamp() returns 0.  With a
+level-sensitive IRQ line, a flag arriving while another source holds the
+line high prevents a new rising edge and wedges CAN interrupts.
+
+The binding example in commit "dt-bindings: net: can: flexcan: add amlogic
+a9 support" also uses edge-triggered flags and should be checked as well.
+
+> +				clocks =3D <&clkc_periphs CLKID_SYS_CAN0>,
+> +					 <&clkc_periphs CLKID_CAN0_PE>,
+> +					 <&clkc_periphs CLKID_CAN0_FILTER>;
+> +				clock-names =3D "core", "ipg", "per";
+
+[Severity: Medium]
+Does this bind CLKID_CAN0_FILTER to "per" instead of CLKID_CAN0_PE?
+
+flexcan_probe() derives priv->can.clock.freq from the "per" clock, so
+this uses the glitch filter clock rate for CAN bit timing instead of the
+Protocol Engine clock.  Both are assigned 80 MHz here, but any board
+that runs them at different rates will compute wrong bit timing.
+
+> +				assigned-clocks =3D <&clkc_periphs CLKID_CAN0_PE>,
+> +						  <&clkc_periphs CLKID_CAN0_FILTER>;
+> +				assigned-clock-rates =3D <80000000> , <80000000>;
+> +				fsl,clk-source =3D /bits/ 8 <0>;
+> +				power-domains =3D <&pwrc PWRC_A9_CAN0_ID>;
+
+[Severity: High]
+Does this break the amlogic-a9-a311y3-by401.dtb build?
+
+amlogic-a9.dtsi does not include
+dt-bindings/clock/amlogic,a9-peripherals-clkc.h or
+dt-bindings/power/amlogic,a9-pwrc.h, leaving CLKID_SYS_CAN0,
+CLKID_CAN0_PE, CLKID_CAN0_FILTER, and PWRC_A9_CAN0_ID unexpanded.
+
+In addition, neither &clkc_periphs nor &pwrc is defined in
+amlogic-a9.dtsi or amlogic-a9-a311y3-by401.dts, so dtc fails with
+unresolved phandle references under CONFIG_ARCH_MESON.
+
+[Severity: Medium]
+Can powering off PWRC_A9_CAN0_ID drop the top-level CAN0 register setup?
+
+A9_CAN0 in meson-secure-pwrc.c does not set GENPD_FLAG_ALWAYS_ON, so
+genpd powers the domain off when register_flexcandev() calls
+pm_runtime_put() at the end of probe.
+
+flexcan_top_level_init() is only called once during probe, and neither
+flexcan_runtime_resume() nor flexcan_chip_start() calls it again.  If
+the 0x3ab800 top-level register block loses state on power-off, the
+timestamp and glitch-filter setup is lost before the interface opens.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208064513.8579=
+97-1-zelong.dong@amlogic.com?part=3D3
