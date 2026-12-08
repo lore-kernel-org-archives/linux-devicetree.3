@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796715379;
-	b=aV0M9eWiVeqJJ5rC1gKPDOVKQDKRSHfUhA8iwB5SRQXPGhXJq4yTHQrpQWjnw4HLQ6sZ
-	 EyYQ7atlmCXroEhZdhK2jioXYBrwtPjP4E+7B/4m1PSuHLptAkVMyXUv3GbEkRhF4TRIj
-	 tqtDvO9uN8jchpEKHqguRTwcrak8+JtXoS5Y+UnKDk40jNXLihmTQWFdlz1WBAcVxlo42
-	 eLqXdcZIEHO/N91bE9iIziGQ5pOICY+IEHyudpETCv4pKbo2xw8YLCt1MKgWsAY/wVGYD
-	 /4EYt7ngAyr3f+QfRSKagwHdRi5hcsjb2xU9QFgzKd5jVEOJb4hYGg7UkhQ8k24S/mQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715379;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Wyl/x1rhKgznAGieDEdIJtH6Xk5hKjgAeWKshGAbge4=;
-	b=d3JX8IV3b9sJVS8N1VjPjemr0WTEQbjk3+PA2bOAdzYoWnJuggs/vbaFvO81LDZBdJbu
-	 HJIarn8LjEecaxHSoq7yExkGpEV1epskV0njWcrfw7nSlw09Dc6rbCF9EAYafOYJdJKu2
-	 iYj9MIxUIoRHWXB7iueLMwqjP91mF3meEZhhzQ0XfUahymSYYtzDPdwiOzBHcgcH3SiQP
-	 rCah/AUbUg35z8HjzF0VVY1Q5JYrDsX68mxgKt7zH/oQF/1pT7HTQ/qKHYaBDUtklW0ns
-	 1ODegLvN8TtP9DDufRgr48ljbmwyYk50+vNZ/OkPoGrLppDt6WnGI7MzuOzj8/4l6hQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gP9gMSS5;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796715658;
+	b=5crhqEsqyCggTKyTZajZHZC382iF1bt3lwLhm7973fSflh3IqFS1bJ8RrP7tMxdWU8ho
+	 3eRPFD/qmd2/fPRGDkncdNQvFCktSaLH6T3pdhrtLkUjpG5lQ60i3qxZTu67e9YQ4QcB1
+	 xHG3Tk3lKfDAEgywfNTAKp6PEXR4ssDWYNZwEZnUnjTVtzmQ8ubRxxaqXlW8mAmq9O3V1
+	 N/0mXlDxHaLRhcf580yciIzF0zev/BIyZF714CWmDfPGnMnPCh82DB5P2Q5MsH5QVwh9w
+	 5pwsVFA06SGiQuj2o/twDntsIpExVA6fNmW/Pq5vH6nrLFOer+5uRANwTVwWCJ+YF+Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715658;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=elVktcMejxlaSYfoYYkQ1zitClq+T2NjjHl0KdjQC9w=;
+	b=GoWjUp7nZgQc+Z9H7CRpCUSVHNyZ4oKRzgTPmFvh2Glh9rYN7JcNBw2RjikcMAMivvXs
+	 wE9wFGmKGEpIdwu47YnPzglKWYuhF57lvthCpYEKC3LkRqZEUKzQlKfvc3s1xTOYXtwNy
+	 EiXpV/ncJxN+F1AC9BdFAzo05OvIAZCh2+1M12bED1EtylulkEiFK0ZReT0FMVCLg12yz
+	 LP8/DVDkouvPEnqtANabMamLC+JFnVBCS0H+l/T2uqNk+0OjLmhS5C1V1NQB8eto0FuTe
+	 +SkfddrLyosHFlKxnYgT02YdOpglj+NgkR1X5b7/JcLiR9L/EDcW4GsKDvoaqb8YSBw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="X/q3WCEq";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02FDB606A31D;
-	Tue,  8 Dec 2026 07:36:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02FDB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F688606A33E
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 07:40:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F688606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gP9gMSS5
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X/q3WCEq
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b10d24345dso34772307b3.3
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 23:40:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796715657; cv=none;
+        d=google.com; s=arc-20260327;
+        b=d6tmMuh00T9vBWtEhGKYVAAVzHohahkbVrbzKtxbQyghT8kKh2nLRrHkUdULXr20qJ
+         vLqs/2V9AnGO2GmKAFzeSTtuOALfhBG00bWVyzAfv5r1ulowpRqPVxd4enZu2eISWbKS
+         s0ITlLniClZF5kEjsKDPCuIVcEukFu5GHy4PF154jr034bZILyOtSWCc1WqlaUPgB13N
+         I0wU4eZO5mTAzWCchCYODRdrJKxXNUZ9/oNXA0g48GcyMRQInVB8HZJUJFL30WRJICHp
+         +b4+sxjQCCm4xmqjyOZxyGHbyOQdOMyT2GCB/jzsqCk9Hb/48Z59BKzHJqy9Ro4DO71G
+         HNUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=elVktcMejxlaSYfoYYkQ1zitClq+T2NjjHl0KdjQC9w=;
+        fh=lV2w+U8FNc2cgznQzIDFFbqwk4Qai7Wf5gmvxXYquIs=;
+        b=K5PLum4fQm0C7/gDvnDReiEFkTd77LlIj8q1CHyVVvApOkzHdUEtArPVIdyY7zq54l
+         phWHBLB/82Sv+lO7lOZOpGic9qiI9tm+L09x8o3v+4WQ5maBQ/aXHxOEpTyYRZHlU8Sf
+         NO6Z882PCe79w7HeuivVYTmr8NGrBmMU9nEFGZJxFjkzKLr6Ac1rGaTGc4u6YpzSBMtU
+         YwL9yz1PAPUdLswUcb3rWHP9PLEJi7cI42C7zQYWTqmOf3SmqyUUWC4+WCvfgsP2a9cl
+         FBsKiFzkVgXPviDl5XJnzbw0Bgak0wwKlt6lYYqBuQz0xui8K3EB1Axwvn1pc17TbB7T
+         bZpQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796715379; x=1828251379;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Wyl/x1rhKgznAGieDEdIJtH6Xk5hKjgAeWKshGAbge4=;
-  b=gP9gMSS5k0T9LzVAaTvH4oGs4OMVH1wy0Y+OpDjtUa4ECZc5Ue33OaWD
-   0KLs3oqDQybiG0RCIkiUIGmx7w3IBBML7OhrJb5s/jw6i+7VwZRWATn+7
-   FrGYGhoqT+iTsy8YzwhBty3r7jVpT8c6LTLtP9eWXSH980USGT7zdPZ1O
-   GjNYXODn+MCP/a+in98qA7iNr+jKEOjuTO3b7YtLODLiWxOFstiV2JBQq
-   m/MfyhcS9zv+mp38tNKhqrBjW6jyQ8eGOBRTZnY23jiP+hQxekbMe4Yf/
-   RrodlColn8WDk65yCwX/iKQQ8CKuyvOpW0Ju64u7u6qZ5ZtP17noNBYyJ
-   g==;
-X-CSE-ConnectionGUID: 7XdXZyCRREiHQpKCh8xmXQ==
-X-CSE-MsgGUID: LE/3RnhcRG+/unwmQReQsg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5550482"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5550482"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:36:18 -0800
-X-CSE-ConnectionGUID: fCGaMomtTtyqxntRd2Ws3A==
-X-CSE-MsgGUID: 9cQQE4E9T0KNuqdR7e2NSw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15047659"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa009.fm.intel.com with ESMTP; 07 Dec 2026 23:36:12 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 3008699; Tue, 08 Dec 2026 08:36:11 +0100 (CET)
-Date: Tue, 8 Dec 2026 08:36:11 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Mika Westerberg <westeri@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-	linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
-Subject: Re: [PATCH RFC DNM 08/15] thunderbolt: nhi: Add pre_switch_suspend
- hook
-Message-ID: <20261208073611.GE3985361@black.igk.intel.com>
-References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
- <20261124-topic-next-20261116-fsm-mvp-v1-8-a9b45c69cd38@oss.qualcomm.com>
- <20261201074132.GS953667@black.igk.intel.com>
- <4c624d11-4528-4b3b-937a-2a4e784de8be@oss.qualcomm.com>
+        d=gmail.com; s=20260707; t=1796715657; x=1797320457; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=elVktcMejxlaSYfoYYkQ1zitClq+T2NjjHl0KdjQC9w=;
+        b=X/q3WCEqJ93XrSGBsUAgeFamTH3F6rRim2kEjGTet2ktMvUrkKho/dB6kBD43d5awX
+         iZn1tgJrueB+KHvRqym+Qdtl24hZ2m4hLFJpf/tO/v5rrP8rUsNRR92fzmakA1Z/XQa1
+         oSgzWZiErTBTJnetfz5S9i6CWelU2GFRZRqxjXAjih4F4jCXkP4nlpO2MvIV7/304B6y
+         y72SWmJHeYxnww4qOAU6QyZ1waE+DgtONhYXIALmpD48Be13ybN9b6P1LzhrvMc+V/+T
+         2AOBUpFDSCFYyMfoTMggxt06/PVeM/xJh1MUDD8FBaD+iuvL7J6zhQPnvta89JJCHWuF
+         E9MA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796715657; x=1797320457;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=elVktcMejxlaSYfoYYkQ1zitClq+T2NjjHl0KdjQC9w=;
+        b=CWXwq2ogy46mqEZfYM5m0LYZ+/EGHnrIEhc4L9Lr1/GK8R9ql3pGPpZ4jAeVDpa8hy
+         C+va8BUUa6ksn2Z+/4FxA71bmInrhoaAKQ0hd3iOFHaU6d0f/QZYiqdVHB5/ltP0avLD
+         uadbrvqk95H1n3JQQc1fnDoe5B6hTYxjTHVRc6tYOaRO2B5bzTMGYtR2iPp3UGqTfeU7
+         1CRPJka8G/nBIIUshMV4XaJuReD96IO7K65L9H2aFux6AvZJqyNg7lIToI9MAmzh1/8a
+         YaXs5jPnDrNMjUtq94g7rgUD+iOLp4f4hYq2GHwwNFzbCLpng0VW+jawLaLzQ4RWqchK
+         BctA==
+X-Forwarded-Encrypted: i=1; AL+hErEm3GesZJi491SgZe6G9TyhpI2cqEjNSfmoYtio+idT6rGjeyQNdXViu6qzMkevHqqU7Kf8FNq7SXNi@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHzPQBKp8LRji1tvUrYVf9L3UxXiNm3fiwMVPyuHeQen07oSvm
+	dY8g8085/Nx4SN9+uXa3mN3O0sSdmLW5EpVxEUNk4WMXz1/etGtQNFhVhQWNZuqxS1mHMhdGHeV
+	/hilEpTS86hOJ8Qm1p3LvP/EooEruEO4=
+X-Gm-Gg: AZFdTZcTHS3eqe1p7dc2YK8ki5jFkq1DSBiXVZOTbYMMnsSnBrSV6p0g17+nzAR6MEa
+	cnFq1IkSJHzv6qmhzBnFXoPZsgf+ecEOJ//H209Q+WDJA+UV96qyqq5tQVEgjAmFyvgPQkuZh7Q
+	zaXC2eFL1QaLHgtUay1qB5ydnZPIoUKWMyHtFrz7+Q0M36Q0+OtmMXGfVQTl3gFKa57A6N5aBzO
+	moHV6b3c0KCZiz46NkT2EAD98+qLsr7qLqSeRu1gxUy0iZjcA8hVI2M9yC94stN7AiwAqtfjhrI
+	SwB1BQRzYXhWTdrdn462BsQsyCJG7TpSkU6hXDsNlR+rc+cftrfRQWdrtwQVwR4io8BMUp7axq6
+	OvjKiurXgpx+DYM5i/yabBWUF3buRn4aKj6Oev9o5Eu4ye5oibdB8UN19M55dljPWd2UmvRRw1s
+	BZvP/Qf94iD+vYc9GfrJiaZ6dfSw==
+X-Received: by 2002:a05:690c:7205:b0:8b5:cc63:8114 with SMTP id
+ 00721157ae682-8b660d4bd4bmr61234157b3.32.1796715657076; Mon, 07 Dec 2026
+ 23:40:57 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,72 +105,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <4c624d11-4528-4b3b-937a-2a4e784de8be@oss.qualcomm.com>
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-3-5981a5a9700d@gmail.com> <20261207-untrimmed-justice-525cc8fe8bed@spud>
+In-Reply-To: <20261207-untrimmed-justice-525cc8fe8bed@spud>
+From: Michael Reeves <michael.reeves077@gmail.com>
+Date: Tue, 8 Dec 2026 18:40:45 +1100
+X-Gm-Features: Aa3M54qKY9b2czTLNcpJFDyqnUoNm5o7WwSeyTsBO5B1cauj8yr8iNjH3lE_avM
+Message-ID: <CANpmGNsQdrXprW226x5-kJAuZV-GwvrCaeuZD2fy1ZCB5LdXmg@mail.gmail.com>
+Subject: Re: [PATCH v6 3/8] dt-bindings: input: apple: Add DockChannel HID transport
+To: Conor Dooley <conor@kernel.org>
+Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
+	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-input@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hi Conor,
 
-On Mon, Dec 07, 2026 at 06:01:18PM +0100, Konrad Dybcio wrote:
-> On 12/1/26 8:41 AM, Mika Westerberg wrote:
-> > On Tue, Nov 24, 2026 at 09:01:37PM +0100, Konrad Dybcio wrote:
-> >> The Qualcomm router firmware requires a three-way handshake during its
-> >> suspend routines as the OS writes the SLP bit to a connected device.
-> >>
-> >> Add a hook right beforehand to allow synchronizing right as it happens.
-> >>
-> >> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> >> ---
-> >>  drivers/thunderbolt/nhi.h    | 2 ++
-> >>  drivers/thunderbolt/switch.c | 4 ++++
-> >>  2 files changed, 6 insertions(+)
-> >>
-> >> diff --git a/drivers/thunderbolt/nhi.h b/drivers/thunderbolt/nhi.h
-> >> index 71f750451aacae6ca2f8cb37bd8ae7fc5a029818..9bafb84cf60adbdee1f1f083732719e951b88c20 100644
-> >> --- a/drivers/thunderbolt/nhi.h
-> >> +++ b/drivers/thunderbolt/nhi.h
-> >> @@ -53,6 +53,7 @@ extern const struct dev_pm_ops nhi_pm_ops;
-> >>   * @release_ring_irq: NHI specific interrupt release hook
-> >>   * @is_present: Whether the device is currently present on the parent bus
-> >>   * @init_interrupts: NHI specific interrupt initialization hook
-> >> + * @post_switch_suspend: NHI specific hook to call before suspending a switch
-> > 
-> > pre?
-> 
-> Yeah ofc
-> 
-> > Also the tb_nhi_ops starts to look like a collection of random hooks. I
-> > would really like there to be some logic in it rather that let's put there
-> > everything.
-> 
-> I think that's what every 'ops' struct trends toward, in general.
-> In this case it's vaguely "a set of function pointers that the
-> NHI driver can provide" and I think it doesn't diverge much as
-> compared to other function tables across "<protocol name>
-> controller driver" in the kernel
+On Tue, Dec 8, 2026 at 6:35=E2=80=AFAM Conor Dooley <conor@kernel.org> wrot=
+e:
+> I'm curious here, where is the actual variance seen here?
+> e.g. what causes a, for example, t8122-dockchannel-hid to see both trackp=
+ads
+> with STM and without? Different SKUs of the laptop?
 
-Yeah but it cannot be that each "vendor" adds their own without even
-thinking if there can be some common logic everyone can benefit. Now we
-have Apple/QCOM/MediaTek adding their "ops" so we should find some minimal
-common ground here.
+Yes, it depends on the laptop model/SKU. Specifically, whether the SKU
+has a haptic touch trackpad (exposes STM and found in MacBook Air,
+MacBook Pro) or traditional trackpad (does not expose STM and found in
+MacBook Neo).
 
-> [...]
-> 
-> >> --- a/drivers/thunderbolt/switch.c
-> >> +++ b/drivers/thunderbolt/switch.c
-> >> @@ -3660,6 +3660,7 @@ int tb_switch_resume(struct tb_switch *sw, bool runtime)
-> >>   */
-> >>  void tb_switch_suspend(struct tb_switch *sw, bool runtime)
-> >>  {
-> >> +	struct tb_nhi *nhi = sw->tb->nhi;
-> > 
-> > USB4 side should not call into the NHI like this.
-> 
-> This was my immediate idea for how to synchronize this. There's
-> already a couple other functions (nvm_authenticate(),
-> tb_switch_add_dma_port()) that do it for the exact same reason,
-> to get the ops pointer and perform some NHI-specific action
-> immediately preceding/following some event
+So, the SoC alone (i.e. t8122) isn't enough to tell, because it is a
+device external to the SoC and Apple could pair any SoC with any
+trackpad depending on what they want to do.
 
-Those are bad examples, they predate USB4 and I would like to get rid of
-them as well. Definitely not add more.
+Their current lineup pairs less performant SoCs with the "cheap"
+(non-STM) trackpad and more performant SoCs with the haptic (STM)
+trackpad for business reasons, but this is just a heuristic and not
+reliable enough, as a discussed by me with Krzysztof [1] and Yureka
+with Rob [2].
+
+[1] https://lore.kernel.org/all/CANpmGNufv4_PM=3D1D1E-KRNQOuCPj8k+sGUJ1Y2Hk=
+kAtoSuL0Ow@mail.gmail.com/
+[2] https://lore.kernel.org/asahi/20260925-apple-mtp-keyboard-final-v4-0-30=
+4c267518f4@gmail.com/T/#mc53edc016ef1484c18e217b941b927bbf86f2cea
+
+Thanks,
+Michael
