@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697061;
-	b=Uu/rSu8PrYC2CgUwnFoDKVJowOmE0V6NUv+8wd9lUyUsrmi3ymdIIOxbVfeoL5rqaIML
-	 4fGeTLJXvhxsElQoRslaHRd3E0ZNDCS+CZXmE1ccalAOQN3vLqsZ7r0A71xWrMHgHJTUe
-	 ux5/AKWlamH2X0PvoIh9Qx0Oqa6sBoxzl4R+whCCYlFR9p3JIDbuAKtJuzHBClE27yGCg
-	 zMnn3T3ZoaGy8frOkM09eSZ4usT7rGz7vXkMNvARpQcgPCAZrycx3kBYGuauaFfkO5JvE
-	 J0BG0rMTzjir/qror4uneSbfCvF1iDjYybeLw2In6x7NDzcTDxomRLwgcOxPQQrBd/Q==
+	t=1796697116;
+	b=bVPuJNHi3FDVuumx1/8QdCO7OVNoVN9BjgmfcaNpXHzDyhjvgrkZXOfqrCfF31wpRu+h
+	 UYuyQBrAJzvx9UjDLk7RXUQd/IrlI2ewkwm259qlN07Z668AypWYZnh1eDWQdAXuKH4vU
+	 +u1N1UZ6QA2sE0A6XqP8qunEXlkCat8XtaxIOMXjtHqZ2beD2Otx8mrXvmZJSeOso2KAH
+	 phHlR1IAby6mKsdMPhY3nMYyEtsshmXepvJUDO+oBZc9UZ/7Wwl5Qwb7fOihAyjRbMMwl
+	 wxtZqZTnntXYKVc+rAXvtmrmKEEjyHWkVypaS1xbGaP9AQEm0ZmGQQs0j7IuMoAQJog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697116;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Ks7wifo4nAbfSBv1EmbEp6oP8mBC9duBhORszMbVCNc=;
-	b=aw3Ot79xgNWHchhG3xig1u6+UcH2Cn5K1VPTMkicIz7HYRTYrK3S4Bs4fzEmsFfoyOkT
-	 dSHRqjeurBTHaXR8L65BQKXH8HkwOa3aSZOegDA81xSBZXUZtMOUipxapK7vkc5iter9E
-	 TorI/xdHKo5ZywPHLjOJhAxY15/WPhqUe7LoTjH+lT1qrz0mmqAFMeWvqmQ3w5Easn8fh
-	 Il2udITPMCNOR2Mhssp2kvUnMYFuJy/6DExy7kVB413DVe/jEGaxxEncSSfgkwczRBL0q
-	 lohfeN9x2I8HAf2bO/N2eiBBBdo6+9mqcmcq7HfB0eI2lCdFrocv4bKKvwMdDB0Z7ng==
+	bh=fwJGyc/1L8fgUvgdLMW/BsnmdPKNtLvokaJTm5efad0=;
+	b=THHP99DCbkhHBOOC2elNlS6gVgS6q5dXEZerAJ9nhtJ6+lgPVxczvIclwDjuTscbfMAT
+	 n6ZAxaf2ilXkIHrPhRbJnXWIpXadnFigIEx8o6gjY2sVctE3Wg9hMczIfmyZnEaYv7LE/
+	 fwLi8hP0FH2mtvgAFKRiqSwG/dZk8h6lJ5VKMqpxM4KuDxLmMaACS+ZltslmFRjJ6PN5B
+	 l94na6z/XfsP54CPsXmpXmlO9QDk1yy/RwMDulKQPP5nTF3S2+hLmbGm+99XTgYd0E616
+	 bTX5/xXVXqE4pnJPbqnBIqSFc2pzONT30P39Hu+xoC7aVA+tdvJxgQaogWvwtIt9KhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHnqGBUY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Dwkm/rmV";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 374EF606A32D;
-	Tue,  8 Dec 2026 02:31:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EFF606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 02:31:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHnqGBUY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D25F1F0092B;
-	Tue,  8 Dec 2026 02:31:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dwkm/rmV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4320A1F0092B;
+	Tue,  8 Dec 2026 02:31:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796697060;
-	bh=Ks7wifo4nAbfSBv1EmbEp6oP8mBC9duBhORszMbVCNc=;
+	s=k20260515; t=1796697116;
+	bh=fwJGyc/1L8fgUvgdLMW/BsnmdPKNtLvokaJTm5efad0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OHnqGBUY7ULN9m70xmcMHY8CqAg7Ylw7Zxy8y3uXMM1j7Xah786JjKVZtwVaADRFE
-	 5v7IKAquNiaL0+hVtH8XVPNdIUCWBbCv4F/ek85i/eLOT7Lpool75Xfv+aTqGi719c
-	 oCws1CoQ6I4rloS9h/S23lTBCtzVBjesnYjr8M07Zr74rtOMBpTgzEZGJbzxfBSp5W
-	 fNmcbLlL19LIupx0HmCzPikIGyPSM8ae5RRpxjFR0UsU+kNvLjCCZXLRK1rTENk/b1
-	 xtONipx5R7Ui3kQyzEYINQHhYrlaU6AhluVTwdLRmaJ+Uhm7nccKkQQQmgzqENYWqE
-	 pKaqmkQMmJmeQ==
-Message-ID: <sashiko-outbox-255641@kernel.org>
+	b=Dwkm/rmV7xBBwws0R6wTbtiHQQ8OZwuIWOr/lqlWju7+akvZqWuQYO151Z/xwSDh7
+	 9/xtjb+g3bUvDd2rPk2p24sHPFMn+WWgveU/QhZ4CP8a1qaPn/nHoaZP/hsoYr/LLO
+	 24R6f/UUoCoLNXFzc71/shh4vQnileTDlidklftDFwCxm4fVM75wIts89J14JqvH26
+	 k9PD9PP+We0iRmzh3LwuUMJOGd7u9TS+hxqYxECM1SZBTyZfL67o3lr0GeN4DxmKuh
+	 ZsAJNJuK9sCDWmTY9lB6OjtrHAWick0gxyQD3rQns6c7ChGemAPB7CARKFR9YIkzmw
+	 pO+GFyEO3vtgA==
+Message-ID: <sashiko-outbox-255643@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/4] arm64: dts: allwinner: a133: Add KickPi K5C
+Subject: Re: [PATCH 09/11] iio: frequency: admv1355: add RF filter control
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rajan Yadav" <rajanyadav0307@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-k5c-dt-v1-v3-4-e133fc771748@gmail.com>
-References: <20261207-k5c-dt-v1-v3-0-e133fc771748@gmail.com>
- <20261207-k5c-dt-v1-v3-4-e133fc771748@gmail.com>
+To: "Rodrigo Alencar" <rodrigo.alencar@analog.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-admv1355-driver-v1-9-4d025b50725c@analog.com>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+ <20261207-admv1355-driver-v1-9-4d025b50725c@analog.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,65 +60,80 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 02:31:00 +0000
+Date: Tue, 08 Dec 2026 02:31:55 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] arm64: dts: allwinner: cpufreq fails to probe on
-  sun50i-a133-kickpi-k5c
+- [Medium] iio: admv1355: low-band LPF overflow in
+  admv1355_read_rf_filter_lut()
 --
 
-commit dfe98d4fbb8a6a119df15faddedfe571e05f510b
-Author: Rajan Yadav <rajanyadav0307@gmail.com>
+commit 0bb114a829dc3db479676cd6a3ddbfd8e05b692f
+Author: Rodrigo Alencar <rodrigo.alencar@analog.com>
 
-arm64: dts: allwinner: a133: Add KickPi K5C
+iio: frequency: admv1355: add RF filter control
 
-This commit adds a devicetree for the KickPi K5C single-board computer
-based on the Allwinner A133 SoC, enabling the CPU OPP table, PMIC, eMMC,
-microSD, USB host, I2C RTC, status LED, and debug UART.
+This commit adds filter_low_pass_raw and filter_high_pass_raw attributes
+to the RF output channel, using the bypass registers on write and reading
+back the scaled filter LUT setting when bypass is disabled.
 
-Link: https://lore.kernel.org/all/d4d89cf9-884d-424b-927d-5b6692f50327@arm.=
-com/
-
-> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts b/a=
-rch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
-> new file mode 100644
-> index 0000000000000..75ea2a107481a
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
-> @@ -0,0 +1,226 @@
+> diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/adm=
+v1355.c
+> index af95f8a8ed54b..d92655f67c1fc 100644
+> --- a/drivers/iio/frequency/admv1355.c
+> +++ b/drivers/iio/frequency/admv1355.c
 
 [ ... ]
 
-> +#include "sun50i-a100.dtsi"
-> +#include "sun50i-a100-cpu-opp.dtsi"
+> @@ -1069,6 +1080,154 @@ static ssize_t admv1355_write_lon_calibration(str=
+uct iio_dev *indio_dev,
+>  	return len;
+>  }
+> =20
+> +enum admv1355_rf_filter {
+> +	ADMV1355_RF_LPF,
+> +	ADMV1355_RF_HPF,
+> +};
 > +
-> +#include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/interrupt-controller/irq.h>
-> +#include <dt-bindings/leds/common.h>
+> +/* Read back the RF filter setting applied by the filter LUT */
+> +static int admv1355_read_rf_filter_lut(struct admv1355_state *st,
+> +				       enum admv1355_rf_filter filter,
+> +				       unsigned int *val)
+> +{
+> +	unsigned int band, data;
+> +	int ret;
 > +
-> +/{
-> +	model =3D "KickPi K5C";
-> +	compatible =3D "kickpi,k5c", "allwinner,sun50i-a133";
+> +	ret =3D admv1355_filter_readback(st, ADMV1355_REG_RF_FILTER, &data);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (filter =3D=3D ADMV1355_RF_HPF) {
+> +		*val =3D FIELD_GET(ADMV1355_RF_HPF_MSK, data) *
+> +		       ADMV1355_RF_HPF_LUT_SCALE;
+> +		return 0;
+> +	}
+> +
+> +	ret =3D admv1355_filter_readback(st, ADMV1355_REG_RF_BAND_PHASE_Q, &ban=
+d);
+> +	if (ret)
+> +		return ret;
+> +
+> +	*val =3D FIELD_GET(ADMV1355_RF_LPF_MSK, data);
+> +	if (!FIELD_GET(ADMV1355_RF_BAND_SELECT_MSK, band))
+> +		*val *=3D ADMV1355_RF_LPF_LB_LUT_SCALE;
 
 [Severity: Medium]
-Does cpufreq fail to probe on this board when the root compatible only
-lists "allwinner,sun50i-a133"?
+Can this return values above 15 for filter_low_pass_raw in low band?
 
-sun50i-a100-cpu-opp.dtsi only defines opp-microvolt-speed0/1/2 properties,
-and &cpu0 sets cpu-supply.  Both sun50i_cpufreq_match_list in
-drivers/cpufreq/sun50i-cpufreq-nvmem.c and blocklist in
-drivers/cpufreq/cpufreq-dt-platdev.c omit "allwinner,sun50i-a133".
+ADMV1355_RF_LPF_MSK extracts all 4 bits (0..15), and
+admv1355_filter_fwu_prepare() does not validate LUT entry bytes, so a
+low-band entry with bit 3 set produces 16..30.  That exceeds the [0 1 15]
+range advertised as available and fails with -EINVAL if written back.
 
-As a result, sun50i_cpufreq_init() returns -ENODEV without setting
-prop_name, and cpufreq_dt_platdev_init() registers cpufreq-dt directly.
-opp_parse_microvolt() then rejects every OPP with -EINVAL, so
-dt_cpufreq_early_init() fails with -ENODEV and leaves cpufreq disabled.
-
-Adding "allwinner,sun50i-a133" to sun50i_cpufreq_match_list and blocklist,
-as done for sun50i-h618 and sun50i-h700, would let sun50i-cpufreq-nvmem
-configure the speed-binned OPPs.
+Depending on how the hardware decodes bit 3 in low band, masking to 0..7
+before scaling or clamping to FIELD_MAX(ADMV1355_LPF_BYPASS_VALUE_MSK)
+would keep the readback in range.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-k5c-dt-v1-=
-v3-0-e133fc771748@gmail.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-admv1355-d=
+river-v1-0-4d025b50725c@analog.com?part=3D9
