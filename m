@@ -1,82 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.83
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796745393;
-	b=ljyNK6CwN44OH6H2jdByxNc1tgI14tbq2h47s6fpxDbjZOHKW3EgjvsnrJS3Hw6WVgO1
-	 lKPxGEOmwvJoW/tdfhnc+Xh3MKwWHiM329KEWb2eKwhArejb4ot3cGIgCcDxtLcgrIPC9
-	 9Loet+qPoOuq1NW1iV30/FHCE5mj741jmMFhFzM2j3TMZHAAJCdpAFaNjHPw5Gpk0T+/L
-	 XbntY8NLHxv08JR6YYgWwko9QVVDTOgtFKlSTDyEqRDp+s/V9ZOd4kD7kcoBhYekACJ4V
-	 z7M6eEALYH6asLqEHyGNnYO6YtTGHSSAUcICP3OABjpenulQj8/6ZEUjsO+maEj2AzA==
+	t=1796745398;
+	b=Qetqfif40suMy2hfIDCfMJEwAkYz+9HaDFhoZ0N+9qk7nLW3xTTzSIfg4Eb2XUjCDfZ0
+	 lNX4arM9gIYhOQaEEu9D7b3x3yxr1UbawA64XZqJYezwbJRSHQrZxfJtZNmuU4ZdMpmGY
+	 MDMatRNGirKBdSYNVU5hURV53MyJRPI30DyfZGfPTK3Y8tjVg4iJ1nhJcJdZyKcUWMVwx
+	 HWUlYl+k/bimGL2FzNucmxD+/4Xhdv54chw49dcthZBpjvbnJ/Sb4ef1tGt5Va8fEMwlc
+	 U5/9V8YZEQf9fPsTxEe1RHeTkCIC8dNN1Z9yhMLOQ/SOJzJTAxNjkZcqF4YFyKIIjig==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745398;
 	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=q25H2CWZ/7HhH0yRoXxAQSn69YaCjJwjpANZk0Ee15c=;
-	b=lsJ23UQOj4+w7GsF0x0cgw13Oq6ek83ybtH44+SEmwlQjG4sYGNsgNoZ798asmz4L0qB
-	 y1Ud41eVpaE+1aHxSBKwJgtsOyZzMjFNup6pdXqAwuybOEyY8/zXAr5ESDRMNlyXYFENI
-	 qqq+iVPaVadPvs8LAinLh+FvKS3O78+iOc8KEP4CD13nSxefsjD+mVDwf/HmtSbwsJc1H
-	 /HOuoT7r+AkfcqLCjUBrV1pjv1vYkj/g5S8NFHuGRd+E89jLW/Ywn5QBLiFEV4GpCtku5
-	 qx4oGWHd0PTwPagWo4XPprCVSbj09zWHS5tHmVygx6swbirj+P1yLp6A+1Ac8jsdGzA==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=ZOzEVztu/nN06wRUuCqw2vAuppay/mGuv+/LFdargyc=;
+	b=F/zizbrNSFuRODm9TGirtnirt7H28TPjDdWINjYpV6eRrVrS8bnsb41+NidHhbUFH40c
+	 JduT2sVrnq4d1jOFNVRpWr8ug6KEQ+wzQQiCMIuqwCShcDoPyET0/zdYDMybLc1OfQMvn
+	 nIa603abTwT/oDwHRrbn0AW/B5zfO2ij6jPfy9SSmTtR/9NV7ws2zodwmChPI/VC0TbFG
+	 AE1Rs2Bpg47KBLIcNNhAtzNCxJpGUTT/zmMWb5wVoDqWgS4gZIjOjc/lpPZnH0RiLUHBt
+	 2oBuM4rB817o6VRxWv2fiDeidO36eJBwgrim49z3ULqs1t6mrKeEpt8Mg9/gShUERdw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goldelico.com;
 	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=Xu6faSbb;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=AwiaH0d1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.52])
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=l2mKJf8B;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=g5TPeKcY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.83
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.83])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 737FE606A32F;
-	Tue,  8 Dec 2026 15:56:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 737FE606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 814DC606A31D;
+	Tue,  8 Dec 2026 15:56:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 814DC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=Xu6faSbb;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=AwiaH0d1
-ARC-Seal: i=1; a=rsa-sha256; t=1796745380; cv=none;
+	dkim=pass (2048-bit key) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=l2mKJf8B;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=g5TPeKcY
+ARC-Seal: i=1; a=rsa-sha256; t=1796745381; cv=none;
     d=strato.com; s=strato-dkim-0002;
-    b=lQSywcGeDzguGxz3Nlqt6l5k9AQWk+cYpt9cNlOJqfMzDVkx6Fg66hEVQqdM0s+ZGE
-    BxtpKJCXjLjViokxhoSvgDmBTiZlB3+v/XeMe1b3A69215EMgsZt6gvEztTrnduB4xra
-    6RZ5JEbtNVDsrfKnV0BsQrPPvHsEtr5p9byIwJvafbtARq0IqVMvDLzhYCD358V4kLIA
-    wIGqLuOlitHUnYj9eytdj1je+QfzoI08Jx3x+2BDQfofrDwGw1wkANUCKLHPmoIsXBq7
-    5OldU9p8h4HjV5ZPd+avt7Xyvx/QZvJXWSAkY1UR4xNEQSA9HS6twThNPEZPiSzJ9nh0
-    kGAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796745380;
+    b=UarSDU624GiR0ghIYsZ8BrMh/8MJKosSAv/UIQTmqX+TrAzLC41pO7V/u0ODoJDuZ2
+    N9fMgfyMazRnFVSWHlpT9Dxy4kDCqTYqdoulPAAz34AAmyvlvTFJbQPa/OJyu6zUxFcL
+    mChqvMpFroLV7HMMUtsUMITXGXkEYECpeQEADNhYkzILqYjc+mOB1qk6oZ9pOkIop3dX
+    QPyrvWY0FytPeGYqTRxM532lyJ0ruMtXU4QSj4UDxX1+CMsS5t9zIQ3T0/Q7HGBnOUC9
+    vp1EUku+uQ29TyFn+/ngguEHKdab+6/MGImy9yiuIq4t+WSiwHXEaSL56PBYGHLBOBoZ
+    sWTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796745381;
     s=strato-dkim-0002; d=strato.com;
-    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
-    bh=q25H2CWZ/7HhH0yRoXxAQSn69YaCjJwjpANZk0Ee15c=;
-    b=F/1BQs+/35YE9acL4H2eBi7zHkNW1rFh4Ye8Yq6s6al0lnAwBLPSV65L6YJaTfjYAD
-    hlaeLwXWmspH8SyVD1s6NltgwoPO9oi4QOmVfF41XqO/Lsj2YDJMxzO8YC7xq3+WSN85
-    hy4C1XpwwftCtyWJ5v8AK5Y9g2Rd+PK0cnGWGBWsFSRmcTcnrxRZyOBxn/O8Wifr3MhJ
-    RlXSJu6pOmxC90gw2Xj46oST83O3geszk+sjtwl7PEAk2O1gzbS0XtFPl3iLw+OlYQ8k
-    uUfa8J2wJUDPHcAgIEhdsBEb1vY49JRpiZxye2GRLRZHvGw+UOU+PisjyhlQt0KO9K16
-    EghQ==
+    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
+    From:Subject:Sender;
+    bh=ZOzEVztu/nN06wRUuCqw2vAuppay/mGuv+/LFdargyc=;
+    b=gnYEoovfLWJzrEtUIbZlnOyJaJBjsIdg3OGLEAOW4isk+uicJ12n8o1L5PAlT3JgUs
+    zdviOXsaYPociMsYvQKbTO99yCVj7H9BCIL9DdLvr7jA9aJyzOSPB4eA1xQgP9psoaK3
+    Z7ikFkzk0pvPmNNgzwokAU6EaWs3uuQjShOFLqcTb0OR6VZivY1h3LbHnadZvSxOyo2e
+    lyNtoTnc/xrfIXx6zeFPOD4sYh61Zzla2ulr3CiTRrt9nhNznSlrUZ9lKExqp/lbTINi
+    Q4hrlhQyNN23/eqBBzX9TJnJkybVAfktnKwLyEqPCiK9dAhskbMF0a5mMM1KIXBDbrxF
+    V0Ag==
 ARC-Authentication-Results: i=1; strato.com;
     arc=none;
     dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796745380;
+X-RZG-CLASS-ID: mo02
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796745381;
     s=strato-dkim-0002; d=goldelico.com;
-    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
-    bh=q25H2CWZ/7HhH0yRoXxAQSn69YaCjJwjpANZk0Ee15c=;
-    b=Xu6faSbbqh9SYAsbqDNZx9nVd+oSXI7MZDbkZ4qJDAkfIC7DEWLM1MiEk54n1EK3Sn
-    gE8OB9EjH2fxHawzSpU9NUHUAZl+TdM2cDLIOILaezokHJdyXsWQZiuM227SGFmYQrcF
-    SiP8DsqtW26pUTXAWBQTv10hBYW+Yf8O0BMhmKvCxiZ+Tqrn2oWx5NLdXbFziooiBomE
-    0W8Ab6yO3bPoQ0REiBoqsGSDWbbGO0h1Q5at0RHyuwZiSrCNXTImkIjbpAhQ/KIWMZzh
-    Nkj8Emv8/dna+P1b4dnDFKWUzRluneCIsaJIacFDyL4X1O0N6dSWhPlclf07W71M4E1/
-    d+wg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796745380;
+    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
+    From:Subject:Sender;
+    bh=ZOzEVztu/nN06wRUuCqw2vAuppay/mGuv+/LFdargyc=;
+    b=l2mKJf8B5VtD/oT6ceZppwibP8Y/aHZhcC0kpVXl2D5MkYUhmFr+bbk2xx0Kkzn7wn
+    CHp/PoJA/XZeLKNIUqctJtApczJDFoTKkk5HVdOp3Qevc08EL6QUCwrWRHeNoyhpPwdx
+    4/e0a6so4SxrprfYKIYKeq1sqZQnsS7fK3ny4PM/YrnDXQD6wWppC8XBhSVAdOhS7oB+
+    iW4BZMl9LaHcLVZ4wWZUqV6thpWwFYRxm2yDfUiVTXkrmc8ctp6m+UlqMoM+S/muAB8i
+    O48ZGp9qbbo0MrhIGg5OAvi+/zV+jQ27oW+9svz4WiVr6sVjfwlHpFmyQPZg519BrCxD
+    3OLQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796745381;
     s=strato-dkim-0003; d=goldelico.com;
-    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
-    bh=q25H2CWZ/7HhH0yRoXxAQSn69YaCjJwjpANZk0Ee15c=;
-    b=AwiaH0d1V8CemuwKgrXoH61XwKMYYY+mJ+aZGZx5uPoAgZKp+bgGmsiujHOSQNagP+
-    KmMCEnAyxZmRzd+/5YAA==
+    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
+    From:Subject:Sender;
+    bh=ZOzEVztu/nN06wRUuCqw2vAuppay/mGuv+/LFdargyc=;
+    b=g5TPeKcY5jwWzIr4CSQtVWOg5VnXHXYajwZoqvwQgSsGrOkL0T2LOw8j/txZgvOTxJ
+    3c/CgP8ix9NiPAaMR7BA==
 X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrT0JpZy8iNhzIDQiLvrZQQRMqiU3GIDqhyrsPf"
 Received: from iMac.fritz.box
     by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Qb56a22B8FuK3tR
+    with ESMTPSA id Qb56a22B8FuK3tS
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
 	(Client did not present a certificate);
     Tue, 8 Dec 2026 16:56:20 +0100 (CET)
@@ -93,10 +96,12 @@ Cc: linux-mips@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	letux-kernel@openphoenux.org,
 	"H. Nikolaus Schaller" <hns@goldelico.com>
-Subject: [PATCH 0/2] clk: ingenic: Clean up JZ4780 indentation
-Date: Tue,  8 Dec 2026 16:56:17 +0100
-Message-ID: <cover.1796745379.git.hns@goldelico.com>
+Subject: [PATCH 1/2] dt-bindings: clock: fix indentation of constants for ingenic,jz4780-cgu
+Date: Tue,  8 Dec 2026 16:56:18 +0100
+Message-ID: <1a80f89b9697cf188bde2909312d45c372ab0bc3.1796745379.git.hns@goldelico.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <cover.1796745379.git.hns@goldelico.com>
+References: <cover.1796745379.git.hns@goldelico.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,18 +114,37 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="us-ascii"
 
-PATCH V1 2026-12-08 16:56:19:
-Independent formatting corrections; no functional change.
+No functional change.
 
-H. Nikolaus Schaller (2):
-  dt-bindings: clock: fix indentation of constants for
-    ingenic,jz4780-cgu
-  clk: ingenic: jz4780: fix indentation of constants
+Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
+---
+ include/dt-bindings/clock/ingenic,jz4780-cgu.h | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
- drivers/clk/ingenic/jz4780-cgu.c              | 50 +++++++++----------
- .../dt-bindings/clock/ingenic,jz4780-cgu.h    |  6 +--
- 2 files changed, 28 insertions(+), 28 deletions(-)
-
+diff --git a/include/dt-bindings/clock/ingenic,jz4780-cgu.h b/include/dt-bindings/clock/ingenic,jz4780-cgu.h
+index 85cf8eb5081b7..d8bab9fe71a4a 100644
+--- a/include/dt-bindings/clock/ingenic,jz4780-cgu.h
++++ b/include/dt-bindings/clock/ingenic,jz4780-cgu.h
+@@ -31,8 +31,8 @@
+ #define JZ4780_CLK_VPU			16
+ #define JZ4780_CLK_I2SPLL		17
+ #define JZ4780_CLK_I2S			18
+-#define JZ4780_CLK_LCD0PIXCLK	19
+-#define JZ4780_CLK_LCD1PIXCLK	20
++#define JZ4780_CLK_LCD0PIXCLK		19
++#define JZ4780_CLK_LCD1PIXCLK		20
+ #define JZ4780_CLK_MSCMUX		21
+ #define JZ4780_CLK_MSC0			22
+ #define JZ4780_CLK_MSC1			23
+@@ -85,7 +85,7 @@
+ #define JZ4780_CLK_DES			70
+ #define JZ4780_CLK_X2D			71
+ #define JZ4780_CLK_CORE1		72
+-#define JZ4780_CLK_EXCLK_DIV512	73
++#define JZ4780_CLK_EXCLK_DIV512		73
+ #define JZ4780_CLK_RTC			74
+ 
+ #endif /* __DT_BINDINGS_CLOCK_JZ4780_CGU_H__ */
 -- 
 2.56.0
 
