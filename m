@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796696804;
-	b=FXFLbkalhYtKVZo3AyKy7GjwNAFP/h5EPo1xkWABsE6NOFTwVIBLOMEibdzGA5yZAwH9
-	 nHANDrpN40OV614PzDg2jAP1v4YvyGtU0b2HtGXbviKJJsVFjvRFHYFOppcabCSZf8MX1
-	 i4tgTYL5waDB3hdXjTaiXtyKqohhGeuAAaIxHP0E4yGrxpU81U4JMnt3FZrTU8miUorfm
-	 x4SvAMYTwgZOIF4GjBw6/KAaWbA9iHkf1yCFk1rxARaSE4wkBdrBzVMa7Q6W6Dp2oqcg/
-	 b4d740INVK6CjoP1r1MJQ3J49UrV/A25s1rN2b2bjcBVZGB/ttsh/qhkcvI6LAGpODw==
+	t=1796696814;
+	b=LbIoAHbB0WydmnVdefguWHBwTTcMsUsCkjyt2uJKvN5G21POUiu9lW80p7CWGJitdRql
+	 AQ4Nfw9wTAbk4nz/XawC5zOdP7P9Q75IE+SMPRtKaNHtHvAy6+e3nhLXtwuPJGAbUxm39
+	 1I9+pu0gvQ84p1ClM/oeOedfty/P0QnShU12nBN4J+5ptPgO8Ap60rL59uQ9SxnHm7GAl
+	 eyi4IjfY043fEBfH3FzSTLFz0jgFNpl3gjONWOAyrHml2WXwxxFhyIdVyv6uJofTTb08K
+	 33vH57vBqaj0917TqM0Bt6McNEHVj7UUHlC16yjjrpj9BfJdIL8bJXNX4y6+wZ2tLJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696814;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=rNOnG99TmcSlI3RkYo9PQN/Rr8JyJmcbEPogZ8J7j0c=;
-	b=sGhULlnwxecslLLRtdymP78Yp21yYANeBEtw6cGraKzd5jLV++Kje99a/qVHClYEF42C
-	 pdeVgtHDP27uGBjaIY/coNrgF+kAsAehsrhshlPFeuYLD0Do01ISEQnG1O6FRwq/+rhv0
-	 I8Vzy8ulV3Ez17URRoEBnEaj3/6xJ6qeTyh9Pt44zdbHxsnmXId7bfYkkmXCB7F319IDv
-	 oQMIsF7svNNA63luGZETC20DRs+P2hlCNb6QiEgOnRpaZp+sGnyyc+LReTGE9Di0VgdHa
-	 G60A9kcGH555UhdPa2+8AzKi9jZ4E3Tr+4heFYkkTm0uQ98dF6lEPxL19ny7Sz0Ou0A==
+	bh=JyPeJdbU58ExsPB2XC5xfAp8Pl1i2iHQqssfdzgQMaY=;
+	b=HFQN3Y1XlBP+r0VUSNkejtGLuavx/qTASnLU7C2dfOfMCsUeeGFfbjXCmx6WUHclFF6W
+	 sfCEulR5jhD5yiLMatdFkbUa2CWwvanz47ArsizF3XsK7mMDINV4UVUAGYIjLDltHaMiT
+	 FqlxwLJr1MkbRYZGmBgvfpYFz9KmEbvctU78pKGGFEeIctHhHDVQrHfCSG9/I0Jv8mN8s
+	 DJFHdu7hskTXZzhdwXh5+kYKQeM8d5fF7JkebV51rF2WBnbfJ0itjWBKKXs6kyVmKVOpT
+	 TKEA09TnQRg3NNjtl/UChObjUZwkoJkQKsdNgTM0ZNfo7SMXuvADuKyArJ4Zt1MpKrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7EM6rmh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otU3gX9+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3645A606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 02:26:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A51606A31D;
+	Tue,  8 Dec 2026 02:26:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7EM6rmh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C9731F00936;
-	Tue,  8 Dec 2026 02:26:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otU3gX9+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E67751F0092B;
+	Tue,  8 Dec 2026 02:26:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796696803;
-	bh=rNOnG99TmcSlI3RkYo9PQN/Rr8JyJmcbEPogZ8J7j0c=;
+	s=k20260515; t=1796696814;
+	bh=JyPeJdbU58ExsPB2XC5xfAp8Pl1i2iHQqssfdzgQMaY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F7EM6rmhW9z4eGqBT8wI6SnuLggsboFl0G5UcRlJoq0ZLTLqHAEq0MSOUsSHjQDU0
-	 V6BbXMDY8qWXij87K+J0UMUkcpM93X9RBdOGYmfi+DCnFhHaahkFN8bfsHzsybCQ4l
-	 bNuFDaeBialUFlLfUVe4m4B1E4SNI8De8G9fWXRKa6hInGtT3Bg1fLG196O6IjedsF
-	 +Byt7n0x7FImC+7Wf5gxW9/I5Jk4Pmh/M9iruDFnBaaTRlS8pt1iocPwHjwrdrvPee
-	 r6Jum0t5Xvpb0rl3mYjEW8vyF1XjXZPuIseWDIgLnM+ktP5u42fdSLPhuxmck4SJ1y
-	 84mwpGbBGbk3A==
-Message-ID: <sashiko-outbox-255632@kernel.org>
+	b=otU3gX9+tj9Fgbo2WClOCP6oPErmIxzUDf0Tsf2V/Y+jdS/XqCq1mSc3JU76pABVl
+	 bP/hap+WDQI1HbXa1O/tQxhMrIforEFq3Pd28OQris2EZVRBIQvkZi4dmEOplx9YGB
+	 m7iUCUP70o5Y/T127Y5cL2+qqJRK4xRG4YGPuCS0wKVXpNufCod1WMvkrciQ6I5AZk
+	 GIbXCfW1iT3iO6O98M/xUAVzmIWSEcKgXpqcLcPqmkRNRrWepA9xrtWidHKie/5shP
+	 S7ksZw+zaxtqI+4sB4ixUhmneS/w5dlXf9+EbIt0WkkGAOUd6imWlPkk4TbErydorJ
+	 bx6rcLvjjaIvA==
+Message-ID: <sashiko-outbox-255633@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
+Subject: Re: [PATCH v9 06/11] media: chips-media: wave6: Add Wave6 encoder
+ firmware interface
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rodrigo Alencar" <rodrigo.alencar@analog.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
- <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
+To: "Nas Chung" <nas.chung@chipsnmedia.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <450062dcd87822184e1da9338ce43baf53342897.1796632836.git.nas.chung@chipsnmedia.com>
+References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
+ <450062dcd87822184e1da9338ce43baf53342897.1796632836.git.nas.chung@chipsnmedia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,143 +61,269 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 02:26:42 +0000
+Date: Tue, 08 Dec 2026 02:26:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [High] iio: frequency: admv1355: deadlock from SPI I/O in
-  admv1355_lo_clk_notifier()
-- [Low] iio: frequency: admv1355: TOCTOU window in admv1355_probe() LO
-  clock setup
+- [Medium] media: wave6: avoid large by-value stack copies in encoder
+  register helpers
+- [Medium] media: wave6: update cached bitrate only after
+  W6_CMD_ENC_SET_PARAM succeeds
+- [Medium] media: wave6: unsynchronized triple-read race on
+  enc_ctrls.bitrate
+- [Medium] media: wave6: wave6_vpu_core_irq() drops coalesced completion
+  interrupts
+- [Medium] media: wave6: unsynchronized work_buffers_avail access in
+  hardirq
+- [Medium] media: wave6: order-3 kzalloc under hw_lock in
+  wave6_vpu_enc_open()
+- [Low] media: wave6: remove unused dev parameter in
+  wave6_vpu_build_up_enc_param()
 --
 
-commit ef1aaa9cdcbeac262888880e75212f5be93e9223
-Author: Rodrigo Alencar <rodrigo.alencar@analog.com>
+commit 9a5d206e975e80f580f1c8334d6de11791ef627b
+Author: Nas Chung <nas.chung@chipsnmedia.com>
 
-iio: frequency: admv1355: add driver
+media: chips-media: wave6: Add Wave6 encoder firmware interface
 
-This commit adds an IIO driver for the Analog Devices ADMV1355 wideband
-microwave upconverter, supporting RF and IF gain, band and sideband
-selection, LO nulling, and LO tunable filter configuration via a clock
-notifier or sysfs.
+This commit adds the low-level encoder firmware interface, register
+definitions, and API helpers for managing Wave6 encoder instances,
+parameters, frame buffers, and picture encoding.
 
-> diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/adm=
-v1355.c
-> new file mode 100644
-> index 0000000000000..bd2f4ceeed0dd
-> --- /dev/null
-> +++ b/drivers/iio/frequency/admv1355.c
-> @@ -0,0 +1,1335 @@
+> diff --git a/drivers/media/platform/chips-media/wave6/wave6-hw.c b/driver=
+s/media/platform/chips-media/wave6/wave6-hw.c
+> index 847ec409c3d10..17c1514cbfd99 100644
+> --- a/drivers/media/platform/chips-media/wave6/wave6-hw.c
+> +++ b/drivers/media/platform/chips-media/wave6/wave6-hw.c
+> @@ -151,7 +151,9 @@ void wave6_vpu_enable_interrupt(struct vpu_core_devic=
+e *core)
+> =20
+>  	lockdep_assert_held(&core->hw_lock);
+> =20
+> -	data =3D BIT(W6_INT_BIT_INIT_SEQ);
+> +	data =3D BIT(W6_INT_BIT_ENC_SET_PARAM);
+> +	data |=3D BIT(W6_INT_BIT_ENC_PIC);
+> +	data |=3D BIT(W6_INT_BIT_INIT_SEQ);
+>  	data |=3D BIT(W6_INT_BIT_DEC_PIC);
+>  	data |=3D BIT(W6_INT_BIT_BSBUF_ERROR);
+>  	data |=3D BIT(W6_INT_BIT_REQ_WORK_BUF);
+
+[Severity: Medium]
+Can wave6_vpu_core_irq() drop coalesced completion interrupts when
+W6_INT_BIT_REQ_WORK_BUF is set alongside another interrupt bit?
+
+drivers/media/platform/chips-media/wave6/wave6-vpu-core.c:wave6_vpu_core_ir=
+q() {
+	...
+	vpu_write_reg(core, W6_VPU_VINT_REASON_CLEAR, irq_info.status);
+	vpu_write_reg(core, W6_VPU_VINT_CLEAR, VINT_CLEAR);
+
+	if (irq_info.status & BIT(W6_INT_BIT_REQ_WORK_BUF)) {
+		wave6_vpu_require_work_buffer(core->vpu, core->reg_base);
+
+		return IRQ_HANDLED;
+	}
+	...
+}
+
+Because all bits in irq_info.status are cleared in hardware before the early
+return, a co-occurring completion (such as W6_INT_BIT_ENC_SET_PARAM or
+W6_INT_BIT_ENC_PIC from another instance on the same core) is never queued =
+to
+core->irq_fifo and stalls that instance until W6_VPU_TIMEOUT_MS expires.
+Returning IRQ_HANDLED only when no other bits remain after masking off
+BIT(W6_INT_BIT_REQ_WORK_BUF) would avoid losing those completions.
+
+[Severity: Medium]
+Is vpu->work_buffers_avail accessed without synchronization across per-core
+hardirq handlers?
+
+wave6_vpu_create_cores() can register up to four cores sharing core->vpu,
+each with its own IRQ running wave6_vpu_core_irq() ->
+wave6_vpu_require_work_buffer():
+
+drivers/media/platform/chips-media/wave6/wave6-vpu.c:wave6_vpu_require_work=
+_buffer() {
+	...
+	if (WARN_ON(vpu->work_buffers_avail =3D=3D 0))
+		goto exit;
+
+	vpu->work_buffers_avail--;
+	vb =3D &vpu->work_buffers[vpu->work_buffers_avail];
+	...
+}
+
+If two cores handle W6_INT_BIT_REQ_WORK_BUF concurrently (for example during
+concurrent W6_CMD_CREATE_INSTANCE calls), both CPUs can hand out the same D=
+MA
+work buffer or both pass the zero check when one buffer remains, underflowi=
+ng
+work_buffers_avail and indexing vpu->work_buffers[] out of bounds in hardirq
+context.
 
 [ ... ]
 
-> +static int admv1355_lo_clk_notifier(struct notifier_block *nb,
-> +				    unsigned long action, void *data)
+> +int wave6_vpu_build_up_enc_param(struct device *dev, struct vpu_instance=
+ *inst,
+> +				 struct enc_open_param *param)
+
+[Severity: Low]
+This isn't a bug, but the leading dev parameter is unused in
+wave6_vpu_build_up_enc_param() and makes its signature inconsistent with
+wave6_vpu_build_up_dec_param(struct vpu_instance *inst, struct dec_open_par=
+am
+*param) in wave6-hw.h.
+
+[ ... ]
+
+> +static void wave6_gen_change_param_reg_common(struct vpu_instance *inst,
+> +					      struct enc_info *p_enc_info,
+> +					      struct enc_cmd_change_param_reg *reg)
 > +{
-> +	struct admv1355_state *st =3D container_of(nb, struct admv1355_state, n=
-b);
-> +	struct clk_notifier_data *cnd =3D data;
-> +
-> +	switch (action) {
-> +	case PRE_RATE_CHANGE:
-> +		return admv1355_lo_rate_valid(cnd->new_rate) ? NOTIFY_OK :
-> +							       NOTIFY_BAD;
-> +	case POST_RATE_CHANGE: {
-> +		guard(mutex)(&st->lock);
-> +
-> +		st->lo_rate =3D cnd->new_rate;
-> +		return notifier_from_errno(admv1355_set_lo_filters(st,
-> +								   cnd->new_rate));
-> +	}
-> +	default:
-> +		return NOTIFY_DONE;
+> +	if (p_enc_info->open_param.codec_param.bitrate !=3D inst->enc_ctrls.bit=
+rate) {
+> +		reg->enable |=3D SET_PARAM_ENABLE_RC_TARGET_RATE;
+> +		reg->rc_target_rate =3D inst->enc_ctrls.bitrate;
+> +		p_enc_info->open_param.codec_param.bitrate =3D inst->enc_ctrls.bitrate;
 > +	}
 > +}
 
-[Severity: High]
-Can performing synchronous SPI I/O in admv1355_lo_clk_notifier() cause an
-ABBA deadlock on the clock framework prepare_lock?
+[ ... ]
 
-CPU0                              CPU1
-----                              ----
-lock(&prepare_lock)
-                                  lock(&ctlr->io_mutex)
-lock(&ctlr->io_mutex)
-                                  lock(&prepare_lock)
+> +int wave6_vpu_enc_issue_seq_change(struct vpu_instance *inst, bool *chan=
+ged)
+> +{
+> +	struct enc_cmd_change_param_reg reg =3D {};
+> +	struct enc_info *p_enc_info;
+> +	int ret;
+> +
+> +	guard(mutex)(&inst->dev->hw_lock);
+> +
+> +	p_enc_info =3D &inst->codec_info->enc_info;
+> +
+> +	wave6_gen_change_param_reg_common(inst, p_enc_info, &reg);
+> +
+> +	if (!reg.enable)
+> +		return 0;
+> +
+> +	vpu_write_reg_relaxed(inst->dev, W6_CMD_ENC_SET_PARAM_OPTION,
+> +			      W6_SET_PARAM_OPT_CHANGE_PARAM);
+> +	vpu_write_reg_relaxed(inst->dev, W6_CMD_ENC_SET_PARAM_ENABLE, reg.enabl=
+e);
+> +	vpu_write_reg_relaxed(inst->dev, W6_CMD_ENC_SET_PARAM_RC_TARGET_RATE, r=
+eg.rc_target_rate);
+> +
+> +	ret =3D wave6_send_command_sync(inst->dev, inst->id, inst->std, W6_CMD_=
+ENC_SET_PARAM, NULL);
+> +	if (ret)
+> +		return ret;
+> +
+> +	*changed =3D true;
+> +
+> +	return 0;
+> +}
 
- *** DEADLOCK ***
+[Severity: Medium]
+Should p_enc_info->open_param.codec_param.bitrate only be updated after
+wave6_send_command_sync() succeeds?
 
-CPU0: clk_set_rate() -> __clk_notify() -> admv1355_lo_clk_notifier() ->
-      admv1355_set_lo_filters() -> __spi_transfer_message_noqueue()
-CPU1: __spi_transfer_message_noqueue() -> __spi_pump_transfer_message() ->
-      pm_runtime_get_sync() -> clk_prepare_enable()
+If W6_CMD_ENC_SET_PARAM fails (for instance with -ETIMEDOUT or -EIO), the
+cached bitrate has already been overwritten.  Later frames then see no
+difference against inst->enc_ctrls.bitrate, skip retrying the command, and
+silently keep encoding at the stale hardware bitrate.
 
-POST_RATE_CHANGE runs with the global prepare_lock held and calls
-admv1355_set_lo_filters(), which performs synchronous regmap/SPI transfers
-under ctlr->io_mutex.  A concurrent SPI transfer on the same controller
-(for example from an admv1355 sysfs read) holds ctlr->io_mutex while
-invoking SPI controller callbacks that take prepare_lock, such as
-cdns_spi_runtime_resume() calling clk_prepare_enable() via auto_runtime_pm
-or sun6i_spi_transfer_one() calling clk_get_rate() and clk_set_rate(),
-which hangs all subsequent clock operations system-wide.
+[Severity: Medium]
+Can a concurrent VIDIOC_S_CTRL update to inst->enc_ctrls.bitrate be lost due
+to the unsynchronized triple read in wave6_gen_change_param_reg_common()?
 
-Even without a second thread, if __spi_sync() queues the message to
-ctlr->kworker and waits for completion, the kworker blocks forever on
-prepare_lock because prepare_lock is only reentrant for the owning task.
+wave6_vpu_enc_issue_seq_change() holds only core->hw_lock, whereas control
+updates hold core->dev_lock and v4l2_ctrl_hdl.lock:
 
-Deferring the filter update out of the clock notifier to a work item
-cancelled on teardown would avoid performing SPI I/O under prepare_lock.
+CPU0 (device_run)                       CPU1 (VIDIOC_S_CTRL)
+wave6_vpu_enc_issue_seq_change()
+  mutex_lock(&core->hw_lock)
+  wave6_gen_change_param_reg_common()
+    codec_param.bitrate !=3D B1
+    reg->rc_target_rate =3D B1
+                                        wave6_vpu_enc_s_ctrl()
+                                          inst->enc_ctrls.bitrate =3D B2
+    codec_param.bitrate =3D B2  <-- hardware gets B1, cache records B2
+
+Subsequent frames then see codec_param.bitrate =3D=3D inst->enc_ctrls.bitra=
+te and
+never program B2 into hardware.  Snapshotting READ_ONCE(inst->enc_ctrls.bit=
+rate)
+once into a local variable and updating the cached bitrate from that snapsh=
+ot
+after the command succeeds would avoid the data race.
 
 [ ... ]
 
-> +	if (clk) {
-> +		/* The LO input rates do not fit in an unsigned long */
-> +		if (!IS_ENABLED(CONFIG_64BIT))
-> +			return dev_err_probe(dev, -EOPNOTSUPP,
-> +					     "LO input clock not supported on 32-bit platforms\n");
-> +
-> +		rate =3D clk_get_rate(clk);
-> +		if (!admv1355_lo_rate_valid(rate))
-> +			return dev_err_probe(dev, -EINVAL,
-> +					     "LO input rate %lu Hz out of range\n",
-> +					     rate);
-> +
-> +		st->lo_rate =3D rate;
-> +		st->lo_clk =3D true;
-> +	}
-> +
-> +	/* Release reset, then wait for the digital logic to settle (t3) */
-> +	gpiod_set_value_cansleep(st->reset_gpio, 0);
-> +	fsleep(1);
-> +
-> +	ret =3D admv1355_setup(st);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to set up device\n");
-> +
-> +	/* The RF circuits are enabled only after the initialization (t16) */
-> +	gpiod_set_value_cansleep(st->enable_gpio, 1);
-> +
-> +	if (clk) {
-> +		st->nb.notifier_call =3D admv1355_lo_clk_notifier;
-> +		ret =3D devm_clk_notifier_register(dev, clk, &st->nb);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret,
-> +					     "failed to register clock notifier\n");
-> +	}
+> +static void wave6_gen_enc_pic_reg(struct enc_info *p_enc_info, bool cbcr=
+_interleave, bool nv21,
+> +				  struct enc_param *opt, struct enc_cmd_enc_pic_reg *reg)
+> +{
+> +	struct enc_open_param open =3D p_enc_info->open_param;
+> +	struct enc_codec_param param =3D open.codec_param;
 
-[Severity: Low]
-Can st->lo_rate and the LO filter registers end up out of sync with the
-lo-input clock if its rate changes during admv1355_probe()?
+[Severity: Medium]
+Can these by-value copies be replaced with pointers to avoid putting ~1.6 KB
+of structs onto the kernel stack on every frame?
 
-clk_get_rate() is sampled before admv1355_setup() runs its soft-reset and
-optional NVM reload delays, while the clock notifier is only registered
-afterward.  If the clock rate changes in that window, st->lo_rate and the
-programmed LO filters stay stale (or an out-of-range rate is missed) until
-a subsequent rate change.
+struct enc_open_param (~824 bytes) and struct enc_codec_param (768 bytes) a=
+re
+both copied onto the stack here just to read a few scalar fields, and
+inlining into wave6_vpu_enc_start_one_frame() combines them with its
+116-byte reg local (~1,708 bytes total).  wave6_update_enc_info() similarly
+copies struct enc_open_param by value into wave6_vpu_enc_issue_seq_init()
+alongside its 416-byte reg local (~1,240 bytes total).
 
-Re-checking clk_get_rate() after registering the notifier and updating the
-filters if the rate changed would close this window.
+On 32-bit COMPILE_TEST builds (where CONFIG_FRAME_WARN defaults to 1024-1280
+bytes) or KASAN/KMSAN builds, this risks -Wframe-larger-than warnings and
+excessive stack usage.  Using pointers as in wave6_gen_set_param_reg_common=
+()
+avoids both the stack frame growth and the per-frame copies.
+
+> diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpuapi.c b/dr=
+ivers/media/platform/chips-media/wave6/wave6-vpuapi.c
+> index e5e67a0a42afc..ba35eb8a672cd 100644
+> --- a/drivers/media/platform/chips-media/wave6/wave6-vpuapi.c
+> +++ b/drivers/media/platform/chips-media/wave6/wave6-vpuapi.c
+> @@ -200,3 +200,134 @@ void wave6_vpu_dec_reset_frame_buffer_info(struct v=
+pu_instance *inst)
+>  		wave6_vdi_free_dma(&inst->aux_vbuf[AUX_BUF_FBC_C_TBL][i]);
+>  	}
+>  }
+> +
+> +int wave6_vpu_enc_open(struct vpu_instance *inst, struct enc_open_param =
+*pop)
+> +{
+> +	struct vpu_core_device *core =3D inst->dev;
+> +	struct enc_info *p_enc_info;
+> +	int ret;
+> +
+> +	guard(mutex)(&core->hw_lock);
+> +
+> +	if (!wave6_vpu_is_init(core))
+> +		return -ENODEV;
+> +
+> +	inst->codec_info =3D kzalloc_obj(*inst->codec_info);
+
+[Severity: Medium]
+Can inst->codec_info be sized to struct enc_info and allocated before taking
+core->hw_lock?
+
+Because struct vpu_instance puts the ~896-byte struct enc_info in a union
+with the ~20.8 KiB struct dec_info, kzalloc_obj(*inst->codec_info) performs=
+ a
+GFP_KERNEL order-3 (32 KiB) contiguous allocation for every encoder instanc=
+e,
+wasting ~31 KiB per instance.  Doing this while holding core->hw_lock means
+direct reclaim or compaction under memory pressure stalls active streams on
+the same core, since wave6_vpu_core_irq_thread() and per-frame submission
+both contend on core->hw_lock, risking frame drops or W6_VPU_TIMEOUT_MS
+timeouts.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-admv1355-d=
-river-v1-0-4d025b50725c@analog.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796632836.gi=
+t.nas.chung@chipsnmedia.com?part=3D6
