@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697254;
-	b=y1EZZGHIkYCmhOlakeDgentlvLudFku9fgKENZ/ro8RaD9JZhh3RPq8jivA0GdD4Szwk
-	 aoqc2PzJDvgfABD/8g22UNu931wwcnIXogVKujVCUjSYHoub/Ltj7QVcPI4nGHZOHEGqF
-	 dzfy267AVcFK6LCdoLaLvb+9rF18LZ1yw/N0wPBOhyGfF+04mt5ckWQxOopUppRIu9Mvl
-	 9FmCDnasj2zyJSwBPECHAjXArPd+mbu5CGuwopxE3m9ltamIGhSEdUsEVDa2YO2OLshBl
-	 p8Q1cSHW+z/KdDi4pbwHrdMYV7dY6UIWIF7+jRDe0RO1bhyaC565Ud6eUjZIdGygUDg==
+	t=1796697280;
+	b=Y72AKJMi51rCg8LlilgnOxO0q+Xi+IUlS9WMKDGX3aUWXjKimXpvcKyr6RC+zak6bSkZ
+	 hsgpI6ZdDr5nfjwRvDM/f5B9+EyqIRWJiJNDBFpc56wdbuTf6dM5M0UtegZnMQ8FYfM8H
+	 jwrCe5ImXX4YOHgEEWDWQuY5VOT+hWxTPQcnZZkKnbsRd6wgp+Slk8HBDCrv926Ylx5tW
+	 hFD2GXw80b1oUucGHS8jUO5eyAb9G/XNo7TP52tgyTnyq0dbAZGrg767ouEYZXI+3iAEa
+	 kCtS2WVRonPNhGmMCXWRAXjQS3lF5kaG2aLXXkEeiE/IKVLfufPs0b0Nem2CBBtzyUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697254;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RnySp4uabV0zV3qTnSWKc6lLHPG0SjoP6pcYar6lqtE=;
-	b=102F0BlOF1f8YDHJ5aJCOrWRPtqi7CS29WiNP6kIOF0uHUwNTxeONFuyzAmYkiL/CA85
-	 Zn8R5cVH8H86bYLBk4fRtUOO8ODAL8R4R+5j9hWS1loezHCOXrLHLuuf1wX0qv+crQyCf
-	 LPLhVLCMP3/wSdQ7E58nifZABIV3rWZCcFHhx3rmRzKoEQHRyY+73sq1cxorrVMO7BtMv
-	 nKgj6qsy1TsZPpC6uqzaxKoIfpW5IwDeIKuKklwGYVtziDeLCDBa+T41RpZxT87UEFLFX
-	 uRLPK7mzhkD6BgCvVp+m3NXrxoDH8V43Aro+lEdVyvKI39O5gyXmpPrfgKiIIRcH/Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697280;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+T+t+32JP1GaJ0hnwlvazQZHizOwB3y+78T3eEJ4jDs=;
+	b=FSHEHHxB9TQ5r06fx0nt+FyDIn7CzrAuPKVbf5DDLXdeM6vHDGOEvgWYoLL8Cbfnulsf
+	 GDve3V5c3a5gSIAWe2HbDA1rwzvMxxLOlqJQkg2O8x74ZluloOzSEmEm7wGpmDrCQ+h3L
+	 DKE3JqifPwRLVdEnXRf9Udrs6d47dQJi8SJStp92xTEy5P2BzCrQI21i2ddmu1d7aGBaY
+	 dPogc9uwKkKQuf5EdLj03NO5AUJLRstPk6+bj3bVGTn8XuukY8dJWwVWAzKjXo1c6JBgW
+	 dU7DUxKc0TN9IIYYCBLBmJwRGntkWyjKjLL91jgyblI4KaAesiVd5ugeopn4JyeycBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbhpeaC1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ey0dkqlw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BCBB606A32D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 02:34:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D55F606A32F;
+	Tue,  8 Dec 2026 02:34:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbhpeaC1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA10D1F00936;
-	Tue,  8 Dec 2026 02:34:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ey0dkqlw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F97B1F0092B;
+	Tue,  8 Dec 2026 02:34:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796697254;
-	bh=RnySp4uabV0zV3qTnSWKc6lLHPG0SjoP6pcYar6lqtE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VbhpeaC1aJP2+CvBvYSchk+EWaPKpp5lgBDGcVLqQ9ousZNR5W271aNYSKeHvq72s
-	 vacc5KETeiqRTRbzfHcMvOSrYjE1W4W++lOHIslAfLilyoyVlwjqx8HnTae2TbP935
-	 h7Ts/UPQok8rWLEHEI3M3hFBWFlSXgJ/+sKb7rqrtRi2uDfYp8eYAF5HMSKEaIFiiP
-	 0WVDC8NAzuDajLwNVt9yNZcmvKGfssDtmNQDu4lIl+vtd4eH/WOE4JgKG1Z29vsAa5
-	 NgmPHy8+7Ud9y4p5qt88gH1RnSalpB0iAX67b8HgMe8EEaX9rBu7ft2n4PRYxvDpiC
-	 wt/9VFbYMrzUw==
-Message-ID: <sashiko-outbox-255645@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 11/11] docs: iio: add documentation for the admv1355
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rodrigo Alencar" <rodrigo.alencar@analog.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261207-admv1355-driver-v1-11-4d025b50725c@analog.com>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
- <20261207-admv1355-driver-v1-11-4d025b50725c@analog.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796697279;
+	bh=+T+t+32JP1GaJ0hnwlvazQZHizOwB3y+78T3eEJ4jDs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Ey0dkqlwOuqXX8up0dlifTQJhlP8MkWk5qzVqUQ+BOHhZKVWfRRpeDtfquwpTniZK
+	 FEOJybg+7gTrY1/u9VHf5dwZDnaDYnqcLNVXmkucLSx1RMdqkpxi3WLU5+p0B1v1bf
+	 gQYoNA8FKDwN5qdW8tDsSfm6qBUpnuCpCT7ZBny//utxYTd2s82u0sIHQDYp0TTTLQ
+	 FrXwMY0dpHM9m6JZUkQO9ovDvSIcX3O6aO+EwtKNp3Ui6Hn3t8gCooZeHGiPpQBE85
+	 l34XOwVwP7eFSd6z2Ns7a3enz7ywhkDXm1PrXOEeRbNXRL9dlo0VPJzpfn8jADEHY2
+	 zIfWGPZDEEmuQ==
+Date: Tue, 8 Dec 2026 02:34:32 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Aurelie Fontaine via B4 Relay
+ <devnull+aurelie.fontaine.tdk.com@kernel.org>
+Cc: aurelie.fontaine@tdk.com, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/6] iio: magnetometer: ict1531x: :add pulsed mode and
+ sampling frequency attribute
+Message-ID: <20261208023432.1dbf7960@jic23-hlaptop>
+In-Reply-To: <20261207-iio-mag-ict1531x-v1-3-e64942d73e49@tdk.com>
+References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
+	<20261207-iio-mag-ict1531x-v1-3-e64942d73e49@tdk.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,150 +65,237 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 02:34:13 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] docs: iio: admv1355: wrong firmware upload error name busy vs
-  device-busy
-- [Low] docs: iio: admv1355: overstated claim that any failed upload
-  unloads LUT
-- [Low] docs: iio: admv1355: Channels Parent column lists labels not
-  prefixes
-- [Low] docs: iio: admv1355: examples race preset write with async LUT
-  upload
---
+On Mon, 07 Dec 2026 15:17:11 +0100
+Aurelie Fontaine via B4 Relay <devnull+aurelie.fontaine.tdk.com@kernel.org> wrote:
 
-commit 5bfee514b07d349107ce961e0f2b2490d6ada28d
-Author: Rodrigo Alencar <rodrigo.alencar@analog.com>
+> From: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> 
+> Add Pulsed mode support for ICT-1531x. It configures sampling data rate
+> with the available frequencies: 200Hz, 100Hz, 50Hz, 20Hz, 10Hz and 5Hz.
+> The sampling frequency value 0 is kept for Single-Shot measurement mode.
 
-docs: iio: add documentation for the admv1355 driver
+Good, so we have a self clocked mode, but have to poll for data ready?
+I guess that is why we have the hrtimer trigger complexity.
 
-This commit adds Sphinx documentation for the ADMV1355 driver, covering
-its IIO channels, input and RF output attributes, lookup table firmware
-formats, and usage examples, and registers the file in the IIO index and
-MAINTAINERS.
+Don't do that, use a local timer to poll at a suitably faster rate
+than we expect new data.  I guess you want a trigger here to be able
+to also use other triggers like the sysfs one?  That is fine, it is
+easy enough to check if it is your own trigger or not and change
+behaviour to match.  Note you will have to register a custom
+trigger that polls the data ready register.
 
-> diff --git a/Documentation/iio/admv1355.rst b/Documentation/iio/admv1355.=
-rst
-> new file mode 100644
-> index 0000000000000..1bc1dc3ad070e
-> --- /dev/null
-> +++ b/Documentation/iio/admv1355.rst
-> @@ -0,0 +1,547 @@
+Various related comments inline.
 
-[ ... ]
+Thanks,
 
-> +Each channel is identified by a label, and child channels report their p=
-arent
-> +channel through the ``parent`` attribute.
+Jonathan
+
+
+> 
+> Signed-off-by: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> ---
+>  drivers/iio/magnetometer/ict1531x.c | 136 ++++++++++++++++++++++++++++++++++--
+>  1 file changed, 130 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/iio/magnetometer/ict1531x.c b/drivers/iio/magnetometer/ict1531x.c
+> index bc7ea859998b..82379cd8135c 100644
+> --- a/drivers/iio/magnetometer/ict1531x.c
+> +++ b/drivers/iio/magnetometer/ict1531x.c
+> @@ -93,6 +93,7 @@ struct ict1531x_state {
+>  	struct regulator *vdd;
+>  	struct iio_mount_matrix orientation;
+>  	struct iio_sw_trigger *sw_trig;
+> +	int odr;
+>  	int frame_cnt;
+>  	struct ict1531x_data sample __aligned(IIO_DMA_MINALIGN);
+>  };
+> @@ -112,6 +113,15 @@ static int ict1531x_do_single_meas(struct ict1531x_state *st)
+>  	return 0;
+>  }
+>  
+> +static int ict1531x_start_pulsed(struct ict1531x_state *st)
+> +{
+> +	unsigned int val;
 > +
-> +.. flat-table::
-> +   :header-rows: 1
+> +	val = ICT1531X_MODE_CTRL_MODE(ICT1531X_MODE_CTRL_MODE_PULSED) |
+> +		      ICT1531X_MODE_CTRL_ODR(st->odr);
+> +	return regmap_write(st->map, ICT1531X_REG_MODE_CTRL, val);
+> +}
 > +
-> +   * - Channel
-> +     - Label
-> +     - Parent
-> +     - Description
-
-[ ... ]
-
-> +   * - ``in_altvoltage0_i``, ``in_altvoltage0_q``
-> +     - ``lo_i``, ``lo_q``
-> +     - ``lo``
-> +     - I and Q paths of the doubled LO driving the mixer.
+>  static irqreturn_t ict1531x_read_data(int irq, void *handle)
+>  {
+>  	struct iio_poll_func *pf = handle;
+> @@ -126,11 +136,13 @@ static irqreturn_t ict1531x_read_data(int irq, void *handle)
+>  
+>  	guard(mutex)(&st->lock);
+>  
+> -	/* launch single measurement */
+> -	ret = ict1531x_do_single_meas(st);
+> -	if (ret) {
+> -		dev_err(regmap_get_device(st->map), "single measurement error %d\n", ret);
+> -		goto exit;
+> +	/* launch single measurement if pulsed mode off */
+> +	if (st->odr < 0) {
+> +		ret = ict1531x_do_single_meas(st);
+this will depend on the trigger selection rather than odr.
+> +		if (ret) {
+> +			dev_err(regmap_get_device(st->map), "single measurement error %d\n", ret);
+> +			goto exit;
+> +		}
+>  	}
+>  
+>  	ret = regmap_bulk_read(st->map, ICT1531X_REG_FRAME_CNT, &st->sample, sizeof(st->sample));
+> @@ -232,8 +244,92 @@ static const struct iio_chan_spec_ext_info ict1531x_ext_info[] = {
+>  	{ },
+>  };
+>  
+> +static const unsigned int ict1531x_mode_freqs[] = {
+> +	[ICT1531X_MODE_CTRL_ODR_100Hz] = 100,
+> +	[ICT1531X_MODE_CTRL_ODR_50HZ] = 50,
+> +	[ICT1531X_MODE_CTRL_ODR_20HZ] = 20,
+> +	[ICT1531X_MODE_CTRL_ODR_10HZ] = 10,
+> +	[ICT1531X_MODE_CTRL_ODR_5HZ] = 5,
+> +	[ICT1531X_MODE_CTRL_ODR_320HZ] = 320,
+> +	[ICT1531X_MODE_CTRL_ODR_200HZ] = 200,
+> +};
 > +
-> +   * - ``in_altvoltage1``
-> +     - ``if_complex``
-> +     -
-> +     - IF input signal chain. Not present with the baseband input. See
-> +       `Inputs`_.
+> +static ssize_t ict1531x_samp_freq_show(struct device *dev,
+> +				       struct device_attribute *attr, char *buf)
+> +{
+> +	struct ict1531x_state *st = iio_priv(dev_to_iio_dev(dev));
+> +	unsigned int freq;
 > +
-> +   * - ``in_altvoltage1_i``, ``in_altvoltage1_q``
-> +     - ``if_i``, ``if_q``
-> +     - ``if_complex``
-> +     - IF fine-adjust attenuators DSAI and DSAQ.
-
-[Severity: Low]
-Should the Parent column list the sysfs channel name prefixes
-(in_altvoltage0 and in_altvoltage1) instead of the channel labels (lo and
-if_complex)?
-
-iio_read_channel_parent() emits the parent channel's sysfs prefix via
-__iio_chan_prefix_emit(), as specified in
-Documentation/ABI/testing/sysfs-bus-iio, so userspace reading the parent
-attribute will see in_altvoltage0 and in_altvoltage1 rather than the
-labels.
-
-[ ... ]
-
-> +An upload writes the LUT entries and stores the LUT configuration, appli=
-ed when
-> +the LUT gets enabled through its preset. Uploading is rejected while the=
- LUT is
-> +enabled, with the ``busy`` upload error. If the upload fails, the LUT is=
- left
-> +unloaded.
-
-[Severity: Low]
-Is the upload error string "device-busy" rather than "busy"?
-
-admv1355_filter_fwu_prepare() and admv1355_gain_fwu_prepare() return
-FW_UPLOAD_ERR_BUSY, which fw_upload_err_str() maps to "device-busy" in
-/sys/class/firmware/.../error.
-
-[Severity: Low]
-Does any failed upload leave a previously loaded LUT unloaded?
-
-admv1355_filter_fwu_prepare() and admv1355_gain_fwu_prepare() return
-busy, size, and header/CRC errors without clearing filter_lut_loaded or
-gain_lut_loaded, and the write callbacks only clear them right before
-SPI writes start.  Only a failure during SPI programming unloads a LUT.
-
-[ ... ]
-
-> +Load it, then enable the gain LUT:
+> +	scoped_guard(mutex, &st->lock) {
+> +		if (st->odr < 0)
+> +			freq = 0;
+> +		else
+> +			freq = ict1531x_mode_freqs[st->odr];
+> +	}
 > +
-> +.. code-block:: bash
+> +	return sysfs_emit(buf, "%u\n", freq);
+> +}
 > +
-> +  echo 1 > /sys/class/firmware/iio\:device0\:hardwaregain_lut/loading
-> +  cat admv1355-gain.bin > /sys/class/firmware/iio\:device0\:hardwaregain=
-_lut/data
-> +  echo 0 > /sys/class/firmware/iio\:device0\:hardwaregain_lut/loading
-> +  echo 0 > /sys/bus/iio/devices/iio\:device0/out_altvoltage0_hardwaregai=
-n_preset
-
-[ ... ]
-
-> +Load it, enable the filter LUT with the upper sideband entries of page 0=
-, then
-> +switch to the lower sideband entries of page 1:
+> +static ssize_t ict1531x_samp_freq_store(struct device *dev,
+> +					struct device_attribute *attr,
+> +					const char *buf, size_t count)
+> +{
+> +	struct iio_dev *indio_dev = dev_to_iio_dev(dev);
+> +	struct ict1531x_state *st = iio_priv(indio_dev);
+> +	unsigned int sampling_frequency;
+> +	int odr;
+> +	unsigned int i;
+> +	int ret;
 > +
-> +.. code-block:: bash
+> +	if (kstrtouint(buf, 10, &sampling_frequency))
+> +		return -EINVAL;
+This will all change when you base decision on which trigger is selected.
+The one that is running of the data_ready status bit (and polling for that)
+or an external trigger.
+
 > +
-> +  echo 1 > /sys/class/firmware/iio\:device0\:filter_lut/loading
-> +  cat admv1355-filter.bin > /sys/class/firmware/iio\:device0\:filter_lut=
-/data
-> +  echo 0 > /sys/class/firmware/iio\:device0\:filter_lut/loading
-> +  echo 0 > /sys/bus/iio/devices/iio\:device0/filter_preset
-> +  echo 32 > /sys/bus/iio/devices/iio\:device0/filter_preset
+> +	/* set odr to -1 if sampling frequency is 0 for single shot in trigger */
+> +	odr = -1;
+> +	if (sampling_frequency == 0)
+> +		goto exit;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(ict1531x_mode_freqs); ++i) {
+> +		if (ict1531x_mode_freqs[i] == sampling_frequency) {
+> +			odr = i;
+> +			break;
+> +		}
+> +	}
+> +	if (odr == -1)
+> +		return -EINVAL;
+> +
+> +exit:
+> +	scoped_guard(mutex, &st->lock) {
+> +		st->odr = odr;
+> +		if (iio_buffer_enabled(indio_dev) && st->odr >= 0) {
+> +			ret = ict1531x_start_pulsed(st);
+> +			if (ret)
+> +				return ret;
+> +			/* init frame count for ignoring 1st value */
+> +			st->frame_cnt = -1;
+> +		}
+> +	}
+> +
+> +	return count;
+> +}
+> +
+> +/* do not advertise 320Hz because it is not possible with single measurement */
+> +static IIO_CONST_ATTR_SAMP_FREQ_AVAIL("0 5 10 20 50 100 200");
+> +static IIO_DEV_ATTR_SAMP_FREQ(0644, ict1531x_samp_freq_show, ict1531x_samp_freq_store);
+> +
+> +static struct attribute *ict1531x_attributes[] = {
+> +	&iio_const_attr_sampling_frequency_available.dev_attr.attr,
+> +	&iio_dev_attr_sampling_frequency.dev_attr.attr,
 
-[Severity: Low]
-Can writing the preset attribute right after echoing 0 to loading race
-with the asynchronous firmware upload?
+These need to become trigger characteristics given how this device works
+and your desire to support other triggers effectively (the 0 case).
 
-Writing 0 to loading calls fw_upload_start(), which queues
-fw_upload_main() on system_long_wq and returns immediately before the
-driver's prepare and write callbacks run.
+If they were staying here though you'd use read_raw_avail() callback
+and appropriate bits to have the core register them.
 
-In a script, the preset write can run before admv1355_gain_fwu_write()
-or admv1355_filter_fwu_write() finishes, failing with -ENODATA on an
-initial load (or re-enabling the old LUT and failing a reload with
-device-busy).
+> +	NULL,
+No comma for a terminating entry. We never want anything after this.
+> +};
+> +
+> +static const struct attribute_group ict1531x_attribute_group = {
+> +	.attrs = ict1531x_attributes,
+> +};
+> +
+>  static const struct iio_info ict1531x_info = {
+>  	.read_raw = &ict1531x_read_raw,
+> +	.attrs = &ict1531x_attribute_group,
+>  };
+>  
+>  #define ICT1531X_CHANNEL_TEMP(_index, _addr)				\
+> @@ -294,17 +390,43 @@ static const unsigned long ict1531x_scan_masks[] = {
+>  static int ict1531x_enable_buffer(struct iio_dev *indio_dev)
+>  {
+>  	struct ict1531x_state *st = iio_priv(indio_dev);
+> +	int ret;
+>  
+>  	guard(mutex)(&st->lock);
+>  
+> +	/* start pulsed mode if odr is configured */
+> +	ret = 0;
+> +	if (st->odr >= 0)
+> +		ret = ict1531x_start_pulsed(st);
 
-The examples should wait for the upload status attribute to return to
-idle before writing the preset attribute.
+As below. Base it on the trigger set, not a magic odr value.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-admv1355-d=
-river-v1-0-4d025b50725c@analog.com?part=3D11
+> +
+>  	/* init frame count for ignoring 1st value */
+>  	st->frame_cnt = -1;
+>  
+> -	return 0;
+> +	return ret;
+> +}
+> +
+> +static int ict1531x_disable_buffer(struct iio_dev *indio_dev)
+> +{
+> +	struct ict1531x_state *st = iio_priv(indio_dev);
+> +	unsigned int val;
+> +	int ret;
+> +
+> +	guard(mutex)(&st->lock);
+> +
+> +	ret = 0;
+> +	/* stop pulsed mode if odr is configured */
+> +	if (st->odr >= 0) {
+
+See above, this will be based on which trigger not the magic value of 0.
+
+> +		val = ICT1531X_MODE_CTRL_MODE(ICT1531X_MODE_CTRL_MODE_SLEEP) |
+> +		      ICT1531X_MODE_CTRL_ODR(st->odr);
+> +		ret = regmap_write(st->map, ICT1531X_REG_MODE_CTRL, val);
+> +	}
+> +
+> +	return ret;
+>  }
+
+
