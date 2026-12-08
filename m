@@ -1,59 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757629;
-	b=Yhza2oT9pdXrGjyz5wCTVCeiXj60FJoIYPz62QpZAThSb5pgiBcqiR79Dvk0Ks7AGS1y
-	 FutpfH3CGBjF3aw/AwpUj4QKNjcXNwewsq/MLkLXQcsmDu0ksOiMbcVNs5kdG5cmQTVuD
-	 WK8kx2zTKcHCI1U42fIeuj544hAhm9zC2IT2kujGBaLlnAfahj+j+koHdZ/KkgFtCMttY
-	 Us3j/nekeviTIfGJrXpU+BArE1vQn7nxfH13zfcqm7gQ2mJSG6zJQF1HkMKVE7w/Fh7KP
-	 mRy/WwYEe/2e7z0eS+WHaWwD8IK1PKNP52+LWDJZqlfU8uecoHVwwLX+Y5jvfB52nTQ==
+	t=1796757646;
+	b=okNAVU3VM7E2l6jIT/fnn2MvFo3U2OfhYdHnwBuh1eyypsm28hCuv6j1jwHATIY//QXR
+	 vLwrKxbwVrcHcljRyHO7/UZ+OQJRnGA4bR+hjZSQgmyKyZfFm8h1ajMdgn9UGcBmfD778
+	 yxoLNa55Jnb/8TdAV7HNzn1jpa9UuTSGPRg35Gez1fMpRNeAj9E/X/eGoa0MUCxgwRWfL
+	 Pp+NxhbjiOnObG04x+Lk0V3FnEpV+Bxx60cEH0oZ7VCgm5pL52WnDDiZav3jbXxo2Fb24
+	 a2Vjccql+TNTaqx5OwOy6y8IvBmRDIaQ6891Yy4QhYR5Kg3s42iNsgyuvm2FTkpWmeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757629;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=v2xnBq2VNMzuS6iK2/cRv7ojVfQ+mUIh6v0JArnDkfM=;
-	b=ZH0fd7ms6ZodVop3uuh2WwbaRkNLcuuWJDmjYBxJto8SMyu9L+jtQlorDeTKKSOfZ97j
-	 9D982BSGVv37Bh0xmhj30fDvPF7eT55o/LkX/jv6bfKzuULf91uRAfr+K0xUawAzFJuW0
-	 6m5h6kVPgCyFn76eHqw+mmijA9T6VZX36eGTx/JO+bh8pO9GbuvP6Yb9peyMA0kmaifaG
-	 VbZ2nhfmqMrJ1q5c3hL7vdfto9M77D4RcP8Do5oc5222pBZ0dlfHCpvj83Wcft6o+Jnai
-	 P3cegWICQAIgNFGVWUK2twP7EO25FjUtgDJzcm58rF0IwIqtmHOG3KCa0Bi7LcKdyWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757646;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=CHOavRBWqMv4XgetpcRnWlEI+Z0ulPhNZuTzM6BHF3U=;
+	b=SufNvzXNx32zR9NLpYinclag6DqvoVIKcKIY1g31GyDWAeV1JAsGyldXov5zNTa7I1QZ
+	 e7uPczHXuBohj39WBaLit0B3KAkM6VZ79jQy9NXRAqVNPIbqApRhSGN4ipqdhx6H/Z2ri
+	 ScBnsmChfsjcCOCKhqyVOegw57NQYCPeSL3q8LqaBJVJRiRT157p7lPvOWSEJfICyx64J
+	 4jI5Gv9JMgJ0qW1XtG7/RaGDS7E/11t2B9gIwRZ4Kn9DC68SWlXCO5GQKo4SsiMlMBmPf
+	 Bzjz+nMTwTQYAJ6GmYVcNahRdil6Y8jdYAszVrVaBF9qMKrFir6aCavoaKhpeprt5Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iW23aUaS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7805F606A31D;
-	Tue,  8 Dec 2026 19:20:29 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WnoW05ka;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C28C2606A31D;
+	Tue,  8 Dec 2026 19:20:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C28C2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iW23aUaS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AEC71F0092B;
-	Tue,  8 Dec 2026 19:20:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757629;
-	bh=v2xnBq2VNMzuS6iK2/cRv7ojVfQ+mUIh6v0JArnDkfM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iW23aUaSAGZRRUA+rAMetyqyul5hLfcM7eG4ywSjYp4KKCVkz5WWwpLiKKjQMZlhC
-	 IyLqMxPjgvHKKtnw8vsuaa7+ryznX0DU9oCZBwCBt9x+Ki8KAo+N1mgFAoHz41VUo3
-	 7ZlcgQddJy85+geUdNQWgZiuxZ1AHL14Ts3vsxhVyym19I/CUOoFFEiz5jooacXhfp
-	 d1m7YocX1XJIGvqzpor/oqms6p/F9zvtkwChgdtOwKGbW9UqA1Pt/t+eFmn1kZigtZ
-	 zSzxJDmob5GIADAnb8oEQmIujUZX9OyJsQ9ZUCLvgSqHsekbw7ZWO1CcGaO1nAtJbL
-	 PR1He0aMzIdBg==
-Date: Tue, 8 Dec 2026 19:20:25 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Alexander Stein <alexander.stein@ew.tq-group.com>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Markus Niebel <Markus.Niebel@ew.tq-group.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>, linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: gpio: pca95xx: add NXP PCAL9538
-Message-ID: <20261208-difficult-graveness-800c2018d619@spud>
-References: <20261208092158.1474516-1-alexander.stein@ew.tq-group.com>
- <20261208092158.1474516-2-alexander.stein@ew.tq-group.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WnoW05ka
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 44E4C1476;
+	Tue,  8 Dec 2026 11:20:42 -0800 (PST)
+Received: from [10.57.32.231] (unknown [10.57.32.231])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D16FB3F632;
+	Tue,  8 Dec 2026 11:20:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796757645; bh=Q7rsy71rFSosHaEj/o9bYJ1DJ+UekfwCKuwgg4IwYw8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=WnoW05kak/Y2G1FJWe5irxURkIaNAHHEMVlgNcRrIXRtcF5H30BrNGi7E7i1BIC6E
+	 eW450A2xO7J2Sjey4kPyHFFxvKyMmVXWugv8GYNDOWK2T3SKuU4c8B3mfaLDBa9hsI
+	 1WF6sArVq+Xl2Uc9zOMzeRg1a9VUFn8dmKmOcbfA=
+Message-ID: <d299db24-c140-45e8-b712-700be8ef2324@arm.com>
+Date: Tue, 8 Dec 2026 19:20:41 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,61 +53,89 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="T/Wfslw4zWbF5Cin"
-Content-Disposition: inline
-In-Reply-To: <20261208092158.1474516-2-alexander.stein@ew.tq-group.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v19 4/8] qcom-tgu: Add signal priority support
+Content-Language: en-GB
+To: Songwei Chai <songwei.chai@oss.qualcomm.com>, andersson@kernel.org,
+ alexander.shishkin@linux.intel.com, mike.leach@linaro.org,
+ konrad.dybcio@oss.qualcomm.com, james.clark@arm.com, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-arm-msm@vger.kernel.org, coresight@lists.linaro.org,
+ devicetree@vger.kernel.org, gregkh@linuxfoundation.org,
+ songchai@qti.qualcomm.com, Jie Gan <jie.gan@oss.qualcomm.com>
+References: <20261117073305.3854951-1-songwei.chai@oss.qualcomm.com>
+ <20261117073305.3854951-5-songwei.chai@oss.qualcomm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261117073305.3854951-5-songwei.chai@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
---T/Wfslw4zWbF5Cin
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Tue, Dec 08, 2026 at 10:21:54AM +0100, Alexander Stein wrote:
-> From: Markus Niebel <Markus.Niebel@ew.tq-group.com>
->=20
-> The NXP PCAL9538 is a 8-bit I2C I/O expander similar to the
-> PCAL9554B/C types.  Document the "nxp,pcal9538" compatible string.
-
-Why can this not use a fallback to an existing device? Ditto for the
-other comatible you're adding in this series.
-
-Thanks,
-Conor.
-
->=20
-> Signed-off-by: Markus Niebel <Markus.Niebel@ew.tq-group.com>
-> Signed-off-by: Alexander Stein <alexander.stein@ew.tq-group.com>
+On 17/11/2026 07:33, Songwei Chai wrote:
+> Like circuit of a Logic analyzer, in TGU, the requirement could be
+> configured in each step and the trigger will be created once the
+> requirements are met. Add priority functionality here to sort the
+> signals into different priorities. The signal which is wanted could
+> be configured in each step's priority node, the larger number means
+> the higher priority and the signal with higher priority will be sensed
+> more preferentially.
+> 
+> Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
+> Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
 > ---
->  Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml | 1 +
->  1 file changed, 1 insertion(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml b/D=
-ocumentation/devicetree/bindings/gpio/gpio-pca95xx.yaml
-> index d671aaf83bb7b..ea8aec989a8b5 100644
-> --- a/Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml
-> +++ b/Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml
-> @@ -66,6 +66,7 @@ properties:
->                - nxp,pcal6524
->                - nxp,pcal6534
->                - nxp,pcal9535
-> +              - nxp,pcal9538
->                - nxp,pcal9554b
->                - nxp,pcal9555a
->                - onnn,cat9554
-> --=20
-> 2.55.0
->=20
+>   .../ABI/testing/sysfs-bus-amba-devices-tgu    |   7 +
+>   drivers/hwtracing/qcom/tgu.c                  | 211 ++++++++++++++++++
+>   drivers/hwtracing/qcom/tgu.h                  |  79 +++++++
+>   3 files changed, 297 insertions(+)
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> index 798a0e51e27a..3be0b912c937 100644
+> --- a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> +++ b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> @@ -7,3 +7,10 @@ Description:
+>   		Accepts only one of the 2 values -  0 or 1.
+>   		0 : disable TGU.
+>   		1 : enable TGU.
 
---T/Wfslw4zWbF5Cin
-Content-Type: application/pgp-signature; name=signature.asc
+...
 
------BEGIN PGP SIGNATURE-----
+>   
+> +#define tgu_dataset_rw(name, step_index, priority, reg_num)              \
+> +	(&((struct tgu_attribute[]){ {                                   \
+> +		__ATTR(name, 0644, tgu_dataset_show, tgu_dataset_store), \
+> +		step_index,                                              \
+> +		priority,                                                \
+> +		reg_num,                                                 \
+> +	} })[0].attr.attr)
+> +
+> +#define STEP_PRIORITY(step_index, reg_num, priority)              \
+> +	tgu_dataset_rw(reg##reg_num, step_index, priority, reg_num)
+> +
+> +#define STEP_PRIORITY_LIST(step_index, priority) \
+ > +	{STEP_PRIORITY(step_index, 0, priority), \
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhYeQAKCRB4tDGHoIJi
-0oWAAQClj5YVAGUGqfW6QIcE4gLZNPCxo7rKJ8PO9t7wKIqskwEAlpmPnlPyjzMK
-+3R76tUekazhY9PuA4/Ysn2H8559qgE=
-=hqEx
------END PGP SIGNATURE-----
+nit:
 
---T/Wfslw4zWbF5Cin--
+	(struct attribute*[]) {				\
+	 STEP_PRIORITY(step_index, 0, priority), 	\
+
+> +	 STEP_PRIORITY(step_index, 1, priority),  \
+> +	 STEP_PRIORITY(step_index, 2, priority),	 \
+
+...
+
+> +	 NULL                   \
+> +	}
+> +
+> +#define PRIORITY_ATTRIBUTE_GROUP_INIT(step, priority)\
+> +	(&(const struct attribute_group){\
+> +		.attrs = (struct attribute*[])STEP_PRIORITY_LIST(step, priority),\
+
+and:
+		.attrs = STEP_PRIORITY_LIST(step, priority),	\
+
+
+With those addressed
+
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+
