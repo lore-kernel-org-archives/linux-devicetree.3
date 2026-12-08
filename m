@@ -1,76 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741665;
-	b=wuFXtCYJwGCU8JdwfHXtcYWkLo6MNmbfofv2y1SyOBWFMbvMGbUjUecNvuwKm9fG6/6A
-	 dGO5cOJ64uT41WjMV7CIa7Y3N8RzwqAosVQae8W+fZO12h2pTFV5h/d/CWcuPzDJc/uas
-	 tkqxxpi8rdU10kCMFI+vxb3XLu89OmKpKlU5QlFjN7xrndnyhiBCayH8hEBzJgrEZqiRA
-	 hkag/WtZMMpX4Ns4CQihk7GpoKhtxOLqaalqbcd08xSfNl6DYO13cElZ3NbiReStop/IX
-	 sIhZFyZ71D+r+a+Pi2Ov4aeE4SyGUTfxSNbgmmt2E35B5B2nyPJfzD6jZXIsfPrDOZQ==
+	t=1796741874;
+	b=w7dMaTD2q3JdpJNz9rshSMXZszeueo2xKrKzvAymSqQ3h+b53naojl9iq44zoQOzYMRt
+	 wzCiM9dgvUMTw/m5FyoAc8/Mb87dzYED71NwVR0i3K7bCAkIwH3cJqu3NKEUNkUmmXfwB
+	 bUJM0eH3Eazamr7r7rj8BqF1Fi/eQdCuKdv2OsOPZ5N9rTBrEEakLTYRG4hDEW4lhJGQS
+	 KudcaTnueOmMFRywAzGY7B/1AZQ2YO+gt4Z3Np6EYgQX3OrASvABysDecTrRbJ3xsmQa4
+	 njhclAyZQ9yhG/thWbAd6by/zph0yi/mT+GnWd3ub/VGLGwrA+fYwK5fWGflYI8AsoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741665;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
-	bh=Qb6LeUDMYQMSHKd77Q6eNCB0ieQzx2BKwDjfTnKQiXw=;
-	b=iRF9fP+JJAzNHm8gyOz35z27Awu5hhUlDXpqlJovbTx3NWJqRxqsXTveHuPgWPVyeFdF
-	 FLIWY1ak/8sdhSy4vZ3l8taEVZKOmemFfAryCBX3NRwsKxXinppQXn8dgZVMaaH+MsOQz
-	 NuaTc8dvUjYfVTxzbb2QZjFvOFeWxsBLp7eQ7fEqRwtlrObOoOrnK8o9Amr+QCxiDPPfs
-	 wVa09x5zqcYN+xTUd6NugN+25oiqh72mnlyoSvYnOymMt1pJ9hEw4xo8+SLwJLc7H2uv+
-	 2Jl4+GjQhPrBMxCK5AIBveKM4QlB3g3R/jAdivC6Ej4HdYH3IlEX1HxDwy0+iFpEaZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741874;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=XP2kqV2jjun3Wj/21HO31eqWPJaJAz5R7Qvdw4dCTC8=;
+	b=dSDUIMKbszqp+aWJZAW/0u8gceIWnDDKgHUtf4jjtgB0XBV6C26Zyl+z25gvApQmORLv
+	 oXu9t3kiHG3FH4y43DmFgzR6H8acHX5Oounrl393UMrOWR4KvZ9Voo6pLCnMeawdoN9/O
+	 cGOI0Bh1ohvGiD+ZCgEnXDtnqkxDn9Miyq4HCvNCQ1V5YmpAxFyKjahJdfrV3hfoidFnS
+	 1hW5fe7bzdJo+ckoh7yGcvaIoJO8uOCRN96Os9z/LPAf+dBa3XiDgkORCcnMfOgXhyRBc
+	 53gzGKktwfrJ1omxBsCTXTDqv7YLL7RgoUtTRI7YNNxJVwiiRyezl9FXbmzE8CgzP1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ew.tq-group.com;
-	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b="UK1JluS/";
-	arc=none smtp.remote-ip=188.40.3.216
-Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8fGSFj9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CCB5606A333;
-	Tue,  8 Dec 2026 14:54:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CCB5606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A2B60A2610;
+	Tue,  8 Dec 2026 14:57:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=UK1JluS/
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=Qb6LeUDMYQMSHKd77Q6eNCB0ieQzx2BKwDjfTnKQiXw=; b=UK1JluS/OfNcclvVjdb/X9gtqh
-	OxLWzH1y5WQmZ8PtGdwY2RnR4FyoswXUt109VYrq4+8/1eHy9Pq/e8F46iOsbu5XVLTOR49HlbOzc
-	4hJFUs7l00XgxEciqdw8GPbiofetM460XCWo+28yfhUlTzAV1dSDkWSX6WXWmt3bm+nlrLxvUftJS
-	BXDyP3ulf+r/IlvbyN6v6AYlOLEx4SNwjB7YjKlCTG1lSeBEoWQnroCUS5Gxd7ZT85SYVApYYoo04
-	1aaWy2mqf+5gWFtcwtJbjbIbjwGFWP1ywI4QnNpP9de8hO3hGbJAjt2AlSY+W+Y1bwPiK7sqRkABc
-	VTsUyywQ==;
-Received: from sslproxy03.your-server.de ([88.198.220.132])
-	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xawaF-0006gN-0O;
-	Tue, 08 Dec 2026 15:54:23 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xawaE-000B5d-2a;
-	Tue, 08 Dec 2026 15:54:22 +0100
-From: Alexander Stein <alexander.stein@ew.tq-group.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-Subject:
- Re: [PATCH v2 1/3] dt-bindings: usb: microchip,usb5744: add support for
- USB5734 hub
-Date: Tue, 08 Dec 2026 15:54:21 +0100
-Message-ID: <8328560.DvuYhMxLoT@steina-w>
-Organization: TQ-Systems GmbH
-In-Reply-To: <sashiko-outbox-256071@kernel.org>
-References:
- <20261208091821.1454137-1-alexander.stein@ew.tq-group.com>
- <20261208091821.1454137-2-alexander.stein@ew.tq-group.com>
- <sashiko-outbox-256071@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8fGSFj9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BEC71F00A04;
+	Tue,  8 Dec 2026 14:57:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796741873;
+	bh=XP2kqV2jjun3Wj/21HO31eqWPJaJAz5R7Qvdw4dCTC8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=V8fGSFj9k8C5aMUW5ag3/YttcgF4WP4KKE2VG/knDFgn3EdnQOaw6ueHJc2fMmC95
+	 1YSeK9BTl6EvZYMSUJCjVtO7SaGeroSceSCtlQ5n14750YXLBWKBLjgicEd9gZNXHf
+	 +FIWpVHBN/AZj37RZvgifaxu1YksU8Ce7gsUjGLwMXfLHnsk1z5dVQUFbzrjXRdWBR
+	 X+Mia1y2N1RruJI8yG03thcRaXwAAwrutE57k4gzsMHVKqQHLeMmyH4ukbTsdf16F9
+	 zypEcCfXSAnz9U1mELNmy3ATaPdzbt+stQTg7EXqWT+55MbOExNknuNUNk23+r14Lp
+	 0tGtKYIGoOAJg==
+Message-ID: <375d7068-7ef8-42d2-8c6f-2893ecce143f@kernel.org>
+Date: Tue, 8 Dec 2026 16:57:44 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,68 +51,93 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28205/Tue Dec  8 07:27:31 2026)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 00/10] drm/panel: novatek-nt36672e: Add SM8450 HDK
+ display card
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Ritesh Kumar <quic_riteshk@quicinc.com>, dri-devel@lists.freedesktop.org,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, devicetree@vger.kernel.org,
+ Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org
+References: <20261126134508.320700-1-vz@kernel.org>
+ <d3ac41f2-ff6d-4c37-9af7-72429a70182a@linaro.org>
+From: Vladimir Zapolskiy <vz@kernel.org>
+In-Reply-To: <d3ac41f2-ff6d-4c37-9af7-72429a70182a@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Am Dienstag, 8. Dezember 2026, 10:24:38 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb sashiko-bot@kernel.org:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] dt-bindings: usb: microchip,usb5744: allOf omits
->   microchip,usb5734
-> --
->=20
-> commit 2c82fed9e0dcfdb0b04507a6003b51641a3818f3
-> Author: Markus Niebel <Markus.Niebel@ew.tq-group.com>
->=20
-> dt-bindings: usb: microchip,usb5744: add support for USB5734 hub
->=20
-> This commit adds the USB5734 hub controller compatible strings to the
-> microchip,usb5744 devicetree binding schema and updates its title.
->=20
-> > diff --git a/Documentation/devicetree/bindings/usb/microchip,usb5744.ya=
-ml b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> > index c68c04da33998..6991bf5c540fd 100644
-> > --- a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> > +++ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
->=20
-> [ ... ]
->=20
-> > @@ -22,6 +22,9 @@ maintainers:
-> >  properties:
-> >    compatible:
-> >      enum:
-> > +      - usb424,2734
-> > +      - usb424,5734
-> > +      - microchip,usb5734
-> >        - usb424,2744
-> >        - usb424,5744
-> >        - microchip,usb5744
->=20
-> [Severity: Medium]
-> Does the allOf conditional below also need to match microchip,usb5734?
->=20
-> Right now it only checks for const: microchip,usb5744, so a
-> microchip,usb5734 node falls into the else branch referencing
-> /schemas/usb/usb-device.yaml.  That unconditionally fails dtbs_check
-> validation because usb-device.yaml requires a usbVID,PID compatible.
->=20
-> Skipping the then branch also leaves USB-only properties like reset-gpios
-> and vdd-supply allowed on microchip,usb5734 I2C nodes.  Using an enum with
-> both microchip,usb5734 and microchip,usb5744 in the allOf condition would
-> handle both.
+On 12/8/26 09:34, Neil Armstrong wrote:
+> On 11/26/26 14:44, Vladimir Zapolskiy wrote:
+>> The series extends the NT36672E binding and driver to support the panel
+>> module, and adds a device tree overlay for the SM8450 HDK display card.
+>>
+>> The display card for the Qualcomm SM8450 HDK board carries an LCD panel
+>> module based on the Novatek NT36672E display driver IC. Unlike the panel
+>> module, which is supported by the NT36672E panel driver on the QCM6490
+>> IDP board, the display card panel is connected over 3 MIPI C-PHY lanes,
+>> has a resolution of 1080x2400, and it runs at 144Hz with Display Stream
+>> Compression, therefore a new panel configuration sequence is needed.
+>>
+>> The initialization sequence, the display timings and the DSC parameters
+>> of the display card panel are taken from the Qualcomm display device
+>> tree source for the panel:
+>>
+>>     https://git.codelinaro.org/clo/la/platform/vendor/opensource/display-devicetree
+>>     tag DISPLAY.LA.6.0.r12-02500-WAIPIO.QSSI17.0
+>>     display/dsi-panel-nt36672e-fhd-plus-144hz-video-cphy.dtsi
+>>
+>> The integrated touchscreen controller of the display card is not
+>> described, since there is no binding or driver support for it yet.
+>>
+>> Changes from v1 to v2:
+>> - updated the dt example instead of adding reset-gpios documentation,
+>>     and the GPIO polarity is now corrected by added gpiolib-of quirk,
+>> - moved allOf to the end of the binding (Krzysztof),
+>> - reworded the C-PHY link description in the overlay commit (Konrad),
+>> - rebased on next-20261125, and collected the gained tags.
+>>
+>> Link to v1:
+>> - https://lore.kernel.org/all/20261028095151.1682096-1-vz@kernel.org/
+>>
+>> Vladimir Zapolskiy (10):
+>>     dt-bindings: display: panel: novatek,nt36672e: Describe the reset GPIO as active low
+>>     dt-bindings: display: panel: novatek,nt36672e: Add bias enable GPIO
+>>     drm/panel: novatek-nt36672e: Fix the reset GPIO polarity
+>>     drm/panel: novatek-nt36672e: Make the AVDD and AVEE supplies optional
+>>     drm/panel: novatek-nt36672e: Support the bias enable GPIO
+>>     drm/panel: novatek-nt36672e: Verify the number of D-PHY data lanes
+>>     drm/panel: novatek-nt36672e: Add support of the C-PHY panel module
+>>     arm64: dts: qcom: sm8450-hdk: Add display card overlay
+>>     arm64: dts: qcom: qcm6490-idp: Fix the panel reset GPIO polarity
+>>     arm64: dts: qcom: qcm6490-idp: Describe the panel bias enable GPIO
+>>
+>>    .../display/panel/novatek,nt36672e.yaml       |  40 +-
+>>    arch/arm64/boot/dts/qcom/Makefile             |   4 +
+>>    arch/arm64/boot/dts/qcom/qcm6490-idp.dts      |  19 +-
+>>    .../dts/qcom/sm8450-hdk-display-card.dtso     | 144 +++++
+>>    drivers/gpio/gpiolib-of.c                     |   9 +
+>>    drivers/gpu/drm/panel/Kconfig                 |   8 +-
+>>    .../gpu/drm/panel/panel-novatek-nt36672e.c    | 604 +++++++++++++++++-
+>>    7 files changed, 772 insertions(+), 56 deletions(-)
+>>    create mode 100644 arch/arm64/boot/dts/qcom/sm8450-hdk-display-card.dtso
+>>
+> 
+> I can pick patches 2,4,5,6,7 and leave patches 1&3 for the gpio tree and
+> the reste for Bjorn.
 
-That's correct. Will fix in v2.
+It might be a route to move forward, but if 3/10 is removed, then I believe
+the rebase is unavoidable, because there will be more or less trivial merge
+conflicts, and dts changes shall not be applied as is.
 
-Best regards
-Alexander
-=2D-=20
-TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
-any
-Amtsgericht M=C3=BCnchen, HRB 105018
-Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
-neider
-http://www.tq-group.com/
+Perphaps I have to ask Bartosz and Linus again and be more explicit to get
+their ack to the reset GPIO polarity fix.
 
-
+-- 
+Best wishes,
+Vladimir
