@@ -1,57 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738312;
-	b=gzemlIcyljaS+RMjymwn+B/b7092QMgvIFP7chaTawJM0t2SbWM/KPGxUF2jN8Eymsua
-	 2K4Z8CkAhC2hXswXtU6SdqFHtWUutt9LP8oPUCgXClql//tobsL59LvaoQpxGphU3tXFY
-	 N9JUWbkjKnrGALXGFpWsU6w+msI4gOyNUVjqK/sGk+CGpcGDtjQvZQBgvcOxTLqnnKNci
-	 JPWxjL0GRi9p277CEpGCS9amKIIUTogkXbmSozZwxOGJ4Ks4hshZN/RhfOuN1V6Hk2/Lo
-	 fCxeQsFNUCwYPTYL1d15Ws5H2cCieytLgl5T0Sq6872RMHYsokM4EKQMYYo/xf4JAZA==
+	t=1796738395;
+	b=w3n5sIeP6Evob50MtfpHDS/+n6BGETNQGfgTn/u3dRB1pg2qOU8pM888j/Mkv1pjepmo
+	 +NULpFHpy63qtn3WYrvs+ijEVBKaPp7MYiX32N3CibRsgDRrjANH3cWWGDJXCR7VFhvv1
+	 oVZ1i6K88PtANKHCWyqVRKvyCYKSQ8pxpRQBeRzdYSgsW+R0FzCMcYFnURohHA+aCsP6J
+	 XqG+7srOaDFSgxJWtT+gfOE9oEaxMW9fx9bFNPBl6KzUbJwcHzXB6G/PXWkOnFaKI9wJQ
+	 aZ7EKjZvjBJdPlLL8A7/Ez4WNvkl0R9naom7y/ZIssdJuda8CUnIsJAGHA1EZdSJYiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738312;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZBfjt6qNmD/CvXdTpqFUaIIUi6ZVZvqcjoCGechD7YA=;
-	b=gb7OcqHMF3hR06hA6/XS34HBMRmH3ARDvEimnd8/o6cBIRxfD/DDc7RN1em5LAwORqfk
-	 Kp+3FlBNMsZIZeCaxld1S5N548TX8ac7fbaA7uvsD3PcxkRZbzF3N3VnpggVuyaOqRcov
-	 7yp5AdWdk2VuLvpHhl04Vk+5Dth8q0Jfrj/VXbuC85UfL0k7iXVoBxZExaYeXojr+4XeL
-	 9n9157NJ9He9mXu5Sh5/rksin6UVmcHUL2a6lAeje88dcTZuLcxkLD/FUS1Z4Mq83nhPP
-	 Avz344wNLM1+dt/idI3dBsaHpeQE+uZafoGydUkndHys0vJmIi5t95GujpWsK/2guXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738395;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=5ZTqpyp51C6StdQ5suKO/EYoZtMvO8jJlQ052Xo+2P0=;
+	b=jfCrTyrr8Qpu2x9smPxgGyhNtf8UvukVfm0GpZM5TIi0azhCFt/u2ieR7pZBiWHLE89n
+	 1R1AnZOBV8WQZNCtJQUlpY4VeZR97FbTsrQsRjBUXbD92YCSs4rqbLvFuWnE3e8r9SfU5
+	 oV/zS9UbjEPOrTUL+wN4R3Z/aqaPw5IzcfRYEul3R1Lb6tAcoUUD88DnH3WCQVEtEuKPC
+	 4pbKShQ12W/32Uv/P+Wy21Y1tjSfl72xFzi5GgilZ6XOx5VlmJiRIotAoSH4ylfAQri8v
+	 KxRWq3EoAZ5gFpa0RN3c3I7imfJ5eFJFEODju2a0OMVatiy8Z9s2q3sa+fbSpVKxznA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XWzzMCLJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=wVOMpwCZ;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12431606A31D;
-	Tue,  8 Dec 2026 13:58:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F290F606A31D;
+	Tue,  8 Dec 2026 13:59:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F290F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XWzzMCLJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78D1D1F0092B;
-	Tue,  8 Dec 2026 13:58:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796738311;
-	bh=ZBfjt6qNmD/CvXdTpqFUaIIUi6ZVZvqcjoCGechD7YA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XWzzMCLJ0MFQDX6Ujd5pgNKEy0aKzTXeYUHSZa55Fmgeswg0F9akNRmdymtydhFw9
-	 5tis85BmFfXJIpAbwuELzhWe4Pxqr9MB0GJoRarOUwdo/nsEFLpVWeOK+iRaHpp677
-	 bt4j+sDgrFgg3miQ0vlIVExxxTxikkzMyXToMG2xp/EEG1VTYcBZRtyAxOWbNzsBmC
-	 avGnwf5G7Wss77Xszqo6jSGyKn159npbjmzxf969KUbWEo4LcRF+NRP57Ic7B2PNIt
-	 fE4XdWvw3gu852Xtpe4KQptRDCe9zBkQRLjriFUk5SPfiMcgEuG3HUP1Yp2M+j/2vx
-	 NdLhg/8FbV/Vg==
-Message-ID: <sashiko-outbox-256694@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] arm64: dts: qcom: nord: Enable PCIe controllers
- for GearVM variant
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mrinmay Sarkar" <mrinmay.sarkar@oss.qualcomm.com>
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208-nord-pcie-fw-dt-v3-2-b77d42b85550@oss.qualcomm.com>
-References: <20261208-nord-pcie-fw-dt-v3-0-b77d42b85550@oss.qualcomm.com>
- <20261208-nord-pcie-fw-dt-v3-2-b77d42b85550@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=wVOMpwCZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=5ZTqpyp51C6StdQ5suKO/EYoZtMvO8jJlQ052Xo+2P0=; b=wVOMpwCZtVzoyYxMuCZ5IHe3yB
+	EIZXdjy6fB7byyZJcm3UmMiHc8LmVKcmh+J3sb2ca6TgxE7mb6jM1YreMFFRD33/M5O7nN+e6sa/0
+	MeZHQ3VH0YVip4eMihFFl5ci9DWinwKw8D3WTaBT6W2DASA5tR1jqR1NV0ZZb5wvFb6ZHk7yJ4qRC
+	PoIJjj8zpO5cEAzQrhq5W6VcyrymvLCgEK2AEfntildqedh+lyeVBY1P1LFE8D4m2rZ5N3DoLvd3U
+	1SttbE/MyFfb63N9FRy/qqlif48DllBwg02OHFn6LPTQyp2g7Vz1ACt8KW7HHwJUUjKvVwqgV5+43
+	/HDS9hhw==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: tomeu@tomeuvizoso.net, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, joro@8bytes.org, will@kernel.org, robin.murphy@arm.com,
+ p.zabel@pengutronix.de, ogabbay@kernel.org, zhangqing@rock-chips.com,
+ Jiaxing Hu <gahing@gahingwoo.com>
+Cc: ddrake@baylibre.com, royalnet026@gmail.com, sidong.yang@furiosa.ai,
+ ulf.hansson@oss.qualcomm.com, abel.vesa@oss.qualcomm.com,
+ sebastian.reichel@collabora.com, chaoyi.chen@rock-chips.com,
+ shawn.lin@rock-chips.com, finley.xiao@rock-chips.com,
+ diederik@cknow-tech.com, alchark@flipper.net, leonard@lausen.nl,
+ vlwwwwww@gmail.com, jeff.hugo@oss.qualcomm.com,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ iommu@lists.linux.dev, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH v18 3/8] dt-bindings: iommu: rockchip: describe the RK3576 NPU MMU
+Date: Tue, 08 Dec 2026 14:59:25 +0100
+Message-ID: <aR3EEzopQRWU_vwFSHrqIg@sntech.de>
+In-Reply-To:
+ <f44a5cb03bf1ac543d35ff30a8411d1ee95525c3.1795478392.git.gahing@gahingwoo.com>
+References:
+ <cover.1795478392.git.gahing@gahingwoo.com>
+ <f44a5cb03bf1ac543d35ff30a8411d1ee95525c3.1795478392.git.gahing@gahingwoo.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,82 +74,25 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 13:58:31 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: qcom: mismatched unit addresses on nord-gearvm PCIe
-  nodes
---
+Am Dienstag, 24. November 2026, 01:01:38 Mitteleurop=C3=A4ische Normalzeit =
+schrieb Jiaxing Hu:
+> The RK3576 NPU IOMMU is compatible with rk3568-iommu but needs four
+> clocks: aclk, iface and the two CBUF clocks. Without any one of them the
+> IOMMU reset fails and the NPU does not probe.
+>=20
+> Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
+> ---
+>  .../bindings/iommu/rockchip,iommu.yaml        | 26 +++++++++++++++++++
+>  1 file changed, 26 insertions(+)
 
-commit 190074442ffea77e306c227511df4a9a295271dd
-Author: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+I think you might want to send this separately to the iommu maintainers,
+because I don't think they'll find this one patch easily in the big series.
 
-arm64: dts: qcom: nord: Enable PCIe controllers for GearVM variant
 
-This commit adds GearVM overrides for the Nord PCIe controllers, adds 64-bit
-prefetchable memory windows to the PCIe ranges in nord.dtsi, and enables
-PCIe0, PCIe1, and their SCMI power-domain providers on the Nord RIDE board.
+Heiko
 
-> diff --git a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi b/arch/arm64/boot/=
-dts/qcom/nord-gearvm.dtsi
-> index 5514f9a6f49f5..3115913927cec 100644
-> --- a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-> @@ -2098,6 +2098,42 @@ &i2c20 {
->  			     "perf";
->  };
-> =20
-> +&pcie0 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-> +	reg =3D <0x50 0x00000000 0x0 0x10000000>;
-> +	power-domains =3D <&scmi5_pd 0>;
-> +};
-> +
-> +&pcie1 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-> +	reg =3D <0x48 0x00000000 0x0 0x10000000>;
-> +	power-domains =3D <&scmi6_pd 0>;
-> +};
-> +
-> +&pcie2 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-> +	reg =3D <0x40 0x00000000 0x0 0x10000000>;
-> +	power-domains =3D <&scmi32_pd 0>;
-> +};
-> +
-> +&pcie3 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-> +	reg =3D <0x4 0x00000000 0x0 0x10000000>;
-> +	power-domains =3D <&scmi33_pd 0>;
-> +};
 
-[Severity: Low]
-Can these overrides avoid introducing new W=3D1 dtc simple_bus_reg warnings?
-
-Because &pcie0 through &pcie3 are children of simple-bus soc@0 in nord.dtsi,
-overriding reg in place leaves their PARF unit addresses (pci@1b80000 throu=
-gh
-pci@1b98000) mismatched with the ECAM reg bases, triggering four
-simple_bus_reg warnings on W=3D1 nord-ride.dtb builds and dtbs_check.
-
-Moving the embedded controller nodes to nord-embedded.dtsi and defining the
-GearVM nodes with matching ECAM unit addresses under &soc in nord-gearvm.dt=
-si
-would avoid the mismatch and keep W=3D1 builds clean.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-nord-pcie-=
-fw-dt-v3-0-b77d42b85550@oss.qualcomm.com?part=3D2
