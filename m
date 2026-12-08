@@ -1,57 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796771912;
-	b=5OvBbNHD8NaBDSBJuPwk+JXm3ii6NxcCyYA8Hu3zttEsFOX6KnxpEz27ed21JYwobsBT
-	 BqMnE+tzkanex6lO/IO4U86cFAnRgEa4wgucwhAJbgouX9i9BCheQSaKkUN3FNQWN80gv
-	 g8HJgSLJX+Qv5rLiYH81x6uPqcdLMVj+CZPxCUzdRStFWWLle9Sl6OHR1vSv5HpaQTJdb
-	 EPXF7HrhPrHlaUcuXJq+i9/BQ08gFJJRZtnSYKr9U1OFVJbGzqxeo4fbpVSbaLq/mef1Y
-	 bEKnetGU832y6WOTQMQ56Ze57CzGqJCxABQTSxK45fGCFaA4O9DWNimr6N0AmJtazJw==
+	t=1796772195;
+	b=vczttROE7rZ2mTUeBpu1Jdu7njJ/+C60nsOaFkmTNLBfKCH+DHW9tmvCF7r/1IkXJ7EX
+	 MTCgOOQSXOTAWsWc1VWviS6P3627qLmUIZ5E4CL00+Q7wbIgS5bS89Np7R+LJyM/g8pEX
+	 nmjrRDadUS8JX5BZzb6ROHH7xWm+ZD9swGyeVwE7cWD/YIy/U8Q6Oa2uPU4jjaqnsqmSr
+	 IOh9ek15nf3/vSUGZY/5QYoSc08qb+ulF/w0RQYxXHtPEUNi9Bx6Y+fG5bcekphX30HJc
+	 MC5yT+6lWpexeEH0yt8yM3lZKNQmLKcZYpr4HZg62T7JZ91N0u4BYCVyaC08aCLDF1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771912;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=TnT990xS3WiCqIugaKFFzOGhDg+NNwqrIe9/rPOH0Pc=;
-	b=IrDqWgEGy9jXqJnPw/Lre8Js+5AqkR15TxTKAFK+czMChr3ycC/ATZdNsWjSSr/lwYwf
-	 f8OFGPdgqsdauSMmHNklYQ7bOi3OhXxZGZn9OpRFp5IHeHEx6AK0Xj6VbF9RGGrJc414z
-	 ei+yG0USJ5uWblVkFBBNj3tpAQ3INakOcYihHrkHHAdYR+kWeMvRz7NczobJUQc4LeLTm
-	 bE2n3woH4umTAQONFPwNzj7myapGimFu/Qxu/ToXnxL7DccNlLbWcViKCIVEfxSHWdvuJ
-	 MlETFSFF4YfKJK0i/eH1mZbbtR2+Tz7oz/+eu7hSniaKXHQoZPMS/R5OenEe74A7Zow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772195;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hD+yHwRM/R8H3ac48/+c+58ljphU8TweXgx6F3FuTl4=;
+	b=lYqQ2nQk4oQv3K87iZ0qph82jEpGZlv2VwMJ7GJ9cm7EBMAy0otWLBXS1X69FymqcbMn
+	 eSBeD5VoIDbYLs01ij9QfnaO63Jy8Hwesf/2ykSWdzgGXyHYk1e74JVr+ldLZPjOUw50G
+	 RlwmqA7/Ttyg7eS8tS0SlV33Q0PsVTiBWwnN56HVaRwNmSnvHWGfSXngbpvtKxmOuxfcs
+	 R2TwYE4BNrPvl08eJonxiQ5KhnkZoA20acTcREY0bW/8BAtED9xoTmsTlRibcEImk1cym
+	 t6eCxExupQQJjGrxT0aQPBgCqz/OiB4ZQu/4mzWVMRfDskc2FgA+MAmwDOULehljrpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JOa0KZ3c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UdK6nsX1;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E281606A33A
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 23:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A877D606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 23:23:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A877D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JOa0KZ3c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B42CC1F0092B;
-	Tue,  8 Dec 2026 23:18:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796771912;
-	bh=TnT990xS3WiCqIugaKFFzOGhDg+NNwqrIe9/rPOH0Pc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JOa0KZ3czRqs+DT8F5qs8goSAYFCt7V+pbl2YdRM7CucNLlfPwXl7G9EVoC8W8SK7
-	 3eiGynQCjduVA4iFPzEPFZEqwJhgLqO5lcKQedOM6SQb7gBFrZOTnmPSUIg+tHLGW4
-	 g2+uWoKkMA9WAcgM0ZyT69psvDQMopCUnxSakYsNQwhiJOL9c1Dz0rRFg0udmHsPww
-	 ITf5VZoUsKMPkFggz33Egs9jSmd8tvgW1QoPweQUvni1YsnqHIQebPj1L7Yc07VS8K
-	 wTWiwvDvij+D8Jy/9tXmT1xIGT7PMAWmJA6BOHMt6TTXLVXv4/IcPgjI1awZzEj8yI
-	 uivix+k1qRhwg==
-Message-ID: <sashiko-outbox-257653@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 20/27] media: mali-vpu: handle firmware buffer
- exchange
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Charvi Mehta" <charvi.mehta@arm.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261208175752.2626037-21-charvi.mehta@arm.com>
-References: <20261208175752.2626037-1-charvi.mehta@arm.com>
- <20261208175752.2626037-21-charvi.mehta@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UdK6nsX1
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b5e1644e2fso65957a91.2
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 15:23:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796772194; x=1797376994; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hD+yHwRM/R8H3ac48/+c+58ljphU8TweXgx6F3FuTl4=;
+        b=UdK6nsX1Yo10qd6CVsAmwub5NMviq0g1KJda3uFHn34bGxptgvl3/VZ9muI2Nljoz5
+         Bz51jF91tW0lgOoEgJ/FWvTe7R+A7xZLwqZOG9i38pR/J92WqsP6uqbzSbURxfqbruxV
+         jZQiJehDWPTt71Xdl/15WjSHa8dlO9ON2SMU8UAtK8++4ek0+QwacBjRhxxO8JnSv5yM
+         f1JVJqKfO0t/P8b1tABa8CuPRiDlzHPDNdMykOdjLgM74G2apUQ+4hTz23Ln90ZuDm7J
+         nkQN4wJsxg5Hdt08v2kjQ27lBrOB2A8C68vPDo1+8+dr60KtsAMAa35NPXWwjzM07Ce9
+         q2/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796772194; x=1797376994;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hD+yHwRM/R8H3ac48/+c+58ljphU8TweXgx6F3FuTl4=;
+        b=Vxs3B2ceyZ8obicYVNyjmBzORe1lX09hidmezZ2OCYxWV8sm8MBif++hRIcfaRmBWc
+         SLxszI4lj8KHktj48Tk/DTLKVGYIpSCLe9d5Eu+LR0GLtpRPlU4d1FgrFBXYkhkJc3cv
+         dc49spgngQYhTEVKi4dalcmh+Mq0o0vWtKlX5gdb/H8hhs7tOQ0cJtd+5I/lPEL+H8kh
+         RltpF6/DBHancvX/TF+vc1um3JaPcWpChaguZDEnVBYEXmP05Ks/Xr7Z44SrOpg8RUGw
+         N5jONzsGf7X3zu3i5xeEmchZuxfoYtB1pMahZ/2FEsapZpCiL7MHAo6P1W5ier99jdtC
+         UPig==
+X-Forwarded-Encrypted: i=1; AL+hErF2xjoubR8VJXNHTcgH4TDCjvrJEP+IBySW+T6e5nAVFnSIG0xOnvjRAleTBSWa/x4r1RMoBTmMJ3ox@vger.kernel.org
+X-Gm-Message-State: AB4q+uEv2bKXDSyaQtvExcgwzHZYM8N3gy16B4fb8PEDvidMVtdnCvLX
+	cr4Bpn0HjbnNcSCavjtf6kxn2ejut1/h3LehPWotSTPczw8Yy6sSS7Fr
+X-Gm-Gg: AZFdTZcVRX0qrt5gyBZajXaKp9ATCkEJL8R9cN/hUd5mVy0So8iOE+C5uKRs3QDFV9U
+	elEZBjBPoKdfWnlQI43c9VUxDdfn8FK2lkW/nYCC5BojhC+mlFKeBcPBIxN2XGIslHQt9ZhJl+O
+	pgYbDMhFqaQGqEoKWv9QgJLpKv89omImz80eGvW61frBBHYKeSPK7dtc6gHWiC/HD9PsI9cO29a
+	OfBgLhaOUBViZxEQk2LVRoPxDScKXkLFIfEyhPOzbkgeq9HZOR9fEx+TmDZdkTxeub+FettdFp2
+	vGgjuIPjlCMRT5CqVFMy1dvyRlbAz6XGgXRKvxs41x0BDaeuvwKfvUHyfpRJRcY25xDi5Epa+xS
+	tnyTQyKVRGC0sjIawQLysHLchuSHJ4ekrsK8ktBbAAWS2ICtIWPTIrZRIls5hmeOY0kXckMtsij
+	I3gkRRAHnFmBVi3Ur6UJFRWsrLExolSbc9JNyallqG6iPoJNHKCRcXZSDBVjxKeXwkjDvDEex3r
+	N5rqv75yLqQK6Cl6BL0LOivwQ1umtt7PUGi+k01EJd1mYjAr09sh7UvSSRfELUHrnW00QzMJc3N
+	sFwjwo+h2zIlXl9LubE2bR5OIFfFxS0gXtaaX8rWkChDTUv8uCfdfm3tqcO1mgZ2JDyq9d4GCNk
+	TumdQFTfXr+RGIy/K2tKY3tyDB+W4Zet4PUrKjsP0VI2aC1o60EBfg8r3o5oX5GvU3RZMK/vWoo
+	qBLg==
+X-Received: by 2002:a17:90b:55c7:b0:3b3:ba43:54bf with SMTP id 98e67ed59e1d1-3b86f6dacf7mr1071913a91.27.1796772193884;
+        Tue, 08 Dec 2026 15:23:13 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e52b0325fcsm218265b3a.5.2026.12.08.15.23.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 15:23:13 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Alban Bedel <albeu@free.fr>,
+	Antony Pavlov <antonynpavlov@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	linux-mips@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Nicolas Thibert <nithibert@gmail.com>
+Subject: [PATCH v6 0/7] clk: add a driver for the ath79 PLL controller
+Date: Tue,  8 Dec 2026 15:23:02 -0800
+Message-ID: <20261208232309.156415-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,393 +107,140 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 23:18:31 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [High] media: mali-vpu: in-flight buffers not untracked on streamoff
-  or cleanup
-- [High] media: mali-vpu: host->in_wpos published before syncing payload
-  in mali_vpu_fw_write_msg()
-- [High] media: mali-vpu: stale inflight buffer tracking across
-  STREAMOFF
-- [High] media: mali-vpu: mali_vpu_session_streamoff() skips fw flush on
-  CAPTURE
-- [High] media: mali-vpu: missing buffer untrack in
-  mali_vpu_vb2_buffer_cleanup()
-- [Medium] media: mali-vpu: update vb2 metadata before
-  VB2_BUF_STATE_ACTIVE check
-- [Low] media: mali-vpu: V4L2_BUF_FLAG_LAST set unconditionally on
-  OUTPUT buffers
-- [Low] media: mali-vpu: direct access to private vb2_buffer planes and
-  state fields
-- [Low] media: mali-vpu: unchecked buffer code direction in
-  mali_vpu_fw_get_buffer()
---
+The clocks of the Atheros/Qualcomm ath79 MIPS SoCs are set up by
+arch/mips/ath79/clock.c, a CLK_OF_DECLARE driver that registers every
+clock before the driver core is up. This series replaces it with a new
+driver in drivers/clk.
 
-commit af5cd2624078e337a7f780e60e85a5bbe6b17a01
-Author: Rath Sankaralingam <rath.sankaralingam@arm.com>
+Only the reference and CPU clocks are registered early, with
+CLK_OF_DECLARE_DRIVER(), because the MIPS timer needs the CPU rate from
+plat_time_init(). A platform driver bound to the same node registers the
+DDR, AHB, MDIO, UART1 and PCIe clocks. Until it does, the early provider
+returns -EPROBE_DEFER for them. clk-mt7621 uses the same scheme.
 
-media: mali-vpu: handle firmware buffer exchange
+Patches 1 and 2 move the two remaining non-clock duties out of the arch
+clock code, so that it only uses its own registers and the clk API: the
+QCA956x timer interrupt workaround, and the reference clock that is
+read from the bootstrap pins when the device tree has no rate. Patches 3
+and 4 drop ATH79_CLK_END, which is not ABI, from the binding header, and
+patch 5 adds the UART1 and PCIe PLL clock IDs. Patch 6 adds the new
+driver, and patch 7 removes the old code.
 
-This commit implements submitting queued bitstream and frame buffers to
-the VPU firmware using the v3 buffer protocol and completing vb2 buffers
-when firmware returns them.
+Tested on a TP-Link Archer C7 v2 (QCA9558) with an LLVM build. The CPU,
+DDR, AHB and reference rates (960, 800, 266.67 and 40 MHz) match those
+of the old code. The serial console, both GMACs, the PCIe PLL with a
+QCA9880 behind it, and the WMAC all work, and no devices are left
+deferred. The debugfs clk_summary, consumers included, is the same as
+with v2, and stays the same when the clock-frequency of the reference
+clock node is removed. These results are from v3; v4 only changes the
+QCA956x rate calculation and v5 the QCA953x one, which the C7 doesn't
+use. v6 was booted on the C7 again: same rates and clk_summary, no
+deferred devices, and the PLL and watchdog drivers bound. The other SoCs are
+not tested on hardware. For each SoC the rate calculation was compiled
+in userspace together with the old code and fed 2 million random
+register sets. The results are identical, except where the old code
+overflowed 32 bits with register values that no real setup uses, and on
+QCA956x, where v4 fixes the upper fractional part of the PLLs.
 
-> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c b/driv=
-ers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
-> index be5cb438e6713..15298e5a933b7 100644
-> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
-> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
-[ ... ]
-> @@ -76,6 +78,40 @@ bool mali_vpu_is_buffer_mapped(struct mali_vpu_buffer =
-*vpu_buf)
->  	return (vpu_buf->planes[0].pages &&  vpu_buf->planes[0].pages->va);
->  }
-[ ... ]
-> +static int mali_vpu_buffer_update_bytesused_to_v4l2(struct mali_vpu_buff=
-er *vpu_buf)
-> +{
-> +	struct vb2_buffer *vb2_buf =3D &vpu_buf->m2m_buf.vb.vb2_buf;
-> +	u32 i;
-[ ... ]
-> +	for (i =3D 0; i < vpu_buf->nplanes; i++) {
-> +		vb2_buf->planes[i].bytesused =3D
-> +			vpu_buf->planes[i].payload_size + vpu_buf->planes[i].offset;
-> +		vb2_buf->planes[i].data_offset =3D vpu_buf->planes[i].offset;
-> +	}
-> +
-> +	return 0;
-> +}
+The series is based on next-20261207, which has commit ee9a78f4e103
+("MIPS: ath79: qca953x: use the mean CPU PLL fraction when dithering")
+from the MIPS tree. That fix is to arch/mips/ath79/clock.c, which patch
+7 removes, so patch 6 carries it over to the new driver.
 
-[Severity: Low]
-Should this use vb2_set_plane_payload() instead of writing to the private
-vb2_buf->planes[i].bytesused field directly?
+Changes in v6:
+- Make COMMON_CLK_ATH79 impossible to disable on ATH79, so that
+  COMPILE_TEST can't build an ath79 kernel without a PLL driver, and
+  make it depend on HAS_IOMEM (review feedback).
+- Take the early provider down while the platform driver fills in its
+  clocks, and register it again, so that no lookup races with the
+  update and orphans of the new clocks are reparented (review feedback).
+- Register the platform driver at arch_initcall, so that the DDR and
+  AHB clocks are there before the drivers that use them probe (review
+  feedback). The ath79 watchdog, which got stuck at -EBUSY after a
+  deferred probe, is fixed in a separate patch to the watchdog tree.
+- Register the reference clock from the bootstrap pins only for an
+  available fixed-clock node without a rate, and skip disabled PLL nodes
+  (review feedback). A PLL node without the clocks property, which the
+  binding has always required, is reported and not handled; the commit
+  message of patch 2 now says so.
 
-mali_vpu_buffer_clear_bytesused() just above uses vb2_set_plane_payload(),
-which checks and clamps against plane length.  Similarly,
-mali_vpu_session_buffer_done() reads the private vb2_buf->state field
-directly instead of relying on driver-owned buffer tracking.
+v5: https://lore.kernel.org/linux-clk/20261207204207.55818-1-rosenp@gmail.com
 
-> @@ -87,6 +123,25 @@ static void mali_vpu_buffer_update_flags_from_v4l2(st=
-ruct vb2_buffer *vb2_buf)
->  		vpu_buf->flags |=3D MALI_VPU_BUFFER_EOS;
->  }
-> =20
-> +static void mali_vpu_buffer_update_flags_to_v4l2(struct mali_vpu_buffer =
-*vpu_buf)
-> +{
-> +	struct vb2_v4l2_buffer *v4l2_buf =3D &vpu_buf->m2m_buf.vb;
-> +
-> +	v4l2_buf->flags &=3D ~(V4L2_BUF_FLAG_ERROR |
-> +			     V4L2_BUF_FLAG_KEYFRAME |
-> +			     V4L2_BUF_FLAG_LAST);
-> +
-> +	if (vpu_buf->flags & MALI_VPU_BUFFER_EOS)
-> +		v4l2_buf->flags |=3D V4L2_BUF_FLAG_LAST;
+Changes in v5:
+- Rebase on next-20261207.
+- Use the mean of the dithered QCA953x CPU PLL fraction in the new
+  driver, as commit ee9a78f4e103 now does in the arch code. Not tested
+  on QCA953x hardware.
 
-[Severity: Low]
-Should V4L2_BUF_FLAG_LAST be gated on V4L2_TYPE_IS_CAPTURE(vpu_buf->type)?
+v4: https://lore.kernel.org/all/20261114234222.88337-1-rosenp@gmail.com/
 
-mali_vpu_convert_buffer_bitstream() sets MALI_VPU_BUFFER_EOS on returned
-output buffers when MVE_BUFFER_BITSTREAM_FLAG_EOS is set, which leaks
-V4L2_BUF_FLAG_LAST onto dequeued output buffers even though the V4L2
-mem2mem codec specification defines it only for the capture queue.
+Changes in v4:
+- Fix the upper fractional part of the QCA956x PLLs, which the old
+  code computed as (hfrac >> 13), always 0, and follow the formula in
+  the QCA9563 datasheet. NFRAC[17:5] is not zero at reset, so rates now
+  differ from the old code on QCA956x (review feedback). This part tested on
+  Archer C7 v4.
 
-[ ... ]
+v3: https://lore.kernel.org/linux-clk/20261111215729.10683-1-rosenp@gmail.com/
 
-> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c b/dr=
-ivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
-> index 38f644054cb7f..ed7d0bf45ab37 100644
-> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
-> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
-[ ... ]
-> @@ -673,6 +678,166 @@ int mali_vpu_fw_send_state_change(struct mali_vpu_f=
-w *fw, enum mali_vpu_fw_state
->  	return ret;
->  }
-> =20
-> +static struct mali_vpu_buffer *
-> +mali_vpu_fw_resolve_returned_buffer(struct mali_vpu_fw *fw,
-> +				    u64 host_handle,
-> +				    enum v4l2_buf_type expected_type)
-> +{
-> +	struct mali_vpu_buffer *vpu_buf;
-> +	u32 id;
-> +
-> +	if (!host_handle || host_handle > UINT_MAX)
-> +		return ERR_PTR(-EPROTO);
-> +
-> +	id =3D host_handle;
-> +
-> +	vpu_buf =3D xa_load(&fw->inflight_buffers, id);
-> +	if (!vpu_buf)
-> +		return ERR_PTR(-EPROTO);
-> +
-> +	if (vpu_buf->fw_buffer_id !=3D id ||
-> +	    vpu_buf->type !=3D expected_type ||
-> +	    vpu_buf->attr !=3D MALI_VPU_BUF_ATTR_QUEUED)
-> +		return ERR_PTR(-EPROTO);
+Changes in v3:
+- Register the reference clock read from the bootstrap pins as the
+  provider of the reference clock node instead of with clkdev, so that
+  its other consumers, such as the AR933x UART, find it and fw_devlink
+  doesn't hold the platform driver back when the device tree has no
+  rate. Drop the clk_get_sys() fallbacks (review feedback).
+- Wait for the PCIe PLL update to finish after each write in unprepare
+  too (review feedback).
+- Add the UART1 and PCIe PLL clock IDs in one patch (review feedback).
+- Drop ATH79_CLK_END from the binding header instead of growing it, as
+  the number of clocks is not ABI, after moving the old clock code off
+  it (review feedback).
 
-[Severity: High]
-Can fw->inflight_buffers retain dangling struct mali_vpu_buffer pointers
-after VIDIOC_STREAMOFF?
+v2: https://lore.kernel.org/linux-clk/20261110013646.1582970-1-rosenp@gmail.com/
 
-mali_vpu_session_streamoff() returns without flushing queued buffers from
-firmware, and mali_vpu_vb2_stop_streaming() completes them back to vb2
-without removing them from fw->inflight_buffers or clearing fw_buffer_id
-and attr.  If userspace then calls VIDIOC_REQBUFS(0) or VIDIOC_REMOVE_BUFS,
-vb2 frees the buffer while firmware still holds it, causing a kernel heap
-use-after-free when firmware later returns that host_handle.
+Changes in v2:
+- Post the new driver as one patch, instead of moving
+  arch/mips/ath79/clock.c to drivers/clk and cleaning it up over six
+  patches (review feedback).
+- Register only the reference and CPU clocks with CLK_OF_DECLARE, and
+  the others from a platform driver (review feedback).
+- Describe the SoCs with match data, and read the CPU, DDR and AHB
+  selection of AR934x and later with one function.
+- Keep mapping the AR934x SRIF block from its fixed address. It lies
+  inside the wireless MAC registers, which ath9k claims, so it can't be
+  a reg entry of the PLL node.
+- Drop the clkdev registrations, which have no users.
 
-If userspace instead re-queues the same buffers after VIDIOC_STREAMON,
-mali_vpu_fw_track_buffer() rejects them with -EBUSY because fw_buffer_id
-is still non-zero.  Even after later patches in this series add flush
-handling on streamoff, the same window remains open if capture streamoff
-runs during dynamic resolution change before sequence parameters trigger
-the output flush.
+Claude Code (Claude Opus 5.5) was used while preparing this series. It
+wrote most of the new driver from the old one, together with the
+userspace test of the rate calculation. I reviewed and tested every
+change and take responsibility for it.
 
-[ ... ]
+Rosen Penev (7):
+  MIPS: ath79: apply the QCA956x timer workaround in setup
+  MIPS: ath79: move the bootstrap reference clock to setup
+  MIPS: ath79: stop using ATH79_CLK_END
+  dt-bindings: clock: ath79: drop ATH79_CLK_END
+  dt-bindings: clock: ath79: add the UART1 and PCIe PLL clocks
+  clk: add a driver for the Atheros/Qualcomm ath79 PLL controller
+  MIPS: ath79: remove the old clock code
 
-> +	switch (code) {
-> +	case MVE_BUFFER_CODE_FRAME:
-> +		if (size !=3D sizeof(fw_msg.frame) ||
-> +		    (!fw_msg.frame.host_handle &&
-> +		     !(fw_msg.frame.frame_flags & MVE_BUFFER_FRAME_FLAG_EOS)))
-> +			return -EPROTO;
-> +
-> +		ret =3D mali_vpu_convert_buffer_frame(fw, msg, buf_type, &fw_msg.frame=
-);
-> +		if (ret)
-> +			return ret;
-> +		break;
-> +	case MVE_BUFFER_CODE_BITSTREAM:
-> +		if (size !=3D sizeof(fw_msg.bitstream) ||
-> +		    (!fw_msg.bitstream.host_handle &&
-> +		     !(fw_msg.bitstream.bitstream_flags & MVE_BUFFER_BITSTREAM_FLAG_EO=
-S)))
-> +			return -EPROTO;
-> +
-> +		ret =3D mali_vpu_convert_buffer_bitstream(fw, msg, buf_type,
-> +							&fw_msg.bitstream);
-> +		if (ret)
-> +			return ret;
-> +		break;
+ MAINTAINERS                           |   8 +
+ arch/mips/ath79/Makefile              |   2 +-
+ arch/mips/ath79/clock.c               | 688 ---------------------
+ arch/mips/ath79/setup.c               | 119 ++++
+ drivers/clk/Kconfig                   |  12 +
+ drivers/clk/Makefile                  |   1 +
+ drivers/clk/clk-ath79.c               | 823 ++++++++++++++++++++++++++
+ include/dt-bindings/clock/ath79-clk.h |   4 +-
+ 8 files changed, 966 insertions(+), 691 deletions(-)
+ delete mode 100644 arch/mips/ath79/clock.c
+ create mode 100644 drivers/clk/clk-ath79.c
 
-[Severity: Low]
-Should mali_vpu_fw_get_buffer() verify that code matches buf_type?
 
-mali_vpu_fw_send_buffer() pairs output buffers with
-MVE_BUFFER_CODE_BITSTREAM and capture buffers with MVE_BUFFER_CODE_FRAME,
-but on return either code is accepted for either ring as long as
-host_handle resolves to expected_type.  A mismatched descriptor on the
-output ring would be parsed as a bitstream buffer and return corrupted
-capture metadata and flags instead of -EPROTO.
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+-- 
+2.56.1
 
-[ ... ]
-
-> @@ -791,6 +972,131 @@ int mali_vpu_fw_parse_msg(struct mali_vpu_fw *fw, s=
-truct mali_vpu_fw_msg *msg)
->  	return ret;
->  }
-[ ... ]
-> +static void mali_vpu_fw_untrack_buffer(struct mali_vpu_fw *fw,
-> +				       struct mali_vpu_buffer *vpu_buf)
-> +{
-> +	void *entry;
-> +
-> +	if (!vpu_buf->fw_buffer_id)
-> +		return;
-> +
-> +	entry =3D xa_erase(&fw->inflight_buffers, vpu_buf->fw_buffer_id);
-> +	WARN_ON_ONCE(entry && entry !=3D vpu_buf);
-> +
-> +	vpu_buf->fw_buffer_id =3D 0;
-> +}
-
-[Severity: High]
-Does mali_vpu_vb2_buffer_cleanup() need to untrack vpu_buf from
-sess->fw.inflight_buffers before vb2 frees it?
-
-mali_vpu_fw_untrack_buffer() is only called on write failure in
-mali_vpu_fw_send_buffer(), so any buffer still tracked when
-__vb2_queue_free() runs on VIDIOC_REQBUFS(0) or VIDIOC_REMOVE_BUFS leaves
-a dangling pointer in fw->inflight_buffers and causes a slab
-use-after-free if firmware later returns that buffer ID.  Untracking in
-mali_vpu_vb2_buffer_cleanup() (guarded against file-close teardown where
-sess->fw has already been destroyed) would ensure late firmware responses
-safely fail with -EPROTO.
-
-[ ... ]
-
-> +	return mali_vpu_fw_write_msg(fw, host_page, mve_page, MVE_BUFFER_CODE_F=
-RAME,
-> +				     &mve_frame_buf, sizeof(mve_frame_buf));
-> +}
-
-[Severity: High]
-Can non-coherent VPU hardware observe the updated host->in_wpos before
-the frame or bitstream descriptor payload reaches DRAM?
-
-mali_vpu_fw_write_msg() writes host->in_wpos before calling
-dma_sync_single_for_device():
-
-drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c:mali_vpu_fw_write_m=
-sg() {
-	...
-	wpos =3D mali_vpu_fw_write32n(host->in_data, wpos, (const u32 *)&hdr, size=
-of(hdr));
-	wpos =3D mali_vpu_fw_write32n(host->in_data, wpos, (const u32 *)payload, s=
-ize);
-
-	dma_wmb();
-	WRITE_ONCE(host->in_wpos, wpos);
-
-	dma_sync_single_for_device(fw->dev, host_page->dma, sizeof(*host), DMA_TO_=
-DEVICE);
-}
-
-Because host->in_wpos sits in cache line 0 ahead of host->in_data in
-struct mve_comm_area_host, cleaning the page from low to high addresses
-flushes in_wpos to DRAM before the descriptor payload in higher cache
-lines.  Running firmware can then read stale or partial descriptors,
-corrupting buffer addresses or sizes.  Syncing host->in_data before
-writing and syncing host->in_wpos would close this window.
-
-[ ... ]
-
-> diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c b/dri=
-vers/media/platform/arm/mali-vpu/mali-vpu-session.c
-> index bfa2390c73ad4..b0516a5e37cba 100644
-> --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
-> +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
-[ ... ]
-> @@ -181,6 +182,13 @@ static int mali_vpu_queue_buffer(struct mali_vpu_ses=
-sion *sess, struct mali_vpu_
->  			return ret;
->  	}
-> =20
-> +	/* put buf to fw q */
-> +	fw_msg.code =3D MALI_VPU_FW_CODE_BUFFER;
-> +	fw_msg.data.vpu_buf =3D vpu_buf;
-> +	ret =3D mali_vpu_fw_send_buffer(&sess->fw, &fw_msg);
-> +	if (ret)
-> +		return ret;
-> +
->  	return 0;
->  }
-
-[Severity: High]
-Can capture buffers handed to firmware here suffer DMA use-after-free on
-VIDIOC_STREAMOFF followed by VIDIOC_REQBUFS(0)?
-
-mali_vpu_session_streamoff() returns after mali_vpu_session_wait_pending()
-on the raw capture queue without stopping firmware or flushing active
-capture buffers, and mali_vpu_vb2_stop_streaming() immediately returns
-them to vb2.  When VIDIOC_REQBUFS(0) then runs
-mali_vpu_vb2_buffer_cleanup(), mali_vpu_lsid_flush_mmu() only issues an
-unsynchronized write to MALI_VPU_REG_LSID_FLUSH_ALL before vb2 frees the
-backing pages, allowing running VPU hardware to keep DMA-writing into
-freed memory.
-
-Later patches in this series add stop and flush for normal capture
-streamoff, but the same early return without flush remains reachable
-during dynamic resolution change between MALI_VPU_FW_CODE_ALLOC_PARAM and
-MALI_VPU_FW_CODE_SEQUENCE_PARAMS.
-
-[ ... ]
-
-> @@ -256,6 +268,28 @@ static int mali_vpu_session_sched_activate(struct ma=
-li_vpu_session *sess)
->  	return mali_vpu_sched_switch_in(&sess->sched_sess, &sess->vpu_dev->sche=
-d);
->  }
-> =20
-> +static void mali_vpu_session_buffer_done(struct mali_vpu_session *sess,
-> +					 struct mali_vpu_buffer *vpu_buf,
-> +					 enum vb2_buffer_state state)
-> +{
-> +	struct vb2_v4l2_buffer *vbuf =3D &vpu_buf->m2m_buf.vb;
-> +	struct vb2_buffer *vb2_buf =3D &vbuf->vb2_buf;
-> +
-> +	if (vb2_buf->state !=3D VB2_BUF_STATE_ACTIVE) {
-> +		dev_dbg(sess->vpu_dev->dev,
-> +			"ignore returned buffer. type=3D%u index=3D%u vb2_state=3D%u\n",
-> +			vpu_buf->type, vb2_buf->index, vb2_buf->state);
-> +		return;
-> +	}
-> +
-> +	if (V4L2_TYPE_IS_OUTPUT(vpu_buf->type))
-> +		v4l2_m2m_src_buf_remove_by_buf(sess->m2m_ctx, vbuf);
-> +	else
-> +		v4l2_m2m_dst_buf_remove_by_buf(sess->m2m_ctx, vbuf);
-> +
-> +	v4l2_m2m_buf_done(vbuf, state);
-> +}
-
-[Severity: High]
-Can the vb2_buf->state check here race with __enqueue_in_driver() after
-VIDIOC_STREAMOFF leaves a buffer tracked in fw->inflight_buffers?
-
-mali_vpu_vb2_stop_streaming() removes buffers from rdy_queue (poisoning
-m2m_buf.list) without untracking them from fw->inflight_buffers.  When
-userspace later re-queues a buffer, __enqueue_in_driver() sets
-VB2_BUF_STATE_ACTIVE under sess->vq_lock before
-mali_vpu_vb2_buffer_queue() acquires sess->lock and re-links the buffer:
-
-CPU0 (QBUF after STREAMON)        CPU1 (mali_vpu_session_irq)
-lock(&sess->vq_lock)              lock(&sess->lock)
-__enqueue_in_driver()
-  vb->state =3D VB2_BUF_STATE_ACTIVE
-                                  mali_vpu_fw_resolve_returned_buffer()
-                                  mali_vpu_session_buffer_done()
-                                    vb2_buf->state =3D=3D VB2_BUF_STATE_ACT=
-IVE
-                                    v4l2_m2m_dst_buf_remove_by_buf()
-                                      list_del(&b->list) <-- poisoned list
-  mali_vpu_vb2_buffer_queue()
-    lock(&sess->lock)
-
-Removing the unlinked buffer crashes on the poisoned list_head and
-underflows q_ctx->num_rdy.  Even if CPU0 wins the race, stale
-fw_buffer_id or attr causes -EBUSY or -EPROTO errors.
-
-> @@ -270,6 +304,22 @@ static int mali_vpu_session_handle_fw_msg(struct mal=
-i_vpu_session *sess,
->  		 * switch-out scheduling.
->  		 */
->  		return 0;
-> +	case MALI_VPU_FW_CODE_BUFFER: {
-> +		struct mali_vpu_buffer *vpu_buf =3D fw_msg->data.vpu_buf;
-> +		enum vb2_buffer_state state;
-> +
-> +		dev_dbg(sess->vpu_dev->dev,
-> +			"firmware rsp: Buffer. type=3D%u, len=3D[%u, %u, %u], flags=3D0x%08x,=
- eos=3D%u",
-> +			vpu_buf->type, vpu_buf->planes[0].payload_size,
-> +			vpu_buf->planes[1].payload_size, vpu_buf->planes[2].payload_size,
-> +			vpu_buf->flags, (vpu_buf->flags & MALI_VPU_BUFFER_EOS) !=3D 0);
-> +
-> +		state =3D mali_vpu_buffer_update_info_to_v4l2(vpu_buf);
-> +
-> +		mali_vpu_session_buffer_done(sess, vpu_buf, state);
-> +
-> +		return 0;
-> +	}
-
-[Severity: Medium]
-Does calling mali_vpu_buffer_update_info_to_v4l2() before
-mali_vpu_session_buffer_done() mutate non-active vb2 buffers?
-
-If firmware returns a buffer after mali_vpu_vb2_stop_streaming() has
-already completed it back to vb2, mali_vpu_buffer_update_info_to_v4l2()
-overwrites timestamp, bytesused, data_offset, and flags while holding only
-sess->lock (not sess->vq_lock), before mali_vpu_session_buffer_done()
-checks vb2_buf->state !=3D VB2_BUF_STATE_ACTIVE and ignores the buffer.
-This data-races with concurrent vb2 ioctls and corrupts buffer metadata;
-checking the buffer state before updating V4L2 fields (or moving the
-update into mali_vpu_session_buffer_done() after the check) would avoid it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208175752.2626=
-037-1-charvi.mehta@arm.com?part=3D20
