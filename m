@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796703087;
-	b=1HWX2v3Y1QbLx895zXNLLBjq0x+AApxn9+hjRTNCoSCEdCqwTEdhV2XUsa5G3bEoZ5ZO
-	 dijuMMauI/VepYiO/kNnx9n6IG0DVDD1Kqtm4supq6oj8AKyfYiOBsC14birnpy2GMxoA
-	 ESTRj5Wo00v6sC2/WHb/21ocBR/eVwaKYgBfyKMSpunE2Rk1CMY+5yo07S+YQrrqcXacN
-	 qFhjU/X8GQd8RjfBXzZiNBnnkvtkJJ1WdLjkxmCBKlLsYQp0/xS8RUMc4qtOdNscfgAsY
-	 8QyCM/NybuXXXou4En4f2K5zSzPQ8kze8iMpW2kZlyZzs3LzDEsaTlmQGJqZqa8O0Og==
+	t=1796703337;
+	b=HTbP53d9c/w0xalv5ESPnpmUneesxSruV2ty7NKUu/tEEtJWI4E5EmNGBF8kItZQFajp
+	 SyuPvSQI1/uYAhWluy/Ss5+3mllolb7h1jwmx7YraO3/Afn/OCWY0rKRc8Pg/Pm8+EJjz
+	 DiRbtdrvoMSMFCW7i9Z4zPCgHsR+6YV3zwLEz2U4u9Db7n7bZQaeqHmxOJBB0axWV4GgN
+	 hg6XA90nmw5hs/hWtnCU3U1uNKpSGrpJKmN0hSlfLZbfrXeOVs7Zen9emAt2ILC6V71k1
+	 EuDp9CrUc+uhaLR1iMUTMwInzh1vuOBPCXsFLrP/KM7SjDSxxGZtjWt3vK6aL421i0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796703087;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=gSh1yGVIdahi5/dlo4CmB7LeBvmgUpa6ZQEPkBA9dX8=;
-	b=VvYow15WUi5zPVLlsLRLJJnIkTEC1DgvqCBRf17JsCiu+gr/g/BendEbL59mGr/wUjkc
-	 LHbuYmFjURRizXWV6BSWyNsGmLyFMGbovIh2fmH6o1BK+WcqymAu3x/UawzP5GBAjqyyN
-	 skiG0/TI7HE1UZxKUNfeFct+V88Bv8Zxck+SddBWnX7oELRyVTwsFpx6v6/YgVJNVqDnz
-	 QNjSG9NdKke9VTJYXbcbDYozUJq3aag9UUMT+JTw+ZgoRbS81oNO96tsxyGJasVF0/B41
-	 MnIi6cAQtjYuEGIqdAnHn1eKKLpvw4d9TShQaHesZwte3s88K7ECshjLqFGWOa/EzEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796703337;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=QHXisLnDa48BTIXsOZq6sY2ggNWHVU77tFNWCKOJDA4=;
+	b=OVrJpugCF8UJzT47cO2koHdY/WyMkHffjJkOSqRL1dUbKdpVSk3bbx3rRtFBri77GDxv
+	 RPmZnR9UVP6ICYIpQmRumUO3EJ7+RPFpFwUX3yGJAb0Vl4WGdvXeLKznfUxEDphAW+BIZ
+	 +0IQijVJgOwWu/roL6X48HiufJzaZU0Vln3ow8JvrR7f3jkDndblWpj4P9vrMi8Y/duxb
+	 HZy42LcjptbC1lmnaAd2sh01pNnU1EIrPZbtDR1SHWWSjy8ul1qWwE3Htjbw6voJtptm+
+	 wXHjko7Y9N2WBGLPVqHcKIH6qFMIlmnYaM1vdz9u0fAcYAuOAj565Om8vVTY1kyt2yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jakkapong.dev;
-	spf=fail smtp.mailfrom=jakkapong.dev;
-	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=GA7dWl12;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=HO8B7QDD;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oijpczPb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520E9606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 04:11:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 520E9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1B20606A31D;
+	Tue,  8 Dec 2026 04:15:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=GA7dWl12;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=HO8B7QDD
-DKIM-Signature: a=rsa-sha256; b=GA7dWl12K0qgYnjGLuZGs6pQJ5JroKszQBH9vhCJgPQA0HYRCo+d1iJ+s/3FIEYfyXe7jxWZ59n13ScHOhuyeQ6p3AdVW+EpV2QglEYYTULnR2ZnV5V4C5EaDdr3R7S3ESPkPFSCF1HfTH8Ey2KFglVq62dmF+J4vbpS6f9XGC+U7YQ+rRjJ3UtocVLi4I+JKQxz329Shi/7wJs85xc28nJrTdFxp9d5fTVKeBSUlpzW/QJQpIDUAgW1w8TA0Mj2mgsSLUiTpJ2ZRpGbBnSeJ3lshaBdFBuWaql6peFv1gPjTkp7UCN/bOQ5om4HdNygwD0XGDbFHY+h0snF3CepkA==; s=purelymail1; d=jakkapong.dev; v=1; bh=s7Zltq1wmWYur4smvBT0p8OGtvprJ8qS9Z9mCH3iN0E=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=HO8B7QDD733Uk1u6o8GKqrVnbPh3xtzE4O6v/zf/+LlVX5owEf28OM5FUzwUJrhQaLejXq6s8uh0Wm0+q2Z8QN01AqoMKE+vfQbna6XkX1Es3JI/rDpqL4sAP0J2U2UrLZIi6jTCsg0NHAqhWF/VKOGxPZidb/ewod/WOuxdY1JeTwHLj6nAulM2SgCS24RdX8rFUvdtvUo6HcZADCehCupHzyJfrsvFW+ZrqPn6mqHtJCTodq3+OJNW7XUorOJpFjoI6lzbsJ37BdFfiC01Yt2QM8/A0tHlFcLIilwWbJmPHlokKTYDMYBxcJZmdyLa7m6Sdbr+y1wKGxVkJeopyw==; s=purelymail1; d=purelymail.com; v=1; bh=s7Zltq1wmWYur4smvBT0p8OGtvprJ8qS9Z9mCH3iN0E=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1845159:69071:null:purelymail
-X-Pm-Original-To: devicetree@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1996624943;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Tue, 08 Dec 2026 04:11:13 +0000 (UTC)
-From: Jakkapong Saksrisuwan <me@jakkapong.dev>
-To: linux-iio@vger.kernel.org
-Cc: jic23@kernel.org,
-	andy@kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	Jakkapong Saksrisuwan <me@jakkapong.dev>
-Subject: [PATCH v2 3/3] iio: adc: mcp320x: Add support for MCP3302 and MCP3304
-Date: Tue,  8 Dec 2026 11:09:02 +0700
-Message-ID: <20261208040902.66513-4-me@jakkapong.dev>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208040902.66513-1-me@jakkapong.dev>
-References: <20261208040902.66513-1-me@jakkapong.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oijpczPb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 460B01F00936;
+	Tue,  8 Dec 2026 04:15:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796703337;
+	bh=QHXisLnDa48BTIXsOZq6sY2ggNWHVU77tFNWCKOJDA4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oijpczPb5bKZ682yOU+0pUdbHtvY4jLqZWOv+0hOm61lrI/QJXL6qkog4XJngctfQ
+	 jjRV/uTNZbLZpexuDG7u4hE1R42Wu1VJ8MgtswvvcWzKPELS2+vq5THmtnI8D4rwya
+	 Ihmwps9U9Ps4QXgF7RMWZqjWt04tneVuECBsHT/DsaCeBCT2gBOd7gcnD0rR2TeY+x
+	 DxYx8jOZCSMWjYXjfpQxE17WxufObLk+jahVDuTh+ZZcfRpa7by4UTRTWvfXziPpcL
+	 VS5B7NYTg+GmXBPvsodSBsPsIctDbBYl1I/63NvCJ9qzsyL8UMlSO5iwJl4ve8Blhq
+	 DSfP/7r+GZmxw==
+Message-ID: <sashiko-outbox-255718@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 10/11] arm64: dts: imx95: Add video codec node
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nas Chung" <nas.chung@chipsnmedia.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <de4ae69d795ebae649254e9778b52ed3860b358c.1796632836.git.nas.chung@chipsnmedia.com>
+References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
+ <de4ae69d795ebae649254e9778b52ed3860b358c.1796632836.git.nas.chung@chipsnmedia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,151 +60,220 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 04:15:36 +0000
 
-The MCP3302 and MCP3304 are 13-bit (12 data bits plus sign) differential
-ADCs with 4 and 8 input channels. They take the same command bits as the
-MCP3204 and MCP3208, but return two's complement data.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] media: chips-media: wave6: UAF of m2m_ctx during release and
+  job finish
+- [High] media: chips-media: wave6: unlocked work_buffers_avail access
+  in hard IRQ
+- [High] media: chips-media: wave6: asymmetric encoder instance
+  streaming lifecycle
+- [High] media: chips-media: wave6: infinite M2M job loop on seek_header
+  failure
+- [Medium] media: chips-media: wave6: wave6_vpu_get() skipped if core
+  already active
+- [Medium] media: chips-media: wave6: stale fbc_buf_registered after
+  destroy_instance
+- [Low] media: chips-media: wave6: debugfs dir leaked in
+  wave6_vpu_core_probe()
+--
 
-The sign bit is not counted toward resolution, which is set to 12.
+commit f15db898a38e4f4ce17ae183b662b0e5366cf7f1
+Author: Nas Chung <nas.chung@chipsnmedia.com>
 
-Datasheet: https://ww1.microchip.com/downloads/en/DeviceDoc/21697F.pdf
-Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
----
+arm64: dts: imx95: Add video codec node
 
-Notes:
-    This is based on the datasheet (DS21697F) and the driver cross-check
-    only. I do not have an MCP3302/04, so it is untested on hardware.
-   =20
-    AI assistance: I used an AI assistant (Qwen) to help read the
-    datasheet and the driver and to draft this message. I checked the
-    channel tables (DS21697F Tables 6-1/6-2, cross-checked against the
-    MCP3204/08 datasheet DS21298E) and the RX bit math against the timing
-    diagrams (Figures 6-2 and 6-3) myself. Build-tested (W=3D1, C=3D1) and
-    checked with checkpatch.pl --strict; not tested on hardware.
-   =20
-    For v2, I also used Claude to help address the review comments and
-    word the changes.
+This commit adds the disabled Chips&Media Wave633 video codec node and its
+four interface child nodes to imx95.dtsi.
 
- drivers/iio/adc/Kconfig   |  2 ++
- drivers/iio/adc/mcp320x.c | 28 ++++++++++++++++++++++++++++
- 2 files changed, 30 insertions(+)
+> diff --git a/arch/arm64/boot/dts/freescale/imx95.dtsi b/arch/arm64/boot/d=
+ts/freescale/imx95.dtsi
+> index d20c2498b9aa2..b6323e527ab78 100644
+> --- a/arch/arm64/boot/dts/freescale/imx95.dtsi
+> +++ b/arch/arm64/boot/dts/freescale/imx95.dtsi
+> @@ -2139,6 +2139,43 @@ vpu_blk_ctrl: clock-controller@4c410000 {
+>  			assigned-clock-rates =3D <133333333>, <667000000>, <500000000>;
+>  		};
+> =20
+> +		vpu: video-codec@4c4c0000 {
+> +			compatible =3D "nxp,imx95-vpu";
 
-diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-index 23aff5d14da8..9b58d05e9d53 100644
---- a/drivers/iio/adc/Kconfig
-+++ b/drivers/iio/adc/Kconfig
-@@ -1230,6 +1230,8 @@ config MCP320X
- =09  - MCP3204
- =09  - MCP3208
- =09  - MCP3301
-+=09  - MCP3302
-+=09  - MCP3304
- =09  - MCP3550
- =09  - MCP3551
- =09  - MCP3553
-diff --git a/drivers/iio/adc/mcp320x.c b/drivers/iio/adc/mcp320x.c
-index 9b3f4fc058e2..bac7a73752bf 100644
---- a/drivers/iio/adc/mcp320x.c
-+++ b/drivers/iio/adc/mcp320x.c
-@@ -20,6 +20,8 @@
-  * ------------
-  * 13 bit converter
-  * MCP3301
-+ * MCP3302
-+ * MCP3304
-  * ------------
-  * 22 bit converter
-  * MCP3550
-@@ -34,6 +36,7 @@
-  * http://ww1.microchip.com/downloads/en/DeviceDoc/21034D.pdf  mcp3202
-  * http://ww1.microchip.com/downloads/en/DeviceDoc/21298c.pdf  mcp3204/08
-  * https://ww1.microchip.com/downloads/en/DeviceDoc/21700E.pdf  mcp3301
-+ * https://ww1.microchip.com/downloads/en/DeviceDoc/21697F.pdf  mcp3302/04
-  * http://ww1.microchip.com/downloads/en/DeviceDoc/21950D.pdf  mcp3550/1/3
-  */
-=20
-@@ -43,6 +46,7 @@
- #include <linux/module.h>
- #include <linux/iio/iio.h>
- #include <linux/regulator/consumer.h>
-+#include <linux/unaligned.h>
-=20
- enum {
- =09mcp3001,
-@@ -54,6 +58,8 @@ enum {
- =09mcp3204,
- =09mcp3208,
- =09mcp3301,
-+=09mcp3302,
-+=09mcp3304,
- =09mcp3550_50,
- =09mcp3550_60,
- =09mcp3551,
-@@ -105,8 +111,10 @@ static int mcp320x_channel_to_tx_data(int device_index=
-,
- =09case mcp3202:
- =09=09return ((start_bit << 4) | (!differential << 3) |
- =09=09=09=09=09=09=09(channel << 2));
-+=09case mcp3302:
- =09case mcp3004:
- =09case mcp3204:
-+=09case mcp3304:
- =09case mcp3008:
- =09case mcp3208:
- =09=09return ((start_bit << 6) | (!differential << 5) |
-@@ -160,6 +168,10 @@ static int mcp320x_adc_conversion(struct mcp320x *adc,=
- u8 channel,
- =09=09*val =3D sign_extend32((adc->rx_buf[0] & 0x1f) << 8
- =09=09=09=09    | adc->rx_buf[1], 12);
- =09=09return 0;
-+=09case mcp3302:
-+=09case mcp3304:
-+=09=09*val =3D sign_extend32(get_unaligned_be16(adc->rx_buf) >> 3, 12);
-+=09=09return 0;
- =09case mcp3550_50:
- =09case mcp3550_60:
- =09case mcp3551:
-@@ -343,6 +355,18 @@ static const struct mcp320x_chip_info mcp320x_chip_inf=
-os[] =3D {
- =09=09.num_channels =3D ARRAY_SIZE(mcp3201_channels),
- =09=09.resolution =3D 12,
- =09},
-+=09[mcp3302] =3D {
-+=09=09/* same channel layout as the MCP3204 */
-+=09=09.channels =3D mcp3204_channels,
-+=09=09.num_channels =3D ARRAY_SIZE(mcp3204_channels),
-+=09=09.resolution =3D 12,
-+=09},
-+=09[mcp3304] =3D {
-+=09=09/* same channel layout as the MCP3208 */
-+=09=09.channels =3D mcp3208_channels,
-+=09=09.num_channels =3D ARRAY_SIZE(mcp3208_channels),
-+=09=09.resolution =3D 12,
-+=09},
- =09[mcp3550_50] =3D {
- =09=09.channels =3D mcp3201_channels,
- =09=09.num_channels =3D ARRAY_SIZE(mcp3201_channels),
-@@ -467,6 +491,8 @@ static const struct of_device_id mcp320x_dt_ids[] =3D {
- =09{ .compatible =3D "microchip,mcp3204" },
- =09{ .compatible =3D "microchip,mcp3208" },
- =09{ .compatible =3D "microchip,mcp3301" },
-+=09{ .compatible =3D "microchip,mcp3302" },
-+=09{ .compatible =3D "microchip,mcp3304" },
- =09{ .compatible =3D "microchip,mcp3550-50" },
- =09{ .compatible =3D "microchip,mcp3550-60" },
- =09{ .compatible =3D "microchip,mcp3551" },
-@@ -485,6 +511,8 @@ static const struct spi_device_id mcp320x_id[] =3D {
- =09{ .name =3D "mcp3204", .driver_data =3D mcp3204 },
- =09{ .name =3D "mcp3208", .driver_data =3D mcp3208 },
- =09{ .name =3D "mcp3301", .driver_data =3D mcp3301 },
-+=09{ .name =3D "mcp3302", .driver_data =3D mcp3302 },
-+=09{ .name =3D "mcp3304", .driver_data =3D mcp3304 },
- =09{ .name =3D "mcp3550-50", .driver_data =3D mcp3550_50 },
- =09{ .name =3D "mcp3550-60", .driver_data =3D mcp3550_60 },
- =09{ .name =3D "mcp3551", .driver_data =3D mcp3551 },
+[Severity: Low]
+Does the Wave6 core driver leak the top-level wave6 debugfs directory?
+
+In drivers/media/platform/chips-media/wave6/wave6-vpu-core.c,
+wave6_vpu_core_probe() creates WAVE6_VPU_DEBUGFS_DIR with
+debugfs_create_dir(), but neither probe error handling, device removal, nor
+wave6_vpu_core_unregister_driver() ever removes it.  Only per-instance files
+are cleaned up in wave6_vpu_remove_dbgfs_file(), leaving the directory behi=
+nd
+after unbind or module unload.
+
+[Severity: Medium]
+Can wave6_vpu_get() be skipped when creating a decoder or encoder instance =
+if
+the core device is already runtime-active?
+
+In drivers/media/platform/chips-media/wave6/wave6-vpu-core.c,
+wave6_vpu_core_runtime_resume() only calls wave6_vpu_get() when
+core->active_count is non-zero:
+
+drivers/media/platform/chips-media/wave6/wave6-vpu-core.c:wave6_vpu_core_ru=
+ntime_resume() {
+	...
+	if (atomic_read(&core->active_count)) {
+		ret =3D wave6_vpu_get(core->vpu, core->reg_base);
+		if (ret)
+			return ret;
+
+		core->vpu_held =3D true;
+	}
+	...
+}
+
+If the core device is runtime-resumed while active_count is 0 (for example,
+via sysfs power/control set to on), it enters RPM_ACTIVE with core->vpu_held
+still false.  When wave6_vpu_dec_create_instance() or
+wave6_vpu_enc_create_instance() later calls wave6_vpu_core_activate() and
+pm_runtime_resume_and_get(), runtime PM returns immediately without invoking
+wave6_vpu_core_runtime_resume(), leaving the parent VPU unpowered and
+unbooted when MMIO accesses start.
+
+[Severity: High]
+Can closing a codec fd or completing a job trigger a use-after-free of
+inst->v4l2_fh.m2m_ctx?
+
+In wave6_vpu_dec_release() and wave6_vpu_enc_release(),
+v4l2_m2m_ctx_release() frees inst->v4l2_fh.m2m_ctx before
+wave6_vpu_dec_destroy_instance() or wave6_vpu_enc_destroy_instance() calls
+wave6_vpu_disable_instance() to synchronize the IRQ and cancel
+inst->task_timer:
+
+CPU0                                CPU1
+wave6_vpu_dec_release()
+  v4l2_m2m_ctx_release(m2m_ctx)
+    kfree(m2m_ctx)
+                                    wave6_vpu_device_run_timeout()
+                                      deref inst->v4l2_fh.m2m_ctx
+                                        <-- use-after-free
+  wave6_vpu_dec_destroy_instance()
+    wave6_vpu_disable_instance()
+      synchronize_irq(...)
+      cancel_delayed_work_sync(...)
+
+A late threaded IRQ in wave6_vpu_core_irq_thread() can hit the same window
+because inst->enable is still true until wave6_vpu_disable_instance() runs.
+In addition, wave6_vpu_finish_job() uses non-synchronous cancel_delayed_wor=
+k()
+on inst->task_timer, allowing wave6_vpu_device_run_timeout() to race with
+v4l2_m2m_job_finish() on m2m_ctx.
+
+[Severity: High]
+Can starting and stopping only the encoder OUTPUT queue leave the hardware
+encoder running with stale parameters and undersized DMA buffers?
+
+In drivers/media/platform/chips-media/wave6/wave6-vpu-enc.c,
+wave6_vpu_enc_start_streaming() creates the hardware instance, allocates FBC
+and auxiliary DMA buffers, and moves inst->state to VPU_INST_STATE_PIC_RUN
+regardless of which queue starts first.  However,
+wave6_vpu_enc_stop_streaming() only destroys the instance when stopping the
+CAPTURE queue.
+
+If userspace starts and stops only the OUTPUT queue, neither queue is busy
+afterward, so VIDIOC_S_FMT can change the resolution or format while
+inst->state stays VPU_INST_STATE_PIC_RUN.  On the next VIDIOC_STREAMON,
+instance setup and buffer allocation are skipped, so the hardware runs with
+the old configuration and undersized buffers.
+
+[Severity: Medium]
+Should wave6_vpu_dec_destroy_instance() clear inst->fbc_buf_registered?
+
+During an OUTPUT seek, wave6_vpu_dec_queue_setup() destroys the firmware
+instance via wave6_vpu_dec_destroy_instance() while reusing the same struct
+vpu_instance, leaving inst->fbc_buf_registered set to true.  If userspace
+restarts OUTPUT and issues V4L2_DEC_CMD_STOP before a new sequence header is
+parsed, wave6_vpu_dec_prepare_decode() skips wave6_vpu_dec_finish_drain()
+and attempts to seek a header on an empty stream instead of completing the
+drain.
+
+[Severity: High]
+Can a failed wave6_vpu_dec_seek_header() put v4l2-mem2mem into an infinite
+workqueue loop?
+
+When wave6_vpu_dec_seek_header() returns an error (such as -EINVAL on an
+unsupported bitstream), wave6_vpu_dec_prepare_decode() calls
+vb2_queue_error() on both queues and returns -EAGAIN without dequeuing the
+source buffer or leaving VPU_INST_STATE_OPEN:
+
+drivers/media/platform/chips-media/wave6/wave6-vpu-dec.c:wave6_vpu_dec_prep=
+are_decode() {
+	...
+	if (inst->state < VPU_INST_STATE_PIC_RUN) {
+		if (inst->state =3D=3D VPU_INST_STATE_OPEN &&
+		    wave6_vpu_dec_seek_header(inst)) {
+			vb2_queue_error(v4l2_m2m_get_src_vq(inst->v4l2_fh.m2m_ctx));
+			vb2_queue_error(v4l2_m2m_get_dst_vq(inst->v4l2_fh.m2m_ctx));
+		}
+
+		return -EAGAIN;
+	}
+	...
+}
+
+Because vb2_queue_error() does not clear q->streaming and
+wave6_vpu_job_ready() unconditionally returns 1 in VPU_INST_STATE_OPEN,
+v4l2_m2m_job_finish() in wave6_vpu_device_run() immediately reschedules
+job_work with the same buffer still queued, looping forever.
+
+[ ... ]
+
+> +			interface@4c480000 {
+> +				reg =3D <0x0 0x4c480000 0x0 0x10000>;
+> +				interrupts =3D <GIC_SPI 299 IRQ_TYPE_LEVEL_HIGH>;
+> +			};
+> +
+> +			interface@4c490000 {
+> +				reg =3D <0x0 0x4c490000 0x0 0x10000>;
+> +				interrupts =3D <GIC_SPI 300 IRQ_TYPE_LEVEL_HIGH>;
+> +			};
+> +
+> +			interface@4c4a0000 {
+> +				reg =3D <0x0 0x4c4a0000 0x0 0x10000>;
+> +				interrupts =3D <GIC_SPI 301 IRQ_TYPE_LEVEL_HIGH>;
+> +			};
+> +
+> +			interface@4c4b0000 {
+> +				reg =3D <0x0 0x4c4b0000 0x0 0x10000>;
+> +				interrupts =3D <GIC_SPI 302 IRQ_TYPE_LEVEL_HIGH>;
+> +			};
+
+[Severity: High]
+Is vpu->work_buffers_avail protected against concurrent hard IRQs from these
+four interface nodes?
+
+Each interface node registers its own IRQ handler in wave6_vpu_core_probe()
+while sharing a single parent struct wave6_vpu_device.  When
+W6_INT_BIT_REQ_WORK_BUF fires, wave6_vpu_core_irq() calls
+wave6_vpu_require_work_buffer(), which updates work_buffers_avail without
+locking:
+
+drivers/media/platform/chips-media/wave6/wave6-vpu.c:wave6_vpu_require_work=
+_buffer() {
+	...
+	if (WARN_ON(vpu->work_buffers_avail =3D=3D 0))
+		goto exit;
+
+	vpu->work_buffers_avail--;
+	vb =3D &vpu->work_buffers[vpu->work_buffers_avail];
+	...
+}
+
+Two concurrent hard IRQs on different CPUs can hand the same DMA work buffer
+to two VPU instances, or underflow the unsigned u32 counter past zero and
+index out of bounds on vpu->work_buffers[].
+
 --=20
-2.47.3
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796632836.gi=
+t.nas.chung@chipsnmedia.com?part=3D10
