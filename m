@@ -1,47 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736554;
-	b=OFAfGuGNmZAkrdM9tgzXEdyxzsPn7Ds6Hpojx4z3c4suEvBRKN/htcJcW9mE8CIDrYHU
-	 u2qwCdoQCwQ5FBnggZkPXq2jBn33hWbYzHKiQd+NWDh7iFJhb3OlZLlPcql2tfjYPrwHO
-	 iKNBfGmo7k0YtI10eQ4nO1g6KnA4GkZ3DLPiWn8bXDogJxca+8fVuWkBXUSB/J6tQo7ZV
-	 W03qeN6s8p8/yqNs4TOr84JHH3zO+/agA9QQDxOA2a22EE9qHTquI5z1lkoKsyyoici8T
-	 bWmvBJe2lLDnNiXXBY2tJr/1KhWlPHiOSDunrUdU77zateWyX7JTsQ4lCNY+3IN0lxA==
+	t=1796736601;
+	b=qI7xgNIJiAEIkh6LIpA8QT/029ijdPacPoaJic3bC1Fb9cX7YsBhWSznVRinID7sBtfh
+	 Z2pjPcFwpBZEAsvLGkQOXNlAFKc0RJxw8hJUSeOgxl0c7UXe3qxdIhylw9Dt2IUWQWUqa
+	 t+9jJboltDsZDgWnmo3yePDfP9bSFDjfpFE6Oey6SPxUn7ugknVxhZv4Nr+MwrjPdSxEh
+	 c+FgO4UWJ0F8cKU64cZoCh0koD0ONBPoJFxj4Yv9JQVJbtLa7HAooYkU4aGt+QPbpuah+
+	 YlHuh1CX+I9oy/6wPwMKEYYVTHf5nhsMYOhSBcz3eHVg+IRhBFLwGYlC1J1BlLNKTMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736554;
-	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=j15oV9v0CNHmAlwa8K9lwhuGi9JPaFpz2rlo1Gna28g=;
-	b=ReJs+5y700uu1/xIZiOQyNAZ7flddMss1XfFf2SsUVAfed/9qb6pkMGKbcx5SeJYwkw5
-	 fwZjzsp5U0Qn5996wUuHZZnQR0JGicxm8aWx9SyTJY41IFRGwm0TZQ1RFpR3gAOSPmFry
-	 wgFKx3tsAo1t2Or9uQuwaDTeB/OdLcmUmquq2snGlE9k9KCSOLLtJOH7uAUPSqnUfGRQC
-	 eUeIxCZzVlY7UMcdt9Vz6Fmn1xd5CsoDFfAQSNAVTqWuHyMqWAPe8ZmuSzeMFt3y3W/Mp
-	 haoYLxI3bOj969yXBQ6x/TMuxLEExoc47N9TZnekiI2YVllqznyI8hzoCrLamDVlP+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736601;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=d3SnnfUEuVknBZVI4dK4LMTzsqd3SmeK5kCWbFIqSCQ=;
+	b=tZ0DYrkgMJvA06feuYtr19nR7V4rr27jqAMdbQTLU+L7P8N7jaGqgPT0OpbIlSBtTSsA
+	 adyJP1W8FXcMfgmXl8dhD3jPZKb6Xv/HkrpuUsk+9nBdmTYbCWlIqIUoPfmhDdJTIgQ86
+	 VuEflR7TS5+o6AAmPRVJRIGdKGtKjkG0s2glLv0AcCQJCUsBzt7HBnRDpkDnUFXi1U2Q4
+	 4hgSrU/zKoAZSUqix46wYreCjX5WJqb3t9X8oe0jCbdcThxcl1VfCestllyGxEWQpPb4D
+	 VTz+2K3ttfCoIU/2AWNYOjkdKGmg1XfKqfPO1/bQb+oCWCyQSYnWn3T2WnOG2o1Wf3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF8aBoiG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=QBcAjPtE;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6453606A31D;
-	Tue,  8 Dec 2026 13:29:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD96606A31D;
+	Tue,  8 Dec 2026 13:29:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACD96606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF8aBoiG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 598D51F0092B;
-	Tue,  8 Dec 2026 13:29:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796736553;
-	bh=j15oV9v0CNHmAlwa8K9lwhuGi9JPaFpz2rlo1Gna28g=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=KF8aBoiGeD9mzBbvRTxD7pYpJLzVgCYmkrUyhyPOHoYsdxOWiJ8lfheSN0oLa6agw
-	 1RMF5/nYJD0QCFcjoOVxnCAJjk/eX7c2xSmgqf3LPCLog9UNzIawsYYjwdH1V8eLpL
-	 VCAtK+FMz/ouxV1rekKszKz6YxcIUBIzirfEOrT3jB1YkHNHJxCbK5Ci2/rlEMI9I1
-	 WvOfovoYQDpebkozYHD3iZmeaTeyiT6mEDTxub4oU+I/2STGLZSx2/uZ7qYM0qZFfk
-	 x/lHqry31uMr3YGsz4rlag5r49xd60IGgntuX7h0sJdpcnCk3z6IPeoO4TteagpiP/
-	 y4ynY8QPKodvw==
-Date: Tue, 08 Dec 2026 07:29:11 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=QBcAjPtE
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=d3SnnfUEuVknBZVI4dK4LMTzsqd3SmeK5kCWbFIqSCQ=; b=QBcAjPtETpuQ38GrYsz7hHagLe
+	NVSwrszgbmRMREcdP6Y9qqiqw6neulZxhQobZDzK1DwmX+aoEg4Hkr5cJNuBYxXTVhGdkLssuvRlp
+	+qkHlc/lfjL8bhSgYob99bjlOAcstBkzH4z3PB9P/IQEXCGJwp2ypAd/YIq4pos/G6vX4W3npU/Yu
+	WWuGsNBEuWoy43CwyKJBVRf8PogRP1s80gr8/eU/xSWB7oQPwBSOXu0OhHON4T4EfFDJ9ExX4pBwH
+	jWOsh94NbNuFAkoYG2lInr2dXlJOyrnbquWJ+ElpKrtoDf0oNEU9kn5hlReSV7+Lew0WYx8GQiJzT
+	Gd29oFoA==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: founder@crepuse.com
+Cc: conor+dt@kernel.org, devicetree@vger.kernel.org, krzk+dt@kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, robh@kernel.org
+Subject:
+ Re: [PATCH v2 RESEND 1/1] arm64: dts: rockchip: Enable I2C2 on UNIHIKER M10
+ V1.2
+Date: Tue, 08 Dec 2026 14:29:56 +0100
+Message-ID: <HVay8IgeRRCIP6PwgxTrcQ@sntech.de>
+In-Reply-To:
+ <179439927406.86676.11920437995901310527.i2c2-v2-resend-1@crepuse.com>
+References:
+ <179439927405.86676.18160135777424812496.i2c2-v2-resend-0@crepuse.com>
+ <179439927406.86676.11920437995901310527.i2c2-v2-resend-1@crepuse.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,64 +66,30 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Andy Gross <agross@kernel.org>, linux-arm-msm@vger.kernel.org, 
- Bjorn Andersson <andersson@kernel.org>, linux-kernel@vger.kernel.org, 
- Frank Li <Frank.Li@kernel.org>, devicetree@vger.kernel.org, 
- Sireesh Kodali <sireeshkodali1@gmail.com>, Paolo Abeni <pabeni@redhat.com>, 
- Konrad Dybcio <konradybcio@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- Alex Elder <elder@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- netdev@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, dmaengine@vger.kernel.org, 
- Eric Dumazet <edumazet@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-To: Nickolay Goppen <setotau@mainlining.org>
-In-Reply-To: <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
-References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
- <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
-Message-Id: <179673530542.3526487.10568862583682388397.robh@kernel.org>
-Subject: Re: [PATCH 15/16] dt-bindings: net: qcom,ipa: add support for
- MSM8953 and MSM8996 IPA
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+
+Am Mittwoch, 11. November 2026, 13:14:34 Mitteleurop=C3=A4ische Normalzeit =
+schrieb Mizuno Miotsuki via B4 Relay:
+> From: Mizuno Miotsuki <founder@crepuse.com>
+>=20
+> The onboard resistive touchscreen controller is connected to I2C2.
+> Enable the controller at the tested 400 kHz bus frequency. Its GPIO2_A2
+> and GPIO2_A3 pinmux is provided by rk3308.dtsi.
+>=20
+> Keep the bus enablement separate from the touchscreen device node so
+> it can be reviewed without depending on the pending NS2009 binding
+> and driver. The controller-only configuration was booted on M10 V1.2
+> with no NS2009 device instantiated.
+>=20
+> Signed-off-by: Mizuno Miotsuki <founder@crepuse.com>
+
+please combine that with the touchscreen addition itself once that
+touchscreen is ready.
+
+I don't see the value in adding an empty i2c bus.
 
 
-On Mon, 07 Dec 2026 15:46:45 +0300, Nickolay Goppen wrote:
-> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
-> ---
->  .../devicetree/bindings/net/qcom,ipa.yaml          | 41 +++++++++++++++++++---
->  1 file changed, 37 insertions(+), 4 deletions(-)
-> 
+Heiko
 
-My bot found errors running 'make dt_binding_check' on your patch:
-
-yamllint warnings/errors:
-
-dtschema/dtc warnings/errors:
-/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:interrupt-names: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":4,"items":[{"const":"ipa"},{"enum":["gsi","dma"]},{"const":"ipa-clock-query"},{"const":"ipa-setup-ready"}]}
-	hint: "maxItems" is not needed with an "items" list
-/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:interrupts: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":4,"items":[{"description":"IPA interrupt (hardware IRQ)"},{"description":"GSI or BAM DMA interrupt (hardware IRQ)"},{"description":"Modem clock query interrupt (smp2p interrupt)"},{"description":"Modem setup ready interrupt (smp2p interrupt)"}]}
-	hint: "maxItems" is not needed with an "items" list
-/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:reg-names: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":3,"items":[{"const":"ipa-reg"},{"const":"ipa-shared"},{"const":"gsi"}]}
-	hint: "maxItems" is not needed with an "items" list
-/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:reg: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":3,"items":[{"description":"IPA registers"},{"description":"IPA shared memory"},{"description":"GSI registers (not present on IPA v2.x)"}]}
-	hint: "maxItems" is not needed with an "items" list
-
-doc reference errors (make refcheckdocs):
-
-See https://patchwork.kernel.org/project/devicetree/patch/20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org
-
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
-
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
-
-pip3 install dtschema --upgrade
-
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
 
