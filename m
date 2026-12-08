@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796773557;
-	b=wnzlZJT2dkJAF0cWFlG1B2Su7OuupIu1rcx3VmHcMReqM5HsEOctAGWIFOliVrx6yh6u
-	 DD64S+dqxbJQfMOesmLBpfkNxw/4nqcY8IOE/kCJkak5psILkw9ADlqJHNfQMckTRBDSv
-	 j4yIBVWEEBxAdXAfa2poeeYHXQNcd6J3oKYVBY5eruhajLog/ZZu8JIkdg+VjDWHr2u/0
-	 aMp8k+LaXIJBUX6/L3qFEbk8EGWTk72NY1XdGaHazu+W0kQmf/WwLdH1I3MuGyXVq/3/K
-	 s4zPwxjgtt94pOMMm0fOyygR6H5oQPZkkU1WOEn003mmc3xJkevZm1KoxXL7P+47rAQ==
+	t=1796773868;
+	b=DjqvM5O8AtUfq6Rg2ENsHOFEdzzCtX1fzmUA6/WSSkrWHKYb38E54xIix2B5m2CE3Qek
+	 FPZuuVgqeBP8nbcOMBs4lGSsxce6BMU+tsUp+kgVG5TCdu6ohXDaWxrLxVFQ7mACM5+1K
+	 lNU2SF3yy3VI8JSB9cb7DO23PgBKWn/bEIXqaXn51kQxRqfKbJZnzrlgAV5QIXiT8DAJh
+	 GihJ5tkIt4qNicvzrq2cxK2KHTohbnYyO32ow0JSi/fDjt97Yza1H+vPutWwXZ08jA5aA
+	 Yv7llLr3tgeDEVTOxDyODjt2g/1Hbr/5E5IE6whNPzIErvKUarF4lnvtKWjSQ9MDvhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796773557;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Mk4O3uRVgek4LENBSroBahNTQws81lgoUowHMIkBjes=;
-	b=hubaq4Y4Nang0ExI7kcdGESGqiyGyGx5nnYUMw3xmd7EKExgb924xUqcJZMHnVyF8JMG
-	 /XEmmfd9/D+RhGyUJQB9wwSx/8B/XbZ09T/V9RC9ogsijU8rmTWMdLvcfH6p5tAs5sNYb
-	 t0xH8gmEQCDAa+vyMjSaC3QXhg50/fsfLKz2GpHFX6fH6KBFlBm9NOtOM36znItWxKcbf
-	 sDH9vTWcSe60rouhDw0Xr91zG6GY/fIjyHwlKRWX2F1tavCcYh7nLFG7c++cKnDBh2r2i
-	 nb/W/dOZ63ovol6nGy9YPtf7akBp5LanI+kBjAwgGGna29CA9n5A/FIXvOQofO/5JnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773868;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GJBuAUtIopGJHecjZ1nEktf1/WqKnqpk3GFuYOe00Qw=;
+	b=nOvsl04FjEFJHpdde4+s+cByibPX6M832umVaz4hHam5GOSGnLlwkC/a026LKkAWCy1b
+	 HXW9f8XiIB5n2oMNECs7zLCqhyOPhIUwM2/cT+lGXPP18IQysuj/VDeSDvZFPU79blvPf
+	 sjtZGdsK6CiE4mN1KCU45qNSdkVhh7zAwGv1sPgrADkyPC4eHM0RsBp/b6esZuqrvnqk7
+	 rxXtgMacm1gJJX8XYPsnve/RfAGT9tgxOD13xKiOu15ffs6luWzWRl782YQig1Poyb44m
+	 cTNPg2mc9/HO8mAee+YTO2uTr1j0xlAOfOBADOzPpY3JkjVcWrz8DZqzsMoM2F/wIFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9JgAOhg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNnpQlr+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D4BE606A31D
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 23:45:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E48F0606A31D
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 23:51:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9JgAOhg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AB4C1F0092B;
-	Tue,  8 Dec 2026 23:45:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNnpQlr+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 514171F0092B;
+	Tue,  8 Dec 2026 23:51:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796773556;
-	bh=Mk4O3uRVgek4LENBSroBahNTQws81lgoUowHMIkBjes=;
-	h=From:To:Cc:Subject:Date;
-	b=m9JgAOhggwdFe0xIa+p4ODSDMo6/qnSIg5c0jIT0xxOWtXr2BsPMQ/XENlKUzq/T2
-	 AByiGhqkTY1J+4Ra3pIx655xVLo9HfFe8NmL/zTAh11jm4S6J7HIY6UENE8KcIOOSQ
-	 nSDFBZ5/AYA1JaiuRFRBKVPijZga0bDif/i4LTev0OF/Jf/O/pIg6uXH6xhwkBrSzO
-	 K+NLFhxtrv/kn2AlOJAG5B7n+JlKxDF/IFWlg5xiPHGQKOJoxShAWfxFqASDxrunfn
-	 rlBc0+yGJaNaGt4muePMz0yFyhJAcM14ax/+89gMqJRvC1BqceszOw/1EQqPuqT4Ti
-	 SW3dmpbf+/g2g==
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Conor Dooley <conor@kernel.org>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Steen Hegelund <Steen.Hegelund@microchip.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
-	UNGLinuxDriver@microchip.com
-Cc: linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH] arm64: dts: microchip: sparx5: Correct switch "reg-names" entry "devices"
-Date: Tue,  8 Dec 2026 17:45:49 -0600
-Message-ID: <20261208234549.2804894-1-robh@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1796773867;
+	bh=GJBuAUtIopGJHecjZ1nEktf1/WqKnqpk3GFuYOe00Qw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cNnpQlr+cuEjZ7WsKJl5tM3EtkkPNqx+pQOFqSbnvUOO7wo1cdOK3JQxKQsDm4fGf
+	 87bc6mTzAKac9/uwBBIcID/MWU5IkgZmb7XKHSM6nBiBk+z5bAoJ0RiFEgRvKIPV8h
+	 qKZJUVXD+xr7Clw3vuh0xLMEcsS5LKLpDRzm79+BSNpMzj70+VM8fl1lfrBqXE7pOV
+	 8SY41k2VL/n7ZZT2FRQjLDDQVOkxeIrAqtfmeCEmIEXb/E1ZK0jAOXmirfpynyUfg6
+	 Yf8x/zU3a6bhA05ue4k0GaQGrxxehxjzkvG81OaQU0weKs3BIagg9YTCNGC15nY2xb
+	 djJ6sHnCg7X8A==
+Message-ID: <sashiko-outbox-257691@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] arm64: dts: microchip: sparx5: Disable switch nodes by
+ default
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?Um9iIEhlcnJpbmcgKEFybSk=?= <robh@kernel.org>
+Cc: devicetree@vger.kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208234541.2804592-1-robh@kernel.org>
+References: <20261208234541.2804592-1-robh@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,29 +60,35 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 23:51:06 +0000
 
-The 2nd "reg-names" entry should be "devices", not "dev". The driver
-doesn't use the names.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: microchip: missing Fixes trailer for commit
+  d0f482bb06f9
+--
 
-Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
----
- arch/arm64/boot/dts/microchip/sparx5.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+commit 6d8fa969c6dd6f74255bb09b893d0d89cfbd6584
+Author: Rob Herring (Arm) <robh@kernel.org>
 
-diff --git a/arch/arm64/boot/dts/microchip/sparx5.dtsi b/arch/arm64/boot/dts/microchip/sparx5.dtsi
-index 53e8d226af6a..0b8b574d0b61 100644
---- a/arch/arm64/boot/dts/microchip/sparx5.dtsi
-+++ b/arch/arm64/boot/dts/microchip/sparx5.dtsi
-@@ -471,7 +471,7 @@ switch: switch@600000000 {
- 			reg = <0x6 0 0x401000>,
- 			      <0x6 0x10004000 0x7fc000>,
- 			      <0x6 0x11010000 0xaf0000>;
--			reg-names = "cpu", "dev", "gcb";
-+			reg-names = "cpu", "devices", "gcb";
- 			interrupt-names = "xtr", "fdma", "ptp";
- 			interrupts = <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH>,
--- 
-2.53.0
+> arm64: dts: microchip: sparx5: Disable switch nodes by default
+>
+> The SoC switch node is incomplete as it is missing an "ethernet-ports" ch=
+ild
+> node which is required. The node is added by the board level .dtsi files.
+> Fix the issue by disabling the node by default as disabled nodes don't ha=
+ve
+> to be complete.
+>
+> Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 
+[Severity: Low]
+This fixes the incomplete SoC switch node introduced enabled by default
+(which lacks ethernet-ports on boards like sparx5_pcb125.dts).  Should
+this include:
+
+  Fixes: d0f482bb06f9 ("arm64: dts: sparx5: Add the Sparx5 switch node")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208234541.2804=
+592-1-robh@kernel.org?part=3D1
