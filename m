@@ -1,111 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723843;
-	b=LCIxFvcqvhJquMCctPkKQKwlQuHKPltXtW+/kIEErHe0afl2gDFQHeOSRaVQBi+fIgk4
-	 vhSTDsL0VpJXMak312kuya7gBjlkiMx1NsuRy3h8LRkAh98tEBDVawGata9ZB5UJmj9bS
-	 6M+EC1uuJbXVIin0KfhKQxiF9aY1SS4FcLOHQc6zrJ/w+2IqeJM+VdSVsM8KvEwGUpwoh
-	 FSQajCGkBbWEbRVBy1Gp+a//cNEbnoRZ6xDm8s/AKdxBNhyoPR7XnTICoYFSpsmsch25R
-	 fJJM1nFIx/3MG2N3gbvYVw5AShvQ2BwMCs53axZSTtQCA6F5+RSNyZ2JhO66o036BFw==
+	t=1796723848;
+	b=l51xaUV2JkE7aCJUCSTp7U3Z10l+MmIwMMuoASu2ySQJLwj18vETh017tM3OLlm6N0qp
+	 NKh+WU+KaO9mpS6co7C/hTzPnII2iVHOxS6x7fEuMIeFoqcy8DuuI45xG5GUDB06Yhk9p
+	 7E4tkuBlS2Kz7izbgT8az24bYXy5kKJ3cHsMPsTz+SpDMKEAywJlvDVFHjPB8bP/0g2Ti
+	 euUJReQn2BqDbh993ZByUhafBy57fjYMljvWfgh1OesQEr9oCIGxsowsM8V+sBChY7g2k
+	 MJtbrdC6WO/xQy/zXhd2E5Ff7iBUUtAZMY0+FngTy9o8imAzC+2AgrIq7pkXk5t20EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723848;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Ei4lI8c1c03z8IJfXs0AyoXFeWK+yWa4BgtEe4SQxUY=;
-	b=ZPe+QQfZyJFrX/8Dg9IbvhftQ5LUXTYmcNX6yGw/Zh/S5rgHmRY0BqLs4ykJNBX3FZ87
-	 74L53wvVpgpgaqkPY6Rbp3T4l3ghLDQZHhITYEfJsinKUNnmNQJi3kEr6A5SZzeLJcCGI
-	 EhIZetjKtuLhBo0dlhRk7caR3UktqZwx9//4vu24ScLLrzxEPp+qWCerwazF7ZbJK2Wl1
-	 lWJFJ+Si8rG6CND7Urc50ZTB3f95SMgFfODEQDWL6lyQ4aC0/qWM5anGBkqKgwP0Vaaxt
-	 hBylJpklFm+IZh/JGsWLWzoVbC5iYiOq9vHsUHer7L7BGCLTjSlMITQdNTBclhlYHKg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=T+uwpazDDE5YTq3SSZMW75ItCzF/w+uM7jnatsrkYG4=;
+	b=Z87EyU4H1R+IcTgp9pqWaQiDF7MF/PWQNvVaGpLoW9lIkwDwkd6Ltjb+pmoGD+i/bR1N
+	 AG8G/S/657cpHAPJxVnwzh0Rvu7LDWiY3SYz0R/6MOzow6ihOK3b7fqG9Vv21a03zq1Ze
+	 y6qiRryTqfEa/q3AK6O7IsR/AeX6Hp8KfDSmSTYyBSzSoioaxpdlaRdI9q3vmCEGS5XpU
+	 2p1g43dLZ8uBMDFcKA7VMEuTwzmi5rW2EdgGlACz4Eh98sTOEfIBViXuPRy03Gd7kkDbM
+	 E/J1mJgAuXODG2SCu1/XagfU58NRmnEsrIp0fbqv6+gzJVlTP8g2w3L4EWQ24QerZ9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OENrDnTE;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="BMPX5o/C";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TfhMmpdy;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kOE+yhKa;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 198DF606A33C
-	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 09:57:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 198DF606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E11606A68A
+	for <devicetree@vger.kernel.org>; Tue,  8 Dec 2026 09:57:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35E11606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OENrDnTE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BMPX5o/C
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B85cSBX1775855
-	for <devicetree@vger.kernel.org>; Tue, 8 Dec 2026 09:57:22 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TfhMmpdy;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kOE+yhKa
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B87p3eN2449624
+	for <devicetree@vger.kernel.org>; Tue, 8 Dec 2026 09:57:26 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=Ei4lI8c1c03z8IJfXs0Ayo
-	XFeWK+yWa4BgtEe4SQxUY=; b=OENrDnTESWmAkadVDkG8HNYWe2KMvHD0QNXRQN
-	l+xB2KO3XsP0wEe/FOfE1GT6jQR5/XWWplLbggxqe4oDThuDdhoTTEJljkZIGP18
-	/qQjINozBPj9x7DaQRSoyQUjzWyw8h/58A3gntYGJ62SZgGgr4Ym786ilZq8HEIs
-	Jr4SfybvK1Rr6vh/IJq+JfzCfGHDt2ierPTvkBo4Uc0+zg1b1oCry7vfAz+A9wmE
-	SePxRoeMS0XGekqhDS+26lkpzc1abVEElfw28C4Mt4s5b4JDmYomn00iLUxw6PCi
-	5RRv1J/Z3W7RKyUDnNThTu5PccQeqeeoRMtIukYNVIyJvIZw==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hmajuk-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	T+uwpazDDE5YTq3SSZMW75ItCzF/w+uM7jnatsrkYG4=; b=TfhMmpdyfO086sxq
+	BbpB3Fxx2eTOC0ULn3AsR5h7TWtvz/U36esUKa/U+JngqrddSbmVTisAAY93ThfD
+	UDy5tXvVl3EDl6nVi7n+Bd/A7mEzYDzXCtfKDqeTZgghTh1Yv/uYXkN/AiNrUMo/
+	BhMwUjap7c1F/+Tkx5IrQnqhUPjXFkPWsB4cf7Dfq0E/DMWNkomtmeTReyzdIHtT
+	ggKmI5IPsjZ74qcOPwYUhczNedDcDV5g1osw4ZathOVdroGDLj+P+ryH6psLgIwt
+	+lqjQQaiMlqLYDG3bERnzsGGBOkfv9rJigEGw/MWGbAjjy2Vi7NzKhYT8xalpIl2
+	J6Oiqw==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jedv68fqh-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 09:57:22 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b58410c467so5144117a91.1
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 01:57:22 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 09:57:26 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b42ebf632cso3808723a91.2
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 01:57:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796723842; x=1797328642; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Ei4lI8c1c03z8IJfXs0AyoXFeWK+yWa4BgtEe4SQxUY=;
-        b=BMPX5o/CYIW/2wzZdJZWPmDHlgPFw5NAeKPKkaCDke2pYnOpwJL23VVjqaDUDwU8fO
-         IJW31BpDMv5dnrx074fx1TNWnMQF2odxzESjY2UDB11cx9adLHFngLtH44frKckHsZAk
-         VezyYFdbuLJYPS7gp2mTf1MnWi7zAoSLPxhP/Kg5W3B9o1gC8Pw6449I1B1s+Ld2CaQT
-         zl6nkFNkJsiC+FbmXsyr9fwkg33ixcSn9KXHvetsvLmDi5/8wpjFkkeQDfZCtuRFmD7v
-         qiJrh43lDBa41v1VH6f2LgAN+Y2mtQ/eSWirECpKS5b3GGme5YckwNj8UOfPtDVLDQgT
-         AQwA==
+        d=oss.qualcomm.com; s=google; t=1796723846; x=1797328646; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T+uwpazDDE5YTq3SSZMW75ItCzF/w+uM7jnatsrkYG4=;
+        b=kOE+yhKaDuDwnmQ8P+qd8B6frozKKi6n3S8Y4IAJoIHKVodHjsnOhAzemZBXjI998m
+         ItlRb22/ZVkoQTOOldI6CTC6TGpLoub/4OWMdXCOWNqDTJX60gx0/79rRkuzhQru2ZUP
+         PiZziw22uG0B9WcUgbTNZbfKehcqzOfE7P+ffVHR1/t30NP/SigCscXEquslzS1iF50K
+         GIstbmxWt5KIjJv6q9b020k2U3c6pIKJBqmSIxZICeQtwF3eQ1CcCzGttsaPTR3WQC1p
+         JyEwLwp0qfRncvj7k0+Ty+LazUM2OQAoTzffek7XUSsU5tRGrllA/0V5+3vku7pArIQ0
+         qxPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796723842; x=1797328642;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Ei4lI8c1c03z8IJfXs0AyoXFeWK+yWa4BgtEe4SQxUY=;
-        b=XMrm/VS7mjGntUSTkweMEhpQ8NAI34f00BpYcqOM3hcXRLze+i4iUAu9YsCVQVue0v
-         XNN4Kbpo6mcDgQ+HD7EYu4cLzlNOKhWRs/nd7PnXMy/FAP2ax+toFLmLZEbuMuHh738v
-         scYR7p4GGntJl1XDUNIkXE43WRYvhUoubyQIxBnPs/Fild8yNjX6Abuc1r32NHXb4kPW
-         iujfg8cffPQgo4OFPl2FU3zxqB86RhkiG6jwEHUGQT9ONCRDPheqyP/4V8WKAaIVPtwj
-         49kscEYt8UpIyNSIy8f3ChUlojQ+67QQ2+/GxgrHsqnJxDmbI4dH9cPtMjddnWhbWaJO
-         P82w==
-X-Forwarded-Encrypted: i=1; AL+hErEt7eyWyRyf0fNoYxHwV20/suLi76/+KlIecQ05nOQjpmt2e3GXjY3lBD7DzoX6BcyCqLhKzY35VMq1@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsl1PD2ow/zoqrAJbzomKHGh+8oDJOAIhU4MEaCv+GTVfHZJTx
-	19XZxKn738w8cqoaGgXpvzHsFei2EbGlV49U0wzDPs7Xc0LiIdVVLdhOLAYwVvIFAoWfi59qPEP
-	03PkVJNydAZ5K1XcthYUNC2K4J+kWvPyGJiHk+JZNELEanyelYB2mqRyJgNtOD5+p
-X-Gm-Gg: AZFdTZc5J47ccYwlBibcy8Aw0TB1tRJh2HQf4p+wkMHCQ2pNTBgL1NGwqdqcbKvQpxc
-	wYvC4lCwfpSEAIBvqKKsYw1MIMfpBcJ8/+zlKDVhALJ5egCG2+q9yYwzOY6YOW8hom+kcfrSYal
-	odsn9VMGlDnhTx37L5o3gYB9gjPtixCq+EbEHAhUQ+i7lHt4vgMrdVzLXSsafT7o5Wu1DWCRo+G
-	cdpVRxfRTiOvp2lcagztYjF7SqdFpBk2dlurq47tqtAk8lsDog5+BhaNqxaJx2TblKCO8OPXlhV
-	aBY6tEiWxIyp7vaHX5x9cerpXRXL0uMQUVeRSs53QL7i+NX3bR/lLNpimVpA4tr5qSR4IbuiN9P
-	l7aGLcyDglCZuFdSS3XB85MeXJD5YPCEXU0a6TTDfM4shpTLV8S9yZB5OEujyaKs9bzo/3Tw5zT
-	qZmK15FBjg7UDj5r+j1O9UqvQYbl6169xlvTA=
-X-Received: by 2002:a17:90b:3eca:b0:3b1:82fb:7e03 with SMTP id 98e67ed59e1d1-3b5e0653a1bmr13315214a91.11.1796723841530;
-        Tue, 08 Dec 2026 01:57:21 -0800 (PST)
-X-Received: by 2002:a17:90b:3eca:b0:3b1:82fb:7e03 with SMTP id 98e67ed59e1d1-3b5e0653a1bmr13315183a91.11.1796723840983;
-        Tue, 08 Dec 2026 01:57:20 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796723846; x=1797328646;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T+uwpazDDE5YTq3SSZMW75ItCzF/w+uM7jnatsrkYG4=;
+        b=Mklt4t6pcvdjN5V9WChy0oFk0d6sPQbc7GsWMbfiTh7RmY1kZfBkwhDvNSGs5L3yR1
+         58kw7ANac5Xq2U6Uy/CkCKEj4V3B+Z7zg/Yj3KJFdyAfKDK0nHetoI6CAuJkq7N8wRqY
+         wEi7QJccJe3GUCZJU7EkGlH/yfdTL5ZdIVjb052R8JybCrAziM/v6Wii4VbL02Wntht2
+         dkVA9s4Iz/B1GpnfGfiLutJ7bONEd6Th6HWEYcwEZ7cIrEMoBKxb/bc/mHEJ3Bmgfoor
+         3V/gl7PbxTHxNH5Je3gMoRuTnHlElihpgD/itVcdcRSkiDTpDxRwM1TD6Ce2e6hi1U0f
+         fWiA==
+X-Forwarded-Encrypted: i=1; AL+hErGVP76QLSt/+V+BPwVe1Dfj1opCqDbF0+g7k/LTn1ocXOmDc7eJ38ykGV7XGmmUOw2ChortftqkACIr@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmR3AtahY8NziES5UxfUGOCyOcbpEuou3sa2lfSbTdwk4N2OQp
+	rPEBL5pDBu+16hq/9Z/dauQ38TK1wWqBNclXsrhXoKAsxzEIubpQ2fES+j+9OdD6doHrKW5WLQY
+	UvvEEcYtVKmtjWxpZBIhqN/6lDXc4RNdIr2jLGzpUNX+lOfeiswAf3d7WtTQdliK2
+X-Gm-Gg: AZFdTZcPnV3fAiWCn/aUi+LAw07gNw+BItRe44Pqkfso18bxU+6yyjzeZRT2ne3lKQ8
+	0PkDwsXD28cG5MvrX8I6fIQaMVp+gn0HWaDnQ7v6IyN5dwxZE8WcTA6bN/BZxUelizEkDVTBoOj
+	AwV1vUwYfaNZaQ1v2j5ivK/Kl8QXDBmKm2V9Uzmne/ZEzkrnV3xeRwCOOuJjdkm+oR3Ji5wNJEp
+	JzPZleZfH3GqyOio+d84x1LO2EiKwb/jPCQ66Jc4s0y9uM0VzO4ymSgpZPqQ5mMF1ZhGT/Ox7Dc
+	Dz4YLJH8+JHjvEQLHtqXbH0D1F2ZMDF/U9P0s5AstwdT9ZppNPG/++cxKHYVVUzDgnc6emVSiF0
+	7pcxQy/Shy03eYat10UhStlYG/th32QyRZb1BLqnBk1J6ndrLbEfWQ91za0DZSzEmL1e7h8eLA/
+	ZUa3E0XbdhtlzMsYUsh0sULVzxxhoNdzj96Ss=
+X-Received: by 2002:a17:90b:4f8f:b0:3ac:aa8d:19eb with SMTP id 98e67ed59e1d1-3b5e0539962mr10977586a91.3.1796723845505;
+        Tue, 08 Dec 2026 01:57:25 -0800 (PST)
+X-Received: by 2002:a17:90b:4f8f:b0:3ac:aa8d:19eb with SMTP id 98e67ed59e1d1-3b5e0539962mr10977553a91.3.1796723844944;
+        Tue, 08 Dec 2026 01:57:24 -0800 (PST)
 Received: from jiegan-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bbd4009sm3621854a91.0.2026.12.08.01.57.17
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bbd4009sm3621854a91.0.2026.12.08.01.57.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 01:57:20 -0800 (PST)
+        Tue, 08 Dec 2026 01:57:24 -0800 (PST)
 From: Jie Gan <jie.gan@oss.qualcomm.com>
-Subject: [PATCH v4 0/4] Add ETM devices for multiple QCOM platforms
-Date: Tue, 08 Dec 2026 17:57:02 +0800
-Message-Id: <20261208-add-etm-devices-for-multiple-qcom-platforms-v4-0-4e3f42b072e4@oss.qualcomm.com>
+Date: Tue, 08 Dec 2026 17:57:03 +0800
+Subject: [PATCH v4 1/4] arm64: dts: qcom: hamoa: Add CoreSight nodes for
+ APSS debug block
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -117,11 +119,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAG/UF2sC/6XNwW7CMAwG4FdBOWOUOKEBTrzHtENIXIjUkDYJ1
- SbUd5/hsBOXDVmy9P+y/N1FpRKpisPqLgrNscZ85WDWK+Ev7nomiIGzQImd3COCCwGoJQh87Kl
- Cnwuk29DiOBBMPicYB9e4TRW86rYn5Y3ZyV7wx7FQH7+e2scn50usLZfvJz6rR/s/Z1YgwaPbe
- Y24dUjHXOtmurmB79KGl3hwM/4SSqH9G4FMGAzG8rjOuuPU4gtCv0FoJqTU1uou9CevXhDLsvw
- AuOx0JrMBAAA=
+Message-Id: <20261208-add-etm-devices-for-multiple-qcom-platforms-v4-1-4e3f42b072e4@oss.qualcomm.com>
+References: <20261208-add-etm-devices-for-multiple-qcom-platforms-v4-0-4e3f42b072e4@oss.qualcomm.com>
+In-Reply-To: <20261208-add-etm-devices-for-multiple-qcom-platforms-v4-0-4e3f42b072e4@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
         Konrad Dybcio <konradybcio@kernel.org>,
         Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -131,97 +131,1001 @@ To: Bjorn Andersson <andersson@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org, Jie Gan <jie.gan@oss.qualcomm.com>
 X-Mailer: b4 0.14.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796723836; l=2724;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796723836; l=19729;
  i=jie.gan@oss.qualcomm.com; s=20250909; h=from:subject:message-id;
- bh=1uceMx/cTc8/zRgRoXu0fxfAZPvPv6GO/o2ACV3IHrQ=;
- b=xPybI3rjKuxKqxgmrbrMsTvMSR0RaFQadtA9bYJh10gJ6xQ/jmQzQnyXPYCjzlObEm3ZJmDDo
- cW5YTfMZKZfBY2blfOAHj1mn8IDMziVM3Td3CV5TcgKpIBmodXON2Vc
+ bh=Eeisr65mV0OblAozNCHb4ngY+/moIt6TSqd6/y2q+rQ=;
+ b=KywWRVrr5w+w9PfLhhYTJRUwSL6xSK2Oa1IXK6hcihsS1qtKaBCdBJBtFpVZoEo2auq0KB+pb
+ c7towfTpx3RAwTU3RHSjk/29JQjnoj2VG/puFLXy9EkUAbyTbBhc4Oa
 X-Developer-Key: i=jie.gan@oss.qualcomm.com; a=ed25519;
  pk=3LxxUZRPCNkvPDlWOvXfJNqNO4SfGdy3eghMb8puHuk=
-X-Authority-Analysis: v=2.4 cv=GdSCDgXL c=1 sm=1 tr=0 ts=6b17d482 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+X-Proofpoint-ORIG-GUID: 25pBpyQlEncH1XVWWjIuWtq-M39wQOir
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX43Ye0evjGk/Y
+ 6eCZ3OG0sZaathDTVEnRKFXVxTGEw3QKiHWJCZXORhO5scV2isxgnCb9HnKQATHYzR2itr7Apbn
+ D1UOcX1ZnQQlq2E204uadJdqHnoe1mw=
+X-Authority-Analysis: v=2.4 cv=afP0Dhot c=1 sm=1 tr=0 ts=6b17d486 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=a4JZCUgKJB_DV2klplAA:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX1e6c2tB8OgVj
- uvLeLdsENaH8alnUSlApflLDPsCpjBx/9rDXuT4AX3vpgroOezHxWQZ3VPZg5G7YkvaE05q43dN
- 3OUI3hN5JfpVVnLjpDm5CPVMLZsoqnM=
-X-Proofpoint-GUID: vumodMG9YPHmHdb4MqB3y8pKddVZxCTv
-X-Proofpoint-ORIG-GUID: vumodMG9YPHmHdb4MqB3y8pKddVZxCTv
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX17oLLe8A9bj5
- XdrblQ/UrB4bBgo5FVNIQsBsQa+72EvTutnvj2N6UXEm+CDHNqbYuckphTwnxBrHT+W1iYxsGBd
- XrSK2jA1ED4XYf1bhaXFcl6SCZaondvlLa2H1xVi0X4ZP/Kue6hJFdr2t2EYPvKM8cHfCoBHh0+
- 1TagibnOIqs8WfdbKFb9fd1H//UiO7lozaMiLi1ySgbBai+gsuv6LDW2SWqq1h/uzADiLNhUbwk
- zAoL7P7j4M3ZFLJWM5saWLby5IgzujzjFSQtoiAGqB2wvhJ656aLKVpW+dQOTT4JkuJ9cDg2033
- 8cCZaiBox95we9npon5V+j1QyPVPUMp2vNMrRwJQkbGtc7PKbSVhCmq8NVH3XfbBXFTOYzYI9rB
- Z4Z7kjYGSHUaaz2yU/gowvUC8EH/dMVXhgBX/VXBE+dV16HEW3Oh92yd0Z2EpAhs7FXV4LGD4aj
- ECk5gfGNwsJ52+fjiJw==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=RxcEU4ttGZRFM8buTTcA:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX+2KuIeu4k+Tz
+ 8V37b/+BT/XqHhcpEX9lfK8lIlzNvBZB2JjUcTMW4fW9p7RMMXupzZQsDYOhf0I/XSvqFjFEFsz
+ wTATc1gVqKPV//DovADGogP4ATL0wNQGUTVXb434HoP1xi14xiyISJzyFUpiTmC9QhGJDEYS/r3
+ gxwQ68TJp0RgowtE2Xb2eHhpEmqNIsPq3f83L7o/VGXNvqWxle6KUpP7cmUW/5GteGPdmOQ2B5F
+ cMQF+iaFhNSbt2cB/Yab20VyDZ11WXsy1eWKtiy+wkAXdjRuwrDfSPC3DNAqHEQiKWg9f8kLywM
+ DRUmFMXZs3tNCTENUSAJqheZxL+zcmzv4DH1VusVyqQuaauWewKkJXVKNniOIUXAaJz9zdLiCnY
+ +q6e8iSe9nWjSG4UHLxvFcxZ8f7sCf9wPNHhIp8w47dOB5CNswARt0Gm066d4lw6mffW9VfkLmw
+ rNBnkYwCHOvO1pTU8YQ==
+X-Proofpoint-GUID: 25pBpyQlEncH1XVWWjIuWtq-M39wQOir
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0 clxscore=1015
- suspectscore=0 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080032
+ priorityscore=1501 malwarescore=0 suspectscore=0 adultscore=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 clxscore=1015 bulkscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080032
 
-This series adds CoreSight nodes for the APSS debug block on multiple
-QCOM platform, covering ETM, replicator, funnel and TMC ETF devices,
-to enable ETM trace on the CPU cores.
+The APSS debug block is built with CoreSight devices like ETM,
+replicator, funnel and TMC ETF. Add dt nodes for these devices to enable
+ETM trace.
 
-The replicator, funnel and TMC ETF nodes in this block sit on the CPU
-cluster power rail rather than on a dedicated always-on rail, so they
-need a power-domains property pointing at the corresponding CPU cluster
-genpd. Exercising this property correctly depends on one related fix
-that is in flight:
+The replicator, funnel and TMC ETF nodes in this block are physically
+powered by the CPU cluster power rail rather than by a dedicated always-on
+rail. Add a power-domains property referencing the corresponding
+cluster_pdN domain to each of these nodes, so their power state is
+tied to the CPU cluster domain and the runtime PM core can power the
+domain on before the devices are accessed and let it be powered off
+otherwise.
 
 Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
 ---
-Changes in v4:
-- rebase on next-20261207.
-- remove the dependency.
-- correct the port number error in kaanapali patch, tnoc:port54 ->
-  port33
-- Link to v3: https://lore.kernel.org/r/20261127-add-etm-devices-for-multiple-qcom-platforms-v3-0-0037736dfbc1@qti.qualcomm.com
+ arch/arm64/boot/dts/qcom/hamoa.dtsi | 884 ++++++++++++++++++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/purwa.dtsi |  12 +
+ 2 files changed, 896 insertions(+)
 
-Changes in v3:
-- glymur: fix the order of the node funnel@12080000
-- Link to v2: https://lore.kernel.org/r/20261127-add-etm-devices-for-multiple-qcom-platforms-v2-0-42d47474a67a@qti.qualcomm.com
+diff --git a/arch/arm64/boot/dts/qcom/hamoa.dtsi b/arch/arm64/boot/dts/qcom/hamoa.dtsi
+index 7d540e839452..087969965827 100644
+--- a/arch/arm64/boot/dts/qcom/hamoa.dtsi
++++ b/arch/arm64/boot/dts/qcom/hamoa.dtsi
+@@ -327,6 +327,210 @@ eud_in: endpoint {
+ 		};
+ 	};
+ 
++	etm-0 {
++		compatible = "arm,coresight-etm4x-sysreg";
++
++		clocks = <&aoss_qmp>;
++		clock-names = "apb_pclk";
++		cpu = <&cpu0>;
++		qcom,skip-power-up;
++
++		out-ports {
++			port {
++				etm0_out: endpoint {
++					remote-endpoint = <&ncc0_0_rep_in>;
++				};
++			};
++		};
++	};
++
++	etm-1 {
++		compatible = "arm,coresight-etm4x-sysreg";
++
++		clocks = <&aoss_qmp>;
++		clock-names = "apb_pclk";
++		cpu = <&cpu1>;
++		qcom,skip-power-up;
++
++		out-ports {
++			port {
++				etm1_out: endpoint {
++					remote-endpoint = <&ncc0_1_rep_in>;
++				};
++			};
++		};
++	};
++
++	etm-2 {
++		compatible = "arm,coresight-etm4x-sysreg";
++
++		clocks = <&aoss_qmp>;
++		clock-names = "apb_pclk";
++		cpu = <&cpu2>;
++		qcom,skip-power-up;
++
++		out-ports {
++			port {
++				etm2_out: endpoint {
++					remote-endpoint = <&ncc0_2_rep_in>;
++				};
++			};
++		};
++	};
++
++	etm-3 {
++		compatible = "arm,coresight-etm4x-sysreg";
++
++		clocks = <&aoss_qmp>;
++		clock-names = "apb_pclk";
++		cpu = <&cpu3>;
++		qcom,skip-power-up;
++
++		out-ports {
++			port {
++				etm3_out: endpoint {
++					remote-endpoint = <&ncc0_3_rep_in>;
++				};
++			};
++		};
++	};
++
++	etm-4 {
++		compatible = "arm,coresight-etm4x-sysreg";
++
++		clocks = <&aoss_qmp>;
++		clock-names = "apb_pclk";
++		cpu = <&cpu4>;
++		qcom,skip-power-up;
++
++		out-ports {
++			port {
++				etm4_out: endpoint {
++					remote-endpoint = <&ncc1_0_rep_in>;
++				};
++			};
++		};
++	};
++
++	etm-5 {
++		compatible = "arm,coresight-etm4x-sysreg";
++
++		clocks = <&aoss_qmp>;
++		clock-names = "apb_pclk";
++		cpu = <&cpu5>;
++		qcom,skip-power-up;
++
++		out-ports {
++			port {
++				etm5_out: endpoint {
++					remote-endpoint = <&ncc1_1_rep_in>;
++				};
++			};
++		};
++	};
++
++	etm-6 {
++		compatible = "arm,coresight-etm4x-sysreg";
++
++		clocks = <&aoss_qmp>;
++		clock-names = "apb_pclk";
++		cpu = <&cpu6>;
++		qcom,skip-power-up;
++
++		out-ports {
++			port {
++				etm6_out: endpoint {
++					remote-endpoint = <&ncc1_2_rep_in>;
++				};
++			};
++		};
++	};
++
++	etm-7 {
++		compatible = "arm,coresight-etm4x-sysreg";
++
++		clocks = <&aoss_qmp>;
++		clock-names = "apb_pclk";
++		cpu = <&cpu7>;
++		qcom,skip-power-up;
++
++		out-ports {
++			port {
++				etm7_out: endpoint {
++					remote-endpoint = <&ncc1_3_rep_in>;
++				};
++			};
++		};
++	};
++
++	etm8: etm-8 {
++		compatible = "arm,coresight-etm4x-sysreg";
++
++		clocks = <&aoss_qmp>;
++		clock-names = "apb_pclk";
++		cpu = <&cpu8>;
++		qcom,skip-power-up;
++
++		out-ports {
++			port {
++				etm8_out: endpoint {
++					remote-endpoint = <&ncc2_0_rep_in>;
++				};
++			};
++		};
++	};
++
++	etm9: etm-9 {
++		compatible = "arm,coresight-etm4x-sysreg";
++
++		clocks = <&aoss_qmp>;
++		clock-names = "apb_pclk";
++		cpu = <&cpu9>;
++		qcom,skip-power-up;
++
++		out-ports {
++			port {
++				etm9_out: endpoint {
++					remote-endpoint = <&ncc2_1_rep_in>;
++				};
++			};
++		};
++	};
++
++	etm10: etm-10 {
++		compatible = "arm,coresight-etm4x-sysreg";
++
++		clocks = <&aoss_qmp>;
++		clock-names = "apb_pclk";
++		cpu = <&cpu10>;
++		qcom,skip-power-up;
++
++		out-ports {
++			port {
++				etm10_out: endpoint {
++					remote-endpoint = <&ncc2_2_rep_in>;
++				};
++			};
++		};
++	};
++
++	etm11: etm-11 {
++		compatible = "arm,coresight-etm4x-sysreg";
++
++		clocks = <&aoss_qmp>;
++		clock-names = "apb_pclk";
++		cpu = <&cpu11>;
++		qcom,skip-power-up;
++
++		out-ports {
++			port {
++				etm11_out: endpoint {
++					remote-endpoint = <&ncc2_3_rep_in>;
++				};
++			};
++		};
++	};
++
+ 	firmware {
+ 		scm: scm {
+ 			compatible = "qcom,scm-x1e80100", "qcom,scm";
+@@ -7197,6 +7401,14 @@ funnel1_in2: endpoint {
+ 					};
+ 				};
+ 
++				port@4 {
++					reg = <4>;
++
++					funnel1_in4: endpoint {
++						remote-endpoint = <&apss_funnel_out>;
++					};
++				};
++
+ 				port@5 {
+ 					reg = <5>;
+ 
+@@ -8644,6 +8856,678 @@ ddr_funnel1_out: endpoint {
+ 			};
+ 		};
+ 
++		funnel@12080000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x12080000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					apss_funnel_in0: endpoint {
++						remote-endpoint = <&ncc0_etf_out>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					apss_funnel_in1: endpoint {
++						remote-endpoint = <&ncc1_etf_out>;
++					};
++				};
++
++				apss_funnel_port2: port@2 {
++					reg = <2>;
++
++					apss_funnel_in2: endpoint {
++						remote-endpoint = <&ncc2_etf_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					apss_funnel_out: endpoint {
++						remote-endpoint = <&funnel1_in4>;
++					};
++				};
++			};
++		};
++
++		funnel@13401000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x13401000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd0>;
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@2 {
++					reg = <2>;
++
++					ncc0_2_funnel_in2: endpoint {
++						remote-endpoint = <&ncc0_1_funnel_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc0_2_funnel_out: endpoint {
++						remote-endpoint = <&ncc0_etf_in>;
++					};
++				};
++			};
++		};
++
++		tmc@13409000 {
++			compatible = "arm,coresight-tmc", "arm,primecell";
++			reg = <0x0 0x13409000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd0>;
++
++			in-ports {
++				port {
++					ncc0_etf_in: endpoint {
++						remote-endpoint = <&ncc0_2_funnel_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc0_etf_out: endpoint {
++						remote-endpoint = <&apss_funnel_in0>;
++					};
++				};
++			};
++		};
++
++		replicator@13490000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x13490000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd0>;
++
++			in-ports {
++				port {
++					ncc0_0_rep_in: endpoint {
++						remote-endpoint = <&etm0_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc0_0_rep_out: endpoint {
++						remote-endpoint = <&ncc0_1_funnel_in0>;
++					};
++				};
++			};
++		};
++
++		replicator@134a0000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x134a0000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd0>;
++
++			in-ports {
++				port {
++					ncc0_1_rep_in: endpoint {
++						remote-endpoint = <&etm1_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc0_1_rep_out: endpoint {
++						remote-endpoint = <&ncc0_1_funnel_in1>;
++					};
++				};
++			};
++		};
++
++		replicator@134b0000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x134b0000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd0>;
++
++			in-ports {
++				port {
++					ncc0_2_rep_in: endpoint {
++						remote-endpoint = <&etm2_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc0_2_rep_out: endpoint {
++						remote-endpoint = <&ncc0_1_funnel_in2>;
++					};
++				};
++			};
++		};
++
++		replicator@134c0000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x134c0000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd0>;
++
++			in-ports {
++				port {
++					ncc0_3_rep_in: endpoint {
++						remote-endpoint = <&etm3_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc0_3_rep_out: endpoint {
++						remote-endpoint = <&ncc0_1_funnel_in3>;
++					};
++				};
++			};
++		};
++
++		funnel@134d0000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x134d0000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd0>;
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					ncc0_1_funnel_in0: endpoint {
++						remote-endpoint = <&ncc0_0_rep_out>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					ncc0_1_funnel_in1: endpoint {
++						remote-endpoint = <&ncc0_1_rep_out>;
++					};
++				};
++
++				port@2 {
++					reg = <2>;
++
++					ncc0_1_funnel_in2: endpoint {
++						remote-endpoint = <&ncc0_2_rep_out>;
++					};
++				};
++
++				port@3 {
++					reg = <3>;
++
++					ncc0_1_funnel_in3: endpoint {
++						remote-endpoint = <&ncc0_3_rep_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc0_1_funnel_out: endpoint {
++						remote-endpoint = <&ncc0_2_funnel_in2>;
++					};
++				};
++			};
++		};
++
++		funnel@13901000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x13901000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd1>;
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@2 {
++					reg = <2>;
++
++					ncc1_2_funnel_in2: endpoint {
++						remote-endpoint = <&ncc1_1_funnel_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc1_2_funnel_out: endpoint {
++						remote-endpoint = <&ncc1_etf_in>;
++					};
++				};
++			};
++		};
++
++		tmc@13909000 {
++			compatible = "arm,coresight-tmc", "arm,primecell";
++			reg = <0x0 0x13909000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd1>;
++
++			in-ports {
++				port {
++					ncc1_etf_in: endpoint {
++						remote-endpoint = <&ncc1_2_funnel_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc1_etf_out: endpoint {
++						remote-endpoint = <&apss_funnel_in1>;
++					};
++				};
++			};
++		};
++
++		replicator@13990000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x13990000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd1>;
++
++			in-ports {
++				port {
++					ncc1_0_rep_in: endpoint {
++						remote-endpoint = <&etm4_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc1_0_rep_out: endpoint {
++						remote-endpoint = <&ncc1_1_funnel_in0>;
++					};
++				};
++			};
++		};
++
++		replicator@139a0000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x139a0000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd1>;
++
++			in-ports {
++				port {
++					ncc1_1_rep_in: endpoint {
++						remote-endpoint = <&etm5_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc1_1_rep_out: endpoint {
++						remote-endpoint = <&ncc1_1_funnel_in1>;
++					};
++				};
++			};
++		};
++
++		replicator@139b0000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x139b0000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd1>;
++
++			in-ports {
++				port {
++					ncc1_2_rep_in: endpoint {
++						remote-endpoint = <&etm6_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc1_2_rep_out: endpoint {
++						remote-endpoint = <&ncc1_1_funnel_in2>;
++					};
++				};
++			};
++		};
++
++		replicator@139c0000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x139c0000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd1>;
++
++			in-ports {
++				port {
++					ncc1_3_rep_in: endpoint {
++						remote-endpoint = <&etm7_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc1_3_rep_out: endpoint {
++						remote-endpoint = <&ncc1_1_funnel_in3>;
++					};
++				};
++			};
++		};
++
++		funnel@139d0000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x139d0000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd1>;
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					ncc1_1_funnel_in0: endpoint {
++						remote-endpoint = <&ncc1_0_rep_out>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					ncc1_1_funnel_in1: endpoint {
++						remote-endpoint = <&ncc1_1_rep_out>;
++					};
++				};
++
++				port@2 {
++					reg = <2>;
++
++					ncc1_1_funnel_in2: endpoint {
++						remote-endpoint = <&ncc1_2_rep_out>;
++					};
++				};
++
++				port@3 {
++					reg = <3>;
++
++					ncc1_1_funnel_in3: endpoint {
++						remote-endpoint = <&ncc1_3_rep_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc1_1_funnel_out: endpoint {
++						remote-endpoint = <&ncc1_2_funnel_in2>;
++					};
++				};
++			};
++		};
++
++		cluster2_funnel_l2: funnel@13e01000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x13e01000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd2>;
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@2 {
++					reg = <2>;
++
++					ncc2_2_funnel_in2: endpoint {
++						remote-endpoint = <&ncc2_1_funnel_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc2_2_funnel_out: endpoint {
++						remote-endpoint = <&ncc2_etf_in>;
++					};
++				};
++			};
++		};
++
++		cluster2_etf: tmc@13e09000 {
++			compatible = "arm,coresight-tmc", "arm,primecell";
++			reg = <0x0 0x13e09000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd2>;
++
++			in-ports {
++				port {
++					ncc2_etf_in: endpoint {
++						remote-endpoint = <&ncc2_2_funnel_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc2_etf_out: endpoint {
++						remote-endpoint = <&apss_funnel_in2>;
++					};
++				};
++			};
++		};
++
++		cluster2_rep_2_0: replicator@13e90000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x13e90000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd2>;
++
++			in-ports {
++				port {
++					ncc2_0_rep_in: endpoint {
++						remote-endpoint = <&etm8_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc2_0_rep_out: endpoint {
++						remote-endpoint = <&ncc2_1_funnel_in0>;
++					};
++				};
++			};
++		};
++
++		cluster2_rep_2_1: replicator@13ea0000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x13ea0000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd2>;
++
++			in-ports {
++				port {
++					ncc2_1_rep_in: endpoint {
++						remote-endpoint = <&etm9_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc2_1_rep_out: endpoint {
++						remote-endpoint = <&ncc2_1_funnel_in1>;
++					};
++				};
++			};
++		};
++
++		cluster2_rep_2_2: replicator@13eb0000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x13eb0000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd2>;
++
++			in-ports {
++				port {
++					ncc2_2_rep_in: endpoint {
++						remote-endpoint = <&etm10_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc2_2_rep_out: endpoint {
++						remote-endpoint = <&ncc2_1_funnel_in2>;
++					};
++				};
++			};
++		};
++
++		cluster2_rep_2_3: replicator@13ec0000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x13ec0000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd2>;
++
++			in-ports {
++				port {
++					ncc2_3_rep_in: endpoint {
++						remote-endpoint = <&etm11_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc2_3_rep_out: endpoint {
++						remote-endpoint = <&ncc2_1_funnel_in3>;
++					};
++				};
++			};
++		};
++
++		cluster2_funnel_l1: funnel@13ed0000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x13ed0000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			power-domains = <&cluster_pd2>;
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					ncc2_1_funnel_in0: endpoint {
++						remote-endpoint = <&ncc2_0_rep_out>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					ncc2_1_funnel_in1: endpoint {
++						remote-endpoint = <&ncc2_1_rep_out>;
++					};
++				};
++
++				port@2 {
++					reg = <2>;
++
++					ncc2_1_funnel_in2: endpoint {
++						remote-endpoint = <&ncc2_2_rep_out>;
++					};
++				};
++
++				port@3 {
++					reg = <3>;
++
++					ncc2_1_funnel_in3: endpoint {
++						remote-endpoint = <&ncc2_3_rep_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ncc2_1_funnel_out: endpoint {
++						remote-endpoint = <&ncc2_2_funnel_in2>;
++					};
++				};
++			};
++		};
++
+ 		apps_smmu: iommu@15000000 {
+ 			compatible = "qcom,x1e80100-smmu-500", "qcom,smmu-500", "arm,mmu-500";
+ 			reg = <0 0x15000000 0 0x100000>;
+diff --git a/arch/arm64/boot/dts/qcom/purwa.dtsi b/arch/arm64/boot/dts/qcom/purwa.dtsi
+index 4348dd3d1dc5..96799b381f63 100644
+--- a/arch/arm64/boot/dts/qcom/purwa.dtsi
++++ b/arch/arm64/boot/dts/qcom/purwa.dtsi
+@@ -8,7 +8,15 @@
+ 
+ #include <dt-bindings/clock/qcom,x1p42100-videocc.h>
+ 
++/delete-node/ &apss_funnel_port2;
+ /delete-node/ &bwmon_cluster0;
++/delete-node/ &cluster2_etf;
++/delete-node/ &cluster2_funnel_l1;
++/delete-node/ &cluster2_funnel_l2;
++/delete-node/ &cluster2_rep_2_0;
++/delete-node/ &cluster2_rep_2_1;
++/delete-node/ &cluster2_rep_2_2;
++/delete-node/ &cluster2_rep_2_3;
+ /delete-node/ &cluster_pd2;
+ /delete-node/ &cpu_map_cluster2;
+ /delete-node/ &cpu8;
+@@ -19,6 +27,10 @@
+ /delete-node/ &cpu_pd9;
+ /delete-node/ &cpu_pd10;
+ /delete-node/ &cpu_pd11;
++/delete-node/ &etm8;
++/delete-node/ &etm9;
++/delete-node/ &etm10;
++/delete-node/ &etm11;
+ /delete-node/ &gpu_opp_table;
+ /delete-node/ &gpu_speed_bin;
+ /delete-node/ &iris_opp_table;
 
-Changes in v2:
-- Rebased on next-20261126.
-- kaanapali: use cluster0_pd/cluster1_pd following the cluster power
-  domain split (Konrad).
-- kaanapali: drop the planned qcom,skip-power-up for ETE nodes; the ETE
-  binding does not allow it and the driver already skips the power-up
-  check for system-register based trace units.
-- purwa/mahua: delete the whole APSS funnel port@2 rather than only its
-  endpoint, avoiding an empty port node.
-- glymur: also delete the cluster0 ETM/CoreSight nodes on Kalambo, which
-  is derived from Mahua without the first CPU cluster.
-- Link to v1: https://lore.kernel.org/r/20260922-add-etm-devices-for-multiple-qcom-platforms-v1-0-c2a8c3225a2e@oss.qualcomm.com
-
----
-Jie Gan (4):
-      arm64: dts: qcom: hamoa: Add CoreSight nodes for APSS debug block
-      arm64: dts: qcom: sm8750: Add CoreSight nodes for APSS debug block
-      arm64: dts: qcom: kaanapali: Add CoreSight nodes for APSS debug block
-      arm64: dts: qcom: glymur: Add CoreSight nodes for APSS debug block
-
- arch/arm64/boot/dts/qcom/glymur.dtsi    | 1184 +++++++++++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/hamoa.dtsi     |  884 +++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/kaanapali.dtsi |  567 +++++++++++++++
- arch/arm64/boot/dts/qcom/kalambo.dtsi   |   16 +
- arch/arm64/boot/dts/qcom/mahua.dtsi     |   16 +
- arch/arm64/boot/dts/qcom/purwa.dtsi     |   12 +
- arch/arm64/boot/dts/qcom/sm8750.dtsi    |  599 ++++++++++++++++
- 7 files changed, 3278 insertions(+)
----
-base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
-change-id: 20260922-add-etm-devices-for-multiple-qcom-platforms-c165b1c4480f
-
-Best regards,
 -- 
-Jie Gan <jie.gan@oss.qualcomm.com>
+2.34.1
 
