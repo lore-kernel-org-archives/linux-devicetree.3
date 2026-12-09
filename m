@@ -1,63 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796853623;
-	b=0y5+2jJrNI+UhUu39uGElBqoVyCZ7Aishjw67ZYNmLGRaGBNVI831AgaAv4ijk1jY6gM
-	 +6giof6/8p0Qg29amzsA0aNJhMLO0j0jqgoes1N8SjBrkH756BpVlSm4w2Sr13NrwJ0f5
-	 Dewh3HMuVjSK5uxVRNpK6WZ91I8MEV7rTcL9JvDqnIlwXwZuoOirdGWfYAMPjEOFc3Gns
-	 7FsX06pbW1gZKcUYbN5xGYL5zEgZ8byBj0rYVR3zFmmuRrEU68oqxzazNcdkWduaaaszz
-	 oHkth5tn1AamNzN6Gx84HLhYqLaSD/MWMoi5Gjf2zMV9+dkFcn/ldgwj1Tq4NnKWaEA==
+	t=1796853629;
+	b=0xLoCcI+pf0ngJ1gq/TnIxQuDysQB+xQ1bvwTiH4zAX9lAJQLNfGMA31do/PC/J7gZHA
+	 ckHTPaxqk7AVKYduv7cEAeCHrdYSs/+BqPXw06fgfD1RXkPOqgXdc4kdTLoQWdl3JC9Du
+	 dSZgwK/al3FhCPHKchMhRS3dc4QMo/qJiI6eMkZ7gWwch2+pEaLXKG8biMFp8Dc/rpI/E
+	 6iW8j1eegzD347nqkmexnaysRJ/I5iAytxd6gd8ouvhS7PtZcG/Y4EXi4vVIFbJ0hcq8s
+	 UEyt5VrkeceDSbeFLg9DtbRqX6MaUo8bKQ/q/Nsd1DnK5tP3svuVudPgEzW1b9TeoNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853623;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=R6Ecd5in8Uz17ODp8D8p4Zi5HNralHR0Gq3q5ays9IE=;
-	b=uiTjQVfKOPrTADdiOllod3sEzjkvEU+W+JeOu8vaxwsR5u/ndLR8j5U1Pp8L1Y25XdjA
-	 VyrwHTYNaLiE5qCnbIjZ3WXktijiPsxcph+o/1zkkaVinUq8fyBXhVZCyDxFH/8Wy3m/J
-	 JrltG2v2+JQ/qnCEEIfdj4VvYHk5Z7rGanS2GiRzVdo7pr+YxE6n7mTEGwH/uWT4L23ec
-	 CvCttZHB+bd2wMmnfBYGsmOE0aX6VykJc/q/4zVPYywnWlbLMyQr4nKU8Eh1TVxFzD5SN
-	 xz/Y1rYobuMwpj77+A2hE/rUGpCH/UnJV+rFWm968n1raKL+yV+Vfnh46Y6vnXJAtiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853629;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ZywLw9tVZ79ONETaFO0FdlhWUxzJVMPcT3cIIAhiFQY=;
+	b=OX6tqg0Gbedw8b49zQD6NUsmB5gcohHc54vC82Hc8BRjE3YiZw+v7ScVtV2wD4TZAFHF
+	 Zqg2I/VsiI/BpNN4M0dZriIhmttre3gHSrMX02DBvfuqXUFvTeJX3iiuTUg1wf1Wrkb/G
+	 Fa2pLMKlvilyBHLgqhCJIXcYzjmqV+U2JK/+qYt5fF0ILdZ9ygMGqUAJjLNmJ5QXt77fW
+	 pVNNEKp17s+CTIxLmBFVdDnnABckZQULF2FACCVZJ7IqeWcYNsC7Td5iE2d9iIbab/l8m
+	 EcmHl7hP6lJiftFho9i6nS/HSXpqkbPk4PORYehgeODB1qo6oASDW9gIRVXBleshNZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=Tr5jqyHD;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="FFdA/WTx";
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47952606A31D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 22:00:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47952606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553CB606A31A
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 22:00:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 553CB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=Tr5jqyHD
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=R6Ecd5in8Uz17ODp8D8p4Zi5HNralHR0Gq3q5ays9IE=; b=Tr5jqyHD/b/AME4mefQg/IBd2Z
-	n9JCzjT5kRm+WC1b8rPgIn9eVhVUHN+BxxnB14k2MVRIKVuDbgcz1VSUt/eO9ehj8bKoL4aBxDb5x
-	fD6+yR9Qckw69yjT417Vj9Pq8Y7zxj+67QNX2iLdmMGYb5PoYH5/KAFsDxapVcAyKCqGqHjlNzVSd
-	V9NNbBQ5JJ0AJ04z8fkj5hvIaKTqXJyQ+fL8paRv7Xd5/+g4qHV3usbR/OKPLcee85nrN1oBrbNwB
-	VIBXJoom6f53J8dhBEirxEuXwzsuZSnHveqeI+4k54VGidJGCvGIRgbcpVXef1C7C95RTHglvcTgV
-	7y9dGOwQ==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Joachim Eastwood <joachim.eastwood@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>,
- Viktor Oreshkin <imselfish@stek29.rocks>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-Subject:
- Re: [PATCH v3 1/2] arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58
-Date: Wed, 09 Dec 2026 23:00:06 +0100
-Message-ID: <STw72oZyRtis147ZnRKqKQ@sntech.de>
-In-Reply-To:
- <CAPSPb=uX8A0Q2WwXYSqxU=oEnBEDc04FWz5KzqdjnGJpO6bPqQ@mail.gmail.com>
-References:
- <20261207-dw-hdmi-qp-bridge_attach-v3-0-088dda295def@gmail.com>
- <pog4hyl6QQitKUftOCKfUw@sntech.de>
- <CAPSPb=uX8A0Q2WwXYSqxU=oEnBEDc04FWz5KzqdjnGJpO6bPqQ@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=FFdA/WTx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=ZywL
+	w9tVZ79ONETaFO0FdlhWUxzJVMPcT3cIIAhiFQY=; b=FFdA/WTxxWUAwYp5BAia
+	13ZWZ45ZJ4w4Vu9IqQh2OwLTlxtvQ/Myu17rDKDw7Srx8fCBBVYqsovP3fdlBUtl
+	C2UYf+9XmZmiSpTmVySuiAqjrVsAyf89vdPwLFR6R8Kaz77WGoTWQX8wSiXvkAIe
+	CfabnIh1lv5rTaHhc8YO3SfpOYvRmYEfCqXWNp5dl0tbJ9Aw6cOkDLO/y8U38OXl
+	47Qa3iQvOL5/MzBEAzX1xqg4NtNAvpjnzwSK7OYIwNCEdeFUYIlM6detDQhX63un
+	3/d5dW/XzHybjMKmkRtEYYlStHHybEwCHXS9KLx/povvneGGyL3EkUrL8jJ9jdPN
+	TA==
+Received: (qmail 452510 invoked from network); 9 Dec 2026 23:00:22 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 9 Dec 2026 23:00:22 +0100
+X-UD-Smtp-Session: l3s3148p1@vKfllTpimN0ujnuP
+Date: Wed, 9 Dec 2026 23:00:19 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Rob Herring <robh@kernel.org>
+Cc: Arun Iyengar <aiyengar1990@gmail.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	=?utf-8?B?QmrDtnJuIEFyZMO2?= <bjorn.ardo@axis.com>,
+	linux-i2c@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: i2c: Add the slave EEPROM backend
+Message-ID: <axnPbupnqBZCJ5eR@shikoro>
+References: <20261120-i2c-slave-eeprom-of-match-v2-0-0444790a0b76@gmail.com>
+ <20261120-i2c-slave-eeprom-of-match-v2-1-0444790a0b76@gmail.com>
+ <20261201203808.GA3762312-robh@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,85 +71,130 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="7QQ5yOXoNpRi5Hxd"
+Content-Disposition: inline
+In-Reply-To: <20261201203808.GA3762312-robh@kernel.org>
+
+--7QQ5yOXoNpRi5Hxd
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
 
-Am Mittwoch, 9. Dezember 2026, 18:16:57 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Joachim Eastwood:
-> Hi Heiko,
+Hi Rob, Arun,
+
+On Tue, Dec 01, 2026 at 02:38:08PM -0600, Rob Herring wrote:
+> On Fri, Nov 20, 2026 at 04:32:17AM +0000, Arun Iyengar wrote:
+> > A node with one of the i2c-slave-eeprom names as compatible and
+> > I2C_OWN_SLAVE_ADDRESS in reg already binds to the backend, because the
+> > I2C core names the client after the compatible and matches the I2C id.
+> > The driver also reads firmware-name. None of this is documented.
+> >=20
+> > Document the names without a vendor prefix, as the driver and
+> > Documentation/i2c spell them (ipmb-dev and mctp-i2c-controller are
+> > unprefixed too).
+
+Just some context: so far, we have been not sure if setting up an I2C
+target interface is 'configuration' or 'hw description'.  But while
+reviewing this patchset, I found that we have been overrun by reality
+and upstream DTS files contain a lot of target interfaces meanwhile. So,
+maybe it is time to just document it.
+
+> > Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> > ---
+> >  .../devicetree/bindings/i2c/slave-eeprom.yaml      | 59 ++++++++++++++=
+++++++++
+> >  1 file changed, 59 insertions(+)
+> >=20
+> > diff --git a/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml b/=
+Documentation/devicetree/bindings/i2c/slave-eeprom.yaml
+> > new file mode 100644
+> > index 000000000000..b7a6e6653a64
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml
+> > @@ -0,0 +1,59 @@
+> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > +%YAML 1.2
+> > +---
+> > +$id: http://devicetree.org/schemas/i2c/slave-eeprom.yaml#
+> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > +
+> > +title: I2C target EEPROM backend
+> > +
+> > +maintainers:
+> > +  - Arun Iyengar <aiyengar1990@gmail.com>
+> > +
+> > +description:
+> > +  The I2C controller answers on its own address as a target and behaves
+> > +  like a 24Cxx EEPROM towards the other controllers on the bus. The
+> > +  compatible selects the EEPROM type that is simulated. The "ro" varia=
+nts
+> > +  ignore writes from the bus.
+> > +
+> > +properties:
+> > +  compatible:
+> > +    enum:
+> > +      - slave-24c02
+> > +      - slave-24c02ro
+> > +      - slave-24c32
+> > +      - slave-24c32ro
+> > +      - slave-24c64
+> > +      - slave-24c64ro
+> > +      - slave-24c512
+> > +      - slave-24c512ro
 >=20
-> On Wed, 9 Dec 2026 at 15:36, Heiko St=C3=BCbner <heiko@sntech.de> wrote:
-> >
-> > Am Montag, 7. Dezember 2026, 22:57:15 Mitteleurop=C3=A4ische Normalzeit=
- schrieb Joachim Eastwood via B4 Relay:
-> > > From: Joachim Eastwood <joachim.eastwood@gmail.com>
-> > >
-> > > Fix HDMI EDID reading by enabling pull-ups on DDC SCL and SDA pins. W=
-ith
-> > > pull-ups enabled reading EDID works fine on two tested TVs. Exactly w=
-hy
-> > > this is necessary for this board is not known. But there must be some
-> > > kinda design flaw.
-> > >
-> > > Fixes: b53864811b35 ("arm64: dts: rockchip: Add H96 Max V58 TV Box ba=
-sed on RK3588 SoC")
-> > > Suggested-by: Viktor Oreshkin <imselfish@stek29.rocks>
-> > > Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
-> > > ---
-> > >  arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts | 8 ++++++++
-> > >  1 file changed, 8 insertions(+)
-> > >
-> > > diff --git a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts b/ar=
-ch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-> > > index e869f7ecf93ce..8833d04480da5 100644
-> > > --- a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-> > > +++ b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-> > > @@ -348,6 +348,14 @@ hdmi {
-> > >               hdmi0_tx_on_h: hdmi0-tx-on-h {
-> > >                       rockchip,pins =3D <4 RK_PB1 RK_FUNC_GPIO &pcfg_=
-pull_none>;
-> > >               };
-> > > +
-> > > +             hdmim0_tx0_scl: hdmim0-tx0-scl {
-> > > +                     rockchip,pins =3D <4 RK_PB7 5 &pcfg_pull_up_drv=
-_level_5>;
-> > > +             };
-> > > +
-> > > +             hdmim0_tx0_sda: hdmim0-tx0-sda {
-> > > +                     rockchip,pins =3D <4 RK_PC0 5 &pcfg_pull_up_drv=
-_level_1>;
-> > > +             };
-> >
-> > hmm, not sure if that won't cause problems down the road. With this cha=
-nge,
-> > the board has two definitions here and in rk3588-base-pinctrl.dtsi .
-> >
-> > And if for whatever reason the node-name in the pinctrl.dtsi changes, a=
-ll
-> > hell breaks looks ;-) .
-> >
-> > So I'd think the pinctrl override should do it via
-> >
-> > &hdmim0_tx0_scl {
-> >         rockchip,pins =3D <4 RK_PB7 5 &pcfg_pull_up_drv_level_5>;
-> > };
-> >
-> > &hdmim0_tx0_sda {
-> >         rockchip,pins =3D <4 RK_PC0 5 &pcfg_pull_up_drv_level_1>;
-> > };
-> >
-> > to prevent any such conflicts.
+> Please avoid further uses of 'slave'.
+
+Yes, "target" is the apropriate name.
+
+> For the actual devices, we have 'read-only' property IIRC. Perhaps a=20
+> separate property is better here.
+
+Yes, we should use "read-only" in DT.
+
+> > +
+> > +  reg:
+> > +    maxItems: 1
+> > +    description:
+> > +      Own address of the controller on the bus. The I2C_OWN_SLAVE_ADDR=
+ESS
+> > +      flag must be set.
 >=20
-> I agree. Sashiko complained about this is well.
-> Will change it as above and add a small comment on these overrides.
->=20
-> Sashiko also complained about input-schmitt-enable being removed.
-> Currently there is not "pcfg_pull_up_drv_level_x_smt" define, so I
-> guess that needs to be added as well.
+> The flag can be expressed with constraints on entry.
 
-yep, I guess :-)
+Yes.
+
+> > +            reg =3D <(0x64 | I2C_OWN_SLAVE_ADDRESS)>;
+
+Rob, to support inclusive language, shall I add
+
+#define I2C_OWN_TARGET_ADDRESS I2C_OWN_SLAVE_ADDRESS
+
+in the header and update the upstream DTs? What do you think?
+
+Happy hacking, everyone,
+
+   Wolfram
 
 
-Heiko
+--7QQ5yOXoNpRi5Hxd
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
 
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsZz24ACgkQFA3kzBSg
+Kbb1fA//SSTVmX5e5rLcYhJROMOEs4NJsXGNp2GO1I2GqGNn/r85jtC0MSuT6M0u
+6LdoMpVGMITiKrpZ2QYh9h9s4NQmAB8k8JYy4GbZ0VrSGaBh/DZ447MKjvM7m2l/
+96QpXJ9oEH6oeSkquKYOEhFO6pvErhfpU/Men4dCB0aWAp6Dlbr9U6z6Wo3Sw9G0
+8YvFckE4F+hTTIkK6RO2wNoSmkM0Vruy/ylLtTy3zH+jQrVg6zzQPvs3cowNcEQP
+MX709/TJTq/ftE7Vr1xV58aJs/7IuPgdbjEtPBWBtSA5GtZrjzLjNv7QLdCjk6eR
+YqML4vtqYiPdmpRgbTrGW/B1IugEpNjaCRMcOy/249l4EgBHaXMluXf6IOM5ta3N
+2IfTU8A0XXfI2XKRvyh6Clpzy1YmsLfWQOLB/ASJROFo+DwtAgi5/codPKKleg1L
+ekMPuODnmMNr/hXW+J8LaR3L6quj0GszpTggI7f3uHaY84n3OV2Wtbk19QKLr+M4
+1RKpUQK+eKuQ5smomoqVBApLrVi/b1LHs2iqV5hvzAZJhjVvzY+2vYB7XYbCjf3v
+sll6T/5TgQRavJMeABwPH5ZWBICljgggfu90jhZrhS/km+Z3yUlvRIodJaE7JGQN
+3GHr52NV+MqvZrIkXw2dx03lgqcKxnfGso4sh693QoOcpdwef7M=
+=7JlC
+-----END PGP SIGNATURE-----
+
+--7QQ5yOXoNpRi5Hxd--
