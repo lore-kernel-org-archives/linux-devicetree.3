@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809343;
-	b=LZJwk3ulRIu++CL4fWZPx8PdoNJfVoLGE5GSEWV+jZ/zvivFBkkKN6ptZhcJPgA3Er1u
-	 qBx8rlRJrGUhRcry27SD6ce8EiWFC/ZizAI+ztm5LyebmR4pBCfjrWF7JTVb8OW1Hj30I
-	 NGX4FbRPw+87kGW3QEphITsCIaThrlrYJcOsuW5jxqMkJHSFFcPk8yfbEqpPjvmrI+95G
-	 +xVW5HuPK3qKMR6c+35A39NMel7w283ObBOD88+BK40VZRSyHoRIu3BZKd5jJKyYAZf84
-	 TWhVSZUQXaG6OCOTau9llMHyMM8G9Dpk/r+C0pyu/hCjVcI95WOYkHlH7CuyrzfvACA==
+	t=1796809380;
+	b=BfzxnJDpT7yUdICBuCsalERbUVm+bR0HZ4rMmNO93ZrXR9yMz5QcCSkuQTnFiDmliMw5
+	 iWkV8kv0yjp6t4TkeVoyOSaQQ1KIZdTOtRcropgpVW+z+uh8o2R+w4Ce5+arZly2I9ubh
+	 y5xy5hSYn9bjoPaCZ1L9SBxdDak9d4Hg08lx9KD6EAqrs8iuMStQXsCwpn9X7d8xC2ZW0
+	 Uf1SPOmVqhj+E4JS4srDGljaLV4VD5/S780gZWFlo5y2TeEa2AMOSX7q841mXQ/TqDrp+
+	 Ay0OnYWR+ht6wHlJTKM/HPpupVx1qLM/pf7Ed0D1QPdU65nHrME58wlbPCFo9J1SRBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809343;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809380;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qvif8KTRli6OCHM9Bkk81yz1aNTAiEo0ZTMWMwAqhY4=;
-	b=FMkMVRK2sMDBwhbxaEmck6LxNoZjDvq0nnJLISOZ9W3rTsnqhVA+qr5RtG0CkBX0/5MA
-	 tLVcsqPn70wGT8DCQ+4NoZQWbTyZRMuYezC4UFb+tBnY4KRrvkSrLDQX43/Ik88FR592h
-	 bQwhAyODxiChgYmcloesjBguZ66q5g5tHjzjsvHtVD4hu3cOj4mixm4HTTVGbPCBAp2Co
-	 0ac41J+4+nLvKDEFAxMtSPqcKcd1LuA29MYoMKMAw9uoA4Uba+z1+Aat5OBsfaEIG6fbA
-	 6/+NaaaTm8YsgV1mSyeT8nJ8UINysbL8U6sP9XY1QCPJ8DqZxIARNxCFQSiK7f2jU4g==
+	bh=Zin1Sh/PzVgQotdDqg01I2VlnhL2q00S7A283A/XcDs=;
+	b=5P1+PcoonFwzYtCWLC5wZLakz/rVUYKrGwIv1z6gOhmO4CAJ1byJklnmNkayoaza7i+9
+	 tAfwSWb/pl/8TA4Eu1k+J8lsHfWWPFDaU2f9nqa3wyfhM2pq6NDGGSzdcDguYSvmE08gF
+	 XuY2Va+yQMbej/qvX1lrsdQNPW+5M4PULMb5YvmbRT6B5dTOxcZtxt8QV+JU0huvOiOaN
+	 I0LuHparIhZgoacEyePPcFdePP5KWe916p6Mu+P+NGOJxvSjyoitGjWQk8V3S1MebFyLD
+	 M5zpCJ2qgaFqWIZANFNswVQbLqLIlg+Vd0y2wJdixWVB4rbTsjZCuRe+ZppB6z+6VEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRxQtia8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MKFmuj45;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4C77606A31D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 09:42:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A376F606A32D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 09:43:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRxQtia8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34FE71F0092B;
-	Wed,  9 Dec 2026 09:42:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MKFmuj45
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05B921F00936;
+	Wed,  9 Dec 2026 09:42:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796809343;
-	bh=qvif8KTRli6OCHM9Bkk81yz1aNTAiEo0ZTMWMwAqhY4=;
+	s=k20260515; t=1796809380;
+	bh=Zin1Sh/PzVgQotdDqg01I2VlnhL2q00S7A283A/XcDs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BRxQtia8U8OuRX1oTFRult24ND6MBB6g8vIPbPOIM1ALMjYaWxjg2iX+4OufsF/U7
-	 QWm7LMKAPisRRvl0BJi8RjsMNlBkm4h3uf8lYYwpCRroSGO8ALI+KDT9S2jQfNdmxE
-	 Hnvh2M85tAwTVshkZn/G2YrcvXZkoYxo7A3V6wxbQAD/Hq+SCpcd758HnZz4CCMeUJ
-	 d9g9HRIVu04BLmdDoqL3B/dqEWSryPMaNKW7NnZ7AgRRkO5DRFSdDTOzNfxxvcrX8f
-	 9/TskULYT0yHUV0L32+mnlzVwIKSVqs7BasQnTZRuB6sE/hOdLuD+F/gtIlduoCOA6
-	 MV6+4N6fkeCSQ==
-Message-ID: <sashiko-outbox-258424@kernel.org>
+	b=MKFmuj459x2M/ocY469VZd7sNMWNRq9rWo0lOfg3dtDDpy/tyjyA9sM5dTRUHdR5E
+	 b0qak4ZYQvMow8KWk8YRV+KCVZm1GbgVhFavbgkLn/cWHAERF0JNK1UjHUQDLhUN2g
+	 k1+rUw3MI80/4THzZvD7SkRgXCfp0b3oQAXwqTx8hi9kKy36SZbYkCLlgUh6KZRAal
+	 JGGTtjYL/yDfdX+V7luCkw0KuUAKqhQnuykbl2umtXEE/aBq9QpOsdsFXs6iJGce0Y
+	 c8CeCSoRFAWx/x2tQxzdQJTLnbssoml2Ks7+sH2JWAvIeXiaxBH0bxWh6KdHvSZAwU
+	 az5GAxhy+fp/Q==
+Message-ID: <sashiko-outbox-258426@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/6] dt-bindings: thermal: thermal-zones: add
- hardware-binning trip properties
+Subject: Re: [PATCH v4 5/6] arm64: dts: qcom: kodiak: use thermal hw-bin
+ trips
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Gaurav Kohli" <gaurav.kohli@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-thermal_bin-v4-1-5edbbcddbca1@oss.qualcomm.com>
+In-Reply-To: <20261209-thermal_bin-v4-5-5edbbcddbca1@oss.qualcomm.com>
 References: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
- <20261209-thermal_bin-v4-1-5edbbcddbca1@oss.qualcomm.com>
+ <20261209-thermal_bin-v4-5-5edbbcddbca1@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,61 +61,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 09:42:22 +0000
+Date: Wed, 09 Dec 2026 09:42:59 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] dt-bindings: thermal: oneOf on temperature breaks DT ABI
-  compatibility
+- [High] arm64: dts: qcom: kodiak: removing temperature property breaks
+  DT ABI
 --
 
-commit fe6fb4237ecd855cb30d3219e3115e0045ecc413
+commit e9d2579fc4ea2d87d6e07c3d1c266cc8f704c884
 Author: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
 
-dt-bindings: thermal: thermal-zones: add hardware-binning trip properties
+arm64: dts: qcom: kodiak: use thermal hw-bin trips
 
-This commit adds the temperature-bin-millicelsius and thermal-hw-bin
-properties to thermal trip nodes to support per-SKU trip temperatures
-selected by hardware revision bitmasks.
+This commit adds jtag-id and feat-id nvmem cells to the kodiak qfprom and
+tsens nodes and converts the CPU and GPU passive mitigation trips from a
+fixed 95C temperature to per-bin values.
 
-> diff --git a/Documentation/devicetree/bindings/thermal/thermal-zones.yaml=
- b/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
-> index 72e419124f982..f98e40a19c564 100644
-> --- a/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
-> +++ b/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
+> diff --git a/arch/arm64/boot/dts/qcom/kodiak.dtsi b/arch/arm64/boot/dts/q=
+com/kodiak.dtsi
+> index 7a2ca56981407..678906df2b847 100644
+> --- a/arch/arm64/boot/dts/qcom/kodiak.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/kodiak.dtsi
 
 [ ... ]
 
-> @@ -179,8 +233,14 @@ patternProperties:
->                  The active trip type can be used to control other HW to
->                  help in cooling e.g. fans can be sped up or slowed down
+> @@ -7169,7 +7185,8 @@ cpu0_alert0: trip-point0 {
+>  				};
 > =20
-> +          oneOf:
-> +            - required:
-> +                - temperature
-> +            - required:
-> +                - temperature-bin-millicelsius
-> +          dependentRequired:
-> +            temperature-bin-millicelsius: [thermal-hw-bin]
->            required:
-> -            - temperature
->              - hysteresis
->              - type
+>  				cpu0_alert1: trip-point1 {
+> -					temperature =3D <95000>;
+> +					temperature-bin-millicelsius =3D <95000>, <105000>;
+> +					thermal-hw-bin =3D <0x1>, <0x2>;
+>  					hysteresis =3D <2000>;
+>  					type =3D "passive";
+>  				};
 
-[Severity: Medium]
-Does making temperature and temperature-bin-millicelsius mutually exclusive
-via oneOf break DT ABI backwards compatibility?
+[Severity: High]
+Does removing the temperature property from cpu0_alert1 (and the other 13
+CPU and GPU trip nodes) break DT backwards compatibility with older kernels?
 
-Any DTB using temperature-bin-millicelsius must omit the previously required
-temperature property to pass validation.  On older kernels,
-thermal_of_populate_trip() fails when temperature is absent, causing
-thermal_of_zone_register() to abort registration of the entire thermal zone.
+In kernels before this series, thermal_of_populate_trip() requires a scalar
+temperature property and returns -EINVAL when it is missing.  That causes
+thermal_of_trips_init() and thermal_of_zone_register() to fail for the whole
+zone.
 
-Forbidding temperature alongside temperature-bin-millicelsius also leaves no
-fallback when no thermal-hw-bin sub-group matches.  Allowing temperature as
-a fallback (via anyOf or keeping it required, like opp-microvolt in
-opp-v2-base.yaml) would preserve compatibility with existing consumers.
+Because tsens_register() ignores per-zone registration errors, booting this
+DTB on an older kernel silently drops all 12 CPU thermal zones and both GPU
+thermal zones, losing both passive throttling and the 110C thermal shutdown
+trips.
+
+Keeping temperature =3D <95000> as a fallback and letting newer kernels pre=
+fer
+temperature-bin-millicelsius would keep existing kernels working.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-thermal_bi=
-n-v4-0-5edbbcddbca1@oss.qualcomm.com?part=3D1
+n-v4-0-5edbbcddbca1@oss.qualcomm.com?part=3D5
