@@ -1,56 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.37.160.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796823204;
-	b=yxvMaN+sjogEFXP7FWOz8pad3cEGosLKjvfSckkT/crxFGUjLcd5dFRpRADNsd7fMt5f
-	 WWoQzuQDyQJb9HvVuGjnNgzoGtJ7hw2h3jQDvEQItvPmlB2s81wbC6BzoOz2f0YtedZew
-	 DWON9TEVd2RvEOO9MIu8Fp4rESjXeCeNh4laKfCeBDR2Qtha1XJjpcFmX9BPoZ86qXEYm
-	 6ve0mkICUH6l4j42qCF4F8gB3DmeMgVJLQJCBpEJC3htVxJjtX/JqvQnUyZEM4W8AfPXM
-	 WHlX9wj7Ct5lRxzm7k32pkJjuWGoMAiXm6Mjp5pRJ67nNuH9MQRNwvI5sjfVLCPl+XA==
+	t=1796823289;
+	b=J/pPizVvHFx5LMDqkGi4qXVZahIEU3GBbJtmsNvOB3VkWKmxcZPwCQqbjLz4RKVlQn7H
+	 ozhBcgM0amA1taiZMCi8wokGFkiOkaV4M48JnQ6EdlccMqzDmQyVMc6eqkYJqQzqM5Vcb
+	 CWab9SYewQ4R49QYgfRCnpaFFtmOtUnNX8Hi9xS4OzgIbub/N9HMROwAWuvH/mCzQitLC
+	 ilvSBn0DuiqbpTBKYudedtRS0vIlBOKVo9z+4UlL/nppG/MfrP6TqSiexwQARWcq42uW7
+	 TfrhNDyFxybXVaCZmdaTpPYp791lALsw5xEThBpBJCC6up9PpMb1tR3aGSKrjWDZqyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796823204;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XQUUfYowhPcvoqkwJuGYFI6OJNz0FcFKhYLx6LLuT8w=;
-	b=DOwh8E2yJq0MZxOeSjfSef+QMr2u266KjpkQBWwCbEHq6Lhi63Y6br3PaFuWFf2FpLwF
-	 Z4lXGukIMDx5Y+gif8pLJGk3OKvQhGLALHEf7G/CPpvuOVU+7Slf2R2DshzixV3/SzUx2
-	 0Ms7iq2aIXP3Ss/WrM6y5APWnDPno0AgC1DMSKL7Pw2B1ytJqAkK451MHW36qDfa3a5uD
-	 +Omk8WOZiMEQqCpI3t8jsjUFHsBGIdDcDYWtOHnZOBLTwIFcZgNKm3rfWPMv7FelOz3zn
-	 sEE/LWjh9+ghV5SUwJVtsRHFexHVNCW4KLFNZpWWsMR4VA2joH9QjThte4GineOG/hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823289;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 Sender;
+	bh=eJvZYYvh0T0J5a+Mb6YqR1i10CbO0AId+DQ+kPYyrps=;
+	b=0Jr1ru9C2ri4p81ve3xPpajsHKfAqGjt2kTxmPpxdv/3fMPDaBPGE0Om/4V73Ye7890o
+	 GomfcP/1Iub0IQvsAev80XOIRss81tT9YGo5Cs9BsI1BNxnle+Vb7b3NV/vLA0CdlEmJN
+	 oRtfMivegqI3gX2svO9c+iAlovTz831v5jNUMjZWHTAelMqg0AggZ/OwsgZZ30MpCW5P6
+	 V5D1IJleF07Uh90aGfSlXd88B03TILj/+gDwPdHxTU5nObn6QTkjIhBD+XlWFwvOehgU8
+	 TkmAHi0YvLr5RsGrXcQnW5y1DNi62EZkgyZjnmy4OfBEf3wo/qxKSQkey8TiIeFTBpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGbUIfzG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=codethink.co.uk;
+	spf=pass smtp.mailfrom=codethink.co.uk;
+	dkim=pass header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b=wwbOGsOa;
+	arc=none smtp.remote-ip=46.37.160.117
+Received: from imap6.mcr3.codethink.co.uk (imap6.mcr3.codethink.co.uk [46.37.160.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D34606A682;
-	Wed,  9 Dec 2026 13:33:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94294606A33B;
+	Wed,  9 Dec 2026 13:34:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94294606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=codethink.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codethink.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGbUIfzG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B2E21F00936;
-	Wed,  9 Dec 2026 13:33:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796823203;
-	bh=XQUUfYowhPcvoqkwJuGYFI6OJNz0FcFKhYLx6LLuT8w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MGbUIfzGOixEyjXa+p/Vx3SEU5Qk4lJCbFEOvKCaBrqY7FGTWh1J9NgC63vX3kJmJ
-	 Gi8jZEBqVpThl+6rXAgtdRMYoOLKUVLFx8c5NEXudDWtY8JIFrSZRUios7hIDx2J4P
-	 GPCTjI3j2D98vtupi5YV1hSC5nDFd54V2FwjvrGtQY/yzyJ/0+7Ig7nDPojArJss/E
-	 ZxZpGHbfZ90j8kEfGu5QWbF3OyUMgAqs9KyYyWjptPf4ZuemNdhYM2LWBmOxuZhH8K
-	 Jy0JYnYpXN90QqlfaJ7Nfj4uBV/9rwjti/N3ounVIy+/jDxIdqEm658It7Fs5r68qz
-	 /Uu31FgJdUiJA==
-Message-ID: <sashiko-outbox-258812@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 3/4] clk: toshiba: introduce a TC9564 clock driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alex Elder" <elder@riscstar.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209132001.1163105-4-elder@riscstar.com>
-References: <20261209132001.1163105-1-elder@riscstar.com>
- <20261209132001.1163105-4-elder@riscstar.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b=wwbOGsOa
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=codethink.co.uk; s=imap6-20260915; h=Sender:Content-Transfer-Encoding:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
+	Reply-To; bh=eJvZYYvh0T0J5a+Mb6YqR1i10CbO0AId+DQ+kPYyrps=; b=wwbOGsOapdIB5RDt
+	qiEQKk2Xmn5GohilSX2K/xb1XYEqqzbwYHMqhTWUfBq8OiRzypbwIB1Awlt8TrS3VR7VFKR9VNMj6
+	xFq4sAfv99af2eHOLTjJWTYIgoXRPfl2PxILNaMVSAV3d1LKvezzNGc0LeubPm2S/QpZCor26XQQ/
+	c752BG89GmH+kAVF0GfAc3DOQVdi8gBr97LwAC180sX2gM++SakpkLT/nkN1a5QpCSjWCrrJIzyTQ
+	enek2S1SvSQcBkTrp9y1sYo5/D5AGZnLk6OIqVlf69a4buDdEGdi/8LZEMKlBrcUUJ3K8WjZaSmOv
+	YvL+8VeHeZggbT3Rvw==;
+Received: from [63.135.74.212] (helo=[192.168.1.241])
+	by imap6.mcr3.codethink.co.uk with esmtpsa  (Exim 4.94.2 #2 (Debian))
+	id 1xbHoR-006ERo-30; Wed, 09 Dec 2026 13:34:27 +0000
+Message-ID: <06b9c2c4-1a8c-4660-adb8-7598106cd399@codethink.co.uk>
+Date: Wed, 9 Dec 2026 13:34:24 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,114 +57,66 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 13:33:23 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/8] riscv: add OpenHW Group CVA6 APU on Digilent
+ Genesys 2
+To: Conor Dooley <conor@kernel.org>, marouene.boubakri@oss.nxp.com
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Anup Patel <anup@brainfault.org>,
+ Samuel Holland <samuel.holland@sifive.com>, Radu Rendec <radu@rendec.net>,
+ devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261126164632.978624-1-marouene.boubakri@oss.nxp.com>
+ <20261127-portal-sulfur-cf29c003666a@spud>
+Content-Language: en-GB
+From: Ben Dooks <ben.dooks@codethink.co.uk>
+Organization: Codethink Limited.
+In-Reply-To: <20261127-portal-sulfur-cf29c003666a@spud>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Sender: ben.dooks@codethink.co.uk
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] clk: tc9564: uninitialized adev and UAF in
-  tc9564_reset_auxdev_create()
-- [Medium] clk: tc9564: leak of parent clk reference in pll_register()
---
+On 27/11/2026 18:36, Conor Dooley wrote:
+> On Thu, Nov 26, 2026 at 05:46:24PM +0100, marouene.boubakri@oss.nxp.com wrote:
+>> From: Marouene Boubakri <marouene.boubakri@oss.nxp.com>
+>>
+>> This series adds support for the OpenHW Group CVA6 APU, the FPGA SoC
+>> built around the CVA6 core (https://github.com/openhwgroup/cva6,
+>> corev_apu/fpga, release v5.3.0), running on the Digilent Genesys 2.
+>>
+>> Both configurations of the core built for this board are covered: the
+>> 64-bit cv64a6 (rv64imafdc plus B, Zcb, Zicond and Zkn, Sv39, 1 GiB) and
+>> the 32-bit cv32a6 (rv32ima, Sv32, 128 MiB). The SoC description is
+>> shared in a dtsi and the two board .dts files only carry the core
+>> specific properties and the memory size.
+>>
+>> The peripherals use existing bindings: 8250 UART, Xilinx SPI with an
+>> mmc-spi-slot, Xilinx GPIO with gpio-leds, SiFive compatible CLINT and
+>> PLIC. Patches 1 to 5 add the vendor prefix and the compatible strings
+>> these bindings need, patch 6 the ARCH_OPENHWGROUP Kconfig option,
+>> patch 7 the device trees and the MAINTAINERS entry, patch 8 enables the
+>> platform in the defconfig.
+>>
+>> The lowRISC Ethernet controller and the PULP timer of the platform have
+>> no upstream bindings yet and are left out of the device trees.
+>>
+>> The bindings and the device trees have been validated with
+>> dt_binding_check and dtbs_check. The v1 device trees were booted with
+>> the cv64a6 configuration on the Genesys 2 from U-Boot 2026.10; the v2
+>> changes and the cv32a6 configuration are build tested.
+> 
+> I've applied this stuff, should appear in linux-next soonTM. No b4-ty
+> email, I cocked it up messing about with the new (to me) --resolve
+> option..
 
-commit ec2143b74bdc0d4a9cbc79447e7978bcf2432968
-Author: Alex Elder <elder@kernel.org>
+I'm considering going and seeing if I can sort out updating my qemu
+work on this and maybe getting that merged if not already sorted?
 
-clk: toshiba: introduce a TC9564 clock driver
+-- 
+Ben Dooks				http://www.codethink.co.uk/
+Senior Engineer				Codethink - Providing Genius
 
-This commit adds a platform driver for the Toshiba TC9564 clock controller,
-registering its PLL, fixed-rate clocks, and gate clocks, and creating an
-auxiliary device for the embedded reset controller.
-
-> diff --git a/drivers/clk/clk-tc9564.c b/drivers/clk/clk-tc9564.c
-> new file mode 100644
-> index 0000000000000..b9c0bcb0d92ef
-> --- /dev/null
-> +++ b/drivers/clk/clk-tc9564.c
-> @@ -0,0 +1,341 @@
-
-[ ... ]
-
-> +/* Initialize the PLL (parent is the input oscillator) */
-> +static struct clk_hw *pll_register(struct device *dev)
-> +{
-> +	const char *name __free(kfree) =3D clock_name_alloc(dev, "pll");
-> +	struct clk *parent;
-> +
-> +	if (!name)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	/*
-> +	 * Since we're looking up by devicetree index, we can't be sure the
-> +	 * parent clock is registered yet (it might be an orphan).  If we
-> +	 * look up the parent clock first we can proceed safely (we'll get
-> +	 * -EPROBE_DEFER if it's not ready).
-> +	 */
-> +	parent =3D of_clk_get(dev_of_node(dev), 0);
-> +	if (IS_ERR(parent))
-> +		return ERR_CAST(parent);
-> +
-> +	/* We assume the oscillator runs at 25 MHz, so make sure that's true */
-> +	if (clk_get_rate(parent) !=3D 25000000)
-> +		return ERR_PTR(-EINVAL);
-> +	clk_put(parent);
-
-[Severity: Medium]
-Does this error path leak the parent clock reference from of_clk_get()?
-When the oscillator rate is not 25 MHz, the early return skips
-clk_put(parent), leaking the struct clk and its parent clock provider
-reference.
-
-[ ... ]
-
-> +static void reset_adev_id_free(void *data)
-> +{
-> +	struct auxiliary_device *adev =3D data;
-> +
-> +	ida_free(&reset_ids, adev->id);
-> +}
-> +
-> +/* Create the TC9564 reset auxiliary device; called by probe */
-> +static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *=
-regs)
-> +{
-> +	struct tc9564_aux_data *aux_data;
-> +	struct auxiliary_device *adev;
-> +	int ret;
-> +	int id;
-> +
-> +	aux_data =3D devm_kzalloc_obj(dev, *aux_data);
-> +	if (!aux_data)
-> +		return -ENOMEM;
-> +	aux_data->regs =3D regs;
-> +
-> +	id =3D ida_alloc(&reset_ids, GFP_KERNEL);
-> +	if (id < 0)
-> +		return dev_err_probe(dev, id, "failed to get reset id\n");
-> +
-> +	ret =3D devm_add_action_or_reset(dev, reset_adev_id_free, adev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	adev =3D __devm_auxiliary_device_create(dev, TC9564_CLK_MODNAME,
-> +					      TC9564_RESET_DEV_NAME,
-> +					      aux_data, id);
-> +
-> +	return adev ? 0 : -ENOMEM;
-> +}
-
-[Severity: High]
-Does devm_add_action_or_reset() pass an uninitialized adev pointer here?
-adev is not assigned until __devm_auxiliary_device_create() is called
-afterward, so reset_adev_id_free() will dereference an uninitialized
-pointer on probe unwind or driver removal and crash the kernel.
-
-Even if adev were initialized, __devm_auxiliary_device_create() registers
-auxiliary_device_destroy() after reset_adev_id_free().  Because devres
-runs actions in reverse order, auxiliary_device_destroy() frees auxdev
-before reset_adev_id_free() reads adev->id, causing a use-after-free.
-Passing the allocated id directly (for example via aux_data or
-(void *)(unsigned long)id) avoids both issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209132001.1163=
-105-1-elder@riscstar.com?part=3D3
+https://www.codethink.co.uk/privacy.html
