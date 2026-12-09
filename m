@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832863;
-	b=IQQHO5Sn59vEfKVHTSoxJPCVqAZKsel/0zehJ39dW8SuOLDG6PLxytNrYpccMMTYKBNv
-	 FmoeRSMYF3i7yU0Yq7xKmi4aZK2TKlOEGWfnBMcuCMLTdm7kjlZCDsvhVsDkHyMOqM8mZ
-	 TVg4IGDpDa+I5L0yz15OLD1Psga8PacFubWZUOUXGuQFBs/qAyBF1SjOMJOcMyvYVTLGE
-	 +CoJCNl/RbcgrUEhj/Am/nqxbXgZezCldPN7ta488MPggtWTiRg7bKygCgST/mLPc8Bm1
-	 mFqwbhSUpxkNqaLBUzK8r0cTax4COSPBnucfUL9ZecHKfxHPOrh8C9bVeOxXXzeKySw==
+	t=1796832867;
+	b=TsYWdBk2Ae1CShNp0Pj3w18lvsze8LnsI8Y2ypSwesAEub8tIm2k7WqM0O/Cj9Q2qpP5
+	 /N8Gg/hlCVgFdIC33YOmCUQpWBz+rpBsh3oQN/q+lWivTtWPRP/UbwWK55+vKL+tDG3z3
+	 r4WcJ7TSnb4A7hH1BCRrk6PYaM9dIBKrMzj5NH2nJ7CY7rtU2xOK5RQu6WnIZSXQ2ImHi
+	 /7bFdX2hW9bcSh58T8YP5aG4M0nJ29P2iGeTZYzF3GAwLw5jjFQhD4V9rOXu98ufXITYu
+	 +L2+OlaK0YqGz8BYOSPrYb367JsQPzNBkHx+KXv5FvuR5Gp7BnullgVckXVnXQZdKuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832863;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ee/n2VR+Se9E0LEX6zdWW+Oaobc5/1bqcTVAG1HxGmA=;
-	b=1js5q1F84PHZ4t3OJjIh54i20xvTvNcfBPADK39iWWcXXqA5JOSIJQSxTeJpEpmV0YcG
-	 Pji1wRrq6LnSvrkAPLFV6trK9HeSSdxnFWAexefej3E+pHEPABhNxFSQ2pJVHAW7Ptj3D
-	 ukrjWGc7RRZSu2PiOpfOsB422w0LhaWvUfEGOJDPn+cXPczP1PGU3BfrO48AzpIGgRUmM
-	 MNyqxUDb5Cj3QcXey4ZbyYDIOYP7+ixD0Kfd9YdEn8s5A/Fzj+GL/qO/8WMM0EXj+0FAG
-	 B4rOkwH1IgkHyOc4EvYydAr4UOJn4zwvlk1J4ApI9C1ouCwdNKIV7sGvQMKq8a38M7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832867;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=cik8fphiM5dB5uywGL1IHz3TFXyzIS9kcl+fGmxE/C8=;
+	b=yNRRQ5TK3ewiryhEtTysH1tCoFXxHCXL3/TtsTF1QHdtyNkbBJpGS4oXetvP61gkzlUB
+	 pahcsdJpWMaL3HtbHVNT/JcechBq5ZwsMK3nbvKTB1VaUp4GBImNSHMGIKekrjWfFVHY1
+	 yUhFeq/fmzH95AcjSX4BcBUFEdPHjX9YwgGRqo9kYFRca+twU722BOrCKVSoUYZdYpkoS
+	 egzX9ysEpKHCkJvQ/qRH2aHTw5lvJ8ShhNuLac0GBEda4rtzwJIbThGURRkW9ZRmQsinO
+	 nlkJe+Bo5vSeMs86XajmqkcmLSqshssVr+Gbq/yFjLiLg6Epe+z4AewB3hNRzuwXOKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRzQqkUu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KvEy01ao;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD6B606A31D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 16:14:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25186606A330
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 16:14:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25186606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRzQqkUu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21AA61F0092B;
-	Wed,  9 Dec 2026 16:14:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796832863;
-	bh=ee/n2VR+Se9E0LEX6zdWW+Oaobc5/1bqcTVAG1HxGmA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kRzQqkUuOKIWyjP2Rfn6XprHDq3e81/Eovqi1WqH/v/s6ZIRzGarfr77vnJvgsaw3
-	 NJDMw2y3MIu0aqr1Z6YZ+0Lw5V7IZs9ZYqMFiqsbiU4mX3pBjbyWbK9jWk4XOIexIQ
-	 4wEl4/bykmHbSdTnupulMlT8CeyNqAmxdJEQajBz5z9cxhvfWtng1c0a2c/2yEupAE
-	 u8Tg4Wy8V/YjGO8gzmzbxnrgnHVX3jhrdqdfnwMeLmwu9P0flvFQihBIpyVRMhSuxz
-	 1xtxUmLDw40LIMAfD0mhte4GfHfFnug5e69gd8Jiw4UHWuBSEqLE9m3a8S/6aYt2v5
-	 H7RA4razgBp6Q==
-Message-ID: <sashiko-outbox-259156@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next 3/3] net: ethernet: mtk_eth_soc: expose the
- MT7620 CPU GDM1 counters
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gleb Pesin" <dormancygrace@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208-mt7620-ethernet-rfc-20261208-v1-3-44b4251d6e6d@gmail.com>
-References: <20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com>
- <20261208-mt7620-ethernet-rfc-20261208-v1-3-44b4251d6e6d@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KvEy01ao
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso9807465e9.3
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 08:14:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796832865; x=1797437665; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cik8fphiM5dB5uywGL1IHz3TFXyzIS9kcl+fGmxE/C8=;
+        b=KvEy01aoSdk9bGcb2MCO8n0xoKvZ0txc7TJNZUq6aqgcM34geVMfR4EQ11QqNsnJcb
+         1fmZ1RjIIakkxXxtAk+j6CbzPBCec9Yw5eV8kZA1nflGOOfZp2aiE1CfLq1ibskUeV+H
+         Qx1sl5JyQkp7Di8hO6lc2YRZTszdVzV5z+YWyz/2/4J2prYF5Wtx9DaTEtwU2V3LEzSD
+         KMmOLYEdRUcJ60HNqxAuT61UjYn5zQmN+cpS1N6aIAdY0k6DfZZ4r4LJ6Qx4PeErWJxK
+         S/mNZzDwOX/8u6+jq0/j10xYXnw2TsacxNMyQIb180HG9OQf7haVSmtBiocsWm9iFfqO
+         el0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796832865; x=1797437665;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=cik8fphiM5dB5uywGL1IHz3TFXyzIS9kcl+fGmxE/C8=;
+        b=U55BU0ZHJCWc403t2VR1e6+QXnIFci6lOMWfwnESBY3easN54Eu9WQHKWR+K9fETUf
+         Cvg/tec3tOdYUk9IAmWfQb1BfyoMO0XGuVFYl76vyAbjYlVZ2QpVE/NvDttBGbZPub9D
+         wErc4VRVXb15NBa4GkjfzQMQO3c9+6HtS4MP2XDQrGHtaB6EPtFM19+b7ZbxTx2OktAj
+         v2D7ejrxFUxIcvXuxsgpOF5JM+U6udNRpCVojyaio3WUaRlkVfXaTqD/mSkE/UfqxTaf
+         p8QYwSQqV43v1MW9JgUiy2u+1dg+ikj4mVN+JEw5M3F/Nwxd1p3WvlaXQgUWnGdzsSLg
+         o7Dg==
+X-Gm-Message-State: APuU4Z+fHL+g/5yP4Gih6Op+v8xgrcX4q1vvoHveMzNutKxDiKOJPHaB
+	6OoANlgh1qzcKVvnS6fkLe2JI946NpEHqtFrQK4VmVCmnsx/W4Kh1Epa
+X-Gm-Gg: AZFdTZcA02e2LxPeotMJieSaPxBcoQta2xp2aXQSOaOzSCj9+xV9o16FfIHl5zfh36v
+	4y73WQq2acSkAvrl4tiiECLfImYJqrsPSe2OZiSWne1nMGqdR8GMwz7YT3oDeLDxrxxYFAm5kNw
+	y6ZEjCXRow4ABOidEomT421rTc5zpgYaEYYdazd6YRHiD9x9Z1B76+tq99PhCKUCASxAxhEi3OM
+	C04NeCK4MuoGM8UrQKOoYRvdZtjx2SfgjHwByuq4a2ndbR6lZjh5jC+/HhTVQPlDs608Zg7HRGS
+	jlg3ZrMBY57bkTh3PvhaWBRMgZoVHon70WRS0NNsWikuP+9uQTRfqI/ZmcPfXzvpJiQwk3478Z0
+	3Qa7MxqGEH44165/P7+2WFjJtAHQoGfIj3Qpz1/aaK24s4z0WV12/rHYgIqkYgiqAjhYyF5x3EV
+	LVQmmPetZQCqi/ko/5yu69DXaDqwyTVxPCPFPdr1BGqTh2JTzyghzgupEne0C/oxuJNuSFXhRD7
+	7iCPhKBV4OzFynzwvcJgbMFbkQ3YDTnHFipduDjSBbeEttET1WwaheQuZ6aaknhBHLeft46aGzN
+	b3AuIeEvGpcg2DHPfgFc3bzjaHjZ669Q2xs20FNUJ2VxeNbtIjSF30szpT6+75B/BpWVHHH8pW0
+	Cgsn/DqZhSBOBSdYF7AEyZEN8lEW1Gl9jFeUW/6086X5N8cvx
+X-Received: by 2002:a05:600c:6388:b0:4bb:7757:fe6d with SMTP id 5b1f17b1804b1-4bc0ed27e1cmr63348365e9.11.1796832865386;
+        Wed, 09 Dec 2026 08:14:25 -0800 (PST)
+Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d99d2dsm48309235e9.8.2026.12.09.08.14.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 08:14:25 -0800 (PST)
+Date: Wed, 9 Dec 2026 17:14:24 +0100
+From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, linux-pwm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v4 2/8] of: property: fw_devlink: Follow GPIO nexus maps
+Message-ID: <bgmx7yfxjcgcpxakgjjjfl2pqzwwltgquprxvaunfqb6r6ubxu@weqxkwmbhicc>
+References: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
+ <20261209-fw-devlink-nexus-ready-v4-2-f3b591e01f1e@toradex.com>
+ <sashiko-outbox-258526@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,176 +98,89 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 16:14:22 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-258526@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] net: mtk_eth_soc: missing mt7620_stats_work cancel in
-  mtk_cleanup() causes UAF
-- [Medium] net: mtk_eth_soc: mtk_get_ethtool_stats() races with
-  mtk_remove() FE reset
-- [Low] net: mtk_eth_soc: new MT7620 ethtool -S counters duplicate
-  standard uAPIs
---
+On Wed, Dec 09, 2026 at 10:38:46AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] of: property: parse_map_prop() NULL return aborts
+>   of_link_property() early
+> --
+> 
+> commit 62c2a68c52f4746073c3461094b098c6741b3a49
+> Author: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+> 
+> of: property: fw_devlink: Follow GPIO nexus maps
+> 
+> This commit switches fw_devlink GPIO property parsing to
+> of_parse_phandle_with_args_map() so that GPIO nexus nodes are resolved to
+> the actual mapped GPIO providers.
+> 
+> Link: https://lore.kernel.org/all/juuc4af7ndbajcl7gzf4tg5qz2q2j5tt3rvql4jbauradujrre@gc5nbdhhixaf/
+> 
+> > diff --git a/drivers/of/property.c b/drivers/of/property.c
+> > index 51db25cbcd4e8..3237361704d6d 100644
+> > --- a/drivers/of/property.c
+> > +++ b/drivers/of/property.c
+> > @@ -1311,6 +1311,19 @@ static struct device_node *parse_prop_cells(struct device_node *np,
+> >  	return sup_args.np;
+> >  }
+> >  
+> > +static struct device_node *parse_map_prop(struct device_node *np,
+> > +					  const char *prop_name, int index,
+> > +					  const char *stem_name)
+> > +{
+> > +	struct of_phandle_args sup_args;
+> > +
+> > +	if (of_parse_phandle_with_args_map(np, prop_name, stem_name, index,
+> > +					   &sup_args))
+> > +		return NULL;
+> > +
+> > +	return sup_args.np;
+> > +}
+> 
+> [Severity: Medium]
+> Can returning NULL on any error from of_parse_phandle_with_args_map() abort
+> of_link_property() before it links later entries in a multi-entry GPIO
+> property?
 
-commit 8df24d3c2745ba48a7d1f482ee85260520a1a49f
-Author: Gleb Pesin <dormancygrace@gmail.com>
+Yes, for an entry that its map routes to a disabled provider, and also
+for one that matches no map entry. The same applies to the PWM and clock
+patches (5/8 and 7/8).
 
-net: ethernet: mtk_eth_soc: expose the MT7620 CPU GDM1 counters
+>
+> of_link_property() stops iterating on the first NULL from s->parse_prop().
+> Previously, of_parse_phandle_with_args() returned a disabled or nexus node,
+> allowing of_link_to_phandle() to skip it while iteration continued.
+> 
+> With this change, if an earlier entry maps through gpio-map to a disabled
+> provider, of_parse_phandle_with_args_map() rejects it via
+> !of_device_is_available(new) and returns -ENOENT.  parse_map_prop() turns
+> that into NULL and terminates the loop early.
+> 
+> All subsequent valid GPIO suppliers in the same property then never receive
+> fw_devlink links, breaking probe and suspend/resume ordering as well as
+> sync_state() dependency tracking.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com?part=2
 
-This commit exposes the twelve MT7620 CPU GDM1 MIB counters via ethtool
-statistics, polling the clear-on-read 32-bit registers once per second
-while the interface is open and draining them on close and before a
-forced frame engine reset.
+This seems like a real problem, since the of_link_property() kernel-doc
+says that a failed attempt to create a link must not result in an
+immediate return.
 
-Link: https://w.electrodragon.com/w/images/5/51/MT7620_ProgrammingGuide_201=
-21101.pdf
+The impact is probably low, though: the consumer itself still probes,
+and no in-tree DT uses gpio-map, pwm-map or clock-map yet.
 
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/et=
-hernet/mediatek/mtk_eth_soc.c
-> index 8f9ea8b5537f0..d09e57f246c8c 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> @@ -267,6 +267,28 @@ static const struct mtk_ethtool_stats {
->  	MTK_ETHTOOL_XDP_STAT(tx_xdp_xmit_errors),
->  };
-> =20
-> +#define MT7620_MIB_STAT(x, reg) \
-> +	{ #x, offsetof(struct mtk_hw_stats, x) / sizeof(u64), reg }
-> +
-> +static const struct {
-> +	char str[ETH_GSTRING_LEN];
-> +	u16 offset;
-> +	u16 reg;
-> +} mt7620_mib[] =3D {
-> +	MT7620_MIB_STAT(tx_bytes, 0x00),
-> +	MT7620_MIB_STAT(tx_packets, 0x04),
-> +	MT7620_MIB_STAT(tx_skip, 0x08),
-> +	MT7620_MIB_STAT(tx_collisions, 0x0c),
-> +	MT7620_MIB_STAT(rx_bytes, 0x20),
-> +	MT7620_MIB_STAT(rx_packets, 0x24),
-> +	MT7620_MIB_STAT(rx_overflow, 0x28),
-> +	MT7620_MIB_STAT(rx_fcs_errors, 0x2c),
-> +	MT7620_MIB_STAT(rx_short_errors, 0x30),
-> +	MT7620_MIB_STAT(rx_long_errors, 0x34),
-> +	MT7620_MIB_STAT(rx_checksum_errors, 0x38),
-> +	MT7620_MIB_STAT(rx_flow_control_packets, 0x3c),
-> +};
+One way to fix it would be for parse_map_prop() to return an error
+pointer for an entry that exists but does not resolve, and for
+of_link_property() to skip it.
 
-[Severity: Low]
-Should these new MT7620 counters be reported via standard statistics
-interfaces instead of ethtool -S?
+I'm not sure if this is something we should fix now in a v5, or to fix
+in a follow-up.
 
-Per Documentation/networking/statistics.rst, ethtool -S is reserved for
-driver-private counters without a standard representation, and adding
-standard counters there creates permanent uAPI duplication.  Most of
-mt7620_mib[] maps directly to struct rtnl_link_stats64 via
-ndo_get_stats64 (which mtk_get_stats64() currently bypasses on MT7620),
-and hardware MAC, RMON, and flow-control counters have standard
-ethtool_ops callbacks (get_eth_mac_stats, get_rmon_stats, and
-get_pause_stats or get_eth_ctrl_stats).
-
-[ ... ]
-
-> @@ -3872,6 +3920,9 @@ static int mtk_stop(struct net_device *dev)
->  	if (!refcount_dec_and_test(&eth->dma_refcnt))
->  		return 0;
-> =20
-> +	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-> +		cancel_delayed_work_sync(&eth->mt7620_stats_work);
-> +
->  	for (i =3D 0; i < MTK_MAX_DEVS; i++)
->  		mtk_gdm_config(eth, i, MTK_GDMA_DROP_ALL);
-
-[Severity: Medium]
-Can eth->mt7620_stats_work survive driver teardown and cause a
-use-after-free in mt7620_stats_poll()?
-
-mtk_cleanup() cancels eth->pending_work and eth->reset.monitor_work, but
-does not cancel eth->mt7620_stats_work, leaving this branch in mtk_stop()
-as the only cancellation.  During driver unbind, mtk_remove() calls
-mtk_stop() directly without rtnl_lock() and before mtk_cleanup() ->
-mtk_unreg_dev() -> unregister_netdev().  If the interface is down,
-dma_refcnt is zero, so mtk_stop() saturates it:
-
-CPU0                          CPU1
-mtk_remove()
-  mtk_stop()
-    /* dma_refcnt saturates */
-                              dev_open() -> mtk_open()
-                                schedule_delayed_work(
-                                  &eth->mt7620_stats_work, HZ)
-  mtk_cleanup()
-    mtk_unreg_dev()
-      unregister_netdev()
-        mtk_stop()  /* skips cancel: refcnt saturated */
-    mtk_free_dev()
-  /* devres frees eth */
-                              mt7620_stats_poll()
-                                mt7620_stats_read(eth)
-                                  <-- use-after-free
-
-Because mt7620_stats_poll() re-arms itself and reads eth->mac[0]->hw_stats
-and eth->base, it will dereference freed memory and unmapped registers on
-the next tick.  Cancelling eth->mt7620_stats_work unconditionally in
-mtk_stop() and in mtk_cleanup() after unregistering the netdevs and
-cancelling pending_work would avoid this.
-
-[ ... ]
-
-> @@ -4842,9 +4901,20 @@ static void mtk_get_ethtool_stats(struct net_devic=
-e *dev,
->  	unsigned int start;
->  	int i;
-> =20
-> -	/* MT7620 has no NETSYS MIB block; rtnetlink uses software counters. */
-> -	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
-> +	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
-> +		if (netif_running(dev) && netif_device_present(dev) &&
-> +		    !test_bit(MTK_RESETTING, &mac->hw->state))
-> +			mt7620_stats_read(mac->hw);
-> +
-> +		data_src =3D (u64 *)hwstats;
-> +		do {
-> +			start =3D u64_stats_fetch_begin(&hwstats->syncp);
-> +			for (i =3D 0; i < ARRAY_SIZE(mt7620_mib); i++)
-> +				data[i] =3D data_src[mt7620_mib[i].offset];
-> +		} while (u64_stats_fetch_retry(&hwstats->syncp, start));
-> +
->  		return;
-> +	}
-
-[Severity: Medium]
-Can mt7620_stats_read() read the frame engine registers while mtk_remove()
-holds the frame engine in reset?
-
-mtk_remove() runs without rtnl_lock() and without setting MTK_RESETTING,
-calling mtk_stop() and mtk_hw_deinit() before mtk_cleanup() ->
-unregister_netdev().  Because __LINK_STATE_START is only cleared during
-unregister_netdev(), all three guards above remain true while
-mtk_stop_dma() sleeps with eth->rst_fe asserted and after mtk_hw_deinit()
-disables clocks and runtime PM:
-
-CPU0                          CPU1
-mtk_remove()
-  mtk_stop()
-    mtk_stop_dma()
-      reset_control_assert(eth->rst_fe)
-      usleep_range(60, 120)
-                              dev_ethtool() -> mtk_get_ethtool_stats()
-                                mt7620_stats_read(mac->hw)
-                                  mtk_r32(...)
-                                    <-- read while FE is in reset
-      reset_control_deassert(eth->rst_fe)
-  mtk_hw_deinit()
-  mtk_cleanup() -> unregister_netdev()
-
-A concurrent ETHTOOL_GSTATS call during unbind can therefore issue
-register reads while the frame engine is in reset, risking bus errors or
-corrupted 64-bit statistics accumulation.  Unregistering netdevs before
-stopping DMA and deinitializing hardware in mtk_remove() would close this
-window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-mt7620-eth=
-ernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com?part=3D3
+Kind regards,
+Ernest
