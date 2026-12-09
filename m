@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839369;
-	b=wGfOTMMC3hecztJ5iHYq2j+AxYf1TIfUfv2nfYGVZyTuqwlSy2JECKyIz73TRSkfHFIL
-	 KrFVrqULWYLdJelrNGW2SXuSM4Iw3RrRplOLHe5Z9R1oVU4VfeVoi5Yh3IghzDSL4QLpl
-	 Xw3RhmyFGh2XswT7+4ROYU4YPad5rbvXwLnoBNEuoEz4TdD7IQLhlk0yY3B1aZPVV7dL6
-	 HTawggUGXy+jg92sMC636OgLZtBVWanOQr4wDqmLTnxDuJRTuzM/Fh/lhZ5PANp8U4ReU
-	 1tLnoZeAi33pPgPHTeWwiL8B0SNCndRJ/zuZ7oxc8VEqBjucX8FHSr4yETO1fto4x7w==
+	t=1796839378;
+	b=VB+lWG6Y7aVnDNuIpBYn9ZJWBeg+i66H0yIITeZpe0kTdictFTrObGSXUf79OguB8zuJ
+	 WMez7Z4AabN7VPAes6C6kJ0Cu/+VaHKQ8wrWdAHvp6p1YWWaJkVeUmAkI1ISlii/xARDQ
+	 mpMjfe9P4fjSEKiNKRu2ZseGl+EVqRai6Y5qLRzpmv2Lbg851Fko+bflwzNw8rm0Lf0UK
+	 479SuP1J88baNagyekfpwsxCPZB5f/RN3bD+GkwWLz3fXc2Fm3unUxXdKk3VoHCP1ZEbk
+	 axAUUL32R9dGexgshGjyxGw7xERaW3W+MQcC/lv6mUWNjUV5SpsyjxNOGTkjls6KdWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839369;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nOh13TaNgj2aaitB8xJvueegCYUqxAf5OW98sigUslE=;
-	b=NBI8iy0jsd+Mhuv8iUH1csHvG/pWJUeheaBNBFtEEZqbem24fxaHFB3vDf4fZcQnUNPU
-	 /5rl9P+JG4Bs6mpONOHbqyyssenyUFd1CFNyMCpdZx08A3kSRMNELdpokzbJQYruG/+SP
-	 Silb0PvLlz2zVWTvGvzhfWK3JQI14lTyQop6u7pY7bb7BIZvhTbUv2QspKP0dTh9X6bzi
-	 tYCC8L/4y3nklG+YcZYUgdBF65sTn2/XXJzL+aFDsmuglC45xJDYMv9ey0XoTqBGl1Z/F
-	 i/h9IKnu6NGtzxes9xlpAxCNZ7llaPqlFYlzZNvg74XNn8jpmHGX3KOpqffh6Nd2Jyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796839378;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=sKce17inKshdK3a3e1KuD/fo0xndW+tL0kl1LdbpKVM=;
+	b=rGsVzQkpb3NvtHYLZqnMN1xGMbezPAqnR5oklgc5jdwd0g9aOBxbeyYm88Wakpz+Z3hB
+	 qVKhY1tyF1YsG0XRhncIubAsADDjplIg1oYgnt3uB9Is0Nhl3kxtQxnoYTM1OM2mfMtg9
+	 pI3oXEMZ+44rGIzsXNgGGDg+vmQU40DST7qBRZPy/P8mEZnvPyjVZKqC7K1Vy21wIvlOA
+	 QZ2o62dB0pDgaKchSFIHkxK0Wn8Y6o0u5qcspinDjV/MKz+Pyo+qUZUkuHfx/i42g0d0X
+	 xCf9a/7xo3PpY/a8mhLc2BOtMTKQrv9Sis6ph2rcuCYaCXPRNuPl5AODC/PIZ/RH9JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGmH1BkR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ohfdzo8U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59CC0606A31D;
-	Wed,  9 Dec 2026 18:02:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA31606A31A
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 18:02:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGmH1BkR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 413391F00936;
-	Wed,  9 Dec 2026 18:02:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ohfdzo8U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ED091F0092B;
+	Wed,  9 Dec 2026 18:02:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796839369;
-	bh=nOh13TaNgj2aaitB8xJvueegCYUqxAf5OW98sigUslE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NGmH1BkRZYGdjl0RL62BXoGjgoyrpD8+HK5YZSG4nJFwkIWBvoExPYvadWDRezr5p
-	 6VN+vIV0sofi03c2nKVGIel8I9l1TnrH8DEgt0TR1GWqV4Nrn4pdOARgQ+6ZBka5QT
-	 7O4JX8xrN3PqDXqAgOfqeeS1j7z14z77d0mlwJyK/xPcLWwhvnCH40AKMRMwtE6CeL
-	 SdgIbuKWihtc3LdvVhcq1Q2rRAqymDQvvcs9YAcxB72T9sn8oa4yuHUPeDZknAUjwP
-	 QaSTkdb9am0lC3UrqztkCnnVP68PpIMxj3H4dPf7r5t7Mu0XFFPpvQ6mEIVwZHgzOy
-	 Lyh0t9sM7f7YA==
-Date: Wed, 9 Dec 2026 18:02:45 +0000
-From: Conor Dooley <conor@kernel.org>
-To: =?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jun Chang <jun.chang@metanoia-comm.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Randolph Sheng-Kai =?utf-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: reset: add Metanoia MT2824
-Message-ID: <20261209-hamstring-manlike-053fd78f18ec@spud>
-References: <20261209-mt2824-reset-v1-0-7cf101ce9e1b@bootlin.com>
- <20261209-mt2824-reset-v1-1-7cf101ce9e1b@bootlin.com>
- <20261209-uncut-elevator-f482e135e013@spud>
+	s=k20260515; t=1796839378;
+	bh=sKce17inKshdK3a3e1KuD/fo0xndW+tL0kl1LdbpKVM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ohfdzo8U4uqpXPEX4lX1tPvkui7VuNA/8l9SObjyjNDllEWV05qZ4FlpJDnyceSG5
+	 j1UV4LIGp/1ANj5KIS66LJ4VNb8ltQl/OR5ABNumCU0lvbWKvXCcVtZmKS1ZEUiGek
+	 3YeRY6JI4qdnwHjKYOHAGSfjsRPzH5WqQTFw0Qq7QMGl8jf44bNwxwKnhkEKNOZqS7
+	 QPp3O06flrBAAidHVRDlzj7wHuOk4NM2AZhW5vh94usVghIGOxp9O1LkAi4EVjIfTV
+	 SxPWvOeMSEcNcef6W45bpf4OemUatYQWfrdRy50BMgYcq4Z2a2I5OngFlLnXD7+p11
+	 dJEEcZPm+30hg==
+Message-ID: <sashiko-outbox-259325@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 08/12] drm/tidss: oldi: Convert the OLDI TXes to
+ auxiliary devices
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tomi Valkeinen" <tomi.valkeinen@ideasonboard.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261209-beagley-ai-display-v6-8-191e4892223a@ideasonboard.com>
+References: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
+ <20261209-beagley-ai-display-v6-8-191e4892223a@ideasonboard.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,104 +61,209 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="/rcGmSoRW4/LVE4Y"
-Content-Disposition: inline
-In-Reply-To: <20261209-uncut-elevator-f482e135e013@spud>
+Date: Wed, 09 Dec 2026 18:02:56 +0000
 
---/rcGmSoRW4/LVE4Y
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] drm/tidss: dispc_init_hw() accesses MMIO while DSS genpd is
+  powered off
+- [High] drm/tidss: tidss_oldi_create_device() races devm action with
+  master bind
+- [Medium] drm/tidss: unlocked drvdata read in tidss_remove() races with
+  bind/unbind
+- [Medium] drm/tidss: tidss_oldi_device_release() can run after module
+  unload
+--
 
-On Wed, Dec 09, 2026 at 06:00:12PM +0000, Conor Dooley wrote:
-> On Wed, Dec 09, 2026 at 04:28:50PM +0100, Beno=EEt Monin wrote:
-> > Document the reset block found in the Metanoia MT2824 SoC.
-> >=20
-> > Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
-> > Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
-> > Signed-off-by: Beno=EEt Monin <benoit.monin@bootlin.com>
-> > ---
-> >  .../bindings/reset/metanoia,mt2824-reset.yaml      | 40 ++++++++++++++=
-++++++++
-> >  1 file changed, 40 insertions(+)
-> >=20
-> > diff --git a/Documentation/devicetree/bindings/reset/metanoia,mt2824-re=
-set.yaml b/Documentation/devicetree/bindings/reset/metanoia,mt2824-reset.ya=
-ml
-> > new file mode 100644
-> > index 000000000000..a1cbc0829927
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/reset/metanoia,mt2824-reset.yaml
-> > @@ -0,0 +1,40 @@
-> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> > +%YAML 1.2
-> > +---
-> > +$id: http://devicetree.org/schemas/reset/metanoia,mt2824-reset.yaml#
-> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> > +
-> > +title: Metanoia Reset Controller
-> > +
-> > +maintainers:
-> > +  - Jun Chang <jun.chang@metanoia-comm.com>
-> > +
-> > +description: |
-> > +  The Metanoia MT2824 reset controller provides two reset functions:
-> > +  a system reset request, used to reboot the SoC, and the individual
-> > +  reset lines of the on-chip controllers.
-> > +
-> > +properties:
-> > +  compatible:
-> > +    const: metanoia,mt2824-reset
-> > +
-> > +  reg:
-> > +    maxItems: 1
-> > +
-> > +  "#reset-cells":
-> > +    const: 1
-> > +
-> > +required:
-> > +  - compatible
-> > +  - reg
-> > +  - "#reset-cells"
-> > +
-> > +additionalProperties: false
-> > +
-> > +examples:
-> > +  - |
-> > +    reset-controller@10000000 {
-> > +        compatible =3D "metanoia,mt2824-reset";
-> > +        reg =3D <0x10000000 0x20>;
->=20
-> Suspect region size. Please provide a relatively clean soc dts where I
-> can see this in use, that demonstrates that this should not actual be a
-> syscon.
+commit 692b2113e6af353829fbea80e1f7eae33f751356
+Author: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 
-I found one myself, but it's not exactly conclusive.. I assume that
-there isn't going to be $something-else at 0x1...24?
+drm/tidss: oldi: Convert the OLDI TXes to auxiliary devices
 
->=20
-> Thanks,
-> Conor.
->=20
-> > +        #reset-cells =3D <1>;
-> > +    };
-> >=20
-> > --=20
-> > 2.56.1
-> >=20
+This commit creates an auxiliary device for each OLDI TX child node and uses
+the component framework to defer DSS pipeline setup until all OLDI TX devic=
+es
+have probed.
 
+> diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/ti=
+dss_drv.c
+> index 60592efe5407c..01e9ed91e0f71 100644
+> --- a/drivers/gpu/drm/tidss/tidss_drv.c
+> +++ b/drivers/gpu/drm/tidss/tidss_drv.c
 
+[ ... ]
 
---/rcGmSoRW4/LVE4Y
-Content-Type: application/pgp-signature; name=signature.asc
+> @@ -127,12 +136,14 @@ static int tidss_probe(struct platform_device *pdev)
+>  	ret =3D dispc_init(tidss);
+>  	if (ret) {
+>  		dev_err(dev, "failed to initialize dispc: %d\n", ret);
+> -		return ret;
+> +		goto err_clear_drvdata;
+>  	}
+> =20
+> -	ret =3D tidss_oldi_init(tidss);
+> -	if (ret)
+> -		return dev_err_probe(dev, ret, "failed to init OLDI\n");
+> +	if (has_oldi_components) {
+> +		ret =3D component_bind_all(dev, tidss);
+> +		if (ret)
+> +			goto err_clear_drvdata;
+> +	}
 
------BEGIN PGP SIGNATURE-----
+[Severity: High]
+Can dispc_init() run here while the DSS power domain is powered off?
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmXxQAKCRB4tDGHoIJi
-0kumAQC1tx30MDSThRVV3sNU0vk+W/5T2IDsysPzl62tqq2QoAEAhZPxKvJcjHqp
-2Ech9lBzCPATI0LjRjHkXkpLrI6KbAI=
-=xVBC
------END PGP SIGNATURE-----
+Previously, dispc_init() ran during tidss_probe() right after
+platform_probe() powered on the DSS genpd via dev_pm_domain_attach().  Now
+tidss_dev stays bound when tidss_modeset_init() returns -EPROBE_DEFER or
+after tidss_unbind(), where pm_runtime_dont_use_autosuspend() suspends the
+device and powers off the DSS genpd.
 
---/rcGmSoRW4/LVE4Y--
+On the next tidss_bind() attempt, dispc_init_hw() calls
+pm_runtime_set_active(), which only updates runtime_status without resuming
+the genpd, and then dispc_softreset() accesses DSS MMIO registers with the
+power domain off, risking an external abort or reset failure.
+
+[ ... ]
+
+> +static void tidss_remove(struct platform_device *pdev)
+> +{
+> +	struct device *dev =3D &pdev->dev;
+> +	struct tidss_device *tidss =3D dev_get_drvdata(dev);
+> +
+> +	/* Manually call tidss_unbind() if there are no components */
+> +	if (tidss && !tidss->has_oldi_components) {
+> +		tidss_unbind(dev);
+> +		return;
+> +	}
+> +
+> +	component_master_del(dev, &tidss_master_ops);
+> +}
+
+[Severity: Medium]
+Can this dereference a freed tidss_device if tidss_remove() races with a
+concurrent component bind failure or unbind?
+
+Because auxdev->dev.type is NULL, probing or removing an OLDI auxiliary
+device does not take device_lock(tidss_dev), and driver_detach() does not
+wait for deferred_probe_work before calling tidss_remove():
+
+CPU0 (rmmod tidss)                CPU1 (deferred_probe_work)
+tidss_remove()                    tidss_oldi_probe()
+                                    component_add() -> tidss_bind()
+                                      platform_set_drvdata(pdev, tidss)
+  tidss =3D dev_get_drvdata(dev)
+                                      tidss_modeset_init() -> -EPROBE_DEFER
+                                      platform_set_drvdata(pdev, NULL)
+                                    devres_release_group() -> kfree(tidss)
+  if (!tidss->has_oldi_components)  <-- use-after-free
+
+Calling component_master_del() before checking drvdata would serialize with
+bind and unbind via component_mutex.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/t=
+idss_oldi.c
+> index a8a29870212c3..f790b370bb87c 100644
+> --- a/drivers/gpu/drm/tidss/tidss_oldi.c
+> +++ b/drivers/gpu/drm/tidss/tidss_oldi.c
+
+[ ... ]
+
+> +static DEFINE_IDA(tidss_oldi_ida);
+> +
+> +static void tidss_oldi_device_release(struct device *dev)
+> +{
+> +	struct auxiliary_device *auxdev =3D to_auxiliary_dev(dev);
+> +
+> +	ida_free(&tidss_oldi_ida, auxdev->id);
+> +	of_node_put(dev->of_node);
+> +	kfree(auxdev);
+> +}
+
+[Severity: Medium]
+Can tidss_oldi_device_release() run after tidss.ko has been unloaded?
+
+When an OLDI auxiliary device is on the deferred probe list,
+deferred_probe_work_func() unlinks it and takes a device reference with
+get_device() without holding a module reference.  Meanwhile, tidss_exit()
+unregisters both drivers without calling wait_for_device_probe():
+
+CPU0 (rmmod tidss)                CPU1 (deferred_probe_work)
+                                  list_del_init(&private->deferred_probe)
+                                  get_device(auxdev)
+tidss_exit()
+  platform_driver_unregister()
+    auxiliary_device_destroy()
+      device_del() /* list empty */
+      put_device() /* refcount 2 -> 1 */
+  tidss_oldi_unregister_driver()
+free_module() /* unmaps tidss.ko */
+                                  put_device(auxdev) /* refcount 1 -> 0 */
+                                    tidss_oldi_device_release()
+                                      <-- use-after-free (freed module text)
+
+The same use-after-free also triggers deterministically on module unload wh=
+en
+CONFIG_DEBUG_KOBJECT_RELEASE is enabled.
+
+[ ... ]
+
+> +	ret =3D auxiliary_device_add(auxdev);
+> +	if (ret) {
+> +		auxiliary_device_uninit(auxdev);
+> +		return ret;
+> +	}
+> +
+> +	return devm_add_action_or_reset(tidss_dev, auxiliary_device_destroy,
+> +					auxdev);
+> +}
+
+[Severity: High]
+Can devm_add_action_or_reset() land inside the component master's devres
+group and cause a self-deadlock on component_mutex?
+
+tidss_probe() registers the component master before calling
+tidss_oldi_create_devices(), and here auxiliary_device_add() publishes auxd=
+ev
+before the devm cleanup action is added to tidss_dev.  On a dual-OLDI board
+where the first OLDI defers and the second probes synchronously,
+driver_bound() triggers deferred_probe_work on another CPU while CPU0 has n=
+ot
+yet added the devm action:
+
+CPU0 (tidss_probe)                CPU1 (deferred_probe_work)
+auxiliary_device_add(auxdev1)
+  ... -> driver_bound()
+    driver_deferred_probe_trigger()
+                                  tidss_oldi_probe(auxdev0)
+                                    component_add()
+                                      mutex_lock(&component_mutex)
+                                      devres_open_group(tidss_dev, adev)
+                                      tidss_bind()
+devm_add_action_or_reset(
+  tidss_dev,
+  auxiliary_device_destroy,
+  auxdev1)
+                                      tidss_modeset_init() -> -EPROBE_DEFER
+                                      devres_release_group(tidss_dev, NULL)
+                                        auxiliary_device_destroy(auxdev1)
+                                          tidss_oldi_remove(auxdev1)
+                                            component_del()
+                                              mutex_lock(&component_mutex)
+                                                <-- self-deadlock
+
+If tidss_bind() succeeds instead, devres_close_group() permanently captures
+auxiliary_device_destroy() in adev's group, hitting the same recursive
+deadlock when component_master_del() later unbinds the aggregate device.
+
+Tracking the created auxiliary devices and destroying them explicitly in
+tidss_remove() after component_master_del() (and on tidss_probe() error)
+would avoid adding devm actions to tidss_dev while adev's devres group can =
+be
+open.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-beagley-ai=
+-display-v6-0-191e4892223a@ideasonboard.com?part=3D8
