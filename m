@@ -1,83 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843617;
-	b=koBLexqzXvZqH6TLCDKJUAVbrWHgz3YIZV76Ylyo4iy5XReXI/Tsb7V3tSafMWIMWBnY
-	 Pr39Ho953feL/+XZnyBBth28ZMhgWcmmj6iLWvrfdXcS7jOfE8VoEvdYsfIdXWsTiQsr+
-	 tAo8gmk1ppwHKtjKv8/T/8WbxODK9Vuw9HuKjBrwVRuWG/t0zJuSmvTOQrIoTYnd0JwWN
-	 /JcWjCRn4zaFRl2tcqXOWzrE7culoD8bAHHHyXNCNcKaWmS5yn0bh9gYH1+rfc5mGypt6
-	 /HaY0Ha3+ueEx3P8rnT613YC8EJx8pJQDHyafY3/0FbB/4AgOM/zDkxGnuUZe2Abu7g==
+	t=1796843688;
+	b=Uy+Z+tkv0yrd11bVIn/uHwDPclXYkqQ2aLCzdAks+Zo4UUNjBB94S60bqcYf0sZKduJA
+	 zLf3UvSCwTEWxr/xf/x/b+90cOh02MG5TXll+vH3R3rQIQCitH8CsqVAVo/DOG/OsdtQk
+	 sVrCa7N9M2fOkCPzp6lK0WO8mje/E3/VsOTHOd2SUjePYrGs1upFCnLtP/4/zyqdjPz/D
+	 fICDGtUoei+IM5kkv9x9udYhll+0M6x8YylB5aLODZ3CEIVl2Dxop+3Lk3fZgHP7Xk1nY
+	 QXO9bqG54//1JI0fr/+mKM1OAu/90Hw14feuJ0sqaRsUdcHTT0NMx49Qf6kS5TIDU2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843617;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=SUTimaM6JZAkfNNH+dmKp5+NHTFN/NgriS+plzX1CXI=;
-	b=RFCk7ckQ+Fkez+B2xcqY2BtPhDA7JEOXbhI7OGYKppluWaSus6TnuhUaJ1KNsuu6pW5h
-	 L7YyqGeOvoI4g8LrHnd5yJhrGpcVvh2h5rIbzkTiqbPQ6RD6ACinOR6MkXcSGzIKOWVmQ
-	 6QYWbjoyskHezahmx1vUYzOSIi5q51xmfxk8CJ6Vb/34S5edAGkRNpy8ZgNM9IkT+0+Ap
-	 K05ucZ7YWtuv7yeFw8hHJZ4JwpRNvEZwqm+C7NzuAskfUd3kgFWmI4Lb1hJ1UOTFWWjlL
-	 UpMsUV/j5YQnBJrb1/lPrFMwm+QNVfDXk3VqfE75EAhLVDgw6VF09e5s75/2vJ7GkKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843688;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ztfD83uSbu9RA+4WI9I0IoHZ27I+m2hqL8keD8h3cVM=;
+	b=GgnqMFqQ6wADWOMpmTrI7n1Qy46Wky0VeIvUkYmrncTzo1TEbdo82BGsDQAnmNHfbtim
+	 W4JEsoUITpK/53291QqmA8ccXCzkYUNCqHhbZZ4pirTiv071gxgiHwNlKqx6LxQFL8He1
+	 NH0EKQzVWiZJVvNe51/QKWlcKF7HIO1jpR0VcB5eWA+2Ynnt0PO0fHPKMGAV1wtdPbGgD
+	 3sZUqalsowXDzDDfBXUW9SzXrb/xyIo+q41eUYBXKefbR3fpewVdEnm6hz/vz4EMRYGWc
+	 IIVbDFVCRB6GbGfYq8qoVk75JxMMfciXNQC8Hq0tij9qFKFJxoZkPWWgmdK3TaAl5+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxVCGhx2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7vqLBpO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BE1606A31A;
-	Wed,  9 Dec 2026 19:13:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314D4606A31A;
+	Wed,  9 Dec 2026 19:14:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxVCGhx2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59B9C1F00A06;
-	Wed,  9 Dec 2026 19:13:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7vqLBpO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D05861F0092B;
+	Wed,  9 Dec 2026 19:14:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843617;
-	bh=SUTimaM6JZAkfNNH+dmKp5+NHTFN/NgriS+plzX1CXI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YxVCGhx2zGQNEtEml13jRsCpFA/Ko/AKK4H+cwQQzzh0HoH7qwBJ5S1HGB+ajzMs9
-	 msHorDZkAuvSoFm0dzEeFSoej7S9lOQp2yFieGj2dYf5NoAHfeIqcuNPla6IAkEABK
-	 gwfPoKmi9uDiA49HwKNIWWKxUhIbG6qOMazPPyOnZF68Cl5clHQpdR8ubOPTES/+CI
-	 7K1gGf69jIX7kGGI4rttRrjwkI3pkDQx9U2CNwRut/TsOv6Ld1s4Ewem19MA7cHbf2
-	 4Q9jVsTU2OUVKOK1xPQn1TWe0MF57lVPp+VAP2P6Kpv/SZJtQNzPeGbue8wxmYdmkx
-	 UbZixZbyHwihA==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Rob Herring <robh@kernel.org>,
+	s=k20260515; t=1796843688;
+	bh=ztfD83uSbu9RA+4WI9I0IoHZ27I+m2hqL8keD8h3cVM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Q7vqLBpOtL9qJyrv2wYvgDPHw2y6P6cPaFzbDdN0HOjJExcY5/F6wLwkgFRcIg1Y/
+	 lAfmHeMihrVAE85V2P53Zd33a0cksy37CIJFNZr2biyxTvE6I0tt2h8HTKkMpeZu6/
+	 Ra4omRUlj2Kdh+LUrE439xDhBKMzUk8itPDqm6n+Fvh4gKj0Bcxr+Ct4qxOzXMYpMn
+	 J/8C0oHXT6qBJOL/or0HPdYF2jXntQT52lkCHilG1hlOfstWLee3PcGX60ns9xd5+R
+	 A+rknL9yJlvotoTMFar+B9S86M7GZf0+miteP8Y0M+aIL7d2NvByRO8uH756lxjmuT
+	 VRAcyi4l4xSgw==
+Date: Wed, 9 Dec 2026 13:14:46 -0600
+From: Rob Herring <robh@kernel.org>
+To: Andrew Davis <afd@ti.com>
+Cc: Ahmad Fatoum <a.fatoum@pengutronix.de>, Nishanth Menon <nm@ti.com>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Tero Kristo <kristo@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Krishna Manikandan <quic_mkrishn@quicinc.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Del Regno <angelogioacchino.delregno@somainline.org>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Danila Tikhonov <danila@mainlining.org>,
-	Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v6 0/3] drm/msm/dpu: Add INT2 GDSC power domain support for Kaanapali
-Date: Wed,  9 Dec 2026 13:13:22 -0600
-Message-ID: <179684360140.665079.12887816165203332815.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261113-msm_gdsc2-v6-0-17adbce47220@oss.qualcomm.com>
-References: <20261113-msm_gdsc2-v6-0-17adbce47220@oss.qualcomm.com>
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	kernel@pengutronix.de, f.diener@pengutronix.de,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: soc: ti: add AM62 DEVSTAT syscon
+Message-ID: <20261209191446.GC3758839-robh@kernel.org>
+References: <20261201-am62x-devstat-v1-0-f4ad99454fa2@pengutronix.de>
+ <20261201-am62x-devstat-v1-1-f4ad99454fa2@pengutronix.de>
+ <20261208163534.GA449882-robh@kernel.org>
+ <7fc2010b-b2c5-42e7-981a-5525705d44a2@ti.com>
+ <20261208201140.GA2241606-robh@kernel.org>
+ <388bd0cb-f5ac-4d69-9ceb-512cb7ff41fb@ti.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,27 +67,141 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <388bd0cb-f5ac-4d69-9ceb-512cb7ff41fb@ti.com>
 
-
-On Fri, 13 Nov 2026 16:28:50 +0800, Yongxing Mou wrote:
-> Kaanapali (SM8850) has an additional INT2 GDSC that powers a
-> subset of DPU source pipes (VIG2/VIG3/DMA5). Without enabling
-> it, those pipes remain inaccessible.
+On Tue, Dec 08, 2026 at 03:52:41PM -0600, Andrew Davis wrote:
+> On 12/8/26 2:11 PM, Rob Herring wrote:
+> > On Tue, Dec 08, 2026 at 11:12:01AM -0600, Andrew Davis wrote:
+> > > On 12/8/26 10:35 AM, Rob Herring wrote:
+> > > > On Tue, Dec 01, 2026 at 03:45:18PM +0100, Ahmad Fatoum wrote:
+> > > > > The DEVSTAT register in the WKUP_CTRL_MMR0 module, at 0x43000030 on
+> > > > > the AM62x [1] and at 0x43010030 on the AM62L [2], holds the boot mode
+> > > > > configuration that the mask ROM evaluates to select the boot medium.
+> > > > > Software can rewrite it prior to a warm reset to boot from a
+> > > > > different medium next time, e.g. SD or USB DFU.
+> > > > > 
+> > > > > This readily matches syscon-reboot-mode, but lacks a binding for
+> > > > > its parent syscon.
+> > > > > 
+> > > > > Add a dedicated binding for the register with an optional reboot-mode
+> > > > > child. syscon.yaml isn't extended instead, because it allows neither
+> > > > > simple-mfd nor child nodes. The AM62L gets its own compatible, because
+> > > > > its ROM supports a different set of boot devices.
+> > > > > 
+> > > > > [1] https://www.ti.com/lit/pdf/spruiv7
+> > > > > [2] https://www.ti.com/lit/pdf/sprujb4
+> > > > > 
+> > > > > Signed-off-by: Ahmad Fatoum <a.fatoum@pengutronix.de>
+> > > > > ---
+> > > > >    .../bindings/soc/ti/ti,am62-devstat.yaml           | 54 ++++++++++++++++++++++
+> > > > >    1 file changed, 54 insertions(+)
+> > > > > 
+> > > > > diff --git a/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml b/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml
+> > > > > new file mode 100644
+> > > > > index 000000000000..1a9b5d2fc68e
+> > > > > --- /dev/null
+> > > > > +++ b/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml
+> > > > > @@ -0,0 +1,54 @@
+> > > > > +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> > > > > +%YAML 1.2
+> > > > > +---
+> > > > > +$id: http://devicetree.org/schemas/soc/ti/ti,am62-devstat.yaml#
+> > > > > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > > > > +
+> > > > > +title: Texas Instruments AM62 DEVSTAT Syscon
+> > > > > +
+> > > > > +maintainers:
+> > > > > +  - Ahmad Fatoum <a.fatoum@pengutronix.de>
+> > > > > +
+> > > > > +description:
+> > > > > +  The DEVSTAT register in the AM62x and AM62L WKUP_CTRL_MMR0 holds the
+> > > > > +  boot mode configuration that the mask ROM evaluates to select the boot
+> > > > > +  medium. Software can rewrite it prior to a warm reset to boot from a
+> > > > > +  different medium next time.
+> > > > > +
+> > > > > +properties:
+> > > > > +  compatible:
+> > > > > +    items:
+> > > > > +      - enum:
+> > > > > +          - ti,am62-devstat
+> > > > > +          - ti,am62l-devstat
+> > > > > +      - const: syscon
+> > > > > +      - const: simple-mfd
+> > > > > +
+> > > > > +  reg:
+> > > > > +    maxItems: 1
+> > > > > +
+> > > > > +  reboot-mode:
+> > > > > +    $ref: /schemas/power/reset/syscon-reboot-mode.yaml#
+> > > > > +    description:
+> > > > > +      Reboot modes selecting the boot medium for the next warm boot
+> > > > > +
+> > > > > +required:
+> > > > > +  - compatible
+> > > > > +  - reg
+> > > > > +
+> > > > > +additionalProperties: false
+> > > > > +
+> > > > > +examples:
+> > > > > +  - |
+> > > > > +    syscon@30 {
+> > > > > +        compatible = "ti,am62-devstat", "syscon", "simple-mfd";
+> > > > > +        reg = <0x30 0x4>;
+> > > > 
+> > > > Looks to me like the parent of this is already some form of
+> > > > syscon/simple-mfd. And with a single function defined, this is not a
+> > > > *multi* function device.
+> > > > 
+> > > 
+> > > Agree on this not being a "simple-mfd", but the parent region is not
+> > > a "syscon". It is a "simple-bus" as it contains a mix of syscon like
+> > > register spaces in addition to normal device nodes (like "ti,am654-chipid").
+> > > 
+> > > There is some debate on if the parent *should* have just been a
+> > > "syscon", and going forward our new devices will be treating this
+> > > region as one big syscon, but for existing devices it feels a bit
+> > > late to go redo this.
+> > 
+> > Well, you have to modify the DT to add this anyways, so if it could all
+> > be changed in a compatible way it wouldn't matter.
+> > 
 > 
-> This series describes CORE and INT2 as the DPU power domains,
-> updates the DT bindings accordingly, and explicitly attaches both
-> domains in the DPU driver. DPU performance-state votes on CORE
-> are propagated through the genpd hierarchy to MMCX.
+> In one case we are only adding a new node, but if we were going to change
+> the already existing parent, well we tried that before and got told no
+> even after verifying there was no compatibility break[0]. (although in
+> that example we going in the other direction, "syscon" to "simple-bus",
+> but it was changing this same exact region just on different device)
 > 
-> [...]
+> > > > So get rid of this intermediate node. If "syscon-reboot-mode" doesn't
+> > > > accept "reg" instead of "offset", then make it accept that.
+> > > > 
+> > > 
+> > > That feels like it defeats the point of "*syscon*-reboot-mode"..
+> > 
+> > Having a "reg" entry does not preclude using a regmap. All "syscon"
+> > means is provide a regmap. If a node has a MMIO address range, then it
+> > should have "reg" (even if Linux doesn't currently use it).
+> > 
+> > > Maybe this devstat region being so simple could just be added to
+> > > the trivial syscons list in bindings/mfd/syscon.yaml?
+> > 
+> > How? Those can't have child nodes.
+> > 
+> > I suppose you could make the syscon-reboot-mode driver handle the case
+> > that the parent node is not a syscon. It could create a regmap from its
+> > own node (using reg).
+> > 
+> 
+> I was thinking we would have that driver take a phandle to the syscon node
+> to use. This is how both neighboring compats "syscon-poweroff.yaml" and
+> "syscon-reset.yaml" do this, they take a phandle + offset. For some
+> reason "syscon-reboot-mode.yaml" only takes an offset and expects
+> the parent to be the syscon. Would be easy to add the phandle support
+> and still use the parent as fallback for compatibility.
 
-Applied, thanks!
+That's probably because syscon-reboot-mode.yaml is newer and making all 
+these bindings a child of their syscon is strongly preferred.
 
-[3/3] arm64: dts: qcom: Add INT2 GDSC to Kaanapali DPU
-      commit: 92581d4fe83a584c0013bee5937cc4d3baf919c9
-
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+Rob
