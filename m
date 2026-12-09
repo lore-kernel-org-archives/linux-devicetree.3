@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841014;
-	b=r/3z6J8SO220g61GtBWuPAEJSty4d2roFuye1h3ue283J+3Iooo9Nicv9aNR5YXi4h0p
-	 X8nYU1p1XYa4oti5111t8bz1TI7mA3rwtAIRmDWuhXg9in50hP7Bkqwn5XK6MnyzlAPGh
-	 tUZnKuHfEpbi0gP0dQk3IfIj+WAPMmYG7JV8kEMcc0z1nKD5mBhxQInPYYv5zJpU24jfn
-	 jvekFMb1xlRLEdNu8w1LFb08C7bFBsea2yg1fm8/q7ucSGcc1qJGQTGGVHRHzHah/qH8Q
-	 BQWfL7wCJkwBIHTytjJyR+zf2jI119gZceNMRXBZao/FnRssbqnT9T/DR30GY9oTD+g==
+	t=1796841067;
+	b=oHYQ8mnwDwBWQxLtgLGArcASkBTjfbmXcv76I7xtTVbqKyOqTv60mztcTaFrO8pIHUP2
+	 0Q6FnozsRJtGA9nHP73gNxcUCS3P1prv6S1KcJkahRLVmWlHAI6vRwjAp+CY8RiuaiAiu
+	 7aaok36UvFBg54ZP+g15+mDJU3i7hmIQYra8JxZgwGndcGzUGiDLQYNurErQaUXmSas0O
+	 9x+Y2nLml83S2pN53KXaaRQ2r3N6HTzsEZOOJkU5WNiZmf/3EUhFSBvUJJsMXWHi5qZ0G
+	 XhjvTxOHYhKQEyDPQUMEEZVM3P8W/EjON5EBGbuMJM18HVexadiGF1Im1SgnfZqMPRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841067;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pGWMqP8kmP2eWA79NviTyoF3Ajz4dOj1Nenptl77Dak=;
-	b=1b2P8puGcWzwfnKd2aAI56buqA6iZPr20F0ghOexk0JobtfcKnwfUXd5ScRFwD0k8lfl
-	 oqq8hl85yLzFrBMUmv5+9+FEGp+o2RRHzKSxAUPTm0CIZLKSe79VlPNNJbr/rE8kTJ0Ol
-	 PQXdk/jnaInBLtyQhvO2s7Oxm2t8hxDDKeJdkbwA3ikTDU+C2TfWDrWU9dytb8O7KHn2T
-	 NmQgXV6nQm8VwjjLJkbyIQBFc+k/nGy4VQi5p3Yfvb0kAxDwvFikTcUKF3aYhh7qxfPZE
-	 QyZE9/V56XS7BoJPh1ts0JofxR3NyUqavnYMVCUOuv3UifetCTW9E+P/Fipd3mp77Iw==
+	bh=YbS3eckGw2ckUeu5YsB2ozNdKBALPTKVrTjKWBCezV8=;
+	b=hsCslTj1UBnWcwFgpsxkaRijK2M7v5cLj1jp75eeOBV6BvdPUewUl8anRa7XpWFEMsi8
+	 OwRha/u74x3TT8sbG4kc9wsMYG5XiOhaQ/0n5C7ylKizSoRWemqqi/yjBgG3DX1Y4oh46
+	 aPvraTHhq1qq/NltS/foQzUZRy6Z/M/T5tuIW4uTtLUPavtSPB+YI+b4KZsGa/PuY94dn
+	 e7NQ2EIGyr0kLhldxS3eyXBapT27we6E2Gv5lpW3SJt1vm7qoct1+iJVN9iU9Rj5GCOQY
+	 FdatRskKKiUl/hTWQ50RgQ/vdYH793peuCI2gpLfdJCa0m8AN26xMOHfrz6AlfNJEow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdfAPOqg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2sn1miA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 541D7606A31A;
-	Wed,  9 Dec 2026 18:30:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 615AA606A31A;
+	Wed,  9 Dec 2026 18:31:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdfAPOqg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECA5D1F0092B;
-	Wed,  9 Dec 2026 18:30:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2sn1miA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E08891F0092B;
+	Wed,  9 Dec 2026 18:31:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841013;
-	bh=pGWMqP8kmP2eWA79NviTyoF3Ajz4dOj1Nenptl77Dak=;
+	s=k20260515; t=1796841067;
+	bh=YbS3eckGw2ckUeu5YsB2ozNdKBALPTKVrTjKWBCezV8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cdfAPOqgt4K6cwKCqeo8lSbY1MGRMY5NlY9XSxnKlzddBjREOoXOIyUiobQAhQuHs
-	 2P2M3BWJe5ppJlVaRvsTTSl+KKhcXXTG17zG2UdycHdlnnVQ7mU1qShkkBq5Yh45Wr
-	 o4RdYv9liHP8OhRjeKOFV6JnlR/vBGjjlvidx/xFtnd3LlpQlLVNA9Vffs/MDm+fSD
-	 fLplQF+i/u8pystoaQBAQ+L/KN7CDvrBw9G9/0L45ZMUITQUYLcDrF9umkrGkfR2jq
-	 uWz9hjbbwzYnJ7CzzWZ4ZA9T8ceiLRvc4lsMjOaROtbj/VwtuFGHEG/4FTh/dP8BcL
-	 2yV40MyohhfmA==
-Date: Wed, 9 Dec 2026 18:30:10 +0000
+	b=G2sn1miAfYMe6K2WDsrL3VRNd30Q2aEmspRh1Fn/V/J3PLmPkxL91fE04Ed8LNctT
+	 aex7bZoYyTR0lb922B5yjj7tnb1KT6NV5r7dDYIGmqn2qurRIYAQre/Dzb2x6ELUdR
+	 RdKnrj9bKwhZHPE0fdxiG8uKQu6l10ENIlenexOzJIq3mRkdXI/hX8uxJk3SkncvCu
+	 lkD3Fv2nE9XH7fn5q2np2+0K4C9LW5Y23HQWubJYGBVySrmRer+k5A4JieO/rbKahI
+	 74ZYe2MAb4XRHidtKA1GFS6Fu7winVsl5lsvfAeADWNKBC2agZkV6jo7IUwN58Uaaa
+	 PHUAPv6FnWR9g==
+Date: Wed, 9 Dec 2026 18:31:02 +0000
 From: Conor Dooley <conor@kernel.org>
-To: Baineng Shou <shoubaineng@gmail.com>
-Cc: vkoul@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, Eugeniy.Paltsev@synopsys.com,
-	Frank.Li@kernel.org, dmaengine@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: dma: snps,dw-axi-dmac: add
- snps,axi-max-outstanding-requests
-Message-ID: <20261209-mankind-unbutton-542e46eb2b18@spud>
-References: <20261209024535.1817372-1-shoubaineng@gmail.com>
- <20261209024535.1817372-2-shoubaineng@gmail.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: linux-renesas-soc@vger.kernel.org, linux-media@vger.kernel.org,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/2] media: dt-bindings: renesas,rzg2l-cru: Document
+ RZ/V2H
+Message-ID: <20261209-little-clamp-aaa983a923f6@spud>
+References: <20261209-b4-mali-c55-renesas-cru-v1-0-af710f42ded2@kernel.org>
+ <20261209-b4-mali-c55-renesas-cru-v1-1-af710f42ded2@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,87 +66,61 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="p8piFhyE89vSc1s1"
+	protocol="application/pgp-signature"; boundary="d6+p26X0DTAaG92f"
 Content-Disposition: inline
-In-Reply-To: <20261209024535.1817372-2-shoubaineng@gmail.com>
+In-Reply-To: <20261209-b4-mali-c55-renesas-cru-v1-1-af710f42ded2@kernel.org>
 
---p8piFhyE89vSc1s1
+--d6+p26X0DTAaG92f
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 10:45:34AM +0800, Baineng Shou wrote:
-> Add the snps,axi-max-outstanding-requests property (1..16) controlling
-> the CHx_CFG SRC/DST_OSR_LMT fields for memory-to-memory transfers.
+On Wed, Dec 09, 2026 at 01:07:29AM +0100, Linus Walleij wrote:
+> The RZ/V2H(P) CRU uses the RZ/G3E register layout and resource
+> interface. Describe it with a SoC-specific compatible followed by the
+> RZ/G3E fallback.
 >=20
-> The generic "snps,axi-dma-1.01a" compatible is shared by several SoCs
-> whose integrations differ (DMAX_MSTIF(i)_OSR_LMT delivery options, the
-> interconnect and DRAM controller behind the manager ports), so the safe
-> and optimal limit varies between instances of the same compatible and
-> cannot be hard-coded per compatible. This mirrors the existing
+> Signed-off-by: Linus Walleij <linusw@kernel.org>
+> ---
+>  Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml | 3 +++
+>  1 file changed, 3 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.ya=
+ml b/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml
+> index 47e18690fa57..e2768609eb9b 100644
+> --- a/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml
+> +++ b/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml
+> @@ -25,6 +25,9 @@ properties:
+>                - renesas,r9a07g054-cru       # RZ/V2L
+>            - const: renesas,rzg2l-cru
+>        - const: renesas,r9a09g047-cru        # RZ/G3E
+> +      - items:
+> +          - const: renesas,r9a09g057-cru    # RZ/V2H(P)
+> +          - const: renesas,r9a09g047-cru
 
-Then it sounds like these different integrations should in fact have
-different compatibles and not just use the generic one, so that it can
-be determined from the specific compatible. Integration differences are
-one of the main reasons we have specific compatibles after all...
-
+Sounds like this is not valid, so
 pw-bot: changes-requested
 
 Thanks,
 Conor.
 
-> snps,axi-max-burst-len property, which is the same class of integration
-> parameter.
->=20
-> Signed-off-by: Baineng Shou <shoubaineng@gmail.com>
-> ---
->  .../devicetree/bindings/dma/snps,dw-axi-dmac.yaml     | 11 +++++++++++
->  1 file changed, 11 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml =
-b/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
-> index bfd6d67a98e6..2bfe7f3041d3 100644
-> --- a/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
-> +++ b/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
-> @@ -134,6 +134,16 @@ properties:
->      minimum: 1
->      maximum: 256
 > =20
-> +  snps,axi-max-outstanding-requests:
-> +    description:
-> +      Maximum number of outstanding AXI read requests and write requests=
- per
-> +      channel for memory-to-memory transfers. The same limit applies to =
-both
-> +      directions and all channels. Peripheral transfers retain a limit o=
-f one.
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    minimum: 1
-> +    maximum: 16
-> +    default: 1
-> +
->  required:
->    - compatible
->    - reg
-> @@ -187,4 +197,5 @@ examples:
->          snps,block-size =3D <4096 4096 4096 4096>;
->          snps,priority =3D <0 1 2 3>;
->          snps,axi-max-burst-len =3D <16>;
-> +        snps,axi-max-outstanding-requests =3D <8>;
->      };
+>    reg:
+>      maxItems: 1
+>=20
 > --=20
-> 2.34.1
+> 2.56.1
 >=20
 
---p8piFhyE89vSc1s1
+--d6+p26X0DTAaG92f
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmeMQAKCRB4tDGHoIJi
-0hCAAQCR1Q+cR4IXY65Y9XTmvXP+9k+sL/+0jRD8e65urIqX6wEA5C8sXoy/lg/l
-hlvb5pPvqfQSL3gg9Jq5hLfUvzEObwA=
-=ppLk
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmeZgAKCRB4tDGHoIJi
+0kANAQDOggzahx2Pq+M6w/+aw3HaFeOybkvCLGj4x76wfsG8sAD/ZO6i8G6SbT4T
+QmDkvfGZF5xgzrBNpxtAl9X7UZA7pQ8=
+=GWwv
 -----END PGP SIGNATURE-----
 
---p8piFhyE89vSc1s1--
+--d6+p26X0DTAaG92f--
