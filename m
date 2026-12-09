@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830879;
-	b=B/LzhSSWSE8khj8x/6bE8JXT21if+GP011Wh3jImAUM5wXBy2xpBg1JnhLgqT4lxD4PA
-	 inIak6csxFKiHoFn2uyA8nOZp2sBXI4pZaJ40U8zjS+S7Hyh/Lu4eCtalCeGJHr0w0qmc
-	 FMgLQJMXyTynkHzNauMMNEOZw/3MqcOKJra10lKp8O2P0gMrcjyiIcTRf457H+E9B2hEr
-	 M8HwI9GX0AwXiEy5/66BLRk9uQpvkJWM5oFio6slvWhuPJGT7rtWj5BWP0f93UyCQqsUl
-	 GN24RQgkizMFXgG1Jc82AEeetQjR/WFOf7/+lxrc+TPqqlDXS4APnDt7XdvUOSbX9kw==
+	t=1796831036;
+	b=AHr09YoUE3jCVawZ1pbO6rQXR2/oCn9TRj9yqmVUsGqqoaatT+hfiFJMdcTqYWTizpgU
+	 qWAy+wy+I2ixcI3SfFGm/u3ELcdA+DCi9nkwT8DNQViifrgWmtMAM+xV7nZlZ3JSoUfVF
+	 DvlNSy/7e+l7O53SgQCITN8S0MPVwBHhOdxucJI/NuPC6x3K/1ywIr9Kv8kEp+UuaXCmg
+	 qsFc7oL4eP/jyA1Fj+4AAlYNAnNTzlqdSioax1pmflADWzQvPQh9mE1PdLyoyc+nZs+9A
+	 vXCr0UzChlwIZOhBGEx343c0+W1dnmkxvYZwh05AF1YYWZYbcjmAE06ld0WdHV18YSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831036;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wqu3H2+wzDuPuMSdlHK5IySQN6Bnxthd1k784GGxWgo=;
-	b=uFNrMexkQxs0wFUMPgDyuAGpUI0MFxs/hpYlqqk3coE5aMAWBJVcxqgjuwTn0sEs7pMg
-	 XB5STBxyrdl0AiGXzSosi5/mCCGZZGFlClax64/hm7NctUMxeDboB/srXWgkRb0OD47VN
-	 UvHx+OddgwBSpuvwrLnayjdFyZDtxqtBLdBZ5wKwWkOW4DTNFB5iJ0V8Map4dnPq/XnvD
-	 ZnkvBYIrAj75cYAIbpbiTDyczLaUfN5RseSA6pgLn/vlgjrFg6Ff72AxMAlC0ftJo3BdL
-	 0iyMOf6cSkx7FH9Rp6j4tJf7kKWNrlKOLeraRaI+DWwBu19RK3VNx6hxNR2a1tjyqDg==
+	bh=yTEs9Nm+uRTSQrh8db9tanjb5cpGkY7jjT/AVfVZ2kU=;
+	b=XCCqKkP2UQj1sqlDsN8x+ryiLTblg6UDjnS99WQlOWTH4k33dufHocys5UrDdgq9MtCR
+	 qjkx6XEg8LCXJszTL3u7SbSncPwz9e7G6eW0dVFsUKxJl4iTv5UVTYhIEn8I4JmleBZ/y
+	 ctFPWLFDqFP44hV4YkOb+FzblzFCGbyH/taX5ikNgM1Xiw+aO0YUV2YA0KlSf6H2j6HsZ
+	 lw+/yvQvTHSCmy0mHR1qKLUTcxsKbJqZXmBsfWWLEtd/KJahPmks8AbzO2dMvkeCFGZIZ
+	 NRho621deqcR3n09mTBkjdwOyttwuujBOzVGK3DDZngi9HaITCGuyDPwjVH/eQGUNsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrGLawit;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsVptziK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E23606A31D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 15:41:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CC7606A31D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 15:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrGLawit
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F4961F00A10;
-	Wed,  9 Dec 2026 15:41:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsVptziK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69D661F00936;
+	Wed,  9 Dec 2026 15:43:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830879;
-	bh=wqu3H2+wzDuPuMSdlHK5IySQN6Bnxthd1k784GGxWgo=;
+	s=k20260515; t=1796831036;
+	bh=yTEs9Nm+uRTSQrh8db9tanjb5cpGkY7jjT/AVfVZ2kU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jrGLawit4UDQc58S9QjhiK8Is8m79DIEHliLtehksSNZ/0DgNHRCuxsoFGAjiPBDy
-	 mM4DJ/+xJWo6Mow/zycvJ3wCwNU1SfMdzWv7ZqW7p+xzWW8ZBHC4pAMtDneuaY6a0R
-	 5wNq+6lao3rmUjmE7OFg2GHhELeprxf6bdU2k3DBKqXrNusVLu2MNAJG3mb/V+3pss
-	 rs5Mg8KNoKOS1HyTztJ61+UQhy+5LAyVoYMZCHv98MMz4nFj3HDxNMZcMY4TSiQGNw
-	 uHf3TiaDiEZfGisW66OVedVe9S1iJbvlp/2cDdHF/DsmYy5kjfgoa9gE8bX4esprDr
-	 xguOZiSepNxag==
-Message-ID: <sashiko-outbox-259081@kernel.org>
+	b=NsVptziKznpLB1weC19VqcbHGETpMFUxGVO7dFCb+Y9K7pd8VwvksxYQAyLuQfqY+
+	 dRdX7Shh0+ajSbn/MmZwD6NQvK7WoHpiefSDeHNQ5r+Dox0Ku/BezDcu0PzXUPYmkm
+	 TJJ/Nwk2VHKHW4lf8/nYKLo1raJcpMUCLqZpwz46YZ4yi79ggZ7DU9y4BCNabFuAwZ
+	 kwVWii90z5WMMHRopvskjL6dQYRdKP8TPJhAtxOZXz/+LdyCnmmlIA9wJle5mYrN1G
+	 veiu5lPG+6Q1mwjpm72p1Rl0Wd+QdgV21rS6or+L12283AfxSHUfIxbv3tfHdrQcQT
+	 QJCGhqOUh1qtw==
+Message-ID: <sashiko-outbox-259086@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: reset: add Metanoia MT2824
+Subject: Re: [PATCH 2/7] arm64: dts: broadcom: Move RP1 instantiation to
+ common dtsi
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmVub8OudCBNb25pbg==?= <benoit.monin@bootlin.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-mt2824-reset-v1-1-7cf101ce9e1b@bootlin.com>
-References: <20261209-mt2824-reset-v1-0-7cf101ce9e1b@bootlin.com>
- <20261209-mt2824-reset-v1-1-7cf101ce9e1b@bootlin.com>
+To: "Peter Robinson" <pbrobinson@gmail.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261209153639.727669-3-pbrobinson@gmail.com>
+References: <20261209153639.727669-1-pbrobinson@gmail.com>
+ <20261209153639.727669-3-pbrobinson@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,44 +61,69 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 15:41:18 +0000
+Date: Wed, 09 Dec 2026 15:43:56 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: reset: unregistered metanoia vendor prefix in
-  compatible
+- [Low] arm64: dts: broadcom: undisclosed RP1 USB and vbus1 move to
+  bcm2712-rpi.dtsi
 --
 
-commit eeb8a6508aaba33c2a65a98b4c2fd9b533939384
-Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
+commit bedc3ae48e751bb5a25c598b6c7903192893490e
+Author: Peter Robinson <pbrobinson@gmail.com>
 
-dt-bindings: reset: add Metanoia MT2824
+arm64: dts: broadcom: Move RP1 instantiation to common dtsi
 
-This commit adds a Devicetree binding schema documenting the reset
-controller block in the Metanoia MT2824 SoC.
-
-> diff --git a/Documentation/devicetree/bindings/reset/metanoia,mt2824-rese=
-t.yaml b/Documentation/devicetree/bindings/reset/metanoia,mt2824-reset.yaml
-> new file mode 100644
-> index 0000000000000..a1cbc08299278
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/reset/metanoia,mt2824-reset.yaml
-> @@ -0,0 +1,40 @@
+This commit moves the RP1 PCIe2 instantiation and RP1 USB controller
+configuration from the Raspberry Pi 5 Model B files into bcm2712-rpi.dtsi,
+and moves the RP1 Ethernet MAC assigned clock rates into rp1-common.dtsi.
 
 [ ... ]
 
-> +properties:
-> +  compatible:
-> +    const: metanoia,mt2824-reset
+> diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi b/arch/arm64/b=
+oot/dts/broadcom/bcm2712-rpi.dtsi
+> index c8eda8ebd3280..016c357eb1514 100644
+> --- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi
+> +++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi
+
+[ ... ]
+
+> @@ -101,6 +126,23 @@ &pixelvalve1 {
+>  	status =3D "okay";
+>  };
+> =20
+> +&rp1_gpio {
+> +	usb_vbus_default_state: usb-vbus-default-state {
+> +		function =3D "vbus1";
+> +		groups =3D "vbus1";
+> +	};
+> +};
+> +
+> +&rp1_usb0 {
+> +	pinctrl-0 =3D <&usb_vbus_default_state>;
+> +	pinctrl-names =3D "default";
+> +	status =3D "okay";
+> +};
+> +
+> +&rp1_usb1 {
+> +	status =3D "okay";
+> +};
 
 [Severity: Low]
-Is the metanoia vendor prefix missing from
-Documentation/devicetree/bindings/vendor-prefixes.yaml?
+Should usb_vbus_default_state, rp1_usb0, and rp1_usb1 be moved into the
+common bcm2712-rpi.dtsi?  The commit message only mentions moving the RP1
+PCIe2 instantiation and Ethernet MAC clock rates.
 
-Without a ^metanoia,.* entry, make dt_binding_check fails to validate this
-binding and its example, and scripts/checkpatch.pl warns on users of
-metanoia,mt2824-reset.
+In drivers/pinctrl/pinctrl-rp1.c, the vbus1 group claims multipurpose pins
+GPIO42 and GPIO43, and RP1 has several vbus pin groups.  Unlike the SoC usb
+node here and the other RP1 peripherals, this enables both controllers and
+binds that board-level pinmux in the common file.
+
+Any future BCM2712 board including bcm2712-rpi.dtsi (such as a Compute
+Module 5 carrier board) will inherit that configuration unless it overrides
+it.  Could these nodes stay in the board files, or be documented in the
+commit message if every board sharing bcm2712-rpi.dtsi wires them the same?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-mt2824-res=
-et-v1-0-7cf101ce9e1b@bootlin.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209153639.7276=
+69-1-pbrobinson@gmail.com?part=3D2
