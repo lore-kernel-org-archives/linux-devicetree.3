@@ -1,73 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844827;
-	b=GGz5cgF+cmu9rgWHPdoNcljPE+rM6CBEd4i/iJJHwsdzKhE8abTw9MrQ65rssnOTslB7
-	 dO6s8npAacWaQwVrHYCg6IHjwqfFG+G6NlH4SgZmhc7bKJZ1HdowgYahFuTo7LNGgAERy
-	 WbZqmaLQHjn9VpOCkbxmIZBqO010uZkVPo7amC9GWEXLolagAAoMMqJ3LUkSCdx2UTzQJ
-	 Yw6SLPOQNc+zEsSxBRnm0HBpBdWfQzjwkd4LHOSuarPLT+RW3cfHjMVit6YzeBuO3Pz52
-	 Ua4ZBIeAjcr8w51yLC/8a81ev/J80qN+8qwnnKb4GN5xMnLNaq7nLpUGQNX7Po/IOJw==
+	t=1796844862;
+	b=e7KWVNVacVqN6jHEyKZaeiKlNQVTEHQNNbTyDrUIIW9DbGfA7C6LpZWzhiONOFT5/sAk
+	 JY9Y5ZPBphEHb15mwpYWA1xyGtJY9da6cEcjP0cKM55/bTOOHDmZnahjjGMnzgFzO7e8s
+	 DKkNGxkoKMGsnUK14xZxD2Hgr7aoXG1qgLa06vjIlIOSArBJCCx1SMEVmDkGn94XB2ghj
+	 ZGS0tOSGigAn09ASyn7zX5Kwg5tqvAN5bJwoUZZbvnsuK/o7skRMdSaBpMxuIeARqZS8m
+	 xLQXEcSB1YW76AkcFpbRpuH1T2xy31A1HUiiJD2gSWxkWFHwSRhzBzxPRGyvoiZaMtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844827;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=GKgWdRZsu0F5CMwtKA5+BsAPzw1Zj+5NOCLgvyx0jSZCGFtdV93qL53SMliwFTwGIU4u
-	 KnjW0HG4z/w5iHpYdDrhBLivzSb3b4nvLyBxsK/86JqjxYhrAEdNlbWiIeHFhufYqutBj
-	 VihINK1yjxdelHiHQDWyKbv1Sh217mYE5gsUwq0ViHGrnefjlgN7oow7z8yWT1p30H8bL
-	 RBIflvJQaBpZsy25CDCfX7KDTRe7YQQmDEL+dIEwjRihSEHlTTYihFA/63FSKJYKDkqcf
-	 bcTZPH2fEFFl+Gc7f+Hq006cFIxlDXyWI6aqERu9zfguRn75Zsh5IbClrpw2ndAVcyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844862;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=hOR9Izm1nQM2aHwtob4eaUIbwqydzu86iJJ/e4+OnGo=;
+	b=NMrUL3ITju6rspc4aRaL1NlOWsMT4D80WE4H8o8rDF5u5m5k46CRBrwMGODwPDZHJHT5
+	 nFBVOacMNkiF2l8jmchp/zqIIsNEI0ldzdNS/DgsaziQfRJFnCxacWsRdRooSY4yIkge8
+	 JAVz1Md3gaiWdaz7EHEAWO/S95Nu08sT2bY2gdqFrJsr5F3JHFijc3cId6hCTrr7+uRue
+	 veYygq70EUuyXrVDw9taDPUY7Xih7PHBec7zl2VKlHdqg2L/qrAUuHMPbL6UV+Yl5vk4O
+	 Qo0fSl0dTJE9Zu3RzD58MPkbUzZHotdRh49buuaSY907yMUXzyqAEGQWh3tCPgQ+ANQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=de8loQDi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTHJjZNj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FC68606A31D;
-	Wed,  9 Dec 2026 19:33:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C552606A31A
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 19:34:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=de8loQDi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E24DF1F00A06;
-	Wed,  9 Dec 2026 19:33:45 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTHJjZNj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90A5F1F00936;
+	Wed,  9 Dec 2026 19:34:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844827;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=de8loQDimiXt1VttHU35/eOHDAQ6y9qUYj+fFmRoD3xtzCj2bmabAXQ/X7JSm1uM+
-	 362CZOO9Es8lCwY1SxBryeZDbF9gDdq998Kz/fBuQrLFKglgRnvL5GZv9m+fQjUXp9
-	 4ANpBtSSeW6dgeyzIkw43MX9QZ2gws+qYbuxhLUgbzf+CNKSeiNfdMYHzOwvRgcnft
-	 g5aBowYLo9Hx54rdiat3aJb6KvSKPReGYqATvsxsMOfrxprnF/MJqmCfOzOn39Y9sp
-	 Q/FA3hZYPkCbkP+eeQ3R/GaeIaQtEh3H6U/CaB4tlSu8RxshSQlpRHZA+nRxsK6xol
-	 sHgp5JE4a8l1Q==
-From: netdev-bot+sinfo@kernel.org
-To: Christian Marangi <ansuelsmth@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Lorenzo Bianconi <lorenzo@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Philipp Zabel <p.zabel@pengutronix.de>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
- Justin Stitt <justinstitt@google.com>,
- "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, llvm@lists.linux.dev
-Subject: 
- Re: [PATCH net-next v25 00/15] net: pcs: Introduce support for fwnode PCS
-Date: Wed, 09 Dec 2026 19:33:45 +0000
-Message-ID: <179684482546.3307.9219086892578048063@kernel.org>
-In-Reply-To: <20261209192644.816952-1-ansuelsmth@gmail.com>
-References: <20261209192644.816952-1-ansuelsmth@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1796844861;
+	bh=hOR9Izm1nQM2aHwtob4eaUIbwqydzu86iJJ/e4+OnGo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CTHJjZNjUmmct4Byko8db2Jea6e7JBKlW6hwfMO5d6cSiBQShvlzFSMwW5tTigRRM
+	 tYCwtgksvnJr/OYxdL4QU+FONwo4n5AFWnnrdEfu/PIPncCSA5rhBoEBEOqwpPg+1o
+	 fRY/MjOOwljqbgypjOv4s5Iqif9lliC0+Hiu3xsaUI2GNQ5w30Hx74LfqCymZ7jTkm
+	 MgdlD6O7IJdqB5Zd+jI2OTiUuKCIPUc+uSvjRzn4NX0NWfWc5bUYf7AIVd5P1zfpS7
+	 uJMtfLbUpszDJkeW9EVdcsi8XpfYSEVOqTbPz1TagH9/91H3V5QmMCIdW1TKLa3ESc
+	 u1MEqStgUR3GA==
+Message-ID: <sashiko-outbox-259505@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] riscv: dts: spacemit: k3-com260-ifx: Enable PCIe
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jennifer Berringer" <jberring@redhat.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261209192408.2214327-2-jberring@redhat.com>
+References: <20261209192408.2214327-1-jberring@redhat.com>
+ <20261209192408.2214327-2-jberring@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,26 +60,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Wed, 09 Dec 2026 19:34:21 +0000
 
-Hi!
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] riscv: dts: spacemit: undefined pcie*_rc labels break
+  k3-com260-ifx.dtb build
+--
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+commit cf0105c1a4f889d258093fc66faa2f5730b90419
+Author: Jennifer Berringer <jberring@redhat.com>
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+riscv: dts: spacemit: k3-com260-ifx: Enable PCIe
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+This commit enables PCIe nodes for the three M.2 slots on the K3 CoM260-IFX
+board and adds the corresponding pinctrl configurations to k3-pinctrl.dtsi.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+> diff --git a/arch/riscv/boot/dts/spacemit/k3-com260-ifx.dts b/arch/riscv/=
+boot/dts/spacemit/k3-com260-ifx.dts
+> index c5c5e6d449186..4cb7dfdcf7acd 100644
+> --- a/arch/riscv/boot/dts/spacemit/k3-com260-ifx.dts
+> +++ b/arch/riscv/boot/dts/spacemit/k3-com260-ifx.dts
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+[ ... ]
+
+> @@ -76,6 +84,43 @@ eeprom@50 {
+>  	};
+>  };
+> =20
+> +&pcie0_rc {
+> +	pinctrl-names =3D "default";
+> +	pinctrl-0 =3D <&pcie0_1_cfg>;
+> +	num-lanes =3D <4>;
+> +	status =3D "okay";
+> +
+> +	pcie@0 {
+> +		vpcie3v3-supply =3D <&reg_sys_3v3>;
+> +		phys =3D <&combophy 0 PHY_TYPE_PCIE>,
+> +		       <&combophy 1 PHY_TYPE_PCIE>;
+> +	};
+> +};
+> +
+> +&pcie3_rc {
+> +	pinctrl-names =3D "default";
+> +	pinctrl-0 =3D <&pcie3_0_cfg>;
+> +	num-lanes =3D <1>;
+> +	status =3D "okay";
+> +
+> +	pcie@0 {
+> +		vpcie3v3-supply =3D <&reg_sys_3v3>;
+> +		phys =3D <&combophy 4 PHY_TYPE_PCIE>;
+> +	};
+> +};
+> +
+> +&pcie4_rc {
+> +	pinctrl-names =3D "default";
+> +	pinctrl-0 =3D <&pcie4_1_cfg>;
+> +	num-lanes =3D <1>;
+> +	status =3D "okay";
+> +
+> +	pcie@0 {
+> +		vpcie3v3-supply =3D <&reg_sys_3v3>;
+> +		phys =3D <&combophy 5 PHY_TYPE_PCIE>;
+> +	};
+> +};
+
+[Severity: High]
+Are pcie0_rc, pcie3_rc, and pcie4_rc defined anywhere in k3.dtsi or its
+included files?  Neither k3.dtsi nor k3-pinctrl.dtsi defines any K3 PCIe
+controller nodes or these labels.
+
+Because arch/riscv/boot/dts/spacemit/Makefile builds k3-com260-ifx.dtb
+when CONFIG_ARCH_SPACEMIT is enabled, these unresolved label references
+break the dtbs build in dtc.  The prerequisite K3 PCIe nodes in k3.dtsi
+need to precede this commit.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209192408.2214=
+327-1-jberring@redhat.com?part=3D1
