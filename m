@@ -1,47 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824499;
-	b=uZ2hijMp4UhzqbYTupC835smTNMVFkHCF/qaE85++e0PKAlZ/GwXEVrQIEg14lKk5vfM
-	 r3PF9wa3uljFPEKDz0WhsMgqk3jIU05YJd1d0SCm5uG4I59PEfqJub3+kHhJ1xu3dgj/o
-	 kYzTvHfIpYcfQwFkMT29V8uocFplK/P2ZLqycfDRMSwPTzkg/kznilOXno77p5hl09xRL
-	 ULArPbfXGWhMnksHBgjKo0a95+Q2cUppi0ImQdhHkLeXDC13u6Ou235g3vPi9YDWraOhX
-	 upYAVHAjg3HhMpM4O3lcfg7CjbPi4zNmvUfsUzaLjO0s9QC7/lRT/+MhcCzz8XbGrpw==
+	t=1796824526;
+	b=S5gZC8EbNnVcrimDO1+r+/+alha6k4yiDFv2OjyVoBFyTZJEeplMb//+shMRcVYAA3MS
+	 cjKN3uzQHLYbxP3inLKG19NJmgdmm2WcRcf3RBVVI8RKyM6QgxUvRHJsmeinHcscNtl6A
+	 GA88qM86xsIho4blUL5wTwEEFvI6rQKtg2864Ponf4b6cOh1MQ6g8D7NDg/Gm2oNcuiKZ
+	 x2P6vJCGxZBwceUDgiZQrnNlWLneQII2v8ysYCAohbgEsM5G4C2OeT6Za5NGHOn2W885j
+	 4EDSWcNCqEwWIy2exj70+/xVeGTgEd8dPeDd17qd7diLgf8B94Z/hgrFRAoI1CcOubg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824499;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Zc2Yng0nHxsMZThhrhDkuB5m6mf7Az2I6aqZduYd4KM=;
-	b=J655IfbgMmwlw5TlGwGxvYkzSucNou/Mj4KkEQ6oycgWUcjfGOmfCzWT//qjMmZvt6s7
-	 7ziPw8Nm5F+VmlQSIUUUsnCFjCGsoQUXPN5SMcFrXcJBKm/JQfW8dLW1Fr5dnUZWL5Bd/
-	 XMpJDTRCm3t1LkYC4KfH9F0Rf3AVJOQYrgAgbHUEiSG9gnJn32b5oYCsFMc7+rj+D5I/D
-	 2qPdOPtMf3ZLDeJLPPG0d8XD5IGe3tbk1pAKF0CymKIi3UM8XpE4jYshYMmH/QikNQBOc
-	 7RRxnMT9P2KFtgC69IL8p4eg9TKaov7o6Qeh7EY519nT4ldZ/n392AHx+mKzyohrIyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824526;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=GXZuIO54sDHmAR38hPhUKxQcYpHdeFEipzWPrFK3FYY=;
+	b=rXouG4wpNsYPzzdRpIx7kgnV/x3/JKxvIZy+H/AoT5An0c7YS8hw1H2/La7lx15AARl6
+	 cq2lwttG6xKxwvfvB+NsKTIhJR6r9f+j491RmAi23aHlbPoT9MpwzVkT/dbIya9mQ5H1Z
+	 K8WqgUlHgNC6UnpFXmOmW0iuA5lcgz5WUagYYH5/rPvVnfMcYcBEES4JkbUsV3A8fRq18
+	 +BgwW77pZTEvvSb7U1xrSVdr2CfIkGIBF+nhk3m/JCiL7QHLNwTBfvx1w69p/Kpdf8eZ6
+	 FEUnC850ZRwlWz+CCTzs9U32b0JB77zM5wi1keJMxQhAR5P5LObaaZT9hxBRyXlE/6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jF8uiOmF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=I7mTVVM0;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3EA606A31D;
-	Wed,  9 Dec 2026 13:54:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16CC606A31D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 13:55:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B16CC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jF8uiOmF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 015431F00936;
-	Wed,  9 Dec 2026 13:54:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796824499;
-	bh=Zc2Yng0nHxsMZThhrhDkuB5m6mf7Az2I6aqZduYd4KM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jF8uiOmFnW5ftWTgcod7h+yUYdw0R/pq2TJWnP7CcoCb87W34uRKe1UrcOTRxRZHd
-	 TlWngxV6vCJ93PYiaX4e/BT8SBFGqPZc+D/tYhxW/jBSS2tCXXBBT/DsVrJdvtxTqm
-	 ucsBDv938IImNT+Efec4G03/o78bBJ7doNpZgNi/yxPM6Ih3d63OXq8B9CRwyNWv1K
-	 F5Auz2RIJHVtP/mjDiEWGsCXDB7urbf3WQVruzu3KzXgSOrnENm9G1VHuihmFY048e
-	 LOif25ZEcQQuSlKP/r+wlqJvQ559yia9+jp7a5NxXYy5k/dwvD1OPL5/pvBfNFdwo2
-	 m44+wgxCqrbzA==
-Message-ID: <a82e322f-9bdf-416d-ae33-c3a3f770b499@kernel.org>
-Date: Wed, 9 Dec 2026 14:54:54 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=I7mTVVM0
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 29697C08CA2;
+	Wed,  9 Dec 2026 13:55:38 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 103DF601DE;
+	Wed,  9 Dec 2026 13:55:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B632011ED1862;
+	Wed, 09 Dec 2026 14:55:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796824522; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=GXZuIO54sDHmAR38hPhUKxQcYpHdeFEipzWPrFK3FYY=;
+	b=I7mTVVM0uMZoRq8AOUmdvmtJxSAkz/Q9qzeDQe70MySOYmUgHD+jgrX9tWsq6s0yU7oYu9
+	UzzgOMqk6FAo7/FyLi7amnuLtLe9N6lKP+7Ya50bslXdmycCvIRlWnikjB4Ygd+zm4W7xG
+	35rhChM6bMXQmvuPHno3c8nd6T4HQV0P4hGngV3miSYXQvVCXI2xRGjsohk60GQtAu9qZk
+	Bb9FLQahljKRHLhsAiTCS+r+66eMNb5yNewDZ599vLXo8RNrD3uYYybCmUxaQ75aGa3ef8
+	iWFA0gJkzJfJAdghOH+voGMI7AUrKLCCg4tanPJm9VdCwVimO28UnwEkF9cOkQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+Subject: [PATCH v3 0/5] arm64: dts: nuvoton: Improve MA35D1 support
+Date: Wed, 09 Dec 2026 14:55:08 +0100
+Message-Id: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,119 +62,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
- adapter register region
-To: Minda Chen <minda.chen@starfivetech.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Rob Herring <robh+dt@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor@kernel.org>,
- "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>
-References: <20261208060048.53286-1-minda.chen@starfivetech.com>
- <20261208060048.53286-2-minda.chen@starfivetech.com>
- <20261209-sceptical-nano-mink-25ade0@quoll>
- <ZQ0PR01MB111159BDEF2BFB3A563A8A27E6552@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <ZQ0PR01MB111159BDEF2BFB3A563A8A27E6552@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43NTQ7CIBCG4asY1o6BoT/WlfcwLihMLYktDSDRN
+ L27tBvjxrh8v2SemVkgbymw025mnpIN1o055H7HdK/GG4E1uRlyrPhRSJjIBweDkqUR8JhC9KQ
+ GMDFA03SVMISaC83y/eSps8/Nvlxz9zZE51/bqyTW9R81CeDQtijrztRaajy3zsW7HQ/aDWx1E
+ 36shhe/LMyW5JqwLFXBRfdtLcvyBq08F0cQAQAA
+X-Change-ID: 20260813-perso-ma35d1-upstream-dts-99f61de2c01c
+To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
+ Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
+ Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org, 
+ openbmc@lists.ozlabs.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 09/12/2026 11:57, Minda Chen wrote:
-> 
-> 
->>> diff --git
->>> a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
->>> b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
->>> index fbabe99e9d5c..d9c492271271 100644
->>> --- a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
->>> +++ b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
->>> @@ -10,17 +10,40 @@ maintainers:
->>>    - Minda Chen <minda.chen@starfivetech.com>
->>>
->>>  description:
->>> -  The USB DRD controller on JHB100 BMC SoC.
->>> +  The USB DRD controllers and the USB device-only controllers on the
->>> +  JHB100 BMC SoC. The device-only controllers are not connected to a
->>> + USB  PHY. Each one is connected through a PHY adapter to an xHCI
->>> + port that  is exported to the server host.
->>>
->>>  allOf:
->>>    - $ref: snps,dwc3-common.yaml#
->>> +  - if:
->>> +      required:
->>> +        - reg-names
->>> +      properties:
->>> +        reg-names:
->>> +          contains:
->>> +            const: adapter
->>> +    then:
->>> +      properties:
->>> +        dr_mode:
->>> +          const: peripheral
->>
->> Entire allOf should be placed at the bottom, before unevaluated/additionalProps.
->>
->> OTOH, why does this device have different IO space depending what is plugged
->> on the board?
->>
->> Best regards,
->> Krzysztof
->>
-> This device treated as and virtual USB device and plugged to server(x86 chip) over with PCIe interface,
+I am in possession of an MA35D1 NuMaker board. The SPI controller has
+been contributed, but:
+1- it lacks a DT description
+2- it does not work with current clock driver
+   [fixed]
+3- it can be improved
+   [done]
 
-No I am confused. This means you described x86 DT.
+This series is addressing #1.
 
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+---
+Changes in v3:
+- No change, just resending the DT bits alone since the clock bits have
+  been applied.
+- Link to v2: https://lore.kernel.org/r/20260904-perso-ma35d1-upstream-dts-v2-0-30ce255a401f@bootlin.com
 
-> different with origin USB with physical port. 
-> The adapter io region is Starfive self developed digital module.
-> 
+Changes in v2:
+- Edit the binding file to mention the new compatible.
+- Add a model and a compatible for that board.
+- Link to v1: https://lore.kernel.org/r/20260813-perso-ma35d1-upstream-dts-v1-0-bb237fd7c3c2@bootlin.com
 
+---
+Miquel Raynal (5):
+      dt-bindings: nuvoton: Add NuMaker compatible
+      arm64: dts: nuvoton: Add QSPI0 node
+      arm64: dts: nuvoton: Add NuMaker board
+      arm64: dts: nuvoton: ma35d1: Drop HXT clock output name
+      arm64: dts: nuvoton: ma35d1: Add LXT crystal and clock-names
+
+ .../bindings/arm/nuvoton/nuvoton,ma35d1.yaml       |  6 +++-
+ arch/arm64/boot/dts/nuvoton/Makefile               |  1 +
+ arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts    |  7 +++-
+ arch/arm64/boot/dts/nuvoton/ma35d1-numaker.dts     | 42 ++++++++++++++++++++++
+ arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts    |  7 +++-
+ arch/arm64/boot/dts/nuvoton/ma35d1.dtsi            | 14 +++++++-
+ 6 files changed, 73 insertions(+), 4 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20260813-perso-ma35d1-upstream-dts-99f61de2c01c
 
 Best regards,
-Krzysztof
+-- 
+Miquel Raynal <miquel.raynal@bootlin.com>
+
