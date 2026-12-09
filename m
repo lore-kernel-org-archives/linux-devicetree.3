@@ -1,122 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846423;
-	b=xlfaDQzCfRfZR4ndDlmTHm5TAjm0eRcuNSqQ7+uKwFvIhL1sP5wHww3SVhJmalh12Qgc
-	 OEYEEVaEXyZpuAevrbNUIWwGSCyw6Ls/APZnC+/jGhYLjDRdVeUR9x2AZE0Pvr3UyFoN9
-	 GS3mP93yM6f1LPJ3KbLHc5HzoiMk2/zsS7jA/+EH1J9vesxoXntZy0FTndokrbYJlzU5j
-	 yWHp9K4z1LfY7OFc2GdgCLbAeF78tc9WGRffwrlpL7F1dHG01fkbl40nuq80GQ95hyN/T
-	 2obGLSHEmpNLj7O8lQNbny8RxMlgc/Arbb9DJpCsz4wXG23tafjzajLOEVwsgWnUl7g==
+	t=1796847091;
+	b=pl5B8mEdHBHhf/JxbWjscLbaceW4xUR41a+SQdXmWxOWeKgdt1UtOsUcODAPbs39JdQ6
+	 lWqKz1yq4L3espg630VE01y6xnEGJ3xQo1K39fdnndlE6vPe4H0pyvtleB5SPvt3k0kxL
+	 nW77oJ/e6v4gQuwEUC5Is2gA+ckHhXZiHjaOqU0MrfIXgYOjVahMXduSrj9IVBaRhFi0P
+	 TAsSRVSkJYuRvjkbrbbZ3Xsm5wsYY7dyax2OEEX0z++mZQjhQqdiIurDKxDyOvHerGbOx
+	 +qXgDQedv1LQ9Y4u3xqp9JtdG0uYUbmHRbz/4goNiZP7V2TfdqDn3U2P7JI24jAqnsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846423;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=49+QhYxoToWN49HoPEUHp8fE2baqBfvK+Q1aqd0+/CE=;
-	b=E0Eve6zb7Pj3kXnr1Z/25w9eGcTDDg3Zk9jh7NFu9UtrYEaLjQ1cIzvPtUPWuzkLhL1U
-	 Z/Ogfk80efB5PHjodxoe+habuYp/2jbwdm6kMyR3tO+bD1QCFiphjnKxgvVnz9xnWkVG3
-	 bGATv0sOYGYyFCJxPPiqivSi5iAdBxdhBi18/5sU3o6JdUp6fv/CVOVMIws/Yk3uJftiE
-	 +AY1/d0wzn2Us3ZmmaGFy7OEYuPh6nYSuP1wiqK12vWI9InJ+viMue/cSPd7zSEbynA2w
-	 IQybefEtn9zmkYqxR2Y5pd0CbLoD3NlrkR/6zOOqnWLc5F3QOtMXdGadN6s32B79+WA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847091;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Y4fo2DhfXaH7g1zD/G2LnULGpOjPUq5qL5QfM/mTBV0=;
+	b=bxDxRpGbz2kpFv/dIvNWp5VMqCcCMfpK1IWgSLhD3OOMkkMr51+N+tpZvbTXEHjd0J4m
+	 Xb5QETG+/wnLTApfo1qlu/f00rJcYDZcC6Vvm1yOei7V/fXQZywNISkjstykpHbzkFpnB
+	 TWSx9sgGKrsTCwATkCQjckmolmjONYUK/jyOvv6MyhW2fU+XqA19lIRRLXdD88C1GolAd
+	 jGYZmAJOasnAJ3D9SbWJ0XfWMCHWP7tdHZkR+iPIL+887FIoJYzbil2uZ2MzhSf6btCW0
+	 ClTmY4z+6uLDCaFZj5cYC+NSuT+FI6MbJDHpHCmfrdIEVryxIxFIQKTGEXeU/VQOMqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dyCDgzUH;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QHlFBqrG;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZxznGDE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF102606A325
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 20:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF102606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A785D606A31A;
+	Wed,  9 Dec 2026 20:11:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dyCDgzUH;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QHlFBqrG
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9JXYrH1658558
-	for <devicetree@vger.kernel.org>; Wed, 9 Dec 2026 20:00:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=49+QhYxoToW
-	N49HoPEUHp8fE2baqBfvK+Q1aqd0+/CE=; b=dyCDgzUHgBajw2Btn8uIfYPaT3s
-	IIof/wmlzGj3NNdjI4LKu539LowRuIZGenw5Xi1xlnxLnhf5qa4FOWmwqJEt026b
-	xBTfLB6Jxc6hLbjjNncBfLMqE9ZZUzjcIDNcGldtGO+Tn2ysJiyMVLN8sm0NkDXe
-	9oQC9O2s1Sh3BfFXZzaOkYBQO4uoBweeO/lGC3/630H/Ou+40w2oeOY2oFgl/f13
-	0LGL0uca7n3F/d9Rt8xBROxV4TquMSwemSUjNBM15Uzq2x11tFMtNhxsAmkJ7S41
-	L+A+FL4znfw4dAwOi+4wAZaZPlM9Wf8WAwJRGYDbQWbaAw06CLj6+jF4xSg==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8xv9nhy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 20:00:21 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e1b177df04so999754b3a.0
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 12:00:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796846421; x=1797451221; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=49+QhYxoToWN49HoPEUHp8fE2baqBfvK+Q1aqd0+/CE=;
-        b=QHlFBqrGj2eOghBZFfm1atG18ZpV9EbThWUgRKQiUU+4F8He0DBw/XFM3kiXzrAuVZ
-         WJMOM1wjjnIl17k1nNdEPOuRWEIA7pg6UmcwHyZJCJ6mjKtKhRu6vcYpT7G3GCk/dLUv
-         IAKvUQr8OgsY/eLSojuceBWQsHQxVxxE+PTBZf/YLaZ35jqoo0/Nczt/BHXNILFauivc
-         DK4d3ZFNZhlKacKKXh1hg+R4LUwZKOXUSLhbruqlKcVW/U1XTpxxFViJAGv/JVFVx+lq
-         oqRJPyEX+B67XIWToMkeRgk/PCyJ2ikuQtWswSR8TxadepOT0L0B/s82Vui8WfaDgyOa
-         5ZNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796846421; x=1797451221;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=49+QhYxoToWN49HoPEUHp8fE2baqBfvK+Q1aqd0+/CE=;
-        b=r4Qmg/PVMG2vqxWkO+XZ5gdy8DmhtNrdFw0bqoTZVwUU0K7fCv5AiD5/o3oFQnQbj6
-         x5yx67eLWaRL9xousuHb0e2DnkPD7zzAVpSVHcJWTWfLhPchxUucN3nTxfiH7pByKrn/
-         VjTsQvqdJn0sIW5OtqX0sjbcbx+BFbTVw6Xr469s5+4Qb8qMynOsqHQCRgiU4LHUJXov
-         /Vjpx5Su/GJs/0xmChy9sqGCr+gyPTgfV5YUK0czCrQb0CdVZiwwrUO3rUGt2nWMNGSj
-         +YM6s3eI6YKtTUUgwUyVSsQdcqkqo+Eaj+VqRv+O/aGnz9OOqGnPv/hq/IGZAnyn8Bi+
-         s8Pw==
-X-Forwarded-Encrypted: i=1; AL+hErEf7isVL2UF/wHQ/pgI76AJqDpDGlwqSD6Ni4rbXK7OimFelhUa7VL8FoflC1NAfz84xFdBz2SIEppc@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1GYIGRBI8GqlQXP1b5LQSL0MkwBDFgNVmix7FgM4WuHRgA3jd
-	6rMIWFw2pK3hIK+bUVTHhaAlH9j4Kx0n/yl5R77V/TMViGAoG1R4g3zbW+Gspezn6lJFnEVrrbj
-	oasY3B732yAeN0Qn3Nch44OBuR5QYpf+K9JvclseaW+eOHHqBM+EQeIFwmwVFiQeD
-X-Gm-Gg: AZFdTZfLSpIualvZt5D9uCOACX715Sf4jdlRgmvP90mGkG03Fw0d3TsiFr62lBNT0zY
-	FclTJIryj0MYET+fQylAkI2l6183KhbUTORWXOs/onpnoRzlqQ/WPni0VSdRVWhiPWv889sM3TB
-	jcHxXW94In20pwtCOcOM0oaWcGMWjLuq7toHR+Ehmvo/DhgBHZOZtmGYii5rwGd9fuVFvUx5piZ
-	x3NhlJUWjw6ZXahugCmayhXRvTPAK1ZoPiYhwy2VWIK9LNAWWH4o2MPlcfoHOVBJanBCafl40GN
-	uTisayw1g/qHJpUzgdS2KwrsBwB8YdlqQF3lo/NO9jW3BiH46uPikNEv0ZsOfoTG1oemJSzEdLa
-	2jIqUcGu+zAuJaX1unImkeHCpkybyJoWXCd5LWYxWOBVebl4xhWRJRcxEVuAe7+EbymHaFXPDho
-	K4W5PJfRlr1JAGLt19fKnByjSk177X8Vi8FBIKspTJJg/EtBOtLQSn3Kve
-X-Received: by 2002:aa7:88c5:0:b0:8e2:78ae:80df with SMTP id d2e1a72fcca58-8e4f88fe75dmr3870067b3a.1.1796846420649;
-        Wed, 09 Dec 2026 12:00:20 -0800 (PST)
-X-Received: by 2002:aa7:88c5:0:b0:8e2:78ae:80df with SMTP id d2e1a72fcca58-8e4f88fe75dmr3870018b3a.1.1796846420031;
-        Wed, 09 Dec 2026 12:00:20 -0800 (PST)
-Received: from hu-ymg-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc477381sm2355024b3a.41.2026.12.09.12.00.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:00:19 -0800 (PST)
-From: Yadu M G <yadu.mg@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>,
-        Guru Das Srinagesh <linux@gurudas.dev>,
-        Praveen Talari <praveen.talari@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        Bartosz Golaszewski <brgl@kernel.org>
-Subject: [PATCH v3 2/2] dt-bindings: qcom: geni-se-qup: Add compatible for Seca SA8787P SoC
-Date: Thu, 10 Dec 2026 01:30:06 +0530
-Message-ID: <e798e364af988b8d3a224fd84b214dd5dc942c2c.1796846406.git.yadu.mg@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796846406.git.yadu.mg@oss.qualcomm.com>
-References: <cover.1796846406.git.yadu.mg@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZxznGDE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06B601F00936;
+	Wed,  9 Dec 2026 20:11:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796847091;
+	bh=Y4fo2DhfXaH7g1zD/G2LnULGpOjPUq5qL5QfM/mTBV0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dZxznGDEid/FrKHLw5HZKgiOMnpbCStjCx1oNzjWce1tbZKF2VuUJywR0yo9RFdiP
+	 OEeTc670859RjE+jqXQxzsZnGzhbPuK2uRjD40pyVq+D7mWde6YUdZJmaf4SSaVB6t
+	 7nsh1zNdzxVa0PeO2lXn+tieSvasWhInWl+K7ECZVoGaxK935uzjLvCCc6SgFBVJA/
+	 DtiG4Wl3jbVTphY4CSczbXQmInC0WaaXxr6qZll4t2Yz9YcEUTXW2I3myZkuYRJ7E/
+	 r8rzNrGkbfOHgofqPJ3Ykro9aISKsCalQ9ZheFJoSn4e9Xi2D3Ip90ygDgCHZnuFdn
+	 B0wq1JU2qUVSw==
+Message-ID: <sashiko-outbox-259591@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10 07/10] tty: serial: Add Cortina UART driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fil Dunsky" <filipp.dunsky@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261209-cs75xx-platform-v10-7-157c730d7a41@gmail.com>
+References: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
+ <20261209-cs75xx-platform-v10-7-157c730d7a41@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -126,98 +60,207 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3NSBTYWx0ZWRfX+WpxczLzl345
- 6jk5cEENQzA5MW3jjkfmn6cDF3G3Cm3eQxuii/zvbuAcIcMhmH1l19i5kjnaAhDeLXWhqbqUA0I
- kkXaZz4xQ4VbjSncuoWOtxDQzrEgEdA=
-X-Proofpoint-ORIG-GUID: Wty8XVXnWTZpqxTL5yY_rSTL-oQySn3N
-X-Authority-Analysis: v=2.4 cv=Is6L47/g c=1 sm=1 tr=0 ts=6b19b355 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
- a=dqOj3osSuYN_vYh5zBgA:9 a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-GUID: Wty8XVXnWTZpqxTL5yY_rSTL-oQySn3N
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3NSBTYWx0ZWRfX0CEhu5iFUUi7
- iFeYUINcpC/JmLe8iq9vmCzrh9qEDCaiuGmEnJ6nWs8ZFkd9mx0eTVJOzdolAJ+QeGHgM+zJaXv
- WcZg59odql1HjK0KvR7SfqH9tdwGj1HPGBh4DBAo6htNhgURtVbZUo/47W+AEXFs5Wq475l9xbc
- ucnELK3ns3IfQq21nEpTfqaP1jPkpNAXgGUO4n8AtY6MA4H0ucjrSx1BHl7TfnuyRxoixomWRk6
- YIWQlehmsliQOTmSDxh9c5iUvRtViD3wxVRjTttG9awNo2n0y2rxU6QyEmX6ThuMxIZSlFfjOt2
- aDWKWhZGSaccuUbCPj8TPiIQFLox+bv/lugUNe0SjRZ7xm0m2F+ynu6l11H9jBr0BL+nLsXWdRu
- PZVttbgAs8Gi3vJ+kg3Y73L+y+mjqWZAdFsfh28CAw1AjiP1WiHg7yZM9mD3iylvTqlBtOiOYH3
- MTo/sVOuNx569xbKqjg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 impostorscore=0
- lowpriorityscore=0 spamscore=0 suspectscore=0 phishscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090075
+Date: Wed, 09 Dec 2026 20:11:30 +0000
 
-Document the GENI Serial Engine QUP Wrapper Controller on the Qualcomm
-Seca SA8787P SoC, where it is managed by firmware over SCMI and is
-compatible with the SA8255P one. Also document the SA8787P compatibles
-of its serial engine child nodes.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] tty: serial: cortina-uart: missing UPF_FIXED_PORT and
+  verify_port() checks
+- [Medium] tty: serial: cortina_uart_start_tx() can strand pending
+  port->x_char
+- [Medium] tty: serial: cortina_uart_remove() calls
+  uart_remove_one_port() unlocked
+- [Medium] tty: serial: cortina: missing poll_init and RX disabled on
+  shutdown
+- [Low] tty: serial: cortina-uart.o placed out of alphabetical order in
+  Makefile
+--
 
-Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
----
- .../soc/qcom/qcom,sa8255p-geni-se-qup.yaml    | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+commit bdd67d6ab828204152e970984a1ad5c52409b8d7
+Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,sa8255p-geni-se-qup.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,sa8255p-geni-se-qup.yaml
-index 9c38ba59662b..dd770cab892b 100644
---- a/Documentation/devicetree/bindings/soc/qcom/qcom,sa8255p-geni-se-qup.yaml
-+++ b/Documentation/devicetree/bindings/soc/qcom/qcom,sa8255p-geni-se-qup.yaml
-@@ -22,7 +22,9 @@ properties:
-     oneOf:
-       - const: qcom,sa8255p-geni-se-qup
-       - items:
--          - const: qcom,sa8797p-geni-se-qup
-+          - enum:
-+              - qcom,sa8787p-geni-se-qup
-+              - qcom,sa8797p-geni-se-qup
-           - const: qcom,sa8255p-geni-se-qup
- 
-   reg:
-@@ -56,7 +58,9 @@ patternProperties:
-         oneOf:
-           - const: qcom,sa8255p-geni-spi
-           - items:
--              - const: qcom,sa8797p-geni-spi
-+              - enum:
-+                  - qcom,sa8787p-geni-spi
-+                  - qcom,sa8797p-geni-spi
-               - const: qcom,sa8255p-geni-spi
- 
-   "i2c@[0-9a-f]+$":
-@@ -69,7 +73,9 @@ patternProperties:
-         oneOf:
-           - const: qcom,sa8255p-geni-i2c
-           - items:
--              - const: qcom,sa8797p-geni-i2c
-+              - enum:
-+                  - qcom,sa8787p-geni-i2c
-+                  - qcom,sa8797p-geni-i2c
-               - const: qcom,sa8255p-geni-i2c
- 
-   "serial@[0-9a-f]+$":
-@@ -84,10 +90,14 @@ patternProperties:
-               - qcom,sa8255p-geni-uart
-               - qcom,sa8255p-geni-debug-uart
-           - items:
--              - const: qcom,sa8797p-geni-uart
-+              - enum:
-+                  - qcom,sa8787p-geni-uart
-+                  - qcom,sa8797p-geni-uart
-               - const: qcom,sa8255p-geni-uart
-           - items:
--              - const: qcom,sa8797p-geni-debug-uart
-+              - enum:
-+                  - qcom,sa8787p-geni-debug-uart
-+                  - qcom,sa8797p-geni-debug-uart
-               - const: qcom,sa8255p-geni-debug-uart
- 
- required:
--- 
-2.43.0
+tty: serial: Add Cortina UART driver
 
+This commit adds a serial driver for the Cortina Systems CS75xx UART
+with console and earlycon support, registering up to four ttyCS ports.
+
+> diff --git a/drivers/tty/serial/Makefile b/drivers/tty/serial/Makefile
+> index d63b126f40caf..9a354ad8fdf76 100644
+> --- a/drivers/tty/serial/Makefile
+> +++ b/drivers/tty/serial/Makefile
+> @@ -36,6 +36,7 @@ obj-$(CONFIG_SERIAL_BCM63XX)		+=3D bcm63xx_uart.o
+>  obj-$(CONFIG_SERIAL_CLPS711X)		+=3D clps711x.o
+>  obj-$(CONFIG_SERIAL_CPM)		+=3D cpm_uart.o
+>  obj-$(CONFIG_SERIAL_CONEXANT_DIGICOLOR)	+=3D digicolor-usart.o
+> +obj-$(CONFIG_SERIAL_CORTINA)		+=3D cortina-uart.o
+>  obj-$(CONFIG_SERIAL_DZ)			+=3D dz.o
+
+[Severity: Low]
+Should cortina-uart.o go between clps711x.o and cpm_uart.o?  This
+Makefile is sorted alphabetically by object filename (commit 3b609120821c
+("tty/serial: Sort drivers in makefile")).
+
+> diff --git a/drivers/tty/serial/cortina-uart.c b/drivers/tty/serial/corti=
+na-uart.c
+> new file mode 100644
+> index 0000000000000..17666e3b61d85
+> --- /dev/null
+> +++ b/drivers/tty/serial/cortina-uart.c
+
+[ ... ]
+
+> +static void cortina_uart_tx_chars(struct uart_port *port)
+> +{
+> +	u8 ch;
+> +
+> +	uart_port_tx(port, ch,
+> +		     !(readl(port->membase + CORTINA_UART_INFO) &
+> +		       CORTINA_UART_INFO_TX_FULL),
+> +		     writel(ch, port->membase + CORTINA_UART_TXDAT));
+> +}
+> +
+> +static void cortina_uart_start_tx(struct uart_port *port)
+> +{
+> +	/*
+> +	 * The TX empty interrupt only fires when the FIFO drains, so prime
+> +	 * the FIFO here. Drop a stale TX empty event first: it would fire
+> +	 * at once while the FIFO is being filled.
+> +	 */
+> +	writel(CORTINA_UART_IRQ_TX_EMPTY, port->membase + CORTINA_UART_INT);
+> +	cortina_uart_ie_update(port, 0, CORTINA_UART_IRQ_TX_EMPTY);
+> +	cortina_uart_tx_chars(port);
+> +}
+
+[Severity: Medium]
+Can this strand a pending port->x_char when the TX FIFO is full?
+
+Because cortina_uart_ops does not set .send_xchar, uart_send_xchar()
+stores the byte in port->x_char and calls cortina_uart_start_tx().  If
+the previous write filled the TX FIFO and emptied xmit_fifo, tx_ready in
+uart_port_tx() is false, so the loop does not send port->x_char.
+__uart_port_tx() then sees pending =3D=3D 0 without checking port->x_char
+and calls cortina_uart_stop_tx(), masking CORTINA_UART_IRQ_TX_EMPTY.
+
+The queued XON/XOFF byte is then left unsent until an unrelated
+start_tx(), breaking software flow control.  Skipping the priming
+cortina_uart_tx_chars() call while CORTINA_UART_INFO_TX_FULL is set
+leaves the TX empty interrupt armed to send it once the FIFO drains.
+
+[ ... ]
+
+> +static const struct uart_ops cortina_uart_ops =3D {
+> +	.tx_empty	=3D cortina_uart_tx_empty,
+> +	.set_mctrl	=3D cortina_uart_set_mctrl,
+> +	.get_mctrl	=3D cortina_uart_get_mctrl,
+> +	.stop_tx	=3D cortina_uart_stop_tx,
+> +	.start_tx	=3D cortina_uart_start_tx,
+> +	.stop_rx	=3D cortina_uart_stop_rx,
+> +	.startup	=3D cortina_uart_startup,
+> +	.shutdown	=3D cortina_uart_shutdown,
+> +	.set_termios	=3D cortina_uart_set_termios,
+> +	.type		=3D cortina_uart_type,
+> +	.config_port	=3D cortina_uart_config_port,
+> +	.verify_port	=3D cortina_uart_verify_port,
+> +#ifdef CONFIG_CONSOLE_POLL
+> +	.poll_get_char	=3D cortina_uart_poll_get_char,
+> +	.poll_put_char	=3D cortina_uart_poll_put_char,
+> +#endif
+> +};
+
+[Severity: Medium]
+Does polled console input work for kgdboc without .poll_init and with
+cortina_uart_shutdown() clearing CORTINA_UART_CFG_RX_EN?
+
+cortina_uart_probe() never enables CORTINA_UART_CFG_EN,
+CORTINA_UART_CFG_RX_EN, or CORTINA_UART_CFG_TX_EN.  When kgdboc attaches
+without baud options (such as kgdboc=3DttyCS1), uart_poll_init() skips
+uart_set_options() and performs no hardware setup when .poll_init is
+NULL.
+
+Even on a configured console port, cortina_uart_shutdown() clears
+CORTINA_UART_CFG_RX_EN whenever the tty is closed.  In both cases
+cortina_uart_poll_get_char() returns NO_POLL_CHAR indefinitely and the
+debugger cannot receive input.  Adding a .poll_init callback and keeping
+RX enabled (or re-enabling it for polling) would avoid this.
+
+[ ... ]
+
+> +	port->dev =3D dev;
+> +	port->mapbase =3D res->start;
+> +	port->mapsize =3D resource_size(res);
+> +	port->iotype =3D UPIO_MEM32;
+> +	port->ops =3D &cortina_uart_ops;
+> +	port->fifosize =3D CORTINA_UART_FIFO_SIZE;
+> +	port->flags =3D UPF_BOOT_AUTOCONF;
+
+[Severity: Medium]
+Can TIOCSSERIAL corrupt port->uartclk, port->fifosize, and fixed port
+resources here?
+
+Because UPF_FIXED_PORT is not set and cortina_uart_verify_port() only
+validates serinfo->type and serinfo->irq, uart_set_info() allows
+TIOCSSERIAL to overwrite port->uartclk =3D new_info->baud_base * 16,
+port->fifosize, and fixed MMIO metadata.  For example, baud_base =3D
+0x10000001 wraps port->uartclk to 16; a later tcsetattr() then passes
+min =3D 1 and max =3D 1 to uart_get_baud_rate(), which hits WARN_ON(1) and
+returns 0, causing a divide-by-zero in DIV_ROUND_CLOSEST() in
+cortina_uart_set_termios().
+
+An arbitrary xmit_fifo_size can also wrap port->fifosize + 1 or inflate
+the atomic poll timeout in cortina_uart_console_write().  Setting
+UPF_FIXED_PORT in cortina_uart_probe() and rejecting modified baud_base,
+xmit_fifo_size, and fixed resource fields in cortina_uart_verify_port()
+closes these paths.
+
+[ ... ]
+
+> +static void cortina_uart_remove(struct platform_device *pdev)
+> +{
+> +	struct cortina_uart_port *up =3D platform_get_drvdata(pdev);
+> +
+> +	uart_remove_one_port(&cortina_uart_driver, &up->port);
+> +
+> +	guard(mutex)(&cortina_uart_ports_lock);
+> +	cortina_uart_ports[up->port.line] =3D NULL;
+> +}
+
+[Severity: Medium]
+Can calling uart_remove_one_port() before taking cortina_uart_ports_lock
+cause a use-after-free in cortina_uart_console_write()?
+
+Because platform device probe and remove on sibling UARTs are not
+serialized, unbinding the console port (uart0) can race with probing a
+sibling port (uart1):
+
+CPU0 (unbind uart0)               CPU1 (probe uart1 / printk)
+cortina_uart_remove()
+  uart_remove_one_port()
+    unregister_console(...)
+                                  cortina_uart_probe()
+                                    lock(&cortina_uart_ports_lock)
+                                    uart_add_one_port()
+                                      register_console(...)
+                                        cortina_uart_console_setup()
+                                          /* uses stale up0 */
+                                    unlock(&cortina_uart_ports_lock)
+                                  printk()
+                                    cortina_uart_console_write()
+                                      up =3D cortina_uart_ports[0]
+  lock(&cortina_uart_ports_lock)
+  cortina_uart_ports[0] =3D NULL
+  unlock(&cortina_uart_ports_lock)
+  devres_release_all()
+    /* frees up0, unmaps MMIO */
+                                      uart_port_lock_irqsave(&up->port)
+                                        <-- use-after-free
+
+Even without a concurrent printk, cortina_uart_console remains
+registered for index 0, so a later probe into slot 0 exposes an
+uninitialized port->lock before uart_add_one_port() initializes it.
+Acquiring guard(mutex)(&cortina_uart_ports_lock) before
+uart_remove_one_port() matches cortina_uart_probe() and prevents this
+race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-cs75xx-pla=
+tform-v10-0-157c730d7a41@gmail.com?part=3D7
