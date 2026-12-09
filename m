@@ -1,57 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809391;
-	b=dI+FqQlo2ctY3R6pf68oRSM8IjgivVluBGoRmaGCRUvt+p51h5r/cfTg//cjODJ88xlh
-	 /8D7itIzpbnomPTszPXCOQpv1qPJA5gPlzxoCk9VrMj46udRaHTXtke0g9B76uQC9B1Ch
-	 suGzNACzY7MDVUanuOIwIb7foyh5sHP9YQesPSq6Jak1o5ZAJDTBUAEC2HQcl/mbZU7xk
-	 xUbMycgUScoVIrf4phHBkEh5sMioINMXikRmnCzleRfVoe6cleZTPRl/gU0l+W474gFVd
-	 6s1tq7X63a87jEk/8PrjBnovlwWouJpiwU/pm57FkVnWUplLWlY5TRqe58ElxbJIjsA==
+	t=1796809618;
+	b=poLkGECgmNpBFVRzDON/4gkpIyK5sNV6VFGC708M/M5dtetQ7pF4JitP9WUQNua9bjj/
+	 1klg2Wz6g8rBgj4GtBZGZKVirf07eOlRFOW+SjjzqdvbZec98DZkzvmZtA7onKjrTV8Zi
+	 X1vOQ21zbVA/kay2TU8jw21vjgV6qaKU2G25EaDJFXPbVDeQ6dMOKDhLwlPhHDqeMGnUo
+	 iQapvJFBkWrW9Ta0iEj+zoOluBdzaFH+YCCvLVOlNqkm/mc3b5fQsrkQs/Vd+6shEoc2T
+	 3A3SInYCb7umL2KqexGJDsMS4iIB0/0YqJNqiABz6hOwiENJR68Zv9LhEGKa/pb4zgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809391;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=73EXKnATHzzMWH3iPU4Vzr4dHiyPYqdliko6FmdhNRw=;
-	b=06Sf93WTfVng5HgBTqhE+EHmAArqeKTvCFsw2surKogK8SRYNJKy/Oo5IEDtRgW+c/Xq
-	 Vj1WEoenLWT+422lj/AwzUHGHtI6h6HEVQEUfKeo4pIp72bwJRcFkZp5l2zrcalt1BS34
-	 kYkNe6GIwS2G4vbfXHaHzMi4KYdKDTb8Mr1dvrupnn5PvAotRrqlqJFjyzmQyw+NsQFTJ
-	 bLxDe7guvxk0aJPlSTW0Iee4S2429xN85k0yD5VOcW8zQUt/4NNqpKK/lnNgTRiwIIv8G
-	 ZtpmpCwveTVYKiyIspQxiTkvGBopAIZ0nB8ebWGK0UFeUqkAIbeJzAjiqrDD6IJDTYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809618;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=poOmtu8TiRVPqBZ2FRQCorh1NruifLw9I1PADq8eKz4=;
+	b=0opPkgIxBmh0T+cFkuvdepHwbkPP+t1dJytTOemS/afaE+EAc7NhjSFhWn/TgS1YOynP
+	 dFHPwIqZ80xjoaqYbj/vWTZoHAWjKZtxQSjHWVGC0dQDen6WbAGbw1MheILwVeUC6q11C
+	 YEyOG7yarizkpuwKRN5RYuHZ1ibaLbRCP8MYrXG330aMcnbs5fuLlAEiISxhz5Im7M33J
+	 yvPlOSH1t65Al/KD+tGREZ0Aitneme0eDSeoQXd0AeT6VcJ7k6MKTN0AKD/usqnoOobDT
+	 avc/j2Y/NNd6wK3jTs6tNmNi5SnGy7lfLC2l1PIEWUrolN1rV13ujhbljXdjSDakmoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdzuG7v4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZdQ2O61;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A20F606A32D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 09:43:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34ED3606A33C;
+	Wed,  9 Dec 2026 09:46:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdzuG7v4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC7341F00A04;
-	Wed,  9 Dec 2026 09:43:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZdQ2O61
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 654F81F00A12;
+	Wed,  9 Dec 2026 09:46:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796809390;
-	bh=73EXKnATHzzMWH3iPU4Vzr4dHiyPYqdliko6FmdhNRw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PdzuG7v4TNMVn9lN8kBmsb2tUR2JTXLi7dKBiUDfdOCN6NFZDyWgF/fFHfdEEslyf
-	 mOPxonTeIwmGKOEkrXNpIMnt7UdEDs1dVeyKjTDDMegOKB7PkO06J5LeA4uXvlUEN9
-	 pMT4RX0RobQsnbobys9oHLTIWvjoSSu9GYsm1gLPylFt+2P3tRb6ZhhanrgqZ6olS+
-	 N9c1Xkp6kCYWVQYuPl4WrGEck9qQw2KQ4rKWp6c+Qp5kMGQRFWypw4n7Dp/JBPjD4v
-	 KPCwzI7WK0JKuqPvKBeHvnsV6VPlqGyKw0BMCq8AJ9CKbHzKppOJQY0tH3GYaIv6Q9
-	 e8wowg/VxlmwA==
-Message-ID: <sashiko-outbox-258427@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/6] thermal: qcom: tsens: add hardware-bin
- trip-point filtering
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gaurav Kohli" <gaurav.kohli@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-thermal_bin-v4-4-5edbbcddbca1@oss.qualcomm.com>
-References: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
- <20261209-thermal_bin-v4-4-5edbbcddbca1@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796809618;
+	bh=poOmtu8TiRVPqBZ2FRQCorh1NruifLw9I1PADq8eKz4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aZdQ2O61LMVMLrCUDv5D7A8PkgGt0T0sfKqRgvCY/6NW4htJkBS6WAbCr+DvhhShX
+	 HviP2DXuL7F3blbHmypWX2TZf6ksOmaMxr8pXktgFat0zbqvx91nKTKSg5j3LjPYjk
+	 6lj4WTqtezWFyx9xlKHwSruvJuIoIJlN4z+1q2f6cxd2/DjfnLvHfdMZr6ttYQLhkS
+	 yIZpYQM1jgk0eEgjbN4MSMAtiJfIRzgGuGr/jPPztzA+Nu8ZGKfKmNnRhDrLlf78vw
+	 9pri3OFxTcm267VdInQTyYvrHKmEHwpaVp854PSnonSuLTUAPOWrp8++GFNlklNgtz
+	 warPOz/0wxDDQ==
+Date: Wed, 9 Dec 2026 09:46:49 +0000
+From: Lee Jones <lee@kernel.org>
+To: "Thomas Perrot (Schneider Electric)" <thomas.perrot@bootlin.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	=?iso-8859-1?Q?J=E9r=E9mie?= Dautheribes <jeremie.dautheribes@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Frank Li <Frank.Li@nxp.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>, mfd@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [GIT PULL] Immutable branch between MFD, GPIO and Watchdog due for
+ the v7.5 merge window
+Message-ID: <20261209094649.GH12361@kernel.org>
+References: <20261120-dev-b4-aaeon-mcu-driver-v10-0-a756687e7997@bootlin.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,106 +78,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 09:43:10 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120-dev-b4-aaeon-mcu-driver-v10-0-a756687e7997@bootlin.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] thermal: qcom: tsens: silent 0 return on -ENOENT for secondary
-  nvmem cells
-- [Low] thermal: qcom: tsens: unnecessary devm_kmemdup() for probe-only
-  hw_bin_info
---
+Enjoy!
 
-commit bf7c78d274f89a91065e121523403c5b89b38bd6
-Author: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
+Sorry for the delay!
 
-thermal: qcom: tsens: add hardware-bin trip-point filtering
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-This commit adds per-SoC hardware-bin fuse reading to the Qualcomm TSENS
-driver and passes the resulting bin information to
-devm_thermal_of_zone_register_with_bin() so thermal OF trip points can be
-filtered by hardware version.  It wires up descriptors for x1e80100 and
-sc7280/qcm6490 and registers their compatibles in tsens_table.
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-> diff --git a/drivers/thermal/qcom/tsens.c b/drivers/thermal/qcom/tsens.c
-> index bca3fb1d2bf99..827bd828c70ae 100644
-> --- a/drivers/thermal/qcom/tsens.c
-> +++ b/drivers/thermal/qcom/tsens.c
-> @@ -71,6 +71,170 @@ char *qfprom_read(struct device *dev, const char *cna=
-me)
+are available in the Git repository at:
 
-[ ... ]
+  https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-gpio-watchdog-v7.5
 
-> +static int tsens_populate_hw_bin_info(struct tsens_priv *priv,
-> +				      const struct tsens_plat_data *data)
-> +{
-> +	const struct tsens_hw_bin_desc *desc;
-> +	u32 fuse_vals[TSENS_HW_BIN_MAX_CELLS];
-> +	u32 hw_versions[THERMAL_HW_BIN_MAX_LEVELS] =3D { 0 };
-> +	unsigned int hw_count =3D 0;
-> +	int i, ret;
+for you to fetch changes up to 597bd4ba343df842694bf0b761ffcd3e3caff985:
 
-[ ... ]
+  mfd: cs42l43: Stop using legacy SoundWire IRQ callback (2026-11-27 09:51:51 +0000)
 
-> +	for (i =3D 0; i < (int)desc->ncells; i++) {
-> +		ret =3D nvmem_cell_read_variable_le_u32(priv->dev,
-> +						      desc->cell_names[i],
-> +						      &fuse_vals[i]);
-> +		if (ret < 0) {
-> +			if (ret =3D=3D -ENOENT)
-> +				return 0;
-> +			if (ret !=3D -EPROBE_DEFER)
-> +				dev_warn(priv->dev,
-> +					 "failed to read nvmem cell '%s': %d\n",
-> +					 desc->cell_names[i], ret);
-> +			return ret;
-> +		}
-> +	}
+----------------------------------------------------------------
+Immutable branch between MFD, GPIO and Watchdog due for the v7.5 merge window
+-----BEGIN PGP SIGNATURE-----
 
-[Severity: Low]
-Should -ENOENT only return 0 when i =3D=3D 0?
+iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsZI1gACgkQUa+KL4f8
+d2FFeQ//d0abCHCFUzIGndnnZPVe2tThoMlbKtwVANxwlpU/pfAnGdGk3fkuHFA+
+FyCe+CDFr8HFaRWsCwzOdAyXtGv0SrkYd7rN7wImW9mhyq4b5lB3+aVXRg//eoNK
+3WqxZ0DZDGdE1yZOLtmiVX1JP3wonPH+Ep1EShpyuVMyOsybAvXRwN9k288xWTE3
+KPgvx5iK/p2P/yiQvMDYjQCMTlU8k3owNH1Yf6WyVhPA7LvYhny/UamS0REPwTA+
+oQdowkBeBK6pxtgzk+F0T73oDmjnvqm8AJb//pfTxTTqRDwdxpZ/FsbJlYXKC4Fa
+vXnhMDkGHaZIoZ5FIovkilXFEewTU94M/cy5vhDJLN3gTQv2siAdR1t/ELYBbJPQ
+/TqOsw97a+ToPBTWqwzjwashNat/nlA45CXYeF6Jb4bhJ4SxTD440OhSrlCf1v5c
+HLIO0CmRMCOof/PwAOArSx6fLXbIe8gDX0//meLyrWTbknIOKUkrAk8UMXBF27Tw
+98+yuwH6dOTKTZaOkrzukODLEn/ziYalL5s2uQFbLX3i9fbvX0vNZPRDwAkCSvq8
+Z5C6cukIzSRjtcJUvOZKPCbYa8QZf+Ve3xV8vuYQJunNEu2C15qnVNA6rhaRomT9
+08QFp7N+QBEtYOS5uHfG2Hep+SluWpkoWN4+9G585Y00p8GsEQ8=
+=jOhi
+-----END PGP SIGNATURE-----
 
-On a multi-cell descriptor such as tsens_hw_bin_desc_qcm6490, jtag-id can
-succeed while feat-id is missing or malformed.  nvmem_cell_get() converts
-non-EPROBE_DEFER errors from of_nvmem_cell_get() into -ENOENT via
-nvmem_cell_get_from_lookup().
+----------------------------------------------------------------
+Charles Keepax (1):
+      mfd: cs42l43: Stop using legacy SoundWire IRQ callback
 
-Returning 0 on -ENOENT for i > 0 skips both the per-cell warning here and
-the fallback warning in tsens_probe_common(), leaving
-supported_hw_bin_count at 0 and silently disabling hardware-bin trip
-filtering.
+Thomas Perrot (Schneider Electric) (5):
+      dt-bindings: vendor-prefixes: Add AAEON vendor prefix
+      dt-bindings: mfd: Add AAEON embedded controller
+      mfd: aaeon: Add SRG-IMX8P MCU driver
+      gpio: aaeon: Add GPIO driver for SRG-IMX8P MCU
+      watchdog: aaeon: Add watchdog driver for SRG-IMX8P MCU
 
-[ ... ]
+ .../bindings/mfd/aaeon,srg-imx8p-mcu.yaml          |  73 +++++++
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ Documentation/watchdog/watchdog-parameters.rst     |   8 +
+ MAINTAINERS                                        |  10 +
+ drivers/gpio/Kconfig                               |   9 +
+ drivers/gpio/Makefile                              |   1 +
+ drivers/gpio/gpio-aaeon-mcu.c                      | 235 +++++++++++++++++++++
+ drivers/mfd/Kconfig                                |  11 +
+ drivers/mfd/Makefile                               |   1 +
+ drivers/mfd/aaeon-mcu.c                            | 227 ++++++++++++++++++++
+ drivers/mfd/cs42l43-sdw.c                          |   9 +-
+ drivers/mfd/cs42l43.c                              |  22 +-
+ drivers/watchdog/Kconfig                           |  11 +
+ drivers/watchdog/Makefile                          |   1 +
+ drivers/watchdog/aaeon_mcu_wdt.c                   | 174 +++++++++++++++
+ include/linux/mfd/aaeon-mcu.h                      |  46 ++++
+ 16 files changed, 823 insertions(+), 17 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/mfd/aaeon,srg-imx8p-mcu.yaml
+ create mode 100644 drivers/gpio/gpio-aaeon-mcu.c
+ create mode 100644 drivers/mfd/aaeon-mcu.c
+ create mode 100644 drivers/watchdog/aaeon_mcu_wdt.c
+ create mode 100644 include/linux/mfd/aaeon-mcu.h
 
-> +	/*
-> +	 * Store a copy of the hw-version array in priv->hw_bin_info so
-> +	 * tsens_register() can pass it to the thermal OF parser while trips are
-> +	 * parsed.
-> +	 *
-> +	 * Use devm_kmemdup so the copy is freed when the device is unbound.
-> +	 */
-> +	priv->hw_bin_info.supported_hw_bin =3D devm_kmemdup(priv->dev, hw_versi=
-ons,
-> +							  hw_count * sizeof(u32),
-> +							  GFP_KERNEL);
-> +	if (!priv->hw_bin_info.supported_hw_bin)
-> +		return -ENOMEM;
-> +
-> +	priv->hw_bin_info.supported_hw_bin_count =3D hw_count;
-
-[Severity: Low]
-Does hw_versions need a permanent devm_kmemdup() allocation and a field in
-struct tsens_priv?
-
-priv->hw_bin_info is only read in tsens_register() during
-tsens_probe_common(), and devm_thermal_of_zone_register_with_bin() consumes
-it synchronously without keeping the pointer.
-
-Since THERMAL_HW_BIN_MAX_LEVELS is 4, keeping the array and struct
-thermal_hw_bin_info on the stack in tsens_probe_common() and passing it to
-tsens_populate_hw_bin_info() and tsens_register() would avoid a permanent
-devres allocation per controller, the unused field, and the -ENOMEM path.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-thermal_bi=
-n-v4-0-5edbbcddbca1@oss.qualcomm.com?part=3D4
+-- 
+Lee Jones
