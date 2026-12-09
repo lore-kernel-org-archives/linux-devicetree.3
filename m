@@ -1,112 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801975;
-	b=Sd8bpR88OayHN8mrDc1uEQeudLkNP/UDbfbRkZ266cyaa2Q1UVmvrlFq7A7NzMdHw1AX
-	 TOGfU2OLru6rxvlRfymdHdnnUPwsyCwljVKegFegauH5Bkc2pMBsGDWfpDjQedWi6fctj
-	 uGYZWLu0qYGPQ9NacmYgjJXpoyw5pIdBRg8R2cB7i0kqYFR0qtW79+mfat4kXejLb2Zkh
-	 zmTRKZIizo0g7uaUjUogFK0W1POB0lYGTqgrNwNaBF68DJYrtIDfNE6ZujZRq3FsE7636
-	 JOiWpBuhUoqP5PaU6a8pf8KIMgCq/3DCL+jnbMjp/41ou2mfL+JY67KZEc42FAFPugw==
+	t=1796802201;
+	b=t/vDz2EftQmT6irWfP0cCz3F3HWGxw/Ee3eNnEf7JsXR/ZCHfa08P68x2bQflnqKRWU4
+	 iJMIzDSH/qyEMxQPYcMUN+qfKgwOHfHtqg1zlLezv14tUXiHlItyPteimfcu+tzDfXacv
+	 kKkjTir3TreRP9ch0EMlwF4/HRvq9zxZ06Ch6sfOnaVqm8Nu2XcOx0pIM8PO/rUvvqCJw
+	 9Nw4CuZvLUxYhQ1TK3Vh81bFVCxVIfQaXHQitRlHNQuPLn+qRI/GGWuS95DzDvT8mXaCH
+	 5IObRJFWx2cR1Pnz9mn4Oetg5u1TuKmgxRq3/FAeNxx+rKbNHMeJl7DPMRUJljIhtjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801975;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=F7038K5A83UsjgyTsvKJlFUjOCIuYAdCIZ7rsmda36I=;
-	b=12ooYiZFoLx2FV/YBPug+h6D5S8yMu9QpJRoLNea0+EfFpoAagQNWtqrhp3jdJdTuLe5
-	 iC40J1HgpqfCe0akQ+A+dU1LRAMUKaozkP5vZeqbqAoG66feB2yrPGPKxZyQNmI1PWQUC
-	 ex38oKcFTBxuo054vadLdHgFQ3VUDhQyhwRRLutq6p+cOwc++xEfyh6JlR80b6vYlsDqH
-	 7Zi1X62ICTSF4la9lzid0OdyBqyz01tRe8SXCsUCPxB8Eky4LjNVWQrxm0fColzdM2sku
-	 O2MYzu4Ycby1kdl1uo8rZqk18SoXcW4Vw6/ox4HegkokzWz4gLT3Hakx8tf4kA0ZRhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802201;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=o2zCUlz+DTum4/IUDeppU5dcn7nHlNMucAkxU86wy+o=;
+	b=W2xNkM/qCBkv4FS+si9dwrlBlzttzPaHY4PvlsrsIbjJcfRtyIFWC9O3Kb5V+knAi7WX
+	 8gUxfKz1pe9t9Uk3ysS8XMyCs4oKf/JoXNb70YqR10hUZEkvEvMU0QfmGPIVbnBjl2paU
+	 zY7iCzcicsPiOoCOA33dhgNeREhiTeUSOqB+obCnH2D6LCM5h2zLuACoXOQCSt6RcTXQC
+	 C0hWXcpmzn9gp0C+laTDd/LXDM5Qpdu5dvXWlv3w/jK3QX4ZRusuqOHqefuVTzj5d1brk
+	 VJuhk/XsXNjsHVRn+NWf0+EiQvtHtESpec4W8+sRBt40w6rAgT6e2/cZmrLuN7IEN6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="dr84/hCL";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GMbtUatm;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CXg39d5j;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A17606A31D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 07:39:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60A17606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B318606A31D;
+	Wed,  9 Dec 2026 07:43:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dr84/hCL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GMbtUatm
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97a1Ye1929196
-	for <devicetree@vger.kernel.org>; Wed, 9 Dec 2026 07:39:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	F7038K5A83UsjgyTsvKJlFUjOCIuYAdCIZ7rsmda36I=; b=dr84/hCLchb3uPCt
-	Ski2M0V8QLHIQWyi8tZR2TMM/0x2t7CRviN0WA1JJHf3djIr+7L0/zIg2AKWJGXQ
-	HM4zeGLJd5AbBZ/4EasZ+Rqsyio5xQProQdeuaiF9abvqhrQxGrh7YtTVTO0F0zV
-	OzHIECpqR0GPXc2Ltzt68efHuMKqGw2xyDMvC38t5o6mP/2mGw3pOrirCVdccEq+
-	D7Q7190rdf2YdeDOoshsUQ6d+/noC9Lywo8YPRQ7Fu9CM2ddjF+ocxEog80xyRWB
-	p7+AS5fIa7vqtmG3UJjwN2q+BUmpdf/9P7Lgg2rfqCzYSJ7NX8KNu94c6922KCpn
-	D6HBgQ==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf2amg3sd-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 07:39:34 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8dfc23cde93so442323b3a.0
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 23:39:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796801974; x=1797406774; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=F7038K5A83UsjgyTsvKJlFUjOCIuYAdCIZ7rsmda36I=;
-        b=GMbtUatmi3I88SoT4XFb6ymfThzS6u6oEMKZSgMW6IJFOMX3IkP+o2WqH8H+UXE3CI
-         +JougXr3rrAobLVnEXPmyuG4V7xRaQEMT3udeScI9f+tBxvQZnVUyMczJ/ppeCg9FX7m
-         9aDCM5lm4ija2A0UBa+oB8kt2fiT3jUiheQTsHtP/fW+OEDvzxAkMTIrMCOunB+dfStF
-         R+VElBPNC7L0RjGUtaRzOp2WN2nYLTkM1fl0HAUm2J2kGNvboDiOQG1QNOqqhAmwxD7s
-         f5PFolZ6qCj32byaYtIf6wb3Q/+U1OsiuiIXxRU+tnCfDP3DQT46rEiSaxir/FBahomN
-         Ykww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796801974; x=1797406774;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=F7038K5A83UsjgyTsvKJlFUjOCIuYAdCIZ7rsmda36I=;
-        b=sgfrcGhcMjxvhflPW9cSany1uEgNy4khRPNSwJXH95Um3F+7LY5t6qcxeslUl3XPAj
-         FK/P7pQKtcynj6EZxeF5tXYlcuHZTgkWg7MqA3+bEVqQ+negwPclNdL0peONb0QE4cUp
-         5EZ6NPXyUiq/m0uUQqQWGtHKXX4a5py1jxllvv+8KoRiSkx8fOI9qjeGl2LIH5MesaWO
-         hyPwLNtp3BTDtNk+ri2n22GlRZDZjsKzWmwTYAQ6USIgxwRmB31NSNLj2RQIzKK5Qy0B
-         m1JsfWt5rn864TLe2tnRmradbqI0uiu9yPDCvwo25GeTnBVhS2YilC2NqvikGNzYpJFE
-         HRPw==
-X-Forwarded-Encrypted: i=1; AL+hErHfz80yFveiff1yr56FGu8n0mrOg3jBw+AJCUPQoxU3s+RuLS50OXlW8MkgxOp7E1rcq+/3cPB7facT@vger.kernel.org
-X-Gm-Message-State: AB4q+uHhOXJN8B7e+ER9TcTwmGfvStlIODiLqDTZLJQeh+bRsT6+xcNl
-	cciaNs9LaRvKelZHBdexdvYzZ9fD9rXJ6ETyRk5gNpfsxZy/qRaqGOtABBPF4cG9fBg4fJJ4Zzg
-	dmSyHZAXStKecKblO5hmd8rbnh3VuH1Orly8fG76A7cOgCzCKKoi2LHVVdfrjeJRN
-X-Gm-Gg: AZFdTZdWxIzTHlzD9mMstbdQAco2rJL7WX7Tw04PsARSjTkyqsth+Cq/XJS+aG9wx8X
-	0H+QLsHdFeqsoiVft+sDge1k3RWGwahUpRMSfpeoQzJ+WDaSyBeuJkHvgyKrLhSxKPulWCWF5RF
-	uOpCo3n4wG0aklxY73LIaza6tt6IB6e3oTvXN1otRztbbYPFAVi1OxVH2fUXMvs53kCYVXvc2MB
-	FufIeAgCH9qCWhOYuIoLXA7V7IKMogEvWScsgG6OD7u0K5uql9coZxhfiebreFZZPdLsWzvuBqT
-	wM+oDwyp2qQ56qWx4ZrN+QGPkWHHMYmgC+36YJWTkjit++4CQ0nuGRj8PU0RM2yw0qgVjF1sVRT
-	3mLVqsZ6L16DoAkWV5JRR51nduWEorzd/l/sjVJKndq6sdDR6Io36pn7reE7g3JK4ITnOIjkjXY
-	X+80pIsq1WAClLzMhnOSDt/Z3qc+5hJxir
-X-Received: by 2002:a05:6a00:94e2:b0:8e3:671d:c37b with SMTP id d2e1a72fcca58-8e4fffab33emr2156165b3a.34.1796801973943;
-        Tue, 08 Dec 2026 23:39:33 -0800 (PST)
-X-Received: by 2002:a05:6a00:94e2:b0:8e3:671d:c37b with SMTP id d2e1a72fcca58-8e4fffab33emr2156141b3a.34.1796801973429;
-        Tue, 08 Dec 2026 23:39:33 -0800 (PST)
-Received: from [10.239.96.119] ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc76a176sm1132025b3a.49.2026.12.08.23.39.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 23:39:33 -0800 (PST)
-Message-ID: <1ccb4a63-2f6b-4061-920f-5a487a1204a9@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 15:39:27 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CXg39d5j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 189081F00936;
+	Wed,  9 Dec 2026 07:43:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796802200;
+	bh=o2zCUlz+DTum4/IUDeppU5dcn7nHlNMucAkxU86wy+o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CXg39d5jkFGVS9wdHMbrWQP1b031slUTzYGu30Fe5zZIZUj8r4V9kwZszxvXKwyFg
+	 YlVcyNdyOJyVQ6sL5/mpt/0B8YQwwZIs6H7hNy7uft4bLigS3GNXkU+uGGDbOf2Ofd
+	 g/zuDewZnOeYrCOvMCje9nU2QNTKdm0fGKj7r8aS7863p//zdTrZeGCXQprsCS0X/g
+	 2DFVFLKjZQ/wcIwvgxfpJxJkMJ8jVYKZyV2uEnGOCGGFu4hye0IgO5WU6KwHa5NuQ/
+	 UVLJY+sDVkA2+q5+BGGM8jDkrCp4ZYdzBJtlx6xW31J7ACq1GUw4RP+yIoQ4oFyHoo
+	 eIXyjQIdjkozw==
+Date: Wed, 9 Dec 2026 08:43:17 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: David Heidelberg <david@ixit.cz>
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Richard Acayan <mailingradian@gmail.com>, Alexey Minnekhanov <alexeymin@minlexx.ru>, 
+	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev, phone-devel@vger.kernel.org
+Subject: Re: [PATCH 01/10] dt-bindings: power: supply: Add Qualcomm Gen3 fuel
+ gauge
+Message-ID: <20261209-relaxed-resourceful-numbat-5fe5da@quoll>
+References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
+ <20261209-qcom-ported-fuel-gauge-v1-1-44e9c345ec53@ixit.cz>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,87 +63,298 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: kaanapali-mtp: Add S5KJN5 camera
- enablement to base dts
-To: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
-        Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
-        Suresh Vankadara <svankada@qti.qualcomm.com>,
-        Tony Jose <tjose@qti.qualcomm.com>,
-        Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>
-References: <20261209-knp-camss-v1-1-7b7eef66e77f@oss.qualcomm.com>
- <34c67dc0-597a-46ff-a323-f5e3c4399916@oss.qualcomm.com>
- <5cdc8f7c-47b4-491e-ac4c-937619588e0d@oss.qualcomm.com>
-Content-Language: en-US
-From: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
-In-Reply-To: <5cdc8f7c-47b4-491e-ac4c-937619588e0d@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: fNXRqqjjHxhXdahHUmFPGx3ZguGXgJl0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyNyBTYWx0ZWRfX59DqHVx/sYRF
- A0bc2wZPlElc8qOjby1GQU/kzvUeg+0qy6XksUmHZq6v3fIUMadjXwGlGVGHJqYTw6zb2Sp5wP9
- KpfbqY6l1tbU+jGRF98SupE/ukcVnhh960KQNp5z9Eu6z8jUsWs2BXtknppd1M5Evm/Rh/qQL7O
- 150YSuKEnnzjbXJcC6CLBoyqT8u0KoWgOo1mMueogF4TMYApRiMmuSwc6AoXld82fd8Z1/h5JEY
- eK7NtTWi65Of21Y08sOUOFDKZJGwA1txoVU9rkYThjHEUcafQUC1I0L7YX0xe7qFadDjHP7nC5F
- C8QJH0TD7HIVMUyl1QmI3LYWM6gUs84aA7+WzyTremVscwXkB+0zK797djUJ1Ntg/AdrhBzZnK/
- jm84QruwLV9DSyGuwAkSrmsq+0HmIqNbKoLdRXw/6QewkUH40O3qw79XFPEzJay9MygMglpAqb/
- 3+815TUqQcL1xi/IUyA==
-X-Authority-Analysis: v=2.4 cv=QYTzLcbv c=1 sm=1 tr=0 ts=6b1905b6 cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=v59FS0nZ_S2VxIqxEeMA:9 a=QEXdDO2ut3YA:10
- a=OpyuDcXvxspvyRM73sMx:22
-X-Proofpoint-GUID: fNXRqqjjHxhXdahHUmFPGx3ZguGXgJl0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyNyBTYWx0ZWRfX9tqXT0hczsu8
- ycNTkyS3Jtz3IyuBLkztKYpd7/gMxoVKalD03ZnYo9g34DPaM2M8RhaML7MWpqpr/4O21ru/3P7
- UuHds2S1gN/VzLqQDVX5OJPlYJU/k40=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 impostorscore=0 spamscore=0 clxscore=1015
- priorityscore=1501 bulkscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090027
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261209-qcom-ported-fuel-gauge-v1-1-44e9c345ec53@ixit.cz>
 
-On 12/9/2026 3:08 PM, Nihal Kumar Gupta wrote:
+On Wed, Dec 09, 2026 at 02:15:50AM +0100, David Heidelberg wrote:
+> Add device-tree binding schema for the Qualcomm 3rd generation fuel gauge
+> hardware found in PMI8998 and PM660 SPMI PMICs.
+
+This was already sent a year ago, so please keep versioning correct and
+implement feedback already received.
+
+https://lore.kernel.org/all/20251124-pmi8998_fuel_gauge-v1-1-dd3791f61478@ixit.cz/
+
 > 
+> Describe all three core SPMI peripherals (BATT_SOC, BATT_INFO, MEM_IF),
+> the three direct-mapped SRAM DMA partitions on PMI8998 (DMA0-DMA2), all
+> 16 hardware interrupts, the RRADC IIO channels (batt-id, plus die-temp on
+> PM660 for TSMC oscillator calibration), and optional board-specific
+> thermistor coefficient and current-sensing source properties.
 > 
-> On 09-12-2026 12:15, Nihal Kumar Gupta wrote:
->> On 09-12-2026 11:22, Wenmeng Liu wrote:
->>> Add the S5KJN5 image sensor enablement nodes directly to
->>> kaanapali-mtp.dts. The sensor is controlled over the QUP I2C bus
->>> (i2c9, QUPv3 SE9) as wired by default on the Kaanapali MTP board,
->>> and connected to CSIPHY2 in four lane mode.
->>>
->>> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
->>> ---
->> I agree. We should have enabled default QuP I2C in the first place instead of overlay.
->>
+> Signed-off-by: David Heidelberg <david@ixit.cz>
+> ---
+>  .../bindings/power/supply/qcom,pmi8998-fg.yaml     | 219 +++++++++++++++++++++
+>  MAINTAINERS                                        |   7 +
+>  2 files changed, 226 insertions(+)
 > 
-> If JN5 must be enabled in the base MTP DTS over QUP I2C, should the
-> CCI overlay be removed instead? Why would users rework the board for
-> CCI when the sensor already works over the default QUP I2C wiring?
->Hi Nihal,
+> diff --git a/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.yaml b/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.yaml
+> new file mode 100644
+> index 0000000000000..1e2f4562dd3e2
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.yaml
+> @@ -0,0 +1,219 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/power/supply/qcom,pmi8998-fg.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm Gen3 SPMI PMIC Fuel Gauge
+> +
+> +maintainers:
+> +  - David Heidelberg <david@ixit.cz>
+> +
+> +description:
+> +  Qualcomm 3rd generation fuel gauge hardware found in PMI8998 and PM660
+> +  SPMI PMICs. It consists of battery state-of-charge (BATT_SOC), battery
+> +  information (BATT_INFO), and SRAM memory interface (MEM_IF) peripherals,
+> +  plus direct-mapped SRAM DMA partitions (DMA0-DMA2) on PMI8998.
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - qcom,pmi8998-fg
+> +      - qcom,pm660-fg
+> +
+> +  reg:
+> +    minItems: 3
+> +    maxItems: 6
+> +
+> +  reg-names:
+> +    minItems: 3
+> +    maxItems: 6
 
-I'd prefer to keep the CCI overlay as it is. The two setups don't 
-conflict. The overlay doesn't affect JN5 over QUP I2C in the base DTS, 
-and we still need it to validate the CCI bus. We also plan to add more 
-CCI-specific features that QUP I2C can't support. Vijay is working on 
-that now and he can clarify this for you.
+List names here with minItems.
 
-Camera daughter cards also vary a lot. The overlay gives users another 
-way to match their hardware, and that's part of what this series is 
-meant to do.
+> +
+> +  interrupts:
+> +    items:
+> +      - description: State-of-charge algorithm cycle update
+> +      - description: First state-of-charge estimate ready
+> +      - description: Battery state-of-charge delta
+> +      - description: Monotonic state-of-charge delta
+> +      - description: Monotonic state-of-charge low threshold
+> +      - description: Monotonic state-of-charge empty threshold
+> +      - description: Monotonic state-of-charge high threshold
+> +      - description: Monotonic state-of-charge full threshold
+> +      - description: Predicted battery voltage delta
+> +      - description: Battery voltage low threshold
+> +      - description: Battery ESR delta
+> +      - description: Battery missing detection
+> +      - description: Battery temperature delta
+> +      - description: Interleaved memory access ready
+> +      - description: Memory interface exception
+> +      - description: Direct memory access grant
+> +
+> +  interrupt-names:
+> +    items:
+> +      - const: soc-update
+> +      - const: soc-ready
+> +      - const: bsoc-delta
+> +      - const: msoc-delta
+> +      - const: msoc-low
+> +      - const: msoc-empty
+> +      - const: msoc-high
+> +      - const: msoc-full
+> +      - const: vbatt-pred-delta
+> +      - const: vbatt-low
+> +      - const: esr-delta
+> +      - const: batt-missing
+> +      - const: batt-temp-delta
+> +      - const: ima-rdy
+> +      - const: mem-xcp
+> +      - const: dma-grant
+> +
+> +  io-channels:
+> +    minItems: 1
+> +    maxItems: 2
+> +
+> +  io-channel-names:
+> +    minItems: 1
+> +    maxItems: 2
+> +
+> +  qcom,battery-thermal-coefficients:
+> +    $ref: /schemas/types.yaml#/definitions/uint8-array
+> +    minItems: 3
+> +    maxItems: 3
+> +    description:
+> +      Three hardware coefficients (C1, C2, C3) characterizing the battery
+> +      pack NTC thermistor curve, programmed into BATT_INFO_THERM_C1..C3.
+> +      When omitted, the bootloader-configured values are preserved.
+> +
+> +  qcom,ibatt-sensing-source:
+> +    $ref: /schemas/types.yaml#/definitions/string
+> +    enum:
+> +      - batfet
+> +      - external-rsense
+> +      - batfet-smb
+> +    description:
+> +      Battery current sensing path configured in BATT_INFO_IBATT_SENSING_CFG:
+> +      "batfet" for single-charger BATFET sensing, "external-rsense" for an
+> +      external sense resistor, or "batfet-smb" for parallel SMB charger
+> +      sensing. When omitted, the bootloader-configured setting is preserved.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - reg-names
+> +  - interrupts
+> +  - interrupt-names
+> +  - io-channels
+> +  - io-channel-names
+> +  - monitored-battery
+> +
+> +allOf:
+> +  - $ref: /schemas/power/supply/power-supply.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,pmi8998-fg
+> +    then:
+> +      properties:
+> +        reg:
+> +          items:
+> +            - description: FG_BATT_SOC peripheral base
+> +            - description: FG_BATT_INFO peripheral base
+> +            - description: FG_MEM_IF peripheral base
+> +            - description: FG_DMA0 SRAM system partition base
+> +            - description: FG_DMA1 SRAM battery profile partition base
+> +            - description: FG_DMA2 SRAM scratchpad partition base
+> +        reg-names:
 
----
-Best regards,
-Hangxiang
+minItems
+
+> +          items:
+> +            - const: batt-soc
+> +            - const: batt-info
+> +            - const: mem-if
+> +            - const: dma0
+> +            - const: dma1
+> +            - const: dma2
+> +        io-channels:
+> +          items:
+> +            - description: RRADC battery ID resistance channel
+> +        io-channel-names:
+> +          items:
+> +            - const: batt-id
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,pm660-fg
+> +    then:
+> +      properties:
+> +        reg:
+> +          items:
+> +            - description: FG_BATT_SOC peripheral base
+> +            - description: FG_BATT_INFO peripheral base
+> +            - description: FG_MEM_IF peripheral base
+> +        reg-names:
+
+maxItems
+
+> +          items:
+> +            - const: batt-soc
+> +            - const: batt-info
+> +            - const: mem-if
+> +        io-channels:
+> +          items:
+> +            - description: RRADC battery ID resistance channel
+> +            - description: RRADC PMIC die temperature channel for oscillator calibration
+> +        io-channel-names:
+> +          items:
+> +            - const: batt-id
+> +            - const: die-temp
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    battery: battery {
+> +        compatible = "simple-battery";
+> +        charge-full-design-microamp-hours = <4000000>;
+> +        voltage-min-design-microvolt = <3400000>;
+> +        voltage-max-design-microvolt = <4400000>;
+> +    };
+
+Drop node
+
+> +
+> +    pmic {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        fuel-gauge@4000 {
+> +            compatible = "qcom,pmi8998-fg";
+> +            reg = <0x4000>, <0x4100>, <0x4400>, <0x4800>, <0x4900>, <0x4a00>;
+> +            reg-names = "batt-soc", "batt-info", "mem-if", "dma0", "dma1", "dma2";
+> +
+> +            interrupts = <0x2 0x40 0x0 IRQ_TYPE_EDGE_BOTH>,
+> +                         <0x2 0x40 0x1 IRQ_TYPE_EDGE_BOTH>,
+> +                         <0x2 0x40 0x2 IRQ_TYPE_EDGE_RISING>,
+> +                         <0x2 0x40 0x3 IRQ_TYPE_EDGE_RISING>,
+> +                         <0x2 0x40 0x4 IRQ_TYPE_EDGE_BOTH>,
+> +                         <0x2 0x40 0x5 IRQ_TYPE_EDGE_RISING>,
+> +                         <0x2 0x40 0x6 IRQ_TYPE_EDGE_BOTH>,
+> +                         <0x2 0x40 0x7 IRQ_TYPE_EDGE_BOTH>,
+> +                         <0x2 0x41 0x0 IRQ_TYPE_EDGE_BOTH>,
+> +                         <0x2 0x41 0x1 IRQ_TYPE_EDGE_BOTH>,
+> +                         <0x2 0x41 0x2 IRQ_TYPE_EDGE_BOTH>,
+> +                         <0x2 0x41 0x3 IRQ_TYPE_EDGE_BOTH>,
+> +                         <0x2 0x41 0x6 IRQ_TYPE_EDGE_BOTH>,
+> +                         <0x2 0x44 0x0 IRQ_TYPE_EDGE_BOTH>,
+> +                         <0x2 0x44 0x1 IRQ_TYPE_EDGE_BOTH>,
+> +                         <0x2 0x44 0x2 IRQ_TYPE_EDGE_RISING>;
+> +            interrupt-names = "soc-update", "soc-ready", "bsoc-delta", "msoc-delta",
+> +                              "msoc-low", "msoc-empty", "msoc-high", "msoc-full",
+> +                              "vbatt-pred-delta", "vbatt-low", "esr-delta",
+> +                              "batt-missing", "batt-temp-delta",
+> +                              "ima-rdy", "mem-xcp", "dma-grant";
+> +
+> +            io-channels = <&pmi8998_rradc 0>;
+> +            io-channel-names = "batt-id";
+> +
+> +            monitored-battery = <&battery>;
+> +            power-supplies = <&pmi8998_charger>;
+> +
+> +            qcom,battery-thermal-coefficients = [9d 50 ff];
+> +            qcom,ibatt-sensing-source = "batfet";
+> +        };
+> +    };
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 4ce4a9725d01b..62ab4db33cbe7 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -23385,16 +23385,23 @@ M:	Srinivas Kandagatla <srini@kernel.org>
+>  R:	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+>  L:	linux-arm-msm@vger.kernel.org
+>  L:	dri-devel@lists.freedesktop.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
+>  F:	drivers/misc/fastrpc.c
+>  F:	include/uapi/misc/fastrpc.h
+>  
+> +QUALCOMM GEN3 FUEL GAUGE DRIVER
+> +M:	David Heidelberg <david@ixit.cz>
+> +L:	linux-arm-msm@vger.kernel.org
+> +L:	linux-pm@vger.kernel.org
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.yaml
+> +
+>  QUALCOMM HAMOA EMBEDDED CONTROLLER DRIVER
+>  M:	Anvesh Jain P <anvesh.p@oss.qualcomm.com>
+>  M:	Sibi Sankar <sibi.sankar@oss.qualcomm.com>
+>  L:	linux-arm-msm@vger.kernel.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/embedded-controller/qcom,hamoa-crd-ec.yaml
+>  F:	drivers/platform/arm64/qcom-hamoa-ec.c
+>  
+> 
+> -- 
+> 2.55.0
+> 
