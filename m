@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831118;
-	b=WNS/Iq5tZ8mvJNcpbchlbRIxKJ1KXZdH2rROQ6oRrP/pwf0zDff3Eu7CTzzrdmghI1AD
-	 rR7SKZr/g0AptgtDKiaIlKvKwiDk0q8blI/MFAXUOckGVksm2O2JdeLrFcigGejX8MNLV
-	 eHjkcXMXA4hegZ0AorFEGpTQT8Z4L9KNrEotp5e/WH7jgTnrRwdzzd7+GGY8K9MKcuvBc
-	 mizPEHfrTIpSKkA4pWiQBbe2VMo3zVoeq9Z2XCzQrTlx4OtcI2kone9Np8v/pkrijIj05
-	 NOQTv8+HexmfqvB/HABsKsOb1Db8PZzp3BurwK09NqioalutrCB/YjK8mpEyd9nF8cw==
+	t=1796831145;
+	b=p6aYZGqfS3mBweC2P4t4T/O+YQIO+5ppXNNrXIsHsxEhklW27lkCeh8OKACUpG5lEvLc
+	 Bhr78efwO5RDmSI+c/WaiKXQBSlnmYSFS2EzlH1NMPREAcE9xx1rBnDvcwmXZBdLCCb+z
+	 Rl6FAyepb5PAeAauU0nuXe90TdvbU2/S2jyau8n7Vyc/O7K514c6Yfd982Auz4tDDEfx/
+	 YxMYRjDvFOc9Z0o/EamBCi+cxyl5hWwH6j8rvTRDyrtCHePL5Org8Nbb029T1oOMipmHS
+	 lcypjvVdjRj+HPqQy58BSqyzJqXXzKNbJznM/8klIq0xbuKWhdbatuIW9rbJdxxIFkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831145;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=P+mtaHYQ2mMWv2O/SMYHn7HdbrP7UvzC/4CdUZ8CUaQ=;
-	b=p1yUWwMEyk6ffuxch+EDk4yBtiBR8Fp5htlTlDMWn6Vr4mQly4b92uq2BL40AQGOCm71
-	 QsAp9e7xrpaF7Oj6MM2AIGLN8pz7lOJgM2olRsw6TpRD8O84pawO/LZdwsz6FspwY7oSS
-	 P0mV8v9p7TdlB2akNIgAGpBQ0aRyeL9k41QWeMo9frZ2HPPBJoFu/obiWyg+69jN6dzJj
-	 R/r/SIm3RCQ/QLnXIID99uYTleA0UYp4fge9ntaLTD9hslIXD4VTy1hg8Vh7NZgBnU3Dt
-	 kZdjeCjkFuKoRt9UYmYbBj0+pI3dpTGkK0IyyRN/s7SegWU0GVuG88HYjRvva8L0CDA==
+	bh=WHAoiBirSkyG86Yz83jQPyuzx9+fYbgppLHB+LnRfgk=;
+	b=stFGwQ9Z5JQXnvZAoPP5+6nr3hs4PgNCoTsJBdVWyWcxh8AXFeh1hB33ghuB3euQRVIv
+	 ogd6n3mfqTsbGhKQd5Zg5l9+qPnj/r0K2cdY0KLOFKz3DEPt9nNf3pmoVOy7lBl1leaks
+	 /1y0pHZ0zprELpuUDM/Dhox/Wj4jxlrIOd6oj5gV2DMQnQJ2GoZo2TvDDr2OnpNgIGkOd
+	 4FVN/UJvfgKGXmgKzzNMam/WSIDi/6iykn5GuuwD84vzJOXCR8wXycBdIawJWJFB6ZgMr
+	 b8ywuxCRzVPt9K/Rrx26hh/jpNlG3KVUvADcYmU5qqBNupElMsUDR6BPc9YA9q+MJ2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEKpPEA9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fP0Qi9Yp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30205606A339
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 15:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8956E606A33E
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 15:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEKpPEA9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8155B1F00A10;
-	Wed,  9 Dec 2026 15:45:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fP0Qi9Yp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE2671F00A17;
+	Wed,  9 Dec 2026 15:45:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831117;
-	bh=P+mtaHYQ2mMWv2O/SMYHn7HdbrP7UvzC/4CdUZ8CUaQ=;
+	s=k20260515; t=1796831145;
+	bh=WHAoiBirSkyG86Yz83jQPyuzx9+fYbgppLHB+LnRfgk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WEKpPEA9vklAzt5kmzTa3v8AeI7BFdNLhNkQLm8mbwVD4asxB5O6XtXm76AUQ7GEo
-	 QGW7THB8xYI+dZ74ms9lkeqKcrzex5MpIrerOyL1RVnL1GUt7+kADp1+zpbA6aycAD
-	 gtxmoCkdhagbW5r0lfDaeboHKsYbzEloeU8cbqUS/i+v6I/8cHUEWbH7cjwZnquTBC
-	 BayN1I9cGdfrMxpfctyiN+KpAktOzHQtKVIkyZJHpOOn9UWA1Ls/c0xGzi/cX80asM
-	 25WCXyu+8T8m3QUu3GBIUqWIG0MmLxr1FrWBajXK5ZBoXoOmfQTZjZumbK6n1paTPt
-	 I6NqkVHhjBTfA==
-Message-ID: <sashiko-outbox-259089@kernel.org>
+	b=fP0Qi9YpQXaKqcNukhf9pAwv3i8FndhnblxsP1fsfJX5HAe0Oi4CiRelFn30W1G++
+	 i3sUw2F2DrjGbHeCONyNPLKatWw7ZD5Z1wr0nE4usSM22KiDO9LRONS93TMlI5fTlx
+	 aF1q8hhwf+dWT1gUb84yjQXynGmhpoxvycYLWaMFGujc1lNTSFV9UHkn4VnJ1Aq5zi
+	 +oEYGtwSaJyG7dsbyHAF24FuK1Zi0o+R+y9G0DPeg2tv09WFT/ZgwRpZn6mweQzEBC
+	 Gm0KY/VHEpUy6gycHstauHUO9wZn+5ZCWcwoROQteh8zkhJsIo3IoqxadHweBYO+zD
+	 7LixI9NpOnP5w==
+Message-ID: <sashiko-outbox-259090@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/7] t-bindings: arm: bcm2835: Document the Raspberry Pi
- 500
+Subject: Re: [PATCH 2/2] reset: simple: add Metanoia MT2824 support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peter Robinson" <pbrobinson@gmail.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209153639.727669-7-pbrobinson@gmail.com>
-References: <20261209153639.727669-1-pbrobinson@gmail.com>
- <20261209153639.727669-7-pbrobinson@gmail.com>
+To: =?utf-8?b?QmVub8OudCBNb25pbg==?= <benoit.monin@bootlin.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261209-mt2824-reset-v1-2-7cf101ce9e1b@bootlin.com>
+References: <20261209-mt2824-reset-v1-0-7cf101ce9e1b@bootlin.com>
+ <20261209-mt2824-reset-v1-2-7cf101ce9e1b@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,29 +60,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 15:45:17 +0000
+Date: Wed, 09 Dec 2026 15:45:44 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: typo in commit subject prefix t-bindings instead of
-  dt-bindings
+- [Low] reset: RESET_SIMPLE default references undefined Kconfig symbol
+  ARCH_METANOIA
 --
 
-commit abe7d2fa782413dff52cf8d51c1979b8caec938b
-Author: Peter Robinson <pbrobinson@gmail.com>
+commit a6694a891be5cb3b230f9673570bf9db23a6d5f8
+Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
 
-t-bindings: arm: bcm2835: Document the Raspberry Pi 500
+reset: simple: add Metanoia MT2824 support
 
-This commit adds the raspberrypi,500 compatible string to the BCM2712 D0
-board list in the bcm2835 devicetree binding.
+This commit adds support for the Metanoia MT2824 reset controller to the
+reset-simple driver and adds ARCH_METANOIA to the default list for
+RESET_SIMPLE.
 
-> t-bindings: arm: bcm2835: Document the Raspberry Pi 500
+> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+> index eda9c698a95f3..b42768d7b88ae 100644
+> --- a/drivers/reset/Kconfig
+> +++ b/drivers/reset/Kconfig
+> @@ -297,7 +297,7 @@ config RESET_SCMI
+> =20
+>  config RESET_SIMPLE
+>  	bool "Simple Reset Controller Driver" if COMPILE_TEST || EXPERT
+> -	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_REALTEK || A=
+RCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) || ARCH_SUNXI || =
+ARC
+> +	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_METANOIA || =
+ARCH_REALTEK || ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) =
+|| ARCH_SUNXI || ARC
 
 [Severity: Low]
-There is a typo in the subject prefix: "t-bindings:" is missing the
-leading "d" from "dt-bindings:", which can break subject-based patch
-filtering and automated dt-bindings tooling.
+Is ARCH_METANOIA defined anywhere in the tree?  Because no Kconfig file
+defines it yet, this default clause has no effect and causes make
+kconfig-sym-check to fail on the undefined symbol.  Should adding
+ARCH_METANOIA here wait until the symbol is introduced?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209153639.7276=
-69-1-pbrobinson@gmail.com?part=3D6
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-mt2824-res=
+et-v1-0-7cf101ce9e1b@bootlin.com?part=3D2
