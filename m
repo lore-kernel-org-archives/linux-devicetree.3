@@ -1,102 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796847844;
-	b=IN/x6q3KXqwQeSPxLUDLLhIlHOzKvrzbmkto6BYIdyEAI86LQZzRypVjVPZrYinIB47+
-	 wCmxrUOlCIz8s7CVAKkMkLrFCk7nO44koTOZPmiEU/bH+gxvkf2PwSF/zbUFL67tS6r0v
-	 XNiV1oDncAmUQkfsDSj9iIGHjzV7Vwz9uovbmCJOnWkmngcxfX4AaSmDLpCdoeVk7oIgM
-	 6fs3kLV5IPQrqmh4VvvZ2Sr2LaUYf2z5iUjKbil8ynKkm9fPmyw3AnlzQ4Jlp82Jq7SY9
-	 UwELFf6TTPjgWeB6zX8RLsMZNuCO7uNtfdRIxrmCJMxcvDzAByPHHJI78DJZzSSUaIA==
+	t=1796847895;
+	b=rfxa/le10Wfd84k7iiyC1dGR6HO1Nqnfmy1iES1ioqlKNXBrhf3XderTO4xv2g9Qnfg2
+	 igFOS6gZa+wC8ZvxaCLrFRHEUfgfR/fU/n+Ki/n2ZOHEPsjCyYcltPyGeh+Q4h7gKU36H
+	 lU35+eFt1OXnwXIm5vvAGGrLiPE/kByZzVDvbHeeDg43cossrZeFEX+FcOdL5ABJ7oKce
+	 9P2lEI+N8DcAcetdwQiVa5ZtqNuQWXwfPA33nLRovvEJNLzBtBExdcP0pmmFE/o4EU3c2
+	 ubdaPQu2ZVeVHBs3sqMZVQX8Bo7tr08z46IgGyiFnJQDUuIBcZXZEKjj9MQ4AwjmW3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847844;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=BGnB48v67u9tQe+j4Mr+BMDiuWrPao6U3m8lZbOcaew=;
-	b=25ilLqIVKSXKVcLHCKFEobCsLMxgLXl5hbkvo99jmpEozwClge05pbR8AMcbgiCB4yml
-	 Odjcdn8ROL+gHjPXFjenK0sTh2xnwpujTuX6YkFHJRqg8K0nqADeJjNX+xtxi1lYeQm5E
-	 +usM+osyTLrgrwYGpIT3HlReJn/v269xwF6zqsuslbG00RXmsIzG/m83A16sNDvbliyEe
-	 oqSOAsyUUnyNlRV7CW3A4GmzVxvjjAnlu9avNUmNJTAkFxjMc8dlvUalaYf29Fnq7vs93
-	 8/PvzcPyQIiAaDXY3je75K0uu5MwQeyGrIpuwDjxNmXqwurz0+vS6D0AOUdjQyxEEaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847895;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=Ezz25kgWURJ/2IMVofP+r+Gjr3qyLYvC1eTRuCwXDNM=;
+	b=o7ljMndqXvagtv66TXwGGVlGcVhEFxB4x4/6zdOrLOpqXN0DV70q4wp5uAfVysbEPMK4
+	 t0mG/LYj7QkNSxHRQ4ZPI+PWZt1gYV3N4oRlAhaVdRCYkDQxPQPjMNgsOZhSXcVWOdf+G
+	 1VWPKk7hkXDoLzXmkhdYaMZrxNfvdjhtyih/jXC8qPxJf7CM3Mnp6jkWPNv4JHbvf0QL/
+	 r/+sK7RNFWxcogeyVlLM7l9YHkPXVZWJXqkRm3Iz6LeVEWDfyZCT0hEDgW48E5Mg+1BMk
+	 VRpmuXEixySoIJ87SW0f+P8PdpQs2NdHUfyMsdoiwMMCaCzWv21ODCgCpK5OM+kaMAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=wVfsvWgt;
-	arc=none smtp.remote-ip=209.85.160.44
-Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=KodBCIlA;
+	arc=none smtp.remote-ip=209.85.210.227
+Received: from mail-pf1-f227.google.com (mail-pf1-f227.google.com [209.85.210.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58457606A68C
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 20:23:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58457606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4AFC606A31A
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 20:24:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4AFC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=wVfsvWgt
-Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-4d37b7b345cso913521fac.0
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 12:23:59 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=KodBCIlA
+Received: by mail-pf1-f227.google.com with SMTP id d2e1a72fcca58-8b271e573adso644548b3a.2
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 12:24:54 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796847894; x=1797452694;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ezz25kgWURJ/2IMVofP+r+Gjr3qyLYvC1eTRuCwXDNM=;
+        b=iz3mX5aSRq2EKDROvYmhcVH3rfMuRVe/ws7wi+C3CqKL8TY4y0aFCvnYv+JtjWnd0P
+         pnSRonds6C2lGAOS1sMRjX1HuMRANqUbGc+5866dgghj1bG6TW96i/R+VjzIz312a0eY
+         rFTOL3zNsFCdAYEd/6U1QRtwJVz1iThgIXLCGMh1jelQ5qdNxeIBEqoHF9D6dFuX5juA
+         aqznVktABLRZgQMDjCBlbfg0LVher2xyGYwdk+miqZS2q8vTywiBVD1204jahyviYDJs
+         3Ts90/1zx6sYFQgecgrRc5eRAtVUoqkP3y9AUuNlYYvmBg3V6DU6p/QhRxaofW2E0NLl
+         FUPA==
+X-Forwarded-Encrypted: i=1; AL+hErFTWW0Pu0H5YTucx+xBLjEEX19n532O4RHAcbH6VTYFAXn6LUX5rkyjaw3hB9X3SBG2l5hPUyN946Hh@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPsUqFY48H95wwoph27zfeLK6ZmE4FyrBAt1vPtqHjCB88py87
+	rw8rsjZ8CVJWB4/d8LejMf4iViabYK1/17v043WLG5SCj7pvb89Jhuu0aB6YYCv1ibHjq8fyYT/
+	G42W8CC1uyaETUxehuEO+8nOFD85qJdhkcci9vWzz3JiX0pR6q8KIU9U2uQajEL4vt3bcyVTvXe
+	wf/beYphVHl3j4zUf36Q83gNWttSzaed9VATZWnUklLC4mXRK/Uf9RFFb+917U0S7Fpz13BORsb
+	l6xifkxUHIsKYhGvRwHbA==
+X-Gm-Gg: AZFdTZdWwIF7FcjSvqx9RU9rn/g313b60IirVMyOS5MBoQQvDqacL8ujdcuZEfAQLh3
+	hbVSZoO4HaY2pEHXSCxrsHTVOBpyLZn0QdWox3xYL0obNZYluXxOwBpdbb25JNBRRiiMByOxQSs
+	5QDsnwVXuzk6B8ib88Ne2rxq0OkWd3DuOxi7sODHlGlQY+BszjPrT0F1NFsA7wDiQE/NaxvGNEZ
+	EwZncO6ZGHLQLAolpkxAJKA+ahE0POIY+ZUc2domiPc2n2TOaDCK/6+GlMzXOwRx4gOiIIE/3qJ
+	JraEXs2AnP5dNbHSNwrCez9veNL3uallgIY08YPpRHsMe7WtPkfvNuLie6r7jjBsjskUJwiI7Gp
+	mOCB39nP4nuwTFZNZsniEIapZ1INT8s5RmaPoZUTq+zDZdy0+bAoaKeJN0m8qbukME/5IlHXAbZ
+	PTpUiZ5t1kimJxIcaLDNyym2F6AmJlo/FETRGahQA4HrY=
+X-Received: by 2002:a17:90b:55c7:b0:3b3:ba43:54bf with SMTP id 98e67ed59e1d1-3b86f6dacf7mr3756346a91.27.1796847893957;
+        Wed, 09 Dec 2026 12:24:53 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-125.dlp.protect.broadcom.com. [144.49.247.125])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b89f92f3c2sm43547a91.3.2026.12.09.12.24.53
+        for <devicetree@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 09 Dec 2026 12:24:53 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8df6e0c8d9bso840259b3a.2
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 12:24:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796847838; x=1797452638; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796847892; x=1797452692; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BGnB48v67u9tQe+j4Mr+BMDiuWrPao6U3m8lZbOcaew=;
-        b=wVfsvWgtjc23wgAYE+OVjRcY0ayqPXKKjeFhDYuaGW84vrKOa6l2IQrKWMFAzoOw2H
-         dsOK3C1IctJyhXGCoWViidHOchC13N3J65Yvual3sjysCCOwW/pSnjh62t1l6Rl73aFu
-         9Mmijooj5FnQrL5hSQXd8wM6paRgtX2Q9Y9hkZ6XodVGvNI57WFJmAg/DtlmJEEYwZ9l
-         rCUtBo/3wJD/+PlUHpwwSK9X1CFJNX7b2JG+f65KocyAktHa0uku4iH5C9RnGtxOMCIo
-         HmN5zL7jlDqcXAzqq64jjJ3nd6Ber4CR0O9eHUE098Jc+NYYu93+jKv+83WVK4SINOPX
-         K6oQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796847838; x=1797452638;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BGnB48v67u9tQe+j4Mr+BMDiuWrPao6U3m8lZbOcaew=;
-        b=uFpxX6Zq7E+zLtv3pRTx6sg2rVFtg5KmnR6/XHIjunXKZRpNxxXxfYfL+DHFBQU6et
-         SnYUwCVRodXM8SAq7VqhRrkRY+PxzBPB06tHskHmsDv7+qtYURB8AqOmrNZg2yQd3hg6
-         CKROjfoUDXWLumMTJ51HGgf0sK9fPv+sc7QtLe6fSwwXX9Y5PFWYg9rGIc5QbwZO1m8D
-         xdNmAZaQ6eX3Z3drnG7baHiPwpDhYzDjZ1IbWQK+pRVgTKGNvbj0U8TsVdbgm+VShKdx
-         Sp2my2esyU7J2nfpYpweJD35ygIWauq4eeeyUL8DSjHONVFXTnPjjM3EsCpac500TEPC
-         +YWg==
-X-Forwarded-Encrypted: i=1; AL+hErGnWB37I6Kg6NJ4i16uicDBfBbsWy9pOsFg2XxyGX2s0regHlDu2/gXQkPmIq1AwUCdwus6JejhmNRm@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBzTwSMX2+90r3QPgnmw5FQr9x6jVMsNFIc9gkQkHOne/hCm6c
-	ovRtYleWuvSTImc4xMKwyK2STZiCx8ZiDiof7OkLTMDB+fIDs9pfOXjLSFwNC5J/DKM=
-X-Gm-Gg: AZFdTZcIcbiTB3sN1AoD9sRsSdd9exDnbkV66OKMZ2Qh8LcxOiMv9Xy7+djjK+NURNT
-	XzFpQWPpFN9tlrdyJsiSOHPvE+mn0D4pLwpAZyi9N8Nd6sxEDLBLBHi7bN44paipAnXR7rK2Qpv
-	+mRabvvwTXKv2Do2T+e7CPYLG1qtyXVaP4T3idjFookUjcXskcbelSczkcC9N+HDqa+kPoi8yox
-	9xTNTeaZaKUDwQq09Fjsva8xdcuZ3EWN0G0/5+9mOiJ9i3kwv27yMVTeb225Z57iyv8fY8bMDru
-	iINQe1HGcZT+BLZ9OPpXKhtONUV52ZScBFez4jt1tyiXieg/1lD8SKTgyn8SMD48i8rsMIxFNnK
-	BvPWLsztPGCHHWdwckIQVmAoOdXArTekgVBsASTnZKGIYJ2PpqdRhRZ4RoG2Vy7PHndEJ3bJDqP
-	OSvyoyGyH5fmb1nmQEm/fcNxZ9xJMvqv1ySaMGQT1pBYjQ98bYMA//kqEgV+IcmHp6DAbFTm58Y
-	GMlMJfKI4C8ZXIE/pgoHHRnupSFcZxzVDf9Wwwwf3mudQYGUSTbmO82k2ckbgjObVS47HXTMiQK
-	JPCDEftRQlRyIW1TL9MeShgo5e12/PLaxGPn
-X-Received: by 2002:a05:6808:6ec9:b0:57f:bee:8f37 with SMTP id 5614622812f47-57f93af84ddmr3436806b6e.4.1796847838370;
-        Wed, 09 Dec 2026 12:23:58 -0800 (PST)
-Received: from zippy.localdomain ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c0647f2bsm2743147fac.8.2026.12.09.12.23.57
+        bh=Ezz25kgWURJ/2IMVofP+r+Gjr3qyLYvC1eTRuCwXDNM=;
+        b=KodBCIlAly12Wro5UeS5MdHirdsdDu25nfUHIodkyfv4fS9nhYCVXZRW0wpbVz4NwN
+         B1djOlJHEHQzdtHrj6nuhSchoyi8Zh0FTO0P1f6F4efvqlF1+YubQqjMTMf0Z12MPgzm
+         TvPrlvANt7J9hjWkhNuoEf49SqfK2UBL280Zc=
+X-Forwarded-Encrypted: i=1; AL+hErEXdb3tL3XZKg80WzTI4eV8G0ZNe2fRt2N9L74Oo6R4XB5+Y7eLi3uF82CE3ftQBXnm4Uc5kpfq2Ess@vger.kernel.org
+X-Received: by 2002:a05:6a00:440b:b0:8df:9f99:edf2 with SMTP id d2e1a72fcca58-8e4feffc131mr3723295b3a.16.1796847892096;
+        Wed, 09 Dec 2026 12:24:52 -0800 (PST)
+X-Received: by 2002:a05:6a00:440b:b0:8df:9f99:edf2 with SMTP id d2e1a72fcca58-8e4feffc131mr3723280b3a.16.1796847891597;
+        Wed, 09 Dec 2026 12:24:51 -0800 (PST)
+Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fb1d37dfsm2414686b3a.19.2026.12.09.12.24.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:23:58 -0800 (PST)
-From: Alex Elder <elder@riscstar.com>
-To: tglx@kernel.org,
-	radu@rendec.net,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: p.zabel@pengutronix.de,
-	mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com,
-	danielt@kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Daniel Thompson <daniel@riscstar.com>
-Subject: [PATCH v2 1/2] dt-bindings: interrupt-controller: introduce toshiba,tc9564-msigen.yaml
-Date: Wed,  9 Dec 2026 14:23:52 -0600
-Message-ID: <20261209202354.2239914-2-elder@riscstar.com>
+        Wed, 09 Dec 2026 12:24:50 -0800 (PST)
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+To: bcm-kernel-feedback-list@broadcom.com,
+	Rosen Penev <rosenp@gmail.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Hauke Mehrtens <hauke@hauke-m.de>,
+	=?iso-8859-2?q?Rafa=B3_Mi=B3ecki?= <zajec5@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Florian Fainelli <f.fainelli@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v1 1/3] ARM: dts: BCM5301X: drop label = "cpu" from CPU ports
+Date: Wed,  9 Dec 2026 12:24:49 -0800
+Message-ID: <20261209202449.1100727-1-florian.fainelli@broadcom.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209202354.2239914-1-elder@riscstar.com>
-References: <20261209202354.2239914-1-elder@riscstar.com>
+In-Reply-To: <20261207210426.70691-2-rosenp@gmail.com>
+References: <20261207210426.70691-1-rosenp@gmail.com> <20261207210426.70691-2-rosenp@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,114 +121,19 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Define the binding for the MSIGEN interrupt controller present in the
-Toshiba TC9564 SoC.
+From: Florian Fainelli <f.fainelli@gmail.com>
 
-Co-developed-by: Daniel Thompson <daniel@riscstar.com>
-Signed-off-by: Daniel Thompson <daniel@riscstar.com>
-Signed-off-by: Alex Elder <elder@riscstar.com>
----
- .../toshiba,tc9564-msigen.yaml                | 71 +++++++++++++++++++
- MAINTAINERS                                   |  7 ++
- 2 files changed, 78 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/interrupt-controller/toshiba,tc9564-msigen.yaml
+On Mon,  7 Dec 2026 13:04:10 -0800, Rosen Penev <rosenp@gmail.com> wrote:
+> The "cpu" label on DSA CPU ports has no meaning: the DSA core identifies
+> the CPU port by its "ethernet" phandle and ignores the label. Remove it
+> from all Northstar boards, along with port nodes that only existed to
+> set it.
+> 
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> ---
 
-diff --git a/Documentation/devicetree/bindings/interrupt-controller/toshiba,tc9564-msigen.yaml b/Documentation/devicetree/bindings/interrupt-controller/toshiba,tc9564-msigen.yaml
-new file mode 100644
-index 0000000000000..fa427a5b46709
---- /dev/null
-+++ b/Documentation/devicetree/bindings/interrupt-controller/toshiba,tc9564-msigen.yaml
-@@ -0,0 +1,71 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/interrupt-controller/toshiba,tc9564-msigen.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Toshiba TC9564 MSIGEN Interrupt Controller
-+
-+maintainers:
-+  - Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-+  - Daniel Thompson < <danielt@kernel.org>
-+  - Alex Elder <elder@kernel.org>
-+
-+description: >
-+  The Toshiba TC9564 is an SoC accessed by a host system through the
-+  upstream PCIe port on the PCIe switch it implements.  The chip includes
-+  an embedded PCIe endpoint with two PCI functions that provide access
-+  to various peripherals within the SoC via their BARs.  The peripherals
-+  include an interrupt controller associated with each PCI function.
-+
-+  The TC9564 MSIGEN (MSI Generator) implements an interrupt controller
-+  with 23 hardware interrupt lines.  It aggregates these internal
-+  interrupt signals and delivers them as PCIe MSIs to the host.  Each
-+  PCIe function has an MSIGEN instance.
-+
-+  Each MSIGEN uses a gated clock and reset line.  These are provided
-+  by the clock and reset controllers internal to the TC9564.
-+
-+allOf:
-+  - $ref: /schemas/interrupt-controller.yaml#
-+
-+properties:
-+  compatible:
-+    const: toshiba,tc9564-msigen
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupt-controller: true
-+
-+  '#interrupt-cells':
-+    const: 1
-+
-+  clocks:
-+    maxItems: 1
-+    description: Gated clock from the TC9564 clock controller
-+
-+  resets:
-+    maxItems: 1
-+    description: Reset signal from the TC9564 reset controller
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupt-controller
-+  - '#interrupt-cells'
-+  - clocks
-+  - resets
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    interrupt-controller@f000 {
-+        compatible = "toshiba,tc9564-msigen";
-+        reg = <0xf000 0x100>;
-+        interrupt-controller;
-+        #interrupt-cells = <1>;
-+        clocks = <&tc9564_clock0 2>;
-+        resets = <&tc9564_clock0 0>;
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index f6574caff6e43..9c0dc4d77bd46 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -28886,6 +28886,13 @@ F:	Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
- F:	drivers/clk/clk-tc9564.c
- F:	include/dt-bindings/clock/toshiba,tc9564.h
- 
-+TOSHIBA TC9564 MSIGEN DRIVER
-+M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-+M:	Daniel Thompson <danielt@kernel.org>
-+M:	Alex Elder <elder@kernel.org>
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/interrupt-controller/toshiba,tc9564-msigen.yaml
-+
- TOSHIBA TC9564 PCI DRIVER
- M:	Alex Elder <elder@kernel.org>
- M:	Daniel Thompson <danielt@kernel.org>
--- 
-2.53.0
-
+Applied to https://github.com/Broadcom/stblinux/commits/devicetree/next, thanks!
+--
+Florian
