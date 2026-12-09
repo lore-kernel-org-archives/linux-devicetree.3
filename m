@@ -1,86 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796680;
-	b=lxE8GoZ4Et4Q1XSMqadGch6vcOrJnwurLE6p7wuTDQTyQjJewUkhvumWcBs1cXEPJwek
-	 S3hK3FrWDD65LdsU7FkW+SySojbR+uwpRDH5LtY8OcFpD53O9JD2etZk+jXhBBiG7R+Gd
-	 KBTS2IUb0rKhUWZh5vM7lz+yyQZvo6Cnn/1KqEJgMMsP+vKRvIkVuP4w+uTkChKe+VL7X
-	 qP+mTsbYShWp8+zH2fHknr6eXaDcOQdfoBTDGd2b9z43tYoL6b+DZH+wRoriDBp2kbxez
-	 FhTx2VOOhOHtEjGVJ++9i5yOs4SBXVOIFljOPNPD8ChxdO7OJP5nNYBU7eQmo27ty9Q==
+	t=1796796865;
+	b=HzHnLW7XNnm68DA+BxH8aOt0ioi1tf4++5Y0Abl2W5ouzCZ9xZDHxVZd6a7Txi8jMV/l
+	 I2JW+NvB0gLHBxZOPcFUAqSqEbm0TLzLRE4noeBzSLXFnlaS8YAuziOc6jxxQMmvX08pd
+	 76LlvFDKVvSnqMVqxrbDwMPSjLHfFLIAaJSNHveg1haUfKb6QSzFu78DMaf6W3Iyf7umv
+	 DfU5JIXWg0ND9ACDWSApdFMYpt/k+QLLrd4VgnPJX82/IE0b3wsW7BulgXYmfFmQE0vJY
+	 rt43/3RID8lGz6qZzly8RN77gyORqv2eRPY0wxLOB1cn3tFbwWy5+/hrKl6W40jdjpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796680;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-MTK;
-	bh=RzGTvmgv1u1F2HZRztNRdZjaPQpMkaC/nSPcqSaPQWU=;
-	b=15OocptaN2SXfh3BEXYqlxvRf+O+DNmldSb99DVfGqBlSb5pbYGUQH3O2Xytal/X4Ugq
-	 xfwebNpwf1YA+PD5p4WDMaq34aUWMIJg2UwPOtqE9YiBcc3GFa3M2PuFxJAFSqyBf5ctw
-	 8ooBk5+3zSRKidhNLfLf2nJbgHwRsQNJRFnSnUF46X9uglKggNbDeHYc9/t2VNGyf9GFv
-	 0tyGP/8TRwf6QACa4Zem+5l8iPzjjsuNgmYHOCSTEA8AdcbTmYzXIie/yIrtpHxv/KPaj
-	 uYJWGCeFxMwF1P4+DzMmvZmjgaabZ9wHqkQSx3/0wCSd4gJINmzkTClLHYLAIWiiCRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796796865;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=06PGXlaLRAWKxs0yhvXH/Hf+vmWnZuLzZU6Nq8zvtE0=;
+	b=Ev1cd6H9h8vrWaqCsZ/DynoBGI1XSwVQtbq1ihqD9ufr6MZJR632EN6LIOuvbh9wdfvO
+	 VSV3dRHzBDCsA8JXdhSKLFtdFerk3CIGorwYGH0kNqvxXeYd3yy+QVMeASSU62HqDjo41
+	 VCgprIuwILzqGXvHVkJ4qHXNg/dmhkCoQxgzkyYW01D4b95YnZrsHaJ0wklK5mSwqKJE0
+	 11bbqmjrLunEIKcvg2bt3gz+Fhs5eFRc2f1rUu9k+2cWJigyPE5xdYdUQfKiaNulAXfYA
+	 quZ9AUVm6KQjrupd4QKAM03tkepHGVGmOH6zbSBmTkOWWCqLMCZiX880izdb+KbxhFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=CmvRr2LD;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=ne8QzFdL;
+	arc=none smtp.remote-ip=54.204.34.129
+Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B72E2606A33F;
-	Wed,  9 Dec 2026 06:11:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B72E2606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA2A8606A32D;
+	Wed,  9 Dec 2026 06:14:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA2A8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=CmvRr2LD
-X-UUID: 5556144ef39711f1a7aecdb2598be72c-20261209
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=RzGTvmgv1u1F2HZRztNRdZjaPQpMkaC/nSPcqSaPQWU=;
-	b=CmvRr2LDIa8Sfe5h4mYTYRiAlRuKO76kDRc1otEdNdVmWCghWF8W+Npu/nMBjTXJLOW7uq56R27sh3tlaZj9vYixBkSWCWkGE34KZInEu1mU1OepaOsIwC+GH0slQvbI1/thnOdysRGoyMiMmp1EepGmOwjwoVts2nTSNAh8HLU=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:d97b97bf-ebbb-4346-92fd-ce35c0082fa9,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:4f6d213a-1ec5-47c3-9180-6458fae4d045,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|136|836|865|888|898,TC:-5,Cont
-	ent:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:
-	nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 5556144ef39711f1a7aecdb2598be72c-20261209
-Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw02.mediatek.com
-	(envelope-from <peter.wang@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1960574194; Wed, 09 Dec 2026 14:11:12 +0800
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 14:11:11 +0800
-Received: from [10.233.130.16] (10.233.130.16) by mtkmbs13n1.mediatek.inc
- (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Wed, 9 Dec 2026 14:11:10 +0800
-Message-ID: <5c8ca9465d5952a0f8810b8e47d8af7213400a31.camel@mediatek.com>
-Subject: Re: [PATCH v4 1/2] scsi: ufs: core: Support "ref" clock name
-From: Peter Wang <peter.wang@mediatek.com>
-To: Ajay Neeli <ajay.neeli@amd.com>, <mkp@kernel.org>,
-	<James.Bottomley@HansenPartnership.com>, <robh@kernel.org>,
-	<krzk+dt@kernel.org>, <conor+dt@kernel.org>
-CC: <alim.akhtar@samsung.com>, <bvanassche@acm.org>, <beanhuo@micron.com>,
-	<stanleyjhu@google.com>, <can.guo@oss.qualcomm.com>,
-	<sai.krishna.potthuri@amd.com>, <linux-scsi@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <git@amd.com>, <michal.simek@amd.com>,
-	<srinivas.goud@amd.com>, <radhey.shyam.pandey@amd.com>
-Date: Wed, 9 Dec 2026 14:11:10 +0800
-In-Reply-To: <20261208092123.740245-2-ajay.neeli@amd.com>
-References: <20261208092123.740245-1-ajay.neeli@amd.com>
-	 <20261208092123.740245-2-ajay.neeli@amd.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=ne8QzFdL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796796776;
+	bh=06PGXlaLRAWKxs0yhvXH/Hf+vmWnZuLzZU6Nq8zvtE0=;
+	h=From:Subject:Date:Message-Id:MIME-Version:To;
+	b=ne8QzFdLoJpOf+HUa4VberMu/BjyXgDLgHo+HVsj4pBHZyjQBUNF41gQRO+5tOQ5K
+	 Bs9b3GTOOa+jZ0fzXturz95+9s+t00PUbVUUq5ggwLqmBIXAbsK9AoVDcVYyibUt4f
+	 hPDuH5Uo3EMMPMw/0PV+PRvzh/K7dMmDbDCZezuU=
+X-QQ-mid: esmtpsz20t1796796769t0fe93ef9
+X-QQ-Originating-IP: lYrPs0gXmpLWAOzyLm1zxuKdAy9lDzvAtTTG9tfK2PA=
+Received: from = ( [183.48.245.196])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 09 Dec 2026 14:12:46 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 942346110095214293
+EX-QQ-RecipientCnt: 19
+From: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Subject: [PATCH v6 0/5] Add SpacemiT K1/K3 SoC timer support
+Date: Wed, 09 Dec 2026 06:12:44 +0000
+Message-Id: <20261209-spacemit-soc-timer-v6-0-88c540359468@linux.spacemit.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,26 +64,140 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MTK: N
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XPQW7DIBAF0KtErEsEA4xxV71H1QWGoaFq7Mg4V
+ qrIdy9OVNULvPzSn/c1d5ZpTJTZ6+HORppTTkNfAr4cmD+5/pN4CiUzEIBSyJbni/N0ThPPg+d
+ TOtPIvQtRCWsDWGTl8DJSTLcH+v7xzPnafZGfVmltnFKehvHnsTrLtfcckELVBmbJBVfYAGiQo
+ UN6+0799Xb8qx79cGbr0gwbSzZVC4rVAuogyDWNMbuW2lhgqpYqFqFqRVSOtMNdS/9bIGTV0sV
+ qlO2CcTJa8ruW2Vq6aplieYuqwxg96vqPy7L8Am1f4QD/AQAA
+X-Change-ID: 20261019-spacemit-soc-timer-cadf3088d286
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
+ Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>, 
+ =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3623;
+ i=troy.mitchell@linux.spacemit.com; h=from:subject:message-id;
+ bh=qcgmOR9QNN5Em79mQzvL8rwOJKMdV2T4src8jbH+brQ=;
+ b=owGbwMvMwCU2g/N9w09jE33G02pJDNkSH2NTAhq/14T//NVQVXdWs/brn1/ZV05lHeMQX/Xp+
+ iuHTRPud5SyMIhxMciKKbJ0P+DZVuATZVsgUOgLM4eVCWQIAxenAExk/wJGhg/ttcrXvVWOKkYz
+ TD/40mvSRV3Tkr6rr+tuL7ELeMR6cycjw/Ifyxc/XnlRVeCfpK51e0ru5GPPmKtKy7xOePUyzNR
+ LZgIA
+X-Developer-Key: i=troy.mitchell@linux.spacemit.com; a=openpgp;
+ fpr=3FE5535CF1B0E658E57DB59BAE1C2FBEA7DB42E1
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: NY7N4KDmsCacV4UOaeGxz3y9+XwOifL0Wq2UY2XOPTZAmePntjn845UL
+	DbiOxuY2DyurfoVP4gD2Aa0V3fClJ4bonmLUOGG2dozJvpGwLs5xneFF4x2ldjjiMz+ayut
+	jJqtu0hubLIXSQtBlRrGVsa9T4SqxNYcagCTVOHwgbckMKP0N/1+Ha4lVo9bN+ticmx89ML
+	rS3mfeuNyVA/m0QVaqTGPNObAIYKNWFdJ0gxkDlXuovxPKuT+4myUp7w9dwdnneAU2bVhLT
+	WXJveF2jBU8mGMUl+y/rKbdq/z+0LfpZvXHQDjoSFvuIU8XW9N+cMsFZa5DODviGE7VU8rj
+	6oNYxWMY4Y2/CDzUkFFCqqVgSw8fdw5DASXgpXYlaJEQqU7i++tK26vs7M92enahBYZtX0J
+	vW2SY/8GOSXro2eoXGlVomGKs+5xwgYv82L9t7J/9WZqGwWfxNf5p7huUmH+3LUVWRCzOBr
+	o3ezS7w3m8IlGC6fySWEg6L8yTU9LddWH5SyCc2Ge/VLz5D/ZDqZAav0OYraNxACPyzN65R
+	x2JGngaTP1cEIVAcOdSZFYO9VxRv4p/tDx5vFS4VVDp893vFUxbekNIgZYDnFu0SFh5kSxD
+	9Je/1QmL7S8RZYUK2eIqHHjNeQ4ZNUsArE3vZv98W/PNx9tRpoHgCAi36XhAo2vsSltzx+1
+	Li565X6FDffMBgTWn7ZRfl24A7HswQu3762D+V9ks4IHMYM9hSC8Epwf9fA249ZkxTu5Tyr
+	55o07Nzu2/l1uo4jMIKNj3od/R2vzO1/9qhvnk3COu0hfgZLhQto2wK5AwRLbbR1mMiVKcp
+	uC3h7aU8BAG/qabTKofFU0aX2VDSD0o75VKWkIprzondWZ2N8eJLUb3qo3B5sxZgG/a/sy+
+	5574RLqGHZ1y7SAAvkMwIJQ/opPvtU87p8si2RymazQ79kYgmXSUtq2tLDpBAlc3GZwI1hm
+	2mShQavQn30n3VJe2pBQyIRmSZkM47pUsMgVj6o15B/TJBlr89jv4ofe8W2LkRTWEcAJJE6
+	JehwzWQXThOYSbDeUTann/FazyHc0EykreHWz2agELge9qcmhREYnKMPXpu7Y2yplBYDXjV
+	+zZ/tWfYExuM0OXb0hL0Wg3bokzXVd0nzbvDdzK0Fzw
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-RECHKSPAM: 0
 
-On Tue, 2026-12-08 at 14:51 +0530, Ajay Neeli wrote:
-> The UFS core identifies the device reference clock by the "ref_clk"
-> clock name when determining its frequency and whether the clock must
-> remain active.
->=20
-> Devicetree bindings should not restate in clock-names that an entry
-> is a
-> clock, so new bindings are expected to name the reference clock "ref"
-> rather than "ref_clk".
->=20
-> Allow "ref" to identify the device reference clock in both the
-> freq-table-hz and operating-points-v2 paths, and when determining the
-> device reference clock frequency. Add a helper for this check and
-> retain
-> support for "ref_clk" for existing devicetree bindings.
->=20
-> Signed-off-by: Ajay Neeli <ajay.neeli@amd.com>
-> ---
+The SpacemiT K1 and K3 SoCs have APB timers that run independently of
+the CPU cores. Each timer block has three 32-bit up counters, and each
+counter has three match comparators and its own interrupt. A counter
+can be clocked from the functional clock or from the 32.768 kHz clock,
+and can run in free-running or periodic mode.
 
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+This series uses the counter selected by spacemit,counter as a oneshot
+clockevent; the K1 and K3 device trees select counter 0. It is
+registered for tick broadcast, so it can wake up CPUs whose local
+RISC-V timer stops in idle.
+
+K3 uses the same register interface as K1 and falls back to the K1
+compatible. Both SoCs run the timer from a 1 MHz functional clock.
+
+---
+Changes in v6:
+- Select the counter with a new required spacemit,counter property
+  and describe only that counter's interrupt, instead of allowing
+  one to three interrupts (Krzysztof, Sashiko)
+- Address the counter registers through the selected counter in
+  the driver
+- Select counter 0 in the K1 and K3 DTS
+- Link to v5: https://patch.msgid.link/20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com
+
+Changes in v5:
+- Drop the Tested-by tags from the binding and MAINTAINERS patches
+  (Krzysztof), and from the K3 DTS patch, which was only tested on K1
+- Link to v4: https://patch.msgid.link/20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com
+
+Changes in v4:
+- List clocks and clock-names before interrupts in the binding and
+  DT nodes (Sashiko)
+- Collect tags
+- Link to v3: https://patch.msgid.link/20261125-spacemit-soc-timer-v3-0-e6390f3ae4a6@linux.spacemit.com
+
+Changes in v3:
+- Drop the unnecessary RESET_CONTROLLER dependency (Philipp)
+- Link to v2: https://patch.msgid.link/20261117-spacemit-soc-timer-v2-0-9264d0ea7755@linux.spacemit.com
+
+Changes in v2:
+- Use named constants with comments for the counter sync latency and
+  the minimum clock rate (Iker)
+- Link to v1: https://patch.msgid.link/20261103-spacemit-soc-timer-v1-0-36722421db6e@linux.spacemit.com
+
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+To: Daniel Lezcano <daniel.lezcano@kernel.org>
+To: Thomas Gleixner <tglx@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Yixun Lan <dlan@kernel.org>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+To: Paul Walmsley <pjw@kernel.org>
+To: Palmer Dabbelt <palmer@dabbelt.com>
+To: Albert Ou <aou@eecs.berkeley.edu>
+To: Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-riscv@lists.infradead.org
+Cc: spacemit@lists.linux.dev
+
+---
+Troy Mitchell (5):
+      dt-bindings: timer: Add SpacemiT K1 timer
+      clocksource/drivers/spacemit: Add K1 timer support
+      riscv: dts: spacemit: Add the K1 APB timer
+      riscv: dts: spacemit: Add the K3 APB timer
+      MAINTAINERS: Add entry for SpacemiT timer
+
+ .../bindings/timer/spacemit,k1-timer.yaml          |  78 +++++
+ MAINTAINERS                                        |   6 +
+ arch/riscv/boot/dts/spacemit/k1.dtsi               |  13 +
+ arch/riscv/boot/dts/spacemit/k3.dtsi               |  13 +
+ drivers/clocksource/Kconfig                        |  11 +
+ drivers/clocksource/Makefile                       |   1 +
+ drivers/clocksource/timer-spacemit.c               | 341 +++++++++++++++++++++
+ 7 files changed, 463 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261019-spacemit-soc-timer-cadf3088d286
+
+Best regards,
+--  
+Troy Mitchell <troy.mitchell@linux.spacemit.com>
 
