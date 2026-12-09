@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830610;
-	b=CO74tq/4gtDztyafqEBWeCMBFPbjK9bWoyaUFEHjefHPPWpBi+rlEq413qtLhpDsa6XV
-	 R1ikU+rfbPCXafwDIe/bLiKfoZezUMn3daXCvL+3SlLJJIy4lbVgZx6fdV/PMd7SdSE6x
-	 R2Ow2jm4ydKPvl0h2l6gvv0G7d6ODQmtAYjYx35lqNiAEQI5Yf2fFnQmWsBqbDgRUiPj+
-	 g38Kzp6p/TgUjXEuGTDfcRf+PbhN2lAtDPCZFCFj2KeS293n0gVslt/5c/IpjueEzrUxc
-	 S5/CU6RdygNeSckckzQU6QOjdcxp2qXrJm1HZqkcxM9n8/E2M/fux14lcJ+sGGffblg==
+	t=1796830612;
+	b=2AMnFHMzRDC2ywTzABCxIHqzdGGLxXv3PLVswXf6aQVCkERYo97pjiKFS/YXzvQO3ihi
+	 1GVWjXS1RHtlcEjoK092nc5Em54f8xCrAqUaGYczJO7bq3XnD7DZxM4f5JzeBLLEZ9J10
+	 hVechTL2fdMyu5N1ZTIXQwz+lFMWH/4sk2G5E5ZZxh1cCq076BJ4IabCSxLG565shNrve
+	 VnKJn+lT2LgOy8K177fA030ic7brZlyKEZPzXeD75jCeLtx3H5aDOohomM99KdNdZIWBD
+	 0YKWC7f/1SS8tV7xwnbHeMblONcKwm5KDxgkqLl3cimpiO57EKmnh+hRqYZxBUpFN9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830612;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JMXqfjTwX9Tj3hJhDe7zJqii1Rob7QhcJPBx7ruOY94=;
-	b=3yrTSy4pHuRxh/uapiBncSrjYZ5RtWx86ZJ/B03LGZHL0sq48C2XjyCVGUrVIe+3KFfK
-	 Ni9WwD/xflu/Io9Hc29v9ahtrsCtyS4jmvbduhekkU/A5+enXf+dXwyOshP70hnmwBsJd
-	 IFIHA6dGHktfUza1VIChuWvqjhCooW9HYnLarF+Od1sCURfjHciJIroYyeGCoT95eTohg
-	 1bDkQryoDeCjwklUFv4rEgfYE6lPABPl2qVdiaJRDXjMzSA1KM03F/G6ZaRg10r7Bfo4u
-	 JzKHBFQ0oTMx1uVBpYbXcfFSMkLZhUj/agLYF6Gy9Foj4Wm5ZbxMBpmAgm/LTpKcPeg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xZZ5ZnXJQ0eFco+yxmOCNSiTL+M4WkZVLTW03WLWYC8=;
+	b=3rYw+cOFaaeWVYkg1/keSkCElTNhIuNVaR2NoZX4clqtz1YYscJ4Tf4Uyd/cB/G2SsO3
+	 8nOogbLvmp7XMnSUWYQGxSdwj5HP5dJ1y+qPIXKsZE9cwEPaDyiF/jvlSfPN/T/oPtDHo
+	 4Ihx1B0vtv9OZk069TRfWp0Nm0qyfHB4pjmHXn/ugbxuE0xMvQ9OrKfYZTkm+bdGC4kcn
+	 Ett2oU0GTqPCKtAjg/KOpTzHu+P4LZO2lGS69EmQfnP/MMKAmXnuHT3Qi5rGaCYMekn4Z
+	 C5IjoANRHBJrRJSA0v7UNHln0oXSoRcAjvMYoq3L3iDCttfvSwUhQ8j7GMHAZWNW2ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JTdOZpTd;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c2S63nV8;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B2F606A32D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 15:36:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00B2F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A500D606A33B
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 15:36:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A500D606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JTdOZpTd
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso13268505e9.1
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 07:36:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c2S63nV8
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so6363715e9.0
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 07:36:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796830607; x=1797435407; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JMXqfjTwX9Tj3hJhDe7zJqii1Rob7QhcJPBx7ruOY94=;
-        b=JTdOZpTdvJjh7/J4EkhgEQENG69brwIvfNN8cSU6jPGjfJxvggSxcTvsfi6HQQSYi0
-         RidapcCFhxtQX1fHeqXbGNan/FTLnWTUsR5MbEA4TiZQrYfx9Pe2mKYy3OTnZnqwq1K9
-         BLsQz6H089rcrNYcu48EHdS/GV8J+pPaiIh4mFKH5meSHGW7E8xQRvugOI77oBerlmkF
-         SaQ1gVYaBwZi28m/EgXObrUfuVc/R+byomhFlkRxio4GhcRZlq/IocSMzAYare1lP+0u
-         G8x+DF/zcB3EEffwZmu8wo3iVbqVcEhZcDqWWMz39sLk2cByChKuDys9sNRK9bVkSPhD
-         NjAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796830607; x=1797435407;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796830609; x=1797435409; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JMXqfjTwX9Tj3hJhDe7zJqii1Rob7QhcJPBx7ruOY94=;
-        b=0+5rbWmtsG9Y71YuqKB9phPYG1OxzXOT502n3TFjzB141rnJYW36xUuGLeJDCatJPp
-         qLIgSMm9hXY+8QAgNreOHjLndBjpffub5O0rRXlxLAaFLunklzmngctJDyuPa6YLsoCU
-         VeLNXGboob774WVoOC/WgIysET1fS8t9jMKzZzXfF4UKNp0/ekkc1E9cPIDbu9YT09bi
-         ph+XOJ6KsszA/x4By8RhDRSePSZkzj6rDaW+LeIzSFUQAbZ98i0nd2mEHUYcREgqANZZ
-         RqSchmEN8nkCheZP/KQH8O9UROas/N+kyHbfuzTXoapL1q0MnY4pZNOallZNRLM3I26O
-         U8KQ==
-X-Forwarded-Encrypted: i=1; AL+hErEQDDoqKo04M+y9jCE+h+W9gITbUG+yVjg0AAtHBCR4UA05ANgjjKndBVDXWdYHloVtRFQGHOgeChWg@vger.kernel.org
-X-Gm-Message-State: APuU4Z+oYJJP+yf4rtbghEi714APKlL1Jan3b7lhU/7oNjLVSCUIn67t
-	jMwrnBr/Ax/8OgWrLWGLTUZjS5yACobwet2i9x5aEUl3Jau3DvqWmHPM
-X-Gm-Gg: AZFdTZfKUxKDZpG2qwIQkGAO9nUXHDaeBQ4WwrtcVutgCpg0b5N92ATr2Od1umz3xxH
-	vXTwIBf31m7rMmDzREitoY48w6zcF4CdGdTjmKeks0IR7VX3dZ7B9J+LCJ12rZybh6pHblT1BKD
-	D7+nTQgc33Xb6Lezj2oQVQ7fNx+UxmGhTlwhFtGHW5034MhcKT9cIsoztiMJQb5thIL/Uy1UR2p
-	PLc0STqz6wrC6QYUwj756/wqi8Y8uSrIcWTwmSCO8mghnHJM3EhhE2Ud/6kXLXoccXKnmd341k0
-	qmfLjDUEQkHGujHqEylPgWswopnaKRFIY8DE63R/iIvMQ66jA604ZcKGuBVcqwvK1C4OgLDkcDS
-	CiZwVOr4V7Txk7xNQTyZoabwP64vN2djUq9XVvqNMtri+xeMW5pvnxqKdy6EsxmK4ixTCLuq7zf
-	19dcObS0QCqnhXaMYfYP2S1CNmfmUcjYp8Zvo/IaOXbNg+NWwgPGTfpthwsYsdkx/Mg+0jAMzlV
-	cGy7pB6pT7HGLn1x7HonMk4KV2RP6E10SPxqtyd57+GbuGAfuKsebMb9Cz4MFSwlUIZiTiJOYqi
-	0FEIx5c1cXKcc5pbf7Yn1AGTKg3qp0W0oUh/ALdSln6EoorEc0dKBiMeSndJeX+tmSdRd8+SCEN
-	RJ9vINsgRF2g03kY5sxsLIk0wpcofH9fYWvVUwZHm87MyTzy5N5yYitQubf29bUlAY2UKq+Hahw
-	7PnYqZ+vwzzdCT
-X-Received: by 2002:a05:600c:3f18:b0:4a1:dade:f049 with SMTP id 5b1f17b1804b1-4bc0ed3a273mr54743935e9.15.1796830607134;
-        Wed, 09 Dec 2026 07:36:47 -0800 (PST)
+        bh=xZZ5ZnXJQ0eFco+yxmOCNSiTL+M4WkZVLTW03WLWYC8=;
+        b=c2S63nV8bXSFCwiRgU7aPFQGQxM6kHFbO/DGTkAuTfm6KP3kxk2zneaHVxaTJOWYRM
+         +Y1Zq6B2TYv12wSVMbmNjFzuF8y0ZFzid77YPP1+c9SxIy0hOEajsl1BSB4xrrFMFKCj
+         BWjGDeRk0hiFzKihV2iMV/xNj+bEpmHSR3KEazNg23ckmVv4IiCS4kgNfLrGvQgtIGD0
+         +R7IXSWss0WOTb2dhNuNJcvYHDJUNrk+yCt6cPI7SJIEmIgJaSc5jXUFENgmoeiJiMBu
+         OctOQzlgcWzgyLHbqYG33SGRbdWUVQuqUsqOj6K8AXvTs7MFybqXkLFq/I44M2ZvMjAJ
+         w4Xg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796830609; x=1797435409;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xZZ5ZnXJQ0eFco+yxmOCNSiTL+M4WkZVLTW03WLWYC8=;
+        b=UeO3HtFdRS5xnaSXL6YcgNQoEd477Djr2fsfptb2VDo1567CMDBTQcEO0tVNwSMrMk
+         ih0YRh7IZs86kWxXKI17INH8J8IRSt4DGE+0CasFhzgtrN99LVsuRTnM2A9OOhKqWowx
+         rEh/a1y8oxgexps4qWatmWFJYgyDhbXWqDcr7IDfAhCdQBrhwS5xWEOTT0JK0Cp2nYrg
+         BUyTR26rPtpBmWZFT/BW7fYNj1q+NF5RdP/n3HaRAIqXM3aZVb2YOP+UuRHT8vgQFe57
+         O2oMZs2E7lMvmJf/wKXAnfq0MlmStKZe4WxQOs14iI6Op9Dpv7APpCFJDlVJY+aXo6/W
+         aDTw==
+X-Forwarded-Encrypted: i=1; AL+hErHtnCEN5rj75Da9jRkDvjfO1jUCslx4ONhaN6DjhgYI5eTH2WVmx/4QrWfZ+la7ZiH+r19Js+Gjm0ZI@vger.kernel.org
+X-Gm-Message-State: APuU4Z/76OZnpYL2ktVWYxNwSbke6irsDRsKYMKRcNN4WGkIwm3yIauX
+	plwc9p2p5ET7Efa7GLTqwNgSNwyaRx8z5xNJbMq1HhLFqtMf/Vds+p15
+X-Gm-Gg: AZFdTZe79uESSdSXV+kzgoYNxPNS2baC/zpKLUHsjQThLn4rgYOF1X7DlmhvQ+Kiw5K
+	lW3k3xfksewpNCuhnym53OOqir2C7KESSJaib+T9di0B2Nmgt50f8sdOWQgE/MdtB51md0WUHY8
+	Q26ex1+2CgbGvK0A0tlB2vVKOFpF0+Fx0Y5yQHW+G0NBMp8kXN9sojZspythuiYQqNX3ab5Md8m
+	rCgktu4Iypo+xv4+Hd+yMNN5ZGzCGVf0BdWrQ/TN8oqIjuV/wI9Zg19SV9YD/06dnNqPcqlS5IN
+	FMiSqN0P8BzL87BepW2dr01cjAUK2JdG8ixTBvc5ngYHJ/YDfBE6U6LFSq5TvZ+GI17GHkcsvlN
+	qRmn7guUSJSl8H27Z21ZFHh9WTkuFGL449uMvZdctmkGBHbkbbKO8nfI+0jC2aoRexntkcCR8Ag
+	vhqj9tZo5CXr2/2TXHYupgaVOwZEO2VuQs7mr+mQHaY6W4uqV+gVHA6qzxWmlS/JYdqwbYDmcA7
+	uN5er/7BAork9RiStSIIhu8ROOTVCC9Vb8OBubhGcAEDY4O1MR/XY8lZy+TaWU6M4JkFaN8Qb5n
+	LYGZIN0rz3HXk/6SBneqgmrcDLTmQToROiLe/zEUai6KbBAF2w5apGMloT4DHJkNpIFBMywSH7/
+	rWChmmLyQu9dtnN5SpvnvTTZzJrPP7NkfHwm/e5LnBnWv8vn0T9lql/xV4gzKsHRtpxkhr5kyXP
+	hktCzmwzlyuMuX5A==
+X-Received: by 2002:a05:600c:1989:b0:4bb:e751:e04d with SMTP id 5b1f17b1804b1-4bc0ed1bf00mr60632655e9.13.1796830608858;
+        Wed, 09 Dec 2026 07:36:48 -0800 (PST)
 Received: from cypher.home.roving-it.com ([2001:8b0:fb11:0:3889:86e0:d449:e2e1])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc0f2468cfsm55783625e9.5.2026.12.09.07.36.45
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc0f2468cfsm55783625e9.5.2026.12.09.07.36.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:36:46 -0800 (PST)
+        Wed, 09 Dec 2026 07:36:48 -0800 (PST)
 From: Peter Robinson <pbrobinson@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -95,10 +96,12 @@ To: Rob Herring <robh@kernel.org>,
 	Dave Stevenson <dave.stevenson@raspberrypi.com>,
 	Phil Elwell <phil@raspberrypi.com>
 Cc: Peter Robinson <pbrobinson@gmail.com>
-Subject: [PATCH 0/7] arm64: dts: broadcom: reorganise the bcm2712 dts
-Date: Wed,  9 Dec 2026 15:36:20 +0000
-Message-ID: <20261209153639.727669-1-pbrobinson@gmail.com>
+Subject: [PATCH 1/7] arm64: dts: broadcom: Add a common Raspberry Pi 5 series dtsi
+Date: Wed,  9 Dec 2026 15:36:21 +0000
+Message-ID: <20261209153639.727669-2-pbrobinson@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209153639.727669-1-pbrobinson@gmail.com>
+References: <20261209153639.727669-1-pbrobinson@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -110,42 +113,304 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The BCM2712 device trees are organised around the Raspberry Pi 5 with
-the C1 stepping of the SoC but that rev of the SoC was only present on
-the Model 5B rev 1.0 boards, all 5Bs of 1.1 and later (to date) contain
-the D0 stepping, as do the RPi500s and the CM5s.
+The -base.dtsi contains that are common to every BCM2712 based
+Raspberry Pi. Move all the nodes that are generic across all
+of the 5-series devices to a bcm2712-rpi.dtsi to allow minimum
+duplication across the various dtbs.
 
-This series cleans this up to make adding the other devices more
-straight forward as it doesn't require overridding various settings.
-Finally it adds an initial dts for the RPi500 device.
-
-Other than patch 5, which moves GPIO line names to the bcm2712-rpi-5-b.dtsi
-file to share between C1/D0 5Bs there's no change to the generated dtbs
-at each step of the process.
-
-Peter Robinson (7):
-  arm64: dts: broadcom: Add a common Raspberry Pi 5 series dtsi
-  arm64: dts: broadcom: Move RP1 instantiation to common dtsi
-  arm64: dts: broadcom: Move rpi 5B description to a dtsi
-  arm64: dts: broadcom: Describe the D0 stepping by default
-  arm64: dts: broadcom: rpi5: Share the AON GPIO line names
-  t-bindings: arm: bcm2835: Document the Raspberry Pi 500
-  arm64: dts: broadcom: Add Raspberry Pi 500
-
- .../devicetree/bindings/arm/bcm/bcm2835.yaml  |   1 +
- arch/arm64/boot/dts/broadcom/Makefile         |   1 +
- .../boot/dts/broadcom/bcm2712-d-rpi-5-b.dts   |  49 +----
- .../boot/dts/broadcom/bcm2712-rpi-5-b.dts     | 138 ++-----------
- ...rpi-5-b-base.dtsi => bcm2712-rpi-5-b.dtsi} | 194 +++++++++---------
- .../boot/dts/broadcom/bcm2712-rpi-500.dts     |  22 ++
- arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi | 164 +++++++++++++++
- arch/arm64/boot/dts/broadcom/bcm2712.dtsi     |  20 +-
- arch/arm64/boot/dts/broadcom/rp1-common.dtsi  |   4 +
- 9 files changed, 319 insertions(+), 274 deletions(-)
- rename arch/arm64/boot/dts/broadcom/{bcm2712-rpi-5-b-base.dtsi => bcm2712-rpi-5-b.dtsi} (60%)
- create mode 100644 arch/arm64/boot/dts/broadcom/bcm2712-rpi-500.dts
+Signed-off-by: Peter Robinson <pbrobinson@gmail.com>
+---
+ .../dts/broadcom/bcm2712-rpi-5-b-base.dtsi    | 110 +---------------
+ arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi | 122 ++++++++++++++++++
+ 2 files changed, 123 insertions(+), 109 deletions(-)
  create mode 100644 arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi
 
+diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+index e5030da60f9e7..5664aae9993ad 100644
+--- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
++++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+@@ -3,34 +3,12 @@
+ 
+ #include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/input/input.h>
+-#include <dt-bindings/power/raspberrypi-power.h>
+-#include "bcm2712.dtsi"
++#include "bcm2712-rpi.dtsi"
+ 
+ / {
+ 	compatible = "raspberrypi,5-model-b", "brcm,bcm2712";
+ 	model = "Raspberry Pi 5";
+ 
+-	aliases {
+-		serial10 = &uart10;
+-	};
+-
+-	chosen: chosen {
+-		stdout-path = "serial10:115200n8";
+-	};
+-
+-	clk_rp1_xosc: clock-50000000 {
+-		compatible = "fixed-clock";
+-		#clock-cells = <0>;
+-		clock-output-names = "rp1-xosc";
+-		clock-frequency = <50000000>;
+-	};
+-
+-	/* Will be filled by the bootloader */
+-	memory@0 {
+-		device_type = "memory";
+-		reg = <0 0 0 0x28000000>;
+-	};
+-
+ 	gpio-keys {
+ 		compatible = "gpio-keys";
+ 		pinctrl-names = "default";
+@@ -45,30 +23,6 @@ power_button: power-button {
+ 		};
+ 	};
+ 
+-	firmware {
+-		firmware: rpi-firmware {
+-			compatible = "raspberrypi,bcm2835-firmware", "simple-mfd";
+-
+-			mboxes = <&mailbox>;
+-
+-			firmware_clocks: clocks {
+-				compatible = "raspberrypi,firmware-clocks";
+-				#clock-cells = <1>;
+-			};
+-
+-			reset: reset {
+-				compatible = "raspberrypi,firmware-reset";
+-				#reset-cells = <1>;
+-			};
+-
+-			power: power {
+-				compatible = "raspberrypi,bcm2835-power";
+-				firmware = <&firmware>;
+-				#power-domain-cells = <1>;
+-			};
+-		};
+-	};
+-
+ 	sd_io_1v8_reg: sd-io-1v8-reg {
+ 		compatible = "regulator-gpio";
+ 		regulator-name = "vdd-sd-io";
+@@ -105,18 +59,6 @@ wl_on_reg: wl-on-reg {
+ 	};
+ };
+ 
+-&ddc0 {
+-	status = "okay";
+-};
+-
+-&ddc1 {
+-	status = "okay";
+-};
+-
+-&disp_intr {
+-	status = "okay";
+-};
+-
+ &pinctrl {
+ 	bt_shutdown_default: bt-shutdown-default-state {
+ 		function = "gpio";
+@@ -189,13 +131,6 @@ emmc_aon_cd_default: emmc-aon-cd-default-state {
+ 	};
+ };
+ 
+-/* The Debug UART, on Rpi5 it's on JST-SH 1.0mm 3-pin connector
+- * labeled "UART", i.e. the interface with the system console.
+- */
+-&uart10 {
+-	status = "okay";
+-};
+-
+ /* SDIO1 is used to drive the SD card */
+ &sdio1 {
+ 	pinctrl-0 = <&emmc_sd_default>, <&emmc_aon_cd_default>;
+@@ -241,33 +176,6 @@ bluetooth: bluetooth {
+ };
+ 
+ &usb {
+-	power-domains = <&power RPI_POWER_DOMAIN_USB>;
+-	status = "okay";
+-};
+-
+-&hvs {
+-	clocks = <&firmware_clocks 4>, <&firmware_clocks 16>;
+-	clock-names = "core", "disp";
+-	status = "okay";
+-};
+-
+-&hdmi0 {
+-	clocks = <&firmware_clocks 13>, <&firmware_clocks 14>, <&dvp 0>, <&clk_27MHz>;
+-	clock-names = "hdmi", "bvb", "audio", "cec";
+-	status = "okay";
+-};
+-
+-&hdmi1 {
+-	clocks = <&firmware_clocks 13>, <&firmware_clocks 14>, <&dvp 1>, <&clk_27MHz>;
+-	clock-names = "hdmi", "bvb", "audio", "cec";
+-	status = "okay";
+-};
+-
+-&mop {
+-	status = "okay";
+-};
+-
+-&moplet {
+ 	status = "okay";
+ };
+ 
+@@ -278,19 +186,3 @@ &pcie1 {
+ &pcie2 {
+ 	status = "okay";
+ };
+-
+-&pixelvalve0 {
+-	status = "okay";
+-};
+-
+-&pixelvalve1 {
+-	status = "okay";
+-};
+-
+-&v3d {
+-	clocks = <&firmware_clocks 5>;
+-};
+-
+-&vc4 {
+-	status = "okay";
+-};
+diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi b/arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi
+new file mode 100644
+index 0000000000000..c8eda8ebd3280
+--- /dev/null
++++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi
+@@ -0,0 +1,122 @@
++// SPDX-License-Identifier: (GPL-2.0 OR MIT)
++/*
++ * Common to all Raspberry Pi boards using the BCM2712: the VideoCore
++ * firmware interface and everything that depends on it, the display
++ * pipeline and the debug UART.
++ */
++
++#include <dt-bindings/power/raspberrypi-power.h>
++#include "bcm2712.dtsi"
++
++/ {
++	aliases {
++		serial10 = &uart10;
++	};
++
++	chosen: chosen {
++		stdout-path = "serial10:115200n8";
++	};
++
++	clk_rp1_xosc: clock-50000000 {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-output-names = "rp1-xosc";
++		clock-frequency = <50000000>;
++	};
++
++	/* Will be filled by the bootloader */
++	memory@0 {
++		device_type = "memory";
++		reg = <0 0 0 0x28000000>;
++	};
++
++	firmware {
++		firmware: rpi-firmware {
++			compatible = "raspberrypi,bcm2835-firmware", "simple-mfd";
++
++			mboxes = <&mailbox>;
++
++			firmware_clocks: clocks {
++				compatible = "raspberrypi,firmware-clocks";
++				#clock-cells = <1>;
++			};
++
++			reset: reset {
++				compatible = "raspberrypi,firmware-reset";
++				#reset-cells = <1>;
++			};
++
++			power: power {
++				compatible = "raspberrypi,bcm2835-power";
++				firmware = <&firmware>;
++				#power-domain-cells = <1>;
++			};
++		};
++	};
++};
++
++&ddc0 {
++	status = "okay";
++};
++
++&ddc1 {
++	status = "okay";
++};
++
++&disp_intr {
++	status = "okay";
++};
++
++&hdmi0 {
++	clocks = <&firmware_clocks 13>, <&firmware_clocks 14>, <&dvp 0>, <&clk_27MHz>;
++	clock-names = "hdmi", "bvb", "audio", "cec";
++	status = "okay";
++};
++
++&hdmi1 {
++	clocks = <&firmware_clocks 13>, <&firmware_clocks 14>, <&dvp 1>, <&clk_27MHz>;
++	clock-names = "hdmi", "bvb", "audio", "cec";
++	status = "okay";
++};
++
++&hvs {
++	clocks = <&firmware_clocks 4>, <&firmware_clocks 16>;
++	clock-names = "core", "disp";
++	status = "okay";
++};
++
++&mop {
++	status = "okay";
++};
++
++&moplet {
++	status = "okay";
++};
++
++&pixelvalve0 {
++	status = "okay";
++};
++
++&pixelvalve1 {
++	status = "okay";
++};
++
++/*
++ * The debug UART, i.e. the interface with the system console. On the
++ * Raspberry Pi 5 it is on the 3-pin JST-SH 1.0mm connector labelled "UART".
++ */
++&uart10 {
++	status = "okay";
++};
++
++&usb {
++	power-domains = <&power RPI_POWER_DOMAIN_USB>;
++};
++
++&v3d {
++	clocks = <&firmware_clocks 5>;
++};
++
++&vc4 {
++	status = "okay";
++};
 -- 
 2.56.1
 
