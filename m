@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861216;
-	b=jOPkT6DCsc+gDWVRIznaRv/aPPDO47EI2ukWueyhYXiK61zsPehuhZW07qMVtn6E9oKc
-	 5Y8zxy+Ty+vgU7Z1uT/eD5GWVBI8k8yaaqcx2T96QOzNsfPksMxtI1p0aSaK3UMbH5vh5
-	 oPv0DZ+iJxWJ3cCEQttAe4DuggikbhZrlotN5ia+tISc97tZKABUzlldgTqHd8f8wT4bU
-	 dN/MwwiP6upxHDapet9dFMlBIavNSfMbh134DSwzf7wJxpyVcojw41jRgPZqRILm8Rklo
-	 opuAwAuKXsuBpZh8HHXh89TPw7ixRs9slfrQUWMsZ9LZ1FmwfkP7D0zJsGdtVTt0/Yg==
+	t=1796861269;
+	b=OT0QQfE18NuiAnFVaxnZbQOHFVZZCkZNY1A4PhaVgKwtdjN3nPRI2S2KjlaHd6JvFdIj
+	 f/UicTnEfAFFUZgQEEYAYEAtF8YnFsh8lZzcHOM4sjDOs7sMyVcjnarxbp2mMpNoLOQSs
+	 DBFLgUxMSSGbj8m8mwEKPs0ggBXxUxi2FCD6q6afmBOR2CV3wicF9rjejl++tfRZ2BHKj
+	 /Lnned2iW5kgoQ06/pN2ytWN0nuMXjfNGLB0w7rSyxnTAt0pLGgp+Do7tR+FM43lmWY5O
+	 qUlQyH0EK5HOfHJJZsCayxituYKK/eoxVwehOOPXIPp3okbU2O2dyjhO8pVQe+bTfdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861216;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=oOS+Dg4nyGgmyjM6kivUM8NsNZKtSV1X0aeMm8rdHjo=;
-	b=3/X5lo3vQasa3XQvgMMXoqRshsF6XvhOs4juPWEKsIHHK2zw0vAKhB7AmTwFKMqabuDR
-	 J7jrz04r9wA5WOX64Z+T4Xm5AeMwLAPoml4l+vPB1LEEFbe7dzG12usaQ0efiTu579pJs
-	 GnLy6XekTLDONlAG51hxaugA7+Dth9W9yV1R9mlLgyIbhAPpiOb3ie4wt0JPTjFpXvzuC
-	 YNBooQHGbTg9Ycdn9/aiw5uEChlkX/wI35aTTDCNQiwGOCF923FKuzWaERfhuLLTMT+6h
-	 CfVhLOEiXK3TSNJQqhC35fmd63S0yCM/RZcDzY5qs3khn0+JaVqi6h3/YVlrivmnw/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861269;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=C8I1gF38RMFTY8EiV2KDYjHTmSR8miKi4vxjVYSL/gA=;
+	b=zosQMK8aFhwHyj4Xu7p3j0+oPdcdSIIydXzuE1LrSIzLFc0lp7Q8i60/kbClyQyDRCGH
+	 hHs/o+nFxGrzTTbkABEVReuffEonFMCSevcwzNMbh9VWIH3/DER+dMjnJafiD8uwkXSSh
+	 ClhFf/TwL1EGfjHcKGp3Z7LggrDWS5o1R/a8wSnj5yuQL4Rlvr5CYDkuCY1CY/17M7dhb
+	 nZx0MF3rZudCx0zv2BM8T0FgstrOyOT9kAfVzRFJhHdG4PrQs315QjI5NpEjSFt8L1915
+	 wS+etD0j2kzeTinzkVUxLngSeVIVEFJfesNr689aGmSejnq4AE9Rbi6sJUwpI9fBdLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhcLy8r1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXjFxBtU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3448606A31A;
-	Thu, 10 Dec 2026 00:06:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56090606A31A;
+	Thu, 10 Dec 2026 00:07:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhcLy8r1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 569001F0092B;
-	Thu, 10 Dec 2026 00:06:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXjFxBtU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06C1A1F0092B;
+	Thu, 10 Dec 2026 00:07:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796861215;
-	bh=oOS+Dg4nyGgmyjM6kivUM8NsNZKtSV1X0aeMm8rdHjo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RhcLy8r1//1+kAi+tye2sO2oBDZlh7hfTXbe9C4EV7tHIvTy1uq3EDZ/cCZuVDIvs
-	 3FGFVhioTsnRZErBEbpiMrMLraOJE2q7DxWRDU5sArFzzi1NXbTEcuV5rySNoP/t0p
-	 PjeWs7Iuso+7gAQ4MBJ4c2UYMP7ydkQStm0OWndbcBTxLn5gB1s3xXWItzKvj6CAyi
-	 BjQo8P/0bMD+7HmBre6AcEXD/dhd9LLowCPQjCQsewnQnzFLUG+gblKEVepygTzs9T
-	 ivQg3dBQU0ZxqzUtXhqxjvQpNetyjwX6oxRdfptOCeYLGRLa2h2qxPOMObWEXVjKAd
-	 TEkO4cYyELZYw==
-Message-ID: <sashiko-outbox-259895@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/2] dt-bindings: dma: nuvoton,ma35d1-pdma: Document
- MA35D1 PDMA controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shan-Chun Hung" <shanchun1218@gmail.com>, dmaengine@vger.kernel.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261210000342.1841100-2-shanchun1218@gmail.com>
-References: <20261210000342.1841100-1-shanchun1218@gmail.com>
- <20261210000342.1841100-2-shanchun1218@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796861269;
+	bh=C8I1gF38RMFTY8EiV2KDYjHTmSR8miKi4vxjVYSL/gA=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=OXjFxBtUvaRX3i9iMOAavZgYAslD1xORkPCeiF5xqC8UIKMqcCv2vcgcYyLNLTVxX
+	 vi2LFro7DExIWPaOoEluY65T/ILPrIRXd7NGnrTV67gfUtAaWI1vmL0Q/CTuMfSMT5
+	 rBEIbE51FwnxdldmSLecN6K6CG2eS5yWyMBqiO4QskM7wQf0hmzIrL90ppbQgw9k89
+	 96olxBVSCU9SinWtY4sGJJdh04hk9C9TmWTb1DRT2zWOvdzMkKoZjUiYq7uMURhXZ5
+	 oAhW70xwA4JnbZQ3cpgSjj/dEbyF3ZPfTIq5iTtzB5Q7LqZJyTG+3LIlutVm5bEpgI
+	 UZmDSr7w4eIrQ==
+From: Mark Brown <broonie@kernel.org>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Aryan Sinha <sinha.aryan03@gmail.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Leilk Liu <leilk.liu@mediatek.com>, linux-spi@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261128151643.16934-1-sinha.aryan03@gmail.com>
+References: <20261128151643.16934-1-sinha.aryan03@gmail.com>
+Subject: Re: [PATCH v2] spi: dt-bindings: mediatek,spi-mt65xx: Add MT8189
+Message-Id: <179685756049.65207.12777824727867572737.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:06:00 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,46 +62,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 00:06:54 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1111; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=pYKcpYEae4H1UVJJHC3B/2UhNg/OnNweBykmiQVjPWY=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIl3wY+VRQwelNcHjJxtszOTr5tHKbsj65Os/RnvOZ8P
+ oTn4qzVHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIOm5Ghv+SC7nmLz1+Lm1n
+ 8ZeaudNtVDY8XX1+C99vpgnHWf/8/ljI8D/Va+qKyPtHLYzlvZ4ph7H7V4j8V33iI/7t3487mYF
+ 7J/EAAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: dma: interrupts listed before clocks in MA35D1 PDMA
-  example
---
+On Sat, 28 Nov 2026 20:46:41 +0530, Aryan Sinha wrote:
+> spi: dt-bindings: mediatek,spi-mt65xx: Add MT8189
 
-commit b62e1e049d2a9291e97b67024148f0802a1dc363
-Author: Shan-Chun Hung <shanchun1218@gmail.com>
+Applied to
 
-dt-bindings: dma: nuvoton,ma35d1-pdma: Document MA35D1 PDMA controller
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
-This commit adds the devicetree binding schema for the Nuvoton MA35D1
-Peripheral DMA controller.
+Thanks!
 
-> diff --git a/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.ya=
-ml b/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
-> new file mode 100644
-> index 0000000000000..d05971662a5d3
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
-> @@ -0,0 +1,71 @@
+[1/1] spi: dt-bindings: mediatek,spi-mt65xx: Add MT8189
+      https://git.kernel.org/broonie/spi/c/ba3188296138
 
-[ ... ]
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-> +        dma-controller@40080000 {
-> +            compatible =3D "nuvoton,ma35d1-pdma";
-> +            reg =3D <0x0 0x40080000 0x0 0x2000>;
-> +            interrupts =3D <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
-> +            clocks =3D <&clk PDMA0_GATE>;
-> +            resets =3D <&sys MA35D1_RESET_PDMA0>;
-> +            #dma-cells =3D <2>;
-> +        };
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-[Severity: Low]
-Should clocks be listed before interrupts here to follow the canonical
-devicetree property order and match the properties and required lists
-above?
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210000342.1841=
-100-1-shanchun1218@gmail.com?part=3D1
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
