@@ -1,100 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.149.25
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796856047;
-	b=QnJyqx/VRWhjNmYjiKsO4CvZIhD9CUVKL/nsmVqdGCE7i8fBzZ528XFwL2BRux8KM59r
-	 gMgxBf1USm3aLg/b8fcXjv31hJHdhJDajeiuc3nYRaRNs4Ppjb2qJTW560l/c5vOZF7lh
-	 gF7N7e/YQ/gAuBYNEI12xcloZjfPRxRjhG/KPvhEbUdzYwPpdPPQgr/c7PkKvsmGBOW6p
-	 4qW8yN3pgHBcm1CZvqVLGKMtqcuIxBMysXcyC1mLjjZ2mfX9VLIC8gTXgNm6++YIqzwuD
-	 MX9n/q5FFUfGmHLR8OpaIF7hf6sa9FLGvoNYn2IIMNnBIT3HFSl9CA5QBrY12Fome7w==
+	t=1796856412;
+	b=G6p4g+GvZEHMVUG3v6FrC5wj/3wg87mNq/FAZXJ3EpVHduAmYp9w+93nxi8AKqdDIDK3
+	 A/InTb4TbXSUaED7TyntbPgZepXzGiH/FCzfMKtPfwmsUcSNMOXnlWx9Souby+/xii8iH
+	 AOYVISi/vxmDphU/3P6/LgQW4yKRVzvG3LKhrsrvy/k50ENbaIMAfFVRMeLD7L7eCey9l
+	 xkaRL3VsSAhtrGIk7vW8E0VvFMNCFnn4eOwVYerPlGGoIaWKcuSV8SFT50vq9bPEHOxAO
+	 bkQJfCgDekQ5afkV2nyq+ow7WWCGz1rhcBal6QzwARds6n8k6cZ+vivHnjP/12/9Drw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796856047;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8FAD9tuR81LNzaXh5HBmgrtFZS5uVAircg8pn3OLO7w=;
-	b=KTS3hsiTAET3kVsBGcomBvmAzDppEEnvzxhQ4xMTDOpcXi1PwW18zGgog13rqbT64uWK
-	 u/exfSm6D9jI7kEgnhKbJJcn8BnRb0cuDFLvGFjdvFqiltgRQuSe1pInku1uRzr2ZxK59
-	 lL1uhkZlJYvSciv9xHDEgZbS2va7qd0q2YXRHJsmJ/Ihs/x+t0Rlh0G6eZ6AOSNTVp8z9
-	 +mgdR8FqSdCBpGAKB6W3X5Lj2qcIjRwcdJgJCHUbrseOFuGIM2/Pg6GDHqJiBu9f5gdsl
-	 m2nqF6njZRLdJ0y+6uyiRCK840d6im5gfcAlPmamGnkRLs7DueCPoYqxfBmQhMJOIOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796856412;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Reason;
+	bh=beg7NH7NxafjOl9wuteI8XnvCnj3nAZSMjQ60gecmqk=;
+	b=bJR5bPKPqhQUk0U+PeaB0oAo80YT67JR2HGubVbJOWnRMqFzxl3TutgYeK7UabdB2DfA
+	 KgnEg1T+Jt63P28zWlE91Z3SjQ8IUfjBH//bV5n+HIz0ZLDNd0/1WGGj/fX/rOUGy4xd1
+	 XK1feRfw8YeJM2cEqvM855D2zG7PKmG1m7VJXWqVKs859vVeWjOJPU+7ArDhrQAYsUtiN
+	 RggjcHn4+uDlUqxhjBt0idytWRveirHKZPVt6Kp9UiSy29AVt39NlSdBvAsN0O4Sa+78P
+	 Sv5QcZ/Ngdze6s4as3pXtk6aAAaP16zzb+/dvqoMlrWh36viobTzFAmZW0wceA9HiCg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v+E7xpV3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=opensource.cirrus.com;
+	spf=pass smtp.mailfrom=opensource.cirrus.com;
+	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=Cr9mihER;
+	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b="cS/ynvCM";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.149.25
+Received: from mx0b-001ae601.pphosted.com (mx0a-001ae601.pphosted.com [67.231.149.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AED3606A325
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 22:40:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AED3606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60101606A31A;
+	Wed,  9 Dec 2026 22:46:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60101606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v+E7xpV3
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so869209a91.1
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 14:40:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796856046; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ckj1QD0DFQs/wyHkU0cpY17fv+ZvEgb6/ik49I3UIX+290M5cZjYlWcAhvatBnG0Qn
-         IemNFeG2lKoJiMzdG6oPXjeqzUBZhSgnjQklaFm7jHoxgzHHB3EJmLiGMm1bqDCmBd5F
-         ymAan5pWE3SPrpikFslS3pRcKoo0v2tnvsjIcncMvKi2Dbg7soo7kIT9NjQ7UcxYYXW/
-         TUcA0/HWks2OzQMmp6XyVZa+PM5+ZFk6ismNLfr5OZe5pKXRTKjoH3hIXTOJDnzW/n25
-         kQh7LtnG8ao67Pf8SObY0BMuUbcxZwMAyVf209HS6C59S2Mm2vmfSrZ3kXg4sbLOIfto
-         nnQg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=8FAD9tuR81LNzaXh5HBmgrtFZS5uVAircg8pn3OLO7w=;
-        fh=sqqYobtV6tbpjLQP94hRQXI0w0FQKD76NWvzegOe1sQ=;
-        b=WXtlvwWlunyvBOMVgcAgKnd9IVk9wF7qbs6LjPJtlKA2nS4To83qdivGM1yoyHQZsb
-         pGR57fywcRKaXPjoDaApNwfDHmhe2DrK6N/jasLHnpZQFBPe7b/SE6Gdm8NCracwnmOe
-         IWB1TFk8JKawYEkaXSF1nVbcCppiIKl6W0JaV+E/TMo9eQ7mQ2iIWaNioM4TEKBvOs3w
-         rA1xmo8WeQHZpLRsvWam7aii/JHFzVfz4cXoEUbN+A+il2y66fkXSzORWQeSsHjABJ56
-         Y15ZGfu6O0hOlYqyiKssnHMi4lhVeiTIm2VaViivYqBHDssYfpNIWIeI2ipiyvDA3jDt
-         uvIg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=Cr9mihER;
+	dkim=pass (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=cS/ynvCM
+Received: from pps.filterd (m0077473.ppops.net [127.0.0.1])
+	by mx0a-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9FeAW1874799;
+	Wed, 9 Dec 2026 16:46:40 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	PODMain02222019; bh=beg7NH7NxafjOl9wuteI8XnvCnj3nAZSMjQ60gecmqk=; b=
+	Cr9mihERlYYAY/ssDSyvKJ+trmS3AnxUVM38m1PVTUt7u3BqmpMsbET5xS3VkSrR
+	wpBzF91B9DIf4ZT5DjE78lZw2ZHpYSuGIyilvfCEVPLNtmw1ge/oZk8UKUiz4dPg
+	BwQOPAqrjIIC8BayChk24Pwbh6RwfCyutBJIMyV2/wfSNs3p+hPEAiTAhMj3czAA
+	bONFrociffRO5LyvcQLnHBC3naDJuBkYSse3MlqAK2JxcsZHlNA3LG6ixtgsQkYo
+	Uey5utTZNw1iGHMh+vSxRW83kocxq5aieqB7qE9LgHq9LIB3k8venDXaVprsLTuH
+	ZZDpn/1xvp21NloOTCN1GQ==
+Received: from cy3pr05cu001.outbound.protection.outlook.com (mail-westcentralusazon11023140.outbound.protection.outlook.com [40.93.201.140])
+	by mx0a-001ae601.pphosted.com (PPS) with ESMTPS id 4jeqvea4ke-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 16:46:40 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ypwrT5jIx8JaaiMxLxo12tuGyRNX/RjJzX1boXv+zrl52Z1XfoszoJqXRyH6DlCH32bkBHWgokyvJF3cjHDbvowvSi7f5BEYehUh3cd8nuONJmQRboX44l6Q5yYw151ayRg1Z3nO+5QBumURfeVYdWzoOIHEL0qoJEhQC8C0cZVuVI/dmuniuZQ4RJfqvB3WYErqFcyppN29GtVFx6bW2lDUoxEuCxT4wJKtCyVQ96cjUgF/SxIJUpTKojUedrXjSxPKR3+OCZIMgZrC+MTw3uYeowNcCb79wxTPiShuh9Pv6gWr6UT+27i5xQg0ZG14kiZkbHh6kSfYojGuZFNNVQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=beg7NH7NxafjOl9wuteI8XnvCnj3nAZSMjQ60gecmqk=;
+ b=TG4djuyrfZ6c4BmGoev6Q32qPojOXq9WZEVkCDwCzvjSBOd15UGmCVv4ue0/JYV/J729LZnzANCjasSKMy/CExti9eP5bBg9N2C7T+aHjuL6ngjrmTGT+sOo1zU0AllNj8uJYijtg4ITQpdpMV/wxdAoc9EcA6zmiRHU6ICRPmGnT7UJYZ+bepkMgZa0ebmRScn5ibPdCk6FW9d5W0bra1hKuG4e7ZbuFAvXoRgnbvlZHBze42CuQQxr1oO3C4cyfECmSkxtbGN8YQV5GcARFCzDgNhhAVCBpoyuxQpVKcSFI3FVWsjOc19YJGvpLQJyPzliTD/7mHhvKpfZuXik7Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
+ is 84.19.233.75) smtp.rcpttodomain=cirrus.com
+ smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
+ action=oreject header.from=opensource.cirrus.com; dkim=none (message not
+ signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796856046; x=1797460846; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8FAD9tuR81LNzaXh5HBmgrtFZS5uVAircg8pn3OLO7w=;
-        b=v+E7xpV3K2aob2qfRcFLBl70rZzOGJ8uIJiIIiPjPHGBPcM5AdMx6LhlmEINz6dILS
-         4KoYY3LxBG+/4+ub5nhbwtTH+mfRHunGx3W5K+UvUN79OhIXssFY7EvXJyBG9zoQ38fM
-         8+J3lpz+tpFZpIrcIfndULLBpGWAXypX9VM7kiSecld6sfOClYXyp5OkqkAbB9XKm5q+
-         7G/QzT7BblFhq94bohzg9A4RTlf9pd+0+vbLa7bK0oLg2DIG93BRuPKl7zYr1xbVZpmG
-         oteJBVnvAtSMQnnRZny7/IsntC9IpRiZ/3UcEVN5pE4l+Yr++nt1YZM04LCf541gETUT
-         8fJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796856046; x=1797460846;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8FAD9tuR81LNzaXh5HBmgrtFZS5uVAircg8pn3OLO7w=;
-        b=BDusfx/Cr8aASBwTFt5LjoEX7UuIOFOoLvxtgCe44zxcW10mL831H9mCAnERbhwHA2
-         E4l09ejZs21kSqC1WHmluWmdl4TG83XhOawbSnEiEA0ZOBqhCQEwHmxil4kcXbbp/dGB
-         DmJOAflcX6Wnc/yLuyBm/17cSuSCEoS1+uF8D1snhrk7jv0MNzdlHtuEsa7Pqv3+5F2p
-         oV8GdIpZ2nhxFckczLY3/hyiD98QwlnduhQfEiTw7IkNJfo2MIdrw4uxcEGVS4FJQRO1
-         3xEL9NWxLsWgSN7Z7ijfdqtZnddGSpSvqECgrAjDcL0V2CpIRxVTVvozRLDjDBF0R568
-         87XQ==
-X-Forwarded-Encrypted: i=1; AL+hErHiM+vCbureHHibu8jxv35BF0PcLiSkBSCqCoIB3gcaQz4ISjsiwf43xHdYU29rqXXC8VqUWpyC/2gB@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYKGZNRe9HfWdVxiSM1LfLfru0eTP/IEfi97G6W6zFmbyS3Yws
-	mJetsIVr45NF5GgmiU58YVesl+Pp9ITfYTrxz4nWJe1t5YpRBazezY4TWWh0Q4gHLBOd08NpqLp
-	fCdFyk39Wdpp+6ww47D/7sLc62fCcwA==
-X-Gm-Gg: AZFdTZcGmB3BYOFaAaZMZ45x5Zepzj0J/rnUxvlI5SfjcxGuwJYvez1LVhmbiWH7RVG
-	vq6M9C2nzULX6Y9qtrs6Desei+HcC4lkpZCIXVf1A6ITNr8lG3YiX/8HLqaqiI3S7ULIrA1JDg6
-	EC6szaiiYinRMWFJzYoKfaAQigGcpmzgK0A0x8nl8Wb2dKy90VLKQHfdNQT/wRaQEWBL67k0jCm
-	1HjpG6lIwLAQPJ7YeIAOSSxVz8AcueAeMpDj8Bl/JHoTE1ONID6625KubJwEBRo+8BFWTtHHfie
-	Icos6qXbimSbzaK90toQq7dhM4GULihqoSG2wZVD3lCOIlKjnJVKIiNbYK6rLw60fGId2sKXruX
-	ozrFK9MP2WM/ZM3j5wo5KVXTC7mT/jWRmtRaG
-X-Received: by 2002:a17:90a:c2c6:b0:3b4:625:3d2f with SMTP id
- 98e67ed59e1d1-3b86f4f2d80mr4252585a91.55.1796856046583; Wed, 09 Dec 2026
- 14:40:46 -0800 (PST)
+ d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=beg7NH7NxafjOl9wuteI8XnvCnj3nAZSMjQ60gecmqk=;
+ b=cS/ynvCMiNCjAuHWHle/QUrPO3AYE3FvhA/FF8DTImymrTLyfFuR8CtT5Z9WuMoeGudsdvNNG3JZC3b9WGONuIeIUDEPpJiJ1V1qw73WlN2zcLRlzLR7nfUiKtLULe68qRrcWOV097mpzA6VFIBwNLAPak0jtNhe4P+lp3oDfX8=
+Received: from PH8P220CA0012.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:345::19)
+ by DM6PR19MB3915.namprd19.prod.outlook.com (2603:10b6:5:246::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 9 Dec
+ 2026 22:46:37 +0000
+Received: from PH7PEPF00000011.namprd21.prod.outlook.com
+ (2603:10b6:510:345:cafe::a0) by PH8P220CA0012.outlook.office365.com
+ (2603:10b6:510:345::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
+ Dec 2026 22:46:37 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
+ IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
+ not signed) header.d=none;dmarc=fail action=oreject
+ header.from=opensource.cirrus.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
+Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
+ PH7PEPF00000011.mail.protection.outlook.com (10.167.243.104) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.2
+ via Frontend Transport; Wed, 9 Dec 2026 22:46:36 +0000
+Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id E025C406543;
+	Wed,  9 Dec 2026 22:46:34 +0000 (UTC)
+Received: from [141.131.157.10] (unknown [141.131.157.10])
+	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 13E0182026C;
+	Wed,  9 Dec 2026 22:46:32 +0000 (UTC)
+Message-ID: <a0de5d7e-ecd1-4223-bbfd-8a94b503d5f0@opensource.cirrus.com>
+Date: Wed, 9 Dec 2026 16:46:26 -0600
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,73 +124,92 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261112-m52xq-nfc-netdev-v3-0-725a61ce4148@gmail.com>
- <20261112-m52xq-nfc-netdev-v3-2-725a61ce4148@gmail.com> <5b31dcc8-8fc4-40ad-8c09-aad8d77965f0@ixit.cz>
- <CAARotke1QDxr1XAHZhDBtq8nSqXzrbZk8pmdyy7ceK9ObBHNWw@mail.gmail.com> <CAARotkfmv3=4BtFCmXS+gDxv11ikFJUo3y-gE3Tviu7GzEa6Rg@mail.gmail.com>
-In-Reply-To: <CAARotkfmv3=4BtFCmXS+gDxv11ikFJUo3y-gE3Tviu7GzEa6Rg@mail.gmail.com>
-From: Asdlerto Korry <korryasdlerto@gmail.com>
-Date: Thu, 10 Dec 2026 00:40:35 +0200
-X-Gm-Features: Aa3M54q5TbWEoWBS07GSET5azLvgQKPQk6p0017GDOVAZTdlhZTsfoTKcotGUYw
-Message-ID: <CAARotkf1HFaoLn18tYOQsqGz+t4cKZqQyV0UryNA9eokRkcDPQ@mail.gmail.com>
-Subject: Re: [PATCH net-next v3 2/2] nfc: s3fwrn5: i2c: Enable the pvdd supply
-To: David Heidelberg <david@ixit.cz>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] ASoC: cs35l45: Adds support for Auxiliary Noise Gate
+To: Mark Brown <broonie@kernel.org>
+Cc: David Rhodes <david.rhodes@cirrus.com>,
+        Richard Fitzgerald <rf@opensource.cirrus.com>,
+        Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org,
+        patches@opensource.cirrus.com, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261209-aux-ngate-v1-0-ac1447f70f7e@opensource.cirrus.com>
+ <d3eaf174-a1e8-4c17-aeb5-9df7ec1e7c09@sirena.org.uk>
+Content-Language: en-US
+From: Ricardo Rivera-Matos <rriveram@opensource.cirrus.com>
+In-Reply-To: <d3eaf174-a1e8-4c17-aeb5-9df7ec1e7c09@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PEPF00000011:EE_|DM6PR19MB3915:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2cbf5ab7-dbdf-471f-bccb-08df564647fb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|7416014|376014|36860700016|61400799027|56012099006|4143699003|11063799006|18002099003|22082099003|16102099003|10067099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261022105027099003|4076005;
+X-Microsoft-Antispam-Message-Info:
+	ZEl0LUye3cv2nHyHdVWTj+3/nSUwAvn+hLJENqGJNlbfQgaDF9jnAHjDEQ1gCOt+OxSik8AbvyRjn3NQHTfX7dflX03zZNj6hjhX+jAJxXe34DYY1TRpHLsKxw3aJkNXbc99TmyhBOmcrk4DZ6VT5Zx9+OK/FatDbpONzxalzfKXtYYC7tpqEVCMUIc/8E3lh8/PafViYvPVvN9vxjiQ/onornRBFAD5NWMMcLrmmHz4JNeKhDwZlxs9C8QwscAdg7tuaPezjIErzgxs22YXrV+FIc6IEDy7/fKXW5BhsoKVg6aL1FBnln4c4SLek+Tgoh1BQjcv7yECREGGQexu/0OrgMP5vXQkYVUpcFxWBB7rGdr6ctxoPaTpe4e6psE+AAHl4Y1VHkZdyer2tgZaUm3O2JHC4x+sNt9bfkW7Lrk0AkNytf0nCB3KXT3zHq39R+td7GKxhI40cxg7bI9WQWHfJQ3UrODnid5pkSbPW+5pz26yumjFgtnqJHZG6ryJ4rjrXA2CBqUP8vvaIxzbrbr+QkHUG4TFLb/FJs5bycTnaRIQ7ebLzoDJOyuOsIngYrKGM2cdoLSeunaz4bmpSgjXwAGquyFwFvFpSGBlXEgXQWBuIbTpX+j77ZeZ0+SzhYcvOSRiOy1RI/1vN4yWwvGv4/uIG7Qrv2P7zo2dYJ5FgRvKowCaKSAJmX3hYcaz0SYD857qi+1ZhGo5snn8Uu3L0m3J2MOl19Of2qPgfPHZm/cXwK5CMWH3fKYrM9Qe
+X-Forefront-Antispam-Report:
+	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(7416014)(376014)(36860700016)(61400799027)(56012099006)(4143699003)(11063799006)(18002099003)(22082099003)(16102099003)(10067099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261022105027099003)(4076005);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	r+u5FLQNfGM3aM4lfdE3Vs/+Cncq5xA5voCFBeObJ3R2sMwWkqAAm7E5b0H4CqxqpM7WeqhyQoKx3a41V5+S6fIXJQNyBrTF+uiTsZPtw5p01bcY44pLBufkTTbX3iDOscQNWL3DUfR+94A1w70UsW9Kis+D7zQruh3Xxy5g6cMntat6ap0Ovvr2nYNKESvbXyGW2+zcPmKIICy7PlRH3Rqu1niun+ffFuDcBa5rh4xFCwznOGXBvQ4X1DAuPvdR3mQLX8kgul1z6qzve6fDNOypSiuCtZi8JmiSqcpa0jO5uBhC5Mnw+RsMxq7pVx5tAHcu2yPJ7dIAduVjF7pnPTvsR0kLyyggvv6beiOKB3sReP7r/Y2PERzUdxzIFeQUdg20F4jfvTFDrQhseqWG82lqLGAib5NEUyaSuIQTAzFM/YPj0dQHVZ0U4eYK1gSP
+X-Exchange-RoutingPolicyChecked:
+	OLmrHepBwkXLd7GqsSl53v9AvquPN9Edl9YDVnpNQKI7OtNke6XKPjNLAWi+MmFypJO9p8o9gozyVdIWTWckX7sHVG7xKdDECFbg5uKRbW1NSGRjVltUw42mBMaHpFOvxVeG0zu5P3q0f0i3tyw329erfXdILl/ZRDlMcNXdZig2lThQphBiTB/M0TFM+ehfFuzpz2Y79Y49uOrYY1X8APMJYH2gdIIdYSdbf4KE+T0c+RWMhYTV74WhaNNyGmnrCKI9iYwEouVfrSWTXJtGB4xyh351pfZ832hCqWwemKGLG1RO98HSnYLlijALaOiWasSH5hqrgNIaGd01/3ebRA==
+X-OriginatorOrg: opensource.cirrus.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 22:46:36.2231
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2cbf5ab7-dbdf-471f-bccb-08df564647fb
+X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-PH7PEPF00000011.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR19MB3915
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA4NiBTYWx0ZWRfXxHLuAK0Jjsgr
+ yPNIOXrgrFMcm3443zmTu8bMwTb9ihsdcQVuRZswaHF8wFaDJheeiC8NZQHcGaZ5wUAKIbidPCI
+ +stW/0CcXbncr+lgLGZBSeyYiyzpIHk=
+X-Proofpoint-GUID: GjBwiClu_d7VWu6ymUyzrNkU8Sd6Hl2M
+X-Proofpoint-ORIG-GUID: GjBwiClu_d7VWu6ymUyzrNkU8Sd6Hl2M
+X-Authority-Analysis: v=2.4 cv=KJ7Pn1Fo c=1 sm=1 tr=0 ts=6b19da50 cx=c_pps
+ a=Yd/70bDpgrqg65f6KmCseQ==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=Dj2-6B8FqX4mGL0U3gbX:22
+ a=V65JUBr6olvDj-ttxY0A:9 a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA4NiBTYWx0ZWRfXwhSngEKqZLtZ
+ GGSF6c043hi23wqzwG42NiBTjz/ZDcCum5X5XSAp5epNlAR7KkDWt7kuilsNKKip9Aptqb/OFUa
+ n77Xfw8ys2/r2yJ+YnEFrqrintzA5dexwOMLHAq9Thzlyge6V3hOR0Q9YLZJYhdi4zDhzxB0zn+
+ 3plm6VTkGsRAbQdXCn1uiZg9nZbDLZGhmipT6czBUOvVG1HBEtL/MNgzV+Tl0wy5Br0W569MYfe
+ Vd8LruFsHAVV45eZ18x1lx26jvrlVgdY8NvMPYtYtOn3yy4nItPTnTbnNkLibm3bpTj/6rY02rq
+ jqHotHzGZ2wSHPUylUW4/wiMaGKLIzNiTSVGh8WEXFurN8Ykke1y7u5ozoXzA7Szi+mmW43/W0W
+ DV8Uk0EiM7l2HP0NeWEmdr1DH+SgsLMBLnviMDHcA19WdNA8M4gO7BoR/+Kggyoaa+MgofYbQEg
+ py6Zo+KfLGiW7448JFQ==
+X-Proofpoint-Spam-Reason: safe
 
-Hi David,
-
-I went with your suggestion after all: v4 documents all the supply pins
-and the driver enables them as optional supplies.
-
-v4: https://lore.kernel.org/all/20261210-m52xq-nfc-netdev-v4-0-b757b24adcca=
-@gmail.com/
-
-Thanks,
-Asdlerto
 
 
+On 12/9/26 4:29 PM, Mark Brown wrote:
+> On Wed, Dec 09, 2026 at 03:50:58PM -0600, Ricardo Rivera-Matos wrote:
+>> The CS35L45 has a two-channel noise gate circuit that can issue an
+>> interrupt to the DSP to enter a low power mode when engaged. The
+>> auxiliary noise gate monitors the signals routed to its two input
+>> channels. If both of the reference signals fall below their
+>> respective configured threshold for a configured hold time, the
+>> noise gate engages.
+> 
+> I see you have changed your signing key for patch submissions, is this
+> deliberate?  The DKIM for Cirrus looks good.
 
-On Thu, Dec 3, 2026 at 5:14=E2=80=AFPM Asdlerto Korry <korryasdlerto@gmail.=
-com> wrote:
->
-> Hi David,
->
-> a gentle ping on this one. Is keeping only the optional pvdd-supply for n=
-ow
-> acceptable to you, or would you like me to change something in a v4?
->
-> Thanks,
-> Asdlerto
->
-> On Sat, Nov 14, 2026 at 9:03=E2=80=AFPM Asdlerto Korry <korryasdlerto@gma=
-il.com> wrote:
-> >
-> > Hi David,
-> >
-> > thanks for looking into this and for the schematics pointer.
-> >
-> > I don't have schematics for the Galaxy M52 5G, so I can only go by the
-> > vendor kernel's device tree. Its NFC node describes a single switchable
-> > supply: PVDD, a GPIO-controlled fixed regulator that the vendor driver
-> > turns on before enabling the chip. None of VBAT, AVDD, DVDD, PLLVDD or
-> > TVDD are referenced or controlled there, so on this board they are
-> > presumably fed from always-on rails that the OS never touches.
-> >
-> > With only pvdd-supply wired up, the chip probes and reads tags fine on
-> > the M52.
-> >
-> > I'd rather not add bindings for supplies I can't verify on real
-> > hardware and that no board would use yet. If a board turns up where
-> > e.g. AVDD/DVDD are switchable, they could be added then as further
-> > optional supplies next to pvdd-supply.
-> >
-> > Does that sound OK to you?
-> >
-> > Thanks,
-> > Asdlerto
+Good eye, this is likely because this came from a new Linux container I 
+spun up. I'm doing some end of year process improvements and am moving 
+some stuff around :)
+
+In the future I'll migrate the GPG key.
+
+Ricardo
+
