@@ -1,120 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826155;
-	b=QCD0EpRNJ1YRMB6YFkDUjCsbtyJF9SXDjQya5StlYrjXnRg9TumSfVDzvbQRVl3GEGE+
-	 MxGKgO+eZFfM7Wkgs6F3ofEhbMiCrD0vBMS2MtPwAp+TAigLeiNNDN1FUktXfVa4yx4Xq
-	 Xkc7Tti4MBIrEDA9ekuAgmcHaHFmDdXyp3SMHZGPQOfEilALpZ4lvuvME1O4/rkS75VXI
-	 3G05gvjTkknB++Be7pBw/gDDHQkRWbj/D1s2728FW9xgyki4nHpSBhombMbqxZBhhltmV
-	 2HXnCzrqIp+cikC/E/elYIOUHziPhCD77L6rT2+9HIMIoYgu27Hx3F71U2OEDodAyVQ==
+	t=1796826208;
+	b=ZZHt5iLSN1EEBJFLIticxrNL7vBv2AbJKnbbdxXJo0F9QvTSey+M5D7kT5emU8iW/e8D
+	 H93/ixqgKbJXqHWYrhlG/vfvWOyVJcweltU53VZ6nHxO+5pVDZ3SvHIdXf0hRjjiaXl8+
+	 O4N40jPY9kZ0yHGJ+PmQBsWmmbqFShiJfj/U8jcB4CEotnTU9tqMKjV5nIRWyKygVgVeD
+	 Nd7n9Z/1/iAVuxzezVQqOSkFPtefkjmQ676qVKR+NRaei4s4neA5+P/oCDEPuqwMGd+Qg
+	 QyhiKstjrst8L7KPxqlM2Ni15Yy9uXuaFnqmyRMnhPr0I3DUUyM2u1Xs3f+0BW1M7mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826155;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=oqk+FHjJ3L1dP5IAwx32pHCFilGDsrvaJXx5C1ADUko=;
-	b=eD88o4TdaJyKD8uUMRLJiR02f8SPrEHKNdMnmpleCHh5QlL0fEh3UpImvnTn02TPW4hK
-	 Jj73sswRLgnK1eAsz9qmcZMtD5zqjW28gCRmgQehjHax24tSoX9o425psd72ZYXnYd/Xb
-	 5hUxEcHyX+tykAfYkL09gqcWa+o3mibqUlzAZ3DqiuFFjdud7SUlTIiQi0uINm0omQShl
-	 hnE9GWbdMkE4RguuGOveNPEUnN5xlNDyJfHaEb1Sw76Ph+inUMBaA1CGN0A8tiai4F/U8
-	 CfcYFZaJTokfUsMCZ9Z++lVVWYfKVPKa8erXh/OiM9FyllgUg2+JiHttW3g5BfIdN9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826208;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=XEuilQNF1cL377PgKp+Uj7pLPLw6tmaGhQNt1qFgsUw=;
+	b=MQRYspy47vLCqw3fPGSIoAUEepDc1OreRW322fDZGff+wOXzOPSl3wyq5Xd4n8Dms7EN
+	 AzQ9vgyOXRDFZ7CEgY8N7YzVcjyRcMchzxnbdeNbVrLaNsRQKH2IqG1EOhWGNd8cZJTKu
+	 oBQNWppMYkX4OkWgMkgrPLqIDUg1xVJkQsfjrxSXE9F2Ikg4cuWPXCRpFhLPlvaW2qiHB
+	 3GYzgWz2/QS7Ief+/aneJMmcKcvUiDsLKhtsUZkFjJPfzvzIrL6WUjvv2BrUVljcSnkZi
+	 009bFugwT4WoxlNPY4EbR5a+SwZEBjAG1NdvspfcInK7RCKBGGowbah/6BkKPJg9+hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZpdvXvow;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YDo14HOq;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HovEwJGi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0AAD606A33B
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:22:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0AAD606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4C0606A32F
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:23:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZpdvXvow;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YDo14HOq
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASSid3665756
-	for <devicetree@vger.kernel.org>; Wed, 9 Dec 2026 14:22:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=oqk+FHjJ3L1
-	dP5IAwx32pHCFilGDsrvaJXx5C1ADUko=; b=ZpdvXvowDFIQ7HkjF8lO7iayqUB
-	ePf2xbqryAqtTIQY1Kybkx8QrV0aGkN/n0fKW1tCCrf0LeXGgLSGoGYXCh5ITlS/
-	re9CTtlkSVQuSEeMxCGxx9yCk2byl5CgS5Fd3T+PU1+SK0q30BPgVqNaU1dIKeFA
-	6Y5MPnOc49g/4gtIEzlxB9wRlLG1nKrMZ7aoEC3KYgzZZTlwp0K8agRDgRRCwMeM
-	fmYX5+/uos/Ilcw9+klRK0NuSj+M5Mxrhg4Q5GsU+BAMObjF6b/FHFsznJedLigv
-	ObhziTEAnj57zlbL/TDtkWOg8lE5spHhGrFp5ynksBL0NhqPY4aGKZF8PUA==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jev9ab0qa-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 14:22:33 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f04053e460so8453875ad.2
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 06:22:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796826153; x=1797430953; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oqk+FHjJ3L1dP5IAwx32pHCFilGDsrvaJXx5C1ADUko=;
-        b=YDo14HOqOq3msmm7Ryk71VTWkeuFENmmwwDSZwvxuuksVmbhPQILlFgj3XbWtipkN6
-         TXqmnrnz5qaLZTYPVQrDIh2hTeq/FVCvpA6iRrzvt5h9kgkcxWPp1A8wjOFrHIeDf3oc
-         RhyHMlij5im0HKUYrXV4XMI0QyzrLCxtRbpeWTJ7k4U/qQiUE37i0xnLV/IoKPzHgME1
-         QkQH4yMNxGIYl4/dYI/25ch6Z/L+lsPTNxDvs8UYJZq1cd4DDTQIu9ZBtXRlaquBk1Ur
-         WM8F+8qgnr/Lqf0fUGsmlxkvkNPsYYLc1I4Kay3pIVF2IrBI11Yu7dvhvlNmGmLa99mw
-         NwwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796826153; x=1797430953;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oqk+FHjJ3L1dP5IAwx32pHCFilGDsrvaJXx5C1ADUko=;
-        b=OGZV2WhGRbWdgQqaTyAbyIeXhCqtTW6pBICIaWXpkrqFqOMsABRohqDprEGVsToHGq
-         aHq0Yvttb1QMgrBmvodHMAc0v7Tdz2f/0uTRcUWQLc2tYf7M3BH7AbdFBsc4BHPpypaR
-         wZRA1LjEflohRAbEOzm4HiNMYsR0/EGKQ4VYsj47cDCO6b6wJaUC6p+zroVaR99LcIyP
-         xoU1yVj9dlIN3iP8pVKcs89P9pZiNgqFL6S4JL9DVcgF7VnIGVKw7Bj0Xxz6kggrXeJf
-         kP7kJ0DWBLl4Mty5dISm+4IdqQOFS9Rhcq1srGFDLifAwUn5of/R0Glvndp2i6mN0MvR
-         X3cg==
-X-Forwarded-Encrypted: i=1; AL+hErEBJawkse1jGUpsnsFihdGzfqMqzf1s0osB87pjmXl12xw6tXNGGr7WODoMnLJDHcbnndtCbvReC/X4@vger.kernel.org
-X-Gm-Message-State: AB4q+uEi19BUjGP3/jXsqMpBHI1ScNvUL7Wq99wynh9zz1lkXbJXbMwz
-	U1XgWTEjdCX5pNyegyDw7U24SJ3SnmCNid0XqIg8x6jejfNh89RgTWBTpXqv1sfcnWxF0N5NPHJ
-	GYP3WdKoWhUuv/4KhsEvybxduvC8JT+wh6BrO/+urvloNwaESrn8stGGtGw88IZDe
-X-Gm-Gg: AZFdTZd/jjirp7I71iD6OnkSWPoyyFL3umO4HmohkZbzWIdQEPyUVwAOLCG68ug9fgr
-	O13jOCID21UUaFOI6RApWYxIOJIN+2ZZOX/7pjFpDF9dinyktEEQyB6IUzfymOjxtSDaFESvYDp
-	j6eg5W1PyEUsDY7WZQSVChoa2uo481MsWsY9IrzPpKHtGeSMJXm2392svEABrp1xmdOp+GSDEwv
-	NvNmrIPQo/vkv30chh4NnVBXLdu1Qit6jk7qMdT/TNrM3VHNjMjTHS0OliunAm1baOUGoY2O/M4
-	v+VULPMWqUWe9rdx8SG6DuPCj36XR4BLNO2025CNeWwAMwynGTuxixj4RVl4cfsM+xmPU7edqJz
-	SwkrSMFvxS6UWmDmYdDhKj8bZThgFdFkNG86XhazwBwD/XolKtJhFfLRIOBqYbKBwBgRzomBfvX
-	74j58fKQ==
-X-Received: by 2002:a17:902:ebcd:b0:2db:733c:fd1f with SMTP id d9443c01a7336-2f42c33e61dmr30489785ad.8.1796826152655;
-        Wed, 09 Dec 2026 06:22:32 -0800 (PST)
-X-Received: by 2002:a17:902:ebcd:b0:2db:733c:fd1f with SMTP id d9443c01a7336-2f42c33e61dmr30489405ad.8.1796826152212;
-        Wed, 09 Dec 2026 06:22:32 -0800 (PST)
-Received: from hu-faisalh-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b587dsm17421915ad.26.2026.12.09.06.22.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:22:31 -0800 (PST)
-From: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-To: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-        krishna.kurapati@oss.qualcomm.com, peter.chen@oss.qualcomm.com,
-        krzysztof.kozlowski@oss.qualcomm.com, robh@kernel.org,
-        conor+dt@kernel.org, krzk+dt@kernel.org, p.zabel@pengutronix.de,
-        wesley.cheng@oss.qualcomm.com
-Subject: [PATCH v6 7/7] usb: dwc3: qcom: Enable VBUS override at probe for default peripheral role
-Date: Wed,  9 Dec 2026 19:51:52 +0530
-Message-Id: <20261209142152.3389756-8-faisal.hassan@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209142152.3389756-1-faisal.hassan@oss.qualcomm.com>
-References: <20261209142152.3389756-1-faisal.hassan@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HovEwJGi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214911F00A10
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:23:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796826208;
+	bh=XEuilQNF1cL377PgKp+Uj7pLPLw6tmaGhQNt1qFgsUw=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=HovEwJGiY6Y1wzMxYTRfhy5EIG5NSLU8k4lsk1BeUOgbABjaQkgq2ZEHbkjCs7JbE
+	 YyTUKpG2MKn2bBr1U+BGkM8ReJGjEuseuSmRHZyg3RtROoEQmNLJVKBaEERSKi84C6
+	 JZJPKDkp8s3wEFn4mC/aMlCCydgwUaPN7TYhnMl3g7jVHwYdf/SFiZHierjtV3Ml7h
+	 yqZgNY2lqWERmGOYXBj+8uql1ECx6tzcL4sJBzsQSTHc9v0GgogyODdEpTBh7YYQNi
+	 pB1Lzs5V6uhJzCHYjiV0x5Kr2kLFMEcZYJkMzQxJLpRUMm0XC+NaghuorwIiYhoDaU
+	 C2WFsABan+dHA==
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3aff2ab0808so8932911fa.0
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 06:23:28 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEGsG07RTJuvMHONI5qbxyHKSd/AjA4mhZ4dDFLdupqYfGloC6jz6JYYzr4MSyT7bHNDikpPppter70@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1b38jUJi4jBHFAFUTICk7rK5rDTwa3XMt4yK0c63pjL+RArS7
+	sXlhp9ZnJKUXglcdKVhn7zk0I7ObAOhAorijeW9uKBeN7lIhzT0d4dSQmUEibnF6DpVAn9SHyH8
+	OFxVA4U9GkHu/KA4JXiFRJfRF9dc/67w=
+X-Received: by 2002:a2e:a99f:0:b0:3a3:3170:5420 with SMTP id
+ 38308e7fff4ca-3b044595cf2mr7099541fa.3.1796826206534; Wed, 09 Dec 2026
+ 06:23:26 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -124,77 +59,170 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=aLVlOr9m c=1 sm=1 tr=0 ts=6b196429 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
- a=6vjEpHyq_EskaYpSVAcA:9 a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-ORIG-GUID: fycD5DZIEqQz8wO8vRKgQohpZYe0lWRO
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfX0Gg2G3VS+XzO
- fS3r/iDimWvGGSDRQWwi5I4HxEcFx1M8tPtJgF2iZymbuXvMIsEneHVpzVLVS1l5eJauPVlFYoJ
- fB23ytqvlHwQr/ZQ2+NZAoUt6T8D8Zpc6vsaJq4LlGKtI6+emq7rUFWLEdpph729pkswZiLMqSt
- 8DIGn0f+hzq3XWKg0SUiyUwIW4slkWIzUqiIPUZa+2WViyGSg3lalQ+GYoXdoIUIcswiaSudmaA
- M6GkLrgwhi/4XRIuo58rWJsEsyDZjKb+O6CoKvYtZVrr9a3Bn2keBAUCFoGc3m2S+QnDLE416kv
- b/GZww0vIpAZ/7+NlLjz2fvliXQLNiyaFEhZwDaowlV5fRhoyjqzD7Z/0MGbIjk5Vd+HqbadlXc
- 2unDF5W7peruAnv+bVmcnjZRjM+uTewIgkOHLprCOMsRK9BK062RYbgeaN/vYCdQ6hAV1DQr2vU
- N4Ybu789+ijG4Jp05BA==
-X-Proofpoint-GUID: fycD5DZIEqQz8wO8vRKgQohpZYe0lWRO
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfXy1zlfZLfL86c
- slPjDVDa1qJNJYeU82l+e/oJsRYx+/OdiqiQgRKmt5Z22+t8Ii//cgCeh3Rz36BdbzXH+HdCK7P
- 9+ZQ69IqQPYcNyRzNAAM9u7cCMQZfJU=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 clxscore=1015 impostorscore=0 phishscore=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090054
+References: <20261130052956.216825-1-alastair@d-silva.org> <20261130052956.216825-3-alastair@d-silva.org>
+In-Reply-To: <20261130052956.216825-3-alastair@d-silva.org>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Wed, 9 Dec 2026 22:23:12 +0800
+X-Gmail-Original-Message-ID: <CAGb2v67ZSrsgpBojRAE08QWvBeiHY=o2A4Cv=W8JbukRyOhvwQ@mail.gmail.com>
+X-Gm-Features: Aa3M54osC6erGYVgE1Mdo8-Xgbiz3HiPjn6OipQg-pSyh3tsGwXZ7tCc19jtAVI
+Message-ID: <CAGb2v67ZSrsgpBojRAE08QWvBeiHY=o2A4Cv=W8JbukRyOhvwQ@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro board
+To: "Alastair D'Silva" <alastair@d-silva.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
+	Enzo Adriano <enzo.adriano.code@gmail.com>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When the controller is in OTG mode with usb-role-switch and
-role-switch-default-mode set to peripheral, the role notifier never sees
-a transition at probe, so the QSCRATCH VBUS override is not programmed
-and the device never gets a session-valid indication.
+On Mon, Nov 30, 2026 at 1:30=E2=80=AFPM Alastair D'Silva <alastair@d-silva.=
+org> wrote:
+>
+> Add the initial devicetree for the Xunlong OrangePi 4 Pro board.
+>
+> Enable UART0 console, SD card (MMC0), and the AXP318W PMIC on R-I2C0.
+> Omit audio, WiFi, USB, and Ethernet for follow-on series.
+>
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  arch/arm64/boot/dts/allwinner/Makefile        |  1 +
+>  .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 72 +++++++++++++++++++
+>  2 files changed, 73 insertions(+)
+>  create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-=
+pro.dts
+>
+> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
+/allwinner/Makefile
+> index cdeb966031ee..199ce022d94d 100644
+> --- a/arch/arm64/boot/dts/allwinner/Makefile
+> +++ b/arch/arm64/boot/dts/allwinner/Makefile
+> @@ -72,3 +72,4 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-orangepi-4a.d=
+tb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7a.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7s.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7z.dtb
+> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-orangepi-4-pro.dtb
+> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts=
+ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+> new file mode 100644
+> index 000000000000..68ad09bb5d3b
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+> @@ -0,0 +1,72 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+> +/*
+> + * Copyright (C) 2026 Alastair D'Silva <alastair@d-silva.org>
+> + */
+> +
+> +/dts-v1/;
+> +
+> +#include "sun60i-a733.dtsi"
+> +
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +/ {
+> +       model =3D "Xunlong OrangePi 4 Pro";
+> +       compatible =3D "xunlong,orangepi-4-pro", "allwinner,sun60i-a733";
+> +
+> +       aliases {
+> +               serial0 =3D &uart0;
+> +       };
+> +
+> +       chosen {
+> +               stdout-path =3D "serial0:115200n8";
+> +       };
+> +};
+> +
+> +&hosc {
+> +       clock-frequency =3D <26000000>;
+> +};
+> +
+> +&mmc0 {
+> +       bus-width =3D <4>;
+> +       cd-gpios =3D <&pio 5 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; /* PF6=
+ */
+> +       disable-wp;
+> +       vmmc-supply =3D <&reg_swout2>;
+> +       status =3D "okay";
+> +};
 
-Enable the VBUS override once at probe, after the initial role has been
-determined, whenever that role is USB_ROLE_DEVICE. This also covers the
-dr_mode = "peripheral" case, which previously programmed the override on
-its own.
+Add &pio and add all the pin group power supplies.
 
-Validated on SA8255P with an HS host attached: 20 unbind/bind and 20
-suspend/resume iterations completed with no failures.
+> +&r_i2c0 {
+> +       pinctrl-names =3D "default";
+> +       pinctrl-0 =3D <&r_i2c0_pl_pins>;
+> +       clock-frequency =3D <400000>;
+> +       status =3D "okay";
+> +
+> +       axp318w: pmic@36 {
+> +               compatible =3D "x-powers,axp318w";
+> +               reg =3D <0x36>;
 
-Signed-off-by: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-Reviewed-by: Peter Chen <peter.chen@oss.qualcomm.com>
-Reviewed-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
----
- drivers/usb/dwc3/dwc3-qcom.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> +               interrupt-parent =3D <&nmi_intc>;
+> +               interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
 
-diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
-index fa4a410ab7e7..61fd2eaaceef 100644
---- a/drivers/usb/dwc3/dwc3-qcom.c
-+++ b/drivers/usb/dwc3/dwc3-qcom.c
-@@ -1037,7 +1037,6 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
- 		qcom->current_role = USB_ROLE_HOST;
- 	} else if (qcom->mode == USB_DR_MODE_PERIPHERAL) {
- 		qcom->current_role = USB_ROLE_DEVICE;
--		dwc3_qcom_vbus_override_enable(qcom, true);
- 	} else {
- 		if ((device_property_read_bool(dev, "usb-role-switch")) &&
- 		    (usb_get_role_switch_default_mode(dev) == USB_DR_MODE_HOST))
-@@ -1046,6 +1045,10 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
- 			qcom->current_role = USB_ROLE_DEVICE;
- 	}
- 
-+	/* Force the VBUS valid indication to the PHYs in device mode */
-+	if (qcom->current_role == USB_ROLE_DEVICE)
-+		dwc3_qcom_vbus_override_enable(qcom, true);
-+
- 	qcom->dwc.glue_ops = &dwc3_qcom_glue_ops;
- 
- 	qcom->dwc.dev = dev;
--- 
-2.34.1
+Use interrupts-extended.
 
+> +               interrupt-controller;
+> +               #interrupt-cells =3D <1>;
+
+All supplies should be listed.
+
+> +
+> +               regulators {
+> +                       reg_dcdc2: dcdc2 {
+> +                               regulator-name =3D "vdd-cpu";
+> +                               regulator-min-microvolt =3D <500000>;
+> +                               regulator-max-microvolt =3D <1400000>;
+
+The schematic I have (from Orange Pi website) shows this at 0.8V,
+powering VDD-SYS among other things. 0.5V is definitely too low, while
+1.4V is likely too high.
+
+> +                               regulator-always-on;
+> +                       };
+> +
+> +                       reg_swout2: swout2 {
+> +                               regulator-name =3D "vcc-io-card";
+
+And this could be named vcc-3v3. Since it just provides 3.3V to a lot of
+things. And if you have this, then you also need to describe dcdc1, which
+supplies swout2.
+
+> +                               regulator-always-on;
+> +                       };
+
+Please describe all the regulators. Either they are used, for which you
+need to add constraints, or unused, which you add an empty node for.
+
+The schematics should show what output connects to what consumer. For
+the SoC, the datasheet gives recommended voltages ranges for each power
+input.
+
+> +               };
+> +       };
+> +};
+
+Missing 32.768kHz crystal for the RTC. Add it now so the clock tree is
+correct.
+
+And you can consider adding the LEDs and external RTC. Any other additions
+that don't require extra bindings or driver changes that haven't been
+merged, you can fold in directly.
+
+
+ChenYu
+
+> +&uart0 {
+> +       pinctrl-names =3D "default";
+> +       pinctrl-0 =3D <&uart0_pb_pins>;
+> +       status =3D "okay";
+> +};
+> --
+> 2.53.0
+>
+>
