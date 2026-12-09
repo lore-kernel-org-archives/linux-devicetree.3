@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824568;
-	b=Z64cvnC0qYsmT9DS9gstpoYKLIOA8bQaafev9rEIAQpcZslJNmwk8NPVCuYBb1Tox5as
-	 LsOpzAdMo3poaAbJcDpBY38TmC0MCjOuQ8UmoenmL/EKZlBrY1MQc6PJmI1VxwemXkNmz
-	 3hxgpIIukAg91Bj18uxRXkOgag6HtOs15pz3vW03iIyVOHrtthTpafgg+f0TxXhlntKz5
-	 5yysoFjOF55W5xhG+YR1ebZ9WUq4uKcDu1axj1D249VtEogr/700aqikJBsEH66FL9oki
-	 sne9TzW3OzplQdyMKDiUBE0FOvTsT5F3enoqXpYluF8fzrGaFlpYOGcbZ4vwz1dnDAw==
+	t=1796824975;
+	b=EwRb/LCIzEI1pZqvry4IbSuEsZyi/edJy327TTltZb2R/yBDIkMXgKDGCkOGqmWPuzAS
+	 TIUF/jBUVrhFZXtN9V7Xq5GZ1CjmMykVznjPW8YGcSQbumTzHuDDBKZubTLMGap/htuW3
+	 /c0LT71bAaiENiNlI3tnVkZqa67r9G/xuYFoOgFhFA42tNu0qc2FM2qBArfkkygxHjBNz
+	 Qikb8rMv84iwlh75QvRn6gPFjRzFOL0BogWt3kY6QoDlQVMnxCF3YpEfnJWEGqd+7uoeT
+	 Vix1/bhKYctbE9fWqMqYE4Ew5UsTuhClq75J7YgwP7qeP0q+jpc+IEPPkwLaF/KyX3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824975;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
-	bh=x4IWRBUiKbN7Yw42Z4mvXhyfv36Hhv/lGJ8YDVv5TDs=;
-	b=AVWsLW48qapDYcOCUOuddigdc1x7Wse/f4eV903afdG2tPAuDe8QXjucC9OCb14IA22n
-	 JEzz7pFxv/SqWHNuK4RLG/5BH3RiPpHx90dZ+Ujg+vXQOrO9p4b3y+3NMEZ1LIBhdU6m6
-	 Nb0f37IPM60flRyjipaX/WE7RyPbRqtV8DxYodAAJ/q6MfSb9mNu0mBc7CN26epO266NZ
-	 QuFX9upVnEeUjSPMWeG5mPUPCPnGh29+3I/sEfNn4AlkgJrXVQA1fjQtn0whfW9qmwTDV
-	 LGQLOrIDc9GAzEndh92eppDHdkfH4ZAb2TiSXOZq+NL0LFOqZOp9goX71cOkChc8QWw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=yGN670qIVp3VAGMaNv6LSkHTG5LDvuuUxDXBqM1RZIg=;
+	b=cPv54yUlZrbxSGL/4Z75iulSCp7zovigIusNiAyUVWnNu0LOqMunXOg86UbsfWL1Grx4
+	 77ReLHN1loop2ghVJMXEy1NzDwqA61dttzMBH6i928RsRslT+voSSbnK1GdMf6oaWEJIM
+	 h1VZA0Xj3j5j11LMzJN2U+NrOiE6wKMvcy4hlow42yhn46YsjFkgxLifMDUPq5j1XKcsX
+	 uyK40XNsjdHvBBeam/ORyOSbRpbGDoht13gQX4Dy90rgcCIEZ8NyN5IRc6QhWVUXL5t2p
+	 KNQdHl5VsthIeUD2UPfFGw4Z4pj87Y3dn6F2unLUkl8fncxpj+7pdN8Ecn3fWabC9Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=etGoYgLc;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="gGmIz/Ts";
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F91606A32F
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 13:56:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8F91606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62787606A32F
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:02:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62787606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=etGoYgLc
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so9270775e9.3
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 05:56:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=gGmIz/Ts
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so9578515e9.1
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 06:02:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1796824566; x=1797429366; darn=vger.kernel.org;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
+        d=baylibre.com; s=google; t=1796824973; x=1797429773; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=x4IWRBUiKbN7Yw42Z4mvXhyfv36Hhv/lGJ8YDVv5TDs=;
-        b=etGoYgLc1v6umGdA0WVtATcxW7+MpF9RseEPnumxMfYdV2W0/0HUhOCnBZ8vCZkSgK
-         TqvpTvJ7xN0rvj2G5UGTysjlneUCAjRERk/0+vW9vwuh7N1jHOLXZJd+tZGOYQYjH3r2
-         kj1X4sieId6dPW6CZeVxKPyLWGzbrDIsBF+YkVA7NMchgplPuteFXjmmzIHIjccWhxYB
-         RTLQkZFF/GSncBuqaCAfjkMmXUbjRUb2fUfBVWvRvsKq0uwxFcsVyHp3uBmJRnGny1qi
-         IdemOUru0lOyfsfuv7ZrV7qnXvbs8MZ+TI7ktuyGoNU74i2QJ3/obp9TnA9X4Nn1q1WV
-         ESdg==
+        bh=yGN670qIVp3VAGMaNv6LSkHTG5LDvuuUxDXBqM1RZIg=;
+        b=gGmIz/TsnipU7Db7oD305jtjL9bC0utg+4cUjHkTbgD4coD6gDP0L/0TMMEptJZH9P
+         WELLGd3n7raEcHvmus/NlPG1b5Dogb14ilkq2xI7Pst0shadSbHI2Is0AcU2JTAXxAdE
+         lNGhmFUTxTMz9iCXPsDUn5mBA0M9RYpm4AkrBUVbKk4/vc/UOFj/Gy8nGIXHux+6VKTQ
+         6FKTBccDPDZi/VJ4E0lQi5cfGBfL+JaqG6rZNQX6PtPZo5ZEEAzn9etcXS4bjRbYyF1T
+         H6LZhj2Zv7upXaRqhppcQZ6P2ObI0wqvJyWDSZbvKzuvQGPdmo5IzG5wMPVUZ3hwKxpu
+         7byQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796824566; x=1797429366;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796824973; x=1797429773;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=x4IWRBUiKbN7Yw42Z4mvXhyfv36Hhv/lGJ8YDVv5TDs=;
-        b=Ngfh96DLudUy6J7sKTR5R/HjAIdqOvmMkmyXmr4+os+nh0Qcwq6pUaoUIRUMVFrLun
-         857WBtZlIjVuMaWAgI2gvc4cxPeyEZPc2dyqUjUW+pFMB816XmHqkK+kdPfdUpfdi1BS
-         OmpjWG02tTO3r/O3ihiw6Fr62PbyLG5Z00XD9v16s66+U12ylXie7KN74LymOYMS9NyE
-         GMHZcFd4Nqg6/+Cb7J1H/Ctsdm0Nlq9omsUR0Mmx1pyiyM4YVqnyDxr9zXHrMq5ye7gO
-         uHBvxEkd0Hydd6lOT12kVHrbwMLIHinFZ0xD7GE8e2dbD8H1JUh/Nlv92yXvzdhgCarS
-         56nw==
-X-Forwarded-Encrypted: i=1; AL+hErHGwcnwe95wMXikwT3j1C1DYLeGaPoZeIJndVddoHv/O2LgE3ceEx4LWq9dJ83r2Sa6WKMiKE7LSAgH@vger.kernel.org
-X-Gm-Message-State: APuU4Z/w58cZUIfOnzx8AUd4YhKnv3X8CmGkl8MRvjldPtRji9KKZzof
-	pQBLtuNhaap0FPUz6GSy+8IVqkdTa0xlHVs64s5MOgcb2P5RzH/N3uVCneaeHhqhlw==
-X-Gm-Gg: AZFdTZd9krZBoXUQdKsto96YH4Ut8pl4bgx0I8QCK21+moHID9fUNurKIAxuuL31dlA
-	xXSQoRrICRbAT8eJ4RyS8KWeJHrEvU0e9+h5wZYZie27SS183xKldZXZdYp4IcB/+3UG5cLL8Xp
-	kNvMBLi0K8zaue9z/IFDBIDbG293tb/utxkb/kR4ZBlMEJ+lE6WSxWXag6JF7Gj/xwrzXkxDM84
-	8JoMASxxz+GnazJqO2RHX8J/gs8HW39HPPzQ/mma5/5cIIerfQW/4HZXqIypl3LV0QwPQRDTUIB
-	fDBrK9kAu6qpsJXaZpj1tSdE+Jx/29CA2Y6laGhSARWbQFlaHzOrpk7DZ4zK5trwnqCuUX/2Xgv
-	Yae72LYe7ULLs18LTAUFqOHf0Wd8aXa2jjCmbpaNsbr5khkFgTpLB5hc10kAv96ckQsoCeGJZcv
-	md3Vt3sqOlskrRSWhIdfB95k/XlKL7fL6aO3tfxLM81sJnXsEkxMP3nuFlcshVig6VSDoEkMH0A
-	nw7TxJuhVUouvNwUjvgTZwmA+yQGZYgSZ5AI/VhxNGUamwJTsvN+nIoaIA/oK+TVJiCp3YKC6GK
-	bgMkKxEEHuotzT5vSep976lFSVuZkDnGwA==
-X-Received: by 2002:a05:600c:19d0:b0:4b7:6942:39bf with SMTP id 5b1f17b1804b1-4bc0ed48d1fmr50505435e9.28.1796824565902;
-        Wed, 09 Dec 2026 05:56:05 -0800 (PST)
-Received: from localhost ([188.111.3.154])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d8ffd9sm37284655e9.3.2026.12.09.05.56.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 05:56:05 -0800 (PST)
+        bh=yGN670qIVp3VAGMaNv6LSkHTG5LDvuuUxDXBqM1RZIg=;
+        b=Qshq8K3ixXH2FgcgaLC7kMFSKCqY+mIABpuMNgEssOTgAl18cvpv7aFwx7corFFkG0
+         AiqgiFONPeCD4/su4S7yluhCU8QigFEsho3g1aiqbREbllZdaz46dG5QdX2w1DjoCnGZ
+         FSLB90YdTjKVS9dDvcJC1qesMGCmwoDLUmrGty+3wAA7YuXjCX/aaaxTnGUssqnKe+yb
+         WrdhnUJmipfCMIQ0+WzSHIELWqaIb4T37c+E0aTrhI8PN+dQeRjMFu5ztnBqyTwpAj1I
+         f61ti91O/Kf03D+Jrc9SFc6578zuxB06ABsiXMxhcD2J1M8Qt124cgKFEuYa+N8PtQCy
+         1i3w==
+X-Forwarded-Encrypted: i=1; AL+hErG6E78sCSFhyc6UFoqn2YjRpVcZ/IjcQ0zm2u5Gy4+A5tGB5V5eLUpPUuepF4DbJUM6blzn0BlB/WYU@vger.kernel.org
+X-Gm-Message-State: APuU4Z+USgGyLQRyIfSsuyXN+lqZq03vXFyrikV5Zz9Yg94b+nmVyLfl
+	T8Odvi2UMo06SgTEtCSO1S+8cQsiOsMHWSv6/rzwsM4l91qwbnP0uXFZsOu/4rK5K7c=
+X-Gm-Gg: AZFdTZejuuT/84s/vVy6i/7Ue+qtoJv/+grNZqSFxDDuC1kMmmOnUwsyxnN++vq3xoQ
+	5V1ULHvOmh//ZZPgmWDlDaiDcCndlV6EoY1tw7gGwOybwNS0R1uIwBkUuHPioK3pY1CvC8tu6Ra
+	Wp/VAqj1JyNZsPnQCO63Gfqp9RjCzeOAlacqROSA3N5z20bty8QOyFFslnHGRoqzitiKooM9Gf+
+	UoGCJa8DWOqKlcDf9fAhpzgXmpX1vbwAdD4g4sD4LkQYMQSo2AD113yzqNLeot8K5voVdX8yAEA
+	1RKXYG/Gs7/wi/dkRf0GvlG9L9OqJl1+Wozcx3ng3yGxECtkgPr1Xspn/expdDoKOCphviJS9L9
+	PKvf7I16Qx2PoEjLU0EKCiec/0eciyhWF/HUhZ9u55DZVk7yth86xm/1fen9XOH+Y5MJCJPopvU
+	4IfCc7ghVzd3wEVjpqhSHv8Y3D9OJfuFvBBCgZWM81rspM9LfET2SIVEyIEu03CBCk+rbGQ5tK3
+	oz5YF3TK32WBeYZui9hJXdHYT7Z1evimrmQXYrmNKTBPYr9Cp7urJ1m4lniCTbJiulIjkP2c50L
+	0mac/SSmvdQ6QKfRP5HvjceEvfqwPnC/PuEtWKX4GQIjD6U2uog+HOq6Qa69rJK9dh5wzA==
+X-Received: by 2002:a05:600c:674d:b0:4a2:526b:d40f with SMTP id 5b1f17b1804b1-4bc0ec6f8f4mr48685785e9.0.1796824972777;
+        Wed, 09 Dec 2026 06:02:52 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f16bae3sm37551875e9.2.2026.12.09.06.02.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:02:52 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,47 +88,60 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 14:56:03 +0100
-Message-Id: <DNG95D3ZS947.AHUB22BVRBN@9elements.com>
-From: "Michal Gorlas" <michal.gorlas@9elements.com>
-To: "Andrew Lunn" <andrew@lunn.ch>, "Michal Gorlas"
- <michal.gorlas@9elements.com>
-Cc: "Jean-Marie Verdun" <verdun@hpe.com>, "Nick Hawkins"
- <nick.hawkins@hpe.com>, "Philipp Zabel" <p.zabel@pengutronix.de>, "Rob
- Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Andrew Lunn"
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo
- Abeni" <pabeni@redhat.com>, "Marcello Sylvester Bauer"
- <marcello.bauer@9elements.com>, "Russell King" <linux@armlinux.org.uk>,
- "Tan Siewert" <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, "Georg Hackel"
- <georg.hackel@9elements.com>
-Subject: Re: [PATCH net-next 4/5] net: ethernet: add HPE GXP UMAC driver
-X-Mailer: aerc 0.22.0
-References: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
- <20261205-umac-v1-4-0796aa6e51c7@9elements.com>
- <d5596001-c5b5-4862-b42a-4e5abd3d8a02@lunn.ch>
- <DNEJBBJAD3BQ.36602C0D95YF9@9elements.com>
- <facbff24-b14d-4561-80a9-a14e3926d0ad@lunn.ch>
-In-Reply-To: <facbff24-b14d-4561-80a9-a14e3926d0ad@lunn.ch>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH RFC RFT v3 04/13] clk: meson: axg: Model the PLL
+ pre-divider as a divider clock
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Jian Hu <jian.hu@amlogic.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>, 
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org
+In-Reply-To: <29dbd070-4df7-4a4b-9623-93fb425256f4@amlogic.com>
+References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-4-f85a4460fd80@amlogic.com>
+ <179631186463.3767986.3442138496590879190.b4-review@b4>
+ <29dbd070-4df7-4a4b-9623-93fb425256f4@amlogic.com>
+Date: Wed, 09 Dec 2026 15:02:43 +0100
+Message-Id: <179682496330.3916230.5528377883562741468.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=658; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=2/ZkQ0fZ9BzTsIZFDnSAEUhAd6JZ8Dvthv5yMA3ViPU=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmS8c1sUx/8XvKKYeVHb0G2iJOLnjz+v+V4puPn7ypn+
+ rN/74370lHKwiDGxSArpshSw10t/k5S68us6Tq3YeawMoEMYeDiFICJtE9lZHh58O7W+Z0cH4+d
+ 79DQbj97PnL15Y/TD5QHFPU6Sri2rlNlZJglNOtcbgrL37PzNmVL/F6n9pj/2KbdvVeV5rzkcfv
+ /xpEBAA==
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-On Tue Dec 8, 2026 at 11:14 PM CET, Andrew Lunn wrote:
-> On Mon, Dec 07, 2026 at 02:28:41PM +0100, Michal Gorlas wrote:
->> On Sun Dec 6, 2026 at 4:26 AM CET, Andrew Lunn wrote:
->> >> +	/* For phylink ops */
->> >> +	struct mutex cfg_lock;
->> >
->> > phylink does its own locking. What is this actually protecting.
->> >
->>=20
->> Thte MAC configuration itself.
+On 2026-12-07 20:04 +0800, Jian Hu wrote:
+> 
+> On 12/3/2026 11:31 PM, Jerome Brunet wrote:
+> >> The pre-divider is currently described by a dedicated n parameter,
+> >> although it is a plain divider between the input clock and the DCO.
+> >>
+> >> Model it as a regular divider clock and make it the parent of the DCO.
+> >>
+> >> The GP1 PLL table lists contiguous multipliers, describe it with a
+> >> pll_mult_range instead of a table.
+> > Fix the description
+> 
+> 
+> Ok, I will fix GP1 to GP0 in v4.
 >
-> So please correct the comment. I _guess_ this comment is here because
-> of checkpatch? It want the locks documented. You can list the
-> registers which are being protected for example.
 
-Will do.
+Hey, If it is just say that you will do it, please don't send a reply.
+Just do it. Reply if you need to discuss soemthing.
+
+-- 
+Jerome
+
