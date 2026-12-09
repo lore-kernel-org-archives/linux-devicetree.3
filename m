@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796859386;
-	b=FkuAeCKFjhBkOQzQQmRvsd3siw+Puy0J3Vu1AcbXf6MJzVBWOUFAmYi2s2L3ph/tF3S8
-	 dAFOxOUkP/PHTRqOQ/XZeTCfOjoYQ2VuY3OdReGmA4yiLDDeiUtG6pItDq0IMXl/h8/dH
-	 O/XrytkJ9SCo+r6XLqi2OsSiokpJsAvsGo7gcWURRW9Q2fzcVTyd7ytODGv+Nf19Kruyw
-	 0xoW33Va4GWMbt6Imq+Rw3I6F67KndVP9jv5VOadO+/lFK+W0rEI0AuimCCmf/I99bTPG
-	 f08MCm10wjx8joWOO/4Hu1nKbwl5lzobSFgGYyOJk9ChJc4/dGbiHOI6UoAM/QIMiQQ==
+	t=1796859634;
+	b=FDve5v2agvrLsDpoGRqe3zLXbFCIpJZfFFFPmA7o+Kv/FeCKoDIY+2F+Q9enoSUxWWt8
+	 Z3Hq0PM3hPMFYjtRNbaJ4x25Rg2mzFh7CwUJweViapASXGDg3WAXhiXD0FNWah9MZcevS
+	 inkSVWwJCeDkbSJZUuhLmJnkj7MQ6n4eWw1jy8X9dBS1y3iC6dxbb0AA+VZMJAqM5bM1p
+	 JF2lGl56n80MtgIyeyUb/LHgIcoYuPXw8N1axdZu2uldrMiAKqmCOtoG47vyZ9hQPOLtX
+	 tJXE9BZk+dNWOBk+f68bt4Hvl7O26d6brbNhVVrhnMMnOGdnPtU27IXHE//IfWMaFKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859386;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=zxezPS6yjcTRYXNlJS2V9g+swJN3B3/uSls6r35Xlc4=;
-	b=vhHArn459KZKlB7Y5UMbLPtby60OsbaKGGpEOvuyhL0Mxn8b79RDki239m77lGXDoWWf
-	 bTruZ5ZyK35ahx4cXue5aAFfq7SNhiVHcvz482kWbQmAW8a2xHs2IdZQ79C/LPUF0YRze
-	 FxpkUnXx11gJv3BOtQmICK/rxNGY/4c8AJJSBZtrDs+LeDdOUSZX/Pk9TPqJwY8j3yqIS
-	 Sw87b+V/zpDZefCJQEqI5Vr82X0FWo8mXqyIV9dFGWj34pAlTcLUccU0ISiqqPdwGiWyK
-	 QEmYbRadseBLMMbaU8psWm9XoVts0cCaiXP/wVzZNgC5bPrhundUSw1A2MENmoPKl9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859634;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cdEVU7F7n9fLuClJs+x+t6FVSp0brIQLF/yjl/jW+QY=;
+	b=fL7vM6Iedg2eibfDFBVkUQucp4isAsC3d5rEtk327RmH3L4FelcTrqAQzifzzRTlo+kI
+	 ivDFzlk69h7lEhYa8XVzVCRi3blqfPXXcvKQOpZ/9fL/SqC944Au/PKrmE8yWoV+UXzZr
+	 +CEQSO2P6J4g2kCe9L4ZcusdbpxCFUx34IQgS0kq4gttz0o8w/KzH7nd/26zsJZW8zyJv
+	 K4f4usZqttDz2RFOBmxd/kj8nrSd7b2pHNbgSr0k3d653/gCpFowpk3gpAcnwXeaH/R3L
+	 NrNoPvqGhBZlYDdjW3+BZUDDxS6ooSHSZarM5ETrzgFgARZLXhHp4DhjKzqfVmPKtSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJrHAlyP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=YXqNMi9k;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DEEB606A31A;
-	Wed,  9 Dec 2026 23:36:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82218606A32D;
+	Wed,  9 Dec 2026 23:40:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82218606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJrHAlyP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A38F1F0092B;
-	Wed,  9 Dec 2026 23:36:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796859386;
-	bh=zxezPS6yjcTRYXNlJS2V9g+swJN3B3/uSls6r35Xlc4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PJrHAlyP2mqWhhZvJy9fM07iejxrVDGcMipZhUsCnpXqnOJO6/6MwGnCB3v1E0x0N
-	 GELKbcAsq9oQ7e07deWQ1AtiIB7JGNioXYI5bBnjQRPNZ1tec4OKcxIP4zwRAaVCyF
-	 KKzpHN395i4kqanwxcJYizF8WrePUyXprMs7vcvlnOTOhc8WMehZjRCGhObo2iIxev
-	 YMT9ZCJsPGXCe9TCtE6kY352HLUlefwUNx7wVRcbQCWrIcGiG1hUigk0mWp1of0B2C
-	 h32Hww29o+GvawPx/qFU5y0fRMoS1gHv7HfYD5IHzKubaK2DWwnFahlY8RzpE1O6U8
-	 rqbi3t+u68KdQ==
-Message-ID: <sashiko-outbox-259865@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] dt-bindings: hwmon: Add mps,mpq8645p compatible
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Debjit Ghosh" <dghosh@juniper.net>, linux-hwmon@vger.kernel.org
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209233013.3461244-3-dghosh@juniper.net>
-References: <20261209233013.3461244-1-dghosh@juniper.net>
- <20261209233013.3461244-3-dghosh@juniper.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=YXqNMi9k
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796859642; x=1828395642;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=EXVLNiaWwOhVMjIra8uOn2VS8Mlo4dw4eu9Sq2nN2M4=;
+  b=YXqNMi9krEn027Nh9qhu9pJqXVvJqVwwfGli122g1u/ft/w3NApLC/p6
+   DOq5ZcsUX/SDxoQopuPf1zaKZHEmWYQQax9jG9weOmCro1OvfS93Dwe0l
+   QQKNUoik6oUQIesGLWiW7gLpgmrgy0dFqO454b830ul2SBz5o7Mc+6Ymf
+   5BfDxfBZr/EnOkQ5twp90wqkcbYU+RY3UeN+bP3U/vDFWrZJV/L7QHbTD
+   AvzhR8SD38cvhQ2H1KSUkwugoULd83Fee5SB/TiGxoFaHBDvdly84+JhK
+   l9v1dz3a41s2dPUo6UnBH5RPe9eW0IJjsuZOtLH7heM7FLK8Vdg9GASya
+   g==;
+X-CSE-ConnectionGUID: vIGrSlDGRIyg42OvjGPCxw==
+X-CSE-MsgGUID: FcZFOTBeTGm9PJiOxbbzbQ==
+X-IronPort-AV: E=Sophos;i="6.29,87,1794898800"; 
+   d="scan'208";a="66697142"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 16:40:35 -0700
+Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
+ chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Wed, 9 Dec 2026 16:40:26 -0700
+Received: from MON-LT-C78453.mchp-main.com (10.10.85.11) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58 via Frontend Transport; Wed, 9 Dec 2026 16:40:24 -0700
+Date: Wed, 9 Dec 2026 18:40:22 -0500
+From: Charles Perry <charles.perry@microchip.com>
+To: Thomas Gleixner <tglx@kernel.org>
+CC: Charles Perry <charles.perry@microchip.com>, Radu Rendec
+	<radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Romain Caritey
+	<romain.caritey@microchip.com>, <linux-kernel@vger.kernel.org>,
+	<devicetree@vger.kernel.org>
+Subject: Re: [PATCH 2/2] irqchip: Add Microchip PIC64-HPSC/HX NVM interrupt
+ controller
+Message-ID: <axnm5sIf_EbO_rDv@MON-LT-C78453.mchp-main.com>
+References: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-2-e87ed786dc1b@microchip.com>
+ <874icwpzlk.ffs@fw13>
+ <axCZtXnNOrJlH01G@MON-LT-C78453.mchp-main.com>
+ <87ecbyodnb.ffs@fw13>
+ <axGxlRgFGqDfiwuq@MON-LT-C78453.mchp-main.com>
+ <87wlppmhz7.ffs@fw13>
+ <axLiKJ8b-MTFYqd3@MON-LT-C78453.mchp-main.com>
+ <87a4mkn5jl.ffs@fw13>
+ <axNFnrdRAzS_eOE2@MON-LT-C78453.mchp-main.com>
+ <87y0a3lgg8.ffs@fw13>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,44 +92,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 23:36:25 +0000
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <87y0a3lgg8.ffs@fw13>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: hwmon: binding patch ordered after driver patch
---
+On Sat, Dec 05, 2026 at 07:39:51PM +0100, Thomas Gleixner wrote:
+> On Fri, Dec 04 2026 at 17:58, Charles Perry wrote:
+> > On Fri, Dec 04, 2026 at 09:40:14PM +0100, Thomas Gleixner wrote:
+> >> Which means the input logic is edge type. The output is level type.
+> >> 
+> >> But you claim the input is level type too. That doesn't make any sense.
+> >
+> > I was under the impression that it's the device (and not the interrupt
+> > controller) that decides if an interrupt is level or edge but maybe I'm
+> > wrong.
+> 
+> If you connect a level type device to an edge type interrupt controller
+> or the other way round then you have to keep the pieces.
+> 
+> > If this happens on an input of nvm-intc, then VALUE=1 and STATUS=0.
+> >
+> > The way we would handle this with nvm-intc is to check VALUE after unmask()
+> > and call the interrupt handler again if it is raised. That's not done in
+> > the patch I sent because I never encountered the issue.
+> 
+> That needs core support, but I really recommend to look into edge
+> handling first.
+> 
+> The device driver has to make sure, that all interrupt bits in the
+> device status are cleared before leaving the handler. Then the next
+> interrupt will create an edge and everything just works.
+> 
 
-commit a4f750b80c80e4dd29f423aec9c9385f981b1f40
-Author: Debjit Ghosh <debjit.ghosh@hpe.com>
+By "device driver" here, you mean the device driver of the nvm-intc right?
 
-dt-bindings: hwmon: Add mps,mpq8645p compatible
+If that's the case, can I do something similar to:
+https://elixir.bootlin.com/linux/v7.3.4/source/drivers/pinctrl/pinctrl-ocelot.c#L2252
 
-This commit adds the mps,mpq8645p compatible string to the MPS MPQ8785
-PMBus regulator binding and allows mps,vout-fb-divider-ratio-permille
-for it.
+i.e. add something in unmask() that checks if VALUE=1 and STATUS=0 and
+retry generic_handle_domain_irq() on that bit if that's the case.
 
-> diff --git a/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.ya=
-ml b/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
-> index d7a32fb3b7af6..c783b682264e3 100644
-> --- a/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
-> +++ b/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
-> @@ -18,6 +18,7 @@ properties:
->        - mps,mpm3695
->        - mps,mpm3695-25
->        - mps,mpm82504
-> +      - mps,mpq8645p
->        - mps,mpq8646
->        - mps,mpq8785
-
-[Severity: Low]
-Should this DT binding patch be ordered before commit
-"hwmon: pmbus/mpq8785: Add support for MPS mpq8645 device"?
-
-That earlier commit already adds mps,mpq8645p to mpq8785_of_match in
-drivers/hwmon/pmbus/mpq8785.c before it is documented here, which triggers
-checkpatch undocumented DT compatible warnings and goes against
-Documentation/devicetree/bindings/submitting-patches.rst.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209233013.3461=
-244-1-dghosh@juniper.net?part=3D2
+-- 
+Thanks,
+Charles
