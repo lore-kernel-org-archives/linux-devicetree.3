@@ -1,89 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830369;
-	b=wCbiZFuNb9rSj4+Lw+vomtjHvZ3BUMa9+t7/epqxdKndVeaGw8A5d44YSUM/RT65MbOC
-	 KO/+4s8JGikFKlOEAYnqDs7H7C7asyB6g+nQFDF8BpnwG2WrtG7mbEPO3bRxUyiHo//Cg
-	 nYTeT0u57zozOubB70CbvM1nS9ENs+JSRcE9zqDTsKJMkQZir/KVtXoDLgsuRK8B31Xht
-	 xXFrIsox6IYkbZPLspDwjjrnAlLwts6zFiOIEKjGBJkQ0mTOZchz+e1KSB8THG79jxW+S
-	 8ciHgFQSADqyh9dyhGfzA7Ks69ZI8ziIIlUIYLNhEWmRFNrs+NjwfUMhkkVHE3ER2nQ==
+	t=1796830610;
+	b=CO74tq/4gtDztyafqEBWeCMBFPbjK9bWoyaUFEHjefHPPWpBi+rlEq413qtLhpDsa6XV
+	 R1ikU+rfbPCXafwDIe/bLiKfoZezUMn3daXCvL+3SlLJJIy4lbVgZx6fdV/PMd7SdSE6x
+	 R2Ow2jm4ydKPvl0h2l6gvv0G7d6ODQmtAYjYx35lqNiAEQI5Yf2fFnQmWsBqbDgRUiPj+
+	 g38Kzp6p/TgUjXEuGTDfcRf+PbhN2lAtDPCZFCFj2KeS293n0gVslt/5c/IpjueEzrUxc
+	 S5/CU6RdygNeSckckzQU6QOjdcxp2qXrJm1HZqkcxM9n8/E2M/fux14lcJ+sGGffblg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830610;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=L13MVKKlwZByvTe8ephP0Zk/RmmH5BXuVvI2SBZInDw=;
-	b=KZJ/hs47oHxLqW5k4Ydn1SuYgq4bwFIV/SmsM0m34MG7nB8YqMjnNAHU2gO8x0kpO26+
-	 kJynYB2McMWFXizyR6N4uRXD/sohTf1JDCcmQP8NJducmpCffmMcXLGnG7Cww469UI7sv
-	 l/5NYHMW5hhSbna11/1MyybNIf+4vPwXURIez6irzLckH2Q4x4gCoy7blZj3IJm8+0gkM
-	 9uS6Kl+LEE6BrijddW/T8NcGUeNxTog9xSuuc8sO5GMgwkE7c7a8Z1HvuqXkEQbfusRH3
-	 Dj+jOMjaizuFZmcHGOFGwIohEeeq5pgpVm6ojf+6S6IUwiTcOQvNQ/5l5sXnnzKnhDw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JMXqfjTwX9Tj3hJhDe7zJqii1Rob7QhcJPBx7ruOY94=;
+	b=3yrTSy4pHuRxh/uapiBncSrjYZ5RtWx86ZJ/B03LGZHL0sq48C2XjyCVGUrVIe+3KFfK
+	 Ni9WwD/xflu/Io9Hc29v9ahtrsCtyS4jmvbduhekkU/A5+enXf+dXwyOshP70hnmwBsJd
+	 IFIHA6dGHktfUza1VIChuWvqjhCooW9HYnLarF+Od1sCURfjHciJIroYyeGCoT95eTohg
+	 1bDkQryoDeCjwklUFv4rEgfYE6lPABPl2qVdiaJRDXjMzSA1KM03F/G6ZaRg10r7Bfo4u
+	 JzKHBFQ0oTMx1uVBpYbXcfFSMkLZhUj/agLYF6Gy9Foj4Wm5ZbxMBpmAgm/LTpKcPeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JJ+uWxvN;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JTdOZpTd;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50C0606A33C
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 15:32:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C50C0606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B2F606A32D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 15:36:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00B2F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JJ+uWxvN
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a357b1c649so703571f8f.3
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 07:32:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JTdOZpTd
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso13268505e9.1
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 07:36:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796830367; x=1797435167; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L13MVKKlwZByvTe8ephP0Zk/RmmH5BXuVvI2SBZInDw=;
-        b=JJ+uWxvNPydhZR9Gs/2vwBMIB3a/YldVuYJD3DgqqBsPpKcNxvvH4pq0GqyYkWqSrJ
-         bTWK1X0Y/fmuZuZN4HpVGjzGZbXaIdLOxJT7m3FmoTIOBG7iPMtbCa5bws5fKdrHSJ2i
-         MUyi3/k8GFfS+E6XyoQO+ax+3QWXUGj58R6QJJUhLhX6+XVlt8l2fzL6v6XLTUsEMH3+
-         MDTigvKPodf01D/oV04VtJd2bGlnPamrwIwJH3DFREYG9t1z4RfMTFqeYo6yeUCA4PLn
-         HgcD+AYOvpZJsVdp2NaHCWl3euYjTNIChUQ/iqqq5OlEBnLJ3IwAr1b/EOuz142nB+PJ
-         9L1g==
+        d=gmail.com; s=20260707; t=1796830607; x=1797435407; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JMXqfjTwX9Tj3hJhDe7zJqii1Rob7QhcJPBx7ruOY94=;
+        b=JTdOZpTdvJjh7/J4EkhgEQENG69brwIvfNN8cSU6jPGjfJxvggSxcTvsfi6HQQSYi0
+         RidapcCFhxtQX1fHeqXbGNan/FTLnWTUsR5MbEA4TiZQrYfx9Pe2mKYy3OTnZnqwq1K9
+         BLsQz6H089rcrNYcu48EHdS/GV8J+pPaiIh4mFKH5meSHGW7E8xQRvugOI77oBerlmkF
+         SaQ1gVYaBwZi28m/EgXObrUfuVc/R+byomhFlkRxio4GhcRZlq/IocSMzAYare1lP+0u
+         G8x+DF/zcB3EEffwZmu8wo3iVbqVcEhZcDqWWMz39sLk2cByChKuDys9sNRK9bVkSPhD
+         NjAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796830367; x=1797435167;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L13MVKKlwZByvTe8ephP0Zk/RmmH5BXuVvI2SBZInDw=;
-        b=U8SiSM/b3g7FzmPDullX7u8zZY5w5RXvlDVzU4W98qjBY3ErAsDeqeAURiPuWB+Cnl
-         6YtPDo9bjNU4pEXRm3s7a/gk03GmmnObnNhh1owq2huk8fOyV5gJoVE85MYS3Fl1UwGD
-         UBzsfY27ElL/K9s78TW1O3W85LiSZauv4LME3zCBZbEw/ybcoGqAJa4sSZc+h1AcEQQV
-         e41OUTHz+AHGHpfVmNCke92C/p9IDvgdIguoEOKdQQps6/gju4kNHUy4tOeFBB2GvsjX
-         WyD9A4Zd9rTOGIzatcSmWG9eielwU19Dv9li62aNKBzE7RqfYi9WxDSSZ1EduAk2sYRd
-         pVqQ==
-X-Forwarded-Encrypted: i=1; AL+hErE5nFunpiJWPxOsQSvi2eAExiYJartosTkU6HYOBYi/+a+gRDC0H/5QfqwySN7TX7Ql1uDJS/lg/IGy@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXPMaDVcJEDSK+DNUq9yTX09jzeFW4wIQkmpcYot6Uvzg0yiK+
-	2OdPsKM9zm1UDbChenVLmwZ8A7vStCH2W4vHj9xhDJFGO4P0+4K9YKLRgdx+CCCPWzA=
-X-Gm-Gg: AZFdTZdskahrYoGD82uFesGwy0GS42Yom1tJhjorIIKr0Bfv3nT4eGiZG77b596Va3Y
-	pGbwknkUjUsEtO/NxF4OkDG8UnBSgGhQLvDtwh2LrEW1PKUUz7gXGVCL0o5NAjjdVQSTVjI1yKZ
-	KuX3mGlgDxifSV7cVhrz69JOLwhUd31yNAU7KvB2nxX27vI0g7WxLbjMVYTDXt5zGhRf15DJCW8
-	NWYn4lmJLAxmXHWLlSibZ1akXoj3d6+b7/muxdViD31oEXVwfpDXrJXAmhz0IcIKvpcyQ8CjoPE
-	vaLQz1/2ewaqoi0uQSqdDpDpH5T4HjJ6XekjXacHJzEvF/NJ0IqerhzfnvNiksj0qX0zA/XYQPA
-	T9M14KtIJrdUmwl8w6NPTALyq57UxxEn3zoHJ4LWHP9Kpzn2YE5FB/xFqxNqUbn7uorXZpeXuB4
-	vHFfYnMGhQ1l553MuuOB+I1Mn17TCsH/VKVFXPDdi6mn6oUtA/mnE2gi+C6WFGW0dZ+YB7QUbPx
-	gxyr4rospIaSH8YZNFSBe7EedLFwEYyJjp2W+pMKwn1IvIQ2F6kDj6HK2j5M1bk3rDbHgrrAXmw
-	TdtccPUDi/GaeJA0fnEgnUHtI6jBHzr17P22ouWmUE7b8TZbGfe5YZHtGzuUVl2AXZiaxcgY
-X-Received: by 2002:a05:6000:1887:b0:4e0:79db:232d with SMTP id ffacd0b85a97d-4e079db2366mr5658005f8f.37.1796830366792;
-        Wed, 09 Dec 2026 07:32:46 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:52eb:f6ff:feb3:451a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca70e7sm7294179f8f.2.2026.12.09.07.32.46
+        d=1e100.net; s=20260707; t=1796830607; x=1797435407;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JMXqfjTwX9Tj3hJhDe7zJqii1Rob7QhcJPBx7ruOY94=;
+        b=0+5rbWmtsG9Y71YuqKB9phPYG1OxzXOT502n3TFjzB141rnJYW36xUuGLeJDCatJPp
+         qLIgSMm9hXY+8QAgNreOHjLndBjpffub5O0rRXlxLAaFLunklzmngctJDyuPa6YLsoCU
+         VeLNXGboob774WVoOC/WgIysET1fS8t9jMKzZzXfF4UKNp0/ekkc1E9cPIDbu9YT09bi
+         ph+XOJ6KsszA/x4By8RhDRSePSZkzj6rDaW+LeIzSFUQAbZ98i0nd2mEHUYcREgqANZZ
+         RqSchmEN8nkCheZP/KQH8O9UROas/N+kyHbfuzTXoapL1q0MnY4pZNOallZNRLM3I26O
+         U8KQ==
+X-Forwarded-Encrypted: i=1; AL+hErEQDDoqKo04M+y9jCE+h+W9gITbUG+yVjg0AAtHBCR4UA05ANgjjKndBVDXWdYHloVtRFQGHOgeChWg@vger.kernel.org
+X-Gm-Message-State: APuU4Z+oYJJP+yf4rtbghEi714APKlL1Jan3b7lhU/7oNjLVSCUIn67t
+	jMwrnBr/Ax/8OgWrLWGLTUZjS5yACobwet2i9x5aEUl3Jau3DvqWmHPM
+X-Gm-Gg: AZFdTZfKUxKDZpG2qwIQkGAO9nUXHDaeBQ4WwrtcVutgCpg0b5N92ATr2Od1umz3xxH
+	vXTwIBf31m7rMmDzREitoY48w6zcF4CdGdTjmKeks0IR7VX3dZ7B9J+LCJ12rZybh6pHblT1BKD
+	D7+nTQgc33Xb6Lezj2oQVQ7fNx+UxmGhTlwhFtGHW5034MhcKT9cIsoztiMJQb5thIL/Uy1UR2p
+	PLc0STqz6wrC6QYUwj756/wqi8Y8uSrIcWTwmSCO8mghnHJM3EhhE2Ud/6kXLXoccXKnmd341k0
+	qmfLjDUEQkHGujHqEylPgWswopnaKRFIY8DE63R/iIvMQ66jA604ZcKGuBVcqwvK1C4OgLDkcDS
+	CiZwVOr4V7Txk7xNQTyZoabwP64vN2djUq9XVvqNMtri+xeMW5pvnxqKdy6EsxmK4ixTCLuq7zf
+	19dcObS0QCqnhXaMYfYP2S1CNmfmUcjYp8Zvo/IaOXbNg+NWwgPGTfpthwsYsdkx/Mg+0jAMzlV
+	cGy7pB6pT7HGLn1x7HonMk4KV2RP6E10SPxqtyd57+GbuGAfuKsebMb9Cz4MFSwlUIZiTiJOYqi
+	0FEIx5c1cXKcc5pbf7Yn1AGTKg3qp0W0oUh/ALdSln6EoorEc0dKBiMeSndJeX+tmSdRd8+SCEN
+	RJ9vINsgRF2g03kY5sxsLIk0wpcofH9fYWvVUwZHm87MyTzy5N5yYitQubf29bUlAY2UKq+Hahw
+	7PnYqZ+vwzzdCT
+X-Received: by 2002:a05:600c:3f18:b0:4a1:dade:f049 with SMTP id 5b1f17b1804b1-4bc0ed3a273mr54743935e9.15.1796830607134;
+        Wed, 09 Dec 2026 07:36:47 -0800 (PST)
+Received: from cypher.home.roving-it.com ([2001:8b0:fb11:0:3889:86e0:d449:e2e1])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc0f2468cfsm55783625e9.5.2026.12.09.07.36.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:32:46 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Wed, 09 Dec 2026 16:32:43 +0100
-Subject: [PATCH v4 2/2] pinctrl: qcom: lpass-lpi: attach all the power
- domains
+        Wed, 09 Dec 2026 07:36:46 -0800 (PST)
+From: Peter Robinson <pbrobinson@gmail.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Andrea della Porta <andrea.porta@suse.com>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Gregor Herburger <gregor.herburger@linutronix.de>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	devicetree@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>
+Cc: Peter Robinson <pbrobinson@gmail.com>
+Subject: [PATCH 0/7] arm64: dts: broadcom: reorganise the bcm2712 dts
+Date: Wed,  9 Dec 2026 15:36:20 +0000
+Message-ID: <20261209153639.727669-1-pbrobinson@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,77 +108,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-topic-sm8650-el2-pinctrl-v4-2-5b55b500d0ed@linaro.org>
-References: <20261209-topic-sm8650-el2-pinctrl-v4-0-5b55b500d0ed@linaro.org>
-In-Reply-To: <20261209-topic-sm8650-el2-pinctrl-v4-0-5b55b500d0ed@linaro.org>
-To: Bartosz Golaszewski <brgl@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Srinivas Kandagatla <srini@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
- Neil Armstrong <neil.armstrong@linaro.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1448;
- i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=VDxNc3Bf6IJGiAW9L/ZRGX/fR5dFMx0JgmGoy005kLA=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrGXScjAKE951M+wueS2+QBEKrpG1UBsxZjfAQMo5d
- GFnTxvOJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxl0nAAKCRB33NvayMhJ0QDZEA
- DB56WNWVWQpdWRvci3iJHpPhNuAmW+tuTtoBefU8Smsj8fW2Z/aCZaew8cYixadOiXMYc6ZA6C0Qnf
- RPARSDhXgeb/5yM0fuLkfK1f7lq+VleCm/WM6dmj7AYgPs8D+XgnxnDJBw0qIL7QzvJxie7xgvuMLB
- aE0pHUJ9FvuqVQJN/rNoCFmjvv465sD+uIGmdsbwnTgJWUh5NfugWoBZSUjV3S6dZGo7ZpJyZb71qH
- vmdupJITTiH7zi4RFD7Tnnbe5PZYuCAl5L0hRuuAAkUI2GOyaIKwMwo3k1EHi0dpHb/qqeTlhaGOZP
- FEIzbS8OUPVxCaBFsRdvrBk17NjiYaivSsEn/05kbIOW6ux+VwEAx6PwYBNdWPSgh8zRFI5KpHKwBt
- uBz3zaTeQ06MiAeNvSNXnIPJ7y3Uo/79Y1OtQr2G/8KiPrG+AmSIUbpJyZFcPQcMKnKpyOA3hMZCa4
- 9uQmAJ01+jDd9lehQTlA7BDFTD6d1CPCDhHfg/qVsOJDZZ5mmk4UPRhVeY8aaCLrfNPCiq07OUI2gD
- hvUClawr4VvC6oFFypV0jpwcgnwgUQIdOTNBw8A3mjj0Dk26VA0TQiEPbOTlNTGuPlaem3aGB7tUBO
- NCoy1uHTqr62zrBV4ibYiKmo2robT9VYLDdWy9boOpHQ8r4VBHpVA0OJUMBQ==
-X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
- fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
+Content-Transfer-Encoding: 8bit
 
-When the LPASS is not handled by the ADSP firmware, the LPASS TLMM
-block lies in the LPASS core and audio power domains, but the
-driver core won't attach a device to multiple power domains.
+The BCM2712 device trees are organised around the Raspberry Pi 5 with
+the C1 stepping of the SoC but that rev of the SoC was only present on
+the Model 5B rev 1.0 boards, all 5Bs of 1.1 and later (to date) contain
+the D0 stepping, as do the RPi500s and the CM5s.
 
-Attach all the power domains with devm_pm_domain_attach_list() so
-they get powered on when the TLMM registers are accessed.
+This series cleans this up to make adding the other devices more
+straight forward as it doesn't require overridding various settings.
+Finally it adds an initial dts for the RPi500 device.
 
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
----
- drivers/pinctrl/qcom/pinctrl-lpass-lpi.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Other than patch 5, which moves GPIO line names to the bcm2712-rpi-5-b.dtsi
+file to share between C1/D0 5Bs there's no change to the generated dtbs
+at each step of the process.
 
-diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-index 02f678fa75b1..589f886c14a5 100644
---- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-+++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-@@ -17,6 +17,7 @@
- #include <linux/pinctrl/pinconf.h>
- #include <linux/pinctrl/pinmux.h>
- #include <linux/pm_clock.h>
-+#include <linux/pm_domain.h>
- #include <linux/pm_runtime.h>
- 
- #include "../pinctrl-utils.h"
-@@ -543,6 +544,15 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
- 					     "Slew resource not provided\n");
- 	}
- 
-+	/* Attach all the power domains when the LPASS is not handled by the ADSP */
-+	if (!dev->pm_domain) {
-+		struct dev_pm_domain_list *pd_list;
-+
-+		ret = devm_pm_domain_attach_list(dev, NULL, &pd_list);
-+		if (ret < 0)
-+			return dev_err_probe(dev, ret, "failed to attach power domains\n");
-+	}
-+
- 	ret = devm_pm_clk_create(dev);
- 	if (ret)
- 		return ret;
+Peter Robinson (7):
+  arm64: dts: broadcom: Add a common Raspberry Pi 5 series dtsi
+  arm64: dts: broadcom: Move RP1 instantiation to common dtsi
+  arm64: dts: broadcom: Move rpi 5B description to a dtsi
+  arm64: dts: broadcom: Describe the D0 stepping by default
+  arm64: dts: broadcom: rpi5: Share the AON GPIO line names
+  t-bindings: arm: bcm2835: Document the Raspberry Pi 500
+  arm64: dts: broadcom: Add Raspberry Pi 500
+
+ .../devicetree/bindings/arm/bcm/bcm2835.yaml  |   1 +
+ arch/arm64/boot/dts/broadcom/Makefile         |   1 +
+ .../boot/dts/broadcom/bcm2712-d-rpi-5-b.dts   |  49 +----
+ .../boot/dts/broadcom/bcm2712-rpi-5-b.dts     | 138 ++-----------
+ ...rpi-5-b-base.dtsi => bcm2712-rpi-5-b.dtsi} | 194 +++++++++---------
+ .../boot/dts/broadcom/bcm2712-rpi-500.dts     |  22 ++
+ arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi | 164 +++++++++++++++
+ arch/arm64/boot/dts/broadcom/bcm2712.dtsi     |  20 +-
+ arch/arm64/boot/dts/broadcom/rp1-common.dtsi  |   4 +
+ 9 files changed, 319 insertions(+), 274 deletions(-)
+ rename arch/arm64/boot/dts/broadcom/{bcm2712-rpi-5-b-base.dtsi => bcm2712-rpi-5-b.dtsi} (60%)
+ create mode 100644 arch/arm64/boot/dts/broadcom/bcm2712-rpi-500.dts
+ create mode 100644 arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi
 
 -- 
-2.34.1
+2.56.1
 
