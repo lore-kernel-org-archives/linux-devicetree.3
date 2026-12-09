@@ -1,53 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843393;
-	b=5nHX+K83qIZyhE51VV7JJ0kZWW/Y4vEXlG0fM7xGdYTKVwVXmWAbI0fhPzQC6GrygWPz
-	 4isV0Nxi/xiCtpSLtCB3xhE2gjXaAka2IOfSFJScKjF7FWjLJ3p/FAIzm4i5e/0kUewQP
-	 Q2O58y3+jc8ogft3dbtLE5PYrLvZ8YxJ15En3UfsAQDTdSMQ0X0g41cJEUMHiKs3CJMG2
-	 hER2e99hdGH/mlscLf3GNgFTAvOyIgJD8wbSZk14AzCSqh7qrAxosKprnsruAySEjLAw3
-	 7Hrh/oSrx6qaK6wHEWph7geozCsaeIz0diCPHZ/NI1Vv4ZsFQEs4VQ1faXJSkIcGEXw==
+	t=1796843452;
+	b=ZYRB0I6q0JD1ToM4r7BBYB3qSWSNhQ+iFH5NEU2hiDEZgsWU/w2qhpyMwTSjNI7sBkY1
+	 yZyiSVDWBMRZIB0Nub4I2WpTBJkr2jOYWipfjGqoCXyZ8kLMliICTq8Wo6I/F9GOPDjPn
+	 Q0zSmiDg60x7J+YDk4/20UEpi2GntLQRvYH427WpdnPO9L4wnMI/uvbbrMD/pUHp1qG3w
+	 A5/wNqJwKwpEbtJg9QNOyCPE/+R+icHI4bpz3XEdCJ86w+Rgd7wBUI+KD18VKfMVko3rX
+	 FBogGbd8sN2LF/h2jAITnhe4+Kh7C/9SWx7ZfpBG46FjpIiTSO0n2nl6ENgNep+0QbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843452;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Kv5vuCrYEbyWh2+mRC5u4X51NnXZV3PZZ/8qIxKmAik=;
-	b=qUKWscB/4WKi9JXM6vI9/3iXi10L1A+ip+X7N25ipO+tN6Q/cBml/d+Jp6Rbn03r73Fn
-	 w1gmyI32zaPmnjmYyPh4FTKvugmHyKvkmvpjPcmqMrpmuN3x3qJqGeezc9eDORcLu2hUe
-	 L+1mtz6wvj6kgVqxDe53/gWi0U0Wr0m5vMEL+QaeD2wlWNqERUTjjNfpyHq72Gmel0PNe
-	 KyJ836/JFViUSCqIeQTGKl7em57YeaLyutZjRYpMRhkdcNEnRvtNahDKDu/F2CvKxN468
-	 d6XZ60gYljZV/viGdogp8m7DFRQRuGEm+TciN8tfIT8tH0r3p5Py5S/a1j7wgwp1ULw==
+	bh=6fipit0Q3hr2poJdPYWG2pK0zDWSkIB56Mq0Jk0g8W8=;
+	b=4PjZe0HiZD6Hff/LeZFk3xSjrPX3m9VAObylq9+/MWGqQWckPggMMVEQgMiIyg+cGc8F
+	 /71QL7u+Qp4cF5hMzyeOIep55ERkiRjAII1SuoAw61SdaJxtCv2puwDcaD3UkpL7cWb/w
+	 K3q7nTIa8Q/im2PAnNJuqfyrWm8T5COOFePGcqByx114vbZJc8P/a0Zef8WDdHLu3X5c/
+	 i0nTTkv/uBiP1MnSpvyGiXyUdpd699H2tLDIPDgq0drPOGrXIv9XIe6JISqyyIDlMUlHc
+	 p2eOLj0IasSCeRjyzxaxYDndd39RIHRVUWqp1nzVw+dYNv/CuZW6wNi+HcqHUByG2Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4c5ZQrk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVgfYmvN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E19606A336;
-	Wed,  9 Dec 2026 19:09:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD50606A31D;
+	Wed,  9 Dec 2026 19:10:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4c5ZQrk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E2CB1F0092B;
-	Wed,  9 Dec 2026 19:09:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVgfYmvN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64621F0092B;
+	Wed,  9 Dec 2026 19:10:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843393;
-	bh=Kv5vuCrYEbyWh2+mRC5u4X51NnXZV3PZZ/8qIxKmAik=;
+	s=k20260515; t=1796843452;
+	bh=6fipit0Q3hr2poJdPYWG2pK0zDWSkIB56Mq0Jk0g8W8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R4c5ZQrk4CYp10WVVFDGpjwtHwT04vJ85RvEckb0jP2I7Jiac58o2QRnsAFL6YsPA
-	 FTWEg3M2HKAZ2YrhgKxoNNBvDHGtsLhVPCRDh5o6j30Ll6KlhhafS0bdexjC1i/YIv
-	 lIPa6sfwwi0h0dQ8SW4pA/4hvHlnk+VCEQGcY+TlJl6b8l9HLEljnclOMUjAerdC6V
-	 kDLjHhVAAsrD/QPzXGp29EvAzQq4/egIz4HEUAoVSiGbiN2WHCm0ussDzv/o+FCVuX
-	 iKnLyM2+Qds1rQtXjPHs9lepLtygVZK7qixqndomAonfbyhW2VZUxUdBGy67ubS1FF
-	 MAPE48locC5qA==
-Date: Wed, 9 Dec 2026 13:09:47 -0600
-From: Rob Herring <robh@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH] arm64: dts: microchip: sparx5: Disable switch nodes by
- default
-Message-ID: <20261209190947.GB3758839-robh@kernel.org>
-References: <20261208234541.2804592-1-robh@kernel.org>
- <sashiko-outbox-257691@kernel.org>
+	b=kVgfYmvN/wPHdG0VlGTRcioUGTkhniOhtjrYkciM14d61mGtvDjjkTFaoLIexTe7h
+	 TQpROYnzHcVTNJbqrH1rLAmVVi4pL6ATALlcWhxfBy6BWm/Br82JXSWqAjtF9adGyx
+	 j02JAkO4bk9VgW7g9A+F4EQVO9pMkLiL16yWL4Q3oDenqUE760wihd6gEUMir9EO75
+	 Pvy5NA0Y+to8irF7gOuBZ0cryFRZhMqLonNSXPFXViLhsKKWT50IP+yRpjUpO0o8rw
+	 l+bx4mMWPmwdPgRc0C7Dlmgrlga6J6VbRYgMskEGAETBRLHt8CLhiuCPQQzCB/qLiL
+	 n1fwC4HAnDwrQ==
+Date: Wed, 9 Dec 2026 13:10:47 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Alex Elder <elder@riscstar.com>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de, 
+	konradybcio@kernel.org, abelvesa@kernel.org, arnd@arndb.de, gregkh@linuxfoundation.org, 
+	daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com, 
+	fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com, marex@nabladev.com, 
+	changhuang.liang@starfivetech.com, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
+Message-ID: <axmnPHSb35fUwQDH@zenbook>
+References: <20261209141839.1235590-1-elder@riscstar.com>
+ <20261209141839.1235590-4-elder@riscstar.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,34 +64,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-257691@kernel.org>
+In-Reply-To: <20261209141839.1235590-4-elder@riscstar.com>
 
-On Tue, Dec 08, 2026 at 11:51:06PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] arm64: dts: microchip: missing Fixes trailer for commit
->   d0f482bb06f9
-> --
-> 
-> commit 6d8fa969c6dd6f74255bb09b893d0d89cfbd6584
-> Author: Rob Herring (Arm) <robh@kernel.org>
-> 
-> > arm64: dts: microchip: sparx5: Disable switch nodes by default
-> >
-> > The SoC switch node is incomplete as it is missing an "ethernet-ports" child
-> > node which is required. The node is added by the board level .dtsi files.
-> > Fix the issue by disabling the node by default as disabled nodes don't have
-> > to be complete.
-> >
-> > Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
-> 
-> [Severity: Low]
-> This fixes the incomplete SoC switch node introduced enabled by default
-> (which lacks ethernet-ports on boards like sparx5_pcb125.dts).  Should
-> this include:
-> 
->   Fixes: d0f482bb06f9 ("arm64: dts: sparx5: Add the Sparx5 switch node")
+On Wed, Dec 09, 2026 at 08:18:36AM -0600, Alex Elder wrote:
+[..]
+> +static void reset_adev_id_free(void *data)
+> +{
+> +	unsigned int id = (unsigned int)data;
 
-Not really needed. Nothing was broken and this only fixes warnings.
+drivers/clk/clk-tc9564.c:233:27: error: cast from pointer to integer of different size [-Werror=pointer-to-int-cast]
 
-Rob
+> +
+> +	ida_free(&reset_ids, id);
+> +}
+> +
+> +/* Create the TC9564 reset auxiliary device; called by probe */
+> +static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *regs)
+> +{
+> +	struct tc9564_aux_data *aux_data;
+> +	struct auxiliary_device *adev;
+> +	int ret;
+> +	int id;
+> +
+> +	aux_data = devm_kzalloc_obj(dev, *aux_data);
+> +	if (!aux_data)
+> +		return -ENOMEM;
+> +	aux_data->regs = regs;
+> +
+> +	id = ida_alloc(&reset_ids, GFP_KERNEL);
+> +	if (id < 0)
+> +		return dev_err_probe(dev, id, "failed to get reset id\n");
+> +
+> +	ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
+
+drivers/clk/clk-tc9564.c:255:65: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
+
+You're looking for "unsigned long" in both cases.
+
+Regards,
+Bjorn
