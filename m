@@ -1,84 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821413;
-	b=3kzen3LFSz8KlZHNwrkx6/kxDc66yZy9Pfq3OghpfddeuXXDYEQs+T47tu7eXJssQW4r
-	 yBvZcT9WwMBu4y4TbWtNyFze5l0L8uVOTqTbyrtNCW4XmYm2LNcMWZ5mjhvDJPTlc1wlT
-	 yVgOoG/pfRiDwFiHyep7uTPrsdbKO1bDToApVUeWBvbfeXIWdD7C0t+01yRH3GVFvcNKU
-	 vnEWP63+RA+yKzwmvjLUDL9ZpTf9uf6tiHLK/Lt1Qj5c0CYk68EtNLvPJrSCvviQvXMuD
-	 YwfJt9fIAl9A/xOB/00BUs0c71iwawBToyESEbBOJNq2jm7VHvoUJGZw8/e7ASRsO9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821413;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-MTK;
-	bh=Bka6Mc+KPiK/x+apb3gd7te0VlMRGC7uMdzBLbgn+KA=;
-	b=r3MgKsFgyrtJpyRN6dn8KxtGE0zhEyCkiEPkU4WHzs1JFybjkfsA/D0Mu7t/hot25F3U
-	 rstrJ3K1x0ZTaIuSaAaObzRex5wIBC35G3/6gWfSoUixbcf6oK+Qjct6oJlrVE41AJjki
-	 Dx/52BNFV8qvYZZJxSGmph3FLcE38SHkF7wDrVK/oGPueNBWoS3ZlXT11TkzuKeoR+7Ww
-	 cDOhtq79MzJRxXU0799PDNq/XjwIv+16H6s4GY1IZhHXUMHxRIIDrKtZVC+V2DS/buBX2
-	 HBFnRYtmwcap6gWEVL45fcEsTZJbl2Bws8pn1AwmGABmMWEgkyCdCQ/sb5KoNA9jslQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=EgBk4cgK;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796821714;
+	b=N3X5V3UWAwG2fnZYFHYhInLtMv6gnYsf9CxG2IIAsi/ZTInjRigx/P0i1JsNZAUoLCsU
+	 5CKuLKLRN18a1Aqh8vOwr0lj/UjXHPW6spQZnjFpibIilFO0b0fyjWjyYYareVt1+UOIU
+	 q1qPulvg1QlObW+yhnEtreajkBl5jHtBDmpa5W5IzkzFeXE/hiYb9OSeaQcqRoxGay8ZD
+	 D+VC0tnLiZeVu6FmeaxhVJaICk9vSbGSftlPF4HwSox/kUppKavIPy99/TXM4USLnQpei
+	 hkxEv4ba4vckSETu/17Gz2ShzPWsNjRVPAjbrGN0swC89120uboVlEGeVfp7iwp3/FA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821714;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=JA4rVgxjg01riH203uQzzksaR0rU7Y5ba+3eBB6bEn0=;
+	b=U9uWkHJksuTpImREZvSxwWrwuwcK1POcwZQ31ixOpKjshRglFt67KGyqblY2Ss/hB0wN
+	 vCEMKBTrRDl+AHIceK1rshNGDbFWnmY42LaJLpdbhVFMg1SxIyLeSgKnBu6K7S0gzRisZ
+	 FEd6rAvUMXMf7Goll7zYPhY4MPHdlKCjgWbdKBjjULtRHWa3URZIyLfPrCT6tz9LvnqSY
+	 ixA45Fk5O5Az6A9Ut9YdOVjhSYQeY6DPaZiMSC/owubr8bGOAxY91EZXjZiSkv0cwR74R
+	 u7EWMOm4LdTDsqF8EOIlb8Hlky1EiTOU7bcaHR8ToaCV6DZQb+5NXSaGOhbHPB90Kzg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UHRXRPyI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2577606A338;
-	Wed,  9 Dec 2026 13:03:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2577606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E9B606A32D;
+	Wed,  9 Dec 2026 13:08:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88E9B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=EgBk4cgK
-X-UUID: eb3d098ef3d011f1a7aecdb2598be72c-20261209
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=Bka6Mc+KPiK/x+apb3gd7te0VlMRGC7uMdzBLbgn+KA=;
-	b=EgBk4cgKtLsv6O6mwS/tWeWpIW49LenWO4+GRzblgt8OFaNSQH8buM4L0LccBeWYPCJiRrgaL9O5UJcMaiZ5f8RgYDlOkEpi6KSvoXMIKpOKPOoJkSq4ZMxHWsoiufXHXoVtb7BrbMXySPzWmXr07gNglTHZijlNDLjgMxYdEJs=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:da3549cc-48b5-4662-88e6-b1484d396bf1,IP:0,U
-	RL:25,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:a2c395cc-f14d-4915-b97a-72e083d17f88,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|836|865|888|898,TC:-5,Content:0|15|5
-	0|99,EDM:-3,IP:nil,URL:11|97|99|83|106|1,File:130,RT:0,Bulk:nil,QS:nil,BEC
-	:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: eb3d098ef3d011f1a7aecdb2598be72c-20261209
-Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
-	(envelope-from <justin.yeh@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1760917482; Wed, 09 Dec 2026 21:03:25 +0800
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 21:03:20 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Wed, 9 Dec 2026 21:03:20 +0800
-From: Justin Yeh <justin.yeh@mediatek.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>
-CC: Fish Wu <fish.wu@mediatek.com>, Bo Kong <bo.kong@mediatek.com>,
-	<Project_Global_Chrome_Upstream_Group@mediatek.com>,
-	<linux-media@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
-	<linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Justin Yeh <justin.yeh@mediatek.com>
-Subject: [PATCH v7 1/5] dt-bindings: media: mediatek: Add MT8188 AIE
-Date: Wed, 9 Dec 2026 21:02:03 +0800
-Message-ID: <20261209130227.1089985-2-justin.yeh@mediatek.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20261209130227.1089985-1-justin.yeh@mediatek.com>
-References: <20261209130227.1089985-1-justin.yeh@mediatek.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UHRXRPyI
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CFE7220013F;
+	Wed, 09 Dec 2026 14:08:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796821710;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JA4rVgxjg01riH203uQzzksaR0rU7Y5ba+3eBB6bEn0=;
+	b=UHRXRPyIiP3dfWgbaukT/doXZIzKb9A7LtQmE3YPbmrTomKh5Yz6VX1nImovHWvcnUzFw/
+	XiXQbkFuyXAXC0Hy9QSXNEXf6GZ6Htwy2DbU+1FnCNaiZ5YZfAxvrJGHj5Fm7bOndCWent
+	aFMndJzCuDE2WXeB/DJ+8Sy8ylRZCC8ZLAr/E+srFNhEyYrtxxkrgaODETWUmpdjxAOdwl
+	G1mabKfWUjONFQRv3kBCQj3oNiURYYoef/ARXdgn/qmVyyyZslcAt+ZnrdkfsZ/yT7dr7j
+	f1RFe9oJEPbIfalPkVK1hpmGPjKRJrwnqEVeY9Rw6DblmG39+G3LQ2dypQcD/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796821710;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JA4rVgxjg01riH203uQzzksaR0rU7Y5ba+3eBB6bEn0=;
+	b=CIxWYVhLmrWraHdfqRCYwVOnEFcVqbrQnUyTXf+2MOsv8b1Sa3ahsQTdG+FSBJznjli+Gr
+	SJ1TwjC7UIX6VHgjDAFvzk9qF8SWOI06x4XSsjBrxS2oKP49MziMloUQdi4ZtluLv6Z69N
+	MCKTc68NPwWjsEDi8rMrSUqXVtQc3cj0EZoEb9zF9NTKuousavUcQvNgjHdNXrW9hxtWrg
+	tjoELWpbMFgk9ARwvymGzxgk7/h92g5P2/2k0Un9VHVifqDyOWIomZUI3DtM4ap++0nGVq
+	CQJnNgBMiSpmWEkMnYIJS4JLDoRPhwGzldO3cjO1riXECzHuOulvzltt+Wh8/A==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796821710; a=rsa-sha256;
+	cv=none;
+	b=aTZI0fHqDbuA4XiwHbKfsSwmho5rzBa+bQHXf/tchpCxjzdhPs5jBiYLkasXQx12+v/eba
+	n4eiMPIh7WBezx7M5e7Vv9fzPn1xDhs/qbC2Fm+4HTgA+oL9jTqOYFsqtIKUTvL/Hq5hcm
+	QWBxId1vaGOwJMlSYObqnXwakg6vqbG6gtYKBFoYE1O6KX30vN2WyBjmzxaNUmwP4Jt83M
+	jljKK4jA+h09ScemwH+4jsw278gxgXL2yLSVmIjg2WjKRMPM9lG3AR8YAkIMBwkFmMT8Cp
+	8EP1t3hN1+dggRT1cdqIXeFX/Vnr/60keVSGHMykmEPA3dwPutgAq/Klzod6+w==
+Message-ID: <9aae27518dced240b9bc4264c7fff88856043300.camel@pengutronix.de>
+Subject: Re: [PATCH v7 4/6] reset: Add Cortina Systems CS7542 global reset
+ controller
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: filipp.dunsky@gmail.com, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Stephen Boyd	 <sboyd@kernel.org>, Brian Masney <masneyb@kernel.org>, Jerome
+ Brunet	 <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Date: Wed, 09 Dec 2026 14:08:30 +0100
+In-Reply-To: <20261208-cs7542-syscon-v7-4-94bc3b586968@gmail.com>
+References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
+	 <20261208-cs7542-syscon-v7-4-94bc3b586968@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -88,112 +99,41 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
 
-Add the device tree binding for the MediaTek AI Engine (AIE) found in the
-MT8188 SoC. The AIE is a hardware accelerator for face detection, facial
-landmark detection and face attribute analysis.
+On Di, 2026-12-08 at 21:33 +0300, Fil Dunsky via B4 Relay wrote:
+> From: Fil Dunsky <filipp.dunsky@gmail.com>
+>=20
+> Use the shared syscon regmap to control three PCIe and seven network
+> engine reset signals. PCIe consumers supply their own assert and
+> recovery timing. Verify level transitions of the network resets before
+> the consumer releases DMA buffers. Expose the flash reset on its
+> own line and use the reset core translation for contiguous IDs.
+>=20
+> The clock provider registers early for timers. Match the platform
+> device for the same syscon when reset consumers can probe.
+>=20
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> ---
+>  drivers/reset/Kconfig        |  10 ++++
+>  drivers/reset/Makefile       |   1 +
+>  drivers/reset/reset-cs7542.c | 118 +++++++++++++++++++++++++++++++++++++=
+++++++
+>  3 files changed, 129 insertions(+)
+>=20
+> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+> index eda9c698a95f..544cb79fac33 100644
+> --- a/drivers/reset/Kconfig
+> +++ b/drivers/reset/Kconfig
+> @@ -73,6 +73,16 @@ config RESET_BRCMSTB_RESCAL
+>  	  This enables the RESCAL reset controller for SATA, PCIe0, or PCIe1 on
+>  	  BCM7216 or the BCM2712.
+> =20
+> +config RESET_CS7542
+> +	tristate "Cortina Systems CS7542 reset controller"
 
-Signed-off-by: Justin Yeh <justin.yeh@mediatek.com>
+	depends on ARCH_CORTINA_ACCESS || COMPILE_TEST
 
----
- .../bindings/media/mediatek,mt8188-aie.yaml   | 85 +++++++++++++++++++
- 1 file changed, 85 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
+same as the clock driver?
 
-diff --git a/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml b/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
-new file mode 100644
-index 000000000000..ab888f05ae6d
---- /dev/null
-+++ b/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
-@@ -0,0 +1,85 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/media/mediatek,mt8188-aie.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: MediaTek AI Engine (AIE) for Face Detection
-+
-+maintainers:
-+  - Fish Wu <fish.wu@mediatek.com>
-+  - Bo Kong <bo.kong@mediatek.com>
-+
-+description: |
-+  The MediaTek AI Engine (AIE) provides hardware-accelerated face detection,
-+  facial landmark detection, and face attribute analysis. It is found in the
-+  IPE (Image Processing Engine) subsystem of MediaTek SoCs.
-+
-+properties:
-+  compatible:
-+    enum:
-+      - mediatek,mt8188-aie
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: clock for imgsys main ipe
-+      - description: clock for ipe fdvt
-+      - description: clock for ipe smi larb12
-+      - description: clock for ipe top
-+
-+  clock-names:
-+    items:
-+      - const: img-ipe
-+      - const: ipe-fdvt
-+      - const: ipe-smi-larb12
-+      - const: ipe-top
-+
-+  power-domains:
-+    maxItems: 1
-+
-+  iommus:
-+    maxItems: 1
-+
-+  mediatek,larb:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: phandle to the local arbiter (LARB) node
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - clocks
-+  - clock-names
-+  - power-domains
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/clock/mediatek,mt8188-clk.h>
-+    #include <dt-bindings/power/mediatek,mt8188-power.h>
-+
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        aie@15310000 {
-+            compatible = "mediatek,mt8188-aie";
-+            reg = <0 0x15310000 0 0x1000>;
-+            interrupts = <GIC_SPI 600 IRQ_TYPE_LEVEL_HIGH 0>;
-+            clocks = <&imgsys CLK_IMGSYS_MAIN_IPE>,
-+                     <&ipesys CLK_IPE_FDVT>,
-+                     <&ipesys CLK_IPE_SMI_LARB12>,
-+                     <&ipesys CLK_IPESYS_TOP>;
-+            clock-names = "img-ipe", "ipe-fdvt",
-+                          "ipe-smi-larb12", "ipe-top";
-+            power-domains = <&spm MT8188_POWER_DOMAIN_IPE>;
-+        };
-+    };
--- 
-2.45.2
-
+regards
+Philipp
