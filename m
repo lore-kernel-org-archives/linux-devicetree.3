@@ -1,61 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849614;
-	b=0MD5LaGP9TsNMzpfCKSgQu6C8L9M+QzBrBSw77RzqUryC973Nx1yBWHklrAdsFUEnCL6
-	 fCU0ALdsHur7k0oyjGH16iDLRhcpm8bm9hm0wONGZXAOzXddZQUETQQlks0bKiEoCvb/Y
-	 nyW1U2iluAlIlpVt/l3iQ0PHPEs9ECftuErj9dib9KRCplWLNxR3WImftfDA3e4uwWtj7
-	 0YQG0qcRThdXi7ud1aaV2M9Mc36Ryl4aneCnH7IW+PbNgrVyJ3IDrrEfSaOzARQBDn7Hn
-	 mY7/4DclDF35AttWc4vz6WPIjgxK0/ipO4V180ALzDLItgW2EiGJqas7XCPDpfuC02w==
+	t=1796849740;
+	b=KbYLBCyCOK2XPeCCFlaBVNpbaXFHqNe6DGLPxxTROqU2r2oeCf/OTD75/NzGhWCUy8cr
+	 wLoTcIBoZ6A4Mhld99i+MFANJNzl2B5J3U1yR71CCxQzrxMgiKB5XehGOO5HRP91WgzSo
+	 M4D4Lgab8guyGK8+rpIRlEC+yBYPaLASqklde8Y3RJhVLAfET605qL/TTZf544ERHTgUV
+	 D4+UZUlU1DEYLTKM1mz5KG2Fr2kaOs/0OZc+ZLW2HoinGPG1Lexls6xUARdJFL/4uUiQU
+	 GYvEELTj5KLYvKBh0AEZlW/lZlvOBIC+oeIAIW2R2Bd41WRfjAF7BNzqXWROgKZTvEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849614;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oGqJDr9MyPfWjJt3iNwM+fprNMw9q9ikiG9aciCZhzk=;
-	b=TCiSBAIlXYb4AOhq4yNoswxLREh3fxTwMqUd131Mbifr3AL1LHtfup1goLKEFD2a7YaJ
-	 uL3X8kpwY3dmMhIeDow9seDaJP94C8qWTrBrlfavtC6plXxIP7cY4XF+UBFzy1mA6UjoE
-	 xMGKDA2jqTMHnUbem5emzFXBKa8PpTWHVq2Cx3b5Ye43vBU2t1FkCnuaQUdorrzl9sRHL
-	 Aw3QBwlPClpGb/f8QCf1mFRn2vHuU5Y6jLQABjMhVRBElBbv3jvqtELV26wG1ikqWQ9t7
-	 9N6sA19IYvoKOCSyxY7esI7QihSrVYRoGmIdRezhIrZQWaG0DXHhlvcTmpXu68kzDUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849740;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=wuJaTZkG2thJOXe+0hLoxjPzO4tJAM37L9ODrQsrOYo=;
+	b=X06B269tEKrddFIU8vUMkKKs4AXsX058VLzzoSzZKRdLLVXW2iGCrH5YY5BdIlVauE72
+	 eUk47vS0hV5SM5+KQFMkmE5Y355QxjUTVm/qHNIvUzn9fI2YTcg5cCivZEmCPJgS5BrvZ
+	 VDTTKk4LWd5XjJyLh+miNX/XchxbBwZKDL1Pu/5pfYjhAhrewPmMOGuyJ0gD1xcXGOIYF
+	 RhYd3eMJSO5i3sbAnPUYpTEsRxNwz0nFICd8RWlgW4Pd5UxJq7NlHtzLENrea94oA6R11
+	 QP4kIfYJEtkwukx+xzcOyt80Yfcwhw5zn+/MGaXjDX7z2pIRugIaCTL+GCUxhPMY7aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M0Q4k/9P";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=rWc4Sv7M;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F93606A33E;
-	Wed,  9 Dec 2026 20:53:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F3F3606A31D;
+	Wed,  9 Dec 2026 20:55:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F3F3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0Q4k/9P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C7A21F00936;
-	Wed,  9 Dec 2026 20:53:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796849613;
-	bh=oGqJDr9MyPfWjJt3iNwM+fprNMw9q9ikiG9aciCZhzk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=M0Q4k/9Pdtl67jjfkIXcFmEG5ucidDpruGg+UzFwLTqU/0T0GJb/EOIzdsvHcMQeH
-	 ZH8rI4IsRCl9jFq1xmcDBr3/jVMr7+yHH6GVHoA37qCLceTbhTqwGx0keynaawf1GK
-	 vjZvaQtmiR0qMhkxzcn7Nj9nEWGzJBDaLF1ld/MWuOwW93nBPiJ5CmLPBhAP0PT/RX
-	 6vh2fBjlSvZdsKSHIgr77sqsBzQAcynn4al2Ev12a5a7/jPic5S5/5zNYe+lqJ4G9l
-	 Y1TA+8H07LA+iQvNxhLjzp5sNpXXQ3u0zxdGeJa9GnVUUU4VaVvzw71oHyYOYNrWoT
-	 PtxuI2UN+3gBA==
-Subject:
- Re: [PATCH v1 1/3] dt-bindings: net: can: flexcan: add amlogic a9 support
-From: netdev-bot+sashiko@kernel.org
-To: zelong.dong@amlogic.com
-Cc: neil.armstrong@linaro.org, khilman@baylibre.com, robh@kernel.org,
- martin.blumenstingl@googlemail.com, jbrunet@baylibre.com, mkl@pengutronix.de,
- mailhol@kernel.org, linux-kernel@vger.kernel.org,
- linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org, linux-can@vger.kernel.org, kuba@kernel.org
-Date: Wed, 09 Dec 2026 20:53:32 +0000
-Message-ID: <179684961255.3144.12169718382793411362@kernel.org>
-In-Reply-To: <20261208064513.857997-2-zelong.dong@amlogic.com>
-References: <20261208064513.857997-2-zelong.dong@amlogic.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=rWc4Sv7M
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=wuJaTZkG2thJOXe+0hLoxjPzO4tJAM37L9ODrQsrOYo=; t=1796849739; x=1798059339; 
+	b=rWc4Sv7MDN7kqeIv6GEEdbytCPF0PxFYQTnKMqenFjSdI9TunV/H/lEmT1ZfKk25egFP9ayXRdR
+	ipwyyz3O7ulyp2VJzOJBOnWAIhu6rBEiF5mvsZXait3NTMROnHhLYl89zvSal5ynsWoZfjBnCtEhE
+	NycaEcADq46x4RQ44pFtaHGGnac8zkSv3+LcKKsgCjEQrjovag0waBJEiK5rVBOpoo2NpPDjbbql4
+	SypPLsyJzM0BN3raM2epK63qjKHE3yNONB8XISpamUuEDsOQfdObIrj6DlmSrrz2Q5uJ++Yl8pv4q
+	k9JQi8/fph6gZZ50qX7SgbdT4XQS8ubD+nNg==;
+From: Andreas Kemnade <andreas@kemnade.info>
+Date: Wed, 09 Dec 2026 21:53:48 +0100
+Subject: [PATCH v3 2/5] ARM: imx: enable STOP-ON mode in idle if wakeup
+ requirements permit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,118 +55,202 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-imx6-idlestop-v3-2-802ae284208c@kemnade.info>
+References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
+In-Reply-To: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
+To: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Shawn Guo <shawn.guo@linaro.org>
+Cc: linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux@yoavmoshe.com, Andreas Kemnade <andreas@kemnade.info>
+X-Mailer: b4 0.17-dev-1b309
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5454; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=Z+2HgXigQxo3AH9xuIQ6yvkCZcDUvcgeC2uN+7YK+m8=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrGcAtgaTSLh17g9kR5yCjKhQ2MR6NEcGzYdxfz
+ sh23z/D4XeJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxnALQAKCRCEYUX6QCjc
+ 8eG6EACArYj/tA+DN6nuFivhRPZHLVPUVhsvn+0qVNR/AkBcyuJjmy82+ypKOsHEaGo8l3aykbq
+ 7DaJK1zHRtI6jV2exNtGHqY0mhMd5dVuCjUt2yLhiCaHBmz2cR+OrRPLjU41uDY/f5ReTyaZd2G
+ ZKuWTxtk1j+DKrvZftlUTm9dxh/cJJBXB88+J5hjQPE3Asg1L8iX1NyRkU8cpLOlhj8Opz0lxqT
+ toYB8/x70ydO/BrA9z/fM+ZH9tmUKPgzgZwGBDi9arwkqDDVXlieSg5SLnJ0koVBDvblyMSJKtQ
+ s84oG8xpJLZI2EC1UgVVUJi76wyehbjc8bVOWcz4EbMoQhCPXpltbpWrsXBPeZrgxNyKTEUvZ5n
+ A9HDJftAvmmvAWzh4t0QtYGsrBlnAjp+qaVmDLqNw6pKRQDe7fqY1wwJhv2+nGSHZVBaBXxw8P6
+ EFHUy4H6uUoOkJvYswcZAOsECBCjCvFg+V+karMJfXwgZT3UBmN/uCX2OZ5NKU4AYupotfOhkLS
+ rQYKnhfNWQFPh62mKAOzWaV1GFniFwCazi62Dk3ctUT0T0yzwerAE4tg/V2v8Jg47Vbxvx7wchk
+ 19axdVs9JUMm7NwV3F1WoxtbqAhZdfFOJ8UT5xtumXNzptFBzOH/FfeEUxoQh0lEKnYDsxFPWdc
+ sJ9y+MvJ11kJwVA==
+X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
+ fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Since there are situations when only wakeup from some GPIO IRQs is
+required (besides the timekeeping infrastructure which can be fed by
+an always on 32K clock), add another idle state to allow power-hungry
+PLLs to be turned off in that condition.
+Since some clocks are not turned off by RPM and
+implementing it seems not feasible, keep a list of clocks to be ignored.
+This includes clocks marked as CLK_IS_CRITICAL (romclk, aips_tzX clocks).
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Collecting references to every clock feels a bit too much, so just list
+the bits with comments.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+To avoid spurios thermal misreadings, disable the new state when thermal
+might be on, until these misreadings are sorted out.
 
-- [Medium] For amlogic,a9-flexcan the binding requires three clocks named
-  "core", "ipg" and "per", but describes none of them.
-- [Low] Concern (judged a false positive): the binding adds the
-  standalone compatible "amlogic,a9-flexcan" and, for it only, requires…
+Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+---
+ arch/arm/mach-imx/common.h         |  1 +
+ arch/arm/mach-imx/cpuidle-imx6sx.c | 48 ++++++++++++++++++++++++++++++++++++--
+ arch/arm/mach-imx/pm-imx6.c        | 31 ++++++++++++++++++++++++
+ 3 files changed, 78 insertions(+), 2 deletions(-)
 
---
-
-dt-bindings: net: can: flexcan: add amlogic a9 support
-
-This commit adds the amlogic,a9-flexcan compatible to the flexcan binding.
-That compatible allows a second reg region for the Amlogic top-level
-registers and a third "core" clock. A new allOf if/then/else block limits
-reg, clocks and clock-names per compatible, and a new A9 example is added.
-
-> diff --git a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
-> index f81d56f7c12a5..7149d6d1b2b6a 100644
-> --- a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
-> +++ b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
-
-[ ... ]
-
-> @@ -152,6 +154,39 @@ required:
->
->  allOf:
->    - $ref: can-controller.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: amlogic,a9-flexcan
-
-[Severity: Low]
-At this commit, flexcan_of_match[] in drivers/net/can/flexcan/flexcan-core.c
-has no entry for amlogic,a9-flexcan. Also, flexcan_probe() only gets the
-"ipg" and "per" clocks and only maps reg[0]. Would a DT node written against
-this binding probe at this point in the series?
-
-The later patch "can: flexcan: add support for Amlogic A9 SoC" seems to
-close this gap:
-
-- it adds the amlogic,a9-flexcan entry to flexcan_of_match[]
-- it gets the core clock with devm_clk_get(&pdev->dev, "core")
-- it maps reg[1] with devm_platform_ioremap_resource(pdev, 1)
-
-So the binding and the driver agree by the end of the series, and this is
-probably fine as it stands. I'm only noting the ordering.
-
-> +    then:
-> +      properties:
-> +        reg:
-> +          items:
-> +            - description: FlexCAN controller registers
-> +            - description:
-> +                Amlogic top-level registers (version, timestamp, DMA and
-> +                glitch filter control)
-> +        clocks:
-> +          minItems: 3
-> +        clock-names:
-> +          items:
-> +            - const: core
-> +            - const: ipg
-> +            - const: per
-
-[Severity: Medium]
-The A9 branch requires three clocks named core, ipg and per, but none of
-them has a description. What does the new core clock drive? And which input
-feeds the CAN protocol engine for each fsl,clk-source value?
-
-The driver takes the bit timing reference only from the per clock:
-
-drivers/net/can/flexcan/flexcan-core.c:flexcan_probe() {
-    ...
-    clock_freq = clk_get_rate(clk_per);
-    ...
-}
-
-The A9 node added later in the series by "arm64: dts: amlogic: a9: add CAN
-controller" maps them like this:
-
-    clocks = <&clkc_periphs CLKID_SYS_CAN0>,
-             <&clkc_periphs CLKID_CAN0_PE>,
-             <&clkc_periphs CLKID_CAN0_FILTER>;
-    clock-names = "core", "ipg", "per";
-    assigned-clock-rates = <80000000> , <80000000>;
-
-That node also uses fsl,clk-source = 0, the same value as the example in
-this binding.
-
-In that node, the clock named as the PE clock is bound to ipg. The driver
-then computes bit timing from the filter clock, which is bound to per. The
-bitrates only come out right because both clocks are set to 80 MHz.
-
-Suppose a board DT sets different rates for these two clocks, or maps the
-A9 clocks differently from this undocumented layout. Wouldn't flexcan then
-compute the prescalers from the wrong frequency and program a wrong bitrate?
-
-I couldn't confirm from the tree which input CLKSRC=0 selects on A9. Could
-the binding describe each clock, so the mapping to the hardware is clear?
-
-[ ... ]
+diff --git a/arch/arm/mach-imx/common.h b/arch/arm/mach-imx/common.h
+index d7ecaa822adbd..7804cf5d83922 100644
+--- a/arch/arm/mach-imx/common.h
++++ b/arch/arm/mach-imx/common.h
+@@ -35,6 +35,7 @@ void imx_gpc_set_arm_power_down_timing(u32 sw2iso, u32 sw);
+ void imx25_pm_init(void);
+ void imx27_pm_init(void);
+ void imx5_pmu_init(void);
++bool imx6sll_check_pll_are_used(void);
+ 
+ enum mxc_cpu_pwr_mode {
+ 	WAIT_CLOCKED,		/* wfi only */
+diff --git a/arch/arm/mach-imx/cpuidle-imx6sx.c b/arch/arm/mach-imx/cpuidle-imx6sx.c
+index 83c5cbd3748e1..ce09452c2ca56 100644
+--- a/arch/arm/mach-imx/cpuidle-imx6sx.c
++++ b/arch/arm/mach-imx/cpuidle-imx6sx.c
+@@ -33,13 +33,38 @@ static int imx6sx_idle_finish(unsigned long val)
+ static __cpuidle int imx6sx_enter_wait(struct cpuidle_device *dev,
+ 				       struct cpuidle_driver *drv, int index)
+ {
+-	imx6_set_lpm(WAIT_UNCLOCKED);
++	int ret;
++
++	if (index == 3) {
++		if (imx6sll_check_pll_are_used()) {
++			for (index--; index >= 0; index--)
++				if (!dev->states_usage[index].disable) {
++					if (!(drv->states[index].flags & CPUIDLE_FLAG_RCU_IDLE))
++						ct_cpuidle_enter();
++
++					ret = drv->states[index].enter(dev, drv, index);
++
++					if (!(drv->states[index].flags & CPUIDLE_FLAG_RCU_IDLE))
++						ct_cpuidle_exit();
++
++					return ret;
++			}
++
++			return -EBUSY;
++		}
++
++		imx6_set_lpm(STOP_POWER_ON);
++	} else {
++		imx6_set_lpm(WAIT_UNCLOCKED);
++	}
+ 
+ 	switch (index) {
+ 	case 1:
+ 		cpu_do_idle();
+ 		break;
+ 	case 2:
++		fallthrough;
++	case 3:
+ 		imx6_enable_rbc(true);
+ 		imx_gpc_set_arm_power_in_lpm(true);
+ 		imx_set_cpu_jump(0, v7_cpu_resume);
+@@ -95,8 +120,20 @@ static struct cpuidle_driver imx6sx_cpuidle_driver = {
+ 			.name = "LOW-POWER-IDLE",
+ 			.desc = "ARM power off",
+ 		},
++		/* STOP ON */
++		{
++			/* times not measured, just hopefully safe values */
++			.exit_latency = 500,
++			.target_residency = 800,
++			.flags = CPUIDLE_FLAG_TIMER_STOP |
++				 CPUIDLE_FLAG_RCU_IDLE |
++				 CPUIDLE_FLAG_OFF,
++			.enter = imx6sx_enter_wait,
++			.name = "STOP ON",
++			.desc = "ARM power off + PLL off",
++		},
+ 	},
+-	.state_count = 3,
++	.state_count = 4,
+ 	.safe_state_index = 0,
+ };
+ 
+@@ -114,5 +151,12 @@ int __init imx6sx_cpuidle_init(void)
+ 	imx_gpc_set_arm_power_up_timing(cpu_is_imx6sx() ? 0xf : 0x2, 1);
+ 	imx_gpc_set_arm_power_down_timing(1, 1);
+ 
++	/*
++	 * play safe for now and try to avoid spurios false thermal readouts
++	 * and unexpected actions on that
++	 */
++	if (!cpu_is_imx6sll() || IS_ENABLED(CONFIG_IMX_THERMAL))
++		imx6sx_cpuidle_driver.state_count--;
++
+ 	return cpuidle_register(&imx6sx_cpuidle_driver, NULL);
+ }
+diff --git a/arch/arm/mach-imx/pm-imx6.c b/arch/arm/mach-imx/pm-imx6.c
+index 3c73e2cdb8ceb..d00c4c21eb229 100644
+--- a/arch/arm/mach-imx/pm-imx6.c
++++ b/arch/arm/mach-imx/pm-imx6.c
+@@ -64,6 +64,14 @@
+ #define MX6Q_SUSPEND_OCRAM_SIZE		0x1000
+ #define MX6_MAX_MMDC_IO_NUM		33
+ 
++#define CCGR0 0x68
++#define CCGR1 0x6c
++#define CCGR2 0x70
++#define CCGR3 0x74
++#define CCGR4 0x78
++#define CCGR5 0x7c
++#define CCGR6 0x80
++
+ static void __iomem *ccm_base __ro_after_init;
+ static void __iomem *suspend_ocram_base __ro_after_init;
+ static void (*imx6_suspend_in_ocram_fn)(void __iomem *ocram_vbase) __ro_after_init;
+@@ -287,6 +295,29 @@ void imx6_enable_rbc(bool enable)
+ 	imx_gpc_restore_all();
+ }
+ 
++bool imx6sll_check_pll_are_used(void)
++{
++	/* check for any clock active which provides more than register access */
++
++				/* uart2 | dcp */
++	return readl_relaxed(ccm_base + CCGR0) & (BIT(29) | BIT(11)) ||
++				/* uart | gpt_serial | epit | ecspi */
++		readl_relaxed(ccm_base + CCGR1) & (BIT(25) | BIT(23) | BIT(15) | BIT(13) |
++						   BIT(11) | BIT(7) | BIT(5) | BIT(3) | BIT(1)) ||
++				/* pxp | lcd | i2c | csi */
++		readl_relaxed(ccm_base + CCGR2) & (BIT(31) | BIT(29) | BIT(11) | BIT(9) |
++						   BIT(7) | BIT(3)) ||
++				/* lcdif | epdc | uart5 */
++		readl_relaxed(ccm_base + CCGR3) & (BIT(11) | BIT(5) | BIT(3)) ||
++				/* pwm */
++		readl_relaxed(ccm_base + CCGR4) & (BIT(23) | BIT(21) | BIT(19) | BIT(17)) ||
++				/* uart1 | ssi | spdif | sdma */
++		readl_relaxed(ccm_base + CCGR5) & (BIT(25) | BIT(23) | BIT(21) |
++						   BIT(19) | BIT(15) | BIT(7)) ||
++				/* usdhc | usboh3 */
++		readl_relaxed(ccm_base + CCGR6) & (BIT(7) | BIT(5) | BIT(3) | BIT(1));
++}
++
+ static void imx6q_enable_wb(bool enable)
+ {
+ 	u32 val;
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208064513.857997-1-zelong.dong%40amlogic.com
+2.47.3
+
