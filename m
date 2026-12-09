@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796781483;
-	b=bHp/SPrE5UhSAXIK51e0DxcCDMU34maWKPv79yovBXl+2V3pHVObyFwErgrDQzWugPy2
-	 JVfC+lYUiE7+4vs79UE5UquV9FtZP2LQw9hhfYYnly+cNPFiQcCjoletOTYod6cXf9dvV
-	 3IZnWAHZ87V3RvMPRXzJoj/tMJXVYbGbIEYrLf93egjrgk5VgSDg54LkZ9n4fUQi/5h3d
-	 gHVMhCKA0WIQDAaRbcP8vk4eii+8aRs9JEczeFf7wb/spCvXDJ94Ga1SFZS1DQPRoZd34
-	 ZOJLcp38Chd0kHtdBl2FSEsWCOv1t3h3uujRVzeFtmQ/0B7PUxDhX4mLIQydnN5C/jw==
+	b=1xUx5vrlmFupzsubs3tsXa9/JxA3HIisu3mvK155u9qLwvxzyqxrTWwF5IAWzgES58X4
+	 IADSyXJlT2AM3EgGnovwAkuCU+074LBRad75pGpAZkboCmN89I9QWQ4mGMlBqpRIziAbS
+	 IOJ2aXGq3bCr420bHMhyf+WtcLEgdVML/TMkieYzctIsMoVx1sNukN4TO8ZEE9qVAWnjC
+	 xsNnpldbVCLXtoLQPCnIjkr0BOZut+V/QxxnvybvfmzhcWp2rrEbQeobhoenwK2Vt8Ugm
+	 Xf8A8AT++U92bu0cKTjnIKA7fGIbcyfu8YI+0c+rNVlyY1pUbp3MBa4o8zSSCsikE5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796781483;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/jXeUVzkPhujXKBiFQpz+GSAeP0IWsSiKpkQYdB1MOo=;
-	b=dflUP00y/GsUC1QlVt/7Q6B6PQoujXRAhgeQcB0aRKr+gKH92BvvOJhroQPZR2XMgiGV
-	 2lbVWnh5McHphLJ7IE6LtPNgaY8+frPHyWnNbkMroxC9Pal2WCzMKckHGfxDRZBRvnzeV
-	 CaqcTf1Y01jI5JTvJSPO7BBtAYBwodg/wV/vQpoEea6FqNYn2nvPa2FWfw8RA0Yp7KVuN
-	 oMFLYcC0Z2GwIcMFZZa6fhdHYC2YctavtemQT53u9zeG/miaHXQU/epxZ7mdSPwSTQbQS
-	 WoUDvIqwLEVRe2DZoM93f5YGuYhIfseJbtJSS0yB6wyN/PrRAD7cB2xOgROI8Ljt8Hg==
+	bh=Rn/WYnsfdmpDMv0J7TF01y787DGdXTN661w2Bkz7ego=;
+	b=K1aeoki6apGpMLo7McJCBh0tnuUQ+5vikftLqDVFDk14kJrpPe01+nvvrPZSn8DwBgOL
+	 LbRddoqTq+VhnixccvDPJ75LCI+DXewzAEiv8rxK7yyAf0oJMMvGEkWrgcU3fOzF7h4nG
+	 SLinqaYsQsUW85YgC+C6moQtiJC0W4lpldCGFonfCXhh37IdTHW4tn3lsCM9/q5dh0rQc
+	 5G4zPphZdqjgISrfk/eT3TfJ5CkUmcTVqWWw17c702oAeCGk4Fx97uQS1kJuRJPQ4vF+e
+	 FNsjTt8cBtlZOStu+Mt4x/Os7cNx/MAmf9BP3mLEl0Z7WxkC9ZmPJmuTRoDuAjS7CnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAW9hEan;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3704uYL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E79606A31D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 01:58:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913C5606A330
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 01:58:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAW9hEan
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E2D61F0092B;
-	Wed,  9 Dec 2026 01:58:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3704uYL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A0D51F00936;
+	Wed,  9 Dec 2026 01:58:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796781482;
-	bh=/jXeUVzkPhujXKBiFQpz+GSAeP0IWsSiKpkQYdB1MOo=;
+	s=k20260515; t=1796781483;
+	bh=Rn/WYnsfdmpDMv0J7TF01y787DGdXTN661w2Bkz7ego=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JAW9hEanSiErXtm/J54KJnl6DddM+vs4c4TYodnMbfoFtLdEJ3vg1DuFXKwYVOfDj
-	 375hunnc8865pNkhqA/2//TyANdmvdhdfY0v15mnsLsep24N4g/xg2OdnFLl/mR52P
-	 Wt5oGxz4/dJCjAIoiVWWc7LgEDuSM9HZA7UVwJ8YUVyhzxE37YPpSCtZVNkJrpilAF
-	 B/Zf4XGpZZm+5p2QJg0bXI/jIkgqqbVUpX+zQ3oAmHMGCY+wEFY33SliiJS4DuX1PN
-	 97O/HaLGjZ1rDfxCqWw2uaM/BnuzrTsPyF1Rpb2Uhbu2C9lin16d2c1CSQhAqhHCDS
-	 SbhSCW+mI1iQQ==
-Message-ID: <sashiko-outbox-257821@kernel.org>
+	b=M3704uYLSjF/dYmBX6svakT4qAVZDijNzfAWRX7KXFGN/g27pOVVqUidLgcTur9sV
+	 qfjS7LpeMw2HGZT6G/jvZpf2X7JE7o+MAHnY53yPjfGRPMw0COXO8ELR4El6T23rJk
+	 X85m6IX6Sck83blS17LoUtd5zxcEiB377OIF3bcxeun+nLMcubYPnyS3OtnN5T1sGq
+	 TsHW81qvKQpHtBN+zrMO/5K7jmWTiXOi14kgX8D+doeCcFpja+yko/7Mq9a96YrTCX
+	 szLRYemztW4yAxJxKCJkrtAOCVgbIzDXyIvtCTX8YTD3uJGK4+DC4r/O369tm0Bsbi
+	 5W+u42F3fJ2pw==
+Message-ID: <sashiko-outbox-257822@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND net-next v7 1/7] dt-bindings: net: ftgmac100:
- Make Aspeed compatibles standalone
+Subject: Re: [PATCH RESEND net-next v7 2/7] dt-bindings: net: ftgmac100: Add
+ AST2700 compatible
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jacky Chou" <jacky_chou@aspeedtech.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208-support_ast2700-v7-1-02c08cf464e5@aspeedtech.com>
+In-Reply-To: <20261208-support_ast2700-v7-2-02c08cf464e5@aspeedtech.com>
 References: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
- <20261208-support_ast2700-v7-1-02c08cf464e5@aspeedtech.com>
+ <20261208-support_ast2700-v7-2-02c08cf464e5@aspeedtech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -63,189 +63,72 @@ Precedence: list
 MIME-Version: 1.0
 Date: Wed, 09 Dec 2026 01:58:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dt-bindings: net: ftgmac100: dropping fallback breaks DT ABI
-  and dtbs_check
-- [Low] dt-bindings: net: ftgmac100: broken two-clock conditional in
-  schema
-- [Low] dt-bindings: net: ftgmac100: inaccurate DMA mask claim in commit
-  message
-- [Low] dt-bindings: net: ftgmac100: examples place clocks after
-  interrupts
-- [Low] dt-bindings: net: ftgmac100: unwieldy per-compatible
-  conditionals in schema
+- [Medium] dt-bindings: net: ftgmac100: missing required clocks breaks
+  faraday,ftgmac100
+- [Low] dt-bindings: net: ftgmac100: examples list interrupts before
+  clocks
 --
 
-commit 31fcca257fd24b9bb3d6d903592d437500e72a83
+commit dda4173bd610949320f3a515fa7d4cea70ef187b
 Author: Jacky Chou <jacky_chou@aspeedtech.com>
 
-dt-bindings: net: ftgmac100: Make Aspeed compatibles standalone
+dt-bindings: net: ftgmac100: Add AST2700 compatible
 
-This commit makes the AST2400, AST2500, and AST2600 MAC compatibles
-standalone in faraday,ftgmac100.yaml instead of requiring the generic
-faraday,ftgmac100 fallback, and adds per-compatible clocks and clock-names
-constraints.
-
-> The aspeed,ast2400-mac, aspeed,ast2500-mac, and aspeed,ast2600-mac
-> compatibles are currently only valid when paired with the generic
-> "faraday,ftgmac100" fallback: if a node ever bound through the
-> generic entry alone, ftgmac100_probe() would set
-> rxdes0_edorr_mask/txdes0_edotr_mask to BIT(15) instead of the Aspeed
-> BIT(30), skip Aspeed clock setup, and leave the DMA mask too narrow.
-
-[Severity: Low]
-Is the DMA mask claim in the commit message accurate?  ftgmac100_probe() in
-drivers/net/ethernet/faraday/ftgmac100.c does not configure a DMA mask for
-AST2400, AST2500, AST2600, or generic Faraday MACs.
+This commit adds the aspeed,ast2700-mac compatible to the FTGMAC100
+binding, allows the reset line, requires one of phy-mode or use-ncsi,
+and extends the clock validation rules to cover AST2700.
 
 > diff --git a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml=
  b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-> index d14410018bcf6..9d352e3686aaf 100644
+> index 9d352e3686aaf..95f4993939cf6 100644
 > --- a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
 > +++ b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-> @@ -11,14 +11,11 @@ maintainers:
-> =20
->  properties:
->    compatible:
-> -    oneOf:
-> -      - const: faraday,ftgmac100
-> -      - items:
-> -          - enum:
-> -              - aspeed,ast2400-mac
-> -              - aspeed,ast2500-mac
-> -              - aspeed,ast2600-mac
-> -          - const: faraday,ftgmac100
-> +    enum:
-> +      - faraday,ftgmac100
-> +      - aspeed,ast2400-mac
-> +      - aspeed,ast2500-mac
-> +      - aspeed,ast2600-mac
-
-[Severity: Medium]
-As reported by Rob Herring on v4 [1], does dropping the two-string
-compatible form break DT ABI compatibility and make dtbs_check fail?
-
-All in-tree MAC nodes in aspeed-g4.dtsi, aspeed-g5.dtsi, and aspeed-g6.dtsi
-still pair the Aspeed compatible with faraday,ftgmac100, and kernels prior
-to 03a2aba50b2c ("net: ftgmac100: List all compatibles") rely on that
-fallback to probe.  The dtbs_check breakage note also sits below the ---
-line instead of in the commit message.
-
-Keeping the legacy two-string items entry in oneOf (optionally marked
-deprecated: true) alongside the standalone compatibles preserves ABI
-compatibility and avoids dtbs_check regressions.
 
 [ ... ]
 
-> @@ -88,22 +85,76 @@ allOf:
->      else:
+> @@ -124,6 +138,7 @@ allOf:
+>                  - aspeed,ast2400-mac
+>                  - aspeed,ast2500-mac
+>                  - aspeed,ast2600-mac
+> +                - aspeed,ast2700-mac
+>      then:
 >        properties:
->          resets: false
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: aspeed,ast2400-mac
-> +    then:
-> +      properties:
-> +        clocks:
-> +          maxItems: 1
-> +        clock-names:
-> +          maxItems: 1
-> +      required:
-> +        - clocks
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - aspeed,ast2500-mac
-> +              - aspeed,ast2600-mac
-> +    then:
-> +      properties:
-> +        clocks:
-> +          minItems: 1
-> +          maxItems: 2
-> +        clock-names:
-> +          minItems: 1
-> +          maxItems: 2
-> +      required:
-> +        - clocks
-> +  - if:
-> +      not:
-> +        properties:
-> +          compatible:
-> +            contains:
-> +              enum:
-> +                - aspeed,ast2400-mac
-> +                - aspeed,ast2500-mac
-> +                - aspeed,ast2600-mac
-> +    then:
-> +      properties:
-> +        clocks: false
-> +        clock-names: false
+>          clocks: false
+
+[Severity: Medium]
+Does the clocks/clock-names rule right below this hunk make the schema
+unsatisfiable for faraday,ftgmac100 nodes?
+
+In Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml:allOf
+(introduced in commit "dt-bindings: net: ftgmac100: Make Aspeed compatibles
+standalone"):
+
+  - if:
+      properties:
+        clocks:
+          minItems: 2
+    then:
+      required:
+        - clock-names
+
+Because the if block omits required: [clocks], JSON Schema evaluates it as
+true when clocks is absent.  For faraday,ftgmac100, the block above forbids
+both clocks and clock-names, so this rule contradicts clock-names: false
+and makes every faraday,ftgmac100 node fail dt-validate.
+
+When two clocks are provided on AST2500/AST2600/AST2700, the then block also
+omits clock-names minItems: 2, allowing an unnamed second clock that the
+driver looks up as RCLK.  Adding required: [clocks] to the if block and
+setting clock-names minItems: 2 in the then block would fix both.
 
 [Severity: Low]
-Is faraday,ftgmac100.yaml becoming unwieldy with these per-compatible
-conditionals?  This adds several if/then blocks, duplicates top-level
-clocks and clock-names bounds, and introduces a negated compatible list
-for plain faraday,ftgmac100 that must be updated for each new Aspeed SoC.
-
-Splitting the standalone Aspeed MAC bindings into a separate schema
-document would avoid piling on variant conditionals.
-
-> +  - if:
-> +      properties:
-> +        clocks:
-> +          minItems: 2
-> +    then:
-> +      required:
-> +        - clock-names
-
-[Severity: Low]
-Does this conditional reject every plain faraday,ftgmac100 node?  Because
-the if block does not include required: [clocks], JSON Schema evaluates
-properties vacuously to true whenever clocks is absent, requiring
-clock-names in direct contradiction with clock-names: false above.
-
-The then branch also omits minItems: 2 on clock-names, letting a two-clock
-node with one clock-names entry pass while ftgmac100_setup_clk() silently
-misses RCLK.  A one-clock node with two clock-names (as in
-aspeed-bmc-ampere-mtmitchell.dts) also passes without maxItems: 1.
-
-Adding required: [clocks] to the if block (or nesting it inside the
-AST2500/AST2600 then block) and constraining clock-names to minItems: 2 in
-then and maxItems: 1 in else fixes both issues.
-
->  unevaluatedProperties: false
-> =20
->  examples:
->    - |
-> +    #include <dt-bindings/clock/aspeed-clock.h>
-> +
->      ethernet@1e660000 {
-> -        compatible =3D "aspeed,ast2500-mac", "faraday,ftgmac100";
-> +        compatible =3D "aspeed,ast2500-mac";
->          reg =3D <0x1e660000 0x180>;
->          interrupts =3D <2>;
-> +        clocks =3D <&syscon ASPEED_CLK_GATE_MAC1CLK>;
->          use-ncsi;
->      };
-> =20
->      ethernet@1e680000 {
-> -        compatible =3D "aspeed,ast2500-mac", "faraday,ftgmac100";
-> +        compatible =3D "aspeed,ast2500-mac";
->          reg =3D <0x1e680000 0x180>;
->          interrupts =3D <2>;
-> +        clocks =3D <&syscon ASPEED_CLK_GATE_MAC2CLK>;
-
-[Severity: Low]
-Both example nodes place clocks after interrupts.  Per DT bindings property
-ordering conventions, clocks should come before interrupts.
-
-[1] https://lore.kernel.org/r/20261020181441.GA510274-robh@kernel.org
+In the examples section of this file (updated in commit "dt-bindings: net:
+ftgmac100: Make Aspeed compatibles standalone"), both ethernet@1e660000 and
+ethernet@1e680000 list interrupts before clocks.  DT binding conventions
+place clocks before interrupts.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-support_as=
-t2700-v7-0-02c08cf464e5@aspeedtech.com?part=3D1
+t2700-v7-0-02c08cf464e5@aspeedtech.com?part=3D2
