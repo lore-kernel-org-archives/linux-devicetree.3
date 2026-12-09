@@ -1,41 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799746;
-	b=s1PUTjj9UcIE5oP2/K/hCmFnJRZOJkjXEZ2eNpEubT64JLvxEFBLd4yq5E6klm+Wjv1U
-	 E2damRMF7jR9ZyreKy4smgpc02bQf2Fl9RvloJ/lSymj3OCT1f52jo95uHPJXrWDPoLES
-	 BemadnbiP2lLgvynT75j3i4XyvO09nc8JtoQfIE48IYIvqlTOs0LEk00ObQI95uos7+l8
-	 mN0pa/fEADXOwROD2y3TDzstpJ+Ku931hQAfC4VRo2JicxNsrX7OVWY1v6i+b9cL3Kr6x
-	 IgxwzFpRJtdm41DVOrh/iBG8LMP9ac/CodP5xX6aEYwUj0OnwaBH9kJ+Rt/ZUWVbPNg==
+	t=1796799845;
+	b=2oEsrhqkYw0BEUENUhCYw9E+PXLUWstkb1athhvxGJ2ArsYNUld5RGMxno7maZd/xy/g
+	 sT+DWoVEnp9ijtchYQK4KzHg4nKpxY9E+IrV4GHb7ToX830a/eDja/O8rU+xEiKpT329X
+	 UrZv0azpeb68gmJl+h1jb5jTKbIZ8ByZ2HQFfDcZNEGctNCOZlA8Ivad7lsgk2bgBdHS+
+	 e+dOtCWJgwosaqcx6CMjXaQb0AYwk1ylA8XSZ1TyV4iKnIHAQ78KQkHWYWOM7bSfjVJzp
+	 Q3IgYowqdiahzqckVlZJtX5rQFoZIaMyeMi7gPoEF7lHlFIIrSrrd4DSAiaxWc4Xc0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799746;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=nTHO0KbOGzethN8TYF9cKxlJMyXafk5kJ6JBKYLkUj8=;
-	b=g7ejBcobG4KYZiQwRWHqauyyZnAuyiIv5Po561qUHB7eH09GBaUNxdIQb+SJfLkDA5NL
-	 XeeyFvh0isN8viCUI8lT4D3oLCCPZndwRji9jzPM9HEFscmpdHVmEj8nKtgjOXGUQDqfs
-	 tdmvqLQOvzcHb4k4w8mCVeeUJpQn7l/W29Gw/4inCed+hZ0pxoFLrCA+GNOWvDuNS5HyN
-	 e/qFo2h6T4U+AwvEPSgZteVBBIgcPBVkHgyFTUmbLzzfaLyHunv3PLOUSjjXJRzxXUYds
-	 n/eOX++jF0Hwo9M8+nF7Wnsu16fbtBMFM0F1dUFTalOtEco9j2VyRdRVreNqwn3RoCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799845;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=XGh3/vOSLhu7bOGMJcv/A74YqdD7sTcDX1snt4L+7QI=;
+	b=hpe8MRXB04olNwjLnVprDXfmIbU/2Si0T779D+2bM8fYquFaMlgfQjzQm6H0PvvBAB5t
+	 JoAjvOEL6BXtKqaIe97yYJJUHK8QE9/XHmERVEoqFn59wrQYM3xUjWBCynrB8yJK6fcew
+	 oiIkkDqs3F7ddOJRftpTNdUovk91dTetMk6I94agbQsAIOGmqiyKUs6KZXjMMluFFUAGV
+	 flk9Vgn8WqMQ8BiOfaZCYXqCGmHFFVkXvd+pEmlzIpOyXq4dmCj72UOBxi9ReOrgknecS
+	 oducWaw4ShTKWNthKzyGc8Eov+w/q37MOVthIdKkIWK4BXKkYddPdNElzP2lctEcMlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iMxMI3BH;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Otdygh54;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB67606A31D;
-	Wed,  9 Dec 2026 07:02:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FB67606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from [192.168.0.103] (unknown [123.116.51.226])
-	by APP-03 (Coremail) with SMTP id rQCowACnt5i2_BhrZd+tAg--.19238S2;
-	Wed, 09 Dec 2026 15:01:11 +0800 (CST)
-Message-ID: <b1f1fdbe-515a-444f-8278-e9153dcdf987@iscas.ac.cn>
-Date: Wed, 9 Dec 2026 15:01:10 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 884AA606A336
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 07:04:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 884AA606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iMxMI3BH;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Otdygh54
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B94IewH3868109
+	for <devicetree@vger.kernel.org>; Wed, 9 Dec 2026 07:04:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=XGh3/vOSLhu7bOGMJcv/A7
+	4YqdD7sTcDX1snt4L+7QI=; b=iMxMI3BHVEiB9Tvan7UwekV+oCfkWhIc2+/xw3
+	RGt/VdtBGJCl1O+DO7pEkxxIH77cpLThVvwqHggFiRks5wd4RZyCIAkXn+H+SV7P
+	tspUccQHLvTpwOSPsREDIJomDHAKCOwfnFmRK9AXo/aiThpoRvSh/tjuEguwYBSF
+	+6JgTIkcZWW8MW4q3jgh0+Frr+qZ2ZOQHvqdWzmRQ8h20sDi0ZEMT3/pv9Pi/FnT
+	1sB4ymZOI4OkE+tWj0b2oPib/ynvYvAJr4KmhQoGVUhLW6GWw9Q//y4sD4lxdjAv
+	pmmEGqbk9h8GlrWrYjIcq3/ZXv4pcVatd2QPbGRqO8Rt2Mfw==
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqh1aay3-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 07:04:03 +0000 (GMT)
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b56c696405so2097455c88.1
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 23:04:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796799842; x=1797404642; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=XGh3/vOSLhu7bOGMJcv/A74YqdD7sTcDX1snt4L+7QI=;
+        b=Otdygh54MY7vsLQJ++VFphJdxU1hIr8tiK3FPglgW+uZkDakS10X9p8aP6lpcjaa2X
+         +rxxJIGdXw3EjhUeonH9rkvKefZWsK8fv1Ip+7AEHcZBXO9sEzLOxD2+3sGa74aJq/wz
+         LDfNVQz1pZ32xrPPrBhun3nGLHE7N4Nlp0zKUP/pUuuMYyysVwZZZQkxKMjG5QrUiOdA
+         LSdZ5OsOY42PL/uRtq1vjuRZY8nuMOGUHHJfyIg3jRFeA1hBJAxJDrarqZZXqn2hdZkv
+         yWPS4YJ7B2DES3UP2sVtP50iVi6n9jnVmapAiPRw7K0U6S9Azf+TooPTX1SfNIZS8o7q
+         aOoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796799842; x=1797404642;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=XGh3/vOSLhu7bOGMJcv/A74YqdD7sTcDX1snt4L+7QI=;
+        b=yPztHvZgZYBOHjWmI+cmFWCUVix0KlxhGepJCdyivqPAZYKx0E40I9J+7ACQIp9zvJ
+         D+tMQzciZdpx5RvgoMmJ+KLX5Iyrjv7QNkwcQy5yg0Cky7ZN7SmzhjhfBC/SaNwyiXjS
+         ohVBZvkFRNJQV2gHFuFltycHJE7tmD8M7wRRjx3Kc8b6+0EMBJRrhmdRybS7MO5yX8Xo
+         eGSd//SbzIPsrnlKYI4kNyMG2GnL+qR9u/92/DpvQLiNI0cBjsTO9c/fg52rOdoT4bOW
+         1UzrlOZ+qDWMer+yW2g2yja9ukh03bpcXAAOM6OYowP7eEC/BITSA8kfoeqVLYeD/Jco
+         EMLQ==
+X-Forwarded-Encrypted: i=1; AL+hErECLwwmS2+Zvx1PQFEXCyuxFRwLuE3beyg6HDo0chR+zUxdk/n//78jfSFm3Hkjz8dZ0ai9kYDL5on3@vger.kernel.org
+X-Gm-Message-State: APuU4Z8+V6uKbN2UyuPDFUGoXkSxi7GYpVREewZVaLvOzjUChWGFpnpi
+	eGGuLI8sNcLW+tS6VfvVpJFardLdbMZmwCTQtIZ1hMxkhvbVnS2HFcSV3+Ty3BEr3riSa6zj7TM
+	RoiFZm25+ASRzqZ8EpVawkJUiI136rHBzNt+FgB/u1ETgrwY0E9Uu4YkfFWa6UeLX
+X-Gm-Gg: AZFdTZfUU11NAZrZp9rdAE5JJ75NaioTYA0ld3SpvhzXM/m4v3tHD4gkAgKEUepVbrr
+	qH96cnXA1lW0r7hRSxTgEZZNhwvgJwV1M3Y7TRENdnbZdQqhVYw9Z/nKpWwXccxnKkvdIoe7vDD
+	X7LNbHKLM27me3v1ZQqXx7ZTyQiwFVNUjTMsBK4bQ7wRKARpLMTSL+V/mdTzO2PVKaPLtHMfEWF
+	5I456Rl8NSluwZ1jmGlgVAniX7nvY7qHFt39jPnNEqh++cNlU8D71xEq9x9Y8Cpl1xc2ExeK1cJ
+	MYhkryspAe+Zsa/2xOPvWwU7ECLRId7u6TBoTKV2JFGgEL0zKbT5FOmnwpT/0oh61jrnMSA3PV4
+	3aP3+UHkKE1p7F7mrX2Wg2aPswyshoTFH+LVzI9/5mUbUbBoUHKI3BuGOIFU1H4wecYxatJ/ARI
+	+bOIgKGu68Jg==
+X-Received: by 2002:a05:701b:21ce:b0:167:d73a:e994 with SMTP id a92af1059eb24-1b5fe8a7aaamr1358530c88.24.1796799842148;
+        Tue, 08 Dec 2026 23:04:02 -0800 (PST)
+X-Received: by 2002:a05:701b:21ce:b0:167:d73a:e994 with SMTP id a92af1059eb24-1b5fe8a7aaamr1358493c88.24.1796799841581;
+        Tue, 08 Dec 2026 23:04:01 -0800 (PST)
+Received: from hu-ggoripar-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe5a1780sm4812425c88.1.2026.12.08.23.03.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 23:04:01 -0800 (PST)
+From: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
+Subject: [PATCH v3 0/3] ufs-qcom: Add specified gear support for multi gear
+ scaling
+Date: Wed, 09 Dec 2026 12:33:42 +0530
+Message-Id: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-0-8811e1b91326@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -45,159 +116,109 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
- bindings that use them
-To: joseph@telaak.dev, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
- <rafal@milecki.pl>, Vladimir Oltean <olteanv@gmail.com>,
- Claudiu Manoil <claudiu.manoil@nxp.com>, Wei Fang <wei.fang@nxp.com>,
- Clark Wang <xiaoning.wang@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
- Heiko Stuebner <heiko@sntech.de>, Yixun Lan <dlan@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
- Inochi Amaoto <inochiama@gmail.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Frank Li <frank.li@nxp.com>,
- Shenwei Wang <shenwei.wang@nxp.com>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Maxime Ripard <mripard@kernel.org>, Florian Fainelli <f.fainelli@gmail.com>,
- Nicolas Ferre <nicolas.ferre@microchip.com>,
- Claudiu Beznea <claudiu.beznea@microchip.com>,
- Paul Cercueil <paul@crapouillou.net>,
- Gerhard Engleder <gerhard@engleder-embedded.com>,
- Po-Yu Chuang <ratbert@faraday-tech.com>, Shawn Guo <shawnguo@kernel.org>,
- NXP Linux Team <linux-imx@nxp.com>, Marcin Wojtas
- <marcin.s.wojtas@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Felix Fietkau <nbd@nbd.name>, Oleksij Rempel <o.rempel@pengutronix.de>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, David Wu <david.wu@rock-chips.com>,
- Christophe Roullier <christophe.roullier@foss.st.com>,
- Stefan Wahren <wahrenst@gmx.net>, Alexey Charkov <alchark@flipper.net>,
- Michal Gorlas <michal.gorlas@9elements.com>,
- Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-amlogic@lists.infradead.org,
- imx@lists.linux.dev, linux-arm-msm@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev, linux-mediatek@lists.infradead.org
-References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
-Content-Language: en-US
-From: Vivian Wang <wangruikang@iscas.ac.cn>
-In-Reply-To: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:rQCowACnt5i2_BhrZd+tAg--.19238S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJF47ur1kZrykXr13GrW8Xrb_yoW7Jr1fpF
-	WfCF1ftr1ktr1xW39aqw48CrnxXrnYya1UKFn2v347KFs8GFySqr4a9rn8XF1UCw48Wayj
-	qF4j9F1rKFyDA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvEb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4
-	vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
-	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
-	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
-	wI1lc7CjxVAaw2AFwI0_ZF0_GFyUMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
-	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
-	b7AF67AKxVWrXVW8Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42
-	IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI
-	42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWI
-	evJa73UjIFyTuYvjxUyPr4UUUUU
-X-CM-SenderInfo: pzdqw2pxlnt03j6l2u1dvotugofq/
+X-B4-Tracking: v=1; b=H4sIAE/9GGsC/4WOQQqDMBBFryJZdyRGkbar3qO4SOKoU9TUjJEW8
+ e6Nlq67GXjw/3+zCkZPyOKarMLjQkxujJCfEmE7PbYIVEcWSqoyUzIDU0BoGCbrBhhCPxO0qD2
+ w1T2NLeQS5VnVUqMpRRx5emzodQju1Zc5mAfaeV/dEx3x7Pz7+GBRe+4nU/9kiwIJqBosrLGYX
+ eqbY06noPtYGNJ4RLVt2wdSXfD45QAAAA==
+X-Change-ID: 20261201-b4-ufs-qcom-multi-gear-scaling-30e082d0aeb6
+To: Manivannan Sadhasivam <mani@kernel.org>,
+        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+        "Martin K. Petersen" <mkp@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: Nitin Rawat <nitin.rawat@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+        linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+        devicetree@vger.kernel.org,
+        Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>,
+        Ziqi Chen <ziqi.chen@oss.qualcomm.com>,
+        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Proofpoint-ORIG-GUID: dRfqdJqhiyale7cjVEo-Zy22c04wCww2
+X-Authority-Analysis: v=2.4 cv=Wc2Z+EhX c=1 sm=1 tr=0 ts=6b18fd63 cx=c_pps
+ a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=ejdP1yvUa2r2zdMQHI4A:9 a=QEXdDO2ut3YA:10
+ a=vBUdepa8ALXHeOFLBtFW:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyNCBTYWx0ZWRfX3DDxb9qEp8cf
+ kjbf4IPsE4nhj8m7r6iOacE2N2xAp7bbHxYH7k+CoTguTleJS2mal6LZ+X+4hgjza2Vj33z80M3
+ xQhAWWcQHlm4u51TkvitHtwlETcGCIRwqMqTwxvhoTQFKemQwrPME1YezDp1SPtZ+tVF+hfXsjJ
+ kijFa+H7v9LdLDo9v37F2TLM8B25wwsTS9FOdJEn/RhjcAa7W1C9xp465LJLi+BxkeJLL6BXU9E
+ BwHatdaZzE3N6+0HxGusqbRngeQoxBB0BONohYbw1k14FrxbnsQ0feVTyKNn5wC1uc2cxPwk943
+ o5rI43mHlxrsTsFRYLmA7rDSIikmZ5UBmoCxjC9IgYMoJyQUkdx45uaU7m8YdXAp8Wi2vBG7Vpa
+ NPgRhjoS6dckgvWL3MiUPwPAO1VK3y7sRQGOMro1OEYXCDLBnT3/DZyJ7OPXl8Vci7PziuI2VF1
+ igL+vhpH5MDoQGjB1xg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyNCBTYWx0ZWRfX3lWy6xQkAj5u
+ k7fTLixUvp8bbOVTTtZxcKS2NSurBDfG6Nbpl/UP/OHuVJEAa+Dv0atoz9Sc5mbq5IjZjV1d4OU
+ guM2MvneSlbPBBjhrjIh9BOOgl3O+UE=
+X-Proofpoint-GUID: dRfqdJqhiyale7cjVEo-Zy22c04wCww2
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 suspectscore=0 bulkscore=0 impostorscore=0
+ lowpriorityscore=0 phishscore=0 adultscore=0 spamscore=0 clxscore=1015
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090024
 
-On 12/9/26 11:47, Joseph Telaak via B4 Relay wrote:
-> From: Joseph Telaak <joseph@telaak.dev>
->
-> ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
-> single mac-address cell, and every Ethernet binding includes it. A
-> device with a cell of its own, such as the factory calibration of the
-> RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
-> common schema rejects any other name, and loosening it would let every
-> binding that does not narrow the properties accept any cell.
->
-> Define the properties in each binding that uses them, and drop them
-> from the common schema. Those are the 16 bindings with nodes that take
-> their MAC address from nvmem, in net-next or queued in linux-next,
-> ethernet-switch-port.yaml for the switch ports that do, and four
-> bindings that listed the properties as "true", leaving the constraint
-> to the common schema. Each allows the single mac-address cell, as
-> before. The users were found by running dtbs_check on both trees, on
-> arm, arm64, mips and riscv, the only architectures whose device trees
-> use nvmem cells, without the properties in the common schema.
->
-> A binding that does not list the properties no longer allows them, so a
-> board can take its MAC address from nvmem only where its controller's
-> binding does.
->
-> Suggested-by: Rob Herring <robh@kernel.org>
-> Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
-> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
-> ---
-> Rob suggested this on the Siflower SF19A2890 GMAC series [1], whose
-> binding needs a second nvmem cell for the factory calibration of its
-> RGMII delay lines. That series will be based on this patch.
->
-> With this patch, dtbs_check with CONFIG_OF_ALL_DTBS on arm, arm64, mips
-> and riscv, and dt_binding_check, report nothing new on net-next or on
-> next-20261208. One warning goes away: the dm9000 node of ingenic/ci20,
-> whose name fails ethernet-controller.yaml, no longer also reports its
-> nvmem cells as unevaluated.
->
-> Two of the bindings have users only in linux-next so far:
-> microchip,lan8650 (imx93-charge-control-y, from the i.MX tree) and
-> spacemit,k3-dwmac (the K3 CoM260 boards, from the SpacemiT tree).
->
-> Two series in review also use these properties. Alexey Charkov's [2]
-> adds a "unique-id" name to the common definition; with this patch, the
-> bindings of the controllers that use it would list that name instead.
-> Michal Gorlas's HPE GXP UMAC binding [3] uses a mac-address cell in its
-> example, so it would list the properties itself. Whichever lands second
-> needs the change, and I can rebase on either.
->
-> [1] https://lore.kernel.org/r/20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev
-> [2] https://lore.kernel.org/r/20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net
-> [3] https://lore.kernel.org/r/20261205-umac-v1-3-0796aa6e51c7@9elements.com
-> ---
->  .../devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml        | 6 ++++++
->  Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml    | 6 ++++++
->  Documentation/devicetree/bindings/net/brcm,amac.yaml              | 6 ++++++
->  Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml      | 6 ++++++
->  Documentation/devicetree/bindings/net/cdns,macb.yaml              | 6 ++++++
->  Documentation/devicetree/bindings/net/davicom,dm9000.yaml         | 6 ++++++
->  Documentation/devicetree/bindings/net/engleder,tsnep.yaml         | 6 ++++--
->  Documentation/devicetree/bindings/net/ethernet-controller.yaml    | 8 --------
->  Documentation/devicetree/bindings/net/ethernet-switch-port.yaml   | 6 ++++++
->  Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml      | 6 ++++++
->  Documentation/devicetree/bindings/net/fsl,enetc.yaml              | 6 ++++++
->  Documentation/devicetree/bindings/net/fsl,fec.yaml                | 6 ++++--
->  .../devicetree/bindings/net/marvell,armada-370-neta.yaml          | 6 ++++++
->  Documentation/devicetree/bindings/net/mediatek,net.yaml           | 6 ++++++
->  Documentation/devicetree/bindings/net/microchip,lan8650.yaml      | 6 ++++++
->  Documentation/devicetree/bindings/net/microchip,lan95xx.yaml      | 6 ++++--
->  Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml          | 6 ++++--
->  Documentation/devicetree/bindings/net/qcom,ethqos.yaml            | 6 ++++++
->  Documentation/devicetree/bindings/net/rockchip-dwmac.yaml         | 6 ++++++
->  Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml       | 6 ++++++
->  Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml      | 6 ++++++
->  Documentation/devicetree/bindings/net/stm32-dwmac.yaml            | 6 ++++++
->  22 files changed, 118 insertions(+), 16 deletions(-)
+This patch series adds support for configuring UFS gear speeds on a
+per-OPP frequency basis for Qualcomm UFS host controllers, enabling
+more flexible multi-gear scaling.
 
-Acked-by: Vivian Wang <wangruikang@iscas.ac.cn> # spacemit,k1-emac
+On certain Qualcomm platforms, the UFS clock frequency and gear speed
+do not have a strict one-to-one mapping. To handle this, the first patch
+introduces a device tree based configuration mechanism using the
+"opp-level" property within the OPP table. This allows each supported
+operating frequency to be explicitly associated with a specific HS gear
+speed. When this property is absent, the driver gracefully falls back to
+the existing default frequency-to-gear lookup table.
+
+The second patch applies this configuration to the Hamoa platform,
+assigning the appropriate HS gear levels (G1, G3, G5) to the
+corresponding OPP frequency entries in the device tree.
+
+The third patch applies this configuration to the Talos platform,
+assigning the appropriate HS gear levels (G1, G1, G3) to the
+corresponding OPP frequency entries in the device tree.
+
+Changes in v3:
+- Fix spurious variable declaration reshuffling in ufs_qcom_freq_to_gear_speed [Konrad]
+- Fix s-o-b chain authorship: set commit author to Ziqi Chen [Bjorn]
+- Link to v2: https://patch.msgid.link/20261202-b4-ufs-qcom-multi-gear-scaling-v2-0-e2fe4cbce19d@oss.qualcomm.com
+
+Changes in V2:
+- Retained Reviewed-by tag from Mani on hamoa.dtsi
+- Drop __func__ from dev_err() [Mani]
+- Fix variable declaration order to preserve Xmas order [Mani]
+- Fix opp-level validation to check OPP_LEVEL_UNSET
+  explicitly [sashiko-bot]
+- Add Talos DT opp-level entries
+- Link to v1: https://patch.msgid.link/20260829074355.946543-1-nitin.rawat@oss.qualcomm.com
+
+Signed-off-by: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
+---
+Giri Prasad Goriparthi (2):
+      arm64: dts: qcom: hamoa: Add opp-level for UFS gear speed
+      arm64: dts: qcom: talos: Add opp-level for UFS gear speed
+
+Ziqi Chen (1):
+      scsi: ufs: ufs-qcom: Add specified gear support for multi gear scaling
+
+ arch/arm64/boot/dts/qcom/hamoa.dtsi |  3 +++
+ arch/arm64/boot/dts/qcom/talos.dtsi |  3 +++
+ drivers/ufs/host/ufs-qcom.c         | 22 +++++++++++++++++++++-
+ 3 files changed, 27 insertions(+), 1 deletion(-)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20261201-b4-ufs-qcom-multi-gear-scaling-30e082d0aeb6
+
+Best regards,
+--  
+Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
 
