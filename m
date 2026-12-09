@@ -1,56 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844822;
-	b=C08xw8Byg0ja49pXo1R6OFDbbWAMwrGYVzr9uXNI5BFKLetsdax7hHb/IFLc1DbGgSNO
-	 4+iDBKhIPSkSiDKdklWBoU4Xceo1aahGYjTAAgQVF8uQm1lFxUmPoaOtvIfEdIMjKSil9
-	 Qn/KfmIqFuQ1sZiXO1i6zWBcq2ngBLV+CGO90D93ae5aaagi5mVzpBHXbEJqK8zZntiYH
-	 fGchgnGliSrfzg2vfYgtbzDOezZfRnDE9NIzdcQDoE53ji2QpSx7nTng8O5Eq6cEdyTBa
-	 fEFGDgo38C5oMs3XkoGiaNPndrrlaW1vVSi3+UePIQLe94Rvc229RNAQh0KvMHCjoxw==
+	t=1796844827;
+	b=GGz5cgF+cmu9rgWHPdoNcljPE+rM6CBEd4i/iJJHwsdzKhE8abTw9MrQ65rssnOTslB7
+	 dO6s8npAacWaQwVrHYCg6IHjwqfFG+G6NlH4SgZmhc7bKJZ1HdowgYahFuTo7LNGgAERy
+	 WbZqmaLQHjn9VpOCkbxmIZBqO010uZkVPo7amC9GWEXLolagAAoMMqJ3LUkSCdx2UTzQJ
+	 Yw6SLPOQNc+zEsSxBRnm0HBpBdWfQzjwkd4LHOSuarPLT+RW3cfHjMVit6YzeBuO3Pz52
+	 Ua4ZBIeAjcr8w51yLC/8a81ev/J80qN+8qwnnKb4GN5xMnLNaq7nLpUGQNX7Po/IOJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844822;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WA2QTn8cRZDrEIppcWYzp3nC9fRSLgwkNb+H2iC2t0Q=;
-	b=V0v2WssJgACaXNZ8krqZ9wC6TtorgYE5ctSWej+B0/VRgkHlV4BVz9w0h8Mi5FXBNj21
-	 b0hE4vILVY2gmYICxNNt/ut5nsbWYMu8Dqq1/xePaRAqgMVEh4BoLK85oALKITKe1KAJd
-	 MoRLAJIaE9gvRIbXmWKl/keC9+V4bxpj73wrCqoG0DGN0B+7Pca4jM8DbGEBopVIpwmXR
-	 EOqk9jYq2fXocBta/vCejFKUlL2+xWOaxcZZJwQGQp6YCwrO4gY6qH7aB6/HerDLmQO78
-	 B8i1NeJMotNRjmiMqanEag8cIQJClgqSCSCsEGx4om18Px/fydbRJS9yZ1uxMn4sjWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844827;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=GKgWdRZsu0F5CMwtKA5+BsAPzw1Zj+5NOCLgvyx0jSZCGFtdV93qL53SMliwFTwGIU4u
+	 KnjW0HG4z/w5iHpYdDrhBLivzSb3b4nvLyBxsK/86JqjxYhrAEdNlbWiIeHFhufYqutBj
+	 VihINK1yjxdelHiHQDWyKbv1Sh217mYE5gsUwq0ViHGrnefjlgN7oow7z8yWT1p30H8bL
+	 RBIflvJQaBpZsy25CDCfX7KDTRe7YQQmDEL+dIEwjRihSEHlTTYihFA/63FSKJYKDkqcf
+	 bcTZPH2fEFFl+Gc7f+Hq006cFIxlDXyWI6aqERu9zfguRn75Zsh5IbClrpw2ndAVcyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A5Ekszv8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=de8loQDi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A58EF606A323
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 19:33:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FC68606A31D;
+	Wed,  9 Dec 2026 19:33:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A5Ekszv8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 248881F00936;
-	Wed,  9 Dec 2026 19:33:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=de8loQDi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E24DF1F00A06;
+	Wed,  9 Dec 2026 19:33:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844822;
-	bh=WA2QTn8cRZDrEIppcWYzp3nC9fRSLgwkNb+H2iC2t0Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A5Ekszv8iwI/teyBaI3ho4cO5smbhDsbnXnBxn6iXY0nrX4ou7Vai7es4duBkg11m
-	 nH/WurXZ7VvDiLr+WvmxRcF2Y3pusyofV4nWp+6iRNWmULtlwal8nWEnWqm0KGzmFl
-	 1cYjqbzU+2QF3RsAlJpIMz03L562yyyg+g7rUtWhHHlHUD2sJCtUZWR/VLUW1Xs0O8
-	 +naA0uhzuUSPXsdZsCVGylDdowZqYsWNFDTsbXxj/DU+GfGTxAVQAc40y+njeABebE
-	 3wTn9uki5Lcib9MIntdH5tZQu1Hikp9b8foqbtaQYpOxI32Y24xjOFohYNYF9RPKNe
-	 a5fYWyF58a0iA==
-Message-ID: <sashiko-outbox-259487@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] riscv: dts: spacemit: k3-com260-tq: Enable PCIe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jennifer Berringer" <jberring@redhat.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209192408.2214327-3-jberring@redhat.com>
-References: <20261209192408.2214327-1-jberring@redhat.com>
- <20261209192408.2214327-3-jberring@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796844827;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=de8loQDimiXt1VttHU35/eOHDAQ6y9qUYj+fFmRoD3xtzCj2bmabAXQ/X7JSm1uM+
+	 362CZOO9Es8lCwY1SxBryeZDbF9gDdq998Kz/fBuQrLFKglgRnvL5GZv9m+fQjUXp9
+	 4ANpBtSSeW6dgeyzIkw43MX9QZ2gws+qYbuxhLUgbzf+CNKSeiNfdMYHzOwvRgcnft
+	 g5aBowYLo9Hx54rdiat3aJb6KvSKPReGYqATvsxsMOfrxprnF/MJqmCfOzOn39Y9sp
+	 Q/FA3hZYPkCbkP+eeQ3R/GaeIaQtEh3H6U/CaB4tlSu8RxshSQlpRHZA+nRxsK6xol
+	 sHgp5JE4a8l1Q==
+From: netdev-bot+sinfo@kernel.org
+To: Christian Marangi <ansuelsmth@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Lorenzo Bianconi <lorenzo@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Russell King <linux@armlinux.org.uk>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
+ Justin Stitt <justinstitt@google.com>,
+ "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, llvm@lists.linux.dev
+Subject: 
+ Re: [PATCH net-next v25 00/15] net: pcs: Introduce support for fwnode PCS
+Date: Wed, 09 Dec 2026 19:33:45 +0000
+Message-ID: <179684482546.3307.9219086892578048063@kernel.org>
+In-Reply-To: <20261209192644.816952-1-ansuelsmth@gmail.com>
+References: <20261209192644.816952-1-ansuelsmth@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,56 +77,26 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:33:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] riscv: dts: spacemit: undefined pcie0_rc label breaks
-  k3-com260-tq.dtb build
---
+Hi!
 
-commit 9ab8256d85da16da6bbcb9541616e401c9f78810
-Author: Jennifer Berringer <jberring@redhat.com>
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-riscv: dts: spacemit: k3-com260-tq: Enable PCIe
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-This commit enables the M.2 PCIe 3.0 x4 slot on the SpacemiT K3 CoM260 TQ
-board by adding a 3.3V fixed regulator, enabling combophy, and configuring
-the pcie0_rc node.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-> diff --git a/arch/riscv/boot/dts/spacemit/k3-com260-tq.dts b/arch/riscv/b=
-oot/dts/spacemit/k3-com260-tq.dts
-> index 758347f30b3c5..e2c4fedee9b7c 100644
-> --- a/arch/riscv/boot/dts/spacemit/k3-com260-tq.dts
-> +++ b/arch/riscv/boot/dts/spacemit/k3-com260-tq.dts
-> @@ -17,6 +17,33 @@ aliases {
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-[ ... ]
-
-> +&pcie0_rc {
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&pcie0_1_cfg>;
-> +	num-lanes =3D <4>;
-> +	status =3D "okay";
-> +
-> +	pcie@0 {
-> +		vpcie3v3-supply =3D <&reg_pci_3v3>;
-> +		phys =3D <&combophy 0 PHY_TYPE_PCIE>,
-> +		       <&combophy 1 PHY_TYPE_PCIE>;
-> +	};
->  };
-
-[Severity: High]
-Does this reference to pcie0_rc break building k3-com260-tq.dtb?
-
-Neither k3.dtsi nor any other included dtsi defines a pcie0_rc label or
-PCIe host controller node.  Because k3-com260-tq.dtb is built whenever
-CONFIG_ARCH_SPACEMIT is enabled, dtc fails to compile the device tree
-with an undefined label error.
-
-The SoC PCIe controller nodes need to be added to k3.dtsi before this
-board device tree can enable pcie0_rc.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209192408.2214=
-327-1-jberring@redhat.com?part=3D2
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
