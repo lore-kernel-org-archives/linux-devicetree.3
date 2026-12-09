@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796827081;
-	b=HLuCcqx/aI26Juhf/RxoChNZs4ll58hzp/Q8KNzYXhNcYUl/uCJ278n0/7GdZIVNnDUM
-	 IXFCgtfmE6qvDZreLPnqDFWXYIE9csRkm8Gpc2D2onCiIPlu10wK0h7xCB15kWZ2Dz1J9
-	 lgfeiihBziJKOIReHAXjkY0TDDncTXJemTT6uWvo3rdEV8mEAN5G5PW4uqkr4aPPOijQi
-	 SIanDa4jNIBzEp7C5KwDEKZfOl4xi1IDDtVrLSmUE3MWTEcgghOlT9RTn1bA0EJCzmOsK
-	 6o1IS2M36TbPB38DNjjGTwCNNwwEuh+3lj/jAxHtLrP7kkNGN+raoG+6cus9nwM4Zvg==
+	b=UHHhprIKOCmGlZQoRLBTOI0zKMYEHTZkBbZmWRkHR3zOkaFMQVHmTPRDttZr/iGOtujz
+	 No2AA1kJ4X5DLy+UQCMxT1AvqLye/HTZ8VQUF9t/3i/B90Nb+kNdHboOYGXmiy2548/wH
+	 euptdnJ1WEUKe/hTB5wsm+W5zz991Q/2sVatQU+nWNfz2PRjhlZDDpfaKkejDbhPr3RJq
+	 pAvEFu4KHg/Bo5EijZhrAapmzH/MDVOhBEWrT9Yf1QQoh3cVoHj3uq5n5CbMdqd8rXE81
+	 s/YoW2k6GclcCyvqSxJcQ4cnTAzp5zMtaWQqvWr4t7gFmsUx181hSJfjSc/fEJketPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796827081;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ig4tvs/bVZadXvFQmQcDFRx1hJZ1Rw5E5pUSnVIp3EM=;
-	b=psuqMJESWy17zRlmzYLesPSs5B4TpoSpTCYNcXJRBw6hTCXmRXJRCpicAk72K7CV3Lg+
-	 oeec5asnsfUEiqTzD+GkxmnWGLxpud1/Hyt03a5vwFsOpc1L0I1l+ExPwNi9n+eFNjB0h
-	 dTCInW2Hhaj9+l3/VDbuPuMpAGtgrW5vZ33Q7xX+mTTw4Iib+FwKEeZDOjsmJrX7qBaoG
-	 AwscpNGn0sXpSCAMxYhlzOc3rejUF9v2ChdqpJDl0N2zpvbPecs9QM80B3GT6GCjm1x3U
-	 4O1ca+B4AqmB4kmc5aknuads6Hih+MXPw6ib0Yx0TGQ9Kroi67ydc6Qgg/ySwCobCjQ==
+	bh=vVwgzhfhbALHDj0FY9Z+jXPifTznhXE9BgWfEA905GY=;
+	b=0ilqnu6V3cAVkFA0Pswk0DBHUA4Sz3AAX/TjDw1JDY8AHn16DKeDAuDNdRv06zdRNAdv
+	 N7IwA+xaNcq6TZLhuOJuFkdCkzJotWvA5Z8HneWJlf0jibk0wBe3lJvMM2K6e/TWgzKVk
+	 2uDGgu8l8Y3HNSSoZ4V1qAYRsCSHqPl+dApf2PDTMN5j35LuAMvYdnAL4qRjVuBmePfDU
+	 xInB+PzQ8vEB2Cf5TjUYOHOxsp8cR7WUPHMovyY6hW0c6P7kVzFM59rTo+2lb2DUntREn
+	 nA1Ysov3O+XKh03gQa5+6hm5ORGWibgdPbSjRUdfAIONPzoQA8J8FKxFpBn2SFZPCOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AIlyz8c/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2or53EW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69964606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD4A1606A339
 	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:38:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIlyz8c/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C36321F0092B;
-	Wed,  9 Dec 2026 14:38:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2or53EW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 708C51F00A12;
+	Wed,  9 Dec 2026 14:38:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796827081;
-	bh=ig4tvs/bVZadXvFQmQcDFRx1hJZ1Rw5E5pUSnVIp3EM=;
+	bh=vVwgzhfhbALHDj0FY9Z+jXPifTznhXE9BgWfEA905GY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AIlyz8c/d4UOyJrOFzrpmMaVp1mojWt1KcBi0vjkXdGCK96AloJWniMfiBjAZjbPd
-	 3lf509DJi2frbYIvGu4ipg4oMAs+iuatPWGGFGCdftz6ZfeRSeWMbb4NCEEa/n8QCS
-	 BOAinZEOJdLWQhPlIEYutO0dY1JNsAhcnMcIiq2RiK0TQwYTMr5cx16u5S19x48Vor
-	 EfjeHJlGoglSTJBBVAvRziXWW2hMOk31hSWNl488Xr8y039Dx+t9C1Ctqt2A7IbU3f
-	 ptlOV6HEVg+kjvNOzNrkleUpEtdbVoMvqP5U2m93PbzW+p/3ZhnIm+AzAnw4xFa9FT
-	 Z604Ymkcy1spg==
-Message-ID: <sashiko-outbox-258938@kernel.org>
+	b=A2or53EWv4WBSn7SUjvNRY6hgN0R6sOAvxwV7EpP/pm3XHfGcfA7kefIydnVmqNKF
+	 H3io2YcgGteep78vfrJabA0XGt3rhIorEg0rwM5QI9/DS4RMvrMj+xQrjdcfPK6JjS
+	 P8sp1mW40jzAC2dmTzIYRMXS0QHFYgWI7zaiGNtF6TVXlSVdf0ojp9m3T5mPZ9FasP
+	 5lt6LKODRl/JBCPdFtCvxvAHYDPkqoSCbl9xmoIz2Kaynnka7j5xSNMMznoG8+uU1H
+	 A1CvRAXs6xHumgrYafrbNeKFYdbYCuVxXl0OJ702IjhxiLY4CnnKacjOESLiozF/4n
+	 vdct7gHGh7okA==
+Message-ID: <sashiko-outbox-258939@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v24 08/15] net: phylink: support PCS provider
- release
+Subject: Re: [PATCH net-next v24 09/15] net: phylink: support late PCS
+ provider attach
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Marangi" <ansuelsmth@gmail.com>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208134922.236684-9-ansuelsmth@gmail.com>
+In-Reply-To: <20261208134922.236684-10-ansuelsmth@gmail.com>
 References: <20261208134922.236684-1-ansuelsmth@gmail.com>
- <20261208134922.236684-9-ansuelsmth@gmail.com>
+ <20261208134922.236684-10-ansuelsmth@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,332 +61,250 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 14:38:00 +0000
+Date: Wed, 09 Dec 2026 14:38:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] net: phylink: stale PHY advertising and missing renegotiation
-  on PCS removal
-- [Medium] net: phylink: phylink_del_pcs() skips link down during MAC
-  WoL suspend
-- [Medium] net: phylink: stale Autoneg in pl->supported after optical
-  SFP PCS removal
-- [Medium] net: phylink: phylink_resolve() re-arms link_poll while
-  stopped causing UAF
-- [Medium] net: phylink: synchronize_rcu() under rtnl_lock() causes O(N)
-  teardown stalls
-- [Low] net: phylink: data race on pl->pcs_state in
-  pcs_provider_notify()
-- [Low] net: phylink: stale pl->mod_port->supported after optical SFP
-  PCS removal
+- [Medium] net: phylink: phylink_resolve() runs major config while
+  disabled causing UAF
+- [Medium] net: phylink: may_have_phy SFP modules never defer for late
+  PCS attachment
+- [Medium] net: phylink: synchronize_rcu() called under rtnl_lock()
+  during PCS updates
+- [Low] net: phylink: unfiltered PCS add broadcast takes rtnl_lock() on
+  no-op ports
+- [Low] net: phylink: data race on pcs_state in pcs_provider_notify()
+- [Low] net: phylink: mod_port supported modes stay stale after PCS
+  updates
 --
 
-commit 3bea85943112eda83d34463fa5a3a98e45a3cdff
+commit 6c5ac564e9f58ab21a791daa200926f423ef878a
 Author: Christian Marangi <ansuelsmth@gmail.com>
 
-net: phylink: support PCS provider release
+net: phylink: support late PCS provider attach
 
-This patch adds a blocking notifier chain for fwnode PCS provider
-removal so phylink instances can synchronously detach departing PCS
-instances, rebuild supported interfaces and capabilities, and trigger a
-reconfiguration.
+This patch emits FWNODE_PCS_PROVIDER_ADD notifications when a PCS provider
+registers so existing phylink instances can attach late PCS devices, defer
+optical SFP insertion until a PCS arrives, and retry failed major
+configurations once a PCS becomes available.
+
+> diff --git a/drivers/net/pcs/pcs.c b/drivers/net/pcs/pcs.c
+> index f04888432a428..6e7df0c792d01 100644
+> --- a/drivers/net/pcs/pcs.c
+> +++ b/drivers/net/pcs/pcs.c
+> @@ -71,6 +71,10 @@ fwnode_pcs_add_provider(struct fwnode_handle *fwnode,
+> =20
+>  	mutex_unlock(&fwnode_pcs_mutex);
+> =20
+> +	blocking_notifier_call_chain(&fwnode_pcs_notify_list,
+> +				     FWNODE_PCS_PROVIDER_ADD,
+> +				     pp);
+> +
+>  	pr_debug("Added pcs provider from %pfwf\n", fwnode);
+> =20
+>  	return pp;
+
+[Severity: Low]
+Can this broadcast cause unrelated phylink ports to take rtnl_lock() and
+phydev->lock on every PCS provider registration?
+
+pcs_provider_notify() does not filter FWNODE_PCS_PROVIDER_ADD beyond
+PCS_STATE_DETACHING, so every registered phylink instance enters
+phylink_update_pcs(), re-parses its fwnode PCS handles under fwnode_pcs_mut=
+ex,
+and acquires rtnl_lock(), phydev->lock, and state_mutex before checking
+whether pl->pcs_list actually changed.  Skipping instances that already have
+num_possible_pcs attached, or comparing the filled array against pl->pcs_li=
+st
+under pcs_list_mutex before taking rtnl_lock(), would avoid stalling unrela=
+ted
+running ports.
 
 > diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-> index f0e2fa454fa92..06a199b3d343d 100644
+> index 06a199b3d343d..f64788d189ce0 100644
 > --- a/drivers/net/phy/phylink.c
 > +++ b/drivers/net/phy/phylink.c
 
 [ ... ]
 
-> @@ -1081,18 +1090,31 @@ static int phylink_update_capabilities(struct phy=
-link *pl,
->  		linkmode_copy(state.advertising, pl->sfp_support);
->  		ret =3D __phylink_validate_mask(pl, NULL, supported, &state,
->  					      pl->sfp_interfaces);
-> -		if (ret)
-> +		if (ret) {
-> +			/* No SFP modes remain usable with the current interfaces */
-> +			phy_interface_zero(pl->sfp_interfaces);
->  			goto clear;
-> -
-> -		phylink_sfp_update_capabilities(pl->sfp_interfaces, supported,
-> -						&state, state.interface);
-> +		}
-> =20
->  		/*
->  		 * Keep alternate modes available for interface selection, but
->  		 * only advertise modes that the current interface can use.
->  		 */
-> -		linkmode_copy(active_supported, pl->sfp_support);
-> -		ret =3D __phylink_validate(pl, active_supported, &state);
-> +		if (test_bit(state.interface, pl->sfp_interfaces)) {
-> +			linkmode_copy(active_supported, pl->sfp_support);
-> +			ret =3D __phylink_validate(pl, active_supported, &state);
-> +			if (ret)
-> +				__clear_bit(state.interface, pl->sfp_interfaces);
-> +		} else {
-> +			ret =3D -ENODEV;
-> +		}
-> +		if (ret) {
-> +			linkmode_copy(pl->supported, supported);
-> +			goto clear_advertising;
-> +		}
-> +
-> +		phylink_sfp_update_capabilities(pl->sfp_interfaces, supported,
-> +						&state, state.interface);
->  		goto apply;
+> @@ -2642,7 +2658,9 @@ static int phylink_update_pcs(struct phylink *pl, b=
+ool rescan)
+>  		return ret;
 >  	}
+> =20
+> -	if (rescan) {
+> +	/* An add notification can fill the PCS list before the initial update =
+*/
+> +	resolve =3D rescan || !list_empty(&pl->pcs_list);
+> +	if (resolve) {
+>  		rtnl_lock();
+>  		mutex_lock(&pl->phydev_mutex);
+>  		phydev =3D pl->phydev;
 
 [Severity: Medium]
-Does jumping to clear_advertising here leave ETHTOOL_LINK_MODE_Autoneg_BIT
-set in pl->supported when only an INBAND_NONE SFP interface remains?
+Does phylink_update_pcs() need to hold rtnl_lock() across synchronize_rcu()?
 
-For a dual-rate optical SFP supporting 1000BASE-X and 10GBASE-R, removing
-the active 1000BASE-X PCS leaves pl->sfp_interfaces with only 10GBASE-R.
-Because __phylink_validate_mask() sets Autoneg in supported and this path
-skips phylink_sfp_update_capabilities(), Autoneg stays set in
-pl->supported even after switching to 10GBASE-R via
-phylink_ethtool_ksettings_set(), which only updates a local support copy
-and pl->advertising.
+Acquiring rtnl_lock(), phydev->lock, and state_mutex here (now also on the
+initial !rescan path when pl->pcs_list is non-empty, as well as in
+phylink_remove_provider_pcs()) keeps global rtnl_lock() held across
+synchronize_rcu() whenever a PCS is removed.  When a multi-port PCS provider
+is removed, this runs one RCU grace period per port under rtnl_lock(),
+stalling system-wide networking control-plane operations.
+
+The RCU reader phylink_pcs_change() only dereferences pcs->phylink and queu=
+es
+resolve work without acquiring rtnl_lock() or state_mutex, so
+synchronize_rcu() can be moved outside those locks.
 
 [ ... ]
 
-> @@ -2480,6 +2523,42 @@ void phylink_update_mac_pause_capabilities(struct =
-phylink *pl, unsigned long mac
->  }
->  EXPORT_SYMBOL_GPL(phylink_update_mac_pause_capabilities);
+> @@ -2687,10 +2705,12 @@ static int phylink_update_pcs(struct phylink *pl,=
+ bool rescan)
+>  		phylink_update_capabilities(pl, &pl->link_config);
 > =20
-> +static void phylink_del_pcs(struct phylink *pl, struct phylink_pcs *pcs)
-> +{
-> +	ASSERT_RTNL();
-> +
-> +	lockdep_assert_held(&pl->state_mutex);
-> +
-> +	/*
-> +	 * Check if we are removing the PCS currently
-> +	 * in use by this phylink instance. If this is the case,
-> +	 * tear down the link, force phylink resolve to reconfigure the
-> +	 * interface mode, disable the current PCS and set the
-> +	 * phylink PCS to NULL.
-> +	 */
-> +	if (pl->pcs =3D=3D pcs) {
-> +		if (pl->old_link_state) {
-> +			phylink_link_down(pl);
-> +			pl->old_link_state =3D false;
-> +		}
-> +		if (pl->cfg_link_an_mode =3D=3D MLO_AN_INBAND)
-> +			timer_delete_sync(&pl->link_poll);
-> +
-> +		if (pl->pcs_state !=3D PCS_STATE_DOWN)
-> +			phylink_pcs_disable(pl->pcs);
-> +
-> +		if (!pl->phylink_disable_state)
-> +			pl->force_major_config =3D true;
-> +
-> +		WRITE_ONCE(pl->pcs, NULL);
-> +	}
-
-[Severity: Medium]
-Can removing the active PCS during a MAC Wake-on-Lan suspend skip
-phylink_link_down() and leave the MAC link and PCS EEE active?
-
-When phylink_suspend() suspends with MAC WoL enabled and the link up, it
-records pl->suspend_link_up =3D true and clears pl->old_link_state while
-leaving the MAC link, LPI, and PCS running until resume.  If the active
-PCS is removed while suspended, phylink_del_pcs() disables and clears
-pl->pcs without calling phylink_link_down(), so phylink_pcs_disable_eee()
-is never called on the departing PCS and phylink_resume() later calls
-phylink_link_down() with pl->pcs already NULL.
-
-[ ... ]
-
-> @@ -2511,14 +2590,247 @@ static void phylink_parse_supported_interfaces(s=
-truct phylink *pl)
->  				 pl->supported_interfaces,
->  				 pcs_interfaces);
+>  	mutex_unlock(&pl->state_mutex);
+> -	if (rescan) {
+> +	if (resolve) {
+>  		if (phydev)
+>  			mutex_unlock(&phydev->lock);
+>  		mutex_unlock(&pl->phydev_mutex);
+> +		if (rescan && added && ret > 0)
+> +			phylink_sfp_retry_module(pl);
+>  		rtnl_unlock();
 >  	}
-> +
-> +	if (pl->sfp_cage_port)
-> +		phylink_update_sfp_cage_port(pl, pl->sfp_cage_port);
-> +}
 
 [Severity: Low]
-Should phylink_update_sfp_cage_port() also refresh pl->mod_port->supported
-when an optical SFP module is active?
+Should PCS attach and detach also refresh pl->mod_port->supported?
 
-phylink_add_sfp_mod_port() derives pl->mod_port->supported from
-pl->sfp_cage_port->interfaces when the module starts, so removing a PCS
-leaves ETHTOOL_MSG_PORT_GET reporting stale link modes for the module
-port.
+When an optical SFP module starts, phylink_add_sfp_mod_port() derives
+pl->mod_port->supported from pl->sfp_cage_port->interfaces.  If a PCS later
+attaches or detaches while a dual-mode optical module is already active,
+phylink_parse_supported_interfaces() updates pl->sfp_cage_port via
+phylink_update_sfp_cage_port() without updating pl->mod_port->supported, so
+ethtool port netlink queries (ETHTOOL_A_PORT_SUPPORTED_MODES) continue to
+report stale supported modes.
 
-> +static bool phylink_pcs_changed(struct phylink *pl)
-> +{
-> +	lockdep_assert_held(&pl->state_mutex);
-> +
-> +	phylink_parse_supported_interfaces(pl);
-> +
-> +	/* Defer link mode updates until creation finishes */
-> +	if (pl->pcs_state =3D=3D PCS_STATE_INITIALIZING ||
-> +	    pl->pcs_state =3D=3D PCS_STATE_INIT_PENDING) {
-> +		pl->pcs_state =3D PCS_STATE_INIT_PENDING;
-> +		return false;
-> +	}
-> +
-> +	/* Skip forcing a major config if we are disabled */
-> +	if (!test_bit(PHYLINK_DISABLE_STOPPED, &pl->phylink_disable_state) &&
-> +	    (pl->force_major_config || pl->major_config_failed)) {
-> +		pl->force_major_config =3D true;
-> +		pl->link_failed =3D true;
-> +	}
-> +
-> +	return true;
-> +}
+[ ... ]
+
+> @@ -2763,13 +2783,15 @@ static int pcs_provider_notify(struct notifier_bl=
+ock *self,
+>  	bool skip;
+>  	int ret;
+> =20
+> -	if (val !=3D FWNODE_PCS_PROVIDER_DEL)
+> +	if (val !=3D FWNODE_PCS_PROVIDER_ADD &&
+> +	    val !=3D FWNODE_PCS_PROVIDER_DEL)
+>  		return NOTIFY_DONE;
 
 [Severity: Medium]
-Can setting pl->force_major_config asynchronously before queuing
-pl->resolve cause phylink_resolve() to re-arm pl->link_poll after
-phylink_stop() has deleted it, leading to a use-after-free in
-phylink_fixed_poll()?
+Can FWNODE_PCS_PROVIDER_ADD cause phylink_resolve() to run
+phylink_major_config() on a stopped instance and leave pl->link_poll armed
+after phylink_destroy()?
 
-phylink_del_pcs(), phylink_pcs_changed(), and phylink_sfp_link_up() set
-pl->force_major_config, release rtnl_lock(), and queue pl->resolve
-without flushing.  In phylink_resolve(), the pl->phylink_disable_state
-branch does not clear pl->force_major_config, so phylink_major_config()
-still runs while PHYLINK_DISABLE_STOPPED is set:
-
-CPU0                              CPU1
-pcs_provider_notify()
-  phylink_update_pcs()
+CPU0 (notify / kworker)           CPU1 (phylink_stop / phylink_destroy)
+phylink_update_pcs(pl, true)
+  phylink_pcs_changed()
     pl->force_major_config =3D true
-    rtnl_unlock()
-                                  phylink_stop()
+  rtnl_unlock()
+phylink_run_resolve(pl)
+                                  phylink_stop(pl)
                                     timer_delete_sync(&pl->link_poll)
-                                    phylink_run_resolve_and_disable(...)
-                                      phylink_resolve()
-                                        phylink_major_config()
-                                          phylink_pcs_poll_start()
-                                            mod_timer(&pl->link_poll, ...)
-                                  phylink_destroy()
+                                    phylink_run_resolve_and_disable(pl,
+                                      PHYLINK_DISABLE_STOPPED)
+                                      flush_work(&pl->resolve)
+phylink_resolve()
+  if (pl->phylink_disable_state)
+    /* force_major_config stays true */
+  if (... || pl->force_major_config)
+    phylink_major_config(...)
+      phylink_pcs_poll_start(pl)
+        mod_timer(&pl->link_poll, ...)
+                                  phylink_destroy(pl)
                                     kfree(pl)
-<softirq>
-  phylink_fixed_poll()            <-- use-after-free
+phylink_fixed_poll()
+  ... dereferences pl             <-- use-after-free
 
-For an MLO_AN_INBAND link with a polling replacement PCS,
-phylink_major_config() re-arms pl->link_poll after phylink_stop() already
-called timer_delete_sync(&pl->link_poll), and phylink_destroy() frees pl
-without deleting the timer again.  Skipping phylink_major_config() when
-pl->phylink_disable_state is non-zero (and clearing pl->force_major_config
-on stop) would prevent this.
+When pl->major_config_failed is set on a running MLO_AN_INBAND instance wit=
+h a
+polling PCS, phylink_pcs_changed() sets pl->force_major_config before
+releasing rtnl_lock().  In phylink_resolve(), the pl->phylink_disable_state
+branch clears pl->link_failed but leaves pl->force_major_config set, and the
+subsequent check runs phylink_major_config() without testing
+!pl->phylink_disable_state, re-arming pl->link_poll after phylink_stop()
+deleted it.  Because phylink_destroy() frees pl without deleting
+pl->link_poll, the next phylink_fixed_poll() callback triggers a
+use-after-free.
 
-[ ... ]
+Clearing pl->force_major_config in the pl->phylink_disable_state branch (or
+gating the phylink_major_config() check on !pl->phylink_disable_state) would
+prevent this.
 
-> +	if (rescan) {
-> +		rtnl_lock();
-> +		mutex_lock(&pl->phydev_mutex);
-> +		phydev =3D pl->phydev;
-> +		if (phydev)
-> +			mutex_lock(&phydev->lock);
-> +	}
-> +	mutex_lock(&pl->state_mutex);
-> +
-> +	/* Detach unavailable PCS and clear retained PCS from the array */
-> +	list_for_each_entry_safe(pcs, tmp, &pl->pcs_list, list) {
-> +		bool keep =3D false;
-> +
-> +		for (i =3D 0; i < num_pcs; i++) {
-> +			if (pcss[i] !=3D pcs)
-> +				continue;
-> +
-> +			pcss[i] =3D NULL;
-> +			keep =3D true;
-> +		}
-> +		if (keep)
-> +			continue;
-> +
-> +		phylink_del_pcs(pl, pcs);
-> +		removed =3D true;
-> +	}
-> +
-> +	/* Wait for readers that obtained phylink through a removed PCS */
-> +	if (removed)
-> +		synchronize_rcu();
-
-[Severity: Medium]
-As reported by Jakub Kicinski on v22 [1], does synchronize_rcu() need to
-run while holding rtnl_lock() in phylink_update_pcs() and
-phylink_remove_provider_pcs()?
-
-fwnode_pcs_del_provider() invokes pcs_provider_notify() serially for every
-subscribed phylink instance under fwnode_pcs_notify_list.rwsem, so a
-shared PCS provider serving N ports stalls unrelated RTNL operations
-system-wide for N full RCU grace periods and blocks concurrent
-phylink_create() and phylink_destroy().  Because phylink_pcs_change() is
-the only RCU reader of pcs->phylink and neither pl nor pcs is freed inside
-the rtnl_lock() section, synchronize_rcu() can run after releasing
-rtnl_lock() or once in fwnode_pcs_del_provider() after the notifier chain
-returns.
-
-> +	/* Attach the remaining PCS to this instance */
-> +	for (i =3D 0; i < num_pcs; i++)
-> +		if (phylink_add_pcs(pl, pcss[i]))
-> +			added =3D true;
-> +
-> +	if (rescan)
-> +		ret =3D (added || removed) && phylink_pcs_changed(pl);
-> +	else
-> +		phylink_parse_supported_interfaces(pl);
-> +
-> +	if (!rescan || ret)
-> +		phylink_update_capabilities(pl, &pl->link_config);
-
-[Severity: Medium]
-When a PCS is removed while a PHY is attached, does
-phylink_update_capabilities() in phylink_update_pcs() and
-phylink_remove_provider_pcs() leave phydev->advertising and
-phydev->host_interfaces stale without renegotiating the PHY?
-
-phylink_phy_update_capabilities() updates only pl->supported,
-pl->link_config.advertising, and pl->advertising.  If a high-speed PCS
-(such as 10GBASE-R or 2500BASE-X) is removed on a multi-rate PHY while
-SGMII remains available, the PHY keeps advertising and staying linked on
-the removed interface mode, so phylink_resolve() fails
-phylink_major_config() with -ENODEV instead of renegotiating to the
-remaining interface.  phylink_ethtool_ksettings_get() also ends up
-reporting phydev->advertising modes that are no longer in pl->supported.
-
-[ ... ]
-
-> +static int pcs_provider_notify(struct notifier_block *self,
-> +			       unsigned long val, void *data)
-> +{
-> +	struct phylink *pl =3D container_of(self, struct phylink, fwnode_pcs_nb=
-);
-> +	struct fwnode_pcs_provider *provider =3D data;
-> +	bool resolve;
-> +	bool skip;
-> +	int ret;
-> +
-> +	if (val !=3D FWNODE_PCS_PROVIDER_DEL)
-> +		return NOTIFY_DONE;
-> +
-> +	mutex_lock(&pl->pcs_list_mutex);
-> +	mutex_lock(&pl->state_mutex);
-> +	skip =3D pl->pcs_state =3D=3D PCS_STATE_DETACHING ||
-> +		 !phylink_has_provider_pcs(pl, provider);
-> +	mutex_unlock(&pl->state_mutex);
+>  	mutex_lock(&pl->pcs_list_mutex);
+>  	mutex_lock(&pl->state_mutex);
+>  	skip =3D pl->pcs_state =3D=3D PCS_STATE_DETACHING ||
+> -		 !phylink_has_provider_pcs(pl, provider);
+> +	       (val =3D=3D FWNODE_PCS_PROVIDER_DEL &&
+> +		!phylink_has_provider_pcs(pl, provider));
+>  	mutex_unlock(&pl->state_mutex);
 
 [Severity: Low]
-Is this read of pl->pcs_state a data race with phylink_start() and
-phylink_stop()?
+Is there a data race on pl->pcs_state between pcs_provider_notify() and
+phylink_start() / phylink_stop()?
 
-pcs_provider_notify() reads pl->pcs_state under pl->pcs_list_mutex and
-pl->state_mutex without rtnl_lock(), while phylink_start() and
-phylink_stop() write pl->pcs_state under rtnl_lock() alone without holding
-either mutex, which will trigger KCSAN when provider removal runs
-concurrently with ndo_open() or ndo_stop().
+pcs_provider_notify() reads pl->pcs_state under pcs_list_mutex and
+state_mutex without holding rtnl_lock(), whereas phylink_start() and
+phylink_stop() write pl->pcs_state under rtnl_lock() without holding
+state_mutex or pcs_list_mutex.  Neither side uses READ_ONCE()/WRITE_ONCE(),
+so concurrent provider registration or removal with interface up/down cause=
+s a
+data race.  Updating pl->pcs_state under state_mutex in phylink_start() and
+phylink_stop() would close it.
 
-[1] https://lore.kernel.org/r/20261121232649.1365412-1-kuba@kernel.org
+[ ... ]
+
+> @@ -4846,11 +4875,27 @@ static int phylink_sfp_module_insert(void *upstre=
+am,
+> =20
+>  	mutex_lock(&pl->state_mutex);
+>  	phylink_sfp_clear_capabilities(pl);
+> -	/* Keep interface selection available while waiting for PHY probing. */
+> -	if (caps->may_have_phy)
+> +	if (caps->may_have_phy) {
+> +		/* Keep the module interfaces available for PHY probing. */
+>  		phy_interface_copy(pl->sfp_interfaces, caps->interfaces);
+> +	} else if (!bitmap_intersects(caps->interfaces,
+> +				      pl->supported_interfaces,
+> +				      PHY_INTERFACE_MODE_MAX)) {
+> +		bool needs_pcs;
+> +
+> +		needs_pcs =3D bitmap_intersects(caps->interfaces,
+> +					      pl->config->pcs_interfaces,
+> +					      PHY_INTERFACE_MODE_MAX);
+> +		/* A late PCS may provide the module's only usable interface. */
+> +		if (needs_pcs)
+> +			defer =3D list_count_nodes(&pl->pcs_list) <
+> +				pl->config->num_possible_pcs;
+> +	}
+>  	mutex_unlock(&pl->state_mutex);
+> =20
+> +	if (defer)
+> +		return -EAGAIN;
+> +
+
+[Severity: Medium]
+Should caps->may_have_phy modules also defer with -EAGAIN when no supported
+SFP interface is available yet and a late PCS is still pending?
+
+Skipping deferral for caps->may_have_phy lets sfp_sm_module() advance
+sfp->sm_mod_state to SFP_MOD_PRESENT before the late PCS attaches.  If the
+netdev comes up while pl->supported_interfaces has no SFP-compatible
+interfaces, both phylink_sfp_connect_phy() and the optical fallback fail and
+move sm_state into SFP_S_FAIL; once the PCS provider later registers,
+sfp_retry_module() ignores the retry because sm_mod_state is no longer
+SFP_MOD_WAITDEV, leaving copper and PHY-bearing SFP modules permanently stu=
+ck
+in SFP_S_FAIL.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208134922.2366=
-84-1-ansuelsmth@gmail.com?part=3D8
+84-1-ansuelsmth@gmail.com?part=3D9
