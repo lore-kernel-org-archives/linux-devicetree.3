@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824449;
-	b=LoVlq3DHXOK0aHA4Zo9qLpTM3c9HV/HxzQxf/vqaIJzAlxYRgJVJAF0YboT6AQxAxL/1
-	 6yf5rgRwhPO6W1L0dPwFgu+BVi4vWj6P/S4kzWrSapd3l1SR3sFvIRPFxzYx+tEAOixHG
-	 34F0YhNbLUURUkRGF5ngecjw7lPsCYMbpz1Xid8BmsrN6aUMKwDcX5i/vZkqIvHCfLmmm
-	 DaeTYLqDdc7J077WxJ0eMrQcabhWbjkHDZ+/I77EmpgpKhRnRmHiykHe+eOznnR73HGMP
-	 Fk4K8jimsBV5v+t2kTQ6OBF2zQqLQKexdy1qa+BJvaJUEPdrz8CDU5SwQTCHZxzErlg==
+	t=1796824499;
+	b=uZ2hijMp4UhzqbYTupC835smTNMVFkHCF/qaE85++e0PKAlZ/GwXEVrQIEg14lKk5vfM
+	 r3PF9wa3uljFPEKDz0WhsMgqk3jIU05YJd1d0SCm5uG4I59PEfqJub3+kHhJ1xu3dgj/o
+	 kYzTvHfIpYcfQwFkMT29V8uocFplK/P2ZLqycfDRMSwPTzkg/kznilOXno77p5hl09xRL
+	 ULArPbfXGWhMnksHBgjKo0a95+Q2cUppi0ImQdhHkLeXDC13u6Ou235g3vPi9YDWraOhX
+	 upYAVHAjg3HhMpM4O3lcfg7CjbPi4zNmvUfsUzaLjO0s9QC7/lRT/+MhcCzz8XbGrpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824499;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=uCzFj5URgLVnz2lTFd1PWg5UMSElRXzp0GxffLHNbPc=;
-	b=1golLliTmxpUGyhjOn6DqDEyK1oCj95MOn6i3BPYhN9zQhVPEUNEOygrvFjeUutu0l4y
-	 RrmdaYgnXa0DFGaBK2zcvwkYVGDM4/GoymCXv8MOxh/BEGdaXOLE2NhYOdDJk0pbY7rQb
-	 w03w1U+BneyLjAMor0ujqBHlrTHLI0RXAlWP+SVFb8RrRaNVucio3tugdYAQnq9O9DSOw
-	 4cLsMxMW61eQ+L2pn6MVUnfWW0qhFIfSSjMl2sgtqR1OiiLMZS2HwmH1TsfWpvynJ8d2A
-	 oPg9J3OuV9UrPezaPURG5LeqJZI0Zip125CSXYLdm/bA+1+CcDb26970bkwLESFT+8A==
+	bh=Zc2Yng0nHxsMZThhrhDkuB5m6mf7Az2I6aqZduYd4KM=;
+	b=J655IfbgMmwlw5TlGwGxvYkzSucNou/Mj4KkEQ6oycgWUcjfGOmfCzWT//qjMmZvt6s7
+	 7ziPw8Nm5F+VmlQSIUUUsnCFjCGsoQUXPN5SMcFrXcJBKm/JQfW8dLW1Fr5dnUZWL5Bd/
+	 XMpJDTRCm3t1LkYC4KfH9F0Rf3AVJOQYrgAgbHUEiSG9gnJn32b5oYCsFMc7+rj+D5I/D
+	 2qPdOPtMf3ZLDeJLPPG0d8XD5IGe3tbk1pAKF0CymKIi3UM8XpE4jYshYMmH/QikNQBOc
+	 7RRxnMT9P2KFtgC69IL8p4eg9TKaov7o6Qeh7EY519nT4ldZ/n392AHx+mKzyohrIyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW8306i0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jF8uiOmF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59C8E606A31D;
-	Wed,  9 Dec 2026 13:54:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3EA606A31D;
+	Wed,  9 Dec 2026 13:54:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW8306i0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B351F00A10;
-	Wed,  9 Dec 2026 13:54:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jF8uiOmF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 015431F00936;
+	Wed,  9 Dec 2026 13:54:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796824449;
-	bh=uCzFj5URgLVnz2lTFd1PWg5UMSElRXzp0GxffLHNbPc=;
+	s=k20260515; t=1796824499;
+	bh=Zc2Yng0nHxsMZThhrhDkuB5m6mf7Az2I6aqZduYd4KM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=IW8306i070sxQ1hP+fbDftEqLXuZbG/7keyRbGKNEuprOhrRsad4Ustbdp3MmlTOp
-	 08P3lldB1XWr8FF+8sQiWMzHofrtBt0rPJ6Zufa+1WbbYk7p/YA65DhzRGRGxd0DkP
-	 sifbADPhDkZP0deUUdcV8ceVS0Dqj0mBxY8K7l0M5Tevm87LTtV3S9dAfySoLY8ML3
-	 oj2KL/T/mTd4xEWnB0EWayh5Y6XJR2rjEhv0T1gQPxt8SomdnDXa5Fzd5Dkr/YkfoC
-	 wot2tLbsQtbiz0PnjPl35o++sCR6VPSQCLCzLxDReRNraoJq5T2cwhs4ndT92T3kNL
-	 8PQTZqVuxbIpw==
-Message-ID: <30e849fc-ddc2-42b6-9566-59d31cf2ce30@kernel.org>
-Date: Wed, 9 Dec 2026 14:54:00 +0100
+	b=jF8uiOmFnW5ftWTgcod7h+yUYdw0R/pq2TJWnP7CcoCb87W34uRKe1UrcOTRxRZHd
+	 TlWngxV6vCJ93PYiaX4e/BT8SBFGqPZc+D/tYhxW/jBSS2tCXXBBT/DsVrJdvtxTqm
+	 ucsBDv938IImNT+Efec4G03/o78bBJ7doNpZgNi/yxPM6Ih3d63OXq8B9CRwyNWv1K
+	 F5Auz2RIJHVtP/mjDiEWGsCXDB7urbf3WQVruzu3KzXgSOrnENm9G1VHuihmFY048e
+	 LOif25ZEcQQuSlKP/r+wlqJvQ559yia9+jp7a5NxXYy5k/dwvD1OPL5/pvBfNFdwo2
+	 m44+wgxCqrbzA==
+Message-ID: <a82e322f-9bdf-416d-ae33-c3a3f770b499@kernel.org>
+Date: Wed, 9 Dec 2026 14:54:54 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,26 +52,19 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] dt-bindings: PCI: qcom,pcie-sa8255p: Document Nord
- firmware-managed PCIe
-To: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, linux-pci@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- Rama Krishna <rama.krishna@oss.qualcomm.com>,
- Nitesh Gupta <nitesh.gupta@oss.qualcomm.com>,
- Ayiluri Naga Rashmi <ayiluri.rashmi@oss.qualcomm.com>,
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
- Shazad Hussain <shazad.hussain@oss.qualcomm.com>
-References: <20261208-nord-pcie-fw-dt-v3-0-b77d42b85550@oss.qualcomm.com>
- <20261208-nord-pcie-fw-dt-v3-1-b77d42b85550@oss.qualcomm.com>
- <20261209-didactic-eager-coot-ae6f5f@quoll>
- <CAMyL0qMRJX1-QOakf_4rO_=jo90hwZd0gOkgKuQLtEoPwacOvg@mail.gmail.com>
+Subject: Re: [PATCH v4 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
+ adapter register region
+To: Minda Chen <minda.chen@starfivetech.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Rob Herring <robh+dt@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor@kernel.org>,
+ "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>
+References: <20261208060048.53286-1-minda.chen@starfivetech.com>
+ <20261208060048.53286-2-minda.chen@starfivetech.com>
+ <20261209-sceptical-nano-mink-25ade0@quoll>
+ <ZQ0PR01MB111159BDEF2BFB3A563A8A27E6552@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -117,41 +110,60 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <CAMyL0qMRJX1-QOakf_4rO_=jo90hwZd0gOkgKuQLtEoPwacOvg@mail.gmail.com>
+In-Reply-To: <ZQ0PR01MB111159BDEF2BFB3A563A8A27E6552@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 09/12/2026 12:09, Mrinmay Sarkar wrote:
-> On Wed, Dec 9, 2026 at 1:58 PM Krzysztof Kozlowski <krzk@kernel.org> wrote:
->>> diff --git a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
->>> index 1f2d098b8638..349099e300da 100644
->>> --- a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
->>> +++ b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
->>> @@ -16,7 +16,12 @@ description:
+On 09/12/2026 11:57, Minda Chen wrote:
+> 
+> 
+>>> diff --git
+>>> a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+>>> b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+>>> index fbabe99e9d5c..d9c492271271 100644
+>>> --- a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+>>> +++ b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+>>> @@ -10,17 +10,40 @@ maintainers:
+>>>    - Minda Chen <minda.chen@starfivetech.com>
 >>>
->>>  properties:
->>>    compatible:
->>> -    const: qcom,pcie-sa8255p
->>> +    oneOf:
->>> +      - const: qcom,pcie-sa8255p
->>> +      - items:
->>> +          - enum:
->>> +              - qcom,nord-pcie-fw
->>> +          - const: qcom,pcie-sa8255p
+>>>  description:
+>>> -  The USB DRD controller on JHB100 BMC SoC.
+>>> +  The USB DRD controllers and the USB device-only controllers on the
+>>> +  JHB100 BMC SoC. The device-only controllers are not connected to a
+>>> + USB  PHY. Each one is connected through a PHY adapter to an xHCI
+>>> + port that  is exported to the server host.
+>>>
+>>>  allOf:
+>>>    - $ref: snps,dwc3-common.yaml#
+>>> +  - if:
+>>> +      required:
+>>> +        - reg-names
+>>> +      properties:
+>>> +        reg-names:
+>>> +          contains:
+>>> +            const: adapter
+>>> +    then:
+>>> +      properties:
+>>> +        dr_mode:
+>>> +          const: peripheral
 >>
->> So how is PCIe called on Nord withut firmware managed?
+>> Entire allOf should be placed at the bottom, before unevaluated/additionalProps.
+>>
+>> OTOH, why does this device have different IO space depending what is plugged
+>> on the board?
 >>
 >> Best regards,
 >> Krzysztof
-> 
-> Thanks Krzysztof for the review.
-> 
-> Nord has separate non firmware-managed and firmware-managed PCIe
-> implementations. The non firmware-managed controller is identified
-> by qcom,nord-pcie, whereas the firmware-managed controller is
-> identified by qcom,nord-pcie-fw.
+>>
+> This device treated as and virtual USB device and plugged to server(x86 chip) over with PCIe interface,
 
-Hm, are you sure you did not invent a new naming now?
+No I am confused. This means you described x86 DT.
+
+
+> different with origin USB with physical port. 
+> The adapter io region is Starfive self developed digital module.
+> 
+
 
 Best regards,
 Krzysztof
