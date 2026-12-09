@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796781484;
-	b=E9TZfGBWtQidjoU9zRDy1X1wF/CPre4SDg4MIY4BgR9si+YMK2NvCTL0S0dszgSiqmCo
-	 kaMb9UK+2OzqCQu7EM7bwgOd986TEGfFVZglJxsxSYHzdd05nVEi2UkL2+RM9k87eMQnX
-	 ptUZNEVMXFqd48CYh55GXkfxad6+1EjHkuRA8ObxGtZqxY39MtDh8OTVZJ/wNWHHAYhzy
-	 cbK1qkVuOz/ljQErDpxPCpbWBN/A/ZP5Y9wBrwrrNZozVaf/MB//yC1m1wCkZBi4nR1W7
-	 0uwcDy4ULajYOESTbaZ3GkVcgg1BK+xHc9yFa9JvpoWXybEQcUqCvevbtZxPMYuSHYQ==
+	t=1796781485;
+	b=jCTNpqfolIJFrvHtrUovOVpVSonWuc2/LB9P8TsHwwfABujiHvVIobletU44CJ6SOsZZ
+	 7aO6wDsgpEdH2/UFbFDsoMzHfNF7vTHbCXZ3rakpp+rFnT2DvPJEEv20YGP6X1aH8dqEy
+	 M6YRhB+021zPGi5yzy+YonYpSMjKEIAAuhGqQW/o58v5kVN7jPH3ZGrSVZKROfjLi7dAj
+	 IC2O4XPVMP5vsyH/UXUmIRTUzmP1UnV7OT0hNhnnTUpvnJzVu99ja36IJAr0ELo3VpG8N
+	 OF0kHQjmOzmzsTIC7IDfHxZ5J8tHBKC272ar5JMkyOTIDh8i5GSCmYONVUiZcci748w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796781484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796781485;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GQm2v3Xtd+cNereDWbTylIOFtXDQyUrroy6hjWcNaY0=;
-	b=Z0MTLw5sncigRoc/f1FgIhXVOflKdd3c19oDcbeaPLcmWPQEDkBdwLx1OqwSHPpqozXw
-	 SAii/LD8Z5j+x+7dzBfwppY2SQZ41rUOPe9bL04F0im/p1b9hqcufKG698bwMFWS2vfjO
-	 eeCfQo/hxwA4Yf7TTbLBNAFnCQgmNI024GXuiwT3kFqI4C8GjSee7uWPdg4N/1lFsn5l8
-	 NBtrfZKLiBbSDsDfxh/Ai4Kde6UJSnWzqSohhgD7MjTepB64+DxKR/rLz3CGnb4jSPiwg
-	 YAIbESvOHn2ISI67a4aJ+YuGIL76xwBHtg1p/p9g8gUq1vnGNthSLE1l1uesnGBudQQ==
+	bh=pxOt4FA5EAZtW0+6/Kiul9mdeilLVI7jeBvvMz773dA=;
+	b=0wO9qg+6EHZoaswTmC0RPWPw1U0WvjfC8l3yGGEHDlhGYxoQfD8HfhxIi7dFOcQfEUL7
+	 uHsB37rabTtnJ4w85wiPRDVu6bwkvmUI/g2VJwfkQmuMdPy6C16wJDCl1A3XbpGj7gCf6
+	 wfx638kocPRIPiQ3HN2DPNJZspTwq18k+iCLAOJgvnA6M87lsUR8uzMSxqGU4erdX1YE8
+	 GzbAcOqeYllbA5kZwyg384/G4TKD8ToZ1DxI9KEwqqxrvz+0r5SnMDs9sFOFeiorK0Btl
+	 Qp4eA898bzaidWVSdenHx5EQ6fRfS68lEmtAcIY+K+pxlNPn1NgbzbPmSb/0lJt9U8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzprgRLW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1JzxaJC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B49606A320
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 01:58:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AECD9606A336
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 01:58:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzprgRLW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EC531F00936;
-	Wed,  9 Dec 2026 01:58:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1JzxaJC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 228171F0092B;
+	Wed,  9 Dec 2026 01:58:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796781484;
-	bh=GQm2v3Xtd+cNereDWbTylIOFtXDQyUrroy6hjWcNaY0=;
+	s=k20260515; t=1796781485;
+	bh=pxOt4FA5EAZtW0+6/Kiul9mdeilLVI7jeBvvMz773dA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dzprgRLWt3blmvkD7VWSpomrrlDd2CTZQ6YfFqmGz26T31bYcpoU2hFNK4FC2wwSR
-	 HDg8LFaKcw8gWjv0pywZkKWdTux/3vHaeXmJ4DVbq3OwMnXPmuB7dYaloMYCpMtZRN
-	 CJ1ZyLKrExvIC6dRfd7xLpxRfKFPpoMOM7v/HqfET5RvKxVWdLIaYCe4NjlyqdKewB
-	 Ns5EySUq7Ybj+nDx/PDGQi2tCoD8rzHMXmbXgyElz1Bh7U8yTxwT3wHLUy4sj55fUx
-	 Ag26dFgRJpwZxmghz35OWaZC04q6DGRgxlGJnH0xnjWKB7GGzbVp9m09vkEnL1mhf4
-	 CbFMTW6KEN03g==
-Message-ID: <sashiko-outbox-257823@kernel.org>
+	b=S1JzxaJC0s0GoyDB19aw7MN2W0LrMXa2qZrKk+7uxWeqz9PmDaIyyljy6V1cYwPr2
+	 Qm3HYuVpVxcYcqxTTQV5ULVOig9HIW3UL43j63llwaoEfmC7KXkwLLjsWFh+YHSybO
+	 ciHaokt0I18v5qXolAL+XlsXbznQ+M9aHwXnSQKGbZTGzWHcMt9XaKA3ERxnKQ3vDZ
+	 cFvoGUWyZwf9U581+egl048esFHRz77Tcw9z3L7OM81hOte9ucis9Jr997eTn6Nwzl
+	 RLrH+ThxNNQpUFn933+gRw/8GaSVMu4qld3N8fEa8/0LxkPYZevm+hWAyoWaUaG+vC
+	 7PM9eQyPDs4RQ==
+Message-ID: <sashiko-outbox-257824@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND net-next v7 3/7] net: ftgmac100: Add AST2700
- compatible support
+Subject: Re: [PATCH RESEND net-next v7 4/7] net: ftgmac100: Enable AST2700
+ RMII support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jacky Chou" <jacky_chou@aspeedtech.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261208-support_ast2700-v7-3-02c08cf464e5@aspeedtech.com>
+In-Reply-To: <20261208-support_ast2700-v7-4-02c08cf464e5@aspeedtech.com>
 References: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
- <20261208-support_ast2700-v7-3-02c08cf464e5@aspeedtech.com>
+ <20261208-support_ast2700-v7-4-02c08cf464e5@aspeedtech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,60 +61,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 01:58:03 +0000
+Date: Wed, 09 Dec 2026 01:58:04 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] net: ftgmac100: missing MAC reset deassertion for AST2700 in
-  ftgmac100_probe()
+- [Medium] net: ftgmac100: unchecked phydev dereference in
+  ftgmac100_start_hw()
 --
 
-commit 4bb4f18fde0b8265658f3a58b4de90028c47499c
+commit a544714702e87f520d1893ff93382a429724677d
 Author: Jacky Chou <jacky_chou@aspeedtech.com>
 
-net: ftgmac100: Add AST2700 compatible support
+net: ftgmac100: Enable AST2700 RMII support
 
-This commit adds FTGMAC100_AST2700 match data and the "aspeed,ast2700-mac"
-OF compatible entry so AST2700 MAC nodes can bind to the ftgmac100 driver.
+This commit adds a match-data quirk flag for AST2700 to set the RMII enable
+bit in MACCR when starting the hardware in RMII mode.
 
 > diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ether=
 net/faraday/ftgmac100.c
-> index 6d2fe5c2f3903..67b1fa464a421 100644
+> index 67b1fa464a421..9b7becb017262 100644
 > --- a/drivers/net/ethernet/faraday/ftgmac100.c
 > +++ b/drivers/net/ethernet/faraday/ftgmac100.c
 
 [ ... ]
 
-> @@ -2017,7 +2018,8 @@ static int ftgmac100_probe(struct platform_device *=
-pdev)
+> @@ -355,6 +359,12 @@ static void ftgmac100_init_hw(struct ftgmac100 *priv)
+>  static void ftgmac100_start_hw(struct ftgmac100 *priv)
+>  {
+>  	u32 maccr =3D ioread32(priv->base + FTGMAC100_OFFSET_MACCR);
+> +	/*
+> +	 * Only reached once the device is open, so a phy_device is already
+> +	 * attached: a discrete PHY via "phy-handle", a "fixed-link" node, or
+> +	 * NC-SI's internal fixed 100M PHY.
+> +	 */
+> +	struct phy_device *phydev =3D priv->netdev->phydev;
 > =20
->  	if (priv->mac_id =3D=3D FTGMAC100_AST2400 ||
->  	    priv->mac_id =3D=3D FTGMAC100_AST2500 ||
-> -	    priv->mac_id =3D=3D FTGMAC100_AST2600) {
-> +	    priv->mac_id =3D=3D FTGMAC100_AST2600 ||
-> +	    priv->mac_id =3D=3D FTGMAC100_AST2700) {
->  		priv->rxdes0_edorr_mask =3D BIT(30);
->  		priv->txdes0_edotr_mask =3D BIT(30);
->  		priv->is_aspeed =3D true;
+>  	/* Keep the original GMAC and FAST bits */
+>  	maccr &=3D (FTGMAC100_MACCR_FAST_MODE | FTGMAC100_MACCR_GIGA_MODE);
+> @@ -383,6 +393,11 @@ static void ftgmac100_start_hw(struct ftgmac100 *pri=
+v)
+>  	if (priv->netdev->features & NETIF_F_HW_VLAN_CTAG_RX)
+>  		maccr |=3D FTGMAC100_MACCR_RM_VLAN;
+> =20
+> +	if ((priv->quirks & FTGMAC100_QUIRK_RMII_ENABLE) &&
+> +	    phydev->interface =3D=3D PHY_INTERFACE_MODE_RMII) {
+> +		maccr |=3D FTGMAC100_MACCR_RMII_ENABLE;
+> +	}
+> +
+>  	/* Hit the HW */
+>  	iowrite32(maccr, priv->base + FTGMAC100_OFFSET_MACCR);
+>  }
 
-[Severity: High]
-Does ftgmac100_probe() leave the AST2700 MAC held in reset?
+[Severity: Medium]
+As reported by Andrew Lunn on v2 [1], can phydev be NULL here and cause a
+NULL pointer dereference when checking phydev->interface?
 
-On earlier Aspeed SoCs, enabling the MAC clock in ftgmac100_setup_clk()
-implicitly deasserts the SCU MAC reset.  On AST2700, ast2700_clk_enable()
-only ungates the clock, and the MAC resets (SCU1_RESET_MAC0/1/2) are
-managed separately by drivers/reset/reset-aspeed.c.
+In ftgmac100_probe_dt(), a devicetree node with an "mdio" child and no
+"use-ncsi", "fixed-link", or "phy-handle" skips ftgmac100_mii_probe() and
+still registers the netdev with netdev->phydev left NULL.  Guarding the
+check with phydev and updating the comment and commit message avoids this.
 
-ftgmac100_probe() acquires priv->rst without ever deasserting it, and
-ftgmac100_initial_mac() reads MAC MMIO registers before priv->rst is
-obtained or clocks are enabled.  The only reset_control_deassert(priv->rst)
-is in ftgmac100_reset_and_config_mac() and only runs in RMII mode.
-
-If firmware has not already released the MAC reset, AST2700 RGMII
-interfaces stay in reset across probe and ftgmac100_open(), causing MMIO
-accesses and ftgmac100_reset_mac() to fail with -EIO.  Acquiring and
-deasserting priv->rst before ftgmac100_initial_mac() would avoid this.
+[1] https://lore.kernel.org/r/268b6bc5-40a5-47b4-99a2-68d9f56b359a@lunn.ch
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-support_as=
-t2700-v7-0-02c08cf464e5@aspeedtech.com?part=3D3
+t2700-v7-0-02c08cf464e5@aspeedtech.com?part=3D4
