@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796789362;
-	b=Jw0hF702cNO8/00gPs7unBLHjcwAV+1m1tCMZ2YFKSqCIIxHHdg9+FoIbHp+RfBQYEfb
-	 Sr531kMR7hNCHNqP/9FaMf5iAMD7Q0vkhcfhtcB9u7MZEP+E1uWZQQ5o4yhpA6SSNNwWz
-	 GmllfPpYEtyUZ+KLdbswrMQgWSrre1/dFU/kmpDGh09oHFkDwVnAQf9sMl/HNUu2hfFeN
-	 b7I5+ffEjqbOrxQ1qhB81EZGsxJ2npzAp0OLmLWI0xsT8kxFh///mPprv8oP9X86efSf3
-	 uyv/ICtT3SGx+m1S6xdxds9a81Qk0pDQmxe5WaK+H1t0/EGqqAtr3BCQSQiTRzwNg6Q==
+	t=1796789369;
+	b=nnQu4val1W70ZVtuCeCdh/1f+A/yJ0KMPQeVisEp/kbqwswxQqrXxXePqDrakqM93NWR
+	 oI4+lnCPZ/11Cx5wtS8suz1oiMHWe14y4ok5PVcYV/v5Z14azL35i9MEwXTZPYoRTpyfm
+	 Gvg+EVLqzyJRAZbyNNOzFQa3kC77jxOWpM+ib9NefeE6W+0GUX47YSM0n6jDYBLozBbZ9
+	 sU5mGiAN0GWsuub8Ee3QEGPX++Ew8cl+E1bq//QihVOP7vr8YG/O9L7mtUQ4gNqAUeltW
+	 H/wTCVZrWV62UXHDyuie4rt3vyGUBvq7dbECe+OJfnoV7SDSyaKq6sRrD7edFlUP/rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789362;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796789369;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=M9msxWmTUWFYEMc2H0g4g7+JnSxCfKn37x1gk1NtVEk=;
-	b=RGqqht00DzYEZSJqb2Ja4BKzbmsmOOV5I2/sSr2Mzvz0yu3vIgFeSAOTPXoQBCnl+S9u
-	 GyfPHXf6DRbYMLrZJ38cOuCOV94fwaJlcUmC2mjdmobmyIJS3ROMyz5z2LkSsASHOLfWL
-	 kpqs+7LYXpzL9dj0TQiAqWCCDi77aEmIuPdlsUQEkk2ZXgAQ+eHontftRnqwoOMp8czPl
-	 nQ3JHctmIfQ19MXpuSGvRgH+TIXiH0Mg7UT0f1C2/sCIkHn/AqmD5vbu4hFMlq7+MTVig
-	 tRwG2s+3ug9XqsvO3U49fO7MKm4rz3sh8eThzAldJCxkFbADqbV/iP90jZ7VwEbKIcw==
+	bh=820J+8LGpXxSAk7gxouZZOSa36dkZZdF/JEs1dGSFaA=;
+	b=0G1EWgxxPaGlJuUOa5lbYAob+bObjFnWYOi8kHVy/wgwvH8hag0oSMoOyg9yfBCm5ko2
+	 IuoFezQHTi4ysR/PAlDvPmtJKFB+eQBSaD891hqD8b2rw0WrH9J70g7A/nwt4X0jQpRpK
+	 TjSoj5ZC4Bt5bh2e6av8VLnZCorEr19NKSbiS0WLiLzA4tXIdduxhnQB4ix+7jMm52gbr
+	 ytveD1ZZ+Zn5a86MbDnKY549OcvWJnMPVSVBhZbZg1jzXhj7vTQTabajjs7M2eMKMKiIb
+	 wcNwrLPCRAyCBt8kaTxZnpazh9iEut+RDooXcWlNDI8CG3mYcfkOk/JLXOGGEX9w86g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Tz7JUpAS;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=QD41FlLQ;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C61A9606A336;
-	Wed,  9 Dec 2026 04:09:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C61A9606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B24CD606A68F;
+	Wed,  9 Dec 2026 04:09:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B24CD606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Tz7JUpAS
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=QD41FlLQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796789360;
-	bh=HMBMbPHmtGzMIDuzNzddXiBP2te4/CD9bBdMhIJKupc=;
+	s=mail; t=1796789367;
+	bh=iPgKsdokF+fk1or6JgsC07pu8Jq1kWq3Oc5m9TspGcI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Tz7JUpASU0G8kchVjSwB9bkfwbcBw4iJwbLTD0li9LMhDzh+DMbHTQ9U24flVjPQL
-	 5HeQ/OP/mOVerLit+NxFsXnyT+i90HWZJs0Qx6r1/h/QHPNFvFsh6ux53u3ArE6Y57
-	 EcEhA+PsgLqbrBKVSBFm52QV4qsdE7buLFk+zUBCLzni6YUp1XZtwJPJGZYCAYRGL2
-	 WEykOleNugjusXgmvsCVtYqVFhZ1gPlRYltw9x8olv0z9lmliM8A9zzk0WS6NQ2TGH
-	 Bm3rdWMZjfBlfwhUhp2QQzz9bJUyBk1NXpKRSIOgZD+3b/VzbB1LJOeTM/lfIR7NOt
-	 k4iU7oycehWHA==
+	b=QD41FlLQqh8CVDopLGeg9QmUW5j6nkiXGD243ycfgZv1ddBk2LDUKEHaSiB4/+Uc+
+	 7Y4+w0+1HaCYSwnorDIHDDCnjYLuLkt5GIBVugx3GIC2+7JvwXwBbzTbQHCyLBo+Qt
+	 dN7j9ZmpHc6JTFVv37dA0bLaROIvDDOoYFoKFubGvRDLX8Td8xmD92U9+8v+yGaqhG
+	 z8yvhGzKPzQ1IaMmia9tbhkQMcCr7Mz2oOaLxeUDv4+kPD2+jho1PI3a65bByZLzFW
+	 FTkM/Cy1f2HYvlM+ZV9y38EOMerDuvVwHndYaJBKeS9MUSDtumFF48oNmUSuxXJj6d
+	 oNPHq10VMs2Yw==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3468C17E3B28;
-	Wed, 09 Dec 2026 05:09:20 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 2AAFF17E0C9E;
+	Wed, 09 Dec 2026 05:09:27 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 09 Dec 2026 06:09:05 +0200
-Subject: [PATCH net-next 04/23] net: phy: as21xxx: Do not write the IPC
- reply to a NULL buffer
+Date: Wed, 09 Dec 2026 06:09:14 +0200
+Subject: [PATCH net-next 13/23] net: phy: as21xxx: Describe the driver
+ entries in driver_data
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-as21xxx-gen2-v1-4-f38c790f65bb@collabora.com>
+Message-Id: <20261209-as21xxx-gen2-v1-13-f38c790f65bb@collabora.com>
 References: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
 In-Reply-To: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
 To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
@@ -80,66 +80,227 @@ Cc: kernel@collabora.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-aeon_ipc_send_msg() intends to skip reading the IPC reply when the
-caller passes no buffer for it, but the check tests the input buffer
-(data) rather than the output buffer (ret_data).  A caller supplying a
-payload but a NULL ret_data would have the reply written through a NULL
-pointer.  Conversely, a caller without a payload but with a valid
-ret_data would get 0 back with the buffer left untouched.
+The AS21xxx exposes a generic PHY ID as long as no firmware is loaded,
+and only switches to its model specific ID once the firmware has booted.
+as21xxx_match_phy_device() therefore compares the ID it reads against
+that generic ID, which is hardcoded to PHY_ID_AS21XXX.  The upcoming
+AS22xxx generation uses a different generic ID and keeps exposing it
+after the firmware has booted, so the hardcoded comparison does not
+scale.
 
-Check ret_data before copying the reply.  While at it, update the
-comment block above the function to base the return value on ret_data
-instead of data.
+Introduce struct aeon_phy_data, attach it to every driver entry through
+driver_data, and use it to tell the entry that loads the firmware from
+the ones that claim a model.  The generic ID is now simply the ID of the
+entry describing it, so matching compares against phydrv->phy_id alone.
 
-As a side effect of moving the check, the IPC error status is now
-evaluated even when the caller expects no reply data.  Previously a
-command sent without a payload would report success regardless of the
-status returned by the firmware.  All in-tree callers have been checked
-and none rely on the old behavior.
-
-The existing callers that pass a payload without ret_data only issue
-commands for which the firmware returns no reply data, so the NULL
-pointer is never written through in practice.  As this only hardens the
-function against future misuse, backporting is not needed
+The 10/100/1000BASE-T link modes advertised by the firmware differ
+between generations as well, and cannot be reliably read from the
+hardware.  Hence describe them in struct aeon_phy_data too, and set them
+unconditionally instead of relying on the abilities reported by the PMA.
+For AS21xxx this keeps 100baseT/Full and 1000baseT/Full, as before.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/net/phy/as21xxx.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/net/phy/as21xxx.c | 114 +++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 82 insertions(+), 32 deletions(-)
 
 diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
-index 0a64a9d6e1fa..7b5f7712e186 100644
+index e4e439bdc4ac..a3007fe36cad 100644
 --- a/drivers/net/phy/as21xxx.c
 +++ b/drivers/net/phy/as21xxx.c
-@@ -490,8 +490,8 @@ static int aeon_ipc_send_cmd(struct phy_device *phydev,
+@@ -129,7 +129,6 @@
+ 
+ #define AS21XXX_MDIO_AN_C22		0xffe0
+ 
+-#define PHY_ID_AS21XXX			0x75009410
+ #define PHY_VENDOR_AEONSEMI		0x75009400
+ 
+ #define AEON_MAX_LEDS			5
+@@ -184,6 +183,27 @@ struct aeon_priv {
+ 	u16 led_cfg[AEON_MAX_LEDS];
+ };
+ 
++/**
++ * struct aeon_phy_data - Generation specific PHY description
++ *
++ * @is_generic_phy_id: Set on the driver entry matching the generic PHY ID the
++ *	device exposes before its firmware is loaded. Such an entry loads the
++ *	firmware and never claims the PHY, the model specific entry does.
++ * @override_modes: 10/100/1000BASE-T link modes advertised by the firmware,
++ *	which cannot be reliably read from the hardware.
++ * @num_override_modes: Number of entries in @override_modes.
++ */
++struct aeon_phy_data {
++	bool is_generic_phy_id;
++	const int *override_modes;
++	int num_override_modes;
++};
++
++static const struct aeon_phy_data *aeon_get_data(struct phy_device *phydev)
++{
++	return phydev->drv->driver_data;
++}
++
+ static const struct aeon_led_pattern_info aeon_led_supported_pattern[] = {
+ 	{
+ 		.pattern = BIT(TRIGGER_NETDEV_LINK_10),
+@@ -673,6 +693,7 @@ static int as21xxx_probe(struct phy_device *phydev)
+ 
+ static int aeon_get_features(struct phy_device *phydev)
+ {
++	const struct aeon_phy_data *data = aeon_get_data(phydev);
+ 	int ret;
+ 
+ 	linkmode_set_bit(ETHTOOL_LINK_MODE_TP_BIT, phydev->supported);
+@@ -681,13 +702,26 @@ static int aeon_get_features(struct phy_device *phydev)
+ 	if (ret)
+ 		return ret;
+ 
+-	/* The PHY supports neither 10BASE-T nor half duplex */
++	/* Replace the 10/100/1000BASE-T modes read from the PMA with the
++	 * ones the firmware actually advertises.
++	 */
+ 	linkmode_clear_bit(ETHTOOL_LINK_MODE_10baseT_Half_BIT,
+ 			   phydev->supported);
+ 	linkmode_clear_bit(ETHTOOL_LINK_MODE_10baseT_Full_BIT,
+ 			   phydev->supported);
+ 	linkmode_clear_bit(ETHTOOL_LINK_MODE_100baseT_Half_BIT,
+ 			   phydev->supported);
++	linkmode_clear_bit(ETHTOOL_LINK_MODE_100baseT_Full_BIT,
++			   phydev->supported);
++	linkmode_clear_bit(ETHTOOL_LINK_MODE_1000baseT_Half_BIT,
++			   phydev->supported);
++	linkmode_clear_bit(ETHTOOL_LINK_MODE_1000baseT_Full_BIT,
++			   phydev->supported);
++
++	if (data->num_override_modes)
++		linkmode_set_bit_array(data->override_modes,
++				       data->num_override_modes,
++				       phydev->supported);
+ 
  	return 0;
  }
+@@ -1182,15 +1216,19 @@ static int aeon_led_polarity_set(struct phy_device *phydev, int index,
+ 			      mask, val);
+ }
  
--/* If data is NULL, return 0 or negative error.
-- * If data not NULL, return number of Bytes received from IPC or
-+/* If ret_data is NULL, return 0 or negative error.
-+ * If ret_data not NULL, return number of Bytes received from IPC or
-  * a negative error.
-  */
- static int aeon_ipc_send_msg(struct phy_device *phydev,
-@@ -526,14 +526,14 @@ static int aeon_ipc_send_msg(struct phy_device *phydev,
- 		goto out;
- 	}
+-static int as21xxx_match_phy_device(struct phy_device *phydev,
+-				    const struct phy_driver *phydrv)
++static int aeon_match_phy_device(struct phy_device *phydev,
++				 const struct phy_driver *phydrv)
+ {
++	/* phydev->drv is not set yet, the generation description has to be
++	 * taken from the driver that is currently being matched.
++	 */
++	const struct aeon_phy_data *data = phydrv->driver_data;
+ 	struct aeon_priv *priv;
+ 	u16 ret_sts;
+ 	u32 phy_id;
+ 	int ret;
  
--	if (!data)
--		goto out;
--
- 	if ((ret_sts & AEON_IPC_STS_STATUS) == AEON_IPC_STS_STATUS_ERROR) {
- 		ret = -EINVAL;
- 		goto out;
- 	}
+-	/* Skip PHY that are not AS21xxx */
++	/* Skip PHY that are not Aeonsemi */
+ 	if (!phy_id_compare_vendor(phydev->c45_ids.device_ids[MDIO_MMD_PCS],
+ 				   PHY_VENDOR_AEONSEMI))
+ 		return genphy_match_phy_device(phydev, phydrv);
+@@ -1206,11 +1244,12 @@ static int as21xxx_match_phy_device(struct phy_device *phydev,
+ 		return ret;
+ 	phy_id |= ret;
  
-+	if (!ret_data)
-+		goto out;
+-	/* With PHY ID not the generic AS21xxx one assume
+-	 * the firmware just loaded
+-	 */
+-	if (phy_id != PHY_ID_AS21XXX)
+-		return phy_id == phydrv->phy_id;
++	if (phy_id != phydrv->phy_id)
++		return 0;
 +
- 	/* Prevent IPC from stack smashing the kernel.
- 	 * We can't trust IPC to return a good value and we always
- 	 * preallocate space for 16 Bytes.
++	/* Not the generic entry, so the firmware is already running */
++	if (!data->is_generic_phy_id)
++		return 1;
+ 
+ 	/* Allocate temp priv and load the firmware */
+ 	priv = kzalloc_obj(*priv);
+@@ -1247,6 +1286,21 @@ static int as21xxx_match_phy_device(struct phy_device *phydev,
+ 	return ret;
+ }
+ 
++static const int as21xxx_override_modes[] = {
++	ETHTOOL_LINK_MODE_100baseT_Full_BIT,
++	ETHTOOL_LINK_MODE_1000baseT_Full_BIT,
++};
++
++static const struct aeon_phy_data as21xxx_generic_data = {
++	.is_generic_phy_id = true,
++};
++
++static const struct aeon_phy_data as21xxx_model_data = {
++	.is_generic_phy_id = false,
++	.override_modes = as21xxx_override_modes,
++	.num_override_modes = ARRAY_SIZE(as21xxx_override_modes),
++};
++
+ /* AS21xxx Model Legend
+  * AS21x1xxB1
+  *     ^ ^^
+@@ -1258,12 +1312,13 @@ static int as21xxx_match_phy_device(struct phy_device *phydev,
+  *     5: 5G, 2.5G
+  *     2: 2.5G
+  */
+-#define AEON_PHY_DRIVER(_id, _model)					\
++#define AEON_PHY_DRIVER(_id, _model, _data)				\
+ 	{								\
+ 		PHY_ID_MATCH_EXACT(_id),				\
+ 		.name			= "Aeonsemi " #_model,		\
++		.driver_data		= (_data),			\
+ 		.probe			= as21xxx_probe,		\
+-		.match_phy_device	= as21xxx_match_phy_device,	\
++		.match_phy_device	= aeon_match_phy_device,	\
+ 		.read_status		= aeon_read_status,		\
+ 		.get_features		= aeon_get_features,		\
+ 		.config_aneg		= aeon_config_aneg,		\
+@@ -1276,26 +1331,21 @@ static int as21xxx_match_phy_device(struct phy_device *phydev,
+ 	}
+ 
+ static struct phy_driver aeon_drivers[] = {
+-	{
+-		/* PHY expose in C45 as 0x7500 0x9410
+-		 * before firmware is loaded.
+-		 * This driver entry must be attempted first to load
+-		 * the firmware and thus update the ID registers.
+-		 */
+-		PHY_ID_MATCH_EXACT(PHY_ID_AS21XXX),
+-		.name		= "Aeonsemi AS21xxx",
+-		.match_phy_device = as21xxx_match_phy_device,
+-	},
+-	AEON_PHY_DRIVER(0x75009402, AS21011JB1),
+-	AEON_PHY_DRIVER(0x75009412, AS21011PB1),
+-	AEON_PHY_DRIVER(0x75009422, AS21010JB1),
+-	AEON_PHY_DRIVER(0x75009432, AS21010PB1),
+-	AEON_PHY_DRIVER(0x75009442, AS21511JB1),
+-	AEON_PHY_DRIVER(0x75009452, AS21511PB1),
+-	AEON_PHY_DRIVER(0x75009462, AS21510JB1),
+-	AEON_PHY_DRIVER(0x75009472, AS21510PB1),
+-	AEON_PHY_DRIVER(0x75009482, AS21210JB1),
+-	AEON_PHY_DRIVER(0x75009492, AS21210PB1),
++	/* AS21xxx PHY gets exposed in C45 as 0x7500 0x9410 before firmware
++	 * is loaded. This driver entry must be attempted first to load the
++	 * firmware and thus update the ID registers.
++	 */
++	AEON_PHY_DRIVER(0x75009410, AS21xxx,    &as21xxx_generic_data),
++	AEON_PHY_DRIVER(0x75009402, AS21011JB1, &as21xxx_model_data),
++	AEON_PHY_DRIVER(0x75009412, AS21011PB1, &as21xxx_model_data),
++	AEON_PHY_DRIVER(0x75009422, AS21010JB1, &as21xxx_model_data),
++	AEON_PHY_DRIVER(0x75009432, AS21010PB1, &as21xxx_model_data),
++	AEON_PHY_DRIVER(0x75009442, AS21511JB1, &as21xxx_model_data),
++	AEON_PHY_DRIVER(0x75009452, AS21511PB1, &as21xxx_model_data),
++	AEON_PHY_DRIVER(0x75009462, AS21510JB1, &as21xxx_model_data),
++	AEON_PHY_DRIVER(0x75009472, AS21510PB1, &as21xxx_model_data),
++	AEON_PHY_DRIVER(0x75009482, AS21210JB1, &as21xxx_model_data),
++	AEON_PHY_DRIVER(0x75009492, AS21210PB1, &as21xxx_model_data),
+ };
+ module_phy_driver(aeon_drivers);
+ 
 
 -- 
 2.56.0
