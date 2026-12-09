@@ -1,123 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844447;
-	b=hMTQquBju9Sm5JL0IgPFiP/0WwGj456IiKqvaYT9L/c2hHsZEwfh3Hk/4dnhkgI0IFUb
-	 IL9/hckCc131h144NME8gwA2msrtFFskqCqTiZcHqdN205giRwafBZkwdpTfsOJGi8m2u
-	 y/c/2W1JHA1Hnor7VjsOFBg462bocphWaoMaVVIXtAjd4IUznGlt7SoZtMb7ATuHNwYIF
-	 gU8nq7o7l5zqRmX6pgIO80Rvzu+ea6/YfpnKwuWwAXWIaRsF64GdKZRD0hNCXY8chJZaK
-	 cs+nhcUrys2TGZ6Td+NxHrFxavWeowflD6rGxfDN0txN5GjDxVyJy1vwEtyxNWavOVQ==
+	t=1796844552;
+	b=kc3ULeMcSjsDARXlkBTAMHrWBRtqFYNZJXxHYXV17uQRC4ZYry6lLaZscsGhfzM2l7XC
+	 4uKqs6+ni5MmDCQxvoqxI1bspPd0C33QloG/SyRRjWWo3wEW+RfpeWF4zcF9fVTQkWn7q
+	 clBig27Re8/g3KDcb1J0RjqR9sCEEVd8a4GXzsx6pUbWBqaubb9PjPIJoSIibc5KdCkHy
+	 scPgAfIm83ygDcKaeUsc52GA3TDyCj16Q7J+XtBMYJK9BvZ5GMnKExWoVDqbmmDHa7WDY
+	 90g2ONf5cpu3GYBVQcezZkmXIaQEV3nk8SPoBB/XUg81pF2rd4hQGGDYHvPaG+DERKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844447;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3rWqECEhWx1b4CB32/FTeAEcq+oO4wM+ZSSzJU3xWek=;
-	b=bsXh7hoAmI0yEmFk2jtSEmtGo3s4MlIL/rTZjzxcCktnBd0yaxVh/6hX/ZRWXYCW9ZBq
-	 0SgN16EBotOzx5TQyBYkaB+h+CUCsfeRHzCYdtd191u95iXJ7vLErF12bnB38L1mk35wD
-	 OdZgU++IsmIrqmB7VWqVz4W/Qgucj/0T8tI6zrd/FevyGBrnt+tBHG482N3Kh49/9P0HR
-	 vGfP6Ow1V/JKIJ981Mo18xkg6xnjOyXpgxzWiaucYfX2Ain68OBPNLRUGRcKjGbBi6+bQ
-	 GYIaidoH099J8wX+RiZV/o9Da2Ip/sb22lTJVEwPJ49B8Prx8heqt9rIRbrLLc9gsWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844552;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Az+tYgeJx7P5Xni2R0KrEENjnQpi89+4c3ZDMwIyR4o=;
+	b=BR7GNRByZLRACw93o42p/d/AlHC+M5y6vV1iQFcmOX30vL+COo81CbLGKr0MncqB18oj
+	 dc1lwsSzxqfclwzTvPEM6+h5QfkTwJ6L9SpvshhejvAFEnA00fUlfru073h02lZh09UBC
+	 ec4rTk3FIasE25G5/MzeytusuLgQB3VGS5XyjqMXPqlklU+PpJHqZlB06Njeiw+BMvqi1
+	 kv3VOM5Q3zkKeI4HZX9mo+YsGm7dpHPnHIYo2z2kTgA4gNSHNBMhKFQaY1CjpD3x6tJ1D
+	 Je6swkEAr8DftSKQ5PSI6vVAPBB2MAM5eFGu3gdF0C5Em6GAexAmVkIMFaIFHN7Llww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=net6QeDL;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4fQWGOK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 783E760A3816
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 19:27:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 783E760A3816
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11077606A31A;
+	Wed,  9 Dec 2026 19:29:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=net6QeDL
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-49412eb1474so928714f8f.3
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 11:27:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796844443; x=1797449243; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3rWqECEhWx1b4CB32/FTeAEcq+oO4wM+ZSSzJU3xWek=;
-        b=net6QeDLfebokgXO8uOiCAUasjdpOtrcp57iNX6Xx/cTv7RM3efV49wm9CabMVKuwW
-         D/vrkevA/sTOxjozRJ67fYUUeM364pyysIuh1U6cvaImE+CEZZ9lC4vOLz+gHz4EDtsF
-         z+P9on/wWuk+QpF2I+U2lISZ8pnnDVP/6AV9gE4fjof4Au9i9WH4oV/pL8sNz6vHmrUL
-         Dvulh3nmVISExmjx1AXy08VS386j4cJSc0YKajOLvVEQc7OOsdYDi4UVC7U+64V102Rh
-         upiRJNqAN1oNXHOYgKZqmoT+muJ7XM5KprWlYFHv6fH09wVkLZg2kLXxjy1PW5ofF26l
-         1YwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796844443; x=1797449243;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3rWqECEhWx1b4CB32/FTeAEcq+oO4wM+ZSSzJU3xWek=;
-        b=lXY3/jQ1XIf1xigvcidWT4i3Qz5chp2U9gnOUgK2evgyUF4Wy3kY9O0K9afJbY+Ymn
-         fxgloNLtcC12ECCjQtDrj7bzVU1YL9Mmzdb6+dweHJg9wRJq+3oGAnjHfgDhktt27fFi
-         qa13HWHHCi+XTmVth0o42W+jSbkSn6rFzyx6buok/wi0m48GbvVb+NRcTpKKkyTJej3W
-         8pjD9fY5FHXot5E82RzM1fbcIaFcVxEhODVxbwwCw6LDAswRD5VomPVhOx0q359eQM5v
-         UEEUi9brXadNT+90iFEirxPq4UGXod6sb+KIR9A1Nvk040E9WNqMnqATsnFsMzi+fnEg
-         kjig==
-X-Forwarded-Encrypted: i=1; AL+hErHJbo6qvaDfDR3uc6fLDILncksT+47snlpYdMkn5cFxF5jEj2H5QccDxq1Essn2AgrI3vOKWhc2eN3Z@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEYvROi9GEPQuNrIQst1zOBIHLiFmjC7ymsAO6+Q7LmYqf8tKr
-	+UVui5BrJeAhd9Akz+iUL0zH96e7yB1eqCUGvHh/kGFtuxHiVxzqdvK0
-X-Gm-Gg: AZFdTZe97sMMqjJVojXZtgY2XFriBexALG2cpwdgHOhbYIpvp5Yea/g8BOkEK8lTU0K
-	/PibiY1oLVxyIDKFa/N54YwW3w2yFJKZ7L8sJvVc1BOlwlE2sae5koShMVV4RfbDL0YrxIYhhu8
-	xqfO9XCDs3g7u2CNFiFrCB/mBHQhIzV5h5e8S+pDB1wtxWAZTUna8p5G0XtZh9CLPX02lULsFbD
-	zLebw0zH2c+bDW+qxXgxkwYMYS/DOrYupPuhGcdcfK3otpK9dCxUglsVfru27WRMqN8S/zfqCDP
-	peJvy/Q0ywbCkaYPUD7yCnPy7mLdBMzf6GgrbxatvdeHjcFfCac+aBjXapZ4nx0jebAPfndnh5U
-	Bxas6dBxLWJ0LTvmmiWtxRN/jJFG1CXxAWUQaVXNkwor8u9BYuN3d7IKkRxvbvj+OfrC+wILmT1
-	3mkgn4dBoYEFJu+LrpxTjLIk1vnU7Io0V0R7AcCaxg0E7FLN61Ti8envk3OnCIZUhwVOANnT+C9
-	5CJ8BLRsZ1twJ8phqAurn91LhP4husypWStJArcZYMOjaldyJ/WvF80Jqojcd/qTSvCStpKkLHh
-	qeFxSaDXiFqAU1qnMwXUILlnZk3iIFkUOqNyE74M8RDF4gjSroHKsA/Wo1pNPAmovrQYrD973wU
-	3ZPZ8zbte56zbX1qancDeJULeXv+fHpdLyg==
-X-Received: by 2002:a05:6000:607:b0:4b7:760c:70db with SMTP id ffacd0b85a97d-4e0439edf72mr6790356f8f.4.1796844442894;
-        Wed, 09 Dec 2026 11:27:22 -0800 (PST)
-Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e029007665sm8658055f8f.38.2026.12.09.11.27.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:27:22 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	llvm@lists.linux.dev
-Cc: Zhengping Zhang <zhengping.zhang@airoha.com>
-Subject: [PATCH net-next v25 15/15] net: airoha: add phylink support
-Date: Wed,  9 Dec 2026 20:26:39 +0100
-Message-ID: <20261209192644.816952-16-ansuelsmth@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261209192644.816952-1-ansuelsmth@gmail.com>
-References: <20261209192644.816952-1-ansuelsmth@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4fQWGOK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 628471F00936;
+	Wed,  9 Dec 2026 19:29:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796844551;
+	bh=Az+tYgeJx7P5Xni2R0KrEENjnQpi89+4c3ZDMwIyR4o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=F4fQWGOKUh8iGShgYcrZu5j7tOxZkPMyHVGoP8WT9SKWwv7PyrQVfjcqTTo9qdr6M
+	 +IsYeoazukNtnuG1TvR94sL9urqOB25x8ErcpWt6FJYiQ7/K/yr0S/MqdI3qFgc1td
+	 i9n5jWvNDx+fZk9kzR/E6BKKiZauHvsD0robkQJZ7TH4H108FbkUReDGvCcDSmF+Qy
+	 MonYcs0Q/HtCXPzgDZ2LepJUXFZ1RZYNviYeOTbH5YMJAdkibpFntr+bqk0WdvL4TQ
+	 5qCtSzZp3zPrqrSfjui3hXsOSoWxwJOm2w0bnpa4CKIfy63M/E94xq8ska3rJpD/vQ
+	 Ldh1moy0u4o3Q==
+Message-ID: <sashiko-outbox-259476@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/2] PCI: of: create a helper for building a ranges
+ property
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alex Elder" <elder@riscstar.com>
+Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261209191511.2042230-2-elder@riscstar.com>
+References: <20261209191511.2042230-1-elder@riscstar.com>
+ <20261209191511.2042230-2-elder@riscstar.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -127,382 +61,145 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 19:29:10 +0000
 
-Add phylink support for each GDM port. For GDM1 add the internal interface
-mode as the only supported mode. For GDM2/3/4 add the required
-configuration of the PCS to make the external PHY or attached SFP cage
-work.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] PCI: of: memory leak in of_pci_prop_ranges()
+- [Medium] PCI: of: unlocked two-pass resource scan in
+  of_pci_build_prop_ranges()
+- [Low] PCI: of: wrong struct name in of_pci_build_prop_ranges() comment
+--
 
-These needs to be defined in the GDM port node using the pcs-handle
-property.
+commit 35ea207321e032afe14d3cf74f2bbeff07a855af
+Author: Alex Elder <elder@kernel.org>
 
-Update and provide a .get/set_link_ksettings function that use phylink
-for ethtool OPs now that we fully support phylink.
+PCI: of: create a helper for building a ranges property
 
-Tested-by: Zhengping Zhang <zhengping.zhang@airoha.com>
-Acked-by: Lorenzo Bianconi <lorenzo@kernel.org>
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
----
- drivers/net/ethernet/airoha/Kconfig       |   2 +
- drivers/net/ethernet/airoha/airoha_eth.c  | 203 +++++++++++++++++++++-
- drivers/net/ethernet/airoha/airoha_eth.h  |   5 +
- drivers/net/ethernet/airoha/airoha_regs.h |  12 ++
- 4 files changed, 219 insertions(+), 3 deletions(-)
+This commit moves the logic that builds the "ranges" property cell array
+from of_pci_prop_ranges() into a new of_pci_build_prop_ranges() helper.
 
-diff --git a/drivers/net/ethernet/airoha/Kconfig b/drivers/net/ethernet/airoha/Kconfig
-index 1f6640a15fc9..3c7403870aa8 100644
---- a/drivers/net/ethernet/airoha/Kconfig
-+++ b/drivers/net/ethernet/airoha/Kconfig
-@@ -20,6 +20,8 @@ config NET_AIROHA
- 	depends on NET_DSA || !NET_DSA
- 	select NET_AIROHA_NPU
- 	select PAGE_POOL
-+	select FWNODE_PCS
-+	select PHYLINK
- 	help
- 	  This driver supports the gigabit ethernet MACs in the
- 	  Airoha SoC family.
-diff --git a/drivers/net/ethernet/airoha/airoha_eth.c b/drivers/net/ethernet/airoha/airoha_eth.c
-index 044ad0302ef3..9b57290bfb89 100644
---- a/drivers/net/ethernet/airoha/airoha_eth.c
-+++ b/drivers/net/ethernet/airoha/airoha_eth.c
-@@ -6,6 +6,7 @@
- #include <linux/of.h>
- #include <linux/of_net.h>
- #include <linux/of_reserved_mem.h>
-+#include <linux/pcs/pcs.h>
- #include <linux/platform_device.h>
- #include <linux/tcp.h>
- #include <linux/u64_stats_sync.h>
-@@ -2194,10 +2195,18 @@ static int airoha_dev_open(struct net_device *netdev)
- 		return -EBUSY;
- 	}
- 
-+	err = phylink_of_phy_connect(dev->phylink, netdev->dev.of_node, 0);
-+	if (err) {
-+		netdev_err(netdev, "could not attach PHY: %d\n", err);
-+		return err;
-+	}
-+
-+	phylink_start(dev->phylink);
-+
- 	netif_tx_start_all_queues(netdev);
- 	err = airoha_set_vip_for_gdm_port(dev, true);
- 	if (err)
--		return err;
-+		goto err_phy_stop;
- 
- 	if (netdev_uses_dsa(netdev))
- 		airoha_fe_set(qdma->eth, REG_GDM_INGRESS_CFG(port->id),
-@@ -2219,6 +2228,12 @@ static int airoha_dev_open(struct net_device *netdev)
- 		airoha_dev_lro_enable(dev);
- 
- 	return 0;
-+
-+err_phy_stop:
-+	phylink_stop(dev->phylink);
-+	phylink_disconnect_phy(dev->phylink);
-+
-+	return err;
- }
- 
- static int airoha_dev_stop(struct net_device *netdev)
-@@ -2226,6 +2241,8 @@ static int airoha_dev_stop(struct net_device *netdev)
- 	struct airoha_gdm_dev *dev = netdev_priv(netdev);
- 	struct airoha_gdm_port *port = dev->port;
- 
-+	phylink_stop(dev->phylink);
-+
- 	netif_tx_disable(netdev);
- 	airoha_set_vip_for_gdm_port(dev, false);
- 
-@@ -2239,6 +2256,8 @@ static int airoha_dev_stop(struct net_device *netdev)
- 	if (netdev->features & NETIF_F_LRO)
- 		airoha_dev_lro_disable(dev);
- 
-+	phylink_disconnect_phy(dev->phylink);
-+
- 	return 0;
- }
- 
-@@ -2829,6 +2848,24 @@ airoha_ethtool_get_rmon_stats(struct net_device *netdev,
- 	} while (u64_stats_fetch_retry(&dev->stats.syncp, start));
- }
- 
-+static int
-+airoha_ethtool_get_link_ksettings(struct net_device *netdev,
-+				  struct ethtool_link_ksettings *cmd)
-+{
-+	struct airoha_gdm_dev *dev = netdev_priv(netdev);
-+
-+	return phylink_ethtool_ksettings_get(dev->phylink, cmd);
-+}
-+
-+static int
-+airoha_ethtool_set_link_ksettings(struct net_device *netdev,
-+				  const struct ethtool_link_ksettings *cmd)
-+{
-+	struct airoha_gdm_dev *dev = netdev_priv(netdev);
-+
-+	return phylink_ethtool_ksettings_set(dev->phylink, cmd);
-+}
-+
- static int airoha_qdma_set_chan_tx_sched(struct net_device *netdev,
- 					 int channel, enum tx_sched_mode mode,
- 					 const u16 *weights, u8 n_weights)
-@@ -3696,7 +3733,8 @@ static const struct ethtool_ops airoha_ethtool_ops = {
- 	.get_drvinfo		= airoha_ethtool_get_drvinfo,
- 	.get_eth_mac_stats      = airoha_ethtool_get_mac_stats,
- 	.get_rmon_stats		= airoha_ethtool_get_rmon_stats,
--	.get_link_ksettings	= phy_ethtool_get_link_ksettings,
-+	.get_link_ksettings	= airoha_ethtool_get_link_ksettings,
-+	.set_link_ksettings	= airoha_ethtool_set_link_ksettings,
- 	.get_link		= ethtool_op_get_link,
- };
- 
-@@ -3752,6 +3790,161 @@ bool airoha_is_valid_gdm_dev(struct airoha_eth *eth,
- 	return false;
- }
- 
-+/* Nothing to do in MAC, everything is handled in PCS */
-+static void airoha_mac_config(struct phylink_config *config, unsigned int mode,
-+			      const struct phylink_link_state *state)
-+{
-+}
-+
-+static void airoha_mac_link_up(struct phylink_config *config, struct phy_device *phy,
-+			       unsigned int mode, phy_interface_t interface,
-+			       int speed, int duplex, bool tx_pause, bool rx_pause)
-+{
-+	struct airoha_gdm_dev *dev = container_of(config, struct airoha_gdm_dev,
-+						  phylink_config);
-+	struct airoha_gdm_port *port = dev->port;
-+	struct airoha_eth *eth = dev->eth;
-+	u32 frag_size_tx, frag_size_rx;
-+
-+	/* TX/RX frag is configured only for GDM4 */
-+	if (port->id != AIROHA_GDM4_IDX)
-+		return;
-+
-+	switch (speed) {
-+	case SPEED_10000:
-+	case SPEED_5000:
-+		frag_size_tx = 8;
-+		frag_size_rx = 8;
-+		break;
-+	case SPEED_2500:
-+		frag_size_tx = 2;
-+		frag_size_rx = 1;
-+		break;
-+	default:
-+		frag_size_tx = 1;
-+		frag_size_rx = 0;
-+		break;
-+	}
-+
-+	mutex_lock(&port->link_lock);
-+
-+	/* Configure TX/RX frag based on speed */
-+	if (dev->nbq == 1) {
-+		airoha_fe_rmw(eth, REG_FE_GDM4_TMBI_FRAG,
-+			      GDM4_SGMII1_TX_FRAG_SIZE_MASK,
-+			      FIELD_PREP(GDM4_SGMII1_TX_FRAG_SIZE_MASK,
-+					 frag_size_tx));
-+
-+		airoha_fe_rmw(eth, REG_FE_GDM4_RMBI_FRAG,
-+			      GDM4_SGMII1_RX_FRAG_SIZE_MASK,
-+			      FIELD_PREP(GDM4_SGMII1_RX_FRAG_SIZE_MASK,
-+					 frag_size_rx));
-+	} else {
-+		airoha_fe_rmw(eth, REG_FE_GDM4_TMBI_FRAG,
-+			      GDM4_SGMII0_TX_FRAG_SIZE_MASK,
-+			      FIELD_PREP(GDM4_SGMII0_TX_FRAG_SIZE_MASK,
-+					 frag_size_tx));
-+
-+		airoha_fe_rmw(eth, REG_FE_GDM4_RMBI_FRAG,
-+			      GDM4_SGMII0_RX_FRAG_SIZE_MASK,
-+			      FIELD_PREP(GDM4_SGMII0_RX_FRAG_SIZE_MASK,
-+					 frag_size_rx));
-+	}
-+
-+	mutex_unlock(&port->link_lock);
-+}
-+
-+/* Nothing to do in MAC, everything is handled in PCS */
-+static void airoha_mac_link_down(struct phylink_config *config, unsigned int mode,
-+				 phy_interface_t interface)
-+{
-+}
-+
-+static const struct phylink_mac_ops airoha_phylink_ops = {
-+	.mac_config = airoha_mac_config,
-+	.mac_link_up = airoha_mac_link_up,
-+	.mac_link_down = airoha_mac_link_down,
-+};
-+
-+static int airoha_fill_available_pcs(struct phylink_config *config,
-+				     struct phylink_pcs **available_pcs,
-+				     unsigned int num_possible_pcs)
-+{
-+	struct device *dev = config->dev;
-+
-+	return fwnode_phylink_pcs_parse(dev_fwnode(dev), available_pcs,
-+					num_possible_pcs);
-+}
-+
-+static int airoha_setup_phylink(struct net_device *netdev)
-+{
-+	struct airoha_gdm_dev *dev = netdev_priv(netdev);
-+	struct device_node *np = netdev->dev.of_node;
-+	struct airoha_gdm_port *port = dev->port;
-+	struct phylink_config *config;
-+	phy_interface_t phy_mode;
-+	struct phylink *phylink;
-+	int err;
-+
-+	err = of_get_phy_mode(np, &phy_mode);
-+	if (err) {
-+		dev_err(dev->eth->dev, "incorrect phy-mode\n");
-+		return err;
-+	}
-+
-+	config = &dev->phylink_config;
-+	config->dev = &netdev->dev;
-+	config->type = PHYLINK_NETDEV;
-+
-+	/*
-+	 * GDM1 only supports internal for Embedded Switch
-+	 * and doesn't require a PCS.
-+	 */
-+	if (port->id == AIROHA_GDM1_IDX) {
-+		config->mac_capabilities = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
-+					   MAC_10000FD;
-+
-+		__set_bit(PHY_INTERFACE_MODE_INTERNAL,
-+			  config->supported_interfaces);
-+	} else {
-+		int num_possible_pcs;
-+
-+		config->mac_capabilities = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
-+					   MAC_10 | MAC_100 | MAC_1000 |
-+					   MAC_2500FD | MAC_5000FD | MAC_10000FD;
-+
-+		num_possible_pcs = fwnode_phylink_pcs_count(dev_fwnode(config->dev));
-+		if (num_possible_pcs < 0)
-+			return num_possible_pcs;
-+
-+		config->num_possible_pcs = num_possible_pcs;
-+		config->fill_available_pcs = airoha_fill_available_pcs;
-+
-+		__set_bit(PHY_INTERFACE_MODE_SGMII,
-+			  config->supported_interfaces);
-+		__set_bit(PHY_INTERFACE_MODE_1000BASEX,
-+			  config->supported_interfaces);
-+		__set_bit(PHY_INTERFACE_MODE_2500BASEX,
-+			  config->supported_interfaces);
-+		__set_bit(PHY_INTERFACE_MODE_10GBASER,
-+			  config->supported_interfaces);
-+		__set_bit(PHY_INTERFACE_MODE_USXGMII,
-+			  config->supported_interfaces);
-+
-+		phy_interface_copy(config->pcs_interfaces,
-+				   config->supported_interfaces);
-+	}
-+
-+	phylink = phylink_create(config, of_fwnode_handle(np),
-+				 phy_mode, &airoha_phylink_ops);
-+	if (IS_ERR(phylink))
-+		return PTR_ERR(phylink);
-+
-+	dev->phylink = phylink;
-+
-+	return 0;
-+}
-+
- static int airoha_alloc_gdm_device(struct airoha_eth *eth,
- 				   struct airoha_gdm_port *port,
- 				   int nbq, struct device_node *np)
-@@ -3815,7 +4008,7 @@ static int airoha_alloc_gdm_device(struct airoha_eth *eth,
- 	dev->nbq = nbq;
- 	port->devs[index] = dev;
- 
--	return 0;
-+	return airoha_setup_phylink(netdev);
- }
- 
- static int airoha_alloc_gdm_port(struct airoha_eth *eth,
-@@ -3851,6 +4044,7 @@ static int airoha_alloc_gdm_port(struct airoha_eth *eth,
- 
- 	port->id = id;
- 	spin_lock_init(&port->stats_lock);
-+	mutex_init(&port->link_lock);
- 	eth->ports[p] = port;
- 
- 	err = airoha_metadata_dst_alloc(port);
-@@ -4046,6 +4240,8 @@ static int airoha_probe(struct platform_device *pdev)
- 			netdev = netdev_from_priv(dev);
- 			if (netdev->reg_state == NETREG_REGISTERED)
- 				unregister_netdev(netdev);
-+			if (dev->phylink)
-+				phylink_destroy(dev->phylink);
- 			of_node_put(netdev->dev.of_node);
- 		}
- 		airoha_metadata_dst_free(port);
-@@ -4084,6 +4280,7 @@ static void airoha_remove(struct platform_device *pdev)
- 
- 			netdev = netdev_from_priv(dev);
- 			unregister_netdev(netdev);
-+			phylink_destroy(dev->phylink);
- 			of_node_put(netdev->dev.of_node);
- 		}
- 		airoha_metadata_dst_free(port);
-diff --git a/drivers/net/ethernet/airoha/airoha_eth.h b/drivers/net/ethernet/airoha/airoha_eth.h
-index d270729e22ff..909e75fec279 100644
---- a/drivers/net/ethernet/airoha/airoha_eth.h
-+++ b/drivers/net/ethernet/airoha/airoha_eth.h
-@@ -612,6 +612,9 @@ struct airoha_gdm_dev {
- 	 * QDMA migration.
- 	 */
- 	spinlock_t txq_lock[AIROHA_NUM_NETDEV_TX_RINGS];
-+
-+	struct phylink *phylink;
-+	struct phylink_config phylink_config;
- };
- 
- struct airoha_gdm_port {
-@@ -621,6 +624,8 @@ struct airoha_gdm_port {
- 
- 	/* protect concurrent hw_stats accesses */
- 	spinlock_t stats_lock;
-+	/* protect concurrent GDM4 register access */
-+	struct mutex link_lock;
- 
- 	struct metadata_dst *dsa_meta[AIROHA_MAX_DSA_PORTS];
- };
-diff --git a/drivers/net/ethernet/airoha/airoha_regs.h b/drivers/net/ethernet/airoha/airoha_regs.h
-index 07dd04859fde..94d53d4c3ab7 100644
---- a/drivers/net/ethernet/airoha/airoha_regs.h
-+++ b/drivers/net/ethernet/airoha/airoha_regs.h
-@@ -371,6 +371,18 @@
- #define IP_FRAGMENT_PORT_MASK		GENMASK(8, 5)
- #define IP_FRAGMENT_NBQ_MASK		GENMASK(4, 0)
- 
-+#define REG_FE_GDM4_TMBI_FRAG		0x2028
-+#define GDM4_SGMII1_TX_WEIGHT_MASK	GENMASK(31, 26)
-+#define GDM4_SGMII1_TX_FRAG_SIZE_MASK	GENMASK(25, 16)
-+#define GDM4_SGMII0_TX_WEIGHT_MASK	GENMASK(15, 10)
-+#define GDM4_SGMII0_TX_FRAG_SIZE_MASK	GENMASK(9, 0)
-+
-+#define REG_FE_GDM4_RMBI_FRAG		0x202c
-+#define GDM4_SGMII1_RX_WEIGHT_MASK	GENMASK(31, 26)
-+#define GDM4_SGMII1_RX_FRAG_SIZE_MASK	GENMASK(25, 16)
-+#define GDM4_SGMII0_RX_WEIGHT_MASK	GENMASK(15, 10)
-+#define GDM4_SGMII0_RX_FRAG_SIZE_MASK	GENMASK(9, 0)
-+
- #define REG_MC_VLAN_EN			0x2100
- #define MC_VLAN_EN_MASK			BIT(0)
- 
--- 
-2.55.0
+> diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
+> index bc0827e73871f..b6495e41d6684 100644
+> --- a/drivers/pci/of_property.c
+> +++ b/drivers/pci/of_property.c
 
+[ ... ]
+
+> @@ -104,60 +108,96 @@ static int of_pci_prop_bus_range(struct pci_dev *pd=
+ev,
+>  					       ARRAY_SIZE(bus_range));
+>  }
+> =20
+> -static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_changeset =
+*ocs,
+> -			      struct device_node *np)
+> +/*
+> + * Build a "ranges" property value that defines the mapping between
+> + * child and parent PCI address space for each of the given PCI
+> + * device's resources.
+> + *
+> + * Returns a dynamically allocated array of u32 devicetree cells, or
+> + * a null pointer if allocation fails. The cell array is built as a
+> + * of_pci_prop_ranges structure consisting of 8 32-bit cells in host
+> + * byte order. It is suitable for use as the value of a PCI device
+> + * node "ranges" property passed to of_changeset_add_prop_u32_array().
+> + * The total number of cells in the array is returned in *count.
+> + *
+> + * Caller is responsible for ensuring the returned pointer gets freed.
+> + */
+
+[Severity: Low]
+This comment names of_pci_prop_ranges (the function below) as a single
+structure, whereas the cell array is an array of struct
+of_pci_range_entry.
+
+[ ... ]
+
+> +	/* First count how many resources will get a range property */
+> +	res =3D pci_resource_n(pdev, first);
+> +	for (i =3D 0; i < num; i++, res++)
+> +		if (resource_size(res) && !of_pci_get_addr_flags(res, &flags))
+> +			resource_count++;
+> =20
+> -	for (i =3D 0, j =3D 0; j < num; j++) {
+> -		if (!resource_size(&res[j]))
+> -			continue;
+> +	entries =3D kzalloc_objs(*entries, resource_count);
+> +	if (!entries)
+> +		return NULL;
+> =20
+> -		if (of_pci_get_addr_flags(&res[j], &flags))
+> +	ep =3D entries;
+> +	res =3D pci_resource_n(pdev, first);
+> +	for (i =3D 0; i < num; i++, res++) {
+> +		u64 size =3D resource_size(res);
+> +
+> +		if (!size || of_pci_get_addr_flags(res, &flags))
+>  			continue;
+
+[ ... ]
+
+> +		ep++;
+> +	}
+> +	*count =3D resource_count * sizeof(*ep) / sizeof(u32);
+
+[Severity: Medium]
+Can this two-pass scan overflow entries if a device's resources change
+between passes?
+
+During hotplug or sysfs rescan, pci_device_add() exposes
+resourceN_resize before pci_bus_add_device() calls
+of_pci_make_dev_node().  Since of_pci_build_prop_ranges() holds no
+resource lock, a concurrent CAP_SYS_ADMIN resize can mutate BARs:
+
+CPU0                                CPU1
+pci_bus_add_device()                __resource_resize_store()
+  ...                                 pci_resize_resource()
+    of_pci_build_prop_ranges()          ...
+                                          reset_resource()
+      pass 1: skips zeroed BAR
+      kzalloc_objs(..., resource_count)
+                                          pci_dev_res_restore()
+      pass 2: ep++ past entries  <-- slab out-of-bounds write
+
+If resource_count was 0 in pass 1, kzalloc_objs() returns ZERO_SIZE_PTR
+and pass 2 faults immediately.  In the opposite order, pass 2 populates
+fewer entries than resource_count, so *count emits trailing zeroed
+entries.
+
+Allocating the fixed upper bound (num entries) in a single pass and
+computing *count from (ep - entries), as of_pci_prop_ranges() did
+before, avoids the race.
+
+[ ... ]
+
+> +static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_changeset =
+*ocs,
+> +			      struct device_node *np)
+> +{
+> +	u32 *value;
+> +	u32 count;
+> =20
+> -	ret =3D of_changeset_add_prop_u32_array(ocs, np, "ranges", (u32 *)rp,
+> -					      i * sizeof(*rp) / sizeof(u32));
+> -	kfree(rp);
+> +	value =3D of_pci_build_prop_ranges(pdev, &count);
+> +	if (!value)
+> +		return -ENOMEM;
+> =20
+> -	return ret;
+> +	return of_changeset_add_prop_u32_array(ocs, np, "ranges", value, count);
+>  }
+
+[Severity: High]
+Does this leak value?
+
+of_changeset_add_prop_u32_array() copies the array into its own
+allocated buffer and does not take ownership of value, so the buffer
+returned by of_pci_build_prop_ranges() is leaked on every call to
+of_pci_prop_ranges().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209191511.2042=
+230-1-elder@riscstar.com?part=3D1
