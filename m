@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836912;
-	b=ips+Wx64jqhnHpj+paqFHDAvuUf6/5aST5Yu6X36XLIs4R1HlCr+jp1rTEnjTM9U0rsn
-	 ATjn1wJe1SH6zvn/f6E1Q3DYsj6gCHwZDCmTvDZmOI6WFEBk2bs00Adhb4FYbFsB+jJaM
-	 8kBNXTLKa28sq0tt6ACTcdCC4lE5q/8RPecWtYaWgcwalmFxWELVHOAEaJ3jXRTAeBSIX
-	 SHRMrJiILbbNJp7WR93vz9hG429A5irbffWeJVPsdND/NhSp0d5UZGHh5iTdCAzyHcHLm
-	 kA+JO2rph46gSFF8vwz3rBVrJo14iDqYcqKecvcskqctrC5I9jauvurbi3sscipC61g==
+	t=1796837061;
+	b=23nDVGLQFvGESqyX4bYGxulb10kSL7FvT5EMWOB2ue3HaDe2Rg/WZKhZa7l3G/gzZ2iM
+	 NXrHMsCs6tnCzLyXGnLua1Bbu8DC9omSdiNkkFVPHU0P8v/UWrY6jXLE0uWnEnAx1d5lB
+	 b4ReeJIN4g538BBwRcwiD0TAtMQWfVC+v0pBfwp1cfOiY7XwCbaoEUab3dd5sAbF5zHyV
+	 wroaRblj9Yo3NRUExkZFpD66gKZ5P83ANQ9vetaQfk7gBvaHENj3YZOgSJ5puPjEXHdDt
+	 u+9QxBm0239a5vkBR0heyi3YaSFA+nzJt+xzpZinBcZlZFpUa2Pb2bEAKnQDiNxdS0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836912;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=cokMc9KlBrJv1vgT1X2+eryftWSpsIKJsRTmKVGuvbw=;
-	b=wkVvAffoJC/ZnvBIuwXdHAvr/kVH58IV6gNcMM6x5FGMNakwBRWkSLyRJLIeGk1IxPyb
-	 To1ihWQRe1PzD1okz8YItLQaw+ByFaqOQcYWLML1E5t+7FTHpiN/5hbXklH/Fes1SX+ue
-	 u5BTWEgtX88BPW+ZPeIqD8HNojW2ZoCfS6Lp0do01zu59OXvFFQ051opwL+P7MwAT6Wv5
-	 mlsuvWTOGA4PnCKN/0YYotTt+mgzp7523AhzGGoVC1jnTBICfFFsVT7cz33zRqCWU+ls9
-	 huP526aegJ/gPZeoY7QVFQXxgulzFScQBsNLACgQNvDHcvi2JzlYvLqp7xK/j6kDN/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837061;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TgbN3L2bdUCXmhVxyPB9GwrbVeGJXr4kHIwcy+RxL6g=;
+	b=E5ka6EqhJbbRTXka3KUpjuo0zN8WMHj330NSWc7imust1mueehar9Ger3DtWUsu1kkgi
+	 D9IZtOArPSss8alOb0pmtIyj50y5kMBwo6RF1SqfHAUE95djxnuUKTyYc3HXP0cp7EVd/
+	 yzwZTGHD0AUc3loHX+ju2gRviwQXET+rWjuicacl0kmgzKs1+aEUtpa+YTE40sAVhK+qR
+	 M16SRH2/9byfVXmRs9N43mfCU8yHRHyXiRGym3g4wNgSYcFwAyxGf9/J1109BsjsUL0La
+	 qMkhOaCV/UF1UZB89yob4jiCALx9Y0TKDYTm9E3Ycocw6d+ChTmD6P8Q2Y6+BwtS+ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODNuFES4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VoPwprAc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65218606A32D;
-	Wed,  9 Dec 2026 17:21:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2755606A31D;
+	Wed,  9 Dec 2026 17:24:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODNuFES4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B85D1F0092B;
-	Wed,  9 Dec 2026 17:21:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VoPwprAc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41E471F00936;
+	Wed,  9 Dec 2026 17:24:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836911;
-	bh=cokMc9KlBrJv1vgT1X2+eryftWSpsIKJsRTmKVGuvbw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ODNuFES45q8wLWGkxcame2o+z6h8rN5JQ2qsSavmjjlYXRo0oW3Ed4RfjDoczvoon
-	 jbJWGdcGhsGq5C5F//Pezg/QSpUXrYRJzrGs4PdDbvX4xpO2gbCdvdpF9uVZKr90zd
-	 1cem0DYH0o1JHyx/19c/jqLrPV0hgGx38F187/FZGj9QoH7zeYFU26BbkrgFRwxl2o
-	 FdRVeXXnfv1DsneXw2FrwRqYoUyDMkt43SI470K6IBJVBudKnfTnJJr1pkL80IDZ04
-	 ImgGLZZsiGVa3GX4drP9m/GtHv7LVxD8A2vJK1f28j8nD8fl3VzIhJ0dpeWJYlkY1A
-	 Rjmtru4P1+XKA==
-Message-ID: <sashiko-outbox-259267@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] Input: synaptics-rmi4: Support
- drm_panel_follower
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Konrad Dybcio" <konradybcio@kernel.org>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041@oss.qualcomm.com>
-References: <20261209-topic-rmi4_panel_follower-v2-0-726a9bfd2041@oss.qualcomm.com>
- <20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796837061;
+	bh=TgbN3L2bdUCXmhVxyPB9GwrbVeGJXr4kHIwcy+RxL6g=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=VoPwprAcFGG/+yjhjDVNCWOUL0F2bBBzoJrNiK15F/8GLROjPifRIdQu6wGxHpL85
+	 AJOg5FlDUXd49Ufis9v2SUveOK5drUGvrJK7WqFcPVTfG3b4dspjr5ezhn7agP2wvx
+	 8tgne+kDMokAupo77K3ae4yVkJj9FlwxDC45eBFviZ1km0p+BkzK2t1vWRfP5uUP54
+	 2ibKbAnP0FcJ42UiQP61l9ufPvz/CY9X+gU2uzsYojMEOcczznbfxde7nDNFICYI9Q
+	 nGA0ATl6XrXD5nM8Tn0n25JhQ49ILKrkH+93V06vNhKAARhHbKX6/DXlzZK9TlBzy4
+	 AmbxSgp398/AQ==
+Date: Wed, 9 Dec 2026 11:24:20 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Alex Elder <elder@riscstar.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, bhelgaas@google.com,
+	krzk+dt@kernel.org, conor+dt@kernel.org, daniel@riscstar.com,
+	mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+	linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Andrea della Porta <andrea.porta@suse.com>,
+	Rob Herring <robh@kernel.org>,
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>
+Subject: Re: [PATCH v4 2/2] PCI: of: introduce
+ of_pci_update_endpoint_node_ranges()
+Message-ID: <20261209172420.GA1662172@bhelgaas>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,243 +62,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 17:21:51 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1c471d35-24fc-442e-b5a2-52ab03e90296@riscstar.com>
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] Input: synaptics-rmi4: heap UAF of tx_buf during devres
-  teardown on unbind
-- [Medium] Input: synaptics-rmi4: redundant suspend in
-  rmi_i2c_panel_unpreparing()
-- [Medium] input: rmi4: unchecked powered state in I2C block transfers
-- [Medium] input: rmi4: synchronous panel_prepared() stalls
-  drm_panel_prepare()
-- [Medium] Input: rmi4: rmi_i2c_probe() devm order powers off before
-  transport remove
-- [Low] Input: synaptics-rmi4: missing kernel-doc fields in struct
-  rmi_i2c_xport
-- [Low] input: rmi4: cleanup mixing in panel_prepared() and probe
-  duplication
---
+On Wed, Dec 09, 2026 at 10:25:36AM -0600, Alex Elder wrote:
+> On 12/8/26 12:16 AM, Manivannan Sadhasivam wrote:
+> > On Mon, Dec 07, 2026 at 06:12:21PM -0600, Bjorn Helgaas wrote:
+> > > [+cc Ilpo, resource assignment expert; thread at
+> > > https://lore.kernel.org/all/20261105212412.591931-1-elder@riscstar.com]
+> > > 
+> > > On Mon, Dec 07, 2026 at 02:56:51PM -0600, Alex Elder wrote:
+> > > > On 12/5/26 5:34 PM, Bjorn Helgaas wrote:
+> > > > > On Thu, Nov 05, 2026 at 03:24:12PM -0600, Alex Elder wrote:
+> > > > > > Commit 407d1a51921e9 ("PCI: Create device tree node for bridge")
+> > > > > > introduced the PCI_DYNAMIC_OF_NODES Kconfig option, which creates
+> > > > > > a devicetree node for a PCI bridge as part of pci_bus_add_device().
+> > > > > > Its successor commit ae9813db1dc5a ("PCI: Add quirks to generate
+> > > > > > device tree node for Xilinx Alveo U50") shows how to use a PCI final
+> > > > > > fixup quirk to also create a devicetree node for a non-bridge PCI
+> > > > > > device.  In both cases, of_pci_make_dev_node() uses an OF changeset
+> > > > > > to dynamically create a node populated with appropriate properties
+> > > > > > and apply it to the live devicetree.
+> > > > > > 
+> > > > > > The dynamic devicetree node for a PCI device will include a "ranges"
+> > > > > > property, and a new type of 3-cell address is introduced for use
+> > > > > > within an endpoint.  The endpoint's ranges property will contain a
+> > > > > > range entry for each of the endpoint's BARs.  The "child address"
+> > > > > > portion of each range will use the BAR number in the "flags" (first)
+> > > > > > cell in the address.  This allows addresses within the endpoint to
+> > > > > > be expressed relative to whatever address gets assigned to each BAR.
+> > > > > > 
+> > > > > > Unfortunately, if a PCI endpoint device had a devicetree node set
+> > > > > > up statically, its "ranges" property (if present) will be static,
+> > > > > > and it cannot contain the addresses assigned to the endpoint's BARs
+> > > > > > during enumeration.
+> > > > > 
+> > > > > It looks like this can update the DT "ranges" at the time of
+> > > > > pci_bus_add_device(), but what about BARs assigned by
+> > > > > pci_assign_unassigned_resources() and other later changes like ReBAR?
+> > > > 
+> > > > This is something maybe you can help me with.  I was quite a lot
+> > > > for me just to track down why things weren't working for the
+> > > > system we were using.  I don't really have knowledge about when
+> > > > BARs have been assigned at different times than this, and if
+> > > > they are, whether this issue would arise.  The code I wrote
+> > > > makes this apply *only* to PCIe endpoints, and *only* if they
+> > > > have a "pci-ep-bus" sub-node.
+> > > 
+> > > The pci_bus_address() in of_pci_build_prop_ranges() (previous patch)
+> > > computes the bus address, i.e., the value in a BAR, from the CPU
+> > > address in pdev->resource[n].  pci_update_resource() is where I would
+> > > start looking -- if we change BAR values, I think that's where we
+> > > eventually end up.
+> > > 
+> > 
+> > pci_assign_unassigned_resources() assigns the unassigned resources for each Root
+> > bus hierarchy and it not called directly for DT platforms this series targets.
+> > But for DT platforms, pci_host_probe() is already calling
+> > pci_assign_unassigned_root_bus_resources() directly for each Root bus during
+> > host bridge probe and it assigns addresses for each device's BAR. And once
+> > address for BAR has been assigned properly, it is not updated without ReBAR
+> > dynamically. But none of the PCI Endpoint devices supporting this pci-ep-bus
+> > topology has ReBAR capability I believe. Atleast I can confirm for TC9563 which
+> > is targeted by this series.
+> > 
+> > So IMO, we do not need to worry about BAR address getting updated dynamically
+> > for this series. Maybe worth adding a TODO to fix it in future, if we ever end
+> > up supporting an Endpoint that exposes its internal peripherals over pci-ep-bus
+> > and also supports ReBAR capability (can't imagine why someone would do that
+> > though).
+> 
+> I know Bjorn offered a place to go start digging in to this.  But
+> based on Mani's assessment here I'm not going to do that (at least
+> not right now).
+> 
+> If I had hardware on which I could test further modifications
+> (e.g., related to ReBAR) I'd be much more comfortable working
+> on generalizing this.
+> 
+> But maybe that can be addressed whenever the need actually
+> presents itself?
 
-commit 20e4f9117475f769b891facce0013d70d74cfae9
-Author: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-
-Input: synaptics-rmi4: Support drm_panel_follower
-
-This commit adds drm_panel_follower support to the Synaptics RMI4 I2C
-transport driver so that power sequencing and transport registration can
-follow the associated DRM panel.
-
-> diff --git a/drivers/input/rmi4/rmi_i2c.c b/drivers/input/rmi4/rmi_i2c.c
-> index b0b36ddb2760d..bbefd989038aa 100644
-> --- a/drivers/input/rmi4/rmi_i2c.c
-> +++ b/drivers/input/rmi4/rmi_i2c.c
-
-[ ... ]
-
-> @@ -40,6 +41,9 @@ struct rmi_i2c_xport {
-> =20
->  	struct regulator_bulk_data supplies[2];
->  	u32 startup_delay;
-> +	struct drm_panel_follower panel_follower;
-> +	bool powered;
-> +	bool transport_registered;
->  };
-
-[Severity: Low]
-struct rmi_i2c_xport has a kernel-doc comment above it, so adding
-panel_follower, powered, and transport_registered without documenting them
-will trigger W=3D1 and scripts/kernel-doc warnings.
-
-[ ... ]
-
-> +static int rmi_i2c_panel_prepared(struct drm_panel_follower *follower)
-> +{
-> +	struct rmi_i2c_xport *rmi_i2c =3D container_of(follower,
-> +						    struct rmi_i2c_xport,
-> +						    panel_follower);
-> +	int error;
-> +
-> +	scoped_guard(mutex, &rmi_i2c->page_mutex) {
-> +		error =3D regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
-> +					      rmi_i2c->supplies);
-> +		if (error)
-> +			return error;
-> +		rmi_i2c->powered =3D true;
-> +
-> +		msleep(rmi_i2c->startup_delay);
-> +
-> +		/* The page-select register is reset when the sensor loses power. */
-> +		error =3D rmi_set_page(rmi_i2c, 0);
-> +	}
-> +	if (error)
-> +		goto err_power_off;
-
-[Severity: Medium]
-Should rmi_i2c_write_block() and rmi_i2c_read_block() check rmi_i2c->powered
-after taking page_mutex?
-
-When the panel unprepares during display blanking, userspace remains active
-and interfaces without suspend gating such as F54 (rmi_f54_buffer_queue() ->
-rmi_f54_request_report()) can still issue RMI4 transfers while the regulato=
-rs
-are disabled, resulting in I2C errors or bus access to an unpowered sensor.
-
-Also, if rmi_set_page() fails here, scoped_guard releases page_mutex with
-rmi_i2c->powered still true before err_power_off runs.
-
-[ ... ]
-
-> +	error =3D rmi_register_transport_device(&rmi_i2c->xport);
-> +	if (error)
-> +		goto err_power_off;
-
-[Severity: Medium]
-Will running msleep(rmi_i2c->startup_delay) and
-rmi_register_transport_device() synchronously in rmi_i2c_panel_prepared()
-stall display bring-up?
-
-drm_panel_prepare() invokes follower callbacks synchronously under
-panel->follower_lock and encoder->bridge_chain_mutex before CRTC and
-backlight enable.  With startup_delay up to 1000 ms, every panel wake is
-delayed by the full touchscreen startup time, and initial bring-up also
-waits for rmi_driver_probe() -> rmi_initial_reset() (an mdelay() of up to
-220 ms) and PDT I2C scans.
-
-Offloading the slow power-up and probe work to a workqueue, similar to
-i2c_hid_core_panel_follower_resume(), would avoid blocking panel enable.
-
-[ ... ]
-
-> +static int rmi_i2c_panel_unpreparing(struct drm_panel_follower *follower)
-> +{
-> +	struct rmi_i2c_xport *rmi_i2c =3D container_of(follower,
-> +						    struct rmi_i2c_xport,
-> +						    panel_follower);
-> +	int error =3D 0;
-> +
-> +	if (rmi_i2c->transport_registered) {
-> +		error =3D rmi_driver_suspend(rmi_i2c->xport.rmi_dev, false);
-> +		if (error)
-> +			dev_warn(&rmi_i2c->client->dev,
-> +				 "Failed to suspend device: %d\n", error);
-> +	}
-> +	rmi_i2c_regulator_bulk_disable(rmi_i2c);
-> +
-> +	return error;
->  }
-
-[Severity: Medium]
-Can rmi_i2c_panel_unpreparing() call rmi_driver_suspend() when the sensor
-is already suspended and powered off?
-
-drm_panel_prepare() leaves panel->prepared set to true even when a
-follower's panel_prepared callback returns an error.  If a subsequent
-rmi_i2c_panel_prepared() fails (for example in regulator_bulk_enable(),
-rmi_set_page(), or rmi_driver_resume()), rmi_i2c->powered is left false
-while rmi_i2c->transport_registered remains true.
-
-When drm_panel_unprepare() later runs, rmi_i2c_panel_unpreparing() calls
-rmi_driver_suspend() against the unpowered chip, causing I2C errors and
-overwriting f01->old_nosleep with 0 in rmi_f01_suspend().  Checking
-rmi_i2c->powered before suspending would prevent this.
-
-[ ... ]
-
-> +	error =3D devm_add_action_or_reset(&client->dev,
-> +					  rmi_i2c_unregister_transport,
-> +					  rmi_i2c);
-> +	if (error)
-> +		return error;
-> +
-> +	if (drm_is_panel_follower(&client->dev)) {
-> +		rmi_i2c->panel_follower.funcs =3D &rmi_i2c_panel_follower_funcs;
-> +
-> +		if (device_can_wakeup(&client->dev)) {
-> +			dev_warn(&client->dev,
-> +				 "Can't wakeup if following panel\n");
-> +			device_set_wakeup_capable(&client->dev, false);
-> +		}
-> +
-> +		error =3D devm_drm_panel_add_follower(&client->dev,
-> +						     &rmi_i2c->panel_follower);
-> +		if (error)
-> +			return error;
-> +
-> +		return 0;
-> +	}
-
-[Severity: High]
-Can this devm registration order cause a heap use-after-free of
-rmi_i2c->tx_buf during device unbind or module removal?
-
-rmi_i2c_write_block() lazily allocates and resizes rmi_i2c->tx_buf using
-devm_kzalloc(&client->dev, ...).  Because rmi_i2c_unregister_transport and
-devm_drm_panel_add_follower() are now registered before tx_buf is allocated
-(when the panel prepares after probe, or whenever tx_buf grows), devres
-teardown frees tx_buf first in reverse order while leaving rmi_i2c->tx_buf
-and rmi_i2c->tx_buf_size non-zero.
-
-Next, drm_panel_remove_follower() calls rmi_i2c_panel_unpreparing() ->
-rmi_driver_suspend() -> rmi_f01_suspend() -> rmi_write() ->
-rmi_i2c_write_block(), which writes into the freed tx_buf and passes it to
-i2c_master_send().  Allocating tx_buf with kmalloc()/krealloc() and freeing
-it from a devm action registered before transport and panel-follower
-registration would avoid this.
-
-[Severity: Medium]
-Does registering devm_drm_panel_add_follower() after
-rmi_i2c_unregister_transport cut regulator power before transport teardown
-runs?
-
-On unbind while the panel is prepared, devres teardown removes the panel
-follower first, invoking rmi_i2c_panel_unpreparing() ->
-rmi_i2c_regulator_bulk_disable() before rmi_i2c_unregister_transport() runs
-rmi_driver_remove().  Function remove handlers such as rmi_f03_remove() ->
-serio_unregister_port() -> rmi_f03_pt_close() -> rmi_driver_clear_irq_bits()
-then issue I2C writes to the unpowered sensor, causing bus errors and
-possible disconnect timeouts.
-
-> +	error =3D regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
-> +				      rmi_i2c->supplies);
-> +	if (error)
-> +		return error;
-> +	rmi_i2c->powered =3D true;
-> +
-> +	msleep(rmi_i2c->startup_delay);
-> +
->  	/*
->  	 * Setting the page to zero will (a) make sure the PSR is in a
->  	 * known state, and (b) make sure we can talk to the device.
->  	 */
-> +	mutex_lock(&rmi_i2c->page_mutex);
->  	error =3D rmi_set_page(rmi_i2c, 0);
-> +	mutex_unlock(&rmi_i2c->page_mutex);
->  	if (error) {
->  		dev_err(&client->dev, "Failed to set page select to 0\n");
-> +		rmi_i2c_regulator_bulk_disable(rmi_i2c);
->  		return error;
->  	}
-> =20
-> @@ -274,14 +388,10 @@ static int rmi_i2c_probe(struct i2c_client *client)
->  	error =3D rmi_register_transport_device(&rmi_i2c->xport);
->  	if (error) {
->  		dev_err(&client->dev, "failed to register sensor: %d\n", error);
-> +		rmi_i2c_regulator_bulk_disable(rmi_i2c);
->  		return error;
->  	}
-
-[Severity: Low]
-Can this non-panel-follower bring-up sequence share a helper with
-rmi_i2c_panel_prepared()?
-
-The explicit rmi_i2c_regulator_bulk_disable() calls on these error paths are
-also redundant because devm_add_action_or_reset() already registered
-rmi_i2c_regulator_bulk_disable() earlier in rmi_i2c_probe().  In addition,
-rmi_i2c_panel_prepared() mixes scoped_guard() with goto-based error
-unwinding, which goes against the cleanup API convention.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-topic-rmi4=
-_panel_follower-v2-0-726a9bfd2041@oss.qualcomm.com?part=3D2
+OK by me.
