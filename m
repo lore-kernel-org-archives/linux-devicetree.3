@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796812935;
-	b=Ozb4fqA+OtSJYmoy67eYEYmLKbEVCEo4jhi6IgvWx2LqNKmR1h5WWJGQuGYomTgG0PKz
-	 t5z8QINdO/osnin2Pe0fHmm93RS8nLilfeIYF5rz1G4/WOC5Je4nTONGh+PcEXHlKGBI9
-	 gUyuEysjkSc00mcLKvSrWvDCsra6KJh8a4BTcgBfk1DUJ7wj0dJ4J4Fc9cuEngSbF6EpD
-	 h6GagaQvef9G9wbJry3fSDUXDBNxTEI4s3y9cQE9/bTKm9CvNzbiB+MJP3bPVBKV3Kdzh
-	 +0/mOJCDss7Zmnb58c3pPxZoz6l+sYeD0DTN4/1YJ9SjEW1k+XjWgJa3/haNuTEasbw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812935;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=TOSjt/uY3NT7iBCYDCq00DsEtSGSn0NvGs0TKTaQzJI=;
-	b=h751Ld5aGBmJ/RqIDQaziLu8yUCzvomJvX0d2GxksJuyTLBnauijdW3WHv/JXy7t/0Jh
-	 Emd5JTlgOHQHXcCWOLsb0vdQkAVS56OhhM9oUNU2qVFZ/BZWBlGjUKUOkN/aCLhV/scbO
-	 vDMLU+9hFpPbXVv4GtHiiOj1c08ZOAddSXiVvk63n4IM6I8x4KntJqlFtTzWfgtX6NNYj
-	 FgzULYrfN83QWysznDRLl/hLUVuC+yJxRbi7xmISfiW1CpeBeaFX75HZ5vq1mNDPTp6Yt
-	 6ta3u0Z0ETiZT/JhpHnxjs+IHKrONu3qLpC2sHvclZLLWcSuiEHw3HxqZYjG8Xfqu+Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=e+Ryx08J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796813298;
+	b=AdeP336uIeBpALpd2OtjxNzAysb/ZkDcmB6FxvS/K8Ced6/BBL7ao/FZzzVesjYUXWn3
+	 QEoZorP26dDuk2UVzZxwWlBpNv8LBwZegtsm5r/JjNj/SniyxdMzpdLkzAsnFMtHdZFC7
+	 b1WffQog+5bLLC2bCo/SjmWOlbL/5+uUqfSDJVednmNu7rkHeKd3RUXWkfFv+4++tBIyF
+	 xL4gtPaw/5UnD3ZkLVWH/ssagQ4ExhpFQuwbFSoSOkkuvEI50SaerumfMWxmiD6JEL16f
+	 SxmOor9HCcDTVpFxFYe7yWERoQv1T5CGVNeC/uTFA/P+3lJmd/EMeykFizFcauSlEJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813298;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=VvhIXreYetTxaOc0PF3txk+krFiNkpxDZOknOsPlR3M=;
+	b=Z0bMbq6vBYDghPk56mqlbctA+Yh8Z9ITOjTPXT01c6LJIFXmYr7Yx3KL0yKXwg/5wAiE
+	 nJUA9VjdFrDVYubv3iffjIoZ8CkolDvz8gt5wQg1rwvZJAzCYHH59H7jpzTmdJ3Ja81T3
+	 a8asdqQuhCgzRHRfKp7G9c32OHiwdkQtjEmrIAiMh2tZgCOzjbx1vZmRIm8Z5eU9nWzLp
+	 vTIMw2bWSF1pM1JrVEmIaSNm/6EMEuMR/CAlRNmsJ6kdO6UGS0SHK/9d5qSnmcM65hggn
+	 dfvpJTcpQwOHurOaKgHMbqwQsO7mHz9fXwGh85mECyT9D30Gvy4L8K3FPZZJ+Qy0p0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mplOkUyN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622EB606A31D;
-	Wed,  9 Dec 2026 10:42:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 622EB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 403DB606A31D;
+	Wed,  9 Dec 2026 10:48:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=e+Ryx08J
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9962520003B;
-	Wed, 09 Dec 2026 11:42:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796812931;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TOSjt/uY3NT7iBCYDCq00DsEtSGSn0NvGs0TKTaQzJI=;
-	b=e+Ryx08JDViLRHlejshKMs5x6uxpjV6bvfIPEfc+R1njo5TGsno6jYg1SGbfsIo2rNq7zO
-	jOE4kN5eK6rCc2zNjpapcN8ugbyuuKRpqTcKVQvg1/EZ2siVPQRQIxGQp5jiVCnQA5/KG1
-	M7Sl7y0rX4h7hFJIq6qmUSjwuvDX/VE08sAxs8KS/SNfKc9OeJirzxwIzwnnYJOQuwMigt
-	uPyeIV2kr09SMycmgBIAjuH2LfM4LDPlpchPUrmrO9bSfwWxpG2uvctG9QgvuGmqQn4060
-	h4Pd1m3r0YVyD0yB47J3Osv7S7ymIi/+YqQv2N7BoxUetbLKNv2UAw/u/MeIEQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796812931;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TOSjt/uY3NT7iBCYDCq00DsEtSGSn0NvGs0TKTaQzJI=;
-	b=N6hbQy+2qUe9YM+kQ1LH3GhVc8rTolf4W51PEEMJ1e6YoXkMAx7uRP/wmiKlPwl+7a59M0
-	KYET4XyQA8zynD3wJqKf9LpNdUCwurr9cliUTYX8JKUa61Nhy4g2xO4d8FaU3Qkd7eX25u
-	7vuQEiVf80T3UghJIQ1MX5Z+M8ZnIf6/t1uuM+Ji9B1f5nCp8hPgH5mqUGIngQeg9lW/ap
-	1pz9OolDtWQQScLy/2nTSmUvZaeMyxqsBFo7psp9yqWXmQBoRP3mKUcT8SJyaEjnKiVRcD
-	ggNX/DXhwCEWMlI2Z7Ist9xeMOAE0SP1tBTdkl2kVNyBq71rzWhXmCAYsZcCOA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796812931; a=rsa-sha256;
-	cv=none;
-	b=OAy/7MFggdMSWIXyEm7y/goZEY+JR4PPYOU6jqaxeMw0DxriCJuUq/mUUhKHtjCqlp7ugd
-	Hlnf5GDqMgUSf1AAQa6Z3or8tH6DsB4UCazubxrZB2a9QRG+I6R6G8/r5CQQRVmItvFfG7
-	LY6LZwHsVIdJulriZDEtikG/fThtymFkmaKOMqF6s1Srz0ogrJUifk3OS9TJ3PylW3Iilz
-	Tgg9Crgzp9lB8VsLea9BgGB/Pna5OxiqjhRLn3dOAgJABbI19lH1y9kH/s6SXIyiAPws/e
-	NQSqt9HJs0Zro1iVJTH2ZlPF24YgYp7upVDnZrJx1ns2GasjU3plVAP4iSkLNA==
-Date: Wed, 9 Dec 2026 11:42:11 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Zelong Dong <Zelong.Dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-Message-ID: <20261209-serious-bumblebee-of-competition-f732c9-mkl@pengutronix.de>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208064513.857997-3-zelong.dong@amlogic.com>
- <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
- <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mplOkUyN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6DD81F0092B;
+	Wed,  9 Dec 2026 10:48:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796813298;
+	bh=VvhIXreYetTxaOc0PF3txk+krFiNkpxDZOknOsPlR3M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mplOkUyN1Gpsmcpb1Q5ssFNaG26DofEEM0I3gRmxDsv9pryYE/XpPLSaPF8cGbw4l
+	 JHhOKIhcISiLx2hDFu85wjrbEXNIDNwaCc+agh4YIDlKz8453i/jzmoNpZnaDKzlDH
+	 Dcvj8o7QpeMCtwX/zi6YthlxbJVknirX75sHPdVBLMG5h5yBTNEePCXcyUxR0F4cVt
+	 3G/K3kR0qKFmz2vVNwGhSav53aZtlnC9O0zJZxb0y9xjeG3TPirVhm6HWKN5lLsBgn
+	 74+jxBoOYgY3GlUUDLgjx4G/jrm2oLC5+4MEBjtCl+mSPmqyrS1ZOsN1lr9r5OCqcB
+	 qPbrnLfoQ6J6g==
+Message-ID: <sashiko-outbox-258546@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: phy: document Allwinner A733
+ USB-2.0 PHY
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vinicius Pedrosa" <vinicius.eduardo.pedrosa@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-phy@lists.infradead.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261209104025.84201-2-vinicius.eduardo.pedrosa@gmail.com>
+References: <20261209104025.84201-1-vinicius.eduardo.pedrosa@gmail.com>
+ <20261209104025.84201-2-vinicius.eduardo.pedrosa@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,81 +61,54 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5h22eunerpt5ukcp"
-Content-Disposition: inline
-In-Reply-To: <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
+Date: Wed, 09 Dec 2026 10:48:17 +0000
 
-
---5h22eunerpt5ukcp
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-MIME-Version: 1.0
-
-On 09.12.2026 10:37:24, Zelong Dong wrote:
-> >> +static void flexcan_top_level_init(struct flexcan_priv *priv)
-> >> +{
-> >> +	u32 reg;
-> >> +	struct flexcan_top_regs __iomem *top_regs =3D priv->top_regs;
-> >> +
-> >> +	reg =3D FLEXCAN_TOP_TS_EN | FLEXCAN_TOP_TS_EXT_TICK_EN |
-> >> +	      FIELD_PREP(FLEXCAN_TOP_TS_TICK_VAL, 10);
-> >> +	priv->write(reg, &top_regs->ts);
-> >> +
-> >> +	reg =3D priv->read(&top_regs->ctrl);
-> >> +	reg &=3D ~FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 0x7);
-> >> +	reg |=3D FLEXCAN_TOP_CTRL_GLITCH_FILTER_EN |
-> >> +	       FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 2);
-> >                                                                ^
-> > Please define a constant for the "2"
->
-> sorry, this is a bit misleading, it should mean a count for glitch,
-> which is a pulse width which will be filtered.
-
-> so I update this macro name to FLEXCAN_TOP_CTRL_GLITCH_FILTER_CNT.
-
-That makes sense. How did you come up with the value 2 here?
-
-[...]
-
-> >>   		clk_ipg =3D devm_clk_get(&pdev->dev, "ipg");
-> >>   		if (IS_ERR(clk_ipg)) {
-> >>   			dev_err(&pdev->dev, "no ipg clock defined\n");
-> >> @@ -2145,6 +2210,12 @@ static int flexcan_probe(struct platform_device=
- *pdev)
-> >>   	regs =3D devm_platform_ioremap_resource(pdev, 0);
-> >>   	if (IS_ERR(regs))
-> >>   		return PTR_ERR(regs);
-> >> +	top_regs =3D devm_platform_ioremap_resource(pdev, 1);
-> > Add a quirk to indicate that you need the top registers. Use
-> > devm_platform_ioremap_resource_byname(), adjust the bindings dts, too.
-> ok.
-> > Is there a more descriptive name than top available from the data sheet?
-> "top-level" is form <FlexCAN Controller Integration Guide>.
-
-Thanks, is this document openly available? If so, please add a link to
-the commit message.
-
-regards,
-Marc
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: phy: invalid D1 fallback compatible for
+  Allwinner A733 USB PHY
 --
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
---5h22eunerpt5ukcp
-Content-Type: application/pgp-signature; name="signature.asc"
+commit 541e97d71bff4adfcdf73fae902ec29032e20d4a
+Author: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
 
------BEGIN PGP SIGNATURE-----
+dt-bindings: phy: document Allwinner A733 USB-2.0 PHY
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxkwfwAKCRDMOmT6rpmt
-0h1qAQCovwqTCXtzJpIDpsHQYK99sCvbAC3Rto58G70MRcbULwD9EJ0AEH+neo99
-SSSUWsYS2Bvr76PMd+7AR/oOkfosdwU=
-=N9E/
------END PGP SIGNATURE-----
+This commit adds the allwinner,sun60i-a733-usb-phy compatible with an
+allwinner,sun20i-d1-usb-phy fallback and adds a third "bus" clock required
+on the A733.
 
---5h22eunerpt5ukcp--
+> diff --git a/Documentation/devicetree/bindings/phy/allwinner,sun50i-a64-u=
+sb-phy.yaml b/Documentation/devicetree/bindings/phy/allwinner,sun50i-a64-us=
+b-phy.yaml
+> index 580c3296a18d7..d9e4484c2a3b6 100644
+> --- a/Documentation/devicetree/bindings/phy/allwinner,sun50i-a64-usb-phy.=
+yaml
+> +++ b/Documentation/devicetree/bindings/phy/allwinner,sun50i-a64-usb-phy.=
+yaml
+> @@ -23,6 +23,7 @@ properties:
+>            - enum:
+>                - allwinner,sun50i-a100-usb-phy
+>                - allwinner,sun55i-a523-usb-phy
+> +              - allwinner,sun60i-a733-usb-phy
+>            - const: allwinner,sun20i-d1-usb-phy
+
+[Severity: Medium]
+As reported by Krzysztof Kozlowski on v1 [1], is allwinner,sun20i-d1-usb-phy
+a valid fallback compatible for allwinner,sun60i-a733-usb-phy?
+
+Software matching the D1 fallback in sun4i_usb_phy_probe() never enables
+the third "bus" clock gating phy_ctrl, so reads return zero and writes are
+dropped when the OTG bus gate is off.  In addition, sun4i_usb_phy_init()
+deasserts PHY reset before clearing SIDDQ.
+
+Because the D1 fallback cannot operate the A733 PHY properly, should
+allwinner,sun60i-a733-usb-phy be a standalone entry in the top-level
+compatible enum instead?
+
+[1] https://lore.kernel.org/r/20261030-adaptable-vagabond-skylark-bacc90@qu=
+oll
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209104025.8420=
+1-1-vinicius.eduardo.pedrosa@gmail.com?part=3D1
