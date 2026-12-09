@@ -1,56 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836014;
-	b=yKg2yRzCPq10ZGEktk4aoJMpHu2y9lXkuGSGSYy/Mc+cZpg/YVP71vX9iWXuAD+eZdkq
-	 57Qh8280xeHxjpqchmYAmaeBpUY6s4YYiEu2ottjU7+biA9CiqgEinwZ3sTMJEBaFsX0t
-	 f12W7TCfCpieY0eDrxoeSIGdV62Fyr7Dm/HjvT5IpnjwX/ZQ5bzYIdX5sQn1QOEvyrIGX
-	 cxD/B38TBr41alo3vqEZdH8s8f4twZeYxciPCu8K2NPMUf7RqbToPTrGSgT4CF9i2LfoD
-	 HBV2kYrC51c+ZvLkTCJBuwx5WjDJvp1BaZR45JBThpRjANoD4tB4yzjhiDq8yGeXcJg==
+	t=1796836213;
+	b=iYOR8XiMpQg4t65QHtwym28iOV7BX12oLgANo/dixfzal2HDLPJz1FRYdchA4ke9/ZdQ
+	 3Ev7hY/vJ6RD58DsRhukFIe+vka1sxy2JE9+QTyHbs6aXqNDthSVc+UYiyPSpcwt/lLxx
+	 BrwMsI59aT65gwhhF1KmV7L1x4pI5sZPGdob81884iX7qCPjTql+qTev/CleWbtMuHLPO
+	 3KGHrBzTu68lieuTF1rrI+opfCB7ZMplFkAc11Y4JlL0Gqp0B5vY/E+hf6+JXxg0KY+IM
+	 XDHQ6/6Pt4yPKBeKWwcMjk0pivb2cX0JlvgBXBSWPrtqhLAJ92hfBbtG/RKIU8wEhzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836014;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BKBrSgLbYFmJ4Z4OMrRR+nAvqxqnWEux29XZzMpMnTM=;
-	b=KPjTDW22LKEP35zZUb3jUZVdEY6CXtSaz9wRQuQg7qMTrnN5pKJgFLI5Omw5i4EfO6zG
-	 xxdrZiOGoA7pW/mV9+Bij7+NGyWaIGxBBeezPp+pdm92NNdohQ6XYLgI5glUOi4xMYrp7
-	 jHUj0DBBgkQd/2NK4CXyed19Ap61K9aJ1kO6y+fDCysPBHF5olaaI/mv293LaxYBPcc7D
-	 5AuBa5nFKbn7KGhcTBRRWGKjdL9r5HszOLKvHgSWm8qMwVn3q5JkmeCoFfPsOurl2LjwQ
-	 DezDp+CaRfSrOsCYv6y/Uat+SajeElo/O+izlxagoX3kyL8U8NCWW50FFgbOG4BoHUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836213;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5u4Tvw2KWUfPJLdAh6ey5cKYLjIe3AI6Eec1FM9kIDM=;
+	b=iTcZqtWgAELWnNRn1cN5bLqOkbOoZau7Fu3yfZPDWAu+dk3RJzNZuTZQnFGdAe9x7818
+	 LJK5Xv9J+yjWoYsz2nuKTaB4QlNgdiBqmHad3Gu5blmFcGzDXp/5W7OusQ726FhrzZ6o/
+	 b0qfCHB0pL6VXsTo1KFaRlx3NrSP2/oCjfwGNI/X2nB7aGYn426aD+pCcGeei0u5S6+XG
+	 sLCpnkO5A+T8rP9zKs4Q9LTXYSBlzV2u0EqlAiEhZAkoJs3iHcprCaNzEDft+izGJWlcl
+	 Eyzl1BzeeC7fKWv9UVsP5OEaUb+KgfW8ZPEQ9lbNVkZfygD9+xrzODvUQoQLftHHLuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WH30m+O1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJ+tGVpJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 798E1606A31D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 17:06:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD4B606A32D;
+	Wed,  9 Dec 2026 17:10:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WH30m+O1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C2D91F00936;
-	Wed,  9 Dec 2026 17:06:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJ+tGVpJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BECC1F00936;
+	Wed,  9 Dec 2026 17:10:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836014;
-	bh=BKBrSgLbYFmJ4Z4OMrRR+nAvqxqnWEux29XZzMpMnTM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WH30m+O17C9i+hb7+FbAwPnkevPCRTOmvDtI7YafWLBJmNEKzYWCpsT3tk2MhPSQC
-	 JjpewQobmySFnG3AoEogEPbwjlxoqzGwccETBNP0XZYjjeLwMd+rZnzlQeJHdP9tLJ
-	 Y/7oVpfxl2cPSAq4030j6tT/SPH7EiU+LUGx0IYvvkA+rpmSP0YZiyirudTycBtv9a
-	 vogUKw777FfR36KoYXXRF50TNnxjrCt/zj8J8iDSOk+xKs9b1yiEmqk9zKXESNky9B
-	 7KjJ5bDjhFnavxpakADGJ2WylRmXq7UK2Bbyqm5ZJCdhJsoKFI6glfEYTJrysaYcqw
-	 YWDE3+oXRhEyw==
-Message-ID: <sashiko-outbox-259238@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] iio: pressure: add driver for InvenSense ICP-20100
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?UGV0ciDFoHRldGlhcg==?= <ynezz@true.cz>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209165318.3819642-3-ynezz@true.cz>
-References: <20261209165318.3819642-1-ynezz@true.cz>
- <20261209165318.3819642-3-ynezz@true.cz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796836212;
+	bh=5u4Tvw2KWUfPJLdAh6ey5cKYLjIe3AI6Eec1FM9kIDM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KJ+tGVpJ0LxnNQGWKEX5DtXpVqQ+MlFTpeRIw9qmw1yhG5/IBhIRHl6+3ft484KGa
+	 7GouqXts3vCxY/1jxYmDY5+T30V6CuZzA4pNVKLph6uVgbVyu/jZpk4gXBmAEWUEzx
+	 +VevcThSCp0+lp8gricH+VFbHKDUb+fhXig2+2K/kwBI9JHtNE5jvfPRzfUGoVTqto
+	 SFMcmtadKE5P4I/e/SV+NMrB48nDlFmp9+TH/mohtlYI+BsyuzsntzKI9XLESK783Z
+	 xRG5LO8IO1k9AGf+kYNKI3xwC9fDUFwqW0c5pWhxA9Uxc0LS1qNlUeQsyuibbuS3Dy
+	 NOa787HDdHtEg==
+Date: Wed, 9 Dec 2026 11:10:09 -0600
+From: Rob Herring <robh@kernel.org>
+To: Guo Ren <guoren@kernel.org>
+Cc: Drew Fustini <fustini@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+	Radu Rendec <radu@rendec.net>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Inochi Amaoto <inochiama@outlook.com>,
+	Inochi Amaoto <inochiama@gmail.com>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	Chen Wang <chen.wang@linux.dev>, linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-csky@vger.kernel.org
+Subject: Re: [PATCH 2/3] dt-bindings: interrupt-controller: Add
+ csky,c900-aclint-sswi compatible
+Message-ID: <20261209171009.GB2241606-robh@kernel.org>
+References: <20261129-sswi-v1-0-003d9b8b9588@kernel.org>
+ <20261129-sswi-v1-2-003d9b8b9588@kernel.org>
+ <aw0W2Zi9XcDYZ4MP@thelio>
+ <20261207201827.GA3027345-robh@kernel.org>
+ <CAJF2gTSGT=2aZssJRr2FGZHdo9ewGd6AYxjLDFkdpMBUk_3RLA@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,115 +72,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 17:06:53 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAJF2gTSGT=2aZssJRr2FGZHdo9ewGd6AYxjLDFkdpMBUk_3RLA@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] iio: pressure: icp20100_init() aborts probe on -EIO from
-  wake-up NACK
-- [Medium] iio: pressure: icp20100_measure() flushes FIFO before
-  MODE_SYNC_STATUS
---
+On Wed, Dec 09, 2026 at 02:56:32PM +0800, Guo Ren wrote:
+> Hi Rob and Drew,
+> 
+> Thanks for the review, and sorry for not explaining the rationale in
+> the commit message.
+> 
+> The proposed csky,c900-aclint-sswi compatible is intended to reflect
+> the vendor attribution for the XuanTie IP. XuanTie is the RISC-V
+> processor brand of C-SKY Microsystems Co., Ltd. C-SKY and T-Head are
+> now separate companies, and the XuanTie brand and C9xx processor IP
+> are under C-SKY. The relevant company information is available on the
+> XuanTie website [1] [2].
 
-commit 7d887dc2b9711acec30283e6671440d12b968378
-Author: Petr =C5=A0tetiar <petr.stetiar@prplfoundation.org>
+We generally try to avoid brands being a vendor prefix.
 
-iio: pressure: add driver for InvenSense ICP-20100
+> JEDEC JEP106AB also lists C-SKY Microsystems Co., Ltd. for
+> manufacturer ID 0x5b7. This is the basis for using the csky prefix.
+> See JEDEC JEP106AB [3].
+> 
+> The motivation is therefore vendor attribution; the patch does not
+> describe a hardware change. By marking thead,c900-aclint-sswi as
+> deprecated, I intended to prefer the C-SKY name for new device trees
+> while retaining support for existing DTBs.
 
-This commit adds an I2C IIO driver for the InvenSense ICP-20100 barometric
-pressure and temperature sensor, supporting direct single-shot reads via
-forced Mode 4 conversions.
+If we tried to track *current* companies (and marketing part 
+names/numbers), it would be a mess. So we don't. You are stuck with the 
+existing names. The names are nothing more than a GUID. Don't read more 
+meaning into them.
 
-> diff --git a/drivers/iio/pressure/icp20100.c b/drivers/iio/pressure/icp20=
-100.c
-> new file mode 100644
-> index 0000000000000..39fd3262fb28b
-> --- /dev/null
-> +++ b/drivers/iio/pressure/icp20100.c
-> @@ -0,0 +1,503 @@
+For new stuff, go ahead and use the current marketing names (or not). 
 
-[ ... ]
-
-> +static int icp20100_init(struct regmap *map)
-> +{
-> +	unsigned int value;
-> +	int ret;
-> +
-> +	/*
-> +	 * DS-000416 section 5.4: clock the I2C interface awake. It may
-> +	 * still be unable to acknowledge the first address after reset.
-> +	 */
-> +	ret =3D regmap_write(map, ICP20100_REG_MASTER_LOCK, 0);
-> +	if (ret && ret !=3D -ENXIO && ret !=3D -EREMOTEIO)
-> +		return ret;
-> +
-> +	ret =3D regmap_write(map, ICP20100_REG_MASTER_LOCK, 0);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Can this abort probe when the I2C controller reports a wake-up NACK as
--EIO?
-
-Several in-tree I2C controller drivers (for example i2c-imx-lpi2c and
-i2c-ocores) return -EIO on NACK rather than -ENXIO or -EREMOTEIO, causing
-icp20100_init() to fail without attempting the second write.  Tolerating
--EIO or relying on the second regmap_write() avoids these probe failures.
-
-[ ... ]
-
-> +static int icp20100_measure(struct icp20100_state *st, u8 *sample)
-> +{
-> +	struct regmap *map =3D st->map;
-> +	int ret;
-> +
-> +	if (!st->settled) {
-> +		/*
-> +		 * Stop any prior measurement before flushing stale data on
-> +		 * rebind or after an interrupted transfer (section 6.3).
-> +		 */
-> +		ret =3D icp20100_set_mode(map, FIELD_PREP(ICP20100_MEAS_CONFIG,
-> +							ICP20100_MEAS_MODE4));
-> +		if (ret)
-> +			return ret;
-> +
-> +		fsleep(10);
-> +		ret =3D regmap_write(map, ICP20100_REG_FIFO_FILL, ICP20100_FIFO_FLUSH);
-> +		if (ret)
-> +			return ret;
-> +
-> +		/*
-> +		 * DS-000416 section 6.3: with FIR off, discard the first pair
-> +		 * after changing MEAS_CONFIG. Keep Mode 4 between triggers.
-> +		 */
-> +		ret =3D icp20100_convert(map, sample);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	ret =3D icp20100_convert(map, sample);
-> +	st->settled =3D !ret;
-> +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Can ICP20100_FIFO_FLUSH run before the standby mode write has synchronized?
-
-icp20100_set_mode() polls ICP20100_MODE_SYNC_STATUS before writing
-ICP20100_REG_MODE_SELECT and returns without waiting for the new mode to
-sync.  If a prior measurement is still in flight on rebind or after a
-timed-out read, it can push a stale sample into the FIFO after this flush.
-
-The discard icp20100_convert() then sees a non-zero ICP20100_FIFO_LEVEL
-and consumes the stale sample while its own conversion is still running.
-The second icp20100_convert() reads that unsettled sample and sets
-st->settled, leaving subsequent reads permanently lagged by one sample.
-
-Polling ICP20100_MODE_SYNC_STATUS after the standby icp20100_set_mode()
-and before writing ICP20100_FIFO_FLUSH would ensure the prior measurement
-has stopped first.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209165318.3819=
-642-1-ynezz@true.cz?part=3D2
+Rob
