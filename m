@@ -1,56 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831145;
-	b=p6aYZGqfS3mBweC2P4t4T/O+YQIO+5ppXNNrXIsHsxEhklW27lkCeh8OKACUpG5lEvLc
-	 Bhr78efwO5RDmSI+c/WaiKXQBSlnmYSFS2EzlH1NMPREAcE9xx1rBnDvcwmXZBdLCCb+z
-	 Rl6FAyepb5PAeAauU0nuXe90TdvbU2/S2jyau8n7Vyc/O7K514c6Yfd982Auz4tDDEfx/
-	 YxMYRjDvFOc9Z0o/EamBCi+cxyl5hWwH6j8rvTRDyrtCHePL5Org8Nbb029T1oOMipmHS
-	 lcypjvVdjRj+HPqQy58BSqyzJqXXzKNbJznM/8klIq0xbuKWhdbatuIW9rbJdxxIFkg==
+	t=1796831164;
+	b=1n5togbjdvkqDK8mSSrTRRyHSOZdWnDttZmGIhd+qO42zUXvmeitW/HdfLJNQRw4YmbN
+	 RtUIXviRFz9j9pwDXv6C3VYSvxjfPjTJJvUnq6D/nXvLV5eTiHXDd9sjVHv6e+Jxe9cTG
+	 PuQOzy13mG/xw+GAT5lg6L1EL1mupm7mBtDXpD/vVBe00F7K9LpkVL0EtuI2HGd3kcOHW
+	 JVztqqLOwIlXNMqE6Az+wmY3v5Si9tMc1x+OENHmDudUjp7edlD0j71o+6NAsvx60dkA5
+	 4UjaBJ+qew16HCHLjjUx83QRq1yePvlevkhCDx2xuURQHI+5uFF0uBZsjEEuThOGI8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831145;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WHAoiBirSkyG86Yz83jQPyuzx9+fYbgppLHB+LnRfgk=;
-	b=stFGwQ9Z5JQXnvZAoPP5+6nr3hs4PgNCoTsJBdVWyWcxh8AXFeh1hB33ghuB3euQRVIv
-	 ogd6n3mfqTsbGhKQd5Zg5l9+qPnj/r0K2cdY0KLOFKz3DEPt9nNf3pmoVOy7lBl1leaks
-	 /1y0pHZ0zprELpuUDM/Dhox/Wj4jxlrIOd6oj5gV2DMQnQJ2GoZo2TvDDr2OnpNgIGkOd
-	 4FVN/UJvfgKGXmgKzzNMam/WSIDi/6iykn5GuuwD84vzJOXCR8wXycBdIawJWJFB6ZgMr
-	 b8ywuxCRzVPt9K/Rrx26hh/jpNlG3KVUvADcYmU5qqBNupElMsUDR6BPc9YA9q+MJ2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831164;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=sxTGXALZJ7JENmVnMdzvft1KsGl7ybtEKAf6b74A10o=;
+	b=KX7nhazzytFSXLQlyPzl1FUqEYqNqL/aHwplZNNpVisMaBFj4UweKt8w528uJcW+Hic8
+	 79J1RzLU3sW3638ofi1MWzrngT/qKfxRKn3Lp9oAbsslw44g2gPGwHCFxIjV7iqtCMIrn
+	 uJtWMA/M2tuL0pezKUZBxib2c2OnZWBo6+P6apCfoIgCqv6YQTxb9SdjPLt1zHg+ZgRY0
+	 hwiGBkWqlpunBJG8U5gay8DAzhgEgctGaklbqDfyv6ZGm7oV9nanahFEudf6nnHmyw3dK
+	 W0gJtAhD4vpGlFu5nSXU4bHsIKXEsOF+bPzHwe9jOF+IOImcvfn+q8/+5px5jvd2RcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fP0Qi9Yp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XymdgO54;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MT38cNjd;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8956E606A33E
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 15:45:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F1E606A32F
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 15:46:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60F1E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fP0Qi9Yp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE2671F00A17;
-	Wed,  9 Dec 2026 15:45:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831145;
-	bh=WHAoiBirSkyG86Yz83jQPyuzx9+fYbgppLHB+LnRfgk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fP0Qi9YpQXaKqcNukhf9pAwv3i8FndhnblxsP1fsfJX5HAe0Oi4CiRelFn30W1G++
-	 i3sUw2F2DrjGbHeCONyNPLKatWw7ZD5Z1wr0nE4usSM22KiDO9LRONS93TMlI5fTlx
-	 aF1q8hhwf+dWT1gUb84yjQXynGmhpoxvycYLWaMFGujc1lNTSFV9UHkn4VnJ1Aq5zi
-	 +oEYGtwSaJyG7dsbyHAF24FuK1Zi0o+R+y9G0DPeg2tv09WFT/ZgwRpZn6mweQzEBC
-	 Gm0KY/VHEpUy6gycHstauHUO9wZn+5ZCWcwoROQteh8zkhJsIo3IoqxadHweBYO+zD
-	 7LixI9NpOnP5w==
-Message-ID: <sashiko-outbox-259090@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] reset: simple: add Metanoia MT2824 support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmVub8OudCBNb25pbg==?= <benoit.monin@bootlin.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-mt2824-reset-v1-2-7cf101ce9e1b@bootlin.com>
-References: <20261209-mt2824-reset-v1-0-7cf101ce9e1b@bootlin.com>
- <20261209-mt2824-reset-v1-2-7cf101ce9e1b@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XymdgO54;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MT38cNjd
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASmcZ3088610
+	for <devicetree@vger.kernel.org>; Wed, 9 Dec 2026 15:46:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=sxTGXALZJ7JENmVnMdzvft1K
+	sGl7ybtEKAf6b74A10o=; b=XymdgO54A2+aPhbf6f90dxTk4IREm5Rs+uEjKdBV
+	uUDgyzx+FBjcQ/ReTCIu1JutkB6onyiYTvJgUf0rfQyMZ82t3q9MUfSz8C/2fcOF
+	8b52XlamnutyPWFuPDFLUDjlIoj+jduKz9hE44RqflW2pFOUdJTEsoYupoPdfcpY
+	hlQqft0S68MsXO/NB/lt3fj4dJ1Km97Umb0H20oOfOHPbOujbWL8pPMhipO756s+
+	LaoO326TgrDGuk1KSGYw4WEpmR4KvA7698tzLW4AQvYWlfBtpHYITUujYAkdUnPN
+	Ymv80L6Qh5KPRg+z6hUowHVoyQmsEDfQlbefPlhDbua8Eg==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf173te2m-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 15:46:03 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55db3f05536so21547141cf.3
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 07:46:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796831143; x=1797435943; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sxTGXALZJ7JENmVnMdzvft1KsGl7ybtEKAf6b74A10o=;
+        b=MT38cNjdvT6hSISAwCcRv6knB3zfd3zh6OzQ8e2dbZSGPMhFwMuxPE6Q9s7xiiBDyT
+         2yclPeoPArM/6V4HdgbdocHfSuKwvfDhcw2tVU5HO8gXr3N2w+Gl0JfRTstYoVJZqvg0
+         qr4P5LnPGst570oSm/lcrMKI7YKoLhC0jXVLYy7AWHH8jnDU9jbVV8pxweybIyOXZ1jS
+         lSQud1xCM1yHayw7HSr5wT4DY85atMfx2Tpsqqskp/tMGwquuuQVhzxgxThDJQcaDBr2
+         qaZ+A65LbG1gBOjoYbqOvTqkJSBhsw+LPIePWREix6KX52eukdzMMG/jdSFEZeDnGLc3
+         mfpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796831143; x=1797435943;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sxTGXALZJ7JENmVnMdzvft1KsGl7ybtEKAf6b74A10o=;
+        b=fQ+l6kVbU5QFQn4sjG3RWB7z9HUegevzWJC4gk2YMYAqxZacv1hOTulApr/5ERScqB
+         GiTrQv5+4a23YZqsT1qhQy5pK5oLYFt6XM8bWbi9VJFTVhhMReJvcQYdkMMris3j4Wn+
+         OnvC+MelgjL/lB4g79m+r8er+VNUkVCNu39bM84RvtffazFcBGcoicUcC0iTvMj0hUvL
+         2EAA7oK/8USPTm8PgZdoZdQNU0M9qho6eaomIks0XSpBoL4fIchttWtMcSxjzkS5EA1x
+         cXNYjIshdM7PdjBMFBEkp3uAuB3MfTqZx9J1Db1WDyx7Imo6qQjDUBDv+d5X6lRLW81E
+         TEsw==
+X-Forwarded-Encrypted: i=1; AL+hErHDNQiRzKL9wZKD+RH4/CIxgI81gdpFCkGA30bw44hZy03c6FezA+1O1F+rk67QhOjkUzej0byqL1Y/@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKPbwE2ZE+DBR20gP/mEddoDO48woQ830t/8FrolZ95vY6Lyxf
+	mnk20ghTQkDhXNaOBfbEV01iHvSQ+wZHA1/IIxm/g0D5XdMiBLwiicZFyKBlyQXh5BhvUtW5tk5
+	XXOUvVFHijX65sfFg0KxhwGGmb0zDxkjqgSKpAnSjw+HKpHkMA7GhiKIIz2soS3KK
+X-Gm-Gg: AZFdTZeoXwejmeq5on/XPlDWpg5TcOneXOlvLGVAKlZOB53oni06XHoUpAjG4jg4+Em
+	ul/qGig/SHJmMsnZQCqIlSJzxDNiIwc0AGMqDLra8asC37vOgMm69glhI4tKb5NKjT7+peMt5Zs
+	seBNRuo7uPXR+AFbcknwwPoGe+AXMaiJQBlO1FcJnMT2fqQ/ienrCCPJaPOzT6r4d92sxetdGjQ
+	EIgMlb3lYv0pSCE6cDIW5RRukYSrjsvTxYBgnQgaeyndBvKFWrki5x0BQnXF4ELccJln2xO12v2
+	Cy5zxr/fxXQymhDUmlk7NnOjCmrP223SeqkCUsU6dyfKt6CH/JXNwzYu9RYmSpgALfP0MrGb0ln
+	SOgrdeIcmEaRkECZRep3LSkrYMb2MmleK+Ch9OwpAfFfRVRpVJwp9gs/4jQurLgZXT1tj
+X-Received: by 2002:a05:622a:408b:b0:536:c00a:b7a2 with SMTP id d75a77b69052e-55e7da50926mr41899991cf.46.1796831142443;
+        Wed, 09 Dec 2026 07:45:42 -0800 (PST)
+X-Received: by 2002:a05:622a:408b:b0:536:c00a:b7a2 with SMTP id d75a77b69052e-55e7da50926mr41899291cf.46.1796831141874;
+        Wed, 09 Dec 2026 07:45:41 -0800 (PST)
+Received: from mai.linaro.org ([2a05:6e02:1041:c10:2e9d:5648:516b:2d75])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ed0bfd8sm51769655e9.0.2026.12.09.07.45.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 07:45:41 -0800 (PST)
+Date: Wed, 9 Dec 2026 16:45:38 +0100
+From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+To: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>,
+        Guru Das Srinagesh <linux@gurudas.dev>,
+        Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+        Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Alim Akhtar <alim.akhtar@samsung.com>,
+        Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
+        Stanley Jhu <stanleyjhu@google.com>,
+        Herbert Xu <herbert@gondor.apana.org.au>,
+        "David S. Miller" <davem@davemloft.net>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        Amit Kucheria <amitk@kernel.org>,
+        Thara Gopinath <thara.gopinath@gmail.com>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Georgi Djakov <djakov@kernel.org>,
+        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+        Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+        linux-usb@vger.kernel.org, linux-phy@lists.infradead.org,
+        linux-scsi@vger.kernel.org, linux-crypto@vger.kernel.org,
+        linux-pm@vger.kernel.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v4 07/12] dt-bindings: thermal: qcom-tsens: Document the
+ Halliday Temperature Sensor
+Message-ID: <axl3oiFRf6zPAylk@mai.linaro.org>
+References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
+ <20261130-halliday-dts-v4-7-8bd36ef89b74@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,44 +152,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 15:45:44 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-halliday-dts-v4-7-8bd36ef89b74@gmail.com>
+X-Proofpoint-GUID: yl48OnBHyTwfFBtpAiFMY1CHuzPAE13O
+X-Authority-Analysis: v=2.4 cv=Ut72pOwB c=1 sm=1 tr=0 ts=6b1977bb cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
+ a=pGLkceISAAAA:8 a=FpJZ3zaJYtZe58H0xY4A:9 a=CjuIK1q_8ugA:10
+ a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1OCBTYWx0ZWRfXywgpMIjP4UBx
+ h5dQa3y4HoVyfloKYOIOF+2kbFx8ag6g8CwLdM5DRUU9ZgYsKHufKk4kEr6juGcsGgRDvGccE0L
+ dCm78dPSXTirTqXNFokoeDtKqlpIAps=
+X-Proofpoint-ORIG-GUID: yl48OnBHyTwfFBtpAiFMY1CHuzPAE13O
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1OCBTYWx0ZWRfX2d3qHxsccAcZ
+ jL6fdtHdCrk9kWF0e+UKrCLXRX+Uf82/Lo73B0Uv0wLo65a+bXUefcczyHu2BIGtFyoYseNKX04
+ G5Y9kMmwwC5EbRkqNQnI1NyjJLp43GBmkD9b2BEwKtYTX0lE5ZGn7VhBBvke8ymooE+aNmi9GPz
+ KxyIniGkM2KJa+SDOjY/fNtGyrUU1U5kjUTl3owcSv2ETcOAO2Lx+wVSSjhzi6btoJqF5cxvcbc
+ DcMyzWxl/bpLhIkVdhSKOKHBoK9TwqD3dgCR1lc6tKfm7j0zA1WtsMkh2wd87+x07dsJB7YqRlq
+ gAA4wMIyYX1+A1HMYov1YGOome+wQByAG7qezpR4OqwV7rr5KzfTurDishzLnVurv5qtceFVCXU
+ QsY70yTIQdN3cW4oI3tHlbfVtJ/ZxUvbRejsh1j69TxRYNidBkR86UentJKL3GbsTOmx1QzoUsN
+ Di5jzb9I9MIDYQpN1jw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 impostorscore=0 phishscore=0 bulkscore=0 spamscore=0
+ malwarescore=0 adultscore=0 suspectscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090058
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] reset: RESET_SIMPLE default references undefined Kconfig symbol
-  ARCH_METANOIA
---
+On Mon, Nov 30, 2026 at 01:46:21PM +0000, Stanislav Aleksandrov wrote:
+> Document the Temperature Sensor (TSENS) on the Qualcomm Halliday SoC.
+> 
+> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+> ---
 
-commit a6694a891be5cb3b230f9673570bf9db23a6d5f8
-Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
-
-reset: simple: add Metanoia MT2824 support
-
-This commit adds support for the Metanoia MT2824 reset controller to the
-reset-simple driver and adds ARCH_METANOIA to the default list for
-RESET_SIMPLE.
-
-> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
-> index eda9c698a95f3..b42768d7b88ae 100644
-> --- a/drivers/reset/Kconfig
-> +++ b/drivers/reset/Kconfig
-> @@ -297,7 +297,7 @@ config RESET_SCMI
-> =20
->  config RESET_SIMPLE
->  	bool "Simple Reset Controller Driver" if COMPILE_TEST || EXPERT
-> -	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_REALTEK || A=
-RCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) || ARCH_SUNXI || =
-ARC
-> +	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_METANOIA || =
-ARCH_REALTEK || ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) =
-|| ARCH_SUNXI || ARC
-
-[Severity: Low]
-Is ARCH_METANOIA defined anywhere in the tree?  Because no Kconfig file
-defines it yet, this default clause has no effect and causes make
-kconfig-sym-check to fail on the undefined symbol.  Should adding
-ARCH_METANOIA here wait until the symbol is introduced?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-mt2824-res=
-et-v1-0-7cf101ce9e1b@bootlin.com?part=3D2
+Applied, thanks
