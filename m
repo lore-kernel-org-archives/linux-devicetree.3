@@ -1,107 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804065;
-	b=hF0/Sw8DOIp3BvrY+S3bYss4S33VdJWcPjdK5/fXd5P/wlpKdWXv5t9GVcEUasHaJd8a
-	 Y34IlExvSc9T8ZqD2KmwU0+Y+dNtIwg1rqt8InD3y43v7V4lLP/fHUCsaX5ABOrR3Ibni
-	 N/TKkAlSA7PWSY5Nw0nDAVaxwd/IxEtRq08Xr8RlbCEdfvtxv7WDTXFw6Y8dr2etj5ZhE
-	 Qcee48m6Fkku92RfYlmwWWZN1zPhWf6A8G1wNEOw61oG5N6tZ1DG63KagUeGNqcOPxI2p
-	 5ShaeNX09cGKKME6PmJTcNF+3z468aP8JSH3wGf3yCA77QbiYWsp24DaGcN0d4A/efA==
+	t=1796804164;
+	b=lB87ykbXqCtsN7HgfyunXAKt5ctLG1eYqSy8Yavne5Ms0ndFmJU12CYeOFxpVrCykGiU
+	 fXpirpgzRFq2e2z3m9ZqutGdYcJNbSO79iHSQA/cestcWqjCDhYrE6fh1HMH9I1qLGfOF
+	 pnh/k9EeTnx8S4M8Rb9XtcV6LJ618ia0VNzl1kruCjJt2EVJDTgjMPQUSBkhip3b4v5pL
+	 5lgyJ5TWWfmnVbGa//gFZpRWZYOKYx8YeGUm5EKSnow+RKTHjEEX/qGLcHw+ecjhwmqau
+	 h5QkXYCwbEWc/0lT4WlRIgeaa2Vk053UD/vv9K8i9zBH5Ka4Ztanb5olOndN8Ne/9OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804065;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3NrbLJ49sYp5bZhVis/oQ0HKqOvd3PyFTFnvAOxCq1c=;
-	b=3GUDd66f8ZPILx0pytDaV2h2l2yq9Me4AD+yvWPJNqWRGK1X/mXy7QCf+qf1HOnOm22C
-	 VBrH/up7YOfmLtrIDycJur+2RvOguxMcuErAeAPnvE/OSWKjZhCTofU47iOV0W1KL6Po0
-	 D6jg693qIYSY7pGxYMf3MXbu69A/wN0f3R0uHidp04/N6b0iLK8NgO1YJJ76vf2+zGvCJ
-	 0Wp6z00R2Qp+0Ugq8T/8sLlgrtnfmZZr4M8WVP3BMos09OVe7O7xWe7iuusICiegg9U8W
-	 kT96H0jJMtFSTbvLV+NiiZXBCcvVwCzCh13F+KVuGcOSKUAhOVbK1hs2sM85pwj7NAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804164;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=+9BvQzkNuLrv5sw1TmooSrKyFexrupe+C4fgTh4C+Cw=;
+	b=1Ixhu7d8xHOKeBVq2eNsvrXnJp9FL7s2otlCaPbKpCmysENHaN+iUoXIYy/vEVyTjbBT
+	 oDeqdF6I82Y44Y3vaxnWRhOtRdfYLH7u1VFNGvQ7Cbeq+PBcbkiyQuKpnBtJvPv7yP2hk
+	 m+NF1QcxoavFyMGpX5i/gv6K4iLLbb+1FU0Hz2yFhiQz0A2gM9EVOAhCKt3eOLWUAcEw3
+	 UhFj6HS9cYXxuU+D/xBaIxQKV7tcL9IZnPJ2R6xXUOVCunDdKR+qHnc/4gpjcXIr/Cda0
+	 84sWLqppjrbMcymNASa9PRRQhoTwDIl3aTuWTuC+vJ6OyAk+KiDel4wJ83T8GnQepkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fEfGZv4h;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1DWZ6rF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C51C7606A336
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 08:14:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C51C7606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 423A0606A31D;
+	Wed,  9 Dec 2026 08:16:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fEfGZv4h
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c55725f83eeso74014866b.0
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 00:14:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796804063; x=1797408863; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3NrbLJ49sYp5bZhVis/oQ0HKqOvd3PyFTFnvAOxCq1c=;
-        b=fEfGZv4hhK+k5wrpWKRqX5qWUk5lC3wkDxDALXQyUmKjimFcSFJwg2RaHnLdvo5SJw
-         AAaYXOUJBPSKBv5tigRgHtjCeFXanCV1+Fus2aTH9xpi8qKtltGSXMu1cH/xr8Pa5oSf
-         fP9NSbqnxM6bNgjoPjuCbBYG2Wy5pYxkK+/6YD27670aVcV4F+icmwP2zzA+wW3IKQw0
-         3ZSSsY6/VpKzvZ683TQv0n9pGqMG7D3mbslViOmOLIeVYs1JbB3yLDSD2/qL+KHBnFxv
-         2eUyxE2o4uPHLAyVkDJrHZ/gSuxQRu8hw8c3nEiOKzBJctCXN8+3t3FIz7l/WZztb9PH
-         RseA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796804063; x=1797408863;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3NrbLJ49sYp5bZhVis/oQ0HKqOvd3PyFTFnvAOxCq1c=;
-        b=nuHP3p6AOR573e7tRN09HKkBDRHhOU9I0ymszreWx/B+Gv+D2lNNjy7cNZJmH43sg3
-         kZVyo5tpVhddZWgJFaIas/bixvrfW0uOwCFHAahkkCg12MjScqDXNGOIbQdVvey49eRi
-         SXNal/5/6Ye0O1tnVLsGcQNgyMn39vhjlIiMqjL6zQGTOlW707kYZbzTqlWv0DznlkXB
-         gewd+mij9YB+UZw7D5Q8K9Y+pRKxfv++XQ+gpTu7wjcDIbCVjNH8j02Ehb2gtTO1Ghd2
-         w+MrK90m3RiLOSyq55wjsrbWZtTVtgzYQprpNjn57dY8eXGVuViXWxUgDGGgICLx/43j
-         BGDg==
-X-Forwarded-Encrypted: i=1; AL+hErHVyn7SNlpXCWCBqr0BMbYAmB7XYXiTj6qSlynbNvO4iruSbU6eeJ3cQqu4QZEfTNKuDxzoAdkUP119@vger.kernel.org
-X-Gm-Message-State: APuU4Z+gqijlUTqtUAIzmAm2sO2Ph+CPJ/Z5yZqbZmPZQBfUIqY3my7Y
-	5ANM66I5k5Cc+R2DuT6mvJO5hFsLu7e6WM4mv+kCgBnzfDeSLXv+voUR
-X-Gm-Gg: AZFdTZdY+LfiDTRLm6k2PjfiQdLYVvCXXYEmMYyq46EzW35dZzHydbe16E4seyj3hBA
-	q3ZinmoMpdpb/ZkiCDeeNGU3lc01bn7IDj/U7axrhO2mg4NE0AdTHg6I7Mo0L1PQY/7trpeiJvF
-	0ck/A6J0R/q1NR2VnlBXI6c4TX38rczElkczrmZ1pQSC/dJ0qeeHoqM0lWtU1JaNJ+zUweblTlC
-	oO/hGvNqW1VGGSIE4FPaTE0Zqgcf53cZHJS++WiPLijiQZCL2jONQ7eOGlobuEUchHvTxGv8tLw
-	gEZDqdQ9VS6LOynYffFZIUVVwasNB43jwjNyXkFWvbl2Jg6nrRiFn3alkTsQCEDmjthuy7HO19v
-	yjQ119+bKLPNKbA1bBCkFl0FXiv13aioTGk6NcYZgiJScE/2XJuF/goElTT/ZJ1j1FC2k928XoN
-	Mx9ggMS9JkAoAX2rLyQisPQmETaTmOvpn7adberl+G8apUNh6D/J4atH/skM3fBlWdBiSJorpkH
-	ZFXlg2e+AWcMJYqUVfaNOB6oK5GEu8O1JNer8txsCq7zzJjgazp0thmPo0npPnuNRzL0rW8vZ26
-	7lrMxrWhx+l69eFEVBG6w/+TBQ==
-X-Received: by 2002:a17:906:c354:b0:c55:8a17:785 with SMTP id a640c23a62f3a-c55961b1b22mr105986466b.32.1796804063156;
-        Wed, 09 Dec 2026 00:14:23 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:c600:bfe9:2afd:b7e0:2df])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c1048dsm58099566b.46.2026.12.09.00.14.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 00:14:22 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: netdev@vger.kernel.org,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next 4/4] net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G
-Date: Wed,  9 Dec 2026 09:14:10 +0100
-Message-ID: <20261209081420.26328-1-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <b92038c4-b688-4734-b26d-ddf20c0ef9f2@broadcom.com>
-References: <20261207221352.64396-1-wafgo01@gmail.com> <20261207221352.64396-5-wafgo01@gmail.com> <b92038c4-b688-4734-b26d-ddf20c0ef9f2@broadcom.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1DWZ6rF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AA2A1F0092B;
+	Wed,  9 Dec 2026 08:16:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796804164;
+	bh=+9BvQzkNuLrv5sw1TmooSrKyFexrupe+C4fgTh4C+Cw=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=E1DWZ6rFhW2sqiLa18/GOkRuATUj7fNyfVAU5vSFixJtcR7XieOQAQUKkTssDtSq1
+	 YJ9RagM7cry7lQEca+CAXtgdQSIZYuI6KaUm4cwz3QNE1Dym69+E36zBa8Y9w+fKoX
+	 qcpXIsvs40NwZGsVKivwV9y807jul6Y9kRXG3KIOUm2r5ev+jjK1tenIFcVxWRlSVS
+	 HDYTEMI9RrUfmrW0++PeQqZWN8TBggqJu+rk2jbz6SD07wWYwgt3Rl2NTKCVs1GVNS
+	 lk0m/RWKo4wikeYssRWMGeJ3pXf78aqNROFUXoEbYvrZ6fvi7zUeqlgZFEixIW4A0S
+	 cYnROUyj3Sgqw==
+Date: Wed, 9 Dec 2026 01:16:01 -0700 (MST)
+From: Paul Walmsley <pjw@kernel.org>
+To: Atish Patra <atish.patra@linux.dev>
+cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+    Anup Patel <anup@brainfault.org>, Ian Rogers <irogers@google.com>, 
+    Rob Herring <robh@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+    Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, 
+    Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+    James Clark <james.clark@linaro.org>, Namhyung Kim <namhyung@kernel.org>, 
+    linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+    Conor Dooley <conor@kernel.org>, linux-kernel@vger.kernel.org, 
+    linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v9 12/20] RISC-V: perf: Modify the counter discovery
+ mechanism
+In-Reply-To: <20260807-counter_delegation-v9-12-58658104e487@meta.com>
+Message-ID: <8e3719f2-8a0b-b347-b2c1-f3d10797a558@kernel.org>
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-12-58658104e487@meta.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,37 +65,321 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-On 12/7/26 14:36, Florian Fainelli wrote:
-> I think you can use a few more checks here:
->
-> SGMII_STATUS (page 0xe6, offset 0x40) has PLL_LOCK, SPD_2P5G and
-> LNK_STAT, but the patch never checks them.
+On Fri, 7 Aug 2026, Atish Patra wrote:
 
-Good idea. In v2 I will poll PLL_LOCK after the PLL sequencer start and
-print a warning if it does not lock, or if SPD_2P5G or LNK_STAT is not
-set. I don't have the 53134 datasheet, can you tell me the bit positions
-of these three bits?
+> From: Atish Patra <atishp@rivosinc.com>
+> 
+> If both counter delegation and SBI PMU is present, the counter
+> delegation will be used for hardware pmu counters while the SBI PMU
+> will be used for firmware counters. Thus, the driver has to probe
+> the counters info via SBI PMU to distinguish the firmware counters.
+> 
+> The hybrid scheme also requires improvements of the informational
+> logging messages to indicate the user about underlying interface
+> used for each use case.
+> 
+> Signed-off-by: Atish Patra <atishp@rivosinc.com>
 
-> 0x14 would be port 4's MII registers
+Thanks, I updated this to use a bitmap to align with one of the recent 
+fixes, and updated it to apply, and queued the following for v7.5.  I'd 
+appreciate it if you could take a look to make sure I didn't break 
+anything.
 
-Yes. The 53134 has internal PHYs only on ports 0-3, and the vendor driver
-(sf2_platform.h, "sequence provided by 53134 AE") programs the IMP
-SerDes through this page. The writes do reach the SerDes: without them
-there is no traffic after a switch reset. In v2 I will use
-B53_PORT_MII_PAGE(4) with a short comment, and the existing defines from
-b53_serdes.h (B53_SERDES_BLKADDR, B53_SERDES_MII_REG(),
-SERDES_DIGITAL_BLK, FIBER_MODE_1000X ...) instead of magic values, as
-Sashiko suggested.
 
-> The datasheet calls this DETECT2P5_CTRL, a 32-bit register, bits 7:0
-> DETECT2P5_CTRL_VALUE. There is no "SGMII IMP enable" bit. The patch does
-> an 8-bit write of 1, so the macro names are misleading.
+- Paul
 
-OK, I will name it DETECT2P5_CTRL and do a 32-bit read-modify-write of
-bits 7:0. The vendor driver writes 1 there without a comment. Do you
-know what the value 1 means?
 
-Thanks,
-Wadim
+From: Atish Patra <atishp@rivosinc.com>
+Date: Fri, 7 Aug 2026 01:09:07 -0700
+Subject: [PATCH] RISC-V: perf: Modify the counter discovery mechanism
+
+If both counter delegation and SBI PMU are present, the counter
+delegation will be used for hardware pmu counters while the SBI PMU
+will be used for firmware counters. Thus, the driver has to probe
+the counters info via SBI PMU to distinguish the firmware counters.
+
+The hybrid scheme also requires improvements of the informational
+logging messages to indicate the user about underlying interface
+used for each use case.
+
+Signed-off-by: Atish Patra <atishp@rivosinc.com>
+Reviewed-by: Anup Patel <anup@brainfault.org>
+Link: https://patch.msgid.link/20260807-counter_delegation-v9-12-58658104e487@meta.com
+[pjw@kernel.org: updated to apply; switched to DECLARE_BITMAP; cleaned up comments and commit message]
+Signed-off-by: Paul Walmsley <pjw@kernel.org>
+---
+ drivers/perf/riscv_pmu_sbi.c   | 161 +++++++++++++++++++++++++--------
+ include/linux/perf/riscv_pmu.h |   4 -
+ 2 files changed, 122 insertions(+), 43 deletions(-)
+
+diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
+index 0509d31b5b74..e3d1e91654eb 100644
+--- a/drivers/perf/riscv_pmu_sbi.c
++++ b/drivers/perf/riscv_pmu_sbi.c
+@@ -66,6 +66,20 @@ static bool sbi_v3_available;
+ static DEFINE_STATIC_KEY_FALSE(sbi_pmu_snapshot_available);
+ #define sbi_pmu_snapshot_available() \
+ 	static_branch_unlikely(&sbi_pmu_snapshot_available)
++static DEFINE_STATIC_KEY_FALSE(riscv_pmu_sbi_available);
++static DEFINE_STATIC_KEY_FALSE(riscv_pmu_cdeleg_available);
++
++/* Avoid unnecessary code patching in the one time booting path*/
++#define riscv_pmu_cdeleg_available_boot() \
++	static_key_enabled(&riscv_pmu_cdeleg_available)
++#define riscv_pmu_sbi_available_boot() \
++	static_key_enabled(&riscv_pmu_sbi_available)
++
++/* Perform a runtime code patching with static key */
++#define riscv_pmu_cdeleg_available() \
++	static_branch_unlikely(&riscv_pmu_cdeleg_available)
++#define riscv_pmu_sbi_available() \
++		static_branch_likely(&riscv_pmu_sbi_available)
+ 
+ static struct attribute *riscv_arch_formats_attr[] = {
+ 	&format_attr_event.attr,
+@@ -88,9 +102,10 @@ static int sysctl_perf_user_access __read_mostly = SYSCTL_USER_ACCESS;
+ 
+ /*
+  * This structure is SBI specific but counter delegation also requires counter
+- * width and CSR mapping. Reuse it for now.
+- * RISC-V doesn't have heterogeneous harts yet. This need to be part of
+- * per_cpu in case of harts with different pmu counters
++ * width and CSR mapping. Reuse it for now; we can have firmware counters for
++ * platforms with counter delegation support.
++ * RISC-V doesn't have heterogeneous harts yet. This needs to be part of
++ * per_cpu in case of harts with different pmu counters.
+  */
+ static union sbi_pmu_ctr_info *pmu_ctr_list;
+ static bool riscv_pmu_use_irq;
+@@ -100,6 +115,11 @@ static unsigned int riscv_pmu_irq;
+ 
+ /* Cache the available counters in a bitmask */
+ static DECLARE_BITMAP(cmask, RISCV_MAX_COUNTERS);
++/*
++ * Cache the available firmware counters in another bitmask.  Using
++ * RISCV_MAX_COUNTERS for the maximum is overkill.
++ */
++static DECLARE_BITMAP(firmware_cmask, RISCV_MAX_COUNTERS);
+ 
+ static int sbi_pmu_event_find_cache(u64 config);
+ struct sbi_pmu_event_data {
+@@ -898,34 +918,44 @@ static int rvpmu_sbi_find_num_ctrs(void)
+ 		return sbi_err_map_linux_errno(ret.error);
+ }
+ 
+-static int rvpmu_sbi_get_ctrinfo(int nctr, unsigned long *mask)
++static u32 rvpmu_deleg_find_ctrs(void)
++{
++	/* TODO */
++	return 0;
++}
++
++static int rvpmu_sbi_get_ctrinfo(u32 nsbi_ctr, u32 *num_fw_ctr, u32 *num_hw_ctr)
+ {
+ 	struct sbiret ret;
+-	int i, num_hw_ctr = 0, num_fw_ctr = 0;
++	int i;
+ 	union sbi_pmu_ctr_info cinfo;
+ 
+-	pmu_ctr_list = kzalloc_objs(*pmu_ctr_list, nctr);
+-	if (!pmu_ctr_list)
+-		return -ENOMEM;
+-
+-	for (i = 0; i < nctr; i++) {
++	for (i = 0; i < nsbi_ctr; i++) {
+ 		ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_GET_INFO, i);
+ 		if (ret.error)
+ 			/* The logical counter ids are not expected to be contiguous */
+ 			continue;
+ 
+-		set_bit(i, mask);
++		if (cinfo.type == SBI_PMU_CTR_TYPE_FW) {
++			/* FW counters use SBI logical ids; skip any that collide */
++			if (bitmap_read(cmask, i, 1)) {
++				pr_warn_once("SBI firmware counter %d overlaps a delegated hardware counter, ignoring it\n",
++					     i);
++				continue;
++			}
+ 
+-		cinfo.value = ret.value;
+-		if (cinfo.type == SBI_PMU_CTR_TYPE_FW)
+-			num_fw_ctr++;
+-		else
+-			num_hw_ctr++;
+-		pmu_ctr_list[i].value = cinfo.value;
++			/* Track firmware counters in a different mask */
++			bitmap_set(firmware_cmask, i, 1);
++			pmu_ctr_list[i].value = cinfo.value;
++			*num_fw_ctr = *num_fw_ctr + 1;
++		} else if (cinfo.type == SBI_PMU_CTR_TYPE_HW &&
++			   !riscv_pmu_cdeleg_available_boot()) {
++			*num_hw_ctr = *num_hw_ctr + 1;
++			bitmap_set(cmask, i, 1);
++			pmu_ctr_list[i].value = cinfo.value;
++		}
+ 	}
+ 
+-	pr_info("%d firmware and %d hardware counters\n", num_fw_ctr, num_hw_ctr);
+-
+ 	return 0;
+ }
+ 
+@@ -938,10 +968,10 @@ static inline void rvpmu_sbi_stop_all(struct riscv_pmu *pmu)
+ 	 * which may include counters that are not enabled yet.
+ 	 */
+ 	for (i = 0; i < BITS_TO_LONGS(RISCV_MAX_COUNTERS); i++) {
+-		if (!pmu->cmask[i])
++		if (!pmu->cmask[i] && !firmware_cmask[i])
+ 			continue;
+ 		sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_STOP,
+-			  i * BITS_PER_LONG, pmu->cmask[i],
++			  i * BITS_PER_LONG, pmu->cmask[i] | firmware_cmask[i],
+ 			  SBI_PMU_STOP_FLAG_RESET);
+ 	}
+ }
+@@ -1199,16 +1229,54 @@ static void rvpmu_ctr_stop(struct perf_event *event, unsigned long flag)
+ 	/* TODO: Counter delegation implementation */
+ }
+ 
+-static int rvpmu_find_num_ctrs(void)
++static int rvpmu_find_ctrs(void)
+ {
+-	return rvpmu_sbi_find_num_ctrs();
+-	/* TODO: Counter delegation implementation */
+-}
++	int num_sbi_counters = 0;
++	u32 num_deleg_counters = 0;
++	u32 num_hw_ctr = 0, num_fw_ctr = 0, num_ctr = 0;
++	/*
++	 * We don't know how many firmware counters are available. Just allocate
++	 * for maximum counters the driver can support. The default is 64 anyways.
++	 */
++	pmu_ctr_list = kcalloc(RISCV_MAX_COUNTERS, sizeof(*pmu_ctr_list),
++			       GFP_KERNEL);
++	if (!pmu_ctr_list)
++		return -ENOMEM;
+ 
+-static int rvpmu_get_ctrinfo(int nctr, unsigned long *mask)
+-{
+-	return rvpmu_sbi_get_ctrinfo(nctr, mask);
+-	/* TODO: Counter delegation implementation */
++	if (riscv_pmu_cdeleg_available_boot())
++		num_deleg_counters = rvpmu_deleg_find_ctrs();
++
++	/* SBI PMU is only needed for firmware counters; delegation is independent */
++	if (riscv_pmu_sbi_available_boot()) {
++		num_sbi_counters = rvpmu_sbi_find_num_ctrs();
++		if (num_sbi_counters < 0) {
++			/* Keep going if delegation already gave us counters */
++			if (!num_deleg_counters) {
++				kfree(pmu_ctr_list);
++				pmu_ctr_list = NULL;
++				return num_sbi_counters;
++			}
++			pr_warn("Firmware counters unavailable (%d), continuing with %u delegated hardware counters\n",
++				num_sbi_counters, num_deleg_counters);
++			num_sbi_counters = 0;
++		}
++		if (num_sbi_counters > RISCV_MAX_COUNTERS)
++			num_sbi_counters = RISCV_MAX_COUNTERS;
++	}
++
++	/* cache all the information about counters now */
++	if (riscv_pmu_sbi_available_boot())
++		rvpmu_sbi_get_ctrinfo(num_sbi_counters, &num_fw_ctr, &num_hw_ctr);
++
++	if (riscv_pmu_cdeleg_available_boot()) {
++		pr_info("%u firmware and %u hardware counters\n", num_fw_ctr, num_deleg_counters);
++		num_ctr = num_fw_ctr + num_deleg_counters;
++	} else {
++		pr_info("%u firmware and %u hardware counters\n", num_fw_ctr, num_hw_ctr);
++		num_ctr = num_sbi_counters;
++	}
++
++	return num_ctr;
+ }
+ 
+ static int rvpmu_event_map(struct perf_event *event, u64 *econfig)
+@@ -1518,12 +1586,21 @@ static int rvpmu_device_probe(struct platform_device *pdev)
+ 	int num_counters;
+ 	bool irq_requested = false;
+ 
+-	pr_info("SBI PMU extension is available\n");
++	if (riscv_pmu_cdeleg_available_boot()) {
++		pr_info("hpmcounters will use the counter delegation ISA extension\n");
++		if (riscv_pmu_sbi_available_boot())
++			pr_info("Firmware counters will use SBI PMU extension\n");
++		else
++			pr_info("Firmware counters will not be available as SBI PMU extension is not present\n");
++	} else if (riscv_pmu_sbi_available_boot()) {
++		pr_info("Both hpmcounters and firmware counters will use SBI PMU extension\n");
++	}
++
+ 	pmu = riscv_pmu_alloc();
+ 	if (!pmu)
+ 		return -ENOMEM;
+ 
+-	num_counters = rvpmu_find_num_ctrs();
++	num_counters = rvpmu_find_ctrs();
+ 	if (num_counters < 0) {
+ 		pr_err("SBI PMU extension doesn't provide any counters\n");
+ 		goto out_free;
+@@ -1535,10 +1612,6 @@ static int rvpmu_device_probe(struct platform_device *pdev)
+ 		pr_info("SBI returned more than maximum number of counters. Limiting the number of counters to %d\n", num_counters);
+ 	}
+ 
+-	/* cache all the information about counters now */
+-	if (rvpmu_get_ctrinfo(num_counters, cmask))
+-		goto out_free;
+-
+ 	ret = rvpmu_setup_irqs(pmu, pdev);
+ 	if (ret < 0) {
+ 		pr_info("Perf sampling/filtering is not supported as sscof extension is not available\n");
+@@ -1639,13 +1712,23 @@ static int __init rvpmu_devinit(void)
+ 	int ret;
+ 	struct platform_device *pdev;
+ 
+-	if (sbi_spec_version < sbi_mk_version(0, 3) ||
+-	    !sbi_probe_extension(SBI_EXT_PMU)) {
+-		return 0;
+-	}
++	if (sbi_spec_version >= sbi_mk_version(0, 3) &&
++	    sbi_probe_extension(SBI_EXT_PMU))
++		static_branch_enable(&riscv_pmu_sbi_available);
+ 
+ 	if (sbi_spec_version >= sbi_mk_version(2, 0))
+ 		sbi_v2_available = true;
++	/*
++	 * We need all three extensions to be present to access the counters
++	 * in S-mode via Supervisor Counter delegation.
++	 */
++	if (riscv_isa_extension_available(NULL, SSCCFG) &&
++	    riscv_isa_extension_available(NULL, SMCDELEG) &&
++	    riscv_isa_extension_available(NULL, SSCSRIND))
++		static_branch_enable(&riscv_pmu_cdeleg_available);
++
++	if (!(riscv_pmu_sbi_available_boot() || riscv_pmu_cdeleg_available_boot()))
++		return 0;
+ 
+ 	if (sbi_spec_version >= sbi_mk_version(3, 0))
+ 		sbi_v3_available = true;
+diff --git a/include/linux/perf/riscv_pmu.h b/include/linux/perf/riscv_pmu.h
+index ecaa40370830..84d095f98249 100644
+--- a/include/linux/perf/riscv_pmu.h
++++ b/include/linux/perf/riscv_pmu.h
+@@ -15,10 +15,6 @@
+ 
+ #ifdef CONFIG_RISCV_PMU
+ 
+-/*
+- * The RISCV_MAX_COUNTERS parameter should be specified.
+- */
+-
+ #define RISCV_MAX_COUNTERS	64
+ #define RISCV_OP_UNSUPP		(-EOPNOTSUPP)
+ #define RISCV_PMU_SBI_PDEV_NAME	"riscv-pmu-sbi"
+-- 
+2.53.0
+
