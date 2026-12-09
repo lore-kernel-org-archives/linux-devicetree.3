@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809285;
-	b=aW0V63EyWP265SRYulQl2igbhhoZNit8AN2wdI5iqe3cAEw9tmnq7kgEhv5yPf9mghre
-	 f5Od015gAqCspWu4u/SfzX3LNmJJgbjSs2XYBZ8CPdZMp8qk290Gin7ZUhEEXI9RRE5Ic
-	 peI07W7ACpkpIF3sKuiCAhh9zyiJgMTcEVosDVjOJTk/TTGFwt6ybTtJP5gxOWbVy/SC0
-	 wCnJ98RNd/wNYSP0zaiahVh1UizVtB6FFuSAz+QNUIC3c9bniuvAkaKSgLCFweVylETKZ
-	 ofkPbQwLhJhs447wHm3fJTsZdFZUiQJJt8qCP7LSjtTgi8NK2AHIC/lhKUADHShmpFA==
+	t=1796809343;
+	b=LZJwk3ulRIu++CL4fWZPx8PdoNJfVoLGE5GSEWV+jZ/zvivFBkkKN6ptZhcJPgA3Er1u
+	 qBx8rlRJrGUhRcry27SD6ce8EiWFC/ZizAI+ztm5LyebmR4pBCfjrWF7JTVb8OW1Hj30I
+	 NGX4FbRPw+87kGW3QEphITsCIaThrlrYJcOsuW5jxqMkJHSFFcPk8yfbEqpPjvmrI+95G
+	 +xVW5HuPK3qKMR6c+35A39NMel7w283ObBOD88+BK40VZRSyHoRIu3BZKd5jJKyYAZf84
+	 TWhVSZUQXaG6OCOTau9llMHyMM8G9Dpk/r+C0pyu/hCjVcI95WOYkHlH7CuyrzfvACA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809285;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spamd-Result:
-	 X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=+gEOYYBqk/Ny0HEv86/Nun4SgKrG+FNO2ZGUmJOfQRM=;
-	b=vL46mjS6e1NEK9Yq/3ylgTRLnHu9DrYtT5e/pE7612VzXxicvZIOIkUu1bcg7UW9Pv+z
-	 pRlh7uo4to2NTmFTjcgCZ1SrI93/Sg/IRVzBM9NWkkPmymTFFbr9PzrZWJsVQpn5oB7VM
-	 fpbLmY8PejonC55+xvSiN+SicpNYPdT0nuu+TzGv/IQkQZRg5eGkugA3j6teTO/Q1m3oa
-	 csGd6piscj0KyX43RBAAoPDi4IZj2taTmgHKpF3jXoHq9JlD1vIChtPCqPAhxALoqI0Vh
-	 vD528bu6yWuvS0OmkBPlmVi2pTFJrAl24pE8O7LOE0ZujY/03esumOm7GW4f7v7xeZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809343;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qvif8KTRli6OCHM9Bkk81yz1aNTAiEo0ZTMWMwAqhY4=;
+	b=FMkMVRK2sMDBwhbxaEmck6LxNoZjDvq0nnJLISOZ9W3rTsnqhVA+qr5RtG0CkBX0/5MA
+	 tLVcsqPn70wGT8DCQ+4NoZQWbTyZRMuYezC4UFb+tBnY4KRrvkSrLDQX43/Ik88FR592h
+	 bQwhAyODxiChgYmcloesjBguZ66q5g5tHjzjsvHtVD4hu3cOj4mixm4HTTVGbPCBAp2Co
+	 0ac41J+4+nLvKDEFAxMtSPqcKcd1LuA29MYoMKMAw9uoA4Uba+z1+Aat5OBsfaEIG6fbA
+	 6/+NaaaTm8YsgV1mSyeT8nJ8UINysbL8U6sP9XY1QCPJ8DqZxIARNxCFQSiK7f2jU4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="GeVUclc/";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9JJmCpGd;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="GeVUclc/";
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9JJmCpGd;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRxQtia8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D28C606A33B;
-	Wed,  9 Dec 2026 09:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D28C606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4C77606A31D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 09:42:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=GeVUclc/;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9JJmCpGd;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=GeVUclc/;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9JJmCpGd
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id E146A226C9;
-	Wed,  9 Dec 2026 09:41:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796809282; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=+gEOYYBqk/Ny0HEv86/Nun4SgKrG+FNO2ZGUmJOfQRM=;
-	b=GeVUclc/evQV3xG38v2XFr/yRwtrpt7Hd7KUamxcoSqVyyb6Dv54IDlm1BcIEXEcLZPD1V
-	e/9GDY9E66RIKv38E2BFglbThiKPm3bnw7LvlbGOI1q9A7VZ6X7z77sANuF09vWHSpUMsM
-	xAuw22FKgiHK2FiAj8r9hjJckhr8drg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796809282;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=+gEOYYBqk/Ny0HEv86/Nun4SgKrG+FNO2ZGUmJOfQRM=;
-	b=9JJmCpGd3fm5pjDdSuVg/1izeEsByz94vYn4aKZzasf5MJio64kjDVWW1GkseeV/YrX9+0
-	VDPtvL4TnFElxKAg==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796809282; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=+gEOYYBqk/Ny0HEv86/Nun4SgKrG+FNO2ZGUmJOfQRM=;
-	b=GeVUclc/evQV3xG38v2XFr/yRwtrpt7Hd7KUamxcoSqVyyb6Dv54IDlm1BcIEXEcLZPD1V
-	e/9GDY9E66RIKv38E2BFglbThiKPm3bnw7LvlbGOI1q9A7VZ6X7z77sANuF09vWHSpUMsM
-	xAuw22FKgiHK2FiAj8r9hjJckhr8drg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796809282;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=+gEOYYBqk/Ny0HEv86/Nun4SgKrG+FNO2ZGUmJOfQRM=;
-	b=9JJmCpGd3fm5pjDdSuVg/1izeEsByz94vYn4aKZzasf5MJio64kjDVWW1GkseeV/YrX9+0
-	VDPtvL4TnFElxKAg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6D457134C6;
-	Wed,  9 Dec 2026 09:41:21 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id q34yBkEiGWvmWgAAD6G6ig
-	(envelope-from <tzimmermann@suse.de>); Wed, 09 Dec 2026 09:41:21 +0000
-Message-ID: <09f87f93-ed1d-415b-a18f-6eb74e5db63c@suse.de>
-Date: Wed, 9 Dec 2026 10:41:20 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRxQtia8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34FE71F0092B;
+	Wed,  9 Dec 2026 09:42:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796809343;
+	bh=qvif8KTRli6OCHM9Bkk81yz1aNTAiEo0ZTMWMwAqhY4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BRxQtia8U8OuRX1oTFRult24ND6MBB6g8vIPbPOIM1ALMjYaWxjg2iX+4OufsF/U7
+	 QWm7LMKAPisRRvl0BJi8RjsMNlBkm4h3uf8lYYwpCRroSGO8ALI+KDT9S2jQfNdmxE
+	 Hnvh2M85tAwTVshkZn/G2YrcvXZkoYxo7A3V6wxbQAD/Hq+SCpcd758HnZz4CCMeUJ
+	 d9g9HRIVu04BLmdDoqL3B/dqEWSryPMaNKW7NnZ7AgRRkO5DRFSdDTOzNfxxvcrX8f
+	 9/TskULYT0yHUV0L32+mnlzVwIKSVqs7BasQnTZRuB6sE/hOdLuD+F/gtIlduoCOA6
+	 MV6+4N6fkeCSQ==
+Message-ID: <sashiko-outbox-258424@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 1/6] dt-bindings: thermal: thermal-zones: add
+ hardware-binning trip properties
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gaurav Kohli" <gaurav.kohli@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261209-thermal_bin-v4-1-5edbbcddbca1@oss.qualcomm.com>
+References: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
+ <20261209-thermal_bin-v4-1-5edbbcddbca1@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,102 +61,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] dt-bindings: display: simple-framebuffer: Document
- mono format
-To: Sebastian Raase <basti@sraa.de>
-Cc: Sebastian Raase <linux@sraa.de>, Hans de Goede <hansg@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-fbdev@vger.kernel.org,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Helge Deller <deller@gmx.de>
-References: <cover.1793758480.git.linux@sraa.de>
- <258a1228601ab9b5dbb8f077dacf61121b641f15.1793758480.git.linux@sraa.de>
- <8a697d14-18c3-454c-979b-7042f16c66ba@suse.de>
- <20261116030028.32753ba3@ryzen>
-Content-Language: en-US
-From: Thomas Zimmermann <tzimmermann@suse.de>
-Autocrypt: addr=tzimmermann@suse.de; keydata=
- xsBNBFs50uABCADEHPidWt974CaxBVbrIBwqcq/WURinJ3+2WlIrKWspiP83vfZKaXhFYsdg
- XH47fDVbPPj+d6tQrw5lPQCyqjwrCPYnq3WlIBnGPJ4/jreTL6V+qfKRDlGLWFjZcsrPJGE0
- BeB5BbqP5erN1qylK9i3gPoQjXGhpBpQYwRrEyQyjuvk+Ev0K1Jc5tVDeJAuau3TGNgah4Yc
- hdHm3bkPjz9EErV85RwvImQ1dptvx6s7xzwXTgGAsaYZsL8WCwDaTuqFa1d1jjlaxg6+tZsB
- 9GluwvIhSezPgnEmimZDkGnZRRSFiGP8yjqTjjWuf0bSj5rUnTGiyLyRZRNGcXmu6hjlABEB
- AAHNJ1Rob21hcyBaaW1tZXJtYW5uIDx0emltbWVybWFubkBzdXNlLmRlPsLAjgQTAQgAOAIb
- AwULCQgHAgYVCgkICwIEFgIDAQIeAQIXgBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftODH
- AAoJEGgNwR1TC3ojx1wH/0hKGWugiqDgLNXLRD/4TfHBEKmxIrmfu9Z5t7vwUKfwhFL6hqvo
- lXPJJKQpQ2z8+X2vZm/slsLn7J1yjrOsoJhKABDi+3QWWSGkaGwRJAdPVVyJMfJRNNNIKwVb
- U6B1BkX2XDKDGffF4TxlOpSQzdtNI/9gleOoUA8+jy8knnDYzjBNOZqLG2FuTdicBXblz0Mf
- vg41gd9kCwYXDnD91rJU8tzylXv03E75NCaTxTM+FBXPmsAVYQ4GYhhgFt8S2UWMoaaABLDe
- 7l5FdnLdDEcbmd8uLU2CaG4W2cLrUaI4jz2XbkcPQkqTQ3EB67hYkjiEE6Zy3ggOitiQGcqp
- j//OwE0EWznS4AEIAMYmP4M/V+T5RY5at/g7rUdNsLhWv1APYrh9RQefODYHrNRHUE9eosYb
- T6XMryR9hT8XlGOYRwKWwiQBoWSDiTMo/Xi29jUnn4BXfI2px2DTXwc22LKtLAgTRjP+qbU6
- 3Y0xnQN29UGDbYgyyK51DW3H0If2a3JNsheAAK+Xc9baj0LGIc8T9uiEWHBnCH+RdhgATnWW
- GKdDegUR5BkDfDg5O/FISymJBHx2Dyoklv5g4BzkgqTqwmaYzsl8UxZKvbaxq0zbehDda8lv
- hFXodNFMAgTLJlLuDYOGLK2AwbrS3Sp0AEbkpdJBb44qVlGm5bApZouHeJ/+n+7r12+lqdsA
- EQEAAcLAdgQYAQgAIAIbDBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftOH6AAoJEGgNwR1T
- C3ojVSkIALpAPkIJPQoURPb1VWjh34l0HlglmYHvZszJWTXYwavHR8+k6Baa6H7ufXNQtThR
- yIxJrQLW6rV5lm7TjhffEhxVCn37+cg0zZ3j7zIsSS0rx/aMwi6VhFJA5hfn3T0TtrijKP4A
- SAQO9xD1Zk9/61JWk8OysuIh7MXkl0fxbRKWE93XeQBhIJHQfnc+YBLprdnxR446Sh8Wn/2D
- Ya8cavuWf2zrB6cZurs048xe0UbSW5AOSo4V9M0jzYI4nZqTmPxYyXbm30Kvmz0rYVRaitYJ
- 4kyYYMhuULvrJDMjZRvaNe52tkKAvMevcGdt38H4KSVXAylqyQOW5zvPc4/sq9c=
-In-Reply-To: <20261116030028.32753ba3@ryzen>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-11.79 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TAGGED_RCPT(0.00)[dt];
-	RCPT_COUNT_TWELVE(0.00)[15];
-	RCVD_TLS_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com,gmx.de];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[sraa.de,kernel.org,linux.intel.com,gmail.com,ffwll.ch,vger.kernel.org,lists.freedesktop.org,gmx.de];
-	MID_RHS_MATCH_FROM(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.79
-X-Spam-Level: 
-X-Spam-Flag: NO
+Date: Wed, 09 Dec 2026 09:42:22 +0000
 
-Hi
-
-Am 15.11.26 um 20:00 schrieb Sebastian Raase:
-[...]
-> If I send a v2 patch, should that be a follow-up of this email thread,
-> or a completely new thread?
-
-What's the status here?  We're getting closer to the merge window. 
-Either we make the change now, or remove v1 from the fbdev tree.
-
-Another question is which bit order the new format has. DRM puts the 
-first pixel on the MSB, but fbdev occationally does otherwise.
-
-Best regards
-Thomas
-
-
--- 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: thermal: oneOf on temperature breaks DT ABI
+  compatibility
 --
-Thomas Zimmermann
-Graphics Driver Developer
-SUSE Software Solutions Germany GmbH
-Frankenstr. 146, 90461 Nürnberg, Germany, www.suse.com
-GF: Stefan Gaiser, Jochen Jaser, Abhinav Puri, (HRB 36809, AG Nürnberg)
 
+commit fe6fb4237ecd855cb30d3219e3115e0045ecc413
+Author: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
 
+dt-bindings: thermal: thermal-zones: add hardware-binning trip properties
+
+This commit adds the temperature-bin-millicelsius and thermal-hw-bin
+properties to thermal trip nodes to support per-SKU trip temperatures
+selected by hardware revision bitmasks.
+
+> diff --git a/Documentation/devicetree/bindings/thermal/thermal-zones.yaml=
+ b/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
+> index 72e419124f982..f98e40a19c564 100644
+> --- a/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
+> +++ b/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
+
+[ ... ]
+
+> @@ -179,8 +233,14 @@ patternProperties:
+>                  The active trip type can be used to control other HW to
+>                  help in cooling e.g. fans can be sped up or slowed down
+> =20
+> +          oneOf:
+> +            - required:
+> +                - temperature
+> +            - required:
+> +                - temperature-bin-millicelsius
+> +          dependentRequired:
+> +            temperature-bin-millicelsius: [thermal-hw-bin]
+>            required:
+> -            - temperature
+>              - hysteresis
+>              - type
+
+[Severity: Medium]
+Does making temperature and temperature-bin-millicelsius mutually exclusive
+via oneOf break DT ABI backwards compatibility?
+
+Any DTB using temperature-bin-millicelsius must omit the previously required
+temperature property to pass validation.  On older kernels,
+thermal_of_populate_trip() fails when temperature is absent, causing
+thermal_of_zone_register() to abort registration of the entire thermal zone.
+
+Forbidding temperature alongside temperature-bin-millicelsius also leaves no
+fallback when no thermal-hw-bin sub-group matches.  Allowing temperature as
+a fallback (via anyOf or keeping it required, like opp-microvolt in
+opp-v2-base.yaml) would preserve compatibility with existing consumers.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-thermal_bi=
+n-v4-0-5edbbcddbca1@oss.qualcomm.com?part=3D1
