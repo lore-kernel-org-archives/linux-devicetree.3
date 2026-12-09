@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796820224;
-	b=WSLuhF8X7Ni+Q3NgbkhFSX3EmoTEnI1iL/qFmZ9i9pH3rXnWgPou50zTlWP81GJKh94j
-	 PpJjdAW3l4m9L94keU050ZxZL/kTnppcduTdH5V6qun1nGTW5u0wGEXpYrxnuGs42NvSG
-	 OBk8nLk2W8+Wjv9zy+fkb/ZreDCdp7vSITCNi5QZ+xln2qFMS6DQGDfIn4TPpy71c1WEu
-	 5Eo2wASLpDovK6imzjFumm3Rxfg9PlIeRpEyAR6m4QPnmj+qT+yEsSI/126dAYPX9/4FE
-	 vi7AxTheX7uO0HubeFATz4KkKUMUD3MZrFtr0FH73l3MhbjGtJIreb2YNGYI2Sv3z7g==
+	t=1796820627;
+	b=Br+4/m7VC79F5qugMDf3ake876dQnsFkB53dbIup03uIhpEfUa0ZXCgeCROBXpyhlAQI
+	 hrS2zkb6RN3E2HsrhWyvnKM+8FXJRizbsiuBZxXGcu4VmXC730eRDV6edlbTS7A21mi0o
+	 CgOMZDXBtnGTI1mBm3a+fmchgU5sHVvzxIKPLKWjzZl8u+ag/T7YKHOKJ7KTC2GBLm4xV
+	 G6UKqA3vugVws+6EORGIarSIV925xRUelPLIoG/EE2vBBEiOtndOW+lSiRRBmHDKWe8Io
+	 d2jDyymkGlEkWERXO2UGgBy0KmYvpzF2N7q1RiTFisK6WaP2LIcpcZWc3oRjKm6pv/A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820627;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=J3tyEiWS6NoWfG1DhykbejD+wfF088P/w9jRmj4Bpko=;
-	b=q49v5E2WmSGALiwnyrfgjWutm1Ds+Ij3XHImi2W45TuUddWEvcboIjbqQDe3FihXqdyl
-	 DtLmF+6LmPrFSuwQZaNOjEQRgUTXtuhTaSbGt0PSUApYrE1WeIGE7TSuMjpArhgh0ujp5
-	 SVax4QDlCdLkm90zh2tkZZI61Q6Aar/J8akLpnLKkYOLCM/72VCcAXmrZlYydegrTJ/2/
-	 lUOmxhvDBTHIrm7JPbLaujUGuTcLBbAxf7ezMPgs9fF+JBKiomrLpdPjae6Fg6ulE7CEm
-	 M8xbZBAevA094A6IgcDdEVMoc9vLOhjaPHMbxiAoUa/r/sgt4GQCDSyeH9hYqJgIqKA==
+	bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
+	b=y6xq6yxRz6q50aD1fomg/oWlCqfjfFhmd3xNF6J59Gcasuu4L6dRt+DO8T1oqqIeJZqc
+	 2Xi0GFlyre0Y1q3Azfvy5La8P344prscujPS2iNGEFgfXwkjj9i0Rll8ekPZrI5WlabZx
+	 wgwJY5WxhHEW2lIhkpm8/MQ27TG+Cdb6aSnca9OpHnnsyZBnCh0E1oTBSUB6EiTSavyKH
+	 KuyStztXPS6rox+Jx+/QyWls2EHptS7ibNGeETn1yRN/hZL1f0KZqQHl9kFVagJ7UZ/NV
+	 pXCo+uieKsvorC31ihwFuUbiwt3w0LUu4Hkz9EzKVWvZummKSAWYEnBTGWMlig3Hiqg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SptGPBLY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T3IqWswB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC6E606A32D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 12:43:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAC6E606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F87C606A68F
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 12:50:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F87C606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SptGPBLY
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b5f67966adso8609397b3.3
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 04:43:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796820223; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T3IqWswB
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b502b9b702so10844917b3.3
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 04:50:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796820625; cv=none;
         d=google.com; s=arc-20260327;
-        b=qeLEqkH6HMn50min4gOzpaHxdCJ1zocu6vFr3nUoN1DB/9dZNci1rhwLz96YiwgwPv
-         Bm2QJ6aZKQI+0vYnnY4ZhWvymHy9TLBkwrF+HkF6CcryxHFOfVzL9uDw7zc75I2Bya47
-         T3RX3Hr4CkAkCB4r+nyM7JYxcsp9dphWz66dvDzREALlyjPutELujao6xFCmIkvU/SBw
-         9EwRPdDag10I2BVasrLuHjeepoVYpi36HZpv6dxhHKgsvjYU+hkZfjYUomuSDtghPt8H
-         1epfPj6aywqicoDG+5pnmMHq299MTrqFwMUIs1RIErCu3DkFaoPIhIc4qcwjZ2pDN46m
-         YsHg==
+        b=UOszp6HKuk0MKeZBm/RDqthGxF7qIr7jyQmaH4yr7D2eAfoxrijwafAZA+OeTlWbut
+         l/8WbdsQCR4VeGbBOxaJujReL0QKac3m1PoLI8OyL9qjK6hLR0O7Xikr9j7kRaZomWHM
+         NbncQ0pymp9D6gmzjsxnWZBp61SIYGKYjXo+iDgmxhXXsALUTGAMLf5cJsUQ+G/dJoxM
+         2v7Nq3BqfguCKc5OF4Q1D11d0f7oLbUFKbV/MG2+PifWkUXw8fF18jhDS8gKmMMDIy5p
+         lg9zEVmY86XodWr/vRvkloNqmbDcvZI2xX7C1IVDb6fN6W7aFqGtHgTDjc+iYMjFfWqe
+         s5Pw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=J3tyEiWS6NoWfG1DhykbejD+wfF088P/w9jRmj4Bpko=;
-        fh=ZMRIMrc4ZMLxZYEejJDZ2QoyuCf920PaD3iSF0n43Ko=;
-        b=VAaaMRjwFEPT9V5+bfUvFvwu0n9oq0r8wuqHca3xzQnmhtg0wBFGJaCbG6CN8SFDNl
-         ka7bkGo4YpLgLHpPhmrTEvUUZCQcf2k2h9tnzkMUWaDFJQP+NKpIEQhMAoZVpShZBeZ5
-         orBEsIpGL8yLWwzHD5FYXelN1id1TS4XI8QH5pGrI9EoAPNvpLI7x7lOZ2EsPzd17eYF
-         tRIHtVzzc1It3UIfqHHn/FnF8OCqsZCFVSesprgxfeqsGHcM9PdNp1uYn/KrE81Gu5Oh
-         cYl0dydFDSpg4AxfpReflwTolt1CXHZfS47reheZwWaBZ+z9bW/a2rjf0bkHglI6FKaP
-         u8mg==;
+        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
+        fh=TESmrl66XijyZAxoJp2aNrBs+wtA8EUiSDgL9LpQJUI=;
+        b=Tnl3OTFicr6kt6uscqK2WWfXGBqdL6tZJI1835eqT5h2YuBp62+LpxvoV5GEhr7eM9
+         mR+yD+c1wYQFBfVjfN5ET+8TjuXEEp+E6pV+5+iP4FPPo74mFx/8hEJop5mGMeUJXvqn
+         hmYFrcRmTOMn6OynZ52NKJs+A+8JvbclbOn3kQ6LElKp5jPVyGKHsLwyRjBmr/5JuOyd
+         PDdTo9fVEDcxqH2MIC/mLO0bPNl/VPpsut2w39/jm1/7wLhcDLe8vqM9A6PQQWAnpr0p
+         pTSgoUAeveS1miVzYrE3IiCvfFVZXtq/Df9tk79XOoWDDU0hhRE3ai+7GIXH5Gom17mL
+         v5NQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796820223; x=1797425023; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796820625; x=1797425425; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=J3tyEiWS6NoWfG1DhykbejD+wfF088P/w9jRmj4Bpko=;
-        b=SptGPBLYwAL9ReNEfdBH9Jw2WWSOcyQXC74DOWD7Avp7WRaEP/xiviN1yDxK/aJrME
-         0TJLrw4gvEcSIurbtBf9jsM6GdLW3ht8QwAHtHYgR3UgUTHT8WcmncNd+JbxiesLSla8
-         d8DEpXISu/ygG5X0fSHcft07z/OzYs3BCST6FcI6Bufd/uqClbahyd3Y4c+amLpQD/Sb
-         K05iPBX3ePGubUv3EwkUZJM/T5eJ94nHLGZ0OAkVgaDizph74XWjcWC/xGehOKiewzt4
-         Zx/ZOsbJVgJntjgR7FFAYXpF/nlHIQmahpvS6h3jnu3724QKO/k0KSMvIX4UoRXh4AM+
-         rcfA==
+        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
+        b=T3IqWswBkSrvih/SLAJGcaqcopSkiMWz4xZJaXfxAwiplE5XfV3C4vwwWbbZkQd3Oo
+         z5u1Wzc4du+OAxFud/l9BVn8gwb4U0oX8qNo+3jTQxv4lQtLNM/paXoigXK5yN568Hny
+         Q+3rbuWdl0iLURjvlmA5vTVXYjoIxYMsxGPx2crpjg85GQ37cmVSiSwy7+zH9fXYmuNR
+         e9DoPHc9ssffNXVk/2P/Wm/RBlI/XlZtOVHj8KhtI3aC/GMpgG6e3BgTFXIyT3C2NaIm
+         Q8RRbUQ7oG3BT/1T7LdlJ0agVuWb6js+QQ1o1hlJmZDzgA1gP4t0YYkS8rdPhM2Fe9Eb
+         wnpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796820223; x=1797425023;
+        d=1e100.net; s=20260707; t=1796820625; x=1797425425;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=J3tyEiWS6NoWfG1DhykbejD+wfF088P/w9jRmj4Bpko=;
-        b=R9miz9vg5v5qvEQSZPdVYTfXob2Yk/i7B95D8Pl425QIOdQyg0vre8fFSJWQzP5mTv
-         Z6sPtAGoLvQEiQC5cDJ9XaeX34tcCDGQLPpE60GqjPZLyy+BaaKnOepeQycc6u0OlLMd
-         KoAt1/84d5M+iRhgEdJO6tBHB37y28H1vQkbCJsytCWb+57ef0tnSS7J4vBvtTnPafVi
-         0FrPz+ZxarhXzCVOopkGN9hMIoXohDTTy7NlpR9TzYRdIM5W/SPbN5gPK/U92R1s8BFy
-         aDuwCfHRybU2ctbStJsBe6SN8BJ4ur62GlurstPny/ZfFucJ1/6qrucFosJsxtaIqnRB
-         EOhg==
-X-Forwarded-Encrypted: i=1; AL+hErHdFKp0RfWfdDjIgujyidfVp0LyDWGoVJRmyF6QhlILORR/IPfOUhfTw43ji6Gx/8dX6Mw9Tam1Nx1e@vger.kernel.org
-X-Gm-Message-State: APuU4Z+LBRO1Zy8XK2R/3P0agi7CBQD2I0JJ2IEE5eQCWxBLQMHUbGNL
-	avw4rknpZa/4UD1y3mu2KRSUcnrXLyPpyt3+HJm7jAMCJdSVP7E1YcsavesQIGTi/7ccPmUK0Jy
-	jxki3xx6gba7dWOZ24BXXtXMBrLWEzhE=
-X-Gm-Gg: AZFdTZdbpTQUS2igZP4sUyJqjn4hciJYPEkxukMErEuNV0ln3uYpoCRN1ytZyoT4KWj
-	qyQuXAsSvdBEw/SMpCHwJbkUaE88qCT/5hIbVaJi905I1ikwwfISJ1QOhquyObXolDZqZYfmw2T
-	c6ZYwyDDQUD56MDX/qAyqZqWdK18WJtBis78c3RbFSCUfLRsFnImjJaHEIzLgEeT9jT1szeArht
-	mfrDRBjNbQdlGK7yMkinJiiubBYI7oE9tv8ARZE5FWnd1EbbWlduuNH0q7aqJz4D009y2qCRLZF
-	hBSVmkkyaZnBWGe8DlQjAA/w+cvAz1Mk8E5jYflAK2+B5IjeexR5eWelcQBDOC1kTrjROltDIDF
-	FwzVYZ8uohLJ0aDzocv0DsBp4+DZ8Snc+KF0N84rIQMh7FnRf4Y47eya/yXUInEjf/9vxG4v/83
-	X4ofYB5Equn6X/PG2WEgxyLaSGGtPyMUh1H18BFeSjx8ajm/OioxivkaeXcivP+7DNU3hVPlA5q
-	c5Kf3NrT4C2Q4c=
-X-Received: by 2002:a05:690c:f08:b0:8b5:9560:47f2 with SMTP id
- 00721157ae682-8b735aa4d9fmr12928307b3.15.1796820222564; Wed, 09 Dec 2026
- 04:43:42 -0800 (PST)
+        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
+        b=mzR9NPVUbE7HDyjb49+uEQ76qQrvvPsCR8DSbA4oHx563ALtmm8xzceO7ODQORDQ81
+         foT+dgjrTPdkKqlQuf3qvjuYRRbApvXp5zZAPGDRrPdR+6P0gu+TzNCDY4ucgU9EiqPd
+         Dk41Sy4tkrlQ7wbGih268XG9OKcIkmmdINeFgM0uIf0AzdZONHy8FcIEUP+F3qeUX893
+         vmKHvV8BdVEDEej09V6aHqXQnQRGX82/6WZnoZ6aukj6WjV1+MxWN9AuAP4NuxwiUN+S
+         w/CNdzuz9hmbqQo4ChyKxe44mOkJ4lzthfybIdvch47eTeY3+UatsR+H//EjCfyaUcbs
+         2H7w==
+X-Forwarded-Encrypted: i=1; AL+hErHlDgtUl+qZ35p1jzAObXxuKmNYUbBYbSv0lrEJaNjLnNpLzzmVTHQoDR19F6x3ojPpM4Ulh84rmIK3@vger.kernel.org
+X-Gm-Message-State: APuU4Z/K/CGJzEMItv227NfumsD2OAwJ9OoJcgRDG4NfoHqnSvY+J+ZO
+	i7S6vKJ9spcYVu+CEZPedVVrmFgvvf1C0Dq67SgvcoYrbyvRxiQ5Lcptr1Jg4KMa6xt4VYc2s8p
+	oNG8ojeys0DiWzc6AqKWWm4R8ygGibCY=
+X-Gm-Gg: AZFdTZfGruiEesTmXMVcbqe2sQRulhsf7WtOaENb4oRdsQOctZDSa9iTEPjnGkloyzN
+	LAguACfrCyqelXCD9taHk+2jbbx2pHFeUOfsmHVCh1YCxel4uQ7e40AIXV96PaL29HkbMDVt8o1
+	7YwRNyq8Xt20dvGBnVV+YjxRJKGH29G47t93aVUcPWrY9JPQ4L3BwQQU95yspb4rrKu3f+sXHXC
+	sPC3ecg/AOnJAph25x+ibeQ22/82qxXyo19xfW2N17ZUZDjbngBG6EEW4wmc6kiHbiC+3p2HOi9
+	ttjvW4KreVYBgdF/RvAnrKrfMzqB5jQfT0+OAdANzKHkec8hwwDUDoy3nxEvSdS3hW/1tUyhy3u
+	DWj6tGEqPLYDPJK5Z5ifUGNI5CMysqSUyB5m6sUNWlsw4JtsT/LQiBNbl5yS1BfzHSMHtTnIbnI
+	6rAMP/6jipzGz/rknzRc/gDNsYO4BhhWeHb0Dtzbqzs0C9oDOpEkXCw2HrpaQEqYYk+CtELaKmQ
+	dzs7/QTCMfG/1A=
+X-Received: by 2002:a05:690c:c50d:b0:8a9:e801:231c with SMTP id
+ 00721157ae682-8b735a55821mr8169117b3.20.1796820625450; Wed, 09 Dec 2026
+ 04:50:25 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,19 +107,18 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
- <20261207-b4-apple-mtp-keyboard-v6-2-5981a5a9700d@gmail.com>
- <20261207-haven-arrive-8f07b1223590@spud> <CANpmGNtJeWGsoBi6C581Dug7PDz5nbJDeSg9jn71ezsET+xrVg@mail.gmail.com>
- <20261208-snarl-unexposed-f932930fd875@spud>
-In-Reply-To: <20261208-snarl-unexposed-f932930fd875@spud>
+ <20261207-b4-apple-mtp-keyboard-v6-3-5981a5a9700d@gmail.com>
+ <20261207-untrimmed-justice-525cc8fe8bed@spud> <CANpmGNsQdrXprW226x5-kJAuZV-GwvrCaeuZD2fy1ZCB5LdXmg@mail.gmail.com>
+ <20261208-endorse-bazooka-046a83f79a0b@spud>
+In-Reply-To: <20261208-endorse-bazooka-046a83f79a0b@spud>
 From: Michael Reeves <michael.reeves077@gmail.com>
-Date: Wed, 9 Dec 2026 23:43:31 +1100
-X-Gm-Features: Aa3M54psQaWhXHtdhx6s1jGR3S2l-sGBmD755BIEhWp7lhi9L_wyUk9UJrc1v8E
-Message-ID: <CANpmGNs3Og=0CRUotYxgHk4wqB8Dp4Cwa_jCk+syO3WBUb1Qjg@mail.gmail.com>
-Subject: Re: [PATCH v6 2/8] dt-bindings: input: Add common HID properties schema
-To: Conor Dooley <conor@kernel.org>
+Date: Wed, 9 Dec 2026 23:50:14 +1100
+X-Gm-Features: Aa3M54qm0yJiOdqSzbxrd4o7rZZ5MSXn1k442XBuY6On01KjREOYhSP34dLKQ_0
+Message-ID: <CANpmGNtb9ycM3v+K2-ZYQCw04bB0VUrcSbJX0TnryypQ5ovAZw@mail.gmail.com>
+Subject: Re: [PATCH v6 3/8] dt-bindings: input: apple: Add DockChannel HID transport
+To: Conor Dooley <conor@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>
 Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
-	Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Conor Dooley <conor+dt@kernel.org>, 
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
 	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev, 
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
@@ -127,46 +126,32 @@ Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa <neal@
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Conor,
+Hi Conor, Krzysztof and Rob,
 
-On Wed, Dec 9, 2026 at 7:26=E2=80=AFAM Conor Dooley <conor@kernel.org> wrot=
+On Wed, Dec 9, 2026 at 7:28=E2=80=AFAM Conor Dooley <conor@kernel.org> wrot=
 e:
-> On Tue, Dec 08, 2026 at 06:24:07PM +1100, Michael Reeves wrote:
-> > 0 is the default value to mean that the HID device has no specific
-> > localization ("Not Supported" in the spec [1]), i.e. that the specific
-> > localization is either unknown or irrelevant.
-> >
-> > In the specific case of Apple hardware, it means that the bootloader
-> > hasn't been able to determine the localization of the specified
-> > device, or that the device is not localized.
+> > Their current lineup pairs less performant SoCs with the "cheap"
+> > (non-STM) trackpad and more performant SoCs with the haptic (STM)
+> > trackpad for business reasons, but this is just a heuristic and not
+> > reliable enough, as a discussed by me with Krzysztof [1] and Yureka
+> > with Rob [2].
 >
-> The thing with defaults is that it means that any device without the
-> property has the default behaviour, which you're prescribing to be
-> that there is no localisation or that the localisation cannot be
-> determined.
-> I think I would expect the default to be set on a per device basis
-> rather than globally, presumably the default for some other device could
-> well be something specific.
-
-It more so means "unknown localisation" (and in Apple, that could be
-unknown because it isn't localised OR localisation can't be found). If
-a HID device doesn't specify this property, then its localisation
-status is unknown. So then it seems suitable to be the default? If the
-localisation is known, then it overrides it.
-
-> > > I dunno enough about USB HID to know why this is needed, but it is od=
-d
-> > > to me that something like this has only become required now.
-> >
-> > This isn't for USB HID (which can report it at runtime). It is just
+> Yeah, I figured it was going to be something like that.
 >
-> Well ain't that confusing.. I think you need to reword your commit
-> message explicitly to cover that the intended use for this is non-USB
-> devices that cannot report it. As-is, it looks to someone like me that
-> this is intended for USB HID!
->
+> This patch seems fine, but I would like the country code default moved
+> in here I think.
 
-Will do so in v7, thanks!
+In v5 and all previous versions, it used to be in here. It was then
+moved because a "HID country code" could apply to any device, not just
+this.
+
+As I noted in my reply on Patch 1 [1], Rob and Krzysztof previously
+indicated to me that the country code may be better suited to a
+generic schema.  Could you please discuss amongst yourselves and let
+me know which is preferred for v7?
+
+[1] https://lore.kernel.org/asahi/20261207-b4-apple-mtp-keyboard-v6-0-5981a=
+5a9700d@gmail.com/T/#mb42ee4fc79beaa9aa176248407d4418929212402
 
 Thanks,
 Michael
