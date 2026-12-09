@@ -1,78 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798367;
-	b=Tbt0REyP6qt6Ssw7cMuJsBG9E571a/VkyNMAL3jbn1t5+YOV6kl0akS9z9bTsjqLyvSX
-	 WfsjUbzAAfE9g9SmWeFjaPYqYfuIEgxQIfyqHGIs4Gkr2pLd35sJeflcaY5raj/T71H/6
-	 mmr5EkdEuHdCVAHj1OFP+AQBOh8fgrFbDgvrnBhfyXNZ5v3LcmJ/LLhcObc9o7leZwZwx
-	 0nwGGR44TMET3fFXg7TqPkKFT6Ix6FeHSmtLpmmZZhhPxOs57/K/0fewU8oLtdZSCc6At
-	 mlXBWgkPhm4/5tqj40myO2oVnbhioLDilBHZiuyAKdYurW6/hpBocqZ4TWfxeNM3ZnQ==
+	t=1796798407;
+	b=dhFBcTuRcxOckHhkLZ2qN+ClC/kBjptaASJZH0uYG9TSkCk/4hyBMPc8CfibCVjwujeg
+	 2CUNKkzTYSXZkwE4ymEyKI0cLOo8XTIPRbNDX9SVUfSo4egymqJVl8+mHom3DiHYK5Edh
+	 5Ldmp53W/4TTk1rwy7UL+fDdPKyKLGzxE7f0JhqHUcBM28E4d4FFOJ/9SXyKxXqzPEr+F
+	 VxJPk/0jBrMeow08ibR+5tkUEVYhv3RqvpnCAc1xaUhPvh1gN3vo7anmlriNhK9jOSjJJ
+	 zf3dZSyveAXLcB+WQ+gw1fEaOLXmbpz8FtTxFl7mpdfYfnhsFBhB7c0qx5qjmxPcN5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798367;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
-	bh=zRdXCzj5vNzafWvMDccnJIY4j6kQCPSTEKOiHISnhr0=;
-	b=P/JyIQ0Z8qQaiUQqyUHYXKwtwg3sREclseJRsi7imxmPRjeYzCRoXg4WKTbWtuq1+1w0
-	 OsxoUbq+4nD97JRuHicIX8hhECuaD696I/YS5YDMY2KLv9zy97BWrc9MjnMAuHmsQ127u
-	 Tu2ej93rgHcyvb0O0Ydn+/R2mt+oi09CwoEKx0iffqsJbNhfh2s89uxqCrIGDi2kGe7fq
-	 VB0qbsRJ5TBVWGxRpVGNMrVnvNdllDJZYKNqP0Nj0g5pWfPdwTzthvYYOy3fYPTth/cqC
-	 TGDQn36cHGKU/XYTDDgxAtmz+t7KiQC/mE8PmJLSkl5u0EmUJPCUgBUbpw0FOOR73/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798407;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4ebHgTDUaQeE+cxkSKXvcfyQxsk2c0xYl0Qq+bkfCOQ=;
+	b=vivfKSw493Evj1rqLj5gRtzYFT/F22SG6kyZngA31sMsluskuQ4pmijr2zOzNaW4x1zT
+	 j3am50ASI5y1NCMUtNIJXz6DxlJwb11D5l8oiLIxOugDbBgOzgjdtVGle691YQ/3fCu7H
+	 b+M7tXIc4ihZNHIKaStMEY98BesGWuE24xAAS4GqT/0gonPBco5G1XxN9UqSmx0GXA2QP
+	 iGvfMuqwGrMWVMxJ/XnCOhOtpHNBiypezlyw1A1h8FxCX8au06cRuJ6OgC/PfZGfbT70h
+	 j4VXqkgnvSeWmgWHTS8/ap/J16qvqzsJvIVoOMhcJcLUIeVIYoxUArDdoBrrcrpDAoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ew.tq-group.com;
-	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=cYyt0pvO;
-	arc=none smtp.remote-ip=188.40.3.216
-Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQTzyvTe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D777D606A32F;
-	Wed,  9 Dec 2026 06:39:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D777D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA38606A334;
+	Wed,  9 Dec 2026 06:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=cYyt0pvO
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=zRdXCzj5vNzafWvMDccnJIY4j6kQCPSTEKOiHISnhr0=; b=cYyt0pvOcQ1qQfwDVcgO7HGJL8
-	CRxIzuntzwVdVdjXkBp66tr8tOy++P2itIiPV3pZhN2NpeX/pF0BND0Enmn5wuBu/m7SnP+xV0Drn
-	/aL7dVwL9eXkVv5QOx8zTqxocF+mZufKYYGJ9CNc3MDPacRFDP+HR+fDa30koCkbFH3CYtnD7QlZG
-	rlZN9ZIw9Z37SiCoWW3W3UtNsK3QMTBNIGuhdtlz5GmJw5OHkGs5ry4JP7DTTaOCHDxRupu23odsE
-	jez662KB3egCwC4NRfhh2ygjW8WphM0rdV0Qt09iZqc9Q6+Fx0uJQyRJIknv5LnTJZRxMcM1Gier+
-	rxE1cmJg==;
-Received: from sslproxy06.your-server.de ([78.46.172.3])
-	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xbBKm-0009K9-1n;
-	Wed, 09 Dec 2026 07:39:24 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy06.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xbBKm-000HZ0-0U;
-	Wed, 09 Dec 2026 07:39:24 +0100
-From: Alexander Stein <alexander.stein@ew.tq-group.com>
-To: Conor Dooley <conor@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Markus Niebel <Markus.Niebel@ew.tq-group.com>,
- Krzysztof Kozlowski <krzk@kernel.org>, linux-gpio@vger.kernel.org,
- devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: gpio: pca95xx: add NXP PCAL9538
-Date: Wed, 09 Dec 2026 07:39:21 +0100
-Message-ID: <7227808.LvFx2qVVIh@steina-w>
-Organization: TQ-Systems GmbH
-In-Reply-To: <20261208-difficult-graveness-800c2018d619@spud>
-References:
- <20261208092158.1474516-1-alexander.stein@ew.tq-group.com>
- <20261208092158.1474516-2-alexander.stein@ew.tq-group.com>
- <20261208-difficult-graveness-800c2018d619@spud>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQTzyvTe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A3221F00936;
+	Wed,  9 Dec 2026 06:40:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796798407;
+	bh=4ebHgTDUaQeE+cxkSKXvcfyQxsk2c0xYl0Qq+bkfCOQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hQTzyvTeN+bRTXnnhxRG57Pf7u9jR8JgAjLvpm7lZJ8WJbM7IOjzf9vIulL0Gs8jA
+	 UMOJRgTZhnXDL6n0t/KUIW5D55xebj9RWAug213fPnL6w9MjuuRJWTB5MMIuoMnu78
+	 AlXEi2BwQWizgBHlK0g5z/z5JOvH1YI9coG4UWIAt4E1iigpUOoOtCELmM4D7Vgl0p
+	 fWa34QJsrp3r6a3mkltLWwp8pA5/qDFnfJuKuhO4rOOOAwLCkbxEluGr3YsFl6bLxI
+	 2/wv/jeg0Jmhs05aO7fA6Uf6YaSTsOhFZJPJZhek0w1+CGJWVVUxDLunSLMkr6OVzD
+	 er18MZlI/cCVg==
+Date: Tue, 8 Dec 2026 22:40:06 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: patchwork-bot+bluetooth@kernel.org, marcel@holtmann.org,
+	luiz.dentz@gmail.com, luiz.von.dentz@intel.com
+Cc: Thomas Gerner <thomas.gerner@muenchen-mail.de>, marcel@holtmann.org,
+	luiz.dentz@gmail.com, guoren@kernel.org, wefu@redhat.com,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
+	alex@ghiti.fr, linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] Enable bluetooth on BeagleV-Ahead
+Message-ID: <axj3xgZRUx3vhqSJ@x1gen8.tail89d63.ts.net>
+References: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
+ <179640060590.1250723.3545398333493615094.git-patchwork-notify@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,66 +63,35 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28205/Tue Dec  8 07:27:31 2026)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179640060590.1250723.3545398333493615094.git-patchwork-notify@kernel.org>
 
-Hi Conor,
+On Fri, Dec 04, 2026 at 04:10:05PM +0000, patchwork-bot+bluetooth@kernel.org wrote:
+> Hello:
+> 
+> This series was applied to bluetooth/bluetooth-next.git (master)
+> by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+> 
+> On Mon, 30 Nov 2026 16:20:49 +0100 you wrote:
+> > The single board system BeagleV-Ahead uses a Ampak AP6203BM chip for wifi
+> > and bluetooth. Wifi is already enabled for this board. The bluetooth
+> > module of the chip connects by UART and PCM to the TH1520 SOC. The PCM
+> > interface is currently not used because of missing I2S drivers for the
+> > SOC and may be added with a later patch.
+> > 
+> > This patch set enables bluetooth.
+> > 
+> > [...]
+> 
+> Here is the summary with links:
+>   - [v3,1/2] Bluetooth: btbcm: disable read tx power for BeagleV-Ahead
+>     https://git.kernel.org/bluetooth/bluetooth-next/c/878acc0cafde
+>   - [v3,2/2] riscv: dts: thead: Bluetooth: Enable bt on BeagleV-Ahead
+>     https://git.kernel.org/bluetooth/bluetooth-next/c/c682d192a77e
 
-Am Dienstag, 8. Dezember 2026, 20:20:25 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Conor Dooley:
-> On Tue, Dec 08, 2026 at 10:21:54AM +0100, Alexander Stein wrote:
-> > From: Markus Niebel <Markus.Niebel@ew.tq-group.com>
-> >=20
-> > The NXP PCAL9538 is a 8-bit I2C I/O expander similar to the
-> > PCAL9554B/C types.  Document the "nxp,pcal9538" compatible string.
->=20
-> Why can this not use a fallback to an existing device? Ditto for the
-> other comatible you're adding in this series.
+Please drop the dts patch as I should take it through thead-dt-for-next
+to avoid merge conflicts.
 
-You mean something like this?
-=2D items:
-    - const: nxp,pcal9538
-    - const: nxp,pcal6408
-=2D items:
-    - const: ti,tcal9539
-    - const: ti,tcal6416
-
-AFAICS the registers are identical in both cases, so this looks reasonable
-to me.
-
-Best regards,
-Alexander
-
-> >=20
-> > Signed-off-by: Markus Niebel <Markus.Niebel@ew.tq-group.com>
-> > Signed-off-by: Alexander Stein <alexander.stein@ew.tq-group.com>
-> > ---
-> >  Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml | 1 +
-> >  1 file changed, 1 insertion(+)
-> >=20
-> > diff --git a/Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml b=
-/Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml
-> > index d671aaf83bb7b..ea8aec989a8b5 100644
-> > --- a/Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml
-> > +++ b/Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml
-> > @@ -66,6 +66,7 @@ properties:
-> >                - nxp,pcal6524
-> >                - nxp,pcal6534
-> >                - nxp,pcal9535
-> > +              - nxp,pcal9538
-> >                - nxp,pcal9554b
-> >                - nxp,pcal9555a
-> >                - onnn,cat9554
->=20
-
-
-=2D-=20
-TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
-any
-Amtsgericht M=C3=BCnchen, HRB 105018
-Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
-neider
-http://www.tq-group.com/
-
-
+Thanks,
+Drew
