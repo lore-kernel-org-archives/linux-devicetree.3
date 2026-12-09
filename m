@@ -1,59 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800630;
-	b=pTIYg3lWfWBjb6gWQUQe3MDd4NNYA9k/Jyb+qY8bULMwrQqm68n8BUWNUY0k6ZODVppF
-	 K7GQ5Du4D41bbRFgPqad3KAZUSmE3GJ5c4zFpX64uD+UumuPhniOO5jjuFvjoXajNiY6G
-	 xWXy6rB1LG5KzUeWtH2vh8Iakg6smhRoJqcr9JUY0Tsg1tkSb9tTiLVQDWMo8hMk7NmNs
-	 4v+eh7mvfJEA2woJE7bYEM28i5CmE82q/rHTRc8Ch00fNjWAk3XFaPZT1RYZtUrI5SYRM
-	 dKbo1FsR4e5Au/+BqdCgICpw/d23y7q0FDnurhTbb1PHGosRDEOl26X0BURirA9zNuw==
+	t=1796800878;
+	b=GQfyxiqUlRZrXIwKxjN4gPX99kTEr2An1k3tN7A2ujooTrLaCKyeA6+DoVnvH4IE2RAO
+	 4dF9LxDYQe3iQudfmD/I+x/yfGAof+/66TblCot/ODBO4fhHMgOs1gASAoPrGvaayBgc6
+	 a/xTKFHyy2U0c9+Q/Mdt+mdDRKgpHsDYSp2EsSdEHp92UxDROQhUpOoPzv44TCPfyggst
+	 LXKtnxPxgUvyACUS5gzax1bm0jBXQVj+dpj64Yms6SJABNbPLF6SFCfjUq7Js1kxd8Cr5
+	 24eg5RoJ9h/6raTjYlgHPtc3p1xrVJ+kcaKw+Aw9SwM0tLwAHzgJQ/WiaoPUuHwsK6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800630;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=NuXmbUDA0ZCpcQjgTKeVgOEPuu4B00/BBq/GtG4QVdg=;
-	b=yEfLKEqTEd2cAZORC9zXjnR7OyhS4L//3KZR+pQMSnyyKjvvgx1Kn0aBdrbBCh4H0Ntm
-	 WF3fAsoylTtGR/xXhATwD9F/oyJkLIWKKBn/V9nS6/sd+0Koe0GEz6lJsRtcGupk6C8xV
-	 5y8NnCAkPNW0gFxqylmeirjc+xMBE0Cng0NjpPMkpsPYjEIlObs3rgoCbn/bcj85Ss0wp
-	 cGiSLRdwAtF3IacrYe9O9JFwXjHBm504zGZJK3M8lHHysbnHVDQiccO5Y8pSpDdnMrjcV
-	 XWMTB9OVPpbu9VB8qAwOchkWFxknG5GhvKxt21zaf8ecTxIw4w8lIQOLmaT3c4TzGZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800878;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ttW2QwNfFx1kaPzuvLSIDjaniBW2Q0n1JSFHuWULA5k=;
+	b=4MRyTpmV3hUm5uuk+YmelxsuOxVuE4yhAMAY+0gyQUQaEcpLHbn1bCddeHsHnlcZcgwc
+	 bCiRHBLGxTqdnH5EryWU/ICy7U4iMpS2h056zjPSKHrAf3I8dItemdC1c9+0DqqfScEAs
+	 H56WtffiIKxn2Wx57H9gZ5j+IHKA3HnbfSY93so5tzT0HgvkQjZIFYqj8Uta/9qAyNaKJ
+	 R85VS/09kqOWSPCxAbDbd+NFyHhQy/nIHmnhwNXb3ujN2i4pNm4upAIG687fswhenhyjm
+	 uRdWIVucJjU30PfUBCtOcs6feY5CXUgZh6Dc7UgPquuvAyuTb00ElopUAdTBmz1jezQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SU61maZR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=5Iv03hTQ;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E66C606A31D;
-	Wed,  9 Dec 2026 07:17:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1487606A31D;
+	Wed,  9 Dec 2026 07:21:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1487606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SU61maZR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0855B1F0092B;
-	Wed,  9 Dec 2026 07:17:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796800629;
-	bh=NuXmbUDA0ZCpcQjgTKeVgOEPuu4B00/BBq/GtG4QVdg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SU61maZR/+JCNCmAMK/d4IkbQLnYJhtXf9GBh7kwLfs7RAc9Io+AYPURNnZgCG7+g
-	 TNVHRJXUghhCcv1SiD5CiEZuR/Nb/GWzeK1+g7jtWHacQQ5DWT25zaKtRteHDzk5s3
-	 0iCD1EtuW23VKs/TqSzgKOshMNfcOxUv7rgVCH/7W0QlHCjSFYCchZnP4dHqCPujBL
-	 K/7caRrMTbbQUIp2IMeC/CBf3NgAds1SgW7MlenARmxNnhySFq+loPolW56lq4Ayw7
-	 /V/sr3tOCx4P16LANOAq+XuVWlsyBCR9K5m1+q13htYLNS3xgBwqBcOCWxCgWteugv
-	 1KHG7Yy9gZY8Q==
-Date: Wed, 9 Dec 2026 08:17:06 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: "roberhu001@163.com" <roberhu001@163.com>
-Cc: wens <wens@kernel.org>, "jernej.skrabec" <jernej.skrabec@gmail.com>, 
-	samuel <samuel@sholland.org>, robh <robh@kernel.org>, krzk+dt <krzk+dt@kernel.org>, 
-	conor+dt <conor+dt@kernel.org>, devicetree <devicetree@vger.kernel.org>, 
-	linux-arm-kernel <linux-arm-kernel@lists.infradead.org>, linux-sunxi <linux-sunxi@lists.linux.dev>, 
-	linux-kernel <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v3 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
-Message-ID: <20261209-neon-turtle-of-enhancement-db6fd1@quoll>
-References: <20261206024158.31959-1-roberhu001@163.com>
- <20261206024746.6838-1-roberhu001@163.com>
- <179661770935.531324.15521577899827993978.b4-reply@b4>
- <202612072351403950840@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=5Iv03hTQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=ttW2QwNfFx1kaPzuvLSIDjaniBW2Q0n1JSFHuWULA5k=; t=1796800877; x=1798010477; 
+	b=5Iv03hTQmN/G9TGnfbFw8Zr48bbED/l/2yPlXAR5EWacTpAcxhl5EUCE0vKYv7396/nISHxmksS
+	UjCyMBqoTmc+K5KJhhkW5vWQfC/h8MrJvKaNq6e2r0+TsgaYyR0fqkyOJW9XvHOcCILWWGvv6YhVX
+	y0G5u+UAmSxyuh49VJe8aOv/phiNNWs2lWFlPsPKxQzuFAASex32e5ts/tLbDicUagppUbFfASTTi
+	qTfFlJwTHBZDbhJMMoy5hjm50tW7LCszyTQZt/e3Of94hJnjLz4ZoAVZ/VZvpjTcrvEFZFe5/w1EN
+	/mf0l1QoBM44IDAcIV8Y81EeX7Vkbinr0KbQ==;
+Date: Wed, 9 Dec 2026 08:19:58 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team
+ <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org,
+ imx@lists.linux.dev, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux@yoavmoshe.com
+Subject: Re: [PATCH v2 2/3] timer-imx-gpt: Allow 32K clock to be used as a
+ clock source
+Message-ID: <20261209081958.06897036@kemnade.info>
+In-Reply-To: <axgdDs6cxojUyuM2@SMW015318>
+References: <20261126-imx6-idlestop-v2-0-c6987e7a392f@kemnade.info>
+	<20261126-imx6-idlestop-v2-2-c6987e7a392f@kemnade.info>
+	<awhkwx0O9MPwJxdt@SMW015318>
+	<20261208111558.76b93876@kemnade.info>
+	<axgdDs6cxojUyuM2@SMW015318>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,71 +72,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <202612072351403950840@163.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 11:51:40PM +0800, roberhu001@163.com wrote:
-> Hi Krzysztof,
->=20
-> Thanks for the review.
->=20
-> "ailian" is Shenzhen Ailian Technology Co., Ltd. (=E6=B7=B1=E5=9C=B3=E5=
-=B8=82=E8=89=BE=E9=93=BE=E7=A7=91=E6=8A=80=E6=9C=89=E9=99=90=E5=85=AC=E5=8F=
-=B8),
-> an ODM/OEM company based in Shenzhen, China. The MR-DHV3 board is one of
-> their Allwinner V3s OEM designs; the PCB silkscreen is "MR-DHV3_V1.0".
->=20
-> I will update the vendor-prefixes.yaml description in the next revision
-> to use the full company name so it is easier to identify.
->=20
-> Thanks,
-> Zunyi Hu
->=20
->=20
-> =C2=A0
->=20
->=20
->=20
-> From:=C2=A0Krzysztof Kozlowski
->=20
->=20
->=20
-> Date:=C2=A02026-12-07=C2=A012:28
->=20
->=20
->=20
-> To:=C2=A0Zunyi Hu
->=20
->=20
->=20
-> CC:=C2=A0Chen-Yu Tsai; Jernej Skrabec; Samuel Holland; Rob Herring; Krzys=
-ztof Kozlowski; Conor Dooley; devicetree; linux-arm-kernel; linux-sunxi; li=
-nux-kernel; Krzysztof Kozlowski
->=20
->=20
->=20
-> Subject:=C2=A0Re: [PATCH v3 1/2] dt-bindings: arm: sunxi: Add AiLian MR-D=
-HV3 board
->=20
->=20
->=20
-> On 2026-12-06 10:47 +0800, Zunyi Hu wrote:
->=20
->=20
->=20
-> > Add the ailian vendor prefix and document the MR-DHV3 V1.0 board
->=20
->=20
->=20
-> > compatible string.
->=20
->=20
+On Tue, 8 Dec 2026 09:06:54 -0600
+Frank Li <Frank.li@oss.nxp.com> wrote:
 
-I understand nothing from above. Completely corrupted email. Be sure to
-read netiquette for mailing lists.
+> On Tue, Dec 08, 2026 at 11:15:58AM +0100, Andreas Kemnade wrote:
+> > On Thu, 26 Nov 2026 10:56:35 -0600
+> > Frank Li <Frank.li@oss.nxp.com> wrote:
+> >  
+> > > On Thu, Nov 26, 2026 at 12:00:55PM +0100, Andreas Kemnade wrote:  
+> > > > To avoid depending on PLL infrastructure for timekeeping, prepare for
+> > > > using the 32K clock by configuring the clock source accordingly.
+> > > >
+> > > > Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+> > > > ---
+> > > >  drivers/clocksource/timer-imx-gpt.c | 17 ++++++++++++-----
+> > > >  1 file changed, 12 insertions(+), 5 deletions(-)
+> > > >
+> > > > diff --git a/drivers/clocksource/timer-imx-gpt.c b/drivers/clocksource/timer-imx-gpt.c
+> > > > index 8335bd7f8c6ce..85fd36fe1c760 100644
+> > > > --- a/drivers/clocksource/timer-imx-gpt.c
+> > > > +++ b/drivers/clocksource/timer-imx-gpt.c
+> > > > @@ -50,8 +50,10 @@ enum imx_gpt_type {
+> > > >
+> > > >  /* MX31, MX35, MX25, MX5, MX6 */
+> > > >  #define V2_TCTL_WAITEN		(1 << 3) /* Wait enable mode */
+> > > > +#define V2_TCTL_STOPEN		(1 << 5) /* Stop enable mode */
+> > > >  #define V2_TCTL_CLK_IPG		(1 << 6)
+> > > >  #define V2_TCTL_CLK_PER		(2 << 6)
+> > > > +#define V2_TCTL_CLK_32K		(4 << 6)
+> > > >  #define V2_TCTL_CLK_OSC_DIV8	(5 << 6)
+> > > >  #define V2_TCTL_FRR		(1 << 9)
+> > > >  #define V2_TCTL_24MEN		(1 << 10)
+> > > > @@ -271,6 +273,7 @@ static irqreturn_t mxc_timer_interrupt(int irq, void *dev_id)
+> > > >  static int __init mxc_clockevent_init(struct imx_timer *imxtm)
+> > > >  {
+> > > >  	struct clock_event_device *ced = &imxtm->ced;
+> > > > +	unsigned long rate = clk_get_rate(imxtm->clk_per);
+> > > >
+> > > >  	ced->name = "mxc_timer1";
+> > > >  	ced->features = CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_DYNIRQ;
+> > > > @@ -281,8 +284,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
+> > > >  	ced->rating = 200;
+> > > >  	ced->cpumask = cpumask_of(0);
+> > > >  	ced->irq = imxtm->irq;
+> > > > -	clockevents_config_and_register(ced, clk_get_rate(imxtm->clk_per),
+> > > > -					0xff, 0xfffffffe);
+> > > > +	clockevents_config_and_register(ced, rate, rate == 32768 ? 3 : 0xff, 0xfffffffe);  
+> > >
+> > > Check 32768 is not good enough, in case board use 32000 osc. Add optional
+> > > clock osc? Or check clk_per is NULL?  OSC clk should always existing.
+> > >  
+> > set GPT_CR to 0x768. led triggered by timer stops blinking upon
+> > entering that new deep idle. I will first send a verison using both 32000
+> > and 1<<15. Probably this DIV8 thing here also needs some brush.  
+> 
+> My means it is not good to check if it is osc by frequency. Need other
+> explicit method, such as clock-names in dts.
+> 
+ok, so you mean extending the list by allowing more names besides per in the binding
+doc. and then do things like of_clk_get_by_name(np, "32k") and depeding on that
+set TCTL?
+Sounds sane.
 
-Best regards,
-Krzysztof
-
+Regards,
+Andreas
