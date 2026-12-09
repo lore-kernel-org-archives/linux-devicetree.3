@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831191;
-	b=2hKxUjq0MFwqm5e7eoJU9HQE5OYK1lFORXI9ZTs4UAqOfAaYI9DLKHYpHXM4E3bqray6
-	 gGS6KrVBRAWa8T3oj/uofkUNrXl2VY7t4pcY70w9fZpQXnhZtIzG2oN08MXjypDHhR6dv
-	 lomU1rlpbIi14/z68feNdX2RV/kCoPJlfKTCAfSzbcs+hTZW/82T8EeUeScFEcuM3LGPY
-	 9T2FBGO169wZgbjSRsPauXDUvJoRy8glNOgFw6Lt9lno4djCP4/xvtVz7W5UgQM12tlht
-	 3SnnJ+9NV6AFvWo0X8lTNrIZfiQ7vW89O7eZd5i9L7PZIBNJv1mO+kxAf07J4yTsk2w==
+	t=1796831356;
+	b=Xlf8U8t5KqWmkeQ0bx2g8zHMiaj+WzMWINxEctQa85p9G8EEu5gGwY3CMEYX9GX75P+O
+	 qryuBmase2EkwFlTT0A/uAWxCT19cscPUi6oF4TUILbHhOetx37V2UHmfcNSRjStKQBFw
+	 daPjHHUOMwlShJ0udBlDKH4zL0mJQkJE57mqXr6a4pX0wkza/FsLsX7lFqy3Bm2Rlxyy/
+	 snsgHICgBrJJFWAy4eOLoVl4Y2irLSG7ogSCd3mi2F5ySDkWF/BThm+TzEQFTpW/X7AJy
+	 056gXjWFSkkLo9Sdp5BTjmFvENBeOZARcLU4N+fL0PBZ8HP5ZzDcTO/BeTQof6TVcqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831191;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yClzAt37ZXT6gSTsF1FUvtV8e+7oN/fr59/r6SDp4G0=;
-	b=4gcm5+Zy9blCwQ2efmWFDfTxQ+6WWLziVWdoS+lHTrIXf8RPtPdaHMIgBSj8q/kBEUeS
-	 ZCqNsNS9LvL+SXI+ZnLeQq6ozvdX5hLSxjW+aW3DH2BbIn4pUzZda6z+J1qve1IXzHAOK
-	 9ZxnnS2aTYp7a/AjCnUShm3kLaoAB2JHGaK00dxOF+kWEdedzUGWntJ2k1lo+SlYwXSOp
-	 VXsV2l4fEGyjzK/ryKkeD4378Oya79PRUIgzazLCau2bdSINX+F4dzDt3V645prGy/3VA
-	 a/n+q17ySZBJ35fHY25V7F01QKmPXu0TULZsrTX3El10/mfqBQz9tlBvWUqdBHDuqQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831356;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Yt8WfAVukAlhEIFwTORkCIhcLckjsTtEIwfihD27Dh4=;
+	b=x/dqsPSowZshtDEzQQMgoegE9Tkqd0yO00adh3Xgcgue5n5d6w94ikZpbUNx8ov/iv5X
+	 sDhnQHNNs+b+Lg2KCxc2o6eY9ShZQF76T6OI1/i42IDiwkU0AnwAEIxGC5C/Hk424SpTt
+	 TLZ+ysLK5BD6a7iw71craNhFjcov2EaO4aNvwtZDZyyNLTvLNAUIqd9r8fFo9Mqzhgzst
+	 cj9M9e3nFMe9Py5pc2Kd19tWHgDSlU/2lws7kQU9TCyIB1uUEHc/92FySgyjzUTK+XwgZ
+	 URdehT9ccm5MkaQpRw8uK4xenBOm3GrDP3CTYoSzNPZtxsu2+1JWHz/CgXanh+mwoZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yg5O87XR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfVfnoEl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE5EB606A32F
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 15:46:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E666606A31D;
+	Wed,  9 Dec 2026 15:49:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yg5O87XR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D3041F00A11;
-	Wed,  9 Dec 2026 15:46:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfVfnoEl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ABB91F00936;
+	Wed,  9 Dec 2026 15:49:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831191;
-	bh=yClzAt37ZXT6gSTsF1FUvtV8e+7oN/fr59/r6SDp4G0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Yg5O87XR9MMUbap17m+td0OV0TidOHYOsYQq4n/qtq0ZuXk0TkCJJztt3hKT1IsHD
-	 eMuuSdR4W04uIGuHQ0unrbttrbjqWfsnk1ovoPX7EewxpDJ0kItXOmlg+veAvCnLs2
-	 XTjkTWLQRtlfnnrHsTKabIddSGD6OamGZK/XHfTII/BJ213xsx4M60Ic/X6CplMnWI
-	 VL73EJMoGTgET4IYzMGWp0/CmxR+y7LiZ6mnk/MGzy1FmpluoWGqCGfXo3/z4wQxYu
-	 GH950mb2g1nq8V/8g2RZ1kExpYL6+mE+8o+zJR6Hhb9GuyfyAn+fytqOxf9NdlwFBs
-	 UqO/t399tUccg==
-Message-ID: <sashiko-outbox-259093@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/7] arm64: dts: broadcom: Describe the D0 stepping by
- default
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peter Robinson" <pbrobinson@gmail.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209153639.727669-5-pbrobinson@gmail.com>
-References: <20261209153639.727669-1-pbrobinson@gmail.com>
- <20261209153639.727669-5-pbrobinson@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796831355;
+	bh=Yt8WfAVukAlhEIFwTORkCIhcLckjsTtEIwfihD27Dh4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AfVfnoElbcho1SN1IePv2+z+yNhdC/S5fcdL48F1cKZZlgjyjo2EKdrnIT9jYebAU
+	 DEnrz5VyidKUlnb2mnHDah+Nyd7P9RtU/4M76lGZL54K+7NOnlSp+eQlUNR2QrcB7h
+	 nD142X+PvK+a2sgrkpHcG2xppQWjfNJlbNyV4wyp/ChqXBUhvBTPODr5kfDUvm/rm0
+	 c6n/AMqmaE3BxwdAbC7h+eElp4sXuDOkT3EAJK5UlbYR4JPxv2rQlYCvaYqhGTqnHx
+	 FmvcyvaGPzQ+94lWyikexFb9DjXHtqV4rkz5W7vdYQt/oIE3k98LW7Ow5NhSkwLe8y
+	 PunRIdzsyrniA==
+Date: Wed, 9 Dec 2026 09:49:13 -0600
+From: Rob Herring <robh@kernel.org>
+To: Swark Yang <syang@axiado.com>
+Cc: Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	openbmc@lists.ozlabs.org, Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v4 1/2] dt-bindings: i2c: cadence: Add Axiado AX3000
+Message-ID: <20261209154913.GA2774510-robh@kernel.org>
+References: <20261208-axiado-ax3000-cadence-i2c-support-v4-0-88e9e6f020f3@axiado.com>
+ <20261208-axiado-ax3000-cadence-i2c-support-v4-1-88e9e6f020f3@axiado.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,56 +61,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 15:46:30 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-axiado-ax3000-cadence-i2c-support-v4-1-88e9e6f020f3@axiado.com>
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [High] firmware: raspberrypi: missing bcm2712-d0 check in
-  rpi_register_rtc_driver() [1]
---
+On Tue, Dec 08, 2026 at 09:57:57PM -0800, Swark Yang wrote:
+> The Axiado AX3000 SoC integrates the Cadence I2C controller.
+> Add a specific compatible string "axiado,ax3000-i2c" to support
+> its hardware features, including SMBus Quick command capability.
+> 
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
+> Signed-off-by: Swark Yang <syang@axiado.com>
+> ---
+>  Documentation/devicetree/bindings/i2c/cdns,i2c-r1p10.yaml | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/i2c/cdns,i2c-r1p10.yaml b/Documentation/devicetree/bindings/i2c/cdns,i2c-r1p10.yaml
+> index 4dc69d54f75d..a850b9e3e2cf 100644
+> --- a/Documentation/devicetree/bindings/i2c/cdns,i2c-r1p10.yaml
+> +++ b/Documentation/devicetree/bindings/i2c/cdns,i2c-r1p10.yaml
+> @@ -18,6 +18,9 @@ properties:
+>        - enum:
+>            - cdns,i2c-r1p10 # cadence i2c controller version 1.0
+>            - cdns,i2c-r1p14 # cadence i2c controller version 1.4
+> +      - items:
+> +          - const: axiado,ax3000-i2c
+> +          - const: cdns,i2c-r1p14
 
-commit 5cc206acb5bd73b7025de41ebafb8d24c8904315
-Author: Peter Robinson <pbrobinson@gmail.com>
+Combine this with...
 
-arm64: dts: broadcom: Describe the D0 stepping by default
+>        - items:
+>            - const: axiado,ax3005-i2c
 
-This commit updates bcm2712.dtsi to describe the BCM2712 D0 stepping by
-default and moves the C1 stepping overrides into bcm2712-rpi-5-b.dts.
+this. IOW, use an enum with both compatibles here.
 
-> diff --git a/arch/arm64/boot/dts/broadcom/bcm2712.dtsi b/arch/arm64/boot/=
-dts/broadcom/bcm2712.dtsi
-> index edae2f3584a8d..29f68ed22d1fd 100644
-> --- a/arch/arm64/boot/dts/broadcom/bcm2712.dtsi
-> +++ b/arch/arm64/boot/dts/broadcom/bcm2712.dtsi
-> @@ -2,8 +2,14 @@
->  #include <dt-bindings/interrupt-controller/arm-gic.h>
->  #include <dt-bindings/soc/bcm2835-pm.h>
-> =20
-> +/*
-> + * This file describes the D0 stepping of the BCM2712, which is the one =
-found
-> + * on the vast majority of boards. Boards using the earlier C1 stepping =
-have to
-> + * override the few nodes that differ.
-> + */
-> +
->  / {
-> -	compatible =3D "brcm,bcm2712";
-> +	compatible =3D "brcm,bcm2712-d0";
-
-[Severity: High]
-This problem wasn't introduced by this patch, but does
-rpi_register_rtc_driver() in drivers/firmware/raspberrypi.c miss the
-"brcm,bcm2712-d0" compatible check [1]?
-
-rpi_register_rtc_driver() returns early unless
-of_machine_is_compatible("brcm,bcm2712") succeeds.  On D0-stepping boards
-advertising "brcm,bcm2712-d0", the "raspberrypi-rtc" platform device is
-never registered, leaving the onboard PMIC RTC unavailable.
-
-[1] https://sashiko.dev/#/bug/linux-6047d574-dbe7-4722-8c25-bbc928517004
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209153639.7276=
-69-1-pbrobinson@gmail.com?part=3D4
+>            - const: cdns,i2c-r1p14
+> 
+> -- 
+> 2.34.1
+> 
+> 
