@@ -1,76 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796797840;
-	b=HYZdOI/dkTmrFtWEoVYzvYj+2tf+ic9tdSv/FShwG1lGi67MJQM1clCM4ee6/Qu7W+Hx
-	 yDatShb9lX7ZdI1UBu0727RA2WsaXFIi/wihLWNiaiGVliUSDeunywpwKxVB8bqS9KMcG
-	 vEWl8gqmmGqF623kiyMR29yJIafihtE+YjsuEgTGapmXdFSvzgtHuq4W8C7HWxvaeJT6F
-	 kjplXp53lWBt5lBwTKtzAve5dVAcZ8nH+p1HVADgLUIUypg4LDgBlqtHQDPwDN6J/SM3L
-	 sIzQKiT4VyONkP0EFMmOO0SIy8j3XoiEnRmGPOY5fGONolp4w3/VP598NaTmuLRndew==
+	t=1796797875;
+	b=ftf0b5c2RdDef+bFRhfhgP4yjoAWTltGJn1PANoZZVB6++BUpXvA3Ld62gI6gLvX3bcC
+	 ciJh2ae4jAKwr80mqo1foAfDdvGRXbC2kvs2H51mHZtDPG2P5mbe5EthMxyWcZpoqffUP
+	 fDgo5qcq+bqC9jWFDYialH5VCCpolM47hvmAu8T0Robc19HpEJiL4Mpsz6ebaC6kRYr/o
+	 7tU0dPSOZDyAczgSZswj17EUfPnaGTX847sjZ2fDTq+ODcVEpv6VVpAv8/BqDyG3HL8Dm
+	 Y3NkbdLo6WwOrJtKMoRDW6qUjLs0DcmY1lyhgrNW+4OBdvb050mJqnRsp04hjru32og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796797840;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=34aHd0sMWp2nauiLDcSPW6EwCflhN38ZSNu0wW9XF2w=;
-	b=u9fPvk0Sru5AclTopFNCNm0Ulm4O9nciVtU06d3e3VzOtb7x69u8Ma+69yVrV3/vHrzh
-	 YT5nLrV2QpiqpibFr29Axqh3jD0gNjJr9nIGPsZas/3uXu5wMS2XvicSb34COlT6/ytkO
-	 5+CbZaXr84w/DriXxkOFN0yaUJEYSUZjPv7wtAHQ4qy3ZoIz6sMyU1b4rrcCbkqu6J35u
-	 siCAKi4U37ZpEWlBS4kCrY5aVeqXHrKWFt4FhSsR25v7rp7d5QDJ46qoBGsaNG1neRmuC
-	 3xIK3RyM5cfT4SY8vgFXQ3ihLoNJxsrQhfsT4U5hbROsKrylM1970Ex8IRZw/DP4lYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796797875;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CGm6D5g41s9ox0RjoCWHZMlYttbeBz1Ov5IXZfBF49M=;
+	b=yXqxbE+IofLfZM0OTWKZw6GNef6KjTiu4sUmxWquOCuCPIsygFbcBwSFa55OUb17FnL9
+	 4Btr9RZRKqeZD9AeJ2KO1w3JQUrh1lnQe89gekEgyaeQcuYi/dB5DYr/iTIqnGUMN2yT/
+	 TVeIzcDcBGwZUD5F97Cw7xTus8xB3o9enK11FMhIqiInha2mpunzJg/LS/FgzCsyJ4wzl
+	 mPArBZLmrmzHMICNCp+apgzNtEGz7lYdm10ss5Dw0K3h7RGT9P9sJRd3LxHErlmoZ2+c5
+	 pFuqxmRt2/B4tK+vRZ/HpD+YhrxlKDUDAtd1AvJuay7+OdNxwXPZ7yf5Y0F6RNcGM4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=H4gHOgZ7;
-	arc=none smtp.remote-ip=95.215.58.54
-Received: from mta1.migadu.com (out-54.mta1.migadu.com [95.215.58.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5TX44K+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A92606A32D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 06:30:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17A92606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CBD606A31D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 06:31:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=H4gHOgZ7
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=CvQ9pV2pIS/Jsy5njPqQPdaR/6MZFJEHlX7agTp6C7I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796797838; v=1; x=1797402638;
- b=H4gHOgZ7OangHxmr6bvPUHYu2A1I1WsqPKCqIkSHfe4V3cDNyYZsxbMOYUuw8NBbNJWWbEDQ
- WwI56+Z+Ks6teSY1wnpQb3MtadwF6U2TT7UutUplHT3zEGaM/0+nNPVT/sQYbZ237JbxFRYXWTk
- kUo1yq10/CJCDQBvLH6ntX2I=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 6a3d3add9eba9aea;
-	Wed, 09 Dec 2026 06:30:37 +0000
-X-Mizu-Trace-ID: 6a3d3add9eba9aea
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 08:30:33 +0200
-From: Matti Vaittinen <matti.vaittinen@linux.dev>
-To: Matti Vaittinen <mazziesaccount@gmail.com>,
-	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
-	Matti Vaittinen <matti.vaittinen@linux.dev>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	Rodrigo Alencar <rodrigo.alencar@analog.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Kim Seer Paller <kimseer.paller@analog.com>,
-	Ariana Lazar <ariana.lazar@microchip.com>,
-	Janani Sunil <janani.sunil@analog.com>,
-	Angelo Dureghello <adureghello@baylibre.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 5/5] iio: dac: bd79703: Support ROHM BD7971x DACs
-Message-ID: <67adcdf861c0d722663b40fa8d16410f5e13fe3d.1796797097.git.mazziesaccount@gmail.com>
-Reply-To: Matti Vaittinen <mazziesaccount@gmail.com>
-References: <cover.1796797097.git.mazziesaccount@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5TX44K+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D04251F0092B;
+	Wed,  9 Dec 2026 06:31:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796797875;
+	bh=CGm6D5g41s9ox0RjoCWHZMlYttbeBz1Ov5IXZfBF49M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=d5TX44K+WK5ZHHtzG3pkTsc2k5r9AD6JS4aQtY/swfJwJdQUko6xvHjDHsMo9o+Qj
+	 +LE6lXzmeUoo2z+BKj0wNg6zvPzUYnvKsfwQcLoHGvxbY+Xhuzpb2rJFfzBAgv6Pij
+	 R4lU7iZTSjJBgQP2ue+Bp8AVoCfzO7Y1nh15jdp4Mt67ijuWaNn2/zZlxg+k721BSG
+	 cCR/FPnwvQXViA8PEdFW3D4JbztSPjURp3kXuqnF3TbP1sagpikk2HJ2P0I9qWYAiY
+	 4uO77GEg9U4qb6GlVXQbswZmxO2vNACRG82WpQnqrTQ+TXFHFJ/RVmCmYKGh/uKtzm
+	 tA3I6zGlT6XWg==
+Message-ID: <sashiko-outbox-258126@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 2/5] clocksource/drivers/spacemit: Add K1 timer
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261209-spacemit-soc-timer-v6-2-88c540359468@linux.spacemit.com>
+References: <20261209-spacemit-soc-timer-v6-0-88c540359468@linux.spacemit.com>
+ <20261209-spacemit-soc-timer-v6-2-88c540359468@linux.spacemit.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,308 +61,159 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="TPCrKv7Y2ls8wivm"
-Content-Disposition: inline
-In-Reply-To: <cover.1796797097.git.mazziesaccount@gmail.com>
+Date: Wed, 09 Dec 2026 06:31:14 +0000
 
---TPCrKv7Y2ls8wivm
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] clocksource/spacemit: devm-managed clkevt freed on CCU supplier
+  unbind
+- [Medium] clocksource/spacemit: redundant quiesce udelay in
+  spacemit_timer_next_event()
+- [Medium] clocksource: spacemit_ccr_cs() may omit bit 4 of counter 1
+  clock select
+- [Low] clocksource/drivers/spacemit: missing set_state_oneshot_stopped
+  callback
+--
 
-=46rom: Matti Vaittinen <mazziesaccount@gmail.com>
+commit d31b5b12ec9d8e164731639806162742d6514461
+Author: Troy Mitchell <troy.mitchell@linux.spacemit.com>
 
-The BD7971x are logically similar to BD7970x. Main difference is the
-amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
-BD7971x use 10-bit DAC word.
+clocksource/drivers/spacemit: Add K1 timer support
 
-The SPI data format differs. The BD7971x requires two least significant
-bits to be zeroes, and carries the DAC word in following 10 bits. The
-channel number is in highest 4 bits.
+This commit adds a platform clockevent driver for the SpacemiT K1/K3 APB
+timers to provide a shared oneshot timer for tick broadcast alongside the
+per-CPU RISC-V timer.
 
-Add support for the BD7971x family of DACs.
+> diff --git a/drivers/clocksource/timer-spacemit.c b/drivers/clocksource/t=
+imer-spacemit.c
+> new file mode 100644
+> index 0000000000000..1bddd2f3b6649
+> --- /dev/null
+> +++ b/drivers/clocksource/timer-spacemit.c
+> @@ -0,0 +1,341 @@
 
-Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
+[ ... ]
 
----
-Revision history:
- v2 =3D> v3:
- - Reworded config title to contain same part name as driver
- v1 =3D> v2: (As suggested by Andy and Jonathan)
- - Fix the subject line (add missing iio: dac: -prefixes)
- - Improve comments
----
- drivers/iio/dac/Kconfig        |  12 +++-
- drivers/iio/dac/rohm-bd79703.c | 103 +++++++++++++++++++++++++++++++--
- 2 files changed, 106 insertions(+), 9 deletions(-)
+> +/* The counter clock select field is two bits wide; counter 2 is at bit =
+5. */
+> +static inline u32 spacemit_ccr_cs(unsigned int cid)
+> +{
+> +	return GENMASK(1, 0) << (cid =3D=3D 2 ? 5 : cid * 2);
+> +}
 
-diff --git a/drivers/iio/dac/Kconfig b/drivers/iio/dac/Kconfig
-index e373885e7c7a..675aa599e0a0 100644
---- a/drivers/iio/dac/Kconfig
-+++ b/drivers/iio/dac/Kconfig
-@@ -429,12 +429,18 @@ config AD8801
- 	  ad8801.
-=20
- config BD79703
--	tristate "ROHM Semiconductor BD79703 DAC driver"
-+	tristate "Driver for ROHM Semiconductor BD79703 and similar DACs"
- 	depends on SPI
- 	select REGMAP_SPI
- 	help
--	  Say yes here to build support for ROHM Semiconductor BD79703 Digital
--	  to Analog Converter (DAC).
-+	  Say yes here to build support for a few ROHM Semiconductor Digital to
-+	  Analog Converters (DAC).
-+
-+	  | 8-bit   |  10-bit | channels | voltage ranges |
-+	  | BD79700 | BD79710 |    2     |  1 (VCC)       |
-+	  | BD79701 | BD79711 |    3     |  1 (VCC)       |
-+	  | BD79702 | BD79712 |    4     |  2 (VFS, VCC)  |
-+	  | BD79703 | BD79713 |    6     |  2 (VFS, VCC)  |
-=20
- config CIO_DAC
- 	tristate "Measurement Computing CIO-DAC IIO driver"
-diff --git a/drivers/iio/dac/rohm-bd79703.c b/drivers/iio/dac/rohm-bd79703.c
-index b6508e1e1c4f..35c80a46ea2d 100644
---- a/drivers/iio/dac/rohm-bd79703.c
-+++ b/drivers/iio/dac/rohm-bd79703.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-- * BD79703 ROHM Digital to Analog converter
-+ * Driver for the ROHM BD79703 and similar Digital to Analog converters.
-  *
-  * Copyright (c) 2024, ROHM Semiconductor.
-  */
-@@ -17,6 +17,8 @@
- #define BD79703_DAC_BITS 8
- #define BD79703_REG_OUT_ALL GENMASK(2, 0)
-=20
-+#define BD7971X_DAC_BITS 10
-+
- /*
-  * The BD79703 uses 12-bit SPI commands. First four bits (high bits) define
-  * channel(s) which are operated on, and also the mode. The mode can be to=
- set
-@@ -38,11 +40,28 @@ static const struct regmap_config bd79703_regmap_config=
- =3D {
- 	.cache_type =3D REGCACHE_MAPLE,
- };
-=20
-+/*
-+ * The BD7971X uses 16-bit data transfers. Four high bits define the chann=
-el
-+ * and following 10 bits define the DAC word. Two last bits must be zero.
-+ *
-+ * Let's try having the 4 channel-bits as an address and following bits as=
- data
-+ */
-+static const struct regmap_config bd7971x_regmap_config =3D {
-+	.reg_bits =3D 4,
-+	.val_bits =3D 12,
-+	.max_register =3D BD79703_MAX_REGISTER,
-+	.cache_type =3D REGCACHE_MAPLE,
-+};
-+
- /* Static, IC type specific data for different variants */
- struct bd7970x_chip_data {
- 	const char *name;
-+	const struct regmap_config *regmap_conf;
- 	const struct iio_chan_spec *channels;
- 	int num_channels;
-+	unsigned int num_bits;
-+	unsigned int l_shift; /* BD7971x have DAC word shifted by 2 */
-+
- 	/*
- 	 * Some ICs use VFS-pin for full-scale voltage for first N channels.
- 	 * We need to know these channels to get correct scale
-@@ -72,7 +91,7 @@ static int bd79703_read_raw(struct iio_dev *idev,
- 	else
- 		*val =3D data->vcc_mv;
-=20
--	*val2 =3D BD79703_DAC_BITS;
-+	*val2 =3D data->cd->num_bits;
-=20
- 	return IIO_VAL_FRACTIONAL_LOG2;
- }
-@@ -82,14 +101,24 @@ static int bd79703_write_raw(struct iio_dev *idev,
- 			     int val2, long mask)
- {
- 	struct bd79703_data *data =3D iio_priv(idev);
-+	/*
-+	 * The DAC word is unsigned, so we can do this assignment w/o worrying
-+	 * about the negative values. On BD7971x we shift this left. Even
-+	 * though we know the DAC word on BD7971x is only 10-bits, let's still
-+	 * avoid shifting signed values as it might cause problems if we
-+	 * one day support greater DAC words.
-+	 */
-+	unsigned int tmp =3D val;
-=20
- 	if (mask !=3D IIO_CHAN_INFO_RAW)
- 		return -EINVAL;
-=20
--	if (val < 0 || val >=3D 1 << BD79703_DAC_BITS)
-+	if (tmp >=3D 1 << data->cd->num_bits)
- 		return -EINVAL;
-=20
--	return regmap_write(data->regmap, chan->address, val);
-+	tmp <<=3D data->cd->l_shift;
-+
-+	return regmap_write(data->regmap, chan->address, tmp);
- };
-=20
- static const struct iio_info bd79703_info =3D {
-@@ -156,30 +185,84 @@ static const struct iio_chan_spec bd79703_channels[] =
-=3D {
-=20
- static const struct bd7970x_chip_data bd79700_chip_data =3D {
- 	.name =3D "bd79700",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79700_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79700_channels),
- 	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79701_chip_data =3D {
- 	.name =3D "bd79701",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79701_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79701_channels),
- 	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79702_chip_data =3D {
- 	.name =3D "bd79702",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79702_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79702_channels),
- 	.num_vfs_chan =3D 2,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79703_chip_data =3D {
- 	.name =3D "bd79703",
-+	.regmap_conf =3D &bd79703_regmap_config,
-+	.channels =3D bd79703_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79703_channels),
-+	.num_vfs_chan =3D 3,
-+	.num_bits =3D BD79703_DAC_BITS,
-+};
-+
-+/*
-+ * The BD7971[0,3] have same number of channels as BD7970[0,3]. Also the S=
-PI
-+ * command number for 'set DAC and output fir channel N' is same, although
-+ * bits where the value is placed differ. We can still use the same channel
-+ * config and only provide a different regmap config.
-+ */
-+static const struct bd7970x_chip_data bd79710_chip_data =3D {
-+	.name =3D "bd79710",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79700_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79700_channels),
-+	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79711_chip_data =3D {
-+	.name =3D "bd79711",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79701_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79701_channels),
-+	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79712_chip_data =3D {
-+	.name =3D "bd79712",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79702_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79702_channels),
-+	.num_vfs_chan =3D 2,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79713_chip_data =3D {
-+	.name =3D "bd79713",
-+	.regmap_conf =3D &bd7971x_regmap_config,
- 	.channels =3D bd79703_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79703_channels),
- 	.num_vfs_chan =3D 3,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
- };
-=20
- static int bd79703_probe(struct spi_device *spi)
-@@ -200,7 +283,7 @@ static int bd79703_probe(struct spi_device *spi)
-=20
- 	data =3D iio_priv(idev);
-=20
--	data->regmap =3D devm_regmap_init_spi(spi, &bd79703_regmap_config);
-+	data->regmap =3D devm_regmap_init_spi(spi, cd->regmap_conf);
- 	if (IS_ERR(data->regmap))
- 		return dev_err_probe(dev, PTR_ERR(data->regmap),
- 				     "Failed to initialize Regmap\n");
-@@ -247,6 +330,10 @@ static const struct spi_device_id bd79703_id[] =3D {
- 	{ .name =3D "bd79701", .driver_data =3D (kernel_ulong_t)&bd79701_chip_dat=
-a },
- 	{ .name =3D "bd79702", .driver_data =3D (kernel_ulong_t)&bd79702_chip_dat=
-a },
- 	{ .name =3D "bd79703", .driver_data =3D (kernel_ulong_t)&bd79703_chip_dat=
-a },
-+	{ .name =3D "bd79710", .driver_data =3D (kernel_ulong_t)&bd79710_chip_dat=
-a },
-+	{ .name =3D "bd79711", .driver_data =3D (kernel_ulong_t)&bd79711_chip_dat=
-a },
-+	{ .name =3D "bd79712", .driver_data =3D (kernel_ulong_t)&bd79712_chip_dat=
-a },
-+	{ .name =3D "bd79713", .driver_data =3D (kernel_ulong_t)&bd79713_chip_dat=
-a },
- 	{ }
- };
- MODULE_DEVICE_TABLE(spi, bd79703_id);
-@@ -256,6 +343,10 @@ static const struct of_device_id bd79703_of_match[] =
-=3D {
- 	{ .compatible =3D "rohm,bd79701", .data =3D &bd79701_chip_data },
- 	{ .compatible =3D "rohm,bd79702", .data =3D &bd79702_chip_data },
- 	{ .compatible =3D "rohm,bd79703", .data =3D &bd79703_chip_data },
-+	{ .compatible =3D "rohm,bd79710", .data =3D &bd79710_chip_data },
-+	{ .compatible =3D "rohm,bd79711", .data =3D &bd79711_chip_data },
-+	{ .compatible =3D "rohm,bd79712", .data =3D &bd79712_chip_data },
-+	{ .compatible =3D "rohm,bd79713", .data =3D &bd79713_chip_data },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, bd79703_of_match);
-@@ -271,5 +362,5 @@ static struct spi_driver bd79703_driver =3D {
- module_spi_driver(bd79703_driver);
-=20
- MODULE_AUTHOR("Matti Vaittinen <mazziesaccount@gmail.com>");
--MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
-+MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");
- MODULE_LICENSE("GPL");
+[Severity: Medium]
+Should spacemit_ccr_cs() also mask bit 4 when cid is 1?
+
+Counter 2 starts at bit 5, leaving bit 4 unmasked between counter 1
+(bits [3:2]) and counter 2 (bits [6:5]).  In the related Marvell MMP
+timer register layout, CS_1 is a 3-bit field:
+
+arch/arm/mach-mmp/regs-timers.h:
+	#define TMR_CCR_CS_0(x)	(((x) & 0x3) << 0)
+	#define TMR_CCR_CS_1(x)	(((x) & 0x7) << 2)
+	#define TMR_CCR_CS_2(x)	(((x) & 0x3) << 5)
+
+If K1/K3 retains that 3-bit CS_1 field, spacemit_timer_resume()'s
+read-modify-write of TMR_CCR would leave bit 4 set when spacemit,counter
+is 1 (for example across suspend/resume without a reset), selecting the
+wrong clock source instead of the functional clock.
+
+[ ... ]
+
+> +static int spacemit_timer_next_event(unsigned long delta,
+> +				     struct clock_event_device *evt)
+> +{
+> +	struct spacemit_timer *timer =3D to_spacemit_timer(evt);
+> +	unsigned long flags;
+> +	u32 val;
+> +	int ret;
+> +
+> +	raw_spin_lock_irqsave(&timer->lock, flags);
+> +
+> +	ret =3D spacemit_timer_quiesce(timer);
+
+[Severity: Medium]
+Can spacemit_timer_next_event() avoid calling spacemit_timer_quiesce()
+when the counter is already stopped and synchronized?
+
+spacemit_timer_interrupt() already quiesces the counter before invoking
+clkevt.event_handler(), which immediately reprograms the next broadcast
+event via tick_handle_oneshot_broadcast() -> tick_broadcast_set_event()
+-> spacemit_timer_next_event() while holding tick_broadcast_lock with
+interrupts disabled.  Because spacemit_timer_stop() always executes at
+least one udelay(timer->sync_us), this adds an unnecessary busy-wait (up
+to 92 us at 32.768 kHz) under the global tick_broadcast_lock and delays
+the wakeup after clockevents_program_event() has already computed delta.
+
+Tracking whether the counter is already quiesced under timer->lock would
+skip the redundant polling and udelay().
+
+[ ... ]
+
+> +	timer->clkevt.rating =3D 200;
+> +	timer->clkevt.features =3D CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_DYNI=
+RQ;
+> +	timer->clkevt.cpumask =3D cpu_possible_mask;
+> +	timer->clkevt.irq =3D irq;
+> +	timer->clkevt.set_next_event =3D spacemit_timer_next_event;
+> +	timer->clkevt.set_state_shutdown =3D spacemit_timer_shutdown;
+> +	timer->clkevt.set_state_oneshot =3D spacemit_timer_shutdown;
+> +	timer->clkevt.tick_resume =3D spacemit_timer_resume;
+
+[Severity: Low]
+Should set_state_oneshot_stopped also be set to spacemit_timer_shutdown?
+
+When booted with CONFIG_SMP=3Dn or nr_cpus=3D1 and without SSTC (where
+riscv_clock_event has rating 100), this timer can be selected as CPU 0's
+local tick device.  With set_state_oneshot_stopped left NULL,
+tick_program_event(KTIME_MAX, ...) fails to switch to
+CLOCK_EVT_STATE_ONESHOT_STOPPED (-ENOSYS), leaving TMR_CER enabled and
+TMR_MATCH0 unmasked until a spurious wakeup interrupt fires.
+
+[ ... ]
+
+> +	ret =3D devm_request_irq(dev, irq, spacemit_timer_interrupt, IRQF_TIMER,
+> +			       dev_name(dev), timer);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to request timer interrupt\n");
+> +
+> +	clockevents_config_and_register(&timer->clkevt, rate, TMR_MIN_DELTA,
+> +					U32_MAX - 1);
+> +	return 0;
+> +}
+> +
+> +static const struct of_device_id spacemit_timer_match[] =3D {
+> +	{ .compatible =3D "spacemit,k1-timer" },
+> +	{ }
+> +};
+> +
+> +static struct platform_driver spacemit_timer_driver =3D {
+> +	.probe =3D spacemit_timer_probe,
+> +	.driver =3D {
+> +		.name =3D "spacemit-timer",
+> +		.of_match_table =3D spacemit_timer_match,
+> +		.suppress_bind_attrs =3D true,
+> +	},
+> +};
+
+[Severity: High]
+Can unbinding the CCU supplier free struct spacemit_timer while
+timer->clkevt is still registered with the clockevent core?
+
+Setting suppress_bind_attrs only hides spacemit-timer's own sysfs
+bind/unbind attributes.  Because k1_ccu_driver and k3_ccu_driver do not
+set suppress_bind_attrs, unbinding the clock/reset supplier via sysfs
+triggers device_links_unbind_consumers() -> device_unbind_cleanup() ->
+devres_release_all() on spacemit-timer.
+
+That frees struct spacemit_timer, unmaps timer->base, disables both
+clocks, and frees the IRQ while &timer->clkevt remains permanently
+linked in clockevent_devices and tick_broadcast_device.evtdev, causing a
+use-after-free on the next tick broadcast or /proc/timer_list read.
+Using non-devm allocations and resource acquisitions with explicit
+error-path cleanup before clockevents_config_and_register() would avoid
+this.
+
 --=20
-2.56.1
-
-
---TPCrKv7Y2ls8wivm
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsY9YkACgkQeFA3/03a
-ocUAPQgAsS6f20Mcy9hXZ5oHuv/CuelL9EdHEInNrLKbq2qfR1EXxbaanVTxCzxU
-AGeYo7mhPcjcRAn+SUnZLET2QrFz2szrd8zr60nM8U48YrSKrzqqBk8eJpW8Ctg3
-g/sY3/rX6W8+9X8c80ORYhrGqeUqh4KaqQ//oO1s5WV7Nrt4bK+KMdgFL+yvnGdQ
-dI4AxockP1ZXjtMSNGfeD7i6zCENBe/CaB88qa5Chpu3lWa/vh3VBRHYBdsBbj2H
-7b4tTRwgUU3GxUOmMz6xku83q3UZN0vGhk1sqMmNu9Kd6wMa3tktVsEvj9qrYNIQ
-FlDz8V9dw1nHoTpj13EaYlNxiPRXSA==
-=NVKh
------END PGP SIGNATURE-----
-
---TPCrKv7Y2ls8wivm--
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-spacemit-s=
+oc-timer-v6-0-88c540359468@linux.spacemit.com?part=3D2
