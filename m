@@ -1,78 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796831686;
-	b=TtoCRG+QHToxcJBPTXNVVia+8WeJfWCaFPqCp6btutPnw8YZhj+/D1zPBW+QMBw47XMi
-	 34epZO9BY4hHhyyldD8DrOsHkS33TPeFeVdcCVHPJJdevC4Ge9Nlzt3nFpkxRLmRrcmcv
-	 P6eQR054SMVB6xiaTqxpMfd1e//JY4O3TbC0llOXbVOXRvpDEMTDpfVPiCBHyYZI5D6Yr
-	 oyKcJJ5K12cLknXwj+JrYWr6QWYloRyAEbpa4HcB7eq3DtJuVYrefJVHsWIqW3ZijiHMa
-	 aD0ifWYgUycHMnKOMjSdgr0IYW3bx368VrNb9E0PQdH37mRXLjaWWesY0LeM2rnfgFw==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=40.107.159.58
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796831844;
+	b=c1ebbm8uQXB7zjYCDzJc3MJtGKnRRQofaNNJH4mOgfLp5Wlus9mwpiWIl0QWOuoipsKA
+	 REmyLA8NBHoX32JGbDhPxNpy39YMqcnHPevT5J1Po9FN05Y2y3VCLrOq39NDfXUrUwzci
+	 1pDmy1rpmcPPFW8ixYEebx7TFzjPx8bCVeqlX9usSCtwM1jJKejbSkaA1vjt5LLzNhVe+
+	 9IqHKqoLN7Q5PQAQMLuYfO93ITAxg3kLU70EcEf+8i/Uv4dvyKZIU39K2dGeGvBaYAmvE
+	 8ncLqO9HUBBwKOyKkFacr81Z0PynTAwDBlo2zMRubRcBvPspWYHjAL3zWPmG8IKKe9g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831686;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BOi8OrpmpN2hgbpwJmVMmLcgj17scv4ua/vk9TYhfu4=;
-	b=ZtE92HkNj0fxX/KhfIgAYBvtsI3rVH3HAAEbssyacC6t4Gptb6ndRHwohbqqARYBhMLq
-	 P3ffIlcB60DZHSKyNAyqOtJquofN6ToxJrlwv5UrbMFXOQP6ECzec+HVKxonaNgWL8uUk
-	 3jaFCs4kWBfWHBDAaThieX22+94XEELpBJ8eBKXOX0znTwY3Xd7JRxsx9tHMKAFb2mrHi
-	 u01bXf6elL3CTFgNwZqxoadPBtYFtzt/V/Cc2a+L1BkS0mYGZKxolsYqGAQxObo4bbwPo
-	 3VehnilJgou2/DblpmtK6/trSU3/URtXil75/x324xTFRpAcAikDOeM4Qn6M7l+PQ6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831844;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=/Mx0CMPsUD/kAJdDSZzfZoyO2JT9/VsqsY9GuR3b8Tg=;
+	b=RTIeSURiSSJ4tfY3yYHPjbUZO+/8UxGHL/yQNofVK7r833gn8rOXN9VRXvwRMKqJmaPU
+	 ugbtc7fJD5glL2+T3GWK/hm0DflYMTTipxgdDNivZRFjl4iG0LvcuFUETZzgc3pTOpQ4F
+	 r7LXF7Bcq8c+TPK6iJErcFkgtt/bKtwjeoBTKVoy4U1kzm37rpLUeKFloR/SihGqEwc17
+	 yq9Wo9DLprZyhYBD+MNZBEa7GkSdnDuiyqZyHCi0AfWVERe9O9cLCraGeahEB8gNzVKSx
+	 pxhOnZa55Ub6FW+CLZ3hEPGBqJlVuIZbR0z1c7uXSe/qQ45jPEo88ffUTlhiTpbJGRQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTt+wNL3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=fail reason="signature verification failed" header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ck6iSuju;
+	arc=fail smtp.remote-ip=40.107.159.58
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013058.outbound.protection.outlook.com [40.107.159.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A4C1606A336;
-	Wed,  9 Dec 2026 15:54:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB11E606A31D;
+	Wed,  9 Dec 2026 15:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB11E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTt+wNL3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796831686;
-	b=lZrzB3m/K6tR61JCfbPzYazrgutFPDcDJ5lnIR7d+wW8c4dD34d8Xuluk7/2DqkF2I/N
-	 2LuYtiiFAVbmYpOD28UieS/mA+Wqr2HyWqlNqJ/8bvJbl3viuntMCK/D8y80OoXvnuT86
-	 DbDZ0D/xUBmECNguNVaOGUzuylE9ZE/ES0yhCTcLF0Yram/RkRTdSYmjUiam8zIUb61O/
-	 9vKiEiyOI3KrQwbA5P+EMD+G0pi42o0Mrh+K5KKhW1FNIIxqTeLYXeFUWjb0c1SziMT7x
-	 RoRkegHyU8l1tMEIaJyxBdN24rwXkMbXQFHFNhJWg31RrGj0DNuvYmGfkXfAs2ucRCA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796831686;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BOi8OrpmpN2hgbpwJmVMmLcgj17scv4ua/vk9TYhfu4=;
-	b=QD3lgNJcpkJr7hjYuzmZv8wmfK5ttsjIUN0Zz5n+AZfdnZSVEoqecmlEd7GLmpXAWHcy
-	 axdGHRWeI+GsNowjKSG0cCNy/Uof1215ivn804bUlW2nsePFEo4TMTz3UrcwYgnF2ItOM
-	 YaSXGBh4U5LSsPIsVkus7K3rTV1ldOFQ31MMfKnO8ios91kuSgJHXwJ0NthvVj9j47AG3
-	 T7cdHwnHMqjpnGnmDNw9DO4THXtbD5IaiG0e8s7sm73bnB4nJK6VOrjY+AlwnTCN3JCoM
-	 DcsYBNFcUzH6+X4KL0egRVxMYSxt1xpx64iq6U2a9YBWi0j6PDg3T4uyHQLPt1LsqCQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D7BFF1F00A07;
-	Wed,  9 Dec 2026 15:54:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831686;
-	bh=BOi8OrpmpN2hgbpwJmVMmLcgj17scv4ua/vk9TYhfu4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XTt+wNL3yVy31QaEG8fZGsNrsrplRKYNuXohsxMihD1d3GeTaVh7Iv+gGpYhZoH20
-	 a+hDrj2PZVxwEHYnH4eRXwYGljjGXVtjz4nX/1A8r1kghdqoDDkD3pCdDKmPgt/Fc5
-	 AEfucjd2We1VKt9EaoyhXRam9sc4ziX3IrGWTsNUGZh6L97u11EQ4KAdEftI8QwMdx
-	 TZWI1BiJB9eOa/7G2sQtnyPYSjZwsKgbBBwhX/iMqOjaSFST8Z8nRSTQOF+LAbIMel
-	 zlu/z20EBHfdxbPDwLxsjD8Iv8HnujkCpt/9FuolyOLeRidkXCvlevpg/OsiLSc/6E
-	 0vAPqo7N+xv3g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6C4A551A1F;
-	Wed,  9 Dec 2026 15:54:44 +0000 (UTC)
-From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Wed, 09 Dec 2026 16:54:41 +0100
-Subject: [PATCH 2/2] drm/panel: Add Renesas R63350 MIPI-DSI panel driver
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ck6iSuju
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nayitZgwsYaM3PUX0K7g1Z45gSEnnO+o4khI3noDBqaOQ1gvt+p5pgqHEUWoXvjjxYDMmV8adB0jF9JNpktLbkThaH6PbY39vkFuI0YjJmj49WvAj//KPjAfYWKBXKiDN3s91gYkuTLIyKc50+KjtTEz3KTMmwBVWSOM/j/ntGmNIIuairA0Qm5kBBwD9n+dskSqTBRDRPc8bGi06CWNTzDTSC96AofL9Ofm2NS2D9qak2eXOQL1EkLKF4ddTxQmfPh91Mlh0eo57I4dSSBf6MRrWmORDVB8vcGkYPGHR8zne7Tkf7CR01QLJJEyswfqnCShNx2qF5oNUr8XgLZ4qg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gxdIkL+ODg2/A5pisQ7X5zRMIbWfAPeZepjzSwp31GU=;
+ b=ToH4BzIV8rXmBAvu3ADeC6ujWG7ewG8ia0TLLxSgCcp2TKpeviN1JNaS8bkPiRfSDlP7c2R8daNkobSYdZUu8WCD5H8v3lCj6v5cTJDFmzWuIDx2hNcKD89ZAKwgXkVscCIshaJEwq+H4ei3leAAcJbUCRKdqsrW0JhxdhEbIVLSjLNBLY0ynnTOuqs75oRX4j3dhF9+TlbTlsFD/n9QKjFpOLmoVMkJ66/F+879kalHX29LZtaxfgzg1DBY+yf0iGd/MAVK2OkMg0fhPMpPb6HP9IpAdiqvjIyDvOSmAluVftHeQV22ufHqK9AGziQDzofr26Hd7DmpjxPqce0AMQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=gxdIkL+ODg2/A5pisQ7X5zRMIbWfAPeZepjzSwp31GU=;
+ b=ck6iSujuy4A70mV1BVpSUirvY6Rj1S5J6QDCS0eZgHfYgceFiZLyD1EYgqpRbLkAFLYMFEx/nFc8HU6uzqSFFpsA+nuNKW6QSky2jZRu+LLLn00VchyVC1dQrZPYBAVsrb3XQGV40Nr3lrfCqkRL/DX3f3oFyV4WeiUTwfVPuPDu7AI+NA6Y78VJv7ol7a1jINlLp4oRtAr7VL9puELLcDbV932O/YD2+Fdx3qNt/aWy2yVZH0xv9NnFeUlntwMukqtCv2LIg41v7VC4uXV1ncd3SS49cRs7T5myKXEunQLS7Pap1/MPbtQsrpzcs/rHFclbEmwJgN+sCPBcT+McnA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by DBBPR04MB7881.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
+ 15:57:17 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 15:57:17 +0000
+Date: Wed, 9 Dec 2026 09:57:05 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
+	"Miquel Raynal (Schneider Electric)" <miquel.raynal@bootlin.com>,
+	Kieran Bingham <kieran.bingham@ideasonboard.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney@redhat.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Leonardo Costa <leonardo.costa@toradex.com>,
+	Frieder Schrempf <frieder.schrempf@kontron.de>,
+	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-pwm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v4 1/8] of: base: Fix stack overflow in
+ of_parse_phandle_with_args_map()
+Message-ID: <axl6UfwrqzEK_0bj@SMW015318>
+References: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
+ <20261209-fw-devlink-nexus-ready-v4-1-f3b591e01f1e@toradex.com>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261209-fw-devlink-nexus-ready-v4-1-f3b591e01f1e@toradex.com>
+X-ClientProxiedBy: PH5P220CA0010.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:510:34a::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,364 +114,116 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-renesas-r63350-panel-v1-2-7b15fc57c50d@proton.me>
-References: <20261209-renesas-r63350-panel-v1-0-7b15fc57c50d@proton.me>
-In-Reply-To: <20261209-renesas-r63350-panel-v1-0-7b15fc57c50d@proton.me>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Devon Openheim <devopenm@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796831680; l=10696;
- i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=9RcUo43gzROv6f3ZtQAjFhrikS3Dx3DrVBnRmJEyhqA=;
- b=8dwhAUO5ShgM8Ay7pqsj9hp/eoGMIpJ0i1KVivF4hkiC6VXXpYZpJ60+vgbx5L57qlRgClJlH
- 5njKTiAhg7nCHXZ80PjZ0aemR2/NdRh6hwQ+o4dIrLd1t8SUsaIM2+t
-X-Developer-Key: i=devopenm@proton.me; a=ed25519;
- pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
-X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
- auth_id=1792
-X-Original-From: Devon Openheim <devopenm@proton.me>
-Reply-To: devopenm@proton.me
-Content-Transfer-Encoding: 7bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DBBPR04MB7881:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 9357116e-6a8d-4f45-be95-1fddd8064b6d
+request-id: 96cd0122-6eca-4db2-3ad7-08df560d19a6
+X-MS-Office365-Filtering-Correlation-Id: 96cd0122-6eca-4db2-3ad7-08df560d19a6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|7416014|376014|56012099006|11063799006|4143699003|22082099003|18002099003|261022105027099003|261026121527099003|10067099003|261028144727099003|261021121427099003|261102123227099003|261009223027099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	30MAuN2Mp7pNNrIGdSQKqdFvz8Q8znTAYnL6Aewh/PwZdTeU1smMfPLjhQGf0ogxv1ndT1afKviHRmCsGASdD6NdO3UWr9ak9IgKU70eqWv9JWQljMPEKj285D0ZNdYt/3SbqLkCi4KVS5KtI46iBwC1wY08Ob1+88d5iMndLf3/7JN+Ro+/v8JfNZa8fo3pkmUqOf6scsEHqrdqIHuRbs83t7lggoaqJrCTBWxqFrWYJu32DyCe/Rrvh7ZckowtDxJ41+wREg6Gfof1mh3V8adSXUWuQzFMSL0Vl53X2lkmw9DNUKRTNMd3v3kaZAU6ovjfC1oDE5fK2xhD973XyIL/Hgp7pHrxL67xCnidZ5qbI+qEp1+lnx0P4qjPvp/tFbMORbQ+Zn/VTOamjKGqn8YwFxtWR0kRvVrSWd7w3vth6wUzrOxpKbjYoyOJrdktPPP47t6ornm8jFaJWDqeWzFN6K5aa/DTh2WF2E3+02o0F1O+I7wG5qVN9SpryfIeVurMeZe7sVFmribpXwnnMev9Hseqgc4l/8OoA+Z4xB8yZG7I3t1Ugkuzhp2BVZSC/okmxQ1pCb/LWYFQz6U61jLkUvDGE73MaVL0k0x6u/wsTgWrQTmgGX9ao25T3OXz
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(11063799006)(4143699003)(22082099003)(18002099003)(261022105027099003)(261026121527099003)(10067099003)(261028144727099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?iso-8859-1?Q?yfb59OB3HeSROsyD9dVF4Zmrx3nIOSrADeqwa4FExEO5ZoZtbtYV4OE4bU?=
+ =?iso-8859-1?Q?8LYVAc7HlAOAGQiBkukTpdjRHNgQOGKfVraakTL9cZEF2GnLHbmHUkksNV?=
+ =?iso-8859-1?Q?kYQSgbZyeQJHmWekGY9kdPT5cZlzEFHqRsMsyuCDoh75ufD5rLqoLGCFeh?=
+ =?iso-8859-1?Q?do3uqSDhOJ610mKxZAsKObzw1xLdGgt22zWgnxRvr1MrjHbjk5vxPw7lLl?=
+ =?iso-8859-1?Q?7BNI18oHqK71g0Pw6PrnbWQKgVdoJhSmq7UZHAbO4FF2XqjjcyFNV1gS39?=
+ =?iso-8859-1?Q?XWyQSDe1wItUrVfD/1ks5Frgz5J4xGHlOOh2T9dkteHsGH63cYQocXoH5r?=
+ =?iso-8859-1?Q?uaUPBGsdS9Q5YrmlVmnO6p9JfU1Nr2K6b2ynFFz3+tey8/Y8mHZKZ3lbam?=
+ =?iso-8859-1?Q?m6NK57I6ioqWZhRnCY+mj7H7oONNVpVNSLuGjLyz2XjDsW8bxDV8oGp+aM?=
+ =?iso-8859-1?Q?TclFEOJ8gj5qlrVe7wdWuG89JlIUrjH3IvLg90JQTYevE3bI2vokor/E8c?=
+ =?iso-8859-1?Q?6yfM/k2P0pwSnoa7TsdF3jQirKOTTBsG9yTugSUKnV5SE/bQfSDmy6FK6D?=
+ =?iso-8859-1?Q?Oewd940Dg/v34aarRcuX+98+A+hGMNsCTrjVWlIso5H4ayI6TGgL2Rnk5W?=
+ =?iso-8859-1?Q?2PCQN1lBCmd3En9BHMyceS5bOWzZzDitIPBRYO+ckCz6aFce+T+qAiPpyD?=
+ =?iso-8859-1?Q?2pdEL4DzzSA4mA47qZrKKyON9mvVg3jbQuOvWasIK4c74SLZWTocdBJHFJ?=
+ =?iso-8859-1?Q?Lg6PzNbRWZ+Op+sDuwZD+VLBKUDsFyzNB1upGRRRo+5QP7rr++zyoExBmw?=
+ =?iso-8859-1?Q?MYYHw87/LJvKtVQYvLlv3JVEj3bHQOEg725ex2+zTxO350Nbh6S5D4sqAW?=
+ =?iso-8859-1?Q?QItTIepGelIGLMhoGVuxk9IuD3SWoNYSBdpZVpFIrhl/d0ATgu5bMvBPwE?=
+ =?iso-8859-1?Q?MAHpNPh8vYfbDpadyVbYavZy3zPWu8Mh/qVPinhiup9mDt3l9T+nQEB80M?=
+ =?iso-8859-1?Q?TZ1Kz/C8W8LwNr7ZJfJ8hn3/YLKRAy0Q6tJsApoCx9Ixq3RDl1ySTwSSQU?=
+ =?iso-8859-1?Q?Y+FtebRdQWrYaFhTQW49dSag3BNfNk8JmdGyk+B/mXJx7JlXGd0I1I9B2S?=
+ =?iso-8859-1?Q?W96KLdq6JHfozFWfWyyPHhse2RcwyEeUUYDaHP+NGrcBcn6MMfazOGXi3v?=
+ =?iso-8859-1?Q?xgzvO+Gg86BOZ5ySAwiVBR0y5pge2Cz2cHbr1xnDXVuaHaHifZnv9TGNDF?=
+ =?iso-8859-1?Q?KsOCg+NFua0Ra+TiMjXTRYcvNgiDY/uNrwBV7Zjs8b0CETtf1a8DWZt7Gr?=
+ =?iso-8859-1?Q?pBlBcSh+IEr8/Gdux0A2C3foLOR1bKARYqUF2pqYYJm/xiYzNnQOLT+EG4?=
+ =?iso-8859-1?Q?t31gQ0Tqv4Htz7udm0yFrvHfg8z33nON8//fDPO2iY98/5TQHphPKS9k2y?=
+ =?iso-8859-1?Q?LqZXBk56CUF/blvBpjLUhSLikGVfdbxemi0YtfjarP0Jjav7QogObFNIR9?=
+ =?iso-8859-1?Q?wY+vb2PK29syuX5GIXbi8ZFeoqbM3Z+sxeGaQODlEhSbXVUuL2ZOBt5x1J?=
+ =?iso-8859-1?Q?rR5kB8FNWUtkbk3SgXN2XFG22YV4yV+F203f7mWtDkaqwsQKVU0yE3OOK8?=
+ =?iso-8859-1?Q?cFy1cG51H30duXfSWSz1u2IPoUeewUP5wCOP3MDLzPLtO0R/paVNIrAG+v?=
+ =?iso-8859-1?Q?IPPjyIGZiBce49oN0AwLOb6nrW4qsFcCdnzzZrTE+thgB6oorWzKAAF4Jz?=
+ =?iso-8859-1?Q?xDxIIgr73Fv7NRtIzYTFMwb4Emlms4SUsf3QJOzBXmJ/JqS9OXVqdAvdPL?=
+ =?iso-8859-1?Q?eCxJmhT/hYWr/v7GDwTQMOZYrSi9wCOy86XCZBR0bL4HlVt8Xox5?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 96cd0122-6eca-4db2-3ad7-08df560d19a6
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 15:57:17.7034
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: bLm0Jq6SnD0/BCsHAY0bUeOBVxWzyl7YI8XjPmB6fPNM7D7nQU9jf7bbZ2y1QdRvmGFv9rYvqVAwhZzd95ThhyE637X0ZM0iKTj1aXdS7Rk8w6xpUG7jtPPXi6p6bSK0
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR04MB7881
 
-From: Devon Openheim <devopenm@proton.me>
+On Wed, Dec 09, 2026 at 11:24:16AM +0100, Ernest Van Hoecke wrote:
+> From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+>
+> of_parse_phandle_with_args_map() reads the #<stem>-cells property of the
+> provider referenced by the consumer into list_size. It then copies that
+> many cells of the consumer's specifier from out_args->args[] into the
+> on-stack initial_match_array[]. Both arrays hold MAX_PHANDLE_ARGS cells,
+> but list_size is never checked against that limit. A malformed
+> Devicetree with a larger cell count therefore makes the copy read past
+> out_args->args[] and write past initial_match_array[].
+>
+> Reject a cell count larger than initial_match_array[], as is already
+> done for each provider selected by a <stem>-map entry.
+>
+> A plain reference to such a provider, without a map, now also fails.
+> Previously it succeeded with the specifier truncated to MAX_PHANDLE_ARGS
+> cells by __of_parse_phandle_with_args().
+>
+> Fixes: bd6f2fd5a1d5 ("of: Support parsing phandle argument lists through a nexus node")
+> Suggested-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+> Link: https://lore.kernel.org/all/aq1CSswlo57jZpMH@monoceros/
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Saravana Kannan <saravanak@kernel.org>
+> Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+> ---
 
-Add a driver for Renesas R63350-based MIPI-DSI panels, starting
-with the 1080x1920 Tianma panel found in the Motorola Moto G5S
-(motorola,montana-r63350-tianma).
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-The initialization sequence is based on vendor device tree data
-for this panel. The panel uses four DSI lanes in video burst mode
-with a 1.8V I/O supply (vddio) and positive/negative analog
-supplies (vsp/vsn).
-
-Signed-off-by: Devon Openheim <devopenm@proton.me>
----
- MAINTAINERS                                  |   1 +
- drivers/gpu/drm/panel/Kconfig                |  13 ++
- drivers/gpu/drm/panel/Makefile               |   1 +
- drivers/gpu/drm/panel/panel-renesas-r63350.c | 255 +++++++++++++++++++++++++++
- 4 files changed, 270 insertions(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2c38ad8dc..fb16e80e7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -8660,6 +8660,7 @@ DRM DRIVER FOR RENESAS R63350 PANELS
- M:	Devon Openheim <devopenm@proton.me>
- S:	Maintained
- F:	Documentation/devicetree/bindings/display/panel/renesas,r63350.yaml
-+F:	drivers/gpu/drm/panel/panel-renesas-r63350.c
- 
- DRM DRIVER FOR SAMSUNG DB7430 PANELS
- M:	Linus Walleij <linusw@kernel.org>
-diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
-index 7a520b4d6..78aa9919d 100644
---- a/drivers/gpu/drm/panel/Kconfig
-+++ b/drivers/gpu/drm/panel/Kconfig
-@@ -903,6 +903,19 @@ config DRM_PANEL_RENESAS_R61307
- 	  This panel controller can be found in LG Optimus Vu P895 smartphone
- 	  in combination with LCD panel.
- 
-+config DRM_PANEL_RENESAS_R63350
-+	tristate "Renesas R63350 DSI video mode panel"
-+	depends on OF
-+	depends on DRM_MIPI_DSI
-+	depends on BACKLIGHT_CLASS_DEVICE
-+	help
-+	  Say Y here if you want to enable support for Renesas R63350-based
-+	  MIPI-DSI panels, such as the Tianma panel found in the Motorola
-+	  Moto G5S (Montana).
-+	  The panel has a 1080x1920 resolution and uses 24 bit RGB per
-+	  pixel. It uses four DSI lanes in video burst mode with a 1.8V
-+	  I/O supply and positive/negative analog supplies.
-+
- config DRM_PANEL_RENESAS_R63419
- 	tristate "Renesas R63419 dual-DSI video mode panels"
- 	depends on OF && GPIOLIB
-diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
-index da5175909..8679dfa3a 100644
---- a/drivers/gpu/drm/panel/Makefile
-+++ b/drivers/gpu/drm/panel/Makefile
-@@ -87,6 +87,7 @@ obj-$(CONFIG_DRM_PANEL_RAYDIUM_RM692E5) += panel-raydium-rm692e5.o
- obj-$(CONFIG_DRM_PANEL_RAYDIUM_RM69220) += panel-raydium-rm69220.o
- obj-$(CONFIG_DRM_PANEL_RAYDIUM_RM69380) += panel-raydium-rm69380.o
- obj-$(CONFIG_DRM_PANEL_RENESAS_R61307) += panel-renesas-r61307.o
-+obj-$(CONFIG_DRM_PANEL_RENESAS_R63350) += panel-renesas-r63350.o
- obj-$(CONFIG_DRM_PANEL_RENESAS_R63419) += panel-renesas-r63419.o
- obj-$(CONFIG_DRM_PANEL_RENESAS_R69328) += panel-renesas-r69328.o
- obj-$(CONFIG_DRM_PANEL_RONBO_RB070D30) += panel-ronbo-rb070d30.o
-diff --git a/drivers/gpu/drm/panel/panel-renesas-r63350.c b/drivers/gpu/drm/panel/panel-renesas-r63350.c
-new file mode 100644
-index 000000000..9e7295730
---- /dev/null
-+++ b/drivers/gpu/drm/panel/panel-renesas-r63350.c
-@@ -0,0 +1,255 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * DRM driver for Renesas R63350 based MIPI-DSI panels
-+ *
-+ * Copyright (c) 2026 Devon Openheim <devopenm@proton.me>
-+ *
-+ * Based on vendor device tree data.
-+ */
-+
-+#include <linux/delay.h>
-+#include <linux/device-id/of.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/module.h>
-+#include <linux/property.h>
-+#include <linux/regulator/consumer.h>
-+
-+#include <video/mipi_display.h>
-+
-+#include <drm/drm_mipi_dsi.h>
-+#include <drm/drm_modes.h>
-+#include <drm/drm_panel.h>
-+#include <drm/drm_probe_helper.h>
-+
-+struct r63350_panel_desc {
-+	const struct drm_display_mode *mode;
-+	unsigned int lanes;
-+	enum mipi_dsi_pixel_format format;
-+	unsigned long mode_flags;
-+	void (*init_sequence)(struct mipi_dsi_multi_context *dsi_ctx);
-+};
-+
-+struct r63350_panel {
-+	struct drm_panel panel;
-+	struct mipi_dsi_device *dsi;
-+	const struct r63350_panel_desc *desc;
-+	struct regulator_bulk_data *supplies;
-+	struct gpio_desc *reset_gpio;
-+};
-+
-+static const struct regulator_bulk_data r63350_supplies[] = {
-+	{ .supply = "vddio" },
-+	{ .supply = "vsp" },
-+	{ .supply = "vsn" },
-+};
-+
-+static inline struct r63350_panel *to_r63350_panel(struct drm_panel *panel)
-+{
-+	return container_of_const(panel, struct r63350_panel, panel);
-+}
-+
-+static void r63350_reset(struct r63350_panel *ctx)
-+{
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
-+	usleep_range(2000, 3000);
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-+	usleep_range(2000, 3000);
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
-+	usleep_range(2000, 3000);
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-+	usleep_range(2000, 3000);
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
-+	msleep(20);
-+}
-+
-+static void motorola_montana_tianma_init_sequence(struct mipi_dsi_multi_context *dsi_ctx)
-+{
-+	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xb0, 0x00);
-+	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xd6, 0x01);
-+	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xc2,
-+					 0x31, 0xf7, 0x80, 0x0a, 0x06, 0x00,
-+					 0x00, 0x08);
-+	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xd3,
-+					 0x1b, 0x33, 0xbb, 0xbb);
-+	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xce,
-+					 0x24, 0x40, 0x49, 0x53, 0x59, 0x5e,
-+					 0x63, 0x68, 0x6e, 0x74, 0x7e, 0x8a,
-+					 0x98, 0xa8, 0xbb, 0xd0, 0xff, 0x04,
-+					 0x00, 0x02, 0x02);
-+	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xb0, 0x03);
-+	mipi_dsi_dcs_set_display_on_multi(dsi_ctx);
-+	mipi_dsi_msleep(dsi_ctx, 20);
-+	mipi_dsi_dcs_set_display_brightness_multi(dsi_ctx, 0x00cc);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_CONTROL_DISPLAY,
-+				     0x2c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_POWER_SAVE, 0x01);
-+	mipi_dsi_dcs_exit_sleep_mode_multi(dsi_ctx);
-+	mipi_dsi_msleep(dsi_ctx, 80);
-+}
-+
-+static int r63350_on(struct r63350_panel *ctx)
-+{
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
-+
-+	ctx->desc->init_sequence(&dsi_ctx);
-+
-+	return dsi_ctx.accum_err;
-+}
-+
-+static int r63350_off(struct r63350_panel *ctx)
-+{
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
-+
-+	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
-+	mipi_dsi_msleep(&dsi_ctx, 20);
-+	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
-+	mipi_dsi_msleep(&dsi_ctx, 80);
-+
-+	return dsi_ctx.accum_err;
-+}
-+
-+static int r63350_prepare(struct drm_panel *panel)
-+{
-+	struct r63350_panel *ctx = to_r63350_panel(panel);
-+	struct device *dev = &ctx->dsi->dev;
-+	int ret;
-+
-+	ret = regulator_bulk_enable(ARRAY_SIZE(r63350_supplies), ctx->supplies);
-+	if (ret < 0) {
-+		dev_err(dev, "Failed to enable regulators: %d\n", ret);
-+		return ret;
-+	}
-+
-+	r63350_reset(ctx);
-+
-+	ret = r63350_on(ctx);
-+	if (ret < 0) {
-+		dev_err(dev, "Failed to initialize panel: %d\n", ret);
-+		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-+		regulator_bulk_disable(ARRAY_SIZE(r63350_supplies), ctx->supplies);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int r63350_unprepare(struct drm_panel *panel)
-+{
-+	struct r63350_panel *ctx = to_r63350_panel(panel);
-+	struct device *dev = &ctx->dsi->dev;
-+	int ret;
-+
-+	ret = r63350_off(ctx);
-+	if (ret < 0)
-+		dev_err(dev, "Failed to un-initialize panel: %d\n", ret);
-+
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-+	regulator_bulk_disable(ARRAY_SIZE(r63350_supplies), ctx->supplies);
-+
-+	return 0;
-+}
-+
-+static const struct drm_display_mode motorola_montana_tianma_mode = {
-+	.clock = (1080 + 120 + 20 + 120) * (1920 + 14 + 2 + 8) * 60 / 1000,
-+	.hdisplay = 1080,
-+	.hsync_start = 1080 + 120,
-+	.hsync_end = 1080 + 120 + 20,
-+	.htotal = 1080 + 120 + 20 + 120,
-+	.vdisplay = 1920,
-+	.vsync_start = 1920 + 14,
-+	.vsync_end = 1920 + 14 + 2,
-+	.vtotal = 1920 + 14 + 2 + 8,
-+	.width_mm = 65,
-+	.height_mm = 115,
-+	.type = DRM_MODE_TYPE_DRIVER,
-+};
-+
-+static int r63350_get_modes(struct drm_panel *panel,
-+			    struct drm_connector *connector)
-+{
-+	struct r63350_panel *ctx = to_r63350_panel(panel);
-+
-+	return drm_connector_helper_get_modes_fixed(connector, ctx->desc->mode);
-+}
-+
-+static const struct drm_panel_funcs r63350_panel_funcs = {
-+	.prepare = r63350_prepare,
-+	.unprepare = r63350_unprepare,
-+	.get_modes = r63350_get_modes,
-+};
-+
-+static int r63350_probe(struct mipi_dsi_device *dsi)
-+{
-+	struct device *dev = &dsi->dev;
-+	struct r63350_panel *ctx;
-+	int ret;
-+
-+	ctx = devm_drm_panel_alloc(dev, struct r63350_panel, panel,
-+				   &r63350_panel_funcs,
-+				   DRM_MODE_CONNECTOR_DSI);
-+	if (IS_ERR(ctx))
-+		return PTR_ERR(ctx);
-+
-+	ctx->desc = device_get_match_data(dev);
-+	if (!ctx->desc)
-+		return -ENODEV;
-+
-+	ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(r63350_supplies),
-+					    r63350_supplies, &ctx->supplies);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "Failed to get regulators\n");
-+
-+	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
-+	if (IS_ERR(ctx->reset_gpio))
-+		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
-+				     "Failed to get reset-gpios\n");
-+
-+	ctx->dsi = dsi;
-+
-+	dsi->lanes = ctx->desc->lanes;
-+	dsi->format = ctx->desc->format;
-+	dsi->mode_flags = ctx->desc->mode_flags;
-+
-+	ctx->panel.prepare_prev_first = true;
-+
-+	ret = drm_panel_of_backlight(&ctx->panel);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to get backlight\n");
-+
-+	ret = devm_drm_panel_add(dev, &ctx->panel);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "Failed to add panel\n");
-+
-+	return devm_mipi_dsi_attach(dev, dsi);
-+}
-+
-+static const struct r63350_panel_desc motorola_montana_tianma_desc = {
-+	.mode = &motorola_montana_tianma_mode,
-+	.lanes = 4,
-+	.format = MIPI_DSI_FMT_RGB888,
-+	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
-+		      MIPI_DSI_CLOCK_NON_CONTINUOUS | MIPI_DSI_MODE_LPM,
-+	.init_sequence = motorola_montana_tianma_init_sequence,
-+};
-+
-+static const struct of_device_id r63350_of_match[] = {
-+	{
-+		.compatible = "motorola,montana-r63350-tianma",
-+		.data = &motorola_montana_tianma_desc,
-+	},
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, r63350_of_match);
-+
-+static struct mipi_dsi_driver r63350_driver = {
-+	.probe = r63350_probe,
-+	.driver = {
-+		.name = "panel-renesas-r63350",
-+		.of_match_table = r63350_of_match,
-+	},
-+};
-+module_mipi_dsi_driver(r63350_driver);
-+
-+MODULE_AUTHOR("Devon Openheim <devopenm@proton.me>");
-+MODULE_DESCRIPTION("Renesas R63350 MIPI-DSI panel driver");
-+MODULE_LICENSE("GPL");
-
--- 
-2.56.1
-
-
+> v4: Check against ARRAY_SIZE() and add a BUILD_BUG_ON() (Herve)
+> v3: New patch (Uwe)
+> ---
+>  drivers/of/base.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
+>
+> diff --git a/drivers/of/base.c b/drivers/of/base.c
+> index f63a9486b130..b7c2a5440269 100644
+> --- a/drivers/of/base.c
+> +++ b/drivers/of/base.c
+> @@ -1587,6 +1587,12 @@ int of_parse_phandle_with_args_map(const struct device_node *np,
+>  	if (ret < 0)
+>  		goto put;
+>
+> +	BUILD_BUG_ON(ARRAY_SIZE(initial_match_array) != ARRAY_SIZE(out_args->args));
+> +	if (list_size > ARRAY_SIZE(initial_match_array)) {
+> +		ret = -EINVAL;
+> +		goto put;
+> +	}
+> +
+>  	/* Precalculate the match array - this simplifies match loop */
+>  	for (i = 0; i < list_size; i++)
+>  		initial_match_array[i] = cpu_to_be32(out_args->args[i]);
+>
+> --
+> 2.43.0
+>
