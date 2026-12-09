@@ -1,67 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818114;
-	b=5iv8XR8Mo3mHpxLSmPqTD1v2siRNkZEV+PdGyboYXP4EoSr4kdBPlUp69ZU4ivovMKqr
-	 GmkNiFBfTG0v7tmjFtXipJUab2D1OOuEcNYj5cAQ98d8wYf9QmNq5aLeh9HvtkYuB7JHa
-	 NN8wJYp7YdQ5Qnwdb+c0uONv+ineMQfFlFVpq/zLIHSGGkf2bpYilJBLgizfHuV+qLy33
-	 P/O0RyjziF0kofwYtd3RNwBqEyOa4FcUoPRGNIMNKse0KqFdC7dyE5f2g4CmOwTj5is83
-	 Z2TUYH84MQApYNI1RW+ttf/ncbcaS1zHXhFcMw8PfRFNpJneOSsiLjnN2Rz5qI8fziQ==
+	t=1796818267;
+	b=bVbWBsY4ESH4Z/Hf5rTpbUIeeib1RlSzwPkhZiGp29juuR88D2+lSXPrxNOTorrios6U
+	 DnxvmEDoxrQNHtqIAQhho+9RxT9KejMI4BWkB07W6aTUQkY2SUh4Y6IX2CRT8BSOAv3Za
+	 UJOWtdqDX3URri/jJG1ma8cHpiPLI1VGF+48XHpnI+VpZm5zL8MOTlhIbq76SkWedienM
+	 3OGZ/dM+NJJLZj7LSXID7xZLl34jHHq80Jwf3U97kQfDkE6ugZLy16PkYhrCLUQxTb7ms
+	 IIp+G8IkzdVFkE2L6FQwetHI1HvAF9C89KvC6XTg+1QbBmLCQ/L16yD/WMsjv9dnUCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818114;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818267;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=G8piKgV5ukhOGN0eLt0USsXk59V04JIKCsTplvwmc0w=;
-	b=gTh0TeEe6X03p2NpR/c+B0deDrEZQyswu5yV3BuN9QUqQAemTI3Hh2pSAXtIqXDmkSoq
-	 WQCmYmQ1EMyt1sog7aozgDeBTG6EqYVzR+TxSRhOKXXWKkZ8gfd6eYmSJAADNU58kfctN
-	 NhMofk79evUCPHHf/dD+v4CB8A/6ySXcJhhsb2zrPo6PYDRNWg179kdnG9doMZ3FkMymS
-	 dCVizG5LD6Qk94f14B7mMMA2MA2ZbyH6HD+xFOAsxAafZ1ayBjLe57KBugAM3tW6G+/IU
-	 O8gy82TEH7l98epNdImRfLeYKaJHYkr1UU1jThN5ZquwgPK1wNezAiDWxQ/QrJwRrHg==
+	bh=FDYLF/RuqKQKQUm+5wonAyn2DqqnLs7xAhkGnW02He4=;
+	b=0cKp/sLfFH8LROz2KcLizmTRJQhcmdBCrHpsPpnwhWAUHlCnrYRrcjYdB6cTq3kHdk0M
+	 DiFRE3YyS2pFfN7DcGgJk4cke+J48S/QESz571PnKAbma3+dq5BA/xhdbUOTjCJNuCbyd
+	 l2zllLTP3KMPUd6PPkIwCYTsBiAQTEHeYy3u80v8D+FxRJDFhmZcuKcBkmwWhioEIy2C6
+	 MBOe/QxGzaCubLVlo/+3G7o1O9Ve+q7lqaK1pGh2eh/nScvsyJTmhmtXQw/tX5IHTW6oy
+	 9OuEMl++QKAa3f5kQiYjb26pn7z4Q6KCc+T25McuLIsef+mCvOhgufvk2dMjC1DdN3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=g8Ii2tKl;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1EB9606A31D;
-	Wed,  9 Dec 2026 12:08:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1EB9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xbEsB-000000000rJ-3f1v;
-	Wed, 09 Dec 2026 12:08:24 +0000
-Date: Wed, 9 Dec 2026 12:08:20 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F1F4606A330
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 12:11:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F1F4606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=g8Ii2tKl
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-490d59c3edaso525702f8f.1
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 04:11:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796818266; x=1797423066; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FDYLF/RuqKQKQUm+5wonAyn2DqqnLs7xAhkGnW02He4=;
+        b=g8Ii2tKlHrwl1vltfBbfwDM8aRWuI1a3k+XVMGOmXtRy1UdvRURAd8LlJw5q+MDdp3
+         16kzrokPwwq+FhVrE01085Nr4+rfCxLS8lz5280fdY5IZXLUjbqlTmeCi0iOTABHZrQk
+         Vc9vEHBX1Fe73HI2tQDXNoYqIaoKGmsfBrqxK6zfrHmZ/F7Hk7jMFQUbdH0uolMNusQ9
+         hftLC1MQre5XzXMkfMIX0F2IOfJT9R09Yu2I7B2+ZHE7pgx2SpVbaRpWFqteKM+oxAiV
+         1BudsceOHEf1QyQXoeZnOvm074Kgc+Ue/WCULfVke7do/ZRQIs/hG/xdle+5o2fdFTlY
+         wZog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796818266; x=1797423066;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FDYLF/RuqKQKQUm+5wonAyn2DqqnLs7xAhkGnW02He4=;
+        b=OZ8DBywdTVT72Y3587eZX1hDAZmzHevNcn31Aufmyy9PTpxpv0Wr6TXME09HyNU+q0
+         aqDFIMJR35B6Bg1bjzuNlSuY/Dz/33Bw+PckNpVpckhpPSocDv3IZFGMMERaNKIcjAgM
+         fZJTu9aqGo+SH531ZJADOrAZo2Q9ctS83ncNHxpZBTbAyr/ALY/XBdQmCQR9a4349wQP
+         c5n/nHmraoXYFa8w7F0j1chKKNj4bIoNtRy1TUnOW5KX/+529uCRmT4YBLygoMfjkqoB
+         djcC5rBDf1Tmma4OhP5Wr04ARWfsLphWsjEvm1V/PPbiEr8x4P9NMOdOTZPF2LviPHEo
+         aBKw==
+X-Forwarded-Encrypted: i=1; AL+hErH0WRRtQs9si3P9QahWJRK59Hc5ZxxPiWShIFKSef56QT3IdEdd+zQoA2iapSvuio6cLt+kPtJq5k3A@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGgFnqHXglJEgXMJbK7zgqz/jqqvP4icm0ZZj+J3vaSWcW4o/7
+	DtMl0K6F4IqBaudGwyU6vKS3FCXVa9/ZoJYIbnYxhnnnx0dLi7de32CKu7W1588Sf4Q=
+X-Gm-Gg: AZFdTZf+p/QzmJbybnLrUb3uR3KoTWcSJgjKBYQS3Fjv3zWt3ZKVDa7egXBwrv8bdgS
+	O3h9OfqC2Q6IBXh7FWqwIgoN9FTAP2CZ0C4C/pTO6sdHcxpJzqDbMy+olYHgn8WiSN1DaM7qbJI
+	zO/XoxJ0Fq9xU525uK9HTs+ve7GI+rotI74bxpNlUEzATaZ5fa7gK2lj+6sUa7VcyMxagfUeYUN
+	G8etiSxHFRY4In9t551Q0XEGwWdflkBGqfR2P0C5aeSRKQNsGTO3gQD9KQfT+ff7wYYtg0Kv2z+
+	pNK1jbv5dwvBkNmRxWwLAgT/Ng59zfVujCEiYA3ECcO6gyKyZmorw33cRk0Sj/QvTy+6YoY5y+l
+	0Kv2S3/5fMwn1I+PXjQZBql8WTXUCwZXW3hB0bkNkVRXADvSdXhLmXuGh43sbr14Nv3uBC3DESw
+	t2O30mHsrey5KIp0p9y0mj4UFXFMGpwx4s4XQN+BsP5DCqToecClaaWoDKXrqT3V3P6RPz7v6+e
+	FK/fYQZOVGdguAM0414e/269eErHLVVVDKpnUomQvDEGKnSAhEQiVBbSQYDC29KucuYQNq07hgD
+	qylidhX7PZe8AzouXlnz9PlU7S8=
+X-Received: by 2002:a05:6000:40e1:b0:498:364d:7509 with SMTP id ffacd0b85a97d-4dd8325a840mr12061301f8f.24.1796818265682;
+        Wed, 09 Dec 2026 04:11:05 -0800 (PST)
+Received: from localhost ([195.94.148.180])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e05c5fdeabsm5126988f8f.0.2026.12.09.04.11.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 04:11:05 -0800 (PST)
+From: Andrea della Porta <andrea.porta@suse.com>
+X-Google-Original-From: Andrea della Porta <aporta@suse.de>
+Date: Wed, 9 Dec 2026 13:15:08 +0100
+To: Stefan Wahren <wahrenst@gmx.net>
+Cc: Andrea della Porta <andrea.porta@suse.com>,
+	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Richard Cochran <richardcochran@gmail.com>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Saenz Julienne <nsaenz@kernel.org>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>,
+	Dom Cobley <popcornmix@gmail.com>,
 	Maxime Ripard <mripard@kernel.org>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Jacob George <jacob@by-ai-for-ai.com>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-stm32@st-md-mailman.stormreply.com
-Subject: Re: [PATCH v2 7/7] arm64: dts: allwinner:
- sun60i-a733-orangepi-4-pro: Enable GMAC0 Ethernet
-Message-ID: <axlEtGBOtGYII6u4@makrotopia.org>
-References: <20261130013002.3513695-1-alastair@d-silva.org>
- <20261130013002.3513695-8-alastair@d-silva.org>
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 20/28] dmaengine: bcm2835: Support channel subsets in
+ a controller instance
+Message-ID: <axlGTCowjV_hYpHy@apocalypse>
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-21-andrea.porta@suse.com>
+ <fbb80edd-66d2-46d6-9819-b9a218c4f711@gmx.net>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,42 +116,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130013002.3513695-8-alastair@d-silva.org>
+In-Reply-To: <fbb80edd-66d2-46d6-9819-b9a218c4f711@gmx.net>
 
-Hi Alastair,
+Hi Stefan,
 
-On Mon, Nov 30, 2026 at 12:30:02PM +1100, Alastair D'Silva wrote:
-> The Orange Pi 4 Pro connects A733 GMAC0 to a Motorcomm YT8531 Gigabit
-> PHY over RGMII without PCB trace delays, relies on the PHY 125 MHz
-> CLK_OUT for external GMII TX clocking (allwinner,rgmii-clk-ext), and
-[...]
-> +	phy-mode = "rgmii-id";
-> +	phy-handle = <&ext_rgmii_phy>;
-> +	phy-supply = <&reg_swout1>;
-> +	allwinner,rgmii-clk-ext;
+On 22:03 Mon 30 Nov     , Stefan Wahren wrote:
+> Hi Andrea,
+> 
+> Am 27.11.26 um 13:22 schrieb Andrea della Porta:
+> > On BCM2711 the last four channels of the DMA block use a different, 40-bit
+> > programming model, and are going to be described by a separate DT node
+> > whose reg property only covers those channels. The driver however
+> > assumes that the register range always starts with channel 0.
+> > 
+> > Derive the index of the first channel from the physical address of the
+> > register range, which is possible since the DMA block is 4 KiB aligned,
+> > and only consider the channels covered by it. Channel numbers, and thus
+> > the dma-channel-mask and interrupt-names properties, keep referring to
+> > the whole DMA block.
+> > 
+> > Also describe in the platform data which channels of the block use its
+> > programming model, and ignore the other ones: some device trees, e.g. the
+> > downstream BCM2712 one, describe channels with different programming
+> > models using the same compatible, and driving them with the wrong one
+> > could corrupt memory.
+> Is this a real issue with upstream BCM2712 DT including this series?
 
-On my Orange Pi 4 Pro (V1.3.2), measured with iperf3 at 1000 Mbit/s
-full duplex:
+Upstream DT has currently no issue with this, that check has been
+added to avoid memory corruption in case someone is trying to use
+the downstream DT with upstream kernel, which could likely happen in
+practice.
 
-- EXT_GMII transmits nothing, with your v2 arrangement (rgmii-id, RX
-  clock inversion, PHY TX delay, no MAC delays) as well as with the v1
-  delays (rgmii, MAC delays 2160 ps TX and 3780 ps RX). The MAC counts
-  the frames as sent, none reaches the link partner; receive works.
-- INT_GMII with the v1 delays loses about 2 % of the transmitted frames
-  at any rate, so TCP transmit falls to 69 Mbit/s.
-- INT_GMII with your v2 arrangement works: TCP 900 Mbit/s transmit with
-  2 retransmits in 60 s and 632 Mbit/s receive, UDP transmit without
-  loss up to the 291 Mbit/s the board reaches, and 26 receive CRC errors
-  in 8.4 million frames. Bidirectional, transmit drops to 152 Mbit/s
-  against 927 Mbit/s receive, which I have not looked into yet.
+Many thanks,
+Andrea
 
-So the v2 delays are right for this board, but its transmit clock has to
-be the internal one, and the DT should not set allwinner,rgmii-clk-ext.
-On which board revision, and with which delays, did INT_GMII stall for
-you? If it was with the v1 delays, that is the 2 % loss above.
-
-For transparency: an LLM coding assistant was used to analyse the board
-runs and to draft this mail. The results come from runs on the board.
-
-Thanks,
-Daniel
+> 
+> Best regards
