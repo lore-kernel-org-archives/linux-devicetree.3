@@ -1,72 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839745;
-	b=D62bnbmNKeXefsGokT3wzWxpbO+pRo1V+7dKw/x6X4HaFIt6AZFVqEnLJmrjmijefBX4
-	 y/OvE/Ymbb27im1ITf3KEwO3UK25DTulvLQhJ5IAetmheI+xTxaEHJ/WWb0SVf89x+HoX
-	 LIOFehqHSnczXXXgUQO9enEzrlfDOegRjIhv3ykR78nkMwFnElL3vgobpPvUGxqNOd7DZ
-	 5cKw/1O+ft4e2qAA/6JM7wEsTt5s/4LbXc+OF6ndMf5FS413ZCy+VmaMDpitRqkFI4KjD
-	 uqz2yrEARlj87NKdQPjykVx8IKFoW4SvLI9K8++h9kl1et3mQtjAzpzod1H5CB5r8uA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839745;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=0PjVb4goHL3G00l1ckKhkTKKfL7F+jc/JFxDty3lgrU=;
-	b=lNoN1eXOJwfW/m7rVT2INktfAzNyMRwCFPclpVaL7vzZVRwbVSFkCQDrgSZbSj6ntlEU
-	 Ry6d5lnu5H71YFT/pcGS8gTjtotIJc2YNE1qGyzn3Ec1ndeveFb4zAucHBikqDujXiend
-	 ZY4ydlnMqNlEPWRIrz+S1K9VjCuqjSFeeZWkseKd55snBq1pPigJRXhncHePndBU87J9v
-	 xHO/FvY28wU1jupkmqckHwx9DNByAp1IU8botaR3LKLzHB0pQoi3yGipPyfDwck/f62ZL
-	 jzEssDoWG5ZkpRoFNNsBAJKhEZkPFJePh2xbsTxUf4RwoWBhwjConFqOzm3SebyrAyw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=gLWvMZzp;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796840154;
+	b=YM3fBSWRGABV+00Vkh8ms/KOQaPg8qsTCXK3R978QEyIqL0COCgWhFxzIZqFUxnQOvA/
+	 qIkBA5xNQklILB1ryzS8dJcCuyNnfDGC/OTcfdRMV77CwWTrrzW6Iz9bxCURnTsQf8iED
+	 vrgkPJsfYfHqh9zEM49WxIXjZuo/hO36C8F8UtA1iN6WkT2BewfJeDOWQPM1mUhPs6esd
+	 BJcn0017yjK2kLJkCuNxQ8YAGCIVim7zceU+ipU3tf91q2ZYMnNKt4H5fY688KgzKvG2N
+	 PC7nfmrvohACvgiTJUIeaCW5IxxI34z7QmbnIHmxlrHavdaOjJo/hsjgtcjetPn1uEA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840154;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=5SHAcJPulCqbQ5LNWQ7TSyGksjDzN9QUi1JuPvbqbf8=;
+	b=H//51Yq3nXu/PN1QpuWnSL7vN7v+LcSNqlKLqzbA1rbXBG/psbFD74IuuUA3ZBtrHegJ
+	 +X/YRjkuYiaq6703pRwJFG4a3DRUSenOATuTiM5f03AplJpkTW3D1lhitrZeySHUuzH6q
+	 ybwARa0tBOusfjWGpj+FOSHxbrQvQZqvfKZ27DTZRT7NY9DJE+yrbQJnAUAvUF/XWxctc
+	 XJ1gr3gTs6a1xtNSAYHk8LqwD4YJZwz4+UjqVsPPF0ZruqZa+GoaNJ1++Uh/yCWT9OINZ
+	 DahJN/8bRQJ2iBG9B3CSLLYlK4BzFz3gCv/W8TDoTKRPlbI1I7jjLXWBZGjt79tllwg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCgIuKxX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C12606A32E
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 18:09:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C12606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41C00606A31A;
+	Wed,  9 Dec 2026 18:15:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=gLWvMZzp
-Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
-	by cmsmtp with ESMTPS
-	id bL1QxKKFx4vCDbM6CxQd5z; Wed, 09 Dec 2026 18:09:04 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id bM69xtj3juGcDbM6AxDnYN; Wed, 09 Dec 2026 18:09:02 +0000
-X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b19993f
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=pYP7XiRA485HzmRNkvcA:9 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=0PjVb4goHL3G00l1ckKhkTKKfL7F+jc/JFxDty3lgrU=; b=gLWvMZzpS4dE
-	uxM0UNEgpLuzW0X4DbC2EjMmDgtwJTspz4Il1obAsPUmdCaGAQRlgSS9bBhRIDGN9Os3V/VV+ttnF
-	jdwMePbcChHD29isns0T8Lo/uaEWDFhv6bVk3y1X7RunM9i4D8+56fqqTz2bolr+JCHdKWtwqWEIB
-	Rj1xETTszfkFnCudjKkk3L6sqoAKNl44uvh34h+eVfCLRRt3Nkh+3ORvWOuMHEj8wGmmO8Wr0qPvd
-	/bZfJFpuPKn8v7eY1n1dGRSTJIUPgTZiyFqwXW3ZiYk/j4huHpPo7AMbJ6JKbsUdDFHf5094+2cUg
-	KjMPKBGswKp8EwgbCTEY0Q==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51890)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xbM69-00000000HUs-2XLb;
-	Wed, 09 Dec 2026 23:39:01 +0530
-Message-ID: <ae012046-d667-4244-9835-bc44b6979f7c@roeck-us.net>
-Date: Wed, 9 Dec 2026 10:09:00 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCgIuKxX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796840153;
+	b=w/0rf9wDIzdgUKqTsP9UgEopwAScKdgQcOHt2EC38pH0MzDy9qbV+o8iWUSV1l2IGmh4
+	 5MWfjceXaphEvEsrvGUw1dNEIlNXJhkJGpRGxdcBI3VVSQCJngmnWSWhh7GatsLPWjIMs
+	 B12hSUumyKr5RMoUBLVSuKcMC660V/n4D+wA8RnUFua7bKhutl/c9DGDqwDrBjzvVK7eS
+	 o2Q++rBeW0rhsA7thn3Ap1EBd8Op1Lj7Txa6VJT6GiTRVzhGjhtz7anlVxjRswEW46a+H
+	 JZXRRMNf+vCoUCh78SC7hu59dWZTZlv6cvujAzn9NR7fwaaP4uvwe/CzB72bTb+4rUQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796840153;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=5SHAcJPulCqbQ5LNWQ7TSyGksjDzN9QUi1JuPvbqbf8=;
+	b=HVZt9RKC176tISjNvOB7Sli3uH5PxfdaFHe9qxeB5vPfLJuB8X8+TiwMLD+kXhfIcKXM
+	 fDnsRlf2XE64E8PKcxZzLM10Hdam6AGEfOGM9G4gQ2JFrhnckgO/CU2FoMG1g9XcEFapw
+	 iX6bL6lEZIqc51m0qlMK22t0tfOoPtkER8DSHgTW9TLWwRGncYMg4E3P8hqxY7m8NGeTq
+	 A1GAC6x4VHYpKj+p+KOXZtrpOe9Lc20Nyw1yUep4Tqt4BtDJQXSV6IYbUWTWj/PyNpzIM
+	 nMiYjpMvLdtWTQMkdB+WHQzzOZWw9Ej6C92MMdopizq8m5Mw4Gp1pBcDmhLm0JggQDw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2E8221F0092B;
+	Wed,  9 Dec 2026 18:15:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796840153;
+	bh=5SHAcJPulCqbQ5LNWQ7TSyGksjDzN9QUi1JuPvbqbf8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=DCgIuKxXeQmz/3o+qALGBnK5JEdiVdGJJAi2gj8Oz2dkA0/jQr8L2MtMDH48I3w3N
+	 nXNQhWJifL6sZSvK5sQCuUDtuLnrH8+4Bp/zt2cNyfG1xoqAu4D0BLcFYyfektdzzt
+	 /Ls1wiFP9elXrk3a+YaPUuYH8iTmJQi4uZLsFkpHbZXQ7ItGrk+T5iEeD2x9GuBbaV
+	 oKRn4p/piv7wqvNiEcMhBWp1ZM6DNYUEbWxEyEs0LsKJkREZ/uUI08oADzNkwYybJ6
+	 M3xIoA0jym7U7/ODYI6hhG2lZMVSRgU7O+FAVMkNcfzIt6NHDedlqd/mo2tI7HLHpQ
+	 PHcA92NxmTZvA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 838D051ADA;
+	Wed,  9 Dec 2026 18:15:52 +0000 (UTC)
+From: Zhongyuan Zhang via B4 Relay <devnull+zhongyuan026.gmail.com@kernel.org>
+Subject: [PATCH 0/5] arm64: dts: qcom: sm8550-xiaomi-ishtar: Follow-up
+ fixes
+Date: Wed, 09 Dec 2026 19:15:45 +0100
+Message-Id: <20261209-upstream-ishtar-dts-fixes-v1-0-361388b8e19c@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,148 +84,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] hwmon: Add Maxim MAX17135 temperature sensor
- driver
-To: sashiko-reviews@lists.linux.dev,
- Michiel van Beers <michielvanbeers@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-References: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
- <20261209-max17135-v2-3-83c7d4e04dba@gmail.com>
- <sashiko-outbox-259186@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-259186@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xbM69-00000000HUs-2XLb
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:51890
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 4
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfJUWg/vbgmOrX47KrAv8D7XRJs7YAVSXl2LnLfmyjqHMNUNn4oAc9QRN7VSqwoTJxtH26nQN6PBzIYCkk/MPx0Ye+DyWVta5ACTjGVFgo6Npj68UVvdF
- NYQ6fHlNSB+ugBslUFeZoPpXfN2ONaRCSFOtn/g93CAnCj/teCVhdzhMKihtuDV3+myaF0102AxEUhJ0RooDaJ2e3ocQZIJIgENVpovT4N982PNMzTh3sC8I
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw7CMAxEr1J5jaFNQyq4CmKRj0uC1A92ipCq3
+ p0Ulm9m3qwgxIkErtUKTO8kaRoLNIcKfLTjgzCFwqBqZRpVX3CZJTPZAZPEbBlDFuzThwSDIV2
+ 3unVd56H4M9OvKPrt/mdZ3JN83g/3hbNC6NiOPu7Ry0/DyfJgNPYTY3c8w7Z9AdYGWJOiAAAA
+X-Change-ID: 20261209-upstream-ishtar-dts-fixes-d6e40343b77c
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Zhongyuan Zhang <zhongyuan026@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796840151; l=1619;
+ i=zhongyuan026@gmail.com; s=20261204; h=from:subject:message-id;
+ bh=tJU4KJfjXne/42UjQYRlDK48WR3z6McqmRtMmsaT2iQ=;
+ b=uf7tbug8qj5Y+UT72NqDW6bbtIQIxGMqI9laQkQWKvG/t9H0IU+TAwiss/LZgp8g0nsRSYY43
+ HN/Q7Ub1YwsA29YFyUOnrJhXuxJw+Rr42fE/Y48sU8Nk4K0T4s5iPsZ
+X-Developer-Key: i=zhongyuan026@gmail.com; a=ed25519;
+ pk=LXUzJruFhHk72kGUipnMzWjZmowP81WocjfgTfEt5CU=
+X-Endpoint-Received: by B4 Relay for zhongyuan026@gmail.com/20261204 with
+ auth_id=1741
+X-Original-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+Reply-To: zhongyuan026@gmail.com
 
-On 12/9/26 08:49, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] hwmon: max17135_hwmon_probe() never clears
->    MAX17135_CONFIG_SHUTDOWN
-> --
-> 
-> commit a1e74ac290c2b57f8c16771cad329da3adcf645e
-> Author: Michiel van Beers <michielvanbeers@gmail.com>
-> 
-> hwmon: Add Maxim MAX17135 temperature sensor driver
-> 
-> This commit adds the max17135-hwmon auxiliary driver to expose the die and
-> external diode temperature channels of the Maxim MAX17135 PMIC through hwmon.
-> 
->> diff --git a/drivers/hwmon/max17135-hwmon.c b/drivers/hwmon/max17135-hwmon.c
->> new file mode 100644
->> index 0000000000000..c49f98e8c8e35
->> --- /dev/null
->> +++ b/drivers/hwmon/max17135-hwmon.c
-> 
-> [ ... ]
-> 
->> +static int max17135_hwmon_probe(struct auxiliary_device *adev,
->> +				const struct auxiliary_device_id *id)
->> +{
->> +	struct device *dev = &adev->dev;
->> +	struct max17135_hwmon *hwmon;
->> +	struct device *hwmon_dev;
->> +
->> +	hwmon = devm_kzalloc_obj(dev, *hwmon);
->> +	if (!hwmon)
->> +		return -ENOMEM;
->> +
->> +	hwmon->chip = dev->parent;
->> +	hwmon->regmap = dev_get_regmap(dev->parent, NULL);
->> +	if (!hwmon->regmap)
->> +		return -ENODEV;
->> +
->> +	hwmon_dev = devm_hwmon_device_register_with_info(dev, "max17135",
->> +							 hwmon,
->> +							 &max17135_hwmon_chip_info,
->> +							 NULL);
->> +
->> +	return PTR_ERR_OR_ZERO(hwmon_dev);
->> +}
-> 
-> [Severity: Medium]
-> Should max17135_hwmon_probe() clear MAX17135_CONFIG_SHUTDOWN in
-> MAX17135_REG_CONFIG before registering the hwmon device?
-> 
-> In drivers/regulator/max17135.c, max17135_suspend() sets
-> MAX17135_CONFIG_SHUTDOWN and only max17135_resume() clears it.  After a warm
-> reboot from suspend, the sensor stays halted and temp1_input, temp2_input,
-> and temp2_fault silently report stale values until a suspend/resume cycle.
-> 
-> Clearing MAX17135_CONFIG_SHUTDOWN via regmap_clear_bits() during probe
-> (here or in max17135_probe()) would ensure conversions are running.
-> 
+Fixes for the Xiaomi 13 Ultra devicetree applied as d8c28a57051b, from
+an automated review of v1 [1] that I only acted on after it had been
+applied: a reserved-memory overlap, the PM8550VS PMICs left disabled,
+the PM8010 LDO6 input, the sleep clock and a node name.
 
-Good point, but it seems to me that should be handled in the regulator
-driver since suspend/resume which sets / clears the bit is implemented
-there.
+Tested on the phone: no reserved-memory overlap warning at boot, the
+PM8550VS temperature alarms and thermal zones are registered, no
+regulator errors; dtbs_check W=1 reports nothing for this board.
 
-Guenter
+Two points of that review do not apply to this board: orientation-gpios
+(pmic_glink_altmode sets the switch orientation on every notification,
+and GPIO 11 is one line of an I2C pair here) and a vcc-supply for the
+FSA4480 (optional in the binding, and the vendor devicetree names no
+supply for it).
+
+[1] https://sashiko.dev/#/patchset/20261204-upstream-ishtar-dts-v1-0-b11242304cd1@gmail.com
+
+---
+Zhongyuan Zhang (5):
+      arm64: dts: qcom: sm8550-xiaomi-ishtar: Drop the overlapping AOP image region
+      arm64: dts: qcom: sm8550-xiaomi-ishtar: Enable the PM8550VS PMICs
+      arm64: dts: qcom: sm8550-xiaomi-ishtar: Supply PM8010 LDO6 from BOB1
+      arm64: dts: qcom: sm8550-xiaomi-ishtar: Correct the sleep clock frequency
+      arm64: dts: qcom: sm8550-xiaomi-ishtar: Rename the VPH_PWR regulator node
+
+ arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts | 49 +++++++++++++----------
+ 1 file changed, 28 insertions(+), 21 deletions(-)
+---
+base-commit: 6c353dcfe604092f223c2b4f133925a1c4a9d07b
+change-id: 20261209-upstream-ishtar-dts-fixes-d6e40343b77c
+
+Best regards,
+--  
+Zhongyuan Zhang <zhongyuan026@gmail.com>
+
 
