@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796812865;
-	b=kskVUWlPC0uaFb7Q3UPUqfU6Hql7lOcioV3g+jcIOP3kAVTWw5eQ5VCt5NPFAR1WJXZT
-	 oPFwVDut83UUhnV1wSU+LpZHvcZp0vRxvmcPhyxIIa4440+a16R07oM1XXYF84WZ9Xa/s
-	 UHvLUF97o7J5wCDhMz+fRgroSuzU7gdv5DJII0hhWrfUFswcKxl1pYd7s+1CKM38YUwSY
-	 jtc+US0Td57JmnG0tQ1vHXzCTyxHrByfIetbpSirUKatscIep3iCYkqD9Cdp32rvLvqhz
-	 GG6XNnbIN3rAz2YvvU4NtHc/aEmK94LD2IzDdMp8+xWDMxv8Lo/eEZun47jTTb+xfKw==
+	t=1796812872;
+	b=Sy7SqzuXdwVO68WThhzPBVsw07sk+su1MLqON3Wx3GjEo7qma+HHSdxjwZOJKkwaw1Sf
+	 6NJojusSkU0dbe4qcjnVdAYgUUgD+H459oC9Z5C8NnTyHUjnMdxHow3FQzRCKwDwiTNRS
+	 IFa0gC6oUQWeJbod/QXQW58in4CznwOGHIOraO0PtU6uy6lHDXPuvgWZqnvOpPxqo0dFM
+	 /8zOfg1YHJtGU3SMzR1nrb1AQ4DPaYmzZjmGdaHHkqSxK1h28GvV3s4lMn+WBzyCqNd/d
+	 fczy2xwoSV4Nv/yBk3moPd6EPCcVUi5dsvMwexxt1blFtQKKy7VDZ6Amdy5b43NE2CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812872;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=K7D29y6l9iSfoshGegTlLPhlwpKrlH4XDeSPHgE+QpY=;
-	b=XXb13s/ZAoEenwmbxpQiLSwae2v30UQXHj3R3UdQ3CTE6iSrUU6VfhEqf9CTKRblQFSZ
-	 xiDwH3Ku4ztJ6uavnhtPcN2ibwpWoY4j+1bh15FErGk9udbcpUpWyq+NOhzaB2WKb2viT
-	 rdCGh5DTM7SUkjKrtUqtGGfqSSLlVtjrqvj4OGll+wWg2zc7cNJ1IY89KBJaunNFUvxIk
-	 NvQFMpE4EtisAuteJuXO9sGtBwBEOlqgSWt3FGNVeBwTrHe+PPtjhLP2jZ0S2SyuCdeWp
-	 3U3tAxo6b6RKJVb2e7AwTfmG6m4kUiiRQ9/4eV/wapBIEEjSnljHs/C9sfmktgdDMQQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Z81jA77xPq1Ncv3zScLSgyUFv8GlhtvZ3vIi4d+LEMs=;
+	b=x6hD4CtiUprhN3wC+MduJP+jv+sYFtGbHEtT6SsR79Xvs6zWqMoateHSRFeJ6xpDQtfN
+	 8b5oGakQdaCo/g/MxQx2A5qcpPIuCKkXqmOooZxv1A7s9Xu4TL64IZ2EZbh3D5mCn/318
+	 WYeyrOh+iy8r/hXrNziyQ4690biTlLMxo17gVSMc7k/Jl92C/gDUaV/lMu5KU6FSZlzow
+	 02WT+8BfKxR+wwidIA+TbZKuoBaMcb0egXEqG7MS3P2cdOoTCJEsJgcPZ3/nWFgmafYKl
+	 V2VaLU0YRTVENMvWbxPUM4pK/DVtkYrodW3yzMDp6SPONJr04ADetHkYrf4ULflcciA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GEzPHw6S;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NWwtAPP4;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21172606A32D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 10:41:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21172606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C2F2606A330
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 10:41:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C2F2606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GEzPHw6S
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5df1f13so637383c88.0
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 02:41:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NWwtAPP4
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1aefd1bf74aso562944c88.1
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 02:41:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796812864; x=1797417664; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K7D29y6l9iSfoshGegTlLPhlwpKrlH4XDeSPHgE+QpY=;
-        b=GEzPHw6SrC+l6RU9Po8E4UNG2dacqF/Y1nygqoswMAOjrr1eGO1iOwwGR5WB+Bwn1F
-         hNGybfryXZaRIZvNazgAxrwIomu1bbCnAf0bddpb5qTcICaPmKzgWsgqvqfFZmDb8zTj
-         fL2dpFvpPnnbBb68IVgdXi3ILqtS2jY9diuiHF2BKKeg1ajVPBJzVmnmAv5cSJ5Mzo+I
-         xhuvoyinZWosT5jJQtniCHqb2xNNkMkJ8RgbJ8XVuJpdwob0XEekv8H24hkBHUZAwFvZ
-         RWO42/RWV1zLFk4Y17V3qrIJmRU88B7KX5CxTI3AkFbGTH+aNFRteJZqZalx7k4UKesO
-         NtXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796812864; x=1797417664;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796812871; x=1797417671; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=K7D29y6l9iSfoshGegTlLPhlwpKrlH4XDeSPHgE+QpY=;
-        b=juBYH4Lj7XEFhXgJm2uKdMUyhUqyddHu5fAtf62XK0VjLDWpK4p0E3/Qm5qIRCEEcY
-         3ppu5RcEfg7cCeaU9Kx7IqYN0Qgqot8tsNH2sWIdgwWbwUxh+P3H8GGMILsgFX78NEOB
-         gHUv7apJqq5sHRbQGaCU2SLvtViAtuyl8GgdbY+zSmwXWBzVoK5iqKoeVjhk0Y4ATsUh
-         q1ETd9hU4xnYTqlfdEmnVCht7t1N1zG3yxlYZginNErrjuxgJvAm4ddh40aRXuMBTnk9
-         LPRiXwRAONCsZuSbjS5mkzNa271VKYx9WNomxqEScDWJWvKpTbzLHhPWsWw/4Ioye+V0
-         zEvQ==
-X-Forwarded-Encrypted: i=1; AL+hErGLuTQE5Lrs/45zZCS8Ek/oef7Ricjrl/t0/l0OlXGK8zY82m8ft4VyhZhR7eMlwh/iopNrywjHGiBV@vger.kernel.org
-X-Gm-Message-State: APuU4Z//mLa4scJochpvnlLzLrLSI1QT1xURW5G7zTuT1VPaISl79jVj
-	rEGJSym9T6Enn9l70IOCSQIYxngtpJeyiX60216/lxAMSWn4CaxaLHYA
-X-Gm-Gg: AZFdTZeuq/6yliMnC5DQdkUAio7V5OwWoXY2zsocv8ky0dMIJroOWuhxP8PtU6BPdOr
-	hP+mcRvOE5Rke60sPnIlF8RDpr5UfYMBf+iAtjP/Td2RuMBz4kBaHbmbhayeVg1RAoC6wIhmHyC
-	5dJwKFxBs3KHts2gkTZIz8UrYb5VC3I7g7jUo3ahluuaBgm6nSz5j+CdgOSf3ZsRqEAMeN5YUJU
-	InmK6WS5lKevRKri+3/9N4otxDqVBjp75EiziXlimfsh/jG/J4WSsPWchTq3kobJ5Q2kBZycQoG
-	nng/enHfOKDSwlj6es77YmvQkgNdwuiyXoJG/pCm/qhO7EN6QNkHpuyW7ACilU0yLF6jKDbUu31
-	zpZ0+OMOS64PU7iQgcNUf9S9WvTXVus3q9y1s3RXx0UebsNh298P/cbfxGO/9GyrKsMZz9OGeOT
-	IkXu61DwWeyQ98iD1a9muW65qP7+/wBgH6KmOfUHXqRsNfckaSUby63X9OowjGS+9rxDsY1MEZX
-	ufARkoQ+WvDdr1iDDSKXj/MoSVm8MIGjU47Vkaj4FuyHz8OOtOhiJTZm+t273BlXUpZZWmoGxA5
-	gGRq5gyS92NdSOglebQMWQk3hlRjpKstdU7zP37sXYOXmUv9c6TAYjykdWxKtQ8Tgg4q+Jf4iQO
-	5dlHc6ueZac7vS/OGMZwvCnCE+DEMzkWfOyqdW/zp+o9L4To=
-X-Received: by 2002:a05:701a:cc84:10b0:1b3:ad63:b9c2 with SMTP id a92af1059eb24-1b5fe84d2b8mr1632112c88.22.1796812864008;
-        Wed, 09 Dec 2026 02:41:04 -0800 (PST)
+        bh=Z81jA77xPq1Ncv3zScLSgyUFv8GlhtvZ3vIi4d+LEMs=;
+        b=NWwtAPP4R9p1mkVrXU5/y0QomwcCPhCEq7k7cekeBSmmNfi7UuTvhc1AW+MepR7vF5
+         BhXaDu/XEMoUg6YZqDigXv6mcwlXvCJeZ8/u3tpXnhSuQ+zO46w+WgJSYYcqwJXNVjml
+         T1/6KX3D17R9cM40dfJgUrMNnZyZvmDdn1uKdVYw3yTtVenIga5IUxV/5g8hYxp1O3rK
+         QMbYGIyQ4WY55A2WD9OyWaP4WsBTG+EYbAFuU9ZkWue9gYYj2A5+YSGQbAGF2i+3xHO/
+         mIQCclB7zp6yljXR6WIgKISZN6NJFfX15ko4paeI4oAND/EC0GXM4hFXMvum1Ujm3sLA
+         o0ew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796812871; x=1797417671;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Z81jA77xPq1Ncv3zScLSgyUFv8GlhtvZ3vIi4d+LEMs=;
+        b=Ws/SMR7R9p/UNN8G/WStbZ8kfUvofg+QDJ1qmQ9xSeqw37voe4ja9L2I8c5Vua+nJ0
+         1tmJQwH9lrPzMXc75djBt7h+cXgbgl4njyuh2K846F0RhZH1FCaal5SGp278qpJbjqF7
+         jewtmVNmrjxZr1UJsAbi9OB/Sf3KSq1qUDgktZJT66tZ+cEJDK+LrNtFYoLoD81xRu72
+         xghHO2NlGH38hUxQ7FiqJydjEdwHp1yM9TsNlduJJDbhnz+YDnlGjDdvZ5FoVbVJMvkt
+         kkYD+on1QjER6bXPqrOlStWMsLJ2dl1iHtIdJSasnKx/+XiaHJGAd8VVOIfLEgdAqA4C
+         LPfw==
+X-Forwarded-Encrypted: i=1; AL+hErEeZ8YreK74S5nBcSHwIcjIaSMRBWMZbPUubmP0sKtlFNcdxPDUvpCjjAyiN6FLW9XtU69EH9MwawBl@vger.kernel.org
+X-Gm-Message-State: APuU4Z/W0mPZfTGjrYcjMKoCLDOuaDAkCj4l8JWj5zbpXp52K7IEmp1B
+	WmzLqOld8BoiLoFJn0/vuCvZF441LBGoiEVV3q+IzUmLFahDNzC5RPE5
+X-Gm-Gg: AZFdTZfG/1kg9i5HitBBXun4CtERxh0Sd84k3QHdk5Jp3G2Ag47tKaYs7rqTC1MoIb/
+	A0Y15Cgk36Mhw+n0BKnNI7pfxh7OKQKCcit573S9vpSVUY6W1YuhbLGi+6Sn1HrAKDK5/6pJmaa
+	JehkRZ3fF8EJmTHmPsZ8ZLkoiWWubgQFSel9IhRGtn+bSB3BhjMCdiRRgNNyjNoEuwuFnA15WiL
+	osOpQnC5Uq7W2fvxODQmqk2tb1otwmbqWzLxNpgxduTWgyfCDdTk+Qar0QUfOPwGQphNlPofjWE
+	4bNEXmSCEjDDnKHFGfSZAKDDiKwsU+SXcOSy87raIwufptcVM53E6qk/acm30ex/ZIjqJu1sDN9
+	pSvg+cJ2KYRpCInbex7VQkZ3NbcYnPYSuTxLgsp9R/tw529ab44sWNiBGHz147QEZutCcTY9ALb
+	TNzQ2mg+LBwg5AYMon7n6Da8s0OIEzOpkrVs7S8EV9JVXkiQNW9cJzuNDPJtOdZrrKPVQUNqI60
+	dd6270An4eXfRJBiFUcQY4dlNbdgpy2z1ZTO6Giplx4RVrATvU/JUKlM6vRAO2XAuzRfCqMTtKF
+	CO24cdfCyLst/m3l2wvlRWoOq0Tid0grhY97m5XOamezx3d/AqGJjS0bZrU3Wfl+IUJ6MXy7Zqt
+	H67F9Rp5XYQCqy3PYWZdgo7uG7BQwdyw5dWQisBcUsxhM7QzBk8X+Bbw9H5u7moFVySt4
+X-Received: by 2002:a05:701b:4246:10b0:1b4:4284:8258 with SMTP id a92af1059eb24-1b5f3840602mr4662696c88.15.1796812871434;
+        Wed, 09 Dec 2026 02:41:11 -0800 (PST)
 Received: from localhost.localdomain ([2804:1b2:aa43:7765:423a:731:7698:85bf])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6b4e7bsm6933158c88.15.2026.12.09.02.40.59
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6b4e7bsm6933158c88.15.2026.12.09.02.41.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 02:41:03 -0800 (PST)
+        Wed, 09 Dec 2026 02:41:11 -0800 (PST)
 From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>
 Cc: Rob Herring <robh@kernel.org>,
@@ -95,10 +96,12 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/3] phy: sun4i-usb: A733 USB PHY binding and OTG bus clock
-Date: Wed,  9 Dec 2026 07:40:22 -0300
-Message-ID: <20261209104025.84201-1-vinicius.eduardo.pedrosa@gmail.com>
+Subject: [PATCH v3 1/3] dt-bindings: phy: document Allwinner A733 USB-2.0 PHY
+Date: Wed,  9 Dec 2026 07:40:23 -0300
+Message-ID: <20261209104025.84201-2-vinicius.eduardo.pedrosa@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209104025.84201-1-vinicius.eduardo.pedrosa@gmail.com>
+References: <20261209104025.84201-1-vinicius.eduardo.pedrosa@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -110,53 +113,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The A733 PHY0 control registers are behind CLK_BUS_OTG. Alastair
-confirmed that accesses to those registers require the gate to be
-enabled. Following Rob's review [1], patch 1 requires a third "bus"
-clock for the A733 compatible while retaining the D1 fallback.
-Patch 3 enables that clock for PHY0 from phy_init to phy_exit.
-Patch 2 is unchanged from v2.
+The Allwinner A733 USB 2.0 PHY uses the same configuration as the D1,
+so add its compatible with the D1 fallback. The A733-specific
+compatible lets the driver clear SIDDQ before releasing the PHY reset,
+without changing the PHY configuration.
 
-I tested USB1 on a Cubie A7Z using two lab kernel configurations,
-alternating six warm boots of each. The previous configuration was
-the stable lab kernel, which uses the D1 PHY setup with a local SIDDQ
-fix. It is not the v2 series as posted. The new one used the A733
-configuration with the v3 driver changes, adapted to the lab kernel.
-The onboard AIC8800 enumerated at 480 Mbps in all 12 boots, and
-bus-otg remained disabled. No cold boots were performed.
+The PHY control registers (phy_ctrl) are in the USB0 (OTG) register
+block. With the OTG bus gate off they read as zero and writes are
+dropped. Add that gate as a third, "bus" clock, required on the A733.
+The other SoCs keep their two clocks.
 
-These tests used a lab-only DT, not the exact upstream DTSI. It has
-an additional pmu1_clk in the USB PHY node, which isn't in the upstream
-binding, and local PHY tuning. With the required "bus" clock removed
-from the test DT, the PHY probe failed with -ENOENT, as expected. The
-USB1 EHCI and OHCI controllers stayed in devices_deferred because
-their PHY supplier never registered.
+Co-developed-by: Alastair D'Silva <alastair@d-silva.org>
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+---
+ .../phy/allwinner,sun50i-a64-usb-phy.yaml     | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-PHY0 was not exercised on hardware. The PHY0 clock handling has
-been reviewed and compiled, but not tested on the board.
-
-The binding passes dt_binding_check, and the driver builds with
-W=1 without warnings. Alastair's proposed A733 USB DTSI also
-needs the D1 fallback in its compatible to pass validation against
-the revised binding.
-
-While reviewing the PHY0 clock lifetime, I found a pre-existing race
-between the detect work and phy_exit(). I sent a separate fix for it
-[2]. The patches apply in either order, but taking the detect work fix
-first avoids late register accesses after the OTG clock is disabled.
-
-Changes in v3:
-- Require the third "bus" clock for A733 in the binding.
-- Keep the SIDDQ patch unchanged.
-- Add PHY0-specific OTG bus clock management.
-
-v2: https://lore.kernel.org/r/20261116105544.669029-1-vinicius.eduardo.pedrosa@gmail.com
-[1] https://lore.kernel.org/r/20261207203810.GA3287559-robh@kernel.org
-[2] https://lore.kernel.org/r/20261208135332.2032644-1-vinicius.eduardo.pedrosa@gmail.com
-
-Vinicius Pedrosa (3):
-  dt-bindings: phy: document Allwinner A733 USB-2.0 PHY
-  phy: sun4i-usb: clear SIDDQ before the PHY reset on A733
-  phy: sun4i-usb: hold the OTG bus clock for PHY0 on A733
+diff --git a/Documentation/devicetree/bindings/phy/allwinner,sun50i-a64-usb-phy.yaml b/Documentation/devicetree/bindings/phy/allwinner,sun50i-a64-usb-phy.yaml
+index 580c3296a18d..d9e4484c2a3b 100644
+--- a/Documentation/devicetree/bindings/phy/allwinner,sun50i-a64-usb-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/allwinner,sun50i-a64-usb-phy.yaml
+@@ -23,6 +23,7 @@ properties:
+           - enum:
+               - allwinner,sun50i-a100-usb-phy
+               - allwinner,sun55i-a523-usb-phy
++              - allwinner,sun60i-a733-usb-phy
+           - const: allwinner,sun20i-d1-usb-phy
+ 
+   reg:
+@@ -38,14 +39,18 @@ properties:
+       - const: pmu1
+ 
+   clocks:
++    minItems: 2
+     items:
+       - description: USB OTG PHY bus clock
+       - description: USB Host 0 PHY bus clock
++      - description: USB OTG register bus clock, gating the PHY control registers
+ 
+   clock-names:
++    minItems: 2
+     items:
+       - const: usb0_phy
+       - const: usb1_phy
++      - const: bus
+ 
+   resets:
+     items:
+@@ -84,6 +89,25 @@ required:
+   - resets
+   - reset-names
+ 
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: allwinner,sun60i-a733-usb-phy
++    then:
++      properties:
++        clocks:
++          minItems: 3
++        clock-names:
++          minItems: 3
++    else:
++      properties:
++        clocks:
++          maxItems: 2
++        clock-names:
++          maxItems: 2
++
+ additionalProperties: false
+ 
+ examples:
 
 base-commit: 6bdfbe223ed4735073c299a6645ebd3faac3f51f
+-- 
+2.43.0
+
