@@ -1,68 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836213;
-	b=iYOR8XiMpQg4t65QHtwym28iOV7BX12oLgANo/dixfzal2HDLPJz1FRYdchA4ke9/ZdQ
-	 3Ev7hY/vJ6RD58DsRhukFIe+vka1sxy2JE9+QTyHbs6aXqNDthSVc+UYiyPSpcwt/lLxx
-	 BrwMsI59aT65gwhhF1KmV7L1x4pI5sZPGdob81884iX7qCPjTql+qTev/CleWbtMuHLPO
-	 3KGHrBzTu68lieuTF1rrI+opfCB7ZMplFkAc11Y4JlL0Gqp0B5vY/E+hf6+JXxg0KY+IM
-	 XDHQ6/6Pt4yPKBeKWwcMjk0pivb2cX0JlvgBXBSWPrtqhLAJ92hfBbtG/RKIU8wEhzg==
+	t=1796836311;
+	b=bNZp0VAbGGikpPT5qlboroDecOc2aXTxOjr4+GMGavXEPjaBnwCRYzThtpTOGL2WvgtE
+	 ro3tNGBUYyiMDSsfKLUJQFpc1v/LKCEQ7DHCwF4bYHG3UOnQyQCa23XiRjZZY8FbxwXCp
+	 pbiQj7cHUsVzdewmQ1EcU8s5odBw7N0E5bFaUvjmqWIKKYNZ5plJ8A03/LqUTRTlQcQwe
+	 1ZzzEichoXoxn8+/u9jbVMRtaaLRh1D7i1rz6sVLL1P4s4N0tA5DeZPw09t3OqrhB7H4B
+	 3fXlLov0cHE3DlFJo3nYKCZB/gzQbnXrz120mroL9dFjbQk9OZ7SQZmBVWG7qI3jZcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836213;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5u4Tvw2KWUfPJLdAh6ey5cKYLjIe3AI6Eec1FM9kIDM=;
-	b=iTcZqtWgAELWnNRn1cN5bLqOkbOoZau7Fu3yfZPDWAu+dk3RJzNZuTZQnFGdAe9x7818
-	 LJK5Xv9J+yjWoYsz2nuKTaB4QlNgdiBqmHad3Gu5blmFcGzDXp/5W7OusQ726FhrzZ6o/
-	 b0qfCHB0pL6VXsTo1KFaRlx3NrSP2/oCjfwGNI/X2nB7aGYn426aD+pCcGeei0u5S6+XG
-	 sLCpnkO5A+T8rP9zKs4Q9LTXYSBlzV2u0EqlAiEhZAkoJs3iHcprCaNzEDft+izGJWlcl
-	 Eyzl1BzeeC7fKWv9UVsP5OEaUb+KgfW8ZPEQ9lbNVkZfygD9+xrzODvUQoQLftHHLuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836311;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=tZ73aHuJDOEvec36VUVbG7vXvKF9ByhLh4bflay0Jqg=;
+	b=xoEFkkar6HHGHJsuyjVY/b+HdZR015gCnp/hHQcBztAPPjMnwDSlaj7/kUPLhCc1GGOy
+	 iLEu0FiRFRfoj298k9+F2LuRYjPfEa9/aQlFj9F+Cg9a0jKV6LTJKQU8q0Klr7xi+d0GO
+	 I4S7AijfkOw7eP+Sy6aEhjF22SwNzcBphXjUCeCaiGdSiipSUwH0mQWjCBcd8V+QP3L3n
+	 3H4rCekOeqf3eRpqIvEn44sJpAsbfasPoblXkV58BAqJmu/Z4vFJOQ60k+zXGHGwe9jnB
+	 qeaAn3pfhsIW7NGDRwVr85uJTKyUS0zNGeQ23WxGpyrbfdO7IgaW3DT/Pav8XsqoyUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJ+tGVpJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7H3BvJ2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD4B606A32D;
-	Wed,  9 Dec 2026 17:10:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 642CE606A336;
+	Wed,  9 Dec 2026 17:11:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJ+tGVpJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BECC1F00936;
-	Wed,  9 Dec 2026 17:10:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7H3BvJ2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 050E51F00936;
+	Wed,  9 Dec 2026 17:11:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836212;
-	bh=5u4Tvw2KWUfPJLdAh6ey5cKYLjIe3AI6Eec1FM9kIDM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KJ+tGVpJ0LxnNQGWKEX5DtXpVqQ+MlFTpeRIw9qmw1yhG5/IBhIRHl6+3ft484KGa
-	 7GouqXts3vCxY/1jxYmDY5+T30V6CuZzA4pNVKLph6uVgbVyu/jZpk4gXBmAEWUEzx
-	 +VevcThSCp0+lp8gricH+VFbHKDUb+fhXig2+2K/kwBI9JHtNE5jvfPRzfUGoVTqto
-	 SFMcmtadKE5P4I/e/SV+NMrB48nDlFmp9+TH/mohtlYI+BsyuzsntzKI9XLESK783Z
-	 xRG5LO8IO1k9AGf+kYNKI3xwC9fDUFwqW0c5pWhxA9Uxc0LS1qNlUeQsyuibbuS3Dy
-	 NOa787HDdHtEg==
-Date: Wed, 9 Dec 2026 11:10:09 -0600
-From: Rob Herring <robh@kernel.org>
-To: Guo Ren <guoren@kernel.org>
-Cc: Drew Fustini <fustini@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Inochi Amaoto <inochiama@outlook.com>,
-	Inochi Amaoto <inochiama@gmail.com>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-	Chen Wang <chen.wang@linux.dev>, linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-csky@vger.kernel.org
-Subject: Re: [PATCH 2/3] dt-bindings: interrupt-controller: Add
- csky,c900-aclint-sswi compatible
-Message-ID: <20261209171009.GB2241606-robh@kernel.org>
-References: <20261129-sswi-v1-0-003d9b8b9588@kernel.org>
- <20261129-sswi-v1-2-003d9b8b9588@kernel.org>
- <aw0W2Zi9XcDYZ4MP@thelio>
- <20261207201827.GA3027345-robh@kernel.org>
- <CAJF2gTSGT=2aZssJRr2FGZHdo9ewGd6AYxjLDFkdpMBUk_3RLA@mail.gmail.com>
+	s=k20260515; t=1796836311;
+	bh=tZ73aHuJDOEvec36VUVbG7vXvKF9ByhLh4bflay0Jqg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E7H3BvJ2YWaK4gfXaMiffq/H3iSvv7qS3qigIgME0m8Phd6mGOGnbTH5n/YKAICyo
+	 USorfYvgnXHP2+AxuHbrmsUyXje+CQ69qPi89BYRRhVlDLRGvXJiKih1Q6ldgCBDcl
+	 rt+ZU07YYdl2DHcStrLo6AZ2wcqLLFUm27ZprFlr2OvJOMCCjHylcuxXE4TtpEtCrD
+	 8lzKlmjD14lh1ZhoE6rtqlyzty2CoACshTiXlbV9bRmqsvAkEKiqxYMOyERoJEocOp
+	 rgWsXrNtmmQtZjCk+g/BqMUS84UbGEOSKLAQV/hb2+2GjwpTRfmyjXHPadfqmQbYGw
+	 KEP87PxgPa3gg==
+Message-ID: <sashiko-outbox-259247@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/3] arm64: dts: qcom: sdm845-tama: Declare
+ touchscreen as a panel follower
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Konrad Dybcio" <konradybcio@kernel.org>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261209-topic-rmi4_panel_follower-v2-3-726a9bfd2041@oss.qualcomm.com>
+References: <20261209-topic-rmi4_panel_follower-v2-0-726a9bfd2041@oss.qualcomm.com>
+ <20261209-topic-rmi4_panel_follower-v2-3-726a9bfd2041@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,39 +61,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJF2gTSGT=2aZssJRr2FGZHdo9ewGd6AYxjLDFkdpMBUk_3RLA@mail.gmail.com>
+Date: Wed, 09 Dec 2026 17:11:50 +0000
 
-On Wed, Dec 09, 2026 at 02:56:32PM +0800, Guo Ren wrote:
-> Hi Rob and Drew,
-> 
-> Thanks for the review, and sorry for not explaining the rationale in
-> the commit message.
-> 
-> The proposed csky,c900-aclint-sswi compatible is intended to reflect
-> the vendor attribution for the XuanTie IP. XuanTie is the RISC-V
-> processor brand of C-SKY Microsystems Co., Ltd. C-SKY and T-Head are
-> now separate companies, and the XuanTie brand and C9xx processor IP
-> are under C-SKY. The relevant company information is available on the
-> XuanTie website [1] [2].
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] input: rmi4: rmi_i2c_panel_unpreparing() suspends
+  already-unpowered device
+--
 
-We generally try to avoid brands being a vendor prefix.
+commit 881a85e108f9d3efc0cecb1d2a074a66741eaca3
+Author: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-> JEDEC JEP106AB also lists C-SKY Microsystems Co., Ltd. for
-> manufacturer ID 0x5b7. This is the basis for using the csky prefix.
-> See JEDEC JEP106AB [3].
-> 
-> The motivation is therefore vendor attribution; the patch does not
-> describe a hardware change. By marking thead,c900-aclint-sswi as
-> deprecated, I intended to prefer the C-SKY name for new device trees
-> while retaining support for existing DTBs.
+arm64: dts: qcom: sdm845-tama: Declare touchscreen as a panel follower
 
-If we tried to track *current* companies (and marketing part 
-names/numbers), it would be a mess. So we don't. You are stuck with the 
-existing names. The names are nothing more than a GUID. Don't read more 
-meaning into them.
+This commit replaces the fake incell-supply property on the Xperia Tama
+touchscreen node with a panel reference so it uses the drm_panel_follower
+lifecycle instead.
 
-For new stuff, go ahead and use the current marketing names (or not). 
+> diff --git a/arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama.dtsi b/arch=
+/arm64/boot/dts/qcom/sdm845-sony-xperia-tama.dtsi
+> index f13ed815c3187..678727326c6d5 100644
+> --- a/arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama.dtsi
+> @@ -443,12 +443,8 @@ touchscreen: touchscreen@2c {
+> =20
+>  		interrupts-extended =3D <&tlmm 125 IRQ_TYPE_EDGE_FALLING>;
+>  		vdd-supply =3D <&vreg_l14a_1p8>;
+> -		/*
+> -		 * This is a blatant abuse of OF, but the panel driver *needs*
+> -		 * to probe first, as the power/gpio switching needs to be precisely
+> -		 * timed in order for both the display and touch panel to function pro=
+perly.
+> -		 */
+> -		incell-supply =3D <&panel>;
+> +
+> +		panel =3D <&panel>;
 
-Rob
+[Severity: Medium]
+With this enabling the drm_panel_follower path from commit
+"Input: synaptics-rmi4: Support drm_panel_follower", can
+rmi_i2c_panel_unpreparing() call rmi_driver_suspend() on an already-unpower=
+ed
+sensor?
+
+After initial registration sets rmi_i2c->transport_registered, a later
+rmi_i2c_panel_prepared() failure (such as in regulator_bulk_enable() or
+rmi_driver_resume()) disables the regulators and leaves rmi_i2c->powered
+false.
+
+Because drm_panel_prepare() ignores follower errors and leaves
+panel->prepared true, the next drm_panel_unprepare() still calls
+rmi_i2c_panel_unpreparing():
+
+drivers/input/rmi4/rmi_i2c.c:rmi_i2c_panel_unpreparing() {
+	...
+	if (rmi_i2c->transport_registered) {
+		error =3D rmi_driver_suspend(rmi_i2c->xport.rmi_dev, false);
+		if (error)
+			dev_warn(&rmi_i2c->client->dev,
+				 "Failed to suspend device: %d\n", error);
+	}
+	rmi_i2c_regulator_bulk_disable(rmi_i2c);
+	...
+}
+
+Since rmi_i2c_panel_unpreparing() does not check rmi_i2c->powered, it runs
+rmi_f01_suspend() a second time while the sensor is off.  That issues I2C
+writes to the unpowered device and overwrites f01->old_nosleep with 0,
+clobbering the saved nosleep state.
+
+Returning early in rmi_i2c_panel_unpreparing() when !rmi_i2c->powered would
+avoid suspending an already-unpowered sensor.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-topic-rmi4=
+_panel_follower-v2-0-726a9bfd2041@oss.qualcomm.com?part=3D3
