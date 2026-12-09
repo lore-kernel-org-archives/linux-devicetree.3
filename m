@@ -1,23 +1,22 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.147.86
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.143.35
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796859127;
-	b=hYqACVYKKEXM2aD9zKRAb/A1c0AfXki4e+T13dkFfIjRgq9QKgVnNRO4/KWcP8Vgc3U/
-	 BVO79nM+SbPCMg15x1HAFx7oNa+p04Po8abPa/+dS2bZJZZaCcxH1HMv7iNqnuIm6ayAp
-	 ZXHY3liwvX9GVfl3IHHpCJL2LY6DN9F1YrLIS1bvAr4pJPszUbowbNdyLnsyzrl23F795
-	 WIH6D6pkJUw2LboTlsdwPa/Ligy3GaqKJCNC/ngIWk+hd/IpQAe5lQ8UjM5lkau9R6uo9
-	 6I1CjH04RPLXEH6oYw2zbWYTsyKX2o1n/gO9wgphDUxSKy699O5/n70lvr+WZGDUsHw==
+	t=1796859128;
+	b=OpqgQ0Q6Xgycb24EZlo9jU2QryPKXp+bAtJvqUYFgTaoJ5lkFobPq3ezlMA/5vJRjcUd
+	 aN6JsKCbko++v0J7Rr+HzDSYyuR/J9kczj434FFgN07aqND/5+/3gW9VG853K97P//kUd
+	 JMHLDzEHBGx23PthnJ/JJeK90ypEEQTGKvwbiw7Bgprikd13qP86UC36B54gj/NScqcVV
+	 5QZ1E8/J+jpoMHvtMZpMryukYK/flW2kLKiiBWQAI8j0f28Q+pAwcWrF2NbV0ev8kX6xP
+	 1N2ZXS53NG/L1RDiOy+W+FnKvFFY85xBSJI0LEhug1TbDB6CtIVV51B6uiAZoryvdcA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859128;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
 	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
@@ -27,57 +26,56 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-HPE-SCL:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-HPE-SCL:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Reason:X-Proofpoint-Spam-Details;
-	bh=J29Uacds7y2wHYUagJfJktYr4uNQogJVx/KuSsdKw6M=;
-	b=RRx3k0DPxP6/ciV+qL/s0MZ/PT+vSxPL/8L0A3M3z5qeF4Am3PWffBr7ihVCwqKRhZBE
-	 dqx5qvmLsieJnCpd7yY+lNF4VzG5QQi/cKr/H0i6wHxJb0sB6I6U/oJgOZrYGKDJbyY2G
-	 VCigtyub9pFiZ9FFshsy+XxDVsrthl9O53kynZxTr7hFtmeyLNSYhL3J1PVKW7hn1u2VL
-	 Zyr5A29w4U5qxkpbTXnDvZdRNvV8iCHyiXnZm4KyXEnDDM0t6lqSEQfhDHRwEpH5Ugcq0
-	 bvB0ouXufasBWW5ysHPhLBCiKgrddP55EIV3TOtC9nrA/5JZa8W83LhJwFH+JutWHjQ==
+	bh=k3IpFeCQr3UTez7BbILbonmg1mi/oWDNnEbCZB/ILM4=;
+	b=fIfJiS5rpzCUMBZtZ6Rs3gdODIOacxos9nKM0mxJGWSs06xY1+VrG+7+dKoWklum9D9R
+	 5WRI5zXxC0XU31JjAoX+U3BWuXYA7LKH1Gr258lVZhMBqYNlYyNKjVM4JIR8GjYuMqghP
+	 jan8/IGNvRL1OI8Q6Y3IF8kfzneHHxb+upXZh21za3sYPgUFVlmtDwFV3BTPsnSw3wR5S
+	 dcIBp2t8GjiK7hpiqt/J1+DXjIPSPpvA+BtGexwawQ7LIH2iyw3wntR7f10cF3npxsLqu
+	 5T1E49K2H9/sgFyeEJpZLz26vjtdNGPbRI8ornP0gyEfXi5+38J1/afGTBXlWbwCYhw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=juniper.net;
 	spf=pass smtp.mailfrom=juniper.net;
-	dkim=pass header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=jnprhpepp0429 header.b=tacgEpof;
-	dkim=pass header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=selector2 header.b=g+uw5LtE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.147.86
-Received: from mx0a-002e3701.pphosted.com (mx0a-002e3701.pphosted.com [148.163.147.86])
+	dkim=pass header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=jnprhpepp0429 header.b=IPHqiFct;
+	dkim=pass header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=selector2 header.b=PKtNEstw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.143.35
+Received: from mx0b-002e3701.pphosted.com (mx0b-002e3701.pphosted.com [148.163.143.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA465606A31D;
-	Wed,  9 Dec 2026 23:32:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA465606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE071606A334;
+	Wed,  9 Dec 2026 23:32:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE071606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=juniper.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=juniper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=jnprhpepp0429 header.b=tacgEpof;
-	dkim=pass (2048-bit key, unprotected) header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=selector2 header.b=g+uw5LtE
-Received: from pps.filterd (m0150241.ppops.net [127.0.0.1])
-	by mx0a-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9KYVTa4031837;
-	Wed, 9 Dec 2026 23:31:26 GMT
+	dkim=pass (2048-bit key) header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=jnprhpepp0429 header.b=IPHqiFct;
+	dkim=pass (2048-bit key, unprotected) header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=selector2 header.b=PKtNEstw
+Received: from pps.filterd (m0148664.ppops.net [127.0.0.1])
+	by mx0b-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9LrDip3870463;
+	Wed, 9 Dec 2026 23:31:19 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=juniper.net; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=jnprhpepp0429;
-	 bh=J29Uacds7y2wHYUagJfJktYr4uNQogJVx/KuSsdKw6M=; b=tacgEpofYuOY
-	XoYBfzQRj4z9nCnB16b3QkGafpd7xCjBY0UdmK90uj9Q8u+WZcUUNWRXiW0jTb8n
-	s0dJE6L8udwlTZj+w9iVKpc5CQxWum+1enwKbVVyt/23Q4XtSWlJCdEAZEz5Eq1u
-	cBLSzjMH1Q0pSKl0LSLrtBGXXjzPZsVHQw8jJTRlLsaUoh/BRKZdkU/hbgIhYFQC
-	fO0AvDqKfHbL4YWIo46GmCXAqrR4VpolBqofVgB9/o37gQ5LZORERbiZPYX+5CG6
-	4PQRG00b+qgjvrWRHFElsuuGdtuULZLqmd24IsKkhIBpF0FiGDSqU6NVDDd2g335
-	2ubGreZg8A==
-Received: from sj2pr03cu001.outbound.protection.outlook.com (mail-westusazon11012066.outbound.protection.outlook.com [52.101.43.66])
-	by mx0a-002e3701.pphosted.com (PPS) with ESMTPS id 4jfe52252m-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=jnprhpepp0429; bh=k3IpFeCQr3UTez7BbI
+	Lbonmg1mi/oWDNnEbCZB/ILM4=; b=IPHqiFct+7nz7nT77HdrgbdWt7x9O93TcZ
+	R7o0VlnuhJYXHAPze0jPsojvZ38BrvkmWudDtUGx3O+kTN8xqMEkZJNh6oIkZf2R
+	oz79963DO76xl3uOoWZb1sMmedhvdFVAbj9mS+8kzR5MFSBs8031ZA4m8STAkkQL
+	5gQGQrXkjU6f0HW14O75dwBKmfnkb+DhqHlOekFmYdM9cXFMMrrcvdOz//pWhsha
+	KY27TrV5W3tqac4oFVOHtr9fses0s1nY9V6ZltwRrd+SQPygr1WenB2ySg0+RVon
+	hupaqKoDrkJTJ9YGP4gLDBwH4IMHMBGql6dKVne5B7GijUuH3Giw==
+Received: from mw6pr02cu001.outbound.protection.outlook.com (mail-westus2azon11012033.outbound.protection.outlook.com [52.101.48.33])
+	by mx0b-002e3701.pphosted.com (PPS) with ESMTPS id 4jfawb5cvj-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 23:31:26 +0000 (GMT)
+	Wed, 09 Dec 2026 23:31:19 +0000 (GMT)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gBhSAgfhmdnXwxm7xIl24MmwfFm3rX62iF/jn5j9dwZ5WZ/XPHCfH3BPLINPuy8BXJP3HHitOG5lZsIKSBAeeX0MwuhiTtfd1/Py6PU2MAsAmipEZdEfVoVfNIZkEBgDvB3rw77sZST0grKnus8iuC9DKmmNESs0AAKn98rY6JQXPAwDWu0AiPwMPw7v6vWdWWMlGzPXQbScdIH8a4+yfol0V1ySq3/35z1sdcrxcsMca1k/zPyWwTuRuRSOvtMeagz0g0rn0YQHqa3fiLrgEYIn0B1ELs21KbBQUwdv0lJPQkKKACJ+6I0aahvoDj0qV7zn78JXSekkbuO3aaEpCw==
+ b=Bw9dkL9pas4MR1IFrGSraiOmJpi7ZKdmh1EY8owxVNo1POe+CmKqr+WZNS7/krGJo4c7cIwOjFzptUY4WIExHoHouugogctmgXgj3601uFrBlcIV75UaIK3Vi6RwAMzKIPbGfDGViKrExTyxr9MuThPL9YN3o2HABhl7wQbkCC1UTCh/2xqIbU2KCFdDQ2LXCUV7AFjtLHfU4Xm8LZZrY4SEW0Rplz/mZiUAYhnATZJuCvjAgJwsMAPPXaPYxugtogShSjenHnrP4SohBUnAzM/ijHlTkTYGINkNrm+5/NQ8xhHAjww3UbWKZlsRkuLsTMaV8NoY87NsWX/61eK+Gw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=J29Uacds7y2wHYUagJfJktYr4uNQogJVx/KuSsdKw6M=;
- b=bZhSUV6tGuhAoIDjJ8MyRu/l/GxPJiXgdHPyXA1Vx1pJLkdzgnG1AVvP/wpAPtSSSUtwZUd0B7wytvLQQlRnkTgUf1qTb6/8+79C6CsO6ONIJsyCMxg3NcvXR/vJ0kHWWAp2uQd9qgFtXaliVPfwsqvZQbNLRTMwW+tgkWuyqkE4EyoQTZBTOoD4iX+3jNEA6WKNKPtosQMOh01kQTMiVOSAcWObcyEeZ7V3lVkrjOEJ9eOtlXoCgpP9mV2SJvhYvn6Y1RFC75ZHDkck+WA28gJBuFjv5rmVXULBuZpjaJgMYqd2RYZnga8T1KiiPj74NcKEtIYOfUe4Ini7zAxZuQ==
+ bh=k3IpFeCQr3UTez7BbILbonmg1mi/oWDNnEbCZB/ILM4=;
+ b=jQYMlsF8MRz/gpF8t8SpkmySgBO/W7RApogKmlYohb8NXR+0a1jqpSAwVgZYn5HsTeUxaBUg3ik55UNoald059RcWFzw/DVqUPdwt6LjQ9bEB817gGuVGA7hZquuxdfoQyxn0t9abqLDYjDbLX1KZxshcDjtAX4KdF5zKKwYkGAOL12sBGt7bMcCcjsPXpHWtI4qZqctw7ouATaeeiQTL8Sdl+BrPhgYP7PSycp2V9qpbiRVdZz6k5HLfmsrAb1W+xNf9fOw81a0x+8XxVb5ELT1jQ0GMlCPpA954V0rCyQiTbEdSIITMn+p45QDX5R1uwG86tmPUCeca/SZYN8Pnw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
  66.129.239.19) smtp.rcpttodomain=roeck-us.net smtp.mailfrom=juniper.net;
  dmarc=fail (p=reject sp=reject pct=100) action=oreject
@@ -85,18 +83,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=juniper.net;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=J29Uacds7y2wHYUagJfJktYr4uNQogJVx/KuSsdKw6M=;
- b=g+uw5LtEwulspie5TtPCV3SGr06uNqZWyZcE1CaMZGHAgeLTtnPaWiXK12rtWzfmVlJ8H0hfl7GFKhqEkrVUTyRYLmOs+3LUq8/hdf1GjaYpIBYPXASjWpUAfndpf9O0k332+6eAXoozIjtt20PR8ecuQN8ubMeycI0IqQm/iWcvLzLJ/Nw9vqbmBn2PGzSTFJWrY4gAYNQ7lYzifmKMgct6mX+zmbw+/WJiwjQmmyIi8lUbcoRLnFlyck9gQ2CQw1Xc658SvEL6FW5X8ysukneazoGBY9g9Jlfben9swOhXqXhz28gJZj+ouCMnEO7MTLqTFCJpehvAvQ9lVWnk3Q==
-Received: from PH7PR17CA0060.namprd17.prod.outlook.com (2603:10b6:510:325::24)
- by SA3PR05MB10345.namprd05.prod.outlook.com (2603:10b6:806:382::6) with
+ bh=k3IpFeCQr3UTez7BbILbonmg1mi/oWDNnEbCZB/ILM4=;
+ b=PKtNEstwUOK7i3tqp4WPQ73lkN3LT12MAZC5NB8e8x1b7tgCiMY9kW9GHeSpExglVADjtaZxX+0JrxxUeLXAvW+iw1oknHEEOffWudFFBbQird+1Ytmzzd4190vEfUdHL/aA4oLWkrFUG16Hrkt/mXQulXAKLDUwKRAgrWx3l0ELI5yq76q0ofj6KlzoXXKZpinRIJO1LJpkBLciXpLz4rBmvwajZl/tu3M1JGtucwObvV+gghnbBzNWCs1UQ2mniZt5nHnkNiH3rnEfZsfh9EugH1TjFq2OwK6/yQcs6bB6xg/FAoEc8ec9IRY6MY5+AQy9UoJtvpRYw/rlshwhhQ==
+Received: from PH7PR17CA0063.namprd17.prod.outlook.com (2603:10b6:510:325::27)
+ by DS0PR05MB11257.namprd05.prod.outlook.com (2603:10b6:8:28e::17) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 23:31:19 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 9 Dec
+ 2026 23:31:13 +0000
 Received: from CY6PEPF0000004B.namprd03.prod.outlook.com
- (2603:10b6:510:325:cafe::6a) by PH7PR17CA0060.outlook.office365.com
- (2603:10b6:510:325::24) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:510:325:cafe::6b) by PH7PR17CA0063.outlook.office365.com
+ (2603:10b6:510:325::27) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
- Dec 2026 23:31:17 +0000
+ Dec 2026 23:31:12 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 66.129.239.19) smtp.mailfrom=juniper.net; dkim=none (message not signed)
  header.d=none;dmarc=fail action=oreject header.from=juniper.net;
@@ -106,19 +104,19 @@ Received-SPF: Fail (protection.outlook.com: domain of juniper.net does not
 Received: from juniper.net (66.129.239.19) by
  CY6PEPF0000004B.mail.protection.outlook.com (10.167.247.136) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 23:31:17 +0000
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 23:31:12 +0000
 Received: from p-exchbe-eqx-04.jnpr.net (10.104.9.87) by
  p-exchfe-eqx-04.jnpr.net (10.104.9.52) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.37; Wed, 9 Dec 2026 15:31:11 -0800
+ 15.2.2562.37; Wed, 9 Dec 2026 15:31:08 -0800
 Received: from p-exchbe-eqx-04.jnpr.net (10.104.9.87) by
  p-exchbe-eqx-04.jnpr.net (10.104.9.87) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.37; Wed, 9 Dec 2026 15:31:10 -0800
+ 15.2.2562.37; Wed, 9 Dec 2026 15:31:08 -0800
 Received: from buildcontainer.juniper.net (10.104.20.6) by
  p-exchbe-eqx-04.jnpr.net (10.104.9.87) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.37 via Frontend Transport; Wed, 9 Dec 2026 15:31:10 -0800
+ 15.2.2562.37 via Frontend Transport; Wed, 9 Dec 2026 15:31:08 -0800
 From: Debjit Ghosh <dghosh@juniper.net>
 To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
         "Charles Hsu" <ythsu0511@gmail.com>, <linux-hwmon@vger.kernel.org>
@@ -129,12 +127,10 @@ CC: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
         Conor Dooley <conor+dt@kernel.org>, <linux-doc@vger.kernel.org>,
         <devicetree@vger.kernel.org>, Debjit Ghosh
 	<debjit.ghosh@hpe.com>
-Subject: [PATCH 1/2] hwmon: pmbus/mpq8785: Add support for MPS mpq8645 device
-Date: Wed, 9 Dec 2026 15:30:12 -0800
-Message-ID: <20261209233013.3461244-2-dghosh@juniper.net>
+Subject: [PATCH 0/2] hwmon: Add support for pmbus mpq8645 device
+Date: Wed, 9 Dec 2026 15:30:11 -0800
+Message-ID: <20261209233013.3461244-1-dghosh@juniper.net>
 X-Mailer: git-send-email 2.25.4
-In-Reply-To: <20261209233013.3461244-1-dghosh@juniper.net>
-References: <20261209233013.3461244-1-dghosh@juniper.net>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -148,163 +144,83 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY6PEPF0000004B:EE_|SA3PR05MB10345:EE_
-X-MS-Office365-Filtering-Correlation-Id: 79fce712-00b1-4e41-5025-08df564c85c7
+X-MS-TrafficTypeDiagnostic: CY6PEPF0000004B:EE_|DS0PR05MB11257:EE_
+X-MS-Office365-Filtering-Correlation-Id: 35626d37-a3dd-4d43-6bdb-08df564c8318
 X-LD-Processed: bea78b3c-4cdb-4130-854a-1d193232e5f4,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|23010399003|376014|36860700016|1800799024|82310400026|261022105027099003|261026140227099003|10067099003|261021123027099003|56012099006|261028144727099003|261102123227099003|261009223027099003|261026121527099003|261021121427099003|261022075727099003|18002099003|22082099003|11063799006|3023799007;
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|7416014|82310400026|10067099003|261021121427099003|261022075727099003|261021123027099003|261009223027099003|261102123227099003|261026140227099003|261022105027099003|261028144727099003|261026121527099003|18002099003|56012099006|11063799006|13003099007|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	9uewlz6MZydloX7ad1OY51cUQx2ACLi8L0/WvZ4n7g8NJqz83Dk4nEmOOydA2YJYYEaVHCJj3ITV23HXQfPqZMqgO+gHcLemqDryZdqscPNCTUqKMFyMwjsXDMu6KwLFPJXd9rNwfAeWjPcFcle3437YUX+9317wDrIj93P/OFvDLcLDX3OQHWp6s5qd7ex0lpT/EN2GWqX7twGOWsMUCMjt0eRLjzl1P+0Bv99jdkhpaPCP+ltRxpsoTLo9siHsbLS0IbnGm0n8JxKRuH45ImdzmIxfkcTEeeK9nDBgWx7KCkqSqwPnnGrX25O1Ama5VmxeC0/DCqe/tTLRfh0bErnnvzXti5S7qKN84hbNUxb2HxqdcnpUXXP8zl4jzEeTX97Dv94mAhDAJsCfNpVbj4mLhQa0vAYBhZlkZC2Gc6Ew/Iwavg/gpm0pphFqdPxP5iDdTVLf33GAYcKS00zon8KyjsPKG5jIzcSCkKY8P1hhSFf+bmbvih50z/V2HI48jryONuR8xxAVYrKmaqrJW0QzHqK8nYmAoI16P8+ezL6BSS+aVQmYOhjgCqTyBtZOkSYcJHs4cTPgm5U3Tzz3rFv5uCJuwm7QC/9wB3flvTO+zrnnWasjKYux8BO/jgNkHAhfigSiJQr6AKjS2OLIj4tZJPZSxgIDa8GxiotrJ8lSTef3HmWdT6tfm9g2kbGItjHCLpd0fxlwC1v3mZeiYA==
+	WTymBQx3v3h9jnR5Z9KAxVuRxD1roB4LThfQrABHpF0KargaMe3E77NjUCG0Xt88zEtuagbpTD7RVFkP9zU43CYo8lWbVD1CyRdXf/E/4FGrhZbClSZd9Hyf972U2IK76qV3K1aema9E3HH+oLnYgIgwUOnE0RTFPmHywObI9MNLAB2GQ3P6dtjw9fcZKiC+wCmlA8h/EzpemZtEfJ4G1LXZs4jgUF1Np60XDkJ5DS+kOvNLgXdq9QCR8/974X5ZGBD05dtMgkCt/f68963LQdiGJS+mHIXS61WrMFqW/78fE3PF7XiyyvW36fJ0cTyUPBwwl3GHNDDaZqV7ldUrc8D+P/sZnps4ll/ss8BcdgtWtqHJez1SmJCxOxgFZo76jFsOh51K0zblNKcpwHfUfYLbsz0npaBcQJ/sYQeqnrhPERWIKGOlMgaKFgySlo/IGsRdn2XYi9BbGDyv5FAdG9HIEJgDF/GGS5r+XuQ2wWek8Il2KKR/AcpmnlarJSSk2CmN0OTLnCW3HpnWHx2qmHuF6QGXSbIvGS2Va30n5xgJNQAdNdUNYHHR8VZwpvSUJ6gGwCY1/g7aOXAc2etD5IdDBRH9U2w+76ZfODQXLuNDrfjpsF58velBTkTMoBuJ72Vewmw0vkW303flk9NtGQ==
 X-Forefront-Antispam-Report:
-	CIP:66.129.239.19;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:juniper.net;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(376014)(36860700016)(1800799024)(82310400026)(261022105027099003)(261026140227099003)(10067099003)(261021123027099003)(56012099006)(261028144727099003)(261102123227099003)(261009223027099003)(261026121527099003)(261021121427099003)(261022075727099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+	CIP:66.129.239.19;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:juniper.net;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(7416014)(82310400026)(10067099003)(261021121427099003)(261022075727099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026140227099003)(261022105027099003)(261028144727099003)(261026121527099003)(18002099003)(56012099006)(11063799006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	miLWcQYEjiYOGzUIF2axsUDAKJLQuvwD+GLWPlV1Vfwg7ig4dnMyt3uc2PQ4wXKqK7+FTrPtbt6dGiV+5RkjaQtX3ydsH9YHwPOnEkUBUXBn3+f6nXmAh7JS9Re3Qwz/g93HvNWqSKYFEqMlQmdNYiKE0Tdnl/eKc3zuH4S68UpMmWJr7YX7wl+1iOk30XK4szmF6EbtPTbc12fWCDeXXqZupMD5OEI7f2Wquicu3+4FQfHPrB2M3WbfJYXyC4wWeFrynefchmdgzXBd/1GWLRcDKr+DsUNoOVqPIVwiw3X9Fb2UTRTyrm2OG/4XtjV+rcpJaS1AR9j3lbdpC/YlXHkUNl/0wzOBNdS/MNffzVBnO1tPwYgw544fkLaarTtde+Lj9SSe95BtwLvGxAia4fZaR4jzAS2M27ymFPgk7sTl3SfrYn+R77Btqn6GZn3H
+	+yxEQaz4ZWPQ12ADN6Fv14M/En0fQB72zAMhl6fiYUf24AzALOB/UqiA4soujBPF6PIsDbgV1EPWNQ3txH8X3xdmyw4nXXcWK/JjV76CI1fToxrl6mr2rqDI9Wwm5y/G8EvenRgsOj4E5v/6CiDPcOUdNJnFHVUIgivo9t4P/amkCpFHlh+HrqS7S22hsYbH1AamdDI+wCczhcVFRxRYbr2wfVso1bFggfctVLIyA2aKrj982kbOimVbL87ctov3v/lwcrQHf15IW+hlOgU29DxTifHqHj52xE30SAYOF5w9gkDxxqtkhwyMqGPRe7nzerGJOz/UASZ2tw7JKxpXpG++YTwE2848MmK905PWvM2JfXoyaVARpqu3xmryqAOi47gQs4M27yNyYTf9LbOx4Ao1H3aYv3W6tA+xIgLEI6FChFfvtmTmmQJp3kW9iOdD
 X-Exchange-RoutingPolicyChecked:
-	kQWvw7pDNUny/uYjTrs/GXQXuTBbDCyalMQCBecoSbtE2xCKR3b0PXTewFO3TDeyzhrfxQvdWfCu2NAEr0MNwLwx88Dsw4qDOf7KTmkaM4OUoXp62hcqMD8zme0d4Yt6H4IYjbUEI5WoJsRAARvtD3yb2dIV1eIza3eTOrcxbYen6I56x569gnj6koqddBzHKy253B9uHbkLQhHx/HMpPK8QotvlSYxtJCqMa5TImNAcRZXhVOPVkWbVGqa6XIKwAPpirzjpm3+1B1onOIZgnYme0kuN8FbRtfqhZ9VEXCEHpDk5p5eNHDXTd4JKgqe76eM4vrf1O2gaTExQQPVZ1A==
+	O50VfXuPUT4KpWJfkfuBq1dtJY9RX/5aA+nYBe2cGgtcjt7tidzEbzlFxfeg5ajToUM5hj7jIgx95418QIQcZJJ4uUgzyR/v/UWDtIjKrztAn8BzMqKzh4op1MTbW1sR77zyrcKKnrED//1KSfL/H7bAT4Oeu/nmPCblv2bTqyKkhppcSs5McNTxThjaYeTxq58ZbWaKDOU9AdARsLdhnnHvE82/HsoahBjobndUuLkPMuIuJ0MmAN2l4GTWNF4lU5adLGxNfvWT4+WYH2O4e+edysgnN19gYTNcha79cE+YotSEzUwBqvCJctxeZlYzljB9Cv96N2FDZAkVFgg9SA==
 X-OriginatorOrg: juniper.net
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 23:31:17.1237
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 23:31:12.6223
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 79fce712-00b1-4e41-5025-08df564c85c7
+X-MS-Exchange-CrossTenant-Network-Message-Id: 35626d37-a3dd-4d43-6bdb-08df564c8318
 X-MS-Exchange-CrossTenant-Id: bea78b3c-4cdb-4130-854a-1d193232e5f4
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bea78b3c-4cdb-4130-854a-1d193232e5f4;Ip=[66.129.239.19];Helo=[juniper.net]
 X-MS-Exchange-CrossTenant-AuthSource:
 	CY6PEPF0000004B.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR05MB10345
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR05MB11257
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: TyVucphIX3Vy0BBcVrrTUtliP8oZOvYc
-X-Proofpoint-GUID: vu23Im6cYFS92UWTX2uNVmB7MAeLxB6n
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA4OSBTYWx0ZWRfX97+0qMhJ+baI
- wuF7HWmn4iJ1h14WkHtBcImXTiC38oZmROKrWzuGmLY6ay3+5+XKDPr4Vk4vaB6j6isoFnQRGFX
- K4pnWNbet/sGhvwUeKinQi5t7H/eY1+GYLT6PE/s7fDYLLhYiDkvOs5lr18W+KdDmBvb1pcYgQu
- uCFpaiVLeTv+RQKMV+ZdSigJW1tOVQ+pxOC1M2aPzkqn0tz4u/XLg1ip6rX7mquhf1kjA0+g82s
- S0GLgAy/ZGAv9eW69iX+YaYJDYQI5f3vjEAN1YTRsT1CheszHsPutBgAHRjp7ZUoQC3SUlBwXBp
- zd5KgCIcXhuWAUogtS82NodNIPOpI1yATbTfVfxttciblUcpkkwCNpfH6T/6s6FvkoiAYOk3eis
- pU35pmviKzyW16elswFl9wZR9Inek6vxa0PvMvH2f9TANKMRdVncpjENKbJ+y4WwjVBJ7bssRKB
- fI5iaQ1UlMOkNqJhOvQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA4OSBTYWx0ZWRfX+XYjwGDtJbCz
- nqVfPNM/7Nzqvk/2teIaG1A5dmUWia+puP5EDS8ePrcGIiwPev4Uj8//Nr5S83n9M7t4tC29gOz
- oz4PqbccxQktfT10sY5aFgrHglrbkfk=
-X-Authority-Analysis: v=2.4 cv=Q4NHcI2a c=1 sm=1 tr=0 ts=6b19e4ce cx=c_pps
- a=yPbt1s1ZvotafXW9/QH5sA==:117 a=SKdRtqzh2DBFgDMvUaaGnA==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA4OSBTYWx0ZWRfX9YjcIDaQ0P9j
+ Hi2tkAIX/DO2wdjV4c8+srxjDIntcnQN94ZhmpobAOlBWItJ/rLFxwiAHnWctFzbvTyzP79KfOL
+ QvNINbTQmpZw4bz2f7rG0GW3/VWmw2I=
+X-Proofpoint-GUID: 6-wfSuyZn--3D5DS9fHh_7wRFB8Z1h4Z
+X-Authority-Analysis: v=2.4 cv=SZRi5fRu c=1 sm=1 tr=0 ts=6b19e4c7 cx=c_pps
+ a=Pvk2fBMKoGc+EtVHRePnOw==:117 a=SKdRtqzh2DBFgDMvUaaGnA==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10
  a=rhJc5-LppCAA:10 a=VkNPw1HP01LnGYTKEx00:22 a=gQcMVamqm3wCPoSYhaRC:22
- a=_ZmgHqWwjZUDpi_pur5s:22 a=MvuuwTCpAAAA:8 a=MTp5rKlkrcmFNEt5L7wA:9
+ a=NCWKwCw8Xy9Og0ibBRsL:22 a=oOyOvuMWAAAA:8 a=MvuuwTCpAAAA:8
+ a=l4vcwWV4_aonDr0aqowA:9 a=G8TaXjCCXnGpTNG3tzU6:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA4OSBTYWx0ZWRfXxUc+9RD2M14i
+ AsgHj3CKlRMtuiZ9qx5BdauYANF6tAzcifxLypoJp+vPMv/q6Q1sBXOY5jyk/1McqdPYKIXrCTM
+ XTRsRc9B81yfUmdMnynHzsB49wIbuaEcwDyeY7u5blgP4/n9vrC/Z4DY7tZiGQrfFPRAS+dgvyg
+ BXcO8Pluw0PQH3C1MptwePRhWNQmG8SjS1AAi2aWbCa53q+DcTYnCQo35RYrwxseeHjUdon71o7
+ 8vnWozZc8t+kGp/H46jEeI/0owWTv5R5I7ixV5w23GmTtt7BCmhiuEFL3qOfaPWdZSEIud/80Kc
+ NKfOBgjUgmIT1vg4KrU5G1Kj+xS/OKENKFG28R5NsZukhP+4B138cnEEkYUJ26+GUoMWRiH8m6X
+ wNUAGpM4IiJi+n0R4poE4vMOy28WUCdqyotfqdMzEJgpM9fdrmGCWzmyFLvXYvGgbz2i/UVEPwE
+ MRXU4ZNXMAazNKL7HBg==
+X-Proofpoint-ORIG-GUID: aomvrIx2tVKDCmn2oA6v6at3hwJuLWdN
 X-HPE-SCL: -1
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Reason: orgsafe
 X-Proofpoint-Spam-Details: rule=outbound_safe policy=outbound score=0
- malwarescore=0 priorityscore=1501 spamscore=0 bulkscore=0 adultscore=0
- impostorscore=0 phishscore=0 suspectscore=0 lowpriorityscore=0 clxscore=1011
+ clxscore=1011 adultscore=0 lowpriorityscore=0 spamscore=0 suspectscore=0
+ impostorscore=0 malwarescore=0 priorityscore=1501 phishscore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=orgsafe scancount=1 engine=8.22.0-2612040000
  definitions=main-2612090089
 
 From: Debjit Ghosh <debjit.ghosh@hpe.com>
 
-MPS MPQ8645 is a fully integrated, high-frequency, synchronous buck
-converter and offers a very compact solution that achieves up to 30A of
+This series add support for MPS mpq8645 device supporting upto 30A
 output current per phase. The 'P' variant is PMBus (1.3) complaint.
+The datasheet can be found here:
 
-Signed-off-by: Debjit Ghosh <debjit.ghosh@hpe.com>
----
- Documentation/hwmon/mpq8785.rst | 7 +++++++
- drivers/hwmon/pmbus/Kconfig     | 5 +++--
- drivers/hwmon/pmbus/mpq8785.c   | 6 +++++-
- 3 files changed, 15 insertions(+), 3 deletions(-)
+https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MPQ8645P/document_id/4944
 
-diff --git a/Documentation/hwmon/mpq8785.rst b/Documentation/hwmon/mpq8785.rst
-index 198d5dfd7c30..cab1c005d578 100644
---- a/Documentation/hwmon/mpq8785.rst
-+++ b/Documentation/hwmon/mpq8785.rst
-@@ -7,6 +7,7 @@ Supported chips:
- 
-   * MPS MPM3695 family
-   * MPS MPM82504
-+  * MPS MPQ8645P
-   * MPS MPQ8785
- 
-     Prefix: 'mpq8785'
-@@ -32,6 +33,12 @@ The device can also operate in parallel with the MPM3695-100 and additional
- MPM82504 devices to provide a higher output current. The MPM82504 operates
- at high efficiency across a wide load range.
- 
-+The MPQ8645P is a fully integrated, PMBus-compatible, high-frequency, synchronous
-+buck converter. The MPQ8645P offers a very compact solution that achieves up to
-+30A of output current per phase, with excellent load and line regulation over a
-+wide input supply range. The MPQ8645P operates at high efficiency over a wide
-+output current load range.
-+
- The MPQ8785 is a fully integrated, PMBus-compatible, high-frequency, synchronous
- buck converter. The MPQ8785 offers a very compact solution that achieves up to
- 40A output current per phase, with excellent load and line regulation over a
-diff --git a/drivers/hwmon/pmbus/Kconfig b/drivers/hwmon/pmbus/Kconfig
-index 0f160593a1b3..206afdc24cf2 100644
---- a/drivers/hwmon/pmbus/Kconfig
-+++ b/drivers/hwmon/pmbus/Kconfig
-@@ -651,10 +651,11 @@ config SENSORS_MPQ82D00
- 	  be called mpq82d00.
- 
- config SENSORS_MPQ8785
--	tristate "MPS MPQ8785"
-+	tristate "MPS MPQ8785 and compatibles"
- 	help
- 	  If you say yes here you get hardware monitoring functionality support
--	  for power management IC MPS MPQ8785.
-+	  for power management IC MPS MPM3695, MPM3695-25, MPM82504, MPQ8645P
-+	  and MPQ8785.
- 
- 	  This driver can also be built as a module. If so, the module will
- 	  be called mpq8785.
-diff --git a/drivers/hwmon/pmbus/mpq8785.c b/drivers/hwmon/pmbus/mpq8785.c
-index bbde55028290..6fdeb1d1be60 100644
---- a/drivers/hwmon/pmbus/mpq8785.c
-+++ b/drivers/hwmon/pmbus/mpq8785.c
-@@ -12,12 +12,13 @@
- 
- #define MPM82504_READ_TEMPERATURE_1_SIGN_POS	9
- 
--enum chips { mpm3695, mpm3695_25, mpm82504, mpq8785 };
-+enum chips { mpm3695, mpm3695_25, mpm82504, mpq8645p, mpq8785 };
- 
- static u16 voltage_scale_loop_max_val[] = {
- 	[mpm3695] = GENMASK(9, 0),
- 	[mpm3695_25] = GENMASK(11, 0),
- 	[mpm82504] = GENMASK(9, 0),
-+	[mpq8645p] = GENMASK(9, 0),
- 	[mpq8785] = GENMASK(10, 0),
- };
- 
-@@ -113,6 +114,7 @@ static const struct i2c_device_id mpq8785_id[] = {
- 	{ .name = "mpm3695", .driver_data = mpm3695 },
- 	{ .name = "mpm3695-25", .driver_data = mpm3695_25 },
- 	{ .name = "mpm82504", .driver_data = mpm82504 },
-+	{ .name = "mpq8645p", .driver_data = mpq8645p },
- 	{ .name = "mpq8785", .driver_data = mpq8785 },
- 	{ }
- };
-@@ -122,6 +124,7 @@ static const struct of_device_id __maybe_unused mpq8785_of_match[] = {
- 	{ .compatible = "mps,mpm3695", .data = (void *)mpm3695 },
- 	{ .compatible = "mps,mpm3695-25", .data = (void *)mpm3695_25 },
- 	{ .compatible = "mps,mpm82504", .data = (void *)mpm82504 },
-+	{ .compatible = "mps,mpq8645p", .data = (void *)mpq8645p },
- 	{ .compatible = "mps,mpq8785", .data = (void *)mpq8785 },
- 	{}
- };
-@@ -148,6 +151,7 @@ static int mpq8785_probe(struct i2c_client *client)
- 	case mpm3695:
- 	case mpm3695_25:
- 	case mpm82504:
-+	case mpq8645p:
- 		info->format[PSC_VOLTAGE_OUT] = direct;
- 		info->m[PSC_VOLTAGE_OUT] = 8;
- 		info->b[PSC_VOLTAGE_OUT] = 0;
+Debjit Ghosh (2):
+  hwmon: pmbus/mpq8785: Add support for MPS mpq8645 device
+  dt-bindings: hwmon: Add mps,mpq8645p compatible
+
+ .../devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml       | 2 ++
+ Documentation/hwmon/mpq8785.rst                            | 7 +++++++
+ drivers/hwmon/pmbus/Kconfig                                | 5 +++--
+ drivers/hwmon/pmbus/mpq8785.c                              | 6 +++++-
+ 4 files changed, 17 insertions(+), 3 deletions(-)
+
 -- 
 2.25.1
 
