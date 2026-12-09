@@ -1,57 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810607;
-	b=guo/oSodPz+ZbYe3UKfIliyeyAzcxpQt5N4z//oD9+KA3ynH4SkM356V/PRvHAAsroPz
-	 Eqsm5MwxhBtc5A7Icm2y7tAVF5JjsiTGAI7J2dOCiuKUbrJ3hdDzTlC3BRRzQRd1zuZNn
-	 wTiVp0T/8yCKf5V/XUjQe/1xCb52oYEY1F60O4bqrnCXMf3kX89+Utjm5BpJocWrPH1Mr
-	 tBZlWJwqbHAYt6HNgeXYmqiEShpkOiRAqwdk+UQ8oTHDOgwkb0Ia8GP5KU3bv9SZrqhQq
-	 pP8nxLE93pBcRNItbcUUHGVhGLIEm4VVy0He3VkRQLdV2N1RT8O0P3l3aLMhkb4O8RQ==
+	t=1796810699;
+	b=CtbrTDAtnGM7ul6SxOdDRte2Kjssk6K1MvRVdKY3qrC3aoqy5QQ1VLUEuZ678OO9aJvG
+	 jSS72siSk/hzt5A7qbCE8tOuF/oUKzpMididdE58/Cc/uABLhpUcvvT6Ly8w3dsv4xBZm
+	 929GtW57MoXCHy8diNQC9cI0EunbG5BaOzmPVXuBJqZiO3ChaHZXtXp4WIzkY+HoShEeB
+	 JK0THu+1dOBdzK6DT9U6rpjUgBNLEkvIkkRVMupvAwHX1rDbV4iKaNDot8UyyCPVsF7kJ
+	 adPVXUbGmGIM+yZ9V1yQ13SiLtRGQDN4qEvynf66gb0EmK//U2nLHX0QtTSkqLXueVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810607;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Pre-Result:
-	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id:X-Rspamd-Pre-Result:X-Rspamd-Action;
-	bh=0g38A/EBOTCVfqw4EhzJ/oc+up7ULWwRGm6syXKxahE=;
-	b=C071HaLRaN4/tv5VUnzpqGPjpY2R8Ta8t83txJmT/IXhoi/29H7OwTsJFfM8NKms+czS
-	 wgKEV6E8+DkS9yWcLfHkFuYPzfxrLbs6jne4a6RMoQP8T7w6i8hGWArG2+L2JE1bWzoy4
-	 u7unNKt68OMhjUxWhH7/Jnz88WthBzyn/VuXvm1GHmDlu3/rszdVc4Ll2FWeepSBR082n
-	 Xy74yBLfG21LOlWF57nizmrhrQKzAYXPzLnbzp4xXkdqo4IhJ+mzWh/OFqNCEHDxreIog
-	 uSCnZ14AECvi1mlCDQ+cPPhQ6dLKzbEjBSmlkhy6So9d7nWT2e1OESuTfr45xar455A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810699;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
+	bh=e9RDEW+ZOEzG2p6n3af8kVU+pDu2J4dmymGLSUG2+Kg=;
+	b=tLOuFJ5bk33JJiQVDQmofNjkRq0wC6odQppIFwVgHaKJvFi2o7Hf8El/TciB4dF3yH83
+	 Mb3NupSYqUmMSsj4Lbgmz2pnmLlBuvg2aCQrajcvhRJu2qwMuR1FhNPrhJHP+DT5SZ82s
+	 +dJx+/GlKqFtMKWIV3eBebIUv6OU7iyx6utHcxKPRmeVDrG7WP9J7vi5zS7yqQoaXEITH
+	 BH1ZFZeBVyZOF1/ErEBD9mr6ArbvRoUiQ4D4Z/VASbyIDLs6a1M+gPTN2y75MMAIQCVV6
+	 8ZDepO7wG4bvWr+FP3BHZyAuJbBeYG4fKKGkof2AhzseRuw4AFtIDbkm9c/qVW1B0pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1ubqNml1;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF11606A32F;
-	Wed,  9 Dec 2026 10:03:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCF11606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id D781A1FF42;
-	Wed,  9 Dec 2026 10:03:24 +0000 (UTC)
-Authentication-Results: smtp-out2.suse.de;
-	none
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id DA7FB134AB;
-	Wed,  9 Dec 2026 10:03:23 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id R1LnKmsnGWuycQAAD6G6ig
-	(envelope-from <svarbanov@suse.de>); Wed, 09 Dec 2026 10:03:23 +0000
-Message-ID: <9df1cbb1-0fb2-4d4c-b243-d761173d7419@suse.de>
-Date: Wed, 9 Dec 2026 12:03:23 +0200
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAE3606A31D;
+	Wed,  9 Dec 2026 10:04:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFAE3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1ubqNml1
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 118F61A19E7;
+	Wed,  9 Dec 2026 10:04:57 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CEB53601DE;
+	Wed,  9 Dec 2026 10:04:56 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5263311ED091F;
+	Wed, 09 Dec 2026 11:04:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796810695; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=e9RDEW+ZOEzG2p6n3af8kVU+pDu2J4dmymGLSUG2+Kg=;
+	b=1ubqNml17J0Ee7srz3TXnRcA0NYEnKN/gWTRcKJO7wDDPCLfJmBV4zuvEHOVU7iy9Df0pI
+	xu0G4PGUS0vr9pGP3C710ijBoX82PT6Ti8k1Q7FRFWstI1BZQsU/RlyF09iwCP1GNA64Eq
+	SJODRz7/q43zTTLdve2F93YXjxVvucRejNH1T/gD27OGr7OF2iiWlfY1cGlZaJyIH9yFjy
+	ujUnU3Y75nCzu/eDxKR/CZeYrgCmQQWPrKwEqKvnUzyd4XGMtGJo1T47s6XZ54LcTNqBXv
+	/e0fF3ioQmlIRxbEfnJP+6KINF4bGIyLDuvxL/4yAe9qnhB+hKuhkdONZBqeJg==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Siddharth Vadapalli <s-vadapalli@ti.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, Andrew Davis <afd@ti.com>
+Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>,
+ Abhash Kumar Jha <a-kumar2@ti.com>,
+ Thomas Richard <thomas.richard@bootlin.com>,
+ Gregory CLEMENT <gregory.clement@bootlin.com>,
+ =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org
+Subject:
+ Re: [PATCH v2 08/22] phy: cadence-torrent: replace regmap with readw/writew
+Date: Wed, 09 Dec 2026 11:04:44 +0100
+Message-ID: <TJ9YXe4GQTmYiJkPA9bYMw@bootlin.com>
+In-Reply-To: <919e5c25-2075-4f42-8796-18eb0807dfa2@ti.com>
+References:
+ <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+ <20261202-phy-cadence-torrent-ng-v2-8-0b493387347b@bootlin.com>
+ <919e5c25-2075-4f42-8796-18eb0807dfa2@ti.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,70 +94,103 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] Add Raspberry Pi's RP1 ADC
-To: Cheng-Yang Chou <yphbchou0911@gmail.com>,
- Stanimir Varbanov <svarbanov@suse.de>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org,
- Jean Delvare <jdelvare@suse.com>, Guenter Roeck <linux@roeck-us.net>,
- Rob Herring <robh@kernel.org>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
- Stefan Wahren <wahrenst@gmx.net>, Saenz Julienne <nsaenz@kernel.org>,
- Andrea della Porta <andrea.porta@suse.com>,
- Phil Elwell <phil@raspberrypi.com>, Jonathan Bell
- <jonathan@raspberrypi.com>, Dave Stevenson <dave.stevenson@raspberrypi.com>
-References: <20250925000416.2408457-1-svarbanov@suse.de>
- <20261208222326.Gc84b@cchengyang.duckdns.org>
-Content-Language: en-US
-From: Stanimir Varbanov <svarbanov@suse.de>
-In-Reply-To: <20261208222326.Gc84b@cchengyang.duckdns.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-4.00 / 50.00];
-	REPLY(-4.00)[];
-	TAGGED_RCPT(0.00)[dt]
-X-Spam-Flag: NO
-X-Spam-Score: -4.00
-X-Spam-Level: 
-X-Rspamd-Queue-Id: D781A1FF42
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
-X-Rspamd-Action: no action
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+On Tuesday, December 8, 2026 at 7:11=E2=80=AFPM, Andrew Davis wrote:
+> On 12/2/26 9:08 AM, Benjamin Robin wrote:
+> > Drop the regmap and regmap_field abstractions in favour of direct
+> > memory-mapped access to the PHY registers. The 16-bit CDB register
+> > blocks and the 32-bit DisplayPort PHY registers are all placed at fixed
+> > offsets (initialized from compatible configuration), so the regmap laye=
+r,
+> > its configuration tables and the custom read/write callbacks only add
+> > unnecessary indirection.
+> >=20
+>=20
+> While I welcome a good philosophical debate on the line between
+> "useful abstraction" and "unnecessary indirection", regmap is well
+> established to be in the former.
+>=20
+> You may save a few lines by re-implementing all the same helpers
+> and doing raw read/writes directly, but you lose standardization.
+> Regmap can handle the fixed offsets you mention just the same.
 
-On 12/8/26 4:31 PM, Cheng-Yang Chou wrote:
-> Hi Stanimir,
-> 
-> On Thu, Sep 25, 2025 at 03:04:12AM +0300, Stanimir Varbanov wrote:
->> Hello,
->>
->> The following patch-set is adding support for RP1 ADC driver,
->> and enable it for RPi5.
->>
->> Comments are welcome!
->>
->> regards,
->> ~Stan
-> 
-> Are you still working on a v2 of this series? If not, would you mind
-> if I picked it up? I happen to have a RPi 5, and have a v2 that
-> addresses Guenter's and Conor's comments on v1 and rebases these them,
-> and I would keep you as the author of the patches.
-> 
-> The v2 also adds a MAINTAINERS entry for the driver and the binding,
-> with both of us as maintainers. Is that OK with you? If you would
-> rather not be listed, that's fine too, thanks.
+Hello,
+I agree that regmap provides a standard interface; however, it is really
+not convenient to use in this case, for the following reasons:
+ - regmap_read() returns an unsigned int by value, whereas in our case
+   we want a u16. So we cannot use directly the regmap api to assign the
+   read value to an u16, a wrapper is necessary.
+ - We need to allocate the regmap structures, which adds unnecessary
+   allocations (roughly 632 bytes by regmap) and complexity behind the
+   scene.
 
-Yes, I'm fine. Please take over the patch-set.
+So, to solve the first "issue", we would still need a utility
+function that wraps the regmap read, as was already the case in the
+original driver.
+
+The old driver already has the following wrappers: cdns_torrent_phy_write,
+cdns_torrent_phy_read, cdns_torrent_dp_write, and cdns_torrent_dp_read.
+
+=46or example, the cdns_torrent_phy_read() function when called execute:
+
+cdns_torrent_phy_read()
+ \-- regmap_read()
+     \-- _regmap_read() with lock taken
+         \-- ...
+             \-- cdns_regmap_read()
+                 \-- readw()
+
+This was simplified to:
+
+cdns_torrent_phy_read()
+ \-- readw()
+
+Note: In our case we don't need to take a lock for each access since
+there is already a lock taken at device and phy level.
+
+Because of the various indirection with regmap, it was harder for my point
+of view to read and understand what was the driver doing.
+
+Overall, from my point of view, the usage of regmap does not simplify the
+driver. A simple readw() or readl() is far simpler and easier to understand.
+And as you said it also save a few lines of code.
+=20
+> > Introduce two helpers to describe the register map:
+> >=20
+> > - struct tp_reg_base, describing a register block (its __iomem base,
+> >    the register-offset shift and the block offset), used for whole
+> >    register accesses;
+> > - struct tp_reg_field, describing a single register bit-field (its
+> >    address and mask), used for the read-modify-write field accesses.
+> >=20
+> > Add the matching low-level helpers tp_reg_read()/tp_reg_write(),
+> > tp_reg_set_bits()/tp_reg_clear_bits(), tp_reg_field_read()/
+> > tp_reg_field_write() and tp_reg_dptx_read()/tp_reg_dptx_write(), which
+> > use readl()/writel() for the 32-bit DisplayPort registers. Regmap-based
+> > polling (regmap_field_read_poll_timeout) is replaced by
+> > readl_poll_timeout().
+> >=20
+> > Each access is traced with dev_dbg to aid validation of the driver.
+> >=20
+> > Set up the blocks and fields in tp_reg_bases_init() and
+> > tp_reg_fields_init(), replacing the previous devm_regmap_* and
+> > regmap_field_alloc() calls. The refclk clock structures are now embedded
+> > in struct tp_data, removing the need to allocate regmap structures.
+> >=20
+> > No functional change intended.
+> >=20
+> > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+> > ---
+>=20
+
+
+=2D-=20
+Benjamin Robin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
+
 
