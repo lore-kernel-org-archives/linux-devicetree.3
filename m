@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796813723;
-	b=QTRbXcC2VF+fbdVWfDYeUlXfESDa6Q38DahZ71FuXMoADpXf/cRQwa19gx+jKM6i34rq
-	 /Gj9NjettWU+1OYRihgxPRfDWfjC3WWX9Fv8LdHgQp5NmU9p7HryxsWQJjHygQaNqPVhV
-	 +vMS2UbGEUcEX96fUdXuiUWtkjtx3DOzwGjSGkB2I0EvO34kpwVin+V56sqLxqOnq+NKa
-	 F1PC7YR9MY85aFH7J256AKNJIKCsyN4VhUk4SaR7QFSzOPGa3A9aykxnhrQT/I1687vNo
-	 E/NUAsPcxz0QObP/MXZm+tyFdgCCnB5M4OPNPTQqbWPtAjWqmH3dsraRLdH3cAzkZpw==
+	t=1796813728;
+	b=UlR6PCr0209X14ENP3SlE/ymKAZ8ocYRq6e0GSpGDPb1x+lZfTzQ2ShhfTW8ttqf0W5A
+	 ofV8+hR5S3wBr0HD7YuDALjRCctoEsyYQtpbU75tFvle7HtV4XBYs/bUHDPvlLH5kXfEQ
+	 IIfF6CHDozcv977zaC72qPajJ1Gj8Jr+JNodkY9Re2vJzo2q5+uu66wMqaCvAP8MyN4RX
+	 Sw+Q0XXL3Ra5CbViEJ6TYUMtd45lVK96hlfyxC7LYibXWWGd1RBOqjdAFb7boBBETmxvA
+	 QgXqBbbMCg4aGmjbx1u8W7MDK2XT5K/2jDmU51gIJbNUFuonYE6o1ZZLGkGOS0k9P1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813723;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=uNU5UeUOZt4rDxjYrsHiEIEmpcVl9TQyvmgZM2LUvYA=;
-	b=ZyohfvbCG4Wm/RFuXV/rbKw10Am53XAha7smjkCblUBbOMFontiF+DKZir5todZ0w8tQ
-	 oNnVgdTRNBlqAYriexitMznKQIsVAquUh933H/WCgQlpl3m1RYUZtvCOVVuQUDNzxUGTD
-	 YNoVz/QYLVoYMpIBgzeGcVvBge5IVciOG30eVs6j/UqxM1habUTOav5ZpyCtkOfbal7HJ
-	 RCbv/Mfuy2+MdW0DNJCG3uOhbVq26xay8zKdD2tkPUDMVBEu4yC/ocBH62KCsAe41c8fn
-	 l8A1y58nN7yJWEcxauuAP4bsn+XhanODOHZMjinENeEQRYjvjkbfIByK7bjcLCprFgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813728;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3sLET6nGoKKCPfpTknwXuId2Xk0gJO672uJwI5fsQtc=;
+	b=hAur66QzADclS+87sWBk8y58j5mnCSKWFo9nAGpF0xLbM7NqoyrSHfSPza1+6dp1/aYC
+	 2f1bws7wswg3tZOGx6msIA22O1EBSBVg86DVgc84Cgkbk31kTAYD5t8QIg1bfOnqOlJCF
+	 AkgcWvjoxHx0LvHnoHvLVENrT6BvgYA55ds4sojHLiJdYk0ZHJquafwVEyDU4pfS1efou
+	 c7oQy6ZEeJN3RlFbWaAIoHUokhRFATx6yoJlGN7scGU2EYGHW/JtKiZSXjXJRZ7w/J0cK
+	 MsBhpPONSZTvmgvQDOF13GSH2Mjeg9nEWPbaov70rMASf5bLHtSJKGW+ziKdxtIFrQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NC5Y2lSM;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0753F606A32D;
-	Wed,  9 Dec 2026 10:55:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0753F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GxNPAULA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E176B606A32D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 10:55:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NC5Y2lSM
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8EDBE1476;
-	Wed,  9 Dec 2026 02:55:19 -0800 (PST)
-Received: from [10.57.34.15] (unknown [10.57.34.15])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 467BB3F7B4;
-	Wed,  9 Dec 2026 02:55:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796813721; bh=zvwH9avpl2aOGLrxeShB0AvAhKstKWeWlTpkZyFW7Js=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=NC5Y2lSM8poXSHm1OkCYsKLDSyIYCBGtviPIdtioF7YkllNZl6M4F9+lAGKq8IrNM
-	 i9L+rSNNMwBPrZfVXthDyxZ3MGk+E+TVhNwval4QujXq1edNmOsN5TQ5YZiAq5GxFr
-	 i/Q90bvVHhgiEQw7WNtBn0+vByf7PSra7Qw/LXrc=
-Message-ID: <3dd2526d-9970-41ad-bcf4-594566c7837b@arm.com>
-Date: Wed, 9 Dec 2026 10:55:17 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GxNPAULA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 115341F00A10;
+	Wed,  9 Dec 2026 10:55:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796813727;
+	bh=3sLET6nGoKKCPfpTknwXuId2Xk0gJO672uJwI5fsQtc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GxNPAULA9inCOBq42q94Ohr/dLLMVig/V7eIPR3ZZ3Gh2uf2WnKTJIIizZFj7a7ZC
+	 VykXApCtcCU4ba9aRc5TyH/o/+SdOslno64z+TtiWcBqn3GgvmwUs2BuDlu1koa7WG
+	 FmRY3NlPJHf5+2RXyEUVfHpFtMx7czQEmFrxiuNQgVFqF7oKVJbs5kC6CgGlEPcWnm
+	 55T8YG5tPzcQEcSGfdcXG51UO3mSKNaW9SIJXklLtN5KvpL17Og/HAKhVED6gPwa51
+	 Sby7RoGKpUmj6QlAo0DySSOkkvOBUyRqn8xYUr533nkQuhAc1xnzdzyWzycFE6ccDP
+	 8o16KrVY0QHlg==
+Message-ID: <sashiko-outbox-258556@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v14 3/4] mtd: rawnand: Add Cortina CS7542 controller
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fil Dunsky" <filipp.dunsky@gmail.com>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
+ Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Rob
+ Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>
+Cc: linux-mtd@lists.infradead.org, "Markus Elfring" <Markus.Elfring@web.de>, devicetree@vger.kernel.org
+In-Reply-To: <20261209-b4-cs7542-nand-v14-3-4f422ea36109@gmail.com>
+References: <20261209-b4-cs7542-nand-v14-0-4f422ea36109@gmail.com>
+ <20261209-b4-cs7542-nand-v14-3-4f422ea36109@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,54 +64,154 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v19 3/8] qcom-tgu: Add TGU driver
-Content-Language: en-GB
-To: Songwei Chai <songwei.chai@oss.qualcomm.com>, andersson@kernel.org,
- alexander.shishkin@linux.intel.com, mike.leach@linaro.org,
- konrad.dybcio@oss.qualcomm.com, james.clark@arm.com, krzk+dt@kernel.org,
- conor+dt@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-arm-msm@vger.kernel.org, coresight@lists.linaro.org,
- devicetree@vger.kernel.org, gregkh@linuxfoundation.org,
- songchai@qti.qualcomm.com, Jie Gan <jie.gan@oss.qualcomm.com>
-References: <20261117073305.3854951-1-songwei.chai@oss.qualcomm.com>
- <20261117073305.3854951-4-songwei.chai@oss.qualcomm.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261117073305.3854951-4-songwei.chai@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 10:55:26 +0000
 
-On 17/11/2026 07:33, Songwei Chai wrote:
-> Add driver to support device TGU (Trigger Generation Unit).
-> TGU is a Data Engine which can be utilized to sense a plurality of
-> signals and create a trigger into the CTI or generate interrupts to
-> processors. Add probe/enable/disable functions for tgu.
-> 
-> Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
-> Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
-> ---
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] mtd: rawnand: cs752x: module text UAF via
+  module_put(THIS_MODULE) in cs752x_nand_mtd_put()
+- [Medium] mtd: rawnand: invalid __module_get(THIS_MODULE) in
+  cs752x_nand_remove()
+- [Low] mtd: rawnand: cs752x_nand_detach() mutates internal
+  chip.pagecache.page
+- [Low] mtd: rawnand: cs752x_nand_driver unnecessarily sets
+  suppress_bind_attrs
+--
 
-...
+commit 437ec783f3c63136d053f6478a10567e674d5e89
+Author: Fil Dunsky <filipp.dunsky@gmail.com>
+
+mtd: rawnand: Add Cortina CS7542 controller support
+
+This commit adds a raw NAND controller driver for the Cortina CS7542 using
+programmed I/O, bounded polling, and optional 256-byte hardware Hamming ECC.
+
+Link: https://lore.kernel.org/all/sashiko-outbox-256632@kernel.org/
+
+> diff --git a/drivers/mtd/nand/raw/cs752x_nand.c b/drivers/mtd/nand/raw/cs=
+752x_nand.c
+> new file mode 100644
+> index 0000000000000..37f3417875d0f
+> --- /dev/null
+> +++ b/drivers/mtd/nand/raw/cs752x_nand.c
+
+[ ... ]
+
+> +static int cs752x_nand_mtd_get(struct mtd_info *mtd)
+> +{
+> +	struct cs752x_nand_host *h =3D to_host(mtd_to_nand(mtd));
+> +
+> +	/* MTD core drops its module reference before calling _put_device. */
+> +	if (READ_ONCE(h->detached) || !try_module_get(THIS_MODULE))
+> +		return -ENODEV;
+> +	kref_get(&h->refs);
+> +	return 0;
+> +}
+> +
+> +static void cs752x_nand_mtd_put(struct mtd_info *mtd)
+> +{
+> +	cs752x_nand_put_host(to_host(mtd_to_nand(mtd)));
+> +	module_put(THIS_MODULE);
+> +}
+
+[Severity: Medium]
+Can module_put(THIS_MODULE) here cause a use-after-free of the module text?
+
+When the platform device is removed while an MTD handle stays open, closing
+the last handle drops master->owner in __put_mtd_device() and then drops the
+final module reference from inside cs752x_nand_mtd_put():
+
+CPU0                                CPU1
+put_mtd_device()
+  __put_mtd_device()
+    module_put(master->owner)
+    cs752x_nand_mtd_put()
+      cs752x_nand_put_host()
+      module_put(THIS_MODULE)
+                                    delete_module()
+                                      try_stop_module()
+                                      mod->exit()
+                                      free_module()
+      <epilogue / return>  <-- use-after-free
+
+Because no device remains bound to the driver, rmmod can unmap cs752x_nand.=
+ko
+before CPU0 finishes returning from cs752x_nand_mtd_put().  Fixing this
+safely requires __put_mtd_device() in drivers/mtd/mtdcore.c to save
+master->owner and call module_put() after master->_put_device() returns.
 
 > +
-> +static const struct amba_id tgu_ids[] = {
-> +	{
-> +		.id = 0x000f0e00,
-> +		.mask = 0x000fffff,
+> +static void cs752x_nand_detach(struct cs752x_nand_host *h)
+> +{
+> +	/* Drain chip operations before devres releases the registers and clock=
+s. */
+> +	guard(mutex)(&h->controller.lock);
+> +	WRITE_ONCE(h->detached, true);
+> +	h->chip.pagecache.page =3D -1;
+> +}
+
+[Severity: Low]
+Should cs752x_nand_detach() avoid modifying chip.pagecache.page directly?
+
+chip->pagecache is raw NAND core internal state that no other controller
+driver touches.  Calling nand_get_data_buf(&h->chip) or adding a raw NAND
+core helper would invalidate the page cache without reaching into nand_chip
+internals.
+
+[ ... ]
+
+> +static void cs752x_nand_remove(struct platform_device *pdev)
+> +{
+> +	struct cs752x_nand_host *h =3D platform_get_drvdata(pdev);
+> +	int err;
+> +
+> +	cs752x_nand_detach(h);
+> +	err =3D mtd_device_unregister(nand_to_mtd(&h->chip));
+> +	if (err) {
+> +		/* A failed unregister can leave registered device objects visible. */
+> +		kref_get(&h->refs);
+> +		__module_get(THIS_MODULE);
+> +		dev_err(h->dev, "cannot unregister detached NAND: %d\n", err);
+> +	}
+> +}
+
+[Severity: Medium]
+Is __module_get(THIS_MODULE) valid in cs752x_nand_remove()?
+
+__module_get() requires the caller to already hold a live module reference,
+which neither platform device removal nor module_exit() holds.  During rmmo=
+d,
+delete_module() has already zeroed the refcount and set MODULE_STATE_GOING
+before calling mod->exit(), and calls free_module() unconditionally once
+mod->exit() returns.
+
+As a result, incrementing the refcount here cannot keep the module loaded,
+leaving still-registered MTD callbacks pointing into freed module text while
+kref_get(&h->refs) leaks the host object.
+
+[ ... ]
+
+> +static struct platform_driver cs752x_nand_driver =3D {
+> +	.driver =3D {
+> +		.name	=3D "cs752x_nand",
+> +		.of_match_table =3D cs752x_nand_dt_ids,
+> +		/* Keep the board's boot flash out of manual bind/unbind. */
+> +		.suppress_bind_attrs =3D true,
 > +	},
 
-AI review complains about this :
+[Severity: Low]
+As reported by Miquel Raynal on v7 [1], is .suppress_bind_attrs =3D true ne=
+eded
+here?
 
-" [P1] TGU can bind to TPDM devices — drivers/hwtracing/qcom/tgu.c:821, 
-introduced by 0463370b7707.
-      TPDM’s ID 0x001f0e00, masked with 0x000fffff, matches TGU’s 
-0x000f0e00. If TGU registers first, it can claim TPDM and expose the 
-wrong register programming interface. AMBA does not use the DT 
-compatible to disambiguate. Preserve bits 23:20 in the mask."
+None of the other raw NAND platform drivers in drivers/mtd/nand/raw/ set th=
+is
+flag, and cs752x_nand_remove() now detaches active MTD users and
+reference-counts the host.  Unless there is a CS7542-specific reason manual
+bind/unbind remains unsafe, this flag can be dropped.
 
-Please could you fix this ?
+[1] https://lore.kernel.org/r/87mrqmk691.fsf@bootlin.com
 
-Suzuki
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-b4-cs7542-=
+nand-v14-0-4f422ea36109@gmail.com?part=3D3
