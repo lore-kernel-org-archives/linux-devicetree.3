@@ -1,105 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796804451;
-	b=hOE1c1c4P5ox/37X5wb1scinE3UKJvJ7GF2boKqwxG9x5Gwlc5pHJbcNt+lgvW9oshHd
-	 s39nu96gP76WW6GJCthPEPwJD/WOLi93QMZDzAEFgihS9L2X1Zhi+Mj1ymQHVageucAsk
-	 kCSBK3BEg0QkPAs+J/NTH2XMSC+xCDsu4qUW6V+Xn9v3+IQgfN9gjx0ZBOHqirNFBt7nC
-	 a5SHqPJpfFDBwr9wc7cbw7CmHXnPME6VhH7Sy5PDJ/UnX9JqUXJRtDc/LKSxdu7lRN+4S
-	 aKu/3aJPIx4F3wiSrib7HT7/kGOk8rZlZa9mjnz6aO4/h9qMUlnQl59u0A8UYWLfI+g==
+	t=1796804452;
+	b=fFomC2knpOXdpDQmO5U1MHpbbJWF1YK2LAc6kYbNlq2sacpafHxbnf8FwGsIIC5NJT5Z
+	 KayfhS186VMZ8h2chg8XzgmCAaayJ8W99VRBZWsjVHvm9Y0XE9JV8Yk0EIAYfLuBaSZp6
+	 ogZQPXb5lJH0EUa+4mSWmNBS5L/OA+pDSQe2nc87GWUHgc08KgSqd1FeqE2daI+RIQbdn
+	 AlnY5waEnVjgIXQaHAJR+PSiFfJfl/J9OTiVsf5y+z/wDOAcZTUenox1b0jUs0fADe+fn
+	 fSl7lHpOD301GglbJYDuMpmXHXVKeXoogap1x1bf2I5bKEvT9zigwoAf5aTAFLPK0ug==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804452;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Received:MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=D622I9vHNBO3+w4fC+eYXm6504c+SrKsqm2M2UR4s4o=;
-	b=4xUUS8944PwXn7Tk42U0q4GOnkSEvzcf33wRYwCtr1ZTYFg0Za5mSGW+sqBwnpNjX7Im
-	 YN2UnjNAogkl9X1BzJf16ST4+pIPL7aLrTPeP4Qm3emx6FRVfglQ+GEBAh8DxuvH8xo0T
-	 2aTBYtUpCnEfZ766d0YhDauC0lg8ApEDkSIsQ7FmZjF/m+BmdnFLn0stA0v4AyNwWkk6m
-	 4xE1vtzuJwb5CI+BiVhsApEGkvQEQhyvREA78K1zYDSUxIjNURI+0Mr7mVi6/4975tTwK
-	 VbUuDBfoq1q2Cp+9JduFSRJ6YWGA4FOFJioFOpRnfSUmOHLFgAamfU2e6a4gm89uQRA==
+	bh=rneGAcRE7lzlygBV4bHx4/nOH9MzIBs8xNuG12LXhUY=;
+	b=JGGA23hv3bJXfq9aPPmk5+URdIY2cNFPrmjkoY0o6DeyzVJbszjuXQrVWSMf+WWD6qsG
+	 dAQpnlzp4mxyFJxugOYU8lkH2MBRpMjqhP3e/lOC523z3oqVWZ4hMQAOv5cgZVnvHJtWh
+	 xv/Xoe0xABod/mRPMvhRX1yMCSIIAkHyq+bYhrIsEtnY7/7KPkRSe0Ez3RuxGPkXCUMqb
+	 RvHL9E9JoU4gLMGbryNKKk2BL396gMgIUd8tC/ip03elUw6jSietg1yJvbJo5C1DJ/htA
+	 sinO+UpBhKIkjm+iPz22QqmpxSjX6lyz+k0z3jKb5vgtdRYQV+Zgm7N8eGQ53qjZ2+w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z1dR5xRC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rnozSlUn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D239C606A32F
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 08:20:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D239C606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A684606A33A
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 08:20:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A684606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z1dR5xRC
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67dae7d3f7dso513124d50.2
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 00:20:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796804450; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rnozSlUn
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-675617e81f9so636962d50.3
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 00:20:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796804451; cv=none;
         d=google.com; s=arc-20260327;
-        b=bwFk5TW8ga7t5ypFfzOHUeWeLtnv+YOhI5mLeuEZmKC4suckAOIgbGNmAV7/2zqvdJ
-         YtIkGzOY8gwRaR1einTEjctR6RhZ72GnyzIdFgLy8NLRuZTJ4VGLV4dMgO7+xVYpmTtQ
-         4HhyUDNZos1cZE/xMAK8jdxTHh9PYHrukk4hUall9FhNEKt9U/4sjGLebbouxAQN6BMb
-         yTJtda346+LuZfhWvKfV/NIPPYJ+G+LHRl5JuNaUpCc9Cqnn4rbHwRNN5YY1j3SYmZAx
-         MWctgDNuGvoQcU7nXT2ApMVHp07cQqr97LZEsRgF5OA9w3JSkckxc6PFPUvoMiOuUA0a
-         IqYQ==
+        b=gy20FVfoG/BmPG8Fqmf57pcB60hAD4cxZ7tSqy2JNQH76YQz4+YyU7n0Cp3/G2G/l+
+         e4dJO4XPk8ZFAl8fnxLM9dPvk/VA0QwDILlyaEfIJpc24KmZ+WXDoy1UxsGYgLA+h7Uz
+         3U0A+i21pnD1r6XoYn54B2ncRUL726sSYtSTHuQlQevgzaGgdlsPBQNWsYRDGlbDrLlR
+         rrlfUYVP8FUpLkh6smgnndM+ALPdQ0biTyImpTrhGDm2CaGmiVGJf+SL4ZhE7GCRaC/4
+         5J+D7QJiIGpXoLJFEqKiCafA9Y7f8MHp5IrSwpG1WDcCFfA0TpJuI9g7O5MSpw9lzlnj
+         AiPA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:references:in-reply-to
          :mime-version:dkim-signature;
-        bh=D622I9vHNBO3+w4fC+eYXm6504c+SrKsqm2M2UR4s4o=;
-        fh=AIMoaq1WZE3NrIgYIx9Hp6yO3CvkFGzGlNoffUhCF+c=;
-        b=bCeX2bN62531XtQVuZWjSEW5rTT3dcyAcOe2LmtuTHBYCLmI4iY8wdI5WL6bi0FHy3
-         pFIeK2yn3ooX90nhisCztoqJeA6idZWYUEsN7BQmrMLjXDaBXQe/JuFNiOs+rMXXdYHB
-         qdxPbGvgkr/DwCGvVfWZo9i4hMjcSwggnRYoDQT7mNzIo3/wAi5H/EXwY3Kb4K41e0UX
-         hs+cD3w8xJ4wkT5N+PmJFI5xTLFh3lKhOpGhyZEAQFz0i+LWMacS2kNkc1N6SElTtvno
-         kkX1eYFSAuAHSknrJQPvqWp+g5SHhWcovZiB6n0k5EIxjEXORyoH/Ow6W3X6IZoyNjUp
-         sraw==;
+        bh=rneGAcRE7lzlygBV4bHx4/nOH9MzIBs8xNuG12LXhUY=;
+        fh=EYq4v+2200ZwPsitxMyPPzj+bQ6SHWhcN4CBP/5fDp8=;
+        b=Dn0Bu4oJAO/Hb31C9h+WFHCbIUsGP2Wl6Ks8XYHNGWpIJff+TD94ZgNMUgRRoF1kYH
+         fJ404d8wj65/lw9svHlV+DrOn1rSk4XGPFyysOHLlNV/889rJVMYCfsbn0byFWCOPD4S
+         cmgHJMU4bvYieO4AEK9aRJNW6rOFQShdV2i6qFgWT3u7+AtueLwLmXzxXxUZAhwGCQr+
+         8JDC4dKEfYQ/J+wTJq9N8bOwY4P161wtjp3YtQoIwG3QE6wwKg0cMuWmDnhUomwBbt1B
+         dWvave3d1LiiuEtkFv00cCYyM4ymFu6zFSfEm7C1JQ30aM1BZTKFL9KRQebga4ogOXYk
+         gCCg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796804450; x=1797409250; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796804451; x=1797409251; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:references
          :in-reply-to:mime-version:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=D622I9vHNBO3+w4fC+eYXm6504c+SrKsqm2M2UR4s4o=;
-        b=Z1dR5xRCXnhEBjtf5c957OjBcgMFU7K74v1wtQ7hDNtFuVyYZKRqwcmKTs/a6A5yRk
-         LbskXyrl0VkvnSoW/TOFhmdkBLPn4OXnD6Sv+5c9JvQQDKYEw6yGUc312q/UexARlbFX
-         TBLa14e93ZMmR2dRoA/bjRkx5FkVsWHqO1V0HymEk5cCihq7PhVEuK0eE0tlR/w/Upqo
-         y82ioW0n0/nlx1kbmzc3makc6uhy/w4+Aid8XErDJR+fbhgK6x/HdCEldfHW3kIyWw3k
-         i1cH7fhqma1uusvXRKzw82HX+ueR7kBlFBP8uvn9vN9F1vtirAA8eb5nbwAWDUCr0mzC
-         f1Nw==
+        bh=rneGAcRE7lzlygBV4bHx4/nOH9MzIBs8xNuG12LXhUY=;
+        b=rnozSlUnv+t3T0EvX6zmoC7jHdGOH0r0vZFvQEYOUogagUE6DMkyuYMOX2kwAkgL91
+         5qZ3ffMm3zQMIbpdyjIBwOaZJZI1AqxMV+qDR8QzDcUU+sJSfz335ugTHqh+4erUSh13
+         xGTKeDvG5aUz4Lf6QCK/3VYZncOJ2t01hGtZa2ySFwZqIXfjj7gqphbpNHhDGNK4sB8F
+         lc9COUeZeWUe9Jzy/6Q0gRb4fRTXqmuMvpTTRkH8Z45xx7FKeQfHH5TYpBlwkJPSfOBm
+         UpEpp5Wont9S8KpVsHy0ke4mg3n/ExC/Nk/LKK75+8eqL2y4Py9xfyaPeX7BUHOjyvKP
+         tQzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796804450; x=1797409250;
+        d=1e100.net; s=20260707; t=1796804451; x=1797409251;
         h=content-type:cc:to:subject:message-id:date:from:references
          :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=D622I9vHNBO3+w4fC+eYXm6504c+SrKsqm2M2UR4s4o=;
-        b=qKMCaCuz63W7wV9Dewgq7QdDq4XshXmBSaD7jTYGQIAnYcuXz2LweopQGwob92/Byf
-         kFcvqeQC4HZj6x1l10/+fx2gUa+deSG5x9X7wUC728xzuERKX9AfVk37so24lPo/vXgS
-         MjabGT79+J/2vvnH5ZdqnHiSDGKx5hj/hTCJ2uELOLMbd5P3Pwvfqq9TZN47HnrFPwuB
-         /g+kAMijCasOGO59IIk2E+mg4RoIWHh/Xr3y45L9vhyYwum6ABxWGnoISZQUef5VWliA
-         ilirQbXVRCTdHRC4WmbC6orGZR4xo5+5POXGaV34LPBfOvUKmEwcoSbN9lRVA29BHyBZ
-         QL3w==
-X-Forwarded-Encrypted: i=1; AL+hErH2rq7AVxCMeDWf+GiNq596FDE7YmwcpG/0xwfM9ZaaqY/si3k7kJfHRk5XZCSVs/6E+aYuSaNrPZJY@vger.kernel.org
-X-Gm-Message-State: APuU4Z8PIK665Cq8Qipzmexa40pB5wo5YHHEMGBvPc9ZBvyS6etxDenN
-	10YkHR9c9tej6FMgDK6G6P/LB2PjUBOJ4T/Zp4CyHT4sUM1/R0q8AN7ZnkeSqdOE1biinbdwwpL
-	U53FJF56TMQfyCdDB9UhL71DvziyxdBQ=
-X-Gm-Gg: AZFdTZfd8ApULYBt5ePlwl+EM2HhYguQT1FT2H2kd8S/Ek1wBe5OZg0eB8ksNSG+m4R
-	HFJuerAT/kiKyxwSoJ0dAzWEx2xT20dIBIubwL+382YTBc7eZr1bGwmt2N/6oFjV/hl3MKcLT+S
-	4yW7N6A+BmGSyG4gSC5bILwauQfCPGjcc3UA3vxPwoDPKgcJu1lO6VRSr35zIjePoR0/uU9G69O
-	sHr0EgtqMWkD/Dnr0aabp1EAwqolz+KwQxkVHWhX10k08C/Yfvhd9RAJIwiGlEeGUG46duTgrAv
-	u6nKdPDixgIZDiqLMFrkvWg4PhmiXYcl0/b0MHsVS+IkJU03mTXt8iVhjY23S9XtXE/SnV+1UKg
-	EVw7ATKYcUDZeoYE5WT3Uq6yPZMSp1/rhaHtA0Y0QLEi2syBOyCR1WpAR16rx+IFaquERI59v1n
-	PMnJZO4NvXTxMTooiCnluWRaLw+GHuw7biNoLbG1nITBIy2LvC9GuymvQNTyMEe1gzWbPs7eJ50
-	BHakIJtnX7snnLJsA==
-X-Received: by 2002:a05:690e:1304:b0:672:99e0:ebf2 with SMTP id
- 956f58d0204a3-6802db9b8cdmr674770d50.138.1796804449688; Wed, 09 Dec 2026
- 00:20:49 -0800 (PST)
+        bh=rneGAcRE7lzlygBV4bHx4/nOH9MzIBs8xNuG12LXhUY=;
+        b=EzaYpI9+LcjqiUTKLcuCl66zTXC1fZ4Tx4xnx8y1v9WQJyVni5KVipgTHfDjYXmcu2
+         6y8w9SaPJjGa1+RH19pIyE+UBsJQ9TtQfVOmdK2gDw55xmPnAofaASj2tFw30+9xkHw7
+         7YiU6g3O5plmB7hqFQmZhQx00err+Sv+Q6RNv9mn/NQC0aHNSXv0wW2HRTT3JzY8l+gO
+         /6LN4IQg3aAtQ+PXDLJQMbnhDP1ek7Ua4UbXHx4PWI3Qg/3GG7WJr1VJ6whNvqJwJaOh
+         fHMgNLKyLjRk9p5Yo2rPtzrWjR0Xa+D2GER90/mGx/wvwAVCWemjce9XYKbWPsxHMsRC
+         l91A==
+X-Forwarded-Encrypted: i=1; AL+hErF051mD6oIYshnLNZyt2nHrlzZZrCZvbbZYGh/1b6+nIu0J9uKtAo0WJakRbXBIkn9si+ro6PkyA3Hr@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pFCENYVHOV3D/4yYTkgrQPkqLQiQcInEHST/ywaq8mfYAYNKq
+	PEAIQ9H2dhskx0tkog9pi6AFkToRzyc3mTSMmsONVqFblOJNcjmDVRsHQHORRA2VUTKft2wMFQm
+	aHN04TwUrVqiq2EUGRpq7AJ91TbckBFw=
+X-Gm-Gg: AZFdTZeGhNeRpAdd++6231PMbkeuOC9lV0AXk6S05pSdFZIg1zwHjdg+YnuMyMPamzs
+	U/F+MdRxEimn0BJzcIDbAwOEdHxg4Qsm03Zy6nySsJMO+xvMmOFCf4zRIbykrmTmqFcindf+UNW
+	fYdNhODibS2Hoi6BciBTwhNNsgPKd8vUy/FrCMJ/l6QGPu94emNO5U9DpsqCNJC46KfKx5H0CkV
+	j0Su26KDihlWxzZRbWAs1FVQmQGPoHg60Lh2oshUPKAouVQXrks49hOYhuCzHAQSYlSywva5VZt
+	JC2oNvf76nZLDIaBitovRDbeeoFCMzCUrseQmiwZtzy1OXaHsENI23OKPE9+n7e8+igftYyfOIS
+	JfPNfCK0bbLjIUS/24FriaDJy00HkASW2A9yu/wsBXxN0yXZpv7bdbVRAAeFQjKLNaydfVvLsQ8
+	qb6k/NfYOhimdoLftG3KKKpr7qjUxfq6iUxUbi/g1e+yfEK6mhqKJ5BPEJRd+OoTBn1yzoNDeVd
+	6nOaJGEDvceQbPSHVsq+KY21n/o+xpxwB7tcWc=
+X-Received: by 2002:a05:690e:12c4:b0:680:2e6f:13ed with SMTP id
+ 956f58d0204a3-6802e6f16c4mr779984d50.26.1796804451444; Wed, 09 Dec 2026
+ 00:20:51 -0800 (PST)
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 9 Dec 2026 03:20:47 -0500
+ Wed, 9 Dec 2026 00:20:49 -0800
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 8 Dec 2026 23:44:16 -0800
+ Wed, 9 Dec 2026 02:44:17 -0500
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,15 +109,15 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <dd5e9271-138c-4478-9bee-44bcc75ae592@lunn.ch>
+In-Reply-To: <3418c0f3-665a-4b00-9768-0dd1693f0bbe@lunn.ch>
 References: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
- <20261208-mt7620-dsa-rfc-draft-20261208-v1-1-e0ae0c27901b@gmail.com> <dd5e9271-138c-4478-9bee-44bcc75ae592@lunn.ch>
+ <20261208-mt7620-dsa-rfc-draft-20261208-v1-2-e0ae0c27901b@gmail.com> <3418c0f3-665a-4b00-9768-0dd1693f0bbe@lunn.ch>
 From: Gleb Pesin <dormancygrace@gmail.com>
-Date: Wed, 9 Dec 2026 03:20:47 -0500
-X-Gm-Features: Aa3M54rcTcM9Ylo_T_yjPBeQI5girr2KO-AeO2P2Dh5qsIgpi-O8-eoVHd8Qh5s
-Message-ID: <CAKb52UTBguhB8QDtfjTD2DKkGE7V34N0tK=YYDAaMHoWDds4ZQ@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next 1/8] net: phy: add a driver for the MT7620
- embedded PHYs
+Date: Wed, 9 Dec 2026 00:20:49 -0800
+X-Gm-Features: Aa3M54qjAoNfjlpYkaOqqq2W7UKma1e9VJWi6YUVa_UeDUhjX-MfZwz2aDSHtk0
+Message-ID: <CAKb52UTTt-AgMh4U_WrAdQ0Mc20a6Xj8OFBQAhC29uxx8HXT1w@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next 2/8] net: dsa: add a tagger for MediaTek DMA
+ descriptor metadata
 To: Andrew Lunn <andrew@lunn.ch>
 Cc: Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
 	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -138,72 +138,35 @@ Content-Type: text/plain; charset="UTF-8"
 
 Hi Andrew,
 
-> Normally, we would not hard code knowledge like that here.
+> If there was another MediaTek switch which needs to use OOB data, can it
+> be incorperated into this tagger?
 
-I've removed the address check from probe. The five per-port analog
-settings are still indexed by MDIO address, so config_init checks the
-table bounds before touching any registers. An address with no known
-setting returns -EINVAL. This leaves discovery to MDIO and avoids
-applying another port's calibration to a PHY described incorrectly in DT.
+Yes, if its conduit can express the port as a DSA user-port number on
+switch 0. On TX the tagger puts that number in METADATA_HW_PORT_MUX.
+The conduit encodes it in the descriptor. On RX the conduit decodes the
+source port, and the DSA core calls dsa_conduit_find_user(dev, 0, port).
+The descriptor layouts themselves can therefore differ.
 
-The tuning tables are now at file scope, and the Kconfig entry is sorted
-by its prompt in the MediaTek directory.
+The metadata has no switch index, queue or trap reason. A switch that
+needs one of those would need additional information. MT7620 is the
+only implementation I've tested. I've documented the switch-0 constraint
+in the Kconfig help and commit message for v2.
 
 Thanks,
 Gleb
 
 
-On Wed, 09 Dec 2026 01:19:59 +0100, Andrew Lunn <andrew@lunn.ch> wrote:
-> >  MEDIATEK I2C CONTROLLER DRIVER
-> > diff --git a/drivers/net/phy/Kconfig b/drivers/net/phy/Kconfig
-> > index 30e9d22c8d1a..c52a25c98993 100644
-> > --- a/drivers/net/phy/Kconfig
-> > +++ b/drivers/net/phy/Kconfig
-> > @@ -366,6 +366,16 @@ config MOTORCOMM_PHY
-> >  	  Currently supports YT85xx Gigabit Ethernet PHYs, YT861x PHYs
-> >  	  integrated in YT921x switches, and YT8821 2.5Gbps PHYs.
-> >
-> > +config MT7620_EPHY
-> > +	tristate "MediaTek MT7620 Fast Ethernet PHYs"
+On Wed, 09 Dec 2026 01:23:58 +0100, Andrew Lunn <andrew@lunn.ch> wrote:
+> > +config NET_DSA_TAG_MTK_OOB
+> > +	tristate "Tag driver for MediaTek descriptor metadata"
+> > +	help
+> > +	  Say Y or M if you want to enable support for MediaTek switches
+> > +	  whose frame engine selects the destination port in the transmit
+> > +	  descriptor and reports the source port in the receive descriptor.
 >
-> When you move this into the mediatek directory, watch out for the
-> sorting. It should be based on the tristate string.
->
-> > +static int mt7620_ephy_init_shared(struct phy_device *phydev)
-> > +{
-> > +	static const struct {
-> > +		u16 page;
-> > +		u8 reg;
-> > +		u16 bga;
-> > +		u16 qfn;
-> > +	} tuning[] = {
->
-> Strictly speaking, this break reverse Christmas tree.  You might want
-> to move the table out of the function.
->
-> > +static int mt7620_ephy_probe(struct phy_device *phydev)
-> > +{
-> > +	const struct soc_device_attribute *soc;
-> > +	struct mt7620_ephy_shared *shared;
-> > +	int ret;
-> > +
-> > +	/* The integrated MDIO bus uses the hardware's base address zero. */
-> > +	if (phydev->mdio.addr >= MT7620_PHY_COUNT)
-> > +		return -EINVAL;
->
-> Normally, we would not hard code knowledge like that here. If probe
-> has been reached then one of two things have happened:
->
-> ID registers are address 2 and 3 have been read, and match this device
-> driver. That means there really is hardware here which this driver can
-> drive.
->
-> There is a node in DT, with the compatible set to indicate this
-> driver. Now, that node could well be wrong, and all reads which this
-> driver does will return 0xffff. Bad things will happen eventually.
->
-> We might put checks in the MDIO bus driver. That is a step closer to
-> the switch, and it allows the PHY driver to be reused by a number of
-> different switches which might have different numbers of PHYs.
+> I've not looked at this in too much detail, but how generic is it? If
+> there was another MediaTek switch which needs to use OOB data, can it
+> be incorperated into this tagger? Or are we going to get into a naming
+> mess?
 >
 > 	Andrew
