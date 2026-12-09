@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807131;
-	b=GfRif6NZe8NEA8y5JeandSlmMEnkB1SMqSmkW8/L9QP3sA+pZcYiQV4Q0YaTcGy9REBK
-	 qCFAJ7UgM03+NogSsN7/U+Tj9gmxxlPerfBrwI2aspFZ009FN3XGgItgJzMtDj1l5+Dzm
-	 4JQP+Iv3hOfh7wIrEgKfe6BljuCsiMysnKJQBgGxKpSSyUSIbVdltSYNDaPf1ZWr5E1WP
-	 qjOtqMKEYT6xCXpuEOmA/hePF126Bz+FKGy1A8gAUgaEScWzy+FhpfwUzHsr/FGgBA7oq
-	 16u3VYzzVxy9Jv4D1hbfTW4p8TVBsma6g3g2AUXhThb86QfDOWbaQRFWL+kq97atEiA==
+	t=1796807311;
+	b=3LGbueJAUjFtXdhqxkCOX1o7sgMTLsXA+rUpZbrwnRaMGk0j09rWOr4RAuAXo7BpsfoV
+	 etVdyNKwfdUwHPw8F9+XY0jPd3IV1kZWWnZXI3OOYOS3AFOj2OYemsSb2n98SX4hab4Cq
+	 tGbDwFYgSNde1iWOXIsG6pkC9zm+uj4ngiYeCo/mXpG9XR3/4VXyyFLLsygs+WOLqvp3q
+	 0B/K/1Kz0HUWG9b+JNTBCkbDsiwG0JdzvrT2MxFLsmNUrb4VBaibfZ/sqp8VcTRl+bq9v
+	 EfMZYJZowpYdnI5NLu4JBE0BpG8E4SqJQv7+xQfCMVV5IblvOrf9IiEudyMD0EKPn4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807131;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=27Wva2yEs2f8Nb/40zYkzqmNYsZ/IPhN6h+gCfaoCMU=;
-	b=F89N4Omedr1bI7puGQ+iSSuB9KZ7CRrhvtIn8+zPxDb4Yn4cAfuJupjRtCYb/275lT3i
-	 zuFmC8/nwKBxu3e5nsVBR7hnE5UBB7lKjwQVBVtyoJ90473Wm/Pzsj39jiUf3DtAJOOLi
-	 AWJ5fTRb+rTIWkyJsfU4csODEJtiEdfPkcezxmqM3poJF2QDJXaO8yHivPe4XXMngemhb
-	 qDrte7Z0L1Mw/ZhNNe6oo0xWy/Q8UupQ5/gTqrB/HocTgsLI/MLjZxmZq0yoOFaHzXUNf
-	 CDz8v1ldi84D3Rum2ZrX/oGvCMzOcAxmfB5p/0QLNis1yTDlxvOrZMsxMGO8yQEYFPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807311;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=g3i5E8HGInR+geYipfJFf8n+7aIoTC85ut8kBuHyDyY=;
+	b=y/dCmvDoaqK+pcAutPSYU/sGyjX1/QSozJBYcA9fOZD9PCVBvvBTVYUAw7F/2lL70ZLk
+	 NBWA6Oayw9F3TFJDG2UCcgb5DWcWpeyb7F9zk+hL1SkLhj1trMUdVQ8jSpsF6AqV9aG8D
+	 JvgEuOfJTOuMqdVMtrq1bxsnLBd93x8IOiTsJ0soPuh3xOEAaCLxh2LsMzFmxZ5wy/sB5
+	 TEctYAVxMKG1IsIH7uaoJ7fV42UMwy10t7HbCrbMK/kIzW11L+B0j4wuu8WUlWkjw0Zgn
+	 NeZ/sx4IwXYmfuOE0mZzGcUC4pNGyNXO7zX217AQ2hPtVDrpZ0LQmNTWYT1ggOQtEJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGGZWH3E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SovASVwV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13ECC606A31D;
-	Wed,  9 Dec 2026 09:05:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A9CEF606A31D;
+	Wed,  9 Dec 2026 09:08:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGGZWH3E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 653601F0092B;
-	Wed,  9 Dec 2026 09:05:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SovASVwV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 040951F0092B;
+	Wed,  9 Dec 2026 09:08:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796807130;
-	bh=27Wva2yEs2f8Nb/40zYkzqmNYsZ/IPhN6h+gCfaoCMU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YGGZWH3EDHV0Fzwkwjm/afoMl038cgXrYsabWfh3ET4TTDtdGjIXcT3dcwMik9YRh
-	 A2DevwTCXtb5l8jNctfszkuWmnfXAuNfiqn78l3Q+tKuW1IO25khgOr7GmWGOQ6MV+
-	 dX/DPI+6l5ATX3uG4UEdeIE09BEzKkAcYoC9IJlt9rE98eCOuEtmhtCvm5bBRpO+6/
-	 CcT91r3TCx4s2d9qoOlQIPuFz9IISTc6Ah7W0Uoc7XhIRPAmWUweTHAyz0A7laDI17
-	 qxFCJ3SGrw89WUYLc3kj5SB+32Wu84kJzUUI+D4asFDt0b2z0YN3MmuWvVGsU/sDyf
-	 yksukqUDXocTQ==
-Message-ID: <sashiko-outbox-258330@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/4] ARM: dts: broadcom: bcm47622: Add TWD and MDIO
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wadim Mueller" <wafgo01@gmail.com>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261209080629.24676-3-wafgo01@gmail.com>
-References: <20261209080629.24676-1-wafgo01@gmail.com>
- <20261209080629.24676-3-wafgo01@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796807311;
+	bh=g3i5E8HGInR+geYipfJFf8n+7aIoTC85ut8kBuHyDyY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SovASVwVHi+7re3QQVPLTfY1h7Q0xnCG6ws2v5zoQczGkbl+HQzf2dP4V1hLpfxK5
+	 MTuwCc5sy4jLCjR73lMLXCf/ZOMf9x7Sso778AZ7F3GqT0KGg3RPvEM7m4/G/LJmRH
+	 lsPZTXoRqOxH9Myu7OTgWFIOQW2LdzRUzecWTSG5KEDRb2aYpAnXcNXIZtdtRGWzBf
+	 dNzz25TD285PZQb42t2IjXL9c4NFcPDYPrsDlVAXza8uWWJtYtFkhiYw7D2zy/ZtIg
+	 nMgyxqQBdX0a74JsSHDVszTu7S3dmh0GhnfDe4RFwDbgcrscuPvVHEqgYgdFQZjWkn
+	 9inkNPGQDb5ig==
+Date: Wed, 9 Dec 2026 10:08:23 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Srinivas Kandagatla <srini@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] pinctrl: qcom: lpass-lpi: attach all the power
+ domains
+Message-ID: <42bg4ahyukisjrtjxoi2qifuy3ux5hvzcg64v6cb5twzizfswf@pfgkbfoiko6t>
+References: <20261208-topic-sm8650-el2-pinctrl-v3-0-e48a2a7ac84a@linaro.org>
+ <20261208-topic-sm8650-el2-pinctrl-v3-2-e48a2a7ac84a@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,62 +61,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 09:05:30 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-topic-sm8650-el2-pinctrl-v3-2-e48a2a7ac84a@linaro.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ARM: dts: bcm47622 watchdog reboot unsupported by bcm7038_wdt
---
+On Tue, Dec 08, 2026 at 03:24:05PM +0100, Neil Armstrong wrote:
+> When the LPASS is not handled by the ADSP firmware, the LPASS TLMM
+> block lies in the LPASS core and audio power domains, but the
+> driver core won't attach a device to multiple power domains.
+> 
+> Attach all the power domains with devm_pm_domain_attach_list() so
+> they get powered on when the TLMM registers are accessed.
+> 
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+> ---
+>  drivers/pinctrl/qcom/pinctrl-lpass-lpi.c | 9 +++++++++
+>  1 file changed, 9 insertions(+)
+> 
+> diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+> index 02f678fa75b1..1b1d0f4bddb5 100644
+> --- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+> +++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+> @@ -17,6 +17,7 @@
+>  #include <linux/pinctrl/pinconf.h>
+>  #include <linux/pinctrl/pinmux.h>
+>  #include <linux/pm_clock.h>
+> +#include <linux/pm_domain.h>
+>  #include <linux/pm_runtime.h>
+>  
+>  #include "../pinctrl-utils.h"
+> @@ -37,6 +38,7 @@ struct lpi_pinctrl {
+>  	struct mutex lock;
+>  	DECLARE_BITMAP(ever_gpio, MAX_NR_GPIO);
+>  	const struct lpi_pinctrl_variant_data *data;
+> +	struct dev_pm_domain_list *pd_list;
 
-commit e173c364136db443d027c4512dcfe67d88e4677c
-Author: Wadim Mueller <wafgo01@gmail.com>
+This is never read, do we really need it in this struct?
 
-ARM: dts: broadcom: bcm47622: Add TWD and MDIO
+Bart
 
-This commit adds the timer/watchdog (TWD) MFD block with a watchdog child
-node and the MDIO controller node to the BCM47622 device tree.
-
-> diff --git a/arch/arm/boot/dts/broadcom/bcm47622.dtsi b/arch/arm/boot/dts=
-/broadcom/bcm47622.dtsi
-> index 485863f9c4203..4da8466af3de6 100644
-> --- a/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-> +++ b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-
-[ ... ]
-
-> @@ -126,6 +134,19 @@ bus@ff800000 {
->  		#size-cells =3D <1>;
->  		ranges =3D <0 0xff800000 0x800000>;
-> =20
-> +		twd: timer-mfd@400 {
-> +			compatible =3D "brcm,bcm47622-twd", "simple-mfd", "syscon";
-> +			reg =3D <0x400 0x100>;
-> +			ranges =3D <0x0 0x400 0x100>;
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <1>;
+>  };
+>  
+>  static void __iomem *lpi_gpio_reg(struct lpi_pinctrl *state,
+> @@ -543,6 +545,13 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
+>  					     "Slew resource not provided\n");
+>  	}
+>  
+> +	/* Attach all the power domains when the LPASS is not handled by the ADSP */
+> +	if (!dev->pm_domain) {
+> +		ret = devm_pm_domain_attach_list(dev, NULL, &pctrl->pd_list);
+> +		if (ret < 0)
+> +			return dev_err_probe(dev, ret, "failed to attach power domains\n");
+> +	}
 > +
-> +			watchdog@80 {
-> +				compatible =3D "brcm,bcm6345-wdt";
-> +				reg =3D <0x80 0xc>;
-> +			};
-> +		};
-
-[Severity: Medium]
-Can watchdog@80 actually perform system reboot as stated in the commit
-message?
-
-The only driver matching brcm,bcm6345-wdt is
-drivers/watchdog/bcm7038_wdt.c, where bcm7038_wdt_ops omits .restart and
-bcm7038_wdt_probe() calls watchdog_stop_on_reboot().  Without .restart,
-___watchdog_register_device() never registers a restart handler.
-
-On boards that disable /psci, such as the ASUS RT-AX56U added in commit
-"ARM: dts: broadcom: Add ASUS RT-AX56U", machine_restart() has no restart
-handler and halts the system instead of rebooting.
-
-Either bcm7038_wdt needs a .restart implementation, or twd needs a
-syscon-reboot child node if the hardware provides a soft-reset register.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209080629.2467=
-6-1-wafgo01@gmail.com?part=3D2
+>  	ret = devm_pm_clk_create(dev);
+>  	if (ret)
+>  		return ret;
+> 
+> -- 
+> 2.34.1
+> 
