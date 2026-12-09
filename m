@@ -1,102 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841975;
-	b=K2Jvw+GhlySQ6DUtsfSzg0bBKRfZfJjM2RQUN5DJJxTEK1uni5uQEhLtXWrGb+fRdMUN
-	 AzPEucDz8In9uCs68H0IsmgWiblAvZebOxKz4sHp3q9ys5tSAHfX70zB3q4pS+9oxQSlY
-	 I4m7WT2WSnl3/p5I3JQLErZt0rqyac5cnGRYRcTn8hotHRbXzNPqA/GFyzJchogkcfiTl
-	 /RfoPZ89hUarnvu2lM4cIJtODrIDqW+uCLx/c3vhuhOmUHKeOItO4oQ026QGyPc56v7im
-	 67mzQyPk+XD+TU4dMBX7JwiHAMLFwZCuf/l1O699c/BPV5ru4kL8qM7ukj+0KViwlaw==
+	t=1796842483;
+	b=XEa6mnpFVT+stUzpxptM/6loc1KZfVfQ3yjcoOVMrTN6HLuBMj1dfdKILenPELDV0rt6
+	 HfMKqH2gXvDumMO+buJP1J9dxcEGiKooLoA7+egzCqgT2OvD4gPwyTTpeukNjG5Vp0La2
+	 0wFEHUQrnuYeFLYeQnrfKlgCfpwPMzz2LQABaZt1+VRZlG+TFmFXWA7J4/5L2TUCdja9i
+	 ygKTqFXbvzvShqwdDKFQXBq7o0bIw+QOH2CCrQH/HUnnAjsgd6Yx6sfmyMY/rNpetuOye
+	 gr4Bxu4457BMaGqXVkEsKU7qtBVolz1XOom1LbhiTx2S4JM4g8JSYg2T7al8XuXV8sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841975;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=F2Jv+M/OSgakL3xZ8iL9/8yODgYvgYOX0aeBWyDE/HY=;
-	b=WG7hCpozPd8opKG4xr6satw38tiSBUyGAAl61xZnotZOXWMlO5WC/VW3BjGsG4F597v/
-	 OYpi0f9+Wdy15WH9gLgEFauaKutwyHnWtkMitSHe0+2owSiZLTInPPtAmU0pHp27+GFnR
-	 SaOu380lReOg5lCYnGku4M8F8sC+BduXlyR+xeFKRwAuRCXNVfzLNxGGYmxNENqu7oHHZ
-	 oRHhSa13jc8+JlMKClBOz+irwkA1FW0NQ1alB8c1YAV6tBp6ACCM2G9FWcGQ8PpNbqP53
-	 B8o+IWKfyo3zbb5NhlAo4I/7pDshy6kutUTKvfA/Tuw+r+61nuHZ1OQD+Fohu5t14pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842483;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=SKZiGWdB8pwVVW+mMxr5BhI0WiKWNSDXM6rJcsZy6+c=;
+	b=Kvj/J/1ufy506QnUzZbaVG4lUpjSDixzB7PDYm4rfPSzWFY4ZnkLqYM3uJQ6ez862a2K
+	 V23/MvNCLJp1gXcY97MOH0LTwlfWbZQaCCqU3Wxs6mgulx5/k8ySDd6LEDjynZx/3uHZP
+	 sb1hcO/4EgnvHGP5TGAFfjUJkrVXmhXvc8B7bS8NkGbScGl9ceWDp7ncnrhOO3N+kUO7l
+	 dURPj7t2709eFUYtQLI2yg2FULM0/gWtDgRhHBiGg1cgR0wnhffMSMPUY3DeNGCHOSOEb
+	 clXkFoe7cPvHMF5ERlhdZEt6/gSXIS5quXU0l8jM0om9zOBDJJaQUzCY8KcXoSSzgjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Y+bcul9n;
-	arc=none smtp.remote-ip=209.85.221.226
-Received: from mail-vk1-f226.google.com (mail-vk1-f226.google.com [209.85.221.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a18wDV8e;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4840A606A32A
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 18:46:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4840A606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6335606A31D;
+	Wed,  9 Dec 2026 18:54:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Y+bcul9n
-Received: by mail-vk1-f226.google.com with SMTP id 71dfb90a1353d-5f046d57d99so427267e0c.0
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 10:46:15 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841974; x=1797446774;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=F2Jv+M/OSgakL3xZ8iL9/8yODgYvgYOX0aeBWyDE/HY=;
-        b=ewZZO1CDlSNJG19t4rA6z0Kqi8y3bMwpwjBS8UofR16nWXzsI8LqUJ19yR3D0Ui5n8
-         9J4eo07vPYkPxYCJCp1gKmJSEIyXTracIkLANVQ4XbvFvVgrXJSfpIanKE3jwVw0dMYy
-         7SLRsHuJwUgGOJz7oRz1dC3+TOdeWZHpc/RgPAS7aiBGFkhO9tp4Xp4wJjjG3aAFRd9x
-         t7opNSmLTRb44ATimo+QQuqce+ZlFz+TolOXl9Kihp/zIKceIdxgOORbraXsbNcxIVAt
-         KoN3SnGg3Hg2902e6JavWRdR5ykqNc9Vdu0taWBWdMd/r2AKa6RRtWIoz3UKRWPwiQFm
-         qffQ==
-X-Forwarded-Encrypted: i=1; AL+hErHO2rIaPYaUtPVevnZGF/Pg3L0E7lD7cTkB3wwBl4MqlcXj7+LrfOQKTBnLpEbFFiDYbifwwZ24DBi4@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0rQHUGgK/6wUsWRNxcN69ZdyFVRHaxh7JnuDGwVq2TFDgenyZ
-	RRPkoKdoyH0EbOg0HQGzP1+dcqxnyPij2xpfrPHXGba0EzkLMSOMFZ1NY8I76ptIXx+VPYbgm/7
-	eKuXOW9e/OSaTio9xmDNQwmnaCk0YvLe3lfmsKH+FbgPkUgMTkuibhC3d13iYc5NTVRXs8ClQmr
-	YKUGQbtkTKH/+1Xriw8cQAM5kK5eJ2bow6sLwUgVy2ApiZCqTQClmWXZkhF1ZIrApVG0P61i6pl
-	y1V2vqMn4xIMN461Znr9w==
-X-Gm-Gg: AZFdTZcqxLyp4CujR1j+rEAKbcRxKyvCNrOj95omMgFK8j/GuhNpwYKuuj2mlULLY+i
-	0qOP+gxApa6STsYMZqHDtkh5i94139TkeNUs0bMORV9agGGE+I2lwij+FC0NQjaWaVtCwNKGmsk
-	jd53LRp64NFygzj9gtS79+O1zpSdsAk+4Rimlbv5SQMZChWE3rc83B+0y0dbyJRJ4Xk7RGzeSOm
-	x/T+tJtXLYEzlDTX827Urbm6+nhcfr6bS7cbLtgMqpqNFCYdUS/xAyt9i67LJMm0eZRVBo1+ZO+
-	wyqz3wRYYxWvUM2QMOPQvgfTuNYpNLQ7rC28Z6+Q4C63OPMc4GC3orRmHSyRhstp2tcJHX3LjZ4
-	U6iaOUalIbX8qDMyDfmiR+JHAEh5MB3eqx5gh+zrSGOzqyxQ6GHgfZpI53NNcNMefPDYKBmAqYr
-	28hGCjIrYNXVhpnXWeiERoy4p7vKURDFxqerEQZgMq
-X-Received: by 2002:a05:6122:e44b:b0:5ea:c330:77c9 with SMTP id 71dfb90a1353d-5f053129ff2mr1701653e0c.1.1796841974050;
-        Wed, 09 Dec 2026 10:46:14 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id a1e0cc1a2514c-9a110308ecfsm135068241.6.2026.12.09.10.46.13
-        for <devicetree@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 09 Dec 2026 10:46:14 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-53661e036a2so22440721cf.1
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 10:46:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796841973; x=1797446773; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=F2Jv+M/OSgakL3xZ8iL9/8yODgYvgYOX0aeBWyDE/HY=;
-        b=Y+bcul9nQbu9YZV1W9PQZMV4oL5xklgKCe2v0NlBDGk3uKTcc9WR9hMYAcqcRr/MA2
-         fU94DDv0qpPGceMDHua1NRiLcWAdphQd3728R2MlZ0embc3tD3aj5vSGsmyVRedE7zsB
-         ONsAb8G5tuWJqpb3s405V7kE0Rto+9u6fggWg=
-X-Forwarded-Encrypted: i=1; AL+hErGFdGR/dMFAGvRH9NNzXcl4YjYYI2nhpA3EtQncqLFFsV7mgcT8EoAJcBg3CQiaqJydUogClYxXxk8q@vger.kernel.org
-X-Received: by 2002:a05:622a:4894:b0:55c:fa5a:b233 with SMTP id d75a77b69052e-55e7da31afbmr53459431cf.43.1796841972662;
-        Wed, 09 Dec 2026 10:46:12 -0800 (PST)
-X-Received: by 2002:a05:622a:4894:b0:55c:fa5a:b233 with SMTP id d75a77b69052e-55e7da31afbmr53458961cf.43.1796841972137;
-        Wed, 09 Dec 2026 10:46:12 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c314330asm24143246d6.18.2026.12.09.10.46.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 10:46:11 -0800 (PST)
-Message-ID: <816aa34c-68f3-4263-89f6-abc97cdef6cf@broadcom.com>
-Date: Wed, 9 Dec 2026 10:46:08 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a18wDV8e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC2B1F0092B;
+	Wed,  9 Dec 2026 18:54:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796842483;
+	bh=SKZiGWdB8pwVVW+mMxr5BhI0WiKWNSDXM6rJcsZy6+c=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=a18wDV8eMqQ3QmFUayWoSKjpowsxAAe6NV7pQb6Q8TpedjXCK6fD5NkSY1F5DjXM9
+	 +ReiYXqZoub+iNWRqLBaTwAtVHI5fCa4xca6YHWScM1kPUwNwxquKd90Qy8aTbJZQ0
+	 F+7QPek3DFim6GAoLI3RyU7ebEfRXBbc7+HtiFfBzTCWBtyZutf3hbqvoIXMBW68ZF
+	 aTOho7CXm2d7/ubkscMsfdfCkdc/YrEo6nPu9drzDuD4o23m6C0Af98gxYj0RpTDwM
+	 KZVCVdy3WluU9RAHAxkurcotNEd5AOeuWjp3CCS4IFMKwXId8U1geblvPNx6nLr4P7
+	 uMoa1uzovgiaQ==
+Subject:
+ Re: [PATCH net-next 1/5] dt-bindings: reset: add HPE GXP reset controller
+From: netdev-bot+sashiko@kernel.org
+To: michal.gorlas@9elements.com
+Cc: verdun@hpe.com, nick.hawkins@hpe.com, p.zabel@pengutronix.de,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, marcello.bauer@9elements.com,
+ linux@armlinux.org.uk, tan.siewert@9elements.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ georg.hackel@9elements.com
+Date: Wed, 09 Dec 2026 18:54:42 +0000
+Message-ID: <179684248206.3148.17154029595477835803@kernel.org>
+In-Reply-To: <20261205-umac-v1-1-0796aa6e51c7@9elements.com>
+References: <20261205-umac-v1-1-0796aa6e51c7@9elements.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,123 +67,85 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 4/4] net: dsa: b53: Setup BCM53134 IMP SerDes for
- 2.5G
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: netdev@vger.kernel.org, Jonas Gorski <jonas.gorski@gmail.com>,
- Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
- =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
- bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261207221352.64396-1-wafgo01@gmail.com>
- <20261207221352.64396-5-wafgo01@gmail.com>
- <b92038c4-b688-4734-b26d-ddf20c0ef9f2@broadcom.com>
- <20261209081420.26328-1-wafgo01@gmail.com>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261209081420.26328-1-wafgo01@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On 12/9/26 00:14, Wadim Mueller wrote:
-> On 12/7/26 14:36, Florian Fainelli wrote:
->> I think you can use a few more checks here:
->>
->> SGMII_STATUS (page 0xe6, offset 0x40) has PLL_LOCK, SPD_2P5G and
->> LNK_STAT, but the patch never checks them.
-> 
-> Good idea. In v2 I will poll PLL_LOCK after the PLL sequencer start and
-> print a warning if it does not lock, or if SPD_2P5G or LNK_STAT is not
-> set. I don't have the 53134 datasheet, can you tell me the bit positions
-> of these three bits?
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Yes certainly:
+Low priority / nit picks for your consideration:
 
-PLL_LOCK is bit 11
-SYM_ALGN is bit 10
-SPD_2P5G is bit 9
-SPD_1G is bit 8
-SPD_100M is bit 7
-SPD_10M is bit 6
-SGMII_MODE is bit 5
-RX_ALGN is bit 4
-RX_SIG_DET is bit 3
-TXP (TX pause is bit 2
-RXP (RX pause) is bit 1
-LNK_STAT is bit 0
+- [Low] Possible wrong hardware description:
+  Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml describes…
 
-> 
->> 0x14 would be port 4's MII registers
-> 
-> Yes. The 53134 has internal PHYs only on ports 0-3, and the vendor driver
-> (sf2_platform.h, "sequence provided by 53134 AE") programs the IMP
-> SerDes through this page. The writes do reach the SerDes: without them
-> there is no traffic after a switch reset. In v2 I will use
-> B53_PORT_MII_PAGE(4) with a short comment, and the existing defines from
-> b53_serdes.h (B53_SERDES_BLKADDR, B53_SERDES_MII_REG(),
-> SERDES_DIGITAL_BLK, FIBER_MODE_1000X ...) instead of magic values, as
-> Sashiko suggested.
+--
 
-Do you think you could do something like this:
+dt-bindings: reset: add HPE GXP reset controller
 
-1. Add a serdes_map_lane for BCM53134, mapping to port 4
-2. Reuse b53_serdes_init(), the PCS ops and link_set.
-3. Add only the chip-specific PLL and 2.5G init as a helper in 
-b53_serdes.c, with a PLL_LOCK check.
+This adds a binding for the HPE GXP SoC reset controller. The controller
+is a single register with one reset line per bit, and a line stays
+asserted while its bit is set.
 
-> 
->> The datasheet calls this DETECT2P5_CTRL, a 32-bit register, bits 7:0
->> DETECT2P5_CTRL_VALUE. There is no "SGMII IMP enable" bit. The patch does
->> an 8-bit write of 1, so the macro names are misleading.
-> 
-> OK, I will name it DETECT2P5_CTRL and do a 32-bit read-modify-write of
-> bits 7:0. The vendor driver writes 1 there without a comment. Do you
-> know what the value 1 means?
+> diff --git a/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+> new file mode 100644
+> index 0000000000000..715e26f8fe41a
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
 
-We have the following:
+[ ... ]
 
-DETECT2P5_CTRL_VALUE are bits 0:7
-DETECT2P5_PD (power down) is bit 8
+> +properties:
+> +  compatible:
+> +    const: hpe,gxp-reset
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  '#reset-cells':
+> +    const: 1
+> +    description: Bit number of the reset line.
 
-I don't know why it is a bitmask TBH
+[ ... ]
+
+> +examples:
+> +  - |
+> +    reset-controller@c00000c0 {
+> +        compatible = "hpe,gxp-reset";
+> +        reg = <0xc00000c0 0x4>;
+> +        #reset-cells = <1>;
+> +    };
+
+[Severity: Low]
+Is this register really a standalone MMIO block, or is it part of the GXP
+system register bank?
+
+GXP already describes its shared SoC control registers as a syscon.
+hpe,gxp-sysreg is listed in mfd/syscon.yaml. snps,dwcmshc-sdhci.yaml uses
+a hpe,gxp-sysreg = <&syscon offset> phandle to reach the MSHCCS register
+inside that block. hpe,gxp-i2c.yaml also points at a shared system
+controller syscon.
+
+The example address 0xc00000c0 is in the low AHB control area of
+hpe-gxp.dtsi, between timer@80 and the UARTs at 0xe0/0xe8/0xf0. System
+registers would be expected in that area.
+
+If 0xc00000c0 is inside the sysreg window, this binding would put a
+single-register node layout into DT ABI that doesn't match the hardware.
+Two nodes would then describe the same physical register.
+
+The later patch "reset: simple: add HPE GXP support" in this series binds
+reset-simple to this compatible. reset_simple_probe() claims the region
+with devm_platform_get_and_ioremap_resource() and does read-modify-write
+under its own spinlock in reset_simple_update(). Any syscon regmap users
+of the same register would use a separate mapping with separate locking.
+
+When a single reset register sits inside a system controller, the usual
+approach is to make the syscon, or a child node without its own MMIO
+claim, the #reset-cells provider.
+
+The tree doesn't show where the sysreg block starts or how large it is,
+so this overlap can't be confirmed or ruled out from here. Can you check
+the GXP register map and confirm that 0xc00000c0 is not part of the
+system register block?
+
 -- 
-Florian
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-umac-v1-0-0796aa6e51c7%409elements.com
