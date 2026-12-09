@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796780331;
-	b=aV6jAhqPGdWtXTMmO6Y7eRKKAruwLOsqURzPcqt9ubickASTmqfBT+Mw4VOURR8z0vSh
-	 kVCBsDe80eXaytTNaHKsCTuQrcgZveZed3ETBXDFK2LiIvL6X524v/MHqi0W2xWvK5tps
-	 gvj2KVtoAh475FUqUM6GbegEkNImkI7Qor3rOnA+48Nx+EXvfDMgiLLa/ozvNYO0gLiGq
-	 cLA/Mrr9C/oZwIfDZ0QLY1R1CVH6HPEP5x1rlsLnWLbJ+GBQF6wkvUs8AAPf4i+o+/WuU
-	 fp7U9eGj+x6IAbZN9pKtsJg3i+U0RquNkuSsiS0V7eBgxzsQaPU3ZOkY6JVl/ECK9KQ==
+	t=1796780722;
+	b=Bp6a8AHhaI+jwXMJin1bPoJygSAFTYqm0om+FdP7jIRB0tLQrdf+9ANjFlQa1iSo9n5r
+	 lWl5xG/f1ROXNzZoJmE56ZG+MNUpoW7vHOWSYz+qXaeP3WYgd+H8Q/hthSmgkR56uqrQ6
+	 qtKsIzm6WWgK7CTrDlrEESixqtFzdGaEkK6JImFdVaFGsXHnIZoZkUwGLizeekyBWHJD8
+	 +SQQH5drc/Yn234rFlMkt58c4irploXO7Fbg8TCXfmq5Tdp9nUpTGsEzQo/BOBdwa4Jfx
+	 GTJwuA1FnJeS+Wc7AlT8AzIta3qtycaUYx+XndnuECEn5o0ngv+ecOqcrJ5zrsrUCSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796780331;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mFtrAGqQ/H9s+woJjuuASdpoxb9kwcdh12YbjTwlA50=;
-	b=Fwn5aml9B3jj5Y8Pw11/rLvGaQv85X5/FK8d6Hz/xw7XjwWlzbzBgMPUghXp9fBYSITo
-	 Vp+H7lcikEe67gqBnVSGZvhuy6GJriS5k1BzSIu2VnFo6zjZ9D6LRsisWVWJ976kzY81Y
-	 Wu4A6gDAISVHvBCoxCY82TdZxDMuB2KjW3O36aW1SSDiSHkElAaQIexQ+n76WaGQoImvF
-	 3967KDZDVp7E81zNZGy5d7H2EizjmQfL2csHnSCbnQahXjJ6v1Z1Nt3KBoQmKowMte4Bk
-	 Y2yd23a12q2ni6qRO2r0jJW2lEFKjrWc09vIDnzwp2dSa4WGY5fuv7KgE0jK9Nnd/5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796780722;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=TxGtC/SNkSoP96amTkNyDjEz1vPpWp+9izrUcn9hQ7I=;
+	b=MtRlZgXcKHaxd07Sm/6l86cCpwIRWPgnksEhyhP13jlGheT/4Sg+vtxIfpmFAueDtuGr
+	 JnQ2EOAsgoaEw2ACFAwiaoydIN81oUhVu0/j35YN9ehFzc6ZjANEkNsj1OBvCXeW+fwpu
+	 6mFPYQCmyHcsU/K4a1dQJtGRIFb2Bc7aZNLHjWdrBTkn/JQx1wUmwWo3NcR8mdoE5640x
+	 6l1yKAlMTZzc7sL6q9XGxSWa2uYPRxSsh8Y9G/+h140Bcefyi49QH+Ut4cSpppwKLL4JR
+	 IB80n5ctlCZPStVvulm0vx0pqV2Sa6FitHF5/HrjjAZoUiZqdgIl96AQBPov7wCloaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDbLrdzE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="mxYEbp/M";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=O8y4Ry5q;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A668606A31D;
-	Wed,  9 Dec 2026 01:38:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61D58606A31D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 01:45:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61D58606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDbLrdzE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AFE91F0092B;
-	Wed,  9 Dec 2026 01:38:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796780330;
-	bh=mFtrAGqQ/H9s+woJjuuASdpoxb9kwcdh12YbjTwlA50=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BDbLrdzEL9wQ6fapxQ7iUK2pO323TJnmSmTVjl7Ajk3bdFid1NeYkrtWMPvhgEtla
-	 7s+qPYmR6eomArp6ClzsEPDOR7MpLDF05gpnnCfjuYuGZ/n5QfL7eMk3+GOwagxRSR
-	 hoEP1YRgMkQF/V8zPSmB3Oh6jfk9xtAHd90t2wRT+9SxNaTz+5BG+tPVP2nbpUwHW4
-	 ymFqOSx2mU+aLBOZwQeNoEpPuuV9OnLIfgLaS/+vaygVoMRsTEeAsJKAz9cYYT/O+o
-	 d/iCu5q/6AxXPSOO6CUW+jl0y4wlg8r4le30e9mgSPcLnPS41eO+nn/+UqJu/xKcpq
-	 Ph3/4fl8SgV7Q==
-Message-ID: <sashiko-outbox-257811@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/10] power: supply: Add Qualcomm Gen3 fuel gauge
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "David Heidelberg" <david@ixit.cz>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261209-qcom-ported-fuel-gauge-v1-3-44e9c345ec53@ixit.cz>
-References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
- <20261209-qcom-ported-fuel-gauge-v1-3-44e9c345ec53@ixit.cz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mxYEbp/M;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=O8y4Ry5q
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8Kk4WK495409
+	for <devicetree@vger.kernel.org>; Wed, 9 Dec 2026 01:45:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=TxGtC/SNkSoP96amTkNyDj
+	Ez1vPpWp+9izrUcn9hQ7I=; b=mxYEbp/MDe2KuNYbL12rYnLvWzndIZzCFyp5ik
+	jnMnWgA67yg8OIH/EyAvnMuRvwJGhfwihzt8TOa+sSU4n3RdbNcC1/w3LvHp+Cvt
+	xqFyhHiNrv2a35mu2ZQ0BTowaiv1P7Fz2y0+NipcuuSdJ//nx1XVCsiXCC4SG86I
+	NqZIXyMU5k9f/pRgmJt+KhVVxqbNE57vPCAJ8Gb5DNFkn48BtCdi8S1YhBoI3kNs
+	+cPLFM2U4GZLRFWYGfTuMpbo1EvP4pwlfDU2FzyEWg8hcCahcC89xxPnsq0H3WB+
+	noBU+yLXR51wbkwIn0BOEieApWzsaV8KxoutedNywKiPnuuw==
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jej2j2wsw-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 01:45:21 +0000 (GMT)
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdd77f53db5so187885a12.2
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 17:45:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796780721; x=1797385521; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=TxGtC/SNkSoP96amTkNyDjEz1vPpWp+9izrUcn9hQ7I=;
+        b=O8y4Ry5qQK37SbuG69kA/Jt5qyVuV1d4STJmD0R8npXoxwlqeEc6nzv3kMedqfAAN8
+         OKP49iUtp91b3Ut38vUTHkFq9oJRscpAYHDgHhkrAOrW8NjkoI8Dy/8O/CJUGe+qChgH
+         bdWgDo10Rr+8mdtUKujU0RXrBLpRgGW8ssxEcNUYaqLt4w88vLINf/9JH6G5LQ69k2XQ
+         42BpR5+4JssjaoF1OUmgoOEcE1ELkTUAchFhgLqWbap7lqEVQswM1ZmgwukVIZUg4rMb
+         s+mYKnJFiCwg8T4/VHDDghWWSdFp2/ouSs5BBzpSuUodwRgZiRtsFZFN8AI96GoD9rAs
+         fm9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796780721; x=1797385521;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TxGtC/SNkSoP96amTkNyDjEz1vPpWp+9izrUcn9hQ7I=;
+        b=qGidp7HsPOnZuRumrGe8EYytAd545pYDjKamdASInkBFMbw9pxdKJxUSjx0HCprI5R
+         X0ak3jTGSWUDICOLnzH26YG1pHDUla3In1Sz5zmLjrt4jG2+MfgoCWG6p+2kWQ9q2PvM
+         /EnWAbCTWr7lW0wCeKRPbF7z/nmKxnMmLQohlzXrTYMUJa85WTi9NXkah4qgginmJvxp
+         tzAN/F7J+ArCfQsaFZ3VohccCZ1ZxCMoMFQLU4W5ioszF3Ig4De2hsWX4IIfLnMsq8kK
+         JMP0ACdq1b5f6gWs2/6xUt9a32/p0M1Ux+p93qJX4jgoAQYC4rNLiYwE7N/ABw7vz5vS
+         kcrQ==
+X-Forwarded-Encrypted: i=1; AL+hErE7qXboYdzaizErK4MR4jQUYN60hrPUQBvzDihMnisRwUUjM89Ozo8KWuRZwmmH8uejc6lu0Kr9u8uT@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJcRkRBJQxPO5OHLL0Aw0nS7lfOWNOQ4XOGVJ1YbxW1N4nIWXO
+	spph5E9C7xucB/vmCp4cM/yw1cKiN009W/2igGliPnOgmebz+0KWH/epCT5LTh4SRduA5rEQEyc
+	NH1Cmz/vUaARTMs5hXYmVcR7Z6V76EPLP19NacPlGsj5e3zmjgi2OYQXBOPMiFclx
+X-Gm-Gg: AZFdTZeVYtL+/aN+2lqts3phuvptvcQ7oKhzt77VUz8RNV2Y+SVB5vUCM8pa2r2tShr
+	oHfJp6TuQeJt0c6c5v268VRuQT2jpPHHKA8vL8ESOyEn2bfaU3SVEi5+bNNVi8WuwePc1X4jsz7
+	CSrTRJMEM5rsYzL0cYQsAjfvqOtQjdPLxs68bsP7qauv6D5WYmWtPxGA41gYozM45QQ33UIoVpl
+	SbrWJKS0QoLBeOe9SENrAqQ+UI9eQ1Vu7jQ0Xf0WSXZ4AeyYDqgjOCJ3y2eUs0hpNeZtxE1vMT+
+	3yD/H1SsiNj+nzedWCQ1pF4swxRkS+TKf0ev0D1IV+RPiNpWaB+T1Zk0Crl9MjXeTzyi7AELN9Y
+	BaWu+5MIcbjtKQMv1WO1pbkMxWXC/ma7P3qny6gKp/2dU9UAel+brZExJDuhcrxQX5fBdJ2LL/N
+	vmHof1ok1+QdtN4hyVDo+oDXLHu7Yhyv3roQ8=
+X-Received: by 2002:a17:903:1b04:b0:2e8:7686:4d46 with SMTP id d9443c01a7336-2f42c53535emr12748775ad.34.1796780720746;
+        Tue, 08 Dec 2026 17:45:20 -0800 (PST)
+X-Received: by 2002:a17:903:1b04:b0:2e8:7686:4d46 with SMTP id d9443c01a7336-2f42c53535emr12748645ad.34.1796780720246;
+        Tue, 08 Dec 2026 17:45:20 -0800 (PST)
+Received: from jiegan-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b5c31sm4794575ad.16.2026.12.08.17.45.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 17:45:19 -0800 (PST)
+From: Jie Gan <jie.gan@oss.qualcomm.com>
+Subject: [PATCH v3 0/2] Add coresight nodes for the QCOM Eliza SoC
+Date: Wed, 09 Dec 2026 09:44:46 +0800
+Message-Id: <20261209-add-coresight-nodes-for-eliza-v3-0-27c6c426b49f@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,449 +115,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 01:38:50 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJCyGGsC/5WPwWrDMAyGXyX4PBXbdeIkp73H2EGxlcbQxq3th
+ m4l7z47GewyGLsIfgl9n/RkkYKjyPrqyQItLjo/53B8qZiZcD4ROJszk1w2vOMS0FowPlB0pyn
+ B7C1FGH0AOrtPBKVQcquPHHXLMuMaaHSPjf/2vudAt3vWpL35Y+mr4hBCtJBXIAU0NHsD1+AHg
+ mFsuawNWmmwX0RhDxgpn3K5uNRXMz0S7ADJWVFNLiYfPrbP8kJxfc/VH08sAjiQaHRnSLe10q8
+ +xsPtjudiO+SyCRb5L6jMUNV2shlr7DTZX6Drun4BueRk0ZEBAAA=
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+        James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
+        Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>,
+        Mao Jinlong <jinlong.mao@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        Jie Gan <jie.gan@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+X-Mailer: b4 0.14.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796780714; l=1706;
+ i=jie.gan@oss.qualcomm.com; s=20250909; h=from:subject:message-id;
+ bh=KjGZl3e+vHdnopiM1gmwYbi5x0vrdeiNFJU6hXgzFbo=;
+ b=Ps/E1Tb2gAV4QcPywJUZh5MIWGZRWPWhM0rJwih0jMQPu5sTTZfRIxRWcIsowzDZWDrhFoKf8
+ kOzSGcjOdICAkv3hRDnA2oSptaD3DiGtZj70/0e8fy2ke7K9ed9HNQM
+X-Developer-Key: i=jie.gan@oss.qualcomm.com; a=ed25519;
+ pk=3LxxUZRPCNkvPDlWOvXfJNqNO4SfGdy3eghMb8puHuk=
+X-Proofpoint-ORIG-GUID: yEGls2Dj6jtgmpQ7ENGHyMZe4U1XygJ2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAwNiBTYWx0ZWRfX41SohfEzC/A0
+ pKJQHv+uqzfKf1dxRL6UWSchcyw0DRP7rgjRIF43bdrpeQtNGydoWu6gaxXjdbVHTRpMKfC8T42
+ MvaYY8m6B9XNAp5JXFugKa3bbRHl2DZS3Di/DodC2OuSxW9joDnlZ6xUWioVWL6fGnEQraWtgEo
+ 0BAq3f0KAR+LGgO3YJRmxZ2rfLdc330AULPmSmKRAb8mUz1Yf7EdHlZpBStOEBBwuCfCA7DyQnH
+ 02iJCLETWXeFNwwzG6vGyBBObW/l0FDfwd5m89LyrYFm0/pcUTCX6cv6Huu2DBpN3JFHDXtdyjA
+ Z0/0EXX11wCKAzANLdPyYILN6IsLxk5Bnize7EwFKaD0m19gG8hCfSN42DPBu0c/zDbm6RxZ+12
+ DbZLKO7Iskp8qRqrxD7rloIGB9t/EkA2wFI+Hjq+UqJdpgquAqnpJJpUfWMlmTCaNfu3OagzvMz
+ eTTmjn8d1LqIJKO7ZwQ==
+X-Authority-Analysis: v=2.4 cv=XI+l2ghE c=1 sm=1 tr=0 ts=6b18b2b1 cx=c_pps
+ a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=Pitd1UQUPAqnyXy6cy8A:9 a=QEXdDO2ut3YA:10
+ a=3WC7DwWrALyhR5TkjVHa:22
+X-Proofpoint-GUID: yEGls2Dj6jtgmpQ7ENGHyMZe4U1XygJ2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAwNiBTYWx0ZWRfX466RFtLO/bhs
+ NHwdDJvj5cXp4QeP5vrejEtUblTHnlT4ua2MAupT3hOyLIQssC7vtoMQCAnkJ4EJCRp3zRpF2z3
+ N3z/JEasC0vK5PZ9vlg1rAoDXmtF+cA=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 phishscore=0 lowpriorityscore=0 suspectscore=0
+ impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090006
 
-Thank you for your contribution! Sashiko AI review found 13 potential
-issues to consider:
-- [Medium] power: supply: qcom_fg_get_batt_id() gets raw ADC counts
-  instead of ohms
-- [Medium] power: supply: lazy IRQ disable defeats FG_SRAM_ATOMIC on
-  soc-update IRQ
-- [Medium] power: supply: qcom_fg_batt_missing_irq() races and leaves
-  stale state
-- [Medium] power: supply: qcom_fg_get_batt_id() clobbers BMD config and
-  lacks guard
-- [Medium] power: supply: qcom_fg_clear_dma_errors() never clears
-  DMA_CLEAR_LOG bit
-- [Medium] power: supply: qcom_fg_ima_clear_seq() leaves STATIC_CLK_EN
-  permanently set
-- [Medium] power: supply: qcom_fg_ima_clear_seq() leaks IMA clear bits
-  on error
-- [Medium] power: supply: qcom_fg_cap_learning_done() truncates
-  CC_SOC_SW delta
-- [Medium] power: supply: qcom_fg_ima_write_words() skips IACS_RDY
-  before checks
-- [Medium] power: supply: qcom_fg_charge_full_update() checks msoc_raw
-  instead of bsoc
-- [Low] power: supply: unlocked state reads and TOCTOU in
-  qcom_fg_get_status()
-- [Low] power: supply: qcom_fg_cap_learning_update() skips CC_SOC_SW
-  priming
-- [Low] power: supply: qcom_fg_gen3: qcom_fg_ima_rw() retries non-EAGAIN
-  errors
---
+Add DT nodes to enable
+ETE/TPDM/TPDA/CTI/Funnel/STM/Replicator/ETF/ETR/dummy_source/dummy_sink/CTCU
+devices on QCOM Eliza Soc.
 
-commit e0a06ae36be8345cf3551a673427a20332fe4531
-Author: David Heidelberg <david@ixit.cz>
+dt-binding dependency for fixing the probe issue of the TraceNoC device.
+https://lore.kernel.org/all/20261118-fix-tracenoc-probe-v1-0-0298dc5f05ac@oss.qualcomm.com/
 
-power: supply: Add Qualcomm Gen3 fuel gauge driver
+Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
+---
+Changes in v3:
+- Collect tags from Rob and Abel.
+- Correct the placement order of the tpdm-modem-1 device.
+- Link to v2: https://lore.kernel.org/r/20261124-add-coresight-nodes-for-eliza-v2-0-48926f5a97ed@oss.qualcomm.com
 
-This commit adds the qcom_fg_gen3 driver for Qualcomm 3rd generation SPMI
-PMIC fuel gauges (PMI8998 and PM660), implementing MEMIF DMA and IMA SRAM
-access, battery property reporting, capacity learning, hold-soc-while-full
-handling, and debugfs diagnostics.
+Changes in v2:
+- add qcom,cmb-element-bits property for modem static tpdm devices
+- drop port2 of the wpss_replicator device as the dt-binding only allows
+  port0 and port1.
+- Link to v1: https://lore.kernel.org/r/20261124-add-coresight-nodes-for-eliza-v1-0-e1679ce78547@oss.qualcomm.com
 
-> diff --git a/drivers/power/supply/qcom_fg_gen3.c b/drivers/power/supply/q=
-com_fg_gen3.c
-> new file mode 100644
-> index 0000000000000..3f56cdf6ff69c
-> --- /dev/null
-> +++ b/drivers/power/supply/qcom_fg_gen3.c
+---
+Jie Gan (2):
+      dt-bindings: arm: qcom,coresight-ctcu: Add Eliza
+      arm64: dts: qcom: eliza: Add CoreSight debug nodes
 
-[ ... ]
+ .../bindings/arm/qcom,coresight-ctcu.yaml          |    1 +
+ arch/arm64/boot/dts/qcom/eliza.dtsi                | 2137 ++++++++++++++++++++
+ 2 files changed, 2138 insertions(+)
+---
+base-commit: 2c0da72bad5631bda9c70dcfbe3497a0ebd9f936
+change-id: 20260902-add-coresight-nodes-for-eliza-44a20d730a78
+prerequisite-change-id: 20261118-fix-tracenoc-probe-bf8025cad2ca:v1
+prerequisite-patch-id: 1a8b6c3c6cbeffe85cf7e9ba18047b9e7f93a059
+prerequisite-patch-id: 3e735b506605c095cd5145cbbf6d05e52865b923
+prerequisite-patch-id: 54676cd3a27d629eae2579b3f806765d2d2f4596
+prerequisite-patch-id: 90f74c034275c8673d6c5b44692297a4899e4bfb
 
-> +static int qcom_fg_clear_dma_errors(struct qcom_fg_gen3 *fg)
-> +{
-> +	u8 dma_sts;
-> +	bool err;
-> +	int ret;
-> +
-> +	ret =3D qcom_fg_read(fg, fg->mem_if_base, MEM_IF_DMA_STS, &dma_sts, 1);
-> +	if (ret)
-> +		return ret;
-> +
-> +	err =3D dma_sts & (MEM_IF_DMA_WRITE_ERR_BIT | MEM_IF_DMA_READ_ERR_BIT);
-> +	return qcom_fg_masked_write(fg, fg->mem_if_base, MEM_IF_DMA_CTL,
-> +				    MEM_IF_DMA_CLEAR_LOG_BIT,
-> +				    err ? MEM_IF_DMA_CLEAR_LOG_BIT : 0);
-> +}
+Best regards,
+-- 
+Jie Gan <jie.gan@oss.qualcomm.com>
 
-[Severity: Medium]
-Should MEM_IF_DMA_CLEAR_LOG_BIT be cleared back to 0 after asserting it?
-
-When a DMA read or write error is latched in MEM_IF_DMA_STS, this sets
-MEM_IF_DMA_CLEAR_LOG_BIT to 1 and returns, and qcom_fg_dma_init() only
-updates MEM_IF_ADDR_KIND_BIT afterward.  Because MEM_IF_DMA_CLEAR_LOG_BIT
-is a latched control bit, the DMA error log stays held in clear until an
-unrelated call runs with dma_sts =3D=3D 0.
-
-[ ... ]
-
-> +static int qcom_fg_ima_clear_seq(struct qcom_fg_gen3 *fg)
-> +{
-> +	u8 val, hw_sts =3D 0, exp_sts =3D 0;
-> +	int ret, tries =3D FG_IMA_IACS_RETRIES;
-> +
-> +	ret =3D qcom_fg_masked_write(fg, fg->mem_if_base, MEM_IF_IMA_CFG,
-> +				   MEM_IF_IACS_CLR_BIT | MEM_IF_STATIC_CLK_EN_BIT,
-> +				   MEM_IF_IACS_CLR_BIT | MEM_IF_STATIC_CLK_EN_BIT);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D qcom_fg_ima_config_mode(fg, false, false);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D qcom_fg_masked_write(fg, fg->mem_if_base, MEM_IF_MEM_INTF_CFG,
-> +				   MEM_IF_MEM_ACCESS_REQ_BIT | MEM_IF_IACS_SLCT_BIT,
-> +				   MEM_IF_MEM_ACCESS_REQ_BIT | MEM_IF_IACS_SLCT_BIT);
-> +	if (ret)
-> +		return ret;
-> +
-> +	usleep_range(35, 45);
-> +
-> +	while (tries--) {
-> +		val =3D 0;
-> +		ret =3D qcom_fg_write(fg, fg->mem_if_base, MEM_IF_ADDR_MSB, &val, 1);
-> +		if (ret)
-> +			return ret;
-
-[Severity: Medium]
-Can an early SPMI error here leave MEM_IF_IACS_CLR_BIT and
-MEM_IF_MEM_ACCESS_REQ_BIT stuck asserted?
-
-Every error return after setting MEM_IF_IMA_CFG and MEM_IF_MEM_INTF_CFG
-bypasses the teardown at the end of qcom_fg_ima_clear_seq().  No other
-function clears MEM_IF_IACS_CLR_BIT, and callers like qcom_fg_ima_init()
-and qcom_fg_mem_xcp_irq() have no release path for MEM_IF_MEM_INTF_CFG, so
-a transient bus error wedges subsequent IMA transfers with -EBUSY.
-Jumping to a shared cleanup path on error would avoid this.
-
-[ ... ]
-
-> +	ret =3D qcom_fg_masked_write(fg, fg->mem_if_base, MEM_IF_IMA_CFG,
-> +				   MEM_IF_IACS_CLR_BIT, 0);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Should MEM_IF_STATIC_CLK_EN_BIT also be cleared here?
-
-qcom_fg_ima_clear_seq() asserts MEM_IF_STATIC_CLK_EN_BIT alongside
-MEM_IF_IACS_CLR_BIT, and nothing else in the driver ever clears it.
-Leaving it set after any IMA exception recovery defeats clock gating on
-the MEM_IF block and increases PMIC quiescent power draw indefinitely,
-including during suspend.
-
-[ ... ]
-
-> +		/*
-> +		 * Writing WR_DATA3 kicks the Gen3 IMA SRAM commit. Emit a dummy
-> +		 * write when byte 3 is masked off by byte_en.
-> +		 */
-> +		if (!(byte_en & BIT(3))) {
-> +			ret =3D qcom_fg_write(fg, fg->mem_if_base,
-> +					    MEM_IF_WR_DATA3, &dummy, 1);
-> +			if (ret)
-> +				return ret;
-> +		}
-> +
-> +		ret =3D qcom_fg_clear_ima_errors(fg, false);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ptr +=3D chunk;
-> +		rem -=3D chunk;
-> +		offset =3D 0;
-> +
-> +		if (fg->use_ima_single_mode && rem > 0) {
-> +			word++;
-> +			ret =3D qcom_fg_ima_set_addr(fg, word);
-> +			if (ret)
-> +				return ret;
-> +		}
-> +
-> +		ret =3D qcom_fg_check_iacs_ready(fg);
-> +		if (ret)
-> +			return ret;
-
-[Severity: Medium]
-Should qcom_fg_check_iacs_ready() run before qcom_fg_clear_ima_errors()
-and qcom_fg_ima_set_addr()?
-
-Writing MEM_IF_WR_DATA3 initiates the asynchronous SRAM write commit, so
-inspecting IMA exception status before IACS_RDY can miss write-commit
-exceptions until a ~1.5 s IACS_RDY timeout.  On multi-word writes in
-single-word mode, calling qcom_fg_ima_set_addr() before IACS_RDY also
-overwrites MEM_IF_ADDR_LSB/MSB while the previous commit is still in
-flight.
-
-[ ... ]
-
-> +release:
-> +		rel_ret =3D qcom_fg_masked_write(fg, fg->mem_if_base,
-> +					       MEM_IF_MEM_INTF_CFG,
-> +					       MEM_IF_MEM_ACCESS_REQ_BIT |
-> +					       MEM_IF_IACS_SLCT_BIT, 0);
-> +		if (rel_ret)
-> +			return rel_ret;
-> +		if (!ret)
-> +			return 0;
-> +	}
-
-[Severity: Low]
-Should this retry loop return immediately when ret !=3D -EAGAIN?
-
-Right now any non-zero error where rel_ret =3D=3D 0 is retried
-FG_IMA_RETRY_COUNT (3) times while holding fg->sram_lock and
-pm_stay_awake().  That triples a ~1.5 s -EBUSY timeout from
-qcom_fg_check_iacs_ready() to ~4.5 s per SRAM transaction, stalling
-concurrent sysfs reads and multi-read paths such as
-qcom_fg_msoc_delta_irq().
-
-[ ... ]
-
-> +	if (atomic) {
-> +		reinit_completion(&fg->soc_update_comp);
-> +		enable_irq(fg->irqs[FG_IRQ_SOC_UPDATE]);
-> +		if (!wait_for_completion_timeout(&fg->soc_update_comp,
-> +						 msecs_to_jiffies(3000))) {
-> +			dev_warn(fg->dev, "Timed out waiting for SOC_UPDATE\n");
-> +			ret =3D -ETIMEDOUT;
-> +			goto out_irq;
-> +		}
-> +	}
-> +
-> +	if (fg->use_dma)
-> +		ret =3D qcom_fg_dma_rw(fg, word, offset, tmp_buf, len, true);
-> +	else
-> +		ret =3D qcom_fg_ima_rw(fg, word, offset, tmp_buf, len, true, atomic);
-> +
-> +out_irq:
-> +	if (atomic)
-> +		disable_irq(fg->irqs[FG_IRQ_SOC_UPDATE]);
-
-[Severity: Medium]
-Will lazy IRQ disable defeat FG_SRAM_ATOMIC synchronization on soc-update
-after the first atomic write on PM660?
-
-pmic_arb_irqchip in drivers/spmi/spmi-pmic-arb.c omits .irq_disable, and
-qcom_fg_request_irqs() does not set IRQ_DISABLE_UNLAZY on soc-update or
-bsoc-delta.  After disable_irq(), the next periodic SOC_UPDATE edge wakes
-the CPU and latches IRQS_PENDING in handle_edge_irq(), so the next
-enable_irq() immediately replays a stale interrupt and wakes
-wait_for_completion_timeout() before any new hardware cycle boundary.
-
-Setting IRQ_DISABLE_UNLAZY on both soc-update and bsoc-delta (and
-disabling soc-update right after wait_for_completion_timeout() succeeds)
-fixes both the broken synchronization and the spurious wakeup after each
-disable.
-
-[ ... ]
-
-> +	/* Disable BMD during BATT_ID ADC conversion to avoid false missing IRQ=
- */
-> +	ret =3D qcom_fg_masked_write(fg, fg->batt_info_base,
-> +				   BATT_INFO_BATT_MISS_CFG,
-> +				   BATT_INFO_BM_FROM_BATT_ID_BIT, 0);
-> +	if (ret)
-> +		goto unlock;
-> +
-> +	ret =3D iio_read_channel_processed(fg->batt_id_chan, ohms);
-
-[Severity: Medium]
-Does iio_read_channel_processed() return ohms on qcom-spmi-rradc channel
-0 (RR_ADC_BATT_ID)?
-
-In drivers/iio/adc/qcom-spmi-rradc.c, rradc_iio_chans[0] only sets
-BIT(IIO_CHAN_INFO_RAW) with no PROCESSED, SCALE, or OFFSET info, so
-iio_read_channel_processed() falls back to raw 10-bit ADC counts
-(0..1023) without accounting for the active pull-up current range.  Note
-that rradc_read_raw() also has a pre-existing bug under
-IIO_CHAN_INFO_PROCESSED where *val =3D chan->scale_fn(chip, adc_code, val)
-overwrites the ohm result stored by rradc_post_process_batt_id() with its
-0 return code, so both need fixing in qcom-spmi-rradc.c for processed
-reads to work.
-
-> +	msleep(FG_BMD_EN_DELAY_MS);
-> +
-> +	re_ret =3D qcom_fg_masked_write(fg, fg->batt_info_base,
-> +				      BATT_INFO_BATT_MISS_CFG,
-> +				      BATT_INFO_BM_FROM_BATT_ID_BIT,
-> +				      BATT_INFO_BM_FROM_BATT_ID_BIT);
-
-[Severity: Medium]
-Should qcom_fg_get_batt_id() save and restore
-BATT_INFO_BM_FROM_BATT_ID_BIT instead of setting it unconditionally to 1?
-
-On boards whose bootloader configures thermistor-only battery-missing
-detection (BATT_INFO_BM_FROM_BATT_ID_BIT =3D=3D 0), the first
-qcom_fg_status_change_work() run permanently enables BATT_ID-based BMD
-and can trigger false battery-missing interrupts.
-
-qcom_fg_get_batt_id() also does not check fg->battery_missing, so reading
-debugfs batt_id_ohms via qcom_fg_batt_id_show() while the battery is
-absent toggles BMD for 200 ms and can cache a bogus open-circuit reading.
-
-[ ... ]
-
-> +	cc_soc_delta_pct =3D div64_s64(((s64)cc_soc_sw - (s64)fg->cl.init_cc_so=
-c_sw) *
-> +				     FG_FULL_CAPACITY, FG_CC_SOC_30BIT);
-> +	if (cc_soc_delta_pct < FG_CL_MIN_DELTA_PCT) {
-> +		dev_dbg(fg->dev, "Capacity learning skipped: cc_soc_delta=3D%lld%%\n",
-> +			cc_soc_delta_pct);
-> +		return -ERANGE;
-> +	}
-> +
-> +	delta_cc_uah =3D div64_s64(fg->cl.learned_cc_uah * cc_soc_delta_pct,
-> +				 FG_FULL_CAPACITY);
-
-[Severity: Medium]
-Does computing delta_cc_uah from the integer-truncated cc_soc_delta_pct
-bias learned capacity downward?
-
-Truncating the 30-bit CC_SOC_SW delta to a whole percentage drops up to
-~1% (~40 mAh on a 4000 mAh pack) strictly downward on every deep charge
-cycle.  Because FG_CL_MAX_INC_DECIPCT caps upward recovery at +0.5% while
-downward steps allow -10%, healthy packs drift down in battery-backed
-SRAM over repeated cycles.  Scaling fg->cl.learned_cc_uah directly by
-((s64)cc_soc_sw - (s64)fg->cl.init_cc_soc_sw) over FG_CC_SOC_30BIT
-preserves full precision.
-
-[ ... ]
-
-> +		if (charge_done) {
-> +			qcom_fg_cap_learning_done(fg);
-> +			fg->cl.active =3D false;
-> +			fg->cl.init_cc_uah =3D 0;
-> +		}
-
-[Severity: Low]
-Should prime_cc be set when qcom_fg_cap_learning_done() returns -ERANGE?
-
-If an active learning cycle reaches charge_done with a coulomb-counter
-delta below 50%, qcom_fg_cap_learning_done() returns -ERANGE before
-priming CC_SOC_SW to FG_CC_SOC_30BIT.  Because fg->cl.last_chg_status was
-already updated to POWER_SUPPLY_STATUS_FULL, CC_SOC_SW and CHARGE_COUNTER
-stay unaligned with 100% until the next charger status transition.
-
-[ ... ]
-
-> +	} else if (fg->charge_full &&
-> +		   (msoc_raw <=3D recharge_soc_raw || !fg->charge_done)) {
-> +		if (fg->recharge_volt_mv > 0) {
-> +			ret =3D qcom_fg_set_recharge_voltage(fg, fg->recharge_volt_mv,
-> +							   FG_SRAM_DEFAULT);
-> +			if (ret)
-> +				goto out;
-> +		}
-> +
-> +		if (fg->charge_done)
-> +			goto out;
-> +
-> +		ret =3D qcom_fg_configure_full_soc(fg, (u32)bsoc >> 16,
-> +						 FG_SRAM_DEFAULT);
-
-[Severity: Medium]
-Should this check ((u32)bsoc >> 24) <=3D recharge_soc_raw instead of
-msoc_raw <=3D recharge_soc_raw?
-
-FG_IRQ_BSOC_DELTA is enabled exclusively while fg->charge_done is true
-and invokes qcom_fg_charge_full_update(), yet bsoc is never inspected
-while fg->charge_done is true.  Because qcom_fg_configure_full_soc()
-latches FULL_SOC below 0xFFFF on full-SOC release and nothing resets it,
-msoc_raw stays clamped at 255 on later cycles whenever BATT_SOC exceeds
-FULL_SOC, leaving the recharge voltage threshold stuck at
-FG_AUTO_RECHG_VOLT_LOW_MV (3700 mV) during self-discharge.
-
-[ ... ]
-
-> +	if (fg->chg_status !=3D POWER_SUPPLY_STATUS_UNKNOWN) {
-> +		*val =3D fg->chg_status;
-> +		return 0;
-> +	}
-
-[Severity: Low]
-Can a concurrent update to fg->chg_status between the check and the
-assignment bypass the current-based fallback?
-
-If qcom_fg_status_change_work() writes POWER_SUPPLY_STATUS_UNKNOWN
-between the two unlocked loads, qcom_fg_get_status() returns
-POWER_SUPPLY_STATUS_UNKNOWN instead of falling back to battery current.
-
-Similarly, plain unlocked reads of fg->charge_full, fg->battery_missing,
-fg->batt_id_ohms, and fg->cutoff_volt_mv race with mutex-protected
-writers; using READ_ONCE()/WRITE_ONCE() or holding the protecting mutex
-would avoid the TOCTOU and data races.
-
-[ ... ]
-
-> +	mutex_lock(&fg->charge_full_lock);
-> +	fg->charge_full =3D false;
-> +	fg->last_recharge_volt_mv =3D -EINVAL;
-> +	if (missing)
-> +		qcom_fg_set_bsoc_irq(fg, false);
-> +	mutex_unlock(&fg->charge_full_lock);
-> +
-> +	mutex_lock(&fg->batt_id_lock);
-> +	fg->batt_id_ohms =3D -EINVAL;
-> +	mutex_unlock(&fg->batt_id_lock);
-> +
-> +	mutex_lock(&fg->cl.lock);
-> +	fg->cl.active =3D false;
-> +	fg->cl.init_cc_uah =3D 0;
-> +	fg->cl.final_cc_uah =3D 0;
-> +	fg->cl.learned_cc_uah =3D 0;
-> +	fg->cl.last_chg_status =3D POWER_SUPPLY_STATUS_UNKNOWN;
-> +	fg->cl.last_input_present =3D false;
-> +	mutex_unlock(&fg->cl.lock);
-> +
-> +	mutex_lock(&fg->sram_lock);
-> +	fg->battery_missing =3D missing;
-> +	if (!missing) {
-> +		ret =3D qcom_fg_memif_init(fg);
-> +		if (ret)
-> +			dev_warn(fg->dev, "Failed to initialize MEMIF: %d\n", ret);
-> +	}
-> +	mutex_unlock(&fg->sram_lock);
-> +
-> +	if (!missing && !ret) {
-> +		ret =3D qcom_fg_hw_init(fg);
-> +		if (ret)
-> +			dev_warn(fg->dev, "Failed to initialize FG hardware: %d\n",
-> +				 ret);
-> +	}
-
-[Severity: Medium]
-Can qcom_fg_batt_missing_irq() race with qcom_fg_charge_full_update() and
-leave bsoc-delta enabled while the battery is missing?
-
-CPU0                              CPU1
-qcom_fg_batt_missing_irq()        qcom_fg_charge_full_update()
-  lock(&charge_full_lock)           if (fg->battery_missing) // false
-  fg->charge_full =3D false
-  qcom_fg_set_bsoc_irq(fg, false)
-  unlock(&charge_full_lock)
-                                    lock(&charge_full_lock)
-                                    qcom_fg_set_bsoc_irq(..., charge_done)
-                                      <-- re-enables IRQ from stale state
-  ...
-  lock(&sram_lock)
-  fg->battery_missing =3D true
-  unlock(&sram_lock)
-
-Because fg->battery_missing is set to true only after resetting the other
-locks' state, and fg->charge_done and fg->chg_status are never cleared,
-concurrent qcom_fg_charge_full_update() can re-enable bsoc-delta (and
-qcom_fg_status_change_work() can call qcom_fg_get_batt_id() on an absent
-battery).
-
-On battery re-insertion (!missing), clearing fg->battery_missing before
-qcom_fg_hw_init() exposes uninitialized SRAM thresholds and zeroed
-capacity-learning state to concurrent paths, and status_change_work is
-never scheduled to refresh chg_status, charge_done, and batt_id_ohms.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-qcom-porte=
-d-fuel-gauge-v1-0-44e9c345ec53@ixit.cz?part=3D3
