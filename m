@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825563;
-	b=febIqBueFk0Bnd66vJ43Hk8hsDRblUkorf0jxN8wJ0gYlNFW38HkPckoo/Ea3sbD5KAg
-	 5ZyffS1G8tVxv+WZQ5f4veoCwfjcAJccuy/fIy6f+QpBE/7wDIylFGwb9Hd2R6jxEj0x/
-	 2I4CcG0nxUeLAKtjhcf2qxbVT14jjEGH0ZiSahNGBkQo6ZGXzMsE49MQrwHUD6ePfYXrY
-	 cZPhkxXSwBykf7spN19rMixX72EkuYVvOaZAKt/GngVFDZckRG21nrQ9vCEA+lUlfAKnj
-	 jwpc5EGlwWZcN/5GVEYxAyEKJDJF6yYQsJAZ10FBt1iXA8jGhtSTGZAuBL3L/L3dRSA==
+	t=1796825587;
+	b=MojtHaWgvFLNOvduEKVNZZkxLPdcNp1QF3nSTkXOdWSTcRHyFpOspce8B7OAfT1CgP7q
+	 3tyoDxU/jnLsqDKa2eJNogpn1W19HH3AuWpb7SxkUXEuJlPXTjxPnt5Af9GdNMPSGPrWD
+	 XdF95RbRG24+Bn32f1PMPV0YPxtyEBSn+t8XQ18Frl17kepKPNU5GSfqv9cTk7EQzrSBW
+	 RDUJfUlFRnTq//Vav4XBcCZ7EO697RvYx2WmG+IgQS3vGa140lkObG58/8ySZ4JddqoK4
+	 PjpEe6xdv1gnPKvXJvqOfJCmP/vifMN+qzpDVaPkbucwnI2xPl7HyNUfK1OEBZ12HfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825563;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tXuMCcvX6yxB3rp0H6vc3QKfDHC0maPfnsWvus2z5rk=;
-	b=hIna1/6zrpkIHO4hJzGEwBFC7tEBiWAUYlXdQj37A75MVQbI9nAEEUbmzejHbiSJ+9Iu
-	 BqHfJ0ZwN61MYN806Ur0XWFxg5Wfc9WFD7sQCBGL+/xl2src1lMtUVNReJJmYiVvuzXc5
-	 tn4uTlTEXrURF7Ka4zpbJkz5BVpeLiG1seGxz5k3IPu/ulqor5kSlqy7G07+KFCNRS/47
-	 sRY6kDNYVUIhiLl8Jr/Tz4Mq52/jI4LLPDMyaY9PSdYNz4KbZm3goNxAq4Ape2zLBaOyh
-	 PTvI1aqjP+zBtIa0wicbcp71ezWakP1oZSh/tAMDZfUML1nWXhf5iRy9RExmjFsKV/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825587;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=GEc7H4gqBJUGhmExQXRdqFpdRdUobBA8FifMp2GDGKU=;
+	b=NjoXZcN4k1JKKfHU+ldOxtprUQuIIHlF06ppECoOaqLfQiH5vZABt+A1h4oXUqznACnx
+	 Ic5fwjJAtiBHEIhOmbHGl1cfOC7SsEjQblmWiii6tYHT6ZvFUB4sY6u7hQxgUmluhOMiB
+	 GUrNK5QM4bf3QGcMD6pLyay1SN/GRZAAmeEfBW990AnUwDhKDh3EnSZ9CYI+6uy4KZoHC
+	 UVBgxIxnIfsMGqWkgP3Hdv/NEONLUCnlXJ2kIyD+KkIvevVVIYn8Ayb5aL5UloSUXDiOl
+	 6+bj1K1R9N+FtWsldIdC2NYv2AeZtKuAOFC5P23IJhismIKPVvxKY8M1lmn++Qmt5GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VjKwn3R3;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lRoboP7U;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N5aV2uYF;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4ED3606A335
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:12:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4ED3606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7B0E606A334
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:13:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7B0E606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VjKwn3R3
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so7215775e9.3
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 06:12:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lRoboP7U;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N5aV2uYF
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASnLf2234460
+	for <devicetree@vger.kernel.org>; Wed, 9 Dec 2026 14:13:05 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	GEc7H4gqBJUGhmExQXRdqFpdRdUobBA8FifMp2GDGKU=; b=lRoboP7U13uqSHBQ
+	mac/heOIVXq/asOiH50qpnysYRs+LLO9ME5O/mTv0R0c+mx2N9iFzwjONG/n6d31
+	bEKS66i/LhmoNIp6EbzT6rdZldQgJNFqwjwYE74ExQD2nvRITictNsl0mLecaxwo
+	ZW/qBQ8xcBuX7wozSdUk+k+Njxydp8nYm9ga3hgtRjifc2tN27utz2vQ/Y1R6AWU
+	xNNcRYw395EgtKYP4ETm+oOpY2y8tnMGQmWYC/3FzSn1u2VKIvz67JD1YKcBWyWe
+	1qr7vhADyfqSH4GT8n851QSiBq524cujQvkzAu0nVi6wmDIGzw6OOuQRP1SfXoKq
+	fa1Jqw==
+Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jewtcjnbt-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 14:13:05 +0000 (GMT)
+Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7d2ca26a454so21783137.3
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 06:13:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796825561; x=1797430361; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tXuMCcvX6yxB3rp0H6vc3QKfDHC0maPfnsWvus2z5rk=;
-        b=VjKwn3R3yo6OKCrp+11XHcmst0tMyxDm12Js47gtvN+94y/hM3HShz9hpRioE3Bvm7
-         fYi9Jq2pJSceQ2y/aUzIf+9vzfoOL9G9s8kk1aXtqTs0SM0Z2EfyISGgmW4s3ZSBmmqX
-         zuKaopgfWx3cGL6EBo41WZz5bV5IV4TkcsgU/Bp27qfu4w4B1aWuR8v0xnEbb8wz2DK9
-         trf47N6ckeJ5FNdLTD2aZUspSvnVS7VUKzlMpoq6dooE0n5xAewse+aHJhvhDmW4YrcP
-         zAO3fCX/mfdWqFBjV3C76EJ5ztB9s1Fn9GyzPMZOxoFWvQXV+yDgd1BSDjU6o8Ak5GW8
-         /Deg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825561; x=1797430361;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796825585; x=1797430385; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tXuMCcvX6yxB3rp0H6vc3QKfDHC0maPfnsWvus2z5rk=;
-        b=awrOdHKe50ysLM6dYwKbOORnYcJf1Mik+Roal7VI5tSxyYFFQu0R/6YWyKCKRQTrsZ
-         hNdV8mkuBwWFTe8/7gNtLPf+6epZMdkdT1SC30GsXwoktxknGkb6lrczXQtzlhJ0a98q
-         B4F/+7IrUzqjSJz3927VQuzhoCSZRiKSi0OmZA+GZbiCDRsm82uJ964AQurkapaj74Fw
-         xG7lE21AGLFxdI5a52GfsM1klwYk/t3Ytt0HwvsVeKkGnRTp7EBSaR9xpsM0eE32f8WP
-         pmt2RRADRVC/D7PtoDgL7lu3KP1I+ZKrJKMS6WgZZf467MZUQJyMNHBJerxk9Ya2No0R
-         l4RA==
-X-Forwarded-Encrypted: i=1; AL+hErGIoyCTWDtJQcHyjqBohmoGhr7+YiDwfNtSHK2kUcICSQ7FFdsxJ8bmJdVyb83huphad94pUXNg+Ypl@vger.kernel.org
-X-Gm-Message-State: APuU4Z85pYyYA8u/Ps2OJJs71+jjsTLqRV/6WYiM5VYFITfFlNnawH3I
-	Ise9OXtScRByZPdf7P9HyRz7fmMH3PM+4iaQyFU/dgskUb0x09WBauCVXiXeWx6cZXA=
-X-Gm-Gg: AZFdTZdHJ2KMw8993IpFJ1eWtGVfRCpaLfE5nEhzxWcgpw/8Unuwdr8doAU4FLMW9X0
-	17pBP5+onWuh9vRDIn37+KGR77vAaCfl3f6QrBHnh5EpSWKu+nIoxhUgBGepnmacpG8NjDwSbjf
-	uaUiuo7WYvA8L19XBThPWrkpKqe8EawVc4t+bcA2HnI6qOywJHo6j+Jq0cMgTHOs/gl+c2Ga9HR
-	cxD5l8drhEBII4JC8Dtczlw59pDbR8RiqOmExLfg28eO63tzbUqeRPKEfC0r9ObaGW93BgS53eK
-	/mbGbJhINXu12bgvcsL4LN8u4aDQ73ycb5eycCw+OpTFQmvDOC6j+nABQYYveJefpHiSqwbowFl
-	oy9bSn50D21XaGL8+QhTQa0UdDHYVY7eA//eclzxmpdSEKZKW9xlUceEoLFpP1SrshreUHi8h+M
-	aOFX0jGoElfXStoRIt3EKy22a+ZuRk+qPDWvLuGo/YKkFnTDj2N+DdFMI7hw/ZOoGYoSqjAfcYw
-	C4AhfuhiURQrXisSfMcswb62YM52OW7Xjj53yl7lF1JygnUGBT2FVNZaqCQiiM8eaKc4RWMseUa
-	OSbO6xepZMPQXvEA2dbbNpF2Baaz
-X-Received: by 2002:a05:600d:3:b0:4bc:155d:bf55 with SMTP id 5b1f17b1804b1-4bc155dbf70mr378485e9.26.1796825561161;
-        Wed, 09 Dec 2026 06:12:41 -0800 (PST)
-Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f233bc1sm54069275e9.3.2026.12.09.06.12.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:12:40 -0800 (PST)
-From: Andrea della Porta <andrea.porta@suse.com>
-X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Wed, 9 Dec 2026 15:16:43 +0100
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Andrea della Porta <andrea.porta@suse.com>,
-	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Dom Cobley <popcornmix@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 04/28] dmaengine: bcm2835: Add NO_WAIT_RESP,
- DMA_WIDE_SOURCE and DMA_WIDE_DEST flag
-Message-ID: <axliy_W_3n4D_MB-@apocalypse>
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-5-andrea.porta@suse.com>
- <axChhqXuweWTVyNN@SMW015318>
+        bh=GEc7H4gqBJUGhmExQXRdqFpdRdUobBA8FifMp2GDGKU=;
+        b=N5aV2uYFgarnQeQdLSdhLaXcULZUu6i2CqGUxT3IG8ReXic5E/Tgr2pvc9u/Q3xVIC
+         EEIycRJw6Zkn40DNru3S3ISUtVfjCNRnubNs4xXrsSRvmJnuSq46owELis4Oo37Jz635
+         Pp5+GT1dmJ9XA+3BpnWJ3c/EF0gGZAsK5a2lptLY3lwLHhkmjRZ+LNjYlLWx66eyrYIL
+         EXIZHaIbLDiUC2fg9MnKmHu9JGEVvaHS56mMlIDMu8FTU6ugIBoey1LWjjvlTNpG9ChE
+         zemLLsf70yAQNA7mf3PHUdJNoHfHUvo8Hn603jnRhsM5FZAqG5JMD5y/UT66YaSO/VVm
+         fvvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796825585; x=1797430385;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GEc7H4gqBJUGhmExQXRdqFpdRdUobBA8FifMp2GDGKU=;
+        b=dIolr7Wv00Hd41kY5sCc5nSIenDFR+gRFNL9GukHunDw+4omXG4bRhdfxMnz3Hvx/f
+         03grRvbGWYKZ/K7DO9Ek0CmQNvn4KsRYKO5JfhKU2qdy3Es1DwwfHYZWVEdbSiFipc8D
+         xjf8d/6LACzVBL7ZKnecP689cBrvLEoinVf/tqhl4zQMc8/ySW/zUKn7EmjOz6WEMBN9
+         VlnJBHklpiR2w2BzbQcpZMlLdSPoIKKu2jeydPHmnTgvmxN4w+EgiL8P5j6x2QTY4h0O
+         mG++ynfkHvjmK5eZ1GtQLH/GHc4NeVlk0gbbBekhpDY1isCPGzEWmhtX1qcTyy9jZkN4
+         tKHA==
+X-Forwarded-Encrypted: i=1; AL+hErEO0Mmnkl40shTFKbXkNOEv/fIZj7hw7l3ftU8zK+8PMlcasvDvm6fcCgqRJIz7tZbsuQe56/poUGVo@vger.kernel.org
+X-Gm-Message-State: AB4q+uGicHsmcPuBhGpj6MAkFlbuUpToiHO4S9Fivyk99ziYaPO7i4iz
+	Jn7f2yF4ZoWm1n4TKBcljH3a8AyOWBB2Ve/AKyH73UbbX7pYJfhODfKXwYwGfH0Vne4opX1zCoF
+	lmuGrLvZDAc2YLsY86Vw19FSa8qmnAE9S1oELn3SUq/ghvMy0SSsglsZt0qToK5gY
+X-Gm-Gg: AZFdTZcRsAM2iMHi5MAtHkS44Hd4DYjOMN1VPjcvGon2W5R5NZVM+kYBOUHUr34jEsx
+	6qv7JG1I/jogWhDN/UMc4eujjP8RXjHe4vsZaqA3uHjB08I+yF7xoThAKfd9CkQrp9sqQbZ3l68
+	MX3RsnMoL26J0Zidqq2GAv44MljhAZRrHVJkPJYdxaB/557LzEzWZdqmelAQGyR7hf532p/rk06
+	IeXyVy7DMY+OhnQ4Bm+9/LCJ8TIepEkQjj7x1f805b5esxJ/bEMKEeSEVJcg505x9Hn2QrL31jk
+	VGrGzfjR/QTG4ZSuJuZbCzfNmi+4wu16AfiRClrdpFPG5u5E7CgXukUbKxbujwxJgRuJmsDMy3O
+	FcxrwKK6Qk4mG0NPRwniQpEvQsCcpF7yy5jEMfaygcMZcYYnSWWnK/shNOVi9oSaVqJ5c0w==
+X-Received: by 2002:a67:f0d5:0:b0:7db:228f:226b with SMTP id ada2fe7eead31-7db4ff2cf25mr493905137.1.1796825584871;
+        Wed, 09 Dec 2026 06:13:04 -0800 (PST)
+X-Received: by 2002:a67:f0d5:0:b0:7db:228f:226b with SMTP id ada2fe7eead31-7db4ff2cf25mr493865137.1.1796825584276;
+        Wed, 09 Dec 2026 06:13:04 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be6665ea77sm727770a12.23.2026.12.09.06.13.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 06:13:03 -0800 (PST)
+Message-ID: <59ee0ea9-64ce-4cd5-8fc6-83557aaeaba2@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 15:13:01 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,105 +115,93 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axChhqXuweWTVyNN@SMW015318>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] dt-bindings: arm: qcom: Add Xiaomi Mi 8 family
+ compatibles
+To: David Heidelberg <david@ixit.cz>, Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>,
+        Tony Luck <tony.luck@intel.com>,
+        "Guilherme G. Piccoli"
+ <gpiccoli@igalia.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org
+References: <20260915-dipper-v2-0-cbade54919ee@ixit.cz>
+ <20260915-dipper-v2-1-cbade54919ee@ixit.cz>
+ <20260917-heavenly-weasel-of-criticism-1add6b@quoll>
+ <b324f0b8-0875-457f-936c-89b858d082fa@ixit.cz>
+ <0fd3e0a5-33f7-4bc6-9146-dcaf035c3ef5@kernel.org>
+ <222ff97d-2c06-4c84-8234-8495602abbcf@ixit.cz>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <222ff97d-2c06-4c84-8234-8495602abbcf@ixit.cz>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: t_XzW4ukj8Q3u2IyC5sJBNT5V_nFPc8u
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MyBTYWx0ZWRfXyCCN/8SdAQ8n
+ gAtc03TQATPt7n8tgShld+QFz5cyiLtuosTK/zqODgjZafemyBpHDHcj4y5Doj8CDOcaJDksgjm
+ 5akYBAiRiIUfDqtCy0xsWbAAGXLBiJ8=
+X-Proofpoint-GUID: t_XzW4ukj8Q3u2IyC5sJBNT5V_nFPc8u
+X-Authority-Analysis: v=2.4 cv=XLal2ghE c=1 sm=1 tr=0 ts=6b1961f1 cx=c_pps
+ a=P2rfLEam3zuxRRdjJWA2cw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=-VnlOF3B9i587MYnH4UA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=ODZdjJIeia2B_SHc_B0f:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MyBTYWx0ZWRfX5oICT3UvMJP1
+ tIqT6yAzuo4qtpajZtId/t8bJtXpUfKOJhj9+h2fVdu2f3Dp1Ce0yO2RzmsC34EwqWyuuY1HcLM
+ yqbtOQpQyy+6qA9daQJrB5sbIlveBgmdkLqbeQUn9iaA8WVKQhFK+Rzua+I7qhA1gYSo/DQ8cc/
+ f9+kouo3mXU/qWptTDlUq0srCLYx3JYjEJWRzTcHcq1CvRiZ3pXTJOpnI1wbcO+xSROGS/VinaO
+ k6lo5nAWG2M42kgbSBWS4RAYT0El22YPBSEae/OpWoOkVWpEn5B8DaVK9rN1yqFUvICWy+Z94Pg
+ da1udcH1R2SrWeldtmMlZvEA6bSeY1WLHUlhHzGlEcV7fQFbGQiGXNXix21CgNUZiFDzR2c3A9H
+ vktBd/+X//+GFtRtP4UpZvJT3sIN8Oj2hxX0cJCPoxuDgSksM5kFYqCxm9PuWsF/zt7to8NHIiU
+ il2ulemUt6lvJ7jyOvw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 adultscore=0 clxscore=1015 impostorscore=0 suspectscore=0
+ malwarescore=0 phishscore=0 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090053
 
-Hi Frank,
+On 11/25/26 8:38 PM, David Heidelberg wrote:
+> On 18/09/2026 10:40, Krzysztof Kozlowski wrote:
+>> On 17/09/2026 12:25, David Heidelberg wrote:
 
-On 16:53 Wed 02 Dec     , Frank Li wrote:
-> On Fri, Nov 27, 2026 at 01:21:54PM +0100, Andrea della Porta wrote:
-> > From: Phil Elwell <phil@raspberrypi.com>
-> >
-> > Use bit 27 of the dreq value (the DREQ cell of the DT DMA specifier) to
-> > request that the WAIT_RESP bit is not set.
-> >
-> > Use bits 24 and 25 of the dreq value to request that wide source reads
-> > or wide dest writes are required.
-> >
-> > These bits are only interpreted by the driver, which translates them
-> > into the corresponding bits of the TI register (or of the info field of
-> > the control blocks): they are never written to the hardware as they
-> > are.
-> >
-> > Signed-off-by: Dom Cobley <popcornmix@gmail.com>
-> > Signed-off-by: Phil Elwell <phil@raspberrypi.com>
-> > Co-developed-by: Andrea della Porta <andrea.porta@suse.com>
-> > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> > ---
-> >  drivers/dma/bcm2835-dma.c | 22 ++++++++++++++++++----
-> >  1 file changed, 18 insertions(+), 4 deletions(-)
-> >
-> > diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-> > index 5a9854a3c08e..7bd1fbb2c36d 100644
-> > --- a/drivers/dma/bcm2835-dma.c
-> > +++ b/drivers/dma/bcm2835-dma.c
-> > @@ -154,6 +154,18 @@ struct bcm2835_desc {
-> >  				      BCM2835_DMA_FLAG_WAIT_FOR_WRITES | \
-> >  				      BCM2835_DMA_FLAG_DIS_DEBUG))
-> >
-> > +/*
-> > + * Flags of the DMA specifier to be translated into TI register bits. They
-> > + * are never written to the TI register as they are, as they occupy bits
-> > + * which are either reserved or have a different meaning there.
-> > + */
-> > +#define WAIT_RESP(x) (((x) & BCM2835_DMA_FLAG_NO_WAIT_RESP) ? \
-> > +		      0 : BCM2835_DMA_WAIT_RESP)
-> > +#define WIDE_SOURCE(x) (((x) & BCM2835_DMA_FLAG_WIDE_SOURCE) ? \
-> > +			BCM2835_DMA_S_WIDTH : 0)
-> > +#define WIDE_DEST(x) (((x) & BCM2835_DMA_FLAG_WIDE_DEST) ? \
-> > +		      BCM2835_DMA_D_WIDTH : 0)
-> > +
-> >  /* debug register bits */
-> >  #define BCM2835_DMA_DEBUG_LAST_NOT_SET_ERR	BIT(0)
-> >  #define BCM2835_DMA_DEBUG_FIFO_ERR		BIT(1)
-> > @@ -617,8 +629,9 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_memcpy(
-> >  {
-> >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
-> >  	struct bcm2835_desc *d;
-> > -	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC;
-> > -	u32 extra = BCM2835_DMA_INT_EN | BCM2835_DMA_WAIT_RESP;
-> > +	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC |
-> > +		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> > +	u32 extra = BCM2835_DMA_INT_EN;
+[...]
+
+> The change would be such as:
 > 
-> why remove BCM2835_DMA_WAIT_RESP?  or previous is wrong for extra?
-
-You're right, there's no point in moving WAIT_RESP in info. Even though
-it should only result in a performance issue (waiting for the response
-on all frames instead of only on the last one), there's no point in doing
-that.
-
-I'll add WAIT_RESP on extra flag.
-
-Many thanks,
-Andrea
-
+>        - description: Xiaomi Mi 8 family
+>          items:
+>            - enum:
+>                - xiaomi,dipper
+>                - xiaomi,equuleus
+>                - xiaomi,ursa
+> -          - const: xiaomi,dipper-common
+> +          - const: xiaomi,mi8-family
+>            - const: qcom,sdm845
 > 
-> Frank
 > 
-> >  	size_t max_len = bcm2835_dma_max_frame_length(c);
-> >  	size_t frames;
-> >
-> > @@ -648,7 +661,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_slave_sg(
-> >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
-> >  	struct bcm2835_desc *d;
-> >  	dma_addr_t src = 0, dst = 0;
-> > -	u32 info = BCM2835_DMA_WAIT_RESP;
-> > +	u32 info = WAIT_RESP(c->dreq) |
-> > +		   WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> >  	u32 extra = BCM2835_DMA_INT_EN;
-> >  	size_t frames;
-> >
-> > @@ -700,7 +714,7 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_cyclic(
-> >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
-> >  	struct bcm2835_desc *d;
-> >  	dma_addr_t src, dst;
-> > -	u32 info = BCM2835_DMA_WAIT_RESP;
-> > +	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> >  	u32 extra = 0;
-> >  	size_t max_len = bcm2835_dma_max_frame_length(c);
-> >  	size_t frames;
-> > --
-> > 2.51.0
-> >
+> The files like (because the dipper doesn't imply shared base):
+> 
+> -#include "sdm845-xiaomi-dipper-common.dtsi"
+> +#include "sdm845-xiaomi-mi8-common.dtsi"
+> 
+> firmwares would be:
+> 
+> -       firmware-name = "qcom/sdm845/Xiaomi/dipper/ipa_fws.mbn";
+> +       firmware-name = "qcom/sdm845/Xiaomi/mi8/ipa_fws.mbn";
+> 
+> but for specific devices inside dipper/equuleus/ursa.
+> 
+> Would be that reasonable from your POV?
+
+Why do you need to show this lineage in the compatible string in
+the first place?
+
+Konrad
