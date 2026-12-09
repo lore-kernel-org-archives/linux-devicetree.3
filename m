@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844433;
-	b=xIuuT+kapSkw3Er8OPX4tFuuRqZUuyE9+mwRPpmz3CyJh7VprqNnApAmwzmoATNktvXn
-	 UUPBz9O7diaeS9849wyfnXgb2lINg7Xjuy0XCJYV7jH3YvkDkXBLGCdsjKF+HZJM2eJUi
-	 7aXg1HQuHLnoaq+VpLna5gQkh53cVyKDuD0RZjlsPkk3RQqXxMD62siGFbALjvbztHAov
-	 kk8iVh9b8alvSV+R8XymLnO7fhKsgbqw7ytt2d+oV15E4As6NwCPvpbwut/ZlbKE0h6X3
-	 AT0A+o5+IisVxPveABo1ySne5SX/20Q3wEhXV4ItUjKhGhf1C0ePMolG99Z9o4+SW3g==
+	t=1796844440;
+	b=3gz0gGVHeaA6HGQy+2vxhlj3ujTjDOmgBdDkf4NFg16TbY1mKajv8c02Rj/P2cP/0jb0
+	 XOU1166eV2PW+Af9dd6WF+ZGmCXPUxZnIXgwQyRZM0WI5nYEbjylnFl4oqst+X+ekSAnp
+	 g7c4CArtCjZ2pfhB/aUL0ESG/uS+Q4XlK63ZDvgg9YUkcOP1120Qan34UM/j1nhL3fqWm
+	 /F9v7u9sET63yj0ySklib2T15OZmkIN8IFGbficdgfOR/Eh3jJR+8UMThajsTv2CTBY6R
+	 1uhNjHt0ZI1+mMuExGdh4SiQmTD6OtUwAEddYA9x3yqlGOo8AOH/vJT+pqm4T76ZjaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844440;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tLnzL8ABWMv302zuwNkiihT61jA2e1O5wloDAQS2xuY=;
-	b=nHzeT7uCOtGMGXSJej1WSKaJmHdPTfJAVtu1i1O2pusCeWqRaStvdF8jZMB5IOjN4Y63
-	 xkmJe8eCAiAFeKAOl58wJRHankeeefm3QOfJkRsthZOzHpTR5ClpfJb77d12ab/8IOu5T
-	 8cz7YSt9b3+Yy1N0/7ie6mAqryl44cMl7g++J9AxOrEPZ6SeR5LyRHQeXWoW0Z+bPoxb8
-	 yDBWxM1aLui7p04gvU322ktkXL7/+Q6oen3D8wzcWEOE/71AFxhhebiyimowLF80wlot8
-	 a3Ek7zGZtGexaHqy9+zQH5fhZLl9OKvvTJUpjIh3IUQ7K+FuZTWXtOGe9Iv6R432S/A==
+	bh=ZuODRaJ5G8FoGrxxTCkHxBbk35bvVff0bzp5O328+D0=;
+	b=UoJi710fWaYJcpnUdMMq7wcrhOpL39AJAiuFxpBlgLQzzWkSqlcwqUKveCH5bO3mkcbc
+	 YLP6aHFDI7D5wOvXjtoUPKVksmMjG0f+1QuLTuntJ1zRj8FPgPCEYVv+LCUyW4LgvHaCW
+	 IwjnB4VdkXapW8Bo595Q0ka6AIHR3zeH0rlpcdWEISeSKOZYIK/QHUoh08hP/Jv1ZzZvF
+	 7xl8aebnRgtah/5ZxyJi9RjRiVAAGQxrkF3PxkODrxVZpzLERFj4gen7LQBPbKnYz+xU8
+	 4UrG7wlD4ROPAML64MGcQN3kNPLLyDEXVLvuTsVGQjPBXrDBX2fEV5thbNSWA/Xn0Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmeqH3Yi;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zhWI/3+/";
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2141560A3831
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 19:27:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2141560A3831
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D91E60A6F76
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 19:27:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D91E60A6F76
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmeqH3Yi
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a32576da88so770331f8f.3
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 11:27:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zhWI/3+/
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so9200585e9.3
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 11:27:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796844431; x=1797449231; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796844438; x=1797449238; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=tLnzL8ABWMv302zuwNkiihT61jA2e1O5wloDAQS2xuY=;
-        b=BmeqH3Yi5uxyKV/hdNphjSuHDlMzbtpN5SBZ+9aFPRzl4MHtq4+eEj7moNfew0HjfT
-         1+wCYqXXYpxr06MtX4dL0HefSnnSu2u07pNKes2yHa7yBVScxUIluWba7wzfPLwkWx3c
-         Kg0L7V76pCtotxtucyT5WhNAEtC55+Y8sEGpNX4YfLe/YKCV4epHIWrC0epdRn09TNGr
-         msCMN5zTdTumAaDeMpia/Y7jU9twWyhfZFWX8g5nU7zhVMsQOfjpQWwym1bL627uNJ3z
-         guSy292GHp5j4OZP6OssF8h9BAZsmG3p/6ZTNpkKN4BCI+7aFobXW0L/ZcdcGY17pUH/
-         jJLw==
+        bh=ZuODRaJ5G8FoGrxxTCkHxBbk35bvVff0bzp5O328+D0=;
+        b=zhWI/3+/QQuFJwLPdI92OPLsSG+JvkKe7lBFp5oW3Hy5DfptdWZ9f789cAwJru4BN7
+         yRMQ6N38RJDUtfi3+flk+nczIyVS3mlMys0rgb9TFUCdP41ZO2ws4oh1PZ6G5XbvUyAz
+         KHvFsP/up+R3vgziVGT4Ybf6c0CWWypph/EEn01MRS4rQuv00InBG3ewPYlTrJyE+Z80
+         vNraLiBmYZvmwqYiwgyPqg30GgOp5w99eiFsED1ex7vehPMfOcL7Xnf/TL0mUJIu8iJ7
+         blLfOxPrFiHH3i9PyXOB/h0MUeZmDYalNuik4R8R6BCwV4H5viWqh+QfsUkbqYsaaec9
+         76oA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796844431; x=1797449231;
+        d=1e100.net; s=20260707; t=1796844438; x=1797449238;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=tLnzL8ABWMv302zuwNkiihT61jA2e1O5wloDAQS2xuY=;
-        b=SVu5itTpnZ6YeAVqUCpjNVoXvwmKlmBTfYVNh8mMvupllL1BCdVroNVV74mKoWr49+
-         U35xS4MVa5yua4IGYu7Pr6ARWw2oG/dLGsvKVmBR9xCzTh+UmGKsdTYSc+AjX9mhpKHw
-         Ap3s0AR++UhnqtyWfgLGh6xb5o1OIZsbVbSBM1evoyfj4ZaLRMkREEfH1ojoGcwhIwGA
-         idA0b4rpoyK9wKIFzEbrp847/aKG3MnIO0NKkhqDKvT4P4u96acnSvxaLrHEElqAMW+T
-         N+OpYIhG4eRjuyTxTkw7Jl6DMWuNYppXQn/vl1oi1D3SI49mFjy1O4JcWHNQtXTNXA3A
-         bxig==
-X-Forwarded-Encrypted: i=1; AL+hErHYZa+mcyrzjQwc1xTOEoB4GVuWckHb9/pP+77/p5Is/Yvi8EN70sBbvkfin+JziRWdbU0KPycldJPZ@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZl7fKzqn54cDUwT+kj2BJhnkJVBrkOI27xfT/Qj1mhwb6l6Rw
-	ii+wvzRUn4K3QbZNWHTO+tX/XhKH6x/oSPg6zHtueg3oNdd7zuPJSusg
-X-Gm-Gg: AZFdTZcPQ/WcBTLAEfI9m7oM1E2xhW7Hj4jauakiesJYIeFdrw8TLm5MMjieAFOzvKm
-	AOjzZ9sqnqk821aSEYMWHIzSyUdLYu4xhPSGcmIoIHAWmo/mQ3wXxicdRhQDnn5gwwmYAJLsZUH
-	2iwxTFuPKfQIpO7hQEgdYhF/NXz0MLfL2Zy5dNu2VtJqs0TvE4TlOHJmjRalmdjELhWR8y6OMIb
-	qooboaVZB7f3QrcCKdbzMpORwGZgfoWlpalozmZZr6l6typLrm0oA+NWmjnEVFPe0szzhmzccob
-	qwY4l0aNkIF1/KeCoCpp8o/48EX6UfDXqTFxsKxbPbXcAt2Lnn4ZEtSiWLjfXkokd4oTh+2Lo1F
-	UxMX1GjzUz2FL/SxNUncr0QPqpK0GHUaZhcZJJ9KUCa4pnyrMv5epvEW82FU1TTTEUmoE1h661d
-	L+LEuipgzWJC4H3YVUrzBHss2M5knz4qhP+cB/Qis9RSGcxhLz2JYdcPQj+3unOLOq6af3x5VZ6
-	l3fnx/B95exhZRIFu6ZdySm7ss4b8LGj0+VU8vush4rBBawb0zWLFy9vmLIUw8WSgiJcRxlKNni
-	POsNjgzKCrqoz6JeO9bEgKUxQr4zgMVXTNT78Cbmi5HjiKjhw0rPUUzs/8Ac69AlbAO4uFM8IDX
-	9k28Ehi3NGZ6ecD0JXotwpY+W3mxsOCWJ9Q==
-X-Received: by 2002:a05:6000:1887:b0:4a7:b365:19df with SMTP id ffacd0b85a97d-4e0484b875dmr7351060f8f.35.1796844431453;
-        Wed, 09 Dec 2026 11:27:11 -0800 (PST)
+        bh=ZuODRaJ5G8FoGrxxTCkHxBbk35bvVff0bzp5O328+D0=;
+        b=QZtShbFJcu1F/qoC8Ngwo/eE1ZkRE4MYGMuBHsiMK6xnMl5NIf6ZlcDWTO3KflNzMI
+         syiFew57LwtT7SVxQVSnVetGcLvA04RGo+UGdJ0NXa+jx1Fr71Wb66MQCDZLziyVNDzA
+         KyY0vhBXHt6UuWk/EDoWUq8WERjjByyQjZta5jucQz58acJrnjTLGRQoN2o0bOo/1SgL
+         PID+1DkJ9stjxKmToKYr3bp9HXA89aq29ui5xlkq2d+GDr8pZAeoNyUqqhGr/OFjV8+1
+         E4RGl1pm73na0I1YpGdSox0EzwmwkteWyXaD2cGHv8Hs61ggI6uUwCvdbENYDGGTk3bF
+         Azfw==
+X-Forwarded-Encrypted: i=1; AL+hErFie2uyklj5rPiNTdgRjVIZUDYSq4x2pxQIO9xmMluVHzOjiPA/npb2pbD/LLcTgvs1atUt1XqWXDgC@vger.kernel.org
+X-Gm-Message-State: APuU4Z8w0T8bhd0SbgpkpyfZPT2luSOlojE1Zt39tBmOoSUxfpHCuH0h
+	cktr8cBRYa7tyYFhu2mqhC0MK7uARIRHwL+Rd3/yBhL1UnS77OCgBYhH
+X-Gm-Gg: AZFdTZfxY2ihFEtQ6naahZ0vVUHrPGoeV8wauTi+gLYlLW18STcA2uQcRJvmmA4r2cr
+	l6e3uvfk+MdzRY0VW4Mm1I3vWpnoQvg2hzE2CwdZ16S7rTYnFy17anTyvMldZcU8MirJZHJqXis
+	M92Y2xSJV/SleZe2wiCbkn7MDoIgZm78j2/qlUKA/8UW7t2/VWcppXi8YzRNQ57NWi1yP+5rpzc
+	E7FYZyRskY5wBg/xmYcpi/dEuudNKcjCgAzjD+H0bVoRmB+T6DVrt4RpspBX4sxSEgMqPotLLca
+	i9LyOPZuiRxf08XX7EI+us2T/RbF9okQHbwUVqDZ/aCn/aVfe0rMhAhZX+LYaizF5BW3/649IEZ
+	M41jyXN2WhUZyAVtdJSEbIgdX3cbz2NvNcuUXLKQkYhZ/S1vYNQkceFAtMo15KD06C3PsTeMp1X
+	sqgEHLIV33JrS8pJWUZOmoZZsIax+Uu0IvLXEJi5c2/lt2jrAqBtarbuBplw7uz9oOLbMhj0B0j
+	4S2tHThEa4s9jjXhsVP3wS0dzCAJexc+iTFk2tnG5F1DHRxGwSGz8ChDUqBLtInKLtYBEBecZUi
+	HHksecnyLMY/g4YwrZH2PqFXIzYb/jskJZ9wVO4O79CoUvDkNIkkZ/iMF0T5LzXZTOJUbtVnqVI
+	cD3zIYFefVoJpQir9Yp6BJq4GBcFU+jsgsg==
+X-Received: by 2002:a05:600c:4e48:b0:4a1:f8cb:7d70 with SMTP id 5b1f17b1804b1-4bc0ed1d38fmr69551115e9.24.1796844438446;
+        Wed, 09 Dec 2026 11:27:18 -0800 (PST)
 Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e029007665sm8658055f8f.38.2026.12.09.11.27.09
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e029007665sm8658055f8f.38.2026.12.09.11.27.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:27:11 -0800 (PST)
+        Wed, 09 Dec 2026 11:27:18 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -111,9 +111,9 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
 	llvm@lists.linux.dev
-Subject: [PATCH net-next v25 09/15] net: phylink: support late PCS provider attach
-Date: Wed,  9 Dec 2026 20:26:33 +0100
-Message-ID: <20261209192644.816952-10-ansuelsmth@gmail.com>
+Subject: [PATCH net-next v25 13/15] dt-bindings: net: pcs: Document support for Airoha Ethernet PCS
+Date: Wed,  9 Dec 2026 20:26:37 +0100
+Message-ID: <20261209192644.816952-14-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261209192644.816952-1-ansuelsmth@gmail.com>
 References: <20261209192644.816952-1-ansuelsmth@gmail.com>
@@ -128,245 +128,288 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add support for late PCS provider attachment to a phylink instance. Add
-FWNODE_PCS_PROVIDER_ADD to handle the case where a PCS provider becomes
-available after a phylink instance has been created.
+Document support for Airoha Ethernet PCS for AN7581 SoC.
 
-The PCS notifier emits FWNODE_PCS_PROVIDER_ADD after registering a provider
-and releasing the provider mutex. Call fwnode_pcs_add_provider() and its
-devm variant with RTNL unlocked since the notifier can take RTNL.
+Airoha AN7581 SoC expose multiple Physical Coding Sublayer (PCS) for
+the various Serdes port supporting different Media Independent Interface
+(10BASE-R, USXGMII, 2500BASE-X, 1000BASE-X, SGMII).
 
-On the add event, refresh the phylink PCS list through
-fill_available_pcs(). Attach newly available PCS to the phylink instance
-and refresh supported_interfaces and link capabilities when the list
-changes. If the PCS list changes during creation, finish any pending
-capability updates and SFP retries at the end of phylink_create().
-
-Defer optical SFP insertion with -EAGAIN when none of the module's
-interfaces is currently usable and at least one requires a PCS. Retry
-deferred insertion when a PCS is added to the phylink instance.
-
-If major_config_failed is set on a running instance, the next phylink
-resolve retries interface configuration and reevaluates the autonegotiation
-mode for the selected PCS. A follow-up resolve checks the link state with
-the new configuration, allowing a link torn down by PCS removal to come
-back up.
+This follow the new PCS provider with the use of #pcs-cells property.
 
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 ---
- drivers/net/pcs/pcs.c            |  4 ++
- drivers/net/phy/phylink.c        | 64 ++++++++++++++++++++++++++++----
- include/linux/pcs/pcs-provider.h |  4 ++
- include/linux/pcs/pcs.h          |  1 +
- 4 files changed, 65 insertions(+), 8 deletions(-)
+ .../bindings/net/pcs/airoha,pcs.yaml          | 261 ++++++++++++++++++
+ 1 file changed, 261 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
 
-diff --git a/drivers/net/pcs/pcs.c b/drivers/net/pcs/pcs.c
-index bddb08adcbac..b18ced144c22 100644
---- a/drivers/net/pcs/pcs.c
-+++ b/drivers/net/pcs/pcs.c
-@@ -71,6 +71,10 @@ fwnode_pcs_add_provider(struct fwnode_handle *fwnode,
- 
- 	mutex_unlock(&fwnode_pcs_mutex);
- 
-+	blocking_notifier_call_chain(&fwnode_pcs_notify_list,
-+				     FWNODE_PCS_PROVIDER_ADD,
-+				     pp);
+diff --git a/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml b/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
+new file mode 100644
+index 000000000000..9c1d116c1b01
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
+@@ -0,0 +1,261 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/pcs/airoha,pcs.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- 	pr_debug("Added pcs provider from %pfwf\n", fwnode);
- 
- 	return pp;
-diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index 62ada8befef3..e5483d3d72b2 100644
---- a/drivers/net/phy/phylink.c
-+++ b/drivers/net/phy/phylink.c
-@@ -2720,6 +2720,21 @@ static bool phylink_pcs_changed(struct phylink *pl)
- 	return true;
- }
- 
-+static void phylink_sfp_retry_module(struct phylink *pl)
-+{
-+	struct sfp_bus *bus;
++title: Airoha Ethernet PCS and Serdes
 +
-+	ASSERT_RTNL();
++maintainers:
++  - Christian Marangi <ansuelsmth@gmail.com>
 +
-+	if (!pl->netdev)
-+		return;
++description:
++  Airoha AN7581 SoC expose multiple Physical Coding Sublayer (PCS) for
++  the various Serdes port supporting different Media Independent Interface
++  (10BASE-R, USXGMII, 2500BASE-X, 1000BASE-X, SGMII).
 +
-+	/* The SFP callbacks publish the attached bus under RTNL */
-+	bus = pl->netdev->sfp_bus;
-+	if (bus && bus == pl->sfp_bus)
-+		sfp_upstream_retry_module(bus);
-+}
++properties:
++  compatible:
++    enum:
++      - airoha,an7581-pcs-eth
++      - airoha,an7581-pcs-pon
++      - airoha,an7581-pcs-pcie
++      - airoha,an7581-pcs-usb
 +
- static int phylink_update_pcs(struct phylink *pl, bool rescan)
- {
- 	struct phylink_config *config = pl->config;
-@@ -2729,6 +2744,7 @@ static int phylink_update_pcs(struct phylink *pl, bool rescan)
- 	unsigned int num_pcs, i;
- 	bool removed = false;
- 	bool added = false;
-+	bool resolve;
- 	int ret;
- 
- 	lockdep_assert_held(&pl->pcs_list_mutex);
-@@ -2744,7 +2760,9 @@ static int phylink_update_pcs(struct phylink *pl, bool rescan)
- 		return ret;
- 	}
- 
--	if (rescan) {
-+	/* An add notification can fill the PCS list before the initial update */
-+	resolve = rescan || !list_empty(&pl->pcs_list);
-+	if (resolve) {
- 		rtnl_lock();
- 		mutex_lock(&pl->phydev_mutex);
- 		phydev = pl->phydev;
-@@ -2788,10 +2806,12 @@ static int phylink_update_pcs(struct phylink *pl, bool rescan)
- 	}
- 
- 	mutex_unlock(&pl->state_mutex);
--	if (rescan) {
-+	if (resolve) {
- 		if (phydev)
- 			mutex_unlock(&phydev->lock);
- 		mutex_unlock(&pl->phydev_mutex);
-+		if (rescan && added && ret > 0)
-+			phylink_sfp_retry_module(pl);
- 		rtnl_unlock();
- 	}
- 
-@@ -2861,13 +2881,15 @@ static int pcs_provider_notify(struct notifier_block *self,
- 	bool skip;
- 	int ret;
- 
--	if (val != FWNODE_PCS_PROVIDER_DEL)
-+	if (val != FWNODE_PCS_PROVIDER_ADD &&
-+	    val != FWNODE_PCS_PROVIDER_DEL)
- 		return NOTIFY_DONE;
- 
- 	mutex_lock(&pl->pcs_list_mutex);
- 	mutex_lock(&pl->state_mutex);
- 	skip = pl->pcs_state == PCS_STATE_DETACHING ||
--		 !phylink_has_provider_pcs(pl, provider);
-+	       (val == FWNODE_PCS_PROVIDER_DEL &&
-+		!phylink_has_provider_pcs(pl, provider));
- 	mutex_unlock(&pl->state_mutex);
- 
- 	if (skip) {
-@@ -2885,7 +2907,8 @@ static int pcs_provider_notify(struct notifier_block *self,
- 		 * sure to remove any PCS provided by the provider that is getting
- 		 * removed. Signal to user and forcefully remove them.
- 		 */
--		resolve = phylink_remove_provider_pcs(pl, provider);
-+		if (val == FWNODE_PCS_PROVIDER_DEL)
-+			resolve = phylink_remove_provider_pcs(pl, provider);
- 	}
- 	mutex_unlock(&pl->pcs_list_mutex);
- 
-@@ -2898,6 +2921,7 @@ static int pcs_provider_notify(struct notifier_block *self,
- static void phylink_pcs_finish_init(struct phylink *pl)
- {
- 	struct phy_device *phy;
-+	bool pending;
- 
- 	/* SFP module callbacks can run once the upstream is registered */
- 	if (pl->sfp_bus)
-@@ -2908,7 +2932,8 @@ static void phylink_pcs_finish_init(struct phylink *pl)
- 		mutex_lock(&phy->lock);
- 	mutex_lock(&pl->state_mutex);
- 
--	if (pl->pcs_state == PCS_STATE_INIT_PENDING)
-+	pending = pl->pcs_state == PCS_STATE_INIT_PENDING;
-+	if (pending)
- 		phylink_update_capabilities(pl, &pl->link_config);
- 	pl->pcs_state = PCS_STATE_DOWN;
- 
-@@ -2916,8 +2941,11 @@ static void phylink_pcs_finish_init(struct phylink *pl)
- 	if (phy)
- 		mutex_unlock(&phy->lock);
- 	mutex_unlock(&pl->phydev_mutex);
--	if (pl->sfp_bus)
-+	if (pl->sfp_bus) {
-+		if (pending)
-+			phylink_sfp_retry_module(pl);
- 		rtnl_unlock();
-+	}
- }
- 
- static void phylink_detach_pcss(struct phylink *pl)
-@@ -4963,6 +4991,7 @@ static int phylink_sfp_module_insert(void *upstream,
- {
- 	const struct sfp_module_caps *caps;
- 	struct phylink *pl = upstream;
-+	bool defer = false;
- 
- 	ASSERT_RTNL();
- 
-@@ -4972,11 +5001,30 @@ static int phylink_sfp_module_insert(void *upstream,
- 	phylink_sfp_clear_capabilities(pl);
- 	/* Start each module with a fresh advertisement. */
- 	linkmode_zero(pl->user_disabled_advertising);
++  reg:
++    minItems: 6
++    maxItems: 15
 +
-+	if (!bitmap_intersects(caps->interfaces, pl->supported_interfaces,
-+			       PHY_INTERFACE_MODE_MAX)) {
-+		bool needs_pcs;
++  reg-names:
++    minItems: 6
++    maxItems: 15
 +
-+		needs_pcs = bitmap_intersects(caps->interfaces,
-+					      pl->config->pcs_interfaces,
-+					      PHY_INTERFACE_MODE_MAX);
++  airoha,scu:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: phandle to the SCU node required to configure
++      the serdes line to the correct interface mode.
 +
-+		/* A late PCS may provide the module's only usable interface. */
-+		if (needs_pcs)
-+			defer = list_count_nodes(&pl->pcs_list) <
-+				pl->config->num_possible_pcs;
-+	}
++  phys:
++    maxItems: 1
 +
- 	/* Keep interface selection available while waiting for PHY probing. */
--	if (caps->may_have_phy)
-+	if (!defer && caps->may_have_phy)
- 		phy_interface_copy(pl->sfp_interfaces, caps->interfaces);
++  "#pcs-cells": true
 +
- 	mutex_unlock(&pl->state_mutex);
- 
-+	if (defer)
-+		return -EAGAIN;
++required:
++  - compatible
++  - reg
++  - reg-names
++  - "#pcs-cells"
 +
- 	pl->sfp_may_have_phy = caps->may_have_phy;
- 	pl->sfp_port = caps->port;
- 
-diff --git a/include/linux/pcs/pcs-provider.h b/include/linux/pcs/pcs-provider.h
-index 368c8bb1fd1a..78849209b1d1 100644
---- a/include/linux/pcs/pcs-provider.h
-+++ b/include/linux/pcs/pcs-provider.h
-@@ -35,6 +35,8 @@ struct phylink_pcs *fwnode_pcs_simple_xlate(struct fwnode_reference_args *pcsspe
-  * A PCS object belongs to one provider and must remain valid until that
-  * provider is removed.
-  *
-+ * Call without holding RTNL.
-+ *
-  * Returns: A pointer to the registered PCS provider on success, or
-  * an ERR_PTR() encoded error code on failure.
-  */
-@@ -76,6 +78,8 @@ void fwnode_pcs_del_provider(struct fwnode_pcs_provider *pp);
-  * the PCS hardware inaccessible, use fwnode_pcs_add_provider() and call
-  * fwnode_pcs_del_provider() before shutting down the hardware.
-  *
-+ * Call without holding RTNL.
-+ *
-  * Returns: A pointer to the registered PCS provider on success, or
-  * an ERR_PTR() encoded error code on failure.
-  */
-diff --git a/include/linux/pcs/pcs.h b/include/linux/pcs/pcs.h
-index 67664b747842..ab327fbece07 100644
---- a/include/linux/pcs/pcs.h
-+++ b/include/linux/pcs/pcs.h
-@@ -6,6 +6,7 @@
- #include <linux/phylink.h>
- 
- enum fwnode_pcs_notify_event {
-+	FWNODE_PCS_PROVIDER_ADD,
- 	FWNODE_PCS_PROVIDER_DEL,
- };
- 
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - airoha,an7581-pcs-eth
++              - airoha,an7581-pcs-pon
++
++    then:
++      properties:
++        reg:
++          items:
++            - description: PCS MAC reg
++            - description: HSGMII AN reg
++            - description: HSGMII PCS reg
++            - description: MULTI SGMII reg
++            - description: USXGMII reg
++            - description: HSGMII rate adaption reg
++            - description: PCS Analog register
++            - description: PCS PMA (Physical Medium Attachment) register
++
++        reg-names:
++          items:
++            - const: pcs_mac
++            - const: hsgmii_an
++            - const: hsgmii_pcs
++            - const: multi_sgmii
++            - const: usxgmii
++            - const: hsgmii_rate_adp
++            - const: pcs_ana
++            - const: pcs_pma
++
++        phys: false
++
++        "#pcs-cells":
++          const: 0
++
++      required:
++        - airoha,scu
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: airoha,an7581-pcs-pcie
++
++    then:
++      properties:
++        reg:
++          items:
++            - description: PCS MAC 0 reg
++            - description: HSGMII AN 0 reg
++            - description: HSGMII PCS 0 reg
++            - description: MULTI SGMII 0 reg
++            - description: USXGMII 0 reg
++            - description: HSGMII rate adaption 0 reg
++            - description: PCS MAC 1 reg
++            - description: HSGMII AN 1 reg
++            - description: HSGMII PCS 1 reg
++            - description: MULTI SGMII 1 reg
++            - description: USXGMII 1 reg
++            - description: HSGMII rate adaption 1 reg
++            - description: PCS Analog register
++            - description: PCS PMA (Physical Medium Attachment) 0 register
++            - description: PCS PMA (Physical Medium Attachment) 1 register
++
++        reg-names:
++          items:
++            - const: pcs_mac0
++            - const: hsgmii_an0
++            - const: hsgmii_pcs0
++            - const: multi_sgmii0
++            - const: usxgmii0
++            - const: hsgmii_rate_adp0
++            - const: pcs_mac1
++            - const: hsgmii_an1
++            - const: hsgmii_pcs1
++            - const: multi_sgmii1
++            - const: usxgmii1
++            - const: hsgmii_rate_adp1
++            - const: pcs_ana
++            - const: pcs_pma0
++            - const: pcs_pma1
++
++        phys: false
++
++        "#pcs-cells":
++          const: 1
++
++      required:
++        - airoha,scu
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: airoha,an7581-pcs-usb
++
++    then:
++      properties:
++        reg:
++          items:
++            - description: PCS MAC reg
++            - description: HSGMII AN reg
++            - description: HSGMII PCS reg
++            - description: MULTI SGMII reg
++            - description: HSGMII rate adaption reg
++            - description: PCS Analog register
++
++        reg-names:
++          items:
++            - const: pcs_mac
++            - const: hsgmii_an
++            - const: hsgmii_pcs
++            - const: multi_sgmii
++            - const: hsgmii_rate_adp
++            - const: pcs_ana
++
++        airoha,scu: false
++
++        "#pcs-cells":
++          const: 0
++
++      required:
++        - phys
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/phy/phy.h>
++
++    pcs@1fa08000 {
++      compatible = "airoha,an7581-pcs-pon";
++      reg = <0x1fa08000 0x1000>,
++            <0x1fa80000 0x60>,
++            <0x1fa80a00 0x164>,
++            <0x1fa84000 0x450>,
++            <0x1fa85900 0x338>,
++            <0x1fa86000 0x300>,
++            <0x1fa8a000 0x1000>,
++            <0x1fa8b000 0x1000>;
++      reg-names = "pcs_mac", "hsgmii_an", "hsgmii_pcs",
++                  "multi_sgmii", "usxgmii",
++                  "hsgmii_rate_adp", "pcs_ana", "pcs_pma";
++
++      airoha,scu = <&scuclk>;
++      #pcs-cells = <0>;
++    };
++
++    pcs@1fa09000 {
++      compatible = "airoha,an7581-pcs-eth";
++      reg = <0x1fa09000 0x1000>,
++            <0x1fa70000 0x60>,
++            <0x1fa70a00 0x164>,
++            <0x1fa74000 0x450>,
++            <0x1fa75900 0x338>,
++            <0x1fa76000 0x300>,
++            <0x1fa7a000 0x1000>,
++            <0x1fa7b000 0x1000>;
++      reg-names = "pcs_mac", "hsgmii_an", "hsgmii_pcs",
++                  "multi_sgmii", "usxgmii",
++                  "hsgmii_rate_adp", "pcs_ana", "pcs_pma";
++
++      airoha,scu = <&scuclk>;
++      #pcs-cells = <0>;
++    };
++
++    pcs@1fa04000 {
++      compatible = "airoha,an7581-pcs-pcie";
++      reg = <0x1fa04000 0x1000>,
++            <0x1fa50000 0x60>,
++            <0x1fa50a00 0x164>,
++            <0x1fa54000 0x450>,
++            <0x1fa55900 0x338>,
++            <0x1fa56000 0x300>,
++            <0x1fa05000 0x1000>,
++            <0x1fa60000 0x60>,
++            <0x1fa60a00 0x164>,
++            <0x1fa64000 0x450>,
++            <0x1fa65900 0x338>,
++            <0x1fa66000 0x300>,
++            <0x1fa5a000 0x1000>,
++            <0x1fa5b000 0x1000>,
++            <0x1fa5c000 0x1000>;
++      reg-names = "pcs_mac0", "hsgmii_an0", "hsgmii_pcs0",
++                  "multi_sgmii0", "usxgmii0",
++                  "hsgmii_rate_adp0",
++                  "pcs_mac1", "hsgmii_an1", "hsgmii_pcs1",
++                  "multi_sgmii1", "usxgmii1",
++                  "hsgmii_rate_adp1",
++                  "pcs_ana", "pcs_pma0", "pcs_pma1";
++
++      airoha,scu = <&scuclk>;
++      #pcs-cells = <1>;
++    };
++
++    pcs@1fa07000 {
++      compatible = "airoha,an7581-pcs-usb";
++      reg = <0x1fa07000 0x1000>,
++            <0x1fa90000 0x60>,
++            <0x1fa90a00 0x164>,
++            <0x1fa94000 0x450>,
++            <0x1fa96000 0x300>,
++            <0x1fa9a000 0x600>;
++      reg-names = "pcs_mac", "hsgmii_an", "hsgmii_pcs",
++                  "multi_sgmii", "hsgmii_rate_adp","pcs_ana";
++
++      phys = <&usb0_phy PHY_TYPE_USB3>;
++
++      #pcs-cells = <0>;
++    };
 -- 
 2.55.0
 
