@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796836630;
-	b=hgazHW4+C3t3iiSBMPmRnfBwSa4up4WfX8vfxMwOXtoSeIMIUTQAl3chJaIAlQCCdCCG
-	 LH8dRoVB1NPqcId7hylfKZdrgeHHwLDRU9cS/sVPm9HuqeOhnwr0H7KPgiUoZosKFGIlM
-	 CZgdYTMAE0XOI6B/lnfOpDA78hKs5Qb4PvrqjMLnitX15XiIVJsmqPpDEt5bAClfkndm7
-	 a4chDRqaSDRn6uNGaxAa+Uqfx0uxexftzqV5ivuwxyYI8AVXLfTLr8Joaf5zGzbL/a3Rs
-	 wXKRWFEX35EQOvKYYdmiILYmucKv2TNUnv8vhAKKjm2FXi2I7Z2DVwB5kEfQYP+ljcg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836630;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=WQjNrbCHcIAZdIYKtBvjit0oJv8N4xUsFzxAwIuDoY0=;
-	b=JYJ1cJO9N72l9MgLLoQNLyrHdgqqALLjXltJnUKPBJf5uj3tnXmPz+ZXIShVlqQwdmQu
-	 AwMisyGJxzZY7PolMwdKw1KTqHmf1gqr7yBRPg2qx9bPXLMtP+Qr4g3Y2WTlPmtZvOwzv
-	 PcltoF0j1rjRxvWUh27f9pI9BmRKumvtFGs8TsHEe+vYAWhYKN5IedOtWWBF5z3IXC927
-	 LQlBLz5bq2LelGt/2ffF84Q9lUd4fq4AA76RDYeYROApU5rVBsftKE6T/ygyI4C0bKXLi
-	 codZuDqjlzemOum4TMDLiqaw6i0mNK2aXgaGLXAyOGBTL3iu+FS5pD0ghHrTx+lwOQg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wTcI/3Fq";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796836912;
+	b=ips+Wx64jqhnHpj+paqFHDAvuUf6/5aST5Yu6X36XLIs4R1HlCr+jp1rTEnjTM9U0rsn
+	 ATjn1wJe1SH6zvn/f6E1Q3DYsj6gCHwZDCmTvDZmOI6WFEBk2bs00Adhb4FYbFsB+jJaM
+	 8kBNXTLKa28sq0tt6ACTcdCC4lE5q/8RPecWtYaWgcwalmFxWELVHOAEaJ3jXRTAeBSIX
+	 SHRMrJiILbbNJp7WR93vz9hG429A5irbffWeJVPsdND/NhSp0d5UZGHh5iTdCAzyHcHLm
+	 kA+JO2rph46gSFF8vwz3rBVrJo14iDqYcqKecvcskqctrC5I9jauvurbi3sscipC61g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836912;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=cokMc9KlBrJv1vgT1X2+eryftWSpsIKJsRTmKVGuvbw=;
+	b=wkVvAffoJC/ZnvBIuwXdHAvr/kVH58IV6gNcMM6x5FGMNakwBRWkSLyRJLIeGk1IxPyb
+	 To1ihWQRe1PzD1okz8YItLQaw+ByFaqOQcYWLML1E5t+7FTHpiN/5hbXklH/Fes1SX+ue
+	 u5BTWEgtX88BPW+ZPeIqD8HNojW2ZoCfS6Lp0do01zu59OXvFFQ051opwL+P7MwAT6Wv5
+	 mlsuvWTOGA4PnCKN/0YYotTt+mgzp7523AhzGGoVC1jnTBICfFFsVT7cz33zRqCWU+ls9
+	 huP526aegJ/gPZeoY7QVFQXxgulzFScQBsNLACgQNvDHcvi2JzlYvLqp7xK/j6kDN/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODNuFES4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB01D606A32F
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 17:17:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB01D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65218606A32D;
+	Wed,  9 Dec 2026 17:21:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wTcI/3Fq
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so580740a91.0
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 09:17:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796836629; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TXXkRiY+gzU6CuhYgrrfJje4g3uN83iTyXUitB/zv0gf3g0zxso6YRscKYbwpGC09/
-         DykxjhagoyzceGMQ4Xm9rJosDOVbZvlYApXNmux+QBRlle1j2z3xjFPJ1LwtN2ZxjobN
-         dIfTlLrfPrJvMIHKzStWH+2lpZHaUy3Q2EZF5THSOUbP4ve5269JB6GDjZs6j5I3Op+O
-         F8ehLfRrA7Ub1h5y4Of0W0rI49O8Yki33b325dwhZXaPNcC0kIPplY3JksF24sABMls4
-         OMhDCgZOMQ1tJjDHxDtsbdI4Q2TpKo39LCLC2YUryaijiAk2EjtnfNrwdEQdqEqA+80u
-         NjAQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=WQjNrbCHcIAZdIYKtBvjit0oJv8N4xUsFzxAwIuDoY0=;
-        fh=x5PoqJf2+VGDEs83DurPJmWUGgovlP0Q/058oEv+6O8=;
-        b=mT/6epL6i6Au0QIrwJz1ybCn41eKpMC9/h+0SUQGysnoNLRtUI/pQ4nHnTjnjJJFt9
-         zuMjvjXJqDK08TJrIVbFEW4Aw5l4uNDqoEhqm/ho6icPZKNwnM4tkI7JdyOx4bSCIArB
-         OR4SwvFtX6g8GlKxABSfd8E9fdufZVlY3UvKPQvGnFKgw2uhtLlChFFHhlrvGqqniXZp
-         MK7aiQla+x2k8qeysFRlzZQwpEPqkp7jrYUdiSx/t7JHokMSDzU+1o70TgcIGlx1NF7a
-         SIqix6VkyWlWJoPwHAmPohe4+cEIO674uvugGwcg0Df+cX/dZcdr5AGNYONHMWjI3hR6
-         DAJw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796836629; x=1797441429; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WQjNrbCHcIAZdIYKtBvjit0oJv8N4xUsFzxAwIuDoY0=;
-        b=wTcI/3FqxRdndObxZQ3As6sCoe7eRnLutC5twIf0Y8/fJfYd06ZrfH8vLDie+es2y+
-         LR0yDrNa1Tjxsoab2EaR4liX7KY9rwPhh2U0Z2GzLHB8YmH8ScuESlzTOmTlaSPRTic0
-         algW5VkU+1Ao3DJ/SSJjI2co9K4rRhiE4eiYL3pTwx7XKGaetKFTa69UXL7fPUbB8gU7
-         Txb3S3ulODBzH8dAt6V+idk1RLS7WcT21AFzUoM6tzaqovTnBMTSzT+c+ecU9e0ZaDIz
-         LzKSIsyIarGfsvFLI0KDB6fgGdEkE7Mc6I86ozFiZVYXalxzHGynR/AQu0pceYS4PWhT
-         Q0cA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796836629; x=1797441429;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WQjNrbCHcIAZdIYKtBvjit0oJv8N4xUsFzxAwIuDoY0=;
-        b=Q670PqXP+lpG9jKUCWqcmhos1b0VJ863Nig6CciLJmEr5XS2RmvBhfiSoQcYBVQsPz
-         uO1YD/erXH9Ai2YnvfdggHqVATIVqwOB94jtmiaryzdrddRtmQWgDchXGUAPOxH3B9AR
-         ABD6Cp36PQgSJp87BZyS0nuN6epBWFrW8sRvEo4qnkDKFTMKchm2QUwCRvA1mwJU9kFR
-         KTeDm2OPlwwWWY1pz+MwXzGM1vcS2tdwLNZQF9iYhIUrDdwr2SpdCMCYuej7W1H8MWYi
-         vmP3b41ME8aA/SKiMtWSKVF7ynmDDr4et0W623boph3d2G8ej5veWZAFUmmsI0s5cIvo
-         e6mw==
-X-Forwarded-Encrypted: i=1; AL+hErFHkN/kTDr9KnMIgSIHKdrcFpZs3wBzHhBQrybfPQorwpAMMtSKtOguKHex+FAxu9RBi4IEBrzKpamQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uGULr03h0i6nxyq9FaD+ahlpYpXaK8wHK/kvOj0dMRD4KmiHcNN
-	S6p1WZbPzZ7jEMbRnfIpXAMbyGODqIfwJkf6QJKpyJh4mCnoXOvNCt2i+77Fm+W7qOopbVqzodz
-	ZJaZRq5eIJji8tgDOrnPjapkLZ8MwzNk=
-X-Gm-Gg: AZFdTZdpnnYllMGNU4UA4l/E5sZtBmWAh5nnO0HaR+9qtjCbI3PLbOWEijFtxUv35IH
-	AHceKjb4GPB7uFsDpCNWY/GvtFku4Ffb2L/bQgiVLNm1PVrWRmzdL+KFbWmvxmOSGugaAQZFiCH
-	GWAnrwdNXDx2ssvMHSI5x5St+OHJKvyq/E14FqYQ3hzCzp/LKHMnxw5fh/EbfQsidh8AOvD0Sby
-	8h8iDWz2+GFI0JGt0P5qVZtsUZtXP6aBtGz/JedUs6W7ytuWeAg6sCij1Hxe2+GMjPFEUpH+3pw
-	68FlC7IB3Eg7/TqVoPgKvpamEeHzLZTdCiszJp2RVIOi2p0s9mm21pkf7QqwtsXBtTkJduqLkBr
-	PCADcHIwrFkrfDbuBMbEirEuoK0un6sPLFI7AHNkSaymAJ2G/dv2IPjDh4kT14t1B4N0YDPrSMV
-	zdMnZbaeynN/Fw7tFf3HIe//lo3AnSz2odMvsRyMIUcRZM4d/JHqnqoDCtmVHOr+1gEhINB59zN
-	j4kF3IXhto9v5eibZg/BZttKdc+oC2tZoKhdJWD
-X-Received: by 2002:a17:90b:1dc4:b0:3b0:e2a9:3466 with SMTP id
- 98e67ed59e1d1-3b86f59701cmr3460199a91.16.1796836629170; Wed, 09 Dec 2026
- 09:17:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODNuFES4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B85D1F0092B;
+	Wed,  9 Dec 2026 17:21:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796836911;
+	bh=cokMc9KlBrJv1vgT1X2+eryftWSpsIKJsRTmKVGuvbw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ODNuFES45q8wLWGkxcame2o+z6h8rN5JQ2qsSavmjjlYXRo0oW3Ed4RfjDoczvoon
+	 jbJWGdcGhsGq5C5F//Pezg/QSpUXrYRJzrGs4PdDbvX4xpO2gbCdvdpF9uVZKr90zd
+	 1cem0DYH0o1JHyx/19c/jqLrPV0hgGx38F187/FZGj9QoH7zeYFU26BbkrgFRwxl2o
+	 FdRVeXXnfv1DsneXw2FrwRqYoUyDMkt43SI470K6IBJVBudKnfTnJJr1pkL80IDZ04
+	 ImgGLZZsiGVa3GX4drP9m/GtHv7LVxD8A2vJK1f28j8nD8fl3VzIhJ0dpeWJYlkY1A
+	 Rjmtru4P1+XKA==
+Message-ID: <sashiko-outbox-259267@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] Input: synaptics-rmi4: Support
+ drm_panel_follower
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Konrad Dybcio" <konradybcio@kernel.org>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041@oss.qualcomm.com>
+References: <20261209-topic-rmi4_panel_follower-v2-0-726a9bfd2041@oss.qualcomm.com>
+ <20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,91 +61,243 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-dw-hdmi-qp-bridge_attach-v3-0-088dda295def@gmail.com>
- <20261207-dw-hdmi-qp-bridge_attach-v3-1-088dda295def@gmail.com> <pog4hyl6QQitKUftOCKfUw@sntech.de>
-In-Reply-To: <pog4hyl6QQitKUftOCKfUw@sntech.de>
-From: Joachim Eastwood <joachim.eastwood@gmail.com>
-Date: Wed, 9 Dec 2026 18:16:57 +0100
-X-Gm-Features: Aa3M54rNc6bsmGs70tCnVOnKRHJR53ImbJNb3cHM5SJgLAww5SKJtOHydnD5Deg
-Message-ID: <CAPSPb=uX8A0Q2WwXYSqxU=oEnBEDc04FWz5KzqdjnGJpO6bPqQ@mail.gmail.com>
-Subject: Re: [PATCH v3 1/2] arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58
-To: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>, 
-	Viktor Oreshkin <imselfish@stek29.rocks>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 09 Dec 2026 17:21:51 +0000
 
-Hi Heiko,
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] Input: synaptics-rmi4: heap UAF of tx_buf during devres
+  teardown on unbind
+- [Medium] Input: synaptics-rmi4: redundant suspend in
+  rmi_i2c_panel_unpreparing()
+- [Medium] input: rmi4: unchecked powered state in I2C block transfers
+- [Medium] input: rmi4: synchronous panel_prepared() stalls
+  drm_panel_prepare()
+- [Medium] Input: rmi4: rmi_i2c_probe() devm order powers off before
+  transport remove
+- [Low] Input: synaptics-rmi4: missing kernel-doc fields in struct
+  rmi_i2c_xport
+- [Low] input: rmi4: cleanup mixing in panel_prepared() and probe
+  duplication
+--
 
-On Wed, 9 Dec 2026 at 15:36, Heiko St=C3=BCbner <heiko@sntech.de> wrote:
->
-> Am Montag, 7. Dezember 2026, 22:57:15 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Joachim Eastwood via B4 Relay:
-> > From: Joachim Eastwood <joachim.eastwood@gmail.com>
-> >
-> > Fix HDMI EDID reading by enabling pull-ups on DDC SCL and SDA pins. Wit=
-h
-> > pull-ups enabled reading EDID works fine on two tested TVs. Exactly why
-> > this is necessary for this board is not known. But there must be some
-> > kinda design flaw.
-> >
-> > Fixes: b53864811b35 ("arm64: dts: rockchip: Add H96 Max V58 TV Box base=
-d on RK3588 SoC")
-> > Suggested-by: Viktor Oreshkin <imselfish@stek29.rocks>
-> > Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
-> > ---
-> >  arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts | 8 ++++++++
-> >  1 file changed, 8 insertions(+)
-> >
-> > diff --git a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts b/arch=
-/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-> > index e869f7ecf93ce..8833d04480da5 100644
-> > --- a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-> > +++ b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-> > @@ -348,6 +348,14 @@ hdmi {
-> >               hdmi0_tx_on_h: hdmi0-tx-on-h {
-> >                       rockchip,pins =3D <4 RK_PB1 RK_FUNC_GPIO &pcfg_pu=
-ll_none>;
-> >               };
-> > +
-> > +             hdmim0_tx0_scl: hdmim0-tx0-scl {
-> > +                     rockchip,pins =3D <4 RK_PB7 5 &pcfg_pull_up_drv_l=
-evel_5>;
-> > +             };
-> > +
-> > +             hdmim0_tx0_sda: hdmim0-tx0-sda {
-> > +                     rockchip,pins =3D <4 RK_PC0 5 &pcfg_pull_up_drv_l=
-evel_1>;
-> > +             };
->
-> hmm, not sure if that won't cause problems down the road. With this chang=
-e,
-> the board has two definitions here and in rk3588-base-pinctrl.dtsi .
->
-> And if for whatever reason the node-name in the pinctrl.dtsi changes, all
-> hell breaks looks ;-) .
->
-> So I'd think the pinctrl override should do it via
->
-> &hdmim0_tx0_scl {
->         rockchip,pins =3D <4 RK_PB7 5 &pcfg_pull_up_drv_level_5>;
-> };
->
-> &hdmim0_tx0_sda {
->         rockchip,pins =3D <4 RK_PC0 5 &pcfg_pull_up_drv_level_1>;
-> };
->
-> to prevent any such conflicts.
+commit 20e4f9117475f769b891facce0013d70d74cfae9
+Author: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-I agree. Sashiko complained about this is well.
-Will change it as above and add a small comment on these overrides.
+Input: synaptics-rmi4: Support drm_panel_follower
 
-Sashiko also complained about input-schmitt-enable being removed.
-Currently there is not "pcfg_pull_up_drv_level_x_smt" define, so I
-guess that needs to be added as well.
+This commit adds drm_panel_follower support to the Synaptics RMI4 I2C
+transport driver so that power sequencing and transport registration can
+follow the associated DRM panel.
 
+> diff --git a/drivers/input/rmi4/rmi_i2c.c b/drivers/input/rmi4/rmi_i2c.c
+> index b0b36ddb2760d..bbefd989038aa 100644
+> --- a/drivers/input/rmi4/rmi_i2c.c
+> +++ b/drivers/input/rmi4/rmi_i2c.c
 
-best regards,
-Joachim Eastwood
+[ ... ]
+
+> @@ -40,6 +41,9 @@ struct rmi_i2c_xport {
+> =20
+>  	struct regulator_bulk_data supplies[2];
+>  	u32 startup_delay;
+> +	struct drm_panel_follower panel_follower;
+> +	bool powered;
+> +	bool transport_registered;
+>  };
+
+[Severity: Low]
+struct rmi_i2c_xport has a kernel-doc comment above it, so adding
+panel_follower, powered, and transport_registered without documenting them
+will trigger W=3D1 and scripts/kernel-doc warnings.
+
+[ ... ]
+
+> +static int rmi_i2c_panel_prepared(struct drm_panel_follower *follower)
+> +{
+> +	struct rmi_i2c_xport *rmi_i2c =3D container_of(follower,
+> +						    struct rmi_i2c_xport,
+> +						    panel_follower);
+> +	int error;
+> +
+> +	scoped_guard(mutex, &rmi_i2c->page_mutex) {
+> +		error =3D regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
+> +					      rmi_i2c->supplies);
+> +		if (error)
+> +			return error;
+> +		rmi_i2c->powered =3D true;
+> +
+> +		msleep(rmi_i2c->startup_delay);
+> +
+> +		/* The page-select register is reset when the sensor loses power. */
+> +		error =3D rmi_set_page(rmi_i2c, 0);
+> +	}
+> +	if (error)
+> +		goto err_power_off;
+
+[Severity: Medium]
+Should rmi_i2c_write_block() and rmi_i2c_read_block() check rmi_i2c->powered
+after taking page_mutex?
+
+When the panel unprepares during display blanking, userspace remains active
+and interfaces without suspend gating such as F54 (rmi_f54_buffer_queue() ->
+rmi_f54_request_report()) can still issue RMI4 transfers while the regulato=
+rs
+are disabled, resulting in I2C errors or bus access to an unpowered sensor.
+
+Also, if rmi_set_page() fails here, scoped_guard releases page_mutex with
+rmi_i2c->powered still true before err_power_off runs.
+
+[ ... ]
+
+> +	error =3D rmi_register_transport_device(&rmi_i2c->xport);
+> +	if (error)
+> +		goto err_power_off;
+
+[Severity: Medium]
+Will running msleep(rmi_i2c->startup_delay) and
+rmi_register_transport_device() synchronously in rmi_i2c_panel_prepared()
+stall display bring-up?
+
+drm_panel_prepare() invokes follower callbacks synchronously under
+panel->follower_lock and encoder->bridge_chain_mutex before CRTC and
+backlight enable.  With startup_delay up to 1000 ms, every panel wake is
+delayed by the full touchscreen startup time, and initial bring-up also
+waits for rmi_driver_probe() -> rmi_initial_reset() (an mdelay() of up to
+220 ms) and PDT I2C scans.
+
+Offloading the slow power-up and probe work to a workqueue, similar to
+i2c_hid_core_panel_follower_resume(), would avoid blocking panel enable.
+
+[ ... ]
+
+> +static int rmi_i2c_panel_unpreparing(struct drm_panel_follower *follower)
+> +{
+> +	struct rmi_i2c_xport *rmi_i2c =3D container_of(follower,
+> +						    struct rmi_i2c_xport,
+> +						    panel_follower);
+> +	int error =3D 0;
+> +
+> +	if (rmi_i2c->transport_registered) {
+> +		error =3D rmi_driver_suspend(rmi_i2c->xport.rmi_dev, false);
+> +		if (error)
+> +			dev_warn(&rmi_i2c->client->dev,
+> +				 "Failed to suspend device: %d\n", error);
+> +	}
+> +	rmi_i2c_regulator_bulk_disable(rmi_i2c);
+> +
+> +	return error;
+>  }
+
+[Severity: Medium]
+Can rmi_i2c_panel_unpreparing() call rmi_driver_suspend() when the sensor
+is already suspended and powered off?
+
+drm_panel_prepare() leaves panel->prepared set to true even when a
+follower's panel_prepared callback returns an error.  If a subsequent
+rmi_i2c_panel_prepared() fails (for example in regulator_bulk_enable(),
+rmi_set_page(), or rmi_driver_resume()), rmi_i2c->powered is left false
+while rmi_i2c->transport_registered remains true.
+
+When drm_panel_unprepare() later runs, rmi_i2c_panel_unpreparing() calls
+rmi_driver_suspend() against the unpowered chip, causing I2C errors and
+overwriting f01->old_nosleep with 0 in rmi_f01_suspend().  Checking
+rmi_i2c->powered before suspending would prevent this.
+
+[ ... ]
+
+> +	error =3D devm_add_action_or_reset(&client->dev,
+> +					  rmi_i2c_unregister_transport,
+> +					  rmi_i2c);
+> +	if (error)
+> +		return error;
+> +
+> +	if (drm_is_panel_follower(&client->dev)) {
+> +		rmi_i2c->panel_follower.funcs =3D &rmi_i2c_panel_follower_funcs;
+> +
+> +		if (device_can_wakeup(&client->dev)) {
+> +			dev_warn(&client->dev,
+> +				 "Can't wakeup if following panel\n");
+> +			device_set_wakeup_capable(&client->dev, false);
+> +		}
+> +
+> +		error =3D devm_drm_panel_add_follower(&client->dev,
+> +						     &rmi_i2c->panel_follower);
+> +		if (error)
+> +			return error;
+> +
+> +		return 0;
+> +	}
+
+[Severity: High]
+Can this devm registration order cause a heap use-after-free of
+rmi_i2c->tx_buf during device unbind or module removal?
+
+rmi_i2c_write_block() lazily allocates and resizes rmi_i2c->tx_buf using
+devm_kzalloc(&client->dev, ...).  Because rmi_i2c_unregister_transport and
+devm_drm_panel_add_follower() are now registered before tx_buf is allocated
+(when the panel prepares after probe, or whenever tx_buf grows), devres
+teardown frees tx_buf first in reverse order while leaving rmi_i2c->tx_buf
+and rmi_i2c->tx_buf_size non-zero.
+
+Next, drm_panel_remove_follower() calls rmi_i2c_panel_unpreparing() ->
+rmi_driver_suspend() -> rmi_f01_suspend() -> rmi_write() ->
+rmi_i2c_write_block(), which writes into the freed tx_buf and passes it to
+i2c_master_send().  Allocating tx_buf with kmalloc()/krealloc() and freeing
+it from a devm action registered before transport and panel-follower
+registration would avoid this.
+
+[Severity: Medium]
+Does registering devm_drm_panel_add_follower() after
+rmi_i2c_unregister_transport cut regulator power before transport teardown
+runs?
+
+On unbind while the panel is prepared, devres teardown removes the panel
+follower first, invoking rmi_i2c_panel_unpreparing() ->
+rmi_i2c_regulator_bulk_disable() before rmi_i2c_unregister_transport() runs
+rmi_driver_remove().  Function remove handlers such as rmi_f03_remove() ->
+serio_unregister_port() -> rmi_f03_pt_close() -> rmi_driver_clear_irq_bits()
+then issue I2C writes to the unpowered sensor, causing bus errors and
+possible disconnect timeouts.
+
+> +	error =3D regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
+> +				      rmi_i2c->supplies);
+> +	if (error)
+> +		return error;
+> +	rmi_i2c->powered =3D true;
+> +
+> +	msleep(rmi_i2c->startup_delay);
+> +
+>  	/*
+>  	 * Setting the page to zero will (a) make sure the PSR is in a
+>  	 * known state, and (b) make sure we can talk to the device.
+>  	 */
+> +	mutex_lock(&rmi_i2c->page_mutex);
+>  	error =3D rmi_set_page(rmi_i2c, 0);
+> +	mutex_unlock(&rmi_i2c->page_mutex);
+>  	if (error) {
+>  		dev_err(&client->dev, "Failed to set page select to 0\n");
+> +		rmi_i2c_regulator_bulk_disable(rmi_i2c);
+>  		return error;
+>  	}
+> =20
+> @@ -274,14 +388,10 @@ static int rmi_i2c_probe(struct i2c_client *client)
+>  	error =3D rmi_register_transport_device(&rmi_i2c->xport);
+>  	if (error) {
+>  		dev_err(&client->dev, "failed to register sensor: %d\n", error);
+> +		rmi_i2c_regulator_bulk_disable(rmi_i2c);
+>  		return error;
+>  	}
+
+[Severity: Low]
+Can this non-panel-follower bring-up sequence share a helper with
+rmi_i2c_panel_prepared()?
+
+The explicit rmi_i2c_regulator_bulk_disable() calls on these error paths are
+also redundant because devm_add_action_or_reset() already registered
+rmi_i2c_regulator_bulk_disable() earlier in rmi_i2c_probe().  In addition,
+rmi_i2c_panel_prepared() mixes scoped_guard() with goto-based error
+unwinding, which goes against the cleanup API convention.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-topic-rmi4=
+_panel_follower-v2-0-726a9bfd2041@oss.qualcomm.com?part=3D2
