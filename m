@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796789372;
-	b=oW/I34HsZxEIB+u2PThgY7DkXsMe3P9sveZXu1pbljkgAtU/FPZYHT1kGjvePPlcXhX5
-	 iSd/IssHmw0Zxxq+YE6OYLIPsHfvkyVrx48aCPLXr0i2/P78EsjSFpaU3URK6NzMYnYgp
-	 zv28x9so1i34Ay9KpubrjIz7rFAZrM2aTF/tFcNquQy7U0F6xyF1hX7DG3hyQZC05bJrQ
-	 rAcCIFDnQZe85g9bwDcryo9eGLtT78KRYWBlF6HVtsMZhmIN09YM1HTd4boU3qYhZP2Fb
-	 0AlXmVfMXutSv7cBBLGdIHEYz3A7YaJV4zRCbWxtzlLf2BOdKnhqvVhoFf8k8YvbXkg==
+	t=1796789367;
+	b=yx79Cj7nBDQXltZ2bZVUwAb2eu8i/sVsZuRoBmH6VY93rQCGxujlNFLZUgxGqK5tZ8g/
+	 sEbNk4os8892Y1dfdz4JKQ1aRG2PtX/XJhPeC00vBLRxV971+S/imYM2QEDdHkNbAqmdp
+	 BDN5dK07am1TIRENSJZtNBobpwckLpBgOPBZ+s6AcjQcqE0Iui/C4O5FgSLNlk6enPheE
+	 wcvxXrz5JI/7t0EY/QMKkxBERuWcyXwZOJAO1OfZf2RfmW54Rqp92y6djRl5dBECGt7VA
+	 4ZX4anMHf6Ssxl0eAq4wS9iG5xjkFl/29OLYNs1tnQzRafXwvkurlGiY0GdBYzXbfVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796789367;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=IjX2xd8zv4ElUggjI9PO6UduLlyqiuz926q2+39zQuw=;
-	b=xGuWjvQuraW+hKTa8Fn9tZgWsr2sjo9+PhaVrTiQqxgHUGfhiGw66iux/CRX+He8rJLP
-	 UckKdtX33SSkz37i+0x0tCldL/IioI3raW3bCCaxuG0Kp9PesutCSf4lGHTPsdRw1Scoc
-	 C/R1dse1SeRCTcyg+vwgooIAp3IQW4wb2/+SNz3aMw/RX38Su6FnO5NF/iLHMpM5lUxG9
-	 /YxMpSj6kLZS4DAt0f3Bs+Upu2ET4E9IakdPJdL7nfhybkLoF97sw9GxlCPkxZRm1z6bx
-	 qiGReqw6kUSnmGuHM2fmuudconQ7kSowDA1hkcYMcSqhS56TNizqmwug1r7m9cXLndA==
+	bh=YVS6n+aizS2ROrz8PgFmgJXb4nQeVEcyvMap9JI+/0s=;
+	b=DTA2cJ2UtDpdwEcBQiBtURYupMdH4cJFq7NwBW7Lj4i9pO1r8ew6FPQbb+uNI6ywoZpt
+	 flaazJ6UMUA9Dfd/iL1qrxvqYtOZYJI5UIx2no4qiMH5MrnfVPuXWxzDHCDlbSwAK/4o8
+	 UzZ8rGuSzZcuPFO2jWCwIkozE77wXAOJ+L+vBuisb7Rtw5zAVok+i0XysA0MCNor9cSKV
+	 oeRrxdidNMzaKrkq+w5PqhipVeAf7QfX2PYQWDa6HLQMhFfoQctTW4DgZzJxHM9czQowL
+	 VBlyhFJMo/xVLKSlTWGKD+L3wzyi5aZ0AGx2JYbvTheNdTJIdYzOyd6pY7Djv66rc8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=aqR19z5B;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=KxRhEbBl;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE06760A2605;
-	Wed,  9 Dec 2026 04:09:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE06760A2605
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26126606A333;
+	Wed,  9 Dec 2026 04:09:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26126606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=aqR19z5B
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=KxRhEbBl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796789370;
-	bh=lVfZ/F6qaAyqL9zfzQNVT6kb/gpnSy+7ycMBf5NvBIc=;
+	s=mail; t=1796789365;
+	bh=xv94GUSXBzqCawhsnMPZ41hWHtZCCCMixobeg0pCYIA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=aqR19z5BuAqzDDrjO5X15kgUpF7wViiBFikfJlWjGiQWbzi+Iz3tBCF3BPwRyV2Qi
-	 jimuVsZy4PsElEKNhlaSUAFzcZFsu8vij3xL5HgQa5mYi5fS7Z0gFs5tzpEC1+Ezju
-	 sZWbXYd0GKa4/m2ASXNfSjUBdb2nz9YHWnvpExErm2nh8JN6K0Q9aQY8MJ6PVoPDMh
-	 7hULWyDB3t1qY7tCMiL1GGkoOz5bWvaY2k2tiRE/UOwZO5of6WBu3MBLdxPDFIpxp4
-	 WcQSUOfilpkt3HHwSrZKLPoO8yxNlyndR64pzmg0XPluxASppN5IamD6mjPm4tqwOb
-	 lMFxv9pY+87XQ==
+	b=KxRhEbBlL+fjywIn3aVJrmB/jH4HcbR13y6SgwZph9Ga5CFPker9U/M8CQAOR+875
+	 xE5A3VXVXTYnsQKFyhUgw3Txg7Ewkg4I3iaX9BUEYPv0i1GvGONetGW/xUiec4Ru7H
+	 Kx2tSTEiqLIFU5zbGkwGDMN76nmWtlCLJka/uNtIg4D2t7yrGZ8PrtGpBSPSyt3e7h
+	 tcth0p42+5FkCpDx/pyt7wnXdsmNU1i6CCsx+YWaATHRaZsPrNehj0OjBSZmRGXVro
+	 KExgay6CKa3IAHbvWilIk45H293Xud3ztn2BlWg1xcychucbXOQflSysde8q94J7N8
+	 n3J3vbEDXOT2g==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4BE7D17E0939;
-	Wed, 09 Dec 2026 05:09:30 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9984A17E0A07;
+	Wed, 09 Dec 2026 05:09:25 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 09 Dec 2026 06:09:18 +0200
-Subject: [PATCH net-next 17/23] dt-bindings: net: aeonsemi,as21xxx: Add
- AS22xxx Ethernet PHY
+Date: Wed, 09 Dec 2026 06:09:12 +0200
+Subject: [PATCH net-next 11/23] net: phy: as21xxx: Add macro for PHY driver
+ entries
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-as21xxx-gen2-v1-17-f38c790f65bb@collabora.com>
+Message-Id: <20261209-as21xxx-gen2-v1-11-f38c790f65bb@collabora.com>
 References: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
 In-Reply-To: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
 To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
@@ -80,71 +80,260 @@ Cc: kernel@collabora.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-AS22xxx is the next generation of Aeonsemi 10G PHYs.  It reports the PHY
-ID 0x7500 0x94a1 while no firmware is loaded and, unlike the AS21xxx,
-this ID is preserved after the firmware is running.
+The as21xxx_drivers entries differ only by PHY ID and name, yet every
+callback has to be repeated in each entry.  Such duplication is verbose
+and easy to get out of sync when adding new models or callbacks.
 
-Document the new ID and require firmware-name for it as well.
+Add the AEON_PHY_DRIVER() macro to define the common part once.  The
+first entry, which matches the PHY before the firmware is loaded, is
+left expanded, as it deliberately provides only the match callback.
 
-While at it, drop the stale 0x7500 0x7500 ID from the description, as
-the AS21xxx exposes 0x7500 0x9410 while no firmware is loaded.
+As a side effect, the per-model PHY_ID_AS21*B1 defines are dropped,
+since the IDs are now passed directly to the macro, and the model legend
+comment is moved next to the macro and renamed accordingly.  The entries
+are also sorted by PHY ID.
+
+No functional change intended.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- .../devicetree/bindings/net/aeonsemi,as21xxx.yaml    | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ drivers/net/phy/as21xxx.c | 209 +++++++++-------------------------------------
+ 1 file changed, 38 insertions(+), 171 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/net/aeonsemi,as21xxx.yaml b/Documentation/devicetree/bindings/net/aeonsemi,as21xxx.yaml
-index 69eb29dc4d7b..14f4cc96b357 100644
---- a/Documentation/devicetree/bindings/net/aeonsemi,as21xxx.yaml
-+++ b/Documentation/devicetree/bindings/net/aeonsemi,as21xxx.yaml
-@@ -4,17 +4,22 @@
- $id: http://devicetree.org/schemas/net/aeonsemi,as21xxx.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
+index 7cf49ee54ee6..221199857827 100644
+--- a/drivers/net/phy/as21xxx.c
++++ b/drivers/net/phy/as21xxx.c
+@@ -130,27 +130,6 @@
+ #define AS21XXX_MDIO_AN_C22		0xffe0
  
--title: Aeonsemi AS21XXX Ethernet PHY
-+title: Aeonsemi AS21XXX and AS22XXX Ethernet PHYs
+ #define PHY_ID_AS21XXX			0x75009410
+-/* AS21xxx ID Legend
+- * AS21x1xxB1
+- *     ^ ^^
+- *     | |J: Supports SyncE/PTP
+- *     | |P: No SyncE/PTP support
+- *     | 1: Supports 2nd Serdes
+- *     | 2: Not 2nd Serdes support
+- *     0: 10G, 5G, 2.5G
+- *     5: 5G, 2.5G
+- *     2: 2.5G
+- */
+-#define PHY_ID_AS21011JB1		0x75009402
+-#define PHY_ID_AS21011PB1		0x75009412
+-#define PHY_ID_AS21010JB1		0x75009422
+-#define PHY_ID_AS21010PB1		0x75009432
+-#define PHY_ID_AS21511JB1		0x75009442
+-#define PHY_ID_AS21511PB1		0x75009452
+-#define PHY_ID_AS21510JB1		0x75009462
+-#define PHY_ID_AS21510PB1		0x75009472
+-#define PHY_ID_AS21210JB1		0x75009482
+-#define PHY_ID_AS21210PB1		0x75009492
+ #define PHY_VENDOR_AEONSEMI		0x75009400
  
- maintainers:
-   - Christian Marangi <ansuelsmth@gmail.com>
+ #define AEON_MAX_LEDS			5
+@@ -1269,6 +1248,34 @@ static int as21xxx_match_phy_device(struct phy_device *phydev,
+ 	return ret;
+ }
  
- description: |
--  Aeonsemi AS21xxx Ethernet PHYs requires a firmware to be loaded to actually
--  work. The same firmware is compatible with various PHYs of the same family.
-+  Aeonsemi AS21xxx and AS22xxx Ethernet PHYs require a firmware to be loaded
-+  to actually work. The same firmware is compatible with various PHYs of the
-+  same family.
- 
--  A PHY with not firmware loaded will be exposed on the MDIO bus with ID
--  0x7500 0x7500 or 0x7500 0x9410 on C45 registers.
-+  A PHY with no firmware loaded will be exposed on the MDIO bus with ID
-+  0x7500 0x9410 on the C45 registers for the AS21xxx family and with ID
-+  0x7500 0x94a1 for the AS22xxx family.
++/* AS21xxx Model Legend
++ * AS21x1xxB1
++ *     ^ ^^
++ *     | |J: Supports SyncE/PTP
++ *     | |P: No SyncE/PTP support
++ *     | 1: Supports 2nd Serdes
++ *     | 2: Not 2nd Serdes support
++ *     0: 10G, 5G, 2.5G
++ *     5: 5G, 2.5G
++ *     2: 2.5G
++ */
++#define AEON_PHY_DRIVER(_id, _model)					\
++	{								\
++		PHY_ID_MATCH_EXACT(_id),				\
++		.name			= "Aeonsemi " #_model,		\
++		.probe			= as21xxx_probe,		\
++		.match_phy_device	= as21xxx_match_phy_device,	\
++		.read_status		= as21xxx_read_status,		\
++		.get_features		= as21xxx_get_features,		\
++		.config_aneg		= as21xxx_config_aneg,		\
++		.validate_aneg		= as21xxx_validate_aneg,	\
++		.led_brightness_set	= as21xxx_led_brightness_set,	\
++		.led_hw_is_supported	= as21xxx_led_hw_is_supported,	\
++		.led_hw_control_set	= as21xxx_led_hw_control_set,	\
++		.led_hw_control_get	= as21xxx_led_hw_control_get,	\
++		.led_polarity_set	= as21xxx_led_polarity_set,	\
++	}
 +
-+  An AS21xxx PHY switches to a model specific PHY ID once the firmware is
-+  running, while an AS22xxx PHY keeps exposing 0x7500 0x94a1.
+ static struct phy_driver as21xxx_drivers[] = {
+ 	{
+ 		/* PHY expose in C45 as 0x7500 0x9410
+@@ -1280,156 +1287,16 @@ static struct phy_driver as21xxx_drivers[] = {
+ 		.name		= "Aeonsemi AS21xxx",
+ 		.match_phy_device = as21xxx_match_phy_device,
+ 	},
+-	{
+-		PHY_ID_MATCH_EXACT(PHY_ID_AS21011JB1),
+-		.name		= "Aeonsemi AS21011JB1",
+-		.probe		= as21xxx_probe,
+-		.match_phy_device = as21xxx_match_phy_device,
+-		.read_status	= as21xxx_read_status,
+-		.get_features	= as21xxx_get_features,
+-		.config_aneg	= as21xxx_config_aneg,
+-		.validate_aneg	= as21xxx_validate_aneg,
+-		.led_brightness_set = as21xxx_led_brightness_set,
+-		.led_hw_is_supported = as21xxx_led_hw_is_supported,
+-		.led_hw_control_set = as21xxx_led_hw_control_set,
+-		.led_hw_control_get = as21xxx_led_hw_control_get,
+-		.led_polarity_set = as21xxx_led_polarity_set,
+-	},
+-	{
+-		PHY_ID_MATCH_EXACT(PHY_ID_AS21011PB1),
+-		.name		= "Aeonsemi AS21011PB1",
+-		.probe		= as21xxx_probe,
+-		.match_phy_device = as21xxx_match_phy_device,
+-		.read_status	= as21xxx_read_status,
+-		.get_features	= as21xxx_get_features,
+-		.config_aneg	= as21xxx_config_aneg,
+-		.validate_aneg	= as21xxx_validate_aneg,
+-		.led_brightness_set = as21xxx_led_brightness_set,
+-		.led_hw_is_supported = as21xxx_led_hw_is_supported,
+-		.led_hw_control_set = as21xxx_led_hw_control_set,
+-		.led_hw_control_get = as21xxx_led_hw_control_get,
+-		.led_polarity_set = as21xxx_led_polarity_set,
+-	},
+-	{
+-		PHY_ID_MATCH_EXACT(PHY_ID_AS21010PB1),
+-		.name		= "Aeonsemi AS21010PB1",
+-		.probe		= as21xxx_probe,
+-		.match_phy_device = as21xxx_match_phy_device,
+-		.read_status	= as21xxx_read_status,
+-		.get_features	= as21xxx_get_features,
+-		.config_aneg	= as21xxx_config_aneg,
+-		.validate_aneg	= as21xxx_validate_aneg,
+-		.led_brightness_set = as21xxx_led_brightness_set,
+-		.led_hw_is_supported = as21xxx_led_hw_is_supported,
+-		.led_hw_control_set = as21xxx_led_hw_control_set,
+-		.led_hw_control_get = as21xxx_led_hw_control_get,
+-		.led_polarity_set = as21xxx_led_polarity_set,
+-	},
+-	{
+-		PHY_ID_MATCH_EXACT(PHY_ID_AS21010JB1),
+-		.name		= "Aeonsemi AS21010JB1",
+-		.probe		= as21xxx_probe,
+-		.match_phy_device = as21xxx_match_phy_device,
+-		.read_status	= as21xxx_read_status,
+-		.get_features	= as21xxx_get_features,
+-		.config_aneg	= as21xxx_config_aneg,
+-		.validate_aneg	= as21xxx_validate_aneg,
+-		.led_brightness_set = as21xxx_led_brightness_set,
+-		.led_hw_is_supported = as21xxx_led_hw_is_supported,
+-		.led_hw_control_set = as21xxx_led_hw_control_set,
+-		.led_hw_control_get = as21xxx_led_hw_control_get,
+-		.led_polarity_set = as21xxx_led_polarity_set,
+-	},
+-	{
+-		PHY_ID_MATCH_EXACT(PHY_ID_AS21210PB1),
+-		.name		= "Aeonsemi AS21210PB1",
+-		.probe		= as21xxx_probe,
+-		.match_phy_device = as21xxx_match_phy_device,
+-		.read_status	= as21xxx_read_status,
+-		.get_features	= as21xxx_get_features,
+-		.config_aneg	= as21xxx_config_aneg,
+-		.validate_aneg	= as21xxx_validate_aneg,
+-		.led_brightness_set = as21xxx_led_brightness_set,
+-		.led_hw_is_supported = as21xxx_led_hw_is_supported,
+-		.led_hw_control_set = as21xxx_led_hw_control_set,
+-		.led_hw_control_get = as21xxx_led_hw_control_get,
+-		.led_polarity_set = as21xxx_led_polarity_set,
+-	},
+-	{
+-		PHY_ID_MATCH_EXACT(PHY_ID_AS21510JB1),
+-		.name		= "Aeonsemi AS21510JB1",
+-		.probe		= as21xxx_probe,
+-		.match_phy_device = as21xxx_match_phy_device,
+-		.read_status	= as21xxx_read_status,
+-		.get_features	= as21xxx_get_features,
+-		.config_aneg	= as21xxx_config_aneg,
+-		.validate_aneg	= as21xxx_validate_aneg,
+-		.led_brightness_set = as21xxx_led_brightness_set,
+-		.led_hw_is_supported = as21xxx_led_hw_is_supported,
+-		.led_hw_control_set = as21xxx_led_hw_control_set,
+-		.led_hw_control_get = as21xxx_led_hw_control_get,
+-		.led_polarity_set = as21xxx_led_polarity_set,
+-	},
+-	{
+-		PHY_ID_MATCH_EXACT(PHY_ID_AS21510PB1),
+-		.name		= "Aeonsemi AS21510PB1",
+-		.probe		= as21xxx_probe,
+-		.match_phy_device = as21xxx_match_phy_device,
+-		.read_status	= as21xxx_read_status,
+-		.get_features	= as21xxx_get_features,
+-		.config_aneg	= as21xxx_config_aneg,
+-		.validate_aneg	= as21xxx_validate_aneg,
+-		.led_brightness_set = as21xxx_led_brightness_set,
+-		.led_hw_is_supported = as21xxx_led_hw_is_supported,
+-		.led_hw_control_set = as21xxx_led_hw_control_set,
+-		.led_hw_control_get = as21xxx_led_hw_control_get,
+-		.led_polarity_set = as21xxx_led_polarity_set,
+-	},
+-	{
+-		PHY_ID_MATCH_EXACT(PHY_ID_AS21511JB1),
+-		.name		= "Aeonsemi AS21511JB1",
+-		.probe		= as21xxx_probe,
+-		.match_phy_device = as21xxx_match_phy_device,
+-		.read_status	= as21xxx_read_status,
+-		.get_features	= as21xxx_get_features,
+-		.config_aneg	= as21xxx_config_aneg,
+-		.validate_aneg	= as21xxx_validate_aneg,
+-		.led_brightness_set = as21xxx_led_brightness_set,
+-		.led_hw_is_supported = as21xxx_led_hw_is_supported,
+-		.led_hw_control_set = as21xxx_led_hw_control_set,
+-		.led_hw_control_get = as21xxx_led_hw_control_get,
+-		.led_polarity_set = as21xxx_led_polarity_set,
+-	},
+-	{
+-		PHY_ID_MATCH_EXACT(PHY_ID_AS21210JB1),
+-		.name		= "Aeonsemi AS21210JB1",
+-		.probe		= as21xxx_probe,
+-		.match_phy_device = as21xxx_match_phy_device,
+-		.read_status	= as21xxx_read_status,
+-		.get_features	= as21xxx_get_features,
+-		.config_aneg	= as21xxx_config_aneg,
+-		.validate_aneg	= as21xxx_validate_aneg,
+-		.led_brightness_set = as21xxx_led_brightness_set,
+-		.led_hw_is_supported = as21xxx_led_hw_is_supported,
+-		.led_hw_control_set = as21xxx_led_hw_control_set,
+-		.led_hw_control_get = as21xxx_led_hw_control_get,
+-		.led_polarity_set = as21xxx_led_polarity_set,
+-	},
+-	{
+-		PHY_ID_MATCH_EXACT(PHY_ID_AS21511PB1),
+-		.name		= "Aeonsemi AS21511PB1",
+-		.probe		= as21xxx_probe,
+-		.match_phy_device = as21xxx_match_phy_device,
+-		.read_status	= as21xxx_read_status,
+-		.get_features	= as21xxx_get_features,
+-		.config_aneg	= as21xxx_config_aneg,
+-		.validate_aneg	= as21xxx_validate_aneg,
+-		.led_brightness_set = as21xxx_led_brightness_set,
+-		.led_hw_is_supported = as21xxx_led_hw_is_supported,
+-		.led_hw_control_set = as21xxx_led_hw_control_set,
+-		.led_hw_control_get = as21xxx_led_hw_control_get,
+-		.led_polarity_set = as21xxx_led_polarity_set,
+-	},
++	AEON_PHY_DRIVER(0x75009402, AS21011JB1),
++	AEON_PHY_DRIVER(0x75009412, AS21011PB1),
++	AEON_PHY_DRIVER(0x75009422, AS21010JB1),
++	AEON_PHY_DRIVER(0x75009432, AS21010PB1),
++	AEON_PHY_DRIVER(0x75009442, AS21511JB1),
++	AEON_PHY_DRIVER(0x75009452, AS21511PB1),
++	AEON_PHY_DRIVER(0x75009462, AS21510JB1),
++	AEON_PHY_DRIVER(0x75009472, AS21510PB1),
++	AEON_PHY_DRIVER(0x75009482, AS21210JB1),
++	AEON_PHY_DRIVER(0x75009492, AS21210PB1),
+ };
+ module_phy_driver(as21xxx_drivers);
  
-   This can be done and is implemented by OEM in 2 different way:
-     - Attached SPI flash directly to the PHY with the firmware. The PHY
-@@ -54,6 +59,7 @@ select:
-           - ethernet-phy-id7500.9472
-           - ethernet-phy-id7500.9482
-           - ethernet-phy-id7500.9492
-+          - ethernet-phy-id7500.94a1
-   required:
-     - compatible
- 
-@@ -73,7 +79,9 @@ if:
-   properties:
-     compatible:
-       contains:
--        const: ethernet-phy-id7500.9410
-+        enum:
-+          - ethernet-phy-id7500.9410
-+          - ethernet-phy-id7500.94a1
- then:
-   required:
-     - firmware-name
 
 -- 
 2.56.0
