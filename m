@@ -1,89 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838039;
-	b=tBk3YPrIie/6OdF2Go+ueWo+TrXRnbs+w/JzNheiqioqb2kyGrLAeUolG1HMqMgMg/w5
-	 1ujA3pa1T0Uj8z5EbxFGxn6I4+QxZBiL1nANRgtwPqF/Wu5C+dNmv7khoxrzXTnYlejjA
-	 rEeNJT7EAAHFIHZpEpWU+TiRhMQ71luvabzYslgIK3obDg82lEkC/qGB5jG4O2coDMTB+
-	 rUVxTG3Z2QG0ZTpQ7/IiH8o9DK8v9pYC+bkK+JAna08MEk9V8xwsw9Y+JBp81PBzkS7k+
-	 CUB7sKPNZZgwVqJrwhekFsn68kl9p8eMbR+WHChqCczrdt8CKNLjYZ+zmzhTwohqUnQ==
+	t=1796838070;
+	b=fiAUexnFe41XmUCom4q5XRZs8oq01+SROEAWKlfSU2qbLInNN5BbUdwNebtv6e7cDqfS
+	 4ahbYARB/518Fl6u17P0p1clc8tzdi9OCMUvKtSH/JkDZxwckMVM6q2WGD4XpEY0LYAsQ
+	 gwRm2a9t60fEbR69vELfnZ6d4PSS3DYPfYRGYpJ6ZZXnI/2JixJrMjqPDGFYheImKTyUu
+	 716zyD/muc8BRW5PCUdBvRni07KqAYAWEPriNiLmVcRNVp5zC2mwzesERihEKjNlzLrHY
+	 uYAVW4XP61rW3BFoubTxcNqP1sFUt6t+k9AKYZfj3GHzx3xEkBwVMWkH1QJfF+oUAfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838039;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7wRI3FuE8xdow4xCfssu/alvLe1lMgGQ8FQNMN9n3GY=;
-	b=wh4EyMjLKxnc+B25U7n4kXoIXE6cNjd3sbv6V8TRI9gNESJKFTjyLICjyBEhYeNBUCK1
-	 V0dAHIlPkOmipvnWY4XJ7x7uyCDioqaIeEEcN5GbMOzcw+zRnoQ12o7fUDdjA5+5slxCA
-	 6P6NCsIK6Q96wUffotDU6j7q9RyTjoVhhePMVy08I46U8w+4rZiOjiuNvUykFzMXmy3Ug
-	 tZimzedHze/rUW9ejL3UNfNWsJqP016wHWDin1w28rWXEDPZCly7gWFpQqEV5XuB89XuV
-	 GTvAC0vq7T/NUgX48C7q/JgjLFWrqfmvcSHy9QCWQ/u7LT3/tDQGOZ8lkuiKt0c0jKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838070;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1z9FNKesH6Jo4jHsjj0Lg62xAiWVD16hEtnoXYN2n3E=;
+	b=LZWvf4VrAJEdx5t+jHCiQcqof7SWysEYgcXyKlQA24UF4/Or1kJtG84gBiXeE71OJ3Dd
+	 z+4j7ZNcVZPaRWxllHyUMGedSr9H012s5w0Vw1NQyd5diervmXzpw5+sRU/8qZ2jTtsnq
+	 X3x1MvDr6GLOSnEeXhFCHGWAzVWrf3qtzOV9cf+PqUcf2Jb5SWqZyyIjDiBYLGYeqGX/7
+	 OCOy19PHrLUNYSF5QyQdeAhWiwhhchWRDq1hcLQg/CasTBQXsvdioLfExXKNS+eJjZ3F4
+	 a9kKLKnZBjuAY72fPsN3+65y2GIYFRaioNAwQUjzwJIYF8R5pJldLwTGx9w/7GbLrNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=YVo+wdtP;
-	arc=none smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XcNrX/g7";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5380606A330
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 17:40:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5380606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBE9606A31D;
+	Wed,  9 Dec 2026 17:41:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=YVo+wdtP
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-6df5e315bd1so1093721eaf.2
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 09:40:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796838038; x=1797442838; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7wRI3FuE8xdow4xCfssu/alvLe1lMgGQ8FQNMN9n3GY=;
-        b=YVo+wdtPxfS3MbhS2pbF0KpdIY46TpPzn/G7x+oDSI+YB8UiaKVMntf3BesUErSNfY
-         Qxe8i+Z5so9ZIq/2Tow6P6I4kqraBp8l56jRR2SaqnhYLwNq95BFVtiGJ5vkvgn53wA0
-         u4XeKs5+B6WhdLNXLi86VQvfODZ1aezEB2FchGzPzncrUPBS8hMg+badr0xG0FA7WknI
-         UKoKErTls8Am6Ih+u9c3ArLd/0ZN7o4Y9ZAe4CShaWos3if2MI2e7+5jbUr+sKXE43Dg
-         NPeS5deZmJC4iaSI0rAIqwwana0CD2LmSSsasigtpSf9IUKKayKpF6ZiWkoy7W6SY74W
-         JR4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796838038; x=1797442838;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7wRI3FuE8xdow4xCfssu/alvLe1lMgGQ8FQNMN9n3GY=;
-        b=PIIrxIcR6cqhdgrzXwvKElaEZkaJZMqbiNCgZNSFy5KM0emaPBzVxCSVj1MfIGT2UG
-         bIcunoRmsCnGDLXS8crLUS9c7CvFf3wFGwidbs8hjqDXLCmb0skJ/yF03tk9E3vLb9LP
-         MMmuq1zB0PKD3c4wEqP8kq+eXVUvo8kIY0xQShW99GLrCDObUu4nbfgWQothywAByZiH
-         RRv+YfnXd6W7vjBXwx5avtQeFcaZHhv7yqzuVFEvVGGjyTIEIhb5BgzJmd/AmLoyZLyr
-         zYraRhcxfUZTmxwR69fjkK8BaKLv3hqTte7LguwbwWNKwDjPny3j8upUwKqbNOlLTQOa
-         qrkg==
-X-Forwarded-Encrypted: i=1; AL+hErH+l3ryZIN2KH/DchcroRkKBe7/5/pcf6SF8zinejy2xsk7epZXl98XHhE+8/CCueeiqR5hVZ9jSom2@vger.kernel.org
-X-Gm-Message-State: APuU4Z9vdmMCiN5MhFyoehgC6+9OVBprWtUUWnOijEd2dMVWOR9LeWxk
-	obx/FPWR6bgNt+cHOHtBJWUrGJ1arwsEMMXq8QTHUa3BOb0Ax0nAHrU6IsICHZ7fhTG73U55Yyf
-	REr7pO4I=
-X-Gm-Gg: AZFdTZcjIbE2CILpN3is/rZ0X5CuZyL6fbjy6G2V5WRMWAWerISVXyuwGCGe3+bwZEn
-	m6VwGasB3o798BA4HQH5yUPmWXEa8rtskos43jNa8KirM/OYTgyZQpW7wCDxVPmobqZvbfIVIzI
-	pvwu+yHjvcYYAMEp8OcVCddcKfwvOzGJlWClTak3H3pFrCfxemWuZ7EDGqW8QYxg0mS4tXRrrhr
-	GpQO//bhJ8jyu3E0gnigi7Vamj8kNIrrPN+DzFOOeFQXT3oJfKz7BZnZ5lDSEKrpef+fGYGGP0A
-	nOfeOKdLmwEAnvWOi9/gUxxX9oxvWQNuiXA1/+kj22jtHeqvHVma0BKrbDwtwXg5KWRGtgCwii6
-	BgyJkPkMgpZvJVQ1WB78peeaBYr/LeOxXsBHxsqibEox+rtY20y1WpAy1ie0yojCjX6f4q0QP9I
-	PAzTY5q3FS+eJcz29Grop7GaglJZwh812AT9B7PR2n7kNmbVlebF4IILYP5SfP92rmN638/BSQ0
-	X/D64zDA6CwOmESm7KyBRyTu0HeMlXMhS8XAoHmGZaQlKod7NzEILo5eiYJActzHTnhZiLxcqyN
-	3byhxUzhFCTkTX0r2Y8M1hL/bxW4+1Q=
-X-Received: by 2002:a05:6820:7087:20b0:71a:f583:67e2 with SMTP id 006d021491bc7-71c299b7506mr1878149eaf.18.1796838037899;
-        Wed, 09 Dec 2026 09:40:37 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c1038851sm2383534fac.12.2026.12.09.09.40.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 09:40:37 -0800 (PST)
-Message-ID: <810a0313-3f93-406f-b4e2-8a34294e95d7@riscstar.com>
-Date: Wed, 9 Dec 2026 11:40:36 -0600
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcNrX/g7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E9CA1F0092B;
+	Wed,  9 Dec 2026 17:41:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796838070;
+	bh=1z9FNKesH6Jo4jHsjj0Lg62xAiWVD16hEtnoXYN2n3E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XcNrX/g7LGxCwZ+i/bgwrRw+HJif8DLbGfJsNhY9dTokmhA2pQoOSuy0NW+f+aspG
+	 z1vnuo3XV3glqStPHlKHSFgfcmjwfKXoree9aBT2YtDkPhAQ6L5Nsh2UaM211bx0r5
+	 l//374LVQQds+co7bPZWM+Fg9Mat8KDAb6dLbFWLsFbwikLvlfLsG9zp+91Y3DBaKB
+	 vSEL5IO9M5u/1etgccrhGs8TSiMVgk1kZun5xiAKmw0zeC0z+PAS8Hke3Kk3kNS02i
+	 Jb/h8XgBekjs/igHvaoUxAaManC5Vjeazr9IGYTPXxXQ4qb5oYJKE2IA9/FK4/tHwy
+	 wWGf61PXkZQ7w==
+Date: Wed, 9 Dec 2026 17:41:04 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Aleksa Paunovic <aleksa.paunovic@htecgroup.com>
+Cc: "devnull+aleksa.paunovic.htecgroup.com@kernel.org" <devnull+aleksa.paunovic.htecgroup.com@kernel.org>,
+	"alex@ghiti.fr" <alex@ghiti.fr>,
+	"anup@brainfault.org" <anup@brainfault.org>,
+	"aou@eecs.berkeley.edu" <aou@eecs.berkeley.edu>,
+	"chao-ying.fu@globalfoundries.com" <chao-ying.fu@globalfoundries.com>,
+	"conor+dt@kernel.org" <conor+dt@kernel.org>,
+	"conor.dooley@microchip.com" <conor.dooley@microchip.com>,
+	"daniel.lezcano@kernel.org" <daniel.lezcano@kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	Djordje Todorovic <Djordje.Todorovic@htecgroup.com>,
+	"inochiama@outlook.com" <inochiama@outlook.com>,
+	"krzk+dt@kernel.org" <krzk+dt@kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-riscv@lists.infradead.org" <linux-riscv@lists.infradead.org>,
+	"palmer@dabbelt.com" <palmer@dabbelt.com>,
+	"palmer@sifive.com" <palmer@sifive.com>,
+	"paul.walmsley@sifive.com" <paul.walmsley@sifive.com>,
+	"pjw@kernel.org" <pjw@kernel.org>,
+	"radu@rendec.net" <radu@rendec.net>,
+	"robh@kernel.org" <robh@kernel.org>,
+	"tglx@kernel.org" <tglx@kernel.org>,
+	"vladimir.kondratiev@mobileye.com" <vladimir.kondratiev@mobileye.com>
+Subject: Re: [PATCH v5 0/8] Add support for MIPS P8700
+Message-ID: <20261209-enchanted-divided-03d45fe30f09@spud>
+References: <20261202-p8700-dts-v5-0-9d8829ef4841@htecgroup.com>
+ <6e9699b5-d98f-485b-9f3f-4c18ae2da053@htecgroup.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,36 +77,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] PCI: of: introduce
- of_pci_update_endpoint_node_ranges()
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, bhelgaas@google.com,
- krzk+dt@kernel.org, conor+dt@kernel.org, daniel@riscstar.com,
- mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
- linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Andrea della Porta <andrea.porta@suse.com>,
- Rob Herring <robh@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>
-References: <20261209172420.GA1662172@bhelgaas>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <20261209172420.GA1662172@bhelgaas>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="QKzCqCQrs5yQzB/Y"
+Content-Disposition: inline
+In-Reply-To: <6e9699b5-d98f-485b-9f3f-4c18ae2da053@htecgroup.com>
 
-On 12/9/26 11:24 AM, Bjorn Helgaas wrote:
->> But maybe that can be addressed whenever the need actually
->> presents itself?
-> OK by me.
+--QKzCqCQrs5yQzB/Y
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Great!
+On Wed, Dec 09, 2026 at 03:07:04PM +0000, Aleksa Paunovic wrote:
+> On 12/2/26 16:21, Aleksa Paunovic via B4 Relay wrote:
+> > The MIPS P8700 is a multi-core RISC-V microprocessor system, supporting
+> > both single-cluster and multi-cluster configurations. [1]
+> > This series adds full description of the platform,
+> > including the Boston FPGA board configured with a P8700 bitfile.
+> >
+> > The P8700 cores support the RV64GCZba_Zbb (G =3D IMAFD) Standard ISA,
+> > with a caveat: the A extension is only partially supported, and all ZAA=
+MO
+> > extension instructions are emulated on the SBI level. The device tree
+> > intentionally does not reflect this fact. Vladimir Kondratiev's series
+> > improves performance by directly substituting AMO instructions with LR/=
+SC. [4]
+> > The two patchsets do not depend on one another.
+> >
+> > The board itself is the same board as 'img,boston', configured with a d=
+ifferent
+> > bitfile [3]. The Boston board has been supported since commit 6e62a8880=
+29b
+> > ("MIPS: generic: Support MIPS Boston development boards") (thanks to Ma=
+ciej for finding the ref).
+> >
+> > I tested this series both on QEMU and a Boston board
+> > configured with a single P8700 CPU,
+> > after applying the necessary U-Boot changes.
+> > We are planning on upstreaming these as well.
+> >
+> > Following the discussion in [2], I decided to drop the 'gf' prefix for =
+all compatibles
+> > and to rework the aclint-mtimer binding.
+> >
+> > I plan to apply the whole series to the tree in the MAINTAINERS entry.
+> Hi,
+>=20
+> Are we expecting more reviews on the dts and MAINTAINERS patches (patch 6=
+ and 7),=A0
+> since those don't have any tags yet? Or should I go ahead and send a PR a=
+s I mentioned above?
 
-I'm working on sending one more update on this series (today).
-The main things I'm revising is the descriptions, including
-the subject lines (as you requested).  For now I am not
-planning to revise the pci-ep-bus binding.
+I would not expect to see anything more on those, send the PR ideally
+this week to Arnd and the soc folks please.
 
-Thank you.
+Thanks,
+Conor.
 
-					-Alex
+--QKzCqCQrs5yQzB/Y
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmSsAAKCRB4tDGHoIJi
+0pqNAQCnQAuY50f1YR7VPADT/HRPaPRa8wCBu9BhDU4M20TKyQEAmRwOwtSYVSvx
+AFL7HNP9FjsmoPZQFy20M0qLmfS0nQw=
+=u6HN
+-----END PGP SIGNATURE-----
+
+--QKzCqCQrs5yQzB/Y--
