@@ -1,49 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811658;
-	b=hGk4M8NKSVHxn/TNTnRxANfzrXGAKVon54ssRpZnmqTZFLsjxZUaRIJtHN+IYGLLvg98
-	 0i5x0c4DmHSL60KKN0n3QZwDZCi8L6IVA1//5bCqwUXcEFS7lKWnXzwxFhCznQEkPr+NC
-	 YxyukXB6vAb7d/DH1VgG5wv21tweobX8a3oTR6WsTa5i+sIgRw9YAHNfO83/oZ3iE1yXW
-	 2zw4UE7E5IHyQQxpQMNpUBPL3HDWY1ksUAjz8hcvy7Syy3gVijIh/Q1JBBCdrGoZYYe+V
-	 BERWCsrYw+DBJpgZzQJHJgbRit3u5JTuSjjBWZ25lE832CK319/u6fcGOltIcffaYNw==
+	t=1796811864;
+	b=kbL8mO4fUTirskAkjE0wwXW9Pt0Ihky3aqGmv+a7fjIFJ7mmIpVTV9v9jt0Yi/HmH8jO
+	 o8V5Wu1hbFiD4UC1rwGEu0xK980n/j9yMBtHLv6v0zK6bKu2wg7y/UcLGr+YiQrz86QEF
+	 9i9bivPPujrKinCt6r12SLyIXGoqzJbu0zGX0dRCAmN8pKNoKYnwTpMoZ/TQE8nFEN1hf
+	 wkSLGNyIpPE6jZUdrnVNH9wdj/x1Du3wL1kwbE75lvfVwtybiDa6swIGobab4gf/S4+3j
+	 VeuNAI+EfE5XCZbS3L7Fps4hiu6BF2U5f0yArMoKdDvRVXQXS+Elx+h7sAs17bG3vqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811658;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=NPJeui3GTV8Jf/ICeh2Ji4CwCN/s697lN1vbVmV2EcI=;
-	b=BPmqLJQPEoaAx89emvn+U+RKOig62gTMs3rNExtLP8qUuHHiIhZbVvzvn4e6gWAoggjq
-	 PvIfbHKNlWh6rRDBMOl3VzFCrZQZxitCpwvdtR34UTvyor7oS/bpodKK+utq/U4VILH0p
-	 ulCFz82myxUlCLR1Qc8T6DsGjLDms3LhddZnAH2aZwn/NRWUjcJ2h+UaK3aHeP68PWPaf
-	 zkK4pSebuIUd9SEWDH6paPtY0duHtUaVzyUgdkf/J3pCyWaby5ij75FeGFU0M2G72YVVl
-	 N4TZoJ/zWCCrF+eRMsOT91Ch9+uETrMLogNJIpD+izwVYDZqBjK49Ijxff4ScexQt1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811864;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=5Xe5d6QjJi7EbFKujBy8cT4mnyI1TSpqaOppmG/tvUU=;
+	b=UWYgjMv9AodDSY2E9JGIxWlPsZUK0AAf4bwY9rWk+JWEMKb6o/TmeyLKseem+z+sj+Y/
+	 xrg1hO4dcTExUtaS6EvWUd874zwvKsTwCirwgPtgrT6WEyBXwxsIb0MAUKfzIO1btbGFd
+	 gD86G1ySA6J+2OF2aHZERqJXtn1x9+8o1CGKyIwWMZRVUzxU2iV81xVzdUSIdQso8AnuW
+	 Ycv1iZKYciLPUskTlGeNrPSLN4PtRh4s8f+Pr5UgzTlF55Rm4Tl2J4CSlCucQW/XHqXwy
+	 42wCn7Cx+hF6LoYMY3GQXX7ROEWupWXOVHrszOUy/HROskD93afb3T3m0LaGIFaw0qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XBZIOohF;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B315F606A31D;
-	Wed,  9 Dec 2026 10:20:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B315F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AtL5VmlL;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A3D5606A334
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 10:24:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A3D5606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XBZIOohF
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DF6AE1476;
-	Wed,  9 Dec 2026 02:20:53 -0800 (PST)
-Received: from [10.57.34.15] (unknown [10.57.34.15])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7B2973F7B4;
-	Wed,  9 Dec 2026 02:20:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796811656; bh=KBQUysf1fB/UNhDyDket8HlS51NVxNrQTottDOaxliU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=XBZIOohFpXQtO2RvlICzEavk3sYTLFKIjHuKFNOucjJoMjUw+qoJhrCGT2Pwr5B9w
-	 WmWEemZsC4EeFaDAER8drXwWSC0M7sTturlKzWPh4VyQ7PUCoI6h3mXJNh0Yz0vmjZ
-	 DHH7CnXWAuaWSFj5/ytWIiPUIOT3szL9e6oOP60Y=
-Message-ID: <f809b55b-52e4-4a45-baaf-92213bf8596e@arm.com>
-Date: Wed, 9 Dec 2026 10:20:52 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AtL5VmlL
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491846221ffso756354f8f.3
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 02:24:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796811862; x=1797416662; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5Xe5d6QjJi7EbFKujBy8cT4mnyI1TSpqaOppmG/tvUU=;
+        b=AtL5VmlLQuRmB3S28622vPfiUl9tuQrCLGTme3Ci18f7Nj/4bSohFz8qrnMjb8PzMs
+         hl5MA6XfjGiiE5x7B884NBQUimUQeK3Ucr3OvH9aELmcQdFb5Xjkv8gFWsQ2wFOFkLnw
+         x6s2soOf1pJX5A7hykdg+UqaLzpfOCMFl92liaQNC9GAXJm/6KosWJT1rAkjdrOM5cFS
+         HatWbAW4QAJukOhceB6Y/iJOU+i5KImUvC/DLyC6jP20o4CsCieDgubljHfCVI3e2ns1
+         AXeets2Q105H7Wy6LUw/DYZ0gzMEbQyHhGzKXxrIWMVWWzJe3fx7oNgbTzZk4P5JvHz8
+         olXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796811862; x=1797416662;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5Xe5d6QjJi7EbFKujBy8cT4mnyI1TSpqaOppmG/tvUU=;
+        b=jnQToUNrPdfWgrEXyplGFN7yVDt9dVPsiIiJZhDmPFIorPLFfA7BKVGyYuTwn0t2D5
+         SnzdZfabK3vE0ZWk8weTpBRm+x3gN7JW7ODVAVlaw95rN4zJqcYsIseSgVv+yi+nmV3i
+         u0dC1hxbQD4jYYCMO3Txk7Iu8DmRkAKXVq2JkPD6vGvmXUqabL1LRb+oubjVyXJr/7ez
+         rBPKz7K6h7Q8ZXOiuF7EiWIEf1OJwGiFAtf/W8GsF3T2w+6/hxg4d7/InTwvShluKB4n
+         NPqsp/sFuQcWyL39HJuvY5NUNB8czWnF+RvgiBY5+rV4iv2uQ8nAILCy6Rw5eSkDcEKX
+         n5Lg==
+X-Forwarded-Encrypted: i=1; AL+hErEG5gjkajv4fxlYVjywf2zOK+n8qLSNPmDmIQD3gqI9NaLiRxubtqMrTVEjDWy8faS1Dfa6EJLE7SwW@vger.kernel.org
+X-Gm-Message-State: AB4q+uFg46ixN0S4AtNoD6IicOCZNjspipcBVb+xGWLfQVLc+hh4I1om
+	SnYdVmuOQzZZ/DLMxD3D/trSugz/WiGHo+ztNYiHKRElLJRN15kN8IKYVB486JCK
+X-Gm-Gg: AZFdTZcvR6fTS+aCdirtBneFmyPEghOQfLe9xCyDnv7NylSt7Vwulh5WcIpKotoN4bF
+	QVw4ltUWa7RgOzCmEu4WkvDEn/w/SNwMN0Nj5LT0kPhAvOySl9JX2tOQejZeViVlXvgH8F8deJv
+	qSRrUJsutwZqBweC3yKZuPMBnMphCBPsS8whO45P+OM1/U7bXHYkX7Ox1QC5h+3E2qFU/voSFoq
+	burE4LsXMm9tKcdop2fPhBkS2WezU9eZW3bW6Va9rIYqE3LfH/H1uppITCQHxDlxjV62DyRxWVs
+	Q5yKYMPXFD+XZKNiSAbq/6/lUbe2waftg9xDVks4B3srx/yG2pbazLXbOt6irxpUT0wqRlRcQpf
+	KuSCeWAvk24uef6vl0bL+6HCja8M9SuSFM+27t2K6jNgljk+3E90/hfC1GdeH9+8ljHaMAsS2L4
+	0iqayro7aywN+wPKXtFGKXdN64tH3GcmczE5hvZt2WmnZ4p75iAMlw0EASM5naFelO6JC7WJn7l
+	/B25sTOX1IB9rGwhM905jOELS3lHp70H6F6JXFYrW2KBOtgVdD/ksgAVDEVCfC5Amv6crM8OJLy
+	bK818sX9cEDstDM6IYghafF18Iz52Io5nJvxd7b3oB70BdsCVew0Im0vKo1HZeJq+c8+hnv/wgV
+	0UbXuWNiVn5vM1d9vFz5OgiNoAfgwhw==
+X-Received: by 2002:a05:6000:2483:b0:4d0:6857:b988 with SMTP id ffacd0b85a97d-4e04cf727d0mr4297934f8f.52.1796811861749;
+        Wed, 09 Dec 2026 02:24:21 -0800 (PST)
+Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298adfc2sm5275704f8f.48.2026.12.09.02.24.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 02:24:21 -0800 (PST)
+From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
+Subject: [PATCH v4 0/8] of: property: Make fw_devlink follow GPIO, PWM and
+ clock nexus maps
+Date: Wed, 09 Dec 2026 11:24:15 +0100
+Message-Id: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,230 +93,140 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v19 7/8] qcom-tgu: Add timer/counter functionality for TGU
-Content-Language: en-GB
-To: Songwei Chai <songwei.chai@oss.qualcomm.com>, andersson@kernel.org,
- alexander.shishkin@linux.intel.com, mike.leach@linaro.org,
- konrad.dybcio@oss.qualcomm.com, james.clark@arm.com, krzk+dt@kernel.org,
- conor+dt@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-arm-msm@vger.kernel.org, coresight@lists.linaro.org,
- devicetree@vger.kernel.org, gregkh@linuxfoundation.org,
- songchai@qti.qualcomm.com, Jie Gan <jie.gan@oss.qualcomm.com>
-References: <20261117073305.3854951-1-songwei.chai@oss.qualcomm.com>
- <20261117073305.3854951-8-songwei.chai@oss.qualcomm.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261117073305.3854951-8-songwei.chai@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAE8sGWsC/3XNQQ7CIBCF4as0rMUwU6XFlfcwLhAGS9TWgGIb0
+ 7uLJhqN6fJ/yXxzZ5GCp8hWxZ0FSj76rs2xmBXMNLrdE/c2N0OBUigB3N24pXT07YG31F8jD6T
+ twE29VJWQOwHKsnx8DuR8/4I329yNj5cuDK8/CZ7rm8QpMgEXXNaOQClJVa3XWdCW+rnpTuyJJ
+ vyCQExCmCGotKnR7ghR/kPlBwKB01CZIWelAwMVgbS/0DiOD2SaCMhQAQAA
+X-Change-ID: 20260901-fw-devlink-nexus-ready-c859706b019d
+To: Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>
+Cc: "Miquel Raynal (Schneider Electric)" <miquel.raynal@bootlin.com>, 
+ Frank Li <Frank.li@oss.nxp.com>, 
+ Kieran Bingham <kieran.bingham@ideasonboard.com>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney@redhat.com>, 
+ Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Geert Uytterhoeven <geert@linux-m68k.org>, 
+ Leonardo Costa <leonardo.costa@toradex.com>, 
+ Frieder Schrempf <frieder.schrempf@kontron.de>, devicetree@vger.kernel.org, 
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Ernest Van Hoecke <ernest.vanhoecke@toradex.com>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ stable@vger.kernel.org, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
 
-On 17/11/2026 07:33, Songwei Chai wrote:
-> Add counter and timer node for each step which could be
-> programed if they are to be utilized in trigger event/sequence.
-> 
-> Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
-> Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
-> ---
->   .../ABI/testing/sysfs-bus-amba-devices-tgu    |  14 ++
->   drivers/hwtracing/qcom/tgu.c                  | 120 +++++++++++++++++-
->   drivers/hwtracing/qcom/tgu.h                  |  39 ++++++
->   3 files changed, 172 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-> index c30b58166a0f..71187071cbc8 100644
-> --- a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-> +++ b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-> @@ -37,3 +37,17 @@ Description:
->   		(RW) Set/Get the default next action for a specific step of the
->   		TGU. This is the last register of the condition select region
->   		and is applied when none of the numbered select registers match.
-> +
-> +What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_timer/reg[0:1]
-> +Date:		November 2026
-> +KernelVersion:	7.5
-> +Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
-> +Description:
-> +		(RW) Set/Get the timer value with specific step for TGU.
-> +
-> +What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_counter/reg[0:1]
-> +Date:		November 2026
-> +KernelVersion:	7.5
-> +Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
-> +Description:
-> +		(RW) Set/Get the counter value with specific step for TGU.
-> diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
-> index dc4e60380565..5045c0f344d0 100644
-> --- a/drivers/hwtracing/qcom/tgu.c
-> +++ b/drivers/hwtracing/qcom/tgu.c
-> @@ -63,6 +63,10 @@ static int calculate_array_location(struct tgu_drvdata *drvdata,
->   			reg_index = drvdata->num_condition_select - 1;
->   		return step_index * (drvdata->num_condition_select) +
->   			reg_index;
-> +	case TGU_COUNTER:
-> +		return step_index * (drvdata->num_counter) + reg_index;
-> +	case TGU_TIMER:
-> +		return step_index * (drvdata->num_timer) + reg_index;
->   	default:
->   		break;
->   	}
-> @@ -105,6 +109,12 @@ static ssize_t tgu_dataset_show(struct device *dev,
->   	case TGU_CONDITION_SELECT:
->   		return sysfs_emit(buf, "0x%x\n",
->   				drvdata->condition_select[index]);
-> +	case TGU_TIMER:
-> +		return sysfs_emit(buf, "0x%x\n",
-> +				drvdata->timer[index]);
-> +	case TGU_COUNTER:
-> +		return sysfs_emit(buf, "0x%x\n",
-> +				drvdata->counter[index]);
->   	default:
->   		break;
->   	}
-> @@ -150,6 +160,14 @@ static ssize_t tgu_dataset_store(struct device *dev,
->   		tgu_drvdata->condition_select[index] = val;
->   		ret = size;
->   		break;
-> +	case TGU_TIMER:
-> +		tgu_drvdata->timer[index] = val;
-> +		ret = size;
-> +		break;
-> +	case TGU_COUNTER:
-> +		tgu_drvdata->counter[index] = val;
-> +		ret = size;
-> +		break;
->   	default:
->   		ret = -EINVAL;
->   		break;
-> @@ -199,6 +217,18 @@ static umode_t tgu_node_visible(struct kobject *kobject,
->   		if (tgu_attr->reg_num < drvdata->num_condition_select - 1)
->   			return attr->mode;
->   		break;
-> +	case TGU_COUNTER:
-> +		if (!drvdata->num_counter)
-> +			return SYSFS_GROUP_INVISIBLE;
-> +		if (tgu_attr->reg_num < drvdata->num_counter)
-> +			return attr->mode;
-> +		break;
-> +	case TGU_TIMER:
-> +		if (!drvdata->num_timer)
-> +			return SYSFS_GROUP_INVISIBLE;
-> +		if (tgu_attr->reg_num < drvdata->num_timer)
-> +			return attr->mode;
-> +		break;
->   	default:
->   		break;
->   	}
-> @@ -249,6 +279,30 @@ static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
->   				drvdata->base + CONDITION_SELECT_OFFSET(i, j));
->   		}
->   	}
-> +
-> +	for (i = 0; i < drvdata->num_step; i++) {
-> +		for (j = 0; j < drvdata->num_timer; j++) {
-> +			index = calculate_array_location(drvdata, i, TGU_TIMER, j);
+This series fixes an fw_devlink supplier-resolution problem reported by
+Leonardo Costa while using a Devicetree nexus to describe GPIO and PWM
+resources routed through an LVDS connector. Consumers referencing the
+nexus could remain deferred because fw_devlink linked them to the nexus
+rather than to the providers selected by gpio-map and pwm-map. [1]
 
-minor nit: Since you are respinning, it would be good to use meaningful
-loop variables, for all loops. e.g.
+GPIO, PWM and clock consumer APIs use of_parse_phandle_with_args_map()
+to resolve specifiers through gpio-map, pwm-map and clock-map
+properties. The corresponding fw_devlink parsers use direct phandle
+parsing instead. Given a consumer which references a nexus, the consumer
+API and fw_devlink therefore resolve the reference to different nodes:
 
-	for (step = 0; step < drvdata->num_step; step++)
-		for (timer = 0; ...)
+  consumer API:  consumer -> nexus -> mapped provider
+  fw_devlink:    consumer -> nexus
 
-And similarly for the "prio" rity. It may be even fine to use:
+A nexus is a translation node rather than the resource provider and need
+not have a driver. The link to it can consequently remain unresolved and
+defer the consumer even though the mapped provider is available.
 
-s, t, p, rather than i, j, k which is confusing when you see how they 
-are used in the functions.
+Make the fw_devlink GPIO, PWM and clock parsers use the same map-aware
+resolver as their consumer APIs. The resolver also handles valid direct
+references by returning the original provider when no map is present.
+Use dedicated exact-name and suffix declaration macros to opt these
+bindings into map-aware parsing without changing unrelated property
+parsers. Retain GPIO's existing exclusions and compatibility handling.
 
+Since fw_devlink runs the resolver for every consumer when its device is
+created, patch 1 first fixes a stack buffer overflow in the resolver
+when the provider referenced by the consumer has more than
+MAX_PHANDLE_ARGS cells.
 
+The regression tests call the OF add_links operation and verify that a
+mapped reference creates exactly one link to the provider selected by
+the referenced map entry, not to the nexus. They also cover valid direct
+references. The GPIO tests exercise all property spellings recognized by
+fw_devlink, including the deprecated singular and unprefixed forms.
 
-> +
-> +			if (index == -EINVAL)
-> +				goto exit;
-> +
-> +			writel(drvdata->timer[index],
-> +				drvdata->base + TIMER_OFFSET(i, j));
-> +		}
-> +	}
-> +
-> +	for (i = 0; i < drvdata->num_step; i++) {
-> +		for (j = 0; j < drvdata->num_counter; j++) {
-> +			index = calculate_array_location(drvdata, i, TGU_COUNTER, j);
-> +
-> +			if (index == -EINVAL)
-> +				goto exit;
-> +
-> +			writel(drvdata->counter[index],
-> +				drvdata->base + COUNTER_OFFSET(i, j));
-> +		}
-> +	}
->   	/* Enable TGU to program the triggers */
->   	writel(1, drvdata->base + TGU_CONTROL);
->   exit:
-> @@ -260,7 +314,8 @@ static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
->   {
->   	int num_sense_input, num_prio_regs, num_step;
->   	int num_condition_decode, num_condition_select;
-> -	u32 devid;
-> +	int num_timers = 0, num_counters = 0;
-> +	u32 devid, devid2;
->   
->   	devid = readl(drvdata->base + CORESIGHT_DEVID);
->   
-> @@ -308,6 +363,21 @@ static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
->   		num_condition_select = TGU_MAX_CONDITION_SELECT;
->   	}
->   	drvdata->num_condition_select = num_condition_select;
-> +
-> +	devid2 = readl(drvdata->base + CORESIGHT_DEVID2);
-> +
-> +	if (TGU_DEVID2_TIMER0(devid2))
-> +		num_timers++;
-> +	if (TGU_DEVID2_TIMER1(devid2))
-> +		num_timers++;
-> +
-> +	if (TGU_DEVID2_COUNTER0(devid2))
-> +		num_counters++;
-> +	if (TGU_DEVID2_COUNTER1(devid2))
-> +		num_counters++;
-> +
-> +	drvdata->num_timer = num_timers;
-> +	drvdata->num_counter = num_counters;
->   }
->   
->   static int tgu_enable(struct tgu_drvdata *drvdata)
-> @@ -487,6 +557,38 @@ static const struct attribute_group tgu_common_grp = {
->   		.name = "step" #step "_condition_select" \
->   	})
->   
-> +#define STEP_TIMER(step_index, reg_num) \
-> +	tgu_dataset_rw(reg##reg_num, step_index, TGU_TIMER, reg_num)
-> +
-> +#define STEP_TIMER_LIST(step_index) \
-> +	{STEP_TIMER(step_index, 0), \
-> +	 STEP_TIMER(step_index, 1), \
-> +	 NULL                       \
-> +	}
-> +
-> +#define TIMER_ATTRIBUTE_GROUP_INIT(step)\
-> +	(&(const struct attribute_group){\
-> +		.attrs = (struct attribute*[])STEP_TIMER_LIST(step),\
-> +		.is_visible = tgu_node_visible,\
-> +		.name = "step" #step "_timer" \
-> +	})
-> +
-> +#define STEP_COUNTER(step_index, reg_num) \
-> +	tgu_dataset_rw(reg##reg_num, step_index, TGU_COUNTER, reg_num)
-> +
-> +#define STEP_COUNTER_LIST(step_index) \
-> +	{STEP_COUNTER(step_index, 0), \
-> +	 STEP_COUNTER(step_index, 1), \
-> +	 NULL                         \
-> +	}
+The clock patch fixes aacc54c67869 ("clk: Add support for clock nexus dt
+bindings"), which was merged in v7.4-rc1. The series applies to
+next-20261203.
 
-Same as the previous ones.
+Tested with:
+  - The CONFIG_OF_UNITTEST cases under QEMU/x86_64: all passed. With the
+    fw_devlink parser changes reverted, exactly the six mapped consumer
+    cases fail.
+  - W=1 builds of each patch on arm64, including the OF unittest data
+  - Toradex Verdin iMX8M Plus hardware using a connector nexus for the
+    display GPIO and PWM resources (v2, same fw_devlink changes): the
+    display probes successfully
 
-With the above addressed:
+[1] https://lore.kernel.org/all/juuc4af7ndbajcl7gzf4tg5qz2q2j5tt3rvql4jbauradujrre@gc5nbdhhixaf/
 
-Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 
-Suzuki
+---
+Changes in v4:
+- Patch 1: check list_size against ARRAY_SIZE() and add a BUILD_BUG_ON()
+  for the array sizes instead of using MAX_PHANDLE_ARGS (Herve)
+- Rename DEFINE_SUFFIX_NEXUS_PROP(), DEFINE_SIMPLE_NEXUS_PROP() and
+  parse_nexus_prop() to DEFINE_SUFFIX_MAP_PROP(), DEFINE_SIMPLE_MAP_PROP()
+  and parse_map_prop(): "nexus" names the node, the properties are maps
+  (Saravana)
+- Tests: drop the fwnode_links_purge() before add_links, the test nodes
+  have no fwnode links at that point (Saravana)
+- Collected tags
+- Rebased onto next-20261203; aacc54c67869 ("clk: Add support for clock
+  nexus dt bindings") is in mainline since v7.4-rc1, so patch 7 is now
+  Cc stable
+- Link to v3: https://lore.kernel.org/r/20261020-fw-devlink-nexus-ready-v3-0-fd6f1c17e16d@toradex.com
+
+Changes in v3:
+- New patch 1 fixing a stack overflow in
+  of_parse_phandle_with_args_map() (Uwe)
+- Tests: route map entries to different providers and reference a
+  non-first entry with non-zero cells (Herve)
+- Collected R-b tags
+- Rebased onto next-20261014
+- Link to v2: https://lore.kernel.org/r/20260910-fw-devlink-nexus-ready-v2-0-17ac82dbe226@toradex.com
+
+Changes in v2:
+- Split the unit tests into per-resource follow-up commits
+- Added clock nexus as well because the clock nexus series was merged:
+  https://lore.kernel.org/all/20260807-schneider-v7-2-rc1-eip201-upstream-v5-0-8785f9531cf0@bootlin.com/
+- Link to v1: https://lore.kernel.org/r/20260902-fw-devlink-nexus-ready-v1-0-68fe1996e78a@toradex.com
+
+---
+Ernest Van Hoecke (8):
+      of: base: Fix stack overflow in of_parse_phandle_with_args_map()
+      of: property: fw_devlink: Follow GPIO nexus maps
+      of: property: fw_devlink: Report unsupported supplier linking
+      of: unittest: Test fw_devlink with GPIO nexus maps
+      of: property: fw_devlink: Follow PWM nexus maps
+      of: unittest: Test fw_devlink with PWM nexus maps
+      of: property: fw_devlink: Follow clock nexus maps
+      of: unittest: Test fw_devlink with clock nexus maps
+
+ drivers/of/base.c                           |  6 +++
+ drivers/of/property.c                       | 53 ++++++++++++++-----
+ drivers/of/unittest-data/tests-phandle.dtsi | 81 +++++++++++++++++++++++++++++
+ drivers/of/unittest.c                       | 78 +++++++++++++++++++++++++++
+ 4 files changed, 205 insertions(+), 13 deletions(-)
+---
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+change-id: 20260901-fw-devlink-nexus-ready-c859706b019d
+
+Best regards,
+--  
+Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+
