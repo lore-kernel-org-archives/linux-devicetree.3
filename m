@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799845;
-	b=2oEsrhqkYw0BEUENUhCYw9E+PXLUWstkb1athhvxGJ2ArsYNUld5RGMxno7maZd/xy/g
-	 sT+DWoVEnp9ijtchYQK4KzHg4nKpxY9E+IrV4GHb7ToX830a/eDja/O8rU+xEiKpT329X
-	 UrZv0azpeb68gmJl+h1jb5jTKbIZ8ByZ2HQFfDcZNEGctNCOZlA8Ivad7lsgk2bgBdHS+
-	 e+dOtCWJgwosaqcx6CMjXaQb0AYwk1ylA8XSZ1TyV4iKnIHAQ78KQkHWYWOM7bSfjVJzp
-	 Q3IgYowqdiahzqckVlZJtX5rQFoZIaMyeMi7gPoEF7lHlFIIrSrrd4DSAiaxWc4Xc0A==
+	t=1796799849;
+	b=eUyBfWnUD4qAUvdX0wFXTIsTwL3pqsRJBNiUFMHSQk+mkZEAKiCLjkkA17b3t13hNTWG
+	 32SR9tpwwKooU24ulr6bOPBP+B1Ecuj1mpg5ptHzQcuNm9zOA/psFCG7kPQK5DuGdc97R
+	 u/xVLSFW1QDHXQ5kfoDYdk9C8mgknZjavJQ5Sdr94wGFspbGWigC2jWBcfqJOQ+OPDbns
+	 9MAlH//YNfh0UCsflyfuVf5udfQ7aWEstN9fK1qYILGnH1tSHL+K8NXT4vE80tsL94jjN
+	 gyp6Sa5I2PlntIJBTAaUowlkjQSyG6RyPXRv+HbqADM+6XYv/OvyQ4KzFeoWVnBlc3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799849;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=XGh3/vOSLhu7bOGMJcv/A74YqdD7sTcDX1snt4L+7QI=;
-	b=hpe8MRXB04olNwjLnVprDXfmIbU/2Si0T779D+2bM8fYquFaMlgfQjzQm6H0PvvBAB5t
-	 JoAjvOEL6BXtKqaIe97yYJJUHK8QE9/XHmERVEoqFn59wrQYM3xUjWBCynrB8yJK6fcew
-	 oiIkkDqs3F7ddOJRftpTNdUovk91dTetMk6I94agbQsAIOGmqiyKUs6KZXjMMluFFUAGV
-	 flk9Vgn8WqMQ8BiOfaZCYXqCGmHFFVkXvd+pEmlzIpOyXq4dmCj72UOBxi9ReOrgknecS
-	 oducWaw4ShTKWNthKzyGc8Eov+w/q37MOVthIdKkIWK4BXKkYddPdNElzP2lctEcMlQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Ez+ejKoa98McFBh0fNPKVQL1lf2+DBkMHU3DlQ6f5PA=;
+	b=x2UUzWL+2OZfa3J3iIOTCOBj66+O3WjyksXUrAJ/JeW0MAq+1nzcgDWfbMiq7ghi6Nlj
+	 okaVgZ1fXCINirUuHu7ecdnL6IypdaLGyI7fWphKdirjT91vBRQMiPkHjYGBnV+21cVT3
+	 8jiD9XFaDmJ5Mz6JTC7k6HuJ2lJQJABCRYFctKCdj7oFumdMf0W8kdQOi6fjZTVJ/eRJc
+	 7Yl+YNx6X6xecM0a07RwOVPX1jQxouAd7LWfipXdakbwEzpCZY/1kGAeLC0EL3AWCg8VC
+	 uZdC0WsCpy8HYf2fo7sycuIFmKQfFo8vvIyztIeqRIFCX/q+WfanKxOELuhJbzoUcXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iMxMI3BH;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Otdygh54;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BPk4fYAz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MPrHVI6U;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 884AA606A336
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 07:04:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 884AA606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E12D9606A338
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 07:04:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E12D9606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iMxMI3BH;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Otdygh54
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B94IewH3868109
-	for <devicetree@vger.kernel.org>; Wed, 9 Dec 2026 07:04:03 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BPk4fYAz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MPrHVI6U
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B94lYg9495566
+	for <devicetree@vger.kernel.org>; Wed, 9 Dec 2026 07:04:08 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=XGh3/vOSLhu7bOGMJcv/A7
-	4YqdD7sTcDX1snt4L+7QI=; b=iMxMI3BHVEiB9Tvan7UwekV+oCfkWhIc2+/xw3
-	RGt/VdtBGJCl1O+DO7pEkxxIH77cpLThVvwqHggFiRks5wd4RZyCIAkXn+H+SV7P
-	tspUccQHLvTpwOSPsREDIJomDHAKCOwfnFmRK9AXo/aiThpoRvSh/tjuEguwYBSF
-	+6JgTIkcZWW8MW4q3jgh0+Frr+qZ2ZOQHvqdWzmRQ8h20sDi0ZEMT3/pv9Pi/FnT
-	1sB4ymZOI4OkE+tWj0b2oPib/ynvYvAJr4KmhQoGVUhLW6GWw9Q//y4sD4lxdjAv
-	pmmEGqbk9h8GlrWrYjIcq3/ZXv4pcVatd2QPbGRqO8Rt2Mfw==
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqh1aay3-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Ez+ejKoa98McFBh0fNPKVQL1lf2+DBkMHU3DlQ6f5PA=; b=BPk4fYAzbKeM6wFy
+	c4p1OX/O+SF7UyT1OE5VYAmzULdpfhV+tLYThnEPH/toFNpyru3xr4iILbqnrAPV
+	3/3hv57oF9A/lBr+6cs+K6mOo4zU50bjwEES7UjMYbNezPTICIeFeLy5SLhMxWJ/
+	FnKkMyLD1WphTFM/NKcibK0JzLBX8TR7W9DA2HxcbLOKm9x9LAqfGIjxvz6Y9m6H
+	3M87fALn4zW2HMwzF+zX0JHo2kXYKZV46ZZ6zHAiqex831i4KLjRTkg4eYn/L99X
+	tgaur2RxanRCMzOS7YefO8fbT8VLS1t4LbvfHxqCWF589wj4HcjHY7anjAgEvl4q
+	vSXrMA==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jej2j3x0n-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 07:04:03 +0000 (GMT)
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b56c696405so2097455c88.1
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 23:04:03 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 07:04:08 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3425098ae4bso1893909eec.0
+        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 23:04:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796799842; x=1797404642; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=XGh3/vOSLhu7bOGMJcv/A74YqdD7sTcDX1snt4L+7QI=;
-        b=Otdygh54MY7vsLQJ++VFphJdxU1hIr8tiK3FPglgW+uZkDakS10X9p8aP6lpcjaa2X
-         +rxxJIGdXw3EjhUeonH9rkvKefZWsK8fv1Ip+7AEHcZBXO9sEzLOxD2+3sGa74aJq/wz
-         LDfNVQz1pZ32xrPPrBhun3nGLHE7N4Nlp0zKUP/pUuuMYyysVwZZZQkxKMjG5QrUiOdA
-         LSdZ5OsOY42PL/uRtq1vjuRZY8nuMOGUHHJfyIg3jRFeA1hBJAxJDrarqZZXqn2hdZkv
-         yWPS4YJ7B2DES3UP2sVtP50iVi6n9jnVmapAiPRw7K0U6S9Azf+TooPTX1SfNIZS8o7q
-         aOoQ==
+        d=oss.qualcomm.com; s=google; t=1796799847; x=1797404647; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ez+ejKoa98McFBh0fNPKVQL1lf2+DBkMHU3DlQ6f5PA=;
+        b=MPrHVI6UDUAjtuBtqYatWVAFIzyUrm1pQ32SnjxGtH46DehxuCsYd0EzE5vAHiFZ6G
+         TCqjmoa6aG4r7bitnXAdxcv3pvLbk7TQsqnBsWF9Pe5l8bmmFq8eXrnvFg8+1E/5YUkt
+         4QcYI2LZ9vhc/Gi05SD5P9SPDGI3T8VWnAT2MmEI4sJujLtuv88bdNJ9og9Gb1dCziTm
+         R6XzhwqHfzNrKP+dmF+Upm1amC5Qqw9JlqiaEVXwWySphQFgKDL+mY8mRdiuk8cqUiM8
+         wvFJsTHUpMsufZCfCMeEW9Ef/1M9lm8Z9q4KnKv2ZD0H8kAitJi0ljx1X6w2yoFkDoeb
+         Bzng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796799842; x=1797404642;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=XGh3/vOSLhu7bOGMJcv/A74YqdD7sTcDX1snt4L+7QI=;
-        b=yPztHvZgZYBOHjWmI+cmFWCUVix0KlxhGepJCdyivqPAZYKx0E40I9J+7ACQIp9zvJ
-         D+tMQzciZdpx5RvgoMmJ+KLX5Iyrjv7QNkwcQy5yg0Cky7ZN7SmzhjhfBC/SaNwyiXjS
-         ohVBZvkFRNJQV2gHFuFltycHJE7tmD8M7wRRjx3Kc8b6+0EMBJRrhmdRybS7MO5yX8Xo
-         eGSd//SbzIPsrnlKYI4kNyMG2GnL+qR9u/92/DpvQLiNI0cBjsTO9c/fg52rOdoT4bOW
-         1UzrlOZ+qDWMer+yW2g2yja9ukh03bpcXAAOM6OYowP7eEC/BITSA8kfoeqVLYeD/Jco
-         EMLQ==
-X-Forwarded-Encrypted: i=1; AL+hErECLwwmS2+Zvx1PQFEXCyuxFRwLuE3beyg6HDo0chR+zUxdk/n//78jfSFm3Hkjz8dZ0ai9kYDL5on3@vger.kernel.org
-X-Gm-Message-State: APuU4Z8+V6uKbN2UyuPDFUGoXkSxi7GYpVREewZVaLvOzjUChWGFpnpi
-	eGGuLI8sNcLW+tS6VfvVpJFardLdbMZmwCTQtIZ1hMxkhvbVnS2HFcSV3+Ty3BEr3riSa6zj7TM
-	RoiFZm25+ASRzqZ8EpVawkJUiI136rHBzNt+FgB/u1ETgrwY0E9Uu4YkfFWa6UeLX
-X-Gm-Gg: AZFdTZfUU11NAZrZp9rdAE5JJ75NaioTYA0ld3SpvhzXM/m4v3tHD4gkAgKEUepVbrr
-	qH96cnXA1lW0r7hRSxTgEZZNhwvgJwV1M3Y7TRENdnbZdQqhVYw9Z/nKpWwXccxnKkvdIoe7vDD
-	X7LNbHKLM27me3v1ZQqXx7ZTyQiwFVNUjTMsBK4bQ7wRKARpLMTSL+V/mdTzO2PVKaPLtHMfEWF
-	5I456Rl8NSluwZ1jmGlgVAniX7nvY7qHFt39jPnNEqh++cNlU8D71xEq9x9Y8Cpl1xc2ExeK1cJ
-	MYhkryspAe+Zsa/2xOPvWwU7ECLRId7u6TBoTKV2JFGgEL0zKbT5FOmnwpT/0oh61jrnMSA3PV4
-	3aP3+UHkKE1p7F7mrX2Wg2aPswyshoTFH+LVzI9/5mUbUbBoUHKI3BuGOIFU1H4wecYxatJ/ARI
-	+bOIgKGu68Jg==
-X-Received: by 2002:a05:701b:21ce:b0:167:d73a:e994 with SMTP id a92af1059eb24-1b5fe8a7aaamr1358530c88.24.1796799842148;
-        Tue, 08 Dec 2026 23:04:02 -0800 (PST)
-X-Received: by 2002:a05:701b:21ce:b0:167:d73a:e994 with SMTP id a92af1059eb24-1b5fe8a7aaamr1358493c88.24.1796799841581;
-        Tue, 08 Dec 2026 23:04:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796799847; x=1797404647;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ez+ejKoa98McFBh0fNPKVQL1lf2+DBkMHU3DlQ6f5PA=;
+        b=TzLVrkeck7i5mt1Wi9LgAUty+XrAbyCnGyWMmaWAIPRryqE4emljdJHyerXi6WEgmU
+         bBHbeSnPIHyQEpuHMwQrePgNpWNR00xaa1R4vIGJKDY7h4oNXGRwNl0g3cUksICUw3yD
+         /XZu5q/U4AoW9rA4WzmyHlODJdz+A5Wdhf7Fzzm8zG8MxS+2BLQtm3fOBcptJKeaMMda
+         h3umnxMh2s9Fjkt63h3UXIY9uW4oRfoEKcjO6Cok9CJ4RzC7SmlWLDetTTXLzZrNmL29
+         RsR4ZS77ocsyXXVrW+/6nSYNPBZWl+LZPf1BPqcWGP4i2+5t8Uda9E4jvnC0ILiaWixI
+         u+CA==
+X-Forwarded-Encrypted: i=1; AL+hErG4P17K/S4w6is7oxa0pWsZFoZuN1IEck7rJAaOqfBoVDm4MlBVZB0N/aMvm2DQzBRtoTDC/AuKWkLP@vger.kernel.org
+X-Gm-Message-State: APuU4Z8QNsVDJE6AXr/gHU5pQiJJgicXFrc6mhAbJegWi85E439UnWle
+	NYj3xHff8knN9hhUBt+rZR47d1gUr6xAgh2CXRC5aN283PE84Dxit/996NviGENTlFrA5IqK2na
+	UxNb4Y1mBUrPrP1jmtTcpPMiLSgzgly5CrtleySFEaa+pvDZHwMbVqf8QzXsg2LzZ
+X-Gm-Gg: AZFdTZc1Tr/+asevqm8drlb2+gKx6TtA0LmbYSFsdW8Eqr1CLFuqdHaiO6zQPMGXIJy
+	HcvTpvA3c2Aai0TrS0U++ufcu0SDIDlRqQzjcl5/nCANZz9lRrJoYQbULqasw6AgbYI4BAilZtI
+	XSzZRNmCUtgbSrHP365ytM7F7uqInipGQguZWzCGJoXPd7FP4QCYb5IME5WFzZ2oX8xOJB/KAPm
+	b93Jz5rlbZCzHkzFFm1tXkebPhIX6j+4yT5ceWmQbKhHA0qlzCBkie2cJgjHSemlCgQWqDhFhmc
+	Xpb5pWjfOl2T+njetcoFGd16+deYv8+CerGEZxLIzq00yFkrKvHJrMhAfaY52cXKlN2RxlL6pGY
+	70/CrW/oHBjbzjvdZ6MOujZ9jsu/Wn8Loay0ssUqj0XrW3gUTsmN0Wwf7iR3Kbyn4rFOqHbwfTk
+	eJQXl7dtWU/w==
+X-Received: by 2002:a05:7023:a56:20b0:13c:f65c:d5b5 with SMTP id a92af1059eb24-1b5f37e1f04mr3924922c88.3.1796799847178;
+        Tue, 08 Dec 2026 23:04:07 -0800 (PST)
+X-Received: by 2002:a05:7023:a56:20b0:13c:f65c:d5b5 with SMTP id a92af1059eb24-1b5f37e1f04mr3924889c88.3.1796799846715;
+        Tue, 08 Dec 2026 23:04:06 -0800 (PST)
 Received: from hu-ggoripar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe5a1780sm4812425c88.1.2026.12.08.23.03.56
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe5a1780sm4812425c88.1.2026.12.08.23.04.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:04:01 -0800 (PST)
+        Tue, 08 Dec 2026 23:04:06 -0800 (PST)
 From: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
-Subject: [PATCH v3 0/3] ufs-qcom: Add specified gear support for multi gear
- scaling
-Date: Wed, 09 Dec 2026 12:33:42 +0530
-Message-Id: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-0-8811e1b91326@oss.qualcomm.com>
+Date: Wed, 09 Dec 2026 12:33:43 +0530
+Subject: [PATCH v3 1/3] scsi: ufs: ufs-qcom: Add specified gear support for
+ multi gear scaling
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -118,11 +118,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAE/9GGsC/4WOQQqDMBBFryJZdyRGkbar3qO4SOKoU9TUjJEW8
- e6Nlq67GXjw/3+zCkZPyOKarMLjQkxujJCfEmE7PbYIVEcWSqoyUzIDU0BoGCbrBhhCPxO0qD2
- w1T2NLeQS5VnVUqMpRRx5emzodQju1Zc5mAfaeV/dEx3x7Pz7+GBRe+4nU/9kiwIJqBosrLGYX
- eqbY06noPtYGNJ4RLVt2wdSXfD45QAAAA==
-X-Change-ID: 20261201-b4-ufs-qcom-multi-gear-scaling-30e082d0aeb6
+Message-Id: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-1-8811e1b91326@oss.qualcomm.com>
+References: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-0-8811e1b91326@oss.qualcomm.com>
+In-Reply-To: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-0-8811e1b91326@oss.qualcomm.com>
 To: Manivannan Sadhasivam <mani@kernel.org>,
         "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
         "Martin K. Petersen" <mkp@kernel.org>,
@@ -135,90 +133,97 @@ Cc: Nitin Rawat <nitin.rawat@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
         linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
         devicetree@vger.kernel.org,
         Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>,
-        Ziqi Chen <ziqi.chen@oss.qualcomm.com>,
-        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+        Ziqi Chen <ziqi.chen@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Proofpoint-ORIG-GUID: dRfqdJqhiyale7cjVEo-Zy22c04wCww2
-X-Authority-Analysis: v=2.4 cv=Wc2Z+EhX c=1 sm=1 tr=0 ts=6b18fd63 cx=c_pps
- a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-ORIG-GUID: MhFwvgrF15KW5AtL7NC-HSdwLNKp1L0L
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyNCBTYWx0ZWRfX8p8lphZe3Do8
+ 4ipBGX/0b9kujSGnLmSvIbJTLy6rPTXtOVjD4Z723swaWljnexXNImaqtL3kTsnNa5p1t1mBIa1
+ dogZdu3miZwV3BMkuIN3b/qkkEfJ8y+oTXSjifVRGUdrcoXWncpM63OX1jD2ftxIUjEDm1fpmxW
+ QRflD2uSyLeUlKO2peTz/BPbk5k3XfP2LtNbYnYgsWHcU8j45UdkfRdeqN6FR8XQy9+ku0aNDzv
+ kCLg1iW9ll4b9E3CUCV7GS3L0f1GmSplS70/buyF6fY9pYQD8lQHjIODweXWWsWt51D2ielMGrP
+ AQUh6kpzbtq0HOFY0CyytzgyrZSs20PgFa+VlfYtapiNWJ2zYWcAg/LBkQqlcJIeac3JAli4v15
+ mqFiUaIiuliwB4cLwbjxPGUray4hjtT8azdIp3FoTq4JuL8piFHAXnkt/TbSirMVGamQE/+TFnc
+ NLnCm0gMcsuBmkP8MgQ==
+X-Authority-Analysis: v=2.4 cv=XI+l2ghE c=1 sm=1 tr=0 ts=6b18fd68 cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=ejdP1yvUa2r2zdMQHI4A:9 a=QEXdDO2ut3YA:10
- a=vBUdepa8ALXHeOFLBtFW:22 a=FO4_E8m0qiDe52t0p3_H:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyNCBTYWx0ZWRfX3DDxb9qEp8cf
- kjbf4IPsE4nhj8m7r6iOacE2N2xAp7bbHxYH7k+CoTguTleJS2mal6LZ+X+4hgjza2Vj33z80M3
- xQhAWWcQHlm4u51TkvitHtwlETcGCIRwqMqTwxvhoTQFKemQwrPME1YezDp1SPtZ+tVF+hfXsjJ
- kijFa+H7v9LdLDo9v37F2TLM8B25wwsTS9FOdJEn/RhjcAa7W1C9xp465LJLi+BxkeJLL6BXU9E
- BwHatdaZzE3N6+0HxGusqbRngeQoxBB0BONohYbw1k14FrxbnsQ0feVTyKNn5wC1uc2cxPwk943
- o5rI43mHlxrsTsFRYLmA7rDSIikmZ5UBmoCxjC9IgYMoJyQUkdx45uaU7m8YdXAp8Wi2vBG7Vpa
- NPgRhjoS6dckgvWL3MiUPwPAO1VK3y7sRQGOMro1OEYXCDLBnT3/DZyJ7OPXl8Vci7PziuI2VF1
- igL+vhpH5MDoQGjB1xg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyNCBTYWx0ZWRfX3lWy6xQkAj5u
- k7fTLixUvp8bbOVTTtZxcKS2NSurBDfG6Nbpl/UP/OHuVJEAa+Dv0atoz9Sc5mbq5IjZjV1d4OU
- guM2MvneSlbPBBjhrjIh9BOOgl3O+UE=
-X-Proofpoint-GUID: dRfqdJqhiyale7cjVEo-Zy22c04wCww2
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=YzorNPvUMMs_jl1oJJoA:9 a=QEXdDO2ut3YA:10
+ a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-GUID: MhFwvgrF15KW5AtL7NC-HSdwLNKp1L0L
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyNCBTYWx0ZWRfX10csH45ioVro
+ HyAFG17N5Sq5H9fYKz728CLmLsm11Y1grVr8GVKtmskdeTQt4Aza+UrhK+9jkvcTigt+ZL/i1sA
+ w/8eVKiPS0k/X+Jq0Y/dTdx/upiatBU=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 bulkscore=0 impostorscore=0
- lowpriorityscore=0 phishscore=0 adultscore=0 spamscore=0 clxscore=1015
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090024
+ spamscore=0 bulkscore=0 phishscore=0 lowpriorityscore=0 suspectscore=0
+ impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090024
 
-This patch series adds support for configuring UFS gear speeds on a
-per-OPP frequency basis for Qualcomm UFS host controllers, enabling
-more flexible multi-gear scaling.
+From: Ziqi Chen <ziqi.chen@oss.qualcomm.com>
 
-On certain Qualcomm platforms, the UFS clock frequency and gear speed
-do not have a strict one-to-one mapping. To handle this, the first patch
-introduces a device tree based configuration mechanism using the
-"opp-level" property within the OPP table. This allows each supported
-operating frequency to be explicitly associated with a specific HS gear
-speed. When this property is absent, the driver gracefully falls back to
-the existing default frequency-to-gear lookup table.
+The UFS clock frequency and gear speed do not necessarily have a strict
+one-to-one correspondence on all platforms. Introduce a device tree
+based configuration interface that allows specifying the HS gear
+speed for each supported operating frequency via the "opp-level"
+property in the OPP table. When this property is not configured, the
+driver falls back to the default frequency-to-gear mapping table.
 
-The second patch applies this configuration to the Hamoa platform,
-assigning the appropriate HS gear levels (G1, G3, G5) to the
-corresponding OPP frequency entries in the device tree.
-
-The third patch applies this configuration to the Talos platform,
-assigning the appropriate HS gear levels (G1, G1, G3) to the
-corresponding OPP frequency entries in the device tree.
-
-Changes in v3:
-- Fix spurious variable declaration reshuffling in ufs_qcom_freq_to_gear_speed [Konrad]
-- Fix s-o-b chain authorship: set commit author to Ziqi Chen [Bjorn]
-- Link to v2: https://patch.msgid.link/20261202-b4-ufs-qcom-multi-gear-scaling-v2-0-e2fe4cbce19d@oss.qualcomm.com
-
-Changes in V2:
-- Retained Reviewed-by tag from Mani on hamoa.dtsi
-- Drop __func__ from dev_err() [Mani]
-- Fix variable declaration order to preserve Xmas order [Mani]
-- Fix opp-level validation to check OPP_LEVEL_UNSET
-  explicitly [sashiko-bot]
-- Add Talos DT opp-level entries
-- Link to v1: https://patch.msgid.link/20260829074355.946543-1-nitin.rawat@oss.qualcomm.com
-
+Signed-off-by: Ziqi Chen <ziqi.chen@oss.qualcomm.com>
+Signed-off-by: Nitin Rawat <nitin.rawat@oss.qualcomm.com>
 Signed-off-by: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
 ---
-Giri Prasad Goriparthi (2):
-      arm64: dts: qcom: hamoa: Add opp-level for UFS gear speed
-      arm64: dts: qcom: talos: Add opp-level for UFS gear speed
+ drivers/ufs/host/ufs-qcom.c | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
-Ziqi Chen (1):
-      scsi: ufs: ufs-qcom: Add specified gear support for multi gear scaling
+diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+index 6afb8498b8c2..472cc4e63932 100644
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -2506,7 +2506,7 @@ static unsigned long ufs_qcom_opp_freq_to_clk_freq(struct ufs_hba *hba,
+ 	bool found = false;
+ 
+ 	opp = dev_pm_opp_find_freq_exact_indexed(hba->dev, freq, 0, true);
+-	if (IS_ERR(opp)) {
++	if (IS_ERR_OR_NULL(opp)) {
+ 		dev_err(hba->dev, "Failed to find OPP for exact frequency %lu\n", freq);
+ 		return 0;
+ 	}
+@@ -2537,10 +2537,30 @@ static u32 ufs_qcom_freq_to_gear_speed(struct ufs_hba *hba, unsigned long freq)
+ {
+ 	u32 gear = UFS_HS_DONT_CHANGE;
+ 	unsigned long unipro_freq;
++	struct dev_pm_opp *opp;
+ 
+ 	if (!hba->use_pm_opp)
+ 		return gear;
+ 
++	opp = dev_pm_opp_find_freq_exact_indexed(hba->dev, freq, 0, true);
++	if (IS_ERR_OR_NULL(opp)) {
++		dev_err(hba->dev, "Failed to find OPP for exact frequency %lu\n", freq);
++		return gear;
++	}
++
++	/* Get HS gear speed from 'opp-level' */
++	gear = dev_pm_opp_get_level(opp);
++	dev_pm_opp_put(opp);
++
++	/*
++	 * If opp-level is not configured in DT or the specified gear exceeds
++	 * the max supported gear, fall back to the frequency-to-gear table.
++	 */
++	if (gear != OPP_LEVEL_UNSET && gear <= hba->max_pwr_info.info.gear_rx)
++		return gear;
++
++	gear = UFS_HS_DONT_CHANGE;
++
+ 	unipro_freq = ufs_qcom_opp_freq_to_clk_freq(hba, freq, "core_clk_unipro");
+ 	switch (unipro_freq) {
+ 	case 403000000:
 
- arch/arm64/boot/dts/qcom/hamoa.dtsi |  3 +++
- arch/arm64/boot/dts/qcom/talos.dtsi |  3 +++
- drivers/ufs/host/ufs-qcom.c         | 22 +++++++++++++++++++++-
- 3 files changed, 27 insertions(+), 1 deletion(-)
----
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
-change-id: 20261201-b4-ufs-qcom-multi-gear-scaling-30e082d0aeb6
-
-Best regards,
---  
-Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
+-- 
+2.43.0
 
