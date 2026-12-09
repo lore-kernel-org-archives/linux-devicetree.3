@@ -1,57 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843924;
-	b=N7yI8FsraXr+6wC/9hWUlcDnqKF9vHQmYyklTsS8mN083LXSm8nZjgAt7kIvxBZ68TR9
-	 J7JhP/Zfnaq1rcn+5+5NOS1xLQuGd8+0bXtHHkiipZ2texEEzemMHhN5tkuGKiJeFoa2S
-	 DIdnMVcU9k+kAl/CynE/OmHT2TVdhNDnB6Z7S5JkKx0YiQxA6xSkufbu0QPS/auj9zbJs
-	 AxcPyy6GcanEseiyZnIBAsee1BGu7BEwpMhvInbWu7RbVGyyq9/SEVMWAYrx472JhmBQU
-	 OtgwH5oEGu8d6KFI+A/XJCCsab3milVuw62XzX4Z/M/c2ajK6LUEna3aXxzN0Mw33iw==
+	t=1796843925;
+	b=W0d8f9+qY8m7GwR8KD7j8FydEpALayJbRNvSbqtdQtZlCcQQz6iZTMOhgTlGZQI/SoiL
+	 1UHfXzLAEkVj9IUz41zrrYZ1iJKscTJ5/i9TF4sA+PQb/cK62fl2J5aRV9chmsRxlS+xU
+	 mzmzbQL7xAQ3bYYpbU7+i0Sjih+r+j35qxxaOP5BxPGfQ5pkGyczHdR3PnTCt91YlOLyw
+	 aebMfysV/8sA6RfoGIntFyYHhZBQcVIcGOmhlnMefaEQe7FJf6aUDIn+sOB0/kWKPuz5V
+	 p+jVIP1ySw6WeWtaJ+CyME9ypA1vE5LzvIweBgS666en+WEj7aZ0nDLJkfMXzKZxp0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843924;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nwY5SunIgorePtoz2ZDbgcHmKmw31y26OZhH4SifcZs=;
-	b=4iVrB14IWtxuVpBWd1N2lJtqZNk1fOXrUYpiXUVCZ7FPZidwUYlgi0O3u/8VuHv76iWO
-	 ghmZYXIOsYCggFFgpHVJ41NNbWHVh+1J8lhO5ff00s8YqtvYYi7xqQOqu1nqqMO7hqd2r
-	 mNdzo137gVeD+C3c2h/cHEKJCxv7cz+oyxEjUmg2/lF1UsUmfyKK5yy8IZ9UQEd5K0Atm
-	 4ArMXHeCFU/JeOERUQ3N0XEvrLakSwq99WJev+FHyV6F4/IryEvmz2RMXQXU1zstRFvrL
-	 w8pYbRLrcygm2buNW7hlikHPMOUaPSb7nPQZMxJQUZrPQrVSPPr2yJ+3IkZ1DrwR+Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843925;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Date:Subject:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=Llictjab5f/B5nE0ERAtE6YTAJb5kfSgBdK7i4T14GU=;
+	b=5n1pmIfWDV2bYvxXqZxku8ZvlbE7USPhweVsvs6s2ISj1kkqU0w6QYV+CDrU4Leftiwk
+	 Eoye9XPZ3bW1ED3In+51x1FxUcVCFKyN3zu/gnAobMQQpYfp07PxeZsNrPKyFP7kwZcFp
+	 VZ0cMxWP2ysNH1hxjXc1p0/GTsfytfPpzOAFYQD1oFZFmoCALcyCRJJsIz/XV63KabxlB
+	 9w1ZIbcR5pPrDBIyERx2N3XmCfui9xmhF7cQfm+iAA6TdzvF2Kjx3pkoHIpVomiV16K0l
+	 IviqBRbuf952wsR+g6C4zd2jqp90rOIRLCR02rxsEtIEz0g6ZsIWuo20TQPHhaSyoHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EktMQz9s;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=spnBqonO;
+	arc=none smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63FCC606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA22606A32A
 	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 19:18:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BA22606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EktMQz9s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B879A1F0092B;
-	Wed,  9 Dec 2026 19:18:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843923;
-	bh=nwY5SunIgorePtoz2ZDbgcHmKmw31y26OZhH4SifcZs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EktMQz9sqWReeNF+PEkjOZ9RZnl0GvF79b1YdJFSRHRA9bhn1YgvX7MJleKP1CZgl
-	 XIaR7Vrk7Ejx5/w2r/iMB15L2m6DDWaHzpSJwKHGH+gTa8arbrLgrfE8PIHRiojhfa
-	 YCUa1iFyYKA9/tXqZCtABmQwm97Ug8PM6tbOZW1+WqIS1wzN/ClaJ95V7z3l9dmm/J
-	 Pmv8HG1PKJ7CRmmr9CDMQx7yGJ6GY0at8Mg+ShIEz2BP3Fb7MKCPoDGGhOvWe6xmTy
-	 NCSI1+SrNhWKjYH2PoSwI3SRlbPOe9d5G+xB+lGu62P8Gx10dUArzZD84q4ukNdplk
-	 kQByZsEld51RQ==
-Message-ID: <sashiko-outbox-259435@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 12/12] arm64: dts: ti: beagley-ai: Enable HDMI
- display and audio
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tomi Valkeinen" <tomi.valkeinen@ideasonboard.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-beagley-ai-display-v6-12-191e4892223a@ideasonboard.com>
-References: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
- <20261209-beagley-ai-display-v6-12-191e4892223a@ideasonboard.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=spnBqonO
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b040694fe2so9952101fa.0
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 11:18:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796843922; x=1797448722; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:subject:date:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Llictjab5f/B5nE0ERAtE6YTAJb5kfSgBdK7i4T14GU=;
+        b=spnBqonOPXbbEc6wMIfZivYrFqeVjE4QZAVOCU1E1lngVQ9nuJGsZyhm2KZFtNp4qJ
+         kFHTXQCPvFu6sp1NXjNFYIt8ewkoOqIpBchSVV9YKfxXQrKy0hs87WMwsisj5AZ165AY
+         tTZZzlbl6QUaXByNoMQlSQwG3OyTJOpXyqyuJbTliIRdolOXkTsXi9mo+a6+3kP00Qzm
+         Vo8by1qn4W2tOmVpHGy0WO5biD3PWn2vZxFWXxFeX5Juvj9TULdl27APATGB1P1YgOx3
+         cQaV5eFxMcVpoxp9V3fch3fTVUO52KfcZWXq08kkdNl+bTwYGpnkFRVi7SqegUdTrZlA
+         Lbgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796843922; x=1797448722;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:subject:date:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Llictjab5f/B5nE0ERAtE6YTAJb5kfSgBdK7i4T14GU=;
+        b=txKNNlOtpSzldiFIJVHLRSlAUuJ85Usz/k6323JaengI9ncAp4Hj2ngOsbY8pL16sJ
+         EPb4nqmocmIWuedYy68fyoOybNY0gqxzj6Qd9z3IYnoOJOxZPphLxHcxjfoT7NpB4NK1
+         KA/k7YE15+qOHqs2avM3OOpBxrKsxKXCQsivLJw3Waxw/+lIq8YYwtvleidDuPFlBepw
+         d0qjn1IvQCmTpMW9zyLP/d4XT9f0AD9wWPpUJqqjzk+fWyXcfADKbgg42Nn43R9Ce5iM
+         DjhcLFEFxKjfaj/f/s7i6rrmg4yF+i8bTmO/RIsNOHoRIPMfqmAeRIHgcHLLpHlxFM7L
+         tJGw==
+X-Forwarded-Encrypted: i=1; AL+hErFvQJ2QhndtFNTZsqHdxU+xN6t6x0UGyxWKjYfHnnw4dQHWGxTLBGDrqrE3k2cNTmJUfXr8QZpCFCqS@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdp1pHm6PyTM57X+d3Ci3GMUEsX3Qosnj+hNsV+wmqGFQorZbe
+	Be6hYJqNFoalR1ibzf8JErD2TDXKzFMa8hnc5SOtpmsegt2f/GYjPVmB
+X-Gm-Gg: AZFdTZc/9A6B2+gZ45fKRl+W/YbZ/k9QV6gF1Qxa/8LnFYlRMSjIqRrfLr69C4Q9Pr+
+	Rdt3PqTs6rNC1xumDfyKWoaHtCvHPXS6RzebiVpwtH2pulinf09d5c2YXDUCJUptKAWbTVlcfce
+	P6rRb9Qj8VzZ11SFwP8jImHOIahQ902CoHy0K5aFoQ9IemMcJ1Gzi7PyEfU9bmuSFDBYCHVy7D4
+	Y3Fc56tGLXpsUFB1L08S02mXwRCr8pTa7r4NxA5vpRhhkVEE6TK5wwfOxlgOCjM74JwLoYyVQvS
+	mKSZvbAj6Asd1qmLKgWqJwShIvZ+k3sAqIC0PyCmPIOijrL5krflKfM+qecCY0yX23JkSdLSU8V
+	5OpuEuvRpOj84qWwfPeR6EAhZw98Q8mj0vvzBi9d+JImsZJR3kXjJYwG0o3Pl/aWTz1aA9dEGJy
+	ZFVdJSlPp2Kl38wx6ko7nnP6dpMvUMQjQeLQ6MlQOsqrSegA9w0yDJA20cW/UPTWkajdEifJau7
+	Kb2NudvjXYc6tjUBHTEIMddrdlEjn+RYozvPX8rZAzPIMlrcWb0JDUOZKsdhwJeu7NIAbDBhr+y
+	Cn+PURveknTY0bW1xJ2YvbGfttFNOWJukWTc8kIsatwq+JRNEz5w86c=
+X-Received: by 2002:a2e:bcc2:0:b0:3b0:3f97:daf9 with SMTP id 38308e7fff4ca-3b044a6f23cmr10865361fa.29.1796843922244;
+        Wed, 09 Dec 2026 11:18:42 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0458775cdsm5833761fa.30.2026.12.09.11.18.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 11:18:42 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+To: Arnd Bergmann <arnd@arndb.de>, Linus Walleij <linusw@kernel.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Drew Fustini <fustini@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+ Jason Li <jason.li@cortina-access.com>,
+ Conor Dooley <conor.dooley@microchip.com>,
+ Fil Dunsky <filipp.dunsky@gmail.com>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Date: Wed, 09 Dec 2026 22:16:10 +0300
+Subject:
+ [PATCH v10 05/10] ARM: debug: Add Cortina Systems CS75xx UART0 support
+Message-ID: <20261209-cs75xx-platform-v10-5-157c730d7a41@gmail.com>
+In-Reply-To: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
+References: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,106 +111,121 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:18:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: ti: beagley-ai: mcasp1 missing auxclk-fs-ratio or
-  48 kHz clock
-- [Low] arm64: dts: ti: beagley-ai: unnecessary McASP AFIFO config in
-  mcasp1
---
+Add low-level debug output through UART0 of the Cortina Systems CS75xx
+SoCs. The UART is mapped at a fixed virtual address by the generic
+debug_ll_io_init(), so no platform map_io is needed.
 
-commit 00e7482d2c25b150463e8d47a35f4d448acd36fb
-Author: Andrew Davis <afd@ti.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ arch/arm/Kconfig.debug          | 16 ++++++++++++--
+ arch/arm/include/debug/cs75xx.S | 37 +++++++++++++++++++++++++++++++++
+ 2 files changed, 51 insertions(+), 2 deletions(-)
+ create mode 100644 arch/arm/include/debug/cs75xx.S
 
-arm64: dts: ti: beagley-ai: Enable HDMI display and audio
-
-This commit enables HDMI display and audio on the BeagleY-AI board by
-adding the HDMI connector, simple-audio-card, IT66122 bridge, DSS1,
-McASP1, and their pinmux definitions.
-
-> diff --git a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts b/arch/arm64/=
-boot/dts/ti/k3-am67a-beagley-ai.dts
-> index 8b4b3b80a29d9..be3f5349345fe 100644
-> --- a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-> +++ b/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-> @@ -159,6 +159,34 @@ dsi_csi_mux: mux-controller {
-
-[ ... ]
-
-> +	sound0: sound {
-> +		compatible =3D "simple-audio-card";
-> +		simple-audio-card,name =3D "it66122 HDMI";
-> +		simple-audio-card,format =3D "i2s";
-> +		simple-audio-card,bitclock-master =3D <&hdmi_dailink_master>;
-> +		simple-audio-card,frame-master =3D <&hdmi_dailink_master>;
-> +
-> +		hdmi_dailink_master: simple-audio-card,cpu {
-> +			sound-dai =3D <&mcasp1>;
-> +			system-clock-direction-out;
-> +		};
-> +
-> +		simple-audio-card,codec {
-> +			sound-dai =3D <&it66122>;
-> +		};
-> +	};
-
-[Severity: Medium]
-With sound0 configuring mcasp1 as bitclock and frame master with
-system-clock-direction-out, can 48 kHz HDMI audio playback fail hw_params
-negotiation with -EINVAL?
-
-mcasp1 inherits the 96 MHz clock parent (<&k3_clks 191 2>) from
-k3-am62p-j722s-common-main.dtsi, which simple_util_parse_clk() passes to
-davinci_mcasp_set_sysclk().
-
-Without auxclk-fs-ratio or a 48 kHz-divisible clock in mcasp1,
-davinci_mcasp_hw_rule_format() finds a clock error above
-DAVINCI_MAX_RATE_ERROR_PPM (1000 ppm) for every common PCM format at 32, 48,
-96, and 192 kHz, causing snd_mask_refine() to return -EINVAL.
-
-Should mcasp1 set auxclk-fs-ratio =3D <2177> (as in k3-am625-beagleplay.dts=
-) or
-assign a 48 kHz-divisible clock?
-
-[ ... ]
-
-> @@ -467,4 +598,53 @@ &main_i2c2 {
-
-[ ... ]
-
-> +&mcasp1 {
-> +	status =3D "okay";
-> +	#sound-dai-cells =3D <0>;
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&main_mcasp1_pins_default>;
-> +	op-mode =3D <0>; /* MCASP_IIS_MODE */
-> +	tdm-slots =3D <2>;
-> +	serial-dir =3D <  /* 0: INACTIVE, 1: TX, 2: RX */
-> +		1 0 0 0
-> +		0 0 0 0
-> +		0 0 0 0
-> +		0 0 0 0
-> +	>;
-> +	tx-num-evt =3D <32>;
-> +	rx-num-evt =3D <32>;
-> +};
-
-[Severity: Low]
-Are tx-num-evt and rx-num-evt needed here?
-
-mcasp1 uses main_bcdma (from k3-am62p-j722s-common-main.dtsi), which already
-buffers transfers in DMA hardware.  Enabling the 32-word AFIFO adds audio
-latency and makes davinci_mcasp_hw_rule_min_periodsize() enforce a 32-frame
-minimum PCM period size.
-
-In addition, serial-dir only enables a TX serializer, so rx-num-evt configu=
-res
-an unused RX AFIFO.  k3-j722s-evm.dts omits both properties, and commit
-3b4a03357aee ("arm64: dts: ti: k3-am625-beagleplay: Drop McASP AFIFOs")
-dropped them on BeaglePlay for the same reason.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-beagley-ai=
--display-v6-0-191e4892223a@ideasonboard.com?part=3D12
+diff --git a/arch/arm/Kconfig.debug b/arch/arm/Kconfig.debug
+index abcf14f10276..c43fe288b981 100644
+--- a/arch/arm/Kconfig.debug
++++ b/arch/arm/Kconfig.debug
+@@ -308,6 +308,15 @@ choice
+ 		  Say Y here if you want the debug print routines to direct
+ 		  their output to the second serial port on these devices.
+ 
++	config DEBUG_CS75XX_UART0
++		bool "Kernel low-level debugging messages via CS75xx UART0"
++		depends on ARCH_CORTINA_ACCESS
++		help
++		  Say Y here if you want the debug print routines to direct
++		  their output to UART0 of Cortina Systems CS75xx SoCs. This
++		  is the console port on the Securifi Almond+. The UART is
++		  expected to be set up by the bootloader.
++
+ 	config DEBUG_DAVINCI_DA8XX_UART1
+ 		bool "Kernel low-level debugging on DaVinci DA8XX using UART1"
+ 		depends on ARCH_DAVINCI_DA8XX
+@@ -1531,6 +1540,7 @@ config DEBUG_LL_INCLUDE
+ 	default "debug/vt8500.S" if DEBUG_VT8500_UART0
+ 	default "debug/zynq.S" if DEBUG_ZYNQ_UART0 || DEBUG_ZYNQ_UART1
+ 	default "debug/bcm63xx.S" if DEBUG_BCM63XX_UART || DEBUG_BCMBCA
++	default "debug/cs75xx.S" if DEBUG_CS75XX_UART0
+ 	default "debug/digicolor.S" if DEBUG_DIGICOLOR_UA0
+ 	default "debug/brcmstb.S" if DEBUG_BRCMSTB_UART
+ 	default "mach/debug-macro.S"
+@@ -1632,6 +1642,7 @@ config DEBUG_UART_PHYS
+ 	default 0xe8008000 if DEBUG_R7S72100_SCIF2 || DEBUG_R7S9210_SCIF2
+ 	default 0xe8009000 if DEBUG_R7S9210_SCIF4
+ 	default 0xf0000000 if DEBUG_DIGICOLOR_UA0
++	default 0xf0070110 if DEBUG_CS75XX_UART0
+ 	default 0xf1012000 if DEBUG_MVEBU_UART0_ALTERNATE
+ 	default 0xf1012100 if DEBUG_MVEBU_UART1_ALTERNATE
+ 	default 0xf7fc9000 if DEBUG_BERLIN_UART
+@@ -1670,7 +1681,7 @@ config DEBUG_UART_PHYS
+ 		DEBUG_RMOBILE_SCIFA4 || \
+ 		DEBUG_S3C64XX_UART || \
+ 		DEBUG_BCM63XX_UART || DEBUG_BCMBCA || DEBUG_ASM9260_UART || \
+-		DEBUG_DIGICOLOR_UA0 || \
++		DEBUG_CS75XX_UART0 || DEBUG_DIGICOLOR_UA0 || \
+ 		DEBUG_AT91_UART || DEBUG_STM32_UART || \
+ 		DEBUG_STIH41X_ASC2 || DEBUG_STIH41X_SBC_ASC1 || \
+ 		DEBUG_STIH418_SBC_ASC0
+@@ -1708,6 +1719,7 @@ config DEBUG_UART_VIRT
+ 	default 0xf7000800 if DEBUG_S3C64XX_UART && DEBUG_S3C_UART2
+ 	default 0xf7000c00 if DEBUG_S3C64XX_UART && DEBUG_S3C_UART3
+ 	default 0xf7020000 if DEBUG_AT91_SAMA5D2_UART1
++	default 0xf7070110 if DEBUG_CS75XX_UART0
+ 	default 0xf7fc9000 if DEBUG_BERLIN_UART
+ 	default 0xf8007000 if DEBUG_HIP04_UART
+ 	default 0xf8009000 if DEBUG_VEXPRESS_UART0_CA9
+@@ -1772,7 +1784,7 @@ config DEBUG_UART_VIRT
+ 		DEBUG_QCOM_UARTDM || \
+ 		DEBUG_S3C64XX_UART || \
+ 		DEBUG_BCM63XX_UART || DEBUG_BCMBCA || DEBUG_ASM9260_UART || \
+-		DEBUG_DIGICOLOR_UA0 || \
++		DEBUG_CS75XX_UART0 || DEBUG_DIGICOLOR_UA0 || \
+ 		DEBUG_AT91_UART || DEBUG_STM32_UART || \
+ 		DEBUG_STIH41X_ASC2 || DEBUG_STIH41X_SBC_ASC1 || \
+ 		DEBUG_STIH418_SBC_ASC0
+diff --git a/arch/arm/include/debug/cs75xx.S b/arch/arm/include/debug/cs75xx.S
+new file mode 100644
+index 000000000000..967821add0cb
+--- /dev/null
++++ b/arch/arm/include/debug/cs75xx.S
+@@ -0,0 +1,37 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Debugging macro include header for the Cortina Systems CS75xx UART
++ */
++
++#define CS75XX_UART_TXDAT		0x10
++#define CS75XX_UART_INFO		0x18
++#define CS75XX_UART_INFO_TX_FULL	(1 << 2)
++#define CS75XX_UART_INFO_TX_EMPTY	(1 << 3)
++
++		.macro	addruart, rp, rv, tmp
++		ldr	\rp, =CONFIG_DEBUG_UART_PHYS
++		ldr	\rv, =CONFIG_DEBUG_UART_VIRT
++		.endm
++
++		.macro	senduart, rd, rx
++		ARM_BE8(rev \rd, \rd)
++		str	\rd, [\rx, #CS75XX_UART_TXDAT]
++		ARM_BE8(rev \rd, \rd)
++		.endm
++
++		.macro	waituartcts, rd, rx
++		.endm
++
++		.macro	waituarttxrdy, rd, rx
++1001:		ldr	\rd, [\rx, #CS75XX_UART_INFO]
++		ARM_BE8(rev \rd, \rd)
++		tst	\rd, #CS75XX_UART_INFO_TX_FULL
++		bne	1001b
++		.endm
++
++		.macro	busyuart, rd, rx
++1002:		ldr	\rd, [\rx, #CS75XX_UART_INFO]
++		ARM_BE8(rev \rd, \rd)
++		tst	\rd, #CS75XX_UART_INFO_TX_EMPTY
++		beq	1002b
++		.endm
