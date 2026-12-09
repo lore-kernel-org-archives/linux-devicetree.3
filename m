@@ -1,124 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825874;
-	b=vPl5aGjhN/+7TS+k762YcNdzs6i1Qo5MJVGzJUUxCjy/i3/YE8UGgKJphdNtK7dAch1o
-	 xpTz82r3lvtW1a9F3UDCBDsJmzH0ZVCZIFxUvqDC5T+pSiGmAu6foOqIO1YSS215qAk22
-	 cLg/zYs/HGrpxy/8VWZM/JzHXUSJnFULMy7Zx0/eGIqwhKvYx+qdqcOwkbx0c+TMRXeBH
-	 fXvl1cmBzS97v5nG8flZmo/q7NpO4VhyCk2JGhBlz1L0kx/OU5qnhZmoNUI/zv31wHjV0
-	 EM2oHuRqezq/Rlq1orXk2p9tOGBm3Q4x9BmIFUVEcisTr68/nSDSVIccqaYm2POu3nw==
+	t=1796825925;
+	b=cI6VIGqZj1+jH8YlFzcDJGZyPjaqUMWCuoxWqPV40hBNMDlxRlJpmKUQLJt3qxkhmo2e
+	 kGKy6FiJ90DOwiUNVT2hQOEgfbOxNPVibHJLV7EhC0mK890HJfwF0aVFfhFKijVuf3M3K
+	 bXQZKYaK7Wn+mMMNgy8/VvwTahxIME7EQZu8EW7K9bYRq6wPn2CQxHkN47/odPwzUtEMq
+	 rp/7PkY3oGCWscWGAUqHQycK3paxUcf3svF0qVIzOQ+TR+uD3dI8BhuHhixAzLv2odcSC
+	 ZeEH3ITP3eh/TC87Glm5KJY4q9Ye510Zi3pZO0/90MwhTrMKUUEv7Knhn284zH24c2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825874;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=T6ybTMt6iheR5otdY0jxIs6sFcvRrrVlqdHtl0sU47o=;
-	b=QsnTkCDcCZL7LpwXBTPEEIc4OYbRoEf/7tQ9tkJz5r0VNwvDdZDJkT4KiO8CA3t2Dc9M
-	 oeTtghMaPm+LDKD5DpBj2FvLK0LGoDqRnH0Uzoh5mwWEsoZx4OPpQ4ODkI7piqPKGj/d0
-	 38RLwInS2ByQbA4YxRTEy3Hg6L3Rmxaaxz2mSGges8aWgxFfS+60CIiQpVGrOudjk7fVp
-	 ode6mNF2JWfRt5+fYpHGLvrKZuYTgBWYWzZyO4ivRUATfHqRv9s9SpQYWbfETRBLjY/3m
-	 Ty7iDDtKUPYmGlS8nJwmFm9fTTv/iJRaCzRBE4bveV2y9DpFgt4kybJpv+sY3AODZpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825925;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LItThEHdklS0z1w6n+s1ylXTpQoQWa5P43vOY6Jme78=;
+	b=V8l765jFGrpVshx1/dTRf2MFJVj9yNGj59xHGjZh+Zz80KoChJSG0MQ4MYbMl63n6ddp
+	 7eqwO6hqN4uglVdNS+gw/BhYo4+idwunFHWSTLUKoKSzrC9DNezWFaHcv0siJghV5l/zI
+	 hVZtNbHA6aM0qxJ9iITtqXquir5GR9iuCxZAlNIvjYZzpYpMngNz5bilUAfWROYzksHAn
+	 z7nq/z13yaFl6LxCiV0GuzVQSgScyBUf7PfzJ9gIFFVQPChlFYYgRWdxv5P3N96epUDWW
+	 mFOTScVu0ohnaRYlNdUBdd7JTQPR6C+dxVXIp7FeXY565CqaIxAkHEHtCAmzY3TFieg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QB648xeF;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=L+YpR14z;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=CnpVv2hS;
+	arc=none smtp.remote-ip=209.85.160.45
+Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com [209.85.160.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6572E606A31D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:17:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6572E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FBA606A32F
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:18:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87FBA606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QB648xeF;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=L+YpR14z
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASJjj1863797
-	for <devicetree@vger.kernel.org>; Wed, 9 Dec 2026 14:17:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	T6ybTMt6iheR5otdY0jxIs6sFcvRrrVlqdHtl0sU47o=; b=QB648xeFk9n6EqJ8
-	cB7R5OlzK4Qs4qytTVmChyfavujUZpDSzQ28QmbCwsyJngQzz4dJiqbfcfm4H0nz
-	Bnw97AkEP+LkRStauBu5e4d1sIQMqW8Sx3E19j4J6xWprliufmpnD8y7AR9FK8fs
-	lGZOplSCxI8KtvmKoJV2OKGn7ekeIXMZD1mQUIlGKhPch3n05r9DNqvil5t/UK8B
-	OBSt8Qd49XgfwVjeUVRdzzKrbdwxUy7jE2AhsUiNsGGLp8dZ69FdZbEw2l1OlYQq
-	FV3OPpCVd5nRFN/JuF8/E1fwZlh9TSbck5ULqMCgUYaClHxuIyztdJa+9FNKzExp
-	uA2mzA==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jererbx0j-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 14:17:53 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7db14716c4eso444874137.1
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 06:17:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=CnpVv2hS
+Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-4adea5b7a2fso397189fac.2
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 06:18:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796825872; x=1797430672; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T6ybTMt6iheR5otdY0jxIs6sFcvRrrVlqdHtl0sU47o=;
-        b=L+YpR14zsHtHRe7dY1R+ANhX94UzND3mVy3RwLaatQITxo7UOYQERSCOV3kzWJE1QL
-         0OLccfweA0UfJraWj96aSaSBRN2UuvmylyzEUmE/1puSVwYKqUPIOTlLASwbtofiNcdk
-         L9UrlRjPuMFaWzXu8L64WmnPdFT9exIDlSnRJM0CHaDBTCk1Cy7Ks29+tVZO/Q1+fjMH
-         xd+qRiXWcsrbCYvqoTYjdq0LntfBQ5+BTnAyUSG/upImrOIiyszR51/+KOE7PszzNfgk
-         ZyqYTzNTzl9RSEFLzZ7eTMQvYuN3Pi49WOLHh73WgbSQhHar0P9LoqrcOLO792mjYmEr
-         llpw==
+        d=riscstar.com; s=google; t=1796825923; x=1797430723; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LItThEHdklS0z1w6n+s1ylXTpQoQWa5P43vOY6Jme78=;
+        b=CnpVv2hSJ40MI0UoJQiPoUFlCkDNajZdqLC8RwzNn/BA9CJl8R3HVmm/nQGmaXbS0D
+         qGrYXsZZ77bf8Bdr2jc5Z1D2V5t1ZWXlvKFZ5zMdd7vvU43VBuI5C5yaCTcUmnU0H/CO
+         Nmi/m5ClktFLSRQhdRJ1vbkaYVNgn6kVuys9HFbp8ZZ27a9MM1XKEyIYKT8fEiOnf8jl
+         La95tt9L0AMvAUU6dKAp41JSIKRQ0uNrZc2n40meyEHhdEx3wGorpjtBbTjHBCUfEsI9
+         vf6bQfV3SjyKI48vLr7/09wyTxPxEhIrhxUkcdtlQcCxvpBRU+sgA+6RYvMve8fxlm0z
+         FhhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825872; x=1797430672;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T6ybTMt6iheR5otdY0jxIs6sFcvRrrVlqdHtl0sU47o=;
-        b=sX1HBl6jMoRiGdeMAnSueqEarla4WUWPIhJ+93F2v6gK1tru9VkgyEBnR7TquasJH3
-         wmmw1EUPsx2O5Xth8z4roSMR/BtymY7ZZWzN8YQQuvUT4HOc68FtbE67FcrGsXoB0voB
-         HXofKbGxTlWzviGk3S+j6k+VSvSW3jH5CZ+iRoyoZRKSwFsYKXWkkWspoLOBGDkgmRAb
-         5emI92t95todpXDjUrK+I6npk+mxSbNwPjw3k64+s66hbD7/kUj1fvAnJgPCz0G4/yZy
-         ZUsagi06qwmuTRI5pgALecrGan+PKZVaL2vdIDCvIJb907iDSiMHl86AJTNcjhu8f6Zs
-         9/og==
-X-Forwarded-Encrypted: i=1; AL+hErHOvyjgzXOxgfm2NcPVCYWoFbwGnqFI9N+AuQ9zZ10Om5iTR5CgfaPQdz8fLegVLEmeVi6wXUd0BJXP@vger.kernel.org
-X-Gm-Message-State: AB4q+uEArBlVK5sx3VkGf7PPRKeIaPfv42acLA2IyG2htoKFdZyFvIsl
-	uzkeRH9qVYrkKEspj4gja2U9kzr0J587XGSkhuvGutzFT3lMJ9Lo67gSsezkMemaDHXId8OI45U
-	/3L7Ae/3X9sx0J6rYObuMHqjliRg79gJSYMptLXWZOablcmA6dATgm9hq4v7bKOnDR2rQ9+gu
-X-Gm-Gg: AZFdTZdgayQM5jhc5fqQJ2yDvdzlTVXPxtLF/+qvzZRQu3rPd7V38sIXAmefW2Vy9Ct
-	hK7W7c8yge8IDjDgefTEK5cr718mCoT8h3rcP5acW1WBbSawWUtww2vvN4zqAI7Z0I8jCNy1JDd
-	cl0WfJRxvgbkZJi4eeQ5A3anToGzNyQ7R8j+gV+qU8uMVRwov/u5gD70hCBnp73ws9eEHOm62rs
-	4sQYsAibgqrkA3aPnCobr43EG//5JNi3OzNYv+rp8AFlw2jbPXm3irFsJJviF4jh3tTw10tHa1f
-	E9Zp44NKK46sNa1qegRpJAd2d+pqjRaxEwmMfgEmtAWK+MtHoL3NgbJDhEUB+BdNoc6xhVYrNW1
-	Xeu/K8IQEVcqMGahKQjc0GrNgVEu2IEK46Nuf/vHeR+w0AUgTv5Wh6aUzmqmyLfsPQUG8OIiHQ2
-	8GNbqZvb7npbiv/A35x+DeoCBG1QydVVtCdwfPdiXsr6bdaxU3L34vCzpMvjaW6A==
-X-Received: by 2002:a05:6102:604b:b0:7d2:ed1c:da62 with SMTP id ada2fe7eead31-7db3188795fmr2606297137.28.1796825872536;
-        Wed, 09 Dec 2026 06:17:52 -0800 (PST)
-X-Received: by 2002:a05:6102:604b:b0:7d2:ed1c:da62 with SMTP id ada2fe7eead31-7db3188795fmr2606282137.28.1796825871976;
-        Wed, 09 Dec 2026 06:17:51 -0800 (PST)
-Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5d60sm7083361f8f.16.2026.12.09.06.17.50
+        d=1e100.net; s=20260707; t=1796825923; x=1797430723;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LItThEHdklS0z1w6n+s1ylXTpQoQWa5P43vOY6Jme78=;
+        b=eDO8EXkKdbj9laKd/P9Wd9mNb1ozYfTQ4n+llwnsCuNxulXLOlAYPA9mdlsNDIcTvW
+         utIFUaiq/UDfKiwqc51rwi31wuAznlLf6EUlZViNtpaMb6/v9CHO4Kk5mI/tfjttGsq2
+         qpsiCJjGKEtocyjG8pRbwcDDs00nPoa8lo3HhoPshfz0jTDTaHE2YJksoknx0LneGKtA
+         3OASy43ty8f30leT+tJIzD3KilyGv1VpIXGQo5qTvVz/T1/jhuKQWhOfFl1wrLmUcMv3
+         E2wnsziKARSkF1Uu9tlWLhDeWCJyiLRWGEu0yKcYGMWLFLbT7NuJxe38GiWDLSluFheU
+         uxwA==
+X-Forwarded-Encrypted: i=1; AL+hErGDn7NP8x6Jz7EYO1KISNBtaXgw2lsFWwzTZwcvuAgdIzjBd8TfjuZX2Vz2SctNlWEL9Y9FXZWIG69F@vger.kernel.org
+X-Gm-Message-State: AB4q+uEe9hCUwRFmI0zkLpBSqjbDH+V6E4KY/hvRWXAu+oY6mFmMEJQt
+	JcFOijpwDLLf6KUFa6SNnGGmP9D0BWYjfRN87omMttwgn0h09xbHQgXSRODguFamSII=
+X-Gm-Gg: AZFdTZdMOn1Rfjj9+Yq3zLeXpobyGkuK29ez4hWmFE3YjankgmL40ooB+PGUx6uXmvt
+	asFynRMA6mM8e/WKlD+nL0PGF1WtXIDKleBjTsJOsfpAuLDIFGynV0R+saXNDUnBzBbjFHsVzIy
+	N/TQ4bkDPluIXuUoclIfyyIftjE3uzXHUsx8KtMDMIFUYXK1h2pJn7urEb9eU6MJe24FBrrNVgs
+	lrAvaGKtYas2UU4MkqMuRGobehCwiSalWsYufhJKosRfKrNOMFAnhFt7TVR4Ts/ryO/4aIZOngr
+	deuHbY8GHXk6/YiQJGQmiZbUehIyGnZccY/gAu0AOS65p6cbNry0tZhABCRiNynvFX+Oz9HWFyL
+	fbaZAmDsYpD9LTTFeu7zwSABgVhjMQ3gDutugqjLywJtcfffhPOE+4HelxPNMh60Zt9fPC/yLaV
+	5mCsJEs+ZcG5CCtTeEvtDIJVt8B3oBD/zntnzubJbjDYtPqTZ+EaXj0WotDlpBuxSE5xFyjrHLv
+	/Qj/x4Io0fkRjqviftiGv1QRfF7ruuGx9qZrhNG1wo1kyWgQUgLU5WFgYanuEo/H/+iV9kskZsn
+	V8VIFGW3U8Nph00b//VoPMUGwNHV9XqlK9zh/EgowEu5LqVn5do4+DOTdg==
+X-Received: by 2002:a05:6870:142b:b0:4a8:5c86:20bd with SMTP id 586e51a60fabf-4f5132be23emr2039751fac.14.1796825923356;
+        Wed, 09 Dec 2026 06:18:43 -0800 (PST)
+Received: from zippy.localdomain ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c1038851sm2039032fac.12.2026.12.09.06.18.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:17:51 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Geert Uytterhoeven <geert@kernel.org>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-renesas-soc@vger.kernel.org,
-        Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: Re: [PATCH] dt-bindings: gpio: renesas,rcar-gpio: Mark gpio-ranges not required
-Date: Wed,  9 Dec 2026 15:17:49 +0100
-Message-ID: <179682586203.61145.13805377291510368609.b4-ty@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <82760d1d522636f24cf48c451cc29acabf7a59b9.1796730892.git.geert+renesas@glider.be>
-References: <82760d1d522636f24cf48c451cc29acabf7a59b9.1796730892.git.geert+renesas@glider.be>
+        Wed, 09 Dec 2026 06:18:42 -0800 (PST)
+From: Alex Elder <elder@riscstar.com>
+To: sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	p.zabel@pengutronix.de,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
+	abelvesa@kernel.org,
+	arnd@arndb.de,
+	gregkh@linuxfoundation.org
+Cc: daniel@riscstar.com,
+	mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com,
+	fabrice.gasnier@foss.st.com,
+	alexandre.torgue@foss.st.com,
+	marex@nabladev.com,
+	changhuang.liang@starfivetech.com,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7 0/4] clk: tc9564: introduce clock and reset drivers
+Date: Wed,  9 Dec 2026 08:18:33 -0600
+Message-ID: <20261209141839.1235590-1-elder@riscstar.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -128,53 +114,166 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MyBTYWx0ZWRfXyE9RcMtVQ8ZL
- rxub4Cg8mfLsWlPjmMVa6UGmY38cnJ/1UcjlLR5opDGWPRb+/4r+9Ks70Ed1yf5Ufky937Dos8I
- myzH3WVyiCdX3IguM8lGg9QvRZs3OOqc/f/DXIuSlKYJLv3g7ruV1qQaCTflHAWFUSdWzE6Kpiy
- Tvec0b/L9fUUH+NHSoFRGmOLD7AyEH8Nql7TQEvbvykX91Ys/OrBKRAf66L9+IsrWCmB65Ne+ag
- jlIYL3/CAH7gwAgbHLPat8RXvCMj21XUz66a0saCvDD2C04TvDwbKy7niWv73e8xE9hAaXt2Sel
- gPxnCOivzIaYvIx86fth/9R3FeGYj22SwxBPcSoymJ11GW9b/do9bhGagLNMWe/JxFnze86GVJQ
- 27JEDQBfeejHyHHjb+mgvV0N/Q30jiSViQU+3xguOVkmw8U6t0UiZ9Uhoz2rRuN2Dqm1kvMxgpi
- zqDMdeawaWSrjDnKajw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MyBTYWx0ZWRfX3GxJEOLvBhMV
- p0X5v6LqoZQ8KKfzQ2097yM7m9o7wFglm2pWBtzX9fiUQ7MWItoN2uke83r7TLDZEonZ2gO3l9u
- vGzWF/cqjChYwtyAwYNobeIxuzXMuBs=
-X-Proofpoint-ORIG-GUID: tbMllcycbfu0hW1V_P0GXvjCLXKxxKUu
-X-Authority-Analysis: v=2.4 cv=Nt1E4MdJ c=1 sm=1 tr=0 ts=6b196311 cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=yxrlNf7Q4sCypE848fQA:9 a=QEXdDO2ut3YA:10
- a=gYDTvv6II1OnSo0itH1n:22
-X-Proofpoint-GUID: tbMllcycbfu0hW1V_P0GXvjCLXKxxKUu
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0 adultscore=0
- spamscore=0 clxscore=1015 bulkscore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090053
+
+This series introduces a devicetree binding for a clock and reset
+controller, along with a clock driver and an auxiliary reset driver,
+to support the clock and reset components present within the Toshiba
+TC9564 chip.
+
+The Toshiba TC9564 is an SoC that attaches to a host system via PCIe.
+It includes a PCIe switch with three downstream ports.  To one of
+these ports an embedded PCIe endpoint is attached, and that implements
+two PCI functions.  BAR 4 for both PCI functions provides access to
+registers controlling blocks within the SoC, including the clock and
+reset controllers supported by this series.
+
+This version of the series addresses two issues pointed out by Sashiko.
+
+					-Alex
+
+Version 6 is available here:
+  https://lore.kernel.org/all/20261209132001.1163105-1-elder@riscstar.com/
+
+Between version 5 and version 6:
+  - No longer leak clock reference if crystal rate is wrong.
+  - Now pass the ID to the "devm" cleanup routine rather than an
+    uninitialized pointer in the clock driver.
+
+Version 5 is available here:
+  https://lore.kernel.org/all/20261203200948.1595470-1-elder@riscstar.com/
+
+Between version 5 and version 6:
+  Devicetree binding
+  - Dropped a sentence in the devicetree binding that talked about
+    two clocks being critical
+  - Added ">" to the description line in the binding so that lines
+    are folded as desired.
+  - Added Rob's Reviewed-by tag to the binding.
+  
+  Reset driver
+  - The function that updates reset registers now reads back the value
+    it writes, to ensure the write has arrived at its destination before
+    the function returns.
+  - The reset driver no longer provides a name in the driver structure,
+    avoiding duplication in the name that's eventually assigned.
+  
+  Clock driver
+  - Comments have been added in the clock driver to explain more about
+    the fixed and gate clocks, and how their parents are determined.
+  - We now call of_clk_get() on the devicetree-specified parent clock
+    for the PLL, to be sure it's registered by the time we use it.
+  - We now verify that the input clock runs at the assumed 25 MHz rate.
+  - Only the gate clocks are included in the array of clk_hw pointers
+    in the registered clk_onecell_data structure.  As a result, we can
+    register the clock hardware provider using of_clk_hw_onecell_get()
+    rather than a custom function.
+  - The clk_hw pointers for PLL and the fixed clocks are now held in
+    temporary (stack-based) variables.
+  - Initialization loops now assign loop-local variables based on
+    array indexing, rather than advancing pointers.
+  - A memory leak if ida_alloc() fails has been fixed.
+  - A function has been renamed tc9564_reset_auxdev_create(); its old
+    name was too generic-sounding.
+  - The shared data structure allocated when creating the reset
+    auxiliary device is now allocated with devm_kzalloc_obj(), to
+    avoid any possible use-after-free.
+  - Arrangements to call the function that frees the unique ID allocated
+    for the reset auxiliary device are now done earlier, to ensure the
+    ID is not freed prematurely.
+  
+  DTS
+  - No change here, but Sashiko noted that the fixed ranges property
+    on the PCI function devicetree node, which will result in an
+    invalid address translation.  This is addressed by a separate
+    patch series currently out for review:
+      https://lore.kernel.org/lkml/20261105212412.591931-1-elder@riscstar.com/
+
+Version 4 is available here:
+  https://lore.kernel.org/all/20261201160810.2422466-1-elder@riscstar.com/
+
+Between version 4 and version 5:
+  General
+  - The reset driver is included before the clock driver in the series.
+  - A few things have been reworded or renamed.
+
+  Binding
+  - Comments in the header file about the I2C and PCIE clocks being
+    critical have been removed.  (These clocks are still registered
+    with CLK_IS_CRITICAL flag.)
+  - The I2C and PCIE resets no longer have publicly-defined reset IDs.
+
+  Reset driver
+  - Without public reset IDs, the I2C and PCIE resets will never be
+    asserted, and the code that previously warned on any attempt to
+    "get" them has been removed.
+  - The reset driver Kconfig now selects AUXILIARY_BUS.
+  - Philipp's Reviewed-by tag has been added.
+
+  Clock driver
+  - In the previous version, the clock controller driver erroneously
+    added three separate clock hardware providers using a single
+    device.  Instead, a single clock hardware provider is added
+    using a clk_hw_onecell_data structure which now represents the
+    PLL, fixed clocks, and gate clocks.
+  - There is no longer any need to track the clk_hw_onecell_data
+    structure that contains the clk_hw pointers for clocks after
+    initialization.
+  - The mapped memory address used for clock and reset control
+    registers is used during initialization in the clock probe, but
+    is not needed thereafter.
+  - Because various pointers are only needed at initialization time,
+    there is no longer any need for a per-instance structure to be
+    allocated for a probed clock device.
+  - Gate clocks no longer specify their fixed rate parent clock with
+    an ID; they instead indicate the rate they need.  When a gate
+    clock is initialized, the clk_hw pointer for the fixed clock
+    having the desired rate (which will already have been registered)
+    is looked up and used as the parent.
+  - Each fixed rate clock is defined with a name and a divider value.
+    IDs are no longer used for fixed clocks.
+  - The probe function now iterates over fixed rate and gate clocks,
+    calling functions that initialize individual clocks and return a
+    clk_hw pointer.
+  - The clock driver now uses __devm_auxiliary_device_create() to
+    create the reset device, rather than duplicating code.
+  - The clock driver Kconfig now selects AUXILIARY_BUS.
+  - An unneeded include of <linux/reset-controller.h> has been removed
+    from the clock controller driver.
+  - A spinlock that was associated with resets in an earlier version of
+    the code has been removed.
+
+Please refer to version 4 for more information about prior versions
+of this code.
+
+Alex Elder (4):
+  dt-bindings: toshiba: introduce toshiba,tc9564-clock.yaml
+  reset: toshiba: introduce a TC9564 reset driver
+  clk: toshiba: introduce a TC9564 clock driver
+  arm64: dts: qcom: qcs6490-rb3gen2: add TC9564 clock node
+
+ .../bindings/clock/toshiba,tc9564-clock.yaml  |  72 ++++
+ MAINTAINERS                                   |  17 +
+ arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts  |  15 +
+ drivers/clk/Kconfig                           |  10 +
+ drivers/clk/Makefile                          |   1 +
+ drivers/clk/clk-tc9564.c                      | 343 ++++++++++++++++++
+ drivers/misc/Kconfig                          |   1 +
+ drivers/reset/Kconfig                         |   8 +
+ drivers/reset/Makefile                        |   1 +
+ drivers/reset/reset-tc9564.c                  | 165 +++++++++
+ include/dt-bindings/clock/toshiba,tc9564.h    |  26 ++
+ include/dt-bindings/reset/toshiba,tc9564.h    |  22 ++
+ include/linux/soc/qcom/tc9563.h               |   9 +
+ 13 files changed, 690 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+ create mode 100644 drivers/clk/clk-tc9564.c
+ create mode 100644 drivers/reset/reset-tc9564.c
+ create mode 100644 include/dt-bindings/clock/toshiba,tc9564.h
+ create mode 100644 include/dt-bindings/reset/toshiba,tc9564.h
 
 
-On Tue, 08 Dec 2026 12:56:58 +0100, Geert Uytterhoeven wrote:
-> R-Car GPIO controllers are usable before pin control support is added,
-> iff the pins used are still configured for GPIO operation, which is the
-> power-on default for many pins.  However, without a pin control node to
-> refer to, the "gpio-ranges" property cannot be added, causing "make
-> dtbs_check" warnings like:
-> 
->     arch/arm64/boot/dts/renesas/r8a78000-ironhide.dtb: gpio@c1080110 (renesas,gpio-r8a78000): 'gpio-ranges' is a required property
-> 
-> [...]
-
-Applied, thanks!
-
-[1/1] dt-bindings: gpio: renesas,rcar-gpio: Mark gpio-ranges not required
-      https://git.kernel.org/brgl/c/5cd90482f95b661214e90c78791b1961d5f63c9b
-
-Best regards,
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
 -- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+2.53.0
+
