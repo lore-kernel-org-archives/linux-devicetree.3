@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841862;
-	b=zf7lxS0fZdu4wnyFrLyzGQSFOSVf7T8pqEOMAsOvHdV8hAT4i9YshSAwxOdb9Q2VcNjy
-	 vU0mhQEWOM9J6y9tmByr8CXRqA7V+JebT1p/dfleSRdCZooZXSZrltrmGGfr8Ycxafs7A
-	 kuUvPkfOXCguEZg0vzFyttp/86bZMfu1giR9gHezuhJRtGcKT5m8VEmWfbV0tdmmlAwK4
-	 JSm8Ide9fBOhF8KXyaFzVBH1vUXydDo8nwGcgUlCzwOh21gwhfpkhaz9yPCDI8Kx+YRaO
-	 lbc0NgL3oEAZfgkHniZfQC/EjWoXHgQBYK1mYyuY8VPZe5GraQ4sCzvqrVVCIpe9Kog==
+	t=1796841858;
+	b=us3IkbpEucgCf1L3rhGzb5XELyNs7TTPgzIz5NdKd/vB5VTlmzBPaF6ZqaxzI0iCsMkX
+	 tHoHCJveaM+4Z3eGBYi/ukPdiJM77a9beUg7m+viMkaNpKoBV7rsJeHb6+5to7Gfvx0vw
+	 w1VBgRD9tMmNEezAWnK597vTkyeraNVtrXi+wR/OQfcUD1MP2jE1Ctge7keUHyG/pIYae
+	 /YzEbBCHk8SwbdAF0QPNa4r7hkPT4zFj6yd8fbXoAk51gHOmJOls3/VN6lqJpBqSlYgVj
+	 cN76JNxmxowqqaGu01y0a76HpNItAhKd2YvZTwgjXdKr9f1QNaWmktziaibGTmpZQBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841858;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=xRT5RjS1OGXs2cIZYtqCjva4Eky9c/fkKHQBi/I60G8=;
-	b=S/LRdw2yZvtto3Q96YI2monYF9IC3iZ573M3374EILX8Vz46unRvCaZPq7/qfUUfizla
-	 tACUHyIE2lyqGhPYlaCSY33/JNF4ZafylTTnAc5Vi28TBpBX13tM7K+UNaH+4Rp5l+/eH
-	 Gj93At6rHcc5UKshFC/SmUjP9NL2C5cQTQ7+waU2NR4KubyMAcR2az7tmLdkhhsaDzP45
-	 wZW6ySZFwalsEehL4t7bM5tWsOMrwn163pF5pcJnuL519glUK1TxXxhGmYsduYzSNAKwu
-	 cWWODo69j6XMMVUC/fRjb34AInF0CuVoBroXOv+3R7e7T0tohNIA3VFi7qmsFcamxpg==
+	bh=KqMxj6lxpKfIGtg0E4UFOFrp6oy0nM//m3Eo8fjxqpA=;
+	b=kb42eCQXKHgER3eiifX6fjLgFDhha0Cz9LYB+x96pzggi7VZJaZInr9Rvp3EwmOIj3G5
+	 PC96F1J+HTSjiXxhbJUbX8L0JVHQ/GHv+DcvNXQKozIWySS9n9EXHQ+KpXNRF/NkU7FPJ
+	 tYFJJUOTAOx6CQvpfwml6GWlt6HFB31KoMhEZYqknCmt1o537HL0vzBcFa7pYrnkpBtxC
+	 WVuvUKNcehr4JnKukbD4or9jHYVjqwdc3mqgnJiuR3LK0ZNbDx5loFruHyngFVozoG80Q
+	 ysodlRo1b0zV0EYCt6XJOg9tmj0BLQQRQS8ekZiTWCtthiJRzvytwsKEKfEcutkbqPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3+ggZhP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ueyx4dtR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46385606A6B6;
-	Wed,  9 Dec 2026 18:44:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F6C606A331;
+	Wed,  9 Dec 2026 18:44:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3+ggZhP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B591F1F00A1F;
-	Wed,  9 Dec 2026 18:44:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ueyx4dtR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A7D31F00A18;
+	Wed,  9 Dec 2026 18:44:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841861;
-	bh=xRT5RjS1OGXs2cIZYtqCjva4Eky9c/fkKHQBi/I60G8=;
+	s=k20260515; t=1796841858;
+	bh=KqMxj6lxpKfIGtg0E4UFOFrp6oy0nM//m3Eo8fjxqpA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=B3+ggZhPuTERFYh/hbkX2hNLAcnW+gaiRtbPohHRQLwX55xdSlcqSm5fzkEhJEBSx
-	 sFyl5y1oRix70CORsVcL5g+wDnDiRwrGtysIMx8Yrhfzpr2EKrjvrdte0xTqJNbiHs
-	 20B5hMw51L8Rc5q1QGL2pW266KsVFVfWqZ9JJFohcML+RwjBsdgeTXa7z0KQnKiCs8
-	 T+hvz9ROr58J/6V9IRhaNpS2+or4x2lredT4yliwFhnHuqTcZWuO0jJmffBgj2lJmW
-	 si5nRXjyKjJTamTPSLaM6DBTQXfOoqi0DZs1LBfI5YhQoNT+uQOhjqZLkxIOoV0ZPt
-	 otjYUqDNCpAWQ==
-Subject: Re: [PATCH net-next 07/13] net: ethernet: mtk_eth_soc: use BIT_ULL()
- for the required clocks
+	b=Ueyx4dtRJLgrM2oJQE3wJH9sGiUpe9IoapR/2joLom9uVZkRir0jFTM5MgwM2f4fw
+	 GF43DUEMtFt8hEMHwbEUHJj4LUHNRgy3bRAaRdDYTwBmC0EUg72J5RQ7BAvPOvkwH5
+	 7MZUckn0CYGbgd5giS7FeeWxpCh45ix+ComTCxLukSXYF1ynyadQWj7BsW/O9QZurz
+	 41QHwiZTjK0Gp7FtvJqLktH55Y4gHybWjXuNW7LHRDgrK3OxTm6DM378n3B8thNxvt
+	 NFf3w6DH3SL/ltiQnNB8eAr5T3lMj1RjaG6i/jIc5yWIYTRUYCW4sPQPdKNWTQNmvw
+	 5E3IyTCEhUyDw==
+Subject: Re: [PATCH net-next 05/13] dt-bindings: net: mediatek,net: fix the
+ ralink,rt5350-eth constraints
 From: netdev-bot+sashiko@kernel.org
 To: hjf3108@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -51,10 +51,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, dormancygrace@gmail.com
-Date: Wed, 09 Dec 2026 18:44:20 +0000
-Message-ID: <179684186027.3148.6636535408463402133@kernel.org>
-In-Reply-To: <20261205172152.3142989-8-hjf3108@gmail.com>
-References: <20261205172152.3142989-8-hjf3108@gmail.com>
+Date: Wed, 09 Dec 2026 18:44:16 +0000
+Message-ID: <179684185677.3148.688627843199496796@kernel.org>
+In-Reply-To: <20261205172152.3142989-6-hjf3108@gmail.com>
+References: <20261205172152.3142989-6-hjf3108@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,10 +68,10 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,78 +79,172 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message says this change only prepares for RT3883.
+- [Medium] The rewritten ralink,rt5350-eth branch in
+  Documentation/devicetree/bindings/net/mediatek,net.yaml does not…
+- [Low] The patch is a schema fix ('fix the ralink,rt5350-eth
+  constraints') but has no Fixes: tag.
+- [Low] For ralink,rt5350-eth the patch lowers `clocks`/`clock-names`
+  minItems to 1, but defines no rt5350-specific clock count or name.
 
 --
 
-net: ethernet: mtk_eth_soc: use BIT_ULL() for the required clocks
+dt-bindings: net: mediatek,net: fix the ralink,rt5350-eth constraints
 
-This commit changes the required_clks test in mtk_probe() from BIT(i) to
-BIT_ULL(i) to match the u64 type of required_clks. The commit message
-describes it as preparation for RT3883, which requires the fe clock.
+This patch lowers the top-level clocks/clock-names and resets/reset-names
+minimums in mediatek,net.yaml. It moves the mediatek,ethsys requirement and
+the stricter clock/reset counts into an else: branch that applies to the
+non-rt5350 compatibles. For ralink,rt5350-eth it now forbids
+mediatek,ethsys and mediatek,wed.
 
-> net: ethernet: mtk_eth_soc: use BIT_ULL() for the required clocks
+> RT5350/MT7628, under ralink,rt5350-eth, have no ethsys syscon and no
+> WED, and fewer clocks and resets. The binding still requires
+> mediatek,ethsys and at least two clocks and three resets, and allows
+> mediatek,wed.
 >
-> Prepare for RT3883, which requires the fe clock.
+> Only require these for the MediaTek SoCs, and disallow mediatek,ethsys
+> and mediatek,wed for ralink,rt5350-eth.
 >
-> required_clks is a u64, but mtk_probe() tests it with BIT().
-> With fe (11) required, along with top_netsys_warp_sel (43),
-> the probe fails.
+> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> index 4099d7c426eb8..83a829bfa0ac6 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> @@ -5266,7 +5266,7 @@ static int mtk_probe(struct platform_device *pdev)
->  				err = -EPROBE_DEFER;
->  				goto err_wed_exit;
->  			}
-> -			if (eth->soc->required_clks & BIT(i)) {
-> +			if (eth->soc->required_clks & BIT_ULL(i)) {
+[Severity: Low]
+The subject calls this a fix, but there is no Fixes: tag. Should one be
+added?
+
+The rt5350 if/then block with mediatek,wed: minItems: 2 came from:
+
+  bc41fbbf6faa ("dt-bindings: net: mediatek,net: Correct bindings for MT7981")
+
+The unconditional mediatek,ethsys requirement for ralink,rt5350-eth goes
+back to:
+
+  c78c5a660439 ("dt-bindings: net: mediatek,net: convert to the json-schema")
+
+The global clocks/clock-names minItems: 2 came from:
+
+  06ab21c3cb6e ("dt-bindings: net: mediatek,net: add top-level constraints")
+
+> diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+> index 6bbd83c6aaf74..a7291852bf65b 100644
+> --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
+> +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+> @@ -31,11 +31,11 @@ properties:
+>      maxItems: 1
+>  
+>    clocks:
+> -    minItems: 2
+> +    minItems: 1
+>      maxItems: 24
+>  
+>    clock-names:
+> -    minItems: 2
+> +    minItems: 1
+>      maxItems: 24
+
+[Severity: Low]
+The top-level minimum is now 1, and the rt5350 then: branch has no clocks
+or clock-names constraint. Does that mean an rt5350 node validates with
+anywhere from 1 to 24 clocks, under any names?
+
+clocks and clock-names are still in the top-level required list, but no
+clock name is defined for this compatible. mtk_probe() only looks up the
+names in mtk_clks_source_name[], and rt5350_data.required_clks is
+MT7628_CLKS_BITMAP (0). A misspelled or arbitrary clock name is therefore
+ignored without any warning.
+
+On RT5350 the ethernet clock is the critical "bus" peripheral clock from
+clk-mtmips.c:
+
+	{ CLK_PERIPH("10100000.ethernet", "bus") },
+
+Later commits in this series limit rt2880/rt3050/rt3883 to clocks:
+maxItems: 1 and clock-names: items: [const: fe]. Should ralink,rt5350-eth
+get a matching clock constraint?
+
+>  
+>    interrupts:
+> @@ -58,9 +58,11 @@ properties:
+>      maxItems: 1
+>  
+>    resets:
+> +    minItems: 1
+>      maxItems: 3
+>  
+>    reset-names:
+> +    minItems: 1
+>      items:
+>        - const: fe
+>        - const: gmac
+> @@ -442,12 +444,30 @@ allOf:
+>        properties:
+>          compatible:
+>            contains:
+> -            const: ralink,rt5350-eth
+> +            enum:
+> +              - ralink,rt5350-eth
+>      then:
+>        properties:
+> -        mediatek,wed:
+> +        mediatek,ethsys: false
+> +
+> +        mediatek,wed: false
 
 [Severity: Medium]
-The code change looks right. Does the commit message undersell what it
-fixes, though?
+This branch only forbids mediatek,ethsys and mediatek,wed. Should it also
+require resets?
 
-The clock loop in mtk_probe() runs i up to MTK_CLK_MAX - 1, which is 43.
-BIT(i) expands to 1UL << i, so on 32-bit kernels any i >= 32 is an
-out-of-range shift.
+The top-level required list is compatible, reg, interrupts, clocks and
+clock-names. An rt5350 node with no resets property therefore passes
+dtbs_check.
 
-This already happens on mainline 32-bit ARM SoCs. MT7623 and MT7629 have a
-non-zero required_clks (MT7623_CLKS_BITMAP and MT7629_CLKS_BITMAP). Their
-device trees provide none of the MTK_CLK_TOP_* clocks at indices 32-43. For
-example, mt7623.dtsi only has:
+The driver can't probe that node, though. For rt5350_data (MT7628_CAPS),
+mtk_hw_init() does:
 
-    clock-names = "ethif", "esw", "gp1", "gp2", "trgpll";
+drivers/net/ethernet/mediatek/mtk_eth_soc.c:mtk_hw_init() {
+    ...
+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
+		ret = device_reset(eth->dev);
+		if (ret) {
+			dev_err(eth->dev, "MAC reset failed!\n");
+			goto err_disable_pm;
+    ...
+}
 
-On every probe of those boards, devm_clk_get() fails for the missing
-optional clocks. The test is then evaluated with BIT(32) through BIT(43).
-With CONFIG_UBSAN_SHIFT this should produce shift-out-of-bounds reports.
+device_reset() is __device_reset(dev, false). That calls:
 
-The explanation in the commit message also looks a bit misleading:
+	__reset_control_get(dev, NULL, 0, RESET_CONTROL_EXCLUSIVE)
 
-    With fe (11) required, along with top_netsys_warp_sel (43),
-    the probe fails.
+which is not optional, so it returns an error when the node has no reset
+at index 0.
 
-top_netsys_warp_sel is not required on RT3883. The failure seems to come
-from clock 43 being absent: MIPS32 masks the shift count to 5 bits, so
-BIT(43) aliases to BIT(11), which is MTK_CLK_FE. Could the message say that
-instead?
+This patch also forbids mediatek,ethsys here, which leaves the reset
+controller as the only FE reset path for this compatible.
 
-The oversized shift became reachable when MT7988 support raised
-MTK_CLK_MAX above 32. Before that, commit c75e416ccfd2 ("net: ethernet:
-mtk_eth_soc: convert clock bitmap to u64") had converted required_clks and
-the *_CLKS_BITMAP definitions to u64 and BIT_ULL(), but left this BIT(i)
-test as it was.
+This branch also still allows up to three resets named fe/gmac/ppe, while
+the driver only uses index 0. Would resets: maxItems: 1 and reset-names:
+maxItems: 1, plus required: [resets], fit this branch better?
 
-Since existing 32-bit platforms are affected, could this get a Fixes: tag
-and go to net as a standalone fix? Something like:
+Later in the series, "dt-bindings: net: mediatek,net: add ralink,rt2880-eth"
+and its sibling patches add a block for rt2880/rt3050/rt3883 with exactly
+those constraints. ralink,rt5350-eth is not in that block, even though
+mtk_is_ralink() covers MTK_SOC_MT7628 and it goes through the same
+device_reset() path. Could rt5350 be added to that block, or could the
+same constraints go here?
 
-    Fixes: 445eb6448ed3 ("net: ethernet: mtk_eth_soc: add basic support for MT7988 SoC")
+One small point about the commit message, which says:
 
->  				dev_err(&pdev->dev, "clock %s not found\n",
->  					mtk_clks_source_name[i]);
->  				err = -EINVAL;
+  "The binding still requires mediatek,ethsys and at least two clocks
+  and three resets"
+
+resets was never in the required list. dtschema's minItems = maxItems
+fixup only forced three entries when the property was present. Could this
+sentence be reworded?
+
+> +    else:
+> +      properties:
+> +        clocks:
+>            minItems: 2
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205172152.3142989-1-hjf3108%40gmail.com
