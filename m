@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799298;
-	b=Af7/C2Kv/W/gMU28rnCY0kDq4Q7lrWf8OmbM3spfqA7WMtOPy4VEikTMxNdiAbrkRlUe
-	 /mB5KO73O9AxnW49L+9ar3CKbZdaS2rMGdcqlVap7qiRd6Y7C35AlDqOb4DTltchfviuv
-	 KPxQOz5VXdCzcAbO6oB9pgQvzwNtA1UwJbRrHINlWvI/l5UpnFWcw36fj/BQO/2da6cTy
-	 P1kWyJUrFpgg/aWIYHic5fCRFDrV3FJxO6GbnJk85yUzp/5IVQRJGE9RTVTY8+44PJygC
-	 0y9rYD5XgVHUTHskpeIWhgno6JvhQosMjbCj7PheKrT3/I4TAa6O3weHIe7u7Bf4/dg==
+	t=1796799364;
+	b=02tYBcQi9JSXDPwpoh7dxBVMoPLM7RXoaEM2nnur6mDDXObSj3lFrhTR3yxeFNskGO/N
+	 gLaNS3jeErvg6OtXkBkdBTzwihJYHqET9XA64VWQF4YMIawuBHjTjXz/rL8itNHGr4NpX
+	 588gtn1tkOP3OCuHia/A5hZaSpuC4txXNSpcwTFkYDsd+KU5nKp4swkYPPvjrS989KHG3
+	 cujx5YNij1DHBd7EHMvL4VQE48ydZsMRp480+7WvDURAkXbOX5O4vJWh7jGFZbnz6hOq6
+	 0hVWDXyA6Hw+x60zPhdfvYGw5yS1O/6HZeMitArH61w590gkNvyU0yqSUJgbWPwmpzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799364;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=iWVcR/+rzpXGLDxNiIE7nCr58Wtw4bsxfg4wy50Z0Jc=;
-	b=Ai+aEv6G3JqWVA0CDkvL0yO41AaBHtIVv8WbTJt3wEqpWagcz4yc4dwUcHoyUglPQADW
-	 upvAVMyLwaKlZI/fG1G3VG7BWF0QvC29E5r9bjkM4V6EIuIp+qyClzD6d72WUCGmnqlW2
-	 YsJ9MhfFqy582x9WkAtLMGtIeoXMnxSMPqAa8YvOd5MbxYBeMT664BM9xzYie/1Ej8im1
-	 BVx/Ul3WkPDEQYePjUA14MOxcFwi8Gl5czZdH3ZOVLzYQBsrhx3qHV2c80Q1QyRFgKGKK
-	 8x2jUHf3nItf+DCy8LSnqTNBb4WwRnRxU2nTSLbFrNr1lYdJKl7A8z8vMJdTNLOx6vw==
+	bh=9BbY7DSmTBix55qVUDvJi/Mhtm53Ek+ZUQ5Nux4PTYQ=;
+	b=UHI1bOu59Lu14ISO1mw5q9TdhFAMuOyza2t/yJMUUoxzLrrdTUu4Ate3PdLpJqU1nvGR
+	 oySeu2FrfXN5MVC1w2wemO5jYJYJAuKCzWg1epVu3Jn6FD0fP34f0g+J78Q2l7p3ejPMB
+	 GUO5q8EFPBNSpjpZ5bmSsNkMT0NX/WNkoAchS6AqCExQqv52g1dZyRzgMK2ejpYnhe6R0
+	 9Rgu618Ho2BLiYlV+xhiq/oW0uJX9yj9PkFJpRivXPECknREGKkAIgpEskS8KOdv/dkaC
+	 UpcEgSVX8GTTtJ9TfkBDq6xiv80yel7baed0YGDO0hpQrQRxhatNg6dnFGkICTb+Dnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcbVyo3F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsEdaIjJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A76EF606A31D;
-	Wed,  9 Dec 2026 06:54:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A44606A31D;
+	Wed,  9 Dec 2026 06:56:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcbVyo3F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 768931F0092B;
-	Wed,  9 Dec 2026 06:54:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsEdaIjJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C14631F0092B;
+	Wed,  9 Dec 2026 06:56:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799298;
-	bh=iWVcR/+rzpXGLDxNiIE7nCr58Wtw4bsxfg4wy50Z0Jc=;
+	s=k20260515; t=1796799364;
+	bh=9BbY7DSmTBix55qVUDvJi/Mhtm53Ek+ZUQ5Nux4PTYQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VcbVyo3F6bnWMpaNiRaDFik/4wIpLB3500508J8S1rxJHyF9TBLdAM6wdrdhWt7x5
-	 0TEbCSr4Q1e3W+yBsH4OQsaSU+jDtiHzA4N/VZAo9RdCK2g7afQTjm8PH0NVHvv8+5
-	 BM0atUtkuk0zi6F9Pzol1EyXQuKEYZyJ0YoeDKThLz7DNJhw+WeBdiSVl/7cznIQzV
-	 8chYWVYzztNmLgzFk3Zrd/E9JTlmqDz2oKqLZV2/ezi4GonRm+WZVCJeHspU8qEC8p
-	 XwbV5sKIlbck8FeI3T3QsHq4RcS+Ox5iuGhA1UQsgQJwjsVk1u1qDYRPiYqVrGIvYO
-	 c3QrxIkXdpkxg==
-Message-ID: <c649bd74-06eb-43bf-a704-1d5f23bd3bee@kernel.org>
-Date: Wed, 9 Dec 2026 07:54:51 +0100
+	b=FsEdaIjJIFyl+G4vbc2c/TqY5JMgdSKXllYaGKGju/wbXryb16QuqdSOSRrT1fRth
+	 aSNLexptX3uvG4G4HeHCY38i+4mi/QxjFjmia+ApP8gbykCE5F0qmG2YvDf+ttyuk8
+	 MtS0ZXz+QRXI+l3u15+U+TE7/9hZn3T2UuG4H9pJkCZIe7o4R/qXoyKOF/4PWrfAH4
+	 1LjdsCLYsXmIoVRiJscagnBZgYdWnBAaPF9uKHUcNYWFVntPDLQV9x4twyY1vhJZsS
+	 BTiXirg76bX256um6ftgSp8sGc3LY8wady35erApNswY5UDlapr0vv4sNNVXoqS2n4
+	 Sj4L3c2zL1D6w==
+Message-ID: <921eb4d5-d625-4fb2-815b-b50f0d63a8a5@kernel.org>
+Date: Wed, 9 Dec 2026 07:55:58 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,6 +64,7 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 References: <20261208165948.1280063-1-weihong.guan@gmail.com>
  <20261208165948.1280063-2-weihong.guan@gmail.com>
+ <c649bd74-06eb-43bf-a704-1d5f23bd3bee@kernel.org>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -109,27 +110,30 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261208165948.1280063-2-weihong.guan@gmail.com>
+In-Reply-To: <c649bd74-06eb-43bf-a704-1d5f23bd3bee@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 08/12/2026 17:59, Weihong Guan wrote:
-> From: Simon Glass <sjg@chromium.org>
+On 09/12/2026 07:54, Krzysztof Kozlowski wrote:
+> On 08/12/2026 17:59, Weihong Guan wrote:
+>> From: Simon Glass <sjg@chromium.org>
+>>
+>> Add the compatibles for the general register files of the Rockchip
+>> RV1106: the main GRF, and the per-bank GPIO IOC blocks used by the pin
+>> controller.
+>>
+>> Signed-off-by: Simon Glass <sjg@chromium.org>
+>> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+>> Tested-by: Vladislav Leonov <vlad@zlab.su>
 > 
-> Add the compatibles for the general register files of the Rockchip
-> RV1106: the main GRF, and the per-bank GPIO IOC blocks used by the pin
-> controller.
+> Please drop the tag, this did not happen. In the future, please add only
+> applicable tags. Otherwise share how this code was executed and tested
+> on the actual hardware (make process, like building code, is obviously
+> not testing).
 > 
-> Signed-off-by: Simon Glass <sjg@chromium.org>
-> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Tested-by: Vladislav Leonov <vlad@zlab.su>
 
-Please drop the tag, this did not happen. In the future, please add only
-applicable tags. Otherwise share how this code was executed and tested
-on the actual hardware (make process, like building code, is obviously
-not testing).
-
-
+And to clarify - this was completely fake stuff:
+https://lore.kernel.org/all/20260804083856.11447-1-vlad@zlab.su/
 
 Best regards,
 Krzysztof
