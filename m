@@ -1,57 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839378;
-	b=VB+lWG6Y7aVnDNuIpBYn9ZJWBeg+i66H0yIITeZpe0kTdictFTrObGSXUf79OguB8zuJ
-	 WMez7Z4AabN7VPAes6C6kJ0Cu/+VaHKQ8wrWdAHvp6p1YWWaJkVeUmAkI1ISlii/xARDQ
-	 mpMjfe9P4fjSEKiNKRu2ZseGl+EVqRai6Y5qLRzpmv2Lbg851Fko+bflwzNw8rm0Lf0UK
-	 479SuP1J88baNagyekfpwsxCPZB5f/RN3bD+GkwWLz3fXc2Fm3unUxXdKk3VoHCP1ZEbk
-	 axAUUL32R9dGexgshGjyxGw7xERaW3W+MQcC/lv6mUWNjUV5SpsyjxNOGTkjls6KdWQ==
+	t=1796839431;
+	b=YhcVbRewCdF8v3RKSiiDVvPuLTAzBNq9/ZQnb3RxUnjEnFyC2s9NwkMJEqAmkykP1piC
+	 v6K192skcj38O6MPLgG44yx/vWynRAUPUTI7GVJ4ACEzgGlPPiLErLqkzWgPd73smgbx7
+	 5OQ+cBO6Fp9QhPedelSF4TA6/izYRa8YpJSqprlyUDV13kRW6tnru83w+BTFQceK6yoTq
+	 oPEBpVSDZ+D4Fve5ZFCyXxiUX9iVsKnPihjCf7Bxzmma9YuoeKtCeIpZ5Sp49erE7FalS
+	 DIcSSYfFkwBJqYXzcDoSham3cavhY/Ey2DffRgJ1Cw9WZ3mTWpUPItIvNLWf0D+lIJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839378;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sKce17inKshdK3a3e1KuD/fo0xndW+tL0kl1LdbpKVM=;
-	b=rGsVzQkpb3NvtHYLZqnMN1xGMbezPAqnR5oklgc5jdwd0g9aOBxbeyYm88Wakpz+Z3hB
-	 qVKhY1tyF1YsG0XRhncIubAsADDjplIg1oYgnt3uB9Is0Nhl3kxtQxnoYTM1OM2mfMtg9
-	 pI3oXEMZ+44rGIzsXNgGGDg+vmQU40DST7qBRZPy/P8mEZnvPyjVZKqC7K1Vy21wIvlOA
-	 QZ2o62dB0pDgaKchSFIHkxK0Wn8Y6o0u5qcspinDjV/MKz+Pyo+qUZUkuHfx/i42g0d0X
-	 xCf9a/7xo3PpY/a8mhLc2BOtMTKQrv9Sis6ph2rcuCYaCXPRNuPl5AODC/PIZ/RH9JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796839431;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=X5/Db0zAbIIg0ghqh4VK6BRq4us/tSQuvxQbrDuhigg=;
+	b=T7jXodh6RwaicjwW3b7is49zYes7Ms8l7S+QoB4RzTtyYDhaL45o1XIX91zvzjFDtTQn
+	 ZF+j14BAHsF7OR5EXdU79s9y+1bhuRQmIwEm8r4xXtjLRDOAL8CDOzrheAQRD1JBCZMhy
+	 mdKDIiwMCnIglCrRXlv1KcASJ0m3U1rfFBTRUotflkSu2GpUZdLhug8TNXktIJDRjdmle
+	 5JBk8oPxLF6E6NdPve+8YIiRSrksbREGdGnRuTVO4y91F0CXAlsPvEaQdUvG5/kr3hO8z
+	 76TiI3CzrhnRf3XRrnVl91MahO73U4TKihIYdiVso70Rx1I+ysRGH3EIuqzcQfNI51Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ohfdzo8U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bg8lBesX;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA31606A31A
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 18:02:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACFFC606A330
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 18:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACFFC606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ohfdzo8U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ED091F0092B;
-	Wed,  9 Dec 2026 18:02:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796839378;
-	bh=sKce17inKshdK3a3e1KuD/fo0xndW+tL0kl1LdbpKVM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ohfdzo8U4uqpXPEX4lX1tPvkui7VuNA/8l9SObjyjNDllEWV05qZ4FlpJDnyceSG5
-	 j1UV4LIGp/1ANj5KIS66LJ4VNb8ltQl/OR5ABNumCU0lvbWKvXCcVtZmKS1ZEUiGek
-	 3YeRY6JI4qdnwHjKYOHAGSfjsRPzH5WqQTFw0Qq7QMGl8jf44bNwxwKnhkEKNOZqS7
-	 QPp3O06flrBAAidHVRDlzj7wHuOk4NM2AZhW5vh94usVghIGOxp9O1LkAi4EVjIfTV
-	 SxPWvOeMSEcNcef6W45bpf4OemUatYQWfrdRy50BMgYcq4Z2a2I5OngFlLnXD7+p11
-	 dJEEcZPm+30hg==
-Message-ID: <sashiko-outbox-259325@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 08/12] drm/tidss: oldi: Convert the OLDI TXes to
- auxiliary devices
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tomi Valkeinen" <tomi.valkeinen@ideasonboard.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-beagley-ai-display-v6-8-191e4892223a@ideasonboard.com>
-References: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
- <20261209-beagley-ai-display-v6-8-191e4892223a@ideasonboard.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bg8lBesX
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso859824f8f.3
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 10:03:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796839429; x=1797444229; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=X5/Db0zAbIIg0ghqh4VK6BRq4us/tSQuvxQbrDuhigg=;
+        b=bg8lBesX/UzyUKIfTZ4CHfT9tigvGUfpMs25doF5/6Kz0oUSQcaRwviXp+8U4STtHI
+         vWg/f+eHxm8naNp71bb/wJUS8bZyi7nbhRGj2iHYvtxih6RG7mhV1UP7c1Af9/l33kQZ
+         3M1dpO5qkJu0u5kn0y9RgjgAsHM5bMJghIPxKqTND04jCZO5Ad6ju8sF9BVTSNkNeVVa
+         Bp4E4MzKGiUWn7yUQGhOxORSBS3ikYi64TBpBtlZKdnMVvtKR46uoMsxBdeKFByAY4IB
+         UwA/O8krokPc8vtJ2m/HaAvjs/a5MydNwQgzojbBsWcOK0nTmweMpH9VrFZitnsZjp/m
+         QZbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796839429; x=1797444229;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=X5/Db0zAbIIg0ghqh4VK6BRq4us/tSQuvxQbrDuhigg=;
+        b=hd9xdqS1vB6kA+6K4+FlZ7oDrCcbndalICY12bAve1q4aXIfymJroSEyNsxAVLMGAF
+         CLKPjYjOA6v0OPSNZLdWneX65ipmjxVMMnDEBngxg56+L69KhxBmpAdbebVwFeHLSpze
+         1erPJ2G/eO+o5MXm8NzMswvOJddRUIRWFai2CSP7VmYtfEp1CDG5+22nfNBH/ZXINWRo
+         VmLPqpk4FV2SFzf4bfneW4n+VVd6BbaOhfZR5/pgKw4pqB5OS7vmNa4xBGII2H2nG84L
+         8fURDXmSHEGkWwH9n8hkF8xcaG3jISL9LtUT2KHb5tsEb87nIM9c6+YCX6zpfmqMfSRD
+         gMJA==
+X-Forwarded-Encrypted: i=1; AL+hErGJcOZkOfI8GupL/CaC03nrn8xlJwYVXfNFb7798U17Psij/aaVAqWqnjIW+/k1O3Wn7PeZSNZA03JT@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtwEasCtThGUMN3GG2+k9VUuEw3L9J38ZpQZMbNNTwKx7s7lfy
+	npQUqLCxsGrwNgK6leWaxcBbejQ7g9RTGI1HaAaCxpOjbkwJ9PjuTvlG
+X-Gm-Gg: AZFdTZfZ1QYo4W03YgC6+r4OAaBU6w8TsBJx8tHWOwmyqKvbD4v+Y6GbJD45aWyN8rO
+	d9weA6xo3os6TTFWgRwNq+fL+yfWJWkfp/M6cSC/jL8/f3zPo92rMA2ZVOwMNAlkx3x52vSrsvV
+	f6usPc/QDKmQ5tVBLvrCj9RXJdxu/KhL46hPO/0VkzoaLadNiLDny4yS/7u1FpufZmDuG08D5BP
+	ovphokV1QT1ZpmQ2g3/MQ9qc/Y9rIvpNsa9ykXRaNZEwl5AZbsmyKnXLQizeaJO5jqM0DiUXWW0
+	gp9K9t4aB7jq4hhyg7QklBR6ZrX+PohCzDTP6yfBwX1qtXhHARjg4DtD0rhKAFgilkcptYW4Vcb
+	lpgKbBmi6iyqBydU99FulScu0ztYtS8wDFj76oFIPhXofOy7GO4IaHtpFTDlV9mqhSCmZqxGzZZ
+	VoTVjdzQGcB50v/gtmZbhAlJC5hglAb+CK1hxG7CDCWu29ObICde680AA2RgLvCzbrPSDgp7UB2
+	iObHviMaWEUi8ABbfL1BZsotCmeK8BROzHOrVmggzgxB/zxpdexow839Hbc0/+HIDnoK8/xedAI
+	cxaKImCFzR0vs8CVH50gYm2QY76q7ulc+zZn3BZ3QOlIiFJrISiZ9c8w
+X-Received: by 2002:a05:6000:4718:b0:48e:6264:c373 with SMTP id ffacd0b85a97d-4e048b6ec66mr6863310f8f.14.1796839428860;
+        Wed, 09 Dec 2026 10:03:48 -0800 (PST)
+Received: from localhost ([188.66.38.63])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca733asm7783885f8f.4.2026.12.09.10.03.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 10:03:48 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,210 +87,52 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 18:02:56 +0000
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 09 Dec 2026 21:03:43 +0300
+Message-Id: <DNGEEZNYTZ5P.3C3PUCBS9BGZW@gmail.com>
+Cc: "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
+ "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Matthias Brugger"
+ <matthias.bgg@gmail.com>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>,
+ <linux-clk@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <mfd@lists.linux.dev>, <devicetree@vger.kernel.org>
+Subject: Re: [PATCH 06/19] clk: mediatek: Add MT6895 topckgen clock support
+From: "Alexander Letuchiy" <asalde.le1@gmail.com>
+To: "Roman Vivchar" <rva333@protonmail.com>, "Alexander Letuchiy"
+ <asalde.le1@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
+ <20261207-clk-mt6895-v1-6-50b3bea13c96@gmail.com>
+ <TcXydNskgLTHSg_s1LIe78tB_3JPNeyYOABzwlMuredpg7vsKnZoqctairBglM8L6JJ-dDgHoFO78GlIAILPjqBG3DjTEN2Ps4fdCGY7ras=@protonmail.com>
+In-Reply-To: <TcXydNskgLTHSg_s1LIe78tB_3JPNeyYOABzwlMuredpg7vsKnZoqctairBglM8L6JJ-dDgHoFO78GlIAILPjqBG3DjTEN2Ps4fdCGY7ras=@protonmail.com>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/tidss: dispc_init_hw() accesses MMIO while DSS genpd is
-  powered off
-- [High] drm/tidss: tidss_oldi_create_device() races devm action with
-  master bind
-- [Medium] drm/tidss: unlocked drvdata read in tidss_remove() races with
-  bind/unbind
-- [Medium] drm/tidss: tidss_oldi_device_release() can run after module
-  unload
---
+Hi Roman,
 
-commit 692b2113e6af353829fbea80e1f7eae33f751356
-Author: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+On Wed Dec 9, 2026, Roman wrote:
+> Is tck_26m_mx9_ck a true clock or downstream leftover which can be
+> replaced with clk26m?
 
-drm/tidss: oldi: Convert the OLDI TXes to auxiliary devices
+It's a leftover, the vendor driver just defines it as clk26m with a 1:1
+factor. I removed the other aliases like that but missed this one. Will
+switch to clk26m in v2 and drop the ID.
 
-This commit creates an auxiliary device for each OLDI TX child node and uses
-the component framework to defer DSS pipeline setup until all OLDI TX devic=
-es
-have probed.
+> Where is ulposc provided?
 
-> diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/ti=
-dss_drv.c
-> index 60592efe5407c..01e9ed91e0f71 100644
-> --- a/drivers/gpu/drm/tidss/tidss_drv.c
-> +++ b/drivers/gpu/drm/tidss/tidss_drv.c
+Only in the SoC dtsi as a fixed-clock, and that isn't part of this
+series. It's an internal oscillator, so I'll register it in topckgen
+like MT8192 does and remove it from the dts.
 
-[ ... ]
+> These look identical. Rename array to something like seninf_parents and
+> simply use it for seninf1 and seninf2 (and other clocks too, where
+> applicable).
 
-> @@ -127,12 +136,14 @@ static int tidss_probe(struct platform_device *pdev)
->  	ret =3D dispc_init(tidss);
->  	if (ret) {
->  		dev_err(dev, "failed to initialize dispc: %d\n", ret);
-> -		return ret;
-> +		goto err_clear_drvdata;
->  	}
-> =20
-> -	ret =3D tidss_oldi_init(tidss);
-> -	if (ret)
-> -		return dev_err_probe(dev, ret, "failed to init OLDI\n");
-> +	if (has_oldi_components) {
-> +		ret =3D component_bind_all(dev, tidss);
-> +		if (ret)
-> +			goto err_clear_drvdata;
-> +	}
+Sure, will merge these and the other duplicates (camtg*, apll_i2s* and
+so on).
 
-[Severity: High]
-Can dispc_init() run here while the DSS power domain is powered off?
-
-Previously, dispc_init() ran during tidss_probe() right after
-platform_probe() powered on the DSS genpd via dev_pm_domain_attach().  Now
-tidss_dev stays bound when tidss_modeset_init() returns -EPROBE_DEFER or
-after tidss_unbind(), where pm_runtime_dont_use_autosuspend() suspends the
-device and powers off the DSS genpd.
-
-On the next tidss_bind() attempt, dispc_init_hw() calls
-pm_runtime_set_active(), which only updates runtime_status without resuming
-the genpd, and then dispc_softreset() accesses DSS MMIO registers with the
-power domain off, risking an external abort or reset failure.
-
-[ ... ]
-
-> +static void tidss_remove(struct platform_device *pdev)
-> +{
-> +	struct device *dev =3D &pdev->dev;
-> +	struct tidss_device *tidss =3D dev_get_drvdata(dev);
-> +
-> +	/* Manually call tidss_unbind() if there are no components */
-> +	if (tidss && !tidss->has_oldi_components) {
-> +		tidss_unbind(dev);
-> +		return;
-> +	}
-> +
-> +	component_master_del(dev, &tidss_master_ops);
-> +}
-
-[Severity: Medium]
-Can this dereference a freed tidss_device if tidss_remove() races with a
-concurrent component bind failure or unbind?
-
-Because auxdev->dev.type is NULL, probing or removing an OLDI auxiliary
-device does not take device_lock(tidss_dev), and driver_detach() does not
-wait for deferred_probe_work before calling tidss_remove():
-
-CPU0 (rmmod tidss)                CPU1 (deferred_probe_work)
-tidss_remove()                    tidss_oldi_probe()
-                                    component_add() -> tidss_bind()
-                                      platform_set_drvdata(pdev, tidss)
-  tidss =3D dev_get_drvdata(dev)
-                                      tidss_modeset_init() -> -EPROBE_DEFER
-                                      platform_set_drvdata(pdev, NULL)
-                                    devres_release_group() -> kfree(tidss)
-  if (!tidss->has_oldi_components)  <-- use-after-free
-
-Calling component_master_del() before checking drvdata would serialize with
-bind and unbind via component_mutex.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/t=
-idss_oldi.c
-> index a8a29870212c3..f790b370bb87c 100644
-> --- a/drivers/gpu/drm/tidss/tidss_oldi.c
-> +++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-
-[ ... ]
-
-> +static DEFINE_IDA(tidss_oldi_ida);
-> +
-> +static void tidss_oldi_device_release(struct device *dev)
-> +{
-> +	struct auxiliary_device *auxdev =3D to_auxiliary_dev(dev);
-> +
-> +	ida_free(&tidss_oldi_ida, auxdev->id);
-> +	of_node_put(dev->of_node);
-> +	kfree(auxdev);
-> +}
-
-[Severity: Medium]
-Can tidss_oldi_device_release() run after tidss.ko has been unloaded?
-
-When an OLDI auxiliary device is on the deferred probe list,
-deferred_probe_work_func() unlinks it and takes a device reference with
-get_device() without holding a module reference.  Meanwhile, tidss_exit()
-unregisters both drivers without calling wait_for_device_probe():
-
-CPU0 (rmmod tidss)                CPU1 (deferred_probe_work)
-                                  list_del_init(&private->deferred_probe)
-                                  get_device(auxdev)
-tidss_exit()
-  platform_driver_unregister()
-    auxiliary_device_destroy()
-      device_del() /* list empty */
-      put_device() /* refcount 2 -> 1 */
-  tidss_oldi_unregister_driver()
-free_module() /* unmaps tidss.ko */
-                                  put_device(auxdev) /* refcount 1 -> 0 */
-                                    tidss_oldi_device_release()
-                                      <-- use-after-free (freed module text)
-
-The same use-after-free also triggers deterministically on module unload wh=
-en
-CONFIG_DEBUG_KOBJECT_RELEASE is enabled.
-
-[ ... ]
-
-> +	ret =3D auxiliary_device_add(auxdev);
-> +	if (ret) {
-> +		auxiliary_device_uninit(auxdev);
-> +		return ret;
-> +	}
-> +
-> +	return devm_add_action_or_reset(tidss_dev, auxiliary_device_destroy,
-> +					auxdev);
-> +}
-
-[Severity: High]
-Can devm_add_action_or_reset() land inside the component master's devres
-group and cause a self-deadlock on component_mutex?
-
-tidss_probe() registers the component master before calling
-tidss_oldi_create_devices(), and here auxiliary_device_add() publishes auxd=
-ev
-before the devm cleanup action is added to tidss_dev.  On a dual-OLDI board
-where the first OLDI defers and the second probes synchronously,
-driver_bound() triggers deferred_probe_work on another CPU while CPU0 has n=
-ot
-yet added the devm action:
-
-CPU0 (tidss_probe)                CPU1 (deferred_probe_work)
-auxiliary_device_add(auxdev1)
-  ... -> driver_bound()
-    driver_deferred_probe_trigger()
-                                  tidss_oldi_probe(auxdev0)
-                                    component_add()
-                                      mutex_lock(&component_mutex)
-                                      devres_open_group(tidss_dev, adev)
-                                      tidss_bind()
-devm_add_action_or_reset(
-  tidss_dev,
-  auxiliary_device_destroy,
-  auxdev1)
-                                      tidss_modeset_init() -> -EPROBE_DEFER
-                                      devres_release_group(tidss_dev, NULL)
-                                        auxiliary_device_destroy(auxdev1)
-                                          tidss_oldi_remove(auxdev1)
-                                            component_del()
-                                              mutex_lock(&component_mutex)
-                                                <-- self-deadlock
-
-If tidss_bind() succeeds instead, devres_close_group() permanently captures
-auxiliary_device_destroy() in adev's group, hitting the same recursive
-deadlock when component_master_del() later unbinds the aggregate device.
-
-Tracking the created auxiliary devices and destroying them explicitly in
-tidss_remove() after component_master_del() (and on tidss_probe() error)
-would avoid adding devm actions to tidss_dev while adev's devres group can =
-be
-open.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-beagley-ai=
--display-v6-0-191e4892223a@ideasonboard.com?part=3D8
+Best regards,
+Alexander
