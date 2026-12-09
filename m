@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843912;
-	b=i8iHzXiMBUQQFLLC0THZGijFTTrpLENjyUSvDxNg57v0C1UUaR4yRjs87Elo4eAkXm1s
-	 8s1pDLOtQZacm9odGvnzK8wVkUY6u6gHgBg5hthO2e9oAcK4Q/aZisGPUDmAvmqChohS6
-	 2je9ARAQVsH1GZG9XqB6VfdJs+lWrYdudeZaN7Trwaik8ZbOqsoM4DvBQBpz92yCoMzBV
-	 RLWl+ziaZVGWLr7R0/lfZuBe6vwBpnWpkUEq3vN7JDYGpssgO34t1ANO19nzSNbxZTjAA
-	 +BjTFfb926d4DVr6Yd3leE6lg50V7c5isZ8wI+j9uDTwNz3wkEK7J5/Oqwdc+12R72w==
+	t=1796843917;
+	b=OCUvDn03Jrq952tDX7xUfLc9BsLk2rnqFCNX0GooMmNI/GtBY44XCrYR7ffp483+KBG4
+	 0I2B2gI/vcuZXTjmjsklsO0PgOkOUbNTtUaCIY+7ot1OaH9Sl8bj/sS12bz3oKjxN5YmL
+	 U9Gn5uO5+HmHAI6UO3GbhJQIDGk0HeR2gL27SWo640bIl738wqTTxD1H+/+uystf8dF0R
+	 WJMnBxygjN2y8H0ejIBdKrpLBHoKaX9J9LTiY2qIAlyYbRSs2+E0L6KNeKUZzy4y7Rj29
+	 n6hhz/6k29f4lSn5/l+2GpQptH7+jYP8vRedOgqDnbLEMWaiQkpp6u+dEfxyiTOvfTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843917;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Date:Subject:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=jo6Z3oxfOFACHvoGxiGejTtN8+cjdW1+3jPjc+6d/Yw=;
-	b=cKOrcMGiJ6Xp4P3wRDohPlqLRfFRu3/bvQOBAnfGP8Uiq7VxZ/eEY/B0cBZTjmXPMhUZ
-	 62N+gAU20kIK6BaHyaNzLuLtv/jCGAcBXxC+frPgv8KJOMEauKSw35kLkscpq0Mf/XY25
-	 opUQemi2WD+lG3qvfTvQ4me3KjqZx5FxD483/Yatrd93Yt8dz38T82J2gaQyWxnu//VV0
-	 dvChkcF/Ng+FDjRN6OvmeIgE2HQiaMKyjloNtEK5XU6hGOCp0SwIBtSZ47qAhn0X9QxGa
-	 sHZ72UVYEAag5NJcWGEEvfXyRAkAyI4k5PpcHMJmVIUrJyoLkKqfkigWG02CFBhTKRw==
+	 From:To:Cc:Date:Subject:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=zk1K2lkx5tORuO63oacd1BxKbcC4IfHml8yvrApAgXo=;
+	b=W9ViaG09v83bg2kvR1glnxNnWMoNHRXvujXJK00SKDcYRuKx6DFWGW1Dte9IR4/+TnSP
+	 PTUzmzl9d5N1ZEY2mcfN7rXmz4d8ZwRRDZfYC/yh8sdCJMIJW5jhDkkPjS+wElQ0tN/QE
+	 kgIYGHmCm9tEAKHL95dtxbDSN9F9DxGf2iIOCyX1TvJtv+/OuzjQZdAexv1nxRmq03FWN
+	 vWkE2AaioheQNsb+mqcnwEdZ72A4PYlu5dNut9cgYh15EEUuqLE+EnvsCztLGDib0Go18
+	 X83bkAXjvD/hUBAJeuFATkQbqLhOZKyJLuEc3/czhkUskgENyMzvbNZm+ksrOkC4ReQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0R9YCy2I;
-	arc=none smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t+2f3GpU;
+	arc=none smtp.remote-ip=209.85.167.49
+Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 806A8606A31A
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 19:18:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 806A8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D53A5606A338
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 19:18:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D53A5606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0R9YCy2I
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a13bd8d7so1173296e87.0
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 11:18:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t+2f3GpU
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c3a2d841cdso1187127e87.2
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 11:18:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796843910; x=1797448710; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :subject:date:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jo6Z3oxfOFACHvoGxiGejTtN8+cjdW1+3jPjc+6d/Yw=;
-        b=0R9YCy2IGKrBn4MoWAmrcR9Qlu7irk3o3YXr7R2byb6SFgTDV0yqIAz49wrj7oQxZ9
-         KccTezDbrtBD+AjK3VGf6KIrZAy3oV71nHc6bFy8w+0I2maK4lffX8mlgiECXCgQx5ZA
-         m9xx9vHUD1nUBv9UggYCw0y5+LLdIeOgZavbpF/Y5+mTLZfY2KVoKb6xu8sFTA5qI5Qj
-         1eBPvhiRueV2sFFPxScHxPYLyYdBiBqGVU6TzP7wzJam8KtKMGXj9o4KFzXDwAJwOLdE
-         ivwFMPvbA1F0EcN7zwi1WyK6BEsLCalKy9OmHIBzwg2AwGxKzJ8Smh3+PczFQLdZ8obh
-         BpzA==
+        d=gmail.com; s=20260707; t=1796843915; x=1797448715; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:subject:date:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zk1K2lkx5tORuO63oacd1BxKbcC4IfHml8yvrApAgXo=;
+        b=t+2f3GpULJR5m8HXeMZ367jThIxFs5It54CGpW9JRhGq7CXKbeniRdzMlzUAzhbwH/
+         RrMlyTNzk5KeDpGuHh8Z0NGfpNu3kU2oTY1fpXmHLCw5IOja1NbYIKyE03e7ZQozKIdF
+         UmGUTmr5hk++uZeR+7VjAroddAWXoAlZsiYJUoRh7i+3JklFvmnmhCDOixM7HM3bq+Ob
+         7/1gCp0RiS8rkN8W1RAkrbr+nmLjV057KO+fuF2g9OZDXOhAQHVDuXaggmEbcbiVzhqi
+         hMpU7WbPSv3O8v8/IdfIkYwe3rPUboFwJ1Y0t98/iHqp1DelO/c8JcswqMhmIVdJ3Kww
+         QU7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796843910; x=1797448710;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :subject:date:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=jo6Z3oxfOFACHvoGxiGejTtN8+cjdW1+3jPjc+6d/Yw=;
-        b=WekDZgh9kJNwxNwEDiCKAqYQ8JvkDsnAZMRc5QdQs2TOR/dBfooRAoMtLKmKEo+kxG
-         2tiQDzgdzGn5BGW6OGYon/3jt33bc9qmnaxnBvB39C97zrk2t9c9z+FXWN6Pyicng8EW
-         oxIQv6lkDitSvwSmy41nM7HFY2hvGUGOy/9uDJTPqT1bTwkhkWmxFnF3zimPdJirkPri
-         bW+dZWOP9BNbfnGDLR/TYlc/rGaIkgh7MjF3wYHyJG04TCejyyfYthqGnxJxuTicnhVz
-         I78vwiiuQ8Xb9dLRcfz0DOyBFVH4XnMN6Y7bFeWbCMFe405t9cxYTjFFBVgDIY6/zoAT
-         cI0Q==
-X-Forwarded-Encrypted: i=1; AL+hErERXBkmfdZNDg3BCtw7s1Gfc+wKAUOo6JZgl5uqfOx7iCoq4v2iHkmGNATV9Sa0dlCmehSV8cwrCr8z@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzxxegBcwO85KqnGAUemhenkKOkOyB0hFWJcbpFlr1dQwuvXoM
-	6F9ANafRkZJa/Jl1SFik0g+vQO1roUSW2KhxfwCOKnStmP60MvBRwDxH
-X-Gm-Gg: AZFdTZcq2Mb8u2QqCtg8bMxqgm2ZdQNFzlfcxbffNO0k69aoHB+aegAIGHhjYpISPdg
-	A71saog0BKiid8p1o4LOWmzejogHf/6/QB2lzyP6cLD3Mjs1TiGm1eREehCpekLxmlohQ4L04Xi
-	n/n6ePGqAQGO+lt8LsSftzAO8l8A+b+ysHJCEjE2LHekpOPDbMSr5MZGAVocm/5jjy5MG6ZF+F+
-	EHLO7Znz2xbQ+Ubkw3xche3+m7x0BPOdWcHhQE17nAYP0CVfnLO2pn5U6Hdoyebp/L9cZZdIy5k
-	7SqBvhWLu7ia6ttL6RKGe0LLjfSxDNHZQwk9VZWrIQx9QiIwk+Km8JGYhMsJlMQitvBApD/lFFE
-	+1jyfrqCtRgOF+XLo/cyyPIsstMtZUL5lSYwUucnQpWwuT2P8GOX7oxQbOJ0AFSPqAYGutBm6/Z
-	kXmvr/hvzMZH6ExBT5ylHygcd8IeaFZqdKnhJZQNrZuShmA/H5I/doItRJrjeRJhjPiVWJTzrX+
-	2w5Z5X5uV1AgXEI4ViV0Ly4FLkHJ8vF/lTnolfL/Bg/bHTTVEWcysNh7ZAvUXkWqs8FIesL6WIW
-	jxK2zso6VntoWF7NLJaP0wXKhMelv4WWk2QisVGlEx3RYJaW3qDJxlA=
-X-Received: by 2002:a05:6512:2521:b0:5c3:9bc4:366f with SMTP id 2adb3069b0e04-5c3b4ca9838mr998233e87.57.1796843909501;
-        Wed, 09 Dec 2026 11:18:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796843915; x=1797448715;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:subject:date:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zk1K2lkx5tORuO63oacd1BxKbcC4IfHml8yvrApAgXo=;
+        b=sC9xXIlAFYozKssEBGQHVSOEXHmbrsnIeXp8slHdFaj/obs2io36ugErAUb7wmclNf
+         b9RnM75qYVwUHW39zmk3SoKc22xPydXDrQdHxnQIUds0R60QgZpPNk8HQvfqLMW30xfZ
+         NToHEB5BPTzw1ETsCMaffa2z1sj+By3armAywz9yMup2XarimRX/XFcXzYfUVtRkUqk7
+         czkRjl/zqeyJz9BDmwL9enqf87N6HgNuV75lqZHQFDbo8Y0j0cxd704TUEQzEWtsMnZT
+         yz3IHg8FaiRCycfnGZu5tZkTEjjk7PEdUj2qRnzrxOHHSMhRwSd34AGRVdyP0kkEsdbG
+         r87g==
+X-Forwarded-Encrypted: i=1; AL+hErFU5OKnT3ZdVr8GcCofUVXc1AwmvxmIGmrXMeLgVYRcqz/q05aihkn3zX7QmixKj6kE3Ja5fT7rfVSt@vger.kernel.org
+X-Gm-Message-State: AB4q+uEnmr9utVM8cT2RvHMrYeOZ7bnGmOiMUaF+3vrDowDKsCGFHNWh
+	tvatmbSuwOSQuxdYjXJzsqXWnWz7ks7FdKvKXMr9peZPyr9JNLXPACg1
+X-Gm-Gg: AZFdTZfcj6XjsSuBFuG7qw7OhvLLWFpYGLIGxFKZVpDneGUuoFLWbY0UlGlGNWOmYog
+	KXnOqCKGy1IGmgEs/b90wL35qm9xUq0yXLPFRorbCRefOaYwpdLWoHl5QJwhRdrHSBGitqSLbBm
+	ilXpVWocGJ/bdu4+usKmPMXbLnpDO2lbwoFHy+xHMy1lrBOmA/jLk4wc8/q5jGjIzF7+KTHHv98
+	Zc7flWBAhhbMr4YGX94FSP4B95r5rGNmcGGs6GGF8Qyd/uQV5GMo4UFlg45fyrNRa+CJrECN2U8
+	8QiBNGXVGJO61y7is6wBObDnbn4IqC6xPfzbzvvKY8oC/zH1XanSwRvg8l8/uMW1VdtMdWAbnGb
+	rY93lDwvSnCjLvzu9SPjBGZGb+pViIRY2IdMGB7dQSLq9rvVQAP11xtzatPL+Zk/QFOiNbPzFHb
+	LyLGjfgytlCaYoA2Zl2+XzjzIOwBMMxYhVDEIJso1LOFBJiTknkxf58g84s1vjDqMwMR1TGfvw8
+	QxHsgUiqmT9OPRTBqooM5YMSm9jUG8LRWYcOTxEZqnxrQ0a4fMeRZHDc/sstSN6moItPQ8u5aWs
+	3nHpJ1NL6ezqZM890qpBTkYlMwUBTv/FcYQsv2yA1yYGpHyfZXwa2w3R
+X-Received: by 2002:a05:6512:1112:b0:5c1:4beb:c7df with SMTP id 2adb3069b0e04-5c3b4c99d8fmr959573e87.62.1796843914965;
+        Wed, 09 Dec 2026 11:18:34 -0800 (PST)
 Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b461956esm716951e87.73.2026.12.09.11.18.26
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b462c46bsm708430e87.82.2026.12.09.11.18.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:18:29 -0800 (PST)
+        Wed, 09 Dec 2026 11:18:34 -0800 (PST)
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 To: Arnd Bergmann <arnd@arndb.de>, Linus Walleij <linusw@kernel.org>,
  Krzysztof Kozlowski <krzk@kernel.org>
@@ -94,9 +95,11 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Fil Dunsky <filipp.dunsky@gmail.com>,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Date: Wed, 09 Dec 2026 22:16:10 +0300
-Subject: [PATCH v10 00/10] ARM: Add support for Cortina Systems CS75xx and
+Subject: [PATCH v10 02/10] dt-bindings: arm: Add Cortina Systems CS7542 and
  Securifi Almond+
-Message-ID: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
+Message-ID: <20261209-cs75xx-platform-v10-2-157c730d7a41@gmail.com>
+In-Reply-To: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
+References: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
@@ -109,63 +112,52 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-This series adds platform support for the Cortina CS7542 and the
-Securifi Almond+. The UART driver supports the regular console, earlycon
-and polling output. The board keeps its existing serial alias and
-console settings.
+Add the top-level binding for boards built around the Cortina Systems
+CS7542 ("Goldengate G2") network processor, a dual Cortex-A9 SoC, and
+the first such board, the Securifi Almond+ touchscreen router.
 
-Since v9 the UART receive path uses serial core to count characters and
-hardware overrun markers that the TTY buffer cannot accept. The marker
-still follows the characters drained from the FIFO. Polling output now
-returns when the hardware continues to report a full TX FIFO at the
-timeout. A subsequent putchar checks the FIFO again.
-
-The changes are confined to the UART driver. Host tests exercised the
-actual receive and transmit functions, including parity, framing,
-ignored input, a full TTY buffer and a stuck TX-full indication. The
-driver compiled for ARM with warnings treated as errors in the native
-kernel and the OpenWrt 6.18.66 build environment. The FIFO timeout was
-simulated. Codex assisted with the review, fixes and tests.
-
-Based on Linux v7.4-rc5. The serial patches are intended for the SoC
-tree together with the platform support.
-
-Previous revision: https://lore.kernel.org/all/20261122-b4-cs75xx-v9-0-1fc1b90bd097@gmail.com/
-
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
-Fil Dunsky (10):
-      dt-bindings: vendor-prefixes: Add Securifi
-      dt-bindings: arm: Add Cortina Systems CS7542 and Securifi Almond+
-      dt-bindings: arm: cpus: Add Cortina Systems CS7542 enable method
-      ARM: goldengate: Add support for the CS75xx SoC family
-      ARM: debug: Add Cortina Systems CS75xx UART0 support
-      dt-bindings: serial: Add Cortina Systems CS7542 UART
-      tty: serial: Add Cortina UART driver
-      ARM: dts: cortina: Add CS7542 SoC and Securifi Almond+ board
-      ARM: multi_v7_defconfig: Enable Cortina Systems CS75xx support
-      MAINTAINERS: Add entry for Cortina Systems CS75xx
+ .../devicetree/bindings/arm/cortina.yaml      | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/arm/cortina.yaml
 
- Documentation/devicetree/bindings/arm/cortina.yaml |  31 ++
- Documentation/devicetree/bindings/arm/cpus.yaml    |   2 +
- .../bindings/serial/cortina,cs7542-uart.yaml       |  52 ++
- .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
- MAINTAINERS                                        |  11 +
- arch/arm/Kconfig                                   |   2 +
- arch/arm/Kconfig.debug                             |  16 +-
- arch/arm/Makefile                                  |   1 +
- arch/arm/boot/dts/Makefile                         |   1 +
- arch/arm/boot/dts/cortina/Makefile                 |   3 +
- .../dts/cortina/cs7542-securifi-almondplus.dts     |  46 ++
- arch/arm/boot/dts/cortina/cs7542.dtsi              | 127 +++++
- arch/arm/configs/multi_v7_defconfig                |   3 +
- arch/arm/include/debug/cs75xx.S                    |  37 ++
- arch/arm/mach-goldengate/Kconfig                   |  19 +
- arch/arm/mach-goldengate/Makefile                  |   2 +
- arch/arm/mach-goldengate/platsmp.c                 |  72 +++
- drivers/tty/serial/Kconfig                         |  24 +
- drivers/tty/serial/Makefile                        |   1 +
- drivers/tty/serial/cortina-uart.c                  | 611 +++++++++++++++++++++
- 20 files changed, 1061 insertions(+), 2 deletions(-)
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20260930-b4-cs75xx-033a2c047508
+diff --git a/Documentation/devicetree/bindings/arm/cortina.yaml b/Documentation/devicetree/bindings/arm/cortina.yaml
+new file mode 100644
+index 000000000000..1c04b1781592
+--- /dev/null
++++ b/Documentation/devicetree/bindings/arm/cortina.yaml
+@@ -0,0 +1,31 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/arm/cortina.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS75xx platforms
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description:
++  The CS75xx ("Goldengate G2") family are network processors from Cortina
++  Systems. The CS7542 has two Cortex-A9 cores with an SCU, GIC, private
++  timers and a PL310 L2 cache controller, a packet processing engine, three
++  PCIe root ports, a NAND flash controller and low speed peripherals.
++
++properties:
++  $nodename:
++    const: '/'
++  compatible:
++    oneOf:
++      - description: CS7542 based boards
++        items:
++          - enum:
++              - securifi,almondplus
++          - const: cortina,cs7542
++
++additionalProperties: true
++
++...
