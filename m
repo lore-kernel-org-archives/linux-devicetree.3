@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826869;
-	b=J3kCaCz5QKQCuiVVRFrAZPG9I7bZoNha+Y/f/FhIPkMSte2FsGcaGX5wc6YV62G2lKB2
-	 6iCOejuCS11MEiXs2d5z8FtWqQi5K37vsISZJX5BDrvl0j09fZBOz40fegj4WLiQyf0jV
-	 G1XBeP/28eF/d7EvimuioxxHQ2eQhqp8qGbfR1tbTqJUxqq0L8/BNlduzxYgWEtLL+ae1
-	 lqodabtwW0JZRFSe+qK7Jfq5p80WFU505YlLXlp4X5zgTarvxD6cShaVKd0/OctZcgsbB
-	 2sf4Ekoi8S9hWfQh74SJIID2ejxaCrp4UMuOEIfy4T7Zq9OlWsMa6JOtqCtCe8qW+jw==
+	t=1796826904;
+	b=cNZpx0Wo6gSVD0OUUTldweBpSsVuN5sLIqVPYKuUwb2WacVLdFBDRqlA7H94G2PXcJA1
+	 /hhtDeMEXPBpHR+lX90wgyOycdq882MIwgi3x7le+J9G0adQCvB7P4mdmYWuFIOAa7Sl8
+	 QX4idF8PO/R7GiKEYz81lh02gW5ZCJmX7B4c3iIIfP+A8Oi6cqUfq3dc20r6dH1oQi+Iv
+	 dfhPd92Bko9y+u7ZR+nth+foDD0Xm1e2Xn2v9KmkTV5H8e+Tecr852+PHE4PoMFpPoFnF
+	 mZyJjOcRiatYGapJdxSL/DgHJEveg8YmZYL1CVAkclttlGc3qinSjwc0VkPKrDcqPMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826869;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RSUXN331UiISJABFqIJlIQrbgYrqHv6y0jZjZ8jdZI0=;
-	b=4EKMhVl9hdfBsg5mK7BJaFsgDsJIoD90jVXPZ1C1JKap6CDePTE34kj+fekvL5SrJ7v4
-	 Qos8hsHMYGtSdT/ITc4c8Y2XxmvVm3cpEm1uo5okh04mXH2xF9GqhO56H2kiE0hs7aMr9
-	 grtHYtokYjALrWcAggXeDL6ffliJseAia2sGYpP/xbVnC853mhCh01iM6nM/DRXoRVEND
-	 TFsK+PQOfDislkqjJMRyDgVs/+dkzMStHY+GCBfYOLYnPmW/Av2KfxmFo2EbpN41o0Clo
-	 T/d/ul3WWLk4k1IO+52SaVEFti1MUGeB1MR4Z1DS+53R21Gb80WHkFMVRawcT3rzYMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826904;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=ndBJMfOw3nk1puV0BIgNHGANXtUY+sGLx4QJy4P3BHE=;
+	b=kzP3Je2XnRE9ubkvXgEhk25APruETA3qnygh9WNP+Yq2oiOL66Y3wYr68wtRdrUrtcHL
+	 dPdlPCcKlx0z9v8dd6nmWFkrVTgaiNk3NTuWjKhtJ88OCDRyIsaqOXXAA1ODhLFNwdtrt
+	 Dci6J7wfgnFrXxAvoeRHEWSoT5j5TNHhjNBwM+An8zcFj9gM9WQqSst8/dkNSptrpnehQ
+	 O9db4eRew7aOJLDAW1soWOJhtVf+zwH2Lu0TU5aLZ7yTiUsymPMPG2BdEOQye1ikWWcb5
+	 v8xCK6It5h1SiNSGC7F2DiJBMgR0d2hZpDpTqH4JmC+sgGGbPl+W0LSvh2qDESZP1Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0SXFF30;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=czsjyhj1;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2377606A31D;
-	Wed,  9 Dec 2026 14:34:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3336D606A31D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:35:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3336D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0SXFF30
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42A971F0092B;
-	Wed,  9 Dec 2026 14:34:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796826869;
-	bh=RSUXN331UiISJABFqIJlIQrbgYrqHv6y0jZjZ8jdZI0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=o0SXFF30DxPg/R43nb88WQeADkqP172QAdbF6G5MI/QU5h2lgDAX/H3R80IwYlm5k
-	 vXGPznU2xuUf4Z1mKq5z/hgkYs+Nz6DUrA4CztZ1q4zVt5qN8wjRvnSMOfVkWWO8mM
-	 QXCo0t0LkjlDruXWaIGOZXqgX94dMXUVceCvlLW12kKq9qq1vUralki9xjjog/kjoe
-	 54qZbHn0PByE9yDdRkyI/UITZEGpkN7R8njdMPAapm2QLHadQyftllsuYcTUqoBOW1
-	 5FwHk6v1YjgsPo4xVBq9UwKmg0zkKlGAnmx2B5z7UJu+//lkq3yQYlpp10KTVOGEpw
-	 PAtn5LvS4b6mw==
-Message-ID: <sashiko-outbox-258924@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/7] dt-bindings: usb: Add qcom,sa8255p-dwc3 for
- firmware-managed resources
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Faisal Hassan" <faisal.hassan@oss.qualcomm.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209142152.3389756-3-faisal.hassan@oss.qualcomm.com>
-References: <20261209142152.3389756-1-faisal.hassan@oss.qualcomm.com>
- <20261209142152.3389756-3-faisal.hassan@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=czsjyhj1
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=ndBJMfOw3nk1puV0BIgNHGANXtUY+sGLx4QJy4P3BHE=; b=czsjyhj1sWPMvxvQiMabx37Ais
+	JvH3zDBu3qA/cRhtlyeqq1k8243oKFNCuXNpXcFTx368su6gGhJugYYMUO92lO5XxA1DkRAS1SBhg
+	OubO9grTzzUui3mD/L0bE9K/nS8WYVJpgiJpqpyN7x5rtYzJ1l2kW+qFAyI1axaOL9ksBUxXQhdMR
+	sFXDP7eNbk+2kjM/n1n4JTru7U2S8LzY8EdVdTSp3TnQZ69QePMmbhKRucDlu8/fNblRiyJLJdDr7
+	GJnVX5EbT2Onqh2Gwcy9+q7/zCoI5qusmqbPp2Qyt/0osbFoONgBY6xRQHy69UxS/uTNZBCJlHvQk
+	Ybt7OIhg==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>,
+ Viktor Oreshkin <imselfish@stek29.rocks>, joachim.eastwood@gmail.com
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org,
+ Joachim Eastwood <joachim.eastwood@gmail.com>
+Subject:
+ Re: [PATCH v3 1/2] arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58
+Date: Wed, 09 Dec 2026 15:34:56 +0100
+Message-ID: <pog4hyl6QQitKUftOCKfUw@sntech.de>
+In-Reply-To: <20261207-dw-hdmi-qp-bridge_attach-v3-1-088dda295def@gmail.com>
+References:
+ <20261207-dw-hdmi-qp-bridge_attach-v3-0-088dda295def@gmail.com>
+ <20261207-dw-hdmi-qp-bridge_attach-v3-1-088dda295def@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,91 +66,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 14:34:28 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: usb: sa8255p-dwc3 schema rejects USB2-only usb_2
-  controller
-- [Low] dt-bindings: usb: sa8255p-dwc3 example reg size excludes
-  QSCRATCH region
---
-
-commit d70760b580892aaf470b21cc4248f16d5529902a
-Author: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-
-dt-bindings: usb: Add qcom,sa8255p-dwc3 for firmware-managed resources
-
-This commit adds a Device Tree binding schema for the Qualcomm SA8255P
-USB3 controller where platform resources such as clocks and
-interconnects are managed by firmware through two SCMI power domains.
-
-> diff --git a/Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml=
- b/Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
-> new file mode 100644
-> index 0000000000000..50361fe97c7a4
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
-> @@ -0,0 +1,114 @@
-
-[ ... ]
-
-> +  interrupts:
-> +    maxItems: 6
+Am Montag, 7. Dezember 2026, 22:57:15 Mitteleurop=C3=A4ische Normalzeit sch=
+rieb Joachim Eastwood via B4 Relay:
+> From: Joachim Eastwood <joachim.eastwood@gmail.com>
+>=20
+> Fix HDMI EDID reading by enabling pull-ups on DDC SCL and SDA pins. With
+> pull-ups enabled reading EDID works fine on two tested TVs. Exactly why
+> this is necessary for this board is not known. But there must be some
+> kinda design flaw.
+>=20
+> Fixes: b53864811b35 ("arm64: dts: rockchip: Add H96 Max V58 TV Box based =
+on RK3588 SoC")
+> Suggested-by: Viktor Oreshkin <imselfish@stek29.rocks>
+> Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
+> ---
+>  arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>=20
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts b/arch/a=
+rm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
+> index e869f7ecf93ce..8833d04480da5 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
+> +++ b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
+> @@ -348,6 +348,14 @@ hdmi {
+>  		hdmi0_tx_on_h: hdmi0-tx-on-h {
+>  			rockchip,pins =3D <4 RK_PB1 RK_FUNC_GPIO &pcfg_pull_none>;
+>  		};
 > +
-> +  interrupt-names:
-> +    items:
-> +      - const: dwc_usb3
-> +      - const: pwr_event
-> +      - const: hs_phy_irq
-> +      - const: dp_hs_phy_irq
-> +      - const: dm_hs_phy_irq
-> +      - const: ss_phy_irq
-
-[ ... ]
-
-> +  phys:
-> +    maxItems: 2
+> +		hdmim0_tx0_scl: hdmim0-tx0-scl {
+> +			rockchip,pins =3D <4 RK_PB7 5 &pcfg_pull_up_drv_level_5>;
+> +		};
 > +
-> +  phy-names:
-> +    items:
-> +      - const: usb2-phy
-> +      - const: usb3-phy
+> +		hdmim0_tx0_sda: hdmim0-tx0-sda {
+> +			rockchip,pins =3D <4 RK_PC0 5 &pcfg_pull_up_drv_level_1>;
+> +		};
 
-[ ... ]
+hmm, not sure if that won't cause problems down the road. With this change,
+the board has two definitions here and in rk3588-base-pinctrl.dtsi .
 
-> +unevaluatedProperties: false
+And if for whatever reason the node-name in the pinctrl.dtsi changes, all
+hell breaks looks ;-) .
 
-[Severity: Medium]
-Will this schema reject the USB2-only usb_2 controller (usb@a400000) on
-SA8255P during dtbs_check?
+So I'd think the pinctrl override should do it via
 
-In arch/arm64/boot/dts/qcom/lemans.dtsi (included by
-lemans-sa8255p-ride.dts via lemans-gearvm.dtsi), usb_2 has only 5
-interrupts without ss_phy_irq, while omitting minItems: 5 on interrupts
-and interrupt-names makes all 6 mandatory.
+&hdmim0_tx0_scl {
+	rockchip,pins =3D <4 RK_PB7 5 &pcfg_pull_up_drv_level_5>;
+};
 
-Likewise, phys and phy-names omit minItems: 1, which rejects single-PHY
-configurations such as usb_2 (only usb2-phy in lemans-embedded.dtsi).
+&hdmim0_tx0_sda {
+	rockchip,pins =3D <4 RK_PC0 5 &pcfg_pull_up_drv_level_1>;
+};
 
-Finally, qcom,select-utmi-as-pipe-clk is used by usb_2 and read by
-dwc3_qcom_probe(), but is defined neither here nor in
-snps,dwc3-common.yaml, so unevaluatedProperties: false will reject it.
+to prevent any such conflicts.
 
-[ ... ]
 
-> +    usb@a800000 {
-> +        compatible =3D "qcom,sa8255p-dwc3";
-> +        reg =3D <0x0a800000 0x10000>;
+Heiko
 
-[Severity: Low]
-Is the 0x10000 register size in this example too small for usb@a800000?
 
-dwc3_qcom_probe() in drivers/usb/dwc3/dwc3-qcom.c maps the QSCRATCH
-wrapper at offset 0xf8800 (size 0x400), which lies outside a 0x10000
-window.  In arch/arm64/boot/dts/qcom/lemans.dtsi, usb_1 declares a
-register size of 0xfc100.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209142152.3389=
-756-1-faisal.hassan@oss.qualcomm.com?part=3D2
