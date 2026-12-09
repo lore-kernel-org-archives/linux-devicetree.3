@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843941;
-	b=Pk6vZK0OqzEZpPWYZrfnxu4QxqQq8NZ3CazPwIEGUaXeUlwiBJVVZty7jgXByHl7PGey
-	 OU8asqkePKWe0VxBzQO0YUPig+jqiEqhny1oNeTzeAhtkfgX+6GKybaAlo5SHzqtPbSai
-	 CLZoNure0+ZSh4IIkw+XxPomNoFo4tyqQPwTISis7NW5+wwT7l4Iwy1fXTQCilD7VB3cf
-	 qp+A9Hz8ez4VHSiIXlTwj1T77MpP00wMBEGnX7HzwF72SR6j0e92G2MMjRJh757cVv1px
-	 t2zfki5GUylA88YdvyC8AsGSZwap1UuDs+6o+1CaENFwesSMW3sRGEeRdvh0vGksgDA==
+	t=1796843943;
+	b=s1m/jZZ1S2m9XFXzygQWfOe2/l7Jjk4Qca8pf75EpICMuXyqwxixH87isQc+Q9Ll7nfP
+	 2Px1BABr2Z/AgXb7s10d+Wrd2BmYGXbcmEAhFl0wZ7tDIRQTqp2DhgypJTRIE7xkD9W6b
+	 STrzraNH+u+crWO+IorgReXl07eUbPDjuUM0UTztXu7a3sqhR6M1hIl0SR4auOiFYCu3Q
+	 KU5f/hAS8cZwCdyBHwFEkdmip9JecEOOcczuVF02qSV2bh39HAi4Y+K4m8j3Cdn5a3j2F
+	 nFkuOiGGjjYEaMIPvak8PM71n1n3s4w7DMk8dEqRt5ivYSutovmWmBarBqu50rIdeuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843943;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Date:Subject:Message-ID:In-Reply-To:References:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=fPdXSsZPu2GJyKGW5Oulsi1SFPtWXt7r0XX9ZALhdss=;
-	b=z/NHL8dDCwQDiRd1/EFl8fEmz5O+5HKK4vNRV38l02eS5Dsc1ya/Q89gui9A9pdBuEet
-	 94kZ8m58HNYQzJRMKOIVEIKrdM2AU2lWLoZChcKttVDYqE5uCHkaOH9n9yZh/pZdOrE1t
-	 uoPbZnAW+PYt13N5uzyq47qOB6GOHVZ/9NCpxPX+bkyeHtGWn8mytDgmF+ubIkjb+GjUW
-	 wXvfppIH0HjehgRyBuE4rGGbqhgXRi3m6qHjBtDn+OMbUdU34afjiG7alQvDpjo0nRn3r
-	 c0XG+cbmTN2DP74n1EaNLF1Ai6rAQ7IJ9HgCGGFVEl0/biKnMQEo10sfRQN4SyA8LoQ==
+	bh=E3eM1CGImF8lGxiPKUe2jSESam8EmVi+2OiPpG3jeoc=;
+	b=OG36r+Z+/ixdgRbVN7FoPkRhlg5jRleJjO0qyLLE7hllTZcICuXTotLysiWVn1vPDaAZ
+	 jnwJVKV6VEZA1l70fS1RpSJTWvhwaDU7V6mzhsBl8pJg507LGW/DeXndPkJd8ayEgbdVh
+	 tI5zY+d5X/afpz5nhoRtM/z12WoyV0JFVRwTv/RHkzRWRyjgVgvq6KFWNGN6tEKprgnyR
+	 tlQuDRLmCIOkEOcnyFWHsmpSuaZoeEIFonA2YDMxQb1y3UJWtswDVnGfYRrUrGLBb+RqL
+	 4UVx9PQD7M68EJZYb9Q//DoSL4HbeoU9VYYQEB2lOcWrs6vL3YKQXS1O8JC8BkNZFbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="HA/NrYcD";
-	arc=none smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0nycJjpy;
+	arc=none smtp.remote-ip=209.85.208.176
+Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0301B60A260B
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 19:19:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0301B60A260B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D1C160A261A
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 19:19:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D1C160A261A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HA/NrYcD
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c39f9b64c2so242768e87.1
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 11:19:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0nycJjpy
+Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b03fc6c85aso7119221fa.3
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 11:19:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796843939; x=1797448739; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796843941; x=1797448741; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:date:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=fPdXSsZPu2GJyKGW5Oulsi1SFPtWXt7r0XX9ZALhdss=;
-        b=HA/NrYcDHH2JpMF7rF5UeMj4VxIwU9bJWNvnRB6F4Fqq1TQvXblsGv4cUgYMOjpEuS
-         zfL95YwtPl1SZ6XG/WrApBqaDf13pUecDGDLzFO0WwqP8kKxm3xIx4vJJUTBM2zvdb9O
-         87D/3lTIpSRgsuKYA/meBN+ttA+aakGlTtRkZioDTdch+6IYKfCTqCYRhQAvPY8vbTVg
-         D9Rh50JYs22ukPoqNx2WhMgPlDfb9AWCV2lKODCrvk3dJYxA0IaXzdnC33cfO40MKPrI
-         FoPTGbnIVALFCkupE8aHoXYeGxMTBpcpYd7ZjzBLaIv6aiXzM3TLIcEaIm7gnUhuwPWi
-         aodw==
+        bh=E3eM1CGImF8lGxiPKUe2jSESam8EmVi+2OiPpG3jeoc=;
+        b=0nycJjpyGvUZVSgB1TDK5YB21aEXERRoHQzSB3BSQjOn+Dt5unZ+qsITI8kZLf+czk
+         jZaCGUBzqAJsWJTZcvXjgwUgpNcis8yeTAKnVm9/aEv23xRFsN3o+hC/DzBB42hTi1RU
+         LHtgI8Q7AepcGA6yM1LGCPfSZpOJl7H5/llolNXdndhPexnG3dhlzUkWK9EfxmnI2Wg8
+         tP0FyVyxH6Z+TaXObb7wISNXtocdLznMhmIpIWKFXcfugxf4l03dJNN2u8+EqPFqfgts
+         9ZMzkXY8TUfGxz0Bbo6GSKqZdiCWvrGUfnaXoN7s0xWI0Qxr1u2WFfx6KDLCXJFOs7iJ
+         T1uA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796843939; x=1797448739;
+        d=1e100.net; s=20260707; t=1796843941; x=1797448741;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:date:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fPdXSsZPu2GJyKGW5Oulsi1SFPtWXt7r0XX9ZALhdss=;
-        b=Gvocw7ItGHfOypAScwGv/XjmY0nNSabMwI/Y10GTdPXNRDtB0VMcjCPhFUAUVSrkZI
-         J2ZR56hP2LYjqUSYOnJlevWXgaUOwxtFR+EvBTE649hYq4+2tOkkMIXUEMs2MFNU+ujT
-         19UXHkbpyJdT3pjzCCPm37n/Vv3WuYo92SbX4puXtrGJ5dFFPpsLeHsgQTsiW63PB9fS
-         LGZF6/EZOLf5fuGZjI6rIf1blucgDqHitf+GLajbKKXWGgwy7zlOmex47i86G8sXTYFh
-         SwUZh3bltNduES+lf7cLIcvY++sW4hLSq5cEze5mCM2Ca/J1H+oVDiGjLKZFeh+8bBwH
-         yzxA==
-X-Forwarded-Encrypted: i=1; AL+hErG7Q2vEhzE1RXDFSdX1vVAkNM4/8aQFrTYzPE4Bl+PN4NAzOvZlmcM+sOQmSilWsACE/ldg4TRxyb+v@vger.kernel.org
-X-Gm-Message-State: AB4q+uGs09IttmgF22UTbiTKdO52gy02BzHLRFyFAEicurunYPiACaFU
-	ZYAJkfDolspaeuv89GR5TMmKajweGFtxT+feC333wRil1LvPlrVrivDp
-X-Gm-Gg: AZFdTZeZ6Eq0FCV8fnw9c6RXQPPe5bKTmDgwIydoO6jjRw6pJVnxqRORXnWP8x9IdWe
-	kn9PFF+C+6Jm3OkySOz4EOw3A9rRGPZ14N+3QxzoheyZmICzrJ45gxdsdVO3xfAh5aC/qsr4L1Z
-	oIBnYrX5NVbVc2ipusJHdwcE1MIX2/JdQHeZd49c8aHSqeRJ58JYBXmG5IUI5DGtlWEjRTPGzgL
-	AA4sbNSA9pwTwgdQIvPwaNEiPe53BDCQF7eDpIO+rZzmMn0W2u9+M6tta0zBi+8hiRW5PjrZpqG
-	TTXmI1+WDYyclwAPQM8XP33uuziQ/mMSVMZjLEDbReOUjkudwBAXR1ry9kPCi7uATts6qMSmyxO
-	+esXiv0iZutPzrfGfN9Alp09ZfbVGgGnvHFE0pav7Z6rb0DcNB5ipsgT2bEBAuNNmq0T6bSWrGc
-	KNyNLWxUMQB9XheVT5EEUVwN8g2fFnjf7b2yF00tPU4FXiE1280BFanIWT/fV9MDoBoIgU/dmOm
-	qFVVAsVKgbZ+zuURd6a0+JfeBZzrK2euwLUry+drmBH1E6MVsO2YI7Q5yF8IMeb9WsSnLd4Q52F
-	VEK1bL220gDYnX/tsUECItLzkk4dbke3HWEtpWceBczA3I4EP7HY4cM=
-X-Received: by 2002:a05:6512:2526:b0:5c3:a5d9:de6b with SMTP id 2adb3069b0e04-5c4218d25f5mr83671e87.10.1796843939132;
-        Wed, 09 Dec 2026 11:18:59 -0800 (PST)
+        bh=E3eM1CGImF8lGxiPKUe2jSESam8EmVi+2OiPpG3jeoc=;
+        b=qQnetSsuYEoRka7AAEgpu8+cEil296Z7ogNhYDiUlJ5XP83z5H2CL2Mto2xy7RdydJ
+         l/GJmzTslROi2TQbNcCRHgudR5g57njAJYMNpjLoYvWRwfWdmhcvlgyiek/lykN44WGA
+         e+sCLAWWBZBpk/pzAaBl4OsZ8QC1IgW2Wmvo58IZewFrjt18iWjnfn6qX4iwl6GYI0c5
+         stF51xJsPcDznfIIRnxXzaij09OULY3uEXX3lt3segc3qy1egOgqLqwVyLxVgeTzmvbX
+         wYIO8fZgzqCn7YN3ArPcDTNOAWoGH4bQWalpor+rYWcl2pSl0UwxKjQ0i2VPVGBWK7Hh
+         4Bxw==
+X-Forwarded-Encrypted: i=1; AL+hErEnGVr4NFFC6jjCG08A8PjHjVaJ0+P8050YCZmpHzxz9pPyPxORh2PSmRfrtCoDc7vOH0PhNp32ZL4T@vger.kernel.org
+X-Gm-Message-State: AB4q+uEc22YRViuJa3h+aRMmYI/qYQcNZUlh8oJsuKVY/2U56kEBv4fk
+	dARHAJoJXDbN4OUbSceox5RK5HIC/dJRh8/bdJmwUTpSNC1lLBIpIka/
+X-Gm-Gg: AZFdTZdvVeWpWq7dLzLf3dQwiLT1QCFMrXG+umNQ8NIwIxY2MIAclTX+J72F81UDxiN
+	oVuyXzY5WI1L7onp6AwbPqbrgvos8Q8TEXx7aeapiUxtQmpnjLbEmFzlR3WlaTd/QlB2RAVBPof
+	EjOiDNV+uODspS5Z1E6IKs9cQ6kktvcb1C/cKg64oQ+zcP3QJ9iFGGM/kbAM+98o3mrgJ8AUECt
+	SXW6bx1Xueu3SplEWHUR/59NqZsnzzR8YBBkv+twrunwv2mivmizAcQ6ExYEZ0uu+F0GZ9o2HkR
+	u4wUceYAeGauqSBzRH6M/fc0xvI65//wJqtl5JO6Plbo6uBwMB28bGfLuxdFt/gKxc3EamYZzf6
+	eTCPq6cp7pGsw3Zfi5692BwelsEdLCCgxQZBPSNK6DwNIVQ0omqag20Wlhy9kWlzzXc/a+yGYcA
+	bw+nO5ilGFzUhBVdSSKHsSH2IOFG3J4/tTYQNfYLIa0VMabSIeXfmSfUsu7A5wgCtMcZVX23lQ3
+	IonuWc9+VyDLVW9jeU9Q7b07biZdQ7WJX5IyVGOgv6pWANKcH8OZ7OsUQHMPuwstgomMGoWKzOT
+	CPxGC4nuRPpktFowRt0kUJg74MxBusFcSmno3A+/Msx5qcA6CZ1PazKbEt/hVBuDSSWVxasHTH9
+	Keg==
+X-Received: by 2002:a05:6512:3e07:b0:5c3:a9b6:bbde with SMTP id 2adb3069b0e04-5c3b4ba7bdfmr958149e87.13.1796843941273;
+        Wed, 09 Dec 2026 11:19:01 -0800 (PST)
 Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b46192f9sm734435e87.65.2026.12.09.11.18.58
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b462bfd1sm717676e87.81.2026.12.09.11.18.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:18:58 -0800 (PST)
+        Wed, 09 Dec 2026 11:19:01 -0800 (PST)
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 To: Olivia Mackall <olivia@selenic.com>,
  Herbert Xu <herbert@gondor.apana.org.au>, Rob Herring <robh@kernel.org>,
@@ -87,8 +88,8 @@ Cc: Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
  linux-crypto@vger.kernel.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 Date: Wed, 09 Dec 2026 22:16:11 +0300
-Subject: [PATCH v3 1/3] dt-bindings: rng: Add Cortina Systems CS7542 TRNG
-Message-ID: <20261209-cs75xx-trng-v3-1-e53888ee6ed0@gmail.com>
+Subject: [PATCH v3 2/3] hwrng: Add Cortina Systems CS7542 TRNG driver
+Message-ID: <20261209-cs75xx-trng-v3-2-e53888ee6ed0@gmail.com>
 In-Reply-To: <20261209-cs75xx-trng-v3-0-e53888ee6ed0@gmail.com>
 References: <20261209-cs75xx-trng-v3-0-e53888ee6ed0@gmail.com>
 Content-Type: text/plain; charset="utf-8"
@@ -103,62 +104,250 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Describe the Elliptic TRNG register block and its reference to the
-shared global control syscon.
+Adapt the OpenWrt implementation to use a syscon regmap for the shared
+scratch bit. Bound polling and retain a pending request across
+nonblocking calls instead of entering a blocking poll when wait=false.
+Handle partial output and wipe the temporary data on error paths.
+
+Retain the existing OpenWrt entropy quality setting of 512 for review.
+Hardware output smoke tests do not establish an entropy estimate.
+
+Restrict hardware reseeding to the documented CS7542 A1 revision, using
+identification bits read through the global syscon before registration.
+The vendor driver avoids ring reseeding on A0 for erratum 28891; its
+RTC/timer-derived nonce workaround is not a replacement entropy source.
+Propagate identification errors and reject unsupported revisions.
 
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 ---
- .../bindings/rng/cortina,cs7542-trng.yaml     | 43 +++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/rng/cortina,cs7542-trng.yaml
+ drivers/char/hw_random/Kconfig       |  11 ++
+ drivers/char/hw_random/Makefile      |   1 +
+ drivers/char/hw_random/cs75xx-trng.c | 188 +++++++++++++++++++++++++++
+ 3 files changed, 200 insertions(+)
+ create mode 100644 drivers/char/hw_random/cs75xx-trng.c
 
-diff --git a/Documentation/devicetree/bindings/rng/cortina,cs7542-trng.yaml b/Documentation/devicetree/bindings/rng/cortina,cs7542-trng.yaml
+diff --git a/drivers/char/hw_random/Kconfig b/drivers/char/hw_random/Kconfig
+index d3108991c251..1c6a3f9f89cb 100644
+--- a/drivers/char/hw_random/Kconfig
++++ b/drivers/char/hw_random/Kconfig
+@@ -648,6 +648,17 @@ config HW_RANDOM_QCOM
+ 	  To compile this driver as a module, choose M here. The
+ 	  module will be called qcom-rng. If unsure, say N.
+ 
++
++config HW_RANDOM_CS75XX
++	tristate "Cortina Systems CS7542 random number generator"
++	depends on OF && HAS_IOMEM
++	select MFD_SYSCON
++	help
++	  Support the Elliptic random number generator in the CS7542 SoC.
++	  Access the shared global control block through a syscon regmap.
++	  Provide polled reads through the hardware RNG framework.
++	  The module will be named cs75xx-trng.
++
+ endif # HW_RANDOM
+ 
+ config UML_RANDOM
+diff --git a/drivers/char/hw_random/Makefile b/drivers/char/hw_random/Makefile
+index 8fce2aa6cf7d..b7b5fdaa72f0 100644
+--- a/drivers/char/hw_random/Makefile
++++ b/drivers/char/hw_random/Makefile
+@@ -55,3 +55,4 @@ obj-$(CONFIG_HW_RANDOM_ROCKCHIP) += rockchip-rng.o
+ obj-$(CONFIG_HW_RANDOM_JH7110) += jh7110-trng.o
+ obj-$(CONFIG_HW_RANDOM_XILINX) += xilinx-trng.o
+ obj-$(CONFIG_HW_RANDOM_QCOM) += qcom-rng.o
++obj-$(CONFIG_HW_RANDOM_CS75XX)		+= cs75xx-trng.o
+diff --git a/drivers/char/hw_random/cs75xx-trng.c b/drivers/char/hw_random/cs75xx-trng.c
 new file mode 100644
-index 000000000000..2a3890650eab
+index 000000000000..0e0bf53b6650
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/rng/cortina,cs7542-trng.yaml
-@@ -0,0 +1,43 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/rng/cortina,cs7542-trng.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/char/hw_random/cs75xx-trng.c
+@@ -0,0 +1,188 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Cortina CS75xx (Goldengate) true random number generator
++ *
++ * The block is an Elliptic TRNG: control at 0x00, interrupt status at 0x04,
++ * interrupt enable at 0x08 and four data words from 0x10. A new value is
++ * requested with GEN_NEW and is ready when the DONE status bit is set.
++ * The vendor driver also sets bit 5 of the GLOBAL_SCRATCH register before
++ * using the block, so does this one.
++ */
 +
-+title: Cortina Systems CS7542 true random number generator
++#include <linux/bitfield.h>
++#include <linux/bits.h>
++#include <linux/hw_random.h>
++#include <linux/io.h>
++#include <linux/iopoll.h>
++#include <linux/mfd/syscon.h>
++#include <linux/of.h>
++#include <linux/regmap.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
 +
-+description: |
-+  The CS7542 A0 revision is affected by reseeding erratum 28891.
-+  Hardware entropy reseeding requires the CS7542 A1 revision.
++#define TRNG_CTRL		0x00
++#define TRNG_CTRL_GEN_NEW	BIT(0)
++#define TRNG_CTRL_RESEED	BIT(31)
++#define TRNG_IRQ_STAT		0x04
++#define TRNG_IRQ_EN		0x08
++#define TRNG_IRQ_DONE		BIT(27)
++#define TRNG_DATA		0x10
++#define TRNG_WORDS		4
 +
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
++#define GLOBAL_JTAG_ID		0x00
++#define GLOBAL_JTAG_ID_SOC	GENMASK(15, 12)
++#define GLOBAL_JTAG_ID_CS7542_A1	8
 +
-+properties:
-+  compatible:
-+    const: cortina,cs7542-trng
++#define GLOBAL_SCRATCH		0xc0
++#define GLOBAL_SCRATCH_TRNG	BIT(5)
 +
-+  reg:
-+    maxItems: 1
++#define TRNG_TIMEOUT_US		10000
 +
-+  cortina,syscon:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description:
-+      Global control syscon containing the SoC identification register at
-+      offset 0x00 and the scratch register at offset 0xc0.
-+      Bit 5 is set before initializing the random number generator.
++struct cs75xx_trng {
++	struct hwrng rng;
++	void __iomem *base;
++	struct regmap *global;
++	bool pending;
++};
 +
-+required:
-+  - compatible
-+  - reg
-+  - cortina,syscon
++static int cs75xx_trng_wait(struct cs75xx_trng *t)
++{
++	u32 val;
++	int ret;
 +
-+additionalProperties: false
++	ret = readl_poll_timeout(t->base + TRNG_IRQ_STAT, val,
++				 val & TRNG_IRQ_DONE, 1, TRNG_TIMEOUT_US);
++	if (!ret)
++		writel(TRNG_IRQ_DONE, t->base + TRNG_IRQ_STAT);
++	return ret;
++}
 +
-+examples:
-+  - |
-+    rng@f0600000 {
-+        compatible = "cortina,cs7542-trng";
-+        reg = <0xf0600000 0x20>;
-+        cortina,syscon = <&global_control>;
-+    };
++static int cs75xx_trng_init(struct hwrng *rng)
++{
++	struct cs75xx_trng *t = container_of(rng, struct cs75xx_trng, rng);
++	int ret;
++
++	ret = regmap_update_bits(t->global, GLOBAL_SCRATCH,
++				 GLOBAL_SCRATCH_TRNG, GLOBAL_SCRATCH_TRNG);
++	if (ret)
++		return ret;
++	writel(0, t->base + TRNG_IRQ_EN);
++	writel(TRNG_IRQ_DONE, t->base + TRNG_IRQ_STAT);
++	t->pending = false;
++	writel(TRNG_CTRL_RESEED, t->base + TRNG_CTRL);
++	return cs75xx_trng_wait(t);
++}
++
++static int cs75xx_trng_read(struct hwrng *rng, void *buf, size_t max, bool wait)
++{
++	struct cs75xx_trng *t = container_of(rng, struct cs75xx_trng, rng);
++	u32 data[TRNG_WORDS];
++	size_t done = 0;
++	int i, ret;
++
++	while (done < max) {
++		size_t n = min(max - done, sizeof(data));
++
++		if (!t->pending) {
++			writel(TRNG_IRQ_DONE, t->base + TRNG_IRQ_STAT);
++			writel(TRNG_CTRL_GEN_NEW, t->base + TRNG_CTRL);
++			t->pending = true;
++		}
++
++		if (wait) {
++			ret = cs75xx_trng_wait(t);
++		} else {
++			if (!(readl(t->base + TRNG_IRQ_STAT) & TRNG_IRQ_DONE))
++				break;
++			writel(TRNG_IRQ_DONE, t->base + TRNG_IRQ_STAT);
++			ret = 0;
++		}
++		if (ret) {
++			memzero_explicit(data, sizeof(data));
++			return done ? done : ret;
++		}
++
++		t->pending = false;
++		for (i = 0; i < TRNG_WORDS; i++)
++			data[i] = readl(t->base + TRNG_DATA + 4 * i);
++		memcpy((u8 *)buf + done, data, n);
++		done += n;
++
++		if (!wait)
++			break;
++	}
++
++	memzero_explicit(data, sizeof(data));
++	return done;
++}
++
++/* A0 ring reseeding is affected by vendor erratum 28891. Do not replace
++ * the entropy source with the vendor's RTC/timer-derived nonce workaround.
++ */
++static int cs75xx_trng_check_revision(struct device *dev, struct regmap *global)
++{
++	u32 id;
++	int ret;
++
++	ret = regmap_read(global, GLOBAL_JTAG_ID, &id);
++	if (ret)
++		return dev_err_probe(dev, ret, "cannot read SoC revision\n");
++
++	if (FIELD_GET(GLOBAL_JTAG_ID_SOC, id) != GLOBAL_JTAG_ID_CS7542_A1)
++		return dev_err_probe(dev, -ENODEV,
++				     "hardware reseeding requires CS7542 A1\n");
++
++	return 0;
++}
++
++static int cs75xx_trng_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct cs75xx_trng *t;
++	int ret;
++
++	t = devm_kzalloc(dev, sizeof(*t), GFP_KERNEL);
++	if (!t)
++		return -ENOMEM;
++
++	t->base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(t->base))
++		return PTR_ERR(t->base);
++
++	t->global = syscon_regmap_lookup_by_phandle(dev->of_node,
++						    "cortina,syscon");
++	if (IS_ERR(t->global))
++		return dev_err_probe(dev, PTR_ERR(t->global),
++				     "cannot get global control regmap\n");
++
++	ret = cs75xx_trng_check_revision(dev, t->global);
++	if (ret)
++		return ret;
++
++	t->rng.name = dev_name(dev);
++	t->rng.init = cs75xx_trng_init;
++	t->rng.read = cs75xx_trng_read;
++	t->rng.quality = 512;
++
++	return devm_hwrng_register(dev, &t->rng);
++}
++
++static const struct of_device_id cs75xx_trng_of_match[] = {
++	{ .compatible = "cortina,cs7542-trng" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, cs75xx_trng_of_match);
++
++static struct platform_driver cs75xx_trng_driver = {
++	.probe = cs75xx_trng_probe,
++	.driver = {
++		.name = "cs75xx-trng",
++		.of_match_table = cs75xx_trng_of_match,
++	},
++};
++module_platform_driver(cs75xx_trng_driver);
++
++MODULE_DESCRIPTION("Cortina CS75xx TRNG driver");
++MODULE_LICENSE("GPL");
