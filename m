@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834485;
-	b=iqFfOHtQKw4ecgP2VwcmyfaqkT5/h4NLresachBLfhQ6l7ZMXlpgLOSqFw7W5ZR+bzE9
-	 Qkrt57dOUmWXgyLDx67bcUIAyXngnfdqSSVZ40MfmVpZb8zNA2U6YU29oQrOtG0qnCSdu
-	 AuEV+FHE8cDntkmaAajuBvdndzSCMSa76fSzrDdMwLG5N3TdXlN5UrEBF5SURceVktIEE
-	 ACJpa5zZhVRrNG13YzCD+smyFyIbAdkAtK0GZilpiSkfzrLpUUCD71RF6rH1HvKchua3t
-	 Ti7w9CANFcwwe1gaBXZBaaKNPUxQpF0SBRoJCjn6pf8ei+7kHws5+bfgVORFJb9Eksw==
+	t=1796834489;
+	b=3QTNTf3P3HfcXsTmpqCqFDC//XDTYaANhDrxEky/OOpFFdVfd0bvILXzJdh5ErHRa/ea
+	 uANjx6UUqM43/OYB/2wS888Lga+yn/e/nld2Z0K82cd1iNxNP/Q+wvbP7qOz31V7VD6Kj
+	 kKevj+we720HEr/MxlUuj0aHjxeAwRpFslNgG12dogX3tmdh6Wk/A7GrQWJpZVM3x0+CX
+	 +ln+axvsLRVYY2STEYCpTg4/FP1/JdjbmbjdSzX4lHSMqfPkPXaltG/D5hZdfI0RmWk+0
+	 AGprtJLHCrtx9MxKsJ57MZWFb+D6Qf88J6jys8w62ao80J6l1YcnXPcsDE+hwIvMAZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834489;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CjU+CJL316zW8OYWqDEEZcKdnXAvNLS7VEKcpDgdg88=;
-	b=4a2On5tmED8KCoc4YA+R89oLlfwhV10sIFmyPaJz8wDIauQGIXUAuel5B68U94nnN063
-	 aGN76Smut4lOkflL2klOd3xn0SjTeBMQX9wTaB8k+GkqsQrQ+up1mLc8A/mtWPYGTs/qI
-	 m/A2x10UNhVi7sSTRodG3u/B7i2Lvi2YjAizAtw2JMe0YLzYX87M/1VRmWC7JnymDC8H/
-	 QCg+CPbEmhDlZgXbo22VggmcwKUycHPiSfSy1obha9WdsJH0/SjoiJrJsvoMvMM9mJLLh
-	 lyZk0bRgOnXRLgIBKHkeSd65FxOD6gAiJl4Z886t01HRV+ng4KlhnlNZ4aSaeQdUMhg==
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qXWixBRXbDaFujgjf0szSWjaJXicb+PmlhI0J/z0Cpw=;
+	b=Ae1YKuHtc2EmbRQSmOujw7kr6U0SfMGwPKPRztMLjYROkEVP+OVvyIEK+hjims0AFXYt
+	 IfeboK6mmZMoag2hv1KEvvOr5jPVNvGHwUzZIaPAEQgjiSObT0jbxc1aE1Tbl3fsXvOKj
+	 +2iuAd/RS9W4QYLMb4Tb6gvGB+EEYrCl/Owcv0TKIjukpydsH3KiAtlPaeMdQOZsvEHny
+	 +73bb42GuEf6fV1QeOhrm+AA7OJ3P4rOi4AnO/wD235CuTY+q1kUDA48GennxVOkvqiZT
+	 /5GNEwojPlwNei4zuOzfHT0URw8wtDnTJgOJHw3gM08Iu/M7nPSS9vGZOKIilYao9Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tw/hnkdG";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9xpWsSn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4A6606A681
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 16:41:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 942C660A3834
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 16:41:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tw/hnkdG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51E471F00A25
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 16:41:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9xpWsSn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 370681F00AD7
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 16:41:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796834485;
-	bh=CjU+CJL316zW8OYWqDEEZcKdnXAvNLS7VEKcpDgdg88=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=Tw/hnkdGAQ5uMOZvvBThSVJsQ/J+F1i0ssO3ddTMBSC7GiXNiHt6BnUKKmE59nBpm
-	 907TqHJ3/Yhosg8KJoH9SiujqBlSAcH9/0NNDLuTm7apQo6x8exh0tYGVypM4/DVr4
-	 /RoVV9EqTHoBavlIWyQzdRCBiAZmlqJshFVsYBVSwmHuGd7799BWxMbG1xPzxmE2kZ
-	 WeX5XWEEkuoepPOpTvON72T3Skz0Yu7zSOXSkpGHtMKK+IcJ/GL2bmhWbZfW/aBL47
-	 PiTc0Oy7xefnrA8Z1/U4fug7xWPOm3iMpg9AkfTwSYrEGD26ZlSNwXMuQ6R7mK0xsO
-	 XoBNNF/wA4H+Q==
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b03abeb440so7850101fa.0
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 08:41:25 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFf0GA30Vzz9vHjxrn96BbQkbkY+1mUPVZtQiOaXRYO0e2td0IiBp4KpjHpMBSmn4THaLcFquEOHxdh@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhUAikMLSdqSx9FTg5whicx8hP1NgyA3+RnvQ0LSGe6kojtZBW
-	0f3ZV00G/zDeWwaOvqw0zEvPjcPsi2lnbiqciIx4QDLhWo57SRqcbRiGIDVRFMyVnrNwLzJ2zhq
-	LJnT1F0aPEMSp0fcwreBC17aI7uH2tQg=
-X-Received: by 2002:a2e:be8f:0:b0:3af:af3d:51c3 with SMTP id
- 38308e7fff4ca-3b04461b91dmr8377781fa.2.1796834483770; Wed, 09 Dec 2026
- 08:41:23 -0800 (PST)
+	s=k20260515; t=1796834489;
+	bh=qXWixBRXbDaFujgjf0szSWjaJXicb+PmlhI0J/z0Cpw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=c9xpWsSnp9acF98Wr1QvSmo6RoGYZZfQr9exYQK6/B5SsB+fJH7HIwhkZz0UQLGdd
+	 OSswjcSOHmumqa9HRPbTk9CmUakeQ6g+e1Jv9RrLJWOSwFAiP8Wh2rzoxmma46Wzya
+	 SY5E6BbQhk2Sq1YQpdbTVcQWfCSNzVk/0xojRJVQiRQkYfk1ZGEySpPX2Tdqxe+EdH
+	 hMi02fn+2Pg8pe82DLJwzm9wO1hbzYUyxDoi0M13zWhF+1TdhEbeEt/ZS/TH4JVKH6
+	 Nh8aUopqgCG9dF5LKbQlDrTCudZLrqnyFe45sPh34OPYtzHnPK1Z3YVS1zLWgx1IRT
+	 YQ//7UY4jvlXQ==
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso1500843a12.3
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 08:41:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG03XcqJT0F2HH93UVFLyPa7tUIUwYekRyMvhQ92MTsYgMDh8BGcm8Ydlu76Vwl1C5ASCINelcZF9zf@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXftNo2X1cN4UHmdIJqLNj64j2dG3Ikbp9v0hHOFHmbLzmeVAb
+	+Lo0DswQv/jBaj3H3P81tcIq7hfY0C6yiNOmKbUlcRCwqzCXFK/bsQKi5WQNxIDX5+nI1m9m0qb
+	i1gr6A4xUyhpB7lghpZVhyosfLgRIyA==
+X-Received: by 2002:a05:6402:c4c6:20b0:6bc:9242:fa69 with SMTP id
+ 4fb4d7f45d1cf-6be65f95e74mr1490904a12.31.1796834487838; Wed, 09 Dec 2026
+ 08:41:27 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,108 +59,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204171319.745792-1-wens@kernel.org> <20261204171319.745792-4-wens@kernel.org>
- <2ZP4UpZsRt-e3Z_Y_3EjxA@gmail.com>
-In-Reply-To: <2ZP4UpZsRt-e3Z_Y_3EjxA@gmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Thu, 10 Dec 2026 00:41:10 +0800
-X-Gmail-Original-Message-ID: <CAGb2v66rp4fdPK4JYL=LLbnouf8UdBrrsR6wFoz-zb+baxpTTA@mail.gmail.com>
-X-Gm-Features: Aa3M54pqHrqpNSdwJoDE9FGUn3RuvfhWQ8xn46rVXwQ4sjd-gmIkNZAtMhHYhI4
-Message-ID: <CAGb2v66rp4fdPK4JYL=LLbnouf8UdBrrsR6wFoz-zb+baxpTTA@mail.gmail.com>
-Subject: Re: [PATCH 3/9] arm64: dts: allwinner: h6: orangepi: Fix VCC-PG
- supply in common dtsi
-To: =?UTF-8?Q?Jernej_=C5=A0krabec?= <jernej.skrabec@gmail.com>
-Cc: Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>, 
-	Andre Przywara <andre.przywara@arm.com>, linux-sunxi@lists.linux.dev, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Cristian Filipescu <filipescu.cristian@gmail.com>, =?UTF-8?Q?Ond=C5=99ej_Jirman?= <megi@xff.cz>, 
-	=?UTF-8?B?Q2zDqW1lbnQgUMOpcm9u?= <peron.clem@gmail.com>, 
-	Jagan Teki <jagan@edgeble.ai>
+References: <20261209-8300_8775_refgen_1208-v3-0-5ec36ece6dc6@oss.qualcomm.com>
+ <20261209-8300_8775_refgen_1208-v3-1-5ec36ece6dc6@oss.qualcomm.com> <20261209163901.GA3115511-robh@kernel.org>
+In-Reply-To: <20261209163901.GA3115511-robh@kernel.org>
+From: Rob Herring <robh@kernel.org>
+Date: Wed, 9 Dec 2026 10:41:15 -0600
+X-Gmail-Original-Message-ID: <CAL_JsqJOWY2WtVDu6G9QAfKHcMj=KzFfp9jwOdS3LbABzhp3pA@mail.gmail.com>
+X-Gm-Features: Aa3M54qD95medveaPUjGFwO6PFiVB8iUvZzV_xQk8PQSuxMX7ObfhBMtjs6nr4Q
+Message-ID: <CAL_JsqJOWY2WtVDu6G9QAfKHcMj=KzFfp9jwOdS3LbABzhp3pA@mail.gmail.com>
+Subject: Re: [PATCH v3 1/5] dt-bindings: phy: qcom,sc8280xp-qmp-pcie-phy: Add
+ vdda-refgen and refgen supply properties
+To: Qiang Yu <qiang.yu@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
+	Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 12:30=E2=80=AFAM Jernej =C5=A0krabec
-<jernej.skrabec@gmail.com> wrote:
+On Wed, Dec 9, 2026 at 10:39=E2=80=AFAM Rob Herring <robh@kernel.org> wrote=
+:
 >
-> Dne petek, 4. december 2026 ob 18:12:53 Srednjeevropski standardni =C4=8D=
-as je Chen-Yu Tsai napisal(a):
-> > According to the schematics, the Orange Pi One Plus, Lite 2, and 3 LTS
-> > all power VCC-PG (alongside VCC-PM) from AXP805 BLDO3 (1.8 V) rather
-> > than ALDO1 (3.3 V), while the Orange Pi 3 overrides it to its own 1.8 V
-> > vcc-wifi-io regulator.
+> On Wed, Dec 09, 2026 at 03:28:34AM -0800, Qiang Yu wrote:
+> > From: Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>
 > >
-> > Point pio vcc-pg-supply in sun50i-h6-orangepi.dtsi to BLDO3 so Lite 2
-> > and One Plus configure Port G for the correct 1.8 V bias, and drop the
-> > now redundant override from sun50i-h6-orangepi-3-lts.dts.
+> > QCS8300 and SA8775p PCIe PHYs require dedicated vdda-refgen0p9,
+> > vdda-refgen1p2 supplies for PHY and refgen supplies for QREF to provide=
+ a
+> > stable reference clock. Without these supplies, the PCIe PHYs cannot wo=
+rk
+> > properly. Mark them as required for the affected compatibles even thoug=
+h
+> > it breaks ABI.
 > >
-> > Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
-> > Orange Pi 3 and 3 LTS DTBs are identical, and One Plus and Lite 2 only
-> > change pio vcc-pg-supply from aldo1 to bldo3.
+> > vdda-refgen*-supply is required for all three QCS8300 and SA8775p PHY
+> > compatibles. refgen-supply is required for QCS8300 only, as a workaroun=
+d
+> > for a hardware issue where QREF actually depends on refgen3 rather than
+> > refgen2 as documented, so the PHY driver votes for refgen3 directly via
+> > this supply.
 > >
-> > This patch and commit message were drafted by Antigravity (AI coding
-> > assistant) based on the board schematics and user direction.
->
-> AI attribution should be only in cover letter.
-
-I'm getting slightly confused by the rules. generated-content.rst states:
-
-    if a tool was used to find a problem addressed by
-    a change, that should be noted in the changelog.
-
-And changelog in this file and submitting-patches.rst seems to refer to
-the commit message body, not the footer after "---".
-
-
-ChenYu
-
-> >
-> > Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
->
-> Patch is correct otherwise:
-> Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
->
-> Best regards,
-> Jernej
->
+> > Signed-off-by: Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>
+> > Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> > Signed-off-by: Qiang Yu <qiang.yu@oss.qualcomm.com>
 > > ---
-> >  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts | 4 ----
-> >  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi      | 2 +-
-> >  2 files changed, 1 insertion(+), 5 deletions(-)
-> >
-> > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts=
- b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-> > index 06d872a78ee5..4c500ccc34ba 100644
-> > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-> > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-> > @@ -125,10 +125,6 @@ &mmc2 {
-> >       status =3D "okay";
-> >  };
-> >
-> > -&pio {
-> > -     vcc-pg-supply =3D <&reg_bldo3>;
-> > -};
-> > -
-> >  &r_pio {
-> >       led_green_pin: led-green-pin {
-> >               pins =3D "PL7";
-> > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/ar=
-ch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> > index a6e9731b4e2b..0fe3e417f134 100644
-> > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> > @@ -116,7 +116,7 @@ &ohci3 {
-> >  &pio {
-> >       vcc-pc-supply =3D <&reg_bldo2>;
-> >       vcc-pd-supply =3D <&reg_cldo1>;
-> > -     vcc-pg-supply =3D <&reg_aldo1>;
-> > +     vcc-pg-supply =3D <&reg_bldo3>;
-> >  };
-> >
-> >  &r_i2c {
-> >
+> > This patch depends on
+> > [PATCH v3 1/6] dt-bindings: phy: qcom,sc8280xp-qmp-pcie-phy: Add qcs830=
+0 16 GT/s PHY
+> > https://lore.kernel.org/all/20261114-monaco_ep-v3-1-7fe227cdfac0@oss.qu=
+alcomm.com/
 >
->
->
->
->
+> Also, please ensure this patch is either merged with the .dts changes or
+> after the .dts changes are in next. Otherwise, transcient warnings.
+
+Actually, merging together is the only thing that works because it's
+new properties added too.
+
+Rob
