@@ -1,79 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796859836;
-	b=ks4hzuJw1DuxwmfxJ6Dk8sHjQcg3tbpm8jm1g4sQ/tNXilBor70zGpLpTG9Bmja7iY+x
-	 xRJfmTr8eBbQF7XOORRVYBEJ9W9K19zVmSTNk/3c2tCnb6xLpOCW2RuXUwMA3nRDNLmUn
-	 KLl7rkedGyJjIa4eRrrbDf4A5ItMhrhGzBeIAZBc1p73ZLVXoNp2/dvYX68UFg7HQYbEK
-	 IRfsHd9UtOMMQSQfjc90d5xc0IjDgtZ/r5iiB9YBSDG6TglRJWqHmGueqlCetHTieoXyT
-	 qHkZPLQ9nMjDXK9RPLZe5XCDQfZfUM243LKAEYML4Q1DZu1iegC2S6pfXE397bDGeiA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859836;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XHlL4EENKt8nSb48sUwYU8EXPBNKUGoB9vcNmfhRPqs=;
-	b=w5ByucXmHknSz729M5ECpBqm/yF0zaRCcJyOhWZg+dB74gJ2Rf1447vjmPMVIu+eVQ+k
-	 /g40Y6HTsqD7tEwHj04EEI3rLo9w6/sjOM0cIGTpGCJSrpJBrzvAlLxm/AfkLMsYrBYyz
-	 wMSNuACMycWlxByjWPONbusYL2VRxbYOcLN0rM1xlwYqteTK68wjNgKAKfEjAtNfzr1ww
-	 et77FB2gdcA/UXKcueT0+4K5ueo2uscT/+wPCAzVpJl1uOCuUfL4YxNBHS6yl1ez8VlAC
-	 hMbNe6xHveL9v4HtPPd8lYkyYHJEkzhckb04q+zMtYdNFjh8JKovUC+CequSBF8/3OA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMxtP6o+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796859853;
+	b=qSJdHRkSD6Fdh9d86/FRwPcrd7qFvyra62owslVBiJitPRA/Vg8qkEPoitb4iqY1Nc14
+	 Ij4uF3PCQxA++VXEsqbOsPmoLToRdSQR7tyHoQgGC3dblQwSteXsZF9DHDZX1oSfl9uIH
+	 phElenfpqchLZXf2Lf+1sgAf+ASWnOXtM4hSQcYXB7PPNE1Gp1OdwqsLXH/cGQayFumxt
+	 WQXX2rUJc7IlsgF7QUHrUD6QbHtSEP+37DTlZav8AAfJ7Wwtt3wib2eoAhxLu1GcJEw0Z
+	 O7l5wy2XgmMXxTmEMhVeinVWBRgs+bcBj4l4HPgfLFuCiQ4nBkak7p9ZP2mzd+4kOkw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859853;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=VZ1IJV7YyRA9DbOpj/HTo9GHxzkvjks6w9cu74NaSlg=;
+	b=4LXfs8DBFOnb6denK7w3z8Q86ge8KdEHqJkSfXuZpkDvqBH/g/Lg8U6OVOAQQrBoyM2/
+	 q7Y8fmyZjGXAOIpCzyCoENq6LYwZT2eT3jtBX7e/Je4aHNrReVCcDg7Xa2Y9W7GY0CpmP
+	 iqHRv8A2xqtSo2+ZSnF/l9FQn+//r3x1RFiC3TZtwI04Y8a1sOkCpW2XZkL5wmzH3fVHA
+	 9ymj1JCBD/WtfG9mDLE4INUEuOXfUT1A7zv3uC3iZ7b0mN1HjTdQZXejBpmvMLyd2IkB9
+	 KKxFdHBmmgV4c5cqA/CYbh7rHqbpUWsQPgHKoczecATqYuuFN7YGrWeenywPogCA/Ww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Is84ldPT;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 836DA606A31A;
-	Wed,  9 Dec 2026 23:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D6E5606A334
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 23:44:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D6E5606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMxtP6o+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796859836;
-	b=qgzSwoESS1DAQ/QIxoAhy4XI8HGlyqwpR+bQa2V2xcilc7v3AR+TBQJmcEhto9GqeOav
-	 3Euao5LvleCMu5YOIQCswx7pSvcAr+NOxGg8CbFyllEbHjvHzMYkORchEQa6QbdUyXSDE
-	 BJ1BhiS000UUAhW8hlEiLvQhjUGjzyh+8Nth9oDYDZqYr1MUNs/mo5/4UincZKZwnLIhD
-	 RJteTiBoaGPEoVXoLTMPaByzA21AX55m94PF32LGw0z9AXAWW1K/esXvtLKjN6nRhv30Z
-	 rFMdMIfxZczM7Lxbn+A9RYtVLH/p8Cn3fa7Zb88BxwKBUQFTJWindcDLaO5ZXq8yBZQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796859836;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XHlL4EENKt8nSb48sUwYU8EXPBNKUGoB9vcNmfhRPqs=;
-	b=eFHMLPxwthS5STP52xAwIRVMoApQJGmwd0UJOA5peZO4E5R0js4ZKciRWbuIG5tqzNdV
-	 I6+LsCt5z8E54rPi6rv7CHYqxI8c1AsSJeDYBD3gVJ0lyBhKxoJ5xqo8+zxFL3qbFzImp
-	 5wJ2g/FVL4VgZU8XL8Xmz4DD46h1eEOUIIMUNoJrP74m6cTOiCo9hxc0qw5ab+gRDSQpW
-	 T5B4KuTvt+H+J6bcgVnqrsftTK5zLs4fIEGNlUF127ATZe4GsRKyDUajREEKevV+pLwWz
-	 gSbApQptbz7vzss7U8JS3ozuTyEE8+lMXz2j2AI5VFpANKXhq1BgTTsctI088d7e2XA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 44B5D1F00A04;
-	Wed,  9 Dec 2026 23:43:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796859836;
-	bh=XHlL4EENKt8nSb48sUwYU8EXPBNKUGoB9vcNmfhRPqs=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=aMxtP6o+WC8YOfL0EdlZSvIEKY1WNJgmER2kwbSRcuWJh/Uj/JkTxoj/ZuEibbb69
-	 iUDeyLD98m1iluyCHsVveK5K42xMK9UXd1E4OsCDPC2rgz2/QiKlEYXBlN58KGt9ZG
-	 rFyr79tPlh8l2ott23mdS/tWCNZ03H9eMlR9OTELXNyhvuZ/+QN6+CfwsxLmYMulyl
-	 fmXN4BHz7huCXuC7g5+f58EejR8TfxRbvLTrPkXPcFpWcVNeGW4umpjsQQA4taYAi2
-	 nNuaJZ1qJgpVdSxs0P/fd32r7PVmWolAYuM4nP3Yhff+sT9NCcVP3yDLqB04tpcJys
-	 5qYOCO4JMk//Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9DCBC51C74;
-	Wed,  9 Dec 2026 23:43:54 +0000 (UTC)
-From: Aaron Kling via B4 Relay <devnull+webgeek1234.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 17:43:38 -0600
-Subject: [PATCH v2] arm64: dts: qcom: sm8750: add cpu OPP table with DDR
- and LLCC bandwidths
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Is84ldPT
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
+	by cmsmtp with ESMTPS
+	id bL1PxKKFZ4vCDbRKWxTF4x; Wed, 09 Dec 2026 23:44:12 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id bRKVxwOSrhDA5bRKWxdO5u; Wed, 09 Dec 2026 23:44:12 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b19e7cc
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=gAnH3GRIAAAA:8
+ a=SNi14skqmYyHskzzYrAA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=VZ1IJV7YyRA9DbOpj/HTo9GHxzkvjks6w9cu74NaSlg=; b=Is84ldPTW0Wc
+	Kaf6K4YZUc0SCzltYu8iCszONa+jyhWF9yt5N8jiHxa4c0mtbZ9lrBT1OyMyXc6FssHMKWOHHJ+oK
+	UwXiabQ+b1xX+FfrYkRnZ4HG7VQ23ouEBNkb6xHxLAjOI0tuo5TA8U4aEEVOkMsmE1yjmrwg2Gyc4
+	YUVnsk78U33r8jVQcmRP0gz++pb+1DciHQw33l9n98xaPfnsZ5jSnq+DSzUuuPkMbDPgBc5H0TgvB
+	H+NMFMTYgqyv4+dxDRRZSFIz+fW0tMk71IlajKFay4i20d0goMvqtvBMGgYa8Nm6D1VxuB9+dBxfT
+	wfsOztSDBG4cBRlvhtWY6g==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:38190)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xbRKU-00000002yV0-2pLP;
+	Thu, 10 Dec 2026 05:14:10 +0530
+Message-ID: <12e39121-24ec-47c5-aef4-7d7f8fefb838@roeck-us.net>
+Date: Wed, 9 Dec 2026 15:44:08 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,334 +75,163 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-sm8750-ddr-bw-scaling-v2-1-809197124146@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNSwrDIBRFtxLeuK+owUQ76j5KBsaoeZAfWtKW4
- N5rs4EOz4F77gHJRXIJbtUB0e2UaF0KiEsFdjRLcEhDYRBMNKxhEtOsWslwGCL2L0zWTLQE1LY
- WvaobZnoFZbtF5+l9dh9d4ZHSc42f82bnP/uvuHPk6GvtNVdWS9Pew2xoutp1hi7n/AWNUqxlu
- gAAAA==
-X-Change-ID: 20260605-sm8750-ddr-bw-scaling-9c32b8360ab8
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Aaron Kling <webgeek1234@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796859834; l=9307;
- i=webgeek1234@gmail.com; s=20250217; h=from:subject:message-id;
- bh=F8dNDXXflQzY1x6zpck/nKxklJDeucNrJo0UNPV+3ZY=;
- b=shzdb/1F7i2eU19BDWZp36bDArmeJzffjZ/HRxr7gLL9oi4KVHY1fQdVwMRfjGsX5KafE3lzU
- W7ZyH1gFoGzANsa1z/gD7trrh9NKonkX8w7QmvFs052UZd0kyV/9pbH
-X-Developer-Key: i=webgeek1234@gmail.com; a=ed25519;
- pk=TQwd6q26txw7bkK7B8qtI/kcAohZc7bHHGSD7domdrU=
-X-Endpoint-Received: by B4 Relay for webgeek1234@gmail.com/20250217 with
- auth_id=342
-X-Original-From: Aaron Kling <webgeek1234@gmail.com>
-Reply-To: webgeek1234@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] regulator: Add Maxim MAX17135 driver
+To: Mark Brown <broonie@kernel.org>,
+ Michiel van Beers <michielvanbeers@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ linux-doc@vger.kernel.org, Andreas Kemnade <andreas@kemnade.info>,
+ Pablo Mazzini <pmazzini@gmail.com>
+References: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
+ <20261209-max17135-v2-2-83c7d4e04dba@gmail.com>
+ <179685379814.65207.2456386783788588697.b4-review@b4>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <179685379814.65207.2456386783788588697.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xbRKU-00000002yV0-2pLP
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:38190
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 9
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfMy2JIiHxVpvpIDQUErb5Btk4IllvEarIqcjKDqwSte6+lswszW3nxRuL3A93GjMcMcm0QfBdN5Sg4xOal1kDeArR9Y4bdzqrGfxOeDxFtgeCoARF0KO
+ T9SmiXTFfOmA7Y7rKXt1HCwhgc5Rm3xdzx2ByliJ6JWXORYJp5ShezmfuuoXsBX2tZMKzs7/0KGDEp0/2yvjo7RNZXMCfm890+qSRpIDK+PT8c1aAwC2yUHT
 
-From: Aaron Kling <webgeek1234@gmail.com>
+On 12/9/26 14:03, Mark Brown wrote:
+>> Add a driver for the MAX17135 E-paper display PMIC.
+>>
+>> The display rails POS, NEG, GVDD and GVEE share one enable and one power
+>> good signal, so implement them as a single regulator, vposneg. VCOM is a
+>> second regulator, supplied by vposneg.
+> 
+>> @@ -0,0 +1,646 @@
+>> +// SPDX-License-Identifier: GPL-2.0-only
+>> +/*
+>> + * Maxim MAX17135 power management IC for E-paper displays
+>> + *
+>> + * Copyright (C) 2026 Michiel van Beers
+>> + *
+>> + * Datasheet:
+>> + * https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17135.pdf
+>> + */
+> 
+> Please keep the entire comment block C++ so it looks consistent.
+> 
+>> +static int max17135_vcom_enable(struct regulator_dev *rdev)
+>> +{
+>> +	struct max17135 *ddata = rdev_get_drvdata(rdev);
+>> +
+>> +	/* VCOM is panel specific; a default value is not calibrated. */
+>> +	if (!ddata->vcom_programmed && !ddata->vcom_calibrated) {
+>> +		dev_err(ddata->dev, "VCOM is not calibrated\n");
+>> +		return -EINVAL;
+> 
+> Should be -ENODATA (see set_machine_constraints()).
+> 
+>> +	ddata->pok_gpio = devm_gpiod_get(dev, "pwr-good", GPIOD_IN);
+>> +	if (IS_ERR(ddata->pok_gpio))
+>> +		return dev_err_probe(dev, PTR_ERR(ddata->pok_gpio),
+>> +				     "failed to get pwr-good gpio\n");
+> 
+> This suggests that there should be a dependency on GPIOLIB (with an ||
+> COMPILE_TEST for coverage).
+> 
+>> +	/* Start with everything off, also after a warm reboot. */
+>> +	ret = regmap_update_bits(ddata->regmap, MAX17135_REG_ENABLE,
+>> +				 MAX17135_ENABLE_EN | MAX17135_ENABLE_CEN, 0);
+> 
+> The regulator API rule is to leave the hardware untouched unless given
+> explicit permission to change it by machine constraints, why are we
+> deviating here?
+> 
+>> +static int max17135_resume(struct device *dev)
+>> +{
+>> +	struct max17135 *ddata = dev_get_drvdata(dev);
+>> +	int ret;
+>> +
+>> +	/* The chip reloads its NVM presets if it lost power. */
+>> +	ret = max17135_write_delays(ddata);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	ret = regmap_update_bits(ddata->regmap, MAX17135_REG_DVR, 0xff,
+>> +				 ddata->vcom_sel);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	return regmap_clear_bits(ddata->regmap, MAX17135_REG_CONFIG,
+>> +				 MAX17135_CONFIG_SHUTDOWN);
+>> +}
+> 
+> I see that we do not have a register cache or otherwise restore most of
+> the state (eg, enable).  This will go badly if the device lost power
+> over suspend, we'll have software state out of sync with hardware state.
+> 
 
-Add the OPP tables for each CPU cluster (cpu0-1-2-3-4-5 & cpu6-7) to
-permit scaling the Last Level Cache Controller (LLCC) and DDR frequency
-by aggregating bandwidth requests of all CPU core with reference to the
-current OPP they are configured in by the hardware.
+Sashiko pointed this out for patch 3/3 since MAX17135_CONFIG_SHUTDOWN
+affects the thermal sensor (which is also not enabled in the probe function).
 
-The effect is proper caches & DDR frequency scaling when CPU cores
-change frequency.
-
-The OPP tables were built using the downstream memlat ddr & llcc tables
-for each cluster types with the actual cpufreq LUT tables from running a
-CQ8725S device.
-
-Also add the interconnect entry for each cpu, with 2 different paths:
-- CPU to Last Level Cache Controller (LLCC)
-- Last Level Cache Controller (LLCC) to DDR
-
-Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
----
-Changes in v2:
-- Rebase on current linux-next
-- Link to v1: https://lore.kernel.org/r/20260605-sm8750-ddr-bw-scaling-v1-1-f39f918c95a7@gmail.com
----
- arch/arm64/boot/dts/qcom/sm8750.dtsi | 200 +++++++++++++++++++++++++++++++++++
- 1 file changed, 200 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/qcom/sm8750.dtsi
-index ee2f4659be2f4..4da52b055594c 100644
---- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
-@@ -45,6 +45,11 @@ cpu0: cpu@0 {
- 			next-level-cache = <&l2_0>;
- 			power-domains = <&cpu_pd0>, <&scmi_dvfs 0>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
- 
- 			l2_0: l2-cache {
-@@ -62,6 +67,11 @@ cpu1: cpu@100 {
- 			next-level-cache = <&l2_0>;
- 			power-domains = <&cpu_pd1>, <&scmi_dvfs 0>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -73,6 +83,11 @@ cpu2: cpu@200 {
- 			next-level-cache = <&l2_0>;
- 			power-domains = <&cpu_pd2>, <&scmi_dvfs 0>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -84,6 +99,11 @@ cpu3: cpu@300 {
- 			next-level-cache = <&l2_0>;
- 			power-domains = <&cpu_pd3>, <&scmi_dvfs 0>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -95,6 +115,11 @@ cpu4: cpu@400 {
- 			next-level-cache = <&l2_0>;
- 			power-domains = <&cpu_pd4>, <&scmi_dvfs 0>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -106,6 +131,11 @@ cpu5: cpu@500 {
- 			next-level-cache = <&l2_0>;
- 			power-domains = <&cpu_pd5>, <&scmi_dvfs 0>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -117,6 +147,11 @@ cpu6: cpu@10000 {
- 			next-level-cache = <&l2_1>;
- 			power-domains = <&cpu_pd6>, <&scmi_dvfs 1>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu6_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
- 
- 			l2_1: l2-cache {
-@@ -134,6 +169,11 @@ cpu7: cpu@10100 {
- 			next-level-cache = <&l2_1>;
- 			power-domains = <&cpu_pd7>, <&scmi_dvfs 1>;
- 			power-domain-names = "psci", "perf";
-+			operating-points-v2 = <&cpu6_opp_table>;
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -257,6 +297,166 @@ memory@a0000000 {
- 		reg = <0x0 0xa0000000 0x0 0x0>;
- 	};
- 
-+	cpu0_opp_table: opp-table-cpu0 {
-+		compatible = "operating-points-v2";
-+		opp-shared;
-+
-+		opp-384000000 {
-+			opp-hz = /bits/ 64 <384000000>;
-+			opp-peak-kBps = <(547000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-556800000 {
-+			opp-hz = /bits/ 64 <556800000>;
-+			opp-peak-kBps = <(547000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-748800000 {
-+			opp-hz = /bits/ 64 <748800000>;
-+			opp-peak-kBps = <(547000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-960000000 {
-+			opp-hz = /bits/ 64 <960000000>;
-+			opp-peak-kBps = <(1353000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-1152000000 {
-+			opp-hz = /bits/ 64 <1152000000>;
-+			opp-peak-kBps = <(1353000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-1363200000 {
-+			opp-hz = /bits/ 64 <1363200000>;
-+			opp-peak-kBps = <(1555000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-1555200000 {
-+			opp-hz = /bits/ 64 <1555200000>;
-+			opp-peak-kBps = <(1555000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-1785600000 {
-+			opp-hz = /bits/ 64 <1785600000>;
-+			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
-+		};
-+
-+		opp-1996800000 {
-+			opp-hz = /bits/ 64 <1996800000>;
-+			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
-+		};
-+
-+		opp-2227200000 {
-+			opp-hz = /bits/ 64 <2227200000>;
-+			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
-+		};
-+
-+		opp-2400000000 {
-+			opp-hz = /bits/ 64 <2400000000>;
-+			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
-+		};
-+
-+		opp-2745600000 {
-+			opp-hz = /bits/ 64 <2745600000>;
-+			opp-peak-kBps = <(3187000 * 16) (806000 * 4)>;
-+		};
-+
-+		opp-2918400000 {
-+			opp-hz = /bits/ 64 <2918400000>;
-+			opp-peak-kBps = <(3187000 * 16) (806000 * 4)>;
-+		};
-+
-+		opp-3072000000 {
-+			opp-hz = /bits/ 64 <3072000000>;
-+			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
-+		};
-+
-+		opp-3321600000 {
-+			opp-hz = /bits/ 64 <3321600000>;
-+			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
-+		};
-+
-+		opp-3532800000 {
-+			opp-hz = /bits/ 64 <3532800000>;
-+			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
-+		};
-+	};
-+
-+	cpu6_opp_table: opp-table-cpu6 {
-+		compatible = "operating-points-v2";
-+		opp-shared;
-+
-+		opp-1017600000 {
-+			opp-hz = /bits/ 64 <1017600000>;
-+			opp-peak-kBps = <(1353000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-1209600000 {
-+			opp-hz = /bits/ 64 <1209600000>;
-+			opp-peak-kBps = <(1353000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-1401600000 {
-+			opp-hz = /bits/ 64 <1401600000>;
-+			opp-peak-kBps = <(1353000 * 16) (350000 * 4)>;
-+		};
-+
-+		opp-1689600000 {
-+			opp-hz = /bits/ 64 <1689600000>;
-+			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
-+		};
-+
-+		opp-1958400000 {
-+			opp-hz = /bits/ 64 <1958400000>;
-+			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
-+		};
-+
-+		opp-2246400000 {
-+			opp-hz = /bits/ 64 <2246400000>;
-+			opp-peak-kBps = <(3187000 * 16) (806000 * 4)>;
-+		};
-+
-+		opp-2438400000 {
-+			opp-hz = /bits/ 64 <2438400000>;
-+			opp-peak-kBps = <(3187000 * 16) (806000 * 4)>;
-+		};
-+
-+		opp-2649600000 {
-+			opp-hz = /bits/ 64 <2649600000>;
-+			opp-peak-kBps = <(3187000 * 16) (806000 * 4)>;
-+		};
-+
-+		opp-2841600000 {
-+			opp-hz = /bits/ 64 <2841600000>;
-+			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
-+		};
-+
-+		opp-3072000000 {
-+			opp-hz = /bits/ 64 <3072000000>;
-+			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
-+		};
-+
-+		opp-3283200000 {
-+			opp-hz = /bits/ 64 <3283200000>;
-+			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
-+		};
-+
-+		opp-3513600000 {
-+			opp-hz = /bits/ 64 <3513600000>;
-+			opp-peak-kBps = <(4224000 * 16) (1066000 * 4)>;
-+		};
-+
-+		opp-3801600000 {
-+			opp-hz = /bits/ 64 <3801600000>;
-+			opp-peak-kBps = <(4224000 * 16) (1066000 * 4)>;
-+		};
-+
-+		opp-4089600000 {
-+			opp-hz = /bits/ 64 <4089600000>;
-+			opp-peak-kBps = <(4224000 * 16) (1066000 * 4)>;
-+		};
-+	};
-+
- 	pmu {
- 		compatible = "arm,armv8-pmuv3";
- 		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_LOW>;
-
----
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
-change-id: 20260605-sm8750-ddr-bw-scaling-9c32b8360ab8
-
-Best regards,
--- 
-Aaron Kling <webgeek1234@gmail.com>
-
+Guenter
 
