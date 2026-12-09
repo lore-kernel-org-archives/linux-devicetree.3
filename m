@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796840154;
-	b=YM3fBSWRGABV+00Vkh8ms/KOQaPg8qsTCXK3R978QEyIqL0COCgWhFxzIZqFUxnQOvA/
-	 qIkBA5xNQklILB1ryzS8dJcCuyNnfDGC/OTcfdRMV77CwWTrrzW6Iz9bxCURnTsQf8iED
-	 vrgkPJsfYfHqh9zEM49WxIXjZuo/hO36C8F8UtA1iN6WkT2BewfJeDOWQPM1mUhPs6esd
-	 BJcn0017yjK2kLJkCuNxQ8YAGCIVim7zceU+ipU3tf91q2ZYMnNKt4H5fY688KgzKvG2N
-	 PC7nfmrvohACvgiTJUIeaCW5IxxI34z7QmbnIHmxlrHavdaOjJo/hsjgtcjetPn1uEA==
+	b=C6QgOKeXLi0NKzIcGgLqsfpFNtCsIiyEBFek0rlMrzIulfjpJpRWfHS8DhN0OaeiG3Qr
+	 Hbf/ntusBVJhfIgzm/wUo6y+8HqCYBssQKyWhmzGSI+lN3+cw9/2UomCLrsGb9Cbycv1S
+	 oHfI529DQXMvBJ7NO+9LzVKtW8w7O76Fa6YRgu5GxGtclUliAwt2k4nxpUIN+sOSKSiDa
+	 Wlc7LJn+TAOqVPuv686KoongtZT0B5Etf7pdYA3AXbVCHBdCZ08ITErhmelAwQw698f/I
+	 lDOLoOZmzZ00Ashccu4YjNWUz7ASufwBNR6UHfSiWrecCvXyomWRyz3O9lwUf0tak8Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796840154;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=5SHAcJPulCqbQ5LNWQ7TSyGksjDzN9QUi1JuPvbqbf8=;
-	b=H//51Yq3nXu/PN1QpuWnSL7vN7v+LcSNqlKLqzbA1rbXBG/psbFD74IuuUA3ZBtrHegJ
-	 +X/YRjkuYiaq6703pRwJFG4a3DRUSenOATuTiM5f03AplJpkTW3D1lhitrZeySHUuzH6q
-	 ybwARa0tBOusfjWGpj+FOSHxbrQvQZqvfKZ27DTZRT7NY9DJE+yrbQJnAUAvUF/XWxctc
-	 XJ1gr3gTs6a1xtNSAYHk8LqwD4YJZwz4+UjqVsPPF0ZruqZa+GoaNJ1++Uh/yCWT9OINZ
-	 DahJN/8bRQJ2iBG9B3CSLLYlK4BzFz3gCv/W8TDoTKRPlbI1I7jjLXWBZGjt79tllwg==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BsVs47/HoOwqcTDbeuu9IFYwCoeNpIZ4f6cx4glf6Co=;
+	b=Y8Sc4wfgcgnJuznh2kILYK8XOsFxRHmdohTJr3qmIiso8Z6Yxz4EsW7u+ARcjSFXaMJC
+	 N1kY/pge6i8S8ACSHa389KfrJYAuOsciVeMGqaZbk6+ZXlsUK1mlxBm92DL4mM0IRHaSW
+	 CEXlwlY5SvajBZ3qlrZyGfCc+QNnu/WCUbwPfnxb7s33dBh+KolzKCG3bqZ14O/ah9fpz
+	 R+dpkr3yIYK+H+3PsqGbiJCe0RJ94u4+EKUkl0fUzrRTza6h3NmE/QKDF27ckkJfLgXvI
+	 oOPNMOiPKrPTuWTi0k+v4N8CFr/PrsPFiSspCILTvOQm+3QkW+nif8Y7kvMBqtMSOcg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCgIuKxX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/VnHbDY";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41C00606A31A;
-	Wed,  9 Dec 2026 18:15:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FE2606A323;
+	Wed,  9 Dec 2026 18:15:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DCgIuKxX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/VnHbDY
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796840153;
-	b=w/0rf9wDIzdgUKqTsP9UgEopwAScKdgQcOHt2EC38pH0MzDy9qbV+o8iWUSV1l2IGmh4
-	 5MWfjceXaphEvEsrvGUw1dNEIlNXJhkJGpRGxdcBI3VVSQCJngmnWSWhh7GatsLPWjIMs
-	 B12hSUumyKr5RMoUBLVSuKcMC660V/n4D+wA8RnUFua7bKhutl/c9DGDqwDrBjzvVK7eS
-	 o2Q++rBeW0rhsA7thn3Ap1EBd8Op1Lj7Txa6VJT6GiTRVzhGjhtz7anlVxjRswEW46a+H
-	 JZXRRMNf+vCoUCh78SC7hu59dWZTZlv6cvujAzn9NR7fwaaP4uvwe/CzB72bTb+4rUQ==
+	t=1796840154;
+	b=XxLa+2VqAwqK8CTqeMOEZ8s9DirjWk0CDA98W7QUg9YB8dy7ucm11hGxjw6/ecyaXUQ9
+	 ehpzLp6PLjxkq+2pcAlJqOpZ8vhynIchczvzsoQIbukDBqhigsrM4HDTAagXldABMCnMK
+	 jQ7ZVbEbhnygHxSdOoXTevkFNZ0wGfPHMl0aSsT3uj5wZp/+qTTaUC2lQPZe+sFmPCRdT
+	 gLo5//ofjn0rQwJysI3l0LbCRan45Z24MmlUJDXfyQJ7vzVib70gehTk1+3pB2QCGKDrQ
+	 eyNw4vVcsPFukW8Wk4PHlR95efy7qVE5vhXNV5HLUHTbvws9EEDwol8HwGymZX4l1uQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796840153;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=5SHAcJPulCqbQ5LNWQ7TSyGksjDzN9QUi1JuPvbqbf8=;
-	b=HVZt9RKC176tISjNvOB7Sli3uH5PxfdaFHe9qxeB5vPfLJuB8X8+TiwMLD+kXhfIcKXM
-	 fDnsRlf2XE64E8PKcxZzLM10Hdam6AGEfOGM9G4gQ2JFrhnckgO/CU2FoMG1g9XcEFapw
-	 iX6bL6lEZIqc51m0qlMK22t0tfOoPtkER8DSHgTW9TLWwRGncYMg4E3P8hqxY7m8NGeTq
-	 A1GAC6x4VHYpKj+p+KOXZtrpOe9Lc20Nyw1yUep4Tqt4BtDJQXSV6IYbUWTWj/PyNpzIM
-	 nMiYjpMvLdtWTQMkdB+WHQzzOZWw9Ej6C92MMdopizq8m5Mw4Gp1pBcDmhLm0JggQDw==
+	c=relaxed/relaxed; t=1796840154;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BsVs47/HoOwqcTDbeuu9IFYwCoeNpIZ4f6cx4glf6Co=;
+	b=fh/8jDSagFe6jH3YdaPCpLPUbDl1QWm0XhYwIJiIxVWN3QxtVUMkcIXLOi45XlpITOwo
+	 bBfrm6sQaGAl2OdSqngBDsu3u05HrEc8OL1ENT+4lqQCBqwoj1X2TrrmuVf3p3B8TUHH0
+	 akUt1eWd702KrsH98sgvPHq2t0HTuUdQs1E6gCO3Nx/Li1DdHRB+AzjQL2uG9/NHYDmXG
+	 KQ1S3CAiXe4G4M3zSuD0vhHp4gi0XOxl6gNJNEsDu2tj4E2M6B2MzMJg2sC04lkE6UlNU
+	 zvUlIC1SuaQ5YB7cwNkmJPqA3DEHG0j5A9bQiRfwj3nFqzrdcjmhcftNnTfvKx0QkZw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2E8221F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id AB9E21F00A04;
 	Wed,  9 Dec 2026 18:15:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796840153;
-	bh=5SHAcJPulCqbQ5LNWQ7TSyGksjDzN9QUi1JuPvbqbf8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=DCgIuKxXeQmz/3o+qALGBnK5JEdiVdGJJAi2gj8Oz2dkA0/jQr8L2MtMDH48I3w3N
-	 nXNQhWJifL6sZSvK5sQCuUDtuLnrH8+4Bp/zt2cNyfG1xoqAu4D0BLcFYyfektdzzt
-	 /Ls1wiFP9elXrk3a+YaPUuYH8iTmJQi4uZLsFkpHbZXQ7ItGrk+T5iEeD2x9GuBbaV
-	 oKRn4p/piv7wqvNiEcMhBWp1ZM6DNYUEbWxEyEs0LsKJkREZ/uUI08oADzNkwYybJ6
-	 M3xIoA0jym7U7/ODYI6hhG2lZMVSRgU7O+FAVMkNcfzIt6NHDedlqd/mo2tI7HLHpQ
-	 PHcA92NxmTZvA==
+	s=k20260515; t=1796840154;
+	bh=BsVs47/HoOwqcTDbeuu9IFYwCoeNpIZ4f6cx4glf6Co=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=a/VnHbDY4R7frajMfGyCf966Eyuz8R4JbUomqQn6Gz0dI3moY1syAyYBoC/PMfuyE
+	 wDk4zyWPyFkI4FSiKCFoGxUuvhrAHCR/L5TZeGaDKAkCIWPglFfe5OCCLFYYHAx6Sk
+	 23saVu1m4snMhIh2nmfJqyHdZ63hnZQ9QxKsIv4j9OAJyt6bkmC4B533SFQb0CiONV
+	 xw1jU1yb/dS8dENqwyllhrf1Cvbfth7Pm9bUcPp2ewi9/+Rq7xuQDsq+Ic03w5rNTH
+	 nSuW4qUiWRDGVnZ8Uxfu3S9pHfC0NoPLqcCtitIoU1OlchmPJVyF9tInl/NIQtFPAp
+	 ufc/4x5LJuuEQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 838D051ADA;
-	Wed,  9 Dec 2026 18:15:52 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3AF7451ADE;
+	Wed,  9 Dec 2026 18:15:53 +0000 (UTC)
 From: Zhongyuan Zhang via B4 Relay <devnull+zhongyuan026.gmail.com@kernel.org>
-Subject: [PATCH 0/5] arm64: dts: qcom: sm8550-xiaomi-ishtar: Follow-up
- fixes
-Date: Wed, 09 Dec 2026 19:15:45 +0100
-Message-Id: <20261209-upstream-ishtar-dts-fixes-v1-0-361388b8e19c@gmail.com>
+Date: Wed, 09 Dec 2026 19:15:47 +0100
+Subject: [PATCH 2/5] arm64: dts: qcom: sm8550-xiaomi-ishtar: Enable the
+ PM8550VS PMICs
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw7CMAxEr1J5jaFNQyq4CmKRj0uC1A92ipCq3
- p0Ulm9m3qwgxIkErtUKTO8kaRoLNIcKfLTjgzCFwqBqZRpVX3CZJTPZAZPEbBlDFuzThwSDIV2
- 3unVd56H4M9OvKPrt/mdZ3JN83g/3hbNC6NiOPu7Ry0/DyfJgNPYTY3c8w7Z9AdYGWJOiAAAA
-X-Change-ID: 20261209-upstream-ishtar-dts-fixes-d6e40343b77c
+Message-Id: <20261209-upstream-ishtar-dts-fixes-v1-2-361388b8e19c@gmail.com>
+References: <20261209-upstream-ishtar-dts-fixes-v1-0-361388b8e19c@gmail.com>
+In-Reply-To: <20261209-upstream-ishtar-dts-fixes-v1-0-361388b8e19c@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -98,51 +95,65 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
  Zhongyuan Zhang <zhongyuan026@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796840151; l=1619;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796840151; l=1316;
  i=zhongyuan026@gmail.com; s=20261204; h=from:subject:message-id;
- bh=tJU4KJfjXne/42UjQYRlDK48WR3z6McqmRtMmsaT2iQ=;
- b=uf7tbug8qj5Y+UT72NqDW6bbtIQIxGMqI9laQkQWKvG/t9H0IU+TAwiss/LZgp8g0nsRSYY43
- HN/Q7Ub1YwsA29YFyUOnrJhXuxJw+Rr42fE/Y48sU8Nk4K0T4s5iPsZ
+ bh=2FFty74EO2v6u7f/aG+9BIk+3ia//ZiWg+hOsq/E/vg=;
+ b=RMtoA+V0zTn/e8U4ytq+MsKTb4yqnN+LHFvhLzpox3MKGfbXC4AGsYEHYADm3anik+S0k6sdL
+ LJ5wCDVD1vWByohIC05mk6/ICwTzA6Q40Ulq8jpImyY/CinQP8JdlZs
 X-Developer-Key: i=zhongyuan026@gmail.com; a=ed25519;
  pk=LXUzJruFhHk72kGUipnMzWjZmowP81WocjfgTfEt5CU=
 X-Endpoint-Received: by B4 Relay for zhongyuan026@gmail.com/20261204 with
  auth_id=1741
 X-Original-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
 Reply-To: zhongyuan026@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Fixes for the Xiaomi 13 Ultra devicetree applied as d8c28a57051b, from
-an automated review of v1 [1] that I only acted on after it had been
-applied: a reserved-memory overlap, the PM8550VS PMICs left disabled,
-the PM8010 LDO6 input, the sleep clock and a node name.
+From: Zhongyuan Zhang <zhongyuan026@gmail.com>
 
-Tested on the phone: no reserved-memory overlap warning at boot, the
-PM8550VS temperature alarms and thermal zones are registered, no
-regulator errors; dtbs_check W=1 reports nothing for this board.
+The board has the four PM8550VS PMICs (C, D, E and G) whose RPMh
+regulators it already describes, but their SPMI nodes stay disabled as
+in pm8550vs.dtsi, so their temperature alarms and the thermal zones
+that use them are not registered. Enable them, as the QRD does.
 
-Two points of that review do not apply to this board: orientation-gpios
-(pmic_glink_altmode sets the switch orientation on every notification,
-and GPIO 11 is one line of an I2C pair here) and a vcc-supply for the
-FSA4480 (optional in the binding, and the vendor devicetree names no
-supply for it).
+With this the temp-alarm devices on SPMI PMICs 2, 3, 4 and 6 probe and
+the pm8550vs-{c,d,e,g}-thermal zones report their temperature.
 
-[1] https://sashiko.dev/#/patchset/20261204-upstream-ishtar-dts-v1-0-b11242304cd1@gmail.com
-
+Fixes: d8c28a57051b ("arm64: dts: qcom: Add Xiaomi 13 Ultra")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
 ---
-Zhongyuan Zhang (5):
-      arm64: dts: qcom: sm8550-xiaomi-ishtar: Drop the overlapping AOP image region
-      arm64: dts: qcom: sm8550-xiaomi-ishtar: Enable the PM8550VS PMICs
-      arm64: dts: qcom: sm8550-xiaomi-ishtar: Supply PM8010 LDO6 from BOB1
-      arm64: dts: qcom: sm8550-xiaomi-ishtar: Correct the sleep clock frequency
-      arm64: dts: qcom: sm8550-xiaomi-ishtar: Rename the VPH_PWR regulator node
+ arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
- arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts | 49 +++++++++++++----------
- 1 file changed, 28 insertions(+), 21 deletions(-)
----
-base-commit: 6c353dcfe604092f223c2b4f133925a1c4a9d07b
-change-id: 20261209-upstream-ishtar-dts-fixes-d6e40343b77c
+diff --git a/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts b/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
+index 52aca77b494a..700fec8ae629 100644
+--- a/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
++++ b/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
+@@ -679,6 +679,22 @@ &pm8550b_eusb2_repeater {
+ 	vdd3-supply = <&vreg_l5b_3p1>;
+ };
+ 
++&pm8550vs_c {
++	status = "okay";
++};
++
++&pm8550vs_d {
++	status = "okay";
++};
++
++&pm8550vs_e {
++	status = "okay";
++};
++
++&pm8550vs_g {
++	status = "okay";
++};
++
+ &pmk8550_gpios {
+ 	pmk8550_sleep_clk: sleep-clk-state {
+ 		pins = "gpio3";
 
-Best regards,
---  
-Zhongyuan Zhang <zhongyuan026@gmail.com>
+-- 
+2.56.1
 
 
