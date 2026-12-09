@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796852159;
-	b=mNHwdpdSxPdKAF4eTlDc3u1wRALOi7MpabqVuBgKzqcLSv4SliECvtfqPJr6R0vsc2+d
-	 e/X8Tef2hl4Sgo2bnGFb41IYx+oBXX3YYA2UoeHbrcmz6hO31iyEKMligG9olExFaKmyG
-	 /Z/nkGdAM00Ef2MYqy4Fn+lwIAYpccFD/7WNmtyge6hin0KjZGGVrtC4Vdmyt/k5ST0Wv
-	 cPKJu/VESHdK6HCqAS5HHRol3sn3zXm6gtmHC5UT2yZ9DzOAm3vHbTK/f7AOKxacMwuBl
-	 ORXhNC0gcuNo+T3uxIHSFJc8DUO+YonXZSUIlY3NvLJBv8QUKN23DvS4Rpv4OSImKqw==
+	t=1796852167;
+	b=UPRPL6YebEPZPqFuSzYnWFzmfO75R2AxzcwY4WbMaTkYjU5EEJUWr3KUVYWHMCEj6Yvr
+	 M/V7k3PmyW7EFysVQ85tbslW40IoohjSoZ1O7SkDKkrcwaPL4/A/yFwcweVHuPjW7c0ZF
+	 WAc/dfs2gl01DFsOlvASuq9uNpoPXBCdOjDunGqa8yH+afkmYz3+pew6kkYCUny9tReN+
+	 1BoOzwN2IDQrkgg1piPKDjw2Dgv5NJP5AQLh91Cul+wguzZFXubkP6l/kKxGAPGMlCu1h
+	 kkkKHRGD6xSjUhI7BX6/tburfpTiN8UUIK9HpOLPP3iWcielUTtUug1MwrQ5RFLOtjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796852159;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852167;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cDjPb91iCjm9BiVFeKH46lGjgKCwc/jzQZblhl+9u64=;
-	b=kPwNYB8WSjo/EgKsuEsmJe+IazLYeQkszN2eDIr7+yhvCIy2fHLzqi9Tzqf7Mdw8X3PU
-	 VGU3lV34KnuXyIjQz2uGULxVYEup4/Xrunzih5hyDf2tWZIt8srS3p41o1qS/Qjrnhf42
-	 nus57hgOBxOFRLii+deRfSIrObUnzrIEavLtvfBTJYSagYIJy+bxJgai15PPpR2tIsCTp
-	 kybn638PFuNVcexOrAjI8Jujyma8fsNo5SOENEU748XUpYmmtljjM7++UCMrzOpJ5r5Qy
-	 BAXarL+RfOqtKRW7I736G07pnAEJtERkxth5bcVe05g8/1/TR0tzrdEZ4PFeDF2Q5LA==
+	bh=/apyRcm/L4TmgVNwqOVzGSI0Bo5KjEbieaO5T7yIsn4=;
+	b=pE9Qf9gzEdVQav/r4TVPiv0qomkqTG3up1zyz7bz3Z0Vt5cLurhJ9V5tsZVJnb6Yz7Em
+	 /ZU5VH61zoQvwqdX1oC19W4NRq9hpjpjNFX3CSKKGTEk01lYA1M04OvU6Jeq2yHM9YwUe
+	 ZpA73dYEl2bNhuPnjgHQp9k0UDrMpNL5aRffaixZTipUAcHexEHwK+HIo1klC+3wzvNfl
+	 s1xxRNknJXpdqy+lGZFG4Sij1rry+HmjLA+qFneQmrK68uuqPBPQNCTGUJcj4e4lw8oxh
+	 UrGiuayQNSqhxyH58zRR0bqLgRKz2bRVYOJpW5t3gXKfmu+/hCO6dRZREfzj2DWjSvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIkM4Qup;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EVcJyMoG;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D967A606A325
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 21:35:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D967A606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DAE606A325
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 21:36:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98DAE606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIkM4Qup
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5545be0390so208237066b.2
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 13:35:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EVcJyMoG
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c54f99933e8so2422866b.0
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 13:36:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796852157; x=1797456957; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796852165; x=1797456965; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cDjPb91iCjm9BiVFeKH46lGjgKCwc/jzQZblhl+9u64=;
-        b=FIkM4QupkZb9us2KsALft8t+AWnrSrWnAqVOy72qVcKGmqhKQi6PBR9YVOTxy9tDVv
-         0SqfeVXRhy1QajJG/0pbrQH/EmuaFk68DF+yLtv3LpqHvcPYH6xEbZ6hqj1Iu0cbA08s
-         ibXUVqOwgX7aTa2KZIj26Qtfy32NeYW5BRRVwg6gy40qFDrhVbsGtPHs3/VLlyoiVdc8
-         oKvr98SW3Fyv9Pj3DUTN1n4bx0cFw9YaBzhb2e5cFYp75lOy9Ql5/ARyuxnSZfcC38Uy
-         dpg8T4ZWBO5st+tQdkDbvMz7g2aYMkhD02abzwIzzgIyKBERRm0Inyn8oLKl4stGgfdx
-         ecnA==
+        bh=/apyRcm/L4TmgVNwqOVzGSI0Bo5KjEbieaO5T7yIsn4=;
+        b=EVcJyMoGTZ5xNnSBfRfaoR1Fw3LVM5wiUghir9YegJTDgbz1YXx98GwEpenpxVowk6
+         kJXjgmDCahDTUQeNGBssRCRiG0cGVgI7OmcXZq7KR8bkfQV8yj1jMD5fVDgQc/R04HUS
+         F3jEn+BwCOrmLwUBp4UMOS3hr2fFtyLwOAeHa8CpUTlZ1rFAMPBrTcY7CzX5aHZjJW1/
+         8pCA6+VDvPl86NgyslPSttWVjlcutdODX5GMR76I14LMo2znIa7kILAuD3hmVWeZKCJr
+         3LC2J4Fx9ULVaGRh62cUMpJqO7NquOQOLYHEWDbmnKIjPxXAhuiGFd09hkm6kNz/nvc1
+         gEWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796852157; x=1797456957;
+        d=1e100.net; s=20260707; t=1796852165; x=1797456965;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cDjPb91iCjm9BiVFeKH46lGjgKCwc/jzQZblhl+9u64=;
-        b=vuI/oXxlfoRb+ZZqECZLNMsZ2cXeEy5YW+ZYdO2JRPduVBl3bR2uEMPQefvJoE9Bba
-         vGJIWcgeVe+82AEhLe9xneWawA/PC6XVo4Ac6qu1k4RYHqaAfhKyTcJG3jgbmJyOZfLa
-         dVo/piVDieBUGUPJcs6ywz3QM+Y0jjN3SQoKTRMlXDHy9VtFo7JoDBjq6AqqizI1Ph19
-         bT4RC+vcPnXy3Y2jxf3IjRFEiK7YgjDaOEb/3PcUhthr76F/DIRwisFKcC+foogxwgo6
-         h3erH+1Vg73RqKr9PGjiVLOIfq6CB6JK2+erDz/Vxs59W5qPPtXkjOp2a6QTpFbpk2xm
-         tHuQ==
-X-Forwarded-Encrypted: i=1; AL+hErGl/kDScDjDxTE3nrjp/rkU8ULJPior3Zt44Jge4QPjrLnityE/NiarO7TLmlAC4XaNag3tAbhtJFKC@vger.kernel.org
-X-Gm-Message-State: AB4q+uFW/4MUTWgXwOW13qWrNalRds1h5lOYfBZUn2brVoaK4tOf5uZj
-	Xkg5yZIOuyu5Qd3RwoqTPBnqJBXDY8+NrFQDndy/0aNpkQrKeONxOuhu
-X-Gm-Gg: AZFdTZcXahdIr48Mwi/K2buZj5haFPUH9IIpeiB0p83+HQzeewPCX3X2qpSNvUxFvsR
-	itFt0dj6d2F3+d+NUEvjOepYrqzsaAwwnibaMv4XYKjRhTIVnAejWBA+B/yQ8+YxuI37CF5i1n6
-	fhrjqVg9b/gfvvkXofiP1x2SRq5w+C7UUpVYo/0MB5fNihlWXmi/tqnretZz1dmKkyqEPHmaWIG
-	qSj2yWnGOXmi+BYacQAxjpEdVM0qh68lfzE/FGIvXzO8McR04hACHyDuDeHWVfEqHnsIDufkaCr
-	H9ZHk5VI6xnOvbsyUH6F6GvzdjXXspJsJpDy1wIzUIDp9f2jHlKuzFNZdf9nzv2ejAcumQ9FgVg
-	9HG+gEXnhIHKcEpH7e3JZ2/eofQCvbyuzzO2XwZGSPkavJnUAJOpOnYuPsxD/zqTjkk3vNNLNjV
-	hvGQ6IZig2wGT3+PW/xWAj1o9vdICZ+l9qURI3hLoVLccZs/dLbg3j93iYiTEFiiCK30LGIQRA8
-	x3MTvYW0gG3FiXfVHYCdNinjzOiEDyy3pG5poJTM69//ViHuMRfgfhbOOZsHwrtIoGvsurzFkX/
-	jNkLIqp6tu6naMN3RvWXfM0psVp3KhHNsTMEPrqXMaHL0Vo=
-X-Received: by 2002:a17:907:7917:b0:c51:3bfa:8d3b with SMTP id a640c23a62f3a-c55966c361amr305786966b.37.1796852157218;
-        Wed, 09 Dec 2026 13:35:57 -0800 (PST)
+        bh=/apyRcm/L4TmgVNwqOVzGSI0Bo5KjEbieaO5T7yIsn4=;
+        b=DCD66C3oXjbfLchE2c6DIeg18XmYjJGdrthNNmS+Mc9tM1clZpUtk1ri0/V80Hwbvt
+         qQG2bbjE7a9DEMfEDIzo/xNfmQcXnJJS8vyhBIADL5V1kZWR/0apraKzEJVoH1M0Q0SZ
+         sSgdpSAKvdPtC0MzpmLLh6jPQ9ZHp8nzDY3fe+zJ2BHAPIJiDBaAFoc4GZ9sSUI4bS3r
+         1nPo7otWT5toxjvjfCrd4uZS6KTfKleAa/O5z0jfFA2Wj5pzL9zH+3+eVm+Sx+y5Cjsc
+         TdlfVCRimRqXpog2VLnVskJctpaUmUW0h0WE7P0UsJvmO6mvdihdmsSRwN5d73L/zQKq
+         ap/w==
+X-Forwarded-Encrypted: i=1; AL+hErFjgSz7jGLUi7Na3BQG/tg/rFyKOxvVJbvWU7vBeIsw53Dhf28itw7xoVUAulFlmJeYB7Ly7yqh9SWG@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4UAHH4qu2EOGMS2fqs+mO8dGH+Q1fpM33EawxbyIYKB7zYd4F
+	HaIQJCmOOFbXpmXPZ0Dhl1sJE1DK3YlIW9UcZ4MzV4LZwxWjxkr+1Fta
+X-Gm-Gg: AZFdTZe8BGfJPa2qmzZ6xwXV7VDXjsjcCNJuvTTjFSeLCD3fPGccvAE9PL7EVX+sH5/
+	wckWknUPuHFFwWn2uiayxB+KPzEtxHuAHaec9FNFa4GoTF2XFoYkzwJ6f7rmJ705sgwxTuKxy/O
+	u1Tp7n0YUZiWRHDfhQBSCltefZNKhRPuCMsiy4MSQFo/NXjx5Fqgiah/3Hv89y0RFh8xqKl75Bd
+	s/U2Hq8IpOfc2BNuC/T+iSWHeV4E/7pwPHZuexmr/rhykwFG4SEbYMYooAUDytbDDxprvKF0CTu
+	S5ZELvhmJr1aRakwDPdK9B/aoycj7MsqYifHQfyCVwYclEKcwFMppqMuOL0Z7CAY+EPl6/naH7m
+	Th55+tKzxaLtoJckZyTOektVId/dCfCCkzHL5CtTcvf0nKgd5gehSh7kd66NLogJpWyvv3brul1
+	46s2cVvavF0BPtKPd1qfTgHBW7nxFNE7d5zFJjvQWfBsXE+kQ2O98AYmtYkTquO9PVtQTXFzWYr
+	u7C6ALTkgak0q2jqFmrAlVGt9J3P+w734YWMZjkPwilNqB0eQvkXiDwM8VaLLEU76NqWblsxAF+
+	QMAD6ykCBt07L2ek0DfkW3b+y30=
+X-Received: by 2002:a17:907:3f96:b0:c55:416a:a906 with SMTP id a640c23a62f3a-c5596137ca9mr330691766b.18.1796852164962;
+        Wed, 09 Dec 2026 13:36:04 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c51eb9sm111699766b.62.2026.12.09.13.35.56
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c73956sm116058066b.65.2026.12.09.13.36.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 13:35:56 -0800 (PST)
+        Wed, 09 Dec 2026 13:36:04 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: netdev@vger.kernel.org,
 	Florian Fainelli <florian.fainelli@broadcom.com>,
@@ -97,9 +97,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [PATCH net-next v2 1/4] dt-bindings: net: dsa: brcm,b53: Add reset-gpios
-Date: Wed,  9 Dec 2026 22:35:37 +0100
-Message-ID: <20261209213540.409737-2-wafgo01@gmail.com>
+Subject: [PATCH net-next v2 2/4] net: dsa: b53: Get reset GPIO from device tree
+Date: Wed,  9 Dec 2026 22:35:38 +0100
+Message-ID: <20261209213540.409737-3-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209213540.409737-1-wafgo01@gmail.com>
 References: <20261209213540.409737-1-wafgo01@gmail.com>
@@ -114,29 +114,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Some boards wire the switch reset to a SoC GPIO, for example the
-BCM53134 on ASUS RT-AX56U. Allow to describe it.
+The reset GPIO is only known on BCM47xx, from NVRAM. Read it from
+"reset-gpios" on all other platforms.
+
+Use logical values for reset, so DT can give the polarity. The
+BCM47xx GPIO is marked active low to keep its behaviour. Use the
+cansleep variant, the GPIO can be on an expander. Errors from the
+GPIO lookup are returned now, so -EPROBE_DEFER works. On BCM47xx a
+missing GPIO now gives NULL instead of -EINVAL, so boards without a
+reset GPIO still probe.
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- Documentation/devicetree/bindings/net/dsa/brcm,b53.yaml | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/net/dsa/b53/b53_common.c | 19 +++++++++----------
+ drivers/net/dsa/b53/b53_priv.h   | 10 +++++++---
+ 2 files changed, 16 insertions(+), 13 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/net/dsa/brcm,b53.yaml b/Documentation/devicetree/bindings/net/dsa/brcm,b53.yaml
-index fbab3a1a8d3e..4526c7e5bdca 100644
---- a/Documentation/devicetree/bindings/net/dsa/brcm,b53.yaml
-+++ b/Documentation/devicetree/bindings/net/dsa/brcm,b53.yaml
-@@ -72,6 +72,10 @@ properties:
-       which contains phy control registers
-     $ref: /schemas/types.yaml#/definitions/phandle
+diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+index ee2d27732c0c..4ba1b0dab1d1 100644
+--- a/drivers/net/dsa/b53/b53_common.c
++++ b/drivers/net/dsa/b53/b53_common.c
+@@ -1020,16 +1020,15 @@ static void b53_switch_reset_gpio(struct b53_device *dev)
+ {
+ 	struct gpio_desc *gpio = dev->reset_gpio;
  
-+  reset-gpios:
-+    description: GPIO to reset the switch
-+    maxItems: 1
+-	if (IS_ERR(gpio))
++	if (!gpio)
+ 		return;
+ 
+-	/* Reset sequence: RESET low(50ms)->high(20ms)
+-	 */
+-	gpiod_set_value(gpio, 0);
+-	mdelay(50);
++	/* Reset sequence: assert (50ms) -> deassert (20ms) */
++	gpiod_set_value_cansleep(gpio, 1);
++	msleep(50);
+ 
+-	gpiod_set_value(gpio, 1);
+-	mdelay(20);
++	gpiod_set_value_cansleep(gpio, 0);
++	msleep(20);
+ 
+ 	dev->current_page = 0xff;
+ }
+@@ -3363,9 +3362,9 @@ static int b53_switch_init(struct b53_device *dev)
+ 		return -ENOMEM;
+ 
+ 	dev->reset_gpio = b53_switch_get_reset_gpio(dev);
+-
+-	if (PTR_ERR(dev->reset_gpio) == -EPROBE_DEFER)
+-		return -EPROBE_DEFER;
++	if (IS_ERR(dev->reset_gpio))
++		return dev_err_probe(dev->dev, PTR_ERR(dev->reset_gpio),
++				     "failed to get reset GPIO\n");
+ 
+ 	return 0;
+ }
+diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
+index df00a5ae46c9..1e5caa6422a2 100644
+--- a/drivers/net/dsa/b53/b53_priv.h
++++ b/drivers/net/dsa/b53/b53_priv.h
+@@ -476,6 +476,7 @@ static inline void b53_arl_search_read(struct b53_device *dev, u8 idx,
+ static inline struct gpio_desc *b53_switch_get_reset_gpio(struct b53_device *dev)
+ {
+ 	enum bcm47xx_board board = bcm47xx_board_get();
++	struct gpio_desc *desc;
+ 	int gpio, ret;
+ 
+ 	switch (board) {
+@@ -488,19 +489,22 @@ static inline struct gpio_desc *b53_switch_get_reset_gpio(struct b53_device *dev
+ 	}
+ 
+ 	if (!gpio_is_valid(gpio))
+-		return ERR_PTR(-EINVAL);
++		return NULL;
+ 
+ 	ret = devm_gpio_request_one(dev->dev, gpio,
+ 				    GPIOF_OUT_INIT_HIGH, "robo_reset");
+ 	if (ret)
+ 		return ERR_PTR(ret);
+ 
+-	return gpio_to_desc(gpio);
++	desc = gpio_to_desc(gpio);
++	gpiod_toggle_active_low(desc);
 +
- required:
-   - compatible
-   - reg
++	return desc;
+ }
+ #else
+ static inline struct gpio_desc *b53_switch_get_reset_gpio(struct b53_device *dev)
+ {
+-	return ERR_PTR(-ENODEV);
++	return devm_gpiod_get_optional(dev->dev, "reset", GPIOD_OUT_LOW);
+ }
+ #endif
+ 
 -- 
 2.56.1
 
