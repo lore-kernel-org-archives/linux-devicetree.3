@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827993;
-	b=PLZ9djVMdc/vc8jU1pAijYQBSqH36lBRWi9CEAD09X4iha936ueSd2MLLzMBgC3oOh3U
-	 YvegMR2f5S3EFTBCYD8TNk9YykMzRveLY6xNfhCI2wygRq7vEBOVniJhGeVWaCx9Ck+9Y
-	 z6hAhF/w/UszYZ5v5ZFhFliO5EaEK+dKmwqLamXNu1V02u6ZSIRjoZIiWfl6CP1S5BUB4
-	 B9WaO35+gcpUKlRofFd9n1FSNFmfxncCXAzTKUi8Le4tLlxIBamyH5SPfCJnwd34YTTV/
-	 JAJww1P+YOfReMcXaNPYd/XL+/vMnnhg8PDL8r8I9m6LABajJH0keLh5FB9S0NuiVzA==
+	t=1796827995;
+	b=hUDNVnmfaBdKm61CZsrf1D6ZydozgWQhcwoCrZEsyUJv7/0glWrp9im1zpovNelKQW8A
+	 CtT8TFQIRz1dgMWsvd1xaFjqUPzfUTIzRDYe9ogXkZi2A5Fj+gpLSqCAIP4sK5JETbuv9
+	 QkvckTJzQS/ErmB8DRR9dMSsS+ftPzT2bTjC1TxJXy6Bhs1HWOPm2/ULtj4AIfUMX7x8x
+	 KUyDvSfwuSpBYkUphuThujTd3iLlDmt/kFPGtPkTBYn0V9/HF9XdSs67HMl7uOrXs735l
+	 JsG3xo/SprzsyBAK3A9U6nkFD+LTIR2lfgymJ35pyZnP+DG8gGJi5WK/e1UbgJkru1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827995;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=yYgjpSFE3rNpdty2wL5qOryQSVVlepSa8qbgAuxNWmQ=;
-	b=PM/DZe97DywHRxw/MOc0mG8kfmPqlVWuHLkdRRLZsuUwBV/t3vWSD2CB0t25/lWoYUCT
-	 rwypw5Zz5RpDeRJJg7o+CAyWBXQryAPZGm4eHc67mKcdTN74XTKyIdcVzfv5x/rQlI7mb
-	 yaLKKlvoHuRjwgq2gnbnIclnu8zQ4s5kd10aoMhLmuvmwESS7e8YR3eq1yj4JtsVQATZK
-	 35+vBLKkIIcGkenfvZ9cL8wjhauEzNCoT/W/QHy1/+DlRag5nmaTu17AS1S2oiiBVco/O
-	 dQ13d6vWvHVYOfIYf+2ztwSQ1bvqBccYSnb5VfUWI0zl4ASjCt8rWWWpltvdqZO/qIg==
+	bh=FsSGTgRLnWE9Vs/8lQC4RZp6Kk1rsKx8ottmNcMrKh8=;
+	b=nAiUQ5iETSD7HmP0wUyrLANT4PXEPchmPTOn3n6BC9szZ4zynTHxk2T2nZjkqeYWKS2V
+	 K23Q+lkKHt/m0+OvJmy7JqMGbZQMf7rjMoh878gPjv6/7ag29BdBY/F9WUzqwxzzXdyst
+	 vUXIUdcuMFtn2zYRahN03y+aozZtrM32i4ryUbbyy5zoC1mSopgmBc8UmRAELj1eK1g+Q
+	 RkPPwNifJyCnc9U0O9JCNhQQGRhdh3ofZFZ25raUW8+IikuNA9SUKIPpOdFeLkBiFWf7I
+	 ABR9X2c1SevRrA94k0prSh/dgiNAjeERfRsqUOFqZHhDdh16eMGIVx5ii0yZYjh+Sdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riscstar.com;
 	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=WTANc0E9;
-	arc=none smtp.remote-ip=209.85.210.52
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=TMs7Q7Qt;
+	arc=none smtp.remote-ip=209.85.210.50
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9950A60A5BC9
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:53:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9950A60A5BC9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216B460A6F4C
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:53:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 216B460A6F4C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=WTANc0E9
-Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-8631e07b756so568531a34.3
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 06:53:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=TMs7Q7Qt
+Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-8633b750a12so536070a34.2
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 06:53:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796827991; x=1797432791; darn=vger.kernel.org;
+        d=riscstar.com; s=google; t=1796827994; x=1797432794; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yYgjpSFE3rNpdty2wL5qOryQSVVlepSa8qbgAuxNWmQ=;
-        b=WTANc0E9WuP3lgVJuZS04up3SzZ5B/+JT0pbs7GsixKhdtkueTN3kZ+K5TBoWVKDas
-         ZvVVe+uWdEuvNIS5hYOR4+eD1tv8G4ktzdr4ZN7xbkOSYLOiCWfDaIcTLavW7vtd5ICf
-         7B7wMzCG/NCHyRPh3UsoCCju2V5+AWKibk9pQp76a14HDMMqevfdLkR88cR5O/EcJkbF
-         +qVo5IS/s2Lb4h2ETgAzdMbzx4oMiOA+Vr2+2OeCP94qQ7BcrC5Fyf4aYnoFT66m2P2H
-         lmnaqqcM7HRqcr9tKb05Z+4mDbM84y5IR4q6bQV9WyXSiZMibMY54528Gl39OKLUVdLr
-         siHg==
+        bh=FsSGTgRLnWE9Vs/8lQC4RZp6Kk1rsKx8ottmNcMrKh8=;
+        b=TMs7Q7Qt5+iEVZgaRLyr+Jzlxifk7AUnLkniSDVM0orVfYVp94DKv5kmMOhIiYWkjU
+         4Py4rY4/zYlYx+CmDOQmiqh+sA7VOrr02aqQYtqf+/ma3sb05xqkZPAqkMd/PJuE2ncg
+         Ve/FCVs/CG/UYBTcEZ0LTFLFbu+tEMKOOY2/Igx6MsERR+Auo0a8cyEyk9QJffl/xPZv
+         B2FUm1qAguAqRI+BF7PjbkSe2MKkZLPBfxg/M3Tbz2wcK5GqB+R0PVDn6Xuo9brdifAc
+         V46E83dl+IXcY4+O2EYInnIGUJ48WfandxdslVmE9mhSYHPbJf3c7qde1wNQ1FDO0Gvt
+         DINg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796827991; x=1797432791;
+        d=1e100.net; s=20260707; t=1796827994; x=1797432794;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yYgjpSFE3rNpdty2wL5qOryQSVVlepSa8qbgAuxNWmQ=;
-        b=qb64YRAHYPZ/wNlNO5G+RJC5uklco8o7d5BA+5kQExYp1k9Jd3NOeSnUVImqvCLb+0
-         ptR3vCFeG+LqgStmPuKKoeHIBECTnnYDw5/o6OSI35xOuucglpoixQb4gsJTrRjO1Hiv
-         65pZJlrgtq4di/mGEpIQ1o/YaHskqxAnESXqtPofDHAu2wMlvKJM/b4VNKhLi1Oibydn
-         RtDLvo32A4Y7xgHorBSDcP8XB8P5ZDqXaSOqdzAa503M0jh0O/ZQWtHqr6v7oOEYTLlc
-         mhHiZ0gEEQqF/CI3GCUDC8bD7Ji8hCJCrYLyF0N77ms9MegNvXI0DvAbJ9vBFqDs55f9
-         Ohog==
-X-Forwarded-Encrypted: i=1; AL+hErFQzFUhkvCVq58Lx2sXm8DfjwzERI5whJTwH2YGcY0IGg/s7/WeHagxtbm0e9TwQUHcatF1z9e22Xh2@vger.kernel.org
-X-Gm-Message-State: APuU4Z+v7NbHOmH5DKu/0OCxOOLrgTWFj9SKL3XJxBlkCovY+T3SButS
-	WOVmeJXLw5hPVMTLFT2akyxzeFteYorzJCfsxIg+sCC6ToywhUg1BYDFvPP1YjACjprGO1t0CNd
-	fXNtS9sM=
-X-Gm-Gg: AZFdTZcgr6/LFuh5AypulrjnJl0ooZ+c2fTWjUqgTBTd6PW7iCXHCNbcNvBLOuPsGp9
-	ZQTEphPOc8BQTW/QjDIhFzRFeUK1/yGGoZsDtgGlc6LKpch/AvGsmW6ibk/CFdy0aJHpjcmCxhF
-	CQlvYJLlcy4qy9f6VfpARc62OXgc4jiSz5CBKFwkLAnhcJmX0EBGDHwf9aXnzdeYF2K6S9PBypi
-	duJb7YMBpYxroEoOh/OgaKS5K3qyafvixSLSlrwzs+ojFCSOdtu6hIw4/7wExFBYMx7xWVP+CwM
-	CLrrzr33oOgIk8Nd7yTj9KjPg9ja8Q2/DV67obumNTqXsz9WZXzMZxGawr0xyoEIoWUXGogIUiR
-	HS64ynz3TyVyfxEQKqYjJ4TV36YtbftrM6rzADW+31uK7fii5zLAHMlicTpC7V4fYC/HOQMCxGY
-	gcT4F1fgpNg8ti8ChOHIBS//iAOoXMJ9C7XU3HTFyq1o/Hfujvm1vjz6r+Vun7lsWYzffyA4F10
-	8uGUsdAqYShLXU0huf1oJ+2ZdZ2A9iskXL/WyU0M4UrKPuIPHJr1Qm0DOrZIFkoRfuBhqqO/Z4q
-	IaG3N1eGfYy95pNZkKeKbhZY/lBGyM8=
-X-Received: by 2002:a05:6830:268c:b0:863:eee3:be63 with SMTP id 46e09a7af769-8643c4d79famr2176055a34.10.1796827991378;
-        Wed, 09 Dec 2026 06:53:11 -0800 (PST)
+        bh=FsSGTgRLnWE9Vs/8lQC4RZp6Kk1rsKx8ottmNcMrKh8=;
+        b=A+nql2FTAD0dE3eNFTlqz3G/oz+8BlASii23+RYcLsy81j+m0NbO0lyeQTUurN5IZ0
+         2rr0p2V0GO92jDIe292b3H4sG6tC43KEIlEbiM4II1qTm9p02YehdhJEdJaqySBqeNFt
+         XUfSa2kGj1fXe4b1mrLX6SJOKJIG9ek+bupicVracx7owI+uR0H7NQetaMwMoWk1I2Y6
+         o+NsJX3AWOJ2xuhWoZd8oR+j0wfNHoC0CMq+0yUE3TKqKWrligNXAjsU2AcN6nlGe7i6
+         kFl3CDstiC+4YvTY9Hy92+nWJ4ao6qDSai9xNTy5invDgOhhxWSmUFY6E1p84OppZqPG
+         d4Yg==
+X-Forwarded-Encrypted: i=1; AL+hErGi3c3TsDDEOBGoRQdpMEWkO7LOSQf248cDVjGh3nYpBhc0W4thmu/X78Uv4hZf/JedYP92BYxBAmQ/@vger.kernel.org
+X-Gm-Message-State: APuU4Z9athWyh6KKmJ3aqTKnYiU9W3vYp7rSN0w1YBoFxZNK7OR3jKpG
+	lk9tAMSmwA8PYaQrUB+5nGYivAvJ4qd2P3NgJGotRfrsAb7cNIV07eutx8rqxe0GGKA=
+X-Gm-Gg: AZFdTZcGoKjEfy0C1jT6F5fa0dVMyRF4io+8R62zEzsbEmUi85NPDRGaZHhI/GEEQeS
+	njeSrTlU820YFBhuA9sphJCCRqIuglnxMJOsv/nP55UIReWQIKgMhWXKAHukcInj04yTNMv3URf
+	qumhhvvNk4zZPlzDbtiVDMYKwNbRcUKFtIidmYI0Ss5TNqeWnCd95K/e2esYgjohFqpq5iX4GUi
+	PjkZLPT/0m9O9BwHC2edaaLQouhO7DveVFp3aXc76AU7nIIsoZAbQjxdZGXrbzPxWEEYnMfecJa
+	gNNJ4LVBediGzBWVSpxsv4I2phJA5AqAezoMIIULnwUMCpvn207kA86wY0rCVERVAilBizZksmq
+	nAmPIqKbyAc8bFpZRUw3PrrGkENcZLt+D4jo0+Cfu33CUrY0ewl0Cav1jz+Hag618ihsop7KCMO
+	3dcZEksfRbLzFuNLXBlIHqE666eHETT/aYo8zjk5loH4fXuTirC+f6rbrSmaqzCdrPtQtIDaFvg
+	NmvrYF645dvhyQQWGkE4kryEPph6ZJnkOmBx7lMC/YaTwkTq0U7yo3r4zGqSv66+v0CEHFUcnNF
+	Ir9N9R21d55YYGxvc9skuJABOo20KI4=
+X-Received: by 2002:a05:6830:7199:b0:862:acfe:9281 with SMTP id 46e09a7af769-8643c4d2ee8mr2214602a34.15.1796827994068;
+        Wed, 09 Dec 2026 06:53:14 -0800 (PST)
 Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d9838d2sm2454330a34.22.2026.12.09.06.53.10
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d9838d2sm2454330a34.22.2026.12.09.06.53.13
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 06:53:11 -0800 (PST)
-Message-ID: <667d5aba-c188-4876-9f7d-95da15358740@riscstar.com>
-Date: Wed, 9 Dec 2026 08:53:09 -0600
+        Wed, 09 Dec 2026 06:53:13 -0800 (PST)
+Message-ID: <85098e37-bc7c-4823-b879-d6373397caa8@riscstar.com>
+Date: Wed, 9 Dec 2026 08:53:13 -0600
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,95 +93,100 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
+Subject: Re: [PATCH v7 4/4] arm64: dts: qcom: qcs6490-rb3gen2: add TC9564
+ clock node
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org
 References: <20261209141839.1235590-1-elder@riscstar.com>
- <20261209141839.1235590-4-elder@riscstar.com>
- <sashiko-outbox-258919@kernel.org>
+ <20261209141839.1235590-5-elder@riscstar.com>
+ <sashiko-outbox-258918@kernel.org>
 Content-Language: en-US
 From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <sashiko-outbox-258919@kernel.org>
+In-Reply-To: <sashiko-outbox-258918@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 12/9/26 8:31 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] clk: tc9564: direct int-to-void* casts break 64-bit
->    CONFIG_WERROR builds
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] arm64: dts: qcom: BAR4 translation fails for TC9564
+>    clock-controller@1004
 
-I should not have missed this warning.  It's an easy fix but I
-will now wait until (at least) tomorrow to send yet another version
-of this series...
+The above is a known and expected problem, fixed by this series:
+   https://lore.kernel.org/lkml/20261105212412.591931-1-elder@riscstar.com/
 
-> --
+> - [High] clk: toshiba: direct int/pointer casts break 64-bit builds in
+>    clk-tc9564
+
+This is simply repeating the issue reported in patch 3.
+
+					-Alex
+
 > 
-> commit 1791ab0097713faa3f93e7199f93dca72890262b
+> commit f2fd9e33ccfab50083de967ab8bd2f4f555a73f7
 > Author: Alex Elder <elder@kernel.org>
 > 
-> clk: toshiba: introduce a TC9564 clock driver
+> arm64: dts: qcom: qcs6490-rb3gen2: add TC9564 clock node
 > 
-> This commit adds a platform clock driver for the Toshiba TC9564 SoC that
-> registers its PLL, fixed-rate, and gate clocks and creates an auxiliary
-> device for the embedded reset controller.
+> This commit adds the TC9564 clock and reset controller node under
+> pci-ep-bus@4 along with its fixed 25 MHz crystal clock node on the
+> QCS6490 RB3 Gen2 board.
 > 
->> diff --git a/drivers/clk/clk-tc9564.c b/drivers/clk/clk-tc9564.c
->> new file mode 100644
->> index 0000000000000..b3e5e0f2f1014
->> --- /dev/null
->> +++ b/drivers/clk/clk-tc9564.c
+>> diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
+>> index 6cdaf5d235461..dc62fc487645d 100644
+>> --- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
+>> +++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
 > 
 > [ ... ]
 > 
->> +static void reset_adev_id_free(void *data)
->> +{
->> +	unsigned int id = (unsigned int)data;
+>> @@ -979,6 +986,14 @@ pci-ep-bus@4 {
+>>   					#size-cells = <1>;
+>>   					/* Map 0x0-0x1fffff to BAR 4 */
+>>   					ranges = <0x0  0x4 0x0 0x0  0x200000>;
 >> +
->> +	ida_free(&reset_ids, id);
->> +}
->> +
->> +/* Create the TC9564 reset auxiliary device; called by probe */
->> +static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *regs)
->> +{
->> +	struct tc9564_aux_data *aux_data;
->> +	struct auxiliary_device *adev;
->> +	int ret;
->> +	int id;
->> +
->> +	aux_data = devm_kzalloc_obj(dev, *aux_data);
->> +	if (!aux_data)
->> +		return -ENOMEM;
->> +	aux_data->regs = regs;
->> +
->> +	id = ida_alloc(&reset_ids, GFP_KERNEL);
->> +	if (id < 0)
->> +		return dev_err_probe(dev, id, "failed to get reset id\n");
->> +
->> +	ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
+>> +					clock-controller@1004 {
+>> +						compatible = "toshiba,tc9564-clock";
 > 
-> [Severity: Medium]
-> Will these direct casts between 32-bit integers and void * break 64-bit
-> builds with CONFIG_WERROR enabled?
+> [Severity: High]
+> Does the driver for this node fail to build on 64-bit architectures such
+> as arm64?
 > 
-> On 64-bit targets, casting int id to void * and void *data back to
-> unsigned int triggers -Wint-to-pointer-cast and -Wpointer-to-int-cast
-> (and the Clang equivalents), failing the build under CONFIG_WERROR=y.
-> Casting through uintptr_t or unsigned long avoids these warnings.
+> In commit "clk: toshiba: introduce a TC9564 clock driver",
+> drivers/clk/clk-tc9564.c casts directly between 32-bit int and 64-bit
+> void *:
+> 
+> drivers/clk/clk-tc9564.c:reset_adev_id_free() {
+> 	unsigned int id = (unsigned int)data;
+> }
+> 
+> drivers/clk/clk-tc9564.c:tc9564_reset_auxdev_create() {
+> 	ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
+> }
+> 
+> On 64-bit builds these trigger -Wpointer-to-int-cast and
+> -Wint-to-pointer-cast warnings, which become build errors under
+> CONFIG_WERROR=y.  Casting through unsigned long or uintptr_t avoids the
+> warnings.
+> 
+>> +						reg = <0x1004 0x10>;
+>> +						clocks = <&tc9564_xo_board>;
+>> +						#clock-cells = <1>;
+>> +						#reset-cells = <1>;
+>> +					};
+> 
+> [Severity: High]
+> Can clock-controller@1004 translate its reg property when dev@0,0 is
+> already a static DT node?
+> 
+> dev@0,0 defines placeholder ranges mapping BAR 4 to 0x84000.  Because
+> pci_set_of_node() binds this static node during enumeration, the Toshiba
+> 0x0220 fixup of_pci_make_dev_node() sees pci_device_to_OF_node(pdev) is
+> already set and returns without calling of_pci_prop_ranges().
+> 
+> When tc9564_function_probe() calls of_platform_default_populate(), 0x1004
+> translates through that stale range to 0x85004, below pcie1's 0x40300000
+> MEM window in kodiak.dtsi.  of_bus_default_map() returns OF_BAD_ADDR, so
+> tc9564_clk_probe() fails in devm_platform_ioremap_resource() with -EINVAL.
+> 
 
-I can't really believe it, but yes, this did warn in my build and
-I managed to miss it.  I will wait for a day before fix this.
-
-The fix will be:
-
-Assigning the ID from data in reset_adev_id_free():
-         unsigned int id = (unsigned int)(uintptr_t)data;
-
-Passing the ID to the cleanup function in tc9564_reset_auxdev_create():
-	void *data;
-
-         data = (void *)(uintptr_t)id;
-         ret = devm_add_action_or_reset(dev, reset_adev_id_free, data);
-
-					-Alex
