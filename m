@@ -1,112 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795756;
-	b=gCsp/w2CPa1a2fw3N2vpk2ykJnTUnhBAwNZmZI6rfC++76zXEGq52CjZF97xSNH6To83
-	 YxlgnYLRLfENXL8dimjHmmm7FeDAhnz116qPEYbCy6HO3r9BiFmosKs0OzXz3Zhi0Tbc4
-	 4+BT4TxJK5nvOk3d6u4mBlH46k9NiCWZlw7VWJDVuMOJIX1YuO0TKKllkIPNQPmo3cN8i
-	 /yg0Q3Od2uPGvZ/eqV7M6HB1PXBRr0nlMlKSjMc6y1YQcy2X9Iqz8wiyNe+OyYKWhOXH7
-	 K7gSDxUx1dUqjodhDKtQkVEbifN5vyXMnzH2cgKcu9EQi0jHulKEYQc0qqJEDRkOn9w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795756;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=0xo/3AOOOXjfZEACydlQ8QRewDFd99qTLJAX8Dg4bAQ=;
-	b=aq7bFufyEkIccpqn7KKCcaFj/81siJk7oxQV4OzqUQDqSFgBzwhKX6s6xokHIhtOiZT8
-	 oipFkNw5J5sjPrNS8kyFTsYnAhWfln+BEHA53KdQVPhXPyebA9oNDzR7d61dFzqdGnftk
-	 regMnM/pvnv1e4OsLz6+sNr8BO1Ft3mRTUkdzcDalwbHEWt3OBJa2OXhUwBcC/UrJ3qWZ
-	 p/zxRfjtvE4Kib02Ijsr2EMl7x3EjaJuXivhxaybFpM/yzEGkyMoBogYHm6Y+D6OzF6du
-	 NaYI+1rmIXo3mWzPlEkRmj72GQ0JT5n9aUaViFWktWLx6ylHZpin6nH+jqr7Mq6IRbA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="UH/j/anM";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bA+A1wyd;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.108
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796795886;
+	b=wmrvf4CxjCrEWMFFU178l0BA0QWVqbcjxsm2PTPGuMwqdGEtr9qs5v8sKxnxRr9bPIpO
+	 EO7WGdPTs2FmGPjMjwyxbwmYtmxXIeX/2i2MeNLX2xtTjMVvC9IXyDRg3fkGIhsE7w+Lq
+	 11kx0b27ifOwYXwiy/8gCfLaracesDgGkWSgwwMpQiZdOA8PJcjJkdSKU/IyG6flyS8Uu
+	 JnbFSGNLwv/laq9kmFki61WDpMlEft7oA/cTJEHat54lijYClIeyhVuPr6cYUAuyHpbBs
+	 zK7OwA0t1BDLLO+GAjkbktI7btaZ4RxVv9MczuXFjWVCOrxHKUV4OJijftdiC0Ot6AQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795886;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=uJiweTts48HeLJf2x0NMPjNbeApvju/UPrBo+HSewFI=;
+	b=UVE4FT96Mui5Mf+qRVZbzxtXm8UeBxuVuBe4GIvyIMecpx7qVj4iqfhsruxli2vN/y6j
+	 q3bqzTBvHT/v4wN6sCuD1uXZndV4Y0pruMSaGvHvBdLGhRuhRlK/hbiG8f4jgJzcDLfmN
+	 cCsyKpOs67Sontqct/vYyTFjni9yo9n8R93TqUQd24O+/zBsQwQX2zdYiQPQSDQaqZkSX
+	 bUtfpDVmafmp7mW3FvH3jr47DolKMKhvSltfc5dOtfmthmLreQrxC3xmbpuG+EgpyR2oC
+	 M6PoRrJA2dWAvkMC3yT7p4pLpI54zLFJJnZwfCC+4WZfuEgZX0hEbgKFaoa0gI6y4tA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=axiado.com;
+	spf=pass smtp.mailfrom=axiado.com;
+	dkim=pass header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=a0JZxF7U;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.108
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11020108.outbound.protection.outlook.com [52.101.61.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D33F8606A32D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 05:55:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D33F8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95A7F606A31D;
+	Wed,  9 Dec 2026 05:58:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95A7F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=axiado.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axiado.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UH/j/anM;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bA+A1wyd
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B948Vjj3771336
-	for <devicetree@vger.kernel.org>; Wed, 9 Dec 2026 05:55:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	0xo/3AOOOXjfZEACydlQ8QRewDFd99qTLJAX8Dg4bAQ=; b=UH/j/anM0Ra0nGRZ
-	ENEXJe2zYC/1TnutD+NbYZe+pCiE8VEfmbTjtbHEfr1DWioUgCM1IcWMwYMQFwRp
-	OyY3qQez2YvNG+OhED2OE+UJSjnfr1UUQa2p2M6AMV5FB9uIQBjW4Mo+mzDyxLOL
-	LhwDlNzzOO2qhR1IMH4EptdBUWgDPaoOiPRTa2DLwDV++Nz0Zv7DMx/hkNWdPLnD
-	866gZX2FZO7ZZXzxtbzXU7a0ww7KBzodLgND2wTYQFOBJMCbmtlB50TRRgWIt+WX
-	w0yFrqPHlM/Xr+qLRBhZrvvIOHwp/KYUQtAUBNFXQ8JvZ9BK/xoMAbdjukWQMpvE
-	eTOnKQ==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeres9vn1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 05:55:55 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0a0afb55dso1171765ad.2
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 21:55:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796795754; x=1797400554; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0xo/3AOOOXjfZEACydlQ8QRewDFd99qTLJAX8Dg4bAQ=;
-        b=bA+A1wydypRmjSc9/5+86QF6as0GCuGrCxIPvYlkK+BSRdqA73X4xK5M25HB/SXH/1
-         LumcHy4LB62VPmgFUD8R2ZvgVNdNSUSo9nOXVqC7v7HOC/9vaIr5JmFD9l9pmYRaOODu
-         b4xI61s+nAN2ycaOkDCm8H0pROtfl2sMZCq/fgSw7O+v16Spx8huOHxLreip4rG4z9Nz
-         PKuX+sJSC+zo/vwywEM9k1poBaqjpP4tN+Qh3m4lXojBVKn7xBttC1iwMeGIOdX9b949
-         YD0MNCwu/l0F5eg6TlAxkaDtvHP2Hp2ILFIkAJgQYMLDcjq6xrYlTOpOP8rmpyh9l5ao
-         ieKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796795754; x=1797400554;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0xo/3AOOOXjfZEACydlQ8QRewDFd99qTLJAX8Dg4bAQ=;
-        b=McZcpitZUT8eCX1Cwmw+Yt2Vqwax9Nx/IEnFWRgNSWtiTBKQZ0v3Qs8JtZuSoctYhO
-         dweaqcE9ivB7Zu1NzkcPMy2LvgpNQF8AjmRjebR6qWB3toeoR9uMmcEjwwIjjSE7l5m3
-         vHbc3AvNAO+hjFMhbmCC/HEWDndTxGiPbccphoRki2OmDNYSt8+jxbQG7400bg7LW6J+
-         xwVECXiNV05sGIo+Ua3btuVIinGesZWCW57mJElHZdcEPCJsbAmI4FDGKaz+8UBJ7Fvp
-         X2mSyD4rC8eg2h1JAjkyBSYVNYFrRhsQZXoSka6qZr7HD04frFaFgt+UdP5CQehU7V6f
-         lfkg==
-X-Forwarded-Encrypted: i=1; AL+hErEJ58k0jNkQxqMYxDgUWCdXov7S/EgZ2D+VMP/a9J4buvO3k/+5kNayKWf0zmAbl6SSlSD7xjHloYwD@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPtzKbIYV4+41kjpy2gJnD6EVzhv8mVYleAqLLipUmQ056YoDQ
-	8dxENvquCIecIJBjY5ffTHRzkJW4/QEhqjC4J7sy75TY5+jygLxnlO/8u5S4l6PoLk+lY95u7A1
-	t/LWNA3f7dVmp01qORquYThHbh+T23fyBaosrFHs9MRC5zZNjqN+wkABvbOr7ijQe
-X-Gm-Gg: AZFdTZdZX2fpj/aDkmPOB1TB/zlUd9ylwWgW7vtyg1XtoUoLoRcKayqaaGF+8GCD58/
-	rOuhraneDk9iCOx3dYgG+3t2vHs8RUXlA8fNmSmXMee1jR1ZmtVOsfqss9v7mHSA67ukcMvMhlN
-	rjTDkMxHrkHcekiEq3SEtZ7oWfdKdorzQl83d0aJEe7IAFFPNCAEFudUnB0qS1+6d0xbJ/nHJzr
-	G6Z/g2170pR+6HHM9JY21p6ZvtXOi4Qkftbp7dJMiHlE8+pdKV0GpTbBjbg3A7X3qx9Fhm17JKK
-	7aW3U3WoGiWdcja2TuyfTSKrjjCX+9PWmQ35dTHwQuxaHWkgMSqR3qB/rCKNzDPewkP0v5rtyVd
-	lEgs+j8P6d8suaXP1Oubbl1g3CFBimZPtFlBQAzJPlhqh4go8qT36X/h/KshV5bl2yBgyW6lv/q
-	o1MZ4IIUOsyTtaDWq+nNzgrCVy+KjZR8RK
-X-Received: by 2002:a17:903:184c:b0:2e9:5714:607b with SMTP id d9443c01a7336-2f438e8a6a0mr6140535ad.0.1796795754424;
-        Tue, 08 Dec 2026 21:55:54 -0800 (PST)
-X-Received: by 2002:a17:903:184c:b0:2e9:5714:607b with SMTP id d9443c01a7336-2f438e8a6a0mr6140215ad.0.1796795753914;
-        Tue, 08 Dec 2026 21:55:53 -0800 (PST)
-Received: from [10.110.97.41] (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c334798sm8357135ad.5.2026.12.08.21.55.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 21:55:53 -0800 (PST)
-Message-ID: <5993fd9b-4570-4d20-bb9b-980ffee9e785@oss.qualcomm.com>
-Date: Tue, 8 Dec 2026 21:55:51 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=a0JZxF7U
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hzEQG8n3HiqjmSW0Q/tk6SBrgAZHTSy4Nkeg/iI5Vq9HSsD7Kxj4e1Bl43/TIsPpLGwlX3zlpnp6M7gLAiZGN8n3yabxoRB1IVKGAzShuER9+qTM78b4LqJ4u2WP9q/FFv3BVeKdKzDkOnF5rJhE6vp/GwESZbgLAATRGbQvunUqPO9sR23yP66XKob+c1VrpFXzbe2SrIOTYRIFI5SaN8h/MFQA1kdwaxi54lOlgkKRqkr3ZCiIp4WggTr6/YSrClVTK4toot80S2lcaFKKXojX7zor9pJNimZGBT2fI+5CBqZHMGs0/aJq1pzlbliSQ5DQBzmJwqDgjElQIJ+a8w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=uJiweTts48HeLJf2x0NMPjNbeApvju/UPrBo+HSewFI=;
+ b=dua65ZazxyWT6EVN3roCXSQflZNpnAAGXYctpfIXBuEhXRzN9+DMoOSrV2IuecSBA7fthduGkuxWCiHqWWUc/yHjOUdBwGaTqutBaxKe6tv2vrp3mfsvhntYVeMkMxsDWSorN+7SU4DEjFwI1Qzv3Dwcr02cNQNsVUUPePn4KU5CNGYHTB9IyBFdVgmWJmsn6eZsVrQjm7xuK22yAblFVEGlPNNU57a6qqb717I5vAajz9pMKPPidqOY12x48MYw2RBUntXWSXMhqx1TE5SIeyZJsVMhlvQ/5WnnA8bmGBtjfCbAXOTgfshA/X15nbVcTBbJ0FR30RezxJzNQB0lIg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 64.62.143.114) smtp.rcpttodomain=amd.com smtp.mailfrom=axiado.com; dmarc=none
+ action=none header.from=axiado.com; dkim=none (message not signed); arc=none
+ (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=uJiweTts48HeLJf2x0NMPjNbeApvju/UPrBo+HSewFI=;
+ b=a0JZxF7Uaedv7blpy1qGeZtjSxc07cFhtSMnfLbG4AevYOcf9EtnHP+Ai8ISPk3ERbjBuVpLjvhTZg9MIly/XnxBgml3pXoVaLEtYzB3feEqQRWcSqHBi+iNQdSfvzgTyGyUs2oWrGvmshlFcJ0PYabKSnkag1RJto6TYnZBr1PyyY/xY2RF7XTbS+zWl0gLajsoz/PXSm0rWnMaNH+OJJWDFwAyMFmBVMcjmDxZRCVAvC203vbK8McdQAba+pHAcYZ/lK8s3kaiswlyfDFm+sJAgGqbNcsTbeFEILI8FPMxZC00ZYJmmJjBzIZiiTyLQXKmdyTEFNh2pGUSgh20cQ==
+Received: from MN0P223CA0024.NAMP223.PROD.OUTLOOK.COM (2603:10b6:208:52b::31)
+ by LV0PR18MB988442.namprd18.prod.outlook.com (2603:10b6:408:398::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 05:58:00 +0000
+Received: from BN2PEPF0000A990.namprd04.prod.outlook.com
+ (2603:10b6:208:52b:cafe::4e) by MN0P223CA0024.outlook.office365.com
+ (2603:10b6:208:52b::31) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
+ Dec 2026 05:58:00 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 64.62.143.114) smtp.mailfrom=axiado.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=axiado.com;
+Received-SPF: Fail (protection.outlook.com: domain of axiado.com does not
+ designate 64.62.143.114 as permitted sender) receiver=protection.outlook.com;
+ client-ip=64.62.143.114; helo=smtp.corp.axiado.com;
+Received: from smtp.corp.axiado.com (64.62.143.114) by
+ BN2PEPF0000A990.mail.protection.outlook.com (10.167.248.137) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Wed, 9 Dec 2026 05:58:00 +0000
+Received: from axz-uw1-build-vm02.corp.axiado.com (unknown [10.14.1.22])
+	by smtp.corp.axiado.com (Postfix) with ESMTPS id A98224186B53;
+	Tue,  8 Dec 2026 21:57:59 -0800 (PST)
+From: Swark Yang <syang@axiado.com>
+Subject: [PATCH v4 0/2] i2c: cadence: Add support for Axiado AX3000 and
+ AX3005
+Date: Tue, 08 Dec 2026 21:57:56 -0800
+Message-Id: <20261208-axiado-ax3000-cadence-i2c-support-v4-0-88e9e6f020f3@axiado.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,125 +101,110 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/3] dt-bindings: media: qcom,mahua-iris: Add Mahua
- video codec
-To: Rob Herring <robh@kernel.org>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261130-mahua_iris_enable-v3-0-311fdb15a11e@oss.qualcomm.com>
- <20261130-mahua_iris_enable-v3-1-311fdb15a11e@oss.qualcomm.com>
- <20261208154126.GA373793-robh@kernel.org>
-Content-Language: en-US
-From: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-In-Reply-To: <20261208154126.GA373793-robh@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfX4KxOtTU1WJGO
- i6XLdx/prI1FYbc/opH5jFDawrGnSnZ8wos2YRGSHDQ60UN+R9pMD2JKa7u/UxCFUcE2diPWziO
- bSslHNBmoqQrvJK5T5BN7l5/nbI+ZxA=
-X-Proofpoint-ORIG-GUID: Pa_VtbHtiq01JYO1kSl7tVCp5Ga86kUD
-X-Authority-Analysis: v=2.4 cv=brvZl0ai c=1 sm=1 tr=0 ts=6b18ed6b cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=swvzy3COHgrqm_aUyRwA:9 a=QEXdDO2ut3YA:10
- a=uG9DUKGECoFWVXl0Dc02:22 a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfX/2b2dBgGskYm
- FcJPTBKqYTUZOOFEY7+dKmXT9fCwob/olj0hxMJG3JkPBCz0EeILPH7cE9kF+wWUmxxG4jXoRyi
- siw21faGIL8nN70+wRlENtMUxTL0qbvWQuCk3vwNGjou5zFZqv+rYsx6R2wb/MafJ02cinGSJdN
- UcJP9PD2IDzWU3n0IEOoP3tJEgEBDBIPdNO6Hf8YdrNpDu+/6LJ5Y0jVELkjlLhuf8ZcITcL7Y8
- DV+AYZFw4JyEL1hc0qHujGB2ob1e7+IhVrt+boM5vcXwmNMoeZxRnHX38wsxC+0YcMZ4pBdkWT5
- kl8nMyErkDM2icNMJsnsfJiiktMHsJ+kMiTa41OLixrZKZW1+ZlBOsOJTWbznHZw3GyiAwnkmD2
- L8kvFlJ3YqjYyagK0XQszWBhaUo7VXZ4VQu/KVlyOMODjYUKc8zv0V+D4GXj7vYaynHuokBO6hl
- n1tiiyDQjLSsk2E892Q==
-X-Proofpoint-GUID: Pa_VtbHtiq01JYO1kSl7tVCp5Ga86kUD
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 phishscore=0 priorityscore=1501
- lowpriorityscore=0 bulkscore=0 impostorscore=0 adultscore=0 spamscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090020
+X-B4-Tracking: v=1; b=H4sIAOTtGGsC/43OOw7CMAwG4KugzAQ5jxLBxD0QQ+o4kIGmSkoEQ
+ r07aRkAsXSyfsv+7CfLlAJltl89WaIScohdDXq9Ynix3Zl4cDUzCXILQghu78G6WIsCAI7WUYd
+ 1SCLPt76PaeCNIhTCtC0YzarTJ/LhPt84nmq+hDzE9JhPFjF133oDeoFeBAe+M+SkdwitaQ/vn
+ Q3GK5v4Ij/kdtHDRVYSvbMOGqWtt3+k+iIVLCFVJTVJYdBTswP9Q47j+ALJ4bRXeQEAAA==
+X-Change-ID: 20260111-axiado-ax3000-cadence-i2c-support-53ec117bb074
+To: Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ openbmc@lists.ozlabs.org, Swark Yang <syang@axiado.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2909; i=syang@axiado.com;
+ h=from:subject:message-id; bh=gKX7D90C4+VcS3p8e6hCcJL5ygVDShIEcNoQIfRu6no=;
+ b=owGbwMvMwCHWlWK8+EozbyzjabUkhmyJt88VQxyPrzm81uFubqx9dTdT2yI2Jo8Je9TePue/t
+ a7RdtWTjlIWBjEOBlkxRZavOt/yT+Zq3+vcu7IUZg4rE8gQBi5OAZjIsSkM/3SKrna/fv/2gNKj
+ NO/d57pavjzWyEtrFq1WFfOQPMvNLsvwV/DsxPAQhY18jz7FsMcXxzKLz+Ne8uN+/0mOK6FbGeV
+ +cAMA
+X-Developer-Key: i=syang@axiado.com; a=openpgp;
+ fpr=F52CF66FC96D2BDE89BDA9758A6433A3D4830D5D
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN2PEPF0000A990:EE_|LV0PR18MB988442:EE_
+X-MS-Office365-Filtering-Correlation-Id: 42e0aee0-9947-45be-a2d3-08df55b961be
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|7416014|82310400026|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261022105027099003|261026140227099003|261021121427099003|261009223027099003|261009221227099003|6133799003|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	QV0l2E7HCRVqxLo+i8V5p2xmfgQ8X6PpTDjUk8V1/YpcoQTpzPgC+FuFk4meohxFte5VlQTHTuH0TheO4mYvSPPEiUgBtIN85FoV4DJZvcChpFKH+LOYMq8Ue0ihrrGvMq8WQxrGpHj86N3lggZp2qv823pL+HjxeixfD5Kc4CvTPxbNZ1GJDJwBFrVuU287WE3aqTS+20/1aQyI6aZkWUnQKO515plRBIeWD72ypNIxGh0Lhb1QLzBC9m+RBvU4zDoSyN7tExeIo99UFxcwkiR5pACScP0bcXQ51+Q4HEmqDjdnsSiDis3BB9r4gC3+XfwSVdsjJYyMNoBw/Zo2fN003xZGWqfxJU3V2phNjUtqeMJhNmBgWdUFic9l+13yfsC9Qb7jkSsOq6eH3F2DDpYzZh/R8gV6Dk0UvkDYydmvvPB8PxsIOH60Mdmyl0eHh1PofsxOlbCEbrwhdVdBTm1/5qUSxiZrdALj8zGtiwra2TzuOQdfecXQ3Lf/fFAft6kZOZzSa+8uunz0a2riWUK1u8K3PsHNScwB0d3V8DRVBxJmuhNxKGMMvjEZ0GJBilKA9lOYFN2Ee+EJAPcxPuUpPrzCNFpMc37x6oY45oxFoMmF9uk43+h7itpFZVcY8TP1XbS+dEwUpjjdudozWO7F9S6vfW2f+lm8hZamJwk=
+X-Forefront-Antispam-Report:
+	CIP:64.62.143.114;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtp.corp.axiado.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(7416014)(82310400026)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261026140227099003)(261021121427099003)(261009223027099003)(261009221227099003)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	e5REPz54ab1WxNimjOS3pcUQY55UgC/Wj4R1Qck8TH986pukEOIPtkEtOFahxzrUxYwHJoQiNQl/pEoOnWJmYddyn3VaFZCFFBc1Dg79VzYzrCeiA721WsQb6wJJuUVMzabEFieYBK2PMHJk+uWUpU2XAIeG6nRADDYRZGd6TCmh0FUWUzw/LRL7ajt0byh9Rp8XuLYw86r1CXjX+LXekvbTAwBUt81Z8H00PLHy8gqBqSlNCYUG1BsZLpn7WKxS1R2ESi97+r6iIErTYxUn2WuowWuxI8VCHwVlZzmz5vv9RsNV4jcgI8Cjzgs0CG/CwTa2W93geoeuZ3P9zUgBp1HZPgqej8Q0ACZ1yn+YB1XNsBi6Yte175tV6FXe0GNkPc3OYTT40vQs/110o7G269IadnePK0kAGGI6rIeu/ZIjbTquUNs+5M3g5WgFNOin
+X-OriginatorOrg: axiado.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:58:00.5353
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 42e0aee0-9947-45be-a2d3-08df55b961be
+X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=ff2db17c-4338-408e-9036-2dee8e3e17d7;Ip=[64.62.143.114];Helo=[smtp.corp.axiado.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN2PEPF0000A990.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR18MB988442
 
-On 12/8/2026 7:41 AM, Rob Herring wrote:
-> On Mon, Nov 30, 2026 at 04:00:16PM -0800, Deepa Guthyappa Madivalara wrote:
->> Add a devicetree binding for the Iris3.9 video encoder and decoder block
->> found on the Qualcomm Mahua SoC. This is a single core derivative,
->> leveraging most of Glymur data with the clks, resets present only
->> for vcodec0 core.
->>
->> Signed-off-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
->> ---
->>   .../devicetree/bindings/media/qcom,mahua-iris.yaml | 200 +++++++++++++++++++++
->>   1 file changed, 200 insertions(+)
->>
->> diff --git a/Documentation/devicetree/bindings/media/qcom,mahua-iris.yaml b/Documentation/devicetree/bindings/media/qcom,mahua-iris.yaml
->> new file mode 100644
->> index 0000000000000000000000000000000000000000..5a96fd4ea08422daf3eb0fa832a75a4994e86ffa
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/media/qcom,mahua-iris.yaml
->> @@ -0,0 +1,200 @@
->> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
->> +%YAML 1.2
->> +---
->> +$id: http://devicetree.org/schemas/media/qcom,mahua-iris.yaml#
->> +$schema: http://devicetree.org/meta-schemas/core.yaml#
->> +
->> +title: Qualcomm Mahua SoC Iris video encoder and decoder
->> +
->> +maintainers:
->> +  - Vikash Garodia <vikash.garodia@oss.qualcomm.com>
->> +
->> +description:
->> +  The Iris video processing unit on Qualcomm Mahua SoC is a video encode and
->> +  decode accelerator.
->> +
->> +properties:
->> +  compatible:
->> +    const: qcom,mahua-iris
->> +
->> +  clocks:
->> +    maxItems: 6
->> +
->> +  clock-names:
->> +    items:
->> +      - const: core_iface
->> +      - const: core
->> +      - const: vcodec0_core
->> +      - const: vcodec0_iface
->> +      - const: core_freerun
->> +      - const: vcodec0_core_freerun
->> +
->> +  dma-coherent: true
->> +
->> +  interconnects:
->> +    maxItems: 2
->> +
->> +  interconnect-names:
->> +    items:
->> +      - const: cpu-cfg
->> +      - const: video-mem
->> +
->> +  non-pixel:
-> Nodes go last in property ordering.
->
->> +    type: object
-> blank line
-Thanks for the review. Updated in v4.
->> +    properties:
->> +      iommus:
->> +        maxItems: 3
+This series enables SMBus Quick Write on the Cadence I2C controllers
+in the Axiado AX3000 and AX3005 SoCs.
+
+Both SoCs use the Cadence I2C IP (r1p14). The i2c-cadence driver masks
+SMBus Quick out of I2C_FUNC_SMBUS_EMUL; these controllers handle Quick
+write, so enable it through driver match data for the Axiado compatible
+strings. This lets tools such as i2cdetect scan the bus with quick
+write commands. The adapter also gets I2C_AQ_NO_ZERO_LEN_READ, so the
+core rejects the zero-length read used to emulate a Quick read.
+
+Patch 1 adds the "axiado,ax3000-i2c" compatible with "cdns,i2c-r1p14"
+as its fallback. The "axiado,ax3005-i2c" binding is already upstream
+(commit edf133cdeeb3).
+Patch 2 enables SMBus Quick Write for both compatibles.
+
+These patches are expected to go via the I2C subsystem tree.
+
+Signed-off-by: Swark Yang <syang@axiado.com>
+---
+Changes in v4:
+- Rebased on i2c/i2c-next; resolved the binding conflict with commit
+  edf133cdeeb3, which added "axiado,ax3005-i2c".
+- Patch 2: also match "axiado,ax3005-i2c" with the same quirk data, and
+  reword the commit message as suggested by Michal (no "this patch").
+- Dropped Michal's Acked-by from patch 2 because v4 also enables SMBus
+  Quick Write on AX3005.
+- Patch 1: kept Conor's Acked-by; the change is the same, only the
+  context changed after the rebase.
+- Link to v3: https://lore.kernel.org/r/20260630-axiado-ax3000-cadence-i2c-support-v3-0-4e217cfe5904@axiado.com
+
+Changes in v3:
+- Addressed Sashiko AI bot report: Populated adapter quirks with I2C_AQ_NO_ZERO_LEN_READ to safely reject 0-length reads and prevent potential bus hangs.
+- Note on AI review: The bot also reported a pre-existing UAF vulnerability triggered by 0-length reads. Since this v3 patch prevents the core from passing 0-length reads to the driver, this specific trigger path is mitigated for AX3000. Atomic transfer issues are left out of scope for this hardware enablement series.
+- Renamed the quirk macro to CDNS_I2C_ENABLE_SMBUS_QUICK for consistency.
+- Link to v2: https://lore.kernel.org/r/20260611-axiado-ax3000-cadence-i2c-support-v2-0-cfdad0534afa@axiado.com
+
+Changes in v2:
+- Collected Conor Dooley's Acked-by for Patch 1.
+- No functional code changes (sent primarily as a RESEND to update status).
+- Link to v1: https://lore.kernel.org/r/20260504-axiado-ax3000-cadence-i2c-support-v1-0-97ed2fdc0b7b@axiado.com
+
+---
+Swark Yang (2):
+      dt-bindings: i2c: cadence: Add Axiado AX3000
+      i2c: cadence: Add support for Axiado AX3000 and AX3005
+
+ .../devicetree/bindings/i2c/cdns,i2c-r1p10.yaml    |  3 +++
+ drivers/i2c/busses/i2c-cadence.c                   | 24 ++++++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+---
+base-commit: 289279370eae1cc84a77c2fd508482b09f17b480
+change-id: 20260111-axiado-ax3000-cadence-i2c-support-53ec117bb074
+
+Best regards,
+-- 
+Swark Yang <syang@axiado.com>
+
