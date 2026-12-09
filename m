@@ -1,58 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.8.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810871;
-	b=mGyU4/9Dqmi6U+1ghPiqgD8uORX4QDfjkMsjiwHmGv6Xu92ICMidMKRWiiB0CS/x+dvL
-	 GgcrkLSQGinEu5AbPtblRINI+We1oew9odSZDZUvsDiThrOvM9yGVPq6DkX3C/lrIj7K0
-	 YCDujdKgq4zGgx89Z7lDqJTBfqgiFWuDhmQVlAwsVW32aVu/5xqyR0Trq3bpmV7Plt2fn
-	 Y4qLQkL6+aN67UpQ3I8uZQtfjJTsZWpuZo2goNk4te6JvqFkP2lVy+weU8hhuuJ/jSn4A
-	 TGfAUL9AqJiL6BFhAtNC5ylmCXqRpZMJlCyI7ZJPqnpqxtUoxO3mfURcpzDIytIXYsg==
+	t=1796811177;
+	b=t8URKbeTF2TzRu+O12AXq57zMe1GHgji5tl2rmkyb8pJMLywJd5ldRYR1gAvK73xXdYs
+	 Xd7sDV0tjaG8CKAPQ+rqzkIaHa8h9UMHhEIeaOzLNGSSS21V3fSxDzbB4Hfza5K1t/5zI
+	 aq48kpfHYR8+YmBGCkKzWTFP1D0aprCtBJMN5ReQKD7NqEnwwhWE8eCXiJQDrYxLfhoho
+	 TzqCtNJPP8cQkJ2/WgQTfA6MYYOKsNeQ5awNFqEToE+v/wETZj92fScZezbd2yAys0OjR
+	 ZMCN8SHpckSgsFxA+KOD9+ik0DTAZWEOnQkkspIrcOUzCxx9gAZ2OssKgSFFBPooVkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810871;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=1uJDGSuqk284jQOGsYnhsWxeM7zApyMCrws8spleYFg=;
-	b=JoUB6tMQH5KOMRFKBeU44OJCtGzvErea8PE4zaX0JJolGcjs/tXUiDuojHRFKCKK8Qm1
-	 owaQE65gRtyyZnRpkJhS+FTU2GnbZN8fYKLOR+64NgSgxjU2gbJj8l61PW4YI1CuVcbu+
-	 6QAn2Am5YoIk2mX0o+Uy9XZhRkRchl9XoLFRzL121goFojUqM2mxCAXJUZKS4IOhdir2p
-	 WeZlJiUIhk02b2rVIme2z+lqKt3xQUTFvENzKlRV934Pi2kOZpZTfN3l7hIsAE1/ooyii
-	 eaouZYijL2LLPNbIMH+1Wr7VPpXEsz3MpQ7dH5P0ibDxGdx/fwgKE4uowSalUsqChiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811177;
+	h=DMARC-Filter:DKIM-Signature:From:To:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=MCpY95wnJiZIy5zKdFTmW3Mie+Eh7pmXuYkaPBT0t4Y=;
+	b=NrBeWmOfysx8k8GE4Kvx95xqA9GxJ5Af24Sj6hUmD06ADoLWnpuaS54T8m9R3K2oP1Eg
+	 h8WE7oEZP1ECVO2zmz3uyRrvt4FZtsFN06Fzfc48V1XsbB7h1NVZfX/3WqSQD1/ZSRrHX
+	 bW5fYPBhT21R8LkPsAN0pwCfo3hsUoolADFCe0JLSYYVkku/hf4ywpTP/7FjyEEhX/1jS
+	 e9Ied86NnU0e/iJN/0ZnOPmWmiEi2IoootEmzFSVbR6BK4Kw9VzSKoJfsTbk/wHgNy+qN
+	 nS0FyUq58s3oexhGs335qdeOfM5oMi2Gk7e19I96SUYr8ZOvgiS6uxqkbZv3MDOgSEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4PBpiYJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=mslogicmx.net;
+	spf=pass smtp.mailfrom=amazonses.com;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=AEruL4Wc;
+	arc=none smtp.remote-ip=54.240.8.62
+Received: from a8-62.smtp-out.amazonses.com (a8-62.smtp-out.amazonses.com [54.240.8.62])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67D8B606A32D;
-	Wed,  9 Dec 2026 10:07:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C672A606A31D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 10:12:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C672A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mslogicmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4PBpiYJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F5441F00A17;
-	Wed,  9 Dec 2026 10:07:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796810871;
-	bh=1uJDGSuqk284jQOGsYnhsWxeM7zApyMCrws8spleYFg=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=D4PBpiYJear0mtDvsUN27Oqy3uatioEvpLHAydX+Bb3YuP3P6OzAXqEu+6izihSdN
-	 q7GZO/JiVeMzX5iMKnbnzEOcx+RKLmTa7g12huDomVZ4k71HMG4UUY6vE9S/sQAykV
-	 2Okl7jvclQdHgqO2kY47tVC4Ajl10a7ptw/cApsmESA0wWktgjq/AJF8zhuZQmfRph
-	 LG/6hc9bDrm+FYESYKML99L7zcxLBhLZSjDMZYWJ2H9N9uSnYbFMaxzlX3J0xqyqEb
-	 CRlOMbv4Uvtt0CoJYCL4z/lqCuJIK9Wo3xfOJ6wQeCf8wHwfA5m3a0z4HVOO2o4z63
-	 XwIinAnO/Hwdg==
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yong Wu <yong.wu@mediatek.com>, Rob Herring <robh@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Roman Vivchar <rva333@protonmail.com>
-Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261202-6797-smi-v1-0-993ac3c36b8e@protonmail.com>
-References: <20261202-6797-smi-v1-0-993ac3c36b8e@protonmail.com>
-Subject: Re: [PATCH 0/3] memory: mtk-smi: mt6797 support
-Message-Id: <179681086556.84286.1548718973832556430.b4-ty@b4>
-Date: Wed, 09 Dec 2026 11:07:45 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=AEruL4Wc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796811175;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=MCpY95wnJiZIy5zKdFTmW3Mie+Eh7pmXuYkaPBT0t4Y=;
+	b=AEruL4WcKpI93mFiikA0Felk9vYDTNV633yYchj76a7iOf0liO83sEqDx/qJ+PNo
+	bEGSdULhLQpkmOoJ9LDoDroscDBTx8xMs7Pwoz1Lm45K/MT8cMBFjg+rsGQHPq1iYb2
+	DuIAmaKXr1rlfJbBKbeVzEnMQHh90h87YrJR8P6A=
+From: Customer Billing <support@mslogicmx.net>
+To: devicetree@vger.kernel.org
+Subject: =?UTF-8?Q?About_your_AWS_account_(?=
+ =?UTF-8?Q?suspension_12_December)=E2=80=8C=E2=80=8D?=
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,33 +53,22 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010001a25a4ab70e-e14f4b5b-6115-4524-9c53-7ae951cd06b3-000000@email.amazonses.com>
+Date: Wed, 9 Dec 2026 10:12:55 +0000
+Feedback-ID: ::1.us-east-1.n+24UPVcaYZJiGnc8Dt+DsYB4MesNF1Vay6PuGlAPgo=:AmazonSES
+X-SES-Outgoing: 2026.12.09-54.240.8.62
 
+Hello,
 
-On Wed, 02 Dec 2026 20:11:45 +0200, Roman Vivchar wrote:
-> memory: mtk-smi: mt6797 support
-> 
-> This series adds mt6797 SMI common and SMI LARB support. SMI common
-> requires both dt-bindings and driver changes, while SMI LARB only needs
-> a dt-bindings update as it falls back to mt8167.
-> 
-> The support was tested on Xiaomi Redmi Note 4 (MTK) with out-of-tree
-> DRM support.
-> 
-> [...]
+We need to let you know that your AWS account will be suspended on 12 Decem=
+ber 2026 because a recent payment did not go through.
 
-Applied, thanks!
+Please sign in to your AWS console to settle the balance:
 
-[1/3] dt-bindings: memory-controllers: mediatek,smi-larb: add mt6797
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/cc9d91d6b9b6eef1de95aa5f00c812cbeff264f2
-[2/3] dt-bindings: memory-controllers: mediatek,smi-common: add mt6797
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/e96d5af0f552dd9296e697e444e62cd6e881775c
-[3/3] memory: mtk-smi: add mt6797 SMI common support
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/72665ab574a7c5904f44e4744b217600bffb13c2
+https://us-east-2-final-notice-0ffd.s3.us-east-2.amazonaws.com/account/fina=
+l.html?ref=3Dbilling&utm_medium=3Daccount-notice
 
-Best regards,
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
-
+Kind regards,
+Customer Billing Team=E2=80=8C=E2=80=8C
