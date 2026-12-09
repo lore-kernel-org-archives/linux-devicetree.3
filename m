@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827508;
-	b=mVzsLKKHQAZ7voDB95ywINOiKbgb845i568r8gI54i5JpcArXmd2YCy6INYP6v2DDxYJ
-	 kUmVKWyihe15LJSqURvmA22XmlfIUU1aitlllabaUnur6C+VglLIHyIYqZrnQRIpRnV/e
-	 zhJHkwMJaDg/6SgvCSnWdOecc9a3AuK14BKo+ymBxhwbjDbwKbPYQNLkUFpFKbPOmb0gk
-	 grVvY4Xq7kPx946kyfSlbiwVx0zlzakEFWQYPyhrxONT2QI7VTzqmlF/ut1v+M8CA9rO+
-	 X3h0ylVr8gYNQN3morcIHrAV7u5ybZyCFqWn0YqqJqxNMAvbh48XbPRCHZdrqzsuYWA==
+	t=1796827551;
+	b=k5y6nvgfQn4vIn61sXtLCKZTBxVMfmu/gdB7a0z4NaGZEUmbPP69uq53BlJtJi/gCvPR
+	 Jn3YtDNaa5juvihAN3iW0crp9pLcgU7aru+BeDiGiyxg0GLtdAPz/20RXQxcAkHhEEHZh
+	 DKDDAPtEJkvriuye+6ktjxYN0NjxoMxDWfKnAZ0EPzvzVciK0JvVQ40zsTgHkF1EIAXLO
+	 tkaigu+/MpZVrOwpxXc9pMp3S+O/mOnyFcxmMDuKwYU3/d8g5acvxcaCeh79tlLPDDznW
+	 k+rXpNOzsRbOsbSmt8zdHZyWXnRX15osDl5a7k5ZpSrFWogZzzPMTPkJJeOikrzo2dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827508;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sB4Kz4zsSiKqVzdzoEFJo80rWwGJnwiv1QyTPO+1e2Y=;
-	b=YvX9DKlw4xTCdwqU/M3aLGBiLQX+RaL6zoZFud+UpDY1HxJ4YPbR/WaqGbrsT2uj4/xB
-	 Kpdym0epW1I3ZHnI8ZEg6PUaDqzVnIPSALeZdEfeubNgXWNEBXloizvsVojhHu5py6fPd
-	 7swYGZCCYZH2vv+/Wc2IPK6leBvJc/lPRLAQRc/frK+HrXe7r276gWlGeE4ztG75gL+yC
-	 U57N4R7u2HQ/nhgBqZhAnw0K5ioDVLVtRS6QLcxS/+1bEymTfJQdwpRqWijKBJN/5fu5+
-	 5DUptin+n5uDU4QGGphxk/XOebxhwvW/yRVnQvSp5nM7moLZzoDPFmgk6DFbsG6b2eQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827551;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zwKciyIl60vlEG/ZvFSB6yE/pVJubGI6SrXdU+PHq6w=;
+	b=hz7lDWUi8GZKy/9rQ+mSVpS0vI19fIZPTyNU6S6bOfwjPpSYXL5qWFz26Htsi/D280Jj
+	 4wSJAzoh1XZxxrxq+6ATfrisjU66EgD4jAEqzhikokV3GDp43RW6P//GsmE4+Xud1I34l
+	 vYycpkGtwbmeN/kJJlsNvdU5XWfMKO8bxmUsF81OR9wcWBl5kXckZk0In7wYJ9CP4ROr/
+	 bz0+3ZBJ9ekL3iNGxXQKjjsza04Ul1Q3pGMRcYfl1PQJzsGpsaJlTdiZ3iKH5npVvBBup
+	 RXR7WnagDUkgy3WWn1G0ZiDBncIP11/OFOnxfVUEFxQVR+sMCip8ZUTDUKmBSWfuvUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJSgpmtl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=L20Bz4IN;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F24606A31D;
-	Wed,  9 Dec 2026 14:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67069606A31D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:45:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67069606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJSgpmtl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D02691F00936;
-	Wed,  9 Dec 2026 14:45:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796827508;
-	bh=sB4Kz4zsSiKqVzdzoEFJo80rWwGJnwiv1QyTPO+1e2Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AJSgpmtlkSL5Da7fxvW2ABMunRuAnbxQMqHSjZX95x21R1U9HqWHLs+l/NtQoeuz/
-	 FZCirBsXjRD+P4/2jju59B8/o9hsCyyzhvFmkE7erOPhUqGobeIzDeI3nFHGfjOSEb
-	 cd3+VkWRLVUsD6lLQJtnGsbWHIkIrcofa1XPeCZ/9e4eE9PNInWXtgJRIOQoG6qwLE
-	 WgVemdD7dZFPR/rLZHM6VUU9UXlCThfneK59nqVXjQcnWyEO2r6YTYNqTZX5FxSg4g
-	 J/WK6apdq5b0Cb5DMmlSK59C4WgTJXKwAEzLib3LMzJaMspuKTRV3uqAvBRSLWMUd3
-	 zG8cSb8vLY4FA==
-Message-ID: <sashiko-outbox-258955@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 4/7] usb: dwc3: qcom: Restore VBUS override after
- system resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Faisal Hassan" <faisal.hassan@oss.qualcomm.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209142152.3389756-5-faisal.hassan@oss.qualcomm.com>
-References: <20261209142152.3389756-1-faisal.hassan@oss.qualcomm.com>
- <20261209142152.3389756-5-faisal.hassan@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=L20Bz4IN
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=zwKciyIl60vlEG/ZvFSB6yE/pVJubGI6SrXdU+PHq6w=; b=L20Bz4INnK2rBBD2vOlLg8Op8M
+	77V/WbffTHsXH+B3PM5dHNuZAQRcZfajm5Jihq1WHBBKVbRRd8Hss7/HoA3M1fq/2tcWoncPrAWcE
+	R4UA3ilDzy1DRwxrq4kHSsVO/78zFbQn3yFBdGNje1jxKxAU64LEBA7zkwOVNIqzytaWR3ESeiCna
+	fSq82Irrhyxb1In+ecg8TVFEhAuFnupyZdKdNBYjHsEvzukxreefLGRJIJZCiEPd74/DsNWqq8OdI
+	R27qD4rYjuxpEyJpIdq1EhZ1sgsQS7E5eECmP/lgLMlQwQCKoLl6t3AsrD+Y8AWuclb6f/qWR9VOb
+	9CDXyFkg==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Weihong Guan <weihong.guan@gmail.com>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Fabio Estevam <festevam@nabladev.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH] ARM: dts: rockchip: rv1103b: Add the virtual and hypervisor timer interrupts
+Date: Wed,  9 Dec 2026 15:45:34 +0100
+Message-ID: <179682753141.2610312.9688638368435577315.b4-ty@b4>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208171510.1282508-1-weihong.guan@gmail.com>
+References: <20261208171510.1282508-1-weihong.guan@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,86 +67,26 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 14:45:07 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usb: dwc3: qcom: controller reset precedes IRQ disarm in
-  dwc3_qcom_resume()
---
 
-commit 102838969ea43fe88f22813e16ceb6f8d73ebacb
-Author: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+On Tue, 08 Dec 2026 17:15:10 +0000, Weihong Guan wrote:
+> The arch timer node lists only the secure and non-secure physical timer
+> interrupts. Without the virtual one, a 32-bit kernel that isn't in hyp
+> mode falls back to the secure physical timer, so its clocksource reads
+> CNTPCT while the vDSO reads CNTVCT. The boot firmware leaves CNTVOFF
+> nonzero: on an RV1106B EVB2, user space's clock ran 110.46 s ahead of
+> the kernel's, and came back 110 s off each time ntpd stepped the
+> kernel's clock.
+> 
+> [...]
 
-usb: dwc3: qcom: Restore VBUS override after system resume
+Applied, thanks!
 
-This commit re-enables the Qscratch VBUS valid override in
-dwc3_qcom_resume() after a system resume that lost power when the
-controller is not in host mode.
+[1/1] ARM: dts: rockchip: rv1103b: Add the virtual and hypervisor timer interrupts
+      commit: 743ba54aef42bc937f304ec421e0dc8dd3368385
 
-> diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
-> index bc2549923ec5e..f718460936abe 100644
-> --- a/drivers/usb/dwc3/dwc3-qcom.c
-> +++ b/drivers/usb/dwc3/dwc3-qcom.c
-> @@ -487,6 +487,14 @@ static int dwc3_qcom_resume(struct dwc3_qcom *qcom, =
-pm_message_t msg)
->  				  PWR_EVNT_LPM_IN_L2_MASK | PWR_EVNT_LPM_OUT_L2_MASK);
->  	}
-> =20
-> +	/*
-> +	 * The reset above returned Qscratch to its power-on defaults, so
-> +	 * restore the VBUS valid override set up for device mode.
-> +	 */
-> +	if (qcom->power_lost_in_suspend && !PMSG_IS_AUTO(msg) &&
-> +	    !dwc3_qcom_is_host(qcom))
-> +		dwc3_qcom_vbus_override_enable(qcom, true);
-> +
->  	qcom->is_suspended =3D false;
-> =20
->  	return 0;
-
-[Severity: Medium]
-Can an error in reset_control_assert() or reset_control_deassert() earlier
-in dwc3_qcom_resume() leave the host wakeup interrupts armed?
-
-In commit "usb: dwc3: qcom: Recover controller state after power loss in
-system suspend", the reset pulse runs before the wakeup interrupts are
-disarmed:
-
-drivers/usb/dwc3/dwc3-qcom.c:dwc3_qcom_resume() {
-    ...
-	if (qcom->power_lost_in_suspend && !PMSG_IS_AUTO(msg)) {
-		ret =3D reset_control_assert(qcom->resets);
-		if (ret) {
-			dev_err(qcom->dev, "failed to assert resets, err=3D%d\n", ret);
-			return ret;
-		}
-		...
-		ret =3D reset_control_deassert(qcom->resets);
-		if (ret) {
-			dev_err(qcom->dev, "failed to deassert resets, err=3D%d\n", ret);
-			return ret;
-		}
-	}
-    ...
-	if (dwc3_qcom_is_host(qcom) && wakeup)
-		dwc3_qcom_disable_interrupts(qcom);
-    ...
-}
-
-On a power_lost_in_suspend platform in host mode with wakeup enabled, an
-early return from either reset call leaves wakeup_irqs_armed and
-pm_suspended true.
-
-While pm_suspended is set, qcom_dwc3_resume_irq() returns IRQ_HANDLED
-without clearing the source, so an asserted level-triggered ss_phy_irq
-will cause an interrupt storm, the failure mode commit "usb: dwc3: qcom:
-Keep wakeup IRQ enable/disable balanced on failed resume" aimed to avoid.
-
-Pulsing the controller reset while wakeup interrupts are still enabled
-also risks spurious wakeup interrupts during the reset pulse.  Disarming
-the wakeup interrupts before the reset block avoids both issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209142152.3389=
-756-1-faisal.hassan@oss.qualcomm.com?part=3D4
+Best regards,
+-- 
+Heiko Stuebner <heiko@sntech.de>
