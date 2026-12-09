@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796859896;
-	b=v7BPQNWWskBtOqPWno/tWk22YaV4Vcx/W9okIpbDl55eAqwEKzOkCD3kZIp5WymHRPOb
-	 oua6uVdv7f/NNdf39jzcmhbZ4ZQkWxXjbDCZO7umPa8REcpEWieLeOBARNEEHSSBycTwZ
-	 N9u/RisnEQ/WxKSB3BzFShx7JSpSzry6+lo5UB7yrXLMzUAyWi+m3HJL+645tAeyHgdgL
-	 m/eHZvI7Yb28OUCfWmX4zW9Uo1+dBEb4zYU9m9B3gS1GBnhfolWFMQ7knu14D+NRv3W0N
-	 f5JwOc767k5tPRFtqYP7zqQYjROtWbBxycm/leqLQYdN94MhZy6UneBKInPKNFGi4Jw==
+	t=1796859924;
+	b=HRxiiGXMwr/itEHOaIkSW1EgkzXBDIKUpNMRDIWTFk7Ov7eMFduMaeqHuEwebAYNjEB+
+	 YDureqQhuoivL929yqlOrGg+W30CKBvO1+jQhbQi4OtiREeQc77pjPXI9iXRtXv91nxmV
+	 ywTcz+7k6R1nYAbWHXMOXld4QW1KhXLTFVYRO5pdc7GDS52N9HPjOLYL9GcfgiAU+gVNo
+	 foBV7S3CRhgqOTqc1me3HWbcf6VdyNksu7c4Ip1k5ZhYTesA8lWjgUxJbVe3K6PZEOjZS
+	 khsunvdJWc+ivpAtn1RZzVH3qogsO5k0r3SJqVYprS8lkF1LZIQWyw5XstxmLncoqgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859896;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=oTkn+aJAZe+4KG13PkiXeH3VM1ujLW5BX99iZYbn7RY=;
-	b=R5y9it6OLm/EjaaQkBAaTY+UiijRd6o/TO03ZzxB+mEReaSC2gCVS5EuC6t4AT2+wTC4
-	 mHesadcr1gBAoMUMJzDoZJsEOa35T4pJBSfNeK7AYaNuUEKY9emwnQ6dQ9S+ZFLcYB1wA
-	 3ORB/igvSKCMiMJD1GlkBIVDrEp2AFOXe9rk9A8dOqPnhUZ+966NR5wB8pGOAoq0GIzhi
-	 HIW7IVLxTmy36MX5jlDNgne3Lx7mI86pNS0kb9gMCPDnocEJRy2EjQ82vS1Q+VUgQhNhd
-	 2cyOHpJdrchDgGkgauRx/6XJKE3LAL/5jodu7UEWKPu19DFIgp/c929Rv+b/cY89heA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859924;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=wqNSWMx59O51xpz1+8WQATjs697l3sB795bimgJF+Tw=;
+	b=tGQoPN6cP//j44WJ5LbBvmRnogg+j9UB1y+3ozM5dGS/gmlkBJmpc65YBMoXMRwKgAuI
+	 jWdXeorrKUk1VfO/y0i8e1/YohQVWhQGwozpqf6qqtphR0Os8UzG4h/cbqOmHZXahAtpU
+	 o7htEXu7wmC5K0t+kQNgsUp0mEgAVdCoW4WSQj6wHJ7mJU6pDbnAPPx3Mw/VXo56XdOAE
+	 CpzHIsc364Ueh2zePL1aNKrUJjuXiFzvCv0vjKOaOiFVSDp6/DCrNrqTUTwtVixZENWRX
+	 WOOsCzTZu5oZPfZxhVMBFjerw743q//pK3oJ+R3+6XQKUTJuhC6zuiLmJqWhCUCNchA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C/UCXk2i";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=lzEOdGe5;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC3AB606A323;
-	Wed,  9 Dec 2026 23:44:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B17606A31A;
+	Wed,  9 Dec 2026 23:45:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1B17606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C/UCXk2i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2836B1F0092B;
-	Wed,  9 Dec 2026 23:44:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796859896;
-	bh=oTkn+aJAZe+4KG13PkiXeH3VM1ujLW5BX99iZYbn7RY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C/UCXk2irz2ZueWGmiGQbKYkeFXPfPrtLZIELyXog/6GqyHOnT/yM2pO0CC2FgsD5
-	 RGEw0ONqLQ+fY5DG+dSe2w1GV+1znaH2c4lQKm4VTp69hP0ZtL20UdaO/P5iS9AU+2
-	 DAEvDqHhzSi/+nkVk/xkQWeshwOsaX+9ayzBwnDHMfzaHF7n4XJR/5pbeXSK41Kpj0
-	 I70uPsWH8J1T4Otwh5YrGRXYpzw/uZyh8tAhkshyCQMex3ztoqU7ubvJkvXGZzFaSF
-	 NBuHhLoh3K3JkEVExQ81fxfFiY0K42BeJgkKXrprgnvgev8wSg29wfElZ+Swg+mklF
-	 C8ACXqqYcg/oQ==
-Message-ID: <sashiko-outbox-259868@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] hwmon: pmbus/mpq8785: Add support for MPS mpq8645
- device
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Debjit Ghosh" <dghosh@juniper.net>, linux-hwmon@vger.kernel.org
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209233013.3461244-2-dghosh@juniper.net>
-References: <20261209233013.3461244-1-dghosh@juniper.net>
- <20261209233013.3461244-2-dghosh@juniper.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=lzEOdGe5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796859921;
+	bh=wqNSWMx59O51xpz1+8WQATjs697l3sB795bimgJF+Tw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=lzEOdGe5XjlD6cWq8bHWu/W4jKivtavOch98bc76v/QKVNlC1CPSL0Bbumea+tC0H
+	 t+vK5BA2KPgJ34JHdwcBBDKME/bMuC76Wx3dgzSMy+0gQ1bSYlSjAoXyScD6zeg2np
+	 9+S7hB0VAXH1iOwVXckAQsEtfI2DZ6ypOaFa2E2kEW8o/XebnPS/3EaSPao7wIndwx
+	 G0+YRsUsn2n2NyOTePp2T332GGHIw4vGBZwejdQsqgIzmVRgp/+cu+Az3r8C1hUMwx
+	 fA/1uQ4pRYtYN/J0K15FRcCo7pXAgfPCA0Kefpa1VB42D3dtwiaXymA37Dp8XNU/Ki
+	 fVGYVtK84rxyA==
+Received: from [127.0.1.1] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 5715F6017F;
+	Thu, 10 Dec 2026 07:45:21 +0800 (AWST)
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+ Ryan Chen <ryan_chen@aspeedtech.com>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>, Carl Lee <carl.lee@amd.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20260909-arm-dts-aspeed-anacapa-add-nct7363-fan-controllers-v1-1-f84ba4254db6@amd.com>
+References: <20260909-arm-dts-aspeed-anacapa-add-nct7363-fan-controllers-v1-1-f84ba4254db6@amd.com>
+Subject: Re: [PATCH] ARM: dts: aspeed: anacapa: add NCT7363 fan controllers
+Message-Id: <179685992130.1878432.6432824795715281873.b4-ty@b4>
+Date: Thu, 10 Dec 2026 10:15:21 +1030
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,50 +67,22 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 23:44:55 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] hwmon: mpq8785 driver patch precedes its dt-bindings patch in
-  series
---
+On Wed, 09 Sep 2026 16:25:02 +0800, Carl Lee wrote:
+> Add two NCT7363 fan-controller nodes on Anacapa I2C mux
+> channels and define their PWM/tach channel mappings.
+> 
+> This matches the fan-control hardware layout and allows the
+> kernel to probe the correct fan-controller devices.
+> 
+> 
+> [...]
 
-commit d5a0feda5efafe1153f1cf6df01c3e024703a858
-Author: Debjit Ghosh <debjit.ghosh@hpe.com>
+Thanks, I've applied this to the BMC tree.
 
-hwmon: pmbus/mpq8785: Add support for MPS mpq8645 device
+-- 
+Andrew Jeffery <andrew@codeconstruct.com.au>
 
-This commit adds support for the MPS MPQ8645P synchronous buck converter to
-the mpq8785 PMBus driver, including its I2C and OF match entries, Kconfig
-help text, and hwmon documentation.
-
-> diff --git a/drivers/hwmon/pmbus/mpq8785.c b/drivers/hwmon/pmbus/mpq8785.c
-> index bbde55028290a..6fdeb1d1be608 100644
-> --- a/drivers/hwmon/pmbus/mpq8785.c
-> +++ b/drivers/hwmon/pmbus/mpq8785.c
-
-[ ... ]
-
-> @@ -122,6 +124,7 @@ static const struct of_device_id __maybe_unused mpq87=
-85_of_match[] =3D {
->  	{ .compatible =3D "mps,mpm3695", .data =3D (void *)mpm3695 },
->  	{ .compatible =3D "mps,mpm3695-25", .data =3D (void *)mpm3695_25 },
->  	{ .compatible =3D "mps,mpm82504", .data =3D (void *)mpm82504 },
-> +	{ .compatible =3D "mps,mpq8645p", .data =3D (void *)mpq8645p },
->  	{ .compatible =3D "mps,mpq8785", .data =3D (void *)mpq8785 },
->  	{}
->  };
-
-[Severity: Low]
-Should commit "dt-bindings: hwmon: Add mps,mpq8645p compatible" come before
-this driver patch in the series?
-
-Documentation/devicetree/bindings/submitting-patches.rst requires the bindi=
-ng
-documentation patch to precede the code implementing the binding.  With this
-patch ordered first, running checkpatch --strict against it warns about the
-undocumented compatible string "mps,mpq8645p".
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209233013.3461=
-244-1-dghosh@juniper.net?part=3D1
