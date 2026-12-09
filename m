@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796844877;
-	b=mMSgatsIQMjG+p83oYZwm8j9tJk13Qqh+Cfi3av8vashsBJCdcgMxLjyJL6K8/SNIfPZ
-	 5b3S8m+qVjvEELJfSWIEZ8vbYOiDjVHZLLVmiuwSFLMEYjv7JPplcegeyP6/UA83ZeR8U
-	 cJ/3/tGd4rZ/o8q0/T3frembMFItUFjmQOS5WXz/D0fczdXKNIH9pDZXyili6YZ9zfT0k
-	 EyXqVv3/oUrgyKuMQxI5SnnansrcJ+OyCgcr4W0klBrYM/v7AkDFoUu+xZlBbitwbsnl0
-	 4Jh9JKdgM4x5IA8ungvN89/DlL71g2BSr4dhFlI888brzBmumGvE0u3erViIhLutVsQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844877;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xitLsLBNDUx9B5Jb6+oZlwbpDoZB1sriOYTuiWoZWgI=;
-	b=ykhoQyyMK6dPBoe44JqJQdo6GnXsgN7uxAPRqzUb0dzUoqdSxx3Oqvxs+rxpPWhiFtse
-	 SqnQeWhI+ott+rSAE/SUyf3WF5cp+zrw6ICsfwBZMRqbtuLWDGEezVLq9wIaoxPc3hYtK
-	 JgpzQU04JI/5Gpm0CXLzdO/n5lj9pg4RKgcBUzASUy9KJcTsg5VhWTlp6uAjbUvd4Ndso
-	 Iu8HdHd2YxeAfcKRQC9gYpwBtI2EqsJZRHNnb4Br2lbDPSGKp7LVxdbds2vuSqcDp7huL
-	 /HcQn2rsYJx5ItKjF7LL2cD7dNDAF+V8wTNJl1H4FYDPQdSeEHpeP+AQd2z+lqqI9ag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaGWMsSs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796844885;
+	b=SLEAIwoP0VAA1Ej9wkEegPiE211E4sV33praA8u8LbpT80VxwuaNuaxbQJRedM/j28zX
+	 8fnUt5UYbflBYloKJvbn/cxG7NevYSJBRUU6xOuYBZlBEW37XZQ4y4bUibOm5wh8P/gfB
+	 ty+KRqpTKORBvgwNE5xZtkVbudnz0SiWwHfeXjHq+gOQ//nbT7SU7KO9zTiK1sOZvVb4I
+	 FF9sjmwHg97DT+jwDuxP9ZKa+zExZGSKmzx4pV2g2MgefTesokS1tdSU9RgA3ft7OPQ5I
+	 2uocsJv8rQzkPY2ntI5Jk9QKfjVzjyMgnr7rTXfOnC3aXy7YCH7VdE9awww3s1t9dKw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844885;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=0VJ2f/JTmtp+wo8rRwQZMx/9TSZXeX1Jdv3rWlU80Gk=;
+	b=4I/YFX72DIumdMznj9bpfqY+wYelJdxItRAh+PAf/2/VynyxADKHN1bVTLBkMT2EJExE
+	 K5uT8NN7ryF82o/ABGniVyMqNoGfazzt2qgwtTN76dEcCGVT1MX2pAu26uGc64dwvIXIN
+	 u4L26ew94uP4i99It586oPgfW7btUXG0F3THLMQBi75bV5A96r0zFMr7nJ2k6Mkft4QPw
+	 /26jpYgn14KktX3HX6oKEqvj2NDtQylmTJNp+X9Nzk0VqP/eVmcjZrs4uoXUWZ4gGfpvl
+	 gva0pJfNV2KpulMrSOrx2lHEUI2HspFh/tFeJK/CsdKXF9yLoo1XziQNVthF6E+3aNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv6dpdx0;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D40606A33C;
-	Wed,  9 Dec 2026 19:34:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E1860A3809;
+	Wed,  9 Dec 2026 19:34:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaGWMsSs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796844877;
-	b=cWoclhtyfz45J7JF1FzBpwS43OfeSOAET4KW1JxiTgWquFFrMgEVkvq6QEOeBRYuPPHM
-	 ukLGFE9oNknmLpQdGPrKA2ch7NaoWLqeY8ZTzBDUga3l4vHsN+6IgXNyE46oIP24ZztSt
-	 Cp9muk3iS1wczdpl5Fzd+5Pd5hJwQSghQmkShQDI/MKYdiSyVWMO+YMYp0KqdaGKD8P47
-	 IbGMBS9bHhPzqKajS1Pi+jN6Hc2kDtarFKQFzORasfw3LQQKfBx8JIrdp8Au81+2bz9xv
-	 TEbl0jSuKZwMzOfbOaBfS+I5PRqn+AYbV9FRnHznJleku7DLJcM05sVWju+SpIYwXvg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796844877;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xitLsLBNDUx9B5Jb6+oZlwbpDoZB1sriOYTuiWoZWgI=;
-	b=MGnYejFZ49euMTWUSkIxOFDJ0RjgCnPj/ZOB3b7U0pqhtpl1vRgqIUmS3asrG8Kn/upW
-	 CRqoQ4H/r4wq0ouaMNUSMwCCE8p8mjjxuPBqAt7cDmCAHMwxoVGERT0AiIOZm6jRETKZn
-	 lz6bY7QsbQU0yB0J4Awwv/svb4OJJ9ZFLd4umYgZXaDXswzLLr9OH0ecGw24BwKEGRjMC
-	 6Xms+A3Bo6gess2b3D2nVZpgsq9EIzGb78PqSESqUb+crfSgr9gFXOcWiGR+ISPd5ud4P
-	 nsUhZ6aCm90/fsBLAbtc+Gl/uw3QmYioaeYlxZ1Vb5zRxhv10f1WmxNkk7r6jlVV5RQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 828EE1F00A11;
-	Wed,  9 Dec 2026 19:34:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv6dpdx0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE2EC1F00A14;
+	Wed,  9 Dec 2026 19:34:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844877;
-	bh=xitLsLBNDUx9B5Jb6+oZlwbpDoZB1sriOYTuiWoZWgI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WaGWMsSsEjy3WZbkt1XuKufWksBxZEHM8crfTDS9Ek6fsCGnU7ES19SluQ655P/oU
-	 Q8hPPRKHNKtIl7+iSgv3y27kb5V5SujblNiLlS24fA/5r+yHx9CqSdMC7Obsf+v9kQ
-	 2ojAbiBFStulPI7Ps60vbvCbbTt9QmWkAsIb12P9dmnobR2iOCIoiXcfcr0B9/LQdp
-	 6JsQ0ZT29O+q7JD4PQRxaIA186+V33fRsFFo+DYyZfO/R59lZk/Unws5ayYFnwG8ur
-	 Vh98OQZRSbYMfg+1qdTWKNc1s0ST+xkL9kwQaj1JjO/vtj/FtmhwW4FbFecuDhzXNG
-	 5dovY/QxbcieA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 142AC51B3F;
-	Wed,  9 Dec 2026 19:34:36 +0000 (UTC)
-From: Nizat Mikayilli via B4 Relay <devnull+nacht.dxdmail.cc@kernel.org>
-Date: Wed, 09 Dec 2026 20:34:33 +0100
-Subject: [PATCH v2 2/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Add GPIO
- vibrator
+	s=k20260515; t=1796844884;
+	bh=0VJ2f/JTmtp+wo8rRwQZMx/9TSZXeX1Jdv3rWlU80Gk=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=dv6dpdx0su6rZif3rFqABsfNErYNkZSHe7++TIeNfG8yKNGfuWJbiF+/Zke4mcCak
+	 o3gvaamofc09xxhX3WR+qd1bsl5r4EqUMeHWbcQh7yGaZLpArloQSkmoZFTvm9C1Yd
+	 rJ9yx/aX878Rj6rUKk0DfFfMtJCj1bkXAMqWeFVffTqkRA2iGtQa1YmvlwcosPW6tM
+	 Rd0uvpTqdAXcJX+h2IMpGFEwMf8RDh3UWaENWCFrynFETPjNllJHpTGrnlbZtjy3IA
+	 M8cqZjJwzvyhGrx4AD5qXlqxS0iPAIbyGa+doiG9JQMYZH36bktvrU1QZDdVLPK/Cu
+	 5O3AqiZ3Oec4w==
+From: Mark Brown <broonie@kernel.org>
+To: Andre Przywara <andre.przywara@arm.com>, Lee Jones <lee@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Hans de Goede <hansg@kernel.org>, 
+ Jerome Brunet <jbrunet@baylibre.com>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ mfd@lists.linux.dev, linux-sunxi@lists.linux.dev, 
+ Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>
+In-Reply-To: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
+References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
+Subject: Re: (subset) [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC
+ support
+Message-Id: <179683598611.65207.14430309972182087223.b4-ty@b4>
+Date: Wed, 09 Dec 2026 17:06:26 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,75 +65,55 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-b4-gts9wifi-followups-v2-2-c40f0d970149@dxdmail.cc>
-References: <20261209-b4-gts9wifi-followups-v2-0-c40f0d970149@dxdmail.cc>
-In-Reply-To: <20261209-b4-gts9wifi-followups-v2-0-c40f0d970149@dxdmail.cc>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Nizat Mikayilli <nacht@dxdmail.cc>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796844874; l=1175;
- i=nacht@dxdmail.cc; s=20261004; h=from:subject:message-id;
- bh=0Cr/y5PuaU/tpLD7l3V3w94qMQkDFWkrGRg7Nck02g4=;
- b=xgFNgQ5aSXbhPyOJQFW360Do/8Qvvw5I47uoR+Za8eTuCSXfPQUubcjlgTbQ9b+4tIzFld2WA
- v4iKrJSDVnZDoGcKnkZBTLz3ehWZRUGQpi7f3qeLcxYU9pYqX7nfkpD
-X-Developer-Key: i=nacht@dxdmail.cc; a=ed25519;
- pk=Kay3P3pOJq5klUD+0/I8QX8JGOh0CeQXEwRVv7CMm4k=
-X-Endpoint-Received: by B4 Relay for nacht@dxdmail.cc/20261004 with
- auth_id=1111
-X-Original-From: Nizat Mikayilli <nacht@dxdmail.cc>
-Reply-To: nacht@dxdmail.cc
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1485; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Gj2aFTJkNPp3JA3QVHHZu5iGRWhi7gM+f2/ogDt8nvw=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIl1/ovuzzrqobj92ec/Mbvi3uPxz5x7YvaOeve9YKzJ
+ ydHr/So6ihlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEwtsZ/hn/OHRQKr+o5f8R
+ pvs38vKYA9fNuOLacrev6XZLV9xqlm0Mf0WnX9+jfoHNcs3H2/M2HD2icHFzwjOJ27mbsjeFdS3
+ qN2QDAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-From: Nizat Mikayilli <nacht@dxdmail.cc>
+On Fri, 27 Nov 2026 11:37:34 +0100, Jerome Brunet wrote:
+> regulator: Add X-Powers AXP318W PMIC support
+> 
+> This patch series adds support for the X-Powers AXP318W PMIC, which is
+> used recently on new boards with Allwinner SoCs (the A733).
+> 
+> The PMIC features 9 DCDC buck converters and 28 LDOs, plus the usual ADC,
+> interrupts, and power key components.
+> A datasheet can be found linked in this Wiki table:
+> https://linux-sunxi.org/AXP_PMICs
+> 
+> [...]
 
-The vibration motor is switched on and off by TLMM GPIO 18. Describe
-it as a gpio-vibrator.
+Applied to
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
----
- arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts b/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts
-index 8e906b7e2af4..3832ea0deb46 100644
---- a/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts
-@@ -161,6 +161,13 @@ platform {
- 		};
- 	};
- 
-+	vibrator {
-+		compatible = "gpio-vibrator";
-+		enable-gpios = <&tlmm 18 GPIO_ACTIVE_HIGH>;
-+		pinctrl-0 = <&vib_en>;
-+		pinctrl-names = "default";
-+	};
-+
- 	wcn6855-pmu {
- 		compatible = "qcom,wcn6855-pmu";
- 
-@@ -800,6 +807,13 @@ tdm0_ws_active: tdm0-ws-active-state {
- 		bias-disable;
- 	};
- 
-+	vib_en: vib-en-state {
-+		pins = "gpio18";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
- 	wlan_en: wlan-en-state {
- 		pins = "gpio80";
- 		function = "gpio";
+Thanks!
 
--- 
-2.56.1
+[5/5] regulator: axp20x: add support for the AXP318W
+      https://git.kernel.org/broonie/regulator/c/d0ba303a2bb4
 
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
