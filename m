@@ -1,110 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818267;
-	b=bVbWBsY4ESH4Z/Hf5rTpbUIeeib1RlSzwPkhZiGp29juuR88D2+lSXPrxNOTorrios6U
-	 DnxvmEDoxrQNHtqIAQhho+9RxT9KejMI4BWkB07W6aTUQkY2SUh4Y6IX2CRT8BSOAv3Za
-	 UJOWtdqDX3URri/jJG1ma8cHpiPLI1VGF+48XHpnI+VpZm5zL8MOTlhIbq76SkWedienM
-	 3OGZ/dM+NJJLZj7LSXID7xZLl34jHHq80Jwf3U97kQfDkE6ugZLy16PkYhrCLUQxTb7ms
-	 IIp+G8IkzdVFkE2L6FQwetHI1HvAF9C89KvC6XTg+1QbBmLCQ/L16yD/WMsjv9dnUCQ==
+	t=1796818835;
+	b=5sDF7p771P1tatmNf9j7kapKyh1Deqjp3W29f+EWiTfVe5vPmZnpby2P1fWY9VpEwOU6
+	 tNfCi6GO3pevrhKax++JlmKJZMQyGLcqrdIAAwIytjv/URaU38Wfu8IjwN8uBJrPpqFZN
+	 w+zWcAYTqUTyBk5gPVpvSVw1HfwWjbMLiCskGaiFOXEiJwlf3/gkiRp4BfEfpV7NrkpxO
+	 5ixbsQw9takaOcgwgKYZSFW/OFuOeMisfManByc2APBsMwJ0JSDRgDOcKVttYzSovNWGp
+	 VfVZl+pcjub1bL9e1e1YMQJ5IXFfh84LUsBbKL5BKbhyILu8ts+I/+s9mGRZ9915yTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818267;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FDYLF/RuqKQKQUm+5wonAyn2DqqnLs7xAhkGnW02He4=;
-	b=0cKp/sLfFH8LROz2KcLizmTRJQhcmdBCrHpsPpnwhWAUHlCnrYRrcjYdB6cTq3kHdk0M
-	 DiFRE3YyS2pFfN7DcGgJk4cke+J48S/QESz571PnKAbma3+dq5BA/xhdbUOTjCJNuCbyd
-	 l2zllLTP3KMPUd6PPkIwCYTsBiAQTEHeYy3u80v8D+FxRJDFhmZcuKcBkmwWhioEIy2C6
-	 MBOe/QxGzaCubLVlo/+3G7o1O9Ve+q7lqaK1pGh2eh/nScvsyJTmhmtXQw/tX5IHTW6oy
-	 9OuEMl++QKAa3f5kQiYjb26pn7z4Q6KCc+T25McuLIsef+mCvOhgufvk2dMjC1DdN3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818835;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nhRwXI9uX4d/9/tTSwchaT2OKxfZln9IE90bxl7jAC8=;
+	b=s9Nzf0HHsoFdYVNwEAC9/978FjgX/ECe8P4S5uvZ1Ya41P23AzHovyUpZz8Yld7zd5Yp
+	 7Unb2AT69avkFnD2VtKF38OyfBRFul/6FgrWhfpfcY9wCzELgyrH2F5o+3Wu15ohqrJae
+	 qvNOS8H/Dzg3dPLWCfOLrRh8XiCThJftFPnkRgyShpHC8c17Ji5j1emNi6TlWceI3v3a+
+	 kLIIaSrOFFlSraYNpGSlq3DBBhPbFZUnOhM4oPs0T1sNCYWj1FwgberCRoSdLmwK5ZmPn
+	 uVgQU+vnpKVg2M2D3353sB8GIWeX7PdQcZfAl22MwRv6k1XJTo+tsvokH7sDXoq2Zzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=g8Ii2tKl;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=cG5dVmaf;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F1F4606A330
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 12:11:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F1F4606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2900606A32F;
+	Wed,  9 Dec 2026 12:20:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2900606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=g8Ii2tKl
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-490d59c3edaso525702f8f.1
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 04:11:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796818266; x=1797423066; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FDYLF/RuqKQKQUm+5wonAyn2DqqnLs7xAhkGnW02He4=;
-        b=g8Ii2tKlHrwl1vltfBbfwDM8aRWuI1a3k+XVMGOmXtRy1UdvRURAd8LlJw5q+MDdp3
-         16kzrokPwwq+FhVrE01085Nr4+rfCxLS8lz5280fdY5IZXLUjbqlTmeCi0iOTABHZrQk
-         Vc9vEHBX1Fe73HI2tQDXNoYqIaoKGmsfBrqxK6zfrHmZ/F7Hk7jMFQUbdH0uolMNusQ9
-         hftLC1MQre5XzXMkfMIX0F2IOfJT9R09Yu2I7B2+ZHE7pgx2SpVbaRpWFqteKM+oxAiV
-         1BudsceOHEf1QyQXoeZnOvm074Kgc+Ue/WCULfVke7do/ZRQIs/hG/xdle+5o2fdFTlY
-         wZog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796818266; x=1797423066;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FDYLF/RuqKQKQUm+5wonAyn2DqqnLs7xAhkGnW02He4=;
-        b=OZ8DBywdTVT72Y3587eZX1hDAZmzHevNcn31Aufmyy9PTpxpv0Wr6TXME09HyNU+q0
-         aqDFIMJR35B6Bg1bjzuNlSuY/Dz/33Bw+PckNpVpckhpPSocDv3IZFGMMERaNKIcjAgM
-         fZJTu9aqGo+SH531ZJADOrAZo2Q9ctS83ncNHxpZBTbAyr/ALY/XBdQmCQR9a4349wQP
-         c5n/nHmraoXYFa8w7F0j1chKKNj4bIoNtRy1TUnOW5KX/+529uCRmT4YBLygoMfjkqoB
-         djcC5rBDf1Tmma4OhP5Wr04ARWfsLphWsjEvm1V/PPbiEr8x4P9NMOdOTZPF2LviPHEo
-         aBKw==
-X-Forwarded-Encrypted: i=1; AL+hErH0WRRtQs9si3P9QahWJRK59Hc5ZxxPiWShIFKSef56QT3IdEdd+zQoA2iapSvuio6cLt+kPtJq5k3A@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGgFnqHXglJEgXMJbK7zgqz/jqqvP4icm0ZZj+J3vaSWcW4o/7
-	DtMl0K6F4IqBaudGwyU6vKS3FCXVa9/ZoJYIbnYxhnnnx0dLi7de32CKu7W1588Sf4Q=
-X-Gm-Gg: AZFdTZf+p/QzmJbybnLrUb3uR3KoTWcSJgjKBYQS3Fjv3zWt3ZKVDa7egXBwrv8bdgS
-	O3h9OfqC2Q6IBXh7FWqwIgoN9FTAP2CZ0C4C/pTO6sdHcxpJzqDbMy+olYHgn8WiSN1DaM7qbJI
-	zO/XoxJ0Fq9xU525uK9HTs+ve7GI+rotI74bxpNlUEzATaZ5fa7gK2lj+6sUa7VcyMxagfUeYUN
-	G8etiSxHFRY4In9t551Q0XEGwWdflkBGqfR2P0C5aeSRKQNsGTO3gQD9KQfT+ff7wYYtg0Kv2z+
-	pNK1jbv5dwvBkNmRxWwLAgT/Ng59zfVujCEiYA3ECcO6gyKyZmorw33cRk0Sj/QvTy+6YoY5y+l
-	0Kv2S3/5fMwn1I+PXjQZBql8WTXUCwZXW3hB0bkNkVRXADvSdXhLmXuGh43sbr14Nv3uBC3DESw
-	t2O30mHsrey5KIp0p9y0mj4UFXFMGpwx4s4XQN+BsP5DCqToecClaaWoDKXrqT3V3P6RPz7v6+e
-	FK/fYQZOVGdguAM0414e/269eErHLVVVDKpnUomQvDEGKnSAhEQiVBbSQYDC29KucuYQNq07hgD
-	qylidhX7PZe8AzouXlnz9PlU7S8=
-X-Received: by 2002:a05:6000:40e1:b0:498:364d:7509 with SMTP id ffacd0b85a97d-4dd8325a840mr12061301f8f.24.1796818265682;
-        Wed, 09 Dec 2026 04:11:05 -0800 (PST)
-Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e05c5fdeabsm5126988f8f.0.2026.12.09.04.11.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:11:05 -0800 (PST)
-From: Andrea della Porta <andrea.porta@suse.com>
-X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Wed, 9 Dec 2026 13:15:08 +0100
-To: Stefan Wahren <wahrenst@gmx.net>
-Cc: Andrea della Porta <andrea.porta@suse.com>,
-	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Dom Cobley <popcornmix@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 20/28] dmaengine: bcm2835: Support channel subsets in
- a controller instance
-Message-ID: <axlGTCowjV_hYpHy@apocalypse>
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-21-andrea.porta@suse.com>
- <fbb80edd-66d2-46d6-9819-b9a218c4f711@gmx.net>
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=cG5dVmaf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796818832;
+	bh=97zEWiE7YQ3avb0vArMNLejEANYWPkTjzWfb1ERFyD8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=cG5dVmafNaC3JWfg95tXAijkDa1zkhfnaI9ENwmxlpGUes+/SwJYb2q4ws2Lpl5js
+	 7jcgA7QwnONmfORmZnQPWAO2IWxoLXWjyIkcGfNe2AJ9aDjQXklyZRl/tWFFALWk+x
+	 KGTLmMmx+0bsyNl5cbnq4emH+tPZ25UCHY7XUdYhkXW4ThaFQxtaZac5L6BHm6tr/l
+	 u3VGgI9a4ViKNh1bQFMAcHmo+qhRPEDGlXfaT7MJkgSIHFlrrKL1INyKFZLvRdaJ/F
+	 kUU2w25y9f5YSOcUWKRyFzFpUZ47sZN7Qz6RzjxzR59GipEpzBihi2j8Cb+qHnl95p
+	 e409yAwskF06A==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3A1C317E0549;
+	Wed, 09 Dec 2026 13:20:32 +0100 (CET)
+Message-ID: <23a116cd-f489-4099-b787-0aa0678c81a9@collabora.com>
+Date: Wed, 9 Dec 2026 13:20:31 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,41 +61,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <fbb80edd-66d2-46d6-9819-b9a218c4f711@gmx.net>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 38/46] drm/mediatek: Enable bring-up of
+ multi-controller CRTC paths
+To: =?UTF-8?B?Q0sgSHUgKOiDoeS/iuWFiSk=?= <ck.hu@mediatek.com>,
+ "chunkuang.hu@kernel.org" <chunkuang.hu@kernel.org>
+Cc: "robh@kernel.org" <robh@kernel.org>,
+ "tzimmermann@suse.de" <tzimmermann@suse.de>,
+ "simona@ffwll.ch" <simona@ffwll.ch>, "mripard@kernel.org"
+ <mripard@kernel.org>, "kernel@collabora.com" <kernel@collabora.com>,
+ "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>,
+ "maarten.lankhorst@linux.intel.com" <maarten.lankhorst@linux.intel.com>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "conor+dt@kernel.org" <conor+dt@kernel.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+ "krzk+dt@kernel.org" <krzk+dt@kernel.org>,
+ "p.zabel@pengutronix.de" <p.zabel@pengutronix.de>,
+ "airlied@gmail.com" <airlied@gmail.com>,
+ =?UTF-8?B?SnVzdGluIFllaCAo6JGJ6Iux6IyCKQ==?= <Justin.Yeh@mediatek.com>,
+ "matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ =?UTF-8?B?SmFzb24tSkggTGluICjmnpfnnb/npaUp?= <Jason-JH.Lin@mediatek.com>
+References: <20260714114414.184512-1-angelogioacchino.delregno@collabora.com>
+ <20260714114414.184512-39-angelogioacchino.delregno@collabora.com>
+ <17aec3bcd6ace7f32b4196cd7d4beac7893f4057.camel@mediatek.com>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <17aec3bcd6ace7f32b4196cd7d4beac7893f4057.camel@mediatek.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi Stefan,
-
-On 22:03 Mon 30 Nov     , Stefan Wahren wrote:
-> Hi Andrea,
+On 12/9/26 10:21, CK Hu (胡俊光) wrote:
+> On Tue, 2026-07-14 at 13:44 +0200, AngeloGioacchino Del Regno wrote:
+>> Introduce support for actaully bringing up a full crtc path that
 > 
-> Am 27.11.26 um 13:22 schrieb Andrea della Porta:
-> > On BCM2711 the last four channels of the DMA block use a different, 40-bit
-> > programming model, and are going to be described by a separate DT node
-> > whose reg property only covers those channels. The driver however
-> > assumes that the register range always starts with channel 0.
-> > 
-> > Derive the index of the first channel from the physical address of the
-> > register range, which is possible since the DMA block is 4 KiB aligned,
-> > and only consider the channels covered by it. Channel numbers, and thus
-> > the dma-channel-mask and interrupt-names properties, keep referring to
-> > the whole DMA block.
-> > 
-> > Also describe in the platform data which channels of the block use its
-> > programming model, and ignore the other ones: some device trees, e.g. the
-> > downstream BCM2712 one, describe channels with different programming
-> > models using the same compatible, and driving them with the wrong one
-> > could corrupt memory.
-> Is this a real issue with upstream BCM2712 DT including this series?
+> actually
+> 
 
-Upstream DT has currently no issue with this, that check has been
-added to avoid memory corruption in case someone is trying to use
-the downstream DT with upstream kernel, which could likely happen in
-practice.
+.....snip
 
-Many thanks,
-Andrea
+>> +
+>> +			/*
+>> +			 * If this is a multi-controller path, link the follower
+>> +			 * with the leader controller to make sure that any call
+>> +			 * to Runtime PM acts on both.
+> 
+> Neither mmsys_dev nor mutex_dev has do pm runtime function.
+> Remove these device link or implement these pm runtime.
+
+There's no device-specific one, that's true - however, the generic one still stands
+as this is used to keep the power domains on :-)
+
+Cheers,
+Angelo
 
 > 
-> Best regards
+> Regards,
+> CK
+> 
+>> +			 */
+>> +			if (controller_priv->mmsys_dev != mtk_crtc->mmsys_dev)
+>> +				device_link_add(controller_priv->mmsys_dev,
+>> +						mtk_crtc->mmsys_dev,
+>> +						DL_FLAG_PM_RUNTIME);
+>> +
+>> +			if (controller_priv->mutex_dev != priv->mutex_dev)
+>> +				device_link_add(controller_priv->mutex_dev,
+>> +						priv->mutex_dev,
+>> +						DL_FLAG_PM_RUNTIME);
+>> +			break;
+>> +		}
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+>> +
+> 
