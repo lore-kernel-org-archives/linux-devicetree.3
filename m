@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796789368;
-	b=prxqbEAcEQWcUxjsHyDWjyK/+06nUS+fTPb6GnfPLFhY1FuuKYqeiwNqIyOUf9NPGN1c
-	 5T5ugmmTrpPXMmSnL4RPaaHCuKCQsyTV1vFo95ObJi+A+qxEKAJwt2GIod1+YZVAbt+Wn
-	 s0Rjuljs3Q7D4NP59WJ9ACD18gVlkOjcWM7tRvmkPolFTxIVX3oGpxFqRpUY0D6hPX2u2
-	 qO9xIzQQLMhKDllD0TrheyWZ8JDhFLWOhBPYRjp1JkJ76pYoruh6piEUPHnndJub1gzUi
-	 hISEYZpG98eTP+xDLPtIAwnaXTEBwiJNk9QtKLdrqH8XoWD3gPih8vJZoaI8HLaTsVQ==
+	t=1796789375;
+	b=pGxEAgidvUPPcexk3KyqLnUNbzhzv43GXNW5X5QeAitMPa+Qt89dX7yJGP5XTtDkQCzp
+	 yutLX59yHQwLxYn/ChszFwQqWhaYKtxcn+A+kVV9UyBuGcYyGDcuOk86sKn+ClfZrkOgj
+	 rI0naL3BCpbl7ieueq3DafDZaJRbZMbBifH0Qj+NtJz/2F1Oxw5ETSN5ZRK29p285v93F
+	 ctQL7PUOox9TLnHsHF0fEdRtVbCs1aQ360KDpV9FOiA5v6aN6t0Smwarqs7Pyaa5OM11Q
+	 9MmoGTB7X8z7PN7J4BBt0JIFx1hWfdPJZhWkTiPjrBmTHq+KMJVAyWrQgTHSEg0NdGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796789375;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=m+xr/57sLXU+oegulyaxyCxYmCPAcTftAz80aDtcVAg=;
-	b=m6NMIyxBZueGHBlgfirWkaC8Bwi0PLZ5lOj6DmGaZ6hl7FSZ/pcHHY+JatMSqZyR2EHY
-	 wdbnYtxrDxAgrxge9RGp6eIkeUXk81ey6oOido4fkE0IkLSvj5fyBtd5JV9LXUMgpWADy
-	 7ibzG3A9DF7fSVlEqX7RP2x10qvxi3wruc5/pqnDafXADHHqMXoGD5sSZI5OmkhL0xwsI
-	 nrKrrL/22LkIED+5Rgt6rf7kSUeyxifQXiMJ7QbHJxCC70omgt+WjdjUEEGrc81Pcnx1J
-	 8JSDm0GvctvOgXf03f6cx8pW5ikAIZ5od/yFNtwPJizBy24p7L9aiFCZJXnZsLdpPuQ==
+	bh=4kx/9hWyxVh2Gt2iKOwLr1e0b2uOsqKR7cw7SZV9JAU=;
+	b=Fb6nTMLCH/I6L1CzYH4qLWpIXqtOZ2dEmsOOTTQ7HTaYDNImsXDBU0ix8SU41eMlHKud
+	 zCB1Qx9OFv2Kf60ceF7nty06IdZ7IUS17ca7OAL0+yx/rCcrqfwsZp79iWOcWLJR86fkZ
+	 7rQXYVNSe7/xPKUxMnzO6qvS7l9cw86XKWr22Padc7sYnOZObcvCtXY3ApwNbWfQQ/zDf
+	 QMYUv1KkPzLbrm1oVr2U5vodt6V7RXmbKUTSR9yWD13ypa4A6bsRaPkUXkilDedcPCkib
+	 OB1QXt4dFcjR0dxG2Y4gcwdJpKWqbAxYl/HDZLcyekfcPr8VUmfk9z4Eh0y2FFdaAbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=f5M2+pvO;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H7i9hcuk;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D2B606A69A;
-	Wed,  9 Dec 2026 04:09:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2D2B606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE46606A33E;
+	Wed,  9 Dec 2026 04:09:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DE46606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=f5M2+pvO
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H7i9hcuk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796789366;
-	bh=d4F1lkUpIgYOklz7K4i+LRJY4L5Meq56AEm+J1K2ylg=;
+	s=mail; t=1796789373;
+	bh=N/HffusvRRHh+hMxb21GurxkKt4k9fpyA06IOdGugTg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=f5M2+pvO7j3ns13zdploq/XQkvSw0RrtjepiaJmOOEBf265dbfTysovDdo40nWpP1
-	 3QtLmJRXk+p+1NvemysQaG5Ju1n2amT3wfP5cvfS8dn9nMA7CqUi5l2iBJ7oe1aXGN
-	 Scxk3/jR1Y56JzLfVyfDDhdEVQHe9eXVpeYUqEJ+sEvVh2ZV2i2jJD4qRwornyo0s1
-	 f7lchHOi7bKvGO4KhG8xZf0mFpoOW0O492UyFN86FIBfRwyTqtFUOAjmiZ0x1JUIsl
-	 L/7BlswhVfeSVaBRrSk6Z2cCyHp5Nvgiy88IQzl8G1/gAawBMzZTVAh8XCA0R2+y6T
-	 dZToR6PCA12TA==
+	b=H7i9hcukk6dA7TrvtMPjPaMPkQ19WbUNGoyk/+1ud8lrQaAMBztMbGmFaa2Fj1im6
+	 MI02grAK50Tfze4faM8hnCZR1UkqVYqmpUJ9rQ5Juh7mw9EHiXZO3yhEWxwuOfyTyG
+	 9OnEoS1kjwW4pYRboZAIldbjOgnGmp1qj2YelxAAw/Re+2r7Slz5ny8uvJixYVpXb5
+	 sskODNDTmY34Wqm8/ct8fLgpNP3tZuw17kUiqTbCt5THAOWttcIoDv3Ogzd4/sYuoY
+	 XM0jo4cvOU9VZG9JBlIniFsEzcVf7GOI+XNC3uyq8SYWCDmvtD9ZfBn0wkZHFNwS81
+	 QQGv6KA8GaK1Q==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 61DB117E0939;
-	Wed, 09 Dec 2026 05:09:26 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 67C3B17E0883;
+	Wed, 09 Dec 2026 05:09:33 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 09 Dec 2026 06:09:13 +0200
-Subject: [PATCH net-next 12/23] net: phy: as21xxx: Use aeon_ prefix for
- generation independent code
+Date: Wed, 09 Dec 2026 06:09:22 +0200
+Subject: [PATCH net-next 21/23] net: phy: as21xxx: Support reversed MDI
+ pair routing on AS22xxx
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-as21xxx-gen2-v1-12-f38c790f65bb@collabora.com>
+Message-Id: <20261209-as21xxx-gen2-v1-21-f38c790f65bb@collabora.com>
 References: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
 In-Reply-To: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
 To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
@@ -80,385 +80,109 @@ Cc: kernel@collabora.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-The driver uses aeon_ for generation independent code (firmware load,
-IPC transport) and as21xxx_ for AS21xxx specific code.
+The AS22xxx can swap the mapping of the MDI Transmit/Receive Data pairs,
+so that a board can route them to the magnetics in the reverse order and
+avoid crossing the traces.
 
-The link/status, autoneg and LED helpers, along with the private data,
-the LED event enum and pattern table, the driver array and the device ID
-table, are not AS21xxx specific and will be shared with the upcoming
-AS22xxx, so rename them to the aeon_ prefix.
+The PHY cannot detect this, as it is decided by the board, and its
+Auto-MDI/MDI-X support does not compensate for it: MDI-X exchanges
+TRD[0] with TRD[1] (and TRD[2] with TRD[3]), whereas the reverse routing
+exchanges TRD[0] with TRD[3] and TRD[1] with TRD[2].
 
-No functional change intended.
+Ask the firmware for the order described by the common DT property
+enet-phy-pair-order.  The mapping is only applied when auto-negotiation
+runs, but as the firmware leaves it disabled once loaded, the first
+.config_aneg() call always enables and restarts it.  A device tree not
+describing the order keeps whatever the firmware defaults to, while a
+malformed or out-of-range value fails the PHY setup.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/net/phy/as21xxx.c | 123 +++++++++++++++++++++++-----------------------
- 1 file changed, 61 insertions(+), 62 deletions(-)
+ drivers/net/phy/as21xxx.c | 52 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
 
 diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
-index 221199857827..e4e439bdc4ac 100644
+index 7b098460c7ad..97e6cc86ecb5 100644
 --- a/drivers/net/phy/as21xxx.c
 +++ b/drivers/net/phy/as21xxx.c
-@@ -143,7 +143,7 @@
- #define AEON_CPU_CTRL_FW_LOAD		(BIT(4) | BIT(2) | BIT(1) | BIT(0))
- #define AEON_CPU_CTRL_FW_START		BIT(0)
+@@ -120,6 +120,7 @@
+ /* Sub command of IPC_CFG_PARAM_DIRECT_CU_AN */
+ #define IPC_CU_AN_RESTART		0xa
+ #define IPC_CU_AN_TOP_SPD		0xc
++#define IPC_CU_AN_TRD_SWAP		0xe
  
--enum as21xxx_led_event {
-+enum aeon_led_event {
- 	VEND1_LED_REG_A_EVENT_ON_10 = 0x0,
- 	VEND1_LED_REG_A_EVENT_ON_100,
- 	VEND1_LED_REG_A_EVENT_ON_1000,
-@@ -168,12 +168,12 @@ enum as21xxx_led_event {
- 	VEND1_LED_REG_A_EVENT_OFF,
- };
+ /* Argument of IPC_CU_AN_TOP_SPD */
+ #define IPC_CU_AN_TOP_SPD_10		BIT(1)
+@@ -129,6 +130,10 @@
+ #define IPC_CU_AN_TOP_SPD_5000		BIT(5)
+ #define IPC_CU_AN_TOP_SPD_10000		BIT(6)
  
--struct as21xxx_led_pattern_info {
-+struct aeon_led_pattern_info {
- 	unsigned int pattern;
- 	u16 val;
- };
++/* Argument of IPC_CU_AN_TRD_SWAP */
++#define IPC_CU_AN_TRD_SWAP_KEEP		0x0
++#define IPC_CU_AN_TRD_SWAP_OVERRIDE	0x1
++
+ /* Sub command of CMD_TEMP_MON */
+ #define IPC_CMD_TEMP_MON_GET		0x4
  
--struct as21xxx_priv {
-+struct aeon_priv {
- 	bool parity_status;
- 	/* Protect concurrent IPC access */
- 	struct mutex ipc_lock;
-@@ -184,7 +184,7 @@ struct as21xxx_priv {
- 	u16 led_cfg[AEON_MAX_LEDS];
- };
- 
--static const struct as21xxx_led_pattern_info as21xxx_led_supported_pattern[] = {
-+static const struct aeon_led_pattern_info aeon_led_supported_pattern[] = {
- 	{
- 		.pattern = BIT(TRIGGER_NETDEV_LINK_10),
- 		.val = VEND1_LED_REG_A_EVENT_ON_10
-@@ -424,7 +424,7 @@ static int aeon_ipc_wait_cmd(struct phy_device *phydev, bool parity_status)
+@@ -1675,11 +1680,58 @@ static int as22xxx_dpc_fsm_start(struct phy_device *phydev, bool enable)
+ 				 sizeof(data), NULL);
  }
  
- static int aeon_ipc_send_cmd(struct phy_device *phydev,
--			     struct as21xxx_priv *priv,
-+			     struct aeon_priv *priv,
- 			     u16 cmd, u16 *ret_sts)
++static int as22xxx_set_trd_swap(struct phy_device *phydev, bool swapped)
++{
++	u16 data[5];
++
++	data[0] = IPC_CFG_PARAM_DIRECT;
++	data[1] = IPC_CFG_PARAM_DIRECT_CU_AN;
++	data[2] = IPC_CU_AN_TRD_SWAP;
++	data[3] = IPC_CU_AN_TRD_SWAP_OVERRIDE;
++	data[4] = swapped;
++
++	return aeon_ipc_send_msg(phydev, IPC_CMD_CFG_PARAM, data,
++				 sizeof(data), NULL);
++}
++
++static int as22xxx_config_pair_order(struct phy_device *phydev)
++{
++	struct device_node *np = phydev->mdio.dev.of_node;
++	u32 order;
++	int ret;
++
++	ret = of_property_read_u32(np, "enet-phy-pair-order", &order);
++
++	/* Keep the mapping the firmware defaults to when not described */
++	if (ret == -EINVAL)
++		return 0;
++
++	if (ret || order > 1) {
++		if (!ret)
++			ret = -EINVAL;
++
++		phydev_err(phydev, "Failed to get enet-phy-pair-order: %d\n", ret);
++		return ret;
++	}
++
++	/* The reverse order exchanges TRD[0]<->TRD[3] and TRD[1]<->TRD[2],
++	 * which Auto-MDI/MDI-X cannot produce. The firmware only applies the
++	 * mapping when autoneg runs. As it leaves autoneg disabled once loaded,
++	 * the first aeon_config_aneg() call always enables and restarts it, so
++	 * there is no need to do it here.
++	 */
++	return as22xxx_set_trd_swap(phydev, order);
++}
++
+ static int as22xxx_post_fw_setup(struct phy_device *phydev)
  {
- 	bool curr_parity;
-@@ -477,7 +477,7 @@ static int aeon_ipc_send_msg(struct phy_device *phydev,
- 			     u16 opcode, u16 *data, unsigned int data_len,
- 			     u16 *ret_data)
- {
--	struct as21xxx_priv *priv = phydev->priv;
-+	struct aeon_priv *priv = phydev->priv;
- 	unsigned int ret_size;
- 	u16 cmd, ret_sts;
- 	int ret;
-@@ -548,7 +548,7 @@ static int aeon_ipc_send_msg(struct phy_device *phydev,
- }
- 
- static int aeon_ipc_noop(struct phy_device *phydev,
--			 struct as21xxx_priv *priv, u16 *ret_sts)
-+			 struct aeon_priv *priv, u16 *ret_sts)
- {
- 	u16 cmd;
- 
-@@ -564,7 +564,7 @@ static int aeon_ipc_noop(struct phy_device *phydev,
-  * we make sure we are sync for every next cmd.
-  */
- static int aeon_ipc_sync_parity(struct phy_device *phydev,
--				struct as21xxx_priv *priv)
-+				struct aeon_priv *priv)
- {
- 	u16 ret_sts;
- 	int ret;
-@@ -630,7 +630,7 @@ static int aeon_dpc_ra_enable(struct phy_device *phydev)
- 
- static int as21xxx_probe(struct phy_device *phydev)
- {
--	struct as21xxx_priv *priv;
-+	struct aeon_priv *priv;
- 	int ret, i, event;
- 
- 	priv = devm_kzalloc_obj(&phydev->mdio.dev, *priv);
-@@ -671,7 +671,7 @@ static int as21xxx_probe(struct phy_device *phydev)
- 	return aeon_dpc_ra_enable(phydev);
- }
- 
--static int as21xxx_get_features(struct phy_device *phydev)
-+static int aeon_get_features(struct phy_device *phydev)
- {
+ 	struct aeon_priv *priv = phydev->priv;
  	int ret;
  
-@@ -692,7 +692,7 @@ static int as21xxx_get_features(struct phy_device *phydev)
- 	return 0;
- }
- 
--static int as21xxx_read_link(struct phy_device *phydev)
-+static int aeon_read_link(struct phy_device *phydev)
- {
- 	int bmcr, status;
- 
-@@ -728,7 +728,7 @@ static int as21xxx_read_link(struct phy_device *phydev)
- 	return 0;
- }
- 
--static int as21xxx_read_lpa(struct phy_device *phydev)
-+static int aeon_read_lpa(struct phy_device *phydev)
- {
- 	int lpa, lpagb;
- 
-@@ -776,7 +776,7 @@ static int as21xxx_read_lpa(struct phy_device *phydev)
- 
- static int as21xxx_led_restore(struct phy_device *phydev)
- {
--	struct as21xxx_priv *priv = phydev->priv;
-+	struct aeon_priv *priv = phydev->priv;
- 	int i, event, ret;
- 
- 	for (i = 0; i < AEON_MAX_LEDS; i++) {
-@@ -803,7 +803,7 @@ static int as21xxx_led_restore(struct phy_device *phydev)
- /* An unrecognised speed status leaves phydev->speed untouched and holds the
-  * link down until the status settles.
-  */
--static int as21xxx_read_speed(struct phy_device *phydev)
-+static int aeon_read_speed(struct phy_device *phydev)
- {
- 	int val;
- 
-@@ -840,12 +840,12 @@ static int as21xxx_read_speed(struct phy_device *phydev)
- 	return 0;
- }
- 
--static int as21xxx_read_status(struct phy_device *phydev)
-+static int aeon_read_status(struct phy_device *phydev)
- {
- 	int old_link = phydev->link;
- 	int ret;
- 
--	ret = as21xxx_read_link(phydev);
-+	ret = aeon_read_link(phydev);
- 	if (ret)
- 		return ret;
- 
-@@ -873,14 +873,14 @@ static int as21xxx_read_status(struct phy_device *phydev)
- 		if (!phydev->link)
- 			return 0;
- 
--		return as21xxx_read_speed(phydev);
-+		return aeon_read_speed(phydev);
- 	}
- 
- 	phydev->speed = SPEED_UNKNOWN;
- 	phydev->duplex = DUPLEX_UNKNOWN;
- 	linkmode_zero(phydev->lp_advertising);
- 
--	/* as21xxx_read_link() reports link up only once autoneg completed */
-+	/* aeon_read_link() reports link up only once autoneg completed */
- 	if (!phydev->link)
- 		return 0;
- 
-@@ -889,11 +889,11 @@ static int as21xxx_read_status(struct phy_device *phydev)
- 	 * Take it from VEND1_SPEED_STATUS, which the firmware keeps up to
- 	 * date in all cases.
- 	 */
--	ret = as21xxx_read_speed(phydev);
-+	ret = aeon_read_speed(phydev);
- 	if (ret || !phydev->link)
- 		return ret;
- 
--	ret = as21xxx_read_lpa(phydev);
-+	ret = aeon_read_lpa(phydev);
- 	if (ret)
- 		return ret;
- 
-@@ -964,8 +964,8 @@ static int aeon_top_speed_idx(const unsigned long *advertising)
- 	return -1;
- }
- 
--static int as21xxx_validate_aneg(struct phy_device *phydev,
--				 const unsigned long *advertising)
-+static int aeon_validate_aneg(struct phy_device *phydev,
-+			      const unsigned long *advertising)
- {
- 	__ETHTOOL_DECLARE_LINK_MODE_MASK(required) = {};
- 	int i = aeon_top_speed_idx(advertising);
-@@ -996,8 +996,7 @@ static int as21xxx_validate_aneg(struct phy_device *phydev,
- 	return linkmode_subset(required, advertising) ? 0 : -EINVAL;
- }
- 
--static int as21xxx_check_and_restart_aneg(struct phy_device *phydev,
--					  bool restart)
-+static int aeon_check_and_restart_aneg(struct phy_device *phydev, bool restart)
- {
- 	int ret, i;
- 
-@@ -1042,7 +1041,7 @@ static int as21xxx_check_and_restart_aneg(struct phy_device *phydev,
- 	return aeon_restart_aneg(phydev);
- }
- 
--static int as21xxx_config_aneg(struct phy_device *phydev)
-+static int aeon_config_aneg(struct phy_device *phydev)
- {
- 	int ret;
- 
-@@ -1057,13 +1056,13 @@ static int as21xxx_config_aneg(struct phy_device *phydev)
- 	if (ret < 0)
- 		return ret;
- 
--	return as21xxx_check_and_restart_aneg(phydev, ret > 0);
-+	return aeon_check_and_restart_aneg(phydev, ret > 0);
- }
- 
--static int as21xxx_led_brightness_set(struct phy_device *phydev,
--				      u8 index, enum led_brightness value)
-+static int aeon_led_brightness_set(struct phy_device *phydev,
-+				   u8 index, enum led_brightness value)
- {
--	struct as21xxx_priv *priv = phydev->priv;
-+	struct aeon_priv *priv = phydev->priv;
- 	u16 val = VEND1_LED_REG_A_EVENT_OFF;
- 	int ret;
- 
-@@ -1083,25 +1082,25 @@ static int as21xxx_led_brightness_set(struct phy_device *phydev,
- 	return ret;
- }
- 
--static int as21xxx_led_hw_is_supported(struct phy_device *phydev, u8 index,
--				       unsigned long rules)
-+static int aeon_led_hw_is_supported(struct phy_device *phydev, u8 index,
-+				    unsigned long rules)
- {
- 	int i;
- 
- 	if (index >= AEON_MAX_LEDS)
- 		return -EINVAL;
- 
--	for (i = 0; i < ARRAY_SIZE(as21xxx_led_supported_pattern); i++)
--		if (rules == as21xxx_led_supported_pattern[i].pattern)
-+	for (i = 0; i < ARRAY_SIZE(aeon_led_supported_pattern); i++)
-+		if (rules == aeon_led_supported_pattern[i].pattern)
- 			return 0;
- 
- 	return -EOPNOTSUPP;
- }
- 
--static int as21xxx_led_hw_control_get(struct phy_device *phydev, u8 index,
--				      unsigned long *rules)
-+static int aeon_led_hw_control_get(struct phy_device *phydev, u8 index,
-+				   unsigned long *rules)
- {
--	struct as21xxx_priv *priv = phydev->priv;
-+	struct aeon_priv *priv = phydev->priv;
- 	int i, val;
- 
- 	if (index >= AEON_MAX_LEDS)
-@@ -1112,9 +1111,9 @@ static int as21xxx_led_hw_control_get(struct phy_device *phydev, u8 index,
- 	 */
- 	val = priv->led_cfg[index];
- 
--	for (i = 0; i < ARRAY_SIZE(as21xxx_led_supported_pattern); i++)
--		if (val == as21xxx_led_supported_pattern[i].val) {
--			*rules = as21xxx_led_supported_pattern[i].pattern;
-+	for (i = 0; i < ARRAY_SIZE(aeon_led_supported_pattern); i++)
-+		if (val == aeon_led_supported_pattern[i].val) {
-+			*rules = aeon_led_supported_pattern[i].pattern;
- 			return 0;
- 		}
- 
-@@ -1122,23 +1121,23 @@ static int as21xxx_led_hw_control_get(struct phy_device *phydev, u8 index,
- 	return -EINVAL;
- }
- 
--static int as21xxx_led_hw_control_set(struct phy_device *phydev, u8 index,
--				      unsigned long rules)
-+static int aeon_led_hw_control_set(struct phy_device *phydev, u8 index,
-+				   unsigned long rules)
- {
--	struct as21xxx_priv *priv = phydev->priv;
-+	struct aeon_priv *priv = phydev->priv;
- 	int i, ret;
- 	u16 val;
- 
- 	if (index >= AEON_MAX_LEDS)
- 		return -EINVAL;
- 
--	for (i = 0; i < ARRAY_SIZE(as21xxx_led_supported_pattern); i++)
--		if (rules == as21xxx_led_supported_pattern[i].pattern) {
--			val = as21xxx_led_supported_pattern[i].val;
-+	for (i = 0; i < ARRAY_SIZE(aeon_led_supported_pattern); i++)
-+		if (rules == aeon_led_supported_pattern[i].pattern) {
-+			val = aeon_led_supported_pattern[i].val;
- 			break;
- 		}
- 
--	if (i == ARRAY_SIZE(as21xxx_led_supported_pattern))
-+	if (i == ARRAY_SIZE(aeon_led_supported_pattern))
- 		return -EOPNOTSUPP;
- 
- 	ret = phy_modify_mmd(phydev, MDIO_MMD_VEND1,
-@@ -1151,8 +1150,8 @@ static int as21xxx_led_hw_control_set(struct phy_device *phydev, u8 index,
- 	return ret;
- }
- 
--static int as21xxx_led_polarity_set(struct phy_device *phydev, int index,
--				    unsigned long modes)
-+static int aeon_led_polarity_set(struct phy_device *phydev, int index,
-+				 unsigned long modes)
- {
- 	bool led_active_low = false;
- 	u16 mask, val = 0;
-@@ -1186,7 +1185,7 @@ static int as21xxx_led_polarity_set(struct phy_device *phydev, int index,
- static int as21xxx_match_phy_device(struct phy_device *phydev,
- 				    const struct phy_driver *phydrv)
- {
--	struct as21xxx_priv *priv;
-+	struct aeon_priv *priv;
- 	u16 ret_sts;
- 	u32 phy_id;
- 	int ret;
-@@ -1265,18 +1264,18 @@ static int as21xxx_match_phy_device(struct phy_device *phydev,
- 		.name			= "Aeonsemi " #_model,		\
- 		.probe			= as21xxx_probe,		\
- 		.match_phy_device	= as21xxx_match_phy_device,	\
--		.read_status		= as21xxx_read_status,		\
--		.get_features		= as21xxx_get_features,		\
--		.config_aneg		= as21xxx_config_aneg,		\
--		.validate_aneg		= as21xxx_validate_aneg,	\
--		.led_brightness_set	= as21xxx_led_brightness_set,	\
--		.led_hw_is_supported	= as21xxx_led_hw_is_supported,	\
--		.led_hw_control_set	= as21xxx_led_hw_control_set,	\
--		.led_hw_control_get	= as21xxx_led_hw_control_get,	\
--		.led_polarity_set	= as21xxx_led_polarity_set,	\
-+		.read_status		= aeon_read_status,		\
-+		.get_features		= aeon_get_features,		\
-+		.config_aneg		= aeon_config_aneg,		\
-+		.validate_aneg		= aeon_validate_aneg,		\
-+		.led_brightness_set	= aeon_led_brightness_set,	\
-+		.led_hw_is_supported	= aeon_led_hw_is_supported,	\
-+		.led_hw_control_set	= aeon_led_hw_control_set,	\
-+		.led_hw_control_get	= aeon_led_hw_control_get,	\
-+		.led_polarity_set	= aeon_led_polarity_set,	\
- 	}
- 
--static struct phy_driver as21xxx_drivers[] = {
-+static struct phy_driver aeon_drivers[] = {
- 	{
- 		/* PHY expose in C45 as 0x7500 0x9410
- 		 * before firmware is loaded.
-@@ -1298,13 +1297,13 @@ static struct phy_driver as21xxx_drivers[] = {
- 	AEON_PHY_DRIVER(0x75009482, AS21210JB1),
- 	AEON_PHY_DRIVER(0x75009492, AS21210PB1),
- };
--module_phy_driver(as21xxx_drivers);
-+module_phy_driver(aeon_drivers);
- 
--static struct mdio_device_id __maybe_unused as21xxx_tbl[] = {
-+static struct mdio_device_id __maybe_unused aeon_tbl[] = {
- 	{ PHY_ID_MATCH_VENDOR(PHY_VENDOR_AEONSEMI) },
- 	{ }
- };
--MODULE_DEVICE_TABLE(mdio, as21xxx_tbl);
-+MODULE_DEVICE_TABLE(mdio, aeon_tbl);
- 
- MODULE_DESCRIPTION("Aeonsemi AS21xxx PHY driver");
- MODULE_AUTHOR("Christian Marangi <ansuelsmth@gmail.com>");
++	ret = as22xxx_config_pair_order(phydev);
++	if (ret)
++		return ret;
++
+ 	/* The IPC gives no way to read the LED configuration back, so push a
+ 	 * known one to make sure the shadow copy matches the hardware.
+ 	 *
 
 -- 
 2.56.0
