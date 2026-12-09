@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825778;
-	b=mBHFEt7dWXHAJ7HNBgPcQ3GwhFZn3/9sa3HSz6NU586reSbA3FtWQlFhXs8VcJ7yQT9I
-	 /tSaKRfcxjNoFSH19JPFioPARWBio9ZdavRYc9zqomKipYV8I1iHKJbAt1UUXN+tizySm
-	 K8UwNMhkrRKKLksudozxEWD+OVhq6DNAI08OzqmJFdekliVWn+N83m7J8jS69bG4yB3pU
-	 azkLkn92S4Flcb1tpTRkmthn4373WoMh4m1zsr2XxzuZh8psn14iNAh9Tmi530U1rMAPR
-	 vqHW9i8EVV8D507XKrwzPYkAhyot3xl6Y+sIEBhV2dngykvHna64unGBHpn8Zcb590w==
+	t=1796825861;
+	b=yil7QY5G3pzLrcx9Zjil4GKH5EPyoMfxj6t6vw06Vbi13PkWWsXUO8YqR2kVw6TUyYrO
+	 ev4ynAr46Djk5ey7Lb+fpydGnwt+srOiMbZKwp2OPQ9E3WvPRByWlh37cXEH5gWIFYE7B
+	 TsQrmTSHt+34CAjQ7neGzDKyCX6kZiAM9PIIDfm+FYjtOV7uxmbq1HerFlAKjnaJaPqTS
+	 G0Fl34C3nYlctZea4FS59AsEeEJZGuqGmXQB60aVXNH1ki/DJBQWi8pGf2T5DM9f2P80a
+	 +kg1GWL50XtBVY2KUbMKEFSjdz3muxyfWxyFoXRgCT9/3wAtk281UOOFqulbc692NSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825861;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DkRPLHTJu0V0rFKPa2CQZhftFUeouZytXNoahIrJCHg=;
-	b=L8Y9V8FItwtFTcSvICbr9ZkUsbHLFJ4oKXNzZLvhLWFOCWXRzvqdz72NBYhTR3labwUM
-	 Glf8Q3hQiHiWjzE+3hgUX44sKI+NxZ8MOvudLUKbY6LZ01Vs9rAUn2z1iVxc3SnViexzy
-	 9sEvjFcPM45vs78a7kvTxs9WV5BDVgaRPvprhelXeBH6JwFK/oSS/XoiVUHkahRsSywJi
-	 0mPBSJi6/fWIetBn0hcb8rx339q7AZQ7QQvXxNO29InNzUlazyedMCd2rBxwCAQnUNuc2
-	 sSS9HSjqvDoDm15SuXL3YbXlleQ0cVVGjdVL8PJkpgxhi61cwWMpRLFz70wnWxgtbDg==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QOPwYOWkUmNwkIg7i1crwVbFsCasOYDyPLM9QURWogM=;
+	b=LXSvm/DZAMxkQtVpJDF3QLs6o8kGmTqSmEUudeDJBZYpyxEXYV9SzXUMXyNY396+ahzn
+	 h/fISSsBzcn12FR87LVJp2uKUCHTsPSdy/NNsrIGlT/o7dbtqst7myqZvZLhFNs7YVOyH
+	 8Srz5JzpILTEOeErtCQCsuCpSrau0d/7c+6ijWdD1v40zBjJgpIqMb5HA2OkNsfXzHNI9
+	 BMgOubTuXjOF3QIWwB8FqjK9bHdu37Iva2JK1tNPVfN0IWN9TdPsml4MImYHHPsLedjVJ
+	 bJiYsyLSMH2J2c9RQGTF9nln+SgkbfWPB0MA5ypuBPrYE8TtGxSnI8YEJEbfHN8l7kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="A8/+blKK";
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=R1mLQYFI;
+	arc=none smtp.remote-ip=209.85.210.41
+Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CC3606A32F
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:16:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84CC3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810A7606A330
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:17:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 810A7606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=A8/+blKK
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso9767755e9.1
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 06:16:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=R1mLQYFI
+Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-862b76e3c8cso407252a34.1
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 06:17:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796825776; x=1797430576; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DkRPLHTJu0V0rFKPa2CQZhftFUeouZytXNoahIrJCHg=;
-        b=A8/+blKKSlkyplg9SWS3gY/nRkoSkbtQIOZeEjs3RzWLFANmfxyoO6uGkSiemqlJ9R
-         EgMdjpyNltcm5piZht7QVHQbxyiHsf719xtFaYsfjy9Eopz7B+ZHIcqcnmVmR0BVlFxH
-         hfYSQQkjDn3wrccZu9FhmkITgWDacoAmQwBRnRfPTPya+yi28hMR1eBGB2xG2VhsA3aT
-         b1Se5UyWZAy2wOfnWlZdY/s8gsePpE+79/9Lm1HL2DfdlExbtVDWM6dAkqNLHPjp6+ew
-         j2jTtsCz8CyRegA7516eOuagylAgs32XqFf4ta+lVJwBb4Gi0Xhh3qaIJz10D3k+zoLi
-         1wrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825776; x=1797430576;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=riscstar.com; s=google; t=1796825859; x=1797430659; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DkRPLHTJu0V0rFKPa2CQZhftFUeouZytXNoahIrJCHg=;
-        b=bI4GR9zLaw8cGzjaOPZZjG5X3pVZdXKIMyqOBSjbu5B+xSygBHRvkJYwMMmi7FzgJx
-         oLd7HViDSyWcbMdovnVIEIMrpcuW585VQA6vqH9aJ49zVSSzfLYs3hPecYvnwhH8jvn8
-         glv53SuG1ZqN+/GIz8GqPP8ASPAwc6givpSHNAWl/U/D4RTB9DM93rxtDQ2PBOGNwNN8
-         46N1pM4qiqtFAoimXvkzvjiE+lsH8PcGrZFza6qhcIRLMr15m+vZwOsGtOD4+QO+eLDj
-         F+0bZx4uv7u1qBchOehpAyXYv/VjKqefKIV6zmXkBLYa8tyh9sg45lJHTvm/EiQ4vMyp
-         i18Q==
-X-Forwarded-Encrypted: i=1; AL+hErFUaEnLEDqMgHZcIviBVxoYlAWkaJgC+mAm8SwgTeIJzJKfebOGKFm8zomXY/obKdrVwrQNFFDIlv8k@vger.kernel.org
-X-Gm-Message-State: APuU4Z9vNbrW7l/77RqFqzMKqvv6nuiEBfEwYUnevHBI3xSJwcMaPbgH
-	A7PWa+mJGDmM6xxowbo2/Ml1IkSR/W0sGrrj438IVGZSlOJzgY/ICk/N7N/yjWRPq2c=
-X-Gm-Gg: AZFdTZfoUmPnTL4q0J/hO9aDWxU3GpeREHWgU7p/rpxOqofJlTN+VAbIl93m8Qhzvtv
-	DxKoQDMe7x7ZfwSj2uDAp+dz/4/+VxWVahz2GbsfUrX2xqY2vf1VFJzScaPxA/8O3oveIE+YOe4
-	IsrpUSokiLoNzrF9aoCCXU0M95K+vCqADs3ag7b1sa8oyLUfxfEDNaVvrkdLLDsLeiteSmJp85Y
-	oEmJSTys5jAeucWXeiYYXDyZEuVSzxG2mEL+NuvVPQdmd1kxbd0abf4Ry8GNWGUA6e/DIJWGBb8
-	VnwXL1iW6N/w91NWJNoPDMTZnxnxZyUY97D7KvpwycErOGP285pe/k6Oklh/XjYQjFCI/sI0aeU
-	v9P8GFpxYmXa6ZMw5TmR8pTsTLo+v6KDpIc8Ok7Q0Zaq+hchbXwjePszXFBJVEExqiGDOrW5yPe
-	RDXwhKHZuOTACIzDQIcoIEv3QPCkIyRTu5aHPj3uMlkARnvYT0PRJ+F7tphoSr082uOcWqnbzzs
-	Blhoe2D0pOUT3RSAConFGqwrMkhOMAAdlgimWMDqes4xJvTFTOsc80GpybGNpFisZKgyOK+NKNx
-	46S55RMxlhx0AhDAE8MgKgcsMD2b4H7xdxyPQdzwClfrsNUl
-X-Received: by 2002:a05:600c:3507:b0:4bb:71c1:3ca6 with SMTP id 5b1f17b1804b1-4bc0ed1d19bmr56245275e9.21.1796825775729;
-        Wed, 09 Dec 2026 06:16:15 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11ceaa10sm37681055e9.6.2026.12.09.06.16.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:16:15 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Lee Jones <lee@kernel.org>, broonie@kernel.org
-Cc: Andre Przywara <andre.przywara@arm.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, Liam Girdwood
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Hans de Goede
- <hansg@kernel.org>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
- linux-sunxi@lists.linux.dev, Sashiko <sashiko-bot@kernel.org>, Conor
- Dooley <conor.dooley@microchip.com>
-Subject: Re: [GIT PULL] Immutable branch between MFD and Regulator due for
- the v7.5 merge window
-In-Reply-To: <20261209083310.GG12361@kernel.org>
-References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
- <20261209083310.GG12361@kernel.org>
-Date: Wed, 09 Dec 2026 15:16:14 +0100
-Message-ID: <1jy09ybkup.fsf@starbuckisacylon.baylibre.com>
+        bh=QOPwYOWkUmNwkIg7i1crwVbFsCasOYDyPLM9QURWogM=;
+        b=R1mLQYFIm44BdGOLXAIUy7TbGM1rx6P5272lCGs8FQOyHu5bGMxlc3WkMbamgSlHLn
+         z45nSOc/sx1wBk4JRBP+0ed92qgyekvlOnpdEenCQm4cfNsIBUnDJwk1fmPj2HHwuHeW
+         lPGjKWWrOqhW4UMVRdPngv5paLzWwNB8Jab3Q5cJOS097G+Mvql4240+c0GQwmPUEM9k
+         xlWzyzZuSdIeYVyBe+h5Aa3sdis66pL8y3lsho/JAhCTIv8cICNOF1A8AwPpqwXsXOmp
+         hkH/3SJwWCJLhkIFkxoHrNk7QTQkz6lSlsRJmXD7PGIx/cHr/p4J7KLF3lOk1obiNInp
+         XcOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796825859; x=1797430659;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QOPwYOWkUmNwkIg7i1crwVbFsCasOYDyPLM9QURWogM=;
+        b=gX81gbaQpNEha9sPo58Vxf5ysk1NfaKWn4MMb1MndzanGq7bksaI3fwlDfozLHPbt0
+         hH07mLTQXtvbzaF1+VX1886obcV1xkdyXN23r8kOJrnYLMB/sUXm0X95XGf0MlKAQ8ce
+         LM/m0Rt4bFdLlsPhzQ9G1iQnvfuvOGm+qCN81iLCbHxpRpbTtV78wMHzKIXa85XeLk9Q
+         i0Ih1HmzT/YqVsUObdPu4sX4fPXYwOHeLtdHxhKATU8FUSndl5h3+qW92+IifLXCg6Nt
+         keW1gwB2K3PPUXXCgozL5kUzstqXEEsqHKhNlZLXLdIOz/3+uBr4u7t4hsDJQweFHb+F
+         Lv5g==
+X-Forwarded-Encrypted: i=1; AL+hErFk8V7Oy1HVshdW4gAGAkbAi2GTBaeGUifuOjWNvCxoiNKjhfi+3BOLSStTpO5+sX3yCwguFQdjlgJP@vger.kernel.org
+X-Gm-Message-State: APuU4Z/+stdupJw0NmNTiC5JTYjfJlPYS97GUJ1pKLIsuNftg04jBfAt
+	HNmRF0F0ib/AFvrlbXUfCQuKxOU/vuBAgNZ/nvTzlNEYaWgVIza2ZJ+BSPgPJNlz4uQvnYvo83T
+	h9NfJw6s=
+X-Gm-Gg: AZFdTZfYqI53UU5zbcSl1FVrdY9sokWWj5AEb5KxiFDOMB6AijiIYixBQpATh1jG7n5
+	M9i5bUTtcfBn8bJ7QluaMC6vkE4NuXPRmVO3XpJz6YBPE2e+HnozLCcwe2QsA66ydm6XSbTdjRv
+	B/C/92ADM8O65jeCVpd9IkH8ror2I+7LSM5jAT+gd8S4X1IGm6NTmB7w4xmJHY4a0tr7/GPMPnl
+	329BrqPcDBZuDwL7pl/THNUbccaOuAwQP6/5SEC/0fseE5tahFmS3K963nIK07505rX+PVdJq4o
+	Mzb0It786SyZ73ftltCTxfi7egUAbJEqcMi2DLS57Ux4/tFICPD9l1zoqdBJtlA3nK96c/pJI3e
+	1WGoeJMbjzvVmprOuXIQ3epiR2CGT+qmW9tR7wv8tZeK/hcMKf1dN8qDL8upBtUGRxPutWhc2gm
+	v6lwSQ1hyE+eLJKbVCs4tV94vLTbSFvfdjHKm+dH941LYUTzGUXi2lWy5uVU2L4Wkg2+wsjzEIZ
+	a3LRmIluRfs03QUN9p4JNcUW9bvyjBbkKckHW12TMx7TnU0lhmPFTIjhlldHrPCj0wQAM3dbyMi
+	TKuM7k5mQ9X3tCWmu9ZP+NvYU/dq0JQ=
+X-Received: by 2002:a05:6808:50a5:b0:4c4:9f7e:92ce with SMTP id 5614622812f47-57f93d9df0bmr2578272b6e.38.1796825859498;
+        Wed, 09 Dec 2026 06:17:39 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f95b42b31sm1699725b6e.0.2026.12.09.06.17.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 06:17:39 -0800 (PST)
+Message-ID: <9fda8573-e928-4d6b-ac45-52bc427c65d3@riscstar.com>
+Date: Wed, 9 Dec 2026 08:17:38 -0600
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,74 +93,117 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 4/4] arm64: dts: qcom: qcs6490-rb3gen2: add TC9564
+ clock node
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+References: <20261209132001.1163105-1-elder@riscstar.com>
+ <20261209132001.1163105-5-elder@riscstar.com>
+ <sashiko-outbox-258809@kernel.org>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <sashiko-outbox-258809@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On mer. 09 d=C3=A9c. 2026 at 08:33, Lee Jones <lee@kernel.org> wrote:
+On 12/9/26 7:30 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] arm64: dts: qcom: BAR4 translation fails for TC9564
+>    clock-controller@1004
+> - [High] clk: toshiba: uninitialized adev passed to
+>    devm_add_action_or_reset()
+> - [Medium] clk: toshiba: parent clk reference leak on rate mismatch in
+>    pll_register()
+> --
+> 
+> commit 71aa52800f2c08068f27365fca805867db36286b
+> Author: Alex Elder <elder@kernel.org>
+> 
+> arm64: dts: qcom: qcs6490-rb3gen2: add TC9564 clock node
+> 
+> This commit adds the TC9564 clock and reset controller node under
+> pci-ep-bus@4 along with its 25 MHz fixed-clock crystal source on QCS6490
+> RB3Gen2.
+> 
+>> diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
+>> index 6cdaf5d235461..dc62fc487645d 100644
+>> --- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
+>> +++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
+> 
+> [ ... ]
+> 
+>> @@ -979,6 +986,14 @@ pci-ep-bus@4 {
+>>   					#size-cells = <1>;
+>>   					/* Map 0x0-0x1fffff to BAR 4 */
+>>   					ranges = <0x0  0x4 0x0 0x0  0x200000>;
+>> +
+>> +					clock-controller@1004 {
+>> +						compatible = "toshiba,tc9564-clock";
+> 
+> [Severity: High]
+> Does tc9564_reset_auxdev_create() in drivers/clk/clk-tc9564.c (from commit
+> "clk: toshiba: introduce a TC9564 clock driver") pass an uninitialized adev
+> pointer to devm_add_action_or_reset()?
+> 
+> drivers/clk/clk-tc9564.c:tc9564_reset_auxdev_create() {
+> 	...
+> 	ret = devm_add_action_or_reset(dev, reset_adev_id_free, adev);
+> 	if (ret)
+> 		return ret;
+> 
+> 	adev = __devm_auxiliary_device_create(dev, TC9564_CLK_MODNAME,
+> 					      TC9564_RESET_DEV_NAME,
+> 					      aux_data, id);
+> 	...
+> }
+> 
+> When reset_adev_id_free() runs on probe failure or device unbind, it reads
+> adev->id from stack garbage and crashes while leaking the IDA id.
+> 
+> Even if adev were initialized, devres runs in LIFO order so
+> auxiliary_device_destroy() frees adev before reset_adev_id_free() runs,
+> causing a use-after-free.  Passing id directly as (void *)(unsigned long)id
+> avoids both problems.
 
-> Mark,
->
-> The set without the Regulator patch which does not apply to v7.4-rc1.
+Yes, this is a problem, and I will fix it by passing the
+allocated id, cast to a void pointer.
 
-It is based on v7.4-rc2 to deal with the devm_kzalloc rework that has
-triggered lots of conflict in next.
+>> +						reg = <0x1004 0x10>;
+> 
+> [Severity: High]
+> Can reg = <0x1004 0x10> translate into a valid MMIO resource without dynamic
+> updates to dev@0,0's ranges?
+> 
+> Because dev@0,0 is a static DT node, of_pci_make_dev_node() returns early
+> and leaves the placeholder BAR 4 range (0x84000) unmodified.  Translating
+> 0x1004 yields 0x85004, which is below pcie1's 0x40300000 MMIO window in
+> kodiak.dtsi, so of_bus_default_map() returns OF_BAD_ADDR.
+> 
+> As a result, of_address_count() returns 0 and tc9564_clk_probe() fails in
+> devm_platform_ioremap_resource() with -EINVAL on every boot until the
+> prerequisite PCI DT ranges update series is merged.
+> 
+>> +						clocks = <&tc9564_xo_board>;
+> 
+> [Severity: Medium]
+> Does pll_register() in drivers/clk/clk-tc9564.c leak the parent clock
+> reference when the oscillator rate is not 25 MHz?
+> 
+> After acquiring parent via of_clk_get(), pll_register() returns
+> ERR_PTR(-EINVAL) on a rate mismatch before reaching clk_put(parent).
 
-Mark please let me know if prefer it rebased on something else.
+Yes it does.  I will get the rate, put the clock, and then check
+the rate instead.
 
->
-> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7=
-e4:
->
->   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
->
-> are available in the Git repository at:
->
->   https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-regu=
-lator-v7.5
->
-> for you to fetch changes up to d339479e1aa758dd50f1a66f601ee144f6dc1d23:
->
->   mfd: axp20x: Add support for AXP318W PMIC (2026-12-08 18:53:26 +0000)
->
-> ----------------------------------------------------------------
-> Immutable branch between MFD and Regulator due for the v7.5 merge window
-> -----BEGIN PGP SIGNATURE-----
->
-> iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsZEbwACgkQUa+KL4f8
-> d2GfOA/9ES23QTL7BM0Fv5HC1RXYEewj+Tfsc0dE/z1kMz5COXenqB/yc5RSrQ31
-> GO8TQreu1rvu9oSX/isCPxEd7GthnXWaJcA1N/RgvrqOWa8/q9njZ0cIQsqEKXLm
-> TZmx2WVP0J8LL79GhuNkkUp690dmA1mhaogekMTT4fTuMRPuB5+nJ04Fn1p+uQkM
-> J3uw5hENLPNGP3TyWiyjyv/fDbFSsI+cnidfkcGpYfkaCua7NFdpXyjiMM/FQeMi
-> X+gHDRbydBUvL88a/e/FKNeEvOtfMyjQl0ilO7zLBYqXncycfir1UkMrO4ars32r
-> khsAjJZePzEEFP7OAchXbrA+DxKacop6dasjNB1PBomw36uukfZ/Ae/fvWOpf2zK
-> ghGRB6jQl5bakkH7pgLlGaFKIeNPZTIWCuFW/mPx37TAosgvcBT2NsJI6JMPsCVz
-> wn3gHcp0Q4Bdjslsh7y+6MAlgiQlP8XR1kMW1RaeTWPBRueYWEvFhEY+ckdzNIuT
-> uLQppSaaoNFLJdcdtt/PXjLu1zpcgnzZDLrXjhKX5pesGjvXhhuwLxEgeXF/tYay
-> UUy+QRh2SsxIaD8lQz7Lcrm/4/phX7JkzmAxTko7ITK5/YFd37y7lcb8YzJjls9E
-> 057Zfh320MnbYd3j5R9h87g+6F/JRe1DUkVVtbdWtoRamghPw70=3D
-> =3DPRdl
-> -----END PGP SIGNATURE-----
->
-> ----------------------------------------------------------------
-> Andre Przywara (2):
->       dt-bindings: mfd: x-powers,axp152: Document AXP318W
->       mfd: axp20x: Add support for AXP318W PMIC
->
-> Jerome Brunet (2):
->       mfd: axp20x: Constify axp313 and axp717 cells
->       mfd: axp20x-i2c: Fix i2c instantiation
->
->  .../devicetree/bindings/mfd/x-powers,axp152.yaml   |  29 +++-
->  drivers/mfd/axp20x-i2c.c                           |  26 ++--
->  drivers/mfd/axp20x-rsb.c                           |   1 +
->  drivers/mfd/axp20x.c                               |  93 ++++++++++++-
->  include/linux/mfd/axp20x.h                         | 148 +++++++++++++++=
-+++++-
->  5 files changed, 280 insertions(+), 17 deletions(-)
->
->
-> --=20
-> Lee Jones
+Patch 4 has two duplicate reports, and a third report that was
+expected (related to dynamically generating a ranges property
+for the pci-ep-bus).
 
---=20
-Jerome
+I'm going to post v7 momentarily, hoping to avoid anyone
+wasting time on v6.
+
+
+					-Alex
