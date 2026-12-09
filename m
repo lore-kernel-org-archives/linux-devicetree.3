@@ -1,74 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841396;
-	b=GbX/VrCfLTfR9iNcKEg109QyNLSApQlQRAPMkUtXRBIDUoPdYpdTlWUPxZ74K9LWhLs3
-	 flJih9/WO5DZHnSLQnYTlTQQgduXtoJU2mfJoNiYieSuUAxYo4eUU5etCf9SwUYSDg3hv
-	 Dj+06UqyvuYz4S+4mGS6QHKHnbTOdwRkTEYUq+SGNJrNspy/dOSryO6WdVlebq64qdDk+
-	 X44KPKCNgxLdAcNIbBTX85BZCYUkBtsLEd81WefFAdWfXQPPH/r7Wk2rQCaRBxZKjB9uq
-	 HaRDJs8p39WULrjT3SFdtxY5yWxnyiGcZMdB65BKRSYpfaYyA6QC9W3KKjjvDzgDVuA==
+	t=1796841459;
+	b=UaOIs2h+yM3FUG08uElrtHuLiWObquw5a+px/nmPO71bAD3RUPzNOVW817zlHTkEHRtw
+	 32EYRB+rx0/woqLY7yO8uZvCyi3Kd6CbUP7FVvpzCaFxNWcI0KelfINYdF3H007Mk8xYn
+	 vMlRV7zhmV6QfRu0OXinbjagN9ITXdxj8/3QRCQ2DVZ29O11dFR22UQ1A6r6T6KH+vC9F
+	 bVbQdFGp+n7WayIHFI91sJZq403U0fEY2p2+5w9M3oSHiATbr56eznB/WYlUt1Rg2CAQF
+	 m3b5q9fL+txKpBIfGNDWWw27wxWdkID4hpa2XxACw/aE37V6EujRoePc61DVAWP88Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841396;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xwPRF1SrbxX7zcxZkqScl2m18jSHFs3ZPYIQ3oG+NaM=;
-	b=vZkFYiEKT+Imjk1SZj4ckWGbZwfB0Kdo/ekHW1CN7BKnAIcGzcIPhx1TxHCNKMKISkLx
-	 JTA2fTKM672ZZ3D3lOpM7PXezEaAXERgLRVt2lF7eEmgxtVpPI5AyxwLRmZg+1bDQLSnB
-	 w4SAQb8ZDRPt97Pzv/AmMUwEHhU/eRTGeybQ64BqGOVhkighuYgDYsTZPO3+F2M5QJgbp
-	 7+ptxDVp/59DAW6ka+Dj5HUPpzLry4pGz5mOk05ihE4lO6kVB3Skl2EIXB2fuq8GhosaS
-	 IVmq3NDb6iZBXUMO3gg6LtR2T0SQVSH3XUafCI0FqC+ELTXOnZ1R8CvgnHJIdYRuLSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841459;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=mAs/VtC5LBOIVhmXjc7/gNTX/Lkay8x49xvswhZiRvQ=;
+	b=tvjo1z4uptL5B5vnvLgVI3WCO0OApczq3hJN4EuETfh3Fyy4bVUiS0K/LJqE+IH4fqaz
+	 bsnW5hpZi2FKe8KzTJaxT/GGz3YpVS0u5Da3QYdvkuVPFD5EMy82KHsRapu6JcqMuA+PD
+	 fFg0cxrM0BMEO9ixId0xrSvHD4GkCm9DuPHMCgOm1IhKXCUqk8TLpLP98Un5fzFNTuZzq
+	 MMIZpgKNfII4gfvwTyieFriqmgPOlfK0AGchj0CglqCoeVIRXrhnkPF2QiaIEnazgM+QM
+	 IFUYeO1DKIja2Yozkd6lroaCn9h4RGle74VKdol6/QTvXakK7P08hRFPH29m/LZuEFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5icHI6v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LttXBI6Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2200D606A31A;
-	Wed,  9 Dec 2026 18:36:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD7A606A325;
+	Wed,  9 Dec 2026 18:37:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5icHI6v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8821F00936;
-	Wed,  9 Dec 2026 18:36:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LttXBI6Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A6CF1F0092B;
+	Wed,  9 Dec 2026 18:37:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841395;
-	bh=xwPRF1SrbxX7zcxZkqScl2m18jSHFs3ZPYIQ3oG+NaM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=P5icHI6vBa7aB76xFAn5eyFg4T3UCV8tPU8Z8HAzVMCDj3wRgPPM0VpOZ+lgMSVMu
-	 DSlrRtNgz/wYLMgzOSaDi++xq8t2LFPmy85Uej9aU0KNVsATMDcpcTtH89D6G/GQ2r
-	 CNesdU9x2xl3C2d0tfo7mJYg63gDBDWc42KwC3ry4jW0i5+SNgCHFCsdAwY2gGF+u/
-	 lxj0Y4uCM0+i900xJdDqq7jdrhHuW9PG6crHcIl2/IbnSSpyfY93BG8L5kXjjbAZ95
-	 W60VnzUzqVNIm/9Vc/t8MzrtSz1QapLNjm7h7Wy7QPpJvC1SPkZNp5BAhar+WW5Z7V
-	 1ipEX5xNw6DIg==
-Date: Wed, 9 Dec 2026 18:36:29 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Damon Ding <damon.ding@rock-chips.com>
-Cc: Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
-	Amin Gattout <amin.gattout@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Alexey Charkov <alchark@flipper.net>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
- rockchip,rk3576-pwm
-Message-ID: <20261209-reunite-customary-0ee7bb9796ae@spud>
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <Ts7gRT1FR8WjMu8wwO-syA@sntech.de>
- <20261208-sharpener-shorter-987c41b2b587@spud>
- <EaL-0bImRs6JRp2icNWyxg@sntech.de>
- <5eaf4fd3-8b00-4457-99f8-516e9c5f1fb0@rock-chips.com>
+	s=k20260515; t=1796841459;
+	bh=mAs/VtC5LBOIVhmXjc7/gNTX/Lkay8x49xvswhZiRvQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=LttXBI6Z2KRGpYv4KVDZmxdC+BcnyFHILJL8Yg1os9zZuRu8ra/mbv3a2RyOTB005
+	 OTIBRNhnV1mpuouDK+aHyEyyhzrmTxyYH7yAD3CEq2GRde2VOlLeJVzALpqiYu/Z+u
+	 /l7TfVbV9fr+uYThSHW8UwWawWn1OPZxJwX6yGcIbzq2DuS8qp6nUrWbbgr3sGVl9D
+	 W5HVUnBB3lszxQFSkmUEmZM02CMbzyXmsbCkQbU+W9qxMTlK0I30wIO/6Z1j5htn/O
+	 2AtiCT/s5CIW8gKTEVim8vXdcNx4SbCZrpOWYAtQzfNuutGXxGko6ivMI2N6QQ1HvN
+	 sog+IF5wheTnw==
+Subject:
+ Re: [PATCH net-next v2 1/2] dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
+From: netdev-bot+sashiko@kernel.org
+To: wafgo01@gmail.com
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ florian.fainelli@broadcom.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, hjf3108@gmail.com, william.zhang@broadcom.com,
+ anand.gore@broadcom.com, kursad.oney@broadcom.com, rafal@milecki.pl,
+ linux@armlinux.org.uk, bcm-kernel-feedback-list@broadcom.com,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 18:37:37 +0000
+Message-ID: <179684145756.3148.5774758489448178092@kernel.org>
+In-Reply-To: <20261206193516.136771-2-wafgo01@gmail.com>
+References: <20261206193516.136771-2-wafgo01@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -78,52 +68,262 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="i9C4jmq9RCVBsZ/M"
-Content-Disposition: inline
-In-Reply-To: <5eaf4fd3-8b00-4457-99f8-516e9c5f1fb0@rock-chips.com>
 
---i9C4jmq9RCVBsZ/M
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-On Wed, Dec 09, 2026 at 10:35:20AM +0800, Damon Ding wrote:
-> > >=20
-> > > I assume the case where linux is the one turning on the regulator on =
-and
-> > > then wants it to stay on during suspend, so needs to pick !pwm or
-> > > similar?
-> >=20
-> > right ... didn't think enough about suspend - that parts of the clock-t=
-ree
-> > might get turned off - and only the individual clk inputs might be
-> > available then.
-> >=20
-> > So I guess the property in the binding is fine then?
+Low priority / nit picks for your consideration:
 
-Yeah, it (or effectively it) sounds necessary.
+- [Low] The binding says it covers the 'BCM47622 family' of SoCs and
+  names BCM6755 as an example (description, lines 12-14).
+- [Low] The binding defines no `clocks`/`clock-names`, `resets` or
+  `power-domains`, and it sets `unevaluatedProperties: false` (line 53).
+- [Low] The binding has a single SoC-specific compatible
+  (`brcm,bcm47622-systemport`), yet `interrupts` and `interrupt-names`…
+- [Low] dt-bindings: net: unrelated sibling mdio node in bcm47622 binding
+  example
 
-> >=20
->=20
-> Exactly as Conor assumed: the PWM itself cannot know whether it has to
-> keep working in shallow (OSC/RC source alive) or deep (RC source alive)
-> suspend. This really has to be decided at board hardware design time.
->=20
-> Best regards,
-> Damon
->=20
->=20
+--
 
---i9C4jmq9RCVBsZ/M
-Content-Type: application/pgp-signature; name=signature.asc
+dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
 
------BEGIN PGP SIGNATURE-----
+This patch adds a new YAML binding for the SYSTEMPORT Ethernet controller
+in BCM47622 family SoCs. The block shares the UniMAC with brcm,systemport
+but has a different DMA engine, so it gets its own compatible.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmfrQAKCRB4tDGHoIJi
-0iHFAP9MCPz5YF/YuJAuCRBi9LUxfKFdIBYClr1rHdsXUeUQZwEAhCZDKDEiCEFB
-SzWLf+IkKx2XKdhXEszBAQVh6P58+gA=
-=MWt+
------END PGP SIGNATURE-----
+> diff --git a/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+> new file mode 100644
+> index 0000000000000..ab489ec1a6eff
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+> @@ -0,0 +1,81 @@
 
---i9C4jmq9RCVBsZ/M--
+[ ... ]
+
+> +description:
+> +  SYSTEMPORT Ethernet controller in BCM47622 family SoCs (e.g. BCM6755).
+> +  Not compatible with brcm,systemport, the DMA engine is different.
+> +
+> +allOf:
+> +  - $ref: ethernet-controller.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: brcm,bcm47622-systemport
+
+[Severity: Low]
+
+The description says this binding covers BCM47622 family SoCs and gives
+BCM6755 as an example. The schema only accepts the single const
+compatible, though. How would a BCM6755 board put a SoC-specific
+compatible in front of the fallback?
+
+Documentation/devicetree/bindings/writing-bindings.rst says:
+
+  DO use a SoC-specific compatible for all SoC devices, followed by a
+  fallback if appropriate
+
+The companion driver patch says it was tested on an ASUS RT-AX56U, which
+is a BCM6755 board. That means the only tested hardware has to identify
+itself as brcm,bcm47622-systemport.
+
+If a later family member needs a quirk, existing DTs would have no SoC
+compatible to match on. Adding one later would change the ABI.
+
+Would a structure along these lines work instead?
+
+  compatible:
+    oneOf:
+      - const: brcm,bcm47622-systemport
+      - items:
+          - enum:
+              - brcm,bcm6755-systemport
+          - const: brcm,bcm47622-systemport
+
+[ ... ]
+
+> +  interrupts:
+> +    minItems: 2
+> +    items:
+> +      - description: INTRL2_0 interrupt controller output
+> +      - description: INTRL2_1 interrupt controller output
+> +      - description: INTRL2_2 interrupt controller output
+> +      - description: INTRL2_3 interrupt controller output
+> +      - description: INTRL2_4 interrupt controller output
+> +      - description: Wake-on-LAN (MPD) interrupt
+> +
+> +  interrupt-names:
+> +    minItems: 2
+> +    items:
+> +      - const: intrl2-0
+> +      - const: intrl2-1
+> +      - const: intrl2-2
+> +      - const: intrl2-3
+> +      - const: intrl2-4
+> +      - const: wol
+
+[Severity: Low]
+
+There is only one SoC compatible here, so isn't the set of six interrupt
+lines fixed by the silicon? With minItems: 2, a dtsi that lists only
+intrl2-0 and intrl2-1 passes dt_binding_check. That dtsi would leave out
+the wired INTRL2_2..4 and MPD lines.
+
+The minimum of 2 seems to follow what bcmbca_sysport_probe() requests
+today, rather than what the hardware provides:
+
+    priv->irq_rx = platform_get_irq_byname(pdev, "intrl2-0");
+
+The list is also ordered, so wol is only valid as the sixth entry. The
+WoL interrupt can't be described unless all five INTRL2 lines are listed
+too.
+
+Should minItems be dropped so that all six interrupts are required?
+
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - interrupt-names
+> +  - phy-mode
+> +
+> +unevaluatedProperties: false
+
+[Severity: Low]
+
+Does the SYSTEMPORT block have any clocks, resets or power domains? The
+binding defines no clocks, clock-names, resets or power-domains. With
+unevaluatedProperties: false, any node that describes them would fail
+validation.
+
+The commit message says this uses the same UniMAC as brcm,systemport.
+brcm,systemport.yaml documents a main clock and a separate Wake-on-LAN
+clock:
+
+  clocks:
+    items:
+      - description: main clock
+      - description: Wake-on-LAN clock
+
+This binding has a wol (MPD) interrupt but no matching clock. The
+companion driver also doesn't use any clock, reset or PM API. It relies
+on the bootloader leaving the block clocked and powered.
+
+This may well be fine. bcm47622.dtsi only has fixed clocks, and there are
+no BCM47622 domains under drivers/pmdomain/bcm/.
+
+If the block really has no controllable clocks, resets or power domains,
+could the description say so? If it does have them, could they be added
+to the binding?
+
+[ ... ]
+
+> @@ -0,0 +1,81 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/brcm,bcm47622-systemport.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Broadcom BCMBCA SYSTEMPORT Ethernet controller
+> +
+> +maintainers:
+> +  - Wadim Mueller <wafgo01@gmail.com>
+> +
+> +description:
+> +  SYSTEMPORT Ethernet controller in BCM47622 family SoCs (e.g. BCM6755).
+> +  Not compatible with brcm,systemport, the DMA engine is different.
+> +
+> +allOf:
+> +  - $ref: ethernet-controller.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: brcm,bcm47622-systemport
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    minItems: 2
+> +    items:
+> +      - description: INTRL2_0 interrupt controller output
+> +      - description: INTRL2_1 interrupt controller output
+> +      - description: INTRL2_2 interrupt controller output
+> +      - description: INTRL2_3 interrupt controller output
+> +      - description: INTRL2_4 interrupt controller output
+> +      - description: Wake-on-LAN (MPD) interrupt
+> +
+> +  interrupt-names:
+> +    minItems: 2
+> +    items:
+> +      - const: intrl2-0
+> +      - const: intrl2-1
+> +      - const: intrl2-2
+> +      - const: intrl2-3
+> +      - const: intrl2-4
+> +      - const: wol
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - interrupt-names
+> +  - phy-mode
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    ethernet@80400000 {
+> +        compatible = "brcm,bcm47622-systemport";
+> +        reg = <0x80400000 0x10000>;
+> +        interrupts = <GIC_SPI 96 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 98 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;
+> +        interrupt-names = "intrl2-0", "intrl2-1", "intrl2-2", "intrl2-3",
+> +                          "intrl2-4", "wol";
+> +        phy-handle = <&phy8>;
+> +        phy-mode = "internal";
+> +    };
+> +
+> +    mdio {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        phy8: ethernet-phy@8 {
+> +            reg = <8>;
+> +        };
+> +    };
+
+[Severity: Low]
+The example adds a top-level mdio node with an ethernet-phy@8 child.
+Its only purpose is to give phy-handle = <&phy8> a target. That node
+is not part of the brcm,bcm47622-systemport binding, and this schema
+does not define an mdio child either.
+
+Documentation/devicetree/bindings/writing-schema.rst asks for examples
+that implement only the binding being documented. It says examples
+should not contain unrelated device nodes, such as the provider nodes a
+consumer references. Phandles in binding examples do not have to
+resolve, so dt_binding_check is happy with a dangling &phy8 on its own.
+
+The extra node also makes the example somewhat misleading. A reader
+could take the bare sibling mdio node, which has no compatible and no
+reg, as something the SYSTEMPORT node depends on. They could also read
+it as the MDIO bus layout on BCM47622, which this binding does not
+describe.
+
+Could the mdio node be dropped, keeping phy-handle = <&phy8> in the
+ethernet@80400000 node by itself? Other Ethernet bindings such as
+cirrus,ep9301-eth.yaml do it that way.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206193516.136771-1-wafgo01%40gmail.com
