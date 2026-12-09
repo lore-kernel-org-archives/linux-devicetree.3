@@ -1,146 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.113
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.77
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796813890;
-	b=DbIQuLoHFkDOzDrFlX97PDxSwxYfb9iN+K5WUoKlAFCvIcDpcyamUvGRQQqTFtgxOBTy
-	 8O4/P1/wf0XIXa/oLME76tZT2KVxlp8MDMghVKy8CrDTl0tXpuG0VEpE4TPijqJUOSiJF
-	 Qcw81WERCJ1FCi3kkBdPSnGWMFZviFvprFUzvkDjXkVi4sLbu53YjSNrH1w0gJQotbEse
-	 32ONBvoSXwXpBA73ng6nr3eUz08NEmNvbwoIq9O3mGZAD85uxJ6bsz3nXoUpOHXBn8wDg
-	 r65QFQTg1Z2Uxpw6Fe63evafGqMF8pQvtTjc+zR5Um1UsQ5R3WA6idxNDgmzIwaMGzg==
+	t=1796814087;
+	b=bhy8LC1rqpUBowYMhGYqUaI8AnDuX7dxy8tj4h8CbL+8PzyQLvmgL5IvFrx0nkaSqJeD
+	 d+mAYUx42guQBwTOYsHTAcLaVk9G+Szz1uprUv1j4hznnMEAa+0QfLcZzeYdt7mxi8ynC
+	 wCY+jjSCxtyYVrxnc6Q6nrEgkc4cDyNWMJPooikpVDCzFNZfi4Z1G+q7/FFXRptOnzAQF
+	 SxnRN0b/k7mDSohYcOnIGkucBRUNu9ztKSVNPR6RAfn5/bhoKyjQdWc2bMKhmdT6n8afe
+	 w3FFv2uJnWIf0nWvuqmvLvUIUPqlCckvwPCwot77uFmANgbQn6oPNww/1xo8G3dJkJg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813890;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814087;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fE+fRzE8XBvBO7K2pZQ+ARG4AsWCzqmim4Pwovj39lc=;
-	b=EuR8haVRXUP+oDEd5LKKX2MSoLO9Iik9wBuJzsJcQ/gyMPSpQHWTPREGEY8Qc5mkb2DZ
-	 Api/H7jqRXuL3DH1H2VkZGibaOtzHyFyWTFrTdnVZCPqDDsn94Quf4/14vsfukib6YrnN
-	 T83Q6TwObozU+H7cPAu6B3VoILQHWtzcbJVm33e1WuZcwKZX9vkRt1/YhircaA5HmNO4i
-	 g42ej+g1a+UQbxJG9y656l6NHtOWvO1KFtEJs4xIsTEoiqOO/V7DWho+3L1jKG1mEyPp8
-	 ToRHCqSLpozo+EKIoVtyQu2wKnhB90FkTufWKwmM7lHLK60i+7qF77/4cIO7u926qQQ==
+	bh=oH2YF7UYATspagE/g7z3KBwCvIcKku2rRb7dOX1IL2o=;
+	b=C/hesieeiBm/q3ESk2q7+M8A8Nt5HqFkrhnbxdZ1inviryQZ5QbOSv8inhPTmUa5ozdA
+	 GM+8odiEdbkB80zkNHncu6FdIIRSNyPjOEDJjN4WF265xnTl4bGZKfsRA0egABRSEvJhb
+	 /z+mmradFNYJrgEn2tzytxQsArLdOw92YFLaiYL0tG871PQgSF3RmG5515X6gzywYxD1y
+	 Jd6UMgikWhaEuJbJVv8NHK+LfRotd7julzV8sUrwWqu8PWxHfzWILUatbeGFuKuOs6TDD
+	 ntq2OaECdHxU6ZPWLkIHSPbD0X5bq2gDAHMvJk2ZSA++r2myVlKVM+68V1xkhIALxmQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.113
-Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (mail-sh0chn02on2113.outbound.protection.partner.outlook.cn [139.219.146.113])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=Upenl8L6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.77
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023077.outbound.protection.outlook.com [52.101.127.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB71606A31D;
-	Wed,  9 Dec 2026 10:58:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DB71606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=LjWh4H+k0x2RT69W3D+/l23fFR85/rjUsJtIKtEo79DUS8PVbLaKq/xbbDKGAe0r8QpFmopBaa8ez4GDDItKWbkp10xncvhBNkNYGzR18j8Y8fCMIigltwuVLfauQCFRkMmb//AGyDv5AQFbrwS0kyi4WkNqJsE2R30wsOdjFXSu/2e+saiAHfF/FDJas60w60oAeLXcZQiItzP0zDyeIsV4x1P/whwrwCrGB9+iWEvrIzzao/OJxyK1Sxkmfjr58TKgmWJ4isqbPNz9MxWCbJqHTdVxfhstiR7eH4eofRRLSfDWIIllbvn1EbBC4n0dhzQaUz7/ed5rVyolwbOrYA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5F79606A31D;
+	Wed,  9 Dec 2026 11:01:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5F79606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=Upenl8L6
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=akWjYe1oBfmYh54Uij4girlhqzCLFbSAC5R1sYCGkhQ2QrO5L23nAnMEaskLH7isGudnpmzH7iIB4GpiIVo1MimHzNZ0woADszR0ga4DtD6hskTgyHGyW5URLrzXQgLtzuyqkEuu0LlapWon7+gUOWv6km5tWeQGrLs6THls91iy3DFAcfYpb2fNJr4Lcw0lM0QXM71daeXTABlMKAdWpEx9PtphNRGxc3zSMynZsOHCZzzL7gyNcggUS1cjQt6GW07Bm/lMysUPiYVQ9jjJsPcduIUxEsi0L6efFE0MMV99QKPuWH/k0YOlK2aIwcCF1SvKxYooFPiVMyTEq4T2Qg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
+ s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fE+fRzE8XBvBO7K2pZQ+ARG4AsWCzqmim4Pwovj39lc=;
- b=FM+zhMh7GxnB7Xn+zA2qLKRqK2sJd5BLuWeVneYCehMg7RkpJkQvfAEWqe7nffixdnE1U9vcNiiwC2jfUZ5DdWDa8l1ZyhUMhJDARRGaTTjHepeP7eYdN29r/2aHBKmNysOA7jy4ADf1fIRQ6ygdsFVvDJK3N1huNrnd9LP9z/ltiyph6PnUHiQqW47cn1+HP5FinQdmKsd03MUaGSYSE/5kImzCiVT2dwC9Ye3xF4prJR5nt9GTASFqBHAtLOuDTTlgS+2cssxhd5lfBS5Bo3Wm5n4ElgazmAeDG38Ve3usrBpsUgP3bl/yMAxgp07YDf9MSi2iak2oZ8hoc3Wu3g==
+ bh=oH2YF7UYATspagE/g7z3KBwCvIcKku2rRb7dOX1IL2o=;
+ b=BT3/5gJw3RXr/tQ39c28EUwkSFqU9TfQG3HOnFLRbZ5AOGHDHnyYC2y5r7B0nYNR4s9Kd+PIo6VCiBH6OQXk82nU7aGFIVRzIT0EssA4oHZXlbL1CpCnNEMPt9Gx0wdQIs0jj7HwAGCHGU2WpPPt+Xy8WGW+zlw9FQ0vt7cao9pBm9gVJgqp/+zermB/KVNxigYJAIPgyURv0Y7/ZQ7sKMCy7DGZfqp0y1+7ZnOd47DuVwYjUbdARtfyjCWRymqcgy0smnQCB8/r8xcV74QnsZRry18lTJkTxS540+D3EQgDMlK3myhBzDKRH4ggOhN1z55SRiV+45tIImu1kdr03Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Received: from ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:e::7) by ZQ0PR01MB0952.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:c::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 10:57:57 +0000
-Received: from ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
- ([fe80::d777:e23a:d111:5fa1]) by
- ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn ([fe80::d777:e23a:d111:5fa1%4])
- with mapi id 15.21.0688.013; Wed, 9 Dec 2026 10:57:57 +0000
-From: Minda Chen <minda.chen@starfivetech.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Thinh Nguyen
-	<Thinh.Nguyen@synopsys.com>, Rob Herring <robh+dt@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor@kernel.org>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>
-Subject: Re: [PATCH v4 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
- adapter register region
-Thread-Topic: [PATCH v4 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
- adapter register region
-Thread-Index: AQHdhtl9ErV/0EvRSECeVwel6ZoQH7dUWmoAgAAwLWA=
-Date: Wed, 9 Dec 2026 10:57:57 +0000
-Message-ID:
- <ZQ0PR01MB111159BDEF2BFB3A563A8A27E6552@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
-References: <20261208060048.53286-1-minda.chen@starfivetech.com>
- <20261208060048.53286-2-minda.chen@starfivetech.com>
- <20261209-sceptical-nano-mink-25ade0@quoll>
-In-Reply-To: <20261209-sceptical-nano-mink-25ade0@quoll>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: ZQ0PR01MB1111:EE_|ZQ0PR01MB0952:EE_
-x-ms-office365-filtering-correlation-id: 96ee800c-67ba-4884-face-08df55e3489b
-x-ms-exchange-senderadcheck: 1
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|4143699003|22082099003|18002099003|261022075727099003|56012099006|10067099003|261028144727099003|261026140227099003|261009223027099003|261102130727099003|261022105027099003|38070700021|261026121527099003;
-x-microsoft-antispam-message-info:
- IW09LxkoYtOmgb0Fl9gJ0ugehBPvJUzz/k0r1VyibVhXTSGNVitVah67cS2vVa6XNfZY4KEwL6UwNMwU8R4105cZHr91/rBtew5rLGK8mY71EAffsWDRxz2I37QUxI9MkcB4GCcK1p4++6vuK/YIyQCJz8kcklbbJF0hCxiytGylyynpPkoSiCfccdaZrPnEsYN7gzDgdgaMCT8gF9ckGn82GaROsOQR3hDYaWY9TRJdis5DxJKE/dDR5INyfiuiyXMmJptHgYqcfI72QwHGFTgUtJ2Ksc50s/iIfdAieTbmgAJT1Rzptrh+R7lJhUKLmi9/Y50BNYe1CdJu4ZVvVT/Ek1t9Cx+Ufdll/w2RDZReOMIJnfWYjCZAYd0y3gG2lZzYxY9esAYEKPtBmMlEbrQZrAaEu2cMPkcDMiWTQT9Sr1rlBqKX5sBohhecJ7nf99h05sf3n36G0FuJ70xR7C+TolfHBhCehWMxtbdoEuEy34wK2M2Hr2MMErQUDVvHSb8fIFYSF59/8Ek1ujtqX+dcL8xFGyJCT4342mzmy5m1ovbH2nHR7aMnPIXs6c8t
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(4143699003)(22082099003)(18002099003)(261022075727099003)(56012099006)(10067099003)(261028144727099003)(261026140227099003)(261009223027099003)(261102130727099003)(261022105027099003)(38070700021)(261026121527099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?RTlyUStoclpHL1l6RXBiN3AyeWpUaC9mcjl3S3U0ejA3OFNXTDIyRTZoNnNw?=
- =?utf-8?B?cExJaThkNk82RHIrOENVWXVHdlNTSHp4ODR5aVloVDRtNXV4VTlxV3RPeXNT?=
- =?utf-8?B?OWVoK1lvL0g3T1dJU0p1MGs4ZVhkOWh3VkM4SGd0Vys3QjE3eTlmNUZMWXpH?=
- =?utf-8?B?TUdzMEc0bVVVdWpIMDVyM1AxcVd4Q0RkZllRcCtvb0ZuUDFFSEl4TmxnRS9O?=
- =?utf-8?B?MU5XaGpkV21xT2hwNStUVlBRYSsyeVVGd3J5cFAzMFN5Qm5sT0t5RXllWTBq?=
- =?utf-8?B?aVoxWGJvUEhMSjgveHhwWXhjMTNzZGo3dlFXaDlsOFZFR1BIK2IwZzlTalJK?=
- =?utf-8?B?WnloUlVackMzV21qUnpCWC8xVGU5SmFGa2JMVDhOUUMxSUpFbm5SZHZnT09v?=
- =?utf-8?B?VktDeWg5YWlqK1E5QmN6a3c1REhoeVZoL1MrbDNFQVZQZStMSnAxMEZUMWU1?=
- =?utf-8?B?R2hhNmxCMkdxTFE5ZGtCeGI2RDk2c3lUaHBWekoyUmdzR21Lb3FwOThqQ0ZJ?=
- =?utf-8?B?L0d6MkNaa1Q0c1p6OE9ObjdZZ2tncG5jdThCT0NiQW5Sc1YwcUpKdFBRQ3pv?=
- =?utf-8?B?VnFPNVRvWGhGOHo5Y2Z2TEwwSEduc0lFWTFCdUNPMUR3bks1NWZIYjR3Nk84?=
- =?utf-8?B?TGhNY1pIODBacHVQdStmdEZiZEprT2p6cWNzdkc0THZnSzdaOWc0QTNHOGd3?=
- =?utf-8?B?R1B0bmNKOFR5UW41eStVS0F6TmVXMUNjWjlEaGNtWm56MWQ4czVBaGcwdlZE?=
- =?utf-8?B?amdsTkxjMVBBNXA0YzZVRFJ4enBKK090SWlTaFFvb0syV0hGbGtaR2tuUG5z?=
- =?utf-8?B?SUphQk9LTmNLWENrUlFWcFRZQUZsd0JNaWJjYW04K1VhYzhrdjNyVjU2MUxN?=
- =?utf-8?B?aCtIUUJ2cENjNysyMk42U2xSK1V4QXNHK1FBdFQweHNBbmtyekM3WFptVWFj?=
- =?utf-8?B?WmFPTk1YdVBJODVqZC9EYU03Qk9FZkFVYzI5Q0I5UnZ5OFpnQ3pIaW1HZmJs?=
- =?utf-8?B?UW5jS0owTnhDQWN5eStoZnJaQitrdjNZQi9kVlVyay9aWSt1Q0grU2VYaG5W?=
- =?utf-8?B?bis2allIdm0wSytweW9qMnlLTUNleHRPMFcrTUJacTl3V2hhakRkMytCRXhF?=
- =?utf-8?B?b2JnWG9paVZ2QVBtbXpSTGlOYTE0NHNHc1dkY3pHWlp3eVIrL21OR3FvRWEw?=
- =?utf-8?B?NGw0TVBXU3ZLTERoL1RlaE85SkhyQlcyakNJVVd5bmJXdnI1MGRRZE02N1d0?=
- =?utf-8?B?WWpuclV0di8xUGtXclJxU2h3VVdNUVZuNXlHVG51OWFhaXQyTndzTEFtT3Nw?=
- =?utf-8?B?NmJxR3FzY3NqS3RnbXNPcTNJZ0o2WlV1L0JxYUszcXNyak5FOElBeW9sYUpY?=
- =?utf-8?B?NGh6TGliL3I2YlNRd1NRZHErZTNFZlg2c2ZieGMyNU5Vb0xUR05weDNRK2Vn?=
- =?utf-8?B?ODNDRXBNNEo4S0c5Mi8vck0vSGhueDM1WFRTREl4Mm5uRnRzeERwb3Vsemtn?=
- =?utf-8?B?SHFnUnpoOEl1WFl1c0E2K0NvY2xGOHcyeHQ4a1FnWmZ5a2VPeDJCcjVDUDV1?=
- =?utf-8?B?L3c1QnN6d3pQTUUyY1NVL0RDT0l4dUtiUFM2V1BzOEVTK3VQZHVyRFU4cFdY?=
- =?utf-8?B?T3NXd2EwazRaMGw1OWxyWkVVK1JTZGdSK0hyRk1XNjJLQ21IdStpRFV5OXpC?=
- =?utf-8?B?OXhDbnV5dk42UXc4UHJOb25XZUU3R24zT3V3ektKK1FKdHI1dmtsMm9WYzBB?=
- =?utf-8?B?M3lTS0dsc0ZJclJGNFZGRncxclF5QWhJdyt1NVRxVjBtR1NqWmgrY0tDSUYv?=
- =?utf-8?B?ZHNwUmo2TmJVUHE5QTk0NXlWY2VZZk1uQS85YUIzYVI0Vnl0azR4N05IVGZO?=
- =?utf-8?B?K1F6dDQzOVY2QU5xaGN4M1NoRS9tOTZzNTBINHFORVd6Ync0VVUzTFJGaVBx?=
- =?utf-8?B?NUhzbS82eDJFcGQzd0pmUjNLb2hqaU5RUlhQUGtNcjVKOGlWMnVpcndqcDZW?=
- =?utf-8?B?UGlmNENvMTVtUjdtZ1NlN1FnOElVVDBHS1dCdzZ1SDkvNmpTTWpGR0h1QXZ6?=
- =?utf-8?B?bFNnVk5wQUI3bm0yYWlSZTU4cTNFcnRiVXhrNmUveTdmdCt2UmJMZllqVGJs?=
- =?utf-8?B?SHFlSno1NVJvVU5UVzdNMHlXSkxFKzgzYno1bDd3RzhoSXJCU3Yzb0t5STUw?=
- =?utf-8?B?dlBFNExNdlY4dnhpZXk2bHRkbDAzdTBzTHNGai8yTThaYVdDcVFMVzVLU3hB?=
- =?utf-8?B?QTNUd1dlQTU2VTR6ZUhQekQ0WHphMWd2bFZueGU5SWtocmlHMis4a0pTVmI0?=
- =?utf-8?B?S3BOaVRHYjRaTHhtcXVMaXhRZXR2VC93MFYrTW9udjU5eFFhaTBpZz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=oH2YF7UYATspagE/g7z3KBwCvIcKku2rRb7dOX1IL2o=;
+ b=Upenl8L6amc9aG/yRpN4lnOe4rdUMc+HeEjSMj4ZWLWQmfLpdCnNctWrKcxP3WRC3kUiBayNT+THiS+V2hq6cxmEW2GD16q3CVte2bislRidA2WoVgN4ugMTyvAFDQv1aRnpfP45Ecmjm06+iFV8lqSrJdqSGni7IOLNcjFlHZosRgs5Z63qPwTrf+X2ZASb7Qm+l6n9gJjOngdJJsg9UyyV3H3g0ltvxD2KBpRNyCjvQZ7boTNwETIpFSE3fqDBaM9MDEpuKkflqEaB4qvWOujFPUmOY1rxjF7F84EiUeVl8Rhdi2zF7Viz0eXpZItmU8T1Na0L+hog6NnpAFUk0w==
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
+ by KUXPR03MB9364.apcprd03.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
+ 11:01:23 +0000
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506%3]) with mapi id 15.21.0662.012; Wed, 9 Dec 2026
+ 11:01:23 +0000
+Message-ID: <efa05581-06e3-43f6-8a01-5dbf504967ae@amlogic.com>
+Date: Wed, 9 Dec 2026 19:01:19 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC RFT v3 13/13] clk: meson: pll: Remove the dedicated n
+ parameter
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org
+References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-13-f85a4460fd80@amlogic.com>
+ <179631186464.3767986.17231959955084064873.b4-review@b4>
+From: Jian Hu <jian.hu@amlogic.com>
+In-Reply-To: <179631186464.3767986.17231959955084064873.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SE2P216CA0071.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:118::13) To KL1PR03MB7149.apcprd03.prod.outlook.com
+ (2603:1096:820:ca::7)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -150,43 +103,154 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: starfivetech.com
+X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|KUXPR03MB9364:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 72a04002-fa78-4eb0-a787-d4d3c8208a1d
+request-id: 861e02a6-35f1-4c77-683d-08df55e3c342
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|7416014|376014|366016|22082099003|18002099003|56012099006|261026121527099003|261021123027099003|261022105027099003|261021121427099003|261026140227099003|10067099003|261102123227099003|261028144727099003|261009223027099003|6133799003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	i59O2Fet0yDz8TW77Rj10OUTm3A1bM1CTWaderluJ37DKjFfhcR5ZzFOr4DqqPRd9cpPAEuqPaDWb5ylbHDcqyDQyPXHkqlZZrC0AvS6ktD6ZxOWK6ZbcfPhkQmNOImUXSm+EkagT833Sl9tHMiQ85MNTwmPvacVNTNA/n3RlYJqPzSX27n8C1syAKDARKZK6wsabL/LZmkASZ5jX+LxqQV2mLSlHScBD1sRY05zCwU9IrkKC18Wt8XQOBUvEfVW5N2OTa9U0U9GZsRYJ935WGfSVjZ7KWc2CO9O0LNPakIuWkfvbnR/IVlOE1sTKsuCEatZ4vHvqoYlNN0z0ts0Lo2fBq5ZC2tgwODxjENbzEfcfrAnouKvIAgUbb/Ya9U/dWwej+guus5pxvXvSF6sqaTpUdXVmZZAurwduzar8hdF/NWqdIfG1QjA+6mwYZ/VrgpFPCWZjZAxSHzelTMdFTIzFNQkTQkjlUG/k06wHSGQcZbDVDpDYqWdwWS3yWylDVzbyrAKXZ+ElXc+CJEFXgS/fIsc7x/NTVXdHvJMz5oqLVVECcZk2Ol/NJ6ViCTr1DBtxjru/H0UlKD5JUoTcbk0jtfSCUe1IngLDqW2XRblh+xV+F6tdpYQSPUk/h0ZtxJy3HVjAgvVn6pM/w2eBwNufqBpwGld3Gfp0skJxXY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(366016)(22082099003)(18002099003)(56012099006)(261026121527099003)(261021123027099003)(261022105027099003)(261021121427099003)(261026140227099003)(10067099003)(261102123227099003)(261028144727099003)(261009223027099003)(6133799003)(11063799006)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?elRSQ3dDZXE2Yi9PNDlHS3dKUHozOW8vZzhvWHBkY1dzUGtoemFMODZ6d2gy?=
+ =?utf-8?B?ZEp6SHd3Z2U0WEJ2TzVNb3g2djlEdHlNSUFtb0tmRDhtd2IzV21wL0RtNjN4?=
+ =?utf-8?B?bkVYUWNoQTBTN3h3aDV0cWd3dEViYmVqbkZUSUtEVlg3SGh5NUNNa1pTZ3Jz?=
+ =?utf-8?B?WUJwbG9KQmp2YnNjSDcrYVpBVStTRmFlUzJoeDZKWUFkai9BWnRZWjJKbEVX?=
+ =?utf-8?B?RTE4TXFWVXJYdXdmcmx0eFVGQk1mSk90T1BJbWZ3dnVSMEUxempYNnJvbmJv?=
+ =?utf-8?B?TDdSZUtBSEYxUUFwY0Nkb2RLVnMwbjBWUU1XdE5Hd0NxckYvdXBKU0wxSmRx?=
+ =?utf-8?B?Y0tOMDVvRmtNTVkrY1hpNDRObFFTZlhWK3lYNWxtOTUzSTNBemsrNHBYTytu?=
+ =?utf-8?B?UlQ4NjcyanNhcGROSVdrT2VYMyszaFFHRnBiWDNLTkhrVUpVR1NZRzdCSjl0?=
+ =?utf-8?B?ZlVBVVNGU3UxSG9rdFdkR0U3RC9kWDIvSVBucUh0U0l2UEpFNnRBdUpLSnBM?=
+ =?utf-8?B?NGJFSzJjKyt3Y3dkRGNrOG55bUljMm5vSW1CMTJobnpla3NOMjFVNkVxMjdm?=
+ =?utf-8?B?OU5mYnpKR2t0M09UNmdRSmUvNHZEVXRlQW1VWVNjTk5HS1c2V2RmekpkUWFM?=
+ =?utf-8?B?eEFtZVR6WEhJRlQ5L1IyRnJKOFdhNWNHTFJSM0VycXF1ZGF0UTkzeFdsYzBD?=
+ =?utf-8?B?TUxLMGk3U0JORXpLaHA5d09aVEpRYnByVUY3dGFtRlNLY0lpOTNmV09Ja2w3?=
+ =?utf-8?B?NG5tM3JRdWcxVURYVy82Q1B2UElUZTV0cStXTkRGdFJmWFpZSEt1dDNQY2hF?=
+ =?utf-8?B?dzZwOFNacm1md0Zmb3NDbC9HdGNieGlOOVk4N2FpWnFUOENwVUV2cWlTeHY5?=
+ =?utf-8?B?Y05NWUUwZmE1QnphN1FqUktxUWVoVENYOTBZZEhub2lhSG90YmgydXFORWM0?=
+ =?utf-8?B?MjlEZ2xMTTVvK3l0THF6N0NMODI4OFhsd3IrSkRjS2ZuamUybzdiUGxCK1d4?=
+ =?utf-8?B?S29mVkhrQnpGMFhNRU5JT3NNRm9XcVhOWXorYUNsWVNVTElwUUoyeVdwU3k5?=
+ =?utf-8?B?VFVkMll2cXF4MW9WWG11MUJ5d3Rpa1VNaVJGdlpUcFNublFleWtPa0JGZFhL?=
+ =?utf-8?B?U3pKMFJhNTlZcW0rQ1FNM25TTmY3Zk9FRGlRL2pWS3A5OXRBQ0o5NG1xV2ZE?=
+ =?utf-8?B?N29YT2xYK1F5SGtHTlBTNzdweWNPbzVlNjd3UnZkNklVRWk1djNQVE55U2Rp?=
+ =?utf-8?B?dlBXU2RNUzdUY2c3N0M5dTI2ZjNJdVdRM2o5ajlyckpSM3pKK3ZKMVpKaW5y?=
+ =?utf-8?B?d2Z3ZTRQYTZpaS8zRFA1SEx1bFpFZXFEdTEwa2Y3WGd4VWwrUmJjMENSRE4x?=
+ =?utf-8?B?bkRLb1labzdQZU0wMXM0SnFNaHkxSVRzTkJnUlRmSFp1QTVjekE0Qnl5M2Fl?=
+ =?utf-8?B?NVMwOTFjS0Jsa3g4Mnd1QXA5MlFmZVRxS09zb0Vza0VHdzl0U1Nhb2N0bm1a?=
+ =?utf-8?B?dW5LOXhGUHBpRWY3ZlRpaFpaRGVWTThyRXFJbHNDN2xSWkthSGpKWE5UUG5U?=
+ =?utf-8?B?cUVMcm44OHFNc1RRcnZySW1NdDR1YVNsQVFGUEtneE9yOTVmaElTQ1dPcUVK?=
+ =?utf-8?B?NDBqZjlzNWtSK2VhSmdUbWgrd2dqSzJjZlcwYnU5RHNDVi80bktNVlBNUVpl?=
+ =?utf-8?B?U2VqUG92NXMvYWpBdTRyMHlKemwzMXgydUJ1OEVCRDNqejNZT2gwcHRnUGcy?=
+ =?utf-8?B?M2paYWptb2NkNHdjU2RtUTNsYUJmNWJ6WkMyOGVxaDFpdi9kdHF2MkwyeU5C?=
+ =?utf-8?B?ckNFOVAzWGpUZG1FR0dyWlBHc1hoRWxXR1VGTjBqN0tMQjEvbTZrSEJIbHNP?=
+ =?utf-8?B?TmM0SUtSdE8zTXFMMUgvYVNNUmtJKytEM0dlUHB3V05BZ0I0TmIxS3hYOHVF?=
+ =?utf-8?B?c3lldGFnS0hIbUJjcXN3VnBzaGJ4Uk9tVjFlN3RON0UxekUzL1hYVko5QlE1?=
+ =?utf-8?B?RE5aWUs1S1c4ZmkxRVRtczk4WUFoZ2owUHFTUmFzS0o5ZjYzTGZUaDBrN01E?=
+ =?utf-8?B?NjBlQ2grMXhuRFh5TkpqV2FJTTZzSGlvTy9VcGh2RW1TblMrQmdnbVpXUFAw?=
+ =?utf-8?B?YitCSGVqYUU0dWhyYVBDZGNiRWprWGR1bVN6M3p6bVAyVFNoUHpFUEYyUG5P?=
+ =?utf-8?B?VWNNUXRDekROUWlkNzlPYStnSVB4a3NtTkE5L0ppQnBrRnpzb1JKV2JJa3NB?=
+ =?utf-8?B?UGRPejE1RzR6VXFDT3NyS0FnemxLYStqa091NEo5TTFRWlZ1Qm95SHI5SHFr?=
+ =?utf-8?B?b0l6ckptOUtkeTRhNFREMlh4a0VDTjBvQjlmN24wTzNtU1RiTldkZz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 861e02a6-35f1-4c77-683d-08df55e3c342
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-Network-Message-Id: 96ee800c-67ba-4884-face-08df55e3489b
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 10:57:57.3845
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 11:01:23.3259
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: FMRTBBiTAIgzLnC7vVNfQOF+qOfTY9MLCQs4xx35TOgp1IGegpWr/QypRl/9evpvyf+j1C+fXUO/9w/PkVUF7BMhNVhMU0udM6xFhmQqOLs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ0PR01MB0952
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: C8mQGVTPRRoCJ1rWNLQE0ckPe2EkdhcRA7qw+KATbnkxIyDqnrYlZvHnAQf4GR/DCY+eo61HP1YYWXCh5IxRKA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR03MB9364
 
-DQoNCj4gPiBkaWZmIC0tZ2l0DQo+ID4gYS9Eb2N1bWVudGF0aW9uL2RldmljZXRyZWUvYmluZGlu
-Z3MvdXNiL3N0YXJmaXZlLGpoYjEwMC1kd2MzLnlhbWwNCj4gPiBiL0RvY3VtZW50YXRpb24vZGV2
-aWNldHJlZS9iaW5kaW5ncy91c2Ivc3RhcmZpdmUsamhiMTAwLWR3YzMueWFtbA0KPiA+IGluZGV4
-IGZiYWJlOTllOWQ1Yy4uZDljNDkyMjcxMjcxIDEwMDY0NA0KPiA+IC0tLSBhL0RvY3VtZW50YXRp
-b24vZGV2aWNldHJlZS9iaW5kaW5ncy91c2Ivc3RhcmZpdmUsamhiMTAwLWR3YzMueWFtbA0KPiA+
-ICsrKyBiL0RvY3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy91c2Ivc3RhcmZpdmUsamhi
-MTAwLWR3YzMueWFtbA0KPiA+IEBAIC0xMCwxNyArMTAsNDAgQEAgbWFpbnRhaW5lcnM6DQo+ID4g
-ICAgLSBNaW5kYSBDaGVuIDxtaW5kYS5jaGVuQHN0YXJmaXZldGVjaC5jb20+DQo+ID4NCj4gPiAg
-ZGVzY3JpcHRpb246DQo+ID4gLSAgVGhlIFVTQiBEUkQgY29udHJvbGxlciBvbiBKSEIxMDAgQk1D
-IFNvQy4NCj4gPiArICBUaGUgVVNCIERSRCBjb250cm9sbGVycyBhbmQgdGhlIFVTQiBkZXZpY2Ut
-b25seSBjb250cm9sbGVycyBvbiB0aGUNCj4gPiArICBKSEIxMDAgQk1DIFNvQy4gVGhlIGRldmlj
-ZS1vbmx5IGNvbnRyb2xsZXJzIGFyZSBub3QgY29ubmVjdGVkIHRvIGENCj4gPiArIFVTQiAgUEhZ
-LiBFYWNoIG9uZSBpcyBjb25uZWN0ZWQgdGhyb3VnaCBhIFBIWSBhZGFwdGVyIHRvIGFuIHhIQ0kN
-Cj4gPiArIHBvcnQgdGhhdCAgaXMgZXhwb3J0ZWQgdG8gdGhlIHNlcnZlciBob3N0Lg0KPiA+DQo+
-ID4gIGFsbE9mOg0KPiA+ICAgIC0gJHJlZjogc25wcyxkd2MzLWNvbW1vbi55YW1sIw0KPiA+ICsg
-IC0gaWY6DQo+ID4gKyAgICAgIHJlcXVpcmVkOg0KPiA+ICsgICAgICAgIC0gcmVnLW5hbWVzDQo+
-ID4gKyAgICAgIHByb3BlcnRpZXM6DQo+ID4gKyAgICAgICAgcmVnLW5hbWVzOg0KPiA+ICsgICAg
-ICAgICAgY29udGFpbnM6DQo+ID4gKyAgICAgICAgICAgIGNvbnN0OiBhZGFwdGVyDQo+ID4gKyAg
-ICB0aGVuOg0KPiA+ICsgICAgICBwcm9wZXJ0aWVzOg0KPiA+ICsgICAgICAgIGRyX21vZGU6DQo+
-ID4gKyAgICAgICAgICBjb25zdDogcGVyaXBoZXJhbA0KPiANCj4gRW50aXJlIGFsbE9mIHNob3Vs
-ZCBiZSBwbGFjZWQgYXQgdGhlIGJvdHRvbSwgYmVmb3JlIHVuZXZhbHVhdGVkL2FkZGl0aW9uYWxQ
-cm9wcy4NCj4gDQo+IE9UT0gsIHdoeSBkb2VzIHRoaXMgZGV2aWNlIGhhdmUgZGlmZmVyZW50IElP
-IHNwYWNlIGRlcGVuZGluZyB3aGF0IGlzIHBsdWdnZWQNCj4gb24gdGhlIGJvYXJkPw0KPiANCj4g
-QmVzdCByZWdhcmRzLA0KPiBLcnp5c3p0b2YNCj4gDQpUaGlzIGRldmljZSB0cmVhdGVkIGFzIGFu
-ZCB2aXJ0dWFsIFVTQiBkZXZpY2UgYW5kIHBsdWdnZWQgdG8gc2VydmVyKHg4NiBjaGlwKSBvdmVy
-IHdpdGggUENJZSBpbnRlcmZhY2UsDQpkaWZmZXJlbnQgd2l0aCBvcmlnaW4gVVNCIHdpdGggcGh5
-c2ljYWwgcG9ydC4gDQpUaGUgYWRhcHRlciBpbyByZWdpb24gaXMgU3RhcmZpdmUgc2VsZiBkZXZl
-bG9wZWQgZGlnaXRhbCBtb2R1bGUuDQoNCg==
+
+On 12/3/2026 11:31 PM, Jerome Brunet wrote:
+>> The Meson PLL framework models the PLL pre-divider (N) using a dedicated
+>> field in struct meson_clk_pll_data. Since the common clock framework
+>> already provides a generic divider implementation, there is no need to
+>> keep PLL-specific support for it.
+>>
+>> Remove the dedicated n parameter from the framework and simplify the PLL
+>> rate calculation accordingly.
+>>
+>> The parent rate is now negotiated on every rate request: the middle of the
+>> multiplier range is tried first, then the boundary the computed multiplier
+>> overflowed, and the request is rejected if the multiplier still does not fit.
+>>
+>> The PLL tables are arrays of struct pll_params_table entries, which only
+>> carry a multiplier now that the pre-divider is gone. Replace them with
+>> 0-terminated arrays of unsigned int.
+>>
+>> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+>> ---
+
+
+[ ... ]
+
+>> -static int meson_clk_get_pll_range_index(unsigned long rate,
+>> -                                      unsigned long parent_rate,
+>> -                                      unsigned int index,
+>> +/* m_hint must be non-zero */
+>> +static int meson_clk_get_pll_parent_rate(struct clk_rate_request *req,
+>> +                                      unsigned int m_hint,
+>> +                                      unsigned long *parent_rate,
+>>                                         unsigned int *m,
+>> -                                      unsigned int *n,
+>>                                         struct meson_clk_pll_data *pll)
+>>   {
+>> -     *n = index + 1;
+>> +     unsigned long pr;
+>>
+>> -     /* Check the predivider range */
+>> -     if (*n >= (MESON_PARM_APPLICABLE(&pll->n) ? 1 << pll->n.width : 2))
+>> +     pr = clk_hw_round_rate(req->best_parent_hw,
+>> +                            DIV_ROUND_UP_ULL(req->rate, m_hint));
+>> +     if (!pr)
+>>                return -EINVAL;
+>>
+>> -     if (*n == 1) {
+>> -             /* Get the boundaries out the way */
+>> -             if (rate <= pll->range->min * parent_rate) {
+>> -                     *m = pll->range->min;
+>> -                     return -ENODATA;
+> The correct error would be EINVAL and what you are doing is incorrect
+>
+> CCF determine rate is a best effort operation so you don't error out
+> on this. Simply compute the multiplication resquested and round it
+> to the best the PLL can acheive according the tables, values, frac
+> and boundary.
+
+
+Ok, I will make determine_rate() best effort:
+
+  - meson_clk_get_pll_range() clamps to the min/max multiplier and returns 0
+    instead of -ENODATA, so the -ENODATA special cases in determine_rate()
+    and set_rate() go away;
+
+  - the multiplier above the maximum is no longer rejected: the range is
+    clamped to the top, which also restores the behaviour Carlo reported on
+    S7 GP0_DCO (a 4 GHz request rounds to 3.19 GHz again).
+
+I keep the check for a multiplier below the minimum: the PLL cannot
+generate a lower rate, and clamping up would report a rate above the one
+requested. This is also the previous behaviour - a 1 GHz request on S7 
+GP0_DCO
+used to fail. If you would rather clamp on the low side as well, I can do
+that instead.
+
+The table based PLLs are unchanged: a rate below the lowest entry still
+returns an error, as meson_clk_get_pll_settings() did before.
+
+>
+> --
+> Jerome
+
+--
+
+Jian
+
