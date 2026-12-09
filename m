@@ -1,90 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810699;
-	b=CtbrTDAtnGM7ul6SxOdDRte2Kjssk6K1MvRVdKY3qrC3aoqy5QQ1VLUEuZ678OO9aJvG
-	 jSS72siSk/hzt5A7qbCE8tOuF/oUKzpMididdE58/Cc/uABLhpUcvvT6Ly8w3dsv4xBZm
-	 929GtW57MoXCHy8diNQC9cI0EunbG5BaOzmPVXuBJqZiO3ChaHZXtXp4WIzkY+HoShEeB
-	 JK0THu+1dOBdzK6DT9U6rpjUgBNLEkvIkkRVMupvAwHX1rDbV4iKaNDot8UyyCPVsF7kJ
-	 adPVXUbGmGIM+yZ9V1yQ13SiLtRGQDN4qEvynf66gb0EmK//U2nLHX0QtTSkqLXueVA==
+	t=1796810768;
+	b=0bIwMu28/NCwm0i+I9kpj/r0rDq1Q1690l1ky5gr2oBlNc2qNoUy4ecbWhownqk+cf6z
+	 s4+hKbCSJ7dV9NbJFpqZBj2ybdoa1xgX/YR4YcybTyANg9pubRINQ2oEeYvhYxlAY5too
+	 RGc52+N4y4r03e4uMrTg/RJNnj0F1oaXqIUmBrQ4SSNdR1sXarI00H2Gj33AU7mIhzdsA
+	 9ZZX21ppfvznjehG3CS+CZWM5g6g0dY8k3Qvcu4SEG+pp/OmhhfnTueE1hATyFiDc9Yvm
+	 Fly5m+aq7+T2bbzg8GhA1A/EyHfM6QKr4dNNSoHMnEYYZo7syNbyvPSm5PlitvNRR1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810699;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=e9RDEW+ZOEzG2p6n3af8kVU+pDu2J4dmymGLSUG2+Kg=;
-	b=tLOuFJ5bk33JJiQVDQmofNjkRq0wC6odQppIFwVgHaKJvFi2o7Hf8El/TciB4dF3yH83
-	 Mb3NupSYqUmMSsj4Lbgmz2pnmLlBuvg2aCQrajcvhRJu2qwMuR1FhNPrhJHP+DT5SZ82s
-	 +dJx+/GlKqFtMKWIV3eBebIUv6OU7iyx6utHcxKPRmeVDrG7WP9J7vi5zS7yqQoaXEITH
-	 BH1ZFZeBVyZOF1/ErEBD9mr6ArbvRoUiQ4D4Z/VASbyIDLs6a1M+gPTN2y75MMAIQCVV6
-	 8ZDepO7wG4bvWr+FP3BHZyAuJbBeYG4fKKGkof2AhzseRuw4AFtIDbkm9c/qVW1B0pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810768;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=a8A7JF/YQQhX6FOx6doletRAG3CqwKoHw1S1tWJXDW4=;
+	b=QDdEC7vk2UMGeKKR30WSAqmogaJCNs/OLD5YF2forK6rEfOWkKjgkb4RFKd984V4pSBR
+	 J9OzjW9GXsQKwbPmlQJXkuRbAO/13o0vb4wSrrm6UU9JoQQBI8NVx7zh8hj2+HhhDG/Ds
+	 xpivLEW8eV/6z+AvIzWEjUQzSxIjHq5nUGSVfqZnB0wsQDpYupdWMAeJ/GW9X89KU4OAZ
+	 bccRaRDY4mc5GcWavidMT0FDCaRWDFToUPOkgdhdSRWQ9S5bU9gT89/ULQ3nMgtxS+hCL
+	 cDFwSjeiHFUjg68hF/zTNd+aDglg6MuabaRKiazTwwm4XK0zAJJxI2CSRxFkvPiILOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1ubqNml1;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FHPzVMog;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="M/5zHDqm";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAE3606A31D;
-	Wed,  9 Dec 2026 10:04:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFAE3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 436E1606A32F
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 10:06:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 436E1606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1ubqNml1
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 118F61A19E7;
-	Wed,  9 Dec 2026 10:04:57 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CEB53601DE;
-	Wed,  9 Dec 2026 10:04:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5263311ED091F;
-	Wed, 09 Dec 2026 11:04:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796810695; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=e9RDEW+ZOEzG2p6n3af8kVU+pDu2J4dmymGLSUG2+Kg=;
-	b=1ubqNml17J0Ee7srz3TXnRcA0NYEnKN/gWTRcKJO7wDDPCLfJmBV4zuvEHOVU7iy9Df0pI
-	xu0G4PGUS0vr9pGP3C710ijBoX82PT6Ti8k1Q7FRFWstI1BZQsU/RlyF09iwCP1GNA64Eq
-	SJODRz7/q43zTTLdve2F93YXjxVvucRejNH1T/gD27OGr7OF2iiWlfY1cGlZaJyIH9yFjy
-	ujUnU3Y75nCzu/eDxKR/CZeYrgCmQQWPrKwEqKvnUzyd4XGMtGJo1T47s6XZ54LcTNqBXv
-	/e0fF3ioQmlIRxbEfnJP+6KINF4bGIyLDuvxL/4yAe9qnhB+hKuhkdONZBqeJg==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Siddharth Vadapalli <s-vadapalli@ti.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>,
- Philipp Zabel <p.zabel@pengutronix.de>, Andrew Davis <afd@ti.com>
-Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>,
- Abhash Kumar Jha <a-kumar2@ti.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org
-Subject:
- Re: [PATCH v2 08/22] phy: cadence-torrent: replace regmap with readw/writew
-Date: Wed, 09 Dec 2026 11:04:44 +0100
-Message-ID: <TJ9YXe4GQTmYiJkPA9bYMw@bootlin.com>
-In-Reply-To: <919e5c25-2075-4f42-8796-18eb0807dfa2@ti.com>
-References:
- <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-8-0b493387347b@bootlin.com>
- <919e5c25-2075-4f42-8796-18eb0807dfa2@ti.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FHPzVMog;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M/5zHDqm
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97avFx2697894
+	for <devicetree@vger.kernel.org>; Wed, 9 Dec 2026 10:06:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	a8A7JF/YQQhX6FOx6doletRAG3CqwKoHw1S1tWJXDW4=; b=FHPzVMogq+mkWBKl
+	7yjVmYDideIQYGQf+nEu9FsgQHNstKJeFbnAKQACVHp7ZaD5oBsjd8P+2hHlXdst
+	+X0d52Jnnue8x2kpiNEbjZ1ic1bjrcznSYtSUrrvsMwe2gkWobby4g2PnU0yhvfE
+	id64GtTYQ4MzF1wuuHD9JRXEJu53LYz5X/JNwsXQrPQ1dpZZOKI7mv6J2VO3+Mz3
+	ULEY/A7NfYUJPiG/3VWUUcJsSlBDKhnRPyCqn6eSH9JilT/YS+JySwnJKoRDzkyw
+	c9r+lJOmtWsMk1X5fL2Cn+Z1pP2mhY6UGY3aWq20lL7JRdI1X+GATV81rFHOF3n2
+	KDX7bw==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf173rwvv-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 10:06:06 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4cd0f130bso165674a91.0
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 02:06:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796810765; x=1797415565; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=a8A7JF/YQQhX6FOx6doletRAG3CqwKoHw1S1tWJXDW4=;
+        b=M/5zHDqmv+uydemzGFl6zlU0HnyIudYmIMBBHkv1uqjMxVuabR3e2DGk4Ltp/+u+MH
+         PtsD3Ckl+hFB2Zib770LkaOtHw1APAlhQ8BPS3+RNAYneuF3yFwX/CuHtfDfFiD20f4K
+         4btPW51T1JuXtKUgx0nfpDdYCPlMINmHfKCqFHb/2v8LDOHrKVpKOaC4HH7PXT1K6H3V
+         vZI3LTDlL1h+Wbcr73NKhjxITUY9VNZ1NKHyI40sK9qbN/JtpUbajYkTRalFJxEHx/aJ
+         7YGJA+LKOWZf0gfIUaDh8rsfKnNWwRKFpdt4dQt1GbPNF86UV1X3Yb+8DCD2y8RRR9oU
+         rvIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796810765; x=1797415565;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=a8A7JF/YQQhX6FOx6doletRAG3CqwKoHw1S1tWJXDW4=;
+        b=X8B2zwt7oLWhBedLbO4qa9tWMKahJS6PnW3an2lKZD4dLz0xepzLvON261p55JOLOH
+         ZAULm1zAnKfB5uuH1s1qRwMT7nsAhJOzPTKSRypYpqRJx2Hxu5fHoJ9EvO8y4qP5rZm7
+         j0YbzZiW4+fZIcryUgVvh2oXCes8ZwoqsJMituhUcAPyrO9KyT1CxKLxhDR5FOtO1WSg
+         iT8hGIfr6reCcvVLAa5imnfgBFahWP/IFHLvzIX1YcG8ctnkzXYPEYxFP2qVomr0Pvv0
+         P8UB1VyMrx3QhqOEy5L4FFKOyB/wfHsmHEP+Dvif/edARvOeFhxds318PEuNF01TUOdN
+         RWSg==
+X-Forwarded-Encrypted: i=1; AL+hErGzg2wBEp4yPPfDuls7kbzvy6FLQqyEWnGz2qGQTgVkV0J+e/UlbQ+CiSUFfHkL9xwAQu11l0+9RX5m@vger.kernel.org
+X-Gm-Message-State: AB4q+uFw3jjytcmG0T23VxQFH71llzY/dPTZ+rswPAV/DJUzevQQnLw4
+	2eCTr8dNA7CiTvhaxOYYfKkH0dngKNRuccO+0OUoHyg/4Wxr8OIQlTALMSyNHizGO/sKE4fTAtN
+	iJRj25qzUEEMlQLCFuG3Xx6Y4Y+FdlF/p20rxlAIZeZ4damjMtT47v5sYoSBjAx5g
+X-Gm-Gg: AZFdTZcDVFc3snINdEfZ6qVBS2YdIepd2bJWA6ITuWDE+58dBdBLz3kZ/gjM3HuTk5s
+	GG5FKwmNkfKWg50jAX6UpGc62/ib8NX0x5T15i2o6OkZv01Jy0XommdA3Pd2me0xv/r1obJ4Y7L
+	/bgsyihaxwaVRTado+4jgTBHjv0rvDVWOENMY0zZUqO5mtOOETnxJxOtoVinYAiDLkWPMR37J7q
+	gwSrSeankjsQ8DfHETvlGI5UbUtxncxgU7h3CnQsWHn0L4+ZIJpqzXDdywbzZLA9i+MLPxZBJ+Y
+	yruOXI621/5QXqYmsEoNZ5rkql8sWv9+uyO9IaL21iitBF7a112mnZOWOeOsDzBw4BQUWGzpFJe
+	7KRLX8rNqYubU6JATqXXhiJpsu1MQsPmWxjiMUzzqDTtclCt/Mv7Ko3qciS8bQSBugTXxupRs
+X-Received: by 2002:a17:90b:1dcf:b0:3b3:bcc2:490 with SMTP id 98e67ed59e1d1-3b87f8e4a55mr1649444a91.1.1796810765162;
+        Wed, 09 Dec 2026 02:06:05 -0800 (PST)
+X-Received: by 2002:a17:90b:1dcf:b0:3b3:bcc2:490 with SMTP id 98e67ed59e1d1-3b87f8e4a55mr1649394a91.1.1796810764578;
+        Wed, 09 Dec 2026 02:06:04 -0800 (PST)
+Received: from [10.231.195.100] ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8845fa47csm1526705a91.9.2026.12.09.02.06.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 02:06:04 -0800 (PST)
+Message-ID: <8b84590f-037f-4320-bbb5-1570064d2530@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 18:05:59 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,103 +115,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: qcom: glymur-crd: Use pcie-m2-e-connector for
+ Wi-Fi/BT
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+        Zijun Hu <zijun_hu@icloud.com>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261208-gly_cnss_dt-v1-1-c14a52af0a81@oss.qualcomm.com>
+ <8a8944b0-c651-45dd-a63c-f171970edcf5@oss.qualcomm.com>
+Content-Language: en-US
+From: Zijun Hu <zijun.hu@oss.qualcomm.com>
+In-Reply-To: <8a8944b0-c651-45dd-a63c-f171970edcf5@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: 93iThJvN_ZP1VI48RJmuqJowa68TOksX
+X-Authority-Analysis: v=2.4 cv=Ut72pOwB c=1 sm=1 tr=0 ts=6b19280e cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=qkkIkbpcUO1qd_x5zF8A:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNyBTYWx0ZWRfX6IxXVTR1UtbI
+ N4vfXjiTMwj22TiVlXX9BdYNzu8/1/5OP3xmBnnpRp0HEjxnZfIfFFJ+4mdxh+7iXlUuBKN1Fls
+ ekAVd33ei5br8VzkKlJTFM54L1Y3tyc=
+X-Proofpoint-ORIG-GUID: 93iThJvN_ZP1VI48RJmuqJowa68TOksX
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNyBTYWx0ZWRfX7sHpEEi+Y5cN
+ qg69ODAjoCZtcwoVFUlBM8JqN61ECUaAR/ofqa/cyHvDQrghDSJ57HHFp2PxQJ/542WtCsp/bQm
+ s3VP7wJEzA4O5jpwqus+ry3/D68Wq1XxzI0IOBN8+80A0CxJfSqhcYTexQQUnqVIWDZzVTHqChh
+ 4dTD94ZBig9RFvYd0AFBtz9nouRV0zprBTwbN5n+fT7iTFoSMSMc+A6tSyhfjFYOSFcTg3PEATq
+ 4GNrCThGX3Fm9oQOrOx+EH++REss+mi72NG0sXcN1xC7nnwCVRT+IQoP6HoAhNgx7aMjGzrsQrh
+ ELhv5zKoE6qzbk4rZY0OxT0QzG9XCDGFUPxk51GC0Hi7L7K+cBnXe5jLKOxogvnt02AghMWGQ2s
+ zP5sKOIDlhxOOcaWC1qMxB0dCc/NbYIkABY92x2+S/0cPdafABEfPmuAqVKvWVcXhuriex41xY0
+ OydhTKeTmP0C77w32uw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 impostorscore=0 phishscore=0 bulkscore=0 spamscore=0
+ malwarescore=0 adultscore=0 suspectscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090037
 
-On Tuesday, December 8, 2026 at 7:11=E2=80=AFPM, Andrew Davis wrote:
-> On 12/2/26 9:08 AM, Benjamin Robin wrote:
-> > Drop the regmap and regmap_field abstractions in favour of direct
-> > memory-mapped access to the PHY registers. The 16-bit CDB register
-> > blocks and the 32-bit DisplayPort PHY registers are all placed at fixed
-> > offsets (initialized from compatible configuration), so the regmap laye=
-r,
-> > its configuration tables and the custom read/write callbacks only add
-> > unnecessary indirection.
-> >=20
->=20
-> While I welcome a good philosophical debate on the line between
-> "useful abstraction" and "unnecessary indirection", regmap is well
-> established to be in the former.
->=20
-> You may save a few lines by re-implementing all the same helpers
-> and doing raw read/writes directly, but you lose standardization.
-> Regmap can handle the fixed offsets you mention just the same.
+On 12/9/2026 6:00 PM, Konrad Dybcio wrote:
+>> diff --git a/arch/arm64/boot/dts/qcom/glymur-m2-wifi-bt.dtsi b/arch/arm64/boot/dts/qcom/glymur-m2-wifi-bt.dtsi
+>> new file mode 100644
+>> index 000000000000..f1a689761993
+>> --- /dev/null
+>> +++ b/arch/arm64/boot/dts/qcom/glymur-m2-wifi-bt.dtsi
+>> @@ -0,0 +1,75 @@
+>> +// SPDX-License-Identifier: BSD-3-Clause
+>> +/*
+>> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+>> + */
+>> +
+>> +/*
+>> + * Glymur CRD and most of its derived boards attach Wi-Fi/BT through an M.2
+>> + * Key E slot. Switch the DT configuration from the fixed "qcom,wcn*-pmu" to
+>> + * the dedicated "pcie-m2-e-connector". Include this file if more types of
+>> + * M.2 cards may be attached.
+> I see why you'd want to do this, but let's just contain this to the
+> CRD DTSI, as deleting and rewriting nodes like this is very fragile
+> and the savings aren't great
 
-Hello,
-I agree that regmap provides a standard interface; however, it is really
-not convenient to use in this case, for the following reasons:
- - regmap_read() returns an unsigned int by value, whereas in our case
-   we want a u16. So we cannot use directly the regmap api to assign the
-   read value to an u16, a wrapper is necessary.
- - We need to allocate the regmap structures, which adds unnecessary
-   allocations (roughly 632 bytes by regmap) and complexity behind the
-   scene.
-
-So, to solve the first "issue", we would still need a utility
-function that wraps the regmap read, as was already the case in the
-original driver.
-
-The old driver already has the following wrappers: cdns_torrent_phy_write,
-cdns_torrent_phy_read, cdns_torrent_dp_write, and cdns_torrent_dp_read.
-
-=46or example, the cdns_torrent_phy_read() function when called execute:
-
-cdns_torrent_phy_read()
- \-- regmap_read()
-     \-- _regmap_read() with lock taken
-         \-- ...
-             \-- cdns_regmap_read()
-                 \-- readw()
-
-This was simplified to:
-
-cdns_torrent_phy_read()
- \-- readw()
-
-Note: In our case we don't need to take a lock for each access since
-there is already a lock taken at device and phy level.
-
-Because of the various indirection with regmap, it was harder for my point
-of view to read and understand what was the driver doing.
-
-Overall, from my point of view, the usage of regmap does not simplify the
-driver. A simple readw() or readl() is far simpler and easier to understand.
-And as you said it also save a few lines of code.
-=20
-> > Introduce two helpers to describe the register map:
-> >=20
-> > - struct tp_reg_base, describing a register block (its __iomem base,
-> >    the register-offset shift and the block offset), used for whole
-> >    register accesses;
-> > - struct tp_reg_field, describing a single register bit-field (its
-> >    address and mask), used for the read-modify-write field accesses.
-> >=20
-> > Add the matching low-level helpers tp_reg_read()/tp_reg_write(),
-> > tp_reg_set_bits()/tp_reg_clear_bits(), tp_reg_field_read()/
-> > tp_reg_field_write() and tp_reg_dptx_read()/tp_reg_dptx_write(), which
-> > use readl()/writel() for the 32-bit DisplayPort registers. Regmap-based
-> > polling (regmap_field_read_poll_timeout) is replaced by
-> > readl_poll_timeout().
-> >=20
-> > Each access is traced with dev_dbg to aid validation of the driver.
-> >=20
-> > Set up the blocks and fields in tp_reg_bases_init() and
-> > tp_reg_fields_init(), replacing the previous devm_regmap_* and
-> > regmap_field_alloc() calls. The refclk clock structures are now embedded
-> > in struct tp_data, removing the need to allocate regmap structures.
-> >=20
-> > No functional change intended.
-> >=20
-> > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
-> > ---
->=20
-
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
-
+will do it in v2.
+thank you for code review.
