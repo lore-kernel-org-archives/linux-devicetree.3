@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826765;
-	b=MYOFwA3i08d5TN2TznBKQQa6UX+XcuiukCzn3REsR5vPDodYIW1gPLZx09lEcKugh0qR
-	 LAf0wV2lX5eHlgSkIm24dEC1Dm8OaRmO37413PnPizVLpTQichuOtb6Q2YRapRs8Anlcz
-	 FFoH9aQC5Yh7eBrwsidzXbXq7aaS9cvFin0IPzmmtzUFreYEYb+WLzjrKLbRwzpVy7z+O
-	 nA93MAr0nwRyOc+MaCu8NMax8y9w1RClAfNn/LCU3l5s+qClL5r7VrJq+6ZOL38q9RbLf
-	 q1BjXyn2waU5i0AF9+syA/IkJaCslmPFGREvITJUA7ZGMVYovtc0O5oXQTJuBCw6LFg==
+	t=1796826811;
+	b=LvgbYpoxhVrosYG0As40tSQ44VjTlZGUF4NZek2f7A7ckDa4Xw2FZy3Oa5Pt3DCHFnjj
+	 +FuLNc30t/ZXzSIhP7m47BsBhRcIaVlmwgiofSkmFx8Tz8HeS6VBMT1oFiKG8+pXbwW42
+	 tj5XdyCB4N2VOr7OoZ8Vh+byIHpFzCiF0A7Kfp7pBRfZ/cE3IuObBhHmA2KCRBeLCWqOR
+	 8/9uebDDrPddpdaC8b/o+ftyknJXsez4OxZ2d1gkivxJf8++xbBpVHXc0z0pqKVsecqRV
+	 46XUcQnIFhhRqPVdnbuDq71fF+r5TCWYPy7FhRRAgu25GpGJZOw07hPsxkby401/L1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826811;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=y/FMpFQzjMbkTF84l+G1sxsTlzCk12Fwkju/xpPIsYc=;
-	b=hYKeTSxufeCFCdM4XuHFg5A755SRSYW8UpIgFoHn1oJwo3hR6GbC279nCVIWH6X0dTap
-	 hjzbgANnVSO8/nZ7dYnw3dHNcq+/kfy0AzTkg3UqOA1srpMTEln/8gfDgfa+4mtILf4dx
-	 QF9KU8GugEHE4uOnUDwG9WyQ0UYt9INq2he7wkJTrCXEN+T4gwwTIPzrZwMIKFBZYyPPV
-	 Ct4GuObGcrcl/wtfOrC0kfICJK+I05yIsiHvcP3dPuJjqAkR6++WBbG+9vg2PMOVxlKIs
-	 uhBqyyWSJaG2VhiufM+5eEYY3/eO6Pi/kz9xdCBQjPCIkvglgarkb5kFmXkX7eJgRQQ==
+	bh=GgHdm27/WU85o5EUqvUFWJQ4uugo2FyWsAhcfbovyFc=;
+	b=3XDuXGOtseF3olhUZ1RHGDzU9hnTzMPIlx6HDhinN8IKLsCbNnkoLmWw04+K1bLNwGAx
+	 s8Uvdj9wp1QaNyQYKFNKnQtDS9YJj/EBXgVsS0UkaKJ/9Explj8kaHGac+jLTVvG/es0c
+	 lcbONJn3I/45mHr9H0AGB6rX43fEj8SBCnnidJOXXk+Td82xSUc3Z7zweuqNebfFF0TMp
+	 xXxxrSxhaMVxCrR4fgeyhGMvbFM+r6nT2Gruvmm0QNHc35s3xyOHMi+c4yu+1RpZho8BP
+	 rvIElAAcXsW4kYB0sMEbkUDraGDXTtQk6f/HQ70MG89u1DmseoeoCX5xI8xEJqs766g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nj47pxWS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SIJ/ou50";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A385606A689;
-	Wed,  9 Dec 2026 14:32:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 959C9606A334
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 14:33:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nj47pxWS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9301F0092B;
-	Wed,  9 Dec 2026 14:32:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIJ/ou50
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41CA21F00A10;
+	Wed,  9 Dec 2026 14:33:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796826764;
-	bh=y/FMpFQzjMbkTF84l+G1sxsTlzCk12Fwkju/xpPIsYc=;
+	s=k20260515; t=1796826811;
+	bh=GgHdm27/WU85o5EUqvUFWJQ4uugo2FyWsAhcfbovyFc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Nj47pxWStJqeBG9l84IhWzoXs2tgYNj20WvNLGqhg3PbMchllc1e3mYb/U70iOghx
-	 c7sHw2HKmWR6XtTBZwvSG8e8yOlsirVEAkJulVYxnt+bBPfeQ73UffA/wdSOp3wAYr
-	 ymy4aQOtkcSCkkhfohXVbVJDs4X81jzNJbnINy3G0ogR01goe7tUzRnxIUE/gGPNZa
-	 zDRsGtLlpfv5rdZK5XFO2AiXJQaabVaAPxZumpOwUJzo+hm8HmPgPQSbvXa3vINx6k
-	 52H0Njx8Qt3ev8M4H+Qk6wPaYABjbbsseKdIvaf9pfLI4CHOKsGg/+WP1UZEw19ps4
-	 rAKUOvvSBv09A==
-Message-ID: <sashiko-outbox-258922@kernel.org>
+	b=SIJ/ou500IsHo560orzrMAk4uCXkp3bQeu0fK0n88JC4TvKRm2BvVtO7aVr1ue34G
+	 KXPpOatKbkoM1pi8LXpcuizDWGAmGIv91IzgkSERWiQUw79Hsxb+OqzLfT3h4Fvnim
+	 HJL2fSL72lrGq1ipYJmt7gvlLBYDvV3j4V3At/T/wpSqoyqR/Wod/ZfVJPt0N18WIf
+	 Kr9sACMTD0Tu/H8zksWUOSDXrJKX8yI8wFPFMQImSWicqFuTQvbZz+OoWFbkuet3Jj
+	 qpyCFhjBWUAM3T5mhuW4xTd67lJN9IqzABbHzjv+36orLmtpIteUrpcdmiRi/3td76
+	 nD4H/fTQEfmzA==
+Message-ID: <sashiko-outbox-258923@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 5/7] usb: dwc3: qcom: Assert controller reset on
- remove and probe failure
+Subject: Re: [PATCH] arm64: dts: qcom: glymur-asus-zenbook-a16: Describe the
+ IR LED
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Faisal Hassan" <faisal.hassan@oss.qualcomm.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209142152.3389756-6-faisal.hassan@oss.qualcomm.com>
-References: <20261209142152.3389756-1-faisal.hassan@oss.qualcomm.com>
- <20261209142152.3389756-6-faisal.hassan@oss.qualcomm.com>
+To: "Konrad Dybcio" <konradybcio@kernel.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261209-topic-asus_irled-v1-1-1272f0e12ba2@oss.qualcomm.com>
+References: <20261209-topic-asus_irled-v1-1-1272f0e12ba2@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,64 +60,34 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 14:32:43 +0000
+Date: Wed, 09 Dec 2026 14:33:30 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] usb: dwc3: qcom: asserting USB BCR on exit blocks subsequent
-  GDSC power-on
+- [Low] arm64: dts: qcom: commit message claims camera link absent from
+  diff
 --
 
-commit f730ea395b0bdb7c32ae9766e14b17f99a88d8fb
-Author: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+commit 220c15fc9d1124b9c42ffd1177e019df562d2ecd
+Author: Jesse Casco <jesse.casco@gmail.com>
 
-usb: dwc3: qcom: Assert controller reset on remove and probe failure
+arm64: dts: qcom: glymur-asus-zenbook-a16: Describe the IR LED
 
-This commit adds reset_control_assert(qcom->resets) calls before
-disabling clocks in the dwc3_qcom_probe() error path and in
-dwc3_qcom_remove().
+This commit enables pmh0101_flash and describes the IR flash LED node
+in glymur-asus-zenbook-a16-ux3607oa.dts.
 
-> diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
-> index f718460936abe..7ce007085e68a 100644
-> --- a/drivers/usb/dwc3/dwc3-qcom.c
-> +++ b/drivers/usb/dwc3/dwc3-qcom.c
-> @@ -876,6 +876,7 @@ static int dwc3_qcom_probe(struct platform_device *pd=
-ev)
->  remove_core:
->  	dwc3_core_remove(&qcom->dwc);
->  clk_disable:
-> +	reset_control_assert(qcom->resets);
->  	clk_bulk_disable_unprepare(qcom->num_clocks, qcom->clks);
-> =20
->  	return ret;
-> @@ -890,6 +891,7 @@ static void dwc3_qcom_remove(struct platform_device *=
-pdev)
->  		return;
-> =20
->  	dwc3_core_remove(&qcom->dwc);
-> +	reset_control_assert(qcom->resets);
->  	clk_bulk_disable_unprepare(qcom->num_clocks, qcom->clks);
->  	dwc3_qcom_interconnect_exit(qcom);
+> The Zenbook A16 features an IR LED, intended for use with the nearby
+> HM1092 IR sensor. Describe it and link it to the camera.
 
-[Severity: High]
-Doesn't asserting qcom->resets here reintroduce the GDSC power-on
-regression fixed by commit ef8abc0ba49c ("usb: dwc3: qcom: Don't leave
-BCR asserted")?
+[Severity: Low]
+Does this commit actually link the IR LED to the camera?
 
-If probe defers after enabling clocks (for example in
-devm_of_phy_get_by_index() or dwc3_core_probe()) or the driver is
-removed, the USB BCR stays asserted when device_unbind_cleanup()
-detaches and powers off the USB GDSC.
-
-On the next probe attempt or rebind, platform_probe() calls
-dev_pm_domain_attach() -> gdsc_enable() -> gdsc_toggle_logic() before
-dwc3_qcom_probe() runs to deassert the reset.  With the BCR asserted,
-the GDSC times out stuck off with a WARN() and USB fails to probe.
-
-Also, dwc3_qcom_probe() already pulses reset_control_assert() and
-reset_control_deassert() before enabling clocks, so a later bind does
-not start from leftover controller state.
+The diff only enables pmh0101_flash and adds the ir_led child node, and
+there is no HM1092 sensor node or flash-leds reference to ir_led in
+glymur-asus-zenbook-a16-ux3607oa.dts.  Either the commit message should
+drop the claim about linking to the camera, or the camera link hunk is
+missing.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209142152.3389=
-756-1-faisal.hassan@oss.qualcomm.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-topic-asus=
+_irled-v1-1-1272f0e12ba2@oss.qualcomm.com?part=3D1
