@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809380;
-	b=BfzxnJDpT7yUdICBuCsalERbUVm+bR0HZ4rMmNO93ZrXR9yMz5QcCSkuQTnFiDmliMw5
-	 iWkV8kv0yjp6t4TkeVoyOSaQQ1KIZdTOtRcropgpVW+z+uh8o2R+w4Ce5+arZly2I9ubh
-	 y5xy5hSYn9bjoPaCZ1L9SBxdDak9d4Hg08lx9KD6EAqrs8iuMStQXsCwpn9X7d8xC2ZW0
-	 Uf1SPOmVqhj+E4JS4srDGljaLV4VD5/S780gZWFlo5y2TeEa2AMOSX7q841mXQ/TqDrp+
-	 Ay0OnYWR+ht6wHlJTKM/HPpupVx1qLM/pf7Ed0D1QPdU65nHrME58wlbPCFo9J1SRBQ==
+	t=1796809391;
+	b=dI+FqQlo2ctY3R6pf68oRSM8IjgivVluBGoRmaGCRUvt+p51h5r/cfTg//cjODJ88xlh
+	 /8D7itIzpbnomPTszPXCOQpv1qPJA5gPlzxoCk9VrMj46udRaHTXtke0g9B76uQC9B1Ch
+	 suGzNACzY7MDVUanuOIwIb7foyh5sHP9YQesPSq6Jak1o5ZAJDTBUAEC2HQcl/mbZU7xk
+	 xUbMycgUScoVIrf4phHBkEh5sMioINMXikRmnCzleRfVoe6cleZTPRl/gU0l+W474gFVd
+	 6s1tq7X63a87jEk/8PrjBnovlwWouJpiwU/pm57FkVnWUplLWlY5TRqe58ElxbJIjsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809391;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Zin1Sh/PzVgQotdDqg01I2VlnhL2q00S7A283A/XcDs=;
-	b=5P1+PcoonFwzYtCWLC5wZLakz/rVUYKrGwIv1z6gOhmO4CAJ1byJklnmNkayoaza7i+9
-	 tAfwSWb/pl/8TA4Eu1k+J8lsHfWWPFDaU2f9nqa3wyfhM2pq6NDGGSzdcDguYSvmE08gF
-	 XuY2Va+yQMbej/qvX1lrsdQNPW+5M4PULMb5YvmbRT6B5dTOxcZtxt8QV+JU0huvOiOaN
-	 I0LuHparIhZgoacEyePPcFdePP5KWe916p6Mu+P+NGOJxvSjyoitGjWQk8V3S1MebFyLD
-	 M5zpCJ2qgaFqWIZANFNswVQbLqLIlg+Vd0y2wJdixWVB4rbTsjZCuRe+ZppB6z+6VEA==
+	bh=73EXKnATHzzMWH3iPU4Vzr4dHiyPYqdliko6FmdhNRw=;
+	b=06Sf93WTfVng5HgBTqhE+EHmAArqeKTvCFsw2surKogK8SRYNJKy/Oo5IEDtRgW+c/Xq
+	 Vj1WEoenLWT+422lj/AwzUHGHtI6h6HEVQEUfKeo4pIp72bwJRcFkZp5l2zrcalt1BS34
+	 kYkNe6GIwS2G4vbfXHaHzMi4KYdKDTb8Mr1dvrupnn5PvAotRrqlqJFjyzmQyw+NsQFTJ
+	 bLxDe7guvxk0aJPlSTW0Iee4S2429xN85k0yD5VOcW8zQUt/4NNqpKK/lnNgTRiwIIv8G
+	 ZtpmpCwveTVYKiyIspQxiTkvGBopAIZ0nB8ebWGK0UFeUqkAIbeJzAjiqrDD6IJDTYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MKFmuj45;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdzuG7v4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A376F606A32D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 09:43:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A20F606A32D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 09:43:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MKFmuj45
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05B921F00936;
-	Wed,  9 Dec 2026 09:42:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdzuG7v4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC7341F00A04;
+	Wed,  9 Dec 2026 09:43:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796809380;
-	bh=Zin1Sh/PzVgQotdDqg01I2VlnhL2q00S7A283A/XcDs=;
+	s=k20260515; t=1796809390;
+	bh=73EXKnATHzzMWH3iPU4Vzr4dHiyPYqdliko6FmdhNRw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MKFmuj459x2M/ocY469VZd7sNMWNRq9rWo0lOfg3dtDDpy/tyjyA9sM5dTRUHdR5E
-	 b0qak4ZYQvMow8KWk8YRV+KCVZm1GbgVhFavbgkLn/cWHAERF0JNK1UjHUQDLhUN2g
-	 k1+rUw3MI80/4THzZvD7SkRgXCfp0b3oQAXwqTx8hi9kKy36SZbYkCLlgUh6KZRAal
-	 JGGTtjYL/yDfdX+V7luCkw0KuUAKqhQnuykbl2umtXEE/aBq9QpOsdsFXs6iJGce0Y
-	 c8CeCSoRFAWx/x2tQxzdQJTLnbssoml2Ks7+sH2JWAvIeXiaxBH0bxWh6KdHvSZAwU
-	 az5GAxhy+fp/Q==
-Message-ID: <sashiko-outbox-258426@kernel.org>
+	b=PdzuG7v4TNMVn9lN8kBmsb2tUR2JTXLi7dKBiUDfdOCN6NFZDyWgF/fFHfdEEslyf
+	 mOPxonTeIwmGKOEkrXNpIMnt7UdEDs1dVeyKjTDDMegOKB7PkO06J5LeA4uXvlUEN9
+	 pMT4RX0RobQsnbobys9oHLTIWvjoSSu9GYsm1gLPylFt+2P3tRb6ZhhanrgqZ6olS+
+	 N9c1Xkp6kCYWVQYuPl4WrGEck9qQw2KQ4rKWp6c+Qp5kMGQRFWypw4n7Dp/JBPjD4v
+	 KPCwzI7WK0JKuqPvKBeHvnsV6VPlqGyKw0BMCq8AJ9CKbHzKppOJQY0tH3GYaIv6Q9
+	 e8wowg/VxlmwA==
+Message-ID: <sashiko-outbox-258427@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 5/6] arm64: dts: qcom: kodiak: use thermal hw-bin
- trips
+Subject: Re: [PATCH v4 4/6] thermal: qcom: tsens: add hardware-bin
+ trip-point filtering
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Gaurav Kohli" <gaurav.kohli@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-thermal_bin-v4-5-5edbbcddbca1@oss.qualcomm.com>
+In-Reply-To: <20261209-thermal_bin-v4-4-5edbbcddbca1@oss.qualcomm.com>
 References: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
- <20261209-thermal_bin-v4-5-5edbbcddbca1@oss.qualcomm.com>
+ <20261209-thermal_bin-v4-4-5edbbcddbca1@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,60 +61,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 09:42:59 +0000
+Date: Wed, 09 Dec 2026 09:43:10 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: qcom: kodiak: removing temperature property breaks
-  DT ABI
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] thermal: qcom: tsens: silent 0 return on -ENOENT for secondary
+  nvmem cells
+- [Low] thermal: qcom: tsens: unnecessary devm_kmemdup() for probe-only
+  hw_bin_info
 --
 
-commit e9d2579fc4ea2d87d6e07c3d1c266cc8f704c884
+commit bf7c78d274f89a91065e121523403c5b89b38bd6
 Author: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
 
-arm64: dts: qcom: kodiak: use thermal hw-bin trips
+thermal: qcom: tsens: add hardware-bin trip-point filtering
 
-This commit adds jtag-id and feat-id nvmem cells to the kodiak qfprom and
-tsens nodes and converts the CPU and GPU passive mitigation trips from a
-fixed 95C temperature to per-bin values.
+This commit adds per-SoC hardware-bin fuse reading to the Qualcomm TSENS
+driver and passes the resulting bin information to
+devm_thermal_of_zone_register_with_bin() so thermal OF trip points can be
+filtered by hardware version.  It wires up descriptors for x1e80100 and
+sc7280/qcm6490 and registers their compatibles in tsens_table.
 
-> diff --git a/arch/arm64/boot/dts/qcom/kodiak.dtsi b/arch/arm64/boot/dts/q=
-com/kodiak.dtsi
-> index 7a2ca56981407..678906df2b847 100644
-> --- a/arch/arm64/boot/dts/qcom/kodiak.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/kodiak.dtsi
+> diff --git a/drivers/thermal/qcom/tsens.c b/drivers/thermal/qcom/tsens.c
+> index bca3fb1d2bf99..827bd828c70ae 100644
+> --- a/drivers/thermal/qcom/tsens.c
+> +++ b/drivers/thermal/qcom/tsens.c
+> @@ -71,6 +71,170 @@ char *qfprom_read(struct device *dev, const char *cna=
+me)
 
 [ ... ]
 
-> @@ -7169,7 +7185,8 @@ cpu0_alert0: trip-point0 {
->  				};
-> =20
->  				cpu0_alert1: trip-point1 {
-> -					temperature =3D <95000>;
-> +					temperature-bin-millicelsius =3D <95000>, <105000>;
-> +					thermal-hw-bin =3D <0x1>, <0x2>;
->  					hysteresis =3D <2000>;
->  					type =3D "passive";
->  				};
+> +static int tsens_populate_hw_bin_info(struct tsens_priv *priv,
+> +				      const struct tsens_plat_data *data)
+> +{
+> +	const struct tsens_hw_bin_desc *desc;
+> +	u32 fuse_vals[TSENS_HW_BIN_MAX_CELLS];
+> +	u32 hw_versions[THERMAL_HW_BIN_MAX_LEVELS] =3D { 0 };
+> +	unsigned int hw_count =3D 0;
+> +	int i, ret;
 
-[Severity: High]
-Does removing the temperature property from cpu0_alert1 (and the other 13
-CPU and GPU trip nodes) break DT backwards compatibility with older kernels?
+[ ... ]
 
-In kernels before this series, thermal_of_populate_trip() requires a scalar
-temperature property and returns -EINVAL when it is missing.  That causes
-thermal_of_trips_init() and thermal_of_zone_register() to fail for the whole
-zone.
+> +	for (i =3D 0; i < (int)desc->ncells; i++) {
+> +		ret =3D nvmem_cell_read_variable_le_u32(priv->dev,
+> +						      desc->cell_names[i],
+> +						      &fuse_vals[i]);
+> +		if (ret < 0) {
+> +			if (ret =3D=3D -ENOENT)
+> +				return 0;
+> +			if (ret !=3D -EPROBE_DEFER)
+> +				dev_warn(priv->dev,
+> +					 "failed to read nvmem cell '%s': %d\n",
+> +					 desc->cell_names[i], ret);
+> +			return ret;
+> +		}
+> +	}
 
-Because tsens_register() ignores per-zone registration errors, booting this
-DTB on an older kernel silently drops all 12 CPU thermal zones and both GPU
-thermal zones, losing both passive throttling and the 110C thermal shutdown
-trips.
+[Severity: Low]
+Should -ENOENT only return 0 when i =3D=3D 0?
 
-Keeping temperature =3D <95000> as a fallback and letting newer kernels pre=
-fer
-temperature-bin-millicelsius would keep existing kernels working.
+On a multi-cell descriptor such as tsens_hw_bin_desc_qcm6490, jtag-id can
+succeed while feat-id is missing or malformed.  nvmem_cell_get() converts
+non-EPROBE_DEFER errors from of_nvmem_cell_get() into -ENOENT via
+nvmem_cell_get_from_lookup().
+
+Returning 0 on -ENOENT for i > 0 skips both the per-cell warning here and
+the fallback warning in tsens_probe_common(), leaving
+supported_hw_bin_count at 0 and silently disabling hardware-bin trip
+filtering.
+
+[ ... ]
+
+> +	/*
+> +	 * Store a copy of the hw-version array in priv->hw_bin_info so
+> +	 * tsens_register() can pass it to the thermal OF parser while trips are
+> +	 * parsed.
+> +	 *
+> +	 * Use devm_kmemdup so the copy is freed when the device is unbound.
+> +	 */
+> +	priv->hw_bin_info.supported_hw_bin =3D devm_kmemdup(priv->dev, hw_versi=
+ons,
+> +							  hw_count * sizeof(u32),
+> +							  GFP_KERNEL);
+> +	if (!priv->hw_bin_info.supported_hw_bin)
+> +		return -ENOMEM;
+> +
+> +	priv->hw_bin_info.supported_hw_bin_count =3D hw_count;
+
+[Severity: Low]
+Does hw_versions need a permanent devm_kmemdup() allocation and a field in
+struct tsens_priv?
+
+priv->hw_bin_info is only read in tsens_register() during
+tsens_probe_common(), and devm_thermal_of_zone_register_with_bin() consumes
+it synchronously without keeping the pointer.
+
+Since THERMAL_HW_BIN_MAX_LEVELS is 4, keeping the array and struct
+thermal_hw_bin_info on the stack in tsens_probe_common() and passing it to
+tsens_populate_hw_bin_info() and tsens_register() would avoid a permanent
+devres allocation per controller, the unused field, and the -ENOMEM path.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-thermal_bi=
-n-v4-0-5edbbcddbca1@oss.qualcomm.com?part=3D5
+n-v4-0-5edbbcddbca1@oss.qualcomm.com?part=3D4
