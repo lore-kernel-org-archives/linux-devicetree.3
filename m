@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844955;
-	b=ZWht81KKxtcWEQoMEt5c6AsvhvmDDDOaHrh9xG4Mj+E8TFgQRpejGpl/yBUqz/jY+Ma1
-	 AQVJAftcTwKN81Fu/Pmrr/HV4ZhvGHyRrQAonvS5L6A2Px0mbT1C96TIT5ErK2XxlWvgF
-	 vVPCoBCeLb8nenddgSZnrqmcv+n25dP2fpXLfFWGIt7at76VT5EppsfcbptujfrhzLvYG
-	 ZUNSD1CKrb8otbJN4UYa0B9wb4u8QFTLVVMQSz4EY4T81tLoqbVRMasZzYYz2z6YM782R
-	 P4q1P9BPvgK/UI+mubz5ayXzVvz5CYAHZ4gsWVM/+kFcWKHUy2WMiIutfdb7y3MJRvA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844955;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=SlAoynqF5jkbA4hANJPj1YeTPzBp7WzhaZADgoGz29o=;
-	b=tAL6WXtzhKViq+WZcupYdrizxXo6ff+RwmbCoMk/n6iYPLihSukCPrit1Z7RUs3lm9eM
-	 xShi0gxAwmIZtX60SVYT4pHfCR0TMpU31+2+hEn8w0KCP6vWSlUBq1pM2C7fWs3g8wBSD
-	 B/uRBt1v3wmQshv0AQ28fBGoXWRNVF1TRXLGatPdcFOZjBIX5NZ2LlsILuUm2N00zxWyG
-	 BgR5P82H0OAEShcolukwQnkQ4ystuwk/qD4xeXJR7EtST/FyKmGUo7KkQkysWceKWWEty
-	 +BoS+G8tF33xIx8Bv3YnZC3Bz5liC96xyOpCxyjGCjBLRuhamKngIRkd+4fAxwbo/8w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3nhK0eF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796845031;
+	b=yxE2YLlwFbiIynpgOVqqSV+KczqjBteV3pHGn3nuaUv4BGA/DWej0q6rgGJc4VwwoYpb
+	 5V4t7DbkHPLzPQXp6vjmeGXLeG+fNhyERxWasAXb1Uz8Lx5QLeEzOUeRgEj1nAnmmycJ8
+	 t9PiBuykXQl9XGZc8mcMlgzUvpTYdTV5mwE4rjOxyxSMiq1NdZa3aayOkJ5gMykwvlY4c
+	 Y2xICkXQKgmpXthImp9ezpdUzbX0aYAwdnduAbPTVcpuLlARE1mPZYQiBzHSGBjI6KxVX
+	 kuSq3BiKhh2vRyC1gpws3gFP1HJw0Yl/Z26jXfDLTnJhfNwHvp4utUHQHQlroSpYcCg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845031;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4PZNGCy3BPiWeOM6nb2IzrArlvmBsvDGFnxZ84A7Ijk=;
+	b=lBEzKqbV11xFbbEbccgRb3ZdruxPa67OM4iGsdPutixz5ka9LFpxb2Fv2T2UfmgMpERh
+	 /en04hu8xVg5d76I3S0T7uOfmBTD8d3UZayuzJpYdEUGYfbNeSYJiLn2uwQJGemqG/pD8
+	 88P/ff5whkSQuB4q6bDhOMPqs9AtTzo2dlWVcOP2C7FUvIrD8a+gXuA8HM/J+XlfhCbDE
+	 zRX33yOhVQYP1a3d1RNMzZLlbkRv4ZabzsdLQS9xODw4kDe4JQbwupuUgolupSkUhg1OG
+	 G5uwkyzS5VriYShm3tKAhBKmyLpnhg8F3uw3O7IL0UbkTLRtRlQbcBl41eYpSclxEnQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=XZiMlZUu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.11
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013011.outbound.protection.outlook.com [40.107.162.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC98606A685;
-	Wed,  9 Dec 2026 19:35:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD3D606A325;
+	Wed,  9 Dec 2026 19:37:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFD3D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3nhK0eF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 811A51F0092B;
-	Wed,  9 Dec 2026 19:35:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844954;
-	bh=SlAoynqF5jkbA4hANJPj1YeTPzBp7WzhaZADgoGz29o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=o3nhK0eFvJPALeK81dKmefBDVm+4qAg/sy2E+z10/v5dYMLJHAeDxJPk0kh5K1Pnp
-	 p9lEjyFnOYIKg2lEZzx/YclWlissh0bDtrhEDLKSw8RrMtuDPwfCWhfl/1x9quhcmN
-	 tMMOnfhHdt8k7bvuozO+i68zzDJ/oGveWYAYlHwUdV0j7dSrbVsya+hFB++c/SYrGz
-	 vDiRU2BVPObMrZQ1D2HdYixhxOZ5egXzzqGlAEC6rmYuIJ3+i7LwpF0xBAMQgO+4i8
-	 VTH6Xz/u0nOvSPuUUqCa7ITc3vXE0COv7C91ptRweBPZ33Q85BF1V8ZRTE3N3Ncmg7
-	 Q5felmTsuXuSg==
-Message-ID: <sashiko-outbox-259508@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/2] PCI: of: update PCI function ranges dynamically
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alex Elder" <elder@riscstar.com>
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209191511.2042230-3-elder@riscstar.com>
-References: <20261209191511.2042230-1-elder@riscstar.com>
- <20261209191511.2042230-3-elder@riscstar.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=XZiMlZUu
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kP/7VcG+Gkt1kmyjO7stwnvQYi2hoPfz3WrAMsegC5muOqEuBTMx2jWIsqdXKu/4J2vkEJxlApEVuiXQ5ONVJJa5O1UB0gsfiuczr3xCuSOXGPvgKE0pvLH6iHgKXk3gCw57kHfKB9k2h+N/QhhQHHqoLV1Bs4urphygPsTwslmLbsSvu+7KrgXGtrqpPyo9ISIGr/nsXRumsf5i+ceaLiZhuZAsQhBggFWT5zDn45BMWIJRGHlJ1dwADG6vd7Tn+NQeBJKLWa6SapPlXOShgExZUV+M5yA5feoelVK1clyI/cFUr9DnQoOm0tqR+dPiJnH/RHa4VpxQN8Y52poUlg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4PZNGCy3BPiWeOM6nb2IzrArlvmBsvDGFnxZ84A7Ijk=;
+ b=MgvrjLRKCI+zpk2PtE6YnKuNWSZr8S/OCEtI5ckhUCg1+ECljSuZdjVpudhyH8Zv3XpCH/QJiZPXTTZViYVxPgRq1TTD1sP3hITTMk2Kj80ySAc+eK0F7dXi58qrPeXlKF7VMPpC2Vj0chxQSwDHFCjpCUb3M6qWRfXOtSPAPs1v6yB7/84mA9lzLnsAWG3kP/TDu91IUfwb8+JCR2zlufbnmvoqeLmIrrdLIDvh/aV4UKg/AXFgcNvKex/shJ+7a4JIAAGDM19fjAJrAJCRix1WsPV5U2ZyDbFfezmohXpJzjjfPRfCKtign3Tb1/b35UC0fEnd9V3cEJsvXtpiXA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4PZNGCy3BPiWeOM6nb2IzrArlvmBsvDGFnxZ84A7Ijk=;
+ b=XZiMlZUuMgYwVE0XSn5UeFprfak4c+hFQSVdrqNBkS2sZXVV1hVxQtRXVBIqT8XynI5IN4i17mIvBXjNIzBU3uE3ObcGVWy3xHwTv88BnDFzDvhWTDtNpkOORqizCV7dFbHaug5Ao/+MdiRmpCDKO8nqZRQ9LKw0zPXNRAoSDLUm1X0heqSvaS2rDQ56cjKmfaiW7XlRxU7i+zpPv6PZxS7lyImXfcgeaXfpRoQTs3jDNkTKYmqAwLeywxuc4srQESCsJG1Y7oQDlHUxA9mxfWobgdmOsBEV3P1sqEk75IFBabXm3i/hU68bj6oIrIRcqtPfhkhGcv8ceKlSh2Ud5g==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by DU4PR04MB11458.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 19:37:07 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 19:37:07 +0000
+From: Frank.Li@oss.nxp.com
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Shawn Guo <shawnguo@kernel.org>,
+	"Rob Herring (Arm)" <robh@kernel.org>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	sashiko-bot@kernel.org,
+	stable@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ARM: dts: nxp/imx6: Fix imx6qdl pico dwarf and nymph includes
+Date: Wed,  9 Dec 2026 14:37:01 -0500
+Message-ID: <179684485142.71259.6864692803309348409.b4-ty@b4>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261109161812.3629546-1-robh@kernel.org>
+References: <20261109161812.3629546-1-robh@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: CPH2EPF00000131.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::60f) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,156 +106,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:35:53 +0000
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU4PR04MB11458:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 77376734-cdfd-47ea-a533-760cdde51dd2
+request-id: badeee9a-ac52-4ad6-505f-08df562bcf63
+X-MS-Office365-Filtering-Correlation-Id: badeee9a-ac52-4ad6-505f-08df562bcf63
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|19092799006|18002099003|22082099003|10067099003|3023799007|261009223027099003|261022075727099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	iYGysYXDzOOC5B0I2zD+uaXn/uKoUMbxbMYL6EK537/z9f+lK7w/YIr6eRHERV8kUTqrHrbMaTMG1inNGy2hBEAEIQdK0mF3BvSAyLX5xNUaVuicEaR6TzyNx3fyEYVbLjdjstUE0KUt8ViKNvVtsyhErzDe/b9wgSHC5doI0B3xBQMxKEW69vTZSBC23jRh+kjKH9m7xcrWo4XLDswJeQZtqD9oGl8uMZH9PVOLYv9K4+p7jnBc9oOfBim6IIm9/UzvcMOWB5Hrdq5p30uHABqkuMPnopx1ieO/7UzYDmgVNSFzY5nJsweM7jAsYaRpct/BcSzFfT4S1JbJLxUPrt7LkCsTN3xBl/c1sC39u1Nwa8NxoNf05IYm6Z5RtgVZOkWmfaT2bJYs0NgmA5Tyvw6pD2pTGLZWTs2VZe0/PN33qiiBPSlowjGBk+GHhBkgeDt4B1YByBvCVw1dupJU+bj0l9pJ/D/QjzR+czypSbfDVht+si4RBXDdZQtYXGIBEHUc0AXaMPrdzQpgZC3A4Cu8h1UxbIakFQX3+C1NKRDPyK0SLYKFSWmOEh8XfkxVnlm8EEiP96c9/aUI6ScmBa+4vBs05SO7QZ0IepW6MthypPTOmqsdxkXZZR0wQz6IKwypK/eUU19fTnxfCoHSkx04frhsdn6vzZYvECp+FcU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(19092799006)(18002099003)(22082099003)(10067099003)(3023799007)(261009223027099003)(261022075727099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZGl1Z3JtcFZNYXc1cklXQVU3T3pXN1k4Nk9vOGI1L1g4OHFuVTNjazVUN3Jp?=
+ =?utf-8?B?b3FOOFdkd3Q2V1R0NnlGak1ySXN0cFljanFKUjRSN2dpdTRMeEhHekZwRmVM?=
+ =?utf-8?B?WlFQZkhDM214MU5UdUZabDhOcmRVelBCKzdDdHZjcFl4UVYyYitMUGQ2ZkJh?=
+ =?utf-8?B?ZGRMVVc2TjB5amJiR040RnRxU28rQmVqWEp5UktiWTZSejBwK3hja0N3a2Rv?=
+ =?utf-8?B?U2xUZFZ3SU16akRmbkpONE16cy9odGkyam45ZCtwSnV6cFEyUkhaOWkyM0VC?=
+ =?utf-8?B?Ryt3NXBxM0Y3K2RXNVZYUExOSU1tU3F0bGhHQmJyY1diTmNRWUpmVkVNR0pE?=
+ =?utf-8?B?cWhSWEthVm5Md0ZnaXc0MEVUbFRualFoUTNLME54RE84R21ReDJXK1pNMytF?=
+ =?utf-8?B?WWpjb1JUUGp1bjBXUUZoeGFGcGZ3RGJicnlwV0Y5OGM0b0tGak1tcUk0dzFn?=
+ =?utf-8?B?S0FGYUNBTVNDUmJnb2JqTncyYzVSZ1BDV2tkRjBTZFdLRW90NWQ1V284VzMx?=
+ =?utf-8?B?cERoVVZOZUpmYzdoWDkwOEZqaEU0blF1V1BmTmNITVl2bUJlQ29pWWE2bGp4?=
+ =?utf-8?B?Q0xweWVpdGtqc1MzNmZldHkxMmxiaUcrZWdsZS9MZ1AvdHgxOWkzVUJQd0l0?=
+ =?utf-8?B?UXhPT1RoK3htc1JML2YwUUJ5dVVFY3BQVmpkMTZEL0kvMEhLUGt5NCs2MnN4?=
+ =?utf-8?B?Uk1QNks5SVYxSnhheUM2elZURzNSUjdYd0Z2aGZlRDUvVCtYTDRVdFc0QVNB?=
+ =?utf-8?B?Z3ZLTzFCSHJXbTkrRlFNY3VRMldPbFNnZExIVnhJczFSYzEva1BneHZjNzdS?=
+ =?utf-8?B?Q240VkU2eDV0U1FlZHBSSzZUZ0lzcGh3Z0N0bVFxY2RHeGg0emVZcEx6VHRG?=
+ =?utf-8?B?K3dqK1FDcVBHYkFkZVdNY0ZWczBCd2JBbWdkNks0UGdkdFRIVS9qZHBkL1Uy?=
+ =?utf-8?B?K3JZSzIrdk0xWi8yakI3NkkvUFNUVFRkcDhBYS9VRm5kSkU5Q2d1K1A1U2Rn?=
+ =?utf-8?B?Tm94NmUwN00yRDVVVG1nNzJJME1FTm9PWmVZT3hUblVuS1hkcVJGMWxlZ1hs?=
+ =?utf-8?B?Y1NBREJ0bWQzVWpveWs0ZGZlN3ZzQklkK2UrOFNycjkzZGREYTRYaVM0Ukhs?=
+ =?utf-8?B?QndleTRtRGQxeEFnTGZ3VWRMRmtVUEtVd0IwQlpkK2lib3lnVjdMamUrUU5V?=
+ =?utf-8?B?SEZSUHNkRk9mbGVFQWJHSDVaUkluU3RLZGFDNnBLcFFDS3FPTmJsbW1KTzdy?=
+ =?utf-8?B?Q2pwdVZNaU1YYkc0SDNNYnh5cTh3WTdzM3NoYzZ4bFg2cDlJMlRUdGtaRnk4?=
+ =?utf-8?B?Z0FObnVJaS84QW1EWGh1am5DMlAzQ0JaVXV3TzQwZnJnT1NaZUlMQ3VFV0dP?=
+ =?utf-8?B?NldLRUpVbUdFQnduWExvRVpIdzErUy9SemJMNVNqempHNTN0aWFUS1FzRERm?=
+ =?utf-8?B?cHFCRUN5QU1pa2Jpc29PaVBIQkZ4V3hCQkNZQ3JvdHlVVUhLZyttelVvWlVW?=
+ =?utf-8?B?c0hWbzF2STZJVnJPeVA4N0lJbmFWbzBwSWRzZUQ0R2pGSEV0ZVhvbDhjU1Na?=
+ =?utf-8?B?Zm9OcS9xYkZJTCt5SEkxRStoajJTaUhPdnBuUTRaY3BkYk5hUXJaTEJDTXhL?=
+ =?utf-8?B?bnFVUmhrWlZOMUl3NERRUFV3RFhYdmc0eFBwQUZxeHVaRGFWRlVwYXBZWmZK?=
+ =?utf-8?B?L2UwbHZHd29UbGkzSnFHS1lSWVBYcUo1bVB1ang2U0VLQm4zSndVZXhDKzgw?=
+ =?utf-8?B?dVYxaGsydFl2VWdGYkxNTWtUbEpESDBGUXJpRTBEQ0FFbEkwSEJBK1pNeHNL?=
+ =?utf-8?B?UW82WHJ3aFZPdSt0Ni96UHJVMXRPUWw4THpmU1Q4SWQvTVJMbStoVlpsanNa?=
+ =?utf-8?B?cDhqVzFQRVdTSWEzZ2VWbzkwMFNwekFpTGozenI5ZGlqRjRhRVVaOXZpUFpm?=
+ =?utf-8?B?UWVxZTNwUWp0NGRabHlBUWcycmxZRHRvcXRzZWswekdCdWxWNjQ3di83cmx6?=
+ =?utf-8?B?OEtPRUtzb2xhUTZPcGNkbHdKZFBjeEg5UjFrd2JTRVB4a2lzbG5uRkQyVkZo?=
+ =?utf-8?B?cUd2SDR2N21rSWtJNjhuY3o5Snh3ZldrRkNjRGp0RWZJSlBuMmhScmlEcnBw?=
+ =?utf-8?B?U0dyeG9VZ1JLdGVyZU9FTzBCQWdaZThBejFZYU5vVjBjTlRqMjVsN3VFdzFE?=
+ =?utf-8?B?aEkvUzg4b1NZT1Qwb3BWbTZPenVKYTNkM1R6ckJZQmw2TmpnMTJoRUx3cXZI?=
+ =?utf-8?B?Um9ncDRwTnJoSEFuT0EwMXhFVTdYYW0xS2djWkRFZkNRQ0JRRWdxUkpYNG1U?=
+ =?utf-8?B?RzhJY3l3TzNBay9VSjhEbngyd21iSWM2ZFE5ODlZbmNVWTJqdkFpNXJoeEhY?=
+ =?utf-8?Q?LDB9BjnUtmaLzlzoLnfjwJ1ikqczV1uhu8XfD?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: badeee9a-ac52-4ad6-505f-08df562bcf63
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:37:07.3816
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: HzDpJ76E15RMRs4zvtHFibnjmXO9dWIHKGGjKEjnkQAVj77sPfe4GNLgbp1jPXSCg6RKWNgzUZqHIm9pbvuIdr61MD9tnu2i6BHuwHd/Oe5rB42DZZLz2XXUL+ko97jO
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB11458
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] PCI: of: string literal in prop->name causes invalid kfree() on
-  dynamic node
-- [High] PCI: of: memory leak in of_pci_prop_ranges()
-- [Medium] PCI: of: dynamically updated ranges not reverted on remove,
-  stale on rescan
-- [Medium] PCI: of: non-empty ranges check skips TC9564 DTS and
-  conflicts with binding
+From: Frank Li <Frank.Li@nxp.com>
+
+
+On Mon, 09 Nov 2026 10:18:09 -0600, Rob Herring (Arm) wrote:
+> The imx6q/dl pico dwarf and nymph boards appear to have a copy-n-paste
+> error including the imx6qdl-pico-pi.dtsi by mistake. The
+> imx6qdl-pico-dwarf.dtsi and imx6qdl-pico-nymph.dtsi were otherwise unused.
+>
+> Fixing the typos introduces some DT schema warnings, so fix them. The
+> supplies for MPL3115 are a guess based on other dwarf variants.
+>
+> [...]
+
+Applied to imx/dt-intend, thanks! (no sure capture v7.5, I just posted PR)
+
+[1/1] ARM: dts: nxp/imx6: Fix imx6qdl pico dwarf and nymph includes
+      commit: 14291b80c913c2cef0c60e23b7e10a5815016cc6
+
+Best regards,
 --
-
-commit 652dc41bc1e4be43d8a43ee8c23e79ae8a77f3df
-Author: Alex Elder <elder@kernel.org>
-
-PCI: of: update PCI function ranges dynamically
-
-This commit updates of_pci_make_dev_node() so that a PCI endpoint with a
-pre-existing devicetree node and a "pci-ep-bus" child gets a dynamically
-generated ranges property when its ranges property is absent or empty.
-
-> diff --git a/drivers/pci/of.c b/drivers/pci/of.c
-> index 03181e472f77b..a21a41877f3b3 100644
-> --- a/drivers/pci/of.c
-> +++ b/drivers/pci/of.c
-
-[ ... ]
-
-> @@ -742,20 +745,98 @@ void of_pci_remove_node(struct pci_dev *pdev)
->  	of_node_put(np);
->  }
-> =20
-> +/* Returns true if the ranges property was added or updated successfully=
- */
-> +static bool of_pci_update_endpoint_node_ranges(struct pci_dev *pdev)
-> +{
-> +	struct device_node *np =3D pci_device_to_OF_node(pdev);
-> +	struct property *prop;
-> +	u32 *value;
-> +	u32 size;
-
-[ ... ]
-
-> +	prop->name =3D "ranges";
-> +	prop->length =3D size * sizeof(u32);
-> +	prop->value =3D value;
-> +
-> +	/* The property value needs to be in big-endian byte order */
-> +	while (size--)
-> +		cpu_to_be32s(value++);
-> +
-> +	/* of_update_property() consumes the allocated property */
-> +	of_update_property(np, prop);
-
-[Severity: High]
-Can assigning a string literal to prop->name cause an invalid kfree() when
-np is released?
-
-of_update_property() links prop directly into np->properties without copying
-it.  If np has OF_DYNAMIC set, such as a node created by a devicetree overl=
-ay
-via of_overlay_fdt_apply() -> add_changeset_node() -> __of_node_dup(),
-teardown runs of_node_release() -> property_list_free() -> __of_prop_free(),
-which unconditionally passes prop->name to kfree().  Freeing the static
-.rodata string literal corrupts the slab allocator or crashes the kernel.
-
-Mutating an OF_OVERLAY node outside its changeset also leaves an unexpected
-property reported by of_node_release().  Duplicating prop->name with
-kstrdup("ranges", GFP_KERNEL) or applying the update through an of_changeset
-avoids this.
-
-[ ... ]
-
-> +		/* If the ranges property is non-empty, just keep it.*/
-> +		if (of_get_property(np, "ranges", &rlen) && rlen)
-> +			return;
-
-[Severity: Medium]
-Does skipping non-empty ranges properties leave the Toshiba TC9564
-placeholder ranges untouched and conflict with the pci-ep-bus binding?
-
-In arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts, the TC9564 dev@0,0 and
-dev@0,1 nodes define non-empty placeholder ranges annotated as being updated
-dynamically, so rlen is non-zero and of_pci_make_dev_node() returns early
-without updating them to the enumerated BAR addresses.
-
-In addition, Documentation/devicetree/bindings/pci/pci-ep-bus.yaml requires
-at least one item in ranges and
-Documentation/devicetree/bindings/misc/pci1179,0220.yaml lists ranges as
-required, so neither an absent nor an empty "ranges;" property is currently
-valid under the schema.
-
-> +
-> +		/*
-> +		 * Otherwise create a ranges property, defining an entry for
-> +		 * each BAR, and map BAR offsets to the PCI bus address based
-> +		 * on the BAR's assigned range.
-> +		 */
-> +		if (!of_pci_update_endpoint_node_ranges(pdev))
-> +			dev_err(dev, "failed to update ranges property\n");
-
-[Severity: Medium]
-Will this leave stale BAR mappings in ranges across a PCI device remove and
-rescan?
-
-When the device is removed, pci_stop_dev() calls of_pci_remove_node(), which
-returns early for static (non-OF_DYNAMIC) devicetree nodes without reverting
-the ranges property installed by of_update_property().  On a subsequent
-rescan or hot-replug, of_pci_make_dev_node() sees a non-zero rlen and keeps
-the old BAR addresses, so pci-ep-bus child devices can translate MMIO to
-unmapped or reassigned address space.
-
-Recording the update in a reversible of_changeset and reverting it in
-of_pci_remove_node() would avoid preserving stale ranges across rescans.
-
-[ ... ]
-
-> diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
-> index b6495e41d6684..56ed4daf97bb0 100644
-> --- a/drivers/pci/of_property.c
-> +++ b/drivers/pci/of_property.c
-> @@ -122,7 +122,7 @@ static int of_pci_prop_bus_range(struct pci_dev *pdev,
->   *
->   * Caller is responsible for ensuring the returned pointer gets freed.
->   */
-> -static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
-> +u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
->  {
-
-[Severity: High]
-Does of_pci_prop_ranges() leak the buffer returned by
-of_pci_build_prop_ranges()?
-
-In commit "PCI: of: create a helper for building a ranges property" earlier
-in this series, of_pci_prop_ranges() returns without freeing value:
-
-drivers/pci/of_property.c:of_pci_prop_ranges() {
-	...
-	value =3D of_pci_build_prop_ranges(pdev, &count);
-	if (!value)
-		return -ENOMEM;
-
-	return of_changeset_add_prop_u32_array(ocs, np, "ranges", value, count);
-}
-
-of_changeset_add_prop_u32_array() copies array into its own temporary buffer
-and never frees the caller's pointer, so the ranges allocation is leaked on
-every dynamic PCI devicetree node creation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209191511.2042=
-230-1-elder@riscstar.com?part=3D2
+Frank Li <Frank.Li@nxp.com>
