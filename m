@@ -1,112 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796822987;
-	b=oQbQGJYmiZrMolygIkAr3lekw6Aj6E4tQQ59wnHwnYu9fAqiAbL3sZBGG7/py1+LSzJ+
-	 ErX/eZQC44FfortrB9MYZmAN9CMMJ4ZM2fV0iPSq0Bmk7Xr7R/8cyp9qdfXchjjKPnOZn
-	 y2D9Wqul4PuNWXefeC+0rhAG7aRuNBdva4+KAkXkeG+gW8s3hMXYcE9icc8L30zBQ0h0u
-	 IdlaUqCVRtPtx4Go7v9hZijGZ6Zmpmms0YlmWtWKHjMmuZaoW0k6B4cm9Rl9aINXuyrgZ
-	 k+tq3+sxVXWpAd6MzaDDcGZeGhKUcSqdW2ey0vs3g07vU0eTYc2s2ql4L12MVsUg4fg==
+	t=1796823049;
+	b=OD1ar8IPFm2da1Bqk7vq8npGQV0scquJzexA4MzsEGzc8/EKr9bLBi2LMdSANxVXr+Kd
+	 TJdQ8RFKiRJ6LFMDkwY2eZk2BnOSrHAR6nvAIOvtFcZMy1iPrqG7KGo/8J7i3lP6PWjqT
+	 jzP9en1qBVe/w2tNX5Teh0gn7PLuWRehttZoBcgqlPYQN7Lz1hFFz5WeV4rDfqtJHJwna
+	 szfXuUZ1HwVieT5xhHCCufECjpATfqXPGcbyCrXzL4flVkL+XJ1+gs6B46/pvaFXtBykT
+	 RX5wUnb/aheoM/cq1LVitawXSU0gZm/YoVpcdRla82KsdPtwYIvzJHUTgZYH2ydS+HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796822987;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=jMXaXTaRoOOkx9EyVxqBakKzOaIF2SHo9pxdipZj+aQ=;
-	b=I3FSZXW3mGTLqVs5lQhbtXRjENvUPJmvrGyfj38KviZL2nymgTwQDaePmIiKb0TSE1Qp
-	 W+JmOYPjG++GtardGFy1MqRZegY4MQjwHk7bvFg0H4LxtaFV4rjKbygUdEXOCHQDAzm4C
-	 G8IN5woQCP9DYSf9DPpwuOTL/GSk8pfWdF/aL9gZ0huFVwG/ygRQ9RalZTxG9uRcq6pl1
-	 8azSunJXtjRE0/cc21sNZ8RaEK0E67EORJIPVPiB05cM/rYPhsnGClBYwzOa0PSN4ufmT
-	 yI2Q+Hqygn4Gs3g7V7zC97WGYa8emnZ2mRe0vgk8PFcvqYItHiyi6PNQEPBv7uPxKtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823049;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=gq7JMM1PNjqPcCo1MAHlqbNVhC3NStkv37VJZKOowVo=;
+	b=BVbsbM7RcgsItiduzwTHyLkmRJNETEm4N6P/qP+iwqQo8WP3nWZuJMRxVFstDpiAu4WL
+	 WqWcSD78PmSBQ/F5+eVo6M0jCdVJw8P0RkYP1GSQio5zxYzQNy86+be+rfzp/iEgAXTuy
+	 GgKJfreyHP72nHVPjUiCx871TCUja4tOy7X61Fy8aiEXnsIva8XPQUaUr32hGSWQKMYFL
+	 e/FH7VZeDk8O+cMp/Vs7WpcKWy4tTjDT9E9/0OvfR/Pte9xbJy7/gaCMClcAmfonNr3MY
+	 WGnA4WWhZNooq8Bdw/gI25ZM3QV9nJtX9QowFUJ7FfCGVmQZnAvnCSgACFSIgE+wg1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=U4MY5V2d;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="FU1o4s4/";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcfMjRPa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C95DB606A68F
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 13:29:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C95DB606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F06ED606A31D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 13:30:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=U4MY5V2d;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FU1o4s4/
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASkfQ2234394
-	for <devicetree@vger.kernel.org>; Wed, 9 Dec 2026 13:29:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	jMXaXTaRoOOkx9EyVxqBakKzOaIF2SHo9pxdipZj+aQ=; b=U4MY5V2dfZT8rgcz
-	s17BCq+uoFwGQbKtSNL6ZSnNsgo6+Cy+rV1luRHU3NeMecA/6BMcw8LBON99CMx6
-	QeQOQWPiVZNMmEOCWR2KkIqYOF3xxZ7E02Bk8zCMvoXL7AHqsDBI/yjdTPrk5PHl
-	2sGPSZLZ66gmOiKwXKKg7QHeof6VA0ZFdhdo08/CaXvLhfjoCnEfyzYPkzKDCmPf
-	47Jb6nW7B/6MURehfhnnKQN4k7ueP+wiZSSk273xcNl21T8RemCD2smFNN+GHB7S
-	xkD2ZAyt1csiR744EYHAZ6JYVoAvZre8NLVVZ4nVV/KPDhkDTfZSh11v+9xjAMYN
-	dwTwYg==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jewtcjd49-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 13:29:45 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-53639e47be2so15551221cf.3
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 05:29:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796822985; x=1797427785; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jMXaXTaRoOOkx9EyVxqBakKzOaIF2SHo9pxdipZj+aQ=;
-        b=FU1o4s4/tge8DIeIcWsOm00xPq3o2mzysL6zQjpdB17C9S6FCaV7jKsKpr3CzUFrkc
-         xrmEDOkoBS3s90Ex0yGgL6TqvUYSMAkkGLCTDW93JGCV6w8z0TxOuTZlbc0vbPp5iheP
-         L71REaZ1QuWZtRDXgJ4gm2ytbuDylSdS+zJNQ1RczMq1Sx4iBa1ecrCjLcwUH3bBNyBq
-         0iYwFo7vUbZkfKu9/08qYgwlX/750sL/CxKRQP0tfVQQbCZBRKQP8Jf8MNlCepEUVYE8
-         5aaQEg/w3EsJFymE2ANlMaeGHGZB6HHhafCHdqUbDAeGEzo18uJZ30StZiU30ze4Tp3T
-         WRVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796822985; x=1797427785;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jMXaXTaRoOOkx9EyVxqBakKzOaIF2SHo9pxdipZj+aQ=;
-        b=T225sTrEQTzI/HvR5/dQ+RLvGbj5G3T81J0YEuztA8vDNrXSlXO2Jq8iqIXt+sUGRD
-         DwXytpvWjVDuCq2gE+OUcfDvPH5swtN6aWlubDR0UdtW/4ObPmjZ+N1bcIssgtsizSrN
-         Mv/kMmMSNOBhrwQaxuQKU93aGExxScqpijcgZXTF8wP2cMbicfhfJPWvy/zQshcprgWk
-         U08qyoESF/OOsCZM2tTTcQkfkoUroVznMmYgKUdmLcZnvimOmkf8EXCia5immjp1crkU
-         08+eOKQIIFKnUeVkfY4Vlbj/D2k0NUe87hqYGB7cC4LcQ1F5SCR+pU/v4jUQzLMu/EUj
-         fvTw==
-X-Forwarded-Encrypted: i=1; AL+hErEjOVX4z29ieAGVhfbtQBdRACWLppfzEzaFnJnsHjFQ0ksxpMsoyuty/JDpDkJ/piICPiXmRmIt8Iii@vger.kernel.org
-X-Gm-Message-State: APuU4Z9MRxJMayC0A0zoxjWfIEOmmM7AJHxnm98ouoOH3Q0dhPRQyHVe
-	CUfyz/C4h9B5+BlRXR15EsZ7aYckCyxPA8kgmRz46h58u0JbwAzeA2UxujfCEWATcdRN/ujIB4+
-	7pw3rKLKJ8n7gB38XgLLbu6J18YbCqd8zvnU6F9evLurJBU3Iwvr7+uSg6n7RLsdT
-X-Gm-Gg: AZFdTZcpvrEylyaLg7W++QWg8bzbW6vw9zX/qFbzOooMHr7WOfbW18AUBNWMEJ9rbEd
-	WAHGS8z86PlFYRmhnF3Ia1q4AY07c0hWgoVL9I2qX/S2XpSaNgl/j+Po0cJrAvHZyaIkDWKMWhc
-	Ox4nvUMYoy2wKvHReUs0CyIFXT9j61Cpuf2esc40H2o+fhrxgVNSY7MNaUIghABZnel7F12+mYC
-	o/yPL3O35QxruDzh6fMSn7ZNHDJpuTevE5KkE/8mWjSDf2Aki1Tb04be0GdhvEXvVph5go8zQ8e
-	Pm75ABeSt/ZhSK5c9j9yGa1KzfDYDR5HzFx2g6TaksqRjYj+ydMFeDTAC9Jkhr2pPeZzKm5OyaQ
-	5YUq2cAbteZZV/JO+YJ6pQmuAsO21uUu1T/FeF7CfzD31eUZNeHVSGioApjosmyQVBPjhr/jq41
-	nsvNWgH0Mgdgd6jrojXALmuvarOG0TeyO28KVVm4yZc4w0bQGEuqgKcpo13KFx4oS1PH2eHSh4D
-	fM5+whXD4qJYchoOYMVg3NhsMUW
-X-Received: by 2002:a05:622a:1f06:b0:55c:6d3d:b688 with SMTP id d75a77b69052e-55e7d6b85f2mr34163281cf.0.1796822984834;
-        Wed, 09 Dec 2026 05:29:44 -0800 (PST)
-X-Received: by 2002:a05:622a:1f06:b0:55c:6d3d:b688 with SMTP id d75a77b69052e-55e7d6b85f2mr34162711cf.0.1796822984141;
-        Wed, 09 Dec 2026 05:29:44 -0800 (PST)
-Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:34e1:94a5:f7e3:6faa])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f23d5b5sm46110225e9.4.2026.12.09.05.29.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:29:43 -0800 (PST)
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Wed, 09 Dec 2026 14:29:36 +0100
-Subject: [PATCH v16 2/2] block: implement NVMEM provider
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcfMjRPa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79CE21F0092B;
+	Wed,  9 Dec 2026 13:30:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796823048;
+	bh=gq7JMM1PNjqPcCo1MAHlqbNVhC3NStkv37VJZKOowVo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TcfMjRPa1iCXsMc2t+c5t4ivNuT/4UbN4e7eqEm9qOLeRKkK8UKXFiA7xKWCtE8nw
+	 RacdMVMeK6zynJy5VtQtQBW7ldyhf1inQ2zHTQcW+7pOlJBaTbxEgkapRUItBIvQap
+	 GL9lXt8FzIl3g6RHBKkofcTZ6PyTwARtO0iv9FipvTeISpNGIUknE0+6o8lHOWoQ3a
+	 HJ0FTj0Tdsb2+jUuzikGEdC3NWbr5UhUpIVoK0IxB+bmdGfuJYTnSdZPjo3a3ZHMwy
+	 DsMIB6Cc3jj4aUpqwuF1n9KfbL49vOAcxq6JwfDfSG7UBJvBv4XHBMQP49gBGfPQoD
+	 zTMGKpy/2O/hw==
+Message-ID: <sashiko-outbox-258808@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 3/5] media: platform: mediatek: Add MT8188 AIE face
+ attribute support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Justin Yeh" <justin.yeh@mediatek.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261209130227.1089985-4-justin.yeh@mediatek.com>
+References: <20261209130227.1089985-1-justin.yeh@mediatek.com>
+ <20261209130227.1089985-4-justin.yeh@mediatek.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,494 +61,618 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-block-as-nvmem-v16-2-da95d4f75e18@oss.qualcomm.com>
-References: <20261209-block-as-nvmem-v16-0-da95d4f75e18@oss.qualcomm.com>
-In-Reply-To: <20261209-block-as-nvmem-v16-0-da95d4f75e18@oss.qualcomm.com>
-To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-        Johannes Berg <johannes@sipsolutions.net>,
-        Jeff Johnson <jjohnson@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Marcel Holtmann <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-        Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
-        Rocky Liao <quic_rjliao@quicinc.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Simon Horman <horms@kernel.org>,
-        Srinivas Kandagatla <srini@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
-        Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Saravana Kannan <saravanak@kernel.org>,
-        Christian Marangi <ansuelsmth@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Eric Dumazet <edumazet@kernel.org>
-Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-block@vger.kernel.org, linux-wireless@vger.kernel.org,
-        ath10k@lists.infradead.org, linux-bluetooth@vger.kernel.org,
-        netdev@vger.kernel.org, daniel@makrotopia.org,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Christoph Hellwig <hch@lst.de>
-X-Mailer: b4 0.14.2
-X-Proofpoint-ORIG-GUID: S79tkN_rJG0rddI3TYHOwYwencG19mgk
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX21Zt0R2jQUmd
- QCHQqD9uN8d8pnlcHBYQTbR4c1bzVSzYfk6QSlxcivli0AZlBy3n/gDohsVyQ+u4IKor4LVfjYx
- 6F6Kk69MyymywcoOEzEp2lFcBU5hvPA=
-X-Proofpoint-GUID: S79tkN_rJG0rddI3TYHOwYwencG19mgk
-X-Authority-Analysis: v=2.4 cv=XLal2ghE c=1 sm=1 tr=0 ts=6b1957c9 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=VwQbUJbxAAAA:8 a=VT4XjZGOAAAA:8 a=tfOvsPX-sqMvlN_Jc7wA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22 a=6CpsfURP9XNmmWg3j1mJ:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX6e+o7ADmbkd2
- 0w9ACYMjo6lJIU2aheBOXcNVuiz+bEJ2TlKUJ+lFVj0OqIyGmk+kyIMxicvAq36JKdWUYqADo1n
- BdBd+sdacMSpOW0eQoBo3mgFwo9KbkaHYyEFe47WTMRwjFrg5PRdKHzMXdHXvqafdeWc/GFybz3
- yaoA+yTcC88tETJkV3PEP1++Po6OxC/pgM3B5oY3Yp8tetAJop9ZGtPP4KuhW6IH3Cdg20P+R8Z
- mmPS2nA9/5ooWGv9uw+9jeg//zPxhn0glucH2WSBWYi3tl+wzmJ4cMTDQofJml6Fb16qtO4m94S
- wvwOBChPNHWoelyxWdNoJsOr+SENaYaMnCVKT3RmyBMDz5HcVh3hWSnTl5A5YWfci8085MxzrRG
- VhrcbqJk9OjXYgdpfRv5UoeG6fcwFqitSUUhkRuWf3CPdZSdREQdeBU610gEcVdk1VjFL13MjkE
- zE/V3ffOuzo2efaWepw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 clxscore=1015 impostorscore=0 suspectscore=0
- malwarescore=0 phishscore=0 spamscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090050
+Date: Wed, 09 Dec 2026 13:30:48 +0000
 
-On embedded devices using an eMMC it is common that one or more partitions
-on the eMMC are used to store MAC addresses and Wi-Fi calibration EEPROM
-data. Allow referencing the partition in device tree for the kernel and
-Wi-Fi drivers accessing it via the NVMEM layer.
+Thank you for your contribution! Sashiko AI review found 19 potential
+issues to consider:
+- [Critical] media: mtk-aie: u16 crop truncation causes divide-by-zero
+  and DMA overrun
+- [High] media: mtk-aie: double-free of dangling para pointers in
+  aie_init()
+- [High] media: mtk-aie: aie_prepare() mutates FD pyramid state in
+  ATTRIBUTEMODE
+- [High] media: mtk-aie: hardcoded 0x02 DMA MSB truncates 34-bit
+  attribute addresses
+- [High] media: mtk-aie: u16 y1_stride overflows on ROI offsets in
+  aie_config_y2r()
+- [High] media: mtk-aie: unvalidated number_of_pyramid in FDMODE
+  aie_prepare()
+- [High] media: mtk-aie: UAF/NULL deref from leaked fd_stream_count and
+  state check
+- [High] media: mtk-aie: UAF race between frame_done_worker and
+  job_timeout_work
+- [High] media: mtk-aie: OOB DMA read from unvalidated user geometry in
+  prepare_job
+- [High] media: mtk-aie: u16 crop truncation in aie_update_cfg()
+  bypasses bounds
+- [Medium] media: mtk-aie: 4-bit mask clobbers FD_INPUT_ROTATE bits in
+  attr network
+- [Medium] media: mtk-aie: crop and scaling ratio overflow
+  yuv2rgb_config bitfields
+- [Medium] media: mtk-aie: unused 10x attribute DMA slots inflate
+  fd_cfg_data order
+- [Medium] media: mtk-aie: aie_reset_output_buf() zeroes full FD buffer
+  in attribute mode
+- [Medium] media: mtk-aie: UAF and unclocked MMIO in aie_dumpinfo()
+  after job finish
+- [Medium] media: mtk-aie: missing work flush in
+  mtk_aie_vb2_stop_streaming()
+- [Low] media: mtk-aie: dead ATTRIBUTEMODE branches in
+  aie_config_rs()/network()
+- [Low] media: mtk-aie: data race on debugfs tr_info between workers and
+  debugfs
+- [Low] media: mtk-aie: allocate 9 unused attribute DMA buffer slots per
+  stream
+--
 
-NVMEM is registered for a block device whose OF node describes an NVMEM
-layout, either via an "nvmem-layout" child or by being a "fixed-layout"
-node itself (e.g. an eMMC boot partition associated through its mmc-card
-node). It is a read-only side channel onto a block device that stays fully
-usable in non-exclusive mode. Consumers looking up a cell before the
-provider shows up get -EPROBE_DEFER from the NVMEM core.
+commit 8354a9a0b1c4b199e2b144c9f6581da13e9f5f58
+Author: Justin Yeh <justin.yeh@mediatek.com>
 
-Exclusive openers are turned away with -EBUSY, a device described as an
-NVMEM provider is not a filesystem, md or dm member. The whole disk
-overlaps every partition, so an NVMEM on a partition also refuses
-exclusive access to the disk.
+media: platform: mediatek: Add MT8188 AIE face attribute support
 
-Reads go directly to the device with bdev_rw_virt(), rounded out to the
-logical block size, as serving them from the page cache would require the
-inode and mapping invalidate locks and a stable block size that only an
-opener can guarantee. That also rules out kernel_read(), which needs a
-struct file and so an open of the block device, taking disk->open_mutex,
-and possibly deadlocking with NVMEM registration and removal.
+This commit adds face attribute analysis mode (ATTRIBUTEMODE) to the MT8188
+AIE driver, allocating additional DMA descriptor and result buffers and
+wiring up firmware loading, hardware configuration, and result extraction
+for age, gender, race, and is_indian outputs.
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
----
- MAINTAINERS               |   1 +
- block/Kconfig             |  11 +++
- block/Makefile            |   1 +
- block/bdev.c              |  12 ++++
- block/blk-nvmem.c         | 175 ++++++++++++++++++++++++++++++++++++++++++++++
- block/blk.h               |  14 ++++
- block/genhd.c             |  13 +++-
- block/partitions/core.c   |   5 ++
- include/linux/blk_types.h |   4 ++
- 9 files changed, 233 insertions(+), 3 deletions(-)
+> diff --git a/drivers/media/platform/mediatek/aie/mtk_aie.h b/drivers/medi=
+a/platform/mediatek/aie/mtk_aie.h
+> index 5b0a4aad1c534..fa3819f8e9588 100644
+> --- a/drivers/media/platform/mediatek/aie/mtk_aie.h
+> +++ b/drivers/media/platform/mediatek/aie/mtk_aie.h
+> @@ -150,13 +150,23 @@
+>  #define PYM1_START_LOOP 29
+>  #define PYM2_START_LOOP 0
+> =20
+> +#define ATTR_LOOP_NUM 26
+> +#define AGE_OUT_RGS 17
+> +#define GENDER_OUT_RGS 20
+> +#define INDIAN_OUT_RGS 22
+> +#define RACE_OUT_RGS 25
+> +
+>  #define INPUT_WDMA_WRA_NUM 4
+>  #define OUTPUT_WDMA_WRA_NUM 4
+>  #define KERNEL_RDMA_RA_NUM 2
+> =20
+> +#define MAX_ENQUE_FRAME_NUM 10
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index c00d3612c9acf4665bf89376877f1ca883cb1b2a..0527aff11c92291aca50a4e716eca0438a583b28 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20323,6 +20323,7 @@ S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/srini/nvmem.git
- F:	Documentation/ABI/stable/sysfs-bus-nvmem
- F:	Documentation/devicetree/bindings/nvmem/
-+F:	block/blk-nvmem.c
- F:	drivers/nvmem/
- F:	include/dt-bindings/nvmem/
- F:	include/linux/nvmem-consumer.h
-diff --git a/block/Kconfig b/block/Kconfig
-index 70e4a66d941ff66ecb0ec34f4f7eff7fd1e4be40..4899ad572c71ffdbb62460d57623216254893ddc 100644
---- a/block/Kconfig
-+++ b/block/Kconfig
-@@ -209,6 +209,17 @@ config BLK_INLINE_ENCRYPTION_FALLBACK
- 	  by falling back to the kernel crypto API when inline
- 	  encryption hardware is not present.
- 
-+config BLK_NVMEM
-+	bool "Block device NVMEM provider"
-+	depends on OF
-+	depends on NVMEM
-+	help
-+	  Allow block devices (or partitions) to act as NVMEM providers,
-+	  exposing factory-provisioned data such as MAC addresses or Wi-Fi
-+	  calibration blobs to the drivers that consume them. This is
-+	  typically used on embedded devices where such data is stored in a
-+	  dedicated area of an eMMC, instead of a separate EEPROM or OTP.
-+
- source "block/partitions/Kconfig"
- 
- config BLK_PM
-diff --git a/block/Makefile b/block/Makefile
-index e7bd320e3d6971a8abf584f5de42776bb54e8216..826af86edce4e86eceb06c744e740abd0cab139f 100644
---- a/block/Makefile
-+++ b/block/Makefile
-@@ -39,3 +39,4 @@ obj-$(CONFIG_BLK_INLINE_ENCRYPTION)	+= blk-crypto.o blk-crypto-profile.o \
- 					   blk-crypto-sysfs.o
- obj-$(CONFIG_BLK_INLINE_ENCRYPTION_FALLBACK)	+= blk-crypto-fallback.o
- obj-$(CONFIG_BLOCK_HOLDER_DEPRECATED)	+= holder.o
-+obj-$(CONFIG_BLK_NVMEM)		+= blk-nvmem.o
-diff --git a/block/bdev.c b/block/bdev.c
-index e0a3dbb06837f0e82016cd531264e7d55cfddc23..357c5d721868ab4f3acddb9cfc150556c59fe3d3 100644
---- a/block/bdev.c
-+++ b/block/bdev.c
-@@ -994,6 +994,8 @@ int bdev_open(struct block_device *bdev, blk_mode_t mode, void *holder,
- 	if (!try_module_get(disk->fops->owner))
- 		goto abort_claiming;
- 	ret = -EBUSY;
-+	if (holder && bdev_overlaps_nvmem(bdev))
-+		goto put_module;
- 	if (!bdev_may_open(bdev, mode))
- 		goto put_module;
- 	if (bdev_is_partition(bdev))
-@@ -1002,6 +1004,11 @@ int bdev_open(struct block_device *bdev, blk_mode_t mode, void *holder,
- 		ret = blkdev_get_whole(bdev, mode);
- 	if (ret)
- 		goto put_module;
-+	/* the partition table may have been rescanned by the get above */
-+	if (holder && bdev_overlaps_nvmem(bdev)) {
-+		ret = -EBUSY;
-+		goto put_bdev;
-+	}
- 	bdev_claim_write_access(bdev, mode);
- 	if (holder) {
- 		bd_finish_claiming(bdev, holder, hops);
-@@ -1036,6 +1043,11 @@ int bdev_open(struct block_device *bdev, blk_mode_t mode, void *holder,
- 	bdev_file->private_data = holder;
- 
- 	return 0;
-+put_bdev:
-+	if (bdev_is_partition(bdev))
-+		blkdev_put_part(bdev);
-+	else
-+		blkdev_put_whole(bdev);
- put_module:
- 	module_put(disk->fops->owner);
- abort_claiming:
-diff --git a/block/blk-nvmem.c b/block/blk-nvmem.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..6ee58aa0d06953c9bb3a7a62d076043eb3891849
---- /dev/null
-+++ b/block/blk-nvmem.c
-@@ -0,0 +1,175 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * block device NVMEM provider
-+ *
-+ * Copyright (c) 2024 Daniel Golle <daniel@makrotopia.org>
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ *
-+ * Useful on devices using a whole disk or a partition (e.g. an eMMC boot
-+ * partition) to store MAC addresses, Bluetooth addresses or Wi-Fi
-+ * calibration EEPROM data.
-+ *
-+ * The NVMEM device is a read-only side channel onto a block device. It never
-+ * opens or claims the device, so non-exclusive users keep working. Exclusive
-+ * access is refused while the NVMEM device exists (-EBUSY).
-+ */
-+
-+#include <linux/bio.h>
-+#include <linux/blkdev.h>
-+#include <linux/device.h>
-+#include <linux/nvmem-provider.h>
-+#include <linux/of.h>
-+#include <linux/slab.h>
-+
-+#include "blk.h"
-+
-+static int blk_nvmem_reg_read(void *priv, unsigned int from,
-+			      void *val, size_t bytes)
-+{
-+	struct block_device *bdev = priv;
-+	unsigned int bsize = bdev_logical_block_size(bdev);
-+	size_t bufsize = max_t(size_t, bsize, PAGE_SIZE);
-+	loff_t size = bdev_nr_bytes(bdev);
-+	loff_t pos = from;
-+	void *buf;
-+	int ret = 0;
-+
-+	if (bytes > size || pos > size - bytes)
-+		return -EIO;
-+
-+	buf = kmalloc(bufsize, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+
-+	while (bytes) {
-+		loff_t start = round_down(pos, bsize);
-+		size_t offset = pos - start;
-+		size_t len = min(bytes, bufsize - offset);
-+
-+		ret = bdev_rw_virt(bdev, start >> SECTOR_SHIFT, buf,
-+				   round_up(offset + len, bsize), REQ_OP_READ);
-+		if (ret)
-+			break;
-+
-+		memcpy(val, buf + offset, len);
-+
-+		val += len;
-+		pos += len;
-+		bytes -= len;
-+	}
-+
-+	kfree(buf);
-+
-+	return ret;
-+}
-+
-+/*
-+ * Test whether claiming @bdev exclusively would conflict with an NVMEM device,
-+ * the whole disk overlaps every partition, partitions do not overlap each other.
-+ */
-+bool bdev_overlaps_nvmem(struct block_device *bdev)
-+{
-+	struct gendisk *disk = bdev->bd_disk;
-+	struct block_device *part;
-+	unsigned long idx;
-+
-+	lockdep_assert_held(&disk->open_mutex);
-+
-+	/* Is the part already exported as NVMEM or part of a NVMEM disk? */
-+	if (bdev_is_partition(bdev)) {
-+		part = xa_load(&disk->part_tbl, bdev_partno(bdev));
-+
-+		return (part && part->bd_nvmem) || bdev_whole(bdev)->bd_nvmem;
-+	}
-+
-+	/* Is there an NVMEM anywhere on this disk? */
-+	xa_for_each(&disk->part_tbl, idx, part)
-+		if (part->bd_nvmem)
-+			return true;
-+
-+	return false;
-+}
-+
-+/* Register @bdev as an NVMEM device if the device tree describes it as one */
-+void blk_nvmem_add(struct block_device *bdev)
-+{
-+	struct device *dev = &bdev->bd_device;
-+	struct device_node *np = dev_of_node(dev);
-+	unsigned int bsize = bdev_logical_block_size(bdev);
-+	loff_t size = bdev_nr_bytes(bdev);
-+	struct nvmem_config config = {
-+		.id		= NVMEM_DEVID_NONE,
-+		.owner		= THIS_MODULE,
-+		.word_size	= 1,
-+		.stride		= 1,
-+		.read_only	= true,
-+		.root_only	= true,
-+		.ignore_wp	= true,
-+		.dev		= dev,
-+		.name		= dev_name(dev),
-+		.of_node	= np,
-+		.priv		= bdev,
-+		.reg_read	= blk_nvmem_reg_read,
-+	};
-+	struct nvmem_device *nvmem;
-+	struct device_node *child;
-+
-+	/* skip devices which do not have a device tree node */
-+	if (!np)
-+		return;
-+
-+	/*
-+	 * Only register devices which the device tree describes a layout for,
-+	 * either in an "nvmem-layout" child node or on the node itself, as
-+	 * of_nvmem_layout_get_container() looks it up.
-+	 */
-+	child = of_get_child_by_name(np, "nvmem-layout");
-+	if (child)
-+		of_node_put(child);
-+	else if (!of_device_is_compatible(np, "fixed-layout"))
-+		return;
-+
-+	/* nvmem_config.size is an int, so reject anything that would overflow */
-+	if (size > INT_MAX) {
-+		dev_warn(dev, "block device too large to be an NVMEM\n");
-+		return;
-+	}
-+
-+	/* Reads are done in whole logical blocks, both ends must be aligned */
-+	if (!IS_ALIGNED(bdev->bd_start_sect << SECTOR_SHIFT, bsize) ||
-+	    !IS_ALIGNED(size, bsize)) {
-+		dev_warn(dev, "not an NVMEM, not aligned to the %u byte logical block size\n",
-+			 bsize);
-+		return;
-+	}
-+
-+	if (bdev_whole(bdev)->bd_holders) {
-+		dev_warn(dev, "not an NVMEM, block device is already claimed\n");
-+		return;
-+	}
-+
-+	config.size = size;
-+
-+	nvmem = nvmem_register(&config);
-+	if (IS_ERR(nvmem)) {
-+		dev_err(dev, "Failed to register NVMEM device (%pe)\n", nvmem);
-+		return;
-+	}
-+
-+	bdev->bd_nvmem = nvmem;
-+}
-+
-+/*
-+ * Relies on GD_DEAD being set before, so that the readers nvmem_unregister()
-+ * waits for error out instead of waiting for the queue to be unfrozen.
-+ */
-+void blk_nvmem_del(struct block_device *bdev)
-+{
-+	lockdep_assert_held(&bdev->bd_disk->open_mutex);
-+
-+	if (!bdev->bd_nvmem)
-+		return;
-+
-+	nvmem_unregister(bdev->bd_nvmem);
-+	bdev->bd_nvmem = NULL;
-+}
-diff --git a/block/blk.h b/block/blk.h
-index 105fff157bfbd453ae4cfa993e8971ceb36d916e..afeb81f32e5c7d24ff9dbe1690f3ca3be5bfb196 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -839,4 +839,18 @@ static inline void blk_debugfs_unlock(struct request_queue *q,
- 	memalloc_noio_restore(memflags);
- }
- 
-+#ifdef CONFIG_BLK_NVMEM
-+void blk_nvmem_add(struct block_device *bdev);
-+void blk_nvmem_del(struct block_device *bdev);
-+bool bdev_overlaps_nvmem(struct block_device *bdev);
-+#else
-+static inline void blk_nvmem_add(struct block_device *bdev) {}
-+static inline void blk_nvmem_del(struct block_device *bdev) {}
-+
-+static inline bool bdev_overlaps_nvmem(struct block_device *bdev)
-+{
-+	return false;
-+}
-+#endif
-+
- #endif /* BLK_INTERNAL_H */
-diff --git a/block/genhd.c b/block/genhd.c
-index 69204d44adae11eb8bccf5db8d5d5eaa0fa186a8..31418c104c5f17774dfb986f877796dc79530b30 100644
---- a/block/genhd.c
-+++ b/block/genhd.c
-@@ -20,6 +20,7 @@
- #include <linux/kmod.h>
- #include <linux/major.h>
- #include <linux/mutex.h>
-+#include <linux/of.h>
- #include <linux/idr.h>
- #include <linux/log2.h>
- #include <linux/pm_runtime.h>
-@@ -407,6 +408,7 @@ static void add_disk_final(struct gendisk *disk)
- 	struct device *ddev = disk_to_dev(disk);
- 
- 	if (!(disk->flags & GENHD_FL_HIDDEN)) {
-+		blk_nvmem_add(disk->part0);
- 		bdev_add(disk->part0, ddev->devt);
- 		if (get_capacity(disk))
- 			disk_scan_partitions(disk, BLK_OPEN_READ);
-@@ -492,8 +494,12 @@ static int __add_disk(struct device *parent, struct gendisk *disk,
- 	ddev->parent = parent;
- 	ddev->groups = groups;
- 	dev_set_name(ddev, "%s", disk->disk_name);
-+	/*
-+	 * No driver ever binds to the disk to act as a supplier, so
-+	 * attach the of_node only, but do not become the fwnode owner.
-+	 */
- 	if (fwnode)
--		device_set_node(ddev, fwnode);
-+		ddev->of_node = to_of_node(fwnode);
- 	if (!(disk->flags & GENHD_FL_HIDDEN))
- 		ddev->devt = MKDEV(disk->major, disk->first_minor);
- 	ret = device_add(ddev);
-@@ -580,10 +586,10 @@ static int __add_disk(struct device *parent, struct gendisk *disk,
-  * @parent: parent device for the disk
-  * @disk: per-device partitioning information
-  * @groups: Additional per-device sysfs groups
-- * @fwnode: attached disk fwnode
-+ * @fwnode: firmware node describing the disk
-  *
-  * This function registers the partitioning information in @disk
-- * with the kernel. Also attach a fwnode to the disk device.
-+ * with the kernel. Also attach the device tree node to the disk device.
-  */
- int __must_check add_disk_fwnode(struct device *parent, struct gendisk *disk,
- 				 const struct attribute_group **groups,
-@@ -732,6 +738,7 @@ static void __del_gendisk(struct gendisk *disk)
- 		blk_freeze_acquire_lock(q);
- 	xa_for_each_start(&disk->part_tbl, idx, part, 1)
- 		drop_partition(part);
-+	blk_nvmem_del(disk->part0);
- 	mutex_unlock(&disk->open_mutex);
- 
- 	if (!(disk->flags & GENHD_FL_HIDDEN)) {
-diff --git a/block/partitions/core.c b/block/partitions/core.c
-index d609c424331b7857ca222fb06e68fc1a71bf47cf..bfe77002ae825a5ad9c66c729e65d3fc02bd065d 100644
---- a/block/partitions/core.c
-+++ b/block/partitions/core.c
-@@ -290,6 +290,8 @@ void drop_partition(struct block_device *part)
- 	xa_erase(&part->bd_disk->part_tbl, bdev_partno(part));
- 	kobject_put(part->bd_holder_dir);
- 
-+	blk_nvmem_del(part);
-+
- 	device_del(&part->bd_device);
- 	put_device(&part->bd_device);
- }
-@@ -408,6 +410,9 @@ static struct block_device *add_partition(struct gendisk *disk, int partno,
- 	/* suppress uevent if the disk suppresses it */
- 	if (!dev_get_uevent_suppress(ddev))
- 		kobject_uevent(&pdev->kobj, KOBJ_ADD);
-+
-+	blk_nvmem_add(bdev);
-+
- 	return bdev;
- 
- out_del:
-diff --git a/include/linux/blk_types.h b/include/linux/blk_types.h
-index 644b9528f2749f82df4d014adc0149dc42c986a8..6c442546623e31aae3d4e5c7e64b0b1836ef254b 100644
---- a/include/linux/blk_types.h
-+++ b/include/linux/blk_types.h
-@@ -15,6 +15,7 @@
- struct bio_set;
- struct bio;
- struct bio_integrity_payload;
-+struct nvmem_device;
- struct page;
- struct io_context;
- struct cgroup_subsys_state;
-@@ -74,6 +75,9 @@ struct block_device {
- 	int			bd_writers;
- #ifdef CONFIG_SECURITY
- 	void			*bd_security;
-+#endif
-+#ifdef CONFIG_BLK_NVMEM
-+	struct nvmem_device	*bd_nvmem;
- #endif
- 	/*
- 	 * keep this out-of-line as it's both big and not needed in the fast
+[Severity: Medium]
+Does MAX_ENQUE_FRAME_NUM inflate the fd_cfg_data coherent DMA allocation
+unnecessarily?
 
--- 
-2.34.1
+Because the V4L2 M2M driver executes one hardware job at a time, every
+consumer of the attribute descriptor and result buffers only ever indexes
+slot 0 (and aie_config_attr_network() hardcodes uidx =3D 0).  Multiplying
+by 10 grows fd_cfg_data from 25,312 bytes (order 3) to 77,728 bytes
+(order 5, above PAGE_ALLOC_COSTLY_ORDER) and adds 53,640 bytes of unused
+copies on every VIDIOC_STREAMON.
 
+[ ... ]
+
+> @@ -651,13 +668,38 @@ struct aie_para {
+>  	u32 src_img_addr_uv;
+>  };
+> =20
+> +struct aie_attr_para {
+> +	u32 sel_mode;
+> +	u16 img_width;
+> +	u16 img_height;
+> +	u16 crop_width;
+> +	u16 crop_height;
+> +	u32 src_img_fmt;
+> +	u32 rotate_degree;
+> +	u32 src_img_addr;
+> +	u32 src_img_addr_uv;
+> +};
+
+[Severity: Critical]
+Can storing crop_width and crop_height as u16 in struct aie_attr_para
+trigger a divide-by-zero or DMA buffer overrun from userspace?
+
+aie_init() does not cap user_init->max_img_width or max_img_height
+against MTK_FD_OUTPUT_MAX_WIDTH/HEIGHT, so userspace can pass 65535
+along with en_padding =3D 1 and src_padding.left =3D 1 or 2.  aie_check_cfg=
+()
+validates the 32-bit padded crop_w (65536 or 65537), which passes with
+pym_h =3D 127 <=3D 128, and aie_update_cfg() then truncates crop_width into
+u16 fd->attr_para->crop_width as 0 or 1.
+
+When crop_width wraps to 0, aie_config_y2r() and aie_config_attr_network()
+divide by sr_crp_w =3D=3D 0; when it wraps to 1, both compute an oversized
+pyramid height and program Y2R and attribute WDMA writes past
+rs_output_hw and fd_attr_dma_hw.
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/mediatek/aie/mtk_aie_drv.c b/drivers/=
+media/platform/mediatek/aie/mtk_aie_drv.c
+> index a836e6645db2b..b3520056e8a95 100644
+> --- a/drivers/media/platform/mediatek/aie/mtk_aie_drv.c
+> +++ b/drivers/media/platform/mediatek/aie/mtk_aie_drv.c
+
+[ ... ]
+
+> @@ -612,7 +748,8 @@ static int aie_alloc_dram_buf(struct mtk_aie_dev *fd)
+>  	fd->base_para->fd_rs_cfg_va =3D fd->rs_cfg_data.va;
+> =20
+>  	/* FD DRAM */
+> -	alloc_size =3D fd->fd_fd_cfg_size;
+> +	alloc_size =3D
+> +		fd->fd_fd_cfg_size + fd->attr_fd_cfg_size * MAX_ENQUE_FRAME_NUM;
+
+[Severity: Low]
+Why allocate 10 slots of attr_fd_cfg, attr_yuv2rgb_cfg, and the four
+attribute result buffers per stream when slots 1..9 are never read or
+written?
+
+aie_load_fw() copies 53,640 bytes into slots 1..9 on every
+VIDIOC_STREAMON and aie_arrange_result_dma_buf() comments that 10 result
+buffers are needed, yet every runtime path only uses index 0.  Dropping
+the 10x arrays would save ~54.8 KiB of coherent DMA memory per stream
+and remove the redundant firmware copies.
+
+[ ... ]
+
+> @@ -1444,6 +1767,13 @@ static void aie_reset_output_buf(struct mtk_aie_de=
+v *fd,
+>  		       RESULT_SIZE);
+>  		memset(fd->dma_para->fd_out_hw_va[RPN2_LOOP_NUM][0], 0,
+>  		       RESULT_SIZE);
+> +	} else if (aie_cfg->sel_mode =3D=3D ATTRIBUTEMODE) {
+> +		memset(fd->base_para->rs_pym_rst_va[0][0], 0,
+> +		       fd->rs_pym_out_size[0]);
+> +		memset(fd->base_para->rs_pym_rst_va[0][1], 0,
+> +		       fd->rs_pym_out_size[0]);
+> +		memset(fd->base_para->rs_pym_rst_va[0][2], 0,
+> +		       fd->rs_pym_out_size[0]);
+>  	}
+>  }
+
+[Severity: Medium]
+Does aie_reset_output_buf() need to zero the full FD-sized
+rs_pym_out_size[0] across all three planes on every ATTRIBUTEMODE job?
+
+aie_check_cfg() bounds ATTRIBUTEMODE to a 128x128 pyramid level (at most
+16 KiB per plane), whereas rs_pym_out_size[0] is sized for the full FD
+pyramid (up to 16 MiB per plane, 48 MiB total) in coherent DMA memory.
+Zeroing the entire FD buffer synchronously under fd->fd_lock on every
+per-face attribute job wastes DMA memory bandwidth and adds submission
+latency.
+
+> @@ -1482,6 +1812,23 @@ static int aie_update_cfg(struct mtk_aie_dev *fd, =
+struct aie_enq_info *aie_cfg)
+>  		fd->base_para->img_height =3D aie_cfg->src_img_height;
+>  		fd->base_para->src_img_fmt =3D aie_cfg->src_img_fmt;
+>  		fd->base_para->rotate_degree =3D aie_cfg->rotate_degree;
+> +	} else if (aie_cfg->sel_mode =3D=3D ATTRIBUTEMODE) {
+> +		fd->attr_para->sel_mode =3D
+> +			aie_cfg->sel_mode;
+> +		fd->attr_para->crop_width =3D crop_width;
+> +		fd->attr_para->crop_height =3D crop_height;
+
+[Severity: High]
+Does assigning int crop_width and crop_height into u16 fields in
+aie_update_cfg() bypass the checks in aie_check_cfg()?
+
+With user_init->max_img_width/height uncapped and src_padding adding up
+to 1022, aie_check_cfg() accepts padded crop_w or crop_h up to 66557 as
+u32 before aie_update_cfg() truncates them modulo 65536.  Wrapping
+crop_height to 0 causes aie_config_y2r() and aie_config_attr_network()
+to program 0xFFFF output heights, while wrapping crop_width to 0 or 1
+causes division by zero or DMA writes past rs_output_hw and
+fd_attr_dma_hw.
+
+[ ... ]
+
+> @@ -1555,6 +1902,11 @@ static int aie_config_y2r(struct mtk_aie_dev *fd, =
+struct aie_enq_info *aie_cfg,
+>  		sr_crp_h =3D fd->base_para->crop_height;
+>  		cfg =3D fd->base_para->fd_yuv2rgb_cfg_va;
+>  		pym0_out_w =3D fd->base_para->pyramid_width;
+> +	} else if (mode =3D=3D ATTRIBUTEMODE) {
+> +		sr_crp_w =3D fd->attr_para->crop_width;
+> +		sr_crp_h =3D fd->attr_para->crop_height;
+> +		cfg =3D fd->base_para->attr_yuv2rgb_cfg_va[0];
+> +		pym0_out_w =3D ATTR_MODE_PYRAMID_WIDTH;
+>  	}
+
+[Severity: High]
+Can the u16 y1_stride calculation earlier in aie_config_y2r() overflow
+on normal face-attribute ROI crops?
+
+y1_stride =3D aie_cfg->src_img_stride * aie_cfg->src_roi.y1 truncates
+modulo 65536 as soon as the vertical byte offset reaches 64 KiB (for
+example, y1 >=3D 35 on a 1920x1080 frame or y1 >=3D 103 on a 640x480 NV12
+frame), causing Y2R to read from the wrong rows of the image.  In
+addition, computing img_off_uv =3D y1_stride / 2 + aie_cfg->src_roi.x1
+for FMT_YUV420_2P/1P shifts the UV plane by half a line whenever
+src_roi.y1 is odd, rather than multiplying (src_roi.y1 / 2) by
+src_img_stride.
+
+[Severity: Medium]
+Can crop dimensions and scaling ratios in aie_config_y2r() overflow the
+bitfields of struct aie_yuv2rgb_config?
+
+input_img_wd and input_img_ht are 11-bit fields (max 2047) and
+fdrz_x_mag and fdrz_y_mag are 14-bit fields (max 16383), while the
+driver allows source frames up to 4096x4096 plus padding.  In
+ATTRIBUTEMODE with pym0_out_w =3D 128, a 4096-wide input gives
+xmag_0 =3D 16384, which wraps to 0 in cfg->fdrz_x_mag/y_mag, and any crop
+dimension >=3D 2048 wraps in cfg->input_img_wd/ht.
+
+[Severity: High]
+Can userspace trigger out-of-bounds DMA reads in aie_config_y2r() via
+unvalidated image geometry in V4L2_CID_MTK_AIE_PARAM?
+
+In mtk_aie_prepare_job(), non-zero param.src_img_fmt, src_img_width,
+src_img_height, and src_img_stride override the format negotiated on the
+output queue without checking them against vb2_plane_size() or
+sfmt->num_planes:
+
+drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c:mtk_aie_prepare_job() {
+	...
+	cfg->src_img_fmt =3D param.src_img_fmt ? param.src_img_fmt : hw_fmt;
+	cfg->src_img_width =3D param.src_img_width ? param.src_img_width :
+						   sfmt->width;
+	cfg->src_img_height =3D param.src_img_height ? param.src_img_height :
+						     sfmt->height;
+	cfg->src_img_stride =3D param.src_img_stride ? param.src_img_stride :
+						     sfmt->plane_fmt[0].bytesperline;
+	...
+}
+
+A caller can queue a small single-plane buffer (e.g. 16x16 GREY, where
+src_img_addr_uv remains 0) while supplying a 4096x4096 stride/size or a
+two-plane src_img_fmt, causing Y2R to DMA-read past the queued vb2
+buffer or from address 0.
+
+> @@ -1722,6 +2074,9 @@ static int aie_config_rs(struct mtk_aie_dev *fd, st=
+ruct aie_enq_info *aie_cfg)
+>  	if (aie_cfg->sel_mode =3D=3D FDMODE) {
+>  		sr_crp_w =3D fd->base_para->crop_width;
+>  		sr_crp_h =3D fd->base_para->crop_height;
+> +	} else if (aie_cfg->sel_mode =3D=3D ATTRIBUTEMODE) {
+> +		sr_crp_w =3D fd->attr_para->crop_width;
+> +		sr_crp_h =3D fd->attr_para->crop_height;
+>  	}
+> =20
+>  	pym_out_w[0] =3D fd->base_para->pyramid_width;
+> @@ -1809,6 +2164,9 @@ static int aie_config_network(struct mtk_aie_dev *f=
+d,
+>  	if (aie_cfg->sel_mode =3D=3D FDMODE) {
+>  		sr_crp_w =3D fd->base_para->crop_width;
+>  		sr_crp_h =3D fd->base_para->crop_height;
+> +	} else if (aie_cfg->sel_mode =3D=3D ATTRIBUTEMODE) {
+> +		sr_crp_w =3D fd->attr_para->crop_width;
+> +		sr_crp_h =3D fd->attr_para->crop_height;
+>  	}
+
+[Severity: Low]
+Are these ATTRIBUTEMODE branches in aie_config_rs() and
+aie_config_network() unreachable dead code?
+
+aie_config_dram() only calls aie_config_rs() and aie_config_network()
+when aie_cfg->sel_mode =3D=3D FDMODE.  Also, 7 of the 9 fields populated in
+struct aie_attr_para by aie_update_cfg() (everything except crop_width
+and crop_height) are never read anywhere.
+
+> @@ -1999,6 +2357,151 @@ static int aie_config_network(struct mtk_aie_dev =
+*fd,
+>  	return 0;
+>  }
+> =20
+> +static int aie_config_attr_network(struct mtk_aie_dev *fd,
+> +				   struct aie_enq_info *aie_cfg)
+> +{
+
+[ ... ]
+
+> +	for (i =3D 0; i < ATTR_LOOP_NUM; i++) {
+> +		fd_cur_cfg =3D (u32 *)fd_cfg + fd->variant->fd_cfg_size * i;
+> +		fd_cur_cfg[FD_INPUT_ROTATE] =3D
+> +			(fd_cur_cfg[FD_INPUT_ROTATE] & 0xFFFF0FFF) |
+> +			((aie_cfg->rotate_degree << 12) & 0x3000);
+
+[Severity: Medium]
+Does the 0xFFFF0FFF mask clobber bits 14..15 of FD_INPUT_ROTATE loaded
+from aie_attr_fd_config.bin?
+
+In struct aie_fd_config, input_rotate is only 2 bits (bits 12..13, mask
+0x3000), and bits 14..31 are firmware-managed fields.  Using struct
+aie_fd_config * like aie_config_network() does (or masking with
+0xFFFFCFFF) would avoid clearing bits 14..15.
+
+[ ... ]
+
+> +		if (fd->variant->hw_version =3D=3D 31) {
+> +			fd_cur_cfg[FD_CON_IN_BA_MSB] =3D (u32)0x02020202;
+> +			fd_cur_cfg[FD_CON_OUT_BA_MSB] =3D (u32)0x02020202;
+> +			fd_cur_cfg[FD_CON_KERNEL_BA_MSB] =3D (u32)0x00000202;
+> +		}
+> +	}
+> +	return 0;
+> +}
+
+[Severity: High]
+Does hardcoding 0x02 for the DMA MSB fields break 34-bit attribute DMA
+addressing?
+
+mtk_aie_probe() sets DMA_BIT_MASK(34), so coherent and vb2 DMA addresses
+can lie in any 4 GiB bank (upper bits 0..3), especially when iommus is
+absent as in mt8188.dtsi.  Casting each dma_addr_t to (u32) while
+hardcoding 0x02 in FD_CON_*_BA_MSB (and in aie_execute_face_attr() for
+AIE_YUV2RGB_CON_BASE_ADR_MSB and AIE_FD_CON_BASE_ADR_MSB) directs the
+hardware to the wrong 34-bit address; each channel's MSB should come
+from upper_32_bits() of the corresponding dma_addr_t.
+
+[ ... ]
+
+> @@ -2051,6 +2563,10 @@ int aie_init(struct mtk_aie_dev *fd, struct v4l2_m=
+tk_aie_init *user_init)
+>  	if (!fd->base_para)
+>  		goto kmalloc_fail;
+> =20
+> +	fd->attr_para =3D kmalloc_obj(*fd->attr_para);
+> +	if (!fd->attr_para)
+> +		goto kmalloc_fail;
+> +
+>  	fd->dma_para =3D kmalloc_obj(*fd->dma_para);
+>  	if (!fd->dma_para)
+>  		goto kmalloc_fail;
+
+[ ... ]
+
+> @@ -2110,6 +2631,7 @@ int aie_init(struct mtk_aie_dev *fd, struct v4l2_mt=
+k_aie_init *user_init)
+> =20
+>  kmalloc_fail:
+>  	kfree(fd->base_para);
+> +	kfree(fd->attr_para);
+>  	kfree(fd->dma_para);
+
+[Severity: High]
+Can a failed allocation in aie_init() double free fd->attr_para or
+fd->dma_para?
+
+Neither aie_uninit() nor kmalloc_fail clears fd->base_para,
+fd->attr_para, or fd->dma_para to NULL after kfree().  On a subsequent
+VIDIOC_STREAMON, if kmalloc_obj(*fd->base_para) or
+kmalloc_obj(*fd->attr_para) fails, kmalloc_fail frees the stale
+already-freed pointers still stored on struct mtk_aie_dev.
+
+> @@ -2126,6 +2648,7 @@ void aie_uninit(struct mtk_aie_dev *fd)
+>  	aie_free_fddma_buf(fd);
+> =20
+>  	kfree(fd->base_para);
+> +	kfree(fd->attr_para);
+>  	kfree(fd->dma_para);
+>  }
+
+[Severity: High]
+Can a failed aie_init() lead to a NULL pointer dereference or
+use-after-free on fd->base_para, fd->attr_para, and fd->dma_para?
+
+In mtk_aie_vb2_start_streaming(), fd->fd_stream_count is incremented
+before calling mtk_aie_hw_connect() -> aie_init(), and is not
+decremented on error (such as invalid pyramid dimensions or a missing
+attribute firmware file).  A second VIDIOC_STREAMON then increments
+fd_stream_count to 2, skips aie_init(), and succeeds while STATE_INIT is
+clear.
+
+When a job runs, mtk_aie_device_run() checks
+!(fd->fd_state & (STATE_INIT | STATE_OPEN)), which passes because
+STATE_OPEN is set, and proceeds into aie_prepare() to dereference NULL
+or freed para pointers.
+
+[Severity: Medium]
+Can mtk_aie_vb2_stop_streaming() call aie_uninit() while
+mtk_aie_frame_done_worker() is still pending or running on
+fd->frame_done_wq?
+
+mtk_aie_vb2_stop_streaming() calls mtk_aie_hw_disconnect() ->
+aie_uninit() without calling cancel_delayed_work_sync(&fd->job_timeout_work)
+or flush_workqueue(fd->frame_done_wq):
+
+CPU0 (STREAMOFF/close)            CPU1 (timeout / IRQ)
+                                  mtk_aie_irq()
+                                    queue_work(frame_done_wq, ...)
+                                  mtk_aie_job_timeout_work()
+                                    mtk_aie_hw_job_finish()
+mtk_aie_vb2_stop_streaming()
+  aie_uninit()
+    aie_free_fddma_buf(fd)
+    kfree(fd->dma_para)
+                                  mtk_aie_frame_done_worker()
+                                    aie_get_attr_result(fd, fd->result)
+                                      fd->dma_para->age_out_hw_va[0]
+                                      <-- use-after-free
+
+The same race also allows aie_uninit() to free fd->base_para and the
+attribute config buffers while aie_dumpinfo() is running in the
+trigger_dump path after mtk_aie_hw_job_finish().
+
+[ ... ]
+
+> @@ -2166,7 +2689,9 @@ static int aie_check_cfg(struct mtk_aie_dev *fd, co=
+nst struct aie_enq_info *cfg)
+>  	if (!crop_w || !crop_h)
+>  		return -EINVAL;
+> =20
+> -	if (cfg->pyramid_base_width)
+> +	if (cfg->sel_mode =3D=3D ATTRIBUTEMODE)
+> +		pym_w =3D ATTR_MODE_PYRAMID_WIDTH;
+> +	else if (cfg->pyramid_base_width)
+>  		pym_w =3D cfg->pyramid_base_width;
+>  	else
+>  		pym_w =3D fd->base_para->max_pyramid_width;
+
+[Severity: High]
+Should aie_prepare() skip the FD pyramid validation and state updates
+when sel_mode =3D=3D ATTRIBUTEMODE?
+
+The UAPI header documents pyramid_base_width, pyramid_base_height, and
+number_of_pyramid as face detection mode only, and aie_check_cfg()
+ignores them in ATTRIBUTEMODE, yet aie_prepare() still runs the
+pyramid_base_width check unconditionally.  An ATTRIBUTEMODE request with
+pyramid_base_width =3D=3D 0 overwrites fd->base_para->pyramid_width with
+max_pyramid_width without refreshing fd->st_info or fd_out_hw_pa, so a
+subsequent FDMODE job at max_pyramid_width uses DMA tables sized for a
+previous smaller width.
+
+In addition, ATTRIBUTEMODE requests carrying non-zero FD pyramid fields
+can be rejected with -EINVAL, or a pyramid_base_width < 4 (not checked
+by aie_check_cfg() in ATTRIBUTEMODE) can underflow
+(pstv[i].img_width - 1) in aie_update_table().
+
+[ ... ]
+
+> @@ -2267,6 +2799,11 @@ int aie_prepare(struct mtk_aie_dev *fd, struct aie=
+_enq_info *aie_cfg)
+>  							 FD_LOOP_NUM / 3 *
+>  							 (3 - aie_cfg->number_of_pyramid);
+> =20
+> +	} else if (aie_cfg->sel_mode =3D=3D ATTRIBUTEMODE) {
+> +		fd->reg_cfg.yuv2rgb_adr =3D
+> +			(u32)fd->base_para->attr_yuv2rgb_cfg_pa[0];
+> +		fd->reg_cfg.fd_adr =3D
+> +			(u32)fd->base_para->attr_fd_cfg_pa[0];
+>  	} else {
+>  		dev_err(fd->dev, "AIE error, Mode: %d", aie_cfg->sel_mode);
+>  		return ret;
+> @@ -2320,6 +2857,8 @@ void aie_execute(struct mtk_aie_dev *fd, struct aie=
+_enq_info *aie_cfg)
+>  {
+>  	if (aie_cfg->sel_mode =3D=3D FDMODE) {
+>  		aie_execute_face_attr(fd, aie_cfg->number_of_pyramid);
+> +	} else if (aie_cfg->sel_mode =3D=3D ATTRIBUTEMODE) {
+> +		aie_execute_face_attr(fd, 0);
+>  	}
+>  }
+
+[Severity: High]
+Can an FDMODE request with pyramid_base_width =3D=3D 0 use an unvalidated
+aie_cfg->number_of_pyramid in aie_prepare() and aie_execute()?
+
+When pyramid_base_width =3D=3D 0, aie_prepare() sets
+fd->base_para->number_of_pyramid =3D 3 without updating or checking
+aie_cfg->number_of_pyramid, then still uses aie_cfg->number_of_pyramid
+for fd_adr and passes it to aie_execute_face_attr().  If userspace
+leaves number_of_pyramid =3D=3D 0 (per the UAPI), fd_adr advances past the
+FD table into attr_fd_cfg_pa[0] and aie_execute_face_attr() launches
+ATTRIBUTEMODE hardware registers for an FDMODE job; if
+number_of_pyramid > 3, (3 - aie_cfg->number_of_pyramid) underflows
+unsigned arithmetic to an out-of-bounds DMA address.
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c b/drivers=
+/media/platform/mediatek/aie/mtk_aie_v4l2.c
+> index 697f97a233e45..ab3a612900f06 100644
+> --- a/drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c
+> +++ b/drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c
+> @@ -393,6 +393,29 @@ static void aie_dumpinfo(struct mtk_aie_dev *fd)
+>  		}
+>  	}
+> =20
+> +	if (fd->aie_cfg->sel_mode =3D=3D ATTRIBUTEMODE) {
+> +		cfg_value =3D (u32 *)fd->base_para->attr_yuv2rgb_cfg_va[0];
+> +		for (i =3D 0; i < fd->attr_yuv2rgb_cfg_size / 4; i++) {
+> +			fd->tr_info.dump_offset +=3D
+> +				scnprintf(fd->tr_info.dump_buffer + fd->tr_info.dump_offset,
+> +					  fd->tr_info.dump_size - fd->tr_info.dump_offset,
+> +					  "YUV config: %x, %x\n",
+> +					  i,
+> +					  cfg_value[i]
+> +				);
+> +		}
+> +		cfg_value =3D (u32 *)fd->base_para->attr_fd_cfg_va[0];
+> +		for (i =3D 0; i < fd->attr_fd_cfg_size / 4; i++) {
+> +			fd->tr_info.dump_offset +=3D
+> +				scnprintf(fd->tr_info.dump_buffer + fd->tr_info.dump_offset,
+> +					  fd->tr_info.dump_size - fd->tr_info.dump_offset,
+> +					  "FD config: %x, %x\n",
+> +					  i,
+> +					  cfg_value[i]
+> +				);
+> +		}
+> +	}
+
+[Severity: Medium]
+Can aie_dumpinfo() dereference freed fd->base_para and attribute config
+buffers or read unclocked MMIO registers when invoked from
+mtk_aie_frame_done_worker()?
+
+In the trigger_dump path, mtk_aie_frame_done_worker() calls
+mtk_aie_hw_job_finish() before aie_dumpinfo(fd), which puts runtime PM
+(allowing clocks to gate) and completes fd->fd_job_finished:
+
+CPU0 (frame_done_worker)          CPU1 (STREAMOFF/close)
+mtk_aie_hw_job_finish()
+  pm_runtime_put(fd->dev)
+  complete_all(&fd->fd_job_finished)
+                                  mtk_aie_vb2_stop_streaming()
+                                    aie_uninit()
+                                      aie_free_dram_buf(fd)
+                                      kfree(fd->base_para)
+aie_dumpinfo(fd)
+  readl(fd->fd_base + ...)        <-- unclocked MMIO
+  fd->base_para->attr_fd_cfg_va[0] <-- use-after-free
+
+Calling aie_dumpinfo() before aie_reset() and mtk_aie_hw_job_finish()
+(as mtk_aie_job_timeout_work() does) would keep clocks and buffers
+alive during the dump.
+
+[Severity: Low]
+Is there a data race on fd->tr_info between aie_dumpinfo() and the
+debugfs file operations?
+
+aie_dumpinfo() updates fd->tr_info.dump_buffer and dump_offset without
+any lock while aie_dbg_dump_read() reads them locklessly via
+simple_read_from_buffer().  Similarly, aie_dbg_trigger_write() and
+mtk_aie_frame_done_worker() access fd->tr_info.trigger_dump without
+synchronization.
+
+> @@ -1160,6 +1183,9 @@ static void mtk_aie_frame_done_worker(struct work_s=
+truct *work)
+>  	case FDMODE:
+>  		aie_get_fd_result(fd, fd->aie_cfg, fd->result);
+>  		break;
+> +	case ATTRIBUTEMODE:
+> +		aie_get_attr_result(fd, fd->result);
+> +		break;
+>  	default:
+>  		dev_dbg(fd->dev, "Wrong sel_mode\n");
+>  		break;
+
+[Severity: High]
+Can mtk_aie_frame_done_worker() race with mtk_aie_job_timeout_work() and
+use-after-free fd->dma_para and fd->fd_dma_result_hw inside
+aie_get_attr_result()?
+
+mtk_aie_frame_done_worker() reads MMIO registers and calls
+aie_get_attr_result() before checking
+cancel_delayed_work(&fd->job_timeout_work).  If the timeout fires
+concurrently with the completion IRQ, mtk_aie_job_timeout_work()
+completes the job and unblocks STREAMOFF/close before the worker runs:
+
+CPU0 (frame_done_worker)          CPU1 (job_timeout_work / STREAMOFF)
+                                  mtk_aie_job_timeout_work()
+                                    mtk_aie_hw_job_finish()
+                                  mtk_aie_vb2_stop_streaming()
+                                    aie_uninit()
+                                      aie_free_fddma_buf(fd)
+                                      kfree(fd->dma_para)
+aie_get_attr_result(fd, ...)
+  fd->dma_para->age_out_hw_va[0]  <-- use-after-free
+if (!cancel_delayed_work(...))
+  return;
+
+Even without STREAMOFF, a new job can start and overwrite fd->result
+while aie_get_attr_result() is writing into it.  In addition, the
+trigger_dump branch ignores the return value of cancel_delayed_work(),
+allowing both workers to call mtk_aie_hw_job_finish() and aie_dumpinfo()
+concurrently.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209130227.1089=
+985-1-justin.yeh@mediatek.com?part=3D3
