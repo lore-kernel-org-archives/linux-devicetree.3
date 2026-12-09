@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796775631;
-	b=4+QY6krVahaf5jw0zHmc82iFp/wVpV3tdzss2RfQK4cNfesbYYxLgWMaGaYFUgcI1zOY
-	 57xS0f8mEhTS5P8G396GjaGN49s2bc4raHZwYdGgSqEE2H8Uve/bi8L856eiQO4YzqqKe
-	 RwKBACnQzLXj3a6HAMy2RbYQf+E84mT64kG5UqVxS1bGAH+Z2nn2zi9LAOIs11+OBI4Zt
-	 yy1wxrWhZxNRNZF6fhOuZvUQV3bGgTx+HKk/kVsZDZVt4QabOeGtQpmGDdByyKWnv7fbM
-	 mr6r/pN7vVJuiA97Bwm0yGEXeqK3gvMlYm3smsqt3yZq8HsKMFAEHwUBPY+Xhs8uN/A==
+	t=1796775833;
+	b=NJnEtS9PYIvSfD2vAt3Vtk89tMl1wLw3EdsRZJoQs7nd0tKfydnX4uQ1ckNZvl9oO2c5
+	 HAROMuCohRrpVlCTQlCaDcCbLCAH1GNm4rDNlFIa9cw7+BI2DQMDc1sNq6YwtRRloNhz8
+	 C8tcUN7G9NMedQWjSfQw+9i9RLmZlVzW9hfH2IsD9bJ44IorwuO0/jeJzXHWFmCJt23Q1
+	 cQ3IeRKOHYhDe8HFyYzZOtms1G7YOAgoJnv578GlDT8nqinoWgM+Vc4YscFyVImEKvy5P
+	 t3L9xybdzKbknr0W4RdnEgHVD/jT3q6llj6yt7HbX+RrdqzUZzzn0bwyyKDmJ064MPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796775631;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=euKy8FUVcYS20xMmZolASH649o7btuJkxK5nGwiMD7A=;
-	b=ZHDGKQiBtNf2tkgieVy46es4GsqNohESHi+owmfbQ4dcqO2fctN0u1cUmT/clBan3KEX
-	 fnG0XpU6eNroxdwKWMi9XRSxzd+HAeK5rw3cJoTVJ7jvEl/hLyU5zTwnrE0WWgy2Cl0Ri
-	 YlLG5qmigaE/dkl6CPXHdE5zwOjEbk1Up8+gRP/14OlmztugJwqDO1eeuc1V+jN2CmdhH
-	 aFzz4/durtgwuqrp3VYZOsN/9LHYU7y5pHelO6aTpPv7SzZ1it1Xw5H+Yl5MYNjfsN3zV
-	 7zGYWwEU6SXAUU0D7oflUx2xrWL14q7Wg0twi+pb4CWzVMl8NlxATkFC7EC5L6UY5Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796775833;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1fEq4/1+w+kPp4lmlyZlVwEnLC/avgGRyV9YoCluyzs=;
+	b=07BaF4fMp44doYI7ck/TM0xk8qrJ7qcZvWnzAD11fj+d3jVSb4YmWkB35m0cNBexaQox
+	 yuZXNDbvGOzg5jjcmj1J4/+raju5p+KirNb4kQvWVh8vBXbcGb8UPFuzTQBU4g3cc8tJQ
+	 nublKUkOMPIKRjt5B2v10KjX5QZ6IYGl2Fdgj/+IzMN/EZArvRGdlaRoSzXBTLkuj+pPu
+	 utyucHaZTfIsP3fGT9xj/cRk21uPQNa/dbrn033rc7oN6wnAOYUH6u18BegePTsSBQHL7
+	 Vj3ZjxPhVxj+IkCbpPB/qgD8ryens9iKZRXobpgbQPj01Mzv5E/7N/rkwElsILeDAVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Tr2ehxs8;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eeD06ZYt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5046A606A31D;
-	Wed,  9 Dec 2026 00:20:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5046A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 791EB606A31D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 00:23:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Tr2ehxs8
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=euKy8FUVcYS20xMmZolASH649o7btuJkxK5nGwiMD7A=; b=Tr2ehxs80HPyyIc6ubJn31YZy0
-	tLFT8aLkU75ZtfzrJba/2NgnD8zaFhz0EhyDnupxXdBicAf9fPQDa7C9gqH25ybgyL+BIThe6W8DJ
-	LgLSsa2qTB+qjAz/rpsEyYlavWwUSoJOcRt5efVElebH0YKpXGZNjUFA4eDS5cuWbXIg=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xb5Pb-0041rg-72; Wed, 09 Dec 2026 01:19:59 +0100
-Date: Wed, 9 Dec 2026 01:19:59 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Gleb Pesin <dormancygrace@gmail.com>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	"Chester A. Unal" <chester.a.unal@arinc9.com>,
-	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	=?utf-8?B?QXLEsW7DpyDDnE5BTA==?= <arinc.unal@arinc9.com>,
-	Landen Chao <Landen.Chao@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH RFC net-next 1/8] net: phy: add a driver for the MT7620
- embedded PHYs
-Message-ID: <dd5e9271-138c-4478-9bee-44bcc75ae592@lunn.ch>
-References: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
- <20261208-mt7620-dsa-rfc-draft-20261208-v1-1-e0ae0c27901b@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eeD06ZYt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9D951F0092B;
+	Wed,  9 Dec 2026 00:23:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796775833;
+	bh=1fEq4/1+w+kPp4lmlyZlVwEnLC/avgGRyV9YoCluyzs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eeD06ZYtqVMyQ7hA5P4C3OABtZcl+sWdIuVq6vejJ812Zj4fYtYv0M8N8Bp51RC/u
+	 o19X77s3AuTiFTOhRjLhO1EpdxOkVF18/3fc2sUZknwhkSmiJ25Bv2NmJ4zPRDtjmn
+	 PCbrNflEEMG/PRE+pwXIKdfeuENsS9WrDWu0mdO6rwhQnAkaeo66liuZOQ21R4BD6g
+	 W2VlyAPCR+tBDocoKXa7WE/DvGqscEJHuB9SbllmrXF5mc4cWupAAKAGakz5BSKjlw
+	 0C35cNcwiWCpm97cvqacHPSxxsKORhSFGU/hxrILapRSwmFY/43O8pSZmYwUUJsP/s
+	 y03YpKMkzyODg==
+Message-ID: <sashiko-outbox-257709@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH iwl-next v3 2/4] e1000: use phylink for a CE4100 fixed
+ link
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Joseph Telaak" <joseph@telaak.dev>
+Cc: intel-wired-lan@lists.osuosl.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261207-e1000-phylink-v3-2-c9976c2047b7@telaak.dev>
+References: <20261207-e1000-phylink-v3-0-c9976c2047b7@telaak.dev>
+ <20261207-e1000-phylink-v3-2-c9976c2047b7@telaak.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -86,60 +61,114 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-mt7620-dsa-rfc-draft-20261208-v1-1-e0ae0c27901b@gmail.com>
+Date: Wed, 09 Dec 2026 00:23:52 +0000
 
->  MEDIATEK I2C CONTROLLER DRIVER
-> diff --git a/drivers/net/phy/Kconfig b/drivers/net/phy/Kconfig
-> index 30e9d22c8d1a..c52a25c98993 100644
-> --- a/drivers/net/phy/Kconfig
-> +++ b/drivers/net/phy/Kconfig
-> @@ -366,6 +366,16 @@ config MOTORCOMM_PHY
->  	  Currently supports YT85xx Gigabit Ethernet PHYs, YT861x PHYs
->  	  integrated in YT921x switches, and YT8821 2.5Gbps PHYs.
->  
-> +config MT7620_EPHY
-> +	tristate "MediaTek MT7620 Fast Ethernet PHYs"
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] e1000: data race on link_speed, link_duplex, and
+  tx_timeout_factor under phylink
+--
 
-When you move this into the mediatek directory, watch out for the
-sorting. It should be based on the tristate string.
+commit 882846a680a0576acdd3b4d4781138a363bf654c
+Author: Joseph Telaak <joseph@telaak.dev>
 
-> +static int mt7620_ephy_init_shared(struct phy_device *phydev)
+e1000: use phylink for a CE4100 fixed link
+
+This commit adds phylink support to e1000 for CE4100 MACs connected over a
+fixed RGMII link, letting phylink manage link state, ethtool link and pause
+settings, and MII ioctls while forcing the MAC to the resolved parameters.
+
+> diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/=
+ethernet/intel/e1000/e1000_main.c
+> index a52fff0259a17..fed2c0738a934 100644
+> --- a/drivers/net/ethernet/intel/e1000/e1000_main.c
+> +++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
+
+[ ... ]
+
+> @@ -901,6 +943,130 @@ static int e1000_init_hw_struct(struct e1000_adapte=
+r *adapter,
+
+[ ... ]
+
+> +static void e1000_mac_link_down(struct phylink_config *config,
+> +				unsigned int mode, phy_interface_t interface)
 > +{
-> +	static const struct {
-> +		u16 page;
-> +		u8 reg;
-> +		u16 bga;
-> +		u16 qfn;
-> +	} tuning[] = {
-
-Strictly speaking, this break reverse Christmas tree.  You might want
-to move the table out of the function.
-
-> +static int mt7620_ephy_probe(struct phy_device *phydev)
-> +{
-> +	const struct soc_device_attribute *soc;
-> +	struct mt7620_ephy_shared *shared;
-> +	int ret;
+> +	struct e1000_adapter *adapter =3D e1000_from_phylink(config);
+> +	struct e1000_hw *hw =3D &adapter->hw;
 > +
-> +	/* The integrated MDIO bus uses the hardware's base address zero. */
-> +	if (phydev->mdio.addr >= MT7620_PHY_COUNT)
-> +		return -EINVAL;
+> +	mutex_lock(&adapter->phylink_lock);
+> +	WRITE_ONCE(adapter->phylink_up, false);
+> +	adapter->link_speed =3D 0;
+> +	adapter->link_duplex =3D 0;
+> +	ew32(TCTL, er32(TCTL) & ~E1000_TCTL_EN);
+> +	mutex_unlock(&adapter->phylink_lock);
+> +}
+> +
+> +static void e1000_mac_link_up(struct phylink_config *config,
+> +			      struct phy_device *phy, unsigned int mode,
+> +			      phy_interface_t interface, int speed, int duplex,
+> +			      bool tx_pause, bool rx_pause)
+> +{
+> +	struct e1000_adapter *adapter =3D e1000_from_phylink(config);
+> +	struct e1000_hw *hw =3D &adapter->hw;
+> +
+> +	mutex_lock(&adapter->phylink_lock);
+> +	hw->forced_speed =3D speed;
+> +	hw->forced_full_duplex =3D duplex =3D=3D DUPLEX_FULL;
+> +	if (tx_pause && rx_pause)
+> +		hw->fc =3D E1000_FC_FULL;
+> +	else if (tx_pause)
+> +		hw->fc =3D E1000_FC_TX_PAUSE;
+> +	else if (rx_pause)
+> +		hw->fc =3D E1000_FC_RX_PAUSE;
+> +	else
+> +		hw->fc =3D E1000_FC_NONE;
+> +	hw->original_fc =3D hw->fc;
+> +
+> +	e1000_setup_forced_link(hw);
+> +	e1000_set_fc_watermarks(hw);
+> +
+> +	adapter->link_speed =3D speed;
+> +	adapter->link_duplex =3D duplex =3D=3D DUPLEX_FULL ? FULL_DUPLEX :
+> +						       HALF_DUPLEX;
+> +	adapter->tx_timeout_factor =3D speed =3D=3D SPEED_10 ? 16 : 1;
+> +	WRITE_ONCE(adapter->phylink_up, true);
+> +
+> +	if (adapter->phylink_tx)
+> +		ew32(TCTL, er32(TCTL) | E1000_TCTL_EN);
+> +	mutex_unlock(&adapter->phylink_lock);
+> +}
 
-Normally, we would not hard code knowledge like that here. If probe
-has been reached then one of two things have happened:
+[Severity: Low]
+Is there a data race on adapter->link_speed, adapter->link_duplex, and
+adapter->tx_timeout_factor here?
 
-ID registers are address 2 and 3 have been read, and match this device
-driver. That means there really is hardware here which this driver can
-drive.
+e1000_mac_link_up() and e1000_mac_link_down() run from phylink_resolve()
+under adapter->phylink_lock and annotate adapter->phylink_up with
+WRITE_ONCE(), but assign link_speed, link_duplex, and tx_timeout_factor
+with plain writes.  Previously e1000_watchdog() updated link_speed and
+link_duplex itself before calling e1000_update_stats(), so it did not race
+with itself.
 
-There is a node in DT, with the compatible set to indicate this
-driver. Now, that node could well be wrong, and all reads which this
-driver does will return 0xffff. Bad things will happen eventually.
+Under phylink, e1000_open() triggers both E1000_ICS_LSC and phylink_start(),
+allowing phylink_resolve() to run concurrently with e1000_watchdog():
 
-We might put checks in the MDIO bus driver. That is a step closer to
-the switch, and it allows the PHY driver to be reused by a number of
-different switches which might have different numbers of PHYs.
+CPU0 (kworker)                    CPU1 (kworker)
+phylink_resolve()                 e1000_watchdog()
+  e1000_mac_link_up()               e1000_update_stats()
+    adapter->link_speed =3D speed       if (adapter->link_speed =3D=3D 0)
+                                        <-- data race
 
-	Andrew
+e1000_update_stats() reads link_speed and link_duplex without phylink_lock
+or READ_ONCE(), and NAPI softirq readers e1000_set_itr() and
+e1000_clean_tx_irq() similarly read link_speed and tx_timeout_factor.  This
+causes KCSAN data race warnings and permits inconsistent scalar reloads
+across checks in e1000_update_stats().
+
+Using WRITE_ONCE() when updating these fields and READ_ONCE() in the
+lockless readers would avoid the data race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-e1000-phyl=
+ink-v3-0-c9976c2047b7@telaak.dev?part=3D2
