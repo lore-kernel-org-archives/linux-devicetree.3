@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832371;
-	b=SFLvyqTcF2BwP4JHdRsKZ86YQY5MiVcCJsqK0SqabZaYu8JtsLLgRrmqYOwTKeMboyI1
-	 FSdpQX2zzI3bIvFNvutKEP0w50VdfVVah0fwdv0DRSLYzI9hbBEa7cZ/ktetIOnADPHTz
-	 vhUGrNGaAiqpAJMPS+LgAnqDaXPG8xVMIP3FENjGZPqYmhR9Ga1bQCJ4dolFbFhAzHi8O
-	 trG+P5lln0/kW+63Cl8wvWvN9MIgw65FGZnSspQlEbABPgoSfrb5jzsW31hZK9jpKT99q
-	 eF9SuGusGdQn5RaZg2dDt3d+UwS8eUuw6IllTwjnOIEJh168iDpZtBBPW7NUjyFBWBg==
+	t=1796832862;
+	b=zyWhVl43fyh83GXAp+nh8fnGV3afK6x1DZw4lHuKlMsncfghJ5mdsS1NW5h8D1/t9+rt
+	 rGWOwtOQmFHUvy+TLiXf7epJyeQHxDiTCS+HcbeUYKUoNkJ+477z41Dnzpy4pXO+wBU2e
+	 NlQMJ070K9CS0dP7ja1+eEyu0yvYEtLJjYZAkMFCpozHP2mhPEgw1M2qNujd2bm1DVdoH
+	 FIuwDmbX6DQWf+tpPHC9sRjnYWabnF1Ta8SD/xtwxfOWqPFVIiiPJsAP6vW6TUwADMRJV
+	 uad0W4nAyyppa5iAJAQPMzERmQFU8VMkzmH56OvaIosL4YkJAG/5NMXBJLtAOpulBuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832371;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZJsJF5v5vIM3uodMPNJp843rix0pMPBqDtK/zO+E1m0=;
-	b=G3ZNtBEsuBGvRa14PRKbdy9cWg9zuQ4FTAa/j4fubAbPTVF5d+Rg8vPzaAL8L4tJjcTo
-	 rWjtbLsdOaUR5INWPoGSPVeGqYcDo721/oLmEBI6e+HEy+Lnct+Z+cY73pKwkLDqZhYzP
-	 mVoSQVoJhTZQCazdfK8tOdJffU5Rvl9bexSru9ECO6yay0FM9Zv8nMh+uecMfpKU4Goq3
-	 1axfmF46PnLizaHU/tAC6OjXz7IQ/SEWJemuMNXrSzXEs7PxZ+uZMhCvCJ3fK2gfTem38
-	 49XRP95ODhMjhjl9Qke2Rb2X9QSYmApYfUCkSfttv5eGiuUNa9RgvNjVYj9/LFPebzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832862;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=K+UoVPrfuexxsjZfvlS0MFL811KNfbFAlF0pThJxNJs=;
+	b=Rl9LhGhe5eyl+6fSMc+XU68ZISLzQyowyTWNjzzexXvI+sNhPWoWzlxMXyVCNab7odqC
+	 rkqO9IQe037klPoVEGMuLN3S+Opd5GpTUTY0SkV6LBzA0b1hGzU6sCOKRDEGUW87pyM/Q
+	 e+iQ8sy+9E/eALcnc4vZvG2B0hWvMAz8zYN0Bxx5YvU3giwKKCWFOZ5vACKLOrUCIZmLP
+	 Jvt+SPCxyH7XHdXlwCMXp3ws/9DiOGKhAUEGENdssWX8rwndZx67e9NsSjPpOfBsQc5Fn
+	 7zgMp24pQXjx/Ty3UX43NittnUNvy0iVSszPBFaNoeTFep+Kc7ueLriayTkTGjbfT6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=7T+B8ENr;
-	arc=none smtp.remote-ip=209.85.160.49
-Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcT1SvZu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E5D3606A687
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 16:06:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E5D3606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D3A606A31D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 16:14:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=7T+B8ENr
-Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-4b8587b395aso721957fac.3
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 08:06:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796832370; x=1797437170; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZJsJF5v5vIM3uodMPNJp843rix0pMPBqDtK/zO+E1m0=;
-        b=7T+B8ENraY8NaAnTafoweEPQDKRYlBPScuBRJ0F5v9i+EoqQTZ1E+9vsn3om7ijgNl
-         FdONhEdebIZ3sILsn00DfsEEeWFx/D6BO/ZEAoPQ1WACjo5QzVZtVMEntiChHFEz3Atn
-         2/OpslMa+K+0P7No0kSNkiWmEhD+qeJ19LOm6tBABfkKqZtDDUZzNxdKTkdBBDjbN1qx
-         xtTCUEx325FpKdaau7vTKfsffLG2XfTTrAq2t966/05B3P63v4MC+78Y0TASwS0iPu2e
-         +Fw/4OXwgspMJ3o2VGNJEFEJrvsTl2G6qD1A2S1WMg7Xq6Fsgd97xVbRPj4YGYlzDN7W
-         KJ7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796832370; x=1797437170;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZJsJF5v5vIM3uodMPNJp843rix0pMPBqDtK/zO+E1m0=;
-        b=UPHNaLAaMbm1Ve3TuBPlzTGrqlfBmlYFOGwEaWoMMp9yp6n3xw/WrHtvl2fW39qFNI
-         xWPUVkMAjfLO3Msd4VpDynFREuaVgN8EBdyFwtaPq4p5e1Pyji9Is2ViyrEyPpsgHFC9
-         U1p08Y2m4rHuZoFV/s+rD+3C0D4BtAsEeTJqUi714/isrTrVkmRbw3mzOotN4esz2eqR
-         3AddbEQLjPVnL2CmTHeTa9faFzMOEemgT8OvycmgVF9T6stHTy5Udk5WoibUSCFyU4RV
-         //aTh8cJcsi7M3hG2Ku7YX0qPbieoFP4Mu3ig9gEPHE8jKnp2GoLbwKULXKOkpGMSjm4
-         CJrA==
-X-Forwarded-Encrypted: i=1; AL+hErHkKaaojgggqFVzFQeoV4fGp1gEDB+GELXymufBgLXJxayE+bHj5jkb05JlYx4EFXWDKziYkWoe0a7e@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQ/RYgyxZZg8CpY1Xzbp+HQH8Rny64gCT8gm6Zhg4b9dDE0Kn9
-	Hd9LCe1xd3IbA1batDcdFsW6LPi25jdnJ4VAL40WnbGb1A4BsPd+V9BwVg/FGqXy4GI=
-X-Gm-Gg: AZFdTZe9qDfdheshb6ZWvx86Lo9P5XwNcd8Wae2NCO4QyroOkzQeje3ePaN0WqMqwNF
-	Dgr7LLdnrf1oEisGl+qQtfsE/Y+WzDw76iKrGD8zuHatNjmH4TksnCOS/JwMrViG0hxtW4d1ARb
-	PLYCH05ZiHmBIxiTSZSJ2JPl+g1bRbV9zDE+ey0W29rbvTISGkmf+1NZH6VDouVxIMN6bHG40Yl
-	CSUk+HsgsKi4aPfUK8kmtpz3Yr9naV38PT9v8XyYJ8P6YrB8PBreyj2AuIoxz3niVDUXDAjIhQq
-	fLvZ+pk55H8gZ3QQO/oDo+BnffVMYIWISnqQV+1Qw6RbehyqHRMv15ThpEPegwNRgPfn/iQApD2
-	3ItiV2B0iy3Jj9ueppbfegDUvvonzCjfKxHwopHXYKCr01ffG+VF5vkdxwoj1rYS6MgUlvr3z7d
-	rgzaDdOF35XyaEsvMXiaOVO93L4jH2ZWnT6ynTTmFUkKN6efWIGUY4RkwNGHZGY4B7kta0iUXBU
-	/wFjqZNpN/F8qpwu0M3e0SVYyzmtGodH39FtoD+Spbw+D3QrRLT5PKIZ8OxFly1zEmiXCv72y0Y
-	r1JIBTCL6v+1Eate0v8rW+9jR+op1yY=
-X-Received: by 2002:a05:6870:c6a4:b0:4a9:5d97:bd9f with SMTP id 586e51a60fabf-4f514a6ec9amr2079305fac.43.1796832369734;
-        Wed, 09 Dec 2026 08:06:09 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4bfa7a01esm2308023fac.5.2026.12.09.08.06.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 08:06:09 -0800 (PST)
-Message-ID: <73a5a2e7-d772-4401-a2cf-479d8624c6b8@riscstar.com>
-Date: Wed, 9 Dec 2026 10:06:08 -0600
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcT1SvZu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45531F0092B;
+	Wed,  9 Dec 2026 16:14:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796832862;
+	bh=K+UoVPrfuexxsjZfvlS0MFL811KNfbFAlF0pThJxNJs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LcT1SvZupxCcjdWiDhZoWM+kPmUIpUEP/p4rd8sBGpu0m8r5GCar2aOtU1cKYAVS0
+	 fSsLCeYSv+gDuG4KtD3Yj9zIx+Z7UXS+OScXJA7I7wSSchGMp9BFg4XbndbNaj/N3g
+	 cYKKrWPCLYwMH51v0QZZYtw8x/Xb+ri7QideAAdQoTIbCUwPHihIaPEG3SjY2wp+lX
+	 z+7MX+yl/G0uPr6rk+Bualf75En/bRtdP9LTwioyQ7dr+1jV4647E5LL6b4wyVltMw
+	 MDrL4amwEiZ5FBBDfkyoDl/6iEudakLOHGAUFktVoALnGym9iHvSJaJuaAbSBr9tz6
+	 fSsNQGy/yjbHg==
+Message-ID: <sashiko-outbox-259154@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC net-next 1/3] dt-bindings: net: mediatek,net: add
+ the MT7620 frame engine
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gleb Pesin" <dormancygrace@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261208-mt7620-ethernet-rfc-20261208-v1-1-44b4251d6e6d@gmail.com>
+References: <20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com>
+ <20261208-mt7620-ethernet-rfc-20261208-v1-1-44b4251d6e6d@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,185 +61,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
-To: Rob Herring <robh@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>
-Cc: bhelgaas@google.com, krzk+dt@kernel.org, conor+dt@kernel.org,
- daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
- lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Andrea della Porta <andrea.porta@suse.com>
-References: <20261105212412.591931-1-elder@riscstar.com>
- <20261105212412.591931-2-elder@riscstar.com>
- <179665171109.82809.12982423677725704055.b4-reply@b4>
- <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
- <CAL_JsqKXYDCDQpYu-uimOHpXhdprwW80fEQrU4gUjeS+tnMDpA@mail.gmail.com>
- <axeNsj2UpTgSCjji@debian>
- <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 16:14:21 +0000
 
-On 12/8/26 9:40 AM, Rob Herring wrote:
-> On Mon, Dec 7, 2026 at 11:04 PM Manivannan Sadhasivam <mani@kernel.org> wrote:
->>
->> On Mon, Dec 07, 2026 at 04:19:04PM -0600, Rob Herring wrote:
->>> On Mon, Dec 7, 2026 at 2:57 PM Alex Elder <elder@riscstar.com> wrote:
->>>>
->>>> On 12/7/26 7:55 AM, Manivannan Sadhasivam wrote:
->>>>> On 2026-11-05 15:24 -0600, Alex Elder wrote:
->>>>>> Move the bulk of what happens inside of_pci_prop_ranges() into
->>>>>> a helper function that builds up the value to be passed to
->>>>>> of_changeset_add_prop_u32_array().
->>>>>>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: net: mediatek,net: missing interrupt-names
+  constraint for mt7620
+- [Low] dt-bindings: net: mediatek,net: missing mediatek,infracfg: false
+  for mt7620
+--
 
-. . .
+commit 36ef8438968a3f631f0d854ba4ef7aeb02781eb5
+Author: Gleb Pesin <dormancygrace@gmail.com>
 
->>>>> The encoding of the 'ranges' property for an Endpoint node is not properly
->>>>> documented anywhere. Even in the pci-ep-bus.yaml binding, only the constraints
->>>>> of the property is documented, but not the actual encoding. So the driver is the
->>>>> only place where this property gets a proper definition, which is wrong. This is
->>>>> present even before this series, but since this series touches the same code and
->>>>> tries to extend it, it is the high time the property gets a proper
->>>>> documentation.
->>>>
->>>> I agree with you.  The 3-cell "BAR addresses" are clearly different
->>>> from 3-cell PCI addresses, and I think it might have been helpful
->>>> to have had that better documented before I began.
->>>>
->>>> So I will take a shot at documenting this address type (and
->>>> the use of a PCI function's BAR number in its first cell) in
->>>> "pci-ep-bus.yaml".
->>>>
->>>> Is there anywhere else you think it should go?  I haven't really
->>>> reviewed this code for a month or so, but if it seems like the
->>>> code is lacking a good description of the format I'll try to
->>>> improve that as well.
->>>>
->>>>> Please update the 'ranges' property definition in pci-ep-bus.yaml to properly
->>>>> define the encoding. Especially, how cell 0 should be defined and cells 1/2
->>>>> should be zero.
->>>>
->>>> I'm not sure the last two of three cells is required to be 0x0.
->>>> It makes sense to do that, but it seems to me *someone* might
->>>> have a reason to use a different BAR-relative offset.
->>>>
->>>> (Maybe I'm missing something though--please correct me if that's
->>>> wrong.)
->>>
->>> I suppose we could also have more than 1 region defined within 1 BAR.
->>> I would tend to define that it is 0s though and we can relax it if
->>> someone needs that.
->>>
->>> But wait! We do document that the cells are 0 already:
->>>
->>>    ranges:
->>>      minItems: 1
->>>      maxItems: 6
->>>      items:
->>>        maxItems: 8
->>>        additionalItems: true
->>>        items:
->>>          - maximum: 5  # The BAR number
->>>          - const: 0
->>>          - const: 0
->>>
->>> The schema defines the encoding constraints which is better than any
->>> freeform text. So what is the ask here?
+dt-bindings: net: mediatek,net: add the MT7620 frame engine
 
-Quick summary:
-- I think Mani is right, there is room for improvement in how
-   pci-ep-bus and devicetree "BAR addresses" are described
-- But for now I'd like to deal with that in a future patch
+This commit adds the mediatek,mt7620-eth compatible to the MediaTek frame
+engine binding and constrains its clocks, resets, interrupts, and optional
+properties in an allOf conditional.
 
+> diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Do=
+cumentation/devicetree/bindings/net/mediatek,net.yaml
+> index 6bbd83c6aaf74..ef8e98f3e9144 100644
+> --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
+> +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
 
-What "pci-ep-bus.yaml" documents is properties within
-a PCI *endpoint* node that are added to support a
-pci-ep-bus sub-node.  Despite the YAML code describing
-the constraints (and a comment that says "The BAR number"),
-a sentence in the description that mentions that the
-first cell in one of these addresses is a BAR number
-might help.  Just giving this type of address a proper
-name would make it easier to talk about them.
+[ ... ]
 
+> @@ -137,6 +140,47 @@ properties:
+> =20
+>  allOf:
+>    - $ref: ethernet-controller.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          const: mediatek,mt7620-eth
+> +    then:
+> +      properties:
+> +        clocks:
+> +          maxItems: 1
+> +        clock-names:
+> +          items:
+> +            - const: fe
+> +        resets:
+> +          maxItems: 1
+> +        reset-names:
+> +          items:
+> +            - const: fe
+> +        interrupts:
+> +          maxItems: 1
 
-There are two ranges properties that matter, and maybe
-that could be explained better too (somehow--but I'm
-not sure where).
+[Severity: Low]
+Should interrupt-names also be constrained here?
 
-The first ranges property is in the PCI function node
-itself.  That needs to be updated dynamically (which is
-what this series does).  Once it's dynamically updated,
-it will contain one ranges value for each of the PCI
-endpoint's BARs.
+The top-level interrupt-names property allows up to 8 entries (fe0 through
+pdma3), so a mediatek,mt7620-eth node with mismatched interrupt-names will
+still pass dtbs_check.
 
-In the TC9564 case:
+Every other SoC conditional in this schema narrows interrupt-names to match
+interrupts, including mediatek,mt7621-eth (maxItems: 1).  Setting
+interrupt-names to maxItems: 1 (or false if named interrupts are unused on
+MT7620) would keep it aligned.
 
-     #address-cells = <3>;
-     #size-cells = <2>;
-     ranges = <0x0 0x0 0x0  0x83050000 0x0 0x0      0x0 0x4000>,
-              <0x2 0x0 0x0  0x83050000 0x0 0x4000   0x0 0x80000>,
-              <0x4 0x0 0x0  0x83050000 0x0 0x84000  0x0 0x200000>;
+> +        mediatek,ethsys: false
+> +        mediatek,wed: false
+> +        mediatek,wed-pcie: false
+> +        mdio-bus: false
+> +        sram: false
+> +        mac@1: false
+> +        mac@2: false
 
-In each ranges value, the first cell of the initial 3-cell
-group is the BAR number, as defined in "pci-ep-bus.yaml".
-(I agree the address portion is fine being 0x0.  I see no
-reason to define multiple ranges for a single BAR.)
+[Severity: Low]
+Is mediatek,infracfg: false missing from this disallowed-properties list?
 
+MT7620 has no infracfg syscon, and the other SoC conditionals without
+MTK_INFRA (mt2701/mt7623, mt7621, mt7622, and mt7986) all set
+mediatek,infracfg: false.  Without it, a mediatek,mt7620-eth node with
+mediatek,infracfg passes validation even though the driver ignores it.
 
-The second ranges property is within the pci-ep-bus sub-node.
-It works together with the PCI function's ranges property to
-define the pci-ep-bus address space.  It might not be strictly
-necessary, but an example could demonstrate how the two work
-together.
+Other inapplicable properties such as mediatek,sgmiisys, mediatek,hifsys,
+power-domains, and cci-control-port are also left allowed here.
 
-A single pci-ep-bus can represent just one BAR.  But it can
-also represent more than one, and in that case the BAR spaces
-should be mapped into distinct local bus ranges.  I *think*
-the ranges property defined within a pci-ep-bus node that
-supports all three PCI function BARs on the TC9564 might
-look something like this:
-
-     #address-cells = <1>;
-     #size-cells = <1>;
-     ranges = <0x0      0x0 0x0 0x0  0x4000>,
-              <0x4000   0x2 0x0 0x0  0x80000>,
-              <0x84000  0x4 0x0 0x0  0x200000>;
-
-That is, each BAR's space gets mapped to a distinct region
-within the pci-ep-bus (child) address range.
-
-
-The easiest thing to do right now is to just ignore Mani's
-suggestion.  In the interest of getting this series accepted,
-that's what I'd like to do.
-
-I can be responsible for updating "pci-ep-bus.yaml", or
-(possibly better) creating a different document somewhere
-to help explain how this stuff works.  This would include
-mentioning the dynamic PCI endpoint ranges property, as
-well as providing an example of how the pieces fit together.
-
-					-Alex
-
-PS  As an aside, I think the @[0-5] should be dropped
-     in the pci-ep-bus node name for a bus that supports
-     multiple BARs.)
-
->> Maybe it is just me. Before reviewing this series, I went through the PCI Bus
->> Binding spec and found the comprehensive documentation for the 'ranges'
->> property for bridges and then I looked into the pci-ep-bus.yaml and saw only
->> constraints. So I went with the assumption that each property should have the
->> freeform wording documentation apart from the constraints for human
->> interpretation.
->>
->> But if you feel it is not necessary, then my above comment can be ignored.
-> 
-> Well, PCI bus is a bit more complicated with all the fields in the 1st
-> cell. It's fine if you want to add some descriptions, just don't
-> repeat everything that's a constraint already.
-> 
-> Rob
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-mt7620-eth=
+ernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com?part=3D1
