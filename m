@@ -1,113 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796822412;
-	b=Iz/PLqiJF0ZUQjYPrKuwbiPwqIqY0Xc/CbnXdqAqOLvk+QASTFUtl+unehxdQ18NQflU
-	 zbQCOWpjquvFLZN+yUZyy/syYqCK+UmewJ0t3FXt3F6iybjx44quSDxCsACjhq0i12QCn
-	 1y2gctpyeTpm8yaFOINbwzQYCXYLrlCbwBh0qqSrC/7BjBENxWVgGL9rlXYvrxBpJrE+8
-	 XhKVXNhUeWIoaArE0kdkdTHqdIU1PpsdeQ0jxs/nyC8MohyP5JRbvMkxcqjqmMRlitfwF
-	 2RcT5SShgXGhbIY8wJs3EXmDZh1prJSqqcvKp+U3J/nhKwkRyJG5MJvXsIAKqFyQwgQ==
+	b=gio+lNcTX7C0MwYq1Npy2NP0i6lASiDLFeKDaVxDL/H3y42YQI2sbPwFlNGqi+7wQqf2
+	 co42FZ5ICBkxRC5qqhofLDtq1ImD4cwEGe3nXAQiAWlYtBNqZoqEmbexDbtGK09s6ZztJ
+	 zE+GImqZxWHTUsl8eCGRfYuYl9waMQLPldt71Uhh3xkEh4pcCn7naXe5d1sTceCNKLINn
+	 EVCwAQPy7mPuWxNA83Qu2kPRzFgdEcBKTB7BmeJa/b6r9u4WGK/c1ieZ0THCd3HRdzXAo
+	 dzzz95S9fWc5eXrp55hY4HNXUq+YCiqmw4Kh1Pm2zUIwzAkh/Ci6F87/zApZ+B9rZUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796822412;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=J5urFaCeTOE62AbhRXK7KhdSLf9LnAbq2pVaRtv4+BY=;
-	b=G+kuuQQ6tJgW6Lf+MI88UWyM7ffk1gkmdSLi8aX2UqF2E7ABdt37vRST7mC7cunvF4uV
-	 Jwc9Pn78A2Mt1UuXlTc9IbAJbpfejyHtKzsZvkntJ6q1OLr7vHlSogKn1/1Ryt1p7dlKe
-	 UBkTJhzAB/10py/2WKnnzFPu8ecFi4c5U/+eRjlo4GKdpdUdhzsRdlnpTtor0ZhVDiQjp
-	 xMf6rgceZxGx3Tvhi2YIOP/3l3UsmoJAc6RVG/lN3VrbPx26GZq8GCFTJPjW+W8P6+xlS
-	 t57IS7CeaZbFlQHzciD2V25SKlzsD9lIMdJ8lhZvQsr5/f6CbIqVvOqw7/orVzLZr4g==
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ueF9dW2lzBgtEesvbGz+8Y7pLETbEsx9ORuf+whvn/A=;
+	b=JAoP9Uma/bJZnKO03ud0cs5tZdFqljrTo1gJrL7rdlfCTIQOjbiwpdfS9n/VjjL9q0tz
+	 Az+Bc24DE+ZzzmIk1Fb5SKfVBPyrMcB5IIAogMFoN2Fxeok0f7UrJIRrQ+GIqgrUCijYI
+	 6wGCSyRZyLcnTAooVmhRRnKHal/v7rOJqDMCQQ1tMPpkfk461H2Xc/Y0jRRONW8MjxSm/
+	 QIRMv6301fcRo7n8ea4hCUrbhlvqiLXDQJaN/YoUl7f1YMs9DlxLIg8k2bVfFObDyfYTG
+	 K01KADbR9uU3FM9laupJO1fsEH/GjL4yNVaUEz2TFb/X3mXX7M1UkHN+nFSE3ijJUWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=hTNWKcXB;
-	arc=none smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hlgzEQQT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C868B606A690
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 13:20:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C868B606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E630606A69E
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 13:20:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=hTNWKcXB
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-6d290b10a35so375319eaf.2
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 05:20:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796822411; x=1797427211; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=J5urFaCeTOE62AbhRXK7KhdSLf9LnAbq2pVaRtv4+BY=;
-        b=hTNWKcXBGxZXT+qC6nTLuIHwq41806j/9J4HXSrBaXZ9xuRCcqtE6Sb5aU8VMtUg68
-         ca52C3RBI/3SS6YUxxyGOZXBX9mdgauUFhDHeBcwp74Rx7ea5oh8DoJbn0VcSmj3Pfz8
-         XZG1PYy210IrqHSiPjtN3XnzGuLA24aXYlxFkkd348EhhJ2Fpggb0eosl0xAC0d+WXOD
-         J8CASVi4IiJWiVZdQtoJPnxid5joh7vSBnE2rDzl9DxMhIUDuoiKl49YMhXDBq+VOx5Z
-         st37dEWx5rQzk3Oj/p7/YtY1jLAgpjgU9lgGRTS4W9LO9+dRbJwNnY3GI/T+WCE2mG0h
-         Nj/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796822411; x=1797427211;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J5urFaCeTOE62AbhRXK7KhdSLf9LnAbq2pVaRtv4+BY=;
-        b=ezlVmGQ4aex7qODgjDh3gteAzReEt2wN5ERzVKu0PH4VYsULQkWZFlbVqiTkPn3LNG
-         6dOd8o1fEuNg6yGkHPcxhRi1pumS/Qs6/ZXakQjSIKN5IR3phxKEcWCGZr8DUEbTeLJV
-         d7G/aUtnNuHO6xI3ju2zQrAxAb5tIfnnVF/NjbHVxgqFAmoKY30zxF10PUOery/1Bk/K
-         svZ4IC5N11FdytjoKuBDcYEUwT4WDgG2Yu+Gje3uBaOye3rHV1ciULCYy1R+WiQxsAg9
-         62Nh9kVdKWQ0He3q1sxbh/RsMIvv7HdHVnSCe494ZvEaGtdSvbX1LZ2kQIkOOGPeBT4e
-         EhtA==
-X-Forwarded-Encrypted: i=1; AL+hErFU45F481ZpUI/6lbpEJVDkHE+QevFsF7/VjXOoZT+pQuoXGxJbKKNzI/ws5RFlnTxT1/R0QJrYwpEr@vger.kernel.org
-X-Gm-Message-State: APuU4Z9IzxxJq3j8sSBb+1FZi3LQJNIcGiSFrwEweFDWubEj+hulVB4x
-	pIzFHKvuLgYsFezuwCmq6wPvsOWF9T+QcONUP2Ik+fe+gEMA+3ayJt9krd47NshT/2w=
-X-Gm-Gg: AZFdTZeuoMABoLtWFIyplRvppSTQfNzdaoUYKzutuQliFgKNFJr6Bg06mcdJaY5vD8r
-	7nofuc5hChtPvfyhkhEAbMHBHLyp2CDcOT4Xj7CeSnvScXNfCRsNmnv56c9JA7QnODkQRr+cDz3
-	x+yERVp9QMyQ3T7j+xTRyUq+YIFbt1stGSKM2SI56tNMWW4HnDK17zBxp7xwnhXNNy24ebGJVuc
-	PjsjCLahkUp/6Qx5LMw4X0ECo4kEPll4sCqlHqkjhPNJp0AP2olHqv3WaLkvxqqYhonbysBAPHG
-	H46BHSPE4NI1xVmSCf2zEyNX+ftMp2jrnKNu3d0gFpKCQTZqHClEf5Xf6X1yH+f7L6s9dmmyVbg
-	GK7tXtgpa3XB8N46soHeEI11mK8Ki5d3AgrgPS4dSI28iNLtkSsSdA/5DHnAdp1JednPt2wUHsV
-	Jlpi9OQdf4MgTEzWNFTbyOn2dMzcpqVQC9a8hP1yuzIIAkPYoEx/FQljPFIfy0en0ZJq3it1KYD
-	Ru6hmwInp46pl6vvtOcR007e0moQwhe0qW7l3H5LCMCU7a1KHYWKYgEgntL57Zyn/Ze6QoD+h8h
-	odL+WsN/BWLJc22TEy4vcv8CpqQ1glGkFrAC
-X-Received: by 2002:a05:6820:161e:b0:71b:3f6d:610e with SMTP id 006d021491bc7-71c299e2b93mr2000424eaf.33.1796822410512;
-        Wed, 09 Dec 2026 05:20:10 -0800 (PST)
-Received: from zippy.localdomain ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ac90275sm2246345eaf.8.2026.12.09.05.20.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:20:10 -0800 (PST)
-From: Alex Elder <elder@riscstar.com>
-To: sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	p.zabel@pengutronix.de,
-	andersson@kernel.org,
-	konradybcio@kernel.org,
-	abelvesa@kernel.org,
-	arnd@arndb.de,
-	gregkh@linuxfoundation.org
-Cc: daniel@riscstar.com,
-	mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com,
-	fabrice.gasnier@foss.st.com,
-	alexandre.torgue@foss.st.com,
-	marex@nabladev.com,
-	changhuang.liang@starfivetech.com,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 3/4] clk: toshiba: introduce a TC9564 clock driver
-Date: Wed,  9 Dec 2026 07:20:00 -0600
-Message-ID: <20261209132001.1163105-4-elder@riscstar.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209132001.1163105-1-elder@riscstar.com>
-References: <20261209132001.1163105-1-elder@riscstar.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hlgzEQQT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C31011F0092B;
+	Wed,  9 Dec 2026 13:20:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796822412;
+	bh=ueF9dW2lzBgtEesvbGz+8Y7pLETbEsx9ORuf+whvn/A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hlgzEQQTBDdmzIcFoVmJh1mIBg13tD+7EWDzfyRwYAYJixFWzXFwxaXi8WkQsOJqV
+	 QYL3uIankUhhW0hBCmd7UXJMzyGbxwQm0TfXfjAIqt7XvdJTc1a0ewqe8h3EsPNwUf
+	 9gIK/oCCtic+dl95Zex4ZEPRXxXFZdfa6G6S/rEEtqtHaLuMg96mEaA9KpfYUI2lLV
+	 W4GlYQ/wnuTPlsMWNYZrSAzYsRQZ8IcfDxYpyhC2hD0LcCEbP/vVuxckp3+vpi6GpL
+	 IImCcNlPkyfZ4GDs0YjT9TBLFbbTqylnEVfBhOtas2fOlmxgq+NLy06ORzPy/CfTj1
+	 KYADsBfx5SyCQ==
+Message-ID: <sashiko-outbox-258797@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 4/5] media: platform: mediatek: Add MT8188 AIE facial
+ landmark support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Justin Yeh" <justin.yeh@mediatek.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261209130227.1089985-5-justin.yeh@mediatek.com>
+References: <20261209130227.1089985-1-justin.yeh@mediatek.com>
+ <20261209130227.1089985-5-justin.yeh@mediatek.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -117,449 +61,436 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 13:20:11 +0000
 
-Define a new platform driver that manages clocks implemented by the
-Toshiba TC9564 SoC.  There are 21 gate clocks that can be enabled
-and disabled, but currently only the clocks that are (or will soon be)
-used are defined to be controllable.  The I2C and PCIE clocks marked
-as CRITICAL to prevent their state from ever changing.
+Thank you for your contribution! Sashiko AI review found 11 potential
+issues to consider:
+- [High] media: mtk-aie: missing validation of FLD dimensions, crops,
+  and angles
+- [High] media: mtk-aie: double-free and UAF of fd->fld_para in
+  aie_init()/aie_uninit()
+- [High] media: mtk-aie: 4.73 MiB contiguous FLD DMA alloc exceeds
+  MAX_PAGE_ORDER
+- [High] media: mtk-aie: leaked fd_stream_count and broken STATE_INIT
+  check
+- [High] media: mtk-aie: race between frame_done_worker, timeout, and
+  stop_streaming
+- [High] media: mtk-aie: hardcoded 0x2 DMA MSB registers in
+  aie_execute() FLD mode
+- [Medium] media: mtk-aie: oversized unaligned stack buffer in
+  aie_get_fld_result()
+- [Medium] media: mtk-aie: FLD early return in aie_prepare() skips reset
+  and mode update
+- [Medium] media: mtk-aie: unconditional FLD firmware load breaks
+  FD/ATTR and slows start
+- [Medium] media: mtk-aie: unlocked read of ctrl->p_cur in
+  mtk_aie_fill_user_param()
+- [Low] media: mtk-aie: duplicated FLD loops/writes, unused macros,
+  misplaced comment
+--
 
-Two registers in an MMIO region manage the state of the clocks.  The
-region is provided via a BAR on one of the PCI functions embedded in
-the TC9564 SoC.
+commit d8e4ce9244d9045498d2ab1b47346417a7a2f501
+Author: Justin Yeh <justin.yeh@mediatek.com>
 
-This driver creates an auxiliary device responsible for managing the
-reset controller implemented within the SoC.  Definitions found in
-<linux/soc/qcom/tc9563.h> specify the interface between this driver
-and the reset auxiliary driver.
+media: platform: mediatek: Add MT8188 AIE facial landmark support
 
-Co-developed-by: Daniel Thompson <daniel@riscstar.com>
-Signed-off-by: Daniel Thompson <daniel@riscstar.com>
-Signed-off-by: Alex Elder <elder@riscstar.com>
----
-v6: - Added more comments explaining things.
-    - Now call clk_get() on the oscillator to ensure it's registered
-      by the time we need to use it.
-    - Now verify the oscillator rate is 25 MHz.
-    - Use standard of_clk_hw_onecell_get() when registering the clock
-      hardware provider, which only publishes gate clocks.
-    - Reordered a few things when creating the reset device to avoid
-      use-after-free.
-    - Made a few other minor code changes.
+This commit adds facial landmark detection (FLD) mode to the MT8188 AIE
+driver, including FLD firmware loading, DMA buffer allocation, register
+programming, and result parsing for up to V4L2_MTK_AIE_FLD_MAX_FACES
+faces per frame.
 
- MAINTAINERS              |   1 +
- drivers/clk/Kconfig      |  10 ++
- drivers/clk/Makefile     |   1 +
- drivers/clk/clk-tc9564.c | 341 +++++++++++++++++++++++++++++++++++++++
- drivers/misc/Kconfig     |   1 +
- 5 files changed, 354 insertions(+)
- create mode 100644 drivers/clk/clk-tc9564.c
+> diff --git a/drivers/media/platform/mediatek/aie/mtk_aie_drv.c b/drivers/=
+media/platform/mediatek/aie/mtk_aie_drv.c
+> index b3520056e8a95..ab6796a791f22 100644
+> --- a/drivers/media/platform/mediatek/aie/mtk_aie_drv.c
+> +++ b/drivers/media/platform/mediatek/aie/mtk_aie_drv.c
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 23f9afcb5fe7c..f6574caff6e43 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -28883,6 +28883,7 @@ M:	Alex Elder <elder@kernel.org>
- M:	Daniel Thompson <danielt@kernel.org>
- S:	Maintained
- F:	Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
-+F:	drivers/clk/clk-tc9564.c
- F:	include/dt-bindings/clock/toshiba,tc9564.h
- 
- TOSHIBA TC9564 PCI DRIVER
-diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
-index 97db129f184ec..da547851c7c2b 100644
---- a/drivers/clk/Kconfig
-+++ b/drivers/clk/Kconfig
-@@ -186,6 +186,16 @@ config COMMON_CLK_CDCE706
- 	help
- 	  This driver supports TI CDCE706 programmable 3-PLL clock synthesizer.
- 
-+config COMMON_CLK_TC9564
-+	tristate "Toshiba TC9564 clock support"
-+	select AUXILIARY_BUS
-+	imply RESET_TC9564
-+	help
-+	  This enables support for the clock controller embedded in the
-+	  Toshiba TC9564 SoC.  It is also required to support the embedded
-+	  reset device, which is represented as an auxiliary device created
-+	  by the clock controller driver.
-+
- config COMMON_CLK_TPS68470
- 	tristate "Clock Driver for TI TPS68470 PMIC"
- 	depends on I2C
-diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
-index 99377a13ebc57..d67cfb6d623d3 100644
---- a/drivers/clk/Makefile
-+++ b/drivers/clk/Makefile
-@@ -111,6 +111,7 @@ obj-$(CONFIG_COMMON_CLK_SI570)		+= clk-si570.o
- obj-$(CONFIG_COMMON_CLK_SP7021)		+= clk-sp7021.o
- obj-$(CONFIG_COMMON_CLK_STM32F)		+= clk-stm32f4.o
- obj-$(CONFIG_COMMON_CLK_STM32H7)	+= clk-stm32h7.o
-+obj-$(CONFIG_COMMON_CLK_TC9564)		+= clk-tc9564.o
- obj-$(CONFIG_COMMON_CLK_TPS68470)      += clk-tps68470.o
- obj-$(CONFIG_CLK_TWL6040)		+= clk-twl6040.o
- obj-$(CONFIG_CLK_TWL)			+= clk-twl.o
-diff --git a/drivers/clk/clk-tc9564.c b/drivers/clk/clk-tc9564.c
-new file mode 100644
-index 0000000000000..b9c0bcb0d92ef
---- /dev/null
-+++ b/drivers/clk/clk-tc9564.c
-@@ -0,0 +1,341 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+/*
-+ * Copyright (C) 2026 by RISCstar Solutions Corporation.  All rights reserved.
-+ */
-+
-+#include <linux/auxiliary_bus.h>
-+#include <linux/bits.h>
-+#include <linux/clk.h>
-+#include <linux/clk-provider.h>
-+#include <linux/io.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/slab.h>
-+#include <linux/soc/qcom/tc9563.h>
-+
-+#include <dt-bindings/clock/toshiba,tc9564.h>
-+
-+/*
-+ * The Toshiba TC9564 is an SoC accessed by a host system through the
-+ * upstream PCIe port on the PCIe switch it implements.  The chip includes
-+ * an embedded PCIe endpoint that provides access to various peripherals
-+ * within the SoC via its BARs, including a simple controller to gate
-+ * internal clocks, and a reset controller.
-+ *
-+ * A 25 MHz input oscillator drives an internal PLL.  A set of fixed rate
-+ * clocks is derived from the PLL, and a set of gate clocks are children
-+ * of the fixed rate clocks.  An auxiliary device is created by this driver
-+ * to represent the reset controller.
-+ */
-+
-+/*
-+ * Two registers implement the bits that control whether our clocks are
-+ * enabled.  These offsets are relative to the address space defined in
-+ * devicetree.
-+ */
-+#define CLOCK0_OFFSET	0x0
-+#define CLOCK1_OFFSET	0x8
-+
-+struct fixed_init {
-+	const char *name;
-+	unsigned int div;	/* Rate is PLL rate divided by this */
-+};
-+
-+struct gate_init {
-+	const char *name;
-+	unsigned long parent_rate;
-+	u8 offset;		/* Control register offset (0x0 or 0x8) */
-+	u8 bit;			/* Bit in the control register (0-31) */
-+	bool critical;
-+};
-+
-+/* Device IDs used for auxiliary bus reset devices */
-+static DEFINE_IDA(reset_ids);
-+
-+/*
-+ * Fixed clocks are derived directly from the PLL, which runs at 1250 MHz.
-+ * Each fixed clock divides the PLL rate by an integral amount.  No two
-+ * fixed clocks have the same rate.
-+ */
-+static const struct fixed_init fixed_init[] = {
-+	{ .name = "312.5MHz", .div = 4, },
-+	{ .name = "250MHz", .div = 5, },
-+	{ .name = "125MHz", .div = 10, },
-+	{ .name = "62.5MHz", .div = 20, },
-+};
-+#define FIXED_COUNT	ARRAY_SIZE(fixed_init)
-+
-+/*
-+ * Each gate clock runs at a fixed rate, determined by the rate of a fixed
-+ * rate parent clock.  Bits in two registers are used to enable/disable
-+ * these clocks.  Gate clocks determine their parent by finding the fixed
-+ * rate clock that has the desired clock rate.
-+ */
-+static const struct gate_init gate_init[] = {
-+	[TC9564_CLK_MAC0_TX] = {
-+		.name = "MAC0-TX",
-+		.parent_rate = 312500000,
-+		.offset = CLOCK0_OFFSET,
-+		.bit = 7,
-+	},
-+	[TC9564_CLK_PCIE] = {
-+		.name = "PCIe",
-+		.parent_rate = 250000000,
-+		.offset = CLOCK0_OFFSET,
-+		.bit = 9,
-+		.critical = true,
-+	},
-+	[TC9564_CLK_I2C] = {
-+		.name = "i2c",
-+		.parent_rate = 62500000,
-+		.offset = CLOCK0_OFFSET,
-+		.bit = 12,
-+		.critical = true,
-+	},
-+	[TC9564_CLK_MAC0_RX] = {
-+		.name = "MAC0-RX",
-+		.parent_rate = 312500000,
-+		.offset = CLOCK0_OFFSET,
-+		.bit = 14,
-+	},
-+	[TC9564_CLK_MSIGEN] = {
-+		.name = "msigen",
-+		.parent_rate = 125000000,
-+		.offset = CLOCK0_OFFSET,
-+		.bit = 18,
-+	},
-+	[TC9564_CLK_MAC0_125M] = {
-+		.name = "MAC0-125MHz",
-+		.parent_rate = 125000000,
-+		.offset = CLOCK0_OFFSET,
-+		.bit = 29,
-+	},
-+	[TC9564_CLK_MAC0_ALL] = {
-+		.name = "MAC0-ALL",
-+		.parent_rate = 250000000,
-+		.offset = CLOCK0_OFFSET,
-+		.bit = 31,
-+	},
-+	[TC9564_CLK_MAC1_TX] = {
-+		.name = "MAC1-TX",
-+		.parent_rate = 312500000,
-+		.offset = CLOCK1_OFFSET,
-+		.bit = 7,
-+	},
-+	[TC9564_CLK_MAC1_RX] = {
-+		.name = "MAC1-RX",
-+		.parent_rate = 312500000,
-+		.offset = CLOCK1_OFFSET,
-+		.bit = 14,
-+	},
-+	[TC9564_CLK_MAC1_125M] = {
-+		.name = "MAC1-125MHz",
-+		.parent_rate = 125000000,
-+		.offset = CLOCK1_OFFSET,
-+		.bit = 29,
-+	},
-+	[TC9564_CLK_MAC1_ALL] = {
-+		.name = "MAC1-ALL",
-+		.parent_rate = 250000000,
-+		.offset = CLOCK1_OFFSET,
-+		.bit = 31,
-+	},
-+};
-+#define GATE_COUNT	ARRAY_SIZE(gate_init)
-+
-+/* Caller must free the returned pointer */
-+static const char *clock_name_alloc(struct device *dev, const char *name)
-+{
-+	return kasprintf(GFP_KERNEL, "%s-%s", dev_name(dev), name);
-+}
-+
-+/* Initialize the PLL (parent is the input oscillator) */
-+static struct clk_hw *pll_register(struct device *dev)
-+{
-+	const char *name __free(kfree) = clock_name_alloc(dev, "pll");
-+	struct clk *parent;
-+
-+	if (!name)
-+		return ERR_PTR(-ENOMEM);
-+
-+	/*
-+	 * Since we're looking up by devicetree index, we can't be sure the
-+	 * parent clock is registered yet (it might be an orphan).  If we
-+	 * look up the parent clock first we can proceed safely (we'll get
-+	 * -EPROBE_DEFER if it's not ready).
-+	 */
-+	parent = of_clk_get(dev_of_node(dev), 0);
-+	if (IS_ERR(parent))
-+		return ERR_CAST(parent);
-+
-+	/* We assume the oscillator runs at 25 MHz, so make sure that's true */
-+	if (clk_get_rate(parent) != 25000000)
-+		return ERR_PTR(-EINVAL);
-+	clk_put(parent);
-+
-+	return devm_clk_hw_register_fixed_factor_index(dev, name, 0, 0, 50, 1);
-+}
-+
-+static struct clk_hw *fixed_clock_register(struct device *dev,
-+					   struct clk_hw *pll_hw,
-+					   const struct fixed_init *finit)
-+{
-+	const char *name __free(kfree) = clock_name_alloc(dev, finit->name);
-+
-+	if (!name)
-+		return ERR_PTR(-ENOMEM);
-+
-+	return devm_clk_hw_register_fixed_factor_parent_hw(dev, name, pll_hw,
-+							   0, 1, finit->div);
-+}
-+
-+/* Return the clk_hw pointer for a fixed clock having the given rate */
-+static struct clk_hw *fixed_hw_find_by_rate(struct clk_hw **fixed_hws,
-+					    unsigned long rate)
-+{
-+	for (u32 i = 0; i < FIXED_COUNT; i++)
-+		if (clk_hw_get_rate(fixed_hws[i]) == rate)
-+			return fixed_hws[i];
-+
-+	return NULL;
-+}
-+
-+static struct clk_hw *gate_clock_register(struct device *dev,
-+					  struct clk_hw **fixed_hws,
-+					  const struct gate_init *ginit,
-+					  void __iomem *regs)
-+{
-+	const char *name __free(kfree) = clock_name_alloc(dev, ginit->name);
-+	unsigned long flags = ginit->critical ? CLK_IS_CRITICAL : 0;
-+	void __iomem *reg = regs + ginit->offset;
-+	struct clk_hw *parent_hw;
-+
-+	if (!name)
-+		return ERR_PTR(-ENOMEM);
-+
-+	/* Each gate clock's parent is one of the fixed rate clocks */
-+	parent_hw = fixed_hw_find_by_rate(fixed_hws, ginit->parent_rate);
-+	if (!parent_hw) {
-+		dev_err(dev, "failed to find %lu parent\n", ginit->parent_rate);
-+
-+		return ERR_PTR(-EINVAL);
-+	}
-+
-+	return devm_clk_hw_register_gate_parent_hw(dev, name, parent_hw, flags,
-+						   reg, ginit->bit, 0, NULL);
-+}
-+
-+static void reset_adev_id_free(void *data)
-+{
-+	struct auxiliary_device *adev = data;
-+
-+	ida_free(&reset_ids, adev->id);
-+}
-+
-+/* Create the TC9564 reset auxiliary device; called by probe */
-+static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *regs)
-+{
-+	struct tc9564_aux_data *aux_data;
-+	struct auxiliary_device *adev;
-+	int ret;
-+	int id;
-+
-+	aux_data = devm_kzalloc_obj(dev, *aux_data);
-+	if (!aux_data)
-+		return -ENOMEM;
-+	aux_data->regs = regs;
-+
-+	id = ida_alloc(&reset_ids, GFP_KERNEL);
-+	if (id < 0)
-+		return dev_err_probe(dev, id, "failed to get reset id\n");
-+
-+	ret = devm_add_action_or_reset(dev, reset_adev_id_free, adev);
-+	if (ret)
-+		return ret;
-+
-+	adev = __devm_auxiliary_device_create(dev, TC9564_CLK_MODNAME,
-+					      TC9564_RESET_DEV_NAME,
-+					      aux_data, id);
-+
-+	return adev ? 0 : -ENOMEM;
-+}
-+
-+static int tc9564_clk_probe(struct platform_device *pdev)
-+{
-+	struct clk_hw_onecell_data *clock_data;
-+	struct clk_hw *fixed_hws[FIXED_COUNT];
-+	struct device *dev = &pdev->dev;
-+	struct clk_hw *pll_hw;
-+	void __iomem *regs;
-+	struct clk_hw *hw;
-+	int ret;
-+	u32 i;
-+
-+	if (!dev_of_node(dev))
-+		return dev_err_probe(dev, -EINVAL, "no devicetree node\n");
-+
-+	regs = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(regs))
-+		return dev_err_probe(dev, PTR_ERR(regs),
-+				     "failed to map registers\n");
-+
-+	/* Only the gate clocks are available to the "get" interface */
-+	clock_data = devm_kzalloc_flex(dev, *clock_data, hws, GATE_COUNT);
-+	if (!clock_data)
-+		return -ENOMEM;
-+	clock_data->num = GATE_COUNT;
-+
-+	pll_hw = pll_register(dev);
-+	if (IS_ERR(pll_hw))
-+		return dev_err_probe(dev, PTR_ERR(pll_hw),
-+				     "failed to register PLL\n");
-+
-+	for (i = 0; i < FIXED_COUNT; i++) {
-+		const struct fixed_init *finit = &fixed_init[i];
-+
-+		hw = fixed_clock_register(dev, pll_hw, finit);
-+		if (IS_ERR(hw))
-+			return dev_err_probe(dev, PTR_ERR(hw),
-+					     "failed to register fixed %s\n",
-+					     finit->name);
-+		fixed_hws[i] = hw;
-+	}
-+
-+	for (i = 0; i < GATE_COUNT; i++) {
-+		const struct gate_init *ginit = &gate_init[i];
-+
-+		hw = gate_clock_register(dev, fixed_hws, ginit, regs);
-+		if (IS_ERR(hw))
-+			return dev_err_probe(dev, PTR_ERR(hw),
-+					     "failed to register gate %s\n",
-+					     ginit->name);
-+		clock_data->hws[i] = hw;
-+	}
-+
-+	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
-+					  clock_data);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "failed to add clock provider\n");
-+
-+	return tc9564_reset_auxdev_create(dev, regs);
-+}
-+
-+static const struct of_device_id tc9564_clock_match[] = {
-+	{ .compatible = "toshiba,tc9564-clock", },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, tc9564_clock_match);
-+
-+static struct platform_driver tc9564_clk_driver = {
-+	.probe = tc9564_clk_probe,
-+	.driver = {
-+		.name = KBUILD_MODNAME,
-+		.of_match_table = tc9564_clock_match,
-+	},
-+};
-+module_platform_driver(tc9564_clk_driver);
-+
-+MODULE_DESCRIPTION("Toshiba TC9564 Clock Driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
-index c40e89cc57243..391d0ba79c96f 100644
---- a/drivers/misc/Kconfig
-+++ b/drivers/misc/Kconfig
-@@ -574,6 +574,7 @@ config TC9564_PCI
- 	tristate "Toshiba TC9564 PCI function support"
- 	depends on PCI_DYNAMIC_OF_NODES
- 	depends on PCI_QUIRKS
-+	imply COMMON_CLK_TC9564
- 	default m
- 	help
- 	  This enables support for two PCI functions implemented by the
--- 
-2.53.0
+[ ... ]
 
+> @@ -900,6 +948,30 @@ static int aie_alloc_fddma_buf(struct mtk_aie_dev *f=
+d)
+>  	return ret;
+>  }
+> =20
+> +static int aie_alloc_fld_buf(struct mtk_aie_dev *fd)
+> +{
+> +	int ret =3D -EINVAL;
+> +	u32 alloc_size =3D 0;
+> +
+> +	alloc_size =3D fd->fld_step_size;
+> +	dev_dbg(fd->dev, "FLD STEP:");
+> +	ret =3D aie_imem_alloc(fd, alloc_size, &fd->fd_fld_step_data);
+> +	if (ret)
+> +		return ret;
+
+[Severity: High]
+Does this single dma_alloc_coherent() call exceed MAX_PAGE_ORDER?
+
+aie_update_buf_params() sums all 76 entries of fld_step_align_size into
+fd->fld_step_size, totaling 4,956,544 bytes (order 11 on 4 KiB pages,
+above MAX_PAGE_ORDER of 10).  The MT8188 aie@15310000 DT node has no
+iommus property, so without sufficient CMA, dma_direct_alloc() falls back
+to alloc_pages_exact_nid() and fails VIDIOC_STREAMON with -ENOMEM for all
+AIE modes.
+
+Because aie_execute() programs a separate base-address register for each
+step and forest buffer (the largest being 300 KiB), allocating per-step or
+per-forest buffers would avoid exceeding MAX_PAGE_ORDER.
+
+[ ... ]
+
+> @@ -1753,6 +1850,108 @@ static int aie_load_fw(struct mtk_aie_dev *fd)
+>  		}
+>  	}
+> =20
+> +	if (fd->variant->fld_enable) {
+> +		ret =3D sprintf(name, "%s/config/aie_fld_blink_weight_forest14.bin", s=
+el_folder);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		ret =3D aie_copy_fw(fd,
+> +				  name,
+> +				  fd->fld_para->fld_step_va[FLD_STEP_BLINK][14],
+> +				  fld_step_align_size[FLD_STEP_BLINK][14]
+> +			);
+> +		if (ret)
+> +			return ret;
+
+[Severity: Medium]
+Should missing FLD firmware or unused FLD mode break FD and attribute
+streams on MT8188?
+
+aie_31_drvdata sets fld_enable =3D 1 unconditionally, so every
+VIDIOC_STREAMON synchronously runs 76 request_firmware() calls (~4.73 MiB)
+under vfd_lock and discards the buffers on VIDIOC_STREAMOFF.  If any FLD
+blob is absent, aie_init() fails and prevents FDMODE and ATTRIBUTEMODE
+from starting, while normal FD/ATTR stream starts pay the latency of
+reloading all 76 files every time.
+
+Loading the FLD firmware lazily on first FLDMODE use (or disabling only
+FLDMODE when the blobs are missing) would avoid both issues.
+
+[ ... ]
+
+> @@ -2571,6 +2774,12 @@ int aie_init(struct mtk_aie_dev *fd, struct v4l2_m=
+tk_aie_init *user_init)
+>  	if (!fd->dma_para)
+>  		goto kmalloc_fail;
+> =20
+> +	if (fd->variant->fld_enable) {
+> +		fd->fld_para =3D kmalloc_obj(*fd->fld_para);
+> +		if (!fd->fld_para)
+> +			goto kmalloc_fail;
+> +	}
+
+[ ... ]
+
+> @@ -2628,11 +2846,14 @@ int aie_init(struct mtk_aie_dev *fd, struct v4l2_=
+mtk_aie_init *user_init)
+>  	aie_free_dram_buf(fd);
+>  	aie_free_output_buf(fd);
+>  	aie_free_fddma_buf(fd);
+> +	if (fd->variant->fld_enable)
+> +		aie_free_fld_buf(fd);
+> =20
+>  kmalloc_fail:
+>  	kfree(fd->base_para);
+>  	kfree(fd->attr_para);
+>  	kfree(fd->dma_para);
+> +	kfree(fd->fld_para);
+> =20
+>  	dev_err(fd->dev, "Failed to init aie\n");
+> =20
+> @@ -2647,9 +2868,13 @@ void aie_uninit(struct mtk_aie_dev *fd)
+>  	aie_free_output_buf(fd);
+>  	aie_free_fddma_buf(fd);
+> =20
+> +	if (fd->variant->fld_enable)
+> +		aie_free_fld_buf(fd);
+> +
+>  	kfree(fd->base_para);
+>  	kfree(fd->attr_para);
+>  	kfree(fd->dma_para);
+> +	kfree(fd->fld_para);
+>  }
+
+[Severity: High]
+Can kfree(fd->fld_para) double free a stale pointer across STREAMOFF and
+a later failed aie_init()?
+
+Neither kmalloc_fail nor aie_uninit() resets fd->fld_para (or base_para,
+attr_para, dma_para) to NULL after kfree().  After a normal STREAMOFF or
+failed aie_init(), if a subsequent aie_init() fails an earlier
+kmalloc_obj() call, it jumps to kmalloc_fail and frees fd->fld_para a
+second time.
+
+Clearing all four pointers to NULL after kfree() in both aie_init() and
+aie_uninit() prevents the double free and dangling pointer.
+
+>  /* Validate everything user space controls before it is used as an index=
+. */
+> @@ -2658,9 +2883,19 @@ static int aie_check_cfg(struct mtk_aie_dev *fd, c=
+onst struct aie_enq_info *cfg)
+>  	const struct v4l2_mtk_aie_roi *roi =3D &cfg->src_roi;
+>  	u32 crop_w, crop_h, pym_w, pym_h;
+> =20
+> -	if (cfg->sel_mode !=3D FDMODE && cfg->sel_mode !=3D ATTRIBUTEMODE)
+> +	if (cfg->sel_mode !=3D FDMODE && cfg->sel_mode !=3D ATTRIBUTEMODE &&
+> +	    cfg->sel_mode !=3D FLDMODE)
+>  		return -EINVAL;
+> =20
+> +	if (cfg->sel_mode =3D=3D FLDMODE) {
+> +		if (!fd->variant->fld_enable)
+> +			return -EINVAL;
+> +		if (cfg->fld_face_num =3D=3D 0 ||
+> +		    cfg->fld_face_num > FLD_MAX_FRAME)
+> +			return -EINVAL;
+> +		return 0;
+> +	}
+
+[Severity: High]
+Does FLDMODE skip validation of src_img_width, src_img_height,
+fld_input[].crop_*, and fld_input[].rip/rop?
+
+V4L2_CID_MTK_AIE_PARAM is a raw U32 array with no framework clamping, and
+the early return in aie_prepare() also bypasses the max_img_width and
+max_img_height check.  aie_execute() then shifts and ORs these unvalidated
+values directly into FLD_SRC_WD_HT and fld_face_info_{0,1,2}[].
+
+A user with access to the video device can queue a small source buffer
+with oversized dimensions or out-of-bounds crop boxes, causing out-of-bounds
+DMA reads or silently corrupting adjacent packed register fields.
+
+[ ... ]
+
+> @@ -2724,6 +2959,13 @@ int aie_prepare(struct mtk_aie_dev *fd, struct aie=
+_enq_info *aie_cfg)
+>  		return ret;
+>  	}
+> =20
+> +	if (fd->variant->fld_enable) {
+> +		if (aie_cfg->sel_mode =3D=3D FLDMODE) { /* FLD don't need to prepare b=
+uf */
+> +			dev_dbg(fd->dev, "FLD, Mode: %d", aie_cfg->sel_mode);
+> +			return 0;
+> +		}
+> +	}
+
+[Severity: Medium]
+Does returning early here skip aie_reset_output_buf() and leave
+fd->reg_cfg.fd_mode stale?
+
+aie_prepare() is the only caller of aie_reset_output_buf(), so the new
+FLDMODE memset in aie_reset_output_buf() is dead code and stale landmark
+output remains in fd->fld_para->fld_output_va across jobs.  In addition,
+fd->reg_cfg.fd_mode stays 0 (FDMODE), causing mtk_aie_frame_done_worker()
+to spuriously read AIE_RESULT_0_REG and AIE_RESULT_1_REG on every FLD
+completion.
+
+[ ... ]
+
+> @@ -2855,10 +3097,285 @@ static void aie_execute_face_attr(struct mtk_aie=
+_dev *fd, u32 nr_pyramid)
+
+[ ... ]
+
+> +			writel(fd->fld_para->fld_step_pa[FLD_STEP_CV][0],
+> +			       fd->fd_base + FLD_PL_IN_BASE_ADDR_2_0);
+> +			writel(fd->fld_para->fld_step_pa[FLD_STEP_CV][1],
+> +			       fd->fd_base + FLD_PL_IN_BASE_ADDR_2_1);
+
+[Severity: Low]
+These 75 unrolled writel() calls across five contiguous 4-byte-strided
+register banks can be collapsed into a single 15-iteration loop.
+
+Similarly, the five identical loops in aie_load_fw() differ only in format
+string and step index, the six FLD_*_SIZE macros in mtk_aie.h are unused,
+and the "AIE 3.X FLD firmware buffer" comment in struct mtk_aie_dev sits
+above struct media_device mdev instead of fd_fld_step_data.
+
+[ ... ]
+
+> +			/* */
+> +			writel(0x22222222,
+> +			       fd->fd_base + FLD_PL_IN_BASE_ADDR_0_0_7_MSB);
+> +			writel(0x02222222,
+> +			       fd->fd_base + FLD_PL_IN_BASE_ADDR_0_8_15_MSB);
+
+[ ... ]
+
+> +			writel(0x22222222,
+> +			       fd->fd_base + FLD_BASE_ADDR_FACE_0_7_MSB);
+> +			writel(0x02222222,
+> +			       fd->fd_base + FLD_BASE_ADDR_FACE_8_14_MSB);
+> +			writel(0x00000002,
+> +			       fd->fd_base + FLD_TR_OUT_BASE_ADDR_0_MSB);
+> +			writel(0x00000002,
+> +			       fd->fd_base + FLD_PP_OUT_BASE_ADDR_0_MSB);
+
+[Severity: High]
+Can hardcoding 0x2 in all FLD MSB address registers direct hardware DMA to
+the wrong 34-bit addresses?
+
+mtk_aie_probe() sets a 34-bit DMA mask, and the in-tree MT8188
+aie@15310000 node has no iommus property, so DMA allocations use physical
+DRAM addresses (starting at 0x40000000, upper bits 0 or 1 rather than 2).
+In addition, aie_enq_info.src_img_addr is a u32 and truncates
+vb2_dma_contig_plane_dma_addr().
+
+When upper_32_bits() is not 2, FLD DMA reads and output writes target
+bogus addresses (0x2_0000_0000 | lower_32_bits(addr)), causing DMA faults
+or corrupting unrelated memory on boards with RAM mapped above 8 GiB.
+Deriving the MSB registers from upper_32_bits() of each dma_addr_t and
+storing src_img_addr as dma_addr_t would fix this.
+
+[ ... ]
+
+> @@ -3028,3 +3545,37 @@ void aie_get_attr_result(struct mtk_aie_dev *fd,
+>  	out->race[2] =3D aie_get_lo16(*(attr_race_result + 1));
+>  }
+> =20
+> +void aie_get_fld_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie=
+_cfg,
+> +			struct v4l2_mtk_aie_result *res)
+> +{
+> +	int i =3D 0, j =3D 0;
+> +	u16 *out_parsing =3D NULL;
+> +	u8 fld_rlt[FLD_MAX_FRAME][FLD_OUTPUT_SIZE];
+> +
+> +	memcpy(fld_rlt, fd->fld_para->fld_output_va, sizeof(fld_rlt));
+> +
+> +	for (j =3D 0; j < aie_cfg->fld_face_num; j++) {
+> +		out_parsing =3D (unsigned short *)&fld_rlt[j][0];
+
+[Severity: Medium]
+Does the 1680-byte local fld_rlt array exceed CONFIG_FRAME_WARN on 32-bit
+builds?
+
+VIDEO_MTK_AIE has no 64BIT dependency, and the default FRAME_WARN on
+32-bit builds is 1280 bytes, so this fails the build with WERROR=3Dy.
+Casting the 1-byte-aligned u8 array to unsigned short * also risks
+unaligned 16-bit accesses, omits le16_to_cpu() conversion, and copies all
+15 frames from coherent DMA memory even when fld_face_num is smaller.
+
+Reading directly from fd->fld_para->fld_output_va (or a single 112-byte
+__le16 buffer per face) avoids the large stack frame and alignment issues.
+
+> diff --git a/drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c b/drivers=
+/media/platform/mediatek/aie/mtk_aie_v4l2.c
+> index ab3a612900f06..99605c2e52950 100644
+> --- a/drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c
+> +++ b/drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c
+> @@ -986,6 +986,8 @@ static int mtk_aie_prepare_job(struct mtk_aie_ctx *ct=
+x,
+>  	cfg->en_padding =3D param.en_padding;
+>  	cfg->src_padding =3D param.src_padding;
+>  	cfg->freq_level =3D param.freq_level;
+> +	cfg->fld_face_num =3D param.fld_face_num;
+> +	memcpy(cfg->fld_input, param.fld_input, sizeof(cfg->fld_input));
+
+[Severity: Medium]
+Can mtk_aie_fill_user_param() read ctrl->p_cur.p_u32 without holding
+v4l2_ctrl_lock(ctrl)?
+
+mtk_aie_device_run() can run asynchronously from v4l2_m2m_device_run_work()
+holding only fd->fd_lock, and v4l2_ctrl_find() drops hdl->lock before
+returning:
+
+drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c:mtk_aie_fill_user_param(=
+) {
+	...
+	ctrl =3D v4l2_ctrl_find(hdl, V4L2_CID_MTK_AIE_PARAM);
+	if (!ctrl) {
+		dev_err(fd->dev, "NO V4L2_CID_MTK_AIE_PARAM!\n");
+		return -EINVAL;
+	}
+
+	memcpy(user_param, ctrl->p_cur.p_u32, sizeof(*user_param));
+	...
+}
+
+A concurrent VIDIOC_S_EXT_CTRLS ioctl updating V4L2_CID_MTK_AIE_PARAM can
+cause a data race and torn read of mode, fld_face_num, and fld_input[].
+
+[Severity: High]
+Can a failed aie_init() leak fd->fd_stream_count and let a later job
+dereference NULL or freed fd->fld_para?
+
+mtk_aie_vb2_start_streaming() increments fd->fd_stream_count before
+calling mtk_aie_hw_connect() and does not decrement it on failure, while
+mtk_aie_device_run() checks the wrong bitmask condition:
+
+drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c:mtk_aie_vb2_start_stream=
+ing() {
+	...
+	if (vq->type =3D=3D V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+		fd->fd_stream_count++;
+		if (fd->fd_stream_count =3D=3D 1)
+			return mtk_aie_hw_connect(ctx->fd_dev);
+	}
+	...
+}
+
+drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c:mtk_aie_device_run() {
+	...
+	if (!(fd->fd_state & (STATE_INIT | STATE_OPEN))) {
+		dev_err(fd->dev, "%s fd state fail: %d\n", __func__,
+			fd->fd_state);
+		goto err_job_finish;
+	}
+	...
+}
+
+If aie_init() fails (for example due to a missing FLD firmware blob), a
+second VIDIOC_STREAMON increments fd_stream_count to 2 and returns 0
+without initializing hardware.  Because STATE_OPEN is still set, the
+bitwise AND in mtk_aie_device_run() passes even with STATE_INIT clear,
+allowing aie_execute() to dereference NULL or freed fd->fld_para.
+
+[ ... ]
+
+> @@ -1186,6 +1188,10 @@ static void mtk_aie_frame_done_worker(struct work_=
+struct *work)
+>  	case ATTRIBUTEMODE:
+>  		aie_get_attr_result(fd, fd->result);
+>  		break;
+> +	case FLDMODE:
+> +		if (fd->variant->fld_enable)
+> +			aie_get_fld_result(fd, fd->aie_cfg, fd->result);
+> +		break;
+
+[Severity: High]
+Can mtk_aie_frame_done_worker() race with mtk_aie_job_timeout_work() and
+mtk_aie_vb2_stop_streaming() to cause a use-after-free on fd->fld_para?
+
+mtk_aie_frame_done_worker() reads AIE_RESULT_* registers and calls
+aie_get_fld_result() before checking cancel_delayed_work(&fd->job_timeout_w=
+ork),
+while mtk_aie_job_timeout_work() completes the job without cancelling
+fd->req_work.work and mtk_aie_vb2_stop_streaming() runs aie_uninit()
+without flushing fd->frame_done_wq:
+
+CPU0 (mtk_aie_job_timeout_work)   CPU1 (mtk_aie_frame_done_worker)
+mtk_aie_hw_job_finish()
+  pm_runtime_put()
+  v4l2_m2m_job_finish()
+  complete_all(&fd_job_finished)
+                                  readl(AIE_RESULT_0_REG)  <-- unclocked MM=
+IO
+mtk_aie_vb2_stop_streaming()
+  mtk_aie_job_wait_finish()
+  aie_uninit()
+    aie_free_fld_buf()
+    kfree(fd->fld_para)
+                                  aie_get_fld_result()
+                                    fd->fld_para->...  <-- use-after-free
+
+If another job starts immediately after the timeout instead of STREAMOFF,
+the late frame_done_worker also overwrites the new job's fd->result and
+cancels the new job's job_timeout_work, finishing it while hardware DMA is
+still running.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209130227.1089=
+985-1-justin.yeh@mediatek.com?part=3D4
