@@ -1,55 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833971;
-	b=qDCA6N3BZu/ftRCh8GBUoowKkLo1AriiEj0KDn3yByH7MEJjuSPqhiutrVUpAGT8wPJA
-	 CBm/gxd0GIV4yYtXMnjKBLOHnNXuJICUWaGMW/X+QDMp8RkE/RV+fwqKi/flNezljAcgu
-	 m7FtS+n4vHySqQ2K8633Lxt5S4aCDIeBSJYyJPACXy+HUiaEkcEXcXfsq9Rl9C/V8emBZ
-	 oPLHlG1Nq43MZibI9Om5SfkWKVBIOZMJB/iTH5ByG4dcS5wQogc65bPvERN6aqIVg+ip0
-	 vG1rmfhZ+nCZnNl3NTxwItfihdbh0RqnsYotq0ehiEhg+wZ8SZkjDB/jkthUo7Oyn3Q==
+	t=1796834245;
+	b=UOcfCJiEakjLoE1QQ1nA8djVdEjBK+ZhTkGAKKbA2cu9bPRek/uRZXDqmIHpe9yZ4IJG
+	 vhNhrrv6PQGuHWKIV1UwUO5BE4XAUupMviuDrtFQWYS9TRA8OgY0VxEANpb0lbBTHzH0N
+	 OONeFAcSgqWYTCUPvPwJiYS2Dp6ZH18FI4zvu2YlM7j9EBkConDQDuNeJDzxzb5Oj37uJ
+	 klewYsl+fRUGA5V3wMxIcV5Jkr00i62Ox9pwPUWThs7mxwVnu8WN4wk7pUu4cp4x1SB4/
+	 8aAKNfbE2qBRNBhkI2e939zFJjZYQTvqy9KZDt7HY0bRC8kSbNisGrS6tzZFa1wU+Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833971;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CqgUnrmC90GNqOsKF/jjcWxdBdPQofUX69LchMAMGI0=;
-	b=RE105a3rM9nBEYl1ukDJzPHYGyJ7r5vGmJUC5m11lEDyX3HPQJIH6W0Bb7dyXZuX2z/a
-	 fJMkIpI7NmRwiQpjHO/XuaUNCQd1jaZMR0yn6X0RguVOFS96rT4Um44/kFCPxvpQgwz0j
-	 7oaY/NCUaIq2aM3/hIIkAfKloDGu3aDqKgmfCPFuGD9RWzMGLxlwV9ApkB7NgdnE8NRLw
-	 gQ/HhMsrqD0nEvMfY14VrScOnhG3uNidSV8ABzX4w7Yzxu0jD2uFL7r/ni5LE6+RAZVXT
-	 hxtz+TS54HRRLh9rKrTpcWnEaR2sW1Gl5K1CerTCDeJ7warcd2nClyjcHNAaaqHWXWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834245;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=15FisAdfOte+U0W4smfN8hXCuktI5bnLGHLlg9KbEaQ=;
+	b=OWIG1hCNA/yOvCXuajMDvYMH1pPRCREqteGjwRckonKrFbITdwiYFE0/VjaV15Ywurrs
+	 DdGEJALb7Zp+tvFiGnwUDzqw1aIkcpjIGJaCHqQ/4fN+lcR3w3dvxBtuyq9umUEcQiLOW
+	 0Bl6RzgFDYaoOUqgbPgNvXTFIV5LchbRDVBRbIQyye4fo7T3P3GOMP+W389mQAh1aDsMq
+	 2A9iyU9QDbflpfNvZrUCZyscg1BxAfVJZ1H83mYgo1ETQIv65TbgeICGz9USVbj1nvSzo
+	 IiMS2cxpnYYPKW7i1ZYdA26R/uPkxB+55v1NDZ9ITjypQ/CWBMbx+huPdmR2IwP/Q5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbH7S80R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uBwZG21j;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02391606A32D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 16:32:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F180606A31D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 16:37:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F180606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbH7S80R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D486F1F00A06
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 16:32:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796833970;
-	bh=CqgUnrmC90GNqOsKF/jjcWxdBdPQofUX69LchMAMGI0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=gbH7S80ReecozCsYswyQo1njAxvSKTlPIGVnQia7F//dwZ0zBDTa2AQ+bg4DkhmCl
-	 SB6t8DKZOstCl93fA9SNmo9W59a9MOTMMX2Xsi1ghfjG/x1F+uSgRd4kIG886Rg69f
-	 DOY0//tCU3uK8yBG5OtzbNnWZuK0M1RxHfXy/Tl/kDpbnAQlIrIYX8GklIuRnXv1aH
-	 U9Zr4hXt15N5FS84GGfrVA6v2YHyL6G4e9+nZFSFwspm43Q2ZfFTNYzx5m7/jVzdg0
-	 8MHPDQ9whETdUPkLqTcZcSrxViUhE3eybSyKty4QEoyjwsv1YhUwpDJp/W1d6LYGIc
-	 rJPHUKWy0HfAA==
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5272b99fabso148475466b.2
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 08:32:50 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEzBUiGIrXAUWiv050X44ePutcZr+Yci/xVconVAqQTcR9dxCeL1ExkcqOJ4sZsPTIVo9xurKlOi0ws@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4D9cY2kR7FV6Z7I3iNpVZP86JAaoJeXPw/h8rIqt9a4d7zvAO
-	ywIOceGFEMyW7wgcUW/pqlVdlHhUge2ZC0of7k+HlW/MvKReaOY8sl+69DadVPAZtU4m/2EMjyg
-	K6jBzRhtD8hgGlHd/gqu4BPSGycdx9Q==
-X-Received: by 2002:a17:906:38c7:b0:c4d:906:e979 with SMTP id
- a640c23a62f3a-c5595994c4emr191904266b.3.1796833969391; Wed, 09 Dec 2026
- 08:32:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uBwZG21j
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso9465025e9.1
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 08:37:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796834243; x=1797439043; darn=vger.kernel.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=15FisAdfOte+U0W4smfN8hXCuktI5bnLGHLlg9KbEaQ=;
+        b=uBwZG21jiFaGsT6F9Wz3wTSzYp/Mn2g6s9aSOxwihhylRxK93MxOti0VUlqtWwsiIt
+         CwQhKAxmIVqVdXENp+0sbmlFQeppMLAtLav4rQ/payJRkSDCJ6Lsux1ERO0i7apsYHLV
+         sUCJK4iT8yi8BHeub6uIMhviGrM8u5t6LwtE7qL32ghpcc3M/r42h5+B56VFdwo9F+xP
+         xpSfVwq5Azs+78zoPrOlvq/a7lA6SCKMz5N7xVF+QRbK1iHRcKOpsa5rK2iy7/on5vLJ
+         h8WGoUZnlBBDilSbqrOv96jOFlx+iAxipj5Fpx0TMGQY0JuM1PJuEUZ13ZHlNByHAPLC
+         JGQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796834243; x=1797439043;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=15FisAdfOte+U0W4smfN8hXCuktI5bnLGHLlg9KbEaQ=;
+        b=elq8xAAcpeuSow90/r1oPaeR7ABNmWwtN02ZGiN98XTrYNMZjf1KNHKgRvU+bfcle/
+         +Jr5nI7f0Nzb0zqwQQOToTlGwZgtnUhg70uMGvB/N2ftcKQk1FoqWBxozUMQrQiHUXoB
+         WsKNGpkN4Mog+5ez2VBS6k1kBAMe+2BqmwqSR0SMAwltsbqdpQ6qfPRklgFVzLn8aCGF
+         L+BZ37uUsHcPvOZMFoKUqrwEhWwrkvURizNo9NFDJRxTvjHz3KFMJoQRL7AxyuI6XLbj
+         inco3R9OTdLeGTrIm6SAu2y8M9axQ8e1+4nInKQEDP4HhHUcuHqQ/+nv490SlCtLYLZv
+         lq9w==
+X-Forwarded-Encrypted: i=1; AL+hErF6WNqtpkjLbf9WB5L5a1EGy4XRDTvXFwATJotQu4EkGtEd+ewKGib9gZA+NooafTbya2Hzq1AOFPdx@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rwWqj5VgNoztSaCW2d9MW5jJubdyvWZAkFkIv2QLZY7V9w6tE
+	Lk/HvHYGJpXooD+7oazwzSHWeLFdyil5n6QeLYBJMxPlQPKcl9JwP62j
+X-Gm-Gg: AZFdTZcm++aHVe8mVzZiXgaOuS0GC/4+3tXk2fZD7jAlw01uJwJqs3iO+ZYHC5VL8lU
+	xChdspYj9Mm6ScFrncRtohNtLw0GepUwwkWFknOcI6MOgMMPqrunrh2qPh0kIpa1QUb0zILcuSy
+	9TknnYHK3YAqjEVX76XnCR88QDT8JYlK6QztIxcV+Ls4erslLbD4tAaBzDMX6Y67K+Tn9EVtSYG
+	/GQJI2iAbhzx5T5urxAKezKJFv4wGge82FVt/539D8dEf2JvVpQMAhpCp1yQiqWIG4d1nCkHmJS
+	zS0wu8FsnvnPcc6Qk1oL8rC8wXFTIpIJ+vT0kGd/WJiIPn2kiHRwodJhaVZfjrjd18A0Ts49Yy8
+	M8bJgSy/O6+1rdWkqemt+zLbM23lrQBXht7fIn/Oy3MnyMU809tjeNM0Xfh2Ygf6xSiDV7ufsqA
+	hVgWITu7IVr/JIb48C/rqYsRpPTKTtAEEBmhH30romPI+NFkgnb1w3HmMGD2E1Xx9oPN48LGCiw
+	KlPxNIxMxIusTTuC0YzkggQkFu+e6CUbpWUAF5XHo+T7lmd2rX6qDDsEx+NAyLdYwp/TF9BBTLG
+	qx4YzVoCh/xPvpze8MW+2F43pybzCr8GZGCobmBnqVtIr6DED49vsERvza7lRUsDitgH0SqH0FM
+	9evTAAtR5giPtXDsWiEWBnndbK+LDh8Fa/gg+yB7cb0AfXliS91E2gdwxKHkCKfo4i+tJ+6n/Fa
+	ZKnh9WiaAnFCF6cFSOEHiAILRXR1bpc9i6MQBFzOULH+yHErkCpHcg1S9fTtapZtArlxGMEgMVF
+	GS6pbEyIGB+Wt03MefqfNdbCcmr5KX//Md9mHv50dZk6mOBmE7/S3x/
+X-Received: by 2002:a05:600c:6296:b0:4a8:cb23:f71b with SMTP id 5b1f17b1804b1-4bc0ed24eeamr56860915e9.18.1796834243428;
+        Wed, 09 Dec 2026 08:37:23 -0800 (PST)
+Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm7477515f8f.17.2026.12.09.08.37.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 08:37:23 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej@kernel.org>,
+ Samuel Holland <samuel@sholland.org>, Chen-Yu Tsai <wens@kernel.org>
+Cc: Andre Przywara <andre.przywara@arm.com>, linux-sunxi@lists.linux.dev,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Cristian Filipescu <filipescu.cristian@gmail.com>,
+ =?UTF-8?B?T25kxZllag==?= Jirman <megi@xff.cz>,
+ =?UTF-8?B?Q2zDqW1lbnQgUMOpcm9u?= <peron.clem@gmail.com>,
+ Jagan Teki <jagan@edgeble.ai>
+Subject:
+ Re: [PATCH 4/9] arm64: dts: allwinner: h6: orangepi: Move HDMI hvcc-supply to
+ common dtsi
+Date: Wed, 09 Dec 2026 17:37:21 +0100
+Message-ID: <Na9TaYv4RByvojmnBrPOZg@gmail.com>
+In-Reply-To: <20261204171319.745792-5-wens@kernel.org>
+References:
+ <20261204171319.745792-1-wens@kernel.org>
+ <20261204171319.745792-5-wens@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,188 +109,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261105212412.591931-1-elder@riscstar.com> <20261105212412.591931-2-elder@riscstar.com>
- <179665171109.82809.12982423677725704055.b4-reply@b4> <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
- <CAL_JsqKXYDCDQpYu-uimOHpXhdprwW80fEQrU4gUjeS+tnMDpA@mail.gmail.com>
- <axeNsj2UpTgSCjji@debian> <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
- <73a5a2e7-d772-4401-a2cf-479d8624c6b8@riscstar.com>
-In-Reply-To: <73a5a2e7-d772-4401-a2cf-479d8624c6b8@riscstar.com>
-From: Rob Herring <robh@kernel.org>
-Date: Wed, 9 Dec 2026 10:32:37 -0600
-X-Gmail-Original-Message-ID: <CAL_Jsq+xz6oywHrGe9evnh66ggCSuoGtRGfUZ7QL=3P2Px3CrA@mail.gmail.com>
-X-Gm-Features: Aa3M54oUGPaMLOIATAgKJnxMJ8jwmJaJlCgtQZWu-ylmm_MNxdDR002EZwJnQGo
-Message-ID: <CAL_Jsq+xz6oywHrGe9evnh66ggCSuoGtRGfUZ7QL=3P2Px3CrA@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
-To: Alex Elder <elder@riscstar.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, bhelgaas@google.com, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, 
-	lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Andrea della Porta <andrea.porta@suse.com>
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On Wed, Dec 9, 2026 at 10:06=E2=80=AFAM Alex Elder <elder@riscstar.com> wro=
-te:
->
-> On 12/8/26 9:40 AM, Rob Herring wrote:
-> > On Mon, Dec 7, 2026 at 11:04=E2=80=AFPM Manivannan Sadhasivam <mani@ker=
-nel.org> wrote:
-> >>
-> >> On Mon, Dec 07, 2026 at 04:19:04PM -0600, Rob Herring wrote:
-> >>> On Mon, Dec 7, 2026 at 2:57=E2=80=AFPM Alex Elder <elder@riscstar.com=
-> wrote:
-> >>>>
-> >>>> On 12/7/26 7:55 AM, Manivannan Sadhasivam wrote:
-> >>>>> On 2026-11-05 15:24 -0600, Alex Elder wrote:
-> >>>>>> Move the bulk of what happens inside of_pci_prop_ranges() into
-> >>>>>> a helper function that builds up the value to be passed to
-> >>>>>> of_changeset_add_prop_u32_array().
-> >>>>>>
->
-> . . .
->
-> >>>>> The encoding of the 'ranges' property for an Endpoint node is not p=
-roperly
-> >>>>> documented anywhere. Even in the pci-ep-bus.yaml binding, only the =
-constraints
-> >>>>> of the property is documented, but not the actual encoding. So the =
-driver is the
-> >>>>> only place where this property gets a proper definition, which is w=
-rong. This is
-> >>>>> present even before this series, but since this series touches the =
-same code and
-> >>>>> tries to extend it, it is the high time the property gets a proper
-> >>>>> documentation.
-> >>>>
-> >>>> I agree with you.  The 3-cell "BAR addresses" are clearly different
-> >>>> from 3-cell PCI addresses, and I think it might have been helpful
-> >>>> to have had that better documented before I began.
-> >>>>
-> >>>> So I will take a shot at documenting this address type (and
-> >>>> the use of a PCI function's BAR number in its first cell) in
-> >>>> "pci-ep-bus.yaml".
-> >>>>
-> >>>> Is there anywhere else you think it should go?  I haven't really
-> >>>> reviewed this code for a month or so, but if it seems like the
-> >>>> code is lacking a good description of the format I'll try to
-> >>>> improve that as well.
-> >>>>
-> >>>>> Please update the 'ranges' property definition in pci-ep-bus.yaml t=
-o properly
-> >>>>> define the encoding. Especially, how cell 0 should be defined and c=
-ells 1/2
-> >>>>> should be zero.
-> >>>>
-> >>>> I'm not sure the last two of three cells is required to be 0x0.
-> >>>> It makes sense to do that, but it seems to me *someone* might
-> >>>> have a reason to use a different BAR-relative offset.
-> >>>>
-> >>>> (Maybe I'm missing something though--please correct me if that's
-> >>>> wrong.)
-> >>>
-> >>> I suppose we could also have more than 1 region defined within 1 BAR.
-> >>> I would tend to define that it is 0s though and we can relax it if
-> >>> someone needs that.
-> >>>
-> >>> But wait! We do document that the cells are 0 already:
-> >>>
-> >>>    ranges:
-> >>>      minItems: 1
-> >>>      maxItems: 6
-> >>>      items:
-> >>>        maxItems: 8
-> >>>        additionalItems: true
-> >>>        items:
-> >>>          - maximum: 5  # The BAR number
-> >>>          - const: 0
-> >>>          - const: 0
-> >>>
-> >>> The schema defines the encoding constraints which is better than any
-> >>> freeform text. So what is the ask here?
->
-> Quick summary:
-> - I think Mani is right, there is room for improvement in how
->    pci-ep-bus and devicetree "BAR addresses" are described
-> - But for now I'd like to deal with that in a future patch
+Dne petek, 4. december 2026 ob 18:12:54 Srednjeevropski standardni =C4=8Das=
+ je Chen-Yu Tsai napisal(a):
+> All four Orange Pi H6 boards (One Plus, Lite 2, 3, and 3 LTS) power
+> VCC18-HDMI from AXP805 BLDO2.
+>=20
+> Move hvcc-supply into sun50i-h6-orangepi.dtsi and drop the now
+> redundant override from sun50i-h6-orangepi-3-lts.dts.
+>=20
+> Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
+> 3 LTS DTB is identical, and One Plus, Lite 2, and Orange Pi 3 only add
+> hvcc-supply referencing bldo2 on the hdmi node.
+>=20
+> This patch and commit message were drafted by Antigravity (AI coding
+> assistant) based on the board schematics and user direction.
+>=20
+> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 
-Agreed.
 
-> What "pci-ep-bus.yaml" documents is properties within
-> a PCI *endpoint* node that are added to support a
-> pci-ep-bus sub-node.  Despite the YAML code describing
-> the constraints (and a comment that says "The BAR number"),
-> a sentence in the description that mentions that the
-> first cell in one of these addresses is a BAR number
-> might help.  Just giving this type of address a proper
-> name would make it easier to talk about them.
->
->
-> There are two ranges properties that matter, and maybe
-> that could be explained better too (somehow--but I'm
-> not sure where).
->
-> The first ranges property is in the PCI function node
-> itself.  That needs to be updated dynamically (which is
-> what this series does).  Once it's dynamically updated,
-> it will contain one ranges value for each of the PCI
-> endpoint's BARs.
->
-> In the TC9564 case:
->
->      #address-cells =3D <3>;
->      #size-cells =3D <2>;
->      ranges =3D <0x0 0x0 0x0  0x83050000 0x0 0x0      0x0 0x4000>,
->               <0x2 0x0 0x0  0x83050000 0x0 0x4000   0x0 0x80000>,
->               <0x4 0x0 0x0  0x83050000 0x0 0x84000  0x0 0x200000>;
->
-> In each ranges value, the first cell of the initial 3-cell
-> group is the BAR number, as defined in "pci-ep-bus.yaml".
-> (I agree the address portion is fine being 0x0.  I see no
-> reason to define multiple ranges for a single BAR.)
->
->
-> The second ranges property is within the pci-ep-bus sub-node.
-> It works together with the PCI function's ranges property to
-> define the pci-ep-bus address space.  It might not be strictly
-> necessary, but an example could demonstrate how the two work
-> together.
->
-> A single pci-ep-bus can represent just one BAR.  But it can
-> also represent more than one, and in that case the BAR spaces
-> should be mapped into distinct local bus ranges.  I *think*
-> the ranges property defined within a pci-ep-bus node that
-> supports all three PCI function BARs on the TC9564 might
-> look something like this:
->
->      #address-cells =3D <1>;
->      #size-cells =3D <1>;
->      ranges =3D <0x0      0x0 0x0 0x0  0x4000>,
->               <0x4000   0x2 0x0 0x0  0x80000>,
->               <0x84000  0x4 0x0 0x0  0x200000>;
->
-> That is, each BAR's space gets mapped to a distinct region
-> within the pci-ep-bus (child) address range.
->
->
-> The easiest thing to do right now is to just ignore Mani's
-> suggestion.  In the interest of getting this series accepted,
-> that's what I'd like to do.
->
-> I can be responsible for updating "pci-ep-bus.yaml", or
-> (possibly better) creating a different document somewhere
-> to help explain how this stuff works.  This would include
-> mentioning the dynamic PCI endpoint ranges property, as
-> well as providing an example of how the pieces fit together.
->
->                                         -Alex
->
-> PS  As an aside, I think the @[0-5] should be dropped
->      in the pci-ep-bus node name for a bus that supports
->      multiple BARs.)
+Confirmed on all four schematics.
 
-You will find that that gives warnings. If you have 'reg' or non-bool
-'ranges', you must have unit-address. When there are multiple entries,
-it should match the 1st one.
+Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
 
-Rob
+Best regards,
+Jernej
+
+> ---
+>  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts | 4 ----
+>  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi      | 1 +
+>  2 files changed, 1 insertion(+), 4 deletions(-)
+>=20
+> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts b=
+/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+> index 4c500ccc34ba..7e3c8e88d5f4 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+> +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+> @@ -82,10 +82,6 @@ &emac {
+>  	status =3D "okay";
+>  };
+> =20
+> -&hdmi {
+> -	hvcc-supply =3D <&reg_bldo2>;
+> -};
+> -
+>  &mdio {
+>  	reset-gpios =3D <&pio 3 14 GPIO_ACTIVE_LOW>; /* PD14 */
+>  	reset-delay-us =3D <15000>;
+> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch=
+/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+> index 0fe3e417f134..f1ce38fb3e04 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+> +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+> @@ -88,6 +88,7 @@ &gpu {
+>  };
+> =20
+>  &hdmi {
+> +	hvcc-supply =3D <&reg_bldo2>;
+>  	status =3D "okay";
+>  };
+> =20
+>=20
+
+
+
+
