@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804755;
-	b=gE7T7dM8BgZqWYLEeTjKdlKEMwO1GYmP3tge62ZjtiuSYo8ME5N4UCqd7ZoWfwQmDISb
-	 sTuenVMz+Im3Pkv7+PluiaTO6n6kze3Eqp8eXXs9L9K8uwbjZiYJUJ43wPlrxxXo/BCX8
-	 wTuxUHROoM8nPb9kDyDxE1mwRlxOrbFh7+LV5ZmuH+/k8Wa8jrbrwZbQr1kwkZE0I7Wq+
-	 vRQRPCtIqjp+NJHT3hP2oIM09YFh3XlPMGCDjvPorh4rv+As6hs6+WiFp8bIAlun47tFD
-	 lqSRO9LGiDqm8R69iPD2QVx354DIU5jBmHAlYVyrEWLkop4UWchqSyRjI1NXRbZSkNA==
+	t=1796804819;
+	b=vSUbyhYQp6VrFdiiOC8aV4LwupJdMRnZ7H6U597XX8TEI/LLbHoCqdo2bCQVoo2FiK+D
+	 C4UmHxbovFTA+LF+L6FHlQSrp2S2AYgX8Qq9mKgfXVRyALldC20K5aRdTpYYwMyA2+AM4
+	 Zu+Gee/RfG7e+2Ek2OXK/Z8B9bb9TS1qCR7iySHSUEKdaFZxmeXMXi6eKINYFQyQJZy06
+	 y6U00J0Dl5z6IAkciyFsisgfh92RGw4T5VEo3jS7+ZvzSq18EMJ+mCL2UTXEqnbYe9zsU
+	 0iaY0lqCv3ysVWUqoTLw6avUnRo+8g0ijXvPCX+5ekA8OFgOwPqBwL8KsRMQ35YZ/UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804819;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lH9HIrf/YNMNJYzejuoPEmfVX8WeYn8/Yid2JODteoc=;
-	b=shSy/GZTsneMuS0LXQp9QcYP2UikPHKNEPi7ixXLsGpkccByGj9jDj7iFDCkhvyx5gHJ
-	 /lW9DKMTlv8nw2qNwI3CQakwIPvC34mTxIFcUzW6lRBCnz13LO5QGyfBZ1FdpoN6SWpP6
-	 c3l5Tgtorm1CAzb/nwI41sQHbGsV5ZUGDHVji03EbVL3G3G7MGkiTo1knEfvyWgIBQccs
-	 7a4J4U1jAjBmOS2r8zvC2dCcgvxAcXNls5y81Bs0tRfNONMb8HRsIW+eYdgIHRL4739iN
-	 qu+0i3t5ts7YT6dU0nZkLRklLACGHNc2Y6cn1bErhtnVf8pbpm+fzNXfV4RYYxbWXqw==
+	bh=HADSWXMbbbKhYxQw1DQadf30MGck8w49lp078AqPRAU=;
+	b=vJncCbPgE9pFMDELaUhTGZmcBfWsT6ENb+Zs3/Ud6yMLs2rMs1n2nuKQdVz97S0hhMTR
+	 6Um26HqsnRfC8MThq7NZr+H0Z6YP2Dhkms0WwyafVGEiWXCUqBszHGDRlBZZyZ/ul5AEh
+	 DxuBEWp32xE0v35Wids2qMJrTqMssR5yWe0/fdIunXMs3mVqSrj1MRRK6mxtCR1fmyMfo
+	 9hJkvaVE5r6j32rvgbJsVIlAJu7AvotRmFSUjmgLYj2zZLdS84LRImyiZZVCME9BMwn7H
+	 SQbuRcEmE8obK7wCO8rmMye990TkRDL8e9CdY5iqOBKdK818iBal38qjJoj94haw8Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOr1MWxe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mkm4Seq8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A741A606A32D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 08:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6A0606A31D;
+	Wed,  9 Dec 2026 08:26:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOr1MWxe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 744A81F0092B;
-	Wed,  9 Dec 2026 08:25:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mkm4Seq8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 652A91F0092B;
+	Wed,  9 Dec 2026 08:26:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796804755;
-	bh=lH9HIrf/YNMNJYzejuoPEmfVX8WeYn8/Yid2JODteoc=;
+	s=k20260515; t=1796804819;
+	bh=HADSWXMbbbKhYxQw1DQadf30MGck8w49lp078AqPRAU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EOr1MWxeikmEkg6OaVOaR9SCF4+SN4dxJ1/gPaUFTx9OiEC0N+qqH+nlGjSQ/QkzL
-	 l4SrBKnfy5Zp5D7DpO4rf2rZWmahiIK/5fJDS/9Z5nl/iCQNBV8AKjqbIAUhUqNc4A
-	 Z3tWPkoJze4INpP8wNTL4KkGqRkgppZh2UogjGRM7o06681mpIL2WVBICIzfebzloO
-	 z+9IuK+MvV31JQEF+pp/SjQ04PFTtO52ZhYEJUdP2QGYrqBSDisb8cT61AP4SrQUTv
-	 dbs15bF8gstqrZ7FD2ZR/feFtURlbgB0X3gLaG9Ma9OCECANSXEmvVT905jZQfmjvE
-	 wjyNXwsbVd/LQ==
-Date: Wed, 9 Dec 2026 09:25:51 +0100
+	b=Mkm4Seq8Cm2mOVO8YGO/TjS8qtZchdjnul1o+R4uPuHK9mNKRxDtSTnc7ozpgZwhY
+	 dQ0sex8q4MXGyuEE1/oHUseb46n9b4W+Ze/EpNYjgdW4sQb1haC8AkwEDc5cD5CocG
+	 PzrKX0axxuIyRRUqQkrLv6PxeE5SqIXGrf8ldT68c0jz0sV6k3BDOJYwDXgadIZ/Kr
+	 sa4P+KTVUyIdqXO6Nemktk0rvZPfMXNQfGEeuJMSvPp/F8zA6FF/PomTUb8ipo9Dt2
+	 e5FDrhyBlLyj2FflB/xmNItpa0MsZ3PS95pI76YrdUBxaZ02Xpr3gCEdRjnLbkWdXh
+	 C7hHllw84ezaQ==
+Date: Wed, 9 Dec 2026 09:26:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Alessandro Zini <alessandro.zini@siemens.com>
-Cc: neil.armstrong@linaro.org, jesszhan0024@gmail.com, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, maarten.lankhorst@linux.intel.com, 
-	mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, 
-	thierry.reding@gmail.com, sam@ravnborg.org, dri-devel@lists.freedesktop.org, 
-	devicetree@vger.kernel.org, Wang Yang <yang.wang-wy@siemens.com>
-Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add Goworld
-Message-ID: <20261209-pastel-lorikeet-of-tenacity-2fc3ce@quoll>
-References: <20261207150206.561354-1-alessandro.zini@siemens.com>
- <20261207150206.561354-2-alessandro.zini@siemens.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: clock: qcom: add SM8650 LPASS core &
+ audio clock controllers
+Message-ID: <20261209-tidy-icy-mustang-89b2b6@quoll>
+References: <20261208-topic-sm8650-el2-clks-v3-0-04b203eaaed8@linaro.org>
+ <20261208-topic-sm8650-el2-clks-v3-1-04b203eaaed8@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,18 +64,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261207150206.561354-2-alessandro.zini@siemens.com>
+In-Reply-To: <20261208-topic-sm8650-el2-clks-v3-1-04b203eaaed8@linaro.org>
 
-On Mon, Dec 07, 2026 at 04:02:04PM +0100, Alessandro Zini wrote:
-> Add the vendor prefix for Shantou Goworld Display Technology Co., Ltd.,
-> the manufacturer of the TFM19048B LVDS panel.
+On Tue, Dec 08, 2026 at 12:25:03PM +0100, Neil Armstrong wrote:
+> The SM8650 LPASS HM, core, audio and AON clock controllers need to be
+> described to drive audio from Linux without the ADSP firmware.
 > 
-> Signed-off-by: Alessandro Zini <alessandro.zini@siemens.com>
+> Document these clock controllers and add their clock & power domain ids.
+> 
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 > ---
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  1 file changed, 2 insertions(+)
+>  .../bindings/clock/qcom,sm8650-lpasscorecc.yaml    | 174 +++++++++++++++++++++
+>  .../dt-bindings/clock/qcom,lpassaudiocc-sm8650.h   |  47 ++++++
+>  .../dt-bindings/clock/qcom,lpasscorecc-sm8650.h    |  30 ++++
+>  3 files changed, 251 insertions(+)
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
