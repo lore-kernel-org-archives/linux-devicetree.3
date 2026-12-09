@@ -1,93 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851686;
-	b=11xMNS1iSUy+u/C5+bK2JSol4fG84qpG/gom519xCXuwc37yuPjYGWeKPhFx6qHpNwWw
-	 zBSDCjcNp5gt1UjFebBCqwaXpcG1ZYarlttfKCFn3TRw+c8XX39CEPtQpCqnk40ZQUlnk
-	 5wUKntr0JcU/eA3erXRcMevBpEEes//wg0+WA5wMHOPpmribUdK87ud87KdKDOpaNaZ6n
-	 bZkMzxGJ3GxmAy1k4w5golayvCVBpPZkZb6xcYJ9SgzhC2aT7Aa4Khtj8wnWa+CgMsVeg
-	 8vhwdQvf8pAnux4lViXPSCdlOHOszSysdZKfWjbJQcEIizKQvouHQEAyE7BqcZEloCg==
+	t=1796852151;
+	b=AqXfoXSs2T4eCNNHZrULF5hGjt/KgL87dMfyEliCjZbVrWyxV8OuOJFd9vijGU2VP07z
+	 WeA5gAO8d32XY5GBvLUjQ1orgVjFYOSGrvjujkF/KyJ3h3f1qfIkaXgHS4kIPu2DrEg89
+	 G5uOSS/3dcJOTOmb6CkROnNjCGDcjcxU0cO9sod/EuWf7PrgPoPiAQtZzMGmilvpupEzv
+	 c0b3bzAyrGexRGU5GI2LxO0E+4126vf7lsvGNHbMU/rtj2Ejk4dUbqL6lCh5YOIGVdGh5
+	 2y+HO5s2w88LIQDEmv+X01eYtrcuWHY3ZTW8/Q2lnjigaZrvhcAC5JRFrHVDzg+UKaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852151;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LXUKEpeDJqnlavHcoQhoTMln4bvt8mS0bLKe5mXX0rI=;
-	b=pn/4C7cKxf7///UnvhSLMlMFOh7HKfEwazmzQhVlbK0XrnBI74iWR967IMxRmdzlywFr
-	 H2SwfdK5QnctEZPB0gDMTuA71i7Y2fwdz1UB/UwJ/zu9vKSs82bQQvLY5QBLrKpH9JTJr
-	 vk30yq31GNTcmfMI92MptysCGe6pSdknEb0Xce7WjYqR1g7JNA//LARk/83btz12qMqOs
-	 O66pvbiiXeeGn/m5ONQcZt53vsW/tc75D8i/jVRHceZ0rcasGgJnzlXUmusTvVFI1nlof
-	 8Jm85gCTNPVTUnXVdKLThF0/qYh+JBOACXRfzTJ7T2FS6/6RtKBff48y/mIguGXLahg==
+	bh=yL252BKvIJGC4QOE9WijMjCHqv7qvVl1MeIS3B3x2q8=;
+	b=qb/be6JKYS/iXCZEg/hn7FzZEC+TW9Fp3VqcQ7woh+TpWnVqcb6ti749OH5HNRWCDT+N
+	 lqicuijmSxQXjqjJwOl9X0CwJHkcygiivltFQDl+haOkh0hXl2dJ+JrXY2IgwxGSBvMSl
+	 iyH2rk44EyhlQVSbFfKpiG/P/8JqhbWqfoYMIL44k9999HqWdLyQPdV1EcXxARN1RSAO6
+	 TTd4PxUBiA13b3KRuscl5jmQm2lt7pbfZJv5f1iMBWkZvuFBR2/QYuuS9YCO9GibjXKem
+	 Er+UpZ9pvdUJ6EgIgv5gp5AWtS1Dljkwl9hX3Dk4URQDeHoAGzipm2+VMvB/LNWmdDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTb7gc5v;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="B0hK1o/y";
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52FDD606A338
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 21:28:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52FDD606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2116D606A31A
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 21:35:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2116D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTb7gc5v
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5552e47aa3so204572666b.3
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 13:28:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B0hK1o/y
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c559cc3d4a9so165378266b.3
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 13:35:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796851685; x=1797456485; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LXUKEpeDJqnlavHcoQhoTMln4bvt8mS0bLKe5mXX0rI=;
-        b=bTb7gc5vdiS70L0cv6PpxZ9bm8qhIE2hQZieWmH8WT93gf/DIG8Ruc5RDKCe8sbDC4
-         TehFk4rKBExUc+sebSTlIJof/0dWRwsExuM7aDmIvKnhI3a0Or5QAmdykGbgbtxe0TGb
-         Ll3+0qwntZaNvtvOAohzVr+ObQDH/GTxa6Xh/sS92ZD7TkD0Xv6yZ1eaT04hrWWG2EdZ
-         D23hANdU2loKxGo2dNtSsk3KS1puz/LyZwOCZf08HjtKy0fJDb330ode82mC9E2JoPQL
-         r9CUHkrxT0HsgAQGx7Kpi8OyUh9c8kZRKmD6Hfm2JK/P9BInBAcSAgnh71PVLsFqTNpp
-         fjtg==
+        d=gmail.com; s=20260707; t=1796852149; x=1797456949; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yL252BKvIJGC4QOE9WijMjCHqv7qvVl1MeIS3B3x2q8=;
+        b=B0hK1o/yd2c4XU2euTtosBbvhXiWNyhQjgdX0btftO2eC1lEx/KOQTxavkRzlQa+We
+         s0JXSltqdiw4B4nsNRTJvpO81iu9ltQb1zEkoRnjdMYHfFdSeeg+RWE9Gljj0SrjvaAt
+         LoaVV+gj1Z5DIdtgn4sV54cigc0goDA81OEakKm9gBhC2Y7ckHTvTWYfEeNnoqpU7a9J
+         HVmO/3Ij3FWY7R5pONbGdN0KFk0YRDxjb9PGnSc09Iup10gsxZXiZhiG2mcRf0CN3+FB
+         pyUldQw2U6YuAMvNz7EVmKadop2MCum1o1cejuAYZQpr0OlFXCc6wQfO65nej4mawvke
+         HUXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796851685; x=1797456485;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LXUKEpeDJqnlavHcoQhoTMln4bvt8mS0bLKe5mXX0rI=;
-        b=Wp9namZH88bQIcbHuNoOZzAOsNuO/7ZhfwjM0MVFWbuWU/afg0b9xEp7IFgo1YuIoc
-         10bYgnmlsB5SRuwkZvIbuMq5Fxsp1jBdt0WeYn5j6l+gaC28ma9BlIm8GzU4RuDDlHmW
-         tMJlyHHZl0oIVEcCHtSETRFTdJ6xP4B3T24MbIIZFAqIZdvZYhUHQEj1DXydqOIPXqZ7
-         M9bfvgt4jeoF+tpy8M3yTxEl2NDORpPqD/29T0dSOedPQzpS8NcoKQ/FQTgvDbYjqww0
-         4HGek64QkxOT/28z0jzzI8t6yoedN0EQRCIV0VknYi8FVk7J+VYBLv7K1f/3fAA3t4N6
-         SviA==
-X-Gm-Message-State: AB4q+uHikLQF7jHEdK8Q40+NRgNhe6nnupmfDkMVQDAEFq+2hy3Z6cZI
-	Z2Aen3oQl7Pcj7lcdI2FmAeEqxe9vW9B58uvIMph260Aa7o5BLn2LVxHDh5lcflA
-X-Gm-Gg: AZFdTZczC59IU/33GIIQu35Js++yoCLpOTSReldKzQRsZAjU/Y4pfMlFGY1z/I14mEN
-	9UC4ah0SfYoN2XxB0lCxjD8L+S3eDyKMKS1lpDIXxSs4qNNG7QzJ9vA5yxV9McvsIeflblF2D1U
-	F5q8AKMPX0cMpf93ZtPvLDi/HGZyuUO1nV7jMIKphbmvBG6OqHCLVnWnvO1jjt6LgX4mHZMumMw
-	9VuNHmtidgZMWpZGHzMBp+hjM1aQCN0/fAjByBVlFrIOTCuaXFI5jrzheizzYh2SHaGsjYN/tIa
-	yDxmvvbeCKSLOml1ejRxBN+TdHp193ig4b3S2lTEKKcKuIepq7p2fKrifqb/3jxicyZpIcXco2n
-	jQpGedBebWHLWpHbC82Sg5QOFM5r28woj+0B7sa7yINrkGqCPwcT4mEUFKMT/ii/G2zgiUxmVL+
-	7Xft7Em2Z+B1RJCCSvB5sHRmurtH7Sshaw+5Nv5aQQONbLgL1fgbVAqFYrSlBEofiQcrYmFQOwo
-	oZXydGlawd+1DY9YBAc5C20u68Xt6XSu35M/4h8cky6vbFHnlOOgajbZxMnlW9bMu3kRp0f/9dP
-	q/FdJRcmSJY8RFpnbbE4Pfisww==
-X-Received: by 2002:a17:907:6092:b0:c52:5bab:7470 with SMTP id a640c23a62f3a-c5596438669mr301444966b.30.1796851684488;
-        Wed, 09 Dec 2026 13:28:04 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796852149; x=1797456949;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yL252BKvIJGC4QOE9WijMjCHqv7qvVl1MeIS3B3x2q8=;
+        b=DxJa6geIutYdtynokddqFkytZLKKA+7LAemCX+48A2XviO3HdJpHKyHcd8UsdRxi6D
+         8hXVFOpZnr/SWP49lbhtlAUvXuQclWWH6Aha3C/Hc7/8dEJ8iNQFNoUcaMQZdU8BH3+z
+         o6q1SywGAqB8doNfldB/94b4eRgtcctyylGWkk5qbZNCkYVRl2H1sK+QvJRnScZwy+Rl
+         uFqZAtUkBxRSUiUMdzVV0eHMjM1QYqJ0l4RV9TME6y7IHm3murk8QXV1ZcbnNs7KL27c
+         BzhCJlxpnj4hUmmzWFuY5yD8x5gcmP1ja4Vrpiok2PjrRPw7aLFPHDDzdKvMbgZ7woWQ
+         dmpw==
+X-Forwarded-Encrypted: i=1; AL+hErFJMpUwXNu6ZTr2kD6NwUo30COhf4uAdG7V4AhBd7c7Llw5F5rlS6k+D/1MHhktaVZDdKO+bXAkQmuJ@vger.kernel.org
+X-Gm-Message-State: AB4q+uEA0lYNJKQqVKBFnuSCANY8PsKYr06UMejIUn4I7Amf29zUyDvy
+	F5chV8Pjty5vkkK82mRZk16OLPfReq0yF3v1V/c0FyYdvUxvguHwC4Va
+X-Gm-Gg: AZFdTZddbMn50WUBVah6QlI6DgaTnS78p1rztR6a70kUHJbnJERmTNWGzmyGoSb0QO4
+	GmIoTyNBq0IhObSxg4sYOIBKR5A3/gCBGxmn+B7gYcWfVJn+7CrEnmS6HIb5QeJ/8BmhWjotwgh
+	TEyAep6aOcrlKZM6uH/ZxkKuuPdmxPApitCFA3uPOM50Ftp4de5xIweIiii0VPg6Ht+ME2DDFXT
+	xkvPxPr0hk6O1ZVQC/Fd/YukJ/EnvZaTcgDD0RLbogZyIBMbG3Rsy321VubMmJa30T8uKUKqkh1
+	UunIFvN+ZbEDTzqGpp7XWOIbxWjmTqN/+JlnORMdSr31pPe3AcAaE1pWLnOd5NksQGn/tF94qqn
+	hKHrpzay6QDgKdOVQdHXZTGYKPWKS23ph1JPZoBrlwd/b2ha6c5LyNJY+BHCilDxIavrBtd5hnu
+	KZIUExadysKg1KlC8IFrZzhignuUk0pGQ78afVAs/8/WLVUqx26Gwj4pl1m9Xl0WBS8qrunYiCp
+	KvlY0b2+hjaVQo7ZSOEPl6bPBCzGGoUL7Yb/TNmmfCn5lAoDJ69NcnarQ45PHWYmcYx1WV5PoWc
+	AJuwddkxPncofoyFiFoaxFwq4WyPeBJ+jBupXx7wUODrrIA=
+X-Received: by 2002:a17:906:38c7:b0:c4d:906:e979 with SMTP id a640c23a62f3a-c5595994c4emr227981766b.3.1796852149175;
+        Wed, 09 Dec 2026 13:35:49 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c109b8sm114988166b.48.2026.12.09.13.28.04
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c8dfbfsm112064666b.74.2026.12.09.13.35.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 13:28:04 -0800 (PST)
+        Wed, 09 Dec 2026 13:35:48 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org,
-	Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH net-next 4/4] net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G
-Date: Wed,  9 Dec 2026 22:27:57 +0100
-Message-ID: <20261209212801.407168-1-wafgo01@gmail.com>
+To: netdev@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
+	bcm-kernel-feedback-list@broadcom.com,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Wadim Mueller <wafgo01@gmail.com>
+Subject: [PATCH net-next v2 0/4] net: dsa: b53: BCM53134 reset GPIO and 2.5G IMP
+Date: Wed,  9 Dec 2026 22:35:36 +0100
+Message-ID: <20261209213540.409737-1-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-257612@kernel.org>
-References: <20261207221352.64396-5-wafgo01@gmail.com> <sashiko-outbox-257612@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -99,21 +111,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Could this reuse the existing SerDes definitions in b53_serdes.h and replace
-> the magic register addresses and values (0x8000, 0x8300, 0x8308, 0x834a)
-> with named macros?
+On ASUS RT-AX56U (BCM6755) a BCM53134 switch is connected to the SoC
+with 2.5G SGMII on the IMP port. The switch reset is a SoC GPIO.
 
-Yes. In v2 the BCM53134 setup is part of b53_serdes.c and uses the
-b53_serdes helpers and defines. The new registers got names in
-b53_serdes.h.
+Until now the IMP link only worked because CFE did set up the switch.
+With these patches b53 can reset the switch from DT and set up the
+IMP SerDes itself, like the vendor driver does.
 
-> b53_adjust_53134_serdes() also overwrites B53_53134_SGMII_CTRL and the
-> SerDes control registers instead of doing read-modify-write updates
+Patch 2 changes the reset GPIO to logical values. The BCM47xx GPIO is
+marked active low, so the behaviour there does not change. I could not
+test BCM47xx, I have no such board.
 
-DETECT2P5_CTRL and the PLL sequencer start bit are read-modify-write in
-v2. The fiber mode and 2.5G registers are still written with full
-values, because the vendor sequence sets them like this and I don't
-know the reset values of all other bits.
+Tested on RT-AX56U after cold and warm boot: switch reset by GPIO,
+SerDes PLL locks, 2.5G IMP link, ping (also 1472 bytes) and iperf3
+~930 Mbit/s both ways on lan1. Without CONFIG_B53_SERDES there is no
+traffic after the switch reset. The board DTS and the SoC side
+(SYSTEMPORT driver) are sent separately.
 
-Thanks,
-Wadim
+Changes in v2:
+- patch 2: use gpiod_set_value_cansleep(), return GPIO lookup errors
+  (e.g. -EPROBE_DEFER), BCM47xx returns NULL for an invalid GPIO
+- patch 3: add Florian's Reviewed-by
+- patch 4: rework as Florian suggested: use the b53_serdes PCS with a
+  lane map for the IMP port, port 4 MII page, one lane; only the 53134
+  specific setup is new; check PLL_LOCK; DETECT2P5_CTRL as 32-bit
+  read-modify-write; no magic values
+- needs CONFIG_B53_SERDES for the IMP SerDes setup
+
+v1: https://lore.kernel.org/all/20261207221352.64396-1-wafgo01@gmail.com/
+
+Wadim Mueller (4):
+  dt-bindings: net: dsa: brcm,b53: Add reset-gpios
+  net: dsa: b53: Get reset GPIO from device tree
+  net: dsa: b53: Allow 2.5G on BCM53134 IMP port
+  net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G
+
+ .../devicetree/bindings/net/dsa/brcm,b53.yaml |  4 +
+ drivers/net/dsa/b53/Kconfig                   |  4 +-
+ drivers/net/dsa/b53/b53_common.c              | 27 +++---
+ drivers/net/dsa/b53/b53_mdio.c                | 24 +++++
+ drivers/net/dsa/b53/b53_priv.h                | 10 ++-
+ drivers/net/dsa/b53/b53_serdes.c              | 88 +++++++++++++++++--
+ drivers/net/dsa/b53/b53_serdes.h              | 24 +++++
+ 7 files changed, 161 insertions(+), 20 deletions(-)
+
+
+base-commit: c6178d99575e0f97246ac255c7b086393bb6af90
+-- 
+2.56.1
+
