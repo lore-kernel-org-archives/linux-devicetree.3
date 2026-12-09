@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796813728;
-	b=UlR6PCr0209X14ENP3SlE/ymKAZ8ocYRq6e0GSpGDPb1x+lZfTzQ2ShhfTW8ttqf0W5A
-	 ofV8+hR5S3wBr0HD7YuDALjRCctoEsyYQtpbU75tFvle7HtV4XBYs/bUHDPvlLH5kXfEQ
-	 IIfF6CHDozcv977zaC72qPajJ1Gj8Jr+JNodkY9Re2vJzo2q5+uu66wMqaCvAP8MyN4RX
-	 Sw+Q0XXL3Ra5CbViEJ6TYUMtd45lVK96hlfyxC7LYibXWWGd1RBOqjdAFb7boBBETmxvA
-	 QgXqBbbMCg4aGmjbx1u8W7MDK2XT5K/2jDmU51gIJbNUFuonYE6o1ZZLGkGOS0k9P1Q==
+	t=1796813878;
+	b=AuC1v48locks4JQiQxigg74zpdhu24d+UtkRF3AqOT4Fe7KoK35u9PN1Bqq/8dqulvNN
+	 JlJs86tc4lHHbldHZuV+9SqvWYHDZ3BWQeqAgAN272a25oYj16Nt/yXkbtpILjh/P95DF
+	 VMeBJcs96O57ON2/eKapCFuYTLtA8BFhk85vSF60v5HFhKqKp7krDdCjXNzw998IvFvSi
+	 sQNs2oSXgoC9SiFsZbgM3P6U4SUjyGm0wOA3h5wJ853bsoO5A6SE19lWuEcceLfWGjYh1
+	 L39X7Z5dICjqWAtdmp8a4Qo8J9Cd56ID8WIsOBqd6JGOLU9yB3C0Z91vWZ8kcJT0Ggw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813878;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=3sLET6nGoKKCPfpTknwXuId2Xk0gJO672uJwI5fsQtc=;
-	b=hAur66QzADclS+87sWBk8y58j5mnCSKWFo9nAGpF0xLbM7NqoyrSHfSPza1+6dp1/aYC
-	 2f1bws7wswg3tZOGx6msIA22O1EBSBVg86DVgc84Cgkbk31kTAYD5t8QIg1bfOnqOlJCF
-	 AkgcWvjoxHx0LvHnoHvLVENrT6BvgYA55ds4sojHLiJdYk0ZHJquafwVEyDU4pfS1efou
-	 c7oQy6ZEeJN3RlFbWaAIoHUokhRFATx6yoJlGN7scGU2EYGHW/JtKiZSXjXJRZ7w/J0cK
-	 MsBhpPONSZTvmgvQDOF13GSH2Mjeg9nEWPbaov70rMASf5bLHtSJKGW+ziKdxtIFrQA==
+	bh=FKVP2LP2Xz0tloj/YaWVMH1lAViDlVMBqywpsBEPBxM=;
+	b=BdynYhjKXq8/rsmMr+NSOJJYxY1qAc7dqXIv1X5yRWnf8LY7PCRnLKZjxW7sqLLWQV1o
+	 m57BQOLazzln4yuQQVvODYbxLMmREWb/kk2HfFjhsyVuTtkCWNe7fJTUhZyNwurYcBD6K
+	 PsQPEA5nVhA8sWWScrg7sYz5r9+taTAx34yVMQ1ZQBayBQFwYgegRLt07G6f0jgGVzUAR
+	 xWYaygbkJ3oXVGbkAUjM7mmo2AlhoSsExCb1c2ib1/mlZP8B3n7bJG2N49cLn4RacmOLu
+	 lZ3Cl0t21J57rGZL3oTnbWx9Z9Lrnwhn7Jt6Z8groxmMDAH5nmGDD0tMCMLqlxTancQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GxNPAULA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyk25MUP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E176B606A32D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 10:55:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A733606A31D;
+	Wed,  9 Dec 2026 10:57:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GxNPAULA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 115341F00A10;
-	Wed,  9 Dec 2026 10:55:27 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyk25MUP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8188B1F0092B;
+	Wed,  9 Dec 2026 10:57:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796813727;
-	bh=3sLET6nGoKKCPfpTknwXuId2Xk0gJO672uJwI5fsQtc=;
+	s=k20260515; t=1796813877;
+	bh=FKVP2LP2Xz0tloj/YaWVMH1lAViDlVMBqywpsBEPBxM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GxNPAULA9inCOBq42q94Ohr/dLLMVig/V7eIPR3ZZ3Gh2uf2WnKTJIIizZFj7a7ZC
-	 VykXApCtcCU4ba9aRc5TyH/o/+SdOslno64z+TtiWcBqn3GgvmwUs2BuDlu1koa7WG
-	 FmRY3NlPJHf5+2RXyEUVfHpFtMx7czQEmFrxiuNQgVFqF7oKVJbs5kC6CgGlEPcWnm
-	 55T8YG5tPzcQEcSGfdcXG51UO3mSKNaW9SIJXklLtN5KvpL17Og/HAKhVED6gPwa51
-	 Sby7RoGKpUmj6QlAo0DySSOkkvOBUyRqn8xYUr533nkQuhAc1xnzdzyWzycFE6ccDP
-	 8o16KrVY0QHlg==
-Message-ID: <sashiko-outbox-258556@kernel.org>
+	b=Vyk25MUPaATtSPxxcWbB28hj94h1qioT59D2r3DMTxGjY0mBGsY97ZgDhAtCuDs7Q
+	 0M28/i2Q9EGZMQljRTe9YjrV8jghmCr74Gvhng2csTaVtLRvSq+EDMAhJ4BXb+L3SF
+	 E0dVvFa79nnECeKpHtFqZFrweEfJjIgAmNSvZ/WXEJKn/cJk5q29UWq5D+vg9Pj8yO
+	 QQckN/SeN5a8s9KCKI5tWh13RD4GHFQLu1AKJ6GhtScF3Z/dgBtj59FHM5Qeza6EWw
+	 kW/gpiWs8ep1l6IfPy+2njY4BzIsjsnwLtxH7ILFbyqITblzlnMOq/kT3oIK1mo8lD
+	 JLsfIgfbBa9fg==
+Message-ID: <sashiko-outbox-258558@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 3/4] mtd: rawnand: Add Cortina CS7542 controller
- support
+Subject: Re: [PATCH v3 2/3] phy: sun4i-usb: clear SIDDQ before the PHY reset
+ on A733
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
- Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Rob
- Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>
-Cc: linux-mtd@lists.infradead.org, "Markus Elfring" <Markus.Elfring@web.de>, devicetree@vger.kernel.org
-In-Reply-To: <20261209-b4-cs7542-nand-v14-3-4f422ea36109@gmail.com>
-References: <20261209-b4-cs7542-nand-v14-0-4f422ea36109@gmail.com>
- <20261209-b4-cs7542-nand-v14-3-4f422ea36109@gmail.com>
+To: "Vinicius Pedrosa" <vinicius.eduardo.pedrosa@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-phy@lists.infradead.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261209104025.84201-3-vinicius.eduardo.pedrosa@gmail.com>
+References: <20261209104025.84201-1-vinicius.eduardo.pedrosa@gmail.com>
+ <20261209104025.84201-3-vinicius.eduardo.pedrosa@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -64,154 +61,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 10:55:26 +0000
+Date: Wed, 09 Dec 2026 10:57:57 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] mtd: rawnand: cs752x: module text UAF via
-  module_put(THIS_MODULE) in cs752x_nand_mtd_put()
-- [Medium] mtd: rawnand: invalid __module_get(THIS_MODULE) in
-  cs752x_nand_remove()
-- [Low] mtd: rawnand: cs752x_nand_detach() mutates internal
-  chip.pagecache.page
-- [Low] mtd: rawnand: cs752x_nand_driver unnecessarily sets
-  suppress_bind_attrs
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] phy: sun4i-usb: missing readback flush in
+  sun4i_usb_phy_clear_hci_phy_ctl()
 --
 
-commit 437ec783f3c63136d053f6478a10567e674d5e89
-Author: Fil Dunsky <filipp.dunsky@gmail.com>
+commit bc1d0196d5da76c41fa5bf73dbab365a7864cbbd
+Author: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
 
-mtd: rawnand: Add Cortina CS7542 controller support
+phy: sun4i-usb: clear SIDDQ before the PHY reset on A733
 
-This commit adds a raw NAND controller driver for the Cortina CS7542 using
-programmed I/O, bounded polling, and optional 256-byte hardware Hamming ECC.
+This commit adds a siddq_before_reset config flag and an A733-specific
+configuration so sun4i_usb_phy_init() clears SIDDQ in REG_HCI_PHY_CTL
+before deasserting the PHY reset on A733.
 
-Link: https://lore.kernel.org/all/sashiko-outbox-256632@kernel.org/
-
-> diff --git a/drivers/mtd/nand/raw/cs752x_nand.c b/drivers/mtd/nand/raw/cs=
-752x_nand.c
-> new file mode 100644
-> index 0000000000000..37f3417875d0f
-> --- /dev/null
-> +++ b/drivers/mtd/nand/raw/cs752x_nand.c
+> diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinne=
+r/phy-sun4i-usb.c
+> index e2fbf8ccf99e1..c918085a92816 100644
+> --- a/drivers/phy/allwinner/phy-sun4i-usb.c
+> +++ b/drivers/phy/allwinner/phy-sun4i-usb.c
 
 [ ... ]
 
-> +static int cs752x_nand_mtd_get(struct mtd_info *mtd)
+> @@ -253,6 +254,19 @@ static void sun4i_usb_phy_passby(struct sun4i_usb_ph=
+y *phy, int enable)
+>  	writel(reg_value, phy->pmu);
+>  }
+> =20
+> +static void sun4i_usb_phy_clear_hci_phy_ctl(struct sun4i_usb_phy *phy)
 > +{
-> +	struct cs752x_nand_host *h =3D to_host(mtd_to_nand(mtd));
+> +	struct sun4i_usb_phy_data *data =3D to_sun4i_usb_phy_data(phy);
+> +	u32 val;
 > +
-> +	/* MTD core drops its module reference before calling _put_device. */
-> +	if (READ_ONCE(h->detached) || !try_module_get(THIS_MODULE))
-> +		return -ENODEV;
-> +	kref_get(&h->refs);
-> +	return 0;
+> +	if (!phy->pmu || !data->cfg->hci_phy_ctl_clear)
+> +		return;
+> +
+> +	val =3D readl(phy->pmu + REG_HCI_PHY_CTL);
+> +	val &=3D ~data->cfg->hci_phy_ctl_clear;
+> +	writel(val, phy->pmu + REG_HCI_PHY_CTL);
 > +}
 > +
-> +static void cs752x_nand_mtd_put(struct mtd_info *mtd)
-> +{
-> +	cs752x_nand_put_host(to_host(mtd_to_nand(mtd)));
-> +	module_put(THIS_MODULE);
-> +}
-
-[Severity: Medium]
-Can module_put(THIS_MODULE) here cause a use-after-free of the module text?
-
-When the platform device is removed while an MTD handle stays open, closing
-the last handle drops master->owner in __put_mtd_device() and then drops the
-final module reference from inside cs752x_nand_mtd_put():
-
-CPU0                                CPU1
-put_mtd_device()
-  __put_mtd_device()
-    module_put(master->owner)
-    cs752x_nand_mtd_put()
-      cs752x_nand_put_host()
-      module_put(THIS_MODULE)
-                                    delete_module()
-                                      try_stop_module()
-                                      mod->exit()
-                                      free_module()
-      <epilogue / return>  <-- use-after-free
-
-Because no device remains bound to the driver, rmmod can unmap cs752x_nand.=
-ko
-before CPU0 finishes returning from cs752x_nand_mtd_put().  Fixing this
-safely requires __put_mtd_device() in drivers/mtd/mtdcore.c to save
-master->owner and call module_put() after master->_put_device() returns.
-
+>  static int sun4i_usb_phy_init(struct phy *_phy)
+>  {
+>  	struct sun4i_usb_phy *phy =3D phy_get_drvdata(_phy);
+> @@ -270,6 +284,10 @@ static int sun4i_usb_phy_init(struct phy *_phy)
+>  		return ret;
+>  	}
+> =20
+> +	/* Some SoCs want SIDDQ cleared while the PHY is still in reset. */
+> +	if (data->cfg->siddq_before_reset)
+> +		sun4i_usb_phy_clear_hci_phy_ctl(phy);
 > +
-> +static void cs752x_nand_detach(struct cs752x_nand_host *h)
-> +{
-> +	/* Drain chip operations before devres releases the registers and clock=
-s. */
-> +	guard(mutex)(&h->controller.lock);
-> +	WRITE_ONCE(h->detached, true);
-> +	h->chip.pagecache.page =3D -1;
-> +}
+>  	ret =3D reset_control_deassert(phy->reset);
 
 [Severity: Low]
-Should cs752x_nand_detach() avoid modifying chip.pagecache.page directly?
+Does sun4i_usb_phy_clear_hci_phy_ctl() need a readback of
+REG_HCI_PHY_CTL before reset_control_deassert()?
 
-chip->pagecache is raw NAND core internal state that no other controller
-driver touches.  Calling nand_get_data_buf(&h->chip) or adding a raw NAND
-core helper would invalidate the page cache without reaching into nand_chip
-internals.
+phy->pmu is mapped with ioremap(), which uses posted Device-nGnRE writes
+on arm64, whereas reset_control_deassert() -> ccu_reset_deassert()
+writes to the separate CCU peripheral.
 
-[ ... ]
-
-> +static void cs752x_nand_remove(struct platform_device *pdev)
-> +{
-> +	struct cs752x_nand_host *h =3D platform_get_drvdata(pdev);
-> +	int err;
-> +
-> +	cs752x_nand_detach(h);
-> +	err =3D mtd_device_unregister(nand_to_mtd(&h->chip));
-> +	if (err) {
-> +		/* A failed unregister can leave registered device objects visible. */
-> +		kref_get(&h->refs);
-> +		__module_get(THIS_MODULE);
-> +		dev_err(h->dev, "cannot unregister detached NAND: %d\n", err);
-> +	}
-> +}
-
-[Severity: Medium]
-Is __module_get(THIS_MODULE) valid in cs752x_nand_remove()?
-
-__module_get() requires the caller to already hold a live module reference,
-which neither platform device removal nor module_exit() holds.  During rmmo=
-d,
-delete_module() has already zeroed the refcount and set MODULE_STATE_GOING
-before calling mod->exit(), and calls free_module() unconditionally once
-mod->exit() returns.
-
-As a result, incrementing the refcount here cannot keep the module loaded,
-leaving still-registered MTD callbacks pointing into freed module text while
-kref_get(&h->refs) leaks the host object.
-
-[ ... ]
-
-> +static struct platform_driver cs752x_nand_driver =3D {
-> +	.driver =3D {
-> +		.name	=3D "cs752x_nand",
-> +		.of_match_table =3D cs752x_nand_dt_ids,
-> +		/* Keep the board's boot flash out of manual bind/unbind. */
-> +		.suppress_bind_attrs =3D true,
-> +	},
-
-[Severity: Low]
-As reported by Miquel Raynal on v7 [1], is .suppress_bind_attrs =3D true ne=
-eded
-here?
-
-None of the other raw NAND platform drivers in drivers/mtd/nand/raw/ set th=
-is
-flag, and cs752x_nand_remove() now detaches active MTD users and
-reference-counts the host.  Unless there is a CS7542-specific reason manual
-bind/unbind remains unsafe, this flag can be dropped.
-
-[1] https://lore.kernel.org/r/87mrqmk691.fsf@bootlin.com
+Without a readback of phy->pmu + REG_HCI_PHY_CTL to flush the posted
+write, the CCU reset release is not ordered after clearing
+PHY_CTL_SIDDQ.  If the write is still buffered in the interconnect, the
+PHY can come out of reset with SIDDQ still set.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-b4-cs7542-=
-nand-v14-0-4f422ea36109@gmail.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209104025.8420=
+1-1-vinicius.eduardo.pedrosa@gmail.com?part=3D2
