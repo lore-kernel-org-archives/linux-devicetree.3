@@ -1,112 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799858;
-	b=P1Y2ehCmiVsc1RRH50CrKJTAZh7kjPyobE6EBr6A/TeAdvHect0zaW5Xl4mxbyeV9HuG
-	 iqTLhdLryLnMvuU8QtWHK50FIqhRoR69Ub5smSeDPnhzyNRnwc+D8arOAxovCKl2uSUt/
-	 BVskRdQFJJT/fZgSdopt8jF83p0QiiQo6MXoUWWqQg6Oi9VGhHM9Sah7cw3lnLdS8DP1C
-	 xoevvPEJYdpc3neNx1ZLfJM+e9HtR2Njke1YQyRit4VC1sU708HCn5zHk+pUox6kzjfyz
-	 oyaJ1FJlGEGVjz+PP21+OHse4df8Csdm0jkKRbQbJJPM1yijEvv3L3k6n57jGuJhiOA==
+	t=1796800060;
+	b=1pR6tvXUzdWEahavN8vSuj8ECPxM8P/LfDYWukn8CWfzgInAYnJjMpI4/rx002KZwNaT
+	 9K4qImCITJe41dzwcngQKlh6zG8vvXtDH7wNmri9ji4S5t7kjHm+2hHovR7cTc9s6kkZj
+	 nvJSMwpXIjRiy7JjRtD9NtdzuuVAQgx1W2lITjLAj0/5AW5e8mwCo0BjlVC9SEUt88uef
+	 ORR5SNNHjm4RCCICliNit0NUaRFo3bvamracUOAS25lEbBmRuUjbYuS1ihKEMZbnv9S7x
+	 1yAXLguukJV6oxPEpnGLje+Dr+jSr4WT52JCySQQLXMEQZZZx3WrPaKQb6+voMfThDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799858;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=spDNC5kfXZVZ7+THNQnMR4HAxj2TJWS1G/OHmOqXN7o=;
-	b=i3aK7S5ipF+HjiO6hjwRAvdM4ShQOKXZTjKVaU3ZnfxtR8aVAxHC7Ar2d3ImCMrdYXM/
-	 +CJ31xxTokPlQzpFIm4OwXWS3p6k+UfkY8PJUbDb+8fvaqwhVDO02xa7ek0Abu6KDP8CZ
-	 LhSDWgGtIUrE8WUnCmmyGyVAB4MFDu+ZSYxgg9PnkyYTwtLJnlQBG1Plap8FnOyi/nTdJ
-	 TMR25Tm/Ks9g5zcBJHFcDNj+QeapWJLKNN5K7GPf2g7v8xXvZSbNLBfh18DVvGtPIJUD+
-	 DScG6xIc/tYNWCwVItznWlZOyNND81nFtZ9mTFiVibNDYJUTM1Kb99nGv6UUQ2Qg1lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800060;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=+WLUB3CV2hylFrAiKJ/P7CJX6nO3xDoXyLI9kZ87wEw=;
+	b=y9hGXPZYfvz/cZLne1OXCkpCHojDLLNN5aCkJWpFJaYyyxHYHOCcAgIF+0IWN3qTKuJ8
+	 3Ymb9vfjVw9t9hAcc1Bwou8xWG6jjJD9z7yasOvmlm1SAbpR3axUJOqT2+yDGT6Ge+APO
+	 kNDZroIHozdc341Y3EEsANYdwstRiHUcNzFoInp+39wagpjU3kFi7RTnRv8YQ1/g0y2Ng
+	 ibdjYlY4PO/Rr10L30zJwkARnS97+fgH9lWe9AP+JFOcp/EZljphVEZNkV+Vqxi9TtAFp
+	 Kho5+MrXLtxtvG8nSkq/kqfdrnecsq1xKZM52N0DQupeaHOKq5oXcrul0KUrCnMNnMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eQ20i3dx;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kPg4DZqz;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=MBe4xUcK;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 861DC606A33E
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 07:04:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 861DC606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCCA606A31D;
+	Wed,  9 Dec 2026 07:07:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FCCA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eQ20i3dx;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kPg4DZqz
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B94Ljjh025313
-	for <devicetree@vger.kernel.org>; Wed, 9 Dec 2026 07:04:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	spDNC5kfXZVZ7+THNQnMR4HAxj2TJWS1G/OHmOqXN7o=; b=eQ20i3dxLhcKHMZk
-	dMUDO4Nq7QkPmZCyGMT0dbZgLdXQjTc3JZu2YCn4ePiA36GfDEOrkvIQ+XfUie2Q
-	t6vOMAumIWwGe0shx+deWH2MEPR+tQBcQDv8GeyRbkPw+eJEGDi2NI8vfe6SQqtN
-	Xl/DZK6PUe3f4AL6Q2pZmr27c8061Cwc80XkpKpFPzgUVJfKNiwKDiruam4r2Ybb
-	mBLh6TzAAspxBc1kloEvSwwgN5RwEAZbtRaFR6NWqf7wDLGgTStgx1fTBdVXui5H
-	X2joc2+dbMm2HXtHFafg1xF0bkRhouCnbSoEXNqxu4VFNsdkuyhv4r+xQSEucrZ0
-	WyAYIw==
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerera4w3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 07:04:17 +0000 (GMT)
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-139b62317d0so2265089c88.0
-        for <devicetree@vger.kernel.org>; Tue, 08 Dec 2026 23:04:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796799857; x=1797404657; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=spDNC5kfXZVZ7+THNQnMR4HAxj2TJWS1G/OHmOqXN7o=;
-        b=kPg4DZqzWM+7MUQOIcowvzKrbNgeYOwcZtzKfoOCs1bqKwRK9N2vCgWTqYQIQDb0Ud
-         AIFbT3A8siNpMq17bONX1+IHtxB10d1puy1W5XFUqO+9w3BT4tbMPJl7wgUDLDNQsjG3
-         nH6CW4hq5rOJTbKOfMwF8dhKJfOGNR45Ey5CtPN06ZoiGBCDe5KKdwL7w5FAnTfnZB60
-         siAXrkIdUxU+V4AwbXIewo0Q6uZ0SRHN8MKTQ7/5l5Owfx/WU1fQM4991Rautttu+duu
-         rLe8mBGZzjcuh3pod5lpXdxsLN5AZZ0rUTPo2k+IX1VgDus5KfBNynbqVFpq5vujpmjR
-         LEkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796799857; x=1797404657;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=spDNC5kfXZVZ7+THNQnMR4HAxj2TJWS1G/OHmOqXN7o=;
-        b=jeT8bWrj+YZiMSuPJ2KGjWxyErCW3zN3+O3x3YVY9NiMejL1a6LUQVcjaSPjLodF8L
-         TCEyrQFbFOcKjwT/4LP0isX7hCZPsPc53wcw2k0ONtgwrVuNoXsL2B2mol21Dftj0EOM
-         6peUUrOxn1NAt6+GphXGeTDMhRHl2opysrV8UuPNBeoD+BW/31vRykt5kE1q9VBxCdRv
-         RgXko2maSSOCUnlbaL1ZYOZxCzBi63d2WYTflg51tIKSO6XT4CiTE/HdVUOO55/LPcC1
-         t/I28+mU09VzyQiI2ibq1EQ8/GkAOxZ+rlYHCG07uhjan3+W2jZLd7MHfypL/r3qOdHu
-         0kjQ==
-X-Forwarded-Encrypted: i=1; AL+hErGIqG7+tF612G7ngHjF+GgJcqKnXXxNgPGOvk2apBrOvL7hhUQ8gQ2ERSMT5yCaerin4eTEZSSA1l4P@vger.kernel.org
-X-Gm-Message-State: APuU4Z/C15GjALRxyIcsCwPAgC5KiyMWhu1EkVYih7DIxcJsWhk9Gzux
-	AwP8IaKgbgMn0qSaxu/KDxYsYj1pAsIs/UdkeHxei/8xx17EAxf/JhFZEwvBuZqC1pc91Z0yJwF
-	NNld0L07jh9YBbtRpKn6Ky8mJX0fYjkZcMKdTyZsO2BmiH5lSM1ah8y/8m78CmMpc
-X-Gm-Gg: AZFdTZeJ7hHIDf5TFGWEVwT8Bg43FElG7Vko/JUjIrK/YZPWaLqGrmKEWyz2GSx8mBA
-	YcaHsxvvsGOmJmrTTUvapiSYBzzOWZmeg6Q/Jz9AWp8sKL1mIEpZ5tee1cLNQyLsPNPdWsDM9fx
-	H2HOfLNNVqmGC++B1pYMXZMU2XYnBldqG9ow8FTVEWAvYe0hkV78XiBm46AN0k6koHoWI7ivoGO
-	4/7IzE16TvZ7JdEwgQrVUWGloRg7G/6UVk2BDx4SB7O3sh/M+MGo2LNp7aaM6JNQ85w/MEKSfrt
-	U6CW0VWsOp6elG0enR81G3xRF1PAAW1HOamSTtSXUS9zJBYhvDWN9Xg6oj7E7cNx09/yT76mETv
-	/VedeEJuPrzTRoPMEK10IThpya5H4rDWz8Hw27XB9PJOJCXFaJsVM8z9Skfvh+38CfEiyuzRTk9
-	HFfPDr+1cboA==
-X-Received: by 2002:a05:701a:c9cb:10b0:1b5:a9e0:7f with SMTP id a92af1059eb24-1b5fe81fe27mr1326914c88.6.1796799857233;
-        Tue, 08 Dec 2026 23:04:17 -0800 (PST)
-X-Received: by 2002:a05:701a:c9cb:10b0:1b5:a9e0:7f with SMTP id a92af1059eb24-1b5fe81fe27mr1326887c88.6.1796799856626;
-        Tue, 08 Dec 2026 23:04:16 -0800 (PST)
-Received: from hu-ggoripar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe5a1780sm4812425c88.1.2026.12.08.23.04.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:04:16 -0800 (PST)
-From: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
-Date: Wed, 09 Dec 2026 12:33:45 +0530
-Subject: [PATCH v3 3/3] arm64: dts: qcom: talos: Add opp-level for UFS gear
- speed
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=MBe4xUcK
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B976TuD42550407, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796799989; bh=+WLUB3CV2hylFrAiKJ/P7CJX6nO3xDoXyLI9kZ87wEw=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=MBe4xUcKbjvhbqriv2FzeG7xDCBHND09WN+UFBtqAe3dy1WgFWAvFpSccXFZNb7um
+	 ImA573Blltm55CtT+LOSxU8do/nAEfb3EHQuMqO3cz+wWoH5CTCFdunOk5/WjLbdM6
+	 KLsyKRsSr7oA2wXGUW4N8xjbfOWdMXNs1bywYPGfwYQeWCXHyT/Sr4JABftyNzK3Cp
+	 +w5b9X8zH9jofYn7sAVyLDhonbJ1/SU8DkHNgB44ZP39CrBRIuNyF3Go2fbP1Zr2Fa
+	 PBRy0hE2ohGI/6G/Z7qoNJB+KaQu9odzl9fki+FOwPnAkS61H7cCTBLUEIqwAVITtz
+	 Xs5sJporFE3Nw==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B976TuD42550407
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Wed, 9 Dec 2026 15:06:29 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 9 Dec 2026 15:06:29 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
+ 15.02.2562.056; Wed, 9 Dec 2026 15:06:29 +0800
+From: =?utf-8?B?WXUtQ2h1biBMaW4gW+ael+elkOWQm10=?= <eleanor.lin@realtek.com>
+To: Brian Masney <masneyb@kernel.org>
+CC: "sboyd@kernel.org" <sboyd@kernel.org>, "bmasney+clk@redhat.com"
+	<bmasney+clk@redhat.com>, "jbrunet+clk@baylibre.com"
+	<jbrunet+clk@baylibre.com>, "robh@kernel.org" <robh@kernel.org>,
+	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org"
+	<conor+dt@kernel.org>, =?utf-8?B?RWRnYXIgTGVlIFvmnY7mib/oq61d?=
+	<cylee12@realtek.com>, "afaerber@suse.com" <afaerber@suse.com>,
+	=?utf-8?B?SnlhbiBDaG91IFvlkajoirflrold?= <jyanchou@realtek.com>,
+	"linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>,
+	"linux-realtek-soc@lists.infradead.org"
+	<linux-realtek-soc@lists.infradead.org>,
+	=?utf-8?B?SmFtZXMgVGFpIFvmiLTlv5fls7Bd?= <james.tai@realtek.com>,
+	=?utf-8?B?Q1lfSHVhbmdb6buD6Ymm5pmPXQ==?= <cy.huang@realtek.com>,
+	=?utf-8?B?U3RhbmxleSBDaGFuZ1vmmIzogrLlvrdd?= <stanley_chang@realtek.com>
+Subject: RE: [PATCH v17 3/9] clk: realtek: Add support for phase locked loops
+ (PLLs)
+Thread-Topic: [PATCH v17 3/9] clk: realtek: Add support for phase locked loops
+ (PLLs)
+Thread-Index: AQHde7yKhBWw7KbUc02nmvb3f2F+R7dR/jkAgAJhipA=
+Date: Wed, 9 Dec 2026 07:06:28 +0000
+Message-ID: <ed0906dacb35469cbbe2e0557ae6321d@realtek.com>
+References: <20261124023558.4088635-1-eleanor.lin@realtek.com>
+ <20261124023558.4088635-4-eleanor.lin@realtek.com>
+ <179669780802.76296.2831176455316824454.b4-review@b4>
+In-Reply-To: <179669780802.76296.2831176455316824454.b4-review@b4>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,90 +99,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-3-8811e1b91326@oss.qualcomm.com>
-References: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-0-8811e1b91326@oss.qualcomm.com>
-In-Reply-To: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-0-8811e1b91326@oss.qualcomm.com>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-        "Martin K. Petersen" <mkp@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: Nitin Rawat <nitin.rawat@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
-        linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org,
-        Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyNCBTYWx0ZWRfXz0M2vgkt/JAV
- eoIJ7QOM/EdD6ZNQCzZUEK9Q53pCV+Ew1+gcAXUFDGbgjSJqapUlYmUmOeK+qplpcMf5C9oFTYD
- O9Yb9RvgJehq2ej69wKvI5cut8P8dk+gIjO6tE4hObODLeLJNjEHBOKj2OIc8EQJd9wYfAs7Zvx
- ItHSO7YjOMWQ2BkwcL4ddRiKt3FG4+bhCfi8TL3J39dziUv42cyhpjLgZnD3Ywyb9KMSzHhw83N
- WWjXY9yP62VRwseM55ZjjYCWcvukj3xvgaIjoBHGN5vJ23sO4+E9k1/nqHhRMuYUzCP8C9N9+xP
- ICiL4tm2IrcByO98qoZXpyWgsRh7xKdvRlUeVq8VrqLRDA+huD+pKAmgVYqJx919gGuGhBCaiAa
- jNP/pYmVWw8klBLmA1fMd5rbr+vy0KwgSn5rL6HbfpkqmPax84jovAF0tHYgWiTl3OoQqcRlsz6
- nQmXnQhjo/udYBBKfsw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyNCBTYWx0ZWRfXyAJaodNMAb5u
- tLKvUcRgALq9ICC7aVreHFlne/ZgKwsvnb2Pw9PMI4WwKvnqSrFY2kjINvr0PYBNn5FY2HBssFT
- 92eTl3OC/ZjEFCnkCbvtqhXczzZ/yGI=
-X-Proofpoint-ORIG-GUID: GJ1yJDfmY-mgyNOV58icRR7eKhiq3K7L
-X-Authority-Analysis: v=2.4 cv=Nt1E4MdJ c=1 sm=1 tr=0 ts=6b18fd71 cx=c_pps
- a=kVLUcbK0zfr7ocalXnG1qA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=IWAy4dvJcaJ83IugCMUA:9 a=QEXdDO2ut3YA:10
- a=vr4QvYf-bLy2KjpDp97w:22
-X-Proofpoint-GUID: GJ1yJDfmY-mgyNOV58icRR7eKhiq3K7L
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0 adultscore=0
- spamscore=0 clxscore=1015 bulkscore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090024
 
-Assign the appropriate UFS HS gear speed levels to each OPP frequency
-entry in the device tree, enabling proper per-frequency gear
-scaling (G1 at 50MHz, G1 at 100MHz, G3 at 200MHz).
-
-Signed-off-by: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/talos.dtsi | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/talos.dtsi b/arch/arm64/boot/dts/qcom/talos.dtsi
-index 1d74e459f892..b9e21108637d 100644
---- a/arch/arm64/boot/dts/qcom/talos.dtsi
-+++ b/arch/arm64/boot/dts/qcom/talos.dtsi
-@@ -1498,6 +1498,7 @@ opp-50000000 {
- 						 /bits/ 64 <0>,
- 						 /bits/ 64 <0>,
- 						 /bits/ 64 <75000000>;
-+					opp-level = <1>;
- 					required-opps = <&rpmhpd_opp_low_svs>;
- 				};
- 
-@@ -1510,6 +1511,7 @@ opp-100000000 {
- 						 /bits/ 64 <0>,
- 						 /bits/ 64 <0>,
- 						 /bits/ 64 <150000000>;
-+					opp-level = <1>;
- 					required-opps = <&rpmhpd_opp_svs>;
- 				};
- 
-@@ -1522,6 +1524,7 @@ opp-200000000 {
- 						 /bits/ 64 <0>,
- 						 /bits/ 64 <0>,
- 						 /bits/ 64 <300000000>;
-+					opp-level = <3>;
- 					required-opps = <&rpmhpd_opp_nom>;
- 				};
- 			};
-
--- 
-2.43.0
-
+SGkgQnJpYW4sDQoNCj4gYGBgDQo+ID4gKw0KPiA+ICsjZGVmaW5lIFRJTUVPVVQgNTAwDQo+ID4g
+Kw0KPiA+ICtzdGF0aWMgaW5saW5lIHN0cnVjdCBydGtfY2xrX3JlZ21hcF9wbGwgKnRvX3J0a19j
+bGtfcmVnbWFwX3BsbChzdHJ1Y3QNCj4gPiArY2xrX2h3ICpodykgew0KPiA+ICsgICAgIHN0cnVj
+dCBydGtfY2xrX3JlZ21hcCAqY2xrciA9IHRvX3J0a19jbGtfcmVnbWFwKGh3KTsNCj4gPiArDQo+
+ID4gKyAgICAgcmV0dXJuIGNvbnRhaW5lcl9vZihjbGtyLCBzdHJ1Y3QgcnRrX2Nsa19yZWdtYXBf
+cGxsLCBjbGtyKTsgfQ0KPiA+ICsNCj4gPiArc3RhdGljIGludCB3YWl0X2ZyZXFfcmVhZHkoc3Ry
+dWN0IHJ0a19jbGtfcmVnbWFwX3BsbCAqY2xrcCkgew0KPiA+ICsgICAgIHUzMiBwb2xsdmFsOw0K
+PiA+ICsNCj4gPiArICAgICAvKg0KPiA+ICsgICAgICAqIE9wdGlvbmFsIHJlZ2lzdGVyOiByZXR1
+cm4gc3VjY2VzcyBpZiBub3QgcHJvdmlkZWQuDQo+ID4gKyAgICAgICovDQo+ID4gKyAgICAgaWYg
+KCFjbGtwLT5mcmVxX3JlYWR5X3JlZykNCj4gPiArICAgICAgICAgICAgIHJldHVybiAwOw0KPiA+
+ICsNCj4gPiArICAgICByZXR1cm4gcmVnbWFwX3JlYWRfcG9sbF90aW1lb3V0KGNsa3AtPmNsa3Iu
+cmVnbWFwLA0KPiBjbGtwLT5mcmVxX3JlYWR5X3JlZywgcG9sbHZhbCwNCj4gPiArICAgICAgICAg
+ICAgIChwb2xsdmFsICYgY2xrcC0+ZnJlcV9yZWFkeV9tYXNrKSA9PQ0KPiA+ICsgY2xrcC0+ZnJl
+cV9yZWFkeV92YWwsIDEsIFRJTUVPVVQpOw0KPiANCj4gRG8geW91IGtub3cgaG93IGxvbmcgb24g
+YXZlcmFnZSBpdCB0YWtlcyBmb3IgdGhpcyB0byBiZWNvbWUgcmVhZHk/DQoNClRoZSBQTEwgdGFr
+ZXMgcm91Z2hseSA2MCB+IDE4MCB1cyB0byBiZWNvbWUgcmVhZHkgYWZ0ZXIgYSByYXRlIGNoYW5n
+ZSwNCmRlcGVuZGluZyBtYWlubHkgb24gdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgb2xkIGFu
+ZCBuZXcgZnJlcXVlbmNpZXMuDQoNCj4gVGltZW91dCBpcyA1MDAgdXNlYywgYW5kIHdha2luZyB1
+cCBldmVyeSAxIHVzZWMgc2VlbXMgYSBiaXQgYWdyZXNzaXZlLg0KPiBXb3VsZCAxMCB1c2VjIGZv
+ciB0aGUgc2xlZXAgd29yaz8NCg0KWWVzLCB3aWxsIGNoYW5nZSBzbGVlcF91cyBmcm9tIDEgdG8g
+MTAuDQoNClsuLi5dDQoNCj4gPiArc3RhdGljIGludCBydGtfY2xrX3JlZ21hcF9wbGxfcHJlcGFy
+ZShzdHJ1Y3QgY2xrX2h3ICpodykgew0KPiA+ICsgICAgIHN0cnVjdCBydGtfY2xrX3JlZ21hcF9w
+bGwgKmNsa3AgPSB0b19ydGtfY2xrX3JlZ21hcF9wbGwoaHcpOw0KPiA+ICsgICAgIGludCByZXQ7
+DQo+ID4gKw0KPiA+ICsgICAgIGlmICghY2xrcC0+c2VxX3Bvd2VyX29uKQ0KPiA+ICsgICAgICAg
+ICAgICAgcmV0dXJuIDA7DQo+ID4gKw0KPiA+ICsgICAgIGlmIChpc19wb3dlcl9vbihjbGtwKSkN
+Cj4gPiArICAgICAgICAgICAgIHJldHVybiAwOw0KPiA+ICsNCj4gPiArICAgICByZXQgPSByZWdt
+YXBfbXVsdGlfcmVnX3dyaXRlKGNsa3AtPmNsa3IucmVnbWFwLA0KPiBjbGtwLT5zZXFfcG93ZXJf
+b24sDQo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBjbGtwLT5udW1fc2Vx
+X3Bvd2VyX29uKTsNCj4gDQo+IE9uIGEgbGF0ZXIgcGF0Y2gsIEkgbWVudGlvbiB0aGUgMjAwIHVz
+ZWMgc2xlZXAgd2hpbGUgaG9sZGluZyBhIHNwaW5sb2NrLg0KPiBZb3Ugc2hvdWxkIGJlIGFibGUg
+dG8gbW92ZSB0aGF0IGhlcmUgb3V0c2lkZSB0aGUgcmVnbWFwLg0KDQpBY2suDQoNCj4gDQo+ID4g
+KyAgICAgaWYgKHJldCkNCj4gPiArICAgICAgICAgICAgIHJldHVybiByZXQ7DQo+ID4gKw0KPiA+
+ICsgICAgIHJldHVybiB3YWl0X2ZyZXFfcmVhZHkoY2xrcCk7DQo+IA0KPiBJZiB0aGlzIHRpbWVz
+IG91dCwgdGhlbiB0aGUgUExMIHN0YXlzIHBvd2VyZWQgb24uIFNob3VsZCB0aGUgb2ZmIHBvd2Vy
+IHNlcXVlbmNlDQo+IGJlIHJhbj8NCj4gDQoNCkFjay4NCg0KQmVzdCBSZWdhcmRzLA0KWXUtQ2h1
+bg0K
