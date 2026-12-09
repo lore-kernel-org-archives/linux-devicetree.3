@@ -1,59 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798407;
-	b=dhFBcTuRcxOckHhkLZ2qN+ClC/kBjptaASJZH0uYG9TSkCk/4hyBMPc8CfibCVjwujeg
-	 2CUNKkzTYSXZkwE4ymEyKI0cLOo8XTIPRbNDX9SVUfSo4egymqJVl8+mHom3DiHYK5Edh
-	 5Ldmp53W/4TTk1rwy7UL+fDdPKyKLGzxE7f0JhqHUcBM28E4d4FFOJ/9SXyKxXqzPEr+F
-	 VxJPk/0jBrMeow08ibR+5tkUEVYhv3RqvpnCAc1xaUhPvh1gN3vo7anmlriNhK9jOSjJJ
-	 zf3dZSyveAXLcB+WQ+gw1fEaOLXmbpz8FtTxFl7mpdfYfnhsFBhB7c0qx5qjmxPcN5w==
+	t=1796798473;
+	b=H27XD6rKg+RgUg8UvGI++bhUofvPCt7qoqpDu8/itXzVBx6ayrJ/nEDHttNVM37G/FVW
+	 YKG7Vgyw82r4/VFDJugKo0tXJZ/maL0VOtmR2O8sa9aLVMRi6f1T7ddnVauHoBJN9EwVu
+	 GScOSG5WpvLtHaB9EBz1U1O4s5eJiOkp9IKI/g0fXH42Y5UcyRlX4FC2dSUkVCVOLMYaD
+	 Z+D+atpkrtGS+1fUc6juVatgsrLeCup8NA3saQL7IYlGm9TNf+0NKsXHyGyHgZPyWM29F
+	 zxii7wziPL4osKAW8g++sTwlAEXyD3cfpMZwFOdg97nolzmKv6151Y16UhCjBeKBBig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798407;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4ebHgTDUaQeE+cxkSKXvcfyQxsk2c0xYl0Qq+bkfCOQ=;
-	b=vivfKSw493Evj1rqLj5gRtzYFT/F22SG6kyZngA31sMsluskuQ4pmijr2zOzNaW4x1zT
-	 j3am50ASI5y1NCMUtNIJXz6DxlJwb11D5l8oiLIxOugDbBgOzgjdtVGle691YQ/3fCu7H
-	 b+M7tXIc4ihZNHIKaStMEY98BesGWuE24xAAS4GqT/0gonPBco5G1XxN9UqSmx0GXA2QP
-	 iGvfMuqwGrMWVMxJ/XnCOhOtpHNBiypezlyw1A1h8FxCX8au06cRuJ6OgC/PfZGfbT70h
-	 j4VXqkgnvSeWmgWHTS8/ap/J16qvqzsJvIVoOMhcJcLUIeVIYoxUArDdoBrrcrpDAoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798473;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=0gXCf/8HLBftvDaDQJiP1+IskeeikKIZftvC4VeZrGQ=;
+	b=jlqwMyQWSPaITJ3q4mR7l8e8PoJddm0HCm1PXWHp/BPJPhA/p9Rc1OJB57asO4MdPsU5
+	 GmDGsSJ0d+3ErNlmgaLVcHi1eZZIyE6MYDL1sq7qM+lIwRL2dP52L3rkIGyChrpB5bFjr
+	 l4IIMeFXyWTmIqmBnIOZukuHxOajcvdouUXpaWMDZgBXKI5UkUMn3aRpTLGhI9FlSyzvJ
+	 RCB6yOv3jwfeil9RRz4tqY6JnmJ46jqg3eJrPzkZmyM1s6QV/vdBPVj1NfawVL+yroSsV
+	 Ugk1EAPt8bGMKQqoYyGeaQFJtuTle2RjRz5ItAEaF9kbVUmyUh9WBEm4QGXh7NceEcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQTzyvTe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=IAujuQns;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA38606A334;
-	Wed,  9 Dec 2026 06:40:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A75E4606A31D;
+	Wed,  9 Dec 2026 06:41:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A75E4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQTzyvTe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A3221F00936;
-	Wed,  9 Dec 2026 06:40:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796798407;
-	bh=4ebHgTDUaQeE+cxkSKXvcfyQxsk2c0xYl0Qq+bkfCOQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hQTzyvTeN+bRTXnnhxRG57Pf7u9jR8JgAjLvpm7lZJ8WJbM7IOjzf9vIulL0Gs8jA
-	 UMOJRgTZhnXDL6n0t/KUIW5D55xebj9RWAug213fPnL6w9MjuuRJWTB5MMIuoMnu78
-	 AlXEi2BwQWizgBHlK0g5z/z5JOvH1YI9coG4UWIAt4E1iigpUOoOtCELmM4D7Vgl0p
-	 fWa34QJsrp3r6a3mkltLWwp8pA5/qDFnfJuKuhO4rOOOAwLCkbxEluGr3YsFl6bLxI
-	 2/wv/jeg0Jmhs05aO7fA6Uf6YaSTsOhFZJPJZhek0w1+CGJWVVUxDLunSLMkr6OVzD
-	 er18MZlI/cCVg==
-Date: Tue, 8 Dec 2026 22:40:06 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: patchwork-bot+bluetooth@kernel.org, marcel@holtmann.org,
-	luiz.dentz@gmail.com, luiz.von.dentz@intel.com
-Cc: Thomas Gerner <thomas.gerner@muenchen-mail.de>, marcel@holtmann.org,
-	luiz.dentz@gmail.com, guoren@kernel.org, wefu@redhat.com,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
-	alex@ghiti.fr, linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] Enable bluetooth on BeagleV-Ahead
-Message-ID: <axj3xgZRUx3vhqSJ@x1gen8.tail89d63.ts.net>
-References: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
- <179640060590.1250723.3545398333493615094.git-patchwork-notify@kernel.org>
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=IAujuQns
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796798470;
+	bh=0gXCf/8HLBftvDaDQJiP1+IskeeikKIZftvC4VeZrGQ=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=IAujuQnsvvXl4rflHOCb5Skw0VAtYaSFiCXJq6obt3haOqdItj9WvlRbKPUetbHLU
+	 0D2QQyznWmaTu7L41FU+yoScXUPdsybp5vlTlJ2dUDHFSf/JfizN8HP/J7y/amBfHE
+	 OnpBqYT2Pb8mw20kOxEhpKNNs3+Oi5KJieeqDI/0LdirXdjhAd4aMVV2A2kOqEHRcV
+	 Au/fSZid4HKDkFvJnrzUyu4Li9m2A7gC0ClZtACTmLmifmGCXszacvD+AsKhFOFI2s
+	 VMJBF1CvwrDNWyvUIe1CVYAcjO2Mx/LhlUvHryQIeI76TZrR0IEqeja1PuKVXe3pat
+	 gS8NM/a980oVw==
+Received: from [127.0.1.1] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 58CE56151A;
+	Wed,  9 Dec 2026 14:41:08 +0800 (AWST)
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Zi-Yu Chen <zychennvt@gmail.com>
+Cc: ychuang3@nuvoton.com, schung@nuvoton.com, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ mkl@pengutronix.de
+In-Reply-To: <20260916051827.919538-1-zychennvt@gmail.com>
+References: <20260916051827.919538-1-zychennvt@gmail.com>
+Subject: Re: [PATCH v4] arm64: dts: nuvoton: ma35d1: add CAN nodes
+Message-Id: <179679846829.1001522.6630651700762212704.b4-ty@b4>
+Date: Wed, 09 Dec 2026 17:11:08 +1030
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,35 +67,22 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179640060590.1250723.3545398333493615094.git-patchwork-notify@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-On Fri, Dec 04, 2026 at 04:10:05PM +0000, patchwork-bot+bluetooth@kernel.org wrote:
-> Hello:
+On Wed, 16 Sep 2026 13:18:27 +0800, Zi-Yu Chen wrote:
+> Add controller nodes for the four Bosch M_CAN blocks found on the
+> Nuvoton MA35D1 SoC.
 > 
-> This series was applied to bluetooth/bluetooth-next.git (master)
-> by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+> Additionally, configure pinctrl and enable CAN1 and CAN3 on the
+> MA35D1 SOM board. Also, update the APLL frequency to 160MHz to ensure
+> the CAN controllers receive the required input clock for 80MHz operation.
 > 
-> On Mon, 30 Nov 2026 16:20:49 +0100 you wrote:
-> > The single board system BeagleV-Ahead uses a Ampak AP6203BM chip for wifi
-> > and bluetooth. Wifi is already enabled for this board. The bluetooth
-> > module of the chip connects by UART and PCM to the TH1520 SOC. The PCM
-> > interface is currently not used because of missing I2S drivers for the
-> > SOC and may be added with a later patch.
-> > 
-> > This patch set enables bluetooth.
-> > 
-> > [...]
-> 
-> Here is the summary with links:
->   - [v3,1/2] Bluetooth: btbcm: disable read tx power for BeagleV-Ahead
->     https://git.kernel.org/bluetooth/bluetooth-next/c/878acc0cafde
->   - [v3,2/2] riscv: dts: thead: Bluetooth: Enable bt on BeagleV-Ahead
->     https://git.kernel.org/bluetooth/bluetooth-next/c/c682d192a77e
+> [...]
 
-Please drop the dts patch as I should take it through thead-dt-for-next
-to avoid merge conflicts.
+Thanks, I've applied this to the BMC tree.
 
-Thanks,
-Drew
+-- 
+Andrew Jeffery <andrew@codeconstruct.com.au>
+
