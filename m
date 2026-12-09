@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841858;
-	b=us3IkbpEucgCf1L3rhGzb5XELyNs7TTPgzIz5NdKd/vB5VTlmzBPaF6ZqaxzI0iCsMkX
-	 tHoHCJveaM+4Z3eGBYi/ukPdiJM77a9beUg7m+viMkaNpKoBV7rsJeHb6+5to7Gfvx0vw
-	 w1VBgRD9tMmNEezAWnK597vTkyeraNVtrXi+wR/OQfcUD1MP2jE1Ctge7keUHyG/pIYae
-	 /YzEbBCHk8SwbdAF0QPNa4r7hkPT4zFj6yd8fbXoAk51gHOmJOls3/VN6lqJpBqSlYgVj
-	 cN76JNxmxowqqaGu01y0a76HpNItAhKd2YvZTwgjXdKr9f1QNaWmktziaibGTmpZQBg==
+	t=1796841863;
+	b=ICe5QqjUafx2MgQIO9hZAlXoRtXLWWJ40xYsWW+uAayF0ANYokVeTyIVOT8fbONlPbq+
+	 nC+S93GnCrKhgwdt+NLcLr8vweZ/AmTMg0xynh+5T8dcp5H+TVIKJcwc1H+GLVdexRqbe
+	 3/y9tGOmb4RRQ6QpkhoZpeXT38RDiaVlx/YOCJdwb6vfcxMPeKq1CfPO+eXNu/b+txVnV
+	 e4IOE+WKMEnigsEXao7Bhn0kDXv9oxq4aVXtjRS4STF9Q04Rtgn38a9otP0G0sdN17NpY
+	 XIiSuh1rEtEYRDHnTJ/fldF0YBYgEHrpZT5M8Y326JB+SR8hc1g9UtuAwzFo660GcBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841863;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=KqMxj6lxpKfIGtg0E4UFOFrp6oy0nM//m3Eo8fjxqpA=;
-	b=kb42eCQXKHgER3eiifX6fjLgFDhha0Cz9LYB+x96pzggi7VZJaZInr9Rvp3EwmOIj3G5
-	 PC96F1J+HTSjiXxhbJUbX8L0JVHQ/GHv+DcvNXQKozIWySS9n9EXHQ+KpXNRF/NkU7FPJ
-	 tYFJJUOTAOx6CQvpfwml6GWlt6HFB31KoMhEZYqknCmt1o537HL0vzBcFa7pYrnkpBtxC
-	 WVuvUKNcehr4JnKukbD4or9jHYVjqwdc3mqgnJiuR3LK0ZNbDx5loFruHyngFVozoG80Q
-	 ysodlRo1b0zV0EYCt6XJOg9tmj0BLQQRQS8ekZiTWCtthiJRzvytwsKEKfEcutkbqPg==
+	bh=FjsFJvBNgBIKmHVNdBRZPhSKH2UG9kwRQQ50ujX1Ypo=;
+	b=MBDz/rPDAYt+bOKPh+74oBi6sjEw+IaiaNaWoK0GuOv0Ta+KEX6u5FebJeYDZrqNIv46
+	 g0IMCkRPQXLO21tZF40nKyUbNwChO3Gz4rtsaaU2/NCgqRhyrl85DJd7vYtwi1Bi6W+LF
+	 vMJCH+2ohp3UGD1URyYQxs0yT6xW1DIUYNHcNnYz4ZpJDdaThKxmr7vsVzJxNE0SWTAsh
+	 ulSa8+V3h1PmSSzWgLwtWaYoKseKosPLbSUlj0h8BM2NIFtOyyLsO/kkGtQ+L2UrQsbOt
+	 cJuB0MZPsXuAGhDIe3sCeTBPBMe36eG+AyvocJQqvy7ph31nFwNB1tui8OM959GGuQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ueyx4dtR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LS92thfF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F6C606A331;
-	Wed,  9 Dec 2026 18:44:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD66260A2609;
+	Wed,  9 Dec 2026 18:44:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ueyx4dtR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A7D31F00A18;
-	Wed,  9 Dec 2026 18:44:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LS92thfF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6BB1F00A13;
+	Wed,  9 Dec 2026 18:44:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841858;
-	bh=KqMxj6lxpKfIGtg0E4UFOFrp6oy0nM//m3Eo8fjxqpA=;
+	s=k20260515; t=1796841863;
+	bh=FjsFJvBNgBIKmHVNdBRZPhSKH2UG9kwRQQ50ujX1Ypo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ueyx4dtRJLgrM2oJQE3wJH9sGiUpe9IoapR/2joLom9uVZkRir0jFTM5MgwM2f4fw
-	 GF43DUEMtFt8hEMHwbEUHJj4LUHNRgy3bRAaRdDYTwBmC0EUg72J5RQ7BAvPOvkwH5
-	 7MZUckn0CYGbgd5giS7FeeWxpCh45ix+ComTCxLukSXYF1ynyadQWj7BsW/O9QZurz
-	 41QHwiZTjK0Gp7FtvJqLktH55Y4gHybWjXuNW7LHRDgrK3OxTm6DM378n3B8thNxvt
-	 NFf3w6DH3SL/ltiQnNB8eAr5T3lMj1RjaG6i/jIc5yWIYTRUYCW4sPQPdKNWTQNmvw
-	 5E3IyTCEhUyDw==
-Subject: Re: [PATCH net-next 05/13] dt-bindings: net: mediatek,net: fix the
- ralink,rt5350-eth constraints
+	b=LS92thfFggNVIyt4yUWK7GCqhI/mPXoObdTHo4MGylisKzZ8NDBF8oD5FeBRzc5cD
+	 VRXWTns5GNG6iwEV3xKsrPIQouG6m1JGUjZ97P2X2Z+FRbx0UwQkzbzpJo0aOqPuz9
+	 d6iKZ+ucfnPKHilQrBA5VuHRMVI8K5vUIQamWoaGf0pBXvptn+INqXo7nGFVCFDZSO
+	 FOrtkDtimUE5dw3BhBGJ9JZTIuCx61B3vj5EwgCGlVpK9tOAJOgVKxQBDJpn592lQt
+	 MwyaMl+FbITYZtRE7/XQHWipdIQ5/SgaYc8eVjRcQnmz0EACqHJI+8wSQq2EwZYCHU
+	 tQ48Y5NFn5bnw==
+Subject:
+ Re: [PATCH net-next 08/13] net: ethernet: mtk_eth_soc: add RT3883 support
 From: netdev-bot+sashiko@kernel.org
 To: hjf3108@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -51,10 +51,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, dormancygrace@gmail.com
-Date: Wed, 09 Dec 2026 18:44:16 +0000
-Message-ID: <179684185677.3148.688627843199496796@kernel.org>
-In-Reply-To: <20261205172152.3142989-6-hjf3108@gmail.com>
-References: <20261205172152.3142989-6-hjf3108@gmail.com>
+Date: Wed, 09 Dec 2026 18:44:22 +0000
+Message-ID: <179684186201.3148.1096611838253731639@kernel.org>
+In-Reply-To: <20261205172152.3142989-9-hjf3108@gmail.com>
+References: <20261205172152.3142989-9-hjf3108@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -79,172 +79,176 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The rewritten ralink,rt5350-eth branch in
-  Documentation/devicetree/bindings/net/mediatek,net.yaml does not…
-- [Low] The patch is a schema fix ('fix the ralink,rt5350-eth
-  constraints') but has no Fixes: tag.
-- [Low] For ralink,rt5350-eth the patch lowers `clocks`/`clock-names`
-  minItems to 1, but defines no rt5350-specific clock count or name.
+- [Medium] net: mtk_eth_soc: mtk_napi_rx() aliases MTK_INT_STATUS2 with
+  RT_FE_GLO_CFG
+- [Low] The RT2880-family phylink ops do not program the GMAC interface
+  mode, and the RGMII clock skew is hard-coded regardless of phy-mode.
+- [Low] RT3883 RX descriptors go through the netsys-v1 branch of
+  `mtk_poll_rx()`, which decodes rxd4 using the MT7621 PPE layout.
 
 --
 
-dt-bindings: net: mediatek,net: fix the ralink,rt5350-eth constraints
+net: ethernet: mtk_eth_soc: add RT3883 support
 
-This patch lowers the top-level clocks/clock-names and resets/reset-names
-minimums in mediatek,net.yaml. It moves the mediatek,ethsys requirement and
-the stricter clock/reset counts into an else: branch that applies to the
-non-rt5350 compatibles. For ralink,rt5350-eth it now forbids
-mediatek,ethsys and mediatek,wed.
+This adds RT3883 frame engine support to mtk_eth_soc as a new RT2880
+family, PDMA only variant, handled the same way as MT7628. It adds an
+RT2880 register map, phylink ops that force the link through MDIO_CFG,
+GDMA port handling in txd4/rxd4, and RT2880 specific hardware init.
 
-> RT5350/MT7628, under ralink,rt5350-eth, have no ethsys syscon and no
-> WED, and fewer clocks and resets. The binding still requires
-> mediatek,ethsys and at least two clocks and three resets, and allows
-> mediatek,wed.
->
-> Only require these for the MediaTek SoCs, and disallow mediatek,ethsys
-> and mediatek,wed for ralink,rt5350-eth.
->
-> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
-
-[Severity: Low]
-The subject calls this a fix, but there is no Fixes: tag. Should one be
-added?
-
-The rt5350 if/then block with mediatek,wed: minItems: 2 came from:
-
-  bc41fbbf6faa ("dt-bindings: net: mediatek,net: Correct bindings for MT7981")
-
-The unconditional mediatek,ethsys requirement for ralink,rt5350-eth goes
-back to:
-
-  c78c5a660439 ("dt-bindings: net: mediatek,net: convert to the json-schema")
-
-The global clocks/clock-names minItems: 2 came from:
-
-  06ab21c3cb6e ("dt-bindings: net: mediatek,net: add top-level constraints")
-
-> diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> index 6bbd83c6aaf74..a7291852bf65b 100644
-> --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> @@ -31,11 +31,11 @@ properties:
->      maxItems: 1
->  
->    clocks:
-> -    minItems: 2
-> +    minItems: 1
->      maxItems: 24
->  
->    clock-names:
-> -    minItems: 2
-> +    minItems: 1
->      maxItems: 24
-
-[Severity: Low]
-The top-level minimum is now 1, and the rt5350 then: branch has no clocks
-or clock-names constraint. Does that mean an rt5350 node validates with
-anywhere from 1 to 24 clocks, under any names?
-
-clocks and clock-names are still in the top-level required list, but no
-clock name is defined for this compatible. mtk_probe() only looks up the
-names in mtk_clks_source_name[], and rt5350_data.required_clks is
-MT7628_CLKS_BITMAP (0). A misspelled or arbitrary clock name is therefore
-ignored without any warning.
-
-On RT5350 the ethernet clock is the critical "bus" peripheral clock from
-clk-mtmips.c:
-
-	{ CLK_PERIPH("10100000.ethernet", "bus") },
-
-Later commits in this series limit rt2880/rt3050/rt3883 to clocks:
-maxItems: 1 and clock-names: items: [const: fe]. Should ralink,rt5350-eth
-get a matching clock constraint?
-
->  
->    interrupts:
-> @@ -58,9 +58,11 @@ properties:
->      maxItems: 1
->  
->    resets:
-> +    minItems: 1
->      maxItems: 3
->  
->    reset-names:
-> +    minItems: 1
->      items:
->        - const: fe
->        - const: gmac
-> @@ -442,12 +444,30 @@ allOf:
->        properties:
->          compatible:
->            contains:
-> -            const: ralink,rt5350-eth
-> +            enum:
-> +              - ralink,rt5350-eth
->      then:
->        properties:
-> -        mediatek,wed:
-> +        mediatek,ethsys: false
-> +
-> +        mediatek,wed: false
-
-[Severity: Medium]
-This branch only forbids mediatek,ethsys and mediatek,wed. Should it also
-require resets?
-
-The top-level required list is compatible, reg, interrupts, clocks and
-clock-names. An rt5350 node with no resets property therefore passes
-dtbs_check.
-
-The driver can't probe that node, though. For rt5350_data (MT7628_CAPS),
-mtk_hw_init() does:
-
-drivers/net/ethernet/mediatek/mtk_eth_soc.c:mtk_hw_init() {
-    ...
-	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
-		ret = device_reset(eth->dev);
-		if (ret) {
-			dev_err(eth->dev, "MAC reset failed!\n");
-			goto err_disable_pm;
-    ...
-}
-
-device_reset() is __device_reset(dev, false). That calls:
-
-	__reset_control_get(dev, NULL, 0, RESET_CONTROL_EXCLUSIVE)
-
-which is not optional, so it returns an error when the node has no reset
-at index 0.
-
-This patch also forbids mediatek,ethsys here, which leaves the reset
-controller as the only FE reset path for this compatible.
-
-This branch also still allows up to three resets named fe/gmac/ppe, while
-the driver only uses index 0. Would resets: maxItems: 1 and reset-names:
-maxItems: 1, plus required: [resets], fit this branch better?
-
-Later in the series, "dt-bindings: net: mediatek,net: add ralink,rt2880-eth"
-and its sibling patches add a block for rt2880/rt3050/rt3883 with exactly
-those constraints. ralink,rt5350-eth is not in that block, even though
-mtk_is_ralink() covers MTK_SOC_MT7628 and it goes through the same
-device_reset() path. Could rt5350 be added to that block, or could the
-same constraints go here?
-
-One small point about the commit message, which says:
-
-  "The binding still requires mediatek,ethsys and at least two clocks
-  and three resets"
-
-resets was never in the required list. dtschema's minItems = maxItems
-fixup only forced three entries when the property was present. Could this
-sentence be reworded?
-
-> +    else:
-> +      properties:
-> +        clocks:
->            minItems: 2
+> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> index 83a829bfa0ac6..33750f6b5456b 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 
 [ ... ]
+
+> @@ -983,6 +1004,59 @@ static const struct phylink_mac_ops rt5350_phylink_ops = {
+>  	.mac_link_up = rt5350_mac_link_up,
+>  };
+>  
+
+[ ... ]
+
+> +static void rt2880_mac_link_up(struct phylink_config *config,
+> +			       struct phy_device *phy,
+> +			       unsigned int mode, phy_interface_t interface,
+> +			       int speed, int duplex, bool tx_pause, bool rx_pause)
+> +{
+> +	struct mtk_mac *mac = container_of(config, struct mtk_mac,
+> +					   phylink_config);
+> +	u32 val;
+> +
+> +	/* 200 ps RGMII clock skew, as set by the OpenWrt driver */
+> +	val = RT_MDIO_FRC_EN | FIELD_PREP(RT_MDIO_RX_SKEW, 1) |
+> +	      FIELD_PREP(RT_MDIO_TX_SKEW, 1);
+
+[ ... ]
+
+> +/* RT2880 family GMACs force the link through MDIO_CFG */
+> +static const struct phylink_mac_ops rt2880_phylink_ops = {
+> +	.mac_config = rt5350_mac_config,
+> +	.mac_link_down = rt2880_mac_link_down,
+> +	.mac_link_up = rt2880_mac_link_up,
+> +};
+
+[Severity: Low]
+Should the MAC side skew depend on the interface argument here?
+
+On every link up, rt2880_mac_link_up() writes a fixed RX/TX skew of 1
+into RT_MDIO_CFG(mac->id), whatever phy-mode is in use.
+
+For rgmii-id, rgmii-rxid or rgmii-txid this adds MAC skew on top of the
+PHY or switch internal delay. For MII or RvMII links the RGMII skew bits
+are written as well.
+
+rt2880_phylink_ops also reuses the empty rt5350_mac_config(). Nothing
+sets the GMAC interface mode from phy-mode, so the hardware keeps
+whatever mode the bootloader set.
+
+mtk_add_mac() still advertises MII, GMII and all RGMII variants for
+RT3883, through the !disable_pll_modes path and MTK_RGMII in
+RT3883_CAPS:
+
+    if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_RGMII))
+        phy_interface_set_rgmii(mac->phylink_config.supported_interfaces);
+
+That means phylink accepts modes that the MAC never configures.
+
+The skew value is only justified by "as set by the OpenWrt driver", and
+it was tested on one board. The DT cannot change it, because
+rx-internal-delay-ps and tx-internal-delay-ps are not parsed.
+
+Could the skew follow the interface (and the *-internal-delay-ps
+properties)? Alternatively, could supported_interfaces be limited to
+the modes that are actually set up? This code is unchanged at the end
+of the series.
+
+[ ... ]
+
+> @@ -2249,6 +2354,8 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
+>  			default:
+>  				break;
+>  			}
+> +		} else if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_RT2880)) {
+> +			mac = (int)FIELD_GET(RT_RX_DMA_SPORT, trxd.rxd4) - 1;
+>  		} else if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628) &&
+>  			   !(trxd.rxd4 & RX_DMA_SPECIAL_TAG)) {
+>  			mac = RX_DMA_GET_SPORT(trxd.rxd4) - 1;
+
+[Severity: Low]
+This moves the RT2880 family source port to rxd4 bits 26:24, which
+suggests the rxd4 layout is different from MT7621. Later in
+mtk_poll_rx(), RT3883 (version 1) still uses the MT7621 decode of the
+same word:
+
+    reason = FIELD_GET(MTK_RXD4_PPE_CPU_REASON, trxd.rxd4);
+    hash = trxd.rxd4 & MTK_RXD4_FOE_ENTRY;
+    if (hash != MTK_RXD4_FOE_ENTRY)
+        skb_set_hash(skb, jhash_1word(hash, 0),
+                     PKT_HASH_TYPE_L4);
+
+Do bits 13:0 of rxd4 always read 0x3fff on RT3883 when no PPE is in
+use? Here offload_version is 0 and eth->ppe[] is all NULL.
+
+If the hardware puts some other constant there, every received packet
+would get the same L4 hash. Flow hashing qdiscs such as fq_codel would
+then put all forwarded flows into one bucket.
+
+The CPU reason also comes from bits 18:14. If it ever matches
+MTK_PPE_CPU_REASON_HIT_UNBIND_RATE_REACHED, the result is only harmless
+because mtk_ppe_check_skb() returns early when ppe is NULL.
+
+Should the hash and reason decode be skipped for MTK_SOC_RT2880? This
+is unchanged at the end of the series, and it would also affect the
+rt2880 and rt3050 data added later in the series.
+
+[ ... ]
+
+> @@ -3349,7 +3472,13 @@ static void mtk_dma_free(struct mtk_eth *eth)
+>  
+>  static bool mtk_hw_reset_check(struct mtk_eth *eth)
+>  {
+> -	u32 val = mtk_r32(eth, MTK_INT_STATUS2);
+> +	u32 val;
+> +
+> +	/* no INT_STATUS2 and no reset recovery on the RT2880 family */
+> +	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_RT2880))
+> +		return false;
+> +
+> +	val = mtk_r32(eth, MTK_INT_STATUS2);
+>  
+>  	return (val & MTK_FE_INT_FQ_EMPTY) || (val & MTK_FE_INT_RFIFO_UF) ||
+>  	       (val & MTK_FE_INT_RFIFO_OV) || (val & MTK_FE_INT_TSO_FAIL) ||
+
+[Severity: Medium]
+mtk_hw_reset_check() now knows that the RT2880 family has no
+INT_STATUS2. mtk_napi_rx(), however, still calls
+mtk_handle_status_irq() unconditionally on every poll. That reads
+MTK_INT_STATUS2 at offset 0x08, and this patch puts RT_FE_GLO_CFG at
+the same offset.
+
+mtk_napi_tx() only calls mtk_handle_status_irq() when MTK_QDMA is
+set. On RT3883, though, every RX NAPI poll does an uncached MMIO read
+of the frame engine global config register for nothing.
+
+If bit 28 or 29 of RT_FE_GLO_CFG reads as set, mtk_handle_status_irq()
+takes it for MTK_GDM1_AF or MTK_GDM2_AF and calls mtk_stats_update().
+It then does a plain mtk_w32() of MTK_GDM1_AF | MTK_GDM2_AF to
+offset 0x08.
+
+That is not a read-modify-write, so it clears RT_US_CYC_CNT and
+every other bit in that register. rt2880_hw_init() programmed
+RT_US_CYC_CNT from the FE clock rate. The write also leaves bits 28
+and 29 set, so the next poll sees them again and repeats the stats
+read and the overwrite.
+
+rt2880_hw_init() only touches bits 15:8 through mtk_m32(), so the
+upper bits keep whatever the reset value or the bootloader left
+there. What do bits 31:16 of FE_GLO_CFG hold on RT3883?
+
+Should mtk_napi_rx() use the same MTK_QDMA guard as mtk_napi_tx()?
+Alternatively, should mtk_handle_status_irq() return early for
+MTK_SOC_RT2880, the way mtk_hw_reset_check() now does?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205172152.3142989-1-hjf3108%40gmail.com
