@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796805496;
-	b=qtv21Wozix/2UNnRR2BelM6JVeI9M/1r7XMnS5QtT9UW+FgR+y+MrbyrG2z0vzgckkcd
-	 riwxiMj3VMjPo1xUAnugLGs6uC93GU2rHAnIPertF1j/JtU3QlsXpGxc8pH711Gh1kCu7
-	 ywGCCkLWnUfYBo5KiHa627OlYG6LekF3N0NjDPUj/MQdzZLWlbPv/+ZR91fY+hGHciz9V
-	 Z8Szm+uDaGUmk27+AedlF1AsHqFJ4BIesw8aufVB77LxGi3orl2tXBWCScdf3dKhF3Ses
-	 ddQ7aVBaFXO10cb/j7MZzg41GdNPuQZjjPw7BayCw9cJ+LcRstcmi7IbcnCc8qLm2FQ==
+	b=MFfZ5GZVsAKpy2wks0bqt+W3heY2QSUg+L41Dh7nb1ycJQ+rzqR2dk8DiqvTWF2rb/Y3
+	 u3LAEhyrlG7FicDV8bdgsBjjBWzLoPYfVsL7fuZb4bY/prQEih3BF4rJMnARNR/9x8SFS
+	 rrt/XNBLhVhCW30XuvYgTR3UgBj3UHw7Lhl33lI3jUd1/4oi7T/NLIgO6RxlR3cw6hkWo
+	 BUxrR58bHJT6OX+ixCJ2zZkKps0N2wDoHxjkVmIzl88Hj+aajCufRg2Ajo8YZdnkqe9yh
+	 H0oKSqwblR8tK4l1ltnVX5t5V/qR9L3QSgpjusIoo9RXK5jD1U1TKuwqqH1Ubkb6qeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796805496;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8f03ImnVypuUT1TlYkjmHUv3MpcrCdmaUF2nUkuC8rg=;
-	b=JTDnXMMfen334RvpoLijPnRMNx/BltkAk5f12v2aP5QwUZc8Eun1B3U5TfFdpep4Epl7
-	 //0O045YXFFL/CbejA3rqBfrW7GGAF3+d/gdQpKmfJptMoUDg8oiwibuG6sCgSPJCOGQT
-	 hnmwCYUU83NEXH4KgLfW3ewy7HGVdeRuOI/FMU70qzDy46X75Kg1PewEy8/xfGlXWAkFu
-	 TxT9gxbB1akdfLfLMObXlNtC8w20ofIv//ptvhTDiGYGiy37H0ZoJk72+vBN7PcSTj9fr
-	 DyXfq6Z0YlaObptXAm89XXZPfUqLQt1Y/6U71f2TbxrhaIpKWL7Wye9s7SujeK0m/6Q==
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
+	bh=fmZnETiT83F3SLxybP33JVY+t4St0MdXDGlDVPLWKhQ=;
+	b=AoqizvZac1THkAlN0UaiG+TyjKpZlbZ/YN9Y15qaZIoAbiCcaezDwvLgIvrOMiEXs2ZF
+	 vTn9MHZlgX+UARll5VuyA6OCbYjiZ6+5J7CIhUiovNGXoraa9ippArSdjY16uxm1GVxKM
+	 y09X9LnGBZkfy1qOOAfxAbkIPkeidvIfaBxtHawCV1G2G5ZfjCK/i8oG365WB9m8aWmD7
+	 /DQPTcXEDsgRuRARZNiXp/r1embhy10TOhz1BDDS7r2IY3xdVyJI/4Zak8p8SXq2BRS1s
+	 91RuUYI2774Go++g+z8Hii78BpOFxFTAEi3qV/e/M4uAHWokk9rIQHA/0SYGrk/Es4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0NJptmZs;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OgCm5THG;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D2AC606A31D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 08:38:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D2AC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 699FE606A32D;
+	Wed,  9 Dec 2026 08:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 699FE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0NJptmZs
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f0464dd6b6so4450545ad.1
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 00:38:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796805496; x=1797410296; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8f03ImnVypuUT1TlYkjmHUv3MpcrCdmaUF2nUkuC8rg=;
-        b=0NJptmZsHFRA2TqPDEI3T1atDzT8ZoK2Zafp5c9YVOZXBKoywPQM0WXUJIG7e+WN5S
-         NBasAyIQ9nfL7jex8hbS5h4GoSoHWkuBZbn7Ks68d+l/9o9uxIWPy++kzgQx+6c/2ii8
-         Jywx7M3GRiKy0MEq8lIEQXNva6X8l5fKTwmL8YueiPeeIMzKJaB2FX9WqHstvvbrEwaG
-         IKNvaPI7nxQbNKIFsVwCvkEs9irnsOuylkEdzC9YpcEGVfu7tihuJfV5NmKZQFnghVkc
-         HypKWZNInRsB5kBxhIUC46b4a574/Kr+nNgV3HRV7UWmEwgFiH5Zp2FpEbk0dYOlld0e
-         E6DQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796805496; x=1797410296;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8f03ImnVypuUT1TlYkjmHUv3MpcrCdmaUF2nUkuC8rg=;
-        b=gc22jRyTk61V2uTZmF6KJ1yv5oqIt4GP95p0d91Gf22djzAgM7HrvuxINr18nQt4yH
-         oiJOd2GIqadnIjb/i8R9o4MJEcIzoHC/3L6CghdI2ksx6pt0/t6toJnRe9vKGyl59xZn
-         Q5rudqaytJ9e+f8pMO+/qd3Vby3OcDo7r+I8N2rChRpMDmqY7eblGOWBtWeHNQWhQ7Wo
-         VXP6+dfCCvUQlaShLxYVfzzGgDAaMcMdfAcnOg03i266wo0JlvjxBO0t+WBS06ty901L
-         Va+XcA5rl/yB0LeOpADQcm4o/fXLSFxuCCkCUkScnP6PJ+aNLIGt1kZCuv+XWhF+qQ9G
-         7gww==
-X-Forwarded-Encrypted: i=1; AL+hErGf/If4c0bU/03179UCt9M7bXP9niIibEc0FVhRQNz4I1hc6/kDnD5DUH5xiVs8MSvTnZcFnO+zjL7A@vger.kernel.org
-X-Gm-Message-State: AB4q+uHD7pG5SJkq4duF+nxTsWMO+VcPkKvaocl+JPqyU62N7gJkMZte
-	Qf0xaQ7RjGVIPGBFfHG3GDawRoC7AKJdt9G3IFPOb6q3fDuTh7kvCLSI
-X-Gm-Gg: AZFdTZdDUQU3QhFQviAsEwOLxbzVcx6TGzs5ZrdPvJr9vx1dxKxaeCVaRQ77UEON7/U
-	MpXnZfqI04DekoJOPiKh4jERDTilNfGoieGBBlWOhiByIrGa4dADI9R6ng4yE5FJaSiiHXwqLwy
-	ar6A74KO9sHqjwu6ZlEr8ghSLmijIsusDux5WRQvA4NSeCwT5iSOGKs/LehfZ1QR5lKCs8LFHxr
-	2+Ux2TfOKnGr0UHMleZmLzNeg6fKyBGDJdRggXl7Wul0JhcotcWXE382EIRmUxkpiZMw4BmGQGz
-	iz1kNuvBzpHBqD/z0501nOeeqAXZfs5/Sg64YAPFkzfELWooUxrNHNgDMv+GIgNB5yqZ/yX3SFs
-	XtaE/eiGe8UAYr+mFH7SHOQcCSlCvKvzzHXz2ZpRjJvElEJ+jQlZ1R2e47J93ThcCFB5UINgQ8E
-	1kugkb+LhY4iOVMWEUNd8Eaf+NVNR+ttSTqKKOHSfBiUgcqZGUr8wrmZ9ya6dlzO6xhiayOUXTK
-	gbD+VMElDcOv4TgM5wsUFfP/Ioy21sRKhaahzE8WYpw+i+JYOXBz9RViVKzBFjuvvOzhaZurERT
-	ooyFfQReEZWEdbrDbOp1wlAEKzjlyAaKmSmOg47KKHPIYlEVknD6s/oSHROH6huGOH9BU8l4KWP
-	ccVy9
-X-Received: by 2002:a17:903:4b07:b0:2ed:38c0:3328 with SMTP id d9443c01a7336-2f42c5725fdmr18141175ad.28.1796805495582;
-        Wed, 09 Dec 2026 00:38:15 -0800 (PST)
-Received: from [192.168.1.81] (cwgw.codeweavers.com. [4.36.164.2])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c334798sm11739045ad.5.2026.12.09.00.38.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 00:38:15 -0800 (PST)
-Message-ID: <6fefb016-d6bf-4a4c-a767-7a9333e44a77@gmail.com>
-Date: Wed, 9 Dec 2026 16:38:06 +0800
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OgCm5THG
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id EFBFD4E4184E;
+	Wed,  9 Dec 2026 08:38:08 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B5892601DE;
+	Wed,  9 Dec 2026 08:38:08 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B2DB911ED065C;
+	Wed, 09 Dec 2026 09:37:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796805486; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=fmZnETiT83F3SLxybP33JVY+t4St0MdXDGlDVPLWKhQ=;
+	b=OgCm5THGQiwMFALrHn6fsV1Uz+z+2Qh7iQ+flTR9+l65b9Ej/cRWblxOFOalFBjNHy5Alv
+	iysC57HIZFq0vr1S230jMv9MQ7adULmy/HQdSnW9aZldPk3xoFM2qxT0IAZvui1au1m+Gq
+	nDINftGCXzTb7hHpIUhxz+eIF6R6Di0OP5Jhb6xRY2NTVyoj9g6ors2XaaAkN1s5CKuApT
+	fiE4EG00hXtzsTwmKqdiM6Ja0XO5LYtm+YE92vSwA27XspA2N5eVHLQbr4oa/n33uzSPN6
+	AwBWYzFlFkU5OkiyNGLKZkP+rD4GxTMAj5rjaQ+vtogn+8hkOWy+bgK3XU/jSQ==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+To: Rob Herring <robh@kernel.org>
+Cc: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
+ Tero Kristo <kristo@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Siddharth Vadapalli <s-vadapalli@ti.com>,
+ Andrew Davis <afd@ti.com>, Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, thomas.petazzoni@bootlin.com,
+ Chintan Vankar <c-vankar@ti.com>, Abhash Kumar Jha <a-kumar2@ti.com>,
+ Thomas Richard <thomas.richard@bootlin.com>,
+ Gregory CLEMENT <gregory.clement@bootlin.com>,
+ =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org, stable@vger.kernel.org
+Subject:
+ Re: [PATCH v2 03/22] dt-bindings: phy: cadence-torrent: make cdns,num-lanes
+ optional again
+Date: Wed, 09 Dec 2026 09:37:55 +0100
+Message-ID: <vu8NViMlRySeCKjr0_25CQ@bootlin.com>
+In-Reply-To: <20261208171801.GA972052-robh@kernel.org>
+References:
+ <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+ <20261202-phy-cadence-torrent-ng-v2-3-0b493387347b@bootlin.com>
+ <20261208171801.GA972052-robh@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,31 +94,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: chris.obbard@oss.qualcomm.com
-Cc: abelvesa@kernel.org, andersson@kernel.org, conor+dt@kernel.org,
- devicetree@vger.kernel.org, konrad.dybcio@oss.qualcomm.com,
- konradybcio@kernel.org, krzk+dt@kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, robh@kernel.org,
- srinivas.kandagatla@oss.qualcomm.com
-References: <20261205-wip-obbardc-qcom-t14s-gen7-drop-stdout-path-v1-1-02b7dc78df30@oss.qualcomm.com>
-Subject: Re: [PATCH] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Drop
- serial stdout-path
-Content-Language: en-US
-From: Kaipeng Zeng <kaipeng94@gmail.com>
-In-Reply-To: <20261205-wip-obbardc-qcom-t14s-gen7-drop-stdout-path-v1-1-02b7dc78df30@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Christopher,
+On Tuesday, December 8, 2026 at 6:18=E2=80=AFPM, Rob Herring wrote:
+> On Wed, Dec 02, 2026 at 04:08:48PM +0100, Benjamin Robin wrote:
+> > Make the cdns,num-lanes property optional again by defaulting to 4 lanes
+> > when it is absent from the PHY node, restoring the behavior before it
+> > was made mandatory in a previous commit.
+>=20
+> Why?
 
-I have tested dropping the serial stdout-path from the Acer Swift Go Pro AI
-(SFA14-11).
-The device has no user-accessible UART, and I can't see any issues after
-removing the node.
-Without removing stdout-path, booting with init=/bin/sh leaves the console
-unusable on the panel, and removing it fixes that.
+I am confused. Because you clearly confirmed to go that way:
+https://lore.kernel.org/all/20261201205904.GA3870511-robh@kernel.org/
 
-Feel free to let me know if you need any other tests, or if I should
-send a separate patch for x1e78100-acer-sfa14-11.dts.
+Or do you mean that the commit message should be improved?
+=20
+> > Fixes: 074e99153594 ("dt-bindings: phy: cadence-torrent: Update Torrent=
+ PHY bindings for generic use")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+> > ---
+> >  Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml | 1 -
+> >  1 file changed, 1 deletion(-)
+> >=20
+> > diff --git a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.=
+yaml b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
+> > index 9af39b33646a..827f76e5edba 100644
+> > --- a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
+> > +++ b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
+> > @@ -129,7 +129,6 @@ patternProperties:
+> >        - resets
+> >        - "#phy-cells"
+> >        - cdns,phy-type
+> > -      - cdns,num-lanes
+> > =20
+> >      additionalProperties: false
+> > =20
+> >=20
+>=20
+
+
+=2D-=20
+Benjamin Robin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
+
 
