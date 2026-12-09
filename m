@@ -1,45 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796853807;
-	b=Q/4M4P5ilkBe9LCGIv/X+mRkma6B4h0EzgS1vI08wI4fgfPnvPGXsX8gHxaK2ZPcbVva
-	 pgG+fxD2UYotprPcy5PELmAZ37fKDZcfMPsZhTkwc5v4dAzDFHqu4FZvSOFIDMy3lsK0C
-	 dOs4AN1SoHCHJkgP7fXrNE3VYACDy6OnZmFJpVeeo7iyQ/47YvpGdsVP9k9loHZmhgPAr
-	 i8nit/8RRA2/mxgfx9murJQpF+7phBwxe8YBSsHHhJ3+Vcw61FDTruqMeeO9TGZV4a7kE
-	 y/ZmAFwn2S6NlFop+S396XIyLWMstmrB1yIZRYirBd4jfHToxHnhpF+pFruuhoFz/YQ==
+	t=1796853910;
+	b=tfmBMVoT6Q+65lqcjyWw1YKaPgyF8a/RAfVOmLzq/lj5jUNlsptg6qINwmKSsMlVZFp9
+	 3+govHin0c0xHReSez9S/itUSorgpLjR5BUNxWGwy4iBufYnc/u1it6z7nQhSPzggmWn6
+	 +CRDGn6qy7MGJZD68z07qnZ6iCShvK9YfDwFGFcqBX9fsLueoYUA1gPvARC0xGrIxdcT0
+	 wkg9F2XjRKawRyOtLwkMd9NJ++6ZebDz600c066r1/Jbyy5u6umcgKjSdQvCkIxXS+MHn
+	 ZIywbbMJYG2GbpyA3WsBTVsg+IFtHvkVofGhcNlrzXHeFAarT1mjHjFuWOnG1EDgF1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853807;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=sZRmfC/WIsYW47e3oRzhtRpyVXWbRwQ8Ik04gOUbgh4=;
-	b=zOOUtDdXNJTdKWAQHD/sgqv4sg/dvJBSWOqKqLRS0x1S479gAYm2fdRYPpk6S/a6jDKc
-	 LwEfG9TKeLw7sO/c9YDSZY9o2pVPfXidXSBi7eF60Gj518fMtShGTaHywP1LTpVojGtzN
-	 w4Y7ldd5LolYNCEDJqswoP7CmlJ7YFZLXc5K4aOoxAvWqWsjqTK3P/E1Nei/O5utWCST3
-	 z4ac71Qa4AZAhVsba0lIiPPPrj/LEYWSxaQ4Ux3QjayvVyEIWWQgYbgnXedRwiqpeabaT
-	 oDcFrrxeW3tgcRgUP0XFUoCLsgZy1JzZPHNGIwqLuoQonRdEQysd9x93Q3wZTWkvDoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853910;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=dM2l2shTlI0blbJFUJAmcOE9IQ+RJOEBYHAtUNZVkls=;
+	b=W6W+IEaCBzJtMt2FeFtAJVttsPAihSKkrtGgFEedVddbx1y53Dr9DJ5smprtqM/esq2/
+	 Avr9hw+iUP2NRla7t22PQHFkbyCOj+HIueAf4v0NkQLHccrFtRf/Rm3p29ctbD774QD4F
+	 ulAAHNgO7eSdy5fGx8ZdZLA5+vojPJJZGQChoWRBjB3MMR1BKTgVywJsg92Czw5xcn63E
+	 cT8lWB47+/Zc6DWif6N0T/gaLe1aYOG86ns8efpm9lppPZK5G755J4uuCUYG89OXyBqIS
+	 gNMFZgoXBhW9ARlafSlJMFsEUy24hmof6zpsGu3UD+GiHdHTZPHSPdlF/2F1uJNlV3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+392Oao;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kv9W6FPF;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40ACF606A31A;
-	Wed,  9 Dec 2026 22:03:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 180C4606A31D
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 22:05:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 180C4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+392Oao
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3409C1F0092B;
-	Wed,  9 Dec 2026 22:03:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796853807;
-	bh=sZRmfC/WIsYW47e3oRzhtRpyVXWbRwQ8Ik04gOUbgh4=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=j+392Oaor5vXxvZFcHj7xgG38kn8MfzqDJqhszGLEQjInE2M5QImd9bjEvLPq7w23
-	 jsnM5G9QRSenjFm3MlXPQPAJeagP9RGgghDctn/W1ivWmiRt/FG//Mv4s6y8giiFmu
-	 w5V/wwBqtioPbqU73+w8IqHQRSuqRPKIjrngKOUFEWXaw9oURGCgH10fF6xxCgFNys
-	 z0pzKWHAaRk5JAYo/7IYBFKPm/wVJlFLsBuPyk6XsIVtARr7RrionZamehjALkYwvw
-	 urSYdp9MbaDpACftNzpr7rm/AP4ihmWUEfq8Q8/GgxiHZ+tFvDRCAqJ+x1ofiNlTEG
-	 expd7QBaS9inw==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kv9W6FPF
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6ae305e3bd9so2375058a12.0
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 14:05:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796853908; x=1797458708; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dM2l2shTlI0blbJFUJAmcOE9IQ+RJOEBYHAtUNZVkls=;
+        b=kv9W6FPF88cWY2T3H5mA37UWVI7+SKHnoVhhViEEyI03p+UCaXdExLpWmyMz+LU4Y4
+         rjDp9dzEmyRjSrYLO8XrM1ZqmAthcIOK7bHkZYxkMHFhGQ8HsQMw8W2D83YVsOOwnO8i
+         AbdFzNKCW6kgzOKY08GecGY3W5fVcnf+pNgNxcB0UfZtT5WqARyD8lMZErSCQQb5rgdG
+         YMRRAaDWGqa5Q+aZGO2KzOkqeeqtKFVhV/Nso/KlrzueHkQUox1xZRbYbI1NSL+l+y+P
+         H5JVQwfIefiJfxk892cV2AzwuhSh+c7gtZtb8nqyTVjYJBMbQW8MWFl2Z4vZY90kn3br
+         u9Yw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796853908; x=1797458708;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dM2l2shTlI0blbJFUJAmcOE9IQ+RJOEBYHAtUNZVkls=;
+        b=FwGjAkXvlavhEfAOqyDXXDAKeQBGEyfY54opfbCAAeIjFpvPHoW1Gw6UJspmVwZZO0
+         gJBOEN7BNxbCvjbgvlcShXEtl04oDpp9R3Q+we1YSKw4w/VVbnITZf6RCBPwLO2jAgk8
+         wzE9aoOngoM1ir+Pj/ITSHwkT+LTuPjgXFTHgEjk9eRLqCgpMoHHCij8WJhGbI4gnUYN
+         Ww6PQiXifOHGCLyrjhAA9ZWZtIgfVL6vIrqUj2PcRqSzbHdu6xT621Mw7iA0iXj5UZNr
+         yy8tSpPu8Tl28upqfItZpYdKDpE3AfBvmzMljMrumN0KqQrYSvKhVWXrTPyA2v90LPcn
+         CRsA==
+X-Forwarded-Encrypted: i=1; AL+hErHDzR/VUf7jlykiynplfCL6sdzFDrjEXR7n+lEtferr3t/EdmAD8MNCoCmysyFB8YE5h85tzdYwigzx@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbB7GQMFG7kKxnlpRaoH/BBqykmcQpQHOSrAnJdfjXbGMgQqyt
+	O/HkKsLlGg7KQbi4dQfuwQqv/A8gxIYBMW21D+o3VzVoBaq2Yko0FGGQ
+X-Gm-Gg: AZFdTZfzjgWkd0rNZ2rWpXK72994+fFR8xi70KFLb18T7o56/ljVtnSXh5z+8UpQapi
+	4tKcbj7UggAw1zXv271ULt4eYUgOBfcKdhb/B6TktBGdQ6KalTB/cde89YC1u/37H6HOx38CxB0
+	sJau6NzDeSbSmtA9EUiiTPigl3usTv34BDf4Nmd7YoU08Qr0T1uxTVjlJ/CANFpZekTglTKJcuh
+	+YPrycyzUOsgxOFoxYsXGiIvwNJL8jyZNDYA+qulAF1Bk80zo7SXHqgpS7zR2B5vbgpUWv1wugB
+	D79g+HrK5f0is11wbBWbT+hkdx7p7o9zq/0BV9twT+qOJVjzwtOKpZCZzjXJ0kAsXnGBX+6TkgP
+	tnZB0k+aikeoI8pP93MTezTpEjmkijZhkNi64223B/LirMctzkiT/W01gJyHtlv48eJya/aUqxe
+	rlGKoHq/frKtALIBig7MRuZ9bqsIQFAvyEr+73XndHPEeuSjPA90R95hWbG4gydxJz20Nhyll6s
+	/Nzxe6QbBkKI1cBA9F5N95tiiAa+cUvcJRQ9bdQYMen461Bq4ErREAk+majA9DrCZ9gNsJojS6B
+	SWpaJMn0ts6XWQF4Hj2lgVUCaV1/Ixz98JnlQ10VhOjZTFFL4nYkCbwgZOW6rygF3DBuyfHZw9g
+	=
+X-Received: by 2002:a05:6402:f:b0:6bb:9224:d502 with SMTP id 4fb4d7f45d1cf-6be65e5a7b3mr1817986a12.37.1796853908516;
+        Wed, 09 Dec 2026 14:05:08 -0800 (PST)
+Received: from localhost (ip-084-119-181-099.um24.pools.vodafone-ip.de. [84.119.181.99])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be6cafc0ebsm1118259a12.21.2026.12.09.14.05.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 14:05:07 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: William Zhang <william.zhang@broadcom.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	Linus Walleij <linusw@kernel.org>,
+	Jie Feng <hjf3108@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Ray Jui <ray.jui@broadcom.com>,
+	Scott Branden <scott.branden@broadcom.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	bcm-kernel-feedback-list@broadcom.com,
+	devicetree@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 3/4] dt-bindings: arm: bcmbca: Add ASUS RT-AX56U
+Date: Wed,  9 Dec 2026 23:04:57 +0100
+Message-ID: <20261209220501.433663-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAHi4H7EHJEoXvEALrLZ4u_O8zTR4xXpTD6dDpKmF748qbBGJ3Q@mail.gmail.com>
+References: <20261209080629.24676-1-wafgo01@gmail.com> <20261209080629.24676-4-wafgo01@gmail.com> <CAHi4H7EHJEoXvEALrLZ4u_O8zTR4xXpTD6dDpKmF748qbBGJ3Q@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -49,102 +116,29 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/3] regulator: Add Maxim MAX17135 driver
-From: Mark Brown <broonie@kernel.org>
-To: Michiel van Beers <michielvanbeers@gmail.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, 
- linux-doc@vger.kernel.org, Andreas Kemnade <andreas@kemnade.info>, 
- Pablo Mazzini <pmazzini@gmail.com>
-In-Reply-To: <20261209-max17135-v2-2-83c7d4e04dba@gmail.com>
-References: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
- <20261209-max17135-v2-2-83c7d4e04dba@gmail.com>
-Date: Wed, 09 Dec 2026 22:03:18 +0000
-Message-Id: <179685379814.65207.2456386783788588697.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2454; i=broonie@kernel.org;
- h=from:subject:message-id; bh=tmkjJqWfivRpLhaBGm2vsSUlIlZHvQBimuC9j43HWrA=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlL6gJTGc8f/xvWv/eGu6kiUHH9M5+Zi9XkdioGF0WF
- fjeqUqio5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABP53sXI0Chcufl/WK/rx7gQ
- Lltzo3iR3ptLGrfayZkZaH4p+GfIwMjwxOJnZqG65TXTN9+kpL/sb5rifXtL6dXbZ8uesiQ5zSx
- jBQA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-> Add a driver for the MAX17135 E-paper display PMIC.
-> 
-> The display rails POS, NEG, GVDD and GVEE share one enable and one power
-> good signal, so implement them as a single regulator, vposneg. VCOM is a
-> second regulator, supplied by vposneg.
+Hi William,
 
-> @@ -0,0 +1,646 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Maxim MAX17135 power management IC for E-paper displays
-> + *
-> + * Copyright (C) 2026 Michiel van Beers
-> + *
-> + * Datasheet:
-> + * https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17135.pdf
-> + */
+On Wed, Dec 9, 2026 at 08:51:57AM -0800, William Zhang wrote:
+> Sorry for the late response but 6755 is the same chip family as 47622,
+>  I suggest we don't create new entry for 6755 separately.
+> Can we update the existing 47622 entry and would the following work?
+>           - enum:
+>               - asus,rt-ax56u
+>               - brcm,bcm947622
+>           - enum:
+>               - brcm,bcm6755
+>               - brcm,bcm47622
+>           - const: brcm,bcmbca
 
-Please keep the entire comment block C++ so it looks consistent.
+Yes, this works. I will do it like this in v4. The board compatible
+becomes "asus,rt-ax56u", "brcm,bcm6755", "brcm,bcmbca". I checked that
+nothing in the kernel matches on the "brcm,bcm47622" root compatible.
 
-> +static int max17135_vcom_enable(struct regulator_dev *rdev)
-> +{
-> +	struct max17135 *ddata = rdev_get_drvdata(rdev);
-> +
-> +	/* VCOM is panel specific; a default value is not calibrated. */
-> +	if (!ddata->vcom_programmed && !ddata->vcom_calibrated) {
-> +		dev_err(ddata->dev, "VCOM is not calibrated\n");
-> +		return -EINVAL;
+dt_binding_check and dtbs_check are clean with it. Because the binding
+changes, I will drop Conor's Ack on this patch.
 
-Should be -ENODATA (see set_machine_constraints()).
-
-> +	ddata->pok_gpio = devm_gpiod_get(dev, "pwr-good", GPIOD_IN);
-> +	if (IS_ERR(ddata->pok_gpio))
-> +		return dev_err_probe(dev, PTR_ERR(ddata->pok_gpio),
-> +				     "failed to get pwr-good gpio\n");
-
-This suggests that there should be a dependency on GPIOLIB (with an ||
-COMPILE_TEST for coverage).
-
-> +	/* Start with everything off, also after a warm reboot. */
-> +	ret = regmap_update_bits(ddata->regmap, MAX17135_REG_ENABLE,
-> +				 MAX17135_ENABLE_EN | MAX17135_ENABLE_CEN, 0);
-
-The regulator API rule is to leave the hardware untouched unless given
-explicit permission to change it by machine constraints, why are we
-deviating here?
-
-> +static int max17135_resume(struct device *dev)
-> +{
-> +	struct max17135 *ddata = dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	/* The chip reloads its NVM presets if it lost power. */
-> +	ret = max17135_write_delays(ddata);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_update_bits(ddata->regmap, MAX17135_REG_DVR, 0xff,
-> +				 ddata->vcom_sel);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return regmap_clear_bits(ddata->regmap, MAX17135_REG_CONFIG,
-> +				 MAX17135_CONFIG_SHUTDOWN);
-> +}
-
-I see that we do not have a register cache or otherwise restore most of
-the state (eg, enable).  This will go badly if the device lost power
-over suspend, we'll have software state out of sync with hardware state.
-
--- 
-Mark Brown <broonie@kernel.org>
+Thanks,
+Wadim
