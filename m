@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834885;
-	b=n195pl5LxLACp8/1apYtnL6scczE+YVq7Kio7kZ3P0k7wezSv/EWUC9TID7s8xB7YVmC
-	 D3XfQGaoCDxJ0UJK/sNAsud+6ZWL098DtGzaSRJoreOn7KVnj1KThD44eNOkDpK9UMR87
-	 BiO0rYWY++Mpoq0F4PgFHi1zI15wFFg54lOZRSjUyDmD6bnfrM3Yck53RnF1vqNtPzDLO
-	 wCb136+DNBIugXQysDsFzvqgn5iMkS+mKwv43zKHdjRU5LBquWx4V3fVpzx400HzwpEAM
-	 lsKaGKSPlOjBmCG3dN+QaXRL0LWVhxR2vOXEMejp9hx0gGtN4HJo46ClEgiR8HUdO4Q==
+	t=1796834940;
+	b=CkKzMCKGpN1UKDDoSg0SzVTRCzggpS821csm2z4Mvdo5jnWFhZlMRJ4VI8u3eujXfhfQ
+	 7nZCqg4u5ZKmspwFYIacENnsuWzgWRQPFGFYmXVUHRxJX2wavuV306Ag1bnPjub5/H/9M
+	 9xCii+jzmwhf9dPI8l2pM7o1LzF4rMT8KzipCC5ZFUQf4VN1PHwoKQWJsOLKayC46zYwE
+	 ZRuOdUKlnWhx4bd8D4Uim7iVODpMdXpGfT50Yjv8OTVvrVRpv7e4UG0HoJQYNHCrR0e6c
+	 ltePqNXMgCqZylobMLv1iCVFbMhVGmDu0B22guvBicY9YZwFU5hhtDzwjsT8zy2m88A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834885;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Gr3RZJD9vmr40GM1RdT+UxA0WyBbTcckvl/tQSdltdE=;
-	b=txQwEDunyFp1KEZnGlf6gKHByRmI1rlmpo7SOYL2XMfCqwlgYj7DVhhq0MBP0kH8jNPv
-	 P5QluLZNy+qo5MfL9NwPuaqtx/2kcFIfTq0sIgfeHQZlGzNmgQ+J5WYnvCttRrDbMVtGH
-	 qFdGuu54v5mrQ/NtiVZt6kPQ89q8YlcqEcc1cf106TTOhGCydAPusDF77YPR6BYWWs+Nu
-	 xhRi/ykYoWoEz4hzkRE/SXc7Vh1OAoLlw/qEAjvPD9sXPzvPtqYuNE2QlYuKV0hyRk3du
-	 +oPu3ZINaF40v0FyZdif91cx1SLh9WEi8PVamsZvvVrjholaASK6owHqaV73l3S8dVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834940;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=oqzdWHo0ymyIwhL1e3gDTDZmGSARuFS5rxXvpbaHEKs=;
+	b=geuJ2N0IHGH9TTHGV/o7CXqFrd6jzo9P6QuIgKVzrxzDWuf+PEpzFR7xV5zZ4AzmepfV
+	 r3rE7+TsedPxNIoiC76ObzCKsKNjtk68mTsuOArdf1qtotbijmwU6yTHAeRIohjYHZXNy
+	 OhdZPRXclSmavsMn5KMYW0lGxPk07lJOUcQOAzJV/TZicikUU1N9YyAYQ7qPOb25Jabl5
+	 ir8raloTd/8Xh3K39SfpZ5+rg1vHMU2iRjTIOnB/YLP3o9R2FxrmnEqSyGFE3k7NrLczY
+	 ofpdrYWqHFWyEID6FStKIa5gYStTNAb8lg/unf29hbal2a+IJa5gPsbz1v5IILcPcTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b="r9VdTBf/";
-	arc=none smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/BJbRJB";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B97D606A33E
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 16:48:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B97D606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA93606A31D;
+	Wed,  9 Dec 2026 16:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=r9VdTBf/
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-71b47eede22so628939eaf.2
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 08:48:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796834884; x=1797439684; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gr3RZJD9vmr40GM1RdT+UxA0WyBbTcckvl/tQSdltdE=;
-        b=r9VdTBf/nQm5JPNVVy4FuE273Wfi9vCiOC7v2IL6PPm7o+RV+QRghsfciejPAdQrtc
-         HS7kyK/GnK4fgC/BaACzduaPZLhOAF7TNus1O8uWPKxUPfsATgxwHeuY+/TFaObsAREv
-         O++sPfkExOnBFdEQosVq2Sn7lM5IIVMWRmgPWgU1s32Sb0PSfL8RKcGEK5YL9Jii9nx2
-         ZZTsx1gD91+BCTwioH4uAq/WCTSdwU9wQroTDRkMEK2zQ7yGPrAnEbnGZu5qFEtLnbXu
-         ERJDBEfj3MmtxzfXUKxwReZ7/hcRTlXQNbh4SjL9ACg40PMFTlmsEHAS0zY1mIgssI88
-         jh8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834884; x=1797439684;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Gr3RZJD9vmr40GM1RdT+UxA0WyBbTcckvl/tQSdltdE=;
-        b=hKXEUSl4hDj0hZQt54rYnKMgkpL35t4Jbi/hYO+n2ioosYEpwgHQVe3p3Lzi5zugEK
-         1u5ogfkP2po/b+oiz8vKagt/+fkOdKR+WI6FD+w3mOcfDw4FQxIEh1iVGtGNsbJnnCcS
-         rsqd/FLgAOwNKckk36ig1TxGqSG5mdOxho4p6gtZsooF4RL40+9q1OmJ5p4dX9GtOm0E
-         mIIxwxakhdKaIuHdchkQcK59e1piVXXjq56Vq5HESJYchGa5uwkMgHzHLVaUpQFBNziC
-         DyyutYQcM5BzUiCuaVdqq2UUmgn4WTVqsoGPQU+lGcIQIc/l2v6pzsmgyaQrTmlvwOZi
-         9pVg==
-X-Forwarded-Encrypted: i=1; AL+hErGQOHhOpqMMcKQFQUUVM8sCB0NQqF8CNyRU4Br00iaxfzD8mRui/JJEN2hUtYn1ldVOcm+tPraKgaBy@vger.kernel.org
-X-Gm-Message-State: APuU4Z8y0eVKMvZis3I8kULtk3621DBDpmEXbyYJDDmeYb/lSnSd/wXT
-	jFNEQ4JAXkH7pN5EXTIgYW2gEkob1gjjiIpmo2Mn5V5XqSzd4lOibU8PhlN9u+e/PKE=
-X-Gm-Gg: AZFdTZeZBIUqaS6x+PNhBhkCwcIt/xl8RNWYOB69O3MansTU+3uV7kj9oqDCwSvsVzc
-	r2eCsfCb0WLeDWizGut4MWkkFM2z4cpLpZreu2rQOMHorJsWiWSEr8canbzsRk6JAMkzGjQ87On
-	w/510GfbQyXe0fR1+CL2Khga/bX7I77Lk2izdE2fUFBC29RmNCdnJWrDCMGShTBottElXeZ/TKK
-	iJE89veaPFptUytN+2//pXCezaE2LMs5yderKjt8MLVme/2Mjzeh3RPAhF+fgljrZFwTZ11DUJJ
-	MfQiW1mYqG1erThuW7j41S1PGK/y92E76N9/eltj3iba+X48f5lSJnsZr0aGX0ivjA53RF2hWde
-	OX17vBUKlqtSuCwNPUS0hzgt8GbdAtRHnW5Y7SN/pWYNqEe6CCyxBNMSvODWu6dyjaLzS4rpGPD
-	iPJqjnvXUzYQVGLrWdzcZiVxc/HsOXrPddBrxIYDUxeBfcw312kv2TqvUmpyaCOwBzkFgQlfZMe
-	0NyztBTwu7lTsjaGZfKlYUJG5Ff/gWSvPot12wYJRm74lnnTgXQgUSYd0T7YpqSbYPhlBxNlyjM
-	4rIs4WAaBJ1yhToiWX+ZEWWQl3kANKb4
-X-Received: by 2002:a05:6820:c7c5:b0:6dc:e1c3:b2a7 with SMTP id 006d021491bc7-71c29a5cc1bmr1857076eaf.74.1796834884147;
-        Wed, 09 Dec 2026 08:48:04 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d47aa27sm2920592a34.0.2026.12.09.08.48.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 08:48:03 -0800 (PST)
-Message-ID: <3e591ef7-41a6-4171-a4d5-d8b4e18ff34e@riscstar.com>
-Date: Wed, 9 Dec 2026 10:48:02 -0600
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/BJbRJB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666FB1F00936;
+	Wed,  9 Dec 2026 16:49:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796834940;
+	bh=oqzdWHo0ymyIwhL1e3gDTDZmGSARuFS5rxXvpbaHEKs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=U/BJbRJBpFl0YhcPNTlHDiS6YfC0rsPK31nYa6v+7btCfAgI3GT8C5y0OOpjjKqKT
+	 Co1ymRc7x2zENNuWr8dLte/HNXuBzA8T4eecac79uFKVT/4q1DmJqcijeQxuKRpSX5
+	 MuZh+vhGjSXONb5wFmmLibMN+l4J5oU48Q/yXdcmvSDmgIPraV2HJBDjaZ573RQ5m3
+	 z3/jDUxJTZt7OhNTOmUoZ+lmeAATmd+135UC/SCU9MBDmdIF3aSUQgEVBU8poX8e+R
+	 M0XwMhEy+/agHitYDkCmrDtlVxM0RjKA7+/hXJReP7N/Ph83kvl5Eej/q9niMyEQKc
+	 jsCWtzik0LcAQ==
+Message-ID: <sashiko-outbox-259186@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/3] hwmon: Add Maxim MAX17135 temperature sensor
+ driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Michiel van Beers" <michielvanbeers@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261209-max17135-v2-3-83c7d4e04dba@gmail.com>
+References: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
+ <20261209-max17135-v2-3-83c7d4e04dba@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,35 +61,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
-To: Rob Herring <robh@kernel.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, bhelgaas@google.com,
- krzk+dt@kernel.org, conor+dt@kernel.org, daniel@riscstar.com,
- mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
- linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Andrea della Porta <andrea.porta@suse.com>
-References: <20261105212412.591931-1-elder@riscstar.com>
- <20261105212412.591931-2-elder@riscstar.com>
- <179665171109.82809.12982423677725704055.b4-reply@b4>
- <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
- <CAL_JsqKXYDCDQpYu-uimOHpXhdprwW80fEQrU4gUjeS+tnMDpA@mail.gmail.com>
- <axeNsj2UpTgSCjji@debian>
- <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
- <73a5a2e7-d772-4401-a2cf-479d8624c6b8@riscstar.com>
- <CAL_Jsq+xz6oywHrGe9evnh66ggCSuoGtRGfUZ7QL=3P2Px3CrA@mail.gmail.com>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <CAL_Jsq+xz6oywHrGe9evnh66ggCSuoGtRGfUZ7QL=3P2Px3CrA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Wed, 09 Dec 2026 16:49:00 +0000
 
-On 12/9/26 10:32 AM, Rob Herring wrote:
->> dropped
->>       in the pci-ep-bus node name for a bus that supports
->>       multiple BARs.)
-> You will find that that gives warnings. If you have 'reg' or non-bool
-> 'ranges', you must have unit-address. When there are multiple entries,
-> it should match the 1st one.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] hwmon: max17135_hwmon_probe() never clears
+  MAX17135_CONFIG_SHUTDOWN
+--
 
-OK, thanks for the explanation.	-Alex
+commit a1e74ac290c2b57f8c16771cad329da3adcf645e
+Author: Michiel van Beers <michielvanbeers@gmail.com>
+
+hwmon: Add Maxim MAX17135 temperature sensor driver
+
+This commit adds the max17135-hwmon auxiliary driver to expose the die and
+external diode temperature channels of the Maxim MAX17135 PMIC through hwmo=
+n.
+
+> diff --git a/drivers/hwmon/max17135-hwmon.c b/drivers/hwmon/max17135-hwmo=
+n.c
+> new file mode 100644
+> index 0000000000000..c49f98e8c8e35
+> --- /dev/null
+> +++ b/drivers/hwmon/max17135-hwmon.c
+
+[ ... ]
+
+> +static int max17135_hwmon_probe(struct auxiliary_device *adev,
+> +				const struct auxiliary_device_id *id)
+> +{
+> +	struct device *dev =3D &adev->dev;
+> +	struct max17135_hwmon *hwmon;
+> +	struct device *hwmon_dev;
+> +
+> +	hwmon =3D devm_kzalloc_obj(dev, *hwmon);
+> +	if (!hwmon)
+> +		return -ENOMEM;
+> +
+> +	hwmon->chip =3D dev->parent;
+> +	hwmon->regmap =3D dev_get_regmap(dev->parent, NULL);
+> +	if (!hwmon->regmap)
+> +		return -ENODEV;
+> +
+> +	hwmon_dev =3D devm_hwmon_device_register_with_info(dev, "max17135",
+> +							 hwmon,
+> +							 &max17135_hwmon_chip_info,
+> +							 NULL);
+> +
+> +	return PTR_ERR_OR_ZERO(hwmon_dev);
+> +}
+
+[Severity: Medium]
+Should max17135_hwmon_probe() clear MAX17135_CONFIG_SHUTDOWN in
+MAX17135_REG_CONFIG before registering the hwmon device?
+
+In drivers/regulator/max17135.c, max17135_suspend() sets
+MAX17135_CONFIG_SHUTDOWN and only max17135_resume() clears it.  After a warm
+reboot from suspend, the sensor stays halted and temp1_input, temp2_input,
+and temp2_fault silently report stale values until a suspend/resume cycle.
+
+Clearing MAX17135_CONFIG_SHUTDOWN via regmap_clear_bits() during probe
+(here or in max17135_probe()) would ensure conversions are running.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-max17135-v=
+2-0-83c7d4e04dba@gmail.com?part=3D3
