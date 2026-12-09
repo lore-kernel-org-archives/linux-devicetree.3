@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841792;
-	b=jTUJUVln9BIw3o46sxwM9KVvpj75ty2QoTqSOpuTfu2zXCj0Ib8OGyFt98N7madxhP/C
-	 pBaBZpZVEMceLpKp7Ugy145D2JlAteNVRwcpZy4KW/Nq1xftsWVgw+cA2syXdlcTxmFQq
-	 zGth9jMfzJS9szrh4xrbx8Xy7v1VkHSseuf4Qm5Ou80yzK5meg1BtUviuxW6wUI3YLh5w
-	 IGJAfLi6yMWAPrp0chlcbYtVVN1jDsEIPUygBKpj5w4iW0OlTjZrkVuyyVUDqpuLrra1D
-	 z0LZEkXKSE/oKtTZkeeH+48Dd2BxWXK1Ol5ucnoLJiWNhiYjaMJIxMwCYhIHu6U0LCA==
+	t=1796841856;
+	b=qeErjqrotsQo862LtnQEKSMIwzR5UH2gvWwmW5e9qDi5AHaRc37eQG1PzCOgZ+oquoyk
+	 +CUALF30Qlmxnx9E68CgS3EbBGml8b3i70rxK7zyYdd/aOII6i7jMEPyIva2dVGmJ8oFF
+	 1TijA/gVE4fTbUuF39WeNN7oNXiBxlzxi6GXYYTybAmWdFTer+AyBivMhS5jffFjRV10E
+	 uuUrNQN02jUOTaH6CZRf3XEMF87BTpb9yh3dCYyUJ5dphMW4rioWAXgZtY+QJeHIH2pmh
+	 1KwLY7em0zupNGoBkdHNOQTdRqf6Mz/gP2vKQZz7Wf+ukHudDpmEyHvfcQ/rrdAaRfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841792;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=kMokm/yLXbgPl9dFCkDwoDhxfzcbYO738oOOEvkffRU=;
-	b=dpqzsNyUmfUM5vuyYd2gEWWa6yzUsiyD6DEmAuO/1lgsGiwlAyW+9NaBySKgD7L7CRTf
-	 7j+KzgQ18JO/REmGjjJT4ggxEK8ZfOFv+zvjykUvKeiTzcT05LDzJsNXmnanrEc7meJG1
-	 +I0SovCw+D6IzD5s0f8nv0a03tnfG9wCeQNlcpj+SSJnw+ZWOi5ykAnEZv3oHLXS+vYTg
-	 QHwsAFjszAsnsGhr27UCkh/DRmw9gac4KJwC+6N/7+uw4h53EKLDWppS86ax63NhovttP
-	 CBCLhehLAJeB7ffsV0lBy/voCLcu/GyMYDsjSAyCAJeDK8msA+bisfBDzukZCoGGlBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841856;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=EF4npeXtxT3msSUyFhiNqdKdyuqCwKV8P/zGc8MYfF8=;
+	b=VleCJQG640PAbUICwjdmbSf6Z6fdVj3wGNDTaj+SwwWKBvkWM3wUml/LWseWfgF68Om/
+	 CUel3fpZKp2+WCchiraqPjEslf70Cl/6ZFeA8AzLU5NOYAjO6CHKGvBtR4S61ZVtftCM4
+	 tKcsmo2mwvBl/lNoxLVFa3aNWJYxBCADdbCDfDYh5fWz8bi7YYGf3xLWwKCeJbFPwTcCj
+	 Q6p//wXSRjqahsPiaQkDoLwS645DGZ2vAKz5tpvxsNcna3CtC3oHRQLy8IU37i91vtvxR
+	 TooOgFL6fue56i5ufUlVhEy35GgPZwyYg8pJFs0CEThP70KvV5+edcQGshUCe1FoY/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSMAg61P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D30t1ZzC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA634606A330
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 18:43:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C09606A684;
+	Wed,  9 Dec 2026 18:44:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSMAg61P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4509C1F0092B;
-	Wed,  9 Dec 2026 18:43:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D30t1ZzC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1441F00936;
+	Wed,  9 Dec 2026 18:44:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841792;
-	bh=kMokm/yLXbgPl9dFCkDwoDhxfzcbYO738oOOEvkffRU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oSMAg61P3jPhNmcJamKOzRw9cnsWnI0Y8hGQXGAZTPzMO8QUgC+1K4HwT+Q0AX2OJ
-	 eeTXF7XhMCYkTnPX0/OZ4peWIpHIKNUYoJhB4gIN8eqjHhVTyZcjVlanX7kbkjhX6f
-	 XPZs2PeiT4AZL7rWTchPGAfQcMPCLPy7wieLoZUCunyXcKJnJVhq8kZZiavmnE47vd
-	 jXmQJkGVKRMJmwNkJmUIyI+TNxzkJvk6/J4JrhW6zya0cLgPxDKLyIVGoxMCHftSSM
-	 ePB7pXy2jS/LtVlA0NCQ635LZ/92UWCZLQkBX+KBjur21Pztpun6DRLU+R9eLQvgt3
-	 cwzwqZQaalkyw==
-Message-ID: <sashiko-outbox-259376@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 10/12] drm/tidss: Add support for AM62P display
- subsystem
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tomi Valkeinen" <tomi.valkeinen@ideasonboard.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-beagley-ai-display-v6-10-191e4892223a@ideasonboard.com>
-References: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
- <20261209-beagley-ai-display-v6-10-191e4892223a@ideasonboard.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796841856;
+	bh=EF4npeXtxT3msSUyFhiNqdKdyuqCwKV8P/zGc8MYfF8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=D30t1ZzC4heKzP9gj35nUvE0wcO8W2Tv+LUntvKddZVJQKUowG8YQUOWqa+I/4Bcb
+	 cB47N1G+7VIkJRjpWeTXM8fUHGmqhL52kGgJsgQrD5x+w+vrVJv6ia3IcpQpHHsd0A
+	 2bEp8gPDYe9PZ+HmSW7zMCbnNDhK5Faa3yhadeLSwvo4/0xIhgUE9FC875hUVFo/mM
+	 U4FJmGKZjAJH25Fj/oAcWhKu9271M8fRgrU0CorLD1bK52KTtO9VhGwAX7KzJ/KVTc
+	 i5vrS/mb6DNkoaNdQR55ngtJJ5Ia29gcWLYLcBowEtgjDZ1nZj6Uf3btEW2Aedbsyd
+	 6BAEgtSBYmSfA==
+Subject: Re: [PATCH net-next 01/13] net: ethernet: mtk_eth_soc: reset PDMA TX
+ completion index on ring setup
+From: netdev-bot+sashiko@kernel.org
+To: hjf3108@gmail.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, nbd@nbd.name, lorenzo@kernel.org, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, linux@armlinux.org.uk,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, dormancygrace@gmail.com
+Date: Wed, 09 Dec 2026 18:44:15 +0000
+Message-ID: <179684185501.3148.11968031571601709602@kernel.org>
+In-Reply-To: <20261205172152.3142989-2-hjf3108@gmail.com>
+References: <20261205172152.3142989-2-hjf3108@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,132 +67,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 18:43:11 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/tidss: UAF and ordering race on drvdata in tidss_remove()
-  vs tidss_bind()
-- [Medium] drm/tidss: unlocked tidss->irq_mask update in
-  tidss_irq_install()
-- [Low] drm/tidss: data race on global dispc_common_regmap across dual
-  DSS instances
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
+
+Low priority / nit picks for your consideration:
+
+- [Low] The commit message for "net: ethernet: mtk_eth_soc: reset PDMA TX
+  completion index on ring setup" explains the mechanism but not how the…
+
 --
 
-commit 9b5aa58f00e0b9454949dfc6639d8c0b6f6497ec
-Author: Swamil Jain <s-jain1@ti.com>
+net: ethernet: mtk_eth_soc: reset PDMA TX completion index on ring setup
 
-drm/tidss: Add support for AM62P display subsystem
+This commit resets ring->cpu_idx to zero in mtk_tx_alloc() on PDMA-only
+SoCs, alongside the existing reset of the hardware CPU and DMA TX indices.
+Without it, mtk_poll_tx_pdma() resumes from the software cursor left over
+from the previous ring.
 
-This commit adds the "ti,am62p-dss" compatible string to tidss_of_table[],
-reusing dispc_am625_feats to enable the dual DSS instances on TI AM62P.
+Link: https://github.com/dormancygrace/net-next/commit/c865cc487e7008aabd7a6616be5515b7541a657d
 
-> diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/ti=
-dss_drv.c
-> index 01e9ed91e0f71..c94b89ea68181 100644
-> --- a/drivers/gpu/drm/tidss/tidss_drv.c
-> +++ b/drivers/gpu/drm/tidss/tidss_drv.c
-> @@ -321,6 +321,7 @@ static const struct of_device_id tidss_of_table[] =3D=
- {
->  	{ .compatible =3D "ti,am625-dss", .data =3D &dispc_am625_feats, },
->  	{ .compatible =3D "ti,am62a7-dss", .data =3D &dispc_am625_feats, },
->  	{ .compatible =3D "ti,am62l-dss", .data =3D &dispc_am62l_feats, },
-> +	{ .compatible =3D "ti,am62p-dss", .data =3D &dispc_am625_feats, },
->  	{ .compatible =3D "ti,am65x-dss", .data =3D &dispc_am65x_feats, },
->  	{ .compatible =3D "ti,j721e-dss", .data =3D &dispc_j721e_feats, },
->  	{ }
-
-[Severity: Medium]
-Can tidss_remove() dereference a freed tidss_device when it races with a
-deferred component bind?
-
-On OLDI-enabled DSS instances, tidss_oldi_probe() calls component_add() ->
-tidss_master_bind() -> tidss_bind(dev, true) under component_mutex without
-holding device_lock(tidss_dev).  Concurrently, tidss_exit() unregisters
-tidss_platform_driver before tidss_oldi_driver, running tidss_remove()
-without component_mutex:
-
-CPU0 (deferred OLDI probe)        CPU1 (rmmod tidss)
-tidss_oldi_probe()
-  component_add()
-    ...
-    tidss_bind(dev, true)
-      devm_drm_dev_alloc()
-      tidss->has_oldi_components =3D true
-      platform_set_drvdata(..., tidss)
-                                  tidss_remove()
-                                    tidss =3D dev_get_drvdata(dev)
-      tidss_modeset_init() fails
-      platform_set_drvdata(..., NULL)
-    devres_release_group()
-      /* frees tidss */
-                                    if (tidss &&
-                                        !tidss->has_oldi_components)
-                                      <-- use-after-free
-
-When tidss_bind() fails (for example with -EPROBE_DEFER),
-try_to_bring_up_aggregate_device() releases the component devres group and
-frees tidss while tidss_remove() still holds the drvdata pointer.
-
-There is also no release/acquire ordering between setting
-tidss->has_oldi_components and platform_set_drvdata(), so on ARM64
-tidss_remove() can see a non-NULL tidss with has_oldi_components still
-false and call tidss_unbind() concurrently with tidss_bind().
-
-[Severity: Medium]
-Can tidss_irq_install() race with tidss_irq_resume() over tidss->irq_mask?
-
-In tidss_bind(dev, true), pm_runtime_enable() runs before
-tidss_irq_install() without holding device_lock(dev).  A concurrent write
-of "on" to the device's power/control sysfs attribute can invoke
-tidss_pm_runtime_resume() -> tidss_irq_resume() while tidss_irq_install()
-is populating tidss->irq_mask:
-
-CPU0 (component bind)         CPU1 (sysfs power/control)
-tidss_bind(dev, true)
-  pm_runtime_enable(dev)
-  ...
-  tidss_irq_install()
-    tidss->irq_mask =3D 0
-                              control_store()
-                                pm_runtime_forbid()
-                                  ...
-                                  tidss_irq_resume()
-                                    lock(&tidss->irq_lock)
-                                    tidss_irq_update()  <-- data race
-                                    unlock(&tidss->irq_lock)
-    tidss->irq_mask |=3D ...
-
-tidss_irq_install() updates tidss->irq_mask without holding tidss->irq_lock
-and never calls tidss_irq_update(), so the DISPC hardware can be left with
-a zero or partial IRQ enable mask while pm_runtime_forbid() keeps the
-device resumed.
+> mtk_poll_tx_pdma() resumes from ring->cpu_idx, and that field is only
+> ever written by the poll function itself. mtk_tx_alloc() resets the
+> hardware CPU and DMA indices of a new PDMA ring, but leaves the software
+> cursor at the value it had when the previous ring was torn down.
 
 [Severity: Low]
-Does enabling two DSS instances on AM62P introduce a data race on the
-global dispc_common_regmap pointer?
+The code change looks correct. Could the commit message also say how this
+is triggered and what users see?
 
-AM62P is the first tidss SoC with two concurrent DSS instances (dss0 and
-dss1).  dispc_init() writes the file-scope dispc_common_regmap without
-synchronization while an already-bound sibling instance reads it via REG()
-on every common-register access:
+As far as I can tell, any close/open cycle of the DMA rings on MT7628/MT7688
+triggers it. That covers ifdown/ifup and the reset and recovery paths that
+call mtk_stop() and then mtk_open(). The ring setup path is:
 
-CPU0 (dss0 active)                CPU1 (dss1 probe)
-<hardirq>
-tidss_irq_handler()
-  ...
-  dispc_k3_clear_irqstatus()
-    dispc_read(..., DISPC_IRQSTATUS)
-                                  dispc_init()
-                                    dispc_common_regmap =3D ...
-      -> REG() reads dispc_common_regmap  <-- data race
+mtk_open()->mtk_start_dma()->mtk_dma_init()->mtk_tx_alloc()
 
-Both AM62P instances write the same tidss_am65x_common_regs pointer, so
-register offsets are not corrupted, but the concurrent unmarked read and
-write is a data race under strict KCSAN and breaks multi-instance
-isolation.  Indexing dispc->feat->common_regs directly from
-struct dispc_device would eliminate the shared global.
+After the reopen, mtk_tx_alloc() allocates a zeroed ring->buf, points
+next_free at descriptor 0 and resets the hardware DTX index. However,
+cpu_idx still holds a stale value N, so mtk_poll_tx_pdma() starts at buf[N]:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-beagley-ai=
--display-v6-0-191e4892223a@ideasonboard.com?part=3D10
+	cpu = ring->cpu_idx;
+	dma = mtk_r32(eth, MT7628_TX_DTX_IDX0);
+	...
+	while ((cpu != dma) && budget) {
+		tx_buf = &ring->buf[cpu];
+		if (!tx_buf->data)
+			break;
+
+The loop breaks on the NULL tx_buf->data, so descriptors 0..N-1 are never
+reclaimed. free_count is not incremented for them, and
+netdev_tx_completed_queue() never reports their bytes. BQL accounting then
+stays unbalanced, and TX can eventually stall or hit the watchdog.
+
+Once new transmits fill buf[N] and beyond, can the poll also unmap and free
+skbs from N onward before the DMA engine has sent them?
+
+This patch carries a Fixes: tag. Would it help stable maintainers to have
+the trigger and the user-visible effect spelled out in the message?
+
+Also, the Link: tag points to a commit in a GitHub fork rather than a lore
+discussion, so it adds no review context. Is that link meant to stay in the
+final commit?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205172152.3142989-1-hjf3108%40gmail.com
