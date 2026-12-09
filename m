@@ -1,113 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815734;
-	b=zM3ZPvgHKB30jvdDHQHGYs0jJcn7RKmyCA9nQfovl7AIUkO6JJ7t2JlVVYPnmAB2bk/9
-	 +az/I7oCejybqBeJOsf8Kos/psuiX0/xvTSWT3BKT1J1ulEsqrjuWfqZa/DhvqFc379TX
-	 3fdfuiPKZ26X4Y7R/pRx9r4OIvBISOP1uyjkaU3Nx0MVQ64VTT05MogkkFt+8KexE2Imx
-	 kYyYayLSLBOuITeM0uTbTlHJSKTvgF28gczaZBl2WhOR4ujzG24RGCBcHlFlHgmu9JbnH
-	 d2+QSGXp4vAkEbDBuRIO3kVyp6+huQejFLV9lZy94ciXAtVyTukoQChLv+G/fCGHvxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815734;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=V0aYO+mYwZUviu2Xxf2SMD9TuvEdlZpBjGHmVy/wSGA=;
-	b=22bpLfBpXPLwmZpubJs8RNUN8vNy+lzuXTAiFTp19K/ia3cfH2XftDU+FWX/jgA098gM
-	 5iY+JnhHNvug+yN1GLhZ1iGwlanfEOj++3rLoIkuSS6+ZukzMJj7mFRSA6oE36wk3vJ3z
-	 7q04rpB6PWaiDQ0MfaXtWNtw9bR0bMhgHUqJJsfWMhAxcHdVzW04veJXCuGW2GsFSoq8u
-	 EcjQV1FoLYG0uGJ0RGyqYl9YqwZpU1HVz1cV4VEPyliytEmRQE1jbKwMoNo8YQrfKsWsV
-	 xauue3YrFXdkwbCMNcNJbpf+A1id+bVtlJkfb7ZYz2gWEH5ufr4oWsDqTTcOlcRpTtg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="E/pWofdA";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="ZwWjOE/T";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796816058;
+	b=gtFkHGMXDIuDopZu6fdCafkVNJe2CJNvH13bklDFol+avg5Qq/NIlOoOCbKf2OkX3g0/
+	 fNH2cHTHNP0qsy6XK+s1Ec8nkdLQ4BfPOUWacZEvrHHvhnmIC2ceCcbIq/q+5BXItyrdi
+	 oARUfkARnyuAB1WiSczyLwBSraieJrjdPP5dETe2vlXtysndyBjPuHAKdYJQFBdHblCiH
+	 muXHYBdnvVunWguHeY51lCrLOzWEZ2u64ppOYt1a9h1O8ft3iOJe7wYaXuozj0JXPBefQ
+	 hC3lixMsgPXgqX9MNlV3aOywVJp2L+szMyTD9AAn74j1NRs1Jd0DM/N/aX+pXXHqr2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816058;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=TP4Xz+EmNuBgc8td508Te5Xu3xs+UPhF/sNORvvWvL0=;
+	b=s8aibgqUGvs3e9Ec5CGNch6cB9XjRFttGVEYtxhWNC9jJsJwuRV21XD55v06woTst3CI
+	 zV3OcWWHm+DGTAWaf2ktL1bYiet96T4w5xf72erIWSKXeMr1NHAmNo38QDUzN6P4JyFSS
+	 ++WZ0LYhQZFCkcfg/Mu8XRp4ociPnuWM+F+tvKZR2VrVLDACNEjQ15q4Q8bQBxdzIXh9a
+	 bUa9qnQ/34Swo+uZ2xKTUenVcJJw0mujOESPqrkQlE1kDL9dMzcHZNKiQflC5bgYkUwTu
+	 eYtsWlAx6PX0Z9A46R2yy1KQ2zd65K3VdXEVo4sE2MIZ68KfL97Qcc05l1upbuICMzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FTqdx4SG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC2F60A2608
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 11:28:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC2F60A2608
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25E2606A32D;
+	Wed,  9 Dec 2026 11:34:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C25E2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E/pWofdA;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZwWjOE/T
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASQWq423353
-	for <devicetree@vger.kernel.org>; Wed, 9 Dec 2026 11:28:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	V0aYO+mYwZUviu2Xxf2SMD9TuvEdlZpBjGHmVy/wSGA=; b=E/pWofdAzDIFHjpz
-	WUhHkd8PFEOSZjlBGs5n760PoqVPRmzDLRRdiwrNhI09+OGzkpfX33i0V6hHVWzN
-	p2Dbi0h3r1lPV23Dq1r+dUhS47OVpatvxAajD0M1YmuU7A5MvvCTprs9XnsModZt
-	T2h31vV0bGAVAXhdtYy74v8BcqyqbpF1t7vsFFB1qkAWZh2HoaLvtfM+RaO//Gmy
-	s95dNtF5BHtwvarlrufk9BiAemhP6nDlVjrTtqI0OU19i+W87pN4Lb2cwi654t+r
-	p/j8vW64z+gpjxUvEtlO9udWqiaLwhkuMJIZvbe2blOmf9OTcWN+qFRXJbknrBBp
-	zSrUrA==
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqbv3ekr-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 11:28:52 +0000 (GMT)
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4c467e19391so1114451b6e.3
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 03:28:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796815732; x=1797420532; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=V0aYO+mYwZUviu2Xxf2SMD9TuvEdlZpBjGHmVy/wSGA=;
-        b=ZwWjOE/TLFQp68PSgpIXExVcquKn0wm16xD4j9v6e4M+bsTPRS/1/4pELUe7rjIFcQ
-         lcPpVzHGM8ARHqwxlDret0Ib0X5ak2Ve1/63OHxry0ti0GsaCs9+vJekT7Xpx1n47yP/
-         /vgUJp8PQbuyQRB46AT3Y1ABiGHRqNIaUD3g2X3kGIq1sNS9UkRMOCtll7QVeRJRz7b0
-         IXFw1LfH29J5nCK+7fayFOEdbCtvMFrvYjWjrUjjreh7oM0P9rRqPgmdpv98LikJ6OQ7
-         vj0//8DURhsakzId1XHJvAYfiKyvEquqIV+xDFcHNDaLpoPpifgiZg7hbFu8L5KplVCt
-         0BJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796815732; x=1797420532;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=V0aYO+mYwZUviu2Xxf2SMD9TuvEdlZpBjGHmVy/wSGA=;
-        b=H/raEMX8riRISsMySG49rd33+MAqgn79bkYczdF5/sTfsdNqq1Y4XPOss77ULs5cSS
-         Q5zRza1boJbgc+eSpLsWVbowvzjwbOnJSR7j0VEBDjMENTvEJC+NMJZ0Tq2c1xI4FRfi
-         I9h1PgRTGjlLp9Umf3PPcLy3Q/n3CtBW7j99rv1dfbUtKShnCPxu/hoE6sTo4qaeW6i+
-         xfJTiJ4l9+o+Z3Ym/w2sGLpgBLDSrHjpXTDT9nC21GwYlJszKeuJvnlK/h0ldl8nR+9R
-         65qQkdthQifUESpw04yqjqLewUanqWCJPi3tYXJOnRsFVUp3O6TgMoti2w6v7/8iCjUx
-         T21A==
-X-Forwarded-Encrypted: i=1; AL+hErHtihn5U9Nz++bsTuUHxSNLgTAUvW8GEKrq0zr41JO+eL4XRaMh+XMmxfSMlaOeAJ4t9pLHhC8q6kbf@vger.kernel.org
-X-Gm-Message-State: AB4q+uEi18YD7W6w/Lqn7nesVLRjvMFOxMbNsGbJrm2XLxzOachgt7W+
-	lGqTyIqPdYebuJzXiR80fVb4xFwWNuVR/A1RqbpubKaJQepHPf+hhIf21FzTPw9iTrk0IQswero
-	TaErmzShjLzTd6mS3VjBZUGcLamaD8OJUQHIAcaRLypo6aZ0MkN2FLxO5E5bSSsWu
-X-Gm-Gg: AZFdTZearD2IWpNPDU/5W+AIHkcqd7k8y+HiG5S+5U95aThDXWtGJ6A1CjmU6FSGeD0
-	zO1GSfF5XfUcqPh2ywIHQqD5b4pcu8C9W5f7GrtMIO1nUNsZB30ptpeP0hl/lTvMDdtWjPEZt39
-	RfmXLW9ZwoOUhLUnmDI1F4q/PdN2vydwUJspYGhzkDdwCN8yTC/wb8OAiW/hfYR3JLAwzC1ZtxS
-	yRvz7ahDx/q+m/aHOxwtJt9h/noii5tRcBmLsI4Luw9Dv/CuAgtcR+EddRW7ScjKv8wQ1Idehvn
-	WUxNsSUjS2D0HBOK/pMkgnpLkGb8kxEZQww8hpk4moy/IrLdUnBYGTiFf4Gas+MvpFTS9iDJ1H2
-	GBQlafGvAgmfiihyC8zbm5F7PoJkxtnnggdxroH+hXvlNDj5U8SEqJLsBIVjKZiwIpTQev7nGIv
-	qq3Ctw3FnrhAwekYuoBvKn
-X-Received: by 2002:a05:6808:1583:b0:574:17be:1add with SMTP id 5614622812f47-57f93d5df15mr1824637b6e.14.1796815731698;
-        Wed, 09 Dec 2026 03:28:51 -0800 (PST)
-X-Received: by 2002:a05:6808:1583:b0:574:17be:1add with SMTP id 5614622812f47-57f93d5df15mr1824627b6e.14.1796815731299;
-        Wed, 09 Dec 2026 03:28:51 -0800 (PST)
-Received: from hu-qianyu-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f95dc28c3sm1412365b6e.1.2026.12.09.03.28.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:28:51 -0800 (PST)
-From: Qiang Yu <qiang.yu@oss.qualcomm.com>
-Date: Wed, 09 Dec 2026 03:28:38 -0800
-Subject: [PATCH v3 5/5] arm64: dts: qcom: lemans: Add qref and refgen
- supply for PCIe PHYs
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FTqdx4SG
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 88FBF201460;
+	Wed, 09 Dec 2026 12:34:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796816054;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=TP4Xz+EmNuBgc8td508Te5Xu3xs+UPhF/sNORvvWvL0=;
+	b=FTqdx4SGpmNxyEU2D6YnlwiH+4sYz+bQ06/wqmyQSUHsluKDMvkK0WRMr4zaK4UqHe0qZw
+	GaUUEot10pfClBT9BrzT/Kt9o7X8xvZAdPF96ltqRlIpF1SOhsFnoGwPtOTqiKM6+NDgYs
+	0kWXErax0q9JnXNPmaHJwTrQ24j/N8DWKNEvU4jpkvMaS7j01Rmvr4KI0NN12eZ6dWuUJf
+	Hvkbp97oV1+/V3jUYX+4mWelMf3MMHSzwqOdGU5PMGWAaGX7cjEaGk7P4gGpZY1JmV0deh
+	d37Tp39kh3zMq+AeJDW7VJLdtNjw5frOp8xO2VncPVdEsqbriM7tIDsiatrw8Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796816054;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=TP4Xz+EmNuBgc8td508Te5Xu3xs+UPhF/sNORvvWvL0=;
+	b=HZX7zVpjk9JYenTP6XFttpZlRwa3zR1piBaGC84xJd3eDEKvUvFxS4f8eV/ZrvwYOc22T0
+	e+sWTXjKOz+UfI3LNM/jKI/TYVzAPQ6y/6KPldlnGSjImMq36PWlVKldA6HRiy/II/WmVg
+	n4514LpIVYTnZFoREqpo8QVmXVGryR9Z32It/QrUhj7lOezW/pzk1WXY6kgmRlqDm0hPBR
+	DprW3J6MpB7GC66m25SkjWdQIck5boEM1PrRYM7cdWRCFlO/tvTqR4odN878UIi3dCL1SO
+	U6YSS6lXU36xes8Pi7mgAXFwflcBseNkXTQfSQq2WiauBhP1zedb5VSKtDWnww==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796816054; a=rsa-sha256;
+	cv=none;
+	b=X80jtzpw6MKnQSMd5kIbD4tKjp+VcvMYMpIu+xqzuxvqxbEYvaXrtp+Cczk72nKEG9ovJr
+	R+bRzTEOHAD1sw1xbzJnrRxIhpJd/Iyy2CUy2WMcgB+9/NGJgY3kc4eKM05+BI7Z6isFpH
+	ktErWjuj6YYGwxk+Np6z7Dtm/HWDqzWTp7nrxkDn3XD6xsXUFqT+NZC2VYHUkyJHHDabdn
+	bPNr4HtYoNrfTBat4nPtHkB4SISV8FMQE3pyC9wMgnZdbj6mJe7hjOkra0TdbGwshoPHwW
+	OfPqE1/g70a43kCmloLuJgLdGt91RsSzdLBpE7FFxC5rDzYQX99V0QJ4RC7giA==
+Date: Wed, 9 Dec 2026 12:34:14 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Zelong Dong <Zelong.Dong@amlogic.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
+	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
+Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
+Message-ID: <20261209-courageous-auspicious-hound-9ec504-mkl@pengutronix.de>
+References: <20261208064513.857997-1-zelong.dong@amlogic.com>
+ <20261208064513.857997-3-zelong.dong@amlogic.com>
+ <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
+ <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
+ <20261209-serious-bumblebee-of-competition-f732c9-mkl@pengutronix.de>
+ <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -117,144 +96,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-8300_8775_refgen_1208-v3-5-5ec36ece6dc6@oss.qualcomm.com>
-References: <20261209-8300_8775_refgen_1208-v3-0-5ec36ece6dc6@oss.qualcomm.com>
-In-Reply-To: <20261209-8300_8775_refgen_1208-v3-0-5ec36ece6dc6@oss.qualcomm.com>
-To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-        Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Qiang Yu <qiang.yu@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796815721; l=2971;
- i=qiang.yu@oss.qualcomm.com; s=20250513; h=from:subject:message-id;
- bh=gktjcuf5XwcBv/AiipQvfQ+/mrGAVTtNsp1a46a0q60=;
- b=elslVAXEt91/R+NKVRaR/zaX3iQTd1mf5tbsVPT0MjDk6DyVYRN5HUk9I9yv0eaU0pmnnLwTJ
- mmvPEK2DjKWBVvmjjEFw062oZullw5T89vAKvGmNewoMBEmVG2d7nd+
-X-Developer-Key: i=qiang.yu@oss.qualcomm.com; a=ed25519;
- pk=Rr94t+fykoieF1ngg/bXxEfr5KoQxeXPtYxM8fBQTAI=
-X-Proofpoint-GUID: 9yCbOwZzctF-uMsFO_g8LVp4zMnEudR4
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0MiBTYWx0ZWRfX8d7lZcV9A6wc
- lyWbB0HhtW+/1I5MQlVgOPJjgtMJx/t6vGCDO6LrzZ4n/69SrtIAhtph7FcarMr/o5WYncBs5wU
- QdLeOOGHbeRTAeCfi8dgV9ly2ECOqC8wYnmeNvMuFiPvZoKu0pQHhiiN+AJh3uXrbnNHpDHeFk7
- wx4aQONWYwr5r6gp7wTgdstpIRCSvS21S15lGBH43ZpRZ7D8dfPM3nmx5ci/1F04gX8rFh9z9T+
- ZeDzGifIhKuMEuiGprQAdlEMRLeuAR1TlG/Wnlk+izdMXdFCWmkfQ99tQBwwoDEqh9RnV90ZAA4
- VGD0YENOC4ooOdQfdp5G7oDUXyHYVGTj+cYr6R7BIYmnJtTMhGM1Jo47yIaLY6etXolXRh01Y+g
- tPXYTwLoXusXQmQo1s65CcU0AcKvHpMNpddgjjUkYk7S21eGSdt6u8V+8GZRPygr4Dc4Vu+HJJ0
- QkYdO3K4Ukl7IpVGHnA==
-X-Authority-Analysis: v=2.4 cv=G/CJgNk5 c=1 sm=1 tr=0 ts=6b193b74 cx=c_pps
- a=yymyAM/LQ7lj/HqAiIiKTw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=n9hRvNCmDCHn66tdKIkA:9 a=QEXdDO2ut3YA:10
- a=efpaJB4zofY2dbm2aIRb:22
-X-Proofpoint-ORIG-GUID: 9yCbOwZzctF-uMsFO_g8LVp4zMnEudR4
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0MiBTYWx0ZWRfX0vDRvycKO5b2
- srmkWHkdQ0RJFuDpvHh0g5ElAa+EoiSuCK/Idm5t4STACxPNp4u3DU2x+C6S1t0GeXSvjEue3L7
- +qpZxlIvl1gD/CgTLAlFmEjtO6vkTDU=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 priorityscore=1501 spamscore=0 impostorscore=0
- lowpriorityscore=0 bulkscore=0 phishscore=0 suspectscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090042
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="gkfritk3zjevvtij"
+Content-Disposition: inline
+In-Reply-To: <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
 
-From: Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>
 
-The QMP PCIe PHYs on Lemans require dedicated qref and refgen voltage
-supplies for stable operation. Without these supplies, the system may
-occasionally crash.
+--gkfritk3zjevvtij
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
+MIME-Version: 1.0
 
-Add vdda-qref-supply and vdda-refgen*-supply in the board files
-(Lemans-EVK, Lemans-RIDE and Vicharak Axon Pro).
+On 09.12.2026 11:07:45, Zelong Dong wrote:
+> =E5=9C=A8 2026/12/9 18:42, Marc Kleine-Budde =E5=86=99=E9=81=93:
+> > On 09.12.2026 10:37:24, Zelong Dong wrote:
+> >>>> +static void flexcan_top_level_init(struct flexcan_priv *priv)
+> >>>> +{
+> >>>> +	u32 reg;
+> >>>> +	struct flexcan_top_regs __iomem *top_regs =3D priv->top_regs;
+> >>>> +
+> >>>> +	reg =3D FLEXCAN_TOP_TS_EN | FLEXCAN_TOP_TS_EXT_TICK_EN |
+> >>>> +	      FIELD_PREP(FLEXCAN_TOP_TS_TICK_VAL, 10);
+> >>>> +	priv->write(reg, &top_regs->ts);
+> >>>> +
+> >>>> +	reg =3D priv->read(&top_regs->ctrl);
+> >>>> +	reg &=3D ~FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 0x7);
+> >>>> +	reg |=3D FLEXCAN_TOP_CTRL_GLITCH_FILTER_EN |
+> >>>> +	       FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 2);
+> >>>                                                                 ^
+> >>> Please define a constant for the "2"
+> >> sorry, this is a bit misleading, it should mean a count for glitch,
+> >> which is a pulse width which will be filtered.
+> >> so I update this macro name to FLEXCAN_TOP_CTRL_GLITCH_FILTER_CNT.
+> > That makes sense. How did you come up with the value 2 here?
+>  =C2=A0count =3D <3n * filter_clk_period>
+>
+> For example, filter clock is 80Mhz, filter_clk_period =3D 12.5ns, count =
+=3D
+> 2*3*12.5ns =3D 75ns.
+>
+> value 2 is a typical value.
 
-Fixes: a975def376c2 ("arm64: dts: qcom: lemans: Add Vicharak Axon Pro")
-Fixes: 94d7d37f6ac3 ("arm64: dts: qcom: lemans-evk: Enable PCIe support")
-Fixes: 76326da895b8 ("arm64: dts: qcom: lemans: Refactor ride/ride-r3 boards based on daughter cards")
-Signed-off-by: Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>
-Signed-off-by: Qiang Yu <qiang.yu@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/lemans-evk.dts               | 6 ++++++
- arch/arm64/boot/dts/qcom/lemans-ride-common.dtsi      | 6 ++++++
- arch/arm64/boot/dts/qcom/lemans-vicharak-axon-pro.dts | 3 +++
- 3 files changed, 15 insertions(+)
+So the value depends on the filter clock rate?
 
-diff --git a/arch/arm64/boot/dts/qcom/lemans-evk.dts b/arch/arm64/boot/dts/qcom/lemans-evk.dts
-index 603a3fa18994..1edd169d7d28 100644
---- a/arch/arm64/boot/dts/qcom/lemans-evk.dts
-+++ b/arch/arm64/boot/dts/qcom/lemans-evk.dts
-@@ -848,6 +848,9 @@ &pcie0 {
- &pcie0_phy {
- 	vdda-phy-supply = <&vreg_l5a>;
- 	vdda-pll-supply = <&vreg_l1c>;
-+	vdda-qref-supply = <&vreg_l7a>;
-+	vdda-refgen0p9-supply = <&vreg_l4a>;
-+	vdda-refgen1p2-supply = <&vreg_l1c>;
- 
- 	status = "okay";
- };
-@@ -862,6 +865,9 @@ &pcie1 {
- &pcie1_phy {
- 	vdda-phy-supply = <&vreg_l5a>;
- 	vdda-pll-supply = <&vreg_l1c>;
-+	vdda-qref-supply = <&vreg_l7a>;
-+	vdda-refgen0p9-supply = <&vreg_l4a>;
-+	vdda-refgen1p2-supply = <&vreg_l1c>;
- 
- 	status = "okay";
- };
-diff --git a/arch/arm64/boot/dts/qcom/lemans-ride-common.dtsi b/arch/arm64/boot/dts/qcom/lemans-ride-common.dtsi
-index 277666a54470..f2f8dbe72d8a 100644
---- a/arch/arm64/boot/dts/qcom/lemans-ride-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/lemans-ride-common.dtsi
-@@ -980,6 +980,9 @@ &pcie1 {
- &pcie0_phy {
- 	vdda-phy-supply = <&vreg_l5a>;
- 	vdda-pll-supply = <&vreg_l1c>;
-+	vdda-qref-supply = <&vreg_l7a>;
-+	vdda-refgen0p9-supply = <&vreg_l4a>;
-+	vdda-refgen1p2-supply = <&vreg_l1c>;
- 
- 	status = "okay";
- };
-@@ -987,6 +990,9 @@ &pcie0_phy {
- &pcie1_phy {
- 	vdda-phy-supply = <&vreg_l5a>;
- 	vdda-pll-supply = <&vreg_l1c>;
-+	vdda-qref-supply = <&vreg_l7a>;
-+	vdda-refgen0p9-supply = <&vreg_l4a>;
-+	vdda-refgen1p2-supply = <&vreg_l1c>;
- 
- 	status = "okay";
- };
-diff --git a/arch/arm64/boot/dts/qcom/lemans-vicharak-axon-pro.dts b/arch/arm64/boot/dts/qcom/lemans-vicharak-axon-pro.dts
-index 430e7eb189b7..313884e11f21 100644
---- a/arch/arm64/boot/dts/qcom/lemans-vicharak-axon-pro.dts
-+++ b/arch/arm64/boot/dts/qcom/lemans-vicharak-axon-pro.dts
-@@ -359,6 +359,9 @@ &pcie1 {
- &pcie1_phy {
- 	vdda-phy-supply = <&vreg_l5a>;
- 	vdda-pll-supply = <&vreg_l1c>;
-+	vdda-qref-supply = <&vreg_l7a>;
-+	vdda-refgen0p9-supply = <&vreg_l4a>;
-+	vdda-refgen1p2-supply = <&vreg_l1c>;
- 
- 	status = "okay";
- };
+At 8mbit/s a 75ns glitch filter would be half the bit time, right?
+Should it on the bit rate, too?
 
--- 
-2.34.1
+Marc
 
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--gkfritk3zjevvtij
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxk8swAKCRDMOmT6rpmt
+0qdMAP9bYNZ1ngVrUtOAWtwtbHNooLwk8CUa3znTAH2AXUM3zgD/Xc7Xzlo9k9sy
+1LFTAKLbYO6O16CeacRfwUe12WtyjQk=
+=8SIX
+-----END PGP SIGNATURE-----
+
+--gkfritk3zjevvtij--
