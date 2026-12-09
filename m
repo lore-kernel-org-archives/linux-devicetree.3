@@ -1,56 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816816;
-	b=mDnSpE9XQa7UKUV5Q8pF812ajw/6oyhuaWYc7nkTrrQi3ElDCVLm67dq3r2jDHH5bF56
-	 2hRrb8WE5XQUaeRfUmXEDherWVE7LNb+ovliYSD0qwPn31GYXGM01iK33r/95nIgWgrUO
-	 rDVjLNnmEquB2NbqDD5yybOhgI3VDx5t40WTV10N5GGdyWTzXJUveghy1i7OSCYwWCNHG
-	 K/dXPVm55VtmPexgcY0y693ey1kDxfTsI4drhKuRk/9tRPJkzJznIAi4hz5gzvfAv3+7l
-	 nh7APMDB8E1yZUCIFwDkBfb8undaKhtG/5p5a0HPkOPoZtk5pjfrxvTEtkmeRSiszoQ==
+	t=1796816953;
+	b=NXBL4/+VBwEZC2xoX5miSSMDf28C980MXB2WA8OIuNX8aUptDb/3uXxtyAp9/AwISs1R
+	 Ro9JW6KO4ionSpUXda+lNKvQ3dKgGD4vTjjY/Gkc2NdecqizN4dqg/Q+Hvs8tNscrjJqx
+	 r2DPW/Srb8pJO9qr6evPwDkIx/B5wEMxFQhMF8KJ5W/Ker/3IHoO9KSWqeWZAyZ/paC+D
+	 MmXKHaWO55Rd9LWUrd61Qn9PH9/wbQ/Ez3EsdWeXbauN7UonU8rO28K3mYiSf06MqHOm3
+	 9B38mqdLILq8oiOpVc1pCn4u0xmXBlAYCgXTKGDxMSTbVX9h5/+ugpfeqiBoQN8OMbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816816;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=VTOUpYtGbEylX/HmBb7HsyAL5svRNjd88q+xyz98vwI=;
-	b=ezLPI0a7besQ47pUMle/+lbl6b33y5AKw3IpoCe1O2RFe2Ahm592rQPAdQLAy9ntEFbP
-	 KcPnWHNSl8vWwp0CgB6ceBirc9jawqCHszlKKE8eoPzV8o/APJbuAR+Z+LKeNtIUbt4ci
-	 4j+LG17l2os8TrVXMBHnp7TPPjB1ODdkwAoVCnmGre2Q2YAlT9pBCrqra8+laDp78D8zl
-	 PFA/i5nMlfNPecAyHQSrtGikUtqm9BgjC7qA/IgQjVbypQUXIbVAQQ9g4msKEfhpcGhBp
-	 ALqIWoRRoz4m0fhZ7X6ml2mHynd9bfjUeEePlQm+PoKaIDpouEB07Ytor4E3SZQ6pzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816953;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Last-TLS-Session-Version;
+	bh=Bj2jpyg+RBBo8qzPG3yvuQVfHtbw5G4Jqn7q8jY8FoM=;
+	b=B5iye13FvhJmlBmvULr9YT9vHYQ58iKzQnfH2Nf31vMfw47Y8j5v9DhNK/DLtJkniFit
+	 dRqmP0/z85h9NW91+ImGduPT3fk5o8v6/szaRphzS3jxJINhEBZHXl2TIzHGZL3uYmRIz
+	 E/ldqlAQTXHirgQ0A0OKfSRRDqeu0BenWCK4fdVUln5ikxVcrXAKpLgqyyTjcDdpKUZ5Z
+	 vdUYDRAPqUf5nNoEfoc7yDadc+VCpGUvTJpWJFyQsoiBYPblTsY3Zk0e6LClCOfPB0Z1m
+	 lq8DSdM9xAFohSxfe86cTT3YYt+7kBUkVMZsWv1gkWrHWZN70Ckt75CAE+ks5ELlYMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKpS77JV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JoalfXji;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025D0606A31D
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 11:46:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6938E606A32F
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 11:49:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6938E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKpS77JV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BE221F0092B;
-	Wed,  9 Dec 2026 11:46:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796816815;
-	bh=VTOUpYtGbEylX/HmBb7HsyAL5svRNjd88q+xyz98vwI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dKpS77JVc/qr5NFUtmR1zXalR29vDoKRETPbQN3UG8qabRu4Pc07p4MIzizy0Hlw9
-	 ezUVvf9ZNM4lhR51P9eHc8+2Im6UtXOkdpcZd4A7mte10YPRduhRWA1HU8zaILufl7
-	 LJMhSiT5JA++t64FLurkN1JI8+Sbc0KIxi9HsEjnkQ1ML0Hql2EctIaFZeQtNpyM1M
-	 GlouCO54qNSJLTmxhsq+AWYPmJzze49QRuuMi6LCfUbDjpfMgHFbvGH36ZiAk2/Xeq
-	 DfwY0rzf/cp+80iU6P8i7kTqCT2MMp0TttUoJ1HGv4xqYGspSipJxJv0254DJoGtwO
-	 +7tUB8c+Rrb3w==
-Message-ID: <sashiko-outbox-258627@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] riscv: dts: spacemit: sort K1/K3 pinctrl configs
- alphabetically
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chunyan Zhang" <chunyan.zhang@linux.spacemit.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209113116.1460442-1-chunyan.zhang@linux.spacemit.com>
-References: <20261209113116.1460442-1-chunyan.zhang@linux.spacemit.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JoalfXji
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id B10631A19D1;
+	Wed,  9 Dec 2026 11:49:10 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 85976601DE;
+	Wed,  9 Dec 2026 11:49:10 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AB20911ED0027;
+	Wed, 09 Dec 2026 12:49:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796816945; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Bj2jpyg+RBBo8qzPG3yvuQVfHtbw5G4Jqn7q8jY8FoM=;
+	b=JoalfXjiwqQUfsrmTYynNeNwz0JT0g1xR4QMAORLw1zMF/IqYetCu1w1Nv+Y4gjfIQs0dO
+	Zg/4qFZyVNk1n+6Ah66nLLw1ipZmrgU/T6/Yl3BKDu3RdfFmOSiZJBdOXz7UIGQ2+HNwdS
+	bSzaPTIxw2DoReJ94JkLeFCxFjipea3g17ZPXja8jQ9qH+PdSDf9czbv8fceQV56o7t/9L
+	xbTkJ2haGCp7jwxXfXKEVCX3BF114J6j8laDo7f5xgqZsmZD7JfBzY5C9u0jmVXoUOtfpS
+	uIuupfjJhjwH1JjfL4POugW0atBLuZBilOs3qj0S7Id8mMT/j4LI1Zx/hscD+g==
+Message-ID: <9174f8ce8cdc222b0c6a665cffedaae7a8e56886.camel@bootlin.com>
+Subject: Re: [PATCH v6 1/2] dt-bindings: mailbox: add Marvell MHU
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Thomas Petazzoni	 <thomas.petazzoni@bootlin.com>,
+ Sunil Kovvuri Goutham <sgoutham@marvell.com>, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	gregory.clement@bootlin.com,
+ maxime.chevallier@bootlin.com, 	thomas.richard@bootlin.com, George Cherian
+ <gcherian@marvell.com>, Sujeet Baranwal <sbaranwal@marvell.com>
+Date: Wed, 09 Dec 2026 12:48:58 +0100
+In-Reply-To: <20261207-flawless-maize-koala-ed92b7@quoll>
+References: <20261203161314.150563-1-paul.cercueil@bootlin.com>
+	 <20261207-flawless-maize-koala-ed92b7@quoll>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,40 +78,47 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 11:46:55 +0000
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] riscv: dts: spacemit: k3-pinctrl.dtsi gmac nodes remain unsorted
---
+Hi Krzysztof,
 
-commit d607a13b4e131a3071d64310d5476366d23b92a4
-Author: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>
+Le lundi 07 d=C3=A9cembre 2026 =C3=A0 04:48 +0100, Krzysztof Kozlowski a =
+=C3=A9crit=C2=A0:
+> On Thu, Dec 03, 2026 at 05:13:13PM +0100, Paul Cercueil wrote:
+> > From: George Cherian <gcherian@marvell.com>
+> >=20
+> > Marvell Message Handling Unit is a mailbox controller present in
+> > Marvell OcteonTx and OcteonTX2 SoC family.
+> >=20
+> > Signed-off-by: George Cherian <gcherian@marvell.com>
+> > Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
+> > Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
+> > Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+> > ---
+> >=20
+> > v6: Make OcteonTX2/CN10K fall back to OcteonTX
+> >=20
+>=20
+> Binding looks fine in general, however Sashiko has valid comments.
 
-riscv: dts: spacemit: sort K1/K3 pinctrl configs alphabetically
+Sashiko complains (among other things) that I don't have the device_type =
+=3D "pci"
+property. If I add it, then I also need to add a compatible string based on=
+ the
+PCI vendor/product ID, or the dtbs/binding check will fail.
 
-This commit reorders pin configuration nodes in the SpacemiT K1 and K3
-pinctrl dtsi files into alphabetical order.
+In that case should I use the PCI ID compatible string as the base string l=
+ike
+this?
 
-> diff --git a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi b/arch/riscv/bo=
-ot/dts/spacemit/k3-pinctrl.dtsi
-> index cb4f4f4e33aff..daa7cedeb5c30 100644
-> --- a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-> +++ b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-> @@ -123,6 +123,50 @@ i2c8-pins {
->  		};
->  	};
->
-> +	mmc1_cfg: mmc1-cfg {
+properties:
+  compatible:
+    items:
+      - enum:
+          - marvell,octeontx-mhu
+          - marvell,octeontx2-mhu
+          - marvell,cn10-mhu
+      - const: pci177d,a067
 
-[Severity: Low]
-Should the gmac0 and gmac1 pin configuration nodes in k3-pinctrl.dtsi also
-be sorted here?
-
-In k3-pinctrl.dtsi, gmac0-rgmii-0-cfg still precedes gmac0-phy-0-cfg, and
-gmac1-rgmii-0-cfg still precedes gmac1-phy-0-cfg, leaving the file only
-partially sorted alphabetically.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209113116.1460=
-442-1-chunyan.zhang@linux.spacemit.com?part=3D1
+Cheers,
+-Paul
