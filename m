@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796816251;
-	b=WCDzJDpOpVSGfJB5dpKpJ62qLE9MmZDoygBzHBhaR8twtVLTWnrmdB0hp3z8rW2js+aK
-	 YAXTsphh9Wa5MeWHOIESvFfPoXPlJD6anUDQacNDPeXperQfjuX8u2GOBrQD+2OKBhHab
-	 ZAd3rbKO2dSP/gjaFwFZ7TOkIje8Tb4Zfp7Q/3TatgEhqhP156Pwf9ds3DUQ/JvA52gMy
-	 2kjbXTfqyDopQLOUhIW5TFOm+YT3JOhE0e+cCDgZNeM9c2im3dogwzwXv6y7DeY+DVuwK
-	 xSLRbi/GNBo4bc+pWPglHV0VRwefZl67Dw1IJe4qtALjYVJ9V4/z0rC51tZTRFmQFmA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=e6xg6haHPWnWD/882MmATmDkD0toUWzY9LK4NetNYXAU/zYFjGlgDRT+UeN5+o2ylKVr
+	 1JNUqjwDhB4kgiUpS9YaqMHXss4kDGN2avHIe6fLY68Um9SaAaRdTfOKICnPN8I4TgClf
+	 onvUPT4cTcPV3WkQfpWQseWI4ykZNOJuEEagM1+OU5nwO2ZjA3d9nqYzM4zTdOr0pdrBg
+	 hy4aE7meMBDOd/CartyLSVgNvq69gymqc034usjX0LyvmqF3jYDmpFP3HkOfdJFK+hKSF
+	 e7OGUvQQDW341rr1LuYzdvezk2/FGmeEyOJ8fMpVJ671/1MdtvgQKy8tvV7bVeyyhzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796816251;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6miIfyLzlMaO+ahSHDw1d7eAeVJzb1MgdECli6cWJdY=;
-	b=q2iNB1EkaZ5NVOkMsFbnZWMTkSdoCwFKhjTt+PR7jqqfGLf2F0WpCqzZQy5N8V3JH7wz
-	 CPhN7oVezZJ2ezpZPu807p6/fyY7VhjHqGqiTbHBt7tXAPOmoPiqwBnpLO4cvjhTxqkIs
-	 koByn+1lGd/aEc87UAqTj6L9LeOsSv8Hsp98Cpbbyqr+hEiSm+PIkJLemqyM2+G8MYJuz
-	 bopL3e74f8W+pFDjfDdUjRHbR5G5DPO2kHEsJ+pdB2GeCsLJx+xEGJzvvNOOLbkxw0uQr
-	 zW+TjniPodQZVIE733OFlfwsL0DwTcEQvpunMHnYHLDelVar5gw1ltDO1oVqx1GWWLQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=renesas.com;
-	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=dxm2EovK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.41
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010041.outbound.protection.outlook.com [52.101.229.41])
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0/NLnk33dqf7Vimjozhnjwf/1FyK4BMlGIlY/u/mSCk=;
+	b=drRFc5JHwgjB9gFYTFh8NzEXYdA5iblvOzf1fe4t5mTbBum1LeTEa5AqglZ1XSLpUBJR
+	 AHbWG5vkJKqpRUsOBVl+wM1jUl6o1ii3rrRflQdb6kuuFM37qmswS5JfDHLix+sa7zMoa
+	 2vS1e3lR+siM6iHrhr9MchZoKyJBGn4iRuf6HJD/zoleLzPuAJ3t27dRMWTFdFTpXVRbc
+	 DL/fvki7A8i3v2S/Ypzjg4oIiU0ItMc7XxAVl7hAUg0npmTWqdbJDoNHchNJPaNCenmEt
+	 hH2W1cgILz020uUgTh7q5FIiVMLQeDmyu1W0Z1DRT4TEnHj0eiM0CQCaHPXIJjXH/bw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MismKO/C";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5128606A31D;
-	Wed,  9 Dec 2026 11:37:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5128606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9BC1606A33A
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 11:37:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=dxm2EovK
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LEbYbmRR9tpMELcDfvdrZ4043VxakllNyRGrMZFiw4gdzNU5amnpisPLSW0juCwhcZKPDGmkpqRXq88/D1Hor0KYTrV2ASxOj4pEGpQMSxxNQR53CimtFHY7NvZ+IdBeTQzxYd2N6RogzAm7dmgaKyfZ6Zdj4aykzkCOt70JSFHjjQ2YIky3tgK5XbDPGiOV7yhYaL/i1HfbFTyjYQXjPTYhxMS5oBAalSWrh5U6QtooyuW/fiZsmFiWD55VHK/r//SVwERaHW3eKSF7Ze00XaicsHgUqHeN0UFsl88QsxMEKKmY+6Z+DBKc5ltP0leUZxgPh0kfFkBNE0MAFPHiIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6miIfyLzlMaO+ahSHDw1d7eAeVJzb1MgdECli6cWJdY=;
- b=u4yWQpRnE+RQ0Hj9YsWyoNlJsiLMqXMoCK5tGQMX207v/YoZlweUf40Rg2VAD7OxOGOb8cYhoPCW0rGJ49rZokpmk8danJlfNrlNdEVPg43uKkLu3KV4eSk4jGtocqoz4lsc/RoOz2U+sBtpDFEoFxjHjB6107+efiR5IS+u7APe/PrD0Ze+CPXH7st38RdbUyfAOtC/b9F8YVtwxS3JFaPWBTEzfeoQWYSJ0aHQ3FqWJbQ4xNLmpdBG5xiiTUDktgVUYUPF8dugvsKj24fzvfzDzkglg6QN2XMOVl8N+hmfUmYYTQsXKcPoyd7dmWPBYp9gKyr7n/IESpSs4tLGsg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 8.62.32.50) smtp.rcpttodomain=baylibre.com smtp.mailfrom=renesas.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6miIfyLzlMaO+ahSHDw1d7eAeVJzb1MgdECli6cWJdY=;
- b=dxm2EovKIMrSyKWNWZu/nL4B9CCHMai5A6IjBlA0c9DPVPHieyHQkUYWVRfUjRf1scc8LERCvV5l6eQxHJOcwOmHMPz9o/JeSGhsuaD7gGeDUNa7yMnmcRg/jsYaWf5a9WlNlQREvmWGV93iG5ELxnxd/jT1/In2+H4bkQ+1NyU=
-Received: from OS7PR01CA0284.jpnprd01.prod.outlook.com (2603:1096:604:259::13)
- by TYCPR01MB11658.jpnprd01.prod.outlook.com (2603:1096:400:378::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 11:37:27 +0000
-Received: from OS1PEPF0000D213.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:604:259:cafe::13) by OS7PR01CA0284.outlook.office365.com
- (2603:1096:604:259::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 11:37:26 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=renesas.com;
-Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
- 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
- client-ip=8.62.32.50; helo=ejcrelay004p.adwin.renesas.com; pr=E
-Received: from ejcrelay004p.adwin.renesas.com (8.62.32.50) by
- OS1PEPF0000D213.mail.protection.outlook.com (10.167.240.20) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Wed, 9 Dec 2026 11:37:25 +0000
-Received: from [192.168.1.82] (DEU-5CG6192QFB.adwin.renesas.com [10.226.92.71])
-	by ejcrelay004p.adwin.renesas.com (Postfix) with ESMTP id B66293000225;
-	Wed,  9 Dec 2026 20:37:16 +0900 (JST)
-From: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Date: Wed, 09 Dec 2026 11:36:59 +0000
-Subject: [PATCH v4 1/6] i3c: renesas: Fix zero I2C SCL rate on pure I3C
- buses
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MismKO/C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 422581F00A10;
+	Wed,  9 Dec 2026 11:37:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796816251;
+	bh=0/NLnk33dqf7Vimjozhnjwf/1FyK4BMlGIlY/u/mSCk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MismKO/Cq0HFkqil9p9+QhT4TshKw+SzFz00yPzmDULX5PcJ2AxSdGM9sEJOHsd7Q
+	 GjRfrd/vJFBEHBYgMZ27KVkSeo9iUNroZ7/duOjvThlEUPr9NLPH0ewPHDas3UPm+U
+	 co2oKh4CkNqAWMtP9Qt/CVggD5Ap2duSD2NQ3XqSGb91EzE09Ij273VfUsk3u8Ae7H
+	 EBZ7n126lCNZz2P3qEdrItkFhXfpVJO79Cut3j0drMFHSnZOa9wdaaf9fdyOU3D7Jf
+	 ctJW4mKKzbO79c/FZ6hRLLIBkasbY1naxB71HUifJCXK6nOoExjKiIAOO6b2ZXfgS5
+	 fQnefAvh8xTZA==
+Message-ID: <sashiko-outbox-258601@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 5/5] arm64: dts: qcom: lemans: Add qref and refgen
+ supply for PCIe PHYs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qiang Yu" <qiang.yu@oss.qualcomm.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261209-8300_8775_refgen_1208-v3-5-5ec36ece6dc6@oss.qualcomm.com>
+References: <20261209-8300_8775_refgen_1208-v3-0-5ec36ece6dc6@oss.qualcomm.com>
+ <20261209-8300_8775_refgen_1208-v3-5-5ec36ece6dc6@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,117 +61,45 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-1-6e3098ede5b7@renesas.com>
-References: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
-In-Reply-To: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
- Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, 
- Diogo Ivo <diogo.ivo.sx@renesas.com>, stable@vger.kernel.org, 
- Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816225; l=2426;
- i=diogo.ivo.sx@renesas.com; s=20240529; h=from:subject:message-id;
- bh=3sCfjPY+OEh/qdY+CFWEvOG385a3Kghsc2tPJsx+UEU=;
- b=wSHIDmAMd0qmwne1y6cZL1pPRzaH9hA60pKXj3VSO5QfS7/J9KlgX1IfyyIaOr9V6G0jA6leY
- zUYhh7WjOgsCtoOevrISpPiT28jlAfzGIPFjcz7lCSDjqrvrPT9Rdwv
-X-Developer-Key: i=diogo.ivo.sx@renesas.com; a=ed25519;
- pk=BRGXhMh1q5KDlZ9y2B8SodFFY8FGupal+NMtJPwRpUQ=
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS1PEPF0000D213:EE_|TYCPR01MB11658:EE_
-X-MS-Office365-Filtering-Correlation-Id: bc510c99-67b8-4c5a-fad5-08df55e8cc6e
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|7416014|376014|82310400026|23010399003|22082099003|18002099003|10067099003|921020|261102123227099003|56012099006|261026140227099003|261022105027099003|261028144727099003|261021123027099003|261021121427099003|261009221227099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	SslJTsTx93ZScbDEDR7ySmKn6cHwyLfZugHQpv/hey3Az69okgIr5/966sTkm13DfP6l+BEVYMuSG3RXPHSi6aQpXpLzfwvDHvQT4nCvXHHNTa8kcLVayQ2E5JKEqpRQhASIY6zmXakv49kTtHlVAs941UpwkoE7pxP9isIGIQWK4cMAyGHf6lWaImvkc9P4RPJKadPeWe5K23euVCKvmJYv8XIW0MWU8SqDcKJLoKcSR6LFzEWoBxBiZzGAApZWsktr0u8z5lCRKEwueXhEsP+wiHerQd42nz+Z3RG0bbrv/5GC2UH3hXpXW0B1o/QB9GZarBTsPnQjfaXXYPY2iRAMP0SWQYmRaF3WkgxEHwx6PqLRAgEEGbC8NPMv2R5n3dU2m2CH+MtSb7knYo7vejmg/EWDFAFYPWxD7lw3qMs4Ejq7P4XNYd0ycCJqza2GRC8MZuG0OBAvFhykbC3xLZWje4TQfqdakPfuHiR83jd32kWgILckxeXmS5RfSxMomSxg/M8Avvo0uZnq27llFqL3SzG/FVT759ZXPuKTEl1Qzx6kOS4zF77kj6VMO1NCRlLBss244A7FzR9pDFGg8UjcmimBdVEKObL4kpcPu+bPodNY9cTU+YcClewWmd1zZTaDPPEdU+BsLe+J8fODnrA+13G/aNbpPqIHKx/PX+lVk0tQG0wf588ZWKn2UGULkVfZ+w6ErqbU2ym4mV0WyUADZiJMXO3/WAPY4bL9Q89Ep8aVaBervARBPZ/80y7r
-X-Forefront-Antispam-Report:
-	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay004p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(7416014)(376014)(82310400026)(23010399003)(22082099003)(18002099003)(10067099003)(921020)(261102123227099003)(56012099006)(261026140227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261021121427099003)(261009221227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	CbQ7wHdlA5RH/bGEHUYBVaX7A7cslCdkJdfmf22SwqOoP9fF+Tw0bQQEL/HBaohZ8Cza06Ki3q1eHB9oxXs4g/SBoJUOvg+s2sLLC/0WYFxLlUw6erklCHg7haDT4sZWTFMj+hyKdQaFfA+9OxLGtCaW98+tZfFaKIAFUxxsyFgWpHnf3za96ofxmLMjgkKpV/tuHHQnsE+47xzOPmsLhx1i7vUZ4CALSBRulKB4YyUsTxjvqwI5P2s9iPKjyVifeyonJMchR8JKsyFIbfMru41w5fc9XNtVM/zcLtPtOpTPEtiCZsIi8h3yrBi0PfKlYGqLe9bHJB7yru8JAk/Dj9a//txSAg1scpkouYsN+K/pdiDBFCKLAgtN62Anory7WZFiWAqFicEx+Hzme39kWmsvbxzWwvNtySnu7FX8XFmTbuPXjS4CtavFKnBIqi8u
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 11:37:25.9865
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: bc510c99-67b8-4c5a-fad5-08df55e8cc6e
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay004p.adwin.renesas.com]
-X-MS-Exchange-CrossTenant-AuthSource: OS1PEPF0000D213.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCPR01MB11658
+Date: Wed, 09 Dec 2026 11:37:30 +0000
 
-On a pure I3C bus there are no I2C devices so the I3C core leaves
-bus->scl_rate.i2c at zero if i2c-scl-hz is not specified in DT.
-Deriving i2c_total_ticks from that zero rate programs a zero-width
-open-drain SCL into the STDBR open-drain fields, which are still used
-in pure I3C mode for example in DAA.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: qcom: wrong Fixes trailer for
+  lemans-ride-common.dtsi
+--
 
-Fall back to min(1 MHz FM+, scl_rate.i3c) instead so that a sane
-open-drain timing is programmed and to avoid running open-drain faster
-than push-pull.
+commit e00514e1bd5a9df0c6300fb2d134bbe8ef6c43a0
+Author: Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>
 
-Fixes: d028219a9f14 ("i3c: master: Add basic driver for the Renesas I3C controller")
-Cc: stable@vger.kernel.org
-Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
----
-Changes in v4:
- - Fallback to min(scl_rate.i3c, I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE) to
-   avoid running Open-Drain faster than Push-Pull on pure slow I3C buses
-   (Sashiko). Wolfram, Claudiu, Frank, I have kept your Reviewed-by as
-   the core fix is still the same, but please let me know if you want
-   me to drop it.
+> arm64: dts: qcom: lemans: Add qref and refgen supply for PCIe PHYs
+>
+> The QMP PCIe PHYs on Lemans require dedicated qref and refgen voltage
+> supplies for stable operation. Without these supplies, the system may
+> occasionally crash.
+>
+> Add vdda-qref-supply and vdda-refgen*-supply in the board files
+> (Lemans-EVK, Lemans-RIDE and Vicharak Axon Pro).
+>
+> Fixes: a975def376c2 ("arm64: dts: qcom: lemans: Add Vicharak Axon Pro")
+> Fixes: 94d7d37f6ac3 ("arm64: dts: qcom: lemans-evk: Enable PCIe support")
+> Fixes: 76326da895b8 ("arm64: dts: qcom: lemans: Refactor ride/ride-r3 boa=
+rds based on daughter cards")
+> Signed-off-by: Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>
+> Signed-off-by: Qiang Yu <qiang.yu@oss.qualcomm.com>
 
-Changes in v2:
- - Substituted if/else with ternary operator
- - Picked up R-b from Wolfram Sang
----
- drivers/i3c/master/renesas-i3c.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+[Severity: Low]
+Should the third Fixes tag point to bf3ee3db23ed ("arm64: dts: qcom:
+sa8775p-ride: enable pcie nodes") instead of 76326da895b8 ("arm64: dts:
+qcom: lemans: Refactor ride/ride-r3 boards based on daughter cards")?
 
-diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/renesas-i3c.c
-index 5719b78f0503..c92d6fb4a6fb 100644
---- a/drivers/i3c/master/renesas-i3c.c
-+++ b/drivers/i3c/master/renesas-i3c.c
-@@ -579,7 +579,18 @@ static int renesas_i3c_bus_init(struct i3c_master_controller *m)
- 	if (!i3c->rate)
- 		return -EINVAL;
- 
--	i2c_total_ticks = DIV_ROUND_UP(i3c->rate, bus->scl_rate.i2c);
-+	/*
-+	 * On a pure I3C bus the I3C core leaves scl_rate.i2c at zero
-+	 * if not explicitly defined in DT. As the open-drain SCL fields
-+	 * of STDBR are derived from it fall back to min(scl_rate.i3c,
-+	 * I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE) instead of programming a
-+	 * zero-width clock. On slow I3C buses min() avoids running
-+	 * open-drain faster than push-pull.
-+	 */
-+	i2c_total_ticks = DIV_ROUND_UP(i3c->rate,
-+				       bus->scl_rate.i2c ?:
-+				       min_t(unsigned long, bus->scl_rate.i3c,
-+					     I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE));
- 	i3c_total_ticks = DIV_ROUND_UP(i3c->rate, bus->scl_rate.i3c);
- 
- 	i2c_parse_fw_timings(&m->dev, &t, true);
+The cited commit only renamed sa8775p-ride.dtsi to lemans-ride-common.dtsi
+without touching pcie0_phy or pcie1_phy, while the earlier commit enabled
+them without these supplies.  Citing the rename prevents stable backport
+tooling from matching this fix to older kernels such as 6.6.y and 6.12.y.
 
--- 
-2.56.1
+  Fixes: bf3ee3db23ed ("arm64: dts: qcom: sa8775p-ride: enable pcie nodes")
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-8300_8775_=
+refgen_1208-v3-0-5ec36ece6dc6@oss.qualcomm.com?part=3D5
