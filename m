@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796803447;
-	b=Nkr3UOCiMOg+cDYXYZrub5z3u5XlL6mdjcLkYzSPlNhRRd6EA50psIhAu5gh9is2aR8X
-	 Wl0Pj/L3mg8Pa9EBk97bd2mCkyqHmXzVQ3xbnreqmPxsiaCBL+HMEwPpfrorvb54TrB+W
-	 BPLWVu9dgkK4bsK7DzpUgYA5Wd1FctMoa1tJskEo183fcK90zYj8rfox4oEFm/w1EltEh
-	 bhsMxCo/evXnzSBcYqckBS3BvNK6g8SQQEwNgR/oxZOZ4RecqrTacNWO3q2syBUVbxQ1n
-	 rdzpu+m54cNZi9jYyDRKzXvGeTeodxpqoV3RxIEMaze1jsiKS9OSrL05IaXsPVsZ1Nw==
+	t=1796803534;
+	b=giV1WqVThrxHp3N5TtLruCAMDyUzyEvu5smY+xXRKGpV3YgYBldfD8LroJjGDTrsua2E
+	 Vor34bE/ywu3Ry9VA0pCozjUTBckIK2nIAM4nCiYQX/eovHQk3qFJ/nj8CZ/nWCke2WNb
+	 yBxZJxND3dZ3eS2k0/Jl1d+qhAHGoJHMXFtNx8qPnQPzBt3zwtEsX2IwQU/QSmDuyn6Mk
+	 2PNWVapOZp8i1Kozmj6t1IRYixCB09AdL2x2kEtEKbRuXQqu1T30WnruAlHHlMGteKucn
+	 u0fXx+QTufOHtFkBeLZu/vAqtBn0B794AA3jCFQ3DcMHAsXZnpn4Nq0PiC0TJNngsJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803534;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hLAJqWl9HYmdMGc+0j3j6P18c3Jpf7kMXSBZR7LVIcQ=;
-	b=uOPJy3dpGx0eEWkCnAbNFDTr8tccapRaDR5LTNT043YqZqPdUJJZJsSolfaW/YQbpi22
-	 LjEQlC6DchuxAiu7k+KFIZXW4IrC8wuKtihyw3aovrkQcBO6i42+qzC4cTiG0hoj1lMIh
-	 cd2HiljJTidesrDlRmjXBUaVJfVnKLApFzmF6cV8YQwNzsbJRYTAXJfIADr86pzfC3CYx
-	 ejN+cMoZkPb1ApY/4AhCNvY/iDeJq4swzMr/3/j1bEdVq83tF1eOIZT+s2UQFUfYBkwWd
-	 7+SGzLscxYFxbru6DocONA7rLusXra2yDps5WyiaBG70nZsfyB9KVo5NUZaPR04ke3Q==
+	bh=P7gLNOJm2fwY4Jm93UL6a5fWDrREgpaWkW/ohIoCmdg=;
+	b=5i2H/bGu8eizgHKBp6ijYquUrJ8RR7VwPUCxVMABrtRk+ISBqR30de4BrvhKKAUyzfXE
+	 hvC3ObPypEGSFnTIh5NlQ0bnCdYpZP3Xysce74kAG2Dl8enp+0yb8dm4yEONmuoJuHYYE
+	 +cO6AwjRW8BbYbefm0oSI9ay6nYKzCKmioTZvB7MltCB5WtRfQGbhVQaoz2ykxPPJ75Yb
+	 2oxP01mrLRAiz/hMYbgGU0Haynd4CCRSn9stkYW5evaOt8AD3/V/uCG25l34epha7t1Rx
+	 FXhY0bHKB1Rk1Jrg6f7wiwMbrzQfK2NSy8Q5yFKiYS4tlth/lu6poWSVxqlgrX1xtvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8jC3Bp6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6H+0H0k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50EF606A31D;
-	Wed,  9 Dec 2026 08:04:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B7E606A31D;
+	Wed,  9 Dec 2026 08:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8jC3Bp6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 979881F0092B;
-	Wed,  9 Dec 2026 08:04:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6H+0H0k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87FE81F00A06;
+	Wed,  9 Dec 2026 08:05:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796803447;
-	bh=hLAJqWl9HYmdMGc+0j3j6P18c3Jpf7kMXSBZR7LVIcQ=;
+	s=k20260515; t=1796803534;
+	bh=P7gLNOJm2fwY4Jm93UL6a5fWDrREgpaWkW/ohIoCmdg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=J8jC3Bp6CPMkhv3yPY3Ynjx52XNszrbU8xa/yXQZsIC/AIYBNMmbeX1FlAbXDk9AA
-	 /sodbUqGNwLXk7sast7nvfBiQsnn74/lQf08Y0/Ga3V+1bKhdMBE602g9Fwd/E5+dk
-	 PEmDr28tMMwoqFdODkNmyvP19Xlk/xUju6J34/Oq+3J6dguw6hM/aP6UbeLHgXylVZ
-	 o7gtGuj2zGhVnF8IthVzp3hpwKy5FkJxBDZilfPRpmlYLWRqiZBdLZAcLeeN1yqbqs
-	 DLjZ7hP6bA7BZwXNKZ8rcMTU/s67J5AtLJuKtcXobeRJk/+H1h/UM3ssBurzQ2bRnd
-	 TVWIpBU291VLA==
-Date: Wed, 9 Dec 2026 09:04:03 +0100
+	b=T6H+0H0kDO/O/S1q2XPU0Er5l9f/LCNsjriIs6W0DW7XSPXfnkvv9zefd4cF6q2dg
+	 nx3lSUjmQyPnQsxWQv9Vu7hdfx+qfs6PXYPrL+X0tqAmHkgWAixlge38NZLAZUXmnn
+	 c4C+K8uOjfw14IFlLA8/hATA4xn0t/VN+HpQLJCcYjdt5wHCH3DOybsnbBUTS/0T//
+	 oDg7KywzJTvX7tn2gwAgOIzJJXREToN+I+CYjzmdXjEHv2X6/IdXTr/uQQKg7SS5de
+	 FdIGtlfkynuDMwwWNEJkPN+nOMWk5XQ0ZXnDKxDpWv607su4Ec2f2f7m4C4P4xVDh4
+	 Gs+pYXXPTljUA==
+Date: Wed, 9 Dec 2026 09:05:30 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Cc: Marcel Holtmann <marcel@holtmann.org>, 
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, linux-bluetooth@vger.kernel.org, 
-	Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Balakrishna Godavarthi <quic_bgodavar@quicinc.com>, Rocky Liao <quic_rjliao@quicinc.com>, devicetree@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861
- fallback
-Message-ID: <20261209-manipulative-cinnamon-lizard-0afd8c@quoll>
-References: <20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn>
+To: Minda Chen <minda.chen@starfivetech.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Rob Herring <robh+dt@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor@kernel.org>, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v4 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
+ adapter register region
+Message-ID: <20261209-sceptical-nano-mink-25ade0@quoll>
+References: <20261208060048.53286-1-minda.chen@starfivetech.com>
+ <20261208060048.53286-2-minda.chen@starfivetech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,19 +62,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn>
+In-Reply-To: <20261208060048.53286-2-minda.chen@starfivetech.com>
 
-On Mon, Dec 07, 2026 at 01:22:22PM +0800, Qianhui Xu wrote:
-> WCN7861 runs the WCN7850 UART protocol and needs the same regulators, so
-> boards list it as a fallback pair and the driver needs no new match entry.
-> firmware-name is mandatory for that pair: without it the driver would pick
-> the WCN7850 default images qca/hmtbtfw%02x.tlv and qca/hmtnv%02x.bin.
+On Tue, Dec 08, 2026 at 02:00:46PM +0800, Minda Chen wrote:
+> Besides the DRD controllers, the JHB100 BMC SoC has DWC3 device-only
+> controllers which are not connected to a USB PHY. Each of them is
+> connected through a PHY adapter to a port of an xHCI controller that
+> is exported to the server host over PCIe. The adapter has its own
+> register region that software has to program.
 > 
-> dt_binding_check passes on qcom,wcn7850-bt.yaml, and the pairing shows up
-> in the example.
+> Describe the adapter register region as an optional second "reg"
+> entry and add "reg-names". The DRD controllers keep a single
+> register region.
+> 
+> The adapter is only present on the device-only controllers, so
+> restrict dr_mode to "peripheral" when the adapter region is described.
+> 
+> Signed-off-by: Minda Chen <minda.chen@starfivetech.com>
+> ---
+>  .../bindings/usb/starfive,jhb100-dwc3.yaml    | 27 +++++++++++++++++--
+>  1 file changed, 25 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+> index fbabe99e9d5c..d9c492271271 100644
+> --- a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+> +++ b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+> @@ -10,17 +10,40 @@ maintainers:
+>    - Minda Chen <minda.chen@starfivetech.com>
+>  
+>  description:
+> -  The USB DRD controller on JHB100 BMC SoC.
+> +  The USB DRD controllers and the USB device-only controllers on the
+> +  JHB100 BMC SoC. The device-only controllers are not connected to a USB
+> +  PHY. Each one is connected through a PHY adapter to an xHCI port that
+> +  is exported to the server host.
+>  
+>  allOf:
+>    - $ref: snps,dwc3-common.yaml#
+> +  - if:
+> +      required:
+> +        - reg-names
+> +      properties:
+> +        reg-names:
+> +          contains:
+> +            const: adapter
+> +    then:
+> +      properties:
+> +        dr_mode:
+> +          const: peripheral
 
-Same comments as before. Why are you adding to commit msg obvious build
-commands? Can you send code without building it? No, you cannot.
+Entire allOf should be placed at the bottom, before
+unevaluated/additionalProps.
+
+OTOH, why does this device have different IO space depending what is
+plugged on the board?
 
 Best regards,
 Krzysztof
