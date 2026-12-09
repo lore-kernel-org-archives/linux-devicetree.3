@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811871;
-	b=mbvU0VTqVWrRn7OxWeSPMdY88IfxRVxPO61Taqz5JQVO+tswehYmTssgSbsy0eiWvGif
-	 GR+Lpd1/nQmdgzuzxCvq2h3UlBTSYHVOoHH2KZwyYgzAw2+1pKEKkg4UxgqwRkd+4Okvn
-	 vrNatkDmgoKVtllIffXtC3jzHmp0dKAT8DYg3LgCeTL+5+UF3Z0LPt3FliYI90w+XimYk
-	 fRe0jWNvCPcxzisfjefSfaSWJHjX9hOgz105ay0qFL7WdwH2//Rg5WLfp+2FitP3wYpq2
-	 jUuhiRZny1R0jIXMPLOGp6zy0OssshDN4BG0ptG6nob8VuyPmMM7PFCHmlIgQgxIWrA==
+	t=1796811872;
+	b=00OONKNEUs4LWECz7lpCB0sIot9AfBUEJ0VYIztNLuFJsWOB5dChvvsZRHip5zaI/n40
+	 dJP/AXtyOtcckWiCCjOfBQLIpJ/2UgekM07PR0fzWiJe3zHGrzHoNeXzSFhjKMz8Z+YPA
+	 JRkvbuk8oNErCB/5jl6PbksQGS/DiQR86/GYJHbC4zamv/+5kBnRrI4vo9hypYKkC30TO
+	 yRW+/zWCZIEAnudE38EfFPArc/OBj6IwCO1HV5/ibZTkeoco3JU0QL+qSnaUaHhxyvOx3
+	 /Q1YthujZa6R7lihsKGUmrQ4yoG3Skpmp2K1G0C+HvFMa7fjV9zV5DJ44wZXyMPFEQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811872;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=xG+mv+oxvyAw30b1ofamsCX3gJusSQBYqkAI98UH0Ho=;
-	b=uOxzwHN5c2DWRShIwD3q2hmmlXIZK6eLIwp5+ToBM+LjkJzELtvjZjNtya5ZuOEqZKBk
-	 c34xSIkRUohv+1MocOl20kKnBx4L5w/S7kWIsvwZ1F5CHgpthHa8v0KJvh8+nxLBAgBA8
-	 KAnSo4mm9i5GpOkTKPVkyyWjoE46X/xhPCO4r6PhPTKGhHEHJoMfQbSNl+ZUthKt+apLd
-	 n7O9kuJsgVPWD8wzUGixMmZwAXmxX7MneL/v3aIhh8JflDTfuLAljKsmp+z72XuoTC0NG
-	 kRUM4/2Sl+U/URBhgrODzZ0dd4qujZVbW8pg+M51Skq7AgEiWamGWNPtavROtKID7Pg==
+	bh=CSKqnVox6bL3GHhKiBgtgK993fnOKeiyRfDIe60LF2g=;
+	b=Txh0a6GHe8GS7fj1UWEWbsFPI3DfSEQ0E+tIthk+CiGMjmw+fp1/2fdMnm5LufbHWd7l
+	 Zx7HtJH5/YaiE62f8JJB+2t+o9ZNIcdHZ0OWPS2pHSaf1Z9lXblC8icdNa/ufbKpM5LJV
+	 ConHjjppO/6AhM0RNpIUJtuaN3XlgHASMot0W35II24basboJSGK94mUURdEtdooqOauK
+	 elWx1IBBkKKXhcy8qsJiGqVoNg8ysVoRtjcgJ1hZclZA6pR9U0KhjJ5/94KDuRIM8yj1j
+	 /ukk2lUJG/5HjClufr4YW4Jusu0kDq8SjFp36Bo/Al+JcO8yQXV9ir8rsnxUKcHYpwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cy0tv9Vl;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ApVxP6wJ;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E431560A2616
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 10:24:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E431560A2616
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4678606A695
+	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 10:24:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4678606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cy0tv9Vl
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so537876f8f.1
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 02:24:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ApVxP6wJ
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so613319f8f.1
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 02:24:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796811869; x=1797416669; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796811870; x=1797416670; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xG+mv+oxvyAw30b1ofamsCX3gJusSQBYqkAI98UH0Ho=;
-        b=Cy0tv9VlkCBt5pIqw3wjmV22Ik9zSp2WZYXVImb9jvKIthrXjLOuZsx+N39yDTP9kF
-         ZgAAtEJy7qQ9uY3Q/VDpUvF7wOF81BDaPLpudNZ1yCCsaCeo/PgiwnBxsthvI4ESDUHl
-         a4wOlosgTXKnrSaWbYKRnvKCjxz6J6WkXdCRUfUG7kcLcJxC4D47GZS+FpEFlWlmY3fQ
-         J/yhxQGqDOtL8PLM/mjyapxbSo6LLa1iP61p23HBMPtWIVVo8+tY4dTNaXBpCZ2SvVvN
-         YNQexVQEgKeNz+LqPdBq+d5JxWCboyr+PljajY6qQYFOz55TOrTMb1UTChQyQEmHXoY6
-         acDA==
+        bh=CSKqnVox6bL3GHhKiBgtgK993fnOKeiyRfDIe60LF2g=;
+        b=ApVxP6wJUQhKgQ5VjNJs+WJRwuHOH0zCCIrEv2r8HFveQbGOREtCC8AcnO5ixXWASU
+         i0SnWqLT3+opF2laYK4d5Q4z2cbqdgisO1jBvgr6Rn99KXPl6FfELFm0qqWRv1Ky+SFz
+         eFQ8jPxoEPPYgtbBfAKAJBMXpwyDgCM44JF2F/K9x9l2rUQ2qxPezZfBOMvhhCYX/Cak
+         3uYs74mLhgnVR75ioAogrviorFxmVH0DZn3T9TU910AzzvARuYXFpm2s2RTpEY+fO1jV
+         /Qcx7as143MbEHr88dv271gArXPThrzCp1IV1Bh8OQPDa3B16FZKjBMaeB06zMfRmIIP
+         lZZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796811869; x=1797416669;
+        d=1e100.net; s=20260707; t=1796811870; x=1797416670;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xG+mv+oxvyAw30b1ofamsCX3gJusSQBYqkAI98UH0Ho=;
-        b=Rwhbw99uAwoTUW/V/DjktDwGDJkgOX3l/wglnZneIWLOF2W5+y41yK3Z4pO9QBdyh6
-         mYSCgaXS0sQtNtpKvW9FMyNCrIPzeJjHbMFD3UDr8LfMOhiqpELYBs5xHmrjeWnzQavx
-         AwjIWLMinceyMELbwEwE6Qn5R/iNdnlWimxTmhrsZNciiC+oP+D2vKf5v75hUJwyFuO9
-         tZJfacnmLwii3/TxGEf77UX7WCbKlvPesSrOmktSWioDF/rme1XZebJKwnXn4xjgNGvp
-         dv3T+9BlVXgVL+XVPHDhDgYqGUO/pj5ad9UDNH5L3yvfRyaDax0dXSAML7jQ99DnMcnR
-         BX2w==
-X-Forwarded-Encrypted: i=1; AL+hErHt8SKP3vOc/RrmEkwTlMReBf1Xva+BjFgeHj46HobxcHnxGmJpvspyn/oQFKWiNqQP2ZmgZRiVQF81@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPOkZwDocSJBrjRZr2Xn0V+tlTAyDGQU3Qyw4vUhCBMroDFWW8
-	DftdBXWaS4Vy1oaE4kfbIf8KmWVJXMXORwuIyVN+0MtNWOhBTbm8l2fD3w3dD9X4
-X-Gm-Gg: AZFdTZe+G2WhZptGSw974bLYUod7ST38Qm85lzHF4FNPjKpHUUnt08UnGfk5oiWfTNG
-	imaaZimO/Y/CCn8pGsoCGHRjioLykeFZ7rEA697eWzP48NhJ/oyhKaKmIhxi+1bE8bJcdyoJq+u
-	tSF4sZ5jxEkU1KpcgpH9gfLmL/oQgGLdwTESnJo1iEGCoDPeNmbx7Er3cw+VcmnofT1rpJXwg4a
-	0NOZo6FhU5vTo0Ky/MyChX2QpYWLxjSKCu7x7uMhbLBxBiH5zLiKo58BBh4OlxH0uhyPGclUtZS
-	Qf4VpKGSqkkF7xprQZ/v/ZSR5sf5wLQ5pMZWrjp4preSdI7csFx7G8ZyKe5aWDMhJSDlpV1NFzR
-	XXqRhYkEno1O5ACeq1y1fssFpgSxjjUTjP7cQ7q1q+zAr655aXPMyZggkoTaHBmHwJqQYCq7Tgv
-	qzEZ5JBxBfF608br9SzvKQRdXgQdjJrC21hSWj9CmjFfXCoTk+ouA4E3f9JJ+CQNEUT0H1rjTxh
-	ng6p2sXQT/F7sXN5OqOPYHRVJ52RK+5BXzl2uOpj6IcyNkd1W3h9ECgzrWh3rE3Mq3gSFvVlOYU
-	tq2V4whLXz0DWMIemAce8ndxo4zhd3RFTg5K4TinsDRFNvXnrjiySKmZWtzeQrghGxdIJStB2Aq
-	F1JcDSUl988issh8J+opqD1LgYU5xeFCH7ZQ=
-X-Received: by 2002:adf:e8c8:0:b0:4b4:2ce4:6dc4 with SMTP id ffacd0b85a97d-4e04b2b637fmr3064164f8f.48.1796811869162;
-        Wed, 09 Dec 2026 02:24:29 -0800 (PST)
+        bh=CSKqnVox6bL3GHhKiBgtgK993fnOKeiyRfDIe60LF2g=;
+        b=UD+hvg85nHVHEIA0dFL7bVDlabNb84BzHvCzZCuBl/vjSqxg1cII0ZxfmRm6e6RwKL
+         nmf+HFhHwR9RO2HcP/Cv5dTx8Ihsq4yeA8XtF1ObR8SmpDvZwzPJXW1It3eYZv04pNpz
+         EMVUYctv1MAsNean9AI/WvgcoyvTIyTis8cyABrcEpaFJ3O79NTPTTuzWV2SCpgICJW5
+         KhQ8sLzZKv0YXE1kESkSHxrNZLNrBI98lhbBNidqFRiA/GzrIgEzjmYy0zvB3mGtqhNI
+         yZ8VRe0jISt6hMXtHPlgibF7lRdaUIwYb69wOA/9eZqxwheVXtxnWzai1kgSxc5wwYnc
+         0f7g==
+X-Forwarded-Encrypted: i=1; AL+hErGrsj+qO/OsWdvXdUk7fUuWVqyhNhRAs5Kh3VLbSP8fybklUr8wZuvbXhwaOyPscQnZC7frrGI10T7x@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVO2G/5mUISkMFTL3no++uYl0a9rXF7dpZVUvBg2Dppa9T+psU
+	lXwxKlsSEKqrzU3B76SXZnaDYiTy2wJ6DhuwgDsqS/9fCKfFwDvVTZ4AItIn0h6B
+X-Gm-Gg: AZFdTZcCVICXOVBizcuvG1zI8VeEP3Re8H2QZPxXEL8jpJC/4J22SuTa8HG1dYRpimu
+	fUvWyzYiNNmqhyVnmYKwl3dWHlW0ZxPvB0zFNyxx9z+YgDmsu+eCeDz/oCpn9UoMZmUdq/tEwAJ
+	HTblEdy9GYTAr6WPMciMZmozr15UUmlvWP86wYgUhcCLs4wZYJftjAmK6+AnlBUrzdodIUsDahj
+	wk6m8sJFf9/UBBzjFjrwipsgzfvx3nNcdG4q+VeM1FqeW+fdF9Dlcd480bOJzW6ZFURtPABsS7N
+	JUqYO+EUMOyN5SlTS8oOUjqkSPW/RadJqPcwLq/Fluy4ARuLOv4wAUspfPgtOxKRRLRObRNw911
+	tgPWWIM9qew4KPrd99gSmnVnk1yFZ/0r/L363jnZQKPMSDnF7+H3Gz4V8sOqqWcNWh7DVhx2rlC
+	ccEbphF1Ej5oJs83jD5n2MxqNp4vZa6HPH9D35B3SGuMqA2kJIto2gPgLxLzoplO3eTAA8Tr/Gy
+	mckrE/gBdKDBdJUelYfpJ61pzFDJfy6WwBHZvJ+1XDE5tAcG0AEXFcN8hthNAnBGahcw8kFP8ZP
+	68nSsnNE0JbmvRaIH9r13SxT0rmzdiYLMKrk+orvfbasuR7uQuk++nEqK93soybgFcvFrJIKnSM
+	LHTd5hp4tAHCch24/5z3zPXsrePMO
+X-Received: by 2002:a05:6000:25c4:b0:48d:f464:6989 with SMTP id ffacd0b85a97d-4e047fedd24mr4616725f8f.27.1796811870350;
+        Wed, 09 Dec 2026 02:24:30 -0800 (PST)
 Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298adfc2sm5275704f8f.48.2026.12.09.02.24.28
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298adfc2sm5275704f8f.48.2026.12.09.02.24.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 02:24:28 -0800 (PST)
+        Wed, 09 Dec 2026 02:24:30 -0800 (PST)
 From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-Date: Wed, 09 Dec 2026 11:24:22 +0100
-Subject: [PATCH v4 7/8] of: property: fw_devlink: Follow clock nexus maps
+Date: Wed, 09 Dec 2026 11:24:23 +0100
+Subject: [PATCH v4 8/8] of: unittest: Test fw_devlink with clock nexus maps
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-fw-devlink-nexus-ready-v4-7-f3b591e01f1e@toradex.com>
+Message-Id: <20261209-fw-devlink-nexus-ready-v4-8-f3b591e01f1e@toradex.com>
 References: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
 In-Reply-To: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
 To: Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>
@@ -112,51 +112,90 @@ Cc: "Miquel Raynal (Schneider Electric)" <miquel.raynal@bootlin.com>,
  Frieder Schrempf <frieder.schrempf@kontron.de>, devicetree@vger.kernel.org, 
  linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, 
  linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Ernest Van Hoecke <ernest.vanhoecke@toradex.com>, stable@vger.kernel.org
+ Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 X-Mailer: b4 0.16.0
 
 From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 
-Clock consumers use of_parse_phandle_with_args_map() to resolve
-specifiers through clock-map properties. fw_devlink instead parses the
-clocks property as a direct phandle reference, so it records the nexus
-node as the supplier rather than the mapped clock provider.
+Extend the fw_devlink OF unit tests with clock references routed through
+a nexus map. Verify that the mapped consumer has exactly one link to the
+final clock provider rather than to the nexus.
 
-A nexus is a translation node, not the clock provider, and need not be
-populated as a device. The resulting fwnode link can therefore remain
-unresolved and indefinitely defer the consumer while
-device_links_check_suppliers() waits for the nexus.
+Also cover a direct clock reference to ensure that it continues to
+resolve to the original provider when no map is present.
 
-Use the map-aware parser for clocks so fw_devlink resolves the same
-provider as the clock consumer API. Direct clock references continue to
-work because the map-aware parser returns the original provider when no
-clock-map property is present.
-
-Fixes: aacc54c67869 ("clk: Add support for clock nexus dt bindings")
-Link: https://lore.kernel.org/all/20260807-schneider-v7-2-rc1-eip201-upstream-v5-0-8785f9531cf0@bootlin.com/
-Cc: stable@vger.kernel.org
 Reviewed-by: Herve Codina <herve.codina@bootlin.com>
 Reviewed-by: Saravana Kannan <saravanak@kernel.org>
 Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 ---
-v4: Use DEFINE_SIMPLE_MAP_PROP() (Saravana)
+v3: Route clock-map entries to two providers, use a middle entry (Herve)
+    No clock-map-mask: only clock-map applies to clocks (aacc54c67869)
+v2: https://lore.kernel.org/r/20260910-fw-devlink-nexus-ready-v2-7-17ac82dbe226@toradex.com
 ---
- drivers/of/property.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/of/unittest-data/tests-phandle.dtsi | 20 ++++++++++++++++++++
+ drivers/of/unittest.c                       |  2 ++
+ 2 files changed, 22 insertions(+)
 
-diff --git a/drivers/of/property.c b/drivers/of/property.c
-index 7b1bbc04ec1c..ce7c914a8344 100644
---- a/drivers/of/property.c
-+++ b/drivers/of/property.c
-@@ -1422,7 +1422,7 @@ struct supplier_bindings {
- 	u8 fwlink_flags;
- };
+diff --git a/drivers/of/unittest-data/tests-phandle.dtsi b/drivers/of/unittest-data/tests-phandle.dtsi
+index 1fd465bb8f79..8f86fcee4093 100644
+--- a/drivers/of/unittest-data/tests-phandle.dtsi
++++ b/drivers/of/unittest-data/tests-phandle.dtsi
+@@ -81,6 +81,14 @@ consumer-b {
+ 			};
  
--DEFINE_SIMPLE_PROP(clocks, "clocks", "#clock-cells")
-+DEFINE_SIMPLE_MAP_PROP(clocks, "clocks", "clock")
- DEFINE_SIMPLE_PROP(interconnects, "interconnects", "#interconnect-cells")
- DEFINE_SIMPLE_PROP(iommus, "iommus", "#iommu-cells")
- DEFINE_SIMPLE_PROP(mboxes, "mboxes", "#mbox-cells")
+ 			fw-devlink-tests {
++				clock_provider_a: clock-controller-a {
++					#clock-cells = <1>;
++				};
++
++				clock_provider_b: clock-controller-b {
++					#clock-cells = <1>;
++				};
++
+ 				gpio_provider_a: gpio-controller-a {
+ 					#gpio-cells = <2>;
+ 				};
+@@ -98,8 +106,12 @@ pwm_provider_b: pwm-controller-b {
+ 				};
+ 
+ 				fwdevlink_nexus: nexus {
++					#clock-cells = <1>;
+ 					#gpio-cells = <2>;
+ 					#pwm-cells = <2>;
++					clock-map = <1 &clock_provider_a 3>,
++						    <2 &clock_provider_b 5>,
++						    <3 &clock_provider_a 7>;
+ 					gpio-map = <1 0 &gpio_provider_a 3 0>,
+ 						   <2 0 &gpio_provider_b 5 0>,
+ 						   <3 0 &gpio_provider_a 7 0>;
+@@ -112,6 +124,14 @@ fwdevlink_nexus: nexus {
+ 					pwm-map-pass-thru = <0 0xffffffff>;
+ 				};
+ 
++				clock-consumer {
++					clocks = <&fwdevlink_nexus 2>;
++				};
++
++				clock-direct-consumer {
++					clocks = <&clock_provider_a 1>;
++				};
++
+ 				gpio-compat-consumer {
+ 					gpios = <&fwdevlink_nexus 2 1>;
+ 				};
+diff --git a/drivers/of/unittest.c b/drivers/of/unittest.c
+index dd41205e2981..e99a57638ef1 100644
+--- a/drivers/of/unittest.c
++++ b/drivers/of/unittest.c
+@@ -764,6 +764,8 @@ static void __init of_unittest_fw_devlink(void)
+ 		const char *consumer;
+ 		const char *supplier;
+ 	} cases[] = {
++		{ "clock-consumer", "clock-controller-b" },
++		{ "clock-direct-consumer", "clock-controller-a" },
+ 		{ "gpio-compat-consumer", "gpio-controller-b" },
+ 		{ "gpio-compat-singular-consumer", "gpio-controller-b" },
+ 		{ "gpio-consumer", "gpio-controller-b" },
 
 -- 
 2.43.0
