@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909935;
-	b=R+BQKjgb3dfy0avKr5xHo6mwAt8HPzAgHcYu9IBBEa483o3b1cvcPdyCzWsBM2eL4mtd
-	 Q64bZGSe3ogH1GVFn4pgK1Pl+VqKQK33bs/VHwwGoMJGJP0TbA7romc2zG0aqboGMs75q
-	 2RpFVC93/P5uGR1rM2w8eUB6D5s9LjkN/KO4lV82aBZ0yUfhSzbL3oQjXhp4kl0NaJOd1
-	 CpRTn0F7/JBBUavc0blEKCWGmA2JaZu7buA5ZHEkgZhs7a2wCpi4ggqeMIvdtaHqIRmMq
-	 WvEwdHh+l4+34c2fU0PeEDFr2kmxclaKoiBuhgU9LozXXMLEqaW6SwucTZqQY/+XCFA==
+	t=1796909972;
+	b=N4ydxvXEroh5VOh282FpbbS1gm/IHjxKDkad9592ebyG3p7bLO4tk5k924qSRZwQqJqV
+	 i6KHhhCij9LuCOyxjfBF84YgGPcPbfXhBUgbALjnxt6SAfy4AQdH0KQeZr7mlGWon9e8p
+	 Xh8+Vo3RR30crsb83yVXhpxmRBEj/J2LbK5VWtG4Fuy5ItG0NPBe7kY7aokYNpDZ9PK0F
+	 hpFvWRXf7xVtRF6wE8EE28Idi9Bu92uH2pKn8pBXzZ29978jaEPsP4Q9pRomGT9poM8w2
+	 Q8EqlZLF2eLoN9xS3JJ6KIpFhjxxmSoKfF4uwcBqrvIdXQUw0uAnaRzvmPXKfBWJR8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909972;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lwpT9svSFCVQAaBhPRyQ07XhKfOk2Ba1z+RCa3j7PFU=;
-	b=H2pbnUPcn0Zs8TkE0cpaOR6c5EjKBUPcOU+F6/8ekjFIE7qeFQlS8NKDBBQaNMcVTgMy
-	 wz1EW5/55fzQifBtaV6V9x1sOKygH1PamaWrAES8yfosRMMX8sL1+7a43vnPgFXarWzBu
-	 SpsYIbLYbKTRHcJHQJopmjVmqySdQjdNmE6G7jsaBYNxfU6H/YGMHIQcTIsq3G7pvWu7K
-	 y60tswuMdc9xLjKutHC/fLdJ5abohWKXac9Cqnf9O7PhFJbTdhFvcJzPFVvV4MmXnjrOz
-	 wsRUytjrGN3tKGO86mFvLhe9QiXYb0Q5hofBzFs+Q3JWRDLPt2LrnYHQdsvzTB0GiBA==
+	bh=3dyYDfqRJadkhHaytS8IUVEtd8+lq6/efmJ1QUwg0ww=;
+	b=zBwPOBhgTHHeEI6v2tZ3JCVIRREeCStB+W46kC5d1VAOeZYBKiKEErMttRpW3h5dFGUx
+	 SDBpuHiIIDevLB+q3N4PCjXO7JNHHZkGJt4UrzR+vsoURZRmiFUadW0Ag6g15RjCn5/qo
+	 f0uZFQJLmA4roE4+hTfsXcfxbMcnbkm1vIoBtGYZa16Sk9oOpw5dJhgdWcUsHRtxkIKqQ
+	 YTvOFy1vWVjCmbaYqlseXQyqgdMa2zFz5v1J18bDOvl/pUBTXyglL8xNsje+zL6Wxs3yB
+	 3Dwgot8E2qjy3+rk8Fly17+/39WAPQEwbUNP2OMskNrf9wwZr0c2biPEOsfRpMjFiRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMK5d7QI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k/F5AQLI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D5CD606A68B
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:38:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C83606A31D;
+	Thu, 10 Dec 2026 13:39:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMK5d7QI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C197B1F00A06;
-	Thu, 10 Dec 2026 13:38:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k/F5AQLI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FB4B1F0092B;
+	Thu, 10 Dec 2026 13:39:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796909935;
-	bh=lwpT9svSFCVQAaBhPRyQ07XhKfOk2Ba1z+RCa3j7PFU=;
+	s=k20260515; t=1796909971;
+	bh=3dyYDfqRJadkhHaytS8IUVEtd8+lq6/efmJ1QUwg0ww=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VMK5d7QID2Qjrqql7R2awC/GDk+5/U9HDIUbpyhAUuX61MVHjS0AnX5wRQx+UU916
-	 q5XtJURc2rR/XXRoo+sMtyB2tL/KwfYoLlb5ABYQLirDomqZjyYsYwEbo8s9mLShoI
-	 itvCEqnR/9I+uvh54kKCdR0BKnfhSSH+cWnh1ZdbgQbnKNOPA965d8M2CvzvuQ5CiP
-	 B8CewwCfIcp35xdge4ASHLhEk0iK6zdd84Xw7jXhEq9shyqDFazF4ZNbzMd/WdmhB0
-	 U2Jq7AlVl1JmNchzUc/IxpKNh8oWGXgZaJkw82gETr0omFoOENj7Dcao35wh7Uzr5i
-	 IO0awrGxwx7oQ==
-Message-ID: <sashiko-outbox-261174@kernel.org>
+	b=k/F5AQLI5t0t4VA6AmqEkZyYcFxIjFKQhjMBm6R/wHDKxoG+l0InnTQ6avr5yNvkW
+	 gfqOkOOc1nIBQeEavPz+b9qCRiDMzZiXCK0O2JNYk7BHsCJlwjwEObGkAOohHPv6KL
+	 C/kbrSpqhbaIuWIRTj1A/knP7DeRE9k82CmTMeITeOvZoVKm7f4iKDczSLqb+aT068
+	 MVpqNE0G86j1Z1hX4xH2A7K0RYxh6Y7/KU2ZAx9aQoJ27TGnZxrsoKf1kjG0P/m+Ku
+	 iul87qiCYKJhJqXQ99TnoCgLfVJ/3q7dZnQlqju483T7CsL+TpSrwhOEvCDS5OffsG
+	 PIU8/CoVkzi1Q==
+Message-ID: <sashiko-outbox-261175@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] misc: fastrpc: Place SDM845 SLPI session buffers in
- their SID window
+Subject: Re: [PATCH 1/3] ASoC: nau8810: Turn the PLL on when it is
+ programmed
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-sdm845-slpi-v1-1-b6060bab638a@oss.qualcomm.com>
-References: <20261210-sdm845-slpi-v1-0-b6060bab638a@oss.qualcomm.com>
- <20261210-sdm845-slpi-v1-1-b6060bab638a@oss.qualcomm.com>
+To: "Mehmet Fide" <mehmet.fide@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210132317.3605139-2-mehmet.fide@gmail.com>
+References: <20261210132317.3605139-1-mehmet.fide@gmail.com>
+ <20261210132317.3605139-2-mehmet.fide@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,103 +61,132 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 13:38:54 +0000
+Date: Thu, 10 Dec 2026 13:39:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] misc: fastrpc: dangling *obuf in fastrpc_buf_alloc() causes
-  UAF/double-free
-- [High] misc: fastrpc: freeing out-of-window IOVA poisons LIFO IOVA
-  rcache
+- [Medium] ASoC: nau8810: nau8810_set_pll() races with DAPM on
+  NAU8810_PLL_EN
+- [Medium] ASoC: nau8810: nau8810_set_pll() early return leaves PLL_EN
+  disabled
+- [Medium] ASoC: nau8810: nau8810_set_pll() toggles DAPM-owned PLL_EN
+  bit directly
+- [Low] ASoC: nau8810: Fixes trailer cites 04618f0ed2b1 instead of
+  b6970b48e384
 --
 
-commit 88e32ed1e954f0cf0d9c24c259a18acb3eda963e
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+commit a703d398476c8cef2bae225584eef0fee648fa00
+Author: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-misc: fastrpc: Place SDM845 SLPI session buffers in their SID window
+> ASoC: nau8810: Turn the PLL on when it is programmed
+>
+> Only the PLL DAPM supply sets PLL_EN. With pmdown_time the codec stays
+> powered after a stream on MCLK, so a stream that needs the PLL and
+> starts within pmdown_time runs from a PLL that is off.
+>
+> Turn the PLL off while its dividers are written and on afterwards, as
+> nau8822 does since commit aeca8a329502 ("ASoC: nau8822: Add operation
+> for internal PLL off and on").
+>
+> Fixes: 04618f0ed2b1 ("ASoC: nau8810: add MCLK support")
+> Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-This commit sets the DMA mask of each SDM845 SLPI session to the top of its
-session ID window so IOVAs carry the session ID bits directly, and validates
-that allocated buffers and dma-buf mappings fall inside that window.
+[Severity: Low]
+Should the Fixes tag cite b6970b48e384 ("ASoC: nau8810: Add driver for
+Nuvoton codec chip NAU88C10") instead?  Commit 04618f0ed2b1 ("ASoC:
+nau8810: add MCLK support") only added optional MCLK handling;
+nau8810_set_pll() and the PLL DAPM supply widget were both introduced in
+b6970b48e384.
 
-> diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-> index ea0adc8f8d750..ba56b7d507daf 100644
-> --- a/drivers/misc/fastrpc.c
-> +++ b/drivers/misc/fastrpc.c
+> diff --git a/sound/soc/codecs/nau8810.c b/sound/soc/codecs/nau8810.c
+> index 311dfa8eea74d..1b462042a1104 100644
+> --- a/sound/soc/codecs/nau8810.c
+> +++ b/sound/soc/codecs/nau8810.c
+> @@ -581,6 +581,7 @@ static int nau8810_set_pll(struct snd_soc_dai *codec_=
+dai, int pll_id,
+>  		pll_param->pll_int, pll_param->pll_frac, pll_param->mclk_scaler,
+>  		pll_param->pre_factor);
+> =20
+> +	regmap_update_bits(map, NAU8810_REG_POWER1, NAU8810_PLL_EN, 0);
+
+[Severity: Medium]
+Can nau8810_set_pll() race with DAPM on NAU8810_PLL_EN?
+
+nau8810_dapm_widgets[] defines SND_SOC_DAPM_SUPPLY("PLL", ...) on the same
+NAU8810_PLL_EN bit in NAU8810_REG_POWER1 and updates it under
+card->dapm_mutex.  soc_pcm_hw_params() only holds card->pcm_mutex when it
+calls nau8810_set_pll(), while a concurrent DAPM mixer control update only
+holds card->dapm_mutex:
+
+CPU0                            CPU1
+soc_pcm_hw_params()             snd_soc_dapm_put_volsw()
+  lock(&card->pcm_mutex)          lock(&card->dapm_mutex)
+  nau8810_set_pll()               dapm_power_widgets()
+    NAU8810_PLL_EN =3D 0              ...
+    write PLLN, PLLK1               NAU8810_PLL_EN =3D 1  <-- mid-write
+    write PLLK2, PLLK3, MCLKSEL
+    NAU8810_PLL_EN =3D 1  <-- cached no-op
+
+This allows the remaining PLL dividers to be written while the PLL is
+running, and because NAU8810_REG_POWER1 is cached in REGCACHE_RBTREE, the
+final enable becomes a no-op.  In the reverse order, a concurrent DAPM
+power-down can turn NAU8810_PLL_EN back off right after nau8810_set_pll()
+enables it.
 
 [ ... ]
 
-> @@ -533,6 +551,14 @@ static int fastrpc_buf_alloc(struct fastrpc_user *fl=
-, struct device *dev,
-> =20
->  	buf =3D *obuf;
-> =20
-> +	if (fl->sctx && fl->sctx->sid &&
-> +	    !fastrpc_in_sid_window(fl->cctx, fl->sctx, buf->dma_addr, buf->size=
-)) {
-> +		dev_err(dev, "buffer %pad outside session %d window\n",
-> +			&buf->dma_addr, fl->sctx->sid);
-> +		fastrpc_buf_free(buf);
-> +		return -ENOMEM;
-> +	}
-> +
->  	if (fl->sctx && fl->sctx->sid)
->  		buf->dma_addr +=3D fastrpc_sid_offset(fl->cctx, fl->sctx);
-> =20
+> @@ -597,6 +598,8 @@ static int nau8810_set_pll(struct snd_soc_dai *codec_=
+dai, int pll_id,
+>  		pll_param->mclk_scaler << NAU8810_MCLKSEL_SFT);
+>  	regmap_update_bits(map, NAU8810_REG_CLOCK,
+>  		NAU8810_CLKM_MASK, NAU8810_CLKM_PLL);
+> +	regmap_update_bits(map, NAU8810_REG_POWER1,
+> +			   NAU8810_PLL_EN, NAU8810_PLL_EN);
 
-[Severity: High]
-Does this error path leave *obuf pointing to freed memory?
+[Severity: Medium]
+Does the early return at the start of nau8810_set_pll() still leave
+NAU8810_PLL_EN disabled when reusing cached PLL frequencies?
 
-__fastrpc_buf_alloc() already sets *obuf =3D buf, so freeing buf here witho=
-ut
-clearing *obuf leaves a dangling pointer.  When fastrpc_get_args() fails,
-fastrpc_internal_invoke() drops the context and fastrpc_context_free() calls
-fastrpc_buf_free(ctx->buf) again, causing a use-after-free and double free.
+sound/soc/codecs/nau8810.c:nau8810_set_pll() {
+	if (freq_in =3D=3D pll_param->freq_in &&
+	    freq_out =3D=3D pll_param->freq_out)
+		return 0;
 
-Setting *obuf =3D NULL on error, or assigning *obuf only after validation
-succeeds, avoids this.
+If a client keeps the Playback PCM device open across hw_params() calls, a
+PLL-rate stream caches freq_in and freq_out and stops via hw_free(); once
+pmdown_time expires, DAPM clears NAU8810_PLL_EN without calling
+simple_util_shutdown().  Playing an MCLK-matched rate and then switching
+back to the cached PLL rate within pmdown_time hits this early return, so
+nau8810_pcm_hw_params() selects NAU8810_CLKM_PLL while NAU8810_PLL_EN stays
+0 and DAPM skips the PLL widget because Playback/DAC is already powered,
+leaving the codec with no internal master clock.
 
-[ ... ]
+Commit "ASoC: nau8810: Turn the PLL off when freq_out is zero" only clears
+the cached frequencies when simple_util_shutdown() runs on PCM close, so
+hw_free() reconfigurations on an open device still hit this.  Enabling
+NAU8810_PLL_EN on a non-zero cache hit or invalidating the cached
+frequencies when the PLL powers off would close this path.
 
-> @@ -2495,6 +2528,16 @@ static int fastrpc_cb_init(struct platform_device =
-*pdev)
->  		dma_bits =3D cctx->soc_data->dma_addr_bits_cdsp;
-> =20
->  	spin_unlock_irqrestore(&cctx->lock, flags);
-> +
-> +	if (cctx->sid_in_iova && sid) {
-> +		u32 pos =3D cctx->soc_data->sid_pos;
-> +
-> +		rc =3D dma_set_mask_and_coherent(dev, ((u64)sid << pos) | DMA_BIT_MASK=
-(pos));
-> +		if (rc)
-> +			dev_err(dev, "session %u DMA window setup failed\n", sid);
-> +		return rc;
-> +	}
-> +
->  	rc =3D dma_set_mask(dev, DMA_BIT_MASK(dma_bits));
->  	if (rc) {
->  		dev_err(dev, "%u-bit DMA enable failed\n", dma_bits);
+[Severity: Medium]
+Can toggling NAU8810_PLL_EN directly in nau8810_set_pll() leave the PLL
+powered on in standby after DAPM desynchronizes?
 
-[Severity: High]
-Can freeing an out-of-window IOVA permanently poison the per-CPU IOVA rcach=
-e?
+After an MCLK stream, starting a PLL-rate stream within pmdown_time sets
+NAU8810_PLL_EN directly here while the DAPM PLL supply widget remains at
+w->power =3D=3D 0 because Playback/DAC is already powered.  When the stream
+stops via hw_free() on an open PCM device and pmdown_time expires,
+dapm_widget_set_peer_power() sees the PLL widget is already at power 0 and
+never clears NAU8810_PLL_EN.
 
-Setting the DMA mask constrains only the upper limit_pfn, so addresses below
-(sid << pos) stay allocatable if the 4 GiB window fills or fragments.  When
-a cacheable-size allocation (up to 32 pages) lands there, fastrpc_buf_alloc=
-()
-or fastrpc_map_attach() frees it into the top of the per-CPU LIFO rcache.
-
-Because iova_magazine_pop() pops LIFO and checks only the upper bound
-(mag->pfns[i] <=3D limit_pfn), every subsequent allocation of that size on
-that CPU pops the same below-window PFN, rejects it, and pushes it right
-back onto the top of cpu_rcache->loaded.
-
-This traps that CPU and size class in an unrecoverable -ENOMEM loop for the
-lifetime of the rpmsg channel, even after all valid buffers are freed and
-the session is reopened.
+With idle_bias_on =3D 1, the codec then enters SND_SOC_BIAS_STANDBY and gat=
+es
+MCLK off while NAU8810_PLL_EN stays set indefinitely.  Switching back to an
+MCLK rate on the same open device also leaves NAU8810_PLL_EN enabled
+because nau8810_mclk_clkdiv() only updates NAU8810_REG_CLOCK.  Commit
+"ASoC: nau8810: Turn the PLL off when freq_out is zero" only covers the
+PCM close path via simple_util_shutdown(), not hw_free() or rate changes
+on an open device.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-sdm845-slp=
-i-v1-0-b6060bab638a@oss.qualcomm.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210132317.3605=
+139-1-mehmet.fide@gmail.com?part=3D1
