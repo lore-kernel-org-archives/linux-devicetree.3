@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898114;
-	b=KoK+FR0MBU3v28Uulv4yOpHfLN0CDgOdH+41OVwpzPNAyXvBDVGrqs3kgO3loVepOyR5
-	 OU9/Pv1NfkC6kXaI85e2wlA76xxchZd4KmJbM74DdOrelwCMwAM1415SRKEsLNc1pCB6S
-	 IelWeQhrPB/1MNCKzSeQV3Pc+QQGjIE0a+pWC6snkIn+zcRxAw5f8c72GZrqr9eMtBgCg
-	 ifHLDNuHxv5GL9zaHDC6/cwrxlVOcO0GkAm7b1rkjl6SJfio8r5Mo36N58/ix2otpzLIj
-	 82kfy4EZAdE+NIcGxDydW8HPt1CPyXx/Ldrt/GQ4FEkZZYZ+2GjEfsByObETwEkAy+A==
+	t=1796898281;
+	b=azSoVbq6N3baRcQNBIBYAt2QYu9q22aWyAvLZKeQWUi1i1sf6CYUiFd4s6R54KAp1jgA
+	 Vr95lKSVdfR1xQjLWWITeUsdPX1NhTn8UhxONK6UxXUmI5uCXRzjRMbKnXacD9B4tJefk
+	 yjLkkGzUtdsP9eATlp71DOHgi1XWdJd6w0w2RLIMbCTYBVjnJw5pOezWLDlQyCCmMqyTJ
+	 nkO4pqO0BU5nPDnpc0vAkumtqUHbPrzc6hj7qo2WV9IVo4TTXR7vqgMRY0J+nbXpfEjAV
+	 Wcv1QOWa2xiVfvp4hWHVfdl2VIJnvQlM9r5hCjlBhe6LFDulJpzESzkuCIIjHAX7e3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898281;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=p0MNX/v3BgfnJ9o4aZ/cIR6WIlULVkIxjA/FVpXWB6s=;
-	b=Q4m52xGc0H1DDe7BoPpPp07E+9l32lidQiDL+KyGGGVeYU60ZoPthzaMHSQJTVyBM2zX
-	 GyUxbj5j4sqTMyBazUae2Bu/HAivNsGm9p8zwXk8Uy3fUoaB8ZJA89v+Y0GQ5DC8vvIsG
-	 3KoVdBN9HRqbBkVIBTlKUIhKHKLO+8aqJq/lQO9Qpie+I1rdwBte0MOVTGuy8Iort9GBB
-	 iYBL9gd6/Rjw5b3pGy/zFgVuqlzkIUX53oAiPcgMfu7g4b4SRpqPmmkfPVgX9SPwlJ2yM
-	 lNzyCQy3oKxr0cGaSnkOh+wZN/ROOZj65A5J9E4NGI3iWMIL4+v+ZTR04VsencfwQIg==
+	bh=N/TBgvcUL5Rd8O7JAAErgnjjGKFM8yxclfrrEUWEP+I=;
+	b=NSEY2SUcv8+HCK8qodFjvgvCVVOzbK77vU3ljmKPucFjjtFaD4aLtz4I0ExCVKvoZ2qd
+	 ZL5JFY+KFojlkGLNo09wDpH6I6MVXAn/E2Sd1Cd/PHqI6qHERlApUU8/XzJ41fs7t9nsE
+	 qhflO2Y1USQRTa5RCxem4058OFnAuJ2UJVfjxsBSUpfj7SFcQGFLkm12yGWjWF01mc9Cs
+	 J483PtyKD/7qMyHv+6cNC8wSutkNmMcANvdW36/N5ttye5sM/775qkFhTKdETPb80SXad
+	 cRZJ6VPEFwlU6+9VD5kJvMjYyZPrWafpSWDfiwmXt5szvPrrbSYeqMkypBpU7S3Jzng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mg1MHEEe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g79twE7V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68720606A325
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:21:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D4DD606A323
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:24:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mg1MHEEe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DDCD1F0092B;
-	Thu, 10 Dec 2026 10:21:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g79twE7V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C618E1F0092B;
+	Thu, 10 Dec 2026 10:24:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796898114;
-	bh=p0MNX/v3BgfnJ9o4aZ/cIR6WIlULVkIxjA/FVpXWB6s=;
+	s=k20260515; t=1796898281;
+	bh=N/TBgvcUL5Rd8O7JAAErgnjjGKFM8yxclfrrEUWEP+I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mg1MHEEeQa80v0eckr4wrjow9yMd/Rm5jmWKXBi3kflytELe6NLMPxCWMKVDmhL/5
-	 cnp2Om5Jq2rYIhS6eCstKpITLa8be0jC6SFfAcu4r0zF2qevwUVOVw3vxbIic38aHu
-	 F+wuebKqgQZNzo2ZRgsa6Ug6YhoGrDcypLyK68V3TghCLAot8XwH1qMvme1fr+pOtY
-	 fJl1TKNv0d9NRiVhaCklPHEEg793GFpoi4Wx7u5Vvyyc4LNfDNAf+/QZAezZefHxA1
-	 JNsr/FPz3g4t9eOq3wsphHI5wdCAYFQzd2rP6deDspy0nTOd9ctpf7is/6IsXUEcj0
-	 vEXxvRjpot1jQ==
-Message-ID: <sashiko-outbox-260795@kernel.org>
+	b=g79twE7VymmUmkzqCUINsaPp++/gXvAGYH2TyuKaHSvXGFMtGYco1U10f5NmE/WS2
+	 i5vIVCFtY3qX27M1xxW4ENRAssmVnZlO8WwG+AE8gkdAl9CrRSCa8Dvb07e1gZmYqB
+	 nLQtLerh5hHqV8xMUE00NEnrjFCmbMcTsoE7kPhNVk/7KJQ3bTVRjgs6PVFXFsQeDX
+	 1oflsQ5dxyFX+WYBDP2unvER8n4oBL56GkCW065QYbTT6pMKgGWCYEW636GuVqap/+
+	 ZF6r+eJDTpVHzJl3vAVlr0eVMtoy6bi9TX977RNS0mGKW5EMIo7tGsc04wvookbFs2
+	 H9VfaslUtPVow==
+Message-ID: <sashiko-outbox-260801@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 1/2] regulator: dt-bindings: Document MediaTek
- MT6373 PMIC Regulators
+Subject: Re: [PATCH v3 13/16] riscv: errata: andes: allow ERRATA_ANDES_CMO
+ on all Andes SoCs
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210101219.9931-2-angelogioacchino.delregno@collabora.com>
-References: <20261210101219.9931-1-angelogioacchino.delregno@collabora.com>
- <20261210101219.9931-2-angelogioacchino.delregno@collabora.com>
+To: "Randolph Lin" <randolph@andestech.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261210100008.3628967-14-randolph@andestech.com>
+References: <20261210100008.3628967-1-randolph@andestech.com>
+ <20261210100008.3628967-14-randolph@andestech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,82 +61,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 10:21:52 +0000
+Date: Thu, 10 Dec 2026 10:24:40 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: regulator: commit message says MT6363 instead of
-  MT6373
-- [Low] dt-bindings: regulator: missing minItems on mt6373
-  regulator-allowed-modes
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] riscv: ERRATA_ANDES_CMO lacks coherent DMA pool or Svpbmt
+  enforcement
 --
 
-commit 2c5dc4c2803fafec4bf6b8bdfa347c15339732ce
-Author: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+commit b5c6dd8d0b69b85da543cf721c18e16a518bb082
+Author: Mina Hui-Min Chou <minachou@andestech.com>
 
-regulator: dt-bindings: Document MediaTek MT6373 PMIC Regulators
+riscv: errata: andes: allow ERRATA_ANDES_CMO on all Andes SoCs
 
-This commit adds the DT binding schema for the regulators in the MediaTek
-MT6373 PMIC.
+This commit drops the ARCH_R9A07G043 dependency from ERRATA_ANDES_CMO and
+moves the ANDES_LLCACHE and CACHEMAINT_FOR_DMA selects from ARCH_R9A07G043
+into ERRATA_ANDES_CMO.
 
-> Add bindings for the regulators found in the MediaTek MT6363 PMIC,
-> usually found in board designs using the MT6991 Dimensity 9400 and
-> on MT8196 Kompanio SoC for Chromebooks, along with the MT6316 and
-> MT6363 PMICs.
+> diff --git a/arch/riscv/Kconfig.errata b/arch/riscv/Kconfig.errata
+> index 4f77b3c6d7fd9..3c43e065aa016 100644
+> --- a/arch/riscv/Kconfig.errata
+> +++ b/arch/riscv/Kconfig.errata
+> @@ -12,7 +12,9 @@ config ERRATA_ANDES
+> =20
+>  config ERRATA_ANDES_CMO
+>  	bool "Apply Andes cache management errata"
+> -	depends on ERRATA_ANDES && ARCH_R9A07G043
+> +	depends on ERRATA_ANDES
+> +	select ANDES_LLCACHE
+> +	select CACHEMAINT_FOR_DMA
+>  	select RISCV_DMA_NONCOHERENT
+>  	default y
+>  	help
 
-[Severity: Low]
-Should "MT6363 PMIC" in the first line be "MT6373 PMIC"?  The subject,
-filename, and compatible string all document the MT6373.
+[Severity: High]
+Can dropping the ARCH_R9A07G043 dependency here break coherent DMA on
+Andes cores without Svpbmt?
 
-> diff --git a/Documentation/devicetree/bindings/regulator/mediatek,mt6373-=
-regulator.yaml b/Documentation/devicetree/bindings/regulator/mediatek,mt637=
-3-regulator.yaml
-> new file mode 100644
-> index 0000000000000..f5bbed54102f7
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/regulator/mediatek,mt6373-regulat=
-or.yaml
+Previously, ARCH_R9A07G043 enforced NONPORTABLE, !DMA_DIRECT_REMAP, and
+selected DMA_GLOBAL_POOL.  With default y and ARCH_ANDES enabled in
+defconfig, ERRATA_ANDES_CMO is now enabled alongside DMA_DIRECT_REMAP=3Dy
+and DMA_GLOBAL_POOL=3Dn.
 
-[ ... ]
+On Andes cores without Svpbmt (such as AX45MP or A27L2),
+errata_probe_iocp() calls riscv_noncoherent_supported(), silencing the
+WARN_TAINT in arch_setup_dma_ops().  dma_direct_alloc() then remaps with
+_PAGE_NOCACHE =3D=3D 0, returning cacheable RAM and corrupting coherent DMA.
 
-> +  "^vbuck[0-9]$":
-> +    type: object
-> +    $ref: regulator.yaml#
-> +    properties:
-> +      regulator-allowed-modes:
-
-[ ... ]
-
-> +        maxItems: 4
-> +        items:
-> +          enum: [ 0, 1, 2, 3 ]
-
-[ ... ]
-
-> +$defs:
-> +  ldo-common:
-> +    type: object
-> +    $ref: regulator.yaml#
-> +    unevaluatedProperties: false
-> +    properties:
-> +      regulator-allowed-modes:
-
-[ ... ]
-
-> +        maxItems: 2
-> +        items:
-> +          enum: [ 0, 2 ]
-
-[Severity: Low]
-Should regulator-allowed-modes also specify minItems: 1 in both the buck
-and ldo-common definitions?
-
-In dtschema, setting maxItems without minItems defaults minItems to
-maxItems.  As written, dtbs_check requires all four buck modes or both LDO
-modes to be listed and will reject any board DTS that restricts
-regulator-allowed-modes to a smaller subset (such as <0 1 2> on a buck or
-<0> on an LDO).
+In a custom config for a non-RZ/Five Andes SoC without RISCV_ISA_ZICBOM
+or ERRATA_THEAD_CMO, neither DMA_DIRECT_REMAP nor DMA_GLOBAL_POOL is
+selected (and DMA_GLOBAL_POOL has no prompt), so dma_direct_alloc() fails
+all global coherent DMA allocations with NULL.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210101219.9931=
--1-angelogioacchino.delregno@collabora.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210100008.3628=
+967-1-randolph@andestech.com?part=3D13
