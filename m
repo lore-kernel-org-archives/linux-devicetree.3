@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903272;
-	b=RejZuRltVud16/kagiaAgziDfAIoDgXzbspvCsj4G4yaTB9eXq4GE6RsPXXgjxSdBNdF
-	 Wcckd+eV+9D9xuo3A70a2T8YyOxhaR4g+I/ggDtpzLgwHjriMyzSIi0sXuEH4NqRPnQr8
-	 6ZiUH6PqtEJDCZhpoJmtTKiocbUbG/G8Wand3t1rsckEZNwM2OKNZ/tOaTCueMafsmUor
-	 2uS2bBsfE/s0WKhxO0tQ0AospePzaCnGJUlPODjga7fs4WtE06bStNkp9CbGoTi8jbfHZ
-	 s9Beuj9qY5wbkj56yecyJNboko+UY5ZIlUnt74jyjMF+IO8OqkFcZ75El5VbvCjmKVQ==
+	t=1796903275;
+	b=Ay5DhbpIf/FUl5BmIVIL52tvcKCUiJBft7I38j5nhLXVUxMI4F55nrwN1aiFh5ldSZwt
+	 VlmjrRBoa74MJitGjdNRJGQn8Ki0OEtGaChJB4K2QX+vGT/fUmnH5hnwIosnteOJQ+KlC
+	 COtF/ucSi8DJd7x+46+IDC4IBH8yjDsTNXYk2n1dw1ci3PtMS6QakqQQDisax8cu4Ueuj
+	 SciUc5C2kuW9E+2ZMnO7B+dMC25ng9Vp27hkZ1tt5/M1JdsgQvFgmKvSG5PxUAkbcu/VZ
+	 Rbt0hU/0vbwN7Y3dR4EqjxGhjvhK+bnMoiS/5rg1b2BQhgoy/QKdamM5hwGivILnLpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903272;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xloXmNfrD3SPaRRmwr698zQNMoxJiUpCgdrREKgVVC8=;
-	b=NPULNfipj1dl9hBBaBTGil3v+GRPC8qrhvFo1i1TU0OxREX04q7eQFlJb3MG8TxRWCn5
-	 wjsxdlf5Dwd3dgjvr54nvG3goAcpWEeL/8k8WVXfle+QvTu9xpXP/vjlN7xQJRNnmPPUU
-	 EYO+Mt35A+I49lEJ7hOKbQ8Fol9Tnl6aXYWwaiV1wX6Hh622XrLeVLL7xnHK9Kzm3d6MJ
-	 k348myH3FImhZkMfzBoRT/JCbAoqbXN35qH7jYH7P6aD73wyAZxysQTV/m0ZORJDu3Kc2
-	 xuIrn+Wy/CbcI6d0jaTVMetx5jFWI2l0pzgZQJ9x0gA/3cAoKgwVdrZ+3BJGH1KqPtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903275;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=QNWGOU11lh77Ms+S2CT3v29KwqgzQ3JQXwQfLOHqBFU=;
+	b=vMVPMs1cQiAB+yrC+wXhF/5mNpAWtC4hthtGHakFIe9SQ/Qzst6Zr6+XWMw3V4gG49Ni
+	 SyP+SZIz9ex4gK44ekULz+aIWvYspx01vZhm8/+UTcRLZFzzwWEHf9n1bv8JpX+r1HqCL
+	 +WX0eGkui6BxnywUJvtxQmOF8OSh2O/FTfxvfM64O6DOh3K69wM/GAJ7t+VB8TpiFg4dw
+	 YyQKTQ3LQ//L9u2NIiEcL9nh0j92DPjChG8o2Aur4bGsG7py/s4VICeNjErFfUAUZexi6
+	 ssNzxajqS1cZVGoL4ji0Ut7iKDwzQ/SAbO9cgh2gVbBQYdCYdYLiTLR2whepfovH6fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Io67hZ6D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IHcNU1hn;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZQK97xJa;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7395606A31A;
-	Thu, 10 Dec 2026 11:47:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78075606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:47:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78075606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Io67hZ6D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DDAE1F0092B;
-	Thu, 10 Dec 2026 11:47:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903272;
-	bh=xloXmNfrD3SPaRRmwr698zQNMoxJiUpCgdrREKgVVC8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Io67hZ6DsQz29EyuG+pmzdQQ0f9hlax5JITLQ3Qm76g1VfC0wc9U98yeBoBMbIAxU
-	 yJtBHmFZE0GAlIa0MGz4m94IidLye/QlAnDge1jXDwp2Tlfh66DWo05JsCu/kLM0ew
-	 C4nxxVcaDHH2esahA8nDrBYKeqsj/TY1mIu9ziN8SddvzalUh+HHZT/HF8qYeL+/K3
-	 mr2s3viMpVdQIuU9JiXv6UBpKgL4NGpP7ugWJQB8tzh7EJi2nKAZdlMHJjyYh8wn2U
-	 iaNULXgSmMwKGnI7o52g3xzng1NioNq42lJ/wUUXgtXUMoofFJBO6a8iF5LDOg5VOI
-	 ITGRH6hCxR64w==
-Message-ID: <sashiko-outbox-260945@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFT v4 09/14] clk: meson: g12a: Model the PLL
- pre-divider as a divider clock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jian Hu" <jian.hu@amlogic.com>
-Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261210-meson_refactor_n-v4-9-c9c808b4a7ad@amlogic.com>
-References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
- <20261210-meson_refactor_n-v4-9-c9c808b4a7ad@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IHcNU1hn;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZQK97xJa
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BABX8UL4012936
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:47:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	QNWGOU11lh77Ms+S2CT3v29KwqgzQ3JQXwQfLOHqBFU=; b=IHcNU1hnFcjWatGD
+	ckFyFTIXizoUrKwnd/zk/09IeQNZY1yjb5vqrhi88zQl/k50QkWsHQJhAVh+JVEl
+	ldWhTmyNVB3XKtip+VUSvH9lj4f1PX9lccGScfDBZSlNjnxXNo97Lw1ahjGa/s04
+	A5N1iGBZ9iuHIVX7X0y/OAjcMeSAe6HR3nS1jBpX3J1WY1RqYNaJ/AAWiPcMoQqt
+	K2/chi4Kk4Cp8ZmYMOLqB+iO3s4uupDQNN0fTi3Q3ne3wYlxLG1tecNX/Avby3/a
+	ULuZM6eQNGfcQ/qMzIWs88IxqZ5pJ+J2PNn9JDFMPcsfyalHAKfHUoRdeEnLqqGH
+	NGRmyw==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfpje97k0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:47:54 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-536540909e5so4682391cf.2
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 03:47:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796903274; x=1797508074; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QNWGOU11lh77Ms+S2CT3v29KwqgzQ3JQXwQfLOHqBFU=;
+        b=ZQK97xJazsNvJB3OtsY3Kc1+KCQeVKCIZgW+4p2gvurOH2UveZGxfz4vEAB4Futvde
+         3ZoSLGCtXhSMbny2mUtjqyrTp71jxpx/CV1ePT6SK5eZTp9UYNs2cGPQucnKqgqZGuM3
+         hh5fKdMxGfTP1cuSoyrkA6DgMRIX6c3AORAoVThN8vQJ/ZiH1itNKyh1rPEj5EPvWvAH
+         k/Wc6rCmvUFtdTxnT3ACRkijfjFWNFah9MzIhyBagslrziHT3gGpY6Qg65MOJ/RYjhI5
+         r6uS+8Qwrm+xVlp7hbNtU4DsYKn68KE3SphE2xQ1gtcH1bHyCVC/p8maXZz3OmJ+Kyeq
+         NClQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796903274; x=1797508074;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QNWGOU11lh77Ms+S2CT3v29KwqgzQ3JQXwQfLOHqBFU=;
+        b=PNZTXF9r9GSbQ+4hL/zNAdDD9hL0EnqQxhTwzoj3qTJ2BFrjIOHU/OlohUm8AQTLVT
+         nSPTZ8s2knaM18GsfVC6N0b7M8UY3VQEUk4gcYVig0e0QXpEAiymhJy1iCU87VANx5u1
+         InE487rB5JGAsCrpuXIGo+XzNmkFp4bv4gzy/r4fBeppFhFNsv3z15DczjdtahaoIGOI
+         cQvhM+BYUPbAhjmVF8huorB7UAwz0lixZ2fpgq8p/VDFdVRlTYBLMGCWR1bDlHNfAeTp
+         FxlQTCA5SO+fgkDYLaxHRcYWMUXdHiMemg51yHyaoGLOwnjIkfuiHS74EX/pSpiXzQHw
+         OezA==
+X-Forwarded-Encrypted: i=1; AL+hErEjstDmY912VYc17AlhXa3Sa/1W7pGCtwab8CtJX5fjg1DF4qVblWgzkKEJRDpQV+9HgucESNpcdIIw@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSPpkUXAWsQEdB2b1P+DQsCIy98LPaS5EEV9B8+QOpr/rzGo/p
+	Vssb9keNypbsJUEEp70l7pB9KFfwGo9GzhBva1zpajNra0HKGKnz9XW2gIw+EG41EoEPj/ZeJ6L
+	+lgnZhrp7Cxo6p0S4hNv3OpmJnQ6qNFe1e32X68a5hDWhUx62jXHFU1XBxiiLEPwS
+X-Gm-Gg: AZFdTZfCeEXcX9cIG9UDsiKsvWJHO52N1AGX/MBcLV5+QAYDHMBxSgxEIhn3RWwS9rk
+	mRQBBCVeS4CDABDh1y+csHzw0kze6jgsQsdQM+28i/b45yf8kkMhUs33jdd5ManuNMG5sa+1kxC
+	RVXvvI+egQZmWRNsFYEUY4+GpbSXDYgnEWrBzSdyuek34oFXVOm2uC2VdObJys4nlKIUjm4+F1/
+	LauJdvlTmiOWqLj6OpPVytMN5bk2jkQCnq8H9gzwUMZG43hwANM4yP7bm+pkfzlhqml8ANFHAz3
+	YNO1aNMOYl+axoxOOhWBERm3lQ6AUczoaNcjgud4E+E8CCCSlp0GIdjFIjSkmOZIQofKHP4VLD0
+	7LAWcqeWWOTxRqpqqWmjfYFiY5Uyh3HjFnutq6EbI6LZXs2ubopzpCOLU07Ncx77sBt5lAPQ=
+X-Received: by 2002:a05:6214:48d:b0:921:f3fe:2536 with SMTP id 6a1803df08f44-923ca4c993emr89047346d6.5.1796903273770;
+        Thu, 10 Dec 2026 03:47:53 -0800 (PST)
+X-Received: by 2002:a05:6214:48d:b0:921:f3fe:2536 with SMTP id 6a1803df08f44-923ca4c993emr89047146d6.5.1796903273395;
+        Thu, 10 Dec 2026 03:47:53 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bf7c19sm184243766b.34.2026.12.10.03.47.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 03:47:52 -0800 (PST)
+Message-ID: <edc4cb63-976d-4f2e-9473-26ad4d71e892@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 12:47:50 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,156 +115,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:47:51 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] arm64: dts: qcom: glymur-crd: Switch WiFi/BT to
+ pcie-m2-e-connector
+To: Zijun Hu <zijun.hu@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+        Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+        Zijun Hu <zijun_hu@icloud.com>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261209-gly_cnss_dt-v2-1-50502d595cea@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261209-gly_cnss_dt-v2-1-50502d595cea@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=EdJd0/mC c=1 sm=1 tr=0 ts=6b1a916a cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=OGPjrO4cEc9nJecxL8YA:9 a=QEXdDO2ut3YA:10
+ a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-ORIG-GUID: zzpPhEHbZt-sHQAlUfVbAuhjTp1r4sys
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NiBTYWx0ZWRfXzl9qPIebAp0V
+ e8KkfKyjW4CU9ScmhHxEeBvBRW255gj4ErDQU06sLLMFUGBci8HQpLbtXuyFGS3baUMjUbtF2KC
+ KEO6IXyrD/88z0zUJ9u4AunKPmMukrj12XxtcuMOftu6EhESoRpiniHgEaLKRlTUlXbSuK1pF3s
+ puGLb5X8Ay2muZvuFbblEetzwwMpfJboYt48HLrEeaSAki/TVdY26Ao2H9yaQ/7dVFrKD/GvyZV
+ 9C5L7KlP3y/V2GhzOstEquAM9neKa6jlgByuemXfmGiKAi7Y29/2sMp64lldmlULLOLoi9pzKyF
+ hXMto3ofYDee85JugHVhW3quzXl2T/K3RezU60V1ycPrqt2/Dqv9qwCyg2PEAJWNQJ6E4gNPJLC
+ oWw+Hhuh3MF4HQDbghnqck5SppG22Gm50puK5ebR5x96Dwez0zp07fb48G1PRANUvZT9xxhjKwN
+ SoJZYMhzZWWm88FmUtA==
+X-Proofpoint-GUID: zzpPhEHbZt-sHQAlUfVbAuhjTp1r4sys
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NiBTYWx0ZWRfX5QBVqZICUqLY
+ W1Hxh69wljuvDKX3kUClI8cFjL5hcseWwgPGwpmFYuX+7UCrMIgAMrICbVZsn+FlLZ6eH5qJ3t5
+ JA7DY2uf0WbvQkdnphIZW6w4Yha9iNM=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 lowpriorityscore=0 bulkscore=0 malwarescore=0 adultscore=0
+ priorityscore=1501 suspectscore=0 phishscore=0 impostorscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100046
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] clk: meson: g12a: removing PLL n breaks clk_set_rate() until
-  later patch
-- [Medium] clk: meson: g12a: wrong zero-divisor flag on g12a_hdmi_prediv
---
+On 12/10/26 6:14 AM, Zijun Hu wrote:
+> Glymur CRD and all its derived variants attach WiFi/BT via an M.2 Key E
+> slot. Switch from the fixed "qcom,wcn7850-pmu" to the dedicated
+> "pcie-m2-e-connector" to support more types of WiFi/BT cards.
+> 
+> Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
+> ---
 
-commit ebf1b488d4138a81efa049693a1402baa9be4f1f
-Author: Jian Hu <jian.hu@amlogic.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-clk: meson: g12a: Model the PLL pre-divider as a divider clock
-
-This commit models the G12A/G12B/SM1 PLL pre-dividers as separate divider
-clocks, removes the dedicated n parameter from the PLL DCO clocks, and
-reparents each DCO to its pre-divider clock.
-
-> diff --git a/drivers/clk/meson/g12a.c b/drivers/clk/meson/g12a.c
-> index beed610e4a825..7aefbb7247517 100644
-> --- a/drivers/clk/meson/g12a.c
-> +++ b/drivers/clk/meson/g12a.c
-
-[ ... ]
-
-> @@ -201,6 +214,30 @@ static struct clk_regmap g12a_fixed_pll =3D {
->  	},
->  };
-> =20
-> +/* Force the pre-divider at 1 to minimize PLL jitter */
-> +static const struct clk_div_table g12a_pll_prediv_div_table[] =3D {
-> +	{ .val =3D 1, .div =3D 1 },
-> +	{ /* sentinel */ }
-> +};
-> +
-> +static struct clk_regmap g12a_sys_prediv =3D {
-> +	.data =3D &(struct clk_regmap_div_data){
-> +		.offset =3D HHI_SYS_PLL_CNTL0,
-> +		.shift	=3D 10,
-> +		.width	=3D 5,
-> +		.table	=3D g12a_pll_prediv_div_table,
-> +		.flags	=3D CLK_DIVIDER_INVALID_ZERO,
-> +	},
-> +	.hw.init =3D &(struct clk_init_data){
-> +		.name =3D "sys_prediv",
-> +		.ops =3D &clk_regmap_divider_ops,
-> +		.parent_data =3D &(const struct clk_parent_data) {
-> +			.fw_name =3D "xtal",
-> +		},
-> +		.num_parents =3D 1,
-> +	},
-> +};
-> +
->  static const struct pll_mult_range g12a_sys_pll_mult_range =3D {
->  	.min =3D 128,
->  	.max =3D 250,
-> @@ -218,11 +255,6 @@ static struct clk_regmap g12a_sys_pll_dco =3D {
->  			.shift   =3D 0,
->  			.width   =3D 8,
->  		},
-> -		.n =3D {
-> -			.reg_off =3D HHI_SYS_PLL_CNTL0,
-> -			.shift   =3D 10,
-> -			.width   =3D 5,
-> -		},
->  		.l =3D {
->  			.reg_off =3D HHI_SYS_PLL_CNTL0,
->  			.shift   =3D 31,
-> @@ -238,12 +270,12 @@ static struct clk_regmap g12a_sys_pll_dco =3D {
->  	.hw.init =3D &(struct clk_init_data){
->  		.name =3D "sys_pll_dco",
->  		.ops =3D &meson_clk_pll_ops,
-> -		.parent_data =3D &(const struct clk_parent_data) {
-> -			.fw_name =3D "xtal",
-> +		.parent_hws =3D (const struct clk_hw *[]) {
-> +			&g12a_sys_prediv.hw
->  		},
->  		.num_parents =3D 1,
->  		/* This clock feeds the CPU, avoid disabling it */
-> -		.flags =3D CLK_IS_CRITICAL,
-> +		.flags =3D CLK_SET_RATE_PARENT | CLK_IS_CRITICAL,
->  	},
->  };
-
-[Severity: Medium]
-Does removing .n from the writable PLL DCO clocks (g12a_sys_pll_dco,
-g12b_sys1_pll_dco, g12a_gp0_pll_dco, g12a_hifi_pll_dco, and
-g12a_pcie_pll_dco) break clk_set_rate() at this commit?
-
-When a pre-divider register reads 0 out of reset (for example on
-CLKID_GP0_PLL configured via assigned-clocks at boot),
-divider_recalc_rate() returns 0 Hz because of g12a_pll_prediv_div_table
-and CLK_DIVIDER_INVALID_ZERO, leaving the pre-divider, DCO, and PLL
-cached at 0 Hz.
-
-At this commit, meson_clk_pll_determine_rate() passes
-req->best_parent_rate (0 Hz) straight to meson_clk_get_pll_settings()
-without querying req->best_parent_hw, so rounding fails and returns 0.
-Because that matches the cached 0 Hz rate, clk_core_set_rate_nolock()
-returns 0 silently without programming the pre-divider or PLL, and a
-later clk_prepare_enable() busy-waits 100 ms in meson_clk_pll_wait_lock()
-and fails with -EIO.
-
-Commit "clk: meson: pll: Remove the dedicated n parameter" later in the
-series adds parent-rate negotiation to meson_clk_pll_determine_rate();
-introducing that before this patch would preserve bisectability.
-
-[ ... ]
-
-> @@ -729,6 +832,28 @@ static struct clk_fixed_factor g12a_pcie_pll =3D {
->  	},
->  };
-> =20
-> +static struct clk_regmap g12a_hdmi_prediv =3D {
-> +	.data =3D &(struct clk_regmap_div_data){
-> +		.offset =3D HHI_HDMI_PLL_CNTL0,
-> +		.shift	=3D 10,
-> +		.width	=3D 5,
-> +		.flags	=3D CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO,
-> +	},
-> +	.hw.init =3D &(struct clk_init_data){
-> +		.name =3D "hdmi_prediv",
-> +		.ops =3D &clk_regmap_divider_ro_ops,
-> +		.parent_data =3D &(const struct clk_parent_data) {
-> +			.fw_name =3D "xtal",
-> +		},
-> +		.num_parents =3D 1,
-> +		/*
-> +		 * Display directly handle hdmi pll registers ATM, we need
-> +		 * NOCACHE to keep our view of the clock as accurate as possible
-> +		 */
-> +		.flags =3D CLK_GET_RATE_NOCACHE,
-> +	},
-> +};
-
-[Severity: Medium]
-Should g12a_hdmi_prediv use CLK_DIVIDER_INVALID_ZERO instead of
-CLK_DIVIDER_ALLOW_ZERO?
-
-With CLK_DIVIDER_ALLOW_ZERO, _get_div() maps an uninitialized zero
-pre-divider (for example on headless boot before DRM configures HDMI) to
-a divisor of 1.  That causes g12a_hdmi_prediv to report 24 MHz instead of
-0 Hz (and divider_ro_determine_rate() to succeed instead of returning
--EINVAL), so g12a_hdmi_pll_dco and its children report a bogus non-zero
-rate whenever m or frac is non-zero.
-
-Previously, meson_clk_pll_recalc_rate() returned 0 Hz when n =3D=3D 0,
-matching the hardware encoding where N =3D 1 is divide-by-1 and N =3D 0 is
-invalid.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-meson_refa=
-ctor_n-v4-0-c9c808b4a7ad@amlogic.com?part=3D9
+Konrad
