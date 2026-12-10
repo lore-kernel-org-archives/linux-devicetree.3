@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908279;
-	b=UkWepy53O6BI8kme/kYfLGEla14MFXQlE3/QOAyXDpCB3/aGTwKQEgP+ZfN9gOTKBiGQ
-	 GgwSugeBmmd6sm7QLAXCfUXs8UjhfDi8mZVcpf6ggzZTFZMHuL2j74Uin6oPSCK/+dQoK
-	 pArZ0O+uRCLpVJ90yxaIzXa514k+YFiNyDYxcW74pC+RMD6tEt2uRIN2On59GzQAgR65q
-	 M9Hl5Dv63lcWc6e6p7TzI2N/f7vaSbtZKNxxqkN/NFHyDQ07qsCSjxTRa9hu+oOHPDV8Q
-	 pYxb9mQUnl5uoGeZyVnAgVfJb5zjp99wCJD1PTpTVR+YU9kye+xBG4QYAuw+XSyhpwA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908279;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=wI+KDn80Xc9ZeJvO3hAAFLm1WyoBIF8PZw8vspO3t+w=;
-	b=eLddep9wTI3Cg3m90IL+ySsvaaOLTDXyeXNF+JoBsLoOef2xfu2uqo77hlLPzdmHtGgh
-	 DIW9gQ7PSYl0kz62wtdo6MGpGr3rF13EqWI++NUUL1fRfcHRiLK2Nqvp0MCAg25HDkIpC
-	 8zAviaNcj5ImD6s2uXAjOicVQY9Xp6RHuarery6Tw6e9lMOOqVTMPN2vhOJKqKJ3xpsl1
-	 e+e2Cmsm2a04HWeoG5NE9ayL+KxR4uPQtE6TG14emh/HqhQIwo8aFFhGZntvX/OWsZOKI
-	 n9vdMKjscn4goFmwCL/arapOxWn//83M6e/2i8EVMzjqhXrq/SUtexXIHT2GNgVIkqg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzYqLqWW;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796908317;
+	b=5SM8qdgMB8pWid0Pa2++joWhbqDAYDXSPZ4+0koQlC9Xtu2QCEbbhLC69yK5nsaDjPIk
+	 N7adNSedCy8p9zw9KEphxyOdeoXqEWAAPWhV5UBuwYf24V5OTkCRjc4AOsag4YAA1VwtQ
+	 wRhk6/z55DioIeoL9OZ6lVZjF2TrdVN7pLpsW7Kdy0gXVeBlqZgEWt6JBktUhW1LBlMbf
+	 WzY4lHkPlJcR8qEXeM9UxAc5ganRdhcqxE+/f9Z80RwF5RzaHJ92p5oeGk1YLEbVsIaGy
+	 W/NKCy9vP73Tl8C15QJj4+YDsB5LTN5aDhCb8zPEJKz9yyPQA9BiSKsSxZJuW5H6VQA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908317;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qFw9nXzCN0LOX4vwA5ilf3p8v+oEkBPxJYorz2W+DV4=;
+	b=SyOW2Yd0iZj0kWL29UJz+zFDewNPyKZUJjfT2mABAal8XekytgqvdY8vkgZvRyWEs1mv
+	 bOLoquo4IzoNrPKQu+6IACX5p5qqrGj9xSlXdROJNaEvH4TvoNuNRTp//DvcFdzV4jxpp
+	 oNsZszZyrGrSgWIfiPboWYsqNWY/oxDb6BEupGsfwCR2GypWkX4ZfL0QpixI3UgmBnl1z
+	 4j4dpLthAWGUDZzo8aU40PYFYyHKAvJ/NtYcRt8AcqoEMgpz8Utpy67UpryyJvQlBuZuI
+	 OcdQJ9vPg6kAk8/UdIY1hg3BeZ7AsLFPDEMvpOEy7wIwcerwoJiDU+i2O0BXrSg1B1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8W3fEaS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B384606A33A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:11:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E92606A31A;
+	Thu, 10 Dec 2026 13:11:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzYqLqWW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3AF21F00A07
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:11:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8W3fEaS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796908317;
+	b=Er4G/lt38jj5R0TlbQrqpZbgHBh31fFlv7WHP5yw1zQgLJqd3rT2RVokFnhTnHV6//aj
+	 QUTBDMlImGoIS6pfAlDOa6xg4nLmP11A0RVoONkCI3+oRngd5aLxxxpSoyQslBf0bEesV
+	 TBcSPq2wj+xTOKdLe5hqP39FQALrU4u1aBexonFh3t7d2lgoybQTy/Kdsjzb5alQqqHKc
+	 mlTcdOcUPiM7Z7/MmRLfxKuT8OZVH9scpfM84FRsfNts+LPuSfnXjw8nTRY5U9idgXoKF
+	 ZfnqgYZzwUZirsC3anAsGACpyI8wKLGz6CzkVE+m9rZtimKBywqnbNEyHmqfjjog/5g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796908317;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qFw9nXzCN0LOX4vwA5ilf3p8v+oEkBPxJYorz2W+DV4=;
+	b=DZWYw94KcWM7MTvmey5DqSw3P1cTQSee+w5BPHc1h4tfc6usLwzryRgHLE737wMvtmK1
+	 V+EWV3scK3WGLLcgWGD03aS8Evg4tWTOqokDrDkIFpQN5v8sM+6Se+HOcJcrI8LAtJ3Eo
+	 pplxRk144Cs61ufo+/iD2ZBcnrzgdB0es9yYtCSgTde9SUxyHjYwWNJI76zQ595bcGcRn
+	 xBlPaqDYKkwQo7aHEYvOBdsc3+4R/2omvY35pMLnH38uy6pvzEwwsjrOhnfAi6rJ/qU4f
+	 UiAKaPHUX/gKGza1SRPn9dPlzOtw1fbARwVvFUSsaIlzsO8g18bXw/c+oViopB4hVcg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B279C1F00936;
+	Thu, 10 Dec 2026 13:11:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908279;
-	bh=wI+KDn80Xc9ZeJvO3hAAFLm1WyoBIF8PZw8vspO3t+w=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=FzYqLqWWXSJ9zW01f4UGJTXCQzOZGB/hpKaNUHcxuFrjD7Ld5z7cCJEPoNFFlRqta
-	 6skFlrjaXKMlrxyHGQ6zjE3nUx/pO2pbLb0obUGiY/Co82IWpC40t8yHXKT77excx9
-	 UNU/nOHDXoc6e6QVf79QzNpUF21Sbq+sR+si+qqlHIQ8hb90rEKDikMrSW0PpoiNQN
-	 6SN3y/hOb/XFizvMAToFDWTEK2a6+VNLKCQIaMhCg79IfWp4a4uYYOQnXMcJqlznbi
-	 wW8+S4e2z6YDiurSqRt/nmNyA4kB+pk+qD0CoWPw9I29fQW7a6q6po+GkI/y3PwqCT
-	 X0A6dSp32SWlA==
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b0967fbe4eso8173011fa.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 05:11:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGhJbW+dcSwJYbY8rTP3Pg9JSBz4BuguH+cfrjgKHqxwzSXiCa3D5q6lgqPWNsnPoaehP5tY5SmI32z@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVZBxd3Cao2heHRs6ITTmpxLKIZnojG1IF6C3N5KgRCZlmnkmW
-	EuceMQbPt4B2n1f5fYNSy5UPI90w2LR16uIdG0USESP6EAZ8rV8i1CtQKKpXbUJQeQsZe0RGsXA
-	pBWMN8YtlfKH85Mq8driB3K7OU9Gping=
-X-Received: by 2002:a05:6512:308e:b0:5c3:3b2f:dc6c with SMTP id
- 2adb3069b0e04-5c3b4b33d69mr1721221e87.16.1796908277776; Thu, 10 Dec 2026
- 05:11:17 -0800 (PST)
+	s=k20260515; t=1796908317;
+	bh=qFw9nXzCN0LOX4vwA5ilf3p8v+oEkBPxJYorz2W+DV4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=N8W3fEaS1Tt0Gshm6QnZ8Rn/3zGwwEFF8XSOvCMAdE8Jr8zIjv6oT4xNbwjlvS3sF
+	 x9ODZ1++1jmQJn75sFm6677/oBItxGp9LblkD8PpwzadJWaGGZaBtJWv4PM4cNoGv+
+	 cHXqWWAHOyGEZfeRxBwo2oNL5FrQVyQcukk1vw/HKAkapVDg4Xt58080hnuikOW34c
+	 6Dp+D4INftmkFwnNen8BqjU7QmDuU+2aK5KqhWwUET8nZdPNiQ7HM35xys8MUi+uBz
+	 yXWBRuH35Wg6hErhv/a0CpskNirInwM5bKwjvytxuSLpVa4ecLNYWP2siAUcNWNk3V
+	 WajTsg/USWjQQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0E58451E2C;
+	Thu, 10 Dec 2026 13:11:56 +0000 (UTC)
+From: =?utf-8?q?Dawid_Wr=C3=B3bel_via_B4_Relay?= <devnull+me.dawidwrobel.com@kernel.org>
+Date: Thu, 10 Dec 2026 14:11:48 +0100
+Subject: [PATCH] arm64: dts: qcom: sm8250-xiaomi-elish: add BT swctrl-gpios
+ to qca6390 PMU
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,55 +83,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch>
-In-Reply-To: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 14:11:06 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnrzzQrZ-7gNKwnWk8ZxG99Bw8u7+1MzN4miCc_j21qVA@mail.gmail.com>
-X-Gm-Features: Aa3M54rKylDFKWp7pR8my9LGaXqycB0-8QD-L7E199g-2EOyYqd_q844mCyzsW8
-Message-ID: <CAD++jLnrzzQrZ-7gNKwnWk8ZxG99Bw8u7+1MzN4miCc_j21qVA@mail.gmail.com>
-Subject: Re: [PATCH 0/4] pinctrl: mediatek: Add pin configuration and EINT
- support for MT6797
-To: bengris32@protonmail.ch
-Cc: Sean Wang <sean.wang@kernel.org>, Yassine Oudjana <y.oudjana@protonmail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Andy Teng <andy.teng@mediatek.com>, linux-mediatek@lists.infradead.org, 
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-sm8250-xiaomi-elish-pmu-swctrl-v1-1-09645897922e@dawidwrobel.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3NXQqDMAwA4KuEPBto46a2V5E9OI0asCrNfgTx7
+ oN9F/hONMkqhhFOzPJR023FCL4A7OdunYR0wAjIjivP3pGlhu+ODu22pCSL2kx7epN9+1deaCh
+ vwYW6CU8usQDcs4x6/IP2cV0//fC9bnAAAAA=
+X-Change-ID: 20261210-sm8250-xiaomi-elish-pmu-swctrl-d34909789b23
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Jianhua Lu <lujianhua000@gmail.com>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=982; i=me@dawidwrobel.com;
+ h=from:subject:message-id;
+ bh=smtawJfFkLsklh9ua2GfU5uQkUa2dqN1/cppiiopcNg=;
+ b=owGbwMvMwCV2qrTGfeXVd28ZT6slMWRLLZXe+8/w99tT2UnJTiH/eTnjhUwk5t+X/jJ72gfLr
+ 9c/J70/3VHKwiDGxSArpsiilxa0xyr45fd3L36Hw8xhZQIZwsDFKQATObeR4Z9+yMJDhw7aMusr
+ H4hal3Jwz8GkT29Pn//688h1lY+tCx4dZPhfKvnwwt7L1yq3+8lpXbfbXZl9YrGcw0lX75NHfQu
+ /hLxgBAA=
+X-Developer-Key: i=me@dawidwrobel.com; a=openpgp;
+ fpr=B64A778E0E64049A70C831C8B7B81FA12B282A92
+X-Endpoint-Received: by B4 Relay for me@dawidwrobel.com/default with
+ auth_id=901
+X-Original-From: =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
+Reply-To: me@dawidwrobel.com
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 2, 2026 at 5:47=E2=80=AFPM Ben Grisdale via B4 Relay
-<devnull+bengris32.protonmail.ch@kernel.org> wrote:
+From: Dawid Wróbel <me@dawidwrobel.com>
 
-> This patch series completes the original MT6797 pinctrl driver submitted
-> back in 2018 from Linaro [1] by adding full support for pin configuration=
-:
-> pull, drive strength, input enable, Schmitt trigger and slew rate, along
-> with External Interrupt (EINT) support.
->
-> Existing DTs that do not provide the "eint" register base and interrupts
-> are handled by Lee Jones' recently applied Paris fixes [2] [3].
->
-> The associated device tree updates (adding EINT registers and interrupt)
-> will be submitted in a later series that includes many fixups for the
-> existing MT6797 device tree.
->
-> This series has been tested on a 96boards Helio X20 development board.
->
-> Link: https://lore.kernel.org/linux-mediatek/20181107174844.5381-1-maniva=
-nnan.sadhasivam@linaro.org [1]
-> Link: https://lore.kernel.org/linux-mediatek/20261119204748.2558209-6-lee=
-@kernel.org [2]
-> Link: https://lore.kernel.org/linux-mediatek/20261119204748.2558209-5-lee=
-@kernel.org [3]
-> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+Add the swctrl GPIO used by the qca6390 power management unit, following
+the vendor device tree.
 
-Proper ACKs and Tested-by arrived so patches applied.
+Signed-off-by: Dawid Wróbel <me@dawidwrobel.com>
+---
+ arch/arm64/boot/dts/qcom/sm8250-xiaomi-elish-common.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
 
-Thanks Ben!
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-elish-common.dtsi b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-elish-common.dtsi
+index 945127dacc82..fdf95f0e7fa9 100644
+--- a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-elish-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-elish-common.dtsi
+@@ -119,6 +119,7 @@ qca6390-pmu {
+ 
+ 		wlan-enable-gpios = <&tlmm 20 GPIO_ACTIVE_HIGH>;
+ 		bt-enable-gpios = <&tlmm 21 GPIO_ACTIVE_HIGH>;
++		swctrl-gpios = <&tlmm 124 GPIO_ACTIVE_HIGH>;
+ 
+ 		regulators {
+ 			vreg_pmu_rfa_cmn: ldo0 {
 
-Yours,
-Linus Walleij
+---
+base-commit: 1745cacf888d9be5893e00692bbca6259cc46fca
+change-id: 20261210-sm8250-xiaomi-elish-pmu-swctrl-d34909789b23
+
+Best regards,
+-- 
+Dawid Wróbel <me@dawidwrobel.com>
+
+
