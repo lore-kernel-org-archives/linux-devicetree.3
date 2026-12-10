@@ -1,89 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914660;
-	b=dzJ/REZVoSD0kZW//Coyku/N4gxCRP8WRcuUzFuiWpgsUgABbETEmUdvLeP3mILnC+Wq
-	 jHGLwkUUA+8I8T+gS9bXMBQe7Qkwnu8nrPk3bexfqOLCfih7iCeqIhsdSqK9NyuodtFlE
-	 877af+d8J9UmRLIRms9mx2AIJOnPGiyK3k6dHE2FNnPtuS2AlbP2kh4EttC5DYLDFbo/U
-	 bBe/Vi5Xd8l8Fj4ecYT5UFmk79ccWoVgBukK7twW/sCKUFl3C0FntSfoz4RhJPJela8Rk
-	 gUnv8yVAzkRxwVYdoU+8FshrqzEZY9Sr3HTS71jQKiJAVY3HX6hxZEv74pq1EQhJO9A==
+	t=1796914677;
+	b=BTVUMBgp1NNKLBCZDw87S6ZiDTQxosGE3JDar8fLtpxU9LHsP0Nh2D1nVXGvUH450Ti4
+	 CMbhCHqkbV9IjKRiOldCSgjYGULKGG2OVr1QgYW+KfyNH+uUIK32BjZ1wJjNpor93ffcc
+	 nyDRycpAA/lIQSS4h8h8i2sBU/gqIXW3Nu5v/tJkJ6JurS/+az39ED44SJjCQ4oM9OoB3
+	 vwNwFFnqQgGrJVgH8SgaoUJ15tYKT0IethqL0UHGzNlaO3NkFzBaNuuBMuNCoFqBvOww3
+	 Ixqqv7snqiv9SzP5Lj9ciLGySXajbRcNBXw9Gvx326V63154J/bAjiFLJJr4DivO48w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914660;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=G2ickzbvLNjnlHsyl/6inQrnL+Jifs2MYrz3LnD7c9E=;
-	b=M8xeL/bbLzf1n4Sgtc+4D+HRx78eUKGU+lVxvrRjtzP9o41tKJ0ur7KbfhyPIBVhtIu+
-	 PNhbOhBPbN3YJ004ay9ddQ9gw1uGiJ1H+0v/57ZAAQtgl1Ef9MVgaVqOiwSPyaZBhVsH6
-	 Sn+llLWklD1PmrIiWODE4dR6lE4iC4wT5zXA/yave4zHSRNaJS0ZG44zElhDd8BLIcd4X
-	 IRqzCcZSe342wfTXpq1n+wb49PchMu4QLyPe0u74PMbBNoqvQyXT6rEbJ9ariNThjYTmX
-	 VTjeYsX6mwACbGSI12p4kf+hzLXHXhltya6JIh1xoy7/uL1GpF3G2imU9bSp7jpo1zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914677;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=zf7BGZ08iifwkLHLKrQros9hz0bmenNTPQB8vNHAt1M=;
+	b=4pf/wwwokHm1Fpp1awWMEnGCW4FQhgASOk7n0KvIza5I7NXU7xEImYlZoBax/nlfoM/D
+	 g//wTWZTKFurY/l2haydKmHvYM0EIdp0cRZJH4Ul6xEl7UoixeE6J+jsKIpOQIHVOoRft
+	 Nvi3p4o/yA6A/1kPfndZUAX47BwR4swJfzxezzM7zWE/8ixvcc3BVNJHixNu8mcgkceD1
+	 YrGtMBTanzjP3oVWCxq+Xh017TROY+OAG7nrrx6wSU1yQbNd8qlTwLh0IPdFfypNjMqqG
+	 DaUHr/N5AZiEBqORN3kFbkvjvY6vOhSjQhMcZ9fPaafqWcV0ZSsHVkDMbCdTNk6kdHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oivnYGM5;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wrSbH2A1;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5FC606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:57:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A5FC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF9D606A684;
+	Thu, 10 Dec 2026 14:57:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AF9D606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oivnYGM5
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so4506735e9.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:57:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796914659; x=1797519459; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G2ickzbvLNjnlHsyl/6inQrnL+Jifs2MYrz3LnD7c9E=;
-        b=oivnYGM5beLkwhTxpLiLL6onhxjSY26snwmTZv6LREvK1FHNYbP97Cs+UfTj8QKO+Q
-         so/ypDKoL35jfBjemnFEVazkWZvwvkw+lntbowm5iN2LrEcu1H7nQHzDL+NMwQyBVZWY
-         /5dhzseVR1PRg9ZQXu/kzWfokPahR9dunEtBiWGnlq7Hjm4TjkeDOqirMQ8p14FPCC1l
-         RtMGtw1pzE7OznCeFRRrKsRbmjGqU5WR2plYGmBkD2pL8A7UgbbkI/F3C4uUKEswoVsx
-         1BG84Ph9PxwPUOuhsBbRIdmEfBwdLF7RLPJ9Mxk+m5wclVND8d6o1OFncRLzKZrkdq78
-         tX0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914659; x=1797519459;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G2ickzbvLNjnlHsyl/6inQrnL+Jifs2MYrz3LnD7c9E=;
-        b=ibv899N7Re7ESFGDSMlhSlgxsB5D25PPcj2iyLh2o25/PNGuFQIV+K+EXUidcDRw6j
-         NwyTkO09kxohgCZrsBtN6Lr6cM53D2VLgDyoyIFFLl+jl4Q8QFqtqexBLZf63NUqivID
-         ZkZAbaxfCLejLTdZtdWUKaYLPLkQR5cnKBGik+UeBXH50xo7migeAxCg5IT0afpzeMNz
-         RqlWPXL7uaIAUmRgyMGrutXMlpZFiIZkMU17cY00SVID+Wa9f4GV+/dZ5MrYFMGX+7P6
-         9/AVGNZaZG0IKK90GpUEpVJ4DlMlo6DIMBYJ7B/MbK5bjgJTUlkLm0pJTxL2mlyXil9C
-         Mj6Q==
-X-Forwarded-Encrypted: i=1; AL+hErGtXg1FozdpETw79su+ispUb4NoCmjO7+JEeC6Htr245dbFqcLCfqHFvb3pU8Au2/L1YGpgiGzI/AmK@vger.kernel.org
-X-Gm-Message-State: APuU4Z8YudWcUqQrzQEd6T1ZkIHl7xIOdoDDJFkyUQ5SR5zxPN+/Cs2Z
-	LPTrbOEZOFF2UYx5HS6pjfkO5zUV5Pj9n23s53p5kCHSg9rQ6ojf01AFl9rN6LH7wtg=
-X-Gm-Gg: AZFdTZe78PhyXRbZfrx6+3HCnZsxDoseLOfj1CSsEnih8u1xocLIToEaiu/mvgXmMNi
-	rWZV6zH6uzB+8tRqT9VofeRRNkmFRTixT57J6bgxo/OIPHDqnaRwLEDISlIx8xau7jtGDxCiEpV
-	cWmsfbuEglOrBXueIk892r2k0z8fQPttoULe1EFcCUCoqxNBzXjdG6TOCsLej7g74x3zsXsi8K6
-	u8/gVMsPidztr8fyZx5UQgfQAdRl8QSpDQqfL7E2sckqfg4Wnrox4cqHf9UWlDpbj+bJV1QDMOh
-	iOrcMhdKf/Odc89rFCvu1BphyHlRK0F+9hPfel7mT1SnS/C+lZdvd6hncXe10ediTAb0sFstO0P
-	sXKx/SCjh00puWuB47jZj67wPbOaPZi+lUXUmvjqBEsVO4o4MCSlIC0qzEIwY63CsU7aWdLazMh
-	AATFn5UgM889WWtKc5OTtNTau3RP+SEPCeZrQvepUg6vFyAL/4I6PMRKcJ7GWzARuFbFlGNPDTe
-	VQ2gssuyZ4nuqArkhTs8HT4NNr/f319XV03hjjJiI9g8veJdRpGmoFr7Ov+O5I0SIJ4v/wMWutF
-	tu+ocg1WFKIKt/DDO12Z7rdVZ3dcvUdzqgAMAZ0XXrOhK/f+I3Z0C4ZtTKnDLgyoKOcMkxn7TiB
-	uD+Inqu9WCw==
-X-Received: by 2002:a05:600c:515:b0:4bc:1525:74a7 with SMTP id 5b1f17b1804b1-4bc152574femr44673575e9.35.1796914658974;
-        Thu, 10 Dec 2026 06:57:38 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:89c4:c895:3c9d:1268? ([2a01:e0a:106d:1080:89c4:c895:3c9d:1268])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a0584cfsm14553205f8f.54.2026.12.10.06.57.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 06:57:38 -0800 (PST)
-Message-ID: <9e555ce2-9adf-414a-8e55-6695e0653e0b@linaro.org>
-Date: Thu, 10 Dec 2026 15:57:37 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wrSbH2A1
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id B105C4E41949;
+	Thu, 10 Dec 2026 14:57:53 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7FD24604ED;
+	Thu, 10 Dec 2026 14:57:53 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0813F11ED12CA;
+	Thu, 10 Dec 2026 15:57:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796914667; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=zf7BGZ08iifwkLHLKrQros9hz0bmenNTPQB8vNHAt1M=;
+	b=wrSbH2A1mjY8AGZzQHwhuyQDHpy82LpOi2FwHHg7ZFANJXl0KoY7tG75tWQnzjMonbdlPh
+	CVnuw6rkZ4KAH7JLWmGtwIvu4YXEnpnvLNTGEHmOuekAZDQaWJr34nvYgQuyzeszVVJQOf
+	f+skxWBdK+Ooiy9P6JOi6nOIKScV1aez8JugvT9573RBkMXZhklK89EVNtjpm8qaXlZGA/
+	SkvAOuszqky6eZDDUdsVklZ9d06qr4hHp0YPj3qGl0+OVg1HUOvG2rm4qXLqip/egipnq/
+	EPEzAyC8i6cBcDm/QvGx/2euCKWY2WShicPtOyZ65GEalKFT1jNUE3Izv5Kpzg==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+Subject: [PATCH v3 00/21] phy: cadence-torrent: rewrite Torrent PHY driver
+Date: Thu, 10 Dec 2026 15:57:08 +0100
+Message-Id: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,75 +62,277 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 0/3] Describe the Amlogic S7 clock controllers
-To: Carlo Caione <ccaione@baylibre.com>, Kevin Hilman <khilman@baylibre.com>,
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261123-upstream-s7-clk-dt-v1-0-95f46d67d8b4@baylibre.com>
- <axq9PXZ3MC1KNUsA@macbook.tail959722.ts.net>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <axq9PXZ3MC1KNUsA@macbook.tail959722.ts.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3WNTQ6CMBhEr2K6tqZ/WHDlPYwL2n5AjbakRSIh3
+ N0WTYwLNpNMMvPejCIECxGddjMKMNpovUuF73dId7VrAVuTOmKEHSklHPfdhHVtwGnAgw8B3IB
+ di0sjKqkMKRpRonTuAzT2tYIv10+PT3UDPWRaXnQ2pv+0mkead18JI1uSkWKCTc2MkpQV2siz8
+ n64W3fQ/oGyZmQ/UIpNEEsgokTFeSm5kOoftCzLG7XO57sZAQAA
+X-Change-ID: 20261103-phy-cadence-torrent-ng-8d497bd05f48
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Swapnil Jakhade <sjakhade@cadence.com>, Milind Parab <mparab@cadence.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>, 
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/10/26 15:56, Carlo Caione wrote:
-> On Mon, Nov 23, 2026 at 10:20:44 +0100, Carlo Caione wrote:
->> The S7 clocks come from the firmware, over SCMI, and from the PLL and
->> peripherals clock controllers. Add the SCMI node and the two clock
->> controllers to the S7 device tree.
->>
->> This series depends on the S7 clock controllers series [1], which adds
->> the bindings and clock IDs used here. Jerome applied it to clk-amlogic.
->>
->> [1] https://lore.kernel.org/all/20261120-upstream-s7-clk-v2-0-856cece3b9f2@baylibre.com/
-> 
-> Hey Neil,
-> I'm going to push a V2 of this series because I need to fix something
-> that just came up while working on a platform derived from S7. So feel
-> free to skip this V1 and just go straight to V2 (submitting that right
-> away).
+This series rewrites the driver for the Cadence Torrent multi-protocol
+PHY (sd0801).
 
-Ok sure, no problem,
+Motivation
+----------
+The existing phy-cadence-torrent driver hard-codes, for each supported
+configuration, the register values to program. The configuration space
+is large: protocol and associated PLL frequency, DisplayPort bit rate,
+reference clock frequency, spread-spectrum clocking (SSC), number of
+lanes, PHY revision and technology. As a result, every new board or
+standard combination requires a full extra table of opaque register
+values, which is inflexible and hard to maintain.
 
-Thansk
-Neil
+The rewrite aims to:
 
-> 
-> Cheers,
-> 
-> --
-> Carlo Caione
->   
+  - simplify the addition of support for a new board;
+  - support every reference clock frequencies supported by the Cadence
+    Torrent PHY;
+  - support multiple links per standard without restriction (the previous
+    driver, for instance, was limited to two PCIe links);
+  - allow, in the future, the dynamic reconfiguration of the SerDes link
+    rate (for example, to switch between SGMII and 2500BASE-X).
+
+Because this is a complete rewrite, the diff is large and not well suited
+to a line-by-line review. The rewritten driver can be fetched from the
+`phy-cadence-torrent` branch at https://github.com/benjarobin/linux
+
+Design
+------
+The new driver computes the register values instead of hard-coding them:
+
+  - registers that depend on the reference clock frequency or on a PLL
+    frequency are computed at run time, from the reference clock
+    obtained through the clock framework and from the PLL frequency
+    derived from the selected standard;
+  - the remaining registers, which only depend on the standard type, the
+    PHY revision and the technology, are written through one function per
+    register, with an internal table selected by a
+    standard/revision/technology key.
+
+The PHY revision and technology are detected from the PHY identification
+registers, and the DisplayPort link initialization and rate-change
+sequence were rewritten.
+
+Validation
+----------
+Because the rewritten driver computes register values instead of
+hard-coding them, its output was validated against two independent
+references:
+
+  - The Cadence "Torrent Programmers Guide" spreadsheet, for the
+    registers that depend on the reference clock and on the PLL
+    frequencies. The spreadsheet generates (as a CSV) the expected value
+    of every register to write; the values computed by the driver were
+    compared with these expected values over a large number of
+    combinations of reference clock, PLL frequency.
+    To make this comparison feasible, the reference-clock and PLL
+    computation code was extracted into small userspace harnesses,
+    so that many combinations can be swept without booting the hardware,
+    and the results are fed to a comparison tool that checks them against
+    the spreadsheet CSV.
+
+  - The existing driver, for the complete set of programmed registers.
+    Every supported configuration of the old driver was extracted as a
+    test case. Two userspace harnesses were generated:
+     - tp-full-old, mirroring the old cdns_torrent_phy_init() /
+       cdns_torrent_phy_configure_multilink() path;
+     - tp-full-new, mirroring the new tp_configure_links() path.
+    These 2 userspace harnesses run the same test cases (single
+    standards, standard pairs, PCIe-Multilink and internal-SSC variants)
+    and then compare, register by register, the writes performed by each
+    driver for the same configuration. The registers written by both
+    drivers match, with a small number of remaining differences that are
+    all explained (for example, values that were fixed in a later
+    revision of the spreadsheet, or obsolete/unused registers);
+
+The series adds a debug trace on every register read or write, so the
+same comparison can also be performed on real hardware by capturing
+the driver logs.
+
+The tooling used for the validation described above is available at:
+https://github.com/benjarobin/cadence-torrent-phy-tooling
+
+Status / testing
+----------------
+The driver has so far been validated on two TI boards:
+
+  - J784S4XEVM: two PCIe links (x2, x4), one DisplayPort link (display
+    output working) and one USB-C port (configured as host);
+  - J721EXCPXEVM: two PCIe links (x2, x1) and a J721EXENETXPANEVM
+    daughter card exposing four Ethernet ports over a single QSGMII
+    link (~1 Gbps per port).
+
+Comments on the overall approach are welcome, as is testing on additional
+hardware, for which Tested-by tags would be appreciated.
+
+Dependency
+----------
+This series should be applied on top of v7.4-rc3. This was done this way
+since the commit "treewide: Convert devm_kmalloc() family to the
+devm_kmalloc_obj() family" introduced conflicts.
+
+To be able to test this driver, it depends on the series [1], which is
+needed since the driver requires the consumers to call phy_power_on()
+and phy_power_off(). This series [1] is included in this one (among
+other things, in order to avoid some messages from Sashiko).
+
+[1] https://lore.kernel.org/all/20261124101747.2432344-1-a-kumar2@ti.com/
+
+Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+---
+Changes in v3:
+- Patch 1 (Fix QSGMII overlay by adding SERDES PHY):
+   - Reference the shared SERDES PHY from all four QSGMII ports, not
+     just port 1, so another port can request it when port 1 is disabled.
+   - Update the commit message and attribution.
+- Patch 3 (dt-bindings: make cdns,num-lanes optional again):
+   - Expand the commit message; the binding change is unchanged.
+- Patch 5 (make cdns,num-lanes optional again):
+   - Expand the commit message; the driver code is unchanged.
+- Patch 6 (rename symbols to prepare for rewrite):
+   - Add functional-group headings
+   - Adjust comments and revise the commit message.
+- Patch 7 (replace regmap with readw/writew):
+   - Keep the original logic when polling PLL status bits when configuring
+     the DisplayPort link. This way this commit does not change anything
+     except dropping regmap.
+   - Add a section heading and make a pointer const.
+   - Expand the commit message.
+   - Keep dp->lanes as the loop count for both DP voltage validation
+     and programming during the register-access conversion.
+- Patch 8 (move refclk clk_init_data to the stack):
+   - Describe the parent-index bounds check in the commit message
+- Patch 9 (drop diag_tx_drv from DP voltage coeff)
+   - Revise the commit message.
+- Patch 10 (use link lane count and mlane for DP config):
+   - Program rate-dependent registers and single/multi-link lane tables
+     for the maximum available lane count, rather than just the
+     currently active count.
+   - Initialize the default lane count separately for each child.
+     Expand the commit message.
+   - Keep using dp->lanes for DP voltage validation and programming;
+     validate the lane count and check it against max_lanes when either
+     set_lanes or set_voltages is set.
+- Patch 12 (rework subnode parsing and lane validation):
+   - Adapt DP initialization and subnode parsing to the earlier
+     maximum-lane and per-child default changes.
+   - Expand the commit message.
+- Patch 13 (store clock and reset handles only on success):
+   - Move the patch before reference-clock cleanup and reword its
+     message; the code change is unchanged.
+- Patch 14 (rework ref clock init and probe cleanup):
+   - Map DPTX registers before inspecting already-configured links and
+     skip DP rate programming when reference clocks are uninitialized.
+   - On probe failure, release the reset handles and clocks without
+     asserting the link, PHY or APB resets. On removal, assert link
+     resets before PHY and APB resets. Update the commit message.
+- Patch 15 (factor out DP PLL frequency update):
+   - Adapt lane programming to the maximum-lane count and clarify the
+     commit message.
+- Patch 16 (unify link configuration in the probe):
+   - Assert the link and PHY resets before probe-time configuration.
+   - Deassert resets and check readiness when powering on an
+     already-configured PHY.
+   - Avoid requesting A3 for DP lanes held in reset, and skip the
+     acknowledgement wait for a zero request.
+   - Update the commit message.
+- Patch 17 (allow config on an already-configured DP link):
+   - Add a debug message for an already-configured PHY; the DPTX mapping
+     and rate guard are now provided by earlier patches.
+   - Clarify the commit message.
+- Patch 19 (rework suspend/resume to restore link config):
+   - Track PHY reset state and reference-clock changes, check reset
+     operation failures, and restart powered links on resume.
+   - Rework reset restoration and failure handling
+   - Update the commit message.
+- Patch 20 (rewrite Torrent PHY driver):
+   - Fix second-standard selection for PLL feedback-divider modes.
+   - Separate QSGMII link flags from optional standard-mode flags and
+     initialize the optional mode to its default.
+   - Update lane-register write helpers to use the maximum lane count.
+   - Skip the acknowledgement wait for a zero DP power-state request.
+   - Add section headings.
+- Patch 21 (support 8 lanes on the sd0801 PHY):
+   - Clarify in the message that existing compatible-specific lane
+     masks are unchanged; the code is unchanged.
+- Removed commit:
+   - phy: torrent: fix RX_DIAG_NQST_CTRL register address.
+- Section markers were added to help the diff engine to produce a
+  better diff (generated using the patience algorithm).
+- Added a commit to allow forcing a PHY re-configuration:
+  Add force_reconfigure kernel parameter.
+- Link to v2: https://patch.msgid.link/20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com
+
+Changes in v2:
+- Split the series into a series of "smaller" patches
+- Addressed the sashiko comments
+- Link to v1: https://patch.msgid.link/20261120-phy-cadence-torrent-ng-v1-0-da2db7125cd7@bootlin.com
+
+---
+Abhash Kumar Jha (1):
+      drm/bridge: cdns-mhdp8546: Power on/off the PHY in probe/remove
+
+Benjamin Robin (20):
+      arm64: dts: ti: k3-j7200: Fix QSGMII overlay by adding SERDES PHY
+      dt-bindings: phy: cadence-torrent: make cdns,num-lanes optional again
+      phy: cadence-torrent: make cdns,num-lanes optional again
+      phy: cadence-torrent: rename symbols to prepare for rewrite
+      phy: cadence-torrent: replace regmap with readw/writew
+      phy: cadence-torrent: move refclk clk_init_data to the stack
+      phy: cadence-torrent: drop diag_tx_drv from DP voltage coeff
+      phy: cadence-torrent: use link lane count and mlane for DP config
+      phy: cadence-torrent: use devm_of_clk_add_hw_provider()
+      phy: cadence-torrent: rework subnode parsing and lane validation
+      phy: cadence-torrent: store clock and reset handles only on success
+      phy: cadence-torrent: rework ref clock init and probe cleanup
+      phy: cadence-torrent: factor out DP PLL frequency update
+      phy: cadence-torrent: unify link configuration in the probe
+      phy: cadence-torrent: allow config on an already-configured DP link
+      phy: cadence-torrent: track current DP link bit rate
+      phy: cadence-torrent: rework suspend/resume to restore link config
+      phy: cadence-torrent: rewrite Torrent PHY driver
+      phy: cadence-torrent: support 8 lanes on the sd0801 PHY
+      phy: cadence-torrent: allow forcing a PHY re-configuration
+
+ .../bindings/phy/phy-cadence-torrent.yaml          |    1 -
+ .../dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso     |   12 +-
+ .../gpu/drm/bridge/cadence/cdns-mhdp8546-core.c    |   11 +-
+ drivers/phy/cadence/phy-cadence-torrent.c          | 9497 ++++++++++----------
+ 4 files changed, 4519 insertions(+), 5002 deletions(-)
+---
+base-commit: 6515d69692fb374d01e3dc95eef53047ca8f947c
+change-id: 20261103-phy-cadence-torrent-ng-8d497bd05f48
+
+Best regards,
+--  
+Benjamin Robin <benjamin.robin@bootlin.com>
 
