@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796875457;
-	b=owz5ZgP2JuyT9jOQJQyVrgaxebtIyLrz8TGt+WyGMJXLfGBUWNZPEZsrBNHmrQJr8Lym
-	 oVUQ6wIvNrRMsiFKdDqe5SlkQWrP1jZfURGhYqgSvFsKv4xgKArlg5PPgMh37JWuHCx+8
-	 A1K9aU2m/ZM3rhyLBdkc8lhn0OAkamdAvLfCq0yRppv/J9HUweHYdC1K1/eeiv/HCmHMK
-	 dSB6vLWdnOd4AzycPK/tNWdvZ+p6LXRbm5lvTPN2QxF25rUn6CXAaMzlW92irowbGdOsA
-	 dTa1LRnvtMaHTZpXoyOkx/DeoJHAFTF2BG4G2et4BozCl7Ksgb3zv9HbmiTYD3WdVFQ==
+	t=1796875790;
+	b=I3jmVvCnQZSew0Q2rkAHSf+KjwyvfXwjjmb9pXHownzIVp/4CDOJeRmQAUhgUo0DnQmd
+	 ArL51f13YV3XFRXPfNT8aKamAyz0AN0tozfX2FKzTDgDLdlRqDlviimrMqiPdDD6urWJ4
+	 xgbRGH092tlsdiVS181h3KvzL3Z4uXcWyDNYJlAATN3RnTaJOoEfBHH4+1jbPioMWynFw
+	 5Cu8hXAp4cKanQJn6aiF3OEW4DRIPuD7WVetLbInjwfsiksfRSNvgHOGGofQk5KqK9siu
+	 rlrwep+xEqQhrp+g7EUaGu1yf1iYD5+FOfuKdFBOTYotSfmmDNrFf8ijUZeDWMRJMYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796875457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796875790;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=DszvCpo8AJtoFHWGpyznnexndwLjD5RPemWUR0JntTQ=;
-	b=D+Kx/7RlVX5xYT+7Nu4pBiLdZrVXwIRpXrl1tMCPFHR9CxCf2ZdNf694kNcpxGE1FYw+
-	 8EdZ55AIBP/ivWkrkgWaVv59INnjzd2y7eG3Cq7xvFyQvnfUTLPqayvvlt0F63Ldjj+vP
-	 WqXpkQXTpPPniP/2IzGEWpEeR/YGmjuvCAQCDr/rHM8/SW3LSr5U7y0saIRQLyrf6zuIi
-	 B2WAWqevdVGYGSfSO1diJa0ixpT67/cJzUUHmhI0ilobXKpgizPHZHFawjRLQPU4jwIyq
-	 fE60CDF4i4gCJ9hIyXzZcLqAzLkGECb7me5bA5qRqNLnr+PmspzRmkLsIJ7/cEj/HMQ==
+	bh=jB77In2gMgvv9REl4Nsc0hoWLd9gyld34WY4xxXUkKw=;
+	b=RYl1zpHUYSUJRyCpSyxPqWbvuVd7i55DhT6iNy4oNQOJTYtf1AExeYpi4nbaaqAzyIwf
+	 0B7MdZUOiPYAEdwV1RXKomljlG2N8c0CsW4rKGzyAFD6BkjqdaAKycuxER3V5uj0lOlg6
+	 wD7uX+omjnDAxmhQRQ2poAScZJbWEfjRxinjWxjiZxa9d4r9nE/4K5TK9UZRkl3FHf6sJ
+	 e8dukESkWmCABtyPSSZgOnxNBSebJaYtN5hVyEyzJy4qL0sGQt9s1ZLPYiZy6smwUrhA+
+	 +wU1mvBZed40ULYOz2a5uhFZ4/qz+TlKhcOQnQfeAltY8LhQZsUn2zWo7PasUF4O8UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NefvdWyo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Awa/Vcm8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0134E606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 04:04:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA5C606A335
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 04:09:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NefvdWyo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 688E51F00936;
-	Thu, 10 Dec 2026 04:04:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Awa/Vcm8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B6EA1F00A10;
+	Thu, 10 Dec 2026 04:09:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796875456;
-	bh=DszvCpo8AJtoFHWGpyznnexndwLjD5RPemWUR0JntTQ=;
+	s=k20260515; t=1796875789;
+	bh=jB77In2gMgvv9REl4Nsc0hoWLd9gyld34WY4xxXUkKw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NefvdWyoz+qA1HspCOoEFrCAU7FGVkw+C6LkZUVnojIhqGm34mjsWVkCgcb6EOtnJ
-	 r7yFbja1OBnkECWwShhE95wVa3eQBr3TNOkpfqK+utDZ/qy3MZ+jGEoVBk4TcIkrqR
-	 uuk4RLApfHBAvpc3RJ7fh7WlpCMaQrOq9zYo3XZ2mVMlD+0UtaJcA/bySGKz/SH7Te
-	 VmowpRW0CME0ygRIAEpoCFU9Ns7WYeyOOOxxA8qB0GEiq+vg86hOzF9Y4D3AEEfO5v
-	 8+7552Em3YSakgwETauYQsVAFpVC6NIb2QcQZ4a6sliWL9LMolIAC5MsCLPxPUBVqJ
-	 MY+uPt62ms9hw==
-Message-ID: <sashiko-outbox-260128@kernel.org>
+	b=Awa/Vcm8+o5ZkVyNilEKhYW9bq0Gbg26eS/9U9VxdBpjYFnOr0MEDK6ek4z7T9p8t
+	 pF2Rg3u2wxLFq5jwVxApdHuSn6fRvp8XdnOEQBszK9vFCUcl0NOEg8FNtYRIoOuuCW
+	 qAFbF8EKM2Kza4448a+nBrVg5iAc/GyA6nW5aCNokuQkqjhuDcPNORt/OJlDhz9da0
+	 mAaNiRhqR1zQreuISKXFaiYcI5nZzv7RdzbX9GFujJLdqu0DF5QpPgGAOW0HS98PHD
+	 wm+6TsSTjUwW7wpGghcGUgX09H+NUK+xvykTmJ9vt7qUXvTJDrPh/VGp4RdL9inne7
+	 Cq214ahAPwxdw==
+Message-ID: <sashiko-outbox-260132@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/2] arm64: dts: qcom: nord: add CoreSight debug
- nodes
+Subject: Re: [PATCH net-next 02/23] net: phy: as21xxx: Reject unsupported
+ autoneg advertisements
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
+To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210035442.762233-3-shengchao.guo@oss.qualcomm.com>
-References: <20261210035442.762233-1-shengchao.guo@oss.qualcomm.com>
- <20261210035442.762233-3-shengchao.guo@oss.qualcomm.com>
+In-Reply-To: <20261209-as21xxx-gen2-v1-2-f38c790f65bb@collabora.com>
+References: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
+ <20261209-as21xxx-gen2-v1-2-f38c790f65bb@collabora.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,83 +61,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 04:04:16 +0000
+Date: Thu, 10 Dec 2026 04:09:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: qcom: nord: undefined aoss_qmp phandle breaks DTB
-  build
-- [Low] arm64: dts: qcom: nord: arm,primecell-periphid on tn@115bc000
-  fails schema
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] net: phy: as21xxx: as21xxx_validate_aneg() breaks phylink
+  autoneg
 --
 
-commit f177db27289086c53676272303ab9223e7154db7
-Author: Jie Gan <jie.gan@oss.qualcomm.com>
+commit c8e2d5780a458a0707b91189b98ed685f6d1c7e2
+Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-arm64: dts: qcom: nord: add CoreSight debug nodes
+net: phy: as21xxx: Reject unsupported autoneg advertisements
 
-This commit adds the CoreSight trace topology (CTCU, STM, TPDM/TPDA,
-funnels, replicators, TMC sinks, TNoC/ITNoC, and CTIs) to
-arch/arm64/boot/dts/qcom/nord.dtsi.
+This commit adds as21xxx_validate_aneg() and wires it up as .validate_aneg
+for the AS21xxx PHY drivers to reject autoneg advertisements that omit
+slower supported speeds or contain no BASE-T speed.
 
-> diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qco=
-m/nord.dtsi
-> index fdbe290350ddd..573ba63404a24 100644
-> --- a/arch/arm64/boot/dts/qcom/nord.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-
-[ ... ]
-
-> @@ -1654,239 +1680,3170 @@ tlmm: pinctrl@f100000 {
->  			wakeup-parent =3D <&pdc>;
->  		};
+> diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
+> index 413d8a4971edd..8f8fe3c63b354 100644
+> --- a/drivers/net/phy/as21xxx.c
+> +++ b/drivers/net/phy/as21xxx.c
+> @@ -978,6 +978,38 @@ static int aeon_top_speed_idx(const unsigned long *a=
+dvertising)
+>  	return -1;
+>  }
 > =20
-
-[ ... ]
-
-> +		ctcu@10001000 {
-> +			compatible =3D "qcom,nord-ctcu", "qcom,sa8775p-ctcu";
-> +			reg =3D <0x0 0x10001000 0x0 0x1000>;
+> +static int as21xxx_validate_aneg(struct phy_device *phydev,
+> +				 const unsigned long *advertising)
+> +{
+> +	__ETHTOOL_DECLARE_LINK_MODE_MASK(required) =3D {};
+> +	int i =3D aeon_top_speed_idx(advertising);
 > +
-> +			clocks =3D <&aoss_qmp>;
-> +			clock-names =3D "apb";
+> +	if (i < 0)
+> +		return -EINVAL;
+> +
+> +	/* The firmware can only be told the highest speed to advertise, every
+> +	 * slower one the PHY supports is implicitly advertised along with it.
+> +	 */
+> +	for (; i < ARRAY_SIZE(aeon_top_speeds); i++) {
+> +		linkmode_set_bit(aeon_top_speeds[i].full, required);
+> +		if (aeon_top_speeds[i].half >=3D 0)
+> +			linkmode_set_bit(aeon_top_speeds[i].half, required);
+> +	}
+> +
+> +	/* Slower speeds dropped from phydev->supported by the host, e.g. by
+> +	 * phylink due to interface limitations, are still advertised on the
+> +	 * wire, which cannot be prevented here.
+> +	 */
+> +	linkmode_and(required, required, phydev->supported);
+> +
+> +	/* Modes faster than the top one are not advertised by definition, and
+> +	 * advertising is restricted to phydev->supported, so this subset check
+> +	 * is an exact match on the BASE-T modes while still allowing the
+> +	 * non-speed bits (Pause, Autoneg, TP).
+> +	 */
+> +	return linkmode_subset(required, advertising) ? 0 : -EINVAL;
+> +}
 
 [Severity: High]
-Is aoss_qmp defined anywhere in the Nord device tree?
+Does this reject every autoneg configuration on a phylink-attached
+interface where phylink drops a slower PHY-supported speed?
 
-All 104 clocked CoreSight nodes added in nord.dtsi (from ctcu@10001000
-through tpdm@12611000) reference clocks =3D <&aoss_qmp>, which does not
-exist in nord.dtsi or any of the Nord board or variant files, so dtc
-fails to build both nord-ride.dtb and nord-rrd.dtb.
+phylink_bringup_phy() stores the host-restricted mask in pl->supported
+while leaving phy->supported untouched.  phylink_ethtool_ksettings_set()
+then masks advertising with pl->supported before calling
+phy_ethtool_ksettings_set() -> as21xxx_validate_aneg().
 
-Since nord.dtsi is shared between nord-embedded.dtsi and
-nord-gearvm.dtsi, either aoss_qmp needs to be added where appropriate or
-these nodes/clocks need to be scoped so both Embedded and GearVM DTBs
-resolve the phandle.
-
-[ ... ]
-
-> +		tn@115bc000 {
-> +			compatible =3D "qcom,coresight-tnoc", "arm,primecell";
-> +			reg =3D <0x0 0x115bc000 0x0 0x3c00>;
-> +
-> +			clocks =3D <&aoss_qmp>;
-> +			clock-names =3D "apb_pclk";
-> +
-> +			arm,primecell-periphid =3D <0x000f0c00>;
-
-[Severity: Low]
-Does arm,primecell-periphid here fail dtbs_check?
-
-Documentation/devicetree/bindings/arm/qcom,coresight-tnoc.yaml sets
-additionalProperties: false without referencing
-/schemas/arm/primecell.yaml# or listing arm,primecell-periphid, so schema
-validation rejects this property on tn@115bc000.
-
-If the hardware needs the ID override, qcom,coresight-tnoc.yaml should
-reference /schemas/arm/primecell.yaml# with unevaluatedProperties: false;
-otherwise arm,primecell-periphid can be dropped.
+Any slower mode dropped by phylink (such as 100baseT/Full on a 2500BASE-X
+interface without rate matching) is absent from advertising but still set
+in phydev->supported and required, so ethtool -s eth0 autoneg on and other
+autoneg updates fail with -EINVAL.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210035442.7622=
-33-1-shengchao.guo@oss.qualcomm.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-as21xxx-ge=
+n2-v1-0-f38c790f65bb@collabora.com?part=3D2
