@@ -1,60 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921741;
-	b=Ug5Oui/fgziIeAphsQiH6zhpuqi+Y0ySYyiEea+uId4JnvxJ1ORUEEmk9dGfvsbVVK/U
-	 KAjO7GbOMx4wyGKkFOK+EFvYX3vPBrd51pmL5qZb6YiP3mqy9JpKqfbrsYr10QucsqYNI
-	 6Xbk8p/+Sl9eM4HqG6VVbWTMlzpTL1i2dFfbQo6zXuYrwPike24lmljdpDjyw+gT5+FX6
-	 qDSGCUx8Cllaj4ABGSCP31bpS1VmhTAqR9lIOOIgW/v8bmxWYrV3Q74eYoTTSFf01G3f1
-	 So/SZZ7MVO1XoGA3pSXcx27Wg6NCFfPkT7muTxeSQAI7pZA/C2B0VVJmqu9o6dt0FUA==
+	t=1796921788;
+	b=zqFBCPiUcctTrDMD09fdNcJSb+68HRuLpbUHM07tIs48ZpLImB1/Kia3GZDsXGvXScir
+	 lpCc6+/wTKY1kHchNSJ3hhyLyHxgy+URtNxOUpjLIYiCSTQi68ujehFkO0imLrFCgfMQu
+	 KDE+D87IppIzW0gN3yxy1DErSDCWU2XLs628him+b7MDGe+2j0OSk1KrGBjN+xuOUNHdB
+	 Y1Q7VuFD7kjcQuBqtV27uZVbzCg2dXx4DAlBdUUq+cN3UAvJaQopanRdDnOetGA3Un1Eu
+	 kvL7A8deoVbzCSRk6CZJAgVdDGkFu8AR0ylz7WTZaOffEO9MsOT0rI55mMSRXGNeQwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921741;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=WbfcJaQnxRQghYz7ObNI09vOLtBw+8VSN/qfvZWJ5G0=;
-	b=UNJAb2KjasawLiExcDmnbjm3mZe5EZzlLzuiWInAlBTA1rltzRnMyPR9Cena0yFf4s5i
-	 9wO1y6uiahArZ4voqNus5NnKPYroD6QfmTC4i8vOMNxoOWD69F5n4iqdLJ/RvXjlha7UH
-	 rAvfVg52CoWVBP2nsqEOtztdnV5LhTCDgFJ/viQwWCUmKUraxbu369wJvEvvhZcUvhWX0
-	 /AI7WBguRBT6IqEA0Bmz0tu4kqC0N16hCz85zldHnHi6Sfhuy76IMUr1C5/bfGg3EqVFy
-	 honiVibktZAAs7BKbVjfEY/IbRgEdcOdwkwHTB6DYElAdQWWcIGXHDTiVo9CVLW8+IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921788;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=d4Mt/sB7uaxDrId6zl85UI9AIRBNAWRHAZX1aTroVg8=;
+	b=kkOaROJqNDkqTjSxwPMDx7vTkEtl+IDXpokZVymiSBCslHv91BXB3tom8YDd7phcOwMS
+	 8TxynFt5lorJGoMqYfi5NIwRRRTOfrzt6wQPUzD0s10ovnFaFh+CN9wVAGJzN5K63eQgl
+	 N29Rn6Fsqqpuj8VvEB+uoaxqfTwqmxtmTZJ/CWdSQ0obrWLoyFksvvlCSi6Ph/UCjmUbP
+	 S9FvfsiFyHTo92DZjSc5QpTKo3C6LWdDwfjucFlkAHqBQJ2Bzm1VGnpTuMXHXTtPTT1bT
+	 3TSKjYI3G9f0KPt9eh+WaciAAqlkE9GqqR6a/9BjWEJJYkQVlTNie1oAPxibM0/h9TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QCS36L4r;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c6zz2qD4;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D30A7606A696;
-	Thu, 10 Dec 2026 16:55:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D30A7606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213B6606A325
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 16:56:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 213B6606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QCS36L4r
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 8CBC74E4194C;
-	Thu, 10 Dec 2026 16:55:39 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 61F5D60861;
-	Thu, 10 Dec 2026 16:55:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 412BE11ED0046;
-	Thu, 10 Dec 2026 17:55:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796921737; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=WbfcJaQnxRQghYz7ObNI09vOLtBw+8VSN/qfvZWJ5G0=;
-	b=QCS36L4rWEz/OTnq3cXiQwRJyCscSbUo8dDXv8Ad0sLe2IZYJezBgGulkzR28OaCtZ0cpl
-	Q6oCDupMu/73AcoskPZE9N3Vhql9IYXldL1eQDJ4IP7J/KRch3wY+lCtlFHuEP7s4mzBLp
-	R2Kh3R07fepQWHdy0QP6B5YrVWMUoyw8n+sRQRLxNCRuCHt7Qojl/aIX3TJ0kTvjsAsmjo
-	Ournr9sHN9cUZ+2y9lxls0Ou6zfZ3nOEueFjxnREWiLqeyISceQCm3KFBY5wNxuKPctftn
-	LENbHKmX5dyS7Mi9W1Ul2+IZzNlS0fFZuKeBS9u8wnzWESfMCf1vI+yqkxEiQA==
-From: Paul Louvel <paul.louvel@bootlin.com>
-Date: Thu, 10 Dec 2026 17:55:07 +0100
-Subject: [PATCH net-next 4/4] net: dsa: lan9303: move driver under
- microchip/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c6zz2qD4
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso219975e9.2
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:56:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796921786; x=1797526586; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d4Mt/sB7uaxDrId6zl85UI9AIRBNAWRHAZX1aTroVg8=;
+        b=c6zz2qD4m/kAqPwH2JrOuclTmBNBD29dXIumSLvH4eWJ0x8kNgYuW7xZE3WyNyzb34
+         65kk4FhTd+ejDubWZyrpPExETFed+7BkinY8TTfcjY3FxouitzLcDP7YUwH966goqDtB
+         g9xUgiJGPTEXhbx2MOzJ664ba/8ZqqZsXDY5Cv7m6NaHGkLTlL4zNRaWo83lDcHmtkiU
+         unahzSi0Pto0dB/JxcXR6kGkPYbHLrssmHZgOnVoK51o3DyYLXtkab27Lx7NwnSdrbu0
+         /+XpLDk6XAeFZdeehyHH7J7QXikVxMumqHOGw/ozVJPYM5R2Ib6PguPVG6cGd0aX2B5i
+         PjGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796921786; x=1797526586;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=d4Mt/sB7uaxDrId6zl85UI9AIRBNAWRHAZX1aTroVg8=;
+        b=q9z9LH/W00WSeq6azzwNOp/PSscLbqXbkz1ojURXGU1iSY0q5XB1bkas6+ONUDZVg9
+         BZzFXOC7evNnKqSiB53bYgUKP/icw0ILIS8z1LMrnCYzwI4U3aB99+ws7B96hsrn1z4r
+         18t/xBx7uX8rnkPvNJ0w7HvOKX24GUk3+swuMD7aIQHrMt/Q4FG7a1bcPGIbtIzrMTJi
+         53Bz6YcFC5vzUJcLHTVovsMlUjjPr39weUD2Pmx8vPJ+fldXHyUmBulEaaG3Fv8+9Sv0
+         AleEzJ5eRFMe0bdkAjTmRNdPteWaWqyV6tbr5sfya8JxvgYmkcpwr/a0WwwKer94v2H6
+         KuzQ==
+X-Gm-Message-State: APuU4Z/N6CgJ9Asoum6xldRg9vSmoRG54AScPh9l/Mj0L9+e5+wz3AVp
+	UilgGMF9gfOcNCz1VHMli0hXBeEAKE9DFVW9pA7Kff1CRO4XTRsZUYDx
+X-Gm-Gg: AZFdTZdgZRQXDq6pe7uUQAkXl8ZneRVQXUAvA2gPdUaDpmGPlKp/EUX3vKAlRjZ7tEb
+	7BcBmw0vKqv/pe7xP48TtJdczRq1lCF/TQw2PMPVJqsXzHuAt277+g9lfM89z0xzPIhBLKmpx9R
+	EpPyatJz+cNvOZdGRE37avWBsmIKxsjT9rf7oH3Z7T9o96G4tJz3y/3H3kYfYaJhtN2eLDpPQzM
+	wjzF7hWaG85fjQImrH8repztbE+vGe7Hkb1PBSRV5BkthbbU01eV4dyU88IKQk0F/HtJcKL95R0
+	elSvd88dYWWmB7SGZspkJ8c+hJpDcP2rq8/tb45u5ugZTye2gqI6iwOHScs99T5RfQ5HpjedXGz
+	wC09ApJS9xtehpP28jNg+rJg0sLWZbWFwmGMQIWyI+7/IFBWsbEOoqYQh4c/lxnne8ehTzsJt0Z
+	m2JXhDASNlapRKDOWtjgeMTFTZTBZ5WV7Q7PN8alV65k/hrH8tATJ6wh09cHi/t+mzuWshHNKjj
+	gvZLGXnbGUbNQkgxLCU95xr+8z4pr6Pq7RPGfAqg13xmD8W43zlm3GVf/7Po3S1RiQRrV7T5w3Q
+	I4425v6JCmqz3/QboZJ0RzA6jsTKXsax2Vd7rzxBKvm3geUArKRMrwSWwLSwFviDu+AzKv6DsNX
+	/TfkmwyW3xIMYSS9CaV1oL1T2xgSl
+X-Received: by 2002:a05:600c:4f54:b0:4bb:d924:fc00 with SMTP id 5b1f17b1804b1-4bc0ed40223mr127991495e9.33.1796921786341;
+        Thu, 10 Dec 2026 08:56:26 -0800 (PST)
+Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0291f151fsm14692121f8f.39.2026.12.10.08.56.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:56:25 -0800 (PST)
+Date: Thu, 10 Dec 2026 17:56:25 +0100
+From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, 
+	conor+dt@kernel.org, Frank.Li@kernel.org
+Subject: Re: [PATCH v4 1/4] dt-bindings: connector: Add Toradex camera
+ connector
+Message-ID: <3sdt7uhemzo2oiva3piagqfvkzz5axbc4h57gsreoqpvjdonsi@ihkograacajs>
+References: <20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com>
+ <20261210-verdin-imx8mp-hmp-camera-ready-v4-1-cdd99c8793e2@toradex.com>
+ <sashiko-outbox-261587@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,226 +99,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-lan9303-leds-feature-v1-4-9919377d2b93@bootlin.com>
-References: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
-In-Reply-To: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
-To: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, 
- Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
- Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com
-Cc: Maxime Chevalier <maxime.chevallier@bootlin.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Pascal Eberhard <pascal.eberhard@se.com>, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-leds@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org, 
- "Paul Louvel (Schneider Eletric)" <paul.louvel@bootlin.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796921716; l=7654;
- i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
- bh=2Dte8E+VkfY35qL/VsLLfj4r1HxMg1JoGYR20ihDiDo=;
- b=bXYe4QMbTZGm+11euETQeZ1Rs3k5rQcdPezx0+ch/LP9lOctmz1bMiLQgvB0pV72WUBIDMq51
- nK1kc+IDEakAsAMzXoSNYrcDeCUu4G3zxkmCxF0JFRSbdqCoPJd7vyX
-X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
- pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-261587@kernel.org>
 
-The LAN9303 driver is spread over several files in drivers/net/dsa/ next
-to unrelated drivers.  Move it below drivers/net/dsa/microchip/ with the
-other Microchip switches so its Kconfig, Makefile and sources stay
-together.
+On Thu, Dec 10, 2026 at 04:20:31PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] of: property: fw_devlink does not traverse gpio-map nexus
+>   nodes
+> - [Low] dt-bindings: connector: toradex,camera-connector uses base.yaml
+>   meta-schema
+> --
+> 
+> commit f71219e77617983b4e772f46312d56eb51c457d2
+> Author: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+> 
+> dt-bindings: connector: Add Toradex camera connector
+> 
+> This commit adds a Devicetree binding schema for the Toradex 24-pin camera
+> connector, modeling its sideband reset, power-down, identification, and
+> power-control signals as a GPIO nexus.
+> 
+> Link: https://developer.toradex.com/hardware/hardware-resources/peripherals/toradex-camera-connector/
+> 
+> > diff --git a/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml b/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml
+> > new file mode 100644
+> > index 0000000000000..27fee3defde7e
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml
+> > @@ -0,0 +1,81 @@
+> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > +%YAML 1.2
+> > +---
+> > +$id: http://devicetree.org/schemas/connector/toradex,camera-connector.yaml#
+> > +$schema: http://devicetree.org/meta-schemas/base.yaml#
+> 
+> [Severity: Low]
+> Should $schema reference meta-schemas/core.yaml# instead of base.yaml#?
+> 
+> Using base.yaml# causes dt-doc-validate during make dt_binding_check to skip
+> the core DT binding meta-schema checks (such as cell, GPIO, phandle, and
+> keyword validation).  base.yaml# is reserved for generic common
+> consumer/provider schemas, whereas concrete bindings use core.yaml#.
+> 
 
-No functional change.
+with core.yaml, dt-doc-validate fails with "'gpio-controller' is a
+dependency of '#gpio-cells'". A pure GPIO nexus has #gpio-cells but no
+gpio-controller, so it can only use base.yaml.
 
-Signed-off-by: Paul Louvel (Schneider Electric) <paul.louvel@bootlin.com>
----
- drivers/net/dsa/Kconfig                            | 38 ++--------------------
- drivers/net/dsa/Makefile                           |  4 ---
- drivers/net/dsa/microchip/Makefile                 |  1 +
- drivers/net/dsa/microchip/lan9303/Kconfig          | 36 ++++++++++++++++++++
- drivers/net/dsa/microchip/lan9303/Makefile         |  5 +++
- .../net/dsa/{ => microchip/lan9303}/lan9303-core.c |  0
- drivers/net/dsa/{ => microchip/lan9303}/lan9303.h  |  0
- .../net/dsa/{ => microchip/lan9303}/lan9303_i2c.c  |  0
- .../net/dsa/{ => microchip/lan9303}/lan9303_leds.c |  0
- .../net/dsa/{ => microchip/lan9303}/lan9303_mdio.c |  0
- include/linux/dsa/lan9303.h                        |  5 ++-
- 11 files changed, 48 insertions(+), 41 deletions(-)
+Since the binding has been discussed before and was Acked by Conor, I
+think we're ok here.
 
-diff --git a/drivers/net/dsa/Kconfig b/drivers/net/dsa/Kconfig
-index 8f041254367c..a6f698a07dbd 100644
---- a/drivers/net/dsa/Kconfig
-+++ b/drivers/net/dsa/Kconfig
-@@ -82,6 +82,8 @@ config NET_DSA_MV88E6060
- 
- source "drivers/net/dsa/microchip/Kconfig"
- 
-+source "drivers/net/dsa/microchip/lan9303/Kconfig"
-+
- source "drivers/net/dsa/microchip/lan9645x/Kconfig"
- 
- source "drivers/net/dsa/motorcomm/Kconfig"
-@@ -122,42 +124,6 @@ config NET_DSA_KS8995
- 	  driver which supersedes it. This option will be removed in a future
- 	  kernel release.
- 
--config NET_DSA_SMSC_LAN9303
--	tristate
--	select NET_DSA_TAG_LAN9303
--	select REGMAP
--	imply SMSC_PHY
--	help
--	  This enables support for the Microchip LAN9303/LAN9354 3 port ethernet
--	  switch chips.
--
--config NET_DSA_SMSC_LAN9303_LEDS
--	bool "LED support for Microchip LAN9303/LAN9354"
--	default y
--	depends on NET_DSA_SMSC_LAN9303
--	depends on LEDS_CLASS=y
--	help
--	  This enables support for the LEDs connected to the Microchip
--	  LAN9303/LAN9354 switch.
--
--config NET_DSA_SMSC_LAN9303_I2C
--	tristate "SMSC/Microchip LAN9303 3-ports 10/100 ethernet switch in I2C managed mode"
--	depends on I2C
--	depends on VLAN_8021Q || VLAN_8021Q=n
--	select NET_DSA_SMSC_LAN9303
--	select REGMAP_I2C
--	help
--	  Enable access functions if the SMSC/Microchip LAN9303 is configured
--	  for I2C managed mode.
--
--config NET_DSA_SMSC_LAN9303_MDIO
--	tristate "Microchip LAN9303/LAN9354 3-ports 10/100 ethernet switch in MDIO managed mode"
--	select NET_DSA_SMSC_LAN9303
--	depends on VLAN_8021Q || VLAN_8021Q=n
--	help
--	  Enable access functions if the Microchip LAN9303/LAN9354 is configured
--	  for MDIO managed mode.
--
- config NET_DSA_VITESSE_VSC73XX
- 	tristate
- 	select NET_DSA_TAG_VSC73XX_8021Q
-diff --git a/drivers/net/dsa/Makefile b/drivers/net/dsa/Makefile
-index 763ae3fa47bd..55a87c7399c1 100644
---- a/drivers/net/dsa/Makefile
-+++ b/drivers/net/dsa/Makefile
-@@ -8,10 +8,6 @@ obj-$(CONFIG_NET_DSA_MT7530_MMIO) += mt7530-mmio.o
- obj-$(CONFIG_NET_DSA_MT7628) += mt7628.o
- obj-$(CONFIG_NET_DSA_MV88E6060) += mv88e6060.o
- obj-$(CONFIG_NET_DSA_RZN1_A5PSW) += rzn1_a5psw.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303) += lan9303-core.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303_LEDS) += lan9303_leds.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303_I2C) += lan9303_i2c.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303_MDIO) += lan9303_mdio.o
- obj-$(CONFIG_NET_DSA_VITESSE_VSC73XX) += vitesse-vsc73xx-core.o
- obj-$(CONFIG_NET_DSA_VITESSE_VSC73XX_PLATFORM) += vitesse-vsc73xx-platform.o
- obj-$(CONFIG_NET_DSA_VITESSE_VSC73XX_SPI) += vitesse-vsc73xx-spi.o
-diff --git a/drivers/net/dsa/microchip/Makefile b/drivers/net/dsa/microchip/Makefile
-index e75f17888f75..20e08f7dae1c 100644
---- a/drivers/net/dsa/microchip/Makefile
-+++ b/drivers/net/dsa/microchip/Makefile
-@@ -13,3 +13,4 @@ obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ9477_I2C)	+= ksz9477_i2c.o
- obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ_SPI)		+= ksz_spi.o
- obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ8863_SMI)	+= ksz8863_smi.o
- obj-$(CONFIG_NET_DSA_MICROCHIP_LAN9645X)	+= lan9645x/
-+obj-y						+= lan9303/
-diff --git a/drivers/net/dsa/microchip/lan9303/Kconfig b/drivers/net/dsa/microchip/lan9303/Kconfig
-new file mode 100644
-index 000000000000..445ca5a9e6d0
---- /dev/null
-+++ b/drivers/net/dsa/microchip/lan9303/Kconfig
-@@ -0,0 +1,36 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+config NET_DSA_SMSC_LAN9303
-+	tristate
-+	select NET_DSA_TAG_LAN9303
-+	select REGMAP
-+	imply SMSC_PHY
-+	help
-+	  This enables support for the Microchip LAN9303/LAN9354 3 port ethernet
-+	  switch chips.
-+
-+config NET_DSA_SMSC_LAN9303_LEDS
-+	bool "LED support for Microchip LAN9303/LAN9354"
-+	default y
-+	depends on NET_DSA_SMSC_LAN9303
-+	depends on LEDS_CLASS=y
-+	help
-+	  This enables support for the LEDs connected to the Microchip
-+	  LAN9303/LAN9354 switch.
-+
-+config NET_DSA_SMSC_LAN9303_I2C
-+	tristate "SMSC/Microchip LAN9303 3-ports 10/100 ethernet switch in I2C managed mode"
-+	depends on I2C
-+	depends on VLAN_8021Q || VLAN_8021Q=n
-+	select NET_DSA_SMSC_LAN9303
-+	select REGMAP_I2C
-+	help
-+	  Enable access functions if the SMSC/Microchip LAN9303 is configured
-+	  for I2C managed mode.
-+
-+config NET_DSA_SMSC_LAN9303_MDIO
-+	tristate "Microchip LAN9303/LAN9354 3-ports 10/100 ethernet switch in MDIO managed mode"
-+	select NET_DSA_SMSC_LAN9303
-+	depends on VLAN_8021Q || VLAN_8021Q=n
-+	help
-+	  Enable access functions if the Microchip LAN9303/LAN9354 is configured
-+	  for MDIO managed mode.
-diff --git a/drivers/net/dsa/microchip/lan9303/Makefile b/drivers/net/dsa/microchip/lan9303/Makefile
-new file mode 100644
-index 000000000000..570f556b4fad
---- /dev/null
-+++ b/drivers/net/dsa/microchip/lan9303/Makefile
-@@ -0,0 +1,5 @@
-+# SPDX-License-Identifier: GPL-2.0
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303) += lan9303-core.o
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303_LEDS) += lan9303_leds.o
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303_I2C) += lan9303_i2c.o
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303_MDIO) += lan9303_mdio.o
-diff --git a/drivers/net/dsa/lan9303-core.c b/drivers/net/dsa/microchip/lan9303/lan9303-core.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303-core.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303-core.c
-diff --git a/drivers/net/dsa/lan9303.h b/drivers/net/dsa/microchip/lan9303/lan9303.h
-similarity index 100%
-rename from drivers/net/dsa/lan9303.h
-rename to drivers/net/dsa/microchip/lan9303/lan9303.h
-diff --git a/drivers/net/dsa/lan9303_i2c.c b/drivers/net/dsa/microchip/lan9303/lan9303_i2c.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303_i2c.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303_i2c.c
-diff --git a/drivers/net/dsa/lan9303_leds.c b/drivers/net/dsa/microchip/lan9303/lan9303_leds.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303_leds.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303_leds.c
-diff --git a/drivers/net/dsa/lan9303_mdio.c b/drivers/net/dsa/microchip/lan9303/lan9303_mdio.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303_mdio.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303_mdio.c
-diff --git a/include/linux/dsa/lan9303.h b/include/linux/dsa/lan9303.h
-index 2152bfecbfba..3a01485960e9 100644
---- a/include/linux/dsa/lan9303.h
-+++ b/include/linux/dsa/lan9303.h
-@@ -1,4 +1,7 @@
--/* Included by drivers/net/dsa/lan9303.h and net/dsa/tag_lan9303.c */
-+/*
-+ * Included by drivers/net/dsa/microchip/lan9303/lan9303.h and
-+ * net/dsa/tag_lan9303.c
-+ */
- #include <linux/leds.h>
- #include <linux/if_ether.h>
- 
+> [ ... ]
+> 
+> > +properties:
+> > +  compatible:
+> > +    const: toradex,camera-connector
+> > +
+> > +  "#gpio-cells":
+> > +    const: 2
+> > +
+> > +  gpio-map:
+> > +    minItems: 1
+> > +    maxItems: 4
+> 
+> [Severity: Medium]
+> Will consumers referencing this driverless gpio-map nexus node stall or
+> defer indefinitely under fw_devlink?
+> 
+> While of_get_named_gpiod_flags() resolves gpio-map via
+> of_parse_phandle_with_args_map(), fw_devlink's GPIO parsers in
+> drivers/of/property.c (parse_suffix_prop_cells() and parse_gpio_compat())
+> call of_parse_phandle_with_args() instead.
+> 
+> Because a root-level toradex,camera-connector node has a compatible
+> property and is not in of_skipped_node_table, of_platform_default_populate()
+> instantiates an unbound platform_device for it, and consumers referencing
+> it via *-gpios or gpios get a managed device link to that driverless device.
+> 
+> This stalls consumer probes at boot until the deferred probe timeout expires
+> (10 seconds on modular builds), causes runtime overlays applied after
+> fw_devlink_drivers_done() to defer permanently, and leaves consumers without
+> fw_devlink links to the underlying GPIO controller.
+> 
+> Updating parse_gpio, parse_gpios, and parse_gpio_compat in
+> drivers/of/property.c to use of_parse_phandle_with_args_map() would resolve
+> the nexus to the real GPIO controller supplier.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com?part=1
 
--- 
-2.56.1
+All the fw_devlink comments are accurate but stale, since a series
+fixing these problems was applied yesterday by Rob in his tree:
+https://lore.kernel.org/all/20261209173417.GA3758839-robh@kernel.org/
+
+Kind regards,
+Ernest
 
