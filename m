@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894982;
-	b=e/ngmjWzFezJtijqjhnJYP1MOf1gj0LSoF9MVwfouvQenUQbkW2tqKnu9k7CzBc8s8N7
-	 FeBJCfE4crfgPNQ/vex+w8ClwFOsTLp4ES7IoInW7en6yOwpdZXukvzkTHRBfRjRfvhza
-	 RMC7aUbsplXj7i6NxcaN6hB4u57gOK+n1VTXsE+ze7omNMw2fPa9Fn8c+w+moy8EeWjMH
-	 UVBGj5RxmlYfoH5xkkgTBM0pMgluy9w3+YDGB//aaFunVzwzRp5mQmo3KneQuM8LKi9GY
-	 eQYPW4sbUTPW90GI9dQevAlIUoYlpSTSM9kxlkcQkWhyIHz8HljfMX8kD0/0/+uVK4g==
+	t=1796895021;
+	b=XpL8ymlOuwtjtP0rlGYqbrf4iN9d+2e5eKcYPAYuPyHS28qbBsxVx+Ljbv0dY6dDOqJM
+	 Xwco0YQ7anYZH5bu8zIuWWutYJf6Kb794Uqg/tFndrk4ovAB0UrC8V27Dg5IZhorrPuab
+	 fcOSSvvfcQ3eRZBwuFBn10PrEI4YZoDTefPPb9w53Ayv3PR4XuEDhw/j/2ucfqqi6Db6y
+	 R+LS6oDRk2aOAGYnDandlci6zm4HRUPmdJ7hX5K/zDC77dR4FRV1VZMT+bjP3aygaJEN+
+	 geEEckU6ZObxYjBG/3yUpPXS0dsfi0K2XOCt7JI/kaoQrBnEkDV/UcX/ug316QETPwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894982;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E0YUc/0YI5vmGz5Bhj3R0wk9V7ndcAaAG8bGq4N+M4M=;
-	b=XSNqgIb5uow2oFTSELYXu9fL0tUYb/87afIFagpzw9GGVleiGFPT4hv+DfWQXEb8m9H/
-	 6kEZxGawbSFoELHaTLrYWOtRLgYLVIOwFAxS/zt0CulbQc4pYh141CWxUCVOrWAVzrDAC
-	 1lky2iAOijQegaortZPzU0pNzD3KwHufBYlvy6/obF2sOVdjz6UbxgcnZOd4Xx7XkLtAB
-	 YtKCrsLGMzTlPd6GJWMzQbQIvf1HvPN54nlXaSLDR1WvpGwfZjYhonzJaxcQXYoSvpCIQ
-	 SMg502LSvIGZH8lHQZjZ7vDYKDxEZncHBRhri9HvuvXDb0xiGq7YENZE5MJf5kZ8qlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895021;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0EDLqsAf0f9DcLhnkCFR0hevHEt92If3IOg2++ZdCVo=;
+	b=wxUsvPGOcy8c9JsCAJmjKSMAxY93XBEWP25wbYpTmfuVmcJaE2Nc7HfOIieFxiHLKhif
+	 eg7a0BkbJjc20pE+BoxbKFyo0RCpxIhk+WOeuV578ake0VIk5gfGKfDrpDRTtKulAAG3e
+	 utC6Gw3SKhcDlfZ5CH81HPkGWj1JI+NgX54iam0VCgu9HqZPUbo0D2xImnBbjjerKrQc2
+	 sjZswp0nFy8hnck4MuzfVJfnf+4xQZxUzLOVnbrB2f6X/G2+J6zCXy5EL31ox2mycHCjH
+	 Obi3EH5kyPJM8RTRwpZEjgjyiPzPn9/JEbWXC82SZPrtqmONVm5uGXfgAtEjNP7yHGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9YeTGnB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vDZF0hYh;
+	arc=none smtp.remote-ip=95.215.58.7
+Received: from mta1.migadu.com (out-7.mta1.migadu.com [95.215.58.7])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D0E606A31A;
-	Thu, 10 Dec 2026 09:29:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57A8606A323
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:30:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A57A8606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9YeTGnB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 142E31F00936;
-	Thu, 10 Dec 2026 09:29:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894982;
-	bh=E0YUc/0YI5vmGz5Bhj3R0wk9V7ndcAaAG8bGq4N+M4M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Q9YeTGnBnWIK/4Kr1K5J6DrCllO6sQjy+m12MdbBZdnT4MFfQ3cPWo3L0n4On8KKf
-	 5+FkloonJfMwdHaGZec44i87Hnwau5LjA8ZoYC8ZaUk8afMVe2nUz95c2CjYXfdk/v
-	 6TujNrlQX4gJdcAJz28EMLMdwXcYeBCFETBgGpj2vhkwYsSZi1T1IkgIIvfrak5F8A
-	 bzomdG1LzvmtgCPQhaCsFqSLfqmQHz30uKUj08A0iG42kMMBFQZAmzGmPn9m8xKYkS
-	 +mwsxwk4AkgE1qnyT439/oXZLz2aWeFsi+BrViBS9iKUdLnq5ltITP4vprr04TL0eO
-	 8Vvc0J9dnBy6g==
-Date: Thu, 10 Dec 2026 10:29:38 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ben Grisdale <bengris32@protonmail.ch>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Lukasz Luba <lukasz.luba@arm.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Roman Vivchar <rva333@protonmail.com>, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 3/4] dt-bindings: thermal: mediatek,thermal: Add MT6797
-Message-ID: <20261210-snobbish-whale-of-fragrance-4f1b3d@quoll>
-References: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
- <20261203-mt6797-thermal-support-v1-3-19595fe11814@protonmail.ch>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vDZF0hYh
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=GQMQagUqwP3laZuw5/UgwKPrAguKjCUSj2cll6Ch+1Q=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796895018; v=1; x=1797499818;
+ b=vDZF0hYhUuYgNWDqwCoFdNdjHNqtHQ+zRsNR3ZKuQVhNrUq+ERrsoON3/6eq7pDOpw1oQkZv
+ zMKjTrRQ4TDYsIWLvueNSRtoMtDYiW5E+2ttJ01ie0an5crUV2Pq91X9jVzrdBqpuk4Burk8TFC
+ Am6YpShTDOGTl5+7qRxrhlks=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3c701d27d8796d15;
+	Thu, 10 Dec 2026 09:30:15 +0000
+X-Mizu-Trace-ID: 3c701d27d8796d15
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <7e287e7a-2aac-4afe-8259-cd124c1e316a@linux.dev>
+Date: Thu, 10 Dec 2026 01:30:08 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,23 +58,125 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261203-mt6797-thermal-support-v1-3-19595fe11814@protonmail.ch>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [External] Re: [PATCH v9 00/20] Add Counter delegation ISA
+ extension support
+To: yunhui cui <cuiyunhui@bytedance.com>, patchwork-bot+linux-riscv@kernel.org
+Cc: linux-riscv@lists.infradead.org, will@kernel.org, acme@kernel.org,
+ anup@brainfault.org, irogers@google.com, robh@kernel.org, pjw@kernel.org,
+ mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org,
+ james.clark@linaro.org, namhyung@kernel.org,
+ linux-arm-kernel@lists.infradead.org, conor@kernel.org,
+ linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
+ <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
+ <CAEEQ3wmS6Lg5HiEcPMYBpRigS5dMTUiAhDWBa72eV2XHSjkhYg@mail.gmail.com>
+Content-Language: en-US
+From: Atish Patra <atish.patra@linux.dev>
+In-Reply-To: <CAEEQ3wmS6Lg5HiEcPMYBpRigS5dMTUiAhDWBa72eV2XHSjkhYg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 12:03:26PM +0000, Ben Grisdale wrote:
-> From: Roman Vivchar <rva333@protonmail.com>
-> 
-> Add a compatible string for the mt6797 SoC.
-> 
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
-> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-> ---
->  Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml | 1 +
->  1 file changed, 1 insertion(+)
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+On 12/9/26 4:20 AM, yunhui cui wrote:
+> Hi Paul,
+>
+> On Wed, Dec 9, 2026 at 4:30 PM <patchwork-bot+linux-riscv@kernel.org> wrote:
+>> Hello:
+>>
+>> This series was applied to riscv/linux.git (for-next)
+>> by Paul Walmsley <pjw@kernel.org>:
+>>
+>> On Fri, 07 Aug 2026 01:08:55 -0700 you wrote:
+>>> This series adds the counter delegation extension support. It is based on
+>>> very early PoC work done by Kevin Xue and mostly rewritten after that.
+>>> The counter delegation ISA extension(Smcdeleg/Ssccfg) actually depends
+>>> on multiple ISA extensions.
+>>>
+>>> 1. S[m|s]csrind : The indirect CSR extension[1] which defines additional
+>>>     5 ([M|S|VS]IREG2-[M|S|VS]IREG6) register to address size limitation of
+>>>     RISC-V CSR address space.
+>>> 2. Smstateen: The stateen bit[60] controls the access to the registers
+>>>     indirectly via the above indirect registers.
+>>> 3. Smcdeleg/Ssccfg: The counter delegation extensions[2]
+>>>
+>>> [...]
+>> Here is the summary with links:
+>>    - [v9,01/20] RISC-V: perf: fix resource cleanup on driver probe failure
+>>      (no matching commit)
+>>    - [v9,02/20] RISC-V: Add Smcsrind and Sscsrind ISA extension CSR definitions
+>>      (no matching commit)
+>>    - [v9,03/20] RISC-V: Add Smcsrind and Sscsrind ISA extension definition and parsing
+>>      (no matching commit)
+>>    - [v9,04/20] dt-bindings: riscv: add Smcsrind and Sscsrind ISA extension descriptions
+>>      (no matching commit)
+>>    - [v9,05/20] RISC-V: Define indirect CSR access helpers
+>>      (no matching commit)
+>>    - [v9,06/20] RISC-V: Add Smcntrpmf extension parsing
+>>      (no matching commit)
+>>    - [v9,07/20] dt-bindings: riscv: add Smcntrpmf ISA extension description
+>>      (no matching commit)
+>>    - [v9,08/20] RISC-V: Add Ssccfg extension CSR definition
+>>      (no matching commit)
+>>    - [v9,09/20] RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and parsing
+>>      (no matching commit)
+>>    - [v9,10/20] dt-bindings: riscv: add Counter delegation ISA extensions description
+>>      (no matching commit)
+>>    - [v9,11/20] RISC-V: perf: Restructure the SBI PMU code
+>>      https://git.kernel.org/riscv/c/2d54bac9e935
+>>    - [v9,12/20] RISC-V: perf: Modify the counter discovery mechanism
+>>      https://git.kernel.org/riscv/c/d03059d2681d
+>>    - [v9,13/20] RISC-V: perf: Add a mechanism to defined legacy event encoding
+>>      https://git.kernel.org/riscv/c/e0cbd78868fe
+>>    - [v9,14/20] RISC-V: perf: Implement supervisor counter delegation support
+>>      https://git.kernel.org/riscv/c/14e7a76e9638
+>>    - [v9,15/20] RISC-V: perf: Skip PMU SBI extension when not implemented
+>>      https://git.kernel.org/riscv/c/0a44572cfe1f
+>>    - [v9,16/20] RISC-V: perf: Use config2/vendor table for event to counter mapping
+>>      https://git.kernel.org/riscv/c/9ef0496c5dfe
+>>    - [v9,17/20] RISC-V: perf: Add legacy event encodings via sysfs
+>>      https://git.kernel.org/riscv/c/b2fb86c9da47
+>>    - [v9,18/20] RISC-V: perf: Add Qemu virt machine events
+>>      https://git.kernel.org/riscv/c/8aed2e9fc76e
+>>    - [v9,19/20] tools/perf: Support event code for arch standard events
+>>      https://git.kernel.org/riscv/c/13c07cf38645
+>>    - [v9,20/20] tools/perf: Add RISC-V CounterIDMask event field
+>>      https://git.kernel.org/riscv/c/b06114f8e746
+>>
+>> You are awesome, thank you!
+>> --
+>> Deet-doot-dot, I am a bot.
+>> https://korg.docs.kernel.org/patchwork/pwbot.html
+> One issue in the applied 14/20 (14e7a76e9638): the firmware-counter
+> branch from the v9 patch is missing.
+>
+>      } else if (pmu_sbi_is_fw_event(event)) {
+>              ctr_mask = firmware_cmask;
+>      }
+>
+> Without it, rvpmu_sbi_ctr_get_idx() only searches *rvpmu->cmask, so a
+> firmware event can never match a counter. Together with the
+> uninitialized cinfo in 12/20 (d03059d268), firmware perf events are
+> unusable.
 
-Best regards,
-Krzysztof
+I think there are couple of minor ones missed based on my glance on next 
+branch.
+Let me send a v10 based on next branch for easier merging.
 
+> Since the applied patches differ from the v9 posting, Sashiko only saw
+> the v9 code. If the applied versions were posted, Sashiko could review
+> what actually goes into v7.5.
+>
+> Sashiko still lists a number of findings on the v9 posting:
+> https://sashiko.dev/#/patchset/20260807-counter_delegation-v9-0-58658104e487%40meta.com
+>
+Most of them are repetition of sashiko report on v8 which I replied. Let 
+me check again if
+I missed some.
+
+> Thanks,
+> Yunhui
+>
+>>
+>>
