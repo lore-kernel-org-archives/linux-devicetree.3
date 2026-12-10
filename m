@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895296;
-	b=trhHy0yqXWIm4Ku51iFPgxZoUaH4nCWdwVkxojbjLoP9HUi+N61UOsuga+vXH3Cb9zmw
-	 NscvHWOX7Oee0kCEG1ed3wIB7N6m6CP3u66U+5pFqh4caOFjXG1F4x1dtBo6KfBjMgo7T
-	 KoQmHfpiY7c6MEKJX3kmsrn3RquompZEoxE3/vOtA4S/1t+szbmu0G344tL5Nvhc6YjfS
-	 RT5JxT8wd5mhFF2G0WgjFTm11JdKbtO4D6MDX1PP34oLTwKC5KYnqeJq5t1Ce8lCKYZwN
-	 42MT4cTMODGB0MX4tNsnMxPsuhCEnArZ3Wvb0GSbl54xz0In7oA0IF6dleq6MZEDBSg==
+	t=1796895317;
+	b=xPJm7yzHs5fiM1Vf6Tfc2oT0yrKfkaMzo+BQXwXd1VTgacEWkxFyvAoLySgQ5mYf72DH
+	 3aV8WgIEHUIIFGs+N/t7KmjFnrM4bCA/nguH8gk0CGAkGCVoI9twM5d9MkTIslgsn6A1s
+	 hj2R5TIT3e2qs4ZJVDu9W7iJLuZz4ecCAiIcw7iSpyBFgyXVU03sNKfbVs2hW9YD/5iTd
+	 bERXLE3x9uYlKuj96qHKT+8kSbinOSt1P7WgfzInbL3/XxmzT1FrDZ7pHvgOFsz19ucjL
+	 gSlsUQLKz7fjir75PGsboHiPCY82ST+VaF+cfR2fegTLCoePXDfQuheT1X+yhPAJjOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895317;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xnMad2nXUDHb6RUFf7LFM0x4QyDhecmgu2xPdOW5qwo=;
-	b=tKwhhZhKLWBJYWPl1OomSY1ExYBtQn6tZyEGNQEDFXlAdPFYT9nxeuPVBlX4N7IjAmDT
-	 kLL7GRrEf9ssgg5CYukQlr4H/ri48/QoIiR1noK805v/bSMbrYTiwPNeAEkpc1nz0X9UT
-	 2tE1V5kXgz8JJWMrUoJ0hTxzAE8vujQ3gpZs02Mt2jYt3Au/e+Wd68qm0a7Ec6Vbztpzh
-	 09oJl0T0PquIbXSmOB0tqPwkL6FfdccjIEUELSp37XxinF1M8+Jvjz6+fYH9+Xsm4S06B
-	 b339KLv9TfuPEeo371g6mzZXpIhHezSY8LQWgTwz6srKiWrndb7QWPLLXJVEByDc6uw==
+	bh=zhFz3EfGoKJADDSuJqM4c0iUqKeTDnZ0Dxnusljuphk=;
+	b=f8y7eoroA6rp9dBlknS2ZAMOyruQs5RajV8njHA2Kh7vRwl5iI2zulB7uKbdNCW4C1Jn
+	 DfoJ6ZX9cNkN8poEV7cmueLakAATXlX0CpV/s+KlhJnnjIBVsXUWR3uBTVr9jzUczhFuH
+	 AQPPdRK4lsqhEiTGYsNfJS+YHKwEjvItiEuasPohd1jXGeFvIpWVFWsVv7Apo3ElzIXAY
+	 cdl+MFYK+JHWkIUOtpfP4bVFV5pnVfM7Hv9zhmBT7kM/Ii++IBogPM5/pfbltARkKoXgm
+	 hPQ1tnF4LO6nD/7vq9F0THJ/DFd1F32wEgXbhQpeRTz6uG1UIy6ubwJK2IWGGrfQybg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZPtYSlj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6ek7B+C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E6E7606A31D
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:34:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0905606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:35:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZPtYSlj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1FE61F0092B;
-	Thu, 10 Dec 2026 09:34:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6ek7B+C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D5E81F0092B;
+	Thu, 10 Dec 2026 09:35:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895295;
-	bh=xnMad2nXUDHb6RUFf7LFM0x4QyDhecmgu2xPdOW5qwo=;
+	s=k20260515; t=1796895316;
+	bh=zhFz3EfGoKJADDSuJqM4c0iUqKeTDnZ0Dxnusljuphk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nZPtYSljkTI2tZdVDFR3lOmHUp1SS6EjDKhtqdZ+NEz+/veS76ErXRXuHG5ceZN35
-	 mRkgTiEazgaU1L5i/RLy5Wl9dmNZS/YT2birHxrvfavardUM5OSJmSFXm0/wubWKzX
-	 rl3bzSlmnJMQTcYd5kIzHmrz6LCGmQv7B8QV/gb8Y+6GVKSWqxhtu16CnGnCnMWlHv
-	 5rbLhnWSIHn6MvPJPaguIwZnfNwX4HHGcslwffa1oRtdduV2zpw2DhN7QktvOBXDYD
-	 LOQ3D5l3nJndXgmsOGoxFEgPk355uqGblN/CuQLCaMRFYt/rmi7bqBbaDCBAYFMJEW
-	 DvTop7VZFoOoA==
-Message-ID: <sashiko-outbox-260682@kernel.org>
+	b=S6ek7B+ChkVWfi2UEiMDZ9KRwHe943sIr4BaoMvlwGOnXphuhwee/m5PiJzDkulyz
+	 NtWjWidgo9cWnSXIDRLFvpj8eGchQJWf4riVSlx8gLanQ+GKUZVbcEysREvUAlG1XJ
+	 8ODSsxUubvFo0w20Fw/v9rZm4e4XJE+MltzdUxvYrL+V8F3vcdidIJLOKgCuNaLIp5
+	 ZCUKK76MxINHytm7OubjjPaHU5fvygkPElFW5vbAZbTgg9nhMip5uVMDX6YtRqmeyg
+	 sWz8wj6GRcg9WaFCbvNDNoccuVD4FKQF5Y5aYfrpAvj/uKnTa2GKqTZGFs1KPcRDb8
+	 qIlJm1qkgerHg==
+Message-ID: <sashiko-outbox-260685@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v20 7/8] qcom-tgu: Add timer/counter functionality for
- TGU
+Subject: Re: [PATCH v20 4/8] qcom-tgu: Add signal priority support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Songwei Chai" <songwei.chai@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210092122.288828-8-songwei.chai@oss.qualcomm.com>
+In-Reply-To: <20261210092122.288828-5-songwei.chai@oss.qualcomm.com>
 References: <20261210092122.288828-1-songwei.chai@oss.qualcomm.com>
- <20261210092122.288828-8-songwei.chai@oss.qualcomm.com>
+ <20261210092122.288828-5-songwei.chai@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,90 +60,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:34:55 +0000
+Date: Thu, 10 Dec 2026 09:35:16 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] qcom-tgu: tgu_dataset_store() silently truncates 64-bit input
-  to 32-bit
-- [Low] qcom-tgu: tgu_set_dev_caps() collapses DEVID2 timer/counter
-  fields into counts
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] qcom-tgu: tgu_dataset_store() silently truncates >32-bit values
 --
 
-commit f15be7011caa3a1c6c24334e487c8befcaf34a39
+commit a259b97b3577e60d8b05daa0f58ad30b668d2984
 Author: Songwei Chai <songwei.chai@oss.qualcomm.com>
 
-qcom-tgu: Add timer/counter functionality for TGU
+qcom-tgu: Add signal priority support
 
-This commit adds per-step timer and counter support to the Qualcomm TGU
-driver, including DEVID2 capability discovery, sysfs attributes, register
-flushing on enable, and ABI documentation.
+This commit adds sysfs attributes for configuring per-step signal priority
+registers in the Qualcomm TGU driver and writes the staged values to hardwa=
+re
+when TGU is enabled.
 
 > diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
-> index 373b7d8865a2a..6ec8373762bf6 100644
+> index faa2658cdedbf..c3cfd0e1e009c 100644
 > --- a/drivers/hwtracing/qcom/tgu.c
 > +++ b/drivers/hwtracing/qcom/tgu.c
 
 [ ... ]
 
-> @@ -150,6 +160,14 @@ static ssize_t tgu_dataset_store(struct device *dev,
->  		tgu_drvdata->condition_select[index] =3D val;
->  		ret =3D size;
->  		break;
-> +	case TGU_TIMER:
-> +		tgu_drvdata->timer[index] =3D val;
-> +		ret =3D size;
-> +		break;
-> +	case TGU_COUNTER:
-> +		tgu_drvdata->counter[index] =3D val;
-> +		ret =3D size;
-> +		break;
-
-[Severity: Medium]
-Can writing a value larger than U32_MAX to timer[] or counter[] silently
-truncate it on 64-bit systems?
-
-tgu_dataset_store() parses buf into an unsigned long with kstrtoul(), so
-a value like 0x100000000 succeeds while dropping its upper 32 bits when
-stored in the 32-bit shadow arrays.  Parsing into a u32 with kstrtou32()
-would reject out-of-range input with -ERANGE.
-
-[ ... ]
-
-> @@ -308,6 +363,21 @@ static void tgu_set_dev_caps(struct tgu_drvdata *drv=
-data)
->  		num_condition_select =3D TGU_MAX_CONDITION_SELECT;
->  	}
->  	drvdata->num_condition_select =3D num_condition_select;
+> +static ssize_t tgu_dataset_store(struct device *dev,
+> +				 struct device_attribute *attr,
+> +				 const char *buf, size_t size)
+> +{
+> +	struct tgu_drvdata *tgu_drvdata =3D dev_get_drvdata(dev);
+> +	struct tgu_attribute *tgu_attr =3D
+> +		container_of(attr, struct tgu_attribute, attr);
+> +	unsigned long val;
+> +	int index;
+> +	int ret;
 > +
-> +	devid2 =3D readl(drvdata->base + CORESIGHT_DEVID2);
+> +	ret =3D kstrtoul(buf, 0, &val);
+> +	if (ret)
+> +		return ret;
 > +
-> +	if (TGU_DEVID2_TIMER0(devid2))
-> +		num_timers++;
-> +	if (TGU_DEVID2_TIMER1(devid2))
-> +		num_timers++;
+> +	guard(mutex)(&tgu_drvdata->lock);
+> +	index =3D calculate_array_location(tgu_drvdata, tgu_attr->step_index,
+> +					 tgu_attr->priority,
+> +					 tgu_attr->reg_num);
 > +
-> +	if (TGU_DEVID2_COUNTER0(devid2))
-> +		num_counters++;
-> +	if (TGU_DEVID2_COUNTER1(devid2))
-> +		num_counters++;
+> +	tgu_drvdata->priority[index] =3D val;
 > +
-> +	drvdata->num_timer =3D num_timers;
-> +	drvdata->num_counter =3D num_counters;
->  }
+> +	return size;
+> +}
 
 [Severity: Low]
-Does collapsing the per-slot DEVID2 fields into num_timer and num_counter
-mishandle sparse hardware configurations?
+Can this silently truncate values larger than 32 bits on 64-bit platforms?
 
-If CORESIGHT_DEVID2 reports TIMER0 as 0 and TIMER1 as non-zero, num_timer
-becomes 1.  tgu_node_visible() then exposes reg0 and hides reg1, and
-tgu_write_all_hw_regs() writes TIMER_OFFSET(step, 0) instead of the
-implemented slot 1 (and likewise for counters).
-
-Tracking implemented slots with a bitmask or per-slot flags would keep
-each slot mapped to its hardware register.
+kstrtoul() parses into an unsigned long, while tgu_drvdata->priority[] holds
+32-bit unsigned int values written to hardware via writel().  A value above
+0xffffffff is silently truncated instead of failing with -ERANGE; using
+kstrtou32() or kstrtouint() would reject out-of-range inputs consistently.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210092122.2888=
-28-1-songwei.chai@oss.qualcomm.com?part=3D7
+28-1-songwei.chai@oss.qualcomm.com?part=3D4
