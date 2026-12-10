@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924673;
-	b=S/XcfT4jLd8CB/pLvWpDAUeuxU+RHtCpjstX+Jt+hwpElLQNq299Hr7A549NBJ834U1u
-	 qDgbuptxBIYVwisjFOOjhD3RJUxFs9mPm1FRRdu1J39Rofmf1HiHVtqv1mOk5X1G8qCQh
-	 dqiQy8AlWeJOe7Zb1vjADU2xFvAQLyO2KbaDiGbKw1iJFnAQ2iHxo7wCrNVVoq/qEQIhR
-	 SuH+bi0Njy8MKDAiMDu7qBAu8RFUd/O9ZMg4uUnWLWj0JO5iYaCXZQnfu7r6IXTDQhSh9
-	 dOBazw/3UOrfVUjDp1cn5FTNp6qj8hVfu1Hx2X+tsM5+2CJeXO0hPK+VreqvA0bgOdQ==
+	t=1796925046;
+	b=ylQPRPt76U2/ItgcCywlwsgfAaMcQTqz3TIRdBw9Blagb14/1HNbygjyG1QmN1sMyME9
+	 nVibq2OaMuXFIx1Bd0FCaN/AOc8JC5rO5l+y2obLhQtYKqZ1IbopWx2NJ7r5jDeUGEtbF
+	 Nu0DrODuWuiIMCkFPI5OYC784zVaT9xPUcSZyso3YXOt6yE3hEheVOhLMNENo4xHzoZ9g
+	 oovvQ6OWie72b2X62DcnxyGuz7+cPxRZ3O6n3VJHyzxcPpiERgmuq4S81V4vCHhUFrL/w
+	 zNTEQMTDQqshx8jviAPmO3wbzEDSUe4AWztWRaX62go6NJf21MV5M0q6HVr1nCfGnMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924673;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=P4jI3Xy23iMXjCEhDpTL4Jy375AEZDmiyDhCPnSa91s=;
-	b=IGuDlHVB5bumlDnAunSidU1hKZlX63EIizugu+9nHYU+4PHLaffAPczXTgS/CqMO55fl
-	 z8H/y+4WFAlzdx7b5pgPG2RhVn+pNuuI/N4I25jmevSdIHzLaYP1s59AoGOjxP6byf+Ig
-	 dWQOWquhuIS8/VCNiBt1Lo32SZXDrc014wy0U16HkRrBwlxMVe35aW1WLPZQRu2g4mdQH
-	 Ekma2E3c6xkDezwsUk4iXCdPJQ35ndLYXl8KtyM50Boa9yT89V5SKHQdCN0bIawUN41VD
-	 GHV9wQI5hWaF8rNCH0oiGaCvhaDbkHF0JGndRmvixUmyXk9bJnZBiw8tYNU0hCbzm7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925046;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=NKfJ15zrY0yMGDD4kQu6rCtdHwZEKjvHemOROwhwft4=;
+	b=cZPfgZzTAj/2y9P2JXJIvkTallz+oSUNXzeWeKBDGVS3vSfy1I/mgH7vE0vXafg0zJbY
+	 2YUFkZy8tvpvtAyrBEIw5c05vl9CSRQGYj6385RayKP8VeK9VSDOKSGCT1kZ96ZCbPnih
+	 6K5PAl1w0DKo+3gz7EEdCnXI5n8NiLF3ujyN3s/e/uFkeIZAH1EnYyAr9K6a2/Hm0jVg1
+	 xLYRuKCHtX3Q3MuuK/pfpj+9L/JAFbCF3mnqSgLBmsMWnu4fBMtsQtjLcj55pxHIf03Vd
+	 Rjy/t6eBdwaou+KW1RAdMWrdr2Le5EjTxK1BnfQIxftQquinb6nv5v6u9/21nwfaiyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t2OUMo+e;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B076606A31D;
-	Thu, 10 Dec 2026 17:44:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B076606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PShtoeG2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18A4606A325
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:50:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t2OUMo+e
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6B57D1476;
-	Thu, 10 Dec 2026 09:44:28 -0800 (PST)
-Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5126F3F7B4;
-	Thu, 10 Dec 2026 09:44:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796924671; bh=SEx1Qk+imoR3VP/ycXWYEC6s34U7J2MQdvQeEwgSwi8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=t2OUMo+eBfhWco9ziJ6ydfFvifbONE78s+tJak3tsX8WWJxn70nhmgzpOd/bsW2ET
-	 O6qZ1kEhe1kRbxfEv1w5/z4V4MFWnkvn8uabcPGnf03KqDNz2G+gA6SylrF6r/c8mz
-	 IQx8/PlWMTXQfP977qvfmom0CANc9ncL7Jftl6Vo=
-Message-ID: <0c985be7-ea65-41de-9d74-0f3bddbfc6da@arm.com>
-Date: Thu, 10 Dec 2026 18:44:24 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PShtoeG2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 196B61F0092B;
+	Thu, 10 Dec 2026 17:50:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796925046;
+	bh=NKfJ15zrY0yMGDD4kQu6rCtdHwZEKjvHemOROwhwft4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PShtoeG2iOKSRTxYQpby64HV43dQ3DssAXKHMSh4k+7odnm3LvHUURKe/2DkJKlx/
+	 3RwqgC9N+U7OdqXUjgFoV/3bX9Umt27NAgdJ1FQTm+crNLPqveVEca/T3GN/9YX/GL
+	 bfZReAA8ZWuSVir1RdY+UlgR24q8NfJP8sxC4ZReN5pJVTJc90KnuD761o+xaSlE7m
+	 ZzSj4jzfEbm9F6zyWEeE4mRZV0z97VfiAEDFjE2p44wIZMTNxX0rAubTXDj96du/wE
+	 y/4NO7W/5J3xIwQJaK2YuC5mpBu4ZVcdA5BCtNBUmgcPL8AhbBcwV4nYCYu+89E96g
+	 qVWmXJI5+GckQ==
+Message-ID: <sashiko-outbox-261781@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v2 1/3] dt-bindings: net: pcs:
+ renesas,rzn1-miic: Document rzn1 resets
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kyle Hendry" <khendry@reliablecontrols.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261209-miic-reset-consumer-v2-1-6fb77b895200@reliablecontrols.com>
+References: <20261209-miic-reset-consumer-v2-0-6fb77b895200@reliablecontrols.com>
+ <20261209-miic-reset-consumer-v2-1-6fb77b895200@reliablecontrols.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,89 +61,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/3] pinctrl: sunxi: number the IRQ banks from the
- first one that has IRQs
-To: Pablo Mazzini <pmazzini@gmail.com>, Linus Walleij <linusw@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>
-Cc: Alastair D'Silva <alastair@d-silva.org>, Norman Herms
- <dockseed@proton.me>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
-References: <20261210152926.355111-1-pmazzini@gmail.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <20261210152926.355111-1-pmazzini@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Thu, 10 Dec 2026 17:50:45 +0000
 
-Hi Pablo,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: renesas,rzn1-miic: reset-names not constrained per
+  compatible
+--
 
-On 12/10/26 16:29, Pablo Mazzini wrote:
-> The DT pinctrl helper numbers the first IRQ bank 1 on SoCs without
-> PortA. The A523 got a DT interrupt for its unimplemented PA bank to work
-> around that, the A733 would need the same, and on both PK is written
-> past the end of irq_array.
-> 
-> Number the IRQ banks from the first one that has IRQs, map them to the
-> hardware with irq_bank_map on the A523 and A733, and drop the PA
-> interrupt from the binding and the A523 DT. The B288 (IRQ banks on PB,
-> PD, PF and PG) then needs no made-up interrupt.
-> 
-> v5:
-> - rebased on the pinctrl for-next branch (Andre), keeping the V861
+commit e33e36d1db2145472b4d172df2005268fe25fdfe
+Author: Kyle Hendry <khendry@reliablecontrols.com>
 
-Argh, I just see that I mistyped this: I mean pinctrl/fixes, since this 
-should still go into v7.4. Sorry for that!
+dt-bindings: net: pcs: renesas,rzn1-miic: Document rzn1 resets
 
-Can you please rebase this on top of the current pinctrl/fixes branch 
-instead, and then repost, as [PATCH RESEND v5])?
-So that patch 1/3 applies cleanly for LinusW?
+This commit updates the Renesas RZ/N1 MII converter binding to allow the
+optional resets and reset-names properties on RZ/N1, adds tsrst to
+reset-names, and includes resets in the example node.
 
-Many thanks and sorry for the mess!
+> diff --git a/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.=
+yaml b/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml
+> index f9d39114e6672..06cedcc372027 100644
+> --- a/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml
+> +++ b/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml
+> @@ -52,12 +52,12 @@ properties:
+> =20
+>    resets:
+>      items:
+> -      - description: Converter register reset
+> +      - description: Converter register or timestamp selector reset
+>        - description: Converter reset
+> =20
+>    reset-names:
+>      items:
+> -      - const: rst
+> +      - enum: [rst, tsrst]
+>        - const: crst
+> =20
+>    renesas,miic-switch-portin:
+> @@ -109,8 +109,6 @@ allOf:
+>        properties:
+>          renesas,miic-switch-portin:
+>            enum: [1, 2]
+> -        resets: false
+> -        reset-names: false
+>        patternProperties:
+>          "^mii-conv@[0-5]$":
+>            properties:
 
-Cheers,
-Andre
+[Severity: Low]
+Should reset-names and the first resets item description be constrained
+per compatible in allOf?
 
->    irq_reg_base in 1/3 and its minItems: 1 in 2/3
-> - 1/3: add Fixes tags and Andre's tags
-> 
-> v4:
-> - rebased on the pinctrl fixes branch, where the A733 no longer sets
->    irq_read_needs_mux
-> - 1/3: only start counting the IRQ banks at -1, comment the A523 and
->    A733 maps, and explain both in the commit message (Andre)
-> - 2/3, 3/3: add Fixes tags, reword 3/3 (Andre)
-> - add the review and test tags
-> 
-> v3 RESEND:
-> - rebased on v7.4-rc1, no changes
-> - add Rob's ack on 2/3
-> 
-> v3:
-> - apply irq_bank_map to the A733 register layout too (Sashiko)
-> 
-> v2:
-> - give the A523 and A733 an irq_bank_map, and drop the PA interrupt
->    from the binding and the A523 DT
-> 
-> Pablo Mazzini (3):
->    pinctrl: sunxi: dt: number the IRQ banks from the first one that has
->      IRQs
->    dt-bindings: pinctrl: sun55i-a523: one interrupt per implemented bank
->    arm64: dts: allwinner: a523: drop the PA GPIO interrupt
-> 
->   .../bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml   | 8 ++++----
->   arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi            | 3 +--
->   drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c               | 6 +++++-
->   drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c               | 6 +++++-
->   drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c                  | 4 ++--
->   drivers/pinctrl/sunxi/pinctrl-sunxi.h                     | 6 ++++--
->   6 files changed, 21 insertions(+), 12 deletions(-)
-> 
-> 
-> base-commit: 1f6b42ff9a6d50b4fdc385a5b0ad2c7581b50fa4
+Widening top-level reset-names lets renesas,r9a09g077-miic and
+renesas,r9a09g087-miic nodes pass validation with tsrst, even though
+rzt2h_reset_ids in drivers/net/pcs/pcs-rzn1-miic.c strictly looks up rst
+and crst and would fail probe.
 
+It also lets renesas,rzn1-miic nodes pass with rst instead of tsrst.  The
+existing allOf if/then/else block can constrain reset-names (and the first
+resets item description) to [tsrst, crst] for renesas,rzn1-miic and
+[rst, crst] for RZ/T2H and RZ/N2H.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-miic-reset=
+-consumer-v2-0-6fb77b895200@reliablecontrols.com?part=3D1
