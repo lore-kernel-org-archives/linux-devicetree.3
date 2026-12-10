@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906121;
-	b=WXviJyENggJ1uCpcyKWnLWqhEnIwteXEFXt9wyfRuDj/cYVo2yEr87HE/Z3SKdgGcuFH
-	 RcylYH2kGmJqKW1pxzTfCRAvuTeXyHmdBasFSCAzfInK+2GWpNAjdiitpYqlvUP6ujbXo
-	 OtQN3IOOpumkZRldYdgDqDNWm/AFZH5uIezdoukTwsgsxH5cl7ugzewXDkwpz/x2G9y3Y
-	 C/Z7SazLvTBJXv463IBtUumkopc7MQ+BOlPwzhxHsEq5EmGm3aRi4ERUoatOBW/1xbKhx
-	 WmjtKHNay8A6p5U/tfyf6lcL9mOXRMOVq1RmbNFTYbiBbOuSkLworbUxfZpo535LEJQ==
+	t=1796906126;
+	b=hOuS1lxyFMUCGJWUaIbi8yxyc8RBQu1MQZOjUFYAqy1lxLVlzOxY0LoOanyYFXe7V3X7
+	 yHsHHAF52HzOY/2syz/RfOxNmaijgY5r0LLu/uNIXCCpoTMvLuvAcBOmfkHfvScBwQijJ
+	 oKS3/fvTTyPmYbYhTcrL+LvPxkovr4AqfoTQXWUD7LT+tR3JsgndjY0AqnTV3Cr/wtKHf
+	 09xu7xbWA47bZSIwHWBiOe5yN95zOR5e2INyhQTh+2yUykY8e2nfM7ne1A9jshB6mHJkz
+	 nwzv1pgpmrcTef5mWmC+pArfwAmk7X50TL16GLj+q8wC4V0fZgDv2Z1uI0TaNE+5FYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906126;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZuODRaJ5G8FoGrxxTCkHxBbk35bvVff0bzp5O328+D0=;
-	b=OQkHb+LVTi7qR/zWj9K9OlJVehsfSStDSjOljYToj756aJwdzLRxcvlveaQpD9YPdoT8
-	 Cn/ayQpLGTT2wttQRuchHWTyW4V1l27g7zgNeQqFeMPFi2C4BJ6eBPIem6rk2i9yat24y
-	 F/Nk/nUFnImGvZ7kyDqJFGs9aW/htXj4BXtR0+xjceZ9A2m9NBdtVxtH0MMrVjbKGdewB
-	 q3ttYgLwD1/7vZkl6glDiMnEvpkfEYe+Km3F3VxmbKaZBCSf+W/MiitLbfATHrAwXBmpT
-	 GgtNM72pp8QLf/TKM/iUp/fhi3AUaKwi2ZUAbYgJnv64XYgma1WWpA2524Q3bb1agJQ==
+	bh=3rWqECEhWx1b4CB32/FTeAEcq+oO4wM+ZSSzJU3xWek=;
+	b=2OK2BMCiFGsNCZNwE5HK+7OgtMTcXmp5oT60BCuiXXjBwpDqeHOcILiQkkfuKBoEqvkA
+	 E4erFmGr4WetNabudvZl18A9weP3EzdcY9fQRcBT+pdwwOtGQyXG7t1jhRnwrHdS6UeHP
+	 KBogDjLkmx+qvQ31lML5SaHVcH+p558WCuG2DPGBdwQx4jXOGyNmRk1/Y1uOtBoeOQQY9
+	 pv0Cw9sZ2ssu5ouuDttP1vGqQzj05TyxS32zfEqzlvQI58zFUoU9CggJnxEHivji1N8ji
+	 pnqqZYAq3n8ZNhnhEvti/3QdA/2kHOMeDx2J5XtbDkNg0w/WLOqSIXmWfPs2sDuSHrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GJNVBx+T;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0KhLqxTp;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C14606A685
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 12:35:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C14606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C11AC606A6BF
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 12:35:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C11AC606A6BF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GJNVBx+T
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so542048f8f.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 04:35:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0KhLqxTp
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso1598389f8f.2
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 04:35:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796906120; x=1797510920; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796906124; x=1797510924; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ZuODRaJ5G8FoGrxxTCkHxBbk35bvVff0bzp5O328+D0=;
-        b=GJNVBx+T41SF5jVTd/AjKZ/nqPTOMz7DY18ALnOnYcxpvyzgA2vUxUmKGPsgDfvpUl
-         i66eMzhUJL/wGzflWQnXGd6n01oCaICLfOZTGKFWzb+2LExU2n4JU0fj+fg5mHMzOMTp
-         C4b8oqk3q7gJ9x5z/DUuQaLQoxivumAfcr4xreXR2CaURHQGj1IGST1a42mA00l1oKwh
-         j13VQD3U+zbKQ8lO0qMCkqTyAk16HbsV7l4FUqoYarGWUENyI/FiaAX68rGXLh2wlKlI
-         GYeuSPL70bprJcxerYBJDrMSS39EbmpwQgh5zr55g+kt4j2v4wj4BCRjlMoiIpitMJM6
-         Kf8A==
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3rWqECEhWx1b4CB32/FTeAEcq+oO4wM+ZSSzJU3xWek=;
+        b=0KhLqxTp0N46MJWSQntYZf3HTjXJQEAjSIf9TXyK5kyOrJ8+Taz7OXw9chPCvj954c
+         s2+P/VnJ7aaPcAenFUomeDgqLZ04IpwlTKuhPGhX7LoxWUccpu4fP4FMIZumYHzQnqz2
+         VeqXIxQ4BDRGlA/10kaMiEaMxn6w+Gb0aaspXWCDHswLlKfExTA19tKyCd7CLLO5hS/w
+         b6cRUnQOc2uYPngGr99zzR+nBYoEhNuwXLie+4q/GjidcsH31qgwXobaIBLaQLbbroLK
+         8egcEcORK11SEro3G0zsRP5pzL+36OzTBCy+XCxgG9IjrK1dvKUZL43IfyKrDL1iWlm8
+         gYiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796906120; x=1797510920;
+        d=1e100.net; s=20260707; t=1796906124; x=1797510924;
         h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=ZuODRaJ5G8FoGrxxTCkHxBbk35bvVff0bzp5O328+D0=;
-        b=ODMZzNkNgm8XrNybbiB+QaQVJZUJbMxKH9IOeD1wePUb/j9fvYWgpskPyVoUk3/TGz
-         Mq9Sw/ziSpYdWLAegN3OZYjncefb/xK0OH+LqgBfj8gGXcLGX/0+hldXmaaVpnCveedm
-         8q51JG2VTpUpizrRNNOnoJi16qiPPRQvcV+3U5ZvqKqCwrEyIsJo9t90v3H8Nfh87w77
-         8/r+SPRepDwuXipI782fefPIxiLuhQuk+iyTOMIAzlbo9jMVs5Bj1GWJ2Aa4DjY5Cc3I
-         3odCwAT8g3i6gLOv0NNuY3Q38gLAvMdGs2azLF5qXko8dJLzuIHzhdAidr+GBsMXlVmw
-         0LYQ==
-X-Forwarded-Encrypted: i=1; AL+hErH9KqmzrmnKhoIaxbRGffm20E5BxW8BsCczTUIq/lDIv4URwp0kO1Y4fMMBpb2x4i4TAq7GFYMpu/v5@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQNfscoYajalZbR3O4hzNAvnlYdhp8564MwjvxVSK3BKAhPXRp
-	GbUHflhlxHH14FjolJWxqUpggbzZjY8sLcjb6AXvDqeDBtzIVYUn5/yp
-X-Gm-Gg: AZFdTZc15JalqirMw8KiCtL1N0hP+q8UeGjU601QRN6i6OnrGhwVl7UPQv2A9l+orBw
-	yiAeMF/c2LuYpis/Bf7WY40XBldbfhzNAOLU6BjZ1eiRuekJwKFR/po4IUmE517/EHCxj99L8MX
-	rkvXP8mOKWPBDLkFiSpdqweiBK4G3i36NobdI6XMEaQmEI1E1/ELF0XjQa4hikr5m/Kf2So1S2+
-	OTFXWw/dnG04S1fjdl+RZZWPbcrEFQRKg8yOjAM0Vkrfxz913wPH+bShWRA0/IMcN0yrZ4leOqJ
-	8e9mJQPqie+//toN515KYWy8Kwr3sgvJNmI7OniVdHh4Q2hpBUV2n/IkKZLpdaqGmKLsx/LaZRy
-	VjjtWm6OFb+b70Xp4hpFu33n+qR3NCEHL0zBS5BprHmLD2KRyHeyc7IKSGUIH78/mKNSBKXTnUy
-	w83Gb3xYOyroVtNlW2dL268eR3h1Y3kEPOCd9Vl+UcvS6MicLh7woMnpSjwOVTZp9ijRJhxCcuF
-	jf0s3bACESSc9OKco3/Ou2KT0wk7Cum0DlxJFUsrCX4WusLO/76Uh1ngCwvhvkk0TqD8MNnlYCn
-	Iz8qwRmsxG6ZZ9AAFiZoPZAGwYJVC7ZuuBAJdB/d6gTTFgLCFx6n+7bPfH6dqh1ZaDzpXESiBGD
-	VZ+Mt0aRHmAIspAEkMQ87a7F5jZfdPZSZmrM=
-X-Received: by 2002:a5d:6344:0:b0:4a9:9a59:c7a6 with SMTP id ffacd0b85a97d-4e1b97dc93dmr3597933f8f.16.1796906119808;
-        Thu, 10 Dec 2026 04:35:19 -0800 (PST)
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3rWqECEhWx1b4CB32/FTeAEcq+oO4wM+ZSSzJU3xWek=;
+        b=b5Pu+2UNFcLISSRnttV5BB0jrxdOKpFPt3oRCfh9QQb+xPKpPdGOCdOml+cGX2ko2E
+         feplYdT5idnZ6/aBYJ7b+WktOBBlCTJTXD5BkXikjmq5kTX0qDmuDzh4n0IN1EdckG/M
+         gmNe7zJDkcFtUb0Tr4VxooWJWvC+U9NM/4MXJgZsjEvRznINJHE6+7G0dwAguKuU65G3
+         OhaMztL6e1iNLCUH/XTOX2hm+PvlUCfPDP2aSKLWKqrUMEZN5s0VRx87DxePxJr6a2dn
+         3bvh1jHKxDbuxrc3T6RenUkNZgUCAPtZnsWctUma1TRfxKAFzOVQwRXRpR48iKZ1JQdr
+         4vKw==
+X-Forwarded-Encrypted: i=1; AL+hErEchnUmb8YGcpqIWlQMIQCfheGPfuGX1E7YKmpUhnXCZooR8EIVlEO5R3SbqmSnqZYXmnGwecmvBnzh@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsMvU2ADlj+D2lDfpcN+ozy5HQItw8Z3QdjT3dKbqJBDTot70l
+	UI+MZEYM8EVIAzlDp9Dh72fl8vWjHXJkN0qYmvUtarT24u3A5Hx6x6eQ
+X-Gm-Gg: AZFdTZdK651tPWI0T5Fij/4Y6jOjJyaHHUaMMNPbbKfZYfuSAG8F71m74SAGEJVlck6
+	tcM9aKanzzhdqY8bkhb2TKR0fh/NRZfOztMam2Uiij/fsVW2qeq4b0qS8WCVju8XmR0x4B/rI6i
+	I66PSebKmp1lYd5uU149B9Gve/JSbVEzpKOqGQEAGTCcOd/5nUQ/C5mMObr8hyuHzFpEKh+wTfi
+	mrP69FKyC90X0YucJsvE5x3Mz9ppfbMvl4+ZMXgZX6xi5WjS7HabaNfriummct4z/F01GFgdLkW
+	bamvGpxl42qJHSwjIvUfVxNomng227CSiWD27M7uJcVRAtPZNJnqaAPmHm/mI6IrTmmP2AWY26M
+	No8gDzyup6u1xG70mveaK2tLB/VeueCqtFuegbAqSTJeXFb/7ZEVVZoQynaJFk6BSKtFnMsurgb
+	nkCgosP6ZlHyurdobamTFHQI0BUwlHib5gvjM28WriWH4OwRWzk+G+4qW2msGf95Ih9jeTKt2pC
+	KnenOHTKpDVLkuCJy9GS3YbOzUzmgUVQ/nOi6aUhg2qxk6lIQzSnj48av67fybkyTa/7Tn+vw7o
+	fcks+6uO6VAQKP3tswBiYoNUkLFxkBWm4ylkfRsJC8sM39OOoBwOSCrXYPaNKAxIX82cEpbfrKL
+	OA8160EsBqG/ei0W8YfZ5PKD+hJIgTb7hYA==
+X-Received: by 2002:a5d:46c3:0:b0:4a7:5115:22c8 with SMTP id ffacd0b85a97d-4e04aa1687bmr7296621f8f.48.1796906124015;
+        Thu, 10 Dec 2026 04:35:24 -0800 (PST)
 Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e1b6e4e628sm5042867f8f.24.2026.12.10.04.35.17
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e1b6e4e628sm5042867f8f.24.2026.12.10.04.35.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:35:18 -0800 (PST)
+        Thu, 10 Dec 2026 04:35:23 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -111,9 +111,10 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
 	llvm@lists.linux.dev
-Subject: [PATCH RESEND net-next v25 13/15] dt-bindings: net: pcs: Document support for Airoha Ethernet PCS
-Date: Thu, 10 Dec 2026 13:34:40 +0100
-Message-ID: <20261210123444.1105789-14-ansuelsmth@gmail.com>
+Cc: Zhengping Zhang <zhengping.zhang@airoha.com>
+Subject: [PATCH RESEND net-next v25 15/15] net: airoha: add phylink support
+Date: Thu, 10 Dec 2026 13:34:42 +0100
+Message-ID: <20261210123444.1105789-16-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261210123444.1105789-1-ansuelsmth@gmail.com>
 References: <20261210123444.1105789-1-ansuelsmth@gmail.com>
@@ -128,288 +129,380 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Document support for Airoha Ethernet PCS for AN7581 SoC.
+Add phylink support for each GDM port. For GDM1 add the internal interface
+mode as the only supported mode. For GDM2/3/4 add the required
+configuration of the PCS to make the external PHY or attached SFP cage
+work.
 
-Airoha AN7581 SoC expose multiple Physical Coding Sublayer (PCS) for
-the various Serdes port supporting different Media Independent Interface
-(10BASE-R, USXGMII, 2500BASE-X, 1000BASE-X, SGMII).
+These needs to be defined in the GDM port node using the pcs-handle
+property.
 
-This follow the new PCS provider with the use of #pcs-cells property.
+Update and provide a .get/set_link_ksettings function that use phylink
+for ethtool OPs now that we fully support phylink.
 
+Tested-by: Zhengping Zhang <zhengping.zhang@airoha.com>
+Acked-by: Lorenzo Bianconi <lorenzo@kernel.org>
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 ---
- .../bindings/net/pcs/airoha,pcs.yaml          | 261 ++++++++++++++++++
- 1 file changed, 261 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
+ drivers/net/ethernet/airoha/Kconfig       |   2 +
+ drivers/net/ethernet/airoha/airoha_eth.c  | 203 +++++++++++++++++++++-
+ drivers/net/ethernet/airoha/airoha_eth.h  |   5 +
+ drivers/net/ethernet/airoha/airoha_regs.h |  12 ++
+ 4 files changed, 219 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml b/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
-new file mode 100644
-index 000000000000..9c1d116c1b01
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
-@@ -0,0 +1,261 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/pcs/airoha,pcs.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/net/ethernet/airoha/Kconfig b/drivers/net/ethernet/airoha/Kconfig
+index 1f6640a15fc9..3c7403870aa8 100644
+--- a/drivers/net/ethernet/airoha/Kconfig
++++ b/drivers/net/ethernet/airoha/Kconfig
+@@ -20,6 +20,8 @@ config NET_AIROHA
+ 	depends on NET_DSA || !NET_DSA
+ 	select NET_AIROHA_NPU
+ 	select PAGE_POOL
++	select FWNODE_PCS
++	select PHYLINK
+ 	help
+ 	  This driver supports the gigabit ethernet MACs in the
+ 	  Airoha SoC family.
+diff --git a/drivers/net/ethernet/airoha/airoha_eth.c b/drivers/net/ethernet/airoha/airoha_eth.c
+index 044ad0302ef3..9b57290bfb89 100644
+--- a/drivers/net/ethernet/airoha/airoha_eth.c
++++ b/drivers/net/ethernet/airoha/airoha_eth.c
+@@ -6,6 +6,7 @@
+ #include <linux/of.h>
+ #include <linux/of_net.h>
+ #include <linux/of_reserved_mem.h>
++#include <linux/pcs/pcs.h>
+ #include <linux/platform_device.h>
+ #include <linux/tcp.h>
+ #include <linux/u64_stats_sync.h>
+@@ -2194,10 +2195,18 @@ static int airoha_dev_open(struct net_device *netdev)
+ 		return -EBUSY;
+ 	}
+ 
++	err = phylink_of_phy_connect(dev->phylink, netdev->dev.of_node, 0);
++	if (err) {
++		netdev_err(netdev, "could not attach PHY: %d\n", err);
++		return err;
++	}
 +
-+title: Airoha Ethernet PCS and Serdes
++	phylink_start(dev->phylink);
 +
-+maintainers:
-+  - Christian Marangi <ansuelsmth@gmail.com>
+ 	netif_tx_start_all_queues(netdev);
+ 	err = airoha_set_vip_for_gdm_port(dev, true);
+ 	if (err)
+-		return err;
++		goto err_phy_stop;
+ 
+ 	if (netdev_uses_dsa(netdev))
+ 		airoha_fe_set(qdma->eth, REG_GDM_INGRESS_CFG(port->id),
+@@ -2219,6 +2228,12 @@ static int airoha_dev_open(struct net_device *netdev)
+ 		airoha_dev_lro_enable(dev);
+ 
+ 	return 0;
 +
-+description:
-+  Airoha AN7581 SoC expose multiple Physical Coding Sublayer (PCS) for
-+  the various Serdes port supporting different Media Independent Interface
-+  (10BASE-R, USXGMII, 2500BASE-X, 1000BASE-X, SGMII).
++err_phy_stop:
++	phylink_stop(dev->phylink);
++	phylink_disconnect_phy(dev->phylink);
 +
-+properties:
-+  compatible:
-+    enum:
-+      - airoha,an7581-pcs-eth
-+      - airoha,an7581-pcs-pon
-+      - airoha,an7581-pcs-pcie
-+      - airoha,an7581-pcs-usb
++	return err;
+ }
+ 
+ static int airoha_dev_stop(struct net_device *netdev)
+@@ -2226,6 +2241,8 @@ static int airoha_dev_stop(struct net_device *netdev)
+ 	struct airoha_gdm_dev *dev = netdev_priv(netdev);
+ 	struct airoha_gdm_port *port = dev->port;
+ 
++	phylink_stop(dev->phylink);
 +
-+  reg:
-+    minItems: 6
-+    maxItems: 15
+ 	netif_tx_disable(netdev);
+ 	airoha_set_vip_for_gdm_port(dev, false);
+ 
+@@ -2239,6 +2256,8 @@ static int airoha_dev_stop(struct net_device *netdev)
+ 	if (netdev->features & NETIF_F_LRO)
+ 		airoha_dev_lro_disable(dev);
+ 
++	phylink_disconnect_phy(dev->phylink);
 +
-+  reg-names:
-+    minItems: 6
-+    maxItems: 15
+ 	return 0;
+ }
+ 
+@@ -2829,6 +2848,24 @@ airoha_ethtool_get_rmon_stats(struct net_device *netdev,
+ 	} while (u64_stats_fetch_retry(&dev->stats.syncp, start));
+ }
+ 
++static int
++airoha_ethtool_get_link_ksettings(struct net_device *netdev,
++				  struct ethtool_link_ksettings *cmd)
++{
++	struct airoha_gdm_dev *dev = netdev_priv(netdev);
 +
-+  airoha,scu:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: phandle to the SCU node required to configure
-+      the serdes line to the correct interface mode.
++	return phylink_ethtool_ksettings_get(dev->phylink, cmd);
++}
 +
-+  phys:
-+    maxItems: 1
++static int
++airoha_ethtool_set_link_ksettings(struct net_device *netdev,
++				  const struct ethtool_link_ksettings *cmd)
++{
++	struct airoha_gdm_dev *dev = netdev_priv(netdev);
 +
-+  "#pcs-cells": true
++	return phylink_ethtool_ksettings_set(dev->phylink, cmd);
++}
 +
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - "#pcs-cells"
+ static int airoha_qdma_set_chan_tx_sched(struct net_device *netdev,
+ 					 int channel, enum tx_sched_mode mode,
+ 					 const u16 *weights, u8 n_weights)
+@@ -3696,7 +3733,8 @@ static const struct ethtool_ops airoha_ethtool_ops = {
+ 	.get_drvinfo		= airoha_ethtool_get_drvinfo,
+ 	.get_eth_mac_stats      = airoha_ethtool_get_mac_stats,
+ 	.get_rmon_stats		= airoha_ethtool_get_rmon_stats,
+-	.get_link_ksettings	= phy_ethtool_get_link_ksettings,
++	.get_link_ksettings	= airoha_ethtool_get_link_ksettings,
++	.set_link_ksettings	= airoha_ethtool_set_link_ksettings,
+ 	.get_link		= ethtool_op_get_link,
+ };
+ 
+@@ -3752,6 +3790,161 @@ bool airoha_is_valid_gdm_dev(struct airoha_eth *eth,
+ 	return false;
+ }
+ 
++/* Nothing to do in MAC, everything is handled in PCS */
++static void airoha_mac_config(struct phylink_config *config, unsigned int mode,
++			      const struct phylink_link_state *state)
++{
++}
 +
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - airoha,an7581-pcs-eth
-+              - airoha,an7581-pcs-pon
++static void airoha_mac_link_up(struct phylink_config *config, struct phy_device *phy,
++			       unsigned int mode, phy_interface_t interface,
++			       int speed, int duplex, bool tx_pause, bool rx_pause)
++{
++	struct airoha_gdm_dev *dev = container_of(config, struct airoha_gdm_dev,
++						  phylink_config);
++	struct airoha_gdm_port *port = dev->port;
++	struct airoha_eth *eth = dev->eth;
++	u32 frag_size_tx, frag_size_rx;
 +
-+    then:
-+      properties:
-+        reg:
-+          items:
-+            - description: PCS MAC reg
-+            - description: HSGMII AN reg
-+            - description: HSGMII PCS reg
-+            - description: MULTI SGMII reg
-+            - description: USXGMII reg
-+            - description: HSGMII rate adaption reg
-+            - description: PCS Analog register
-+            - description: PCS PMA (Physical Medium Attachment) register
++	/* TX/RX frag is configured only for GDM4 */
++	if (port->id != AIROHA_GDM4_IDX)
++		return;
 +
-+        reg-names:
-+          items:
-+            - const: pcs_mac
-+            - const: hsgmii_an
-+            - const: hsgmii_pcs
-+            - const: multi_sgmii
-+            - const: usxgmii
-+            - const: hsgmii_rate_adp
-+            - const: pcs_ana
-+            - const: pcs_pma
++	switch (speed) {
++	case SPEED_10000:
++	case SPEED_5000:
++		frag_size_tx = 8;
++		frag_size_rx = 8;
++		break;
++	case SPEED_2500:
++		frag_size_tx = 2;
++		frag_size_rx = 1;
++		break;
++	default:
++		frag_size_tx = 1;
++		frag_size_rx = 0;
++		break;
++	}
 +
-+        phys: false
++	mutex_lock(&port->link_lock);
 +
-+        "#pcs-cells":
-+          const: 0
++	/* Configure TX/RX frag based on speed */
++	if (dev->nbq == 1) {
++		airoha_fe_rmw(eth, REG_FE_GDM4_TMBI_FRAG,
++			      GDM4_SGMII1_TX_FRAG_SIZE_MASK,
++			      FIELD_PREP(GDM4_SGMII1_TX_FRAG_SIZE_MASK,
++					 frag_size_tx));
 +
-+      required:
-+        - airoha,scu
++		airoha_fe_rmw(eth, REG_FE_GDM4_RMBI_FRAG,
++			      GDM4_SGMII1_RX_FRAG_SIZE_MASK,
++			      FIELD_PREP(GDM4_SGMII1_RX_FRAG_SIZE_MASK,
++					 frag_size_rx));
++	} else {
++		airoha_fe_rmw(eth, REG_FE_GDM4_TMBI_FRAG,
++			      GDM4_SGMII0_TX_FRAG_SIZE_MASK,
++			      FIELD_PREP(GDM4_SGMII0_TX_FRAG_SIZE_MASK,
++					 frag_size_tx));
 +
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: airoha,an7581-pcs-pcie
++		airoha_fe_rmw(eth, REG_FE_GDM4_RMBI_FRAG,
++			      GDM4_SGMII0_RX_FRAG_SIZE_MASK,
++			      FIELD_PREP(GDM4_SGMII0_RX_FRAG_SIZE_MASK,
++					 frag_size_rx));
++	}
 +
-+    then:
-+      properties:
-+        reg:
-+          items:
-+            - description: PCS MAC 0 reg
-+            - description: HSGMII AN 0 reg
-+            - description: HSGMII PCS 0 reg
-+            - description: MULTI SGMII 0 reg
-+            - description: USXGMII 0 reg
-+            - description: HSGMII rate adaption 0 reg
-+            - description: PCS MAC 1 reg
-+            - description: HSGMII AN 1 reg
-+            - description: HSGMII PCS 1 reg
-+            - description: MULTI SGMII 1 reg
-+            - description: USXGMII 1 reg
-+            - description: HSGMII rate adaption 1 reg
-+            - description: PCS Analog register
-+            - description: PCS PMA (Physical Medium Attachment) 0 register
-+            - description: PCS PMA (Physical Medium Attachment) 1 register
++	mutex_unlock(&port->link_lock);
++}
 +
-+        reg-names:
-+          items:
-+            - const: pcs_mac0
-+            - const: hsgmii_an0
-+            - const: hsgmii_pcs0
-+            - const: multi_sgmii0
-+            - const: usxgmii0
-+            - const: hsgmii_rate_adp0
-+            - const: pcs_mac1
-+            - const: hsgmii_an1
-+            - const: hsgmii_pcs1
-+            - const: multi_sgmii1
-+            - const: usxgmii1
-+            - const: hsgmii_rate_adp1
-+            - const: pcs_ana
-+            - const: pcs_pma0
-+            - const: pcs_pma1
++/* Nothing to do in MAC, everything is handled in PCS */
++static void airoha_mac_link_down(struct phylink_config *config, unsigned int mode,
++				 phy_interface_t interface)
++{
++}
 +
-+        phys: false
++static const struct phylink_mac_ops airoha_phylink_ops = {
++	.mac_config = airoha_mac_config,
++	.mac_link_up = airoha_mac_link_up,
++	.mac_link_down = airoha_mac_link_down,
++};
 +
-+        "#pcs-cells":
-+          const: 1
++static int airoha_fill_available_pcs(struct phylink_config *config,
++				     struct phylink_pcs **available_pcs,
++				     unsigned int num_possible_pcs)
++{
++	struct device *dev = config->dev;
 +
-+      required:
-+        - airoha,scu
++	return fwnode_phylink_pcs_parse(dev_fwnode(dev), available_pcs,
++					num_possible_pcs);
++}
 +
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: airoha,an7581-pcs-usb
++static int airoha_setup_phylink(struct net_device *netdev)
++{
++	struct airoha_gdm_dev *dev = netdev_priv(netdev);
++	struct device_node *np = netdev->dev.of_node;
++	struct airoha_gdm_port *port = dev->port;
++	struct phylink_config *config;
++	phy_interface_t phy_mode;
++	struct phylink *phylink;
++	int err;
 +
-+    then:
-+      properties:
-+        reg:
-+          items:
-+            - description: PCS MAC reg
-+            - description: HSGMII AN reg
-+            - description: HSGMII PCS reg
-+            - description: MULTI SGMII reg
-+            - description: HSGMII rate adaption reg
-+            - description: PCS Analog register
++	err = of_get_phy_mode(np, &phy_mode);
++	if (err) {
++		dev_err(dev->eth->dev, "incorrect phy-mode\n");
++		return err;
++	}
 +
-+        reg-names:
-+          items:
-+            - const: pcs_mac
-+            - const: hsgmii_an
-+            - const: hsgmii_pcs
-+            - const: multi_sgmii
-+            - const: hsgmii_rate_adp
-+            - const: pcs_ana
++	config = &dev->phylink_config;
++	config->dev = &netdev->dev;
++	config->type = PHYLINK_NETDEV;
 +
-+        airoha,scu: false
++	/*
++	 * GDM1 only supports internal for Embedded Switch
++	 * and doesn't require a PCS.
++	 */
++	if (port->id == AIROHA_GDM1_IDX) {
++		config->mac_capabilities = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
++					   MAC_10000FD;
 +
-+        "#pcs-cells":
-+          const: 0
++		__set_bit(PHY_INTERFACE_MODE_INTERNAL,
++			  config->supported_interfaces);
++	} else {
++		int num_possible_pcs;
 +
-+      required:
-+        - phys
++		config->mac_capabilities = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
++					   MAC_10 | MAC_100 | MAC_1000 |
++					   MAC_2500FD | MAC_5000FD | MAC_10000FD;
 +
-+additionalProperties: false
++		num_possible_pcs = fwnode_phylink_pcs_count(dev_fwnode(config->dev));
++		if (num_possible_pcs < 0)
++			return num_possible_pcs;
 +
-+examples:
-+  - |
-+    #include <dt-bindings/phy/phy.h>
++		config->num_possible_pcs = num_possible_pcs;
++		config->fill_available_pcs = airoha_fill_available_pcs;
 +
-+    pcs@1fa08000 {
-+      compatible = "airoha,an7581-pcs-pon";
-+      reg = <0x1fa08000 0x1000>,
-+            <0x1fa80000 0x60>,
-+            <0x1fa80a00 0x164>,
-+            <0x1fa84000 0x450>,
-+            <0x1fa85900 0x338>,
-+            <0x1fa86000 0x300>,
-+            <0x1fa8a000 0x1000>,
-+            <0x1fa8b000 0x1000>;
-+      reg-names = "pcs_mac", "hsgmii_an", "hsgmii_pcs",
-+                  "multi_sgmii", "usxgmii",
-+                  "hsgmii_rate_adp", "pcs_ana", "pcs_pma";
++		__set_bit(PHY_INTERFACE_MODE_SGMII,
++			  config->supported_interfaces);
++		__set_bit(PHY_INTERFACE_MODE_1000BASEX,
++			  config->supported_interfaces);
++		__set_bit(PHY_INTERFACE_MODE_2500BASEX,
++			  config->supported_interfaces);
++		__set_bit(PHY_INTERFACE_MODE_10GBASER,
++			  config->supported_interfaces);
++		__set_bit(PHY_INTERFACE_MODE_USXGMII,
++			  config->supported_interfaces);
 +
-+      airoha,scu = <&scuclk>;
-+      #pcs-cells = <0>;
-+    };
++		phy_interface_copy(config->pcs_interfaces,
++				   config->supported_interfaces);
++	}
 +
-+    pcs@1fa09000 {
-+      compatible = "airoha,an7581-pcs-eth";
-+      reg = <0x1fa09000 0x1000>,
-+            <0x1fa70000 0x60>,
-+            <0x1fa70a00 0x164>,
-+            <0x1fa74000 0x450>,
-+            <0x1fa75900 0x338>,
-+            <0x1fa76000 0x300>,
-+            <0x1fa7a000 0x1000>,
-+            <0x1fa7b000 0x1000>;
-+      reg-names = "pcs_mac", "hsgmii_an", "hsgmii_pcs",
-+                  "multi_sgmii", "usxgmii",
-+                  "hsgmii_rate_adp", "pcs_ana", "pcs_pma";
++	phylink = phylink_create(config, of_fwnode_handle(np),
++				 phy_mode, &airoha_phylink_ops);
++	if (IS_ERR(phylink))
++		return PTR_ERR(phylink);
 +
-+      airoha,scu = <&scuclk>;
-+      #pcs-cells = <0>;
-+    };
++	dev->phylink = phylink;
 +
-+    pcs@1fa04000 {
-+      compatible = "airoha,an7581-pcs-pcie";
-+      reg = <0x1fa04000 0x1000>,
-+            <0x1fa50000 0x60>,
-+            <0x1fa50a00 0x164>,
-+            <0x1fa54000 0x450>,
-+            <0x1fa55900 0x338>,
-+            <0x1fa56000 0x300>,
-+            <0x1fa05000 0x1000>,
-+            <0x1fa60000 0x60>,
-+            <0x1fa60a00 0x164>,
-+            <0x1fa64000 0x450>,
-+            <0x1fa65900 0x338>,
-+            <0x1fa66000 0x300>,
-+            <0x1fa5a000 0x1000>,
-+            <0x1fa5b000 0x1000>,
-+            <0x1fa5c000 0x1000>;
-+      reg-names = "pcs_mac0", "hsgmii_an0", "hsgmii_pcs0",
-+                  "multi_sgmii0", "usxgmii0",
-+                  "hsgmii_rate_adp0",
-+                  "pcs_mac1", "hsgmii_an1", "hsgmii_pcs1",
-+                  "multi_sgmii1", "usxgmii1",
-+                  "hsgmii_rate_adp1",
-+                  "pcs_ana", "pcs_pma0", "pcs_pma1";
++	return 0;
++}
 +
-+      airoha,scu = <&scuclk>;
-+      #pcs-cells = <1>;
-+    };
+ static int airoha_alloc_gdm_device(struct airoha_eth *eth,
+ 				   struct airoha_gdm_port *port,
+ 				   int nbq, struct device_node *np)
+@@ -3815,7 +4008,7 @@ static int airoha_alloc_gdm_device(struct airoha_eth *eth,
+ 	dev->nbq = nbq;
+ 	port->devs[index] = dev;
+ 
+-	return 0;
++	return airoha_setup_phylink(netdev);
+ }
+ 
+ static int airoha_alloc_gdm_port(struct airoha_eth *eth,
+@@ -3851,6 +4044,7 @@ static int airoha_alloc_gdm_port(struct airoha_eth *eth,
+ 
+ 	port->id = id;
+ 	spin_lock_init(&port->stats_lock);
++	mutex_init(&port->link_lock);
+ 	eth->ports[p] = port;
+ 
+ 	err = airoha_metadata_dst_alloc(port);
+@@ -4046,6 +4240,8 @@ static int airoha_probe(struct platform_device *pdev)
+ 			netdev = netdev_from_priv(dev);
+ 			if (netdev->reg_state == NETREG_REGISTERED)
+ 				unregister_netdev(netdev);
++			if (dev->phylink)
++				phylink_destroy(dev->phylink);
+ 			of_node_put(netdev->dev.of_node);
+ 		}
+ 		airoha_metadata_dst_free(port);
+@@ -4084,6 +4280,7 @@ static void airoha_remove(struct platform_device *pdev)
+ 
+ 			netdev = netdev_from_priv(dev);
+ 			unregister_netdev(netdev);
++			phylink_destroy(dev->phylink);
+ 			of_node_put(netdev->dev.of_node);
+ 		}
+ 		airoha_metadata_dst_free(port);
+diff --git a/drivers/net/ethernet/airoha/airoha_eth.h b/drivers/net/ethernet/airoha/airoha_eth.h
+index d270729e22ff..909e75fec279 100644
+--- a/drivers/net/ethernet/airoha/airoha_eth.h
++++ b/drivers/net/ethernet/airoha/airoha_eth.h
+@@ -612,6 +612,9 @@ struct airoha_gdm_dev {
+ 	 * QDMA migration.
+ 	 */
+ 	spinlock_t txq_lock[AIROHA_NUM_NETDEV_TX_RINGS];
 +
-+    pcs@1fa07000 {
-+      compatible = "airoha,an7581-pcs-usb";
-+      reg = <0x1fa07000 0x1000>,
-+            <0x1fa90000 0x60>,
-+            <0x1fa90a00 0x164>,
-+            <0x1fa94000 0x450>,
-+            <0x1fa96000 0x300>,
-+            <0x1fa9a000 0x600>;
-+      reg-names = "pcs_mac", "hsgmii_an", "hsgmii_pcs",
-+                  "multi_sgmii", "hsgmii_rate_adp","pcs_ana";
++	struct phylink *phylink;
++	struct phylink_config phylink_config;
+ };
+ 
+ struct airoha_gdm_port {
+@@ -621,6 +624,8 @@ struct airoha_gdm_port {
+ 
+ 	/* protect concurrent hw_stats accesses */
+ 	spinlock_t stats_lock;
++	/* protect concurrent GDM4 register access */
++	struct mutex link_lock;
+ 
+ 	struct metadata_dst *dsa_meta[AIROHA_MAX_DSA_PORTS];
+ };
+diff --git a/drivers/net/ethernet/airoha/airoha_regs.h b/drivers/net/ethernet/airoha/airoha_regs.h
+index 07dd04859fde..94d53d4c3ab7 100644
+--- a/drivers/net/ethernet/airoha/airoha_regs.h
++++ b/drivers/net/ethernet/airoha/airoha_regs.h
+@@ -371,6 +371,18 @@
+ #define IP_FRAGMENT_PORT_MASK		GENMASK(8, 5)
+ #define IP_FRAGMENT_NBQ_MASK		GENMASK(4, 0)
+ 
++#define REG_FE_GDM4_TMBI_FRAG		0x2028
++#define GDM4_SGMII1_TX_WEIGHT_MASK	GENMASK(31, 26)
++#define GDM4_SGMII1_TX_FRAG_SIZE_MASK	GENMASK(25, 16)
++#define GDM4_SGMII0_TX_WEIGHT_MASK	GENMASK(15, 10)
++#define GDM4_SGMII0_TX_FRAG_SIZE_MASK	GENMASK(9, 0)
 +
-+      phys = <&usb0_phy PHY_TYPE_USB3>;
++#define REG_FE_GDM4_RMBI_FRAG		0x202c
++#define GDM4_SGMII1_RX_WEIGHT_MASK	GENMASK(31, 26)
++#define GDM4_SGMII1_RX_FRAG_SIZE_MASK	GENMASK(25, 16)
++#define GDM4_SGMII0_RX_WEIGHT_MASK	GENMASK(15, 10)
++#define GDM4_SGMII0_RX_FRAG_SIZE_MASK	GENMASK(9, 0)
 +
-+      #pcs-cells = <0>;
-+    };
+ #define REG_MC_VLAN_EN			0x2100
+ #define MC_VLAN_EN_MASK			BIT(0)
+ 
 -- 
 2.55.0
 
