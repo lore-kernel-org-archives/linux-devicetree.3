@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796871189;
-	b=CzBHkmD/Ws2SaM+LFTsCQKrP/OR8siLdBqg3rl60ICSkEZJpeCescYCvjyxroWDkWmUo
-	 iu//FK+dEU5y1Hdr4+lSEtwd1MGyjJbI8inFW0R8djry6smQWivBdJP27hqtw3NQH7Q7+
-	 Z9nCHmKdK28SZ+TOpWFpNXC21NUBvsQ+/JrWxNYk8a9O58RPDb7L+WY+LpjCgCBWb4XnY
-	 WvyBa+YGZAqIqI0kHXtrrMHcMee3rbpNnmBoU+hkHN3jZ7iFlmj6rzzX4nQ/RBPkR+BH5
-	 v/S99tHOIYWssUGo1p0sKL6OGxrDQTEFcf3xQ9rZt4fDekBiPrgPojxFCd1lm4pVzWQ==
+	b=mRDIJDpsqyPWOGTpspK016leEQA/rCCO/DFxCWUxMzC6j3qcZ+++cBDVXSh8cvXRvghH
+	 dBNcOhLTiHdOpVl7iJHq2/FSl7V4+I0lZt0jTTtTbdGvBBUGPVHQVPA+tdbXfgippOp60
+	 UrSWAFfqCrl6WRM0xNc56Wg05wgeBJq7Ch0noRTpahOIZVcTUBOe+Xr5saONngPOwLFat
+	 zBXzQ1VXWAmy4LE7Tyeh7csVrI2RrSR2DFbGMKvRbB2aGWDrWnxH3zW/yk1lLeVCyddOr
+	 agwIJGELhfrJI8JHRBmLR/fnbqdb5vtLWMpgD/N8xGfzFE7T75eh9p0qCr0hwr3WALQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796871189;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HJaLfajozIZsvrZlW8dpKjmHki5kO+BOTAgES+brb6k=;
-	b=m0tlzyDcMkI2WHs6TIpePhIo3GM6JLKQlY27C+XkkFLfLzPC/ePOmQJEUd7dwJw244RU
-	 Z8q20+TLNvbpJH4cLag37mCaXS9PgF2BiYq9up0oK1Pc3Sid+vT1QhDUUPgfeGJJzxKRv
-	 qEVx5ocYM69rX4lheo+u0fC6y58fB4ddsQoGT+eKwlT4oFyGaAReLFPA1LohldphB9mcT
-	 oHdRBZdoYLBcxas37g3s56xrbTw9qWUovNjffHSsw6HvU+S0+BFS5mFpS0KXs1TZgH/H/
-	 bXkrJisBHTgJODkYdEIC5+yQT+jckVh5sRSnGG7PlQDrg0NWl2RplbjEk9q0uTrvR9Q==
+	bh=DZxE4dmOLO6od0BQLTaVbqRbzFhcPfyssRretuv8tyg=;
+	b=bDUcCba3dFd8EzPRwxHn/DvOiGpWwOgl/gO9cm6FZxmjFL3lcivHZsEYb4srtzqlpXKt
+	 YyrGJD12gXMBkbNpF8ox9m57eVjssfSpCWboOafth55e5un/TrZSIbIPLXQyr/544EfmU
+	 A6dl29Lzgk5g0tIA/PTeU5NFxRE2ssnlZToiOKmxSR1VdekWdlyzpa8zGOtkThN1CeDFQ
+	 bmDrLQVHKHulY6Fa69HaMayhLqJ3H3nNUriAZjaex2zsjgJ0umMXXPj8k3KJiyVtUdapn
+	 1qSTsAc9WnmlDx8cJ+GbyomgRLoxNOprCAGa/mvZ0UNiNv6gO1aZVBoEX24/kBIhJAQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOKTs52h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JCSL+0BW;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50080606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA10606A334;
 	Thu, 10 Dec 2026 02:53:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOKTs52h
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JCSL+0BW
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796871188;
-	b=fMUaK2NeD4REwhHnv1gVTpR1efvzZvK+3euHEvWmwPcq+v3Vf7o9KuMuonImIAHlwam1
-	 bwZpLYBMZuZeaGEC9Oi7efJfs5Lc5f6a6cs84gIHR0CmtC9RaPidL9n+nW1CQmQOQA3u8
-	 6SDCRPsAyDGHSiAVsELVAK3NMFnQX5SYRSOitMPlZPIulPVmxcajPxw7O2ej7p7v6zT0q
-	 YK735eAL1foslEpbySfiRqvVUm3Q4+OvTI1XAI47bA1wtpdmHBWIMngyi16BDRvvwrMge
-	 mBovOvNeRSES4bjGNcnX28vN/IB9gdQIFgm8Rub6E4S45wViaBpJzfIrSZuCwk2Z6fg==
+	t=1796871189;
+	b=FbOjQ1P4TVnrFk4GzLg5CfZfYsVNsV/xA7voswf34Mqyux4f3R2zEiUzsQ5jl9vtV1Qf
+	 IDNmhkFEmZT/GfXQMkrwsZ0BLltu2+edS5y8+xBrEo+9RzPzPNMLIXiW6UukXrmA1NX7C
+	 KnwCat6u9+eMefqszw7oova8ZTtAIJFGxoIA0swFyiq+jmuQXRm+yujg0nCfqhksgz142
+	 4CZNxPGz7XfPdxt8SCXYIqtVyZRSFAYIydYKbPLIGMyW2u6eS5XQMXo4K4BMQIg2YhHDb
+	 TtYBl00+q8uQXzncAZaFO8/g6YnwU9HoxCpHAiGlLEbcu2FdV1XFdc9NIaicTnvlVTQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796871188;
+	c=relaxed/relaxed; t=1796871189;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HJaLfajozIZsvrZlW8dpKjmHki5kO+BOTAgES+brb6k=;
-	b=EUbJFHjF5fLNVyrqYo6lCQKK7IYnaYxWisDHn1um2H1hucWFZnpm9DAE8NsfjcoEd7kc
-	 JEupIV1ezcK/ODVHxHmL/9t5CHAUoC8RJl36OHOWLXisJUgQKIQd3bed7ZfARtlBzoKdj
-	 Hu77U9kyg8RJZOddxxRensc+7duYbcZ6oGWXYU8itl+Bl3iVGJkpQ347+hSVJ8ibv5oKm
-	 kGe5gHm6kARmePI8hJ9Dx89QpRvyZ6ScEg1m0II//Qf9Yu5E/hugCcmitrt9/JBOlkQE6
-	 gWvPhqOuRwXi32ZbvJogf26vTaXgoW3faGElxoydWEfOj48B4j6jFAmaQ+dtDqWlk+A==
+	bh=DZxE4dmOLO6od0BQLTaVbqRbzFhcPfyssRretuv8tyg=;
+	b=YGKshbUhJTP64Tgu5VSCCq3JTO9gXsVN3UtvnSpH2/y6b2cdAc6026WAk0qg1TAkQ+Bb
+	 w8TkKlOdAVL9IhRSGZkhqbW9wu/7egz/cunIATqDiMP5S/f+USnKWVf1MxOb8WG/5FFou
+	 GI4tP3N/QUmRYX45fI6kAVcXuVC1I7bLFL70K3S8RXCyYZs6Nbkd6/yEO5gokfuWwwWw/
+	 IMoVyuQaPHBwMUisbqBT7OCd/VGFLDocRcilFIH+MDLxF7qXa2dJylhV6CLzcP57591v0
+	 +z0Y1t+GdYOmUagXqPF0NviNHZ3vmoQvj4DvgSYGpeRA8XRAFhwg+xCBYb92BnoNktA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 669EC1F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 98D5D1F00A04;
 	Thu, 10 Dec 2026 02:53:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796871188;
-	bh=HJaLfajozIZsvrZlW8dpKjmHki5kO+BOTAgES+brb6k=;
+	s=k20260515; t=1796871189;
+	bh=DZxE4dmOLO6od0BQLTaVbqRbzFhcPfyssRretuv8tyg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bOKTs52hcCd2tWM4o62JzZPlFB5m+wHENf8kOhvLyshvyGy1EXm9mg4L9u0zb/nkw
-	 gUDz4Wt1oaj6LFSoW6t0LLate8H/7aWdMGCozyAzjunt1u420IWinSmM1y0BV47VsF
-	 dMlrpgis0YF3cC4h9h4jzy2xgQx7npUMLVbIxVvMlCfoQP/XCJvlBo2YtHtMI0lvCI
-	 hNLzRTiDCN1X/Dg4A/B7g6wm0Bz37Gz1JmPyobnnmF9nce8u3nPsBvfDcN6IJePnU8
-	 inlhwOMCCVTMo7Ek2aZZuYf3juEq7YbsXSFTzQcT0nctJDMBdkh2iJSKh3OlBhhJIm
-	 6qpix91ZV5Lkg==
+	b=JCSL+0BWSdKVvJpES0Pf1mr7L3MNe1oQxRu3yuIL8fw/J7zKk/BmUit1fgWnq60jm
+	 6v+Bomhk6cWGhR9ihnBt8fykdg+XZEk68OWIFNAHXI6Ybxb1+jQalsxeS/crPRDNIW
+	 MTHGsznwyaBH3sdcaDm6wJCDCqbZEQ5Iqv9pKhuEe8/781XPpyjrbtfVkyz2FU1pgN
+	 uQiVcaPqOYF3ieIT3dhktojyd2xFgzJleg5xMBuqETmaH9WfhsUwIOzN/KEpE7EQBR
+	 Di1Rsf6YNEfN5mjIT6W/dzFWuOU2NLenQ0GvO2KsTu7dP1yUQK6+tM/uXaj8FMRBgs
+	 51wiSRlqDYGXA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E148151D34;
-	Thu, 10 Dec 2026 02:53:07 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1E32451D3A;
+	Thu, 10 Dec 2026 02:53:08 +0000 (UTC)
 From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Thu, 10 Dec 2026 03:53:07 +0100
-Subject: [PATCH 1/2] dt-bindings: arm: qcom: Document Motorola Moto G5S
- (montana)
+Date: Thu, 10 Dec 2026 03:53:08 +0100
+Subject: [PATCH 2/2] arm64: dts: qcom: Add Motorola Moto G5S (montana)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-montana-dts-v1-1-8a6069e1070b@proton.me>
+Message-Id: <20261210-b4-montana-dts-v1-2-8a6069e1070b@proton.me>
 References: <20261210-b4-montana-dts-v1-0-8a6069e1070b@proton.me>
 In-Reply-To: <20261210-b4-montana-dts-v1-0-8a6069e1070b@proton.me>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -94,11 +93,11 @@ To: Bjorn Andersson <andersson@kernel.org>,
 Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
  devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796871186; l=688;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796871186; l=10293;
  i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=yaYJ5OMhus9ccgUpwBlSzzDjKa445d+0XU07jogVWm8=;
- b=WvxgQqwnWqqZ4LCuG27IKuK6ClsyDtE2s6Bw3jNuGnFFdCzBr2y71hkoOq/R/AXMn/LKHoBQI
- 652D02LlPelB790GPSNAhvg5ahEVLrsbO+yJ0LV7AR3ds5ueKZg3mqq
+ bh=TwAIEAt0JAR5MGYpt5vuzFniDw1Kt3PadNKMdWzsokE=;
+ b=IsMneEJenMZcYgOCRG+yWQkMhkXFlbuyw7YEZH0KQzFpk1l8l6TGptgEPBFdJzx2Fa2DmZQTM
+ MdCS3sVLHExBLXKH3jH2RZJtySGsaSc7nOtup59V5jp5Jp1aCLXdCYc
 X-Developer-Key: i=devopenm@proton.me; a=ed25519;
  pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
 X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
@@ -109,26 +108,447 @@ Content-Transfer-Encoding: 7bit
 
 From: Devon Openheim <devopenm@proton.me>
 
-Add the motorola,montana compatible for the Motorola Moto G5S,
-based on the MSM8937 SoC.
+Add a minimal devicetree for the Moto G5S (montana), based on
+MSM8937. Enable the PM8937 regulators, eMMC and microSD, the
+USB peripheral controller, WLAN (WCNSS), NFC, the touch screen,
+the proximity/light sensor and volume keys.
+
+Panel, audio and modem support depend on drivers that are not
+mainline yet and are intentionally omitted.
 
 Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
- Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/qcom/Makefile                  |   1 +
+ .../boot/dts/qcom/msm8937-motorola-montana.dts     | 409 +++++++++++++++++++++
+ 2 files changed, 410 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index 121ca557c..d4d56e5a3 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -295,6 +295,7 @@ properties:
- 
-       - items:
-           - enum:
-+              - motorola,montana
-               - xiaomi,land
-           - const: qcom,msm8937
- 
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 88230c4e0..4876a0c04 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -122,6 +122,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= msm8917-xiaomi-riva.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8917-xiaomi-rolex.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8917-xiaomi-tiare.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8929-wingtech-wt82918hd.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= msm8937-motorola-montana.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8937-xiaomi-land.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8939-asus-z00t.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8939-huawei-kiwi.dtb
+diff --git a/arch/arm64/boot/dts/qcom/msm8937-motorola-montana.dts b/arch/arm64/boot/dts/qcom/msm8937-motorola-montana.dts
+new file mode 100644
+index 000000000..92bbf32fb
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/msm8937-motorola-montana.dts
+@@ -0,0 +1,409 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) 2026 Devon Openheim <devopenm@proton.me>
++ */
++
++/dts-v1/;
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/input.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++
++#include "msm8937.dtsi"
++#include "pm8937.dtsi"
++#include "pmi8950.dtsi"
++
++/delete-node/ &qseecom_mem;
++
++/ {
++	model = "Motorola Moto G5S (montana)";
++	compatible = "motorola,montana", "qcom,msm8937";
++	chassis-type = "handset";
++
++	aliases {
++		mmc0 = &sdhc_1;
++		mmc1 = &sdhc_2;
++	};
++
++	chosen {
++		#address-cells = <2>;
++		#size-cells = <2>;
++		ranges;
++
++		stdout-path = "framebuffer0";
++
++		framebuffer0: framebuffer@90001000 {
++			compatible = "simple-framebuffer";
++			reg = <0x0 0x90001000 0x0 (1080 * 1920 * 3)>;
++			width = <1080>;
++			height = <1920>;
++			stride = <(1080 * 3)>;
++			format = "r8g8b8";
++
++			clocks = <&gcc GCC_MDSS_AHB_CLK>,
++				 <&gcc GCC_MDSS_AXI_CLK>,
++				 <&gcc GCC_MDSS_VSYNC_CLK>,
++				 <&gcc GCC_MDSS_MDP_CLK>,
++				 <&gcc GCC_MDSS_BYTE0_CLK>,
++				 <&gcc GCC_MDSS_PCLK0_CLK>,
++				 <&gcc GCC_MDSS_ESC0_CLK>;
++			power-domains = <&gcc MDSS_GDSC>;
++		};
++	};
++
++	gpio-keys {
++		compatible = "gpio-keys";
++
++		pinctrl-0 = <&gpio_keys_default>;
++		pinctrl-names = "default";
++
++		key-volup {
++			label = "Volume Up";
++			linux,code = <KEY_VOLUMEUP>;
++			gpios = <&tlmm 91 GPIO_ACTIVE_LOW>;
++			debounce-interval = <15>;
++		};
++	};
++
++	vdda_touch_vreg: regulator-vdda-touch {
++		compatible = "regulator-fixed";
++		regulator-name = "vdda_touch";
++		gpio = <&tlmm 59 GPIO_ACTIVE_HIGH>;
++		startup-delay-us = <300>;
++		enable-active-high;
++	};
++
++	reserved-memory {
++		qseecom_mem: qseecom@84300000 {
++			reg = <0x0 0x84300000 0x0 0x2000000>;
++			no-map;
++		};
++
++		memory@90001000 {
++			reg = <0x0 0x90001000 0x0 (1080 * 1920 * 3)>;
++			no-map;
++		};
++	};
++
++	usb_id: usb-id {
++		compatible = "linux,extcon-usb-gpio";
++		id-gpios = <&tlmm 97 GPIO_ACTIVE_HIGH>;
++
++		pinctrl-0 = <&usb_id_default>;
++		pinctrl-names = "default";
++	};
++
++	vph_pwr: vph-pwr-regulator {
++		compatible = "regulator-fixed";
++		regulator-name = "vph_pwr";
++		regulator-min-microvolt = <3700000>;
++		regulator-max-microvolt = <3700000>;
++		regulator-always-on;
++		regulator-boot-on;
++	};
++};
++
++&blsp1_i2c2 {
++	status = "okay";
++
++	light-sensor@23 {
++		compatible = "liteon,ltr559";
++		reg = <0x23>;
++
++		interrupt-parent = <&tlmm>;
++		interrupts = <46 IRQ_TYPE_EDGE_FALLING>;
++
++		pinctrl-0 = <&ltr559_int_default>;
++		pinctrl-names = "default";
++
++		vdd-supply = <&pm8937_l10>;
++		vddio-supply = <&pm8937_l6>;
++
++		proximity-near-level = <800>;
++	};
++};
++
++&blsp1_i2c3 {
++	status = "okay";
++
++	touchscreen@20 {
++		compatible = "syna,rmi4-i2c";
++		reg = <0x20>;
++
++		interrupt-parent = <&tlmm>;
++		interrupts = <65 IRQ_TYPE_EDGE_FALLING>;
++
++		pinctrl-0 = <&tsp_int_rst_default>;
++		pinctrl-names = "default";
++
++		vdd-supply = <&vdda_touch_vreg>;
++		vio-supply = <&pm8937_l6>;
++
++		syna,reset-delay-ms = <200>;
++		syna,startup-delay-ms = <500>;
++	};
++};
++
++&blsp2_i2c1 {
++	status = "okay";
++
++	nfc@28 {
++		compatible = "nxp,pn547", "nxp,nxp-nci-i2c";
++		reg = <0x28>;
++
++		interrupt-parent = <&tlmm>;
++		interrupts = <9 IRQ_TYPE_LEVEL_HIGH>;
++
++		enable-gpios = <&tlmm 93 GPIO_ACTIVE_HIGH>;
++		firmware-gpios = <&tlmm 130 GPIO_ACTIVE_HIGH>;
++
++		pinctrl-0 = <&nfc_default>;
++		pinctrl-names = "default";
++	};
++};
++
++&pm8937_resin {
++	linux,code = <KEY_VOLUMEDOWN>;
++
++	status = "okay";
++};
++
++&pm8937_spmi_regulators {
++	/* APC */
++	pm8937_s5: s5 {
++		regulator-min-microvolt = <1050000>;
++		regulator-max-microvolt = <1350000>;
++		regulator-always-on;
++		regulator-boot-on;
++	};
++};
++
++&rpm_requests {
++	regulators-0 {
++		compatible = "qcom,rpm-pm8937-regulators";
++
++		vdd_s1-supply = <&vph_pwr>;
++		vdd_s2-supply = <&vph_pwr>;
++		vdd_s3-supply = <&vph_pwr>;
++		vdd_s4-supply = <&vph_pwr>;
++
++		vdd_l1_l19-supply = <&pm8937_s3>;
++		vdd_l2_l23-supply = <&pm8937_s3>;
++		vdd_l3-supply = <&pm8937_s3>;
++		vdd_l4_l5_l6_l7_l16-supply = <&pm8937_s4>;
++		vdd_l8_l11_l12_l17_l22-supply = <&vph_pwr>;
++		vdd_l9_l10_l13_l14_l15_l18-supply = <&vph_pwr>;
++
++		pm8937_s1: s1 {
++			regulator-min-microvolt = <1000000>;
++			regulator-max-microvolt = <1225000>;
++		};
++
++		pm8937_s3: s3 {
++			regulator-min-microvolt = <1300000>;
++			regulator-max-microvolt = <1300000>;
++		};
++
++		pm8937_s4: s4 {
++			regulator-min-microvolt = <2050000>;
++			regulator-max-microvolt = <2050000>;
++		};
++
++		pm8937_l2: l2 {
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++		};
++
++		pm8937_l5: l5 {
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++		};
++
++		pm8937_l6: l6 {
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++		};
++
++		pm8937_l7: l7 {
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++		};
++
++		pm8937_l8: l8 {
++			regulator-min-microvolt = <2850000>;
++			regulator-max-microvolt = <2900000>;
++		};
++
++		pm8937_l9: l9 {
++			regulator-min-microvolt = <3000000>;
++			regulator-max-microvolt = <3300000>;
++		};
++
++		pm8937_l10: l10 {
++			regulator-min-microvolt = <2800000>;
++			regulator-max-microvolt = <3000000>;
++		};
++
++		pm8937_l11: l11 {
++			regulator-min-microvolt = <2950000>;
++			regulator-max-microvolt = <2950000>;
++			regulator-allow-set-load;
++			regulator-system-load = <200000>;
++		};
++
++		pm8937_l12: l12 {
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <2950000>;
++		};
++
++		pm8937_l13: l13 {
++			regulator-min-microvolt = <3075000>;
++			regulator-max-microvolt = <3075000>;
++		};
++
++		pm8937_l14: l14 {
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <3300000>;
++		};
++
++		pm8937_l15: l15 {
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <3300000>;
++		};
++
++		pm8937_l16: l16 {
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++		};
++
++		pm8937_l17: l17 {
++			regulator-min-microvolt = <2800000>;
++			regulator-max-microvolt = <2900000>;
++		};
++
++		pm8937_l19: l19 {
++			regulator-min-microvolt = <1225000>;
++			regulator-max-microvolt = <1350000>;
++		};
++
++		pm8937_l22: l22 {
++			regulator-min-microvolt = <3300000>;
++			regulator-max-microvolt = <3300000>;
++		};
++
++		pm8937_l23: l23 {
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++		};
++	};
++};
++
++&sdhc_1 {
++	vmmc-supply = <&pm8937_l8>;
++	vqmmc-supply = <&pm8937_l5>;
++
++	status = "okay";
++};
++
++&sdhc_2 {
++	cd-gpios = <&tlmm 67 GPIO_ACTIVE_HIGH>;
++	vmmc-supply = <&pm8937_l11>;
++	vqmmc-supply = <&pm8937_l12>;
++
++	pinctrl-0 = <&sdc2_default &sdc2_cd_default>;
++	pinctrl-1 = <&sdc2_sleep &sdc2_cd_default>;
++	pinctrl-names = "default", "sleep";
++
++	status = "okay";
++};
++
++&sleep_clk {
++	clock-frequency = <32768>;
++};
++
++&tlmm {
++	gpio-reserved-ranges = <0 4>;
++
++	gpio_keys_default: gpio-keys-default-state {
++		pins = "gpio91";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	ltr559_int_default: ltr559-int-default-state {
++		pins = "gpio46";
++		function = "gpio";
++		drive-strength = <6>;
++		bias-pull-up;
++	};
++
++	nfc_default: nfc-default-state {
++		pins = "gpio9", "gpio93", "gpio130";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-pull-down;
++	};
++
++	sdc2_cd_default: sdc2-cd-default-state {
++		pins = "gpio67";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	tsp_int_rst_default: tsp-int-reset-default-state {
++		pins = "gpio64", "gpio65";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	usb_id_default: usb-id-default-state {
++		pins = "gpio97";
++		function = "gpio";
++		drive-strength = <8>;
++		bias-pull-up;
++	};
++};
++
++&usb {
++	dr_mode = "peripheral";
++	extcon = <&usb_id>;
++
++	status = "okay";
++};
++
++&usb_hs_phy {
++	vdd-supply = <&pm8937_l2>;
++	vdda1p8-supply = <&pm8937_l7>;
++	vdda3p3-supply = <&pm8937_l13>;
++
++	status = "okay";
++};
++
++&wcnss {
++	vddpx-supply = <&pm8937_l5>;
++
++	status = "okay";
++};
++
++&wcnss_ctrl {
++	firmware-name = "qcom/msm8937/motorola/montana/WCNSS_qcom_wlan_nv.bin";
++};
++
++&wcnss_iris {
++	compatible = "qcom,wcn3660b";
++	vddxo-supply = <&pm8937_l7>;
++	vddrfa-supply = <&pm8937_l19>;
++	vddpa-supply = <&pm8937_l9>;
++	vdddig-supply = <&pm8937_l5>;
++};
++
++&wcnss_mem {
++	status = "okay";
++};
++
++&xo_board {
++	clock-frequency = <19200000>;
++};
 
 -- 
 2.56.1
