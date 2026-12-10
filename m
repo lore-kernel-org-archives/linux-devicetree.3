@@ -1,58 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922757;
-	b=TF2wZEkF9AufkYqPDrxGwvnNo+V+bEK3rXMoPNgUARhs14iGRFzJ7FHOOnoMTdetTxTW
-	 3OTpj7KT38tsxbMwn0/fKP3krW9qWM28NGVZCKspjvZCle6K1+zEAeN9x8Y0yrBgECxry
-	 3QzSrUm/3JRjVdN57AiHUM5rjcqZ42HERbQ5yFRmvwQ79VEoWnD0UsFM6e1O85JBUgnKY
-	 apsornTmU7VoiOfWAkiH2kVQoKEe0cJcCoD1GDSXfi+Ki0f5x3FEZ7/gmyssONbGYTpat
-	 oTHfml4iOa0v71k2rUwRIDDZ1jAGhwhQam52nU/mQhcq1cqlXU9OYZkwnqlXm9rn1bg==
+	t=1796922826;
+	b=oQrM4PPQpMVRnBNArSej1WWFURVEB0BKs5XsaOHXQZmbNJbaqV/AI7fuh/A8E4DdP0u2
+	 VHngayiZjO4WXyyhSVlB23xCg+877plEqoS7AF0+/SaetY8gm27khKJd0O3d0sGHTajL2
+	 ZZuePtpCPTSDdmiyXP0kU7PPPoNAenpC9rsu0EmKBdhbmLBqQOELiM95OX2qj8n/lsP20
+	 YqQCcEluE28TkNys+Mw3taigYwZMD3Jpri2qfT/81iqzW+RlvsBW/thuK6bC+oswZsLOG
+	 cCg3CejluIGbQ38mfk51HUHQei1vG5LiYgsfw7/ADykNgk3o5/oSpr7ulcE/+t0ryog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922757;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=WCrv/gXbympXRevot1O2GCYRF5226YccqQxsLFNxkhg=;
-	b=es+7ntdPLdhLxH+47IhnEbVSKAcu7prbS5GHzzDPogJ4r5HK0oBjzkZEmFoFOlpybH/6
-	 YqFoqBkCBnvU9ZJx0UelrYJqCJD1lnpHRT4T3/yKaffBpv2NynN82irHkpBVa29gOLL2U
-	 ZXTnKGVo9CDI/bBA8A/Yu+n2TuT+OfxvjlJi5yeCnrdXUXKQHsGQwBG5ob6FlEBmC8yi1
-	 n/AJTThvp1YUQ+b3h/22mFmjlimXNM6wzvL4WG0tlt2mTBvqt7z1LuZrtfVq/fnclC3GD
-	 TWAWLfLhHhgx357ebSq2J44/4pbUDL9YIhLALqennkT6L3jM1VICHk/7qoxB0GPsyUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922826;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mGNKp41dLoQarYRFAgBYgP2W3X2bmSV52t4s/K3ryPI=;
+	b=ilq8Ufl2gZsK3TL/weeq01X7hMEnxkmmg1DZQ9ujjPha1I55Zp3d1N5tBFGeXX+psNis
+	 oAI+Qd7Q4V+IzTWjICo6HubEPGzdnUUGP9uO5BHKouPhnK5nAnO0cCY9EOifwbY4aBalY
+	 WbUmnmydOe4KPP9faeSPA1lrTi+o7VdHHziCYjENsxvnbGW8kOm5M2H5bCODzAIRwLgRK
+	 RqGF0RHBUhsbL03ujl2XGPMUaFYy8bYzudATK3MdHnxTECOcSgMkmBtHyjhsKEL27pyvO
+	 yoCjWUumMaqg3pRxci5FStuPlwQ8Pige+KoO+JFQh6MHVYv9WosV9FL6uSwa1U816pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nUURKY6A;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=HFyFehjD;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0414606A325
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:12:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0414606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C36C606A325
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:13:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C36C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nUURKY6A
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 4920CC026E9;
-	Thu, 10 Dec 2026 17:12:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 720FB60861;
-	Thu, 10 Dec 2026 17:12:34 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 06E2711ED1307;
-	Thu, 10 Dec 2026 18:12:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796922749; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=WCrv/gXbympXRevot1O2GCYRF5226YccqQxsLFNxkhg=;
-	b=nUURKY6AaBnw1eop/6nqUknPksfDFfS/pEBEmmzHHA5oETCoih9amsiNtkiI0wj+VT0sbg
-	r118zyqqmvowA7NkmNRPzTWgoUYfRWeoRbBVNpaniNCW9FZOtvJ8F/Nb/g1UBQQ43v7hoX
-	aUH9OUMTzz+0hCC3MC4q2V7r1tU4eKKC/3jwsVTw9t2p9PI9wP4MaOfaFDDAQEXWTLpDc1
-	94lIPflWmoUjDdXWGwEzy3m/PB+Bk1gXJUULKii2+hRyWjcYYV+M5a+OJFEa9c90G6Rluj
-	vDUgEea2SpnVTacyaW9f6yL74zhJhZJ7vtYOJwCIPhACHacC6+zaWskU3uilLQ==
-Message-ID: <c13bed0e-4684-4401-a292-f710de933804@bootlin.com>
-Date: Thu, 10 Dec 2026 18:12:23 +0100
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=HFyFehjD
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so231125e9.1
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:13:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796922824; x=1797527624; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mGNKp41dLoQarYRFAgBYgP2W3X2bmSV52t4s/K3ryPI=;
+        b=HFyFehjDT0nfUCxUOBkzTkmWkkpUqgAS1+FheY5yUwdlH58olLfTQ7dsQOWeOsmKSW
+         z2Uoi57YFE7Sup0FvS1/UUcFz/GQNdFL2b/4yJXNF15lDp2Qp5uTn95JGNJeTK+LRXfq
+         mybB9TY3GHCpwvd64vS4cIub3gGqG48aIzDfeMCepc3aA6phvObJgi4fQzTu0JhwW0Em
+         hiAqYdpwHi0B3mguZXZTvQLUtMxEeWp55ymYKATHvTQbe44EaEQ+jvtcdHMZzEGtxURX
+         2ptpguo3ucQaPcZJPemt3lX+kEpBcxG1mk2KebVKYBgPu3cPwWWV4X918xeC/Z5OMc5+
+         hLjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796922824; x=1797527624;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mGNKp41dLoQarYRFAgBYgP2W3X2bmSV52t4s/K3ryPI=;
+        b=SG7JjVyM4ZOIVHUCS4sT/9eiGt97/fmnt2iIcCRV1btLNgidYA4ubfitkt00ckVBcr
+         1lBvEHUxLfyDd6UMTAVFVU3K2XCnIMSKVgk5xKK1vGhfzP14KC4AD2prIBGHun7SEWN5
+         5m3jZwHZqnM3IuZPM/4lHiGTB7lg1MPNNLGvLgfkhR7ZSI+YWVbBhNoUiRCvuMP6IVmu
+         2EkgWR+zwlQZtMNQbF/ane2lLjvmjkFIC9Uf18b0QbuY53nHdbuHaGjqtdU3LSb5XYNK
+         SoUZHs1GzJQvHy6k6WtX6OigPFqSqz9+uefLfwGNjyMm4U96W1mj4irhgoQJKH/RUP/+
+         zSBA==
+X-Forwarded-Encrypted: i=1; AL+hErEd6Raq17cbJ677cNlGjuQJdqKTZ49sIuxzdbT5H8tjpz1TjTQ43UxwAcMo5K4OBwfsIfQVBQE28CNK@vger.kernel.org
+X-Gm-Message-State: APuU4Z8OJcuMFGcOvTwUZHuJDAaiJ3RYM6VRMEBpMX0DH3bJ2VpFrCDs
+	bIxw/IyGHKeRzqbIA97IR5pibLBo4VMWPLdf6ZhPtC47CjavQdsy1FcYQxnSMq3s9Rg=
+X-Gm-Gg: AZFdTZeviO90ehUonq0HBwMDRDf8ZEMyzOgZ3wD7pRMTdiDbXrNDCIh0TcyX2bcTDww
+	kvaDfqTq5ALdqfFbD3I936Y6wGnQBnzG7aMT105b3+Gc3QahzVBBA0+gAmfB0xBlB8Tumyumulq
+	R5oRdIIcW1Papiou+WX/SpSsBvF+bHYbqFFzJKdKzlPBNRdQLhzvo5ljTKRVfkcCLGnwFfwqV86
+	HRBcK9O/Lnjc3gg4hHpz16od5ny2V1OHrJhJkMnHPI0kgJHL96WX541tJPdwlGTa5W/giBXauJZ
+	cx6TqHfVdGsIA8s3CETY6TkiStd3K5YQCRqr7HB0lHauueJQo9ftE4lizlz8K9Uv/M/gUTgOryK
+	hSWHWNuDQoujC6tuE0OV8kjVlUIW/zA2RZBi37wfZFh4dV+sqq5rky35VIWPbTl35RgNgmrzNo3
+	l0VhtXRZyW1l1QBAxsAbZsbVqjYDIEPo/v+D5ATiOrbze6HsD6ABGAtUjJILu3crlZh8Le9A205
+	73h7rqb9HymSR9EWOjvaurxVW/czeyrxcH5mRRqv/BWBrC2iCG+L9WDBhNYldradrnSdyPs/DW/
+	KMD3T7AbA5qADOXRXGJWX6cE4Htj
+X-Received: by 2002:a05:600c:8901:b0:4bc:25bd:de36 with SMTP id 5b1f17b1804b1-4bc25bddff7mr8802565e9.23.1796922824007;
+        Thu, 10 Dec 2026 09:13:44 -0800 (PST)
+Received: from localhost ([195.94.148.180])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e28834fda2sm3345728f8f.38.2026.12.10.09.13.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 09:13:43 -0800 (PST)
+From: Andrea della Porta <andrea.porta@suse.com>
+X-Google-Original-From: Andrea della Porta <aporta@suse.de>
+Date: Thu, 10 Dec 2026 18:17:47 +0100
+To: Andrea della Porta <andrea.porta@suse.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Saenz Julienne <nsaenz@kernel.org>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>,
+	Dom Cobley <popcornmix@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 27/28] ARM: dts: broadcom: Set the DMA flags of the
+ HDMI audio channel on BCM283x
+Message-ID: <axreuxCV17YU4GcL@apocalypse>
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-28-andrea.porta@suse.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,112 +113,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next v2 2/8] net: pse-pd: Add helpers to convert
- between mW and uA
-To: Roman Kuzmitskii <roman@damex.org>
-Cc: netdev-bot+sashiko@kernel.org, o.rempel@pengutronix.de,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, maxime.chevallier@bootlin.com,
- thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
- devicetree@vger.kernel.org
-References: <11b112a8-eb8f-4e6e-a1c0-ca4cafc2297d@bootlin.com>
- <0654487A-D8CC-4CCF-A018-104BD84E6D3E@damex.org>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <0654487A-D8CC-4CCF-A018-104BD84E6D3E@damex.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127122236.4976-28-andrea.porta@suse.com>
 
+Hi,
 
-
-On 12/10/26 18:03, Roman Kuzmitskii wrote:
-> Hi,
+On 13:22 Fri 27 Nov     , Andrea della Porta wrote:
+> The upper bits of the DMA specifier of the BCM2835 DMA controller carry
+> per-channel flags, which nothing uses in the upstream device trees so
+> far.
 > 
-> Many devices can function at 44v or lower
+> Request wide (128-bit) source reads and skip waiting for the AXI write
+> responses on the HDMI audio channel of BCM283x, as done for years by the
+> downstream Raspberry Pi device trees. This reduces the bus traffic
+> needed to feed the MAI FIFO.
 > 
-> There are also 24v devices
+> BCM2711 is left alone: the downstream device trees route its HDMI audio
+> through the 40-bit channels, so there is no established set of flags for
+> its legacy channels.
+> 
+> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> ---
+>  arch/arm/boot/dts/broadcom/bcm2835-common.dtsi | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi b/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
+> index 39eea8ce1058..77c7c13014d2 100644
+> --- a/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
+> +++ b/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
+> @@ -4,6 +4,8 @@
+>   * bcm2835, bcm2836 and bcm2837 implementations.
+>   */
+>  
+> +#include <dt-bindings/dma/brcm,bcm2835-dma.h>
+> +
+>  / {
+>  	interrupt-parent = <&intc>;
+>  
+> @@ -130,7 +132,8 @@ hdmi: hdmi@7e902000 {
+>  			clocks = <&clocks BCM2835_PLLH_PIX>,
+>  				 <&clocks BCM2835_CLOCK_HSM>;
+>  			clock-names = "pixel", "hdmi";
+> -			dmas = <&dma 17>;
+> +			dmas = <&dma (17 | BCM2835_DMA_FLAG_NO_WAIT_RESP |
+> +				      BCM2835_DMA_FLAG_WIDE_SOURCE)>;
 
-Are you talking about passive PoE devices?
-On these devices there are no standard at all and no negotiation.
-Theses devices are not supported with the current PSE framework.
-Or are you talking about active PD devices with hardware design out of 
-the standard?
-If they are out of the standard how can the PSE controller detect them?
+Please wait to accept this patch, ongoing discussion here:
+https://lore.kernel.org/linux-arm-kernel/axqVdCya06yQCp6s@apocalypse/
 
->> On Dec 10, 2026, at 21:14, Kory Maincent <kory.maincent@bootlin.com> wrote:
->>
->> ﻿
->>
->>> On 12/10/26 02:11, netdev-bot+sashiko@kernel.org wrote:
->>> Thank you for your contribution! Sashiko AI review found more severe
->>> issue(s) in other patches of this series. This mail is only an FYI, in case
->>> you want to address the nit picks below when you respin.
->>> Low priority / nit picks for your consideration:
->>> - [Low] The commit message names helpers that are not in the patch.
->>> - [Low] Baseline decision: false positive, resolved later in the series.
->>> Pre-existing issues:
->>> - [Medium] Baseline decision: false (pre-existing, speculative, not
->>>    introduced by this patch).
->>> --
->>> net: pse-pd: Add helpers to convert between mW and uA
->>> This commit adds two inline helpers to include/linux/pse-pd/pse.h:
->>> pse_uA_to_mW() and pse_mW_to_uA(). The open-coded mW/uA conversions in
->>> pse_pi_get_current_limit(), pse_pi_set_current_limit() and
->>> pse_ethtool_set_pw_limit() now use these helpers.
->>>> The conversion between power in mW and current in uA for a given
->>>> voltage in uV is done several times in the PSE core and drivers.
->>> [Severity: Low]
->>> This isn't a bug, but this patch only converts pse_core.c.
->>> The driver sites in si3474_pi_get_actual_pw() and
->>> tps23881_pi_get_actual_pw() are converted by later patches in this
->>> series:
->>>    net: pse-pd: si3474: Use new mW/uA conversion helpers
->>>    net: pse-pd: tps23881: Use new mW/uA conversion helpers
->>> By the end of the series no open-coded conversion is left in
->>> drivers/net/pse-pd/. Would it help to say in the commit message that the
->>> drivers are converted in follow-up patches?
->>>> Add pse_to_mW() and pse_to_uA() helpers to avoid duplicating the
->>>> conversion code.
->>> [Severity: Low]
->>> This isn't a bug, but the patch actually adds pse_uA_to_mW() and
->>> pse_mW_to_uA(), not pse_to_mW() and pse_to_uA(). The commit message seems
->>> to still use the names from before the v2 "Rename helpers" change. Could
->>> it be updated to match?
->>
->> Yes will fix it.
->>
->>>> -    tmp_64 = pw_limit;
->>>> -    tmp_64 *= 1000000000ull;
->>>> -    /* uA = mW * 1000000000 / uV */
->>>> -    uA = DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
->>>> +    uA = pse_mW_to_uA(pw_limit, ret);
->>> [Severity: Medium]
->>> This is a pre-existing issue, and this patch didn't introduce it. Can the
->>> result of pse_mW_to_uA() overflow the int uA here?
->>> pw_limit can be as large as MAX_PI_PW (99900 mW). The only voltages
->>> rejected above are 0 and negative values. If the voltage is non-zero but
->>> below about 46.5 mV, pw_limit * 1000000000 / uV doesn't fit in an int,
->>> and the truncated value can be negative.
->>> For example, tps23881_pi_get_voltage() reports voltage in steps of
->>> TPS23881_UV_STEP (3662 uV), so raw readings from 1 to 12 fall in that
->>> range.
->>
->> The voltage can't be lower than 44V according to the standard. If it's lower than that it shouldn't be able to function properly.
->> I will add a check on the voltage read by the pi_get_voltage ops in the core to prevent such overflow case. I thinks this a theoretical bug.
->>
->> Regards,
->> --
->> Köry Maincent, Bootlin
->> Embedded Linux and kernel engineering
->> https://bootlin.com
->>
+Thanks,
+Andrea
 
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
-
+>  			dma-names = "audio-rx";
+>  			status = "disabled";
+>  		};
+> -- 
+> 2.51.0
+> 
