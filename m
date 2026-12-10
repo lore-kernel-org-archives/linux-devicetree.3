@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.135
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796887804;
-	b=xoKk8ENQwtMb5tJViRaMq7deKcxpMupfJYxi+p1BsIjCDK+xaOYW5cQKngxE19DkgcYl
-	 M+bDizo8dUjQT6UIdS5tsIYMz3lSqTPlI/5wUcCYYh1tu/DXZiTksIpS/6dZHVvfcJsNn
-	 cgHWPqwlSeACy3F/ocnJJSy/xPQCMk1UJGcbGexTck91Rm7BaWmrTrUy9+82fDr1iXe6r
-	 XZqBdpSlxvDZHreQhqXmkVCB0OS9ukhu2hryfCSY/IIk0ac9IqS/YlZUBG4qnxxpo21Kb
-	 7ZexvsoxbBh/Nq+aHpv7vj747+EQ5AImNkK4E43Ufn5HJafuk2HxnRf6bPvB1rOL84w==
+	t=1796887805;
+	b=y5hi0CA1+R6slhMcoaOBhbM66uQaUz7+xKcfKKlHRyELyEgbJiSUNMpMw3qx9I6tcXIO
+	 17V8gaJEQpx5KFsT+bnBN+kJuw5T0+byp3gbB8vuOqLLtw9uf81iEBYspKJDDrVNf7Acq
+	 Q7ek4jfLTRllctkZUZ3J1Uxwa2X/o9466PvvxEEZ94r6FrlgQFRBvokU4QDJE+676wIe1
+	 GOfqQHHNaDjDDqexqv3PIcRzzf/wUNP9NEq8I2J/9m39boKxT1kQnkwCdl830cOr3tJDx
+	 hdC+XYCy4B4BqqCaP3JhLzaukiFso6O7TPBxIQY6vcvlvKkrTvSy0YPdQ8VVFMaebTw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796887804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796887805;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iELmLTb2VNfnpRORZv+x7h08DI3zMzNecSenUheP1rw=;
-	b=c2mCbNgOggch8eDiTBEaMWq5Xb2grBo1Il3kga06xlRECBXmGQnmDkiIgYvQ9orvXa0i
-	 E4hvJAdjJgU1sJWSn1FbVoU5y6Di2LYQLpaQDC6e5Ey+hXpVSvx9pnXYN70n3+Qk6rhN/
-	 f3X+YPeVJk5SC/CVjLAah+ZJohW1xiER7uggZll7nSnbzmGhpJ7MtXS7/QQoQSlkLylP1
-	 kpSlkmQGzsSWNqKjbSGpKy4yS6FT+xmZhiui5wGXhr3uUKBOVdtWveR8Vgpjp3LUga8Y7
-	 4Bwd/KwRZbYYdqegsmwknr7Qs3iUr7Z9CzMAZSm7Mr/RFqFB2r1TFZ60R5tu30gIrnA==
+	bh=XN6M6C+StdludO6q3HsAr0pz5ww6Hm7BV9J0QoRiY5w=;
+	b=ugBSt/xMs5Jm4CE3L5utu6GJUWdwA/CN8oF00iiWJqFUriUQwilAB3EsowDN4ccx/Odz
+	 HVA0iZXsdIDukQFIHASkhq9vKpQiq9vylgJxHj9nJi+bnX5UcN4rglvJwmpVYGWJkYfhu
+	 sHbdmSJLc5AOkm0ilcUPiL1GaiMbFci2RFrRhRndw1NZnIUQ+enUXhsmGcu4ji0ZM4eHn
+	 rPABdOO7VWpKTLjwa19RjgNJXBNsnn/+vi15FiCvFD+qAguHb5Q2fOBj2rtpgPtkZdA4l
+	 4zApNzCinXxr+8ify+IDfel8kd7TvBl29KmSM0PFJp9R0RtC9yiEkHRSlRZwhb0j1BQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=valinux.co.jp;
 	spf=pass smtp.mailfrom=valinux.co.jp;
-	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=gzV2mmQU;
+	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=PzqJpeAR;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.135
 Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11021135.outbound.protection.outlook.com [40.107.74.135])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A18EA606A325;
-	Thu, 10 Dec 2026 07:30:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A18EA606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 057BC606A331;
+	Thu, 10 Dec 2026 07:30:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 057BC606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=gzV2mmQU
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=PzqJpeAR
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ILFLmXo/uFJ7lBcvOGBD7PL/fF5EQAz0N1KhW75MhQ80vMItxbVMpcnMehV6A8cfV29uTBeSrKi7ZRJlI7GEqHjX6PInPBz28VaPJYqzN8kPWV8VY2ce3b92XayptvDEHwOn8p4yKCbk2EvynmTztCJyXIeHwrhebPeWp9FdhMD38HPb27E1SNHcO2sJ8z0oojdh3RB+mywCvbIVrYmR4ENExAHx1WMLoN8e1DBSYlZU5FkM0ACqkLYuE67ElvE7RpazvBlc7xcgfkdV8N/s6LykoSsmZj+b4HuxZG25Efz25ieXq3ur8sE7YFMzOglIt1ZI5s8ES1d7RjOzzinDYg==
+ b=QhNA6BfSn7rQmBKFFPacVwnllOJa/2VZ14Fmd8T7nN3MpeDPbbsYHwCmOTfX9qCWEnnjunvR63Ej/BggGhpeKShS5tTwCaH3GoKzMYuDi9JlaGORsWTkPW396L7bxTrtg9er0o5ZYI+4hTXwm0XCZbSUIJT7DFPrmMD3kyUEPAhA3HF1Q+4FU3eP32PyLmbJ8bsVfDird30Q8r3dZ6nwPxUsLXA67ERrgIYbvHCS04j0xFP5mGeYCYniWyHKg/g7dd0jMXIGX+SmIgsrrBXhCpoRFT+YZ3ejqRsS/zjxMTkuxSuDLqulheiSC/WUYfTWl6clTHjHX6PyCiAdB7Cw5A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iELmLTb2VNfnpRORZv+x7h08DI3zMzNecSenUheP1rw=;
- b=uVz0nMJyZxIvfwEB9t9PNtEt6oJVlks3cU3RLFxVWgG5wMubJD6srJXmME5nQ3Pytb/PDr/GxPRwWzEtdF1unjq3JHxaEG69h7vm0GavtUyDmiSSSM72pqlo6svNtTyp+IpsaalIPYn4mfe3x4kHqKwOSqhco0TefS9NUO086honY3tqE2ikZ6+1H8mSgidDSHktdL59qUqVn0fx3mi4/u/EKmoIN461Ucvzoe3KWlfzuSOywWUMKGEeCPWouFKQUG/A86vnSP+ui1YCTB8lhqO27a/6VvBoG3UXD6lGU8QsNbvTpieppiMxxAv5iFfzI2UNMTpwTFI7KrF2RgTG7Q==
+ bh=XN6M6C+StdludO6q3HsAr0pz5ww6Hm7BV9J0QoRiY5w=;
+ b=F4gfXLDs+y3phKGudzY53GvIFqhUqBGV2Rk2kMj5pm6/qMahaMztriN536cU0/AUzNIPU9upyuSCn3jLkSSOB2QNC6QGvpgzrinGNLiZizmGL9L37qZuJ6+q+hnG447Vm/blH9HnysNEL09tD640pLK7ZAQYY7UDarm9/x8WWPYxdmCVNgP4OsbLae0ot+6Rw7Bn3IKKJ5k/SSiyuW102OWmXftyVrERpz7dW7oYsZ7cFDEJLUPw9sYtIqP6TFXz7qHwJZ7pNPqOKgtIad+EvebS8ZZU5IULtzmqAw88vhsmJyV/sBQoXcbcra+6f1xNMPznnk1Uk0/lxWVAhdHjIQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
  header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iELmLTb2VNfnpRORZv+x7h08DI3zMzNecSenUheP1rw=;
- b=gzV2mmQU+m2na9PUyDJpsSu6ZZc5c1WvMcgAlBxaucSZGXPvikCEyY/Z4DY6VwVagvoGhKBOxvH1sfbNZ/KBGodt6RhqCvUFJmVKKAqZnPSc3C7NGxP35se0lER11mT1+8ogRbbSMmTkSjKyWQmCBqHFv+Q6BpJa5jhB1haorGw=
+ bh=XN6M6C+StdludO6q3HsAr0pz5ww6Hm7BV9J0QoRiY5w=;
+ b=PzqJpeARcpKrUwksAOjfIKIJpgvBMvIM5gFcx51zT2tQ6ZE1bEuXWPUrHWgh6YZsLv5y+Bmgk7HSBJSUkCzXlEMp/0HENdTUoqVS/njeNytL8oe4xsb9D8MHE6HcTTxjlxnIRaoDRTi/0rlDDIq1qrOK3ZPM9cCGatdKtQmkV68=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=valinux.co.jp;
 Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
  by TYCP286MB2146.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:158::13) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 07:30:00 +0000
+ 2026 07:30:01 +0000
 Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
  ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
  ([fe80::cce5:2aa8:53f9:dba9%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 07:29:59 +0000
+ 07:30:01 +0000
 From: Koichiro Den <den@valinux.co.jp>
 To: Manivannan Sadhasivam <mani@kernel.org>,
 	Marek Vasut <marek.vasut+renesas@mailbox.org>,
@@ -96,16 +96,16 @@ Cc: Philipp Zabel <p.zabel@pengutronix.de>,
 	linux-renesas-soc@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 01/17] PCI: dwc: Add Renesas to the RAS DES VSEC list
-Date: Thu, 10 Dec 2026 16:29:35 +0900
-Message-ID: <20261210072951.3662349-2-den@valinux.co.jp>
+Subject: [PATCH v7 03/17] PCI: rcar-gen4: Check live link status in link_up()
+Date: Thu, 10 Dec 2026 16:29:37 +0900
+Message-ID: <20261210072951.3662349-4-den@valinux.co.jp>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261210072951.3662349-1-den@valinux.co.jp>
 References: <20261210072951.3662349-1-den@valinux.co.jp>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: TYCPR01CA0185.jpnprd01.prod.outlook.com
- (2603:1096:400:2b0::11) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+X-ClientProxiedBy: TYCP286CA0116.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:29c::8) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
  (2603:1096:405:325::11)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -118,85 +118,133 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|TYCP286MB2146:EE_
-X-MS-Office365-Filtering-Correlation-Id: ffa8437b-bbff-4cff-d3ed-08df568f6522
+X-MS-Office365-Filtering-Correlation-Id: f33846b7-038a-40a5-beaf-08df568f6688
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|10070799003|1800799024|7416014|376014|23010399003|22082099003|18002099003|921020|10067099003|56012099006|261022105027099003|261026140227099003|261026121527099003|261028144727099003|261009223027099003|261021121427099003|261102123227099003;
+	BCL:0;ARA:13230040|366016|10070799003|1800799024|7416014|376014|23010399003|22082099003|18002099003|921020|10067099003|56012099006|261022105027099003|261026140227099003|261026121527099003|261021123027099003|261028144727099003|261009223027099003|261021121427099003|261102123227099003;
 X-Microsoft-Antispam-Message-Info:
-	BmlTUIpOazq79yyDH9U8kJJe7D8OTk1gC0H7jYFj24nVueeRD3kMez+RcjBwgb1CHf4Wd3K/ll5eZY4wb5aM6jG2u08x8r4JAmzyNfXN3Crx8YxV9r1lSqQOSlGT2+ODQHjDQ4aFS+Cikwh6esllgSrPWTjmbhV/N4tLVIIdhHAMc45jeGlkhyZ9ZU28WQaKRvdlJDQ4SMUR9irX9b/tD8Cqb7FdaI4nuwShOZ14Z88qcxaeCL9/NyiHgpeyP6SQF1fbooAjiGoXfg8DBW/mwelVv9xqyej3f2bl4GVVa1cUcDaVLmGVuVsbQLj/Lhl8O03H3ADrPGRl4BOZH7ueFS5xnIbhQqGp+IE1oh9DsVu0SoIXH5vwj48/Fr6LZjBK4Q06nYarNHn0Ui/EJc/H2u7/qlj2sKoL905ZR7yPA5jp93hJvjkidYCoEd5flm1gUvrIrWiC1ecpDgi/U5pxFcxzwq9i6dJTGeZJjdgvbk1SpDd+0RS5DJ+Sa0gcmuYgG+EPCpkRmi6bRJvYcm/S3PRhD1kBGoL3XnGRoLMfkYEPaIGrrVQjPDDKv9LNtVQYrlC6SuvNDvDkMbwo5eXRGdr2tGleLcTGxIRwAI4969ZuL8YYHB7qgoF4G4y/wbwE44al6Il61UhHizcoWu9xoJXXqLA3Jy00t9R9KRLPV4pzQySuUpPGb9fPjo9T+sg4ZNpGF9BatXEfJZoceCpcHw==
+	fDhN2Tm6gpzCXI83cGhvPgBrpuAnV8lpKZAjdnZPlZFy02bwhm9D8r3pfUjSucKcQV8SMYXWuGWN9qblROdrP1f8HS0QM+ubR80RRKBSlNs7p9f3woqSidCtRRWrd89VoSHQB/NOdpU7zdnil1LoHn2tHG8gLaXdWyWyqb6xJKio1hcfQng204Q+bWexJpOorhQPRk13M0MmRVwSaQ7IeM2V8vNSTJSnjNmb+x9cJfbnfqaOe99fAV58sFE79HrziZ6ZdtejLkoaeN2vnuMvEOOCnEIqjaHaaEsy3QodBUKHD53jE9sRhrWR9FmHx65FvSwoen6GC9DP9wwkQyRHE1qFGQH5Tc5YZqaAqVqv3gyKJIo51xStKDFZcnblmri2cLh7GlIurtGv23hDXR04rlQOnvOKAJSdBK5zLFiCVsZHELwJ2OZEYGG0bi8zg9k6aMHpF1ZqvlfJWBpslCrAgcq6pc4sgCQ/9V/P2/7WYuvc/prZUU1GHrgloL8PUPj6aHsKew3aSpAzkVKXq2buiwNm3ZI/CmZLYgGUZJnSd2PqZNwzIdc2RLa0fdGy23mH9KwaXuCA0az5U1NuskpQlNRjxGeT7zbQqeNsJt1gXCJjDSzbW/T3gqmHJm3NIQxHPvsqkCOuVVgFLfFgmfHPTNLmEOt9cv1miOqRcMNGCLawrczG368ggOhUkjb1zn5g6lofIGwKCbxXM6W6av4sqw==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(10070799003)(1800799024)(7416014)(376014)(23010399003)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261009223027099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(10070799003)(1800799024)(7416014)(376014)(23010399003)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261021123027099003)(261028144727099003)(261009223027099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?ooHsZbsJ+J6VD4s6AdLsTK4HVXc3WVSzkZYtENnSRsrTT9xvqfCkarWh5nhm?=
- =?us-ascii?Q?Bn72Zd8TaqB0s2RSWIg9HSnG2QgqSh1Os6tqPheSdGAVGYXK6ZKRwzv9bi7N?=
- =?us-ascii?Q?3hVhYWcKkF3lw+eoF4VWOaLKniGOvkN4XCv6C4wuaKKWJkbZ4XmRyTodJHq6?=
- =?us-ascii?Q?IfvnaDr4ZK9yyu9ltjJQZkZiNB2E/XTVPg8yut2kqLNCa+tvxPlk50mRViD8?=
- =?us-ascii?Q?OencfGecWH7uSVJs6Hmri1W5JbSS+PsynckPvDjW9Fd44s1riNX8w2HAn2NL?=
- =?us-ascii?Q?HKeq+lRnZ9gpRgasA3D16+5DphCFvbNeGAjHVxABXxGJBMEu/3PM+RKFgOYE?=
- =?us-ascii?Q?AyWbWj+XEeiOKEYHfA6nEfY7ZijFIpBOZ8WYIwcPUXxyUWnK1+mKs6iPMHhT?=
- =?us-ascii?Q?015WN0qBxwD7mKAnFOChrnrs4OEqjKB0XThHXc9G/p74N+QlIEuekwdegfMj?=
- =?us-ascii?Q?xmY7XCBpvMQQIPOgC0JP7cuF+VdW59koZY9SO5pSNIqlZEIxGc7RdY/Y8k7/?=
- =?us-ascii?Q?UTaHv6aBPSh8PpLVu+4xSS8AwYOEAywNM/XyqRZGQsfzRliSr5qy+IEZ1WSo?=
- =?us-ascii?Q?RZwHBrrX4sFiNw+JTuNEvT4w+cbl+dyPEOVATvNoDja78x0pk2FQjo8jSObk?=
- =?us-ascii?Q?cgjDQqQF9NMuJf1ibqqhRdcVYLfcYoWpLCTHg0/5tZjszvRYpH666zpqhcBL?=
- =?us-ascii?Q?kD7LIKQWBWbi3pol40X1Rr01l5N2rr4c1xflzXvh4Ep1Uqky66rKDnoINdqg?=
- =?us-ascii?Q?nh+8keWYO0i1UwwfhkQSEF4b5L6TmPRLj7BL23RoRoRTqz70sXMOU2XuPiQ7?=
- =?us-ascii?Q?uSss7A6GGsU1fAI5BwgizSFTPe0oOksE3rfQBOKOc5zDJFJNOTj1UBEy5OOm?=
- =?us-ascii?Q?+L2J9FBlVPhUd3d4DIL1a5onaQy4GOPS08SAysACRSRwCF6gGS+ikHkp4NPI?=
- =?us-ascii?Q?jRBTwk1PHMpaOv+Ubj0zhsRyCE3dOP9gGi5jewDnRkErcTGqRVZVy39mCKa0?=
- =?us-ascii?Q?j9Adryg6KxLisNY4SuIeE8g8MeeCd3JwdSgaVFiR7oeGj8HJKPUlYb0xEihl?=
- =?us-ascii?Q?EVIWZnRjIOyAJi8VfCE9ZFAv1AFLbJZ727aPGvs9EYkSYMm7tP9rtyg6kc29?=
- =?us-ascii?Q?TSvZT8mz1OEnz6ri6J+v0HA5Ies1ykPHaOT2Hr5fIvurfx45WCV8IUTFYeEX?=
- =?us-ascii?Q?Akzoq2VQBx5lypYxI4Mmw7Fn/MFx0MrobbS3951hOWVd2unpgBJaVPJBEqUV?=
- =?us-ascii?Q?QOPnWHnuKX3XCkKl7ihXIKaAsd4SBSBp9HoMaCwOmk0e9841lRPajkPMoXxq?=
- =?us-ascii?Q?eyocK14ToLi3p/4RrpyDLOAg89VIGm1MlwGopLXwwBsTDpGgG3wVGFdZnTXi?=
- =?us-ascii?Q?OBhigCWwuUfHor4YVMoKXUrxv2xCXV0H690/vz/+QvQB0RbPcCSqdiKE5Nnq?=
- =?us-ascii?Q?yER6skUucme34qSTQGe3Ybe34fIwAD2DRTq/VoWZ9RI1U2RKmwPaaVxbSOi8?=
- =?us-ascii?Q?weYo+JOmFzt/FpFolre9HdcVLbMDZoVTmbi0GW/Hy9lUmR9EX6y9PEcJDmrK?=
- =?us-ascii?Q?i16EQax/LutlqYe45cA7KCF/uKW84ytvTl3CbUNkmDditOSV3ufo9gvLpjjc?=
- =?us-ascii?Q?fU+NR6TmEKotLVwpkofbj2AIHY4KxjEHSrqbTV3DRp9KpkSslSI0J/zF9Adf?=
- =?us-ascii?Q?Gq0FmzQlwxX9RV5KPXmwDNVtR7V9bDnm0cmsrZJs4ww43r/FM3552X86afmf?=
- =?us-ascii?Q?nj2kHDdOsOBi0mBNqphCGjXOnqROdHuqZuFgEVUZ+Zai4xKITgIN?=
+	=?us-ascii?Q?AoDDreuHXNoW3SiwBr+kRLPyiWhlgF+6ZACjz5jM7fyaNX12YCDkZZVn9JWe?=
+ =?us-ascii?Q?b879MAMKTJ/6dw+lWH8mokVvWi33eEDR6MVtkPHUq4Ll8YmYwbU8OljP7hzo?=
+ =?us-ascii?Q?XhZRQ2L8Xb6xwddEFyJtmGWYeUqaISJv8FYYhZUoqD2j/IhRY1fis0kgMTfJ?=
+ =?us-ascii?Q?uAjDbnGZkZ3KmcK4PE4EAtKRuNsLIxq6eJXcSC3xM7tFG96/LL9cfzj9OfWZ?=
+ =?us-ascii?Q?9HsvJFKeA80MHMcJuk8M6e2HdQCHCD2IFU1Dhmp+TlcctrEDS2WX+rq3LvWZ?=
+ =?us-ascii?Q?g+gxna7DeS74lpJh4tTzwJ2/JuypYJU/9LQeW38GWZFH8EqyvGv6GcV3W/cZ?=
+ =?us-ascii?Q?GUjFvm3qnyVWcu4qr81F7LHKstMhcxfiMEgay/pCCKbbsjvjlNOUmwbJCX10?=
+ =?us-ascii?Q?vLbAjQx0RgGcIT5R0SAbg1Yk3x5doWVMKneEhfJOLF22uGXMu9/uXsA6MbqU?=
+ =?us-ascii?Q?Y4W1N2NxRDQ9R/Oveyiuo+Pvof+qwXTv6Ntogpx6uHN/vuLBnDaVhT85U5NK?=
+ =?us-ascii?Q?gp3/bikHYEdlyABGNJbdrpOxhbA0SETrhEDBSXwlze++aSD/TDSLU3JWKN/f?=
+ =?us-ascii?Q?wpatf2R8TqUh92PHZ6cU+QoJhZd/Jh5mPMnrd66pmYAnQnK9A68HI2WlLiPG?=
+ =?us-ascii?Q?EyAMR6Kl6+2sea7yx+KAT7v9nF1pdpbbLbQ0kUmRACPF6d5Ms4qk/rCakpm3?=
+ =?us-ascii?Q?MnBloga5Sb/lruHEGnHgm6Ka4C8Ar1R/pWel29P3++IQzgEO5Wxv4ImBG22v?=
+ =?us-ascii?Q?66Tr1KcGJvz7PgrMZHPC94MUtnjzr3rmyW7a+ESJ7aZ7AOVwPxGAxaqdTN5f?=
+ =?us-ascii?Q?zbgQ5dnTjMLiTuXNu8pyigUhdZEWXSZaL2yCTTlClJa+VQwPl+ejYTOTVyGK?=
+ =?us-ascii?Q?AFJlAVvBReV24rkXek2q0/KUIPbtbTaf82CJdD5n2xgb8xtoHXI4R1g8DBJl?=
+ =?us-ascii?Q?WWsnKgYGZh8AT70soUaKhCk9ibyll6ZsYQsRU0YirWr5Bf5r7Vy0+I/f01ui?=
+ =?us-ascii?Q?y5fnV+opS/yVAPhZJyxY/SS5cf/WF/dQxNn20lao5271Vyz1z4e3yH9t7JD6?=
+ =?us-ascii?Q?W6WsBdfyebEzG7ZJ+WlPahf2A6BqisASaKEgTwCkQQQg7sYLpUm4nDjFRuvE?=
+ =?us-ascii?Q?wCyCc214IYNQtbShoK3Iw7+u/AFbo2rL3/TLfXTQ2UukQNrLe4SsE6wUW1+9?=
+ =?us-ascii?Q?WDreexdgOAIbkjScMmU3KxIfXo/NtrLlcXsffJDSj/fEOGn33cFd2l/bAybP?=
+ =?us-ascii?Q?HRiTXYL4z0yHqhVcAym1L8RQlrfRPpFQdnRhgZvlj2ej+it7LByY93oSgepV?=
+ =?us-ascii?Q?0BK6/r4y7TV7LJt6gxFcpUc0peo25dDdADk1pYmKrCfbG2AOkxN72TnzoXeB?=
+ =?us-ascii?Q?O6E86ZwD25qbR+GmRt3bIqnhPSiQAwVDWfguKGsSbgC7yAnTiT2qa9VOrr9Z?=
+ =?us-ascii?Q?713Bx1E35Ic/ZpH5zxGOC+a3SbNjdr7UXvKshstK0bsGQl7GeKKCI4WzNiOX?=
+ =?us-ascii?Q?FbuPSFPJ27jG34P4TDfB3e6pvkjP0+bBrH27DpmFInjfULBsRwFZEyWbpllI?=
+ =?us-ascii?Q?0grbJ/PWn7A3s+b7qgwUlFD6p7oEFOAspK72CeVTJedGeDM5DvOFU5hXol/L?=
+ =?us-ascii?Q?F0JHCjGuVUmgcqiZm2OuqzCW2SBABU0YqK75fXxd4JRq9e+9SMUh91dILqv6?=
+ =?us-ascii?Q?o1znYhvdJXois5rC1ngrqMiKCTypZRsN+bP4rFImSGmTCBV/gmYL5vrBV19w?=
+ =?us-ascii?Q?yUaPj2NrkG95/jnik6Z9VxSSiw15XuwlkdlpL4nAnMlbmoeDicbs?=
 X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: ffa8437b-bbff-4cff-d3ed-08df568f6522
+X-MS-Exchange-CrossTenant-Network-Message-Id: f33846b7-038a-40a5-beaf-08df568f6688
 X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 07:29:58.9342
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 07:30:01.2105
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +uy0h+KrXkdCwAVQxMP3CTvaObxJJoIcRTXTcK5thXtxCvwIsBKCbqt7pvKZO7VaUhh/xJzNKLO1T+Bt+IPFuw==
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2LQKoJwFxpu9QKUwtEYxAoklrefGWUAKXfR6+XwA86KuBrYcsUlsnLIEUdv05cbe0HBbHpME57xs+LRC4hDk8A==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCP286MB2146
 
-The Root Port on R-Car Gen4 SoCs (DWC 5.20a) carries the RAS DES capability
-with the stock DesignWare VSEC ID (0x02, rev 4), but vendor ID 0x1912 is
-not in dwc_pcie_rasdes_vsec_ids[]. Add Renesas to the list.
+rcar_gen4_pcie_link_up() checks link state using SMLH_LINK_UP and
+RDLH_LINK_UP in PCIEINTSTS0. However, these bits do not reflect the live
+link state. On an R-Car S4, after taking down the endpoint, a link-down
+interrupt saw PCIEINTSTS0 = 0x20a000c5 with both bits still set. Even
+after resetting the controller with the LTSSM back in Polling, they read
+0xa000c5, still set.
 
+As a result, dw_pcie_link_up() keeps reporting the link as up after it
+has gone down. That defeats the check in dw_pcie_other_conf_map_bus(),
+which is supposed to stop config accesses to downstream devices while
+the link is down, so such accesses go out on the dead link and stall the
+host. It also makes the callback useless for the link-down recovery
+added later, which has to wait for the link to actually come back after
+resetting the controller.
+
+Keep the APP link-up event check from Figure 104.5 of the R-Car S4
+reference manual, but also require PORT_LINK_DEBUG1 to report the link
+up and not in training, through dw_pcie_link_up_debug_check(). The
+callback then rejects a downed link even if the APP link-up events
+remain latched.
+
+Clear the APP latches before enabling LTSSM to discard events from a
+previous start, and only read them in .link_up(). RC startup uses
+dw_pcie_wait_for_link() to poll the combined condition.
+
+Fixes: 0d0c551011df ("PCI: rcar-gen4: Add R-Car Gen4 PCIe controller support for host mode")
+Suggested-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 Reviewed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+Tested-by: Marek Vasut <marek.vasut+renesas@mailbox.org> # R-Car V4H
 Signed-off-by: Koichiro Den <den@valinux.co.jp>
 ---
 Changes in v7:
   - None.
 
- include/linux/pcie-dwc.h | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/pci/controller/dwc/pcie-rcar-gen4.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/pcie-dwc.h b/include/linux/pcie-dwc.h
-index 097e806c714c..e5693895dbd5 100644
---- a/include/linux/pcie-dwc.h
-+++ b/include/linux/pcie-dwc.h
-@@ -38,6 +38,8 @@ static const struct dwc_pcie_vsec_id dwc_pcie_rasdes_vsec_ids[] = {
- 	  .vsec_id = 0x02, .vsec_rev = 0x4 },
- 	{ .vendor_id = PCI_VENDOR_ID_LECARC,
- 	  .vsec_id = 0x02, .vsec_rev = 0x4 },
-+	{ .vendor_id = PCI_VENDOR_ID_RENESAS,
-+	  .vsec_id = 0x02, .vsec_rev = 0x4 },
- 	{}
- };
+diff --git a/drivers/pci/controller/dwc/pcie-rcar-gen4.c b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+index e3807da316c8..1d37b79fed27 100644
+--- a/drivers/pci/controller/dwc/pcie-rcar-gen4.c
++++ b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+@@ -53,6 +53,9 @@
+ #define PCIEDMAINTSTSEN		0x0314
+ #define PCIEDMAINTSTSEN_INIT	GENMASK(15, 0)
  
++/* PCIe Interrupt Status 0 Clear */
++#define PCIEINTSTS0CLR		0x0340
++
+ /* Port Logic Registers 89 */
+ #define PRTLGC89		0x0b70
+ 
+@@ -120,8 +123,11 @@ static bool rcar_gen4_pcie_link_up(struct dw_pcie *dw)
+ 
+ 	val = readl(rcar->base + PCIEINTSTS0);
+ 	mask = RDLH_LINK_UP | SMLH_LINK_UP;
++	if ((val & mask) != mask)
++		return false;
+ 
+-	return (val & mask) == mask;
++	/* The APP link-up events remain latched after the link goes down. */
++	return dw_pcie_link_up_debug_check(dw);
+ }
+ 
+ /*
+@@ -208,6 +214,9 @@ static int rcar_gen4_pcie_start_link(struct dw_pcie *dw)
+ 	struct rcar_gen4_pcie *rcar = to_rcar_gen4_pcie(dw);
+ 	int ret;
+ 
++	/* Clear link-up events from the previous start. */
++	writel(RDLH_LINK_UP | SMLH_LINK_UP, rcar->base + PCIEINTSTS0CLR);
++
+ 	if (rcar->drvdata->ltssm_control) {
+ 		ret = rcar->drvdata->ltssm_control(rcar, true);
+ 		if (ret)
 -- 
 2.54.0
 
