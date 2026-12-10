@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895457;
-	b=yz0seExAKBtEhh3WV3Juhm/JCC1bu9j+FkNg9VGpMSG8tN+U+WL7dgRWrqJnkUB/t03X
-	 X5fLAx2DFhWtISE9sJ6qXLR2ZAdFTi/vuYA5RjXICPyYZje0QOlfbJB77UwwWvAsNMPC+
-	 KAo8DgQ3A8YQPZvVHvhIXBfhAXkETmSUJBFVFlTm/vxYkUWm+CGys0uFG/KCrlLAZe9X+
-	 FLEE/e3fh/sIUN0HS1RQXiOAunKI4kMlfR47gRIaKWBLEXAZtkXsyVy5qfqnqbo8hJg+z
-	 llzt/i3WF+9/iATCXH4DzEYQbFy5iF90IfWZhSEm8qQkHFclrnmMZ9az+YbPvalGptA==
+	t=1796895620;
+	b=TSxA5R9DfZzqhr2fc3X+uOKtNXA30Q4CsWkwA6bp/s8RXG3rgujtvIhz1wVES9SU9Jk8
+	 iKlSkJ6LtaMimxe939v+yOlyGRlnr/3xcnME7N46QNw2Y6x3XWx10UGi2XTcdVICrc3Wi
+	 tTyep9KAQu4XDq/LcArf4r4uzV3Rf/rfQGaMlskGAgWktVB4mYiKjk+2n4cT1jxQseE9e
+	 C3ZkUXi4fQbwwY5fVbC3Oo3VFjhgTiwdip4MZGyVbuaKv0j7ykFHz9W2Gs1Us6452L6B/
+	 H25lEVVf+y5d+ffCX2ZuiemyXHX3FyuC9ozmw8/9R33vzRgKmN1dFvqsZHlXarT6icg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895457;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4zEr+7veoDmdNO38yw0fIBxZ0DyWVgbfc6UmJWGYb/s=;
-	b=fuqh+qXg6AU7vCsd9WIIaXelrjktaJO3aFDSVTOeYhpJAqLvm8+OCDQWeDxFatPe2hk8
-	 T3o1n6MWoRf4ZX2ihR4gYfL2RInR7PpW5i1zWfaE71yfAUNF71D7/FsmQyDqsJOGskr73
-	 V39XSzrjQSMbAKb7kouwlkRrOVsNTjRRAIj3d8LX3LGIpTSf9EqwLZhF/fj2ztRfEwWFV
-	 3hxiDd1h5BB6VtyYR/UN51ghliWD/jSDNjBm3WLtkKftbjI9vCO9bR9ulBOBvDUpXtcu5
-	 +BVjo92oPC5PjhwleOsu/6F1FNxu4h2Hi+WPSzkyHptpD1Y6c1so8T6Yu1A6IuyLZLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895620;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=aFCrw5rWVyguF5chJn5xts/0IDxPYSO7aLdeJyeDWiM=;
+	b=sllQSpN/wo2Kb1s32d+FmjbyUWg4SnWByIgCxp3V5P+Ltc3pGUKO2r1S9GCkf21ABhun
+	 mrv1oXQ148fne42jKYN9g0kSySoI5oq5Wlow6CXVuGCt7rLTTBtRqzUWAyccF/QXgP/9q
+	 +D6GIgMT9mAi74TZ0ynKKpjTwSYiWh4/ENW1uLhX69KYtzuW/tMwS1xMHhIN2oH99U7L6
+	 4JJxoFp2UpzykT/B30fPCPKqF3IBTglOs6czlHr9Jo1evf9vkUaJL3BAiuDU6vIRkwVdX
+	 7DoOt2eTdBqzDAKCOdDqAiSvDY+3CBtD/Hc/pOiC736u/wq2FV9IczViOWar2C1F8pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1Ycr6LA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LY7IcNTC;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46CB5606A31D
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:37:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCC3606A31D
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:40:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FCC3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1Ycr6LA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFFB31F00A06;
-	Thu, 10 Dec 2026 09:37:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895457;
-	bh=4zEr+7veoDmdNO38yw0fIBxZ0DyWVgbfc6UmJWGYb/s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j1Ycr6LAM9y3P+KIMKfy+XdKp2Wr1weR0hdDuJuQKSsZjhoBP+wrggAKHQj4Arc0Q
-	 8dkjPWYn+O+WsAadsW4rOb2YnlBAZg2YWhwaPr0JKwi0i0SlYL385a3mFLt6VGzC7k
-	 UCCf1txAwyrAdtPByGbcG1NGYfyjF0xRUZ71FTBgCla7z8JhII5no8tzc7veC0A9Do
-	 xBFNbNcfvrGDhmdU8XOgET6WG6b5zwfBGICKEoKfBdHJOjuNFEyfSoYN0BD1om766U
-	 MujEk/sX8zNjW8XwjvNu/AQCV2IZUvQHGZh7Asu5g1typjN8ctMsvLigQNFbJQBtaN
-	 LjAb5sQPy0UdA==
-Message-ID: <sashiko-outbox-260694@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v20 3/8] qcom-tgu: Add TGU driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Songwei Chai" <songwei.chai@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210092122.288828-4-songwei.chai@oss.qualcomm.com>
-References: <20261210092122.288828-1-songwei.chai@oss.qualcomm.com>
- <20261210092122.288828-4-songwei.chai@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LY7IcNTC
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 292DAC08CB7;
+	Thu, 10 Dec 2026 09:40:32 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8A7BE604ED;
+	Thu, 10 Dec 2026 09:40:17 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AEAE711ED161C;
+	Thu, 10 Dec 2026 10:40:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796895616; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=aFCrw5rWVyguF5chJn5xts/0IDxPYSO7aLdeJyeDWiM=;
+	b=LY7IcNTCor/rNWZevuxtkiWK/ruYyJLDGvEn/4qW+d9xznKifJe/XVEZHxGDC0kN36PTpZ
+	wdVsU78QRVyOcCLWrcnysD7ZxF7ZY8GznaU3Vu5x+/mHvbpVDjPUQy4MIelVB+rR4XLC8j
+	gvfyGbbtNVj4FJCHGohIn1IHgKcyf+Q28O1tkc1w0iQ3xW9fZLFAf4tAS3uaU29vl+85h2
+	6OM9MKWSLGYFS7Yrsr5MsxRd6aORXLKXQy0syAzc//V14CmoF3Gm2OWO6Own4MiwJkv3jJ
+	1My9IBVTH45sPJRh6X2+8Lw+SEQvzYfiPx6jpwTMYQZM1CCYfISZYAaHxMXa8w==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Jacky Huang <ychuang570808@gmail.com>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>,  Jacky Huang
+ <ychuang3@nuvoton.com>,  Shan-Chun Hung <schung@nuvoton.com>,  Avi Fishman
+ <avifishman70@gmail.com>,  Tomer Maimon <tmaimon77@gmail.com>,  Tali Perry
+ <tali.perry1@gmail.com>,  Patrick Venture <venture@google.com>,  Nancy
+ Yuen <yuenn@google.com>,  Benjamin Fair <benjaminfair@google.com>,  Rob
+ Herring <robh@kernel.org>,  Krzysztof Kozlowski <krzk+dt@kernel.org>,
+  Conor Dooley <conor+dt@kernel.org>,  Arnd Bergmann <arnd@arndb.de>,
+  Thomas Petazzoni <thomas.petazzoni@bootlin.com>,  Steam Lin
+ <STLin2@winbond.com>,  linux-arm-kernel@lists.infradead.org,
+  openbmc@lists.ozlabs.org,  devicetree@vger.kernel.org,
+  linux-kernel@vger.kernel.org,  Krzysztof Kozlowski <krzk@kernel.org>,
+  Conor Dooley <conor.dooley@microchip.com>,  stable@vger.kernel.org
+Subject: Re: [PATCH v3 0/5] arm64: dts: nuvoton: Improve MA35D1 support
+In-Reply-To: <ae2ac3ff-d009-4855-bfad-182d279f3cb6@gmail.com> (Jacky Huang's
+	message of "Thu, 10 Dec 2026 13:47:56 +0800")
+References: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
+	<8a7594228415300dae98b6cbedd7f748a5c10d8c.camel@codeconstruct.com.au>
+	<ae2ac3ff-d009-4855-bfad-182d279f3cb6@gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 10 Dec 2026 10:40:04 +0100
+Message-ID: <87ecbp1nkb.fsf@bootlin.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,122 +83,34 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:37:36 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] qcom-tgu: missing pm_runtime_get_noresume() in tgu_remove()
-- [Low] MAINTAINERS: QUALCOMM HARDWARE TRACING DRIVER entry out of
-  alphabetical order
---
+Hello,
 
-commit 4c3ce9bdeffe92df0aa3c0483ea59554ec0af30e
-Author: Songwei Chai <songwei.chai@oss.qualcomm.com>
+> I noticed one issue with the ordering of patches 4 and 5. With the
+> updated clock driver
+> in clk-nuvoton (4154c8b3d3bc), hxt_gate falls back to the registered
+> clock name
+> "clk_hxt" when the DT has no named "hxt" input. Patch 4 removes that
+> output name
+> before patch 5 adds clock-names, so hxt_gate can be left without a
+> parent at the
+> intermediate commit.
 
-qcom-tgu: Add TGU driver
+That's actually right, thanks for pointing that.
 
-This commit adds the Qualcomm Trigger Generation Unit (TGU) AMBA driver
-with basic probe, remove, and sysfs enable/disable support.
+> I'd suggest dropping patch 4 and applying patch 5 while keeping
+> clock-output-names =3D "clk_hxt".
+> The controller can still find the crystal through its named "hxt" input;
+> the output name doesn't
+> need to change.
 
-[ ... ]
+I'd still like to remove the output name, since it becomes redundant
+once the input is named. So rather than dropping patch 4, I'll invert 4
+and 5. Since the patches touch the same context it's going to conflict,
+so I'll respin the 2 last patches.
 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 3ee846e37066d..b815cc39a11a2 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -23174,6 +23174,17 @@ S:	Maintained
->  F:	Documentation/tee/qtee.rst
->  F:	drivers/tee/qcomtee/
-> =20
-> +QUALCOMM HARDWARE TRACING DRIVER
-> +M:	Songwei Chai <songwei.chai@oss.qualcomm.com>
-> +M:	Jie Gan <jie.gan@oss.qualcomm.com>
-> +M:	Suzuki K Poulose <suzuki.poulose@arm.com>
-> +L:	linux-arm-msm@vger.kernel.org
-> +S:	Maintained
-> +T:	git git://git.kernel.org/pub/scm/linux/kernel/git/coresight/linux.git
-> +F:	Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-> +F:	Documentation/devicetree/bindings/arm/qcom,tgu.yaml
-> +F:	drivers/hwtracing/qcom/
-> +
->  QUALCOMM TRUST ZONE MEMORY ALLOCATOR
-
-[Severity: Low]
-Should this entry be kept in alphabetical order in MAINTAINERS, between
-"QUALCOMM HAMOA EMBEDDED CONTROLLER DRIVER" and "QUALCOMM HEXAGON
-ARCHITECTURE"?
-
-[ ... ]
-
-> diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
-> new file mode 100644
-> index 0000000000000..faa2658cdedbf
-> --- /dev/null
-> +++ b/drivers/hwtracing/qcom/tgu.c
-
-[ ... ]
-
-> +	pm_runtime_put(&adev->dev);
-> +
-> +	return 0;
-> +}
-> +
-> +static void tgu_remove(struct amba_device *adev)
-> +{
-> +	struct device *dev =3D &adev->dev;
-> +	struct tgu_drvdata *drvdata =3D dev_get_drvdata(dev);
-> +
-> +	sysfs_remove_groups(&dev->kobj, tgu_attr_groups);
-> +
-> +	/*
-> +	 * If the device is still enabled through sysfs, disable the hardware
-> +	 * and drop the PM runtime reference taken in tgu_enable_store() so the
-> +	 * usage counter stays balanced. Use the synchronous put: the driver co=
-re
-> +	 * disables runtime PM right after ->remove() returns, and the barrier =
-in
-> +	 * pm_runtime_disable() would cancel a still-queued async idle/suspend,
-> +	 * leaving the runtime-PM state inconsistent.
-> +	 */
-> +	scoped_guard(mutex, &drvdata->lock) {
-> +		if (drvdata->enabled) {
-> +			tgu_disable(drvdata);
-> +			pm_runtime_put_sync(dev);
-> +		}
-> +	}
-> +}
-
-[Severity: Medium]
-Should tgu_remove() call pm_runtime_get_noresume(dev) to balance the
-pm_runtime_put(&adev->dev) in tgu_probe()?
-
-amba_probe() acquires a runtime PM reference via pm_runtime_get_noresume()
-before calling the driver's probe, and amba_remove() drops that reference
-after ->remove() returns:
-
-drivers/amba/bus.c:amba_remove() {
-	...
-	pm_runtime_get_sync(dev);
-	if (drv->remove)
-		drv->remove(pcdev);
-	pm_runtime_put_noidle(dev);
-
-	/* Undo the runtime PM settings in amba_probe() */
-	pm_runtime_disable(dev);
-	pm_runtime_set_suspended(dev);
-	pm_runtime_put_noidle(dev);
-	...
-}
-
-Without a matching pm_runtime_get_noresume() in tgu_remove(), a
-probe/remove cycle leaves a net -1 usage_count imbalance.  If userspace
-writes "on" to power/control (pm_runtime_forbid()), unloading tgu steals
-that reference, leaving usage_count at 0 while runtime_auto is false.
-
-Writing "auto" to power/control then triggers a "Runtime PM usage count
-underflow!" warning in rpm_drop_usage_count(), and reloading the module
-allows runtime-suspend despite power/control reporting "on".
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210092122.2888=
-28-1-songwei.chai@oss.qualcomm.com?part=3D3
+Thanks,
+Miqu=C3=A8l
