@@ -1,58 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897110;
-	b=qlCbe0yWRD2Gi5/sG8d6yNquaPyJlUKHQ+hVm7e8q02DVNNb9ifzN0sNROiGbygiQwju
-	 6CcNmx+XZYgAtGF0MFpm97RM5W6ZcftkektY7hOpy9oajkJ7Tv7pjPm5oFv5+TRLqN6dW
-	 M38+ZEcG//v3kLCy9pdX3gn9kkGboQNMPDKIKV0ADBvxYg9LOV39i/8ZLkrbXzJ2Z6R/8
-	 c8C9E0hMxS8hZhKAN9o9pJo0H5J20KxHSrEYi5VPMklQvZ0baBDkd30Osn2mEVVvSBwdM
-	 P8FiFFVuHwgliAjYHIrMDwDrpqDBCPl6LP5arPzDPCY1gqigjC1nPyHMpoGJUWYyP3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897110;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=qbIFKeZOpS4RFk0g85pUc8h5MAu/5JnEEffmenVqzd0=;
-	b=fBb8q+622mMT2u7zMUgOykqsczBAgmCPFgCTlbbWhv0o7ECXdsBbC9vzL9MEsrpt3NfG
-	 bbcOA5zbgwS4ln8yUHpzdKWEfKeuuvJoEytUK7Oje7W51T/csAaqzRBFz/xB7eC3kOTpY
-	 yJQYYdthi0varrVA3g/IWBTtW2vjm55yy9hm+TLjD8rp2g/CWpJrK35xePBLPppnLtEXx
-	 K8LrT9DdtKGyGJYlhpG8GasVc2wqoB8Phf6KWlmF69WaxKtCKoXgM55CWFZW7Al/JML6J
-	 UKPEx2Fa9tq6RdxXTZkl0qGNG9PXzJQy49DBCVbVemOxEaBDdn3UP+O5A+LLI+PDKYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=p4yegid+;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796897155;
+	b=mdssqhZt/B9DTYVAWKPF9qzhIQ/0GFtjjtz699cniKt6ij/VrFQPDL9bxTTx2m5W5lDv
+	 lTp5BR2Blcz0wnOeYELKqUc8sNEP8nA9JWDKWV+s2SQK0fDX2k7rXeidceCB1MU0vCPeQ
+	 4A+s2ZWvJD4XP3q8kPAlVFrgZfps6mdMYYxYe/4lHTf1cRF2lB7RRwwi/eo7/RoweFxzw
+	 DsrxJ1v039gYI9yT5F1MZhYjAjrBwb9tHrSwbss4Vcqt7C5oFPtTBCEyOrx+7KRxrRP1v
+	 AoA4N7dCHBn/eRNgavPeCcro0gjJly+89p11D7ItPot8RZEpoOJCdW0+LxasHhs+IYg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897155;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SeYN0SDVSRojonJZCH/1HQJTB28T8DlGpzoewiS4A0c=;
+	b=EuLFHNz84EbVUwWPsgOwfElaSZ6m5bKpgWxnmbo9TBJpqXU60OLNi4UZFsvehvR8+9p8
+	 dpNIzL/eqjdFcR7gXdJbcZ3CLF9GUsea1wbntFwICmCXA53VMKtyPu8H4VLM4CUpSZ4Z2
+	 kTFLI9LGITHJSv4Beycjrsk4CiNfgD0uz/IknVc3kXS/Dyn779DYlT8iWLcwlDlJrcBgE
+	 lEaQBGaiSQesLPfwPLFY98csZoG4dYnjZDQG12peQ0N6N0q0k1/BzY/5MkVdFPs7sF9Xf
+	 HN8G1y6dPIt2FmG+iISKnaasHzXG/KWqoChmegRZH2xy9BHNIErh2yVk6JwjLseEj9Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G7QIOw9t;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FCBA606A6A8;
-	Thu, 10 Dec 2026 10:05:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FCBA606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB1C5606A6AB
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:05:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB1C5606A6AB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=p4yegid+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796897105;
-	bh=DhJK0hPOLE+H6MQlILfr/9RORVRtdJ7LPls9ntisDCw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=p4yegid+XcsY5rdeVnEWuZ3Lc3GT/gyJtz2fXXLLs3LZxniZq10pdHFI9CqmBBiQ3
-	 eILdav/aBm3W0Z9xYeph/XBhclYu8ni1iCa3V4A+KNq7uzUhffz2pTe5A8wrqwDzg9
-	 2b4EqBjNuVV/D7A1CJFAtc9tJpEWm+GRFYozb8IZk3EVeQcauebZqMk3pELtn8sg/5
-	 7oUuwtdDhoQcxqDJR6dSCA/W+ZONkhsksqA5EsKBasO0poP71aUbDCG/5+hCcGoaAq
-	 P48/qtHyUOH1YaeqPU5ouqyQLF/vjrs+Hg/G+I9bxF56EJj1Cfm36zzEM/GpuEN5pM
-	 C19r86OuuubXQ==
-Received: from yukiji.home (unknown [100.64.0.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: laeyraud)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 025C917E0B59;
-	Thu, 10 Dec 2026 11:05:04 +0100 (CET)
-From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-Date: Thu, 10 Dec 2026 11:03:50 +0100
-Subject: [PATCH v3 2/4] dt-bindings: usb: mtu3: add support for MT8189 SoC
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G7QIOw9t
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a9be758734so1553041f8f.1
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 02:05:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796897153; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FHvZpII7GCmJ9/OSBPNq7E40SPBd2MiQZuT/eXV3k+tdg+EZJG5RMHCbg3TLKP7x3c
+         bGgkqkTeQAMFMuZjeBIJOonVVrGmhQAutdt9lP6Nv7wiqlsNNHk8ZynhoBgxbAR8c6uC
+         dW53/ZTw09gM09t/swzAD6WJK+KcFAhGScSIWD/CtumTZLG6y1wPRav6mtRqflpmNeN8
+         YdyWJNFKZkxpIUsrKc+5sjBATzsRA3KuNMsssk726FeN9jpnemWiN8EfWyIlMl8vzuL9
+         vulyUeVtRKF2AFFKxUqLhyNWHI4QGggwUbVrNmijp11QWa5PRC7LAdY1qVziY9/n4mVP
+         aBnw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=SeYN0SDVSRojonJZCH/1HQJTB28T8DlGpzoewiS4A0c=;
+        fh=MHE+uflsHJgIKfvHupLlhB1iCgvhxi8uFwdlwGdwMm4=;
+        b=Q1XvXAgJelayWlCyJknG6JIIxRKRtNJ0s8fYuAZfmZYP1Ar2qUDNGR6EkVtG636ngN
+         /RVtD/K/cfpTLmwGYZArk0IGsOVVKyIxLQ/3mlcPDVBceSk3T1Tul5Os6iZSNEWBuPpu
+         2glq601qx3AdXB8NEiWOXN0MKd+fzm5znsUqrlRLNCNfvbTrw3mNWl1I3ah0/E7zcyIr
+         UU4/We5l1S9bPFryAuJQPIEVDX89VN4CiBxbmYoUZeWRcHD1O5RLxV3PmqXjWUO2gaUs
+         U4rk3jJoge+3ZVIwbtTch+0E+e62WAV1erqnAkyFYNvseX+GzI2DwzR6pCm0BqcbgAbn
+         zwqQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796897153; x=1797501953; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SeYN0SDVSRojonJZCH/1HQJTB28T8DlGpzoewiS4A0c=;
+        b=G7QIOw9tALmKNMuKJHxt9OQ3b+GOdkH52ASHHF0m9iEmq+hXzfWkj1gdY68ImukpqU
+         da7TA9/h5TARa5tAv/gzVhDxbhN0cS4icn8kq1KIPZ6CUxy9OKHshNl33LIsov7ERNr7
+         aJwm+2uu0BU3dtaXvMTGzV7JDU/Afdkc6VigNRtKpksqyVqUm8i7o3nfKCj1BvZjL41w
+         sB+zh6MdlUb8lhnxAQ4rCO6b/RnlSrpGHJBVKCwd/9SGK3ZZkiJEWQ7zWDap1q5NpXRr
+         B4j1DGkL8cMI7b68fNab6oCO+wHTOtvfyekHxC4x9X1sxtvNGSSVhFM05TzrgForAZ5z
+         4d4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796897153; x=1797501953;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SeYN0SDVSRojonJZCH/1HQJTB28T8DlGpzoewiS4A0c=;
+        b=Y8ekLgNEjrssbx7nCc+Z4iMVoZZgBTCkfneYj64CSVkwQhOsIL2GoDlYprYHC9QE+s
+         YSegubmsf00UMl+4ARP2OX4gYe8thwIDJ3UByUttgAJqA2wn1tjZX/Prd+qD7xNF7bQw
+         jHcVgvVKcmagDTlLaYM/AsQCJgZTsa6pMlFyWJHjmG42XhLtr8fnAC+nRgeQMMHNNu14
+         fMpoos6d8Wv7oXaXxA8712UWat61OAjuEymSc0pCuw3QHZ/A5NYtMYl8E6Ahla685sc+
+         W1EvXq8Mn1JSuYzkv/WAlGVn/KgkZ1Md+Rmb9+I4U9ZFLFTGMKQN1LI7bZqsBtqk4Vjm
+         CEEA==
+X-Forwarded-Encrypted: i=1; AL+hErFREg6csaDvvKBcj8Gog4VrXtuKBeca5wZtAibysE5MGobMaXlquZxvc0eOn33/M0UbZubpqBefmfZf@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMjzdfoWxdSUPRu4LGX7+VwcqHBYvaIizNTviy5evXcs6I5jnH
+	chpjaV3Rkfrm8T7NHpQDTW1p87gNv1z8VtKuOvA76A8lbsfIGAWqvUcVcYk2evppXHbDJ+OW9wT
+	dnmhximnGnXFGL1kyZncqdfAjHreI8Cc=
+X-Gm-Gg: AZFdTZelkqhn00HR+/AZdHkJMG4H1H6co8m8YEPk9rxdmKaxsd4tadEaTe201Yb61JY
+	k/BajGfXlKR620lrhAzN2EHYy46aQCmCfNFX+xmlH8JlZR2DZCOC/XPpiZgY/yFhzVnvX7K0s44
+	rc44UEnzk/yzYj5q0L6REqL/rmdjb7Z7gxy5powJHVBTDW64jKrsZel/QL/rJ44J4lk1TdKs5s2
+	TQe6Hgt2IsN6um16nkWpAZr/oNjlYXGdkwAZoU5jp3iCPPJS84HFZbh6x7WNDUdApbg6Jpyl+Ns
+	3+3uFUoeL+VMiNfUuAYkYPjczCVTEmVGSChV5kPZKMphgci0ZWPNA/QmLxTAeFHRY61zcFgPax/
+	kTfiVcLpvtgX5Wxnd9c1ToN2UcQqtmf1A5Eb3+gUIjX5kXbNcuFRcRWcNXiwpoC4kapep1pUHpo
+	Bp55mMvQofyRY+F7vSi0SNJfoSAsTt0B/BufwQE74WTlTIC7CD6ZbnyR4ra22wCQuY2OhRxydb9
+	xwZzujeQtL+0N4A4nwa
+X-Received: by 2002:a05:6000:1789:b0:4a4:39bb:970d with SMTP id
+ ffacd0b85a97d-4e040bf6df5mr9322200f8f.2.1796897152824; Thu, 10 Dec 2026
+ 02:05:52 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,65 +106,145 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-mt8189-add-usb-support-v3-2-c013073fe561@collabora.com>
-References: <20261210-mt8189-add-usb-support-v3-0-c013073fe561@collabora.com>
-In-Reply-To: <20261210-mt8189-add-usb-support-v3-0-c013073fe561@collabora.com>
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Mathias Nyman <mathias.nyman@intel.com>
-Cc: kernel@collabora.com, linux-usb@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Conor Dooley <conor.dooley@microchip.com>, 
- Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796897103; l=1449;
- i=louisalexis.eyraud@collabora.com; s=20250113; h=from:subject:message-id;
- bh=DhJK0hPOLE+H6MQlILfr/9RORVRtdJ7LPls9ntisDCw=;
- b=kegGt1Z3kK0hD70LUUn/cwhG7O9i3GTmKIfQ7IMqywQkA1WqCWoP7obw7FZsQyajTnJVW+vJE
- 9GHk7W59bBSD7ZX1qc4LPm4rssdL15b72Y8Nit44zVokvE+JsN8+49O
-X-Developer-Key: i=louisalexis.eyraud@collabora.com; a=ed25519;
- pk=CHFBDB2Kqh4EHc6JIqFn69GhxJJAzc0Zr4e8QxtumuM=
+References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com> <willemb.17b39b0157e48@google.com>
+In-Reply-To: <willemb.17b39b0157e48@google.com>
+From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
+Date: Thu, 10 Dec 2026 10:05:26 +0000
+X-Gm-Features: Aa3M54pQRQtxKX1dm7F85TYiyZU8RAFtkHuFBAB8sNJUzK-Hq6OyuEhvEeQAOKg
+Message-ID: <CA+V-a8sNjJoROvDEaoQDuWZEiig6uJFYJ25ppz1KrGMFhJTH8w@mail.gmail.com>
+Subject: Re: [PATCH net-next v6 00/15] Add ETHSW support for Renesas RZ/T2H
+ and RZ/N2H SoCs
+To: Willem de Bruijn <willemb@google.com>
+Cc: =?UTF-8?B?Q2zDqW1lbnQgTMOpZ2Vy?= <clement.leger@linux.dev>, 
+	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Simon Horman <horms@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, Prabhakar <prabhakar.csengg+renesas@gmail.com>, 
+	Biju Das <biju.das.jz@bp.renesas.com>, 
+	Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Of the five USB controllers present on the MediaTek MT8189 SoC, only
-one (0) is behind the Mediatek USB3 DRD Controller (MTU3).
+Hi Willem,
 
-Add compatible and wakeup control for it on MT8189 SoC.
+On Thu, Dec 10, 2026 at 2:09=E2=80=AFAM Willem de Bruijn <willemb@google.co=
+m> wrote:
+>
+> Prabhakar wrote:
+> > From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+> >
+> > Hi all,
+> >
+> > The RZ/T2H and RZ/N2H SoCs integrate an Ethernet switch derived from th=
+e
+> > RZ/N1 A5PSW, but with a different port topology, additional clock and
+> > reset resources, and different tag control-data semantics.
+> >
+> > This series extends the existing A5PSW DSA driver to support the ETHSW
+> > variant while preserving RZ/N1 behavior. It adds a distinct DSA tag
+> > protocol for ETHSW, selects switch topology and tag protocol through
+> > SoC match data, handles the ETHSW clock and reset resources, and applie=
+s
+> > a management-port frame-length workaround for an ETHSW hardware issue.
+> > The binding and Kconfig entries are updated to describe and enable the
+> > new variants.
+> >
+> > v5->v6:
+> > - Dropped the fixes patches which were part of v5 as they were posted
+> >   separately (and now are merged)
+> > - Patch #2 is newely added to fix module alias.
+> > - In patch #3
+> >   - Squashed the kconfig changes into this patch
+> >   - Updated commit message to reflect the Kconfig changes
+> > - In patch #4
+> >   - Updated the comment to clarify the SWCTRL port speed selection
+> >     mechanism
+> > -In patch #6
+> >   - Added reviewed-by tag
+> > - In patch #11
+> >   - Squashed patch #15 and #16 from v5 to limit the number of patches
+> >   - Updated the commit message
+> >   - Added reviewed-by tag
+> > - In patch #13
+> >   - Squashed patches #18, #19 and #20 from v5 to limit the number
+> >     of patches
+> >   - Updated the commit message
+> >   - Dropped reviewed-by tag as patches were squashed and patch #20 wasn=
+'t
+> >     reviewed
+> > - In patch #14
+> >   - Added comment about TX_ENA being kept set on RZ/T2H
+> >     of patches
+> >   - In a5psw_setup, explicitly set TX_ENA while disabling RX_ENA
+> > - In patch #15
+> >   - Squashed patches #21 and #24 to limit the number of patches in
+> >     the series
+> >   - Updated commit message
+> >
+> > v4->v5: https://lore.kernel.org/all/20261120002549.1908299-1-prabhakar.=
+mahadev-lad.rj@bp.renesas.com/
+> > - Rebased on next so DSA_TAG_PROTO_RZT2H_ETHSW_VALUE is updated
+> > - patch #4. #8, #9, #10, #11, #18, #19, #20, #21 and #22 are new
+> > - Added RB tag from Rob for patch #5
+> > - Updated patch #6
+> >   - Replaced the patternProperties expression
+> >   - Added maximum constraint for reg values
+> >   - Updated commit subject and description
+> > - Updated patch #7
+> >   - Rebased the patch due to previous changes in the binding
+> >   - Replaced the patternProperties expression for ethernet-ports
+> >   - Set the maximum constraint for reg values on ethernet-ports
+> >   - Restored the RB tag from Rob
+> > - Updated rzt2h_of_data to match the RZ/T2H hardware configuration
+> >
+> > v3->v4: https://lore.kernel.org/all/20261104182105.1102555-1-prabhakar.=
+mahadev-lad.rj@bp.renesas.com/
+> > - Added new patch to DT binding to restrict to use only ethernet ports
+> > - Added restriction to validate the reg property in ethernet ports
+> > - Restricted the reg property for ethernet-ports to maximum 3 for RZ/T2=
+H
+> > - Added RB tag from Rob for the DT binding changes
+> > - Added return value check for of_device_get_match_data()
+> >
+> > v2->v3: https://lore.kernel.org/all/20261014131906.990077-1-prabhakar.m=
+ahadev-lad.rj@bp.renesas.com/
+> > - Added new patch to restrict ports beyond port@4
+> > - Added a restriction to disallow port@4 on T2H SoC
+> > - Updated commit message for patch #5
+> > - Fixed typo in commit message: swicth -> switch
+> > - Marked of_data as const pointer to avoid build warning
+> >
+> > v1->v2: https://lore.kernel.org/all/20261001154326.754314-1-prabhakar.m=
+ahadev-lad.rj@bp.renesas.com/
+> > - Added RB tag
+> > - Fixed review comments from Vladimir.
+> > - Added info about the IP issue and the workaround
+> >
+> > v1: https://lore.kernel.org/all/20251121113553.2955854-1-prabhakar.maha=
+dev-lad.rj@bp.renesas.com/
+> >
+> > Cheers,
+> > Prabhakar
+>
+> This fails to apply cleanly against current net-next in
+> include/net/dsa.h:63.
+>
+> Please rebase onto latest net-next
+> and repost as v7 (preserving the existing Reviewed-by tags and including
+> testing details per the netdev-bot+sinfo query).
+>
+I checked against the current public net-next tip (9bdf19a2c247,
+"Merge branch 'seg6-add-end-x-psp-flavor-support-and-selftests'"), and
+the v6 series currently applies cleanly there without conflicts in
+include/net/dsa.h.
 
-Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
----
- Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Please let me know if I'm missing something.
 
-diff --git a/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml b/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml
-index 5de41491f060..1153819cd871 100644
---- a/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml
-+++ b/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml
-@@ -27,6 +27,7 @@ properties:
-           - mediatek,mt8183-mtu3
-           - mediatek,mt8186-mtu3
-           - mediatek,mt8188-mtu3
-+          - mediatek,mt8189-mtu3
-           - mediatek,mt8192-mtu3
-           - mediatek,mt8195-mtu3
-           - mediatek,mt8196-mtu3
-@@ -206,7 +207,8 @@ properties:
-             107 - used by mt8196, IP0, specific 1.07;
-             108 - used by mt8196, IP1, specific 1.08;
-             109 - used by mt8196, IP2, specific 1.09;
--          enum: [1, 2, 101, 102, 103, 105, 106, 107, 108, 109]
-+            110 - used by mt8189, IP0, specific 1.10;
-+          enum: [1, 2, 101, 102, 103, 105, 106, 107, 108, 109, 110]
- 
-   mediatek,u3p-dis-msk:
-     $ref: /schemas/types.yaml#/definitions/uint32
-
--- 
-2.56.1
-
+Cheers,
+Prabhakar
