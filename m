@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917473;
-	b=xKDBsJnECki6wl6E3JqmeyuF1RarOvF2xYSasrilQlKOifBS4nL3/3+KUH9kpyd47bTb
-	 RZbGVLVelzjgj/Ew2F8RX6P8vr9QrTynBN2B9+lWEUa1sCd0W6EHT0l2wVVincWzR77nA
-	 9gxAMv82TcmUh1PIMrcPdtRto+hXZxLQMV2hxMYgqnyNef+V4+pPVoOKBfl9DOF1C2D4D
-	 yUHSJtC5bRBrV9ax1k230jA0Ikad920bw5X3r4ZRitWkBRagfVBX/RGelfU0iCDDZJCmb
-	 LUU3Vw2Yhd3zoc1aZ04NQc6EpiXH9gbTCTW9IApVN+gIQAL4KOCl11U5c4iiTOI0dMQ==
+	t=1796917500;
+	b=EZXN0BIxjBz5Qw8AcaYt9sw8ZNe8KidYPRpMt2cBaW3vHBhThpqDTwb48JIZHGTgDA80
+	 mhWWDTebSiNPt7CCCycGhxBm6nPgkqFWkPzwtHoYR31ySqm/80ZPAvxY3eGXpVQxP5oLG
+	 1VCK2zX3i9xgn1E+K6mXBimlgiboZ3XDDMacy6POS1sjWQ4rM5PDHCt5uqla4PZO1MsWu
+	 PY/zO5fV/6pzOJ22Hutk7nrVz9Q5fAELJYLbjDFOPDNr+n2lPaVCsBdj2rigRnBu+3PMn
+	 QI9y5jpovVRkBGnOSBv85ds8Ev8TpSlqv1tH9v3uSR2FViW6FB2Ij7/dTS7+rWXMQfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917500;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Nacs7ZZQKaws9Yf+YPSOTOlaqKy5Z0sD2PMKo6L8gzc=;
-	b=Jw6caKyG6JSkfOE6qHDrm/kl9cwgbuVLhxB6JAQWxb97Dmif3ZtkSjIfzcccxz6BH3jj
-	 JG6DO9OQQ1izGpRCRZOOd8Muotu6pBOdif39Kmoo9IKv13l455k3aQv+i1zNKxl4vbiho
-	 kkZfeWuZ+yIYtV1y3pF2J98Vs6rvc/8Qd1kQxbDNMzBKHoPFXlgo2sV5A2K0i1cwTYlib
-	 cAeI8NycNdBCACDKDKSqwYZjucXXQctEHYhbv2zy/2JKgaCNpTNJCxtQZgLiAeutkxHXz
-	 xUUc2Ou9TQluTFS3PKHLjGIzdEwP4T5d1WgFE6wgVupT6h9AqyACuCK98Cmu/qDwGlg==
+	bh=3diEMic9fmGGVQBCtpBqTkXzXtPvhzN1s2kZezRrxb8=;
+	b=CRNBGlr8eWet/HRY1YCBC/hwEbT1ZXxQ1DK540+EyG1G2ZteYl1L2eHGJHnbCU/2aGP9
+	 H2H0jRMGn7Qbib6AkFZSHMj58MG41U66VvuiF5aDHoDzdf4U+x5F8bv4sGOR5I0IWZAni
+	 KqKmcqSQYQM1d6Ntb3h003kKVGrfVZwNfcKwHy6itxTviQn2rG+8iuhGdYDr80Qp6NFAN
+	 OcPTwpWeK8rUe9Qw10RAnMk4aIQBglwWD78ak/qeG2l5/tbDR5PV12utE+4UPj0E+EFB3
+	 xPJ58K/Q/VcRQTDTrHugJxwF9GLOYekMKdReEajhFfqeKHRDw7vw/j6RoYKm9aYP6ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTzebf5r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUBH9tNU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2639F606A31A;
-	Thu, 10 Dec 2026 15:44:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E63606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 15:44:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTzebf5r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1D1F1F00A06;
-	Thu, 10 Dec 2026 15:44:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUBH9tNU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60C671F0092B;
+	Thu, 10 Dec 2026 15:44:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796917473;
-	bh=Nacs7ZZQKaws9Yf+YPSOTOlaqKy5Z0sD2PMKo6L8gzc=;
+	s=k20260515; t=1796917499;
+	bh=3diEMic9fmGGVQBCtpBqTkXzXtPvhzN1s2kZezRrxb8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LTzebf5rgNlLo4rVLKjfBXMjxEfjrcA9EMfhKATpuOABzA4QDIQwMjGBUQykyhan8
-	 FEWQQ3k9BYajAuJSXQpvllK5N1BeX+RiksiBeV9xtx82JJy707QuDJ/d1GWG21afwI
-	 E7yCkEkaNQ8dCnZhIR+HyYwTPexrpykEP/lSGWME7M9zC0EhraAw6Valf6+9/U2ECj
-	 5cLybXIxeGxxB7on8LYlgbLvYd3GXjq87xCWhLlaaoAlYe4ItUf7Ts6nHvt7bMcMNJ
-	 RsiB64hIpICF/Rs4rWitw2MU+oarTTpGVlpAEJSuABuJF6xLHzYxAnwx2ABdjv2/80
-	 b5XhPQ+JL/ZuA==
-Message-ID: <sashiko-outbox-261491@kernel.org>
+	b=GUBH9tNULJEeJyuQePmyt6EdXZOSpOirZhPHb4JWf37jMh+V+OWIQPQDXyNDdQ3tZ
+	 Dbk6RbFFu3AOhPGmNlqyGNoiVLbTemx7W6BklguZm/p6diJNA54Mbfa4EkgVBpglO5
+	 rIuUHYugiJPpEYG6Zn+YQGoOeb+gRaI/YvUeQnOn8p4tRmgaeC8GXze16qb+ME+dfU
+	 w5R1CVM0dbeCijop2bf45eIB6sihXzFqiEJXquW4ahkzOHuDnxfSOMh2g0jFfyOS4X
+	 AO7wRZxgGFkBanwRHZovd6L1MVBU3ydWE3X9ivk0XzY8vOvBPdMs8Q+z4lSo4D/rFG
+	 lsNDui9BUFhcg==
+Message-ID: <sashiko-outbox-261493@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 3/3] arm64: dts: allwinner: a523: drop the PA GPIO
- interrupt
+Subject: Re: [PATCH v3 04/21] phy: cadence-torrent: make cdns,num-lanes
+ optional again
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pablo Mazzini" <pmazzini@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210152926.355111-4-pmazzini@gmail.com>
-References: <20261210152926.355111-1-pmazzini@gmail.com>
- <20261210152926.355111-4-pmazzini@gmail.com>
+To: "Benjamin Robin" <benjamin.robin@bootlin.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-4-2ccdd4be45dd@bootlin.com>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+ <20261210-phy-cadence-torrent-ng-v3-4-2ccdd4be45dd@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,84 +61,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:44:32 +0000
+Date: Thu, 10 Dec 2026 15:44:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: allwinner: a523: DT ABI break shifts GPIO IRQs off
-  by one
-- [Medium] arm64: dts: allwinner: a523: Fixes tag risks breaking stable
-  and bisect
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] phy: cadence-torrent: default lane count mismatch with
+  phy-j721e-wiz
 --
 
-commit e0d75a67b7d424531cf80e6eea2118e1e19fe1e7
-Author: Pablo Mazzini <pmazzini@gmail.com>
+commit 345dc54b5c3b846fd86a89b42471274ef5825065
+Author: Benjamin Robin <benjamin.robin@bootlin.com>
 
-arm64: dts: allwinner: a523: drop the PA GPIO interrupt
+phy: cadence-torrent: make cdns,num-lanes optional again
 
-This commit removes the GIC_SPI 67 interrupt entry from the pio pinctrl
-node in the Allwinner A523 devicetree, leaving 10 interrupts for the
-implemented GPIO IRQ banks.
+This commit restores the default of 4 lanes when a Torrent PHY child node
+omits the cdns,num-lanes property, instead of failing probe with -EINVAL.
 
-> Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO inter=
-rupt")
+> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
+nce/phy-cadence-torrent.c
+> index 1e178aa2ffd76..42d60102c0f8c 100644
+> --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+
+[ ... ]
+
+> @@ -3033,13 +3034,8 @@ static int cdns_torrent_phy_probe(struct platform_=
+device *pdev)
+>  			goto put_child;
+>  		}
+> =20
+> -		if (of_property_read_u32(child, "cdns,num-lanes",
+> -					 &cdns_phy->phys[node].num_lanes)) {
+> -			dev_err(dev, "%s: No \"cdns,num-lanes\"-property.\n",
+> -				child->full_name);
+> -			ret =3D -EINVAL;
+> -			goto put_child;
+> -		}
+> +		cdns_phy->phys[node].num_lanes =3D DEFAULT_NUM_LANES;
+> +		of_property_read_u32(child, "cdns,num-lanes", &cdns_phy->phys[node].nu=
+m_lanes);
+> =20
+>  		total_num_lanes +=3D cdns_phy->phys[node].num_lanes;
 
 [Severity: Medium]
-Could this Fixes: tag cause stable trees to silently regress A523 GPIO
-interrupts?
+Does restoring the 4-lane default here leave a mismatch with
+wiz_get_lane_phy_types() in drivers/phy/ti/phy-j721e-wiz.c?
 
-This two-line revert applies cleanly on its own to v7.2.y and v7.3.y
-stable trees carrying 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add
-missing GPIO interrupt").
+On TI K3 platforms using ti,j721e-serdes-10g or ti,j7200-serdes-10g wrapped
+by phy-j721e-wiz, wiz_get_lane_phy_types() reads the same cdns,num-lanes
+property on the child serdes subnode but defaults num_lanes to 1:
 
-However, it depends in lockstep on commit "pinctrl: sunxi: dt: number
-the IRQ banks from the first one that has IRQs".  That patch also
-modifies pinctrl-sun60i-a733.c and SUNXI_PINCTRL_NCAT3_REG_LAYOUT, which
-do not exist before v7.4, so it fails to apply cleanly to stable.
+drivers/phy/ti/phy-j721e-wiz.c:wiz_get_lane_phy_types() {
+	...
+	for_each_child_of_node_scoped(serdes, subnode) {
+		u32 reg, num_lanes =3D 1, phy_type =3D PHY_NONE;
+		...
+		of_property_read_u32(subnode, "cdns,num-lanes", &num_lanes);
+		...
+		for (i =3D reg; i < reg + num_lanes; i++) {
+			wiz->master_lane_num[i] =3D reg;
+			wiz->lane_phy_type[i] =3D phy_type;
+		}
+	}
+}
 
-If stable picks up this DTS revert alone, A523 GPIO interrupts shift off
-by one and trigger level-triggered interrupt storms.  The same lockstep
-dependency also breaks git bisect between the driver and DTS patches, or
-out-of-order pinctrl and sunxi DT merges.
-
-> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/=
-boot/dts/allwinner/sun55i-a523.dtsi
-> index 85ef492ffeae7..fc4d714a96eaa 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-> @@ -129,8 +129,7 @@ gpu: gpu@1800000 {
->  		pio: pinctrl@2000000 {
->  			compatible =3D "allwinner,sun55i-a523-pinctrl";
->  			reg =3D <0x2000000 0x800>;
-> -			interrupts =3D <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>,
-> -				     <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
-> +			interrupts =3D <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
->  				     <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH>,
->  				     <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
->  				     <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH>,
-
-[Severity: High]
-Does dropping GIC_SPI 67 break DT ABI compatibility with existing Linux
-7.2 and 7.3 DTBs and kernels?
-
-Commit 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO
-interrupt") shipped 11 interrupts under allwinner,sun55i-a523-pinctrl.
-sunxi_pinctrl_init_with_flags() reads platform_get_irq(pdev, i) for 0..9
-without checking platform_irq_count(pdev).
-
-Booting a new kernel with an 11-interrupt DTB shifts PB..PJ off by one,
-drops PK, and misaligns input-debounce in sunxi_pinctrl_setup_debounce().
-
-When PF6 (MMC0 card detect) asserts GIC_SPI 77,
-sunxi_pinctrl_irq_handler() reads PG's status register instead of PF's,
-leaving the level-triggered SPI in an interrupt storm.  Booting a 7.2 or
-7.3 kernel with this 10-interrupt DTB shifts banks the other way.
-
-Could the driver check platform_irq_count(pdev) for
-allwinner,sun55i-a523-pinctrl (as sun50i_h5_pinctrl_probe() does in
-drivers/pinctrl/sunxi/pinctrl-sun50i-h5.c) and offset the interrupt and
-input-debounce lookups by one when 11 entries are present?
+When a device tree omits cdns,num-lanes on a 4-lane Torrent subnode,
+cdns_torrent_phy_probe() configures all 4 lanes while
+wiz->lane_phy_type[1..3] stay PHY_NONE.  As a result, wiz_mode_select()
+and wiz_phy_reset_deassert() misconfigure lanes 1..3, breaking multi-lane.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210152926.3551=
-11-1-pmazzini@gmail.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-phy-cadenc=
+e-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com?part=3D4
