@@ -1,70 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921365;
-	b=Hkl6B4kNlQD1pUEwB43gLUe/1Z0SulwGPyaqNFMGowqI4YgXXZjhmdTOlw1kSkpncRyR
-	 M0XHkLWdyi41bIL535rvq8g2jcg9cBIC2uJknotaXIHLK8amWFJiU2YlcTSsG/dTeT15n
-	 x4h7bWDFokWlTXQkMnIMHSjJR1uYXJs1R9/TgZlh7x0sM5SteE/caScZgdmEPGNilt3Xp
-	 L1CTZayE58Xsr7wnV/VDzMXeZw41Sxr+Zpc7JnCSgAcWvqkCB2y38sWnISRQlGvtMU5kA
-	 MOV315u9z5I9Pnq8EHc8NKlS8POsgAaQS/GO6/h05xHRD+vDUe5TFHfo5xd5uLfO70Q==
+	t=1796921522;
+	b=m3Prfs+rsnd1rlghMgoqxcXIFuyoP5MHKbiHoF0fbLElUmLyKfpyMzXOD7S5Qlq1tOfK
+	 tss+cELyDkVr1dv4m5Gm5ZFsMR6Rjl1UGh46zvO97djWNK4T3rTea7Uhf7+2dyXGds74c
+	 n7cCDMOLM7B+WXMlGwBLqv/0CHMR2sInPGitxPGOSZLVkrdeWnSPVw+0eMvENrqgB1tWC
+	 JvXfU6nwo21lsA5rFeSosB3vLIP0fNqrWA7fBkqdbudxjFHFvkOJERXNRg2DkZAn4kBqX
+	 KGTRsRFRq+esNHc8TKF+/aJT/sNUGJsbD8rrcRxoVsdVLmdSEKY4K54BV9i+7ay5j8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921365;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=l0ij4RIXpVvqF14Ia9LAPwe/CzeqXZK/G21oT0ZibyU=;
-	b=0tNc05rem01C4BFYdDlDN0Dpsd8+daxn2mAVV0WwRhM1AinpL6iwtj/q4SlccMfJ8gVx
-	 aAlH/h3oNFfUwMg+bas69cj2SB/RjgNWjDyarQBfl812UIg57IjGf99TqalyanS5xMg5j
-	 gsICp7B7rxu6/KGeWe2PmaStobgRiwhmUIn98Kfpslm+r6h4s4evlOmbIlSNmi2q2/idP
-	 XCiaZo1wCXpKIGh/7LHZs1YGxb5AtyZC8et3+XoqfIA/RAfuHg2d2nAX6sNHBtwrFXyz4
-	 jiEdplQHQy+2YbSnEwUnwKyhSqDzZnxoSbSgw7oXIFeB6SEzW2tsJGouUSpgcRWnrTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921522;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sT1ICoFL1U6pVlOEquygYffyK3+Gy1ITTNpSLIkjLss=;
+	b=kGRwowHHCXWuVIU8veEcD/QYxCTIleubJ3IWVJM5KRABNkH/x3wJa/nqauGwP4M3kRFf
+	 jgP47UVD6mSiWbgbMVYyMzJOH2FlSmow+jYHyLzrz506HVlPNYSQF4Qf5mpqBainmbqPB
+	 vQ6nkvgoJ+GfptDDBkXCqAF5a0ZIk++ox7aMblaa6ZXCo1tP9PgnooJtQrlnX4Crjmdx1
+	 NyfAn2GjaT1y0zTRCCpRHiJMv/U83Ny5GGCji8uwNa2w6doeafZI34pHrdHkbqb1WANLk
+	 L1rKubM6plo6T56nUGrd6UZO06emY0JAy3mtN71sUbZhS2l02wFsi0JfUPOiEdHsEPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YkwpFwo8;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dxk42jrR;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F41B606A31D
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 16:49:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F41B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD900606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 16:52:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD900606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YkwpFwo8
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id AA7691A19FA;
-	Thu, 10 Dec 2026 16:49:23 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7E72A60861;
-	Thu, 10 Dec 2026 16:49:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B795611ED12B8;
-	Thu, 10 Dec 2026 17:49:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796921358; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=l0ij4RIXpVvqF14Ia9LAPwe/CzeqXZK/G21oT0ZibyU=;
-	b=YkwpFwo82Od33a/TtavYqH53oHHxad0kgIO5OsbQuw+jHxWze+XvRXuRSdkEd2sMxcozq6
-	CkQaRuvHQ6WgciSRfXGgcMAf9P4BTe5wvEgNBx1XD1Vc4qV/K6K5qShZqC606b+fUFOG6J
-	fFGupW6AOxcpzB5S792c44rzHhNVsS88JeDLvmmwAn5z5XF8qJg2K+L1Qk/Mkz9EerFup8
-	nK1BwtvIsjLbjmN1FKm0j8WEgAb5k7aV6LK+/N+Gr6WyxAdO+vCvjLpbLwyV63XZAyR66I
-	CLV6nbAZPSU3Qc3/RRjgCvkvGxLEVzvQarCri1Kz7M1N6mpdnxeTDI6ftV/wuA==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v3 09/21] phy: cadence-torrent: use link lane count and mlane for
- DP config
-Date: Thu, 10 Dec 2026 17:49:14 +0100
-Message-ID: <dkdgHliiQ6uHCFdD_hp-4w@bootlin.com>
-In-Reply-To: <sashiko-outbox-261626@kernel.org>
-References:
- <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-9-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261626@kernel.org>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dxk42jrR
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1984917f8f.1
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:52:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796921520; x=1797526320; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sT1ICoFL1U6pVlOEquygYffyK3+Gy1ITTNpSLIkjLss=;
+        b=dxk42jrRdyAM0cqZWba6Ws0Nh2cqLRFJd4UOMs8B//HhODtj7P92KbtXJ0ep05bIUt
+         oxmjeRluK6sopM7dyIkphsdvZRpMdxR1OJk3JdckbOOSqzq/gdewVnE2NVlg0RXPdzcW
+         aWL4RA15P2hrFUWqs/07LhYRmdiDIPz0iu1M0QSVEcfVQmuuC2i+3Q7FX3RtFY/5OP3I
+         LJOQr+hQOxBaHVOc4JoCxCJJO/Mkt+5I/l1QWLRq828oJUh/DHk4a+5YaIVroP5TIXJ7
+         VEbiSjArUS9726X3TLzM3LEKGOY/91pKc70P2F3tBuSlZHKEbK3JfhF/9E7b4dJqEifl
+         /FCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796921520; x=1797526320;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sT1ICoFL1U6pVlOEquygYffyK3+Gy1ITTNpSLIkjLss=;
+        b=XOAV7GHv5Wsy2J6jJ5ZQzni+Yn9VsJMZ+IIbZfOR9vjYjWPQPsXb3yX3DC+zTYjSEC
+         MGiP8dGJoaYJGcSUagTxPVYaxPopJcQn+DDryN2F3tJ7tgx60mOGOuft4YbhRxbgoee5
+         uNV5RgJudkk/WZGv9S35WCFMGj0u5Ucgea7F0X+ntZvywhgR2HTj7yYldHtD8LvzaLjn
+         HrVNKwEjl9LAJZD+Cbf3jBxDcKLiVPzBOpP0C/aKFV2uV/dQAmozKOvC+GQM2p7ySJcP
+         uJ6t/eRudZlv6y7b/sVSqOwEbwgeSPz2YrXg/wbu2eSDrV9BrrSj90oLIqopUqXfHFcX
+         WsFA==
+X-Forwarded-Encrypted: i=1; AL+hErFjvpXHsfZiYnlaljkiuRRF//y7agAEPcFRxg+l1wyqfff/zGppu67xQsN18qMatsVBx0RLpJG/vFns@vger.kernel.org
+X-Gm-Message-State: AB4q+uGikd+ZGA5+MiSO8gJBMjbAou0LAagLRVirGZdxY1qB9ozMbVbT
+	vYrnBNZR+bKSjtJ/UwPm92z99sNTKFxpi5sVIRB/Gp6p9icOuXvrIMQWl3w2yfdKqvQ=
+X-Gm-Gg: AZFdTZd0oJUiImnS0PodUxyM3denK7CqXG8Rgsj80q+bTTGYTfGUE+ZUsd/b15mjb5j
+	Sk91AbrB7XoMoIZA/EsOVRMGL0fK3r1yA0SwEKpv0oIIvILbgkYu5EdKXTc06277DDdbRPAl8yb
+	jufdaSZLIqXFRj+mIGRKqP4j072bjv01XHqvcooBOKMd/J6xGCs60kUSU+sgzTMgUMgjHBm4ReQ
+	klSoTLnp1ow0KXtXm+iBO7Ei864Xr5LGbZfeHVBFkaGopHlKI7CCJeBOFuwjpA3txYy9p8ddbs2
+	rSq0CihA8vC1qtleCOY1J8E60qMYPrO0hAnn3BkKihR5yr7+O+aVcL/cxJ4zEknacCfnP30vAys
+	uaPgSJvgvaD61SGW0zbefJbVRoNl9hCnsCQqkhrn0m1XxayrpB1T2APw/mKS+u57O24sOImZcwA
+	kszOL5e/ZQbWsxtHy5BkcA1RvpK/drCMkcUhnaENvVdT6SlCsR6Cos483p7IFZssWe7juR5NzkL
+	QRQfDhc5bDoTYMZuXQf9TdQz/XWqnX0IHlIsNh0MvaqHDl8oeOmJBQIK9iVeSYyOGJ8XaUiSvOE
+	Bd3lLt2Gqs9k5tjD1jZAQuSrjgVB
+X-Received: by 2002:a05:6000:2b85:b0:4e3:1bc2:8021 with SMTP id ffacd0b85a97d-4e31bc28467mr317483f8f.18.1796921519953;
+        Thu, 10 Dec 2026 08:51:59 -0800 (PST)
+Received: from localhost ([195.94.148.180])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298ad849sm14144993f8f.49.2026.12.10.08.51.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:51:59 -0800 (PST)
+From: Andrea della Porta <andrea.porta@suse.com>
+X-Google-Original-From: Andrea della Porta <aporta@suse.de>
+Date: Thu, 10 Dec 2026 17:56:02 +0100
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Andrea della Porta <andrea.porta@suse.com>,
+	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Saenz Julienne <nsaenz@kernel.org>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>,
+	Dom Cobley <popcornmix@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 14/28] dmaengine: bcm2835: Use dma_map_resource() to
+ translate slave addresses
+Message-ID: <axrZor9T5cJXFo4D@apocalypse>
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-15-andrea.porta@suse.com>
+ <axDmu8dLF1wQoSMi@SMW015318>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,101 +115,348 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axDmu8dLF1wQoSMi@SMW015318>
 
-On Thursday, December 10, 2026 at 5:40=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] phy: cadence-torrent: unlocked num_lanes read in
->   cdns_torrent_phy_probe()
-> --
->=20
-> commit 65157df11dfad0b222469fa6a4bd77da08644b89
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: use link lane count and mlane for DP config
->=20
-> This commit splits the Torrent link lane count into max_lanes and a
-> runtime-updated num_lanes, validates DP lane configuration against
-> max_lanes, and shifts outgoing per-lane DP register accesses by
-> link->mlane.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 383d834e70ea0..50f5b8442f5f3 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
->=20
-> [ ... ]
->=20
-> > @@ -1315,58 +1318,53 @@ static void cdns_torrent_dp_set_a0_pll(struct t=
-p_data *tp_data,
+Hi Frank,
+
+On 21:49 Wed 02 Dec     , Frank Li wrote:
+> On Fri, Nov 27, 2026 at 01:22:04PM +0100, Andrea della Porta wrote:
+> > Slave addresses in struct dma_slave_config are CPU physical addresses
+> > and it is up to the DMA controller driver to translate them into the
+> > addresses it has to program into the hardware. The BCM2835 DMA driver
+> > instead uses them verbatim, which only works because its clients pass
+> > pre-translated bus addresses read straight from their DT node, bypassing
+> > the bus translations described there.
+> >
+> > Translate the addresses with dma_map_resource(), which applies the
+> > dma-ranges of the DMA controller since the conversion of
+> > dma_map_resource() to dma_map_phys() with DMA_ATTR_MMIO, and map them
+> > once in device_config() instead of at every prep call. Since the mapping
+> > is done on behalf of the DMA controller, the source FIFO, which the
+> > controller reads, is mapped DMA_TO_DEVICE and the destination FIFO,
+> > which it writes, DMA_FROM_DEVICE. Clients such as the MMC driver
+> > reconfigure the channel before every request, so the translation is kept
+> > as long as the address does not change, and released when it does or
+> > when the channel is freed.
+> >
+> > Existing device trees only describe the RAM in dma-ranges, so
+> > dma_map_resource() would fail for any peripheral. Detect this case at
+> > probe time, by looking for the controller registers themselves in the
+> > dma-ranges of the closest ancestor bus, and fall back to reverting the
+> > translation given by the ranges property of the parent bus, which is
+> > how the VideoCore bus addresses of the peripherals have been derived so
+> > far. Addresses not covered by those ranges are passed through, so that
+> > clients still providing bus addresses keep working.
+> >
+> > The fallback translation is a platform callback, as different kinds of
+> > channels see the peripherals at different addresses; implement the one
+> > of the legacy channels.
+> >
+> > Link: https://lore.kernel.org/linux-arm-kernel/ee19a95d-fe1e-4f3f-bc81-bdef38475469@arm.com/
+> > Link: https://lore.kernel.org/all/CAPY8ntByJYzSv0kTAc1kY0Dp=vwrzcA0oWiPpyg7x7_BQwGSnA@mail.gmail.com/
+> > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> > ---
+> >  drivers/dma/bcm2835-dma.c | 192 +++++++++++++++++++++++++++++++++++++-
+> >  1 file changed, 187 insertions(+), 5 deletions(-)
+> >
+> > diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
+> > index 44dab42d94c6..42ec9be7a8f7 100644
+> > --- a/drivers/dma/bcm2835-dma.c
+> > +++ b/drivers/dma/bcm2835-dma.c
+> > @@ -31,6 +31,7 @@
+> >  #include <linux/io.h>
+> >  #include <linux/spinlock.h>
+> >  #include <linux/of.h>
+> > +#include <linux/of_address.h>
+> >  #include <linux/of_dma.h>
+> >
+> >  #include <dt-bindings/dma/brcm,bcm2835-dma.h>
+> > @@ -47,12 +48,15 @@
+> >   * @zero_page: bus address of zero page (to detect transactions copying from
+> >   *	zero page and avoid accessing memory if so)
+> >   * @cfg: platform specific description of the DMA channels
+> > + * @map_resource: the peripheral window is described by dma-ranges, so slave
+> > + *	addresses can be translated with dma_map_resource()
+> >   */
+> >  struct bcm2835_dmadev {
+> >  	struct dma_device ddev;
+> >  	void __iomem *base;
+> >  	dma_addr_t zero_page;
+> >  	const struct bcm2835_dma_cfg *cfg;
+> > +	bool map_resource;
+> >  };
+> >
+> >  struct bcm_dma_cb {
+> > @@ -74,10 +78,26 @@ struct bcm2835_cb_entry {
+> >  	dma_addr_t paddr;
+> >  };
+> >
+> > +/**
+> > + * struct bcm2835_slave_addr - bus address of a slave FIFO
+> > + * @phys: CPU physical address provided by the client
+> > + * @addr: address as seen by the DMA controller
+> > + * @size: size of the mapping
+> > + * @mapped: @addr has been obtained from dma_map_resource()
+> > + */
+> > +struct bcm2835_slave_addr {
+> > +	phys_addr_t phys;
+> > +	dma_addr_t addr;
+> > +	size_t size;
+> > +	bool mapped;
+> > +};
+> > +
+> >  struct bcm2835_chan {
+> >  	struct virt_dma_chan vc;
+> >
+> >  	struct dma_slave_config	cfg;
+> > +	struct bcm2835_slave_addr slave_src;
+> > +	struct bcm2835_slave_addr slave_dst;
+> >  	unsigned int dreq;
+> >
+> >  	int ch;
+> > @@ -110,6 +130,8 @@ struct bcm2835_chan {
+> >   * @read_addr: read the current memory side address of a channel
+> >   * @cs_flags: per-channel flags for the CS register
+> >   * @abort: stop and reset a channel
+> > + * @legacy_bus_addr: translate a slave address for device trees which do not
+> > + *	describe the peripheral window in dma-ranges
+> >   */
+> >  struct bcm2835_dma_cfg {
+> >  	u32 cs_reg;
+> > @@ -142,6 +164,8 @@ struct bcm2835_dma_cfg {
+> >  				enum dma_transfer_direction direction);
+> >  	u32 (*cs_flags)(struct bcm2835_chan *c);
+> >  	void (*abort)(struct bcm2835_chan *c);
+> > +
+> > +	u64 (*legacy_bus_addr)(struct device *dev, phys_addr_t phys);
+> >  };
+> >
+> >  struct bcm2835_desc {
+> > @@ -783,11 +807,35 @@ static int bcm2835_dma_alloc_chan_resources(struct dma_chan *chan)
+> >  			   c->irq_flags, "DMA IRQ", chan);
 > >  }
-> > =20
-> >  /* Configure lane count as required. */
-> > -static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *li=
-nk,
-> > -			   struct phy_configure_opts_dp *dp)
-> > +static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *li=
-nk, u32 num_lanes)
->=20
-> [ ... ]
->=20
-> > +	/* update the number of used lanes */
-> > +	link->num_lanes =3D num_lanes;
->=20
-> [Severity: Low]
-> Can updating link->num_lanes here race with the dev_dbg() loop at the end
-> of cdns_torrent_phy_probe()?
->=20
-> Because cdns_torrent_phy_probe() prints tp_data->links[i].num_lanes after
-> devm_of_phy_provider_register() has already published the PHY provider,
-> the unlocked read can overlap with a consumer calling phy_configure():
->=20
-> drivers/phy/cadence/phy-cadence-torrent.c:cdns_torrent_phy_probe() {
-> 	...
-> 	phy_provider =3D devm_of_phy_provider_register(dev, of_phy_simple_xlate);
-> 	...
-> 	for (i =3D 0; i < tp_data->nb_links; i++)
-> 		dev_dbg(dev, "%s (%d lanes)",
-> 			cdns_torrent_get_phy_type(tp_data->links[i].phy_type),
-> 			tp_data->links[i].num_lanes);
-> }
->=20
-> CPU0                                 CPU1
-> cdns_torrent_phy_probe()
->   devm_of_phy_provider_register()
->                                      cdns_mhdp_probe()
->                                        ...
->                                          cdns_mhdp_link_training_init()
->                                            phy_configure()
->                                              mutex_lock(&phy->mutex)
->                                              tp_dp_set_lanes()
->                                                link->num_lanes =3D num_la=
-nes
->   dev_dbg(..., links[i].num_lanes)
->     <-- data race
->=20
-> With fw_devlink=3Doff or fw_devlink=3Dpermissive, a DP consumer such as
-> cdns-mhdp8546 can probe and trigger link training before probe returns.
-> This causes a KCSAN data race when dynamic debug is enabled and can log
-> the reconfigured lane count instead of the probe-time count.
->=20
-> Printing tp_data->links[i].max_lanes or moving the dev_dbg() loop before
-> devm_of_phy_provider_register() would avoid the race.
+> >
+> > +static void bcm2835_dma_unmap_slave_addr(struct dma_chan *chan,
+> > +					 struct bcm2835_slave_addr *sa,
+> > +					 enum dma_data_direction dir)
+> > +{
+> > +	if (sa->mapped)
+> > +		dma_unmap_resource(chan->device->dev, sa->addr, sa->size, dir, 0);
+> > +
+> > +	memset(sa, 0, sizeof(*sa));
+> > +}
+> > +
+> > +/*
+> > + * The slave FIFOs are mapped for the DMA controller, which reads from the
+> > + * source FIFO (DMA_TO_DEVICE) and writes to the destination one
+> > + * (DMA_FROM_DEVICE).
+> > + */
+> > +static void bcm2835_dma_unmap_slave_addrs(struct dma_chan *chan)
+> > +{
+> > +	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+> > +
+> > +	bcm2835_dma_unmap_slave_addr(chan, &c->slave_src, DMA_TO_DEVICE);
+> > +	bcm2835_dma_unmap_slave_addr(chan, &c->slave_dst, DMA_FROM_DEVICE);
+> > +}
+> > +
+> >  static void bcm2835_dma_free_chan_resources(struct dma_chan *chan)
+> >  {
+> >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+> >
+> >  	vchan_free_chan_resources(&c->vc);
+> > +	bcm2835_dma_unmap_slave_addrs(chan);
+> >  	free_irq(c->irq_number, chan);
+> >  	dma_pool_destroy(c->cb_pool);
+> >
+> > @@ -913,11 +961,11 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_slave_sg(
+> >  	if (direction == DMA_DEV_TO_MEM) {
+> >  		if (c->cfg.src_addr_width != DMA_SLAVE_BUSWIDTH_4_BYTES)
+> >  			return NULL;
+> > -		src = c->cfg.src_addr;
+> > +		src = c->slave_src.addr;
+> >  	} else {
+> >  		if (c->cfg.dst_addr_width != DMA_SLAVE_BUSWIDTH_4_BYTES)
+> >  			return NULL;
+> > -		dst = c->cfg.dst_addr;
+> > +		dst = c->slave_dst.addr;
+> >  	}
+> >
+> >  	/* count frames in sg list */
+> > @@ -975,12 +1023,12 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_cyclic(
+> >  	if (direction == DMA_DEV_TO_MEM) {
+> >  		if (c->cfg.src_addr_width != DMA_SLAVE_BUSWIDTH_4_BYTES)
+> >  			return NULL;
+> > -		src = c->cfg.src_addr;
+> > +		src = c->slave_src.addr;
+> >  		dst = buf_addr;
+> >  	} else {
+> >  		if (c->cfg.dst_addr_width != DMA_SLAVE_BUSWIDTH_4_BYTES)
+> >  			return NULL;
+> > -		dst = c->cfg.dst_addr;
+> > +		dst = c->slave_dst.addr;
+> >  		src = buf_addr;
+> >  	}
+> >
+> > @@ -1007,10 +1055,93 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_cyclic(
+> >  	return vchan_tx_prep(&c->vc, &d->vd, flags);
+> >  }
+> >
+> > +/*
+> > + * Device trees which do not describe the peripheral window in dma-ranges
+> > + * are handled by assuming that the legacy DMA channels see the peripherals
+> > + * at the same address as the bus they sit on, i.e. by reverting the
+> > + * translation described by the ranges property of the parent bus. This is
+> > + * how the VideoCore bus addresses have always been derived. Addresses which
+> > + * are not CPU physical addresses of that bus are passed through unchanged,
+> > + * as legacy clients used to provide bus addresses.
+> > + */
+> > +static u64 bcm2835_dma_legacy_bus_addr(struct device *dev, phys_addr_t phys)
+> > +{
+> > +	struct device_node *bus = of_get_parent(dev->of_node);
+> > +	struct of_range_parser parser;
+> > +	struct of_range range;
+> > +	u64 addr = phys;
+> > +
+> > +	if (bus && !of_range_parser_init(&parser, bus)) {
+> > +		for_each_of_range(&parser, &range) {
+> > +			if (phys >= range.cpu_addr &&
+> > +			    phys - range.cpu_addr < range.size) {
+> > +				addr = range.bus_addr + (phys - range.cpu_addr);
+> > +				break;
+> > +			}
+> > +		}
+> > +	}
+> > +
+> > +	of_node_put(bus);
+> > +
+> > +	return addr;
+> > +}
+> > +
+> > +static int bcm2835_dma_map_slave_addr(struct dma_chan *chan,
+> > +				      struct bcm2835_slave_addr *sa,
+> > +				      phys_addr_t phys,
+> > +				      enum dma_slave_buswidth width,
+> > +				      enum dma_data_direction dir)
+> > +{
+> > +	struct bcm2835_dmadev *od = to_bcm2835_dma_dev(chan->device);
+> > +	struct device *dev = chan->device->dev;
+> > +	size_t size = width ? width : DMA_SLAVE_BUSWIDTH_4_BYTES;
+> > +
+> > +	/*
+> > +	 * Clients may reconfigure the channel before every transfer (e.g. the
+> > +	 * MMC driver, which alternates between the configurations of the two
+> > +	 * directions on a single channel, leaving the address of the unused
+> > +	 * direction at 0): keep the current translation if the address did
+> > +	 * not change, or if no address is given for this direction.
+> > +	 */
+> > +	if (!phys || (phys == sa->phys && size == sa->size))
+> > +		return 0;
+> > +
+> > +	bcm2835_dma_unmap_slave_addr(chan, sa, dir);
+> > +
+> > +	if (!od->map_resource) {
+> > +		sa->addr = od->cfg->legacy_bus_addr(dev, phys);
+> > +	} else {
+> > +		sa->addr = dma_map_resource(dev, phys, size, dir, 0);
+> > +		if (dma_mapping_error(dev, sa->addr)) {
+> > +			dev_err(dev, "failed to map slave address %pa\n", &phys);
+> > +			sa->addr = 0;
+> > +			return -EINVAL;
+> > +		}
+> > +
+> > +		sa->mapped = true;
+> > +	}
+> > +
+> > +	sa->phys = phys;
+> > +	sa->size = size;
+> > +
+> > +	return 0;
+> > +}
+> > +
+> >  static int bcm2835_dma_slave_config(struct dma_chan *chan,
+> >  				    struct dma_slave_config *cfg)
+> >  {
+> >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+> > +	int ret;
+> > +
+> > +	ret = bcm2835_dma_map_slave_addr(chan, &c->slave_src, cfg->src_addr,
+> > +					 cfg->src_addr_width, DMA_TO_DEVICE);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	ret = bcm2835_dma_map_slave_addr(chan, &c->slave_dst, cfg->dst_addr,
+> > +					 cfg->dst_addr_width, DMA_FROM_DEVICE);
+> > +	if (ret)
+> > +		return ret;
+> >
+> >  	c->cfg = *cfg;
+> >
+> > @@ -1104,6 +1235,8 @@ static const struct bcm2835_dma_cfg bcm2835_data = {
+> >  	.read_addr = bcm2835_dma_read_addr,
+> >  	.cs_flags = bcm2835_dma_cs_flags,
+> >  	.abort = bcm2835_dma_abort_chan,
+> > +
+> > +	.legacy_bus_addr = bcm2835_dma_legacy_bus_addr,
+> >  };
+> >
+> >  static const struct of_device_id bcm2835_dma_of_match[] = {
+> > @@ -1145,6 +1278,48 @@ static int bcm2835_dma_suspend_late(struct device *dev)
+> >  	return 0;
+> >  }
+> >
+> > +/*
+> > + * The DMA controller registers sit in the same peripheral window as the
+> > + * FIFOs of its clients, so the window is described by dma-ranges if and
+> > + * only if the controller registers are.
+> > + */
+> > +static bool bcm2835_dma_mmio_in_dma_ranges(struct device *dev,
+> > +					   phys_addr_t mmio)
+> > +{
+> > +	struct of_range_parser parser;
+> > +	struct of_range range;
+> > +	struct device_node *np;
+> > +	bool found = false;
+> > +
+> > +	for (np = of_get_parent(dev->of_node); np; np = of_get_next_parent(np))
+> > +		if (of_property_present(np, "dma-ranges"))
+> > +			break;
+> 
+> Don't parse this standard property. suppose of_translate_dma_address() can
+> match your require.
 
-This is very theoretical, and it is only a debug message. However, since
-the fix is very simple and does not impact anything, I will call
-devm_of_phy_provider_register after the dev_dbg() loop.
+I don't think we can use of_translate_dma_address() here because it
+translates from bus address to cpu address, while here we have the
+opposite: a cpu address (the MMIO register of the dma controller) and
+we want to verify whether there's a dma-ranges entry that maps it to
+a bus address to verify that dma-ranges for peripherals is present.
 
+Maybe what we can do to avoid that ugly parsing is leveraging dma_range_map
+as it should've been already filled by the core code, with something
+like this:
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+static bool bcm2835_dma_mmio_in_dma_ranges(struct device *dev, phys_addr_t mmio)
+{
+	const struct bus_dma_region *m;
 
+	if (!dev->dma_range_map)
+		return false;
 
+	for (m = dev->dma_range_map; m->size; m++) {
+	if (mmio >= m->cpu_start && mmio - m->cpu_start < m->size)
+		return true;
+	}
 
+	return false;
+}
+
+I need to test it on real hw, though.
+
+Would this approach work for you?
+
+Many thanks,
+Andrea
+
+> 
+> Frank
