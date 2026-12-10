@@ -1,79 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796932476;
-	b=awLjKAiHXqSViXqp6mH3eXc629BYl94eB2tFx6gzkwbjEYrQ2bcv2ATuNGugq6kt+Cus
-	 uTuDQluMfBxhAT2YdiMw4ko3ljYGlYV4121e5K9HYEO9WVsa+zz/wAUxI6upFlxnzPEAg
-	 xYKrC9uViXbPtUylQ1FszJqvw6gTSjbaU4GwB23LgX1g9vSSHxLXlS+ZtuzrrG9YPy/H1
-	 z16TbedMR1jYnht/JhCfTIN5LUtoAIgNfZlzOAnOS/hS9VjpdVxaw7ohR2gJFXdpqThx9
-	 bDrdjupakcMnPc2GqQxDnB2MjbFWgWoTluGgeTa7U6axU7qbcZcpA4g4ygCaKWPUCyg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932476;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jw3pETOJF+LemglsMQ0MXCGeYaxzOzUyonVIZfFgHWA=;
-	b=2hkTNh98oIJLCSiOUFRHUV9PWRZI+6ngg6FpD+6CKCDb9OotZwGW5Xb1LtQwOa0WNvRq
-	 hIbLk5ojPKoGS5/XiTNP18y+Ag0ne+Dfc9UajdLqxy5R4wUM6G7v8PMOxltbYoQiXb+R1
-	 Qp2hV83BW+fC3/+u0VZEmjOPe2ERcprg4pa0qKdtLV60LUkbY+Qz8NpQM2fBUDBc1amlL
-	 iJ6hxo2VIStvpATmupHF5OGZhV0MGGyvLDBjLpa32BR7zeMIVkt0qUfVtBIML6zEyAyp+
-	 uMdaxvbcT7UlNGt9HUZ+Qhho8g2zkSRVlID/drPlcoWJW1mVTFtLbyI5xMq7TofH8JQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4YEMFjR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3983D606A335;
-	Thu, 10 Dec 2026 19:54:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4YEMFjR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796932476;
-	b=LBciLJCKpFVo0yEosncmOZYG/tAyKYYhqP6t0VxZfXvXhraNkoNtwVmw1w6hpj8Lkh+P
-	 4KHiSnWzsEFuZ5yD6g3whNFC6dQFcBLFIQZ3FbjXEgHWg+jk/x9sEJYGOwPy97uyXUqs9
-	 5huEx38U6sTYlj46PTA4zPc5A5VmHblE4NLfEvgOBFE57wu51LywjAqJUeX2ttS+DYf/K
-	 U5tHb7d7ZXIHLjrZl0Av+8x/HdoyWhqP4+Mkf8mbQncLlcgBX/73ijD8TGc5cNYhkeN3a
-	 1TdY0f+mKwswk1+LuiDoDwK7tORMXAu3fGfW3x4bhQL3SLfP6oitPBbJwzk8sjqRWAQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796932476;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jw3pETOJF+LemglsMQ0MXCGeYaxzOzUyonVIZfFgHWA=;
-	b=eGXnWhTSWKOWooAI0Ea9AK1A8B5W3tLxwOENi9LH5zw2lvpuY/3ZCVVDa+spefB058+s
-	 4bqjPXlh/fSvYMkpcZKIQESqJT5HVV4vEWJN92KT7DnKVb0Hoiydu1osHI2T1b+GiC44+
-	 USJG6Hc1PkSp8r3ACKR30zMKt3UkazDQDyhn+Oe6aAPNRZE7oS0Tdnj6IysNOeD6ChNST
-	 GzFk3EZk/U//TZk1asZEAvD1GI7ds0GMH0LsvFwv2Ql0og5pV0vmTkOVXagdVSqV34ffS
-	 gHP23hD9eYw7xrVYL0xdFYFuh4Il0akQyDL6JKIkehRycZ2UqyFmuslJS3J+wuVKquA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796932595;
+	b=4nA6DjuWhUfkG0DVWn4onayFYFKvSAsQIBiSTF6PxX9C4T+9vlRUd4gMFbcHw9viRxeP
+	 9Mho3kIW2NxOmydcKxfbqRqpaGOEBdVvhqDl0VYPjTRmIeRma2s00nO1aD5MmHkTD9shc
+	 lTr+2RrAQ+F1mT7s9DCzxEqvqE0z0DojFxwG33DjJ04Q/ZP4CfnUX+COPgiSbZYA/71Ue
+	 Ii/9Mt2z31w6yvagfLTx24jkbrqbQkW0uJKoql6IwXVjaX3DD3/eXMVNPvoq5nF+k9Ldc
+	 WOn48LKxK7xLqKVyzEnuVG20toFOMiEbPDWXpDNZcvmIrEbPgQRPQlnSYLqc5mxPDGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932595;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=bDsAYZCMYn6FzosmGgWZ2P27Ehf1bZuX70Cr66hsQeI=;
+	b=lmmgn0YB/KnHcAkWySgLbYn0L1eSonZqdBDOI9Eo+YOHsFu861XiYYezzsPk+03KArhI
+	 aRN5IXheDsE/GRV4jEyhGK2DCjoLnH4MHheDvQfWPRee/G1eB6g3AvaUSaK5fdCYKY4QD
+	 2VDeBglbafjhXblyC5OigRMyEvte8rLs5h4v3RU162/AxUyJ0sEMpo2uNG/2uABOU0Xwz
+	 7NKtiorIrWxOMSydqhus+A9wkZOs1Ml9kp4xEbzSfrHqDQqZQzKFwaSAo83ubn7TEUIem
+	 GyfVA3AVwsJTQnpCOfrJiUBPQeyDoKG8oL4P91NZlG9IY/5zhFbPAq2zENISOmFGnTw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DXAcsYs2;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8E97C1F00A04;
-	Thu, 10 Dec 2026 19:54:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796932476;
-	bh=jw3pETOJF+LemglsMQ0MXCGeYaxzOzUyonVIZfFgHWA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=n4YEMFjROTLIlZJ57/0hGZSQXc3SfMIxOKxfTv2R7PVLs2LT2boC2TzqDqVsxdfJQ
-	 tz7JMXsoMwSq4+s9BMr2xiKryc7a1kY+4UjduG4uVEKrik0aWjwqn7vFttiww2ngmR
-	 svLTUtExLEP34NqvpBY+23mFlmLcGBj3p/B3hXWni/mV01IUjEqxU4P2Qwm3B/8V3M
-	 4FHZJn0Ad86dpdVZ2Rlu+XsyMtrIbDgVY2mLMtc7xQAO0/3rXoraz7lRO8A0l6avl0
-	 ItMFbSQW+yRpNy2EE1Z43u3gOmsIy+6sBl88mIUqdlkbUG85NH+2Quumo7SJgN1eo0
-	 OTFqSOT9TWvPA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1FC9052294;
-	Thu, 10 Dec 2026 19:54:34 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 22:54:33 +0300
-Subject: [PATCH RFC 1/3] drm/mipi-dbi: Handle command errors on non-SPI
- buses
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318EC606A31A;
+	Thu, 10 Dec 2026 19:56:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 318EC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DXAcsYs2
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 7EDB71A1942;
+	Thu, 10 Dec 2026 19:56:32 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 527E460861;
+	Thu, 10 Dec 2026 19:56:32 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 54FE011ED06AC;
+	Thu, 10 Dec 2026 20:56:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796932587; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=bDsAYZCMYn6FzosmGgWZ2P27Ehf1bZuX70Cr66hsQeI=;
+	b=DXAcsYs2ALff979lZAYReyYWNjeecwjiXCnf1VrdyiIO3iZqCIxbfpUJaG0WVybhOEH14c
+	z3X9K+22MDOff7/UREp5ylSPH1UUF48N6g672k1UMvPlfJPYhIZOtZt2Dw87lLogmUDRbL
+	oM05d6D5j4iTDdAO1rjA76j2E57EniPvxJgSqBjUy2Kl8GNLhwGEQAZcN5p8Fg5lr1+cxs
+	c2eTlnnlVHwCalfflyi0+jZq1dMzxJ+dW329w7D1IbU5oXtnSC8+2BNWAQOykjtHcj71zr
+	ISI6SD5CjEFFT86JesA1CzBWuuX8dH4hk5S+VLGaFGI3ApwMBWkEhyeFqc2a+Q==
+Date: Thu, 10 Dec 2026 20:56:17 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: Kieran Bingham <kieran.bingham@ideasonboard.com>
+Cc: David Gibson <david@gibson.dropbear.id.au>, Riccardo Mereu
+ <r.mereu.kernel@arduino.cc>, Srinivas Kandagatla <srini@kernel.org>, Loic
+ Poulain <loic.poulain@oss.qualcomm.com>, l.rinaldi@arduino.cc, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Laurent Pinchart
+ <laurent.pinchart@ideasonboard.com>, David Lechner <dlechner@baylibre.com>,
+ Ayush Singh <ayush@beagleboard.org>, Geert Uytterhoeven
+ <geert@linux-m68k.org>, Hui Pu <hui.pu@gehealthcare.com>, Ian Ray
+ <ian.ray@gehealthcare.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ devicetree-compiler@vger.kernel.org, devicetree@vger.kernel.org,
+ devicetree-spec@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v2 00/74] Add support for dtb metadata and addon
+ device-trees
+Message-ID: <20261210205617.0214da7e@bootlin.com>
+In-Reply-To: <179692772376.542836.16556701436276040902@ping.linuxembedded.co.uk>
+References: <20260826094950.1088288-1-herve.codina@bootlin.com>
+	<20261210164033.645863-1-r.mereu.kernel@arduino.cc>
+	<20261210183801.247a46d1@bootlin.com>
+	<179692772376.542836.16556701436276040902@ping.linuxembedded.co.uk>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,129 +85,126 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-almondplus-drm-gpio-rfc-v1-1-fe9a4d2abd2f@gmail.com>
-References: <20261210-b4-almondplus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com>
-In-Reply-To: <20261210-b4-almondplus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, dri-devel@lists.freedesktop.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796932472; l=3716;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=FJ5D/mYd3S6XQFgwtuUxEavNQR5MX1U5vPb7dh6GTBI=;
- b=LFp1wDWTjaI2dD16aOUSH3+18Nzv+O/myBJB2h0XzecQgeCzGntz7k7qKu3fOxjcJ/ok07RgX
- LYVQxP/784aB/jYridoLFFdnzEKb7kD9ru8Z+XpwNCpDf1PSJlt1n6U
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Hi Kieran,
 
-The DBI command callback is independent of SPI. Only use the SPI
-struct device for command error logging when there is a SPI device.
+On Thu, 10 Dec 2026 18:35:23 +0000
+Kieran Bingham <kieran.bingham@ideasonboard.com> wrote:
 
-Stop a frame or blanking transfer when a column or page address command
-fails. Writing pixels in that case can corrupt the previous window.
+> Hi All,
+> 
+> Quoting Herve Codina (2026-12-10 17:38:01)
+> > Hi Riccardo, Kieran, David,
+> > 
+> > +To Kieran
+> > 
+> > On Thu, 10 Dec 2026 17:40:31 +0100
+> > Riccardo Mereu <r.mereu.kernel@arduino.cc> wrote:
+> >   
+> > > Hi Herve, all,
+> > > 
+> > > A data point from a user of this series.
+> > > 
+> > > We use addons for camera modules on two Arduino boards, the UNO Q
+> > > (QRB2210) and the VENTUNO Q (Monaco). Each board gets a small overlay
+> > > that adds its camera connectors to the stock mainline dtb and exports
+> > > the same symbols for every connector: connector, conn_i2c, conn_csi,
+> > > conn_pwr and conn_clk. One addon per camera module (IMX219, OV5647,
+> > > IMX577, IMX296, OV9281) then applies to any connector of either board
+> > > with fdtaddon -t /<connector>. This works on both boards.  
+> > 
+> > Realy nice!
+> > 
+> > Kieran, "The future" you said when talking about addons at ELCE.  
+> 
+> This is the future I want :-)
+> 
+> 
+> > Hum, even if the "future" is not fully completed, it has started :)  
+> 
+> We're on our way!
+> 
+> Well - I guess I should share what I have worked on too.
+> 
+>  - https://git.ideasonboard.com/camera/dt-overlays/pulls/25
+> 
+> I got stuck for a while with things not compiling, but that pr now has a
+> compiling dt-addon for the imx708, but I haven't got as far as testing
+> on hardware or applying yet.
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
----
- drivers/gpu/drm/drm_mipi_dbi.c | 30 ++++++++++++++++++------------
- include/drm/drm_mipi_dbi.h     |  6 +++---
- 2 files changed, 21 insertions(+), 15 deletions(-)
+Be careful, "FATAL ERROR: generation of symbols not supported without a root node"
+is related to the fact you compile your dtsa with -@ option.
 
-diff --git a/drivers/gpu/drm/drm_mipi_dbi.c b/drivers/gpu/drm/drm_mipi_dbi.c
-index 25cf04d029f7..8b6d6d993ed2 100644
---- a/drivers/gpu/drm/drm_mipi_dbi.c
-+++ b/drivers/gpu/drm/drm_mipi_dbi.c
-@@ -253,21 +253,25 @@ int mipi_dbi_buf_copy(void *dst, struct iosys_map *src, struct drm_framebuffer *
- }
- EXPORT_SYMBOL(mipi_dbi_buf_copy);
- 
--static void mipi_dbi_set_window_address(struct mipi_dbi_dev *dbidev,
--					unsigned int xs, unsigned int xe,
--					unsigned int ys, unsigned int ye)
-+static int mipi_dbi_set_window_address(struct mipi_dbi_dev *dbidev,
-+				       unsigned int xs, unsigned int xe,
-+				       unsigned int ys, unsigned int ye)
- {
- 	struct mipi_dbi *dbi = &dbidev->dbi;
-+	int ret;
- 
- 	xs += dbidev->left_offset;
- 	xe += dbidev->left_offset;
- 	ys += dbidev->top_offset;
- 	ye += dbidev->top_offset;
- 
--	mipi_dbi_command(dbi, MIPI_DCS_SET_COLUMN_ADDRESS, (xs >> 8) & 0xff,
--			 xs & 0xff, (xe >> 8) & 0xff, xe & 0xff);
--	mipi_dbi_command(dbi, MIPI_DCS_SET_PAGE_ADDRESS, (ys >> 8) & 0xff,
--			 ys & 0xff, (ye >> 8) & 0xff, ye & 0xff);
-+	ret = mipi_dbi_command(dbi, MIPI_DCS_SET_COLUMN_ADDRESS, (xs >> 8) & 0xff,
-+			       xs & 0xff, (xe >> 8) & 0xff, xe & 0xff);
-+	if (ret)
-+		return ret;
-+
-+	return mipi_dbi_command(dbi, MIPI_DCS_SET_PAGE_ADDRESS, (ys >> 8) & 0xff,
-+				ys & 0xff, (ye >> 8) & 0xff, ye & 0xff);
- }
- 
- static void mipi_dbi_fb_dirty(struct iosys_map *src, struct drm_framebuffer *fb,
-@@ -298,8 +302,10 @@ static void mipi_dbi_fb_dirty(struct iosys_map *src, struct drm_framebuffer *fb,
- 		tr = src->vaddr; /* TODO: Use mapping abstraction properly */
- 	}
- 
--	mipi_dbi_set_window_address(dbidev, rect->x1, rect->x2 - 1, rect->y1,
--				    rect->y2 - 1);
-+	ret = mipi_dbi_set_window_address(dbidev, rect->x1, rect->x2 - 1,
-+					  rect->y1, rect->y2 - 1);
-+	if (ret)
-+		goto err_msg;
- 
- 	if (fb->format->format == DRM_FORMAT_XRGB8888)
- 		dst_format = drm_format_info(dbidev->pixel_format);
-@@ -414,9 +420,9 @@ static void mipi_dbi_blank(struct mipi_dbi_dev *dbidev)
- 
- 	memset(dbidev->tx_buf, 0, len);
- 
--	mipi_dbi_set_window_address(dbidev, 0, width - 1, 0, height - 1);
--	mipi_dbi_command_buf(dbi, MIPI_DCS_WRITE_MEMORY_START,
--			     (u8 *)dbidev->tx_buf, len);
-+	if (!mipi_dbi_set_window_address(dbidev, 0, width - 1, 0, height - 1))
-+		mipi_dbi_command_buf(dbi, MIPI_DCS_WRITE_MEMORY_START,
-+				     (u8 *)dbidev->tx_buf, len);
- 
- 	drm_dev_exit(idx);
- }
-diff --git a/include/drm/drm_mipi_dbi.h b/include/drm/drm_mipi_dbi.h
-index d93e25fdc2e1..e63d0cdb5853 100644
---- a/include/drm/drm_mipi_dbi.h
-+++ b/include/drm/drm_mipi_dbi.h
-@@ -194,11 +194,11 @@ int mipi_dbi_buf_copy(void *dst, struct iosys_map *src, struct drm_framebuffer *
- #define mipi_dbi_command(dbi, cmd, seq...) \
- ({ \
- 	const u8 d[] = { seq }; \
--	struct device *dev = &(dbi)->spi->dev;	\
- 	int ret; \
- 	ret = mipi_dbi_command_stackbuf(dbi, cmd, d, ARRAY_SIZE(d)); \
--	if (ret) \
--		dev_err_ratelimited(dev, "error %d when sending command %#02x\n", ret, cmd); \
-+	if (ret && (dbi)->spi) \
-+		dev_err_ratelimited(&(dbi)->spi->dev, \
-+				    "error %d when sending command %#02x\n", ret, cmd); \
- 	ret; \
- })
- 
+You don't need the -@ option when you compile your dtsa (nor you dts).
+
+The -@ option allows to add the __symbols__ node used in overlay context.
+No overlay, no -@. New keywords /export/ and /import/ replace overlays
+mechanism that need a __symbols__ node and so a root node as a parent of
+this __symbols__ node.
+
+With -@ and so __symbols__ node, you export all possible symbols with a
+global visibility.
+
+With /export/ you export only the set of symbols you want to export at a given
+node. On the addon side, you import (/import/) what your really need.
+
+Remove your unneeded root node from your dtsa and remove the -@ option
+(probably set in DTC_FLAGS when you call dtc).
+
+Best regards,
+Hervé
+
+> 
+> I was going to try to integrate more module examples and try out on a
+> combination of boards.
+> 
+> Looks like Riccardo has beaten me to doing the UnoQ ones!
+> 
+> But that's very interesting. I have an UnoQ in my board farm so I can
+> test and support on there too.
+> 
+> Riccardo, I'd love to see your work in progress and build with you
+> instead of in parallel!
+> 
+> Is it public ?
+> 
+> --
+> Kieran
+> 
+> 
+> 
+> >   
+> > > 
+> > > The one piece missing was carrying /export/ symbols through
+> > > fdtoverlay: fdt_overlay_apply() did not handle the export symbol tags,
+> > > so the exports of the connectors overlay never reached the merged
+> > > tree. I added that on top of RFC v2 (2 commits, with a test that runs
+> > > fdtoverlay and then fdtaddon):
+> > > 
+> > >   https://github.com/SuMere/dtc/commit/73d316776d9fceb2804bcad15e4409157b08d883
+> > > 
+> > > I know v3 will change the implementation a lot; I'm happy to port this
+> > > on top of it and to test v3 on these boards.  
+> > 
+> > Yes indeed, I am working on the v3.
+> > 
+> > Once done and sent, I will be happy to help you in rebasing your modifications
+> > on top of the v3 if you need it.
+> > 
+> > Thanks a lot for this feedback and your tests with cameras.
+> > 
+> > David, I think Riccardo's use case makes sense in overlays and will be 
+> > probably a must have feature when support for addon is available in libfd/dtc.
+> > 
+> > Best regards,
+> > Hervé  
+
+
 
 -- 
-2.53.0
-
-
+Hervé Codina, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
