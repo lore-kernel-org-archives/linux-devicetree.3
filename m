@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894529;
-	b=xgyhQ/uRn7m0CYzJ6015HXfsQlmaDjb1/SZIP3pUOpXw1C18ceVxB7lHLNRmJrj9rNbP
-	 rP8oSxZg9HKbWS0EWpCHvodIR+gH2SBMoM5kMpucANMfEp+QnMnZUixdW2V/ahgummHNl
-	 xYEAwAESWRcY+gZcHjNCK6CYx6qxAAFTV+/pdctoCegSDho73KNDUjBc9cz10GeRypJWO
-	 qLzjXKdkiFP9fMibtuCDLEmnaSUJy3WJckWY60I/7yaBYbfGB5Fd62sNqk/kMV5xTTtVz
-	 UuV9e+fgM+cgcpFBQkMhH6obukSD5rdP610xoAG55uApUjvQw+7+U7+/A/CPXX6mLyQ==
+	t=1796894528;
+	b=s5iPPEHgwILzfUYuEqsvufRbYkLAyDOkucesPfkQM+1uIo3uM2xkjWSPjG+SVhHRbhz5
+	 HiUm9BUSsebA5yGb/LqjtObDxZ8Vn8KYLTv0A3hgtUgISi5pqkYp8GRQtEH/njyLZwkx3
+	 l1tP5UcUh1Rm/VkJ/fy2tx6T2ZeQ6hbon+gYbuMssADGmCtEcXjUmcoPCZXPgrBVmg8jP
+	 5TZNQEyG1c/VMsAnryivzRcw5sNWSJCalHGju5TmBDSt0qPWoFTWIRK1RQ1MUX4tqyf22
+	 zDtO6InxO+aNfqn5IBn7HvWdd/CyR85/MPqtwTKk4PpffO/x/0bSiw+d1jgIiJM8alQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894528;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
 	 To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:X-Proofpoint-Reinject:
-	 X-QCInternal:X-QCInternal:X-Proofpoint-Spam-Info:
+	 X-QCInternal:X-QCInternal:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=UMbyrNURVOXL2kkUzXusGynIFhyKu968pItsp4PJOP0=;
-	b=WLsgBmfZjsWIi8jgtO+VYINzcETfusqhp9txejMMbxf/IgziBT5//yNLbfpGq0oaoUWY
-	 9gStzSkvbdPSCAXZTAue3cyaaPnNumMzhwnqrhiBys6cs3GeiMWmwRYcnKoDZgM5oIwIO
-	 km4pCd4VYF+abGjY3Ua0gYc2tR7rN5VAGFhpTvwXE65fc0wy6WVA3bjIbK4yMMIlIoToJ
-	 gQo/AABOZg53o78QCOkkU0ImTvJdJrvA4R6x5FxoQvSHg/sK1nzmoSy3yuRTHDiSi+/qy
-	 ctZ0+TV60JLRqf2PV5rEP6gGyisA+SIQ631XZ3xhVlglYmJSzwf8MQWrJ51wBo4FAqQ==
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Monf5L+3lCDSic7l0Jn3t9W4gPv/KeBK7xkmLhusGXU=;
+	b=C5XAMINRBxygfAzOaMeJx9lFb8Wwjzm8kxom8omC4HUJqnEAOIy1xKU9TTelyZ9z6BcG
+	 dGHYRgFoVV5vtmxsdo+iZNuZbrb3rB7w8DzWVVskekBHghIDm2pT+/odqYQI5XXkvdnTp
+	 50Odk/uj1ZDcbq/NqF8WxgIpjJvfnzeP+zDrHO4gA70i16zoBvaLroJnYgBx7gmp3na5u
+	 2sbmoQgj9kDCg7GtZlm5V7oSGqIs8uKfYJb6Jp/4fEpETAUQqvkqJVslEBc4zsuErFDUz
+	 rqUnUitw/w3F5Qi8N3+/49Y9XR2M2yiKFhFNEDksNx7zCBuxiZYeR6NApXL+qercDrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eF51Dku7;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FMHi7fl6;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7859606A33E;
-	Thu, 10 Dec 2026 09:22:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7859606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26849606A336;
+	Thu, 10 Dec 2026 09:22:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26849606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eF51Dku7
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA3YedC3562438;
-	Thu, 10 Dec 2026 09:21:53 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FMHi7fl6
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA71f6J3135497;
+	Thu, 10 Dec 2026 09:21:57 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=UMbyrNURVOX
-	L2kkUzXusGynIFhyKu968pItsp4PJOP0=; b=eF51Dku78EJj2FxKrmMXdCCWBUX
-	fZHkxzWIono3Ex/lJZQWjQ3WAKuyNCQoOpoNW8vU1QZoRfsip0/iNluOGr8C9glM
-	WFCuMB4Rah6DyOJGWoAEMhSw3lcSzf5oByMC0yN/x9mGIRscsUUnM7sb+PFv0Gdu
-	ghP8voPpxuLeoLeaxuA+hd2HJnIdf8jbtSYfJ7TG14G6KbxIuGrJB64xrOMczYo/
-	qJjOvq/9XM5G+LOmKeEIchWWxe9QmDT8/VDmqe0MO1U4GH0MEooMdh2iroHgvTRg
-	fBfdwI9RINCm2+5LLd6agwsSoLuX/Zp9hxQUg1z2DR73ooix6iyA6CTfIlA==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=Monf5L+3lCD
+	Sic7l0Jn3t9W4gPv/KeBK7xkmLhusGXU=; b=FMHi7fl6gFMd1F+U07pX/G203xI
+	4Ao5vXvlbmN4ol1dwtjUSvjfPgx1zewZBwn09HewJY9DtdY/HzrGiSQs4Iff6zil
+	ArDOpDtGLxlzGuO1nzzje3k3RBdkxBs3oq6WXwYrMh7ERyDHu/oqiElXMu42d9rR
+	3HdhYVshSfxoLwURARG+ohMYbZHLHTBSJ5P0scma3Mgx2w10Ud3NhECmIS3LPWiP
+	roF4K3N1Ao/ZRMLId7S4jqTYa4rixPJdzRFJlBtS8Osvnexv0x2NiDvjyrkMcLq3
+	wmsaldu5nAbcjVhLxGLFLgFp+1YJ/pdJgFokLcas58L+jFbTb1SNwmeC4rA==
 Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfdbptn9b-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb523egy-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 09:21:52 +0000 (GMT)
+	Thu, 10 Dec 2026 09:21:56 +0000 (GMT)
 Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA9LnsZ2318538;
-	Thu, 10 Dec 2026 09:21:50 GMT
+	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA9LrTP2318588;
+	Thu, 10 Dec 2026 09:21:54 GMT
 Received: from ap-cloud-sh02-lnx.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BA9LUMW2317983
+	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BA9LUMZ2317983
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 09:21:50 +0000 (GMT)
+	Thu, 10 Dec 2026 09:21:54 +0000 (GMT)
 From: Songwei Chai <songwei.chai@oss.qualcomm.com>
 To: andersson@kernel.org, alexander.shishkin@linux.intel.com,
         mike.leach@linaro.org, konrad.dybcio@oss.qualcomm.com,
@@ -70,9 +70,9 @@ Cc: Songwei Chai <songwei.chai@oss.qualcomm.com>, linux-kernel@vger.kernel.org,
         coresight@lists.linaro.org, devicetree@vger.kernel.org,
         gregkh@linuxfoundation.org, songchai@qti.qualcomm.com,
         Jie Gan <jie.gan@oss.qualcomm.com>
-Subject: [PATCH v20 5/8] qcom-tgu: Add TGU decode support
-Date: Thu, 10 Dec 2026 17:21:19 +0800
-Message-Id: <20261210092122.288828-6-songwei.chai@oss.qualcomm.com>
+Subject: [PATCH v20 8/8] qcom-tgu: Add reset node to initialize
+Date: Thu, 10 Dec 2026 17:21:22 +0800
+Message-Id: <20261210092122.288828-9-songwei.chai@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210092122.288828-1-songwei.chai@oss.qualcomm.com>
 References: <20261210092122.288828-1-songwei.chai@oss.qualcomm.com>
@@ -89,487 +89,179 @@ Content-Transfer-Encoding: 8bit
 X-Proofpoint-Reinject: loops=2 maxloops=12
 X-QCInternal: smtphost
 X-QCInternal: smtphost
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzNyBTYWx0ZWRfX5Beg2u1b7gDf
- pQMfR4vxqAqUBBljpKDD8+sSeEEnkDMTXcWsDZKhBaY0ADvnxnvBEC7KzJU3JAxQQFCOWbRIvzK
- kzvW3+WiPEmJqihQ5FWH+4YIA4r8urg=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzNyBTYWx0ZWRfX0OxCS9c8KFk1
- y2Ix3XEWzAG7L4a0nhg2UCcP4XOQPHCRwXtbkRXIG3LSHJJoIZd4NqRQKNW6YcQFqg9GVfbyrRf
- YZd6QaQMZ3wY2euu3aGrntnXIeupe+cDQTLZ4SbmJbXQ438+iWnRXOcucX8q5ZhEXOXc1EyiDUj
- ugO1JJ4LbKjfP98tDmbYOHChfbl490c/oYAneq36UYMviChVIReoMWIUEjGjrYhnj1s/ztiZtal
- mYe8etrxMY9+/Qfa7QjBwyQbEdifLQQZxUCZ+wOu55t89IyhiQAjTXGL6EDL8PkMU/70uLG3O1+
- URMc1GfZs7v9HbdJVMJ0/NNMBkcRZC3M1H2v3NIOuhcU+GkQTxrbxTKqY+fv25L/+QERm4LNg+p
- UVMH6+8hhYZ4we1Hb5P3W8dhglJYWYraURl6lgZbyTxWCDWOgExiTxB1IHoQWQarNXqZmvxP54w
- fzpeBK9JuoG8Qwtf6mQ==
-X-Proofpoint-ORIG-GUID: vXlvnZIIAsQnZiyWTg0RDA9t_VJm5djw
-X-Authority-Analysis: v=2.4 cv=ZYKIpcVA c=1 sm=1 tr=0 ts=6b1a6f30 cx=c_pps
+X-Proofpoint-GUID: zNskUwqrEemthN1GgEHsvOPFpKkk3wAw
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzNyBTYWx0ZWRfX9W3evT321YnE
+ dTJdW+DU/6oQ/1O0oejoSFUg5baEJWl6FeUSo9PEz7+odpmr6BzIQnpQYIorSP/XwnSMzFBIMYP
+ QOYqS/28m0ag/de/8KIMNE/8vlbS69nSFFxuEC42+bkJhPJk5rq0/LRR4REs565+YIRM8wWVvRW
+ MSxQk4z+sQfYiYWQoOHfiBOzXiReylGLUsMsWnRAyb2bfdgQnWPWq8BJHDVipZeFREZzVU4GOy3
+ 2pqypBa38363ez2yYqZAhPqZ+Wg+NvW+zf1unkpi6cgisAiRk99J3h/0BMy0x0l/OEvo3wjfLfP
+ 2TV6u+nVlV75+/z3dzOCBPBhacC3drJ+MXrU0Tb/fZDTKMghRdrYkrrH+WxR9Su1az3nQ9F+vcS
+ goFrCP4c2qp7b7LdpgUnX5xDky8lhs+IcUkIwawnBRGkti/kAnZaKEGuduJa+IwteJC4Bj30SGO
+ lBfRsN5HF+5TMLR0glQ==
+X-Proofpoint-ORIG-GUID: zNskUwqrEemthN1GgEHsvOPFpKkk3wAw
+X-Authority-Analysis: v=2.4 cv=GZSCDgXL c=1 sm=1 tr=0 ts=6b1a6f34 cx=c_pps
  a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8
- a=YABCWhCaaoNg3nrmXDQA:9 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-GUID: vXlvnZIIAsQnZiyWTg0RDA9t_VJm5djw
+ a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8
+ a=K2jv8NKj8xn8pmVGqs4A:9 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzNyBTYWx0ZWRfXydjhyhBaAxgl
+ b07vEfrIOQ2Rd5DU4QaNze/f7rvFDC4NUZrO90gDT0ZH/3TVe/nW/dsdOYP2ENPw06QwTy5cQiE
+ 9BbcmNpj99E32K3b0V9k7LsZZZm3i30=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 adultscore=0 clxscore=1015 lowpriorityscore=0 phishscore=0
- impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100037
+ suspectscore=0 phishscore=0 adultscore=0 malwarescore=0 spamscore=0
+ clxscore=1015 priorityscore=1501 impostorscore=0 lowpriorityscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100037
 
-Decoding is when all the potential pieces for creating a trigger
-are brought together for a given step. Example - there may be a
-counter keeping track of some occurrences and a priority-group that
-is being used to detect a pattern on the sense inputs. These 2
-inputs to condition_decode must be programmed, for a given step,
-to establish the condition for the trigger, or movement to another
-steps.
+Add reset node to initialize the value of
+priority/condition_decode/condition_select/timer/counter nodes.
 
 Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
 Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
 ---
- .../ABI/testing/sysfs-bus-amba-devices-tgu    |   7 +
- drivers/hwtracing/qcom/tgu.c                  | 192 +++++++++++++++---
- drivers/hwtracing/qcom/tgu.h                  |  39 +++-
- 3 files changed, 212 insertions(+), 26 deletions(-)
+ .../ABI/testing/sysfs-bus-amba-devices-tgu    |  7 ++
+ drivers/hwtracing/qcom/tgu.c                  | 85 +++++++++++++++++++
+ drivers/hwtracing/qcom/tgu.h                  |  2 +-
+ 3 files changed, 93 insertions(+), 1 deletion(-)
 
 diff --git a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-index 77059004638c..9060f6ba46c1 100644
+index 6dca6563ad35..1abc44d3c11e 100644
 --- a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
 +++ b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-@@ -14,3 +14,10 @@ KernelVersion:	7.5
+@@ -51,3 +51,10 @@ KernelVersion:	7.5
  Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
  Description:
- 		(RW) Set/Get the sensed signal with specific step and priority for TGU.
+ 		(RW) Set/Get the counter value with specific step for TGU.
 +
-+What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_condition_decode/reg[0:3]
++What:		/sys/bus/amba/devices/<tgu-name>/reset
 +Date:		December 2026
 +KernelVersion:	7.5
 +Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
 +Description:
-+		(RW) Set/Get the decode mode with specific step for TGU.
++		(Write) Write 1 to reset the dataset for TGU.
 diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
-index c3cfd0e1e009..99bef7f94026 100644
+index 6ec8373762bf..3db7c900cddd 100644
 --- a/drivers/hwtracing/qcom/tgu.c
 +++ b/drivers/hwtracing/qcom/tgu.c
-@@ -18,8 +18,8 @@
- 
- struct tgu_attribute {
- 	struct device_attribute attr;
-+	enum operation_index operation_index;
- 	u8 step_index;
--	u8 priority;
- 	u8 reg_num;
- };
- 
-@@ -27,11 +27,26 @@ struct tgu_attribute {
-  * drvdata->priority is a flat [priority][step][reg] array.
-  */
- static int calculate_array_location(struct tgu_drvdata *drvdata,
--				    int step_index, int priority,
-+				    int step_index, int operation_index,
- 				    int reg_index)
- {
--	return priority * (drvdata->num_step) * (drvdata->num_prio_regs) +
--		step_index * (drvdata->num_prio_regs) + reg_index;
-+	switch (operation_index) {
-+	case TGU_PRIORITY0:
-+	case TGU_PRIORITY1:
-+	case TGU_PRIORITY2:
-+	case TGU_PRIORITY3:
-+		return operation_index * (drvdata->num_step) *
-+			(drvdata->num_prio_regs) +
-+			step_index * (drvdata->num_prio_regs) + reg_index;
-+	case TGU_CONDITION_DECODE:
-+		return step_index * (drvdata->num_condition_decode) +
-+			reg_index;
-+	default:
-+		break;
-+	}
-+
-+	dev_err(drvdata->dev, "calculate array location - Fail\n");
-+	return -EINVAL;
- }
- 
- static ssize_t tgu_dataset_show(struct device *dev,
-@@ -43,8 +58,10 @@ static ssize_t tgu_dataset_show(struct device *dev,
- 	int index;
- 
- 	index = calculate_array_location(drvdata, tgu_attr->step_index,
--					 tgu_attr->priority,
--					 tgu_attr->reg_num);
-+			tgu_attr->operation_index, tgu_attr->reg_num);
-+
-+	if (index == -EINVAL)
-+		return index;
- 
- 	/*
- 	 * Serialise against tgu_dataset_store() and tgu_enable(), which read
-@@ -53,7 +70,20 @@ static ssize_t tgu_dataset_show(struct device *dev,
- 	 */
- 	guard(mutex)(&drvdata->lock);
- 
--	return sysfs_emit(buf, "0x%x\n", drvdata->priority[index]);
-+	switch (tgu_attr->operation_index) {
-+	case TGU_PRIORITY0:
-+	case TGU_PRIORITY1:
-+	case TGU_PRIORITY2:
-+	case TGU_PRIORITY3:
-+		return sysfs_emit(buf, "0x%x\n",
-+				drvdata->priority[index]);
-+	case TGU_CONDITION_DECODE:
-+		return sysfs_emit(buf, "0x%x\n",
-+				drvdata->condition_decode[index]);
-+	default:
-+		break;
-+	}
-+	return -EINVAL;
- }
- 
- static ssize_t tgu_dataset_store(struct device *dev,
-@@ -73,12 +103,30 @@ static ssize_t tgu_dataset_store(struct device *dev,
- 
- 	guard(mutex)(&tgu_drvdata->lock);
- 	index = calculate_array_location(tgu_drvdata, tgu_attr->step_index,
--					 tgu_attr->priority,
-+					 tgu_attr->operation_index,
- 					 tgu_attr->reg_num);
- 
--	tgu_drvdata->priority[index] = val;
-+	if (index == -EINVAL)
-+		return index;
-+
-+	switch (tgu_attr->operation_index) {
-+	case TGU_PRIORITY0:
-+	case TGU_PRIORITY1:
-+	case TGU_PRIORITY2:
-+	case TGU_PRIORITY3:
-+		tgu_drvdata->priority[index] = val;
-+		ret = size;
-+		break;
-+	case TGU_CONDITION_DECODE:
-+		tgu_drvdata->condition_decode[index] = val;
-+		ret = size;
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		break;
-+	}
- 
--	return size;
-+	return ret;
- }
- 
- static umode_t tgu_node_visible(struct kobject *kobject,
-@@ -95,15 +143,32 @@ static umode_t tgu_node_visible(struct kobject *kobject,
- 	if (tgu_attr->step_index >= drvdata->num_step)
- 		return SYSFS_GROUP_INVISIBLE;
- 
--	if (tgu_attr->reg_num >= drvdata->num_prio_regs)
--		return 0;
-+	switch (tgu_attr->operation_index) {
-+	case TGU_PRIORITY0:
-+	case TGU_PRIORITY1:
-+	case TGU_PRIORITY2:
-+	case TGU_PRIORITY3:
-+		if (!drvdata->num_prio_regs)
-+			return SYSFS_GROUP_INVISIBLE;
-+		if (tgu_attr->reg_num < drvdata->num_prio_regs)
-+			return attr->mode;
-+		break;
-+	case TGU_CONDITION_DECODE:
-+		if (!drvdata->num_condition_decode)
-+			return SYSFS_GROUP_INVISIBLE;
-+		if (tgu_attr->reg_num < drvdata->num_condition_decode)
-+			return attr->mode;
-+		break;
-+	default:
-+		break;
-+	}
- 
--	return attr->mode;
-+	return 0;
- }
- 
--static void tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
-+static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
- {
--	int step, priority, reg, index;
-+	int step, priority, reg, index = 0;
+@@ -241,6 +241,18 @@ static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
+ 	int step, priority, reg, timer, counter, index = 0;
  
  	CS_UNLOCK(drvdata->base);
++
++	/*
++	 * Quiesce the detection engine before mutating any comparison input.
++	 * This function is also reached from reset_store() while the TGU is
++	 * already running (TGU_CONTROL == 1); rewriting the priority/condition/
++	 * timer/counter registers register-by-register on a live engine could
++	 * feed a transient, half-updated match into CTI/interrupt consumers.
++	 * Programming with CONTROL == 0 and only re-enabling at the end keeps the
++	 * program-then-enable ordering for every caller.
++	 */
++	writel(0, drvdata->base + TGU_CONTROL);
++
  	for (step = 0; step < drvdata->num_step; step++) {
-@@ -111,6 +176,8 @@ static void tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
+ 		for (priority = 0; priority < TGU_MAX_PRIORITY; priority++) {
  			for (reg = 0; reg < drvdata->num_prio_regs; reg++) {
- 				index = calculate_array_location(
- 						drvdata, step, priority, reg);
-+				if (index == -EINVAL)
-+					goto exit;
- 
- 				writel(drvdata->priority[index],
- 					drvdata->base +
-@@ -118,14 +185,28 @@ static void tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
- 			}
- 		}
- 	}
-+
-+	for (step = 0; step < drvdata->num_step; step++) {
-+		for (reg = 0; reg < drvdata->num_condition_decode; reg++) {
-+			index = calculate_array_location(drvdata, step,
-+						TGU_CONDITION_DECODE, reg);
-+			if (index == -EINVAL)
-+				goto exit;
-+
-+			writel(drvdata->condition_decode[index],
-+				drvdata->base + CONDITION_DECODE_OFFSET(step, reg));
-+		}
-+	}
- 	/* Enable TGU to program the triggers */
- 	writel(1, drvdata->base + TGU_CONTROL);
-+exit:
- 	CS_LOCK(drvdata->base);
-+	return index >= 0 ? 0 : -EINVAL;
+@@ -460,8 +472,81 @@ static ssize_t tgu_enable_store(struct device *dev,
  }
+ static DEVICE_ATTR(enable, 0644, tgu_enable_show, tgu_enable_store);
  
- static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
- {
--	int num_sense_input, num_prio_regs, num_step;
-+	int num_sense_input, num_prio_regs, num_step, num_condition_decode;
- 	u32 devid;
- 
- 	devid = readl(drvdata->base + CORESIGHT_DEVID);
-@@ -153,12 +234,28 @@ static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
- 		num_step = TGU_MAX_STEPS;
- 	}
- 	drvdata->num_step = num_step;
++/*
++ * Element counts for drvdata's shadow tables, shared so the reset path
++ * below can't drift from how each array is actually sized/indexed.
++ */
++#define TGU_PRIORITY_COUNT(drvdata) \
++	(TGU_MAX_PRIORITY * (drvdata)->num_step * (drvdata)->num_prio_regs)
++#define TGU_CONDITION_DECODE_COUNT(drvdata) \
++	((drvdata)->num_step * (drvdata)->num_condition_decode)
++#define TGU_CONDITION_SELECT_COUNT(drvdata) \
++	((drvdata)->num_step * (drvdata)->num_condition_select)
++#define TGU_TIMER_COUNT(drvdata) \
++	((drvdata)->num_step * (drvdata)->num_timer)
++#define TGU_COUNTER_COUNT(drvdata) \
++	((drvdata)->num_step * (drvdata)->num_counter)
 +
-+	num_condition_decode = TGU_DEVID_CONDITIONS(devid);
++static ssize_t reset_store(struct device *dev,
++			    struct device_attribute *attr, const char *buf,
++			    size_t size)
++{
++	struct tgu_drvdata *drvdata = dev_get_drvdata(dev);
++	unsigned long value;
++	int idx, ret;
 +
-+	if (num_condition_decode > TGU_MAX_CONDITION_DECODE) {
-+		dev_warn(drvdata->dev,
-+			"DEVID reports %d condition decode regs, clamping to %d\n",
-+			num_condition_decode, TGU_MAX_CONDITION_DECODE);
-+		num_condition_decode = TGU_MAX_CONDITION_DECODE;
-+	}
-+	drvdata->num_condition_decode = num_condition_decode;
- }
- 
--static void tgu_enable(struct tgu_drvdata *drvdata)
-+static int tgu_enable(struct tgu_drvdata *drvdata)
- {
--	tgu_write_all_hw_regs(drvdata);
-+	int ret;
++	if (kstrtoul(buf, 0, &value) || value != 1)
++		return -EINVAL;
 +
-+	ret = tgu_write_all_hw_regs(drvdata);
-+	if (ret)
-+		return ret;
++	/*
++	 * Hold the mutex across the whole sequence so it cannot race with
++	 * enable_tgu_store()/tgu_dataset_store(): the enabled check and the
++	 * hardware access stay consistent. No PM reference is taken or dropped
++	 * here - the shadow tables are plain memory, and the hardware is only
++	 * touched when the device is already resumed via the enable reference.
++	 */
++	guard(mutex)(&drvdata->lock);
 +
- 	drvdata->enabled = true;
-+	return 0;
- }
- 
- static void tgu_disable(struct tgu_drvdata *drvdata)
-@@ -212,7 +309,11 @@ static ssize_t tgu_enable_store(struct device *dev,
- 		if (ret)
- 			return ret;
- 
--		tgu_enable(drvdata);
-+		ret = tgu_enable(drvdata);
-+		if (ret) {
-+			pm_runtime_put(dev);
++	memset(drvdata->priority, 0,
++	       TGU_PRIORITY_COUNT(drvdata) * sizeof(*drvdata->priority));
++
++	/*
++	 * Every decode register is about to be overwritten with the neutral
++	 * 'NOT' value below, so there is nothing for a prior memset to zero;
++	 * calculate_array_location()'s step/reg indices for TGU_CONDITION_DECODE
++	 * densely cover the whole 0..TGU_CONDITION_DECODE_COUNT(drvdata)-1 range
++	 * with no gaps, so a flat loop over that range reaches every decode
++	 * register.
++	 */
++	for (idx = 0; idx < TGU_CONDITION_DECODE_COUNT(drvdata); idx++)
++		drvdata->condition_decode[idx] = TGU_CONDITION_DECODE_NOT;
++
++	memset(drvdata->condition_select, 0,
++	       TGU_CONDITION_SELECT_COUNT(drvdata) *
++		       sizeof(*drvdata->condition_select));
++
++	memset(drvdata->timer, 0,
++	       TGU_TIMER_COUNT(drvdata) * sizeof(*drvdata->timer));
++
++	memset(drvdata->counter, 0,
++	       TGU_COUNTER_COUNT(drvdata) * sizeof(*drvdata->counter));
++
++	/* If the TGU is running, apply the cleared configuration immediately. */
++	if (drvdata->enabled) {
++		ret = tgu_write_all_hw_regs(drvdata);
++		if (ret)
 +			return ret;
-+		}
- 	} else {
- 		if (!drvdata->enabled)
- 			return -EINVAL;
-@@ -234,12 +335,13 @@ static const struct attribute_group tgu_common_grp = {
- 	.attrs = tgu_common_attrs,
- };
- 
--#define tgu_dataset_rw(name, step_index, priority, reg_num)              \
--	(&((struct tgu_attribute[]){ {                                   \
--		__ATTR(name, 0644, tgu_dataset_show, tgu_dataset_store), \
--		step_index,                                              \
--		priority,                                                \
--		reg_num,                                                 \
-+#define tgu_dataset_rw(name, step_idx, operation, reg_idx)                   \
-+	(&((struct tgu_attribute[]){ {                                      \
-+		.attr = __ATTR(name, 0644, tgu_dataset_show,                \
-+				tgu_dataset_store),                         \
-+		.operation_index = operation,                               \
-+		.step_index = step_idx,                                    \
-+		.reg_num = reg_idx,                                         \
- 	} })[0].attr.attr)
- 
- #define STEP_PRIORITY(step_index, reg_num, priority)              \
-@@ -281,6 +383,25 @@ static const struct attribute_group tgu_common_grp = {
- 		.name = "step" #step "_priority" #priority \
- 	})
- 
-+#define STEP_DECODE(step_index, reg_num) \
-+	tgu_dataset_rw(reg##reg_num, step_index, TGU_CONDITION_DECODE, reg_num)
-+
-+#define STEP_DECODE_LIST(step_index) \
-+	(struct attribute *[]) {          \
-+	 STEP_DECODE(step_index, 0), \
-+	 STEP_DECODE(step_index, 1), \
-+	 STEP_DECODE(step_index, 2), \
-+	 STEP_DECODE(step_index, 3), \
-+	 NULL                        \
 +	}
 +
-+#define CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(step)\
-+	(&(const struct attribute_group){\
-+		.attrs = STEP_DECODE_LIST(step),\
-+		.is_visible = tgu_node_visible,\
-+		.name = "step" #step "_condition_decode" \
-+	})
++	dev_dbg(dev, "Qualcomm-TGU reset complete\n");
 +
- static const struct attribute_group *tgu_attr_groups[] = {
- 	&tgu_common_grp,
- 	PRIORITY_ATTRIBUTE_GROUP_INIT(0, 0),
-@@ -315,6 +436,14 @@ static const struct attribute_group *tgu_attr_groups[] = {
- 	PRIORITY_ATTRIBUTE_GROUP_INIT(7, 1),
- 	PRIORITY_ATTRIBUTE_GROUP_INIT(7, 2),
- 	PRIORITY_ATTRIBUTE_GROUP_INIT(7, 3),
-+	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(0),
-+	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(1),
-+	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(2),
-+	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(3),
-+	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(4),
-+	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(5),
-+	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(6),
-+	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(7),
++	return size;
++}
++static DEVICE_ATTR_WO(reset);
++
+ static struct attribute *tgu_common_attrs[] = {
+ 	&dev_attr_enable.attr,
++	&dev_attr_reset.attr,
  	NULL,
  };
  
-@@ -322,6 +451,7 @@ static int tgu_probe(struct amba_device *adev, const struct amba_id *id)
- {
- 	struct device *dev = &adev->dev;
- 	struct tgu_drvdata *drvdata;
-+	int step, reg, index;
- 	int ret;
- 
- 	drvdata = devm_kzalloc(dev, sizeof(*drvdata), GFP_KERNEL);
-@@ -341,6 +471,18 @@ static int tgu_probe(struct amba_device *adev, const struct amba_id *id)
- 
- 	tgu_set_dev_caps(drvdata);
- 
-+	/* Initialize all condition decode registers to NOT */
-+	for (step = 0; step < drvdata->num_step; step++) {
-+		for (reg = 0; reg < drvdata->num_condition_decode; reg++) {
-+			index = calculate_array_location(drvdata, step,
-+							  TGU_CONDITION_DECODE, reg);
-+			if (index == -EINVAL)
-+				return index;
-+
-+			drvdata->condition_decode[index] = TGU_CONDITION_DECODE_NOT;
-+		}
-+	}
-+
- 	drvdata->enabled = false;
- 
- 	ret = sysfs_create_groups(&dev->kobj, tgu_attr_groups);
 diff --git a/drivers/hwtracing/qcom/tgu.h b/drivers/hwtracing/qcom/tgu.h
-index 4a443475c156..1dd99db09f39 100644
+index b5bf9a301a6a..3a0f2ac342f6 100644
 --- a/drivers/hwtracing/qcom/tgu.h
 +++ b/drivers/hwtracing/qcom/tgu.h
-@@ -16,7 +16,8 @@
- 	((int)FIELD_GET(GENMASK(17, 10), devid_val))
- #define TGU_DEVID_STEPS(devid_val) \
- 	((int)FIELD_GET(GENMASK(6, 3), devid_val))
--
-+#define TGU_DEVID_CONDITIONS(devid_val) \
-+	((int)FIELD_GET(GENMASK(2, 0), devid_val))
- #define TGU_BITS_PER_SIGNAL	4
- #define LENGTH_REGISTER		32
+@@ -151,7 +151,7 @@ enum operation_index {
+  * Neutral ('NOT') value for the condition decode registers. This is the
+  * driver's default so that, before userspace programs a real decode, an
+  * enabled step does not spuriously match. Used both when seeding the shadow
+- * table at probe and when clearing it via reset_tgu.
++ * table at probe and when clearing it via reset.
+  */
+ #define TGU_CONDITION_DECODE_NOT 0x1000000
  
-@@ -51,6 +52,8 @@
- #define PRIORITY0_BASE		0x0034
- #define PRIORITY_SIZE		0x0060
- 
-+#define CONDITION_DECODE_BASE	0x0010
-+
- #define REG_SIZE		0x4
- 
- #define STEP_OFFSET(s)		(STEP0_BASE + STEP_SIZE * (s))
-@@ -63,6 +66,7 @@
-  *
-  *   TGU_MAX_STEPS         matches the static step0..step7 sysfs tables.
-  *   TGU_MAX_PRIORITY_REGS matches the static reg0..reg23 sysfs tables.
-+ *   TGU_MAX_CONDITION_DECODE decode region 0x50..0x5F holds 4 u32 registers
-  *
-  * Each priority level's block spans a full PRIORITY_SIZE (0x60 bytes),
-  * i.e. PRIORITY_SIZE / REG_SIZE = 24 registers, all of them implemented.
-@@ -70,6 +74,7 @@
- 
- #define TGU_MAX_STEPS                  8
- #define TGU_MAX_PRIORITY_REGS          24
-+#define TGU_MAX_CONDITION_DECODE       4
- 
- /* Maximum priority that TGU supports */
- #define TGU_MAX_PRIORITY               4
-@@ -77,10 +82,37 @@
- #define TGU_MAX_PRIORITY_REG_SIZE \
- 	(TGU_MAX_STEPS * TGU_MAX_PRIORITY * TGU_MAX_PRIORITY_REGS)
- 
-+#define TGU_MAX_CONDITION_DECODE_SIZE \
-+	(TGU_MAX_STEPS * TGU_MAX_CONDITION_DECODE)
-+
-+/*
-+ * Values for struct tgu_attribute.operation_index: TGU_PRIORITY0..
-+ * TGU_PRIORITY3 select a priority level, TGU_CONDITION_DECODE selects the
-+ * condition decode registers instead.
-+ */
-+enum operation_index {
-+	TGU_PRIORITY0,
-+	TGU_PRIORITY1,
-+	TGU_PRIORITY2,
-+	TGU_PRIORITY3,
-+	TGU_CONDITION_DECODE,
-+};
-+
- /* Calculate compare step addresses */
- #define PRIORITY_REG_OFFSET(step, priority, reg) \
- 	(STEP_OFFSET(step) + PRIORITY_OFFSET(priority) + REG_SIZE * (reg))
- 
-+#define CONDITION_DECODE_OFFSET(step, decode) \
-+	(STEP_OFFSET(step) + CONDITION_DECODE_BASE + REG_SIZE * (decode))
-+
-+/*
-+ * Neutral ('NOT') value for the condition decode registers. This is the
-+ * driver's default so that, before userspace programs a real decode, an
-+ * enabled step does not spuriously match. Used both when seeding the shadow
-+ * table at probe and when clearing it via reset_tgu.
-+ */
-+#define TGU_CONDITION_DECODE_NOT 0x1000000
-+
- /**
-  * struct tgu_drvdata - Data structure for a TGU (Trigger Generation Unit)
-  * @base: Memory-mapped base address of the TGU device
-@@ -90,8 +122,11 @@
-  * @enabled: Flag indicating whether the TGU device is enabled
-  * @priority: Per-step, per-priority-level, per-register values staged by
-  *            sysfs writes and flushed to hardware by tgu_enable()
-+ * @condition_decode: Per-step, per-register decode values staged by sysfs
-+ *                     writes and flushed to hardware by tgu_enable()
-  * @num_prio_regs: Number of priority registers implemented per priority level
-  * @num_step: Number of steps implemented
-+ * @num_condition_decode: Maximum number of condition_decode
-  *
-  * This structure defines the data associated with a TGU device,
-  * including its base address, device pointer, the lock serialising
-@@ -103,8 +138,10 @@ struct tgu_drvdata {
- 	struct mutex lock;
- 	bool enabled;
- 	unsigned int priority[TGU_MAX_PRIORITY_REG_SIZE];
-+	unsigned int condition_decode[TGU_MAX_CONDITION_DECODE_SIZE];
- 	int num_prio_regs;
- 	int num_step;
-+	int num_condition_decode;
- };
- 
- #endif
 -- 
 2.34.1
 
