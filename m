@@ -1,122 +1,120 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796937966;
-	b=ImuYuMXcRPZqa47yyYuOouWt/YhqPETT3ld4bMoEPLAiw0X9iRl12oD1SgInnFdL4hvb
-	 klssgz9rPPezTtAaeo0zcmhg0ZOdGWkqrDh0Q+9nz5vXKhMAChNV01oaD5xAsmwE1FgYL
-	 5IBjfIHMoDoHgBtFYuIW9AzxP3tQxXyj+5MUUZllE2bOxPMDPsRuPX4gJ+6kyL3pLTjqC
-	 Z17h4VvRJJfc6C88GIN6ouIQvdkJo3gJTCPx1SmI/QWw/NIvYeI00kV6Hr3AooqwGw2Fi
-	 hmz0E5/3eBR8ei7MZ4k+ocOaBtKJlJzOzcWPfl4y/0fU+yicrdHYVkjUcYOhvjX6h0Q==
+	b=gYjYDhx94i3pOkFr+AtYyjT0UNGCentmutwOhV2rKrBNBrsKao6WjXSjRa0k99MQE7c7
+	 On7GKUy7KgeHWXu8i+ngH1pFTXIepD+GcO/xF/KEjqUXVHYexn5XV9TxjpnlrjGry7KO+
+	 YfCJAzUVYuoyCvtl7ro9j+yGyPSw4VOfNObP5bVBpsFowzYyUkZsGlxSzGD+v9EMAfJje
+	 wVEbEbit3tDvy5JWeaOE0p/3O1duyJrTTWwKaq1JZ0rCDP+gf5UWbetzMBb5CJR0WbqS4
+	 MoZ+TW4R2hbk+5xBBBEfQ0dlL2kuRSOW8xCESf5IwsGNX9ycjb1rAmMzqrgsuS+G6XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796937966;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=IJvwx+4sIc37C8KNyFeWIyBms8Mr4loYb/CGCjkOkiU=;
-	b=dtbEzGJXymg8HIMsuXFW9mYOY8lW9+UvSjhdHxutzzU9Xo5cvrzogVGnKNznVSkIEjZP
-	 +J4E3l7aKoeKqwkH2+7hmNy6UgrVdb8ffVD6UdLnkEPgHQ+/3sDECaPTuE/qR7I2U8b1n
-	 T22WJMSFXz3IUb5vjEP2ULE/fd+bWiizGNgJa7Nr/4y4sE0PvNFBuFe9BmgrDJPGCHtdA
-	 GuFS/r4qtn4MpDx8YqSG/ld5Lld4Z6rABBD543hIde3v7yqCepZm2UyKOtardFReukIn0
-	 FZcNr/kNchTmWmvZ8nVip+4pzmVlZWwslgEthA2YxHvVJ4fiZmDntvK+nF8YrR7V8Ig==
+	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=fmNbVXd2gYR3K69x1opoE4iceZo0tpva4QsKtd3nxQY=;
+	b=FUcSCx6usW1IPZaFjxyENiAvzSHpUvWtqtVoopw3aAgwshv0UWzmSsb3/cTHSSJ+oAsn
+	 UKMzl7qgwKFGFFTdsMP4lhoRGNyNeJFRKbsL9+2UYk3BHFqyse1bTJkBHLIvksMuslq6j
+	 CnWUQ6FkWrkuXs38AwcxqYW8soQhXTtStp6I9TvXkl7RrDvG48tnkM/J1mzOnpkW5JfBh
+	 scHCbWE11lOvds4AqC1hnkhLLejiSmJnybL8nO4Y3br4YpDJiMUbpmSbYjQn5zoAGetmt
+	 Cm6hL3d1Ild8QO4EREQluEFD+RheAAZyLDc9DXu9s6ic6PT862Ru7n6oy4G9cOgVvPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=1qpKz7ty;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=puXvbM0h;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=JqD4cOeJ;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=RWp9cZr1;
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB71606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC64606A325;
 	Thu, 10 Dec 2026 21:26:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FB71606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FC64606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=1qpKz7ty;
-	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=puXvbM0h
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=JqD4cOeJ;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=RWp9cZr1
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Date:Subject:From; t=1796937959; bh=IJvwx+4sIc37C8KNyFeWIyB
-	ms8Mr4loYb/CGCjkOkiU=; b=1qpKz7tysyFOkWLj07c/yTNeDpZ93PKGOHPpRp556YUuKEBYtR
-	Wx4CD9INC63fpU5s3IV0z2dIDpBoAm1p13AA==;
+	h=To:Message-Id:Subject:Date:From; t=1796937963; bh=fmNbVXd2gYR3K69x1opoE4i
+	ceZo0tpva4QsKtd3nxQY=; b=JqD4cOeJZaDBrjFIldda9SO8S56KSQxMuKExUkkik9KeiPrOsE
+	k8QZ6vbFHzwsqoSH6RwkvLh55MiRp6UKZzAA==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Date:Subject:From; t=1796937959; bh=IJvwx+4sIc37C8KNyFeWIyB
-	ms8Mr4loYb/CGCjkOkiU=; b=puXvbM0hLNEuV9qpDJV+pWysmXGiL29LVbDag1UluedOkLdCGt
-	OPhfCAkDSLKxW/4kQhAPaaZQtCrvivx2HCYC5FqLc/UfBPDSU2uUWhxZkftY8Ee8H+z51YiwokZ
-	cl2DanLteg2REX1P8IgMOvlNile6u42hmXStuPAZ9flRaeg5abmux8+YbiYNt1v7l4n7zlf6HVC
-	YQ0ucQ2fEEUatffYUS24R4wAklSotHrroxSZiys48xyJP0fSHgkvbIjII8OndI5umIZY67iZdnK
-	/fXxBo1eKdP7NtyD2kH7H2TwK7uU7SfeW+IdRw/N04SBNOub69oZnOyRL6lju0vKvGQ==;
-Message-Instance: m=1; h=sha256:XdH83iADzeLcx+jb41C2L1w4RLbld3CsSxcGGD31
-	B9k=:c4WFPjiVciDGb1U+HSfizavzmNnRxPhHpXN38IsQk1k=;
-DKIM2-Signature: i=1; m=1; t=1796937959; d=mainlining.org; mf=PHNldG90YXVA
+	h=To:Message-Id:Subject:Date:From; t=1796937963; bh=fmNbVXd2gYR3K69x1opoE4i
+	ceZo0tpva4QsKtd3nxQY=; b=RWp9cZr1QqPUqkP5LUy27dvSky1/RERgnbZ+/yj/kxblbtMswm
+	knR8rmJ6KWivEmx6Fi3rHxskmeBDKGWR128a3flOhrNDCBXW8esGxFXLYRUmkqTEzyegvsT/dyQ
+	zNDz4728z1nWUpqjiUaZ/KnZsNoTK/RPhDazQRMW5DWxSkwNkPqF/K7+3c3TD4ujsGeKb/tMVGd
+	W49PJKY0Sv5Gasrd46JEgkIx9XF7by6w2XY3rhke2bS8RjfjKpBaY01sfNlHto2gEHYQfynnhVg
+	63tASkHzuKazZaWVrhZ5vbqbL+Dt6U2E3icN9Zjj0cHyOsY/aM8luiWGPSJag5kgpkg==;
+Message-Instance: m=1; h=sha256:8ZoTnoORpZmti5Hp7KtxV6M6+Tut1CygpDYRznvo
+	h6o=:qAtAu4FSIWvMlSinVpq9wq48PpJAA6QyT/TYhtK7A+g=;
+DKIM2-Signature: i=1; m=1; t=1796937963; d=mainlining.org; mf=PHNldG90YXVA
 	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
-	QGdtYWlsLmNvbT4=,PHZsYWRpbWlyLmx5cGFrQGdtYWlsLmNvbT4=,PGFiZWx2ZXNhQGtlcm5l
-	bC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNv
-	bm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5v
-	cmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsr
-	ZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZr
-	b3VsQGtlcm5lbC5vcmc+,PGFuZHJldytuZXRkZXZAbHVubi5jaD4=,PHNldG90YXVAbWFpbmxp
-	bmluZy5vcmc+,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJuZWwu
-	b3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5r
-	ZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2Z2Vy
-	Lmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:jrtelYVX6FvMoZpDyJ7w
-	l02qKd3ExKvpEnhj7lwNenEIqxOv6xdsmZ9JsPSJoUhpe3hfzcMdQEzQasZkgtzJCg==|
-	v2-mldsa44-20261206:mldsa44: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
-	AAAAAAAAABAeL0A=|v2-rsa-20261206:rsa-sha256:DlFkyp9ZYvRaEwbjaZqvaG55rTxR
-	oFG/pRLzvj0KuMkwlCns+oHsCGqrTp2ExpOc70Sno9cvCEvCoOFAE0qWA5xToJL8XIOu7+kK
-	sfkYBj5u4EPUxv6ZIR5Yz93dmoYElJtjsF71GP2VZTCj5bJji9c7gQWYmzpT6CxS/qQZ7r+f
-	Epummq2JaY3WHOLD4c1hgdABd3VRx1UC1Atn2PUyf0Io2KIeTnHWTh0hIPtSb081/7cKj3e/
-	gmQKJBffZ4yhPBIROr5jPgGtGDW5eU8sCLVEf2TZg42eZI8SXbQmspjy+nevIy5vt3Ts3gRR
-	+WkjgG2cO/xkb8pJJId6lIC4Ug==;
+	QGdtYWlsLmNvbT4=,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,
+	PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0
+	QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5vcmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtv
+	bnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVs
+	Lm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5lbC5vcmc+,PGFuZHJldytuZXRk
+	ZXZAbHVubi5jaD4=,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJu
+	ZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdl
+	ci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2
+	Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:IpifnpyeJFzZHNed
+	VQTqmiYria23ZtGjUSbe1lgMNqYRzJEjliSF3NSJpI9DrlW5z8bhG0U8GCDKsLGx9Q+ADw==|
+	v2-mldsa44-20261206:mldsa44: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
+	AAAAAAAAABkpN0E=|v2-rsa-20261206:rsa-sha256:LDQzx9gyn5EH+JsxcPM75zzxRv6r
+	c2/bQ7dQf4+zIyOmFRoI4nOpIEOusijX+E21NFZ+yBYOZbczb1r+Ti1NcTfMpSIF8kyK2Fex
+	Pb418GtjJ33OpZ4B/hU0dAycv6dGeAbJJlt+vBlJLKGMAs2HJLlq9y0xtE+k/ZQfNqyIeV01
+	B211GoYDWXeLYPQVLAckVKh1xM/m+j3/c7Q8u3GDC5n84woKIzMkt1TnUmtQvmlGUPrQrZfG
+	HPXgHxqS2nHQxSdEvsY3QTANB17+afHMiIgYYMw9Xydk51KPHixAub57S0f6seoTMuSxoEBY
+	MW44disyQrv3N4NaBXVmNVU5Cg==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Subject: [PATCH v2 00/14] net: ipa: ipa2 support
-Date: Fri, 11 Dec 2026 00:25:54 +0300
-Message-Id: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
+Date: Fri, 11 Dec 2026 00:25:57 +0300
+Subject: [PATCH v2 03/14] net: ipa: add IPA v2.x register definitions
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -128,13 +126,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32QzW6DMBCEXyXyuVthUzDmlPeocvDPmmxV82MDS
- hXx7jUhUnPqcaSZ/XbmzhJGwsTa051FXCnR0Gch3k7MXnXfIZDLmolC1FwUEiY7BKBRC0jLOA5
- xBidVgyWqUjbIcm6M6On2uPl5OXRazBfaeT/0dESclgybD9sfK6MPEj9IRgdwYbnBFPQIdSOVl
- /6jqbxvV85ev3wmOa9ekxooBHSkZ4RKSl6WVkorsF3LPW10QsjuQHPOK4NGcCu4dlrmsrUSRrh
- aeVs1zjpeOW1qVGxvdaU0D/HnMVz+ZC/xz0YrhwJMY4vSSV8rJ85BU/9NPfXd+xA7dtm27ReCT
- 3osjQEAAA==
-X-Change-ID: 20261207-qcom-ipa2-support-d798e3e9378e
+Message-Id: <20261211-qcom-ipa2-support-v2-3-262afa3b27bc@mainlining.org>
+References: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
+In-Reply-To: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -146,159 +140,438 @@ To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
  devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
- Sireesh Kodali <sireeshkodali1@gmail.com>, 
- Vladimir Lypak <vladimir.lypak@gmail.com>
+ Sireesh Kodali <sireeshkodali1@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796937958; l=7192;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796937958; l=14401;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=c4WFPjiVciDGb1U+HSfizavzmNnRxPhHpXN38IsQk1k=;
- b=lb0FUSY8U5yyF6nABlgpLAP7XD3HiVZS8pWAwBqstB7n/WtVk1TmPFFw/AGEl2ZAGG4ZFkvny
- lCZalVmxdD0Dxlu6mYzJJu+dmlzB3bWifcilIjuYzCgG/ScPwDN5CKw
+ bh=qAtAu4FSIWvMlSinVpq9wq48PpJAA6QyT/TYhtK7A+g=;
+ b=wl/P9jVM0E5+v7fExGtw4DJmCOco9vpiuSWjbArNnr2hjM+vbXLtsvSVve6IZHhDQS+dEMWBW
+ em54ANe321NDDe/IuXpvxRAWxzCG5ZEfEv/QSrbVdpqdo2eYUuhmSf2
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-This series adds support for ipa2 to the existing ipa driver
-It's a modernized version of this series: 
-https://lore.kernel.org/netdev/09719f6e-a886-68b8-3fb9-cc0a92db41af@ieee.org/T/
+IPA v2.x hardware uses a different register layout from the v3.0+
+hardware the driver already supports: the per-endpoint ENDP_INIT
+registers are 32-bit strided registers starting at 0x0070 instead of
+blocks at 0x0800, and a few registers are new or absent.  Add a
+register table for IPA v2.x, shared by the v2.5 and v2.6L variants
+whose layouts are identical, based on the vendor register headers.
 
-Basic description:
-IPA v2.x is the older version of the IPA hardware found on Qualcomm
-SoCs. The biggest differences between v2.x and later versions are:
-- 32 bit hardware (the IPA microcontroler is 32 bit)
-- BAM (as opposed to GSI as a DMA transport)
-- Changes to the QMI init sequence (described in the commit message)
+Extend ipa_reg_id_valid() accordingly: COMP_SW_RESET and
+V2_ENABLED_PIPES exist only on v2.x hardware (the latter only on
+v2.6L), and several existing cases describing v3.0+ registers (e.g.,
+the resource group types and the hashed-table configuration) need
+explicit lower bounds so that they are rejected on v2.x rather than
+silently resolving to offset 0.
 
-The fact that IPA v2.x are 32 bit only affects us directly in the table
-init code. However, its impact is felt in other parts of the code, as it
-changes the size of fields of various structs (e.g. in the commands that
-can be sent).
+STATE_AGGR_ACTIVE and AGGR_FORCE_CLOSE are deliberately not defined
+for v2.x: their v3.x offsets (0x10c and 0x1ec) fall inside the v2.x
+ENDP_INIT_CFG and ENDP_INIT_HDR_EXT register blocks, so they cannot
+be carried over; the aggregation suspend workaround that uses them
+is made GSI-only later in the series.
 
-BAM support is already present in the mainline kernel, however it lacks
-two things:
-- Support for DMA metadata, to pass the size of the transaction from the
-  hardware to the dma client
-- Support for immediate commands, which are needed to pass commands from
-  the driver to the microcontroller
-
-Separate patch series have been created to deal with these (linked in 
-deps).
-
-This patch series adds support for BAM as a transport by refactoring the
-current GSI code to create an abstract uniform API on top. This API
-allows the rest of the driver to handle DMA without worrying about the
-IPA version.
-
-Testing:
-This series was tested on the sdm660-xiaomi-clover-plus 
-(not in mainline yet).
-Pings are working, and web pages can be fetched using browser.
-
+Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
-Changes in v2:
-- Addressed numerous issues reported by Sashiko.
-- Switched ipa-bam configuration to runtime API (Konrad)
-- Added missing commit messages
-- Link to v1: https://patch.msgid.link/20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org
+ drivers/net/ipa/Makefile            |   2 +-
+ drivers/net/ipa/ipa_reg.c           |  57 ++++++---
+ drivers/net/ipa/ipa_reg.h           |   3 +
+ drivers/net/ipa/reg/ipa_reg-v2.6L.c | 232 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 276 insertions(+), 18 deletions(-)
 
-To: Alex Elder <elder@kernel.org>
-To: Andrew Lunn <andrew+netdev@lunn.ch>
-To: "David S. Miller" <davem@davemloft.net>
-To: Eric Dumazet <edumazet@kernel.org>
-To: Jakub Kicinski <kuba@kernel.org>
-To: Paolo Abeni <pabeni@redhat.com>
-To: Vinod Koul <vkoul@kernel.org>
-To: Frank Li <Frank.Li@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>
-Cc: netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: dmaengine@vger.kernel.org
-Cc: devicetree@vger.kernel.org
+diff --git a/drivers/net/ipa/Makefile b/drivers/net/ipa/Makefile
+index 7bfab02b27b9..681f9fb1e71b 100644
+--- a/drivers/net/ipa/Makefile
++++ b/drivers/net/ipa/Makefile
+@@ -2,7 +2,7 @@
+ #
+ # Makefile for the Qualcomm IPA driver.
+ 
+-IPA_REG_VERSIONS	:=	3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
++IPA_REG_VERSIONS	:=	2.6L 3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
+ 
+ # Some IPA versions can reuse another set of GSI register definitions.
+ GSI_REG_VERSIONS	:=	3.1 3.5.1 4.0 4.5 4.9 4.11 5.0
+diff --git a/drivers/net/ipa/ipa_reg.c b/drivers/net/ipa/ipa_reg.c
+index 30bd69f4c147..cc9bc7233fac 100644
+--- a/drivers/net/ipa/ipa_reg.c
++++ b/drivers/net/ipa/ipa_reg.c
+@@ -16,11 +16,32 @@ static bool ipa_reg_id_valid(struct ipa *ipa, enum ipa_reg_id reg_id)
+ 	enum ipa_version version = ipa->version;
+ 
+ 	switch (reg_id) {
++	case COMP_SW_RESET:
++		return version <= IPA_VERSION_2_6L;
++
++	/* The vendor register header lists this under 2.6/2.6L only */
++	case V2_ENABLED_PIPES:
++		return version == IPA_VERSION_2_6L;
++
++	case CLKON_CFG:
++	case QSB_MAX_WRITES:
++	case QSB_MAX_READS:
++	case SRC_RSRC_GRP_01_RSRC_TYPE:
++	case SRC_RSRC_GRP_23_RSRC_TYPE:
++	case DST_RSRC_GRP_01_RSRC_TYPE:
++	case DST_RSRC_GRP_23_RSRC_TYPE:
++	case ENDP_INIT_NAT:
++	case ENDP_INIT_RSRC_GRP:
++	case ENDP_INIT_SEQ:
++		return version >= IPA_VERSION_3_0;
++
+ 	case FILT_ROUT_HASH_EN:
+ 		return version == IPA_VERSION_4_2;
+ 
+ 	case FILT_ROUT_HASH_FLUSH:
+-		return version < IPA_VERSION_5_0 && version != IPA_VERSION_4_2;
++		return version >= IPA_VERSION_3_0 &&
++		       version < IPA_VERSION_5_0 &&
++		       version != IPA_VERSION_4_2;
+ 
+ 	case FILT_ROUT_CACHE_FLUSH:
+ 	case ENDP_FILTER_CACHE_CFG:
+@@ -43,39 +64,40 @@ static bool ipa_reg_id_valid(struct ipa *ipa, enum ipa_reg_id reg_id)
+ 
+ 	case SRC_RSRC_GRP_45_RSRC_TYPE:
+ 	case DST_RSRC_GRP_45_RSRC_TYPE:
+-		return version <= IPA_VERSION_3_1 ||
++		return (version >= IPA_VERSION_3_0 &&
++			version <= IPA_VERSION_3_1) ||
+ 		       version == IPA_VERSION_4_5 ||
+ 		       version >= IPA_VERSION_5_0;
+ 
+ 	case SRC_RSRC_GRP_67_RSRC_TYPE:
+ 	case DST_RSRC_GRP_67_RSRC_TYPE:
+-		return version <= IPA_VERSION_3_1 ||
++		return (version >= IPA_VERSION_3_0 &&
++			version <= IPA_VERSION_3_1) ||
+ 		       version >= IPA_VERSION_5_0;
+ 
+ 	case ENDP_FILTER_ROUTER_HSH_CFG:
+-		return version < IPA_VERSION_5_0 &&
+-			version != IPA_VERSION_4_2;
++		return version >= IPA_VERSION_3_0 &&
++		       version < IPA_VERSION_5_0 &&
++		       version != IPA_VERSION_4_2;
+ 
+ 	case IRQ_SUSPEND_EN:
+ 	case IRQ_SUSPEND_CLR:
+ 		return version >= IPA_VERSION_3_1;
+ 
++	/* Not defined for IPA v2.x: the v3.x offsets (0x10c, 0x1ec) fall
++	 * inside the v2.x ENDP_INIT_CFG and ENDP_INIT_HDR_EXT register
++	 * blocks, so they cannot be carried over to the v2.x table.
++	 */
++	case STATE_AGGR_ACTIVE:
++	case AGGR_FORCE_CLOSE:
++		return version >= IPA_VERSION_3_0;
++
+ 	case COMP_CFG:
+-	case CLKON_CFG:
+ 	case ROUTE:
+ 	case SHARED_MEM_SIZE:
+-	case QSB_MAX_WRITES:
+-	case QSB_MAX_READS:
+-	case STATE_AGGR_ACTIVE:
+ 	case LOCAL_PKT_PROC_CNTXT:
+-	case AGGR_FORCE_CLOSE:
+-	case SRC_RSRC_GRP_01_RSRC_TYPE:
+-	case SRC_RSRC_GRP_23_RSRC_TYPE:
+-	case DST_RSRC_GRP_01_RSRC_TYPE:
+-	case DST_RSRC_GRP_23_RSRC_TYPE:
+ 	case ENDP_INIT_CTRL:
+ 	case ENDP_INIT_CFG:
+-	case ENDP_INIT_NAT:
+ 	case ENDP_INIT_HDR:
+ 	case ENDP_INIT_HDR_EXT:
+ 	case ENDP_INIT_HDR_METADATA_MASK:
+@@ -84,8 +106,6 @@ static bool ipa_reg_id_valid(struct ipa *ipa, enum ipa_reg_id reg_id)
+ 	case ENDP_INIT_HOL_BLOCK_EN:
+ 	case ENDP_INIT_HOL_BLOCK_TIMER:
+ 	case ENDP_INIT_DEAGGR:
+-	case ENDP_INIT_RSRC_GRP:
+-	case ENDP_INIT_SEQ:
+ 	case ENDP_STATUS:
+ 	case IPA_IRQ_STTS:
+ 	case IPA_IRQ_EN:
+@@ -110,6 +130,9 @@ const struct reg *ipa_reg(struct ipa *ipa, enum ipa_reg_id reg_id)
+ static const struct regs *ipa_regs(enum ipa_version version)
+ {
+ 	switch (version) {
++	case IPA_VERSION_2_5:
++	case IPA_VERSION_2_6L:
++		return &ipa_regs_v2_6L;
+ 	case IPA_VERSION_3_1:
+ 		return &ipa_regs_v3_1;
+ 	case IPA_VERSION_3_5_1:
+diff --git a/drivers/net/ipa/ipa_reg.h b/drivers/net/ipa/ipa_reg.h
+index 61b7c441ae95..77696478f7dd 100644
+--- a/drivers/net/ipa/ipa_reg.h
++++ b/drivers/net/ipa/ipa_reg.h
+@@ -53,6 +53,7 @@ struct ipa;
+ /* enum ipa_reg_id - IPA register IDs */
+ enum ipa_reg_id {
+ 	COMP_CFG,
++	COMP_SW_RESET,				/* IPA v2.x */
+ 	CLKON_CFG,
+ 	ROUTE,
+ 	SHARED_MEM_SIZE,
+@@ -68,6 +69,7 @@ enum ipa_reg_id {
+ 	COUNTER_CFG,					/* Not IPA v4.5+ */
+ 	IPA_TX_CFG,					/* IPA v3.5+ */
+ 	FLAVOR_0,					/* IPA v3.5+ */
++	V2_ENABLED_PIPES,				/* IPA v2.6L */
+ 	IDLE_INDICATION_CFG,				/* IPA v3.5+ */
+ 	QTIME_TIMESTAMP_CFG,				/* IPA v4.5+ */
+ 	TIMERS_XO_CLK_DIV_CFG,				/* IPA v4.5+ */
+@@ -629,6 +631,7 @@ enum ipa_reg_ipa_irq_uc_field_id {
+ 	UC_INTR,
+ };
+ 
++extern const struct regs ipa_regs_v2_6L;
+ extern const struct regs ipa_regs_v3_1;
+ extern const struct regs ipa_regs_v3_5_1;
+ extern const struct regs ipa_regs_v4_2;
+diff --git a/drivers/net/ipa/reg/ipa_reg-v2.6L.c b/drivers/net/ipa/reg/ipa_reg-v2.6L.c
+new file mode 100644
+index 000000000000..41b4f96ff4cc
+--- /dev/null
++++ b/drivers/net/ipa/reg/ipa_reg-v2.6L.c
+@@ -0,0 +1,232 @@
++// SPDX-License-Identifier: GPL-2.0
++
++/* Copyright (C) 2022-2024 Linaro Ltd. */
++
++#include <linux/array_size.h>
++#include <linux/bits.h>
++#include <linux/types.h>
++
++#include "../ipa_reg.h"
++#include "../ipa_version.h"
++
++static const u32 reg_comp_cfg_fmask[] = {
++	[COMP_CFG_ENABLE]				= BIT(0),
++	[GSI_SNOC_BYPASS_DIS]				= BIT(1),
++	[GEN_QMB_0_SNOC_BYPASS_DIS]			= BIT(2),
++	[GEN_QMB_1_SNOC_BYPASS_DIS]			= BIT(3),
++	[IPA_DCMP_FAST_CLK_EN]				= BIT(4),
++						/* Bits 5-31 reserved */
++};
++
++REG_FIELDS(COMP_CFG, comp_cfg, 0x00000038);
++
++/* Software reset and endpoint availability registers (IPA v2.x) */
++REG(COMP_SW_RESET, comp_sw_reset, 0x0000003c);
++
++REG(V2_ENABLED_PIPES, v2_enabled_pipes, 0x000005dc);
++
++static const u32 reg_route_fmask[] = {
++	[ROUTE_DIS]					= BIT(0),
++	[ROUTE_DEF_PIPE]				= GENMASK(5, 1),
++	[ROUTE_DEF_HDR_TABLE]				= BIT(6),
++	[ROUTE_DEF_HDR_OFST]				= GENMASK(16, 7),
++	[ROUTE_FRAG_DEF_PIPE]				= GENMASK(21, 17),
++						/* Bits 22-23 reserved */
++	[ROUTE_DEF_RETAIN_HDR]				= BIT(24),
++						/* Bits 25-31 reserved */
++};
++
++REG_FIELDS(ROUTE, route, 0x00000044);
++
++static const u32 reg_shared_mem_size_fmask[] = {
++	[MEM_SIZE]					= GENMASK(15, 0),
++	[MEM_BADDR]					= GENMASK(31, 16),
++};
++
++REG_FIELDS(SHARED_MEM_SIZE, shared_mem_size, 0x00000050);
++
++REG(IPA_BCR, ipa_bcr, 0x000005b0);
++
++static const u32 reg_local_pkt_proc_cntxt_fmask[] = {
++	[IPA_BASE_ADDR]					= GENMASK(16, 0),
++						/* Bits 17-31 reserved */
++};
++
++/* Offset must be a multiple of 8 */
++REG_FIELDS(LOCAL_PKT_PROC_CNTXT, local_pkt_proc_cntxt, 0x000005e0);
++
++static const u32 reg_counter_cfg_fmask[] = {
++	[EOT_COAL_GRANULARITY]				= GENMASK(3, 0),
++	[AGGR_GRANULARITY]				= GENMASK(8, 4),
++						/* Bits 5-31 reserved */
++};
++
++REG_FIELDS(COUNTER_CFG, counter_cfg, 0x000005e8);
++
++static const u32 reg_endp_init_ctrl_fmask[] = {
++	[ENDP_SUSPEND]					= BIT(0),
++	[ENDP_DELAY]					= BIT(1),
++						/* Bits 2-31 reserved */
++};
++
++REG_STRIDE_FIELDS(ENDP_INIT_CTRL, endp_init_ctrl, 0x00000070, 0x0004);
++
++static const u32 reg_endp_init_cfg_fmask[] = {
++	[FRAG_OFFLOAD_EN]				= BIT(0),
++	[CS_OFFLOAD_EN]					= GENMASK(2, 1),
++	[CS_METADATA_HDR_OFFSET]			= GENMASK(6, 3),
++						/* Bit 7 reserved */
++	[CS_GEN_QMB_MASTER_SEL]				= BIT(8),
++						/* Bits 9-31 reserved */
++};
++
++REG_STRIDE_FIELDS(ENDP_INIT_CFG, endp_init_cfg, 0x000000c0, 0x0004);
++
++static const u32 reg_endp_init_hdr_fmask[] = {
++	[HDR_LEN]					= GENMASK(5, 0),
++	[HDR_OFST_METADATA_VALID]			= BIT(6),
++	[HDR_OFST_METADATA]				= GENMASK(12, 7),
++	[HDR_ADDITIONAL_CONST_LEN]			= GENMASK(18, 13),
++	[HDR_OFST_PKT_SIZE_VALID]			= BIT(19),
++	[HDR_OFST_PKT_SIZE]				= GENMASK(25, 20),
++	[HDR_A5_MUX]					= BIT(26),
++	[HDR_LEN_INC_DEAGG_HDR]				= BIT(27),
++	[HDR_METADATA_REG_VALID]			= BIT(28),
++						/* Bits 29-31 reserved */
++};
++
++REG_STRIDE_FIELDS(ENDP_INIT_HDR, endp_init_hdr, 0x00000170, 0x0004);
++
++static const u32 reg_endp_init_hdr_ext_fmask[] = {
++	[HDR_ENDIANNESS]				= BIT(0),
++	[HDR_TOTAL_LEN_OR_PAD_VALID]			= BIT(1),
++	[HDR_TOTAL_LEN_OR_PAD]				= BIT(2),
++	[HDR_PAYLOAD_LEN_INC_PADDING]			= BIT(3),
++	[HDR_TOTAL_LEN_OR_PAD_OFFSET]			= GENMASK(9, 4),
++	[HDR_PAD_TO_ALIGNMENT]				= GENMASK(13, 10),
++						/* Bits 14-31 reserved */
++};
++
++REG_STRIDE_FIELDS(ENDP_INIT_HDR_EXT, endp_init_hdr_ext, 0x000001c0, 0x0004);
++
++REG_STRIDE(ENDP_INIT_HDR_METADATA_MASK, endp_init_hdr_metadata_mask,
++	   0x00000220, 0x0004);
++
++static const u32 reg_endp_init_mode_fmask[] = {
++	[ENDP_MODE]					= GENMASK(2, 0),
++						/* Bit 3 reserved */
++	[DEST_PIPE_INDEX]				= GENMASK(8, 4),
++						/* Bits 9-11 reserved */
++	[BYTE_THRESHOLD]				= GENMASK(27, 12),
++	[PIPE_REPLICATION_EN]				= BIT(28),
++	[PAD_EN]					= BIT(29),
++	[HDR_FTCH_DISABLE]				= BIT(30),
++						/* Bit 31 reserved */
++};
++
++REG_STRIDE_FIELDS(ENDP_INIT_MODE, endp_init_mode, 0x000002c0, 0x0004);
++
++static const u32 reg_endp_init_aggr_fmask[] = {
++	[AGGR_EN]					= GENMASK(1, 0),
++	[AGGR_TYPE]					= GENMASK(4, 2),
++	[BYTE_LIMIT]					= GENMASK(9, 5),
++	[TIME_LIMIT]					= GENMASK(14, 10),
++	[PKT_LIMIT]					= GENMASK(20, 15),
++	[SW_EOF_ACTIVE]					= BIT(21),
++	[FORCE_CLOSE]					= BIT(22),
++						/* Bit 23 reserved */
++	[HARD_BYTE_LIMIT_EN]				= BIT(24),
++						/* Bits 25-31 reserved */
++};
++
++REG_STRIDE_FIELDS(ENDP_INIT_AGGR, endp_init_aggr, 0x00000320, 0x0004);
++
++static const u32 reg_endp_init_hol_block_en_fmask[] = {
++	[HOL_BLOCK_EN]					= BIT(0),
++						/* Bits 1-31 reserved */
++};
++
++REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_EN, endp_init_hol_block_en,
++		  0x000003c0, 0x0004);
++
++/* Entire register is a tick count */
++static const u32 reg_endp_init_hol_block_timer_fmask[] = {
++	[TIMER_BASE_VALUE]				= GENMASK(31, 0),
++};
++
++REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_TIMER, endp_init_hol_block_timer,
++		  0x00000420, 0x0004);
++
++static const u32 reg_endp_init_deaggr_fmask[] = {
++	[DEAGGR_HDR_LEN]				= GENMASK(5, 0),
++	[SYSPIPE_ERR_DETECTION]				= BIT(6),
++	[PACKET_OFFSET_VALID]				= BIT(7),
++	[PACKET_OFFSET_LOCATION]			= GENMASK(13, 8),
++	[IGNORE_MIN_PKT_ERR]				= BIT(14),
++						/* Bit 15 reserved */
++	[MAX_PACKET_LEN]				= GENMASK(31, 16),
++};
++
++REG_STRIDE_FIELDS(ENDP_INIT_DEAGGR, endp_init_deaggr, 0x00000470, 0x0004);
++
++static const u32 reg_endp_status_fmask[] = {
++	[STATUS_EN]					= BIT(0),
++	[STATUS_ENDP]					= GENMASK(5, 1),
++						/* Bits 6-7 reserved */
++	[STATUS_LOCATION]				= BIT(8),
++						/* Bits 9-31 reserved */
++};
++
++REG_STRIDE_FIELDS(ENDP_STATUS, endp_status, 0x000004c0, 0x0004);
++
++/* Valid bits defined by enum ipa_irq_id; only used for GSI_EE_AP */
++REG(IPA_IRQ_STTS, ipa_irq_stts, 0x00001008 + 0x1000 * GSI_EE_AP);
++
++/* Valid bits defined by enum ipa_irq_id; only used for GSI_EE_AP */
++REG(IPA_IRQ_EN, ipa_irq_en, 0x0000100c + 0x1000 * GSI_EE_AP);
++
++/* Valid bits defined by enum ipa_irq_id; only used for GSI_EE_AP */
++REG(IPA_IRQ_CLR, ipa_irq_clr, 0x00001010 + 0x1000 * GSI_EE_AP);
++
++static const u32 reg_ipa_irq_uc_fmask[] = {
++	[UC_INTR]					= BIT(0),
++						/* Bits 1-31 reserved */
++};
++
++REG_FIELDS(IPA_IRQ_UC, ipa_irq_uc, 0x0000101c + 0x1000 * GSI_EE_AP);
++
++/* Valid bits defined by ipa->available */
++REG_STRIDE(IRQ_SUSPEND_INFO, irq_suspend_info,
++	   0x00001098 + 0x1000 * GSI_EE_AP, 0x0004);
++
++static const struct reg *reg_array[] = {
++	[COMP_CFG]			= &reg_comp_cfg,
++	[COMP_SW_RESET]			= &reg_comp_sw_reset,
++	[V2_ENABLED_PIPES]		= &reg_v2_enabled_pipes,
++	[ROUTE]				= &reg_route,
++	[SHARED_MEM_SIZE]		= &reg_shared_mem_size,
++	[IPA_BCR]			= &reg_ipa_bcr,
++	[LOCAL_PKT_PROC_CNTXT]		= &reg_local_pkt_proc_cntxt,
++	[COUNTER_CFG]			= &reg_counter_cfg,
++	[ENDP_INIT_CTRL]		= &reg_endp_init_ctrl,
++	[ENDP_INIT_CFG]			= &reg_endp_init_cfg,
++	[ENDP_INIT_HDR]			= &reg_endp_init_hdr,
++	[ENDP_INIT_HDR_EXT]		= &reg_endp_init_hdr_ext,
++	[ENDP_INIT_HDR_METADATA_MASK]	= &reg_endp_init_hdr_metadata_mask,
++	[ENDP_INIT_MODE]		= &reg_endp_init_mode,
++	[ENDP_INIT_AGGR]		= &reg_endp_init_aggr,
++	[ENDP_INIT_HOL_BLOCK_EN]	= &reg_endp_init_hol_block_en,
++	[ENDP_INIT_HOL_BLOCK_TIMER]	= &reg_endp_init_hol_block_timer,
++	[ENDP_INIT_DEAGGR]		= &reg_endp_init_deaggr,
++	[ENDP_STATUS]			= &reg_endp_status,
++	[IPA_IRQ_STTS]			= &reg_ipa_irq_stts,
++	[IPA_IRQ_EN]			= &reg_ipa_irq_en,
++	[IPA_IRQ_CLR]			= &reg_ipa_irq_clr,
++	[IPA_IRQ_UC]			= &reg_ipa_irq_uc,
++	[IRQ_SUSPEND_INFO]		= &reg_irq_suspend_info,
++};
++
++const struct regs ipa_regs_v2_6L = {
++	.reg_count	= ARRAY_SIZE(reg_array),
++	.reg		= reg_array,
++};
 
----
-Nickolay Goppen (14):
-      net: ipa: add IPA v2.x version definitions
-      net: ipa: refactor GSI code
-      net: ipa: add IPA v2.x register definitions
-      dmaengine: qcom: bam_dma: add a runtime configuration API
-      net: ipa: add support for using BAM as a DMA transport
-      net: ipa: add support for IPA v2.x commands and table init
-      net: ipa: add support for IPA v2.x endpoints
-      net: ipa: add support for IPA v2.x memory map
-      net: ipa: add support for IPA v2.x in the driver's QMI interface
-      net: ipa: add support for IPA v2 microcontroller
-      net: ipa: add IPA v2.6L initialization sequence support
-      dt-bindings: net: qcom,ipa: add support for MSM8953 and MSM8996 IPA
-      net: ipa: add hw config describing IPA v2.x hardware
-      arm64: dts: qcom: sdm630: add IPA node
-
- .../ABI/testing/sysfs-devices-platform-soc-ipa     |   11 +-
- .../devicetree/bindings/net/qcom,ipa.yaml          |  120 +-
- arch/arm64/boot/dts/qcom/sdm630.dtsi               |   91 ++
- drivers/dma/qcom/bam_dma.c                         |  265 ++++-
- drivers/net/ipa/Kconfig                            |    1 +
- drivers/net/ipa/Makefile                           |    8 +-
- drivers/net/ipa/bam.c                              |  789 +++++++++++++
- drivers/net/ipa/data/ipa_data-v2.5.c               |  265 +++++
- drivers/net/ipa/data/ipa_data-v2.6L.c              |  264 +++++
- drivers/net/ipa/gsi.c                              |  328 +++---
- drivers/net/ipa/gsi_reg.c                          |   12 +-
- drivers/net/ipa/gsi_reg.h                          |    8 +-
- drivers/net/ipa/ipa.h                              |   92 +-
- drivers/net/ipa/ipa_cmd.c                          |  253 +++--
- drivers/net/ipa/ipa_cmd.h                          |   31 +-
- drivers/net/ipa/ipa_data.h                         |    4 +
- drivers/net/ipa/{gsi.h => ipa_dma.h}               |  198 +++-
- .../net/ipa/{gsi_private.h => ipa_dma_private.h}   |   70 +-
- drivers/net/ipa/ipa_endpoint.c                     |  298 ++++-
- drivers/net/ipa/ipa_endpoint.h                     |    8 +-
- drivers/net/ipa/ipa_gsi.c                          |   18 +-
- drivers/net/ipa/ipa_gsi.h                          |   12 +-
- drivers/net/ipa/ipa_interrupt.c                    |   47 +-
- drivers/net/ipa/ipa_interrupt.h                    |   11 +
- drivers/net/ipa/ipa_main.c                         |  131 ++-
- drivers/net/ipa/ipa_mem.c                          |  267 ++++-
- drivers/net/ipa/ipa_mem.h                          |    7 +
- drivers/net/ipa/ipa_modem.c                        |   18 +-
- drivers/net/ipa/ipa_power.c                        |    4 +-
- drivers/net/ipa/ipa_qmi.c                          |  550 ++++++++-
- drivers/net/ipa/ipa_qmi.h                          |   25 +
- drivers/net/ipa/ipa_qmi_msg.c                      |  555 +++++++++
- drivers/net/ipa/ipa_qmi_msg.h                      |  167 ++-
- drivers/net/ipa/ipa_reg.c                          |   57 +-
- drivers/net/ipa/ipa_reg.h                          |    3 +
- drivers/net/ipa/ipa_resource.c                     |    4 +
- drivers/net/ipa/ipa_smp2p.c                        |   51 +-
- drivers/net/ipa/ipa_sysfs.c                        |   28 +-
- drivers/net/ipa/ipa_table.c                        | 1188 ++++++++++++++++++--
- drivers/net/ipa/ipa_table.h                        |   21 +
- drivers/net/ipa/{gsi_trans.c => ipa_trans.c}       |  190 ++--
- drivers/net/ipa/{gsi_trans.h => ipa_trans.h}       |   98 +-
- drivers/net/ipa/ipa_uc.c                           |  173 ++-
- drivers/net/ipa/ipa_uc.h                           |   11 +
- drivers/net/ipa/ipa_version.h                      |   15 +
- drivers/net/ipa/reg/ipa_reg-v2.6L.c                |  232 ++++
- include/linux/dma/qcom_bam_dma.h                   |   31 +
- 47 files changed, 6119 insertions(+), 911 deletions(-)
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261207-qcom-ipa2-support-d798e3e9378e
-prerequisite-change-id: 20261201-qcom-bam-dmux-qmap-6879f7f485ff:v1
-prerequisite-patch-id: 71bdb8aa4d64bb86c63f2fe88794413dc18bd4fe
-prerequisite-patch-id: 5c9324904715cf9f0229848b1eb04d78f1b9e8f0
-prerequisite-patch-id: ee994a0a518d6ec629d3f643af49c15c946d142e
-prerequisite-change-id: 20261115-qcom-bam-dma-immediate-577133c77c2e:v3
-prerequisite-patch-id: 33929d9c5af2de3a7c15d2dd431525f963168b4e
-prerequisite-patch-id: d14e7242c6ba1d837b46fb5d883b8a0f56910ff8
-prerequisite-patch-id: 7f9837c7a121afd7eed55fe94869f0cc09b6a1fc
-
-Best regards,
---  
-Nickolay Goppen <setotau@mainlining.org>
+-- 
+2.56.1
 
