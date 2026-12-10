@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905798;
-	b=ZAwdLcnOSzi6nESD9yiMeB9+AHDn/L/xjXXpRfLtIqp7JPWt5FpeDtr2WLcQmKA0Mbgr
-	 quI2+SUCsm8hV1iSJ7OLk0S0fchM/IMAlqeZ/8TjNoVoDJnrZ1biKYjJBTLiyujZnkA03
-	 4Ka/6sukacCAVQK5A0NcapEJk/fu4Pb9lxTt3PCZ4xSF2yMIR+lpTntOOs0cpzmgpZI0W
-	 PoObn2hvzN+T3mhfSv92eNEmjaRRyD8Zy6B5SjZFHcMTVGbslWB//bQ/XwF6IioBydbP3
-	 cYuB/MAGglGjPAlu27+9nelchZv8Q3+FOinU9U2rffe/iqiz1I6BHZhqefcRPsahtFg==
+	t=1796905854;
+	b=5TOL/C1jEZWpNXlNeaS1DlGA83neXwJx5JEE+9A4DmyZuhQ2cmH9bqz5os+9nsBBqmeP
+	 0w5X+1JzNcVpPMVJMbY0a8Xj+t3Ngu7arcIwRYpipgDCLJjEgWPCyHkedr4becxSiBqWe
+	 pNfKC05JRZVA9nU+ZaFyy/APB6/Ye19TgyVc+R+o88rrybteh0YiNpXT5b4waHCOuowoT
+	 8TKdtZd6TEH453ZADNhpIg7sK7eFkhUATl3LqxxQt+CkCG08qONkUoIjrm/OqNwq+hePR
+	 mWd7RXhVCbaZC1UbUUTK56qUuYnMquGyeFyhfTbBsYKuhIvux8nGPrgrKt6gWa1RuYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905798;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=g4zcaKmicO7EkAoTlajFaGCSiZklBQn9lahJC98/yc4=;
-	b=Z5mJN/vxZIMcaUiGXVvDWxsEqLdNKhL5/hqgbBkxlplA+qhCyA7GnHx0pSS7PTbtzdas
-	 rj46bM7IMDJiGtmwEq8OKTxBGo6VlnDn7CnavPoS0cIp4Yoheivf+W+m109Lec0c8QH3X
-	 rsqm1+4mxS0nZFpv7wPZtqTiZbQsK0dv9IulUw9PAaIYcWeu6ZFbZqwmt8HRUGpj+huMN
-	 aDL+RfLOTvv3YPV1aUAAYlwhfltuhYTKd07lJkQJ8UKh5nmMDjYeeDYWQtEygtrC195x2
-	 1IsK55V2ahxOfV289hp0mX8u7eGQ6oaPGioRQsMIbkuaTs6YThS1mUYqmNU702PbIGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905854;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=r+U0JqLAoKB4khuarz6+UFmMV2joYwsTC6kKRJAjbUg=;
+	b=sVgiEtv1zauCRSdTfTkZnzOxYdjzqQZGgBHOb4c4qeRZqgXr8KuY2RvYI8qeHvqH7KLw
+	 e+OPaovKoBOhrCsyIK6XKVyNRnE9Ct2IJb6Piat4gbMTTJE/xgkVJk1fIltZ7ei37LzeJ
+	 DwJx64yxLyJeSj4QwbUI+452jNUdpT9QBxaZdtS0UM749tD60XKpbRJqk/jE2KSdOOt1A
+	 lVfzo7kDgPPVZYTdRZlIWUVDElN3vPmx0JTECgcQ4S2pbiqtcMkcR1CLIHKz3+IcrIlVq
+	 qDGolR6YF5jbv6GXZ1Y4UxcKOzYZVqyFQU+V1Y3YdhiYhv0R7deNZ+8rrjbGbMgbq6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLtqAbp7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ErW/gcmI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44972606A329
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 12:29:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D2F606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 12:30:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLtqAbp7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 183DD1F00A2D
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 12:29:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErW/gcmI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A47781F0092B;
+	Thu, 10 Dec 2026 12:30:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905798;
-	bh=g4zcaKmicO7EkAoTlajFaGCSiZklBQn9lahJC98/yc4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=CLtqAbp7HxSDLfMdQepW64xdtCf/xOO+uDbohRZkcFpzzk4fzxCgPDCELnnwBiL0d
-	 tTR+xmppy7/yJtCTYQePwHH4yIKaZqjqgWSkoiPMKKyCjTcJADBoz5xZ0S75Po3ylz
-	 R7RblrsduywVK5a5t52Hbfmf2tm5atuvDOxOFAitXBbx3J1tTUWinCO1g+SojfI5K/
-	 ih/dKDijx2qSnNaZTFxfon3UzBJJpG5mYTTC6JDJ51lysOmsPKi+Z4MIn0XvPYEDSW
-	 O+Xd2npgKPNVhNKIRDNUHvrm0xPqgjsmHozKj2Dq85t/5QJIcbrBoFWfdEJGFni2Ij
-	 NzGMKKrXgS+eg==
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c3a7a72f4fso421214e87.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 04:29:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFI5H0znjGuzgWfdG+6WZ5M/c1z+1to/UXQMfWBIhPCqlJ2dr13cghqxNR7UoyTsyfGyjfsBVSgT3Uf@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwH0x7WUzN3F0vnXLTYU0GMYSlivZM+ZrW0478PDKOelF6JtXX
-	cw8/5OzCPz2oB+I3jWjOiLSjStObk0SeTTm82MdzMLN3EZ4+memfrxKLisKaVPecdSJYmIKAPQw
-	a1ePb6HX2HNnc3JbHD6IDGy7TcMKK8iI=
-X-Received: by 2002:a05:6512:b9b:b0:5c3:80c9:2b91 with SMTP id
- 2adb3069b0e04-5c3b4bfc43cmr1637578e87.54.1796905796754; Thu, 10 Dec 2026
- 04:29:56 -0800 (PST)
+	s=k20260515; t=1796905853;
+	bh=r+U0JqLAoKB4khuarz6+UFmMV2joYwsTC6kKRJAjbUg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ErW/gcmIjaI4ORdAI7957Eqh7cznZybUnoiuq7vLYB5Tod0MZgWjf8gkvME4+xq96
+	 WpONUjmdighLPQJzSeBkg5Fs0AM4deswZjCT3yF/zquasIz9Xhv949HmvKYgSQHAul
+	 jg67dkSIZAIbIAm/gdmp2jVzZkgeUsIgjF7tu0+jR0bpkxutsfDRNgWas31yU/Atx0
+	 +IAW8tKkwpvmwtMsru1m5HuBT8mbBOd1JGmvqaZFc/Qq7n2VbVpb8lR0zAORu8fGBb
+	 zpe0GyrgFTiehh9vxDm76SMoIy3aFW/vQFM9HCnOF1/b/Rd5czGlgANgHQMG+8QtyD
+	 RJebKJ0dheLtw==
+Message-ID: <sashiko-outbox-261046@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] arm64: dts: qcom: nord: Add EL2 overlay for
+ remoteproc SMMU mappings
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anurag Pateriya" <anurag.pateriya@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210-nord_soccp_el2_dt_change-v3-1-bb20e0b5dc62@oss.qualcomm.com>
+References: <20261210-nord_soccp_el2_dt_change-v3-1-bb20e0b5dc62@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,39 +60,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
- <179683320689.90236.9542022765678895560.b4-ty@b4> <20261209162359.GP12361@kernel.org>
-In-Reply-To: <20261209162359.GP12361@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 13:29:43 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn+Zhm_7ujwuraFkKNjYDf4KUfm=xYY87zhv-09at1BQQ@mail.gmail.com>
-X-Gm-Features: Aa3M54p4Uqhh2dzKSvITJuTwVkAf42dms_B7jy_1-flzKTjuoVCMa9EZoISAA4c
-Message-ID: <CAD++jLn+Zhm_7ujwuraFkKNjYDf4KUfm=xYY87zhv-09at1BQQ@mail.gmail.com>
-Subject: Re: [PATCH v6 0/6] BCMBCA PMB power, clock, reset and hardware
- monitoring support
-To: Lee Jones <lee@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, William Zhang <william.zhang@broadcom.com>, 
-	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Rafal Milecki <rafal@milecki.pl>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Guenter Roeck <linux@roeck-us.net>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Benjamin Larsson <benjamin.larsson@genexis.eu>, mfd@lists.linux.dev, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-clk@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-	linux-pm@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 10 Dec 2026 12:30:53 +0000
 
-On Wed, Dec 9, 2026 at 5:24=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] arm64: dts: qcom: remoteproc_adsp iommus conflicts with
+  early_boot attach
+- [Low] arm64: dts: qcom: trailing blank line at EOF in nord-el2.dtso
+--
 
-> > Applied, thanks!
-(...)
-> Sent for build testing.  When all is clear, I'll send out the PR.
+commit 6b1458769d0388e73b5682634105a4d1f07775b5
+Author: Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>
 
-Thanks a lot Lee, really appreciated!
+arm64: dts: qcom: nord: Add EL2 overlay for remoteproc SMMU mappings
 
-Yours,
-Linus Walleij
+This commit adds the nord-el2.dtso overlay describing the ADSP and CDSP
+SMMU stream IDs for direct EL2 boot and applies it to nord-ride-embedded
+and nord-rrd to build -el2.dtb variants.
+
+> diff --git a/arch/arm64/boot/dts/qcom/nord-el2.dtso b/arch/arm64/boot/dts=
+/qcom/nord-el2.dtso
+> new file mode 100644
+> index 0000000000000..2bd816ef8703b
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/nord-el2.dtso
+> @@ -0,0 +1,28 @@
+> +// SPDX-License-Identifier: BSD-3-Clause
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + */
+> +
+> +/dts-v1/;
+> +/plugin/;
+> +
+> +&remoteproc_adsp {
+> +	iommus =3D <&apps_smmu_0 0x09e0 0x0>;
+> +};
+
+[Severity: High]
+Does adding iommus to remoteproc_adsp break ADSP bringup at EL2?
+
+nord_adsp_resource in drivers/remoteproc/qcom_q6v5_pas.c sets early_boot
+and auto_boot.  Because qcom,nord-adsp-pas is not in
+qcom_smmu_client_of_match[], qcom_smmu_def_domain_type() returns 0 and the
+IOMMU core replaces the bootloader bypass with an empty DMA domain at probe.
+
+Even with passthrough default domains, qcom_pas_probe() sets
+rproc->has_iommu and RPROC_DETACHED.  rproc_boot() -> rproc_attach() ->
+rproc_enable_iommu() then attaches an empty paging domain to SID 0x09e0
+without mapping ADSP carveouts or the resource table, causing SMMU faults.
+
+On stop or crash recovery, qcom_pas_stop() also unmaps carveouts that were
+never mapped, and rproc_boot_recovery() calls rproc_start() without
+reparsing the resource table.
+
+If EL2 firmware does not pre-boot ADSP, qcom_pas_attach() fails with
+-EINVAL on !ready_state after setting RPROC_OFFLINE, and rproc_boot() exits
+without falling back to rproc_fw_boot(), leaving ADSP offline.
+
+[ ... ]
+
+> +&remoteproc_cdsp3 {
+> +	iommus =3D <&apps_smmu_2 0x0f60 0x0>;
+> +};
+> +
+
+[Severity: Low]
+There is an extra trailing blank line at EOF here, which triggers
+whitespace warnings in git diff --check and git am.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-nord_soccp=
+_el2_dt_change-v3-1-bb20e0b5dc62@oss.qualcomm.com?part=3D1
