@@ -1,80 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924296;
-	b=e9Fcgfs08y2ZIlMrbtuetQL73+7crFbgdoaFPUGMdaivGPDTOuGBcgmVVhJYRiTD2Epo
-	 lKkBF+QL+ra0WZKfsY4HQ+hMJqboIUC+7aiApLSAcXVsYRvW2nhnFWOW2jwgAonia0/lb
-	 w6oqw9Lvz4u7blmRKbmnIc2886DUaEndhiEoyXzHQauoGb89h/N3yO6Zu6MtNF6tHtJCr
-	 b3R3m0BiDsiZ4uCG/407owqzaxsUvam8tAyyqr7ogf+Xry+94/KpjyWrOWFuwT18q+MKD
-	 OZs/9BheGoLxSQQCdShjiSSbNy6YZLi3z1SsDs0P4XeXjCj0HW6aMRQd9Gmbu5u2DGQ==
+	t=1796924299;
+	b=D9ncftGyLqFcD/nMAMne8Jo3Q6E2quk19wjU6GcvGSnhs/jCu0PIzHHUz0hOKBFuAUll
+	 kpbhQcA+cZ4CQ6BpRnpysNbebm7eiByZ4hanhEvDsR2xP2C2YpWk8KVmEf+YJe3R8UYF1
+	 4JdC0kiXQgaLavOA2NpbY45L/j9whjLS71u6PMbZ2bm4UeOsFi9nj5/b6GHxEXI4PKIbb
+	 uD2Md4GFxCtEG9nyXmLGF60ojAzGOzfW9M6xeGJQUFBZ16Yrbqtc5Ax+IdEn5vz17qFKl
+	 MgGrX9yvssDoqAliVUjE3R+v7qVmIt+J0TAIA5KLOj8CpXIFDnyo7rANeDQ4NCLsjkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924296;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=FcehTf7Gih+XF4uEg55siEzubR7QoryfAYdzOKwlHwY=;
-	b=5QifjV+EhTqF3XdiMYb4t5H/vdiRY04T/ubKxk7q0cCjcHKdrjUqmfb+K2ZnGHTIdDJZ
-	 TJi2qORwJ/zCx4gvWo15nsHIjyolNoXUCOZe2f+2IOxbFPGbSttVWh/3fcxPfqBUl0wov
-	 BWCKMbNLiPHWm5qEyCIlPKbcV0Q13RcXuqJ6wJUPUdf3MafkVaoCHMY0DcVZzBt1Ecd2p
-	 k9oqpWiH3K7aTgyTbAM16Ft69jXtlAT3eMqt7uxz0I8ucL9eS6aQ78PY+5R9VJXwSfkV7
-	 gBuqUAr43PnWWarVjPDWHXROql6qGKQEP0B5z4eAdSn+ca5GuJjgkLJhYYiVspvzD+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924299;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=/nFMaI6055OvbilcUMTu9gGTYLeOhDhwDbrmimiF7mc=;
+	b=x7B8cH9CgmGv6VtjiKzjyU8HyL/dRAS7/rwWPr2+leKS10chnyglNoymLoITw+VLjf2P
+	 mjdZhlf8h22GnIMPXbnHtQawH8WW6JuV+RxcOt3wxc5hOhhjdaxWckCk51PMf381FLupL
+	 YCKfDB91ayRt3Z8oRp+bIY61XyIE0r9zTkLoqw0PRM2+azkDrK85ZgASVyM4tE+64KL07
+	 eJFwqSw21T1UglCgnjwrmvMSU3xJUXD76U7TLkjuDTH2hRJXllGsk+j6hudM1AUXFuxei
+	 xgAYc5QHBnDRxyVXFk0SSlc3pyOMNbTERXNJR+Xs0iaVgdG9ZxCJRA4YZysWV+6TwMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=cxNRsKPM;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUrTig0z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4481606A339
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4481606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D8A606A32F;
+	Thu, 10 Dec 2026 17:38:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=cxNRsKPM
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 2D535C026DF;
-	Thu, 10 Dec 2026 17:38:27 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5498460861;
-	Thu, 10 Dec 2026 17:38:12 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 173BA11ED131A;
-	Thu, 10 Dec 2026 18:38:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796924290; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=FcehTf7Gih+XF4uEg55siEzubR7QoryfAYdzOKwlHwY=;
-	b=cxNRsKPMeDrWcTq01nkZht9QoX6Js+jICK3SrjSCEPkEiF2S9bpGpaWzrQe3QlDxf3sLLB
-	kn5ETzVCb73CZ8aARxKXwPEwzSIZ1Doh9pdy4ntqXhXkfnBUG5rBMRnQcS4D1JUQDfyqTR
-	/oBKHrtfea8PRwDdY0jiUasuT6UTxbK7qnUv9NHjwjQbhZ1uDZEOZXovbdMwjw9SYbRrog
-	9Z7u7yybAB1vuGMvTHW5FEostbnUiPPkklA6yT/UbgmpyBjdNhBAdnHpZYCXHzjINGP7/m
-	Jubo2IQtXsfD6K8ZLDV1Smh6f9mkejZ18oNlDwEWrZjyBW28bcKAr5fa+omWoQ==
-Date: Thu, 10 Dec 2026 18:38:01 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: Riccardo Mereu <r.mereu.kernel@arduino.cc>, David Gibson
- <david@gibson.dropbear.id.au>, Kieran Bingham
- <kieran.bingham@ideasonboard.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Loic Poulain
- <loic.poulain@oss.qualcomm.com>, l.rinaldi@arduino.cc, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Laurent Pinchart
- <laurent.pinchart@ideasonboard.com>, David Lechner <dlechner@baylibre.com>,
- Ayush Singh <ayush@beagleboard.org>, Geert Uytterhoeven
- <geert@linux-m68k.org>, Hui Pu <hui.pu@gehealthcare.com>, Ian Ray
- <ian.ray@gehealthcare.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- devicetree-compiler@vger.kernel.org, devicetree@vger.kernel.org,
- devicetree-spec@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v2 00/74] Add support for dtb metadata and addon
- device-trees
-Message-ID: <20261210183801.247a46d1@bootlin.com>
-In-Reply-To: <20261210164033.645863-1-r.mereu.kernel@arduino.cc>
-References: <20260826094950.1088288-1-herve.codina@bootlin.com>
-	<20261210164033.645863-1-r.mereu.kernel@arduino.cc>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUrTig0z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDF1D1F00A1A;
+	Thu, 10 Dec 2026 17:38:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796924298;
+	bh=/nFMaI6055OvbilcUMTu9gGTYLeOhDhwDbrmimiF7mc=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=RUrTig0zJ26LLal3wnj6lndj+qNkQiURXdZ6y/tetxHxdlZZIoirChFxAZpyfozWn
+	 NLYNOyKtBeoZp4hHeWphEveEcHDBPRk6h8j2IN+bQla7j2cFHML89FW2Ws1vVLGpNh
+	 mW4B9DF+u1HgPwTNjEnXUuD/0FyBM1+HMqp5fjIi2y2uxNwEbGw5uiZJJNe944sLuR
+	 ADun82APSWbmxXYh8DlMzvJ6n/aFxJs9+g/YTo2Nn3WX6Ve0GXydbFPJF+77qPMXDn
+	 fbXFor2WvWtGA538sgNnP/NUPebnMKm+7KPRDD3UmZgTIl6Y+IypT5LnoaEGq/aZ4h
+	 1XEIZJKIow22A==
+From: Chen-Yu Tsai <wens@kernel.org>
+To: Jernej Skrabec <jernej@kernel.org>, 
+ Samuel Holland <samuel@sholland.org>, Chen-Yu Tsai <wens@kernel.org>
+Cc: Andre Przywara <andre.przywara@arm.com>, linux-sunxi@lists.linux.dev, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Cristian Filipescu <filipescu.cristian@gmail.com>, 
+ =?utf-8?q?Ond=C5=99ej_Jirman?= <megi@xff.cz>, 
+ =?utf-8?q?Cl=C3=A9ment_P=C3=A9ron?= <peron.clem@gmail.com>, 
+ Jagan Teki <jagan@edgeble.ai>
+In-Reply-To: <20261204171319.745792-1-wens@kernel.org>
+References: <20261204171319.745792-1-wens@kernel.org>
+Subject: Re: [PATCH 0/9] arm64: dts: allwinner: h6: orangepi: Common dtsi
+ cleanups
+Message-Id: <179692429672.3450518.13921084509974728217.b4-ty@kernel.org>
+Date: Fri, 11 Dec 2026 01:38:16 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,56 +64,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.2
 
-Hi Riccardo, Kieran, David,
-
-+To Kieran
-
-On Thu, 10 Dec 2026 17:40:31 +0100
-Riccardo Mereu <r.mereu.kernel@arduino.cc> wrote:
-
-> Hi Herve, all,
+On Sat, 05 Dec 2026 01:12:50 +0800, Chen-Yu Tsai wrote:
+> This series is a set of cleanups for the Allwinner H6 Orange Pi boards
+> (One Plus, Lite 2, 3, and 3 LTS) to reuse the common
+> sun50i-h6-orangepi.dtsi file as much as possible and fix discrepancies
+> and board differences found when checking all four schematics.
 > 
-> A data point from a user of this series.
+> Specifically, the series:
+> - Converts sun50i-h6-orangepi-3.dts to include sun50i-h6-orangepi.dtsi
+>   instead of duplicating most of it.
+> - Moves board-specific AXP805 regulators out of the common .dtsi
+>   (CLDO2/CLDO3 to Lite 2; ALDO3 to Orange Pi 3 and 3 LTS) and drops the
+>   leftover One Plus model/compatible from the .dtsi.
+> - Fixes pio vcc-pg-supply in the common .dtsi from ALDO1 (3.3 V) to
+>   BLDO3 (1.8 V) to match the One Plus, Lite 2, and 3 LTS schematics.
+> - Moves common hardware properties into the .dtsi: HDMI hvcc-supply
+>   (BLDO2), per-LED pinctrl selecting the weakest 10 mA drive strength
+>   (all four boards wire both LEDs to ground without series resistors),
+>   and cpu-supply on cpu1-cpu3.
+> - Drops unused usb0_id_det-gpios (all four boards force USB0 to host
+>   mode and Port C lacks IRQ support, causing unnecessary polling),
+>   leaving an inline comment documenting the pins.
 > 
-> We use addons for camera modules on two Arduino boards, the UNO Q
-> (QRB2210) and the VENTUNO Q (Monaco). Each board gets a small overlay
-> that adds its camera connectors to the stock mainline dtb and exports
-> the same symbols for every connector: connector, conn_i2c, conn_csi,
-> conn_pwr and conn_clk. One addon per camera module (IMX219, OV5647,
-> IMX577, IMX296, OV9281) then applies to any connector of either board
-> with fdtaddon -t /<connector>. This works on both boards.
+> [...]
 
-Realy nice!
+Applied to sunxi/dt-for-7.5 in sunxi, thanks!
 
-Kieran, "The future" you said when talking about addons at ELCE.
-
-Hum, even if the "future" is not fully completed, it has started :)
-
-> 
-> The one piece missing was carrying /export/ symbols through
-> fdtoverlay: fdt_overlay_apply() did not handle the export symbol tags,
-> so the exports of the connectors overlay never reached the merged
-> tree. I added that on top of RFC v2 (2 commits, with a test that runs
-> fdtoverlay and then fdtaddon):
-> 
->   https://github.com/SuMere/dtc/commit/73d316776d9fceb2804bcad15e4409157b08d883
-> 
-> I know v3 will change the implementation a lot; I'm happy to port this
-> on top of it and to test v3 on these boards.
-
-Yes indeed, I am working on the v3.
-
-Once done and sent, I will be happy to help you in rebasing your modifications
-on top of the v3 if you need it.
-
-Thanks a lot for this feedback and your tests with cameras.
-
-David, I think Riccardo's use case makes sense in overlays and will be 
-probably a must have feature when support for addon is available in libfd/dtc.
+[1/9] arm64: dts: allwinner: h6: orangepi-3: Use common sun50i-h6-orangepi.dtsi
+      https://git.kernel.org/sunxi/linux/c/0bca64c54f5d
+[2/9] arm64: dts: allwinner: h6: orangepi: Move CLDO2/CLDO3 to Lite 2
+      https://git.kernel.org/sunxi/linux/c/ac0b7f75f1eb
+[3/9] arm64: dts: allwinner: h6: orangepi: Fix VCC-PG supply in common dtsi
+      https://git.kernel.org/sunxi/linux/c/66d9ebe24b2d
+[4/9] arm64: dts: allwinner: h6: orangepi: Move HDMI hvcc-supply to common dtsi
+      https://git.kernel.org/sunxi/linux/c/448e61bf216d
+[5/9] arm64: dts: allwinner: h6: orangepi: Move LED pinctrl to common dtsi
+      https://git.kernel.org/sunxi/linux/c/6d4173091b35
+[6/9] arm64: dts: allwinner: h6: orangepi: Add cpu-supply to all CPU cores
+      https://git.kernel.org/sunxi/linux/c/c753d75177e6
+[7/9] arm64: dts: allwinner: h6: orangepi: Drop unused usb0_id_det-gpios
+      https://git.kernel.org/sunxi/linux/c/c2b868e6f3c3
+[8/9] arm64: dts: allwinner: h6: orangepi: Drop board model and compatible from dtsi
+      https://git.kernel.org/sunxi/linux/c/be721d2776e8
+[9/9] arm64: dts: allwinner: h6: orangepi: Move ALDO3 to Orange Pi 3 and 3 LTS
+      https://git.kernel.org/sunxi/linux/c/36f8ec4c77f6
 
 Best regards,
-Hervé
+-- 
+Chen-Yu Tsai <wens@kernel.org>
+
