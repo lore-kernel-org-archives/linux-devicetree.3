@@ -1,76 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901871;
-	b=KJZrVn0fXcR+ONehp1o7zSmPNqXZT5zsBlZ3oWM9IuRbk6U59d3eg/SaIzUrxvbamEsX
-	 DuBFPM6Fu2gd219OAIwt9Yg1mRCoinNHylMSpZ83K/JipoxY2YHOg84dBKdcFPSqUIupt
-	 Dhz5AgwVBCNMg+LrrdgMkSnnifNXgILh3pFZU8GBQXOn032GqLN8UolyTWFvgb5KkBTHV
-	 R4mmhee2jx1zfPCtlnQqfXV+RMh8PNBSY+CH0IOoiBob1dpvWJQv8NEI/ccfqHvo+/vod
-	 QapB/pX7VEnqvaSA0D5gBS7iyp7wzAR+obeiyAfBh6g8lfPGpSIjXgpcePATzVQS8DA==
+	t=1796901941;
+	b=ZC0kdPQqXYojZqEp0P+Pu1RErGxVxN4oixiMQ6vea5z/Yo+3iUeWx7QHdJ+lCGdCDa7z
+	 GBp5kDJq7jRJyc0J2WFUpd1/vWynoKaUuZmtuRzTtoCEa+avWKrBiHEPaV8zrvIum0fPx
+	 3MVXFnkNnLwedw+G5XCIUHAUb7DiZfE9DmT+c2Qhuotpj47Mjo3mgPG4iUSl91SmbjdkO
+	 v+yo91JhZMOD8gS+m1SqSu9VvVZpfS8ixKD1M9PB0kpPb59tL5G6XJj6dQoqnGrjNhvPk
+	 sKHnjz3LE9uk72VUsNrLjXaib/PBKoGRat93QtB6LhT3UWon4WV8tA8qbMppNhXW8LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901871;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=5GHwYB0LfhDBGCCwlW2AhBseg6xNMicigRvPHbw+Btw=;
-	b=33b5nSH+ZdqD07QPoa6Id1ByRihGO5/7tGbYRBdwqd2O79k06Y12cTMevecr6KR3olIU
-	 notWnTPoVVk+44fWh01uqLsU/xkT8Z56LDOwG+qU+QeI5QjyLpYcLFIW0NkTFySTO67bn
-	 vCQ5Sd9Or7chCWGk2pvuJt1AlObr5ma5v3ZfZBJVy7EP/rGE7raKIYYgEI0RWIO6XS8MY
-	 H/0LtiFNqBcxb254jutS38nFkn30NIqXVSTfC0H2DHru8OIXprq7n5tnAhlcB4wf5oZ6w
-	 SUn528wqB3WHxIV/69hAVAUhwCP85PldVr6IRxNfGaXfWTT7NcQXiyavn5wG+lXKqsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901941;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=dNDy0Mem8DoJ0QnA8jbF0BMj+oLJZFytC9Hwgtsx3wc=;
+	b=oZhpG1djN0pdwXxDtigyGMvX9eBx+LKV/VsopaWjQ4uOY2DfTkpCAF3ZxtZufG+9fdq6
+	 8Wt6GSZXiYSxh8jIZBe8oTOoCdM7Md1Dx0tsvWGfz1h8ghft498vQm9dUcWey6xyrhnKJ
+	 AvwUAYzOBqHw+dvT9a+yCf2amsuekYfsegCB/VjQvoBh6nGWRXscW1eCNGsSYEMmcabhy
+	 JF8Pt/P3iaL/vgWwTeTxMZ4x5OBVzwerRqi8+yXEuv2duIQ3KLEhZM8y2ODvkz/7hI1dm
+	 yRzwmWeCryCH/aPR+dwLeqIxWj0dJpoBuI5AY6ljvMV3jnoahDjLdagQI/LcncAoqLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=risMSbez;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buF+4gWA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 697D7606A33E
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:24:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 697D7606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E77606A687;
+	Thu, 10 Dec 2026 11:25:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=risMSbez
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 077584E41951;
-	Thu, 10 Dec 2026 11:24:29 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D00CB604ED;
-	Thu, 10 Dec 2026 11:24:28 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2079A11ED1AD4;
-	Thu, 10 Dec 2026 12:24:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796901867; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=5GHwYB0LfhDBGCCwlW2AhBseg6xNMicigRvPHbw+Btw=;
-	b=risMSbez6LcP79LfMfDcZOrecYTJpkdXfyLqez13qg2Zfw2LSIcjhLMbR86uWPSGiRv7gZ
-	ZnOTeulkRY2KOkEqEiPREKdSYnAvx6LzdtrsQ/l2DqzLccUOEeJDqZe6UrXwnttHoeUvam
-	gHm7UQGSws7+WH7fCyoNBwXj0l5xo4du3MwigV++0XbQTfEokSKUnBAfa5/YtynKQLqy0e
-	vmTiGhSeXkLx3rLV6alzD8XkG3dUfcE/Ln2f6Yl7J1QcwRvilR1pfwYZZCXob4GxjY5go4
-	7Up3w6BCusxHaOFU66TwhmJ4Zn34SKWlueHG5BH9M52TlmOTK6YdDgE9IjGp0Q==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Sunil Kovvuri Goutham <sgoutham@marvell.com>,
-	gregory.clement@bootlin.com,
-	maxime.chevallier@bootlin.com,
-	thomas.richard@bootlin.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	George Cherian <gcherian@marvell.com>,
-	Sujeet Baranwal <sbaranwal@marvell.com>,
-	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v7 2/2] mailbox: marvell-mhu: add Marvell MHU driver
-Date: Thu, 10 Dec 2026 12:24:12 +0100
-Message-ID: <20261210112412.65012-2-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210112412.65012-1-paul.cercueil@bootlin.com>
-References: <20261210112412.65012-1-paul.cercueil@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buF+4gWA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23F291F00A06;
+	Thu, 10 Dec 2026 11:25:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796901941;
+	bh=dNDy0Mem8DoJ0QnA8jbF0BMj+oLJZFytC9Hwgtsx3wc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=buF+4gWAO6UdV6n8HyhzX/MSjZj0cABE1M0GPGi3yVBUbfZQkccHc0IFXdtgmJ1Wf
+	 A+fsGQm+9jkCfILseZ5jkFqh8QHwL+NNQKSKIbFcLc0ktmcJLXzZ3lTdVXNBB9hsox
+	 0avNf8YDN4gUXCogYDU9AldEgfHw+D8fdKCiqX4nTKATd0O0ytSvpzkjGFuwiaIbv/
+	 b1vNnn6OL22RhL2eNB61/k/avU5r3xPLxgjRSK5MThKWFzmS0kC9oaUWfuDekY6Aj0
+	 28RXyQc2TCt1/60sJ+uZBKlZxMKhG+761S/YtleTHvQZ37tb5nSHLgXsmMe9/RyCX3
+	 tshBhTYLi16JA==
+Message-ID: <sashiko-outbox-260905@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 2/2] scsi: ufs: spacemit: k3: Add UFS Host
+ Controller driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yixun Lan" <dlan@kernel.org>
+Cc: linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210-08-k3-ufs-support-v11-2-de2596340591@kernel.org>
+References: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
+ <20261210-08-k3-ufs-support-v11-2-de2596340591@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,364 +61,147 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Thu, 10 Dec 2026 11:25:40 +0000
 
-From: George Cherian <gcherian@marvell.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] scsi: ufs: spacemit: broken timeout recheck in
+  ufs_spacemit_check_hibern8()
+- [Medium] scsi: ufs: spacemit: zero clk_gating_wait_us passed to
+  fsleep() on UFS 2.x
+- [Medium] scsi: ufs: spacemit: hardcoded 2-lane poll in
+  ufs_spacemit_check_hibern8()
+--
 
-Add support for Message Handling Units on Marvell OcteonTx and OcteonTx2
-platforms. The module uses mailbox controller interface to provide
-communication between SCP and AP using SCMI protocol over a single
-shared memory communication channel.
+commit d14bfe8dfbc68c82afa214578e87263121a9fc57
+Author: Yixun Lan <dlan@kernel.org>
 
-Signed-off-by: George Cherian <gcherian@marvell.com>
-Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
-Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
----
+scsi: ufs: spacemit: k3: Add UFS Host Controller driver
 
-v7:
- - (ARM64 || COMPILE_TEST) && 64BIT -> ARM64 || (COMPILE_TEST && 64BIT)
- - Add "ARBITRARY_VALUE" macro for the arbitrary value written to the
-   mailbox
- - Add macros to define the register bases
- - Remove useless <include/acpi.h> include
- - Drop some newlines, enforce inverted christmas tree
- - Invert branch in IRQ handler to reduce nesting
- - Add call to pci_set_master(pdev)
- - Probe using "pci177d,a067" compatible string
+This commit adds the SpacemiT K3 UFS Host Controller platform driver,
+including M-PHY and UniPro v1.61 initialization, power mode negotiation,
+device reset, and Hibern8 power management hooks.
 
-v6:
- - Probe using the marvell,octeontx-mhu string
+> diff --git a/drivers/ufs/host/ufs-spacemit.c b/drivers/ufs/host/ufs-space=
+mit.c
+> new file mode 100644
+> index 0000000000000..3f1dd14388cd9
+> --- /dev/null
+> +++ b/drivers/ufs/host/ufs-spacemit.c
+> @@ -0,0 +1,610 @@
 
-v5:
- - Probe driver using the base compatible string
+[ ... ]
 
-v4:
- - Use readq / writeq instead of ioread64 / iowrite64, which aren't
-   available on every arch.
+> +static int ufs_spacemit_get_tx_fsm(struct ufs_hba *hba,
+> +				   u32 *tx_fsm_stat0,
+> +				   u32 *tx_fsm_stat1)
+> +{
+> +	u32 attr_sel;
+> +	int err;
+> +
+> +	attr_sel =3D UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE,
+> +				   UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0));
+> +
+> +	err =3D ufshcd_dme_get(hba, attr_sel, tx_fsm_stat0);
+> +	if (err)
+> +		return err;
+> +
+> +	attr_sel =3D UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE,
+> +				   UIC_ARG_MPHY_TX_GEN_SEL_INDEX(1));
+> +
+> +	return ufshcd_dme_get(hba, attr_sel, tx_fsm_stat1);
+> +}
 
-v3:
- - Request an interrupt vector of exactly 3 interrupts
- - Pass IRQF_NO_AUTOEN to devm_request_irq()
- - Invert success condition of mrvl_mhu_last_tx_done()
+[Severity: Medium]
+Can this poll lane 1 on a 1-lane UFS link?
 
-v2:
- - Add Kconfig dependency on PCI
- - Order includes properly
- - Remove duplicated macros
- - Pass a pointer to the "mhu" variable to mrvl_mhu_setup_irq(), instead
-   of getting it from drvdata. Then we don't even need to set drvdata.
- - Use devm functions unconditionally. This fixes an issue where
-   pci_free_irq_vectors() was called while IRQs were still in place.
-   It also allows to drop mrvl_mhu_remove().
- - Use pcim_iomap_region() instead of pcim_request_region() +
-   pcim_iomap().
- - Enable IRQ in .startup(), disable it in .shutdown().
- - ACK the IRQ after calling mbox_chan_received_data()
- - Fix register used for polling TX done
- - Clean up macros
----
- MAINTAINERS                   |   1 +
- drivers/mailbox/Kconfig       |  11 ++
- drivers/mailbox/Makefile      |   2 +
- drivers/mailbox/marvell_mhu.c | 240 ++++++++++++++++++++++++++++++++++
- 4 files changed, 254 insertions(+)
- create mode 100644 drivers/mailbox/marvell_mhu.c
+ufs_spacemit_get_tx_fsm() unconditionally reads MPHY_TX_FSM_STATE for
+lane 1, and ufs_spacemit_check_hibern8() requires stat1 =3D=3D TX_FSM_HIBER=
+N8
+without checking hba->pwr_info.lane_tx.  On a 1-lane device (permitted by
+ufs-common.yaml via lanes-per-direction =3D <1>), inactive lane 1 does not
+enter TX_FSM_HIBERN8, so every Hibern8 entry during runtime autosuspend
+or suspend stalls for the full 100 ms timeout and logs errors.  Checking
+hba->pwr_info.lane_tx before querying lane 1 would avoid this.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 8f6f98acc8fc..06c49bef8390 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -15830,6 +15830,7 @@ M:	Sujeet Baranwal <sbaranwal@marvell.com>
- M:	George Cherian <gcherian@marvell.com>
- S:	Maintained
- F:	Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
-+F:	drivers/mailbox/marvell_mhu.c
- 
- MARVELL MV643XX ETHERNET DRIVER
- M:	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
-diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
-index ab869769e278..1a3517b71e7e 100644
---- a/drivers/mailbox/Kconfig
-+++ b/drivers/mailbox/Kconfig
-@@ -195,6 +195,17 @@ config MAILBOX_TEST
- 	  Test client to help with testing new Controller driver
- 	  implementations.
- 
-+config MARVELL_MHU
-+	tristate "Marvell Message Handling Unit"
-+	depends on ARM64 || (COMPILE_TEST && 64BIT)
-+	depends on PCI && OF
-+	help
-+	  This driver adds support for Marvell MHU controller.
-+	  The MHU mailbox is used by SCMI for OcteonTX and OcteonTX2
-+	  to control various aspects of platform operation like cpufreq
-+	  or sensors. The controller supports single channel to SCP.
-+	  Say Y here to build this module. If unsure say N.
-+
- config POLARFIRE_SOC_MAILBOX
- 	tristate "PolarFire SoC (MPFS) Mailbox"
- 	depends on HAS_IOMEM
-diff --git a/drivers/mailbox/Makefile b/drivers/mailbox/Makefile
-index 45dc59bb3e7f..83b26e7bbd27 100644
---- a/drivers/mailbox/Makefile
-+++ b/drivers/mailbox/Makefile
-@@ -49,6 +49,8 @@ obj-$(CONFIG_BCM_PDC_MBOX)	+= bcm-pdc-mailbox.o
- 
- obj-$(CONFIG_BCM_FLEXRM_MBOX)	+= bcm-flexrm-mailbox.o
- 
-+obj-$(CONFIG_MARVELL_MHU)	+= marvell_mhu.o
-+
- obj-$(CONFIG_POLARFIRE_SOC_MAILBOX)	+= mailbox-mpfs.o
- 
- obj-$(CONFIG_MCHP_SBI_IPC_MBOX)		+= mailbox-mchp-ipc-sbi.o
-diff --git a/drivers/mailbox/marvell_mhu.c b/drivers/mailbox/marvell_mhu.c
-new file mode 100644
-index 000000000000..bf1a7040bd30
---- /dev/null
-+++ b/drivers/mailbox/marvell_mhu.c
-@@ -0,0 +1,240 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Marvell Message Handling Unit
-+ *
-+ * Copyright (c) 2023, 2026 Marvell
-+ */
-+
-+#define DRIVER_NAME	"marvell-mhu"
-+
-+#define pr_fmt(fmt)	DRIVER_NAME ": " fmt
-+
-+#include <linux/device/devres.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/mailbox_controller.h>
-+#include <linux/pci.h>
-+
-+#define SCP_INDEX		0x0
-+#define DEV_AP0			0x2
-+#define SCP_TO_AP_INTERRUPT	2
-+#define INT_VECS		3
-+#define ARBITRARY_VALUE		0xff
-+
-+#define XCP_TO_DEV_MBOX_RINT_BASE	0x000D1C00
-+#define XCP_TO_DEV_XCP_MBOX_RINT_BASE	0x000D1C40
-+#define DEV_TO_XCP_MBOX_BASE		0x000E1000
-+#define DEV_TO_XCP_MBOX_LINT_BASE	0x000E1C00
-+
-+#define XCP_ADDR(offt, xcp_core, device_id) \
-+	((offt) | ((uint64_t)(xcp_core) << 36) | ((uint64_t)(device_id) << 4))
-+
-+#define DEV_TO_XCP_MBOX_LINT(xcp_core, device_id)  \
-+	XCP_ADDR(DEV_TO_XCP_MBOX_LINT_BASE, xcp_core, device_id)
-+
-+/* The transmit interrupt status register */
-+#define AP0_TO_SCP_MBOX_LINT    DEV_TO_XCP_MBOX_LINT(SCP_INDEX, DEV_AP0)
-+
-+/*
-+ * Doorbell-Register: XCP(0..1)_DEV(0..7)_XCP_MBOX
-+ * Communication data from devices to XCP. When written, sets
-+ * XCP(0..1)_DEV(0..7)_XCP_MBOX.
-+ * PS: it doesn't matter what is written into this register,
-+ * Attempting to writing 'anything' would cause an interrupt
-+ * to the target!
-+ */
-+#define DEV_TO_XCP_MBOX(xcp_core, device_id) \
-+	XCP_ADDR(DEV_TO_XCP_MBOX_BASE, xcp_core, device_id)
-+
-+/* AP0-to-SCP doorbell */
-+#define AP0_TO_SCP_MBOX         DEV_TO_XCP_MBOX(SCP_INDEX, DEV_AP0)
-+
-+/*  Register offset: Enable interrupt from SCP to AP */
-+#define XCP_TO_DEV_XCP_MBOX_RINT_ENA_W1S(xcp_core, device_id) \
-+	XCP_ADDR(XCP_TO_DEV_XCP_MBOX_RINT_BASE, xcp_core, device_id)
-+
-+#define SCP_TO_AP0_MBOX_RINT_ENA_W1S XCP_TO_DEV_XCP_MBOX_RINT_ENA_W1S(SCP_INDEX, DEV_AP0)
-+
-+/* Rx interrupt from SCP to Non-secure AP (linux kernel) */
-+#define XCP_TO_DEV_MBOX_RINT(xcp_core, device_id) \
-+	XCP_ADDR(XCP_TO_DEV_MBOX_RINT_BASE, xcp_core, device_id)
-+
-+/* The receive interrupt status register */
-+#define SCP_TO_AP0_MBOX_RINT  XCP_TO_DEV_MBOX_RINT(SCP_INDEX, DEV_AP0)
-+
-+struct mrvl_mhu {
-+	/* SCP link information */
-+	void __iomem *base; /* tx_reg, rx_reg */
-+	int irq;
-+	struct mbox_controller ctrl;
-+	struct mbox_chan chan;
-+};
-+
-+static irqreturn_t mrvl_mhu_rx_interrupt(int irq, void *p)
-+{
-+	struct mrvl_mhu *mhu = p;
-+	u64 val;
-+
-+	/* Read interrupt status register */
-+	val = readq_relaxed(mhu->base + SCP_TO_AP0_MBOX_RINT);
-+	if (!val)
-+		return IRQ_NONE;
-+
-+	/* Poke mbox */
-+	mbox_chan_received_data(&mhu->chan, (void *)&val);
-+
-+	/* Clear the interrupt */
-+	writeq_relaxed(1ul, mhu->base + SCP_TO_AP0_MBOX_RINT);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static int mrvl_mhu_send_data(struct mbox_chan *chan, void *data)
-+{
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+	const u64 doorbell = ARBITRARY_VALUE;
-+
-+	/* signal SCP */
-+	writeq(doorbell, mhu->base + AP0_TO_SCP_MBOX);
-+
-+	return 0;
-+}
-+
-+static bool mrvl_mhu_last_tx_done(struct mbox_chan *chan)
-+{
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+	u64 status;
-+
-+	status = readq(mhu->base + AP0_TO_SCP_MBOX_LINT);
-+
-+	return status == 0;
-+}
-+
-+static int mrvl_mhu_startup(struct mbox_chan *chan)
-+{
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+
-+	/* Enable interrupts only if there is client for data */
-+	writeq_relaxed(1ul, mhu->base + SCP_TO_AP0_MBOX_RINT_ENA_W1S);
-+
-+	enable_irq(mhu->irq);
-+
-+	return 0;
-+}
-+
-+static void mrvl_mhu_shutdown(struct mbox_chan *chan)
-+{
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+
-+	/* Could be using SCP_TO_AP0_MBOX_RINT_DIS_W1S if we knew where it was */
-+	disable_irq(mhu->irq);
-+}
-+
-+static const struct mbox_chan_ops mrvl_mhu_chan_ops = {
-+	.startup = mrvl_mhu_startup,
-+	.shutdown = mrvl_mhu_shutdown,
-+	.send_data = mrvl_mhu_send_data,
-+	.last_tx_done = mrvl_mhu_last_tx_done,
-+};
-+
-+static void mrvl_mhu_free_irq_vector(void *pdev)
-+{
-+	pci_free_irq_vectors(pdev);
-+}
-+
-+static int mrvl_mhu_setup_irq(struct mrvl_mhu *mhu, struct pci_dev *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	int ret, nvec;
-+
-+	nvec = pci_alloc_irq_vectors(pdev, INT_VECS, INT_VECS, PCI_IRQ_MSIX);
-+	if (nvec < 0)
-+		return nvec;
-+
-+	ret = devm_add_action_or_reset(dev, mrvl_mhu_free_irq_vector, pdev);
-+	if (ret)
-+		return ret;
-+
-+	mhu->irq = pci_irq_vector(pdev, SCP_TO_AP_INTERRUPT);
-+	if (mhu->irq < 0)
-+		return mhu->irq;
-+
-+	return devm_request_irq(dev, mhu->irq, mrvl_mhu_rx_interrupt,
-+				IRQF_NO_AUTOEN, "mvl-mhu", mhu);
-+}
-+
-+static const struct of_device_id mrvl_mhu_dt_ids[] = {
-+	{ .compatible = "pci177d,a067" },
-+	{ },
-+};
-+MODULE_DEVICE_TABLE(of, mrvl_mhu_dt_ids);
-+
-+#define PCI_DEVICE_ID_CAVIUM_OCTEON_MHU	0xa067
-+static const struct pci_device_id mrvl_mhu_ids[] = {
-+	{ PCI_VDEVICE(CAVIUM, PCI_DEVICE_ID_CAVIUM_OCTEON_MHU) },
-+	{ 0 },
-+};
-+MODULE_DEVICE_TABLE(pci, mrvl_mhu_ids);
-+
-+static int mrvl_mhu_probe(struct pci_dev *pdev, const struct pci_device_id *id)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct mrvl_mhu *mhu;
-+	int ret;
-+
-+	/* Only support PCI devices with a corresponding OF node. */
-+	if (!dev->of_node)
-+		return -ENODEV;
-+	if (!of_match_node(mrvl_mhu_dt_ids, dev->of_node))
-+		return -EINVAL;
-+
-+	mhu = devm_kzalloc(dev, sizeof(*mhu), GFP_KERNEL);
-+	if (!mhu)
-+		return -ENOMEM;
-+
-+	mhu->chan = (struct mbox_chan) {
-+		.con_priv = mhu,
-+	};
-+
-+	mhu->ctrl = (struct mbox_controller){
-+		.chans = &mhu->chan,
-+		.num_chans = 1,
-+		.txdone_poll = true,
-+		.txpoll_period = 100,
-+		.ops = &mrvl_mhu_chan_ops,
-+		.dev = dev,
-+	};
-+
-+	ret = pcim_enable_device(pdev);
-+	if (ret)
-+		return ret;
-+
-+	pci_set_master(pdev);
-+
-+	mhu->base = pcim_iomap_region(pdev, 0, DRIVER_NAME);
-+	if (IS_ERR(mhu->base))
-+		return PTR_ERR(mhu->base);
-+
-+	/* Configure IRQ from SCP to AP */
-+	ret = mrvl_mhu_setup_irq(mhu, pdev);
-+	if (ret)
-+		return ret;
-+
-+	return devm_mbox_controller_register(dev, &mhu->ctrl);
-+}
-+
-+static struct pci_driver mrvl_mhu_driver = {
-+	.name = DRIVER_NAME,
-+	.id_table = mrvl_mhu_ids,
-+	.probe = mrvl_mhu_probe,
-+	.driver = {
-+		.name = DRIVER_NAME,
-+		.of_match_table = mrvl_mhu_dt_ids,
-+	},
-+};
-+module_pci_driver(mrvl_mhu_driver);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("Marvell Message Handling Unit");
-+MODULE_AUTHOR("Sujeet Baranwal <sbaranwal@marvell.com>");
-+MODULE_AUTHOR("George Cherian <gcherian@marvell.com>");
--- 
-2.47.3
+> +static int ufs_spacemit_check_hibern8(struct ufs_hba *hba)
+> +{
+> +	unsigned long timeout =3D jiffies + msecs_to_jiffies(HBRN8_POLL_TOUT_MS=
+);
+> +	u32 stat0 =3D 0, stat1 =3D 0;
+> +	int err =3D 0;
+> +
+> +	do {
+> +		err =3D ufs_spacemit_get_tx_fsm(hba, &stat0, &stat1);
+> +		if (err || (stat0 =3D=3D TX_FSM_HIBERN8 &&
+> +			    stat1 =3D=3D TX_FSM_HIBERN8))
+> +			break;
+> +
+> +		usleep_range(100, 200);
+> +	} while (time_before(jiffies, timeout));
+> +
+> +	/*
+> +	 * we might have scheduled out for long during polling so
+> +	 * check the state again.
+> +	 */
+> +	if (time_after(jiffies, timeout))
+> +		err =3D ufs_spacemit_get_tx_fsm(hba, &stat0, &stat1);
 
+[Severity: Medium]
+Can the post-loop timeout check here both miss the exact timeout boundary
+and re-run after an early break?
+
+The loop exits when jiffies >=3D timeout, so if it terminates at
+jiffies =3D=3D timeout, time_after(jiffies, timeout) is false and the final
+ufs_spacemit_get_tx_fsm() re-check is skipped, which can report a spurious
+-ETIMEDOUT from stale pre-sleep values.
+
+Conversely, if ufshcd_dme_get() times out inside the loop (a single UIC
+command timeout is 500 ms, exceeding HBRN8_POLL_TOUT_MS), the loop breaks
+with err !=3D 0 while time_after(jiffies, timeout) is true, issuing a second
+pair of ufshcd_dme_get() calls that stalls for another 500 ms and
+overwrites err.  Using read_poll_timeout() or guarding the re-check with
+time_after_eq() and checking that the loop did not already finish or fail
+would fix both.
+
+[ ... ]
+
+> +static void ufs_spacemit_post_hibern8(struct ufs_hba *hba, enum uic_cmd_=
+dme cmd)
+> +{
+
+[ ... ]
+
+> +	if (cmd =3D=3D UIC_CMD_DME_HIBER_ENTER) {
+> +		err =3D ufs_spacemit_check_hibern8(hba);
+> +		if (err)
+> +			dev_err(hba->dev, "ufs_spacemit_check_hibern8 error\n");
+> +
+> +		ufs_spacemit_dme_set(hba, setup_attrs, ARRAY_SIZE(setup_attrs));
+> +
+> +		/* Power down M-PHY */
+> +		ufshcd_writel(hba, 0x0, UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
+> +
+> +		fsleep(hba->dev_info.clk_gating_wait_us);
+> +
+> +		/* Disable reference clock, keep device reset deasserted */
+> +		ufshcd_writel(hba, MPHY_DEVICE_HW_RESET,
+> +			      UFS_PHY_MNG_BASE + UFS_DEVICE_IO_CTRL);
+> +	}
+
+[Severity: Medium]
+Can fsleep(hba->dev_info.clk_gating_wait_us) execute with a zero delay on
+UFS 2.x devices?
+
+ufshcd_get_ref_clk_gating_wait() in drivers/ufs/core/ufshcd.c only
+populates hba->dev_info.clk_gating_wait_us when
+hba->dev_info.wspecversion >=3D 0x300, leaving it at 0 on UFS 2.0/2.1/2.2
+devices.  Calling fsleep(0) runs udelay(0) with no wait before clearing
+MPHY_DEVICE_REFCLK_OE, which can violate the device reference clock gating
+wait timing and cause Hibern8 exit failures or link errors.  Falling back
+to a non-zero delay when clk_gating_wait_us is 0 (as ufs-qcom and
+ufs-mediatek do) would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-08-k3-ufs-=
+support-v11-0-de2596340591@kernel.org?part=3D2
