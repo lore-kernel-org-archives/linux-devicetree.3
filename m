@@ -1,55 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937005;
-	b=dwpoqZFxVQ6eemruztSd43+JAxCbaCINoHtdcDjHVJkDeJXbKSUm4mZbA2cpnG96f7Lw
-	 hBmfD6e5K237oRWyg1QU8EiseeU+BrbczbQL9nUWtMRgp+rcS8uqIZjzx5OTTGfasZOrJ
-	 j8lRCA8EZjO9HFeGF+1D9gYyQyMNI8TtWsT6tER/1gJZ4imRx80tdG7i3Sw/pxC+9Aj7a
-	 2LbNe+yPjJRIeM57HlCxCliBFXzvrvVCD389jdCMtwYitSAuUz1DZaEKmSEp+uODCaP0z
-	 rIWoqj/F9HPz+42qo4ymLuiMtplO4JCwcmeEPTKuCBYa3DxlIPCoIYf1sJxeOIwyFMw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937005;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=42Qza3uS5Hj87am45gQIO9khP1lAUftFYTLhij8ZzbM=;
-	b=uViODGWViqiZRitnEOMZGG2sv2w3zDvsBbaDbotkat7SJqF1ORmbTOHTWupa8s81AWEv
-	 jcHlT5XTO1I7XvrwRamArK3DsEySxjaZyI02lKHz/xiIto0j4ddxc/HhatXVo+YtrzjTD
-	 5D21oiv4bsuJ+Qi4E6mZBb9384CzinLdbpdHISrlLsI7u9MeVHFbAI7OJgZfpCyc5vsJk
-	 ZzIQcVwxVybWkVc7zs3BrZwZAC/zo3AN42XqgZg4osp3wsF2UjRM5Nb58I+/rCjZAP0nd
-	 SRKpRK712QaHv70bGX1g4nMpqfS9a/YOG+HtbnPpbLLXfSpWKcO+h6bHHXWsQa4RAEQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K+gY/lud";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796937020;
+	b=W+naNzxbq3RSjaqT9Gz8UpjaJeI/0mDS3v4XKRCBUxq3f/WSt+jwO33IgoPhXvvh9bPP
+	 52XNdMZ+ARyO7XnR1uQliIkD8YHn1fHPNMnxDuwSo7ltAoVL0DkW1vdWMq1W/YRMlZ7lW
+	 2UgtmEeXqdnxi/uABwzwIMBIhhxdJEj3KS80RnxnAm528vx8SMOQVXB2Y+opX4jG/EFpY
+	 9uAGJXw5ASNXFz/NYC5kJg7yXrU+RpZv+GESt///fxG3wtYoB6ipz8bYzs9OHtk4SMN+W
+	 thPlZmDX1F8UIwqZnTH0QKQbAWIRiO16y8EfyFRoh3xRWwcoHk/yHkjHO9QxSxX64eA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937020;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=4dS8V9h/78k9FrG309wJS83WfMXSv7SDTPWVKhkKL7Y=;
+	b=K6K1SBmapJFJyKgHcVVq9gDsu2GMUWBTqRp54Fqgg0HcOjZgS+m2HB6U3UK3Vo9qugBF
+	 WXVzlM4FfwJhk3UrKFM3U6gGFJPY3I66oxLIIXxof9/C+Ki9QYr/1HT4wxbsXTW4y9liP
+	 CMClQJoCspac3wbzCAvPA+84Tqj796JQuoP9FgPYszrx2zzznQ9/eIoYaVl7TPZoSoFQ+
+	 o8/USTjY6dKMDg6BeDdGlOsrER4KrUsULyQTV9VY+Ec7mETA5tV4q4IYczgoz5qc68o3X
+	 YQbtKGIyDKx3KGpXpZR5p8psjp0mPZj+u+5+cRQsQov1/zjhjgcVDM10mtj8l7jsNJQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="p/pNzavy";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468D2606A33E
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 21:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBCE606A327
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 21:10:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FBCE606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+gY/lud
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFC3C1F00A10
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 21:10:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796937004;
-	bh=42Qza3uS5Hj87am45gQIO9khP1lAUftFYTLhij8ZzbM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=K+gY/lud6QaKH20b0JDf2bT/tGKrnnggsuZoPLOm+Lm3sCKah2xG1cc++ahP4lrDv
-	 wE1Lfcu1MhCBJz7wOMUBdfRYh+Zkpda7zCld/n2q41blp4tGSfFImqoO+C/Hdc6cpl
-	 YEKTRa9ew8TxD93GzROI1XrxBxSJlTfZ98FGzeEfOhZS0XOUkD1awdMgknxINM+0aT
-	 gC2kK5pLP2Ym7QgGb0ZW8fCdY5kpIfRvEfXXqafH5w3B1VRy7JZfy2XnRnaNAo57/+
-	 EWFCyN9I1pr8MRk1GYO0Y7GhGJZqRrx3rxZdOKYQXwio1DgREz0Kyg8yRtng8czzUA
-	 BJJVM7IEopq5g==
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5be4b61fd3dso170835e87.3
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:10:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEjVK+O8gJWF1ML9vphP2GucEH39bsEjcQM0eO6YS2fUWsNMNlgbacGQooW5zINdb4sTbekQVuCoGK+@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDGoJu3MxRW6zHJVQFoLkU1IX6hOC6iOhAsiTTjHxC7cYrkya4
-	X1nEcKzkRKs7tUBf3XTFkehesUJU9aSI2DiTAx17xVuz4+4Me3lRCLhtQZ+m9o2Y5ueLNmI75zZ
-	IniLT/b2Ugk8y3zXlP/mepQcByJg6Z9k=
-X-Received: by 2002:a05:6512:b9a:b0:5bf:b144:fcbd with SMTP id
- 2adb3069b0e04-5c505536404mr98691e87.42.1796937003496; Thu, 10 Dec 2026
- 13:10:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p/pNzavy
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b0310a1be0so581931fa.0
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:10:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796937019; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FjWCuq//qrJHdg2zyjAtXQ0A1MkZpCQVTfjWWTzQeVwMdVPsvpt4L2MW31iDEN9eh6
+         oHQx4bEfQex9yY+OJyEtvSQcc2D6uwwvJzO/OwHXqPxoVslIuwsIGZV1VrCQGbDG7Xow
+         FV09ZvRXYoTYvprOivci1GDZ64SsmeOElZSlB6h7qew96/2KR25TaQSQpZ+6aD7KN09V
+         8kh/9zuQK9+UYDT1oYF66MS1ivq0reso9XFrRhRi7l/15ENopTlQygrwUbH3t0MPGCqI
+         hSD2aT+HcKFq78DbeFBkWVNvMo8NPYuKr1IinP7edpfdQ3vDAO315ow9F+nfbtXRqY4b
+         9TTg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=4dS8V9h/78k9FrG309wJS83WfMXSv7SDTPWVKhkKL7Y=;
+        fh=VK6vMZtZ1TeQToKEwL+wB7z2b5olOprUJ+xNsOLIOsc=;
+        b=oWJITmRkB/ICBUQyzajm+9BfCA44SuMSW85VgdH8xJaKTr368bJKsoE9TMN3LmwSct
+         9ligci8Ub4Rtyz3qulV9ZFw7RSaJfpDsCP1HeL4P5SPANbIk7+HRf347c1bJxLD12Oic
+         0DhNoe+mH825XkKsNLlTnGpwF6qN4xVuqY2AWQAUZUdonTBW8cxPjVK387c/kEdux8qa
+         Iq0J/WZ0Pj6feLGUk6w3JtUp5GD8GxI6i+st0nX9VmcKewrZBNIKJyLDplQ5FkBnZZqe
+         a+fRX7p1jSBywupH6oKeL6JKLrAi8wMkTITJKiDGdwj3hbammjGNk2OdVJC9rTRjyfA7
+         vwlQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796937019; x=1797541819; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4dS8V9h/78k9FrG309wJS83WfMXSv7SDTPWVKhkKL7Y=;
+        b=p/pNzavynpGD9YyZn4rihvSd9kw1/sbaOKsPFedMUxRsl//mQA0YuzeJL2UkUi8Yy1
+         TDoW0iEpKo1eZkZQy8FgP+4pcnln54Qt48nt/ga+8GANn2Mx3aDXv93X5oxsqAjGkjeh
+         VL//l2mtV+ECzWQBk/M0SFjmHNxES1Ilv5OsGjFlSMgpx4KsXE55IN2y2XYapK9sp4Zw
+         woHQYSHWArbd3V410RfalrPOhw/WJmqSMIFusydh8gVo440WUitGJVM+Udc6FDaHfLTw
+         9vLYQzsXOscUlU6wM/vfZ29yE5WFNe4aWz+Af2dzxOF3uiFQcZm9daw/xX+Z7FyiIFvE
+         sz4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796937019; x=1797541819;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4dS8V9h/78k9FrG309wJS83WfMXSv7SDTPWVKhkKL7Y=;
+        b=MPs/sK4rDSa6i14HBaq6k9OedSsMvrxupiliSITckn9g8Lp7BaqXhbvcTtNXVsXBx5
+         HKKmal5ns6MHViPMBOMEbnameLqToEeYqzAg3SF86bFra8rA/AL1qiFzOvYKLPrwEsxX
+         OdLOKJybGoReafV6NHRDzDmOR7g8hRER0vVPeTIlpwfZBi91FtK9PM3fTDSDENR71PjD
+         qvUvxPxmKLdF7Ke0/szLjf2VGqQxIInNHJEp13+9v66wOcl3/8OGROebZnS462PuCQM2
+         iUIRBbHgk7siqTGGcOxLPAfQ+LOP4xekJZpKRdmbUhLH/xg9IaGRf24WcHLQMuH6+KvI
+         W93Q==
+X-Forwarded-Encrypted: i=1; AL+hErFyLMa4yb0EVYUFsi89GPpU+egfJFdXnWzGEA/bCx2nmCdgG+anb+G0DzJxMhORiLaZnEmQmPcC4sJP@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYCpLgqlx6W1VjGEjQ+5ApZ3Z4NtktG6+0qVC01bVHIEaBSIW7
+	Wjxo3+xfdr8jHJiOsX1hjoUWlc257abxO7w+RZoJnCQyWUG8lGlu0+QItKIlexbnifYYO/uEyBB
+	6vLYOMMvQ6T55AlnqR2oyMU1elEBpHEP0pAYhYI8=
+X-Gm-Gg: AZFdTZfcTD168a3F9lzYqC/Yk3EnKZBpEH37shE1ldxTCyd+YujDdaNEcLHgp7YmsRW
+	IHbDqvc2ZRbOzciCIjNNfQKBX05EhfCJh8sf96ApCWnaP06VGv5cW+HL3qJEZaCylLxpvs3ZC9w
+	5ox/wwIUhaeyNVK5A1FyjcsQwN7IffEXQjTLU3DFG3B3fP3+2G8QQCufo/4tk2Gu84YRresS7ME
+	VDDEVx4KHWVSD1iboD3w4hHjASkmbwAO/btM80/S7z6MGSBifN3jOI3sWX3Bh9tnGZyhF77gILB
+	wJTWC41pXpjpFYLGf0nRLs5bB0gqrxwwtAlHNMaNIcKGlIoN7njap1islge4aLxBaONxGTjXpgI
+	b+B8/CpvvAjFprZpmE16FV89DDq2fuuc82swV3BMf
+X-Received: by 2002:a05:6512:6c6:b0:5c3:99e3:2e94 with SMTP id
+ 2adb3069b0e04-5c505462de4mr106732e87.1.1796937018457; Thu, 10 Dec 2026
+ 13:10:18 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,41 +103,32 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124100746.3887616-1-john@phrozen.org>
-In-Reply-To: <20261124100746.3887616-1-john@phrozen.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 22:09:48 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkRqhVg_QZLuuct9k=kUJJBQv9EA_7FhOBM9GbNdA4pPA@mail.gmail.com>
-X-Gm-Features: Aa3M54qw9F0ouK1_T4rPeaES9Hk6mkJpV-1IKvvpFfXZpSGslo7sKRLY7W4y_Sw
-Message-ID: <CAD++jLkRqhVg_QZLuuct9k=kUJJBQv9EA_7FhOBM9GbNdA4pPA@mail.gmail.com>
-Subject: Re: [PATCH] dt-bindings: pinctrl: airoha: limit the conf pins to the
- largest pin group
-To: John Crispin <john@phrozen.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Lorenzo Bianconi <lorenzo@kernel.org>, linux-gpio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-mediatek@lists.infradead.org, 
-	Christian Marangi <ansuelsmth@gmail.com>, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
-	Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com, 
-	zhengping.zhang@airoha.com, linux-kernel@vger.kernel.org, 
-	Conor Dooley <conor.dooley@microchip.com>
+References: <20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com>
+ <20261210-madera-slimbus-v2-6-dab7c9fbcab1@gmail.com> <84732817-81f1-4bac-b06f-64ee021d5f5b@oss.qualcomm.com>
+In-Reply-To: <84732817-81f1-4bac-b06f-64ee021d5f5b@oss.qualcomm.com>
+From: Fabricio Akio <fabricioakio@gmail.com>
+Date: Thu, 10 Dec 2026 18:09:41 -0300
+X-Gm-Features: Aa3M54r8Tz2TcJulIMqyhXRTDHR63FayAw9HAYODkPqjOKu9RUoD2ulBH7oQoTE
+Message-ID: <CANxzQdEKDzRo8C2toWaWfQSXVPcqjy1knRrSRbt1Suv3sJKBfg@mail.gmail.com>
+Subject: Re: [PATCH v2 6/7] ASoC: qcom: sm8250: Set the SLIMbus channel map of
+ a CS47L35
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Charles Keepax <ckeepax@opensource.cirrus.com>, 
+	Richard Fitzgerald <rf@opensource.cirrus.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, patches@opensource.cirrus.com, 
+	Lee Jones <lee@kernel.org>, David Rhodes <david.rhodes@cirrus.com>, 
+	Srinivas Kandagatla <srini@kernel.org>, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-arm-msm@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Nov 24, 2026 at 11:07=E2=80=AFAM John Crispin <john@phrozen.org> wr=
-ote:
+> Are there any defines for that?
 
-> A conf node holds the pins of one peripheral. The bindings allow as
-> many pins as the SoC has, so a node can name pins that do not belong
-> to its peripheral.
->
-> Use the size of the largest pin group of each SoC as the limit: the 17
-> pins of pnand on the AN7563, AN7583 and EN7581, and the 8 pins of
-> pcm_spi on the EN7523.
->
-> Suggested-by: Conor Dooley <conor.dooley@microchip.com>
-> Signed-off-by: John Crispin <john@phrozen.org>
+No. apq8096_init() in apq8096.c and sdm845_dai_init() in sdm845.c have
+the same numbers as literals in their rx_ch[] and tx_ch[] arrays, 144
+up and 128 up. I can add defines for the two bases in v3.
 
-Patch applied!
-
-Yours,
-Linus Walleij
+Thanks,
+Fabricio
