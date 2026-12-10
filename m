@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907532;
-	b=NXH+CgNAc6v33DOVeYoUmUgB8zkX/M+R820PXaHZzFNqEocxVTa5KP8tpM80VUcP2Fom
-	 gzF4YbxL7H2K2SVDgMUUYlJjB0Sdt+1UefAwPLqXqGQ/pMdDC3ONZozqZ4rtjjbg8gzii
-	 acFPyQGzytJPE7oPSLnPPIwVKHfEqo3QZUm93I9Q2rALyvRsEUQecmLWoUH6G/+t+zpfS
-	 2Au+hHqG2YALNJ8m+HXJJ4JPYRj5jeqvMblAD/HIBZY40QNV0B/WTsrZUI5wxv8Wj1mCJ
-	 1MSFR7WQSkvyGRnCr+Ax+lrsX4e0hdHUxiIWJkRbthbtnykOeZgkYaTxZMFZaM6sFQw==
+	t=1796907713;
+	b=XwRgunvcYFeqHn6xPjdv8HL5xSJ/bOD6OPEBs+q+1OnK6c3zdrzbhd+Oy27YJhAIeQo9
+	 qZq0na7FiLExvl22Znn8dha9gSpyzIiRcib9vM9+E0QdRbMoqYaOY5JYsYXSq0IjcCvJi
+	 HicrjWo+5QDGO2dFeOd9AFLCjxTKu1kb71/oPoSuejhiNHn2orTLGoG56qBXM1g5W6t0P
+	 J7GEE+Sw0JZ5MK/JWedUOollCp7W5K/7ioIBRn6WeyIFy6+JYEA8hD7rlRXqiyRE8YGCU
+	 azzm10sOrU4EfqBjYwhOlnnPbJ4bT5snx7UqunthstyfLDRX79oZkUjDKR1+NjO8P9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907713;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=IlCQuvg0eUKi0rk+sgMNVX2UA7clxgWwdbXDTnBwB3M=;
-	b=I7QjaZGYjdT0T/w4sp+0otkPgyTJJS17dAKoNSy1RAzuy3PAJ92tk13Lg0DgoyZg6Odz
-	 oc5Z6lhgDbCXPVpe64PjhC0hg0fQr7KEpdVoni9S2MbWLninkxy4UqFRXP+PBh7AgvUSW
-	 wNqpV6gtb9WL0LjqTFFtkhrJuNKwS5PZNUVdJ8SZimbgXBwLaS5dwMnQdiNKlVc1doBaa
-	 ZfrXxGfrgVH0D4/IFYHTTcwjoeMSOIFFaX6WsP1bpWcY/35xqNJ+0jcuSEsBFkVg5yIg6
-	 VLPOPkMGaOCFZjU3uo1lLnKTaUAaIsM0XsOIpU0YAFg719yjlBpRdhmH0oSK35l1UXw==
+	bh=cR3LW7UJmKOkNiMVTV/0czywIFOaGYmZ3Vev0a1ghzY=;
+	b=bjH25nyZG/6739OO/rXIgDF0cB3iyTQHEwyE7e0pTDqgXXL8ki+QdtnAbcAaAINSIb+h
+	 Shv0upH4aDyrkef+TszgH4XlbuzsUGVYyUZsuSgICrXxT6XIoxcmETyoLJHmz2nLMhKpH
+	 BewNxS1+Q0TZa/EGwV62kP4iCoWxDNpbthxlS/wlorZ195/R2cXwishh2qlov8f16KO/R
+	 Zsud16cjN3Ev++LLUi+QULNk5zYO9xZI2ZcnGiNBva0gZOmvUF0DH+E9x5H0w9DXJ7XfZ
+	 phaN3/enZ44ba65KMgAcAvKG/NAL4+POol0855w/BHvpqsWQB1bfADe48YuWUe6mt5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TM6TQ3KA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgcpyCva;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6DF5606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 12:58:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C60606A31D
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:01:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TM6TQ3KA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28A391F00A06;
-	Thu, 10 Dec 2026 12:58:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgcpyCva
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A751F0092B;
+	Thu, 10 Dec 2026 13:01:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796907532;
-	bh=IlCQuvg0eUKi0rk+sgMNVX2UA7clxgWwdbXDTnBwB3M=;
+	s=k20260515; t=1796907713;
+	bh=cR3LW7UJmKOkNiMVTV/0czywIFOaGYmZ3Vev0a1ghzY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TM6TQ3KAPRpZpBwC5+NzJIEM/Otf/Uja7gn/3VlJ0StsEGEkYXhz57qKAcwuK3G6o
-	 CQ0YHCO7sVaNGH8HJ2OL9sEsoMJRTKqvuUc5T8/LuMmUEMiz1xKqgfmnmB+cupj1f8
-	 ks+0AjZRMV0OBlOAtmIt5jncD2VkHGba8PoIHqE+5XU1NSA7b87BcGenJUkL1WsasP
-	 qBLRAiK2vW2oYQkWw2+IBLPLR8vVs36C3SElpP4NhcPwcoiBvCQZB30PRAKejtaTsU
-	 KAHfHgSDSq0NIA9FJBvTBzzvl4pa/9HQ4dw0etPjz+qi6lJKfSeU01OQmAj/z3B4w5
-	 mKi1dO3WNxl5A==
-Message-ID: <sashiko-outbox-261102@kernel.org>
+	b=GgcpyCvaT53UnNdkloDF/T4Co1w42WkQhTSv7G46GyDbcjZUsdQqz5+84Ry8BcOTa
+	 XEmdBZwkFiCUoMlhi1p9nEw9J8iW8JgVT3tLKaIn0q7b2roqjaVbfK4FMayw4YHlZA
+	 Yh4/LTpUcX/4Ovaafqxw9a3IHiZVU5szL8LGYjqnJzZdCfUR2JJHJOLzDPWBs8Vm8d
+	 Sthm+pFfOT3AK+4pfUf7Abt3GkAv9/qVFUl9YF1r9AIf1lz0KIMfW5rMLl4LbINoWN
+	 up85ojE8LN+zxhlNotVCqTAw+LYS2y+JdICFB7FKt7qeGHQRUWBQ2wryW2GVdh4ya4
+	 W5CcO1VH3t3sg==
+Message-ID: <sashiko-outbox-261111@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] arm64: dts: mstar: add the FFALCON 65S535D Pro
+Subject: Re: [PATCH 3/4] arm64: dts: mstar: add the M7642 SoC
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Emfox Zhou" <emfox@debian.org>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210125000.7-5-emfox@debian.org>
+In-Reply-To: <20261210125000.7-4-emfox@debian.org>
 References: <20261210125000.7-1-emfox@debian.org>
- <20261210125000.7-5-emfox@debian.org>
+ <20261210125000.7-4-emfox@debian.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,75 +60,116 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 12:58:51 +0000
+Date: Thu, 10 Dec 2026 13:01:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Low] arm64: dts: mstar: disallowed clocks on arm,armv8-timer fails
-  dtbs_check
-- [Low] arm64: dts: mstar: undocumented wdt and emmc-pll compatibles
-  fail dtbs_check
+- [Medium] arm64: dts: mstar: undocumented compatibles in m7642.dtsi
+- [Low] arm64: dts: mstar: unsupported clocks property on
+  arm,armv8-timer node
 - [Low] arm64: dts: mstar: non-generic node name emmc-pll@1f247e00 in
   m7642.dtsi
+- [Low] arm64: dts: mstar: deprecated fixed-clock node name oscillator
+  in m7642.dtsi
+- [Low] arm64: dts: mstar: emmc_pll reg carves a 4-byte register from
+  CLKGEN0
 --
 
-commit fb29f8d4d960e7f42d8ab64542aa61742e622695
+commit 2a05e4f943596978196fb8801d07b37a33ccd2e0
 Author: Emfox Zhou <emfox@debian.org>
 
-arm64: dts: mstar: add the FFALCON 65S535D Pro
+arm64: dts: mstar: add the M7642 SoC
 
-This commit adds the device tree for the FFALCON 65S535D Pro television
-based on the MStar m7642 SoC and wires it into the arm64 mstar Makefile.
+This commit adds arm64 platform configuration, a MAINTAINERS entry, and the
+base device tree include (m7642.dtsi) for the MStar M7642 (MediaTek MT9652)
+SoC.
 
-> diff --git a/arch/arm64/boot/dts/mstar/Makefile b/arch/arm64/boot/dts/mst=
-ar/Makefile
-> index f66554cd5c451..ecf49c66a45c6 100644
-> --- a/arch/arm64/boot/dts/mstar/Makefile
-> +++ b/arch/arm64/boot/dts/mstar/Makefile
-> @@ -1 +1,2 @@
->  # SPDX-License-Identifier: GPL-2.0
-> +dtb-$(CONFIG_ARCH_MSTAR) +=3D m7642-ffalcon-65s535d-pro.dtb
-
-[Severity: Low]
-Will adding this DTB fail dtbs_check because of the clocks property on
-the timer node in m7642.dtsi?
-
-arch/arm64/boot/dts/mstar/m7642.dtsi sets clocks =3D <&xtal> on the
-arm,armv8-timer node, which is rejected by additionalProperties: false
-in Documentation/devicetree/bindings/timer/arm,arch_timer.yaml.  Since
-arm_arch_timer.c ignores clocks, that property can be dropped from
-m7642.dtsi.
-
-[Severity: Low]
-Do the undocumented mstar,m7642-wdt and mstar,m7642-emmc-pll compatibles
-in m7642.dtsi also cause make dtbs_check to fail here?
-
-Commit "arm64: dts: mstar: add the M7642 SoC" added watchdog@1f006000
-and emmc-pll@1f247e00 without corresponding YAML bindings under
-Documentation/devicetree/bindings/, so default dtbs_check (-m) reports
-them as unmatched.  These nodes should either have bindings added first
-or be deferred until their bindings are merged.
-
-> diff --git a/arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts b/ar=
-ch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
+> diff --git a/arch/arm64/boot/dts/mstar/m7642.dtsi b/arch/arm64/boot/dts/m=
+star/m7642.dtsi
 > new file mode 100644
-> index 0000000000000..866d9db24c332
+> index 0000000000000..8901e5712cb85
 > --- /dev/null
-> +++ b/arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
-> @@ -0,0 +1,45 @@
+> +++ b/arch/arm64/boot/dts/mstar/m7642.dtsi
+> @@ -0,0 +1,109 @@
 
 [ ... ]
 
-> +#include "m7642.dtsi"
+> +	timer {
+> +		compatible =3D "arm,armv8-timer";
+> +		clocks =3D <&xtal>;
 
 [Severity: Low]
-Should emmc-pll@1f247e00 in the included m7642.dtsi use the generic node
-name clock-controller@1f247e00 instead?
+Should the clocks property be removed from the arm,armv8-timer node?
+arm,arch_timer.yaml sets additionalProperties: false and does not allow
+clocks, so make dtbs_check fails on any board DTB including m7642.dtsi.
+The arch timer driver ignores clocks and uses CNTFRQ_EL0 or clock-frequency.
 
-The node is a clock provider (#clock-cells =3D <0>), and Devicetree node
-naming conventions require generic names rather than block-specific ones
-like emmc-pll.
+[ ... ]
+
+> +	/* The 12 MHz crystal the PLL and the watchdog count. */
+> +	xtal: oscillator {
+> +		compatible =3D "fixed-clock";
+> +		#clock-cells =3D <0>;
+> +		clock-frequency =3D <12000000>;
+> +		clock-output-names =3D "xtal";
+> +	};
+
+[Severity: Low]
+Should this fixed-clock node use the clock-<freq> naming pattern (for
+example, clock-12m or clock-12000000)?  fixed-clock.yaml prefers
+clock-<freq> and marks other node names such as oscillator as deprecated.
+
+> +
+> +	watchdog: watchdog@1f006000 {
+> +		compatible =3D "mstar,m7642-wdt";
+> +		reg =3D <0x0 0x1f006000 0x0 0x40>;
+> +		clocks =3D <&xtal>;
+> +	};
+
+[Severity: Medium]
+Are the mstar,m7642-wdt and mstar,m7642-emmc-pll (below) compatibles
+documented in Documentation/devicetree/bindings/?  Neither string has a
+binding schema in the tree yet, which breaks make dtbs_check with unmatched
+compatible errors and risks freezing an unreviewed DT ABI.
+
+Per Documentation/devicetree/bindings/submitting-patches.rst, compatible
+strings must be documented before use in a DTS file, so the binding schemas
+should precede this patch or these two nodes should be deferred until their
+bindings are merged.
+
+> +
+> +	/*
+> +	 * Programmed from a table of 16 enumerated settings, so only those rat=
+es
+> +	 * are available; the gate lives in CLKGEN0, hence the second range.
+> +	 */
+> +	emmc_pll: emmc-pll@1f247e00 {
+
+[Severity: Low]
+Should this clock provider use a generic node name such as
+clock-controller@1f247e00 instead of the block-specific emmc-pll@1f247e00?
+Devicetree conventions require generic device-class node names while
+keeping the emmc_pll label.
+
+> +		compatible =3D "mstar,m7642-emmc-pll";
+> +		reg =3D <0x0 0x1f247e00 0x0 0x100>,
+> +		      <0x0 0x1f201790 0x0 0x4>;
+> +		reg-names =3D "pll", "gate";
+> +		clocks =3D <&xtal>;
+> +		clock-names =3D "ref";
+> +		#clock-cells =3D <0>;
+> +	};
+
+[Severity: Low]
+Can claiming the 4-byte CLKGEN0 register slice (0x1f201790, size 0x4)
+directly in emmc_pll's reg property cause resource conflicts once a CLKGEN0
+node is added?  Drivers using devm_platform_ioremap_resource() request
+exclusive iomem regions and will fail probe with -EBUSY on the overlap.
+
+Since reg and reg-names become part of the DT ABI once merged, modeling the
+gate through a CLKGEN0 clock provider or syscon phandle would avoid locking
+in overlapping MMIO ranges.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210125000.7-1-=
-emfox@debian.org?part=3D4
+emfox@debian.org?part=3D3
