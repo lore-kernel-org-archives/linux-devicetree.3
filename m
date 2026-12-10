@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890279;
-	b=WbW1i3HWQe7h/olR4kq6B3HuESnqiS0PdKswOvIoLTeKHzwYUMdJiE3+jM42abjHvE1x
-	 RNum4rZVJS41Vx/VNBXR84OApX+68pgTf6D893Wbc+vU+3rJPDE28MS3dwmL2IIiag0ec
-	 cV9rmimzlNEnjCWz4mwzahcceiN2xArnwqYDPJky57VSK3HPO7j5slQpXZOH0eA213HPp
-	 7brHXWPcXoWAK9Q0+cifOY3VYMNTc6ARtWSdU28QpTEcJ6eG0WP4v2jN25dQBBsHzLiyc
-	 hjmI5Rd7G888EJxkBkxHcHGZJZWHtpEAHUC6ynbz3ZIag6NF17a0J+tVCG8FQXz1UcA==
+	t=1796890399;
+	b=5K0RIa9esoBQU7eTGg5OwamYWdrSZSpbybSdot4LYkr3i4hIR9CkKt7bpX575n7LVIGV
+	 34Uwo2hvfL67f2qSPFjeq4vMLBTRhAREBHKhmaM7KIcM/2tk4Dh7asFaiaHEsVmqOdAla
+	 Z6eilgKZjYMA6pg50YJ0pKHZVAsiaOzEKuBNtREb10KjI09SXWiVbO0pQAv3kzhZNaxdr
+	 aF5ptCkxsrjngsC7TIo5jac2gw0VOy81WxrHkjSWOeRnoBfakhtxwJe+ZJqwjcFw5/WGu
+	 0n/Rcw/imAy+fvFaQO/JxmXbAWJ6yHul1ulMy7m8tU+wLXM5r3QANWNpm3Pd4VexbxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890399;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=DoBnXbhWHYWn0FFEL2siryXJZ9uwgl5ZEQCA3JWetQw=;
-	b=wAOgTE6VVyEM/VFIb0QUNnx1Djr2uBHglWvnGDngIgnLw+NaeowedxhSO/2B4HRS5r07
-	 N+v4z6KqollQvINkw1Iv2VTyII7p7Qf/PnLNRQNTiKAGsckxp5yD09ZeZ2C4HaH8ZHeym
-	 1C+npCcOq4RLz8ZjuQxI84g9QLYnImCXyg/kOyPjpvVfP1ce4NlbiVq8AlJluwkVVvKDr
-	 DmtD7yDdEnP9Qq+3gByY4i8zWtIFlNeTeWlqM2p1qohsaCctfnbTYI172vC/ptFxDk7SA
-	 EXZXnSTtrw7APrV1MdZ3D1/Gn8h02OtFHvCbtX/vcV5rH87SFIw7VT8SRKJXsIs/6Jw==
+	bh=nbzrFzeq6U8IW+gTVNkhqdhWKU9O6nXfKGdDc/CgtTM=;
+	b=h+8yrPq45qu6Ptl6Hpobv00nTwe0VJGdhtm+CQaYZwnTvlnPgizYE23OnG/LZKBqHhOf
+	 3b26B/13HEkSjyFZn4Ppi9ycDtqLzFGPrnZK3/nMW63DXI7O2Q5be6yA0Gc05YcgiiuMA
+	 cHjqmN1SsnfK93Qe1bJXD1k9/MSjnUa+Qg+kUWqqK5l5X5ky/46SSDTwEvhX52BDPgdoC
+	 qrYIVRnpyS2G9+zk2bC6Zxt/rvcE7XMYK1H0U85KKNkB10KmLO2/ZAkwcKgp+2maNd1eo
+	 IA+JY9PKov09ErqvCP/SlmwGRBhFaZCOzgEQj4bYWrn4e8oOQvkXDEzSoAXzIRh5lOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqImfm8z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmKGjrxk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E949606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:11:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95527606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:13:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqImfm8z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A27FE1F00936;
-	Thu, 10 Dec 2026 08:11:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmKGjrxk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37EED1F00936;
+	Thu, 10 Dec 2026 08:13:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796890279;
-	bh=DoBnXbhWHYWn0FFEL2siryXJZ9uwgl5ZEQCA3JWetQw=;
+	s=k20260515; t=1796890399;
+	bh=nbzrFzeq6U8IW+gTVNkhqdhWKU9O6nXfKGdDc/CgtTM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MqImfm8zstX8l4UMACwsHxhI8UYVIo9x70xn/qYodIpdoDEldq0y5ZV/eg0bNG14s
-	 XNS+iY1uwAVH8iVGfFrDTvxToUuIFWZbVbttE75RWwkyTsA9MpMv8QzFUIlT5c5YEP
-	 L7A+JI0vDsKsZEWzVo9kZF8m31meBjw1R3qnUVYVBF8Y3LXD6+SNsKrb8/yi/UsYMk
-	 q386gXA34m1TjI6pzskFkJ69ukq3SyjVtn/kRIvuu9nbDFycBEHkeCLrr+k86JWi8/
-	 dvvNwYyadRUiANjonExqYVCuuxCkA8zww72M1KUny63y/5tBzlfp/GLQTICaqA1Y4K
-	 q0O9RNU5Ap/1w==
-Message-ID: <sashiko-outbox-260491@kernel.org>
+	b=KmKGjrxkdCjyScKkC+lm7eIrufaVGPPXZZRZNFkN7/5BMs4i+GUBaCHjC3JkKP4SY
+	 7yvh7v+TmFmsYtmfcIxwxdgs688R8COvEVDYEnnmobf39a9rDqJAG++AelqsUR9Jw9
+	 Vpj4O4KR8Nqijam0v0vQCbv3h/s64qZgI3Glal5WTdnEP+BKA+FqdUgk8f5Wd+fuF8
+	 nkDIFvJEAe+ltimcrVYXwVSPRrFA7IXsaLhScHlIcVsdTKroADEtJT/xdOWROW3n9E
+	 e9ah3OYZskmrXBS/7kwfjduW7luBCcTha9HUJv9kQdOa5IMtxCrrZoCFECDuWZogKN
+	 Cpo3UXsr1JsFA==
+Message-ID: <sashiko-outbox-260500@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: phy: rockchip: pcie3: add per-port
- internal refclk
+Subject: Re: [PATCH] dt-bindings: i2c: i2c-cbus-gpio: Convert to DT schema
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Lin" <shawn.lin@rock-chips.com>
-Cc: devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261210075821.3039234-2-shawn.lin@rock-chips.com>
-References: <20261210075821.3039234-1-shawn.lin@rock-chips.com>
- <20261210075821.3039234-2-shawn.lin@rock-chips.com>
+To: "Ankit Khushwaha" <ankitkhushwaha.linux@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210080256.479846-1-ankitkhushwaha.linux@gmail.com>
+References: <20261210080256.479846-1-ankitkhushwaha.linux@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,100 +59,69 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:11:18 +0000
+Date: Thu, 10 Dec 2026 08:13:18 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] dt-bindings: phy: rockchip: disallow RK3588 internal-refclk
-  props on RK3568
-- [Low] dt-bindings: phy: rockchip: RK3588 clocks schema allows partial
-  ref_alt pairs
+- [Low] dt-bindings: i2c-cbus-gpio: use items list for fixed 3-entry
+  gpios property
+- [Low] dt-bindings: i2c-cbus-gpio: fix example gpios brackets,
+  whitespace, and flags
 --
 
-commit e2385d0047e949aa0675983739c4e27250a2641b
-Author: Shawn Lin <shawn.lin@rock-chips.com>
+commit 2f037e4ce17216dc1a913a6c4bcc8e8e531c2a21
+Author: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
 
-dt-bindings: phy: rockchip: pcie3: add per-port internal refclk
+dt-bindings: i2c: i2c-cbus-gpio: Convert to DT schema
 
-This commit adds the rockchip,port0-use-internal-refclk and
-rockchip,port1-use-internal-refclk boolean properties to the Rockchip
-PCIe3 PHY binding, and extends the RK3588 clock list to allow the four
-PHY0/PHY1 ref_alt_clk gate clocks alongside pclk.
+This commit converts the Nokia CBUS GPIO controller devicetree binding from
+legacy text format to DT schema YAML.
 
-> diff --git a/Documentation/devicetree/bindings/phy/rockchip,pcie3-phy.yam=
-l b/Documentation/devicetree/bindings/phy/rockchip,pcie3-phy.yaml
-> index 554211d22077d..d56ce6eeccd33 100644
-> --- a/Documentation/devicetree/bindings/phy/rockchip,pcie3-phy.yaml
-> +++ b/Documentation/devicetree/bindings/phy/rockchip,pcie3-phy.yaml
-
-[ ... ]
-
-> @@ -67,6 +67,22 @@ properties:
->        minimum: 0
->        maximum: 1
-> =20
-> +  rockchip,port0-use-internal-refclk:
-> +    description:
-> +      Use the PHY internal reference clock for port 0 (lanes 0/1) instea=
-d of
-> +      the external reference clock. This is only meaningful on a
-> +      separate-reference-clock (e.g. SRNS) architecture, i.e. when both =
-lanes
-> +      of the port are not in RX common reference clock mode.
-> +    type: boolean
-> +
-> +  rockchip,port1-use-internal-refclk:
-> +    description:
-> +      Use the PHY internal reference clock for port 1 (lanes 2/3) instea=
-d of
-> +      the external reference clock. This is only meaningful on a
-> +      separate-reference-clock (e.g. SRNS) architecture, i.e. when both =
-lanes
-> +      of the port are not in RX common reference clock mode.
-> +    type: boolean
-
-[Severity: Low]
-Should rockchip,port0-use-internal-refclk and
-rockchip,port1-use-internal-refclk be disallowed on
-rockchip,rk3568-pcie3-phy?
-
-Per rockchip_p3phy_rk3568_init(), RK3568 has only two lanes (0/1) and
-does not support internal refclk, so dtbs_check will silently accept
-RK3588-only properties on RK3568 nodes.  Setting both properties to false
-in the allOf else branch would prevent this.
+> diff --git a/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml b/D=
+ocumentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml
+> new file mode 100644
+> index 0000000000000..b73acebe517df
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml
 
 [ ... ]
 
-> @@ -88,14 +104,21 @@ allOf:
->      then:
->        properties:
->          clocks:
-> -          maxItems: 1
-> +          minItems: 1
-> +          maxItems: 5
->          clock-names:
-> +          minItems: 1
->            items:
->              - const: pclk
-> +            - const: phy0_ref_alt_p
-> +            - const: phy0_ref_alt_m
-> +            - const: phy1_ref_alt_p
-> +            - const: phy1_ref_alt_m
+> +  gpios:
+> +    minItems: 3
+> +    maxItems: 3
+> +    description: GPIOs for CLK, DAT and SEL signals, in that order.
 
 [Severity: Low]
-Does allowing any prefix of 1 to 5 clocks on RK3588 let dtbs_check accept
-split differential pairs?
+Should gpios use an items list with a description for each entry instead
+of minItems/maxItems and a single free-form description?
 
-The four ref_alt gates in rk3588_clk_branches form two fixed differential
-P/M pairs, so 2-clock and 4-clock lists are physically invalid, and the
-minItems/maxItems bounds here also duplicate the top-level clocks
-properties.
+Because cbus_i2c_probe() expects three positional entries (clock, data,
+and select), DT binding convention is to document each entry under items,
+which also implies the three-entry count without explicit minItems and
+maxItems.
 
-With minItems: 1, a node can also set an internal-refclk property without
-the ref_alt clocks (leaving those gates disabled) or
-rockchip,rx-common-refclk-mode.  Using oneOf for 1 or 5 clocks and
-requiring all 5 when an internal-refclk property is set would fix this.
+[ ... ]
+
+> +examples:
+> +  - |
+> +    i2c {
+> +        compatible =3D "i2c-cbus-gpio";
+> +        gpios =3D <&gpio 66 0 /* clk */
+> +                 &gpio 65 0 /* dat */
+> +                 &gpio 64 0 /* sel */>;
+
+[Severity: Low]
+Does this gpios example fail dt-check-style in strict mode?
+
+Stripping the /* sel */ comment leaves a trailing space before '>',
+triggering the "extra whitespace inside <...>" check in
+scripts/dtc/dt-check-style.
+
+Per dts-coding-style.rst, each multi-cell entry should be wrapped in its
+own <> separated by commas with comments outside the brackets.  Per
+writing-schema.rst, the raw 0 flags should also use standard defines
+such as GPIO_ACTIVE_HIGH from dt-bindings/gpio/gpio.h.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210075821.3039=
-234-1-shawn.lin@rock-chips.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210080256.4798=
+46-1-ankitkhushwaha.linux@gmail.com?part=3D1
